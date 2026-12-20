@@ -1,3 +1,4 @@
+import FRONTIER_PRIME.SplittingCriterion.RationalStructure
 import FRONTIER_PRIME.DiscriminantBound.Span
 import FRONTIER_PRIME.DiscriminantBound.Basis
 import FRONTIER_PRIME.DiscriminantBound.Integral
@@ -24,10 +25,10 @@ private theorem discr_transport (K : Type) [Field K] [NumberField K]
     (hm : 0 < m) (hn : 0 < n) :
     |(NumberField.discr K : ℝ)| ≤
       ((4 : ℝ) * (@Module.finrank ℚ K _ _ M : ℝ)) ^ (@Module.finrank ℚ K _ _ M) := by
-  rw [Subsingleton.elim M (inferInstance : Module ℚ K)]
-  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m n) := by
-    rw [Subsingleton.elim A (inferInstance : Algebra ℚ K)] at sf
-    exact sf
+  rw [Subsingleton.elim M (fieldRatModule K)]
+  rw [Subsingleton.elim A (fieldRatAlgebra K)] at sf
+  clear A M
+  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m n) := sf
   exact discr_of_small_span (span_small (K := K) hm hn)
 
 theorem absolute_discr {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :

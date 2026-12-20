@@ -1,3 +1,4 @@
+import FRONTIER_PRIME.SplittingCriterion.RationalStructure
 import FRONTIER_PRIME.SplittingCriterion.Kernels
 import FRONTIER_PRIME.SplittingCriterion.IntegralSplit
 import FRONTIER_PRIME.SplittingCriterion.PrimeCount
@@ -54,10 +55,10 @@ theorem field_criterion {A : Algebra ℚ K} {M : Module ℚ K}
     ES.splitTest m n q ↔ q.Prime ∧
       ((Ideal.span {(q : ℤ)} : Ideal ℤ).primesOver (𝓞 K)).ncard =
         @Module.finrank ℚ K _ _ M := by
-  rw [Subsingleton.elim M (inferInstance : Module ℚ K)]
-  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m n) := by
-    rw [Subsingleton.elim A (inferInstance : Algebra ℚ K)] at sf
-    exact sf
+  rw [Subsingleton.elim M (fieldRatModule K)]
+  rw [Subsingleton.elim A (fieldRatAlgebra K)] at sf
+  clear A M
+  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m n) := sf
   letI : Normal ℚ K := Normal.of_isSplittingField (kummerPolynomial m n)
   letI : IsGalois ℚ K := ⟨⟩
   letI : Fact q.Prime := ⟨hq⟩

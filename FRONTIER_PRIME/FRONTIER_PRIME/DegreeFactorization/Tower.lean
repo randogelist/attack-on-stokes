@@ -1,3 +1,4 @@
+import FRONTIER_PRIME.SplittingCriterion.RationalStructure
 import FRONTIER_PRIME.DegreeFactorization.Action
 import FRONTIER_PRIME.DegreeFactorization.Ambient
 import FRONTIER_PRIME.DegreeFactorization.OrbitDegree
@@ -57,9 +58,9 @@ private theorem canonical_transport (L : Type) [Field L] [NumberField L] {m n : 
     (sf : @Polynomial.IsSplittingField ℚ L _ _ A (kummerPolynomial m (8 * m * n)))
     (hm : 0 < m) (hn : 0 < n) (hc : Nat.Coprime n m) :
     ES.degreeK m n = ES.degreeK m 1 * n.totient := by
-  letI : Polynomial.IsSplittingField ℚ L (kummerPolynomial m (8 * m * n)) := by
-    rw [Subsingleton.elim A (inferInstance : Algebra ℚ L)] at sf
-    exact sf
+  rw [Subsingleton.elim A (fieldRatAlgebra L)] at sf
+  clear A
+  letI : Polynomial.IsSplittingField ℚ L (kummerPolynomial m (8 * m * n)) := sf
   exact ambient_degree L hm hn hc
 
 /-- The factorization holds for any two positive coprime moduli. -/

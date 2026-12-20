@@ -1,3 +1,4 @@
+import FRONTIER_PRIME.SplittingCriterion.RationalStructure
 import FRONTIER_PRIME.SplittingCriterion.Upper
 import FRONTIER_PRIME.SplittingCriterion.RealRoot
 import FRONTIER_PRIME.SplittingCriterion.Primitive
@@ -38,10 +39,10 @@ private theorem degree_transport (K : Type) [Field K] [NumberField K]
     (hm : 0 < m) :
     m * m.totient ≤ 2 * @Module.finrank ℚ K _ _ M ∧
       @Module.finrank ℚ K _ _ M ≤ m * m.totient := by
-  rw [Subsingleton.elim M (inferInstance : Module ℚ K)]
-  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m 1) := by
-    rw [Subsingleton.elim A (inferInstance : Algebra ℚ K)] at sf
-    exact sf
+  rw [Subsingleton.elim M (fieldRatModule K)]
+  rw [Subsingleton.elim A (fieldRatAlgebra K)] at sf
+  clear A M
+  letI : Polynomial.IsSplittingField ℚ K (kummerPolynomial m 1) := sf
   exact degree_range K hm
 
 theorem base_degree {m : ℕ} (hm : 0 < m) :

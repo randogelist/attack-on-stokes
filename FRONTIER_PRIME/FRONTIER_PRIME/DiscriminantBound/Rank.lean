@@ -1,3 +1,4 @@
+import FRONTIER_PRIME.SplittingCriterion.RationalStructure
 import FRONTIER_PRIME.DegreeFactorization.RootFields
 import FRONTIER_PRIME.DegreeFactorization.RootDegree
 import FRONTIER_PRIME.DegreeFactorization.Ambient
@@ -37,9 +38,9 @@ private theorem rank_in_ambient (L : Type) [Field L] [NumberField L]
     (sf : @Polynomial.IsSplittingField ℚ L _ _ A (kummerPolynomial m n))
     (hm : 0 < m) (hn : 0 < n) :
     ES.degreeK m n ≤ ES.degreeK m 1 * n.totient := by
-  letI : Polynomial.IsSplittingField ℚ L (kummerPolynomial m n) := by
-    rw [Subsingleton.elim A (inferInstance : Algebra ℚ L)] at sf
-    exact sf
+  rw [Subsingleton.elim A (fieldRatAlgebra L)] at sf
+  clear A
+  letI : Polynomial.IsSplittingField ℚ L (kummerPolynomial m n) := sf
   obtain ⟨ha, hu⟩ := SC.factors_split (K := L) hm hn
   obtain ⟨z, hz⟩ := DF.unit_binomial_primitive hn hu
   have hb := DF.kummer_splits_of_factors ha (DF.unit_binomial_of_dvd hn (one_dvd n) hu)
