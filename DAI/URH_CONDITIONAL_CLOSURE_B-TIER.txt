@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 12 -- Shared completions, field recognition and the W18 arithmetic inputs
+Revision: 13 -- Sparse Laguerre readings and polynomial root counts modulo primes
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,38 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 12)
+CURRENT REINSTANTIATION (REVISION 13)
+
+CORRECTION: For the URH conclusion one may separate the literal
+Dedekind sector from the search for selected Hecke labels. The
+alternative field obligation is an explicit prime estimate for
+polynomial root counts. This does not close the I02 cover or
+construct IdealRows. The W18 route with those outputs remains valid.
+
+  BX-55  A single complex linear combination of consecutive Laguerre
+         rows recovers the nearest disk zero rate at arbitrary late
+         scales. Applied to the existing model, it is equivalent to
+         SparseEnergy. See (88.1)..(88.3).
+  BX-56  For all number fields the test becomes a finite maximum over
+         monic irreducible polynomials. Only rational primes and root
+         counts modulo p occur. The principal input removes A_n.
+         The difference r_f(p)-1 remains. See (89.1)..(89.4).
+  BX-57  With the specified structural data, URH is equivalent to
+         two arithmetic tests G and K. With the W18 field and lift
+         inputs, G alone suffices. See (90.1).
+  BX-58  A fixed Euler logarithm comparison allowing finite local
+         deletions supplies I02 without exact ideal rows.
+  BX-59  A zero-free example shows why WeightedLower need not
+         follow from the abstract Completed and Polar hypotheses.
+
+Working targets: Section 90 for the two routes, Section 89 for the
+prime formula and Section 92 for the corresponding Lean sources.
+The new deductions are on paper. The prime bounds and the selected
+realizations remain open. No new native evidence is added to W18.
+The 22 indexed jobs, 820 reports, 606 distinct qualified names and
+seven open R_IMAGE records in Section 31 retain their earlier scope.
+
+RETAINED REINSTANTIATION (REVISION 12)
 
 CORRECTION: On the registered route, exact ideal rows follow before
 the prime estimate. Encoding.strip excludes a marked zero at 1.
@@ -5084,7 +5115,7 @@ Remaining gap:
   The Euler route needs the selected standards, their Grand mark implications, good-prime matches and higher-power bounds. At a fixed cutoff d = 3 also supply the reflected source marks for Re s <= 1/3.
   The place test derives the higher-power bound from the individual local systems. The selected identifications, two trace matches, completion data and Grand implications remain open.
   The finite local degree route replaces reflection by degree bounds d,e and agreement of traces through max(d,e) at all sufficiently large primes. It still needs the actual selected realizations, uniform estimates at exceptional primes and labelled Grand implications.
-Evidence: W05, W07, W10 and W11. Direct reports include selected_hecke_cover, selected_log_cover, selected_finite_cover and selected_joint_orders. See 68.1 and D01..D07, D11..D18. The selected comparisons are open. W13 prints the Euler, place and Newton applications in D59..D64. See 69.1. W15 D110..D112 retain the Hecke-to-Grand part of h with the samples for D. BX-49 gives the first comparison in (80.1) with the actual V_g. W18 D156 obtains the cover from D171..D173, including the actual right product and label match.
+Evidence: W05, W07, W10 and W11. Direct reports include selected_hecke_cover, selected_log_cover, selected_finite_cover and selected_joint_orders. See 68.1 and D01..D07, D11..D18. The selected comparisons are open. W13 prints the Euler, place and Newton applications in D59..D64. See 69.1. W15 D110..D112 retain the Hecke-to-Grand part of h with the samples for D. BX-49 gives the first comparison in (80.1) with the actual V_g. W18 D156 obtains the cover from D171..D173, including the actual right product and label match. BX-57 keeps h1. D156 is one possible source.
 
 WX_RECORD WX-I02
 Profile: R_IMAGE
@@ -5105,7 +5136,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
-Evidence: W09 scope checks and W10..W11 direct reports for selected_h2. W10 also prints selected_grid_h2 and SampledLifts.hecke_of_products. See 68.2 and D04..D15. No selected Euler or grid witness is supplied. W13 adds the reduced and moment routes D65..D68. See 69.1. W15 D110..D112 share h across the covers. W16 D115..D116 give the mean and point alternatives. BX-49 gives the second comparison in (80.1) with the same H_L. W18 D161..D164 give pole recognition and the exact cover. BX-51 supplies NoOne from D178 before the arithmetic test. BX-52 gives an alternative to the fit if the local and residue bounds can be proved.
+Evidence: W09 scope checks and W10..W11 direct reports for selected_h2. W10 also prints selected_grid_h2 and SampledLifts.hecke_of_products. See 68.2 and D04..D15. No selected Euler or grid witness is supplied. W13 adds the reduced and moment routes D65..D68. See 69.1. W15 D110..D112 share h across the covers. W16 D115..D116 give the mean and point alternatives. BX-49 gives the second comparison in (80.1) with the same H_L. W18 D161..D164 give pole recognition and the exact cover. BX-51 supplies NoOne from D178 before the arithmetic test. BX-52 gives an alternative to the fit if the local and residue bounds can be proved. BX-58 gives the literal cover under (90.3). The alternative test K in BX-57 supplies the field line law without asserting I02.
 
 WX_RECORD WX-I03
 Profile: R_IMAGE
@@ -5127,7 +5158,7 @@ Available composition:
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.
-Evidence: W06 prints mixedProduct_value and mixed_zero_cover. W11 imports the complete-level and pointwise routes. See 68.3 and D19..D28. The selected containing lists remain open. W13 prints the two DirichletModel applications in D69..D72. See 69.1. W15 D110..D112 still take MixedSupply. W16 D117..D120 give a separate classification under DirichletModel. W17 D142..D153 separate the BlockModel cover from the literal product. Section 80.5 gives a sufficient identification test. W18 D170 takes OtherZeros for the pointwise route. D169 takes MixedSupply. Neither constructs the selected product.
+Evidence: W06 prints mixedProduct_value and mixed_zero_cover. W11 imports the complete-level and pointwise routes. See 68.3 and D19..D28. The selected containing lists remain open. W13 prints the two DirichletModel applications in D69..D72. See 69.1. W15 D110..D112 still take MixedSupply. W16 D117..D120 give a separate classification under DirichletModel. W17 D142..D153 separate the BlockModel cover from the literal product. Section 80.5 gives a sufficient identification test. W18 D170 takes OtherZeros for the pointwise route. D169 takes MixedSupply. Neither constructs the selected product. BX-57 still requires OtherZeros.
 
 WX_RECORD WX-I04
 Profile: R_IMAGE
@@ -5143,7 +5174,7 @@ Available composition:
 Dependencies: RI-01, RI-02, BX-22, J-06, J-22, J-27
 Remaining gap:
   Full readout construction is no longer required in R_IMAGE. Reflection itself is not a field of RHFamilyData or LanglandsFamily.
-Evidence: W08 and W10 print selected_reflection_of_sides. W11 uses reflection inside both joint routes. W12 prints the stronger selected_h4_of_euler. See 68.4, D16 and D29..D31. The actual marked completions remain open. W13 adds growth and cluster estimates D73..D75. See 69.1. W15 D110..D112 require the actual D. W16 D121..D122 cover local recognition and the principal comparison. See the direct test in Section 75. BX-47 uses D and LocalEuler. BX-50 explains why the marked completion and its factor still require identification. W18 D159 supplies reflection from D171, including the exact mark equivalence and functional equation.
+Evidence: W08 and W10 print selected_reflection_of_sides. W11 uses reflection inside both joint routes. W12 prints the stronger selected_h4_of_euler. See 68.4, D16 and D29..D31. The actual marked completions remain open. W13 adds growth and cluster estimates D73..D75. See 69.1. W15 D110..D112 require the actual D. W16 D121..D122 cover local recognition and the principal comparison. See the direct test in Section 75. BX-47 uses D and LocalEuler. BX-50 explains why the marked completion and its factor still require identification. W18 D159 supplies reflection from D171, including the exact mark equivalence and functional equation. BX-57 uses D159 for the image route.
 
 WX_RECORD WX-I05
 Profile: R_IMAGE
@@ -5159,7 +5190,7 @@ Available composition:
 Dependencies: RI-01, RI-02, BX-15, BX-17, J-08
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
-Evidence: W11 imports the standalone WX05 reflection and order results and prints the joint order roots. See 68.5 and D32..D44. Individual WX05 reports are distinguished from joint reports. The selected witnesses remain open. W13 adds compact recovery from Euler data D76..D78. See 69.1. W15 D110..D112 use OrderCase. W16 D124 accepts an independent sampled reflection for marked motives. Section 74.2 identifies the fixed-field content. W18 D180 uses the two branches of each OrderCase. Its per-motive witnesses remain inputs.
+Evidence: W11 imports the standalone WX05 reflection and order results and prints the joint order roots. See 68.5 and D32..D44. Individual WX05 reports are distinguished from joint reports. The selected witnesses remain open. W13 adds compact recovery from Euler data D76..D78. See 69.1. W15 D110..D112 use OrderCase. W16 D124 accepts an independent sampled reflection for marked motives. Section 74.2 identifies the fixed-field content. W18 D180 uses the two branches of each OrderCase. Its per-motive witnesses remain inputs. BX-57 uses the actual OrderCase witnesses.
 
 WX_RECORD WX-I06
 Profile: R_IMAGE
@@ -5181,7 +5212,7 @@ Available composition:
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-42, BX-43, J-11..J-19, L-01..L-07, M-01..M-17, N-01..N-32
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
-Evidence: W01 and W04 give checked arithmetic receivers. W04 prints the residual conversion and both GrandImage constructors. W10..W11 use GI as input. See 68.6, Section 70 and D45..D58. W13 prints the window equivalence and two-reading route in D79..D100, including GrandImage.of_probes. See 69.1. W15 D101..D114 check the two readings, character and cell routes. W16 D125..D141 cover BX-42 and the weighted alternative. Start at (73.1)..(73.4) for a prescribed subtraction. BX-47 derives the averaged Mellin identity with fixed pole normalization. BX-48 gives fourth-power samples under EulerLog. Section 80.4 gives an optional model construction with explicit boundary and pole hypotheses. W18 D154 supplies MellinMatch from Completed and Polar. D155 takes the weighted bound. D167 yields the image with P, Encoding and Residual. D165 bypasses the image by testing all g. BX-53 and BX-54 are paper alternatives with their stated scopes.
+Evidence: W01 and W04 give checked arithmetic receivers. W04 prints the residual conversion and both GrandImage constructors. W10..W11 use GI as input. See 68.6, Section 70 and D45..D58. W13 prints the window equivalence and two-reading route in D79..D100, including GrandImage.of_probes. See 69.1. W15 D101..D114 check the two readings, character and cell routes. W16 D125..D141 cover BX-42 and the weighted alternative. Start at (73.1)..(73.4) for a prescribed subtraction. BX-47 derives the averaged Mellin identity with fixed pole normalization. BX-48 gives fourth-power samples under EulerLog. Section 80.4 gives an optional model construction with explicit boundary and pole hypotheses. W18 D154 supplies MellinMatch from Completed and Polar. D155 takes the weighted bound. D167 yields the image with P, Encoding and Residual. D165 bypasses the image by testing all g. BX-53 and BX-54 are paper alternatives with their stated scopes. BX-55 tests D80 directly on the residual range. BX-59 rules out a converse to the abstract weighted implication in this generality.
 
 WX_RECORD WX-I07
 Profile: R_IMAGE
@@ -5196,7 +5227,7 @@ Available composition:
 Dependencies: RI-01, RI-02, RI-07, RI-08, BX-17, BX-19..BX-22, J-07, J-08, L-07..L-10
 Remaining gap:
   The shared route still needs detection at the selected motivic marks and the Grand certificate. Objects outside it need their own transfer and exclusion. No surjectivity or inverse encoding is required.
-Evidence: W04 prints the separate-model assembly. W10 prints the shared pointwise root. W11 prints both order roots and both pointwise roots. See 68.7, D37..D44, D56..D58 and D17..D18. Actual detection and the underlying image are open. W13 prints the shared applications D98 and D99. See 69.1. W15 D109..D112 reuse the Grand image for the motivic argument with OrderCase. W16 D123 gives a separate readout implication. The pointwise paper alternative is in Section 74.3. W18 D170 takes OrderCase for every motive. D180 uses signed-order detection and the Dedekind line law. It does not construct an independent motivic image.
+Evidence: W04 prints the separate-model assembly. W10 prints the shared pointwise root. W11 prints both order roots and both pointwise roots. See 68.7, D37..D44, D56..D58 and D17..D18. Actual detection and the underlying image are open. W13 prints the shared applications D98 and D99. See 69.1. W15 D109..D112 reuse the Grand image for the motivic argument with OrderCase. W16 D123 gives a separate readout implication. The pointwise paper alternative is in Section 74.3. W18 D170 takes OrderCase for every motive. D180 uses signed-order detection and the Dedekind line law. It does not construct an independent motivic image. BX-57 reuses signed detection on the same literal fields.
 
 Migration from the retained readout profile:
 
@@ -11880,6 +11911,605 @@ The new paper deductions stop at explicit comparisons. A proof of
 the selected realization inputs or of the universal arithmetic
 estimates has not been supplied. The checked result is conditional.
 No evidence is transferred from W18 to BX-51..BX-54.
+
+Active profile R_IMAGE. Open suppliers WX-I01 through WX-I07.
+
+88. ONE COMPLEX READING ON AN ARBITRARILY SPARSE SEQUENCE
+---------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-55
+Title: Recover the nearest zero radius from one short linear combination
+Status: Complete paper theorem, including truncation and positive batches
+Dependencies: Cauchy's estimate, D48, D80, the continuation and tail in P
+
+88.1 The finite operation
+
+Let F be holomorphic on |w|<1 with F(0) nonzero. Write
+  t_n = [w^(n-1)] F'(w)/F(w),   n>=1.
+The index of the corresponding Lean coefficient is n-1. Set R=1
+if F has no disk zero. Otherwise R is the least zero modulus.
+Use any complex row a_n such that for every b>1 some C_b gives
+|a_n-t_n|<=C_b b^n for all n. We call such differences subexponential.
+
+For N>=2 let m=floor(sqrt(log N)), d=m^2+m and define
+  P_N(z) = ((1+z)/2)^(m^2) ((1+i z)/2)^m = sum_{j=0}^d u_{N,j} z^j,
+  B_N(a) = sum_{j=0}^d u_{N,j} a_{N+j}.                            (88.1)
+
+These weights are universal, independent of all zeros and coefficients.
+The sum of their absolute values is at most 1 by the binomial theorem.
+The following is an ordinary limit.
+
+  lim_{N to infinity} log(1+|B_N(a)|)/N = -log R.                 (88.2)
+
+The same conclusion holds for a fixed positive real linear combination
+of finitely many logarithmic derivative rows, with R the smallest
+radius in the list. One can first take real parts of all input rows.
+The final linear combination still has complex weights. This uses
+one complex observation, equivalently two real components. It does
+not assert an equivalence with a single one-sided real observation.
+
+88.2 Proof
+
+A subexponential perturbation stays subexponential after (88.1),
+because d=O(log N) and |B_N(error)|<=C_b b^(N+d) for every b>1.
+If R=1, Cauchy's estimate on each smaller circle gives (88.2).
+
+Suppose R<1. Isolate the finitely many nearest zeros w_a. Choose
+R<r<1 so there are no other zeros on or inside the circle of radius r.
+In a positive batch combine the multiplicities with their weights.
+Subtract the principal parts M_a/(w-w_a), M_a>0, and apply Cauchy's
+estimate to the holomorphic remainder. With z_a=1/w_a we get
+
+  t_n = -sum_a M_a z_a^n + O_r(r^(-n)),
+  B_N(t) = -sum_a M_a z_a^N P_N(z_a) + O_r(r^(-N-d)).
+
+All |z_a| equal 1/R>1. Neither factor in P_N vanishes there. Among
+these distinct points choose one maximizing |1+z_a|, breaking ties
+by maximizing |1+i z_a|. This is unique. The squared moduli on that
+circle equal 1+R^(-2)+2 Re z and 1+R^(-2)-2 Im z respectively.
+The first choice fixes the real part and the second fixes the imaginary
+part. Every loser in the first comparison has ratio to the winning
+weight bounded by exp(-c m^2+O(m)). A loser only in the second has
+ratio exp(-c m). There are finitely many competitors.
+
+At the winner log|P_N(z_a)|=O(m^2+m) in absolute value. Its contribution
+therefore has modulus exp(-N log R+o(N)). The analytic error and the
+row perturbation are exponentially smaller, using 1<b<1/R for the
+latter. This proves (88.2), even when several nearest zeros have the
+same modulus. For real parts replace the meromorphic derivative G by
+(G(w)+conjugate(G(conjugate w)))/2. Conjugate poles are added with
+positive residues, so the least radius stays the same.
+
+In particular, at ANY prescribed increasing sequence N_l tending to
+infinity, infinitely many successes at arbitrarily small exponential
+rates suffice. Precisely, for each eta>0 and each l_0 there is l>=l_0
+with |B_{N_l}(a)|<=exp(eta N_l). An equivalent condition is a zero
+lower limit of the logarithmic statistic in (88.2) along that sequence.
+The indices used at one stage lie in [N,N+O(log N)]. Unlike Section 38,
+the last index is independent of the number of equimodular zeros.
+The underlying prime cutoff is still exponential in N.
+
+88.3 Application to the registered model
+
+Fix S, P : PrimeCayleyContinuationInputs S and a model datum D.
+Use exactly
+  F=P.continuation.regularized D,
+  a_n=finitePrimeLaguerre S D (n-1).
+
+continuation_taylor_eq and P.exponentialTail bound the error by
+C_D (677/1000)^(n-1). The sign, the shift by one, the factor 5 and
+the varying floor(exp(4(n-1))) cutoff agree with the source. Hence
+
+    liminf_l log(1+|B_{N_l}(a)|)/N_l = 0
+      iff F has no disk zero
+      iff SparseEnergy (finitePrimeLaguerre S D).                  (88.3)
+
+The last step is D80. A finite batch with positive weights works
+for every member simultaneously. Infinite sums and uncontrolled
+cancellation of signed residues are outside the assertion.
+
+If e : Encoding A S is given, apply (88.3) only to D=e.encode g for
+which NOT (RegularRight (S.standardL D) AND AfterRemoval (S.standardL D)).
+D182 supplies UnitMatch from the germ. Its diskMatch with e.strip
+and (88.3) give GrandImage.of_diskMatch, D53. Reflection D159 then
+gives the Grand line law by D55. Conversely the Grand line law gives
+SparseEnergy for every encoded g via UnitMatch.energy_iff_line P.
+Thus this residual test is an exact equivalence with the Grand line
+law under A,P,e. There is no need to derive WeightedLower or even
+to choose Polar for this step. The other suppliers remain separate.
+
+89. THE LITERAL DEDEKIND SECTOR FROM ROOT COUNTS MODULO PRIMES
+--------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-56
+Title: A uniform finite maximum for all number fields
+Status: Complete paper equivalence over the classical inputs below
+Dependencies: BX-55, Dedekind zeta theory, Dedekind factorization,
+              Hadamard factorization, Stirling's formula and Cauchy estimates
+
+89.1 The arithmetic target
+
+Let F_N be the set of monic irreducible integer polynomials f of
+degree 1 through N with coefficients of absolute value at most N.
+Put
+  d=deg f,  D_f=|disc f|,  W_f=d(1+log D_f),
+  r_f(p)=number of distinct roots of f modulo p.
+
+Use D_f=1 for degree one. All logarithms are natural. Write
+  X_n=floor(exp(4(n-1))),
+  L_k(x)=sum_{j=0}^k (-1)^j binom(k+1,j+1) x^j / j!,
+the generalized Laguerre polynomial of parameter one. Form the
+principal row and the difference row
+
+  A_n = 1-(-3/2)^n
+         -5 sum_{p<=X_n} (log p) p^(-3) L_{n-1}(5 log p),
+
+  D_n(f) = -5 sum_{p<=X_n} (r_f(p)-1) (log p) p^(-3)
+                                           L_{n-1}(5 log p).        (89.1)
+
+These sums use rational primes only. No unknown pole, infinite Euler
+product, number-field zero or selected label occurs in their definitions.
+Using the same B_N as (88.1) define
+
+  M_N = max_{f in F_N} |B_N(D(f))| / W_f,
+  Y_N = max( |B_N(A)|, M_N ).                                      (89.2)
+
+For any prescribed increasing sequence N_l tending to infinity the
+following statements are equivalent.
+
+  (i)   All nontrivial Dedekind zeta zeros of all number fields lie
+        on Re s=1/2.
+  (ii)  Y_N = O(N log(2N)) with one absolute implied constant.
+  (iii) liminf_l log(1+Y_{N_l})/N_l = 0.                           (89.3)
+
+Equivalently, (i) holds iff RH holds for the Riemann zeta function
+and the same lower-limit test holds for M_N alone. A finite maximum
+here involves many polynomials. This is a finite arithmetic criterion
+at each scale, with no assertion of practical enumeration speed.
+
+89.2 Matching a single polynomial
+
+For K=Q[x]/(f), let Delta_K be its absolute field discriminant. Use
+the classical simple pole, meromorphic continuation and functional
+equation of zeta_K, and the classical entire completion of order one.
+These are mathematical inputs. The bare Lean type DedekindContinuation
+does not by itself provide all these facts. Uniqueness on the connected
+complement of 1 identifies each literal representative with zeta_K.
+
+There is no zero on Re s=1. Indeed, for real x>1 the Euler product
+and 3+4 cos y+cos(2y)>=0 imply
+  zeta_K(x)^3 |zeta_K(x+it)|^4 |zeta_K(x+2it)| >= 1.
+For t nonzero, a zero at 1+it would force the product to tend to zero.
+At 1 use the nonzero residue after removing the simple pole.
+
+Write phi(w)=3+5w/(1-w), U_K(s)=(s-1) zeta_K(s) with removable value
+at 1. Let t_{K,n} be the coefficient of w^(n-1) in the logarithmic
+derivative of U_K(phi(w)) with respect to w. We first prove the
+unconditional uniform error bound
+
+  |t_{K,n} - A_n - D_n(f)| <= C W_f n.                             (89.4)
+
+The pole factor is phi(w)-1=2(1+(3/2)w)/(1-w). Its logarithmic
+derivative contributes 1-(-3/2)^n. The logarithm of the Euler product
+gives coefficients
+  v_K(p^j) = (log p) sum_{P|p, f_P divides j} f_P <= d log p
+where f_P is the residue degree. At j=1 this is r_K(p) log p with
+r_K(p) the number of degree-one prime ideals. The chain rule gives
+the minus sign and factor 5 by
+  (1-w)^(-2) exp(-x w/(1-w)) = sum_{k>=0} L_k(x) w^k.
+The expansions are absolutely convergent near zero.
+
+First bound all j>=2 terms before taking coefficients. For sigma>1/2,
+  sum_{p,j>=2} |v_K(p^j)| p^(-j sigma)
+    <= C d sum_p (log p) p^(-2 sigma)
+    <= C' d /(2 sigma-1).
+Use the geometric series and the bound -zeta'/zeta(u)=O(1/(u-1))
+on the real axis u>1. The latter follows from the pole at one,
+continuity on compact subintervals and exponential decay at infinity.
+For sigma=Re phi(w),
+  2 sigma-1 = 5(1-|w|^2)/|1-w|^2,   |phi'(w)|=5/|1-w|^2.
+The derivative after composition is bounded by C d/(1-|w|^2).
+Use Cauchy's estimate at radius r=1-1/(n+1), so r^(-(n-1))<=e.
+The total higher-power coefficient is O(d n).
+
+For p not dividing D_f, Dedekind factorization gives r_f(p)=r_K(p).
+Indeed the index of the monogenic order divides the discriminant
+in the required prime support, and distinct linear factors account
+for residue degree one. At the bad primes use |r_f(p)-r_K(p)|<=d.
+The uncomposed derivative discrepancy on Re s>1/2 is bounded by
+d sum_{p|D_f} log p <= d log D_f. For the Cauchy integral use the
+average of |phi'| on the circle, equal to 5/(1-r^2) by the geometric
+series. Thus the bad primes cost O(d n log D_f). This argument
+retains every bad prime in the finite formula using its actual root count.
+
+Finally truncate the first-prime row with weights r_f(p)<=d.
+On |w|=1/2 we have Re phi(w)>=4/3 and |phi'(w)|<=20. For p>X_n
+use p^(-4/3)<=exp(-(n-1)) p^(-13/12). The remaining log-weighted
+sum converges. Cauchy's estimate gives O(d (2/e)^(n-1)). This proves
+(89.4) for all n>=1, including the empty first cutoff.
+
+89.3 Uniformity over the growing family
+
+For necessity of (ii) a separate bound for each fixed field would
+be insufficient. Here is a uniform one. Assume (i). Let
+  Xi_K(s)=s(s-1) Delta_K^(s/2) Gamma_R(s)^r1 Gamma_C(s)^r2 zeta_K(s)
+up to a nonzero constant, with the usual real and complex gamma
+factors and signature (r1,r2). Then Xi_K(1/2+z) is even of order one.
+By Hadamard factorization its paired product is
+  C z^m product_{gamma>0} (1+z^2/gamma^2),
+where m is the order at the center, ordinates are counted with
+multiplicity and the sum of inverse squares converges. Pairing cancels
+the exponential factors of genus one, and evenness removes the linear
+exponential. This use of (i) is solely for the necessary upper bound.
+
+For a zero rho on the line put alpha=(rho+2)/(rho-3). Then |alpha|=1
+and |1-alpha|^2=25/(25/4+gamma^2), gamma=Im rho.
+A conjugate pair contributes 2-2 Re(alpha^n) to the logarithmic
+Taylor coefficient of Xi_K composed with phi. The central zero
+contributes m(1-(-1)^n). The pair expression lies between zero and
+min(4,n^2 |1-alpha|^2), hence is at most C n^2/(n^2+gamma^2).
+Termwise calculation follows from local normal convergence of the
+paired logarithmic derivatives near 3. Evaluating the same product
+at s=1/2+n gives
+
+  m + sum_{gamma>0} 2 n^2/(n^2+gamma^2)
+      = n Xi_K'(1/2+n)/Xi_K(1/2+n)
+      <= C n (log Delta_K + d log(2n)).
+
+For the inequality use the two rational factors, the conductor,
+Stirling's bound for the gamma derivatives and zeta_K'/zeta_K<=0
+on this real ray. Here n>=1, so it stays away from the pole.
+
+To recover t_{K,n} remove s, the conductor and the gamma factors.
+Their logarithmic derivatives in s are bounded by
+C(log Delta_K + d log(2+|s|)) on Re s>=1/2. Stirling is uniform
+there and the remaining compact part contains no gamma pole. On the
+circle used in 89.2 we have |phi|<=3+5n. Apply the Cauchy integral
+with the same average of |phi'| to obtain
+
+  |t_{K,n}| <= C n (log Delta_K + d log(2n)).
+
+Since Delta_K divides D_f, (89.4) implies
+  |A_n+D_n(f)| <= C W_f n log(2n)
+uniformly in f. The polynomial x represents Q and gives D_n(x)=0.
+Subtract this principal bound and use W_f>=1, the coefficient norm
+of B_N at most 1 and N+j=N+O(log N). This proves (ii).
+
+89.4 Sufficiency, and exactly what AHVRPNT could remove
+
+Statement (ii) implies (iii). Conversely fix any number field K.
+An integral primitive generator has a monic irreducible polynomial f,
+eventually in every F_N. Along the successful subsequence of (iii),
+  |B_N(A+D(f))| <= (1+W_f) Y_N.
+By (89.4) the difference from the exact logarithmic row is
+subexponential. Apply (88.2) with F=U_K composed with phi. Thus
+U_K has no zero on Re s>1/2. Functional reflection gives (i).
+There is no exchange of an infinite maximum with a limit.
+
+An independent right exclusion for the principal completion supplies
+the bound for B_N(A) by the degree-one case of 89.3. In particular
+one can use the q=1 instance of the sharp AHVRPNT chain in Section 60
+with its stated cancellations and detector. In that case only M_N
+remains in (89.3). The term r_f(p)-1 is still present. For f=x^2+1 it
+equals the primitive character modulo 4, including at 2. In general
+it is a permutation-character difference at good primes, with no
+general reduction to characters of the rational residue group here.
+Thus a principal or primitive-character theorem alone is not being
+used as a proof of (89.3).
+
+90. URH WITH TWO ARITHMETIC TESTS AND NO SELECTED FIELD LABEL
+-------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-57
+Title: Separate the literal field estimate from the residual Grand estimate
+Status: Complete conditional paper equivalence for the URH conclusion
+Dependencies: BX-55..BX-56, D53, D55, D156, D159, D182,
+              WX03.canonical_iff_of_cover and the signed-order argument in D180
+
+90.1 Exact assumptions
+
+Keep the same URH family. Assume A : Completions, a model S with
+P : PrimeCayleyContinuationInputs S and e : Encoding A S. Assume
+  h1      the selected Hecke-to-Grand zero cover,
+  hz      WX03.OtherZeros on the selected finite-Hecke family,
+  orders  one WX05.OrderCase m per selected motive.
+For h1 one can use D156 if the W18 lifts are available. No such
+lift is needed for the separate field estimate. The classical
+Dedekind results of Section 89 are explicit background inputs.
+Fix any increasing unbounded sequence N_l of positive integers.
+
+Under these hypotheses, URH is equivalent to the conjunction
+
+  G. For every selected residual g in 88.3,
+     liminf_l log(1+|B_{N_l}(a_g)|)/N_l=0,
+     a_{g,n}=finitePrimeLaguerre S (e.encode g) (n-1).
+
+  K. liminf_l log(1+Y_{N_l})/N_l=0.                               (90.1)
+
+G needs no uniformity across g. For K it suffices to replace Y by M
+if the principal line law is independently supplied. The chosen
+subsequences of successful readings may differ.
+
+Proof. From G construct the image using D53 as in 88.3. Apply D159
+and D55 to obtain the Grand line law. The cover h1 gives the general
+Hecke line law. From K apply BX-56 to every literal representative.
+This handles both Dedekind tags since the selected Dedekind family
+is literal. Use WX03.cover_iff_other_zeros to obtain finite-Hecke
+coverage and restrict the literal line law along that cover.
+
+For a motive, choose the SignedOrders object supplied by its case.
+At a marked point with nonzero signed order, detected gives a zero
+of its literal field at the same point, which forces real part 1/2.
+In the right-detection branch this excludes every right mark, and
+the supplied reflection excludes left marks. The off-line branch
+excludes off-line marks directly. The original and Dirichlet tags
+follow from literal_dirichlet_line. This is the tag split in
+WX03.canonical_iff_of_cover, supplying the Dedekind law directly in
+the place where that proof would use h2. We do not apply a theorem
+with a missing hypothesis.
+
+Conversely, restrict URH to the Grand and literal Dedekind summands.
+Apply UnitMatch.energy_iff_line and BX-55 for G, and BX-56 for K.
+Every number field has its usual representative by the classical
+continuation theorem, so this also proves the required uniform bound.
+
+This route does not use a selected label L_K, Approx, a clearing root
+at 1, any Polar, or WeightedLower. It pays for field recognition with
+an independent all-field estimate. It obtains URH, not the extra
+IdealRows and I02 outputs of D170. The seven R_IMAGE supplier records
+are deliberately preserved. A proof of (90.1) would still need the
+actual objects and comparisons in the first paragraph.
+
+90.2 Direct alternatives and comparison with W18
+
+If FieldRows r p and the genuine shared lifts are already available,
+drop test K entirely. Given G, use D183 and D180 after D53, D159 and
+D55. Conversely URH gives G as above. With A,r,p,fields,P,e,hz,orders
+fixed, the single residual test G is therefore equivalent to URH.
+D164 and D163 also recover the additional ideal and cover conclusions
+by BX-51. This proof replaces the weighted argument in D170 using
+D53. It does not derive (83.1) to pass it into D170.
+
+If the auxiliary model is unavailable but A and p are given, put
+alpha_beta=(beta+2)/(beta-3) and use, for every selected g,
+
+  a_{g,n} = -sum_{beta in C_g, Re beta>1/2} alpha_beta^n
+    -5 sum_{2<=m<=X_n} c_g(m)(log m) m^(-3) L_{n-1}(5 log m).        (90.2)
+
+A linear polar factor contributes 1-alpha_beta^n before discarding
+bounded terms. The omitted factors with Re beta<=1/2 have |alpha|<=1.
+The analytic unit has holomorphic logarithmic derivative on the disk
+after composition, hence subexponential Taylor coefficients. The
+Euler tail is O_g((2/e)^(n-1)) by the circle in 89.2 and convergence
+of sum |c_g(m)| log(m) m^(-13/12), a consequence of EulerLog.
+Thus (88.2) applies to V_g composed with phi. The result is equivalent
+to the Grand line law by exact marks and reflection. This all-g test
+can replace G for the URH conclusion. It retains all prime powers
+unless an independent higher-power estimate is proved.
+
+90.3 A different way to recover the actual I02 cover
+
+STRENGTH_BX_RECORD BX-58
+Title: A comparison of Euler logarithms allowing finite omissions
+Status: Complete paper implication. The selected comparisons are open.
+Dependencies: D172, WX01.OmitsFactors and the literal Euler product
+
+If the cover itself is wanted, take the genuine lifts r. For each
+represented field K choose a selected label L with g=g(L) and
+let d_K be the log zeta_K coefficients in 84.3. It suffices that
+
+  E(X)=sum_{2<=n<=X} (c_g(n)-d_K(n)) = O_{K,L,eps}(X^eps)
+                                for every eps>0.                   (90.3)
+
+Indeed the difference series D(s)=s integral_1^infinity E(x)x^(-s-1)dx
+is holomorphic on Re s>0 by local normal convergence. On Re s>1
+the standard row F equals zeta_K exp D. Both sides are holomorphic
+on the connected half-plane with 1 and the possible exceptional
+point of F removed. Continue the identity into the open strip.
+Every omission factor 1-alpha q^(-s) has modulus bounded away from
+zero at each such point because |alpha|<=1 and q>1. The selected
+value and the literal continuation thus have the same strip zeros,
+giving I02 with the same L at all points of that field.
+
+Deleting finitely many tempered local factors is included. Each
+factor 1-alpha q^(-s) changes the logarithmic row by -alpha^k/k at
+q^k. Its absolute partial sum is O(1+log log(3X)). More generally
+(90.3) changes the log-weighted partial sums by O_eps(X^eps log X)
+by partial summation. With the same subtraction it preserves (83.1)
+in both directions by the Lipschitz bound and averaging. Exact ideal
+coefficients of the original row are not a consequence. For example
+(1-2^(-s)) zeta(s) omits all even coefficients.
+
+If only URH is wanted, the weaker E(X)=O_eps(X^(1/2+eps)) gives the
+identity on Re s>1/2. With h1 and the Grand line law any literal
+right-hand strip zero would yield a forbidden Hecke mark. Classical
+Dedekind reflection rules out left zeros. This is a second way to
+supply the field law in 90.1. It still requires a selected comparison.
+
+For the actual cover, one intermediate bound also suffices once the
+Grand line law is proved. Assume E(X)=o(sqrt X/log X). For fixed t,
+  |D(1/2+delta+it)|=o(log(1/delta)) as delta decreases to zero.
+Split the integral at a large fixed cutoff and bound the tail by
+an arbitrarily small multiple of integral x^(-1-delta)/log x dx,
+which is O(log(1/delta)) there by the substitution y=log x. At a
+point rho=1/2+it the real part of D(rho+delta) equals
+  (ord_rho F - ord_rho zeta_K) log delta + O(1).
+The orders must coincide. Since all field zeros are on the line by
+the preceding argument, I02 follows. The square-root-plus-epsilon
+bound alone gives no such control of boundary orders.
+
+91. WHY THE WEIGHTED TEST CAN BE STRICTLY STRONGER
+--------------------------------------------------
+
+STRENGTH_BX_RECORD BX-59
+Title: A zero-free completion can fail WeightedLower
+Status: Complete abstract counterexample on paper
+Dependencies: The prime number theorem on [X,2X], finite linear algebra
+              and the definitions Completed, Polar and WeightedLower
+
+The implication from WeightedLower in W18 is sound. A converse for
+the abstract interface would be false. The following construction
+keeps V=1, with empty marks, empty pole list, coefficients supported
+only on primes and |c(p)|<=1.
+
+For every sufficiently large X=4^j set m=ceil(log X) and
+M=floor(X/(20 log^2 X)). By the ordinary PNT, [X,2X] contains at
+least (2m+5)M primes. Use that many in order. Alternate unused groups
+of M primes with m+2 active groups of M primes, starting and ending
+with an unused group. On the i-th active group set c(p)=b_i real,
+and set c=0 elsewhere. Solve the homogeneous equations on this block
+
+  sum_p c(p) log^r(p/X)=0,   0<=r<m,
+  sum_p p log(p) c(p)=0.
+
+There are m+1 constraints on m+2 unknowns. Choose a nonzero solution
+and normalize max |b_i|=1. The constraints at r=0,1 give
+sum c(p) log p=0 as well. A simultaneous sign change is allowed.
+
+Each block F_X(s)=sum c(p)p^(-s) has on |s|<=R the bound
+  |F_X(s)| <= C_R X^(1+R) (R log 2)^m/m!
+by expanding exp(-s log(p/X)) through degree m-1. Since m>=log X,
+the factorial dominates every fixed power of X, and these bounds
+are summable over the geometric blocks. Thus F=sum F_X is entire
+and is the absolutely convergent Euler logarithm on Re s>1.
+Take the finite part exp F, the factor and polar unit exp(-F), no
+poles and V=1. The functional equation holds with sign 1. This gives
+the stated abstract Completed and Polar regardless of the block signs.
+
+To choose the signs write H(x)=sum_{p<x}(x-p)c(p) log p. A finished
+block contributes exactly zero thereafter by the two weighted moment
+identities. Thus in [X,2X] only the current block matters. Across an
+active group with |b_i|=1 the slope changes by at least M log X.
+On at least one adjacent empty gap |slope|>=M log X/2. Each such
+gap has length at least M because it contains M unused primes.
+On a segment of length M of that gap the function is affine. At an
+endpoint its absolute value is at least M^2 log X/4 if the slope has
+the minimum stated size, or at least |slope| M/2 in general. On the
+adjacent quarter segment it has constant sign and magnitude at least
+M^2 log X/8. Choose the sign of this block to make it negative there.
+
+At a constant multiple of M integer cutoffs N we therefore have
+T(N)_- = [ -H(N)/N ]_+ >= c M^2 log X/X for an absolute c>0.
+The contribution to (83.1) is at least a constant multiple of
+  M^3 log X / X^(5/2+eps)  comparable to  X^(1/2-eps)/log^5 X.
+This diverges over the blocks for 0<eps<1/2. In contrast (90.2)
+has zero exponential rate because V has no zeros. The example uses
+the freedom of the analytic unit. It does not purport to represent
+a selected arithmetic object or a classical gamma factor. It rules
+out deducing the W18 input from the line law by those definitions
+alone, even if the entire completed function has finite order.
+
+92. PROJECT ENDPOINTS AND EVIDENCE FOR REVISION 13
+---------------------------------------------------
+
+Static source comparison at 80822da4cd024c6412cd5919dcc9b81fd60f4eba.
+The selected W18 main and spine match their checked versions. The
+following links identify source definitions and implications used
+in Sections 88..91. They are not new axiom reports. Keep the native
+ledger and the printed-declaration index through W18, including the
+distinct statement and print-command links.
+
+https://github.com/randogelist/attack-on-stokes/blob/9dd476368d5fc1192084362a7411c0751932aff6/DAI/URH_WX_LEAN_PASS_INDEX.json
+https://github.com/randogelist/attack-on-stokes/blob/9dd476368d5fc1192084362a7411c0751932aff6/DAI/URH_WX_NATIVE.md
+https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666
+
+92.1 Arithmetic row, continuation and residual image
+  primeCayley
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L68
+  finitePrimeLaguerre
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L102
+  ExponentialTail
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L123
+  PrimeCayleyContinuationInputs
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73
+  continuation_taylor_eq
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean#L61
+  sparseEnergy_iff_taylor
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L65
+  sparseEnergy_iff_disk_nonzero
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06DiskEnergy.lean#L58
+  UnitMatch.energy_iff_line
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Unit.lean#L79
+  UnitMatch.diskMatch
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Unit.lean#L109
+  GrandImage.of_diskMatch
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L63
+  GrandImage.line
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L82
+
+92.2 Family assembly and comparison
+  DedekindContinuation and ALL_FIELD_DEDEKIND_RH
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/The_end_of_rh/DedekindRH/Statement.lean#L18
+  cover_iff_other_zeros
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L67
+  canonical_iff_of_cover
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L84
+  SignedOrders.detected
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L61
+  OrderCase
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L102
+  Completed
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L26
+  OmitsFactors
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean#L25
+  local_ne_zero
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean#L36
+  Row
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassModel.lean#L19
+  EulerLog
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean#L24
+
+92.3 W18 interfaces
+  Polar
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L128
+  Polar.mellin
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199
+  Polar.line
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222
+  reflection
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L236
+  hecke
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L308
+  full_of_line
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L344
+  unit_of_germ
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L453
+  Encoding
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L465
+  selected_realization
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L21
+
+92.4 Primitive character inputs
+  BoundaryRightZeroDetector
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/AHVRPNTBoundaryRightZeroDetector.lean#L40
+  AHVRPNT_TO_SUBPOLYNOMIAL_BOUNDARY_NATIVE_DUALITY
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/AHVRPNTBoundaryRightZeroDetector.lean#L67
+  AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_MOVING_ABEL_AND_RIGHT_DETECTOR
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/AHVRPNTBoundaryRightZeroDetector.lean#L80
+
+The AHVRPNT names in 92.4 use their own standing input and analytic
+premises. No claim is made that the archived principal estimates alone
+prove the full sharp reconstruction statement or the polynomial tests.
+For the q=1 specialization in 89.4 only the principal exclusion is needed.
+
+92.5 Working priority
+
+  1. On a given selected residual g identify the actual model,
+     its continuation and the encoding at 3 and on the strip.
+     Apply the weights in (88.1) to the existing model row. A proof
+     of its subexponential growth at arbitrarily late scales would
+     supply the corresponding SparseEnergy via (88.3).
+
+  2. For each represented field first look for the actual lift and
+     an Euler logarithm comparison in 90.3. When those comparisons
+     are unavailable the independent arithmetic target is M_N in
+     (89.2) together with the principal exclusion. This target
+     suffices for the field part of URH. It is not a construction
+     of the I02 cover or an identification of ideal coefficients.
+
+  3. Keep the finite-Hecke and motivic inputs explicit. Nothing in
+     the two prime statistics selects those witnesses. No paper
+     implication or counterexample above has a new worker result.
 
 Active profile R_IMAGE. Open suppliers WX-I01 through WX-I07.
 
