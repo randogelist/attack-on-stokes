@@ -65,7 +65,7 @@ theorem eventual_B_growth (h : MellinRates) (hf : ¬ _root_.RiemannHypothesis) :
   refine lt_of_lt_of_le ?_ hs
   rw [← Real.rpow_mul_natCast hp.le,
     show (X:ℝ) * (X:ℝ)^((4:ℝ)+δ) = (X:ℝ)^(1+((4:ℝ)+δ)) by
-      rw [Real.rpow_add hp, Real.rpow_one]]
+      rw [Real.rpow_add hp 1 ((4:ℝ)+δ), Real.rpow_one]]
   apply Real.rpow_lt_rpow_of_exponent_lt hx
   push_cast
   linarith only [hδ]

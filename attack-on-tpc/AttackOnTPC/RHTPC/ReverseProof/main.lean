@@ -1,3 +1,6 @@
+import AttackOnTPC.RHTPC.ReverseProof.Spine.AbelDifference
+import AttackOnTPC.RHTPC.ReverseProof.Spine.MainDerivative
+import AttackOnTPC.RHTPC.ReverseProof.Spine.PacketDerivative
 import AttackOnTPC.RHTPC.ReverseProof.Spine.LogRemainder
 import AttackOnTPC.RHTPC.ReverseProof.Spine.OddQuotient
 import AttackOnTPC.RHTPC.ReverseProof.Spine.ParityKernel

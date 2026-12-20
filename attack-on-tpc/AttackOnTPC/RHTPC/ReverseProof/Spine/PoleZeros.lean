@@ -123,7 +123,9 @@ private lemma fracMellin_integrable {s : ℂ} (hs : 0 < s.re) :
   have hsub : Ioi (1 : ℝ) ⊆ Ioi 0 := Ioi_subset_Ioi zero_le_one
   unfold MellinConvergent at h
   exact (h.mono_set hsub).congr_fun
-    (fun x hx => by rw [smul_eq_mul, zTail, indicator_of_mem hx]) measurableSet_Ioi
+    (fun x hx => by
+      change ((x : ℂ)^(-s-1)) * zTail x = _
+      rw [zTail, indicator_of_mem hx]) measurableSet_Ioi
 
 private lemma fracMellin_eq (s : ℂ) :
     fracMellin s = ∫ x : ℝ in Ioi 1, (x : ℂ)^(-s-1) * zFrac x := by
@@ -192,7 +194,7 @@ theorem rightZeros_im_ne (z : ℂ) (hz : z ∈ rightZeros) : z.im ≠ 0 := by
   have h0 := hz.1
   have hp : 0 < z.re := by linarith
   have hz1 := rightZeros_re_lt z hz
-  have hEq : z = (z.re : ℂ) := by ext <;> simp [hi]
+  have hEq : z = (z.re : ℂ) := by apply Complex.ext <;> simp [hi]
   let g (x : ℝ) := x ^ (-z.re-1) * (x - (⌊x⌋₊ : ℝ))
   have hg : 0 ≤ ∫ x : ℝ in Ioi 1, g x := by
     refine setIntegral_nonneg measurableSet_Ioi fun x hx => ?_
