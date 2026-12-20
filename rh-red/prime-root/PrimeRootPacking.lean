@@ -144,11 +144,29 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
     CoreM Unit := do
   let mut names : Rewrite.Renames := {}
   let mut embedded : Std.HashMap Name Expr := {}
+  -- Keys include universe parameters in declaration order. A representative
+  -- has already been processed, so no reference can point to a later group.
+  let mut first : Std.HashMap (List Name × Expr) Name := {}
+  let mut shared := 0
   let mut saved := 0
   let mut shortened := 0
   for item in items do
     let n := item.src
     let th ← proofAt env n
+    let key := (th.levelParams, th.type)
+    if n != root && !th.type.isConstOf `RiemannHypothesis then
+      if let some prev := first[key]? then
+        if let some packed := embedded[prev]? then
+          if item.embed then
+            embedded := embedded.insert n packed
+            shared := shared + 1
+            continue
+        else
+          -- Redirect to the checked representative at the caller's levels.
+          names := names.insert n ((names[prev]?).getD prev)
+          shared := shared + 1
+          continue
+      first := first.insert key n
     let (body, delta) ← chooseBody (Rewrite.shrink names th.value)
     if delta > 0 then
       saved := saved + delta
@@ -164,6 +182,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     names := names.insert n fresh
   unless names[root]? == some dest do throwError "Missing packed proof"
+  logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
   logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
 
