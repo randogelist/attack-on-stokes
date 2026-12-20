@@ -139,13 +139,23 @@ private def usesOf (v : Expr) (size : Nat) : IO (Array (Name × List Level)) := 
   else v.forEachWhere Expr.isConst record
   return ← used.get
 
+/-- Choose how far the final proof pass can propagate past the checked
+substitutions. Each scope retains the same prepared arithmetic proof. -/
+inductive PackingScope where
+  | proofs
+  | grid
+  | full
+  deriving BEq
+
 /-- A proof may be embedded only when all uses resolve to the same group
 with a single vector of universe arguments. An untouched input (held) needs
 its original dependencies. A type or a definition being rebuilt needs only
 a named dependency (mixed), whose proof can still be reduced. The group
 size cap limits the cost of checking each combined theorem. -/
-private def plan (env : Environment) (s : Result) (root window : Name) (full : Bool) :
+private def plan (env : Environment) (s : Result) (root window : Name) (scope : PackingScope) :
     CoreM (Array Item) := do
+  let full := scope == .full
+  let fixed := scope == .proofs
   let mods := env.header.moduleNames.map fun m =>
     [`New, `Lib, `RHNative, `RHCriterion, `RHInterchange, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
   let allowed (n : Name) : Bool := match env.getModuleIdxFor? n with
@@ -168,7 +178,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) (full : B
     -- Reuse the checked record boundary established in Prepared. A
     -- constructor or recursor is regenerated along with its parent.
     let some ci := env.find? n | throwError "Missing packing input {n}"
-    if Bridge.movable env ci then
+    if !fixed && Bridge.movable env ci then
       for dep in row.deps do mixed := mixed.insert dep
       if let .inductInfo _ := ci then
         items := items.push ⟨n, false⟩
@@ -180,7 +190,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) (full : B
     -- checked exchanges, unless the caller requests the library-wide pass.
     -- For each untouched definition the fallback below holds its dependencies.
     if let some (.defnInfo d) := env.find? n then
-      if (full || (`RHRedPrimeRoot.Stage).isPrefixOf n || (`Data).isPrefixOf n) &&
+      if !fixed && (full || (`RHRedPrimeRoot.Stage).isPrefixOf n || (`Data).isPrefixOf n) &&
           (match d.safety with | .safe => true | _ => false) && d.all == [n] &&
           !row.deps.contains n then
         for dep in row.deps do mixed := mixed.insert dep
@@ -195,12 +205,14 @@ private def plan (env : Environment) (s : Result) (root window : Name) (full : B
     if n != root && !mixed.contains n then
       if let some (g, us) := owner[n]? then
         -- Specializing a large body can duplicate its shared subexpressions.
-        let small := full || row.size ≤ 1024 || us == th.levelParams.map Level.param
+        let small := full || (!fixed && row.size ≤ 1024) || us == th.levelParams.map Level.param
         if small && us.length == th.levelParams.length && weight[g]! + row.size ≤ 350000 then
           group := g
           if us != th.levelParams.map Level.param then specialized := specialized + 1
     if group == n then
-      for d in th.type.getUsedConstants do mixed := mixed.insert d
+      -- In proof-only mode, preserve every theorem statement verbatim.
+      for d in th.type.getUsedConstants do
+        if fixed then held := held.insert d else mixed := mixed.insert d
     weight := weight.insert group ((weight[group]?).getD 0 + row.size)
     items := items.push ⟨n, group != n⟩
     -- If no dependency can change owner, there is no need to reopen the proof.
@@ -223,14 +235,14 @@ private def canInline (v body : Expr) : Bool :=
 /-- Strip metadata and private binder names only inside the new proof
 values. Use de Bruijn indices for eta contraction and removal of unused lets.
 The optional second pass also contracts beta redexes and used lets. -/
-private partial def compact (expand : Bool) (e : Expr) :
+private partial def compact (extra expand : Bool) (e : Expr) :
     StateM (Std.HashMap Expr Expr) Expr := do
   match e with
   | .const .. => return e
   | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
   | _ =>
     if let some r := (← get)[e]? then return r
-    let v ← e.traverseChildren (compact expand)
+    let v ← e.traverseChildren (compact extra expand)
     let r := match v with
       | .mdata _ b => b
       | .forallE _ t b bi => Expr.forallE `_ t b bi
@@ -247,7 +259,7 @@ private partial def compact (expand : Bool) (e : Expr) :
         else Expr.letE `_ t a b nd
       | .app (.lam _ _ b _) a =>
         if expand && canInline a b then b.instantiate1 a else v
-      | _ => Contract.reduce (Fusion.fuse (Extra.reduce v))
+      | _ => if extra then Contract.reduce (Fusion.fuse (Extra.reduce v)) else Fusion.fuse v
     modify fun cache => cache.insert e r
     return r
 
@@ -265,13 +277,13 @@ private def weightUpTo (limit : Nat) (e : Expr) : IO Nat := do
 /-- Inline only when the smaller telescope actually pays for any duplication
 under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
-private def chooseBody (v : Expr) (limit : Nat) : IO (Expr × Nat) := do
-  let base : Expr := (compact false v).run' {}
+private def chooseBody (v : Expr) (limit : Nat) (extra : Bool) : IO (Expr × Nat) := do
+  let base : Expr := (compact extra false v).run' {}
   -- Try the bounded contractions on tactic-generated proofs as well. A
   -- shallow redex in a large proof obeys the same per-substitution bound.
   let a ← weightUpTo (limit + 1) base
   if a > limit then return (base, 0)
-  let alt : Expr := (compact true base).run' {}
+  let alt : Expr := (compact extra true base).run' {}
   if base == alt then return (base, 0)
   let b ← weightUpTo a alt
   if b < a then return (ShareCommon.shareCommon' alt, a - b)
@@ -338,7 +350,11 @@ private partial def substitute (names : Rewrite.Renames)
     | _ => none
 
 private def build (env : Environment) (items : Array Item) (root dest : Name)
-    (cache : RHRed.Graph) (limit : Nat) : CoreM RHRed.Graph := do
+    (cache : RHRed.Graph) (scope : PackingScope) : CoreM RHRed.Graph := do
+  let limit : Nat := match scope with
+    | .proofs => 8192
+    | .grid => 16384
+    | .full => 350000
   let mut names : Rewrite.Renames := {}
   let mut embedded : Std.HashMap Name (List Name × Expr) := {}
   -- Keys include universe parameters in declaration order. A representative
@@ -395,7 +411,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
           continue
       first := first.insert key n
     let t₀ ← IO.monoMsNow
-    let (body, delta) ← chooseBody (Rewrite.shrink names th.value) limit
+    let (body, delta) ← chooseBody (Rewrite.shrink names th.value) limit (scope != .proofs)
     if delta > 0 then
       saved := saved + delta
       shortened := shortened + 1
@@ -408,7 +424,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
     let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
     let tPart := (← IO.monoMsNow)
     let output : TheoremVal := { th with name := fresh, type, value, all := [fresh] }
-    let output := if n == root then output else canonicalPart output
+    let output := if n == root || scope == .proofs then output else canonicalPart output
     if output.levelParams != th.levelParams then renamedLevels := renamedLevels + 1
     prepareMs := prepareMs + ((← IO.monoMsNow) - tPart)
     -- Only schedule the actual kernel checks asynchronously. Preparing the
@@ -527,7 +543,7 @@ def prepare (root : Name) (changes : Array (Name × Name))
 
 /-- Read the checked selection and pack it in a fresh compiler process.
 The local node totals are diagnostics. ERC needs a complete standalone export. -/
-def finish (root dest window : Name) (full : Bool := true) : CoreM Unit := do
+def finish (root dest window : Name) (scope : PackingScope := .proofs) : CoreM Unit := do
   let env ← getEnv
   let started ← IO.monoMsNow
   let some saved := (selections.getState env).find? (fun s => s.root == root)
@@ -539,9 +555,9 @@ def finish (root dest window : Name) (full : Bool := true) : CoreM Unit := do
   let mid ← scanClosure env staged {}
   unless mid.nodes == saved.stagedNodes do throwError "Staged graph mismatch"
   let exchanged ← IO.monoMsNow
-  let items ← plan env mid staged window full
+  let items ← plan env mid staged window scope
   let planned ← IO.monoMsNow
-  let graph ← build env items staged dest mid.graph (if full then 350000 else 16384)
+  let graph ← build env items staged dest mid.graph scope
   let env ← getEnv
   let built ← IO.monoMsNow
   let finalThm ← proofAt env dest
