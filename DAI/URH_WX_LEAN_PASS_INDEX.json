@@ -2,13 +2,13 @@
   "schema": "URH_WX_LEAN_PASS_INDEX_v1",
   "date": "2026-12-20",
   "repository": "randogelist/attack-on-stokes",
-  "source_snapshot": "5a4857796513b4f7b2fbec31eacd380cbb06f55a",
+  "source_snapshot": "bb8c50a713a15099bd09d934aa254b6ff681ff58",
   "target": "TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal",
   "profile": "R_IMAGE",
   "register": "DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt",
-  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_NATIVE.md",
+  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/bb8c50a713a15099bd09d934aa254b6ff681ff58/DAI/URH_WX_NATIVE.md",
   "historical_preindex": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_PREINDEX.json",
-  "scope": "The thirteen WX ledger jobs and four earlier URH jobs. This is a finite historical evidence set, not a census of all jobs. The seven active supplier obligations remain open.",
+  "scope": "The fourteen WX ledger jobs and four earlier URH jobs. This is a finite historical evidence set, not a census of all jobs. The seven active supplier obligations remain open.",
   "evidence": {
     "worker": "leaner-e-01",
     "phase": "build",
@@ -31,23 +31,23 @@
     },
     "sorryAx_in_printed_lists": false,
     "family_axiom": "TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA",
-    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..13 identify completed jobs. Body declarations and #print locations can be different files."
+    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..14 identify completed jobs. Body declarations and #print locations can be different files."
   },
   "totals": {
     "all": {
-      "jobs": 17,
-      "print_occurrences": 598,
-      "standard_prints": 455,
-      "with_family_prints": 143,
+      "jobs": 18,
+      "print_occurrences": 643,
+      "standard_prints": 486,
+      "with_family_prints": 157,
       "distinct_names": 429,
       "standard_names": 339,
       "with_family_names": 90
     },
     "wx_ledger": {
-      "jobs": 13,
-      "print_occurrences": 416,
-      "standard_prints": 295,
-      "with_family_prints": 121,
+      "jobs": 14,
+      "print_occurrences": 461,
+      "standard_prints": 326,
+      "with_family_prints": 135,
       "distinct_names": 309,
       "standard_names": 233,
       "with_family_names": 76
@@ -112,7 +112,8 @@
         "W07",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "Base",
@@ -173,7 +174,8 @@
         "W09",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "Field",
@@ -232,7 +234,8 @@
         "W06",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "Field",
@@ -287,7 +290,8 @@
         "W10",
         "W11",
         "W12",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "ScopeR",
@@ -353,7 +357,8 @@
         "W01",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "ScopeR",
@@ -444,7 +449,8 @@
         "W04",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "Panel",
@@ -515,7 +521,8 @@
         "W04",
         "W10",
         "W11",
-        "W13"
+        "W13",
+        "W14"
       ],
       "related_groups": [
         "Panel",
@@ -1545,6 +1552,20 @@
       "build_exit": 0,
       "standard_prints": 53,
       "family_prints": 21,
+      "root_file_prints": 10,
+      "root_file_family_prints": 10
+    },
+    "W14": {
+      "module": "URHWXPreleanCheck",
+      "source_commit": "5a4857796513b4f7b2fbec31eacd380cbb06f55a",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean",
+      "request_id": "dai-anchors-wxprelean-5a48577965-e01",
+      "request": "https://github.com/randogelist/test/blob/4a7a6cef9363f543246d4883fa507d8c28417fa7/requests/dai-anchors-wxprelean-5a48577965-e01.json",
+      "job": "https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353",
+      "finished_utc": "2026-12-20T01:03:53.903655+00:00",
+      "build_exit": 0,
+      "standard_prints": 31,
+      "family_prints": 14,
       "root_file_prints": 10,
       "root_file_family_prints": 10
     }
@@ -7881,6 +7902,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Reciprocals.lean#L127"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Reciprocals.lean#L127"
         }
       ]
     },
@@ -7892,6 +7917,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Reciprocals.lean#L128"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Reciprocals.lean#L128"
         }
       ]
     },
@@ -8028,6 +8057,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L19"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L19"
         }
       ]
     },
@@ -8219,6 +8252,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L20"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L20"
         }
       ]
     },
@@ -8230,6 +8267,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L76"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L76"
         }
       ]
     },
@@ -8241,6 +8282,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L77"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L77"
         }
       ]
     },
@@ -8252,6 +8297,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L78"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L78"
         }
       ]
     },
@@ -8263,6 +8312,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L79"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L79"
         }
       ]
     },
@@ -8274,6 +8327,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L80"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L80"
         }
       ]
     },
@@ -8285,6 +8342,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L81"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L81"
         }
       ]
     },
@@ -8296,6 +8357,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L82"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L82"
         }
       ]
     },
@@ -8307,6 +8372,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L83"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L83"
         }
       ]
     },
@@ -8318,6 +8387,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L84"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L84"
         }
       ]
     },
@@ -8329,6 +8402,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L85"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L85"
         }
       ]
     },
@@ -8340,6 +8417,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L86"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L86"
         }
       ]
     },
@@ -8351,6 +8432,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L87"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L87"
         }
       ]
     },
@@ -8362,6 +8447,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L88"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L88"
         }
       ]
     },
@@ -8373,6 +8462,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L89"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L89"
         }
       ]
     },
@@ -8384,6 +8477,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L90"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L90"
         }
       ]
     },
@@ -8395,6 +8492,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L91"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L91"
         }
       ]
     },
@@ -8406,6 +8507,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L92"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L92"
         }
       ]
     },
@@ -8417,6 +8522,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L93"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L93"
         }
       ]
     },
@@ -8428,6 +8537,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L94"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L94"
         }
       ]
     },
@@ -8439,6 +8552,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L95"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L95"
         }
       ]
     },
@@ -8450,6 +8567,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L96"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L96"
         }
       ]
     },
@@ -8461,6 +8582,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L97"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L97"
         }
       ]
     },
@@ -8472,6 +8597,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L98"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L98"
         }
       ]
     },
@@ -8483,6 +8612,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L99"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L99"
         }
       ]
     },
@@ -8494,6 +8627,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L100"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L100"
         }
       ]
     },
@@ -8505,6 +8642,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L101"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L101"
         }
       ]
     },
@@ -8516,6 +8657,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L102"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L102"
         }
       ]
     },
@@ -8527,6 +8672,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L103"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L103"
         }
       ]
     },
@@ -8538,6 +8687,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L104"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L104"
         }
       ]
     },
@@ -8549,6 +8702,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L105"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L105"
         }
       ]
     },
@@ -8560,6 +8717,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L106"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L106"
         }
       ]
     },
@@ -8575,6 +8736,14 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L27"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L107"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L27"
         }
       ]
     },
@@ -8586,6 +8755,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L108"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L108"
         }
       ]
     },
@@ -8597,6 +8770,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L18"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L18"
         }
       ]
     },
@@ -8608,6 +8785,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L21"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L21"
         }
       ]
     },
@@ -8619,6 +8800,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L22"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L22"
         }
       ]
     },
@@ -8630,6 +8815,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L23"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L23"
         }
       ]
     },
@@ -8641,6 +8830,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L24"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L24"
         }
       ]
     },
@@ -8652,6 +8845,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L25"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L25"
         }
       ]
     },
@@ -8663,6 +8860,10 @@
         {
           "job": "W13",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L26"
+        },
+        {
+          "job": "W14",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean#L26"
         }
       ]
     }
