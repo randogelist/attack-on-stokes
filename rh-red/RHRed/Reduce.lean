@@ -356,8 +356,8 @@ private def exchange (s : Result) (root anchor : Name) (step : Exchange) : CoreM
   -- A kernel-checked application also tests definitional equality of the
   -- two input types, without letting a specialization slip into the scan.
   let witness := Name.str step.target "inputCheck"
-  addDecl (.thmDecl { a with name := witness, all := [witness],
-    value := mkConst b.name (a.levelParams.map Level.param) })
+  let cert := mkConst b.name (a.levelParams.map Level.param)
+  addDecl (.thmDecl { a with name := witness, all := [witness], value := cert })
   let mut names : Rewrite.Renames := {}
   names := names.insert step.oldLemma step.newLemma
   for n in s.order do
@@ -431,5 +431,47 @@ def compete (base arithmetic analytic : Name) (steps : Array Exchange) : CoreM U
     prev := r
     root := step.target
   logInfo m!"RHRed best mathematical route {winner}, {best} compound nodes"
+
+
+/-- Replay the existing eight proof batches on the unchanged part of a
+    mathematically different route. The new proofs only have to redirect
+    their references to the imported results. -/
+def combine (reference mathRoot provider criterion target : Name)
+    (forbidden : Array Name) : CoreM Unit := do
+  let env ← getEnv
+  let (initial, _) ← prior env batchCount
+  let some (.thmInfo expected) := env.find? reference | throwError "Missing {reference}"
+  unless expected.type.isConstOf `RiemannHypothesis do throwError "Wrong reference"
+  let before ← scan env reference (← restoredGraph env)
+  let route ← scan env mathRoot before.graph
+  let mut names := initial
+  for n in route.order do
+    if initial.contains n then continue
+    unless (`RHRed).isPrefixOf n do continue
+    let some (.thmInfo old) := env.find? n | continue
+    let dest := if n == mathRoot then target else if n == provider then `RHRed.finalBound
+      else if n == criterion then `RHRed.finalCriterion else Name.num `RHRed.Combined names.size
+    let mut body := Rewrite.shrink names old.value
+    if body == old.value && n != mathRoot && n != provider && n != criterion then continue
+    let th : TheoremVal := { old with name := dest, value := body, all := [dest] }
+    if (← inspectDecl (.thmInfo th)).size > route.graph[n]!.size then
+      body := Rewrite.redirect names old.value
+    addDecl (.thmDecl { th with value := body })
+    names := names.insert n dest
+  let finalEnv ← getEnv
+  let some (.thmInfo t) := finalEnv.find? target | throwError "Missing {target}"
+  unless t.type == expected.type do throwError "Changed closed statement"
+  checkAxioms target
+  unless (← collectAxioms target) == (← collectAxioms reference) do throwError "Axioms differ"
+  let result ← scan finalEnv target route.graph
+  for n in result.order do
+    if n == reference || n == mathRoot || forbidden.contains n then
+      throwError "Unexpected dependency {n}"
+  reportSize s!"combined reference {reference}" before
+  reportSize s!"combined result {target}" result
+  breakdown result `RHRed.finalBound `RHRed.finalCriterion
+  unless result.nodes < before.nodes && result.nodes < route.nodes do
+    throwError "Combined proof did not beat both of its inputs"
+  logInfo m!"RHRed combined saved {before.nodes - result.nodes} compound nodes over {reference}"
 
 end RHRed

@@ -25,7 +25,10 @@ private lemma tailSummable :
     have eq : Nat.Primes.prodNatEquiv (x.1, x.2 + 1) =
         Nat.Primes.prodNatEquiv (y.1, y.2 + 1) := Subtype.ext he
     have h := Nat.Primes.prodNatEquiv.injective eq
-    exact Prod.ext (congrArg Prod.fst h) (Nat.add_right_cancel (congrArg Prod.snd h))
+    have h₁ := congrArg Prod.fst h
+    have h₂ := congrArg Prod.snd h
+    change x.2 + 1 = y.2 + 1 at h₂
+    exact Prod.ext h₁ (Nat.add_right_cancel h₂)
   rw [LSeriesSummable, ← summable_norm_iff]
   refine (hu.summable_iff (fun n hn ↦ ?_)).mp ?_
   · by_cases hp : n.Prime

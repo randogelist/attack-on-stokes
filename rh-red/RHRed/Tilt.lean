@@ -15,7 +15,7 @@ open Complex Set HadamardThreeLines
     removes that ratio. No supremum, rescaling or vector-valued case is needed. -/
 theorem tilt (H : Boundary) {f : ℂ → ℂ} {z : ℂ} {a T : ℝ} (hT : 1 ≤ T) (ha : 0 < a)
     (hz : z.re ∈ Ioo (1/2 : ℝ) 2) (hd : DiffContOnCl ℂ f (verticalStrip (1/2) 2))
-    (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip (1/2) 2))
+    (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 2⁻¹ 2))
     (hl : ∀ w : ℂ, w.re = 1/2 → ‖f w‖ ≤ a)
     (hr : ∀ w : ℂ, w.re = 2 → ‖f w‖ ≤ a / T) :
     ‖f z‖ ≤ a / T ^ ((2 * z.re - 1) / 3) := by
@@ -28,12 +28,13 @@ theorem tilt (H : Boundary) {f : ℂ → ℂ} {z : ℂ} {a T : ℝ} (hT : 1 ≤ 
     simp <;> ring
   have de : Differentiable ℂ e := by unfold e; fun_prop
   rw [le_div_iff₀ (Real.rpow_pos_of_pos hp _), mul_comm, ← he, ← norm_smul]
-  refine H ha hz (de.diffContOnCl.smul hd) ?_ ?_ ?_
+  refine H (g := fun w => e w • f w) (z := z) ha hz (de.diffContOnCl.smul hd) ?_ ?_ ?_
   · obtain ⟨M, hM⟩ := hB
     refine ⟨T * M, fun w hw => ?_⟩
     rw [norm_smul, he]
     exact mul_le_mul (Real.rpow_le_self_of_one_le hT (by linarith [hw.2]))
-      (hM (mem_image_of_mem _ hw)) (norm_nonneg _) hp.le
+      (hM ⟨w, (show w.re ∈ Set.Icc (2 : ℝ)⁻¹ 2 by simpa only [one_div] using hw), rfl⟩)
+      (norm_nonneg _) hp.le
   · intro w hw
     rw [norm_smul, he, hw]
     norm_num
@@ -74,7 +75,7 @@ theorem tiltZero (H : Boundary) : ∃ C,
   let a := (9 + G ^ 2) * (T ^ (2 * η)) ^ 2
   have e w : mellin f w = _ := @indicator_smul .. ▸ setIntegral_indicator (by simp)
   refine .trans (.trans_eq' (tilt H (z := s) (a := a) T1
-    (by unfold a; positivity) ⟨by linarith, by linarith⟩ (((gaussianMellin_differentiableOn_and_bdd.1.fun_pow
+    (by unfold a; positivity) ⟨by linarith, by linarith⟩ ((((@gaussianMellin_differentiableOn_and_bdd j).1.fun_pow
     2).fun_sub (p.fun_mul b)).mono (closure_preimage_re _ ▸ by grind [closure_Ioo])).diffContOnCl
     ⟨_, forall_mem_image.2 fun z k ↦ norm_sub_le_of_le (by simp; grw [g z k]) (norm_mul_le_of_le
     (A z k) (B z k))⟩ ?_ ?_) (by simp [mellin_gaussianTheta_char, *, show 0 < s.re by bound])) ?_
