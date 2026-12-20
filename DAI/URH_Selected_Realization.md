@@ -1,10 +1,10 @@
 # One selected realization for the URH chain
 
-**20 December 2026 · Discussion · [main snapshot 9f8d633527](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L22)**
+**20 December 2026 · B-Tier · [main snapshot 9f8d633527](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L22)**
 
 **Finding.** A single pole list attached to each selected Grand completion can play two roles. It gives the deterministic subtraction for WX-I06 and identifies which approximating Hecke row is the ideal-count row for WX-I02. The same completion transfers Hecke zeros for WX-I01 and reflects Grand zeros for WX-I04. The input identifying the selected arithmetic objects, the class fits and the one-sided estimate remain open.
 
-The [Lean candidate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean) is imported by [main.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean). Its conditional theorem `selected_realization` returns the two covers, reflection, a Grand image, ideal counts and the selected URH conclusion together. The native work target in `OZDI_asym` is `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHSelectedRealization.main:leanArts`. The statements below are paper derivations. The new source has had static review only. The existing [W15 joint build](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) and [W16 extension build](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) both finished with exit 0 at their respective revisions. Their evidence applies to the imported results. This note supplements §§31 and 72–76 of `URH_CONDITIONAL_CLOSURE_B-TIER.txt`, version 10.
+[Worker 3](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) finished the [requested build](https://github.com/randogelist/test/blob/40c15396b28f9d7c4d5c1ed501778dc2ae66b46b/requests/dai-urh-selected-realization-ee044b53d7-e03.json) on attempt 1 with exit 0 at `ee044b53d7`. The [spine](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L128) and [selected_realization](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L21) give two covers, reflection, a Grand image, ideal counts and the URH conclusion from the displayed inputs. Of 17 axiom reports, [Polar.mellin](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199) and [Polar.line](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222) use only Lean’s three standard axioms. The other 15 additionally use `RHAX00_FAMILY_DATA`. No printed list contains `sorryAx`. This is a native build of the conditional implications. The [pass index](URH_WX_LEAN_PASS_INDEX.json) records it as W18.
 
 ## 1. The four obligations on the same objects
 
@@ -25,14 +25,14 @@ $$
 
 where $U_g$ is holomorphic and nowhere zero throughout $\Re s>1/2$. This extra hypothesis is `Polar`. An arbitrary `Completed` need not provide it. In particular one cannot hide unknown zeros inside a purported unit.
 
-| Contract | How the candidate uses the shared data | Independent evidence needed |
+| Contract | How W18 uses the shared data | Independent evidence needed |
 |---|---|---|
 | I01 | `hecke` uses a single $g(L)$ per selected Hecke label $L$ | A genuine standard row, finite omissions and the right product comparison |
 | I02 | `Lift.counts_iff_pole` reads the pole at $1$ in the list for $g(L)$ | A fixed approximating row for every represented field and the pole there, or direct ideal counts |
 | I04 | `reflection` applies [Completed.completion](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L110-L117) and the functional equation | The completed function and its exact selected marks |
 | I06 | `Polar.mellin` constructs the sampled identity. `Polar.line` uses the one-sided test | Control of actual centered prime coefficients. The registered image route also needs the model and transfer |
 
-The logical order is important. Grand zero exclusion is obtained independently of the Hecke and Dedekind covers. It then supplies the value at $1$ used to recognize the field rows.
+**Earlier recognition on the registered route.** The proof in [main](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L32) constructs the image first. On paper, [Encoding.strip](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L469) already supplies `NoOne`. A mark at $s=1$ would force $1<1$. Thus [fields_iff_ideal](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L432) followed by [dedekind_exact](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L336) yields I02 from the shared lifts, poles, field fits and encoding before any prime estimate. The direct route can derive the same exclusion from the Grand line law.
 
 ## 2. A pole in the prime subtraction identifies the field row
 
@@ -152,9 +152,9 @@ $$
 
 Indeed $H(a+j)+H(a-j)-2H(a)$ is the sum of the second differences at $t$ with weights $(j-|t-a|)_+$. Sum over $j$, multiply by $a^{-5/2-\epsilon}$ and then sum over $m$. The endpoint terms are controlled by (W) using disjointness. The curvature costs are summable by (3) as above. The left side controls $\sum_m T(m^4)_-m^{-3-4\epsilon}$. Every $\delta>0$ occurs. This proves the equivalence.
 
-The candidate uses (W) directly. The interpolation argument for (S) is on paper only. It reduces the number of tested cutoffs to order $X^{1/4}$ through $X$. Each sample still uses the full earlier prime-power row. Absolute convergence (3) controls interpolation and does not prove (S).
+W18 uses (W) directly. The interpolation argument for (S) is on paper only. It reduces the number of tested cutoffs to order $X^{1/4}$ through $X$. Each sample still uses the full earlier prime-power row. Absolute convergence (3) controls interpolation and does not prove (S).
 
-## 5. From the selected realization to full URH
+## 5. From the selected realization to URH
 
 **Direct route, `full_shared_poles`.** Supply the actual completions and lifts, a pole factorization per Grand object, and `FieldRows` as in (2). Prove (W) for every $g$. Equation (4) and $F(0)=V(3)\ne0$ allow [MellinMatch.nonzero_of_minus_abscissa](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixGerm.lean#L140-L167) to exclude all zeros in the disk. Its inverse map is $(s-3)/(s+2)$, so there is no mark with $\Re s>1/2$, including the point $1$. Reflection from the completed functional equation proves the selected Grand line law. This supplies the missing nonvanishing in (2). No auxiliary model is needed for this implication to the URH conclusion.
 
@@ -177,6 +177,6 @@ The first substantive construction is a selected Hecke label $L_K$ and its selec
 
 No classical PNT, StrongPNT, AHVRPNT or Montgomery theorem has been identified that bounds the negative part of this prescribed row for every required datum. A comparison must control its signs, weights, pole subtraction and quantifiers. Neither a full-field realization nor the estimate has been established here.
 
-**Register status.** The current `R_IMAGE` register still has seven open supplier contracts. This source publication records no new worker result or evidence promotion.
+**Register status.** All seven supplier contracts remain open. See [the B-Tier register](URH_CONDITIONAL_CLOSURE_B-TIER.txt), §§83–87, for the W18 dependencies, a separate proof of the reverse implication from exact ideal rows, a residue criterion and a one-sided window test. The additional paper arguments have no W18 verification.
 
 Remaining WX endpoints: 7
