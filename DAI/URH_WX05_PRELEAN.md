@@ -1,6 +1,6 @@
 # WX-05 / WX-I05 · Motivic readouts from prime powers and a strip test for reflection
 
-**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [compact recovery extension](URH_WX05_PRELEAN_PREFIX.txt) passed at `46b0812e33`. The growth extension is separate. Both selected-family obligations remain open.**
+**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [compact recovery extension](URH_WX05_PRELEAN_PREFIX.txt) passed at `46b0812e33`. The growth and right-half-plane extensions are separate PreLean drafts. Both selected-family obligations remain open.**
 
 For a fixed selected object, the construction below derives both readings, the divisor and the gap from a right-half-plane realization. It uses two evaluations of a finite approximation to the logarithmic derivative, one on each side of the critical line. Their difference detects the zeros on the line with their actual orders. A separate disk calculation recovers the full reading, including every off-line zero.
 
@@ -111,6 +111,19 @@ $$
 
 Then $H(z)=0$ iff $Z(1/2+z)$, with identical orders. Reflection sends $x+iy$ to $-x+iy$ with the same order. Take `CenteredDivisor.F` to be $H$, its multiplicity to be the order of $H$ (zero at a regular nonzero point), and its divisor to be $\mu_m$. The two zero maps, singleton identity, positivity equivalence, null complement and reflected-zero field of [CenteredDivisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDivisor.lean#L14-L26) all follow. Every compact set now meets only finitely many atoms.
 
+### Polynomial form of the boundary data
+
+The [right-half-plane draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Standard.lean) starts after pole clearing. Write $U=PL$ and use a second polynomial $Z_1$ to record the remaining zeros of $U$ on $\Re s=1$. Both polynomials have roots only on that line. At each point of the line require equality of the analytic orders of $U$ and $Z_1$, including order zero. This also handles extra factors in $P$ provided their orders occur in $Z_1$.
+
+Write $P^*(s)=\overline{P(1-\bar s)}$ and likewise for $Z_1$. The [paired correction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Pairing.lean) is
+
+$$
+\frac{P P^*}{Z_1 Z_1^*},\qquad
+J_+=P^*G\,\frac{U}{Z_1 Z_1^*}.
+$$
+
+With monic polynomials this differs from the earlier convention by a constant sign. The [filled quotient](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Removal.lean) uses the punctured limit. For example, if $U$ and $Z_1$ have simple zeros at $\beta$, its value is $U'(\beta)/(Z_1'(\beta) Z_1^*(\beta))$. Ordinary pointwise division would lose this nonzero value. The new strip unit follows from the one for $U$. Applying the equation twice at a nonzero strip value forces $|\omega|=1$. The [gluing argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Glue.lean) now constructs the completion on the entire plane.
+
 ## 4. The full reading and the first integral
 
 For real $B>1/2$ write $W_B(x,y)=(B-x)/((B-x)^2+y^2)$. At $B=B_j$ put $S_j=B_j+1/2=3+2j$ and define
@@ -135,6 +148,16 @@ We first show $\log^+\max_{|z|=R}|H(z)|=O_m(R\log(2R))$ for $R\ge2$.
 
 * On $\Re s\ge2$ the Euler series is uniformly absolutely bounded and $C_0$ has at most polynomial growth. The gamma integral bounds $|\Gamma(v)|$ by $\Gamma(\Re v)$ for $\Re v>0$. For $1\le t\le C_m(1+R)$ the [gamma recurrence](https://dlmf.nist.gov/5.5#E1) reduces $\Gamma(t)$ to a bounded value on $[1,2]$ times at most $O_m(1+R)$ factors of size $O_m(1+R)$. This gives the claimed log bound there. On $\Re s=2$ the gamma bound is constant, so $J$ has at most polynomial growth on that line. Reflection treats $\Re s\le-1$.
 * For $|\Re z|\le3/2$, input 4, the polynomial bound on $C_0$ for large heights, and reflection give $\log^+|H(z)|\le A(1+|\Im z|)^D$ after enlarging constants. Removable points lie in a bounded part where $H$ is continuous. Divide by $(z+2)^p$ with $p$ large enough to get a function bounded by $M$ on the two vertical edges. Choose an integer $h$ with $2h>D$. For $\delta>0$ multiply the quotient by $\exp(\delta(-1)^{h+1} z^{2h})$. The real part of $(-1)^{h+1} z^{2h}$ is bounded above by a constant $K$ on the band and is asymptotic to $-|\Im z|^{2h}$ uniformly at either end. The product tends to zero on the horizontal edges of expanding rectangles. The maximum principle bounds it by $M e^{\delta K}$ throughout. Letting $\delta$ decrease to zero proves polynomial growth in the band.
+
+The PreLean argument uses an alternative estimate for the [shifted gamma factors](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Gamma.lean). With $x=\Re(s+\mu)/2\ge1$ and $n=\lceil x\rceil$, the integral and recurrence give
+$\left|\Gamma_{\mathbb R}(s+\mu)\right|\le\Gamma(x)\le\Gamma(x+1)\le n!\le n^n$.
+The middle comparison uses monotonicity on $[2,\infty)$. For $\Re s\ge2$ the [exterior estimate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Exterior.lean) is
+
+$$
+ |J(s)|\le \exp\big(M+k\Re s\log|s+2|\big),\qquad M=\sum_q |c(q)|q^{-2},
+$$
+
+where $k$ is a nonnegative integer large enough for the conductor, the gamma factors and the rational correction. The [band argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Phragmen.lean) divides by $((s+2)(3-s))^{2k}$. The modulus of the base is invariant under reflection and at least one on the closed band. The quotient is bounded by $e^M$ on both edges. At high ordinates the [rational correction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05BandFactors.lean) preserves finite log growth. For $T=|\Im s|$, any $CT^d$ is eventually at most $\exp(\pi T/6)$, and $\pi/6$ is below the strip threshold $\pi/3$. Phragmén–Lindelöf therefore bounds the quotient by $e^M$ throughout. Combining the three regions yields the [circle estimate](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05OuterCircle.lean) with exponent $M+2kR\log(2R)$ for $R\ge4$.
 
 ### Disk proof of (2)
 
@@ -432,6 +455,8 @@ The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URH
 
 The [compact recovery proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [Euler entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) accepts the disk limit directly. [Worker 1](URH_WX_NATIVE.md) checked it via `URHWXPreleanCheck` at `46b0812e33`.
 
-The [growth entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05GrowthCheck.lean) derives the disk limit from the upper bound in §4. The [cleared-product argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Products.lean) also transfers it from individual factors as in §6. The [two limiting readings](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Growth.lean) are independent of the valid model chosen. The sparse estimate remains separate. For the actual selected objects with a strip zero we still need the two matches and growth or another justification of the disk identity. The gamma and strip estimates producing growth and the Artin realization remain on paper. The growth extension is uncompiled PreLean.
+The [growth entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05GrowthCheck.lean) derives the disk limit from the upper bound in §4. The [cleared-product argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Products.lean) also transfers it from individual factors as in §6. The [two limiting readings](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Growth.lean) are independent of the valid model chosen.
+
+The [right-half-plane entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05RightCheck.lean) uses the [residual supplier](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Right.lean) on selected objects with a strip zero. It takes the pole-cleared Euler continuation and strip match, the boundary polynomials with their orders, the conductor and gamma shifts, the sampled equation and the high-ordinate bound for $\Lambda$. The draft derives the entire completion and circle growth. For reflection alone, a [sampled equation on any strip match](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Overlap.lean) suffices. These are uncompiled PreLean extensions. Supplying the actual selected-family data and proving the sparse estimate remain open. The Artin realization of §6 remains on paper.
 
 Revision 5 adds a [fixed-threshold comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Reflection.lean) and a [shared Grand image under signed-order detection](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean). The latter starts from a pointwise character bound and orthogonality. Detection only on the right still requires independent reflection. Detection on both sides allows the Grand line law to exclude a left mark directly.

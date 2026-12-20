@@ -3,7 +3,7 @@ URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 
 Status     Worker 1 checked steps 1–10 via URHWXCheck at a776f38708.
            Steps 11–20 passed via URHWXPreleanCheck at 46b0812e33.
-           Steps 21–32 are separate. Both suppliers remain open.
+           Steps 21–49 are separate PreLean drafts. Both suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
 Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, retained H-05 and §31
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -13,21 +13,21 @@ Family     Motivic abbreviates TheEndOfRH.RHAxioms.selectedFamilies.motivic
 WX-05   Retained R_READOUT, H-05
 ---------------------------------
 
-The growth route takes the two matched functions and an upper bound
-on the completed function along a sequence of circles. It derives
-both limits, including the disk sum for the full reading.
+The right-half-plane route starts with a single matched Euler
+continuation. It constructs the completion, derives circle growth
+and uses the two earlier limit arguments.
 
-  selected_readout_of_growth (G : ResidualGrowth) :
+  selected_readout_of_right (R : ResidualRight) :
     ∀ m, AxisReadout (selectedFamilies.motivic.marked.nontrivialZero m)
-      (bM m) (fM (supplyOfGrowth G) m) (aM (supplyOfGrowth G) m)
+      (bM m) (fM (supplyOfRight R) m) (aM (supplyOfRight R) m)
 
 Here bM m j = 5/2 + 2j. The full reading fM evaluates the real part
 of J'/J at 3 + 2j. The arithmetic reading aM takes the prime cutoff
 limit on oddTest j N first and the test radius limit second.
 
-selected_root_of_growth applies selected_b_tier_root with this h5.
+selected_root_of_right applies selected_b_tier_root with this h5.
 It retains h1 through h4, h6 and the following WX-07 obligation,
-where supply = supplyOfGrowth G.
+where supply = supplyOfRight R.
 
   ∀ m, ∀ J : ℕ, ∃ j ≥ J, bM m j * (fM supply m j - aM supply m j) ≤ 1
 
@@ -39,8 +39,8 @@ the obligation between the supplies and leaves the bound open.
 What remains to supply
 ----------------------
 
-  ResidualGrowth =
-    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → GrowthData Motivic m
+  ResidualRight =
+    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → RightInput Motivic m
 
 Mark H m is the subtype of actual strip zeros of H.value m. If this
 subtype is empty, extendModels uses unitModel. The unit is 1 / V on
@@ -49,7 +49,68 @@ coefficients are zero and the pole polynomial is 1. The finite Taylor
 approximant is exactly 1 and the statistic vanishes at every cutoff.
 Even an object with just one critical-line zero needs a residual model.
 
-For each remaining m, GrowthData requires three inputs.
+For each remaining m, RightInput takes StandardData, a scalar ω,
+a sampled equation and a high-ordinate estimate. In detail,
+
+1) Supply A : EulerMatch H m. Write P for the pole polynomial and
+   U for the holomorphic continuation of P times the Euler product
+   to Re s > 0. Match U to the strip value V up to a holomorphic
+   unit. This is the only match to the selected object.
+
+2) All roots of P and of a second polynomial Z lie on Re s = 1.
+   At every point of that line require the analytic order of U to
+   equal the analytic order of Z. This includes order zero off the
+   list. The polynomials may be constants. P and Z may have common
+   roots when the clearing used more factors than necessary.
+
+3) Give Q > 0 and finitely many complex shifts μ with Re μ ≥ 0.
+   On the strip and at high ordinates define
+
+     G(s) = Q^(s/2) ∏ Γℝ(s+μ),       Λ(s) = G(s) U(s) / P(s).
+
+   SampleEquation requires Λ(s) = ω conj(Λ(1 − conj s)) on a set
+   accumulating at a point inside the strip. Return any dual to the
+   same object first. The norm of ω follows from a nonzero value.
+
+4) BandGrowth requires ‖Λ(s)‖ ≤ exp(C T^d) for all large T = |Im s|
+   with 1/2 ≤ Re s < 2, for a real C and a natural d. The bound of
+   paper §2 implies this after enlarging C and rounding up d.
+
+What the right-half-plane construction derives
+---------------------------------------------
+
+Write P*(s) = conj(P(1 − conj s)), and similarly for Z. The corrected
+right-hand function is P* G times the analytic extension of U/(Z Z*).
+The matched finite orders make the filled values nonzero on Re s = 1.
+In particular a simple pole at 1 cleared by P = X−1 gives P* = −X.
+The resulting sign has no effect on the logarithmic derivative.
+
+The correction P P*/(Z Z*) preserves the sampled equation. Analytic
+uniqueness extends it across the overlap. Gluing on Re s > 0 and
+Re s < 1 gives the entire J. The Euler exponential excludes exterior
+zeros on the right, and reflection excludes them on the left.
+
+On Re s ≥ 2 the sum of absolute log terms at 2 bounds the exponent.
+For a shifted gamma factor put x = Re(s+μ)/2 and n = ceil x. The
+integral, recurrence and monotonicity on [2,∞) give
+
+  ‖Γℝ(s+μ)‖ ≤ Γ(x) ≤ Γ(x+1) ≤ n! ≤ n^n.
+
+The conductor and all polynomial corrections are included in the
+exterior estimate. In the closed band −1 ≤ Re s ≤ 2 divide J by a
+power of (s+2)(3−s). This weight has norm at least one and equal
+norms at reflected points. PhragmenLindelof.vertical_strip turns the
+two edge bounds into a polynomial bound throughout the band. The
+combined log bound is K R log(2R) on large circles about 1/2.
+
+RightData.toGrowth also accepts general right-hand factors, with
+the corrected sample and band conditions and an exterior estimate
+for the prefactor. The earlier selected_readout_of_growth accepts
+
+  ResidualGrowth =
+    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → GrowthData Motivic m
+
+For that route GrowthData requires three inputs.
 
   completed   An entire J with all zeros in the strip, identified with
               V up to a nonvanishing analytic factor. Supply the
@@ -180,6 +241,10 @@ different ordinate. selected_atoms_iff identifies this condition with
 the atom field on the canonical counting measure.
 
 * selected_reflection_of_models uses the readouts above.
+* selected_reflection_of_samples needs a strip match and a sampled
+  equation on each marked object. Applying the continued equation
+  at the mirror of a zero gives a zero at that mirror. This route
+  needs neither boundary data nor growth.
 * StripMatch.of_dual needs an actual return equation for the dual.
   reflect_of_orders uses the sign of a finite signed sum of orders,
   allowing cancellation before the positive-order test.
@@ -375,6 +440,66 @@ Module order and checks
    Imports steps 20, 30 and 31. The future target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05GrowthCheck:leanArts
 
+33. URHWX05Removal.lean
+   fill_equal_order removes the quotient singularity using punctured
+   values and the two local units. Uses step 2.
+
+34. URHWX05Boundary.lean
+   RightData and right_ne on Re s ≥ 1. Uses steps 17 and 33.
+
+35. URHWX05Overlap.lean
+   StripMatch.reflect_of_samples, a strip match for the corrected
+   function, and omega_norm. Uses steps 21 and 34.
+
+36. URHWX05Glue.lean
+   RightData.completion glues the two open domains. mirror_norm
+   uses the global equation of step 21.
+
+37. URHWX05Exterior.lean
+   PrimeData.mass_bound, RightData.log_bound and the edge estimate.
+
+38. URHWX05Band.lean
+   The symmetric weight, half-band reflection and two edge bounds.
+
+39. URHWX05Phragmen.lean
+   band_polynomial gives the closed-band estimate for entire functions.
+
+40. URHWX05OuterCircle.lean
+   RightData.growth combines the three regions. Uses steps 27 and 39.
+
+41. URHWX05Control.lean
+   Controlled products and integer exponents. Uses step 37.
+
+42. URHWX05Polynomials.lean
+   Exterior bounds for polynomials and reciprocals, outer_of_factor.
+
+43. URHWX05Gamma.lean
+   The integral and factorial bounds for shifted Γℝ. Uses step 41.
+
+44. URHWX05Arch.lean
+   GammaData.factor_analytic, factor_ne, controlled and
+   EulerMatch.withGamma. Uses steps 42 and 43.
+
+45. URHWX05BandFactors.lean
+   BandGrowth.rational for the high-ordinate correction. Uses steps
+   38 and 42.
+
+46. URHWX05Pairing.lean
+   mate_eval, paired_mirror and OnBoundary.paired_order. Uses step 44.
+
+47. URHWX05Standard.lean
+   StandardData.corrected_samples, corrected_band, outer and circle
+   on the same data. Uses steps 40, 45 and 46.
+
+48. URHWX05Right.lean
+   ResidualRight, selected_readout_of_right and the separate
+   selected_reflection_of_samples. Uses steps 31 and 47.
+
+49. URHWX05RightCheck.lean
+   selected_root_of_right and pending #check and #print axioms commands.
+   Imports steps 32 and 48. The future target in package OZDI_asym is
+   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05RightCheck:leanArts
+
 Evidence boundary
 -----------------
 
@@ -382,9 +507,11 @@ Worker 1 built the joint target importing URHWX05Check at a776f38708.
 See DAI/URH_WX_NATIVE.md for the request, job and axiom reports.
 
 Worker 1 checked steps 11–20 via URHWXPreleanCheck at 46b0812e33.
-The separate growth target in steps 21–32 is outside that build.
-Inspect the explicit arguments as well as the axiom output.
-RHAX00_FAMILY_DATA selects a family without providing the two matches.
-Deriving the growth bound from the gamma and strip estimates and
-realizing the Artin factors of §6 remain paper arguments. None of
-WX-05, WX-I05, WX-07 or universal RH is closed.
+The growth target in steps 21–32 and the right-half-plane target
+in steps 33–49 are outside that build.
+
+Steps 33–49 are uncompiled PreLean source. No worker receipt or axiom
+output is claimed for the right-half-plane construction. Inspect the
+explicit arguments as well as any future axiom output. RHAX00_FAMILY_DATA
+supplies no arithmetic realization. The Artin examples of §6 remain
+on paper. WX-05, WX-I05, WX-07 and universal RH remain open.
