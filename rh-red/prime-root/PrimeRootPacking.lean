@@ -101,6 +101,12 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
   logInfo m!"PrimeRoot packing {items.size} theorems in {weight.size} groups"
   return items.reverse
 
+/-- Keep substitutions small even before comparing the two DAGs. A value
+with loose variables must be shifted at every intervening binder. Let large
+telescopes keep their sharing instead of materializing all of those shifts. -/
+private def canInline (v body : Expr) : Bool :=
+  body.approxDepth ≤ 64 && (v.approxDepth ≤ 8 || !v.hasLooseBVars)
+
 /-- Strip metadata and private binder names only inside the new proof
 values. Use de Bruijn indices for eta contraction and removal of unused lets.
 The optional second pass also contracts beta redexes and used lets. -/
@@ -124,9 +130,10 @@ private partial def compact (expand : Bool) (e : Expr) :
       | .letE _ t a b nd =>
         if b == mkBVar 0 then a
         else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
-        else if expand then b.instantiate1 a
+        else if expand && canInline a b then b.instantiate1 a
         else Expr.letE `_ t a b nd
-      | .app (.lam _ _ b _) a => if expand then b.instantiate1 a else v
+      | .app (.lam _ _ b _) a =>
+        if expand && canInline a b then b.instantiate1 a else v
       | _ => Fusion.fuse v
     modify fun cache => cache.insert e r
     return r
@@ -143,9 +150,10 @@ under binders. Make this choice before inserting already packed dependencies,
 so a large closed proof is never beta-expanded at all its call sites. -/
 private def chooseBody (v : Expr) : IO (Expr × Nat) := do
   let base : Expr := (compact false v).run' {}
+  let a ← weight base
+  if a > 8192 then return (base, 0)
   let alt : Expr := (compact true base).run' {}
   if base == alt then return (base, 0)
-  let a ← weight base
   let b ← weight alt
   if b < a then return (ShareCommon.shareCommon' alt, a - b)
   return (base, 0)
@@ -160,7 +168,11 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
   let mut shared := 0
   let mut saved := 0
   let mut shortened := 0
+  let mut processed := 0
   for item in items do
+    if processed % 1024 == 0 then
+      IO.println s!"PrimeRoot packing {processed}/{items.size}"
+    processed := processed + 1
     let n := item.src
     let th ← proofAt env n
     let key := (th.levelParams, th.type)
@@ -204,6 +216,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
   checkAxioms root
   let before ← scan env root {}
+  IO.println s!"PrimeRoot scanned {before.order.size} declarations"
   let staged ← stage env before root changes
   let env ← getEnv
   let mid ← scan env staged before.graph
