@@ -2,7 +2,9 @@
 
 20 December 2026 · [Six frozen roots](URH_LITERATURE_LINKS.md)
 
-**Direct route, native check pending.** [source 54f5cf1875b8](https://github.com/randogelist/attack-on-stokes/tree/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/a37e5de8f8c4a2796b2dc3eced35137c1806935e/requests/dai-urh-o02-riesz-54f5cf1875b8-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50605772022/job/156150700842). All declaration references in this section describe the candidate.
+**Native work check passed on E-06.** [Source 54f5cf1875b8](https://github.com/randogelist/attack-on-stokes/tree/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50605772022/job/156150700842)
+
+**Two distinct E-06 passes.** The direct substitution and the arithmetic comparison have 70 distinct printed declarations. Of these, 66 use only the standard axioms and four selected URH applications also use RHAX00_FAMILY_DATA. The source revisions are recorded separately below.
 
 **Verified arithmetic result.** [E-06 checked 62 declarations](https://github.com/randogelist/test/actions/runs/50604184385/job/156145741979). The frozen split-prime lower bound, its full Dedekind coefficient version, and the averaged field-error bound are equivalent on the same tower. These equivalences are independent of GRH. See [the comparison](#arithmetic-approach-to-o02).
 
@@ -35,6 +37,26 @@ $$
 
 The project already gives a [direct automorphic route](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L197-L211) through matched degree-one factors. The direct application above takes the field conjecture itself, with no auxiliary automorphic identification in the Dedekind slot. Both arguments leave the quantitative O02 statement open.
 
+## Native evidence
+
+The [immutable request](https://github.com/randogelist/test/blob/a37e5de8f8c4a2796b2dc3eced35137c1806935e/requests/dai-urh-o02-riesz-54f5cf1875b8-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 8 public declarations match the requested print lines. 7 use only standard Lean axioms. The selected application [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L18-L25) also uses RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses remain part of the theorem types. Final certification, database admission and binary publication are separate.
+
+<details>
+<summary>Public declaration index</summary>
+
+| Declaration | Axioms |
+|---|---|
+| [cofinalLaw_of_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L28-L31) | Standard |
+| [cofinalLaw_of_O02](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L33-L38) | Standard |
+| [stripLaw_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L43-L53) | Standard |
+| [grh_iff_continuations_and_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L56-L65) | Standard |
+| [literal_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L67-L76) | Standard |
+| [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) | Standard |
+| [universal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L84-L89) | Standard |
+| [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L18-L25) | Standard and RHAX00_FAMILY_DATA |
+
+</details>
+
 ## Arithmetic approach to O02
 
 **Native work check passed on E-06.** [Source 5c4250c056ea](https://github.com/randogelist/attack-on-stokes/tree/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50604184385/job/156145741979)
@@ -66,6 +88,21 @@ Consequently [O02_iff_field_riesz](https://github.com/randogelist/attack-on-stok
 cofinal witnesses $j\ge3$, and the same exponents $a_j=1/2+1/j$.
 The constants can vary with $j$. Neither equivalence assumes GRH,
 a field completion, an effective prime count, or any of O01 and O03–O06.
+
+Here is the exact quantifier order. For every $J$ choose $j\ge\max(J,3)$,
+then set $K=T_j$ and $a=1/2+1/j$. Any one of the following three
+inequalities suffices on an eventual tail. The constants and thresholds
+are allowed to depend on $j$ and can change between rows.
+
+| Statement on the chosen level | Lower bound | Cutoffs |
+|---|---|---|
+| Frozen O02 | $R_{w_K}(m^4)\ge m^4/2-C_j m^{2+4/j}$ | all sufficiently large $m$ |
+| Full coefficients | $R_{v_K}(m^4)\ge m^4/2-C_j m^{2+4/j}$ | all sufficiently large $m$ |
+| [MeanLower](https://github.com/randogelist/attack-on-stokes/blob/95a1d5606f7c834b8287576cf4d44219ecf31bbd/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSplitPNT/Spine/Mellin.lean#L27-L28) | $\mathrm{prefixAverage}(\mathrm{fieldError}(K),N)\ge -C_jN^a$ | all sufficiently large integers $N$ |
+
+The direct proof of the first two comparisons uses no assumption about
+an upper field in an extension. In particular no common choice of $C_j$
+or threshold across the tower is required.
 
 ## What is needed from the zero statement
 
@@ -208,13 +245,20 @@ $\int_0^1 h(y)^2\,dy=0$. Continuity gives $h=0$ everywhere. Evaluate at
 $y=x^{-2}$ and cancel the positive prefactor. The result holds for every
 real $x\ge1$, in particular at $m^4$.
 
+**Numerical check of normalization.** Independent quadrature on 56
+prime terms, 48 scalar kernels and 40 paired kernels at eight odd
+samples agreed with the formulas above to maximum absolute error below
+$1.2\cdot10^{-15}$. The tests include the logarithmic limits $z=0,-1$
+and a zero of ordinate zero. They check signs and powers in the formulas
+and supply no formal evidence.
+
 ## What remains in Lean
 
 The 62-declaration check takes the paired identity as an explicit input. The reconstruction in the preceding section is an on-paper derivation.
 
 ### Extension beyond the 62-declaration check
 
-**Candidate, native check pending.** [source b060600f4c0b](https://github.com/randogelist/attack-on-stokes/tree/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/9b9ebb1cd3241f528e3ca7c29dc44c1ced4c029a/requests/dai-urh-o02-riesz-b060600f4c0b-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50606229856/job/156152113293). The derivation below is on paper. Links identify the intended declarations.
+**Candidate, native check pending.** [source b060600f4c0b](https://github.com/randogelist/attack-on-stokes/tree/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/9b9ebb1cd3241f528e3ca7c29dc44c1ced4c029a/requests/dai-urh-o02-riesz-b060600f4c0b-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50606229856/job/156152113293). The following links identify the extension beyond the two verified source revisions.
 
 This revision includes [the gamma recurrence](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L106-L114), [continuity of the prime row](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L163-L167), [the prime moments](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L170-L196) and [continuous moment uniqueness](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Moments.lean#L59-L88). The remaining [MomentData](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L47-L53) fields ask for spectral continuity and its moment formula. [O02_of_cofinal_samples](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L114-L120) uses them on cofinal levels of the original tower. [order_of_hecke](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L128-L136) passes a growth bound through the normalization by 2π. [O02_of_cofinal_hecke](https://github.com/randogelist/attack-on-stokes/blob/b060600f4c0bdec2b266b77082ecfcf13e1d4062/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L140-L148) reuses the O01 Hecke completion and permits the spectral calculation to use the line law.
 
@@ -230,7 +274,7 @@ law alone, and no new closure of a frozen arithmetic root is claimed.
 
 ## Native evidence for the arithmetic comparison
 
-The [immutable request](https://github.com/randogelist/test/blob/3fbf89d687b28f6e4419e3aa796992d4bfdf6c0d/requests/dai-urh-o02-riesz-5c4250c056ea-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 62 public declarations match the requested print lines. 59 use only standard Lean axioms. The 3 selected applications [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L102-L109), [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L111-L118), [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L120-L128) also use RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses remain part of the theorem types. Final certification, database admission and binary publication are separate.
+The [immutable request](https://github.com/randogelist/test/blob/3fbf89d687b28f6e4419e3aa796992d4bfdf6c0d/requests/dai-urh-o02-riesz-5c4250c056ea-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 62 public declarations match the requested print lines. 59 use only standard Lean axioms. The 3 selected applications [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L102-L109), [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L111-L118), [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L120-L128) also use RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses are part of theorem types and remain visible above. This records a native work check. Final certification, database admission and binary publication are separate.
 
 <details>
 <summary>Public declaration index</summary>

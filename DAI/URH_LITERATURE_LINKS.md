@@ -4,7 +4,7 @@
 
 **6/6 native conditional CX links.** The count records an implication at each root. The arithmetic realization of the hypotheses remains open.
 
-**[O02 · Galois Dedekind GRH and split primes](URH_O02_RIESZ.md)** The direct native check is pending. E‑06 verified the equivalence of O02 with the full field Riesz lower bound and the averaged field error (62 declarations, 59 standard only). The deduction of that bound from Galois Dedekind GRH remains open. These declarations are outside the earlier counts.
+**[O02 · Galois Dedekind GRH and split primes](URH_O02_RIESZ.md)** E‑06 verified the direct substitution of Galois Dedekind GRH at the URH receiver (8 declarations, 7 standard only). A separate E‑06 check verified the equivalence of O02 with the full field Riesz lower bound and the averaged field error (62 declarations, 59 standard only). The deduction of that bound from Galois Dedekind GRH remains open. These declarations are outside the earlier counts.
 
 **[R03 · Hecke realization](URH_R03_HECKE.md)** now reduces O04 and O05 to the labels without a finite Dirichlet product presentation. It supplies concrete rational cases, an exact equivalence for the remainder and a test of why arithmetic identifications are needed. The earlier totals below exclude this separate work check.
 
