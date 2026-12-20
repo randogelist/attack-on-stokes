@@ -1,0 +1,1769 @@
+RH-RED  |  B-TIER TECHNICAL RECORD
+From arithmetic pictures to four-dimensional Laplacian slices
+20 December 2026
+
+Subject     Zeta Loom, Lean Forms, URH fractals and the RHRed connection
+Scope       Design history, mathematical derivations and evidence
+Status      Supporting research note. No new Lean theorem or proof receipt.
+Edition     Through the sixteen-study URH release on Netcup
+
+READING GUIDE
+
+The question running through the discussion was how much of a mathematical
+construction a viewer can see and manipulate without losing its meaning. The
+best examples let a reader predict a change, move a control and check that
+prediction. Prime Larch supplies a particularly good test. Two paths can
+have the same prime product and the same final direction, yet end in
+different places. The picture becomes more informative once the viewer can
+compare the paths without covering the branches with annotations.
+
+The last experiment goes one step further. A screen shows two coordinates. A
+Laplacian in four dimensions needs curvature in four directions. If the last
+two directions disappear from the calculation, two sliders alone cannot
+repair the result. Sections 10 and 11 give the actual operators and an
+elementary counterexample to that shortcut. Section 12 explains the precise
+connection to the radial coordinate in RHRed.
+
+  1   The requests and the resulting decisions
+  2   Two additions of 200 in Zeta Loom
+  3   Black holes, starlight and interacting galaxies
+  4   Returning to recent Lean mathematics
+  5   Laguerre Bloom, the renderer and the controls
+  6   Prime Larch and the arithmetic of paths
+  7   Herglotz responses on trees and on fields
+  8   Three ways to change the spectral problem
+  9   Twelve recent projections and twelve URH fractals
+ 10   What a four-dimensional slice measures
+ 11   The four Laplacian constructions
+ 12   The radial connection to RHRed and its limits
+ 13   Reproduction, checks, release history and open work
+ 14   Source and evidence index
+
+The chronology below follows the requests and the retained project records.
+When a short request such as “develop” left the method open, the account
+identifies the resulting implementation choice. The mathematical derivations
+explain why the constructions work. A suggested comparison is labelled
+separately from a test that actually ran.
+
+
+1. THE REQUESTS AND THE RESULTING DECISIONS
+
+The first brief asked for attractive fractal candidates from recent
+mathematical work, suitable for a new Netcup page. The next requests asked
+for 200 and another 200. This created two practical questions. How can
+someone find something interesting in a collection that large? How can the
+renderer show that two studies differ mathematically even when their colors
+look similar?
+
+The first explicit usability correction was to make the controls easier to
+find and use. That meant visible settings near the picture, direct numerical
+entry where precision matters, sensible defaults, a way to undo a change and
+links that reopen the same view. A later request for an older black-hole
+render also asked for sliders. The follow-up specified physical initial
+inputs. Changing the view of a recorded film cannot change its initial
+conditions. That distinction led to separate recorded and live modes.
+
+The physics work then expanded from light around a compact object to stars,
+a gas component, a pair of galaxies and successive accuracy checks. When the
+request returned to recent Lean passes, the stated aim was to identify
+mathematics likely to render well. It called for a selection process and a
+new endpoint. An inventory of successful build jobs would have answered a
+different question.
+
+The Lean Forms work added studies and improved the rendering loop. The
+navigation request established a consistent division of labor for the arrow
+keys. Left and Right change the study. Up and Down change a parameter. The
+interest in Prime Larch shifted attention to the mathematical structure
+behind a favorite image. The request to remove an extra visual indicator
+mattered equally. Branch inspection should report the information while
+leaving the image clean.
+
+The question “Are those trees?” led to a structural test. What is a vertex,
+what connects it to its neighbors, and can two apparently coincident
+branches represent different histories? Once those answers were explicit, a
+finite matrix on the tree became a natural input to a Herglotz projection.
+The requests for a 3D rendering, projections on other fractals and a further
+nontrivial transform successively changed the geometry, the underlying
+operator and the response being measured.
+
+The discussion then returned to recently passed Lean material. The link to
+Laguerre Bloom gave a concrete visual reference for the request to make URH
+fractals. Its overlapping luminous curves, visible equations and
+controllable input guided the new two-dimensional series. The final request
+for a few 4D Laplacian examples produced four distinct constructions, with
+two independently adjustable coordinates and a common test for genuine
+four-dimensional dependence.
+
+Several catalog counts occur below. They count different things. A study, a
+finite model, a projection, a camera shape, a transformed response, an
+exported image and a Lean declaration are different units. Adding all of
+their counts together would overstate what was produced.
+
+
+2. TWO ADDITIONS OF 200 IN ZETA LOOM
+
+The collection matching the two requests for 200 is Zeta Loom. The earlier
+Jet Atlas is a separate catalog. In Loom the bookkeeping is
+
+  001–018     18 starting studies in six families
+  019–218    200 additions in forty families of five
+  219–418    200 additions in another forty families of five
+  Total      418 distinct study IDs in 86 families
+
+The first expansion drew on snapshot 6fd7dc0823 of attack-on-stokes. It gave
+fifty places each to Mirrors, Geometry, Waves and Root maps. Fire Dahlia
+uses circle inversions, Pearl Dial belongs to the geometric constructions,
+Ice Cyclone illustrates wave structure and Polar Pinwheel belongs to the
+root maps. The five consecutive blocks of forty each sample all forty new
+families. This ordering makes it possible to survey the families before
+looking at closely related variants.
+
+The second expansion drew on snapshot 9eefb3f233. Its 65 Moments, 70
+Sculpture and 65 Threads studies used ideas from inverse moments, odd-zeta
+profiles, dyadic energies, signed correlations and the Newton basis. Wind
+Funnel uses Möbius signs in a finite exponential sum. Orchid Crown uses
+ratios from a rising basis to build whorls. Amber Eight turns a moment node
+into a shear and rotation. These three cases illustrate how the same
+arithmetic material can enter through a coefficient, a local change of scale
+or an update law.
+
+The formula panel gives a reader a way to separate four decisions. What is
+taken from the mathematical source? Which finite interval or orbit length is
+used? What recurrence, fold or projection is added? Which quantity is
+converted into color? A similar-looking image can result from quite
+different answers. Conversely, changing only a palette may leave every
+scalar sample unchanged.
+
+The release record reports distinct sampled fields for the 418 studies
+before palette application. It also reports 436 matching comparison frames
+for the earlier 218. The first result checks sampled diversity at those
+settings. It cannot prove global inequivalence of the formulas. The second
+protects the earlier pictures while allowing the renderer to change
+internally.
+
+On wide screens the settings sit beside the image and on narrow screens
+below it. A slider serves exploration, a nudge serves small corrections and
+typed input serves reproduction. The Loom viewer supports an 80-change
+history per study, palette and brightness changes using cached results, a
+movable camera and separate 2048 × 2048 exports. A square export from a wide
+view may omit part of the sides. The saved link carries the camera and
+settings.
+
+  https://randogelion.xyz/fractals/loom/#first
+  https://randogelion.xyz/fractals/loom/#new
+  https://randogelion.xyz/fractals/loom/200-studies.webp
+  https://randogelion.xyz/fractals/loom/219-418.webp
+
+
+3. BLACK HOLES, STARLIGHT AND INTERACTING GALAXIES
+
+3.1  Recovering an earlier renderer
+
+The black-hole request involved two different capabilities. The original
+film provided a fixed, repeatable sequence from the BKQR GR Optical Dynamics
+renderer and a GW150914-inspired preset. Lens, Field and Screen share the
+same model clock. At 30 frames per second, 360 frames give twelve seconds.
+The four stage markers begin at frames 1, 199, 215 and 331. Switching views
+at one frame is useful because the scene time remains fixed.
+
+Live controls answer a different question. What happens when the initial
+mass split, separation, starting angle or aligned spins change? Once an
+input changes, the archived pixels cannot represent the modified scene. The
+interactive modes recompute an approximate view. A shareable frame of the
+original film and a shareable live initial condition therefore have
+different meanings.
+
+The later Disks view uses a circular, nonspinning inspiral model with third
+post-Newtonian binding energy and 3.5 post-Newtonian luminosity.
+Schematically, for a monotone orbital parameter u,
+
+    dE/dt = −L,                 du/dt = −L(u)/E′(u).
+
+The derivative matters because a luminosity is an energy loss per unit time.
+Converting it to a change in separation or frequency requires the energy
+relation. The later merger and ringdown use fitted quantities. Spin inputs
+affect the remnant estimates, angular momentum and rendered disks. They do
+not turn the nonspinning inspiral law into a fully spinning binary
+evolution. The binary ray model uses a retarded scalar potential and a
+spherical final field.
+
+The Kerr view addresses a single rotating hole. It traces rays in Mino time
+and models frame dragging, propagation delay, frequency shifts and a
+spin-dependent innermost stable circular orbit. The observer can vary spin,
+temperature, outer radius, cloud and hot spot. This is a more specific
+optical model for a different spacetime. It does not derive a dynamical
+binary metric or evolve a magnetized disk. Thermal coloring and texture are
+illustrative.
+
+  https://randogelion.xyz/fractals/loom/black-hole/
+  https://randogelion.xyz/fractals/loom/black-hole/?view=kerr
+
+3.2  What “galaxy-star-fluid” required
+
+The requested coupling of light and gravity made it useful to distinguish
+collisionless stars from gas with pressure and momentum exchange. The
+recorded single-disk model advances 28,000 stellar tracers and 16,000 gas
+parcels with a staggered leapfrog step of 0.01 in dimensionless units. The
+mass grid is 64 × 64 with a zero-padded 128 × 128 convolution. The gas grid
+is 144 × 144. A softened central field, halo and off-grid approximation
+complete the force model.
+
+A useful check on the light coupling is a shell with optical-depth increment
+
+    Δτ = 0.07 × opacity × μ / (r² + 0.01),
+    L_out = L_in exp(−Δτ),
+    L_abs = L_in (1 − exp(−Δτ)).
+
+Here μ is a shell gas-mass fraction in the single-disk convention, unrelated
+to the Möbius function below. Empty or transparent shells receive zero
+absorbed fraction. Increasing opacity cannot remove more light than arrives.
+The radiation control scales the impulse. A radial shell model loses
+directional shielding, so two very different azimuthal distributions may
+have the same attenuation. The original core prescription also removes
+captured gas without adding it to the fixed core mass.
+
+3.3  Why two galaxies required a new test
+
+Drawing a second disk beside the first would still permit two unrelated
+trajectories. In the encounter, both systems contribute to the force from
+the first kick. Relative motion, disk orientation, spin and the response of
+both nuclei matter. The pair uses 48,000 stars and 28,000 initial gas
+parcels in total. The camera can foreshorten a separation, so the separation
+diagnostic is computed in model coordinates. A local minimum identifies a
+sampled close approach. A flyby can have such a minimum without coalescing.
+
+The refined planar comparison keeps the particle positions fixed while the
+force solver changes. The original solver differentiates a potential
+softened over 0.72 grid cells. A changing mesh span changes that physical
+smoothing length. The refined calculation uses a 128 × 128 grid with a
+zero-padded 256 × 256 mesh and convolves with both components of the planar
+Plummer force. The target softening is 0.065 model units. Each isolated disk
+supplies its own initial circular-speed curve. The pair has a separate 192 ×
+192 gas grid.
+
+The archived test divides the RMS force error at 200 stellar probes by the
+RMS direct planar disk force at the same positions and fixed softening.
+
+    Encounter step        Original       Refined
+                 0          24.96%         6.10%
+               470           9.60%         1.77%
+             1,200          53.69%        12.01%
+
+The same-snapshot comparison isolates a spatial approximation. Comparing two
+freely evolved end frames would mix this error with sensitivity to earlier
+kicks. The late error remains substantial as tidal debris spreads over a
+larger domain. These numbers say nothing by themselves about agreement with
+a measured galaxy.
+
+3.4  Subsequent refinements and their limits
+
+Tilting the camera on a planar simulation preserves planar dynamics. Tilted
+encounters instead use a three-dimensional spatial tree with mutual forces,
+direct treatment of nearby leaves and approximations for distant cells. A
+sparse gas grid of spacing 1/32 exchanges pressure impulses between
+neighbors. Entry into a sphere of radius 0.044 transfers captured mass and
+all three linear momentum components to the receiving core.
+
+The thermal model tracks specific energy 1.5 × 0.039² × T. Compression,
+expansion, mixing, absorption and cooling can change T. A floor at 0.12
+prevents unphysical negative temperatures and can supply energy. Gravity and
+photon thrust enter the energy discussion as external forces. Even a small
+time step cannot restore a conservation law that the source terms or the
+floor alter.
+
+The live-halo extension replaces a chosen share of the analytic halo by
+6,144 collisionless particles per galaxy. The represented mass is subtracted
+from the analytic component and the core's inertial weight. Otherwise the
+same matter would gravitate twice. Opposed samples and velocities reduce
+initial bulk drift. A separate random stream keeps the stellar and gas
+samples comparable when the halo setting changes. The isolated
+circular-speed prescription initializes each disk. Equilibrium for a pair
+would need a separate argument.
+
+The most informative controls compare the same initial conditions with a
+smaller step, a fixed versus live halo, or fixed versus evolving gas
+temperature. These comparisons separate time integration, force resolution
+and model choice. The further request to return to Lean mathematics ended
+the physics emphasis. The transferable lesson was to expose a mathematical
+input and an observable that can test its effect.
+
+  https://randogelion.xyz/fractals/loom/galaxy/
+  https://randogelion.xyz/fractals/loom/galaxy/?preset=encounter&refined=2&thermal=1&live=1
+
+
+4. RETURNING TO RECENT LEAN MATHEMATICS
+
+4.1  From a checked statement to a renderable object
+
+A proof file may contain several different kinds of useful material. A
+formula can supply coefficients. An identity can give a second way to
+evaluate a sum. A symmetry can provide a test. A hypothesis can prescribe a
+domain of validity. An existence theorem alone may supply no usable samples.
+These roles need separating before a study receives a title.
+
+For a reproducible interpretation, record the source revision, declaration,
+mathematical domain, finite substitute, adjustable parameter, observable and
+independent check. For instance, a theorem about an infinite list of marks
+does not supply their locations. A drawing may explicitly choose regular
+polygons, evaluate a finite logarithmic derivative and explain the choice.
+The marks in that drawing must not be reported as discovered zeros.
+
+The Lean Forms gallery brought twelve studies from the offline edition to a
+new endpoint. Two further sets of twenty brought the total to 52. The
+retained classification counts seven direct formula evaluations, 22
+geometric extensions and 23 iterations or circle packings. The categories
+describe the displayed construction. They do not rank the strength of the
+source theorem.
+
+The first added group used logarithmic averages, an odd resolvent,
+reciprocal excess, threshold circles, reflection, gamma factors, prime
+powers, Laguerre polynomials and a Cayley map. The next group used
+inversions, beta integrals, gamma ratios, prime factorizations, centered
+reflections and logarithmic means. These choices gave the viewer several
+distinct ways to convert a one-dimensional sequence into a plane image.
+
+  https://randogelion.xyz/fractals/lean-forms/
+  https://randogelion.xyz/fractals/lean-forms/#new
+  https://randogelion.xyz/visuals/?group=forms
+
+4.2  What “passed” means here
+
+Two later source checks were especially useful when selecting the twelve new
+reliefs. The extension check covered 119 modules with 588 matched axiom
+reports. The WX-03 block check covered 14 modules with 69 reports. The final
+joint jobs both succeeded. Some earlier jobs that built individual files had
+nonzero exit status elsewhere in their graph. The records therefore identify
+the joint job and revision, separately from any earlier report.
+
+The published inventory covers 375 modules over four import graphs at their
+recorded revisions. Counting 119 + 14 = 133 identifies the two batches of
+previously unrun modules. Neither 133 nor 375 counts newly established
+unconditional theorems. Axiom reports, module imports and proof conclusions
+answer different questions. Seven supplier obligations remain open in the
+cited inventory.
+
+The twelve recent reliefs have 15 source references across 13 distinct
+modules. The original twelve URH fractals cite 14 modules from two builds.
+The two lists share a build. Their 27 distinct module names are disjoint
+across the two lists. Section 14 gives the precise revisions. The four later
+Laplacian constructions have independent numerical checks. They carry no
+additional Lean pass claim.
+
+
+5. LAGUERRE BLOOM, THE RENDERER AND THE CONTROLS
+
+5.1  A worked example of arithmetic becoming geometry
+
+Write q = p^j for a positive prime power with j ≥ 1 and q ≤ 47. For each q
+set x = 5 log q and use
+
+    L_{−1}(x) = 0,    L_0(x) = 1,
+    L_k(x) = (2 − x/k)L_{k−1}(x) − L_{k−2}(x).
+    c_k = −5 Σ_{q=p^j≤47} (log p) L_k(5 log q) / q³.
+
+These are generalized Laguerre polynomials of parameter one. At k = 1 the
+recurrence gives 2−x, a useful indexing check. Powers of a prime use log p,
+so q = 8 receives log 2. The finite window and omission of the pole term are
+choices in the image. The bloom retains k = 1,…,64.
+
+For m = 0,…,111 put
+
+    b_m = 1 + 1/(m+1),      a_{m,k} = c_k / b_m^k,
+    F_m(z) = Σ_{k=1}^{64} a_{m,k} z^k / √(Σ_{k=1}^{64}|a_{m,k}|²).
+
+All coefficients here are real. With z on the unit circle, orthogonality of
+its powers makes the angular mean of |F_m|² equal to one. Indeed,
+integrating z^k times the conjugate of z^l leaves only k = l. Thus the
+family can show how damping redistributes energy among degrees without a
+dominant overall norm change. At m = 0 the damping base is 2. At m = 111 it
+is 113/112, which retains much more high-degree structure.
+
+With slider t in [0,1] the integer winding number is P = 3 + round(8t). At
+the default midpoint P = 7. A convenient description of the unscaled curve
+is
+
+    exp(i(θ/P − π/2 + 2πl/P)) [s_m + 0.235 F_m(exp(iθ))],
+    s_m = 0.56 + 0.60 log(m+1)/log(112),    0 ≤ l < P.
+
+Each successive copy continues the preceding arc because the polynomial
+input returns after one circuit. Light accumulates along arc length.
+Bilinear deposition spreads it among neighboring pixels, and a final tone
+curve makes overlapping strands luminous. This separates winding, damping,
+radial spacing, sampling and coloring. Each plays a distinct role in the
+result.
+
+The parameter changes a winding count. It cannot produce 101 distinct counts
+from nine possibilities. Skipping adjacent slider positions that display the
+same integer lets every arrow press have a visible effect. The reference
+link used in the discussion was
+
+  https://randogelion.xyz/fractals/lean-forms/#laguerre-bloom
+
+5.2  Why the runner changed
+
+Many orbit images can be split by scanline. A curve can cross an entire
+frame and may deposit light into the same pixel from widely separated
+parameter values. Dividing the latter by output row without accounting for
+those crossings risks seams or duplicated work. Of the 52 gallery kernels,
+34 accept a row interval and 18 run as whole images. A bounded worker pool
+uses at most six workers and limits that to three on machines reporting at
+most 4 GiB.
+
+The runner reuses coefficient tables and the appropriate preview geometry.
+It drops unassigned stale work and keeps at most one waiting drag preview. A
+completed preview can be shown during continued input. A late answer from an
+earlier study cannot overwrite a newer selection. Bound the cache by bytes,
+include the study, parameter and size in the key, and keep a 1600 px export
+from evicting many interactive frames.
+
+The ordinary gallery uses a 264 px preview and an 864 px settled frame. A
+change event or about 105 ms of inactivity starts the full render. The
+separate URH viewer uses a 115 ms pause. The difference matters when
+describing measured response time. A fast preview and a deliberately delayed
+final solve serve different purposes.
+
+The original 32-study comparison reported the following local medians in
+milliseconds on one Ryzen 9 9950X3D system.
+
+    Operation                       Before       After
+    Open at 864 px                   201.8        77.9
+    First slider preview              25.8        10.1
+    Settled frame after input        396.0       176.7
+    Reset after the move             188.9         0.5
+
+The report records 64 matching canvas comparisons. Reset can reuse a cached
+frame, so the last figure is a poor estimate for a fresh numerical solve.
+These were headless Chrome measurements of canvas updates. Device refresh,
+network loading and phone performance require separate observations.
+
+
+6. PRIME LARCH AND THE ARITHMETIC OF PATHS
+
+6.1  What makes it a tree
+
+Start with one trunk. A vertex records one actual segment and the sequence
+of prime labels used to reach it. Each non-root vertex has exactly one
+parent, obtained by deleting the last label. A crossing of strokes in the
+picture creates no edge. Distinct paths that happen to arrive at the same
+pixel still have distinct vertices. The abstract graph is therefore a rooted
+tree, even if its planar image has crossings or repeated strokes.
+
+The ordered labels are 2, 3, 5, 7, 11, 13 and 17. In Prime Larch the child
+with label 2 attaches at the tip and turns by +0.048 radians. For index j
+from 1 through 6, with the index of 2 taken as zero, the attachment fraction
+is 0.95−0.096j. The turn is (−1)^j a log p. The default angle scale a is
+0.84 and the exponent σ is 0.614. The child length ratio is p^(−σ).
+
+Let O be the start point and V the directed complex vector of a segment.
+Write t_p for the attachment fraction and r_p = p^(−σ) exp(iθ_p). The new
+segment has
+
+    O′ = O + t_p V,                     V′ = r_p V.
+
+After labels p then q, the final vector is r_q r_p V and the final starting
+point is O + (t_p + t_q r_p)V. Reversing the order keeps the vector because
+complex multiplication commutes. The starting point becomes O + (t_q + t_p
+r_q)V. These start points agree only under an additional relation. This
+calculation explains why equal arithmetic products can remain visually
+distinct.
+
+For an arbitrary word the length relative to the trunk is (∏p)^(−σ). The
+direction is the sum of its turns plus the trunk direction. Grouping by
+prime product consequently speeds up counting. Identifying all such words as
+one vertex would lose attachment history, so grouping for counts and
+building the actual tree are separate operations.
+
+6.2  An order-dependent cutoff
+
+In the default drawing, a segment at depth twelve or with length below 0.006
+trunk lengths has no children. The segment that first crosses the length
+threshold is still present. A lower depth limit can be selected. Ignoring
+the order of the prefixes would give incorrect multiplicities.
+
+For 105 = 3·5·7 the three primes are distinct. All six permutations have
+viable parents at the default settings. For 9,826 = 2·17³ there are 4!/3! =
+4 formal orders. If 2 comes last, its parent has product 4,913 and relative
+length about 0.005414. That parent is terminal. In the other three orders
+the third-level product is 578 with length about 0.020145, so the final 17
+is drawn. The final length is about 0.003537 in all three surviving orders.
+The answer is three drawn words, even though the arithmetic multiset admits
+four.
+
+    https://randogelion.xyz/fractals/lean-forms/branches/#larch?path=3.5.7
+    https://randogelion.xyz/fractals/lean-forms/branches/#larch?path=2.17.17.17
+
+The companion page contains five collections of five trees. Originals vary
+signs, logarithms, residue classes and gaps. Groves use geometric, root and
+harmonic progressions. Waves vary phase. Sequences use binary reversal,
+Fibonacci values, Pascal coefficients and related discrete rules. Geometry
+uses angles, chords and projections. Holding the prime ratios fixed while
+changing a turn rule helps identify whether a visual pattern came from the
+lengths or the angular arrangement.
+
+The request to remove the extra visual indicator was respected by putting
+path information in the panel. Selecting a branch need not paint a dot or a
+label on top of it. Lowering a depth limit can temporarily hide a path and
+raising it can recover the same selection.
+
+6.3  Smooth manipulation without changing the model
+
+The tree preview uses a full-geometry bounding pass. Otherwise omitting the
+finest twigs during a drag would change the camera scale and make a
+stationary branch appear to jump. At preview resolution the renderer
+combines light from tiny twigs into the parent stroke. The arithmetic counts
+still use the full branching rule. A separate worker and an adaptive 288–608
+px preview keep the number and picture responsive. After a pause of about
+110 ms a separate 1000 px pass resolves the full geometry. A 1600 px export
+uses the full method.
+
+The retained checks include a 562,311-segment stress case. A speed result
+must say whether it measured the preview, the settled geometry, a cached
+response or the export. Comparing a simplified drag frame directly to a
+final print would confound sampling with performance.
+
+
+7. HERGLOTZ RESPONSES ON TREES AND ON FIELDS
+
+7.1  The common scalar
+
+For this section z denotes a spectral parameter. The z slider in the later
+four-dimensional pictures has a different meaning. Let A be a finite
+self-adjoint matrix, v a unit vector, z = E+iη with η > 0, and
+
+    R(z) = (A−zI)⁻¹,              m(z) = v*R(z)v.
+
+In an orthonormal eigenbasis with eigenvalues λ_j and nonnegative weights
+w_j = |⟨u_j,v⟩|² summing to one,
+
+    m(z) = Σ_j w_j/(λ_j−E−iη),
+    Im m = Σ_j w_j η/((λ_j−E)²+η²) = η ‖R(z)v‖² > 0.
+
+Cauchy–Schwarz gives η|m|² ≤ Im m. Also 0 < η Im m ≤ 1 follows term by term.
+These facts supply both a numerical check and a bounded lighting signal. The
+sign of the imaginary part depends on using A−zI. Reversing that convention
+without changing the lighting rule would invert an essential test.
+
+For a single site A = [a], m = 1/(a−E−iη). At E = a the response is i/η, the
+light η Im m is one and arg m = π/2. With the chosen relief displacement
+
+    h = λ (1/2 − arg(m)/π)
+
+this is a bright point of zero displacement. A reader can now see why the
+greatest brightness need not mark the highest peak. Energy selects a
+spectral region. Positive width smooths a resonance. Lift changes geometry.
+A camera move changes none of them.
+
+7.2  The operator on the actual tree
+
+Each segment supplies one basis vector. The trunk diagonal is zero. A child
+labelled p has diagonal log p. Its edge coupling to the parent is p^(−σ).
+The diagonal choice and the repeated use of the length ratio as coupling are
+modeling choices. The finite tree itself determines the sparsity pattern.
+
+Delete one edge. The two sides become independent subtrees. Let g_{u→v}
+denote the diagonal response at u on the side that excludes v. A Schur
+complement at u gives
+
+    g_{u→v} = 1 / (a_u − z − Σ_{w adjacent to u, w≠v} b_uw² g_{w→u}).
+
+At a leaf the sum is empty. Evaluate toward the root, then propagate the
+opposite messages outward. Including every neighbor in the denominator
+yields the true diagonal m_u for the full tree. Each real edge coupling
+appears squared because the elimination traverses the edge in both
+directions. An outgoing message must omit its recipient, otherwise the
+calculation immediately counts a return through the removed edge.
+
+As a check, for two sites with diagonals a, d and coupling b the first
+diagonal is
+
+    (d−z) / ((a−z)(d−z)−b²).
+
+The leaf rule gives 1/(d−z), and substitution gives precisely the displayed
+fraction. More generally, if all incoming imaginary parts are positive, the
+outgoing denominator has negative imaginary part, and taking its reciprocal
+restores positivity. The tree avoids a dense inverse. Every directed edge
+carries a scalar message.
+
+The 3D geometry transports an orthogonal frame along the tree. Before the
+ordinary signed turn, twist the frame by λ(arg m_u−π/2). At zero lift this
+has no effect, giving a concrete planar limit. The sign used for this frame
+twist differs from the later height convention. Branch lengths and
+attachment points still come from the original rules. A projected crossing
+does not join vertices. The software renderer uses a depth buffer when WebGL
+2 is unavailable.
+
+  https://randogelion.xyz/fractals/lean-forms/branches/#larch?view=3d
+
+7.3  Applying the idea to pictures that have no branch graph
+
+The request to use Herglotz projections on other fractals required
+specifying a new graph and a sampling vector. A bounded pixel value alone
+does not determine either one. Two routes were retained.
+
+For 51 earlier non-tree gallery studies, the renderer samples the image. It
+forms a weighted brightness with coefficients 0.2126, 0.7152 and 0.0722 and
+smooths each direction with weights 1/4, 1/2, 1/4. The diagonal is three
+times the square root of the normalized smoothed brightness. That
+construction depends on the image's color-to-brightness conversion. Its
+spectral response is a property of the chosen image model.
+
+The 44 formula studies instead compute a scalar potential q separately from
+the palette on a 180² preview or 432² settled grid. A change to color alone
+leaves q unchanged. A useful test is to erase the color buffer, recompute
+the resolvent and compare it with the original response. This independence
+cannot be assumed for the 51 brightness-derived inputs.
+
+The 44 grew in groups of twelve, twenty and twelve. The first group used
+harmonic and orbital constructions. The next included Prime Fir, Golden
+Spindle, Solar Strait, Harper Wings, Eta Tessera and other constructions,
+dynamics, geometry and series. The last came from the two recent joint
+checks in section 4. In all, 51 + 44 = 95. Prime Larch has its separate tree
+operator. Prime Fir is a scalar branching pattern in the relief gallery.
+
+7.4  Four choices of A and v
+
+    LINES
+    Use open row and column chains, each with coupling 0.28. Take their
+    direct sum and v = (e_row,e_column)/√2. The response is the average
+    of the two diagonal entries. The normalization explains the factor
+    1/2. Sweeps in opposite directions compute the chain diagonals.
+
+    STAR
+    Connect a center to eight independent leaves with coupling 0.24.
+    The neighbors lie about eight percent of the grid width away.
+    Reflect at boundaries and retain repeated samples as distinct leaves.
+    The center response is 1/(q₀−z−0.24² Σ_j 1/(q_j−z)).
+
+    CYCLE
+    Take the point and its three quarter-turns, with four couplings of
+    0.40 and a closing edge. Measure at the first site. Even a point at
+    the center can give four equal diagonals on four distinct vertices.
+    An open-chain elimination that drops the closing edge changes A.
+
+    SPIRAL
+    Visit seven sites. Each move contracts the radius by 0.7 and turns
+    30 degrees clockwise. Interpolate q bilinearly and couple consecutive
+    samples by 0.36. The vector (1,0,−1,0,1,0,−1)/2 has norm one.
+    Opposite signs on either side of every even-positioned site cancel
+    on the bare path. The full response retains off-diagonal cross terms.
+
+A useful diagnostic is a constant diagonal q on Spiral. The adjacency part
+annihilates v, so m = 1/(q−z) regardless of the path coupling. Averaging
+seven diagonal entries generally gives a different answer. This
+distinguishes a vector projection from a trace.
+
+The sheet takes height 0.60h. The globe radius is 0.93 + 0.26h
+cos(latitude). The torus has major radius 0.70 and minor radius 0.29 +
+0.18h. Mirrored samples close visual seams, and polar displacement tapers on
+the globe. Wrapping a mesh around a torus does not add periodic edges to the
+Lines operator. Shape, operator and projection vector can therefore be
+examined separately.
+
+  https://randogelion.xyz/fractals/lean-forms/relief/
+
+
+8. THREE WAYS TO CHANGE THE SPECTRAL PROBLEM
+
+The request for another nontrivial transform meant the original response
+should change in a mathematically identifiable way. The three experiments
+change different parts of the finite model. Each can be compared with the
+original at the same input, projection, camera, width, energy, mesh and
+lift. Neutral color helps separate geometry from a palette change.
+
+8.1  Prime folds
+
+On a normalized coordinate let T_p(u) = arccos(cos(pπu))/π and apply it
+separately to both coordinates. Select primes from the initial segments of
+2,3,5,7 and normalize w_p = p^(−σ)/Σ_r r^(−σ). At σ = 1 with primes 2 and 3,
+the weights are 3/5 and 2/5. Put M₀ = m and iterate
+
+    M_{k+1}(u) = 1 / [1/m(u) − g² Σ_p w_p M_k(T_p(u))].
+
+Every new generation attaches independent descendants to the original root
+block. The term 1/m(u) remains fixed. Replacing it by 1/M_k(u) would define
+a different recursion. Copies can have equal samples without becoming the
+same vertex. A real edge of size g√w_p produces the factor g²w_p through
+elimination. The inverse of an upper-half-plane number has negative
+imaginary part. Subtracting a nonnegative weighted sum of upper-half-plane
+values keeps that sign, and the final inverse restores positivity.
+
+At g = 0 or depth zero the response reduces to m. These are exact checks.
+The prime folding map is a deliberate finite coupling rule. It has no
+established interpretation as an Euler product for a zeta function.
+
+8.2  Flux loop
+
+Use four rotated copies and a Hermitian coupling matrix H_φ. A closing edge
+carries a phase exp(iφ) and the reverse edge carries its conjugate. The
+observable is the first diagonal of
+
+    (diag(1/m₀,1/m₁,1/m₂,1/m₃) + H_φ)⁻¹.
+
+Rephasing individual vertices can move the phase from edge to edge, but the
+accumulated phase around a closed loop survives. On a tree the corresponding
+phases could all be removed by choosing phases successively from the root.
+This is the reason to use a loop. The comparison at zero coupling recovers
+the first unmodified response. Phases separated by a full turn should agree.
+
+8.3  Strip layer
+
+Let a = v*Av, r = Av−av and b² = ‖r‖². If b is positive, the next direction
+is r/b in the orthogonal complement of v. Write the matrix in the
+decomposition into the line through v and its complement. Eliminating the
+latter gives
+
+    m = 1/(a−z−b²m₁),           m₁ = (a−z−1/m)/b².
+
+This exposes what lies beyond the first Jacobi coefficient. When b² vanishes
+the original vector is an eigenvector and the normalized second direction is
+undefined. The viewer keeps the original response when b² ≤ 10⁻¹⁴. That is a
+numerical fallback. It must not be interpreted as a second independent
+measurement. Spiral uses a centered expression to reduce cancellation.
+
+The original and transformed fields are cached separately. Camera motion
+bypasses the solve. Changing a transform can reuse the original projection.
+A PNG saves the chosen result even when the comparison screen shows both
+views.
+
+  https://randogelion.xyz/fractals/lean-forms/relief/#laguerre-orchid?transform=prime&compare=1&eta=0.15
+  https://randogelion.xyz/fractals/lean-forms/relief/#lattice-shell?shape=globe&mode=star&transform=flux&compare=1&eta=0.15
+  https://randogelion.xyz/fractals/lean-forms/relief/#prime-fir?mode=star&transform=strip&compare=1&energy=0.9&eta=0.12&lift=0.82
+
+
+9. TWELVE RECENT PROJECTIONS AND TWELVE URH FRACTALS
+
+The two groups answer different requests. The first turns an observable into
+a diagonal q for Herglotz 3D. The second draws a planar construction
+directly in the spirit of Laguerre Bloom. The references give the module and
+inclusive line numbers at the checked revision. Section 14 identifies that
+revision for each group.
+
+9.1  The twelve recent reliefs
+
+01  Prefix Iris                                    URHWX06Prefix 51–79
+    https://randogelion.xyz/fractals/lean-forms/relief/#prefix-iris?shape=torus&mode=cycle&energy=1.19&eta=0.25&lift=0.88
+
+Averaging all prefixes from 0 to N−1 counts a term of index k exactly N−k
+times when 2 ≤ k < N. Dividing by N gives the triangular weight 1−k/N. For N
+= 33 the terms at 2 and 32 receive 31/33 and 1/33. The drawing assigns each
+prime power a cosine with that many angular petals, a radial frequency
+proportional to its logarithm and amplitude log p. The signed result
+determines the potential. Computing the original nested sums checks the
+faster weighted computation.
+
+02  Residue Halo                       URHWX03ClassCoefficients 74–98
+    https://randogelion.xyz/fractals/lean-forms/relief/#residue-halo?shape=globe&energy=1.24
+
+Character orthogonality selects the value on the unit class of a prime. At
+modulus 13 the drawing assigns a plane wave to each unit residue, with angle
+2πr/13. It sums over primes through 43 except 13. That exception is required
+for the unit-class evaluation. The logarithmic phase, inverse square-root
+weight and geometry are chosen inputs.
+
+03  Pole Diadem                                 URHWX05DiskSum 21–33
+    https://randogelion.xyz/fractals/lean-forms/relief/#pole-diadem?energy=1.22&eta=0.28&lift=0.81
+
+A double root at a contributes 2/(z−a) to a logarithmic derivative. A
+pentagon and decagon provide example locations around 1/2. Multiplication by
+z−1/2 converts the sum into a quantity related to angular variation. Away
+from the marks the angular derivative of log magnitude equals the negative
+imaginary part of that product. The image uses the imaginary component with
+a contrast adjustment. Skipping a singular term is a display convention at
+the mark.
+
+04  Gamma Moth                                   URHWXGrandZeta 43–46
+    https://randogelion.xyz/fractals/lean-forms/relief/#gamma-moth?shape=globe&mode=spiral&energy=1.19&eta=0.25&lift=0.88
+
+Use the phase of ½s(s−1)π^(−s/2)Γ(s/2) after the change of variable s = ½ +
+az/(1−0.55z²). The recurrence Γ(1+s/2) = (s/2)Γ(s/2) cancels the removable
+factor before numerical evaluation. Further recurrence shifts the argument
+right for a Stirling approximation. The third and seventh phase harmonics
+give the two scales of wings. This uses the completion factor alone. It does
+not evaluate the zeros of the completed zeta function.
+
+05  Paired Quills                                URHWX05Pairing 19–36
+    https://randogelion.xyz/fractals/lean-forms/relief/#paired-quills?shape=globe&lift=1.05
+
+For R(s) = 1−conjugate(s), pair P(s) with conjugate(P(R(s))). Under
+reflection the product is conjugated and its imaginary part changes sign.
+Choose seven equally spaced roots on Re s = 1. Soft normalization of the
+paired factors controls contrast close to a root. The spacing slider moves
+the example roots.
+
+06  Cover Garden                               URHWX03ExactCover 20–44
+    https://randogelion.xyz/fractals/lean-forms/relief/#cover-garden?mode=star
+
+In the additive group of order eight allow every singleton and the four
+antipodal pairs. Require the singleton {0}. For each subgroup, count the
+exact covers of each length, measured in blocks. A cover with k blocks
+contributes z^k. For subgroup sizes 1, 2, 4 and 8 the respective
+contributions are
+
+    z,       z²,       z³(1+z),       z⁵(1+z)³.
+
+In the full group, 0 being a singleton forces 4 to be a singleton. Each of
+the other three opposite pairs can remain one block or split into two. Hence
+the last term. The total P(1) is 12. Iterating 0.28 + 0.19i − gP(z) and
+accumulating early visits near squared radius 0.35 adds the fractal
+dynamics. The finite combinatorial polynomial is recoverable without
+rendering an orbit.
+
+07  Velvet Weave                                    URHWX05Band 19–27
+    https://randogelion.xyz/fractals/lean-forms/relief/#velvet-weave?shape=torus&energy=1.19&eta=0.25&lift=0.96
+
+On −1 < Re s < 2 take W(s) = (s+2)(3−s). Reflection across Re s = 1/2
+preserves the magnitude and reverses the phase. The chosen cosines use 22
+times the phase and a scaled logarithm of |W|/6.25. Their product respects
+the reflection, giving a symmetry test independent of the final palette.
+
+08  Abel Weave          URHWX06AbelLimit 20–30, URHWX06PowerStep 12–14
+    https://randogelion.xyz/fractals/lean-forms/relief/#abel-weave?shape=globe&energy=1.25&eta=0.28&lift=0.69
+
+Use the finite difference n^(−s) − (n+1)^(−s) with E(n) = √n exp(i n²x) for
+1 ≤ n ≤ 18. For any weights a_n the finite identity is
+
+    Σ_{n=1}^N E(n)(a_n−a_{n+1})
+      = Σ_{n=1}^N (E(n)−E(n−1))a_n − E(N)a_{N+1},    E(0)=0.
+
+This is obtained by shifting the second sum by one index. Ignoring the last
+term would produce a different finite field. The independent computation
+retains the boundary correction. The image compares the squared magnitude of
+the sum with the sum of the individual squared magnitudes.
+
+09  Quartic Crossing                         URHWX03BlockExample 19–35
+    https://randogelion.xyz/fractals/lean-forms/relief/#quartic-crossing?shape=torus&mode=cycle&energy=1.35&eta=0.24&lift=0.92
+
+Choose χ modulo five with χ(2) = i. The two rows contain powers 0 and 1
+versus 2 and 3. Replace their primitive L-functions by finite Euler products
+through 43 and compare the log magnitudes. The primitive principal character
+has conductor one, so its local factor at 5 must be retained. The ratio
+exposes the distinction between the two rows.
+
+10  Crystal Dunes                              URHWX06PoleProduct 12–20
+    https://randogelion.xyz/fractals/lean-forms/relief/#crystal-dunes?mode=star&energy=1.21&eta=0.23&lift=0.91
+
+For nineteen chosen locations on a triangular lattice evaluate the finite
+product P(s) = ∏(s−a_j). A location described as a pole of the original
+object becomes a zero of this clearing product. The phase plus a multiple of
+log |P| sets a twisted stripe pattern. A floor and fading prevent an
+undefined phase or logarithm from dominating the display.
+
+11  Odd Tide                  URHWXGrandSlope 22–42, URHWXGrandZeta 28–64
+    https://randogelion.xyz/fractals/lean-forms/relief/#odd-tide?shape=torus&mode=star&energy=1.21&eta=0.23&lift=0.91
+
+Let G be the factor used in Gamma Moth. At s = 3,5,…,23 evaluate
+
+    d(s) = Re(G′(s)/G(s)) − Σ_{p^k≤47} log(p) p^(−ks).
+
+The logarithmic coefficient 1/k cancels the k in log(p^k). The odd arguments
+give half-integer digamma inputs, allowing recurrence from the value at 1/2.
+Convert the eleven numbers to radii 0.16 + 0.96d(s) at equally spaced
+angles. The slider changes the wave number of the displayed sources. No zero
+data are needed.
+
+12  Euler Tapestry         URHWXGrandLogSeries 56–72, URHWXGrandZeta 28–34
+    https://randogelion.xyz/fractals/lean-forms/relief/#euler-tapestry?energy=1.25&eta=0.28&lift=0.69
+
+Use the finite sum of (n^(−s)−n^(−3))/k over n = p^k ≤ 47. At s = 3 every
+difference vanishes. At the two screen coordinates the imaginary parts use
+31u+9u³. Take the normalized real part of the product of the two complex
+sums. Finite evaluation makes sense even when the real part slider passes
+outside an infinite-series convergence domain. It gives no conclusion about
+that infinite series there.
+
+A high-precision reference using mpmath at 48 decimal digits was prepared
+for the last three fields. It evaluates selected values independently of the
+display implementation. The particular input points and finite error
+thresholds are recorded in checks/grand-reference.py and
+checks/lean-grand.mjs.
+
+9.2  The twelve planar URH studies
+
+The URH page deliberately shows the input equation next to a control. The
+entries below specify where the mathematical source ends and where an
+artistic iteration or a choice of sampling begins. The module names and line
+ranges refer to the private source map.
+
+01  Newton Peony                                      URHNewton 14–33
+    https://randogelion.xyz/fractals/lean-forms/urh/#newton-peony
+
+Define B₀ = 1 and B_{k+1} = B_k(s+k)/(k+1), the rising binomial basis. In
+the drawing Re s = 0.56. The first slider changes Im s. For a curve with
+damping q, form
+
+    F_q(z) = Σ_{k=0}^8 B_k q^k z^(2^k),       z = exp(7iθ).
+
+Repeated squaring generates the angular frequencies. The k = 0 term has
+exponent one. Each new frequency doubles while the radial damping changes
+continuously across the family. Layering strands with different sizes and
+phase offsets gives a bloom related visually to Laguerre Bloom. Its
+coefficient law and frequency sequence are different. The nine-term series
+is a finite drawing. Its appearance alone establishes no limiting fractal
+dimension.
+
+02  Probe Kites                                   URHWX06Weights 18–19
+    https://randogelion.xyz/fractals/lean-forms/urh/#probe-kites
+
+The even weight W(y) = 16(y−sin y)²/y⁶ is used at positive y from 4 to 6.35.
+The displayed iteration is z ↦ z²+c/z³ with c = 0.63 exp(0.71i)W(y). The
+input changes a coefficient of a rational map. It therefore changes orbits
+and escape behavior. The ring at squared radius 0.55 is an additional
+coloring measurement.
+
+03  Ember Crown                           URHWXHeckeNewtonFactor 17–48
+    https://randogelion.xyz/fractals/lean-forms/urh/#ember-crown
+
+A local factor of degree f contributes trace f a^k at positive multiples fk.
+The selected degrees are three and five. Let D(z) = (1−z³)(1−exp(iθ)z⁵). The
+image uses a rotated Newton step z ↦ z−(1+0.19i)D(z)/D′(z). The phase
+rotates the second set of roots relative to the first. Slow approaches and
+basin boundaries give fine seams. The coefficient identity does not assert
+convergence of this new iteration.
+
+04  Glass Armillary                             URHWX05Reflection 19–25
+    https://randogelion.xyz/fractals/lean-forms/urh/#glass-armillary
+
+Conjugate M(s) = 1−conjugate(s) by T(u) = 1/(1+u). For nonsingular values,
+T⁻¹ M T(u) = 1/conjugate(u). Translation and scale then give inversion in a
+circle centered at a of radius r,
+
+    I_{a,r}(z) = a + r²/conjugate(z−a).
+
+The drawing uses three circles of radius √3 and a central circle of radius
+2−√3. At a point within one of the disks repeat the corresponding inversion.
+The finite reflection count and final direction control color. Moving the
+viewpoint changes which portions of this four-mirror construction are
+visible.
+
+05  Cell Silk                                  URHWX06CellPower 14–15
+    https://randogelion.xyz/fractals/lean-forms/urh/#cell-silk
+
+Choose β = 1/2+iu. For positive integers n write
+
+    I_n = ∫_n^(n+1) x^(β−1) dx = ((n+1)^β−n^β)/β,
+    c = I_1/(I_1+I_2) = (2^β−1)/(3^β−1).
+
+The common factor 1/β cancels. Subdivide a segment [a,b] at a+c(b−a). For
+complex c the new point can lie off the original segment. Applying the same
+subdivision to its children makes a curving family of nested threads. The
+display overlays frequencies and mirrors the curves. The slider controls the
+upper end of the chosen frequency interval.
+
+06  Frobenius Coral                            URHWX03Frobenius 22–28
+    https://randogelion.xyz/fractals/lean-forms/urh/#frobenius-coral
+
+Remove the full factor of 2 from 68, leaving 17. Repeated multiplication by
+2 modulo 17 visits 1,2,4,8,16,15,13,9 before returning to 1. The orbit has
+length eight. Use those exponents for seventeenth roots of unity u_j. The
+seeded iteration chooses maps
+
+    F_j(z) = u_j (1−r + r exp(iθ) z),            r = 0.376.
+
+Every map contracts distances by r. The modular orbit supplies the available
+directions, while the seed, offset, scale and common turn define the fractal
+experiment. Keeping the same sampling sequence during a drag avoids
+mistaking a new random sample for a change in θ.
+
+07  Anchor Veil                                   URHMovingAnchor 18–25
+    https://randogelion.xyz/fractals/lean-forms/urh/#anchor-veil
+
+For x ≠ 0 and x < B, K_B(x,y) = (B−x)/((B−x)²+y²). Its other branch is zero.
+On the active branch K_B = k > 0 has locus
+
+    (x−B+1/(2k))² + y² = 1/(4k²).
+
+The displayed orbit is z ↦ z²−0.775+0.126i. Gold records visits near k = 1.6
+and blue records a separate circle. Changing B shifts the gold observation
+set while leaving the underlying orbit fixed. This is a useful control case
+against Probe Kites, where the slider changes the recurrence itself.
+
+08  Twin Tempest                            URHWXGrandReflection 71–72
+    https://randogelion.xyz/fractals/lean-forms/urh/#twin-tempest
+
+At opposite anchors ±1, half the difference of the two reciprocals is
+
+    B(z) = (1/(1−z) − 1/(−1−z))/2 = 1/(1−z²).
+
+The balanced scalar uses its real part. Retaining the complex value permits
+the extra map z ↦ z²+cB(z). The slider moves the imaginary part of c. Its
+poles at ±1 require finite escape handling. The ring and tilted line used to
+color visits are choices of the renderer.
+
+09  Moment Fern                  URHMoments 18–27, URHProfile 22–31,
+                                 URHPairs 66–74
+    https://randogelion.xyz/fractals/lean-forms/urh/#moment-fern
+
+On n = 2,…,31 use w_k(n) = (1−n^(−2))^k/n³ and the principal character of
+conductor one. The index of the source node is n−1. Normalize on the
+retained interval to get
+
+    M_k = Σ_n μ(n)w_k(n) / Σ_n w_k(n).
+
+The denominator is positive and |μ(n)| ≤ 1, so |M_k| ≤ 1. This elementary
+bound checks the finite implementation. The drawing starts with a pentagon
+and shifts a segment's midpoint in the perpendicular direction by a signed
+multiple of 0.23−0.30M_k times the segment length. The two children bend in
+opposite directions. The original infinite normalization and the displayed
+finite one must be distinguished. A short weighted average gives no tail
+estimate.
+
+10  Cayley Frost                                  URHWX06Chart 21–46
+    https://randogelion.xyz/fractals/lean-forms/urh/#cayley-frost
+
+The rational chart C(s) = (s−4)/(s+1) takes 4 to zero. Since |s+1|²−|s−4|² =
+10 Re s−15, the half-plane Re s > 3/2 maps inside the unit disk. The
+experiment evaluates the fraction after squaring each orbit point, even when
+it leaves that half-plane, and multiplies by a complex scale. The mapping
+result applies in its original domain. The extended iteration can encounter
+the pole.
+
+11  Violet Chiffon                                 URHWX05Poles 19–23
+    https://randogelion.xyz/fractals/lean-forms/urh/#violet-chiffon
+
+A profile of unit width centered at zero gives P(r) = 2/(1+r²). Use θ =
+0.4−3P(|z|) and iterate z ↦ 1+0.9z exp(iθ). The plotted point is turned
+further by a multiple of the previous squared radius. Four rotated copies
+accumulate light. This last twist changes the observation of a fixed orbit.
+It should not be described as a new physical force.
+
+12  Quadratic Tide                          URHWX03Quadratic 71–98
+    https://randogelion.xyz/fractals/lean-forms/urh/#quadratic-tide
+
+The nontrivial quadratic character modulo five repeats 1,−1,−1,1,0 starting
+at index one. Summing its powers in |z| < 1 gives
+
+    (z−z²−z³+z⁴)/(1−z⁵) = (z−z³)/(1+z+z²+z³+z⁴).
+
+Use the rational form with an added translation, a rotation and a real scale
+g. Approaches to a chosen circle color the resulting orbits. The rational
+continuation permits evaluation beyond the power series disk at regular
+points. The finite drawing makes no general convergence claim for character
+series.
+
+The twelve examples use several distinct slider meanings. Newton Peony
+changes coefficients, Probe Kites changes the dynamical map, Anchor Veil
+changes a measurement, Glass Armillary changes the viewpoint and Violet
+Chiffon changes the plotting transformation. A useful interface tells the
+reader which experiment is being performed.
+
+
+10. WHAT A FOUR-DIMENSIONAL SLICE MEASURES
+
+The last request was for a few 4D Laplacian fractals. The four additions
+share the URH viewer with the twelve studies in §9.2. They are numerical
+experiments. Each makes a different part of the calculation visible.
+Quaternion Iris samples curvature, Poisson Bloom resolves sources, Orbit
+Filigree follows derivatives of a dynamical system, and Spectral Lace acts
+on individual waves.
+
+10.1  Differentiate in the full space
+
+Write X = (x,y,z,w). Use the Euclidean sign convention
+
+    Δ₄F = F_xx + F_yy + F_zz + F_ww.
+
+For fixed z₀,w₀ a screen can sample D(x,y) = (Δ₄F)(x,y,z₀,w₀). Taking a
+planar Laplacian of the picture of F on that same slice would lose the last
+two summands. Consider
+
+    F = x²+y²,              G = x²+y²+z²+w².
+
+At z₀ = w₀ = 0 the two restricted functions agree at every pixel. A planar
+calculation gives 4 for both. The full calculation gives 4 for F and 8 for
+G. Even perfect screen resolution cannot recover the missing curvatures from
+that one image. Access to the original function, its derivatives or
+neighboring slices supplies the extra information.
+
+The same issue arises with color. For a smooth tone curve T,
+
+    Δ₄(T(F)) = T′(F) Δ₄F + T″(F) ‖∇F‖².
+
+Log compression before differentiation would introduce the second term. The
+response is therefore computed first. A nonlinear function can still be part
+of the mathematical definition of F, as the orbit logarithm in §11.3
+illustrates. Its derivatives then belong in the formula. The separate
+display curve comes afterwards.
+
+10.2  Two independent coordinates in the same viewer
+
+A position p from 0 to 100 gives t = p/100 for w. A second position gives u
+in the same way for z. The readouts show coordinates in the model. The link
+encodes slider positions in the order w then z. This matters when comparing
+a link with a formula written in the order x,y,z,w.
+
+    Study              w(t)                    z(u)
+    Quaternion Iris    0.82(t−0.5)−0.019        0.69(u−0.5)+0.058
+    Poisson Bloom      0.012(t−0.5)             0.012(u−0.5)
+    Orbit Filigree     2.84(t−0.5)              2.84(u−0.5)
+    Spectral Lace      12t−6                    12u−6
+
+At positions 50 and 50 the first study has w = −0.019 and z = 0.058. At 77
+and 35 the coordinates are w = 0.2024 and z = −0.0455. This asymmetric
+example catches a swapped argument that central slices can hide.
+
+    https://randogelion.xyz/fractals/lean-forms/urh/#quaternion-iris/77/35
+
+Left and Right cycle studies. Up and Down adjust the last slider used. Shift
+increases the step to five positions. Reset restores both positions to 50. A
+shorter link defaults the second coordinate to position 50. Each of the
+original twelve still takes its own scalar parameter.
+
+The renderer already distributed ranges of rows to workers. The adapter
+passes the pair [t,u] through the same job parameter and unpacks it for a
+slice renderer. Both positions participate in the cache key. Leaving one out
+would let a z change display a previous image of the same w. The viewer
+rejects results from another study and checks the version of settled frames
+and exports. A small preview can still appear during a drag. The shared
+renderer and the export path must agree on parameter order and row
+coordinates.
+
+
+11. THE FOUR LAPLACIAN CONSTRUCTIONS
+
+11.1  Quaternion Iris  |  h13
+
+    https://randogelion.xyz/fractals/lean-forms/urh/#quaternion-iris
+
+The starting point is a quaternion q = x+yi+zj+wk and the recurrence is
+
+    q₀ = q,       qₙ₊₁ = qₙ⁴+c,
+    c = −0.123 + 0.65i + 0.25j + 0.13k.
+
+For V = yi+zj+wk, V² = −(y²+z²+w²). Put U = x², V₂ = y²+z²+w². Squaring
+twice gives q² = U−V₂+2xV and
+
+    Re(q⁴)   = (U−V₂)² − 4U V₂,
+    Vec(q⁴)  = 4x(U−V₂)(y,z,w).
+
+The vector term retains the direction of V up to the sign of its factor.
+Adding the fixed vector part of c changes that direction. Replacing the
+iteration by a scalar fourth power of the radius would remove this effect.
+
+For s = |qₙ|² define a window H. It is 1 up to s = 4 and 0 from s = 9 on. In
+between, set a = (9−s)/5 and H = 10a³−15a⁴+6a⁵. Both the first and second
+derivatives of the joining polynomial vanish at its endpoints. This avoids
+an artificial second-derivative jump at the cutoff. The scalar potential is
+
+    F(q) = Σ_{n=0}^{22} 0.81ⁿ H(|qₙ|²) / (1+18(|qₙ|²−0.72)²).
+
+It records repeated visits near a sphere. Visits early in the orbit count
+more strongly. Once |qₙ| ≥ 3 the inequality |qₙ₊₁| ≥ |qₙ|⁴−|c| with |c| < 1
+excludes a return to the window. Early termination there preserves the
+finite sum.
+
+Evaluate the center and its eight neighbors, with h = 0.0023,
+
+    D_h = [Σ_{j=1}^4 (F(X+h e_j)+F(X−h e_j)) − 8F(X)] / h².
+
+In a region with bounded fourth derivatives the ordinary Taylor estimate has
+error of order h². That estimate needs care where the window joins or the
+orbit has amplified a tiny displacement. The fixed step sets a scale of
+observation. A filament can vary when h changes even at identical pixel
+resolution. Amber indicates positive values, blue negative values. Magnitude
+passes through a nonlinear contrast curve. A bright line can occur on either
+side of a rapid transition.
+
+11.2  Poisson Bloom  |  h15
+
+    https://randogelion.xyz/fractals/lean-forms/urh/#poisson-bloom
+
+A central ring and six pairs of recursively branching spirals carry point
+sources. Along a frond with parameter f the planar radius decays as
+exp(−2.2f) and the phase advances or retreats by 5.1f. The central strand
+uses a circular pair of offsets in z and w with phase advancing by 4f.
+Secondary strands have other offsets and widths. As the slice moves,
+different nearby strands become prominent. The projected location of a
+source remains fixed in x,y.
+
+For a source at p set s = ‖X−p‖² and choose a softening length a > 0. Use
+
+    U(s)   = a⁴ / [8(s+a²)],
+    U′(s)  = −a⁴ / [8(s+a²)²],
+    U″(s)  =  a⁴ / [4(s+a²)³].
+
+For a function of squared distance in four dimensions, Δ₄U = 8U′+4sU″.
+Substitution cancels the terms proportional to s in the numerator and leaves
+
+    −Δ₄U = a⁶ / (s+a²)³ = (a²/(s+a²))³.
+
+The minus sign makes the center positive. Its value is 1 there and 1/8 at
+one softening radius. The ratio survives a common rescaling of distance and
+a, which makes the inner loop convenient in pixel units. The renderer
+weights these densities by source strength and color.
+
+The numerical cutoff at six radii is applied to the density after
+differentiation. At that distance a single unweighted contribution has
+fallen to 1/37³ of its peak. A bound on the sum of omitted contributions
+would also need the strengths and counts of the omitted sources.
+Differentiating a sharply truncated potential would constitute a different
+source model.
+
+Only sources whose four-dimensional neighborhoods meet the selected plane
+and worker rows need pixel work. Subtrees can be skipped using a geometric
+bound on descendant motion and a margin for the kernels. The striped
+rendering check is useful for detecting visible seams. Exposure rises with
+z²+w² to keep outer slices legible. Calibrated comparisons of source
+strength should use the raw density before this compensation.
+
+11.3  Orbit Filigree  |  h16
+
+    https://randogelion.xyz/fractals/lean-forms/urh/#orbit-filigree
+
+Use two complex coordinates and the polynomial recurrence
+
+    A₀ = x+iy,          B₀ = z+iw,
+    Aₙ₊₁ = Aₙ² + 0.16 Bₙ − 0.32 + 0.68i,      Bₙ₊₁ = Aₙ.
+
+Even the first step depends on the second coordinate. After that step the
+map feeds a previous A back into the square. Sensitivity propagates through
+both inputs. With Pₙ = ∂Aₙ/∂A₀ and Qₙ = ∂Aₙ/∂B₀, let Rₙ,Sₙ be the
+corresponding derivatives of Bₙ. Start at (P,Q,R,S) = (1,0,0,1). Then
+
+    Pₙ₊₁ = 2AₙPₙ+0.16Rₙ,          Rₙ₊₁ = Pₙ,
+    Qₙ₊₁ = 2AₙQₙ+0.16Sₙ,          Sₙ₊₁ = Qₙ.
+
+For r = |Aₙ|²/d with d = 0.72 and g(r) = log(1+r^m), m = 32, holomorphic
+dependence on the two starting coordinates gives
+
+    Δ₄g(r) = (4/d) [g′(r)+r g″(r)] (|Pₙ|²+|Qₙ|²).
+
+Indeed each complex Laplacian is four times ∂∂̄. For either input ξ one has
+∂∂̄r = |∂Aₙ/∂ξ|²/d and |∂r|² = r |∂Aₙ/∂ξ|²/d. Adding the two chain rules
+gives the displayed formula. Since r g′(r) = m r^m/(1+r^m), its derivative
+is m² r^(m−1)/(1+r^m)². Hence the contribution is
+
+    (4·32²/0.72) r³¹ (|Pₙ|²+|Qₙ|²) / (1+r³²)².
+
+Weight steps 1 through 40 by 0.56^(n−1). The profile concentrates near r =
+1. Its product with derivative growth selects fine curves where the orbit
+crosses a ring sensitively. Dropping |Qₙ|² would lose the curvature in z and
+w. At step one Q₁ = 0.16, so this missing term can be tested explicitly.
+
+The implementation stops at r > 100 as a numerical approximation. A small
+scalar profile by itself does not give a global bound on every possible
+derivative-weighted tail. Two nearby subpixel responses are averaged before
+a display logarithm compresses the range. There is no finite-difference step
+h in this construction.
+
+11.4  Spectral Lace  |  h14
+
+    https://randogelion.xyz/fractals/lean-forms/urh/#spectral-lace
+
+For j = 1,…,12 put θ_j = 2πj/13. Assign χ(j) = +1 on the nonzero squares
+{1,3,4,9,10,12} modulo 13 and −1 on the other six residues. Use
+
+    v_j = (cos θ_j, sin θ_j, cos 5θ_j, sin 5θ_j),
+    F(X) = Σ_{b=0}^6 8^(−b) Σ_j χ(j) cos(2^b v_j·X).
+
+A plane wave picks up the multiplier −‖k‖² under the Laplacian. Both pairs
+of components contribute one unit to ‖v_j‖². Consequently
+
+    Δ₄F = −2 Σ_{b=0}^6 2^(−b) Σ_j χ(j) cos(2^b v_j·X).
+
+A new octave has half the previous amplitude after differentiation, compared
+with one eighth before. The strengthened fine scales explain why the level
+curves remain detailed. This finite trigonometric sum is smooth. Its
+appearance alone establishes no limiting fractal dimension.
+
+Two identities reduce the computation. First χ(13−j) = χ(j), since −1 is a
+square modulo 13. The pair of phases can be written A+B and A−B, with A
+depending on x,z and B on y,w. Their cosines add to 2 cos A cos B. Second,
+cos(2A) = 2 cos²A−1 generates the octave series from one cosine per axis and
+pair. The sign is placed on only one axis in the product.
+
+The stored running field is −1/4 of each partial Laplacian. The factor
+follows from the −2 multiplier and the factor of two from pairing. The
+colors emphasize levels near ±0.42 through successive partial sums and near
+zero in the final field. Four subpixel colors are averaged. A level visible
+at an intermediate scale need not be a zero of the final field.
+
+11.5  How to read the four together
+
+Quaternion Iris is a signed response estimated with a finite step. Poisson
+Bloom uses a positive source convention and a distance cutoff. Orbit
+Filigree evaluates a nonnegative derivative formula up to a numerical
+stopping rule. Spectral Lace combines several signed partial sums. Their
+color values have different units, signs and exposure functions. To compare
+them quantitatively one would need a specified observable before the color
+map. For visual exploration, holding w fixed and moving z, then reversing
+the roles, reveals which patterns survive changes of slice.
+
+
+12. THE RADIAL CONNECTION TO RHRED AND ITS LIMITS
+
+This section compares the gallery with the local arithmetic package at the
+time of writing. It is an additional mathematical comparison for this
+record. The four images in §11 were built for the gallery. None of their
+renderers is a premise in the Lean reduction.
+
+12.1  Why the dimension matters
+
+For X in four real dimensions and r = ‖X‖ > 0, the radial Laplacian is
+f″(r)+3f′(r)/r. One can see both the dimension and the reason for the
+reciprocal coordinate by writing s = r² and differentiating F(s) in each
+Cartesian direction,
+
+    ∂F/∂x_i       = 2x_i F′(s),
+    ∂²F/∂x_i²     = 2F′(s)+4x_i²F″(s),
+    Δ₄F           = 8F′(s)+4sF″(s) = 4(sF(s))″,
+    −Δ₄F          = −4(sF(s))″.
+
+A radial harmonic function on an annulus therefore satisfies (sF(s))″ = 0.
+Integrating twice gives F(s) = A+B/s. The reciprocal is 1/r² in the original
+radius. For dimension d the coefficient of F′ would be 2d. The simple
+expression 4(sF)″ is particular to dimension four.
+
+The softened inverse in Poisson Bloom tends in shape to a multiple of 1/s
+far from its center. More exactly, dividing its potential by a⁴/8 gives
+1/(s+a²). For fixed s > 0 this normalized expression tends to 1/s as a tends
+to zero. The unnormalized potential tends to zero there. This distinction
+prevents a mistaken unit-mass interpretation of the pictures.
+
+12.2  A shell and a finite prime sum
+
+For each positive integer ν put
+
+    W_ν(s) = (1/ν − 1/s)₊,        u₊ = max(u,0),       s > 0.
+
+The function vanishes at and inside the shell s = ν. Outside it equals
+1/ν−1/s, which is harmonic by §12.1. The outside derivative with respect to
+s is 1/s² and the inside derivative is zero. At ν the derivatives differ.
+The two branches suffice for the arithmetic identity, without
+differentiating at the shell or at the origin.
+
+Use an integer cutoff N ≥ s. Multiplication by a positive scale commutes
+with the positive part, so
+
+    W_ν(s) = (N/ν − N/s)₊ / N.
+
+For ν ≤ s this is (1−ν/s)/ν. For ν > s it is zero. Thus raising N far enough
+to use the same cutoff at several arguments only appends zero terms. With d
+a prime, M a positive modulus and c_ν = lambdaClass d M ν in the package
+notation, RHRed.Radial.primeError_eq_sum has the form
+
+    E(s) = primeError d M s
+         = Σ_{ν=1}^N c_ν W_ν(s)
+           − log(s)/φ(M) − Re(logDerivMean d M 1).
+
+Here φ is Euler's totient. The class weights already belong to the
+arithmetic problem. Arbitrary renderer colors or oscillatory signed
+coefficients cannot be substituted in a positivity argument. For a direct
+check take s = 6, ν = 4 and N = 12. Both 1/4−1/6 and (12/4−12/6)/12 give
+1/12. The terms ν = 6 and ν = 7 both give zero for different reasons,
+equality and exclusion.
+
+12.3  A chord in the harmonic coordinate
+
+Fix M = 18480. Take 0 < a ≤ s ≤ b with a < b. Solve for coefficients
+interpolating in 1/s,
+
+    L = a(b−s)/(s(b−a)),           R = b(s−a)/(s(b−a)),
+    L+R = 1,                       L/a + R/b = 1/s.
+
+Both coefficients are nonnegative. The function t ↦ max(0,1/ν−t) is convex
+because it is the maximum of two affine functions. Substituting t = 1/s
+bounds W_ν(s) from above by L W_ν(a)+R W_ν(b). The class weights are
+nonnegative, so the inequality survives summation. The constant term cancels
+under the interpolation. The error from the logarithm is bounded explicitly
+using log v ≤ v−1,
+
+    L log(a/s) + R log(b/s)
+        ≤ L(a/s−1) + R(b/s−1)
+        = (s−a)(b−s)/s².
+
+Consequently the finite calculation yields the upper chord bound recorded in
+RHRed.RadialShell.chord_exact,
+
+    E(s) ≤ max(E(a),E(b)) + (s−a)(b−s)/(s² φ(18480)).
+
+For a = 4, s = 6 and b = 9 the coefficients are 2/5 and 3/5. Their
+reciprocal average is (2/5)/4+(3/5)/9 = 1/6. The logarithm correction before
+dividing by φ is at most 2·3/36 = 1/6. At an endpoint the weighted
+interpolation recovers E there and the correction vanishes. Replacing the
+weighted average by the larger endpoint can still introduce slack. In the
+interior the logarithm estimate can be strict.
+
+12.4  Why fourth-power sampling appears
+
+The quantity to control has a factor √s. To keep the interpolation
+correction bounded, an interval of length on the order of s^(3/4) is
+natural. Indeed
+
+    √s (s−a)(b−s)/s² ≤ (b−a)² / (4s^(3/2)).
+
+At s of order j⁴ the gap between consecutive fourth powers is of order j³.
+Taking samples in the two outer intervals from j⁴ to (j+3)⁴ brackets the
+whole middle interval. The same scale estimate survives the larger gap. For
+j ≥ 3 the source uses (j+3)⁴−j⁴ ≤ 96j³ and √s ≤ 4j². If the two endpoint
+quantities √a E(a) and √b E(b) are at most R ≥ 0, the deliberately coarse
+conclusion in the theorem between is
+
+    √s E(s) ≤ 4R+36864.
+
+The necessary input to this route is stated separately as ShellBound. Its
+order of quantifiers is significant.
+
+    For every prime d congruent to 9239 modulo 18480,
+    for every real δ > 0,
+    for all sufficiently large integers j,
+    there exists a real y in [j⁴,(j+1)⁴] with
+
+        √y · primeError d 18480 y ≤ j^δ.
+
+The threshold may depend on d and δ. One may choose a different y in each
+interval. The sign is one-sided. Finding many good intervals at a finite
+cutoff leaves open the requirement of a good point in every sufficiently
+late interval. The source theorem fixed_of_shell takes ShellBound as a
+hypothesis and returns RHInterchange.FixedPrimeBound. The interpolation step
+transfers information between samples. Obtaining the samples is the
+arithmetic task.
+
+The exponent four here comes from the interpolation error after
+multiplication by √s. The fourth power in q⁴+c selects an orbit map. The
+four directions in Δ₄ specify a dimension. Only the radial identity and the
+resulting interpolation argument relate the dimension to the arithmetic
+weights. Coincidence of the number four in the other definitions has no
+evidentiary force.
+
+12.5  A second comparison with Prefix Iris
+
+For an integer N, summing the unmodulated von Mangoldt function Λ over
+prefixes gives
+
+    (1/N) Σ_{m=0}^{N−1} Σ_{k≤m} Λ(k)
+        = Σ_{k≤N} (1−k/N) Λ(k)
+        = S(N)/N,             S(X) = Σ_{k≤X} (X−k)Λ(k).
+
+The term k = N has weight zero. This is the same triangular count that
+informed Prefix Iris in §9.1. Setting N = n² makes the one-sided estimate
+RHRed.PrimeSquareLower in the package note
+
+    ∃ K ≥ 0, ∀ integers n ≥ 1, S(n²) ≥ n⁴/2 − K n³,
+
+equivalent, after division by n², to a lower bound n²/2−Kn for that
+normalized average. Prefix Iris takes a small cutoff and inserts
+angle-dependent waves. Cancellation in one picture at N = 33 has no
+implication for a uniform bound on these unmodulated sums at all squares.
+
+The companion paper rh-red/B-Tier.txt also studies a signed sum of the form
+Σ μ(d) W_n(n²/d) over n < d ≤ n²/2. Its W_n uses a triangular average of a
+divisor and logarithm expression with a parity correction. That W_n and the
+single reciprocal shell W_ν in §12.2 denote different functions. In
+particular μ changes sign. A chord inequality for nonnegative class weights
+cannot be carried across that signed sum without additional work.
+
+12.6  Status of the comparison
+
+There are three different questions here. A gallery test can certify
+agreement between two finite evaluations at chosen inputs. The URH jobs in
+§14 concern source statements subject to their own hypotheses. The RHRed
+package concerns a reduction to the ordinary Riemann hypothesis, with its
+own arithmetic inputs and separate proof history. This document adds no Lean
+verification, supplies no missing URH family data and draws no conclusion
+about zeros from the apparent symmetry of an image. The neighboring B-Tier
+notes document the arithmetic routes in their own terms.
+
+
+13. REPRODUCTION, CHECKS, RELEASE HISTORY AND OPEN WORK
+
+13.1  A short route through the discussion
+
+The following comparisons can be made from the public views. They describe
+what to inspect. The recorded tests appear separately below.
+
+    1   Open Laguerre Bloom at the link in §5. Change the petal count
+        by one step, then restore it. Compare the repeated copies with
+        the change between inner and outer members of the same family.
+
+    2   Open Prime Larch at the paths in §6. Permute 3, 5 and 7. Check
+        where the resulting segments begin. Next compare the words for
+        2·17³, keeping the segment cutoff and branching depth fixed.
+
+    3   Open the 3D tree from §7. Vary E with η fixed and then reduce η
+        near a response. Rotate the view without changing either value.
+        The former changes the spectral sample, the latter the camera.
+
+    4   Use the three comparison links in §8. Hold the underlying field,
+        probe and projection fixed within each comparison. Observe which
+        small features survive the added operation. A different operator
+        or a different q would introduce a second cause of change.
+
+    5   Compare a relief with one of the planar studies. Prefix Iris and
+        Newton Peony are good starting points for a coefficient question.
+
+        https://randogelion.xyz/fractals/lean-forms/relief/#prefix-iris
+        https://randogelion.xyz/fractals/lean-forms/urh/#newton-peony
+
+    6   Open a 4D view at 50/50, then 77/50, then 77/35. The first
+        change isolates w and the second isolates z. Reset and repeat in
+        the other order. The same final coordinates should select the
+        same field. Use the displayed physical values when comparing
+        different studies.
+
+13.2  What the recorded checks establish
+
+These are historical implementation and release checks. Preparing this text
+did not repeat the builds or deployments. Counts below describe the tested
+settings. They do not extrapolate to every input.
+
+The original 51 reliefs had numerical comparisons against dense linear
+solves, including 760 reported comparisons in the relief checks. With all 95
+fields, four operator choices give 380 combinations. The direct formula
+subset gives 44 × 4 = 176 of them. The three extra transformations give 95 ×
+4 × 3 = 1,140 combinations. The counts overlap. They should never be added
+up as a count of separate fractals. Checking positivity is useful because a
+sign error in the spectral parameter reverses it. A dense reference also
+detects a missing edge or wrong probe even when positivity survives.
+
+The original twelve URH studies had 12 × 101 = 1,212 first-slider positions.
+With the new four included the check covers 16 × 101 = 1,616 sampled images
+at 83 × 83. It checks distinct samples, opaque pixels, readouts, defaults
+and selected row splits. The separate z sweep uses 4 × 101 = 404 samples at
+89 × 89, with w at its midpoint. Seven pairs per new study exercise corners,
+the midpoint and asymmetric inputs. At those pairs the packed job is
+compared with separate arguments and with an image assembled from seven-row
+strips.
+
+These are two one-dimensional sweeps and selected pairs. Each new view has
+101² = 10,201 possible slider pairs. The recorded checks do not exhaust that
+grid. Separate numerical references are more informative about the formula
+than image diversity alone.
+
+    Quaternion Iris
+    At 30 starting points a separate Hamilton-product implementation
+    checks the orbit potential and the eight-neighbor difference. This
+    catches a wrong quaternion component even if the image looks smooth.
+    It checks the chosen discretization at those points. Estimating the
+    continuum error needs a step-size study.
+
+    Poisson Bloom
+    The negative Laplacian of the potential is differenced independently
+    for four softening lengths and four offsets per length, including
+    the center. The density check asks for relative error below 10⁻⁵.
+    The image tests also compare rows rendered separately with the same
+    rows from a complete frame.
+
+    Orbit Filigree
+    Five initial points at six orbit lengths give 30 comparisons with
+    finite differences of the log sum. The recorded largest scaled
+    discrepancy was about 1.99 × 10⁻⁵. One test isolates a contribution
+    from z,w when the x,y contribution is essentially zero. The test
+    therefore distinguishes the full operator from a screen derivative.
+
+    Spectral Lace
+    Five slider pairs and 9 × 7 pixels at four subpixels each give 1,260
+    comparisons with an explicit wave sum. The largest reported absolute
+    discrepancy was about 6.2 × 10⁻¹³. A subsample was checked using a
+    separate fourth-order stencil, with a discrepancy about 8.2 × 10⁻⁸.
+    This checks the sign, the factor from pairing and the recurrence.
+
+Browser checks covered navigation, touch layouts at widths including 320 and
+390 CSS pixels, slider selection, links, enlarged views, reset, PNGs and a
+fallback without workers. The export check opened each of the four new
+studies at 77/35. It compared the decoded 1600 × 1600 RGBA pixels of the
+downloaded PNG with the enlarged canvas. All four matched. This is a useful
+end-to-end parameter and export check. Agreement between two views using the
+same routine would still allow a shared mathematical error.
+
+13.3  Release sequence
+
+    lean-forms-f2fc2ac2e565ebbf
+    The twelve recent reliefs brought the Herglotz gallery to 95.
+    The recorded HTTPS comparison covered 657 checks.
+
+    lean-forms-55f8a7ade0100700
+    The gallery under lean-forms/urh/ opened with twelve planar studies.
+    The recorded comparison covered 674 checks.
+
+    lean-forms-3d7219432ba492d6
+    The four Laplacian entries brought the URH gallery to sixteen.
+    The change replaced index.html, style.css, render.mjs and studio.mjs
+    in the URH directory and added h13.webp through h16.webp. The worker
+    stayed in place. The previous twelve links continued to resolve.
+
+For the last release, the installation procedure compared the preceding
+baseline, prepared the changed files in a separate release and switched the
+active root after verification. Smoke checks allowed a return to the
+predecessor. The global visual index was unchanged. The recorded HTTPS audit
+covered 678 checks, comprising 14 other targets, 449 Loom targets, 211 Lean
+Forms files and four index or mirror routes. It compared status, media type
+and content digest. The count of URLs is different from the number of files
+changed in a release. These observations refer to the named snapshots. A
+later deployment can change the live pages.
+
+13.4  Questions worth taking forward
+
+    Sampling
+    Evaluate Quaternion Iris at h, h/2 and h/4 away from a window join.
+    In a smooth region the ratio of successive differences should tend
+    toward four when the leading second-order error dominates. Report
+    boundary regions separately. An image at higher resolution with the
+    same h answers a different question.
+
+    Source tails
+    In Poisson Bloom hold exposure fixed, compare cutoffs of 6a and 9a
+    and bound the dropped density using the actual source weights. Track
+    both maximum pixel error and the integral over the displayed plane.
+
+    Derivative growth
+    For Orbit Filigree record the orbit and both derivative columns at
+    the stopping threshold. Vary the threshold and number of iterates
+    separately. A verified tail estimate would require control of both
+    the profile and the Jacobian along escaping trajectories.
+
+    Arithmetic structure
+    Compare Spectral Lace with all signs positive, then with a permuted
+    balanced sign set, keeping the directions and display scale fixed.
+    This separates effects of the character from effects of the angular
+    layout. For Prefix Iris remove all wave phases and recover S(N)/N
+    from the same arithmetic table before studying a signed deviation.
+
+    Proof boundary
+    For the shell route, preserve the order of quantifiers in §12.4.
+    A table can expose a false finite claim or suggest where to search.
+    An argument for the required eventual estimate has to reach all
+    sufficiently large shells with the stated dependence on d and δ.
+
+These are proposed comparisons. No outcomes are assigned to them here.
+
+
+14. SOURCE AND EVIDENCE INDEX
+
+14.1  Local renderer sources
+
+The following paths are relative to the project named above each group. They
+locate the implementation and the check behind the examples. The two
+renderer projects were separate from the rh-red package when this note was
+prepared.
+
+Randogelion-Zeta-Loom
+
+    README.md
+    public/studies.mjs, loom.mjs, pool.mjs, render.mjs
+    public/mirrors.mjs, geometry.mjs, waves.mjs, roots.mjs
+    public/moments.mjs, sculpt.mjs, threads.mjs
+
+    public/black-hole/
+        film.mjs, timeline.mjs, initial.mjs, settings.mjs
+        dynamics.mjs, rays.mjs, tracer.mjs, kerr.mjs, live.mjs
+
+    public/galaxy/
+        config.mjs, dynamics.mjs, encounter.mjs, spatial.mjs
+        gas3d.mjs, halos.mjs, optics.mjs, compare.mjs, motion.mjs
+
+Randogelion-Lean-Forms
+
+    README.md               Catalogs, renderer, performance and release
+    Lean-Passes.md          The twelve relief sources in §9.1
+    URH-Fractals.md         The twelve planar sources in §9.2
+    Laplacian.md            The four additional experiments in §11
+    src/render/             Original formula families
+    src/web/                Controls, gallery, runner and worker
+    src/branches/           Tree engine, geometry, camera and fields
+    src/relief/             Fields, projections, transforms and rendering
+    src/urh/                Sixteen studies, adapter and studio
+    src/build.mjs           Gallery and static asset build
+    package.json            Test groups and build entry points
+    deploy/release.txt      Release identifier
+    deploy/install.sh       Baseline, installation and rollback checks
+
+In src/relief/ the modules prefix.mjs, blocks.mjs, bands.mjs and grand.mjs
+implement the new source-inspired reliefs. For the gallery in §9.2 use
+petals.mjs, characters.mjs, mirrors.mjs and series.mjs under src/urh/. The
+four later entries are quaternion.mjs, poisson.mjs, coupled.mjs and
+modes.mjs. Their gallery order is h13, h15, h16, h14. The study's public
+name is a better persistent reference than its current screen position.
+
+The numerical test files live in checks/. In particular, see
+urh-quaternion.mjs, urh-poisson.mjs, urh-coupled.mjs and urh-modes.mjs. The
+two input sweeps are urh-sliders.mjs and urh-slices.mjs. Interaction and
+download checks are urh-browser.mjs and urh-exports.mjs. The visual overview
+is urh-four.png. The individual slice grids are urh-quaternion.png,
+urh-poisson.png, urh-coupled.png and urh-modes.png.
+
+14.2  Source revisions for the studies in §9
+
+Repository    randogelist/attack-on-stokes
+Directory     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+
+Append .lean to the module names in §9. The source guides link to each line
+range. Use these revisions when looking up a name, because later edits can
+shift the lines. The job links refer to the scheduler and can require access
+to its repository.
+
+    URHWXExtensionCheck
+    32785d45222a2a0a7cebfc407810febda4772cca
+    https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804
+    §9.1  01, 03, 04, 05, 07, 08, 10, 11, 12
+    §9.2  05, 06, 10, 12
+
+    URHWX03BlockCheck
+    9f8d6335279c890992a15e07ac3a8ac3309b699d
+    https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694
+    §9.1  02, 06, 09
+
+    URHWXPreleanCheck
+    5a4857796513b4f7b2fbec31eacd380cbb06f55a
+    https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353
+    §9.2  01, 02, 03, 04, 07, 08, 09, 11
+
+Multiple modules can inform one study. Moment Fern, for example, draws on
+three source files. The planar series uses ten referenced modules from the
+pre-Lean job and four from the extension job. None of these job references
+is being assigned to an experimental Laplacian renderer.
+
+The source inventory in DAI/URH_WX_NATIVE.md is cited at revision
+    34f01776468238659684840e84be55b0dc38d37d
+
+The discussion of seven supplier contracts in
+DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt begins around line 4932 at
+    bf20d3bd23e6476d840157f977d1dd646b12eaff
+
+14.3  RHRed comparison sources
+
+For §12 the local main snapshot consulted was
+    a4d12e3bdfb35ffe5ce1fa6d37de65017c7f847c
+
+    rh-red/RHRed/Radial.lean
+        RHRed.Radial.primeError_eq_sum
+
+    rh-red/RHRed/RadialShell.lean
+        RHRed.RadialShell.chord_exact
+        RHRed.RadialShell.ShellBound
+        RHRed.RadialShell.between
+        RHRed.RadialShell.fixed_of_shell
+
+    rh-red/B-Tier.txt
+        The signed estimate, first Riesz sum and square lower bound
+
+    rh-red/reasoning traces/B-Tier.txt
+        The separate record on radial weights, Galois orbits and the
+        status of the pre-Lean comparison
+
+The radial source was also inspected at the earlier revision
+    2e4e72fce05c192196bd5fbc662a8f76dc43de66
+
+The names above identify source statements. Their inclusion documents the
+mathematical comparison. This text does not report a new build, a fresh
+axiom audit, a dependency saving or a change to the proof graph.
+
+14.4  Public entry points
+
+    https://randogelion.xyz/fractals/loom/
+    https://randogelion.xyz/fractals/loom/black-hole/
+    https://randogelion.xyz/fractals/loom/galaxy/
+    https://randogelion.xyz/fractals/lean-forms/
+    https://randogelion.xyz/fractals/lean-forms/#laguerre-bloom
+    https://randogelion.xyz/fractals/lean-forms/branches/#larch
+    https://randogelion.xyz/fractals/lean-forms/relief/
+    https://randogelion.xyz/fractals/lean-forms/urh/
+
+The most useful result to carry forward is a reproducible question for each
+picture. In Prime Larch it is which word was drawn and why. In a Herglotz
+relief it is which matrix and vector produced the response. In a 4D view it
+is which function was differentiated and which coordinates were fixed. For
+the RHRed comparison it is which arithmetic inequality remains to be
+supplied. Each question has a concrete answer that can be examined
+independently of the appearance of the final image.
+
+END OF RECORD

@@ -1,0 +1,362 @@
+RHRED  |  ENDPOINT OVERLAP AND ERC
+20 December 2026  |  Graph snapshot 54f73be9d  |  ERC report c19a6ef30
+Ordinary RH  |  Read-only assessment of the existing reductions
+
+Question
+
+Could parallel reductions stored in rh-red inflate one another and make a
+real improvement disappear?
+
+Finding
+
+I found no evidence of a package-wide charge in the reported sizes. I did
+find two effects that can give the impression of a stalled reduction.
+
+  • The default target and the trial target compare different lists of
+    theorems. An improved result can be absent from the next comparison.
+  • Two parts of a single proof can keep the same expensive dependency
+    alive. Removing one reference then saves much less than its standalone
+    cost. A replacement can also bring back the original machinery.
+
+A third issue concerns the meaning of the number. The RHRed logs report
+compound nodes and estimate ERC by rounding 0.62 times that total. The
+exact ERC of a theorem is the record count of its complete uncompressed
+single-theorem LeanExport stream. The Worker 4 comparison in section 3.1
+measured a saving of 2,189 records for the radial substitution.
+
+
+1   THE DIRECT TEST OF THE FOLDER HYPOTHESIS
+
+I followed local Lean imports in seven Git snapshots, then compared the
+reported declaration and node totals in the linked native jobs. A module
+count below includes the requested entry module. It excludes dependencies
+from other packages.
+
+    Revision       Local files    Target                         Imported
+    c8d1f915db           6        RHRed                               6
+    7a2737a90a          20        RHRed                              20
+    f69695f1dd          50        RHRed                              45
+    dea46fa8ae53        50        RHRed.TransferDescent              32
+    5b3a6d841           52        RHRed.RadialCheck                  34
+    e5ceac92a           63        RHRed.ClosedPreleanCheck           47
+    54f73be9d           63        RHRed.ClosedPreleanCheck           47
+
+The first two jobs changed the implementation from a single pass to cached
+scans and eight batches. Both printed the following identical pairs.
+
+    Root                     Declarations      Compound nodes
+    directRH                    206,757           144,163,093
+    reducedRH                   206,760           143,041,786
+
+The baseline was still 144,163,093 in the 45-module default comparison.
+The revised package carried many new endpoints by then. If the total
+were accumulating all previously built proofs, the repeated roots would
+not have remained stable as the measured alternatives accumulated.
+
+A useful independent control comes from two workers. TransferDescent on
+E-02 measured bestRH at 202,517 declarations and 140,382,834 nodes. When
+RadialCheck on E-04 imported that work together with the new radial
+modules, it measured the incumbent at precisely the same two totals.
+The local source and import closure of the 32 TransferDescent modules
+were unchanged between these two snapshots and the e5ceac92a trial.
+
+The directory still affects human coordination. A changed shared source
+can affect every downstream build. Additional imports can affect
+elaboration, and a joint target can fail because one candidate fails.
+These are real risks. They have different signatures from a growing
+per-theorem size. The first joint check at a4d12e3bd failed in
+RadialOrbit and ProjectedFold before a complete ranking was available.
+
+
+2   WHAT GETS COUNTED
+
+In rh-red/RHRed/Reduce.lean, inspectDecl at lines 20–38 examines the type
+and available value of a declaration. It records references to constants
+and projection owners. It counts compound expressions within that
+declaration. The scan at lines 45–70 starts again for every named root.
+
+    Shared across scans     table of name → direct references and size
+    Reset for each scan     reached names, traversal order, running count
+    Initial worklist        the requested theorem alone
+    Charge                  size of each newly reached name, once
+
+The cost is the sum over the reachable names. A new endpoint outside the
+reachable graph contributes zero. An imported candidate can be available
+for comparison without occurring anywhere in the proof being measured.
+
+A comparison of two roots A and B in one environment needs three sets.
+
+    Shared      reach(A) intersect reach(B)
+    Removed     reach(A) minus reach(B)
+    Added       reach(B) minus reach(A)
+
+The saving is weight(Removed) minus weight(Added). Distinct named copies
+of equivalent helpers can cost twice if both remain reachable in one
+proof. Conversely, rebuilding callers under new names can make both the
+removed and added sets very large even when the proof changes little.
+Name overlap alone does not establish semantic equivalence.
+
+ClosedPreleanCheck.lean lines 14–58 checks the closed type and axiom set,
+tests each scanned order for the other six measured roots and rejects
+several legacy endpoints. CandidateFold.lean starts each generated trial
+from projectedBound, holding LargeDescent.criterion fixed. The previous
+trial supplies a comparator. Its root is also excluded from the result.
+Each imported trial is built before its successor. Building one proof
+after another creates no mathematical requirement to apply the earlier
+theorem.
+
+One narrow diagnostic deserves hardening. In Compare.lean lines 48–55,
+the conditional overlap report tests membership in base.graph. A cache
+could contain names outside the baseline. Use a set of base.order for
+that comparison. The normal caller seeds the cache from the matching
+directRH baseline. I found no inflated total from this code. Its shared
+subtotal is independent of the primary scan counter.
+
+
+3   WHICH RESULT IS BEING COMPARED
+
+    Closed theorem                         Nodes     Estimated ERC
+    RHInterchange.directRH            144,163,093       89,381,118
+    RHRed.reducedRH                   143,041,786       88,685,907
+    RHRed.combinedRH                  142,927,939       88,615,322
+    RHRed.projectedRH                 142,897,514       88,596,459
+    RHRed.LargeDescent.bothRH         141,270,855       87,587,930
+    RHRed.TransferDescent.bestRH      140,382,834       87,037,357
+    RHRed.RadialCheck.radialRH        140,379,878       87,035,524
+
+These are historical observations for named roots. Some are alternative
+branches of the proof. LargeDescent starts from combinedRH. Its savings
+cannot simply be added to the separate projectedRH savings.
+
+The recorded direct-to-radial difference is 3,783,215 compound nodes,
+about 2.624%. The model gives about 2.35 million fewer records. Rounding
+the two endpoints separately can differ by one from rounding a delta.
+
+The initial radial job failed during checkout. The successful E-04 retry
+at the same source revision is material to this assessment. It measured
+
+    Shared by name                   116,000,741
+    Only in TransferDescent           24,382,093
+    Only in RadialCheck               24,379,137
+    Net reduction                          2,956
+
+Both roots reached 202,517 names. Nearly equal outgoing and incoming
+subgraphs explain the small change. Charging their union would instead
+give 164,761,971 nodes. Neither reported root has that size.
+
+The radial arithmetic provider accounted for 140,237,810 of 140,379,878
+nodes. Once everything shared with arithmetic is charged to that side,
+the analytic step and assembly add 142,068, about 0.1012% of this proof.
+This is the maximum saving available from eliminating that entire extra
+part while leaving the exact provider untouched.
+
+At e5ceac92a the 47-module joint comparison omits RHRed.RadialCheck.
+Its seven roots include TransferDescent.bestRH and the separate
+ClosedTrials.Radial.closedRH. The latter uses a different starting
+provider from RadialCheck.radialRH. Reusing the radial identity does not
+make them the same benchmark. The joint selector's printed improvement
+against TransferDescent must be reduced by 2,956 nodes to compare with
+the earlier radial result, assuming stable reference counts.
+
+At 54f73be9d the 45-module default target also omits TransferDescent
+and RadialCheck. A default-target ranking cannot answer which experiment
+across the entire directory is smallest.
+
+The corrected seven-root job at e5ceac92a was still in progress at the
+last observation on 20 December at 05:12 UTC. Its final sizes are outside
+this assessment. The conclusion about its comparison list comes from
+the source. No candidate is assigned a win for that job here.
+
+
+3.1   Exact export comparison for the radial substitution
+
+The Worker 4 record published at c19a6ef30 covers the two roots at
+5b3a6d84116506b8e7f163c04f74535430deff70. Both exports imported the same
+compiled module, RHRed.RadialCheck. Each selected its own theorem.
+The worker used Lean 4.33.0 and lean4export 3.1.0 and checked the final
+theorem and proof reference in each complete stream.
+
+    Measure                          Control        Radial       Saved
+    Compound nodes               140,382,834   140,379,878       2,956
+    Estimated ERC                 87,037,357    87,035,524       1,833
+    Measured ERC                  93,817,709    93,815,520       2,189
+    Declaration entries              204,086       204,086           0
+
+The radial proof used 2,192 fewer expression records and three more name
+records. Metadata, level and declaration record counts were unchanged.
+The measured reduction was 0.002333 percent of the control. The model
+underestimated the saving by 356 records. It also underestimated the
+absolute control size by 6,780,352 records.
+
+This comparison shows that the saving survives serialization with both
+theorems present in one module. A separate comparison of the very same
+theorem through two different importing modules would test sensitivity
+to the import environment directly. The exact figures above apply only
+to the two named roots. The remaining rows in section 3 are estimates.
+
+The source is section 13 of the Worker 4 record linked in section 7.
+The export figures are taken from that report. No new export or kernel
+check was performed for this note.
+
+
+4   WHERE THE COST REALLY RETURNS
+
+A paired control in TransferDescent used the same folded supplier for
+both alternatives. Keeping the denser-data transfer cost 19,273 extra
+nodes. The additional proof wrapped a supplier that was still needed.
+The saving came from the other changes and the wider folding pass.
+
+Another example appears in FitCheck. The conditional implication
+Twist.fromPaired reached 124,139,255 nodes. Supplying its hypotheses
+added 19,929,019 distinct nodes. The resulting 144,068,274-node proof
+cost 18,805 more than windowRH. The conditional comparison excluded
+exists_isFitFamily. The supply brought it back. FitAudit.lean explicitly
+checks this difference. Moving that proof to a different directory would
+leave this reference intact.
+
+
+5   A CONCRETE SHARED DEPENDENCY
+
+I independently traversed the archived graph in
+
+    Randogelion-Frontier-ERC/results/RHNative-dependencies.tsv.gz
+
+The starting theorem is RHNative.riemannHypothesis_fromCompactArithmetic.
+The traversal reproduced its 207,047 declarations and 144,681,725 nodes.
+This is an older object-identity count. It predates the RHRed variants.
+There are zero RHRed.* names in that graph. It provides a way to test
+the mechanism independently of any later cross-work in rh-red.
+
+Two actual paths through that graph are
+
+    Data.occurringLabels_subsingleton ────────────────┐
+                                                     v
+                                              sphericalCompat_std
+                                                     ^
+    exists_isFitFamily ──→ exists_hasRow_auxPair ─────┘
+
+Both reach sphericalCompat_of_odd. The corresponding source references
+are New/GaloisRep/LabelUniqueness.lean line 42,
+New/Selmer/FitTwistsExist.lean line 34 and New/Selmer/RowsExist.lean
+line 74 in the compact source tree. There are additional callers, so
+the effect of removing references must be tested from the full root.
+
+For each cut I restarted traversal from the original root and stopped
+at the designated declarations, including their types. I then counted
+all names no longer reachable through any other path.
+
+    Stop at                                              Nodes lost
+    A  Data.occurringLabels_subsingleton                      46,123
+    B  exists_isFitFamily                                 11,503,315
+    A and B together                                      48,402,110
+    Lost only when both are stopped                       36,852,672
+
+In this test, 40,174 declarations survive each individual cut and
+disappear only under the joint cut. They include sphericalCompat_of_odd.
+That explains how a seemingly minor label argument can keep a large
+subgraph reachable after the twist reference has been replaced.
+
+A second pair gives an even larger effect in the same archive.
+
+    Stop at                                              Nodes lost
+    C  Data.integral_forms_long                           20,001,365
+    D  Data.finrank_rows_le_mass                               6,400
+    C and D together                                      64,737,452
+    Lost only when both are stopped                       44,729,687
+
+The last row contains 44,003 declarations. For example, the C path can
+reach Data.exists_isTriangle through Data.volume_iota_eq_prod_liftVolume.
+The D path reaches it through Data.finrank_rows_eq_finrank_goodForms,
+Data.hasRigidLabels_spaceY_zero and Data.iotaAtLevel_injective. There
+are further paths. Stopping only the volume identity and injectivity
+leaves Data.exists_isTriangle reachable and removes just 203,445 nodes.
+
+A nested dependency behaves differently. Stopping exists_isFitFamily
+alone loses 11,503,315 nodes in this archive. Also stopping its downstream
+denominatorLe_rowBudget loses exactly the same total. Adding the two
+individual cut estimates would double count their overlap.
+
+The archive experiment measures gross dependency loss. It removes proof
+obligations as well as proofs. A valid replacement must prove its statement
+and pay for every new or restored dependency. Neither the 36.85 million
+nor the 44.73 million is an attainable saving established here. They
+overlap and cannot be added or subtracted from the RHRed measurements.
+
+
+6   HOW TO SETTLE THE REMAINING UNCERTAINTY
+
+Keep one package for shared code. Separate experiment entry modules and
+use a downstream comparison that knows all reference roots. The immediate
+benchmark to include alongside the seven roots is RadialCheck.radialRH.
+
+For a comparison on one pinned revision, use the same toolchain and
+dependency builds for each measurement.
+
+    1. Measure the identical theorem through its own module and through
+       the joint import module. Use a fresh process for each comparison.
+       Record reachable names and per-name weights. An invariant total
+       alone can hide a substitution of equal cost.
+
+    2. Repeat a named root before and after the other candidates using
+       the shared cache. Check that the order of the candidates does
+       not affect its reachable set or total. Report any shortest path
+       to another trial's generated proof or earlier endpoint.
+
+    3. For each new pair, export one stream per theorem, using the
+       explicit theorem selector after -- and checking the final theorem
+       record. Omitting that selector can export the whole environment.
+       That would be a genuine opportunity for package-wide inflation.
+       Section 3.1 records the completed two-root comparison.
+
+    4. On the winning proof, remap the original statements to surviving
+       names or embedded proof bodies. Test the two arithmetic branches
+       alone and together. Preserve theorem types and add back genuine
+       replacement costs. Report full closed results with identical
+       conclusion and axiom checks.
+
+A source folder split alone does not perform any of these controls.
+No source edits, native jobs or exports were initiated for this assessment.
+
+
+7   EVIDENCE INDEX
+
+The source references below are relative to rh-red/RHRed/ at the stated
+snapshot unless a different path is given.
+
+    Reduce.lean                 20–70, 152–185, 207–222
+    Compare.lean                9–11, 40–55, 140–148, 157–191
+    FitAudit.lean               6–45
+    TransferDescent.lean        165–239
+    RadialCheck.lean            157–229
+    CandidateFold.lean          167–236
+    ClosedPreleanCheck.lean     14–58
+    rh-red/RHRed.lean           1–27
+
+Native job records in randogelist/test
+
+    Single pass
+    https://github.com/randogelist/test/actions/runs/50558404915/job/156003121743
+    Batched
+    https://github.com/randogelist/test/actions/runs/50560429072/job/156009569205
+    Default, projection and paired-supply checks
+    https://github.com/randogelist/test/actions/runs/50577162418/job/156062087889
+    LargeDescent
+    https://github.com/randogelist/test/actions/runs/50573788912/job/156051526791
+    TransferDescent
+    https://github.com/randogelist/test/actions/runs/50577955752/job/156064537443
+    RadialCheck, initial checkout failure
+    https://github.com/randogelist/test/actions/runs/50579314514/job/156068750164
+    RadialCheck, successful retry
+    https://github.com/randogelist/test/actions/runs/50579579240/job/156069565748
+    ClosedPreleanCheck, initial failed comparison
+    https://github.com/randogelist/test/actions/runs/50582570221/job/156078809339
+    ClosedPreleanCheck, corrected job
+    https://github.com/randogelist/test/actions/runs/50583697624/job/156082270519
+
+Worker 4 exact export results and breakdown by record class
+
+    https://github.com/randogelist/attack-on-stokes/blob/c19a6ef30f2b7def0eec0869d08cb2246944c05e/rh-red/reasoning%20traces/ODD_ZETA_TO_URH_WX06_AND_RHRED_B-TIER.txt#L867-L948
+
+Single-theorem export convention
+
+    https://github.com/randogelist/workflows-paradise/blob/main/LEANEXPORT_ERC.txt

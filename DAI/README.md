@@ -69,6 +69,8 @@ The [sample estimate](OZDI_UNIFORM_DENSITY_B-TIER.txt#L215) allows a different p
 
 | Purpose | Read in this order |
 |---|---|
+| Explore the URH visualizations | [URH fractals and four-dimensional Laplacian slices](URH_FRACTALS_B-TIER.txt) connects the Lean sources to the [interactive gallery](https://randogelion.xyz/fractals/lean-forms/urh/) and explains the numerical approximations. |
+| Compare RHRed proof sizes | [Endpoint overlap and ERC](RHRED_ENDPOINT_OVERLAP_B-TIER.txt) traces shared dependencies. The [Worker 4 comparison](../rh-red/reasoning%20traces/ODD_ZETA_TO_URH_WX06_AND_RHRED_B-TIER.txt#L867-L948) measured 2,189 fewer LeanExport records for the radial proof. |
 | Follow the conditional argument | [Merged P-admission and GP/HVR argument](PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md) → [Mangoldt moment calculation](P_ADMISSION_MANGOLDT_MOMENT_HVR_DERIVATION.md) → [tangent interpretation](P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md) |
 | Recover a gradient from shifts | [Discrete ordinary shifts, including the channel correction](PNT_DAI_DISCRETE_SHIFT_ADMISSION.md) → [finite detector](PNT_DAI_AHVR_FINITE_SHIFT_DETECTOR.md) → [arbitrary late shifts](PAHVRPNT_Arbitrary_Shifts.md) |
 | Compare the spectral constructions | [Completed-zeta correction](PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md) → [RR and Herglotz proposal](P_ADMISSION_AHVRPNT_RR_HERGLOTZ_INTERTWINER.md) → [interface audit](AHVRPNT_RR_P_ADMISSION_INTERFACE_AUDIT.md) → [principal circle calculation](AHVR_PRINCIPAL_CIRCLE_AND_FINITE_SHIFT_TRANSFER.md) |
