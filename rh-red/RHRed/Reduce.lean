@@ -366,8 +366,9 @@ private def exchange (s : Result) (root anchor : Name) (step : Exchange) : CoreM
     let some (.thmInfo old) := env.find? n | throwError "Expected theorem {n}"
     let body := Rewrite.redirect names old.value
     if body == old.value then continue
-    let dest := if n == root then step.target else if n == anchor then step.via else
-      Name.num (Name.str step.target "Proof") names.size
+    let dest := if n == root then step.target else if n == anchor then step.via
+      else if n == `exists_data && step.target == `RHRed.powerRH then `RHRed.powerData
+      else Name.num (Name.str step.target "Proof") names.size
     addDecl (.thmDecl { old with name := dest, value := body, all := [dest] })
     names := names.insert n dest
   unless names[root]? == some step.target && names[anchor]? == some step.via do
@@ -437,7 +438,9 @@ def compete (base arithmetic analytic : Name) (steps : Array Exchange) : CoreM U
     mathematically different route. The new proofs only have to redirect
     their references to the imported results. -/
 def combine (reference mathRoot provider criterion target : Name)
-    (forbidden : Array Name) : CoreM Unit := do
+    (forbidden : Array Name) (boundName : Name := `RHRed.finalBound)
+    (criterionName : Name := `RHRed.finalCriterion) (destPrefix : Name := `RHRed.Combined)
+    : CoreM Unit := do
   let env ← getEnv
   let (initial, _) ← prior env batchCount
   let some (.thmInfo expected) := env.find? reference | throwError "Missing {reference}"
@@ -449,8 +452,8 @@ def combine (reference mathRoot provider criterion target : Name)
     if initial.contains n then continue
     unless (`RHRed).isPrefixOf n do continue
     let some (.thmInfo old) := env.find? n | continue
-    let dest := if n == mathRoot then target else if n == provider then `RHRed.finalBound
-      else if n == criterion then `RHRed.finalCriterion else Name.num `RHRed.Combined names.size
+    let dest := if n == mathRoot then target else if n == provider then boundName
+      else if n == criterion then criterionName else Name.num destPrefix names.size
     let mut body := Rewrite.shrink names old.value
     if body == old.value && n != mathRoot && n != provider && n != criterion then continue
     let th : TheoremVal := { old with name := dest, value := body, all := [dest] }
@@ -469,9 +472,45 @@ def combine (reference mathRoot provider criterion target : Name)
       throwError "Unexpected dependency {n}"
   reportSize s!"combined reference {reference}" before
   reportSize s!"combined result {target}" result
-  breakdown result `RHRed.finalBound `RHRed.finalCriterion
+  breakdown result boundName criterionName
   unless result.nodes < before.nodes && result.nodes < route.nodes do
-    throwError "Combined proof did not beat both of its inputs"
+    if target == `RHRed.combinedRH then throwError "Combined proof did not beat both of its inputs"
+    logWarning m!"Retain {reference} over {target}"
+    return
   logInfo m!"RHRed combined saved {before.nodes - result.nodes} compound nodes over {reference}"
+
+/-- Compare the arithmetic hypothesis with its proof and with the closed
+    route. Charge a dependency only once, including dependencies in types.
+    Severing an edge below is a size diagnostic only. -/
+def measureTwists (base test supply closed : Name) : CoreM Unit := do
+  let env ← getEnv
+  let baseline ← scan env base (← restoredGraph env)
+  let fit := `exists_isFitFamily
+  unless baseline.order.contains fit do throwError "No simultaneous twist construction"
+  let cut ← scan env base (baseline.graph.insert fit ⟨0, #[]⟩)
+  logInfo m!"RHRed {base} exclusive to {fit} including its statement, {baseline.nodes - cut.nodes} nodes"
+  let mut graph := baseline.graph
+  for t in [test, supply, closed] do
+    checkAxioms t
+    let r ← scan env t graph
+    graph := r.graph
+    for n in r.order do
+      if #[base, `RHInterchange.directRH, `riemannHypothesis, `New.grh, `RHRed.combinedRH,
+           `RHRed.reducedRH, `Data.integral_forms_long, `RHNative.CompactPrimeError.star_inequality,
+           `RHNative.CompactPrimeError.eventually_primeError_le_rpow].contains n then
+        throwError "Unexpected dependency {n} of {t}"
+      if t == test && #[fit, `denominatorLe_rowBudget, `exists_mFoldTwist_selmerLengthLe,
+          `Data.heightLe_volume_ratio_sq, `Data.heightLe_volume_rows].contains n then
+        throwError "Twist dependency {n} in conditional theorem {t}"
+    unless r.order.contains `Data.exists_family_covolumeSq_le do throwError "Missing rows in {t}"
+    if t == test then
+      reportSize s!"conditional {t}" r
+    else
+      unless r.order.contains fit do throwError "Expected the original twist supply in {t}"
+      reportSize s!"closed {t}" r
+    if t == closed then
+      let some (.thmInfo th) := env.find? t | throwError "Missing {t}"
+      unless th.type.isConstOf `RiemannHypothesis && r.order.contains test &&
+          r.order.contains supply do throwError "Expected both steps of the proof"
 
 end RHRed

@@ -8,6 +8,7 @@ import RHRed.DirectSum
 import RHRed.Provider
 import RHRed.Reduce
 import RHRed.Combined
+import RHRed.FitCheck
 
 /-! Compare whole mathematical routes. The separate RHRed.Batched module
 retains the proof-rewriting experiment and its closed target. -/
