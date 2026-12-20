@@ -1,0 +1,272 @@
+RH-RED | B-TIER CONDITIONAL DERIVATION
+Ordinary RH from a one-sided weighted Möbius estimate
+20 December 2026
+
+The open problem is to bound one signed finite sum from below, uniformly
+in its cutoff. The reduction below is on paper. Its last analytic step
+uses the existing rh-red Lean theorems listed in Section 6.
+
+
+1. STATEMENT AND OPEN INPUT
+
+All arithmetic sums run over positive integers. Empty sums vanish.
+Use natural logarithms. Write μ for the Möbius function, τ for the
+divisor count, Λ for the von Mangoldt function, and [P] for the indicator
+of a condition P. Write u₊ = max(u, 0).
+
+For each integer n ≥ 1 put N = n² and define
+
+    H_n    = Σ_{j≤n} 1/j
+    c_n    = 2H_n − 2 log n − 1/n
+    g_n(k) = log k − τ(k) + 1 + 2(c_n − 1)[2 divides k]
+    W_n(t) = Σ_{k≤t} (1 − k/t) g_n(k)                       (t ≥ 1)
+    T_n    = Σ_{n<d≤N/2} μ(d) W_n(N/d).
+
+Theorem. Either of the following estimates implies the ordinary Riemann
+Hypothesis. Each estimate remains open in this derivation.
+
+    (A)  ∃ C ≥ 0, ∀ integers n ≥ 1, T_n ≥ −C n.
+
+    (B)  ∀ η > 0, ∃ C_η ≥ 0, ∀ integers n ≥ 1,
+                         T_n ≥ −C_η n^(1+η).
+
+For (B) the constant can depend on η alone. It suffices to prove (B)
+for a sequence of positive exponents tending to zero.
+
+Define the first Riesz sum
+
+    S(X) = Σ_{j≤X} (X − j) Λ(j).
+
+The exact input of the existing Lean theorem is RHRed.PrimeSquareLower,
+
+    (P)  ∃ K ≥ 0, ∀ integers n ≥ 1, S(n²) ≥ n⁴/2 − K n³.
+
+Sections 2–4 prove (A) ⇒ (P) with K = C + 26 and (P) ⇒ (A) with
+C = K + 24. This equivalence locates the unresolved cancellation.
+Section 6 proves the implication from (B) directly, allowing an exponent
+loss at the square cutoffs.
+
+
+2. FINITE CONVOLUTION IDENTITY
+
+Let 1 denote the constant one function on positive integers and δ_j the
+unit mass at j. In this section * means Dirichlet convolution. Since
+Λ * 1 = log, τ = 1 * 1, μ * 1 = δ_1 and [2 divides k] = (δ_2 * 1)(k),
+
+    μ * g_n = Λ − 1 + δ_1 + 2(c_n − 1)δ_2.
+
+Multiply by N − j, sum over j ≤ N, and write j = dk. The contribution
+of μ * g_n is exactly N Σ_{d≤N} μ(d) W_n(N/d). Rearranging gives
+
+    S(N) = N(N−1)/2 − (N−1) − 2(c_n−1)(N−2)₊
+           + N Σ_{d≤N} μ(d) W_n(N/d).                        (1)
+
+The last correction in g_n preserves g_n(1) = 0 while adjusting its
+average. For 1 ≤ t ≤ 2, the term at k = 1 vanishes and the possible
+term at k = 2 has zero weight. Thus W_n(t) = 0 throughout [1,2].
+Every d > N/2 in (1) drops out exactly. In T_n we only need values
+of g_n(k) with k < n.
+
+
+3. UNIFORM KERNEL BOUND
+
+Claim. For every integer n ≥ 1 and every real 1 ≤ t ≤ n²,
+
+    |W_n(t)| ≤ 24.                                           (2)
+
+The proof separates the logarithm, the divisor count and the correction.
+
+3.1. Harmonic normalization
+
+For a twice continuously differentiable f on [u,v] of length at most
+one, the trapezoid rule error in absolute value is at most
+
+    (1/8) ∫_u^v |f''(x)| dx.
+
+This follows by integrating twice against (x−u)(v−x)/2. For f(x) = 1/x
+the trapezoid lies above the integral. The total error on unit intervals
+from a to n is at most (a^(−2) − n^(−2))/8. In particular
+
+    1 ≤ c_n ≤ 5/4,
+    H_a = log a + c_n/2 + 1/(2a) + ε,    |ε| ≤ 1/(8a²)       (1 ≤ a ≤ n).
+
+Indeed the trapezoid sum from 1 to n is H_n − 1/2 − 1/(2n).
+Subtract the corresponding expression for a to get the second formula.
+
+3.2. Logarithmic sum
+
+Let L(t) = Σ_{k≤t} (t−k) log k. Apply the trapezoid estimate on [1,t]
+to f(x) = (t−x) log x, splitting at every integer. Then
+
+    ∫_1^t f(x) dx = (t²/2) log t − 3t²/4 + t − 1/4,
+    ∫_1^t |f''(x)| dx = t − 1 + log t.
+
+The two endpoint values are zero. When t is nonintegral, the final
+fractional interval changes the weight at floor(t) by a contribution
+of at most (log t)/2. Consequently
+
+    |L(t) − (t²/2) log t + 3t²/4| ≤ 2t.                     (3)
+
+3.3. Divisor sum
+
+Let V(t) = Σ_{k≤t} (t−k) τ(k), a = floor(√t), and {x} = x − floor(x).
+For a fixed j, direct summation gives
+
+    Σ_{i≤t/j} (t−ij) = t²/(2j) − t/2 + j {t/j}(1−{t/j})/2.
+
+Every pair ij ≤ t has i ≤ a or j ≤ a. Sum over both ranges and subtract
+the overlap square once to obtain
+
+    V(t) = t² H_a − at − a²t + a²(a+1)²/4 + R,
+    R    = Σ_{j≤a} j {t/j}(1−{t/j}).
+
+Put p = t−a² and q = p/t. Since a ≤ n, Section 3.1 applies. Substitution
+gives the exact identity
+
+    V(t) − (t²/2) log t − (c_n/2 − 3/4)t²
+        = t²ε + (t²/2)(q + log(1−q))
+          + p²/4 + p²/(2a) + a²/4 + R.
+
+We have p < 3a, q < 3/4, t < 4a², R ≤ a(a+1)/8 and
+0 ≤ −log(1−q) − q ≤ q²/(2(1−q)). In units of t, bounds for the six
+terms in order are 1/2, 9, 9/4, 9/2, 1/4 and 1/4. Hence
+
+    |V(t) − (t²/2) log t − (c_n/2 − 3/4)t²| ≤ 17t.           (4)
+
+3.4. Cancellation of the main terms
+
+Write J_b(t) = Σ_{k≥1} (t−bk)₊. Integral comparison for a decreasing
+function gives 0 ≤ t²/(2b) − J_b(t) ≤ t for b > 0. It follows that
+
+    |J_1(t) + 2(c_n−1)J_2(t) − c_n t²/2| ≤ 3t/2.
+
+Now t W_n(t) = L(t) − V(t) + J_1(t) + 2(c_n−1)J_2(t).
+The main terms cancel. The sum of the three error bounds is at most
+(2 + 17 + 3/2)t, proving (2).
+
+
+4. THE COST OF THE FIRST n TERMS
+
+Define U_n = Σ_{d≤n} μ(d) W_n(N/d). By (2), |U_n| ≤ 24n.
+Writing D_n = N/2 + (N−1) + 2(c_n−1)(N−2)₊, we have 0 ≤ D_n ≤ 2N.
+Equation (1) becomes
+
+    N²/2 − S(N) = D_n − N U_n − N T_n.                      (5)
+
+Under (A), the right side is at most 2N + (24+C)Nn ≤ (C+26)n³.
+Conversely, (P) gives T_n ≥ −Kn − U_n + D_n/N ≥ −(K+24)n.
+The empty tail at n = 1 or 2 also satisfies (5).
+
+
+5. THE REMAINING SIGNED AVERAGE
+
+For n ≥ 2 and 2 ≤ k < n set
+
+    I_k    = {d ∈ ℕ | N/(k+1) < d ≤ N/k},
+    A_k    = Σ_{j≤k} g_n(j),
+    B_k    = Σ_{j≤k} j g_n(j),
+    M_n(t) = Σ_{n<d≤t} μ(d).
+
+For d ∈ I_k the weight is exactly A_k − d B_k/N. Summing over
+the blocks gives three equivalent expressions for the tail.
+
+    T_n = Σ_{k=2}^{n−1} (A_k Σ_{d∈I_k} μ(d) − (B_k/N) Σ_{d∈I_k} d μ(d))
+
+        = (1/N) ∫_n^(N/2) M_n(t) B_{floor(N/t)} dt
+
+        = Σ_{k=2}^{n−1} (B_k/N) ∫_{N/(k+1)}^{N/k} M_n(t) dt. (6)
+
+To prove the integral identity, put F(t) = W_n(N/t). On each open
+interval between breakpoints, F'(t) = −B_{floor(N/t)}/N. The adjacent
+pieces agree at every breakpoint because the term entering the sum
+there has zero weight. Since F(N/2) = 0, write F(d) as the integral
+of −F' from d to N/2. Exchanging this integral with the finite sum
+over d gives the positive sign in (6).
+
+One sufficient intermediate estimate is a lower bound for each group
+of complete intervals in (6). For every α > 0 seek D_α ≥ 0 such that
+for all n ≥ 2 and integers h ≥ 1,
+
+    Σ_{2^h ≤ k < min(2^(h+1), n)}
+        (B_k/N) ∫_{N/(k+1)}^{N/k} M_n(t) dt ≥ −D_α n^(1+α).  (G)
+
+Taking α = η/2 absorbs the at most 1 + log₂ n groups into the
+allowance in (B). This step keeps cancellation inside each group.
+Estimate (G) remains open and could be stronger than (B).
+
+
+6. FROM THE ARITHMETIC ESTIMATE TO ORDINARY RH
+
+The checked Lean implication for (P) is
+
+    RHRed.fromPrimeSquaresDirect
+      (h : RHRed.PrimeSquareLower) : _root_.RiemannHypothesis
+
+Thus (A) would supply its full hypothesis by Section 4. The following
+argument explains why (B) also suffices without requiring (P).
+
+Fix η > 0 and put β = 1/2 + η/2. Under (B), equation (5) gives
+
+    N²/2 − S(N) ≤ (C_η + 26) N^(1+β)                         (N = n²).
+
+Let ψ(t) = Σ_{j≤t} Λ(j). For real x ≥ 1 take n = floor(√x), N = n².
+We have S(N) = ∫_1^N ψ(t) dt and ψ ≥ 0. Since x−N ≤ 2√x,
+
+    ∫_1^x (t−ψ(t)) dt
+       ≤ N²/2 − S(N) + (x²−N²)/2
+       ≤ (C_η + 26) N^(1+β) + 2 x^(3/2)
+       ≤ (C_η + 28) x^(1+β).                                (7)
+
+This is the square-cutoff argument with the exponent left variable.
+The fixed-exponent Lean theorem RHRed.deficit_of_squares covers η = 0.
+The extension to positive η in (7) is an on-paper step.
+
+Suppose a zero s has 1/2 < r = Re(s) < 1. Choose 0 < η < 2r−1 and
+then β < σ < r. At modulus one the project's classPsi is ψ and φ(1) = 1.
+Equation (7) supplies the hypothesis of
+
+    RHRed.primitive_of_integratedDeficit
+
+with that β and σ. In detail, write E(x) = ∫_1^x (t−ψ(t)) dt and
+B = C_η + 28. Integration by parts gives, for X ≥ 1,
+
+    ∫_1^X (t−ψ(t)) t^(−1−σ) dt
+       = X^(−1−σ) E(X) + (1+σ) ∫_1^X E(t) t^(−2−σ) dt
+       ≤ B + (1+σ) B/(σ−β).
+
+This is the required upper bound on the signed primitive. The project
+results PNTPolar.polarIdentity and GRHReorg.SignedLandau.right_nonvanishing
+at modulus one give ζ(s) ≠ 0 via RHRed.zeta_ne_of_primitive, a contradiction.
+RHNative.riemannHypothesis_of_zeroFreeRightStrip supplies the reflection
+and boundary argument. This proves the conditional implication (B) ⇒ RH.
+
+
+7. EVIDENCE AND SCOPE
+
+The unresolved input is a uniform one-sided cancellation estimate.
+No proof of (A), (B) or (G) is supplied here. In particular, a proof
+of the estimate that already invokes RH would give no independent
+reduction of the closed proof.
+
+A floating-point check compared the prime-power sum with (5) at all
+n from 1 through 256 and at 384, 512, 768, 1024, 1536 and 2048.
+The largest observed discrepancy after division by n³ was below
+1.1 × 10^(−9). The direct sum for T_n/n and (6) agreed to within
+3.3 × 10^(−16). At n = 2048 the signed tail divided by n was 0.001234,
+while the sum of absolute values divided by n was 6.748485. These checks
+test the identities at finite cutoffs. The proof of the implications
+above uses no numerical assumption.
+
+The existing Lean source is pinned to commit
+6469bbf99e0e5a0d9c27cced83819607bea1c428 in randogelist/attack-on-stokes.
+
+    rh-red/RHRed/PrimeBase.lean    PrimeSquareLower and zeta_ne_of_primitive
+    rh-red/RHRed/DirectSum.lean    primeSum_integral, deficit_of_squares,
+                                  primitive_of_integratedDeficit and
+                                  fromPrimeSquaresDirect
+
+The native work pass for +RHRed:leanArts on leaner-e-02 at that revision
+is recorded at https://github.com/randogelist/test/actions/runs/50562610151.
+It covers the receiving Lean theorems. The Möbius reduction, the block
+formulas and the variable-exponent square step are on paper. This document
+adds no Lean axiom and claims no new closed-proof size measurement.
