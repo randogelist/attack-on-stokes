@@ -634,3 +634,305 @@ No new Lean source, native worker request, compilation, kernel audit,
 or evidence promotion is claimed for this section.
 
 Remaining WX endpoints: 1
+
+================================================================================
+12. TEN-STEP B-TIER ROUTE: URH => OZDI
+================================================================================
+
+Frozen route name:
+  URH_TO_OZDI_TEN_STEP_SPINE
+
+Exact target:
+  UNIVERSAL_RH selectedUniversal -> OZDI.Statement.
+
+The ten steps below are an ordered proof plan. Steps 1-3 and 5-6,
+8-10 are source-backed or structurally derived interfaces subject to
+their recorded evidence boundaries. Step 7 is the central open
+analytical theorem. Step 4 records the completed-zeta analytic
+representation available after the RH specialization; it is not
+itself a P-functional implication.
+
+STEP 01 — FIX THE SELECTED UNIVERSAL FAMILY
+
+  U := selectedUniversal
+     := canonicalDownwardFamily literalDirichletFamily selectedFamilies.
+
+Use the exact selected family fixed in
+The_end_of_rh/UniversalRH/AxiomaticContext.lean. Do not replace U by
+an arbitrary earlier family or silently change its tags.
+
+Output:
+  the fixed hypothesis UNIVERSAL_RH U.
+
+Status:
+  source-defined family; selected-family construction is explicit.
+  RHAX00_FAMILY_DATA remains the represented-family data parameter
+  of this selected context, not a proof of all arithmetic
+  identifications.
+
+STEP 02 — RESTRICT URH TO THE LITERAL DIRICHLET SUBFAMILY
+
+Use canonicalDirichletCover from
+The_end_of_rh/UniversalRH/CanonicalFamily.lean and restrict the
+zero-location statement along its zero-preserving cover.
+
+Output:
+  DIRICHLET_GRH for literalDirichletFamily.
+
+Logical form:
+  UNIVERSAL_RH U -> DIRICHLET_GRH.
+
+Status:
+  structural restriction; no Hecke remainder theorem is needed here.
+
+STEP 03 — SPECIALIZE THE TRIVIAL CHARACTER TO CLASSICAL RH
+
+Apply the existing downward endpoint
+
+  DIRICHLET_TO_RIEMANN :
+    DIRICHLET_GRH -> CLASSICAL_RH
+
+from The_end_of_rh/RiemannHypothesis/FromDirichlet.lean.
+
+Output:
+  CLASSICAL_RH := _root_.RiemannHypothesis.
+
+Combined first bridge:
+  UNIVERSAL_RH selectedUniversal -> CLASSICAL_RH.
+
+Status:
+  source-backed implication. This step uses the conductor-one /
+  trivial-character specialization, not the general Hecke duo.
+
+STEP 04 — PASS TO THE COMPLETED-ZETA ZERO REPRESENTATION
+
+Form the completed Riemann xi function
+
+  xi(s) = (1/2) s(s-1) pi^(-s/2) Gamma(s/2) zeta(s).
+
+Use its unconditional analytic continuation, functional equation
+and Hadamard product. Under CLASSICAL_RH, every nontrivial zero rho
+has Re(rho)=1/2.
+
+Its logarithmic derivative, with the appropriate canonical
+convergence convention, supplies the zero-resolvent representation;
+higher derivatives supply higher resolvent moments.
+
+Output:
+  critical-line zero geometry and the completed-zeta resolvent
+  identities for the principal zeta object.
+
+Status:
+  standard analytic framework plus the RH zero-location input.
+  This step does NOT yet identify the zero-resolvent with the
+  P-gradient transform G_P.
+
+STEP 05 — FORM A HYPOTHETICAL MINIMAL NUMERICAL RELATION
+
+Let
+
+  Z_(k,m) = zeta^(m)(2*k+3).
+
+For a finite-support polynomial P over Q, define
+
+  Relation(P) := P(Z)=0,
+
+  a_(k,m)(P) := (partial P / partial X_(k,m))(Z).
+
+If OZDI fails, choose a nonzero relation of minimal total degree.
+Characteristic zero gives at least one nonzero evaluated gradient
+coordinate:
+
+  exists (k,m), a_(k,m)(P) != 0.
+
+Output:
+  a finite, nonzero evaluated gradient attached to the hypothetical
+  relation.
+
+Status:
+  standard minimal-polynomial descent; part of the structural
+  PFA/OZDI receiver derivation.
+
+STEP 06 — BUILD THE EXACT P-GRADIENT DIRICHLET TRANSFORM
+
+Define
+
+  b_P(n) :=
+    sum_(k,m) a_(k,m)(P)
+      (-log(n+1))^m/(n+1)^(2*k+3),
+
+and
+
+  G_P(s) :=
+    sum_(k,m) a_(k,m)(P) zeta^(m)(s+2*k+3).
+
+For Re(s)>1, absolute convergence and the differentiated
+Dirichlet series give the exact identity
+
+  G_P(s) = sum_(n>=1) b_P(n-1)n^(-s).
+
+Equivalently, for |z|<1,
+
+  H_P(z) = sum_(r>=0) G_P(2*r) z^r,
+
+where
+
+  H_P(z) = sum_(n>=0) b_P(n)/(1-z/(n+1)^2).
+
+The coefficient identity is
+
+  [z^r]H_P(z)
+    = sum_(k,m) a_(k,m)(P) zeta^(m)(2*k+2*r+3).
+
+Output:
+  exact arithmetic/analytic transform matching the P-functional
+  coefficients.
+
+Status:
+  on-paper exact identity, using finite polynomial support,
+  absolute convergence and termwise interchange. It does not
+  establish that G_P vanishes.
+
+STEP 07 — PROVE RELATION-SENSITIVE ANNIHILATION FROM RH
+
+This is the sole active mathematical WX on this ten-step route.
+
+Required theorem:
+
+  RH_TO_P_GRADIENT_ANNIHILATION:
+    CLASSICAL_RH ->
+      forall P, Relation(P) ->
+        forall s, Re(s)>1 -> G_P(s)=0.
+
+This is the decisive relation-sensitive step. It must use the
+hypothetical numerical relation P(Z)=0 together with the completed
+zeta / zero-resolvent structure to derive annihilation of the
+entire P-gradient transform.
+
+Acceptable proof forms include:
+  (a) an exact completed-zeta resolvent intertwiner identifying the
+      relevant P-gradient transform and deriving its zero identity;
+  (b) a proved relation-transport identity for the translated
+      differential-zeta vectors T_r Z;
+  (c) a Hecke/Mangoldt or AHVRPNT moment identity whose exact
+      P-dependent response is G_P and whose RH-controlled boundary
+      behavior forces it to vanish.
+
+The following are NOT sufficient:
+  - RH zero locations alone;
+  - ordinary prime-counting error estimates without a
+    relation-sensitive test identity;
+  - fixed-test AHVRPNT weak convergence without a P-dependent
+    transform and uniform boundary control;
+  - formal differentiation of P(Z)=0 with no relation-preserving
+    deformation;
+  - an unsupported interchange of a zero sum and the finite
+    P-gradient sum.
+
+Output:
+  G_P(s)=0 for every Re(s)>1, for every numerical relation P.
+
+Status:
+  WX-01 OPEN. This step is not derived by the preceding steps.
+
+STEP 08 — RECOVER EVERY DIRICHLET COEFFICIENT
+
+For fixed P, Step 06 gives an absolutely convergent Dirichlet series
+
+  G_P(s) = sum_(n>=1) c_P(n)n^(-s),
+  c_P(n)=b_P(n-1).
+
+Step 07 gives G_P(s)=0 throughout Re(s)>1. By uniqueness of
+absolutely convergent Dirichlet series,
+
+  b_P(N)=0 for every N>=0.
+
+Output:
+  coefficientwise vanishing of the P-gradient sequence.
+
+Status:
+  standard Dirichlet-series uniqueness, conditional only on the
+  exact half-plane identity from Step 07.
+
+STEP 09 — OBTAIN P-FUNCTIONAL ANNIHILATION
+
+Since every b_P(N)=0, every term in the defining P-functional
+vanishes. Therefore
+
+  Relation(P) -> forall z, H_P(z)=0.
+
+Thus:
+
+  FunctionalAnnihilation.
+
+Output:
+  PFA for the actual numerical evaluation map.
+
+Status:
+  direct composition from coefficient vanishing and the canonical
+  P-functional definition. No extra RH assumption is introduced.
+
+STEP 10 — APPLY THE STRUCTURAL OZDI RECEIVER
+
+Use the established structural receiver
+
+  FunctionalAnnihilation -> OZDI.Statement.
+
+Its reverse-relation contradiction uses:
+  - a minimal-degree nonzero polynomial relation;
+  - a nonzero evaluated gradient in characteristic zero;
+  - natural-index coefficient separation;
+  - coefficient l1 summability;
+  - the exact square-pole boundary limit
+
+      lim_(y down 0) y H_P((N+1)^2+i*y)
+        = i*(N+1)^2*b_P(N).
+
+PFA forces the boundary limit to vanish, contradicting the
+coefficient witness.
+
+Output:
+  OZDI.Statement.
+
+Status:
+  structural on-paper derivation and historical native work pass
+  for the exact PreLean receiver source revision recorded in §2.4.
+  Later source revisions require their own exact worker evidence.
+
+================================================================================
+13. TEN-STEP DEPENDENCY SUMMARY
+================================================================================
+
+  01 selectedUniversal
+       |
+  02 literal Dirichlet restriction
+       |
+  03 classical RH
+       |
+  04 completed-zeta zero/resolvent representation
+       |
+  05 hypothetical minimal relation and evaluated gradient
+       |
+  06 exact P-gradient Dirichlet transform G_P
+       |
+  07 RH-controlled relation-sensitive annihilation [WX-01]
+       |
+  08 Dirichlet coefficient uniqueness
+       |
+  09 P-functional annihilation
+       |
+  10 OZDI
+
+Only Step 07 is an active mathematical WX in this target. Steps 1-6
+supply its inputs and exact transform; Steps 8-10 are the downstream
+receiver. The existence of ten steps does not mean ten independent
+open obligations.
+
+The RH-Hecke duo, GP4D and AHVRPNT remain optional providers for
+Step 07. They are not additional hypotheses after URH has already
+been assumed.
+
+The reverse implication OZDI -> URH remains outside this target.
+
+Remaining WX endpoints: 1
+
