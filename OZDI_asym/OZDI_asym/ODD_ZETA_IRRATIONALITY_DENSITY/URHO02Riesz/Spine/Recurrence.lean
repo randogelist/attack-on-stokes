@@ -52,7 +52,9 @@ theorem factor_slope {s : ℂ} (hs : 1 < s.re) :
   have hd : HasDerivAt (fun z : ℂ => z - 1) 1 s := (hasDerivAt_id' s).sub_const _
   have he : HasDerivAt (exponential F.gamma)
       (exponential F.gamma s * (F.gamma.scale : ℂ)) s := by
-    simpa only [exponential, mul_one] using
+    change HasDerivAt (fun z : ℂ => Complex.exp ((F.gamma.scale : ℂ) * (z - 1/2)))
+      (Complex.exp ((F.gamma.scale : ℂ) * (s - 1/2)) * (F.gamma.scale : ℂ)) s
+    simpa only [mul_one] using!
       ((((hasDerivAt_id' s).sub_const (1/2 : ℂ)).const_mul (F.gamma.scale : ℂ)).cexp)
   have he0 : exponential F.gamma s ≠ 0 := Complex.exp_ne_zero _
   let g (i : Fin F.gamma.degree) (z : ℂ) := Complex.Gammaℝ (z + F.gamma.shift i)

@@ -66,10 +66,11 @@ theorem continuous_zero_of_moments {h : ℝ → ℝ} (hc : ContinuousOn h (Icc 0
       _ = ∫ y in Icc (0:ℝ) 1, ((h y * y^j : ℝ) : ℂ) := by
         apply setIntegral_congr_fun measurableSet_Icc
         intro y hy
+        change (h y : ℂ) * monomial j (clamp01 y) = ((h y * y^j : ℝ) : ℂ)
         rw [clamp_mem hy, Complex.ofReal_mul, Complex.ofReal_pow] <;> rfl
       _ = 0 := by rw [integral_complex_ofReal, mom, Complex.ofReal_zero]
   let t : TestSpace := ⟨fun y => (h y : ℂ),
-    Complex.continuous_ofReal.comp (continuousOn_iff_continuous_restrict.mp hc)⟩
+    Complex.continuous_ofReal.comp hc.domRestrict⟩
   have ht := hausdorff_unique (momentFunctional h hc) hm t
   change (∫ y in Icc (0:ℝ) 1, (h y : ℂ) * t (clamp01 y)) = 0 at ht
   have hs : (∫ y in Icc (0:ℝ) 1, h y * h y) = 0 := by
@@ -77,6 +78,7 @@ theorem continuous_zero_of_moments {h : ℝ → ℝ} (hc : ContinuousOn h (Icc 0
     rw [← integral_complex_ofReal, Complex.ofReal_zero, ← ht]
     apply setIntegral_congr_fun measurableSet_Icc
     intro y hy
+    change ((h y * h y : ℝ) : ℂ) = (h y : ℂ) * t (clamp01 y)
     rw [clamp_mem hy, Complex.ofReal_mul] <;> rfl
   have hu : ContinuousOn (fun y => h y * h y) (Icc 0 1) := hc.mul hc
   have hae := (integral_eq_zero_iff_of_nonneg (fun y => mul_self_nonneg (h y))

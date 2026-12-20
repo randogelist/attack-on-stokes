@@ -110,6 +110,7 @@ private theorem cutoff_integral (a : ℝ) (ha : 1 ≤ a) (q : ℕ) :
     intro t ht
     rw [Set.uIcc_of_le hr] at ht
     have hu : 1 ≤ a*t := by rw [mul_comm, ← div_le_iff₀ hp, one_div]; exact ht.1
+    change t^q * max (1 - a*t) 0 = 0
     rw [max_eq_right (sub_nonpos.mpr hu), mul_zero]
   rw [he, add_zero]
   calc
@@ -118,6 +119,7 @@ private theorem cutoff_integral (a : ℝ) (ha : 1 ≤ a) (q : ℕ) :
       intro t ht
       rw [Set.uIcc_of_le hl] at ht
       have hu : a*t ≤ 1 := by rw [mul_comm, ← le_div_iff₀ hp, one_div]; exact ht.2
+      change t^q * max (1 - a*t) 0 = t^q - a * t^(q+1)
       rw [max_eq_left (sub_nonneg.mpr hu), pow_succ]
       ring
     _ = _ := by
@@ -149,6 +151,8 @@ theorem tent_moment (n j : ℕ) :
       apply intervalIntegral.integral_congr
       intro t ht
       rw [Set.uIcc_of_le zero_le_one] at ht
+      change tent K n (t^2) * (t^2)^j * (2*t) =
+        pairedLambda K n * (t^(4+2*j) * max (1 - (n:ℝ)*t) 0)
       rw [tent, Real.sqrt_sq ht.1, pow_add t 4 (2*j), pow_mul t 2 j]
       ring
     _ = _ := by
