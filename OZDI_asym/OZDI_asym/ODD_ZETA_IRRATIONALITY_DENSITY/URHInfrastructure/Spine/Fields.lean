@@ -76,8 +76,9 @@ def fieldError (K : Type) [Field K] [NumberField K] : ℕ → ℂ :=
 
 theorem onePole_row (m : ℕ) (hm : 2 ≤ m) : onePole.row m = 1 := by
   have hn : m ≠ 1 := by omega
-  simp [WX06.PoleList.row, Finset.sum_apply, onePole, WX06.PoleList.poleRow,
-    WX06.PoleList.powerRow, LSeries.delta, hn]
+  change (∑ _ : Fin 1, WX06.PoleList.poleRow 1) m = 1
+  rw [Fin.sum_univ_one]
+  simp [WX06.PoleList.poleRow, WX06.PoleList.powerRow, LSeries.delta, hn]
 
 theorem field_step (K : Type) [Field K] [NumberField K] (m : ℕ) (hm : 1 ≤ m) :
     fieldError K (m+1) - fieldError K m =
@@ -138,8 +139,8 @@ def continuation : DedekindContinuation K where
       exact lt_irrefl _ hs)
     have hn := gammaProd_ne_zero D.shifts (zero_lt_one.trans hs)
     have he : exponential D.gamma s ≠ 0 := Complex.exp_ne_zero _
-    unfold cleared
-    rw [sub_add_cancel, D.right s hs,
+    simp only [cleared, sub_add_cancel]
+    rw [D.right s hs,
       mul_right_comm ((s - 1) * exponential D.gamma s) (gammaProd D.gamma s),
       mul_inv_cancel_right₀ hn, mul_right_comm (s - 1), mul_div_cancel_right₀ _ he,
       mul_comm (s - 1), mul_div_cancel_right₀ _ h1]
@@ -172,7 +173,10 @@ def polar : SelectedRealization.Polar D.object where
     refine Eventually.of_forall fun s => ?_
     change (s - 1) * exponential D.gamma s * gammaProd D.gamma s =
       (exponential D.gamma s * gammaProd D.gamma s) * onePole.factor s
-    rw [show onePole.factor s = s - 1 by simp [WX06.PoleList.factor, onePole]]
+    have hp : onePole.factor s = s - 1 := by
+      change (∏ _ : Fin 1, (s - 1)) = s - 1
+      rw [Fin.prod_univ_one]
+    rw [hp]
     ring
 
 theorem error_eq : D.polar.error = fieldError K := rfl
@@ -184,8 +188,7 @@ theorem field (test : Input D.object) : DedekindFieldRH K := by
   change D.value s = 0
   by_contra hn
   change cleared (fun z => D.value (z + 1/2)) D.gamma s / (s - 1) = 0 at hz
-  unfold cleared at hz
-  rw [sub_add_cancel] at hz
+  simp only [cleared, sub_add_cancel] at hz
   exact (div_ne_zero (div_ne_zero (mul_ne_zero hn
     (inv_ne_zero (gammaProd_ne_zero D.shifts hs.1))) (Complex.exp_ne_zero _))
     (sub_ne_zero.mpr (strip_avoids_pole hs))) hz
