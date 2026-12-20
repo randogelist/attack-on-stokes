@@ -96,6 +96,8 @@ theorem forced (h : SubgroupList H L X k) :
   have hm : changeLevel hd (M.label L).core.character ∈ X := by
     have hx' : changeLevel hd (M.label L).core.character = x.val := by
       apply Cyclotomic.factor_injective n
+      change Cyclotomic.factor (changeLevel hd (M.label L).core.character) =
+        Cyclotomic.factor x.val
       rw [Cyclotomic.factor_raise, Cyclotomic.factor_self]
       exact hc
     rw [hx']
