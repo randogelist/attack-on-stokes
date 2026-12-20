@@ -2,27 +2,25 @@
 
 20 December 2026 · [Six frozen roots](URH_LITERATURE_LINKS.md)
 
-**Native work check passed on E-06.** [Source 54f5cf1875b8](https://github.com/randogelist/attack-on-stokes/tree/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50605772022/job/156150700842)
+**Native work check passed on E-06.** [Source 37539c5331df](https://github.com/randogelist/attack-on-stokes/tree/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50607483648/job/156156080553)
 
-**Two distinct E-06 passes.** The direct substitution and the arithmetic comparison have 70 distinct printed declarations. Of these, 66 use only the standard axioms and four selected URH applications also use RHAX00_FAMILY_DATA. The source revisions are recorded separately below.
-
-**Verified arithmetic result.** [E-06 checked 62 declarations](https://github.com/randogelist/test/actions/runs/50604184385/job/156145741979). The frozen split-prime lower bound, its full Dedekind coefficient version, and the averaged field-error bound are equivalent on the same tower. These equivalences are independent of GRH. See [the comparison](#arithmetic-approach-to-o02).
+**102 declarations in one build.** 98 use only standard Lean axioms. The four selected URH corollaries also use RHAX00_FAMILY_DATA. The [complete axiom index](#native-evidence) records each declaration. The native log includes unused-tactic and simplification warnings in the zero-kernel proof.
 
 The [frozen theorem](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSplitPNT/main.lean#L20-L27) uses O02 to supply the literal Dedekind zero law. There are two separate questions.
 
 | Question | Lean endpoint | Scope |
 |---|---|---|
-| Can literal Galois Dedekind GRH supply what URH uses from O02? | [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L18-L25) | O01 and O03–O06 pass through unchanged. |
-| Does literal Galois Dedekind GRH give the frozen prime estimate? | [O02_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/main.lean#L22-L35) | The effective theorem remains an argument there. The Riesz approach below seeks a weaker estimate. |
+| Can literal Galois Dedekind GRH supply what URH uses from O02? | [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L19-L26) | O01 and O03–O06 pass through unchanged. |
+| Does literal Galois Dedekind GRH give the frozen prime estimate? | [O02_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Chebotarev/main.lean#L22-L35) | Still open. [O02_of_cofinal_kernels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L152-L160) reduces the arithmetic direction to the Hecke completion, growth control and three kernel obligations. |
 
 ## Direct descent to the literal Dedekind component
 
-Write $Z(K)$ for [StripLaw](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L19-L21), the line law for every continuation
+Write $Z(K)$ for [StripLaw](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L19-L21), the line law for every continuation
 of $\zeta_K$ in the open strip. It has no existence clause. Write $Z_T$ for
-[CofinalLaw](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L23-L24), the same law on an unbounded set of tower levels.
+[CofinalLaw](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L23-L24), the same law on an unbounded set of tower levels.
 The [literal conjecture](https://github.com/randogelist/attack-on-stokes/blob/95a1d5606f7c834b8287576cf4d44219ecf31bbd/The_end_of_rh/GaloisDedekindRH/Statement.lean#L12-L14)
 does require existence. The distinction is retained in
-[grh_iff_continuations_and_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L56-L65).
+[grh_iff_continuations_and_cofinal](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L56-L65).
 For a fixed tower under O01 the equivalence reads
 
 $$
@@ -30,36 +28,16 @@ $$
 \iff \mathrm{GaloisContinuations}\ \land\ Z_T .
 $$
 
-1. [cofinalLaw_of_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L28-L31) applies the literal conjecture to each Galois stage, choosing $j=\max(J,3)$. Independently, [cofinalLaw_of_O02](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L33-L38) obtains $Z_T$ from O01 and the actual prime estimate by the original descent.
-2. [stripLaw_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L43-L53) treats a continuation $D$ of $\zeta_K$ and a zero $s$ in the open strip. The cyclotomic case already has its line law. Otherwise O01 gives a threshold for the relative factor and the tower gives a threshold for the embedding. Take one good level beyond both thresholds.
+1. [cofinalLaw_of_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L28-L31) applies the literal conjecture to each Galois stage, choosing $j=\max(J,3)$. Independently, [cofinalLaw_of_O02](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L33-L38) obtains $Z_T$ from O01 and the actual prime estimate by the original descent.
+2. [stripLaw_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L43-L53) treats a continuation $D$ of $\zeta_K$ and a zero $s$ in the open strip. The cyclotomic case already has its line law. Otherwise O01 gives a threshold for the relative factor and the tower gives a threshold for the embedding. Take one good level beyond both thresholds.
 3. At this level a continuation $U$ is available and $U=Dq$ away from the pole by uniqueness of continuation. The existing [transfer_of_factor](https://github.com/randogelist/attack-on-stokes/blob/7c38cee5261a5da3b12e0f3348a08ae407f56d6e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSplitPNT/Spine/Tower.lean) transfers the zero even if $q$ vanishes there. The upper law gives $\Re s=1/2$.
-4. [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) applies this argument to the project's literal labels. [universal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L84-L89) works for an arbitrary family datum. The selected application retains the source of the selected family.
+4. [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) applies this argument to the project's literal labels. [universal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L84-L89) works for an arbitrary family datum. The selected application retains the source of the selected family.
 
 The project already gives a [direct automorphic route](https://github.com/randogelist/attack-on-stokes/blob/3d747660128f735ee81302da9600cdd357df59c7/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO01Artin/main.lean#L197-L211) through matched degree-one factors. The direct application above takes the field conjecture itself, with no auxiliary automorphic identification in the Dedekind slot. Both arguments leave the quantitative O02 statement open.
 
-## Native evidence
-
-The [immutable request](https://github.com/randogelist/test/blob/a37e5de8f8c4a2796b2dc3eced35137c1806935e/requests/dai-urh-o02-riesz-54f5cf1875b8-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 8 public declarations match the requested print lines. 7 use only standard Lean axioms. The selected application [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L18-L25) also uses RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses remain part of the theorem types. Final certification, database admission and binary publication are separate.
-
-<details>
-<summary>Public declaration index</summary>
-
-| Declaration | Axioms |
-|---|---|
-| [cofinalLaw_of_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L28-L31) | Standard |
-| [cofinalLaw_of_O02](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L33-L38) | Standard |
-| [stripLaw_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L43-L53) | Standard |
-| [grh_iff_continuations_and_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L56-L65) | Standard |
-| [literal_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L67-L76) | Standard |
-| [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) | Standard |
-| [universal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L84-L89) | Standard |
-| [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/54f5cf1875b855fbac4d032dd51812d7b4fbf334/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L18-L25) | Standard and RHAX00_FAMILY_DATA |
-
-</details>
+The [original arithmetic check](https://github.com/randogelist/test/actions/runs/50604184385/job/156145741979) covered 62 declarations. The [direct descent check](https://github.com/randogelist/test/actions/runs/50605772022/job/156150700842) added eight distinct declarations. Their [separate readouts](https://github.com/randogelist/attack-on-stokes/blob/c3ced23998faacd9dd91992e3c8ee2363d3dfbb5/DAI/URH_O02_RIESZ.md) are preserved. The combined count below already includes those 70 declarations.
 
 ## Arithmetic approach to O02
-
-**Native work check passed on E-06.** [Source 5c4250c056ea](https://github.com/randogelist/attack-on-stokes/tree/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [Build and axiom readout](https://github.com/randogelist/test/actions/runs/50604184385/job/156145741979)
 
 Let $K/\mathbb Q$ be finite Galois of degree $d$. For a real row $v$ put
 
@@ -76,15 +54,15 @@ $$
  0\le R_{v_K}(N)-R_{w_K}(N)\le C_{K,a}N^a,\qquad N\ge 1.
 $$
 
-1. A prime ideal of norm $p$ has inertia degree one. Away from the discriminant, the Galois property makes $p$ completely split whenever such an ideal exists. Hence $c_K(p)=b_K(p)$ except at finitely many primes. Both rows are supported on prime powers and bounded by $d$. This gives [field_split_prime_match](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L71-L91) with cutoff exponent two.
-2. [prime_match_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tail.lean#L42-L69) uses the abscissa of absolute convergence of the difference. Logarithmic weighting preserves convergence strictly to the right of that abscissa. Thus $\sum_{n\ge2}|c_K(n)-b_K(n)|\log(n)n^{-a}$ is finite. Multiply this bound by $N^a$ and use $0\le 1-n/N\le1$ in the finite sum. Nonnegativity of the remaining place coefficients gives [riesz_discard](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L79-L86).
-3. [field_riesz_exact](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L56-L64) gives the finite identity
+1. A prime ideal of norm $p$ has inertia degree one. Away from the discriminant, the Galois property makes $p$ completely split whenever such an ideal exists. Hence $c_K(p)=b_K(p)$ except at finitely many primes. Both rows are supported on prime powers and bounded by $d$. This gives [field_split_prime_match](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L71-L91) with cutoff exponent two.
+2. [prime_match_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tail.lean#L42-L69) uses the abscissa of absolute convergence of the difference. Logarithmic weighting preserves convergence strictly to the right of that abscissa. Thus $\sum_{n\ge2}|c_K(n)-b_K(n)|\log(n)n^{-a}$ is finite. Multiply this bound by $N^a$ and use $0\le 1-n/N\le1$ in the finite sum. Nonnegativity of the remaining place coefficients gives [riesz_discard](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L79-L86).
+3. [field_riesz_exact](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L56-L64) gives the finite identity
    $R_{v_K}(N)=\mathrm{prefixAverage}(\mathrm{fieldError}(K),N)+(N-1)(N-2)/(2N)$
    for $N\ge1$. The pole row vanishes at one and equals one from two onwards. The correction differs from $N/2$ by $-3/2+1/N$.
-4. [fourth_iff_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L97-L99) exchanges the two lower bounds at $N=m^4$. [fourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L94-L96) recovers the split-prime estimate from the all-integer lower bound on the averaged field error. The converse uses the earlier fourth-power interpolation. There is no exponent loss.
+4. [fourth_iff_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L97-L99) exchanges the two lower bounds at $N=m^4$. [fourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L94-L96) recovers the split-prime estimate from the all-integer lower bound on the averaged field error. The converse uses the earlier fourth-power interpolation. There is no exponent loss.
 
-Consequently [O02_iff_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L27-L31) and
-[O02_iff_mean_levels](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L33-L37) preserve the same tower, the same
+Consequently [O02_iff_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L28-L32) and
+[O02_iff_mean_levels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L34-L38) preserve the same tower, the same
 cofinal witnesses $j\ge3$, and the same exponents $a_j=1/2+1/j$.
 The constants can vary with $j$. Neither equivalence assumes GRH,
 a field completion, an effective prime count, or any of O01 and O03–O06.
@@ -110,24 +88,24 @@ The [literal conjecture](https://github.com/randogelist/attack-on-stokes/blob/95
 quantifies over actual Galois fields. Its
 [field predicate](https://github.com/randogelist/attack-on-stokes/blob/95a1d5606f7c834b8287576cf4d44219ecf31bbd/The_end_of_rh/DedekindRH/Statement.lean#L18-L29)
 requires existence of a continuation and the open-strip zero law.
-[DedekindRieszLower](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L40-L42) asks for the implication
+[DedekindRieszLower](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L41-L43) asks for the implication
 from this predicate to the lower bound for $R_{v_K}(m^4)$ at every
-$a>1/2$. [lower_iff_prefix](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L44-L53) expresses the same task
+$a>1/2$. [lower_iff_prefix](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L45-L54) expresses the same task
 using the project's existing one-sided averaged field error. Its
-[application to O02](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L60-L67) uses $j=\max(J,3)$ at a requested
+[application to O02](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L61-L68) uses $j=\max(J,3)$ at a requested
 threshold $J$. Taking effective Chebotarev as an input also supplies this
-implication by [lower_of_effective](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L55-L58).
+implication by [lower_of_effective](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L56-L59).
 
-For a second route, [FormulaData](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L76-L77) asks for a pole-cleared
+For a second route, [FormulaData](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L77-L78) asks for a pole-cleared
 field completion with the required order bound and the paired identity
-described below. [O02_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L93-L100)
+described below. [O02_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L94-L101)
 only needs such data on a cofinal set of levels. The
-[selected application](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L120-L128) also retains
+[selected application](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L180-L188) also retains
 the original O01 and O03–O06 premises.
 
 ## Analytical transfer through adjacent samples
 
-The [Euler inequality](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L72-L93) for $\sigma>1$ is
+The [Euler inequality](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L72-L93) for $\sigma>1$ is
 
 $$
  1\le |\zeta_K(\sigma)^3\zeta_K(\sigma+it)^4\zeta_K(\sigma+2it)|.
@@ -137,11 +115,11 @@ It follows from $3+4\Re z+\Re z^2=2(1+\Re z)^2$ for $|z|=1$ and
 nonnegative, real Euler-log coefficients. A zero at $1+it$, $t\ne0$,
 would make this product tend to zero from the right, since the four
 vanishing factors dominate the third power of the pole. This yields
-[continuation_boundary](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Horizontal.lean#L108-L116). At one, the real-axis
+[continuation_boundary](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Horizontal.lean#L108-L116). At one, the real-axis
 residue determines the cleared function by continuity. Hence
-[boundary_free](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L49-L58) for a supplied completion. Reflection and
+[boundary_free](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L49-L58) for a supplied completion. Reflection and
 literal GRH now place every completed root on the critical line by
-[field_root_line](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Line.lean#L22-L46).
+[field_root_line](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Line.lean#L22-L46).
 
 For $x\ge 1$ set
 
@@ -151,7 +129,7 @@ $$
 $$
 
 For each completed root $\rho=1/2+i\gamma$ the
-[paired kernel](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L17-L19) is
+[paired kernel](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L17-L19) is
 
 $$
  P_\rho(x)=\frac{x^\rho}{\rho(\rho+1)}
@@ -160,14 +138,14 @@ $$
 $$
 
 Pairing the two constant terms gives the quadratic decay needed for
-absolute summation. The [kernel estimate](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L46-L85) gives
+absolute summation. The [kernel estimate](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L46-L85) gives
 $|P_\rho(x)|\le 24\sqrt{x}/(1+\gamma^2)$ including $\gamma=0$.
 With analytic multiplicities $m_\rho$, the
-[single sample at three](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L28-L38) controls
+[single sample at three](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L28-L38) controls
 $\sum_\rho m_\rho/(1+\gamma^2)$ using the completed order bound.
-The [archimedean terms](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L19-L48) are each at most $\log x$.
+The [archimedean terms](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L19-L48) are each at most $\log x$.
 
-The outstanding [paired identity](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L57-L62) for $x=m^4$ is
+The outstanding [paired identity](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L57-L62) for $x=m^4$ is
 
 $$
  R_{(1-n^{-2})v_K}(x)= W_1(x)-W_{-1}(x)
@@ -175,10 +153,10 @@ $$
 $$
 
 Here $\mu$ ranges over the gamma shifts of the same completion.
-Since $W_1(x)=x/2-1+1/(2x)$, [square_root_field](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L75-L96)
+Since $W_1(x)=x/2-1+1/(2x)$, [square_root_field](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L75-L96)
 yields $R_{v_K}(x)\ge x/2-C_K\sqrt{x}$ under the displayed
 assumptions. The factor $1-n^{-2}$ can be discarded in this direction
-by [paired_le_field](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L69-L73). The split-prime transfer uses
+by [paired_le_field](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L69-L73). The split-prime transfer uses
 $a>1/2$.
 
 ## Reconstructing the paired identity on paper
@@ -189,8 +167,8 @@ $\Gamma_{\mathbb R}(z+2)=z\Gamma_{\mathbb R}(z)/(2\pi)$.
 Subtract the logarithmic derivatives at $s$ and $s+2$.
 The exponential factor cancels. Put $s=5+2j$ and $a_n=(1-n^{-2})v_K(n)$
 for $n\ge1$, with $a_0=0$. From the
-[prime difference](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L46-L55) and
-[zero difference](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L65-L70) we obtain
+[prime difference](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L46-L55) and
+[zero difference](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L65-L70) we obtain
 
 $$
  \sum_{n\ge1}\frac{a_n}{n^s}
@@ -286,12 +264,6 @@ and supply no formal evidence.
 
 ## What remains in Lean
 
-The 62-declaration check takes the paired identity as an explicit input. The reconstruction in the preceding section is an on-paper derivation.
-
-### Extension beyond the 62-declaration check
-
-**Candidate, native check pending.** [source 37539c5331df](https://github.com/randogelist/attack-on-stokes/tree/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz) · [request](https://github.com/randogelist/test/blob/2f5daa815f47163b1ed2d3daa3d4b6c185317495/requests/dai-urh-o02-riesz-37539c5331df-e06.json) · [E-06](https://github.com/randogelist/test/actions/runs/50607483648/job/156156080553). The following links identify the extension beyond the two verified source revisions.
-
 [O02_of_cofinal_kernels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L152-L160) reduces the spectral calculation
 to the finite part and individual zero terms. One and the same Hecke completion
 must work on each chosen level.
@@ -341,7 +313,6 @@ accepts the aggregated [MomentData](https://github.com/randogelist/attack-on-sto
 O01 Hecke normalization. The kernel formulation allows the field line law
 to be used in the calculation.
 
-
 The cofinal field completion and its order bound are still required.
 One can normalize the classical completed Dedekind zeta function with
 $s(s-1)$ by moving a single shift from zero to two, absorbing $s$
@@ -352,76 +323,116 @@ continuations and their open-strip law without those additional fields.
 No unconditional proof of GRH, no prime estimate from the literal zero
 law alone, and no new closure of a frozen arithmetic root is claimed.
 
-## Native evidence for the arithmetic comparison
+## Native evidence
 
-The [immutable request](https://github.com/randogelist/test/blob/3fbf89d687b28f6e4419e3aa796992d4bfdf6c0d/requests/dai-urh-o02-riesz-5c4250c056ea-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 62 public declarations match the requested print lines. 59 use only standard Lean axioms. The 3 selected applications [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L102-L109), [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L111-L118), [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L120-L128) also use RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses are part of theorem types and remain visible above. This records a native work check. Final certification, database admission and binary publication are separate.
+The [immutable request](https://github.com/randogelist/test/blob/2f5daa815f47163b1ed2d3daa3d4b6c185317495/requests/dai-urh-o02-riesz-37539c5331df-e06.json) matches the source, target, slot and terminal build receipt. E-06 returned exit 0. Exactly 102 public declarations match the requested print lines. 98 use only standard Lean axioms. The 4 selected applications [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L162-L169), [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L171-L178), [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L180-L188), [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L19-L26) also use RHAX00_FAMILY_DATA. No sorryAx appears. Hypotheses are part of theorem types and remain visible above. This records a native work check. Final certification, database admission and binary publication are separate.
 
 <details>
 <summary>Public declaration index</summary>
 
 | Declaration | Axioms |
 |---|---|
-| [splitRow_norm_le](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L25-L31) | Standard |
-| [degree_one_of_atNorm](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L36-L52) | Standard |
-| [field_split_at_prime](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L54-L68) | Standard |
-| [field_split_prime_match](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L71-L91) | Standard |
-| [prime_match_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tail.lean#L42-L69) | Standard |
-| [splitRow_log](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L26-L35) | Standard |
-| [fieldLambda_nonneg](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L37-L44) | Standard |
-| [riesz_mono](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L46-L53) | Standard |
-| [split_le_field](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L55-L57) | Standard |
-| [fieldFourth_of_fourth](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L59-L63) | Standard |
-| [paired_le_field](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L69-L73) | Standard |
-| [riesz_discard](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L79-L86) | Standard |
-| [fourth_of_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L88-L95) | Standard |
-| [fourth_iff_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L97-L99) | Standard |
-| [fieldError_one](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L18-L26) | Standard |
-| [field_prefix](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L28-L39) | Standard |
-| [field_prefix_total](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L41-L54) | Standard |
-| [field_riesz_exact](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L56-L64) | Standard |
-| [fieldFourth_of_mean](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L66-L86) | Standard |
-| [fourth_of_mean](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L90-L92) | Standard |
-| [fourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L94-L96) | Standard |
-| [fieldFourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L98-L100) | Standard |
-| [lower_iff_fourth](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L102-L110) | Standard |
-| [reciprocal_kernel_le](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L16-L22) | Standard |
-| [mass_le_first_pole](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L28-L38) | Standard |
-| [reciprocal_mass_summable](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L41-L44) | Standard |
-| [reciprocal_mass_of_expansion](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L46-L48) | Standard |
-| [field_reciprocal_mass](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L50-L54) | Standard |
-| [field_root_line](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Line.lean#L22-L46) | Standard |
-| [archTerm_le_log](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L19-L48) | Standard |
-| [archTerm_le](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L50-L56) | Standard |
-| [pairedKernel_bound](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L46-L85) | Standard |
-| [fieldRow_im_zero](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L20-L27) | Standard |
-| [phase_nonneg](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L29-L39) | Standard |
-| [log_term_nonneg](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L41-L69) | Standard |
-| [zeta_product](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L72-L93) | Standard |
-| [continuation_boundary](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Horizontal.lean#L108-L116) | Standard |
-| [field_cleared_one](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L22-L47) | Standard |
-| [boundary_free](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L49-L58) | Standard |
-| [sample_coe](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L28-L29) | Standard |
-| [prime_slope_sum](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L31-L44) | Standard |
-| [adjacent_prime_sum](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L46-L55) | Standard |
-| [adjacent_slope](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L57-L63) | Standard |
-| [adjacent_zero_sum](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L65-L70) | Standard |
-| [zeroTerm_bound](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L28-L39) | Standard |
-| [zero_series](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L41-L52) | Standard |
-| [arch_sum](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L64-L70) | Standard |
-| [square_root_field](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L75-L96) | Standard |
-| [fieldFourth_mono](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L98-L106) | Standard |
-| [O02_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L22-L25) | Standard |
-| [O02_iff_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L27-L31) | Standard |
-| [O02_iff_mean_levels](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L33-L37) | Standard |
-| [lower_iff_prefix](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L44-L53) | Standard |
-| [lower_of_effective](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L55-L58) | Standard |
-| [O02_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L60-L67) | Standard |
-| [O02_iff_grh_via_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L69-L72) | Standard |
-| [fieldFourth_of_formula](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L79-L83) | Standard |
-| [lower_of_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L85-L89) | Standard |
-| [O02_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L93-L100) | Standard |
-| [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L102-L109) | Standard and RHAX00_FAMILY_DATA |
-| [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L111-L118) | Standard and RHAX00_FAMILY_DATA |
-| [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/5c4250c056ea302e32f5dbfbd12e59af0f8b60db/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L120-L128) | Standard and RHAX00_FAMILY_DATA |
+| [cofinalLaw_of_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L28-L31) | Standard |
+| [cofinalLaw_of_O02](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L33-L38) | Standard |
+| [stripLaw_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L43-L53) | Standard |
+| [grh_iff_continuations_and_cofinal](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L56-L65) | Standard |
+| [literal_of_cofinal](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L67-L76) | Standard |
+| [literal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L78-L80) | Standard |
+| [universal_of_galois_grh](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Descent.lean#L84-L89) | Standard |
+| [splitRow_norm_le](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L25-L31) | Standard |
+| [degree_one_of_atNorm](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L36-L52) | Standard |
+| [field_split_at_prime](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L54-L68) | Standard |
+| [field_split_prime_match](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Match.lean#L71-L91) | Standard |
+| [prime_match_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tail.lean#L42-L69) | Standard |
+| [splitRow_log](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L26-L35) | Standard |
+| [fieldLambda_nonneg](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L37-L44) | Standard |
+| [riesz_mono](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L46-L53) | Standard |
+| [split_le_field](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L55-L57) | Standard |
+| [fieldFourth_of_fourth](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L59-L63) | Standard |
+| [paired_le_field](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L69-L73) | Standard |
+| [riesz_discard](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L79-L86) | Standard |
+| [fourth_of_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L88-L95) | Standard |
+| [fourth_iff_fieldFourth](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Compare.lean#L97-L99) | Standard |
+| [fieldError_one](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L18-L26) | Standard |
+| [field_prefix](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L28-L39) | Standard |
+| [field_prefix_total](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L41-L54) | Standard |
+| [field_riesz_exact](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L56-L64) | Standard |
+| [fieldFourth_of_mean](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L66-L86) | Standard |
+| [fourth_of_mean](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L90-L92) | Standard |
+| [fourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L94-L96) | Standard |
+| [fieldFourth_iff_mean](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L98-L100) | Standard |
+| [lower_iff_fourth](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mean.lean#L102-L110) | Standard |
+| [reciprocal_kernel_le](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L16-L22) | Standard |
+| [mass_le_first_pole](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L28-L38) | Standard |
+| [reciprocal_mass_summable](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L41-L44) | Standard |
+| [reciprocal_mass_of_expansion](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L46-L48) | Standard |
+| [field_reciprocal_mass](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Mass.lean#L50-L54) | Standard |
+| [field_root_line](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Line.lean#L22-L46) | Standard |
+| [archTerm_le_log](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L19-L48) | Standard |
+| [archTerm_le](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Arch.lean#L50-L56) | Standard |
+| [pairedKernel_bound](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Kernel.lean#L46-L85) | Standard |
+| [fieldRow_im_zero](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L20-L27) | Standard |
+| [phase_nonneg](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L29-L39) | Standard |
+| [log_term_nonneg](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L41-L69) | Standard |
+| [zeta_product](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Trig.lean#L72-L93) | Standard |
+| [continuation_boundary](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Horizontal.lean#L108-L116) | Standard |
+| [field_cleared_one](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L22-L47) | Standard |
+| [boundary_free](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Boundary.lean#L49-L58) | Standard |
+| [sample_coe](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L28-L29) | Standard |
+| [prime_slope_sum](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L31-L44) | Standard |
+| [adjacent_prime_sum](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L46-L55) | Standard |
+| [adjacent_slope](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L57-L63) | Standard |
+| [adjacent_zero_sum](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Samples.lean#L65-L70) | Standard |
+| [zeroTerm_bound](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L28-L39) | Standard |
+| [zero_series](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L41-L52) | Standard |
+| [arch_sum](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L64-L70) | Standard |
+| [square_root_field](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L75-L96) | Standard |
+| [fieldFourth_mono](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Formula.lean#L98-L106) | Standard |
+| [gamma_diff](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L18-L22) | Standard |
+| [gamma_slope_step](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L24-L43) | Standard |
+| [factor_slope](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L47-L82) | Standard |
+| [arch_difference](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L84-L104) | Standard |
+| [paired_sample](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L108-L116) | Standard |
+| [continuous_zero_of_moments](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Moments.lean#L59-L90) | Standard |
+| [tent_cont](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L33-L35) | Standard |
+| [paired_zero](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L37-L38) | Standard |
+| [paired_nonneg](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L40-L45) | Standard |
+| [tent_nonneg](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L47-L49) | Standard |
+| [tent_sum](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L51-L71) | Standard |
+| [tent_majorant](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L73-L96) | Standard |
+| [tent_moment](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L134-L162) | Standard |
+| [prime_compact_cont](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L167-L171) | Standard |
+| [prime_compact_moment](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L174-L200) | Standard |
+| [compact_recovery](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L26-L48) | Standard |
+| [formula_real](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L59-L62) | Standard |
+| [formula_of_moments](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recover.lean#L64-L71) | Standard |
+| [root_countable](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L19-L28) | Standard |
+| [compactZero_linear](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L35-L54) | Standard |
+| [compactZero_bound](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L56-L61) | Standard |
+| [paired_continuous](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L63-L71) | Standard |
+| [compactZero_single](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L86-L100) | Standard |
+| [compactZero_cont](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L102-L106) | Standard |
+| [compactZero_interchange](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L108-L133) | Standard |
+| [compact_spectral_eq](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L139-L142) | Standard |
+| [moments_of_kernels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Zeros.lean#L157-L173) | Standard |
+| [O02_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L23-L26) | Standard |
+| [O02_iff_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L28-L32) | Standard |
+| [O02_iff_mean_levels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L34-L38) | Standard |
+| [lower_iff_prefix](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L45-L54) | Standard |
+| [lower_of_effective](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L56-L59) | Standard |
+| [O02_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L61-L68) | Standard |
+| [O02_iff_grh_via_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L70-L73) | Standard |
+| [fieldFourth_of_formula](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L80-L84) | Standard |
+| [lower_of_formulas](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L86-L90) | Standard |
+| [O02_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L94-L101) | Standard |
+| [formulaData_of_samples](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L109-L112) | Standard |
+| [O02_of_cofinal_samples](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L114-L120) | Standard |
+| [order_of_hecke](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L128-L136) | Standard |
+| [O02_of_cofinal_hecke](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L140-L148) | Standard |
+| [O02_of_cofinal_kernels](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L152-L160) | Standard |
+| [URH_of_field_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L162-L169) | Standard and RHAX00_FAMILY_DATA |
+| [URH_of_grh_and_riesz](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L171-L178) | Standard and RHAX00_FAMILY_DATA |
+| [URH_of_cofinal_formulas](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Estimates.lean#L180-L188) | Standard and RHAX00_FAMILY_DATA |
+| [URH_of_galois_grh_direct](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/main.lean#L19-L26) | Standard and RHAX00_FAMILY_DATA |
 
 </details>
