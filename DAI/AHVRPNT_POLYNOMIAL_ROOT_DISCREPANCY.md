@@ -8,7 +8,7 @@ For each monic irreducible integer polynomial $f$, count its distinct roots modu
 
 **Status.** The equivalence below is a paper result using classical Dedekind zeta theory. The arithmetic bound it identifies remains open. The Lean checks cited here cover earlier interfaces and conditional implications. The paper reductions and URH remain unverified in Lean.
 
-[Fixed polynomial pairs](#a-smaller-polynomial-test) · [Open prime estimate](#7-the-remaining-prime-estimate) · [Lean attachment](#how-the-estimate-enters-lean) · [Character obstruction](#8-where-the-rational-characters-stop)
+[4D radial test](#9-four-dimensional-radial-test) · [Fixed polynomial pairs](#a-smaller-polynomial-test) · [Open prime estimate](#7-the-remaining-prime-estimate) · [Lean attachment](#how-the-estimate-enters-lean) · [Character obstruction](#8-where-the-rational-characters-stop)
 
 ## 1. Statement
 
@@ -348,5 +348,135 @@ This applies directly to [`PrimeMatch.low`](https://github.com/randogelist/attac
 [CV-01](https://github.com/randogelist/test/actions/runs/50534149468/job/155927176478), [W16](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804), [W18](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) and [Worker 3](https://github.com/randogelist/test/actions/runs/50575035181/job/156055459581) cover the earlier declarations listed in the [source index](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1182). In particular `Polar.line` and `character_line` printed only the three standard axioms. The reported `all_fields_of_lifts` also uses `RHAX00_FAMILY_DATA`. Sections 6–8 are paper deductions using the stated classical inputs. No native check of those deductions or of (97.1) is claimed.
 
 The arithmetic estimate would give the field part once the principal input is supplied. The independent Grand test in Section 5 remains. The [parent register](https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b0715063d11792c7d6d6/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5095) still records seven open obligations for URH.
+
+## 9. Four-dimensional radial test
+
+**[BX-66 through BX-70](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1290) give a sparse test for the open estimate in Section 7.** Fix $T,\ell$ there and keep $Q=\zeta_H/\zeta_T$ in its entire product interpretation. We use a single real reading $P(t)$ built from the same signed coefficients $c(p)$. Its scale $t=r^2/5$ is a squared radius. The heat time stays fixed at $5/4$.
+
+Choose any positive integers $N_l\to\infty$ and any positive integers $J_l\to\infty$ before testing. Define
+
+$$
+B_l=\min_{1\le k\le J_l}P(kN_l).
+$$
+
+**Open arithmetic condition.** For each fixed pair, prove that some constant $C_{T,\ell}$ satisfies $B_l\ge-C_{T,\ell}$ for infinitely many $l$.
+
+The equivalence on paper is exact. The two possible outcomes for a fixed pair are as follows.
+
+| Zeros of $Q$ | Behaviour of the readings |
+|---|---|
+| No zero with $\Re s>1/2$ | $P(t)$ tends to $-m_0-\nu/2$, and the block minima have this same limit. |
+| At least one zero with $\Re s>1/2$ | For every sufficiently large $l$, some reading in the block is at most $-c_0\exp(\beta N_l)$, with $c_0,\beta>0$. |
+
+The quantities $m_0$ and $\nu$ are defined below. Neither enters the test. The block length can grow arbitrarily slowly. For example, $N_l=2^{2^l}$ and $J_l=l$ are allowed. A lone reading at an arbitrary prescribed scale could suffer phase cancellation. The short list of multiples addresses that problem. The largest prime cutoff still grows exponentially in the scale.
+
+### From the potential to a finite reading
+
+The [project radial operator](https://github.com/randogelist/attack-on-stokes/blob/962208b4bd06854b77e70df0d2f5ecbf7211d6b8/DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt#L1454) is $L_4=-\Delta_4=-4a\,\partial_a^2-8\,\partial_a$ for $a=|x|^2$. Two choices of radii implement different prime weights.
+
+- At radius $\sqrt p$, the potential $U(r)=S(r^2)$ gives exactly the triangular deficit in Section 7.
+- At radius $\sqrt{5\log p}$, the radial oscillator eigenfunction $e^{-r^2/2}L_{n-1}^{(1)}(r^2)$ gives the Laguerre statistic of Section 1 with the source below.
+
+For probability surface measure $\sigma_R$ on the sphere of radius $R$, put
+
+$$
+\begin{aligned}
+\mu&=\sum_p\frac{c(p)\log p}{\sqrt p}\,\sigma_{\sqrt{5\log p}},\\
+G(r)&=\frac1{20\pi^2}\sum_{5\log p<r^2}
+\frac{c(p)}{\sqrt p}\left(1-\frac{5\log p}{r^2}\right).
+\end{aligned}
+$$
+
+The [radial derivative jump](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1327) gives $\Delta_4G=\mu$. Average the potential over dilations,
+
+$$
+\overline G(x)=\sum_{j\ge1}2^{-j}G(|x|/\sqrt j).
+$$
+
+The sums are locally finite. Taking the Laplacian multiplies the mass of each dilated shell by $j$. Apply the free heat equation to $\Delta_4\overline G$ for time $5/4$ and read the mass per unit $t$. The kernel for one shell of squared radius $5y$ is
+
+$$
+K_t(y)=t e^{-t-y}\sum_{q\ge0}\frac{(ty)^q}{q!(q+1)!}.
+$$
+
+With the finite prime cutoff this yields the proposed reading
+
+$$
+\boxed{\displaystyle
+P(t)=\sum_{\substack{j\ge1,\ p\ \mathrm{prime}\\ j\log p\le16t}}
+\frac{j}{2^j}\frac{c(p)\log p}{\sqrt p}\,K_t(j\log p).
+}
+$$
+
+The discarded prime tail is exponentially small. One may also stop the kernel sum at $q=\lfloor32t\rfloor$. The [two error estimates](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1385) use only absolute bounds. Thus the arithmetic test can use finite sums throughout.
+
+### Why the dilation average detects every right zero
+
+For the proof restore all prime powers with the actual coefficients $v(n)$ of $-Q'/Q$ and remove the cutoff. Call the resulting heat reading $F(t)$. With $g(s)=s/(1+s)$ and $D(z)=-(Q'/Q)(1/2+z)$, the [heat transform](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1449) gives
+
+$$
+\begin{aligned}
+\int_0^\infty K_t(y)e^{-st}\,dt&=g'(s)e^{-y g(s)},\\
+\widehat F(s)&=g'(s)\sum_{j\ge1}j\,2^{-j}D(jg(s)).
+\end{aligned}
+$$
+
+In dimension four the prefactor is exactly $(1+s)^{-2}=g'(s)$. The factor $j$ from the Laplacian completes the derivative of $jg(s)$. A zero $\rho$ of multiplicity $m_\rho$, with $z=\rho-1/2$, therefore contributes
+
+$$
+s=\frac{z}{j-z},\qquad \operatorname{residue}=-2^{-j}m_\rho .
+$$
+
+Coincident residues add with the same sign. The transformed pole is on the right precisely when $j\Re z>|z|^2$. Each right zero meets that condition for some integer $j$. One fixed dilation would miss zeros outside its disk.
+
+Define the nonnegative rate
+
+$$
+\beta=\sup\left(\{0\}\cup
+\left\{\frac{j\Re z-|z|^2}{|j-z|^2}
+\ \middle|\ Q(\rho)=0,\ z=\rho-1/2,\ j\ge1\right\}\right).
+$$
+
+Only finitely many transformed poles lie to the right of any fixed positive vertical line. If $\beta>0$, the leading terms therefore form a finite sum. Simultaneous approximation aligns their phases at some bounded multiple of every $N_l$. The [inversion and phase argument](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1469) gives the exact limit
+
+$$
+\lim_{l\to\infty}
+\max_{1\le k\le J_l}
+\frac{\log(1+[P(kN_l)]_-)}{kN_l}
+=\beta.
+$$
+
+This proof works even if the original zeros have no rightmost member. It uses a polynomial bound for the higher powers. The sharper asymptotics below use additional fixed-field estimates.
+
+### The two terms in the limiting value
+
+Let $m_0=\operatorname{ord}_{1/2}Q$. For the normal closure of $H$ over $\mathbb Q$, write $\Gamma$ for its Galois group and $\chi$ for the relative permutation character from Section 8. Define
+
+$$
+\nu=\frac1{|\Gamma|}\sum_{g\in\Gamma}\chi(g^2).
+$$
+
+Assuming the right zero exclusion, [BX-69](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1529) gives, for some $c>0$ depending on the pair,
+
+$$
+F(t)=-m_0+O(e^{-ct^{1/3}}),\qquad
+P(t)=-m_0-\frac{\nu}{2}+O(e^{-ct^{1/3}}).
+$$
+
+The central zero contributes the first term. Removing the rational prime squares contributes the second, by fixed-field effective Chebotarev. In the [smaller cubic example](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1711) of Section 8, the character on $S_3$ takes the values $4,0,-2$. Squaring gives $\nu=(4+3\cdot4-2\cdot2)/6=2$. The predicted prime-only limit is $-m_0-1$ for that quotient.
+
+The [original radial potential](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1624) has the same coefficient. Under the same zero exclusion, as $r\to\infty$,
+
+$$
+20\pi^2 G(r)
+=-\left(m_0+\frac{\nu}{2}\right)\log(r^2/5)
++C_Q+O_Q(r^{-2}).
+$$
+
+The full text gives $C_Q$ with the ramified factors included. It also proves equivalence to temperedness of $\mu$ and to the [one-sided integrability criterion](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1359) for the original potential.
+
+### What remains to prove
+
+The missing arithmetic argument is a lower bound for the block minima, or an equivalent bound for the original potential. Kernel positivity alone gives no such control for a signed source. The [Lean source index](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1727) identifies the arithmetic rows and earlier conditional results. BX-66 through BX-70 are paper deductions without a new native check. They preserve the seven open parent obligations for URH.
 
 Remaining WX endpoints: 7
