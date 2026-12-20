@@ -35,7 +35,7 @@ theorem separated_of_bounded {B : ℚ} (h : ∀ M : ℕ, ∃ n : ℕ, M ≤ n �
     exact (le_max_right _ _).trans (hf (4 * (k i)^4)).1
   refine hu.trans ?_
   simpa only [pow_one] using Nat.pow_le_pow_right (show 0 < k (i+1) from
-    lt_of_lt_of_le (by decide : 0 < 2) (hp _).1) (show 1 ≤ 3 by decide)
+    lt_of_lt_of_le (by decide : 0 < 2) (hp (i + 1)).1) (show 1 ≤ 3 by decide)
 
 theorem unboundedMass_of_bounded {B : ℚ} {k : ℕ → ℕ}
     (hk : Separated k) (hb : ∀ i, cross (k i) ≤ B) :

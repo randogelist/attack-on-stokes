@@ -52,7 +52,8 @@ def trialSixPrefix : ℝ :=
 theorem trialSix_mass : ((2 : ℕ) : ℝ) * coeffMass (realTrial trialSix) = 157 / 100 := by
   have h0 : trialSix 0 = 17 / 20 := by rw [trialSix, if_pos rfl]
   have h1 : trialSix 1 = 1 / 4 := by
-    rw [trialSix, if_neg (by decide : (1 : Fin 2) ≠ 0)]
+    rw [trialSix, if_neg (show (1 : Fin 2) ≠ 0 from
+      fun h => Nat.succ_ne_zero 0 (congrArg Fin.val h))]
   rw [coeffMass, Fin.sum_univ_two]
   norm_num [realTrial, h0, h1]
 

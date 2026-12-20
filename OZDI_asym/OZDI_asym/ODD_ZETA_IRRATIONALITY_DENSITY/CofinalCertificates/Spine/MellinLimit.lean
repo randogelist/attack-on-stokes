@@ -15,8 +15,6 @@ namespace PrimeRadialHeatIsometry.PrincipalBridge.Cofinal
 open Filter MeasureTheory Set
 open scoped Topology
 
-local notation "μ₀" => ((volume : Measure ℝ).restrict (Ioc 0 1))
-
 private theorem unit_inner {f g : ℝ → ℝ} (hf : MemLp f 2 μ₀) (hg : MemLp g 2 μ₀) :
     inner ℝ (hf.toLp f) (hg.toLp g) = ∫ t in (0 : ℝ)..1, f t * g t := by
   rw [intervalIntegral.integral_of_le zero_le_one, L2.inner_def]

@@ -18,7 +18,8 @@ open scoped Topology
 def PolyApprox (p : ℕ → (ℕ →₀ ℝ)) : Prop :=
   Tendsto (fun i => ∫ t in (0 : ℝ)..1, (polyVal (p i) t - fractInv t)^2) atTop (𝓝 0)
 
-local notation "μ₀" => ((volume : Measure ℝ).restrict (Ioc 0 1))
+abbrev μ₀ : Measure ℝ :=
+  Measure.restrict (volume : Measure ℝ) (Set.Ioc (0 : ℝ) 1)
 
 theorem fractInv_memLp : MemLp fractInv 2 μ₀ :=
   (memLp_two_iff_integrable_sq fractInv_measurable.aestronglyMeasurable).mpr

@@ -20,8 +20,10 @@ private theorem mono_integral (n : ℕ) {s : ℝ} (hs : 1 ≤ s) :
     apply intervalIntegral.integral_congr
     intro t ht
     rw [Set.uIcc_of_le zero_le_one] at ht
-    rw [Real.rpow_add_of_nonneg ht.1 (Nat.cast_nonneg n) (sub_nonneg.mpr hs),
-      Real.rpow_natCast]
+    change t ^ n * t ^ (s-1) = t ^ ((n : ℝ) + (s-1))
+    simpa only [Real.rpow_natCast] using
+      (Real.rpow_add_of_nonneg ht.1 (Nat.cast_nonneg n)
+        (sub_nonneg.mpr hs)).symm
   have hlt : -1 < (n : ℝ) + (s-1) := by linarith
   have hn : (n : ℝ) + (s-1) + 1 ≠ 0 := by linarith
   rw [he, integral_rpow (Or.inl hlt), Real.one_rpow, Real.zero_rpow hn,

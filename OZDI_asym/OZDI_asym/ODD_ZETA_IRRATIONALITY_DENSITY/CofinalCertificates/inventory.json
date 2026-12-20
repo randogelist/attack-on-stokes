@@ -1,7 +1,7 @@
 {
   "record": {
     "modules": 26,
-    "lines": 2471,
+    "lines": 2473,
     "theoremsIncludingPrivate": 170,
     "queries": 41,
     "mathlibImports": 38,
