@@ -51,7 +51,7 @@ theorem twinFactor_lower_finite (K : ℕ) (hK : 6 ≤ K) :
     rw [twinFactor_succ K hK, Nat.cast_add, Nat.cast_one, add_sub_cancel_right]
     refine le_trans ?_ (mul_le_mul hfac ih (by positivity) (hnon.trans hfac))
     apply le_of_eq
-    field_simp <;> ring
+    field_simp; ring
 
 theorem twinFactor_lower (K : ℕ) (hK : 6 ≤ K) : (75/64 : ℝ) ≤ twinFactor K := by
   have hk : (6 : ℝ) ≤ K := by exact_mod_cast hK

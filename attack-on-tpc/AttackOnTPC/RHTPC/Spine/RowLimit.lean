@@ -134,7 +134,7 @@ private theorem rowTail_small (ε : ℝ) (he : 0 < ε) :
     simpa only [pow_one] using (pow_le_pow_right₀ hk1 (by decide : 1 ≤ (3 : ℕ)))
   have hmax := hN.le.trans (Nat.cast_le.mpr hk)
   let x : ℝ := ((k^3 : ℕ) : ℝ)
-  have hx : 1 ≤ x := by exact_mod_cast (hk1.trans hk3)
+  have hx : 1 ≤ x := by unfold x; exact_mod_cast (hk1.trans hk3)
   have hx1 : 1 ≤ Real.sqrt x := by simpa using Real.sqrt_le_sqrt hx
   have hb := hY x (((le_max_left Y Z).trans hmax).trans (Nat.cast_le.mpr hk3))
   change ‖Chebyshev.psi x - Chebyshev.theta x‖ ≤ C * ‖Real.sqrt x‖ at hb

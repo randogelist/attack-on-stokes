@@ -1,3 +1,7 @@
+import AttackOnTPC.RHTPC.Spine.DeficitGrowth
+import AttackOnTPC.RHTPC.Spine.DyadicSlope
+import AttackOnTPC.RHTPC.Spine.ZetaEuler
+import AttackOnTPC.RHTPC.Spine.EulerCompare
 import AttackOnTPC.RHTPC.Spine.IntegratedZeros
 import AttackOnTPC.RHTPC.Spine.AbelCoefficient
 import AttackOnTPC.RHTPC.Spine.AbelWeights

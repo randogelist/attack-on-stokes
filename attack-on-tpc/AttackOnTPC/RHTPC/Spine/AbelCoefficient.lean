@@ -57,7 +57,7 @@ private theorem abel_term {s : ℝ} (hs : 0 < s) {d : ℕ} (hd : 2 ≤ d) :
     have ht : 0 < (Nat.totient d : ℝ) :=
       Nat.cast_pos.mpr (Nat.totient_pos.mpr (by omega))
     simp only [if_pos ho, abelTail]
-    field_simp <;> ring
+    field_simp; ring
   · simp [ho]
 
 private theorem abel_diff_step {s : ℝ} (hs : 0 < s) {k : ℕ} (hk : 1 ≤ k) :
