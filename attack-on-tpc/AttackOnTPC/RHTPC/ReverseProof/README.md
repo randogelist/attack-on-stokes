@@ -2,7 +2,7 @@
 
 **Lean source · Reverse direction · 20 December 2026**
 
-The root is `AttackOnTPC.RHTPC.ReverseProof.main` in the `attack-on-tpc` package. It builds on the existing Mellin coefficient and deficit tests. The end of the root requests an axiom readout. Check the native work result at the exact source revision for verification status.
+The root is `AttackOnTPC.RHTPC.ReverseProof.main` in the `attack-on-tpc` package. It builds on the existing Mellin coefficient and deficit tests. The native E‑03 build of [the checked source](https://github.com/randogelist/attack-on-stokes/tree/95a1d5606f7c834b8287576cf4d44219ecf31bbd/attack-on-tpc/AttackOnTPC/RHTPC/ReverseProof) finished with exit code 0. All 15 axiom reports in the root list only `propext`, `Classical.choice` and `Quot.sound`. This is a native work check. Final certification is separate.
 
 ## Main statements
 
@@ -20,10 +20,11 @@ The root is `AttackOnTPC.RHTPC.ReverseProof.main` in the `attack-on-tpc` package
 | `rh_of_ordinary_tpc` | Mixed sieve CX and TPC | RH |
 | `rh_of_Q_equalities` | Mixed sieve CX and cofinal equalities | RH |
 | `rh_of_analytic_tpc` | Mixed sieve CX and divergent parity mass | RH |
+| `rh_of_gp_tail_floor` | Mixed sieve CX and the GP tail floor | RH |
 | `rh_of_joint_cutoffs` | Cofinal twin starts satisfying the sieve inequality there | RH |
 | `rh_of_fourth_bound` | Cofinal fourth-power bound | RH |
 
-The mixed sieve inequality remains conjectural. This source does not establish TPC, an unconditional implication from TPC to RH, or the converse. The earlier `rh_from_*` statements retain the analytic argument explicitly for reuse.
+The mixed sieve inequality remains conjectural. The [definitions](../Spine/Definitions.lean) specify the quantities and the exact eventual inequality. This source does not establish TPC, an unconditional implication from TPC to RH, or the converse. The earlier `rh_from_*` statements retain the analytic argument explicitly for reuse.
 
 ## Arithmetic and analytic versions of TPC
 
@@ -81,6 +82,16 @@ $$
 
 The regularized zeta term uses its value at one. The bound on $\psi-\theta$ gives the half-plane $\Re s>1/2$ for the higher prime powers. The Taylor coefficient calculation uses the iterated derivative of the absolutely convergent rank series. Local factorization of $(s-1)\zeta(s)$ then supplies the simple poles and their nonzero residues.
 
+### Why this does not already prove RH
+
+**Additional observation on paper.** Holomorphic continuation of $J'$ itself from $\Re s>1$ to $\Re s>1/2$ is equivalent to RH. Under RH, $L$ has no zeros there, and $E-L'/L$ gives the continuation. Conversely, if $F$ continues $J'$, the identity theorem on the connected half-plane gives
+
+$$
+L'=(E-F)L.
+$$
+
+At any zero of $L$ of order $m\ge1$ the left side vanishes to order $m-1$, while the right side vanishes to order at least $m$. This contradiction excludes every such zero, including multiple zeros. Reflection gives RH. This extra equivalence is a paper consequence, separate from the Lean work check.
+
 ## From the disk expansions to the deficit
 
 Subtracting the finitely many principal parts gives a regular Taylor series on a larger disk. A finite difference filter removes each competing exponential while preserving the distinguished constant. Thus every sufficiently late coefficient window contains a large shifted coefficient. The real-center bound follows by inverting the two linear factors of $s(s+1)$ through contracting recurrences. The resulting rates feed the existing deficit test.
@@ -89,12 +100,30 @@ Subtracting the finitely many principal parts gives a regular Taylor series on a
 
 Let $U_n=\sum_{j=2}^n(\lfloor C(j)\rfloor-\pi(j))$ and $W(X)=\sum_{n=2}^X\max(0,-U_n)$. If RH fails there exists $\delta>0$ such that $W(X)\ge X^{5/2+\delta}$ for **every** large integer $X$. Taking $\varepsilon=\delta/2$ proves that the following statement alone suffices for RH.
 
-$
+$$
 \forall\varepsilon>0,\quad\forall N,\quad\exists X\ge N,\qquad W(X)\le X^{5/2+\varepsilon}.
-$
+$$
 
-The original logarithmic energy bound follows too. The summed error between the rounded and logarithmic deficits is at most $KX^2$. Absorbing this loss gives a logarithmic deficit at least $X^{5/2+\delta/2}$. Cauchy–Schwarz yields $\mathrm{logEnergy}(X)\ge X^{4+\delta}$ for all sufficiently large $X$.
+The same lower bound under failure of RH gives the original logarithmic energy estimate. The summed error between the rounded and logarithmic deficits is at most $KX^2$. Absorbing this loss gives a logarithmic deficit at least $X^{5/2+\delta/2}$. Cauchy–Schwarz yields $\mathrm{logEnergy}(X)\ge X^{4+\delta}$ for all sufficiently large $X$.
 
-The cofinal deficit test only uses the prime counts and the harmonic predictor. The proof does not establish this bound. For the sieve route, any cutoff at which $B(X)\le S(X)$ and the mixed inequality holds yields $W(X)^2\le 2X^5(1+2H_{(X+2)^2}^3)$ for $X\ge3$. The single last term of the sieve sum gives this comparison whenever $X$ is prime and no prime $q$ with $q^3\le X+2$ divides $X+2$. Twin starts qualify. The condition also allows, for example, $X=23$ with $X+2=25$. Cofinality with the mixed inequality is still a hypothesis.
+The cofinal deficit test only uses the prime counts and the harmonic predictor. Its upper bound remains open. For the sieve route, any cutoff at which $B(X)\le S(X)$ and the mixed inequality holds yields $W(X)^2\le 2X^5(1+2H_{(X+2)^2}^3)$ for $X\ge3$. The single last term of the sieve sum gives this comparison whenever $X$ is prime and no prime $q$ with $q^3\le X+2$ divides $X+2$. Twin starts qualify. The condition also allows, for example, $X=23$ with $X+2=25$. Cofinality with the mixed inequality is still a hypothesis.
 
 The exact fourth-power hypothesis is $\forall\varepsilon>0,\ \forall N,\ \exists X\ge N,\ B(X)\le X^{4+\varepsilon}$. No primality restriction is imposed in that version. It is an alternative sufficient input and is not proved here.
+
+## A weaker sufficient comparison on paper
+
+Even the last summand can be replaced by a lower bound for the whole sum. Suppose for every $\varepsilon>0$ there are arbitrarily large common cutoffs satisfying
+
+$$
+\left(\tfrac12+X^{-\varepsilon}\right)B(X)\le S(X),
+\qquad S(X)+X^3R(X)\le X^{4+\varepsilon}+\tfrac12 B(X).
+$$
+
+No primality of the cutoff is required. The two inequalities together give
+
+$$
+X^{-\varepsilon}B(X)\le X^{4+\varepsilon}+X^3|R(X)|
+  \le X^{4+\varepsilon}+2X^4 H_{(X+2)^2}^{\,3}.
+$$
+
+For each $\eta>0$, set $\varepsilon=\eta/3$. For large common cutoffs the harmonic factor $2H_{(X+2)^2}^{\,3}$ is at most $X^\varepsilon$, and $X^\varepsilon\ge2$. Hence $B(X)\le 2X^{4+2\varepsilon}\le X^{4+\eta}$. This is precisely the cofinal fourth-power hypothesis of `rh_of_fourth_bound`, so RH follows. The original CX together with TPC supplies the common cutoffs since $S(X)\ge B(X)$ at twin starts and $X^{-\varepsilon}\le1/2$ eventually. This weakening is a sufficient condition derived on paper. Its existence has not been proved.
