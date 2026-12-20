@@ -93,15 +93,15 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
 
 /-- Strip metadata and private binder names only inside the new proof
 values. Use de Bruijn indices for eta contraction and removal of unused lets.
-Already embedded closed bodies are shared, never traversed a second time. -/
-private partial def compact (embedded : Std.HashMap Name Expr) (e : Expr) :
+The optional second pass also contracts beta redexes and used lets. -/
+private partial def compact (expand : Bool) (e : Expr) :
     StateM (Std.HashMap Expr Expr) Expr := do
   match e with
-  | .const n _ => return (embedded[n]?).getD e
+  | .const .. => return e
   | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
   | _ =>
     if let some r := (← get)[e]? then return r
-    let v ← e.traverseChildren (compact embedded)
+    let v ← e.traverseChildren (compact expand)
     let r := match v with
       | .mdata _ b => b
       | .forallE _ t b bi => Expr.forallE `_ t b bi
@@ -114,19 +114,48 @@ private partial def compact (embedded : Std.HashMap Name Expr) (e : Expr) :
       | .letE _ t a b nd =>
         if b == mkBVar 0 then a
         else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
+        else if expand then b.instantiate1 a
         else Expr.letE `_ t a b nd
+      | .app (.lam _ _ b _) a => if expand then b.instantiate1 a else v
       | _ => Fusion.fuse v
     modify fun cache => cache.insert e r
     return r
+
+/-- Count distinct nodes locally, including shared subterms just once.
+This is a selection heuristic. Only the complete standalone export gives ERC. -/
+private def weight (e : Expr) : IO Nat := do
+  let size ← IO.mkRef 0
+  e.forEach fun _ => size.modify (· + 1)
+  size.get
+
+/-- Inline only when the smaller telescope actually pays for any duplication
+under binders. Make this choice before inserting already packed dependencies,
+so a large closed proof is never beta-expanded at all its call sites. -/
+private def chooseBody (v : Expr) : IO (Expr × Nat) := do
+  let base := (compact false v).run' {}
+  let alt := (compact true base).run' {}
+  if base == alt then return (base, 0)
+  let a ← weight base
+  let b ← weight alt
+  if b < a then return (ShareCommon.shareCommon' alt, a - b)
+  return (base, 0)
 
 private def build (env : Environment) (items : Array Item) (root dest : Name) :
     CoreM Unit := do
   let mut names : Rewrite.Renames := {}
   let mut embedded : Std.HashMap Name Expr := {}
+  let mut saved := 0
+  let mut shortened := 0
   for item in items do
     let n := item.src
     let th ← proofAt env n
-    let value := (compact embedded (Rewrite.shrink names th.value)).run' {}
+    let (body, delta) ← chooseBody (Rewrite.shrink names th.value)
+    if delta > 0 then
+      saved := saved + delta
+      shortened := shortened + 1
+    let value := body.replace fun e => match e with
+      | .const d _ => embedded[d]?
+      | _ => none
     if item.embed then
       embedded := embedded.insert n value
       continue
@@ -135,6 +164,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     names := names.insert n fresh
   unless names[root]? == some dest do throwError "Missing packed proof"
+  logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
   logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
 
 /-- The only exported score is a structural diagnostic. Exact ERC requires
