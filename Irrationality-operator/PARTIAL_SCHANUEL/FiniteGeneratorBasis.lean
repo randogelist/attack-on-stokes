@@ -1,3 +1,4 @@
+import Mathlib.Data.Complex.Basic
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 noncomputable section
@@ -18,13 +19,8 @@ theorem exists_finite_transcendence_basis_subset
       Cardinal.mk T = Algebra.trdeg ℂ K := by
   letI : Algebra.IsAlgebraic
       (Algebra.adjoin ℂ (S : Set K)) K := hgen
-  have hEmpty : AlgebraicIndepOn ℂ id (∅ : Set K) := by
-    simpa [AlgebraicIndepOn] using
-      (algebraicIndependent_empty_iff (R := ℂ) (A := K)).mpr
-        (FaithfulSMul.algebraMap_injective ℂ K)
-  obtain ⟨T, hEmptyT, hTS, hTB⟩ :=
-    exists_isTranscendenceBasis_between
-      (R := ℂ) (A := K) (∅ : Set K) (S : Set K) (empty_subset _) hEmpty
+  obtain ⟨T, hTS, hTB⟩ :=
+    exists_isTranscendenceBasis_subset (R := ℂ) (S : Set K)
   refine ⟨T, hTS, S.finite_toSet.subset hTS, hTB.1, ?_⟩
   exact hTB.cardinalMk_eq_trdeg
 
@@ -72,44 +68,32 @@ theorem lift_finite_independent_values_to_labels
       (t₁ : K) = obs (chooseLabel t₁) := (hchoose t₁).2.symm
       _ = obs (chooseLabel t₂) := by rw [h]
       _ = (t₂ : K) := (hchoose t₂).2
-  letI : Fintype T := Fintype.ofFinite T
-  let J : Finset α := hTfinite.toFinset.image chooseLabel
+  letI : Fintype T := hTfinite.fintype
+  let J : Finset α := Finset.univ.image chooseLabel
   have hJsub : J ⊆ A := by
     intro a ha
-    rcases Finset.mem_image.mp ha with ⟨t, ht, rfl⟩
+    obtain ⟨t, _, rfl⟩ := Finset.mem_image.mp ha
     exact (hchoose t).1
   have hJcard : J.card = hTfinite.toFinset.card := by
-    calc
-      J.card = Fintype.card T := Finset.card_image_of_injective _ hchoose_inj
-      _ = hTfinite.toFinset.card := by simp
-  let toJ : T → J.attach := fun t =>
-    ⟨chooseLabel t, Finset.mem_image.mpr
-      ⟨t, Finset.mem_toFinset.mpr t.2, rfl⟩⟩
-  have htoJ_inj : Function.Injective toJ := by
-    intro t₁ t₂ h
+    rw [hTfinite.card_toFinset]
+    exact Finset.card_image_of_injective Finset.univ hchoose_inj
+  have hpre (j : J.attach) : ∃ t : T, chooseLabel t = j.1.1 := by
+    obtain ⟨t, _, ht⟩ := Finset.mem_image.mp j.1.2
+    exact ⟨t, ht⟩
+  let index (j : J.attach) := Classical.choose (hpre j)
+  have hindex (j : J.attach) : chooseLabel (index j) = j.1.1 :=
+    Classical.choose_spec (hpre j)
+  have hinj : Function.Injective index := by
+    intro i j h
     apply Subtype.ext
-    exact hchoose_inj (congrArg Subtype.val h)
-  have htoJ_surj : Function.Surjective toJ := by
-    intro j
-    rcases Finset.mem_image.mp j.2 with ⟨t, ht, hlabel⟩
-    refine ⟨t, ?_⟩
     apply Subtype.ext
-    exact hlabel
-  let e : T ≃ J.attach := Equiv.ofBijective toJ ⟨htoJ_inj, htoJ_surj⟩
-  have hAI' : AlgebraicIndependent ℂ
-      (fun j : J.attach => ((e.symm j : T) : K)) :=
-    hAI.comp e.symm e.symm.injective
-  have heval (j : J.attach) :
-      obs j.1 = ((e.symm j : T) : K) := by
-    have hj := congrArg Subtype.val (Equiv.apply_symm_apply e j)
-    change chooseLabel (e.symm j) = j.1 at hj
-    rw [← hj]
-    exact (hchoose (e.symm j)).2
-  have hAIobs : AlgebraicIndependent ℂ (fun j : J.attach => obs j.1) := by
-    convert hAI' using 1
+    exact (hindex i).symm.trans ((congrArg chooseLabel h).trans (hindex j))
+  refine ⟨J, hJsub, hJcard, ?_⟩
+  have heval : (fun j : J.attach => obs j.1) = (fun t : T => (t : K)) ∘ index := by
     funext j
-    exact heval j
-  exact ⟨J, hJsub, hJcard, hAIobs⟩
+    exact (congrArg obs (hindex j)).symm.trans (hchoose (index j)).2
+  rw [heval]
+  exact hAI.comp index hinj
 
 
 /-- Shrink a finite independent value set to exactly n+1 values while
@@ -124,44 +108,17 @@ theorem finite_independent_subset_exact
       AlgebraicIndependent ℂ (fun t : T' => (t : K)) ∧
       Cardinal.mk T' = n + 1 := by
   classical
-  letI : Fintype T := Fintype.ofFinite T
-  have hcardNat : n + 1 ≤ Fintype.card T := by
-    simpa only [Cardinal.mk_fintype] using hcard
-  obtain ⟨U, hUsub, hUcard⟩ :=
-    Finset.exists_subset_card_eq (s := (Finset.univ : Finset T)) hcardNat
-  let V := U.attach
-  let val : V → K := fun u => (u.1 : K)
-  have hvalinj : Function.Injective val := by
-    intro u v h
-    apply Subtype.ext
-    apply Subtype.ext
-    exact h
-  let T' : Set K := Set.range val
-  let toT' : V → T' := fun u => ⟨val u, ⟨u, rfl⟩⟩
-  have htoT'inj : Function.Injective toT' := by
-    intro u v h
-    exact hvalinj (congrArg Subtype.val h)
-  have htoT'surj : Function.Surjective toT' := by
-    rintro ⟨z, ⟨u, rfl⟩⟩
-    exact ⟨u, rfl⟩
-  let e : V ≃ T' := Equiv.ofBijective toT' ⟨htoT'inj, htoT'surj⟩
-  have hAI' : AlgebraicIndependent ℂ (fun z : T' => ((e.symm z).1 : K)) := by
-    apply hAI.comp (fun z : T' => (e.symm z).1)
-    intro z₁ z₂ h
-    apply e.symm.injective
-    exact Subtype.ext h
-  letI : Fintype T' := Fintype.ofFinite (Set.finite_range val)
-  have hsub : T' ⊆ T := by
-    rintro z ⟨u, rfl⟩
-    exact u.1.1.2
-  have hfinite : T'.Finite := Set.finite_range val
-  have hcard' : Cardinal.mk T' = n + 1 := by
-    calc
-      Cardinal.mk T' = Fintype.card T' := Cardinal.mk_fintype _
-      _ = Fintype.card V := (Fintype.card_congr e).symm
-      _ = U.card := by simp [V]
-      _ = n + 1 := hUcard
-  exact ⟨T', hsub, hfinite, hAI', hcard'⟩
+  letI : Fintype T := hTf.fintype
+  have hcardNat : n + 1 ≤ hTf.toFinset.card := by
+    rw [hTf.card_toFinset]
+    rw [Cardinal.mk_fintype] at hcard
+    exact_mod_cast hcard
+  obtain ⟨U, hUsub, hUcard⟩ := Finset.exists_subset_card_eq hcardNat
+  have hsub : (U : Set K) ⊆ T := fun _ hz => hTf.mem_toFinset.mp (hUsub hz)
+  refine ⟨(U : Set K), hsub, U.finite_toSet, ?_, ?_⟩
+  · exact hAI.comp (Set.inclusion hsub) (Set.inclusion_injective hsub)
+  · change Cardinal.mk ↥U = n + 1
+    rw [Cardinal.mk_coe_finset, hUcard, Nat.cast_add, Nat.cast_one]
 
 
 /-- Combined finite extraction: from a finite independent value set of
@@ -184,14 +141,10 @@ theorem lift_exact_finite_independent_values_to_labels
       (fun z hz => by
         obtain ⟨t, ht, hzt⟩ := hTsub (hT'T hz)
         exact ⟨t, ht, hzt⟩) hT'AI
-  letI : Fintype T' := Fintype.ofFinite T'
-  have hcardT' : Fintype.card T' = n + 1 := by
-    simpa only [Cardinal.mk_fintype] using hT'card
-  have hcardJ : J.card = n + 1 := by
-    calc
-      J.card = hT'finite.toFinset.card := hJcard
-      _ = Fintype.card T' := by simp
-      _ = n + 1 := hcardT'
-  exact ⟨J, hJA, hcardJ, hJAI⟩
+  letI : Fintype T' := hT'finite.fintype
+  rw [Cardinal.mk_fintype] at hT'card
+  refine ⟨J, hJA, ?_, hJAI⟩
+  rw [hJcard, hT'finite.card_toFinset]
+  exact_mod_cast hT'card
 
 end NumberTheory.FrontdoorSpecialisation2.PartialSchanuel

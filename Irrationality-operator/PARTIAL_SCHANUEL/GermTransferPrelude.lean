@@ -19,7 +19,7 @@ theorem rightHalf_eventually_iff {p : ℂ → Prop} :
   · rintro ⟨R, hR⟩
     refine ⟨R, ?_⟩
     intro z hz
-    exact hR z.re hz rfl
+    exact hR z.re hz z rfl
   · rintro ⟨R, hR⟩
     refine ⟨R, ?_⟩
     intro r hr z hz
@@ -52,13 +52,14 @@ theorem analytic_zero_rightHalf_iff_codiscrete
     obtain ⟨R, hR⟩ := rightHalf_eventually_iff.mp hright
     obtain ⟨RU, hRU⟩ := rightHalf_eventually_iff.mp hTail
     let z₀ : ℂ := (max R RU + 1 : ℝ)
-    have hz₀U : z₀ ∈ U := by
-      apply hRU z₀
-      simp [z₀]
+    have hz₀ : max R RU < z₀.re := by
+      change max R RU < max R RU + 1
+      exact lt_add_of_pos_right _ zero_lt_one
+    have hz₀U : z₀ ∈ U := hRU z₀ ((le_max_right R RU).trans hz₀.le)
     have hlocal : f =ᶠ[𝓝 z₀] (0 : ℂ → ℂ) := by
       have hopen : {z : ℂ | R < z.re} ∈ 𝓝 z₀ := by
         apply (isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-        simp [z₀]
+        exact (le_max_left R RU).trans_lt hz₀
       filter_upwards [hopen] with z hz
       exact hR z (le_of_lt hz)
     have hEq : EqOn f 0 U :=
@@ -72,7 +73,7 @@ theorem analytic_zero_rightHalf_iff_codiscrete
     have hpunct :=
       (mem_codiscreteWithin_iff_forall_mem_nhdsNE.mp hset) x hx
     have hpunct0 : ∀ᶠ z in 𝓝[≠] x, f z = 0 := by
-      filter_upwards [hpunct, hOpen.mem_nhds hx] with z hz hzU
+      filter_upwards [hpunct, mem_nhdsWithin_of_mem_nhds (hOpen.mem_nhds hx)] with z hz hzU
       rcases hz with hz | hz
       · exact hz
       · exact (hz hzU).elim

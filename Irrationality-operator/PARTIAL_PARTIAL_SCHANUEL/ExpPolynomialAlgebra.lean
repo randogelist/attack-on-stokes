@@ -26,13 +26,11 @@ theorem deriv_expFrequency_base (j : ℕ) (p : Polynomial ℂ) (w : ℂ) :
   rw [deriv_mul]
   · have he : HasDerivAt
         (fun z : ℂ => Complex.exp ((j : ℂ) * z))
-        (Complex.exp ((j : ℂ) * w) * (j : ℂ)) w := by
-      convert (Complex.hasDerivAt_exp ((j : ℂ) * w)).comp w
-        (hasDerivAt_const_mul (j : ℂ)) using 1 <;> ring
+        (Complex.exp ((j : ℂ) * w) * (j : ℂ)) w :=
+      (hasDerivAt_const_mul (x := w) (j : ℂ)).cexp
     have hp : deriv (fun z : ℂ => p.eval z) w = p.derivative.eval w :=
       (p.hasDerivAt w).deriv
     rw [hp, he.deriv]
-    ring
   · fun_prop
   · fun_prop
 

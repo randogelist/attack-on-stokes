@@ -20,6 +20,10 @@ def kingsPhase (α : ℝ) (p : ℕ) : ℂ :=
 def inKingsProgression (L p : ℕ) : Prop :=
   Nat.Prime p ∧ (p : ZMod L) = 1
 
+local instance (L p : ℕ) : Decidable (inKingsProgression L p) := by
+  unfold inKingsProgression
+  infer_instance
+
 /-- An integer multiple of a rational phase denominator has trivial
 exponential phase. -/
 theorem complex_exp_int_div_phase_eq_one
@@ -46,19 +50,13 @@ theorem kingsPhase_eq_one_of_rational_on_progression
     (a : ℤ) (q L p : ℕ) (hq : 0 < q) (hL : 0 < L)
     (hqL : q ∣ L) (hclass : (p : ZMod L) = 1) :
     kingsPhase ((a : ℝ) / (q : ℝ)) p = 1 := by
-  letI : NeZero L := ⟨by omega⟩
-  have hclass' : (p : ZMod L) = (1 : ZMod L) := by
-    simpa using hclass
-  have hLdiv : L ∣ p - 1 :=
-    ((ZMod.natCast_eq_natCast_iff p 1 L).mp hclass').symm.dvd'
-  have hqdiv : q ∣ p - 1 := Nat.dvd_trans hqL hLdiv
-  unfold kingsPhase
-  have hcast : (((a : ℝ) / (q : ℝ) : ℝ) : ℂ) =
-      (a : ℂ) / (q : ℂ) := by
-    simp
-  rw [hcast]
-  convert complex_exp_int_div_phase_eq_one a q (p - 1) hq hqdiv using 1
-  ring_nf
+  have hmod : p ≡ 1 [MOD L] := by
+    rw [← ZMod.natCast_eq_natCast_iff, Nat.cast_one]
+    exact hclass
+  have hqdiv : q ∣ p - 1 := Nat.dvd_trans hqL hmod.symm.dvd'
+  simpa only [kingsPhase, Complex.ofReal_mul, Complex.ofReal_ofNat,
+    Complex.ofReal_div, Complex.ofReal_intCast, Complex.ofReal_natCast, mul_div_assoc]
+    using complex_exp_int_div_phase_eq_one a q (p - 1) hq hqdiv
 
 /-- The actual prime term in the KINGS logarithmic Euler series. -/
 def kingsPrimeTerm (α : ℝ) (L : ℕ) (s : ℂ) (p : ℕ) : ℂ :=
@@ -107,8 +105,9 @@ theorem kingsLogDerivativeSeries_eq_untwisted_of_rational
   · have hphase :=
       kingsPhase_eq_one_of_rational_on_progression
         a q L p hq hL hqL hp.2
-    simp [kingsLogDerivativeTerm, hp, hphase, kingsPhase]
-  · simp [kingsLogDerivativeTerm, hp, kingsPhase]
+    have hzero : kingsPhase 0 p = 1 := by simp [kingsPhase]
+    simp only [kingsLogDerivativeTerm, if_pos hp, hphase, hzero]
+  · simp only [kingsLogDerivativeTerm, if_neg hp]
 
 
 /-- Specialization to the odd-zeta polynomial and factorial modulus. -/

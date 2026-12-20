@@ -3,6 +3,8 @@ import Mathlib.Topology.Basic
 
 namespace PAdmissionOZI
 
+open scoped Topology
+
 structure ObservableSystem where
   Observable : Type
   value : Observable → ℝ

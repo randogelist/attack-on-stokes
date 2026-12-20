@@ -26,7 +26,6 @@ theorem complex_exp_rat_phase_eq_one
     rw [Rat.cast_def, ht]
     push_cast
     field_simp [hden]
-    ring
   rw [harg, Complex.exp_int_mul_two_pi_mul_I]
 
 /-- Rationality makes the KINGS phase exactly one on denominator multiples. -/
@@ -51,8 +50,10 @@ theorem phase_one_on_progression
     (hclass : (n : ZMod L) = 1) :
     kingsPhase k n = 1 := by
   letI : NeZero L := ⟨by omega⟩
-  have hLdiv : L ∣ n - 1 :=
-    ((ZMod.natCast_eq_natCast_iff n 1 L).mp hclass).symm.dvd'
+  have hmod : n ≡ 1 [MOD L] := by
+    apply (ZMod.natCast_eq_natCast_iff n 1 L).mp
+    simpa only [Nat.cast_one] using hclass
+  have hLdiv : L ∣ n - 1 := hmod.symm.dvd'
   have hqdiv : r.den ∣ n - 1 := Nat.dvd_trans hqL hLdiv
   have hqQ : r.den ∣ kingsPolynomial k n :=
     dvd_mul_of_dvd_right hqdiv (n ^ (3 * k - 1))
@@ -75,32 +76,14 @@ theorem kingsPrimeSeries_eq_real_of_rat
   rw [Complex.ofReal_tsum]
   apply tsum_congr
   intro n
-  by_cases hn0 : n = 0
+  by_cases h : n.Prime ∧ (n : ZMod L) = 1
+  · have hphase := phase_one_on_progression k L n hL r hr hqL h.2
+    simp only [LSeries.term_of_ne_zero h.1.ne_zero, kingsPrimeCoeff, LSeries.logMul,
+      kingsEulerCoeff, primeTerm, progressionPrimeWeight, if_pos h, hphase, mul_one,
+      ArithmeticFunction.vonMangoldt_apply_prime h.1, Complex.ofReal_div,
+      Complex.ofReal_log (Nat.cast_nonneg n), Complex.ofReal_cpow (Nat.cast_nonneg n),
+      Complex.ofReal_natCast]
   · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
-      kingsEulerCoeff, primeTerm, hn0]
-  · by_cases hprime : n.Prime
-    · by_cases hclass : (n : ZMod L) = 1
-      · have hphase :
-            kingsPhase k n = 1 :=
-          phase_one_on_progression k L n hL r hr hqL hclass
-        have hlog : Complex.log (n : ℂ) = (Real.log (n : ℝ) : ℂ) :=
-          (Complex.ofReal_log (Nat.cast_nonneg n)).symm
-        have hvm :
-            ArithmeticFunction.vonMangoldt n = Real.log (n : ℝ) :=
-          ArithmeticFunction.vonMangoldt_apply_prime hprime
-        have hres :
-            ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n =
-              ArithmeticFunction.vonMangoldt n := by
-          simp [ArithmeticFunction.vonMangoldt.residueClass, hclass]
-        simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
-          kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
-          hprime, hclass, hphase, hlog, hvm, hres,
-          Complex.ofReal_cpow (Nat.cast_nonneg n)]
-      · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
-          kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
-          hprime, hclass, ArithmeticFunction.vonMangoldt.residueClass]
-    · simp [LSeries.term_def, kingsPrimeCoeff, LSeries.logMul,
-        kingsEulerCoeff, progressionPrimeWeight, primeTerm, hn0,
-        hprime]
+      kingsEulerCoeff, primeTerm, progressionPrimeWeight, h]
 
 end AttackOnZetaSeriousCandidateKGRH

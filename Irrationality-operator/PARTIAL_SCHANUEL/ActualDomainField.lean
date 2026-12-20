@@ -3,6 +3,8 @@ import PARTIAL_SCHANUEL.MeromorphicFunctionField
 import PARTIAL_SCHANUEL.BranchHolomorphy
 import PARTIAL_SCHANUEL.ExponentialCompatibility
 
+open Filter
+
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
@@ -11,24 +13,20 @@ namespace NumberTheory.FrontdoorSpecialisation2.PartialSchanuel
 abbrev branchMeromorphicField (rho : ℝ) :=
   MeromorphicOn.functionRing ℂ ℂ (branchDomain rho)
 
+local instance (rho : ℝ) : Fact (IsConnected (branchDomain rho)) :=
+  ⟨branchDomain_connected rho⟩
+
+local instance (rho : ℝ) : (codiscreteWithin (branchDomain rho)).NeBot :=
+  branchDomain_codiscrete_neBot rho
+
 /-- The generic meromorphic function field API applies to the actual
 FDSP₂ domain: connectedness and nontriviality of its codiscrete filter
 are supplied by DomainGeometry. -/
-theorem branchMeromorphicField_isField (rho : ℝ) :
-    Field (branchMeromorphicField rho) := by
-  letI : Fact (IsConnected (branchDomain rho)) :=
-    ⟨branchDomain_connected rho⟩
-  letI : (codiscreteWithin (branchDomain rho)).NeBot :=
-    branchDomain_codiscrete_neBot rho
-  infer_instance
+def branchMeromorphicField_isField (rho : ℝ) :
+    Field (branchMeromorphicField rho) := inferInstance
 
 theorem branchMeromorphicField_nontrivial (rho : ℝ) :
-    Nontrivial (branchMeromorphicField rho) := by
-  letI : Fact (IsConnected (branchDomain rho)) :=
-    ⟨branchDomain_connected rho⟩
-  letI : (codiscreteWithin (branchDomain rho)).NeBot :=
-    branchDomain_codiscrete_neBot rho
-  infer_instance
+    Nontrivial (branchMeromorphicField rho) := inferInstance
 
 
 open NumberTheory.Frontdoor
@@ -58,11 +56,8 @@ theorem branchExponential_nonzero_in_field
       MeromorphicOn.coe_mem_functionRing
         (branchExponential_meromorphic b sigma c hb rho lambda hlambda k)⟩ :
         branchMeromorphicField rho) ≠ 0 := by
-  letI : Fact (IsConnected (branchDomain rho)) :=
-    ⟨branchDomain_connected rho⟩
-  letI : (codiscreteWithin (branchDomain rho)).NeBot :=
-    branchDomain_codiscrete_neBot rho
-  exact MeromorphicOn.FunctionRing.exponential_germ_ne_zero _
+  exact MeromorphicOn.FunctionRing.exponential_germ_ne_zero
+    (branchFunction b sigma c rho lambda hlambda k)
     (branchExponential_meromorphic b sigma c hb rho lambda hlambda k)
 
 theorem branchExponential_differential_identity
@@ -87,10 +82,6 @@ theorem branchExponential_differential_identity
       MeromorphicOn.coe_mem_functionRing
         (branchFunction_meromorphic b sigma c hb rho lambda hlambda k)⟩ :
         branchMeromorphicField rho) := by
-  letI : Fact (IsConnected (branchDomain rho)) :=
-    ⟨branchDomain_connected rho⟩
-  letI : (codiscreteWithin (branchDomain rho)).NeBot :=
-    branchDomain_codiscrete_neBot rho
   exact MeromorphicOn.FunctionRing.exponential_derivative_germ
     (branchFunction b sigma c rho lambda hlambda k)
     (branchFunction_meromorphic b sigma c hb rho lambda hlambda k)

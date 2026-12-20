@@ -20,7 +20,7 @@ path = "../secondgen"
 # Existing shared-parameter osculating interface.
 [[lean_lib]]
 name = "SecondgenFdspOsculating"
-roots = ["SecondgenFdsp.OsculatingPrelude"]
+roots = ["SecondgenFdsp.BoundaryJetCoefficients", "SecondgenFdsp.OsculatingPrelude"]
 
 # Separate opt-in FDSP2 × GP × HVR finite Gram pencil.
 [[lean_lib]]

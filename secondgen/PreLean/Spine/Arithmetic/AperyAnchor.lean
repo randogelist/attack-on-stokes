@@ -42,7 +42,8 @@ theorem aperyA_zero : aperyA 0 = 1 := by
 
 /-- First nontrivial Apéry integer value. -/
 theorem aperyA_one : aperyA 1 = 5 := by
-  norm_num [aperyA]
+  rw [aperyA, Finset.sum_range_succ, Finset.sum_range_one]
+  decide
 
 /-- The cubic harmonic sum at zero vanishes. -/
 theorem harmonicCube_zero : harmonicCube 0 = 0 := by

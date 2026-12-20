@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.Tactic.Linarith
 
 /-!
 Apéry-anchored odd-zeta moment interface.
@@ -18,6 +19,7 @@ def oddZetaReal (k : ℕ) : ℝ :=
 theorem oddZeta_im_eq_zero (k : ℕ) :
     (riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ)).im = 0 := by
   apply riemannZeta_im_eq_zero_of_one_lt
+  linarith [Nat.cast_nonneg (α := ℝ) k]
 
 theorem oddZeta_eq_realCast (k : ℕ) :
     riemannZeta ((2 * (k : ℝ) + 3 : ℝ) : ℂ) =
