@@ -93,11 +93,22 @@ theorem fixed_of_sampled (H : Sampled) : RHInterchange.FixedPrimeBound :=
 theorem fromAnnuli (h : Annuli) (ht : Terminal) : _root_.RiemannHypothesis :=
   RHInterchange.fromFixedBound (fixed_of_sampled (sampled_of_annuli h ht))
 
-/-- For primes in the required class, p is a quadratic nonresidue modulo d.
-This definition uses only bounded arithmetic. -/
+/-- Keep the primality, congruence and bounded nonsquare tests executable.
+The last test checks exactly the representatives in [0,d). -/
 def primeSet (d n : ℕ) : Finset ℕ :=
-  (Finset.Icc 2 (16*n^4)).filter fun p =>
-    p.Prime ∧ p % 18480 = 1 ∧ ∀ z ∈ Finset.range d, z^2 % d ≠ p % d
+  @Finset.filter ℕ
+    (fun p => p.Prime ∧ p % 18480 = 1 ∧ ∀ z ∈ Finset.range d, z^2 % d ≠ p % d)
+    (fun p => @instDecidableAnd _ _ (Nat.decidablePrime p)
+      (@instDecidableAnd _ _ (Nat.decEq (p % 18480) 1)
+        (@Finset.decidableDforallFinset ℕ (Finset.range d)
+          (fun z _ => z^2 % d ≠ p % d)
+          (fun z _ => @instDecidableNot _ (Nat.decEq (z^2 % d) (p % d))))))
+    (Finset.Icc 2 (16*n^4))
+
+theorem mem_primeSet {p d n : ℕ} : p ∈ primeSet d n ↔
+    p ∈ Finset.Icc 2 (16*n^4) ∧ p.Prime ∧ p % 18480 = 1 ∧
+      ∀ z ∈ Finset.range d, z^2 % d ≠ p % d := by
+  rw [primeSet, Finset.mem_filter]
 
 def multiplicity (n p : ℕ) : ℕ := min (15*n^2) (16*n^6 / p - n^2)
 
