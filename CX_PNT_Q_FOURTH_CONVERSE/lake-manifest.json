@@ -1,0 +1,162 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "OZDIAsym",
+      "dir": "../OZDI_asym",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RHRed",
+      "dir": "../rh-red",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "IrrationalityOperator",
+      "dir": "../Irrationality-operator",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Secondgen",
+      "dir": "../secondgen",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "name": "AHVRPNT",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT"
+    },
+    {
+      "type": "path",
+      "name": "AHVR",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/AHVR"
+    },
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+    },
+    {
+      "type": "path",
+      "name": "HVRThree",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree"
+    },
+    {
+      "type": "path",
+      "name": "HVRResolvent",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "TheEndOfRH",
+      "dir": "../The_end_of_rh",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LanglandsAssembly",
+      "dir": "../langlands-assembly",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnTPC",
+      "dir": "../attack-on-tpc",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "GoldbachConjecture",
+      "dir": "../Goldbach_conjecture",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnHardyLittlewood",
+      "dir": "../attack-on-hardy-littlewood",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "SiegUndHeilConditional",
+      "dir": "../sieg-und-heil",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "name": "RemoteAHVR",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../LeanCutout/CompilePackets/RemoteAHVR"
+    }
+  ],
+  "name": "CXFourthConverse",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

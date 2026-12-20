@@ -1,0 +1,43 @@
+{
+  "prefix": {
+    "N": 1048576,
+    "primes": 82025,
+    "m5Fails": true,
+    "upperScaled": "847653160",
+    "at": 613,
+    "upperScaledFourth": "840508104",
+    "at4": 625
+  },
+  "smallProducts": {
+    "prefixChecks": 256,
+    "columns": [
+      "m",
+      "N",
+      "least b at this m"
+    ],
+    "cases": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        16,
+        2
+      ],
+      [
+        3,
+        81,
+        3
+      ],
+      [
+        4,
+        256,
+        3
+      ]
+    ]
+  },
+  "tailConstantUnder": "0.992",
+  "result": "PASS"
+}

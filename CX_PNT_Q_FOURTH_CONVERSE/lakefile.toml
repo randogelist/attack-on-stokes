@@ -1,0 +1,20 @@
+name = "CXFourthConverse"
+defaultTargets = ["CXFourthConverse"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "OZDIAsym"
+path = "../OZDI_asym"
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[lean_lib]]
+name = "CXFourthConverse"
+roots = []
+globs = ["CXFourthConverse.+"]
