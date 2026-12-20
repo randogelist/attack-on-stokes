@@ -50,6 +50,23 @@ selected_h4_of_euler also takes TestMatch for the existing statistic.
 selected_root_of_euler keeps the other six inputs explicit. The new
 target is uncompiled. The earlier receipt applies only to its source pin.
 
+PreLean extension for multiplicity counts
+----------------------------------------
+
+Target +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXGrandCounts:leanArts
+https://github.com/randogelist/attack-on-stokes/blob/main/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCounts.lean
+
+LocalEuler.clusters constructs the finite partition by removing one
+linear factor per occurrence in each isolating disk. The compact tests
+in LocalEuler.compact_limits need no growth bound. For each g, supply
+Completion, EulerData, LocalEuler and Completion.Growth to
+selected_model_h4_of_growth. Completion.growth_of_order converts
+the pointwise order bound from section 1 to the required circle bounds.
+selected_h4_of_growth adds TestMatch for the selected statistic.
+selected_growth_budget_iff gives the WX-06 comparison and
+selected_root_of_growth retains the other six hypotheses.
+This source is uncompiled. The selected realization remains open.
+
 Exact Lean goal
 ---------------
 

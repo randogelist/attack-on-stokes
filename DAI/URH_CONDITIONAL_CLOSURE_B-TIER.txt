@@ -1007,8 +1007,9 @@ Direct source index:
 Current gap:
   Actual non-Dirichlet divisor/normalization, arithmetic reconstruction, and gap identification are not supplied by the character theorem.
   DAI/URH_WX04_PRELEAN.md derives all six fields for standard completed unitary cuspidal L-functions from finite prime-power data and completion factors. Section 6 separates the selected mark and statistic identifications still required.
-  URHWXGrand.lean prepares selected_model_h4 from per-object completion and Euler data, root counts, convergence at opposite anchors and an inverse-square tail estimate. selected_h4 also takes TestMatch for the selected statistic. These inputs remain open. Worker 1 checked the implication at fc9bee4781.
+  URHWXGrand.lean prepares selected_model_h4 from per-object completion and Euler data, root counts, convergence at opposite anchors and an inverse-square tail estimate. selected_h4 also takes TestMatch for the selected statistic. Worker 1 checked the implication at fc9bee4781.
   URHWXGrandEstimates.lean prepares selected_model_h4_of_euler from LocalEuler, Completion.Growth and qualitative Clusters. It derives the anchor limits, tail bound and root convergence rate. selected_h4_of_euler also needs TestMatch. The new source is uncompiled.
+  URHWXGrandCounts.lean prepares selected_model_h4_of_growth by constructing Clusters from compact convergence with multiplicities. selected_h4_of_growth still needs TestMatch. The per-object completion, Euler data, LocalEuler, growth and selected match remain open. This extension is uncompiled.
 WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
