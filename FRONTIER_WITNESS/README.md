@@ -4,7 +4,7 @@
 
 Use `FRONTIER_WITNESS.FiniteMatrix` for the unconditional numerical matrix statements. This module imports the integer table, logarithmic placement proof and matrix arguments. `FRONTIER_WITNESS.Finite` adds all arithmetic claims about the same integers. `FRONTIER_WITNESS.Moving` takes two estimates for ordinary primes. The combined endpoint and the simultaneous 16-point corollary are in `FRONTIER_WITNESS.main`. All declaration names below are in the namespace `FrontierWitness`.
 
-**Evidence.** The integer data and source structure have been checked. The Lean source has not been compiled, elaborated or kernel-checked. No worker result, publication or certification is claimed. Both analytic estimates remain to be supplied for an unconditional Lean result. The application to OZDI also requires a separate vanishing implication.
+**Evidence.** The first native check on Leaner-08 at [ad7afbea4497](https://github.com/randogelist/attack-on-stokes/commit/ad7afbea4497609cd6494b3a543bbc76ad0bbb7c) built the prime certificates, placement, Fourier and matrix-order modules. It exited with code 1 before the combined target completed. The corrections below await native verification. Both analytic estimates remain to be supplied for an unconditional Lean result. The application to OZDI also requires a separate vanishing implication.
 
 ## Statements
 
@@ -66,7 +66,9 @@ The original 153 theorem and lemma headers agree with the first archive after wh
 - The arithmetic proofs now state the binary recursion types and the range of each of the eight 64-multiplier blocks. The sieve estimates use explicit products when clearing denominators.
 - On separate test copies, the checker rejected a changed root index, a shifted multiplier range, an incorrect Lucas exponent, a prime-root import in the matrix module and an added axiom. Both integer checks succeeded on the delivered data.
 
-These are source comparisons and arithmetic checks. The cost of the large numeral reductions and elaboration of the operator-norm and matrix-order proofs remain untested.
+## First native check and corrections
+
+The seven diagnostics came from three modules. `Sigma` now combines exponents using power identities and compares the positive powers by monotonicity. `JetDetVandermonde` uses direct comparisons between `Fin.castSucc` and `Fin.succ`. `SupplySetup` qualifies `Finset.mem_sdiff` to distinguish it from the filter lemma. The downstream determinant comparison also scopes a larger exponent limit to the theorem that evaluates $2^{479}$. All statements and assumptions are unchanged.
 
 ## Integration and checks
 

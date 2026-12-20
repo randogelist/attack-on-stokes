@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Data.Nat.Totient
+import Mathlib.Data.Finset.SDiff
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Algebra.Order.Floor.Semiring
 
@@ -67,7 +68,7 @@ theorem mem_primesTo {r q : ℕ} {u : ℝ} (hu : 0 ≤ u) :
 theorem mem_band {r q : ℕ} {y z : ℝ} (hy : 0 ≤ y) (hyz : y ≤ z) :
     r ∈ band q y z ↔
       3 ≤ r ∧ y < (r : ℝ) ∧ (r : ℝ) ≤ z ∧ r.Prime ∧ r ≡ 1 [MOD q] := by
-  rw [band, mem_sdiff, mem_primesTo (hy.trans hyz), mem_primesTo hy]
+  rw [band, Finset.mem_sdiff, mem_primesTo (hy.trans hyz), mem_primesTo hy]
   constructor
   · rintro ⟨⟨h3, hrz, hp, hm⟩, hn⟩
     exact ⟨h3, lt_of_not_ge (fun h => hn ⟨h3, h, hp, hm⟩), hrz, hp, hm⟩

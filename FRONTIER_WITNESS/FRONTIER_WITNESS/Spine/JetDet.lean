@@ -114,6 +114,8 @@ theorem lower_unscaled {s : Fin 16 → ℝ} (hs0 : ∀ j, 0 ≤ s j)
 
 end Jet
 
+-- The final rational comparison contains 2^479. Scope the larger limit to this theorem.
+set_option exponentiation.threshold 512 in
 /-- Uniform in the absolute location of the frame. The scale is absorbed into the
 choice of coordinates before defining the jet matrix. -/
 theorem det_lower {s : Fin 16 → ℝ} (hs0 : ∀ j, 0 ≤ s j) (hs1 : ∀ j, s j ≤ Real.log 2)

@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Cast
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Fintype.Perm
@@ -87,22 +88,28 @@ theorem sigma_explicit (C : Matrix (Fin 16) (Fin 16) ℝ)
     rw [div_mul_eq_mul_div₀, one_mul, div_le_iff₀ (by norm_num : 0 < (2 : ℝ)^479)] at h
     calc
       |x i| ≤ (16 * (2^41 * y)) * 2^479 := h
-      _ = (2 : ℝ)^524 * y := by ring
+      _ = (2 : ℝ)^524 * y := by
+        rw [← mul_assoc (16 : ℝ) (2^41) y, show (16 : ℝ) * 2^41 = 2^45 by norm_num,
+          mul_right_comm ((2 : ℝ)^45) y (2^479), ← pow_add]
   have hs : (∑ i, (x i)^2) ≤ ((2 : ℝ)^526 * y)^2 := by
     calc
       _ ≤ ∑ _i : Fin 16, ((2 : ℝ)^524 * y)^2 := by
         refine Finset.sum_le_sum fun i _ => ?_
         simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg (x i)) (hx i) 2
       _ = ((2 : ℝ)^526 * y)^2 := by
-        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-        norm_num [mul_pow] <;> ring
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+          Nat.cast_ofNat, show (16 : ℝ) = (2^2)^2 by norm_num,
+          ← mul_pow, ← mul_assoc ((2 : ℝ)^2) (2^524) y, ← pow_add]
   rw [div_mul_eq_mul_div₀, one_mul, div_le_iff₀ (by norm_num : 0 < (2 : ℝ)^526),
     mul_comm _ ((2 : ℝ)^526)]
   exact (Real.sqrt_le_left (mul_nonneg (by norm_num : 0 ≤ (2 : ℝ)^526) hy)).mpr hs
 
 theorem sigma_of_det (C : Matrix (Fin 16) (Fin 16) ℝ)
     (hc : ∀ i j, |C i j| ≤ 1) (hd : (1 : ℝ)/2^479 < |C.det|) : SigmaBound C :=
-  ⟨(1 : ℝ)/2^526, by norm_num, sigma_explicit C hc hd⟩
+  ⟨(1 : ℝ)/2^526,
+    one_div_lt_one_div_of_lt (pow_pos (by norm_num : (0 : ℝ) < 2) 526)
+      (pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2) (by decide : (526 : ℕ) < 539)),
+    sigma_explicit C hc hd⟩
 
 /-- The centered coefficient energy is controlled by the 16 readings. -/
 theorem energy_of_det (C : Matrix (Fin 16) (Fin 16) ℝ)
@@ -114,7 +121,8 @@ theorem energy_of_det (C : Matrix (Fin 16) (Fin 16) ℝ)
   have h := pow_le_pow_left₀
     (mul_nonneg (by norm_num : 0 ≤ (1 : ℝ)/2^526) (Real.sqrt_nonneg (∑ i, (x i)^2)))
     (sigma_explicit C hc hd x) 2
-  have he : ((1 : ℝ)/2^526)^2 = (1 : ℝ)/2^1052 := by norm_num
+  have he : ((1 : ℝ)/2^526)^2 = (1 : ℝ)/2^1052 := by
+    rw [div_pow, one_pow, ← pow_mul]
   rw [mul_pow, he, Real.sq_sqrt hx, Real.sq_sqrt hy] at h
   exact h
 

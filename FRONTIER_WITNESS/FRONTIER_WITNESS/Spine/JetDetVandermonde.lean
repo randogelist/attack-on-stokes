@@ -1,6 +1,7 @@
 import FRONTIER_WITNESS.Spine.JetDetChain
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fin.SuccPred
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 import Mathlib.Tactic.NormNum
 
@@ -94,14 +95,14 @@ theorem evaluation_lower {n : ℕ} (a : ℕ) (x : Fin n → ℝ)
     rw [first_column_one (vandermonde x) (by intro i; simp [vandermonde_apply]),
       first_column_one (evaluation a x) (by intro i; simp [evaluation, basis_zero])]
     refine compare_increments (fun i : Fin n => x i.castSucc) (fun i : Fin n => x i.succ)
-      (fun i => hm (by omega)) f f' g g' hf hg (mass (n+1) a) (volume (n+1)) ?_
+      (fun i => hm (Fin.castSucc_le_succ i)) f f' g g' hf hg (mass (n+1) a) (volume (n+1)) ?_
     intro z hz
     have hz0 (i : Fin n) : 0 ≤ z i := (hx i.castSucc).trans (hz i).1
     have hzm : Monotone z := by
       intro i j hij
       rcases hij.eq_or_lt with he|hl
       · exact le_of_eq (congrArg z he)
-      · have ho : i.succ ≤ j.castSucc := by omega
+      · have ho : i.succ ≤ j.castSucc := Fin.succ_le_castSucc_iff.mpr hl
         exact (hz i).2.trans ((hm ho).trans (hz j).1)
     exact derivative_step a z hz0 hzm (ih (a+1) z hz0 hzm)
 
