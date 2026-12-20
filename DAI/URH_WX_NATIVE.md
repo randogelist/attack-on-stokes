@@ -1,13 +1,13 @@
 # Selected URH · Native Lean checks
 
-Worker 1 (`leaner-e-01`) and Worker 2 (`leaner-e-02`) built these conditional
-results with Lean 4.33.0. Worker 2 handled the WX extension and block checks.
+Workers 1, 2 and 3 built these conditional implications with Lean 4.33.0.
+Worker 2 handled the extension and block checks. Worker 3 built the selected realization.
 Each linked job records build exit 0 on attempt 1 for the source in its row.
 The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4932) remain open.
 
 [Passes by obligation](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9090) maps each checked implication to its missing selected inputs.
 The [joint applications](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9242) and [arithmetic tests](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9385) give the exact hypotheses.
-[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the 15 Worker 1 WX jobs through `d6e885347e`, the two successful Worker 2 jobs at `32785d4522` and `9f8d633527`, and four earlier URH jobs. The 21 jobs contain 803 reports for 589 distinct qualified names. The extension row counts its 79 final-job reports. The separate 588-query audit below spans eight submissions. It links each printed name to its source command and distinguishes declarations reached through imports.
+[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the 15 Worker 1 WX jobs through `d6e885347e`, the two successful Worker 2 jobs at `32785d4522` and `9f8d633527`, the Worker 3 realization at `ee044b53d7`, and four earlier URH jobs. The 22 jobs contain 820 reports for 606 distinct qualified names. The extension row counts its 79 final-job reports. The separate 588-query audit below spans eight submissions. It links each printed name to its source command and distinguishes declarations reached through imports.
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
@@ -37,6 +37,7 @@ The request and job links require access to the private scheduler.
 | `URHConditionalClosure.main` | [`d6e885347e`](https://github.com/randogelist/attack-on-stokes/commit/d6e885347e054d28593185e7b66f6c513aeab6d0) | [Request](https://github.com/randogelist/test/blob/9fe6b9055bd7eb909feb82da638afca74a2ebee7/requests/dai-urh-joint-d6e885347e-e01.json) · [Job 156020943192](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) | 8 | 4 |
 | `URHWXExtensionCheck` | [`32785d4522`](https://github.com/randogelist/attack-on-stokes/commit/32785d45222a2a0a7cebfc407810febda4772cca) | [Request](https://github.com/randogelist/test/blob/712d56043684c9e8a2cd08a121ef845327085222/requests/dai-anchors-wxext-32785d4522-e02.json) · [Job 156038601804](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) | 61 | 18 |
 | `URHWX03BlockCheck` | [`9f8d633527`](https://github.com/randogelist/attack-on-stokes/commit/9f8d6335279c890992a15e07ac3a8ac3309b699d) | [Request](https://github.com/randogelist/test/blob/c63980f01986101882926af818f2ddf4d1975e3b/requests/dai-anchors-wxext-9f8d633527-e02.json) · [Job 156041879694](https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694) | 53 | 16 |
+| `URHSelectedRealization.main` | [`ee044b53d7`](https://github.com/randogelist/attack-on-stokes/commit/ee044b53d7e19ec994f45a2f93eb4fb0b762c579) | [Request](https://github.com/randogelist/test/blob/40c15396b28f9d7c4d5c1ed501778dc2ae66b46b/requests/dai-urh-selected-realization-ee044b53d7-e03.json) · [Job 156047706666](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) | 2 | 15 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -160,7 +161,7 @@ five. The corrected proofs split on equality of residue classes and use
 about unused section instances in `URHWX03Grouped` and `URHWX03BlockFinite`.
 The block model and the selected literal witnesses remain inputs.
 
-At this revision the four import graphs below cover all 375 URH modules.
+At the W17 revision the four import graphs below covered the 375 URH modules present then.
 Each graph's URH source files agree with the corresponding passing revision.
 The last column counts each file once in the order shown.
 
@@ -175,6 +176,14 @@ The 120 files in the second row include the 119 inventory modules and
 the new joint entry point. The two Worker 2 batches account for 657
 axiom queries in total. Of these, 560 use only the standard axioms and
 97 also use the family axiom. No report in that count includes `sorryAx`.
+
+## Worker 3 · Selected realization
+
+[W18](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) checked [selected_realization](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L21) and 16 declarations in its [spine](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L508). The two standard-only reports are [Polar.mellin](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199) and [Polar.line](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222). The 15 other reports include `RHAX00_FAMILY_DATA`. No W18 report lists `sorryAx`.
+
+* [full_shared_poles](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L443) tests every selected Grand datum. It needs no auxiliary automorphic encoding.
+* [full_shared_residual](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L490) uses the continuation package and encoding and tests only the indicated residual data. The main theorem returns both covers, reflection, a Grand image, ideal rows and URH together.
+* Both routes still need compatible completions, lifts, polar factorizations, field comparisons, the corresponding one-sided bounds, finite-Hecke coverage and motivic order cases. The new [paper deductions](URH_Selected_Realization.md) are separate from the printed results.
 
 ## What the checks establish
 
