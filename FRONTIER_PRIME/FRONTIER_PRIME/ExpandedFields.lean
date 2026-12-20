@@ -1,0 +1,2 @@
+import FRONTIER_PRIME.ExpandedDegrees
+import FRONTIER_PRIME.ExpandedDiscriminant
