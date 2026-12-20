@@ -1,0 +1,1253 @@
+RH-RED  |  B-TIER TECHNICAL RECORD
+Closed proof reduction with radial weights and Galois orbits
+20 December 2026
+
+Repository       randogelist/attack-on-stokes
+Package          rh-red
+Source snapshot  d53758ee43023f50245e66d27d8d13d3d6f426a7
+Base revision    2e4e72fce05c192196bd5fbc662a8f76dc43de66
+Lean target      _root_.RiemannHypothesis
+Status           Pre-Lean source for six closed candidates
+Comparison       +RHRed.ClosedPreleanCheck:leanArts
+
+DECISION IN BRIEF
+
+The useful combination is a finite identity inside the existing arithmetic
+proof. Give every infinite place in the selected class the weight at the
+second scale. Use the Galois action to count exactly where the weight must
+change to the first scale. Apply the radial identity to the two sums. This
+recovers the precise remainder that the existing height estimate controls.
+
+The proposed change requires no new estimate for the distribution of
+primes. It keeps the cost of constructing the arithmetic data. A separate
+fourth-power test gives an attractive shorter statement, but its missing
+prime estimate disqualifies it as an independent closed candidate.
+
+The historical target to beat is RHRed.TransferDescent.bestRH with
+140,382,834 compound nodes, or 87,037,357 estimated ERC. The six candidates
+at the snapshot above have no native result in this record. No new saving
+is assigned to them.
+
+READING GUIDE
+
+  1    From the DAI inventory to a closed-proof comparison
+  2    The mathematical target and what counts as unconditional
+  3    How size is measured
+  4    Which reductions were actually observed
+  5    What a second pass of RHRED can do
+  6    Why the arithmetic side matters
+  7    The four-dimensional radial identity
+  8    From square sampling to fourth powers
+  9    The Galois actions and the complex analytic identification
+ 10    A compactly supported prime test and its missing hypothesis
+ 11    The variant retaining quadratic twists
+ 12    The unconditional orbit calculation
+ 13    Closing the arithmetic and analytic steps
+ 14    Six candidates and one incumbent
+ 15    Verification, falsification and the next measurement
+ 16    Source and evidence index
+
+The other B-Tier.txt one directory above develops the signed Möbius
+criterion. This file records the separate route that led to the closed
+radial and Galois experiments. Paths below start at the repository root
+unless a package-relative filename is specified.
+
+
+1. FROM THE DAI INVENTORY TO A CLOSED-PROOF COMPARISON
+
+The initial task concerned DAI pre-Lean work, finding modules with no
+recorded pass, repairing them, resubmitting them and keeping the remaining
+file count visible. It exposed three different meanings of "remaining".
+
+  A. A source module outside every successful import graph.
+  B. A module inside a graph whose current source has changed since its pass.
+  C. A mathematical premise for which the project still lacks a proof.
+
+A successful build can address A or B while leaving C untouched. A cached
+import can be covered even if the last job printed no messages for that
+file. Conversely a printed axiom query cannot certify a failed target.
+
+The early pair of checks covered 156 + 121 − 114 = 163 distinct URH
+modules at the initial inventory. By 30d1f76f72 the inventory had grown
+to 225. Worker 1 repaired the joint route, including the Abel kernel,
+compactness, reflection and probe arguments. After five failed builds
+the target passed at 46b0812e33. The 225 names, twelve further WX-01
+modules and the joint entry point gave 238. The rerun at 5a48577965
+is the reference used below. One intervening inventory had 89 modules
+outside that graph. New files raised the count before Worker 2 began.
+
+At the 86c8e6df70 inventory there were 357 URH names, of which 238 had
+earlier coverage and 119 remained. Worker 2 checked the extension at
+32785d4522. The following counts are specific to that inventory.
+
+  Family    Additional modules    Axiom query locations
+  WX-02              14                     94
+  WX-03              21                     79
+  WX-04              19                     63
+  WX-05              29                    182
+  WX-06              36                    170
+  Total             119                    588
+
+The successful extension target reached 338 URH modules. Of these, 218
+were shared with the earlier graph. The additional 120 comprise the 119
+inventory modules and the new check module itself. Thus the original 357
+names had zero remaining at this checkpoint.
+
+The extension audit tracked eight submissions. The last job rebuilt five
+modules and printed 79 reports. Matching successful, unchanged sources
+across the submissions accounted for 588 query locations. Of these, 507
+listed the three standard axioms and 81 also listed RHAX00_FAMILY_DATA.
+One repair moved the query for nonzero_of_frequent_ode to the scope of
+the private lemma. An apparent query for "applies" came from a comment.
+
+The later W17 inventory had its own denominator. Counting each source file
+once across the four successful graphs gives the following reconciliation.
+
+  Target                         Source       Graph    Additional
+  URHWXPreleanCheck              5a48577965     238        238
+  URHWXExtensionCheck            32785d4522     338        120
+  URHConditionalClosure.main     d6e885347e     157          3
+  URHWX03BlockCheck              9f8d633527     185         14
+  Distinct URH files at W17                                375
+
+The separate block batch initially failed at the character orthogonality
+identity and the example at level five. The repair split on equality of
+residue classes and used one_ne_zero in Fin 2. The passing target covered
+14 additional modules, with 69 axiom reports, 18 type queries and three
+unused-instance warnings. The literal witnesses and block model remained
+explicit inputs.
+
+Together the Worker 2 extension and block audits recorded 657 queries,
+560 standard-only and 97 with family data. Neither category reported
+sorryAx. The seven URH supplier obligations remained separate.
+
+The question about Lean lines has different answers for different scopes.
+Physical lines include comments and blank lines.
+
+  Scope                                              Files     Lines
+  Extension files before repairs at 86c8e6df70         119    12,777
+  Same extension names at the pass                     119    12,814
+  Additional WX-03 block files                          14     1,626
+  Previously unrun files in both Worker 2 batches       133    14,440
+  With the 15-line extension entry point               134    14,455
+  Whole W17 inventory at 34f0177646                    375    44,757
+
+The last row contains 37,890 nonblank lines. Its file count was 375/375
+covered, zero outside the four graphs. Subsequent work has its own scope.
+The earlier queue readings of 23 and then 14 outstanding files were
+snapshots of a moving queue. Adding those readings would double count.
+
+For RHRED the analogous issue is the cost of the proof supplying a
+hypothesis. A short implication can hide virtually all of the arithmetic
+in its premise. The comparison therefore charges the entire closed proof.
+
+
+2. THE MATHEMATICAL TARGET AND WHAT COUNTS AS UNCONDITIONAL
+
+The required conclusion is the literal ordinary Mathlib proposition
+_root_.RiemannHypothesis. The common interface is
+
+  RHInterchange.FixedPrimeBound.
+
+For every auxiliary prime d with d ≡ 9239 (mod 18480), and every real ε
+with 0 < ε/6 and ε < 1/100, the required upper bound is
+
+  R_M(x) ≤ x^(8ε − 1/2)       for all sufficiently large real x,   M = 18480.
+
+The starting point can depend on d and ε. In particular a finite list
+of tested primes or exponents cannot supply the quantified statement.
+
+A closed comparison has the form
+
+  P   proves FixedPrimeBound
+  C   proves FixedPrimeBound → RiemannHypothesis
+  C P proves RiemannHypothesis.
+
+"Unconditional candidate" here means a proposed term for the last line
+with every required arithmetic input supplied by the source. It may use
+already proved lemmas. It cannot assume a new prime bound, RH, GRH, a
+selected-family axiom or the old closed result whose proof it is meant
+to improve. The expected axioms are propext, Classical.choice and
+Quot.sound. The staged code checks the allowed set and compares it with
+the incumbent when the native target runs.
+
+Keep four levels of evidence apart.
+
+  Paper       An identity or implication with its assumptions displayed.
+  Pre-Lean    Declarations and proof terms prepared for elaboration.
+  Work pass   The specified native build succeeded at its source revision.
+  Exact ERC   A complete uncompressed LeanExport count for a named root.
+
+Independent certification would require its own evidence. A smaller
+estimate by itself establishes no theorem and grants no certification.
+
+
+3. HOW SIZE IS MEASURED
+
+The comparison follows both types and values, including proofs and the
+owners of projections. Starting at a root r, let Reach(r) be the distinct
+declarations reached by this traversal. Within each declaration d, count
+structurally distinct applications, lambdas, forall binders, lets and
+projections in its type and value together. Write c(d) for this count.
+The artificial application used to traverse the type and value together
+is subtracted again.
+
+  N(r) = Σ_{d ∈ Reach(r)} c(d)
+  estimated ERC(r) = floor((62 N(r) + 50) / 100).
+
+The factor 0.62 comes from an earlier empirical model. Exact ERC counts
+records of the complete uncompressed export. The export can share
+expressions differently across declarations. The model counts neither
+source lines nor the number of declarations nor recursively duplicated
+copies of every imported theorem.
+
+For two roots A and B the useful difference is
+
+  N(A) − N(B)
+    = Σ_{d ∈ Reach(A) ∖ Reach(B)} c(d)
+    − Σ_{d ∈ Reach(B) ∖ Reach(A)} c(d).
+
+A helper shared by both roots cancels. A fresh copy of the same proof at
+a new name can cost something even if it reads identically. A theorem
+referenced by an unchanged definition can remain reachable after its
+most visible caller has disappeared.
+
+For a proposed improvement compare the two fully built roots in one
+environment and round 0.62 times their node difference once. Differences
+of independently rounded scores can disagree by one. The historical
+identity-based scan of directRH gave 144,635,790 nodes. Structural
+deduplication gives 144,163,093. Both visited 206,757 declarations.
+Switching counting conventions accounts for that gap.
+
+Implementation anchors are RHRed/Reduce.lean, inspectDecl and scan,
+and RHRed/Compare.lean, reportSize, compete and combine.
+
+
+4. WHICH REDUCTIONS WERE ACTUALLY OBSERVED
+
+4.1 The mathematical substitutions
+
+These are complete node counts before the eight-batch compression.
+The right column measures the change against the row immediately above.
+
+  Root                          Nodes       Saving
+  RHInterchange.directRH    144,163,093          —
+  RHRed.tiltRH              144,142,778     20,315
+  RHRed.finiteRH            144,126,754     16,024
+  RHRed.chordRH             144,117,014      9,740
+  RHRed.powerRH             144,067,618     49,396
+  RHRed.windowRH            144,049,469     18,149
+  RHRed.projectionRH        144,018,893     30,576
+
+The first three substitutions change the analytic argument. A tilt
+equalizes the two boundary bounds in the needed strip. A bounded-domain
+maximum principle gives the strip estimate by a limit. A comparison of
+sine secant slopes gives the required chord inequality. Together they
+save 46,079 nodes while the arithmetic proof is fixed.
+
+The last three act on arithmetic. The higher prime-power contribution
+admits a convergent geometric majorant. The second-scale moment argument
+can use log 3 < 2. Finally the averaging projection in the lattice count
+acts as the identity on its image and as zero on its kernel. The root
+multiplicity of 1 in its characteristic polynomial gives the required
+dimension without the general maximal generalized eigenspace theorem.
+
+These three changes save 98,121 nodes. The projection alone removed
+1,142,073 nodes and introduced 1,111,497. Its net effect illustrates why
+a large displaced dependency does not predict the final saving.
+
+4.2 Compressed roots
+
+  Root                              Declarations       Nodes     Est. ERC
+  RHInterchange.directRH                 206,757  144,163,093   89,381,118
+  RHRed.reducedRH                        206,760  143,041,786   88,685,907
+  RHRed.combinedRH                       206,478  142,927,939   88,615,322
+  RHRed.projectedRH                      206,426  142,897,514   88,596,459
+  RHRed.LargeDescent.bothRH              203,638  141,270,855   87,587,930
+  RHRed.TransferDescent.bestRH           202,517  140,382,834   87,037,357
+
+The first four entries are the main comparison and its baseline.
+The two descent modules were separate targets. In particular the
+LargeDescent run started with combinedRH. Its savings cannot be added
+to those of projectedRH without building a proof containing both changes.
+
+The difference from directRH to the last row is 3,780,259 nodes, about
+2.6222 percent or 2,343,761 modeled records. Relative to projectedRH the
+difference is 2,514,680 nodes, about 1,559,102 modeled records. These are
+comparisons between measured roots, not a series of independent savings.
+
+4.3 The actual repeat experiment
+
+AnalyticDescent took reducedRH as input and kept its arithmetic proof.
+Each round selected eligible dependencies of the current proof, expanded
+them, tried a head beta reduction when it changed the term, checked the
+candidate and retained a strict improvement in the whole graph.
+
+  Round         1      2      3      4      5      6      7      8      9    10
+  Expanded      1      1      5     17     15     10      9      6     14     1
+  Saved         3   1007   1833   5691   6263   4679   1446   3717   2438    21
+
+The run selected 143,014,688 nodes after ten improving rounds, a total
+saving of 27,098 nodes or about 16,801 estimated records. The code allowed
+up to twelve rounds. The run demonstrates repeated improvement on this
+particular earlier input. It establishes no general fixed point.
+
+4.4 LargeDescent and the paired transfer experiment
+
+LargeDescent locked 16,805,109 shared nodes. The analytic pass saved 32,676
+nodes and the arithmetic pass saved 1,624,408. The combined 1,657,084-node
+saving was checked against the two isolated changes for that particular
+frozen intersection.
+
+TransferDescent then used LargeDescent.bothRH as its comparator. It built
+new arithmetic from RHRed.finalBound and kept LargeDescent.criterion. Its
+paired experiment is particularly informative.
+
+  TransferDescent route                 Nodes       Change from named route
+  startRH                           142,895,263     starting point
+  factorRH                          142,883,948     −11,315 vs start
+  jointRH                           142,907,210     +23,262 vs factor
+  bothRH                            140,402,107     −2,505,103 vs joint
+  controlRH                         140,382,834     −19,273 vs both
+  bestRH                            140,382,834     control chosen
+
+The factorial substitution retains the half-log term in an upper bound
+for log(n!). It uses the elementary step, for x > 0,
+
+  1 ≤ (x + 1/2)(log(x+1) − log x).
+
+Indeed log(1+t) ≥ 2t/(2+t) for t ≥ 0. Put t = 1/x. Induction gives
+log(n!) ≤ n log n − n + 1 + (log n)/2 for n ≥ 1. This is exactly the
+bound needed by the row-height argument.
+
+The joint proof also supplied a denser auxiliary set. The planner scanned
+9,622 theorems with 30,663,861 nodes. It embedded 3,791 proofs and rebuilt
+1,096 retained proofs. The plan included 749 polymorphic merges and
+skipped 4,030 changes of universe levels.
+
+The control removes the density transfer after folding while retaining
+the identical folded supplier. Thus the density step cost 19,273 nodes
+even after folding. The winning route uses the factorial change and the
+wider fold. It saves 888,021 nodes, about 550,573 estimated ERC, against
+LargeDescent.bothRH. This distinction prevents a compression gain being
+mistaken for a benefit of the stronger intermediate arithmetic result.
+
+
+5. WHAT A SECOND PASS OF RHRED CAN DO
+
+There are three distinct operations behind the question of applying
+RHRED to its own output.
+
+5.1 Repeat the equality simplifier
+
+Rewrite.shrink visits children first, memoizing by expression. It removes
+redundant equality steps, combines some nested transitivity chains, folds
+pairs of congruences, and simplifies transports. Several rewrites return
+an already visited child. Others introduce helpers such as chain, mapBoth
+or mapLeft which the same rules leave in place. Repeating the identical
+rules on unchanged syntax is therefore a weak candidate. Rewriting the
+helpers themselves can even introduce an extra alias.
+
+5.2 Replan after the winning arithmetic proof has changed
+
+A theorem that had several destinations can acquire just one when another
+branch disappears. The old transfer plan also protected the ordinary
+data supplier and the denser supplier for the paired comparison. Once
+the transfer is removed, those temporary restrictions need re-examination.
+
+A genuine experiment on the incumbent starts from controlBound together
+with LargeDescent.criterion. It rescans the actual surviving graph. Running
+the old TransferDescent command again reconstructs its old comparison.
+The new projected trials in §14 test another idea, combining substitutions
+that lived in different earlier branches of the proof.
+
+5.3 Alternate substitution, simplification and measurement
+
+An embedded proof can expose a simplification across a former theorem
+boundary. A controlled follow-up would compare plain embedding with
+embedding followed by Rewrite.shrink on the resulting bodies. Recheck
+the bodies, rescan the closed application and accept only smaller totals.
+A sequence of strictly decreasing natural counts must terminate. Stopping
+under those rules would establish only a local plateau.
+
+The current fold checks for a unique destination group, a single unchanged
+universe instance and a group weight of at most 350,000 nodes. It protects
+definitions, retained types and the fixed analytic graph. The 4,030 skipped
+level changes are observations about the earlier plan. They give no count
+of safe or profitable merges. Instantiating levels can destroy expression
+sharing or duplicate a polymorphic proof. A separate experiment would
+have to pay those costs. The present trials keep the conservative rule.
+
+
+6. WHY THE ARITHMETIC SIDE MATTERS
+
+For the selected transfer root the measured split was
+
+  Arithmetic including shared dependencies      140,240,766   99.8988%
+  Extra analytic dependencies and application       142,068    0.1012%
+  Complete proof                                140,382,834  100.0000%
+
+Fixing the entire arithmetic graph leaves a ceiling of 142,068 removable
+nodes, approximately 88,082 modeled records, even in the impossible ideal
+of a free analytic conclusion. This is a marginal accounting statement.
+Many of the 140 million nodes support both arguments. Their presence under
+the arithmetic root does not make them all number-theoretic lemmas.
+
+The main arithmetic bottleneck arose in the simultaneous twist estimates.
+The following numbers were obtained by cutting a single declaration,
+including its type and body, out of the uncompressed windowRH graph.
+
+  Cut declaration                               Exclusive nodes
+  exists_isFitFamily                                 11,476,627
+  denominatorLe_rowBudget                             6,964,976
+  ribet_columns                                      4,972,279
+  sum_blockLoss_le                                   4,243,733
+  block_defect_le_at_place                           3,632,525
+  exists_mFoldTwist_selmerLengthLe                   1,473,560
+  exists_length_shaOdd_le                              709,243
+
+These cuts overlap and ignore the cost of a substitute. They are upper
+bounds for that older graph. They cannot be added or deducted from bestRH.
+
+The pair of costs in Arithmetic.txt makes the practical difficulty clear.
+At one embedding choose a common finite list of twists. If the two lists
+of costs p_i and q_i have means bounded by e and f respectively, some i
+satisfies 2p_i + q_i ≤ 2e + f. The twist cancels from the corresponding
+product. This permits an average to work where neither individual bound
+is attained simultaneously. The two budgets must still be proved.
+
+The conditional theorem Twist.fromPaired has 124,139,255 nodes. Closing
+it with the current singleton supply adds 19,929,019 distinct nodes.
+Twist.viaPaired therefore costs 144,068,274, exceeding windowRH by 18,805.
+The supply reintroduces exists_isFitFamily. An attractive implication
+alone would have given the wrong decision.
+
+Permuting a common twist list separately in each lift also gives an exact
+product cancellation when all factors are nonzero. For each lift j,
+
+  ∏_i λ_j(θ_{π_j(i)}) / ∏_i λ_j(θ_i) = 1.
+
+That observation leaves the separate row, lift and normalization bounds
+to be proved. The orbit argument selected below acts on infinite places
+in the finite prime sum. It does not claim to solve this twist problem.
+
+
+7. THE FOUR-DIMENSIONAL RADIAL IDENTITY
+
+7.1 Variables and normalization
+
+Write a = r² for squared radius and f(r) = F(a). For r > 0,
+
+  f′(r)  = 2r F′(a)
+  f″(r)  = 2F′(a) + 4a F″(a)
+  Δ₄ f   = f″ + 3f′/r = 4a F″ + 8F′ = 4(aF)″.
+
+With the positive operator convention L₄ = −Δ₄ the sign reverses. Away
+from sources the radial solutions are constant plus a multiple of 1/a.
+This singles out the reciprocal of squared radius.
+
+For y > 0 take
+
+  K_a(y) = (1/y − 1/a)₊,            t₊ = max(t,0).
+
+It is zero for a ≤ y and harmonic for a > y. Its derivative in a is
+1/a² above the shell, so a² ∂_a K jumps from 0 to 1. This is the normalized
+flux convention. In the r variable r³ ∂_r K jumps to 2. A unit Euclidean
+surface mass would require the corresponding geometric normalization.
+The proposed Lean proof uses only the two finite branches.
+
+7.2 The exact arithmetic weight
+
+Fix the auxiliary prime d. Write χ_d for the Legendre character, Λ for
+von Mangoldt, φ for Euler's totient, and
+
+  λ_M(ν) = [ν ≡ 1 mod M] Λ(ν) (1 − χ_d(ν)),
+  κ_M    = Re(logDerivMean d M 1).
+
+The weights are nonnegative. They include prime powers. The character is
+zero on multiples of d, so a ramified term cannot in general be treated
+as split or inert. The normalized prime error is
+
+  R_M(z) = Σ_{1≤ν≤z} λ_M(ν)(1/ν − 1/z) − log z/φ(M) − κ_M.
+
+The compact source defines the sum as the difference of two lambdaSum
+terms, of orders zero and one. For an integer A ≥ z > 0 the same formula
+can be written with the full common cutoff A,
+
+  R_M(z) = Σ_{ν=1}^A λ_M(ν) (A/ν − A/z)₊ / A − log z/φ(M) − κ_M.   (1)
+
+For ν ≤ z the positive part is its argument. Cancel A and use ν > 0.
+For ν > z the positive part is zero. At ν = z both expressions vanish.
+The finite proof extends the shorter sum to the common cutoff with no
+boundary error. RHRed.Radial.primeError_eq_sum has this exact type.
+
+This observation explains why dimension four was useful. The weights
+already present in the arithmetic proof agree with the radial solutions.
+The identity changes how the sum is proved. It supplies no cancellation
+estimate for the primes and by itself leaves the exponent unchanged.
+
+
+8. FROM SQUARE SAMPLING TO FOURTH POWERS
+
+8.1 What monotonicity gives
+
+The original Finite.lean comparison rounds √x upward to an integer n.
+The positive prime sum can only increase at n². The main term incurs
+
+  log(n²/x)/φ(M) ≤ 2 log(1 + 1/√x) ≤ 2/√x.
+
+This makes sampling at the squares sufficient for the upper-bound route.
+The uniform estimate at the sampled points still has to be provided.
+
+8.2 A second-order interpolation error
+
+Fix 0 < a ≤ x ≤ b with a < b. Use one cutoff A ≥ b throughout (1).
+Choose l and r by
+
+  l = a(b−x)/(x(b−a)),      r = b(x−a)/(x(b−a)).
+  l,r ≥ 0,       l+r = 1,       1/x = l/a + r/b.
+
+For each ν, the positive part of 1/ν − u is convex as a function of u.
+Apply this at u = 1/x. Multiplication by λ_M(ν) and summation preserve
+the inequality. The constant κ_M cancels. The remaining error comes
+entirely from the logarithm.
+
+  R_M(x) ≤ l R_M(a) + r R_M(b)
+             + [l log(a/x) + r log(b/x)] / φ(M).
+
+Applying log t ≤ t−1 separately to the two terms gives
+
+  l(a/x−1) + r(b/x−1) = (x−a)(b−x)/x² = lr(b−a)²/(ab).
+
+Consequently
+
+  R_M(x) ≤ max(R_M(a), R_M(b)) + (b−a)²/(4abφ(M)).             (2)
+
+The equality case a=b is immediate without interpolation. For a=n⁴
+and b=(n+1)⁴, the gap is 4n³+6n²+4n+1. The error in (2) is O(n⁻²),
+uniformly O(x^(−1/2)) on the interval. Any small positive exponent slack
+can absorb its constant in an eventual estimate.
+
+There are about X^(1/4) fourth-power locations up to X, versus X^(1/2)
+squares. That is a reduction in sample locations. It gives no direct
+factor for ERC, for the number of primes in a sample or for the size
+of a uniform Lean proof.
+
+8.3 An even weaker sampling requirement
+
+RHRed/RadialShell.lean at cb13623d1 records a related ShellBound. For
+each admissible d and δ > 0 and every sufficiently large j, require a
+point y in [j⁴,(j+1)⁴] with
+
+  √y R_M(y) ≤ j^δ.
+
+A point in the preceding shell and one in the following shell bracket
+the middle interval. The lemma between allows both points to lie in
+[s⁴,(s+3)⁴] with s ≥ 3. The inequalities
+
+  (s+3)⁴ − s⁴ ≤ 96s³,      √x ≤ 4s²
+
+give √x R_M(x) ≤ 4R + 36,864 when the normalized endpoint values are at
+most R ≥ 0. The constant is deliberately coarse. A smaller requested
+exponent absorbs it. Conversely FixedPrimeBound supplies y = j⁴ by
+taking ε sufficiently small compared with δ.
+
+The file states shell_iff_fixed and rh_of_shell. The implication still
+takes a proof of ShellBound. Deriving it by shell_of_fixed from the old
+provider and then calling fixed_of_shell keeps the entire old input.
+The six candidates do not rely on this round trip.
+
+
+9. THE GALOIS ACTIONS AND THE COMPLEX ANALYTIC IDENTIFICATION
+
+The discussion involved several related actions. Their domains matter.
+
+9.1 Frobenius and Dirichlet coefficients
+
+Let K = ℚ(ζ_M). For p not dividing M, Frobenius sends ζ_M to ζ_M^p.
+The identity class is p ≡ 1 mod M. For an integer m, character
+orthogonality with characters extended by zero on nonunits gives
+
+  [m ≡ 1 mod M] = (1/φ(M)) Σ_{ξ mod M} ξ(m).
+
+For m = p^k at an unramified prime this tests the kth power of Frobenius.
+Multiplying by the real quadratic weight gives
+
+  λ_M(m) = Λ(m)/φ(M) Σ_ξ (ξ(m) − (ξχ_d)(m)).                  (3)
+
+This is the coefficient-level bridge to logarithmic derivatives. For
+Re s > 1, the Dirichlet series of Λ(m)ξ(m) is −L′(s,ξ)/L(s,ξ).
+The untwisted and twisted terms in (3) have opposite signs. One must
+therefore account for possible cancellation of coincident zeros.
+
+In the logarithmic variable v the single radial kernel satisfies
+
+  ∫_{log m}^∞ (1/m − exp(−v)) exp((1−s)v) dv
+    = m^(−s)[1/(s−1) − 1/s] = m^(−s)/(s(s−1)).
+
+The formula follows by integrating the two exponentials. With the
+logarithmic main term and κ_M subtracted, the compact source uses
+
+  Φ(s) = (logDerivMean d M s / s − κ_M)/(s−1).
+
+The pole at one of the principal L-function is removed in entireL.
+In the open strip, the resulting residue is the sum of untwisted zero
+orders minus twisted zero orders, divided by φ(M)ρ(1−ρ). This is the
+content of isPolar_primeError. Reproving the transform in one radial
+step could shorten a proof, but exchanging a sum and integral has its
+own dependencies. No saving is assigned to that alternative.
+
+9.2 Galois action on character values
+
+If e is the exponent of (ℤ/Mℤ)×, the character values lie in ℚ(ζ_e).
+Their automorphisms act coefficientwise by ξ ↦ ξ^u, with u a unit mod e.
+The field ℚ(ζ_e) need not be ℚ(ζ_M). The correction in DAI/B-Tier.txt
+§117 is essential when both actions occur.
+
+Complex conjugation has a legitimate analytic identity through the
+conjugate series and analytic continuation. For example, on a domain
+where both sides are defined,
+
+  L(conj s, ξ⁻¹) = conj L(s, ξ).
+
+For an arbitrary field automorphism of ℂ there is no corresponding
+permission to move it through an infinite series, a norm or a limit.
+The principal character is fixed. A relation in its coordinates alone
+does not determine the nonprincipal data. The sum over all characters
+in §10 works because every factor enters explicitly and the relevant
+residues there have a common multiplier.
+
+9.3 Galois action on infinite places
+
+The compact data identify the infinite places Φ of the cyclotomic
+extension E over its imaginary quadratic base with Gal(E/K_base), and
+then with (ℤ/N₁ℤ)×. The maps galOfPlace, placeMulEquiv, placeClass and
+placeOfInt in New/Data/Different.lean implement that identification.
+This is the action used in §12. Reindexing a finite sum needs no
+continuity statement about automorphisms of ℂ.
+
+9.4 The separate relative heat experiment
+
+The DAI polynomial-root discrepancy notes, BX-66 through BX-70, use a
+relative product Q = ζ_H/ζ_T interpreted by continuation of its character
+product. They place signed prime sources at squared radii 5 log p and
+use a heat kernel at time 5/4. The factor g′(s) = (1+s)⁻² for
+g(s) = s/(1+s) explains the special role of dimension four there.
+Dilation by j moves a zero with z = ρ−1/2 to s = z/(j−z). The real
+part is positive when j Re z > |z|². The dilation average is meant
+to detect right zeros that any one disk could miss.
+
+The paper condition is a lower bound for minima over blocks of finite
+readings. A signed source prevents positivity of the heat kernel alone
+from giving that bound. The relative product can also cancel the
+principal factor. For ordinary RH the principal factor must remain
+visible. These observations informed the finite approach, but no
+relative heat estimate is imported into the closed comparison.
+
+10. A COMPACTLY SUPPORTED PRIME TEST AND ITS MISSING HYPOTHESIS
+
+This section preserves a conditional alternative in full because it
+explains the subsequent decision to change the arithmetic proof itself.
+The test here is different from ShellBound in §8.
+
+10.1 Three radii
+
+Use the positive weight
+
+  w(t) = max(0, min(1−1/t, 2/t−1/2))       for t > 0.
+
+The combination of the three radial kernels is
+
+  w(m/X) = X[2K_{4X}(m) − 3K_{2X}(m) + K_X(m)].              (4)
+
+For m ≤ X the coefficients cancel both 1/m and the scale terms. On
+X < m ≤ 2X the expression is 1−X/m. On 2X < m < 4X it is 2X/m−1/2.
+At and beyond 4X it is zero. Its maximum is 1/2 at m = 2X.
+
+Let M ≥ 4 be fixed. Define a prime-only sum and a prime-power sum,
+
+  B_M(X) = Σ_{p prime, p ≡ 1 mod M} log p · w(p/X),
+  A_M(X) = Σ_{m ≡ 1 mod M} Λ(m) w(m/X).
+
+Only X < m < 4X contributes. Since w ≥ 0, A_M(X) ≥ B_M(X).
+The proposed arithmetic condition is
+
+  (H)  For every ε > 0 there is C_{M,ε} ≥ 0 such that eventually
+
+       B_M(n⁴) ≥ (log 2 / φ(M)) n⁴ − C_{M,ε} n^(2+ε).
+
+For M=4 the field is ℚ(i) and the main coefficient is (log 2)/2.
+For M=18480 it is (log 2)/3840. They are alternative fixed moduli.
+Taking M=4 keeps only two characters, the principal one and χ_{−4}.
+
+10.2 Why the sampling argument here is different
+
+Equation (4) has a negative coefficient, so convexity of one kernel
+cannot simply be applied to the combination. Instead fix [a,b] with
+a=n⁴, b=(n+1)⁴ and h=b−a. As a function of X, w(p/X) is affine between
+breakpoints p/4, p/2 and p. Only primes lying in
+
+  [a,b] ∪ [2a,2b] ∪ [4a,4b]
+
+can affect the error of linear interpolation. Counting integers with
+multiplicity bounds their number by 7h+3. Each affected term has
+Lipschitz constant at most 2 log(4b)/a, since p ≥ a. For 0 ≤ u ≤ 1 and
+X = (1−u)a + ub the total error is bounded by
+
+  |B_M(X) − (1−u)B_M(a) − u B_M(b)|
+     ≤ (7h+3) 2h log(4b)/a = O(√X log X).
+
+The proposed main term is linear in X. For every η > 0, choose the
+exponent ε in (H) small enough that ε/4 < η. The preceding calculation
+then gives an eventual lower bound at every real X with error
+O_{M,η}(X^(1/2+η)). It also works with any fixed subset of the primes.
+
+10.3 The complex multiplier
+
+The Mellin transform of w is entire by compact support away from zero.
+Splitting at 2 or integrating by parts gives
+
+  W(s) = ∫₁⁴ w(t)t^(s−1) dt
+       = (2^s−1)(1−2^(s−1)) / [s(1−s)].
+
+The removable values are W(0) = (log 2)/2 and W(1) = log 2.
+Zeros of the first numerator factor have real part 0. Zeros of the
+second have real part 1. Thus W has no zero in the open critical strip,
+and W(σ)>0 for real 0<σ<1. The nonvanishing protects a complex zero
+from disappearing in the transform. The positive sign is separately
+needed in the one-sided Landau argument.
+
+10.4 What (H) would prove
+
+Put E(v) = log 2 / φ(M) − exp(−v) A_M(exp v). This is continuous and
+O(1+v) on v ≥ 0 by the trivial estimate Λ(m) ≤ log m for m ≥ 1.
+For any β with 1/2 < β < 1, (H) and §10.2 imply eventually
+
+  E(v) ≤ exp((β−1)v).
+
+Choose η < β−1/2 and absorb the fixed constant. Write L*_ξ for L(s,ξ)
+when ξ is nonprincipal and for the continued (s−1)L(s,ξ) for the
+principal character. For Re s > 1, substitute t=m exp(−v) termwise
+in the absolutely convergent transform. The first possible nonzero
+class-one term has m ≥ M+1 ≥ 5, so the full support [1,4] is included.
+
+  ∫₀^∞ E(v) exp((1−s)v) dv
+     = [log 2 − W(s)] / [φ(M)(s−1)]
+       + W(s)/φ(M) Σ_ξ (L*_ξ)′(s)/L*_ξ(s).                     (5)
+
+The sign follows from the minus sign in E and the minus logarithmic
+derivative for Λ. The first term is regular at 1. In the open strip
+the residue at ρ is
+
+  W(ρ)/φ(M) Σ_ξ ord_ρ L*_ξ.
+
+All orders are nonnegative integers. At a shared zero they add. On
+the real segment (β,1) the multiplier is positive. Above and at 1 the
+pole-removed functions are nonzero. The hypotheses needed for the
+one-sided residue test therefore follow on paper from the displayed
+estimate and the ordinary analytic facts used in PolarLandau.lean.
+Landau forces the residue at every ρ with Re ρ > β to vanish.
+A zero in 1/2 < Re ρ < 1 would contradict this by choosing a smaller β
+in that interval. The principal character contains ζ times finite Euler
+factors. Reflection gives the other half of ordinary RH.
+
+This argument would also exclude right-hand zeros of every nonprincipal
+character modulo the chosen M. For M=4 it also controls the Dirichlet
+beta function. Reducing the number of characters is useful only if the
+new arithmetic estimate becomes provable at lower cost. The discussion
+did not produce an independent proof of (H). Kernel positivity gives the
+direction A_M ≥ B_M and supplies none of the required lower bound on B_M.
+
+
+11. THE VARIANT RETAINING QUADRATIC TWISTS
+
+The existing signed error also has a cancellation at three radii. By (1)
+and (4), for X>0,
+
+  (3/2)R_M(2X) − R_M(4X) − (1/2)R_M(X)
+     = log 2 / (2φ(M))
+       − (1/(2X)) Σ_{m ≡ 1 mod M} Λ(m)(1−χ_d(m))w(m/X).       (6)
+
+The κ_M terms vanish. At an inert prime χ_d(p)=−1 the factor is 2.
+At a split prime it is 0. All other contributions are nonnegative.
+A sufficient condition is the analogue of (H) restricted to inert
+primes, with coefficient log 2 / (2φ(M)), for each admissible d.
+This still asks for an independent lower bound.
+
+To see the analytic effect, put h=log 2 and E₀(v)=R_M(exp v) for v≥0,
+extended by zero below 0. At v=log(4X) with X≥1 the left side equals
+
+  (3/2)E₀(v−h) − E₀(v) − (1/2)E₀(v−2h).
+
+The transform multiplies the old transform by
+
+  (3/2)2^(1−s) − 1 − (1/2)2^(2(1−s))
+     = (2^(1−s)−1)(1−2^(−s)).
+
+No factor vanishes in the open strip, and the product is positive on
+its real interval. Changes on a bounded initial interval give an entire
+correction. The original twist choice remains necessary to control
+real-axis signs and avoid cancellation at the proposed zero. In
+particular, knowing only R_M(z) ≤ z^(8ε−1/2) at the three scales cannot
+give an upper bound on (6). Two coefficients of R_M are negative.
+
+This is why the unconditional route keeps the original remainder and
+window. It changes the finite computation of an input that already has
+the correct one-sided estimate.
+
+
+12. THE UNCONDITIONAL ORBIT CALCULATION
+
+12.1 Data and notation
+
+Fix admissible compact data D. In this section a is the integer cutoff
+D.a, x and x₁ are D.x and D.x₁, and M is P.N₀. Let
+
+  Φ      be the finite group of infinite places,
+  U      be D.tops, the places of class 1 modulo M,
+  V      be D.thick, a subset of the places of class −1 modulo M,
+  T      be #U = towerDeg D.s,
+  H      be #V,
+  f      be #Φ = T φ(M),
+  g_ν    be D.placeOfInt (−ν).
+
+Use the compact definition of placeOfInt, including its nonunit branch.
+The arithmetic scales satisfy 0 < x,x₁ ≤ a. Define
+
+  u_ν = (a/ν − a/x)₊,        v_ν = (a/ν − a/x₁)₊.
+
+The sum charged to a top τ contains the term λ₁(ν)u_ν if g_ν τ ∈ V,
+and λ₁(ν)v_ν otherwise. The question is whether one can sum these
+terms while avoiding a second count of the complementary places.
+
+12.2 The precise orbit identity
+
+For arbitrary real b the existing finite action gives
+
+  #{τ ∈ U | g_ν τ ∈ V} · (λ₁(ν)b) = H · (λ_M(ν)b).             (7)
+
+This is the weighted identity used in the compact source. Reindex the
+sum by division by g_ν. On V the class of each place is −1. The test
+that the preimage lies in U therefore becomes the class condition on ν.
+The residue-class indicator in λ_M supplies the same restriction. The
+weighted formulation avoids dividing by λ₁(ν), which can vanish. It
+also uses the actual place map for nonunits.
+
+Now apply the elementary identity
+
+  if P then u else v = v + (if P then u−v else 0).
+
+Every top contributes the common term v. Only the correction is counted
+by the action. Taking b=u−v in (7) gives
+
+  Σ_{τ∈U} λ₁(ν) [u if g_ν τ∈V, otherwise v]
+    = T λ₁(ν)v + H λ_M(ν)(u−v).                              (8)
+
+The Lean declaration orbitRow returns the expanded right side
+
+  H(λ_M(ν)u) − H(λ_M(ν)v) + T(λ₁(ν)v).
+
+Its form matches the sums at x and x₁, including the negative sign.
+The sum contains no subtraction of natural cardinalities. If u=v the
+correction vanishes. If λ₁(ν)=0 both sides vanish. These boundary cases
+are good tests for an accidental division or missing weight.
+
+12.3 The logarithmic term
+
+The nominal weight at a place is a/x on V and a/x₁ elsewhere. Thus
+
+  Σ_{σ∈Φ} log(nominalWeight σ)
+     = f(log a − log x₁) + H(log x₁ − log x).                 (9)
+
+The same common-term argument proves (9). Write ℓ for chowlaSelbergConst d.
+The compact definition of mainAsk is
+
+  a[log a − 1 − ℓ − (Σ_σ log(nominalWeight σ))/f].
+
+Multiplying by T, using f=T φ(M), and substituting (9) gives
+
+  T mainAsk = a[H(log x − log x₁)/φ(M)
+                   + T(log x₁ − 1 − ℓ)].                     (10)
+
+12.4 Cancellation at the exact old statement
+
+Insert u_ν and v_ν into (8) and sum over 1 ≤ ν ≤ a. Equation (1) at
+modulus M and at modulus one gives
+
+  Σ_{τ∈U} primeSum(a,τ)
+    = a[ H(R_M(x) − R_M(x₁)) + T R₁(x₁)
+         + H(log x − log x₁)/φ(M) + T(log x₁ − 1 − ℓ) ].
+
+The constant κ_M drops out between the two scales. The last term uses
+κ₁ = −1 − ℓ, the identity re_logDerivMean_one. Subtract (10). The result
+is precisely the old remainder formula
+
+  D.remainder = a[ H(R_M(x) − R_M(x₁)) + T R₁(x₁) ].          (11)
+
+The new proof is RHRed.RadialOrbit.remainder_eq. Its components are
+orbit, orbitRow, sumLog and the radial primeError_eq_sum. It removes
+two complement-counting manipulations. If these manipulations were
+cheap or their dependencies are shared elsewhere, their removal can
+fail to reduce the complete graph. That question belongs to measurement.
+
+
+13. CLOSING THE ARITHMETIC AND ANALYTIC STEPS
+
+13.1 The existing arithmetic input
+
+Let m=D.m, b=D.b and B=D.budget=f a (log b)³. The compact estimate is
+
+  m D.remainder ≤ (log b)² B.                                (12)
+
+The proof of (12) is RHNative.CompactPrimeError.star_inequality. It
+still pays for the short and long forms arguments, the rank estimate,
+the height comparison and the auxiliary choices. Changing (11) has
+no license to remove these costs from the dependency count.
+
+Select a point u in the second-scale window by coarseWindow. For
+t=10⁶ log x, the interval is [t,t²]. Replace log x₁ by u in the
+admissible data, retaining the first scale and the thick places. The
+chosen point satisfies
+
+  R_M(x₁) − (T/H) R₁(x₁) ≤ exp(−t).
+
+The data provide positive denominators. Divide (11) through and use
+this last inequality and (12) in the indicated order.
+
+  R_M(x)
+    = (m D.remainder)/(m a H) + R_M(x₁) − (T/H)R₁(x₁)
+    ≤ (log b)² B/(m a H) + exp(−t)
+    = f(log b)⁵/(m H) + x^(−10⁶).
+
+The arithmetic construction supplies m ≥ √x, H ≥ T/log b,
+f = T φ(M) and log b = x^ε. Thus the first term is at most
+φ(M)x^(6ε−1/2). Since ε>0 and M is fixed, the constant and the
+second term are absorbed eventually by x^(8ε−1/2). The Lean source
+uses the existing HasLogBound estimates for this step.
+
+This explicitly identifies the origin of the exponent. The radial
+calculation makes the two-scale expression exact. The height bound and
+the thickness and size estimates pay for the square-root scale.
+
+13.2 From the fixed bound to ordinary RH
+
+Assume a putative zero s right of 1/2 with s ≠ 1. Its principal
+character at modulus 18480 also vanishes, by the finite Euler product.
+Choose
+
+  ε = (min(Re s,1) − 1/2)/64,       β = 1/2 + 8ε.
+
+Then 0 < ε < 1/100 and 1/2 < β < Re s. The class 9239 is a unit
+modulo 18480. For prime d in that class, d ≡ 7 mod 8 and d is coprime
+to 18480. The arithmetic parameters require
+
+  18480 divides 2(d+1),       18480 does not divide d+1.
+
+These follow immediately from d+1 ≡ 9240. The one-sided criterion
+selects a quadratic twist so that the unwanted twisted zeros cannot
+cancel the required residue. It also needs the real-axis sign condition
+for every real argument above β. This is why a check only at s would
+be insufficient. The bound just proved lets the polar Landau argument
+exclude the zero. The completed zeta functional equation handles a
+nontrivial zero left of 1/2, with the trivial zeros and the pole treated
+as in RHCriterion.lean.
+
+13.3 Two explicit applications
+
+The direct route is independent of the trial planner.
+
+  RHRed.RadialOrbit.eventual
+    → RHRed.RadialOrbit.fixedBound
+    → RHInterchange.fromFixedBound RHRed.RadialOrbit.fixedBound
+    → RHRed.RadialOrbit.closedRH.
+
+The second application uses two earlier proofs with matching types.
+
+  RHRed.ClosedTrials.joined =
+    RHRed.LargeDescent.criterion RHRed.projectedBound.
+
+Neither application cites a completed RH theorem as its premise. The
+direct route tests the mathematics in isolation. The join tests whether
+the projected arithmetic proof can share the folded analytic criterion.
+
+14. SIX CANDIDATES AND ONE INCUMBENT
+
+The six-file desktop draft had 394 physical Lean lines. The pre-Lean
+snapshot includes two more modules and revisions to the comparison
+checks. There are now eight new Lean modules and 512 physical lines.
+The group below is separate from the DAI inventory in §1.
+
+  Package-relative module                    Lines    Purpose
+  RHRed/RadialOrbit.lean                         84    Finite orbit calculation
+  RHRed/RadialOrbitDirect.lean                   55    Explicit closed proof
+  RHRed/CandidateFold.lean                      236    Join and common planner
+  RHRed/ProjectedFold.lean                       17    Folded control
+  RHRed/ProjectedFactor.lean                     17    Factorial change
+  RHRed/ProjectedRadial.lean                     19    Radial change
+  RHRed/ProjectedOrbit.lean                      19    Orbit change
+  RHRed/ClosedPreleanCheck.lean                  65    Final comparison
+  Total                                        512
+
+The candidate names below use the RHRed namespace. No row in this table
+has a new measured score at the pre-Lean snapshot.
+
+  1  ClosedTrials.joined
+     Combine projectedBound with LargeDescent.criterion without a new
+     arithmetic fold. This is the reference for the effect of folding.
+
+  2  RadialOrbit.closedRH
+     Construct the bound explicitly using (11) and (12). This isolates
+     elaboration of the new mathematical argument from the planner.
+
+  3  ClosedTrials.Projection.closedRH
+     Fold projectedBound against the fixed analytic graph, with no
+     additional arithmetic replacement.
+
+  4  ClosedTrials.Factorial.closedRH
+     Start again from projectedBound. Replace Data.heightPerRow_le by
+     RHRed.FactorialStep.heightPerRow_le before the same folding rules.
+
+  5  ClosedTrials.Radial.closedRH
+     Keep the factorial change. Substitute RHRed.Radial.primeError_eq_sum
+     for the old finite identity. Keep the existing remainder proof.
+
+  6  ClosedTrials.Orbit.closedRH
+     Keep the factorial change. Substitute RHRed.RadialOrbit.remainder_eq
+     for the whole old remainder calculation. The replacement itself uses
+     the radial identity, so a second edit of its old child is unnecessary.
+
+The incumbent TransferDescent.bestRH is a seventh comparison root. The
+final selector visits it first, then the join, the direct route and the
+four folds. A strict comparison retains the incumbent on equal node counts.
+The output identifies the lowest score by name without wrapping the term.
+
+In particular there are two meanings of "direct" in the project history.
+RHInterchange.directRH is the original benchmark. RadialOrbit.closedRH
+is the new explicit construction. The new direct proof is a candidate.
+The original direct proof is excluded as a dependency of the candidates.
+
+14.1 What the comparisons isolate
+
+  Join vs folded control      Effect of replanning the projected proof.
+  Factorial vs control        Increment of the log-factorial substitution.
+  Radial vs factorial         Increment of changing the finite identity.
+  Orbit vs radial             Increment of changing the place sum as well.
+  Direct vs incumbent         End-to-end cost without the folding machinery.
+  All roots vs incumbent      Whether any candidate beats the existing proof.
+
+These are controlled comparisons under the same rules. A changed input can
+alter the fold plan, so a delta includes the interaction with that plan.
+The trials share cached measurements, but each starts from its own source
+term. An imported module is charged only if the resulting proof reaches
+its declarations.
+
+14.2 What the code is designed to reject
+
+  • A missing or ambiguous match for a renamed theorem in the reachable
+    source proof. The batch machinery can change names while preserving
+    types. Cached graph membership alone is not reachability.
+
+  • A replacement with the wrong type or a replacement never used in
+    the staged arithmetic graph. The original type is checked with a
+    fresh witness before affected theorem callers are rebuilt.
+
+  • A retained original input, an old radial identity on the orbit route,
+    a purportedly embedded theorem still reachable, or an accidental
+    edge to a previous closed target.
+
+  • A change in the final proposition, an unexpected axiom, a change in
+    the axiom set or a measured candidate depending on a competitor.
+
+The direct comparison also looks for the new radial and orbit lemmas,
+coarseWindow and star_inequality. It rejects the original remainder
+theorem, the original finite identity and the old final prime provider.
+These are checks written into the source. Their execution is pending.
+
+The new modules are downstream of the old checkpoints. The trials have
+their own current-module namespace, RHRed.ClosedTrials, so the planner
+can process freshly rebuilt proofs. There is no temporary denser-data
+wrapper. The default +RHRed:leanArts target has not been enlarged.
+
+
+15. VERIFICATION, FALSIFICATION AND THE NEXT MEASUREMENT
+
+15.1 What was checked in this discussion
+
+The following are finite diagnostic checks. They can expose normalization
+and indexing mistakes. They cannot establish an asymptotic prime bound.
+
+  36,300 exact rational checks of (4)
+      X from 1 through 120 and m from 1 through 5X. The equality includes
+      the three boundaries, the interior and points beyond the support.
+
+  8 numerical comparisons of W with its defining integral
+      Composite Simpson integration on [1,2] and [2,4] with 8,192
+      subintervals on each. Test points were 0, 0.1, 0.5, 0.99, 1,
+      0.2+2i, 0.7+14i and 2.5+3i. The largest observed absolute
+      difference was about 6.66 × 10⁻¹⁵. This is a floating-point
+      observation, without a rigorous quadrature error certificate.
+
+  900 fourth-power interpolation checks
+      For M=4 and 18480, use n=1 through 30. Sample the 15 interior
+      sixteenths of each [n⁴,(n+1)⁴]. Check the prime sum against its
+      endpoint chord and the error allowance in §10.2. These checks do
+      not test (H).
+
+  297,832 finite orbit and two-weight equalities
+      For M in {12,24,36,60,18480} take N=3M. Test all eight subsets
+      of the three lifts of −1, and ν=1 through 2M+1. Use the actual
+      unit test for −ν at this level, with the identity as fallback.
+      Compare the direct sum with the common term plus the translated
+      correction. These toy levels test the finite mechanism. They do
+      not construct the full number-field data.
+
+The source review found all eight new files reachable from the joint
+target, and only the two new arithmetic files needed by the direct target.
+It matched the statements for primeError_eq_sum, remainder_eq and the
+eventual prime estimate against the compact sources after normalizing
+whitespace. It checked the four generated names, relative documentation
+links, import paths, delimiters and the absence of explicit placeholders
+in the new sources. These checks cannot decide Lean elaboration.
+
+15.2 Counts at the source snapshot
+
+  Source preparation                            8 / 8 complete
+  Remaining new modules to prepare                  0
+  New modules with an attributed native pass        0 / 8
+  Remaining new modules without a native pass       8
+  New candidate roots with a measured total         0 / 6
+  Roots in the full comparison including baseline   7
+
+The native comparison prints the remaining root count after each scan.
+The root count and the file count have different denominators. An old
+RadialCheck request failed during source checkout. It never reached the
+Lean build. None of the eight new modules was part of that earlier job.
+
+15.3 How to judge the next result
+
+First isolate the mathematics under +RHRed.RadialOrbitDirect:leanArts.
+The full comparison entry is +RHRed.ClosedPreleanCheck:leanArts. Each
+native result needs an exact source, package, target, worker, run, attempt,
+phase and exit code. The comparison must verify that the incumbent is
+the intended proof at that revision. If its count moves, use the newly
+measured same-run reference and explain any drift.
+
+If the direct arithmetic succeeds and the planner fails, keep the direct
+result separate from the missing comparison. If a replacement proof is
+larger, retain the previous root and inspect the new exclusive dependencies.
+If a candidate wins on compound nodes, compare complete uncompressed
+exports before reporting an exact ERC reduction. Record the statement,
+axioms and source identity alongside both counts.
+
+The decisive unresolved questions are whether the combined orbit proof
+elaborates, how much of its supporting graph is shared, and whether it
+saves enough after folding to beat the incumbent. No open shell bound
+needs to be assumed to run that experiment.
+
+
+16. SOURCE AND EVIDENCE INDEX
+
+16.1 DAI background
+
+  DAI/URH_WX_NATIVE.md at 34f01776468238659684840e84be55b0dc38d37d
+  DAI/URH_WX_LEAN_PASS_INDEX.json
+  DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §79 and the supplier register
+  DAI/B-Tier.txt, §§116–117, including the character-field correction
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md, §§7–9
+  DAI/AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt, BX-64 through BX-70
+  DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt, §29
+
+The finite character identities used here are also described in NIST DLMF
+§27.8, https://dlmf.nist.gov/27.8 . For cyclotomic Frobenius see
+https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf#page=37 .
+The proof of the particular three-scale calculation is in §§10–11 above.
+
+16.2 Local source map
+
+  rh-red/README.md                  Earlier measured comparisons
+  rh-red/Arithmetic.txt             Twist budgets and dependency cuts
+  rh-red/B-Tier.txt                 Separate Möbius and prime-square route
+  rh-red/CLOSED_PRELEAN.md          Eight-module guide for this experiment
+  rh-red/RHCriterion.lean           FixedPrimeBound and reflection
+  rh-red/RHInterchange.lean         Original arithmetic application
+
+Within rh-red/RHRed/ the main references are
+
+  Rewrite, Reduce, Compare          Rewrites, graph cost and proof exchanges
+  Ladder, Combined, FitCheck        Substitutions and the eight-batch replay
+  Projection, FactorialStep         Two exact mathematical replacements
+  AnalyticDescent, LargeDescent     Repeated expansion and separate folds
+  TransferDescent, ThickTransfer    Folded control and density comparison
+  Finite, RadialShell               Sampling arguments and their premises
+  Radial, RadialCheck               First finite kernel and attempted comparison
+  FitAudit, MeanPair, FitBudget,
+  FitRoute                          Costs and separate twist obligations
+
+The eight files in §14 contain the later closed experiment. Their source
+snapshot includes 5b3a6d84116506b8e7f163c04f74535430deff70 for Radial
+and cb13623d1e87b2cb44b2c614cba2c39c5be93adc for RadialShell.
+
+The compact arithmetic estimate is at
+  LeanCutout/CompilePackets/RemoteAHVR/upstream/RHNative/CompactPrimeError.lean
+
+The compact source directory for the remaining references is
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/
+
+  New/Data/Different.lean                  Place action and class counts
+  New/Data/AdmissibleData.lean             Scales, nominal weights and primeSum
+  New/Data/Magnitudes.lean                 Classes of thick places and size bounds
+  New/Endgame/PrimeError.lean              Weighted sums and meromorphic transform
+  New/Endgame/ShortAndEnough.lean          Original remainder and height bounds
+  New/Endgame/OneSidedCriterion.lean       Choice of twist and second window
+  Lib/Analytic/Landau/PolarLandau.lean     IsPolar and its one-sided test
+
+16.3 Historical work receipts
+
+The following job links require access to the private scheduler. They are
+provided to distinguish earlier native results from the new pre-Lean source.
+Each link has only the scope of its own checked revision.
+
+  DAI pre-Lean inventory, Worker 1, 5a48577965
+  https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353
+
+  DAI extension, Worker 2, 32785d4522
+  https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804
+
+  DAI joint closure, Worker 1, d6e885347e
+  https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192
+
+  DAI block check, Worker 2, 9f8d633527
+  https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694
+
+  +RHRed:leanArts, Leaner-02, projectedRH comparison
+  f69695f1ddb77f9ebf18c1a96d356a485b5d1889
+  https://github.com/randogelist/test/actions/runs/50577162418
+
+  +RHRed.AnalyticDescent:leanArts, Leaner-02, attempt 1, build exit 0
+  cd1f0d9f880d521b0a89a6f3dd9c7aa0fcb03d8c
+  https://github.com/randogelist/test/actions/runs/50571491369/job/156044306974
+
+  +RHRed.LargeDescent:leanArts, Leaner-02, attempt 1, build exit 0
+  8f7f08a69d120b458e81d0bfc41a64c262a434e8
+  https://github.com/randogelist/test/actions/runs/50573788912/job/156051526791
+
+  +RHRed.TransferDescent:leanArts, Leaner-02, attempt 1, build exit 0
+  dea46fa8ae53d64bb8c4274e818d9ce746b26eb0
+  https://github.com/randogelist/test/actions/runs/50577955752/job/156064537443
+
+  +RHRed.RadialCheck:leanArts, Leaner-04, checkout failure, git exit 128
+  5b3a6d84116506b8e7f163c04f74535430deff70
+  https://github.com/randogelist/test/actions/runs/50579314514/job/156068750164
+
+16.4 Decision to carry forward
+
+For an arithmetic saving, first establish that the exact finite substitution
+survives the closed proof comparison. The radial identity supplies the two
+weights. The Galois orbit count combines them. The old height argument
+supplies the inequality. The complex analytic criterion then consumes the
+same arithmetic statement as before. This is the route that meets the
+request for unconditional candidates at the level of proposed source.
+
+The fourth-power prime-only test remains a separate research problem.
+Its possible value is a different route to cancellation, conditional on
+a proof of (H). It receives no credit in the current size comparison.
