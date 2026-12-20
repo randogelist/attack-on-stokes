@@ -28,16 +28,17 @@ input, test a literal full cyclotomic product at just the object's
 conductor. The seven-field record alone needs no selected companions.
 The distinction holds even for one nonprincipal character.
 
-**Sections 10–12.** The uncompiled [power target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PowerCheck.lean)
+**Sections 10–12.** The [power target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PowerCheck.lean)
 allows every cyclotomic subfield. A quadratic character modulo 5 needs
 two slots where a full level would need four. Section 12 gives a second
 paper proof of necessity over $\mathbb Q$ using the simple pole.
 
-**Sections 13–14.** The uncompiled [classification target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassificationCheck.lean)
+**Sections 13–14.** The [classification target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassificationCheck.lean)
 uses only the first trace at each prime to treat arbitrary target
 fields for Dirichlet lists. It recovers the field up to isomorphism,
 gives a finite test for a proposed list and makes the power test
 necessary for *every* literal provider under a Dirichlet model.
+[Worker 2](URH_WX_NATIVE.md) checked both targets via `URHWXExtensionCheck` at `32785d4522`.
 
 **Sections 15–18.** The uncompiled [block target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
 allows one selected object to represent several Dirichlet factors.
@@ -781,7 +782,7 @@ fixes each reduction. Hence it fixes each conjugate. It also fixes
 $B$ since $p$ splits there. Thus it fixes $N$, and $p$ splits
 completely in $N$.
 
-**From splitting to degree, in the [pole draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Pole.lean).**
+**From splitting to degree, in the [pole argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Pole.lean).**
 If $[N:B]\ge2$, at every nonexceptional prime of residue degree one
 in $B$, the field $N$ has at least twice as many degree-one primes.
 This bounds the square of the local factor of $B$ by that of $N$ for
@@ -907,7 +908,7 @@ functions.
 
 Now fix an individual Dirichlet model `M` of $H$. For a selected
 object $L$, let $a$ be the order of its primitive character. In the
-[classification draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Classification.lean)
+[classification proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Classification.lean)
 `M.length_iff L` keeps the proposed length and the occurrence of $L$.
 Every successful list forces `M.PowerReady L`, and $a$ divides its
 length. When that test passes, `M.least L` attains the minimum $a$

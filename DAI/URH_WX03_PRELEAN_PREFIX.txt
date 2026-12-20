@@ -6,8 +6,8 @@ Original   Native work pass for URHWX03Check at 94bebf100d.
 Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extension  Worker 1 checked URHWX03ConductorCheck via URHWXPreleanCheck at 46b0812e33.
-           URHWX03PowerCheck is separate prepared source.
-           URHWX03ClassificationCheck is a separate PreLean target.
+           Worker 2 checked URHWX03PowerCheck and URHWX03ClassificationCheck
+           via URHWXExtensionCheck at 32785d4522.
 Latest     URHWX03BlockCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
@@ -246,8 +246,8 @@ have a separate check target. The joint check included this target.
     DownwardProviders.classField to WX05.selected_shared_of_orders.
     The other inputs, including the Grand bounds, remain explicit.
 
-Subfields and powers, uncompiled
---------------------------------
+Subfields and powers
+--------------------
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03PowerCheck:leanArts
 
@@ -298,8 +298,8 @@ only to the source revisions listed in URH_WX_NATIVE.md.
     literal reading and zero cover have separate declarations. No
     selected labelling, closure law or general residual list is inferred.
 
-Arbitrary target fields for Dirichlet lists, uncompiled
---------------------------------------------------------
+Arbitrary target fields for Dirichlet lists
+--------------------------------------------
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03ClassificationCheck:leanArts
 

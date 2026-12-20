@@ -24,15 +24,15 @@ establish the hypotheses for the actual objects or give other proofs
 for those they miss. These are paper results only.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN.md
 
-Prepared source
----------------
+Checked source
+--------------
 
 WX05.selected_readout_of_right takes ResidualRight. Objects without
 strip zeros use the unit Euler product. Each other object needs a
 matched pole-cleared Euler continuation, the exact orders on Re s = 1,
 a positive conductor and shifted gamma factors. Give the sampled
 functional equation and finite log growth in 1/2 ≤ Re s < 2 for the
-uncorrected completed function. The draft pairs the boundary factors,
+uncorrected completed function. The proof pairs the boundary factors,
 fills the removable values and glues the entire completion. The
 exterior and vertical-strip estimates give the circle growth bound.
 
@@ -41,7 +41,7 @@ root. WX05.selected_readout_of_growth still accepts a matched completion,
 the Euler continuation and subquadratic log growth on a sequence of
 circles centered at 1/2.
 
-The draft derives the full disk limit by removing the zeros in a
+The proof derives the full disk limit by removing the zeros in a
 smaller closed disk. EulerMatch.all_compact gives the critical trace
 on every continuous compactly supported test. selected_root_of_growth
 passes h5 and retains h7 on these same sequences. selected_h7_iff
@@ -51,7 +51,8 @@ WX05.selected_readout_of_euler still accepts the disk limit directly.
 Worker 1 checked this application via URHWXPreleanCheck at 46b0812e33.
 For signed products, Completion.diskLimit_of_signed derives this limit
 from a cleared product identity and the formulas for the factors.
-The right-half-plane, growth and signed-product drafts are PreLean.
+Worker 2 checked the right-half-plane, growth and signed-product
+proofs via URHWXExtensionCheck at 32785d4522.
 
 For WX-I05 alone, WX05.selected_reflection_of_samples uses just a
 strip match and a sampled equation on each marked object.
@@ -163,7 +164,7 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX05Products.lean  FullFormula.cancel and diskLimit_of_signed
   URHWX05Twist.lean  Effect of a quadratic unit on the full reading
   URHWX05Growth.lean  selected_readout_of_growth and selected_h7_iff
-  URHWX05GrowthCheck.lean  selected_root_of_growth and pending probes
+  URHWX05GrowthCheck.lean  selected_root_of_growth and probes
   URHWX05Removal.lean  fill_equal_order at common zeros
   URHWX05Overlap.lean  StripMatch.reflect_of_samples
   URHWX05Glue.lean  RightData.completion
@@ -172,7 +173,7 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX05Arch.lean  GammaData.controlled and EulerMatch.withGamma
   URHWX05Standard.lean  Paired corrections and StandardData.circle
   URHWX05Right.lean  selected_readout_of_right, selected_reflection_of_samples
-  URHWX05RightCheck.lean  selected_root_of_right and pending probes
+  URHWX05RightCheck.lean  selected_root_of_right and probes
 
 Revision 4 readout and reflection contracts
 https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L910-L928

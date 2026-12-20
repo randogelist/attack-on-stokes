@@ -1,6 +1,6 @@
 # WX-06 / WX-I06 · One even reading and exact pole subtraction
 
-**PreLean pass 4.** This is draft Lean source for [register revision 8](URH_CONDITIONAL_CLOSURE_B-TIER.txt), especially §§44, 59 and 65.2. The [check target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PolarCheck.lean) has no native receipt in this pass. The seven selected suppliers remain open.
+**PreLean pass 4.** The Lean source takes its tests from [register revision 8](URH_CONDITIONAL_CLOSURE_B-TIER.txt), especially §§44, 59 and 65.2. The [check target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PolarCheck.lean) passed the [Worker 2 check](URH_WX_NATIVE.md) via `URHWXExtensionCheck` at `32785d4522`. The seven selected suppliers remain open.
 
 **[Pass 5 · One-sided real prefixes](URH_WX06_PREFIX_PRELEAN.md)** prepares the positivity argument for (65.1) and the weighted variant at the same sampled identity. The discussion below records the earlier even-reading route.
 

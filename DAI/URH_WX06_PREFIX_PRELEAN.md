@@ -1,6 +1,6 @@
 # WX-06 / WX-I06 · A one-sided test on prime prefixes
 
-**PreLean pass 5, BX-42.** [The source target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixCheck.lean) is a draft. It has no Lean receipt in this pass. The implication is conditional on the original sampled identity and a bound for every residual datum. The seven selected suppliers remain open.
+**PreLean pass 5, BX-42.** [The source target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06PrefixCheck.lean) passed the [Worker 2 check](URH_WX_NATIVE.md) via `URHWXExtensionCheck` at `32785d4522`. The implication is conditional on the original sampled identity and a bound for every residual datum. The seven selected suppliers remain open.
 
 ## 1. What the arithmetic argument has to give
 
@@ -14,7 +14,7 @@ $$
 1. Give `MellinMatch` for the actual regularization $F=P.\mathrm{continuation.regularized}(d)$ and this $E$. The existing `ResidualProbes.of_center` accepts `EulerCenter` and `SampleCorrection` for the same samples.
 2. Prove one of the following bounds for every $\varepsilon>0$. Constants and cutoffs can depend on the datum and on $\varepsilon$.
 
-| Test | Required inequality or series | Energy conclusion in the draft |
+| Test | Required inequality or series | Energy conclusion in Lean |
 | --- | --- | --- |
 | `Lower` | $T_N\ge -C_\varepsilon N^{1/2+\varepsilon}$ for all sufficiently large $N$ | `ResidualProbes.lower_estimate` |
 | `WeightedLower` | $\sum_{N\ge 2}\max(-T_N,0)N^{-3/2-\varepsilon}<\infty$ | `ResidualProbes.weighted_estimate` |

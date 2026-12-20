@@ -104,7 +104,7 @@ limits. For these two statistics, ordered agreement is equivalent
 to RH. Xi.at_index requires a separate match of the marked zeros
 at the proposed principal index. No such index is supplied here.
 
-All three targets are prepared source only. The selected products,
+Worker 2 checked the three targets at 32785d4522. The selected products,
 their growth bounds and the selected comparisons remain open.
 
 PreLean for character products
@@ -141,7 +141,7 @@ of its marks or GrandInput.other with a separate product and order
 bound. selected_model_h4_mixed uses the constructed statistic.
 selected_h4_mixed needs SelectedMatch at every g for the existing aG.
 selected_mixed_budget_iff passes the resulting readings to WX-06.
-The two character targets are uncompiled. The selected assignment
+The same run covered both character targets. The selected assignment
 and comparisons are open.
 
 Exact Lean goal

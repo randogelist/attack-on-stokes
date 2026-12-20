@@ -21,8 +21,8 @@ Without the shared lifts, selected_mean_h2 and selected_residue_h2
 allow a different list of labels at every length or right-hand
 sample. Each label needs a class model. A normalized combination of
 the coefficient means or scaled right values must stay away from
-zero along a subsequence. The selected data remain open. All seven
-section 11 modules are uncompiled PreLean.
+zero along a subsequence. The selected data remain open. Worker 2 checked
+all seven section 11 modules via URHWXExtensionCheck at 32785d4522.
 
 Section 10 of the note gives WX02.ClassTest.selected_class_h2. For
 each represented K supply a selected label with an ordinary ideal-class
@@ -40,7 +40,7 @@ The alternatives selected_packet_h2 and selected_list_h2 use a
 nonzero total character trace or arbitrarily accurate class fits
 from one fixed finite list per field. For the WX-01 lifts, shared_products
 derives S.Products with one factor using the same coefficients.
-The seven section 10 modules are uncompiled PreLean. Proving the
+The same run covered all seven section 10 modules. Proving the
 selected arithmetic hypotheses remains open.
 
 Section 9 of the note gives WX02.Prefix.moments_iff. Enumerate the

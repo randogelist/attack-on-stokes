@@ -2,7 +2,7 @@ URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
 Status    First target passed at 94d15bd5d9. Targets 2 and 3 passed via URHWXPreleanCheck at 46b0812e33.
-          Targets 4 and 5 are separate prepared sources.
+          Worker 2 checked targets 4 and 5 via URHWXExtensionCheck at 32785d4522.
           Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
@@ -301,16 +301,16 @@ continuation, arithmetic matches and remaining providers are open.
 Fourth PreLean pass    One even reading and exact pole subtraction
 -------------------------------------------------------------------
 
-Source only. No native build or axiom output for this target.
+Worker 2 checked URHWX06PolarCheck at 32785d4522. See DAI/URH_WX_NATIVE.md.
 Guide      DAI/URH_WX06_EVEN_PRELEAN.md
 Register   Revision 8, sections 44, 59 and 65.2
 Target     +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06PolarCheck:leanArts
 
 This pass adds 23 modules and generalizes URHWX06Sample.lean while
-preserving mellinMatch_of_center. The 24 files contain 98 public
-theorems including that existing declaration, 27 type queries and
-100 axiom queries covering those theorems and two new constructors.
-Imported queries and future worker output are separate counts.
+preserving mellinMatch_of_center. The 24 files contain 27 type queries and 100 axiom queries. These cover
+97 public theorems, two constructors and the private lemma
+nonzero_of_frequent_ode in URHWX06Even.lean.
+Imported queries and worker output are separate counts.
 
 Sampled route
   URHWX06Reflect, RealSeries, Even, EvenImage
@@ -356,12 +356,12 @@ Fifth PreLean pass    A one-sided real prefix average
 Register   Revision 8 §65.2, BX-42
 Guide      DAI/URH_WX06_PREFIX_PRELEAN.md
 Target     +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06PrefixCheck:leanArts
-Evidence   Prepared source only. No Lean receipt for this target.
+Evidence   Worker 2 checked URHWX06PrefixCheck at 32785d4522. See DAI/URH_WX_NATIVE.md.
 
 Use ResidualProbes P I Lower with the same M for the real prefix
 and the sampled identity. The alternative WeightedLower controls
 the weighted negative part alone. Both imply the existing energy
-estimate in the draft. Neither assumes initial summability.
+estimate. Neither assumes initial summability.
 
 Read in dependency order, adding URHWX06 to each module stem.
 
@@ -387,5 +387,5 @@ identity and arithmetic estimates are still inputs.
 
 The 13 new modules contain 48 public and 20 private theorems, 24
 type queries and 70 axiom queries covering those theorems plus two
-constructors. These are counts of source commands. No supplier count
-or native evidence changes in this pass.
+constructors. These counts describe source commands. The native check
+leaves the supplier obligations open.

@@ -1,6 +1,7 @@
 # Selected URH · Native Lean checks
 
-Worker 1 (`leaner-e-01`) built these conditional results with Lean 4.33.0.
+Worker 1 (`leaner-e-01`) and Worker 2 (`leaner-e-02`) built these conditional
+results with Lean 4.33.0. Worker 2 handled the WX extension check below.
 Each linked job records build exit 0 on attempt 1 for the source in its row.
 The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4932) remain open.
 
@@ -33,6 +34,7 @@ The request and job links require access to the private scheduler.
 | `URHWXGrandEstimates` | [`b488944bc3`](https://github.com/randogelist/attack-on-stokes/commit/b488944bc3ced61f180c2c0287f80e287c5813ac) | [Request](https://github.com/randogelist/test/blob/5ebbb43ac8a09df3e35064bb97092469505f04fb/requests/dai-anchors-wxgrandestimates-b488944bc3-e01.json) · [Job 156003396182](https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182) | 14 | 4 |
 | `URHWXPreleanCheck` | [`46b0812e33`](https://github.com/randogelist/attack-on-stokes/commit/46b0812e33fff5675babe7517092fe90aee802da) | [Request](https://github.com/randogelist/test/blob/bf18273614e8a2c5bd7c3c8c28347c382fa4334d/requests/dai-anchors-wxprelean-46b0812e33-e01.json) · [Job 156014584542](https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542) | 53 | 21 |
 | `URHWXPreleanCheck` | [`5a48577965`](https://github.com/randogelist/attack-on-stokes/commit/5a4857796513b4f7b2fbec31eacd380cbb06f55a) | [Request](https://github.com/randogelist/test/blob/4a7a6cef9363f543246d4883fa507d8c28417fa7/requests/dai-anchors-wxprelean-5a48577965-e01.json) · [Job 156015850353](https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353) | 31 | 14 |
+| `URHWXExtensionCheck` | [`32785d4522`](https://github.com/randogelist/attack-on-stokes/commit/32785d45222a2a0a7cebfc407810febda4772cca) | [Request](https://github.com/randogelist/test/blob/712d56043684c9e8a2cd08a121ef845327085222/requests/dai-anchors-wxext-32785d4522-e02.json) · [Job 156038601804](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) | 61 | 18 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -108,6 +110,36 @@ the 238 and count shared WX-04 imports once.
 | WX-04 characters and principal example | `URHWXGrandNewton`, `URHWXGrandPrincipal` | 19 |
 | WX-05 growth | `URHWX05GrowthCheck` | 12 |
 | WX-06 polar products | `URHWX06PolarCheck` | 23 |
+
+## Worker 2 · WX-02 through WX-06
+
+The [extension check](https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXExtensionCheck.lean)
+at `32785d4522` checked all 119 modules that were outside the earlier
+238 at [`86c8e6df70`](https://github.com/randogelist/attack-on-stokes/commit/86c8e6df7009aa9105347be7d1f898d46be6a801).
+The two graphs together cover all 357 names in that inventory.
+The earlier 238 URH source files were unchanged. The new graph has
+338 URH modules including the joint target and 218 shared imports.
+
+| Extension | Entry points | New modules | Axiom queries |
+| --- | --- | ---: | ---: |
+| WX-02 | `URHWXDedekindClassEndpoints` | 14 | 94 |
+| WX-03 | `URHWX03ClassificationCheck` | 21 | 79 |
+| WX-04 | `URHWXGrandNewton`, `URHWXGrandPrincipal` | 19 | 63 |
+| WX-05 | `URHWX05RightCheck` | 29 | 182 |
+| WX-06 | `URHWX06PolarCheck`, `URHWX06PrefixCheck` | 36 | 170 |
+
+The final job reused cached dependencies and rebuilt five modules.
+It emitted 79 reports. Across the eight submissions, each of the 588
+query locations matched an axiom report from a successfully built module
+with unchanged URH source and imports at the passing revision. Of these
+reports, 507 list the three standard axioms and 81 also list the family
+axiom. None lists `sorryAx`. These counts exclude reports from modules
+that failed to compile. Only the final job passed the entire target.
+
+In WX-06, `#print axioms applies` referred to a word in a comment.
+The corrected query checks `nonzero_of_frequent_ode` where that private
+lemma is defined. The 133 type queries are separate from the axiom counts.
+The selected-family hypotheses remain explicit.
 
 ## What the checks establish
 

@@ -47,16 +47,16 @@ alone, selected_record M needs no companions but uses the auxiliary
 reading of Section 37.1. The selected model M remains open.
 
 Sections 10–12 and URHWX03PowerCheck extend the literal construction
-to every subgroup of the characters at a positive level. This source
-is uncompiled. For a mixed family, powerProduct takes OutsidePowers H.
+to every subgroup of the characters at a positive level. Worker 2
+checked URHWX03PowerCheck at 32785d4522. For a mixed family, powerProduct takes OutsidePowers H.
 Only objects without a singleton or represented Dirichlet powers need
 a further list. For individual Dirichlet presentations M, selected_powers
 uses ∀ L, M.PowerReady L. Its literal count is the character order,
 minimal among all subgroup targets. Abelian.quadratic exhibits the
 two-slot case modulo 5 that no complete level can handle.
 
-Sections 13–14 and URHWX03ClassificationCheck add uncompiled source
-for arbitrary target fields when the factors have Dirichlet labels.
+The same run checked URHWX03ClassificationCheck for sections 13–14,
+covering arbitrary target fields when the factors have Dirichlet labels.
 The first prime traces force the target into a cyclotomic field and
 recover it up to rational isomorphism. The minimum now ranges over
 all literal targets. M.literal_iff_ready makes ∀ L, M.PowerReady L

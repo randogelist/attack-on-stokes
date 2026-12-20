@@ -34,13 +34,14 @@ separate direct route for finite poles. See DAI/URH_WX06_EVEN_PRELEAN.md.
 For the latter supply the Euler law near 3, pole match, continuation
 and selected transfer. One even reading needs initial summability.
 With both readings the source derives it. URHWX06PolarCheck includes
-selected_grand_sparse_of_mixed_poles. Native verification is pending.
+selected_grand_sparse_of_mixed_poles. Worker 2 checked this target at 32785d4522.
 
 Pass 5 prepares the one-sided average (65.1) and its weighted variant.
 For each residual datum give the original MellinMatch and bound the
 negative part of the same real prefix. Use lower_centered_iff for the
-1-k/N prime weights. See DAI/URH_WX06_PREFIX_PRELEAN.md and the draft
-selected_grand_sparse_of_lower in URHWX06PrefixCheck.
+1-k/N prime weights. See DAI/URH_WX06_PREFIX_PRELEAN.md and
+selected_grand_sparse_of_lower in URHWX06PrefixCheck. The same run
+checked this target.
 
 The independent bound and actual selected data remain open.
 The paper proof in sections 2–4 has no Lean verification. The separate

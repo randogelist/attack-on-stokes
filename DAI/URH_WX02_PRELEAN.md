@@ -13,11 +13,11 @@ finitely many exact circle integrals per stage. The [same run](URH_WX_NATIVE.md)
 checked all six modules for §9.
 Section 10 gives a finite test for standards known to come from
 ordinary ideal-class characters. It uses a strict inequality at a
-field-dependent cutoff. Its seven modules are uncompiled PreLean.
+field-dependent cutoff. [Worker 2](URH_WX_NATIVE.md) checked all seven modules at `32785d4522`.
 Section 11 lets the labels vary with the sample. For the shared WX-01
 lifts it reduces the test for triviality to a root of the completion
-polynomial at $1/2$, under a Grand exclusion at 1. Its seven modules
-are uncompiled PreLean.
+polynomial at $1/2$, under a Grand exclusion at 1. The same run
+checked its seven modules via `URHWXExtensionCheck`.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -930,7 +930,7 @@ row using the continuation itself as standard. This route demands
 more of the witness than the pointwise zero cover, which permits a
 different label at each zero.
 
-| Uncompiled PreLean source in `WX02.ClassTest` | Main declarations |
+| Lean source in `WX02.ClassTest` | Main declarations |
 |---|---|
 | [URHWXDedekindClassGap.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassGap.lean) | `weighted_gap` and `traceTotal_ne_zero_iff` |
 | [URHWXDedekindMinkowski.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindMinkowski.lean) | `representative`, `partial_gap` and `finite_iff` |
@@ -1082,7 +1082,7 @@ $f(x)$ has a finite limit exactly when $B(1)\ne0$. Hence failure
 of a finite left limit detects the same trivial row. This uses
 only strip values of $f$. The right limit in (11) uses $V$.
 
-| Uncompiled PreLean source in `WX02.ClassTest` | Main declarations |
+| Lean source in `WX02.ClassTest` | Main declarations |
 |---|---|
 | [URHWXDedekindClassFits.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassFits.lean) | `finite_characters`, `fits_iff_member` and `approx_iff_member` |
 | [URHWXDedekindClassMean.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean) | `countIn_tendsto`, `mean_tendsto`, `scaled_tendsto` and `mainTerm_ne_zero_iff` |

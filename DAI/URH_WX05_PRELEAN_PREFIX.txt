@@ -3,7 +3,8 @@ URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 
 Status     Worker 1 checked steps 1–10 via URHWXCheck at a776f38708.
            Steps 11–20 passed via URHWXPreleanCheck at 46b0812e33.
-           Steps 21–49 are separate PreLean drafts. Both suppliers remain open.
+           Worker 2 checked steps 21–49 via URHWXExtensionCheck at 32785d4522.
+           Both suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
 Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, retained H-05 and §31
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -436,8 +437,8 @@ Module order and checks
    of the two limiting readings. Uses steps 19 and 29.
 
 32. URHWX05GrowthCheck.lean
-   selected_root_of_growth and pending #check and #print axioms commands.
-   Imports steps 20, 30 and 31. The future target in package OZDI_asym is
+   selected_root_of_growth and the #check and #print axioms commands.
+   Imports steps 20, 30 and 31. The target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05GrowthCheck:leanArts
 
 33. URHWX05Removal.lean
@@ -496,8 +497,8 @@ Module order and checks
    selected_reflection_of_samples. Uses steps 31 and 47.
 
 49. URHWX05RightCheck.lean
-   selected_root_of_right and pending #check and #print axioms commands.
-   Imports steps 32 and 48. The future target in package OZDI_asym is
+   selected_root_of_right and the #check and #print axioms commands.
+   Imports steps 32 and 48. The target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05RightCheck:leanArts
 
 Evidence boundary
@@ -510,8 +511,7 @@ Worker 1 checked steps 11–20 via URHWXPreleanCheck at 46b0812e33.
 The growth target in steps 21–32 and the right-half-plane target
 in steps 33–49 are outside that build.
 
-Steps 33–49 are uncompiled PreLean source. No worker receipt or axiom
-output is claimed for the right-half-plane construction. Inspect the
-explicit arguments as well as any future axiom output. RHAX00_FAMILY_DATA
+Worker 2 checked both extensions at 32785d4522. See DAI/URH_WX_NATIVE.md.
+Inspect the explicit arguments as well as the axiom output. RHAX00_FAMILY_DATA
 supplies no arithmetic realization. The Artin examples of §6 remain
 on paper. WX-05, WX-I05, WX-07 and universal RH remain open.

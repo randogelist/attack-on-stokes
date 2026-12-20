@@ -1047,8 +1047,8 @@ Current gap:
   DAI/URH_WX03_PRELEAN_PREFIX.txt records the check of WX03.selected_root_with_wx03 at 94bebf100d. Each residual object still needs a cyclic or trace list of selected factors for this construction.
   WX03.selected_root_outside_levels, checked at a776f38708, uses literal lists only beyond singletons and complete Dirichlet levels.
   With an actual DirichletModel M, WX03.selected_root_literal (checked at 46b0812e33) needs M.OtherFields and WX03.selected_root_labels uses the auxiliary reading of BX-18. No such model is assumed in the register.
-  WX03.selected_root_outside_powers takes OutsidePowers H for a mixed family. WX03.selected_root_powers uses M and representation of all primitive powers with full labels. Both retain d.val and are uncompiled.
-  WX03.selected_root_tables takes M and a passing finite list containing each object. Under M, WX03.selected_literal_iff_ready makes the power test necessary for every literal provider. This PreLean extension remains uncompiled and supplies neither M nor the lists.
+  WX03.selected_root_outside_powers takes OutsidePowers H for a mixed family. WX03.selected_root_powers uses M and representation of all primitive powers with full labels. Both retain d.val. Worker 2 checked them at 32785d4522.
+  WX03.selected_root_tables takes M and a passing finite list containing each object. Under M, WX03.selected_literal_iff_ready makes the power test necessary for every literal provider. The same check covered this extension. It supplies neither M nor the lists.
   WX03.selected_root_blocks allows a finite Dirichlet product per object, with all its factors kept together. For a BlockModel M the literal test M.Supply is equivalent to MixedSupply H. WX03.selected_root_block_record takes M alone with the auxiliary reading of BX-18. These are uncompiled PreLean applications.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
@@ -1075,9 +1075,9 @@ Current gap:
   URHWXGrandEstimates.lean prepares selected_model_h4_of_euler from LocalEuler, Completion.Growth and qualitative Clusters. It derives the anchor limits, tail bound and root convergence rate. selected_h4_of_euler also needs TestMatch. Worker 1 checked the extension at b488944bc3.
   URHWXGrandCounts.lean prepares selected_model_h4_of_growth by constructing Clusters from compact convergence with multiplicities. selected_h4_of_growth still needs TestMatch. The per-object completion, Euler data, LocalEuler, growth and selected match remain open. Worker 1 checked this extension at 46b0812e33.
   URHWXGrandArithmetic.lean prepares selected_model_h4_of_products from Completed and OrderBound per object. It derives LocalEuler and the full prime-power slope. selected_h4_of_products also requires SelectedMatch, allowing a fixed-test bias that vanishes with the support radius.
-  URHWXGrandXi.lean prepares Xi.readout for the literal nontrivial zeta zeros. URHWXGrandPrincipal.lean uses the existing principal moment limits to reduce agreement of the two ordered readings to RH in both directions. These sources are uncompiled. The example supplies no selected index or family-wide realization.
+  URHWXGrandXi.lean prepares Xi.readout for the literal nontrivial zeta zeros. URHWXGrandPrincipal.lean uses the existing principal moment limits to reduce agreement of the two ordered readings to RH in both directions. Worker 2 checked these sources at 32785d4522. The example supplies no selected index or family-wide realization.
   URHWXGrandCharacters.lean prepares Primitive.readout at every conductor and imaginary shift, with growth from the two Hurwitz kernel pairs. CharacterPresentation adds multiplicities and both readings over a finite list. Primitive.sparse_iff relates the remaining bound for all primitive translates to DIRICHLET_GRH.
-  URHWXGrandNewton.lean adds recognition by bounded degree and initial local powers. selected_h4_mixed requires a character presentation or another completed product with order control at each g, plus SelectedMatch for the existing statistic. The assignments and comparisons remain open. Both targets are uncompiled.
+  URHWXGrandNewton.lean adds recognition by bounded degree and initial local powers. selected_h4_mixed requires a character presentation or another completed product with order control at each g, plus SelectedMatch for the existing statistic. The assignments and comparisons remain open. The same run checked both targets.
 WX -> BX exit criterion:
   Complete paper construction of all six AxisReadout fields for every Grand object. A structure declaration alone does not close this entry.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -1099,7 +1099,7 @@ Direct source index:
 Current gap:
   No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
   DAI/URH_WX05_PRELEAN.md derives all six fields from a matched Euler expansion and analytic hypotheses. Section 6 covers Artin L-functions holomorphic on the strip, including sums of monomial representations. The selected identifications remain open.
-  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_motivic_readout, checked at a776f38708, and WX05.selected_readout_of_euler, checked at 46b0812e33. The PreLean extension WX05.selected_readout_of_right builds the completion and derives circle growth from a matched Euler continuation, boundary orders, archimedean parameters, sampled reflection and a half-band estimate. WX05.selected_readout_of_growth then derives both limits. Completion.diskLimit_of_signed also accepts cleared product data. The realization for selected objects with a strip zero remains open.
+  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_motivic_readout, checked at a776f38708, and WX05.selected_readout_of_euler, checked at 46b0812e33. WX05.selected_readout_of_right (checked at 32785d4522) builds the completion and derives circle growth from a matched Euler continuation, boundary orders, archimedean parameters, sampled reflection and a half-band estimate. WX05.selected_readout_of_growth then derives both limits. Completion.diskLimit_of_signed also accepts cleared product data. The realization for selected objects with a strip zero remains open.
 WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -1124,7 +1124,7 @@ Current gap:
   Sections 7–8 prepare the fixed-disk equivalence from LocalEuler. WX06.selected_urh_iff_order_windows also assumes the three downward providers and the signed-order cases for all motives. Worker 1 checked this second target at 46b0812e33.
   DAI/URH_WX06_PROBES_PRELEAN.md gives the discrete BX-31..BX-33 route. WX06.selected_grand_sparse_of_probes replays h6 on the WX-04 readings given the matched residual probes, continuation and selected image. The same check covered this third target.
   Pass 4 prepares selected_grand_sparse_of_poles and selected_grand_sparse_of_mixed_poles with the original h6 quantifiers. The direct route uses the continued product and the selected right-zero transfer. See DAI/URH_WX06_EVEN_PRELEAN.md.
-  Pass 5 prepares selected_grand_sparse_of_lower and selected_grand_sparse_of_weighted from the same h4 and image transfer with the prefix tests of BX-42. Source only. See DAI/URH_WX06_PREFIX_PRELEAN.md.
+  Pass 5 prepares selected_grand_sparse_of_lower and selected_grand_sparse_of_weighted from the same h4 and image transfer with the prefix tests of BX-42. Worker 2 checked the conditional implications for passes 4 and 5 at 32785d4522. See DAI/URH_WX06_PREFIX_PRELEAN.md.
 WX -> BX exit criterion:
   Complete paper derivation of the exact bound at unbounded anchors, or a proved sufficient quantitative estimate. Under AxisReadout alone, O(1/B), liminf <=1, or 1+o(1) alone is insufficient. AXL-09/12 supply reciprocal-error and signed-mean alternatives; DL-09 has stronger reflected-pair variants.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4982,8 +4982,8 @@ Available composition:
   Section 7 of that note indexes URHWXDedekindBoxes, checked at ea608b24f7. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
   Section 8 gives WX02.Tower.selected_reduced_h2, checked at 46b0812e33. It requires Diagonal and ResidualBoxes for selectedFamilies.hecke. Both estimates remain open.
   Section 9 gives WX02.Prefix.selected_moment_h2, checked at 46b0812e33. One list of selected labels must satisfy the exact circle moments for each of arbitrarily long prefixes of represented continuations.
-  Section 10 gives uncompiled PreLean WX02.ClassTest.selected_class_h2. It requires a selected ordinary ideal-class standard passing the finite Minkowski test for each represented field, with strip omissions allowed. For the fixed WX-01 lifts, Shared S suffices for S.Products with one factor.
-  Section 11 gives uncompiled PreLean WX02.ClassTest.selected_point_h2. For the WX-01 lifts, PolynomialRows S requires an ordinary ideal-class model and a clearing polynomial root at 1/2 per represented field. GrandImage.no_right or h4 with h6 supplies NoOne. The independent selected_mean_h2 permits varying labels.
+  Section 10 gives WX02.ClassTest.selected_class_h2, checked at 32785d4522. It requires a selected ordinary ideal-class standard passing the finite Minkowski test for each represented field, with strip omissions allowed. For the fixed WX-01 lifts, Shared S suffices for S.Products with one factor.
+  Section 11 gives WX02.ClassTest.selected_point_h2, checked at 32785d4522. For the WX-01 lifts, PolynomialRows S requires an ordinary ideal-class model and a clearing polynomial root at 1/2 per represented field. GrandImage.no_right or h4 with h6 supplies NoOne. The independent selected_mean_h2 permits varying labels.
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.
@@ -5002,8 +5002,8 @@ Available composition:
   DAI/URH_WX03_PRELEAN_PREFIX.txt maps WX03.mixedProduct to both checked roots under MixedSupply selectedFamilies.finiteHecke.
   Section 7 of DAI/URH_WX03_PRELEAN.md and URHWX03RationalCheck (checked at a776f38708) add WX03.remainingProduct under OutsideLevels. The separate WX03.selected_shared_cover implements Section 37.2 without filling classField.
   Sections 8–9 and URHWX03ConductorCheck prepare the two Section 51 applications under individual Dirichlet labels M. WX03.selected_orders_literal asks for M.OtherFields after the conductor test. WX03.selected_orders_labels uses the record of Section 37.1. Worker 1 checked these applications at 46b0812e33.
-  Sections 10–12 and URHWX03PowerCheck extend the literal route to every cyclotomic subfield. WX03.selected_orders_outside_powers takes OutsidePowers H. WX03.selected_orders_powers takes M and ∀ L, M.PowerReady L. It fixes the count at the primitive character order. The source is uncompiled.
-  Sections 13–14 and URHWX03ClassificationCheck use the first prime traces and Pole.descent for arbitrary target fields. Under M the count is least over all literal providers. WX03.selected_orders_tables takes M and M.Tables, equivalent under M to representation of all primitive powers with full labels. This uncompiled source leaves both selected inputs open.
+  Sections 10–12 and URHWX03PowerCheck extend the literal route to every cyclotomic subfield. WX03.selected_orders_outside_powers takes OutsidePowers H. WX03.selected_orders_powers takes M and ∀ L, M.PowerReady L. It fixes the count at the primitive character order. Worker 2 checked this extension at 32785d4522.
+  Sections 13–14 and URHWX03ClassificationCheck use the first prime traces and Pole.descent for arbitrary target fields. Under M the count is least over all literal providers. WX03.selected_orders_tables takes M and M.Tables, equivalent under M to representation of all primitive powers with full labels. The same run covered this extension. Both selected inputs remain open.
   Sections 15–18 and URHWX03BlockCheck use a BlockModel M with a finite Dirichlet product per object. WX03.selected_orders_blocks takes M.Supply, equivalent to M.Stages. WX03.selected_mixed_of_stages derives the joint MixedSupply input, used in WX03.selected_joint_stages. The finite search at each level uses whole selected objects. WX03.selected_orders_block_record needs M alone for the auxiliary reading. The model and the literal companion data remain open. This source is uncompiled.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
@@ -5036,7 +5036,7 @@ Available composition:
   An actual motivic AxisReadout/CenteredDivisor, or a direct selected reflection theorem.
   DAI/URH_WX05_PRELEAN.md sections 1 and 5 give an equivalent comparison on finite strip grids and its prime-power version. Sections 6–7 give reflection from positive Artin orders or a matching strip functional equation.
   BX-15 gives the fixed-threshold version of the exact grid test. BX-17 gives reflection for marks matching positive signed Artin orders and a separate descent under off-line detection.
-  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_reflection_of_threshold and WX05.selected_shared_of_orders, checked at a776f38708. The PreLean draft WX05.selected_reflection_of_samples also accepts a strip match with a sampled equation on the same object. The selected-family inputs remain open.
+  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_reflection_of_threshold and WX05.selected_shared_of_orders, checked at a776f38708. WX05.selected_reflection_of_samples (checked at 32785d4522) also accepts a strip match with a sampled equation on the same object. The selected-family inputs remain open.
 Dependencies: RI-01, RI-02, BX-15, BX-17, J-08
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
@@ -5054,7 +5054,7 @@ Available composition:
   W13 includes URHWX06FiniteCheck and checks the disk nonvanishing criterion, the analytic unit and positive-product implications, and the fixed-disk test. The selected model, matches and estimates remain inputs.
   W13 prints WX06.GrandImage.of_probes in URHWX06ProbeCheck from two subpower readings and a sampled Mellin identity at the center. The character route takes reconstruction and a separate arithmetic match. See DAI/URH_WX06_PROBES_PRELEAN.md for the two sampling estimates and their evidence status.
   URHWX06PolarCheck prepares the single-object even-reading consequence of §65.2 at ResidualProbes, plus finite-pole constructors. WX06.GrandImage.of_even returns the existing radius field. Source indexed in DAI/URH_WX06_EVEN_PRELEAN.md.
-  URHWX06PrefixCheck prepares (65.2) with the original MellinMatch, plus its weighted negative-part variant. Apply WX06.ResidualProbes.lower_estimate or weighted_estimate, then use the corresponding GrandImage constructor. No native receipt for this target. See DAI/URH_WX06_PREFIX_PRELEAN.md.
+  URHWX06PrefixCheck prepares (65.2) with the original MellinMatch, plus its weighted negative-part variant. Apply WX06.ResidualProbes.lower_estimate or weighted_estimate, then use the corresponding GrandImage constructor. Worker 2 checked URHWX06PolarCheck and URHWX06PrefixCheck at 32785d4522. See DAI/URH_WX06_PREFIX_PRELEAN.md.
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
   BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
   BX-31..BX-35 supply conditional alternatives via literal fixed AHVRPNT readings, a matched upper envelope or (56.2). See Section 57.1 for the remaining arithmetic identification.
@@ -8815,7 +8815,7 @@ Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d2486
 
 STRENGTH_BX_RECORD BX-42
 Title: The sampled Mellin identity needs just a one-sided prefix average
-Status: Conditional paper proof and PreLean draft in URHWX06PrefixCheck, no native receipt for that target
+Status: Conditional paper proof and Lean implication in URHWX06PrefixCheck, checked at 32785d4522
 Dependencies: N-03..N-05, N-12, N-17, N-28..N-32, positivity in BX-39
 
 The current source asks for ResidualProbes P I TwoReadings. Its
@@ -9431,8 +9431,8 @@ D100 halfBound_of_probe is a printed analytic ingredient. W13 covers
 the two-reading construction. It gives no receipt here for the
 single even-test composite GrandImage.of_even in URHWX06PolarCheck,
 or for BX-42, the one-sided Lower condition of Section 65.2. The
-latter has a paper derivation and a later URHWX06PrefixCheck draft.
-The lower and weighted prefix versions are outside these 18 receipts.
+latter has a paper derivation and a later URHWX06PrefixCheck proof.
+The lower and weighted prefix versions are outside these 18 receipts. Worker 2 checked both modules separately via URHWXExtensionCheck at 32785d4522. See DAI/URH_WX_NATIVE.md.
 Proving (65.1) or an alternative on the selected residual data is
 an additional mathematical task.
 The historical source notes below refer to their respective pins.
