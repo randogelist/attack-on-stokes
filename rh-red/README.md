@@ -10,9 +10,13 @@ The worker reported only `propext`, `Classical.choice` and `Quot.sound`.
 This is a reduction of the existing compact proof. Independent certification
 and exact LeanExport counts remain separate.
 
-The [closed radial and Galois candidates](CLOSED_PRELEAN.md) have a separate
-pre-Lean target. These sources have no new native result and do not change
-the default comparison.
+The [closed radial and Galois comparison](CLOSED_PRELEAN.md) passed on
+Leaner 7 with seven roots. A separate [Worker 4 export](../DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt)
+measured **93,815,520 records** for `RHRed.RadialCheck.radialRH`, 2,189
+fewer than the control. That proof was outside both comparisons above.
+The opt-in [URH receiver comparison](urh-receiver/README.md) includes
+all eight proofs and charges only the additional dependencies of each
+application when ranking them within a receiver.
 
 ## Measured results
 

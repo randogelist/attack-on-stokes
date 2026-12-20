@@ -1,9 +1,26 @@
 # Closed radial and Galois candidates
 
-**Pre-Lean source · 20 December 2026.** The target is the unmodified
-`_root_.RiemannHypothesis`. Each proposed proof supplies its arithmetic
-input. No fourth-power shell bound occurs among the premises. Native
-elaboration, the generated proofs and their sizes are unverified.
+**Native work check · 20 December 2026.** [Leaner 7](https://github.com/randogelist/test/actions/runs/50583697624/job/156082270519)
+finished [e5ceac92a](https://github.com/randogelist/attack-on-stokes/commit/e5ceac92a3bac8182b596ee1b7c1b0e40bddeb78)
+with exit code 0. The eight modules contain 507 lines. All seven roots
+have the same closed type `_root_.RiemannHypothesis` and the same three
+reported axioms `propext`, `Classical.choice` and `Quot.sound`.
+No fourth-power shell bound occurs among their premises.
+
+| Root | Compound nodes |
+|---|---:|
+| `RHRed.TransferDescent.bestRH` | 140,382,834 |
+| `RHRed.ClosedTrials.Factorial.closedRH` | 140,400,161 |
+| `RHRed.ClosedTrials.Radial.closedRH` | 140,413,336 |
+| `RHRed.ClosedTrials.Orbit.closedRH` | 140,434,131 |
+| `RHRed.ClosedTrials.Projection.closedRH` | 140,441,781 |
+| `RHRed.ClosedTrials.joined` | 142,864,838 |
+| `RHRed.RadialOrbit.closedRH` | 144,141,436 |
+
+The incumbent won this comparison. The separate Worker 4 proof
+`RHRed.RadialCheck.radialRH` uses 140,379,878 nodes. The
+[URH package](urh-receiver/README.md) includes it as the eighth supplier.
+Each reported count belongs to its own revision and target.
 
 ## Entry points
 
