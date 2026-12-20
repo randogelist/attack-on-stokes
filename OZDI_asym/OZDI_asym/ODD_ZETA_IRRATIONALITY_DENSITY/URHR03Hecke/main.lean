@@ -17,9 +17,45 @@ namespace Secondgen.Admission.OddURH.R03
 
 open LanglandsAssembly TheEndOfRH TheEndOfRH.RHAxioms Infrastructure SplitPNT
 
+/-- The rational model is the zero-shift part of the translated one.
+No new match between an arbitrary family and the rationals is assumed. -/
+theorem rational_to_translated {H : StripLFamily} (p : O04.GL1Model H rational) :
+    O04.GL1Model H translated := by
+  intro L
+  obtain ⟨d,hd⟩ := (rational_model_iff H).mp p L
+  refine ⟨(), ⟨(d, 0), rfl⟩, ?_⟩
+  change WX01.OmitsFactors (H.value L) (fun s => d.value (WX01.twistPoint 0 s))
+  simpa only [WX01.twistPoint, Complex.ofReal_zero, zero_mul, add_zero] using hd
+
+theorem common_models (q : ℕ) [NeZero q] :
+    O04.GL1Model WX01.twistedCharacters translated ∧
+    O04.GL1Model (characterFamily q) translated :=
+  ⟨translated_model, rational_to_translated (character_model q)⟩
+
 theorem concrete_pair (G : LanglandsFamily) (q : ℕ) [NeZero q] :
     Sector WX01.twistedCharacters G ∧ Sector (characterFamily q) G :=
-  ⟨translated_sector G, character_sector q G⟩
+  O04.hecke_pair (common_models q).1 (common_models q).2 translated_gl1
+
+/-- Agreement along any set accumulating inside the strip suffices for
+a product of translates. Each character may already be imprimitive.
+The translated principal poles remain outside the open strip. -/
+theorem presented_of_samples {H : StripLFamily} (L : H.Object) {n : ℕ}
+    (T : Fin n → WX01.DirichletTwist)
+    (h : WX03.StripMatch (H.value L) (fun s => ∏ i, (T i).value s)) :
+    Presented (H.value L) := by
+  obtain ⟨z, hz, he⟩ := h
+  have ho : IsOpen {s : ℂ | InCriticalStrip s} :=
+    (isOpen_lt continuous_const Complex.continuous_re).inter
+      (isOpen_lt Complex.continuous_re continuous_const)
+  have hc : IsPreconnected {s : ℂ | InCriticalStrip s} :=
+    ((convex_halfSpace_re_gt 0).inter (convex_halfSpace_re_lt 1)).isPreconnected
+  have hp : DifferentiableOn ℂ (fun s => ∏ i, (T i).value s)
+      {s | InCriticalStrip s} :=
+    DifferentiableOn.fun_finsetProd fun i _ => WX01.twistedCharacters.holomorphic (T i)
+  refine ⟨n, T, WX01.OmitsFactors.of_eq ?_⟩
+  intro s hs
+  exact ((H.holomorphic L).analyticOnNhd ho).eqOn_of_preconnected_of_frequently_eq
+    (hp.analyticOnNhd ho) hc hz he (show s ∈ {s : ℂ | InCriticalStrip s} from hs)
 
 theorem primitive_class_field (G : LanglandsFamily) :
     Sector WX03.Cyclotomic.primitiveSector G :=
@@ -72,6 +108,19 @@ theorem URH_iff_remainders (hd : REPRESENTED_DEDEKIND_RH literalDedekindFamily)
     UNIVERSAL_RH selectedUniversal ↔
       (remainder selectedFamilies.hecke).RH ∧ (remainder selectedFamilies.finiteHecke).RH :=
   canonical_iff_remainders selectedFamilies hd g m
+
+/-- An arithmetic presentation of every selected row would settle both
+Hecke sectors outright. The hypotheses here are value identities. -/
+theorem URH_of_presented_hecke
+    (hd : REPRESENTED_DEDEKIND_RH literalDedekindFamily)
+    (g : GrandData selectedFamilies.grand)
+    (h : ∀ L, Presented (selectedFamilies.hecke.value L))
+    (f : ∀ L, Presented (selectedFamilies.finiteHecke.value L))
+    (m : Sector selectedFamilies.motivic selectedFamilies.grand) :
+    UNIVERSAL_RH selectedUniversal :=
+  universal_of_literal selectedFamilies hd g
+    (sector_of_presented (H := selectedFamilies.hecke) selectedFamilies.grand h)
+    (sector_of_presented (H := selectedFamilies.finiteHecke) selectedFamilies.grand f) m
 
 theorem URH_of_six_remainders (data : TowerBackground T) (prime : CX_PNT_SPLIT_FOURTH T)
     (g : GrandData selectedFamilies.grand)
@@ -137,7 +186,10 @@ theorem URH_of_cofinal_remainders
 #print axioms primitive_misses_point
 #print axioms single_grand
 #print axioms strict_for_single
+#print axioms rational_to_translated
+#print axioms common_models
 #print axioms concrete_pair
+#print axioms presented_of_samples
 #print axioms primitive_class_field
 #print axioms empty_of_presented
 #print axioms no_twists_remaining
@@ -148,6 +200,7 @@ theorem URH_of_cofinal_remainders
 #print axioms O04_of_remainder
 #print axioms O05_of_remainder
 #print axioms URH_iff_remainders
+#print axioms URH_of_presented_hecke
 #print axioms URH_of_six_remainders
 #print axioms URH_of_cofinal_remainders
 
