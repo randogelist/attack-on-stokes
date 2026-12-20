@@ -105,11 +105,11 @@ private theorem product_reciprocal {y : ℝ} (hy : 6 ≤ y) {k : ℕ} (hk : k �
   refine quotient_estimate hy hk (N := fun z => c * f z * g z) ?_ ?_ hd ?_
   · exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hc fl) gl
   · calc
-      _ ≤ 32 * (4 * y) * (4 * y) := by gcongr <;> assumption
+      _ ≤ 32 * (4 * y) * (4 * y) := by gcongr
       _ ≤ _ := (le_add_of_nonneg_right (by positivity)).trans hm
   · refine (abs_add_le _ _).trans (le_trans ?_ hm)
     simp only [abs_mul, abs_of_pos hc0, abs_of_pos hf0, abs_of_pos hg0]
-    gcongr <;> assumption
+    gcongr
 
 theorem probeEven_reciprocal (y : ℝ) (hy : 6 ≤ y) :
     ∃ d : ℝ, HasDerivAt (fun z => (probeEven z)⁻¹) d y ∧

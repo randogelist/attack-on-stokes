@@ -53,11 +53,7 @@ theorem ResidualProbes.estimate (h : ResidualProbes P I TwoReadings) :
   intro d hd
   obtain ⟨M, h0, _, hm, hp, hn⟩ := h d hd
   have hz : centeredPrime S d M 0 = 0 := by
-    have empty : Finset.Icc 2 (0 : ℕ) = ∅ := by
-      ext n
-      simp only [Finset.mem_Icc, Finset.notMem_empty, iff_false]
-      omega
-    simp [centeredPrime, empty, h0]
+    simp [centeredPrime, h0]
   exact sparseEnergy_of_squareRootError P d hm (squareRootError_of_readings probeVariation hz hp hn)
 
 def GrandImage.of_probes (P : PrimeCayleyContinuationInputs S) (I : Set S.Datum)
