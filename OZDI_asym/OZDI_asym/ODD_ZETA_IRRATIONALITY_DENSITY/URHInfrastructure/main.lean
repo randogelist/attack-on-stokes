@@ -38,8 +38,9 @@ def Sector (H : StripLFamily) (G : LanglandsFamily) : Prop :=
 
 theorem Sector.line {H : StripLFamily} {G : LanglandsFamily} (data : Sector H G)
     (hg : GRAND_RH G) (hd : ALL_FIELD_DEDEKIND_RH) : UNIVERSAL_RH H.marked := by
-  rcases data with ⟨M⟩ | he | hz
-  · exact blocks_line M
+  rcases data with model | he | hz
+  · obtain ⟨M⟩ := model
+    exact blocks_line M
   · exact strip_line hg he
   · exact restrictRH ((WX03.cover_iff_other_zeros H).mpr hz)
       (ALL_FIELD_DEDEKIND_TO_LITERAL_FAMILY hd)

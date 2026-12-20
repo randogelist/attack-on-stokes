@@ -71,12 +71,14 @@ theorem strip_line (hg : GRAND_RH F) (R : Residual H F) : UNIVERSAL_RH H.marked 
       rw [InCriticalStrip, he]
       exact hs.1
     exact hn (he.symm.trans (literal_dirichlet_line d w ⟨hw', hw⟩))
-  rcases R L ho with ⟨M⟩ | hc | ⟨⟨E⟩, samples⟩
-  · obtain ⟨g, h⟩ := M.transfer (H.holomorphic L) (H.nonzero L) hs.1 hs.2
+  rcases R L ho with logLift | hc | ⟨eulerLift, samples⟩
+  · obtain ⟨M⟩ := logLift
+    obtain ⟨g, h⟩ := M.transfer (H.holomorphic L) (H.nonzero L) hs.1 hs.2
     exact hn (hg g s h)
   · obtain ⟨g, h⟩ := hc.transfer hs.1 hs.2
     exact hn (hg g s h)
-  · have line : ∀ t, H.marked.nontrivialZero L t → t.re = (1:ℝ)/2 := by
+  · obtain ⟨E⟩ := eulerLift
+    have line : ∀ t, H.marked.nontrivialZero L t → t.re = (1:ℝ)/2 := by
       apply (WX05.sampleTest_iff.mp samples).iff_no_right.mpr
       intro t ht hr
       obtain ⟨g, h⟩ := E.transfer ht.1 ht.2 (by decide) (by simpa using hr)

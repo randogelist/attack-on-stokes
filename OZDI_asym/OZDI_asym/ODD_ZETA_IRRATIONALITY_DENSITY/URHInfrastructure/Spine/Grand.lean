@@ -98,8 +98,9 @@ def ObjectTest (a : GrandReadout.Completed Z) : Prop :=
 
 theorem ObjectTest.line {a : GrandReadout.Completed Z} (h : ObjectTest a) :
     ∀ s, Z s → s.re = (1:ℝ)/2 := by
-  rcases h with ⟨P⟩ | he | hg | ⟨p, hp⟩
-  · exact (character_test P).line
+  rcases h with present | he | hg | ⟨p, hp⟩
+  · obtain ⟨P⟩ := present
+    exact (character_test P).line
   · exact right_branch_line a he
   · exact hg.line
   · exact lower_line a p hp
