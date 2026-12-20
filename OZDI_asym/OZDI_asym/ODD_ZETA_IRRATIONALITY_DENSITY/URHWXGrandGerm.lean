@@ -30,8 +30,8 @@ def GermBound (D : Completion Z) (E : EulerData) : Prop :=
 theorem EulerData.common_disk (E : EulerData) :
     ∃ r : ℝ, 0 < r ∧ ∀ X, DifferentiableOn ℂ (E.germ X) (ball 0 r) := by
   have hc : Tendsto (fun w : ℂ => 3 + w) (𝓝 0) (𝓝 3) := by
-    simpa only [id_eq, add_zero] using (continuous_const.add continuous_id :
-      Continuous (fun w : ℂ => 3 + w)).tendsto 0
+    have h : Continuous (fun w : ℂ => 3 + w) := by fun_prop
+    simpa only [add_zero] using h.tendsto 0
   have hd : ∀ᶠ w in 𝓝 (0 : ℂ), DifferentiableAt ℂ E.factor (3 + w) :=
     hc.eventually (Complex.analyticAt_iff_eventually_differentiableAt.mp E.analytic)
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hd
@@ -70,7 +70,7 @@ private theorem radius_cost {r : ℝ} (hr : 0 < r) :
   linarith
 
 theorem coefficient_cost {r : ℝ} (hr : 0 < r) :
-    ∀ᶠ X in atTop, Real.exp (-(Real.log (X : ℝ)) / 4) *
+    ∀ᶠ X : ℕ in atTop, Real.exp (-(Real.log (X : ℝ)) / 4) *
       (outerRadius X / r)^degree X ≤ (1/2 : ℝ)^degree X := by
   filter_upwards [radius_cost hr, eventually_ge_atTop 1] with X hx hX
   have h0 : 0 ≤ outerRadius X / r := by
@@ -116,8 +116,7 @@ theorem estimate (h : GermBound D E) :
   refine ⟨C, hC, ?_⟩
   filter_upwards [hc, coefficient_cost hr] with X hX hcost
   have hf : DiffContOnCl ℂ (E.germ X) (ball 0 r) :=
-    ((hd X).mono (closure_ball_subset_closedBall.trans
-      (closedBall_subset_ball hra))).diffContOnCl
+    (hd X).diffContOnCl_ball (closedBall_subset_ball hra)
   have h0 : AnalyticAt ℂ (E.germ X) 0 :=
     (hd X).analyticAt (ball_mem_nhds _ ha)
   have hb : ∀ w ∈ sphere (0 : ℂ) r,
