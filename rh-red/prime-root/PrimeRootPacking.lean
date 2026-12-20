@@ -124,12 +124,14 @@ private def usesOf (v : Expr) (size : Nat) : IO (Array (Name × List Level)) := 
   return ← used.get
 
 /-- A proof may be embedded only when all uses resolve to the same group
-with a single vector of universe arguments. Keep the dependencies of fixed declarations
-and of the types of retained theorems. The cap bounds kernel work per group. -/
+with a single vector of universe arguments. An untouched input (held) needs
+its original dependencies. A type or a definition being rebuilt needs only
+a named dependency (mixed), whose proof can still be reduced. The group
+size cap limits the cost of checking each combined theorem. -/
 private def plan (env : Environment) (s : Result) (root window : Name) :
     CoreM (Array Item) := do
   let mods := env.header.moduleNames.map fun m =>
-    [`New, `Lib, `RHNative, `RHCriterion, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
+    [`New, `Lib, `RHNative, `RHCriterion, `RHInterchange, `RHRed, `RHRedPrimeRoot, `Mathlib].any (·.isPrefixOf m)
   let allowed (n : Name) : Bool := match env.getModuleIdxFor? n with
     | some idx => mods[idx.toNat]!
     | none => (`RHRedPrimeRoot).isPrefixOf n
@@ -139,16 +141,26 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
   let mut mixed : NameHashSet := {}
   let mut weight : Std.HashMap Name Nat := {}
   let mut items : Array Item := #[]
-  let mut specialized := 0
+  let mut specialized : Nat := 0
+  let mut definitions : Nat := 0
   for n in s.order.reverse do
     let row := s.graph[n]!
     if held.contains n || !allowed n then
       for d in row.deps do held := held.insert d
       continue
+    -- Retain the definition's complete body. Redirect names only when
+    -- all its users can be rebuilt. Leave mutual and unsafe blocks fixed.
+    if let some (.defnInfo d) := env.find? n then
+      if (match d.safety with | .safe => true | _ => false) && d.all == [n] &&
+          !row.deps.contains n then
+        for dep in row.deps do mixed := mixed.insert dep
+        items := items.push ⟨n, false⟩
+        definitions := definitions + 1
+        continue
     let some (.thmInfo th) := env.find? n |
       for d in row.deps do held := held.insert d
       continue
-    if n != root && !owner.contains n then continue
+    if n != root && !owner.contains n && !mixed.contains n then continue
     let mut group := n
     if n != root && !mixed.contains n then
       if let some (g, us) := owner[n]? then
@@ -156,7 +168,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
           group := g
           if us != th.levelParams.map Level.param then specialized := specialized + 1
     if group == n then
-      for d in th.type.getUsedConstants do held := held.insert d
+      for d in th.type.getUsedConstants do mixed := mixed.insert d
     weight := weight.insert group ((weight[group]?).getD 0 + row.size)
     items := items.push ⟨n, group != n⟩
     -- If no dependency can change owner, there is no need to reopen the proof.
@@ -167,7 +179,7 @@ private def plan (env : Environment) (s : Result) (root window : Name) :
         if g != group || vs != us then mixed := mixed.insert d
       else
         owner := owner.insert d (group, us)
-  logInfo m!"PrimeRoot packing {items.size} theorems in {weight.size} groups, {specialized} specialized"
+  logInfo m!"PrimeRoot packing {items.size - definitions} theorems in {weight.size} groups, {specialized} specialized, {definitions} definitions eligible"
   return items.reverse
 
 /-- Keep substitutions small even before comparing the two DAGs. A value
@@ -259,6 +271,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   let mut saved := 0
   let mut shortened := 0
   let mut processed := 0
+  let mut copied : Nat := 0
   let mut graph := cache
   let mut pending : Array Name := #[]
   let mut pendingEnv := env
@@ -270,8 +283,19 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
       IO.println s!"PrimeRoot packing {processed}/{items.size}"
     processed := processed + 1
     let n := item.src
+    if let some (.defnInfo d) := env.find? n then
+      if cache[n]!.deps.any (fun dep => names.contains dep) then
+        let type := Rewrite.redirect names d.type
+        let value := Rewrite.redirect names d.value
+        if type != d.type || value != d.value then
+          let fresh := Name.num `RHRedPrimeRoot.Definition copied
+          addDecl (.defnDecl { d with name := fresh, type, value, all := [fresh] })
+          names := names.insert n fresh
+          copied := copied + 1
+      continue
     let th ← proofAt env n
-    let key := (th.levelParams, th.type)
+    let type := Rewrite.redirect names th.type
+    let key := (th.levelParams, type)
     if n != root && !th.type.isConstOf `RiemannHypothesis then
       if let some prev := first[key]? then
         if let some packed := embedded[prev]? then
@@ -303,13 +327,13 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
     if item.embed then
       embedded := embedded.insert n (th.levelParams, value)
       continue
-    if n != root && value.equal th.value then continue
+    if n != root && type == th.type && value.equal th.value then continue
     let fresh := if n == root then dest else Name.num `RHRedPrimeRoot.Part names.size
     -- Only schedule the actual kernel checks asynchronously. Preparing the
     -- next proof uses the immutable input environment and the same renames.
     let t₁ ← IO.monoMsNow
     withOptions (Elab.async.set · true) do
-      addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+      addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
     batch := batch.push fresh
     if batch.size >= 8 || n == root then
       -- Up to two batches can be in flight. Inspect the first while the
@@ -328,7 +352,7 @@ private def build (env : Environment) (items : Array Item) (root dest : Name)
   unless names[root]? == some dest do throwError "Missing packed proof"
   logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
-  logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
+  logInfo m!"PrimeRoot embedded {embedded.size} proofs and redirected {names.size - copied} theorems and {copied} definitions"
   return graph
 
 /-- Keep the original allowlist check and reuse each result for set equality. -/
