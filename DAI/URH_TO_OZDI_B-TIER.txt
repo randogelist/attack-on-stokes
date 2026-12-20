@@ -531,11 +531,15 @@ Therefore the P-functional annihilation condition is equivalent to
 
   Relation(P) -> G_P(2*r)=0 for every r>=0,
 
-and, by the identity theorem for the Dirichlet series in its
-half-plane of convergence, the stronger convenient sufficient
-condition is
+A stronger convenient sufficient condition (not a consequence
+of discrete sampling by the identity theorem) is
 
   Relation(P) -> G_P(s)=0 for every Re(s)>1.
+
+Indeed, this half-plane identity implies all the sampled equalities.
+Conversely, the values G_P(2*r)=0 at the discrete sequence 2*r do
+not alone imply G_P is identically zero on a half-plane: those sample
+points have no finite accumulation point there.
 
 The latter is exactly the relation-sensitive P-gradient moment
 annihilation used by the PNT-DAI receiver.
