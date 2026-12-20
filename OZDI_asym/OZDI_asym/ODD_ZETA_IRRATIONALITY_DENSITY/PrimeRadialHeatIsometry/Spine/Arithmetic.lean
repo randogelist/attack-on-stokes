@@ -76,12 +76,13 @@ private def jetTerm (p : Nat.Primes) (z : ℂ) (n : ℕ) (s : ℂ) : ℂ :=
 
 private theorem jet_step (p : Nat.Primes) (z : ℂ) (n : ℕ) (s : ℂ) :
     HasDerivAt (jetTerm p z n) (jetTerm p z (n + 1) s) s := by
-  have h := (((hasDerivAt_id' s).neg.mul_const
+  have hneg : HasDerivAt (fun u : ℂ => -u) (-1) s := (hasDerivAt_id' s).neg
+  have h := ((hneg.mul_const
     (Real.log (p.val : ℝ) : ℂ)).cexp).const_mul
     (z * (Real.log (p.val : ℝ) : ℂ) * (-(Real.log (p.val : ℝ) : ℂ)) ^ n)
   refine h.congr_deriv ?_
   unfold jetTerm
-  rw [pow_succ]
+  simp only [pow_succ]
   ring
 
 private theorem dirichlet_jet (p : Fin d → Nat.Primes) (c : Fin d → ℂ) (n : ℕ) :
@@ -106,7 +107,7 @@ private theorem weight_at_three (p : Nat.Primes) :
   have hr : weight p = Real.log (p.val : ℝ) *
       Real.exp (-(3 : ℝ) * Real.log (p.val : ℝ)) := by
     rw [weight, show -(3 : ℝ) * Real.log (p.val : ℝ) =
-        -((3 : ℕ) * Real.log (p.val : ℝ)) by norm_num <;> ring,
+        -((3 : ℕ) * Real.log (p.val : ℝ)) by norm_num,
       Real.exp_neg, Real.exp_nat_mul, Real.exp_log (prime_cast_pos p), div_eq_mul_inv]
   rw [hr, Complex.ofReal_mul, Complex.ofReal_exp, Complex.ofReal_mul,
     Complex.ofReal_neg, Complex.ofReal_ofNat]

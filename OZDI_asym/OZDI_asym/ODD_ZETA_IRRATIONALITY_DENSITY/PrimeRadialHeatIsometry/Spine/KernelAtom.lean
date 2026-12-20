@@ -38,7 +38,9 @@ theorem atom_pair_integral (q j : ℕ) :
       refine setIntegral_congr_fun measurableSet_Ioi ?_
       intro t ht
       have ht' : 0 < t := ht
-      change atom q t * atom j t / t = _
+      change atom q t * atom j t / t =
+        ((2 : ℝ) ^ (q + j) / (((q + 1).factorial : ℝ) * ((j + 1).factorial : ℝ))) *
+          (t ^ (q + j + 1) * Real.exp (-(2 * t)))
       apply (div_eq_iff ht'.ne').mpr
       unfold atom
       rw [div_mul_div_comm, show -(2 * t) = -t + -t by ring, Real.exp_add,
@@ -80,7 +82,6 @@ private theorem pois_overlap (x : ℝ) (j N : ℕ) (hj : j ≤ N) :
     ring
   rw [he]
   refine h.congr_fun fun q => ?_
-  change pois x q * overlap q j = _
   rw [overlap_eq q j N hj, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   ring
