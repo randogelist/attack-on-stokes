@@ -77,7 +77,7 @@ private theorem interval_parity (ht : t ∈ family m J) (hlt : l ⊆ t) :
     rw [if_neg he, Finset.prod_const, show (1:ℝ) + -1 = 0 by norm_num,
       zero_pow (Finset.card_pos.mpr hn).ne', mul_zero]
 
-private theorem inner_cancel (ht : t ∈ family m J) (l : Finset ℕ) :
+theorem inner_cancel (ht : t ∈ family m J) (l : Finset ℕ) :
     (∑ s ∈ family m J, if l ⊆ s ∧ s ⊆ t then paritySign s else 0) =
       if t = l then paritySign l else 0 := by
   by_cases hlt : l ⊆ t
