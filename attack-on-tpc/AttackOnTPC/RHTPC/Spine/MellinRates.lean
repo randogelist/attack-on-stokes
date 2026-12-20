@@ -42,7 +42,8 @@ private theorem scale_gap {x A : ℝ} (hx : 0 < x) (hA : 0 < A)
 private theorem ratio_eventually {a b : ℝ} (ha : 0 < a) (hab : a < b) (D : ℝ) :
     ∀ᶠ k : ℕ in atTop, D * a^k < b^k := by
   have h : 1 < b / a := (one_lt_div ha).2 hab
-  filter_upwards [(tendsto_pow_atTop h).eventually (eventually_gt_atTop D)] with k hk
+  filter_upwards [(tendsto_pow_atTop_atTop_of_one_lt h).eventually (eventually_gt_atTop D)] with k hk
+  change D < (b/a)^k at hk
   rw [div_pow] at hk
   exact (lt_div_iff₀ (pow_pos ha k)).mp hk
 
