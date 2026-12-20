@@ -14,6 +14,10 @@ checked all six modules for §9.
 Section 10 gives a finite test for standards known to come from
 ordinary ideal-class characters. It uses a strict inequality at a
 field-dependent cutoff. Its seven modules are uncompiled PreLean.
+Section 11 lets the labels vary with the sample. For the shared WX-01
+lifts it reduces the test for triviality to a root of the completion
+polynomial at $1/2$, under a Grand exclusion at 1. Its seven modules
+are uncompiled PreLean.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -945,3 +949,156 @@ gives `S.Products` with one factor. `selected_shared_of_classes`
 still takes the WX-03 outside levels, Grand reflection and image,
 and motivic order cases. The abstract selected data supply neither
 the class models nor the estimates. WX-02 and WX-I02 remain open.
+
+## 11. Moving labels and the completion polynomial at one half
+
+For a represented field $K$, consider standards from the ordinary
+ideal-class sector of §10. There are two ways to find a trivial row
+without computing $B$ or $h$.
+
+* With independent rows, look for a coefficient mean or a scaled
+  right-hand value that stays away from zero along a subsequence.
+  The label can change at every reading.
+* With the fixed WX-01 lifts, inspect the polynomial of the actual
+  lift. If its associated Grand object has no mark at 1, the standard
+  is trivial exactly when the polynomial vanishes at $1/2$.
+
+Both statements require an arithmetic model of the standard. Neither
+supplies the missing selected labels.
+
+### The common limit
+
+Fix one row with coefficients $a$ and standard $V$. The hypothesis
+`Approx K a` in (10) is equivalent to `Member K a` even before
+testing (9). The group of class characters is finite. One fitted
+character recurs at unbounded lengths. For fixed $n>0$ its coefficient
+error is bounded by $n^2 e_N$ along these lengths, so it vanishes.
+This works for any nonnegative $e_N\to0$. Exact membership gives
+zero error at every length.
+
+For the recovered character $\chi$ put
+
+$$
+M_N(a)=\frac{1}{N}\sum_{n=1}^N a(n),\qquad R_x(V)=(x-1)V(x),\quad x>1.
+$$
+
+Let $A_C(N)$ count nonzero integral ideals in class $C$ of norm at
+most $N$. Grouping by norm and then by class gives
+$N M_N(a)=\sum_C A_C(N)\chi(C)$. The
+[ideal counting theorem](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.lean)
+gives the same limit $c_K$ for $A_C(N)/N$ in every class.
+The [Abel limit for Dirichlet series](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/SumCoeff.lean)
+applies by absolute convergence on the right. Thus
+
+$$
+\lim_{N\to\infty} M_N(a)=\lim_{x\downarrow1} R_x(V)
+=c_K\sum_C\chi(C)
+=\begin{cases}
+\operatorname{Res}_{s=1}\zeta_K(s) & \chi=1,\\
+0 & \chi\ne1 .
+\end{cases}
+\tag{11}
+$$
+
+Here the residue denotes the positive right limit in the
+[class number formula](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/DedekindZeta.lean).
+For the trivial character the standard agrees with the ideal-counting
+series on the right. No value at the singular point is used.
+
+### Changing the list at every reading
+
+For each represented $K$ choose $\varepsilon>0$. At arbitrarily large
+$N$ let a finite list of rows $r_i$ over $K$ and complex weights
+$w_i$ satisfy
+
+$$
+\sum_i |w_i|\le1,\qquad
+\left|\sum_i w_i M_N(a_i)\right|\ge\varepsilon.
+\tag{12}
+$$
+
+This is `Means H`. The alternative `Residues H` uses $R_x(V_i)$
+at real $x$ arbitrarily close to 1 from above. Single rows with
+weight one are allowed. Each contributing row must have its **own**
+arbitrarily accurate fits (10). The number of rows, the actual
+labels and the weights may vary without a fixed finite pool.
+
+The triangle inequality gives an entry of modulus at least
+$\varepsilon/2$ at each success. Some character recurs along these
+successes. All rows with this character have identical readings at
+the same argument. Equation (11) forces the recurring character to
+be trivial. Take any actual row that supplied it. Conversely a
+trivial row works by itself for every sufficiently late reading.
+Thus each test is equivalent to `Supply H` and gives one label
+working at every mark of the represented continuation.
+
+**Why one fit per label fails.** At length $N$ change only coefficient
+$N+1$ of the ideal counts by adding one. This gives a perfect fit
+through $N$ and the correct mean at $N$. For $N\ge B$ it passes (9)
+but has no class model by `checked_iff`. This is a counterexample
+at the coefficient level. It makes no claim that such sequences
+occur among selected labels.
+
+### A single polynomial evaluation on the shared lifts
+
+Use the [WX-01 lifts](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean) `S` over the
+fixed Grand adapter `G`. For a label $L$ write $g=S.\mathrm{datum}(L)$,
+$W=(G.\mathrm{data}(g)).F$ and $p$ for its clearing polynomial.
+The [gamma data](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHGamma.lean) also give a scale $a$ and
+shifts $\mu_k$ with nonnegative real parts. Write
+
+$$
+B(s)=p(s-1/2),\qquad
+T(s)=W(s-1/2)e^{-a(s-1/2)}
+\prod_k\Gamma_{\mathbb R}(s+\mu_k)^{-1}.
+$$
+
+Here $B(s)$ denotes the shifted polynomial. The reciprocal gamma
+factors are entire. The [WX-01 comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHecke.lean)
+identifies the series on a right half-plane. The identity theorem
+then gives $T=BV$ off the one possible exceptional point of $V$ on
+$\Re s=1$. In particular the identity holds in the strip and on
+the right.
+
+If $g$ has no Grand mark at 1, the adapter's `no_extra_zeros`
+forces $W(1/2)\ne0$ because the center of 1 is $1/2$. Every removed
+factor is nonzero there, so $T(1)\ne0$. Let $c$ denote (11).
+Taking right limits gives
+
+$$
+B(1)c=0,\qquad B(1)=0\ \Longrightarrow\ T(1)=B'(1)c.
+\tag{13}
+$$
+
+The second identity uses $B(x)/(x-1)$ as a difference quotient.
+Consequently $p(1/2)=0$ exactly when $\chi=1$, and that root must
+be simple. The nonvanishing hypothesis matters. An extra polynomial
+factor could otherwise vanish in both $T$ and $B$.
+
+There is an equivalent test on the raw selected function $f$.
+The finite omission formula gives $f=V U$ in the strip with $U$
+continuous and $U(1)\ne0$. From $TU=Bf$ along real $x\uparrow1$,
+$f(x)$ has a finite limit exactly when $B(1)\ne0$. Hence failure
+of a finite left limit detects the same trivial row. This uses
+only strip values of $f$. The right limit in (11) uses $V$.
+
+| Uncompiled PreLean source in `WX02.ClassTest` | Main declarations |
+|---|---|
+| [URHWXDedekindClassFits.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassFits.lean) | `finite_characters`, `fits_iff_member` and `approx_iff_member` |
+| [URHWXDedekindClassMean.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean) | `countIn_tendsto`, `mean_tendsto`, `scaled_tendsto` and `mainTerm_ne_zero_iff` |
+| [URHWXDedekindClassMoving.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMoving.lean) | `combined_iff`, `detected_iff`, `means_iff` and `residues_iff` |
+| [URHWXDedekindClassBoundary.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassBoundary.lean) | `Boundary.first_order`, `Boundary.finiteLeft_iff` and `Row.pass_iff_zero` |
+| [URHWXDedekindClassGamma.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassGamma.lean) | `cleared_identity`, `liftBoundary` and `derivative_formula` |
+| [URHWXDedekindClassPoint.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassPoint.lean) | `point_iff`, `point_simple`, `polynomial_iff_shared` and `left_iff_shared` |
+| [URHWXDedekindClassEndpoints.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassEndpoints.lean) | `one_fit_fails`, `selected_mean_h2`, `selected_residue_h2`, `selected_point_h2` and `selected_left_h2` |
+
+**Selected inputs.** `selected_mean_root` changes only the second
+cover input. For the fixed lifts, `PolynomialRows S` requires one
+actual label per represented field with class fits and a polynomial
+root at $1/2$. `LeftRows S` uses the left limit test instead.
+`selected_point_root` obtains `NoOne` from the Grand readout and
+sparse budget via [`sparse_iff_no_right`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXRight.lean).
+`selected_shared_of_points` obtains it directly from
+[`GrandImage.no_right`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean) before constructing
+the covers. The separate WX-03, reflection and motivic inputs remain
+explicit. The selected rows and their arithmetic models remain open.

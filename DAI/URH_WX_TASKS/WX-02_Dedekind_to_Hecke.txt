@@ -8,6 +8,22 @@ trivial-character sector already constructed in Lean.
 Pre-Lean result
 ---------------
 
+Section 11 of the note gives WX02.ClassTest.selected_point_h2 for the
+fixed WX-01 lifts. For each represented field find a label whose
+standard admits arbitrarily accurate ideal-class fits and whose
+completion polynomial vanishes at 1/2. Under NoOne this is equivalent
+to the shared test in section 10. The alternative selected_left_h2
+uses failure of a finite real limit from inside the strip at 1.
+The Grand readout with its sparse budget or GrandImage.no_right
+supplies NoOne independently of either cover.
+
+Without the shared lifts, selected_mean_h2 and selected_residue_h2
+allow a different list of labels at every length or right-hand
+sample. Each label needs a class model. A normalized combination of
+the coefficient means or scaled right values must stay away from
+zero along a subsequence. The selected data remain open. All seven
+section 11 modules are uncompiled PreLean.
+
 Section 10 of the note gives WX02.ClassTest.selected_class_h2. For
 each represented K supply a selected label with an ordinary ideal-class
 standard and the strip omission formula. Let B be the integer Minkowski
@@ -179,6 +195,13 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXDedekindClassModel.lean  WX02.ClassTest.supply_iff and packets_iff
   URHWXDedekindClassApprox.lean  WX02.ClassTest.approx_iff and lists_iff
   URHWXDedekindClassCheck.lean  WX02.ClassTest.selected_class_h2 and selected_class_root
+  URHWXDedekindClassFits.lean  WX02.ClassTest.fits_iff_member and approx_iff_member
+  URHWXDedekindClassMean.lean  WX02.ClassTest.mean_tendsto and scaled_tendsto
+  URHWXDedekindClassMoving.lean  WX02.ClassTest.means_iff and residues_iff
+  URHWXDedekindClassBoundary.lean  WX02.ClassTest.Boundary.first_order and finiteLeft_iff
+  URHWXDedekindClassGamma.lean  WX02.ClassTest.cleared_identity and derivative_formula
+  URHWXDedekindClassPoint.lean  WX02.ClassTest.point_iff and polynomial_iff_shared
+  URHWXDedekindClassEndpoints.lean  WX02.ClassTest.selected_point_h2 and selected_mean_h2
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 
