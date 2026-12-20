@@ -6,16 +6,26 @@ separate batched experiment compares two closed theorem statements.
 
 ## Ordinary prime powers at squares
 
-[PrimeShortcut.lean](RHRed/PrimeShortcut.lean) works at modulus one. Its
+[PrimeBase.lean](RHRed/PrimeBase.lean) works at modulus one. Its
 remaining input is one constant K ≥ 0 such that, for every integer n ≥ 1,
 
     n⁴/2 − K n³ ≤ ∑_{0 ≤ j ≤ n²} (n² − j) Λ(j).
 
-Here Λ is the von Mangoldt function. Given this inequality, monotonicity
-extends the estimate to all integers N with error at most (K + 2) N √N.
-The project identity `log_product_eq_sum` converts the sum to a finite
-product. Its integrated deficit estimate supplies a bounded primitive at
-an exponent strictly between 1/2 and the real part of a putative zero.
+Here Λ is the von Mangoldt function. The following two theorems have
+the identical statement `PrimeSquareLower → RiemannHypothesis`.
+
+* [`fromPrimeSquares`](RHRed/PrimeShortcut.lean) uses monotonicity to
+  extend the bound to all integers N with error at most (K + 2) N √N.
+  The project identity `log_product_eq_sum` converts the sum to a finite
+  product. The integrated deficit then gives a normalized rate for primes
+  which is converted back to a bound on the signed primitive.
+* [`fromPrimeSquaresDirect`](RHRed/DirectSum.lean) uses Abel summation
+  directly on Λ. For any x ≥ 1 it takes n = ⌊√x⌋. The integral of the
+  Chebyshev function can only increase from n² to x, and the main term
+  increases by at most 2 x √x. Integration by parts gives the signed
+  primitive bound directly, keeping all prime powers throughout.
+
+Both use an exponent between 1/2 and the real part of a putative zero.
 `PNTPolar.polarIdentity` and `SignedLandau.right_nonvanishing` exclude that
 zero, and `RHNative.riemannHypothesis_of_zeroFreeRightStrip` gives RH.
 
@@ -25,6 +35,10 @@ proof here. Their dependency counts exclude the cost of those inputs.
 `RHRed.compareRoutes` checks the axiom lists and rejects a route that
 reaches the old compact estimate, the baseline, or the named RH/GRH
 providers. It reports shared and exclusive compound nodes for each route.
+It also checks the two theorem types for equality and rejects dependencies
+on the cyclotomic product or the two normalization lemmas in the direct
+proof. The difference between these two implication counts measures the
+cost of the interchange before adding a proof of the common hypothesis.
 
 ## Closed reference measurement
 

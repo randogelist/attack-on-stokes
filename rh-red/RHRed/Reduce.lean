@@ -273,13 +273,13 @@ def compareProofs (root target criterion : Name) : CoreM Unit := do
 /-- Compare each implication to the unmodified closed proof. Reject any
 dependency on the old arithmetic provider, even through a wrapper theorem.
 The cost of proving an implication's hypothesis is still outstanding. -/
-def compareRoutes (root : Name) (routes : List Name) : CoreM Unit := do
+def compareRoutes (root : Name) (routes : List Name) (via direct : Name) : CoreM Unit := do
   let env ← getEnv
   checkAxioms root
   let base ← scan env root {}
   reportSize "closed baseline" base
   let mut cache := base.graph
-  for route in routes do
+  for route in routes ++ [via, direct] do
     checkAxioms route
     let r ← scan env route cache
     cache := r.graph
@@ -291,5 +291,25 @@ def compareRoutes (root : Name) (routes : List Name) : CoreM Unit := do
       if let some entry := base.graph[n]? then shared := shared + entry.size
     reportSize s!"conditional {route}" r
     logInfo m!"RHRed {route}, shared {shared}, baseline only {base.nodes - shared}, route only {r.nodes - shared} compound nodes"
+  let some (.thmInfo a) := env.find? via | throwError "Missing theorem {via}"
+  let some (.thmInfo b) := env.find? direct | throwError "Missing theorem {direct}"
+  unless a.type == b.type do throwError "The route statements differ"
+  let older ← scan env via cache
+  let newer ← scan env direct cache
+  let mut oldNames : NameHashSet := {}
+  for n in older.order do oldNames := oldNames.insert n
+  let mut common : Nat := 0
+  for n in newer.order do
+    if (`NativeGRHCyclotomic).isPrefixOf n ||
+        n == `NativePrimeBridge.normalizedRate_iff_boundedPrimitive ||
+        n == `NativeGRHRate.normalizedRate_of_integratedDeficit then
+      throwError "Direct proof still uses {n}"
+    if oldNames.contains n then common := common + cache[n]!.size
+  logInfo m!"RHRed same statement {via} and {direct}, removed {older.nodes - common}, added {newer.nodes - common} compound nodes"
+  if newer.nodes < older.nodes then
+    let saved := older.nodes - newer.nodes
+    logInfo m!"RHRed same-input saving {saved} compound nodes, approximately {(62 * saved + 50) / 100} ERC"
+  else
+    logWarning "Keep the product route for this hypothesis."
 
 end RHRed
