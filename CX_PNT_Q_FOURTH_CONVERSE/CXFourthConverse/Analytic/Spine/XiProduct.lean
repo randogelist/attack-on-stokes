@@ -116,11 +116,13 @@ theorem finite_xi_ratio (hrh : _root_.RiemannHypothesis) (S : Finset Occ) :
   have ha : EntireXiPullback (axis (1/2)) = entireRiemannXi 1 := by
     unfold EntireXiPullback
     congr 1
-    ext <;> norm_num [axis, Complex.div_re, Complex.div_im, Complex.normSq_apply]
+    apply Complex.ext <;>
+      norm_num [axis, Complex.div_re, Complex.div_im, Complex.normSq_apply]
   have hb : EntireXiPullback (axis (3/2)) = entireRiemannXi 2 := by
     unfold EntireXiPullback
     congr 1
-    ext <;> norm_num [axis, Complex.div_re, Complex.div_im, Complex.normSq_apply]
+    apply Complex.ext <;>
+      norm_num [axis, Complex.div_re, Complex.div_im, Complex.normSq_apply]
   rw [ha, hb] at h
   exact lt_of_mul_lt_mul_right (h.trans_lt xi_ratio_lt) (sq_nonneg _)
 
