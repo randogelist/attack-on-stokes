@@ -77,7 +77,7 @@ theorem halfBound_of_probe {w : ℝ → ℝ} {E : ℕ → ℝ}
     · exact div_pos (Real.sqrt_pos.2 (by positivity)) (hw hy)
     · exact one_pos
   simp only [probeTerm, Nat.add_sub_cancel]
-  field_simp [hn.ne'] <;> ring
+  field_simp [hn.ne']
 
 def evenReading (E : ℕ → ℂ) : ℕ → ℝ :=
   damped (probeTerm probeEven (fun n => (E n).re))

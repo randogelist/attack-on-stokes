@@ -77,7 +77,7 @@ theorem SquareRootError.analytic {E : ℕ → ℂ} (h : SquareRootError E) :
     (h.abscissa.trans_lt (EReal.coe_lt_coe_iff.mpr he))
   have hp : AnalyticAt ℂ (fun z => primeCayley z + 1) w :=
     (analytic_cayley_disk w hw).add (analyticAt_const (v := (1:ℂ)))
-  exact hs.comp hp
+  exact hs.comp (f := fun z => primeCayley z + 1) hp
 
 /-- The factor φ′ φ is fixed. The holomorphic part A includes the
 difference between the continuous and sampled Mellin transforms. -/

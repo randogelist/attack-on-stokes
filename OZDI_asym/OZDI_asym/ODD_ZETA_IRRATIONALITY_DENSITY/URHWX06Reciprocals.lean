@@ -38,7 +38,8 @@ private theorem second_probe_factor {y : ℝ} (hy : 6 ≤ y) :
   · linarith
   · linarith
   · have hd := ((Real.hasDerivAt_cos y).const_add (2 : ℝ)).mul (hasDerivAt_id' y)
-    convert hd.sub ((Real.hasDerivAt_sin y).const_mul (3 : ℝ)) using 1 <;> ring
+    refine (hd.sub ((Real.hasDerivAt_sin y).const_mul (3 : ℝ))).congr_deriv ?_
+    simp
   · exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 private theorem quotient_estimate {y : ℝ} (hy : 6 ≤ y) {k : ℕ} (hk : k ≤ 7)
@@ -60,7 +61,8 @@ private theorem quotient_estimate {y : ℝ} (hy : 6 ≤ y) {k : ℕ} (hk : k ≤
           (by positivity) (by positivity)
       _ = _ := by ring
   refine ⟨((k : ℝ) * y ^ (k - 1) * N y - y ^ k * a) / (N y) ^ 2, ?_, ?_, ?_⟩
-  · convert ((hasDerivAt_id' y).pow k).div hd hpos.ne' using 1 <;> ring
+  · refine (((hasDerivAt_id' y).pow k).div hd hpos.ne').congr_deriv ?_
+    simp
   · rw [abs_of_nonneg (by positivity : 0 ≤ y ^ k / N y)]
     exact (div_le_self (pow_nonneg hy0.le k) hN).trans (pow_le_pow_right₀ hy1 (by omega))
   · have hden : 1 ≤ (N y) ^ 2 := one_le_pow₀ hN
@@ -96,7 +98,7 @@ private theorem product_reciprocal {y : ℝ} (hy : 6 ≤ y) {k : ℕ} (hk : k �
       _ ≤ y ^ 4 * y ^ 2 := mul_le_mul_of_nonneg_right h4 (sq_nonneg y)
       _ = _ := by ring
   have hd : HasDerivAt (fun z => c * f z * g z) (c * a * g y + c * f y * b) y := by
-    convert (fa.const_mul c).mul gb using 1 <;> ring
+    exact (fa.const_mul c).mul gb
   have flip (u v : ℝ) : (u / v)⁻¹ = v / u := by
     rw [div_eq_mul_inv, mul_inv_rev, inv_inv, div_eq_mul_inv]
   simp only [flip]

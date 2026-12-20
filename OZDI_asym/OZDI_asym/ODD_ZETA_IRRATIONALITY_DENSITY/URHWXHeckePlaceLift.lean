@@ -48,7 +48,8 @@ def linear (h : LinearEuler B.coeff) : LocalTraces B where
   square := by
     intro p hp
     rw [h.powers p hp 2 (by decide)]
-    norm_num <;> ring
+    norm_num
+    ring
   vanish := h.support
   bound := 1
   nonneg := zero_le_one

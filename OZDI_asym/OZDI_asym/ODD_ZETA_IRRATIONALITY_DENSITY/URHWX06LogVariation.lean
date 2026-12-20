@@ -54,7 +54,7 @@ private theorem logProbe_deriv
   refine ⟨hf.differentiableAt, ?_⟩
   have hs := Real.sqrt_pos.mpr hx
   have h₁ (v : ℝ) : 1 / (2 * Real.sqrt x) * v * Real.sqrt x = v / 2 := by
-    field_simp [hs.ne'] <;> ring
+    field_simp [hs.ne']
   have h₂ : Real.sqrt x * (d * x⁻¹) * Real.sqrt x = d := by
     calc
       _ = d * ((Real.sqrt x)^2 * x⁻¹) := by ring

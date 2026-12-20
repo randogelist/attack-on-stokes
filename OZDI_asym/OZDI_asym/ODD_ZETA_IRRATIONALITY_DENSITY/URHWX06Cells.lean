@@ -39,7 +39,7 @@ theorem CellMatch.error (h : CellMatch χ f u) :
   have hp (m : ℕ) : 0 ≤ cellMajorant m := by
     unfold cellMajorant
     positivity
-  have ht := tsum_nonneg hp
+  have ht : 0 ≤ ∑' m, cellMajorant m := tsum_nonneg hp
   let r := fun X => u X - (-Real.pi) * primeStatistic χ X f
   apply Small.of_bound (M := |r 0| + |r 1| + K * (C + ∑' m, cellMajorant m)) (by positivity)
   intro X

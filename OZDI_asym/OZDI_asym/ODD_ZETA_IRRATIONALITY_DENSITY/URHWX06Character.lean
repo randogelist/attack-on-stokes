@@ -28,7 +28,7 @@ def CharacterReading (u : ℕ → ℝ) : Prop :=
 theorem CharacterReading.small {u : ℕ → ℝ} (h : CharacterReading u)
     (cx : AHVRPNT_UNCONDITIONAL) : Small u := by
   obtain ⟨q, hq, χ, f, hp, rfl⟩ := h
-  letI : NeZero q := hq
+  let _ : NeZero q := hq
   exact small_of_sharp (cx q χ hp) f
 
 theorem Small.sum {ι : Type} (s : Finset ι) (u : ι → ℕ → ℝ)
