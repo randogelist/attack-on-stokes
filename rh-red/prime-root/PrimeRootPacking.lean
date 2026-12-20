@@ -235,17 +235,21 @@ private def chooseBody (v : Expr) : IO (Expr × Nat) := do
 
 /-- Wait for Lean's ordered kernel checks and require a checked theorem for
 every submitted name, including declarations outside the final dependency
-closure. Bound the outstanding work to limit peak memory. -/
-private def finishBatch (batch : Array Name) : CoreM Unit := do
-  if batch.isEmpty then return
-  let checked := (← getEnv).toKernelEnv
+closure. Read the actual checked values while they are still warm. Only the
+final traversal from the root decides which entries contribute to the count. -/
+private def finishBatch (env : Environment) (batch : Array Name) (cache : RHRed.Graph) :
+    CoreM RHRed.Graph := do
+  if batch.isEmpty then return cache
+  let checked := env.toKernelEnv
+  let mut graph := cache
   for n in batch do
     match checked.find? n with
-    | some (.thmInfo _) => pure ()
+    | some (.thmInfo th) => graph := graph.insert n (summarize (.thmInfo th))
     | _ => throwError "Unchecked packed theorem {n}"
+  return graph
 
-private def build (env : Environment) (items : Array Item) (root dest : Name) :
-    CoreM Unit := do
+private def build (env : Environment) (items : Array Item) (root dest : Name)
+    (cache : RHRed.Graph) : CoreM RHRed.Graph := do
   let mut names : Rewrite.Renames := {}
   let mut embedded : Std.HashMap Name (List Name × Expr) := {}
   -- Keys include universe parameters in declaration order. A representative
@@ -255,6 +259,9 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
   let mut saved := 0
   let mut shortened := 0
   let mut processed := 0
+  let mut graph := cache
+  let mut pending : Array Name := #[]
+  let mut pendingEnv := env
   let mut batch : Array Name := #[]
   let mut prepareMs := 0
   let mut submitMs := 0
@@ -305,16 +312,24 @@ private def build (env : Environment) (items : Array Item) (root dest : Name) :
       addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     batch := batch.push fresh
     if batch.size >= 8 || n == root then
-      finishBatch batch
+      -- Up to two batches can be in flight. Inspect the first while the
+      -- kernel works on the second, then retire its environment snapshot.
+      graph ← finishBatch pendingEnv pending graph
+      pendingEnv ← getEnv
+      pending := batch
       batch := #[]
     submitMs := submitMs + ((← IO.monoMsNow) - t₁)
     names := names.insert n fresh
-  finishBatch batch
+  let draining ← IO.monoMsNow
+  graph ← finishBatch pendingEnv pending graph
+  graph ← finishBatch (← getEnv) batch graph
+  submitMs := submitMs + ((← IO.monoMsNow) - draining)
   logInfo m!"PrimeRoot pipeline prepareMs={prepareMs} submitAndWaitMs={submitMs}"
   unless names[root]? == some dest do throwError "Missing packed proof"
   logInfo m!"PrimeRoot reused {shared} earlier proofs at identical types and universe parameters"
   logInfo m!"PrimeRoot beta/zeta shortened {shortened} proofs by {saved} local nodes"
   logInfo m!"PrimeRoot embedded {embedded.size} proofs and rebuilt {names.size} theorems"
+  return graph
 
 /-- Keep the original allowlist check and reuse each result for set equality. -/
 private def checkedAxioms (root : Name) : CoreM (Array Name) := do
@@ -347,7 +362,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let exchanged ← IO.monoMsNow
   let items ← plan env mid staged window
   let planned ← IO.monoMsNow
-  build env items staged dest
+  let graph ← build env items staged dest mid.graph
   let env ← getEnv
   let built ← IO.monoMsNow
   let finalThm ← proofAt env dest
@@ -355,7 +370,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let b ← checkedAxioms dest
   unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed axioms"
   let checked ← IO.monoMsNow
-  let after ← scanClosure env dest mid.graph
+  let after ← scanClosure env dest graph
   let mut reached : NameHashSet := {}
   for n in after.order do reached := reached.insert n
   for n in #[window, `RHRedPrimeRoot.uniform_prime_root_window, `RHRedPrimeRoot.fixed_log_root_window] do
