@@ -24,6 +24,7 @@ private theorem reading_sites_card (n : ℕ) :
   let P := ⌊Real.exp (16 * (n : ℝ))⌋₊ + 1
   have hcnt : (sites n).card ≤ J * P := by
     unfold sites
+    delta Nat.Primes
     refine (Finset.card_filter_le _ _).trans ?_
     rw [Finset.card_product, Finset.card_range, Finset.card_subtype]
     exact Nat.mul_le_mul_left J

@@ -67,7 +67,10 @@ def sites (t : ℝ) : Finset (ℕ × Nat.Primes) :=
 
 theorem mem_sites (t : ℝ) (j : ℕ) (p : Nat.Primes) :
     (j,p) ∈ sites t ↔ 1 ≤ j ∧ (j : ℝ) * Real.log (p.val : ℝ) ≤ 16*t := by
-  rw [sites, Finset.mem_filter]
+  unfold sites
+  -- Finset.subtype uses the underlying subtype in both the product and its filter.
+  delta Nat.Primes at p ⊢
+  rw [Finset.mem_filter]
   refine ⟨fun h => h.2, fun h => ⟨?_, h⟩⟩
   have hp : (0 : ℝ) < p.val := Nat.cast_pos.mpr p.property.pos
   have h2 : (2 : ℝ) ≤ p.val := by exact_mod_cast p.property.two_le
