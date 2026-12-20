@@ -45,7 +45,7 @@ private theorem log_sum_bounds (N : ℕ) :
   · induction N with
     | zero => simp
     | succ n ih =>
-      rw [Nat.succ_eq_add_one, Finset.sum_Icc_succ_top (show 1 ≤ n + 1 by omega)]
+      rw [Finset.sum_Icc_succ_top (show 1 ≤ n + 1 by omega)]
       simp only [Nat.cast_add, Nat.cast_one]
       linarith only [ih, log_increment n]
   · calc
