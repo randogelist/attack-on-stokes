@@ -1,5 +1,5 @@
 URH   /   WX-03   /   Selected finite Hecke containing-Dedekind product provider
-OPEN   ·   H-03   ·   R_READOUT, retained in revision 5
+OPEN   ·   H-03   ·   R_READOUT, retained in revision 6
 
 For every selected finite Hecke object, construct one literal Dedekind
 product containing that object as a factor. Fix the factor list before
@@ -19,7 +19,7 @@ and WX-01. No Dedekind line law is needed to construct the product.
 Work to do
 ----------
 
-The same product is WX-I03 in revision 5. The pre-Lean proof gives
+The same product is WX-I03 in revision 6. The pre-Lean proof gives
 the product for an order-m character when all its powers occur at
 their own conductors. Section 3 tests other lists by their induced
 characters. The selected objects still need to be identified.
@@ -31,11 +31,19 @@ matches with actual selected objects. The general residual goal below
 also permits other constructions.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX03_PRELEAN_PREFIX.txt
 
-Section 7 and URHWX03RationalCheck add uncompiled source. For each
+Section 7 and URHWX03RationalCheck give the cyclotomic route. For each
 complete Dirichlet level use LevelAt.literalList. The reduced literal
 goal OutsideLevels H concerns objects without a singleton or complete
 level. remainingProduct takes that goal at the selected type. A match
 to one imprimitive character gives only the zero transfer on its own.
+
+Sections 8–9 and URHWX03ConductorCheck add uncompiled source.
+If every object has a Dirichlet presentation M, test M.Ready L at
+the labelled conductor. Failure rules out every full cyclotomic
+target for that object. The remaining literal task is M.OtherFields.
+selected_literal M h retains d.val everywhere. For the seven fields
+alone, selected_record M needs no companions but uses the auxiliary
+reading of Section 37.1. The selected model M remains open.
 
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
@@ -116,6 +124,13 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX03Rational.lean       WX03.literal_iff_outside and remainingProduct
   URHWX03Cover.lean          WX03.fixed_iff_outside_rational and cover_iff_other_zeros
   URHWX03RationalCheck.lean  WX03.selected_root_outside_levels and selected_shared_product
+  URHWX03Labels.lean          WX03.Label.Full and eulerLog
+  URHWX03Permutation.lean     WX03.Lists.permutation
+  URHWX03Recognition.lean     WX03.Cyclotomic.product_iff
+  URHWX03Conductor.lean       WX03.DirichletModel.minimal and literal_iff
+  URHWX03Record.lean          WX03.Assignment.build and DirichletModel.record
+  URHWX03Principal.lean       WX03.record_without_literal
+  URHWX03ConductorCheck.lean  WX03.selected_literal and selected_record
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches

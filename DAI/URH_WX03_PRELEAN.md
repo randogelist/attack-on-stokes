@@ -12,15 +12,21 @@ The [WX-03 task](URH_WX_TASKS/WX-03_Finite_Hecke_Product.txt) and
 [WX-I03 in revision 4](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4785-L4796)
 require the [same product](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4852-L4854).
 The original source references in Sections 1–6 were inspected at `7a24889`.
-The [PreLean guide](URH_WX03_PRELEAN_PREFIX.txt) distinguishes two targets.
+The [PreLean guide](URH_WX03_PRELEAN_PREFIX.txt) distinguishes the check targets.
 The original [check module](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Check.lean)
 uses `mixedProduct` in both routes under `MixedSupply`. Section 3 goes
 beyond the source, which tests a specified field given its arithmetic
 data. [Worker 1](https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576) built the five modules at `94bebf100d` with exit code 0.
 
-**Section 7 adds uncompiled source.** The [cyclotomic target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean)
+**Section 7.** The [cyclotomic target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean)
 derives the product for complete Dirichlet levels. It separates the literal
 product and pointwise cover applications of [revision 5](URH_CONDITIONAL_CLOSURE_B-TIER.txt).
+
+**Sections 8–9 add uncompiled source.** The [conductor target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean)
+asks for an individual Dirichlet presentation of each object. With this
+input, test a literal full cyclotomic product at just the object's
+conductor. The seven-field record alone needs no selected companions.
+The distinction holds even for one nonprincipal character.
 
 ## 1. What must be constructed
 
@@ -454,5 +460,146 @@ No companion in $H$ is required for this implication. Section 37.2 of
 revision 5 can use the resulting cover. This argument supplies no
 literal identity for the imprimitive function.
 
-The two cases are uncompiled PreLean. The actual selected labels and
-the residual lists or zero inclusions must still be supplied.
+The actual selected labels and the residual lists or zero inclusions
+must still be supplied. See [the source ledger](URH_WX_NATIVE.md) for
+the scope of individual checks.
+
+## 8. Which lists give the full cyclotomic zeta function?
+
+Fix a [Dirichlet presentation](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Labels.lean)
+$a=(q,\chi)$ with $q>0$. Write $d$ for its conductor and
+$a^\ast=(d,\chi^\ast)$ for the primitive pair. The condition `a.Full`
+means $\chi^\ast(p)=0$ at every prime divisor $p$ of $q$. Equivalently
+$q$ and $d$ have the same prime divisors. For example, lifting the
+nonprincipal character modulo 3 to 9 leaves its L-function unchanged.
+Lifting it to 6 removes the Euler factor at 2.
+
+### A specified list
+
+Take a finite list $a_i=(q_i,\chi_i)$, in any order and allowing
+repetitions. For $n>0$ the identity
+
+$$
+\prod_i L(s,\chi_i)=\zeta_{\mathbb Q(\zeta_n)}(s)\qquad(s\in S)
+$$
+
+holds for the continuation of Section 7 exactly when both tests pass.
+
+1. The primitive pairs $a_i^\ast$ are a permutation of the primitive
+   pairs of all characters modulo $n$. In particular the length is $\varphi(n)$.
+2. Every $a_i$ satisfies `Full` at its presented modulus $q_i$.
+
+The [source criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Recognition.lean)
+is `Cyclotomic.product_iff`. These are finite character-table checks for
+specified moduli and exact characters. They give a mathematical test,
+without requiring a decision procedure for arbitrary complex inputs.
+
+**Recovering the permutation.** Both sides continue off 1, so equality
+on $S$ implies equality on $\Re s>1$. Use the [normalized logarithmic series](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean)
+with coefficients $\chi(r)\Lambda(r)/\log r$ for $r>1$ and zero at 1.
+They have modulus at most one. Exponentiating gives the L-function.
+The series tend to zero along the positive real axis. The logarithm is
+therefore unique sufficiently far to the right, and `EulerLog.coeff_eq`
+identifies every positive-index coefficient. At a prime $p$ this gives
+equality of the sums of the two lists of characters evaluated at $p$.
+
+Lift every character on both sides to a common multiple $M$ of their
+moduli. For every unit $x$ modulo $M$, choose [a prime representing it](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/PrimesInAP.lean).
+Lifting preserves all values there. At a nonunit every lifted character
+is zero. Thus both sums agree at **all** residues. At 1 we recover the
+length. Multiplying by the inverse of any one target character and
+summing over all residues gives $\varphi(M)$ on the target side.
+Indeed, different characters of level $n$ have different primitive pairs
+and lifts. On the proposed side the sum would vanish if that character
+were absent. Each target slot therefore has a preimage, and the lengths
+agree. Equal lifts have identical conductors and primitive characters.
+This proves [the permutation assertion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Permutation.lean).
+
+**Testing the missing factors.** Write
+
+$$
+R_i(s)=\prod_{p\mid q_i}(1-\chi_i^\ast(p)p^{-s}).
+$$
+
+The permutation identifies the product of the primitive functions.
+Cancel it near 2, where it is nonzero, to get $\prod_i R_i=1$ there.
+Analytic uniqueness gives this identity throughout $\mathbb C$ because
+all the corrections are entire. If $\chi_i^\ast(p)\ne0$, its factor
+vanishes at $\log(\chi_i^\ast(p))/\log p$. Thus each correction is
+identically one factor by factor. The reverse implication follows
+by reindexing Section 7.
+
+### A prescribed object and an unknown level
+
+A [`DirichletModel H`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Conductor.lean)
+specifies one label $a_L$ per actual object and a strip match with its
+L-function. It imposes no closure on the family. For $d$ the conductor
+of $a_L$, the test `M.Ready L` has two clauses.
+
+* $a_L$ is full.
+* For each $\psi$ modulo $d$, some selected object has a full label with
+  primitive pair $(\mathrm{cond}(\psi),\psi^\ast)$.
+
+If **any** containing list gives the full cyclotomic product of level
+$n$, the designated slot in the permutation shows $d\mid n$. Lift each
+$\psi$ from $d$ to $n$ and use its slot. This gives both clauses.
+Conversely, put $L$ itself in the slot of its primitive character
+modulo $d$, then use the other matches. This gives a product at $d$.
+Consequently $d$ is the least successful full level under divisibility.
+There are just $\varphi(d)$ slots to consider. Finding the selected
+objects for them can still require a search in an infinite family.
+
+This proves `DirichletModel.level_iff` and `minimal`. The remaining
+literal obligation `M.OtherFields` asks only about objects with no
+singleton and a failed conductor test. Their witness must differ
+on the strip from **every** full cyclotomic zeta function. A proper
+subfield can still work. For instance, the quadratic character modulo
+5 and the primitive trivial character can give the quadratic subfield
+by Section 2, although the full level 5 requires four slots. Section 4
+uses class field theory for the broader paper criterion. The conductor
+source handles full cyclotomic targets without that classification.
+
+## 9. Individual labels suffice for the project record
+
+This is the Dirichlet case of [BX-18, Section 37.1](URH_CONDITIONAL_CLOSURE_B-TIER.txt).
+The [construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Record.lean)
+uses no countability assumption on $H.\mathrm{Object}$. Count the possible
+labels instead, since each modulus has finitely many characters.
+
+Enumerate the labels, retaining one index per label. At each step with
+conductor $d$, choose a level $N=dp$ with $p$ a prime greater than the
+previous degree plus one. Then $p-1=\varphi(p)\mid\varphi(N)$, so the
+degrees strictly increase. Two assigned continuations cannot agree
+even on the strip. Applying the length argument of Section 8 to the
+two canonical products would force equality of their degrees. Thus
+the assignment never uses the unspecified value at the pole to tell
+fields apart.
+
+A strip zero of the label is a zero of its primitive function because
+the correction factors are nonzero there. Its primitive character lifts
+from $d$ to $N$, so Section 7 puts that same zero in the assigned literal
+continuation. This argument uses the arithmetic factors at level $N$.
+
+For each selected $L$, take that assigned extension and the single
+selected factor $L$. At a used extension on $S$, the reading is the
+assigned label's L-function. Injectivity makes this well defined even
+when many objects have the same label. The strip match proves the
+one-term identity. The zero implication follows from the preceding
+paragraph. At unused extensions and off $S$ use the literal value.
+These choices supply the seven fields of `selected_record M`.
+
+**Why keep two constructors?** Every literal list of Dirichlet functions
+for **any** number field has a principal character slot. Otherwise its
+product extends holomorphically across 1. Continuing the equality to
+the right and multiplying by $s-1$ would give a zero Dedekind residue.
+For the family consisting of one nonprincipal character modulo 3, the
+record exists while a literal product is impossible. The [scope example](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Principal.lean)
+proves this separation at the level of the proposed source.
+
+The [selected applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean)
+use the original readout root and the shared Grand image with signed
+orders in revision 6. `selected_literal M h` keeps the literal reading
+everywhere and needs `h : M.OtherFields`. `selected_record M` uses the
+auxiliary reading just described. Both require the actual `M`. No such
+model follows from the bare selected family data, and general finite
+Hecke characters need not be Dirichlet characters over $\mathbb Q$.

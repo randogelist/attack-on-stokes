@@ -957,6 +957,7 @@ Current gap:
   The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
   DAI/URH_WX03_PRELEAN_PREFIX.txt records the check of WX03.selected_root_with_wx03 at 94bebf100d. Each residual object still needs a cyclic or trace list of selected factors for this construction.
   The separate uncompiled WX03.selected_root_outside_levels uses literal lists only beyond singletons and complete Dirichlet levels.
+  With an actual DirichletModel M, the uncompiled WX03.selected_root_literal needs M.OtherFields and WX03.selected_root_labels uses the auxiliary reading of BX-18. No such model is assumed in the register.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4885,6 +4886,7 @@ Available composition:
   BX-18 constructs the record from one covering field per distinct strip function under countability. Individually matched finite-order labels suffice on that route. For the stronger literal reading, retain the companion/product checks of J-07.
   DAI/URH_WX03_PRELEAN_PREFIX.txt maps WX03.mixedProduct to both checked roots under MixedSupply selectedFamilies.finiteHecke.
   Section 7 of DAI/URH_WX03_PRELEAN.md and the uncompiled URHWX03RationalCheck target add WX03.remainingProduct under OutsideLevels. The separate WX03.selected_shared_cover implements Section 37.2 without filling classField.
+  Sections 8–9 and URHWX03ConductorCheck prepare the two Section 51 applications under individual Dirichlet labels M. WX03.selected_orders_literal asks for M.OtherFields after the conductor test. WX03.selected_orders_labels uses the record of Section 37.1. These additions are uncompiled.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.

@@ -3,11 +3,12 @@ URH   /   WX-03 and WX-I03   /   Finite Hecke PreLean prefix
 
 Status     Both rows remain OPEN.
 Original   Native work pass for URHWX03Check at 94bebf100d.
-Extension  URHWX03RationalCheck is uncompiled PreLean.
+Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
+Extension  URHWX03ConductorCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
-Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 5
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 6
 
 Selected obligation
 -------------------
@@ -15,10 +16,21 @@ Selected obligation
 Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
 The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
 
+For a Dirichlet presentation of every selected object the two new
+constructors return FiniteHeckeDedekindProduct literalDedekindFamily H.
+
+  selected_literal (M : DirichletModel H) (h : M.OtherFields)
+  selected_record  (M : DirichletModel H)
+
+The first keeps d.val for all d. The second implements the auxiliary
+reading in BX-18, Section 37.1. It can apply when literal equality is
+impossible. Neither constructor supplies M. For arbitrary selected
+objects without this labelling, use the general literal criterion.
+
   remainingProduct (h : OutsideLevels H) :
     FiniteHeckeDedekindProduct literalDedekindFamily H
 
-The new source removes the singleton cases and all complete Dirichlet
+This source removes the singleton cases and all complete Dirichlet
 levels. OutsideLevels asks for a literal list containing each remaining
 L. literal_iff_outside gives both directions for the literal reading.
 The cyclic and mixed constructions can be used on just these remaining
@@ -111,8 +123,8 @@ See DAI/URH_WX_NATIVE.md. RHAX00_FAMILY_DATA alone provides no
 identification of the selected objects or their companions. The exact
 general residual obligation remains ResidualProducts H.
 
-Cyclotomic extension of the source, uncompiled
----------------------------------------------
+Cyclotomic extension of the source
+-----------------------------------
 
 The separate opt-in target for the six new modules is
 
@@ -154,4 +166,46 @@ The separate opt-in target for the six new modules is
    OtherZeros and the canonical split. Both keep selectedUniversal.
 
 The original receipt covers only the five modules at its recorded
-revision. The six new modules and their probes have no native result.
+revision. It does not cover the cyclotomic or conductor extensions.
+
+Conductor and individual labels, uncompiled
+-------------------------------------------
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03ConductorCheck:leanArts
+
+Sections 8 and 9 of the paper give the arguments. These seven files
+have a separate check target. No worker result is claimed here.
+
+  URHWX03Labels.lean         Label.Full checks the primes at the
+    original modulus. Label.eulerLog gives the normalized series.
+    Label.core_eq recovers a primitive pair from equal lifts.
+
+  URHWX03Permutation.lean    Lists.raised_sum uses primes in each
+    unit class. Lists.permutation then identifies the slots when the
+    comparison list has distinct primitive pairs.
+
+  URHWX03Recognition.lean    Lists.full excludes genuine deletions
+    by the zeros of the entire corrections. Cyclotomic.product_iff
+    gives the finite test. degree_eq separates different degrees on S.
+
+  URHWX03Conductor.lean      DirichletModel.test checks a proposed
+    list. minimal proves that the conductor divides every successful
+    full level and is itself successful if any such level is.
+    level_iff reduces LevelAt H L to M.Ready L. literal_iff leaves
+    M.OtherFields, with target functions outside all full levels.
+
+  URHWX03Record.lean         Assignment.build gives distinct degrees
+    to the countably many possible labels. The record uses one
+    selected slot. On its strip the assigned reading is the label's
+    L-function. Off the strip and off the image it is d.val.
+
+  URHWX03Principal.lean      DirichletModel.principal_slot is needed
+    at every literal target field. record_without_literal uses a
+    nonprincipal character modulo three with no companions.
+
+  URHWX03ConductorCheck.lean
+    selected_root_literal and selected_orders_literal use the literal
+    reading. selected_root_labels and selected_orders_labels use the
+    BX-18 reading. Both order applications pass the product in
+    DownwardProviders.classField to WX05.selected_shared_of_orders.
+    The other inputs, including the Grand bounds, remain explicit.
