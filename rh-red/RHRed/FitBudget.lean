@@ -60,25 +60,51 @@ theorem star {k : ℕ} (H : Required D k) :
   unfold cap at both
   linarith only [le_of_mul_le_mul_left both d0]
 
+/-- Each column may use its own twist. The extra family C pays for the
+    change back to the row twist, including the normalization. Only the
+    norm of the whole product has to dominate the inverse volume. -/
+theorem fromLifts {k : ℕ} (θ : PrimePadicIso → D.MFoldTwist)
+    (τ : ℕ → PrimePadicIso → D.MFoldTwist) (hne : ∀ ι, ratio D (θ ι) ≠ 0)
+    {X Y E : ℝ} {C : PrimePadicIso → ℂ}
+    (rows : HeightLe X (fun ι => ratio D (θ ι)))
+    (lifts : HeightLe Y (∏ j ∈ Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (τ j ι) j))
+    (changeCost : HeightLe E C)
+    (compare : ∀ ι : PrimePadicIso,
+      ‖ι.2 (D.𝔷 1 ^ 2 / D.𝔷 (θ ι) ^ 2)‖ ≤
+      ‖ι.2 ((((∏ j ∈ Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (τ j ι) j) ^ 2) * C) ι)‖)
+    (hX : X ≤ selected D * width D + 2 * cost D + D.rowDim * D.b)
+    (hY : 2 * Y + E ≤ 2 * D.rowDim * (cap D k - D.b - D.mainHeight)) :
+    Required D k := by
+  refine singleton D θ hne rows ?_ hX hY
+  have B : HeightLe (2 * Y + E) (fun ι => D.𝔷 1 ^ 2 / D.𝔷 (θ ι) ^ 2) :=
+    ((lifts.pow 2).mul changeCost).mono (by simp) compare
+  simpa only [ratio, div_pow, inv_div] using B
+
 set_option maxHeartbeats 0 in
 /-- A control experiment with the original simultaneous family. -/
 theorem singletonSupply : Supply 2 := by
   intro P D
   obtain ⟨y, i, big, ⟨δ, index, I⟩, short⟩ := D.exists_family_covolumeSq_le.choose_spec
   obtain ⟨θ, o⟩ := exists_isFitFamily D
-  obtain ⟨_, _, Z⟩ := D.volume_iota_eq_prod_liftVolume
   have A := Data.heightLe_volume_rows i big I short o
-  have B : HeightLe (2 * D.rowDim * (2 * (D.logB * D.budget) - D.mainHeight))
-      (fun ι => (ratio D (θ ι) ^ 2)⁻¹) := by
-    simpa only [ratio, div_pow, inv_div] using Data.heightLe_volume_ratio_sq o
-  refine singleton D θ (fun _ => div_ne_zero (Z _).1 (Z _).1) A B ?_ ?_
+  choose c const nz vol using D.volume_iota_eq_prod_liftVolume
+  have lifts : HeightLe (D.rowDim * (D.logB * D.budget - D.mainHeight))
+      (∏ j ∈ Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (θ ι) j) := (HeightLe.prod
+    fun j h ↦ by exact heightLe_liftVolume_ratio o ⟨j, mem_Icc.1 h⟩).mono
+    (by simp [mainHeight]; field_simp [(HasLogBound.pos D).ne']; rfl) fun _ ↦ le_rfl
+  have consts : HeightLe (2 * (D.logB * D.budget)) fun ι ↦ (‖c (θ ι) / c 1‖ ^ 2 :)⁻¹ :=
+    (const θ o).mono (by simpa using D.le_of_hasLogBound) fun _ ↦ le_rfl
+  refine fromLifts D θ (fun _ => θ) (fun _ => div_ne_zero (nz _) (nz _))
+    A lifts (consts.pow D.rowDim) ?_ ?_ ?_
+  · exact fun ι ↦ (congrArg (‖ι.2 ·‖) (by simp [vol, mul_pow, div_pow, ← pow_mul]; ring)).le
   · unfold selected width cost
     exact add_le_add (add_le_add le_rfl (mul_le_mul_of_nonneg_left index (by norm_num))) le_rfl
   · have hb : D.b ≤ D.logB * D.budget := D.le_of_hasLogBound
     have hc : 4 * (D.logB * D.budget) + 4 * D.x ^ 99 +
         10 * log (1 + D.b ^ 2) * D.budget ≤ D.logB ^ 2 * D.budget := D.le_of_hasLogBound
-    apply mul_le_mul_of_nonneg_left _ (by positivity)
-    unfold cap
-    linarith only [hb, hc]
+    have hh : 2 * (D.logB * D.budget) ≤ cap D 2 - D.b := by
+      unfold cap
+      linarith only [hb, hc]
+    linarith only [mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α := ℝ) D.rowDim)]
 
 end RHRed.Twist

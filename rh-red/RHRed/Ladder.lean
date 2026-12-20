@@ -2,7 +2,7 @@ import RHRed.Scan01
 import RHRed.Scan02
 import RHRed.Scan03
 import RHRed.Scan04
-import RHRed.Reduce
+import RHRed.Compare
 import RHRed.Tilt
 import RHRed.Chord
 import RHRed.Powers

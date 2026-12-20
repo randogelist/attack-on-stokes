@@ -1,4 +1,5 @@
 import RHRed.Combined
+import RHRed.FitAudit
 import RHRed.Projection
 import RHRed.FitRoute
 

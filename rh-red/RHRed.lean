@@ -6,7 +6,7 @@ import RHRed.Finite
 import RHRed.PrimeShortcut
 import RHRed.DirectSum
 import RHRed.Provider
-import RHRed.Reduce
+import RHRed.Compare
 import RHRed.Combined
 import RHRed.FitCheck
 

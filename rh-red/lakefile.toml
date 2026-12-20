@@ -24,3 +24,10 @@ name = "RHRed"
 name = "RHRedTools"
 roots = ["RHRed.Rewrite", "RHRed.Reduce"]
 precompileModules = true
+
+# These tools consume checkpoints. Keep their native library independent
+# so editing a comparison cannot change the plugin used to build a batch.
+[[lean_lib]]
+name = "RHComparisonTools"
+roots = ["RHRed.Compare", "RHRed.FitAudit"]
+precompileModules = true

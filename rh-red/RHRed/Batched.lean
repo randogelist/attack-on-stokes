@@ -1,6 +1,6 @@
 import RHRed.Batch08
 import RHRed.Finite
-import RHRed.Reduce
+import RHRed.Compare
 
 /-! Compare two closed RH endpoints and separately check the square criterion. -/
 

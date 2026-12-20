@@ -26,11 +26,11 @@ def Paired (X Y : ℝ) : Prop :=
     (∀ᶠ M in atTop, α + ∑ l ∈ range M with l.Prime, e l ≤ X) ∧
     (∀ᶠ M in atTop, β + ∑ l ∈ range M with l.Prime, f l ≤ Y)
 
-private theorem local_product {F : Type} [NormedField F] (j : ℂ →+* F)
+private theorem local_product {F : Type} [NormedField F] (j : ℂ ≃+* F)
     {H K z : ℂ} {a b : ℝ} (hz : z ≠ 0) (h : ‖j (H * z)‖ ≤ exp a)
     (k : ‖j (K * (z ^ 2)⁻¹)‖ ≤ exp b) :
     ‖j (H ^ 2 * K)‖ ≤ exp (2 * a + b) := by
-  have E : H ^ 2 * K = (H * z) ^ 2 * (K * (z ^ 2)⁻¹) := by field_simp [hz] <;> ring
+  have E : H ^ 2 * K = (H * z) ^ 2 * (K * (z ^ 2)⁻¹) := by field_simp [hz]
   rw [E, map_mul, map_pow, norm_mul, norm_pow, exp_add, two_mul, exp_add, ← sq]
   exact mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) h 2) k (norm_nonneg _) (sq_nonneg _)
 
@@ -58,8 +58,8 @@ theorem nonneg {X Y : ℝ} (h : Paired D X Y) : 0 ≤ 2 * X + Y := by
   · intro ι
     obtain ⟨n, hn, θ, p, q, hθ, hp, hq⟩ := samples ι
     obtain ⟨i, hi⟩ := selectCost hn hp hq
-    simpa only [Pi.one_apply, mul_one] using
-      (local_product ι.2.toRingHom (hθ i).1 (hθ i).2.1 (hθ i).2.2).trans (exp_le_exp.mpr hi)
+    simp only [Pi.one_apply, mul_one]
+    exact (local_product ι.2 (hθ i).1 (hθ i).2.1 (hθ i).2.2).trans (exp_le_exp.mpr hi)
   · filter_upwards [he, hf] with M ha hb
     rw [sum_add_distrib, ← mul_sum]
     linarith only [ha, hb]
