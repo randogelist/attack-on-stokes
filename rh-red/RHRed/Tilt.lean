@@ -25,7 +25,8 @@ theorem tilt (H : Boundary) {f : ℂ → ℂ} {z : ℂ} {a T : ℝ} (hT : 1 ≤ 
     unfold e
     rw [Real.rpow_def_of_pos hp, Complex.norm_exp]
     congr 1
-    simp <;> ring
+    simp
+    ring
   have de : Differentiable ℂ e := by unfold e; fun_prop
   rw [le_div_iff₀ (Real.rpow_pos_of_pos hp _), mul_comm, ← he, ← norm_smul]
   refine H (g := fun w => e w • f w) (z := z) ha hz (de.diffContOnCl.smul hd) ?_ ?_ ?_

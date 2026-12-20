@@ -24,11 +24,13 @@ private def comparisons : Array RHRed.Exchange := #[
     `RHRed.windowBound, `RHRed.windowRH, true, `Real.log_three_near_10⟩
 ]
 
-set_option maxHeartbeats 0 in
-set_option Elab.async false in
-run_cmd Lean.Elab.Command.liftCoreM <|
+private def measureLadder : Lean.CoreM Unit :=
   RHRed.compete ``RHInterchange.directRH ``RHInterchange.fixedBound
     ``RHInterchange.fromFixedBound comparisons
+
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+run_cmd Lean.Elab.Command.liftCoreM measureLadder
 
 #check RHRed.analyticChord
 #check RHRed.windowBound
