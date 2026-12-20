@@ -90,7 +90,8 @@ theorem initialSeries_of_inputs (P : PrimeCayleyContinuationInputs S) (d : S.Dat
     by_cases hn : 2 ≤ n
     · have hne : n ≠ 0 := by omega
       simp only [LSeries.norm_term_eq, if_neg hne, primeRow, if_pos hn, absolutePrimeWeight,
-        t, Complex.ofReal_re] <;> rfl
+        t, Complex.ofReal_re]
+      rfl
     · simp [LSeries.norm_term_eq, primeRow, absolutePrimeWeight, hn]
   have ht : LSeriesSummable (primeRow S d) t := by
     unfold LSeriesSummable

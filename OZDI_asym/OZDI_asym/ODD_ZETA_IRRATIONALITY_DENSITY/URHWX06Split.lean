@@ -47,7 +47,10 @@ theorem prefix_step (E : ℕ → ℂ) (n : ℕ) :
       twiceReal E (n+1) := by
   rw [prefix_split, prefix_split, prefixMass, prefixMass, prefixReal, prefixReal,
     Finset.sum_range_succ, if_neg (Nat.succ_ne_zero n)]
-  ext <;> simp [twiceReal] <;> ring
+  apply Complex.ext
+  · simp [twiceReal]
+    ring
+  · simp [twiceReal]
 
 /-- The lower estimate is used only here. No control of positive spikes is needed. -/
 theorem Lower.minus_abscissa (h : Lower E) :

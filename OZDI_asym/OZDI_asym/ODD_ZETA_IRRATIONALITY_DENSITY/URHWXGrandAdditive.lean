@@ -87,13 +87,15 @@ theorem prod_critical (j : ℕ) :
   have hi (i : Fin n) := ((A i).completion.critical_summable
     ((A i).readings (Envelope.order _ (h i))).1 j).hasSum
   have hs := prod_sum A marks W (fun i => ∑' k, (A i).completion.critical j k)
-    (fun i => by simpa only [W, mul_ite, mul_zero, Completion.critical, Completion.onAxis]
-      using hi i)
+    (fun i => (hi i).congr_fun (fun k => by
+      simp only [W, mul_ite, mul_zero, Completion.critical, Completion.onAxis]))
   simpa only [W, mul_ite, mul_zero, Completion.critical, Completion.onAxis] using hs.tsum_eq
 
 theorem prod_arithmetic (j : ℕ) :
     arithmetic (prod A marks).data.stat j = ∑ i, arithmetic (A i).data.stat j := by
-  rw [((prod A marks).statistic_reads (prod_order A marks h)).eq, prod_critical A marks h]
+  rw [((prod A marks).statistic_reads (prod_order A marks h)).eq]
+  change (∑' k, (prod A marks).completion.critical j k) = _
+  rw [prod_critical A marks h j]
   exact Finset.sum_congr rfl fun i _ =>
     (congrFun ((A i).statistic_reads (Envelope.order _ (h i))).eq j).symm
 

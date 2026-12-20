@@ -35,6 +35,8 @@ private theorem nonzero_of_frequent_ode
   exact analyticODE_zeroFree F G 1 one_pos hf hg h0 ode w
     (by simpa only [Metric.mem_ball, dist_zero_right] using hw)
 
+#print axioms nonzero_of_frequent_ode
+
 theorem reflect_tendsto_zero : Tendsto (conj : ℂ → ℂ) (𝓝 0) (𝓝 0) := by
   simpa only [map_zero] using (Complex.continuous_conj.continuousAt (x := (0:ℂ))).tendsto
 

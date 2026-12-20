@@ -50,7 +50,12 @@ theorem factorization {s : ℂ} (hs : 1 < s.re) :
   have he : (fun p => ∏ χ : Y, Cyclotomic.localTerm χ.val s p) =
       fun p => Cyclotomic.block F p s := funext fun p => local_identity n K p F s
   rw [he] at ht
-  exact ht.unique (Cyclotomic.grouped_euler F hs)
+  -- The intermediate field and the number-field Euler product can use
+  -- different presentations of the unique rational algebra structure.
+  have changeAlg {a b : Algebra ℚ F} (h : @IsGalois ℚ F _ _ a) : @IsGalois ℚ F _ _ b := by
+    rwa [Subsingleton.elim b a]
+  have hF : IsGalois ℚ F := inferInstance
+  exact ht.unique (@Cyclotomic.grouped_euler F _ _ (changeAlg hF) s hs)
 
 def continuation : DedekindContinuation F where
   value := total (dual n K F.fixingSubgroup)

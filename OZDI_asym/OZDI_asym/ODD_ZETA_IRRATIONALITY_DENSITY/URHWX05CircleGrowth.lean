@@ -38,7 +38,7 @@ theorem growth_of_log {K : ℝ} (hk : 0 ≤ K)
     refine h.congr' ?_
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with R hR
     change 2*K * (Real.log (2*R) / (2*R)) = _
-    field_simp <;> ring
+    field_simp
   · filter_upwards [hb, eventually_ge_atTop (1 : ℝ)] with R hR hr
     exact ⟨mul_nonneg (mul_nonneg hk (by linarith)) (Real.log_nonneg (by linarith)), hR⟩
 
@@ -50,7 +50,7 @@ theorem growth_of_power {K p : ℝ} (hk : 0 ≤ K) (hp : p < 2)
     rw [mul_zero] at h
     refine h.congr' ?_
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with R hR
-    have he : -(2-p) = p - ((2 : ℕ) : ℝ) := by norm_num <;> ring
+    have he : -(2-p) = p - ((2 : ℕ) : ℝ) := by norm_num
     rw [he, Real.rpow_sub_natCast hR.ne', mul_div_assoc]
   · filter_upwards [hb, eventually_gt_atTop (0 : ℝ)] with R hR hr
     exact ⟨mul_nonneg hk (Real.rpow_nonneg hr.le p), hR⟩

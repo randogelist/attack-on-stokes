@@ -152,7 +152,6 @@ theorem selected_urh_of_mixed_poles
 #print axioms PoleList.cell_error
 #print axioms closeSteps_continuous
 #print axioms finitePoleTest_of_continuous
-#print axioms applies
 #print axioms reflect_tendsto_zero
 #print axioms reflected_argument
 #print axioms reflected_product_ode

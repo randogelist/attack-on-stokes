@@ -64,6 +64,7 @@ theorem linear (a : ℂ) : Controlled (fun s => s - a) := by
   let A := 1 + ‖a + 2‖
   have ha : 1 ≤ A := le_add_of_nonneg_right (norm_nonneg _)
   refine ⟨A, by linarith, fun s hs => ?_⟩
+  change ‖s - a‖ ≤ _
   have hr := (outer_re hs).2
   have hl := outer_log hs
   have hu : ‖s - a‖ ≤ A * ‖s + 2‖ := by

@@ -33,7 +33,8 @@ theorem quadraticUnit_mirror (s : ℂ) : conj (quadraticUnit (mirror s)) = quadr
 
 theorem quadraticUnit_log (s : ℂ) : logDeriv quadraticUnit s = 2 * (s - 1/2) := by
   have hd : HasDerivAt quadraticUnit (quadraticUnit s * (2 * (s - 1/2))) s := by
-    simpa [quadraticUnit] using (((hasDerivAt_id' s).sub_const ((1 : ℂ)/2)).fun_pow 2).cexp
+    unfold quadraticUnit
+    simpa using (((hasDerivAt_id' s).sub_const ((1 : ℂ)/2)).fun_pow 2).cexp
   rw [logDeriv_apply, hd.deriv, mul_div_cancel_left₀ _ (quadraticUnit_ne s)]
 
 namespace Completion
@@ -52,6 +53,7 @@ def twist : Completion H m where
       obtain ⟨p, hp, _⟩ := H.nonzero m
       refine ⟨p, hp, Eventually.frequently ?_⟩
       filter_upwards [mem_nhdsWithin_of_mem_nhds (strip_open.mem_nhds hp)] with z hz
+      change C.J z * quadraticUnit z = C.identify.factor z * quadraticUnit z * H.value m z
       rw [C.identify.eq hz, Pi.mul_apply]
       ring
   }
@@ -60,6 +62,7 @@ def twist : Completion H m where
   nonzero := C.nonzero
   equation := by
     intro z hz
+    change C.J z * quadraticUnit z = C.ω * conj (C.J (mirror z) * quadraticUnit (mirror z))
     rw [C.equation z hz, map_mul, quadraticUnit_mirror, mul_assoc]
 
 theorem twist_full (j : ℕ) : C.twist.full j = C.full j + 2 * oddAnchor j := by

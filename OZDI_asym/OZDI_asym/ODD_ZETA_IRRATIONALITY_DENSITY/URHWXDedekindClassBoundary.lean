@@ -117,6 +117,7 @@ theorem Boundary.finiteLeft_iff (D : Boundary V) (ht : D.T 1 ≠ 0)
     refine ⟨_, ((hg.div hb h).congr' ?_)⟩
     filter_upwards [hlink, hb.eventually_ne h] with x hx hne
     change D.T x * U x / D.B x = f x
+    change D.B x ≠ 0 at hne
     rw [hx, mul_div_cancel_left₀ _ hne]
 
 theorem Row.pass_iff_zero (r : Row H) (D : Boundary r.standard)

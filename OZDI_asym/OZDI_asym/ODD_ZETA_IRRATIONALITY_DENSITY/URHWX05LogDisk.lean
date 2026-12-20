@@ -92,7 +92,7 @@ theorem oscillation {g : ℂ → ℂ} {r M : ℝ} (hr : 0 < r) (hM : 0 < M)
   have ht := Complex.dist_le_div_mul_dist_of_mapsTo_ball
     ((hf.deriv isOpen_ball).mono hsmall) hs hw'
   rw [hd w (hsmall hw'), hd 0 (mem_ball_self hR), dist_zero_right, dist_eq_norm] at ht
-  exact ht.trans_eq (by field_simp <;> ring)
+  exact ht.trans_eq (by field_simp)
 
 end LogDisk
 

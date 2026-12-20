@@ -64,7 +64,8 @@ theorem chart_left {w : ℂ} (hw : ‖w‖ < 1) :
   rw [prefixChart, add_sub_cancel_right, inversePrimeCayley]
   apply (div_eq_iff (inversePrimeCayley_denominator_ne _ (primeCayley_right hw))).mpr
   unfold primeCayley
-  field_simp [hd] <;> ring
+  field_simp [hd]
+  ring
 
 #print axioms chart_center
 #print axioms chart_disk

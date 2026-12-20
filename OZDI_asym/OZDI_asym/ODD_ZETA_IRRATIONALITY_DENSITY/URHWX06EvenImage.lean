@@ -35,8 +35,7 @@ theorem ResidualProbes.even_estimate (h : ResidualProbes P I EvenTest) :
   intro d hd
   obtain ⟨M, h0, _, hm, ht⟩ := h d hd
   have hz : centeredPrime S d M 0 = 0 := by
-    have empty : Finset.Icc 2 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt (by norm_num)
-    simp [centeredPrime, empty, h0]
+    simp [centeredPrime, h0]
   exact (sparseEnergy_iff_disk_nonzero P d).mpr
     (hm.nonzero_of_even (even_halfBound hz ht)
       (P.continuation.analytic d) (P.continuation.centerNonzero d))

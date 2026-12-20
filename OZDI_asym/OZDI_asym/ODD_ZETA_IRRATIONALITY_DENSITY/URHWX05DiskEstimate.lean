@@ -70,7 +70,8 @@ theorem disk_convergence {R M : ℕ → ℝ} (hr : Tendsto R atTop atTop)
     refine h.congr' ?_
     filter_upwards [hr.eventually (eventually_gt_atTop 0)] with n hn
     unfold r
-    field_simp <;> ring
+    field_simp
+    ring
   have hl := (hs.const_mul 8).mul_const ‖mirror a - a‖
   rw [mul_zero, zero_mul] at hl
   rw [Metric.tendsto_nhds]

@@ -83,8 +83,7 @@ theorem prefixAverage_centered (S : AutomorphicData) (d : S.Datum) {M : ℕ → 
         (∑ k ∈ Finset.Icc 2 n, (S.vonMangoldt d k).re) - (M n).re := by
     by_cases hn : n = 0
     · subst n
-      have empty : Finset.Icc 2 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt (by norm_num)
-      simp [empty, h0]
+      simp [h0]
     rw [if_neg hn, centeredPrime, Complex.sub_re, Complex.re_sum]
   unfold prefixAverage prefixReal
   simp only [hterm, Finset.sum_sub_distrib]

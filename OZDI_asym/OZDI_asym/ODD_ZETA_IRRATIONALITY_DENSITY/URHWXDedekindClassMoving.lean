@@ -66,7 +66,7 @@ theorem detected_iff [NeBot l] (model : ClassCharacter K → α → ℂ)
       Same r.coeff (coefficient χ) → read r t = model χ t)
     (ht : ∀ χ, Tendsto (model χ) l (𝓝 (mainTerm χ))) :
     Detected K l read ↔ ∃ r : Row H, Member K r.coeff ∧ Pass K r.coeff := by
-  letI : Finite (ClassCharacter K) := finite_characters K
+  let _ : Finite (ClassCharacter K) := finite_characters K
   constructor
   · rintro ⟨ε, he, h⟩
     have hc : ∃ᶠ t in l, ∃ χ : ClassCharacter K,
@@ -118,12 +118,12 @@ theorem residue_test (K : Type) [Field K] [NumberField K] (H : StripLFamily) :
   exact fun r _ hc => r.scaled_eq hc hx
 
 theorem means_iff (H : StripLFamily) : Means H ↔ Supply H :=
-  ⟨fun h K f nf hK => (mean_test K H).mp (h K hK),
-    fun h K f nf hK => (mean_test K H).mpr (h K hK)⟩
+  ⟨fun h K _ _ hK => (mean_test K H).mp (h K hK),
+    fun h K _ _ hK => (mean_test K H).mpr (h K hK)⟩
 
 theorem residues_iff (H : StripLFamily) : Residues H ↔ Supply H :=
-  ⟨fun h K f nf hK => (residue_test K H).mp (h K hK),
-    fun h K f nf hK => (residue_test K H).mpr (h K hK)⟩
+  ⟨fun h K _ _ hK => (residue_test K H).mp (h K hK),
+    fun h K _ _ hK => (residue_test K H).mpr (h K hK)⟩
 
 theorem means_iff_residues (H : StripLFamily) : Means H ↔ Residues H :=
   (means_iff H).trans (residues_iff H).symm
