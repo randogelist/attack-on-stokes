@@ -36,6 +36,10 @@ matters because a sector admits other sufficient kinds of transfer.
 
 The build phase finished with exit 0. All **58** declarations matched the print commands in the submitted entry point by name and line. **53** use only `propext`, `Classical.choice` and `Quot.sound`. The **5** specializations to selected data additionally use `RHAX00_FAMILY_DATA`. No `sorryAx` appeared. Explicit hypotheses are separate from axiom dependencies. These counts describe the R03 work check only.
 
+The [initial build](https://github.com/randogelist/test/actions/runs/50600703329/job/156134807722) exposed two issues in the translation proof, corrected in the checked source. Native work checks and final certification are separate.
+
+Across the four packages in the [six-root index](URH_LITERATURE_LINKS.md) and this R03 check, there are **200 distinct fully qualified declarations**. Of these, 160 have only standard axioms and 40 additionally use the selected-family datum. This comparison uses each package's final indexed job, excludes retries and earlier versions, and counts by namespace and declaration name.
+
 <details>
 <summary>Declarations and axiom lists</summary>
 
@@ -122,7 +126,12 @@ the imprimitive Euler factors preserves its status as a strip zero,
 and the translation preserves its real part. [Presented.line](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/Spine/Products.lean#L21-L26)
 combines the existing product exclusion and off-line characterization.
 
-The construction uses three earlier project inputs.
+The starting Dirichlet result is an imported project dependency.
+[literal_primitive](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean#L15-L19) invokes
+`LFunction_eq_zero_re_of_isPrimitive` for the actual character L-function.
+R03 checks how that result propagates through the following identities.
+The axiom readout describes the native build and does not constitute
+a separate audit of the arithmetic library or a new proof of its inputs.
 
 | Earlier input | Role | Prior check |
 |---|---|---|
@@ -207,3 +216,22 @@ Thus the rational character results settle concrete instances. Both
 selected roots retain their remaining arithmetic obligations. Neither
 the original six-root route nor the direct route proves URH from
 literature conjectures alone.
+
+## Another sufficient input for O05
+
+There is a useful composition on paper with the existing Dedekind
+coverage interface. Write $F$ for the selected finite-order family.
+Once the literal Dedekind line law is available, a
+[FixedCover](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L19-L32) for $F_{\rm rem}$ alone suffices.
+For each remaining label choose a literal Dedekind function containing
+all its strip zeros. Restrict the literal line law along this cover.
+The result is $\mathrm{RH}(F_{\rm rem})$, exactly the second conjunct
+of [URH_iff_remainders](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/main.lean#L69-L74). With the Grand input one can
+also recover the original sector using [sector_iff_remainder](https://github.com/randogelist/attack-on-stokes/blob/ab2e52cb7c46f2ba790215e3837a1fc19749fc9c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHR03Hecke/Spine/Receiver.lean#L21-L24).
+
+A proposed cover of this kind must supply its field and prove the zero
+transfer. For example, an identity $\zeta_E(s)=F_L(s)G_L(s)$ with
+$G_L$ holomorphic throughout the strip suffices for that label. Both the
+field and the factorization must be supplied for every remaining label.
+This composition is a route for future realization work. It is not
+counted as a new native declaration.
