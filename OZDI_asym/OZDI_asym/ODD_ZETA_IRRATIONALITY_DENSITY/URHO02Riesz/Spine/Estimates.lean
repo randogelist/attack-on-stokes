@@ -1,7 +1,8 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Formula
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Samples
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Recover
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Boundary
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Hecke
 
 /-!
 The split-prime root, the fourth-power estimate for the actual field
@@ -98,6 +99,53 @@ theorem O02_of_cofinal_formulas {T : Tower}
   obtain ⟨j, hJ, hj, hjK⟩ := data J
   exact ⟨j, hJ, hj, fieldFourth_of_formula hjK
     (grh (T.stage j).K (T.stage j).gal) (exponent_range hj).1.le⟩
+
+/-- A second sufficient set of analytic tasks. Spectral continuity and the
+spectral moment evaluations must hold for the same completion on each chosen
+level. The derivative samples and reconstruction are internal steps. -/
+def SampleData (K : Type) [Field K] [NumberField K] : Prop :=
+  ∃ F : FieldCompletion K, F.object.OrderBound ∧ MomentData F
+
+theorem formulaData_of_samples {K : Type} [Field K] [NumberField K]
+    (h : SampleData K) : FormulaData K := by
+  obtain ⟨F, ho, hm⟩ := h
+  exact ⟨F, ho, formula_of_moments F ho hm⟩
+
+theorem O02_of_cofinal_samples {T : Tower}
+    (data : UnboundedLevels (fun j => SampleData (T.stage j).K))
+    (grh : GALOIS_DEDEKIND_RH) : CX_PNT_SPLIT_FOURTH T := by
+  refine O02_of_cofinal_formulas ?_ grh
+  intro J
+  obtain ⟨j, hJ, hj, hjK⟩ := data J
+  exact ⟨j, hJ, hj, formulaData_of_samples hjK⟩
+
+/-- Use the same two-pole Hecke completion as O01. Division by 2π
+cannot increase the norm or the order bound. -/
+def HeckeGrowth {K : Type} [Field K] [NumberField K] (H : O01.HeckeData K) : Prop :=
+  ∃ C θ : ℝ, 0 ≤ C ∧ 1 ≤ θ ∧ θ < 2 ∧
+    ∀ s : ℂ, ‖H.value s‖ ≤ Real.exp (C * (1 + ‖s‖)^θ)
+
+theorem order_of_hecke {K : Type} [Field K] [NumberField K] (H : O01.HeckeData K)
+    (growth : HeckeGrowth H) : H.toField.object.OrderBound := by
+  obtain ⟨C, θ, hC, hθ, ht, hg⟩ := growth
+  refine ⟨C, θ, hC, hθ, ht, fun s => ?_⟩
+  change ‖H.value s / 2 / (Real.pi : ℂ)‖ ≤ _
+  rw [norm_div, norm_div, Complex.norm_two, Complex.norm_of_nonneg Real.pi_pos.le]
+  have hp : 1 ≤ Real.pi := by linarith [Real.pi_gt_three]
+  exact (div_le_self (by positivity) hp).trans
+    ((div_le_self (norm_nonneg _) (by norm_num : (1:ℝ) ≤ 2)).trans (hg s))
+
+/-- The order bound and the spectral calculation are for the O01
+completion itself. The latter can use the GRH conclusion about zeros. -/
+theorem O02_of_cofinal_hecke {T : Tower}
+    (models : UnboundedLevels (fun j => ∃ H : O01.HeckeData (T.stage j).K,
+      HeckeGrowth H ∧ (DedekindFieldRH (T.stage j).K → MomentData H.toField)))
+    (grh : GALOIS_DEDEKIND_RH) : CX_PNT_SPLIT_FOURTH T := by
+  refine O02_of_cofinal_samples ?_ grh
+  intro J
+  obtain ⟨j, hJ, hj, H, growth, spectral⟩ := models J
+  exact ⟨j, hJ, hj, H.toField, order_of_hecke H growth,
+    spectral (grh (T.stage j).K (T.stage j).gal)⟩
 
 theorem URH_of_field_riesz {T : Tower} (data : TowerBackground T)
     (cx : FieldLevels T)
