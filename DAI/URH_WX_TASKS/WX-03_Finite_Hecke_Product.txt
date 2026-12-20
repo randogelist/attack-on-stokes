@@ -65,7 +65,7 @@ a nonempty list containing each L, with full original labels and
 distinct lifts closed under quotients. selected_tables M h uses the
 shortest cyclic lists. It still needs M and those selected witnesses.
 
-Sections 15–18 and URHWX03BlockCheck add uncompiled source for a
+Worker 2 checked URHWX03BlockCheck at 9f8d633527. Sections 15–18 use a
 BlockModel M identifying each object with a finite Dirichlet product.
 Keep all characters of a selected object together. At a common level,
 M.spectrum gives all attainable list lengths by searching the available

@@ -8,7 +8,7 @@ Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extension  Worker 1 checked URHWX03ConductorCheck via URHWXPreleanCheck at 46b0812e33.
            Worker 2 checked URHWX03PowerCheck and URHWX03ClassificationCheck
            via URHWXExtensionCheck at 32785d4522.
-Latest     URHWX03BlockCheck is uncompiled PreLean.
+Latest     Worker 2 checked URHWX03BlockCheck at 9f8d633527.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
@@ -348,8 +348,8 @@ the earlier checked targets have not been changed by this addition.
     M and h remain explicit. No claim is made for arbitrary unlabelled
     lists or for the auxiliary reading of BX-18.
 
-Several Dirichlet factors per object, uncompiled
-------------------------------------------------
+Several Dirichlet factors per object
+------------------------------------
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03BlockCheck:leanArts
 

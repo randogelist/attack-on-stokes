@@ -40,7 +40,7 @@ gives a finite test for a proposed list and makes the power test
 necessary for *every* literal provider under a Dirichlet model.
 [Worker 2](URH_WX_NATIVE.md) checked both targets via `URHWXExtensionCheck` at `32785d4522`.
 
-**Sections 15–18.** The uncompiled [block target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
+**Sections 15–18.** [Worker 2](URH_WX_NATIVE.md) checked these 14 modules at `9f8d633527`. The [block target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
 allows one selected object to represent several Dirichlet factors.
 A finite search gives all possible list lengths from the available
 character sets at a common level. The least length also stabilizes

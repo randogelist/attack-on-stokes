@@ -1,7 +1,7 @@
 # Selected URH · Native Lean checks
 
 Worker 1 (`leaner-e-01`) and Worker 2 (`leaner-e-02`) built these conditional
-results with Lean 4.33.0. Worker 2 handled the WX extension check below.
+results with Lean 4.33.0. Worker 2 handled the WX extension and block checks.
 Each linked job records build exit 0 on attempt 1 for the source in its row.
 The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4932) remain open.
 
@@ -36,6 +36,7 @@ The request and job links require access to the private scheduler.
 | `URHWXPreleanCheck` | [`5a48577965`](https://github.com/randogelist/attack-on-stokes/commit/5a4857796513b4f7b2fbec31eacd380cbb06f55a) | [Request](https://github.com/randogelist/test/blob/4a7a6cef9363f543246d4883fa507d8c28417fa7/requests/dai-anchors-wxprelean-5a48577965-e01.json) · [Job 156015850353](https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353) | 31 | 14 |
 | `URHConditionalClosure.main` | [`d6e885347e`](https://github.com/randogelist/attack-on-stokes/commit/d6e885347e054d28593185e7b66f6c513aeab6d0) | [Request](https://github.com/randogelist/test/blob/9fe6b9055bd7eb909feb82da638afca74a2ebee7/requests/dai-urh-joint-d6e885347e-e01.json) · [Job 156020943192](https://github.com/randogelist/test/actions/runs/50564042514/job/156020943192) | 8 | 4 |
 | `URHWXExtensionCheck` | [`32785d4522`](https://github.com/randogelist/attack-on-stokes/commit/32785d45222a2a0a7cebfc407810febda4772cca) | [Request](https://github.com/randogelist/test/blob/712d56043684c9e8a2cd08a121ef845327085222/requests/dai-anchors-wxext-32785d4522-e02.json) · [Job 156038601804](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804) | 61 | 18 |
+| `URHWX03BlockCheck` | [`9f8d633527`](https://github.com/randogelist/attack-on-stokes/commit/9f8d6335279c890992a15e07ac3a8ac3309b699d) | [Request](https://github.com/randogelist/test/blob/c63980f01986101882926af818f2ddf4d1975e3b/requests/dai-anchors-wxext-9f8d633527-e02.json) · [Job 156041879694](https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694) | 53 | 16 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -145,6 +146,35 @@ In WX-06, `#print axioms applies` referred to a word in a comment.
 The corrected query checks `nonzero_of_frequent_ode` where that private
 lemma is defined. The 133 type queries are separate from the axiom counts.
 The selected-family hypotheses remain explicit.
+
+## Worker 2 · WX-03 block products
+
+The [block check](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
+at `9f8d633527` covers the 14 additional modules for whole Dirichlet
+products. Its 69 axiom reports and 18 type queries are separate from
+the extension counts and from the historical 16-job index.
+The [first submission](https://github.com/randogelist/test/actions/runs/50570039724/job/156039691514)
+failed on the character orthogonality identity and the example at level
+five. The corrected proofs split on equality of residue classes and use
+`one_ne_zero` in `Fin 2`. The successful build reported three warnings
+about unused section instances in `URHWX03Grouped` and `URHWX03BlockFinite`.
+The block model and the selected literal witnesses remain inputs.
+
+At this revision the four import graphs below cover all 375 URH modules.
+Each graph's URH source files agree with the corresponding passing revision.
+The last column counts each file once in the order shown.
+
+| Target | Passing revision | URH files in graph | Additional files |
+| --- | --- | ---: | ---: |
+| `URHWXPreleanCheck` | `5a48577965` | 238 | 238 |
+| `URHWXExtensionCheck` | `32785d4522` | 338 | 120 |
+| `URHConditionalClosure.main` | `d6e885347e` | 157 | 3 |
+| `URHWX03BlockCheck` | `9f8d633527` | 185 | 14 |
+
+The 120 files in the second row include the 119 inventory modules and
+the new joint entry point. The two Worker 2 batches account for 657
+axiom queries in total. Of these, 560 use only the standard axioms and
+97 also use the family axiom. No report in that count includes `sorryAx`.
 
 ## What the checks establish
 
