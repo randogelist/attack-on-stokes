@@ -99,6 +99,15 @@ theorem URH_of_galois_grh_direct {T : Tower} (data : TowerBackground T)
 #print axioms compact_recovery
 #print axioms formula_real
 #print axioms formula_of_moments
+#print axioms root_countable
+#print axioms compactZero_linear
+#print axioms compactZero_bound
+#print axioms paired_continuous
+#print axioms compactZero_single
+#print axioms compactZero_cont
+#print axioms compactZero_interchange
+#print axioms compact_spectral_eq
+#print axioms moments_of_kernels
 #print axioms O02_of_field_riesz
 #print axioms O02_iff_field_riesz
 #print axioms O02_iff_mean_levels
@@ -113,6 +122,7 @@ theorem URH_of_galois_grh_direct {T : Tower} (data : TowerBackground T)
 #print axioms O02_of_cofinal_samples
 #print axioms order_of_hecke
 #print axioms O02_of_cofinal_hecke
+#print axioms O02_of_cofinal_kernels
 #print axioms URH_of_field_riesz
 #print axioms URH_of_grh_and_riesz
 #print axioms URH_of_cofinal_formulas

@@ -1,5 +1,5 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Formula
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Recover
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Zeros
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Boundary
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.Spine.Hecke
@@ -146,6 +146,18 @@ theorem O02_of_cofinal_hecke {T : Tower}
   obtain ⟨j, hJ, hj, H, growth, spectral⟩ := models J
   exact ⟨j, hJ, hj, H.toField, order_of_hecke H growth,
     spectral (grh (T.stage j).K (T.stage j).gal)⟩
+
+/-- Only the finite part and each individual zero kernel have to be
+integrated. The infinite series interchange follows from the mass at 3. -/
+theorem O02_of_cofinal_kernels {T : Tower}
+    (models : UnboundedLevels (fun j => ∃ H : O01.HeckeData (T.stage j).K,
+      HeckeGrowth H ∧ (DedekindFieldRH (T.stage j).K → KernelMoments H.toField)))
+    (grh : GALOIS_DEDEKIND_RH) : CX_PNT_SPLIT_FOURTH T := by
+  refine O02_of_cofinal_hecke ?_ grh
+  intro J
+  obtain ⟨j, hJ, hj, H, growth, individual⟩ := models J
+  exact ⟨j, hJ, hj, H, growth, fun rh =>
+    moments_of_kernels H.toField (order_of_hecke H growth) rh (individual rh)⟩
 
 theorem URH_of_field_riesz {T : Tower} (data : TowerBackground T)
     (cx : FieldLevels T)

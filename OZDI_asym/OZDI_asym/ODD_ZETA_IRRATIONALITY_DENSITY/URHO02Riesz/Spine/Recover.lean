@@ -34,7 +34,11 @@ theorem compact_recovery {f g : ℝ → ℝ}
     intro j
     simp only [sub_mul]
     have hj : ContinuousOn (fun y : ℝ => y^j) (Icc 0 1) := continuousOn_id.pow j
-    rw [integral_sub (hf.mul hj).integrableOn_Icc (hg.mul hj).integrableOn_Icc]
+    have hfi : IntegrableOn (fun y => compactRow f y * y^j) (Icc (0:ℝ) 1) :=
+      (hf.mul hj).integrableOn_Icc
+    have hgi : IntegrableOn (fun y => compactRow g y * y^j) (Icc (0:ℝ) 1) :=
+      (hg.mul hj).integrableOn_Icc
+    rw [integral_sub hfi hgi]
     exact sub_eq_zero.mpr (mom j)
   have hp : 0 < x := zero_lt_one.trans_le hx
   have hy : (x⁻¹)^2 ∈ Icc (0:ℝ) 1 :=
