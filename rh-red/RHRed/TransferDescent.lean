@@ -98,9 +98,9 @@ private def makePlan (env : Environment) (s : Result) (locked : NameHashSet)
   let mut mixed : NameHashSet := {}
   let mut weight : Std.HashMap Name Nat := {}
   let mut out : Array Item := #[]
-  let mut polyCount := 0
-  let mut protectedCount := 0
-  let mut mass := 0
+  let mut polyCount : Nat := 0
+  let mut protectedCount : Nat := 0
+  let mut mass : Nat := 0
   for n in s.order.reverse do
     let row := s.graph[n]!
     let allowed := match env.getModuleIdxFor? n with
