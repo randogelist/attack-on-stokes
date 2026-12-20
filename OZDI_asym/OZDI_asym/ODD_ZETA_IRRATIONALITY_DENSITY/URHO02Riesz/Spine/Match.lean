@@ -35,7 +35,7 @@ variable [IsGalois ℚ K]
 /-- A place at rational norm p has inertia degree one. -/
 theorem degree_one_of_atNorm (p : Nat.Primes) (v : WX02.Place K)
     (hv : v ∈ WX01.PlaceLog.atNorm K p.val) : WX03.Pole.degree K p = 1 := by
-  letI : Fact p.val.Prime := ⟨p.property⟩
+  let _ : Fact p.val.Prime := ⟨p.property⟩
   have hnorm : Ideal.absNorm v.asIdeal = p.val := WX01.PlaceLog.mem_atNorm.mp hv
   have hi : WX01.PlaceLog.index (v, 0) = p.val ^ 1 := by
     simpa only [WX01.PlaceLog.index, Nat.zero_add, pow_one] using hnorm
@@ -47,6 +47,7 @@ theorem degree_one_of_atNorm (p : Nat.Primes) (v : WX02.Place K)
   let Q : ↥(Above K p) := ⟨v.asIdeal, v.isPrime, hover⟩
   rw [WX03.Pole.degree, inertiaDegIn_eq_inertiaDeg (below p) Q.val Gal(K/ℚ)]
   apply Nat.pow_right_injective p.property.two_le
+  change p.val ^ (Q.val.inertiaDeg ℤ) = p.val ^ 1
   rw [Ideal.pow_inertiaDeg p.val Q.val, pow_one]
   exact hnorm
 

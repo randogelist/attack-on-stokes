@@ -1,5 +1,6 @@
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Mean
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Mass
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Formula
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Samples
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.Spine.Boundary
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
 
 /-!
@@ -70,6 +71,34 @@ theorem O02_iff_grh_via_riesz {T : Tower} (data : TowerBackground T)
     CX_PNT_SPLIT_FOURTH T ↔ GALOIS_DEDEKIND_RH :=
   ⟨O02.galois_grh_of_O02 data ex, O02_of_grh_and_riesz T bridge⟩
 
+/-- Classical data, with no critical-line or prime-estimate hypothesis.
+The same completion must work for both clauses. -/
+def FormulaData (K : Type) [Field K] [NumberField K] : Prop :=
+  ∃ F : FieldCompletion K, F.object.OrderBound ∧ PairedFormula F
+
+theorem fieldFourth_of_formula {K : Type} [Field K] [NumberField K]
+    (data : FormulaData K) (grh : DedekindFieldRH K) {a : ℝ} (ha : 1/2 ≤ a) :
+    FieldFourth K a := by
+  obtain ⟨F, ho, hf⟩ := data
+  exact fieldFourth_mono ha (square_root_field F ho (boundary_free F) hf grh)
+
+theorem lower_of_formulas
+    (data : ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], FormulaData K) :
+    DedekindRieszLower := by
+  intro K fld nf gal rh a ha
+  exact fieldFourth_of_formula (data K) rh ha.le
+
+/-- A cofinal collection of formulas suffices. No analytic data required
+on the other fields, and no use of O01 in this implication. -/
+theorem O02_of_cofinal_formulas {T : Tower}
+    (data : UnboundedLevels (fun j => FormulaData (T.stage j).K))
+    (grh : GALOIS_DEDEKIND_RH) : CX_PNT_SPLIT_FOURTH T := by
+  apply O02_of_field_riesz
+  intro J
+  obtain ⟨j, hJ, hj, hjK⟩ := data J
+  exact ⟨j, hJ, hj, fieldFourth_of_formula hjK
+    (grh (T.stage j).K (T.stage j).gal) (exponent_range hj).1.le⟩
+
 theorem URH_of_field_riesz {T : Tower} (data : TowerBackground T)
     (cx : FieldLevels T)
     (g : GrandData selectedFamilies.grand)
@@ -87,6 +116,16 @@ theorem URH_of_grh_and_riesz {T : Tower} (data : TowerBackground T)
     (m : Sector selectedFamilies.motivic selectedFamilies.grand) :
     UNIVERSAL_RH selectedUniversal :=
   URH_of_tower_potential data (O02_of_grh_and_riesz T bridge grh) g h f m
+
+theorem URH_of_cofinal_formulas {T : Tower} (data : TowerBackground T)
+    (formulas : UnboundedLevels (fun j => FormulaData (T.stage j).K))
+    (grh : GALOIS_DEDEKIND_RH)
+    (g : GrandData selectedFamilies.grand)
+    (h : Sector selectedFamilies.hecke selectedFamilies.grand)
+    (f : Sector selectedFamilies.finiteHecke selectedFamilies.grand)
+    (m : Sector selectedFamilies.motivic selectedFamilies.grand) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_tower_potential data (O02_of_cofinal_formulas formulas grh) g h f m
 
 #print axioms splitRow_norm_le
 #print axioms degree_one_of_atNorm
@@ -116,6 +155,27 @@ theorem URH_of_grh_and_riesz {T : Tower} (data : TowerBackground T)
 #print axioms reciprocal_mass_summable
 #print axioms reciprocal_mass_of_expansion
 #print axioms field_reciprocal_mass
+#print axioms field_root_line
+#print axioms archTerm_le_log
+#print axioms archTerm_le
+#print axioms pairedKernel_bound
+#print axioms fieldRow_im_zero
+#print axioms phase_nonneg
+#print axioms log_term_nonneg
+#print axioms zeta_product
+#print axioms continuation_boundary
+#print axioms field_cleared_one
+#print axioms boundary_free
+#print axioms sample_coe
+#print axioms prime_slope_sum
+#print axioms adjacent_prime_sum
+#print axioms adjacent_slope
+#print axioms adjacent_zero_sum
+#print axioms zeroTerm_bound
+#print axioms zero_series
+#print axioms arch_sum
+#print axioms square_root_field
+#print axioms fieldFourth_mono
 #print axioms O02_of_field_riesz
 #print axioms O02_iff_field_riesz
 #print axioms O02_iff_mean_levels
@@ -123,8 +183,12 @@ theorem URH_of_grh_and_riesz {T : Tower} (data : TowerBackground T)
 #print axioms lower_of_effective
 #print axioms O02_of_grh_and_riesz
 #print axioms O02_iff_grh_via_riesz
+#print axioms fieldFourth_of_formula
+#print axioms lower_of_formulas
+#print axioms O02_of_cofinal_formulas
 #print axioms URH_of_field_riesz
 #print axioms URH_of_grh_and_riesz
+#print axioms URH_of_cofinal_formulas
 
 end Secondgen.Admission.OddURH.O02Riesz
 
