@@ -55,8 +55,12 @@ def decode (code : List ℕ) : Option GeneratorProgram :=
   match code with
   | m :: a :: b :: step :: start :: rest => do
       let os ← decodeOverrides rest
-      pure { templates := m, offset := a, slope := b,
-        scaleStride := step, scaleStart := start, overrides := os }
+      pure { templates := m
+             offset := a
+             slope := b
+             scaleStride := step
+             scaleStart := start
+             overrides := os }
   | _ => none
 
 def filterPrimes (k : ℕ) : List ℕ :=
@@ -87,12 +91,12 @@ def residue (g : GeneratorProgram) (p i : ℕ) : ℕ :=
   | none => (g.offset + g.slope * i) % p
   | some r => (r.offset + r.slope * i) % p
 
-def matches (g : GeneratorProgram) (k i a : ℕ) : Bool :=
+def «matches» (g : GeneratorProgram) (k i a : ℕ) : Bool :=
   (filterPrimes k).all (fun p => a % p == g.residue p i)
 
 def numeratorRoots (g : GeneratorProgram) (k i : ℕ) : Finset ℕ :=
   (Finset.range (3 * k / 40 + 1)).filter
-    (fun a => 0 < a ∧ g.matches k i a = true)
+    (fun a => 0 < a ∧ g.«matches» k i a = true)
 
 def numerator (g : GeneratorProgram) (k : ℕ) : ℚ[X] :=
   ∏ i ∈ Finset.range (g.templateCount k),

@@ -240,7 +240,7 @@ theorem integerizedKernelWeight_cast
     (integerizedKernelWeight v b : ℚ) =
         ((v b).num : ℚ) *
           ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) := by
-      simp [integerizedKernelWeight]
+      simp only [integerizedKernelWeight, Int.cast_mul, Int.cast_natCast]
     _ = ((v b).num : ℚ) *
           ((kernelWeightDenominator v : ℚ) / ((v b).den : ℚ)) := by
       rw [hquot]
@@ -339,8 +339,7 @@ theorem pearson_normalizedDeterminant_integerization_invariant
     pearsonDeterminant_integerized_eq_commonDenominator_pow]
   have hden : ((kernelWeightDenominator v : ℚ) : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos v))
-  push_cast
-  rw [inv_pow]
+  push_cast at hden ⊢
   field_simp [pow_ne_zero m hden] <;> ring
 
 /-- A rational integrality certificate transfers unchanged to integerized weights. -/

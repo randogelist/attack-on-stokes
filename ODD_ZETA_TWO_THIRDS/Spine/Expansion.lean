@@ -76,7 +76,7 @@ theorem integer_form (e : PolarExpansion x N I n value) :
   have hi : 2 * k + 1 ∈ Finset.Icc 1 (2 * N + 1) :=
     Finset.mem_Icc.mpr ⟨Nat.succ_pos _, Nat.succ_le_succ (Nat.mul_le_mul_left 2 hkn)⟩
   obtain ⟨z, hz⟩ : ∃ z : ℤ, C k = (z : ℚ) := Poles.coeff_int e.w e.hV hi
-  rw [hz, Rat.cast_intCast, Rat.num_intCast]
+  simp only [hz, Rat.cast_intCast, Rat.num_intCast]
 
 end PolarExpansion
 

@@ -144,7 +144,7 @@ theorem cleared_eval (F : MomentFamily) (k : ℕ) :
     (Int.castRingHom ℝ) zetaValue =
       ((F.normalized k).eval₂ (Rat.castHom ℝ) zetaValue *
         (F.largeDenominator k : ℝ)) * (F.smallDenominator k : ℝ)
-  rw [CanonicalNormalization.eval₂_integerPolynomial,
+  rw [CanonicalNormalization.eval₂_integerPolynomial, ← MomentFamily.denominator,
     F.denominator_split k, Nat.cast_mul]
   ring
 

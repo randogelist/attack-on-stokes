@@ -66,7 +66,7 @@ private theorem twice_sum_Icc (N : ℕ) :
   induction N with
   | zero => simp
   | succ N ih =>
-    rw [Nat.succ_eq_add_one, sum_Icc_succ_top (Nat.succ_pos N), add_mul, ih]
+    rw [sum_Icc_succ_top (Nat.succ_pos N), add_mul, ih]
     ring
 
 /-- In fact more than `r` denominators meet the threshold when `r` is positive. -/

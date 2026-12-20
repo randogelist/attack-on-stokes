@@ -124,7 +124,8 @@ private theorem integerConstant_integral (p : ℕ) (n : ℤ) :
       (C n) (by decide) (by simp)
   have h : CanonicalNormalization.denominator (C (n : ℚ)) = 1 :=
     Nat.dvd_one.mp hd
-  simp [h]
+  rw [h]
+  simp
 
 theorem zero_integral (h p : ℕ) :
     IntegralAt p (0 : Matrix (Fin h) (Fin h) ℚ[X]) := by

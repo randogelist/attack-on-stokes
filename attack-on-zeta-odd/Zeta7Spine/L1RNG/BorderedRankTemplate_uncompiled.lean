@@ -37,7 +37,7 @@ theorem map_clearEntry (d : ℕ) (P : ℚ[X])
         (C (CanonicalNormalization.denominator P : ℚ) * P) := by
       rw [clearEntry, Polynomial.map_mul, Polynomial.map_C,
         CanonicalNormalization.map_integerPolynomial]
-      simp
+      simp only [Int.coe_castRingHom, Int.cast_natCast]
     _ = _ := by
       rw [← mul_assoc, ← Polynomial.C_mul, ← Nat.cast_mul,
         Nat.div_mul_cancel hd]
@@ -81,7 +81,8 @@ theorem determinant_unit_clearer {ι : Type*} [Fintype ι] [DecidableEq ι]
   have hd : 0 < d := entryProduct_pos M
   have hp : d.factorization p = 0 := entryProduct_unit p M h
   have hmap : f.mapMatrix N = C (d : ℚ) • M := by
-    ext i j
+    apply Matrix.ext
+    intro i j
     change (clearEntry d (M i j)).map (Int.castRingHom ℚ) =
       C (d : ℚ) * M i j
     exact map_clearEntry d (M i j) (entryProduct_dvd M i j)
@@ -158,7 +159,8 @@ theorem constant_integral (p n : ℕ) :
       (C (n : ℤ)) (by decide) (by simp)
   have heq : CanonicalNormalization.denominator (C (n : ℚ)) = 1 :=
     Nat.dvd_one.mp hd
-  simp [heq]
+  rw [heq]
+  simp
 
 theorem powerBlock_integral {r : ℕ} (p : ℕ) (depth : Fin r → ℕ) :
     IntegralAt p (powerBlock p depth) := by
@@ -219,7 +221,8 @@ theorem Certificate.sound {F : MomentFamily} {k p B : ℕ}
     exact c.depth_budget
   have hdet : M.det =
       C (e : ℚ) * (c.A - c.U * inverseBlock p c.depth * c.V).det := by
-    rw [M, det_border c.A c.U c.V _ _ (inverseBlock_mul hp c.depth),
+    dsimp only [M]
+    rw [det_border c.A c.U c.V _ _ (inverseBlock_mul hp c.depth),
       det_powerBlock]
   have hc : Q.map (Int.castRingHom ℚ) =
       C ((d * e : ℕ) : ℚ) * (c.A - c.U * inverseBlock p c.depth * c.V).det := by

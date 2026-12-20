@@ -32,7 +32,7 @@ theorem traceIter_add {R : Type*} [Ring R] (c : R) (i j : ℕ) :
     traceIter c (i + j) = traceIter (traceIter c i) j := by
   induction j with
   | zero => rfl
-  | succ j ih => simp only [Nat.add_succ, traceIter, ih]
+  | succ j ih => exact congrArg (fun x : R => x ^ 2 - 2) ih
 
 theorem map_traceIter {R S : Type*} [Ring R] [Ring S]
     (f : R →+* S) (c : R) (k : ℕ) :
@@ -50,7 +50,7 @@ theorem degree_traceIter {K : Type*} [Field K] (F : K[X]) (k : ℕ) :
   induction k with
   | zero => simp [traceIter]
   | succ k ih =>
-    rw [traceIter, show (2 : K[X]) = C (2 : K) by simp,
+    rw [traceIter, show (2 : K[X]) = C (2 : K) from (Polynomial.C_ofNat 2).symm,
       Polynomial.natDegree_sub_C, Polynomial.natDegree_pow, ih, Nat.pow_succ]
     ring
 

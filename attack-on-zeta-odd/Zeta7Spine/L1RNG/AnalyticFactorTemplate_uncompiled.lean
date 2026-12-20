@@ -38,7 +38,7 @@ theorem leadingMagnitude_product (F : MomentFamily) (k : ℕ)
       (F.numerator k).eval (LeadingCoefficientBridge.poleNodes (F.poles k) j) ≠ 0) :
     leadingMagnitude F k =
       ∏ j : Fin (F.dimension k), (F.poles k j : ℝ)^6 *
-        |((F.numerator k).eval (LeadingCoefficientBridge.poleNodes (F.poles k) j) : ℝ)| := by
+        |(((F.numerator k).eval (LeadingCoefficientBridge.poleNodes (F.poles k) j) : ℚ) : ℝ)| := by
   have h := LeadingCoefficientBridge.momentDeterminant_abs_leadingCoeff_product
     (F.numerator k) (F.poles k) hp hW
   have hr := congrArg (fun q : ℚ => (q : ℝ)) h

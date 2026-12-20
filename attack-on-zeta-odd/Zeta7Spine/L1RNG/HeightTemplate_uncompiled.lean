@@ -263,7 +263,7 @@ theorem heightGate_sound (s : Seed) (P : Program) (N : ℕ)
       have hpQ : (s.profile.cell i).left * (k : ℚ) < (p : ℚ) :=
         (lt_div_iff₀ hkQ).mp hinside.1
       by_cases hzero : q i = 0
-      · simp [hzero] at hleft
+      · norm_num [hzero] at hleft
       have hqQ : (0 : ℚ) < (q i : ℚ) := by
         exact_mod_cast Nat.pos_of_ne_zero hzero
       have h1 := mul_le_mul_of_nonneg_right hleft hkQ.le

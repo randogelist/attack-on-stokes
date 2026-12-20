@@ -66,7 +66,7 @@ private theorem sum_with_remainder {Y : ℝ} {q : ℕ} (hY : 0 < Y) (hq : 0 < q)
         Y / (q : ℝ) * (weight Y q m - weight Y q (m + 1)) := by
       simpa only [weight, Nat.cast_add, Nat.cast_one, ← add_assoc] using
         step hY (by positivity : 0 < Y + (m : ℝ)) hq
-    rw [Nat.succ_eq_add_one, sum_range_succ]
+    rw [sum_range_succ]
     rw [mul_sub] at hstep
     linarith only [ih, hstep]
 

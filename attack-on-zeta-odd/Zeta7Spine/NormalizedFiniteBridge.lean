@@ -102,7 +102,8 @@ theorem denominator_lower_bound_of_constructed_moment
   have hproduct : 0 < Llarge * Lsmall := by
     rw [← hsplit]
     exact CanonicalNormalization.denominator_pos (normalizedMoment W poles)
-  have hfactors : 0 < Llarge ∧ 0 < Lsmall := Nat.mul_pos_iff.mp hproduct
+  have hfactors : 0 < Llarge ∧ 0 < Lsmall := ⟨Nat.pos_of_ne_zero (fun h => by simp [h] at hproduct),
+    Nat.pos_of_ne_zero (fun h => by simp [h] at hproduct)⟩
   have hlargeR : (0 : ℝ) < (Llarge : ℝ) := by
     exact_mod_cast hfactors.1
   have hf : 0 < largeFactorValue W poles x Llarge :=

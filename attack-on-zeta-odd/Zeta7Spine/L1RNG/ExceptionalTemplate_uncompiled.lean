@@ -66,14 +66,14 @@ theorem bound_of_integer_gate {s : Seed} (d : DecodedSeed s) (k u v : ℕ)
   have hlog := Real.log_le_log (pow_pos hpos v) hgateR
   simp only [Real.log_pow, Nat.cast_mul, Nat.cast_pow] at hlog
   have hlog2 : Real.log 2 ≤ 1 := by
-    simpa using Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+    linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
   have hmul := mul_le_mul_of_nonneg_left hlog2
     (show (0 : ℝ) ≤ (u : ℝ) * (k : ℝ)^2 by positivity)
   have hprod : (v : ℝ) * Real.log (rankProduct d k : ℝ) ≤
       (u : ℝ) * (k : ℝ)^2 := by nlinarith only [hlog, hmul]
   have hvR : (0 : ℝ) < (v : ℝ) := by exact_mod_cast hv
   have hsR : (u : ℝ) / (v : ℝ) ≤ (s.exceptionalBudget : ℝ) := by
-    exact_mod_cast hs
+    simpa using (Rat.cast_le (K := ℝ)).2 hs
   calc
     _ ≤ Real.log (rankProduct d k : ℝ) := cost_le_log_rankProduct d k hlocal
     _ ≤ ((u : ℝ) * (k : ℝ)^2) / (v : ℝ) :=

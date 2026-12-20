@@ -81,8 +81,10 @@ def decodePacket (tokens : List ℕ) : Option Seed :=
       let suffix := rem.drop nr
       do
         let cells ← decodeCells suffix
-        pure { generatorCode := gen, rankRuleCode := rules,
-          profile := { cells := cells }, exceptionalBudget := rat sn sd }
+        pure { generatorCode := gen
+               rankRuleCode := rules
+               profile := { cells := cells }
+               exceptionalBudget := rat sn sd }
   | _ => none
 
 def decodeWord (word : List Bool) : Option Seed := do
@@ -135,7 +137,7 @@ def prefilter (s : Seed) : Bool :=
 theorem prefilter_sound (s : Seed) (h : prefilter s = true) :
     s.profile.Valid ∧ 0 ≤ s.exceptionalBudget ∧ s.score < energyThreshold := by
   have hg : shapeGate s = true ∧ s.scoreGate = true :=
-    Bool.and_eq_true.mp h
+    by simpa only [prefilter, Bool.and_eq_true] using h
   obtain ⟨hp, he⟩ := shapeGate_sound s hg.1
   exact ⟨hp, he, (Seed.scoreGate_iff s).mp hg.2⟩
 

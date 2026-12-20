@@ -16,6 +16,8 @@ noncomputable section
 
 namespace FrontierSuper
 
+open scoped Classical
+
 /-- The orbit has a positive return to the selected section. -/
 def HasPositiveReturn27 (n : ℕ) : Prop :=
   ∃ k : ℕ, 0 < k ∧ TwentyModTwentySeven (iter shortcut k n)
@@ -42,7 +44,7 @@ theorem firstReturnTime27_min {n k : ℕ}
     firstReturnTime27 n ≤ k := by
   unfold firstReturnTime27
   rw [dif_pos h]
-  exact Nat.find_min' h ⟨k, hk⟩
+  exact Nat.find_min' h hk
 
 /-- The canonical selector is a genuine first return. -/
 theorem firstReturn27_canonical {n : ℕ}
@@ -91,8 +93,8 @@ theorem firstReturn27_eq_canonical {m n : ℕ}
     (hret : FirstReturn27 m n) :
     m = firstReturnValue27 n := by
   have hreturn : HasPositiveReturn27 n := by
-    obtain ⟨_hn, _hm, s, hs, hhit, _hfirst⟩ := hret
-    exact ⟨s, hs, by rw [hhit]; exact hret.2.1⟩
+    obtain ⟨_hn, hm, s, hs, hhit, _hfirst⟩ := hret
+    exact ⟨s, hs, by rw [hhit]; exact hm⟩
   exact firstReturn27_target_unique hret
     (firstReturn27_canonical hret.1 hreturn)
 

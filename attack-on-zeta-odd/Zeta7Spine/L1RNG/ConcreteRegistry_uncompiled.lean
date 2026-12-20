@@ -43,9 +43,9 @@ def decodeRankRules : List ℕ → Option (List RankRule)
   | [] => some []
   | t :: a :: b :: c :: e :: f :: g :: h :: j :: rest => do
       let tail ← decodeRankRules rest
-      pure ({ tag := t,
-        depth := {constant := a, linear := b, divisorMinusOne := c, primeExponent := e},
-        rank := {constant := f, linear := g, divisorMinusOne := h, primeExponent := j} } :: tail)
+      pure ({ tag := t
+              depth := { constant := a, linear := b, divisorMinusOne := c, primeExponent := e }
+              rank := { constant := f, linear := g, divisorMinusOne := h, primeExponent := j } } :: tail)
   | _ => none
 
 def inCell (P : RationalProfile) (i : P.Index) (x : ℚ) : Prop :=

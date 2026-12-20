@@ -53,11 +53,12 @@ def decimalUpper : ℚ := 100834927738192282683979754984979675959986356056523870
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
+set_option exponentiation.threshold 650 in
 theorem eta_numeric_bounds :
     decimalLower ≤ etaLower ∧ etaUpper ≤ decimalUpper := by
   simp only [etaLower, etaUpper, etaMid, roundError, etaAccumulator_value,
     precision, decimalLower, decimalUpper]
-  decide
+  norm_num
 
 /-- The actual analytic readout is not proved by evaluating the finite
 rational recurrence. Its proof is the Euler-transformed eta integral plus
@@ -90,15 +91,13 @@ theorem scaled99_bounds (H : EtaReadout) :
     ((99 : ℕ).factorial : ℝ) * ZetaOdd.zetaSeven ≤ (c99 : ℝ) - 89838 / 1000000 := by
   have h := zeta_decimal_enclosure H
   have hloQ : (c99 : ℚ) - 89839 / 1000000 ≤ ((99 : ℕ).factorial : ℚ) * decimalLower := by
-    simp only [factorial99_value, c99, decimalLower]
-    decide
+    norm_num [factorial99_value, c99, decimalLower]
   have hhiQ : ((99 : ℕ).factorial : ℚ) * decimalUpper ≤ (c99 : ℚ) - 89838 / 1000000 := by
-    simp only [factorial99_value, c99, decimalUpper]
-    decide
+    norm_num [factorial99_value, c99, decimalUpper]
   have hlo : (c99 : ℝ) - 89839 / 1000000 ≤ ((99 : ℕ).factorial : ℝ) * (decimalLower : ℝ) := by
-    exact_mod_cast hloQ
+    simpa using (Rat.cast_le (K := ℝ)).2 hloQ
   have hhi : ((99 : ℕ).factorial : ℝ) * (decimalUpper : ℝ) ≤ (c99 : ℝ) - 89838 / 1000000 := by
-    exact_mod_cast hhiQ
+    simpa using (Rat.cast_le (K := ℝ)).2 hhiQ
   exact ⟨hlo.trans (mul_le_mul_of_nonneg_left h.1 (Nat.cast_nonneg _)),
     (mul_le_mul_of_nonneg_left h.2 (Nat.cast_nonneg _)).trans hhi⟩
 
@@ -108,15 +107,13 @@ theorem scaled100_bounds (H : EtaReadout) :
     ((100 : ℕ).factorial : ℝ) * ZetaOdd.zetaSeven ≤ (c100 : ℝ) + 16185 / 1000000 := by
   have h := zeta_decimal_enclosure H
   have hloQ : (c100 : ℚ) + 16184 / 1000000 ≤ ((100 : ℕ).factorial : ℚ) * decimalLower := by
-    simp only [factorial100_value, c100, decimalLower]
-    decide
+    norm_num [factorial100_value, c100, decimalLower]
   have hhiQ : ((100 : ℕ).factorial : ℚ) * decimalUpper ≤ (c100 : ℚ) + 16185 / 1000000 := by
-    simp only [factorial100_value, c100, decimalUpper]
-    decide
+    norm_num [factorial100_value, c100, decimalUpper]
   have hlo : (c100 : ℝ) + 16184 / 1000000 ≤ ((100 : ℕ).factorial : ℝ) * (decimalLower : ℝ) := by
-    exact_mod_cast hloQ
+    simpa using (Rat.cast_le (K := ℝ)).2 hloQ
   have hhi : ((100 : ℕ).factorial : ℝ) * (decimalUpper : ℝ) ≤ (c100 : ℝ) + 16185 / 1000000 := by
-    exact_mod_cast hhiQ
+    simpa using (Rat.cast_le (K := ℝ)).2 hhiQ
   exact ⟨hlo.trans (mul_le_mul_of_nonneg_left h.1 (Nat.cast_nonneg _)),
     (mul_le_mul_of_nonneg_left h.2 (Nat.cast_nonneg _)).trans hhi⟩
 
@@ -178,6 +175,7 @@ private theorem phase_accuracy_at (T : DeterminantTail) (k : ℕ)
       exact hfr.trans ((by norm_num : (10 : ℝ)^158 ≤ (1 / 100000000 : ℝ) * (10 : ℝ)^170).trans
         (mul_le_mul_of_nonneg_left hnr (by norm_num)))
 
+set_option maxRecDepth 20000 in
 theorem determinant_accuracy_99_100 (T : DeterminantTail) :
     |SoftMaster.factorialPhase 99 - ((99 : ℕ).factorial : ℝ) * ZetaOdd.zetaSeven| ≤
       1 / 100000000 ∧

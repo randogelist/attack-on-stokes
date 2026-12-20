@@ -150,7 +150,7 @@ theorem window_bound (h : ThetaPNT) (P : RationalProfile) (hP : P.Valid)
   have hlr : ((P.cell i).left : ℝ) ≤ ((P.cell i).right : ℝ) := by
     exact_mod_cast hP.ordered i
   have hr5 : ((P.cell i).right : ℝ) ≤ (1 : ℝ) / 5 := by
-    exact_mod_cast hP.right_le_cut i
+    simpa using (Rat.cast_le (K := ℝ)).2 (hP.right_le_cut i)
   have hr1 : ((P.cell i).right : ℝ) ≤ 1 := hr5.trans (by norm_num)
   have hl := hN k hkN ((P.cell i).left : ℝ) hl0 (hlr.trans hr1)
   have hr := hN k hkN ((P.cell i).right : ℝ) (hl0.trans hlr) hr1

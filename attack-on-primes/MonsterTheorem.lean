@@ -97,7 +97,7 @@ theorem iterate_polynomial {K : Type*} [Field K] (k : ℕ) :
     (iterate (K := K) k).polynomial = traceIter (X : K[X]) k := by
   induction k with
   | zero => rfl
-  | succ k ih => simp [iterate, polynomial, traceIter, ih, pow_two]
+  | succ k ih => simp [iterate, polynomial, traceIter, ih, pow_two, Polynomial.C_ofNat]
 
 end Circuit
 

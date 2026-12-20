@@ -44,7 +44,7 @@ theorem stoppingTime27_min (h : ShortcutCollatz) {n k : ℕ}
     stoppingTime27 h n ≤ k := by
   unfold stoppingTime27
   rw [dif_pos hn]
-  exact Nat.find_min' (h n hn) ⟨k, hk⟩
+  exact Nat.find_min' (h n hn) hk
 
 /-- The least stopping time strictly decreases at every first return. -/
 theorem stoppingTime27_returnRanking (h : ShortcutCollatz) :

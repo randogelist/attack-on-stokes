@@ -149,6 +149,7 @@ theorem momentFunctional_shifted_product {n r : ℕ} (m : ℕ → ℚ) (ε : ℕ
   simp only [coefficientPolynomial, Finset.sum_mul, Finset.mul_sum,
     Polynomial.C_mul_X_pow_eq_monomial, Polynomial.monomial_mul_monomial,
     Polynomial.X_pow_mul_monomial, map_sum, momentFunctional_monomial]
+  rw [Finset.sum_comm]
 
 /-- Exact conversion of a shifted polynomial square into a rational Hankel form. -/
 theorem momentFunctional_shifted_square {n : ℕ} (m : ℕ → ℚ) (ε : ℕ)

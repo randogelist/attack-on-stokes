@@ -33,7 +33,7 @@ end FrontierSuper
 #print axioms FrontierSuper.COLLATZ_FROM_PROJECT_INPUTS
 #print axioms FrontierSuper.AUDIT_ORDINARY_COLLATZ_SIGNATURE
 
-/-- Fail the module if a target is not a theorem or uses an axiom outside the
+/- Fail the module if a target is not a theorem or uses an axiom outside the
 three ordinary Lean foundations. In particular sorryAx and global research
 axioms are not accepted. The explicit theorem parameters are not axioms. -/
 run_cmd do

@@ -89,7 +89,7 @@ theorem bx01_small_kernel {R : Type*} {C : Type*} [Fintype R] [Fintype C]
       dsimp only [L]
       push_cast
       rw [hK, mul_assoc]
-    rw [← hL, abs_le]
+    simp only [← hL, abs_le]
     have hx := (x j).isLt
     have hy := (y j).isLt
     omega

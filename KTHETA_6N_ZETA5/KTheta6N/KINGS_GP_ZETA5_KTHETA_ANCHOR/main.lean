@@ -103,6 +103,7 @@ theorem Lines.accurate (a : Lines) {x : ℝ} (h : a.bounds x) :
   have hr : Stability.ratio a.U a.V j = ((a.lower (Schedule.order j)) : ℝ) := by
     unfold Stability.ratio Lines.U Lines.V
     rw [Int.cast_natCast, Rat.cast_def]
+  change (a.lower (Schedule.order j) : ℝ) ≤ x at hl
   rw [hr, abs_of_nonneg (sub_nonneg.mpr hl)]
   exact hsmall
 

@@ -24,7 +24,7 @@ def coeffA (n : ℕ) : ℕ :=
 
 def coeffB (n : ℕ) : ℚ :=
   ∑ j ∈ range (2 * n + 1),
-    (poleA n j : ℚ) * harmonic 5 j + poleB n j * harmonic 4 j / 4
+    ((poleA n j : ℚ) * harmonic 5 j + poleB n j * harmonic 4 j / 4)
 
 def rationalApprox (n : ℕ) : ℚ :=
   coeffB n / (coeffA n : ℚ)
@@ -49,8 +49,8 @@ def PartialFractions : Prop :=
   ∀ n : ℕ, ∀ z : ℂ, baseDen n z * tailDen n z ≠ 0 →
     extendedKernel n z =
       ∑ j ∈ range (2 * n + 1),
-        (poleA n j : ℂ) / (z + (j : ℂ)) ^ 2 +
-          (poleB n j : ℂ) / (z + (j : ℂ))
+        ((poleA n j : ℂ) / (z + (j : ℂ)) ^ 2 +
+          (poleB n j : ℂ) / (z + (j : ℂ)))
 
 def PoleCancellation : Prop :=
   ∀ n : ℕ, (∑ j ∈ range (2 * n + 1), poleB n j) = 0

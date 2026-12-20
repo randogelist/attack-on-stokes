@@ -100,9 +100,14 @@ theorem admission_of_primitive
   obtain ⟨η, hη, N, hN⟩ := S
   refine ⟨η, hη, N, ?_⟩
   intro n hn hp
-  exact ⟨{ scale := primitiveScale n, a := primitiveA n, b := primitiveB n,
-    positive := H.positive n, scaleA := H.scaleA n, scaleB := H.scaleB n },
-    hN n hn hp⟩
+  let w : IntegerNormalization n :=
+    { scale := primitiveScale n
+      a := primitiveA n
+      b := primitiveB n
+      positive := H.positive n
+      scaleA := H.scaleA n
+      scaleB := H.scaleB n }
+  exact ⟨w, hN n hn hp⟩
 
 end
 

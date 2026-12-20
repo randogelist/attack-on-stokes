@@ -141,7 +141,7 @@ def transformedHankel (D : PublishedPearsonParameters)
     (W : EliminatingWeights D) (m : ℕ) : Matrix (Fin m) (Fin m) ℝ :=
   sourceBasisChange D.n m *
     pearsonHankel D (fun b => integerizedKernelWeight W.weight b) m *
-      (sourceBasisChange D.n m)ᵀ
+      (sourceBasisChange D.n m).transpose
 
 def scaledTransformedHankel (D : PublishedPearsonParameters)
     (W : EliminatingWeights D) (m : ℕ) : Matrix (Fin m) (Fin m) ℝ :=
@@ -170,7 +170,8 @@ theorem det_is_integer_of_entries {m : ℕ} (H : Matrix (Fin m) (Fin m) ℝ)
     ext i j
     exact (Classical.choose_spec (h i j)).symm
   refine ⟨A.det, ?_⟩
-  rw [Int.cast_det, hA]
+  rw [Int.cast_det]
+  exact congrArg Matrix.det hA.symm
 
 theorem source_integer_normalization_of_entries
     (D : PublishedPearsonParameters) (W : EliminatingWeights D) (m : ℕ)
@@ -554,7 +555,7 @@ theorem partial_fraction_moment_integral
     intro k hk
     by_cases hI : k ∈ D.irrationalIndices
     · rw [integerPowerSum_zero D W k hI]
-      simp [HasIntegerValue]
+      exact ⟨0, by simp⟩
     · exact hasIntegerValue_mul
         (hasIntegerValue_mul (hasIntegerValue_int (integerPowerSum D W k))
           (A.coefficient_integral k hk))
@@ -820,6 +821,7 @@ theorem poleExpansion_reflection {n : ℕ} (s : ℕ) (a : PoleArray n) (t : ℝ)
       have harg : -t - (n : ℝ) + (h.rev.val : ℝ) =
           -(t + (h.val : ℝ)) := by linarith
       rw [harg]
+      dsimp only
       rcases Nat.even_or_odd r with he | ho
       · rw [he.neg_pow, he.neg_one_pow, one_mul]
       · rw [ho.neg_pow, ho.neg_one_pow, div_neg, neg_one_mul, neg_div]

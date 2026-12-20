@@ -44,7 +44,7 @@ private theorem traceStep_scalar_rigidity {K : Type*} [Field K]
   have hm : m ^ 2 = l := by
     dsimp [m]
     rw [div_pow]
-    apply (div_eq_iff₀ (pow_ne_zero _ hBL)).mpr
+    apply (div_eq_iff (pow_ne_zero _ hBL)).mpr
     exact hLC
   have hprod : (A - C m * B) * (A + C m * B) = C (2 * (1 - l)) := by
     calc
@@ -68,7 +68,7 @@ private theorem traceStep_scalar_rigidity {K : Type*} [Field K]
     have hs : ((A - C m * B) + (A + C m * B)).natDegree ≤ 0 :=
       (Polynomial.natDegree_add_le _ _).trans (by omega)
     rw [show (A - C m * B) + (A + C m * B) = C (2 : K) * A by
-      rw [Polynomial.C_eq_natCast]; ring,
+      rw [Polynomial.C_ofNat]; ring,
       Polynomial.natDegree_C_mul_of_isUnit (isUnit_iff_ne_zero.mpr htwo)] at hs
     omega
   refine ⟨hl, ?_⟩
@@ -91,7 +91,7 @@ private theorem traceIter_scalar_rigidity {K : Type*} [Field K]
   induction n generalizing l with
   | zero =>
     apply traceStep_scalar_rigidity htwo hA hB
-    simpa only [Nat.zero_add, traceIter, Polynomial.C_eq_natCast] using h
+    simpa only [Nat.zero_add, traceIter, Polynomial.C_ofNat] using h
   | succ n ih =>
     have ha : 0 < (traceIter A (n + 1)).natDegree := by
       rw [degree_traceIter]; positivity
@@ -100,7 +100,7 @@ private theorem traceIter_scalar_rigidity {K : Type*} [Field K]
     have hstep := traceStep_scalar_rigidity htwo ha hb
       (show (traceIter A (n + 1)) ^ 2 - C (2 : K) =
         C l * ((traceIter B (n + 1)) ^ 2 - C (2 : K)) by
-        simpa only [traceIter, Polynomial.C_eq_natCast] using h)
+        simpa only [traceIter, Polynomial.C_ofNat] using h)
     refine ⟨hstep.1, ?_⟩
     rcases hstep.2 with he | he
     · exact (ih (l := 1) (by simpa only [Polynomial.C_1, one_mul] using he)).2

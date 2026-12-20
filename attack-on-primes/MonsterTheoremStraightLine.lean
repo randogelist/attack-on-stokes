@@ -28,11 +28,13 @@ open Polynomial
 namespace MonsterTheorem
 namespace StraightLine
 
+universe u
+
 /-- A register-based arithmetic straight-line program.  Constructor indices
 refer only to registers already present in `prior`.  Every constructor prepends
 one new register.  `squareSubTwo` is the fused instruction `x*x-2`; it contains
 one multiplication and free affine post-processing. -/
-inductive Program (K : Type*) : ℕ → Type
+inductive Program (K : Type u) : ℕ → Type u
   | input : Program K 1
   | constant {n : ℕ} (prior : Program K n) (a : K) : Program K (n + 1)
   | add {n : ℕ} (prior : Program K n) (i j : Fin n) : Program K (n + 1)
@@ -101,7 +103,7 @@ already present.  Consequently every register has degree at most `2^m` after
 theorem polynomial_degree_le {K : Type*} [Field K]
     {n : ℕ} (program : Program K n) (index : Fin n) :
     (polynomial program index).natDegree ≤ 2 ^ mulCount program := by
-  induction program generalizing index with
+  induction program with
   | input =>
       have hindex : index = 0 := Fin.eq_zero index
       subst index
@@ -187,8 +189,9 @@ theorem traceProgram_output {K : Type*} [Field K] (k : ℕ) :
   induction k with
   | zero => rfl
   | succ k ih =>
-      simp [traceProgram, Program.output, Program.polynomial_zero_eq_output,
-        ih, traceIter, pow_two]
+      have hzero : (traceProgram K k).polynomial 0 = traceIter (X : K[X]) k :=
+        (Program.polynomial_zero_eq_output _).trans ih
+      simp [traceProgram, Program.output, hzero, traceIter, pow_two, Polynomial.C_ofNat]
 
 /-- The shared trace program uses exactly one multiplication per trace step. -/
 theorem traceProgram_mulCount {K : Type*} [Field K] (k : ℕ) :

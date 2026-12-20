@@ -152,7 +152,7 @@ def RE_PEARSON_CARDINALITY_ASYMPTOTIC
         (c - ε) * profile s ≤
           (((F.parameters s hs ho).PsiB.card : ℕ) : ℝ)
 
-/--
+/-
 The finite integer-kernel step is discharged internally by
 `finiteKernelEliminationWeightProvider` in the Pearson source module.
 It is ordinary finite-dimensional linear algebra, not an RE input.
