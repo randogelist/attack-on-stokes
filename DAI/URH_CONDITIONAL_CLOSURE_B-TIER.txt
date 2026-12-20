@@ -4901,6 +4901,7 @@ Available composition:
   DAI/URH_WX02_PRELEAN.md sections 4–6 give an equivalent contour test on paper and index WX02.selected_providers for the conditional Euler construction.
   Section 7 of that note indexes URHWXDedekindBoxes, checked at ea608b24f7. WX02.selected_grid_h2 takes GridMatches selectedFamilies.hecke, the BX-15 test with exact strip values.
   Section 8 gives uncompiled PreLean WX02.Tower.selected_reduced_h2. It requires Diagonal and ResidualBoxes for selectedFamilies.hecke. Both estimates remain open.
+  Section 9 gives uncompiled PreLean WX02.Prefix.selected_moment_h2. One list of selected labels must satisfy the exact circle moments for each of arbitrarily long prefixes of represented continuations.
 Dependencies: RI-03, RI-04, RI-05, BX-15, BX-16, J-03, J-05
 Remaining gap:
   The actual inclusion into the selected Hecke family is required. Constructing the separate trivial sector does not establish that inclusion.

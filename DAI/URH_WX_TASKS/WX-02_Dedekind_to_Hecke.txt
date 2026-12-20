@@ -1,5 +1,5 @@
 URH   /   WX-02   /   Literal Dedekind zero cover into selected general Hecke
-OPEN   ·   H-02 in R_READOUT and WX-I02 in R_IMAGE   ·   Revision 5
+OPEN   ·   H-02 in R_READOUT and WX-I02 in R_IMAGE   ·   Retained in revision 7
 
 Realize every marked zero of a literal Dedekind continuation inside the
 selected general Hecke family. The missing step is the inclusion of the
@@ -7,6 +7,19 @@ trivial-character sector already constructed in Lean.
 
 Pre-Lean result
 ---------------
+
+Section 9 of the note gives WX02.Prefix.moments_iff. Enumerate the
+represented continuations up to equality away from 1. Test the first
+n+1 factors as a product on a finite disk cover of box n. At arbitrarily
+large n one finite list of selected labels must annihilate the power
+moments on every circle. The number of moments comes from the source
+zero count. Multiplicities are allowed. The equivalent grids_iff uses
+the same products with the BX-15 grids.
+
+WX02.Prefix.selected_moment_h2 takes Moments F.hecke. A countable
+subset of actual labels suffices if the cover holds. Proving the
+selected moment identities remains open. The six section 9 modules
+are uncompiled PreLean.
 
 Section 8 of the note gives WX02.Tower.reduced_iff. For the selected
 general Hecke family, selected_reduced_h2 takes two inputs. Diagonal
@@ -134,11 +147,17 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXDedekindRemainder.lean  WX02.Tower.outside_iff_remainder and split_iff
   URHWXDedekindClearing.lean  WX02.Tower.finite_iff_odd and captured_of_finite
   URHWXDedekindSplit.lean  WX02.Tower.selected_reduced_h2 and selected_reduced_root
+  URHWXDedekindEnumeration.lean  WX02.Prefix.continuation_eq and entry_spec
+  URHWXDedekindPrefix.lean  WX02.Prefix.persists and grids_iff
+  URHWXDedekindCircle.lean  WX02.Circle.read_remove and weighted_sum
+  URHWXDedekindMoments.lean  WX02.Circle.pass_iff
+  URHWXDedekindDisks.lean  WX02.Prefix.moments_iff and countable_iff
+  URHWXDedekindContour.lean  WX02.Prefix.selected_moment_h2 and selected_moment_root
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 
 Register entry
-https://github.com/randogelist/attack-on-stokes/blob/f1d8795b17b6b3de4e41ac90ebd942c335fe8565/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4823-L4836
+https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4891-L4907
 
 First Lean reference
 https://github.com/randogelist/attack-on-stokes/blob/bc5a6f069a50cacc132116c026668726af78008c/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXTrivial.lean#L66

@@ -8,6 +8,9 @@ many strip values at each refinement. The independent
 in §6 gives a sufficient arithmetic input from real samples.
 Section 8 splits the grid test into a cyclotomic sequence and the
 remaining boxes. Its four source files are uncompiled PreLean.
+Section 9 gives a single sequence covering all represented fields, with
+finitely many exact circle integrals per stage. That source is also
+uncompiled PreLean.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -695,3 +698,115 @@ and motivic order cases still explicit.
 estimates and the remaining box estimates still need suppliers.
 `diagonal_family` checks the construction on the auxiliary cyclotomic
 family alone. No native check is claimed for §8.
+
+## 9. One sequence of finite circle tests for all represented fields
+
+The [revision 7 contract](https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4891-L4907)
+still asks for a selected Hecke label at the original point. This
+version of §4 uses only the supplied continuations. It requires no
+Galois tower, zeta quotient theorem or all-field continuation hypothesis.
+The source and circles are chosen before the target family $H$.
+
+**Enumerating the source.** For a presentation over $K$, take the
+minimal polynomial over $\mathbb Q$ of a power-basis generator. Two
+equal polynomials give a $\mathbb Q$-algebra equivalence. Restriction
+to the rings of integers transports ideals and their quotient rings,
+so it preserves the absolute norm and the number of ideals of each
+norm. The series agree to the right of 1. Uniqueness of continuation
+then gives equality throughout $\mathbb C\setminus\{1\}$.
+
+Enumerate the rational polynomials that occur in a presentation,
+allowing repetitions. Select one already represented function $D_j$
+per entry. This list is nonempty by the rational field. Every literal
+$d$ agrees with some $D_j$ away from 1. The unrestricted value at the
+pole is why `entry_spec` uses equality on the punctured plane. These
+choices are noncomputable.
+
+At stage $n\ge3$ use the box $C_n$ and the analytic function
+
+$$
+P_n(z)=\prod_{j=0}^{n}D_j(z).
+$$
+
+It is nonzero at 2, so the identity theorem excludes a zero germ at
+any strip point. Every strip zero of $P_n$ belongs to an actual factor.
+Conversely, if $d(\rho)=0$ in the strip, then $\rho\in C_n$ and
+$P_n(\rho)=0$ for every sufficiently large $n$. No claim that $P_n$
+is itself a field zeta function is needed.
+
+**The test.** Cover $C_n$ by finitely many open disks with closures
+inside $S$ and $P_n$ nonzero on each boundary. Isolated zeros give
+such a disk around every point and compactness gives a finite cover.
+Disks may overlap. On each circle $\gamma$ use the functional
+
+$$
+R_\gamma(q)=\frac{1}{2\pi i}
+  \oint_\gamma \frac{P_n'(z)}{P_n(z)}q(z)\,dz,
+\qquad M_\gamma=R_\gamma(1).
+$$
+
+For **arbitrarily large $n$**, find **one finite set $B$ of actual
+labels** that works on every circle at that stage. Put
+$G_B(z)=\prod_{L\in B}h_L(z)$. Require
+
+$$
+R_\gamma(G_B(z)z^k)=0
+\qquad (0\le k<M_\gamma).
+\tag{8}
+$$
+
+The integer $M_\gamma$ is obtained from the source alone. If it is
+zero there are no target readings on that circle. The denominator
+contains only the source, so a target zero on the circle is harmless.
+Each stage uses a finite number of exact integrals. There is no
+numerical stopping rule for the outer quantifier.
+
+**Why it works.** Near a zero $x$ of order $m$ write
+$P_n(z)=(z-x)^m u(z)$. Patch the quotient at $x$ by its analytic
+unit. The logarithmic derivative on the circle splits into
+$m/(z-x)$ and the logarithmic derivative of the remaining function.
+Cauchy's formula gives $m q(x)$ for the first contribution. Remove
+each distinct zero in turn. The final holomorphic integrand has
+integral zero. Thus for every multiplier holomorphic on the closed disk
+
+$$
+R_\gamma(q)=\sum_{j=1}^{r} m_j q(x_j),\qquad
+M_\gamma=\sum_{j=1}^{r}m_j\ge r.
+$$
+
+The first $r$ equations in (8) form a Vandermonde system on the
+distinct $x_j$. Its unknowns $m_j G_B(x_j)$ all vanish. Since each
+$m_j>0$, some label in $B$ vanishes at each $x_j$. Every literal
+strip zero eventually lies in the boxes and persists in the products,
+so a single sufficiently late successful stage recovers its witness.
+
+In the forward direction, collect a witness for every distinct source
+zero in the union of the closed disks. This union is compact in $S$,
+so the list is finite and also handles any zeros beyond the box.
+Every stage then passes. The union of the lists over all stages is
+countable, proving `countable_iff` even when the carrier of $H$ is
+uncountable. This leaves room for the infinite-label requirement in §5.
+
+**Checks.** On the radius-two circle about zero, $P(z)=z^d$ and
+$G(z)=z$ pass for every $d$, including $d=0$. For $P(z)=(z-1)(z+1)$
+and $G(z)=z$, the two target readings are 0 and 2. The constant
+moment alone misses the failure at both zeros.
+
+| Uncompiled PreLean source | Main declarations |
+|---|---|
+| [URHWXDedekindEnumeration.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEnumeration.lean) | `Prefix.counts_eq`, `continuation_eq` and `entry_spec` |
+| [URHWXDedekindPrefix.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindPrefix.lean) | `Prefix.persists` and `grids_iff` apply (6) to one product on one box per stage |
+| [URHWXDedekindCircle.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindCircle.lean) | `Circle.read_remove` and `weighted_sum` give the disk integral formula |
+| [URHWXDedekindMoments.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindMoments.lean) | `Circle.pass_iff` recovers the zeros from the power moments |
+| [URHWXDedekindDisks.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindDisks.lean) | `Prefix.finite_disks`, `moments_iff`, `moments_iff_grids` and `countable_iff` |
+| [URHWXDedekindContour.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindContour.lean) | `Circle.power_pass`, `cancellation` and the selected applications |
+
+**Remaining supplier.** `WX02.Prefix.selected_moment_h2` takes
+`Moments selectedFamilies.hecke`. The equivalent `selected_prefix_h2`
+takes `Grids selectedFamilies.hecke` with independent mesh refinements.
+`selected_moment_providers` and `selected_moment_root` keep the other
+contracts unchanged. `selected_shared_of_moments` retains the Hecke
+to Grand cover, remaining WX-03 lists, Grand reflection and image,
+and motivic order cases. `trivial_moments` applies to the separate
+literal sector. Finding the actual selected lists and proving (8)
+remains open. No worker result is claimed for §9.
