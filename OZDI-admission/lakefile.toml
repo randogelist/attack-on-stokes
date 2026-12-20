@@ -1,0 +1,9 @@
+name = "OZDIWorkCheck"
+defaultTargets = ["OZDI"]
+fixedToolchain = true
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+[[lean_lib]]
+name = "OZDI"
+roots = ["OZDI.main"]
