@@ -44,9 +44,9 @@ be obtained through the conditional AHVRPNT route of Section 60
 when its own assumptions are supplied. It does not bound M_N.
 
 No proof of the open estimates or of URH is claimed here. The
-paper deductions BX-55 through BX-65 have no new native check.
-For the next arithmetic step read 96.2, 97.1 and 98.2. The exact
-source and worker references appear in Sections 92 and 99.
+paper deductions BX-55 through BX-70 have no new native check.
+For the four-dimensional test read 100..105. Its finite prime sum
+is (101.3), the open bound is (100.2), and the limit is (103.4).
 
 NOTATION AND LINKS TO THE PARENT
 
@@ -1285,5 +1285,481 @@ and the other hypotheses in 90.1 retain their stated roles.
 
 The one arithmetic condition above belongs to this field route.
 It does not replace the seven parent R_IMAGE records counted in 92.5.
+
+
+100. THE FOUR-DIMENSIONAL RADIAL PROBLEM
+-----------------------------------------
+
+STRENGTH_BX_RECORD BX-66
+Title: The two prime radii, radial potential and oscillator
+Status: Paper identities and a one-sided criterion. Arithmetic input open.
+Dependencies: Sections 89, 96..97, radial Green formula, Landau's theorem
+
+Fix a pair T,ell from 96.2 throughout. The conclusion to test is
+
+  (Z)   Q(s) has no zero for Re s>1/2, Q=zeta_H/zeta_T              (100.1)
+
+with the entire product interpretation in (96.5). If h=1 all rows
+are zero. All constants in Sections 100..105 may depend on the pair.
+Use natural logarithms. Write D(z)=-Q'/Q(1/2+z), and for Re z>1/2
+  D(z)=sum_{n>=2} v(n) n^(-1/2-z),
+  v(p^k)=b(p,k) log p,  b(p,1)=c(p)=h r_0(p)-r_T(p).
+Use the true local coefficients also at ramified primes. The b(p,k)
+are real and bounded by [H:Q]+[T:Q]. Other v(n) are zero.
+
+Main result. A single finite real prime sum at each prescribed radius
+suffices. For ANY positive integers N_l tending to infinity and ANY
+positive integer lengths J_l tending to infinity, form P by (101.3).
+The following statements are equivalent.
+
+  (i)   (Z).
+  (ii)  The numbers min_{1<=k<=J_l} P(k N_l) are bounded below
+        on some infinite subsequence of l.                         (100.2)
+  (iii) P(t) = -m_0 - nu/2 + O(exp(-c t^(1/3))) as t tends to
+        infinity, for some c>0. Here m_0=ord_{1/2} Q and nu is
+        the Frobenius square mean (103.1).
+
+Condition (ii) needs neither m_0 nor nu. If (Z) fails the block
+minima tend to minus infinity at least exponentially in N_l.
+Sections 101..103 give the proof and an exact exponential rate.
+Requiring (ii) for every fixed T,ell is equivalent to PRD by BX-63.
+
+100.1 Two different radial coordinates
+
+Write a=|x|^2 and L_4=-Delta_4=-4a d^2/da^2-8 d/da, as in the
+project's radial coefficient construction. Let sigma_R be probability
+surface measure on the sphere of radius R in R^4. For R>0,
+  Delta_4 [(1-R^2/r^2)_+/(4 pi^2 R^2)] = sigma_R.                  (100.3)
+Indeed the function is continuous, harmonic off the sphere and zero
+inside. Its exterior radial derivative at R is 1/(2 pi^2 R^3).
+The area is 2 pi^2 R^3, giving a mass of one with the displayed sign.
+All potentials take the value zero at the origin.
+
+At R=sqrt(p) put U(r)=S(r^2) from Section 97. Then
+  Delta_4 U = 4 pi^2 sum_p p c(p) log p sigma_{sqrt(p)}.
+Consequently (97.1) concerns the deficits of U at radii m^2.
+
+For the Laguerre statistic use instead R_p=sqrt(5 log p) and put
+  mu = sum_p c(p)(log p)/sqrt(p) sigma_{R_p},
+  G(r) = 1/(20 pi^2) sum_{5 log p<r^2} c(p)/sqrt(p)
+                                        (1-5 log p/r^2).            (100.4)
+Thus Delta_4 G=mu by (100.3). These sums are locally finite. No
+temperedness is presumed. Switching radii without changing the source
+and its weights would give a different arithmetic question.
+
+For n>=1 set psi_n(r)=exp(-r^2/2)L_{n-1}^{(1)}(r^2). Substitution
+of a L''+(2-a)L'+(n-1)L=0 gives
+  (L_4+r^2) psi_n=4n psi_n.
+The order-one Laguerre parameter is d/2-1 at dimension d=4. Thus
+  -5 sum_{p<=X_n} c(p)(log p)p^(-3)L_{n-1}^{(1)}(5 log p)
+     = -5 <mu restricted to p<=X_n, psi_n>.                         (100.5)
+This uses the oscillator for the eigenvalue identity. The free
+Laplacian alone gives (100.3) and the heat calculation in 101.
+
+100.2 A direct one-sided test of the unsmoothed potential
+
+Set A(u)=20 pi^2 G(sqrt(5u)), u>0. Then (Z) follows if for every
+eps>0 we have
+  integral_0^infty u A(u)_- exp(-eps u) du < infinity.             (100.6)
+In particular G(r)>=-C_eps exp(eps r^2) for every eps>0 suffices.
+Section 104 proves necessity and gives the leading logarithm.
+
+For Re z>1/2, integrate each tent in u to obtain
+  z^2 integral_0^infty u A(u) exp(-zu) du
+     = log Q(1/2+z)-R(z),
+  R(z)=sum_p sum_{k>=2} b(p,k)/(k p^(k(1/2+z))).
+R is holomorphic for Re z>0. Choose the Euler logarithm initially.
+Under (100.6) the transform of u A_- is holomorphic for Re z>0.
+If that of u A_+ has abscissa beta>0, exponentiate the identity to
+continue equality with Q on Re z>beta. A zero of Q at 1/2+beta
+would force log|Q| to tend to minus infinity along the real ray while
+the integral is bounded below. If the value is nonzero a local
+logarithm continues the positive transform across beta, contradicting
+Landau's theorem. Indeed analyticity across the real abscissa would
+give a Taylor disk at a nearby real point reaching to its left.
+Expanding toward the left has nonnegative integral terms, so monotone
+convergence would yield convergence below the abscissa. Thus beta<=0,
+and the exponentiated identity excludes every zero on Re z>0.
+
+
+101. A FIXED FOUR-DIMENSIONAL HEAT TEST
+---------------------------------------
+
+STRENGTH_BX_RECORD BX-67
+Title: One normalized dilation average with positive heat kernels
+Status: Paper identity. Finite truncation with unconditional error.
+Dependencies: BX-66, Gaussian integration and absolute Euler convergence
+
+The raw source can grow exponentially in r^2. The following construction
+uses a fixed heat time that is admissible before any zero exclusion.
+Average the potentials from (100.4) by
+  Gbar(x)=sum_{j>=1} 2^(-j) G(|x|/sqrt(j)).
+For D_j(x)=sqrt(j)x, distributional scaling in dimension four gives
+  Delta_4 Gbar = sum_{j>=1} j 2^(-j) (D_j)_* mu.                    (101.1)
+The coefficient j comes from j^2 in volume and 1/j from the operator.
+Both series are locally finite. The mean is normalized by sum 2^-j=1.
+
+Run the free heat equation on this signed source for time 5/4.
+Read the radial density with respect to t=r^2/5. For a unit shell
+at squared radius 5y it is
+  K_t(y)=t exp(-t-y) average_{omega on S^3} exp(2 sqrt(ty) omega_1)
+        =t exp(-t-y) sum_{q>=0} (ty)^q/(q! (q+1)!).                 (101.2)
+Indeed the heat density in R^4 is (5 pi)^(-2) exp(-|x-x_0|^2/5).
+The area times dr equals 25 pi^2 t dt, giving exactly the factor t.
+The spherical average follows by expanding the exponential and using
+the moments of one coordinate of uniform S^3. In particular K_t>=0
+and K_t(y)<=t exp(-(sqrt(t)-sqrt(y))^2).
+
+The proposed arithmetic reading uses primes only and a finite cutoff.
+
+  P(t) = sum_{j>=1, p prime, j log p<=16t}
+           j 2^(-j) c(p)(log p)/sqrt(p) K_t(j log p).              (101.3)
+
+The sum is finite for each t. Its positive kernel has a standard
+modified Bessel representation I_1(2 sqrt(ty))/sqrt(ty) for the
+average. The largest possible prime is exp(16t). Sparse observations
+reduce the number of radii, with no claim of efficient prime enumeration.
+
+A completely finite expression also results by cutting the q sum in
+(101.2) at floor(32t). Indeed y<=16t and q>32t imply
+  (ty)^q/(q! (q+1)!) <= (4 e t/q)^(2q) <= exp(-2q)
+by q! >= (q/e)^q and e^2<8. Summing the tail against the whole
+prime row costs O_Q(t^2 exp(-56t)) for t>=1, using
+sum_{n<=exp(16t)} (log n)/sqrt(n) = O(t exp(8t)) and sum j 2^-j=2.
+Thus all tests and limits hold with just this finite polynomial
+times the elementary exponential. The q cutoff is optional.
+
+101.1 Restore the prime powers for the proof
+
+Let P_inf(t) be the same reading before cutoff and let
+  F(t) = sum_{j>=1} j 2^(-j) sum_{n>=2}
+           v(n)/sqrt(n) K_t(j log n).                              (101.4)
+The cutoff j log n<=16t changes either infinite reading by O(exp(-c t))
+for t>=1. For y>16t the kernel is at most t exp(-9y/16).
+Extract exp(-y/32)<=exp(-t/2) and sum the rest against
+O((log n)n^(-1/2-17j/32)). Even j=1 has exponent greater than 1.
+This also proves local convergence of the heat integrals.
+
+For a first comparison, |F(t)-P_inf(t)| is polynomially bounded.
+Inside the cutoff the k=2 terms cost at most
+  C t sum_{p<=exp(8t)} (log p)/p = O(t(1+t)^2)
+by the integer sum. The k>=3 terms cost O(t) by absolute convergence.
+Section 103 computes the precise bias of the square terms.
+
+101.2 Why dimension four matters to the transform
+
+For Re s>0 set g(s)=s/(1+s). Integrate (101.2) term by term to get
+  integral_0^infty K_t(y) exp(-s t) dt
+     = (1+s)^(-2) exp(-y g(s)) = g'(s) exp(-y g(s)).
+The same heat calculation in dimension d gives (1+s)^(-d/2).
+In dimension four the prefactor is exactly the derivative of g.
+
+On Re s>1 one has Re g(s)>1/2. Absolute convergence gives
+  Fhat(s)=integral_0^infty F(t) exp(-s t) dt
+         =g'(s) sum_{j>=1} j 2^(-j) D(j g(s)).                     (101.5)
+The individual map is w=j g(s). Its derivative j g'(s) is already
+present. At a zero rho of Q write z=rho-1/2, m_rho=ord_rho Q.
+The corresponding pole and its residue for the j-th summand are
+  s=z/(j-z),        residue=-2^(-j) m_rho.                          (101.6)
+Coincident contributions add with the same sign. No unknown complex
+transfer factor survives. This is the reason for averaging the
+dilated potentials before taking the four-dimensional Laplacian.
+
+
+102. SPARSE NEGATIVE READINGS DETECT EVERY RIGHT ZERO
+-------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-68
+Title: Exact exponential rate with arbitrary prescribed sample blocks
+Status: Paper equivalence. The arithmetic bound remains open.
+Dependencies: BX-67, inversion of a Laplace transform, simultaneous approximation
+
+Let beta be the supremum of 0 and the numbers
+  Re(z/(j-z))=(j Re z-|z|^2)/|j-z|^2,                              (102.1)
+over j>=1 and zeros rho of Q with z=rho-1/2. Then
+  beta=0 iff (Z).
+Indeed any Re z>0 is detected as soon as j>|z|^2/Re z. One dilation
+alone would miss all zeros outside the associated disk. The scaled
+sum covers the whole open half-plane with one arithmetic reading.
+
+For any N_l,J_l as in Section 100, the ordinary limit is
+  lim_l max_{1<=k<=J_l} log(1+P(k N_l)_-)/(k N_l) = beta.           (102.2)
+The denominator belongs inside the maximum. No uniformity across
+different fields or lower bound on the density of N_l is needed.
+
+102.1 Poles and inversion
+
+For Re s>=delta>0 one has Re g(s)>=delta/(1+delta), |g(s)|<=1.
+Thus all sufficiently large j in (101.5) are in the absolutely
+convergent Euler region uniformly on this half-plane. The remaining
+finite number see only bounded z. Since Q is entire with isolated
+zeros and Q(1) is nonzero, there are only finitely many poles there.
+At large |Im s| one has Re g(s)>=3/4 uniformly for Re s>=0.
+Hence Fhat is O((1+|Im s|)^(-2)) there. These facts give meromorphic
+continuation to Re s>0, with precisely the poles (101.6) in this domain.
+
+On an initial vertical line Re s>1 use Laplace inversion. The original
+weighted function is integrable there by the absolute form of (101.5),
+continuous for t>0 and its transform is integrable on the line. Moving
+to any pole-free vertical line Re s=delta>0 therefore gives
+  F(t) = -sum_{Re w>delta} a_w exp(wt) + O_delta(exp(delta t)),       (102.3)
+where a_w is the sum of all 2^(-j)m_rho contributing at w, strictly
+positive. Horizontal sides vanish by the vertical decay just proved.
+The polynomial error in 101.1 permits the same formula for P(t).
+
+102.2 Preventing cancellation without choosing sample phases
+
+If beta=0 take delta arbitrarily small. This proves (102.2) with
+limit zero. If beta>0 it is attained by finitely many poles because
+only finitely many occur above beta/2. Choose 0<delta<beta so only
+the poles beta+i theta_a of maximal real part remain in (102.3).
+Thus |P(t)|=O(exp(beta t)). For any integer N>=1 divide the unit
+cube in dimension b, the number of these poles, into 8^b equal boxes.
+Two of the 8^b+1 points
+  (q N theta_a/(2 pi) mod 1)_a,  0<=q<=8^b,
+are in one box. Subtract the indices. Some 1<=k<=8^b has
+cos(k N theta_a)>=cos(pi/4) for all a. Taking real parts of (102.3),
+  P(kN) <= -c_0 exp(beta kN)
+for all sufficiently large N, with c_0>0 independent of N.
+Eventually J_l>=8^b. This proves the matching lower bound in (102.2)
+and divergence of every block minimum to minus infinity if (Z) fails.
+The unknown number b is used only in the proof.
+
+
+103. THE LIMIT OF THE PRIME-ONLY HEAT READING
+----------------------------------------------
+
+STRENGTH_BX_RECORD BX-69
+Title: Separate the central zero from the rational prime-square contribution
+Status: Conditional asymptotic on paper. Includes the reverse of (100.2).
+Dependencies: BX-67..68, finite-order Hecke theory, fixed-field effective
+              Chebotarev and partial summation
+
+Take a normal closure of H over Q with group Gamma. Let chi be the
+permutation character on embeddings of H minus that on embeddings
+of T, as in 98.1. Define the real number
+  nu = (1/|Gamma|) sum_{g in Gamma} chi(g^2).                        (103.1)
+At unramified p, b(p,k)=chi(Frob_p^k) by the cycle formula in 94.
+Compute nu in the rational permutation representation. Even when
+ell is odd the primes of residue degree two can affect this mean.
+
+103.1 The full prime-power reading under (Z)
+
+Under (Z), reflection of the completed product implies that its zeros
+are on the line. The uncompleted Q has additional trivial zeros only
+outside 0<Re s<1. The boundary at 1 is covered by 89.2 and cancellation
+of the simple poles. Let gamma_* be the smallest nonzero absolute
+ordinate among the completed zeros, or 1 if none. Discreteness makes
+this positive. Choose
+  0<a<min(1/4, gamma_*^2/(2(1+gamma_*^2))).
+For each j shift its inverse transform separately to Re s=-a/j^2.
+In the traversed strip Re(jg(s))>=-a j/(j^2-a)>-1/2. The image stays
+clear of all trivial zeros. A noncentral line zero has z=i gamma and
+maps to real part -gamma^2/(j^2+gamma^2)<=-2a/j^2. The only possible
+crossing is s=0 with residue -m_0 2^(-j).
+
+Here are details on the error constant in this shift. For |Im s|<=2
+on the new line the identity
+  jg(s)-z=(j-z)(s-z/(j-z))/(1+s)
+gives distance at least c/j from every centered line zero, also z=0.
+There |jg(s)|=O(j). The logarithmic derivative is polynomially bounded
+in j. One justification uses the genus-one product of the completed
+function. With zeros translated to the center, its logarithmic
+derivative has the central term, a constant and the convergent sum
+of 1/(w-z)+1/z over z!=0. At w=jg(s), zeros with |z|<=2|w|+2 cost
+O(j) each and their count is O_Q((1+j)^2) by convergence of the
+inverse squares. Farther zeros contribute O_Q(1+|w|) in total.
+Removing the gamma and conductor derivatives costs O_Q(log(2+j))
+by Stirling in this right strip. For |Im s|>=2, Re g(s)>=3/4 and
+the Euler series is bounded uniformly. The factor g' supplies
+integrable quadratic decay. This justifies inversion and gives
+  F(t) = -m_0 sum_{j>=1} 2^(-j)
+         + O_Q(sum_{j>=1} 2^(-j) (1+j)^C exp(-at/j^2))
+       = -m_0 + O_Q(exp(-c t^(1/3))).                                (103.2)
+Split at j=t^(1/3) and absorb fixed polynomial factors into a smaller
+positive c. No common shift through the accumulation point 0 is used.
+
+103.2 Removing higher prime powers
+
+For the fixed extension, effective Chebotarev in each conjugacy class
+and partial summation give, for v>=0,
+  B(v)=sum_{p<=exp(v)} b(p,2) (log p)/p
+      = nu v + C_2 + O_Q(exp(-c sqrt(v))).                          (103.3)
+Indeed the weighted prime count before division by p is nu x plus
+O_Q(x exp(-c sqrt(log x))). A possible exceptional term x^beta with
+fixed beta<1 is absorbed with field-dependent constants. Ramified
+primes enter C_2. Integration of the error after division by p
+converges and its tail obeys (103.3) after decreasing c.
+
+For the j-th square sum integrate K_t(2jv) against dB(v).
+The main term is nu(1-exp(-t))/(2j) since (101.2) gives
+  integral_0^infty K_t(y) dy=1-exp(-t).
+For the error integrate by parts. The boundary at zero costs O_Q(t e^-t).
+Differentiating (101.2) and bounding its positive series gives
+  |d K_t(y)/dy| <= t(1+t) exp(-(sqrt(t)-sqrt(y))^2).
+For y<t/4 this gives exponential decay in t. For y>=t/4 apply the
+error in (103.3) at v=y/(2j). The integral of the derivative bound
+over all y is polynomial in 1+t by the substitution sqrt(y)=w.
+Thus the error for each j is
+  O_Q((1+t)^C (exp(-t/4)+exp(-c sqrt(t/j)))).
+After multiplication by j 2^-j and summation the square contribution
+is nu/2 + O_Q(exp(-c' t^(1/3))). Again split at j=t^(1/3).
+
+For k>=3 the sum of |v(p^k)| p^(-2k/5) converges. Where j k log p
+is at least t/4, the remaining p^(-k/10) saves exp(-t/(40j)).
+Below t/4 the kernel saves exp(-t/4), apart from a factor t.
+After summing in j the result is O_Q(exp(-c' t^(1/3))).
+Incorporate the cutoff from 101.1. This proves the unconditional
+comparison and the conditional limit
+  P(t) = F(t) - nu/2 + O_Q(exp(-c t^(1/3))),
+  (Z) implies P(t) = -m_0 - nu/2 + O_Q(exp(-c t^(1/3))).            (103.4)
+
+This completes all implications of Section 100. In particular
+boundedness below in (100.2) can be replaced by subexponential
+growth of the deficits as measured in (102.2). The sharp rate and
+bias use effective Chebotarev. The weaker rate criterion (102.2)
+uses only the elementary higher-power error in 101.1.
+
+
+104. THE SHARP ASYMPTOTIC FOR THE ORIGINAL RADIAL POTENTIAL
+-----------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-70
+Title: The logarithmic term, finite part and temperedness
+Status: Conditional expansion and equivalent paper criteria
+Dependencies: BX-66, (103.3), the completed order-one Hecke product
+
+Assume (Z). Put
+  C_0=lim_{v down to 0} Q(1/2+v)/v^m_0,
+  B_2=lim_{x to infinity} (sum_{p<=x} b(p,2)/p - nu log log x),
+  C_3=sum_p sum_{k>=3} b(p,k)/(k p^(k/2)).
+C_0 is positive since Q is positive on the real Euler ray, real on
+the real axis and nonzero for real s>1/2. The second limit exists
+by (103.3) and partial summation. The last sum converges absolutely.
+Let gamma_E denote Euler's constant. As u tends to infinity,
+  A(u) = -(m_0+nu/2) log u + C_Q + O_Q(1/u),                       (104.1)
+  C_Q  = log C_0 + m_0(1-gamma_E)
+         + (nu/2)(1+log 2) - B_2/2 - C_3.
+In particular the coefficient of log u is exactly the limiting
+heat reading (103.4). Recall u=r^2/5 and A(u)=20 pi^2 G(r).
+
+104.1 Proof with all prime powers included
+
+Let
+  B_all(u)=sum_{2<=n<=exp(u)} v(n)/(sqrt(n) log n) (1-log n/u),
+  C_v(u)=sum_{2<=n<=exp(u)} v(n)n^(-1/2-v)(u-log n),   v>0.
+Here the real shift v is separate from the coefficient function v(n).
+Integrating the finite sum in v gives u B_all(u)=integral_0^infty C_v(u) dv.
+The integral from 1 to infinity equals
+  u log Q(3/2)-D(1)+O_Q(exp(-c u)),
+by absolute convergence and the exponentially small omitted tail.
+For 0<v<=1 use the inverse Laplace integral of
+D(v+s) exp(us)/s^2 on Re s=1. Shift to Re s=-v-1/4. The integral on
+the new line is O_Q(exp(-(v+1/4)u)). The residues give
+  C_v(u)=uD(v)+D'(v)-m_0 exp(-uv)/v^2
+       - sum_{gamma!=0} m_gamma exp(u(i gamma-v))/(i gamma-v)^2
+       + O_Q(exp(-(v+1/4)u)),                                      (104.2)
+where the sum is over distinct nonzero line ordinates of Q.
+
+For the contour bounds, in the fixed strip of actual real parts
+[1/4,5/2] the logarithmic derivative is a sum of the nearby simple
+fractions with multiplicity plus O_Q(log(2+|t|)). To see this,
+subtract the logarithmic derivative of the completed function at
+3+it using its genus-one product. The remote differences are
+O(1/(t-gamma)^2) for |t-gamma|>1. Each unit interval contains
+O_Q(log(2+|t|)) zeros by Jensen centered at 3+it, using polynomial
+strip growth and the Euler lower bound at the center. Sum over
+unit intervals and remove the completion by Stirling. On the new
+vertical line the distance from all zeros is at least 1/4. Choose
+horizontal heights in successive unit intervals at distance at least
+c_Q/log(2+|t|) from every ordinate by excluding small intervals. The
+resulting O_Q(log^2(2+|t|)) bound makes the horizontal sides vanish.
+All these estimates are uniform for 0<v<=1.
+
+The noncentral sum in (104.2) costs O_Q(1/u) after integration since
+sum m_gamma/gamma^2 over nonzero ordinates converges. Write
+  L(v)=D(v)+m_0/v,
+regular at 0. Integrate the central contribution as a group, using
+  integral_0^1 ((1-exp(-uv))/v^2-u/v) dv
+     = u(1-gamma_E-log u)-1+O(exp(-u)).
+This follows by parts and the exponential integral. Also
+  integral_0^1 L(v) dv = log C_0 - log Q(3/2).
+Combining the endpoint terms gives
+  B_all(u)=log C_0+m_0(1-gamma_E-log u)-L(0)/u+O_Q(1/u^2).
+
+104.2 Restore primes only
+
+The k=2 part of B_all is
+  (1/2) sum_{p<=exp(u/2)} b(p,2)/p (1-2 log p/u)
+     = (nu/2)(log u-log 2-1)+B_2/2+O_Q(1/u)
+by (103.3) and partial summation. The higher powers give C_3+O_Q(1/u)
+since the first logarithmic moment converges absolutely. Subtract
+both to obtain (104.1). All local coefficients used in the constants
+include the actual ramified values.
+
+Consequently (Z), the one-sided estimate (100.6), G(r)=O_Q(log(2+r))
+in absolute value and temperedness of mu are equivalent. Indeed the
+growth bound makes G a tempered distribution, hence also Delta_4 G.
+Conversely a tempered extension of mu can be paired holomorphically
+with exp(-z|x|^2/5) for Re z>0. For Re z>1/2 smooth cutoffs tending
+to one give the absolutely convergent prime series in D(z). Higher
+powers are holomorphic for Re z>0. Thus D continues there without
+poles and Q has no right zero. No positivity of the signed source
+was used. The implication from (Z) to the growth bound follows from
+(104.1) and the other directions are in 100.2.
+
+104.3 A sign and normalization check
+
+Take the smaller example F/E of 98.3, the splitting field of X^3-X-1
+over its quadratic subfield Q(sqrt(-23)). It is unramified cyclic
+of degree three. Its relative product has the same analytic properties
+used here, even though no base change to include mu_3 has been made.
+The relative character on S_3 takes values 4,0,-2 at the identity,
+transpositions and 3-cycles. Squaring the group elements gives
+  nu = (4 + 3*4 + 2*(-2))/6 = 2.
+Under (Z) for this quotient, F(t) in (101.4) tends to -m_0, whereas
+the prime-only P(t) tends to -m_0-1. Thus even a quotient with no
+central zero would have a nonzero prime-only limit in this example.
+This computation neither asserts (Z) for F/E nor identifies its
+row with that of the larger field in 98.3.
+
+
+105. ENDPOINTS, SCOPE AND SOURCE REFERENCES
+-------------------------------------------
+
+  Original 4D operator, coefficient generator and heat resolvent
+https://github.com/randogelist/attack-on-stokes/blob/962208b4bd06854b77e70df0d2f5ecbf7211d6b8/DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt#L1454
+https://github.com/randogelist/attack-on-stokes/blob/962208b4bd06854b77e70df0d2f5ecbf7211d6b8/DAI/RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt#L1903
+  The earlier heat formula uses integer squares. Equations (100.4)
+  and (101.1) use the logarithmic radii, with the normalization proved
+  above. No equivalence of arbitrary arithmetic source estimates is used.
+
+  Lean finitePrimeLaguerre and the two field coefficient interfaces
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L102
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean#L23
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean#L28
+  Field increments, WeightedLower, W18 Polar.line and its receipt
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L82
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L11
+https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222
+https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666
+
+The arithmetic obligation here is (100.2) for each required pair,
+equivalently (100.6) or temperedness of the signed prime measure.
+This is one alternative description of the same field problem as
+(97.1). For a conditional implementation there are two routes.
+
+  * Transfer (100.2) through (Z) and 97.3 to the existing weighted
+    statement. Its proof still needs the actual Hecke product data.
+  * Use (Z) directly in (96.1), then BX-61 and BX-60 for PRD.
+    The principal input remains separate when deriving the field law.
+
+The elementary heat transform, analytic continuation, residue
+calculation, sparse inference and sharp asymptotics in BX-66..70
+are paper derivations. The Lean references identify the existing
+arithmetic rows and conditional implications. They supply no new
+native evidence for these derivations. No arithmetic bound, URH
+or R_IMAGE supplier is certified by this change. The seven parent
+records of 92.5 remain unchanged.
 
 Remaining WX endpoints: 7
