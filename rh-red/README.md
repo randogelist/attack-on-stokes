@@ -10,6 +10,10 @@ The worker reported only `propext`, `Classical.choice` and `Quot.sound`.
 This is a reduction of the existing compact proof. Independent certification
 and exact LeanExport counts remain separate.
 
+The [closed radial and Galois candidates](CLOSED_PRELEAN.md) have a separate
+pre-Lean target. These sources have no new native result and do not change
+the default comparison.
+
 ## Measured results
 
 Every row proves the closed Mathlib statement. The first three changes
