@@ -29,7 +29,8 @@ theorem fixedResidue_card_le (X : ℕ) :
       _ ≤ ((X : ℝ)^2) ^ (((5 : ℕ) : ℝ)⁻¹) :=
         Real.rpow_le_rpow (by positivity) hreal (by positivity)
       _ = (X : ℝ) ^ (2/5 : ℝ) := by
-        rw [← Real.rpow_natCast_mul (Nat.cast_nonneg X)] <;> norm_num [div_eq_mul_inv]
+        rw [← Real.rpow_natCast_mul (Nat.cast_nonneg X)]
+        norm_num [div_eq_mul_inv]
   have hc := Finset.card_le_card hsub
   rw [Nat.card_Icc, Nat.add_sub_cancel] at hc
   exact (Nat.cast_le.mpr hc).trans (Nat.floor_le (by positivity))

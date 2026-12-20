@@ -1,8 +1,8 @@
 # RH and the shifted large-divisor remainder
 
-**Pre-Lean source only.** The principal implication is open. No module in this archive has been compiled. The new files define the target as a proposition and take it as a hypothesis where needed.
+The principal implication remains open. The [first native check](https://github.com/randogelist/test/actions/runs/50612586841/job/156172143337) passed for the [original eleven modules](https://github.com/randogelist/attack-on-stokes/commit/1cbb14405debd5a4b769c0a98f2d1f5e36c25c6d), with only the three standard Lean axioms in the eighteen reports. The later Harmonic and Joint modules extend that revision.
 
-The archive is an additive source overlay for [attack-on-stokes at 999460fc](https://github.com/randogelist/attack-on-stokes/tree/999460fcbb416413a1aef5a3f06d44bff26e39e2). The package is `rh-tpc-forward`. The intended Lean 4.33.0 work target is `+ForwardTPC.RemainderGap.main:leanArts`. This replaces the earlier standalone draft for the purpose of checking. Loading both would duplicate declarations.
+The target is `+ForwardTPC.RemainderGap.main:leanArts` in the Lean 4.33.0 package `rh-tpc-forward`. All open implications and estimates are explicit proof arguments.
 
 ## Principal target
 
@@ -19,7 +19,7 @@ Here $T_X=2\prod_{3\le p\le X,\ p\text{ prime}}(1-(p-1)^{-2})$. The initial fact
 
 ## Exact arithmetic reduction
 
-The main equivalence in the draft is `rhRemainderGap_iff_sparse`. Under RH the remaining task is to find **one integer** $m\ge0$ such that for every $N$ some $X\ge N$ satisfies both
+The main equivalence is `rhRemainderGap_iff_sparse`. Under RH the remaining task is to find **one integer** $m\ge0$ such that for every $N$ some $X\ge N$ satisfies both
 
 $$
 R(X)\le \left(T_X-\frac1{m+1}\right)X
@@ -40,7 +40,7 @@ For example, the step from 24 to 25 admits no prime, yet removing $d=3$ increase
 
 ## The implication to TPC
 
-| Draft theorem | What it uses | What it gives |
+| Theorem | What it uses | What it gives |
 | --- | --- | --- |
 | `rhRemainderGap_iff_rational` | Definitions and monotone finite products | Unrestricted rational formulation |
 | `rhRemainderGap_iff_sparse` | Same assumptions | Rational formulation at the two kinds of cutoffs |
@@ -52,12 +52,38 @@ For example, the step from 24 to 25 admits no prime, yet removing $d=3$ increase
 
 The one-sided argument keeps $T_K/2$ in the finite comparison with the reciprocal zeta product. The dyadic slope and finite Abel identity imply that the coefficients at $k^3$ exceed every level below $2C_2$ arbitrarily late. The terminal Abel term is included. An upper bound for the signed Möbius tail then prevents a fixed subsequent loss. An upper bound for the signed row error gives the small-divisor lower estimate at the actual saving cutoffs. The existing prime-power and harmonic-weight estimates transfer the surplus to actual twin starts.
 
-Ordinary convergence of the coefficient implies the stated Möbius tail bound without identifying its limit. A fixed-residue consequence of Bombieri–Vinogradov supplies the progression bound, including the $X+2$ shift. These classical analytic inputs are explicit hypotheses in this draft. Their paper justification is given in [Quantitative.md](https://github.com/randogelist/attack-on-stokes/blob/999460fcbb416413a1aef5a3f06d44bff26e39e2/rh-tpc-forward/Quantitative.md). The optional uniform-row alternative is separate from the classical route. The root avoids the nonprincipal-character and reciprocal-mass dependency of the earlier forward build.
+Ordinary convergence of the coefficient implies the stated Möbius tail bound without identifying its limit. A fixed-residue consequence of Bombieri–Vinogradov supplies the progression bound, including the $X+2$ shift. These classical analytic inputs are explicit hypotheses here. Their paper justification is given in [Quantitative.md](https://github.com/randogelist/attack-on-stokes/blob/999460fcbb416413a1aef5a3f06d44bff26e39e2/rh-tpc-forward/Quantitative.md). The optional uniform-row alternative is separate from the classical route. The root avoids the nonprincipal-character and reciprocal-mass dependency of the earlier forward build.
 
 Under the full asymptotic $\mathrm{smallMain}(X)=2C_2X+o(X)$ the strict gap is equivalent to positive weighted mass of order $X$ along a subsequence. It implies ordinary TPC. Infinitude alone gives no such quantitative estimate by this argument.
 
-## Checks and boundaries
+## Direct rational comparison
 
-The work is a static draft. The root requests axiom reports for its principal reductions. A finite exact-arithmetic cross-check examined $6\le X<128$ and found no exception in the 92 steps outside the stopping cases. This does not establish an unbounded sequence of successful tests, and is separate from native Lean verification.
+Set $M=(X+2)^4$ and $w_X(n)=H_{Mn}-H_M$. Define $A_\mathbb Q(X)$ by replacing both logarithms in $\mathrm{smallMain}$ with $w_X$. Keep $R$ unchanged. For $1\le n\le X+2$ one has $0\le \log n-w_X(n)\le 1/M$. The product error is at most $2(X+2)/M$ for each of at most $(X+2)^2$ summands. Thus $|A_\mathbb Q(X)-\mathrm{smallMain}(X)|\le 2$ uniformly, including the contribution at $d=1$.
 
-The archive includes only new sources and this note. It contains no worker request, compiled files or caches.
+The direct test is
+
+$$
+\exists m\in\mathbb N\;\forall N\;\exists X\ge N,\qquad
+R(X)+\frac{X}{m+1}\le A_\mathbb Q(X).
+$$
+
+A fixed linear saving absorbs the bounded additive error in either direction. The harmonic large-divisor error and proper prime powers contribute $o(X)$. Hence the test is equivalent to cofinal positive linear twin mass and implies TPC. Its use as a replacement for the **constant** threshold $2C_2$ in both directions still requires `SmallMainApprox`. There is no proof here that RH yields either test.
+
+## Selecting the same cubes
+
+Choose $0\le a<2C_2$ and $b<a$. At every sufficiently large cube $X=k^3$ for which $\mathrm{mainCoeff}(X)>a$, ask only for
+
+$$
+R(X)+\mathrm{signedRowError}(X)\le bX.
+$$
+
+There are arbitrarily late eligible cubes by the Euler and Abel argument. At every such cube the exact identity for the small sum gives $\mathrm{smallMain}(X)-R(X)>(a-b)X$. Every slope $c<a-b$ therefore holds for the weighted twin mass at arbitrarily late cubes.
+
+Under the mixed comparison, subquartic energy and a one-sided signed row estimate provide this bound for every $b>1$. For every $0<c<2C_2-1$ choose $1<b<a-c$ and $a<2C_2$. With $P(X)$ counting twin starts $3\le p\le X$, the resulting conclusion is
+
+$$
+\forall N\;\exists k\ge N,\quad X=k^3,\qquad
+P(X)\log^2(X+2)\ge cX.
+$$
+
+This cofinal conclusion needs no estimate for the Möbius tail. The RH application keeps the upper integrated prime estimate from RH and fixed-residue BV explicit. The original strict liminf gap alone does not ensure that its witnessing cutoffs coincide with the large-coefficient cubes.

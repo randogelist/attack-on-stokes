@@ -31,7 +31,8 @@ theorem cast_rationalR (X : ℕ) : (rationalR X : ℝ) = R X := by
 
 theorem cast_rationalTwinFactor (X : ℕ) : (rationalTwinFactor X : ℝ) = twinFactor X := by
   unfold rationalTwinFactor twinFactor
-  push_cast <;> rfl
+  push_cast
+  rfl
 
 /-- Every fixed (m, X) test is a comparison of rational numbers.
 The same m must work for all lower bounds N. -/
@@ -48,7 +49,7 @@ theorem finite_test_iff_rational (m X : ℕ) :
 
 theorem finite_iff_rational : FiniteRemainderSaving ↔ RationalRemainderSaving := by
   unfold FiniteRemainderSaving RationalRemainderSaving
-  simp only [finite_test_iff_rational] <;> rfl
+  simp only [finite_test_iff_rational]
 
 theorem rhRemainderGap_iff_rational :
     RHRemainderGap ↔ (_root_.RiemannHypothesis → RationalRemainderSaving) :=
