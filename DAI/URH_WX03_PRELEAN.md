@@ -28,6 +28,12 @@ input, test a literal full cyclotomic product at just the object's
 conductor. The seven-field record alone needs no selected companions.
 The distinction holds even for one nonprincipal character.
 
+**Sections 10–12.** The uncompiled [power target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03PowerCheck.lean)
+allows every cyclotomic subfield. A quadratic character modulo 5 needs
+two slots where a full level would need four. Section 12 gives a second
+paper proof of necessity over $\mathbb Q$ using the simple pole. It
+identifies which part of the argument is still outside the source.
+
 ## 1. What must be constructed
 
 Let $H$ denote `TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke`.
@@ -603,3 +609,192 @@ everywhere and needs `h : M.OtherFields`. `selected_record M` uses the
 auxiliary reading just described. Both require the actual `M`. No such
 model follows from the bare selected family data, and general finite
 Hecke characters need not be Dirichlet characters over $\mathbb Q$.
+
+## 10. Euler products for all cyclotomic subfields
+
+Let $n>0$, $B=\mathbb Q(\zeta_n)$ and $G=\mathrm{Gal}(B/\mathbb Q)$.
+Choose any subgroup $X$ of the complex Dirichlet characters of level
+$n$. Via the cyclotomic exponent, put $H_0=\bigcap_{\chi\in X}\ker\chi$
+in $G$ and $F=B^{H_0}$. Write $A^\perp$ for the characters trivial on
+$A\le G$. The duality in Mathlib's
+`IsCyclotomicExtension.Rat.intermediateFieldEquivSubgroupChar` gives
+$X=H_0^\perp$ and $|X|=[F:\mathbb Q]$. We claim
+
+$$
+\zeta_F(s)=\prod_{\chi\in X} L(s,\chi^\ast),\qquad \Re s>1.
+$$
+
+The right side therefore supplies a continuation on $\Omega$. This
+works for noncyclic $X$ and for the trivial subgroup.
+
+### The two groups above a rational prime
+
+Fix $p$, a prime $P$ of $B$ above $p$, inertia $I$ and decomposition
+group $D$ at $P$. Set $m=n/p^{v_p(n)}$ and write
+$\pi:G\to(\mathbb Z/m\mathbb Z)^\times$ for reduction of the exponent.
+This map is onto. In the case $m=1$ the target group is trivial. Then
+
+$$
+I=\ker\pi,\qquad D=\pi^{-1}(\langle p\bmod m\rangle).
+$$
+
+Indeed, $\zeta_n^{p^{v_p(n)}}$ still has order $m$ modulo $P$, since
+$p\nmid m$. Inertia fixes its reduction, and every element of $D$
+acts on the residue field by a power of Frobenius. These give the
+two inclusions from left to right. For equality let $f_B,g_B$ be
+the residue degree and prime count at $p$ in $B$. The left indices
+are $f_Bg_B,g_B$. Those on the right are $\varphi(m)$ and
+$\varphi(m)/\mathrm{ord}_m(p)$. Section 7 identifies both pairs.
+This [calculation](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Frobenius.lean)
+avoids choosing a Frobenius element on the ramified part.
+
+### Multiplicities in the smaller field
+
+A character survives at $p$ exactly when it factors through $m$,
+equivalently when it belongs to $I^\perp$. Indeed $p\nmid
+\mathrm{cond}(\chi)$ is equivalent to $\mathrm{cond}(\chi)\mid m$.
+Choose any $\sigma$ mapping to $p\bmod m$. For a survivor,
+$\chi(\sigma)=\chi^\ast(p)$ by evaluation at the reduced level.
+Among these characters, $\chi(\sigma)=1$ precisely when $\chi$ is
+trivial on $D$. See the [annihilator argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Annihilator.lean).
+
+For $F$, write $e,f,g$ for ramification index, residue degree and
+prime count. The surviving group is $(H_0I)^\perp$ and the kernel
+of evaluation is $(H_0D)^\perp$. Their cardinalities are
+
+$$
+[G:H_0I]=fg,\qquad [G:H_0D]=g.
+$$
+
+To see this, $I\cap H_0$ and $D\cap H_0$ have orders $e'$ and
+$e'f'$ for $B/F$. Dividing $|I|$ and $|D|$ by these orders gives
+$e$ and $ef$ by multiplicativity in the tower. Divide
+$[G:H_0]=efg$ by the two ratios. The [tower proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Tower.lean)
+uses no choice of generators.
+
+The image of evaluation has order $f$ in $\mathbb C^\times$, hence
+consists of all $f$th roots of unity. Each occurs $g$ times. Putting
+$T=p^{-s}$ gives the [local identity](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SubfieldLocal.lean)
+
+$$
+\prod_{\chi\in X}(1-\chi^\ast(p)T)^{-1}=(1-T^f)^{-g}.
+$$
+
+All nonsurvivors contributed 1. Taking the two convergent Euler
+products gives [`Abelian.factorization`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Subfield.lean).
+The identity theorem gives the same strip function for any continuation
+of this field. The construction imposes no value restriction at 1.
+
+## 11. The shortest list for the designated character
+
+For **any** strip family, [`PowerAt H L`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Powers.lean)
+asks for a character $\chi$ matching $L$ after passage to its primitive
+part, and one selected match for each other distinct member of
+$\langle\chi\rangle$. Put $L$ itself in the generator slot. Enumerate
+the subgroup once, independently of $s$. Section 10 gives a literal
+list of length $\mathrm{ord}(\chi)$. Interior accumulation matches
+suffice as in Section 2. Thus `OutsidePowers H` requires literal lists
+only for objects having neither a singleton nor such power matches.
+`literal_iff_powers` gives the exact equivalence with a provider using
+the literal reading everywhere.
+
+Suppose now that `M : DirichletModel H` is given. For a fixed $X$,
+[`Abelian.product_iff`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03SubfieldTest.lean)
+tests a proposed list of length $k$. Its original labels must all be
+full as defined in Section 8, and there must be a bijection from $X$
+to the slots identifying their primitive pairs. The permutation and
+correction arguments of Section 8 apply because distinct members of
+$X$ have distinct primitive pairs.
+
+Let $\theta$ be the primitive character of the designated object $L$,
+of conductor $d$ and order $a$. The test `M.PowerReady L` asks for
+
+* a full label on $L$ itself, and
+* a full selected label for the primitive pair of each
+  $\psi\in\langle\theta\rangle$ at level $d$.
+
+Any successful list for any $X$ at any $n$ forces $d\mid n$.
+The lift of $\theta$ belongs to $X$, since the designated slot has
+that primitive pair. Lifting is an injective homomorphism, so $a$
+divides $|X|=k$ and all powers lift into $X$. Their slots give the
+required labels. Conversely the two clauses give a successful list
+at $d$ of length $a$ by the preceding construction. In particular
+$a$ is the **minimum length over all subgroup targets**.
+[`shortestProduct`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Shortest.lean)
+fixes the cyclic field and count explicitly. Only the list is chosen.
+
+**A strict improvement.** Choose $\tau$ modulo 5 with $\tau(-1)\ne1$.
+Then $\chi=\tau^2$ satisfies $\chi(2)=\tau(-1)\ne1$. It is primitive
+and has order two since the character group has order four. Use as the
+entire family the primitive normalizations of $X=\{1,\chi\}$. The
+principal member is at conductor one. The other member has no singleton
+by the residue argument of Section 9. A complete level would force all
+four characters at conductor 5 by Section 8, which is impossible here.
+The two members together give the quadratic subfield product. This
+[example](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Quadratic.lean)
+excludes even complete-level lists with repetitions at larger moduli.
+
+## 12. Ruling out an unrelated field over the rational base
+
+Here is a second proof of the rational necessity in Section 4. It uses
+the simple pole and splitting of primes. The input is equality of a
+finite product of Dirichlet L-functions, at their **given** moduli,
+with a literal continuation for an arbitrary number field $K$ on $S$.
+Let $n$ be the product of those moduli, $B=\mathbb Q(\zeta_n)$ and
+$N$ the compositum of $B$ and the normal closure of $K$. Work in one
+algebraic closure.
+
+**From the list to splitting, on paper.** Continue the equality to
+$\Re s>1$. Uniqueness of absolutely convergent Dirichlet series, as
+in Section 3, gives equality of the coefficients at every $p^j$.
+These are exactly the Taylor coefficients of the single local factor
+in $T=p^{-s}$ because every other prime contributes its constant term.
+Outside a finite set omit the primes dividing $n$, those ramifying
+in $N$, and the discriminant primes of an integral primitive element
+of $K$. If $p$ splits completely in $B$, then $p\equiv1\bmod n$.
+All the character values at $p$ are 1. Inverting the two local
+series with constant term 1 gives the polynomial identity
+
+$$
+\prod_{v\mid p\text{ in }K}(1-T^{f_v})=(1-T)^k.
+$$
+
+Every $f_v$ equals 1, since any larger degree supplies a root other
+than 1. At a prime of $N$ over $p$, all conjugates of the chosen
+primitive element therefore reduce into $\mathbb F_p$. They are
+pairwise distinct modulo that prime by the discriminant exclusion.
+The decomposition group can only permute these conjugates, and it
+fixes each reduction. Hence it fixes each conjugate. It also fixes
+$B$ since $p$ splits there. Thus it fixes $N$, and $p$ splits
+completely in $N$.
+
+**From splitting to degree, in the [pole draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Pole.lean).**
+If $[N:B]\ge2$, at every nonexceptional prime of residue degree one
+in $B$, the field $N$ has at least twice as many degree-one primes.
+This bounds the square of the local factor of $B$ by that of $N$ for
+real $r>1$. At every prime of higher residue degree in $B$, the square
+is at most $(1-p^{-2})^{-2[B:\mathbb Q]}$. Each exceptional prime
+costs at most $2^{2[B:\mathbb Q]}$ since $p^{-r}\le1/2$. Consequently
+for $b=[B:\mathbb Q]$ and $u$ exceptional primes,
+
+$$
+|\zeta_B(r)|^2 \le 2^{2bu}\,|\zeta(2)|^{2b}\,|\zeta_N(r)|.
+$$
+
+Multiply by $(r-1)^2$ and let $r$ decrease to 1. The left side tends
+to the positive square of the residue and the right side to zero.
+This contradiction gives $[N:B]=1$. Therefore $K$ embeds in $B$.
+Transporting ideals along this identification preserves their norms.
+Section 10 now applies to $K$ and Section 11 forces the power test,
+including the absence of genuine deletions at the original moduli.
+
+**Scope.** On paper, given `M`, this proves that a literal provider
+exists exactly when every object passes `M.PowerReady`. The source
+includes `Pole.descent` under the splitting implication. Deriving that
+implication from the list for an arbitrary field and transporting the
+result back to the subgroup test remain paper steps. Accordingly
+`M.literal_iff_beyond` retains `M.BeyondSubfields` for failed tests
+without a singleton. Any such witness must differ on $S$ from every
+subgroup product. At the actual selected type, neither the labels nor
+the required companion matches are supplied by `RHAX00_FAMILY_DATA`.
+WX-03 and WX-I03 remain open.

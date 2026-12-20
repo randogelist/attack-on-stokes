@@ -49,7 +49,7 @@ private theorem pow_range_card (x : G) : f x ^ Nat.card f.toHomUnits.range = 1 :
   rw [← map_pow, pow_card_eq_one', map_one]
 
 /-- Parameterize a fiber by a power of one lift and an element of the kernel. -/
-private theorem all_fibers {r g : ℕ} (hr : 0 < r)
+theorem all_fibers {r g : ℕ} (hr : 0 < r)
     (hc : Nat.card f.toHomUnits.range = r) (hg : r * g = Nat.card G) (T : ℂ) :
     (∏ x : G, (1 - f x * T)⁻¹) = ((1 - T ^ r)⁻¹) ^ g := by
   let u := f.toHomUnits

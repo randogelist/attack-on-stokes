@@ -986,6 +986,7 @@ Current gap:
   DAI/URH_WX03_PRELEAN_PREFIX.txt records the check of WX03.selected_root_with_wx03 at 94bebf100d. Each residual object still needs a cyclic or trace list of selected factors for this construction.
   WX03.selected_root_outside_levels, checked at a776f38708, uses literal lists only beyond singletons and complete Dirichlet levels.
   With an actual DirichletModel M, the uncompiled WX03.selected_root_literal needs M.OtherFields and WX03.selected_root_labels uses the auxiliary reading of BX-18. No such model is assumed in the register.
+  WX03.selected_root_outside_powers takes OutsidePowers H for a mixed family. WX03.selected_root_powers uses M and representation of all primitive powers with full labels. Both retain d.val and are uncompiled.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4921,6 +4922,7 @@ Available composition:
   DAI/URH_WX03_PRELEAN_PREFIX.txt maps WX03.mixedProduct to both checked roots under MixedSupply selectedFamilies.finiteHecke.
   Section 7 of DAI/URH_WX03_PRELEAN.md and URHWX03RationalCheck (checked at a776f38708) add WX03.remainingProduct under OutsideLevels. The separate WX03.selected_shared_cover implements Section 37.2 without filling classField.
   Sections 8–9 and URHWX03ConductorCheck prepare the two Section 51 applications under individual Dirichlet labels M. WX03.selected_orders_literal asks for M.OtherFields after the conductor test. WX03.selected_orders_labels uses the record of Section 37.1. These additions are uncompiled.
+  Sections 10–12 and URHWX03PowerCheck extend the literal route to every cyclotomic subfield. WX03.selected_orders_outside_powers takes OutsidePowers H. WX03.selected_orders_powers takes M and ∀ L, M.PowerReady L. It fixes the count at the primitive character order, minimal over subgroup targets. Pole.descent assumes transfer of splitting outside finitely many primes. Its application to arbitrary Dirichlet lists is on paper. The source is uncompiled.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.

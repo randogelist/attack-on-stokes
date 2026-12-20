@@ -5,11 +5,11 @@ Status     Both rows remain OPEN.
 Original   Native work pass for URHWX03Check at 94bebf100d.
 Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
-Extension  URHWX03ConductorCheck is uncompiled PreLean.
+Extensions URHWX03ConductorCheck and URHWX03PowerCheck are uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
-Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revision 6
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, Section 31
 
 Selected obligation
 -------------------
@@ -17,8 +17,18 @@ Selected obligation
 Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
 The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
 
-For a Dirichlet presentation of every selected object the two new
-constructors return FiniteHeckeDedekindProduct literalDedekindFamily H.
+The power construction targets FiniteHeckeDedekindProduct
+literalDedekindFamily H with the reading d.val for every d.
+
+  powerProduct    (h : OutsidePowers H)
+  selected_powers (M : DirichletModel H) (h : ∀ L, M.PowerReady L)
+
+The first applies to a mixed family. Supply literal lists only beyond
+singletons and represented Dirichlet powers. The second fixes the
+cyclic field and the number of slots for every L. Its count is the
+order of the primitive character. Both require selected input.
+
+The earlier conductor constructors have the same provider type.
 
   selected_literal (M : DirichletModel H) (h : M.OtherFields)
   selected_record  (M : DirichletModel H)
@@ -211,3 +221,56 @@ have a separate check target. No worker result is claimed here.
     BX-18 reading. Both order applications pass the product in
     DownwardProviders.classField to WX05.selected_shared_of_orders.
     The other inputs, including the Grand bounds, remain explicit.
+
+Subfields and powers, uncompiled
+--------------------------------
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03PowerCheck:leanArts
+
+Sections 10–12 of the paper explain this target. It imports the
+conductor arguments through URHWX03Principal. The only change to
+the earlier cyclotomic source makes Cyclotomic.all_fibers public in
+URHWX03Characters. Its proof is unchanged. Earlier receipts apply
+only to the source revisions listed in URH_WX_NATIVE.md.
+
+  URHWX03Tower.lean          Abelian.tower_indices computes the two
+    indices in the top field relative to the fixing subgroup.
+
+  URHWX03Frobenius.lean      Abelian.inertia_eq and decomposition_eq
+    use the prime-to-p part of the level, including when it is one.
+
+  URHWX03Annihilator.lean    Abelian.survives and at_lift identify
+    the surviving primitive values. trivial_decomposition detects
+    the kernel of evaluation on those survivors.
+
+  URHWX03SubfieldLocal.lean  Abelian.local_identity counts each root
+    with the prime multiplicity in the intermediate field.
+
+  URHWX03Subfield.lean       Abelian.field_product and is_literal
+    construct the continuation and identify its field degree.
+    any_continuation gives the strip identity for the same field.
+
+  URHWX03Powers.lean         PowerAt.literalList reserves the generator
+    slot for L itself. literal_iff_powers leaves OutsidePowers H.
+
+  URHWX03SubfieldTest.lean   Abelian.product_iff recognizes any fixed
+    subgroup product. DirichletModel.forced recovers conductor and
+    order divisibility, fullness and representation of all powers.
+
+  URHWX03Shortest.lean       DirichletModel.shortestProduct fixes the
+    count at the minimum over subgroup targets. literal_iff_beyond
+    retains M.BeyondSubfields for arbitrary target fields.
+
+  URHWX03Quadratic.lean      Abelian.quadratic separates PowerAt from
+    both singletons and LevelAt. The example uses two slots at level 5.
+
+  URHWX03Pole.lean           Pole.descent rules out a proper Galois
+    overfield with the indicated splitting property. The implication
+    from a Dirichlet list for an arbitrary field to this property and
+    the transport to the intermediate field remain paper steps.
+
+  URHWX03PowerCheck.lean     selected_root_outside_powers and
+    selected_orders_outside_powers use powerProduct. selected_root_powers
+    and selected_orders_powers use selected_powers M h. The count,
+    literal reading and zero cover have separate declarations. No
+    selected labelling, closure law or general residual list is inferred.

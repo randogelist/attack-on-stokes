@@ -1,5 +1,5 @@
 URH   /   WX-03   /   Selected finite Hecke containing-Dedekind product provider
-OPEN   ·   H-03   ·   R_READOUT, retained in revision 6
+OPEN   ·   H-03   ·   R_READOUT, retained in revision 7
 
 For every selected finite Hecke object, construct one literal Dedekind
 product containing that object as a factor. Fix the factor list before
@@ -19,7 +19,7 @@ and WX-01. No Dedekind line law is needed to construct the product.
 Work to do
 ----------
 
-The same product is WX-I03 in revision 6. The pre-Lean proof gives
+The same product is WX-I03 in Section 31. The pre-Lean proof gives
 the product for an order-m character when all its powers occur at
 their own conductors. Section 3 tests other lists by their induced
 characters. The selected objects still need to be identified.
@@ -45,6 +45,21 @@ target for that object. The remaining literal task is M.OtherFields.
 selected_literal M h retains d.val everywhere. For the seven fields
 alone, selected_record M needs no companions but uses the auxiliary
 reading of Section 37.1. The selected model M remains open.
+
+Sections 10–12 and URHWX03PowerCheck extend the literal construction
+to every subgroup of the characters at a positive level. This source
+is uncompiled. For a mixed family, powerProduct takes OutsidePowers H.
+Only objects without a singleton or represented Dirichlet powers need
+a further list. For individual Dirichlet presentations M, selected_powers
+uses ∀ L, M.PowerReady L. Its literal count is the character order,
+minimal among all subgroup targets. Abelian.quadratic exhibits the
+two-slot case modulo 5 that no complete level can handle.
+
+For general target fields M.literal_iff_beyond leaves M.BeyondSubfields.
+Section 12 eliminates that possibility on paper for Dirichlet lists.
+Pole.descent handles the simple pole comparison. The transfer from
+the arbitrary list to the splitting hypothesis and the return to
+the subgroup test are still on paper. No selected supplier is claimed.
 
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
@@ -132,6 +147,17 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX03Record.lean          WX03.Assignment.build and DirichletModel.record
   URHWX03Principal.lean       WX03.record_without_literal
   URHWX03ConductorCheck.lean  WX03.selected_literal and selected_record
+  URHWX03Tower.lean           WX03.Abelian.tower_indices
+  URHWX03Frobenius.lean       WX03.Abelian.inertia_eq and decomposition_eq
+  URHWX03Annihilator.lean     WX03.Abelian.survives and at_lift
+  URHWX03SubfieldLocal.lean   WX03.Abelian.local_identity
+  URHWX03Subfield.lean        WX03.Abelian.field_product and is_literal
+  URHWX03Powers.lean          WX03.PowerAt.literalList and literal_iff_powers
+  URHWX03SubfieldTest.lean    WX03.Abelian.product_iff and DirichletModel.forced
+  URHWX03Shortest.lean        WX03.DirichletModel.shortestProduct and count_dvd
+  URHWX03Quadratic.lean       WX03.Abelian.quadratic
+  URHWX03Pole.lean            WX03.Pole.obstruction and descent
+  URHWX03PowerCheck.lean      WX03.powerProduct and selected_powers
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches
