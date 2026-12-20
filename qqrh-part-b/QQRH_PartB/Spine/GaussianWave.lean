@@ -58,7 +58,7 @@ theorem wavePrimitiveTerm_deriv {z : ℂ} (hg : 1 < |z.im|) (v : ℝ) :
   have hcancel :
       (mult z : ℂ) * (Complex.exp ((v : ℂ) * (z - 1/2)) * (1 * (z - 1/2)) / z) /
           (z - 1/2) = (Real.exp (-(v/2)) : ℂ) * wave z (Real.exp v) := by
-    rw [exp_shifted_wave, wave]
+    rw [exp_shifted_wave, RHRed.Box.wave]
     apply (div_eq_iff hw).mpr
     simp only [div_eq_mul_inv]
     ring

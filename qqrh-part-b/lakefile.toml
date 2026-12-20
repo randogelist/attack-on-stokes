@@ -34,8 +34,6 @@ roots = ["AngularMaster.ZeroGeometry"]
 name = "QQRHMassHeight"
 srcDir = "../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5"
 roots = [
-  "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
-  "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
   "AngularMaster.ThetaKernelExplicitBound",
   "AngularMaster.ZeroFreeSeed",
 ]

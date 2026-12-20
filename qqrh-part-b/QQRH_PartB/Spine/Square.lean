@@ -45,8 +45,9 @@ private theorem square_ends {a : ℕ → Bounds} {x : ℝ} (ha : Ends a x) :
       have hc : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0) := tendsto_const_nhds
       refine (hc.if' (p := fun l => (a l).lo ≤ 0 ∧ 0 ≤ (a l).hi) hm).congr' ?_
       exact Eventually.of_forall fun l => by
-        by_cases h : (a l).lo ≤ 0 ∧ 0 ≤ (a l).hi <;>
-          simp only [square, h, if_true, if_false, Rat.cast_zero, Rat.cast_min, Rat.cast_pow]
+        by_cases h : (a l).lo ≤ 0 ∧ 0 ≤ (a l).hi
+        · simp only [square, if_pos h, Rat.cast_zero]
+        · simp only [square, if_neg h, Rat.cast_min, Rat.cast_pow]
     · refine hm.congr' ?_
       filter_upwards [ha.1.eventually (lt_mem_nhds hx)] with l hl
       have h : 0 < (a l).lo := by exact_mod_cast (show 0 < ((a l).lo : ℝ) from hl)

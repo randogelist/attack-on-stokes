@@ -7,6 +7,13 @@ open Filter Topology
 
 variable {f : ℕ → Option Bounds} {x : ℝ} {s : ℕ}
 
+private theorem trial_of_some (s : ℕ) {j : ℕ} {a : Bounds}
+    (hf : f (2 ^ j) = some a) :
+    trial s f j = (if a.hi - a.lo ≤ 1 / (s : ℚ) then
+      some ⌊(s : ℚ) * (a.lo + a.hi) / 2 + 1 / 2⌋ else none) := by
+  unfold trial
+  rw [hf] <;> rfl
+
 theorem Tracks.succeeds (h : Tracks f x) (hs : 0 < s) : Enclosure.succeeds s f := by
   obtain ⟨a, ha, hlo, hhi⟩ := h.converges
   have he : ∀ᶠ l in atTop, ((a l).hi : ℝ) - ((a l).lo : ℝ) < 1 / (s : ℝ) :=
@@ -17,7 +24,8 @@ theorem Tracks.succeeds (h : Tracks f x) (hs : 0 < s) : Enclosure.succeeds s f :
     apply (Rat.cast_le (K := ℝ)).mp
     push_cast
     exact hw.le
-  exact ⟨j, by simp [trial, hf, hwq]⟩
+  refine ⟨j, ?_⟩
+  rw [trial_of_some s hf, if_pos hwq] <;> rfl
 
 private theorem floor_error (a : Bounds) (ha : Encloses a x)
     (hs : 0 < s) (hw : a.hi - a.lo ≤ 1 / (s : ℚ)) :
@@ -47,12 +55,14 @@ theorem Tracks.accurate (h : Tracks f x) (hs : 0 < s) :
   cases hef : f (2 ^ j) with
   | none => simp [trial, hef] at hj
   | some a =>
+    rw [trial_of_some s hef] at hj
     by_cases hw : a.hi - a.lo ≤ 1 / (s : ℚ)
-    · have heq : ⌊(s : ℚ) * (a.lo + a.hi) / 2 + 1 / 2⌋ = rounded s f := by
-        simpa [trial, hef, hw] using hj
+    · rw [if_pos hw] at hj
+      have heq := Option.some.inj hj
       rw [← heq]
-      exact floor_error a (h.sound _ (by positivity) _ hef) hs hw
-    · simp [trial, hef, hw] at hj
+      exact floor_error a (h.sound (2 ^ j) (by positivity) a hef) hs hw
+    · rw [if_neg hw] at hj
+      cases hj
 
 end
 end QQRHPrimeRootArithmetic.PartB.Enclosure

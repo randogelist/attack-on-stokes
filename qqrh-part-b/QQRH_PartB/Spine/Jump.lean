@@ -101,9 +101,8 @@ private theorem nodeRow (i : ℕ) (hi : 2 ≤ i) : admissibleRow (node i % 9240)
   have hgt : 11 < node (j+1) := by
     have h0 := (nodeEdge 0).lower_bound
     have hn0 : node 0 = 5 := rfl
-    have h1 := (nodeEdge 1).lower_bound
-    have hle : node 2 ≤ node (j+1) := increasing.monotone hi
-    omega
+    have hle : 11 ≤ node (0 + 1) := by omega
+    exact lt_of_le_of_lt hle (increasing (show 0 + 1 < j + 1 by omega))
   have hp := (nodePrime (j+1)).1
   have h8 : node (j+1) % 8 = 1 ∨ node (j+1) % 8 = 7 := by
     have htwo : 2 ∣ node (j+1) - 1 :=

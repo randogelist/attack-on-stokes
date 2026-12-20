@@ -102,7 +102,9 @@ theorem expNonneg_limit (x : ℕ → ℚ) (z : ℝ) (hx : ∀ l, 0 ≤ x l)
       push_cast
       ring
     rw [heq]
-    simpa only [zero_div] using hnum.div hden one_ne_zero
+    have hdiv := hnum.div hden one_ne_zero
+    rw [zero_div] at hdiv
+    exact hdiv
   have henc : ∀ᶠ l in atTop, Encloses (a l) (Real.exp (x l : ℝ)) := by
     filter_upwards [hvalid, eventually_gt_atTop 0] with l ha hl
     exact expNonneg_sound l hl (x l) (hx l) (a l) ha
