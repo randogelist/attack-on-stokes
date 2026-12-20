@@ -936,3 +936,176 @@ The reverse implication OZDI -> URH remains outside this target.
 
 Remaining WX endpoints: 1
 
+
+================================================================================
+14. ROUND 3 — REDUCTION TO ARITHMETIC GROWTH / PRIME-POWER SIGN
+================================================================================
+
+The preceding translated-jet identity has a second exact arithmetic
+realization through the principal von-Mangoldt tangent. This section
+records that route and its limits.
+
+14.1 Exact prime-power response
+
+For finite support I and evaluated gradient
+  g_(k,m)=a_(k,m)(P),
+define
+  a_n(k,m)=Lambda(n)(-log n)^m n^(-2*k-3),
+  V_r=sum_(n>=2) a_n n^(-2*r),
+  M_P(2r)=sum_(k,m in I) g_(k,m) zeta^(m)(2*k+2*r+3).
+
+The differentiated Euler-product identity gives
+  M_P(2r)=sum_(n>=2) Lambda(n)b_P(n-1)n^(-2*r)
+         =g_P dot V_r.
+
+Its binomial transform is
+  B_P(N)=sum_(r=0)^N binom(N,r)M_P(2r)
+        =sum_(n>=2)Lambda(n)b_P(n-1)(1+n^(-2))^N.
+
+All interchanges are justified by finite support and absolute
+convergence of the von-Mangoldt Dirichlet series at the displayed
+positive shifts.
+
+14.2 First surviving prime power determines the rate
+
+If g_P is nonzero, the prime vectors
+  (Lambda(p)(-log p)^m p^(-2*k-3))_(k,m in I)
+span the finite coordinate space. The least active k and greatest
+active m at that k prove this by dominance along unbounded primes.
+
+Thus some prime p has nonzero pairing. Let q be the least integer
+with nonzero coefficient
+  c_q=Lambda(q)b_P(q-1).
+Then q is a prime power, and
+  B_P(N)=c_q(1+q^(-2))^N
+         +O_P((1+(q+1)^(-2))^N).
+
+Consequently
+  lim_(N->infty) log(1+|B_P(N)|)/N
+    = log(1+q^(-2)) > 0.
+
+If g_P=0, then B_P(N)=0 for all N. Therefore the zero exponential
+rate is equivalent to zero evaluated gradient for this fixed P.
+
+For a minimal-degree nonzero rational relation, characteristic-zero
+descent gives g_P != 0. Hence any such relation produces a strictly
+positive arithmetic growth rate.
+
+14.3 Universal arithmetic criterion
+
+Let P range over all nonzero rational polynomials of finite support
+in the odd-zeta derivative coordinates. The PAHVRPNT subexponential
+criterion gives the target equivalence:
+
+  OZDI
+  iff for every such P, the corresponding normalized finite
+     arithmetic response has zero exponential rate.
+
+An alternative finite-input criterion is the universal Li-sign
+construction in DAI/PAHVRPNT_RH_Admission.md. For fixed P, put
+  h=ord_Z(P), d=deg(P), D=4d,
+and construct the reciprocal polynomial Xi_(P,N) from the binomial
+averages of P along the principal AHVR tangents. The paper derivation
+gives, for each fixed P and all sufficiently large N,
+  number of zeros of Xi_(P,N) in Re(s)>1/2 = h,
+and
+  lambda_2(Xi_(P,N)) -> D-D^2*h.
+
+Thus:
+  h=0  -> eventual positive Li sign;
+  h>=1 -> eventual negative Li sign.
+
+For a minimal rational relation, h=1. The universal assertion that
+every nonconstant rational P has the required nonnegative Li sign
+at arbitrarily large cutoffs is equivalent, in that construction,
+to OZDI.
+
+This is an arithmetic criterion for OZDI. It is not yet a consequence
+of URH: Xi_(P,N) is a P-dependent constructed polynomial, and no
+membership or zero-preserving realization of this polynomial inside
+selectedUniversal has been established.
+
+14.4 The exact URH-to-arithmetic bridge now required
+
+The reduced target can be stated in either of two forms.
+
+Growth form:
+  UNIVERSAL_RH selectedUniversal
+    -> for every nonzero rational finite-support P,
+       the P-dependent arithmetic response has zero exponential rate
+       whenever P(Z)=0 is hypothesized.
+
+Li-sign form:
+  UNIVERSAL_RH selectedUniversal
+    -> for every nonconstant rational finite-support P,
+       L_(P,N)>=0 for arbitrarily large N,
+where L_(P,N) is the exact finite rational sign expression from
+PAHVRPNT_RH_Admission.md.
+
+The Li-sign form is preferable for a finite arithmetic interface:
+it avoids stating the full P-functional as the immediate output.
+However, it still needs a theorem connecting the zeros of Xi_(P,N)
+to the zero predicates covered by selectedUniversal, or another
+direct derivation of the same sign from URH.
+
+No such zero-preserving realization is currently available in the
+inspected sources. It must not be inferred merely because both
+statements concern zeros and a critical line.
+
+14.5 Candidate bridge decomposition
+
+  B1  Construct Xi_(P,N) with exact rational coefficients and
+      prove its reciprocal symmetry and degree.
+      Status: paper-derived in PAHVRPNT_RH_Admission.
+
+  B2  Prove the zero-count / Li-coefficient asymptotics:
+      off-line zero count = ord_Z(P);
+      lambda_2 -> D-D^2 ord_Z(P).
+      Status: paper-derived in PAHVRPNT_RH_Admission.
+
+  B3  Realize every zero of Xi_(P,N) in the selected universal
+      family, with multiplicity and zero-preserving direction
+      sufficient to transfer URH.
+      Status: OPEN. This is the new critical realization gap.
+
+  B4  Apply URH to force all Xi_(P,N) zeros onto the line.
+      Status: conditional composition once B3 is proved.
+
+  B5  Read off h=0 and hence OZDI.
+      Status: arithmetic consequence of B1-B4.
+
+The alternative growth route has the same logical bottleneck:
+one must derive the universal zero-rate estimate from URH, rather
+than assume the arithmetic criterion equivalent to OZDI.
+
+14.6 Correction to the active WX register
+
+The former broad label
+  WX-01 RH_TO_PFA_RELATION_SENSITIVE_ANNIHILATION
+is retained as the parent obligation, but its preferred arithmetic
+subroute is now:
+
+  WX-01A URH_TO_PAHVR_ZERO_REALIZATION
+       Prove a zero-preserving realization/coverage theorem for
+       Xi_(P,N) in selectedUniversal, or construct a different
+       URH-controlled arithmetic sign argument.
+
+The sublabel WX-01A refines WX-01; it is not an additional active
+parent endpoint. The remaining target is still one WX.
+
+The source derivations are:
+  DAI/PAHVRPNT_Multiplicity.md
+  DAI/PAHVRPNT_Subexponential_Growth.md
+  DAI/PAHVRPNT_RH_Admission.md
+  DAI/PNT_DAI_P_ADMISSION_GP_HVR_MERGED_SPINE.md
+  DAI/PNT_DAI_COMPLETED_ZETA_LOGDERIVATIVE_AHVR_BRIDGE.md
+
+Evidence boundary:
+  These arithmetic identities and asymptotic criteria are paper
+  derivations or separately checked PAHVRPNT subtargets at their
+  exact historical source revisions. They do not have a new combined
+  Lean work pass in URH_TO_OZDI. No new native execution or evidence
+  promotion is claimed.
+
+Remaining WX endpoints: 1
+
