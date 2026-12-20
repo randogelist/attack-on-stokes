@@ -6,7 +6,9 @@
 
 For each monic irreducible integer polynomial $f$, count its distinct roots modulo a rational prime $p$. Smooth the difference between that count and $1$ with the project's Laguerre weights. The resulting finite sums, together with the principal zeta term, characterize the line law for all Dedekind zeta functions.
 
-**Status.** The equivalence below is a paper result using classical Dedekind zeta theory. The arithmetic bound it identifies remains open. The existing Lean checks cover the underlying interfaces and conditional implications. They do not verify this derivation or prove URH.
+**Status.** The equivalence below is a paper result using classical Dedekind zeta theory. The arithmetic bound it identifies remains open. The Lean checks cited here cover earlier interfaces and conditional implications. The paper reductions and URH remain unverified in Lean.
+
+[Fixed polynomial pairs](#a-smaller-polynomial-test) · [Open prime estimate](#7-the-remaining-prime-estimate) · [Lean attachment](#how-the-estimate-enters-lean) · [Character obstruction](#8-where-the-rational-characters-stop)
 
 ## 1. Statement
 
@@ -237,6 +239,114 @@ If the [W18 shared lifts and field comparisons](https://github.com/randogelist/a
 | [canonical_iff_of_cover](https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cover.lean#L84) and [full_of_line](https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L344) | Tagged-family proof and signed-order argument |
 | [W18 checked conclusion](https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/main.lean#L21) and [worker receipt](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) | Existing conditional theorem with its own inputs |
 
-The [parent register](https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b0715063d11792c7d6d6/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5095) records the seven open suppliers. The finite arithmetic formulas and the proof of (1)–(2) above carry B-Tier status.
+## 6. The discrepancy alone
+
+**The next arithmetic target is the [one-sided prime estimate](#7-the-remaining-prime-estimate).** It takes a fixed number field and a fixed prime exponent at a time. The proof below explains why separate estimates with field-dependent constants would imply one absolute bound for the growing maximum $M_N$.
+
+Write $\mathrm{PRD}$ for $\liminf_j N_j^{-1}\log(1+M_{N_j})=0$ on the prescribed sequence. Use $U_K(s)=(s-1)\zeta_K(s)$, filled in at the pole. The following equivalence uses no assumption on the zeros of $\zeta_{\mathbb Q}$.
+
+$$
+\begin{aligned}
+\mathrm{PRD}
+&\iff \operatorname{ord}_{\rho}U_K=\operatorname{ord}_{\rho}U_{\mathbb Q}
+  \quad\text{for all }K,\ \Re\rho>1/2\\
+&\iff M_N=O(N\log(2N)).
+\end{aligned}
+$$
+
+The [proof of BX-60](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L677) applies the complex observation to the logarithmic derivative of the meromorphic quotient $U_K/U_{\mathbb Q}$ after the Cayley substitution. Combine the two orders at each point first. A surviving nearest pole has nonzero signed residue, so the same unique dominant weight detects it. The equality allows common zeros.
+
+In the reverse direction, reflection cancels the off-line zeros on both sides of the line in the completed products. To bound the remaining pairs, evaluate the logarithmic derivatives at $1/2+n$. Every omitted zero with centered coordinate $z=\rho-1/2$ contributes nonnegative real part because $\Re(n/(n-z))>0$. The on-line sum is bounded by the full real-ray estimate for each field. This recovers the uniform constant in Section 4 after the fixed-field argument.
+
+### A smaller polynomial test
+
+For a prime $\ell$ and a monic polynomial $f$ for which $g(X)=f(X^\ell)$ belongs to $\mathcal F_N$, replace the reading in $M_N$ by
+
+$$
+\frac{|B_N(D(g)-D(f))|}{W_g+W_f}.
+$$
+
+The maximum of these readings is at most $M_N$. Its lower-limit test is equivalent to $\mathrm{PRD}$. Even separate successful subsequences for each fixed pair suffice. At every rational prime $p$ the new coefficient is
+
+$$
+r_g(p)-r_f(p)=
+\begin{cases}
+0,& \ell\nmid p-1,\\
+\displaystyle\sum_{\substack{x\in\mathbb F_p^\times\\f(x)=0}}
+\left(\ell\,\mathbf 1_{\{x^{(p-1)/\ell}=1\}}-1\right),& \ell\mid p-1 .
+\end{cases}
+$$
+
+The zero root cancels. Counting fibers of the power map proves the formula even at bad primes. The restriction to $p\equiv1\bmod\ell$ leaves a power-residue question inside that progression.
+
+Three steps prove sufficiency and lead to the ideal-class test.
+
+1. [Cyclic descent, BX-61](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L752). It suffices to exclude right zeros of $\zeta_L/\zeta_E$ for cyclic extensions of prime degree over arbitrary number fields. In a normal closure, telescope the orders along cyclic subgroups. The finite character identity (94.2) recovers the divisor for every subfield from these cyclic cases.
+2. [Kummer generators, BX-62](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L805). Adjoin $\mu_\ell$ to the base. This base change has degree prime to $\ell$. All old nontrivial Hecke factors occur in the new relative product, whose other factors are entire. Multiplication by a suitable $\ell$-th power makes a Kummer generator integral and primitive over $\mathbb Q$, giving the pair $f(X^\ell),f(X)$.
+3. [Removal of ramification, BX-63](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L874). Choose an independent Kummer extension matching the local power classes at all ramified finite places, ramified at one fresh place, and complex at each real place. The relative extension over this new field is unramified. Again the original factors occur in an entire product. This leaves ordinary ideal-class characters of prime order on totally imaginary fields. No zero hypothesis for either auxiliary base field has entered.
+
+## 7. The remaining prime estimate
+
+Fix a prime $\ell$ and a totally imaginary number field $T$ containing $\mu_\ell$. Write $A=\operatorname{Cl}(T)$, $h=|A/A^\ell|$, and let $H/T$ be the unramified class field for this quotient. Let $r_T(p)$ count prime ideals of norm $p$ in $T$, and $r_0(p)$ count those whose ideal class belongs to $A^\ell$. Define
+
+$$
+\begin{aligned}
+c(p)&=h\,r_0(p)-r_T(p)=r_H(p)-r_T(p),\\
+S(X)&=\sum_{p<X}(1-p/X)c(p)\log p,\qquad y_-=\max(0,-y).
+\end{aligned}
+$$
+
+**Open estimate (97.1).** For each such pair and every $\eta>0$, prove
+
+$$
+\boxed{\displaystyle \sum_{2\le m\le M} S(m^4)_- \ll_{T,\ell,\eta} M^{3+\eta}.}
+$$
+
+The [paper equivalence, BX-64](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L965) identifies this family of bounds with $\mathrm{PRD}$. Only deficits of primes in the power subgroup contribute. Since $T$ contains $\mu_\ell$, a norm-$p$ prime above $p\ne\ell$ requires $p\equiv1\pmod\ell$. Indeed the residue field must contain the $\ell$ distinct roots of unity. When $h=1$ the row is identically zero. One can also use the full class group and count principal prime ideals, with $h$ replaced by the class number.
+
+### How the estimate enters Lean
+
+The relevant expression is
+
+```lean
+WX06.WeightedLower (Infrastructure.fieldError H - Infrastructure.fieldError T)
+```
+
+Both errors subtract the same simple-pole row. Their difference cancels it **before taking the negative part**. At the primes, [finite character orthogonality](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L932) gives the sum of `ClassTest.coefficient χ p` over all nontrivial $\chi^\ell=1$. At higher prime powers the triangular average costs $O_{T,\ell}(\sqrt N\log(2N))$, which is summable against $N^{-3/2-\epsilon}$. The [fourth-power argument](https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b0715063d11792c7d6d6/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L10846) uses the second differences of $N S(N)$ to recover the full weighted bound from (97.1).
+
+The [relative completion](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1026) uses the entire product
+
+$$
+Q(s)=\prod_{\substack{\chi^\ell=1\\\chi\ne1}}L_T(s,\chi)
+     =\frac{\zeta_H(s)}{\zeta_T(s)}.
+$$
+
+Use the continued product at common zeros. Its conductor and gamma factors are units on $\Re s>1/2$. This gives the empty pole list for [`Polar.line`](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222). The converse uses [fixed-strip growth and a contour shift](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1051) for this specific product.
+
+| Lean source | What it supplies | What still has to be proved here |
+|---|---|---|
+| [`ClassTest.coefficient` and `expansion`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassSeries.lean#L60), [`mean_tendsto`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean#L80), [`mainTerm_zero`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean#L115) | Class-character sums by norm and a vanishing mean for nontrivial characters | The mean ranges over all ideals. The weighted prime deficit requires a separate estimate. |
+| [`row_log` and `row_prime`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean#L23), [`fieldError`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L74), [`field_step` and `field_prime`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L82) | The two field rows and their prime increments | Identify their difference with the class product, including all prime powers. |
+| [`prefixAverage`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Prefix.lean#L17), [`WeightedLower`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L11) | Exact averaging convention and exponent | Supply (97.1) and formalize the sampling and error transfer. |
+| [`Completed`](https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L26), [`Polar`](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L128), [`Polar.mellin`](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199), [`Polar.line`](https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222) | The checked implication from the weighted hypothesis to the line law | Construct the completed finite-order Hecke product and prove its identities. |
+| [`GrandTest`](https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Providers.lean#L26), [`CharacterMatch`](https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Characters.lean#L75), [`all_fields_of_lifts`](https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Providers.lean#L54) | The character and weighted alternatives, plus a separate route using field lifts | A lift still needs exact ideal coefficients. Its existence does not follow from the relative estimate. |
+
+## 8. Where the rational characters stop
+
+**[BX-65](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1080).** For any proper extension $H/T$ of number fields, $r_H(p)-r_T(p)$ eventually agrees with a finite sum of rational Dirichlet characters with arbitrary fixed imaginary shifts **if and only if $H/\mathbb Q$ is Galois and abelian**.
+
+For the forward implication, take the normal closure of $H$ and its action on the embeddings of $H$. Remove the functions constant on each fiber over an embedding of $T$. The remaining representation has trace $r_H(p)-r_T(p)$ at good primes. It is faithful because the differences of two basis vectors in each fiber detect every embedding.
+
+A nonidentity commutator and the identity have distinct traces. They both act trivially on the intersection with any fixed cyclotomic field. Chebotarev gives primes of both types in the same progression $p\equiv1\bmod M$ and the same sufficiently short fixed relative interval. A finite sum of the shifts $p^{-it_j}$ varies by arbitrarily little there. It cannot take the two required values. Conversely, in the abelian case delete the characters of $T$ from the characters of $H$.
+
+This applies directly to [`PrimeMatch.low`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeTail.lean#L27) at exponent two. [`CharacterPresentation`](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPresentation.lean#L27) uses [a finite product](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCharacters.lean#L38) with [additive coefficients](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandProducts.lean#L29) and [shifted prime values](https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerTwist.lean#L57). Thus this particular relative row cannot use `character_line` in the nonabelian case. The project's [`literal_primitive`](https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean#L15) handles the abelian factors. In particular every imaginary quadratic $T$ with $\ell=2$ falls in that case, since complex conjugation acts by inversion and hence trivially on $A/A^2$.
+
+**[A first nonabelian example](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1161).** Take $T=\mathbb Q(\sqrt{-23},\mu_3)$ and $\ell=3$. The splitting field of $X^3-X-1$ gives an unramified cyclic cubic extension after base change to $T$. Hence $H$ contains a Galois subfield with group $S_3$. This example survives the rational character reduction even though $T/\mathbb Q$ is abelian.
+
+### Evidence and scope
+
+[CV-01](https://github.com/randogelist/test/actions/runs/50534149468/job/155927176478), [W16](https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804), [W18](https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666) and [Worker 3](https://github.com/randogelist/test/actions/runs/50575035181/job/156055459581) cover the earlier declarations listed in the [source index](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt#L1182). In particular `Polar.line` and `character_line` printed only the three standard axioms. The reported `all_fields_of_lifts` also uses `RHAX00_FAMILY_DATA`. Sections 6–8 are paper deductions using the stated classical inputs. No native check of those deductions or of (97.1) is claimed.
+
+The arithmetic estimate would give the field part once the principal input is supplied. The independent Grand test in Section 5 remains. The [parent register](https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b0715063d11792c7d6d6/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5095) still records seven open obligations for URH.
 
 Remaining WX endpoints: 7
