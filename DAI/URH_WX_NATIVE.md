@@ -28,6 +28,7 @@ The request and job links require access to the private scheduler.
 | `URHWXCheck` | [`a776f38708`](https://github.com/randogelist/attack-on-stokes/commit/a776f38708fcbc7af2b242e2c8ff6b0be746b481) | [Request](https://github.com/randogelist/test/blob/cb473317914306c40d201179d783b1e1cea97530/requests/dai-anchors-wxcheck-a776f38708-e01.json) · [Job 155997603299](https://github.com/randogelist/test/actions/runs/50556673431/job/155997603299) | 6 | 12 |
 | `URHWXGrandEstimates` | [`b488944bc3`](https://github.com/randogelist/attack-on-stokes/commit/b488944bc3ced61f180c2c0287f80e287c5813ac) | [Request](https://github.com/randogelist/test/blob/5ebbb43ac8a09df3e35064bb97092469505f04fb/requests/dai-anchors-wxgrandestimates-b488944bc3-e01.json) · [Job 156003396182](https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182) | 14 | 4 |
 | `URHWXPreleanCheck` | [`46b0812e33`](https://github.com/randogelist/attack-on-stokes/commit/46b0812e33fff5675babe7517092fe90aee802da) | [Request](https://github.com/randogelist/test/blob/bf18273614e8a2c5bd7c3c8c28347c382fa4334d/requests/dai-anchors-wxprelean-46b0812e33-e01.json) · [Job 156014584542](https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542) | 53 | 21 |
+| `URHWXPreleanCheck` | [`5a48577965`](https://github.com/randogelist/attack-on-stokes/commit/5a4857796513b4f7b2fbec31eacd380cbb06f55a) | [Request](https://github.com/randogelist/test/blob/4a7a6cef9363f543246d4883fa507d8c28417fa7/requests/dai-anchors-wxprelean-5a48577965-e01.json) · [Job 156015850353](https://github.com/randogelist/test/actions/runs/50562421683/job/156015850353) | 31 | 14 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -84,6 +85,25 @@ include the initial errors and the first repairs. The retries at
 [`6e88823fff`](https://github.com/randogelist/test/actions/runs/50561080792/job/156011623984) and
 [`9a0aab8a82`](https://github.com/randogelist/test/actions/runs/50561540083/job/156013098021)
 trace the remaining Abel kernel, compactness, reflection and probe fixes.
+
+The rerun at `5a48577965` removed redundant proof steps in
+`URHWX06Reciprocals` and `URHWX06ProbeImage`. It covered the same 238
+modules, rebuilt four of them and emitted 45 reports without warnings
+or errors. The same ten joint applications reported the family axiom.
+
+At [`7c1665748f`](https://github.com/randogelist/attack-on-stokes/commit/7c1665748fec3ab17566b3981146fa82dac144a3)
+the 238 checked URH sources were unchanged from `5a48577965`.
+The 89 URH modules added after the initial snapshot and outside this
+check are reachable from the following six entry points. Counts exclude
+the 238 and count shared WX-04 imports once.
+
+| Extension | Entry points outside this run | Additional modules |
+| --- | --- | ---: |
+| WX-02 class series | `URHWXDedekindClassEndpoints` | 14 |
+| WX-03 classification | `URHWX03ClassificationCheck` | 21 |
+| WX-04 characters and principal example | `URHWXGrandNewton`, `URHWXGrandPrincipal` | 19 |
+| WX-05 growth | `URHWX05GrowthCheck` | 12 |
+| WX-06 polar products | `URHWX06PolarCheck` | 23 |
 
 ## What the checks establish
 
