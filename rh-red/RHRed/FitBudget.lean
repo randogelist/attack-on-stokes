@@ -31,14 +31,15 @@ def Supply (k : ℕ) : Prop := ∀ {P : Parameters} (D : Data P), Required D k
 set_option maxHeartbeats 0 in
 theorem star {k : ℕ} (H : Required D k) :
     D.m * D.remainder ≤ D.logB ^ k * D.budget := by
-  obtain ⟨y, i, big, _, _⟩ := D.exists_family_covolumeSq_le.choose_spec
+  have spec := D.exists_family_covolumeSq_le.choose_spec
   unfold Required at H
   have formula := nonneg D H
   unfold selected width cost at formula
   have d0 : (0 : ℝ) < D.rowDim := mod_cast D.finrank_rows_ne_zero.pos
-  set n := D.exists_family_covolumeSq_le.choose at *
+  set n := D.exists_family_covolumeSq_le.choose
+  obtain ⟨y, i, big, _, _⟩ := spec
   set d := (D.rowDim : ℝ)
-  set L := D.logB * D.budget
+  set L := D.logB * D.budget with def_L
   set h := D.mainHeight - D.m * D.remainder + L with def_h
   have crude : -h ≤ D.b ^ 2 * D.x ^ 99 := by
     grw [def_h, ← abs_mainHeight_add_remainder_le, ← neg_le_abs, ← le_abs_self,
@@ -53,12 +54,12 @@ theorem star {k : ℕ} (H : Required D k) :
       lower.trans_eq (by ring)
     _ ≤ d * h + 4 / D.b ^ 2 * d * (D.b ^ 2 * D.x ^ 99) + 2 *
       (5 * d * log (1 + D.b ^ 2) * D.budget) := by
-      grw [crude, show d - n ≤ 4 / D.b ^ 2 * d by linarith]
+      grw [crude, show d - n ≤ 4 / D.b ^ 2 * d by linarith only [big]]
       exact sub_nonneg.2 (mod_cast Fintype.card_fin n ▸ i.fintype_card_le_finrank : (n : ℝ) ≤
         D.rowDim)
     _ = _ := by rw [def_h]; field [exp_ne_zero]
   unfold cap at both
-  linarith only [le_of_mul_le_mul_left both d0]
+  linarith only [le_of_mul_le_mul_left both d0, def_L]
 
 /-- Each column may use its own twist. The extra family C pays for the
     change back to the row twist, including the normalization. Only the
