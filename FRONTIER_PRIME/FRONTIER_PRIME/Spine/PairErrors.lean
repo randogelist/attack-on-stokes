@@ -23,7 +23,10 @@ theorem Plan.error {X : ℕ} (p : Plan X) {E : ℕ → ℕ → ℝ} {B : ℝ} (h
     refine le_trans (mul_le_mul_of_nonneg_right
       (mul_le_mul (hw d hd) (hw e he) (abs_nonneg _) hs.le) (abs_nonneg _)) ?_
     apply (le_div_iff₀ (pow_pos hs 2)).mpr
-    convert h d hd e he using 1 <;> ring
+    calc
+      ((p.level : ℝ) * (p.level : ℝ) * |E d e|) * (p.level : ℝ)^2
+          = (p.level : ℝ)^4 * |E d e| := by ring
+      _ ≤ B := h d hd e he
   unfold sieveError
   calc
     _ ≤ ∑ _d ∈ p.D, ∑ _e ∈ p.D, B / (p.level : ℝ)^2 :=
