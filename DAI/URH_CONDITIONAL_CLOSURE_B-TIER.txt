@@ -2,7 +2,7 @@ URH_CONDITIONAL_CLOSURE_B-TIER.txt
 ================================
 
 Date: 20 December 2026 (Europe/Berlin)
-Revision: 7 -- fixed AHVRPNT tests and single-shift prime estimates
+Revision: 8 -- AHVRPNT transfer, one-sided prime bounds and the Galois tower
 Repository destination: DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt
 Branch: main
 Mode: B_TIER
@@ -20,7 +20,37 @@ compositions, and records the actual supplier frontier.
 The fixed target is URH. Its family and marked-zero predicate are not
 replaced by the Dirichlet subfamily or by another registry.
 
-CURRENT REINSTANTIATION (REVISION 7)
+CURRENT REINSTANTIATION (REVISION 8)
+
+CORRECTION: For the energy conclusion on a datum satisfying Section 44,
+one even test f_0 suffices even for complex coefficients. The second
+test in Section 53 still recovers the imaginary summatory error. The
+energy argument only needs that zeros of a holomorphic regularization
+give residues of one sign, also after conjugate reflection.
+
+The active package is URH_AHVRPNT_ARITHMETIC_TRANSFER inside WX-I06.
+Section 58 maps the historical preindex to the live contracts. The
+literal cyclotomic product already passes the removal test. Its role
+is to check the arithmetic normalization. For a new object the useful
+quantity is the remaining prime trace after subtracting known terms.
+
+  BX-36   One even test, including positive finite combinations
+  BX-37   The existing BoundaryRightZeroDetector on paper
+  BX-38   AHVRPNT_CYCLOTOMIC_PRIME_ENERGY and exact removal scope
+  BX-39   One-sided real error and a linear Riesz mean
+  BX-40   Twisted periodic prime traces and one remaining inequality
+  BX-41   Split primes, the cubic character and a cofinal tower
+  BX-42   One lower bound directly at the discrete ResidualProbes type
+
+For the discrete source start at (65.1)..(65.5). For a prime-only
+comparison after subtracting known terms, see (63.3). When the
+growth condition of Section 50 holds, this one-sided prime inequality
+is equivalent to the required energy. Section 64 computes the exact
+test for a nonabelian example. Section 65 gives the project endpoints
+and Section 66 states the open inputs. No proof of the new estimates
+on the selected image or new worker verification is claimed.
+
+RETAINED REINSTANTIATION (REVISION 7)
 
 CORRECTION: For the literal AHVRPNT sharp cutoff, testing every
 compactly supported function is unnecessary for the prime estimate.
@@ -4978,7 +5008,8 @@ Available composition:
   BX-19 and BX-20 replace the energy input by either exact vanishing liminf under P. BX-21 constructs P from the stated Euler germ, absolute moment and holomorphic regularization. The one-sided prime inequalities in Section 43 remain unproved.
   BX-24..BX-26 identify (46.1) with the required energy under (44.1) and P. BX-27..BX-30 give sufficient local and mean-square tests. Section 51.1 binds them to GrandImage.bounds.
   BX-31..BX-35 supply conditional alternatives via literal fixed AHVRPNT readings, a matched upper envelope or (56.2). See Section 57.1 for the remaining arithmetic identification.
-Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-35, J-11..J-19, L-01..L-07, M-01..M-17
+  BX-36..BX-38 supply the even detector and the cyclotomic calculation. Literal products already pass removal. BX-39..BX-40 give the one-sided prime estimate (63.3) on the remaining data. BX-41 gives a specific tower model under (64.3) and (64.4). BX-42 reduces the existing ResidualProbes input to (65.1) under the same MellinMatch. Sections 58 and 65..66 index the applications.
+Dependencies: RI-01, RI-02, RI-07, RI-08, BX-19..BX-22, BX-24..BX-42, J-11..J-19, L-01..L-07, M-01..M-17, N-01..N-32
 Remaining gap:
   Model realization, Grand-to-model transfer, the analytic package and actual residual-image energy estimates remain explicit fields. The Hecke-to-Grand cover cannot be reversed to supply this transfer.
 Evidence: Conditional source/complete paper receiver only; no actual supplier or new native work pass is credited.
@@ -7827,6 +7858,1097 @@ BX-35   a sufficient sparse second moment at one additive length
 These five are conditional paper derivations. The standing sharp
 character CX can supply the matched character estimates. The actual
 selected suppliers, including the general residual bounds, remain open.
+
+58. PREINDEX FOR URH_AHVRPNT_ARITHMETIC_TRANSFER
+------------------------------------------------
+
+Source snapshot on main: df0d44a29815b2d24869e191a767602b1573a24f
+Index keys and source links are in Section 65. BX numbers here belong
+to this register. The revision-1 URH_WX_PREINDEX (N-01) indexes
+revision 2 of this register (bfe913b3). Its source for declarations
+is a5f58dce. It counts 153 declarations in 66 files, six axioms, 44 names
+in historical printouts and seven open suppliers. These counts belong
+to the original index.
+Keep its WX-01..07 keys distinct from WX-I01..07 in Section 31.
+
+Historical keys         Use in the current argument
+
+C01..C06, X01           RHAX00_FAMILY_DATA fixes the objects. The
+                        literal Dedekind override and the selected
+                        split retain their precise predicates.
+H01..H06, D01..D09,    WX-I01..03 transport zeros from finite Hecke
+F01..F09                to Dedekind to Hecke to Grand. F04..05 use a
+                        containing product. H06 runs from arithmetic
+                        to a historical family. It cannot supply the
+                        reverse transfer required below.
+R01..R09, X02..03,     WX-I04..05 use ReflectLeft. An AxisReadout
+B01..B13                supplies it. The signed block and gamma routes
+                        still require their own readings and limits.
+G01..G05                G01 contains the reconstruction slot. G02's
+                        zeroSpectralRepresentation already puts the
+                        marks on the line. G03's otherReconstruction
+                        and G04..05's matching remain inputs outside
+                        the identified principal channel.
+G06..G11                G07 is the principal moment theorem. G08 is
+                        zeroCountingMeasure_from_primePowers with
+                        an AHVR premise. Neither supplies a sharp
+                        statistic for every selected Grand object.
+A01..A05, A10..A13      A02 ordinary Euler plus the A03 moment, pole
+                        and continuation data give P. A04 gives the
+                        tail and Taylor obstruction. A01/A05 turn
+                        bounds into right-zero exclusion. Weighted
+                        L2 and AAUR are alternative growth tests.
+A06..A09, A14           A07 ReverseHistoricalFamilyCoverage has the
+                        useful direction. The image route needs only
+                        right marks. The full completed-universe
+                        assembly in A14 has a distinct target.
+X04                     The exhaustion test still requires an actual
+                        weighted reading for the selected family.
+
+Keep the label systems separate. The_end_of_rh uses AX15 for
+SHARP_AHVRPNT and WA01 for CyclotomicFactorizationSupply among
+other providers. The attack-on-zeta ledger uses AX04 and AX05 for
+the principal channel, AX06 for sharp AHVRPNT and AX07 for primitive
+GRH (N-02). Its standing assumptions are not worker proofs.
+
+Here is the actual receiving type, with Z_g the selected Grand
+nontrivialZero predicate, S an AutomorphicData and I a set of S.Datum.
+
+  image(g)   Z_g(s) and Re s>1/2 imply there are d in I and t with
+             1/2<Re t<1 and S.standardL d t=0.
+  inputs     P : PrimeCayleyContinuationInputs S.
+  I*         d in I for which RegularRight (S.standardL d) and
+             AfterRemoval (S.standardL d) do not both hold.
+  bounds     for every d in I*, RadiusBounds radius
+             (finitePrimeLaguerre S d).
+
+N-03..N-05 are the exact interfaces. No equality t=s is required.
+WX06.restrict_image keeps the very same t, since a cleared datum
+cannot have that zero. WX06.imageEstimate_iff_radiusBounds converts
+SparseEnergy for each d in I* to bounds. These fields with S and I
+form GrandImage. Its no_right theorem supplies right-zero exclusion
+and its line theorem takes WX-I04. The .of_range and .of_diskMatch
+constructors suffice when one has an encoding. WX-I07 needs a
+separate image or the appropriate shared-model detection. A map into Grand from
+Hecke cannot produce image(g) for arbitrary g.
+
+Two other existing branches matter here.
+
+  N-06..N-09     The literal sharp cutoff, native duality, moving
+                 Abel and the named BoundaryRightZeroDetector.
+  N-10           characterwiseFiniteBounds_of_sharpAHVRPNT takes
+                 a Model with EquivalenceConditions, a family of
+                 CharacterSharpCutoffProviders and hSharp. The
+                 selected-node variant also needs an identification.
+
+The following derivations use the precise character statistic and the
+per-datum arithmetic interface. They do not construct the full N-10
+record or assume the selected primitive node is the literal one.
+
+
+59. A SINGLE EVEN TEST FOR THE ENERGY GOAL
+------------------------------------------
+
+STRENGTH_BX_RECORD BX-36
+Title: Positive combinations of even readings detect every factor
+Status: Complete conditional paper implication
+Dependencies: BX-24..BX-26, BX-31..BX-32, N-04, N-11..N-12
+
+Take a nonempty finite list of Section 44 objects j with positive real
+weights b_j. They need not belong to one model. Each has data U_j,
+A_j, H_j, dnu_j, E_j and its own bounded correction pairing in (52.1).
+On Re s>1/2 put W#(s)=conjugate(W(conjugate(s))). Use the single test
+
+  f_0=phi*phi,   phi(t)=max(0,1-|t|)^2,
+  F(y)=hat f_0(y)=16(y-sin y)^2/y^6,     F(0)=4/9.
+
+Suppose that, for every eps>0 and all sufficiently large integers X,
+
+  |sum_j b_j T_{j,X}(f_0)| <= C_eps X^eps.                         (59.1)
+
+Then every U_j is zero-free on Re s>1/2. For each object with P this
+implies SparseEnergy (finitePrimeLaguerre S j).
+
+Proof. By (52.1) and the real even Fourier weight, the arithmetic part
+after multiplication by -pi is exactly the l=0 reading of the real
+measure dR with R(x)=sum_j b_j Re E_j(x). The bounded correction
+changes only the constant. The l=0 argument of (53.1) and inversion
+with sqrt(x)/F(log x) give R(x)=O_eps(x^(1/2+eps)). Consequently
+
+  s integral_1^infinity R(x) x^(-s-1) dx
+        = sum_j b_j (H_j(s)+H_j#(s))/2                            (59.2)
+
+first on Re s>5/4 and then by meromorphic uniqueness on Re s>1/2.
+The left side is holomorphic throughout the latter half-plane.
+At any rho there, the residue on the right would be
+
+  -(1/2) sum_j b_j (ord_rho U_j + ord_conjugate(rho) U_j).
+
+Every order is nonnegative, so a single zero makes the residue strictly
+negative. This proves exclusion. Equivalently for one object the
+holomorphic function V=U U# solves V'=(A+A#-2s F_R)V where F_R is the
+Mellin integral in (59.2) without s. Since V(3) is nonzero this gives
+the same conclusion without dividing at a possible zero.
+
+Finally the logarithmic Taylor series is subexponential by N-12
+on the Cayley disk. P.exponentialTail and N-04 transfer it to the
+finite rows. This step also follows from BX-26. No reflected datum or
+arithmetic duality axiom is needed. W# is an operation on functions.
+A meromorphic U with uncancelled poles or a negative weight could
+invalidate the residue argument. No estimate for Im E follows from
+the even reading by this inversion alone.
+
+For WX-I06 one may choose a different finite positive combination
+containing each d in I*. No uniform constants across combinations
+are needed. Each application of (59.1) uses a common X within its sum.
+
+
+60. THE EXISTING RIGHT-ZERO DETECTOR
+------------------------------------
+
+STRENGTH_BX_RECORD BX-37
+Title: Boundary cancellation yields the primitive completion detector
+Status: Complete paper implication at the named source type
+Dependencies: BX-36, the literal definitions N-06..N-09, classical
+Euler products and primitive completion formulas
+
+Fix q>0 and primitive chi. Let delta=1 for q=1 and 0 otherwise. Put
+U_0(s)=(s-1)^delta L(s,chi), with the removable value at 1.
+For the standard arithmetic data take v_n=chi(n)Lambda(n),
+M(x)=delta(x-1), B(s)=delta/(s-1), A=0. Absolute convergence on
+Re s>1 gives H=D-B=-U_0'/U_0. The regularized function is holomorphic
+and nonzero at 3. This uses no GRH input.
+
+Assume precisely SubpolynomialCancellation chi. Take T=2. At the
+undamped boundary, integration against f_0 gives
+
+  |integral_(1,X] x^(-1/2) F(log x) d Re E(x)|
+    = |integral_[-2,2] f_0(t) boundarySum chi X t dt|
+    <= ||f_0||_infinity localL1 (boundarySum chi X) 2
+    = O_eps((X+1)^eps).                                          (60.1)
+
+Here boundarySum already includes the q=1 integral subtraction and
+has no completion correction. The first line is exactly A(X) of
+Section 53 for the real component. On fractional cells the increment
+is bounded. Direct inversion there gives the bound on Re E, so (59.2)
+applies. The moving-width step is unnecessary for (60.1).
+
+In N-06 the nonprincipal completion is q^(s/2) times the completed
+L-function. Its gamma factor has argument (s+kappa)/2 with kappa
+equal to 0 or 1. It is holomorphic and nonzero on this half-plane.
+The primitive principal case has q=1. Away from 1 the completion is
+s(s-1) pi^(-s/2) Gamma(s/2) zeta(s)/2, and the copied entire formula
+gives 1/2 at 1. Hence the conclusion is literally
+
+  forall q>0, primitive chi, SubpolynomialCancellation chi implies
+  forall Re s>1/2, completion chi s is nonzero.
+
+This proves the implication defining BoundaryRightZeroDetector on
+paper. Separately, with hSharp : AHVRPNT_UNCONDITIONAL the existing
+N-07 and N-08 route reads
+
+  hSharp q chi hp
+  -> AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+  -> MOVING_ABSCISSA_CANCELLATION_TRANSFER with MOVING_ABEL_CONTROL_NATIVE
+  -> SubpolynomialCancellation chi
+  -> (60.1) and the detector
+  -> RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH
+     with primitiveCompletionBridge.
+
+The packaged N-08 theorem uses the standing axiom internally. For
+energy alone hSharp already bounds primeStatistic chi X f_0 by
+convergence. The completion correction on the fixed support is
+bounded as in Section 52. Apply BX-36 directly. Either use is
+conditional on the sharp character CX. The detector implication
+itself neither assumes that CX nor asserts its premise.
+
+61. AHVRPNT_CYCLOTOMIC_PRIME_ENERGY
+------------------------------------
+
+STRENGTH_BX_RECORD BX-38
+Title: Exact character rows, cyclotomic products and the removal test
+Status: Paper construction and equivalence, with sharp CX sufficient
+Dependencies: BX-21, BX-36..BX-37, N-04, N-11..N-18
+
+61.1 Two actual arithmetic models
+
+Use primitive characters with their positive conductors as the first
+datum type and positive integers m as the second. In the first column
+chi is primitive. In the second, chi varies over all characters modulo
+m and chi* denotes its primitive inducing character. Use N-11.
+
+  Field                Character                 Level m
+  dual                 conjugate chi             m
+  standardL            L(s,chi)                  WX03.Cyclotomic.total m s
+  coefficients         chi                       convolution of chi*
+  inverseCoefficients  mu times chi              convolution of mu times chi*
+  vonMangoldt          chi(n) Lambda(n)          sum_{chi mod m} chi*(n) Lambda(n)
+  poleFactor           (s-1)^delta               s-1
+  hardyOrder           1                         1
+
+Use ordinary Dirichlet convolution on positive n, extending all sequences
+by zero at n=0. The value 1 for the unused hardyOrder field gives no
+Hardy bound. The product is over the actual character list, with one
+primitive principal character of conductor 1. Its standardL is the
+literal product, including the source convention at 1. For the analytic
+continuation of the regularized product use the removable value there.
+
+Here is the verification of P. On Re s>1 each Euler product and its
+inverse converge absolutely and the product is nonzero. Logarithmic
+differentiation gives -L'/L with exactly the v_n above. The coefficient
+at 1 vanishes. The estimates |v_n| <= phi(m) log n for n>=2 on the
+level side and <= log n for one character give the 5/4 moment. Pole
+factors are differentiable and nonzero there, so their Cayley logarithmic
+derivatives are analytic at the center. A nonprincipal primitive L is
+entire and (s-1) zeta(s) has a removable point at 1. Compose the resulting
+holomorphic products with phi_5. They are nonzero at w=0 and agree
+with the literal regularizations near zero and in the required strip.
+These are exactly centerNonzero, centerGerm and stripAgreement in
+N-12. Apply N-13's ordinary Euler constructor and continuationInputs
+constructor. All of these steps precede any right-zero hypothesis.
+The pole data in (44.1) have A=0 in both models.
+
+61.2 Finite rows, including bad primes
+
+Let c_{chi,k} and c_{m,k} denote the corresponding finitePrimeLaguerre
+rows. The shared operator on v is
+
+  5 sum_{2<=n<=floor(exp(4k))} v_n n^(-3) L_k^(1)(5 log n).
+
+It is subtracted from poleTaylorCoefficient. By linearity of this
+finite sum and additivity of the pole logarithmic derivative, exactly
+
+  c_{m,k} = sum_{chi mod m} c_{chi*,k}     for every k>=0.          (61.1)
+
+At k=0 the window is empty. The principal pole contribution is 5/2
+and occurs once. N-14 identifies the literal character window.
+N-15..N-16 use conductor reduction even at primes dividing m.
+Explicitly let m'=m/p^ord_p(m), f=ord_{m'}(p), with f=1 when m'=1.
+Only characters induced from m' contribute at p. They correspond
+bijectively to characters of its unit group. Orthogonality gives
+
+  v_m(p^r) = phi(m') 1_{f divides r} log p,    r>=1.               (61.2)
+
+Equivalently the local Euler block is (1-T^f)^(-phi(m')/f).
+For m=5 the coefficient at 5^r is log 5. At p different from 5 it
+is 4 log p when p^r=1 mod 5 and zero otherwise. Using imprimitive
+characters for the whole sum would miss the first case.
+
+BX-37 under sharp CX gives every primitive energy. N-04 converts it
+to a bound C_{chi,b} b^k for each b>1. Summing finitely many constants
+in (61.1) proves the level bound. Conversely the regularized level
+function on the disk is the product of those of the primitive factors.
+Nonvanishing of that product is equivalent to nonvanishing of each
+factor. Use N-04 and N-12 in both directions. This argument proves
+
+  SparseEnergy(c_m) iff forall chi mod m, SparseEnergy(c_{chi*}).     (61.3)
+
+It does not reverse a triangle inequality. N-17 states the positive
+product version in prepared source. Taking any set of levels cofinal
+for divisibility, such as m=k!, suffices for all primitive characters.
+Each conductor q divides a tested m, and change of level embeds its
+character with primitive part unchanged. Unbounded levels alone need
+not have this property. The equivalence (61.3) does not identify a
+finite energy predicate with convergence to the prescribed sharp
+zero statistic.
+
+For a direct scalar check put w_X(u)=u^(-1/2-a_X) F(log u). Consider
+
+  phi(m) sum_{p<=X, p=1 mod m} log p w_X(p)
+                 - integral_1^X w_X(u) du.                         (61.4)
+
+This differs from the weighted arithmetic reading of the whole level
+by O_m(1). The finitely many bad primes have convergent power tails.
+For powers r>=2, F(y)=O((1+y)^(-4)) on y>=0 gives the majorant
+
+  C_m sum_p (log p) / (p (1+log p)^4 (1-p^(-1/2))) < infinity
+
+even by comparison with the sum over all integers. Sharp CX therefore
+bounds (61.4) for each fixed m, by the finite sum of primitive readings.
+Conversely absolute subpower bounds in (61.4) on divisibility-cofinal
+levels imply all primitive energies by BX-36 and (61.3).
+
+61.3 Why the level calculation alone cannot fill WX-I06
+
+Fold DirichletPart.unit, .atom and .mul over the finite product total m.
+DirichletPart.series gives both series. AfterRemoval holds with D equal
+to the product itself and equality at every anchor 3+2j. RegularRight
+here follows from the inverse series, nonvanishing on Re s>1 and
+holomorphy on Re s>1/2 away from 1. These properties for positive
+products follow already from the preceding Euler and continuation
+facts. Thus if S.standardL d literally equals total m, d is outside I*.
+
+N-18's compact route also handles signed products using .inv,
+DirichletPart.rightData and .afterRemoval. It uses imported New.grh
+in DirichletPart.regular. Distinguish the definition of removal from
+its right-zero consequence. We do not treat that import as a proof
+from the sharp axiom. In the separate sharp route, BX-37 and the
+nonzero omitted Euler factors on Re s>1/2 give the needed character
+nonvanishing away from 1. A coefficient resemblance alone supplies
+neither literal equality of functions nor a selected mark transfer.
+
+
+62. A ONE-SIDED PRIME ESTIMATE AFTER SUBTRACTING KNOWN TERMS
+------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-39
+Title: A bound on the negative part, or a single linear Riesz mean
+Status: Complete paper implication and growth-qualified equivalence
+Dependencies: BX-24..BX-26, BX-30, BX-36, N-04 and N-12
+
+Fix a Section 44 datum. Subtract a finite complex combination of
+measures x^(-i tau_l) dnu_l, tau_l real, with the same shift on
+their continuous terms. Each donor has Section 44 data and U_l
+already zero-free on Re s>1/2. Allow no donors. Write
+
+  dmu = dnu_d - sum_l c_l x^(-i tau_l) dnu_l,
+  K(s) = H_d(s) - sum_l c_l H_l(s+i tau_l),
+  K_R = (K+K#)/2.
+
+No complex power of an L-function is required. The shift sign follows
+by integrating x^(-s) x^(-i tau_l). Donor terms are holomorphic on the
+whole right half-plane, so K_R has precisely the possible negative
+residues of (59.2) for d. The coefficients c_l may be arbitrary.
+This differs from subtracting an object whose zeros are still unknown.
+
+For a=0,1 set
+
+  J_0(X)=Re integral_(1,X] dmu(u),
+  J_1(X)=Re integral_(1,X] (1-u/X) dmu(u),
+  J_a^-(X)=max(0,-J_a(X)).
+
+Either a suffices. For every eps>0 require
+
+  integral_1^infinity J_a^-(X) X^(-3/2-eps) dX < infinity.          (62.1)
+
+A sufficient condition is J_a(X)>=-C_eps X^(1/2+eps) for every eps>0
+and all large real X, by applying the bound with half the exponent
+increment. For a=1 even the integer X bound suffices. Indeed X J_1(X)
+is affine between integers for its atomic part, and the continuous
+part has uniformly bounded second derivative there since the continuous
+density is bounded. Its error from linear interpolation on a unit cell
+is at most one eighth of that derivative bound. This proves the real
+bound after division by X.
+
+Proof of sufficiency. Write W_0(s)=1/s and W_1(s)=1/(s(s+1)).
+Fubini for Re s>5/4 gives
+
+  integral_1^infinity J_a(X) X^(-s-1) dX = W_a(s) K_R(s).           (62.2)
+
+The kernels are the integrals of 1 and 1-1/y against y^(-s-1) on
+[1,infinity). Write J_a=J_a^+ - J_a^-. By (62.1) the negative part
+has holomorphic transform N on Re s>1/2. If the abscissa sigma_c of
+the positive part's Mellin integral were >1/2, it would be finite
+and a real singularity. For completeness, if the transform were
+holomorphic in a disk about sigma_c, expand at a real point b just
+to its right, inside that disk, with a radius exceeding b-sigma_c.
+The coefficients in the variable b-s are integrals of
+J_a^+(X) X^(-b-1) (log X)^k/k!. Monotone convergence at a real
+s<sigma_c inside that radius contradicts the abscissa. This proves
+the needed positive-transform assertion.
+
+Yet this transform agrees with W_a K_R + N by meromorphic uniqueness
+to the right of sigma_c. Its only possible singularity at sigma_c is
+a simple pole of strictly negative residue, since W_a(sigma_c)>0.
+That would force a negative value tending to minus infinity on approach
+from the right, impossible for a nonnegative transform. Thus sigma_c
+is at most 1/2, including the case of convergence everywhere. Both
+parts now converge locally normally for Re s>1/2. Neither W_a has a
+zero there. Formula (62.2) excludes every zero of U_d by the residue
+calculation of BX-36 and gives SparseEnergy. This proves why a LOWER
+bound on the arithmetic discrepancy suffices. Reversing its sign
+would not give the argument.
+
+Converse under Section 50 growth. Assume the polynomial strip growth
+and normalization there for d and the donors, after removing any
+known holomorphic unit as in that section. If the target energy holds,
+all these objects are zero-free on Re s>1/2. Section 50 gives (48.1)
+for each. In particular for every sigma>1/2, by Cauchy-Schwarz with
+1/2<sigma'<sigma,
+
+  integral_1^infinity |E_j(u)| u^(-sigma-1) du < infinity.
+
+The same absolute estimate holds for shifted cumulative errors since
+
+  integral_(1,X] u^(-i tau) dE_j(u)
+     = X^(-i tau) E_j(X)
+       + i tau integral_1^X u^(-1-i tau) E_j(u) du.
+
+Taking absolute values and interchanging the last integrals costs at
+most the factor 1+|tau|/sigma. This proves (62.1) for a=0. Moreover
+J_1(X)=X^(-1) integral_1^X J_0(u) du, so
+
+  |J_1(X)| <= X^sigma integral_1^infinity |J_0(u)| u^(-sigma-1) du.
+
+Thus energy implies even a two-sided pointwise bound on J_1. Under
+this growth hypothesis the following are equivalent for fixed donors.
+
+  SparseEnergy of d
+  (62.1) for a=0
+  (62.1) for a=1
+  J_1(N)>=-C_eps N^(1/2+eps) at all large integers for every eps>0
+  |J_1(X)|<=C_eps X^(1/2+eps) at all large real X for every eps>0.
+
+The forward test (62.1) uses no polynomial growth hypothesis. It
+allows large negative excursions on sets of small weighted measure.
+The proof also works on a positive finite combination of target
+objects, since their residues still have the same strict sign.
+
+63. REDUCING THE PROOF TO THE UNMATCHED PRIME TRACE
+----------------------------------------------------
+
+STRENGTH_BX_RECORD BX-40
+Title: Fourier subtraction on the unit group and a prime-only test
+Status: Complete conditional paper derivation
+Dependencies: BX-37..BX-39, Section 46.2, N-14..N-16 and N-19
+
+Assume Section 44 for d. The coefficients are supported on prime
+powers. For r>=2 assume |v_d(p^r)|<=C log p, or more generally
+
+  sum_{p prime} sum_{r>=2} |v_d(p^r)| p^(-r(1/2+eps)) < infinity   (63.1)
+
+for every eps>0, where p runs over all primes and r over integers
+at least 2. The first condition implies the second by the geometric
+series and convergence of sum_{n>=2} log(n) n^(-1-2eps). For
+non-Euler data require the same absolute convergence on all nonprime
+atoms. A statement about primes alone cannot control arbitrary atoms.
+
+Choose a fixed modulus m, a finite list of distinct real frequencies
+tau_l and complex functions f_l on (Z/mZ)^*. Write a_d(p)=v_d(p)/log p.
+Expand each f_l exactly by
+
+  c_{l,chi}=phi(m)^(-1) sum_{a in (Z/mZ)^*} f_l(a) chi(a^(-1)),
+  f_l(b)=sum_{chi mod m} c_{l,chi} chi(b).                         (63.2)
+
+The inversion follows by summing first over chi and applying N-16.
+For p not dividing m the primitive part chi* has chi*(p)=chi(p).
+Use the primitive measures with coefficients c_{l,chi} and shifts
+tau_l as donors in Section 62. It suffices to have right nonvanishing
+for the donors with nonzero coefficients. Sharp CX supplies it via
+BX-37. Only the principal Fourier mode contributes a continuous term.
+Require the following match, or retain the unmatched continuous term
+in J_1 instead of dropping it.
+
+  M_d'(u) = sum_l c_{l,1} u^(-i tau_l) + h(u),
+  integral_1^infinity |h(u)| u^(-1/2-eps) du < infinity
+  for every eps>0.
+
+It suffices that this equality and integrability hold on real parts.
+For the full complex match, c_{l,1} is the residue of B at 1-i tau_l
+after like frequencies are grouped, with all other terms to the right
+of 1/2 accounted for. A beta with Re beta<=1/2 contributes an allowed
+h. In particular a missing simple pole at 1 cannot be discarded.
+
+Define for p not dividing m
+
+  r_d(p)=Re(a_d(p) - sum_l p^(-i tau_l) f_l(p mod m)).
+
+The single remaining estimate at integers N>=2 is, for every eps>0,
+
+  sum_{p<=N, p not dividing m} r_d(p) log p (1-p/N)
+                            >= -C_{d,eps} N^(1/2+eps).             (63.3)
+
+Proof. Expand J_1(N) in Section 62. The prime terms away from m
+give the left side exactly. There are finitely many first terms at
+p dividing m. Every higher power and the term h cost O_eps(N^(1/2+eps))
+by (63.1) and the displayed integral, since |1-u/N|<=1 on [1,N].
+The same estimate holds for the finitely many shifted donors. Hence
+(63.3) implies the J_1 bound and the energy. Under Section 50 growth
+the converse of BX-39 gives (63.3). The negative-part version (62.1)
+is also available. Terms bounded by O_eps(X^(1/2+eps)) for all eps
+preserve (62.1), by using eps/2 inside the integral.
+
+In particular, an exact real trace match or
+
+  sum_p |r_d(p)| log p p^(-1/2-eps) < infinity  for every eps>0
+
+away from finitely many primes suffices immediately. Another immediate
+case is r_d(p)>=0 off a set satisfying the last sum for the negative
+part alone. No imaginary error bound is required. With complex
+matching and bounded higher local coefficients, N-19 gives a related
+implementation for the Euler logarithm: divide the prime-power
+difference by log(p^r), use PrimeMatch with d=2 for eventual exact
+matching at p and bounded tails at r>=2, then differentiate the
+normally convergent logarithm on Re s>1/2. That comparison
+asks for exact agreement at almost all first primes. The inequality
+(63.3) allows signed cancellation. The example PrimeScope.sharp in
+N-19 attains abscissa 1/d for the abstract discrepancy supported on
+p^d. It explains the cutoff d=2 for the open right half-plane.
+
+For m=1, f_1=1 and tau_1=0, only the zeta donor occurs. For
+f_1=phi(m) 1_{a=1} the mean is 1 and every coefficient in (63.2)
+is 1, recovering the unramified part of Section 61. The same test
+applies to an unrelated d as soon as its actual coefficient, pole
+and continuation hypotheses are verified.
+
+
+64. SPLIT PRIMES, A NONABELIAN EXAMPLE AND A COFINAL TOWER
+-----------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-41
+Title: Relative split-prime estimates and the literal Dedekind sector
+Status: Paper equivalences over the stated classical theorems
+Dependencies: BX-17, BX-21, BX-37..BX-40, N-20..N-22
+
+Classical inputs for this section are analytic continuation of each
+Dedekind zeta function with its simple pole and functional equation,
+the fixed-field polynomial bounds in vertical strips after clearing
+that pole, and the Artin induction, reciprocity and Hecke results in
+Section 36. The polynomial bounds follow also from the absolute Euler
+series on the right, the functional equation and Stirling on the left,
+and the finite-order Phragmen-Lindelof theorem between. Chebotarev is
+used only for the obstruction at the end of 64.2. These are explicit
+mathematical inputs, with no assertion of new native proofs.
+
+64.1 The relative estimate
+
+For a finite Galois field K/Q of degree d_K let e_K(p) be the indicator
+that the unramified rational prime p splits completely in K. Write
+U_K(s)=(s-1) zeta_K(s), taking its removable value at 1. The
+logarithmic Euler coefficient is
+
+  v_K(p^r) = log p sum_{P|p, f_P divides r} f_P,
+
+where f_P is the residue degree. This follows by expanding the local
+factor at each P as powers of p^(-f_P s). It is bounded by d_K log p
+since sum_{P|p} e_P f_P=d_K, with e_P the ramification index. At a
+good prime, r=1 gives d_K e_K(p) log p because all residue degrees
+are equal. Take pole factor s-1. The proof of P in 61.1 applies with
+these coefficients and the actual ideal Euler product. The coefficients
+of zeta_K count ideals of norm n and those of its reciprocal sum the
+ideal Mobius function at norm n. Use the identity dual and hardyOrder
+1. For a sequence of fields take its index set as Datum.
+
+For finite Galois fields A contained in K, both over Q, put
+
+  D_{K/A}(N) = sum_{p<=N, p unramified in K}
+      (d_K e_K(p)-d_A e_A(p)) log p (1-p/N).
+
+Given nonvanishing of U_A on Re s>1/2, BX-39 with one donor A gives
+
+  U_K zero-free on Re s>1/2
+  iff  D_{K/A}(N) >= -C_{K,A,eps} N^(1/2+eps)
+       for every eps>0 and all sufficiently large integers N.       (64.1)
+
+The pole terms cancel exactly. The higher powers and excluded primes
+cost the allowable error by (63.1). The converse uses the fixed-field
+growth above. This result is independent of any proposed selected
+embedding. For A cyclotomic one can use BX-38 to supply the starting
+nonvanishing from sharp CX.
+
+In fact the inequality by itself forces equality of the orders at
+every right-hand strip point for zeta_K and zeta_A. Apply (36.1)
+to K/A and its trivial character. It gives ord zeta_A <= ord zeta_K
+in the strip. Hence H_K-H_A has only nonpositive residues there even
+before a zero hypothesis on A. At Re s=1 and t nonzero, the elementary
+Euler-product inequality
+
+  |zeta_K(sigma)|^3 |zeta_K(sigma+i t)|^4
+                    |zeta_K(sigma+2i t)| >= 1   (sigma>1)
+
+follows from 3+4 cos y+cos(2y)=2(1+cos y)^2. A zero at 1+i t would
+force the product to tend to zero as sigma decreases to 1, by the
+simple pole at 1. The argument also applies to A. At 1 the cleared
+functions are nonzero and farther right the Euler products converge.
+The proof of (62.2) therefore excludes each strictly negative residue
+of the difference. Common zeros could still remain. This explains
+precisely why (64.1) uses a starting field.
+
+64.2 A first test outside the abelian calculation
+
+Let K be the splitting field of X^3-2 and A=Q(zeta_3). Eisenstein at
+2 and the nonsquare discriminant -108 give group S_3 and quadratic
+subfield A. For p>3 the prime p splits in A exactly when p=1 mod 3.
+At such a prime all three roots of X^3-2 are present precisely when
+2 is a cube modulo p.
+Thus D_{K/A} is twice the following scalar, with the convention
+of omitting the ramified primes.
+
+  C(N)=sum_{3<p<=N, p=1 mod 3}
+       (3 1_{2^((p-1)/3)=1 mod p} - 1) log p (1-p/N).            (64.2)
+
+Equivalently, on the two primes of A over a split p, Frobenius in
+K/A acts on a cube root of 2 by the two conjugate cubic residue
+symbols. Their sum is 2 in the cube case and -1 otherwise. Inert
+primes have norm p^2 in A and enter only the higher-power error.
+This is the degree-one contribution of a single nontrivial cubic
+character of Gal(K/A) by reciprocity. For example p=7 has value -1,
+whereas p=31 has value 2. Under sharp CX the A estimate is supplied.
+The lower bound C(N)>=-C_eps N^(1/2+eps) is then equivalent to
+nonvanishing of U_K on the right. We have not proved that bound.
+
+There is a precise limit to the periodic subtraction of Section 63.
+Fix any finite set of rational Dirichlet moduli and frequencies, and
+let M be a common multiple also divisible by 3. In K Q(zeta_M) there
+are elements restricting to the identity on the cyclotomic field and
+to either the identity or a nontrivial 3-cycle on K. Indeed the
+intersection is abelian over Q and lies in A, so the restrictions
+agree. Chebotarev's prime number theorem for this fixed field gives
+positive proportions of both classes of primes in [X,(1+c)X] for
+every fixed c>0 as X tends to infinity. They all satisfy p=1 mod M.
+Their target traces in (64.2) are 2 and -1.
+
+On this progression any proposed finite twisted periodic fit is
+g(p)=Re sum_l b_l p^(-i tau_l). Its variation on the interval is at
+most log(1+c) sum_l |b_l tau_l|. Choose c small to make this <1/2.
+At X at least one target value is at distance >=3/2 from g(X).
+The primes of that class throughout the interval have error >=1.
+For 0<eps<1/2 their contribution to the absolute discrepancy sum
+of Section 63 is at least a constant times X^(1/2-eps), by the
+fixed-class prime counts. Thus no such fit with that absolutely
+summable remainder exists. This obstruction concerns the coefficient
+fit. It leaves signed cancellation in (63.3) open.
+
+64.3 A single tower for all fields
+
+Enumerate the monic integral polynomials of positive degree. Let
+K_0=Q and let K_j be the compositum of the splitting fields of the
+first j polynomials in a fixed algebraic closure. These finite Galois
+fields are cofinal for number fields up to embedding, by an integral
+primitive element. Repeated levels are harmless. Consider the package
+
+  (i)  U_Q is zero-free on Re s>1/2.
+  (ii) For each j>=1 and eps>0, at all sufficiently large integers N,
+       D_{K_j/K_{j-1}}(N) >= -C_{j,eps} N^(1/2+eps).               (64.3)
+
+Over the stated classical inputs, (i) and (ii) together are equivalent
+to ALL_FIELD_DEDEKIND_RH. Indeed (64.1) gives right nonvanishing up
+the tower by induction. For an embedded field F in K_j the extension
+K_j/F is Galois. Apply (36.1) to its trivial character. A right-hand
+strip zero of zeta_F would give one of zeta_{K_j}. Functional
+reflection gives the line law, and uniqueness of continuation gives
+it for every literal representative. Conversely all-field RH, the
+Re s=1 argument of 64.1 and the Euler products give nonvanishing
+of every U_{K_j} on the right. Apply (64.1) in reverse at every step.
+
+Only the q=1 instance of sharp reconstruction is needed for (i).
+Equivalently one can replace (i) by the single prime inequality
+sum_{p<=N} log p (1-p/N) >= N/2-C_eps N^(1/2+eps) for every eps>0
+at all large integers. This follows from BX-39 with no donors and
+integral_1^N (1-u/N) du=N/2-1+1/(2N). The infinite family (ii) is
+an open arithmetic estimate. No rate uniform in j is required.
+
+64.4 The exact selected-family obligation for this specialization
+
+Use S with Datum the tower indices, standardL the chosen continuations
+of zeta_{K_j} and the remaining fields from 64.1. Take I all indices.
+This is an explicit candidate S,I,P. Under (64.3) including (i), the
+preceding nonvanishing and N-04,N-12 give energy on every index.
+The one further field needed to instantiate this specific GrandImage
+is the following assertion for every selected Grand object g.
+
+  Z_g(s), Re s>1/2  imply there exists a number field F and a point t
+  with 1/2<Re t<1 at which zeta_F(t)=0.                            (64.4)
+
+This is equivalent to RightImage for the tower. One direction takes
+F=K_j. For the other, (36.1) transports the zero of F to a containing
+K_j at t, before any use of (64.3). A sufficient way to prove (64.4)
+is a genuine nonzero virtual Artin order attached to each such mark,
+again by (36.1). N-21's SignedOrders.detected already accepts a signed order
+at a strip point without a motive argument. For a Grand mark the
+missing step is to supply such a point and a nonzero signed order.
+The predicates RightDetect and OffDetect there concern motives.
+A general automorphic object need not be of finite Artin type.
+For objects without this coverage, keep a separate model or use
+the per-object comparison in Section 63.
+
+With actual G, liftL, E, M and orders as in N-22, (64.4) and (64.3)
+including (i) now imply URH by inserting this GI. In the converse
+direction URH restricts to the literal Dedekind tag. With classical
+continuation existence N-20 gives all-field RH and hence (64.3).
+Thus the tower package is necessary for URH over the stated classical
+inputs and sufficient with the stated additional selected suppliers.
+It does not prove (64.4), which goes in the opposite direction from
+the existing Dedekind-to-Grand cover.
+
+65. DIRECT PROJECT INDEX FOR REVISION 8
+---------------------------------------
+
+N-01..N-27 use the source snapshot of Section 58. N-01 preserves the older keys
+and their own provenance. The source definitions remain separate from
+the mathematical implications in Sections 59..64. In particular N-17
+is a prepared extension. For recorded checks use the specific module
+and commit in N-22. No inference from mere import to a new axiom report
+is made here.
+
+REPLAY_SOURCE_RECORD N-01
+Endpoints: Historical URH_WX_PREINDEX and its machine-readable groups
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_PREINDEX_B-TIER.txt#L1-L31
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_PREINDEX_B-TIER.txt#L168-L192
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_PREINDEX_B-TIER.txt#L503-L635
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_PREINDEX.json
+
+REPLAY_SOURCE_RECORD N-02
+Endpoints: AX15 and WA01 in The_end_of_rh, AX04..07 in attack-on-zeta
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/The_end_of_rh/ENDPOINT_INDEX.txt#L22-L47
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/attack-on-zeta/axioms/SOFTCLOSED.md#L19-L22
+
+REPLAY_SOURCE_RECORD N-03
+Endpoints: ReflectLeft, RightImage, residualImage, restrict_image, ImageEstimate
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXResidual.lean#L20-L37
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXImage.lean#L93-L111
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Image.lean#L60-L78
+
+REPLAY_SOURCE_RECORD N-04
+Endpoints: sparseEnergy_iff_subexponential, sparseEnergy_iff_taylor and P.exponentialTail
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Transfer.lean#L59-L73
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHNativeAnalyticClosure.lean#L73-L86
+
+REPLAY_SOURCE_RECORD N-05
+Endpoints: imageEstimate_iff_radiusBounds, GrandImage, of_range, of_diskMatch, no_right, line
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXI06Grand.lean#L21-L86
+
+REPLAY_SOURCE_RECORD N-06
+Endpoints: twistCoeff, completion, correctedPrimeSum, primeStatistic, sharp CX, boundarySum, SubpolynomialCancellation, compact correction
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L21-L122
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L164-L170
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRArithmeticInput.lean#L18-L19
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTCompactCorrection.lean#L197-L202
+
+REPLAY_SOURCE_RECORD N-07
+Endpoints: Native duality, MOVING_ABEL_CONTROL_NATIVE, MOVING_ABEL_TARGET_NATIVE and cancellation
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffDuality.lean#L383-L396
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTMovingAbelDiscreteReadoutClosure.lean#L326-L337
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L217-L225
+
+REPLAY_SOURCE_RECORD N-08
+Endpoints: BoundaryRightZeroDetector and the two-input primitive GRH assembly
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTBoundaryRightZeroDetector.lean#L40-L45
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTBoundaryRightZeroDetector.lean#L67-L90
+
+REPLAY_SOURCE_RECORD N-09
+Endpoints: Principal completion, primitiveCompletionBridge and primitive reflection
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTOnlyCompletionBridgeClosure.lean#L34-L48
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTOnlyCompletionBridgeClosure.lean#L154-L179
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/AHVRPNTOnlyGRHCore.lean#L90-L110
+
+REPLAY_SOURCE_RECORD N-10
+Endpoints: Character Model, equivalence and characterwiseFiniteBounds_of_sharpAHVRPNT
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/attack-on-zeta/OddZetaConditional/PrimitiveDirichletLaguerreBoundsCore.lean#L24-L69
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/attack-on-zeta/OddZetaConditional/PrimitiveDirichletLaguerreBoundsCore.lean#L85-L99
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/attack-on-zeta/OddZetaConditional/PrimitiveDirichletLaguerreBounds.lean#L22-L42
+
+REPLAY_SOURCE_RECORD N-11
+Endpoints: AutomorphicData, poleTaylorCoefficient, finitePrimeLaguerre, Subexponential
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L22-L34
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean#L68-L124
+
+REPLAY_SOURCE_RECORD N-12
+Endpoints: CayleyHolomorphicContinuation, continuation_taylor_eq, logarithmicTaylor_subexponential_iff_zeroFree
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHPoleRegularization.lean#L48-L92
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHTaylorEquivalence.lean#L23-L35
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHTaylorEquivalence.lean#L83-L103
+
+REPLAY_SOURCE_RECORD N-13
+Endpoints: eulerCayleyGerm_of_ordinaryEuler and continuationInputs_of_eulerGerm
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHOrdinaryEulerBridge.lean#L106-L138
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/GrandRHLaguerreGenerating.lean#L191-L199
+
+REPLAY_SOURCE_RECORD N-14
+Endpoints: DirichletLaguerreSpecialization and finitePrimeLaguerre_eq_dirichletWindow
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/langlands-assembly/LanglandsAssembly/DirichletLaguerreFiniteIdentity.lean#L26-L93
+
+REPLAY_SOURCE_RECORD N-15
+Endpoints: WX03.Cyclotomic.factor, local_identity, total, continuation, containing, supply
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean#L26-L45
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean#L52-L101
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean#L109-L134
+
+REPLAY_SOURCE_RECORD N-16
+Endpoints: unit_product, remove_p_part, prime_power_local and finite character orthogonality
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Characters.lean#L96-L144
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean#L21-L32
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean#L69-L82
+
+REPLAY_SOURCE_RECORD N-17
+Endpoints: Prepared energy_iff_product and sparseEnergy_iff_disk_nonzero, separate check target
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Products.lean#L25-L40
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06DiskEnergy.lean#L58-L73
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX06_PRELEAN_PREFIX.txt#L198-L247
+
+REPLAY_SOURCE_RECORD N-18
+Endpoints: DirichletPart, series, imported regularity, rightData, afterRemoval and removal_of_signed
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirichletPart.lean#L13-L18
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDirichletPart.lean#L49-L60
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean#L15-L34
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSectors.lean#L42-L64
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Cases.lean#L69-L82
+
+REPLAY_SOURCE_RECORD N-19
+Endpoints: PrimeMatch, analytic and sharpness of the generic abscissa at 1/d
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeTail.lean#L27-L34
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeTail.lean#L114-L141
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeScope.lean#L42-L63
+
+REPLAY_SOURCE_RECORD N-20
+Endpoints: Selected literal family, continuation uniqueness and ALL_FIELD_DEDEKIND_OF_LITERAL
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/The_end_of_rh/UniversalRH/AxiomaticContext.lean#L11-L23
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/The_end_of_rh/DedekindRH/LiteralCoverage.lean#L48-L90
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHDedekind.lean#L19-L39
+
+REPLAY_SOURCE_RECORD N-21
+Endpoints: WX05.SignedOrders, signed_sq, detected, OrderCase, outputs and selected_shared_of_orders
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L20-L74
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean#L100-L157
+
+REPLAY_SOURCE_RECORD N-22
+Endpoints: selected_urh_shared_grand_image, selected_urh_shared_of_order_cases and worker ledger
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXCheck.lean#L30-L70
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_NATIVE.md#L18-L28
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX_NATIVE.md#L44-L66
+
+REPLAY_SOURCE_RECORD N-23
+Endpoints: CharacterPlaces.diagonal and selected_euler_orders with all selected inputs
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCheck.lean#L22-L65
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCheck.lean#L79-L88
+
+REPLAY_SOURCE_RECORD N-24
+Endpoints: CofinalEuler, TwoPowers, ResidualEuler, selected_residual_euler_cover and selected_finite_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCases.lean#L25-L40
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCases.lean#L59-L73
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCases.lean#L114-L128
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeShared.lean#L180-L216
+
+REPLAY_SOURCE_RECORD N-25
+Endpoints: WX02.Tower.reduced_iff, ResidualBoxes and selected_reduced_h2
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindSplit.lean#L20-L45
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindSplit.lean#L61-L79
+
+REPLAY_SOURCE_RECORD N-26
+Endpoints: WX03.selected_record, selected_literal, selected_shared_product and selected_shared_cover
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean#L19-L41
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean#L72-L93
+
+REPLAY_SOURCE_RECORD N-27
+Endpoints: selected_reflection_of_sides and FunctionalEquation.reflectLeft_iff_extra
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrand.lean#L23-L38
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandDivisor.lean#L60-L81
+
+65.1 Addendum on the live discrete probe interface
+
+The additional project sources N-28..N-32 appeared in the concurrent
+revision-7 update. Their source pin is
+805c3feae4c586b9676f4d44349651e688cad717.
+The probe guide calls this PreLean pass 3. Treat the source as prepared
+and the following strengthening as a paper result.
+
+REPLAY_SOURCE_RECORD N-28
+Endpoints: Revision 7 discrete probes, two sampling errors and evidence
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX06_PROBES_PRELEAN.md#L1-L30
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/DAI/URH_WX06_PROBES_PRELEAN.md#L66-L126
+
+REPLAY_SOURCE_RECORD N-29
+Endpoints: evenReading, halfBound_of_probe, CharacterSpan.small, CharacterPair, CellMatch.span
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Probes.lean#L62-L90
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Probes.lean#L127-L139
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Character.lean#L46-L78
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Cells.lean#L27-L35
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Cells.lean#L56-L71
+
+REPLAY_SOURCE_RECORD N-30
+Endpoints: sampledMellin, MellinMatch, centeredPrime, EulerCenter, SampleCorrection, mellinMatch_of_center
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Mellin.lean#L65-L121
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Sample.lean#L23-L54
+
+REPLAY_SOURCE_RECORD N-31
+Endpoints: LSeries.term, LSeries and eq_zero_of_not_LSeriesSummable
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L65-L85
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L164-L179
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L207-L209
+
+REPLAY_SOURCE_RECORD N-32
+Endpoints: ResidualProbes, probeVariation, of_center, estimate, GrandImage.of_probes and selected roots
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeImage.lean#L25-L71
+Source: https://github.com/randogelist/attack-on-stokes/blob/df0d44a29815b2d24869e191a767602b1573a24f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean#L24-L52
+
+65.2 One lower bound at the actual ResidualProbes interface
+
+STRENGTH_BX_RECORD BX-42
+Title: The sampled Mellin identity needs just a one-sided prefix average
+Status: Complete conditional paper implication, no new Lean declaration
+Dependencies: N-03..N-05, N-12, N-17, N-28..N-32, positivity in BX-39
+
+The current source asks for ResidualProbes P I TwoReadings. Its
+character version starts with ResidualProbes P I CharacterPair.
+Reuse the existing predicate ResidualProbes with a different test.
+For an arbitrary complex sequence E and integers N>=2 define
+
+  T_N(E) = (1/N) sum_{1<=n<N} Re E_n.
+  Lower(E) means for every eps>0 and all sufficiently large N,
+                T_N(E) >= -C_eps N^(1/2+eps).                     (65.1)
+
+Then the following paper implication holds at the exact image type.
+
+  ResidualProbes P I Lower  =>  ImageEstimate S I.                 (65.2)
+
+The same is true with Lower replaced by either of the tests
+
+  E |-> Small (evenReading E),
+  E |-> CharacterSpan (evenReading E)   given cx : AHVRPNT_UNCONDITIONAL.
+
+In particular the character comparison has one real sequence and
+one remainder. Neither the odd reading nor a conjugate object is
+needed for this conclusion. All versions retain the MellinMatch of
+the same centeredPrime, as well as M 0=M 1=0.
+
+Proof. Fix d in I*, let E=centeredPrime S d M and let F be the actual
+regularization P.continuation.regularized d in the unit disk. F(0)
+is nonzero. Put s=phi(w)=3+5w/(1-w), w(s)=(s-3)/(s+2). MellinMatch
+supplies a holomorphic A on the disk and the following germ at w=0:
+
+  F'(w) = F(w) [A(w)-phi'(w) phi(w) LSeries E (phi(w)+1)].        (65.3)
+
+Here A is the complete sampled correction, including the derivative
+conversion. It is not necessarily the A of (44.1). On Re s>1/2 set
+
+  J(s)=(A(w(s))-F'(w(s))/F(w(s))) / (phi'(w(s)) s),
+  J_R=(J+J#)/2.
+
+This is meromorphic independently of convergence of the sampled
+series. Since phi' never vanishes in the disk, a zero of F at w(rho)
+of order m contributes residue -m/rho to J. For J_R the residue
+there is -(m_rho+m_conjugate(rho))/(2 rho), where m_z denotes the
+order at w(z). It is nonzero at every zero and strictly negative
+at a positive real zero.
+
+For actual Section 44 samples, E_n=O(n^(5/4)) already gives absolute
+convergence of LSeries E (s+1) near s=3. More generally the source
+type does not impose a growth condition on M. Here is why the
+implication still holds at that exact type. If LSeries E (b+1)
+is summable for some real b<3, it is absolutely summable there
+(the sum is over the countable unordered family in C). It converges
+normally for Re s>b after shifting the argument to s+1. Thus (65.3)
+and uniqueness give J(s)=sum_{n>=1} E_n n^(-s-1) for Re s sufficiently
+large, in fact for Re s>max(b,1/2). Otherwise N-31 makes LSeries
+zero at every real b+1 with b<3. Apply (65.3) along real b tending
+to 3 from below. The analytic function F'-FA vanishes on a sequence
+accumulating at zero, so F'=FA throughout the disk. Since F(0) is
+nonzero this case already proves the conclusion. This last case
+explains the totalized series convention. It is unnecessary for
+actual arithmetic samples.
+
+In the summable case set Y(x)=x^(-1) sum_{1<=n<=x} Re E_n.
+For N-1<=x<N one has x Y(x)=N T_N(E). Thus (65.1) controls the
+negative part of Y at all x>=1 up to a change in constant. For
+large Re s, absolute interchange gives the exact identity
+
+  integral_1^infinity Y(x) x^(-s-1) dx = J_R(s)/(s+1).              (65.4)
+
+Indeed the n-th term integrates from n to infinity with weight
+x^(-s-2). The negative part on the left has holomorphic transform
+on Re s>1/2. If the positive part had abscissa b>1/2, the positive
+transform argument of Section 62 would force a real singularity at
+b. The only possible singularity is a simple pole of residue
+-m_b/(b(b+1))<0. This contradicts nonnegativity on the real axis to
+its right. Hence both transforms converge on Re s>1/2. Since s+1
+is nonzero there, the residue calculation excludes every zero of F.
+No interchange of a divergent series with an integral was used.
+
+N-04 and N-12, equivalently sparseEnergy_iff_disk_nonzero in N-17,
+now give the required energy at d. Quantifying over d proves (65.2).
+Even the weaker condition sum_{N>=2} max(0,-T_N) N^(-3/2-eps)<infinity
+for all eps>0 suffices by integrating on each cell in (65.4).
+
+To see the even-reading implication, centeredPrime S d M 0=0 by the
+empty sum and M 0=0. Apply halfBound_of_probe with the even component
+of probeVariation. This gives |Re E_n|=O_eps((n+1)^(1/2+eps)).
+Averaging proves (65.1). CharacterSpan.small cx supplies precisely
+Small (evenReading E) in the character case. The even version of the
+cell estimate in N-28 has error O(n^(-3/2)) by the derivative bound
+on x^(-1/2-a_X) F(log x) from Section 52. This F is the Fourier
+weight of Section 59. The finitely many modified low cells cost O(1).
+CellMatch.span in N-29 then supplies a one-term span for the matched
+primitive character. Other data still require a proved comparison.
+
+Finally, summing centeredPrime in the other order shows exactly
+
+  T_N(E) = Re [sum_{2<=k<N} (1-k/N) v_k
+                       - (1/N) sum_{1<=n<N} M_n].                 (65.5)
+
+For actual M_n=M(n) with bounded derivative, the sampled average
+differs from integral_1^N (1-u/N) M'(u) du by O(1), since M(1)=0
+and the integral equals the average of M(u) on [1,N] with divisor N.
+This identifies (65.1) with the linear mean of Section 62 for that
+datum. To use the relative version, subtract donors as in Section 62
+or include their independently bounded linear means explicitly.
+
+Supply image and P as before. Use imageEstimate_iff_radiusBounds
+on (65.2) for the bounds field of the very same GrandImage. The
+existing GrandImage.of_probes still takes TwoReadings. The result
+here supplies its bounds field directly and makes no assertion that
+Lower implies TwoReadings. EulerCenter and SampleCorrection in N-30
+remain an alternative way to supply the required MellinMatch.
+
+66. TWO EXISTING APPLICATIONS AND THE REMAINING SUPPLIERS
+----------------------------------------------------------
+
+The common endpoint of the arithmetic work is the argument GI of
+type WX06.GrandImage. The following applications have different
+structural inputs. Both retain WX05.OrderCase for every selected
+motive, with its precise disjunction in N-21.
+
+  N-22  selected_urh_shared_of_order_cases G liftL E M GI orders
+
+        G is the selected Grand GlobalPLSIAdapter, liftL supplies
+        the Hecke GammaLift witnesses, E is WX02.EulerRealization,
+        and M is WX03.MixedSupply. The Worker 1 receipt listed at
+        a776f38708fcbc7af2b242e2c8ff6b0be746b481 covers this
+        conditional application and reports RHAX00_FAMILY_DATA.
+        The source pin and receipt are given in Section 57.1.
+
+  N-23  WX01.selected_euler_orders G prim other labels boxes M GI orders
+
+        prim    PrimitiveEulerImages for the selected Grand family.
+        other   ResidualEuler on the selected Hecke objects outside
+                the primitive translates. CofinalEuler or TwoPowers
+                is required there (N-24). The latter needs reflected
+                source marks for Re s<=1/3 as well as an EulerLift.
+        labels  CharacterPlaces on the selected Hecke family.
+                At shift zero the diagonal follows by comparison of
+                linear Euler coefficients at almost all primes.
+        boxes   WX02.Tower.ResidualBoxes on uncaptured literal
+                Dedekind values. Together with the diagonal this
+                gives the WX-I02 cover by N-25.
+        M       WX03.DirichletModel for the selected finite-Hecke
+                family. N-26 gives selected_record at the actual
+                record type. The everywhere literal construction
+                selected_literal separately requires M.OtherFields.
+
+        G again gives reflection through divisorOfPLSI. For an
+        independent reflection route see N-27. The N-23 application
+        is indexed from source only here. No receipt is transferred
+        from N-22 to it.
+
+The tower in WX02.Tower is a construction for zero coverage. The
+Galois tower in Section 64 is a choice of arithmetic model. Their
+names do not give an identification. In particular residual boxes
+and the arithmetic inequality (64.3) have different roles.
+
+The two practical ways to work on GI are as follows.
+
+  General model. Supply S,I,P and the selected right-mark transfer.
+  For each d in I* verify the Euler support and polar subtraction,
+  then establish (63.3) or use another valid test for that object.
+  Literal cyclotomic products do not exhaust the required image.
+
+  Dedekind model. Section 64 supplies a particular S,I,P on paper.
+  Supply (64.4) for each selected Grand predicate and prove (64.3).
+  In applying N-21 one may use SignedOrders.detected at any strip
+  point t once actual nonzero signed order data there are supplied.
+  Taking t=s requires that s lies in the strip. A motivic OrderCase
+  alone does not provide those data for a Grand mark.
+
+For a first nonabelian calculation target the lower bound in (64.2).
+An estimate for finitely many levels or a single field does not prove
+(64.3). The algebraic direction (64.4) should be investigated separately
+on actual selected data before adopting this specialization for all GI.
+
+BX-36..BX-42 are paper results with the hypotheses stated above.
+They strengthen the arithmetic route within WX-I06 and its reuse in
+WX-I07. Neither the old preindex nor these reductions provides the
+missing selected-family witnesses. No new native check, standing
+axiom, supplier discharge or change of target is recorded.
+The active register is Section 31, WX-I01 through WX-I07.
 
 Remaining WX endpoints: 7
 
