@@ -58,7 +58,8 @@ theorem disc_mass (M B : ℕ) [NeZero M] (hM : 4 ∣ M) :
     intro t ht
     rcases ht.1.eq_or_lt with he | hlt
     · subst t
-      simpa using mul_nonneg (by norm_num : (0 : ℝ) ≤ 2 / 5) (Real.exp_pos U).le
+      rw [Finset.Ioc_self, Finset.sum_empty]
+      exact mul_nonneg (by norm_num : (0 : ℝ) ≤ 2 / 5) (Real.exp_pos U).le
     · exact le_of_not_gt fun h => hn ⟨t, hlt, ht.2, h⟩
   let H := fun z : ℂ => multiplier m R z *
     (Complex.exp ((V : ℂ) * z) * (F z - z * piece (coeff q) 0 (Real.exp V) z))

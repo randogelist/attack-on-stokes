@@ -1,0 +1,18 @@
+name = "RHRedDiscNext"
+defaultTargets = ["RHRedDiscNext"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRedPrimeRootDisc"
+path = "../prime-root-disc"
+
+[[lean_lib]]
+name = "RHRedDiscNextPack"
+precompileModules = true
+
+[[lean_lib]]
+name = "RHRedDiscNext"
