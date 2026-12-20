@@ -9,9 +9,9 @@ https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b071506
 
 The target of the parent register remains URH. This standalone text
 retains its theorem numbers, equation numbers and source references.
-Sections 88 and 89 contain the main proof. Section 90 explains the
-conditional implication for URH. Section 91 gives a counterexample
-at the abstract interface. Section 92 indexes the Lean dependencies.
+Sections 88..92 give the original equivalence and its use for URH.
+Sections 93..99 reduce the discrepancy to the prime deficit (97.1)
+and identify exactly when a rational character match is impossible.
 
 THE RESULT AND THE OPEN ESTIMATE
 
@@ -44,9 +44,9 @@ be obtained through the conditional AHVRPNT route of Section 60
 when its own assumptions are supplied. It does not bound M_N.
 
 No proof of the open estimates or of URH is claimed here. The
-five paper deductions BX-55 through BX-59 have no new native check.
-The W18 receipt concerns the conditional selected realization in
-the parent register. Definitions used below are indexed in 92.1..4.
+paper deductions BX-55 through BX-65 have no new native check.
+For the next arithmetic step read 96.2, 97.1 and 98.2. The exact
+source and worker references appear in Sections 92 and 99.
 
 NOTATION AND LINKS TO THE PARENT
 
@@ -672,5 +672,618 @@ The field test in 89.1 replaces the use of I02 only when the desired
 conclusion is URH. Recovering the cover itself needs a comparison
 such as 90.3. G in 90.1 still requires a genuine arithmetic estimate
 and identification of the selected objects.
+
+
+93. REMOVING THE PRINCIPAL TERM BEFORE TESTING ANY FIELD
+---------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-60
+Title: A divisor criterion for the discrepancy alone
+Status: Paper equivalence. The estimate is open.
+Dependencies: BX-55 and (89.4), the completed products in 89.3
+
+In Sections 93..99, PRD abbreviates the requested assertion
+
+  liminf_j log(1+M_{N_j})/N_j = 0                                  (93.1)
+
+on the prescribed sequence of 89.1. The index j leaves ell free for
+a prime number. The following three conditions are equivalent.
+
+  (a) PRD.
+  (b) For every number field K and every rho with Re rho > 1/2,
+        ord_rho U_K = ord_rho U_Q.                                 (93.2)
+  (c) M_N = O(N log(2N)) for all N with an absolute constant.
+
+Here ord counts multiplicities. Condition (b) allows a common divisor.
+We do not assume RH in either direction. Adding RH to (b) gives the
+all-field law by reflection. Conversely that law implies RH by K=Q.
+
+93.1 Detection after cancellation
+
+For any two fixed fields K,E use the meromorphic function
+F=(U_K/U_E) composed with phi, with removable values filled in.
+It is finite and nonzero at 0. First combine the orders at EACH point.
+Delete the points of order zero. The logarithmic derivative now has
+a simple pole with a nonzero signed residue at each remaining point.
+
+Formula (88.2) holds with R the least modulus of any remaining point
+in the disk, or 1 for an empty divisor. Indeed the proof in 88.2 picks
+one unique largest weight among the nearest points. Its residue has
+nonzero absolute value. Each other contribution divided by that one
+tends to zero and the same Cauchy bound controls the remainder.
+This uses the complex observation as given. There is no separate
+positivity claim for signed batches before combining coincident poles.
+
+If f,g generate K,E, (89.4) gives
+  t_{K,n}-t_{E,n} = D_n(f)-D_n(g) + O((W_f+W_g)n).                 (93.3)
+Take E=Q and g=x. For each fixed f, eventually in all F_N, (93.1)
+forces the limit in (88.2) to be zero. This proves (b). The same
+proof works if each f has its own unbounded successful subsequence.
+
+93.2 Uniform recovery from the fixed-field statement
+
+In the completed products for K and Q, (b) cancels the off-line
+zeros to the right, with multiplicity. Reflection cancels the left
+ones as well. The factors added in 89.3 have no zeros or poles in
+the open strip, and 89.2 treats the boundary. Center at 1/2 and
+pair z=rho-1/2 with -z. The even Hadamard products have no residual
+linear exponential. Their logarithmic difference therefore contains
+only on-line pairs and the central order difference.
+
+For ANY field J the on-line part alone satisfies
+  m_J + sum_{gamma>0 on line} 2n^2/(n^2+gamma^2)
+      <= n Xi'_J(1/2+n)/Xi_J(1/2+n)
+      <= C n (log Delta_J + [J:Q] log(2n)).                        (93.4)
+For the first inequality pair before summing. The resulting series
+converges absolutely. Each omitted z contributes nonnegative real
+part since Re(n/(n-z))>0 when |Re z|<=1/2 and n>=1. The second
+inequality is the real-ray bound of 89.3 and uses no zero hypothesis.
+
+Use the sum of (93.4) for K and Q to bound absolute differences of
+on-line multiplicities. The pair estimate and removal of the conductor,
+gamma and rational factors in 89.3 now give
+  |t_{K,n}-t_{Q,n}| <= C n (log Delta_K + deg(f) log(2n)).
+Apply (93.3), Delta_K dividing D_f, and sum |u_{N,j}|<=1 to obtain
+(c). This restores one absolute constant AFTER proving (b). No
+uniform estimates for any auxiliary fields in the proof are needed.
+Finally (c) implies (a).
+
+
+94. REDUCTION TO CYCLIC EXTENSIONS OF PRIME DEGREE
+---------------------------------------------------
+
+STRENGTH_BX_RECORD BX-61
+Title: Reconstruct every field divisor from cyclic relative divisors
+Status: Paper equivalence
+Dependencies: BX-60, finite group actions, Dedekind Euler products
+
+PRD is equivalent to the following relative condition.
+
+  For every cyclic L/E of prime degree ell, the continued quotient
+  zeta_L/zeta_E has order zero at every rho with Re rho>1/2.         (94.1)
+
+The forward implication follows by subtraction in (93.2). Conversely,
+fix K and a Galois closure F/Q. Put G=Gal(F/Q), H=Gal(F/K).
+For each cyclic C<=G, join 1 to C through subgroups of prime index.
+The fixed fields in this chain give cyclic extensions of prime degree.
+Adding (94.1) shows ord_rho zeta_{F^C}=ord_rho zeta_F for all C,
+including at 1 where both orders are -1.
+
+Here is the finite calculation that passes from C to H. Write pi_D
+for the permutation character on G/D and pi=pi_H-1. Let b_C=pi(c)
+for any generator c of C. It is well defined since fixing a coset
+depends only on the generated subgroup. Sum over all cyclic subgroups,
+including the trivial one. With mu the ordinary Moebius function,
+
+  |G| pi = sum_C b_C sum_{D<=C} mu([C:D]) |D| pi_D.                (94.2)
+
+At g in G, |D| pi_D(g) counts x with x^(-1)gx in D. For fixed x,C,
+the inner inversion is 1 exactly if x^(-1)gx generates C, otherwise
+0. Summing over x gives (94.2). Collect the integer coefficients m_D
+of pi_D. Their sum is zero since every transitive action has one
+invariant line and pi has average zero.
+
+For every good rational prime, the cycles of Frobenius on G/D give
+the residue degrees in F^D. The local Euler logarithm uses pi_D(g^a)/a
+at the a-th power. Thus (94.2) gives, first on Re s>1,
+
+  (zeta_K/zeta_Q)^|G| = V(s) product_D zeta_{F^D}(s)^m_D,
+
+where the finitely many exceptional Euler factors forming V are units
+on Re s>0. Continue meromorphically and take orders. The right side
+has order (sum_D m_D) ord_rho zeta_F = 0. This proves (93.2) for K.
+No holomorphy conjecture for nonabelian Artin L-functions enters.
+
+For later use the abelian Artin-Hecke factorization for cyclic L/E
+identifies this quotient with the product of the nontrivial character
+L-functions. Use their primitive Hecke factors, including the correct
+ramified local factors. These functions are entire. Consequently in
+(94.1) it is enough to exclude zeros. All divisions below are identities
+of continued functions, evaluated by orders at common zeros.
+
+
+95. ONLY THE SUBSTITUTION X -> X^ell IS NEEDED
+------------------------------------------------
+
+STRENGTH_BX_RECORD BX-62
+Title: Prime residue tests on a fixed pair of polynomials
+Status: Paper equivalence
+Dependencies: BX-61, abelian Artin-Hecke factorization and Kummer theory
+
+For prime ell and monic f with g=f(X^ell) in F_N we also have f in F_N.
+Define
+  R_N = max_{ell,f} |B_N(D(g)-D(f))|/(W_g+W_f),                    (95.1)
+with maximum zero for an empty family. Then
+
+  PRD iff liminf_j log(1+R_{N_j})/N_j = 0
+      iff for every fixed such pair the corresponding unnormalized
+          reading has zero logarithmic lower limit on its own
+          unbounded sequence of indices.                           (95.2)
+
+In fact the last condition suffices on the smaller family where
+T=Q[X]/(f) is totally imaginary, contains the ell-th roots of unity
+and adjoining an ell-th root of the distinguished root of f gives
+an everywhere unramified cyclic extension of degree ell. The proof
+of that refinement is in 96. There is no need to test any of these
+field conditions to use the larger, finite family in (95.1).
+
+95.1 A local formula without exceptional primes
+
+For any rational prime p set d_{f,ell}(p)=r_g(p)-r_f(p). Then
+  d_{f,ell}(p)=0                                       if ell does not divide p-1,
+  d_{f,ell}(p)=sum_{x in F_p^*, f(x)=0}
+                       (ell 1_{x^((p-1)/ell)=1} - 1)  otherwise.   (95.3)
+
+The zero root contributes equally. On the cyclic group F_p^* the
+power map is either bijective or ell-to-one onto its image. This
+proves the formula for distinct roots even at p=ell and at primes
+dividing the discriminants. The coefficient is supported on p=1
+modulo ell. Within that progression it still depends on the roots.
+
+95.2 Why this family suffices
+
+Linearity and the triangle inequality give R_N<=M_N. A fixed pair
+eventually occurs in every larger family. Thus the first two forward
+implications in (95.2) follow. For the reverse fix L/E in (94.1).
+Put B=E(mu_ell) and L'=LB. The degree of B/E divides ell-1, so L
+and B are disjoint over E and Gal(L'/E) is the product of the two
+abelian groups. Write chi for characters of Gal(L/E) and eta for
+characters of Gal(B/E), inflated to this product. Then
+  zeta_{L'}/zeta_B = product_{chi!=1, eta} L_E(s,chi eta).          (95.4)
+Every factor is entire. The terms eta=1 give exactly zeta_L/zeta_E.
+Thus absence of right zeros upstairs implies (94.1) downstairs,
+without a hypothesis on zeta_B.
+
+Kummer theory gives L'=B(a^(1/ell)). We can arrange that a is
+integral and generates B over Q. Replace a by a u^ell. For each
+pair of distinct embeddings sigma,tau of B the coincidence
+sigma(a)sigma(u)^ell=tau(a)tau(u)^ell cuts out a proper polynomial
+condition on the rational coordinates of u. The two linear forms
+are nonproportional since they agree at 1 and are distinct. A finite
+union of such proper zero sets and u=0 cannot exhaust rational space.
+Clear denominators by scaling u by a nonzero integer. Take f the
+minimal polynomial of the new a. Its root generates B and an ell-th
+root generates L' over Q. Degree ell deg(f) forces f(X^ell) irreducible.
+
+By (93.3) and the signed detection proof in 93.1 the fixed-pair test
+gives order zero for zeta_{L'}/zeta_B throughout Re s>1/2. Equation
+(95.4) and BX-61 finish the proof. Notice that the auxiliary heights
+never enter (93.4).
+
+
+96. REMOVE RAMIFICATION BEFORE APPLYING THE CLASS CHARACTER RESULTS
+-------------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-63
+Title: Ordinary ideal classes suffice
+Status: Paper equivalence
+Dependencies: BX-61..62, weak approximation, Hilbert class field
+              reciprocity and the classical finite-order Hecke theorem
+
+The equivalent tests in 95 can be replaced by the following one.
+
+  For every prime ell, every totally imaginary number field T
+  containing mu_ell, and every ordinary ideal-class character chi
+  of exact order ell, L_T(s,chi) has no zero on Re s>1/2.            (96.1)
+
+These characters are trivial at infinity and unramified at every
+finite place. In particular there is no ray modulus to be estimated.
+
+96.1 Local choices and descent
+
+Take L'/B from (95.4), with L'=B(a^(1/ell)). Choose b in B^* as follows.
+
+  * At each finite place v ramified in L'/B require
+    b/a in (B_v^*)^ell. These are open conditions even over ell,
+    since sufficiently deep principal units are ell-th powers by
+    Hensel's lemma.
+  * At one additional finite place w away from ell and those primes
+    require normalized valuation v_w(b)=1.
+  * At every real embedding require b<0. Such embeddings can occur
+    here only for ell=2.
+
+Weak approximation gives b. Then T=B(b^(1/ell)) is totally imaginary
+and contains mu_ell. The polynomial is Eisenstein at w, so T/B is
+cyclic of degree ell and ramified at w. Hence T differs from L'
+and the two prime-degree extensions are disjoint over B.
+
+Write S=L'T. Then S/T is cyclic of degree ell and unramified.
+At the original ramified places T locally contains the required root,
+so S/T splits there. Elsewhere finite unramified extensions remain
+unramified after base change, including above w. T has no real places.
+The nontrivial characters of S/T therefore pull back by reciprocity
+to ordinary class characters of T of order ell.
+
+For generating characters chi of L'/B and psi of T/B,
+  zeta_S/zeta_T =
+    product_{i=1..ell-1, j=0..ell-1} L_B(s,chi^i psi^j).           (96.2)
+The factors are nontrivial and entire by disjointness and abelian
+factorization. Those with j=0 give zeta_{L'}/zeta_B. Condition
+(96.1) excludes right zeros in the left side by factorization over T.
+This proves the same exclusion for the j=0 product, and (95.4)
+descends it to L/E. No condition on the zeros of zeta_T occurs.
+Alternatively apply 95.2's generator choice to S/T and use only
+the restricted pairs of Section 95 to get the same conclusion.
+
+Conversely, an order-ell class character cuts out an unramified
+cyclic extension of degree ell. The product in (94.1) contains its
+L-function and all other factors are entire. Thus PRD implies (96.1).
+
+96.2 A single real row for each T and ell
+
+Let A=Cl(T), A^ell={x^ell : x in A}, h=|A/A^ell|. Let H/T be the
+subextension of the Hilbert class field corresponding to A^ell.
+For a rational prime p count prime ideals P of T with norm p. Denote
+their number by r_T(p), and the number with [P] in A^ell by r_0(p).
+Put
+  c(p)=h r_0(p)-r_T(p).                                             (96.3)
+
+The following are literal equalities at every rational prime.
+  c(p) = r_H(p)-r_T(p)
+       = sum_{chi^ell=1, chi!=1} ClassTest.coefficient chi p.        (96.4)
+
+An ideal of norm p is prime. Its Frobenius in H/T is trivial exactly
+when its class is an ell-th power. Then it has h lifts of norm p,
+otherwise none. A prime of higher absolute residue degree has none.
+This proves the first equality, including primes ramified over Q.
+For the second, sum all characters of A/A^ell at [P]. Multiplication
+by a character nontrivial there forces the sum to vanish outside
+the identity. At the identity it equals h. Remove the trivial term
+and use the norm fiber in WX02.ClassTest.coefficient.
+
+The matching analytic identity is
+  Q(s) = zeta_H(s)/zeta_T(s)
+       = product_{chi^ell=1, chi!=1} L_T(s,chi).                   (96.5)
+Use the entire product for Q, including at common zeros. Its right
+nonvanishing is equivalent to that of every factor. When h=1 the
+product is 1 and c=0. One can instead take the full Hilbert class
+field for each totally imaginary T, count principal prime ideals
+and use h=|A|. PRD implies that version by (93.2). It in turn implies
+(96.1) since the full product contains every required factor.
+
+
+97. A ONE-SIDED PRIME ESTIMATE WITH AN EXISTING LEAN RECEIVER
+--------------------------------------------------------------
+
+STRENGTH_BX_RECORD BX-64
+Title: Test the deficit of degree-one primes in the power subgroup
+Status: Paper equivalence. The deficit bound is the open input.
+Dependencies: BX-63, W18 Polar.line, BX-48, Hecke completion and growth
+
+For each T,ell of 96.2 put
+  S(X) = sum_{p<X} (1-p/X) c(p) log p,    y_- = max(0,-y).
+
+The following are equivalent, with the estimates required separately
+for every fixed pair T,ell. Constants can depend on that pair.
+
+  (i)   PRD.
+  (ii)  For every eps>0, sum_{N>=2} S(N)_- / N^(3/2+eps) < infinity.
+  (iii) For every eta>0,
+          sum_{2<=m<=M} S(m^4)_- = O_{T,ell,eta}(M^(3+eta)).        (97.1)
+  (iv)  WX06.WeightedLower (fieldError H - fieldError T).
+
+In particular (97.1) uses only rational primes, counts at degree one
+and real observations on fourth powers. A surplus costs nothing.
+An equivalent version of (ii)..(iii) uses (95.3) in place of c(p)
+on the restricted unramified pairs of Section 95. Use the associated
+cyclic extension in place of H/T below, taking the product over its
+nontrivial characters. Discrepancies at polynomial discriminants
+are finite. Keep the extension fixed while taking the estimate.
+
+97.1 Exact location of the subtraction
+
+Write a=fieldRow H-fieldRow T and v(n)=(log n)a(n) for n>=2.
+The two Euler logarithms show that a is the Euler logarithm row of
+Q, so -Q'/Q has coefficients v. In particular v(p)=c(p) log p.
+At p^k the bound in 89.2 gives |v(p^k)|<=([H:Q]+[T:Q])log p
+for every k>=1. All other terms vanish.
+
+Put E(N)=sum_{2<=n<=N} v(n). By linearity of cumulative and logMul,
+  E = fieldError H - fieldError T.
+The two onePole rows cancel BEFORE taking a negative part. No bound
+on either individual fieldError is used. Interchanging finite sums
+in prefixAverage gives exactly
+  prefixAverage E N = Re sum_{2<=n<N} (1-n/N)v(n)
+                    = S(N) + O_{T,ell}(sqrt(N) log(2N)).            (97.2)
+Indeed only p<=sqrt(N) occur with exponent k>=2 and all such exponents
+per p cost O_{T,ell}(log(2N)). Fixed bad primes in the polynomial
+version cost O_f(1). Since y -> y_- is 1-Lipschitz and the weighted
+error is summable for every eps>0, (ii) and (iv) are equivalent.
+
+For clarity, (ii) and (iii) can be compared on the prime row alone.
+Put u(p)=c(p) log p and u(n)=0 otherwise. We have
+sum |u(n)| n^(-1-eps)<infinity for every eps>0. The second difference
+of J(N)=N S(N) is u(N). Between a=m^4 and b=(m+1)^4, put d=b-a.
+Subtract sum_{a<t<b} max(N-t,0) max(u(t),0) from J(N). The result
+is concave and lies above its endpoint chord. It follows that
+  J(N)_- <= J(a)_- + J(b)_- + d sum_{a<t<b} |u(t)|.
+Sum with weight N^(-5/2-eps). The endpoint coefficients on S(a)_-
+and S(b)_- are O(m^(-3-4eps)), and the coefficient on the last sum
+is O(a^(-1-eps)). A dyadic sum using (iii) with eta<4eps proves (ii).
+The converse follows from (iv) => (i) => (iii) below. This is the
+fourth-power argument in Section 79 of the parent register.
+
+97.2 Instantiating the W18 implication on paper
+
+Use Q as the finite part, a as coefficients, and use as the entire
+value the completed product of the nontrivial factors in (96.5).
+As T is totally imaginary and all characters are unramified, its
+factor is, up to a nonzero constant,
+
+  U(s) = |Delta_T|^((h-1)s/2) Gamma_C(s)^(r_2(T)(h-1)).             (97.3)
+
+Here Gamma_C(s)=2(2 pi)^(-s) Gamma(s). The product is taken by
+continuation at gamma poles. The finite-order Hecke theorem gives
+entireness and the functional equation. Conjugation permutes the
+characters and the root numbers have modulus 1. Use zeros of the
+completed product as marks. On Re s>1 the Euler factorization of Q
+gives the required absolutely convergent row, supported on prime
+powers. This supplies the data of GrandReadout.Completed on paper.
+The gamma and conductor factor is analytic and nonzero on Re s>1/2.
+With the EMPTY PoleList, U gives the Polar germ and p.error is E.
+
+W18 Polar.line applied to (iv) now excludes right zeros of Q. This
+proves (96.1), hence (i). The empty list belongs to the relative
+product. An individual Dedekind zeta function would need its pole.
+No selected Grand label, RHAX00_FAMILY_DATA or proof of the existence
+of a global lift enters this implication.
+
+97.3 Necessity for this particular product
+
+Assume (i). Then Q is entire and has no zeros on Re s>1/2 by 96.2.
+We give the analytic estimate since the converse of the general
+W18 implication would be unjustified, as Section 91 illustrates.
+
+For fixed 0<delta<1/2 and 1/2+delta <= sigma <= 2,
+  |Q'/Q(sigma+it)| = O_{T,ell,delta}(log(2+|t|)).                   (97.4)
+Indeed Q has polynomial growth in every fixed vertical strip.
+Use the bounded absolutely convergent series on Re s=2, reflection
+and Stirling on Re s=-1, and Phragmen-Lindelof for finite order
+between these lines after division by a sufficiently large power
+of s+2. Farther to the right use absolute convergence. On the disk
+centered at 2+it of radius 3/2-delta/2 choose a holomorphic logarithm
+with bounded center value given by the Euler logarithm. Its real part
+is bounded above by O(log(2+|t|)). Borel-Caratheodory on the smaller
+radius 3/2-3delta/4 and Cauchy on radius 3/2-delta give (97.4).
+
+Mellin inversion of (1-y)_+ gives
+  sum_{n<X} (1-n/X) v(n)
+    = (1/(2 pi i)) integral_{Re s=2} (-Q'/Q)(s) X^s/(s(s+1)) ds.
+Shift to Re s=1/2+delta. There are no poles between the lines, the
+horizontal integrals vanish by (97.4), and the last integral is
+O_{T,ell,delta}(X^(1/2+delta)). By (97.2) the same holds for S(X).
+Choose delta<eta/4 in the sum at X=m^4. This proves (iii), completing
+the equivalence. No general implication from a line law to the
+abstract WeightedLower predicate was used.
+
+
+98. EXACT LIMIT OF THE RATIONAL CHARACTER ROUTE
+-----------------------------------------------
+
+STRENGTH_BX_RECORD BX-65
+Title: The relative prime row detects whether the upper field is abelian
+Status: Paper theorem for the specific coefficient comparison
+Dependencies: Frobenius on embeddings, Chebotarev's prime number theorem
+              for a fixed field, Kronecker-Weber, W16 and Worker 3 interfaces
+
+For ANY proper finite extension H/T of number fields, put
+c(p)=r_H(p)-r_T(p). The following are equivalent.
+
+  (i)   H/Q is Galois and abelian.
+  (ii)  At all sufficiently large primes c(p) is a finite sum of
+        values of primitive rational Dirichlet characters.
+  (iii) At all sufficiently large primes c(p) equals
+          sum_j b_j chi_j(p) p^(-i t_j)                            (98.1)
+        for fixed complex b_j, real t_j and rational Dirichlet
+        characters chi_j. The same criterion holds if only the real
+        part is used.
+
+98.1 Proof
+
+If H/Q is abelian, Kronecker-Weber and the regular character of
+Gal(H/Q) express r_H as the sum of its rational Dirichlet characters
+at unramified primes. The characters factoring through Gal(T/Q)
+give r_T. Deleting them leaves a sum with positive multiplicities,
+with the primitive conductors used away from finitely many primes.
+This gives (ii), hence (iii).
+
+For the converse let F be the normal closure of H over Q with group G.
+Restriction maps the embeddings of H onto those of T with fibers
+of size [H:T]>=2. In the complex permutation space on embeddings
+of H, take the orthogonal complement V of the functions constant on
+each fiber. At good primes the trace on V is exactly c(p).
+
+This representation is faithful. For distinct embeddings x,y over
+the same embedding of T, the vector e_x-e_y belongs to V. An element
+acting trivially there fixes this ordered pair. Every x has such a y.
+Fixing all embeddings fixes F. Consequently the trace at any g!=1
+differs from dim V, since a unitary matrix with that trace is the
+identity. These traces are integers.
+
+If G is nonabelian choose 1!=g in its commutator subgroup. Take M
+divisible by all moduli in (98.1). The field F intersect Q(mu_M)
+is abelian over Q. Hence both 1 and g extend to F Q(mu_M) acting
+trivially on Q(mu_M). Chebotarev gives primes from both conjugacy
+classes in every interval [X,(1+u)X] for fixed u>0 and all large X.
+They all satisfy p=1 mod M. The two target traces differ by at least 1,
+whereas the variation in (98.1) is at most
+  log(1+u) sum_j |b_j t_j|.
+Choose u so this is below 1/2. This rules out eventual equality,
+even for the real part. More strongly, one of the classes incurs
+error at least 1/4 throughout each such interval if that variation
+is below 1/4. It has order X/log X primes, so absolute errors cannot
+be summable with weight p^(-1/2-eps) for 0<eps<1/2.
+
+98.2 Consequences for the actual Lean alternatives
+
+For h>1 in 96.2, if H/Q is abelian then the quotient in (96.5) is a
+product of the remaining primitive Dirichlet functions by abelian
+factorization. The project's literal_primitive supplies the open-strip
+implication for these factors. Section 89.2 covers the edge Re s=1.
+Hence the project input removes this case. For example, when T is
+imaginary quadratic and ell=2, H/Q is Galois since A^2 is stable
+under conjugation. Conjugation acts by inversion on A because an
+ideal times its conjugate is principal. On A/A^2 this is trivial.
+Complex conjugation has order 2 and splits the extension over Q, so
+H/Q is abelian. This entire subclass can be removed.
+
+If H/Q is nonabelian or not Galois, (98.1) is impossible. In Lean,
+CharacterPresentation uses a finite product of shifted primitive
+terms. Its coefficient is the sum of their logarithmic coefficients,
+and at p each is chi(p) p^(-i t). PrimeMatch with d=2 demands eventual
+equality at m=1. Thus the specific Completed object of 97.2 cannot
+satisfy ProjectAttachment.CharacterMatch, regardless of the choice of
+analytic multiplier. The higher prime-power condition cannot repair
+an unequal first coefficient. This strengthens the exact field
+comparison in W16 for this purpose. It leaves comparisons using
+other objects, signed estimates and different families available.
+
+98.3 An explicit unramified example beyond the rational case
+
+Take f=X^3-X-1. It has no rational root and discriminant -23, so its
+splitting field F has group S_3 with quadratic field E=Q(sqrt(-23)).
+The only possible finite ramification is at 23. Inertia there is
+cyclic by tameness, and has nontrivial sign since 23 ramifies in E.
+It is generated by a transposition. Thus F/E is cyclic of degree 3
+and unramified everywhere. Put T=E(mu_3). Then [T:E]=2, FT/T is
+unramified cyclic of degree 3, and H=H_{T,3} contains FT. In particular
+the normal closure of H has S_3 as a quotient. This gives an actual
+pair in (97.1) for which CharacterMatch fails, even though T/Q is
+abelian.
+
+The smaller quotient F/E already illustrates the coefficient. Away
+from 23 the three cycle types identity, transposition and 3-cycle
+give r_F-r_E equal to 4,0,-2 respectively. This is 2(r_f-1).
+Here r_f counts roots of the original cubic. The larger H/T row
+can include further characters. It is not identified with the smaller
+row. No estimate for either nonabelian example is claimed.
+
+
+99. SOURCE INDEX AND THE REMAINING IMPLICATION
+-----------------------------------------------
+
+99.1 What the existing project supplies
+
+The references below separate the declarations printed by a worker
+from definitions and intermediate source lemmas used by the paper
+argument. The three standard axioms mean propext, Classical.choice
+and Quot.sound. Source links are pinned independently of later edits.
+
+  CV-01 L023  literal_primitive, three standard axioms in the report
+https://github.com/randogelist/attack-on-stokes/blob/6980501e379401ab4a1427c6921e75be034d821e/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactGRH.lean#L15
+https://github.com/randogelist/test/actions/runs/50534149468/job/155927176478
+  This imports the project's primitive Dirichlet statement. Its q=1
+  specialization supplies the Riemann input if that package is used.
+  The reduction of PRD itself did not need that specialization.
+
+  W16 L500  WX03.Descent.abelian, three standard axioms
+https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Unique.lean#L43
+https://github.com/randogelist/test/actions/runs/50569700233/job/156038601804
+  This concerns the full field with an exact list match. Section 98
+  proves the different relative and shifted-prime obstruction on paper.
+
+  W18 L590..L591  Polar.mellin and Polar.line, three standard axioms
+https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L199
+https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L222
+https://github.com/randogelist/test/actions/runs/50572568457/job/156047706666
+  These are the implication used in 97.2, with their actual data.
+
+  Worker 3  URHProjectAttachment, native work build exit 0
+https://github.com/randogelist/test/blob/b3f401490009e1e335180589718f30d0988fc46d/requests/dai-urh-project-attachment-741bbba44a-e03.json
+https://github.com/randogelist/test/actions/runs/50575035181/job/156055459581
+  CharacterMatch and character_line, latter printed with three standard axioms
+https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Characters.lean#L75
+  GrandTest and its two alternatives
+https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Providers.lean#L26
+  all_fields_of_lifts, printed with RHAX00_FAMILY_DATA in addition
+https://github.com/randogelist/attack-on-stokes/blob/741bbba44a6a7b853c5026ebbb31fc31a0de38b3/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHProjectAttachment/Spine/Providers.lean#L54
+  This last theorem still takes exact ideal rows, lifts and GrandTest.
+  The present relative argument uses the single-object Polar result.
+
+99.2 Source definitions and intermediate theorems
+
+  WX03.Descent.row_log, row_prime and row_split
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean#L23
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03FieldLog.lean#L28
+  WX02.ClassTest.coefficient and expansion
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassSeries.lean#L60
+  WX02.ClassTest.mean_tendsto and mainTerm_zero
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean#L80
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassMean.lean#L115
+  For chi!=1 these yield sum_{n<=X} coefficient chi n = o(X).
+  The norm sum counts all ideals. It gives no deduction here of the
+  prime deficit estimate (97.1). A qualitative prime ideal theorem
+  giving only o(X) for S(X) would also leave the exponent open.
+
+  Infrastructure.field_of_embedding and Embedded.field
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L36
+  Infrastructure.fieldError, field_step and field_prime
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L74
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L82
+  Infrastructure.all_fields_weighted
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHInfrastructure/Spine/Fields.lean#L248
+  These are source references. The fieldwise theorem requests a
+  completion and a weighted estimate for each residual field. It
+  does not accept a difference in place of its individual estimate.
+
+  WX06.prefixReal, prefixAverage and WeightedLower
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Prefix.lean#L17
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06Weighted.lean#L11
+  GrandReadout.Completed and SelectedRealization.Polar
+https://github.com/randogelist/attack-on-stokes/blob/80822da4cd024c6412cd5919dcc9b81fd60f4eba/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCompleted.lean#L26
+https://github.com/randogelist/attack-on-stokes/blob/ee044b53d7e19ec994f45a2f93eb4fb0b762c579/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHSelectedRealization/Spine/URHSelectedRealization.lean#L128
+  Fourth-power sampling, parent BX-48
+https://github.com/randogelist/attack-on-stokes/blob/dadebdb1bfabbe6f6d24b0715063d11792c7d6d6/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L10846
+
+  CharacterPresentation, characterTerm and object
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPresentation.lean#L27
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandCharacters.lean#L38
+  Primitive.object, Completed.prod and DirichletTwist.coeff_prime
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrimitive.lean#L109
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandProducts.lean#L29
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerTwist.lean#L57
+  WX01.PrimeMatch.low
+https://github.com/randogelist/attack-on-stokes/blob/13fabb6df3c183ea7c160b7e9c75bc7dafb1fbd0/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePrimeTail.lean#L27
+
+99.3 Decision for the next arithmetic proof
+
+Keep the prime subgroup count (96.3). Using the project's rational
+Dirichlet input leaves (97.1) only for h>1 with H/Q outside the
+abelian Galois case. It suffices to prove that deficit estimate for
+each such fixed pair. The route back is
+
+  (97.1) -> WeightedLower on the difference -> Polar.line for Q
+         -> (96.1) -> (94.1) -> (93.2) -> M_N = O(N log(2N)).
+
+The reductions in 93..98 are paper results. Formalizing them would
+require in particular the class-field and Hecke identifications,
+the relative Completed data and the uniform divisor argument. There
+is no new native check of BX-60..65. Neither the named prime estimate
+nor URH has been established. Adding the principal input gives the
+field conclusion once PRD is supplied. The independent Grand test
+and the other hypotheses in 90.1 retain their stated roles.
+
+The one arithmetic condition above belongs to this field route.
+It does not replace the seven parent R_IMAGE records counted in 92.5.
 
 Remaining WX endpoints: 7
