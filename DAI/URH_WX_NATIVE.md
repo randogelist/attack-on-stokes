@@ -7,7 +7,7 @@ The [seven supplier contracts](https://github.com/randogelist/attack-on-stokes/b
 
 [Passes by obligation](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9090) maps each checked implication to its missing selected inputs.
 The [joint applications](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9242) and [arithmetic tests](https://github.com/randogelist/attack-on-stokes/blob/bf20d3bd23e6476d840157f977d1dd646b12eaff/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L9385) give the exact hypotheses.
-[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the 15 Worker 1 WX jobs through `d6e885347e`, the successful Worker 2 extension job at `32785d4522` and four earlier URH jobs. The extension row counts its 79 final-job reports. The separate 588-query audit below spans eight submissions. It links each printed name to its source command and distinguishes declarations reached through imports.
+[URH_WX_LEAN_PASS_INDEX.json](URH_WX_LEAN_PASS_INDEX.json) indexes the 15 Worker 1 WX jobs through `d6e885347e`, the two successful Worker 2 jobs at `32785d4522` and `9f8d633527`, and four earlier URH jobs. The 21 jobs contain 803 reports for 589 distinct qualified names. The extension row counts its 79 final-job reports. The separate 588-query audit below spans eight submissions. It links each printed name to its source command and distinguishes declarations reached through imports.
 
 The package is `OZDI_asym`. Substitute the module name below for `MODULE` in
 `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.MODULE:leanArts`.
@@ -152,7 +152,7 @@ The selected-family hypotheses remain explicit.
 The [block check](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
 at `9f8d633527` covers the 14 additional modules for whole Dirichlet
 products. Its 69 axiom reports and 18 type queries are separate from
-the extension counts and from the historical 16-job index.
+the extension counts. They enter the index as W17 for WX-I03. The [block record](https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L79) gives the cover from the selected block model. A literal product retaining every Dedekind value requires the separate supply or stage witnesses.
 The [first submission](https://github.com/randogelist/test/actions/runs/50570039724/job/156039691514)
 failed on the character orthogonality identity and the example at level
 five. The corrected proofs split on equality of residue classes and use
