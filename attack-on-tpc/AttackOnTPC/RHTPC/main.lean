@@ -1,3 +1,6 @@
+import AttackOnTPC.RHTPC.Spine.EulerSlope
+import AttackOnTPC.RHTPC.Spine.OddEuler
+import AttackOnTPC.RHTPC.Spine.AbelBoundary
 import AttackOnTPC.RHTPC.Spine.DeficitGrowth
 import AttackOnTPC.RHTPC.Spine.DyadicSlope
 import AttackOnTPC.RHTPC.Spine.ZetaEuler
@@ -61,5 +64,13 @@ theorem conditionalClosure_of_windows (hp : IntegratedEstimate) (hz : DeficitTes
     (hw : AbelWindows) : ConditionalClosure :=
   conditionalClosure_of_discrete (discreteMargin_of_integrated hp) hz
     (smallMainGap_of_windows hw)
+
+/-- Classical analytic statements and a coefficient bound are explicit
+    parameters. No use of an independent RH theorem is made. -/
+theorem conditionalClosure_of_zero_and_row_estimates
+    (hf : IntegratedExplicitFormula) (hm : ZeroMassBound)
+    (hz : DeficitRatio) (hb : CubeBV) : ConditionalClosure :=
+  conditionalClosure_of_windows (integratedEstimate_of_zeros hf hm)
+    (deficitTest_of_ratio hz) (abelWindows_of_cubeBV hb)
 
 end AttackOnTPC.RHTPC

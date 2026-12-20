@@ -35,7 +35,7 @@ private theorem odd_local_bounds {x s : ℝ} (hx : 3 ≤ x) (hs : 0 < s) :
   · have he : 1 - x^(-s)/(x-1) =
         (1 - 1 / (x-1)^2) * (1 - x^(-(1+s))) + (1 - x^(-s))/(x-1)^2 := by
       rw [show -(1+s) = -s - 1 by ring, Real.rpow_sub hx0, Real.rpow_one]
-      field_simp <;> ring
+      field_simp; ring
     rw [he]
     exact le_add_of_nonneg_right (div_nonneg (sub_nonneg.mpr hu) (sq_nonneg _))
   · rw [show -(1+s) = -s - 1 by ring, Real.rpow_sub hx0, Real.rpow_one]
