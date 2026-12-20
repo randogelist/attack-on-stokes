@@ -17,4 +17,4 @@ path = "../attack-on-tpc"
 
 [[lean_lib]]
 name = "ForwardTPC"
-roots = ["ForwardTPC.main"]
+globs = ["ForwardTPC.+"]
