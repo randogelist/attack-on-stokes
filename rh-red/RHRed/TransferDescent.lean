@@ -8,7 +8,8 @@ analytic criterion fixed. Count the cost of the denser auxiliary set again
 after folding, so that a stronger intermediate result cannot hide a cost.
 
 The second pass allows arbitrary Mathlib theorems with one destination and
-one effective universe instance. All retained types and definitions are
+one unchanged universe instance. This preserves existing global expression
+sharing even outside the merged declarations. All retained types and definitions are
 unchanged. Lean checks each new theorem and all closed comparisons.
 -/
 
@@ -48,8 +49,8 @@ private def replaceInput (s : Result) (root dest source replacement : Name) : Co
 
 /-- All measured applications have the original closed type and axiom set. -/
 private def measureClosed (base : TheoremVal) (p c dest : Name) (cache : Graph) : CoreM Result := do
-  addDecl (.thmDecl { base with name := dest, value := mkApp (mkConst c) (mkConst p),
-    all := [dest] })
+  let application := mkApp (mkConst c) (mkConst p)
+  addDecl (.thmDecl { base with name := dest, value := application, all := [dest] })
   let env ← getEnv
   let t ← proofAt env dest
   unless t.type == base.type do throwError "Changed conclusion"
@@ -79,11 +80,6 @@ private structure Item where
   src : Name
   levels : Option (List Level)
 
-private def specializeBody (th : TheoremVal) (ls : Option (List Level)) : Expr :=
-  match ls with
-  | none => th.value
-  | some us => if us.isEmpty then th.value else th.value.instantiateLevelParams th.levelParams us
-
 private def usesOf (v : Expr) : IO (Array (Name × List Level)) := do
   let used ← IO.mkRef (#[] : Array (Name × List Level))
   v.forEach fun e => do
@@ -103,6 +99,7 @@ private def makePlan (env : Environment) (s : Result) (locked : NameHashSet)
   let mut weight : Std.HashMap Name Nat := {}
   let mut out : Array Item := #[]
   let mut polyCount := 0
+  let mut protectedCount := 0
   let mut mass := 0
   for n in s.order.reverse do
     let row := s.graph[n]!
@@ -120,7 +117,9 @@ private def makePlan (env : Environment) (s : Result) (locked : NameHashSet)
     let mut chosenLevels : Option (List Level) := none
     if n != root && n != dataInput && n != thickInput && !mixed.contains n then
       if let some (g, us) := owner[n]? then
-        if weight[g]! + row.size ≤ 350000 && us.length == th.levelParams.length then
+        if us != th.levelParams.map Level.param then
+          protectedCount := protectedCount + 1
+        else if weight[g]! + row.size ≤ 350000 then
           groupName := g
           chosenLevels := some us
           if !us.isEmpty then polyCount := polyCount + 1
@@ -129,13 +128,13 @@ private def makePlan (env : Environment) (s : Result) (locked : NameHashSet)
     weight := weight.insert groupName ((weight[groupName]?).getD 0 + row.size)
     out := out.push ⟨n, chosenLevels⟩
     mass := mass + row.size
-    for (d, us) in (← usesOf (specializeBody th chosenLevels)) do
+    for (d, us) in (← usesOf th.value) do
       if held.contains d || mixed.contains d then continue
       if let some (g, vs) := owner[d]? then
         if g != groupName || vs != us then mixed := mixed.insert d
       else
         owner := owner.insert d (groupName, us)
-  logInfo m!"TransferDescent plan {out.size} theorems, {mass} nodes, {polyCount} polymorphic merges"
+  logInfo m!"TransferDescent plan {out.size} theorems, {mass} nodes, {polyCount} polymorphic merges, {protectedCount} level-changing opportunities skipped"
   return out.reverse
 
 private def rewriteBody (names : Rewrite.Renames) (embedded : Std.HashMap Name Expr)
@@ -154,7 +153,7 @@ private def foldProof (items : Array Item) (root dest : Name) : CoreM Rewrite.Re
   for item in items do
     let n := item.src
     let old ← proofAt env n
-    let body := rewriteBody names embedded (specializeBody old item.levels)
+    let body := rewriteBody names embedded old.value
     if item.levels.isSome then
       embedded := embedded.insert n body
       continue
