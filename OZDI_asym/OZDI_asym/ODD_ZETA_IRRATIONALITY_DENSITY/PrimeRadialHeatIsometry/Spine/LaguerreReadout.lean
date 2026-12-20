@@ -37,6 +37,7 @@ private theorem readout_term (p : Nat.Primes) (z : ℂ) (n : ℕ) :
   obtain ⟨hint, hval⟩ := lift_integral hi (z * (amplitude p : ℂ))
   have hs : (4 * (n.factorial : ℂ)) * ((∫ t : ℝ in Set.Ioi 0, f t) : ℂ) =
       (Real.exp (-(radius p / 2)) : ℂ) * (node p : ℂ) ^ n := by
+    rw [integral_complex_ofReal]
     have h := congrArg Complex.ofReal (shell_readout n (radius_nonneg p))
     simpa only [Complex.ofReal_mul, Complex.ofReal_pow, Complex.ofReal_natCast,
       Complex.ofReal_ofNat, node, f] using h
