@@ -112,7 +112,7 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1)
       fun (l, b) ↦ 2 * D.w (l + 1) τ + D.t - 1 - 2 * b)
       fun (l, b) ↦ D.t - 1 - 2 * (D.w (l + 1 + o) τ + z.toNat) - 2 * b
-  let shift : ℤ := bif z then 1 else -(((j + i) % 2 : ℕ) : ℤ)
+  let shift : ℤ := bif z then 1 else -(((j + i : ℕ) : ℤ) % 2)
   have atEntry (x : D.GridIndex z i j) : D.gridParam z o i j τ x = base x + shift := by
     change (bif z then base x + 1 else ite ((j + i) % 2 = 1) (base x - 1) (base x)) = _
     rw [ite_odd_eq_sub_emod]
