@@ -27,7 +27,8 @@ def multiplierPairs (B : ℕ) : Finset (ℕ × ℕ) :=
 theorem mem_multiplierPairs {a b B : ℕ} :
     (a, b) ∈ multiplierPairs B ↔
       (2 ≤ a ∧ a ≤ B) ∧ (2 ≤ b ∧ b ≤ B) ∧ a * b ≤ B ∧ 2 ∣ a ∧ 2 ∣ b := by
-  simp only [multiplierPairs, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc, and_assoc]
+  simp only [multiplierPairs, Finset.mem_filter, Finset.product_eq_sprod,
+    Finset.mem_product, Finset.mem_Icc, and_assoc]
 
 def tripleSet (X a b : ℕ) : Finset ℕ :=
   (Finset.Icc 3 ((2 * X) / (a * b))).filter fun t =>

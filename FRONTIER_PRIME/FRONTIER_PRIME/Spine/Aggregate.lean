@@ -30,20 +30,17 @@ theorem sum_pairs (B : ℕ) :
     (∑ z ∈ multiplierPairs B, price z.1 * price z.2)
       ≤ (∑ i ∈ Finset.Icc 1 B, price i)^2 := by
   let I := Finset.Icc 1 B
-  have hs : multiplierPairs B ⊆ I.product I := by
+  have hs : multiplierPairs B ⊆ (I ×ˢ I) := by
     rintro ⟨a,b⟩ h
     obtain ⟨⟨ha,ha'⟩,⟨hb,hb'⟩,_⟩ := mem_multiplierPairs.mp h
     exact Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by omega,ha'⟩,
       Finset.mem_Icc.mpr ⟨by omega,hb'⟩⟩
   calc
-    _ ≤ ∑ z ∈ I.product I, price z.1 * price z.2 :=
+    _ ≤ ∑ z ∈ (I ×ˢ I), price z.1 * price z.2 :=
       Finset.sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ =>
         mul_nonneg (price_nonneg _) (price_nonneg _))
     _ = _ := by
-      rw [Finset.sum_product, pow_two, Finset.sum_mul]
-      refine Finset.sum_congr rfl ?_
-      intro i _
-      rw [Finset.mul_sum]
+      rw [Finset.sum_product, pow_two, Finset.sum_mul_sum]
 
 theorem sum_even {X : ℕ} (hx : 1 ≤ X) (hl : 4 ≤ Real.log (X : ℝ)) :
     (∑ i ∈ (Finset.Icc 2 (topM X)).filter (fun m => 2 ∣ m), price i)
