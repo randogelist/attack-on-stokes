@@ -1,1 +1,2 @@
 import FRONTIER_PRIME.main
+import FRONTIER_PRIME.TripleWeights

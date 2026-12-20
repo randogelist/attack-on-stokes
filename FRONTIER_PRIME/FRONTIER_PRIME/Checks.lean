@@ -1,4 +1,5 @@
 import FRONTIER_PRIME.main
+import FRONTIER_PRIME.TripleWeightsChecks
 
 /-! Work checks for the assigned native worker. The target types are written
 out again to expose the depth convention, strict cutoff and the CX boundary. -/
