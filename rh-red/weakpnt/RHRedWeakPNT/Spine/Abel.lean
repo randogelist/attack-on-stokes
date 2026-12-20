@@ -100,7 +100,7 @@ theorem abel_hasSum {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hχ : 
     refine h.congr_fun ?_
     intro n
     simp only [LSeries.term_of_ne_zero (Nat.succ_ne_zero n), invTerm,
-      Complex.cpow_neg, div_eq_mul_inv, Nat.cast_add, Nat.cast_one]
+      Complex.cpow_neg, div_eq_mul_inv, Nat.cast_add, Nat.cast_one, Nat.cast_succ]
   simp_rw [abel_sum]
   simpa only [sub_zero] using
     hL.tendsto_sum_nat.sub (boundary_zero χ hχ s (zero_lt_one.trans hs))

@@ -1,10 +1,10 @@
 # Uniform WeakPNT_AP for RH-RED
 
-**Prelean source candidate · 20 December 2026 · Lean 4.33.0**
+**Source candidate · 20 December 2026 · Lean 4.33.0**
 
-The package lives at `rh-red/weakpnt` relative to the [pinned attack-on-stokes tree](https://github.com/randogelist/attack-on-stokes/tree/6c6d8ec153bbb5c8511beec9ba76bb5992c16254). It uses the parent RHRed package and the sibling KTheta6N package through relative Lake paths. It preserves the upstream default targets and dependency locks. The ZIP contains the new package only.
+The package lives at `rh-red/weakpnt` and uses the [original dependency revisions](https://github.com/randogelist/attack-on-stokes/tree/6c6d8ec153bbb5c8511beec9ba76bb5992c16254). It uses the parent RHRed package and the sibling KTheta6N package through relative Lake paths. It preserves the upstream default targets and dependency locks.
 
-**Evidence.** Static source inspection only. The new sources have no native work receipt. No new proof has been elaborated or kernel checked in this preparation. No claim is made about proof size, independence from all imported declarations, or final certification.
+**Native build history.** The package root at [b5794acb6306](https://github.com/randogelist/attack-on-stokes/commit/b5794acb630601458333ab69b9d1e6a7ff8c3984) failed on E-07 with exit code 1. This revision addresses the successor casts in `abel_hasSum` and the dependent conditional in `sum_piece`. Verification of the corrected root remains pending.
 
 ## What changes in RH-RED
 
@@ -56,7 +56,7 @@ The resulting estimate on the twisted sum is $x/L^D$ eventually. Taking $D=A+B$ 
 | `+RHRedWeakPNT.Spine.Uniform:leanArts` | Growing-modulus theorems and windows without importing the RH-RED arithmetic route |
 | `+RHRedWeakPNT:leanArts` | Package root including the [six interface examples](RHRedWeakPNT/Checks.lean), data construction, fixed prime bound and endpoint |
 
-These are target identifiers. No CI request was sent. The package source was checked for import cycles, missing local modules, disconnected files, placeholder proofs, new axioms and unexpected calls to the old suppliers. The prime-window statement was compared with the pinned Powers statement. The data and radial proof bodies were compared with the pinned originals after the intended names and call sites were substituted. These checks do not test Lean elaboration, tactic success, resource limits or the joint import environment.
+The package source was checked for import cycles, missing local modules, disconnected files, placeholder proofs, new axioms and unexpected calls to the old suppliers. The prime-window statement was compared with the pinned Powers statement. The data and radial proof bodies were compared with the pinned originals after the intended names and call sites were substituted. These checks do not test Lean elaboration, tactic success, resource limits or the joint import environment.
 
 ## Source and attribution
 

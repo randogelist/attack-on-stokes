@@ -52,11 +52,11 @@ private theorem sum_piece (q : ℕ) [NeZero q] (a : ℕ) (ha : a.Coprime q) (x :
       rw [sum_mul]
       exact sum_congr rfl fun χ _ ↦ by ring
     _ = _ := by
-      rw [sum_char_inv_mul_char_eq ℂ ((ZMod.isUnit_iff_coprime a q).mpr ha),
-        ZMod.natCast_eq_natCast_iff']
+      rw [sum_char_inv_mul_char_eq ℂ ((ZMod.isUnit_iff_coprime a q).mpr ha)]
+      have hc := ZMod.natCast_eq_natCast_iff' a n q
       by_cases hn : n % q = a % q
-      · rw [if_pos hn.symm, if_pos hn]
-      · rw [if_neg (Ne.symm hn), if_neg hn, Complex.ofReal_zero, zero_mul, mul_zero]
+      · rw [if_pos (hc.mpr hn.symm), if_pos hn]
+      · rw [if_neg (mt hc.mp (Ne.symm hn)), if_neg hn, Complex.ofReal_zero, zero_mul, mul_zero]
 
 /-- At these levels even the values at nonunits agree, since the prime
 supports of M² and M^k coincide. -/
