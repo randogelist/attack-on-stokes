@@ -60,6 +60,7 @@ private theorem gram_term (p r : Nat.Primes) (z v : ℂ) :
     ring
   have hscalar : 4 * ((∫ t : ℝ in Set.Ioi 0, f t) : ℂ) =
       (a : ℂ) * ((∑' n, S n : ℝ) : ℂ) := by
+    rw [integral_complex_ofReal]
     have h := congrArg Complex.ofReal (shell_gram hp hr).2
     simpa only [Complex.ofReal_mul, Complex.ofReal_ofNat, a, f, S] using h
   obtain ⟨hi, hv⟩ := lift_integral (shell_gram hp hr).1 b
@@ -115,7 +116,7 @@ theorem heat_energy (p : Fin d → Nat.Primes) (c : Fin d → ℂ) :
   · have hre := Integrable.re hi
     change Integrable (fun t => Complex.re ((‖primeHeat p c t‖ ^ 2 / t : ℝ) : ℂ))
       (volume.restrict (Set.Ioi (0 : ℝ))) at hre
-    simpa only [Complex.ofReal_re] using hre
+    simpa only [IntegrableOn, Complex.ofReal_re] using hre
   · rw [integral_complex_ofReal] at hs
     apply Complex.hasSum_ofReal.mp
     rw [Complex.ofReal_mul, Complex.ofReal_ofNat]
