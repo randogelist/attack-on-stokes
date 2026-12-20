@@ -17,9 +17,9 @@ open Filter Topology
 
 namespace AttackOnTPC.RHTPC
 
-private def twoFactor (s : ℝ) : ℝ := 1 - (2 : ℝ)^(-(1+s))
+def twoFactor (s : ℝ) : ℝ := 1 - (2 : ℝ)^(-(1+s))
 
-private theorem twoFactor_limit :
+theorem twoFactor_limit :
     Tendsto twoFactor (𝓝[>] (0:ℝ)) (𝓝 (1/2)) := by
   have hc : Continuous twoFactor := by
     unfold twoFactor
@@ -31,7 +31,7 @@ private theorem twoFactor_limit :
   rw [← he]
   exact (hc.tendsto 0).mono_left nhdsWithin_le_nhds
 
-private theorem Euler_slope_limit {F Z : ℝ → ℝ}
+theorem Euler_slope_limit {F Z : ℝ → ℝ}
     (hF : ∀ s : ℝ, 0 < s → Tendsto (fun K => oddProd K s) atTop (𝓝 (F s)))
     (hZ : ∀ s : ℝ, 0 < s → Tendsto (fun K => zetaInvProd K s) atTop (𝓝 (Z s)))
     (hz : Tendsto (fun s => Z s / s) (𝓝[>] (0:ℝ)) (𝓝 1)) :

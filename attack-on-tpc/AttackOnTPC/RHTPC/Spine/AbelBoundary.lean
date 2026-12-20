@@ -62,8 +62,8 @@ theorem average_lower {s : ℝ} (hs : 0 < s)
   have hc : abelTail s (K+1) * C < 1 / 64 := hM (K+1) (by omega)
   linarith only [bound K hn, hc]
 
-private theorem prefix_small (f : ℕ → ℝ) {a b : ℕ} (ha : 2 ≤ a) :
-    ∀ᶠ s : ℝ in 𝓝[>] (0:ℝ), (∑ k ∈ Finset.Ico a b, abelWeight s k * f k) < 1/64 := by
+theorem abelPrefix_small (f : ℕ → ℝ) {δ : ℝ} (hd : 0 < δ) {a b : ℕ} (ha : 2 ≤ a) :
+    ∀ᶠ s : ℝ in 𝓝[>] (0:ℝ), (∑ k ∈ Finset.Ico a b, abelWeight s k * f k) < δ := by
   have h : Tendsto (fun s => ∑ k ∈ Finset.Ico a b, abelWeight s k * f k)
       (𝓝[>] (0:ℝ)) (𝓝 (∑ _k ∈ Finset.Ico a b, (0:ℝ))) := by
     refine tendsto_finsetSum _ fun k hk => ?_
@@ -71,9 +71,9 @@ private theorem prefix_small (f : ℕ → ℝ) {a b : ℕ} (ha : 2 ≤ a) :
     simpa only [abelWeight, sub_self, zero_mul] using
       ((abelTail_zero k hk2).sub (abelTail_zero (k+1) (by omega))).mul_const (f k)
   simp only [Finset.sum_const_zero] at h
-  exact (tendsto_order.1 h).2 (1/64) (by norm_num)
+  exact (tendsto_order.1 h).2 δ hd
 
-private theorem split_window (f : ℕ → ℝ) {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
+theorem split_window (f : ℕ → ℝ) {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
     (∑ k ∈ Finset.Icc a c, f k) =
       (∑ k ∈ Finset.Ico a b, f k) + ∑ k ∈ Finset.Icc b c, f k := by
   have he : Finset.Icc a c = Finset.Ico a b ∪ Finset.Icc b c := by
@@ -93,8 +93,8 @@ theorem abelWindows_of_slope (hf : FrequentSlope)
   have hn := (hM M le_rfl).2
   have hm := hN.trans hn
   have hp : ∀ᶠ s : ℝ in 𝓝[>] (0:ℝ), 0 < s := self_mem_nhdsWithin
-  have hc := prefix_small (fun k => mainCoeff (k^3)) (b := N) (le_refl 2)
-  have he := prefix_small normalizedRow (b := M) hN
+  have hc := abelPrefix_small (fun k => mainCoeff (k^3)) (by norm_num : (0:ℝ) < 1/64) (b := N) (le_refl 2)
+  have he := abelPrefix_small normalizedRow (by norm_num : (0:ℝ) < 1/64) (b := M) hN
   unfold FrequentSlope at hf
   obtain ⟨s, hq, hs, hcp, hep⟩ := (hf.and_eventually (hp.and (hc.and he))).exists
   obtain ⟨K, hlarge, hK⟩ := ((average_lower hs hq).and (eventually_ge_atTop M)).exists

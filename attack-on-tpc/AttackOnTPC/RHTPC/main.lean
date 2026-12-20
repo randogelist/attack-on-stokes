@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.Spine.SignedAbel
 import AttackOnTPC.RHTPC.Spine.PacketCutoff
 import AttackOnTPC.RHTPC.Spine.HadamardMass
 import AttackOnTPC.RHTPC.Spine.EulerSlope
@@ -85,4 +86,15 @@ theorem conditionalClosure_of_mellin_gap
     (hg : MellinPacketGap) (hb : CubeBV) : ConditionalClosure :=
   conditionalClosure_of_classical_inputs hf hm (deficitRatio_of_packetGap hg) hb
 
+/-- A one-sided test of the signed progression error suffices. -/
+theorem conditionalClosure_of_signed_tests
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hg : MellinPacketGap) (he : SignedAbelTest) : ConditionalClosure :=
+  conditionalClosure_of_windows (integratedEstimate_of_hadamard hf hm)
+    (deficitTest_of_packetGap hg) (abelWindows_of_signed he)
+
 end AttackOnTPC.RHTPC
+
+#print axioms AttackOnTPC.RHTPC.eventualSlope
+#print axioms AttackOnTPC.RHTPC.hadamard_mass_lt
+#print axioms AttackOnTPC.RHTPC.conditionalClosure_of_signed_tests

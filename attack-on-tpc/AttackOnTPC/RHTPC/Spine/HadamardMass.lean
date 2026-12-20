@@ -33,7 +33,6 @@ private theorem half_step (x : ℝ) (hx : 0 ≤ x) :
     ring
   rw [hr, Real.log_div (by positivity) (by positivity)] at he
   norm_num at he
-  rw [show (x + 1)⁻¹ = 2 * (1 / (2 * (x+1))) by field_simp]
   linarith only [he]
 
 private def halfH (n : ℕ) : ℝ := harmonic n - Real.log ((n : ℝ) + 1/2)
@@ -42,8 +41,7 @@ private theorem halfH_anti : Antitone halfH := by
   apply antitone_nat_of_succ_le
   intro n
   unfold halfH
-  rw [harmonic_succ, Rat.cast_add, Rat.cast_inv, Rat.cast_add, Rat.cast_natCast,
-    Rat.cast_one, Nat.cast_succ]
+  rw [harmonic_succ, Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, Nat.cast_succ]
   linarith only [half_step (n : ℝ) (Nat.cast_nonneg _)]
 
 private theorem gamma_upper : Real.eulerMascheroniConstant <
@@ -59,6 +57,7 @@ private theorem gamma_upper : Real.eulerMascheroniConstant <
   have hs := halfH_anti (by decide : 10 ≤ (1000:ℕ))
   rw [he] at hs
   unfold halfH at hs
+  simp only [Nat.cast_ofNat] at h hs hl
   linarith only [h, hs, hl]
 
 private theorem log_42pi_lower : (488:ℝ)/100 < Real.log (42 * Real.pi) := by
