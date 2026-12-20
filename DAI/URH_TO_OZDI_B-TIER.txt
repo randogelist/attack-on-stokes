@@ -1242,3 +1242,163 @@ or evidence promotion is claimed.
 
 Remaining WX endpoints: 1
 
+
+================================================================================
+16. ROUND 5 — SHARP FINITE ARITHMETIC WITNESS
+================================================================================
+
+The larger PNT-DAI register contains a more direct arithmetic
+criterion than the universal Li-sign formulation. It is preferable
+as the terminal arithmetic receiver because each successful stage
+is a finite strict inequality.
+
+16.1 Shifted polynomial and centered response
+
+Fix a nonempty finite coordinate set I, a degree bound D and a
+nonzero integer polynomial P in the variables indexed by I. Let
+H be its coefficient height and let P_r denote the relabeling
+(k,m) -> (k+r,m).
+
+Let X_N be the finite ordinary jet approximation through 4^N terms,
+and let C_N be the centered multiplier from the PNT-DAI construction.
+Define the finite response
+  R_N(P_r) := b_N(C_N P_r),
+with b_N the finite Mangoldt coefficient functional at cutoff N.
+
+The exact finite estimate in PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER
+§72.3 is
+  |R_N(P_r) - log(2)(5/4)^N P(Z_I(r))|
+      <= K H (5/9)^N,
+where
+  M = binom(|I|+D,D),
+  F = max_(i in I) m_i!,
+  U = 2F,
+  V = 2 max_(i in I)(m_i+1)!,
+  L = M D U^(D-1),
+  K = 16 L V + 16 M U^D + L F.
+
+This estimate is uniform over all integer polynomials with the
+specified support, degree and height bounds. Its derivation retains
+both product-rule terms, including when the centered coordinate
+belongs to the shifted polynomial support.
+
+16.2 One-stage nonvanishing certificate
+
+If
+  |R_N(P_r)| > K H (5/9)^N,
+then the error estimate forces
+  P(Z_I(r)) != 0.
+
+Conversely, if P(Z_I(r)) != 0, the main term has size
+  log(2)(5/4)^N |P(Z_I(r))|,
+while the error is O((5/9)^N). Since (5/9)/(5/4)=4/9,
+the strict inequality holds for all sufficiently large N.
+
+Therefore, for each fixed P and r,
+
+  P(Z_I(r)) != 0
+  iff exists N>=2:
+       |R_N(P_r)| > K H (5/9)^N.
+
+At r=0, ranging over all nonzero integer polynomials of finite
+support gives the exact criterion
+
+  OZDI
+  iff for every nonzero integer finite-support P,
+       exists N>=2:
+         |R_N(P)| > K(P) H(P) (5/9)^N.
+
+Clearing denominators makes this equivalent to the rational
+polynomial formulation.
+
+This is a finite arithmetic certificate: once N is found, the
+inequality can be verified using rational interval bounds for the
+finite sums and logarithms. It has no uniform stopping-time claim;
+the successful N may depend on P.
+
+16.3 What this does and does not simplify
+
+It simplifies the final receiver:
+  - no meromorphic continuation is needed at the final step;
+  - no zero-realization theorem for Xi_(P,N) is needed;
+  - no limiting Li coefficient needs to be evaluated numerically;
+  - one strict finite inequality certifies each individual
+    polynomial nonrelation.
+
+It does NOT make the universal assertion weaker than OZDI.
+The assertion that every nonzero rational polynomial has a
+successful finite witness is exactly equivalent to OZDI.
+
+16.4 Correct final arithmetic WX
+
+The preferred final endpoint is now:
+
+  WX-01  RH_TO_FINITE_ARITHMETIC_NONVANISHING
+    CLASSICAL_RH ->
+      for every nonzero rational finite-support polynomial P,
+      there exists N>=2 such that
+        |R_N(P)| > K(P) H(P) (5/9)^N.
+
+This is equivalent to the universal nonvanishing of P(Z), hence
+to OZDI. The Li-sign criterion in §15 remains a second arithmetic
+formulation and may supply estimates, but it is no longer the
+preferred terminal interface.
+
+The research task is to derive these finite witnesses from RH by
+an independent arithmetic estimate. A proof that merely assumes
+P(Z) != 0, invokes OZDI, or restates the existence of N is circular.
+A numerical search for a particular P is not a proof of the universal
+quantifier.
+
+16.5 Limitation of ordinary RH estimates
+
+The finite response is built from the evaluated gradient of P and
+Mangoldt-weighted prime-power coefficients. Standard RH estimates
+control classical summatory functions such as
+  psi(x)-x
+or the error in prime counting. They do not automatically provide
+a lower bound for
+  |R_N(P)|
+uniformly over every rational P of finite support.
+
+The missing estimate must preserve:
+  (i) dependence on the evaluated gradient;
+  (ii) the centered product-rule correction;
+  (iii) the truncation error at 4^N;
+  (iv) the P-dependent nonzero leading prime-power coefficient;
+  (v) the quantifier: for each P, some arbitrarily large N.
+
+An upper bound for |R_N(P)| is insufficient. The needed statement is
+a lower-bound/noncancellation result for every nonzero rational P.
+This is the precise arithmetic content of the remaining WX.
+
+16.6 Updated ten-step route
+
+The ten-step spine remains ordered, but its final arithmetic section
+is now made explicit:
+
+  01 selectedUniversal
+  02 literal Dirichlet restriction
+  03 classical RH
+  04 completed-zeta analytic identities
+  05 hypothetical minimal relation P(Z)=0
+  06 exact P-gradient / Mangoldt finite response
+  07 RH-controlled arithmetic noncancellation [WX-01]
+  08 finite strict witness |R_N(P)| > K H (5/9)^N
+  09 conclude P(Z) != 0 for each nonzero P
+  10 conclude OZDI
+
+Steps 8-10 are the finite arithmetic receiver. Step 7 remains the
+only open theorem: classical RH must yield the universal
+P-dependent noncancellation estimate. The Li-sign route of §15
+is an alternative formulation of the same target.
+
+Evidence:
+  §72.3 of PNT_DAI_OZDI_CONDITIONAL_CLOSURE_B-TIER is an on-paper
+  derivation of the finite estimate and equivalence. Its companion
+  explicitly states that the diagonal candidate and this finite
+  inequality have no new Lean evidence. No native work pass,
+  compilation, kernel audit or evidence promotion is claimed here.
+
+Remaining WX endpoints: 1
+
