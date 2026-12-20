@@ -51,6 +51,7 @@ private theorem cube_cells {d E : Type} [Fintype d] [NormedAddCommGroup E]
     have ht : x + v n ∈ T n ↔ x ∈ C := by
       change x + v n - v n ∈ C ↔ x ∈ C
       rw [add_sub_cancel_right]
+    dsimp only
     by_cases hx : x ∈ C
     · rw [indicator_of_mem (ht.mpr hx), indicator_of_mem hx]
     · rw [indicator_of_notMem (mt ht.mp hx), indicator_of_notMem hx]
