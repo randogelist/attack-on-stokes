@@ -60,7 +60,7 @@ theorem one_fit_fails (K : Type) [Field K] [NumberField K] :
       exact lt_add_of_pos_right _ (margin_pos K)
     have hdiff := (checked_iff K _).mp ⟨hm, hpass⟩ (N + 1) (Nat.succ_ne_zero _)
     rw [ideal_counts K _ (Nat.succ_ne_zero N)] at hdiff
-    simpa [a, χ] using hdiff
+    simp [a, χ] at hdiff
 
 theorem selected_mean_h2 (h : Means selectedFamilies.hecke) :
     ZeroCover (dedekindMarked literalDedekindFamily) selectedFamilies.hecke.marked :=

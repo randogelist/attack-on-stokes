@@ -121,7 +121,7 @@ theorem prefix_germ {x : ℝ} (hx : 3/2 < x) (hx4 : x < 4)
     (chart_analytic hr).differentiableAt.hasDerivAt
   change deriv ((F * reflected F) ∘ prefixChart) t = (F * reflected F) w *
     positiveSlope (prefixCorrection A E) (prefixPlus E) t
-  rw [hd.deriv]
+  refine hd.deriv.trans ?_
   change deriv (F * reflected F) w * deriv prefixChart t = _
   rw [prod, positiveSlope, prefixCorrection]
   let K := abelTransform (prefixPlus E) t - abelTransform (prefixMinus E) t

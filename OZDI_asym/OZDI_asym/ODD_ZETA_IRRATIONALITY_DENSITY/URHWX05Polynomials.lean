@@ -45,7 +45,6 @@ theorem product_lower {s : ℂ} (hs : 2 ≤ s.re) (S : Multiset ℂ)
 theorem reciprocal (D : Polynomial ℂ) (h : ∀ z ∈ D.roots, z.re ≤ 1) :
     Controlled (fun s => (D.eval s)⁻¹) := by
   refine (constant D.leadingCoeff⁻¹).of_le fun s hs => ?_
-  change ‖(D.eval s)⁻¹‖ ≤ ‖D.leadingCoeff⁻¹‖
   rw [(IsAlgClosed.splits D).eval_eq_prod_roots, norm_inv, norm_mul, norm_inv, mul_inv]
   exact mul_le_of_le_one_right (by positivity)
     (inv_le_one_of_one_le₀ (product_lower hs D.roots h))

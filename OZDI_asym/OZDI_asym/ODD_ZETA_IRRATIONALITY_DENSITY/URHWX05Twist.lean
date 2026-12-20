@@ -53,7 +53,6 @@ def twist : Completion H m where
       obtain ⟨p, hp, _⟩ := H.nonzero m
       refine ⟨p, hp, Eventually.frequently ?_⟩
       filter_upwards [mem_nhdsWithin_of_mem_nhds (strip_open.mem_nhds hp)] with z hz
-      change C.J z * quadraticUnit z = C.identify.factor z * quadraticUnit z * H.value m z
       rw [C.identify.eq hz, Pi.mul_apply]
       ring
   }
@@ -62,7 +61,6 @@ def twist : Completion H m where
   nonzero := C.nonzero
   equation := by
     intro z hz
-    change C.J z * quadraticUnit z = C.ω * conj (C.J (mirror z) * quadraticUnit (mirror z))
     rw [C.equation z hz, map_mul, quadraticUnit_mirror, mul_assoc]
 
 theorem twist_full (j : ℕ) : C.twist.full j = C.full j + 2 * oddAnchor j := by

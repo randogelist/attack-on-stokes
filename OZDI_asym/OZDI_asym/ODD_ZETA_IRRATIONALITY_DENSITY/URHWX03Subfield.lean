@@ -52,7 +52,7 @@ theorem factorization {s : ℂ} (hs : 1 < s.re) :
   rw [he] at ht
   -- The intermediate field and the number-field Euler product can use
   -- different presentations of the unique rational algebra structure.
-  have changeAlg {a b : Algebra ℚ F} (h : @IsGalois ℚ F _ _ a) : @IsGalois ℚ F _ _ b := by
+  have changeAlg {a b : Algebra ℚ F} (h : @IsGalois ℚ _ F _ a) : @IsGalois ℚ _ F _ b := by
     rwa [Subsingleton.elim b a]
   have hF : IsGalois ℚ F := inferInstance
   exact ht.unique (@Cyclotomic.grouped_euler F _ _ (changeAlg hF) s hs)
