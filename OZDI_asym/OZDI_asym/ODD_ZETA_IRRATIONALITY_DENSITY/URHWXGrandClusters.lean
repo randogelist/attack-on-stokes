@@ -141,7 +141,7 @@ def Clusters.window {N : ℕ} (W : Clusters D E N) (h : LocalEuler D E) : RootWi
     apply Polynomial.isRoot_of_mem_roots
     rw [hp.2]
     exact Multiset.mem_add.mpr (.inl (Multiset.mem_sum.mpr
-      ⟨i, hi, Multiset.mem_map.mpr ⟨k, Finset.mem_univ _, rfl⟩⟩))
+      ⟨i, hi, Multiset.mem_map.mpr ⟨k, by simp only [Finset.mem_val, Finset.mem_univ], rfl⟩⟩))
 
 end Secondgen.Admission.OddURH.GrandReadout
 
