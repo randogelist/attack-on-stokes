@@ -166,7 +166,7 @@ private def runDescent (start : Name) (rounds : Nat) : CoreM Unit := do
   reportSplit "initial closed" initial arithRun
   let mut incumbent := base
   let mut best := initial
-  let mut wins := 0
+  let mut wins : Nat := 0
   for i in [:rounds] do
     let xs ← pickFrontier (← getEnv) best incumbent.name frozenSet
     if xs.isEmpty then break
