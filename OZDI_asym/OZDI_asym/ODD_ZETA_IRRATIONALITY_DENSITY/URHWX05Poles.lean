@@ -89,7 +89,7 @@ theorem pole_remainder {t : ℝ} (ht : |t| ≤ (N : ℝ) + 1) :
     by_cases he : s.val.im = t
     · have hzero : f s = fun _ => 0 := by
         funext p
-        rw [f, if_pos he, he, sub_self]
+        simp [f, he]
       rw [hzero]
       exact tendsto_const_nhds
     · simpa only [f, if_neg he, zero_mul, sub_zero, mul_zero] using
@@ -132,6 +132,7 @@ theorem jump_uniform (hj : A.GeometricJets) (N : ℕ) (ε : ℝ) (he : 0 < ε) :
     apply hK.mem_prod_nhdsSet_of_forall
     intro t ht
     have hh := A.jump_local hj (N := N) (t := t) (abs_le.mpr ht)
+    change ∀ᶠ p in nearHeight t, |A.data.jump p.1 p.2 - poleSum H m N p.1 p.2| < ε
     simpa only [Real.dist_eq, sub_zero] using Metric.tendsto_nhds.mp hh ε he
   exact h.curry.mono fun _ hx v hv => hx.self_of_nhdsSet v (abs_le.mp hv)
 

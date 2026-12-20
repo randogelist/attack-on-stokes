@@ -93,7 +93,8 @@ theorem DISCRETE_ABEL_KERNEL_STEP (a ε x : ℝ)
   unfold abelKernel abelStep abelCoefficient
   calc
     _ = ((x + 1) ^ ε * a) * (((x + 1) ^ (-a) - x ^ (-a)) / (-a)) := by
-      field_simp [ha.ne'] <;> ring
+      field_simp [ha.ne']
+      ring
     _ ≤ ((2 : ℝ) ^ ε * a) *
         (((x + 1) ^ (ε - a) - x ^ (ε - a)) / (ε - a)) := hint
     _ = _ := by ring
@@ -107,7 +108,7 @@ theorem DISCRETE_ABEL_KERNEL_SUM_BOUND (a ε : ℝ) (ha : 0 < a)
   | zero => simp
   | succ N ih =>
     rw [Finset.sum_range_succ, Nat.cast_succ]
-    have hx : (1 : ℝ) ≤ (N : ℝ) + 1 := by positivity
+    have hx : (1 : ℝ) ≤ (N : ℝ) + 1 := le_add_of_nonneg_left (Nat.cast_nonneg N)
     calc
       _ ≤ abelCoefficient a ε * (((N : ℝ) + 1) ^ (ε - a) - 1) +
           abelCoefficient a ε *
@@ -139,7 +140,7 @@ theorem DISCRETE_ABEL_NORMALIZED_KERNEL_BOUND (a ε : ℝ) (ha : 0 < a)
       (∑ m ∈ Finset.range N, abelKernel a ε ((m : ℝ) + 1)) ≤
       abelCoefficient a ε := by
   let x : ℝ := (N : ℝ) + 1
-  have hx : 1 ≤ x := by dsimp [x]; positivity
+  have hx : 1 ≤ x := le_add_of_nonneg_left (Nat.cast_nonneg N)
   have hx0 : 0 < x := by linarith
   have hε : 0 < ε := ha.trans he
   have hc := abelCoefficient_nonneg a ε ha he
@@ -177,7 +178,7 @@ theorem SCALED_PREFIX_BOUND_OF_DISCRETE_ABEL (a ε : ℝ)
     u (N + 1) / (((N : ℝ) + 1) + 1) ^ ε ≤
       C + abelCoefficient a ε * M := by
   let x : ℝ := (N : ℝ) + 1
-  have hx : 1 ≤ x := by dsimp [x]; positivity
+  have hx : 1 ≤ x := le_add_of_nonneg_left (Nat.cast_nonneg N)
   have hx0 : 0 < x := by linarith
   have hsum :
       (∑ m ∈ Finset.range N, abelStep a ((m : ℝ) + 1) * u (m + 1)) ≤
@@ -207,14 +208,14 @@ theorem SCALED_PREFIX_BOUND_OF_DISCRETE_ABEL (a ε : ℝ)
     rw [Real.rpow_neg hx0.le]
     have hp := Real.rpow_pos_of_pos hx0 a
     have hq := Real.rpow_pos_of_pos (show 0 < x + 1 by linarith) ε
-    field_simp [hp.ne', hq.ne'] <;> ring
+    field_simp [hp.ne', hq.ne']
   change u (N + 1) / (x + 1) ^ ε ≤ _
   calc
     _ = abelScale a ε x * (x ^ (-a) * u (N + 1)) := hid.symm
     _ ≤ abelScale a ε x *
         (C + M * ∑ m ∈ Finset.range N, abelKernel a ε ((m : ℝ) + 1)) :=
       mul_le_mul_of_nonneg_left
-        (hreadout.trans (add_le_add_left hsum C)) hs
+        (hreadout.trans (add_le_add le_rfl hsum)) hs
     _ = abelScale a ε x * C +
         M * (abelScale a ε x *
           ∑ m ∈ Finset.range N, abelKernel a ε ((m : ℝ) + 1)) := by ring
@@ -293,7 +294,6 @@ theorem MOVING_ABEL_CONTROL_OF_DISCRETE_READOUT {q : ℕ}
   | zero => omega
   | succ N =>
     have hN : 1 ≤ N := by omega
-    simp only [Nat.succ_eq_add_one] at ha hlt hcoef hprefix ⊢
     let u : ℕ → ℝ := fun m => localL1 (boundarySum χ m) T
     let C : ℝ := localL1 (approxResponse χ (N + 1)) T + D
     have hC : 0 ≤ C := add_nonneg (localL1_nonneg' _ _) hD
@@ -306,8 +306,8 @@ theorem MOVING_ABEL_CONTROL_OF_DISCRETE_READOUT {q : ℕ}
       calc
         _ ≤ (1 / 3 : ℝ) * M := mul_le_mul_of_nonneg_right hcoef hM
         _ = _ := by ring
-    have hh := hb.trans (add_le_add_left hk C)
-    simpa only [u, C, scaledBoundaryNorm, Nat.cast_add, Nat.cast_one, one_mul] using hh
+    have hh := hb.trans (add_le_add le_rfl hk)
+    simpa only [u, C, scaledBoundaryNorm, Nat.cast_add, Nat.cast_one, Nat.cast_succ, one_mul] using hh
 
 theorem SUBPOLYNOMIAL_CANCELLATION_OF_DISCRETE_READOUT {q : ℕ}
     (χ : DirichletCharacter ℂ q) (P : DiscreteAbelNormReadout χ)

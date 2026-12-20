@@ -26,7 +26,7 @@ variable {K : Type} [Field K] [NumberField K]
 def below (v : Place K) : ℕ := Ideal.absNorm (Ideal.under ℤ v.asIdeal)
 
 theorem below_prime (v : Place K) : (below v).Prime := by
-  letI : NeZero v.asIdeal := ⟨v.ne_bot⟩
+  let _ : NeZero v.asIdeal := ⟨v.ne_bot⟩
   exact Nat.absNorm_under_prime v.asIdeal
 
 theorem norm_gt_one (v : Place K) : 1 < Ideal.absNorm v.asIdeal := by
@@ -39,7 +39,7 @@ def index (x : Place K × ℕ) : ℕ := Ideal.absNorm x.1.asIdeal ^ (x.2 + 1)
 
 private theorem decomposition (x : Place K × ℕ) :
     ∃ d : ℕ, 0 < d ∧ index x = below x.1 ^ (d * (x.2 + 1)) := by
-  letI : x.1.asIdeal.LiesOver (Ideal.span {(below x.1 : ℤ)}) :=
+  let _ : x.1.asIdeal.LiesOver (Ideal.span {(below x.1 : ℤ)}) :=
     Int.liesOver_span_absNorm x.1.asIdeal
   let d := (Ideal.span {(below x.1 : ℤ)}).inertiaDeg' x.1.asIdeal
   have h : Ideal.absNorm x.1.asIdeal = below x.1 ^ d :=
@@ -91,7 +91,7 @@ private theorem fiber_bound (K : Type) [Field K] [NumberField K] (n : ℕ) :
     {x : Place K × ℕ | index x = n}.ncard ≤ Module.finrank ℚ K := by
   by_cases hn : IsPrimePow n
   · obtain ⟨p, m, hp, _, rfl⟩ := (isPrimePow_nat_iff n).mp hn
-    letI : Fact p.Prime := ⟨hp⟩
+    let _ : Fact p.Prime := ⟨hp⟩
     let P := Ideal.span {(p : ℤ)}
     have hm : Set.MapsTo (fun x : Place K × ℕ => x.1.asIdeal)
         {x | index x = p ^ m} (P.primesOver (𝓞 K)) := by
@@ -106,7 +106,7 @@ private theorem fiber_bound (K : Type) [Field K] [NumberField K] (n : ℕ) :
         (fun _ hx => hm hx) (ideal_inj (p ^ m)) hf).trans (over_bound (K := K) P)⟩
   · have he : {x : Place K × ℕ | index x = n} = ∅ := by
       ext x
-      simp only [Set.mem_setOf_eq, Set.notMem_empty, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.notMem_empty, iff_false]
       exact fun h => hn (h ▸ index_primePower x)
     simp [he]
 

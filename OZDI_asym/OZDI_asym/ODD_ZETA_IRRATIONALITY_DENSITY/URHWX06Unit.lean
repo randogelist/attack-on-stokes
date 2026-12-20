@@ -31,7 +31,8 @@ theorem primeCayley_right {w : ℂ} (hw : ‖w‖ < 1) :
   have hd := disk_denominator hw
   have ha : primeCayley w + 2 = 5 / (1 - w) := by
     unfold primeCayley
-    field_simp [hd] <;> ring
+    field_simp [hd]
+    ring
   have hb : primeCayley w - 3 = w * (primeCayley w + 2) := by
     rw [ha]
     unfold primeCayley

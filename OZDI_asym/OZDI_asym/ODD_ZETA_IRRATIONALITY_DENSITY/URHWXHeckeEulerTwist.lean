@@ -68,9 +68,13 @@ theorem coeff_power {p m : ℕ} (hp : p.Prime) (hm : 0 < m) :
     Complex.ofReal_ne_zero.mpr (Real.log_pos (by exact_mod_cast hp.one_lt)).ne'
   simp only [logCoeff, WX03.Label.coeff, label, localValue, vonMangoldt_apply_pow hm.ne',
     vonMangoldt_apply_prime hp,
-    Nat.cast_pow, map_pow, Real.log_pow, Complex.ofReal_mul, Complex.ofReal_natCast,
+    Nat.cast_pow, Real.log_pow, Complex.ofReal_mul, Complex.ofReal_natCast,
     ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul, div_pow]
   rw [mul_div_mul_right _ _ hl, div_right_comm]
+  have hcast : ((p ^ m : ℕ) : ZMod T.modulus) = (p : ZMod T.modulus) ^ m := Nat.cast_pow p m
+  have hchar : T.character (p ^ m : ℕ) = T.character p ^ m :=
+    (congrArg T.character hcast).trans (map_pow T.character (p : ZMod T.modulus) m)
+  rw [hchar]
 
 theorem coeff_bound {n : ℕ} (hn : n ≠ 0) : ‖T.logCoeff n‖ ≤ 1 := by
   rcases (Nat.one_le_iff_ne_zero.mpr hn).eq_or_lt with he | h

@@ -34,6 +34,8 @@ def atNorm (K : Type) [Field K] [NumberField K] (n : ℕ) : Finset (Place K) :=
 private def tag (k : ℕ) : Place K ↪ Place K × ℕ :=
   ⟨fun v => (v, k), fun _ _ h => congrArg Prod.fst h⟩
 
+private theorem tag_apply (k : ℕ) (v : Place K) : tag k v = (v, k) := rfl
+
 private theorem powers_prime (K : Type) [Field K] [NumberField K] {p : ℕ} (hp : p.Prime) :
     powers K p = (atNorm K p).map (tag 0) := by
   apply Finset.ext
@@ -46,7 +48,7 @@ private theorem powers_prime (K : Type) [Field K] [NumberField K] {p : ℕ} (hp 
     exact ⟨v, mem_atNorm.mpr (by simpa [index] using h), rfl⟩
   · rintro ⟨w, hw, he⟩
     rw [← he]
-    simpa [tag, index] using mem_atNorm.mp hw
+    simpa [tag_apply, index] using mem_atNorm.mp hw
 
 private theorem powers_square (K : Type) [Field K] [NumberField K] {p : ℕ} (hp : p.Prime) :
     powers K (p ^ 2) = (atNorm K (p ^ 2)).map (tag 0) ∪ (atNorm K p).map (tag 1) := by
@@ -62,7 +64,7 @@ private theorem powers_square (K : Type) [Field K] [NumberField K] {p : ℕ} (hp
       exact .inr ⟨v, mem_atNorm.mpr (Nat.pow_left_injective (by decide : 2 ≠ (0 : ℕ)) he), rfl⟩
   · rintro (⟨w, hw, he⟩ | ⟨w, hw, he⟩)
     · rw [← he]
-      simpa [tag, index] using mem_atNorm.mp hw
+      simpa [tag_apply, index] using mem_atNorm.mp hw
     · rw [← he]
       change Ideal.absNorm w.asIdeal ^ 2 = p ^ 2
       rw [mem_atNorm.mp hw]
@@ -76,7 +78,7 @@ def traceTwo (a : Place K → ℂ) (p : ℕ) : ℂ :=
 theorem coeff_prime (a : Place K → ℂ) {p : ℕ} (hp : p.Prime) :
     coeff a p = traceOne a p := by
   rw [coeff, powers_prime K hp, Finset.sum_map]
-  simp [weight, tag, traceOne]
+  simp [weight, tag_apply, traceOne]
 
 theorem coeff_square (a : Place K → ℂ) {p : ℕ} (hp : p.Prime) :
     2 * coeff a (p ^ 2) = traceTwo a p := by
@@ -88,7 +90,7 @@ theorem coeff_square (a : Place K → ℂ) {p : ℕ} (hp : p.Prime) :
   rw [coeff, powers_square K hp, Finset.sum_union hd, Finset.sum_map, Finset.sum_map,
     mul_add, traceTwo]
   apply congrArg₂ (· + ·)
-  · simp [weight, tag]
+  · simp [weight, tag_apply]
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun v _ => ?_
     change 2 * (a v ^ 2 / (((1 : ℕ) : ℂ) + 1)) = a v ^ 2

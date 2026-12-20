@@ -31,7 +31,8 @@ theorem quotient_identity (a b a' b' r : ℂ) (hr : r ≠ 0)
   have hb : b ≠ 0 := by
     intro hz
     simp [hz] at hd
-  field_simp <;> ring
+  field_simp
+  ring
 
 namespace EulerMatch
 

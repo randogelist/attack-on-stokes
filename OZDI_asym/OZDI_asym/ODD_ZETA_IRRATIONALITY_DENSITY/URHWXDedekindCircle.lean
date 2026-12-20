@@ -148,7 +148,7 @@ theorem weighted_sum (hR : 0 < R) (s : Finset ℂ)
       · have hzx : z ≠ x := fun h => hxs (h ▸ hz)
         simpa only [if_neg hzx] using hm z hz
     · rw [he, read_remove hR hx hg hb d hq, hsum q hq, Finset.sum_insert hxs]
-      simp only [if_pos (rfl : x = x)]
+      simp only
       congr 1
       refine Finset.sum_congr rfl fun z hz => ?_
       simp only [if_neg (show z ≠ x from fun h => hxs (h ▸ hz))]

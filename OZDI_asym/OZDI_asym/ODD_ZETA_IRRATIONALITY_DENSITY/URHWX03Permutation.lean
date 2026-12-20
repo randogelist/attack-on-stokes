@@ -100,8 +100,8 @@ private theorem extract {M : ℕ} [NeZero M]
     exact fun hh => hmiss i (mul_inv_eq_one.mp hh)
   have ht : (∑ j, ∑ x, (b j * c) x) = (Fintype.card (ZMod M)ˣ : ℂ) := by
     rw [Finset.sum_eq_single t]
-    · dsimp [c]
-      rw [mul_inv_cancel, MulChar.sum_one_eq_card_units]
+    · have htc : b t * c = 1 := mul_inv_cancel (b t)
+      rw [htc, MulChar.sum_one_eq_card_units]
     · intro j _ hj
       exact MulChar.sum_eq_zero_of_ne_one fun hh => hj (hb (mul_inv_eq_one.mp hh))
     · simp

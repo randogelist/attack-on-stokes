@@ -57,7 +57,8 @@ theorem disk_diff {s : ℂ} (hs : 0 < s.re) : DifferentiableAt ℂ diskCoord s :
 theorem halfPlane_disk {s : ℂ} (hs : 0 < s.re) : halfPlaneCoord (diskCoord s) = s := by
   rw [halfPlaneCoord, div_eq_iff (halfPlane_ne (disk_lt hs)), diskCoord]
   have hn := disk_ne hs
-  field_simp <;> ring
+  field_simp
+  ring
 
 def cutoffDecay (X : ℕ) : ℝ := Real.exp (-(Real.log (X : ℝ)) / 2)
 
@@ -66,7 +67,8 @@ theorem decay_pos (X : ℕ) : 0 < cutoffDecay X := Real.exp_pos _
 theorem decay_tendsto : Tendsto cutoffDecay atTop (𝓝 0) := by
   have h : Tendsto (fun X : ℕ => Real.log (X : ℝ) / 2) atTop atTop :=
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).atTop_div_const (by norm_num)
-  simpa only [cutoffDecay, Function.comp_def, neg_div] using
+  unfold cutoffDecay
+  simpa only [Function.comp_def, neg_div] using
     Real.tendsto_exp_neg_atTop_nhds_zero.comp h
 
 namespace PrimeData
