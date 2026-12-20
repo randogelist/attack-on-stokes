@@ -1,0 +1,225 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RHRedPrimeRoot",
+      "dir": "../rh-red/prime-root",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RHRedWeakPNT",
+      "dir": "../rh-red/weakpnt",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RHRed",
+      "dir": "../rh-red",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RemoteAHVR",
+      "dir": "../LeanCutout/CompilePackets/RemoteAHVR",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AHVRPNT",
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AHVR",
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/AHVR",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "GRH",
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "HVRThree",
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "HVRResolvent",
+      "dir": "../LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "KTheta6N",
+      "dir": "../KTHETA_6N_ZETA5",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimes",
+      "dir": "../attack-on-primes",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "FRONTIER_PRIME",
+      "dir": "../FRONTIER_PRIME",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LanglandsAssembly",
+      "dir": "../langlands-assembly",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnTPC",
+      "dir": "../attack-on-tpc",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "GoldbachConjecture",
+      "dir": "../Goldbach_conjecture",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnHardyLittlewood",
+      "dir": "../attack-on-hardy-littlewood",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "SiegUndHeilConditional",
+      "dir": "../sieg-und-heil",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "TheEndOfRH",
+      "dir": "../The_end_of_rh",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": true
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "OZDIAsym",
+      "dir": "../OZDI_asym",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "IrrationalityOperator",
+      "dir": "../Irrationality-operator",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "Secondgen",
+      "dir": "../secondgen",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "OZDIFixedPairRecovery",
+      "dir": "../OZDI_FIXED_PAIR_RECOVERY",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "PriorityBaseCanonicalIdentities",
+      "dir": "../PriorityBase/CanonicalIdentities",
+      "manifestFile": "lake-manifest.json",
+      "configFile": "lakefile.toml",
+      "inherited": false
+    }
+  ],
+  "name": "LeanerEndpointMap",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

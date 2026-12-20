@@ -1,0 +1,57 @@
+name = "LeanerEndpointMap"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["LeanerEndpointMap"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRedPrimeRoot"
+path = "../rh-red/prime-root"
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[require]]
+name = "RemoteAHVR"
+path = "../LeanCutout/CompilePackets/RemoteAHVR"
+
+[[require]]
+name = "AHVRPNT"
+path = "../LeanCutout/CompilePackets/AHVRPNT"
+
+[[require]]
+name = "GRH"
+path = "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+
+[[require]]
+name = "FRONTIER_PRIME"
+path = "../FRONTIER_PRIME"
+
+[[require]]
+name = "OZDIAsym"
+path = "../OZDI_asym"
+
+[[require]]
+name = "IrrationalityOperator"
+path = "../Irrationality-operator"
+
+[[require]]
+name = "Secondgen"
+path = "../secondgen"
+
+[[require]]
+name = "OZDIFixedPairRecovery"
+path = "../OZDI_FIXED_PAIR_RECOVERY"
+
+[[require]]
+name = "PriorityBaseCanonicalIdentities"
+path = "../PriorityBase/CanonicalIdentities"
+
+[[lean_lib]]
+name = "LeanerEndpointMap"
+roots = ["LeanerEndpointMap.main"]
+globs = ["LeanerEndpointMap.main", "LeanerEndpointMap.Spine.+"]

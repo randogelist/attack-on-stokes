@@ -1,0 +1,469 @@
+{
+  "name": "LeanerEndpointMap",
+  "reviewSource": "1d00263680efaa51603989e2bb7d72ff7a64d24a",
+  "reviewScheduler": "c47fd0c127e678935c23c1b5f9515c8d0f2c0f67",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "target": "+LeanerEndpointMap.main:leanArts",
+  "evidence": "Selection for native checking. Historical references are scoped to the revisions in README.md.",
+  "endpoints": [
+    {
+      "id": "F01",
+      "group": "Frontdoor",
+      "package": "Irrationality-operator",
+      "module": "Frontdoor.ProjectAssembly",
+      "declaration": "NumberTheory.Frontdoor.frontdoor_native",
+      "scope": "For each base b ≥ 2, the nested compact perfect irrational sets realize every dimension in [0,1].",
+      "record": "AT"
+    },
+    {
+      "id": "F02",
+      "group": "Frontdoor",
+      "package": "Irrationality-operator",
+      "module": "Frontdoor.ProjectAssembly",
+      "declaration": "NumberTheory.Frontdoor.native_hausdorffMeasure_critical",
+      "scope": "For 0 < s < 1 and b ≥ 2 the constructed set has positive finite s-dimensional Hausdorff measure.",
+      "record": "ATi"
+    },
+    {
+      "id": "R01",
+      "group": "ZeroLines",
+      "package": "LeanCutout/CompilePackets/AHVRPNT/packages/GRH",
+      "module": "Main",
+      "declaration": "riemannHypothesis",
+      "scope": "Compact dependency. The zeta zero-line statement with trivial zeros and s = 1 excluded.",
+      "record": "CC"
+    },
+    {
+      "id": "R02",
+      "group": "ZeroLines",
+      "package": "LeanCutout/CompilePackets/AHVRPNT/packages/GRH",
+      "module": "Main",
+      "declaration": "LFunction_ne_zero_of_half_lt_re",
+      "scope": "Every character of positive modulus. Re s > 1/2, excluding the principal pole.",
+      "record": "CC"
+    },
+    {
+      "id": "R03",
+      "group": "ZeroLines",
+      "package": "LeanCutout/CompilePackets/AHVRPNT/packages/GRH",
+      "module": "Main",
+      "declaration": "LFunction_eq_zero_re",
+      "scope": "Every Dirichlet character at positive modulus. Every zero in the open critical strip has real part 1/2.",
+      "record": "CC"
+    },
+    {
+      "id": "R04",
+      "group": "ZeroLines",
+      "package": "rh-red",
+      "module": "RHRed.RadialOrbitDirect",
+      "declaration": "RHRed.RadialOrbit.fixedBound",
+      "scope": "One-sided eventual primeError bound for d prime in class 9239 mod 18480, with 0 < ε/6 and ε < 1/100.",
+      "record": "RR"
+    },
+    {
+      "id": "R05",
+      "group": "ZeroLines",
+      "package": "rh-red",
+      "module": "RHRed.RadialOrbitDirect",
+      "declaration": "RHRed.RadialOrbit.closedRH",
+      "scope": "Project application of the fixed bound to the root RiemannHypothesis proposition. Uses compact arithmetic.",
+      "record": "RR"
+    },
+    {
+      "id": "R06",
+      "group": "ZeroLines",
+      "package": "LeanCutout/CompilePackets/RemoteAHVR",
+      "module": "SemiNativeGRH",
+      "declaration": "SemiNativeGRH.factorialProductLower",
+      "scope": "Cyclotomic log-product lower bound at j! for j ≥ 3 with β = 1/2 + 1/(2j).",
+      "record": "AH"
+    },
+    {
+      "id": "R07",
+      "group": "ZeroLines",
+      "package": "LeanCutout/CompilePackets/RemoteAHVR",
+      "module": "SemiNativeGRH",
+      "declaration": "SemiNativeGRH.zeros_on_line",
+      "scope": "All-character Dirichlet zero-line result via the factorial product. Shares compact inputs with the other routes.",
+      "record": "SRC"
+    },
+    {
+      "id": "P01",
+      "group": "PrimeAnalysis",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "module": "AHVRPNTChecks.PriorityBase",
+      "declaration": "PriorityBase.AHVRPNT.principal_reconstruction",
+      "scope": "Continued reconstruction and convergence against compactly supported continuous tests for the conductor-one principal character.",
+      "record": "PR"
+    },
+    {
+      "id": "P02",
+      "group": "PrimeAnalysis",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "module": "AHVRPNTChecks.PrimeHeatPrincipalBridge.main",
+      "declaration": "AHVR.PrimeReconstruction.HeatLink.PRINCIPAL_A21_A28_IFF_RH",
+      "scope": "PrincipalPair ↔ RiemannHypothesis.",
+      "record": "SRC"
+    },
+    {
+      "id": "P03",
+      "group": "PrimeAnalysis",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "module": "AHVRPNTChecks.GP4D.main",
+      "declaration": "AHVR.PrimeReconstruction.GP4D.GP_4D_ZETA_MOMENT",
+      "scope": "For k ≥ 0 and Re s > 1, the conductor-one moment is an iterated four-dimensional Laplacian of the lifted negative logarithmic derivative.",
+      "record": "SRC"
+    },
+    {
+      "id": "P04",
+      "group": "PrimeAnalysis",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "module": "AHVRPNTChecks.GPExceedance.main",
+      "declaration": "AHVR.PrimeReconstruction.GPExceedance.GP_EXCEEDANCE_LIMIT",
+      "scope": "The spatial exceedance statistic tends to the mass of the union of shadow intervals.",
+      "record": "SRC"
+    },
+    {
+      "id": "P05",
+      "group": "PrimeAnalysis",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "module": "AHVRPNTChecks.GPExceedance.main",
+      "declaration": "AHVR.PrimeReconstruction.GPExceedance.GP_EXCEEDANCE_RH_IFF",
+      "scope": "RH ↔ the exceedance statistic tends to zero.",
+      "record": "SRC"
+    },
+    {
+      "id": "P06",
+      "group": "PrimeArithmetic",
+      "package": "rh-red/prime-root",
+      "module": "RHRedPrimeRoot.Spine.Window",
+      "declaration": "RHRedPrimeRoot.fixed_log_root_window",
+      "scope": "For M > 0 divisible by 4, a width H depending only on M works eventually for every fixed A and all k ≥ 2 with M^k ≤ U^A. The root is 1 mod M^k and U < log p ≤ U+H.",
+      "record": "WIN"
+    },
+    {
+      "id": "P07",
+      "group": "PrimeArithmetic",
+      "package": "FRONTIER_PRIME",
+      "module": "FRONTIER_PRIME.ExpandedArithmeticChecks",
+      "declaration": "FrontierPrime.Expanded.E01_through_E08",
+      "scope": "Joint sieve, summability, splitting, degree, discriminant and Euler-product results. No GRH premise in this conjunction.",
+      "record": "FP"
+    },
+    {
+      "id": "P08",
+      "group": "PrimeArithmetic",
+      "package": "FRONTIER_PRIME",
+      "module": "FRONTIER_PRIME.ExpandedAnalysis",
+      "declaration": "FrontierPrime.Expanded.FRONTIER_PRIME_FINAL_OF_E09",
+      "scope": "Conditional. E09_Family supplies E02 and E03 and the implication CX_DedekindGRH → E15_RealTailStatement.",
+      "record": "SRC"
+    },
+    {
+      "id": "T01",
+      "group": "Transcendence",
+      "package": "Irrationality-operator",
+      "module": "FDSP2_HYPERTRANSCENDENCE.main",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.Hyper.ordinary_with_argument",
+      "scope": "The argument and all translated primitive Dirichlet L-derivatives are jointly algebraically independent over ℂ as right-half-plane germs.",
+      "record": "FD"
+    },
+    {
+      "id": "T02",
+      "group": "Transcendence",
+      "package": "Irrationality-operator",
+      "module": "FDSP2_HYPERTRANSCENDENCE.main",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.Hyper.FDSP2_HYPERTRANSCENDENCE_TWIST",
+      "scope": "Given a Twist, admissible code and b ≥ 2, all mixed jets are independent over the ordinary coefficient field.",
+      "record": "FD"
+    },
+    {
+      "id": "T03",
+      "group": "Transcendence",
+      "package": "Irrationality-operator",
+      "module": "FDSP2_HYPERTRANSCENDENCE.main",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.Hyper.FDSP2_CONTINUUM_DILATIONS",
+      "scope": "For an admissible code at b ≥ 2, the untwisted family includes independent derivatives indexed by positive real dilations.",
+      "record": "FD"
+    },
+    {
+      "id": "T04",
+      "group": "Transcendence",
+      "package": "Irrationality-operator",
+      "module": "FDSN_ARITHMETICS.Spine.ArithmeticCriterion",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.FDSNArithmetics.FDSN_ARITHMETICS_PRIME_CRITERION",
+      "scope": "Linear independence of the prime rows over ℂ implies algebraic independence in the Dirichlet convolution algebra.",
+      "record": "SRC"
+    },
+    {
+      "id": "T05",
+      "group": "Transcendence",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ZETA_FRONTIER.main",
+      "declaration": "Secondgen.Admission.ZETA_FRONTIER",
+      "scope": "All ordinary derivatives of all nonnegative even zeta translates are jointly algebraically independent over ℂ(s) as right-half-plane germs.",
+      "record": "ZF"
+    },
+    {
+      "id": "Z01",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.main",
+      "declaration": "Secondgen.Admission.OZDIAsym.OddSpecialisation.jets_independent",
+      "scope": "On every infinite A ⊆ ℕ all derivative and shift sequences are algebraically independent over ℂ(r) modulo finitely many indices.",
+      "record": "ZO"
+    },
+    {
+      "id": "Z02",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.main",
+      "declaration": "Secondgen.Admission.ZETA_FRONTIER_ODD_SPECIALISATION",
+      "scope": "Order-zero odd translates over ℂ(r) on every infinite set generate a domain whose fraction field has transcendence degree ℵ₀.",
+      "record": "ZO"
+    },
+    {
+      "id": "Z03",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ZETA_FRONTIER_ODD_SPECIALISATION.main",
+      "declaration": "Secondgen.Admission.ZETA_FRONTIER_ODD_FINITE_COINCIDENCES",
+      "scope": "A fixed R ∈ ℂ(r) agrees with ζ(2r+3) only finitely often off the poles of R.",
+      "record": "ZO"
+    },
+    {
+      "id": "Z04",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.RationalShift.main",
+      "declaration": "Secondgen.Admission.OZDI_RATIONAL_SHIFT_ON_INFINITE",
+      "scope": "All derivative sequences on any infinite index set over ℚ(r), with a domain and transcendence degree ℵ₀.",
+      "record": "SRC"
+    },
+    {
+      "id": "Z05",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.main",
+      "declaration": "Secondgen.Admission.OZDI_asym",
+      "scope": "Every fixed finite family of nonzero complex polynomial tests eventually clears (r+1)^(−2r) with a common tail.",
+      "record": "ZA"
+    },
+    {
+      "id": "Z06",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.FixedOrderZero",
+      "declaration": "Secondgen.Admission.OZDIAsym.FixedOrderZero.polynomial_leading",
+      "scope": "Each nonzero polynomial in r with jet-test coefficients has a nonzero leading limit after exponential and power normalization.",
+      "record": "ZT"
+    },
+    {
+      "id": "Z07",
+      "group": "OddRay",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.FixedOrderZero",
+      "declaration": "Secondgen.Admission.OZDI_FIXED_ORDER_ZERO_finite",
+      "scope": "Every fixed nonzero polynomial over ℂ[r] in a finite odd-zeta window vanishes only finitely often.",
+      "record": "ZT"
+    },
+    {
+      "id": "D01",
+      "group": "Density",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.DensityOne",
+      "declaration": "Secondgen.Admission.OZDI_Density_One_unconditional",
+      "scope": "Subpower exceptions and density one for the bounded moving box of integer polynomial tests, with the specified margin.",
+      "record": "ZD"
+    },
+    {
+      "id": "D02",
+      "group": "Density",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.FixedOddSharp",
+      "declaration": "Secondgen.Admission.OZDI_FIXED_ODD_DERIVATIVE_DENSITY_SHARP",
+      "scope": "Consecutive derivatives at 3. For n ≥ 20 the height n/2 − 1 works with the prescribed degree cap and margin. The supremum of slopes is 1/2.",
+      "record": "ZS"
+    },
+    {
+      "id": "D03",
+      "group": "Density",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.main",
+      "declaration": "Secondgen.Admission.ODD_ZETA_HEIGHT_OBSTRUCTION",
+      "scope": "A nonzero integer polynomial vanishing at h distinct centered sites ζ(2j+3)−1, j ≥ 1, has height > 2^(h²+4h−1).",
+      "record": "ZH"
+    },
+    {
+      "id": "D04",
+      "group": "Density",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.main",
+      "declaration": "Secondgen.Admission.ODD_ZETA_IRRATIONALITY_DENSITY_ONE_IFF_COVERS",
+      "scope": "Irrationality density one ↔ nonzero integer covers with o(N) missed rational sites and log height o(N²).",
+      "record": "ZH"
+    },
+    {
+      "id": "D05",
+      "group": "Density",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.main",
+      "declaration": "Secondgen.Admission.ODD_ZETA_IRRATIONALITY_COUNT_of_hoffman",
+      "scope": "Conditional. PiOddIndependent → oddIrrCount N = N for every N. The upstream proof is outside this 4.33 import.",
+      "record": "ZH"
+    },
+    {
+      "id": "N01",
+      "group": "Recovery",
+      "package": "OZDI_FIXED_PAIR_RECOVERY",
+      "module": "OZDI_FIXED_PAIR_RECOVERY.main",
+      "declaration": "OZDI.FixedPair.OZDI_FIXED_PAIR_RECOVERY",
+      "scope": "For k ≥ 1 the derivative tails at 2k+1 and −2k generate the complete pair field and the reference field for every pair of cutoffs.",
+      "record": "PAIR"
+    },
+    {
+      "id": "N02",
+      "group": "Recovery",
+      "package": "OZDI_FIXED_PAIR_RECOVERY",
+      "module": "OZDI_FIXED_PAIR_RECOVERY.main",
+      "declaration": "OZDI.FixedPair.three_neg_two",
+      "scope": "Arbitrary finite deletions of the derivative lists at 3 and −2 still allow recovery of every ζ(2j+1), j ≥ 1.",
+      "record": "PAIR"
+    },
+    {
+      "id": "N03",
+      "group": "Recovery",
+      "package": "OZDI_FIXED_PAIR_RECOVERY",
+      "module": "OZDI_FIXED_PAIR_RECOVERY.main",
+      "declaration": "OZDI.FixedPair.finite_block",
+      "scope": "Any fixed finite subset of the reference field is recovered with a common finite derivative cutoff.",
+      "record": "PAIR"
+    },
+    {
+      "id": "N04",
+      "group": "Recovery",
+      "package": "secondgen",
+      "module": "PreLean.Spine.Admission.PAHVRPNT",
+      "declaration": "Secondgen.Admission.exists_pTransform_finite_window",
+      "scope": "Finite-window recovery of the gradient and atomic transform with a uniform error estimate on each closed subdisk.",
+      "record": "SRC"
+    },
+    {
+      "id": "N05",
+      "group": "Recovery",
+      "package": "secondgen",
+      "module": "PreLean.Spine.Admission.PAHVRPNT",
+      "declaration": "Secondgen.Admission.algebraicIndependent_iff_ahvr_finite_inequality",
+      "scope": "Numerical zetaJet independence over ℚ ↔ AHVRFiniteInequality.",
+      "record": "SRC"
+    },
+    {
+      "id": "N06",
+      "group": "Recovery",
+      "package": "secondgen",
+      "module": "PreLean.Spine.Admission.PAHVRPNT",
+      "declaration": "Secondgen.Admission.algebraicIndependent_iff_ahvr_scalar_log_rate",
+      "scope": "Numerical zetaJet independence over ℚ ↔ log(ahvrScalarGrowth n)/n → 0.",
+      "record": "SRC"
+    },
+    {
+      "id": "N07",
+      "group": "Recovery",
+      "package": "OZDI_asym",
+      "module": "OZDI_asym.FixedOrderZero",
+      "declaration": "Secondgen.Admission.OZDI_FIXED_SHIFT_iff_dyadic",
+      "scope": "At fixed r, order-zero independence over ℚ ↔ eventual dyadic separation for each nonzero rational polynomial.",
+      "record": "ZT"
+    },
+    {
+      "id": "S01",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "QuasiFeffermanB.Endpoints.Root",
+      "declaration": "QuasiFeffermanB.QUASI_FEFFERMAN_B_COMPOSED",
+      "scope": "Periodic 3D energy data, ν > 0. Existence and the smooth-tail, energy-equality and restart conclusions at their specified cutoffs.",
+      "record": "QFB"
+    },
+    {
+      "id": "S02",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "XRegular.QFAFromQFB",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_from_qfb_datum",
+      "scope": "Every qualifying periodic path after cutoff admits local whole-space mild approximations on each prescribed ball.",
+      "record": "QFA"
+    },
+    {
+      "id": "S03",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "XRegular.QFAFiniteHorizon",
+      "declaration": "AttackOnStokes.QFAEquivalence3.QFA_finite_horizon",
+      "scope": "For ν,H > 0, sufficiently small H¹ data admit a common finite mild interval extending H beyond cutoff and uniqueness in the stated ball.",
+      "record": "QFA"
+    },
+    {
+      "id": "S04",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "XRegular.QFAEnergyApproximation",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_h1_local",
+      "scope": "Local whole-space mild window for every solenoidal H¹ datum at positive viscosity.",
+      "record": "QFA"
+    },
+    {
+      "id": "S05",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "XRegular.QFAEnergyApproximation",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_energy_approximation",
+      "scope": "Finite-energy data admit arbitrarily close mild approximations on positive windows whose durations may shrink.",
+      "record": "QFA"
+    },
+    {
+      "id": "S06",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "QFASafeH1Restart.Endpoint",
+      "declaration": "MethbokeAddon.QuasiFeffermanA.LerayHopf.exists_safe_h1_restart",
+      "scope": "Safe H¹ restart from a supplied whole-space Leray–Hopf path for nonzero initial data and S,ν > 0.",
+      "record": "PC"
+    },
+    {
+      "id": "S07",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "MethbokeAddon.WeakFouriermanB.WeakFouriermanB",
+      "declaration": "MethbokeAddon.WeakFouriermanB.smooth_datum_maximal_classical_front_exists",
+      "scope": "Smooth admissible periodic data have a maximal classical front, possibly with finite lifetime.",
+      "record": "PC"
+    },
+    {
+      "id": "S08",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "MethbokeAddon.EhrenfestObstruction.EventualEnstrophyBound",
+      "declaration": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound",
+      "scope": "Given a smooth front and an earlier horizon, all sufficiently large canonical cutoffs have uniformly bounded enstrophy there.",
+      "record": "PC"
+    },
+    {
+      "id": "S09",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "MethbokeAddon.QuasiFeffermanA.PhysicalH1SigmaSectors",
+      "declaration": "MethbokeAddon.QuasiFeffermanA.sum_norm_physicalH1SigmaSector_sq",
+      "scope": "The six physical solenoidal H¹ sectors preserve the sum of squared norms.",
+      "record": "PC"
+    },
+    {
+      "id": "S10",
+      "group": "Fluid",
+      "package": "PriorityBase/CanonicalIdentities",
+      "module": "MethbokeAddon.FDSNR3.SchwartzPhase",
+      "declaration": "MethbokeAddon.FDSNR3.phaseSlice_helicalPower",
+      "scope": "The specified odd smooth compactly supported phase preserves each helical power of a real Schwartz field.",
+      "record": "PC"
+    }
+  ]
+}
