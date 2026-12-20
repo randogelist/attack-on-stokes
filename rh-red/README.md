@@ -47,12 +47,17 @@ at [c8d1f915db](https://github.com/randogelist/attack-on-stokes/tree/c8d1f915dbb
 passed on Leaner-02. Its baseline had 144,163,093 compound nodes and its
 candidate had 143,041,786. Both reported the same three standard axioms.
 The estimated saving was 695,210 ERC. The final module took 962 seconds.
-These are reference values for checking the batched build.
+The [batched build](https://github.com/randogelist/test/actions/runs/50560429072)
+at [7a2737a90a](https://github.com/randogelist/attack-on-stokes/tree/7a2737a90af8bd7f2b5e93fc5210c0a6b5876dd7/rh-red)
+reproduced both counts. Its four parallel scans each took 78 seconds.
+The eight rewrite modules took 31 to 85 seconds each and the final
+comparison took 12 seconds.
 
 ## Checkpoints
 
-The entry target `+RHRed:leanArts` measures the mathematical alternatives
-without replaying the old rewrites. The separate `+RHRed.Batched:leanArts`
+The entry target `+RHRed:leanArts` reuses discovery and the four scans to
+measure mathematical alternatives without replaying the old rewrites.
+The separate `+RHRed.Batched:leanArts`
 target retains the following checkpoints.
 
 | Module | Work |

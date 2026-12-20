@@ -276,7 +276,7 @@ The cost of proving an implication's hypothesis is still outstanding. -/
 def compareRoutes (root : Name) (routes : List Name) (via direct : Name) : CoreM Unit := do
   let env ← getEnv
   checkAxioms root
-  let base ← scan env root {}
+  let base ← scan env root (← restoredGraph env)
   reportSize "closed baseline" base
   let mut cache := base.graph
   for route in routes ++ [via, direct] do
