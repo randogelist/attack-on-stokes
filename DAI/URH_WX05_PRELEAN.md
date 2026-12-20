@@ -1,6 +1,6 @@
 # WX-05 / WX-I05 · Motivic readouts from prime powers and a strip test for reflection
 
-**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [source map](URH_WX05_PRELEAN_PREFIX.txt) distinguishes the later PreLean work on compact recovery and the full reading. Both selected-family obligations remain open.**
+**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [compact recovery extension](URH_WX05_PRELEAN_PREFIX.txt) passed at `46b0812e33`. The growth extension is separate. Both selected-family obligations remain open.**
 
 For a fixed selected object, the construction below derives both readings, the divisor and the gap from a right-half-plane realization. It uses two evaluations of a finite approximation to the logarithmic derivative, one on each side of the critical line. Their difference detects the zeros on the line with their actual orders. A separate disk calculation recovers the full reading, including every off-line zero.
 
@@ -430,7 +430,7 @@ The [task guide at f2aabf963](https://github.com/randogelist/attack-on-stokes/bl
 
 The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. The [original root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) keep their explicit supplier arguments.
 
-The [compact recovery draft](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [Euler entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) accepts the disk limit directly.
+The [compact recovery proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [Euler entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) accepts the disk limit directly. [Worker 1](URH_WX_NATIVE.md) checked it via `URHWXPreleanCheck` at `46b0812e33`.
 
 The [growth entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05GrowthCheck.lean) derives the disk limit from the upper bound in §4. The [cleared-product argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Products.lean) also transfers it from individual factors as in §6. The [two limiting readings](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Growth.lean) are independent of the valid model chosen. The sparse estimate remains separate. For the actual selected objects with a strip zero we still need the two matches and growth or another justification of the disk identity. The gamma and strip estimates producing growth and the Artin realization remain on paper. The growth extension is uncompiled PreLean.
 

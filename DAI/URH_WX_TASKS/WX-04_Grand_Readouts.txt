@@ -65,7 +65,7 @@ the pointwise order bound from section 1 to the required circle bounds.
 selected_h4_of_growth adds TestMatch for the selected statistic.
 selected_growth_budget_iff gives the WX-06 comparison and
 selected_root_of_growth retains the other six hypotheses.
-This source is uncompiled. The selected realization remains open.
+Worker 1 checked URHWXGrandCounts at 46b0812e33. The selected realization remains open.
 
 PreLean from completed Euler products
 -------------------------------------

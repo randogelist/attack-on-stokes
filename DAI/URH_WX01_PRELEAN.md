@@ -7,7 +7,7 @@ passed the joint check at `ea608b24f7`. The [BX-15 grid tests](#grid-tests-for-w
 passed the joint check at `a776f38708`. The new [finite local degree test](#full-strip-from-finite-local-degree)
 extends the [Euler comparisons](#comparing-euler-logarithms-at-primes)
 and [number-field place tests](#number-field-place-tests). The degree
-modules are uncompiled pre-Lean source.
+modules passed the joint check at `46b0812e33`.
 The [PreLean prefix](URH_WX01_PRELEAN_PREFIX.txt) maps all 29 modules
 to their entry points and recorded checks.
 
@@ -132,7 +132,7 @@ retaining `h2` through `h7`.
 
 ## Comparing Euler logarithms at primes
 
-**Uncompiled pre-Lean.** Import
+**[Worker 1](URH_WX_NATIVE.md) checked these modules via `URHWXPreleanCheck` at `46b0812e33`.** Import
 [`OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWXHeckeEulerCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeEulerCheck.lean)
 for these six modules. The comparison uses coefficients of the
 **logarithm** of a standard value. In particular, the coefficient at
@@ -231,7 +231,7 @@ applications constructs the selected arithmetic data.
 
 ## Number-field place tests
 
-**Uncompiled pre-Lean source.** Import
+**[Worker 1](URH_WX_NATIVE.md) checked these place tests at `46b0812e33`.** Import
 [`URHWXHeckePlaceCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckePlaceCheck.lean)
 for all six modules. The [joint pre-Lean entry point](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean)
 includes the previous Euler comparisons through this import.
@@ -321,7 +321,7 @@ Grand mark implications remain open.
 
 ## Full strip from finite local degree
 
-**Uncompiled pre-Lean source.** [`URHWXHeckeNewtonCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonCheck.lean)
+**[Worker 1](URH_WX_NATIVE.md) checked these degree tests at `46b0812e33`.** [`URHWXHeckeNewtonCheck`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeNewtonCheck.lean)
 imports the six new modules and the earlier place tests.
 `selected_newton_cover` takes a `NewtonImage` for each selected Hecke
 value. It returns a Grand mark at the original zero throughout the strip.

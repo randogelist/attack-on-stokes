@@ -5,7 +5,8 @@ Status     Both rows remain OPEN.
 Original   Native work pass for URHWX03Check at 94bebf100d.
 Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
-Extensions URHWX03ConductorCheck and URHWX03PowerCheck are uncompiled PreLean.
+Extension  Worker 1 checked URHWX03ConductorCheck via URHWXPreleanCheck at 46b0812e33.
+           URHWX03PowerCheck is separate prepared source.
 Latest     URHWX03ClassificationCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
@@ -185,13 +186,13 @@ The original receipt covers only the five modules at its recorded
 revision. The joint check at a776f38708 also covers the six cyclotomic
 modules. The later conductor extension is separate.
 
-Conductor and individual labels, uncompiled
--------------------------------------------
+Conductor and individual labels
+-------------------------------
 
   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03ConductorCheck:leanArts
 
 Sections 8 and 9 of the paper give the arguments. These seven files
-have a separate check target. No worker result is claimed here.
+have a separate check target. The joint check included this target.
 
   URHWX03Labels.lean         Label.Full checks the primes at the
     original modulus. Label.eulerLog gives the normalized series.

@@ -38,7 +38,7 @@ goal OutsideLevels H concerns objects without a singleton or complete
 level. remainingProduct takes that goal at the selected type. A match
 to one imprimitive character gives only the zero transfer on its own.
 
-Sections 8–9 and URHWX03ConductorCheck add uncompiled source.
+Worker 1 checked URHWX03ConductorCheck for sections 8–9 at 46b0812e33.
 If every object has a Dirichlet presentation M, test M.Ready L at
 the labelled conductor. Failure rules out every full cyclotomic
 target for that object. The remaining literal task is M.OtherFields.

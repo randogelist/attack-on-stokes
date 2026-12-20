@@ -1,6 +1,6 @@
 # WX-06 / WX-I06 · From two scalar prime sums to the Grand bound
 
-**PreLean pass 3, source only.** [Register revision 7, §§44 and 52–54](URH_CONDITIONAL_CLOSURE_B-TIER.txt) motivates a sufficient test at every integer cutoff. The [check target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean) connects it to both the original WX-06 budget and the selected URH root. This pass has no Worker 1 receipt.
+**PreLean pass 3.** [Register revision 7, §§44 and 52–54](URH_CONDITIONAL_CLOSURE_B-TIER.txt) motivates a sufficient test at every integer cutoff. The [check target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX06ProbeCheck.lean) connects it to both the original WX-06 budget and the selected URH root. [Worker 1](URH_WX_NATIVE.md) checked the conditional implications via `URHWXPreleanCheck` at `46b0812e33`.
 
 The main simplification is to sample the centered error at the integers twice. The first sampling makes the two Abel identities finite. The second gives a shifted L-series of the same error. Its absolute convergence supplies the analytic coefficient of a first-order ODE. Both sampling errors need estimates. Sections 3 and 4 below give these estimates on paper under the register's arithmetic hypotheses.
 

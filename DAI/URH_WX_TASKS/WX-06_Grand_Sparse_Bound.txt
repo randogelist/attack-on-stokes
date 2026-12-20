@@ -19,7 +19,7 @@ remaining g and each M that arbitrarily large X have at most one
 root w of (E g).poly X satisfying both ‖w‖ ≤ M and d(X)|Re w| > 1.
 Here d(X) = floor(sqrt(log X)). With a matched completion and local
 Euler identity this test is equivalent to the Grand line law.
-URHWX06FiniteCheck is a separate, uncompiled PreLean target.
+Worker 1 checked URHWX06FiniteCheck via URHWXPreleanCheck at 46b0812e33.
 
 A third route uses the two discrete sums D+ and D- in section 2 of
 DAI/URH_WX06_PROBES_PRELEAN.md. For each residual datum prove the
@@ -27,7 +27,7 @@ subpower bounds at all large integer cutoffs and justify the same
 centered main term in the sampled Mellin identity. A matched arithmetic
 conjugate can supply the second bound. URHWX06ProbeCheck prepares
 selected_grand_sparse_of_probes with the original h6 quantifiers.
-This pass is source only.
+The same joint check covered URHWX06ProbeCheck.
 
 Pass 4 treats one even reading at the MellinMatch interface and a
 separate direct route for finite poles. See DAI/URH_WX06_EVEN_PRELEAN.md.

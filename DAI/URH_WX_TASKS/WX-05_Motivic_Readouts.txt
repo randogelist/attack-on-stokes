@@ -40,6 +40,7 @@ passes h5 and retains h7 on these same sequences. selected_h7_iff
 shows that the choice of valid model leaves this obligation unchanged.
 
 WX05.selected_readout_of_euler still accepts the disk limit directly.
+Worker 1 checked this application via URHWXPreleanCheck at 46b0812e33.
 For signed products, Completion.diskLimit_of_signed derives this limit
 from a cleared product identity and the formulas for the factors.
 The growth and signed-product derivations are uncompiled PreLean.
@@ -147,7 +148,7 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX05Check.lean  Conditional root applications and axiom reports
   URHWX05Recovery.lean  General critical trace and the odd tests
   URHWX05Cauchy.lean  EulerMatch.all_compact and selected_readout_of_euler
-  URHWX05EulerCheck.lean  selected_root_of_euler and pending probes
+  URHWX05EulerCheck.lean  selected_root_of_euler and probes
   URHWX05DiskEstimate.lean  CircleGrowth and diskLimit_of_growth
   URHWX05Products.lean  FullFormula.cancel and diskLimit_of_signed
   URHWX05Twist.lean  Effect of a quadratic unit on the full reading

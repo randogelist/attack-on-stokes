@@ -7,10 +7,10 @@ many strip values at each refinement. The independent
 [Euler construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekind.lean)
 in §6 gives a sufficient arithmetic input from real samples.
 Section 8 splits the grid test into a cyclotomic sequence and the
-remaining boxes. Its four source files are uncompiled PreLean.
+remaining boxes. Worker 1 checked all four modules at `46b0812e33`.
 Section 9 gives a single sequence covering all represented fields, with
-finitely many exact circle integrals per stage. That source is also
-uncompiled PreLean.
+finitely many exact circle integrals per stage. The [same run](URH_WX_NATIVE.md)
+checked all six modules for §9.
 Section 10 gives a finite test for standards known to come from
 ordinary ideal-class characters. It uses a strict inequality at a
 field-dependent cutoff. Its seven modules are uncompiled PreLean.
@@ -589,7 +589,7 @@ no such lists. [Worker 1](https://github.com/randogelist/test/actions/runs/50554
 
 ## 8. Separate the primitive Dirichlet zeros
 
-**PreLean only.** The new declarations are in `WX02.Tower`. Write $T_n$
+The declarations are in `WX02.Tower`. Write $T_n$
 for the literal Dedekind continuation of the cyclotomic field of level
 $n!$ from [WX-03](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Cyclotomic.lean). Call a point of $S$
 *shared* if at least one primitive Dirichlet $L$-function vanishes there.
@@ -700,7 +700,7 @@ and motivic order cases still explicit.
 **Open.** For the fixed selected general Hecke family, both the diagonal
 estimates and the remaining box estimates still need suppliers.
 `diagonal_family` checks the construction on the auxiliary cyclotomic
-family alone. No native check is claimed for §8.
+family alone. The [joint check](URH_WX_NATIVE.md) included `URHWXDedekindSplit`.
 
 ## 9. One sequence of finite circle tests for all represented fields
 
@@ -795,7 +795,7 @@ $G(z)=z$ pass for every $d$, including $d=0$. For $P(z)=(z-1)(z+1)$
 and $G(z)=z$, the two target readings are 0 and 2. The constant
 moment alone misses the failure at both zeros.
 
-| Uncompiled PreLean source | Main declarations |
+| Lean source | Main declarations |
 |---|---|
 | [URHWXDedekindEnumeration.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindEnumeration.lean) | `Prefix.counts_eq`, `continuation_eq` and `entry_spec` |
 | [URHWXDedekindPrefix.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindPrefix.lean) | `Prefix.persists` and `grids_iff` apply (6) to one product on one box per stage |
@@ -812,7 +812,7 @@ contracts unchanged. `selected_shared_of_moments` retains the Hecke
 to Grand cover, remaining WX-03 lists, Grand reflection and image,
 and motivic order cases. `trivial_moments` applies to the separate
 literal sector. Finding the actual selected lists and proving (8)
-remains open. No worker result is claimed for §9.
+remains open. The [joint check](URH_WX_NATIVE.md) included `URHWXDedekindContour`.
 
 ## 10. Identify the trivial class character at the Minkowski cutoff
 

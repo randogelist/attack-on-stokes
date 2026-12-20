@@ -2,7 +2,8 @@ URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 ========================================================
 
 Status     Worker 1 checked steps 1–10 via URHWXCheck at a776f38708.
-           Steps 11–32 are PreLean only. Both suppliers remain open.
+           Steps 11–20 passed via URHWXPreleanCheck at 46b0812e33.
+           Steps 21–32 are separate. Both suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
 Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, retained H-05 and §31
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -325,8 +326,8 @@ Module order and checks
    selected_readout_of_euler. Uses steps 8, 16 and 18.
 
 20. URHWX05EulerCheck.lean
-   selected_root_of_euler and pending #check and #print axioms commands.
-   Imports steps 10 and 19. The future target in package OZDI_asym is
+   selected_root_of_euler and the #check and #print axioms commands.
+   Imports steps 10 and 19. The target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05EulerCheck:leanArts
 
 21. URHWX05Symmetry.lean
@@ -380,10 +381,9 @@ Evidence boundary
 Worker 1 built the joint target importing URHWX05Check at a776f38708.
 See DAI/URH_WX_NATIVE.md for the request, job and axiom reports.
 
-Steps 11–32 are uncompiled PreLean source. The growth target is
-separate from URHWXPreleanCheck at 805c3feae, which imports step 20.
-No execution, worker receipt or axiom output is claimed for step 32.
-Inspect the explicit arguments as well as any future axiom output.
+Worker 1 checked steps 11–20 via URHWXPreleanCheck at 46b0812e33.
+The separate growth target in steps 21–32 is outside that build.
+Inspect the explicit arguments as well as the axiom output.
 RHAX00_FAMILY_DATA selects a family without providing the two matches.
 Deriving the growth bound from the gamma and strip estimates and
 realizing the Artin factors of §6 remain paper arguments. None of

@@ -22,7 +22,7 @@ data. [Worker 1](https://github.com/randogelist/test/actions/runs/50552969899/jo
 derives the product for complete Dirichlet levels. It separates the literal
 product and pointwise cover applications of [revision 5](URH_CONDITIONAL_CLOSURE_B-TIER.txt).
 
-**Sections 8–9 add uncompiled source.** The [conductor target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean)
+**[Worker 1](URH_WX_NATIVE.md) checked the Lean modules for §§8–9 via `URHWXPreleanCheck` at `46b0812e33`.** The [conductor target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ConductorCheck.lean)
 asks for an individual Dirichlet presentation of each object. With this
 input, test a literal full cyclotomic product at just the object's
 conductor. The seven-field record alone needs no selected companions.

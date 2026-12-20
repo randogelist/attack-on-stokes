@@ -1,7 +1,8 @@
 URH   /   WX-06 and WX-I06   /   Grand PreLean prefix
 ======================================================
 
-Status    First target passed at 94d15bd5d9. Targets 2–4 are PreLean drafts.
+Status    First target passed at 94d15bd5d9. Targets 2 and 3 passed via URHWXPreleanCheck at 46b0812e33.
+          Target 4 is separate prepared source.
           Both supplier tasks remain open.
 Scope     Revision 4 of DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, §§27–31
 Register  7a248894a0f8f9510a6cdbe0f7adc6efd41dff05
@@ -195,7 +196,7 @@ selected object is certified here. The seven active rows remain open.
 Second PreLean pass    Finite polynomial counts
 ---------------------------------------------
 
-Status    Prepared Lean source. Static inspection only.
+Status    Worker 1 checked URHWX06FiniteCheck via URHWXPreleanCheck at 46b0812e33.
 WX-04     URHWXGrandClusters and its imports at fa7a1d3028ed589d652cc494e73127e2155a3b0b
 WX-05     URHWX05Orders at b33acc99bf2cf0886bdb15a6831636f1317567f3
 Target    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX06FiniteCheck:leanArts
@@ -249,7 +250,8 @@ the native receipt above attached to URHWX06Check only.
 Third PreLean pass    Two fixed scalar prime readings
 -----------------------------------------------------
 
-Source only. No native build or axiom output for this target.
+Worker 1 checked URHWX06ProbeCheck via URHWXPreleanCheck at 46b0812e33.
+See DAI/URH_WX_NATIVE.md for both extensions.
 Register revision 7, sections 44 and 52–54. See the paper argument in
 DAI/URH_WX06_PROBES_PRELEAN.md and the exact definitions in the sources.
 
@@ -259,7 +261,7 @@ The 13 new modules provide 21 type queries and 50 axiom queries across
 the sources, covering the 49 public theorems and GrandImage.of_probes.
 The imports also include earlier modules with their own queries.
 These are counts of source commands. Inspect explicit assumptions as
-well as the axiom output when this target goes through Worker 1.
+well as the axiom output in the Worker 1 log.
 
   URHWX06Abel          Moving width and ordinary prefix sums have
                        equivalent subpower bounds.

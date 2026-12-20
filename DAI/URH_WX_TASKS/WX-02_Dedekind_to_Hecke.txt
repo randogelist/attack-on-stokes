@@ -37,8 +37,8 @@ the same products with the BX-15 grids.
 
 WX02.Prefix.selected_moment_h2 takes Moments F.hecke. A countable
 subset of actual labels suffices if the cover holds. Proving the
-selected moment identities remains open. The six section 9 modules
-are uncompiled PreLean.
+selected moment identities remains open. Worker 1 checked the six section 9
+modules via URHWXPreleanCheck at 46b0812e33.
 
 Section 8 of the note gives WX02.Tower.reduced_iff. For the selected
 general Hecke family, selected_reduced_h2 takes two inputs. Diagonal
@@ -52,7 +52,7 @@ One factorial level covering all strip zeros of d removes d from the
 second test. This applies to full cyclotomic fields, degree-one fields
 and products with a cleared BX-16 identity. The alternative Checks
 allows a coefficient test or the box tests for each given continuation.
-All four section 8 modules are uncompiled PreLean.
+The same joint check covered all four section 8 modules.
 
 BX-15, section 34.1. WX02.grid_iff_cover and eventual_grid_iff_cover
 give the two equivalent grid criteria. For each d and box fix one finite

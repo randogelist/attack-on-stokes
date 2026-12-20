@@ -53,18 +53,18 @@ Pre-Lean URHWXHeckeEulerCheck imports the six modules for comparison
 of Euler logarithms. WX01.selected_cofinal_euler_cover uses increasing
 exponent cutoffs. WX01.selected_euler_cover also accepts primes and
 squares with reflection. WX01.selected_residual_euler_cover separates
-the primitive translates. The new modules are uncompiled.
+the primitive translates. Worker 1 checked the six modules at 46b0812e33.
 
 Pre-Lean URHWXHeckePlaceCheck imports the six number-field place modules.
 WX01.selected_place_cover G h takes a PlaceImage for each selected
 object. WX01.selected_residual_place_cover accepts the place test or
-cofinal Euler comparisons outside the primitive translates. The new
-place modules are uncompiled. See DAI/URH_WX01_PRELEAN.md.
+cofinal Euler comparisons outside the primitive translates. The same check
+covered all six place modules. See DAI/URH_WX01_PRELEAN.md.
 
 Pre-Lean URHWXHeckeNewtonCheck imports six finite local degree modules.
 WX01.selected_newton_cover takes a NewtonImage for every selected
 object. WX01.selected_residual_newton_cover separates the primitive
-translates. Neither cover needs reflection. The new source is uncompiled.
+translates. Neither cover needs reflection. Worker 1 checked this extension at 46b0812e33.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic

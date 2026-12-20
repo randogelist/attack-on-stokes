@@ -332,7 +332,8 @@ printed_declarations locate individual reports at their source pins.
   L339  selected_joint_orders
 
 These receipts apply only to their pinned targets and revisions.
-Steps 12–29 are outside those receipts. Treat the extensions here
-as PreLean. No new native check or axiom output is claimed.
+The later URHWXPreleanCheck at 46b0812e33 includes steps 12–29.
+See Worker 1 job 156014584542 in DAI/URH_WX_NATIVE.md. The three
+WX-01 order reports in the joint target include RHAX00_FAMILY_DATA.
 RHAX00_FAMILY_DATA fixes the selected families. It supplies no
 arithmetic identification, comparison or Grand witness for WX-01.

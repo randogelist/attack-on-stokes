@@ -27,6 +27,7 @@ The request and job links require access to the private scheduler.
 | `URHWXCheck` | [`ea608b24f7`](https://github.com/randogelist/attack-on-stokes/commit/ea608b24f7f295b7d35d9df117e6f6d24b82af10) | [Request](https://github.com/randogelist/test/blob/85d582f2bd011d9b0d13e26cba6af2302ef860d3/requests/dai-anchors-wxcheck-ea608b24f7-e01.json) · [Job 155991068104](https://github.com/randogelist/test/actions/runs/50554578784/job/155991068104) | 53 | 28 |
 | `URHWXCheck` | [`a776f38708`](https://github.com/randogelist/attack-on-stokes/commit/a776f38708fcbc7af2b242e2c8ff6b0be746b481) | [Request](https://github.com/randogelist/test/blob/cb473317914306c40d201179d783b1e1cea97530/requests/dai-anchors-wxcheck-a776f38708-e01.json) · [Job 155997603299](https://github.com/randogelist/test/actions/runs/50556673431/job/155997603299) | 6 | 12 |
 | `URHWXGrandEstimates` | [`b488944bc3`](https://github.com/randogelist/attack-on-stokes/commit/b488944bc3ced61f180c2c0287f80e287c5813ac) | [Request](https://github.com/randogelist/test/blob/5ebbb43ac8a09df3e35064bb97092469505f04fb/requests/dai-anchors-wxgrandestimates-b488944bc3-e01.json) · [Job 156003396182](https://github.com/randogelist/test/actions/runs/50558490022/job/156003396182) | 14 | 4 |
+| `URHWXPreleanCheck` | [`46b0812e33`](https://github.com/randogelist/attack-on-stokes/commit/46b0812e33fff5675babe7517092fe90aee802da) | [Request](https://github.com/randogelist/test/blob/bf18273614e8a2c5bd7c3c8c28347c382fa4334d/requests/dai-anchors-wxprelean-46b0812e33-e01.json) · [Job 156014584542](https://github.com/randogelist/test/actions/runs/50562018634/job/156014584542) | 53 | 21 |
 
 The WX-06 rebuild after removing an unused tactic reproduced all 34 reports.
 The WX-01 rebuild after simplifying local instances reproduced all 14 reports.
@@ -57,6 +58,32 @@ The joint check at `a776f38708` and the separate WX-04 estimate check at
 the proof fixes. Their import graphs contain 156 and 121 URH modules
 respectively, with 114 in common. Later extensions are outside these
 two checks.
+
+## WX-01 through WX-06 extensions
+
+The [joint target](https://github.com/randogelist/attack-on-stokes/blob/46b0812e33fff5675babe7517092fe90aee802da/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXPreleanCheck.lean)
+at `46b0812e33` covers all 225 URH module names present at
+[`30d1f76f72`](https://github.com/randogelist/attack-on-stokes/commit/30d1f76f72e6602d1ff52fd195bc37747cfc507a).
+That includes the previous 163 and 62 more. Twelve later WX-01 place and
+Newton modules and the joint target itself bring the graph to 238.
+Worker 1 reused cached dependencies. The other 62 URH modules present
+at `46b0812e33` were outside the graph.
+
+The imports check the WX-01 Hecke comparisons, WX-02 circle moments,
+WX-03 conductor and label tests, WX-04 root counts, WX-05 compact recovery
+and WX-06 finite windows and scalar probes. All ten applications printed
+by the joint target include `RHAX00_FAMILY_DATA`. None of the 74 reports
+in that build lists `sorryAx`. The hypotheses still include the relevant
+arithmetic comparisons, growth assumptions or probe matches.
+
+The five earlier jobs failed during compilation. The logs at
+[`805c3feae4`](https://github.com/randogelist/test/actions/runs/50559456334/job/156006512434) and
+[`b21a1953d9`](https://github.com/randogelist/test/actions/runs/50560094117/job/156008516615)
+include the initial errors and the first repairs. The retries at
+[`a895aae5bc`](https://github.com/randogelist/test/actions/runs/50560502456/job/156009805356),
+[`6e88823fff`](https://github.com/randogelist/test/actions/runs/50561080792/job/156011623984) and
+[`9a0aab8a82`](https://github.com/randogelist/test/actions/runs/50561540083/job/156013098021)
+trace the remaining Abel kernel, compactness, reflection and probe fixes.
 
 ## What the checks establish
 
