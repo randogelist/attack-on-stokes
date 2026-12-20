@@ -31,7 +31,11 @@ private theorem first_trial (q : Fin d → ℝ) :
     rw [hc, Complex.norm_real, Real.norm_eq_abs, sq_abs]
   · have he : d = 0 := Nat.eq_zero_of_not_pos hd
     subst d
-    exact ⟨0, by simp [trialCoeff], by simp⟩
+    refine ⟨0, ?_, by simp⟩
+    have hz : (∑ i : Fin 0, (q i : ℂ) * shiftCoeff baseCoeff i.val 0) = 0 :=
+      Finset.sum_eq_zero fun i _ => Fin.elim0 i
+    rw [trialCoeff, hz]
+    simp
 
 theorem finiteCost_floor (ha : BaseBound A) (hab : A ≤ B) (q : Fin d → ℝ) (L : ℕ) :
     (B-A) / (1 + (B-A)) ≤ finiteCost B q L := by

@@ -73,7 +73,6 @@ private theorem scalar_integral_aux (N : ℕ) (hN : 1 ≤ N) :
   | base =>
     constructor
     · rw [Nat.cast_one]
-      exact IntervalIntegrable.refl
     · rw [Nat.factorial_one, Nat.cast_one, intervalIntegral.integral_same, Real.log_one]
       norm_num [harmonic]
   | succ n hn ih =>
