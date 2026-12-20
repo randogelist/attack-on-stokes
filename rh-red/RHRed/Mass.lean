@@ -34,7 +34,8 @@ theorem bounded_mass :
           (by positivity)) (by norm_num)
       _ = R H := by
         dsimp [R]
-        field_simp <;> ring
+        field_simp
+        ring
   -- This estimate also handles the initial box, since Re(z + 1) ≥ 1.
   have shell (H : ℝ) (hH : 1 ≤ H) (s : Finset ℂ)
       (hs : ∀ z ∈ s, z ∈ zeros (8 * H)) (hd : ∀ z ∈ s, H ≤ ‖z + 1‖) :

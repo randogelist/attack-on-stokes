@@ -75,7 +75,7 @@ theorem primeSquareLower : PrimeSquareLower := by
       rw [primeSum_integral _ (by norm_num)]
       simp
     rw [Nat.cast_one, one_pow, one_pow, mul_one]
-    linarith
+    exact (sub_nonpos.mpr ((by norm_num : (1 : ℝ) / 2 ≤ 1).trans hB)).trans hpos
   have hn2 : 4 ≤ n^2 := by
     have h2 : 2 ≤ n := by omega
     exact Nat.pow_le_pow_left h2 2
