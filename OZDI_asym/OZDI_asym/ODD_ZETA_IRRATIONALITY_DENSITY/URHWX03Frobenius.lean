@@ -14,7 +14,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Abelian
 
-open NumberField Ideal MulAction Cyclotomic IsCyclotomicExtension.Rat
+open NumberField Ideal MulAction WX03.Cyclotomic IsCyclotomicExtension.Rat
 open scoped Classical Pointwise
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
@@ -44,7 +44,7 @@ set_option backward.isDefEq.respectTransparency false in
 private theorem action_mod (σ : Gal(K/ℚ)) (l : ℕ)
     (h : ∀ x : 𝓞 K, Ideal.Quotient.mk P (σ • x) = Ideal.Quotient.mk P x ^ l) :
     (reduce n K p σ).val = (l : ZMod (primeFree n p)) := by
-  letI : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
+  let _ : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
   have hζ := IsCyclotomicExtension.zeta_spec n ℚ K
   let ξ := hζ.toInteger ^ (p.val ^ n.factorization p.val)
   have hξ : IsPrimitiveRoot ξ (primeFree n p) :=
@@ -61,8 +61,8 @@ private theorem action_mod (σ : Gal(K/ℚ)) (l : ℕ)
   exact he
 
 theorem inertia_eq : P.inertia Gal(K/ℚ) = (reduce n K p).ker := by
-  letI : IsAbelianGalois ℚ K := IsCyclotomicExtension.isAbelianGalois {n} ℚ K
-  letI : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
+  let _ : IsAbelianGalois ℚ K := IsCyclotomicExtension.isAbelianGalois {n} ℚ K
+  let _ : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
   have hle : P.inertia Gal(K/ℚ) ≤ (reduce n K p).ker := by
     intro σ hσ
     apply MonoidHom.mem_ker.mpr
@@ -97,14 +97,15 @@ private theorem stabilizer_le :
     unfold below at hi hx
     rwa [hx, Int.card_ideal_quot] at hi
   refine ⟨(i : ℤ), ?_⟩
+  change frobUnit n p ^ (i : ℤ) = reduce n K p σ
   rw [zpow_natCast]
   apply Units.ext
   rw [Units.val_pow_eq_pow_val, frobUnit, ZMod.coe_unitOfCoprime, h, Nat.cast_pow]
 
 theorem decomposition_eq :
     stabilizer Gal(K/ℚ) P = (Subgroup.zpowers (frobUnit n p)).comap (reduce n K p) := by
-  letI : IsAbelianGalois ℚ K := IsCyclotomicExtension.isAbelianGalois {n} ℚ K
-  letI : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
+  let _ : IsAbelianGalois ℚ K := IsCyclotomicExtension.isAbelianGalois {n} ℚ K
+  let _ : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
   by_contra hn
   apply (Subgroup.index_strictAnti (lt_of_le_of_ne (stabilizer_le n K p P) hn)).ne
   rw [Subgroup.index_comap_of_surjective _ (reduce_surjective n K p), (top_indices K p P).2]

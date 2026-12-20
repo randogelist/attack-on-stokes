@@ -82,7 +82,7 @@ theorem centered_diff : Differentiable ℂ A.centered := by
 
 theorem centered_marks (s : ℂ) : Z s ↔ A.centered (center s) = 0 := by
   have he : (1/2 : ℂ) + center s = s := by
-    apply Complex.ext <;> norm_num [center] <;> ring
+    apply Complex.ext <;> norm_num [center]
   rw [A.marks, centered, he, div_eq_zero_iff, or_iff_left A.at_three]
 
 theorem centered_strip (z : ℂ) (hz : A.centered z = 0) : z.re ≤ 1/2 := by
@@ -105,7 +105,7 @@ theorem centered_equation : FunctionalEquation A.centered := by
   have ha := A.at_three
   have hc : star (A.value 3) ≠ 0 := star_ne_zero.mpr ha
   rw [centered, centered, hm, he, star_div₀]
-  field_simp <;> ring
+  field_simp
 
 def completion : Completion Z where
   H := A.centered

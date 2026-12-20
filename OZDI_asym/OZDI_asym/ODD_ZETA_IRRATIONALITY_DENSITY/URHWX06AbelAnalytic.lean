@@ -72,7 +72,7 @@ theorem SquareRootError.abel_analytic (he : SquareRootError E) (h0 : E 0 = 0) :
   let U := {s : ℂ | a < s.re} ∩ {s : ℂ | ‖s‖ < R}
   have ho : IsOpen U := (isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt continuous_norm continuous_const)
-  have hzU : z ∈ U := ⟨haz, lt_add_one _⟩
+  have hzU : z ∈ U := ⟨haz, lt_add_one ‖z‖⟩
   obtain ⟨u, hu, hb⟩ := abel_majorant he h0 ha R
   have hd : DifferentiableOn ℂ (abelTransform E) U :=
     Complex.differentiableOn_tsum_of_summable_norm (F := abelTerm E) hu

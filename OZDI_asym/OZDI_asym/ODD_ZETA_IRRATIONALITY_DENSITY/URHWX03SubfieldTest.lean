@@ -92,7 +92,7 @@ theorem forced (h : SubgroupList H L X k) :
   have hd : (M.label L).core.modulus ∣ n := by
     rw [hc]
     exact x.val.conductor_dvd_level
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   have hm : changeLevel hd (M.label L).core.character ∈ X := by
     have hx' : changeLevel hd (M.label L).core.character = x.val := by
       apply Cyclotomic.factor_injective n

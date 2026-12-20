@@ -46,7 +46,7 @@ theorem level_forces_top (x : X) (hx : x.val.IsPrimitive)
   have hd : ((model X).label x).core.modulus = n := by
     change (Label.ofPrimitive (Cyclotomic.factor x.val)).core.modulus = _
     rw [Label.core_ofPrimitive, Cyclotomic.factor_of_primitive _ hx]
-  letI : NeZero ((model X).label x).core.modulus := ((model X).label x).core.nonzero
+  let _ : NeZero ((model X).label x).core.modulus := ((model X).label x).core.nonzero
   apply top_unique
   intro ψ _
   obtain ⟨y, _, he⟩ := hr.2 (changeLevel hd.symm.dvd ψ)

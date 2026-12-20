@@ -34,7 +34,7 @@ theorem deriv_reflected {F : ℂ → ℂ} {z : ℂ} (h : DifferentiableAt ℂ F 
 
 theorem reflected_cayley : reflected primeCayley = primeCayley := by
   funext z
-  simp [reflected, primeCayley, map_div₀]
+  simp [reflected, primeCayley, map_div₀, map_ofNat]
 
 theorem reflected_cayley_deriv {z : ℂ} (h : z ∈ Metric.ball (0 : ℂ) 1) :
     conj (deriv primeCayley (conj z)) = deriv primeCayley z := by

@@ -22,7 +22,8 @@ def bandWeight (s : ℂ) : ℂ := (s + 2) * (3 - s)
 
 theorem weight_mirror (s : ℂ) : ‖bandWeight (mirror s)‖ = ‖bandWeight s‖ := by
   have he : bandWeight (mirror s) = conj (bandWeight s) := by
-    simp [bandWeight, mirror] <;> ring
+    simp only [bandWeight, mirror, map_mul, map_add, map_sub, map_one, map_ofNat]
+    ring
   rw [he, Complex.norm_conj]
 
 theorem weight_lower {s : ℂ} (ha : -1 ≤ s.re) (hb : s.re ≤ 2) :

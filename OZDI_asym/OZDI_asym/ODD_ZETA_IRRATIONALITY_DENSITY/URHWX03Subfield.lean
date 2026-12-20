@@ -82,7 +82,7 @@ attribute [local instance] Cyclotomic.cyclotomicOverQ
 variable {n : ℕ} [NeZero n] (X : Subgroup (DirichletCharacter ℂ n))
 
 theorem is_literal : IsDedekindValue (total X) := by
-  letI : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
+  let _ : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
     IsCyclotomicExtension.isAbelianGalois {n} ℚ _
   obtain ⟨E, he, _⟩ := field_product n (CyclotomicField n ℚ) X
   exact ⟨E, inferInstance, inferInstance, continuation n (CyclotomicField n ℚ) E, he⟩

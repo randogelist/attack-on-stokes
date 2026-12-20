@@ -31,7 +31,7 @@ private theorem power_matches (h : M.PowerReady L) :
     StripMatch (H.value L) (Cyclotomic.factor (M.label L).core.character).value ∧
       ∀ ψ ∈ Subgroup.zpowers (M.label L).core.character, ψ ≠ (M.label L).core.character →
         ∃ A : H.Object, StripMatch (H.value A) (Cyclotomic.factor ψ).value := by
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   constructor
   · rw [Cyclotomic.factor_self (M.label L).core]
     exact M.full_match L h.1
@@ -43,7 +43,7 @@ private theorem power_matches (h : M.PowerReady L) :
 theorem at_order (h : M.PowerReady L) :
     @SubgroupList H L (M.label L).core.modulus (M.label L).core.nonzero
       (Subgroup.zpowers (M.label L).core.character) (orderOf (M.label L).core.character) := by
-  letI : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
+  let _ : NeZero (M.label L).core.modulus := (M.label L).core.nonzero
   obtain ⟨first, others⟩ := M.power_matches L h
   exact list_of_powers (M.label L).core.character first others
 

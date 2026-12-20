@@ -16,7 +16,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Descent
 
-open NumberField Ideal IsDedekindDomain Cyclotomic
+open NumberField Ideal IsDedekindDomain WX03.Cyclotomic
 open scoped Classical
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
@@ -31,7 +31,7 @@ def Split : Prop :=
 private theorem count_le :
     primeCount K p ≤ Fintype.card ↥(Above K p) := by
   let V := WX01.PlaceLog.atNorm K p.val
-  have over (v : ↥V) : v.val.asIdeal.LiesOver (below p) := by
+  have hover (v : ↥V) : v.val.asIdeal.LiesOver (below p) := by
     have hv : WX01.PlaceLog.index (v.val, 0) = p.val ^ 1 := by
       simpa only [WX01.PlaceLog.index, Nat.zero_add, pow_one] using
         WX01.PlaceLog.mem_atNorm.mp v.property
@@ -39,7 +39,7 @@ private theorem count_le :
     unfold below
     rw [← he]
     exact Int.liesOver_span_absNorm v.val.asIdeal
-  let f : ↥V → ↥(Above K p) := fun v => ⟨v.val.asIdeal, v.val.isPrime, over v⟩
+  let f : ↥V → ↥(Above K p) := fun v => ⟨v.val.asIdeal, v.val.isPrime, hover v⟩
   have hi : Function.Injective f := fun _ _ h => Subtype.ext (HeightOneSpectrum.ext
     (congrArg (fun Q : ↥(Above K p) => Q.val) h))
   simpa only [primeCount, V, Fintype.card_coe] using Fintype.card_le_of_injective f hi
@@ -48,7 +48,7 @@ private theorem count_ge (h : Split K p) :
     Fintype.card ↥(Above K p) ≤ primeCount K p := by
   let v (Q : ↥(Above K p)) : WX02.Place K :=
     ⟨Q.val, Q.property.1, Ideal.ne_bot_of_mem_primesOver
-      (show below p ≠ ⊥ by simpa [below] using p.property.ne_zero) Q.property⟩
+      (show below p ≠ ⊥ by simp [below]) Q.property⟩
   have hv (Q : ↥(Above K p)) : v Q ∈ WX01.PlaceLog.atNorm K p.val := by
     rw [WX01.PlaceLog.mem_atNorm]
     change Ideal.absNorm Q.val = p.val

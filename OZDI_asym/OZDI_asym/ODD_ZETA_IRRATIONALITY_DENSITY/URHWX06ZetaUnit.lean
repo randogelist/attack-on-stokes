@@ -54,7 +54,7 @@ theorem zetaUnit_eq {s : ℂ} (hs : s ≠ 1) :
   rw [zetaUnit, dslope_of_ne _ hs, slope_def_field]
   unfold zetaResidueProduct
   rw [Function.update_of_ne hs, Function.update_self]
-  field_simp [sub_ne_zero.mpr hs] <;> ring
+  field_simp [sub_ne_zero.mpr hs]
 
 theorem zetaUnit_lseries {s : ℂ} (hs : 1 < s.re) :
     zetaUnit s = LSeries (fun _ => 1) s - 1 / (s - 1) := by

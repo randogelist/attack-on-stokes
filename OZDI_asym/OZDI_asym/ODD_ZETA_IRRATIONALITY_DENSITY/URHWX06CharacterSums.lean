@@ -45,15 +45,15 @@ theorem characterPoles_mainTerm (q X : ℕ) :
       have step := (characterPoles q).main_step (X + 1)
       rw [characterPoles_row q (X + 1 + 1) (by omega)] at step
       rw [sub_eq_iff_eq_add.mp step, ih]
-      by_cases hq : q = 1 <;> simp [hq] <;> ring
+      by_cases hq : q = 1 <;> simp [hq]
+      ring
 
 def characterError {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) : ℂ :=
   (∑ n ∈ Finset.Icc 2 X, twistCoeff χ n) - (characterPoles q).mainTerm X
 
 theorem characterError_zero {q : ℕ} (χ : DirichletCharacter ℂ q) :
     characterError χ 0 = 0 := by
-  have empty : Finset.Icc 2 (0 : ℕ) = ∅ := Finset.Icc_eq_empty_of_lt (by norm_num)
-  simp [characterError, empty, PoleList.main_zero]
+  simp [characterError, PoleList.main_zero]
 
 theorem centeredPrime_eq_characterError (S : AutomorphicData) (d : S.Datum)
     {q : ℕ} (χ : DirichletCharacter ℂ q)

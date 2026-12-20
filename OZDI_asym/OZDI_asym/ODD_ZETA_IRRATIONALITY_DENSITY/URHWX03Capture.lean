@@ -65,7 +65,7 @@ def onImage {B : Type} [Field B] [NumberField B] (D : DedekindContinuation K)
 theorem image_product (D : DedekindContinuation K) (f : K →ₐ[ℚ] CyclotomicField n ℚ)
     {s : ℂ} (hs : InCriticalStrip s) :
     D.value s = Abelian.total (Abelian.dual n (CyclotomicField n ℚ) f.fieldRange.fixingSubgroup) s := by
-  letI : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
+  let _ : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
     IsCyclotomicExtension.isAbelianGalois {n} ℚ _
   exact Abelian.any_continuation n (CyclotomicField n ℚ) f.fieldRange (onImage D f) hs
 

@@ -37,7 +37,7 @@ theorem coeff_power {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
     change (1 : DirichletCharacter ℂ 1) ((↑(p^k) : ZMod 1)) = 1
     rw [Subsingleton.elim ((↑(p^k) : ZMod 1)) 1, map_one]
   rw [WX03.Label.coeff, hu, one_mul, vonMangoldt_apply_pow hk.ne', vonMangoldt_apply_prime hp,
-    Real.log_pow, Complex.ofReal_mul, Complex.ofReal_natCast]
+    Nat.cast_pow, Real.log_pow, Complex.ofReal_mul, Complex.ofReal_natCast]
   simpa only [one_mul] using mul_div_mul_right (1 : ℂ) (k : ℂ) hl
 
 def factor (s : ℂ) : ℂ := (1/2 : ℂ) * s * (s-1) * Complex.Gammaℝ s

@@ -90,7 +90,7 @@ def LiteralTest (S : AutomorphicData) (d : S.Datum) (f : TestFunction) : Prop :=
 theorem LiteralTest.finitePoleTest (h : LiteralTest S d f)
     (cx : AHVRPNT_UNCONDITIONAL) : FinitePoleTest S d := by
   obtain ⟨q, hq, χ, hp, model, cell, dual⟩ := h
-  letI : NeZero q := hq
+  let _ : NeZero q := hq
   exact model.of_readings ((character_pair_of_cells hp cell dual).readings cx)
 
 /-- A different branch can be used on each residual datum. -/

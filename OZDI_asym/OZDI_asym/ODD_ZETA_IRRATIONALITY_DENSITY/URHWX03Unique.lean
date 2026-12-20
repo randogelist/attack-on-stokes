@@ -41,7 +41,7 @@ theorem fixed_iff (D : DedekindContinuation K) :
     exact ((Abelian.product_iff _ A).mpr hf s hs).trans (image_product D f hs).symm
 
 theorem abelian (D : DedekindContinuation K) (h : Matches A D.value) : IsAbelianGalois ℚ K := by
-  letI : IsAbelianGalois ℚ (CyclotomicField (level A) ℚ) :=
+  let _ : IsAbelianGalois ℚ (CyclotomicField (level A) ℚ) :=
     IsCyclotomicExtension.isAbelianGalois {level A} ℚ _
   obtain ⟨f⟩ := (field_of_list A (divides_level A) D h).2
   exact IsAbelianGalois.of_algHom f
@@ -50,7 +50,7 @@ theorem same_image (D : DedekindContinuation K) (E : DedekindContinuation L)
     (h : Matches A D.value) (h' : Matches A E.value)
     (f : K →ₐ[ℚ] CyclotomicField n ℚ) (g : L →ₐ[ℚ] CyclotomicField n ℚ)
     (hd : ∀ i, (A i).q ∣ n) : f.fieldRange = g.fieldRange := by
-  letI : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
+  let _ : IsAbelianGalois ℚ (CyclotomicField n ℚ) :=
     IsCyclotomicExtension.isAbelianGalois {n} ℚ _
   have hx : imageChars f = imageChars g :=
     SetLike.coe_injective ((image_eq A hd D h f).symm.trans (image_eq A hd E h' g))

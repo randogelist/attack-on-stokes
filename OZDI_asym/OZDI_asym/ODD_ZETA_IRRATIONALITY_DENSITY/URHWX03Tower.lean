@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Abelian
 
-open NumberField Ideal MulAction Cyclotomic
+open NumberField Ideal MulAction WX03.Cyclotomic
 open scoped Classical Pointwise
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
@@ -58,7 +58,7 @@ theorem tower_indices (F : IntermediateField ℚ K) :
     (F.fixingSubgroup ⊔ P.inertia Gal(K/ℚ)).index =
       (below p).inertiaDegIn (𝓞 F) * (Above F p).ncard ∧
     (F.fixingSubgroup ⊔ stabilizer Gal(K/ℚ) P).index = (Above F p).ncard := by
-  letI : IsGaloisGroup F.fixingSubgroup F K := by
+  let _ : IsGaloisGroup F.fixingSubgroup F K := by
     unfold IntermediateField.fixingSubgroup
     infer_instance
   let Q := P.under (𝓞 F)

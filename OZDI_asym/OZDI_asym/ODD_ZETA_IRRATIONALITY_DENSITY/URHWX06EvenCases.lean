@@ -73,7 +73,7 @@ theorem LiteralEven.disk_nonzero (h : LiteralEven S d f)
     (C : CayleyHolomorphicContinuation S) (cx : AHVRPNT_UNCONDITIONAL) :
     ∀ w : ℂ, ‖w‖ < 1 → C.regularized d w ≠ 0 := by
   obtain ⟨q, hq, χ, hp, model, cell⟩ := h
-  letI : NeZero q := hq
+  let _ : NeZero q := hq
   exact model.nonzero_of_single_cell C cell (cx q χ hp)
 
 end Secondgen.Admission.OddURH.WX06

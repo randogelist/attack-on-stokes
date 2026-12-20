@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Descent
 
-open NumberField Ideal MulAction Cyclotomic
+open NumberField Ideal MulAction WX03.Cyclotomic
 open scoped Classical Pointwise
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩

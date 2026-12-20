@@ -15,7 +15,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Pole
 
-open NumberField Ideal Filter Cyclotomic
+open NumberField Ideal Filter WX03.Cyclotomic
 open scoped Classical Topology
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩
@@ -147,6 +147,7 @@ private theorem global_le (S : Finset Nat.Primes)
   refine le_of_tendsto_of_tendsto h₁ h₂ (Eventually.of_forall fun T => ?_)
   exact Finset.prod_le_prod (fun p _ => sq_nonneg _) fun p _ => local_le B N S p hr.le (h p)
 
+omit [IsGalois ℚ B] in
 private theorem residue :
     Tendsto (fun r : ℝ => ‖(r : ℂ) - 1‖ * ‖dedekindZeta B r‖)
       (𝓝[>] (1 : ℝ)) (𝓝 ‖(dedekindZeta_residue B : ℂ)‖) := by

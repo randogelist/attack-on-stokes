@@ -27,7 +27,8 @@ theorem samplePoint_eq (j : ℕ) : 1/2 + (oddAnchor j : ℂ) = samplePoint j := 
   ring
 
 theorem samplePoint_right (j : ℕ) : 1 < (samplePoint j).re := by
-  norm_num [samplePoint] <;> linarith [Nat.cast_nonneg (α := ℝ) j]
+  norm_num [samplePoint]
+  linarith [Nat.cast_nonneg (α := ℝ) j]
 
 variable {Z : ℂ → Prop} (A : Completed Z)
 
@@ -59,7 +60,8 @@ theorem product_slope {s : ℂ} (hs : 1 < s.re) :
   have hG := A.unit s hs
   have hL := Complex.exp_ne_zero (LSeries A.coeff s)
   rw [(hd.congr_of_eventuallyEq he).deriv, A.right hs]
-  field_simp <;> ring
+  field_simp
+  ring
 
 theorem centered_slope (z : ℂ) :
     deriv A.centered z / A.centered z = deriv A.value (1/2+z) / A.value (1/2+z) := by

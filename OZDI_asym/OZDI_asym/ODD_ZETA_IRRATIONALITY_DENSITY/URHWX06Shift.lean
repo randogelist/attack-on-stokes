@@ -30,7 +30,7 @@ private theorem shifted_series {D : ℕ → ℂ → ℂ} {d : ℝ}
   let U := {s : ℂ | a < s.re} ∩ {s : ℂ | ‖s‖ < R}
   have ho : IsOpen U := (isOpen_lt continuous_const Complex.continuous_re).inter
     (isOpen_lt continuous_norm continuous_const)
-  have htU : t ∈ U := ⟨hat, lt_add_one _⟩
+  have htU : t ∈ U := ⟨hat, lt_add_one ‖t‖⟩
   have hz : b < z.re := by
     simp only [z, Complex.ofReal_re]
     linarith

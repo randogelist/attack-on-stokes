@@ -14,7 +14,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Abelian
 
-open NumberField Ideal MulAction Cyclotomic IsCyclotomicExtension.Rat
+open NumberField Ideal MulAction WX03.Cyclotomic IsCyclotomicExtension.Rat
 open scoped Classical Pointwise
 
 local instance (p : Nat.Primes) : Fact p.val.Prime := ⟨p.property⟩

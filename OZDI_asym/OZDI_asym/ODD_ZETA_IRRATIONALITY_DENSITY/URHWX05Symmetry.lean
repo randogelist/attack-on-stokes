@@ -27,7 +27,8 @@ theorem mirror_sub (z w : ℂ) : mirror z - mirror w = -conj (z - w) := by
 
 theorem mirror_dist (z : ℂ) : dist (mirror z) ((1 : ℂ)/2) = dist z ((1 : ℂ)/2) := by
   have hc : mirror ((1 : ℂ)/2) = (1 : ℂ)/2 := by
-    simp [mirror] <;> ring
+    simp only [mirror, map_sub, map_div₀, map_one, map_ofNat]
+    ring
   have h := mirror_sub z ((1 : ℂ)/2)
   rw [hc] at h
   rw [dist_eq_norm, h, norm_neg, Complex.norm_conj, dist_eq_norm]

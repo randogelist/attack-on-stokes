@@ -110,7 +110,7 @@ theorem landau {a : ℕ → ℂ} {b : ℝ} {g : ℂ → ℂ}
   have hy : y < b := by dsimp [y]; linarith only [hr]
   have hR : 0 < R := by dsimp [R]; positivity
   have hdist : dist (x : ℂ) (b : ℂ) = r/4 := by
-    rw [dist_eq, ← Complex.ofReal_sub, Complex.norm_of_nonneg (sub_nonneg.mpr hx.le)]
+    rw [dist_eq_norm, ← Complex.ofReal_sub, Complex.norm_of_nonneg (sub_nonneg.mpr hx.le)]
     dsimp [x]
     ring
   have hball : Metric.ball (x : ℂ) R ⊆ Metric.ball (b : ℂ) r := by
@@ -121,7 +121,7 @@ theorem landau {a : ℕ → ℂ} {b : ℝ} {g : ℂ → ℂ}
     dsimp [R] at hz
     linarith only [hz]
   have hy' : (y : ℂ) ∈ Metric.ball (x : ℂ) R := by
-    rw [Metric.mem_ball, dist_comm, dist_eq, ← Complex.ofReal_sub,
+    rw [Metric.mem_ball, dist_comm, dist_eq_norm, ← Complex.ofReal_sub,
       Complex.norm_of_nonneg (sub_nonneg.mpr (hy.trans hx).le)]
     dsimp [x, y, R]
     linarith only [hr]

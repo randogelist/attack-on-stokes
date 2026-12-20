@@ -33,7 +33,7 @@ theorem character_sum {χ : G →* ℂ} (hχ : χ ≠ 1) : ∑ g, χ g = 0 := by
   have h : χ a * (∑ g, χ g) = ∑ g, χ g := by
     rw [Finset.mul_sum]
     simp_rw [← map_mul]
-    exact (Equiv.mulLeft a).sum_comp χ
+    exact Equiv.sum_comp (Equiv.mulLeft a) χ
   exact eq_zero_of_mul_eq_self_left ha h
 
 def weighted (w : G → ℝ) (χ : G →* ℂ) : ℂ :=

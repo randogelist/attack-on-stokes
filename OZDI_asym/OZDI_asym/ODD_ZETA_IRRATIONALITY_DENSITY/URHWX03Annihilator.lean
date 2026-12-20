@@ -14,7 +14,7 @@ noncomputable section
 
 namespace Secondgen.Admission.OddURH.WX03.Abelian
 
-open NumberField Ideal MulAction Cyclotomic IsCyclotomicExtension.Rat DirichletCharacter
+open NumberField Ideal MulAction WX03.Cyclotomic IsCyclotomicExtension.Rat DirichletCharacter
 open scoped Classical Pointwise
 
 variable (n : ℕ) [NeZero n] (K : Type) [Field K] [NumberField K]
@@ -51,7 +51,7 @@ theorem trivial_inertia (χ : DirichletCharacter ℂ n) :
 private theorem lifted_at_prime (hd : primeFree n p ∣ n)
     (ψ : DirichletCharacter ℂ (primeFree n p)) :
     (changeLevel hd ψ).primitiveCharacter p.val = ψ p.val := by
-  letI : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
+  let _ : NeZero (primeFree n p) := ⟨(primeFree_pos n p).ne'⟩
   have hcop : p.val.Coprime (primeFree n p) := Nat.coprime_ordCompl p.property (NeZero.ne n)
   have he := primitiveCharacter_changeLevel_apply hd ψ (p.val : ℤ)
   rw [primitiveCharacter_apply_of_isCoprime ψ (Nat.isCoprime_iff_coprime.mpr hcop)] at he
