@@ -86,7 +86,11 @@ Negative exponents are allowed. The statement concerns the explicit meromorphic 
 
 ## Evidence
 
-[Source revision](https://github.com/randogelist/attack-on-stokes/commit/6063656e2ae7b85596ff0e83df3f9a5b943e20cd) · [Private request](https://github.com/randogelist/test/blob/3ebc9c1954b1f8a74c8968739b1024ad8d3f32f6/requests/dai-urh-infrastructure-6063656e2a-e03.json) · [Runner 3 job](https://github.com/randogelist/test/actions/runs/50576538381/job/156060136437)
+[Corrected source](https://github.com/randogelist/attack-on-stokes/commit/79560e3e30ebfffa68480144ccfeaee914fd9304) · [Private request](https://github.com/randogelist/test/blob/b8c3010e2a1ea089bfd8ca0987934b10ce70b5df/requests/dai-urh-infrastructure-79560e3e30-e03.json) · [Runner 3 job](https://github.com/randogelist/test/actions/runs/50577308648/job/156062522694)
+
+The first build exited with code 1 in `Grand.lean` and `Strip.lean`. The correction explicitly extracts witnesses from `Nonempty` in those proofs and in `Sector.line` in `main.lean`. The hypotheses and conclusions are unchanged.
+
+[Initial source](https://github.com/randogelist/attack-on-stokes/commit/6063656e2ae7b85596ff0e83df3f9a5b943e20cd) · [Private request](https://github.com/randogelist/test/blob/3ebc9c1954b1f8a74c8968739b1024ad8d3f32f6/requests/dai-urh-infrastructure-6063656e2a-e03.json) · [Failed Runner 3 job](https://github.com/randogelist/test/actions/runs/50576538381/job/156060136437)
 
 This map describes the submitted source and its hypotheses. The request names `+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHInfrastructure.main:leanArts`. Use the matching worker receipt for verification. The earlier [URHProjectAttachment pass](https://github.com/randogelist/test/actions/runs/50575035181/job/156055459581) covers only its own revision.
 
