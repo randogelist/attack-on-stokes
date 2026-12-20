@@ -1,13 +1,13 @@
 ODD ZETA, SELECTED UNIVERSAL RH AND THE FOUR-DIMENSIONAL RADIAL TEST
 ====================================================================
 
-20 December 2026    B_TIER    Research record 3
+20 December 2026    B_TIER    Research record 4
 
-Extension           Sections 16 to 24 begin with a new reading guide.
-                    Section 20 proves a conditional prime-prefix bound.
-                    Section 22 gives a necessary and sufficient condition
-                    on the scales for all bounded integer rows.
-                    The arithmetic hypothesis remains open.
+Current receiver    rh-red/urh-receiver, sections 25 and 31 to 32.
+                    Ordinary RH supplies the xi terms of mixed O03 rows.
+                    Sections 26 and 27 give separate paper tests for O02.
+                    Sections 28 to 30 apply WX and the R03 remainders.
+                    Both selected URH conclusions remain conditional.
 
 Repository          randogelist/attack-on-stokes
 Location            rh-red/reasoning traces/
@@ -1846,4 +1846,993 @@ Status at the end of the extension
   Coverage threshold for arbitrary integer rows      proved on paper here
   Worker 4 saving for the pinned ordinary RH pair    2,189 exact ERC
   Additional native runs in this extension           none
-  Remaining selected URH contracts                   7
+  Remaining R_IMAGE contracts                        7
+
+25. Which URH theorem takes the result now
+------------------------------------------
+
+Receiver snapshot   c5d114ea3774f098b247d81f87c397693b3ea383
+Previous record     4f684d90eb2ef1151638e642a5cdbbb5b0f72530
+Project guide       DAI/URH_LITERATURE_LINKS.md
+Six-input theorem   OZ/URHSplitPNT/main.lean, lines 20 to 27
+Package source      a4e701d6538e7d136832cecb06d796708655b326
+R03 entry file      fbb6d14cd88c1c417d57d84bd1f2eedc23df1c0d
+RHRed applications  rh-red/urh-receiver/RHRedURH.lean
+Hecke reduction     OZ/URHR03Hecke/main.lean and Spine/Receiver.lean
+
+The header's source snapshot belongs to the Worker 4 comparison. Keep
+that experiment fixed. The receiver below is read at the later snapshot
+above. Sections 16 to 24 give the earlier window argument. Sections 26
+and 27 specialize and improve that argument on paper. Section 28 is a
+composition plan using declarations already in the project.
+
+Start with the three source applications in RHRedURH.lean. They all
+take RHRed.RadialCheck.radialRH as the ordinary RH proof.
+
+  radialPrincipal   Principal. Literal xi, with no selected label.
+  radialSix         Six. Mixed Grand rows use the xi contribution.
+                    The tower prime estimate remains an argument.
+  radialCofinal     Cofinal. The same xi contribution is combined
+                    with matched standard factors and direct descent.
+
+Section 31 gives the argument order and the exact boundary of that
+contribution. The entry point for the existing radial proof is O03.
+The entry point for a new estimate on split-prime windows is O02.
+These are independent uses of the earlier work. Section 32 explains
+why the standalone ERC saving gives no ranking inside these receivers.
+
+25.1  The six inputs and the actual conclusion
+
+Work in Secondgen.Admission.OddURH. Write F for selectedFamilies.
+The selected labels come from RHAX00_FAMILY_DATA. The construction
+of selectedUniversal uses literalDedekindFamily for the field slots.
+The following is the argument order of the declaration, with F expanded
+by the reader and the tower T implicit.
+
+  SplitPNT.URH_of_tower_potential data cx g h f m
+
+  O01  data   TowerBackground T
+  O02  cx     CX_PNT_SPLIT_FOURTH T
+  O03  g      GrandData F.grand
+  O04  h      Sector F.hecke F.grand
+  O05  f      Sector F.finiteHecke F.grand
+  O06  m      Sector F.motivic F.grand
+  result      UNIVERSAL_RH selectedUniversal
+
+The body is short enough to use as an interface test.
+
+  hd := literal_of_fourth data cx
+  universal_of_literal F hd g h f m
+
+Here hd has type REPRESENTED_DEDEKIND_RH literalDedekindFamily.
+Another construction of hd can enter on the second line. One cannot
+infer either input on the first line merely by supplying its output.
+
+The cases of universal_of_literal explain where each proof goes.
+
+  original, dirichlet                      literal_dirichlet_line
+  representedDedekind, literalDedekind     hd
+  grand                                    g.line
+  generalHecke                             sector_of_literal h g.line hd
+  finiteHecke                              sector_of_literal f g.line hd
+  motivic                                  sector_of_literal m g.line hd
+
+The eight cases count tags. The six arguments count inputs to one
+theorem. The seven I01 to I07 contracts in section 6 count suppliers
+on R_IMAGE. There is no subtraction between these three counts. For
+example, O01 is field background whereas I01 asks for a Hecke lift.
+
+25.2  What must be fixed before estimating primes
+
+A Tower T consists of Galois number fields L_j over Q, embeddings into
+successor fields, and an occurrence of every number field K by some
+Q-embedding. Tower.covers propagates one occurrence to the whole tail.
+O01 and O02 must name the same T. Passing to a new tower changes both
+obligations and can change the exponent through its indexing.
+
+O01 applies to a K outside Embedded for which a DedekindContinuation
+already exists. There is a cutoff J_K. At every j >= J_K and for every
+embedding of K into L_j, supply a FieldCompletion of L_j and a
+PuncturedFactor K L_j. The latter is a q holomorphic off 1 satisfying
+
+  zeta_(L_j)(s) = zeta_K(s) q(s)                 for Re(s) > 1.
+
+Only the displayed region needs the Euler identity. Continuation gives
+the product in the strip. A common zero is harmless since the transfer
+uses multiplication. The older FieldBackground.onTower is sufficient.
+Its global completion data and entire quotients are stronger than the
+arguments here. The literal label supplies its own continuation.
+
+For O02 set a_j = 1/2 + 1/j. The quantifiers in Tower.lean and Level.lean
+are as follows. In this display X is a positive integer fourth power.
+
+  For every J there is j >= max(J,3) such that, for K = L_j,
+    there are C_j >= 0 and M_j with, for every integer m >= M_j,
+      X = m^4,      R_K(X) >= X/2 - C_j X^a_j.                 (25.1)
+
+  R_K(X) = sum_{p<X, p prime and split completely in K}
+                   (1-p/X) d_K log p,        d_K = [K:Q].
+
+The split predicate uses e=f=1 at every prime above p. The degree
+multiplier belongs inside the sum. The cutoff is strict, and the term
+at equality would vanish. The stage can be rare. Within a successful
+stage every sufficiently large m is required. The constant and starting
+point may depend on that stage. A diagonal list with one m per j cannot
+instantiate FourthAt. A fixed exponent above 1/2 at all levels leaves
+a strip of fixed positive width.
+
+25.3  Why these quantifiers suffice
+
+At a good level, fieldWeight_upper controls interpolation between
+consecutive fourth powers. riesz_bound compares the split row to the
+full field row after the pole correction, in this direction,
+
+  R_K(N) - N/2 <= prefixAverage (fieldError K) N.
+
+Thus fourth_mean and fourth_levels deliver MeanLevels. The proof uses
+a one-sided lower bound on each late mean. WeightedLower in the WX
+residual test controls a weighted sum of deficits. Keep the two types
+distinct even when both arise from the same Riesz kernel.
+
+For a proposed off-line strip zero with real part beta, put
+b = max(beta,1-beta) > 1/2. Embedded.field handles an embedded K.
+Otherwise select_level_after takes a good j beyond the background
+cutoff and the embedding cutoff with a_j < b. transfer_of_factor
+transports the zero to L_j. The functional equation at that same level
+and level_nonzero give strip_window,
+
+  beta <= a_j    and    1-beta <= a_j.
+
+This contradicts a_j < b. The source chain ends with represented_line,
+literal_of_means, literal_of_fourth. This explains why the arithmetic
+estimate only needs to hold on unboundedly many levels. It also shows
+why an unrelated field pair or a succession of unrelated towers does
+not supply this proof.
+
+Sources under OZ/URHSplitPNT/Spine/
+  PrimeSums.lean, FieldRow.lean, Level.lean, Fourth.lean, Tower.lean,
+  Literal.lean. See also OZ/URHO02Chebotarev/main.lean.
+
+26. Exact arithmetic target for the radial argument
+----------------------------------------------------
+
+Fix a candidate index j >= 3, K = L_j, d = [K:Q] and
+a = a_j. The goal at this level is FourthAt. All estimates below
+are stagewise. Write I_K(n) for the indicator of a completely split prime
+and, for any real row w on the integers n >= 2, put
+
+  A_w(X) = sum_{2<=n<X} (1-n/X) w(n).
+
+Thus R_K = A_(d I_K log). This is the fourth-power specialization of
+the radial weight from section 10. The dimension fixes the kernel.
+It does not choose the arithmetic coefficients or their normalization.
+
+26.1  A centered integer row with exact endpoint correction
+
+Take w_K(n) = d I_K(n) log n - 1 for every integer n >= 2. At every
+integer X >= 2 the omitted constant row has total
+
+  sum_{2<=n<X} (1-n/X) = (X-1)(X-2)/(2X) = X/2 - 3/2 + 1/X.
+
+Consequently
+
+  A_(w_K)(X) = R_K(X) - X/2 + 3/2 - 1/X.                      (26.1)
+
+FourthAt K a is equivalent to A_(w_K)(m^4) >= -B (m^4)^a on a full
+tail, for some B >= 0. Forward one can take B = C_j. Backward take
+C_j = B + 3/2. At X=2 the constant row is empty, which checks both
+endpoint terms. Starting at 1 instead would change the correction.
+
+For a direct application of section 20, use the bounded coefficients
+
+  c_K(n) = d I_K(n) - 1/log n,      n >= 2.
+
+Then S(X) of (20.1), summed over integers, equals A_(w_K)(X).
+The diagonal bound follows from |c_K| <= d + 1/log 2. COVER for
+these coefficients suffices. Section 27 reduces the strength of the
+test and needs only the downside of a different window sum.
+
+There is also a finite product formulation. For integer X >= 2 define
+
+  P_K(X) = product_{p<X, I_K(p)=1} p^(d (X-p)).
+  log P_K(X) = X R_K(X).
+
+At X=m^4 the exact target is log P_K(X) >= X^2/2 - C_j X^(1+a).
+This identity fixes the power of X in a product comparison. It follows
+by expanding the logarithm of the positive finite product, just as in
+PrincipalFourth.log_product_riesz. It contains no asymptotic estimate.
+
+26.2  Keeping only prime indices and using RHRed
+
+Write R_Q for the prime sum with unit multiplicity at every rational
+prime. On primes put v_K(p) = (d I_K(p)-1) log p, and set v_K to zero
+on composites. Then
+
+  A_(v_K)(X) = R_K(X) - R_Q(X).                                (26.2)
+
+On paper the principal lower bound is available from the statement of
+RHRed.primeSquareLower in RH/Provider.lean. Apply section 11.2 at n=m^2
+so that X=n^2=m^4. Dividing by X gives
+
+  primeSum(X)/X >= X/2 - B sqrt(X).
+
+This sum contains prime powers. For each p <= sqrt(X) the contribution
+of powers p^k <= X with k >= 2 is at most log X after division, since
+each weight is at most one and the number of powers times log p is at
+most log X. There are at most sqrt(X) possible bases. All these terms
+are nonnegative. Subtracting their upper bound gives
+
+  R_Q(X) >= X/2 - (B + log X) sqrt(X)
+         >= X/2 - B_a X^a                                    (26.3)
+
+for any fixed a > 1/2 on a tail. This is the principal estimate in
+OZ/CX_PNT_Q_FOURTH/main.lean via log_product_riesz and fourth_of_product
+for 1/2 < a < 1. This cross-package deduction is on paper here.
+
+It follows that a sufficient remaining target in the prime-only route is
+
+  A_(v_K)(m^4) >= -D_j (m^4)^a    for all large m.             (26.4)
+
+Adding (26.3) to (26.4) gives C_j = B_a + D_j. Reversing this step
+would require an upper bound on R_Q as well. In contrast, (26.1) is
+an equivalence with a bounded correction in both directions.
+
+26.3  Where a relative estimate can actually help
+
+For a Galois stage K, away from ramification the number r_K(p) of
+norm-p ideals equals d I_K(p). Indeed all residue degrees coincide.
+If one equals 1, all equal 1 and there are d primes above p. Otherwise
+none contributes. A fixed finite set of exceptional primes changes
+A by at most the sum of the absolute changes in their weights.
+
+Section 21 estimates the row (r_H-r_T) log p. It can supply one
+difference in (26.2) only after identifying the fields and accounting
+for the base. Here is an explicit sufficient composition at stage j.
+Take a finite chain K_0=Q,...,K_s=K of number fields, and set
+
+  u_i(p) = (r_(K_i)(p)-r_(K_(i-1))(p)) log p.
+
+Suppose for every i there is a lower estimate
+A_(u_i)(m^4) >= -D_i (m^4)^a on a tail at the required exponent.
+Summing at the same m after the maximum of the finitely many cutoffs
+telescopes to (26.4) up to the finite exception above. The intermediate
+fields need no complete-splitting interpretation. A single relative
+estimate also suffices if a lower bound for its base is available at
+the required exponent and the top field is identified.
+
+There is no given chain of the special class extensions of section 21
+from Q to arbitrary tower levels. In particular its hypotheses on the
+base do not start at Q. A bound for an early difference with a fixed
+larger exponent also fails to furnish a later, smaller exponent by
+this addition. One must control every summand at the current stage's
+accuracy or control the combined difference directly.
+
+27. A one-sided sufficient test at the actual O02 exponent
+------------------------------------------------------------
+
+Paper proposition. Fix j >= 3 and write tau = 1/j. For a real row
+w(n), n >= 2, put
+
+  F(t) = sum_{2<=n<=t} w(n),       z_- = max(0,-z),
+  B_r(t) = F(rt)-F(t).
+
+Write the logarithm in w before forming the window. We will apply the
+proposition to w_K of (26.1) or v_K of (26.2). The following fixed
+ratio test suffices at the exact exponent, with no epsilon loss.
+
+  For every sufficiently large integer k, with Y = 2^k,
+
+    integral_Y^(2Y) (B_2(t)_-)^2 dt/t^2 <= D Y^(2 tau).        (27.1)
+
+Then A_w(X) >= -C X^(1/2+tau) for every sufficiently large real X.
+The constants can depend on the row and j. In (27.1) one squares the
+negative part of the window sum. Discarding positive coefficients
+before summation would destroy the cancellation being tested.
+
+27.1  Proof with a fixed dilation
+
+For t >= 1 and X >= 2 use the exact finite identity
+
+  A_w(X) = (1/X) integral_1^X F(t) dt.
+
+It follows by integrating the indicator of n <= t. With L = log X,
+f(u) = exp(-u/2) F(exp u), a change of variables gives
+
+  (A_w(X))_- <= X^(-1) integral_0^L exp(3u/2) f(u)_- du
+             <= sqrt(X/3) ||f_-||_(L^2[0,L]).                 (27.2)
+
+Indeed the integral of the squared weight before division by X is
+(X^3-1)/3. Putting log n inside the row makes the integrating weight
+nonnegative everywhere. The differentiated weight in 20.5 changes
+sign, so the one-sided step needs this adjustment.
+
+Set h = log 2, q = 2^(-1/2), g(u) = exp(-u/2) B_2(exp u), and
+V_k = ||f_-|| on [kh,(k+1)h] in L^2. The exact translation is
+
+  f(u+h) = q (f(u)+g(u)).
+
+Taking negative parts and then norms gives, from (27.1),
+
+  V_(k+1) <= q V_k + q sqrt(D) 2^(k tau).
+
+After division by 2^((k+1)tau), the coefficient of V_k/2^(k tau)
+is q 2^(-tau) < 1. Iteration from the first controlled block therefore
+gives V_k <= C_1 2^(k tau). Since tau > 0, the sum of the squares
+through floor(L/h) is O_j(exp(2 tau L)) by a geometric series.
+The finite initial blocks add a constant. Inserting the square root
+in (27.2) proves the stated lower bound. No uniformity as j grows
+is needed. The geometric summation uses tau > 0 and does not give
+the endpoint tau=0.
+
+For w_K, the precise new arithmetic object in (27.1) is the deficit
+
+  [ floor(2t)-floor(t)
+    - d sum_{t<p<=2t, I_K(p)=1} log p ]_+.
+
+For v_K replace the integer count by sum_{t<p<=2t} log p. This
+second form requires (26.3). The integer form can enter (25.1)
+directly via (26.1). No principal estimate is needed for that form.
+
+27.2  Retaining the short, clipped windows of section 19
+
+There is a second sufficient criterion if the available input concerns
+shorter windows. Use b_l for the integer scale, reserving j for the
+tower and m for the fourth root. Require b_l strictly increasing with
+b_(l+1) <= 2 b_l eventually. Use N=2^b, Y=log N, delta, r and h
+from section 19 at b=b_l. Define
+
+  E_b^- = (1/delta) integral_N^(N^2) (B_r(t)_-)^2 dt/t^2.
+
+A sufficient hypothesis for the same conclusion is
+
+  limsup_l log(1+E_(b_l)^-) / Y_l < 2/j.                       (27.3)
+
+Choose lambda strictly between this limsup and 2/j, with lambda > 0.
+Then E_(b_l)^- <= exp(lambda Y_l) eventually. Let U_l^- be the local
+norm in 20.3 with f replaced by f_-. In the iterated translation all
+multipliers q^i are positive. Subadditivity of the negative part gives
+
+  f(u)_- <= q^k f(u-kh)_- + sum_{i=1}^k q^i g(u-ih)_-.
+
+The same disjoint translates and q^2 delta/(1-q^2)=1 give
+
+  U_l^- <= U_(l-1)^- + sqrt(E_(b_l)^-).
+
+The initial translated interval fits by (20.2). Up to L=log X there
+are O(1+L) relevant left endpoints Y_l <= L. Thus each local norm
+is bounded by a constant times (1+L) exp(lambda L/2). The cover
+in 20.4 uses exp(o(L)) slices in total. Summing their squared norms
+and applying (27.2) yields
+
+  (A_w(X))_- <= X^(1/2 + lambda/2 + o(1)).
+
+There is room to absorb every loss because lambda/2 < 1/j. Equality
+in (27.3) is insufficient for this argument. The fixed dilation proof
+in 27.1 avoids the growing number of short slices per block.
+
+27.3  A test using the pair expression already on file
+
+For the log-weighted w above form C_b(w) exactly as in section 19,
+extending the sum to all integer indices for w_K. The diagonal is
+O_K((1+Y)^3) by (19.2), since |w(n)| is O_K(1+Y) on the support.
+For either row we have
+
+  E_b^- <= E_b = D_b + 2 C_b <= D_b + 2 [C_b]_+.
+
+Consequently (27.3) follows from
+
+  limsup_l log(1+[C_(b_l)(w)]_+) / Y_l < 2/j.                 (27.4)
+
+This gives a direct use of the clipped pair kernel. For the original
+bounded c_K of 26.1 one can instead use (27.4) with c_K in place of
+w, both signs in (20.4), and the factor 2+L in 20.5. The same strict
+margin absorbs that factor. An estimate for one row does not silently
+transfer to the other, since weighting each term changes cancellation.
+
+27.4  A signed first moment also suffices
+
+There is a useful option when a theorem supplies integrated counts
+and gives no second moment. Put a = 1/2 + tau. It suffices that
+
+  integral_Y^(2Y) B_2(t) dt >= -D Y^(1+a)                     (27.5)
+
+for every sufficiently large real Y. The start of the interval now
+slides. A test just at Y=2^k would leave a partial end interval.
+Condition (27.1) implies (27.5) by splitting over at most two dyadic
+blocks, writing B_2(t)_- as (B_2(t)_-/t) times t and applying
+Cauchy-Schwarz. The L^2(dt) norm of t is O(Y^(3/2)).
+
+For a direct proof, extend F by zero below 1. Changes of variables give
+
+  A_w(2X) - A_w(X) = (1/X) integral_0^X B_2(t) dt.
+
+Split [0,X] into [X/2,X], [X/4,X/2], and so on. Summing (27.5) until
+the argument falls below its threshold and bounding the fixed head
+gives A_w(2X) >= A_w(X) - C X^a. Iterating from X down by halves
+costs a convergent geometric sum since a > 0. This proves the required
+lower bound. It permits cancellation inside the signed integral.
+
+For the two rows here it even suffices to prove (27.5) at all large
+integer Y. Moving each endpoint by at most two costs O_K(Y log Y)
+by the elementary pointwise bound on B_2. This is absorbed by Y^(1+a).
+This option trades the sparse dyadic grid for a signed estimate.
+It is an alternative arithmetic task, with no assertion that the
+estimate is easier to prove.
+
+27.5  What would count as an O02 proof
+
+Fix T. For every J select j >= max(J,3). Prove one of the tests
+(27.1), (27.3), (27.4), (27.5) on its stated domain for L_j.
+Apply the corresponding estimate at X=m^4 and then 26.1 or 26.2.
+This constructs the quantifiers of CX_PNT_SPLIT_FOURTH T on paper.
+The propositions above are implications. No bound of the required
+strength for the selected tower is established here. In particular
+one favorable window per level and the positive sign of a squared
+norm leave the arithmetic issue untouched.
+
+28. Reusing the WX work at the upper four inputs
+-------------------------------------------------
+
+28.1  Grand data and the earlier image
+
+For each Grand label x lacking a CharacterPresentation, GrandData
+requires some GrandReadout.Completed for its actual marked predicate
+and Infrastructure.Input for that completion. The recognized labels
+are handled by character_test. The exact equivalence in the source is
+
+  O03.O03_iff_completion_and_grand
+    GrandData F.grand  <->  HasCompletions F.grand AND GRAND_RH F.grand.
+
+This is why a line law alone cannot manufacture the completion part.
+The supplied completions must identify the marks of the selected
+objects. To use the W18 construction, take the following actual inputs,
+writing SR for SelectedRealization.
+
+  A        SR.Completions
+  e        SR.Encoding A S
+  P        PrimeCayleyContinuationInputs S
+  test     SR.Residual e
+  r        SR.Lifts A
+  hz       WX03.OtherZeros F.finiteHecke
+  orders   for every selected motive z, WX05.OrderCase z
+
+The residual test is indexed by the encoded Grand object. When
+RegularRight and AfterRemoval do not both hold for its standard
+function, supply a Polar for A x and WeightedLower on that polar
+error. The arithmetic estimate in 27 concerns a tower field. It
+does not identify the encoded Grand coefficients, polar row or test.
+
+The following composition uses the same A for reflection and lifts.
+This is a proof plan in the notation of the source.
+
+  hd := SplitPNT.literal_of_fourth data cx
+  GI := SR.image P e test
+  hg := GI.line (SR.reflection A)
+  g  := O03.O03_of_grand_rh A hg
+  h  := O04.O04_of_lifts r g
+  f  := Or.inr (Or.inr hz)
+
+An existing WX06.GrandImage with the required line transfer can enter
+at GI. Alternatively, O03_of_standard_products constructs g from
+ResidualProducts and GRAND_RH_on U. That route requires matching the
+residual marks with the union of strip zeros of fixed standard factors
+with the prescribed completions. A one-way cover can be used via
+O03_of_cover when the completions are available separately.
+
+28.2  Finish the motivic argument with hd
+
+For each z choose D and the alternative in orders z. On any marked
+s of z, nonzero signed order implies a literal Dedekind mark at s.
+The proof of force in SR.full_of_line uses exactly
+
+  hd D.K s (D.detected hs.1 hsig).
+
+Thus every such s has real part 1/2. In the first OrderCase branch,
+RightDetect forces this conclusion at any putative right mark. This
+excludes right marks, and the supplied reflection excludes left marks
+by iff_no_right. In the second branch, OffDetect does the same at
+every off-line mark directly. This proves the represented motivic
+line law hm. For the last two applications use
+
+  m := O04.O06_of_motivic_rh hm
+  SplitPNT.URH_of_tower_potential data cx g h f m.
+
+Compared with the argument of SR.full_of_line, hd now comes from the
+tower and replaces the use of SR.Rows r in that proof. The actual
+general Hecke lifts r remain necessary in the displayed construction.
+The proof does not reconstruct the selected trivial-character cover
+I02. A different source of hd works just as well if the last line is
+replaced by SplitPNT.universal_of_literal F hd g h f m.
+
+28.3  Alternative suppliers and an equivalence
+
+For a fixed H and G, Infrastructure.Sector H G is a disjunction,
+
+  Nonempty (WX03.BlockModel H)
+  OR Infrastructure.Residual H G
+  OR WX03.OtherZeros H.
+
+The third branch is the reason hz suffices above. One may instead
+apply O05_of_class_field with an actual FiniteHeckeDedekindProduct,
+or use separate GL1Model witnesses for the general and finite-order
+Hecke sectors via O04_of_gl1 and O05_of_gl1. The motivic alternative
+O06_of_automorphy needs Identifies F.motivic M, StandardProducts M U
+and GRAND_RH_on U. In the product argument a marked zero of the
+normalized motive must give a zero of a standard factor. An identity
+of the form product of factors = q times the motivic value has the
+needed direction, including when q vanishes.
+
+With data, cx and g fixed, O04.URH_iff_represented gives exactly
+
+  UNIVERSAL_RH selectedUniversal
+    <-> GENERAL_HECKE_GRH F.hecke
+        AND FINITE_HECKE_GRH F.finiteHecke
+        AND MOTIVIC_RH F.motivic.
+
+The forward implication restricts the tagged family. The backward
+implication uses the three sector constructors and the receiver.
+An external theorem about a named arithmetic family needs an actual
+identification with these selected labels.
+
+Sources under OZ/
+  URHInfrastructure/main.lean, URHO03Grand/main.lean,
+  URHO04Hecke/main.lean, URHWX05Orders.lean,
+  URHSelectedRealization/Spine/URHSelectedRealization.lean.
+
+29. R03 and the two Hecke remainders
+--------------------------------------
+
+The R03 layer changes what must be identified for O04 and O05.
+Retain the original selected families. For a strip function V, the
+predicate R03.Presented V asks for a finite list of DirichletTwist
+objects T_i such that
+
+  WX01.OmitsFactors V (fun s => product_i (T_i.value s)).
+
+This is an identity of functions with permitted omitted Euler factors.
+The list and translations are fixed for the row before choosing a
+zero. Presented.line applies WX01.product_not_outside. It gives the
+line law for the row, so R03.remainder H can retain precisely the
+objects L of H for which Presented (H.value L) fails. The values and
+the analytic data on this subtype are inherited from H.
+
+29.1  What the equivalence removes
+
+R03.line_iff_remainder H gives H.RH <-> (remainder H).RH. Restriction
+proves one direction. For the other, split on Presented for each row
+and use Presented.line in the positive case. No search algorithm for
+the presentation is implicit in this proof.
+
+Take any hd, g and m of the types in 25.1. R03.URH_iff_remainders
+then gives
+
+  UNIVERSAL_RH selectedUniversal
+    <-> (R03.remainder F.hecke).RH
+        AND (R03.remainder F.finiteHecke).RH.                  (29.1)
+
+These are the two remaining line laws after fixing three inputs to
+universal_of_literal. In the tower formulation those three inputs use
+O01, O02, O03 and O06. This is a relative count. Neither selected
+remainder has been shown empty here.
+
+There is an alternative, constructive way to use the reduction.
+By R03.remainder_model_iff, for every L of the original H one may
+assume failure of Presented (H.value L) when constructing the match
+to a degree-one standard function in U. Only in that case must one
+produce the field, representation and OmitsFactors comparison.
+For such models hR and fR, the source already gives
+
+  R03.URH_of_six_remainders data cx g hR fR m gl1.
+
+Here gl1 is O04.GL1_GRH U. The O04_of_remainder and O05_of_remainder
+applications share this line law, while hR and fR have different
+domains. A full model restricts by R03.restrict_model. If the WX
+lifts have already supplied O04, retain h and apply only
+R03.O05_of_remainder fR gl1. Likewise one may keep the class-field
+O05 and apply R03.O04_of_remainder only. No new proof for a sector
+already supplied is required.
+
+29.2  Tests for a proposed identification
+
+  presented_of_samples
+    For one label, fix the entire finite list of twists. Agreement
+    with its product on a set accumulating inside the open strip
+    gives Presented by the identity theorem. For example, equality
+    at 1/2 + i/(k+1) for every positive integer k would suffice.
+    Equality at the positive odd integers alone supplies no such
+    strip accumulation point. A separate analytic transfer would
+    be needed to use those samples in this test.
+
+  no_twists_remaining and no_characters_remaining
+    The translated character family and the actual character family
+    at each nonzero modulus have empty remainders.
+
+  paired_five
+    The two rows modulo five have empty remainder even though a
+    single DirichletModel for that family is impossible. A finite
+    product genuinely extends the range of the single-factor test.
+
+  twist_cover_iff_line
+    If a twist may be chosen separately for each zero, the resulting
+    ZeroCover is equivalent to H.RH. The proof uses twist_zero_iff,
+    since translating a known primitive zero can reach any point of
+    the line. Such a cover would presuppose the desired conclusion.
+
+  strict_for_single
+    For the universe with one primitive character d, a GL1Model
+    exists on the remainder of the twist family while a model of
+    the full twist family in that same universe is impossible.
+    This proves strictness for that example. It does not decide the
+    size of either selected remainder.
+
+  Scope.bad and bad_remainder_nonempty
+    The abstract row s |-> s-1/4 survives and has an off-line mark.
+    This tests the information in the strip interface. It makes no
+    assertion about the zeros of a genuine Hecke L-function.
+
+If both selected sectors have presentations for every row, use
+R03.URH_of_presented_hecke hd g h f m directly. Here h and f are
+the two families of presentations. This removes the need to supply
+degree-one models for those two inputs. The example common_models
+uses the translated universe for both concrete character families
+by putting the rational shifts at zero.
+
+A useful next identification would take an actual selected label and
+either exhibit a fixed product on the strip or derive a GL(1) match
+from failure of presentation. Replacing the selected family by the
+concrete character family would change the target.
+
+29.3  A finite-order alternative with no new GL(1) model
+
+The latest DAI/URH_R03_HECKE.md suggests an application of
+OZ/URHWX03Cover.lean. Put H = R03.remainder F.finiteHecke. Once
+hd is known, it suffices to supply c of type WX03.FixedCover H.
+For each remaining label choose one literal Dedekind value before
+choosing a zero. Transfer every strip zero of the label to that
+value. A strip identity zeta_E = L times G with G holomorphic there
+would suffice, given the literal representative of E.
+
+On paper the entire last step can be written as
+
+  hf := restrictRH c.cover hd
+  f  := (R03.sector_iff_remainder F.finiteHecke g.line hd).mpr hf
+  SplitPNT.universal_of_literal F hd g h f m.
+
+Here h may come from the WX lifts of 28.1. This combination needs
+only a cover of the unpresented finite-order rows. It avoids asking
+for both GL(1) models when the lifts and this cover are available.
+It still requires the cover and does not manufacture the fR argument
+of the specialized RHRedURH wrappers.
+
+Sources under OZ/URHR03Hecke/
+  main.lean, Spine/Products.lean, Spine/Receiver.lean,
+  Spine/Rational.lean, Spine/Translated.lean, Spine/Sharpness.lean,
+  Spine/Scope.lean.
+
+30. Two field routes to the same conclusion
+--------------------------------------------
+
+30.1  If the deliverable is the arithmetic statement O02
+
+The lower bounds in sections 26 and 27 fit this route directly. A
+different sufficient input is the degree-scaled identity-class prime
+count. O02.O02_of_identity_count uses that count. At a fixed field
+one can absorb logarithmic losses into X^(1/j) before moving to the
+next stage. A sharp weighted bound also gives the fourth-power bound
+via SplitPNT.fourth_of_split.
+
+The reverse question has a precise conditional answer. The source
+O02.O02_iff_galois_grh states, given
+
+  data       TowerBackground T
+  ex         GaloisContinuations
+  effective  EffectiveChebotarev,
+
+that CX_PNT_SPLIT_FOURTH T <-> GALOIS_DEDEKIND_RH. The forward
+direction uses data and ex. The reverse uses effective, the implication
+from DedekindFieldRH K to ArithmeticCount K for every Galois K.
+Invoking the reverse direction to justify the prime estimate would
+therefore require the zero law and the effective theorem. The
+equivalence concerns this field component alone.
+
+O01.URH_of_hecke_aramata_grand is a convenient assembled application.
+It uses HeckeData at the levels, entire relative quotients for the
+specified embeddings, cofinally many trivial-character comparisons
+to degree-one standard functions, EffectiveChebotarev and the common
+upper data in 30.2. It passes through the six-input theorem.
+
+30.2  If the deliverable is selected URH conditional on matched factors
+
+O01.literal_of_cofinal_matches takes
+
+  factors    O01.TailFactors T
+  models     O01.CofinalMatches T U
+  gl1        O04.GL1_GRH U
+
+and returns hd. TailFactors keeps the eventual punctured products for
+the represented nonembedded fields. At unboundedly many levels the
+match supplies a continuation D and a degree-one standard function
+in U with WX01.OmitsFactors D.value standardL. A field zero transfers
+to the continuation by the product, and then to that standard function
+by the strip comparison. Its line law suffices. There is no need to
+approximate the line by a shrinking family of strips in this argument.
+
+For the common upper data take
+
+  grand      O03.ResidualProducts F.grand U
+  hecke      O04.GL1Model F.hecke U
+  finite     O04.GL1Model F.finiteHecke U
+  motivic    O04.Identifies F.motivic M
+  products   O04.StandardProducts M U
+  cxU        GrandRHArithmeticSkeleton.GRAND_RH_on U.
+
+Use O04.gl1_of_grand cxU for gl1. O01.URH_of_cofinal_matches combines
+these inputs. In the Hecke and Aramata application, switching from
+URH_of_hecke_aramata_grand to URH_of_hecke_aramata_direct drops the
+effective theorem and keeps the comparisons. Combining this change
+with R03 gives a particularly economical conditional application,
+
+  R03.URH_of_cofinal_remainders factors models grand hR fR
+    motivic products cxU.
+
+All factors and both residual GL(1) models here refer to the same U.
+This route returns the selected URH conclusion. It supplies neither
+a count nor a fourth-power split-prime lower bound. If a separate WX
+construction provides g or m instead, substitute it at the common
+universal_of_literal step.
+
+Sources under OZ/
+  URHO01Artin/main.lean, URHO01Artin/Spine/Cofinal.lean,
+  URHO02Chebotarev/main.lean, URHO03Grand/main.lean,
+  URHO04Hecke/main.lean, URHR03Hecke/Spine/Receiver.lean.
+
+31. The actual RHRedURH interface
+----------------------------------
+
+Package             rh-red/urh-receiver
+Interface           RHRedURH/Receiver.lean
+Applications        RHRedURH.lean
+Comparison          RHRedURH/Check.lean
+Imported projects   RHRed and OZDIAsym, Lean 4.33.0
+
+The package starts from the literal Mathlib RiemannHypothesis. It
+does not require a stronger theorem specific to the radial proof.
+For this reason all eight ordinary suppliers may be tested with
+the same receiver. Here and below a source application is distinct
+from a native receipt for the resulting declaration.
+
+31.1  What is obtained with no selected-family premise
+
+The source term principal rh returns the conjunction Principal,
+
+  Input Xi.object
+  OrderedMatch principalMomentPNT.primeStatistic Xi.object.data.stat
+  WX06.Budget oddAnchor Xi.object.slope (arithmetic Xi.object.data.stat).
+
+xiLine restricts rh to IsMathlibNontrivialZetaZero. The first and
+third components use O03.input_iff_line and WX06.budget_iff_line at
+the literal xi data. The middle component uses Xi.moment_match_iff.
+It also gives the reverse implication, so principal_iff states
+
+  Principal <-> RiemannHypothesis.
+
+For example, the intended projections of radialPrincipal are .1 for
+the O03 input, .2.1 for the ordered match and .2.2 for the WX06
+budget. The odd anchor occurs at this specific slope and statistic.
+To apply the same proof at a named selected factor one still has to
+identify that factor. Neither odd-site irrationality nor a general
+Grand budget follows from the occurrence of oddAnchor.
+
+31.2  The exact row comparison demanded by Mixed
+
+Write Z_x(s) for the nontrivial-zero predicate of a Grand label x
+and Z_xi(s) for IsMathlibNontrivialZetaZero s. Supplied Z means
+there exists a GrandReadout.Completed Z with its Input. For every
+label x without a CharacterPresentation, Mixed G other asks for
+
+  a finite list Q_0,...,Q_(n-1) of predicates, fixed for x,
+  for every s,   Z_x(s) <-> there exists i < n with Q_i(s),
+  for every i,   (for every s, Q_i(s) <-> Z_xi(s)) OR other Q_i.
+
+The order of these quantifiers is essential. For a principal factor
+the equivalence makes the predicates equal by function and proposition
+extensionality. One can transport Xi.object and its input. For every
+other factor use the supplied rule other Z -> Supplied Z. Having
+chosen these completions, GrandReadout.Completed.prod uses the exact
+union of marks to construct the row completion. The forward direction
+of the union sends a row mark to some factor, whose Input gives the
+line. O03.input_iff_line then supplies the test for the product.
+This is the construction in RHRedURH.grand.
+
+For example, suppose an actual residual label has for all s the law
+
+  Z_x(s) <-> Z_xi(s) OR W(s).
+
+Take the two predicates Z_xi and W. Ordinary RH handles the first.
+For the second, provide Supplied W on the Six route or ProductAt U W
+on the Cofinal route. A one-way inclusion into this union could
+transport a line law but would leave the product completion's exact
+mark specification unproved. Choosing the predicates afresh after
+seeing s would also fail Mixed.
+
+The converse check matters. A pre-existing supplier can always take
+a singleton Q_0=Z_x and choose the other branch. Consequently
+
+  RHRedURH.mixed_iff rh G
+    Mixed G Supplied <-> GrandData G.
+
+This permits reuse of every old GrandData witness. A reduction in
+independent arithmetic work occurs when a concrete row decomposition
+actually exposes xi and supplies the remaining factors. The mere use
+of Mixed need not expose even one xi factor.
+
+31.3  Applying the two conditional statements
+
+With F as in section 25, the source argument order is
+
+  RHRedURH.radialSix T U data prime rows hR fR m gl1
+
+  data, prime   TowerBackground T and CX_PNT_SPLIT_FOURTH T
+  rows          Mixed F.grand Supplied
+  hR, fR        GL1Model on the two R03 remainders in U
+  m             Sector F.motivic F.grand
+  gl1           O04.GL1_GRH U.
+
+The body uses mixed_iff and R03.canonical_of_six selectedFamilies.
+This is where (25.1) would enter once proved. The outer argument
+list expands O03, O04 and O05 into a row comparison, two models
+and a shared GL(1) hypothesis. Counting the words in that list
+does not change the six inputs of URH_of_tower_potential.
+
+  RHRedURH.radialCofinal T U M factors models rows hR fR
+    motivic products cxU
+
+  factors       O01.TailFactors T
+  models        O01.CofinalMatches T U
+  rows          Mixed F.grand (O03.ProductAt U)
+  hR, fR        GL1Model on the same two remainders in U
+  motivic       O04.Identifies F.motivic M
+  products      O04.StandardProducts M U
+  cxU           GrandRHArithmeticSkeleton.GRAND_RH_on U.
+
+Each ProductAt U W uses a fixed finite list of positive-degree
+standard factors with actual completions and an exact union of marks
+for W. The source invokes O03.ProductAt.input with cxU for such
+terms. The same cxU supplies GL(1) by restriction and supports the
+motivic product. The cofinal field argument is exactly 30.2.
+Here too the output after application is the selected predicate.
+
+31.4  Reusing evidence across the applications
+
+The following two substitutions are useful on paper when planning
+a single set of witnesses.
+
+  From WX to Six. Take g from 28.1. With rh = radialRH, the reverse
+  implication of mixed_iff rh F.grand gives rows for radialSix. Use
+  a mixed presentation instead when actual xi factors are available.
+  If only the two sectors h and f are available, use the underlying
+  receiver of 25.1 directly. It accepts sectors without GL1Model.
+
+  From Cofinal rows to Six rows. Keep each finite list and both
+  directions of its mark equality. Keep every principal alternative.
+  Send every remaining p : ProductAt U W to ProductAt.input p cxU.
+  This gives Mixed F.grand Supplied. Keep hR and fR, obtain gl1 by
+  restriction, and take m from O06_of_automorphy. To use radialSix
+  one must still supply data and prime. The direct application has
+  no rule producing prime.
+
+In the opposite direction, a completion with its Input gives no
+specified standard product in U. A sector proof alone supplies no
+normalized motivic identification. Comparing these two lists therefore
+does not establish that one complete set of premises implies the other.
+
+The most informative next row would be a named x with the two-way
+identity in 31.2, a fixed list and a proof for each nonprincipal term.
+The most informative next field result would be (25.1) at unbounded
+levels of one T. These have different tests of success.
+
+32. Recalibrating the comparison and recording the evidence
+------------------------------------------------------------
+
+32.1  What the new scanner can decide
+
+The ordinary comparison from section 13 gives the following differences
+for radialRH relative to bestRH at the pinned Worker 4 source.
+
+  compound nodes     140,379,878 - 140,382,834 = -2,956
+  LeanExport ERC      93,815,520 -  93,817,709 = -2,189
+
+The compound-node and export counts are different measures. The target
++RHRedURH.Check:leanArts defines a compound-node comparison at each
+of Principal, Six and Cofinal. For each fixed receiver, the order in
+the suppliers array is
+
+  r0  RHRed.RadialCheck.radialRH
+  r1  RHRed.TransferDescent.bestRH
+  r2  RHRed.ClosedTrials.joined
+  r3  RHRed.RadialOrbit.closedRH
+  r4  RHRed.ClosedTrials.Projection.closedRH
+  r5  RHRed.ClosedTrials.Factorial.closedRH
+  r6  RHRed.ClosedTrials.Radial.closedRH
+  r7  RHRed.ClosedTrials.Orbit.closedRH.
+
+Let B be the nodes in the receiver theorem taking RH as an argument.
+For supplier i write S_i for its standalone nodes, W_i for the new
+application declaration alone and F_i for the full applied graph.
+Then the reported marginal M_i and shared nodes H_i satisfy
+
+  M_i = F_i - B,      H_i = S_i + W_i - M_i,
+  F_i = B + S_i + W_i - H_i.
+
+The comparison starts a new reachability traversal for each root.
+A common dependency is counted once in a graph. The receiver must
+not already contain the chosen supplier. The application must retain
+both declarations, the exact target and the receiver's axiom set.
+The allowed axioms are the standard three, with RHAX00_FAMILY_DATA
+also allowed for Six and Cofinal. The first minimum wins a tie.
+
+For a concrete calibration, suppose the new standalone scan reproduces
+S_0-S_1 = -2,956. At any one receiver the signed difference is then
+
+  F_0-F_1 = -2,956 + (W_0-W_1) + (H_1-H_0).
+
+With equal application sizes a sharing advantage of 2,956 for bestRH
+would erase the standalone lead. A larger advantage would reverse it.
+At equality r0 comes first among these two. This calculation specifies
+what to measure and asserts no observed overlap. Compare all eight
+within each row. Comparing Principal to Six would change the statement.
+
+For exact ERC, retain the two concrete applied roots being compared
+and produce complete, separately counted exports under the same
+convention as section 13. A difference of marginal nodes cannot be
+substituted for the difference of export record counts.
+
+32.2  Evidence boundary at the receiver snapshot
+
+DAI/URH_LITERATURE_LINKS.md records six conditional implications and
+the following earlier native work checks. The four named main.lean
+files were compared with the listed source pins for this revision.
+Their texts match, including the number of #print axioms commands.
+
+  Module                 source         prints   standard   also RHAX00
+  URHO02Chebotarev       7c38cee5261a       36         34             2
+  URHO04Hecke            9a1a6578fa1a       34         19            15
+  URHO03Grand            8c42732d9655       32         22            10
+  URHO01Artin            3d747660128f       40         32             8
+  Total                                    142        107            35
+
+The guide reports no sorryAx in those prints. The source comparison
+covers the four entry files and the frozen SplitPNT entry file. It
+does not recheck their entire import graphs or rerun Lean.
+
+DAI/URH_R03_HECKE.md records a separate R03 work check at ab2e52cb7.
+It reports 58 declarations, 53 standard and 5 also using RHAX00, with
+no sorryAx. The later R03 entry file at fbb6d14cd has 62 print commands.
+The additional names are rational_to_translated, common_models,
+presented_of_samples and URH_of_presented_hecke. The 58-name receipt
+does not cover these additions or the changed body of concrete_pair.
+The R03 guide counts 200 distinct names across the five indexed
+checks, 160 standard and 40 also using RHAX00. R03 refers to Hecke
+realization for O04 and O05. O03 remains the Grand input.
+
+See also DAI/RHRED_ENDPOINT_OVERLAP_B-TIER.txt, sections 6 and 7,
+and DAI/URH_FRACTALS_B-TIER.txt, sections 12.7 to 12.11. The 24
+comparisons in RHRedURH/Check.lean require their own native results.
+
+32.3  Decision and open work
+
+  Ordinary proof at xi       Use radialPrincipal for its three outputs.
+  Selected Grand factors     Give exact Mixed lists for residual rows.
+  Split-prime route          Use radialSix with inequality (25.1).
+                             Section 27 gives sufficient tests on paper.
+  Direct matched route       Use radialCofinal when all its data exist.
+  General and finite Hecke   Test presentations before modeling the
+                             two remainders. Keep the labels fixed.
+  Motivic                    Supply the sector or the normalized model
+                             and product required by the chosen route.
+  Cost after application     Await a measured comparison at fixed type.
+
+The useful distinction is between a contribution to a factor and
+a proof of the selected family. The former can be named at the xi
+object. The latter still requires the indicated arithmetic witnesses.
+This record adds no unconditional URH claim and no new native run.
