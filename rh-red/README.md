@@ -4,10 +4,46 @@ The comparison target is Mathlib's `_root_.RiemannHypothesis`. The package
 compares the dependencies of alternative mathematical arguments. The
 separate batched experiment compares two closed theorem statements.
 
+## Closed square estimate
+
+The [native work pass](https://github.com/randogelist/test/actions/runs/50567720109)
+for [9e9551f322](https://github.com/randogelist/attack-on-stokes/tree/9e9551f322ffc24138d3d458af57753178f76e63/rh-red)
+checks these declarations in [Provider.lean](RHRed/Provider.lean).
+
+    theorem RHRed.primeSquareLower : RHRed.PrimeSquareLower
+    theorem RHRed.viaPrimeSquares : RiemannHypothesis
+
+[LocalCap.lean](RHRed/LocalCap.lean) specializes the compact estimate
+at tolerance 1/(128(1 + log X)). At the height used in the explicit
+formula we only need X^Re(ρ) ≤ 2√X. [Explicit.lean](RHRed/Explicit.lean)
+uses one height T = X^(3/4) over the entire interval [T,X].
+[Wave.lean](RHRed/Wave.lean) integrates each zero term, giving the
+additional denominator ρ+1. [Mass.lean](RHRed/Mass.lean) sums the
+resulting weights uniformly in T. [Error.lean](RHRed/Error.lean)
+bounds the truncation error and the loss below T.
+
+| Complete endpoint | Estimated ERC |
+|---|---:|
+| RHInterchange.directRH | 89,381,118 |
+| RHRed.primeSquareLower | 89,875,377 |
+| RHRed.viaPrimeSquares | 89,912,385 |
+
+The comparison checks the axiom lists and tracks dependencies through
+types and proofs. It requires the compact arithmetic theorem in both
+new closed endpoints and rejects the named preexisting RH and GRH
+providers. The new proof adds 856,882 compound nodes to the direct
+baseline, or about 531,267 estimated ERC. Keep the direct route for size.
+The implication counts below exclude the cost of the square estimate.
+
+[B-Tier.txt](B-Tier.txt) derives the signed Möbius estimate from
+the closed square bound on paper. It also describes how an external
+tensor comparison could supply the finite zero bound in a different
+proof. Only the compact route is implemented here.
+
 ## Ordinary prime powers at squares
 
 [PrimeBase.lean](RHRed/PrimeBase.lean) works at modulus one. Its
-remaining input is one constant K ≥ 0 such that, for every integer n ≥ 1,
+arithmetic input is one constant K ≥ 0 such that, for every integer n ≥ 1,
 
     n⁴/2 − K n³ ≤ ∑_{0 ≤ j ≤ n²} (n² − j) Λ(j).
 
@@ -30,9 +66,9 @@ Both use an exponent between 1/2 and the real part of a putative zero.
 zero, and `RHNative.riemannHypothesis_of_zeroFreeRightStrip` gives RH.
 
 `RHRed.fromHalfPrimitive` is a separate sufficient condition using the
-signed primitive at exactly 1/2. Neither condition has an independent
-proof here. Their dependency counts exclude the cost of those inputs.
-`RHRed.compareRoutes` checks the axiom lists and rejects a route that
+signed primitive at exactly 1/2. This separate condition remains a
+hypothesis.
+`RHRed.compareRoutes` checks the axiom lists and rejects a conditional route that
 reaches the old compact estimate, the baseline, or the named RH/GRH
 providers. It reports shared and exclusive compound nodes for each route.
 It also checks the two theorem types for equality and rejects dependencies
@@ -122,6 +158,6 @@ comparison of the two closed endpoints.
 ## Native target
 
 The assigned Leaner worker builds `+RHRed:leanArts` from `rh-red` with Lean
-4.33.0. The log reports the baseline, the conditional counts and the
-axiom checks. All package dependencies use local paths. See the compact project's [notice](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/NOTICE)
+4.33.0. The log reports the baseline, the conditional and complete
+counts and the axiom checks. All package dependencies use local paths. See the compact project's [notice](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/NOTICE)
 and [license](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/LICENSE).

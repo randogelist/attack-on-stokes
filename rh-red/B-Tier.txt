@@ -1,13 +1,15 @@
-RH-RED | B-TIER CONDITIONAL DERIVATION
-Ordinary RH from a one-sided weighted Möbius estimate
+RH-RED | B-TIER DERIVATION
+A one-sided Möbius bound from compact arithmetic
 20 December 2026
 
-The open problem is to bound one signed finite sum from below, uniformly
-in its cutoff. The reduction below is on paper. Its last analytic step
-uses the existing rh-red Lean theorems listed in Section 6.
+The compact prime estimate and the conductor-one explicit formula imply
+the uniform signed bound (A). Section 7 supplies the square estimate (P).
+Section 4 converts it to (A) on paper. This route retains the large
+compact arithmetic dependency. A cheaper independent proof of the signed
+estimate is still sought.
 
 
-1. STATEMENT AND OPEN INPUT
+1. STATEMENT AND ARITHMETIC ESTIMATES
 
 All arithmetic sums run over positive integers. Empty sums vanish.
 Use natural logarithms. Write μ for the Möbius function, τ for the
@@ -23,7 +25,7 @@ For each integer n ≥ 1 put N = n² and define
     T_n    = Σ_{n<d≤N/2} μ(d) W_n(N/d).
 
 Theorem. Either of the following estimates implies the ordinary Riemann
-Hypothesis. Each estimate remains open in this derivation.
+Hypothesis. Section 7 derives both from existing arithmetic results.
 
     (A)  ∃ C ≥ 0, ∀ integers n ≥ 1, T_n ≥ −C n.
 
@@ -42,7 +44,7 @@ The exact input of the existing Lean theorem is RHRed.PrimeSquareLower,
     (P)  ∃ K ≥ 0, ∀ integers n ≥ 1, S(n²) ≥ n⁴/2 − K n³.
 
 Sections 2–4 prove (A) ⇒ (P) with K = C + 26 and (P) ⇒ (A) with
-C = K + 24. This equivalence locates the unresolved cancellation.
+C = K + 24. The constants account for the entire lower range.
 Section 6 proves the implication from (B) directly, allowing an exponent
 loss at the square cutoffs.
 
@@ -192,7 +194,22 @@ for all n ≥ 2 and integers h ≥ 1,
 
 Taking α = η/2 absorbs the at most 1 + log₂ n groups into the
 allowance in (B). This step keeps cancellation inside each group.
-Estimate (G) remains open and could be stronger than (B).
+
+The large-index groups in (G) also admit a separate elementary estimate.
+Take L = 2^h < n, U = min(2L,n), a = N/U, b = N/L. The sum in (G) is
+−∫_a^b M_n(t) F'(t) dt. Summation by parts gives it exactly as
+
+    F(a)M_n(a) − F(b)M_n(b) + Σ_{a<d≤b} μ(d)F(d).
+
+By (2) its absolute value is at most
+
+    24 [(floor(a)−n) + (floor(b)−n) + (floor(b)−floor(a))]
+    = 48 (floor(b)−n) ≤ 48 N/L.
+
+Thus all groups with 2^h ≥ n^(1−α) already satisfy (G) with D_α = 48.
+If L ≥ n the group is empty. The small-index groups are where direct
+cancellation is needed. The proof in Section 7 instead bounds the whole
+sum through (P) and does not require the separate estimates (G).
 
 
 6. FROM THE ARITHMETIC ESTIMATE TO ORDINARY RH
@@ -241,12 +258,143 @@ RHNative.riemannHypothesis_of_zeroFreeRightStrip supplies the reflection
 and boundary argument. This proves the conditional implication (B) ⇒ RH.
 
 
-7. EVIDENCE AND SCOPE
+7. SUPPLYING (P) AND (A) FROM THE COMPACT ARITHMETIC THEOREM
 
-The unresolved input is a uniform one-sided cancellation estimate.
-No proof of (A), (B) or (G) is supplied here. In particular, a proof
-of the estimate that already invokes RH would give no independent
-reduction of the closed proof.
+The premise in Section 6 can now be supplied using the project's existing
+bound on weighted non-split primes. This is a second route to (P). It
+uses substantial arithmetic machinery and gives a benchmark for attempts
+to establish the cancellation directly.
+
+7.1. A finite set of zeros at each cutoff
+
+Fix X ≥ 4, R = √X and T = R √R. Thus 2 ≤ T ≤ X and T² = X√X.
+Write Z(T) for the distinct zeros ρ of ζ with 0 < Re ρ < 1 and
+|Im ρ| < T, and m(ρ) for their analytic multiplicities. Set
+
+    ε = 1 / (128(1 + log X)),     β = 1/2 + 8ε.
+
+We need only the estimate
+
+    X^(Re ρ) ≤ 2√X                for ρ in Z(T).              (8)
+
+Indeed, 0 < ε/6 and ε < 1/100. For every auxiliary prime d congruent
+to 9239 modulo 18480, RHInterchange.fixedBound gives the eventual bound
+
+    primeError d 18480 x ≤ x^(β−1).
+
+Its source is RHNative.CompactPrimeError.eventually_primeError_le_rpow.
+The residue class is a unit since 9239² = 1 modulo 18480. Its primes
+are 7 modulo 8 and coprime to 18480. The one-sided criterion
+entireL_ne_zero_of_primeError_le then excludes zeros with real part
+greater than β of the pole-removed principal L-function at that modulus.
+Every ρ in Z(T) would be a zero of this function by the principal Euler
+factor identity. Hence Re ρ ≤ β. The argument uses the eventual estimate
+at this fixed ε. Its threshold may depend on ε and d, and X need not
+exceed that threshold. Finally 8ε log X ≤ 1/16 < log 2, proving (8).
+
+This step carries the main cost. Uniform control of (8) at unbounded
+cutoffs already excludes any fixed zero strictly to the right of 1/2.
+
+7.2. Integrate the explicit formula before bounding its zero terms
+
+The conductor-one case of the project's truncated explicit formula,
+at a single height T throughout T ≤ u ≤ X, gives
+
+    u − ψ(u) ≤ C√X + Σ_{ρ∈Z(T)} Re(m(ρ) u^ρ / ρ).            (9)
+
+To see that C is absolute, write S₀ = Σ_{ρ∈Z(1)} m(ρ)/|ρ|.
+The remainder in the formula is bounded in absolute value by
+
+    A (u log²(uT)/T + log u + S₀).
+
+Use log(uT) ≤ 2 log X ≤ 16 X^(1/8), u/T ≤ X^(1/4) and log u ≤ 2√X.
+Thus C = A(258 + |S₀|) works. Section 7 uses A for the positive formula
+constant, distinct from the label (A) of the signed estimate.
+
+The integrated zero term is the real part of
+
+    m(ρ) (X^(ρ+1) − T^(ρ+1)) / (ρ(ρ+1)).
+
+Its absolute value is at most 4 X√X times w(ρ), where
+w(ρ) = m(ρ)/(|ρ| |ρ+1|), by (8) and 0 < Re ρ. The extra denominator
+makes the total mass uniformly bounded. In detail, NativeDonor.reciprocal
+gives constants B ≥ 0 and L ≥ 1 with
+
+    Σ_{ρ∈Z(Y)} m(ρ)/|ρ| ≤ B (L + log Y)²         for Y ≥ 2.
+
+Put J(H) = B (L + log(8H))²/H. The box |Im ρ| < 8 contributes at most
+J(1), since |ρ+1| ≥ 1. Each successive shell H ≤ |Im ρ| < 8H, with
+H = 8, 64, ... , contributes at most J(H). For H ≥ 1,
+J(8H) ≤ J(H)/2. Hence Σ_{ρ∈Z(T)} w(ρ) ≤ M = 2J(1), uniformly in T.
+
+7.3. Recover the exact signed estimate
+
+Integrate (9) on [T,X]. The omitted integral of ψ on [1,T] is
+nonnegative, so the omitted main term costs at most T²/2. Therefore
+
+    X²/2 − ∫_1^X ψ(u) du ≤ (1/2 + C + 4M) X√X.
+
+Taking X = n² gives (P) with K = 1 + C + 4M. The extra slack covers
+n = 1. Equation (5) now yields T_n ≥ −(K+24)n, which proves (A).
+Since n ≥ 1, (B) follows too. The argument needs no estimate for (G).
+
+The logical order is compact arithmetic, finite zero bounds, integrated
+explicit formula, (P), then the signed estimate (A) by (5). The RH
+implication in Section 6 is a separate consequence of (P). Neither
+that implication nor a previous proof of RH is an input to (P).
+
+
+8. A SECOND SOURCE FOR THE FINITE ZERO ESTIMATE OVER THE RATIONALS
+
+The same argument can use the arithmetic tensor comparison of OpenAI
+in place of the auxiliary primes of Section 7.1. This is a specialization
+of an existing proof. It makes no claim of a shorter dependency graph.
+
+The source is https://github.com/openai/math at revision
+25d68c071b4859f800ddbe07a3d51f37830104d2, under
+lean/OAI/NumberTheory/ExtendedRiemannHypothesis/.
+The statements below use that source's definitions of regular scales,
+prime excess, admissibility and gain. This is a paper application of
+its intermediate results. The external development uses Lean 4.34.1
+and has not been linked into this Lean 4.33.0 package.
+
+Suppose (8) fails for some X and ρ. Since X > 1, this gives
+1/2 < Re ρ < 1 and ζ(ρ) = 0. Take the base and top fields both equal
+to the rationals, with the identity embedding. By Rational.lean the
+pole-removed continuation vanishes at ρ. Use the following inputs.
+
+  i.  Primes/Theorem.lean, excess_of_zero, specialized to these fields.
+      For every integer q > 1 there are fixed scale parameters and a
+      Galois element such that prime excess occurs at arbitrarily large
+      regular scales. The Galois group here is trivial. The argument
+      uses frobAnalytic over the rationals, the residue identity, the
+      Gaussian explicit formula, selection and rounding. The lemma is
+      private to its source module. We use its mathematical argument.
+
+  ii. Primes/Digit/Exists.lean, hasDigitPrimes, supplies a digit prime
+      with q ≥ 1000000. Fix this q before choosing the parameters in i.
+      Primes/ChebotarevProof.lean supplies the required Chebotarev input
+      for this field from frobAnalytic.
+
+ iii. Activation/Theorem.lean, arithmeticBound, supplies two fixed prices.
+      For our parameters and each fixed admissibility constant C, some
+      B bounds the gain of every admissible example on all sufficiently
+      large scales exhibiting that excess.
+
+  iv. Comparison/UnboundedGain.lean, gainLowerBound, supplies for those
+      same prices and parameters one C such that, for every R, all
+      sufficiently large regular scales admit an example of gain ≥ R.
+
+Take C from iv, then B from iii, then R = B+1. Choose one scale from i
+beyond both thresholds. The example in iv has gain ≥ B+1 and ≤ B.
+This contradiction proves (8). The order of these choices is essential.
+See Comparison/CriticalLine.lean for the general comparison argument.
+
+Sections 7.2–7.3 now apply unchanged. Both sources of (8) use deep
+arithmetic. Neither yields a cheap direct estimate of the Möbius sum.
+
+
+9. EVIDENCE AND SCOPE
 
 A floating-point check compared the prime-power sum with (5) at all
 n from 1 through 256 and at 384, 512, 768, 1024, 1536 and 2048.
@@ -257,16 +405,30 @@ while the sum of absolute values divided by n was 6.748485. These checks
 test the identities at finite cutoffs. The proof of the implications
 above uses no numerical assumption.
 
-The existing Lean source is pinned to commit
-6469bbf99e0e5a0d9c27cced83819607bea1c428 in randogelist/attack-on-stokes.
+Source and work pass for the square estimate (P)
+    randogelist/attack-on-stokes at 9e9551f322ffc24138d3d458af57753178f76e63
+    https://github.com/randogelist/test/actions/runs/50567720109
+    leaner-e-02, Lean 4.33.0, rh-red, +RHRed:leanArts
 
-    rh-red/RHRed/PrimeBase.lean    PrimeSquareLower and zeta_ne_of_primitive
-    rh-red/RHRed/DirectSum.lean    primeSum_integral, deficit_of_squares,
-                                  primitive_of_integratedDeficit and
-                                  fromPrimeSquaresDirect
+    RHRed/LocalCap.lean   RHRed.Box.cap
+    RHRed/Error.lean      RHRed.Box.error_budget
+    RHRed/Explicit.lean   RHRed.Box.deficit_envelope
+    RHRed/Wave.lean       RHRed.Box.integral_wave_le
+    RHRed/Mass.lean       RHRed.Box.bounded_mass
+    RHRed/Provider.lean   RHRed.primeSquareLower and RHRed.viaPrimeSquares
+    RHRed/DirectSum.lean  RHRed.fromPrimeSquaresDirect
 
-The native work pass for +RHRed:leanArts on leaner-e-02 at that revision
-is recorded at https://github.com/randogelist/test/actions/runs/50562610151.
-It covers the receiving Lean theorems. The Möbius reduction, the block
-formulas and the variable-exponent square step are on paper. This document
-adds no Lean axiom and claims no new closed-proof size measurement.
+The checked endpoints for (P) and RH have no extra hypotheses. Their
+axiom lists contain propext, Classical.choice and Quot.sound. The
+conversion from (P) to the literal signed bound, the block identities
+and the variable-exponent argument in Section 6 remain on paper.
+
+Estimated ERC from the structural scan at the same revision
+    closed direct baseline     89,381,118
+    square estimate (P)        89,875,377
+    RH via the square bound    89,912,385
+
+These are estimates from compound expression nodes, using a factor of
+0.62. The counts for (P) and the analytic implication overlap. Use the
+complete RH count when comparing proof sizes. The route through (P) adds
+856,882 compound nodes, or about 531,267 ERC, to the direct baseline.
