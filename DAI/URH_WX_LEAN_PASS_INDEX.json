@@ -2,18 +2,18 @@
   "schema": "URH_WX_LEAN_PASS_INDEX_v1",
   "date": "2026-12-20",
   "repository": "randogelist/attack-on-stokes",
-  "source_snapshot": "367ddbafa568c0539d98e73d57c5fc1baf0d0e9a",
+  "source_snapshot": "0635121b3931ae555048d0112964db64a00f9940",
   "target": "TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal",
   "profile": "R_IMAGE",
   "register": "DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt",
-  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/367ddbafa568c0539d98e73d57c5fc1baf0d0e9a/DAI/URH_WX_NATIVE.md",
+  "ledger": "https://github.com/randogelist/attack-on-stokes/blob/0635121b3931ae555048d0112964db64a00f9940/DAI/URH_WX_NATIVE.md",
   "historical_preindex": "https://github.com/randogelist/attack-on-stokes/blob/5a4857796513b4f7b2fbec31eacd380cbb06f55a/DAI/URH_WX_PREINDEX.json",
-  "scope": "The 16 completed WX ledger jobs and four earlier URH jobs. Counts cover only the reports actually printed in those successful jobs. The separate 588-query audit across eight extension submissions overlaps W16 and is excluded from addition. All seven active supplier obligations remain open.",
+  "scope": "The 17 completed WX ledger jobs and four earlier URH jobs. Counts cover only the reports actually printed in those successful jobs. The separate 588-query audit across eight extension submissions overlaps W16 and is excluded from addition. All seven active supplier obligations remain open.",
   "evidence": {
-    "worker": "leaner-e-01 except W16 on leaner-e-02",
+    "worker": "leaner-e-01 except W16 and W17 on leaner-e-02",
     "phase": "build",
     "attempt": 1,
-    "events": "Each job matched a FINISHED build with exit 0, assigned slot (01 except W16 on 02), project, commit, run, attempt and target in the completed job log. No new run or certification.",
+    "events": "Each job matched a FINISHED build with exit 0, assigned slot (01 except W16 and W17 on 02), project, commit, run, attempt and target in the completed job log. No new run or certification.",
     "counting": "Each print is an actual axiom report located at its source command. Repeated names retain every occurrence. Equality of qualified names across revisions is a lookup key only. It does not assert equality of proofs or statements.",
     "interpretation": "Printed axioms do not include explicit hypotheses. D records link selected definitions at a checked pin. A null printed_in_job means import or definition coverage without a separate report in that job. Group links describe relevance and do not prove a supplier.",
     "axioms": {
@@ -31,26 +31,26 @@
     },
     "sorryAx_in_printed_lists": false,
     "family_axiom": "TheEndOfRH.RHAxioms.RHAX00_FAMILY_DATA",
-    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..16 identify completed jobs. Body declarations and #print locations can be different files."
+    "lookup": "Start at obligations. D keys point to source_definitions and import paths. L keys point to the printed_declarations list with exact source links. FV, CV-01..03 and W01..17 identify completed jobs. Body declarations and #print locations can be different files."
   },
   "totals": {
     "all": {
-      "jobs": 20,
-      "print_occurrences": 734,
-      "standard_prints": 555,
-      "with_family_prints": 179,
-      "distinct_names": 520,
-      "standard_names": 408,
-      "with_family_names": 112
+      "jobs": 21,
+      "print_occurrences": 803,
+      "standard_prints": 608,
+      "with_family_prints": 195,
+      "distinct_names": 589,
+      "standard_names": 461,
+      "with_family_names": 128
     },
     "wx_ledger": {
-      "jobs": 16,
-      "print_occurrences": 552,
-      "standard_prints": 395,
-      "with_family_prints": 157,
-      "distinct_names": 400,
-      "standard_names": 302,
-      "with_family_names": 98
+      "jobs": 17,
+      "print_occurrences": 621,
+      "standard_prints": 448,
+      "with_family_prints": 173,
+      "distinct_names": 469,
+      "standard_names": 355,
+      "with_family_names": 114
     },
     "earlier": {
       "jobs": 4,
@@ -61,7 +61,7 @@
       "standard_names": 106,
       "with_family_names": 14
     },
-    "definition_anchors": 141,
+    "definition_anchors": 153,
     "open_suppliers": 7
   },
   "obligations": {
@@ -85,7 +85,10 @@
         "L389",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D01",
@@ -111,7 +114,10 @@
         "D99",
         "D110",
         "D111",
-        "D112"
+        "D112",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W05",
@@ -120,7 +126,8 @@
         "W11",
         "W13",
         "W14",
-        "W15"
+        "W15",
+        "W17"
       ],
       "related_groups": [
         "Base",
@@ -154,7 +161,10 @@
         "L424",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D04",
@@ -184,7 +194,10 @@
         "D111",
         "D112",
         "D115",
-        "D116"
+        "D116",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W09",
@@ -193,7 +206,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "Field",
@@ -215,7 +229,7 @@
       "title": "Finite Hecke containing product",
       "status": "OPEN",
       "goal": "A FiniteHeckeDedekindProduct for the selected finite Hecke objects.",
-      "required": "For MixedSupply, give a cyclic or trace list outside singleton strip matches. On the cyclotomic route supply the other labels and residual literal lists. A pointwise zero cover bypasses this record on a different route.",
+      "required": "For MixedSupply, give a cyclic or trace list outside singleton strip matches. On the cyclotomic route supply the other labels and residual literal lists. A pointwise zero cover bypasses this record on a different route. W17 permits a BlockModel alone for an auxiliary record with exact zero cover. Under that model the literal product requires M.Supply or equivalently M.Stages. The selected model is open.",
       "priority_printed_names": [
         "L238",
         "L240",
@@ -231,7 +245,16 @@
         "L512",
         "L513",
         "L517",
-        "L520"
+        "L520",
+        "L575",
+        "L579",
+        "L581",
+        "L582",
+        "L583",
+        "L586",
+        "L587",
+        "L588",
+        "L589"
       ],
       "source_records": [
         "D17",
@@ -261,7 +284,19 @@
         "D117",
         "D118",
         "D119",
-        "D120"
+        "D120",
+        "D142",
+        "D143",
+        "D144",
+        "D145",
+        "D146",
+        "D147",
+        "D148",
+        "D149",
+        "D150",
+        "D151",
+        "D152",
+        "D153"
       ],
       "key_jobs": [
         "W06",
@@ -270,7 +305,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "Field",
@@ -286,7 +322,8 @@
         "Moments",
         "Labels",
         "JointApplications",
-        "LiteralExtensions"
+        "LiteralExtensions",
+        "BlockModels"
       ]
     },
     "WX-I04": {
@@ -305,7 +342,10 @@
         "L427",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D16",
@@ -327,7 +367,10 @@
         "D111",
         "D112",
         "D121",
-        "D122"
+        "D122",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W01",
@@ -338,7 +381,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "ScopeR",
@@ -375,7 +419,10 @@
         "L428",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D17",
@@ -407,7 +454,10 @@
         "D111",
         "D112",
         "D123",
-        "D124"
+        "D124",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W01",
@@ -416,7 +466,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "ScopeR",
@@ -471,7 +522,10 @@
         "L438",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D17",
@@ -545,7 +599,10 @@
         "D138",
         "D139",
         "D140",
-        "D141"
+        "D141",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W01",
@@ -555,7 +612,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "Panel",
@@ -599,7 +657,10 @@
         "L438",
         "L439",
         "L440",
-        "L441"
+        "L441",
+        "L586",
+        "L587",
+        "L589"
       ],
       "source_records": [
         "D17",
@@ -630,7 +691,10 @@
         "D110",
         "D111",
         "D112",
-        "D123"
+        "D123",
+        "D150",
+        "D151",
+        "D153"
       ],
       "key_jobs": [
         "W01",
@@ -640,7 +704,8 @@
         "W13",
         "W14",
         "W15",
-        "W16"
+        "W16",
+        "W17"
       ],
       "related_groups": [
         "Panel",
@@ -1555,6 +1620,83 @@
         "L519",
         "L520"
       ]
+    },
+    "BlockModels": {
+      "relevant_to": [
+        "WX-I03"
+      ],
+      "role": "Finite products of Dirichlet factors per selected object, their auxiliary reading, and the extra literal companion and stage criteria.",
+      "printed_names": [
+        "L521",
+        "L522",
+        "L523",
+        "L524",
+        "L525",
+        "L526",
+        "L527",
+        "L528",
+        "L529",
+        "L530",
+        "L531",
+        "L532",
+        "L533",
+        "L534",
+        "L535",
+        "L536",
+        "L537",
+        "L538",
+        "L539",
+        "L540",
+        "L541",
+        "L542",
+        "L543",
+        "L544",
+        "L545",
+        "L546",
+        "L547",
+        "L548",
+        "L549",
+        "L550",
+        "L551",
+        "L552",
+        "L553",
+        "L554",
+        "L555",
+        "L556",
+        "L557",
+        "L558",
+        "L559",
+        "L560",
+        "L561",
+        "L562",
+        "L563",
+        "L564",
+        "L565",
+        "L566",
+        "L567",
+        "L568",
+        "L569",
+        "L570",
+        "L571",
+        "L572",
+        "L573",
+        "L574",
+        "L575",
+        "L576",
+        "L577",
+        "L578",
+        "L579",
+        "L580",
+        "L581",
+        "L582",
+        "L583",
+        "L584",
+        "L585",
+        "L586",
+        "L587",
+        "L588",
+        "L589"
+      ]
     }
   },
   "jobs": {
@@ -1837,6 +1979,21 @@
       "family_prints": 18,
       "root_file_prints": 0,
       "root_file_family_prints": 0
+    },
+    "W17": {
+      "module": "URHWX03BlockCheck",
+      "source_commit": "9f8d6335279c890992a15e07ac3a8ac3309b699d",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean",
+      "request_id": "dai-anchors-wxext-9f8d633527-e02",
+      "request": "https://github.com/randogelist/test/blob/c63980f01986101882926af818f2ddf4d1975e3b/requests/dai-anchors-wxext-9f8d633527-e02.json",
+      "job": "https://github.com/randogelist/test/actions/runs/50570726317/job/156041879694",
+      "finished_utc": "2026-12-20T02:41:40.029002+00:00",
+      "build_exit": 0,
+      "worker": "leaner-e-02",
+      "standard_prints": 53,
+      "family_prints": 16,
+      "root_file_prints": 69,
+      "root_file_family_prints": 16
     }
   },
   "routes": [
@@ -2033,6 +2190,49 @@
         "encode",
         "DiskMatch for every g",
         "EulerCenter and common SampleCorrection with MatchedReadings on the residual range",
+        "OrderCase per motive"
+      ]
+    },
+    {
+      "endpoint": "WX03.selected_orders_blocks",
+      "print": "L586",
+      "source": "D150",
+      "job": "W17",
+      "inputs": [
+        "BlockModel on selected finite Hecke",
+        "Hecke-to-Grand cover",
+        "literal Dedekind-to-Hecke cover",
+        "Grand reflection",
+        "GrandImage",
+        "OrderCase per motive",
+        "M.Supply"
+      ]
+    },
+    {
+      "endpoint": "WX03.selected_orders_block_record",
+      "print": "L587",
+      "source": "D151",
+      "job": "W17",
+      "inputs": [
+        "BlockModel on selected finite Hecke",
+        "Hecke-to-Grand cover",
+        "literal Dedekind-to-Hecke cover",
+        "Grand reflection",
+        "GrandImage",
+        "OrderCase per motive"
+      ]
+    },
+    {
+      "endpoint": "WX03.selected_joint_stages",
+      "print": "L589",
+      "source": "D153",
+      "job": "W17",
+      "inputs": [
+        "BlockModel on selected finite Hecke",
+        "Grand completions D",
+        "JointGrids on the samples for D",
+        "M.Stages",
+        "GrandImage",
         "OrderCase per motive"
       ]
     }
@@ -4232,6 +4432,182 @@
         "URHWX06PrefixCheck"
       ],
       "printed_in_job": null
+    },
+    {
+      "key": "D142",
+      "source_name": "BlockModel",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Blocks.lean#L20",
+      "import_path": [
+        "URHWX03BlockCheck",
+        "URHWX03BlockRecord",
+        "URHWX03Blocks"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D143",
+      "source_name": "selected_blocks",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L24",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D144",
+      "source_name": "selected_blocks_minimal",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L31",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L575"
+    },
+    {
+      "key": "D145",
+      "source_name": "selected_literal_iff_stages",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L54",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L579"
+    },
+    {
+      "key": "D146",
+      "source_name": "selected_stages_count",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L66",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L581"
+    },
+    {
+      "key": "D147",
+      "source_name": "selected_block_record",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L70",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": null
+    },
+    {
+      "key": "D148",
+      "source_name": "selected_block_record_outside",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L74",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L582"
+    },
+    {
+      "key": "D149",
+      "source_name": "selected_block_record_cover",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L80",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L583"
+    },
+    {
+      "key": "D150",
+      "source_name": "selected_orders_blocks",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L114",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L586"
+    },
+    {
+      "key": "D151",
+      "source_name": "selected_orders_block_record",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L117",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L587"
+    },
+    {
+      "key": "D152",
+      "source_name": "selected_mixed_of_stages",
+      "for": [
+        "WX-I03"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L124",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L588"
+    },
+    {
+      "key": "D153",
+      "source_name": "selected_joint_stages",
+      "for": [
+        "WX-I01",
+        "WX-I02",
+        "WX-I03",
+        "WX-I04",
+        "WX-I05",
+        "WX-I06",
+        "WX-I07"
+      ],
+      "job": "W17",
+      "source": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L127",
+      "import_path": [
+        "URHWX03BlockCheck"
+      ],
+      "printed_in_job": "L589"
     }
   ],
   "printed_declarations": {
@@ -10808,6 +11184,765 @@
         {
           "job": "W16",
           "print": "https://github.com/randogelist/attack-on-stokes/blob/32785d45222a2a0a7cebfc407810febda4772cca/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassificationCheck.lean#L128"
+        }
+      ]
+    },
+    "L521": {
+      "name": "Secondgen.Admission.OddURH.WX03.ExactCover.indexed",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L155"
+        }
+      ]
+    },
+    "L522": {
+      "name": "Secondgen.Admission.OddURH.WX03.ExactCover.grouped_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L156"
+        }
+      ]
+    },
+    "L523": {
+      "name": "Secondgen.Admission.OddURH.WX03.DirichletModel.asBlocks",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L157"
+        }
+      ]
+    },
+    "L524": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.width_eq",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L158"
+        }
+      ]
+    },
+    "L525": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.single_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L159"
+        }
+      ]
+    },
+    "L526": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.product_eq",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L160"
+        }
+      ]
+    },
+    "L527": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.test",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L161"
+        }
+      ]
+    },
+    "L528": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.field_degree",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L162"
+        }
+      ]
+    },
+    "L529": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.passes_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L163"
+        }
+      ]
+    },
+    "L530": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.length_test",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L164"
+        }
+      ]
+    },
+    "L531": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.size_bound",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L165"
+        }
+      ]
+    },
+    "L532": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.length_bound",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L166"
+        }
+      ]
+    },
+    "L533": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.shortest",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L167"
+        }
+      ]
+    },
+    "L534": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.shortest_le",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L168"
+        }
+      ]
+    },
+    "L535": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.literal_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L169"
+        }
+      ]
+    },
+    "L536": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.complete_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L170"
+        }
+      ]
+    },
+    "L537": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.count_eq_min",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L171"
+        }
+      ]
+    },
+    "L538": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.literal_iff_complete",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L172"
+        }
+      ]
+    },
+    "L539": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.mem_spectrum",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L173"
+        }
+      ]
+    },
+    "L540": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.spectrum_eq",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L174"
+        }
+      ]
+    },
+    "L541": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.level_dvd_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L175"
+        }
+      ]
+    },
+    "L542": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.catalogue_eq",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L176"
+        }
+      ]
+    },
+    "L543": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.finite_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L177"
+        }
+      ]
+    },
+    "L544": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.mem_atLevel",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L178"
+        }
+      ]
+    },
+    "L545": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.monotone",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L179"
+        }
+      ]
+    },
+    "L546": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.length_at_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L180"
+        }
+      ]
+    },
+    "L547": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.persistent",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L181"
+        }
+      ]
+    },
+    "L548": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.stages_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L182"
+        }
+      ]
+    },
+    "L549": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.stabilizes",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L183"
+        }
+      ]
+    },
+    "L550": {
+      "name": "Secondgen.Admission.OddURH.WX03.ClassCoefficients.character",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L184"
+        }
+      ]
+    },
+    "L551": {
+      "name": "Secondgen.Admission.OddURH.WX03.ClassCoefficients.at_prime",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L185"
+        }
+      ]
+    },
+    "L552": {
+      "name": "Secondgen.Admission.OddURH.WX03.ClassCoefficients.prime_for",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L186"
+        }
+      ]
+    },
+    "L553": {
+      "name": "Secondgen.Admission.OddURH.WX03.ClassCoefficients.full_log",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L187"
+        }
+      ]
+    },
+    "L554": {
+      "name": "Secondgen.Admission.OddURH.WX03.ClassCoefficients.field_count",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L188"
+        }
+      ]
+    },
+    "L555": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.trace_of_length",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L189"
+        }
+      ]
+    },
+    "L556": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.trace_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L190"
+        }
+      ]
+    },
+    "L557": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.mixed_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L191"
+        }
+      ]
+    },
+    "L558": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.mixed_iff_stages",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L192"
+        }
+      ]
+    },
+    "L559": {
+      "name": "Secondgen.Admission.OddURH.WX03.DirichletModel.mixed_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L193"
+        }
+      ]
+    },
+    "L560": {
+      "name": "Secondgen.Admission.OddURH.WX03.Cyclotomic.multiple_zero",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L194"
+        }
+      ]
+    },
+    "L561": {
+      "name": "Secondgen.Admission.OddURH.WX03.Cyclotomic.distinct_levels",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L195"
+        }
+      ]
+    },
+    "L562": {
+      "name": "Secondgen.Admission.OddURH.WX03.ZeroAssignment.exists_of_cover",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L196"
+        }
+      ]
+    },
+    "L563": {
+      "name": "Secondgen.Admission.OddURH.WX03.ZeroAssignment.record_iff",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L197"
+        }
+      ]
+    },
+    "L564": {
+      "name": "Secondgen.Admission.OddURH.WX03.Label.zero_in_multiple",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L198"
+        }
+      ]
+    },
+    "L565": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.countable_strip",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L199"
+        }
+      ]
+    },
+    "L566": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.cyclotomic_zeros",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L200"
+        }
+      ]
+    },
+    "L567": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.record",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L201"
+        }
+      ]
+    },
+    "L568": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.record_count",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L202"
+        }
+      ]
+    },
+    "L569": {
+      "name": "Secondgen.Admission.OddURH.WX03.BlockModel.record_cover",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L203"
+        }
+      ]
+    },
+    "L570": {
+      "name": "Secondgen.Admission.OddURH.WX03.Pairs.two",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L204"
+        }
+      ]
+    },
+    "L571": {
+      "name": "Secondgen.Admission.OddURH.WX03.Pairs.complete",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L205"
+        }
+      ]
+    },
+    "L572": {
+      "name": "Secondgen.Admission.OddURH.WX03.Pairs.spectrum",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L206"
+        }
+      ]
+    },
+    "L573": {
+      "name": "Secondgen.Admission.OddURH.WX03.Pairs.example_at_five",
+      "axioms": "S",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L207"
+        }
+      ]
+    },
+    "L574": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_blocks_value",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L208"
+        }
+      ]
+    },
+    "L575": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_blocks_minimal",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L209"
+        }
+      ]
+    },
+    "L576": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_blocks_cover",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L210"
+        }
+      ]
+    },
+    "L577": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_catalogue_value",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L211"
+        }
+      ]
+    },
+    "L578": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_catalogue_count",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L212"
+        }
+      ]
+    },
+    "L579": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_literal_iff_stages",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L213"
+        }
+      ]
+    },
+    "L580": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_stages_value",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L214"
+        }
+      ]
+    },
+    "L581": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_stages_count",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L215"
+        }
+      ]
+    },
+    "L582": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_block_record_outside",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L216"
+        }
+      ]
+    },
+    "L583": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_block_record_cover",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L217"
+        }
+      ]
+    },
+    "L584": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_root_blocks",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L218"
+        }
+      ]
+    },
+    "L585": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_root_block_record",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L219"
+        }
+      ]
+    },
+    "L586": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_orders_blocks",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L220"
+        }
+      ]
+    },
+    "L587": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_orders_block_record",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L221"
+        }
+      ]
+    },
+    "L588": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_mixed_of_stages",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L222"
+        }
+      ]
+    },
+    "L589": {
+      "name": "Secondgen.Admission.OddURH.WX03.selected_joint_stages",
+      "axioms": "F",
+      "use": "BlockModels",
+      "prints": [
+        {
+          "job": "W17",
+          "print": "https://github.com/randogelist/attack-on-stokes/blob/9f8d6335279c890992a15e07ac3a8ac3309b699d/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean#L223"
         }
       ]
     }
