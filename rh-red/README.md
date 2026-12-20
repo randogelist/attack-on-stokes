@@ -1,7 +1,32 @@
 # Reducing the ordinary RH proof
 
 The comparison target is Mathlib's `_root_.RiemannHypothesis`. The package
-contains two experiments. Only the first compares closed theorem statements.
+compares the dependencies of alternative mathematical arguments. The
+separate batched experiment compares two closed theorem statements.
+
+## Ordinary prime powers at squares
+
+[PrimeShortcut.lean](RHRed/PrimeShortcut.lean) works at modulus one. Its
+remaining input is one constant K ≥ 0 such that, for every integer n ≥ 1,
+
+    n⁴/2 − K n³ ≤ ∑_{0 ≤ j ≤ n²} (n² − j) Λ(j).
+
+Here Λ is the von Mangoldt function. Given this inequality, monotonicity
+extends the estimate to all integers N with error at most (K + 2) N √N.
+The project identity `log_product_eq_sum` converts the sum to a finite
+product. Its integrated deficit estimate supplies a bounded primitive at
+an exponent strictly between 1/2 and the real part of a putative zero.
+`PNTPolar.polarIdentity` and `SignedLandau.right_nonvanishing` exclude that
+zero, and `RHNative.riemannHypothesis_of_zeroFreeRightStrip` gives RH.
+
+`RHRed.fromHalfPrimitive` is a separate sufficient condition using the
+signed primitive at exactly 1/2. Neither condition has an independent
+proof here. Their dependency counts exclude the cost of those inputs.
+`RHRed.compareRoutes` checks the axiom lists and rejects a route that
+reaches the old compact estimate, the baseline, or the named RH/GRH
+providers. It reports shared and exclusive compound nodes for each route.
+
+## Closed reference measurement
 
 The [single-step build](https://github.com/randogelist/test/actions/runs/50558404915)
 at [c8d1f915db](https://github.com/randogelist/attack-on-stokes/tree/c8d1f915dbb120066de971f26e9f7f6bc9bf4f31/rh-red)
@@ -12,8 +37,9 @@ These are reference values for checking the batched build.
 
 ## Checkpoints
 
-The entry target remains `+RHRed:leanArts`. Lake tracks each row of work
-below as one or more separate module targets.
+The entry target `+RHRed:leanArts` measures the mathematical alternatives
+without replaying the old rewrites. The separate `+RHRed.Batched:leanArts`
+target retains the following checkpoints.
 
 | Module | Work |
 |---|---|
@@ -21,7 +47,7 @@ below as one or more separate module targets.
 | `RHRed.Scan01` through `Scan04` | Count four disjoint parts in parallel when resources allow |
 | `RHRed.Plan` | Merge the counts and group eligible theorems by total expression size |
 | `RHRed.Batch01` through `Batch08` | Rewrite and check proofs in dependency order |
-| `RHRed` | Check the closed target and compare the two complete graphs |
+| `RHRed.Batched` | Check the closed target and compare the two complete graphs |
 
 Lean stores the index, scan results, plan and name mappings in the module
 outputs. Each rewrite batch imports its predecessor's checked theorems.
@@ -35,7 +61,7 @@ precompilation. The worker assignment stays unchanged.
 `RHInterchange.directRH`. It applies the [analytic criterion](RHCriterion.lean)
 to the [compact arithmetic estimate](../LeanCutout/CompilePackets/RemoteAHVR/upstream/RHNative/CompactPrimeError.lean).
 
-[RHRed.lean](RHRed.lean) asks the [reducer](RHRed/Reduce.lean) to construct
+[Batched.lean](RHRed/Batched.lean) asks the [reducer](RHRed/Reduce.lean) to construct
 `RHRed.reducedRH` with that exact type. It keeps existing definitions and
 statements, including every proof they require. It then visits the remaining
 project theorems in dependency order. The [rewrites](RHRed/Rewrite.lean)
@@ -61,13 +87,13 @@ run and round the difference once.
 
 [Finite.lean](RHRed/Finite.lean) imports the analytic criterion without
 `RHNative.CompactPrimeError`. Its target is
-`RHRed.fromSquareBound : RHRed.SquareBound ? RiemannHypothesis`.
+`RHRed.fromSquareBound : RHRed.SquareBound → RiemannHypothesis`.
 
 For each auxiliary prime in the class 9239 modulo 18480 and each natural
 number k, the proposed bound allows a constant depending on the prime and k.
 It concerns the weighted prime error only at sufficiently large integer
-squares, with exponent 1/(k + 1) ? 1/2. Rounding ?x up to the next integer
-increases the finite sum and costs at most 2/?x in the logarithmic term.
+squares, with exponent 1/(k + 1) − 1/2. Rounding √x up to the next integer
+increases the finite sum and costs at most 2/√x in the logarithmic term.
 Choosing k large absorbs this loss and the constant.
 
 An independent proof of `SquareBound` is still missing. The count for this
@@ -77,6 +103,6 @@ comparison of the two closed endpoints.
 ## Native target
 
 The assigned Leaner worker builds `+RHRed:leanArts` from `rh-red` with Lean
-4.33.0. The log reports both complete counts, the conditional count and the
+4.33.0. The log reports the baseline, the conditional counts and the
 axiom checks. All package dependencies use local paths. See the compact project's [notice](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/NOTICE)
 and [license](../LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/LICENSE).

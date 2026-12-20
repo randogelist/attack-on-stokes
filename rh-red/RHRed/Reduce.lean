@@ -270,4 +270,26 @@ def compareProofs (root target criterion : Name) : CoreM Unit := do
   else
     logWarning "RHRed did not reduce total compound nodes. Keep the baseline."
 
+/-- Compare each implication to the unmodified closed proof. Reject any
+dependency on the old arithmetic provider, even through a wrapper theorem.
+The cost of proving an implication's hypothesis is still outstanding. -/
+def compareRoutes (root : Name) (routes : List Name) : CoreM Unit := do
+  let env ← getEnv
+  checkAxioms root
+  let base ← scan env root {}
+  reportSize "closed baseline" base
+  let mut cache := base.graph
+  for route in routes do
+    checkAxioms route
+    let r ← scan env route cache
+    cache := r.graph
+    let mut shared : Nat := 0
+    for n in r.order do
+      if n == root || n == `riemannHypothesis || n == `New.grh ||
+          n == `RHRed.reducedRH || (`RHNative.CompactPrimeError).isPrefixOf n then
+        throwError "Route {route} reuses {n}"
+      if let some entry := base.graph[n]? then shared := shared + entry.size
+    reportSize s!"conditional {route}" r
+    logInfo m!"RHRed {route}, shared {shared}, baseline only {base.nodes - shared}, route only {r.nodes - shared} compound nodes"
+
 end RHRed
