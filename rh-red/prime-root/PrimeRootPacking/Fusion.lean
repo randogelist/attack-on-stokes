@@ -78,6 +78,9 @@ def fuse (e : Expr) : Expr := Id.run do
   if (n == ``Eq.mp || n == ``Eq.mpr) && e.getAppNumArgs == 4 then
     let h := fn.appArg!
     if h.isAppOfArity ``congrArg 6 then
+      -- Eq.mp and Eq.mpr can move data as well as proofs. The transport
+      -- lemmas here only cover congruences of Prop-valued predicates.
+      unless h.getArg! 1 6 == mkSort .zero do return e
       let [u, _] := h.getAppFn.constLevels! | return e
       let rule := if n == ``Eq.mp then ``transport else ``transportBack
       return mkApp6 (mkConst rule [u]) (h.getArg! 0 6) (h.getArg! 2 6) (h.getArg! 3 6)
