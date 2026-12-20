@@ -23,7 +23,7 @@ private theorem second_deriv_zero {f : ℂ → ℂ} (hd : Differentiable ℂ f)
   have hm : 0 < M := by unfold M; positivity
   have hmap : Set.MapsTo f (Metric.ball 0 (4 * R)) {x : ℂ | x.re ≤ M} := by
     intro w hw
-    have h := hbound w (Metric.mem_ball_zero_iff.mp hw)
+    have h := hbound w (by simpa only [Metric.mem_ball, dist_zero_right] using hw)
     rw [h0, sub_zero] at h
     exact h
   have hc : ∀ w ∈ Metric.sphere z R, ‖f w‖ ≤ 2 * M := by
@@ -32,7 +32,7 @@ private theorem second_deriv_zero {f : ℂ → ℂ} (hd : Differentiable ℂ f)
     have hle : ‖w‖ ≤ 2 * R := by linarith only [norm_le_norm_sub_add w z, hwz, hR]
     have hlt : ‖w‖ < 4 * R := by linarith only [hle, hr]
     refine (Complex.borelCaratheodory_zero hm hd.differentiableOn hmap
-      (by positivity) (Metric.mem_ball_zero_iff.mpr hlt) h0).trans ?_
+      (by positivity) (by simpa only [Metric.mem_ball, dist_zero_right] using hlt) h0).trans ?_
     apply (div_le_iff₀ (by linarith only [hlt] : 0 < 4 * R - ‖w‖)).mpr
     exact mul_le_mul_of_nonneg_left (by linarith only [hle]) (by positivity)
   have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le

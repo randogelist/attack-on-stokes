@@ -46,7 +46,7 @@ private theorem proximity_inverse {P : ℂ → ℂ} (hd : Differentiable ℂ P) 
 private theorem poisson_bound {g : ℂ → ℂ} (hd : Differentiable ℂ g)
     {R : ℝ} (hr : 0 < R) {w : ℂ} (hw : 2 * ‖w‖ ≤ R) :
     (g w).re ≤ 3 * proximity (fun z => Complex.exp (g z)) ⊤ R := by
-  have hw' : w ∈ ball (0 : ℂ) R := mem_ball_zero_iff.mpr (by linarith)
+  have hw' : w ∈ ball (0 : ℂ) R := by rw [mem_ball, dist_zero_right]; linarith
   let v := fun z => (g z).re
   let k := Complex.re ∘ herglotzRieszKernel 0 w
   have hv : HarmonicOnNhd v (closedBall 0 R) := fun z _ => (hd.analyticAt z).harmonicAt_re
