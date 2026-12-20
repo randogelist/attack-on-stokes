@@ -1,14 +1,134 @@
-RH-RED | FUTURE CHANGES TO THE ARITHMETIC PROOF
+RH-RED | THE COST OF THE SIMULTANEOUS TWISTS
 20 December 2026
 
-The following reductions are on paper. The checked chain uses the proved
-stronger estimates throughout. The open problem here is finding a cheaper
-proof of a sufficient estimate.
+1. WHAT WAS CHECKED
 
-1. TRADE A LARGER LOSS FOR A SMALLER INTERNAL EXPONENT
+The condition RHRed.Twist.LocalSupply implies the unchanged statement
+RiemannHypothesis. RHRed.Twist.viaPaired closes that implication with
+the old simultaneous twist construction. The implication excludes
+exists_isFitFamily. The closed proof still uses it.
+
+The separate projection argument saves 30,425 nodes after compression. It
+counts a lattice of equivariant maps by splitting the averaging operator
+into the identity on its image and zero on its kernel. The multiplicity
+of 1 in the characteristic polynomial is then the dimension of the
+image. This avoids LinearMap.finrank_maxGenEigenspace_eq. See Projection.lean,
+FitCheck.lean and the measurements in README.md.
+
+2. HOW MUCH IS AT STAKE
+
+The following numbers use the same structural scan as README.md, rooted
+at RHRed.windowRH before proof compression. For each theorem the scan
+ignores its body and type and charges zero for the theorem itself. The
+difference counts nodes reachable only through that theorem. The rows
+overlap. They are upper bounds on possible savings before replacement
+costs, never additive savings.
+
+    exists_isFitFamily                    11,476,627
+    denominatorLe_rowBudget                6,964,976
+    ribet_columns                          4,972,279
+    sum_blockLoss_le                       4,243,733
+    block_defect_le_at_place               3,632,525
+    exists_mFoldTwist_selmerLengthLe       1,473,560
+    exists_length_shaOdd_le                  709,243
+
+3. THE ARITHMETIC TARGET
+
+Fix auxiliary parameters P with modulus 18480. Choose a natural number K
+for these parameters before choosing ε. For every admissible data set D
+write
+
+    u = log b,  A = budget = f a u³,  L = uA,  g = log(1 + b²),
+    h = mainHeight,  r = m · remainder,  d = rowDim,  W = h − r + L,
+    Δ = 5dgA,  q_K = u^K A − L − 4x^99 − 10gA.
+
+Use the rank n of the one family selected by
+Data.exists_family_covolumeSq_le. Then 0 ≤ d − n ≤ 4d/b². The target
+RHRed.Twist.Required D K uses two separate height budgets
+
+    X = nW + 2Δ + db,         Y = 2d(q_K − b − h).
+
+For the height convention see New/Heights/Heights.lean in the compact
+project. For varying families the bounds can be negative.
+
+RHRed.Twist.nonneg gives 0 ≤ 2X + Y. Thus
+
+    d(h − q_K) ≤ nW + 2Δ
+               = dW + (d − n)(−W) + 2Δ
+               ≤ d(W + 4x^99 + 10gA),
+
+using −W ≤ b²x^99. Cancel h and divide by d > 0 to obtain r ≤ u^K A.
+This is RHRed.Twist.star. The old proof uses K = 2. In that case the
+original numeric inequalities give q₂ ≥ 3L and b ≤ L.
+
+RHRed.Twist.eventual takes η = ε/(K + 8) and applies the construction
+of admissible data at that smaller exponent. Since log u = η log x,
+(K + 8) log u = ε log x. The original second-scale window and the
+thick-place count now give the required eventual bound
+
+    primeError d₀ 18480 x ≤ x^(8ε − 1/2)
+
+for the auxiliary prime d₀. RHRed.analyticChord supplies the analytic
+implication. The open cost is proving the two budgets for that rank cheaply.
+
+4. TESTING AVERAGES
+
+Write R(θ) = 𝔷(θ)/𝔷(1) ≠ 0. In RHRed.Twist.Paired choose nonzero H and
+J, with |σH| ≤ exp α and |σJ| ≤ exp β for every automorphism σ of ℂ.
+Choose two local costs eℓ and fℓ satisfying, for all large M,
+
+    α + Σ_{prime ℓ < M} eℓ ≤ X,     β + Σ_{prime ℓ < M} fℓ ≤ Y.
+
+At every embedding ι above ℓ choose a finite nonempty list of twists
+θᵢ. Repetitions are allowed. The local bounds must satisfy
+
+    log |ι(H R(θᵢ))|     ≤ pᵢ,       mean p ≤ eℓ,
+    log |ι(J R(θᵢ)⁻²)|   ≤ qᵢ,       mean q ≤ fℓ.
+
+The list is common to both lines. Some i has 2pᵢ + qᵢ ≤ 2eℓ + fℓ.
+For this i the twist cancels and the product formula for H²J gives
+0 ≤ 2X + Y. For example, pairs of local costs (−1,2) and (1,−2)
+meet both zero mean budgets although neither pair meets both bounds.
+This example only illustrates the selection rule.
+
+A single combined budget would be circular. If 2X + Y ≥ 0 is already
+known, H = J = 1 and θ = 1 with zero local costs pass that combined
+test. The separate budgets preserve the two arithmetic tasks.
+
+5. ALLOWING DIFFERENT TWISTS FOR THE LIFTS
+
+RHRed.Twist.fromLifts gives a second sufficient test. At each embedding
+take a row twist θ and possibly different twists τⱼ for the m lifts.
+Write λⱼ for Data.liftVolume at j and put
+
+    Z = ∏_{1 ≤ j ≤ m} λⱼ(1) / λⱼ(τⱼ).
+
+A row bound Ht(R(θ)) ≤ X suffices together with a product bound Ht(Z) ≤ B
+and a correction family C of height ≤ E satisfying
+
+    |ι(R(θ)⁻²)| ≤ |ι(Z² C)|       at every ι,       2B + E ≤ Y.
+
+This permits individual lift choices. The remaining comparison still
+has to control their product relative to the row twist. For example,
+writing B = d(L − h) + S leaves the allowance
+
+    2S + E ≤ 2d(q_K − b − L).
+
+The checked control RHRed.Twist.singletonSupply takes τⱼ = θ from
+exists_isFitFamily. The volume identity gives equality in the local
+comparison, with C the inverse squared normalization to the power d.
+Here S = 0 and E = 2dL. It also supplies the row bound. This proves the
+test is attainable but does not reduce the cost of choosing θ.
+
+The open step is to bound the row cost, product and correction without
+the simultaneous denominator proof. Independent good lifts alone leave
+the comparison unproved. In particular a bad prime cannot be discarded
+without paying its contribution to the correction.
+
+6. FURTHER VARIANTS ON PAPER
 
 Let u = log b = x^η and A = f a u³. The compact estimate uses
-m · remainder ≤ u² A. It suffices to get
+m · remainder ≤ u² A. A further variant would use
 
     m · remainder ≤ C u^K A
 
@@ -24,109 +144,20 @@ and the error from the second scale then give
 
     primeError ≤ C φ(18480) x^(−1/2 + (K+4)η) + x^(−1000000).
 
-Given a requested ε in (0, 1/100), take η = 4ε/(K+4). Then
-0 < η < 1/100. Divide the right side by x^(−1/2 + 8ε).
+Given a requested ε in (0, 1/100), one can instead take η = 4ε/(K+4).
+Then 0 < η < 1/100. Divide the right side by x^(−1/2 + 8ε).
 The quotient tends to zero, so the exact original fixed bound follows
 eventually. More generally, replacing t/u by t/u^J for a fixed J ≥ 1
 changes K+4 to K+3+J if all the other estimates still hold. This
 permits fixed polynomial losses in log b. A fixed positive power of x
 would leave a gap as ε tends to zero. A factor b would be worse still.
 
-2. WEAKEN THE LOWER BOUND FOR THE SELECTED ROWS
+7. HISTORICAL MEASUREMENTS
 
-A separate historical RHNative archive gives the following rough
-priorities. Those counts used object identity, a different root and a
-different build. They are useful for choosing a problem, and do not enter
-the measured comparison in README.md.
-
-The two key inputs to RHNative.CompactPrimeError.star_inequality are
-Data.exists_family_covolumeSq_le (an upper bound for a chosen family)
-and Data.integral_forms_long (a lower bound for any suitable family).
-Their intersection accounts for 116,470,595 archived nodes. The upper
-bound alone adds 7,318,777 and the lower bound alone adds 20,061,727
-relative to that intersection. These are pairwise differences. Other
-paths in the closed proof can still reach some of those nodes.
-
-A concrete next goal is to prove the lower bound only for a witness
-of the upper bound. Write d for the row dimension, h for the main
-height, L = logB · budget and r = m · remainder. With n independent rows,
-index cost δ and squared covolume bounded by exp(n(h − r + L)), the scalar
-comparison needed at that witness is
-
-    d(h − 3L) ≤ n(h − r + L) + 2δ.
-
-There is also room to weaken the lower bound. Let A = budget, u = logB,
-L = uA, g = log(1 + b²) and W = h − r + L. It suffices to replace 3L by
-
-    q = u²A − L − 4x^99 − 10gA.
-
-Indeed 0 ≤ d − n ≤ 4d/b², −W ≤ b²x^99 and δ ≤ 5dgA give
-
-    d(h − q) ≤ nW + 2δ = dW + (d − n)(−W) + 2δ
-                       ≤ d(W + 4x^99 + 10gA).
-
-Since d > 0, this implies r ≤ q + L + 4x^99 + 10gA = u²A. The original
-final budget inequality gives q ≥ 3L. This is a paper reduction of the
-next step. A shorter proof needs to exploit the construction of the
-selected rows. Applying the existing universal lower bound retains the
-entire dependency. In particular,
-exists_isFitFamily alone dominated 11,503,315 nodes in the archive.
-This is a search target. No such bypass is assumed in the checked proof.
-
-3. TEST ONE COMBINED COST FOR THE LIFT DENOMINATORS
-
-The compact file New/Endgame/LongForms.lean combines two estimates.
-Let V = nW and R(ι) = 𝔷(θ(ι))/𝔷(1) ≠ 0 for each prime-adic embedding ι.
-Write Ht(Y) ≤ c for the project's predicate HeightLe c Y. It allows
-negative c when Y is a varying family. The two estimates have the form
-
-    Ht(R)     ≤ V + 2δ + db,
-    Ht(R⁻²)   ≤ 2d(2L − h).
-
-They come from Data.heightLe_volume_rows and
-Data.heightLe_volume_ratio_sq. Squaring the first family and multiplying
-by the second cancels R. The product formula for the constant family 1
-gives 0 ≤ 2(V + 2δ + db) + 2d(2L − h).
-
-This calculation leaves a precise allowance for nonnegative losses
-E₁ and E₂ in the respective lines. Put
-
-    q_K = u^K A − L − 4x^99 − 10gA.
-
-If 2E₁ + E₂ ≤ 2d(q_K − b − 2L), the same cancellation gives
-d(h − q_K) ≤ V + 2δ. The preceding scalar argument then gives
-m · remainder ≤ u^K A. The original budget and b ≤ L give nonnegative
-slack for K ≥ 2 and u ≥ 1.
-
-The next experiment is to bound the complete product of the compressed
-Gram determinants in New/Rows/LiftVolumeHeight.lean and the accompanying
-rank-one and normalization factors. Only their total loss has to fit.
-Current Data.IsFitFamily supplies much more uniform control. Calling it
-again, even just for the normalization constants in Data.CostsSquares,
-would keep the expensive dependency.
-
-Here is a precise averaging test. Fix two nonzero global witnesses H₁, H₂
-before choosing twists, with archimedean log bounds α₁, α₂ for all field
-automorphisms. For each ι above ℓ, let U₁(θ), U₂(θ) be usable local
-upper bounds for log |ι(H₁ R)| and log |ι(H₂ R⁻²)|. It suffices to show
-on one finite nonempty set of admissible θ for this ι that
-
-    mean_θ (2U₁(θ) + U₂(θ)) ≤ eℓ,
-
-with the same eℓ for every embedding over ℓ and, for all large M,
-
-    2α₁ + α₂ + Σ_{prime ℓ < M} eℓ ≤ 2(V + 2δ + d(q_K − h)).
-
-Indeed some common θ attains at most that mean. The terms involving R
-cancel for that θ, giving the local log bound eℓ for H₁² H₂. Thus the
-constant family 1 satisfies the required height estimate. The two
-inequalities suffice by the product formula. The average is useful only
-for the computable upper bounds. The true weighted log sum is already
-independent of θ. Using unrelated twists in the two terms would invalidate
-the cancellation.
-
-The missing result is a cheap supply of the witnesses and the average
-estimate, especially at exceptional primes. First test the cost of the
-normalizations and rank-one factors at those primes. A replacement that
-still reaches the whole fit-family theorem cannot remove that part of
-the graph.
+The earlier RHNative archive used object identity, a different root
+and a different build. The upper and lower bounds for the rows shared
+116,470,595 archived nodes. The upper bound added 7,318,777 and the
+lower bound added 20,061,727 relative to that intersection. These are
+pairwise differences. Other paths in the full proof can retain some of
+the same nodes. Section 2 uses the current structural count and the
+complete uncompressed reference instead.

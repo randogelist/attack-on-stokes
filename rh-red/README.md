@@ -1,10 +1,10 @@
 # Reducing the ordinary RH proof
 
-The smallest checked proof in this comparison is
-`RHRed.combinedRH : _root_.RiemannHypothesis`. Its complete graph has
-**142,927,939 compound nodes**, about **88,615,322 estimated ERC**.
-The [native work pass](https://github.com/randogelist/test/actions/runs/50571503904)
-checked [revision 26ebe1ef8a](https://github.com/randogelist/attack-on-stokes/tree/26ebe1ef8a26b40708c2303315a9d2b360dd3370/rh-red)
+The smallest checked proof in the `+RHRed:leanArts` comparison is
+`RHRed.projectedRH : _root_.RiemannHypothesis`. Its complete graph has
+**142,897,514 compound nodes**, about **88,596,459 estimated ERC**.
+The [native work pass](https://github.com/randogelist/test/actions/runs/50577162418)
+checked [revision f69695f1dd](https://github.com/randogelist/attack-on-stokes/tree/f69695f1ddb77f9ebf18c1a96d356a485b5d1889/rh-red)
 on Leaner-02, Lean 4.33.0, target `+RHRed:leanArts`.
 The worker reported only `propext`, `Classical.choice` and `Quot.sound`.
 This is a reduction of the existing compact proof. Independent certification
@@ -13,7 +13,7 @@ and exact LeanExport counts remain separate.
 ## Measured results
 
 Every row proves the closed Mathlib statement. The first three changes
-keep exactly the same arithmetic proof. The final two keep exactly the
+keep exactly the same arithmetic proof. The final three keep the
 same analytic implication. The column for extra nodes counts the analytic
 work and final application beyond the arithmetic graph.
 
@@ -25,33 +25,61 @@ work and final application beyond the arithmetic graph.
 | `RHRed.chordRH` | 143,932,741 | 184,273 | 144,117,014 | 9,740 | 89,352,549 |
 | `RHRed.powerRH` | 143,883,345 | 184,273 | 144,067,618 | 49,396 | 89,321,923 |
 | `RHRed.windowRH` | 143,865,196 | 184,273 | 144,049,469 | 18,149 | 89,310,671 |
+| `RHRed.projectionRH` | 143,834,620 | 184,273 | 144,018,893 | 30,576 | 89,291,714 |
 
 The three analytic substitutions save 46,079 of 230,352 extra nodes
-(20.0%). The two changes within the arithmetic proof save 67,545 more.
-Together they remove 113,624 nodes before proof compression.
+(20.0%). The three changes within the arithmetic proof save 98,121 more.
+Together they remove 144,200 nodes before proof compression.
 
-[Combined.lean](RHRed/Combined.lean) reuses the previously checked eight
-batches on the unchanged parts of the proof and compresses the new
-proofs. It checks that the result beats both inputs.
+[Combined.lean](RHRed/Combined.lean) and [FitCheck.lean](RHRed/FitCheck.lean)
+reuse the previously checked eight batches on the unchanged parts of the
+proof and compress the new proofs. They check the statement and axioms
+again after compression.
 
 | Compressed proof | Declarations | All nodes | Estimated ERC |
 |---|---:|---:|---:|
 | `RHRed.reducedRH` | 206,760 | 143,041,786 | 88,685,907 |
 | `RHRed.combinedRH` | 206,478 | 142,927,939 | 88,615,322 |
+| `RHRed.projectedRH` | 206,426 | 142,897,514 | 88,596,459 |
 
-This saves 113,847 nodes over the compressed reference, approximately
-70,585 ERC. Against the original direct proof the saving is 1,235,154
-nodes (0.857%). The final arithmetic proof accounts for 142,753,195
+The projection saves 30,425 nodes over the [previous result](https://github.com/randogelist/test/actions/runs/50571503904).
+The six changes together save 144,272 nodes over the compressed reference,
+about 89,449 ERC. Against the direct proof the saving is 1,265,579
+nodes (0.878%). The final arithmetic proof accounts for 142,722,770
 nodes. The analytic implication alone reaches 16,979,852, of which
 16,805,109 are shared with arithmetic. Adding that implication and one
 application to the arithmetic proof costs 174,744 nodes.
 
-    RHRed.finalBound     : RHInterchange.FixedPrimeBound
-    RHRed.finalCriterion : RHInterchange.FixedPrimeBound → RiemannHypothesis
-    RHRed.combinedRH     : RiemannHypothesis
+    RHRed.projectedBound     : RHInterchange.FixedPrimeBound
+    RHRed.projectedCriterion : RHInterchange.FixedPrimeBound → RiemannHypothesis
+    RHRed.projectedRH        : RiemannHypothesis
 
-[Future arithmetic changes](Arithmetic.txt) derives a weaker sufficient
-covolume estimate and a way to test an average over twists on paper.
+## Testing the simultaneous twists
+
+[Arithmetic.txt](Arithmetic.txt) gives the precise budgets and the remaining
+arithmetic problem. [MeanPair.lean](RHRed/MeanPair.lean) proves that a
+common sample can control two costs in the mean. [FitBudget.lean](RHRed/FitBudget.lean)
+also allows different twists for individual lifts if a correction factor
+covers their product relative to the row twist. [FitRoute.lean](RHRed/FitRoute.lean)
+allows any fixed natural power of log b for each auxiliary prime.
+
+    RHRed.Twist.fromPaired : RHRed.Twist.LocalSupply → RiemannHypothesis
+    RHRed.Twist.viaPaired  : RiemannHypothesis
+
+| Endpoint | Scope | Compound nodes |
+|---|---|---:|
+| `RHRed.Twist.fromLifts` | Conditional comparison of the lifts | 123,364,979 |
+| `RHRed.Twist.fromPaired` | Conditional on the two budgets | 124,139,255 |
+| `RHRed.Twist.singletonSupply` | Closed supply at power 2 | 143,349,070 |
+| `RHRed.Twist.viaPaired` | Closed ordinary RH with that supply | 144,068,274 |
+
+[FitAudit.lean](RHRed/FitAudit.lean) checks that the conditional proof
+avoids `exists_isFitFamily`. The current supply reintroduces it and adds
+19,929,019 nodes beyond the implication, counting only new dependencies.
+The resulting proof exceeds `windowRH` by 18,805 nodes. A replacement
+supply must add fewer than 19,910,214 nodes to beat that uncompressed
+reference. Shared declarations count once. The 11,476,627 nodes exclusive
+to the simultaneous construction in `windowRH` are a target for reduction.
 
 ## Reducing the closed chain
 
@@ -67,7 +95,7 @@ right of 1/2 choose ε = (min(Re s, 1) − 1/2)/64. The quadratic twist
 selection and one-sided Landau argument exclude that zero. Reflection
 handles the other side. The arithmetic proof is included at every step.
 
-### Five substitutions
+### Six substitutions
 
 1. [Tilt.lean](RHRed/Tilt.lean) handles precisely the strip
    1/2 ≤ Re w ≤ 2. Multiply the Mellin expression f(w) by
@@ -93,8 +121,14 @@ handles the other side. The arithmetic proof is included at every step.
 5. [LogThree.lean](RHRed/LogThree.lean) uses log 3 < 2 in the moment
    comparison that chooses the second scale. The moment order ⌈t²/9⌉,
    the interval [t,t²] and the error exp(−t) all stay unchanged.
+6. [Projection.lean](RHRed/Projection.lean) splits the averaging
+   projection into the identity on the image and zero on the kernel.
+   This counts equivariant maps directly from the characteristic polynomial
+   and removes the general maximal eigenspace theorem. The uncompressed
+   comparison removes 1,142,073 nodes and introduces 1,111,497.
 
-[Ladder.lean](RHRed/Ladder.lean) changes one input lemma at a time.
+[Ladder.lean](RHRed/Ladder.lean) and [FitCheck.lean](RHRed/FitCheck.lean)
+change one input lemma at a time.
 The kernel checks each replacement at the old type and checks fresh
 proofs for its consumers. The comparison rejects the displaced results,
 the named legacy RH and GRH endpoints, changed statements and changed
@@ -191,8 +225,8 @@ comparison took 12 seconds.
 ## Checkpoints
 
 The entry target `+RHRed:leanArts` includes the square-bound comparison,
-the five mathematical substitutions and the combined proof. The mathematical
-comparison in `RHRed.Ladder` depends on the four scans. The combined proof
+six mathematical substitutions, compression and the twist experiment.
+The comparison in `RHRed.Ladder` depends on the four scans. The combined proof
 also uses the following checkpoints from `RHRed.Batched`.
 
 | Module | Work |
@@ -203,11 +237,26 @@ also uses the following checkpoints from `RHRed.Batched`.
 | `RHRed.Batch01` through `Batch08` | Rewrite and check proofs in dependency order |
 | `RHRed.Batched` | Check the closed target and compare the two complete graphs |
 
-Lean stores the index, scan results, plan and name mappings in the module
-outputs. Each rewrite batch imports its predecessor's checked theorems.
-An interrupted build can reuse completed modules when their artifacts are
-available and their inputs still match. Only the reduction tools use native
-precompilation. The worker assignment stays unchanged.
+[Reduce.lean](RHRed/Reduce.lean) and [Rewrite.lean](RHRed/Rewrite.lean)
+form the native library `RHRedTools`. Lake stores the index, scan results,
+plan and checked theorem replacements in compiled module outputs. Each
+batch imports its predecessor. The baseline, toolchain, compilation
+settings and checkpoint inputs must match for reuse. An edit to a batch
+also invalidates its successors.
+
+Put new measurements in [Compare.lean](RHRed/Compare.lean),
+[FitAudit.lean](RHRed/FitAudit.lean) or other downstream modules.
+The native library `RHComparisonTools` depends on the checkpoint tools.
+Neither comparison module is imported by the scans or the eight batches.
+That lets the worker reuse compatible outputs from E: after a change to
+the comparison or the candidate proof. A run can still spend time waiting
+for the assigned slot, restoring the checkout and checking the new code.
+
+The [split build](https://github.com/randogelist/test/actions/runs/50574557835)
+completed all eight batches in a combined 291 seconds before a separate
+proof error prevented the target from passing. The [passing build](https://github.com/randogelist/test/actions/runs/50577162418)
+reused all eight and compiled only `FitRoute` (14 seconds), `FitCheck`
+(45 seconds) and `RHRed` (37 seconds). These are observed module timings.
 
 ## Comparing complete proofs
 
