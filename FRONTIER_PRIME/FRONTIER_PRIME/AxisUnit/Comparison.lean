@@ -47,9 +47,13 @@ theorem comparison_moment (r c k : ℕ) (δ : ℝ) :
     continuousOn_const.mul hm
   have hp' : ContinuousOn (fun t => (r : ℝ) / 2 * plusProfile t) (Set.Icc 0 1) :=
     continuousOn_const.mul hp
+  have hadd : ContinuousOn (fun t => mainProfile t + logProfile t) (Set.Icc 0 1) :=
+    pole_cont.add hl
+  have hsub : ContinuousOn (fun t => mainProfile t + logProfile t -
+      ((r : ℝ) / 2 + c) * minusProfile t) (Set.Icc 0 1) := hadd.sub hm'
   unfold comparison
-  rw [moment_sub k ((pole_cont.add hl).sub hm') hp',
-    moment_sub k (pole_cont.add hl) hm', moment_add k pole_cont hl,
+  rw [moment_sub k hsub hp',
+    moment_sub k hadd hm', moment_add k pole_cont hl,
     moment_mul k _ minusProfile, moment_mul k _ plusProfile,
     mul_sub, mul_sub, mul_add, mul_left_comm (scale k) _ (moment k minusProfile),
     mul_left_comm (scale k) _ (moment k plusProfile),
