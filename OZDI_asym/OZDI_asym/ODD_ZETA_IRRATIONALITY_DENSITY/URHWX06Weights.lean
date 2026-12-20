@@ -44,11 +44,11 @@ theorem probeEven_bounds {y : ℝ} (h : 6 ≤ y) :
   unfold probeEven
   constructor
   · calc
-      _ = 16 * (5 * y / 6) ^ 2 / y ^ 6 := by field_simp <;> ring
-      _ ≤ _ := by gcongr <;> assumption
+      _ = 16 * (5 * y / 6) ^ 2 / y ^ 6 := by field_simp; ring
+      _ ≤ _ := by gcongr
   · calc
-      _ ≤ 16 * (7 * y / 6) ^ 2 / y ^ 6 := by gcongr <;> assumption
-      _ = _ := by field_simp <;> ring
+      _ ≤ 16 * (7 * y / 6) ^ 2 / y ^ 6 := by gcongr
+      _ = _ := by field_simp; ring
 
 theorem probeOdd_bounds {y : ℝ} (h : 6 ≤ y) :
     (40 / 3) / y ^ 5 ≤ probeOdd y ∧ probeOdd y ≤ (392 / 3) / y ^ 5 := by
@@ -60,11 +60,11 @@ theorem probeOdd_bounds {y : ℝ} (h : 6 ≤ y) :
   unfold probeOdd
   constructor
   · calc
-      _ = 32 * (5 * y / 6) * (y / 2) / y ^ 7 := by field_simp <;> ring
-      _ ≤ _ := by gcongr <;> assumption
+      _ = 32 * (5 * y / 6) * (y / 2) / y ^ 7 := by field_simp; ring
+      _ ≤ _ := by gcongr
   · calc
-      _ ≤ 32 * (7 * y / 6) * (7 * y / 2) / y ^ 7 := by gcongr <;> assumption
-      _ = _ := by field_simp <;> ring
+      _ ≤ 32 * (7 * y / 6) * (7 * y / 2) / y ^ 7 := by gcongr
+      _ = _ := by field_simp; ring
 
 theorem probeEven_pos {y : ℝ} (h : 6 ≤ y) : 0 < probeEven y := by
   have hy : 0 < y := by linarith
@@ -79,7 +79,10 @@ theorem hasDerivAt_probeEven {y : ℝ} (hy : y ≠ 0) :
   have hd := (((hasDerivAt_id' y).sub (Real.hasDerivAt_sin y)).pow 2).const_mul (16 : ℝ)
   have hq := hd.div ((hasDerivAt_id' y).pow 6) (pow_ne_zero 6 hy)
   unfold probeEven probeOdd
-  convert hq using 1 <;> norm_num <;> field_simp <;> ring
+  refine hq.congr_deriv ?_
+  norm_num
+  field_simp
+  ring
 
 theorem probeOdd_eq_neg_deriv {y : ℝ} (hy : y ≠ 0) :
     probeOdd y = -deriv probeEven y := by

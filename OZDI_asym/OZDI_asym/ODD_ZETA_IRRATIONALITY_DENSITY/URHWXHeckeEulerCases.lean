@@ -51,7 +51,8 @@ theorem mirror_marks_of_adapter (G : GlobalPLSIAdapter F.nontrivialZero) : Mirro
     · have h : -((WX05.mirror s).re - 1/2) = w.re - 1/2 := congrArg Complex.re he
       rw [WX05.mirror_re] at h
       linarith
-    · have h : (WX05.mirror s).im = w.im := congrArg Complex.im he
+    · have h := congrArg Complex.im he
+      change (WX05.mirror s).im = w.im at h
       exact (WX05.mirror_im s).symm.trans h
   exact hw'.symm ▸ hw
 

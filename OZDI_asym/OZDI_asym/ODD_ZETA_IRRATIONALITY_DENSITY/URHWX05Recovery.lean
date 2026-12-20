@@ -47,7 +47,8 @@ theorem active_length (X N : ℕ) :
       rw [hc, mesh]
       simp only [L, Int.cast_mul, Int.cast_natCast, Int.cast_add, Int.cast_one, Int.cast_pow]
       have hp := (degree_pos X).ne'
-      field_simp <;> ring
+      field_simp
+      ring
     _ ≤ _ := add_le_add_right he _
 
 def FitsWindow (φ : TestFunction) (N : ℕ) : Prop :=
@@ -83,13 +84,14 @@ theorem weighted_bound (X : ℕ) {φ : TestFunction} {N : ℕ} (hw : FitsWindow 
     intro k hk hn
     have hout : (N : ℝ) + 1 < |node X k| :=
       lt_of_not_ge (fun h => hn (Finset.mem_filter.mpr ⟨hk, h⟩))
-    rw [w, hw _ hout, zero_mul]
+    simp only [w, hw _ hout, zero_mul]
   have hb0 := (norm_nonneg _).trans (hb 0)
   have hs : |∑ k ∈ active X N, w k| ≤ (active X N).card * (B * δ) := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     have h : ∑ k ∈ active X N, |w k| ≤ ∑ _k ∈ active X N, B * δ := by
       refine Finset.sum_le_sum fun k hk => ?_
-      rw [w, abs_mul, ← Real.norm_eq_abs]
+      unfold w
+      rw [abs_mul, ← Real.norm_eq_abs]
       exact mul_le_mul (hb _) (hf _ (Finset.mem_filter.mp hk).2).le (abs_nonneg _) hb0
     simpa only [Finset.sum_const, nsmul_eq_mul] using h
   change |mesh X * ∑ k ∈ indices X, w k| ≤ _
@@ -196,6 +198,7 @@ theorem trace_integral (H : StripLFamily) (m : H.Object) {φ : TestFunction} {N 
   refine Finset.sum_congr rfl fun s hs => ?_
   change (multiplicity H m s : ℝ≥0∞).toReal • traceTest φ (point s.val) = _
   rw [traceTest, if_pos ((mem_window H m N s).mp hs).1, ENNReal.toReal_natCast, smul_eq_mul]
+  rfl
 
 theorem EulerMatch.trace_limit (A : EulerMatch H m) (hj : A.GeometricJets)
     (φ : TestFunction) :

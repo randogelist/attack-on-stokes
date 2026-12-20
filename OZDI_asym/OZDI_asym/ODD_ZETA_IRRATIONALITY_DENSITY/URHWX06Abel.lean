@@ -30,7 +30,7 @@ theorem abel_identity (u : ℕ → ℝ) (a : ℝ) (N : ℕ) :
       unfold prefixSum
       rw [Finset.sum_range_succ]
     rw [Finset.sum_range_succ, ih, hsum, Finset.sum_range_succ]
-    simp only [Nat.cast_succ, Nat.cast_add, Nat.cast_one, abelStep]
+    simp only [Nat.cast_succ, abelStep]
     ring
 
 private theorem abs_abel_remainder (u : ℕ → ℝ) (N : ℕ) {a : ℝ} (ha : 0 ≤ a)
@@ -106,7 +106,7 @@ private theorem prefix_contraction (u : ℕ → ℝ) (N : ℕ) {ε C M : ℝ}
     rw [Real.rpow_neg hx0.le]
     have h1 := Real.rpow_pos_of_pos hx0 a
     have h2 := Real.rpow_pos_of_pos (show 0 < x + 1 by linarith) ε
-    field_simp [h1.ne', h2.ne'] <;> ring
+    field_simp [h1.ne', h2.ne']
   calc
     _ = abelScale a ε x * (x ^ (-a) * |prefixSum u (N + 1)|) := hid.symm
     _ ≤ abelScale a ε x * (|damped u (N + 1)| +
