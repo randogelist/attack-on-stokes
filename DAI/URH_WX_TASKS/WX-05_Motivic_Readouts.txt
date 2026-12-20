@@ -27,18 +27,23 @@ https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN.m
 Prepared source
 ---------------
 
-WX05.selected_motivic_readout takes ResidualModels. It uses the unit
-Euler product on objects with no strip zeros. For every other object
-give a matched completion, a pole-cleared Euler continuation, the disk
-limit for the full reading and compact recovery for the prime statistic.
-WX05.selected_root_with_wx05 passes h5 and keeps h7 on the same sequences.
+WX05.selected_readout_of_euler takes ResidualRealizations. It uses
+the unit Euler product on objects with no strip zeros. For each other
+object give a matched completion, a matched pole-cleared Euler
+continuation and the disk limit for the full reading.
+
+The PreLean derivation EulerMatch.all_compact recovers the critical
+trace for every continuous compactly supported test. Its odd-test
+version supplies Model.recovery in the earlier ResidualModels route.
+WX05.selected_root_of_euler passes h5 and keeps h7 on these same
+sequences. The new derivation and root application are uncompiled.
 
 WX05.selected_images_with_wxi05 uses finite grid comparisons for the
 active reflection argument alone. Revision 5 also admits its fixed
 threshold test. WX05.selected_shared_of_orders uses the Grand image
-for both sectors under OrderCase. Worker 1 checked the applications
+for both sectors under OrderCase. Worker 1 checked the original applications
 through URHWXCheck at a776f38708. See DAI/URH_WX_NATIVE.md.
-The source map lists the exact residual inputs and the target.
+The source map lists the exact residual inputs and both targets.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX05_PRELEAN_PREFIX.txt
 
 Exact Lean goal
@@ -134,6 +139,9 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX05Selected.lean  selected_motivic_readout, selected_reflection_of_grids
   URHWX05Orders.lean  Revision 5 signed orders and shared Grand image
   URHWX05Check.lean  Conditional root applications and axiom reports
+  URHWX05Recovery.lean  General critical trace and the odd tests
+  URHWX05Cauchy.lean  EulerMatch.all_compact and selected_readout_of_euler
+  URHWX05EulerCheck.lean  selected_root_of_euler and pending probes
 
 Revision 4 readout and reflection contracts
 https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L910-L928

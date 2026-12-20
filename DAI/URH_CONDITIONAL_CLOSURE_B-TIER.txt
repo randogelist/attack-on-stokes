@@ -1031,7 +1031,7 @@ Direct source index:
 Current gap:
   No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
   DAI/URH_WX05_PRELEAN.md derives all six fields from a matched Euler expansion and analytic hypotheses. Section 6 covers Artin L-functions holomorphic on the strip, including sums of monomial representations. The selected identifications remain open.
-  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_motivic_readout, checked at a776f38708. ResidualModels still requires both arithmetic matches, disk convergence and compact recovery for every selected object with a strip zero.
+  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_motivic_readout, checked at a776f38708. The uncompiled WX05.selected_readout_of_euler uses EulerMatch.all_compact to supply compact recovery. ResidualRealizations still requires a matched completion, a matched pole-cleared Euler continuation and disk convergence for every selected object with a strip zero.
 WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.

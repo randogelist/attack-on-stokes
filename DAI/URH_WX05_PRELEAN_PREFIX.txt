@@ -1,10 +1,10 @@
 URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 ========================================================
 
-Status     Worker 1 checked this prefix via URHWXCheck at a776f38708.
-           Both selected-family suppliers remain open.
+Status     Worker 1 checked steps 1–10 via URHWXCheck at a776f38708.
+           Steps 11–20 are PreLean only. Both suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
-Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revisions 4 and 5
+Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, retained H-05 and §31
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX05
 Family     Motivic abbreviates TheEndOfRH.RHAxioms.selectedFamilies.motivic
@@ -12,18 +12,20 @@ Family     Motivic abbreviates TheEndOfRH.RHAxioms.selectedFamilies.motivic
 WX-05   Retained R_READOUT, H-05
 ---------------------------------
 
-The prepared declaration is
+The new entry point uses the two matched analytic functions and the
+disk limit. The prime statistic and its compact limit are derived.
 
-  selected_motivic_readout (supply : ResidualModels) :
+  selected_readout_of_euler (R : ResidualRealizations) :
     ∀ m, AxisReadout (selectedFamilies.motivic.marked.nontrivialZero m)
-      (bM m) (fM supply m) (aM supply m)
+      (bM m) (fM (supplyOfEuler R) m) (aM (supplyOfEuler R) m)
 
 Here bM m j = 5/2 + 2j. The full reading fM evaluates the real part
 of J'/J at 3 + 2j. The arithmetic reading aM takes the prime cutoff
 limit on oddTest j N first and the test radius limit second.
 
-selected_root_with_wx05 applies selected_b_tier_root with this h5.
-It retains h1 through h4, h6 and the following WX-07 obligation.
+selected_root_of_euler applies selected_b_tier_root with this h5.
+It retains h1 through h4, h6 and the following WX-07 obligation,
+where supply = supplyOfEuler R.
 
   ∀ m, ∀ J : ℕ, ∃ j ≥ J, bM m j * (fM supply m j - aM supply m j) ≤ 1
 
@@ -33,8 +35,8 @@ the gap is assumed in the construction of the readout.
 What remains to supply
 ----------------------
 
-  ResidualModels =
-    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → Model Motivic m
+  ResidualRealizations =
+    ∀ m : Motivic.Object, Nonempty (Mark Motivic m) → Realization Motivic m
 
 Mark H m is the subtype of actual strip zeros of H.value m. If this
 subtype is empty, extendModels uses unitModel. The unit is 1 / V on
@@ -43,7 +45,7 @@ coefficients are zero and the pole polynomial is 1. The finite Taylor
 approximant is exactly 1 and the statistic vanishes at every cutoff.
 Even an object with just one critical-line zero needs a residual model.
 
-For each remaining m, the matched-completion route requires four inputs.
+For each remaining m, Realization requires three inputs.
 
   completed   An entire J with all zeros in the strip, identified with
               V up to a nonvanishing analytic factor. Supply the
@@ -60,10 +62,10 @@ For each remaining m, the matched-completion route requires four inputs.
               centered disks tend to the full logarithmic derivative
               reading. The analytic estimate in paper §4 is still needed.
 
-  recovery    CompactRecovery for this very statistic and these marks.
-              At fixed j,N the statistic must tend to the finite weighted
-              sum over the line zeros on the support of oddTest j N.
-              Model.ofComparison can use the two separate limits below.
+Model.ofEuler fills the old Model.recovery field by applying
+EulerMatch.compact_recovery to arithmetic. This passes directly to
+selected_motivic_readout via supplyOfEuler. The original ResidualModels
+interface and selected_root_with_wx05 remain available.
 
 The two StripMatch proofs may start with equality up to their factors
 on accumulating subsets. Analytic uniqueness then gives equality on
@@ -75,6 +77,42 @@ proof for each full reading and CompactRecovery for an independently
 specified statistic. It does not need same-height reflection.
 Model.viaCentered passes Completion.centered and the first integral
 and gap from Model.axis to strip_odd_readout.
+
+Compact recovery   Paper §5
+---------------------------
+
+EulerMatch.all_compact gives the proposed limit for every continuous
+compactly supported real test φ. In centered coordinates traceTest φ
+is φ(y) at x = 0 and zero elsewhere. Its integral against divisor H m
+is the finite sum of φ over the axis zeros, with their actual orders.
+The odd tests give exactly CompactRecovery. No completion, functional
+equation, disk estimate or sparse bound enters this argument.
+
+1) At s = 2 the unordered complex sum in EulerMatch.euler gives a
+   summable norm majorant. Work on a small disk around w = 0 where
+   Re s(w) ≥ 5/2. Omitting terms beyond X costs O(X^(-1/2)) there.
+   The pole polynomial is already included when comparing exponentials.
+
+2) Cauchy's estimate on that disk controls the first d+1 coefficients.
+   The cost (2/r)^d is absorbed by the cutoff since d² ≤ log X
+   eventually. A larger subdisk controls the exact Taylor tail.
+   A second Cauchy estimate gives first derivatives locally at each
+   height. This yields GeometricJets with constants local to that point.
+
+3) At a point z of order n, divide the slope comparison by (s-z)^(2n)
+   in numerator and denominator. On both sampling lines |s-z| ≥ η.
+   The scaled denominator tends to the square of a nonzero unit.
+   After removing n/(s-z) the two slopes have the same limit, even
+   for varying ordinates. Compactness makes the jump error uniform
+   over each fixed test interval. The contributing grid cells have
+   total length at most 2(N+1)+1.
+
+4) Around each pole ordinate y set u = (t-y)/η. The finite sum is
+   the integral of a step function divided by π. Cell width h/η = 4/d
+   tends to zero. A bound by 33 sup|φ|/(1+u²) gives convergence to
+   φ(y) without alignment to the mesh or a Lipschitz assumption.
+   This gives KernelLimit. Step 3 gives LocalComparison. Neither is
+   an input to selected_readout_of_euler.
 
 WX-I05   Active R_IMAGE
 -----------------------
@@ -198,14 +236,55 @@ Module order and checks
    The separate target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05Check:leanArts
 
+11. URHWX05Mesh.lean
+   Grid growth, half-open cells, finite step functions and their exact
+   integrals in the rescaled coordinate u. Uses step 6.
+
+12. URHWX05Kernel.lean
+   kernelSum_tendsto for arbitrary compact tests and kernel_limit.
+
+13. URHWX05Jets.lean
+   GeometricJets at a fixed height and the loss from dividing by
+   powers of the distance to that point. Uses steps 7 and 12.
+
+14. URHWX05Slope.lean
+   Factor the analytic unit locally and compare the two logarithmic
+   derivatives on the moving lines. Includes the order-zero case.
+
+15. URHWX05Poles.lean
+   Identify the local pole order with the matching atom. jump_uniform
+   subtracts all axis poles in the window, including the endpoints.
+
+16. URHWX05Recovery.lean
+   Sum the error over the active nodes. trace_integral identifies the
+   finite sum with the integral. Under GeometricJets, trace_limit and
+   recover give the general and the odd-test formulations of (5).
+
+17. URHWX05Euler.lean
+   Uniform Euler tail and germ_bound near the center. Uses step 13.
+
+18. URHWX05Taylor.lean
+   coefficient_error separates the perturbation of the finite Taylor
+   polynomial from the exact tail. disk_error combines the bounds.
+
+19. URHWX05Cauchy.lean
+   geometricJets, all_compact, compact_recovery, Model.ofEuler and
+   selected_readout_of_euler. Uses steps 8, 16 and 18.
+
+20. URHWX05EulerCheck.lean
+   selected_root_of_euler and pending #check and #print axioms commands.
+   Imports steps 10 and 19. The future target in package OZDI_asym is
+   +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05EulerCheck:leanArts
+
 Evidence boundary
 -----------------
 
 Worker 1 built the joint target importing URHWX05Check at a776f38708.
 See DAI/URH_WX_NATIVE.md for the request, job and axiom reports.
-Inspect the explicit arguments as well. RHAX00_FAMILY_DATA
-selects a family without supplying these arithmetic identifications.
-Paper §§2–6 give analytic arguments, including the Artin application.
-The prefix does not formalize that application, derive the two analytic
-limits from the four paper inputs, or identify the actual selected
-objects. None of WX-05, WX-I05, WX-07 or universal RH is closed.
+
+Steps 11–20 are uncompiled PreLean source. No Lean or Lake execution,
+worker receipt, axiom output or certification is claimed for them.
+Inspect the explicit arguments as well as any future axiom output.
+RHAX00_FAMILY_DATA selects a family without providing the two matches.
+The disk estimate of §4 and the Artin application of §6 remain paper
+arguments. None of WX-05, WX-I05, WX-07 or universal RH is closed.

@@ -1,6 +1,6 @@
 # WX-05 / WX-I05 · Motivic readouts from prime powers and a strip test for reflection
 
-**[Worker 1](URH_WX_NATIVE.md) checked the [Lean prefix](URH_WX05_PRELEAN_PREFIX.txt) at `a776f38708`. Both selected-family obligations remain open.**
+**[Worker 1](URH_WX_NATIVE.md) checked the first ten modules at `a776f38708`. The [compact recovery extension](URH_WX05_PRELEAN_PREFIX.txt) is uncompiled PreLean. Both selected-family obligations remain open.**
 
 For a fixed selected object, the construction below derives both readings, the divisor and the gap from a right-half-plane realization. It uses two evaluations of a finite approximation to the logarithmic derivative, one on each side of the critical line. Their difference detects the zeros on the line with their actual orders. A separate disk calculation recovers the full reading, including every off-line zero.
 
@@ -259,6 +259,10 @@ $$
 
 Indeed each interval costs at most its length times the variation of the product there. Integrating the absolute derivative of the product gives the displayed bound. The grid covers the support once $d$ is large. The integral tends to $\phi(y_l)$, with error $O_\phi(\eta\log(2/\eta))$ by integrating $\operatorname{Lip}(\phi)|t-y_l|$ within distance one and bounding the tails by $2\|\phi\|_\infty$. Since $h/\eta\to0$, this proves (5) with error $O_{m,\phi}(\log(2d)/d)$ for fixed Lipschitz tests. For continuous tests use uniform piecewise linear approximation on a common compact interval. The sampled kernel masses are bounded by $1+2h/(\pi\eta)$ by the same variation estimate applied to the kernel itself.
 
+**The limit used in PreLean.** The [sampled kernel argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Kernel.lean) also gives the qualitative limit directly for continuous tests. Put $u=(t-y)/\eta$ and let $v$ be the left endpoint of the cell containing $u$. Its width is $h/\eta=4/d$. Give that cell the value $\phi(y+\eta v)/(1+v^2)$ if the corresponding index is sampled, and zero otherwise. The integral divided by $\pi$ is exactly the finite kernel sum. Each fixed $u$ eventually lies in a sampled cell and $v\to u$. Since $0\le u-v\le4$, we have $1+u^2\le33(1+v^2)$. Dominated convergence now gives $\phi(y)$, even for a pole between grid points.
+
+The [local slope comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Slope.lean) works at one limiting point $z$ of order $n$ at a time. Divide both parts of the difference quotient for $D_X-U'/U$ by $(s-z)^{2n}$. The denominator tends to the square of the local unit, while (3) and $|s-z|\ge\eta$ force the numerator to zero. The regular parts of the two slopes then cancel in the limit. Allowing the sampled ordinate to vary toward $\Im z$ gives a neighborhood estimate, so compactness gives a uniform error after subtracting the finite pole sum on a fixed window.
+
 ### Odd tests and order of limits
 
 For the project's [odd tests](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHCompactTest.lean#L19-L60) use
@@ -396,6 +400,8 @@ With $N=0$ only the grid point $t=0$ has nonzero test value in (4). The differen
 
 The [task guide at f2aabf963](https://github.com/randogelist/attack-on-stokes/blob/f2aabf96346348341596a262206689e71b339c1f/DAI/URH_WX_TASKS/WX-05_Motivic_Readouts.txt) fixes the requested readout. The [revision 4 migration](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4850-L4865) records how it relates to the active reflection problem. The paper's original Lean references were inspected at that revision.
 
-The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. For each object with a strip zero it still needs a matched completion and Euler continuation, the disk limit of §4 and compact recovery from §5. The [two root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) retain their explicit supplier arguments. The analytic estimates and Artin application remain paper proofs.
+The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. The [original root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) keep their explicit supplier arguments.
+
+The [new PreLean derivation](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Cauchy.lean) obtains (5) from `EulerMatch` for all continuous compactly supported tests. It uses the [same divisor](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Recovery.lean) as the full reading. The [new root application](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05EulerCheck.lean) still requires a matched completion, a matched Euler continuation and the disk limit for each selected object with a strip zero. The sparse bound remains separate. The disk estimate of §4 and the Artin application of §6 remain paper arguments. No compilation, worker receipt or axiom report is claimed for this extension.
 
 Revision 5 adds a [fixed-threshold comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Reflection.lean) and a [shared Grand image under signed-order detection](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean). The latter starts from a pointwise character bound and orthogonality. Detection only on the right still requires independent reflection. Detection on both sides allows the Grand line law to exclude a left mark directly.
