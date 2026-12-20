@@ -1,6 +1,6 @@
 # WX-05 / WX-I05 · Motivic readouts from prime powers and a strip test for reflection
 
-**Paper proof with a separate [uncompiled PreLean prefix](URH_WX05_PRELEAN_PREFIX.txt). Both selected-family obligations remain open.**
+**[Worker 1](URH_WX_NATIVE.md) checked the [Lean prefix](URH_WX05_PRELEAN_PREFIX.txt) at `a776f38708`. Both selected-family obligations remain open.**
 
 For a fixed selected object, the construction below derives both readings, the divisor and the gap from a right-half-plane realization. It uses two evaluations of a finite approximation to the logarithmic derivative, one on each side of the critical line. Their difference detects the zeros on the line with their actual orders. A separate disk calculation recovers the full reading, including every off-line zero.
 
@@ -396,6 +396,6 @@ With $N=0$ only the grid point $t=0$ has nonzero test value in (4). The differen
 
 The [task guide at f2aabf963](https://github.com/randogelist/attack-on-stokes/blob/f2aabf96346348341596a262206689e71b339c1f/DAI/URH_WX_TASKS/WX-05_Motivic_Readouts.txt) fixes the requested readout. The [revision 4 migration](https://github.com/randogelist/attack-on-stokes/blob/7a248894a0f8f9510a6cdbe0f7adc6efd41dff05/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4850-L4865) records how it relates to the active reflection problem. The paper's original Lean references were inspected at that revision.
 
-The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. For each object with a strip zero it still needs a matched completion and Euler continuation, the disk limit of §4 and compact recovery from §5. The [two root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) retain their explicit supplier arguments. The analytic estimates and Artin application remain paper proofs. No compilation, worker receipt or axiom report is claimed.
+The [prepared readout](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Selected.lean) handles the zero-free case with the constant Euler product. For each object with a strip zero it still needs a matched completion and Euler continuation, the disk limit of §4 and compact recovery from §5. The [two root applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Check.lean) retain their explicit supplier arguments. The analytic estimates and Artin application remain paper proofs.
 
 Revision 5 adds a [fixed-threshold comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Reflection.lean) and a [shared Grand image under signed-order detection](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX05Orders.lean). The latter starts from a pointwise character bound and orthogonality. Detection only on the right still requires independent reflection. Detection on both sides allows the Grand line law to exclude a left mark directly.

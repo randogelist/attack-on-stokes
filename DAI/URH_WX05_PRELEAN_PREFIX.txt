@@ -1,7 +1,8 @@
 URH   /   WX-05 and WX-I05   /   Motivic PreLean prefix
 ========================================================
 
-Status     Uncompiled source. Both selected-family suppliers remain open.
+Status     Worker 1 checked this prefix via URHWXCheck at a776f38708.
+           Both selected-family suppliers remain open.
 Paper      DAI/URH_WX05_PRELEAN.md, first published at abee08be7
 Register   DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt, revisions 4 and 5
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -193,16 +194,16 @@ Module order and checks
    and the existing URHWXI06Grand.lean.
 
 10. URHWX05Check.lean
-   The root applications and the prepared #check and #print axioms
-   commands. The future target in package OZDI_asym is
+   The root applications and the #check and #print axioms commands.
+   The separate target in package OZDI_asym is
    +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX05Check:leanArts
 
 Evidence boundary
 -----------------
 
-This prefix contains source only. No Lean or Lake execution, worker
-receipt, axiom output or certification is reported for it. Inspect the
-explicit arguments as well as future axiom reports. RHAX00_FAMILY_DATA
+Worker 1 built the joint target importing URHWX05Check at a776f38708.
+See DAI/URH_WX_NATIVE.md for the request, job and axiom reports.
+Inspect the explicit arguments as well. RHAX00_FAMILY_DATA
 selects a family without supplying these arithmetic identifications.
 Paper §§2–6 give analytic arguments, including the Artin application.
 The prefix does not formalize that application, derive the two analytic

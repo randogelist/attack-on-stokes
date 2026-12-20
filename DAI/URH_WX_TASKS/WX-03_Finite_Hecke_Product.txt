@@ -31,7 +31,8 @@ matches with actual selected objects. The general residual goal below
 also permits other constructions.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX03_PRELEAN_PREFIX.txt
 
-Section 7 and URHWX03RationalCheck give the cyclotomic route. For each
+Worker 1 checked the Section 7 target URHWX03RationalCheck through
+URHWXCheck at a776f38708. See DAI/URH_WX_NATIVE.md. For each
 complete Dirichlet level use LevelAt.literalList. The reduced literal
 goal OutsideLevels H concerns objects without a singleton or complete
 level. remainingProduct takes that goal at the selected type. A match

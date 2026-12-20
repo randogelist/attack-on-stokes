@@ -18,7 +18,7 @@ uses `mixedProduct` in both routes under `MixedSupply`. Section 3 goes
 beyond the source, which tests a specified field given its arithmetic
 data. [Worker 1](https://github.com/randogelist/test/actions/runs/50552969899/job/155986055576) built the five modules at `94bebf100d` with exit code 0.
 
-**Section 7.** The [cyclotomic target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean)
+**[Worker 1](URH_WX_NATIVE.md) checked the Section 7 source at `a776f38708`.** The [cyclotomic target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03RationalCheck.lean)
 derives the product for complete Dirichlet levels. It separates the literal
 product and pointwise cover applications of [revision 5](URH_CONDITIONAL_CLOSURE_B-TIER.txt).
 

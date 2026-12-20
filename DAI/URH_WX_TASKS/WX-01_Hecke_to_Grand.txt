@@ -43,8 +43,9 @@ The joint receipt at ea608b24f7 is specific to that revision.
 Pre-Lean BX-15 in URHWXHeckeGrid.lean and URHWXHeckeGridApprox.lean
 gives WX01.selected_grid_cover and WX01.selected_approx_cover. Both
 produce h1 given the Grand adapter and (34.2) on every box. The import
-target URHWXHeckeGridCheck includes the scope and joint tests. These
-five grid modules are uncompiled. The selected comparisons are open.
+target URHWXHeckeGridCheck includes the scope and joint tests. Worker 1
+checked all five modules via URHWXCheck at a776f38708. See
+DAI/URH_WX_NATIVE.md. The selected comparisons are open.
 https://github.com/randogelist/attack-on-stokes/blob/main/DAI/URH_WX01_PRELEAN.md
 
 [ ] Start with an arbitrary L : F.hecke.Object. Identify the arithmetic

@@ -3,6 +3,7 @@ URH   /   WX-03 and WX-I03   /   Finite Hecke PreLean prefix
 
 Status     Both rows remain OPEN.
 Original   Native work pass for URHWX03Check at 94bebf100d.
+Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extension  URHWX03ConductorCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
@@ -166,7 +167,8 @@ The separate opt-in target for the six new modules is
    OtherZeros and the canonical split. Both keep selectedUniversal.
 
 The original receipt covers only the five modules at its recorded
-revision. It does not cover the cyclotomic or conductor extensions.
+revision. The joint check at a776f38708 also covers the six cyclotomic
+modules. The later conductor extension is separate.
 
 Conductor and individual labels, uncompiled
 -------------------------------------------

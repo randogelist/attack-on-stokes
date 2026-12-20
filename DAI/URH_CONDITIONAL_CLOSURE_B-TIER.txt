@@ -956,7 +956,7 @@ Direct source index:
 Current gap:
   The arithmetic product/containment/zero-readout data have not been constructed in this active spine.
   DAI/URH_WX03_PRELEAN_PREFIX.txt records the check of WX03.selected_root_with_wx03 at 94bebf100d. Each residual object still needs a cyclic or trace list of selected factors for this construction.
-  The separate uncompiled WX03.selected_root_outside_levels uses literal lists only beyond singletons and complete Dirichlet levels.
+  WX03.selected_root_outside_levels, checked at a776f38708, uses literal lists only beyond singletons and complete Dirichlet levels.
   With an actual DirichletModel M, the uncompiled WX03.selected_root_literal needs M.OtherFields and WX03.selected_root_labels uses the auxiliary reading of BX-18. No such model is assumed in the register.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
@@ -1002,7 +1002,7 @@ Direct source index:
 Current gap:
   No actual motivic family reconstruction/readout instance is supplied in the indexed closure.
   DAI/URH_WX05_PRELEAN.md derives all six fields from a matched Euler expansion and analytic hypotheses. Section 6 covers Artin L-functions holomorphic on the strip, including sums of monomial representations. The selected identifications remain open.
-  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes the uncompiled WX05.selected_motivic_readout. ResidualModels still requires both arithmetic matches, disk convergence and compact recovery for every selected object with a strip zero.
+  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_motivic_readout, checked at a776f38708. ResidualModels still requires both arithmetic matches, disk convergence and compact recovery for every selected object with a strip zero.
 WX -> BX exit criterion:
   Complete paper construction of every required readout field for every selected motivic object.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -4850,7 +4850,7 @@ Available composition:
   DAI/URH_WX01_PRELEAN.md indexes the WX01 endpoints. selected_local_cover uses only the chosen completions. selected_hecke_cover derives matchL from gamma expansions and cofinal odd matches.
   WX01.log_cover uses finite logarithmic derivative comparisons. WX01.selected_log_cover separates translated primitive characters from the remaining selected cases.
   WX01.selected_providers G liftL h2 h3 uses GammaLift with the odd test of BX-16.
-  Pre-Lean BX-15 in URHWXHeckeGridCheck. WX01.selected_grid_cover supplies h1 from (34.2) with G. WX01.selected_grid_iff_cover gives both directions. WX01.selected_approx_cover allows O(1/n) errors. WX01.selected_joint_iff shares the Hecke readings with WX-I02.
+  Worker 1 checked BX-15 in URHWXHeckeGridCheck at a776f38708. WX01.selected_grid_cover supplies h1 from (34.2) with G. WX01.selected_grid_iff_cover gives both directions. WX01.selected_approx_cover allows O(1/n) errors. WX01.selected_joint_iff shares the Hecke readings with WX-I02.
   Pre-Lean BX-16 in URHWXHeckeSamples and URHWXHeckeShared. WX01.selected_finite_cover G S uses (35.1) for each lift. WX01.selected_finite_local_cover uses (35.1) with local lifts and their one-way strip readout.
 Dependencies: RI-03, RI-04, BX-15, BX-16, J-01, J-27
 Remaining gap:
@@ -4886,7 +4886,7 @@ Available composition:
   DAI/URH_WX03_PRELEAN.md derives the cyclic product when each power occurs at its own conductor and gives an exact test for lists with finite-order Hecke labels.
   BX-18 constructs the record from one covering field per distinct strip function under countability. Individually matched finite-order labels suffice on that route. For the stronger literal reading, retain the companion/product checks of J-07.
   DAI/URH_WX03_PRELEAN_PREFIX.txt maps WX03.mixedProduct to both checked roots under MixedSupply selectedFamilies.finiteHecke.
-  Section 7 of DAI/URH_WX03_PRELEAN.md and the uncompiled URHWX03RationalCheck target add WX03.remainingProduct under OutsideLevels. The separate WX03.selected_shared_cover implements Section 37.2 without filling classField.
+  Section 7 of DAI/URH_WX03_PRELEAN.md and URHWX03RationalCheck (checked at a776f38708) add WX03.remainingProduct under OutsideLevels. The separate WX03.selected_shared_cover implements Section 37.2 without filling classField.
   Sections 8–9 and URHWX03ConductorCheck prepare the two Section 51 applications under individual Dirichlet labels M. WX03.selected_orders_literal asks for M.OtherFields after the conductor test. WX03.selected_orders_labels uses the record of Section 37.1. These additions are uncompiled.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
@@ -4919,7 +4919,7 @@ Available composition:
   An actual motivic AxisReadout/CenteredDivisor, or a direct selected reflection theorem.
   DAI/URH_WX05_PRELEAN.md sections 1 and 5 give an equivalent comparison on finite strip grids and its prime-power version. Sections 6–7 give reflection from positive Artin orders or a matching strip functional equation.
   BX-15 gives the fixed-threshold version of the exact grid test. BX-17 gives reflection for marks matching positive signed Artin orders and a separate descent under off-line detection.
-  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes the uncompiled WX05.selected_reflection_of_threshold and WX05.selected_shared_of_orders. The grid tests or signed-order inputs for the selected objects remain open.
+  DAI/URH_WX05_PRELEAN_PREFIX.txt indexes WX05.selected_reflection_of_threshold and WX05.selected_shared_of_orders, checked at a776f38708. The grid tests or signed-order inputs for the selected objects remain open.
 Dependencies: RI-01, RI-02, BX-15, BX-17, J-08
 Remaining gap:
   Strip holomorphy and one nonzero strip value do not supply reflection. No selected motivic reflection instance is constructed here.
@@ -6093,7 +6093,7 @@ Use the hD displayed above in the proof of mImageRaw. All terms refer
 to the same selectedFamilies. Worker 1 checked this application in
 selected_urh_shared_grand_image at ea608b24f7. The detect
 argument assumes the literal-zero consequence of Section 36.1. E, M and
-the other suppliers remain explicit. See DAI/URH_WX_NATIVE.md.
+the other suppliers remain explicit. For the OrderCase version at a776f38708 see DAI/URH_WX_NATIVE.md.
 
 42. DIRECT SOURCE INDEX FOR REVISION 5
 ---------------------------------------

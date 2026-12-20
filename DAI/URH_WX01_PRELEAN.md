@@ -3,8 +3,8 @@
 **WX-01 remains open for the selected family.** The original cover and
 the logarithmic derivative route have [revision-specific receipts](URH_WX_NATIVE.md).
 The [finite coefficient tests](#finite-coefficient-tests-for-wx-01-and-wx-02)
-passed the joint check at `ea608b24f7`. The new [BX-15 grid tests](#grid-tests-for-wx-01)
-are uncompiled pre-Lean source.
+passed the joint check at `ea608b24f7`. The [BX-15 grid tests](#grid-tests-for-wx-01)
+passed the joint check at `a776f38708`.
 The [task](URH_WX_TASKS/WX-01_Hecke_to_Grand.txt) and
 [revision 5, §31](https://github.com/randogelist/attack-on-stokes/blob/6e0f87d96d5f6ff36fbdad0942490c03128d2d21/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L4806-L4820)
 require the same type. Write `F` for
@@ -119,7 +119,7 @@ retaining `h2` through `h7`.
 
 ## Grid tests for WX-01
 
-**Uncompiled pre-Lean for [BX-15, §34.1](https://github.com/randogelist/attack-on-stokes/blob/01c6b4e17731683d53d29dd08f742e92b56d219c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5210-L5267).**
+**Worker 1 checked the conditional proofs for [BX-15, §34.1](https://github.com/randogelist/attack-on-stokes/blob/01c6b4e17731683d53d29dd08f742e92b56d219c/DAI/URH_CONDITIONAL_CLOSURE_B-TIER.txt#L5210-L5267).**
 Fix $G$ and a selected Hecke object $L$. For each $k\ge3$, choose
 a finite set $A$ of selected Grand data **before** choosing the mesh.
 On the [WX-02 rectangles](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindBoxes.lean)
