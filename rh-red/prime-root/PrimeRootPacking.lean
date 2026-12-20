@@ -11,6 +11,67 @@ proof. A single kernel pass combines proof folding and equality simplification.
 namespace PrimeRootPacking
 open Lean RHRed
 
+/-- Accumulate exactly the compound-node and dependency statistics of
+`RHRed.inspectDecl`. The two roots share a visited set. Neither wrapping them
+in an application nor visiting the same subterm twice is necessary. -/
+private structure Summary where
+  seen : Std.HashSet Expr := {}
+  deps : Std.HashSet Name := {}
+  size : Nat := 0
+  deriving Inhabited
+
+/-- Preorder and child order matter because the planner assigns group names
+using the resulting postorder. A Lean expression cannot contain itself, so
+we can mark on entry and use a single lookup per node. -/
+private partial def gather (e : Expr) (s : Summary) : Summary :=
+  let ⟨seen, deps, size⟩ := s
+  let (found, seen) := seen.containsThenInsert e
+  if found then ⟨seen, deps, size⟩ else
+    match e with
+    | .app f a | .lam _ f a _ | .forallE _ f a _ =>
+      gather a (gather f ⟨seen, deps, size + 1⟩)
+    | .letE _ t v b _ =>
+      gather b (gather v (gather t ⟨seen, deps, size + 1⟩))
+    | .const n _ => ⟨seen, deps.insert n, size⟩
+    | .proj n _ b => gather b ⟨seen, deps.insert n, size + 1⟩
+    | .mdata _ b => gather b ⟨seen, deps, size⟩
+    | _ => ⟨seen, deps, size⟩
+
+private def summarize (ci : ConstantInfo) : RHRed.Entry :=
+  let s := gather ci.type {}
+  let t := match ci.value? (allowOpaque := true) with
+    | some v => gather v s
+    | none => s
+  ⟨t.size, t.deps.toArray⟩
+
+/-- Same iterative DFS as RHRed.scan, with a single graph lookup on a hit. -/
+private def scanClosure (env : Environment) (root : Name) (cache : RHRed.Graph) : IO RHRed.Result := do
+  let mut graph := cache
+  let mut reached : NameHashSet := {}
+  let mut count := 0
+  let mut order := #[]
+  let mut todo := #[(root, false)]
+  while !todo.isEmpty do
+    let (n, done) := todo.back!
+    todo := todo.pop
+    if done then
+      order := order.push n
+      continue
+    if reached.contains n then continue
+    reached := reached.insert n
+    let mut row := graph[n]?
+    if row.isNone then
+      let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
+      let entry := summarize ci
+      graph := graph.insert n entry
+      row := some entry
+    let entry := row.get!
+    count := count + entry.size
+    todo := todo.push (n, true)
+    for d in entry.deps do
+      if !reached.contains d then todo := todo.push (d, false)
+  return ⟨graph, count, order⟩
+
 private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
@@ -231,13 +292,13 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   unless original.type.isConstOf `RiemannHypothesis do throwError "Original RH type changed"
   let a ← checkedAxioms root
   let axiomsDone ← IO.monoMsNow
-  let before ← scan env root {}
+  let before ← scanClosure env root {}
   IO.println s!"PrimeRoot scanned {before.order.size} declarations"
   let scanned ← IO.monoMsNow
   let staged ← stage env before root changes
   let env ← getEnv
   let stagedAt ← IO.monoMsNow
-  let mid ← scan env staged before.graph
+  let mid ← scanClosure env staged before.graph
   for (src, replacement) in changes do
     unless mid.order.contains replacement && !mid.order.contains src do
       throwError "Exchange failed for {src}"
@@ -252,7 +313,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let b ← checkedAxioms dest
   unless b.size == a.size && b.all (fun ax => a.contains ax) do throwError "Changed axioms"
   let checked ← IO.monoMsNow
-  let after ← scan env dest mid.graph
+  let after ← scanClosure env dest mid.graph
   let mut reached : NameHashSet := {}
   for n in after.order do reached := reached.insert n
   for n in #[window, `RHRedPrimeRoot.uniform_prime_root_window, `RHRedPrimeRoot.fixed_log_root_window] do
