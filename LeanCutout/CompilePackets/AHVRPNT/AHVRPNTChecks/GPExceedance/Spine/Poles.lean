@@ -49,7 +49,7 @@ private theorem reg_factor (z : ℂ) :
       zetaReg =ᶠ[𝓝 z] fun u => (u - z) ^ analyticOrderNatAt zetaReg z * h u := by
   have hfin : analyticOrderAt zetaReg z ≠ ⊤ := by
     intro ht
-    have he := (analyticOrderAt_eq_top_iff_eq_zero z zetaReg_analytic).mp ht
+    have he := (AnalyticOnNhd.analyticOrderAt_eq_top_iff_eq_zero z zetaReg_analytic).mp ht
     exact zetaReg_one (congrFun he 1)
   simpa only [smul_eq_mul] using (zetaReg_analytic z).analyticOrderAt_ne_top.mp hfin
 
@@ -57,7 +57,7 @@ private theorem log_shift_pow (z u : ℂ) (m : ℕ) :
     logDeriv (fun w : ℂ => (w - z) ^ m) u = (m : ℂ) / (u - z) := by
   have hd : HasDerivAt (fun w : ℂ => w - z) 1 u := (hasDerivAt_id' u).sub_const z
   rw [logDeriv_fun_pow hd.differentiableAt m, logDeriv_apply, hd.deriv]
-  simp only [one_div, div_eq_mul_inv, one_mul]
+  simp only [div_eq_mul_inv, one_mul]
 
 /-- Subtract one principal part. All other points away from the zero set
 retain analyticity, even in a disk that contains the point 1. -/

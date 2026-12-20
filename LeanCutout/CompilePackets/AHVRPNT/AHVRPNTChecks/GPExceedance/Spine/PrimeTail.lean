@@ -35,7 +35,7 @@ theorem cutoff_factorial {x : ℝ} {k : ℕ} (hx : 1 ≤ x) (hcut : (10 : ℝ)^k
       _ ≤ _ := Real.rpow_le_rpow (by positivity) hcut (by norm_num)
   have h₂ : (Real.log x * (1/2))^k / (k.factorial : ℝ) ≤ x ^ (1/2 : ℝ) := by
     rw [Real.rpow_def_of_pos hx0]
-    exact Real.pow_div_factorial_le_exp (by positivity) k
+    exact Real.pow_div_factorial_le_exp (Real.log x * (1/2)) (by positivity) k
   calc
     _ = (3 : ℝ)^k * ((Real.log x * (1/2))^k / (k.factorial : ℝ)) := by
       rw [← mul_div_assoc, ← mul_pow, ← mul_pow,
@@ -70,11 +70,13 @@ private theorem tailTerm_le (k : ℕ) (t : ℝ) (n : ℕ) : ‖tailTerm k t n‖
   have hmaj : 0 ≤ major n := by unfold major; positivity
   by_cases hn : n ≤ 10^(k+1)
   · simpa only [tailTerm, if_pos hn, norm_zero] using hmaj
-  have hn0 : n ≠ 0 := by omega
+  have hlarge : (10 : ℕ)^(k+1) < n := lt_of_not_ge hn
+  have hn0 : n ≠ 0 := (lt_of_le_of_lt (Nat.zero_le _) hlarge).ne'
   have hn1 : 1 ≤ (n : ℝ) := Nat.one_le_cast.mpr (Nat.one_le_iff_ne_zero.mpr hn0)
   have hn' : 0 < (n : ℝ) := by linarith
   have hcut : (10 : ℝ)^k ≤ n := by
-    have h : (10 : ℕ)^k ≤ n := by rw [pow_succ] at hn; omega
+    have h : (10 : ℕ)^k ≤ n :=
+      (pow_le_pow_right₀ (by decide : 1 ≤ (10 : ℕ)) (Nat.le_succ k)).trans hlarge.le
     exact_mod_cast h
   have hlog := Real.log_nonneg hn1
   have hlog' : ‖Complex.log (n : ℂ)‖ = Real.log n := by

@@ -45,7 +45,7 @@ private lemma deriv_polePoly (k : ℕ) {z : ℂ} (hz : z ≠ 0) (u : ℂ) :
       have hn : ((k+1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero k
       simp only [Nat.add_sub_cancel, mul_one, Nat.factorial_succ, Nat.cast_mul,
         mul_div_mul_left _ _ hn] at hd
-      exact hd
+      simpa only [Nat.factorial_succ, Nat.cast_mul] using hd
     have hp : polePoly (k+1) z = fun v =>
         (polePoly k z v + v^(k+1)/((k+1).factorial : ℂ)) / z := funext (polePoly_succ k z)
     rw [hp]

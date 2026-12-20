@@ -69,9 +69,11 @@ private lemma upperPower_inj : Function.Injective upperPower := by
   have he : Nat.Primes.prodNatEquiv (x.1, x.2 + 2) =
       Nat.Primes.prodNatEquiv (y.1, y.2 + 2) := Subtype.ext h
   have eq := Nat.Primes.prodNatEquiv.injective he
+  have hp := congrArg Prod.fst eq
+  change x.1 = y.1 at hp
   have hk := congrArg Prod.snd eq
   change x.2 + 2 = y.2 + 2 at hk
-  exact Prod.ext (congrArg Prod.fst eq) (Nat.add_right_cancel hk)
+  exact Prod.ext hp (Nat.add_right_cancel hk)
 
 private lemma oddRow_support (n : ℕ) (hn : n ∉ Set.range upperPower) : oddRow n = 0 := by
   unfold oddRow
