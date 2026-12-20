@@ -33,7 +33,7 @@ theorem genus_convergence (ρ : ι → ℂ) (hs : Summable (fun i => (‖ρ i‖
     let R := max 1 M
     have hr : 0 ≤ R := le_trans zero_le_one (le_max_left _ _)
     have hu := hs.mul_left (R^2)
-    refine hasProdUniformlyOn_one_add hK (hu.mul_left 3) ?_ ?_
+    refine Summable.hasProdUniformlyOn_one_add (f := f) hK (hu.mul_left 3) ?_ ?_
     · filter_upwards [hu.tendsto_cofinite_zero.eventually_le_const zero_lt_one] with i hi z hz
       have hb : ‖z / ρ i‖^2 ≤ R^2 * (‖ρ i‖⁻¹)^2 := by
         rw [norm_div, div_eq_mul_inv, mul_pow]
@@ -55,7 +55,7 @@ theorem genus_with_exponential (ρ : ι → ℂ) (hs : Summable (fun i => (‖ρ
         exponential A B z * ∏ i ∈ S, genusFactor (ρ i) z)
       (fun z => exponential A B z * ∏' i, genusFactor (ρ i) z) atTop Set.univ := by
   intro u hu x hx
-  obtain ⟨ε, hε, hsub⟩ := Metric.mem_uniformity_iff.mp hu
+  obtain ⟨ε, hε, hsub⟩ := Metric.mem_uniformity_dist.mp hu
   let C := ‖exponential A B x‖ + 1
   have hC : 0 < C := by unfold C; positivity
   have he : Continuous (fun z => ‖exponential A B z‖) := by unfold exponential; fun_prop
