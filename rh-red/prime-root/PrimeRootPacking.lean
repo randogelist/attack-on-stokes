@@ -418,9 +418,32 @@ private def checkedAxioms (root : Name) : CoreM (Array Name) := do
   logInfo m!"{root} axioms {axs}"
   return axs
 
+/-- Compare two receivers at the identical arithmetic proof before doing
+any of the joint exchanges. Count a shared dependency only once. -/
+private def receiverDelta (env : Environment) (before : Result)
+    (provider original candidate : Name) : CoreM Bool := do
+  unless before.order.contains provider && before.order.contains original do
+    throwError "Missing fixed-bound input or original receiver"
+  unless (← proofAt env original).type == (← proofAt env candidate).type do
+    throwError "Receiver type changed"
+  let bound ← scanClosure env provider before.graph
+  let old ← scanClosure env original before.graph
+  let alt ← scanClosure env candidate before.graph
+  let mut shared : NameHashSet := {}
+  for n in bound.order do shared := shared.insert n
+  let extra (r : Result) := r.order.foldl (fun acc n =>
+    if shared.contains n then acc else acc + r.graph[n]!.size) (0 : Nat)
+  let a := extra old
+  let b := extra alt
+  unless !alt.order.contains original && !alt.order.contains provider do
+    throwError "Receiver depends on the control or the supplier"
+  logInfo m!"PrimeRoot receiver standalone {old.nodes} → {alt.nodes}, beyond fixedBound {a} → {b}, arithmetic {bound.nodes}"
+  return decide (b < a)
+
 /-- The only exported score is a structural diagnostic. Exact ERC requires
 a separate, complete, single-root LeanExport stream. -/
-def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit := do
+def run (root dest window : Name) (changes : Array (Name × Name))
+    (receiver : Option (Name × Name × Name) := none) : CoreM Unit := do
   let env ← getEnv
   let started ← IO.monoMsNow
   let original ← proofAt env root
@@ -429,12 +452,19 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
   let axiomsDone ← IO.monoMsNow
   let before ← scanClosure env root {}
   IO.println s!"PrimeRoot scanned {before.order.size} declarations"
+  let mut selected := changes
+  if let some (provider, source, candidate) := receiver then
+    if ← receiverDelta env before provider source candidate then
+      selected := selected.push (source, candidate)
+      logInfo m!"PrimeRoot receiver selected {candidate}"
+    else
+      logInfo m!"PrimeRoot receiver retained {source}"
   let scanned ← IO.monoMsNow
-  let (staged, renamed) ← stage env before root changes
+  let (staged, renamed) ← stage env before root selected
   let env ← getEnv
   let stagedAt ← IO.monoMsNow
   let mid ← scanClosure env staged before.graph
-  for (src, replacement) in changes do
+  for (src, replacement) in selected do
     let current := (renamed[replacement]?).getD replacement
     unless mid.order.contains current && !mid.order.contains src do
       throwError "Exchange failed for {src}"
@@ -461,7 +491,7 @@ def run (root dest window : Name) (changes : Array (Name × Name)) : CoreM Unit 
       if let some (.thmInfo th) := env.find? n then
         if th.type == original.type then throwError "Unexpected RH input {n}"
   for n in #[root, staged, `exists_data, `RHRedWeakPNT.radialRH, `RHRedWeakPNT.prime_window,
-      `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ changes.map Prod.fst do
+      `RHInterchange.directRH, `riemannHypothesis, `New.grh] ++ selected.map Prod.fst do
     if reached.contains n then throwError "Unexpected dependency {n}"
   for item in items do
     if item.embed && reached.contains item.src then throwError "Retained folded input {item.src}"

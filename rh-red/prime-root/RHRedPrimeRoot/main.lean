@@ -1,4 +1,5 @@
 import RHRedPrimeRoot.Spine.Radial
+import RHRedPrimeRoot.Receiver
 import RHRed.Tilt
 import RHRed.Chord
 import RHRed.Projection
@@ -35,6 +36,8 @@ private def pack : Lean.CoreM Unit :=
       (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
       (``Data.exists_isSteep, ``Data.steepByRank),
       (``Data.heightPerRow_le, ``RHRed.FactorialStep.heightPerRow_le)]
+    (receiver := some (``RHRedPrimeRoot.fixedBound, ``RHInterchange.fromFixedBound,
+      ``RHRedPrimeRoot.Receiver.fromFixedBound))
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
