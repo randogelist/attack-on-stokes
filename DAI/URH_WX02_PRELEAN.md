@@ -11,6 +11,9 @@ remaining boxes. Its four source files are uncompiled PreLean.
 Section 9 gives a single sequence covering all represented fields, with
 finitely many exact circle integrals per stage. That source is also
 uncompiled PreLean.
+Section 10 gives a finite test for standards known to come from
+ordinary ideal-class characters. It uses a strict inequality at a
+field-dependent cutoff. Its seven modules are uncompiled PreLean.
 
 One attained equality at $s=2$ detects the trivial Euler factors of a
 unitary Hecke candidate.
@@ -810,3 +813,135 @@ to Grand cover, remaining WX-03 lists, Grand reflection and image,
 and motivic order cases. `trivial_moments` applies to the separate
 literal sector. Finding the actual selected lists and proving (8)
 remains open. No worker result is claimed for §9.
+
+## 10. Identify the trivial class character at the Minkowski cutoff
+
+Suppose a selected label has a standard Dirichlet series over the
+represented field $K$. If the standard comes from a character of the
+ordinary ideal class group, a finite sum detects whether this is the
+trivial character. This hypothesis excludes general ray class characters
+and arbitrary infinity types. Finite Euler omissions are allowed in
+the strip comparison **after** testing the standard.
+
+Write $d=[K:\mathbb Q]$, $r_2$ for the number of complex places,
+$D_K$ for the discriminant and $h$ for the class number. Put
+
+$$
+B=\max\left(1,\left\lfloor
+  (4/\pi)^{r_2}\frac{d!}{d^d}\sqrt{|D_K|}
+\right\rfloor\right),\qquad \delta=\frac{h}{B^2}.
+$$
+
+For a character $\chi$ let $a_\chi(n)$ be the sum of $\chi([I])$
+over nonzero integral ideals of norm $n$. Thus $a_1(n)$ counts ideals
+for $n\ge1$. Write $P_N(a)=\sum_{n=1}^N a(n)/n^2$. The test is
+
+$$
+|P_B(a_1)| < |P_B(a)|+\delta.
+\tag{9}
+$$
+
+**Separation.** For $a=a_\chi$, (9) holds exactly when $\chi=1$.
+The same margin works at every $N\ge B$ and for the complete
+absolutely convergent series at $s=2$.
+
+Indeed, take any finite set of nonzero integral ideals containing
+all those with norm at most $B$. Group their weights $(NI)^{-2}$ by
+class $C$ and call the totals $W_C$. Mathlib's
+[Minkowski bound](../LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/NumberField/ClassNumber.lean)
+gives one ideal of norm at most $B$ in every class. Thus
+$W_C\ge b=B^{-2}$. Every character value has modulus one. For
+$\chi\ne1$, translating the sum over classes by any $A$ with
+$\chi(A)\ne1$ gives $\sum_C\chi(C)=0$. Hence
+
+$$
+\left|\sum_C W_C\chi(C)\right|
+=\left|\sum_C (W_C-b)\chi(C)\right|
+\le\sum_C W_C-hb.
+$$
+
+Taking all norms through $N$ proves the finite bound. Passing to the
+limit over finite sets proves the full bound. Absolute convergence
+for $\Re s>1$ follows by comparison with the same ideal sum for the
+trivial character. Grouping by norm gives the ordinary series and
+uniqueness determines every positive coefficient. The index zero
+plays no role. No tail estimate enters (9).
+
+**Strictness and errors.** For two classes with weights $1,1/4$ and
+$B=2$, the two moduli are $5/4$ and $3/4$. The difference equals
+$\delta=1/2$. Allowing equality in (9) would accept the sign character.
+Given readings $x,y$ within $e_x,e_y$ of $P_B(a),P_B(a_1)$
+respectively, $|y|+e_y+e_x<|x|+\delta$ implies (9) by the triangle
+inequality. The arithmetic hypothesis matters. Adding 1 to $a_1(B+1)$
+leaves (9) unchanged and produces a sequence outside the class model.
+
+**From ideal weights.** The input can instead be a multiplicative
+weight $w$ on all nonzero integral ideals, with $w(I)=1$ on principal
+ideals and $a(n)=\sum_{NI=n} w(I)$ for $n>0$. If $[I]=[J]$, choose
+an integral ideal $A$ in the inverse class. Then $IA$ and $JA$ are
+principal, so $w(I)w(A)=w(J)w(A)=1$. Cancellation makes $w$ constant
+on each class. It descends to a character, which supplies the modulus
+one property as well. Conversely every class character gives such
+weights. Thus (9) forces $w(I)=1$ for every ideal, even if several
+ideals have the same norm. When $h=1$ the normalization alone forces
+all weights to be one. `selected_weights_h2` omits the numerical
+test in this case.
+
+### What must be supplied for a selected label
+
+A `Row H` contains an actual label $L$ of $H$, a standard function
+$V$ holomorphic away from one possible pole on $\Re s=1$, its ordinary
+series on $\Re s>1$ and the `WX01.OmitsFactors` comparison of
+$H(L)$ with $V$ in the strip. Only $V$ is evaluated at 2.
+
+* `Supply H` asks for one row per represented field whose positive
+  coefficients come from some $\chi$ and pass (9). The standard then
+  agrees with the given continuation throughout the strip by the
+  singleton case of `WX01.product_test_iff`. Every omitted factor is
+  nonzero there, so the same label works at every original mark.
+* `Packets H` accepts a finite list of such class models with
+  $\sum_C\sum_i\chi_i(C)\ne0$ in place of a named passing row. The
+  total equals $h$ times the number of trivial rows, including repeats.
+* `Lists H` fixes a finite list of rows per field. For arbitrarily
+  large $N$ require some row passing (9) and some character with
+
+$$
+\sum_{n=1}^N \left|\frac{a(n)-a_\chi(n)}{n^2}\right|
+\le \frac{1}{N+1}.
+\tag{10}
+$$
+
+Both choices in (10) may change with $N$. A single passing row recurs
+at unbounded lengths. Once $N\ge B$ and the error is below that row's
+strict slack in (9), the fitted character must be trivial. Each fixed
+positive coefficient then differs from $a_1(n)$ by at most
+$n^2/(N+1)$ along unbounded lengths, hence equals it. Only (9) is a
+single finite test. The approximate model in (10) requires unbounded
+lengths.
+
+These three conditions are equivalent to `StripMatches H`. For every
+represented continuation one label agrees on the whole strip up to
+the allowed omissions. Conversely a strip match gives a singleton
+row using the continuation itself as standard. This route demands
+more of the witness than the pointwise zero cover, which permits a
+different label at each zero.
+
+| Uncompiled PreLean source in `WX02.ClassTest` | Main declarations |
+|---|---|
+| [URHWXDedekindClassGap.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassGap.lean) | `weighted_gap` and `traceTotal_ne_zero_iff` |
+| [URHWXDedekindMinkowski.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindMinkowski.lean) | `representative`, `partial_gap` and `finite_iff` |
+| [URHWXDedekindClassSeries.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassSeries.lean) | `expansion`, `sample_iff` and `full_gap` |
+| [URHWXDedekindClassCoefficients.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassCoefficients.lean) | `member_iff_weights`, `weights_iff`, `pass_of_errors`, `checked_iff`, `pass_iff_two` and `singleton_test` |
+| [URHWXDedekindClassModel.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassModel.lean) | `Row.member_iff`, `supply_iff`, `Supply.witness` and `packets_iff` |
+| [URHWXDedekindClassApprox.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassApprox.lean) | `trivial_of_error`, `approx_iff`, `lists_iff` and `cutoff_alone` |
+| [URHWXDedekindClassCheck.lean](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXDedekindClassCheck.lean) | `selected_class_h2`, `selected_weights_h2`, `selected_packet_h2`, `selected_list_h2` and `shared_products` |
+
+**Remaining supplier.** `selected_class_providers` and
+`selected_class_root` take `Supply selectedFamilies.hecke` for
+the second cover. The other six root arguments are unchanged. With
+the actual WX-01 lifts `S`, `Shared S` requires (9) and (10) for
+one of their already fixed standards per represented field. This
+gives `S.Products` with one factor. `selected_shared_of_classes`
+still takes the WX-03 outside levels, Grand reflection and image,
+and motivic order cases. The abstract selected data supply neither
+the class models nor the estimates. WX-02 and WX-I02 remain open.

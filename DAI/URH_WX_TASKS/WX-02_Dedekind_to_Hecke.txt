@@ -8,6 +8,25 @@ trivial-character sector already constructed in Lean.
 Pre-Lean result
 ---------------
 
+Section 10 of the note gives WX02.ClassTest.selected_class_h2. For
+each represented K supply a selected label with an ordinary ideal-class
+standard and the strip omission formula. Let B be the integer Minkowski
+cutoff and h the class number. At s = 2 the modulus of the Dirichlet
+polynomial through B must exceed the corresponding ideal-count sum
+minus h/B². This detects the trivial character. It also works with
+certified errors in both readings.
+
+Alternatively, selected_weights_h2 takes multiplicative weights on
+nonzero integral ideals, equal to one on principal ideals and summing
+to the standard coefficients by norm. When h = 1 no test is needed.
+
+The alternatives selected_packet_h2 and selected_list_h2 use a
+nonzero total character trace or arbitrarily accurate class fits
+from one fixed finite list per field. For the WX-01 lifts, shared_products
+derives S.Products with one factor using the same coefficients.
+The seven section 10 modules are uncompiled PreLean. Proving the
+selected arithmetic hypotheses remains open.
+
 Section 9 of the note gives WX02.Prefix.moments_iff. Enumerate the
 represented continuations up to equality away from 1. Test the first
 n+1 factors as a product on a finite disk cover of box n. At arbitrarily
@@ -153,6 +172,13 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWXDedekindMoments.lean  WX02.Circle.pass_iff
   URHWXDedekindDisks.lean  WX02.Prefix.moments_iff and countable_iff
   URHWXDedekindContour.lean  WX02.Prefix.selected_moment_h2 and selected_moment_root
+  URHWXDedekindClassGap.lean  WX02.ClassTest.weighted_gap and traceTotal_ne_zero_iff
+  URHWXDedekindMinkowski.lean  WX02.ClassTest.representative and finite_iff
+  URHWXDedekindClassSeries.lean  WX02.ClassTest.expansion and full_gap
+  URHWXDedekindClassCoefficients.lean  WX02.ClassTest.checked_iff and pass_of_errors
+  URHWXDedekindClassModel.lean  WX02.ClassTest.supply_iff and packets_iff
+  URHWXDedekindClassApprox.lean  WX02.ClassTest.approx_iff and lists_iff
+  URHWXDedekindClassCheck.lean  WX02.ClassTest.selected_class_h2 and selected_class_root
   The_end_of_rh/DedekindRH/LiteralCoverage.lean  L36  DedekindContinuation.eq_of_strip
   URHBTier.lean  L52  selected_b_tier_root
 
