@@ -1,7 +1,7 @@
 ODD ZETA, SELECTED UNIVERSAL RH AND THE FOUR-DIMENSIONAL RADIAL TEST
 ====================================================================
 
-20 December 2026    B_TIER    Research record 1
+20 December 2026    B_TIER    Research record 2
 Repository          randogelist/attack-on-stokes
 Location            rh-red/reasoning traces/
 Source snapshot     5b3a6d84116506b8e7f163c04f74535430deff70
@@ -28,7 +28,8 @@ The four-dimensional Green weight occurs there and also in the compact
 ordinary RH proof. Its two branches give a shorter Lean proof of an
 existing arithmetic identity. The comparison preserves the full closed
 ordinary RH statement. Sections 10 to 13 give the derivation and the
-measurements. The prime estimate itself remains in the proof.
+measurements. Exact ERC falls from 93,817,709 to 93,815,520. The saving
+is 2,189 records. The prime estimate itself remains in the proof.
 
 Read "checked" below as a Lean work pass at the indicated source pin.
 Arguments of a theorem remain obligations even if its printed axiom list
@@ -910,14 +911,48 @@ Exact procedure
   RHRed's dependency traversal and this entry count are different
   measurements. Compressed bytes are a storage statistic.
 
-Initial measurement
-  Control ERC verified                     93,817,709
-  Control declaration entries                 204,086
-  Compressed control bytes                995,294,066
+Exact result    20 December 2026, both exports verified on Worker 4
 
-  The radial stream is still awaiting complete readback at this
-  revision. The structural reduction is measured. The exact ERC
-  difference remains undetermined until both records are verified.
+  Measure                           Control        Radial       Saved
+  --------------------------------------------------------------------
+  Complete LeanExport ERC        93,817,709    93,815,520       2,189
+  Declaration entries               204,086       204,086           0
+  Gzip bytes                    995,294,066   995,269,357      24,709
+
+Each export contains 160,317 theorem entries, 36,295 definitions,
+7,387 inductive entries including constructors and recursors, 80 opaque
+entries, 4 quotient entries and 3 axioms. The axiom names agree with
+the native work pass. Both final theorem records resolved to the
+requested names with type and proof-value references.
+
+The measured reduction is 0.002333 percent of the control ERC.
+The structural model predicted a saving of 1,833 records. It understated
+the actual saving by 356 and the absolute size of the control by
+6,780,352. The 0.62 multiplier belongs to the structural estimate only.
+
+Second complete readback by record class
+
+  Records                           Control        Radial       Saved
+  --------------------------------------------------------------------
+  Metadata                                1             1           0
+  Names                           1,352,376     1,352,379          -3
+  Universe levels                    13,560        13,560           0
+  Expressions                    92,252,685    92,250,493       2,192
+  Declaration records               199,087       199,087           0
+  Total                          93,817,709    93,815,520       2,189
+
+The saving comes from 2,192 fewer expression records, offset by three
+additional name records. The result survives the cost of the new names.
+In each stream the final theorem type points to expression 9,842,400,
+independently resolved there to the constant RiemannHypothesis. The
+grouped declaration record count is unchanged. The two compressed
+streams were read to the end twice, once for root and entry verification
+and again for this classification.
+
+Private native output, under the two fully qualified theorem names
+  /var/tmp/RHRED-ERC-04.4haA6lBG/
+  Each subdirectory contains inputs.txt, counts.txt, categories.txt,
+  export.log and theorem.jsonl.gz. Both streams remain on E:.
 
 14. How to reuse the results
 ------------------------------
@@ -938,7 +973,7 @@ centering and continuation throughout, and establish the matched identity.
 For the prefix route (11.2) is an exact signed comparison one can try to
 prove using that datum. A proof for every required residual datum, with
 transfer and continuation, fills the arithmetic estimate in the image.
-The principal estimate only settles the specialization stated in section 11.2.
+The principal estimate only settles the case in section 11.2.
 The Laguerre route instead requires G with its separate realization data.
 
 For RHRed the useful comparison is an upstream replacement that removes
