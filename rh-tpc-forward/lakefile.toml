@@ -1,0 +1,20 @@
+name = "ForwardTPC"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["ForwardTPC"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[require]]
+name = "AttackOnTPC"
+path = "../attack-on-tpc"
+
+[[lean_lib]]
+name = "ForwardTPC"
+roots = ["ForwardTPC.main"]
