@@ -30,8 +30,10 @@ The comparison includes all changes between the two revisions. The later `direct
 
 ## Checks and scope
 
-The native target was `+RHRedPrimeRoot:leanArts` in `rh-red/prime-root`. Both runs used Lean 4.33.0 and the same LeanExport 3.1.0 binary. Each export selected a single root with `leanexport RHRedPrimeRoot.main -- RHRedPrimeRoot.radialRH`. ERC counts every uncompressed JSON record once, including the metadata header. A line count and a traversal of the record tags and indices agreed on each stream. The reduced export had 5,039,442,798 uncompressed bytes.
+The two builds in the table used `+RHRedPrimeRoot:leanArts` in `rh-red/prime-root`. Both runs used Lean 4.33.0 and the same LeanExport 3.1.0 binary. Each export selected a single root with `leanexport RHRedPrimeRoot.main -- RHRedPrimeRoot.radialRH`. ERC counts every uncompressed JSON record once, including the metadata header. A line count and a traversal of the record tags and indices agreed on each stream. The reduced export had 5,039,442,798 uncompressed bytes.
 
-Both exports and the Lean axiom reports give exactly `propext`, `Classical.choice` and `Quot.sound`. The reduced export retains `fixed_log_root_window`, `uniform_prime_root_window`, `prime_window` and `PrimeSeedAdmissibility.IsPrimeRoot`. Its dependency graph accounts for every record and excludes the six original lemmas, `RHRedPrimeRoot.directRH`, `RHRedWeakPNT.radialRH`, `riemannHypothesis`, `New.grh` and `sorryAx`.
+A separate [Leaner 1 build](https://github.com/randogelist/test/actions/runs/50670907227) at `7dfc10426e` passed `+RHRedPrimeRoot.main:leanArts` on attempt 1. Its export also contained **92,527,167 records**. A byte comparison with `cmp` confirmed that the two compressed archives for this revision were identical. The Leaner 1 dependency check found all nine [equality fusion lemmas](PrimeRootPacking/Fusion.lean) and `RHRedPrimeRoot.predecessor_budget` reachable from `radialRH`.
+
+All three exports and the Lean axiom reports give exactly `propext`, `Classical.choice` and `Quot.sound`. The reduced export retains `fixed_log_root_window`, `uniform_prime_root_window`, `prime_window` and `PrimeSeedAdmissibility.IsPrimeRoot`. Its dependency graph accounts for every record and excludes the six original lemmas, `RHRedPrimeRoot.directRH`, `RHRedWeakPNT.radialRH`, `riemannHypothesis`, `New.grh` and `sorryAx`.
 
 These results apply to the linked builds. Independent kernel replay and final certification are outside this measurement.
