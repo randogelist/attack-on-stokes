@@ -33,7 +33,7 @@ private theorem proximity_inverse {P : ℂ → ℂ} (hd : Differentiable ℂ P) 
   apply finsum_nonneg
   intro u
   by_cases hu : u ∈ closedBall (0 : ℂ) |R|
-  · refine mul_nonneg (by exact_mod_cast ha.divisor_nonneg u) ?_
+  · refine mul_nonneg (by exact_mod_cast (MeromorphicOn.AnalyticOnNhd.divisor_nonneg ha) u) ?_
     by_cases h : (0 : ℂ) - u = 0
     · simp [h]
     have hb : ‖(0 : ℂ) - u‖ ≤ R := by
