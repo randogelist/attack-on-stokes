@@ -22,7 +22,7 @@ private theorem torus_phase {d : Type} [Fintype d] (m : d → ℤ) (x : d → �
 
 private theorem gaussian_integral {d : Type} [Fintype d] (w : EuclideanSpace ℝ d) :
     (∫ v : EuclideanSpace ℝ d,
-      Complex.exp (((-2 * Real.pi * ⟪v, w⟫_ℝ : ℝ) : ℂ) * Complex.I) *
+      Complex.exp (((-2 * Real.pi * ⟪v, w⟫ : ℝ) : ℂ) * Complex.I) *
         Complex.exp (-(Real.pi : ℂ) * (‖v‖ : ℂ) ^ 2)) =
       Complex.exp (-(Real.pi : ℂ) * (‖w‖ : ℂ) ^ 2) := by
   have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
@@ -39,12 +39,12 @@ private theorem gaussian_integral {d : Type} [Fintype d] (w : EuclideanSpace ℝ
 theorem gaussian_coeff {d : Type} [Fintype d]
     (A B : (d → ℝ) ≃L[ℝ] EuclideanSpace ℝ d) {q : ℝ} (hq : 0 < q)
     (hj : Measure.map A volume = ENNReal.ofReal q • (volume : Measure (EuclideanSpace ℝ d)))
-    (hd : ∀ x y, ⟪A x, B y⟫_ℝ = ∑ i, x i * y i) (m : d → ℤ) :
+    (hd : ∀ x y, ⟪A x, B y⟫ = ∑ i, x i * y i) (m : d → ℤ) :
     latticeCoeff (fun x => Complex.exp (-(Real.pi : ℂ) * (‖A x‖ : ℂ) ^ 2)) m =
       (q : ℂ) * Complex.exp (-(Real.pi : ℂ) * (‖B (fun i => (m i : ℝ))‖ : ℂ) ^ 2) := by
   let w := B (fun i => (m i : ℝ))
   let G := fun v : EuclideanSpace ℝ d =>
-    Complex.exp (((-2 * Real.pi * ⟪v, w⟫_ℝ : ℝ) : ℂ) * Complex.I) *
+    Complex.exp (((-2 * Real.pi * ⟪v, w⟫ : ℝ) : ℂ) * Complex.I) *
       Complex.exp (-(Real.pi : ℂ) * (‖v‖ : ℂ) ^ 2)
   have hm : MeasurableEmbedding (A : (d → ℝ) → EuclideanSpace ℝ d) :=
     A.toHomeomorph.measurableEmbedding

@@ -19,7 +19,7 @@ def latticeTheta (A : LatticeFrame d) : ℝ :=
 
 def LatticePair (A B : LatticeFrame d) (q : ℝ) : Prop :=
   Measure.map A volume = ENNReal.ofReal q • (volume : Measure (EuclideanSpace ℝ d)) ∧
-  ∀ x y, ⟪A x, B y⟫_ℝ = ∑ i, x i * y i
+  ∀ x y, ⟪A x, B y⟫ = ∑ i, x i * y i
 
 theorem gaussian_poisson (A B : LatticeFrame d) {q : ℝ} (hq : 0 < q)
     (hp : LatticePair A B q) : latticeTheta A = q * latticeTheta B := by
