@@ -22,7 +22,7 @@ theorem packet_rescale {n : ℕ} (hn : 0 < n) (t m : ℕ) {u : ℝ} (hu : 0 < u)
   rw [Real.rpow_add hp (u+t) 4, Real.rpow_add hp u t,
     Real.rpow_neg hp.le (t : ℝ), Real.rpow_neg hp.le 2, Real.rpow_ofNat, Real.rpow_ofNat,
     mul_pow, mul_pow, div_pow]
-  field_simp <;> ring
+  field_simp
 
 private theorem packet_tail_term {X n m k : ℕ} (hx : 2 ≤ X) (hn : X < n) (hm : m ≤ k)
     (t : ℕ) {u : ℝ} (hu : 0 < u) :

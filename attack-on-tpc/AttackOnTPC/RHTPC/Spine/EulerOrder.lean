@@ -34,7 +34,7 @@ private theorem odd_local_order {x s t : ℝ} (hx : 3 ≤ x) (hs : 0 < s) (hst :
         (1 - x^(-s)/(x-1)) * (1 - x^(-(1+t))) =
         (x^(-s) - x^(-t)) / (x * (x-1)) := by
       rw [he s, he t]
-      field_simp <;> ring
+      field_simp; ring
     apply sub_nonneg.mp
     rw [hdiff]
     exact div_nonneg

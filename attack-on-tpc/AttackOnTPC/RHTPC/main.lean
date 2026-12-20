@@ -1,3 +1,4 @@
+import AttackOnTPC.RHTPC.Spine.MellinRates
 import AttackOnTPC.RHTPC.Spine.MellinCoefficients
 import AttackOnTPC.RHTPC.Spine.SignedAbel
 import AttackOnTPC.RHTPC.Spine.PacketCutoff
@@ -28,9 +29,9 @@ import AttackOnTPC.RHTPC.Spine.Reverse
 # RH and ordinary twin primes, conditional on the mixed sieve inequality
 
 The arithmetic input is CX_RH_TPC_MIXED_SIEVE. The receivers below
-give sufficient analytic estimates. The last one uses complete Mellin
-coefficients and one-sided finite progression sums. Its four analytic
-parameters are open proof obligations.
+give sufficient analytic estimates. The final two use geometric growth rates
+for the full Mellin coefficients. Each still takes four analytic
+parameters, all open proof obligations.
 -/
 
 set_option autoImplicit false
@@ -100,8 +101,21 @@ theorem conditionalClosure_of_coefficients
     (hc : MellinCoefficients) (he : SignedAbelTest) : ConditionalClosure :=
   conditionalClosure_of_signed_tests hf hm (packetGap_of_coefficients hc) he
 
+theorem conditionalClosure_of_rates
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hr : MellinRates) (he : SignedAbelTest) : ConditionalClosure :=
+  conditionalClosure_of_coefficients hf hm (coefficients_of_rates hr) he
+
+theorem conditionalClosure_of_rates_and_cubeBV
+    (hf : IntegratedExplicitFormula) (hm : HadamardMassIdentity)
+    (hr : MellinRates) (hb : CubeBV) : ConditionalClosure :=
+  conditionalClosure_of_rates hf hm hr (signedAbelTest_of_cubeBV hb)
+
 end AttackOnTPC.RHTPC
 
 #print axioms AttackOnTPC.RHTPC.eventualSlope
 #print axioms AttackOnTPC.RHTPC.hadamard_mass_lt
 #print axioms AttackOnTPC.RHTPC.conditionalClosure_of_coefficients
+
+#print axioms AttackOnTPC.RHTPC.conditionalClosure_of_rates
+#print axioms AttackOnTPC.RHTPC.conditionalClosure_of_rates_and_cubeBV
