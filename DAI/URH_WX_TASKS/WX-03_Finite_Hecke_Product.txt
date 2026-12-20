@@ -65,6 +65,18 @@ a nonempty list containing each L, with full original labels and
 distinct lifts closed under quotients. selected_tables M h uses the
 shortest cyclic lists. It still needs M and those selected witnesses.
 
+Sections 15–18 and URHWX03BlockCheck add uncompiled source for a
+BlockModel M identifying each object with a finite Dirichlet product.
+Keep all characters of a selected object together. At a common level,
+M.spectrum gives all attainable list lengths by searching the available
+supports for a disjoint cover of a subgroup. For unbounded moduli,
+M.Stages requires one successful factorial level per object. Both
+literal routes give shortest lists. Under M, MixedSupply H is equivalent
+to M.Stages. Use selected_mixed_of_stages M h for the joint WX-I03
+input. The auxiliary selected_block_record uses M alone and only
+guarantees zero inclusion in the assigned field. The selected model
+and the successful lists remain open.
+
 [ ] Put H = F.finiteHecke. For each L : H.Object, decide whether its
     strip value agrees with some d : LiteralDedekindValue. If so, use
     the one-factor product. trivialSector_product verifies the trivial
@@ -172,6 +184,20 @@ Lean namespace  Secondgen.Admission.OddURH
   URHWX03Unique.lean          WX03.Descent.fixed_iff and unique_field
   URHWX03Classification.lean  WX03.DirichletModel.literal_iff_ready and least
   URHWX03ClassificationCheck.lean  WX03.selected_tables and selected_tables_minimal
+  URHWX03ExactCover.lean      WX03.ExactCover.lengths and indexed
+  URHWX03Grouped.lean         WX03.ExactCover.grouped_iff
+  URHWX03Blocks.lean          WX03.BlockModel.test and field_degree
+  URHWX03BlockTest.lean       WX03.BlockModel.length_test and size_bound
+  URHWX03BlockProduct.lean    WX03.BlockModel.shortest and literal_iff_complete
+  URHWX03BlockFinite.lean     WX03.BlockModel.spectrum_eq and finite_iff
+  URHWX03BlockLevels.lean     WX03.BlockModel.stages_iff and stabilizes
+  URHWX03ZeroLevels.lean      WX03.Cyclotomic.distinct_levels and multiple_zero
+  URHWX03CyclotomicRecord.lean  WX03.ZeroAssignment.record_iff
+  URHWX03BlockRecord.lean     WX03.BlockModel.record and record_cover
+  URHWX03BlockExample.lean    WX03.Pairs.example_at_five
+  URHWX03ClassCoefficients.lean  WX03.ClassCoefficients.character and at_prime
+  URHWX03BlockTrace.lean      WX03.BlockModel.trace_iff and mixed_iff_stages
+  URHWX03BlockCheck.lean      WX03.selected_blocks, selected_stages, selected_block_record and selected_joint_stages
   URHWXTrivial.lean  L112  ResidualProducts
   URHWXTrivial.lean  L118  literalProduct_iff_residual
   URHWXTrivial.lean  L163  productOfOddMatches

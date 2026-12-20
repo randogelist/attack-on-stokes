@@ -7,7 +7,8 @@ Cyclotomic Worker 1 checked URHWX03RationalCheck via URHWXCheck at a776f38708.
 Receipts   DAI/URH_WX_NATIVE.md lists the source revisions checked.
 Extension  Worker 1 checked URHWX03ConductorCheck via URHWXPreleanCheck at 46b0812e33.
            URHWX03PowerCheck is separate prepared source.
-Latest     URHWX03ClassificationCheck is uncompiled PreLean.
+           URHWX03ClassificationCheck is a separate PreLean target.
+Latest     URHWX03BlockCheck is uncompiled PreLean.
 Source     OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
 Namespace  Secondgen.Admission.OddURH.WX03
 Paper      DAI/URH_WX03_PRELEAN.md
@@ -18,6 +19,23 @@ Selected obligation
 
 Write H for TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke.
 The same input occurs as h3 in R_READOUT and classField in R_IMAGE.
+
+For one finite product of Dirichlet labels per selected object, use
+M : BlockModel H. The width counts arithmetic factors. The provider
+count is the number of whole selected objects. The literal routes are
+
+  selected_blocks    M (h : M.Supply)
+  selected_catalogue M (hn : M.Fits n) (h : M.Complete hn)
+  selected_stages    M (h : M.Stages)
+
+The second uses one level for the family. The third allows a different
+successful stage for each selected object. Each returns a shortest
+list for every object. The auxiliary reading of BX-18 is available
+from selected_block_record M without a hypothesis on companions.
+The identifications in M are still required.
+
+Under M, MixedSupply H is equivalent to M.Stages. The joint URH
+applications accept selected_mixed_of_stages M h in the WX-I03 slot.
 
 The power construction targets FiniteHeckeDedekindProduct
 literalDedekindFamily H with the reading d.val for every d.
@@ -329,3 +347,66 @@ the earlier checked targets have not been changed by this addition.
     selected_orders_tables use selected_tables M h for h3 and classField.
     M and h remain explicit. No claim is made for arbitrary unlabelled
     lists or for the auxiliary reading of BX-18.
+
+Several Dirichlet factors per object, uncompiled
+------------------------------------------------
+
+  +OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHWX03BlockCheck:leanArts
+
+See Sections 15–18. This separate target imports the classification
+and grid targets. The earlier joint checks do not import the new block target.
+
+  URHWX03ExactCover.lean     ExactCover.lengths searches subsets of a
+    finite catalogue. indexed converts an unordered cover to a list.
+
+  URHWX03Grouped.lean        ExactCover.grouped_iff separates distinct
+    positions within each block from disjointness between objects.
+
+  URHWX03Blocks.lean         BlockModel.single_iff detects width one.
+    test recognizes any proposed product. field_degree recovers the
+    field degree as the sum of widths and shows that it is abelian.
+
+  URHWX03BlockTest.lean      BlockModel.length_test keeps the prescribed
+    object. A bad block cannot be replaced by a good copy with the same
+    support. size_bound gives a bound on the sum of widths.
+
+  URHWX03BlockProduct.lean   BlockModel.literal_iff, shortest_le and
+    count_eq_min determine the minimum over all literal providers.
+
+  URHWX03BlockFinite.lean    BlockModel.spectrum_eq is independent of
+    the model and level. finite_iff uses the least common multiple of
+    the finite family's original moduli, including repeated labels.
+
+  URHWX03BlockLevels.lean    BlockModel.stages_iff and stabilizes use
+    factorial levels for families with no common modulus. The catalogue
+    at each level is finite. Identifying it is a separate input.
+
+  URHWX03ZeroLevels.lean     Cyclotomic.multiple_zero preserves all
+    zeros. distinct_levels assigns countably many different degrees.
+
+  URHWX03CyclotomicRecord.lean
+    ZeroAssignment.record_iff uses countably many strip restrictions
+    and one fixed cyclotomic zero cover per selected object.
+
+  URHWX03BlockRecord.lean    BlockModel.record derives those inputs
+    even with duplicates and missing Euler factors. Its count is one.
+    The auxiliary reading is literal off the image or off the strip.
+
+  URHWX03BlockExample.lean   Pairs.example_at_five gives a two-object
+    family with no individual Dirichlet model. The row missing the
+    identity has exactly one attainable list length, namely two.
+
+  URHWX03ClassCoefficients.lean
+    ClassCoefficients.character recovers the primitive logarithmic
+    coefficients at every index. at_prime evaluates every function
+    on a unit class at a prime representing that class.
+
+  URHWX03BlockTrace.lean     BlockModel.trace_iff recovers a trace
+    comparison from a literal list. mixed_iff_stages characterizes
+    the joint WX-I03 input under a block model.
+
+  URHWX03BlockCheck.lean     selected_root_blocks and selected_orders_blocks
+    take M.Supply. selected_root_block_record and selected_orders_block_record
+    take just M on the WX-03 side. The two readings remain separate.
+    selected_joint_stages applies selected_mixed_of_stages M h to
+    WX01.selected_joint_orders with all other arguments unchanged.

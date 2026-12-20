@@ -1049,6 +1049,7 @@ Current gap:
   With an actual DirichletModel M, WX03.selected_root_literal (checked at 46b0812e33) needs M.OtherFields and WX03.selected_root_labels uses the auxiliary reading of BX-18. No such model is assumed in the register.
   WX03.selected_root_outside_powers takes OutsidePowers H for a mixed family. WX03.selected_root_powers uses M and representation of all primitive powers with full labels. Both retain d.val and are uncompiled.
   WX03.selected_root_tables takes M and a passing finite list containing each object. Under M, WX03.selected_literal_iff_ready makes the power test necessary for every literal provider. This PreLean extension remains uncompiled and supplies neither M nor the lists.
+  WX03.selected_root_blocks allows a finite Dirichlet product per object, with all its factors kept together. For a BlockModel M the literal test M.Supply is equivalent to MixedSupply H. WX03.selected_root_block_record takes M alone with the auxiliary reading of BX-18. These are uncompiled PreLean applications.
 WX -> BX exit criterion:
   Complete construction of the supplied product data. A direct zero cover would be a sufficient alternative, but replacing this contract requires an explicit register revision.
 Native evidence for this actual provider: not supplied by CV-01, CV-02 or CV-03.
@@ -5003,6 +5004,7 @@ Available composition:
   Sections 8–9 and URHWX03ConductorCheck prepare the two Section 51 applications under individual Dirichlet labels M. WX03.selected_orders_literal asks for M.OtherFields after the conductor test. WX03.selected_orders_labels uses the record of Section 37.1. Worker 1 checked these applications at 46b0812e33.
   Sections 10–12 and URHWX03PowerCheck extend the literal route to every cyclotomic subfield. WX03.selected_orders_outside_powers takes OutsidePowers H. WX03.selected_orders_powers takes M and ∀ L, M.PowerReady L. It fixes the count at the primitive character order. The source is uncompiled.
   Sections 13–14 and URHWX03ClassificationCheck use the first prime traces and Pole.descent for arbitrary target fields. Under M the count is least over all literal providers. WX03.selected_orders_tables takes M and M.Tables, equivalent under M to representation of all primitive powers with full labels. This uncompiled source leaves both selected inputs open.
+  Sections 15–18 and URHWX03BlockCheck use a BlockModel M with a finite Dirichlet product per object. WX03.selected_orders_blocks takes M.Supply, equivalent to M.Stages. WX03.selected_mixed_of_stages derives the joint MixedSupply input, used in WX03.selected_joint_stages. The finite search at each level uses whole selected objects. WX03.selected_orders_block_record needs M alone for the auxiliary reading. The model and the literal companion data remain open. This source is uncompiled.
 Dependencies: RI-03, RI-04, RI-05, BX-17, BX-18, J-07, J-10
 Remaining gap:
   A faithful construction still needs the containing factors and literal identities. The record-only route needs actual one-field inclusions and countability as in BX-18. Neither set of inputs is supplied for all selected objects.

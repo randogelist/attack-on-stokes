@@ -39,6 +39,14 @@ fields for Dirichlet lists. It recovers the field up to isomorphism,
 gives a finite test for a proposed list and makes the power test
 necessary for *every* literal provider under a Dirichlet model.
 
+**Sections 15–18.** The uncompiled [block target](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
+allows one selected object to represent several Dirichlet factors.
+A finite search gives all possible list lengths from the available
+character sets at a common level. The least length also stabilizes
+along factorial levels for each object with a successful list.
+Under a block model the same criterion characterizes `MixedSupply`
+in the [joint URH applications](URH_JOINT_CLOSURE.md).
+
 ## 1. What must be constructed
 
 Let $H$ denote `TheEndOfRH.RHAxioms.selectedFamilies.finiteHecke`.
@@ -918,3 +926,240 @@ It supplies no search procedure through an arbitrary selected family.
 The auxiliary reading of BX-18 remains separate. For WX-03 and WX-I03
 the selected model and the required companions are still open, as is
 the general construction for objects without these presentations.
+
+## 15. When one selected object represents several characters
+
+Suppose each selected $L$ agrees on the strip with
+
+$$
+h_L(s)=\prod_{j=1}^{r_L} L(s,\chi_{L,j}),\qquad r_L>0,
+$$
+
+at given positive moduli $q_{L,j}$. The [block model](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Blocks.lean)
+accepts a separate interior accumulation point of matches for each
+object. The width $r_L$ is determined by the strip function. Indeed,
+the length comparison of Section 8 applies to any two presentations.
+Thus an individual Dirichlet model exists precisely when every width
+is one. This hypothesis on products of Dirichlet functions still needs
+an arithmetic identification for the actual family.
+
+**The two counts.** A list $f$ of $k$ selected objects has individual
+positions $(i,j)$ with $1\le i\le k$ and $1\le j\le r_{f(i)}$.
+Applying Section 14 to this combined list gives the exact test for
+that proposed product. For any successful target field $K$,
+
+$$
+[K:\mathbb Q]=\sum_{i=1}^{k} r_{f(i)}.
+$$
+
+The provider's `count` is $k$. The selected object occupies its
+entire slot. Choosing individual characters from inside a companion
+would require another object with its own match.
+
+### Finding every length at a common level
+
+Fix a positive level $n$ divisible by all the given moduli under
+consideration. Write $G$ for the group of complex Dirichlet characters
+modulo $n$. Lift the labels of each $L$ to $G$ and let $B_L$ be the
+set of their lifts. Call $L$ good if every original label is full
+and the lifts within $L$ are distinct. Form the finite catalogue
+$D=\{B_L:L\text{ is good}\}$, counting equal subsets once.
+
+For a prescribed $L$, return the empty set of lengths if $L$ fails
+its own test. Otherwise [search the subsets](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ExactCover.lean)
+$C\subseteq D$ containing $B_L$. Keep $|C|$ exactly when
+
+* the members of $C$ are nonempty and pairwise disjoint, and
+* their union is closed under $x,y\mapsto xy^{-1}$.
+
+The union is nonempty and hence is a subgroup. For necessity, a
+successful combined list has distinct lifts. This gives injectivity
+inside each block, disjoint supports at different positions and, since
+all widths are positive, distinct supports for those positions.
+The [indexed proof](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Grouped.lean)
+establishes the converse as well. In [reconstruction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockTest.lean)
+choose $L$ itself for $B_L$ and one good representative for every
+other member. Section 14 then gives a literal target, including all
+ramified factors. A second object with the same support cannot repair
+a deletion in $L$.
+
+The resulting `M.spectrum hn L` comprises exactly the attainable
+values of $k$. It is independent of the model and common level, with
+$k\le [K:\mathbb Q]\le\varphi(n)$ for every successful list. When
+all objects succeed, [`M.shortest`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockProduct.lean)
+uses the least count for each one and keeps the literal reading for
+every $d$. For a [finite carrier](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockFinite.lean)
+take the least common multiple of the original moduli and enumerate
+the good supports directly. For an infinite carrier the catalogue
+at a fixed level is still finite. Identifying its members may require
+additional information. The search examines $2^{|D|}$ subcollections.
+
+**Example modulo five.** Arrange the four characters in two rows of
+two, using the primitive factor of each character. Use the two row
+products as the entire selected family. The product of both rows is
+the cyclotomic zeta function. The row missing the identity cannot be
+a singleton because a nonempty subgroup contains the identity. More
+than two rows would exceed the degree bound of four. Its set of
+lengths is therefore $\{2\}$. Both objects have width two, so this
+[family](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockExample.lean)
+has a literal provider and admits no individual Dirichlet model.
+
+## 16. Unbounded moduli
+
+For each positive $n$, keep only the objects all of whose original
+moduli divide $n$. Write $S_n(L)$ for the spectrum from Section 15
+in this subfamily, using the empty set when $L$ is absent. If $n\mid m$
+then $S_n(L)\subseteq S_m(L)$, since the same objects still give the
+same product. Every proposed list uses only finitely many moduli.
+Consequently [the level argument](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockLevels.lean)
+gives
+
+$$
+\operatorname{AtLength}(H,L,k)
+\iff \exists n>0,\ k\in S_n(L)
+\iff \exists b,\ \forall t\ge b,\ k\in S_{t!}(L).
+$$
+
+In the forward direction, take a common multiple $n$ for that list
+and use $n\mid t!$ for $t\ge n$. In the reverse direction, one
+occurrence suffices. Apply the result to a shortest list. Once it
+appears, no later level can produce a smaller count. This gives
+eventual equality of the minima without a prescribed stabilization
+time. A first successful level need not exhibit a global minimum.
+
+**A later stage shortens a list.** Here is a paper example. Let
+$\theta$ be the quartic character modulo 5 with $\theta(2)=i$, and
+let $\lambda$ be the quadratic character modulo 7 with $\lambda(3)=-1$.
+The powers of 2 cycle through the four units modulo 5, and the powers
+of 3 cycle through the six units modulo 7. At level 35 the two
+coordinates are independent by the Chinese remainder theorem, so
+$X=\langle\theta,\lambda\rangle$ has order eight. Use the primitive
+factor of each character. Offer exactly five selected objects.
+
+* Four individual factors correspond to $1,\theta,\theta^2,\theta^3$.
+* The fifth is the product over $X\setminus\{1,\theta\}$, of width six.
+
+For the prescribed $\theta$, the only possible list at levels $5!$
+and $6!$ consists of all four singletons. Any subgroup containing
+$\theta$ must contain its four powers. The fifth object appears at
+$7!$. If used with $\theta$, it forces the missing identity and
+leaves no room for any other singleton. These three objects cover
+all of $X$. The spectrum is now $\{3,4\}$ and remains so at every
+later stage. Thus the least selected count need not divide every
+other count once a single object can supply several characters.
+The two field degrees are eight and four, respectively.
+
+With the model fixed, a literal provider exists precisely when each
+object has a nonempty spectrum at **some** factorial level. The level
+may depend on the object. This is `M.Stages`. The argument supplies
+no finite rejection bound for unbounded levels.
+
+## 17. The seven-field record from cyclotomic zero covers
+
+For the auxiliary reading of BX-18, assume only countably many
+distinct restrictions $h_L$ and one cyclotomic field per $L$ whose
+continued zeta function contains all the zeros of $h_L$ on the strip.
+The field must be fixed before the zero is specified.
+
+Choose a representative per restriction and a covering level $m$
+for it. [Passing to a multiple](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ZeroLevels.lean)
+preserves every such zero, since every primitive pair at $m$ still
+appears at the larger level. Enumerate the restrictions and give
+successive ones multiples of strictly increasing totient. Multiplying
+$m$ by a prime $p$ larger than the preceding degree plus one works
+since $p-1$ divides $\varphi(mp)$. By Section 8, equality of the
+resulting cyclotomic products on the strip would force equal degrees.
+
+Assign one selected factor $L$ to the corresponding continuation.
+Use $h_L$ as its reading on the strip and $d.\mathrm{val}$ elsewhere,
+including on every unassigned continuation. Equality of assigned
+fields forces equality of the two restrictions, so this is well-defined.
+The fixed zero inclusions give `zero_readout`. Conversely any such
+record with these cyclotomic extensions gives the required inclusions
+by containment. [`ZeroAssignment.record_iff`](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03CyclotomicRecord.lean)
+is restricted to that choice of extensions.
+
+The [block construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockRecord.lean)
+provides both hypotheses. Finite lists over the countable label type
+form a countable type. A zero of a block forces one factor to vanish.
+The deleted Euler factors have no strip zeros, so the corresponding
+primitive factor vanishes in the cyclotomic product at a common
+multiple of that block's moduli. Repeated characters and deletions
+are permitted here.
+
+**Selected scope.** The [selected applications](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockCheck.lean)
+use `selected_block_record M` for this auxiliary reading and
+`selected_blocks M h` for the everywhere literal reading. The latter
+also accepts `M.Stages` or completeness at a common level. Both root
+applications keep the remaining suppliers explicit. No block
+identification for the actual selected family follows from the
+abstract strip data. WX-03 and WX-I03 remain open.
+
+## 18. Recovering the trace input of the joint argument
+
+Fix a block model $M$ for $H$. For each $L$, a passing
+[trace comparison](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Trace.lean)
+gives a literal list containing $L$. We now go back from any literal
+list to a trace comparison on the same objects and the same field.
+
+**One coefficient map for all blocks.** Choose a common level $n$
+for the list. Put $U=(\mathbb Z/n\mathbb Z)^\times$. For each
+character $\chi$ of $U$, let $b_\chi$ be the normalized logarithmic
+coefficient sequence of its primitive factor $\chi^\ast$. In particular,
+$b_\chi(p^a)=\chi^\ast(p)^a/a$ for $a\ge 1$. For any $F:U\to\mathbb C$
+set
+
+$$
+C(F)(m)=\frac{1}{\varphi(n)}
+  \sum_{u\in U} F(u)\sum_{\chi\in\widehat U}\chi^{-1}(u)b_\chi(m).
+$$
+
+The [source](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03ClassCoefficients.lean)
+extends $F$ by zero and sums over all residues. Orthogonality in
+$u$ gives $C(\psi)=b_\psi$ for each character $\psi$. This identity
+holds even at primes dividing $n$. For example, the principal
+character at level five contributes $1$ at $5$ through its primitive
+factor of conductor one. Replacing it by the level-five character
+in the logarithmic coefficients would give zero.
+
+For $p\nmid n$ we also have $b_\chi(p)=\chi(p)$. Orthogonality in
+$\chi$ then gives $C(F)(p)=F(p\bmod n)$ for **every** $F$. Dirichlet's
+theorem gives a prime representing each unit class. This verifies the
+common prime evaluation required by `TraceList.good_prime`.
+
+**The field comparison.** Let $r_i$ be the sum of the lifted
+characters of block $i$ and $v_i$ its original product. Section 15
+forces every original label to be full, so each has the same value
+as its primitive factor away from the pole. Linearity and the product
+formula for normalized logarithms give `EulerLog` for $v_i$ with
+coefficients $C(r_i)$. Every correction is one and every error is zero.
+
+The literal continuation agrees with $\prod_i v_i$ on the strip,
+hence also on $\Re s>1$ by analytic uniqueness. Thus $C(\sum_i r_i)$
+gives the field logarithm. We can use $\sum_i r_i$ as `fixed` in
+the [trace construction](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03BlockTrace.lean).
+For every $p\nmid n$, uniqueness of normalized coefficients and
+the field series of Section 13 identify its value at $p\bmod n$
+with the actual number of places of norm $p$. This step uses the
+literal equality obtained from the list test.
+
+In particular `TraceAt H L` is equivalent to `LiteralList H L` under
+$M$. The existing cyclic and trace cases both supply literal lists
+for residual objects. The remaining objects already have singletons.
+Applying the converse to the resulting lists gives
+
+$$
+\texttt{MixedSupply}\ H
+\iff M.\mathrm{Supply}
+\iff M.\mathrm{Stages}.
+$$
+
+With one label per object this is equivalent to `∀ L, M.PowerReady L`
+for that individual model. For blocks, `selected_mixed_of_stages M h`
+supplies the WX-I03 input in the [joint applications](URH_JOINT_CLOSURE.md).
+`selected_joint_stages` applies it directly to the joint grid and
+order theorem, retaining the completions, grids, Grand image and
+motivic orders as hypotheses. Section 17's zero inclusions alone
+do not give this trace input. The outstanding arithmetic tasks are
+to identify the actual selected blocks and exhibit a successful
+stage for every selected object.
