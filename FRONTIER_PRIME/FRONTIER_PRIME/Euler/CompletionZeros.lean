@@ -42,7 +42,7 @@ private theorem regularFactor_cont (r c : ℕ) (δ : ℝ) :
     exact (not_lt_of_ge (neg_nonpos.mpr (Nat.cast_nonneg k))) hz
   have hh : ContinuousAt (fun z : ℂ => Complex.Gamma (z / 2)) 1 :=
     (hg (z := (1 : ℂ) / 2) (by rw [Complex.div_ofNat_re, Complex.one_re]; norm_num)).comp
-      (f := fun z : ℂ => z / 2) 1 (by fun_prop)
+      (f := fun z : ℂ => z / 2) (by fun_prop)
   let a := (δ : ℂ) / 2 - (r : ℂ) / 2 * (Real.log Real.pi : ℂ) -
     (c : ℂ) * (Real.log (2 * Real.pi) : ℂ)
   have hp : ContinuousAt (fun z : ℂ => z * Complex.exp (z * a)) 1 := by fun_prop
