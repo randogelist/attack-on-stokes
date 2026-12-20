@@ -1,3 +1,5 @@
+import AttackOnTPC.RHTPC.Spine.IntegratedMargin
+import AttackOnTPC.RHTPC.Spine.AbelGap
 import AttackOnTPC.RHTPC.Spine.DiscreteMargin
 import AttackOnTPC.RHTPC.Spine.ForwardGap
 import AttackOnTPC.RHTPC.Spine.DeficitTest
@@ -43,5 +45,12 @@ theorem conditionalClosure_of_discrete (hp : DiscreteMargin) (hz : DeficitTest)
   intro cx
   exact ⟨tpc_of_gap (margin_of_explicit (explicitMargin_of_discrete hp)) hs cx,
     rh_of_deficit hz cx⟩
+
+/-- A single integrated estimate supplies the main term and the squares.
+    The signed small-divisor bound is needed only on finite Abel windows. -/
+theorem conditionalClosure_of_windows (hp : IntegratedEstimate) (hz : DeficitTest)
+    (hw : AbelWindows) : ConditionalClosure :=
+  conditionalClosure_of_discrete (discreteMargin_of_integrated hp) hz
+    (smallMainGap_of_windows hw)
 
 end AttackOnTPC.RHTPC

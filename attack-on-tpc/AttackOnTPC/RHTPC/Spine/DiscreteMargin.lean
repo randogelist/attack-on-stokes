@@ -86,13 +86,13 @@ private theorem inv_log_convex {a b c : ℝ} (ha : 0 < a) (hab : a ≤ b)
   have hb := ha.trans_le hab
   have hc := hb.trans_le hbc
   calc
-    _ = (c-b) * (b⁻¹*c⁻¹) := by field_simp <;> ring
+    _ = (c-b) * (b⁻¹*c⁻¹) := by field_simp
     _ ≤ (b-a) * (a⁻¹*b⁻¹) := by
       have hprod : b⁻¹*c⁻¹ ≤ a⁻¹*b⁻¹ :=
         mul_le_mul (inv_anti₀ ha hab) (inv_anti₀ hb hbc)
           (inv_nonneg.mpr hc.le) (inv_nonneg.mpr ha.le)
       exact mul_le_mul hd hprod (by positivity) (sub_nonneg.mpr hab)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 private theorem drop_bounds {n : ℕ} (hn : 2 ≤ n) :
     0 ≤ dropW n ∧ dropW (n+1) ≤ dropW n := by
