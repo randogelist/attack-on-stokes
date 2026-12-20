@@ -68,7 +68,7 @@ private theorem sum_count_eq_area (r b : ℕ → ℕ)
         exact ⟨fun h => ⟨h.2, h.1.2⟩, fun h => ⟨⟨(hb i).trans h.1, h.2⟩, h.1⟩⟩
       have hbi : b i ≤ n := (hinv i n).1 (Finset.mem_range.mp hi)
       rw [← Finset.sum_filter, hset, Finset.sum_const, nsmul_eq_mul, mul_one, Nat.card_Icc,
-        Nat.cast_sub (hbi.trans (Nat.le_succ n)), Nat.cast_add, Nat.cast_one]
+        Nat.cast_sub (hbi.trans (Nat.le_succ n)), Nat.cast_succ]
 
 private theorem area_max (b : ℕ → ℕ) (n r k : ℕ) (hinv : ∀ i, i < r ↔ b i ≤ n) :
     area b n k ≤ area b n r := by

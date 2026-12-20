@@ -1,3 +1,6 @@
+import AttackOnTPC.RHTPC.Spine.DiscreteMargin
+import AttackOnTPC.RHTPC.Spine.ForwardGap
+import AttackOnTPC.RHTPC.Spine.DeficitTest
 import AttackOnTPC.RHTPC.Spine.ExplicitMargin
 import AttackOnTPC.RHTPC.Spine.Moments
 import AttackOnTPC.RHTPC.Spine.Forward
@@ -6,9 +9,9 @@ import AttackOnTPC.RHTPC.Spine.Reverse
 /-!
 # RH and ordinary twin primes, conditional on the mixed sieve inequality
 
-The sole conjecture is CX_RH_TPC_MIXED_SIEVE. The four analytic lemmas in
-AnalyticEstimates still need proof in Lean. ConditionalClosure is the target
-type after these lemmas have been provided.
+The sole proposed conjecture is CX_RH_TPC_MIXED_SIEVE. The four lemmas in
+AnalyticEstimates have an alternative three-input route below. Both require
+analytic proofs to reach ConditionalClosure.
 -/
 
 set_option autoImplicit false
@@ -32,5 +35,13 @@ theorem conditionalClosure_of_bounds (hp : ExplicitMargin) (hz : LocalizedMoment
     (hc : MobiusMain) (ha : MeanAP) : ConditionalClosure :=
   conditionalClosure_of_estimates
     ⟨margin_of_explicit hp, growth_of_localized hz, hc, ha⟩
+
+/-- A separate route using one signed cofinal estimate, the integrated
+    prime discrepancy and a single unweighted deficit test. -/
+theorem conditionalClosure_of_discrete (hp : DiscreteMargin) (hz : DeficitTest)
+    (hs : SmallMainGap) : ConditionalClosure := by
+  intro cx
+  exact ⟨tpc_of_gap (margin_of_explicit (explicitMargin_of_discrete hp)) hs cx,
+    rh_of_deficit hz cx⟩
 
 end AttackOnTPC.RHTPC
