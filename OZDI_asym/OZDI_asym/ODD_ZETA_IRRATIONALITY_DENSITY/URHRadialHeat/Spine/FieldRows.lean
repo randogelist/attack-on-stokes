@@ -32,8 +32,8 @@ theorem count_le (p : Nat.Primes) : (primeCount H p : ℝ) ≤ (Module.finrank �
     WX01.PlaceLog.coeff_le (a := fun _ : WX02.Place H => (1 : ℂ))
       (fun _ => by simp) p.val
   rw [row_prime H p] at hh
-  have he := (Complex.abs_re_le_norm (primeCount H p : ℂ)).trans hh
-  simpa only [Complex.natCast_re, abs_of_nonneg (Nat.cast_nonneg _)] using he
+  simpa only [Complex.natCast_re] using
+    (Complex.re_le_norm (primeCount H p : ℂ)).trans hh
 
 theorem contrast_bound (p : Nat.Primes) :
     |contrast H T p| ≤ (Module.finrank ℚ H : ℝ) + (Module.finrank ℚ T : ℝ) := by
