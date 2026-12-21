@@ -173,3 +173,15 @@ The low-height estimate uses the strip bounds from the box itself.
 Two cached theorem bodies are specialized to this wave estimate.
 Lean checks each body at its original type. The original modules
 remain available, and the score still uses the Abel reduction.
+
+## Grid proofs
+
+The one-file check uses the five grid proofs from
+`rh-red/prime-root/RHRedPrimeRoot` (GridBound, GridGap, GridFurther,
+Interlace and Arrow). Their original license notices are preserved.
+The substitution pass starts at the raw bound and stops at modules
+predating the grid lemmas. It checks each new proof at the old type.
+Only declarations affected by a replacement are reconstructed, including
+the structure whose field type mentions the grid gap. The cap and the raw
+bound refer to the same reconstructed declarations. The compact Part A,
+Part B and combined statements and the score remain unchanged.

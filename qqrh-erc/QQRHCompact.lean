@@ -5,6 +5,656 @@ import RHNative.ZeroExclusion
 import RHMaster.QQRHClosure
 import PrimeRootInfinitude
 
+
+/- The following five replacements are the project's grid lemmas.
+   Only their callers are specialized, using the checked substitution
+   stage of rh-red/prime-root/PrimeRootPacking.lean and its Bridge. -/
+-- Adapted from rh-red/prime-root/RHRedPrimeRoot/GridBound.lean.
+/-!
+The coordinate formulas come from New/Exchange/GridParameters.lean in
+the compact GRH proof by Levent Alpöge with Claude, copyright 2026
+Anthropic, PBC. Apache 2.0. See the compact project's NOTICE and LICENSE.
+
+Bound the unshifted entry in units of the final centre. The shift is at
+most one in absolute value, independently of the kind of entry.
+-/
+
+namespace Data
+
+private lemma shiftedGridBound {W B : ℕ} (z : Bool) (n : ℕ) {y : ℤ}
+    (hw : 1 ≤ W) (hb : 10 * W ≤ B)
+    (hy : -(8 * (W : ℤ)) ≤ y ∧ y ≤ 8 * (W : ℤ)) :
+    |(bif z then y + 1 else ite (n % 2 = 1) (y - 1) y)| ≤ (B : ℤ) := by
+  rw [abs_le]
+  cases z
+  · simp only [Bool.cond_false]
+    split <;> omega
+  · simp only [Bool.cond_true]
+    omega
+
+variable {j : ℕ} {P} (D : Data P) {z : Bool} {i : ℕ} (τ : D.Φ)
+
+set_option maxHeartbeats 0 in
+/-- A single final weight controls both block signs and every row. -/
+lemma absByCentres : i ≤ D.m → j ≤ D.m → ∀ x,
+    |D.gridParam z 0 i j τ x| ≤ ⌈20 * D.b⌉₊ := by
+  have hb : 10 * D.w (2 * D.m) τ ≤ ⌈20 * D.b⌉₊ := by
+    rify
+    grind [Nat.le_ceil, w_le_two_mul_b]
+  let W := D.w (2 * D.m) τ
+  have ht := D.k_add_t_add_one_le_h₂
+  have hw : D.h₂ ≤ W := by unfold W w; omega
+  have mono (l : ℕ) (hl : l ≤ 2 * D.m) : D.w l τ ≤ W := by
+    unfold W w
+    gcongr <;> exact hl
+  intro hi hj x
+  have hz : z.toNat ≤ 1 := by cases z <;> decide
+  dsimp only [gridParam]
+  refine shiftedGridBound (W := W) z (j + i) (by omega) hb ?_
+  generalize D.gridBlockEquiv x = X
+  rcases X with (a | ⟨l, b⟩) | ⟨l, b⟩ <;> dsimp only [Sum.elim]
+  · have hr := D.r_add
+    have hm := D.k_le_r
+    have ha := mono (a.val + 2 - D.k) (by omega)
+    rw [rowParameter]
+    split <;> omega
+  · have hl := mono (l.val + 1) (by omega)
+    omega
+  · have hl := mono (l.val + 1 + 0) (by omega)
+    omega
+
+end Data
+
+-- Adapted from rh-red/prime-root/RHRedPrimeRoot/GridGap.lean.
+/-!
+Adapted from New/Exchange/GridParameters.lean of the compact GRH proof by
+Levent Alpöge with Claude, copyright 2026 Anthropic, PBC. Apache 2.0.
+See the compact project's NOTICE and LICENSE.
+
+The rank of a row determines its position relative to the centres of
+the negative blocks. Every row of negative sign misses the entire interval
+of ranks occupied by those blocks, so a full step between centres is
+available in addition to the half-gap estimate.
+-/
+
+namespace Data
+open Fintype Function Finset BlockIndex
+
+private lemma signOutsideBlock (o j a : ℕ) (hs : entrySign o j a ≠ 1) :
+    a < o ∨ o + j < a := by
+  by_contra h
+  have he : (o + a + min (a - o) j) % 2 ≠ 1 := by omega
+  exact hs (by rw [entrySign_eq, if_neg he])
+
+variable {P} (D : Data P) (τ : D.Φ)
+
+private lemma weightStep (a b : ℕ) (hlt : a < b) :
+    D.w a τ + D.h ≤ D.w b τ := by
+  have h := D.w_add_gap_le τ a b hlt
+  split at h <;> omega
+
+private lemma centreOrder (a b : ℕ) :
+    a = b ∨ D.w a τ + D.t < D.w b τ ∨ D.w b τ + D.t < D.w a τ := by
+  have ht := D.k_add_t_add_one_le_h₂
+  have hh : D.h = 2 * D.h₂ := rfl
+  rcases lt_trichotomy a b with h | h | h
+  · have := weightStep D τ a b h
+    omega
+  · exact Or.inl h
+  · have := weightStep D τ b a h
+    omega
+
+/-- Crossing a rank moves the row parameter by at least one full gap. -/
+private lemma rowRankStep (a b : ℕ) (hlt : a + 1 - D.k < b + 1 - D.k) :
+    (D.h : ℤ) ≤ D.rowParameter τ a - D.rowParameter τ b := by
+  have lo := D.varsigma_add_w_gap (b + 1 - D.k) τ a
+  rw [if_pos (show a < D.posRank (b + 1 - D.k) by unfold posRank; omega)] at lo
+  have step := weightStep D τ (b + 1 - D.k) (b + 2 - D.k) (by omega)
+  have rb : D.rowParameter τ b = (D.h₂ : ℤ) - D.w (b + 2 - D.k) τ := by
+    rw [rowParameter, if_neg (show ¬ b + 1 < D.k by omega)]
+  rw [rb]
+  omega
+
+private lemma rowPairGap (o j a b : ℕ)
+    (hs : entrySign o j (a + 1 - D.k) ≠ entrySign o j (b + 1 - D.k)) :
+    2 * (D.h : ℤ) ≤ |2 * D.rowParameter τ a - 2 * D.rowParameter τ b| := by
+  have hn : a + 1 - D.k ≠ b + 1 - D.k := fun e => hs (congrArg (entrySign o j) e)
+  rw [le_abs]
+  rcases lt_or_gt_of_ne hn with h | h
+  · have := rowRankStep D τ a b h
+    omega
+  · have := rowRankStep D τ b a h
+    omega
+
+/-- All positive blocks lie above all the rows. -/
+private lemma aboveRows (a l b : ℕ) (hb : b ≤ D.t) :
+    2 * D.rowParameter τ a + 2 * (D.h : ℤ) ≤
+      2 * (D.w (l + 1) τ : ℤ) + D.t - 1 - 2 * b := by
+  have ht := D.k_add_t_add_one_le_h₂
+  have hw : D.h₂ ≤ D.w 0 τ := by unfold w; omega
+  have step := weightStep D τ 0 (l + 1) (Nat.succ_pos _)
+  have hw' : D.h₂ ≤ D.w (a + 2 - D.k) τ := by unfold w; omega
+  rw [rowParameter]
+  split <;> omega
+
+/-- A row never meets a negative block. For a negative row the nearest
+block is at least one step further away. -/
+private lemma negativeBlock (o j a l b z : ℕ) (hl : l < j) (hb : b + z < D.t) :
+    let v := (D.t : ℤ) - 1 - 2 * ((D.w (l + 1 + o) τ : ℤ) + z) - 2 * b
+    2 * D.rowParameter τ a ≠ v ∧
+      (entrySign o j (a + 1 - D.k) ≠ 1 →
+        2 * (D.h : ℤ) ≤ |2 * D.rowParameter τ a - v|) := by
+  dsimp only
+  have ht := D.k_add_t_add_one_le_h₂
+  constructor
+  · have h := D.varsigma_add_w_gap (l + 1 + o) τ a
+    split at h <;> omega
+  intro hs
+  rw [le_abs]
+  rcases signOutsideBlock o j (a + 1 - D.k) hs with h | h
+  · have lo := D.varsigma_add_w_gap o τ a
+    rw [if_pos (show a < D.posRank o by unfold posRank; omega)] at lo
+    have := weightStep D τ o (l + 1 + o) (by omega)
+    omega
+  · have hi := D.varsigma_add_w_gap (o + j + 1) τ a
+    rw [if_neg (show ¬ a < D.posRank (o + j + 1) by unfold posRank; omega)] at hi
+    have := weightStep D τ (l + 1 + o) (o + j + 1) (by omega)
+    omega
+
+attribute [local grind] Bool rowParameter sum_range_zero sum_range_succ
+attribute [local grind norm] ite_mul card_gridIndex
+attribute [local typevec] gridParam gridSigns ite_odd_eq_sub_emod entrySign_eq pairSign
+  Equiv.apply_symm_apply Sum.elim Pi.one_apply Injective ite_mul neg_mul one_mul Bool.cond_true
+  Bool.cond_false IsMatchedPair FockDualPair.centredParam gridWeight Pi.neg_apply
+
+set_option maxHeartbeats 0 in
+lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
+    (H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j τ).HasGap D.h := by
+  have par : ∀ x, Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
+    norm_cast <;> push_cast [typevec, reindex_equiv D.gridBlockEquiv.symm, Sum.forall,
+      Int.even_iff] <;> grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j]
+  let base (x : D.GridIndex z i j) : ℤ :=
+    (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1)
+      fun (l, b) ↦ 2 * D.w (l + 1) τ + D.t - 1 - 2 * b)
+      fun (l, b) ↦ D.t - 1 - 2 * (D.w (l + 1 + o) τ + z.toNat) - 2 * b
+  let shift : ℤ := bif z then 1 else -(((j + i : ℕ) : ℤ) % 2)
+  have atEntry (x : D.GridIndex z i j) : D.gridParam z o i j τ x = base x + shift := by
+    change (bif z then base x + 1 else ite ((j + i) % 2 = 1) (base x - 1) (base x)) = _
+    rw [ite_odd_eq_sub_emod]
+    unfold shift
+    cases z <;> simp only [Bool.cond_true, Bool.cond_false, sub_eq_add_neg]
+  have hz : z.toNat ≤ 1 := by cases z <;> decide
+  have ht := D.k_add_t_add_one_le_h₂
+  have hh : D.h = 2 * D.h₂ := rfl
+  have cancel (a b c : ℤ) : a + c - (b + c) = a - b := by omega
+  have cancelEq (a b c : ℤ) : a + c = b + c ↔ a = b := by omega
+  have both (x y : D.GridIndex z i j) :
+      (D.gridParam z o i j τ x = D.gridParam z o i j τ y →
+        D.gridBlockEquiv x = D.gridBlockEquiv y) ∧
+      (D.gridSigns z o i j x ≠ D.gridSigns z o i j y →
+        2 * (D.h : ℤ) ≤ |D.gridParam z o i j τ x - D.gridParam z o i j τ y|) := by
+    rw [atEntry, atEntry, cancelEq, cancel]
+    unfold base gridSigns
+    generalize D.gridBlockEquiv x = X
+    generalize D.gridBlockEquiv y = Y
+    rcases X with (a | ⟨l, b⟩) | ⟨l, b⟩ <;>
+      rcases Y with (a' | ⟨l', b'⟩) | ⟨l', b'⟩ <;>
+      dsimp only [Sum.elim, Pi.one_apply]
+    · refine ⟨fun e ↦ ?_, rowPairGap D τ o j a a'⟩
+      have hrow : D.rowParameter τ a = D.rowParameter τ a' := by omega
+      have eq : a = a' := Fin.ext ((D.varsigma_strictAnti τ).injective hrow)
+      rw [eq]
+    · have h := aboveRows D τ a l' b' (by omega)
+      exact ⟨fun e ↦ by omega, fun _ ↦ by rw [le_abs]; omega⟩
+    · have h := negativeBlock D τ o j a l' b' z.toNat l'.isLt (by omega)
+      exact ⟨fun e ↦ (h.1 e).elim, h.2⟩
+    · have h := aboveRows D τ a' l b (by omega)
+      exact ⟨fun e ↦ by omega, fun _ ↦ by rw [le_abs]; omega⟩
+    · refine ⟨fun e ↦ ?_, fun h ↦ (h rfl).elim⟩
+      have step := centreOrder D τ (l + 1) (l' + 1)
+      have eq : l = l' := by apply Fin.ext; omega
+      subst l'
+      have eb : b = b' := by apply Fin.ext; omega
+      rw [eb]
+    · have lo := weightStep D τ 0 (l + 1) (by omega)
+      have hi := weightStep D τ 0 (l' + 1 + o) (by omega)
+      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · have h := negativeBlock D τ o j a' l b z.toNat l.isLt (by omega)
+      exact ⟨fun e ↦ (h.1 e.symm).elim, fun hs ↦ by rw [abs_sub_comm]; exact h.2 hs.symm⟩
+    · have lo := weightStep D τ 0 (l' + 1) (by omega)
+      have hi := weightStep D τ 0 (l + 1 + o) (by omega)
+      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · refine ⟨fun e ↦ ?_, fun h ↦ (h rfl).elim⟩
+      have step := centreOrder D τ (l + 1 + o) (l' + 1 + o)
+      have eq : l = l' := by apply Fin.ext; omega
+      subst l'
+      have eb : b = b' := by apply Fin.ext; omega
+      rw [eb]
+  refine ⟨fun {x y} h ↦ D.gridBlockEquiv.injective ((both x y).1 h), par, ?_⟩
+  intro x y he
+  exact_mod_cast (both x y).2 he
+
+end Data
+
+-- Adapted from rh-red/prime-root/RHRedPrimeRoot/GridFurther.lean.
+/-!
+The choice of ordering and final weight estimates follow New/Exchange/SteepParameters.lean
+in the compact GRH proof by Levent Alpöge with Claude, copyright 2026 Anthropic, PBC.
+Apache 2.0. See the compact project's NOTICE and LICENSE.
+
+Compute the signed rank correction from three counts. For an initial positive row
+all higher rows are positive, so all negative rows are strictly lower.
+-/
+
+namespace Data
+open Finset
+
+private lemma rankCorrection {α : Type} [Fintype α] {ε : α → ℤˣ} {l : HCParam ε}
+    {h : ℝ} (gap : l.HasGap h) (i : α) :
+    |l i - 2 * l.lowestKType i| ≤ Fintype.card α ∧
+    (ε i = 1 → (∀ j, l i < l j → ε j = 1) →
+      l i - 2 * l.lowestKType i =
+        (Fintype.card α : ℤ) - 1 - 2 * #{j | l i < l j} - 2 * negCount ε) := by
+  have partitionRows (p : α → Prop) [DecidablePred p] :
+      #{j | ε i = ε j ∧ p j} + #{j | ε i ≠ ε j ∧ p j} = #{j | p j} := by
+    simpa only [filter_filter, and_comm, ne_eq] using
+      (univ.filter p).card_filter_add_card_filter_not (fun j ↦ ε i = ε j)
+  have above := partitionRows (fun j ↦ l i < l j)
+  have below := partitionRows (fun j ↦ l j < l i)
+  have total := card_lt_add_card_gt_add_one gap.injective i
+  rw [two_mul_lowestKType gap i]
+  simp only [twoRho]
+  constructor
+  · rw [abs_le]
+    omega
+  intro hi higher
+  have empty : #{j | ε i ≠ ε j ∧ l i < l j} = 0 := by
+    apply card_eq_zero.mpr
+    apply eq_empty_iff_forall_notMem.mpr
+    intro j hj
+    have e := (mem_filter.mp hj).2
+    exact e.1 (hi.trans (higher j e.2).symm)
+  have lower : #{j | ε i ≠ ε j ∧ l j < l i} = negCount ε := by
+    rw [negCount, Fintype.card_subtype]
+    apply congrArg Finset.card
+    ext j
+    simp only [mem_filter, mem_univ, true_and]
+    have hn : ε i ≠ ε j ↔ ε j = -1 := by rw [hi, ne_comm, Int.units_ne_iff_eq_neg]
+    refine ⟨fun hj ↦ hn.mp hj.1, fun hj ↦ ⟨hn.mpr hj, ?_⟩⟩
+    rcases lt_trichotomy (l j) (l i) with hlt | heq | hgt
+    · exact hlt
+    · exact (hn.mpr hj (congrArg ε (gap.injective heq.symm))).elim
+    · exact (hn.mpr hj (hi.trans (higher j hgt).symm)).elim
+  omega
+
+local grind_pattern w_add_gap_le => D.w a τ, D.w b τ
+
+set_option maxHeartbeats 0 in
+lemma steepByRank {P} (D : Data P) (z : Bool) :
+    ∃ e : D.InitIndex 0 ⊕ Fin (2 * D.ϱ + 2 + z.toNat) ≃ _,
+      ∀ τ, IsSteep (D.gridParam z 0 0 0 τ) (D.w 0 τ) e := by
+  let ν : D.GridIndex z 0 0 ≃ _ := D.gridNumber z
+  use finSumFinEquiv.trans ((finCongr (by grind [n])).trans ν.symm), fun τ ↦ ?_
+  have p x : D.gridSigns z 0 0 0 x = entrySign 0 0 (ν x + 1 - D.k) ∧ D.gridParam z 0 0 0 τ x =
+    2 * D.rowParameter τ (ν x) + z.toNat := by cases z <;> aesop
+  have : D.w D.h τ ≤ 2 * D.w 0 τ := by grind [(D.nat_le_of_hasLogBound : D.h ^ 2 ≤ D.w 0 τ)]
+  have g y : let L := 2 * D.rowParameter τ (ν y) + z.toNat - 2 * (D.gridParam z 0 0 0 τ).lowestKType y
+    let N := D.r + z.toNat; |L| ≤ N ∧
+    (ν y + 1 < D.k → (D.gridParam z 0 0 0 τ).lowestKType y = 0) := by
+    have count : Fintype.card (D.GridIndex z 0 0) = D.r + z.toNat :=
+      (Fintype.card_congr ν).trans (Fintype.card_fin _)
+    have corr := rankCorrection (D.hasGap_gridParam τ z 0 0) y
+    constructor
+    · simpa only [count, (p y).2] using corr.1
+    intro hy
+    have early (x) (hx : (ν x).1 + 1 < D.k) : D.gridSigns z 0 0 0 x = 1 := by
+      simp [(p x).1, Nat.sub_eq_zero_of_le hx.le, entrySign_eq]
+    have order (x) : D.gridParam z 0 0 0 τ y < D.gridParam z 0 0 0 τ x ↔ ν x < ν y := by
+      rw [(p y).2, (p x).2]
+      have h : D.rowParameter τ (ν y) < D.rowParameter τ (ν x) ↔ (ν x).1 < (ν y).1 :=
+        (D.varsigma_strictAnti τ).lt_iff_gt
+      change _ ↔ (ν x).1 < (ν y).1
+      omega
+    have rank : #{x | D.gridParam z 0 0 0 τ y < D.gridParam z 0 0 0 τ x} = (ν y).1 := by
+      rw [← Fin.card_Iio (ν y)]
+      apply Finset.card_equiv ν
+      intro x
+      simp only [mem_filter, mem_univ, true_and, mem_Iio, order]
+    have eq := corr.2 (early y hy) fun x hx ↦
+      early x (lt_trans (Nat.succ_lt_succ ((order x).mp hx)) hy)
+    rw [count, rank, D.card_neg_gridSigns, (p y).2, rowParameter, if_pos hy] at eq
+    have hr := D.r_add
+    have hm := D.m_eq_two_mul_varrho_add_two
+    obtain ⟨k, hk⟩ := D.k_even
+    have hz : z.toNat ≤ 1 := by cases z <;> decide
+    omega
+  constructor <;> simp [StrictAnti, neg_one_pow_eq_ite] <;> norm_cast <;> grind [rowParameter, Bool,
+    entrySign_eq]
+
+end Data
+
+-- Adapted from rh-red/prime-root/RHRedPrimeRoot/Interlace.lean.
+/-!
+The base case and reindexing follow New/Exchange/GridParameters.lean
+in the compact GRH proof by Levent Alpöge with Claude, copyright 2026
+Anthropic, PBC. Apache 2.0. See the compact project's NOTICE and LICENSE.
+
+Separate the arithmetic of one progression from the grid induction.
+-/
+
+namespace Data
+open Fintype Function Finset BlockIndex
+
+attribute [local grind] Bool rowParameter sum_range_zero sum_range_succ
+attribute [local grind norm] ite_mul card_gridIndex
+local grind_pattern w_add_gap_le => D.w a τ, D.w b τ
+
+/-- Extending a progression by one increases its clipped count by at most
+one. It increases by one below the lower cutoff and by zero above the upper. -/
+private lemma clipIncrement (x n a lo hi : ℤ)
+    (hn : 0 ≤ n) (hl : lo ≤ a - 2 * n) (hu : a ≤ hi) :
+    let count (k y : ℤ) := max 0 (min k ((y - x) / 2))
+    let diff := count (n + 1) (a + 1) - count n a
+    (if x < lo then 1 else 0) ≤ diff ∧ diff ≤ (if x < hi then 1 else 0) := by
+  dsimp only
+  split_ifs <;> omega
+
+set_option maxHeartbeats 0 in
+lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
+    (#{j | x < -D.gridParam true 0 D.m D.m τ j} -
+      #{i | x < D.gridParam false 0 D.m D.m τ i} : ℤ) ∈ Icc 0 1 := by
+  let φ y : ℤ := ite (x < y) 1 0; let g n y := max 0 (min n ((y - x) / 2))
+  have C A n : ∑ i ∈ range n, φ (A - 2 * i) = g n (A + 1) ∧ ∑ i ∈ range n, φ (-1 + -(A - 2 * i)) =
+      g n (2 * n - A - 2) := by induction n <;> grind -funext
+  apply (by grind : ∀ s, Icc (φ s) (φ (-1 + -s)) ⊆ _) (2 * D.rowParameter τ D.r)
+  push_cast [card_filter]; show ∑ _, φ _ - ∑ _, φ _ ∈ _
+  simp [reindex_equiv D.gridBlockEquiv.symm, gridParam, sum_prod_type,
+    sum_fin_eq_sum_range, ↓← mem_range, sum_range_succ, -neg_sub, ← two_mul, C]
+  rw [(by grind : D.r = D.k - 1 + D.m)]; induction D.m
+  · simp +contextual [rowParameter, ↓← Nat.lt_sub_iff_add_lt, ← mem_range, mul_sub, -neg_sub,
+      C]; grind
+  rename_i m ih
+  -- The new row and its predecessor bound the negative progression.
+  -- Negating both row parameters and shifting by one bounds the positive one.
+  let w : ℤ := 2 * D.w (m + 1) τ
+  let q := 2 * D.rowParameter τ (D.k - 1 + m)
+  let r := 2 * D.rowParameter τ (D.k - 1 + (m + 1))
+  have negStep : φ r ≤ g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ∧
+      g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ≤ φ q :=
+    clipIncrement x D.t (D.t - w) r q (by omega) (by grind) (by grind)
+  have posStep : φ (-1 + -q) ≤ g (D.t : ℤ) (w + D.t) - g ((D.t : ℤ) - 1) (w + D.t - 1) ∧
+      g (D.t : ℤ) (w + D.t) - g ((D.t : ℤ) - 1) (w + D.t - 1) ≤ φ (-1 + -r) := by
+    have ht := D.r_add_six_le_t
+    simpa only [sub_add_cancel] using
+      clipIncrement x ((D.t : ℤ) - 1) (w + D.t - 1) (-1 + -q) (-1 + -r)
+        (by omega) (by grind) (by grind)
+  -- The two inequalities suffice from here. Avoid splitting the four clips again.
+  clear C
+  clear_value g
+  clear_value φ
+  grind -ring -funext (splits := 40)
+
+end Data
+
+-- Adapted from rh-red/prime-root/RHRedPrimeRoot/Arrow.lean.
+/-!
+The forward arrow adapts New/Exchange/GridParameters.lean from the compact
+GRH project by Levent Alpöge with Claude, copyright 2026 Anthropic, PBC.
+Apache 2.0. See the compact project's NOTICE and LICENSE.
+
+Exchanging the grids negates the two centred parameters and switches their
+positions. This gives the return arrow from the same matching witnesses.
+-/
+
+namespace Data
+open Fintype Function Finset BlockIndex
+
+private lemma reverseEdge {R C : Type} [Fintype R] [Fintype C]
+    {s : C → ℤˣ} {t : R → ℤˣ} {a b : ℤ} {u : HCParam t} {v : HCParam s}
+    (h : IsMatch (.std t s a (-b)) u (-v)) :
+    IsMatch (.std s t b (-a)) v (-u) := by
+  let T := FockDualPair.std t s a (-b)
+  let U := FockDualPair.std s t b (-a)
+  have leftEq (c : C) : U.centredParam v c = -T.swap.centredParam (-v) c := by
+    change v c - 2 * b + (card R : ℤ) = -(-v c - 2 * (-b + (card R : ℤ)) + (card R : ℤ))
+    ring
+  have rightEq (r : R) : U.swap.centredParam (-u) r = -T.centredParam u r := by
+    change -u r - 2 * (-a + (card C : ℤ)) + (card C : ℤ) = -(u r - 2 * a + (card C : ℤ))
+    ring
+  have flipPair (r : R) (c : C) (q : T.IsMatchedPair u (-v) r c) :
+      U.IsMatchedPair v (-u) c r := by
+    have signs : U.varSign (c, r) = T.varSign (r, c) := by
+      change (1 : ℤˣ) * s c * t r = 1 * t r * s c
+      rw [one_mul, one_mul, mul_comm]
+    constructor
+    · rw [leftEq, rightEq, neg_neg, q.1]
+    · rw [leftEq, ← q.1, signs, abs_sub_comm]
+      exact q.2
+  change IsMatch U v (-u)
+  refine ⟨?_, h.gap.neg, ?_, ?_⟩
+  · simpa only [neg_neg] using h.gap'.neg
+  · intro c
+    rcases h.right c with ⟨r, q⟩ | q
+    · exact Or.inl ⟨r, flipPair r c q⟩
+    · right
+      rw [leftEq, abs_neg]
+      exact q
+  · intro r
+    rcases h.left r with ⟨c, q⟩ | q
+    · exact Or.inl ⟨c, flipPair r c q⟩
+    · right
+      rw [rightEq, abs_neg]
+      exact q
+
+attribute [local grind] Bool rowParameter sum_range_zero sum_range_succ
+attribute [local grind norm] ite_mul card_gridIndex
+local grind_pattern w_add_gap_le => D.w a τ, D.w b τ
+attribute [local typevec] gridParam gridSigns ite_odd_eq_sub_emod entrySign_eq pairSign
+  Equiv.apply_symm_apply Sum.elim Pi.one_apply Injective ite_mul neg_mul one_mul Bool.cond_true
+  Bool.cond_false IsMatchedPair FockDualPair.centredParam gridWeight Pi.neg_apply
+
+set_option maxHeartbeats 0 in
+lemma arrowBySymmetry {j : ℕ} {P} (D : Data P) {i : ℕ} z (h : i + j < D.m) :
+    let δ n τ := card (D.GridIndex z 0 n) - D.gridWeight (!z) (0 + i) (D.GridIndex z 0 n) τ
+    let Q o j o' j' := ParamsCorrespond (δ j) (δ j') (-D.gridParam z o 0 j) (-D.gridParam z o' 0 j')
+      (D.gridSigns z o 0 j) (D.gridSigns z o' 0 j')
+    Q (i + 1) j i (j + 1) ∧ Q i (j + 1) (i + 1) j := by
+  intro δ Q
+  have g o := D.paramsCorrespond_grid false z o 0 j rfl
+  have f : Q (i + 1) j i (j + 1) := by
+    dsimp only [Q, δ]
+    refine fun _ ↦ ⟨(g ..).1.neg, (g ..).2.neg, ?_, ?_⟩
+    all_goals
+      simp_rw [reindex_equiv D.gridBlockEquiv.symm]
+      use Sum.rec (Sum.rec (.inl ⟨.inl <| .inl ·, ?_⟩) nofun)
+        (fun (l, y) ↦ (em _).imp (⟨.inr ⟨.rev ⟨l.rev, ·⟩, y⟩, ?_⟩) ?_)
+        <;> push_cast [typevec, apply_ite Units.val]
+        <;> grind -linarith [D.card_gridIndex_mod_two z 0 j]
+  exact ⟨f, fun τ ↦ reverseEdge (f τ)⟩
+
+end Data
+
+
+namespace QQRHGrid
+open Lean
+abbrev Renames := Std.HashMap Name Name
+structure Entry where
+  size : Nat
+  deps : Array Name
+  deriving Inhabited
+abbrev Graph := Std.HashMap Name Entry
+structure Result where
+  graph : Graph
+  count : Nat
+  order : Array Name
+
+namespace Bridge
+/-- Only simple, nonrecursive project structures are candidates. -/
+private def supported (env : Environment) (d : InductiveVal) : Bool := Id.run do
+  if d.isUnsafe || d.isRec || d.numNested != 0 || d.all != [d.name] ||
+      d.ctors.length != 1 then return false
+  let some i := env.getModuleIdxFor? d.name | return (`RHRedPrimeRoot).isPrefixOf d.name
+  let m := env.header.moduleNames[i.toNat]!
+  return (`New).isPrefixOf m || (`Lib).isPrefixOf m || (`RHNative).isPrefixOf m ||
+    (`RHRedPrimeRoot).isPrefixOf m
+
+/-- The kernel stores constructor types separately. A type may be used
+even if its constructor never occurs as a constant in the proof. -/
+def addFields (references : Expr → Array Name) (env : Environment) (ci : ConstantInfo) (entry : Entry) : Entry := Id.run do
+  let .inductInfo d := ci | return entry
+  unless supported env d do return entry
+  let mut deps := entry.deps
+  for c in d.ctors do
+    let some (.ctorInfo ctor) := env.find? c | continue
+    for n in references ctor.type do
+      if n != d.name && !deps.contains n then deps := deps.push n
+  return { entry with deps }
+
+
+/-- Projections store their owner directly, outside the constant nodes. -/
+partial def redirect (names : Renames) (e : Expr) : Expr :=
+  e.replace fun t => match t with
+    | .const n us => (names[n]?).map fun r => mkConst r us
+    | .proj n i x => (names[n]?).map fun r => Expr.proj r i (redirect names x)
+    | _ => none
+
+def rebuild (env : Environment) (names : Renames) (d : InductiveVal)
+    (fresh : Name) : CoreM Renames := do
+  unless supported env d do throwError "Cannot rebuild inductive {d.name}"
+  let [c] := d.ctors | throwError "Expected one constructor for {d.name}"
+  let some (.ctorInfo ctor) := env.find? c | throwError "Missing constructor {c}"
+  let moved := names.insert d.name fresh
+  let newCtor := Name.str fresh "mk"
+  let field : Constructor := { name := newCtor, type := redirect moved ctor.type }
+  let ind : InductiveType := { name := fresh, type := redirect names d.type, ctors := [field] }
+  addDecl (.inductDecl d.levelParams d.numParams [ind] false)
+  return (moved.insert c newCtor).insert (mkRecName d.name) (mkRecName fresh)
+
+
+end Bridge
+
+private structure Summary where
+  seen : Std.HashSet Expr := {}
+  deps : Std.HashSet Name := {}
+  size : Nat := 0
+  deriving Inhabited
+
+/-- Preorder and child order matter because the planner assigns group names
+using the resulting postorder. A Lean expression cannot contain itself, so
+we can mark on entry and use a single lookup per node. -/
+private partial def gather (e : Expr) (s : Summary) : Summary :=
+  let ⟨seen, deps, size⟩ := s
+  let (found, seen) := seen.containsThenInsert e
+  if found then ⟨seen, deps, size⟩ else
+    match e with
+    | .app f a | .lam _ f a _ | .forallE _ f a _ =>
+      gather a (gather f ⟨seen, deps, size + 1⟩)
+    | .letE _ t v b _ =>
+      gather b (gather v (gather t ⟨seen, deps, size + 1⟩))
+    | .const n _ => ⟨seen, deps.insert n, size⟩
+    | .proj n _ b => gather b ⟨seen, deps.insert n, size + 1⟩
+    | .mdata _ b => gather b ⟨seen, deps, size⟩
+    | _ => ⟨seen, deps, size⟩
+
+private def summarize (ci : ConstantInfo) : Entry :=
+  let s := gather ci.type {}
+  let t := match ci.value? (allowOpaque := true) with
+    | some v => gather v s
+    | none => s
+  ⟨t.size, t.deps.toArray⟩
+
+/-- Measure a root with the same traversal used for packing and receiver
+comparisons. Reuse entries only from the same environment or its ancestors. -/
+def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat) : IO Result := do
+  let mut graph := cache
+  let mut reached : NameHashSet := {}
+  let mut count := 0
+  let mut order := #[]
+  let mut todo := #[(root, false)]
+  while !todo.isEmpty do
+    let (n, done) := todo.back!
+    todo := todo.pop
+    if done then
+      order := order.push n
+      continue
+    if reached.contains n then continue
+    reached := reached.insert n
+    -- No earlier module can mention a declaration in the grid modules.
+    if let some idx := env.getModuleIdxFor? n then
+      if idx.toNat < firstModule then continue
+    let mut row := graph[n]?
+    if row.isNone then
+      let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
+      let entry := Bridge.addFields (fun e => (gather e {}).deps.toArray) env ci (summarize ci)
+      graph := graph.insert n entry
+      row := some entry
+    let entry := row.get!
+    count := count + entry.size
+    todo := todo.push (n, true)
+    for d in entry.deps do
+      if !reached.contains d then todo := todo.push (d, false)
+  return ⟨graph, count, order⟩
+
+private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
+  let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
+  return th
+
+/-- Check each exchange at its original type. For scheduling, give the old
+lemma a single edge to its new proof. This visits replacements themselves
+in dependency order, so the gap change also reaches the two new grid proofs.
+The resulting declarations still have ordinary kernel-checked bodies. -/
+def stage (env : Environment) (root : Name)
+    (changes : Array (Name × Name)) : CoreM (Name × Renames) := do
+  let mut swaps : Renames := {}
+  let mut graph : Graph := {}
+  let mut cutoff := env.header.moduleNames.size
+  for (src, dest) in changes do
+    let some idx := env.getModuleIdxFor? src | throwError "Unimported input {src}"
+    cutoff := min cutoff idx.toNat
+    let th ← proofAt env src
+    let fresh := Name.num `QQRHGrid.InputCheck swaps.size
+    let value := mkConst dest (th.levelParams.map Level.param)
+    addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+    swaps := swaps.insert src dest
+    graph := graph.insert src ⟨0, #[dest]⟩
+  let work ← scanClosure env root graph cutoff
+  let mut names : Renames := {}
+  let mut structures : Nat := 0
+  for n in work.order do
+    if let some dest := swaps[n]? then
+      names := names.insert n ((names[dest]?).getD dest)
+      continue
+    if names.contains n || !work.graph[n]!.deps.any (fun d => names.contains d) then continue
+    let fresh := if n == root then `QQRHGrid.eventualRaw
+      else if n == ``RHRed.Box.cap then `QQRHGrid.cap
+      else Name.num `QQRHGrid.Stage names.size
+    match env.find? n with
+    | some (.thmInfo th) =>
+      let type := Bridge.redirect names th.type
+      let value := Bridge.redirect names th.value
+      if type == th.type && value == th.value then continue
+      addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
+    | some (.defnInfo d) =>
+      let type := Bridge.redirect names d.type
+      let value := Bridge.redirect names d.value
+      if type == d.type && value == d.value then continue
+      addDecl (.defnDecl { d with name := fresh, type, value, all := [fresh] })
+    | some (.inductInfo d) =>
+      names ← Bridge.rebuild env names d fresh
+      structures := structures + 1
+      continue
+    | _ => throwError "Unsupported caller of a grid replacement: {n}"
+    names := names.insert n fresh
+  let some staged := names[root]? | throwError "No change reached {root}"
+  for (src, _) in changes do
+    unless names.contains src do throwError "Missed grid lemma {src}"
+  unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
+  logInfo m!"QQRH_GRID redirected={names.size} structures={structures} examined={work.order.size}"
+  return (staged, names)
+
+
+end QQRHGrid
+
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
@@ -801,10 +1451,10 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
       linarith only [hsq]
     have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
     rw [pull]
-    exact abs_le.mpr ⟨by linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d),
-        sq_nonneg (r*d+1), sq_nonneg (r*d)],
-      by linarith only [he, hd, sq_nonneg (r*d-1),
-        (by positivity : 0 ≤ r * (1 / (2*r^2)))]⟩
+    apply abs_le.mpr
+    constructor
+    · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (r*d+1), sq_nonneg (r*d)]
+    · linarith only [he, hd, sq_nonneg (r*d-1), (by positivity : 0 ≤ r * (1 / (2*r^2)))]
 
 private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
     Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
@@ -911,9 +1561,23 @@ run_cmd Lean.Elab.Command.liftCoreM do
     old := src
     fresh := dst
 
+-- The grid replacements apply to the common arithmetic supplier of both branches.
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 0 in
+set_option Elab.async false in
+run_cmd Lean.Elab.Command.liftCoreM do
+  let _ ← QQRHGrid.stage (← Lean.getEnv)
+    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
+      (``Data.abs_gridParam_le, ``Data.absByCentres),
+      (``Data.hasGap_gridParam, ``Data.gapByOrder),
+      (``Data.gridParam_interlace, ``Data.interlaceByCounts),
+      (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
+      (``Data.exists_isSteep, ``Data.steepByRank)]
+  pure ()
+
 /-- The score on just the successor suffices for the cofinal comparison. -/
 theorem factor16 : PrimeRootFactor16 score := by
-  obtain ⟨N, hN⟩ := rawFromBudget budget
+  obtain ⟨N, hN⟩ := QQRHGrid.eventualRaw budget
   intro L
   let n := max L (max N 1024)
   let m := PrimeSeedAdmissibility.primeChain 5 (n + 1)
@@ -975,7 +1639,7 @@ theorem reflectCap : _root_.RiemannHypothesis := by
   let y : ℝ := 2 / (z.re - 1/2)
   have hy : 4 ≤ y := (le_div_iff₀ hd).mpr (by linarith only [hone])
   have he : 4 ≤ Real.exp y := by linarith only [hy, Real.add_one_le_exp y]
-  have hc := RHRed.Box.cap he hz
+  have hc := QQRHGrid.cap he hz
   rw [Real.sqrt_eq_rpow, ← Real.exp_mul, ← Real.exp_mul] at hc
   have h₂ := (div_le_iff₀ (Real.exp_pos _)).mpr hc
   have hprod : y * (z.re - 1/2) = 2 := div_mul_cancel₀ _ hd.ne'
