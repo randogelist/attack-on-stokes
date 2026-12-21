@@ -52,8 +52,9 @@ theorem normalizedLogs_weight {a : K} (ha : a ≠ 0) (C : ℝ) :
 theorem normalizedLogs_integer {a : 𝓞 K} (ha : a ≠ 0) (C : ℝ) :
     placeWeight (normalizedLogs (a : K) C) =
       Real.log ((Algebra.norm ℤ a).natAbs : ℝ) - Real.log C := by
-  rw [normalizedLogs_weight ((Subalgebra.coe_eq_zero _).not.mpr ha),
-    Nat.cast_natAbs, ← Rat.cast_intCast, Int.cast_abs, Algebra.coe_norm_int]
+  have hn : (a : K) ≠ 0 := (Subalgebra.coe_eq_zero _).not.mpr ha
+  refine (normalizedLogs_weight (a := (a : K)) hn C).trans ?_
+  rw [Nat.cast_natAbs, ← Rat.cast_intCast, Int.cast_abs, Algebra.coe_norm_int] <;> rfl
 
 theorem normalizedLogs_generator {a : 𝓞 K} (ha : a ≠ 0)
     {N M : ℕ} (hN : N ≠ 0) (hM : M ≠ 0) (h : (Algebra.norm ℤ a).natAbs = N * M)
