@@ -39,3 +39,14 @@ target t05FastERC pkg : Unit := do
       runInspection driver
       return ()
   return job
+
+/-- Count the Zenodo endpoints and supporting theorems independently in memory. Only the measuring tools may build. -/
+target zenodoFastERC pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    let driver := pkg.dir / "zenodo-erc.sh"
+    if (← getNoBuild) then
+      runInspection driver #["--probe"]
+    buildAction (BuildTrace.nil "Zenodo 25423936 fast ERC") (pkg.buildDir / "zenodo-erc.trace") do
+      runInspection driver
+      return ()
+  return job
