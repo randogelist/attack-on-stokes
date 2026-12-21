@@ -199,8 +199,7 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
       unfold base
       generalize D.gridBlockEquiv x = X
       rcases X with (a | ⟨l, b⟩) | ⟨l, b⟩ <;> dsimp only [Sum.elim] <;> omega
-    rw [atEntry, Int.even_iff, add_assoc, add_sub_assoc, Int.add_emod, evenBase, correction]
-    rfl
+    rw [atEntry, Int.even_iff, add_assoc, add_sub_assoc, Int.add_emod, evenBase, correction] <;> rfl
   have hz : z.toNat ≤ 1 := by cases z <;> decide
   have ht := D.k_add_t_add_one_le_h₂
   have hh : D.h = 2 * D.h₂ := rfl
@@ -504,6 +503,198 @@ lemma arrowBySymmetry {j : ℕ} {P} (D : Data P) {i : ℕ} z (h : i + j < D.m) :
 end Data
 
 
+section
+-- Specialization of rh-red/RHRed/{Strip,Tilt}.lean using the finite boundary argument.
+set_option maxHeartbeats 4000000
+
+/-! A bounded function on the one strip used by the quadratic twist argument.
+ -/
+
+namespace RHRed.Strip
+open Complex Set Filter Topology
+
+def Boundary : Prop :=
+  ∀ {g : ℂ → ℂ} {a : ℝ} {z : ℂ}, 0 < a → z.re ∈ Ioo (1/2 : ℝ) 2 →
+    DiffContOnCl ℂ g (re ⁻¹' Ioo (1/2) 2) →
+    (∃ B : ℝ, ∀ w : ℂ, w.re ∈ Icc (1/2 : ℝ) 2 → ‖g w‖ ≤ B) →
+    (∀ w : ℂ, w.re = 1/2 → ‖g w‖ ≤ a) →
+    (∀ w : ℂ, w.re = 2 → ‖g w‖ ≤ a) → ‖g z‖ ≤ a
+
+/-- Damping by (1 + δ w)⁻¹ keeps both edge bounds and makes the circular
+    part of the boundary harmless. Let δ decrease to zero at the end. -/
+theorem finite : Boundary := by
+  rintro g a z ha hz hg ⟨B,hB⟩ hl hr
+  let S := re ⁻¹' Ioo (1/2 : ℝ) 2
+  have hc : closure S = re ⁻¹' Icc (1/2 : ℝ) 2 := by
+    unfold S
+    rw [closure_preimage_re, closure_Ioo (by norm_num : (1/2 : ℝ) ≠ 2)]
+  have lim : Tendsto (fun δ : ℝ => ‖g z / (1 + (δ : ℂ) * z)‖) (𝓝[>] 0) (𝓝 ‖g z‖) := by
+    have h : ContinuousAt (fun δ : ℝ => ‖g z / (1 + (δ : ℂ) * z)‖) 0 :=
+      ((continuousAt_const (y := g z)).div
+        (show ContinuousAt (fun t : ℝ => 1 + (t : ℂ) * z) 0 by fun_prop) (by simp)).norm
+    simpa using h.continuousWithinAt (s := Ioi 0) |>.tendsto
+  refine le_of_tendsto lim ?_
+  filter_upwards [self_mem_nhdsWithin] with δ hδ
+  change 0 < δ at hδ
+  let d (w : ℂ) := 1 + (δ : ℂ) * w
+  have hnorm (w : ℂ) (hw : w ∈ closure S) : 1 ≤ ‖d w‖ := by
+    rw [hc] at hw
+    have hw0 : 0 ≤ w.re := le_trans (by norm_num : (0 : ℝ) ≤ 1/2) hw.1
+    apply le_trans _ (re_le_norm _)
+    simpa only [d, add_re, one_re, mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero] using le_add_of_nonneg_right
+      (a := (1 : ℝ)) (mul_nonneg hδ.le hw0)
+  have dn (w : ℂ) (hw : w ∈ closure S) : d w ≠ 0 :=
+    norm_pos_iff.mp (lt_of_lt_of_le zero_lt_one (hnorm w hw))
+  let R := max (‖z‖ + 1) ((B / a + 1) / δ)
+  let U := S ∩ Metric.ball (0 : ℂ) R
+  have hd : DiffContOnCl ℂ (fun w => g w / d w) S :=
+    ⟨hg.1.div (by unfold d; fun_prop) (fun w hw => dn w (subset_closure hw)),
+     hg.2.div (by unfold d; fun_prop) dn⟩
+  have hzU : z ∈ U := ⟨hz, Metric.mem_ball.mpr (by
+    rw [dist_zero_right]; exact (lt_add_one _).trans_le (le_max_left ..))⟩
+  refine Complex.norm_le_of_forall_mem_frontier_norm_le
+    (Metric.isBounded_ball.subset (show U ⊆ Metric.ball (0 : ℂ) R from inter_subset_right))
+    (hd.mono inter_subset_left) ?_ (subset_closure hzU)
+  intro w hw
+  have hwS : w ∈ closure S := closure_mono (show U ⊆ S from inter_subset_left) hw.1
+  have hw' := hwS
+  rw [hc] at hw'
+  rw [norm_div, div_le_iff₀ (lt_of_lt_of_le zero_lt_one (hnorm w hwS))]
+  have hedge : a ≤ a * ‖d w‖ := le_mul_of_one_le_right ha.le (hnorm w hwS)
+  obtain he | lo := hw'.1.eq_or_lt
+  · exact (hl w he.symm).trans hedge
+  obtain he | hi := hw'.2.eq_or_lt
+  · exact (hr w he).trans hedge
+  have hR : R ≤ ‖w‖ := by
+    by_contra! h
+    apply hw.2
+    have hu : IsOpen U := (isOpen_Ioo.preimage Complex.continuous_re).inter Metric.isOpen_ball
+    rw [hu.interior_eq]
+    exact ⟨⟨lo, hi⟩, Metric.mem_ball.mpr (by rwa [dist_zero_right])⟩
+  refine (hB w hw').trans ?_
+  rw [mul_comm, ← div_le_iff₀ ha]
+  have h := (div_le_iff₀ hδ).mp ((le_max_right _ _).trans hR)
+  have e : ‖(δ : ℂ) * w‖ ≤ ‖d w‖ + 1 := by
+    simpa only [d, add_sub_cancel_left, norm_one] using norm_sub_le (d w) 1
+  rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg hδ.le, mul_comm] at e
+  exact le_of_add_le_add_right (h.trans e)
+
+end RHRed.Strip
+
+
+/-!
+The twist application below adapts Lib/Analytic/QuadraticTwist/ZeroFreeTwist.lean
+from the compact GRH proof by Levent Alpöge with Claude, copyright 2026
+Anthropic, PBC. See the compact project's NOTICE and LICENSE (Apache 2.0).
+We change the interpolation argument and retain the theta estimates.
+-/
+
+namespace RHRed.Strip
+open Complex Set HadamardThreeLines
+
+/-- On the fixed strip the boundary ratio is exactly T. One exponential
+    removes that ratio. No supremum, rescaling or vector-valued case is needed. -/
+theorem tilt (H : Boundary) {f : ℂ → ℂ} {z : ℂ} {a T : ℝ} (hT : 1 ≤ T) (ha : 0 < a)
+    (hz : z.re ∈ Ioo (1/2 : ℝ) 2) (hd : DiffContOnCl ℂ f (verticalStrip (1/2) 2))
+    (hB : BddAbove ((norm ∘ f) '' verticalClosedStrip 2⁻¹ 2))
+    (hl : ∀ w : ℂ, w.re = 1/2 → ‖f w‖ ≤ a)
+    (hr : ∀ w : ℂ, w.re = 2 → ‖f w‖ ≤ a / T) :
+    ‖f z‖ ≤ a / T ^ ((2 * z.re - 1) / 3) := by
+  have hp := lt_of_lt_of_le zero_lt_one hT
+  let e (w : ℂ) := Complex.exp (↑(Real.log T / 3) * (2 * w - 1))
+  have he (w : ℂ) : ‖e w‖ = T ^ ((2 * w.re - 1) / 3) := by
+    unfold e
+    rw [Real.rpow_def_of_pos hp, Complex.norm_exp]
+    congr 1
+    simp
+    ring
+  have de : Differentiable ℂ e := by unfold e; fun_prop
+  rw [le_div_iff₀ (Real.rpow_pos_of_pos hp _), mul_comm, ← he, ← norm_smul]
+  refine H (g := fun w => e w • f w) (z := z) ha hz (de.diffContOnCl.smul hd) ?_ ?_ ?_
+  · obtain ⟨M, hM⟩ := hB
+    refine ⟨T * M, fun w hw => ?_⟩
+    rw [norm_smul, he]
+    exact mul_le_mul (Real.rpow_le_self_of_one_le hT (by linarith [hw.2]))
+      (hM ⟨w, (show w.re ∈ Set.Icc (2 : ℝ)⁻¹ 2 by simpa only [one_div] using hw), rfl⟩)
+      (norm_nonneg _) hp.le
+  · intro w hw
+    rw [norm_smul, he, hw]
+    norm_num
+    exact hl w hw
+  · intro w hw
+    rw [norm_smul, he, hw, show (2 * (2 : ℝ) - 1) / 3 = 1 by norm_num,
+      Real.rpow_one, mul_comm]
+    exact (le_div_iff₀ hp).mp (hr w hw)
+
+seal Finset.univ Finset.sum Finset.prod
+
+open ArithmeticFunction DirichletCharacter Complex Moebius Finset Real ZMod vonMangoldt LSeries
+  Filter jacobiSym legendreSym MeasureTheory Nat NumberTheorySymbols
+
+
+variable (j : Fin 2)
+
+open Set HadamardThreeLines in
+/-- Three lines: for j ≤ 1, some C gives |Γ_j(s)|² ≤ C T^(−2η) whenever χ ≠ 1 is primitive mod q
+≤ T² of parity j, L(s, χ) = 0, 1/2 + 9η ≤ re s ≤ 1, and the integrals `thetaTailIntegral` from 1/T
+of the theta series of χ and μχ total at most T^(2η). -/
+theorem tiltZero (H : Boundary) : ∃ C,
+  ∀ {η T : ℝ} {q} [NeZero q] {χ : DirichletCharacter ℂ q} {s}, 0 < η → χ.IsPrimitive → χ ≠ 1 →
+  χ (-1) = (-1) ^ j.1 → 0 < T → q ≤ T ^ 2 → thetaTailIntegral j (χ ·) T⁻¹ + thetaTailIntegral j
+  (fun n ↦ χ n * μ n) T⁻¹ ≤ T ^ (2 * η) → χ.LFunction s = 0 → 1 / 2 + 9 * η ≤ s.re → s.re ≤ 1 →
+  ‖gaussianMellin j s‖ ^ 2 ≤ C / T ^ (2 * η) := (@gaussianMellin_differentiableOn_and_bdd j).2.imp'
+  (9 + · ^ 2) fun G g η T q _ χ s _ hχ h1 hp hT hq J Z _ _ ↦ by
+  have T1 := (one_le_sq_iff₀ hT.le).1 (hq.trans' (by simp [succ_le_iff]))
+  obtain ⟨n, X⟩ := norm_mul_moebius_le_one χ,
+    one_le_pow₀ (one_le_rpow T1 (by bound : 0 ≤ 2 * η)) (n := 2)
+  -- `mellin f` is the Mellin transform of `f`, the series for `χ μ` cut at `1 / T`; `B` bounds it
+  let f := (Ioi T⁻¹).indicator (gaussianTheta j fun n ↦ χ n * μ n)
+  obtain ⟨⟨p, _, A⟩, b, _, B⟩ := mellin_differentiableOn_and_bounded
+    (norm_gaussianTheta_char_le h1 hp), mellin_differentiableOn_and_bounded (D := 3 * T) (f := f)
+    fun {t} k ↦ by
+    by_cases i : T⁻¹ < t <;> simp [f, i, hT.le, exp_pos]
+    grw [(summable_and_norm_gaussianTheta_le n k).2, mul_right_comm, ← div_inv_eq_mul _ T, i]
+  let a := (9 + G ^ 2) * (T ^ (2 * η)) ^ 2
+  have e w : mellin f w = _ := @indicator_smul .. ▸ setIntegral_indicator (by simp)
+  refine .trans (.trans_eq' (tilt H (z := s) (a := a) T1
+    (by unfold a; positivity) ⟨by linarith, by linarith⟩ ((((@gaussianMellin_differentiableOn_and_bdd j).1.fun_pow
+    2).fun_sub (p.fun_mul b)).mono (closure_preimage_re _ ▸ by grind [closure_Ioo])).diffContOnCl
+    ⟨_, forall_mem_image.2 fun z k ↦ norm_sub_le_of_le (by simp; grw [g z k]) (norm_mul_le_of_le
+    (A z k) (B z k))⟩ ?_ ?_) (by simp [mellin_gaussianTheta_char, *, show 0 < s.re by bound])) ?_
+  any_goals intro z (hz : _ = _)
+  -- on `re z = 1/2`: bound `mellin f` and `Γ_j L` by tail integrals; then use `J`
+  · have N r g (k : 0 ≤ r) : _ ≤ thetaTailIntegral j g r := (norm_integral_le_integral_norm fun t ↦
+      ofReal t ^ (z - 1) • gaussianTheta j g t).trans_eq (setIntegral_congr_fun (by simp) fun t
+      i ↦ by norm_num [hz, rpow_neg, k.trans_lt i, le_of_lt, sqrt_eq_rpow]; ring)
+    grw [norm_sub_le, norm_mul, norm_pow, g, e, inter_eq_right.2, N, mellin, N,
+      thetaTailIntegral_zero_le_two_mul h1 hp hχ
+      hT, two_mul_le_add_sq, pow_add_pow_le, J] <;> norm_num [hz] <;> first | positivity | nlinarith
+  -- on `re z = 2`: `Γ_j² - Γ_j L · mellin f = Γ_j L ∫_0^{1/T} θ^μ(t) t ^ z dt / t`
+  · have I := (integrableOn_exp_neg_Ioi 0).const_mul 3
+    have P {c} h t k : ‖ofReal t ^ (z - 1) • gaussianTheta j c t‖ ≤ 3 * rexp (-t) :=
+      (norm_mul_le_of_le
+      le_rfl (summable_and_norm_gaussianTheta_le h k).2).trans_eq (by norm_num [k, hz]; field)
+    erw [sq, ← mul_one (_ * _), ← mul_mu_eq_one χ, mul_mul_mul_comm, ← mellin_gaussianTheta,
+      ← mellin_gaussianTheta n]
+    grw [← mul_sub, e, norm_mul, mellin, norm_integral_le_of_norm_le I (ae_restrict_of_forall_mem _
+      (P _)), integral_const_mul, integral_exp_neg_Ioi_zero, mellin, ← setIntegral_sdiff _
+      (I.mono' (by fun_prop [gaussianTheta, gaussianMonomial]) (ae_restrict_of_forall_mem _ (P n))),
+      norm_setIntegral_le_of_norm_le_const _ fun t j ↦ by grw [P n t j.1, ← j.1.out]]
+    all_goals simp [hT.le, field] <;> nlinarith
+  simp (disch := positivity) [← log_le_log_iff, a, field]
+  nlinarith [log_nonneg T1]
+
+
+theorem finiteBound : ∃ C,
+  ∀ {η T : ℝ} {q} [NeZero q] {χ : DirichletCharacter ℂ q} {s}, 0 < η → χ.IsPrimitive → χ ≠ 1 →
+  χ (-1) = (-1) ^ j.1 → 0 < T → q ≤ T ^ 2 → thetaTailIntegral j (χ ·) T⁻¹ + thetaTailIntegral j
+  (fun n ↦ χ n * μ n) T⁻¹ ≤ T ^ (2 * η) → χ.LFunction s = 0 → 1 / 2 + 9 * η ≤ s.re → s.re ≤ 1 →
+  ‖gaussianMellin j s‖ ^ 2 ≤ C / T ^ (2 * η) := tiltZero j finite
+
+end RHRed.Strip
+
+end
+
 namespace QQRHGrid
 open Lean
 abbrev Renames := Std.HashMap Name Name
@@ -593,36 +784,68 @@ private def gridCallers (env : Environment) (ids : Array Name) (seeds : NameHash
     scanMask := scanMask.push (live.contains n)
   return scanMask
 
-def scanClosure (env : Environment) (root budgetRoot : Name) (cache : Graph) (firstModule : Nat)
+def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat)
     (scanMask : Array Bool) : IO Result := do
-  let mut graph := cache
+  let mut graph : Graph := {}
   let mut reached : NameHashSet := {}
+  let mut pending : Array Name := #[root]
+  -- Inspect only reachable declarations. Submit at most four immutable
+  -- summaries together, leaving all graph updates on this thread.
+  while !pending.isEmpty do
+    let mut batch : Array (Name × ConstantInfo) := #[]
+    while !pending.isEmpty && batch.size < 4 do
+      let n := pending.back!
+      pending := pending.pop
+      if reached.contains n then continue
+      reached := reached.insert n
+      if let some idx := env.getModuleIdxFor? n then
+        if idx.toNat < firstModule then continue
+        unless (scanMask[idx.toNat]?).getD true do continue
+      if let some row := cache[n]? then
+        graph := graph.insert n row
+        -- Substitution entries intentionally point to the replacement.
+        for d in row.deps do
+          if !reached.contains d then pending := pending.push d
+        continue
+      let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
+      batch := batch.push (n, ci)
+    if batch.size == 1 then
+      for (n, ci) in batch do
+        let row ← summarize env ci
+        graph := graph.insert n row
+        for d in row.deps do
+          if !reached.contains d then pending := pending.push d
+    else
+      let mut tasks : Array (Name × Task (Except IO.Error Entry)) := #[]
+      for (n, ci) in batch do
+        let job ← IO.asTask (summarize env ci)
+        tasks := tasks.push (n, job)
+      let mut failure : Option IO.Error := none
+      for (n, job) in tasks do
+        match job.get with
+        | .error err => failure := some err
+        | .ok row =>
+          graph := graph.insert n row
+          for d in row.deps do
+            if !reached.contains d then pending := pending.push d
+      if let some err := failure then throw err
+  -- The order in which the summaries finish must never affect stage
+  -- numbers or checking order. Replay the original postorder over rows.
+  let mut visited : NameHashSet := {}
   let mut order := #[]
-  -- The concrete budget is an argument to the raw estimate. Both dependency
-  -- trees share one scan so that no budget caller is checked twice.
-  let mut todo := #[(root, false), (budgetRoot, false)]
+  let mut todo := #[(root, false)]
   while !todo.isEmpty do
     let (n, done) := todo.back!
     todo := todo.pop
     if done then
       order := order.push n
       continue
-    if reached.contains n then continue
-    reached := reached.insert n
-    -- No earlier module can mention a declaration in the grid modules.
-    if let some idx := env.getModuleIdxFor? n then
-      if idx.toNat < firstModule then continue
-      unless (scanMask[idx.toNat]?).getD true do continue
-    let mut row := graph[n]?
-    if row.isNone then
-      let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
-      let entry ← summarize env ci
-      graph := graph.insert n entry
-      row := some entry
-    let entry := row.get!
+    if visited.contains n then continue
+    visited := visited.insert n
+    let some row := graph[n]? | continue
     todo := todo.push (n, true)
-    for d in entry.deps do
-      if !reached.contains d then todo := todo.push (d, false)
+    for d in row.deps do
+      if !visited.contains d then todo := todo.push (d, false)
   return ⟨graph, order⟩
 
 private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
@@ -633,7 +856,7 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
 lemma a single edge to its new proof. This visits replacements themselves
 in dependency order. The steepness proof already uses the new gap directly.
 The resulting declarations still have ordinary kernel-checked bodies. -/
-def stage (env : Environment) (root budgetRoot : Name)
+def stage (env : Environment) (root : Name)
     (changes : Array (Name × Name)) : CoreM (Name × Renames) := do
   let mut swaps : Renames := {}
   let mut graph : Graph := {}
@@ -646,6 +869,9 @@ def stage (env : Environment) (root budgetRoot : Name)
     seeds := seeds.insert ids[idx.toNat]!
     let th ← proofAt env src
     let fresh := Name.num `QQRHGrid.InputCheck swaps.size
+    let repl ← proofAt env dest
+    if repl.value.getUsedConstants.contains src then
+      throwError "Replacement proof calls its original theorem: {src}"
     let value := mkConst dest (th.levelParams.map Level.param)
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     swaps := swaps.insert src dest
@@ -653,7 +879,7 @@ def stage (env : Environment) (root budgetRoot : Name)
   let start ← IO.monoMsNow
   let scanMask := gridCallers env ids seeds
   let filtered ← IO.monoMsNow
-  let work ← scanClosure env root budgetRoot graph cutoff scanMask
+  let work ← scanClosure env root graph cutoff scanMask
   let scanned ← IO.monoMsNow
   let mut names : Renames := {}
   let mut structures : Nat := 0
@@ -663,7 +889,6 @@ def stage (env : Environment) (root budgetRoot : Name)
       continue
     if names.contains n || !work.graph[n]!.deps.any (fun d => names.contains d) then continue
     let fresh := if n == root then `QQRHGrid.eventualRaw
-      else if n == budgetRoot then `QQRHGrid.tailBudget
       else if n == ``RHRed.Box.cap then `QQRHGrid.cap
       else Name.num `QQRHGrid.Stage names.size
     match env.find? n with
@@ -685,12 +910,12 @@ def stage (env : Environment) (root budgetRoot : Name)
     names := names.insert n fresh
   let some staged := names[root]? | throwError "No change reached {root}"
   for (src, _) in changes do
-    unless names.contains src do throwError "Missed grid lemma {src}"
+    unless names.contains src do throwError "Missed proof replacement {src}"
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
-  unless names[budgetRoot]? == some `QQRHGrid.tailBudget do throwError "Tail update missed budget"
   let rebuilt ← IO.monoMsNow
   logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
   logInfo m!"QQRH_MODULES filter_ms={filtered - start} kept={(scanMask.filter id).size} total={scanMask.size}"
+  logInfo m!"QQRH_REPLACEMENTS selected={swaps.size}"
   logInfo m!"QQRH_GRID redirected={names.size} structures={structures} examined={work.order.size}"
   return (staged, names)
 
@@ -1059,23 +1284,6 @@ private theorem high_wide_integral {t a c : ℝ} (ht : 0 < t) (hac : a ≤ c) (y
     _ = Real.sqrt 2 := hw'
     _ ≤ _ := by nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
--- Share the Gaussian change of width between the budget and the wave.
-private theorem widenBell {m h : ℕ} {b : Bool} (ht : 0 < heatTime h) (v : ℝ) :
-    Real.exp (heatTime h * scoreDrift m h b v ^ 2 / 2) * scoreBell m h b v =
-      wide (heatTime h) (center m h b) v := by
-  have hex : heatTime h * scoreDrift m h b v ^ 2 / 2 +
-      -((v - center m h b) ^ 2) / (4 * heatTime h) =
-        -(1 / (8 * heatTime h)) * (v - center m h b) ^ 2 := by
-    unfold scoreDrift
-    field_simp
-    ring
-  unfold scoreBell wide
-  rw [← mul_div_assoc, ← Real.exp_add, hex]
-
-private theorem drift_abs (d : ℝ) : |1 / 2 + d| ≤ 1 / 2 + |d| := by
-  simpa only [abs_of_pos (half_pos (one_pos : (0 : ℝ) < 1))] using
-    abs_add_le (1 / 2 : ℝ) d
-
 private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
     (p : BudgetParams m h b N a c) (v : ℝ) :
     |scoreSlope m h b v| ≤ (5 / 8) * wide (heatTime h) (center m h b) v ∧
@@ -1086,15 +1294,22 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
   have ht := p.tpos
   have hH : 0 ≤ scoreBell m h b v := by unfold scoreBell; positivity
   have hw : Real.exp (k+k) * scoreBell m h b v = wide (heatTime h) (center m h b) v := by
-    rw [show k+k = heatTime h * d^2 / 2 by unfold k; ring]
-    exact widenBell (m := m) (b := b) ht v
+    have hex : k+k + -((v - center m h b) ^ 2) / (4 * heatTime h) =
+        -(1 / (8 * heatTime h)) * (v - center m h b) ^ 2 := by
+      unfold k d scoreDrift
+      field_simp
+      ring
+    unfold scoreBell wide
+    rw [← mul_div_assoc, ← Real.exp_add, hex]
   have hk : 16 * d ^ 2 ≤ k := by
     unfold k
     linarith only [mul_le_mul_of_nonneg_right p.tlo (sq_nonneg d)]
   have hs : |scoreSlope m h b v| ≤ 5 / 8 * (Real.exp k * scoreBell m h b v) := by
     have hcoef : |1 / 2 + d| ≤ 5 / 8 * Real.exp k := by
-      refine (drift_abs d).trans ?_
-      linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*|d|-1), sq_abs d, sq_nonneg d]
+      apply abs_le.mpr
+      constructor
+      · linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*d+1), sq_nonneg d]
+      · linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*d-1), sq_nonneg d]
     unfold scoreSlope
     rw [abs_mul, abs_neg, abs_of_nonneg hH, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right hcoef hH
@@ -1202,34 +1417,6 @@ noncomputable section
 private theorem logFour : Real.log 4 ≤ 2 := by
   rw [show (4 : ℝ) = 2 * 2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
   linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
-
--- Outside the window, |v - (y+t)| ≥ N/3. The same distance absorbs
--- both 4y + 2t + N and t, with reciprocal constants 21 and 1/21.
-private theorem shiftedTail {m h : ℕ} {b : Bool} {N a c : ℝ}
-    (p : BudgetParams m h b N a c) {v : ℝ} (hv : v ≤ a ∨ c ≤ v) :
-    Real.exp (v / 2) * scoreBell m h b v ≤
-      Real.exp (-(N / 8)) * wide (heatTime h) (center m h b + heatTime h) v := by
-  let u := v - (center m h b + heatTime h)
-  have ht := p.tpos
-  have hd : N ≤ 3 * |u| := by
-    have hl := neg_le_abs u
-    have hr := le_abs_self u
-    unfold u at hl hr ⊢
-    rcases hv with lo | hi
-    · linarith only [lo, p.left, p.ylo, ht, hl]
-    · linarith only [hi, p.clo, p.yhi, p.thi, p.large, hr]
-  have h₁ : 4 * center m h b + 2 * heatTime h + N ≤ 21 * |u| := by
-    linarith only [p.yhi, p.thi, p.large, hd]
-  have h₂ : heatTime h ≤ |u| / 21 := by linarith only [p.thi, hd]
-  have hprod := mul_le_mul h₁ h₂ ht.le (by positivity)
-  have hu := sq_abs u
-  unfold u at hprod hu
-  unfold scoreBell wide
-  rw [← mul_div_assoc, ← mul_div_assoc, ← Real.exp_add, ← Real.exp_add]
-  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
-  rw [Real.exp_le_exp]
-  field_simp
-  linarith only [hprod, hu]
 
 private theorem upperBoundary {m h : ℕ} {b : Bool} {N a c : ℝ}
     (p : BudgetParams m h b N a c) :
@@ -1526,8 +1713,8 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
   have he := Real.add_one_le_exp ((r*d)^2 / 2)
   constructor
   · have hd' := (le_mul_of_one_le_left (sq_nonneg d) hr).trans hd
-    refine (drift_abs d).trans ?_
-    linarith only [he, hd', sq_nonneg (|d| - 1), sq_abs d]
+    exact abs_le.mpr ⟨by linarith only [he, hd', sq_nonneg (d+1)],
+      by linarith only [he, hd', sq_nonneg (d-1)]⟩
   · have hm : r * (1 / (2 * r^2)) ≤ 1 / 2 := by
       rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
       linarith only [hsq]
@@ -1552,8 +1739,14 @@ private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : 
   have hr2 : r ^ 2 = heatTime h := Real.sq_sqrt ht0.le
   have hH : 0 ≤ H := by unfold H scoreBell; positivity
   have hW : Real.exp ((r*d)^2 / 2) * H = W := by
-    rw [mul_pow, hr2]
-    exact widenBell (m := m) (b := b) ht0 x
+    have hex : (r*d)^2 / 2 + -((x - center m h b)^2) / (4 * heatTime h) =
+        -(1 / (8 * heatTime h)) * (x - center m h b)^2 := by
+      rw [mul_pow, hr2]
+      unfold d scoreDrift
+      field_simp
+      ring
+    unfold H W scoreBell wide
+    rw [← mul_div_assoc, ← Real.exp_add, hex]
   have hn : r * W ≤ 1 := by
     unfold W wide
     rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
@@ -1645,10 +1838,8 @@ set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
   let _ ← QQRHGrid.stage (← Lean.getEnv)
-    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget
-    ``QQRHPrimeRootArithmetic.PartB.Compact.budget #[
-      (``QQRHPrimeRootArithmetic.PartB.BudgetParams.bell_tail,
-        ``QQRHPrimeRootArithmetic.PartB.Compact.shiftedTail),
+    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
+      (``three_lines_bound_of_LFunction_eq_zero, ``RHRed.Strip.finiteBound),
       (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
@@ -1658,7 +1849,7 @@ run_cmd Lean.Elab.Command.liftCoreM do
 
 /-- The score on just the successor suffices for the cofinal comparison. -/
 theorem factor16 : PrimeRootFactor16 score := by
-  obtain ⟨N, hN⟩ := QQRHGrid.eventualRaw QQRHGrid.tailBudget
+  obtain ⟨N, hN⟩ := QQRHGrid.eventualRaw budget
   intro L
   let n := max L (max N 1024)
   let m := PrimeSeedAdmissibility.primeChain 5 (n + 1)

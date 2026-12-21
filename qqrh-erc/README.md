@@ -93,6 +93,27 @@ Both experiments passed on their own revision. The r26 lattice
 [proof check](https://github.com/randogelist/test/actions/runs/50723968635/job/156522475078)
 also passed and reached 199 redirected names.
 
+The [r27 proof check](https://github.com/randogelist/test/actions/runs/50724299181/job/156523534165)
+redirected 217 names. With the projection, line and factorial substitutions,
+the scan examined 17,587 declarations in 112.296 s. Rechecking the affected
+declarations took 63.437 s. These times exclude the other work in the
+400.23 s action.
+
+The r30 experiment starts from the measured r25 proof. It uses the two
+vertical edges of the fixed strip and a finite disk bound in the quadratic
+twist estimate. Multiplication by a single exponential makes the two
+edge bounds equal. See [Strip](../rh-red/RHRed/Strip.lean) and
+[Tilt](../rh-red/RHRed/Tilt.lean). This replaces the call to the general
+three-lines estimate for this application. The original theorem type and
+every affected caller still pass through Lean's declaration checker.
+
+The scan groups at most four independent dependency summaries per batch.
+Only the parent task updates the graph. It then visits the completed rows
+in the original depth-first order so that concurrency cannot alter names
+or the order of the declaration checks. A full measurement is needed to
+evaluate the proof change. Neither a scan time nor the cost attributed
+to an individual declaration measures a reduction in the root count.
+
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
 tools took 9.275 s and the full measurement action took 280.631 s.
