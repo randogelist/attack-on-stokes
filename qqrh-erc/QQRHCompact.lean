@@ -46,7 +46,7 @@ lemma absByCentres : i ≤ D.m → j ≤ D.m → ∀ x,
   have hw : D.h₂ ≤ W := by unfold W w; omega
   have mono (l : ℕ) (hl : l ≤ 2 * D.m) : D.w l τ ≤ W := by
     unfold W w
-    gcongr <;> exact hl
+    gcongr
   intro hi hj x
   have hz : z.toNat ≤ 1 := by cases z <;> decide
   dsimp only [gridParam]
@@ -169,10 +169,11 @@ attribute [local typevec] gridParam gridSigns ite_odd_eq_sub_emod entrySign_eq p
 
 set_option maxHeartbeats 0 in
 lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
-    (H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j τ).HasGap D.h := by
+    (_H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j τ).HasGap D.h := by
   have par : ∀ x, Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
-    norm_cast <;> push_cast [typevec, reindex_equiv D.gridBlockEquiv.symm, Sum.forall,
-      Int.even_iff] <;> grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j]
+    norm_cast
+    push_cast [typevec, reindex_equiv D.gridBlockEquiv.symm, Sum.forall, Int.even_iff]
+    grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j]
   let base (x : D.GridIndex z i j) : ℤ :=
     (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1)
       fun (l, b) ↦ 2 * D.w (l + 1) τ + D.t - 1 - 2 * b)
@@ -479,37 +480,22 @@ namespace QQRHGrid
 open Lean
 abbrev Renames := Std.HashMap Name Name
 structure Entry where
-  size : Nat
   deps : Array Name
   deriving Inhabited
 abbrev Graph := Std.HashMap Name Entry
 structure Result where
   graph : Graph
-  count : Nat
   order : Array Name
 
 namespace Bridge
 /-- Only simple, nonrecursive project structures are candidates. -/
-private def supported (env : Environment) (d : InductiveVal) : Bool := Id.run do
+def supported (env : Environment) (d : InductiveVal) : Bool := Id.run do
   if d.isUnsafe || d.isRec || d.numNested != 0 || d.all != [d.name] ||
       d.ctors.length != 1 then return false
   let some i := env.getModuleIdxFor? d.name | return (`RHRedPrimeRoot).isPrefixOf d.name
   let m := env.header.moduleNames[i.toNat]!
   return (`New).isPrefixOf m || (`Lib).isPrefixOf m || (`RHNative).isPrefixOf m ||
     (`RHRedPrimeRoot).isPrefixOf m
-
-/-- The kernel stores constructor types separately. A type may be used
-even if its constructor never occurs as a constant in the proof. -/
-def addFields (references : Expr → Array Name) (env : Environment) (ci : ConstantInfo) (entry : Entry) : Entry := Id.run do
-  let .inductInfo d := ci | return entry
-  unless supported env d do return entry
-  let mut deps := entry.deps
-  for c in d.ctors do
-    let some (.ctorInfo ctor) := env.find? c | continue
-    for n in references ctor.type do
-      if n != d.name && !deps.contains n then deps := deps.push n
-  return { entry with deps }
-
 
 /-- Projections store their owner directly, outside the constant nodes. -/
 partial def redirect (names : Renames) (e : Expr) : Expr :=
@@ -533,42 +519,30 @@ def rebuild (env : Environment) (names : Renames) (d : InductiveVal)
 
 end Bridge
 
-private structure Summary where
-  seen : Std.HashSet Expr := {}
-  deps : Std.HashSet Name := {}
-  size : Nat := 0
-  deriving Inhabited
+-- Read just the constants and projection owners. No term-size table is needed.
+private def references (e : Expr) : IO (Array Name) := do
+  let deps ← IO.mkRef ({} : Std.HashSet Name)
+  e.forEachWhere (fun t => t.isConst || t.isProj) fun t => do
+    match t with
+    | .const n _ | .proj n _ _ => deps.modify (·.insert n)
+    | _ => pure ()
+  return (← deps.get).toArray
 
-/-- Preorder and child order matter because the planner assigns group names
-using the resulting postorder. A Lean expression cannot contain itself, so
-we can mark on entry and use a single lookup per node. -/
-private partial def gather (e : Expr) (s : Summary) : Summary :=
-  let ⟨seen, deps, size⟩ := s
-  let (found, seen) := seen.containsThenInsert e
-  if found then ⟨seen, deps, size⟩ else
-    match e with
-    | .app f a | .lam _ f a _ | .forallE _ f a _ =>
-      gather a (gather f ⟨seen, deps, size + 1⟩)
-    | .letE _ t v b _ =>
-      gather b (gather v (gather t ⟨seen, deps, size + 1⟩))
-    | .const n _ => ⟨seen, deps.insert n, size⟩
-    | .proj n _ b => gather b ⟨seen, deps.insert n, size + 1⟩
-    | .mdata _ b => gather b ⟨seen, deps, size⟩
-    | _ => ⟨seen, deps, size⟩
+private def summarize (env : Environment) (ci : ConstantInfo) : IO Entry := do
+  let mut deps ← references ci.type
+  if let some v := ci.value? (allowOpaque := true) then
+    deps := deps ++ (← references v)
+  if let .inductInfo d := ci then
+    if Bridge.supported env d then
+      for c in d.ctors do
+        let some (.ctorInfo ctor) := env.find? c | continue
+        for n in (← references ctor.type) do
+          if n != d.name && !deps.contains n then deps := deps.push n
+  return ⟨deps⟩
 
-private def summarize (ci : ConstantInfo) : Entry :=
-  let s := gather ci.type {}
-  let t := match ci.value? (allowOpaque := true) with
-    | some v => gather v s
-    | none => s
-  ⟨t.size, t.deps.toArray⟩
-
-/-- Measure a root with the same traversal used for packing and receiver
-comparisons. Reuse entries only from the same environment or its ancestors. -/
 def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat) : IO Result := do
   let mut graph := cache
   let mut reached : NameHashSet := {}
-  let mut count := 0
   let mut order := #[]
   let mut todo := #[(root, false)]
   while !todo.isEmpty do
@@ -585,15 +559,14 @@ def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule :
     let mut row := graph[n]?
     if row.isNone then
       let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
-      let entry := Bridge.addFields (fun e => (gather e {}).deps.toArray) env ci (summarize ci)
+      let entry ← summarize env ci
       graph := graph.insert n entry
       row := some entry
     let entry := row.get!
-    count := count + entry.size
     todo := todo.push (n, true)
     for d in entry.deps do
       if !reached.contains d then todo := todo.push (d, false)
-  return ⟨graph, count, order⟩
+  return ⟨graph, order⟩
 
 private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
@@ -616,8 +589,10 @@ def stage (env : Environment) (root : Name)
     let value := mkConst dest (th.levelParams.map Level.param)
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     swaps := swaps.insert src dest
-    graph := graph.insert src ⟨0, #[dest]⟩
+    graph := graph.insert src ⟨#[dest]⟩
+  let start ← IO.monoMsNow
   let work ← scanClosure env root graph cutoff
+  let scanned ← IO.monoMsNow
   let mut names : Renames := {}
   let mut structures : Nat := 0
   for n in work.order do
@@ -649,6 +624,8 @@ def stage (env : Environment) (root : Name)
   for (src, _) in changes do
     unless names.contains src do throwError "Missed grid lemma {src}"
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
+  let rebuilt ← IO.monoMsNow
+  logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
   logInfo m!"QQRH_GRID redirected={names.size} structures={structures} examined={work.order.size}"
   return (staged, names)
 
@@ -1454,7 +1431,8 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
     apply abs_le.mpr
     constructor
     · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (r*d+1), sq_nonneg (r*d)]
-    · linarith only [he, hd, sq_nonneg (r*d-1), (by positivity : 0 ≤ r * (1 / (2*r^2)))]
+    · have hpos : 0 ≤ r * (1 / (2*r^2)) := by positivity
+      linarith only [he, hd, sq_nonneg (r*d-1), sq_nonneg (r*d), hpos]
 
 private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
     Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
