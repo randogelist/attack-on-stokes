@@ -32,19 +32,24 @@ INPUTS
 unset LAKE_ARTIFACT_CACHE LEAN_PATH LEAN_SRC_PATH
 export LAKE_RESTORE_ARTIFACTS=true
 view=$(mktemp -d "$here/.lake/reduction.XXXXXXXX")
+restore_start=$(date +%s%3N)
 echo 'QQRH_CACHE_RESTORE slot=02 target=QQRH_PartA.Combined mode=offline-no-build'
 if ! "$lake" --no-cache --offline --no-build build +QQRH_PartA.Combined:leanArts >"$view/restore.log" 2>&1; then
   tail -n 24 "$view/restore.log" >&2
   stop "cache-only restore failed"
 fi
+paths_start=$(date +%s%3N)
 paths=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
 perl "$here/merge-imports.pl" "$view/lib" "$paths"
 echo 'QQRH_REDUCE_RESTORED QQRH_PartA.Combined'
 cd "$here"
+proof_start=$(date +%s%3N)
 echo 'QQRH_CHECK_LEAF QQRHCompact.lean'
 LEAN_PATH="$view/lib" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHCompact.olean" QQRHCompact.lean 2>&1 | tee "$view/proof.log"
+proof_end=$(date +%s%3N)
 [[ -s $view/QQRHCompact.olean ]] || stop 'missing QQRHCompact.olean'
 grep -Fxq "'QQRHPrimeRootArithmetic.Compact.partAB' depends on axioms: [propext, Classical.choice, Quot.sound]" "$view/proof.log" ||
   stop 'missing or unexpected axiom report'
 bash "$here/checked-leaf.sh" publish "$view" || echo 'QQRH_LEAF_CACHE unavailable, proof check succeeded'
+echo "QQRH_REDUCE_PHASES restore_ms=$((paths_start - restore_start)) imports_ms=$((proof_start - paths_start)) proof_ms=$((proof_end - proof_start)) publish_ms=$(( $(date +%s%3N) - proof_end ))"
 echo 'QQRH_REDUCE_CHECKED QQRHPrimeRootArithmetic.Compact.partAB'

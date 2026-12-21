@@ -149,6 +149,21 @@ and their increment. The indices k−1+m and k−1+(m+1) immediately
 straddle the rank k+(m+1)−1. Applying the existing row gap to those
 two indices gives both cutoffs used by the interlacing argument.
 
+The r33 experiment uses the r25 grid proof. The five large r28 inputs
+are tested individually with two bounds on substitution depth. It keeps
+binder names, simplifies equality transport along reflexive proofs and
+can substitute a small argument directly. Each imported theorem keeps
+its original proof unless a smaller local candidate is found. The
+QQRH_IMPORT_CHOICE lines report those comparisons. Only a selected
+replacement can widen the graph scan. If no replacement is selected,
+the r25 proof stays intact and needs no duplicate measurement.
+
+QQRH_REDUCE_PHASES breaks down the proof action into restore, import
+setup, one-file check and publication of the checked local module.
+QQRH_TICK records monotonic milliseconds at command boundaries within
+that check. Differences between successive timestamps can include
+overlapping elaboration work. They are distinct from ERC traversal time.
+
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
 tools took 9.275 s and the full measurement action took 280.631 s.
