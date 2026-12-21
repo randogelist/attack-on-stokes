@@ -98,6 +98,14 @@ on the r23 baseline. The same pass checks the old type and rebuilds
 affected callers for the lattice and the five grid changes. Contributions
 include shared terms and do not predict the final reduction exactly.
 
+The r27 candidate also starts from r23. It tests three substitutions
+from [the prepared prime-root proof](../rh-red/prime-root/RHRedPrimeRoot/Prepared.lean)
+in the same dependency scan. The projection proof counts the image of
+an averaging map. The line stabilizer uses the transitive general linear
+action. The row estimate uses a one-step bound for the logarithm of a
+factorial. Every substitution is checked against the source theorem and
+must reach the proof. Only a new one-root measurement determines savings.
+
 The combined proof applies the cofinal implication to the Part B score
 witness. The implication uses the cofinal hypothesis alone. The shared
 cap supplies RH as an intermediate theorem and therefore also supplies
