@@ -43,8 +43,11 @@ theorem log_cell_at (r c : ℕ) (δ : ℝ) {N : ℕ} (hN : N ≠ 0)
     simpa only [one_mul, g] using (kernel_moment one_pos hx).2
   rw [logCell, if_neg hN]
   simp_rw [he]
-  rw [integral_const_mul,
-    integral_prod_mul (fun y : Fin r → ℝ => ∏ i, f (y i)) (fun z : Fin c → ℝ => ∏ j, g (z j)),
+  have hp : (∫ u : LogSpace r c, (∏ i, f (u.1 i)) * ∏ j, g (u.2 j)) =
+      (∫ y : Fin r → ℝ, ∏ i, f (y i)) * (∫ z : Fin c → ℝ, ∏ j, g (z j)) :=
+    integral_prod_mul (μ := volume) (ν := volume)
+      (fun y : Fin r → ℝ => ∏ i, f (y i)) (fun z : Fin c → ℝ => ∏ j, g (z j))
+  rw [integral_const_mul, hp,
     integral_fintype_prod_volume_eq_pow f, integral_fintype_prod_volume_eq_pow g,
     Fintype.card_fin, Fintype.card_fin]
   unfold a
