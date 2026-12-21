@@ -76,7 +76,7 @@ from this branch. The rest of the window uses the existing bounds.
 
 The separate target `qqrhReduce` takes a `qqrh-reduce-` request on Leaner 2.
 It requires the original cached imports, checks only `QQRHCompact.lean`
-and reports its combined axioms. A cache miss stops the job. This target
+and reports the axioms of `Compact.partAB`. A cache miss stops the job. This target
 does not call the measurement scripts or build any exporter.
 
 The proof-only revision checks six possible residue and multiplier
@@ -101,14 +101,21 @@ For n = 2 it is n + 28. Both the earlier +26 bound and the frozen
 +27 bound follow. The original declarations are unchanged.
 
 The compact file imports the needed Part B modules directly.
-Its Part B import closure goes from 33 modules to 27, omitting main,
-RawEndpoint, Jump, Cap, Budget and BudgetLow. The two boundary estimates
+Its Part B import closure goes from 33 modules to 25, omitting main,
+RawEndpoint, Jump, Cap, Budget, BudgetLow, BudgetHigh and Factor.
+The two boundary estimates
 share a single bound on log 4. Cache restoration still requires the
 existing Combined build. These are structural counts, not ERC results.
 
 ## Explicit Gaussian window
 
-Let C = 8 + A(72 + 2|S|) with A > 0. The theorem
+The upper interval uses one unshifted wide Gaussian. For t = heatTime,
+y = center, d = (v − y)/(2t) and k = t d²/4, one factor exp(k)
+absorbs the derivative, and v/2 − a ≤ k − N/8 absorbs the tilt.
+The high error coefficient is now 15N² + 3N + |S| in place of
+64N² + 8N + 2|S|. No translated Gaussian integral is required in this step.
+
+Let C = 8 + A(18 + |S|) with A > 0. The theorem
 `PartB.Compact.budgetAt` uses every integer m ≥ max(64, √(16 log C)).
 The bounds log C ≤ m²/16 and 4 log m ≤ 4m ≤ m²/16 give
 C m⁴ ≤ exp(m²/8). The left boundary also exceeds 40⁸ at these scales.
@@ -119,3 +126,12 @@ the existing project cap for a right-strip zero implies exp(2) ≤ 2.
 This single-scale contradiction supplies both the reflection branch and
 the cofinal witness. The rounding proof applies the two enclosure
 theorems directly at the parameters used by the frozen score.
+
+## Single theorem target
+
+The measured theorem is `QQRHPrimeRootArithmetic.Compact.partAB`.
+Its proof still applies Part A to the actual Part B score witness and
+cofinal slopes. The generic bundle is retained for compatibility.
+For factor 16 it suffices to show that the successor score vanishes.
+The integer threshold now uses Bernoulli directly at k(k+1), giving
+a factor of k+2 for k ≥ 2. At k=1 the required ratio is exactly 4.

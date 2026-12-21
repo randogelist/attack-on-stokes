@@ -42,4 +42,4 @@ echo 'QQRH_REDUCE_RESTORED QQRH_PartA.Combined'
 cd "$here"
 LEAN_PATH="$view/lib" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHCompact.olean" QQRHCompact.lean
 [[ -s $view/QQRHCompact.olean ]] || stop 'missing QQRHCompact.olean'
-echo 'QQRH_REDUCE_CHECKED QQRHPrimeRootArithmetic.Compact.unified'
+echo 'QQRH_REDUCE_CHECKED QQRHPrimeRootArithmetic.Compact.partAB'
