@@ -6,7 +6,9 @@ use warnings;
 use Cwd qw(abs_path);
 use File::Compare qw(compare);
 
-my ($dest, $path) = @ARGV;
+my ($dest, $path, $slot) = @ARGV;
+$slot //= "02";
+die "Invalid worker slot\n" unless $slot =~ /\A0[12]\z/;
 die "New view directory required\n" unless defined($path) && !-e $dest;
 my %seen;
 my @roots = grep { defined && !$seen{$_}++ } map { abs_path($_) }
@@ -51,4 +53,4 @@ for my $file (qw(Mathlib QQRH_PartA/Combined QQRH_PartB/main AngularMaster/Chain
     die "Missing restored module $file\n" unless -s "$dest/$file.olean";
 }
 print "QQRH_ERC_VIEW roots=", scalar @roots, " directories=$dirs links=$links\n";
-print "QQRH_CACHE_HIT slot=02 Mathlib QQRH_PartA.Combined QQRH_PartB.main compact_imports=6 dependency_build=disabled\n";
+print "QQRH_CACHE_HIT slot=$slot Mathlib QQRH_PartA.Combined QQRH_PartB.main compact_imports=6 dependency_build=disabled\n";

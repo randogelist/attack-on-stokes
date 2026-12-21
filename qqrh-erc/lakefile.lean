@@ -7,10 +7,10 @@ package QQRHExport where
 
 /-- Show the cache receipt before the compact proof starts, even if a
     later step is cancelled. Preserve the supervised process group. -/
-private def runQQRHAction (actionPath : System.FilePath) : IO Unit := do
+private def runQQRHAction (actionPath : System.FilePath) (extra : Array String := #[]) : IO Unit := do
   let child ← IO.Process.spawn {
     cmd := "/bin/bash"
-    args := #[actionPath.toString]
+    args := #[actionPath.toString] ++ extra
     stdin := .null
     stdout := .inherit
     stderr := .inherit
@@ -23,6 +23,10 @@ private def runQQRHAction (actionPath : System.FilePath) : IO Unit := do
     reuse a previous result. This package imports no mathematical modules. -/
 target qqrhERC pkg : Unit := do
   let job : Job Unit ← Job.async do
+    -- Let CI choose the cache. Only restore compiled imports on probes.
+    -- The fresh action below still requires an actual build-phase lease.
+    if (← getNoBuild) then
+      runQQRHAction (pkg.dir / "measure.sh") #["--probe-imports"]
     buildAction (BuildTrace.nil "QQRH ERC") (pkg.buildDir / "qqrh-erc.trace") do
       runQQRHAction (pkg.dir / "measure.sh")
       return ()

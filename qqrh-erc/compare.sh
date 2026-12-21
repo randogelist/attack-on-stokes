@@ -25,7 +25,7 @@ done
 export_path=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
 [[ -n "$export_path" ]] || fail "empty LEAN_PATH"
 view=$(mktemp -d "$meter/.lake/compare.XXXXXXXX")
-perl "$meter/merge-imports.pl" "$view/lib" "$export_path"
+perl "$meter/merge-imports.pl" "$view/lib" "$export_path" "$slot"
 # The first path is absolute. Resolve relative Lake paths from the original cwd.
 export_path=$(perl -MCwd=abs_path -e 'print join ":", map { abs_path($_) } grep { length && -d } split /:/, $ARGV[0]' "$export_path")
 testpath="$view/lib:$export_path"
