@@ -21,7 +21,7 @@ def logCell (r c : ℕ) (δ : ℝ) (N : ℕ) (x : ℝ) : ℝ :=
   if N = 0 then 0 else
     ∫ u : LogSpace r c, logWeight u * Real.exp (x * logParameter δ N u)
 
-private theorem log_cell_at (r c : ℕ) (δ : ℝ) {N : ℕ} (hN : N ≠ 0)
+theorem log_cell_at (r c : ℕ) (δ : ℝ) {N : ℕ} (hN : N ≠ 0)
     {x : ℝ} (hx : 2 ≤ x) :
     (logCell r c δ N x : ℂ) =
       Complex.exp ((x : ℂ) * (archExponent r c δ : ℂ)) *
