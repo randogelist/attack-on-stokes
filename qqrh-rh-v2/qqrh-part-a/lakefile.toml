@@ -1,0 +1,15 @@
+name = "QQRHPartA"
+defaultTargets = ["QQRH_PartA"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "GRH"
+path = "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+
+[[lean_lib]]
+name = "QQRH_PartA"
+roots = ["QQRH_PartA.Combined"]

@@ -1,0 +1,99 @@
+--- a/qqrh-part-a/QQRH_PartA/Combined.lean
++++ b/qqrh-part-a/QQRH_PartA/Combined.lean
+@@ -1,34 +1,24 @@
+ import RHNative.CompactPrimeError
+ 
+-/- Specialized from RHCriterion and RHInterchange at 4548d32b.
+-   Apply the one-sided prime-error criterion once at modulus 18480. -/
+ namespace QQRHPrimeRootArithmetic.PartA
+ open DirichletCharacter Complex
+ set_option autoImplicit false
+ 
+-private theorem rightHalfPlane (s : ℂ) (hs : 1 / 2 < s.re) (hs1 : s ≠ 1) :
+-    riemannZeta s ≠ 0 := by
+-  intro hz
++/-- Specialize the one-sided criterion at modulus 18480, as in RHCriterion. -/
++private theorem zero_re_le_half {s : ℂ} (hz : riemannZeta s = 0) (hs1 : s ≠ 1) :
++    s.re ≤ 1 / 2 := by
++  apply le_of_not_gt
++  intro hs
++  obtain ⟨ε, hε, hmin⟩ := exists_between (lt_min (by norm_num : (0 : ℝ) < 1 / 100)
++    (show 0 < (s.re - 1 / 2) / 8 by linarith only [hs]))
++  obtain ⟨ht, hgap⟩ := lt_min_iff.mp hmin
++  have hu : IsUnit (9239 : ZMod 18480) :=
++    .of_mul_eq_one (9239 : ZMod 18480) (show (9239 * 9239 : Fin 18480) = 1 from Fin.ext rfl)
+   have hinduced : entireL (1 : DirichletCharacter ℂ 18480) s = 0 := by
+-    have hprincipal : entireL (1 : DirichletCharacter ℂ 18480) = LFunctionTrivChar₁ 18480 := by
+-      simp [entireL]
+-    rw [hprincipal, LFunctionTrivChar₁, Function.update_of_ne hs1]
++    rw [entireL, if_pos rfl, LFunctionTrivChar₁, Function.update_of_ne hs1]
+     simp only [LFunctionTrivChar_eq_mul_riemannZeta (N := 18480) hs1, hz, mul_zero]
+-  let ε : ℝ := (min s.re 1 - 1 / 2) / 64
+-  have hpos : (1 / 2 : ℝ) < min s.re 1 := lt_min hs (by norm_num)
+-  have hl := min_le_left s.re (1 : ℝ)
+-  have hr := min_le_right s.re (1 : ℝ)
+-  have hε : 0 < ε / 6 ∧ ε < 1 / 100 := by
+-    dsimp [ε]
+-    constructor <;> linarith
+-  have hβ : 1 / 2 < 8 * ε + (2 : ℝ)⁻¹ := by dsimp [ε]; linarith
+-  have hgap : 8 * ε + (2 : ℝ)⁻¹ < s.re := by dsimp [ε]; linarith
+-  have hu : IsUnit (9239 : ZMod 18480) :=
+-    .of_mul_eq_one (9239 : ZMod 18480) (by
+-      change (9239 * 9239 : Fin 18480) = 1
+-      exact Fin.ext rfl)
+-  refine entireL_ne_zero_of_primeError_le hβ hu (fun d hd ↦ ?_) s hgap
+-    (1 : DirichletCharacter ℂ 18480) hinduced
++  refine entireL_ne_zero_of_primeError_le (β := 8 * ε + (2 : ℝ)⁻¹) (by linarith only [hε])
++    hu (fun d hd ↦ ?_) s (by linarith only [hgap]) (1 : DirichletCharacter ℂ 18480) hinduced
+   change (d.1 : ZMod 18480) = 9239 at hd
+   let P : Parameters := ⟨18480, d.1, dvd_refl _, d.2, by
+     simp only [← ZMod.natCast_eq_zero_iff, Nat.cast_mul, Nat.cast_add,
+@@ -36,35 +26,22 @@
+     change (2 * (9239 + 1) : Fin 18480) = 0 ∧ (9239 + 1 : Fin 18480) ≠ 0
+     exact ⟨Fin.ext rfl, fun h => Nat.succ_ne_zero 9239 (congrArg Fin.val h)⟩⟩
+   exact ⟨⟨P.instHeegD.2, (P.coprime_N₁_d 0).coprime_mul_right⟩,
+-    RHNative.CompactPrimeError.eventually_primeError_le_rpow P hε⟩
++    RHNative.CompactPrimeError.eventually_primeError_le_rpow P (ε := ε) ⟨by positivity, ht⟩⟩
+ 
+ theorem partAB : _root_.RiemannHypothesis := by
+   intro s hz htriv hsOne
+-  have hs0 : s ≠ 0 := by
+-    rintro rfl
+-    norm_num [riemannZeta_zero] at hz
+-  have hGamma : Gammaℝ s ≠ 0 := by
+-    intro hg
+-    obtain ⟨n, hn⟩ := Gammaℝ_eq_zero_iff.mp hg
+-    cases n with
+-    | zero => exact hs0 (by simpa using hn)
+-    | succ n =>
+-        apply htriv
+-        refine ⟨n, ?_⟩
+-        simpa only [Nat.cast_succ, neg_mul] using hn
+-  have hcomp : completedRiemannZeta s = 0 := by
+-    rw [riemannZeta_def_of_ne_zero hs0] at hz
+-    simpa only [zero_mul] using (div_eq_iff hGamma).mp hz
+-  have hreflect : riemannZeta (1 - s) = 0 := by
+-    rw [riemannZeta_def_of_ne_zero (sub_ne_zero.mpr hsOne.symm),
+-      completedRiemannZeta_one_sub, hcomp, zero_div]
+-  apply le_antisymm
+-  · exact le_of_not_gt fun hright => rightHalfPlane s hright hsOne hz
+-  · apply le_of_not_gt
+-    intro hleft
+-    exact rightHalfPlane (1 - s) (by
+-      rw [Complex.sub_re, Complex.one_re]
+-      linarith) (by intro eq; apply hs0; exact sub_eq_self.mp eq) hreflect
++  refine le_antisymm (zero_re_le_half hz hsOne) ?_
++  have hs0 : s ≠ 0 := ne_of_apply_ne riemannZeta (by norm_num [hz, riemannZeta_zero])
++  rw [riemannZeta_def_of_ne_zero hs0, div_eq_zero_iff, Gammaℝ_eq_zero_iff] at hz
++  rcases hz with hcomp | ⟨_ | n, hn⟩
++  · have hreflect : riemannZeta (1 - s) = 0 := by
++      rw [riemannZeta_def_of_ne_zero (sub_ne_zero.mpr hsOne.symm),
++        completedRiemannZeta_one_sub, hcomp, zero_div]
++    have hl := zero_re_le_half hreflect (fun he => hs0 (sub_eq_self.mp he))
++    rw [Complex.sub_re, Complex.one_re] at hl
++    linarith only [hl]
++  · exact (hs0 (by simpa using hn)).elim
++  · exact (htriv ⟨n, by simpa only [Nat.cast_succ, neg_mul] using hn⟩).elim
+ 
+ end QQRHPrimeRootArithmetic.PartA
+ 
