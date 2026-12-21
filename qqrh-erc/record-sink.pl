@@ -7,17 +7,39 @@ local $/;
 my $s = <STDIN>;
 die "Expected 3 output sites" unless (() = $s =~ /IO\.println/g) == 3;
 $s =~ s/^structure State where\n/structure State where\n  records : Nat := 0\n  declarations : Nat := 0\n  seenAxioms : Array Name := #[]\n/m or die "State";
-$s =~ s/  let s ← rec\n/  let _ ← rec\n/ or die "primitive visitor";
-$s =~ s/^  IO\.println \(s\.setObjVal! namespaced idx\)\.compress$/  modify fun st => { st with records := st.records + 1 }/m or die "primitive sink";
+# No primitive indices are serialized. Mark a key on entry, preserving all
+# recursive visits. Take the table out of State before modifying it.
+my $visit = <<'LEAN';
+  let tbl ← modifyGet fun st => (getM st, setM st {})
+  let (seen, tbl') := tbl.containsThenInsertIfNew x 0
+  modify fun st => setM st tbl'
+  unless seen do
+    let _ ← rec
+    modify fun st => { st with records := st.records + 1 }
+  return 0
+
+@[inline] def discardObj (_fields : List (String × Json)) : Json := .null
+
+def requiresCleanup : Expr → Bool
+  | .mdata .. | .letE _ _ _ _ true | .fvar .. | .mvar .. => true
+  | _ => false
+LEAN
+$s =~ s/^  let m ← getM <\$> get\n.*?^  return idx\n/$visit/ms or die "primitive table";
+$s =~ s/^  visitedExprs : HashMap Expr Nat := HashMap\.emptyWithCapacity 10000000$/  visitedExprs : HashMap Expr Nat := {}/m or die "initial capacity";
 $s =~ s/\(namespaced: String\)/(_namespaced: String)/ or die "parameter";
 $s =~ s/^  \| \.axiomInfo val => do$/  | .axiomInfo val => do\n    modify fun st => { st with seenAxioms := st.seenAxioms.push val.name }/m or die "axioms";
 $s =~ s/^  dumpObj \(fields : List \(String × Json\)\) : M Unit :=\n    IO\.println <\| Json\.mkObj fields \|>\.compress$/  dumpObj (_fields : List (String × Json)) : M Unit :=\n    modify fun st => { st with records := st.records + 1, declarations := st.declarations + 1 }/m or die "declaration sink";
 $s =~ s/^  IO\.println exportMetadata\.compress$/  modify fun st => { st with records := st.records + 1 }/m or die "metadata sink";
 # Elide unused JSON allocation without eliding the monadic arguments.
-$s =~ s/^(mutual\n)/\@\[inline\] def discardObj (_fields : List (String × Json)) : Json := .null\n\n$1/m or die "mutual";
+$s =~ s/^(def dumpName .*?)^def dumpUparams /
+   my $block = $1; $block =~ s{\.mkObj \[}{discardObj [}g; $block . "def dumpUparams "
+/mse or die "name and level visitors";
 $s =~ s/^(partial def dumpExprAux .*?)^where$/
    my $block = $1; $block =~ s{\.mkObj \[}{discardObj [}g; $block . "where"
 /mse or die "expression visitor";
+$s =~ s/^      removeMData e$/      if (e.find? requiresCleanup).isNone then return e\n      removeMData e/m or die "metadata fast path";
+$s =~ s/^(partial def dumpConstant \(c : Name\) : M Unit := do\n)/$1  if (← get).visitedConstants.contains c then return\n/m or die "constant guard";
+$s =~ s/ \|\| \(← get\)\.visitedConstants\.contains c then$/ then/m or die "constant guard duplicate";
 die "Unhandled output" if $s =~ /IO\.println/;
 if (@ARGV && $ARGV[0] eq '--profile') {
   # Measure the records added while emitting each theorem *after* dumpDeps.

@@ -42,6 +42,9 @@ perl "$here/merge-imports.pl" "$view/lib" "$paths"
 echo 'QQRH_REDUCE_RESTORED QQRH_PartA.Combined'
 cd "$here"
 echo 'QQRH_CHECK_LEAF QQRHCompact.lean'
-LEAN_PATH="$view/lib" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHCompact.olean" QQRHCompact.lean
+LEAN_PATH="$view/lib" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHCompact.olean" QQRHCompact.lean 2>&1 | tee "$view/proof.log"
 [[ -s $view/QQRHCompact.olean ]] || stop 'missing QQRHCompact.olean'
+grep -Fxq "'QQRHPrimeRootArithmetic.Compact.partAB' depends on axioms: [propext, Classical.choice, Quot.sound]" "$view/proof.log" ||
+  stop 'missing or unexpected axiom report'
+bash "$here/checked-leaf.sh" publish "$view" || echo 'QQRH_LEAF_CACHE unavailable, proof check succeeded'
 echo 'QQRH_REDUCE_CHECKED QQRHPrimeRootArithmetic.Compact.partAB'

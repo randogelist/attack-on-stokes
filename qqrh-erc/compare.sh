@@ -35,15 +35,26 @@ if [[ $binding == "QQRH_ERC_BINDING request=qqrh-erc-opt-b-"* ]]; then
   candidate=QQRHCompact
 fi
 
-# Exactly one new mathematical leaf. No dependency builder is available here.
+# Reuse the matching native leaf if the selected donor supplied it. On a
+# miss, the single compact file is the only mathematical source checked.
 cd "$meter"
-echo "QQRH_CHECK_LEAF $candidate.lean"
 start=$(date +%s%3N)
-LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/$candidate.olean" "$candidate.lean" 2>&1 | tee "$out/leaf.log"
+if [[ $slot == 01 && $mode == compact-ab && -s $leaf_dir/QQRHCompact.olean && -f $leaf_dir/receipt ]]; then
+  echo "QQRH_LEAF_REUSED $(sed -n '2p' "$leaf_dir/receipt")"
+  for f in "$leaf_dir"/QQRHCompact.*; do
+    cp -- "$f" "$view/"
+    cmp -s -- "$f" "$view/${f##*/}"
+  done
+  sed -n '3p' "$leaf_dir/receipt" | tee "$out/leaf.log"
+else
+  echo "QQRH_CHECK_LEAF $candidate.lean"
+  LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/$candidate.olean" "$candidate.lean" 2>&1 | tee "$out/leaf.log"
+fi
 [[ -s "$view/$candidate.olean" ]] || fail "no reduced module"
 echo "QQRH_LEAF module=$candidate elapsed_ms=$(( $(date +%s%3N) - start ))" | tee -a "$out/leaf.log"
 
 # Isolated, offline tool package with no mathematical dependencies.
+tools_start=$(date +%s%3N)
 tool="$view/tool"
 mkdir "$tool"
 cp lean4export/{Export.lean,Main.lean,lakefile.toml,lake-manifest.json,lean-toolchain,LICENSE} "$tool/"
@@ -94,6 +105,7 @@ for thm in funext Nat.add_comm; do
 done
 
 # Use a single selector for the combined theorem unless both were requested.
+echo "QQRH_TOOLS elapsed_ms=$(( $(date +%s%3N) - tools_start ))"
 if [[ $candidate == QQRHCompact ]]; then
   roots=(QQRHPrimeRootArithmetic.Compact.partAB)
   if [[ $mode == compact ]]; then

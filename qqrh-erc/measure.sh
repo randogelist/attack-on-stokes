@@ -28,6 +28,7 @@ binding=$(perl -MJSON::PP -e '
 slot=${binding#* slot=}
 slot=${slot%% *}
 receipt=$meter/.lake/qqrh-imports-$slot
+leaf_dir=$meter/.lake/qqrh-leaf-$(git rev-parse --verify HEAD)
 case "${1-}" in
   --probe-imports)
     [[ $slot == 01 ]] || exit 0
@@ -56,11 +57,15 @@ INPUTS
 unset LAKE_ARTIFACT_CACHE LEAN_PATH LEAN_SRC_PATH
 export LAKE_RESTORE_ARTIFACTS=true
 if [[ ${1-} == --probe-imports ]]; then
+  mkdir -p "$meter/.lake"
+  if [[ $donor == 02 ]]; then
+    bash "$meter/checked-leaf.sh" restore "$leaf_dir" ||
+      echo 'QQRH_LEAF_CACHE miss, check only the compact module'
+  fi
   # Only the controller-selected cache is visible to the no-build restore.
   # After a donor probe CI detaches shared links in the private checkout.
   if [[ -s $receipt && -s .lake/build/lib/lean/QQRH_PartA/Combined.olean ]] &&
       grep -Fxq -- "$binding" "$receipt"; then exit 0; fi
-  mkdir -p "$meter/.lake"
   probe_log="$meter/.lake/qqrh-imports-$donor.log"
   echo "QQRH_CACHE_RESTORE slot=$slot cache=$donor target=$module mode=offline-no-build"
   if "$lake" --no-cache --offline --no-build build "+$module:leanArts" >"$probe_log" 2>&1; then

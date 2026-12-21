@@ -5,9 +5,15 @@ open Lean
 def measureOne (env : Environment) (idx : NameMap NameSet) (root : Name) : IO Unit := do
   let some (.thmInfo _) := env.find? root
     | throw <| IO.userError s!"not a theorem: {root}"
+  -- The large root used about 94M expressions in prior runs. Reserve its
+  -- final table once. Controls and index construction stay small.
+  let hint := if root == `QQRHPrimeRootArithmetic.Compact.partAB then 96000000 else 1024
   let start ← IO.monoMsNow
   M.run env do
-    modify fun st => { st with recursorMap := idx, noMDataExprs := {} }
+    modify fun st => { st with
+      recursorMap := idx
+      noMDataExprs := {}
+      visitedExprs := Std.HashMap.emptyWithCapacity hint }
     dumpMetadata
     dumpConstant root
     let st ← get
