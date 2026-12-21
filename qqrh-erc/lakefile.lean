@@ -40,7 +40,7 @@ target qqrhReduce pkg : Unit := do
       return ()
   return job
 
-/-- Inspect the RH endpoint independently on worker 03, with compiled imports only. -/
+/-- Inspect the RH endpoint independently on worker 03 against warm Mathlib. -/
 target qqrhInspectRH pkg : Unit := do
   let job : Job Unit ← Job.async do
     if (← getNoBuild) then

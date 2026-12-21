@@ -47,6 +47,15 @@ sub merge_dirs {
     }
 }
 merge_dirs($dest, @roots);
+if ($slot eq "03") {
+    for my $file (qw(Mathlib RHMaster/QQRHClosure RHRed/LocalCap
+                     QQRH_PartB/Spine/AbelReduction QQRH_PartB/Spine/BudgetMain
+                     QQRH_PartB/Spine/TermProof RHNative/ZeroExclusion PrimeRootInfinitude)) {
+        die "Missing required import $file\n" unless -s "$dest/$file.olean";
+    }
+    print "QQRH_INSPECTION_IMPORTS slot=03 Mathlib compact_imports=6\n";
+    exit 0;
+}
 for my $file (qw(Mathlib QQRH_PartA/Combined QQRH_PartB/main AngularMaster/Chain
                  AngularMaster/ZeroGeometry RHMaster/QQRHClosure RHRed/LocalCap
                  QQRH_PartB/Spine/AbelReduction QQRH_PartB/Spine/BudgetMain

@@ -103,6 +103,9 @@ private def traceProof (base checked : Environment) (outPath : String) : IO Unit
     pos := pos + 1
   for n in watchNames do
     unless visited.contains n do throw <| IO.userError s!"missing from root graph: {n}"
+  for label in #["RHInterchange.directRH", "RHInterchange.fromFixedBound", "RHInterchange.fixedBound",
+      "RHRed.Box.cap", "QQRHGrid.cap", "sorryAx", "Lean.trustCompiler"] do
+    IO.println s!"QQRH_REACHABLE name={label} in_graph={visited.contains label.toName}"
   h.putStr "\n],\"modules\":["
   let mut firstMod := true
   for (m, count) in counts.toList do
