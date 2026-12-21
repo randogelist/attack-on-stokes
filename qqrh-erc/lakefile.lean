@@ -39,3 +39,13 @@ target qqrhReduce pkg : Unit := do
       runQQRHAction (pkg.dir / "check-reduction.sh")
       return ()
   return job
+
+/-- Inspect the RH endpoint independently on worker 03, with compiled imports only. -/
+target qqrhInspectRH pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    if (← getNoBuild) then
+      runQQRHAction (pkg.dir / "inspect-rh.sh") #["--probe-imports"]
+    buildAction (BuildTrace.nil "QQRH RH inspection") (pkg.buildDir / "qqrh-inspect-rh.trace") do
+      runQQRHAction (pkg.dir / "inspect-rh.sh")
+      return ()
+  return job

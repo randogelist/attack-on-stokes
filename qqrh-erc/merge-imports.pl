@@ -8,7 +8,7 @@ use File::Compare qw(compare);
 
 my ($dest, $path, $slot) = @ARGV;
 $slot //= "02";
-die "Invalid worker slot\n" unless $slot =~ /\A0[12]\z/;
+die "Invalid worker slot\n" unless $slot =~ /\A0[123]\z/;
 die "New view directory required\n" unless defined($path) && !-e $dest;
 my %seen;
 my @roots = grep { defined && !$seen{$_}++ } map { abs_path($_) }
