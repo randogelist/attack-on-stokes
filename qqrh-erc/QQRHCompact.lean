@@ -136,11 +136,10 @@ private theorem nodeRow (i : ℕ) (hi : 2 ≤ i) : admissibleRow (node i % 9240)
   have hgt : 11 < node (j+1) := hle.trans_lt (increasing (show 1 < j+1 from hi))
   have hp := (nodePrime (j+1)).1
   have h8 : node (j+1) % 8 = 1 ∨ node (j+1) % 8 = 7 := by
-    have htwo : 2 ∣ node (j+1) - 1 :=
-      dvd_trans (Nat.dvd_mul_right 2 (node j)) (nodeEdge j).progression
-    by_contra hb
-    have hroot := isPrimeRoot_of_mod_eight hp (by omega)
-    exact hroot.2.2 ⟨node j, (nodePrime j).1, (nodePrime j).2, rfl⟩
+    letI : Fact (Nat.Prime (node (j+1))) := ⟨hp⟩
+    have hne : node (j+1) ≠ 2 := ((by decide : 2 ≤ 11).trans_lt hgt).ne'
+    exact (ZMod.exists_sq_eq_two_iff (p := node (j+1)) hne).mp
+      (prime_factor_two_isSquare (nodePrime j).1 (nodePrime j).2 hp (nodeEdge j).divides)
   unfold admissibleRow good coprimeRow
   rw [Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 9240),
       Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 9240),
@@ -372,7 +371,7 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
     (p : BudgetParams m h b N a c) (v : ℝ) :
     |scoreSlope m h b v| ≤ (5 / 8) * wide (heatTime h) (center m h b) v ∧
     |scoreSlope m h b v| * Real.exp (v/2-a) ≤
-      5 / 8 * (Real.exp (-(N/8)) * wide (heatTime h) (center m h b) v) := by
+      5 / 8 * (Real.exp (-(3*N/20)) * wide (heatTime h) (center m h b) v) := by
   let d := scoreDrift m h b v
   let k := heatTime h * d ^ 2 / 4
   have ht := p.tpos
@@ -405,7 +404,7 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
   · have hd : 2 * heatTime h * d = v - center m h b := by
       rw [mul_comm]
       exact div_mul_cancel₀ _ (by positivity : 2 * heatTime h ≠ 0)
-    have he : k + (v/2-a) ≤ -(N/8) + (k+k) := by
+    have he : k + (v/2-a) ≤ -(3*N/20) + (k+k) := by
       unfold k
       linarith only [hd, mul_nonneg ht.le (sq_nonneg (d-2)), p.large, p.yhi, p.left, p.thi]
     refine (mul_le_mul_of_nonneg_right hs (Real.exp_pos _).le).trans ?_
@@ -417,16 +416,16 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
 private theorem high_point {m h : ℕ} {b : Bool} {N a c A S v : ℝ}
     (p : BudgetParams m h b N a c) (hA : 0 < A) (hv : v ∈ Set.Icc a c) :
     highLogIntegrand m h b A S a v ≤
-      (5/8 * (A * (16 * N^2 + (3*N + |S|)) * Real.exp (-(N/8)) + 2)) *
+      (5/8 * (A * (16 * N^2 + (3*N + |S|)) * Real.exp (-(3*N/20)) + 2)) *
         wide (heatTime h) (center m h b) v := by
   have hN := p.npos
   obtain ⟨hs,he₁⟩ := slope_pair p v
   have he₂ : |scoreSlope m h b v| * Real.exp (-(v/2)) ≤
-      5 / 8 * (Real.exp (-(N/8)) * wide (heatTime h) (center m h b) v) := by
-    have hex : Real.exp (-(v/2)) ≤ Real.exp (-(N/8)) :=
+      5 / 8 * (Real.exp (-(3*N/20)) * wide (heatTime h) (center m h b) v) := by
+    have hex : Real.exp (-(v/2)) ≤ Real.exp (-(3*N/20)) :=
       Real.exp_le_exp.mpr (by linarith only [hv.1, p.left, p.large])
     calc
-      _ ≤ (5 / 8 * wide (heatTime h) (center m h b) v) * Real.exp (-(N/8)) :=
+      _ ≤ (5 / 8 * wide (heatTime h) (center m h b) v) * Real.exp (-(3*N/20)) :=
         mul_le_mul hs hex (Real.exp_pos _).le (by unfold wide; positivity)
       _ = _ := by rw [mul_right_comm, mul_assoc]
   have hsq : (v+a)^2 ≤ 16 * N^2 := by
@@ -440,13 +439,33 @@ private theorem high_point {m h : ℕ} {b : Bool} {N a c A S v : ℝ}
   unfold highLogIntegrand
   linarith only [htot, hs]
 
+-- The additional N/40 pays for the entire polynomial on the upper interval.
+private theorem absorb {N S : ℝ} (hN : 1024 ≤ N) :
+    (16 * N^2 + (3*N + |S|)) * Real.exp (-(3*N/20)) ≤
+      (1 + |S|) * Real.exp (-(N/8)) := by
+  have hn : 0 < N := by linarith
+  have hl := Real.log_le_sub_one_of_pos (by positivity : 0 < N / (2:ℝ)^8)
+  rw [Real.log_div hn.ne' (by positivity), Real.log_pow] at hl
+  have h : (2:ℝ)^5 * N^2 ≤ Real.exp (N/40) := by
+    apply (Real.log_le_iff_le_exp (by positivity)).mp
+    rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
+    push_cast at hl ⊢
+    linarith only [hl, hN, Real.log_two_lt_d9]
+  have h1 : 1 ≤ Real.exp (N/40) :=
+    (le_add_of_nonneg_left (by positivity : 0 ≤ N/40)).trans (Real.add_one_le_exp _)
+  have he : 16 * N^2 + (3*N + |S|) ≤ (1 + |S|) * Real.exp (N/40) := by
+    linarith only [h, mul_le_mul_of_nonneg_right hN hn.le, hn,
+      mul_le_mul_of_nonneg_left h1 (abs_nonneg S)]
+  apply (mul_le_mul_of_nonneg_right he (Real.exp_pos _).le).trans
+  rw [mul_assoc, ← Real.exp_add, show N/40 + -(3*N/20) = -(N/8) by ring]
+
 theorem budget_high {m h : ℕ} {b : Bool} {N a c A S : ℝ}
     (p : BudgetParams m h b N a c) (hA : 0 < A) :
     (∫ x in Real.exp a..Real.exp c,
       |deriv (gaussWeight m h b) x| * sourceMajorant A S (Real.exp a) x) ≤
-      2 + A * (15 * N ^ 2 + 3 * N + |S|) * Real.exp (-(N / 8)) := by
+      2 + A * (1 + |S|) * Real.exp (-(N / 8)) := by
   let W := wide (heatTime h) (center m h b)
-  let B := 5/8 * (A * (16*N^2 + (3*N + |S|)) * Real.exp (-(N/8)) + 2)
+  let B := 5/8 * (A * (16*N^2 + (3*N + |S|)) * Real.exp (-(3*N/20)) + 2)
   have hN := p.npos
   have hb : 0 ≤ B := by unfold B; positivity
   have hw : Continuous W := by unfold W wide; fun_prop
@@ -464,9 +483,9 @@ theorem budget_high {m h : ℕ} {b : Bool} {N a c A S : ℝ}
       rw [intervalIntegral.integral_const_mul]
       exact mul_le_mul_of_nonneg_left (high_wide_integral p.tpos p.ac (center m h b)) hb
     _ ≤ _ := by
-      have hgap : 0 ≤ A * (3/16 * N + 1/16 * |S|) * Real.exp (-(N/8)) := by positivity
+      have hb' : 0 ≤ A * (1 + |S|) * Real.exp (-(N/8)) := by positivity
       unfold B
-      linarith only [hgap]
+      linarith only [hb', mul_le_mul_of_nonneg_left (absorb (S := S) p.large) hA.le]
 
 end
 end QQRHPrimeRootArithmetic.PartB.Compact
@@ -592,33 +611,9 @@ private theorem parameters_of_width {m h : ℕ} (hm : (64 : ℝ) ≤ m)
     have hlog : Real.log 2 ≤ (3 : ℝ) / 4 := by linarith [Real.log_two_lt_d9]
     linarith only [mul_le_mul_of_nonneg_left hlog (sq_nonneg (m : ℝ))]
 
-/-- A logarithmic size condition absorbs both powers of N = m². -/
-private theorem poly_exp_bound {A S m : ℝ} (hA : 0 < A) (hm : 64 ≤ m)
-    (hsize : 16 * Real.log (8 + A * (18 + |S|)) ≤ m ^ 2) :
-    (8 + A * (15 * (m ^ 2) ^ 2 + 3 * m ^ 2 + |S|)) *
-      Real.exp (-(m ^ 2 / 8)) ≤ 1 := by
-  let C := 8 + A * (18 + |S|)
-  have hm0 : 0 < m := by linarith
-  have hn : 1 ≤ m ^ 2 := one_le_pow₀ ((by norm_num : (1 : ℝ) ≤ 64).trans hm)
-  have hsq : m ^ 2 ≤ (m ^ 2) ^ 2 := by
-    rw [sq (m ^ 2)]
-    exact le_mul_of_one_le_right (sq_nonneg m) hn
-  have he : C * (m ^ 2) ^ 2 ≤ Real.exp (m ^ 2 / 8) := by
-    have hc : 0 < C := by unfold C; positivity
-    apply (Real.log_le_iff_le_exp (by positivity)).mp
-    rw [Real.log_mul hc.ne' (by positivity), Real.log_pow, Real.log_pow]
-    push_cast
-    unfold C
-    linarith only [hsize, Real.log_le_sub_one_of_pos hm0, mul_le_mul_of_nonneg_right hm hm0.le]
-  rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _), one_mul]
-  have hs := mul_le_mul_of_nonneg_left (hn.trans hsq) (abs_nonneg S)
-  unfold C at he
-  linarith only [he, hn.trans hsq, mul_le_mul_of_nonneg_left hsq hA.le,
-    mul_le_mul_of_nonneg_left hs hA.le]
-
 /-- Every m beyond this explicit threshold works for every allowed width and shift. -/
 theorem budgetAt {A S : ℝ} (hA : 0 < A) {m : ℕ}
-    (hm : max 64 (Real.sqrt (16 * Real.log (8 + A * (18 + |S|)))) ≤ (m : ℝ))
+    (hm : max 64 (Real.sqrt (8 * Real.log (8 + A * (1 + |S|)))) ≤ (m : ℝ))
     {h : ℕ} (hh : h ∈ widths m) (b : Bool) :
     ∃ T : ℝ, (40 : ℝ) ^ 8 ≤ T ∧ T ≤ primeCut m ∧ gaussianBudget A S T m h b ≤ 3 := by
   let N := (m : ℝ)^2
@@ -636,8 +631,11 @@ theorem budgetAt {A S : ℝ} (hA : 0 < A) {m : ℕ}
     linarith only [p.left, p.large, Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 40)]
   have hTX : Real.exp a ≤ primeCut m := (Real.exp_le_exp.mpr p.ac).trans hX.le
   refine ⟨Real.exp a, hT, hTX, ?_⟩
-  have he := poly_exp_bound (A := A) (S := S) hA hm' hL
-  change (8 + A * (15 * N ^ 2 + 3 * N + |S|)) * Real.exp (-(N / 8)) ≤ 1 at he
+  have he : (8 + A * (1 + |S|)) * Real.exp (-(N / 8)) ≤ 1 := by
+    rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _), one_mul]
+    apply (Real.log_le_iff_le_exp (by positivity)).mp
+    unfold N
+    linarith only [hL]
   have h₁ := budget_main p
   have h₂ := upperBoundary p
   have h₃ := lowTail p
@@ -648,7 +646,7 @@ theorem budgetAt {A S : ℝ} (hA : 0 < A) {m : ℕ}
 
 theorem budget : GaussianBudget := by
   intro A S hA
-  obtain ⟨k, hk⟩ := exists_nat_ge (max 64 (Real.sqrt (16 * Real.log (8 + A * (18 + |S|)))))
+  obtain ⟨k, hk⟩ := exists_nat_ge (max 64 (Real.sqrt (8 * Real.log (8 + A * (1 + |S|)))))
   exact ⟨k, fun m hm _ hh b => budgetAt (S := S) hA (hk.trans (Nat.cast_le.mpr hm)) hh b⟩
 
 /-- Apply the interval certificates at the actual score parameters. -/
@@ -690,11 +688,14 @@ private theorem belowThreshold {s u : ℕ} (hu : u < 4 * s) :
     by_cases h : k = 1
     · subst k
       decide
-    have h3 := Nat.mul_le_mul_left k (show 3 ≤ k + 1 by omega)
+    have h2 : 2 ≤ k := lt_of_le_of_ne (show 1 ≤ k from hp) (Ne.symm h)
+    have h4 : k * 4 ≤ k + k * (k + 1) := calc
+      k * 4 = k * 3 + k := Nat.mul_succ k 3
+      _ = k + k * 3 := Nat.add_comm _ _
+      _ ≤ _ := Nat.add_le_add le_rfl (Nat.mul_le_mul_left k (Nat.succ_le_succ h2))
     apply le_of_mul_le_mul_left _ hp
     rw [← Nat.mul_assoc]
-    exact (Nat.mul_le_mul_right _ (show k * 4 ≤ k + k * (k + 1) by omega)).trans
-      (bern k (k * (k + 1)))
+    exact (Nat.mul_le_mul_right _ h4).trans (bern k (k * (k + 1)))
   apply False.elim
   apply not_lt_of_ge hbad
   calc
@@ -729,8 +730,10 @@ theorem factor16 : PrimeRootFactor16 score := by
     have hi : |sample m h b| < 4 * (scale m : ℤ) := by exact_mod_cast hf
     rw [← Int.natCast_natAbs] at hi
     exact_mod_cast hi
+  have hs4 : scale m < 4 * scale m := by
+    simpa only [Nat.one_mul] using Nat.mul_lt_mul_of_pos_right (by decide : 1 < 4) (scale_pos m)
   have hu : amplitude m h < 4 * scale m :=
-    max_lt (by have := scale_pos m; omega) (max_lt (sample_lt false) (sample_lt true))
+    max_lt hs4 (max_lt (sample_lt false) (sample_lt true))
   rw [belowThreshold hu, Nat.mul_zero]
   exact Nat.zero_le _
 

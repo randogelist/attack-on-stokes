@@ -89,6 +89,8 @@ Only 1,440 candidate edges survive the source filter. Of these, 855 have
 admissible targets, the same as in the original graph.
 
 Only 3959, 6599, 7919 and 9239 can start a path of 28 small edges.
+The admissible residues modulo 8 follow directly from the square of two
+criterion applied to each prime divisor of the preceding Mersenne number.
 A small edge from that set either doubles the node and adds one,
 staying in the set, or leaves at most 11 further small edges.
 The proof checks this implication directly. With a = primeChain 5 (n − 2),
@@ -111,14 +113,18 @@ existing Combined build. These are structural counts, not ERC results.
 
 The upper interval uses one unshifted wide Gaussian. For t = heatTime,
 y = center, d = (v − y)/(2t) and k = t d²/4, one factor exp(k)
-absorbs the derivative, and v/2 − a ≤ k − N/8 absorbs the tilt.
-The high error coefficient is now 15N² + 3N + |S| in place of
-64N² + 8N + 2|S|. No translated Gaussian integral is required in this step.
+absorbs the derivative. The square (d − 2)² ≥ 0 gives
+v/2 − a ≤ k + y/2 + t − a ≤ k − 3N/20, absorbing the tilt.
+No translated Gaussian integral is required in this step.
 
-Let C = 8 + A(18 + |S|) with A > 0. The theorem
-`PartB.Compact.budgetAt` uses every integer m ≥ max(64, √(16 log C)).
-The bounds log C ≤ m²/16 and 4 log m ≤ 4m ≤ m²/16 give
-C m⁴ ≤ exp(m²/8). The left boundary also exceeds 40⁸ at these scales.
+For N ≥ 1024, log(N/256) ≤ N/256 − 1 gives
+log(32N²) ≤ 21 log 2 + N/128 − 2 ≤ N/40. Consequently
+(16N² + 3N + |S|) exp(−3N/20) ≤ (1 + |S|) exp(−N/8).
+Integration costs at most (5/8)(3/2) = 15/16 on this error.
+
+Let C = 8 + A(1 + |S|) with A > 0. The theorem
+`PartB.Compact.budgetAt` uses every integer m ≥ max(64, √(8 log C)).
+Then C exp(−m²/8) ≤ 1 and the left boundary exceeds 40⁸.
 The original integer score and its cutoff at 1024 are unchanged.
 
 `Compact.reflectCap` chooses y = 2/(Re z − 1/2). At X = exp(y)
