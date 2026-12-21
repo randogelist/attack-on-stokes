@@ -59,7 +59,7 @@ private def watchNames : Array Name := #[root, direct, cap,
   "QQRHPrimeRootArithmetic.Compact.partB".toName]
 
 private def traceProof (base checked : Environment) (outPath : String) : IO Unit := do
-  let mods := base.header.moduleNames.map Name.toString
+  let mods := base.header.moduleNames.map (fun n => n.toString)
   let kenv := checked.toKernelEnv
   let h ← IO.FS.Handle.mk outPath .write
   h.putStr "{\"root_module\":\"QQRHCompact\",\"roots\":["

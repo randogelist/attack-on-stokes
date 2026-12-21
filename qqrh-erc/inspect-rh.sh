@@ -72,9 +72,18 @@ fi
 if [[ ! -s $receipt ]] || ! grep -Fxq -- "$binding" "$receipt"; then
   [[ -s $foundation ]] || stop "no compatible Mathlib from the controller probes"
   "$lake" --no-cache --offline --no-build build +Mathlib:leanArts || stop "Mathlib is not warm"
-  echo 'QQRH_RESOLVE_PROJECT_IMPORTS slot=03 count=6 Mathlib=warm'
-  LAKE_ARTIFACT_CACHE=true "$lake" --no-cache --offline build "${imports[@]}" || stop "required imports failed"
-  printf '%s\ncache=%s\n' "$binding" "$LAKE_CACHE_DIR" >"$receipt"
+  # Keep all artifacts restored above in the request's private checkout.
+  # RemoteAHVR explicitly enables caching even if the workspace disables it.
+  # Its missing outputs must never be published over a shared read-only file.
+  private_cache=$(mktemp -d "$LAKE_CACHE_DIR/qqrh-inspect-03.XXXXXXXX")
+  echo "QQRH_RESOLVE_PROJECT_IMPORTS slot=03 count=6 Mathlib=warm private_cache=$private_cache"
+  (
+    export LAKE_CACHE_DIR="$private_cache" LAKE_ARTIFACT_CACHE=false
+    "$lake" --no-cache --offline --no-build build +Mathlib:leanArts ||
+      stop "private build would require a cold Mathlib"
+    "$lake" --no-cache --offline build "${imports[@]}" || stop "required imports failed"
+  )
+  printf '%s\ncache=%s\nprivate_cache=%s\n' "$binding" "$LAKE_CACHE_DIR" "$private_cache" >"$receipt"
 fi
 out=$(mktemp -d "$HOME/QQRH_INSPECT.XXXXXXXX")
 trap 'echo "QQRH_INSPECTION_STOP line=$LINENO diagnostics=$out" >&2' ERR
