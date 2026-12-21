@@ -30,7 +30,7 @@ theorem smallRootCount (X h : ℕ) (S : Finset ℕ)
     rw [heq] at hg
     have hpow : 2 ^ j ≤ X + 1 := by
       calc
-        2 ^ j ≤ 2 ^ j * (r + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos r)
+        2 ^ j ≤ 2 ^ j * (r + 1) := by rw [Nat.mul_add, Nat.mul_one]; omega
         _ ≤ p + 1 := hg
         _ ≤ X + 1 := Nat.succ_le_succ hpX
     have hj : j ≤ Nat.log 2 (X+1) := Nat.le_log_of_pow_le (by decide) hpow
@@ -79,11 +79,22 @@ theorem higherPowers :
     ∃ C : ℝ, ∀ x : ℝ, Chebyshev.psi x - Chebyshev.theta x ≤ C * Real.sqrt x :=
   Chebyshev.psi_sub_theta_le_mul_sqrt
 
-/-- 07. The two deleted copies of each small prime give a lower bound. -/
-theorem deletedLower (h : ℕ) :
-    2 * ((h : ℝ) * Real.log 2 - Real.log ((h : ℝ) + 1) -
-      2 * Real.sqrt h * Real.log h) ≤ 2 * Chebyshev.theta h :=
-  mul_le_mul_of_nonneg_left (Chebyshev.theta_ge h) (by norm_num)
+/-- 07. For h^2 ≤ N the deleted powers with base ≤ h contain two copies
+of the log-LCM sum at h. Each p^j ≤ h supplies p^(2j-1) and p^(2j). -/
+theorem deletedLower (h N : ℕ) (hh : 1 ≤ h) (hsq : h^2 ≤ N) :
+    2 * ((h : ℝ) * Real.log 2 - Real.log ((h : ℝ) + 1)) ≤ 2 * Chebyshev.psi h ∧
+    2 * Chebyshev.psi h ≤ ∑ p ∈ Nat.primesLE h, (Nat.log p N : ℝ) * Real.log p := by
+  refine ⟨mul_le_mul_of_nonneg_left (Chebyshev.psi_ge h) (by norm_num), ?_⟩
+  rw [Chebyshev.psi_eq_sum_mul_log_prime, Finset.mul_sum]
+  refine Finset.sum_le_sum fun p hp => ?_
+  have hpr : p.Prime := (Nat.mem_primesLE.mp hp).2
+  have hlog : 2 * Nat.log p h ≤ Nat.log p N := by
+    apply Nat.le_log_of_pow_le hpr.one_lt
+    rw [Nat.mul_comm 2 (Nat.log p h), pow_mul]
+    exact (Nat.pow_le_pow_left (Nat.pow_log_le_self p (by omega : h ≠ 0)) 2).trans hsq
+  have hc : (2 : ℝ) * Nat.log p h ≤ (Nat.log p N : ℝ) := by exact_mod_cast hlog
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right hc (Real.log_nonneg (by exact_mod_cast hpr.one_le))
 
 /-- 08. Full weight below x, linear weight between x and 2x, zero above. -/
 theorem dyadicWeight (u : ℝ) :
@@ -101,7 +112,7 @@ theorem centralCarries (N p : ℕ) (hp : p.Prime) :
       ((Ico 1 (Nat.log p (N+N) + 1)).filter
         (fun i => p^i ≤ N % p^i + N % p^i)).card := by
   rw [Nat.centralBinom_eq_two_mul_choose, two_mul]
-  exact Nat.factorization_choose' hp (Nat.lt_succ_self _)
+  exact Nat.factorization_choose' (n := N) (k := N) (b := Nat.log p (N+N)+1) hp (Nat.lt_succ_self _)
 
 /-- 10. Explicit two-sided comparison at every integer, including zero. -/
 theorem centralBounds (N : ℕ) :
