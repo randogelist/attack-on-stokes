@@ -15,9 +15,17 @@ It says nothing about the compiled proof imports.
 * `QQRH_REDUCE_CHECKED` follows a successful check and a nonempty output.
   Use the worker's final receipt for the outcome of the request.
 
-The r16 measurement was cancelled before a restore receipt was available.
-The grid and variation changes still await a successful check at this revision.
-The wrapper now sends these messages directly to the worker log.
+The [r18 proof-only check](https://github.com/randogelist/test/actions/runs/50718319888/job/156504586151)
+on [the compact source](https://github.com/randogelist/attack-on-stokes/blob/f2c94576a43454eb0b5986f1e5d9ea73427069a3/qqrh-erc/QQRHCompact.lean)
+finished on Leaner 2 with exit 0. Both outer probes returned 3. The worker
+then logged `QQRH_CACHE_HIT slot=02` before checking the single proof file.
+Lean reported only `propext`, `Classical.choice` and `Quot.sound` for
+`Compact.partAB`. This was a cached work check with no ERC measurement.
+
+The action took 297.66 s, including 184.728 s to scan 23,952 declarations
+and 23.999 s for the grid replacements. The scan redirected 190 names,
+including one structure. These times exclude checkout and the outer probes.
+The log gives no evidence of an ERC improvement for this revision.
 
 ## Cached partAB measurements
 
