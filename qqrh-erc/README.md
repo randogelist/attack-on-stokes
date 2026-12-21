@@ -78,3 +78,12 @@ The separate target `qqrhReduce` takes a `qqrh-reduce-` request on Leaner 2.
 It requires the original cached imports, checks only `QQRHCompact.lean`
 and reports its combined axioms. A cache miss stops the job. This target
 does not call the measurement scripts or build any exporter.
+
+The proof-only revision includes the packed jump certificate in the same
+module. The checker uses the only four possible offsets modulo 24. It
+checks a binary tree of 512 blocks, or 2,048 row tests. Every group of
+six consecutive residues starting at a multiple of six contains at most one
+admissible residue, so its label fits in one five-bit field. The checked
+local transitions imply the original jump interval and the infinite version.
+The packed lemma enters the proof of the fixed score through the same
+rounding, eventual bound and reflection theorems as before.
