@@ -70,7 +70,7 @@ view=$(mktemp -d "$state/view.XXXXXXXX")
 perl "$driver/view.pl" "$view/lib" "$paths"
 export LEAN_PATH="$view/lib:$paths"
 # Independent full axiom readback, including the external boundary.
-printf 'import %s\nimport %s\nset_option pp.width 1000\n#check %s\n#print axioms %s\n#check %s\n#print axioms %s\n' \
+printf 'import %s\nimport %s\n#check %s\n#print axioms %s\n#check %s\n#print axioms %s\n' \
     "$tmod" "$zmod" "$troot" "$troot" "$zroot" "$zroot" |
     "$lean" --tstack=400000 --stdin | tee "$out/axioms.txt"
 for root in "$troot" "$zroot"; do
