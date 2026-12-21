@@ -44,8 +44,11 @@ sub merge_dirs {
     }
 }
 merge_dirs($dest, @roots);
-for my $file (qw(QQRH_PartA/Combined QQRH_PartB/main AngularMaster/Chain
-                 AngularMaster/ZeroGeometry RHMaster/QQRHClosure RHRed/LocalCap)) {
+for my $file (qw(Mathlib QQRH_PartA/Combined QQRH_PartB/main AngularMaster/Chain
+                 AngularMaster/ZeroGeometry RHMaster/QQRHClosure RHRed/LocalCap
+                 QQRH_PartB/Spine/AbelReduction QQRH_PartB/Spine/BudgetMain
+                 QQRH_PartB/Spine/TermProof RHNative/ZeroExclusion PrimeRootInfinitude)) {
     die "Missing restored module $file\n" unless -s "$dest/$file.olean";
 }
 print "QQRH_ERC_VIEW roots=", scalar @roots, " directories=$dirs links=$links\n";
+print "QQRH_CACHE_HIT slot=02 Mathlib QQRH_PartA.Combined QQRH_PartB.main compact_imports=6 dependency_build=disabled\n";

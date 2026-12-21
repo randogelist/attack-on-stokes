@@ -43,6 +43,7 @@ printf '%s\nQQRH_ERC_INPUT module=%s proof=%s output=%s\n' "$binding" "$module" 
 # miss must stop this measurement without compiling any mathematical target.
 unset LAKE_ARTIFACT_CACHE LEAN_PATH LEAN_SRC_PATH
 export LAKE_RESTORE_ARTIFACTS=true
+echo 'QQRH_CACHE_RESTORE slot=02 target=QQRH_PartA.Combined mode=offline-no-build'
 if ! "$lake" --no-cache --offline --no-build build "+$module:leanArts" >"$out/restore.log" 2>&1; then
   tail -n 24 "$out/restore.log" >&2
   fail "cache-only restore failed, see $out/restore.log"

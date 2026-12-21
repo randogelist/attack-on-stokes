@@ -1,6 +1,49 @@
 # QQRH export record counts
 
-The named Lake target `qqrhERC` measures two declarations from
+## Cached proof check on Leaner 2
+
+Use `qqrhReduce` to check only `QQRHCompact.lean`. It never starts the
+exporter or counter. Both action targets use Lake's `buildAction`. A
+`cache-probe` exit of 3 for the action means that the action must run.
+It says nothing about the compiled proof imports.
+
+* `QQRH_CACHE_RESTORE` starts the offline, no-build restore on slot 02.
+* `QQRH_CACHE_HIT` confirms that the restore succeeded and that Mathlib,
+  both original endpoints and the six compact imports are present.
+  Missing or conflicting imports stop the job before the proof check.
+* `QQRH_CHECK_LEAF` marks the start of the one-file check.
+* `QQRH_REDUCE_CHECKED` follows a successful check and a nonempty output.
+  Use the worker's final receipt for the outcome of the request.
+
+The r16 measurement was cancelled before a restore receipt was available.
+The grid and variation changes still await a successful check at this revision.
+The wrapper now sends these messages directly to the worker log.
+
+## Cached partAB measurements
+
+Each row counts one in-memory LeanExport traversal of
+`QQRHPrimeRootArithmetic.Compact.partAB` on Leaner 2. The r8 row comes
+from the operator's PowerShell preview. Proof time includes one leaf
+check and its axiom report. Traversal time excludes imports and cleanup.
+Timings are individual observations and vary with worker load.
+
+| Revision | In-memory records | Saved from r8 | Proof (s) | Traversal (s) |
+| --- | ---: | ---: | ---: | ---: |
+| [r8](https://github.com/randogelist/attack-on-stokes/blob/7acb8e558631d6c8ef3a751779225a256824a511/qqrh-erc/QQRHCompact.lean) | 95,600,943 | 0 | — | 133.23 |
+| [r11](https://github.com/randogelist/attack-on-stokes/blob/ec6ef9e69323cff92c431c5bc668a26ce206865d/qqrh-erc/QQRHCompact.lean) | 95,584,410 | 16,533 | 12.944 | 126.954 |
+| [r12](https://github.com/randogelist/attack-on-stokes/blob/9afa3e748bcb98ff526fb923329149b781558473/qqrh-erc/QQRHCompact.lean) | 95,582,074 | 18,869 | 14.403 | 135.751 |
+| [r13](https://github.com/randogelist/attack-on-stokes/blob/b03861ec1a14dd4d409ca490a123677ffd95dc3a/qqrh-erc/QQRHCompact.lean) | 95,579,817 | 21,126 | 12.529 | 136.286 |
+
+The combined proof applies the cofinal implication to the Part B score
+witness. The implication uses the cofinal hypothesis alone. The shared
+cap supplies RH as an intermediate theorem and therefore also supplies
+cofinal slopes. These runs check the compiled proof using the existing
+project imports. They provide no independent certification or serialized
+byte counts.
+
+## Original two-root export
+
+Without a comparison prefix, `qqrhERC` measures two declarations from
 `QQRH_PartA.Combined` on Leaner 2. It invokes LeanExport separately for
 each root with the default format 3.1.0 options.
 
@@ -47,7 +90,8 @@ one slope at each candidate zero on the right. The original independent
 cap-to-wedge proof and its audit stay available in the baseline package.
 The candidate prints the axiom set of the combined theorem once.
 
-The private comparison tool builds offline from the pinned exporter.
+The comparison script first tries an offline, no-build restore of the
+two standalone tools. Only exit 3 allows an offline build of those tools.
 `record-sink.pl` counts at the three output sites and skips expression JSON
 construction. It preserves the visitor, metadata stripping, declaration
 grouping and default options. The worker checks single-root line counts
@@ -63,7 +107,8 @@ includes Lean startup and the one combined axiom report. It is not a
 full build time or a direct benchmark of the original 24-report audit.
 
 The more specific prefix `qqrh-erc-opt-b-` checks a single alternative
-leaf, `QQRHCompact.lean`, and counts only its two roots. Compare them to
+leaf, `QQRHCompact.lean`. The `qqrh-erc-opt-b-ab-` prefix takes precedence
+and counts only `partAB`. Other compact requests count both roots. Compare them to
 the saved baseline and first variant individually. This leaf also checks
 the Part B type against the original. It keeps Part A's right-strip proof
 and changes the low part of the Gaussian budget. For 1 ≤ x ≤ T = exp(a),

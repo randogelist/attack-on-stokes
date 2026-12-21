@@ -32,6 +32,7 @@ INPUTS
 unset LAKE_ARTIFACT_CACHE LEAN_PATH LEAN_SRC_PATH
 export LAKE_RESTORE_ARTIFACTS=true
 view=$(mktemp -d "$here/.lake/reduction.XXXXXXXX")
+echo 'QQRH_CACHE_RESTORE slot=02 target=QQRH_PartA.Combined mode=offline-no-build'
 if ! "$lake" --no-cache --offline --no-build build +QQRH_PartA.Combined:leanArts >"$view/restore.log" 2>&1; then
   tail -n 24 "$view/restore.log" >&2
   stop "cache-only restore failed"
@@ -40,6 +41,7 @@ paths=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
 perl "$here/merge-imports.pl" "$view/lib" "$paths"
 echo 'QQRH_REDUCE_RESTORED QQRH_PartA.Combined'
 cd "$here"
+echo 'QQRH_CHECK_LEAF QQRHCompact.lean'
 LEAN_PATH="$view/lib" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHCompact.olean" QQRHCompact.lean
 [[ -s $view/QQRHCompact.olean ]] || stop 'missing QQRHCompact.olean'
 echo 'QQRH_REDUCE_CHECKED QQRHPrimeRootArithmetic.Compact.partAB'

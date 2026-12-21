@@ -5,12 +5,26 @@ open Lake DSL
 package QQRHExport where
   fixedToolchain := true
 
+/-- Show the cache receipt before the compact proof starts, even if a
+    later step is cancelled. Preserve the supervised process group. -/
+private def runQQRHAction (script : System.FilePath) : IO Unit := do
+  let child ← IO.Process.spawn {
+    cmd := "/bin/bash"
+    args := #[script.toString]
+    stdin := .null
+    stdout := .inherit
+    stderr := .inherit
+  }
+  let code ← child.wait
+  unless code == 0 do
+    throw <| IO.userError s!"{script} exited with code {code}"
+
 /-- A fresh export action. Lake's cache probes must never run the meter or
     reuse a previous result. This package imports no mathematical modules. -/
 target qqrhERC pkg : Unit := do
   let job : Job Unit ← Job.async do
     buildAction (BuildTrace.nil "QQRH ERC") (pkg.buildDir / "qqrh-erc.trace") do
-      proc { cmd := "/bin/bash", args := #[(pkg.dir / "measure.sh").toString] }
+      runQQRHAction (pkg.dir / "measure.sh")
       return ()
   return job
 
@@ -18,6 +32,6 @@ target qqrhERC pkg : Unit := do
 target qqrhReduce pkg : Unit := do
   let job : Job Unit ← Job.async do
     buildAction (BuildTrace.nil "QQRH reductions") (pkg.buildDir / "qqrh-reduce.trace") do
-      proc { cmd := "/bin/bash", args := #[(pkg.dir / "check-reduction.sh").toString] }
+      runQQRHAction (pkg.dir / "check-reduction.sh")
       return ()
   return job

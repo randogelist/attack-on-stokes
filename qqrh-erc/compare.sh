@@ -37,6 +37,7 @@ fi
 
 # Exactly one new mathematical leaf. No dependency builder is available here.
 cd "$meter"
+echo "QQRH_CHECK_LEAF $candidate.lean"
 start=$(date +%s%3N)
 LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/$candidate.olean" "$candidate.lean" 2>&1 | tee "$out/leaf.log"
 [[ -s "$view/$candidate.olean" ]] || fail "no reduced module"
@@ -63,12 +64,23 @@ root = "Compare"
 supportInterpreter = true
 TOML
 cd "$tool"
-if ! "$lake" --no-cache --offline build lean4export qqrhCount >"$out/tool.log" 2>&1; then
-  tail -n 40 "$out/tool.log" >&2
-  fail "counter build failed"
+if "$lake" --no-cache --offline --no-build build lean4export qqrhCount >"$out/tool-restore.log" 2>&1; then
+  echo 'QQRH_METER_RESTORED lean4export qqrhCount'
+else
+  result=$?
+  if (( result != 3 )); then
+    tail -n 30 "$out/tool-restore.log" >&2
+    fail "counter restore failed with exit $result"
+  fi
+  echo 'QQRH_METER_MISS preparing only the two standalone tools offline'
+  if ! "$lake" --no-cache --offline build lean4export qqrhCount >"$out/tool.log" 2>&1; then
+    tail -n 40 "$out/tool.log" >&2
+    fail "counter build failed"
+  fi
 fi
 counter="$tool/.lake/build/bin/qqrhCount"
 reference="$tool/.lake/build/bin/lean4export"
+[[ -x $counter && -x $reference ]] || fail "missing counter or exporter"
 # Two real single-theorem streams and a repeated selector after a different root.
 "$counter" Init -- funext Nat.add_comm funext >"$out/control.log"
 for thm in funext Nat.add_comm; do
