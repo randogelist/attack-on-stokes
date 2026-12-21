@@ -27,15 +27,23 @@ def main (args : List String) : IO Unit := do
   let (mods, rest) := args.span (· != "--")
   let imports := mods.toArray.map fun m => { module := Syntax.decodeNameLit ("`" ++ m) |>.get! }
   let env ← importModules imports {}
-  if mods.contains "QQRHReduced" then
+  if mods.contains "QQRHReduced" || mods.contains "QQRHCompact" then
+    let candidate := if mods.contains "QQRHCompact" then `QQRHPrimeRootArithmetic.Compact else `QQRHPrimeRootArithmetic.Reduced
     for leaf in ["partA", "partAB", "unified"] do
       let a := Name.str `QQRHPrimeRootArithmetic.PartA leaf
-      let b := Name.str `QQRHPrimeRootArithmetic.Reduced leaf
+      let b := Name.str candidate leaf
       let some (.thmInfo old) := env.find? a | throw <| IO.userError s!"missing {a}"
       let some (.thmInfo newThm) := env.find? b | throw <| IO.userError s!"missing {b}"
       unless old.type == newThm.type do
         throw <| IO.userError s!"different statements for {leaf}"
       IO.eprintln s!"QQRH_SAME_TYPE {leaf}"
+  if mods.contains "QQRHCompact" then
+    let some (.thmInfo a) := env.find? `QQRHPrimeRootArithmetic.PartB.partB
+      | throw <| IO.userError "missing reference Part B"
+    let some (.thmInfo b) := env.find? `QQRHPrimeRootArithmetic.Compact.partB
+      | throw <| IO.userError "missing candidate Part B"
+    unless a.type == b.type do throw <| IO.userError "different Part B statements"
+    IO.eprintln "QQRH_SAME_TYPE partB"
   let idx ← M.run env do
     initState env
     return (← get).recursorMap

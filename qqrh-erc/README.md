@@ -61,3 +61,13 @@ fresh tables and one metadata record. Only the environment and recursor
 index are shared. Traversal time excludes import and teardown. Leaf time
 includes Lean startup and the one combined axiom report. It is not a
 full build time or a direct benchmark of the original 24-report audit.
+
+The more specific prefix `qqrh-erc-opt-b-` checks a single alternative
+leaf, `QQRHCompact.lean`, and counts only its two roots. Compare them to
+the saved baseline and first variant individually. This leaf also checks
+the Part B type against the original. It keeps Part A's right-strip proof
+and changes the low part of the Gaussian budget. For 1 ≤ x ≤ T = exp(a),
+log x ≤ 2N/3, y ≥ N and 0 < t ≤ N/63 give (log x − y)/(2t) ≤ −1/2.
+Hence the derivative is nonnegative. Integrating the bound 2T f′(x)
+gives at most 2T f(T) ≤ 2 exp(−N/8) and removes the wide-tail estimate
+from this branch. The rest of the window uses the existing bounds.

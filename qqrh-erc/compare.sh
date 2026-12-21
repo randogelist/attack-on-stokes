@@ -24,12 +24,17 @@ perl "$meter/merge-imports.pl" "$view/lib" "$export_path"
 export_path=$(perl -MCwd=abs_path -e 'print join ":", map { abs_path($_) } grep { length && -d } split /:/, $ARGV[0]' "$export_path")
 testpath="$view/lib:$export_path"
 
+candidate=QQRHReduced
+if [[ $binding == "QQRH_ERC_BINDING request=qqrh-erc-opt-b-"* ]]; then
+  candidate=QQRHCompact
+fi
+
 # Exactly one new mathematical leaf. No dependency builder is available here.
 cd "$meter"
 start=$(date +%s%3N)
-LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHReduced.olean" QQRHReduced.lean 2>&1 | tee "$out/leaf.log"
-[[ -s "$view/QQRHReduced.olean" ]] || fail "no reduced module"
-echo "QQRH_LEAF module=QQRHReduced elapsed_ms=$(( $(date +%s%3N) - start ))" | tee -a "$out/leaf.log"
+LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/$candidate.olean" "$candidate.lean" 2>&1 | tee "$out/leaf.log"
+[[ -s "$view/$candidate.olean" ]] || fail "no reduced module"
+echo "QQRH_LEAF module=$candidate elapsed_ms=$(( $(date +%s%3N) - start ))" | tee -a "$out/leaf.log"
 
 # Isolated, offline tool package with no mathematical dependencies.
 tool="$view/tool"
@@ -65,6 +70,16 @@ for thm in funext Nat.add_comm; do
     { cat "$out/control.log"; fail "fixture $thm expected $n"; }
   echo "QQRH_CONTROL theorem=$thm exporter=$n counter=$n repetitions=$expected"
 done
+
+# Compare the second variant with recorded results from the first experiment.
+# No other proof traversal is required for the two new roots.
+if [[ $candidate == QQRHCompact ]]; then
+  LEAN_PATH="$view:$testpath" "$counter" QQRH_PartA.Combined QQRHCompact -- \
+    QQRHPrimeRootArithmetic.Compact.{unified,partAB} | tee "$out/compare.log"
+  perl "$meter/compare.pl" "$out" compact | tee "$out/deltas.log"
+  echo "QQRH_COMPARISON_COMPLETE roots=2 directory=$out"
+  return 0
+fi
 
 # Import both leaf modules, but start a new export state for each selector.
 # Swap order across the two pairs to reduce bias from cold file access.

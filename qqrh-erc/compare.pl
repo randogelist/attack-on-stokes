@@ -3,17 +3,26 @@ use strict;
 use warnings;
 use JSON::PP qw(decode_json);
 my $out = shift;
+my $compact = (@ARGV && $ARGV[0] eq 'compact');
 my %seen;
 open my $log, '<', "$out/compare.log" or die $!;
 while (<$log>) {
     die "Invalid count row: $_" unless
-      /^QQRH_COUNT theorem=QQRHPrimeRootArithmetic\.(PartA|Reduced)\.(partAB|unified) records=(\d+) names=(\d+) levels=(\d+) exprs=(\d+) declaration_records=(\d+) traversal_ms=(\d+) axioms=#\[([^\]]*)\]\s*$/;
+      /^QQRH_COUNT theorem=QQRHPrimeRootArithmetic\.(PartA|Reduced|Compact)\.(partAB|unified) records=(\d+) names=(\d+) levels=(\d+) exprs=(\d+) declaration_records=(\d+) traversal_ms=(\d+) axioms=#\[([^\]]*)\]\s*$/;
     my ($route, $leaf, $n, $names, $levels, $exprs, $decls, $ms, $axs) = ($1,$2,$3,$4,$5,$6,$7,$8,$9);
     die "Duplicate selector" if exists $seen{$route}{$leaf};
     die "Invalid record count" unless $n == 1 + $names + $levels + $exprs + $decls && $decls;
     die "Unexpected axiom set: $axs" unless
       join(',', sort split /,\s*/, $axs) eq 'Classical.choice,Quot.sound,propext';
     $seen{$route}{$leaf} = [$n, $ms];
+}
+if ($compact) {
+    die "Unexpected route" unless keys(%seen) == 1 && exists $seen{Compact};
+    for my $leaf (qw(unified partAB)) {
+        my $v = $seen{Compact}{$leaf} // die "Missing Compact.$leaf";
+        print "QQRH_COMPACT leaf=$leaf candidate=$v->[0] traversal_ms=$v->[1]\n";
+    }
+    exit 0;
 }
 if (-s "$out/reference.log") {
     open my $refs, '<', "$out/reference.log" or die $!;
