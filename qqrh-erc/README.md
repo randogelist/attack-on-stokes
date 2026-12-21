@@ -15,17 +15,35 @@ It says nothing about the compiled proof imports.
 * `QQRH_REDUCE_CHECKED` follows a successful check and a nonempty output.
   Use the worker's final receipt for the outcome of the request.
 
-The [r18 proof-only check](https://github.com/randogelist/test/actions/runs/50718319888/job/156504586151)
-on [the compact source](https://github.com/randogelist/attack-on-stokes/blob/f2c94576a43454eb0b5986f1e5d9ea73427069a3/qqrh-erc/QQRHCompact.lean)
-finished on Leaner 2 with exit 0. Both outer probes returned 3. The worker
-then logged `QQRH_CACHE_HIT slot=02` before checking the single proof file.
-Lean reported only `propext`, `Classical.choice` and `Quot.sound` for
-`Compact.partAB`. This was a cached work check with no ERC measurement.
+## Grid scan on cached imports
 
-The action took 297.66 s, including 184.728 s to scan 23,952 declarations
-and 23.999 s for the grid replacements. The scan redirected 190 names,
-including one structure. These times exclude checkout and the outer probes.
-The log gives no evidence of an ERC improvement for this revision.
+[r18](https://github.com/randogelist/test/actions/runs/50718319888/job/156504586151) and
+[r19](https://github.com/randogelist/test/actions/runs/50719696111/job/156508917432)
+both finished on Leaner 2 with exit 0. Both jobs restored the slot-02
+imports after two outer probes returned 3. Each checked only
+`QQRHCompact.lean`, redirected 190 names and rebuilt one structure.
+The printed theorem types and axiom report matched line for line.
+`Compact.partAB` used only `propext`, `Classical.choice` and `Quot.sound`.
+
+| Revision | Declarations examined | Scan (s) | Grid reconstruction (s) | Action (s) |
+| --- | ---: | ---: | ---: | ---: |
+| r18 | 23,952 | 184.728 | 23.999 | 297.66 |
+| r19 | 3,509 | 7.799 | 20.996 | 103.60 |
+
+The [r19 scanner](https://github.com/randogelist/attack-on-stokes/blob/e14b089e8e37d12e9c1b07895969115d3519581f/qqrh-erc/QQRHCompact.lean)
+kept 74 of 11,459 imported modules for further examination. The scan time
+includes module selection. It fell by 95.8% and the action time fell by 65.2%.
+
+Starting from the modules that define the five grid lemmas, a pass in
+import order marks modules that can depend on them. Local declarations
+remain eligible. The filter keeps a module if an import edge is uncertain.
+Lean’s compiled constant collector reads the type and body. A separate pass handles
+projection owners, which do not appear in the constant list. Structure
+constructor types are still checked for dependencies.
+
+Action time includes restoration, elaboration and the axiom report. It
+excludes checkout and the outer Lake probes. Each row is a single run.
+Neither request ran the ERC counter.
 
 ## Cached partAB measurements
 
@@ -232,8 +250,8 @@ remain available, and the score still uses the Abel reduction.
 The one-file check uses the five grid proofs from
 `rh-red/prime-root/RHRedPrimeRoot` (GridBound, GridGap, GridFurther,
 Interlace and Arrow). Their original license notices are preserved.
-The substitution pass starts at the raw bound and stops at modules
-predating the grid lemmas. It checks each new proof at the old type.
+The substitution pass starts at the raw bound and follows dependencies
+in the selected modules. It checks each new proof at the old type.
 Only declarations affected by a replacement are reconstructed, including
 the structure whose field type mentions the grid gap. The cap and the raw
 bound refer to the same reconstructed declarations. The compact Part A,
