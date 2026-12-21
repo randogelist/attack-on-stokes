@@ -1,5 +1,22 @@
 # QQRH export record counts
 
+## Current optimization runs
+
+Leaner 2 checks the changed proof with `qqrhReduce`. After a successful
+check, Leaner 1 measures just `QQRHPrimeRootArithmetic.Compact.partAB`
+with `qqrhERC` at that same source revision. Both use the pinned native
+Lean 4.33.0 toolchain. The mathematical dependencies must restore offline.
+An outer action probe can return 3 even when all proof imports are cached.
+
+From [r23](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
+the producer saves a checked read-only module with the source revision,
+request, run, toolchain and printed axiom list. The consumer looks for
+this module only when CI selects slot 02 as a donor. A matching
+`QQRH_LEAF_RESTORED` and `QQRH_LEAF_REUSED` pair identifies the producer.
+On a miss it checks only the compact module. A missing dependency stops
+the job. The meter compares the types of all four endpoints and checks
+its counts against the pinned exporter on two small theorems.
+
 ## Cached proof check on Leaner 2
 
 Use `qqrhReduce` to check only `QQRHCompact.lean`. It never starts the
@@ -48,7 +65,8 @@ Neither request ran the ERC counter.
 ## Cached partAB measurements
 
 Each row counts one in-memory LeanExport traversal of
-`QQRHPrimeRootArithmetic.Compact.partAB` on Leaner 2. The r8 row comes
+`QQRHPrimeRootArithmetic.Compact.partAB`. Through r13 these ran on Leaner 2.
+From r20 measurements run on Leaner 1. The r8 row comes
 from the operator's PowerShell preview. Proof time includes one leaf
 check and its axiom report. Traversal time excludes imports and cleanup.
 Timings are individual observations and vary with worker load.
@@ -59,6 +77,8 @@ Timings are individual observations and vary with worker load.
 | [r11](https://github.com/randogelist/attack-on-stokes/blob/ec6ef9e69323cff92c431c5bc668a26ce206865d/qqrh-erc/QQRHCompact.lean) | 95,584,410 | 16,533 | 12.944 | 126.954 |
 | [r12](https://github.com/randogelist/attack-on-stokes/blob/9afa3e748bcb98ff526fb923329149b781558473/qqrh-erc/QQRHCompact.lean) | 95,582,074 | 18,869 | 14.403 | 135.751 |
 | [r13](https://github.com/randogelist/attack-on-stokes/blob/b03861ec1a14dd4d409ca490a123677ffd95dc3a/qqrh-erc/QQRHCompact.lean) | 95,579,817 | 21,126 | 12.529 | 136.286 |
+| [r20](https://github.com/randogelist/test/actions/runs/50720926438/job/156512825950) | 94,445,611 | 1,155,332 | 150.791 | 259.129 |
+| [r21](https://github.com/randogelist/test/actions/runs/50721387974/job/156514308477) | 94,446,565 | 1,154,378 | 75.896 | 285.109 |
 
 The combined proof applies the cofinal implication to the Part B score
 witness. The implication uses the cofinal hypothesis alone. The shared
@@ -207,7 +227,7 @@ theorems directly at the parameters used by the frozen score.
 ## Single theorem target
 
 Requests starting with `qqrh-erc-opt-b-ab-` select one in-memory count
-on Leaner 2. The worker checks all four original theorem types and visits
+on Leaner 1. The worker checks all four original theorem types and visits
 only the combined theorem's dependencies. It rejects a second count,
 an unexpected axiom, or a mismatch in the record totals. The reported
 milliseconds cover the traversal alone. No large stream is serialized.
@@ -230,15 +250,20 @@ An optional `qqrh-erc-opt-b-ab-top-` request uses the same one-root visitor.
 It samples the record counter after each theorem's dependencies and again
 after emission. Entries adding at least 1,000 records enter a worker-local
 log. The report lists up to eight largest entries overall and up to twelve
-in QQRH. Shared records are charged to the first visit, so these numbers
+in QQRH. Two further lists show at most 16 grid and eight upstream
+entries from the same traversal. Shared records are charged to the first visit, so these numbers
 depend on traversal order. Removing a proof can save fewer records.
 
 ## Variation on the logarithmic interval
 
 Write r = √t ≥ 1 and d = (v − y)/(2t). Then
 |1/2 + d| ≤ 1 + d²/2 ≤ exp((rd)²/2). Each weighted endpoint costs
-at most 1. The bend term costs at most 3 times the mass of the
-wide Gaussian, giving 2 + 3(3/2) = 13/2 in place of 10.
+at most 1. At r20 the bend coefficient was 3 and the variation bound
+was 13/2. For the r23 grid baseline the coefficient is 9/4, giving
+2 + (9/4)(3/2) = 43/8. The [r24 experiment](https://github.com/randogelist/attack-on-stokes/commit/73ffd6359b9a1144db62fb60d21ba96ef73bf091)
+uses the quadratic exponential lower bound to test coefficient 1.
+The grid experiment branches from the same r23 proof to isolate its
+effect. A tighter analytical constant alone need not decrease ERC.
 
 The low-height estimate uses the strip bounds from the box itself.
 Two cached theorem bodies are specialized to this wave estimate.

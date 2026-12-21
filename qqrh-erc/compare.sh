@@ -122,6 +122,10 @@ if [[ $candidate == QQRHCompact ]]; then
     LC_ALL=C sort -k2,2nr "$out/visit.log" |
       awk '/^QQRH_COST / { if (++n <= 8) print "QQRH_LARGEST", $2, $3
         if (/QQRHPrimeRootArithmetic/ && ++q <= 12) print "QQRH_LOCAL", $2, $3
+        if ($3 ~ /(^Data[.]|QQRHCompact[.].*Data[.]|^QQRHGrid[.])/ && ++g <= 16)
+          print "QQRH_GRID_COST", $2, $3
+        if ($3 ~ /^(RHRed|RHNative|AngularMaster|RHMaster|AWPIRH)[.]/ && ++u <= 8)
+          print "QQRH_UPSTREAM_COST", $2, $3
       } END { if (!n) exit 1 }' | tee "$out/largest.log"
   fi
   echo "QQRH_COMPARISON_COMPLETE roots=${#roots[@]} directory=$out"

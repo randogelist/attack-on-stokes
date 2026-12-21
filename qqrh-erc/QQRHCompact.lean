@@ -170,10 +170,6 @@ attribute [local typevec] gridParam gridSigns ite_odd_eq_sub_emod entrySign_eq p
 set_option maxHeartbeats 0 in
 lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     (_H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j τ).HasGap D.h := by
-  have par : ∀ x, Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
-    norm_cast
-    push_cast [typevec, reindex_equiv D.gridBlockEquiv.symm, Sum.forall, Int.even_iff]
-    grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j]
   let base (x : D.GridIndex z i j) : ℤ :=
     (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1)
       fun (l, b) ↦ 2 * D.w (l + 1) τ + D.t - 1 - 2 * b)
@@ -184,6 +180,26 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     rw [ite_odd_eq_sub_emod]
     unfold shift
     cases z <;> simp only [Bool.cond_true, Bool.cond_false, sub_eq_add_neg]
+  -- The entry is even before shifting. Only the common shift depends
+  -- on the parity of the grid size.
+  have correction : (shift + (Fintype.card (D.GridIndex z i j) : ℤ) - 1) % 2 = 0 := by
+    have hc := D.card_gridIndex_mod_two z i j
+    unfold shift
+    cases z
+    · rw [if_neg (by decide : ¬ false = true)] at hc
+      rw [Bool.cond_false]
+      omega
+    · rw [if_pos (rfl : true = true)] at hc
+      rw [Bool.cond_true]
+      omega
+  have par (x : D.GridIndex z i j) :
+      Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
+    have evenBase : base x % 2 = 0 := by
+      obtain ⟨k, hk⟩ := D.t_odd
+      unfold base
+      generalize D.gridBlockEquiv x = X
+      rcases X with (a | ⟨l, b⟩) | ⟨l, b⟩ <;> dsimp only [Sum.elim] <;> omega
+    rw [atEntry, Int.even_iff, add_assoc, add_sub_assoc, Int.add_emod, evenBase, correction] <;> rfl
   have hz : z.toNat ≤ 1 := by cases z <;> decide
   have ht := D.k_add_t_add_one_le_h₂
   have hh : D.h = 2 * D.h₂ := rfl
@@ -193,6 +209,13 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     refine ⟨((lt_add_of_pos_right a hStepPos).trans_le hab).ne, ?_⟩
     rw [abs_sub_comm]
     exact (le_sub_iff_add_le'.mpr hab).trans (le_abs_self _)
+  have mixed (l b l' b' : ℕ) (hb : b ≤ D.t) :
+      2 * (D.w (l + 1) τ : ℤ) + D.t - 1 - 2 * b ≠
+        (D.t : ℤ) - 1 - 2 * ((D.w (l' + 1 + o) τ : ℤ) + z.toNat) - 2 * b' := by
+    have lo := weightStep D τ 0 (l + 1) (Nat.succ_pos _)
+    omega
+  have offset {v : ℤ} {b b' : ℕ} (e : v - 2 * b = v - 2 * b') : b = b' := by
+    omega
   have both (x y : D.GridIndex z i j) :
       (D.gridParam z o i j τ x = D.gridParam z o i j τ y →
         D.gridBlockEquiv x = D.gridBlockEquiv y) ∧
@@ -220,21 +243,17 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
       have step := centreOrder D τ (l + 1) (l' + 1)
       have eq : l = l' := by apply Fin.ext; omega
       subst l'
-      have eb : b = b' := by apply Fin.ext; omega
+      have eb : b = b' := Fin.ext (offset e)
       rw [eb]
-    · have lo := weightStep D τ 0 (l + 1) (by omega)
-      have hi := weightStep D τ 0 (l' + 1 + o) (by omega)
-      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · exact ⟨fun e ↦ (mixed l b l' b' (by omega) e).elim, fun h ↦ (h rfl).elim⟩
     · have h := negativeBlock D τ o j a' l b z.toNat l.isLt (by omega)
       exact ⟨fun e ↦ (h.1 e.symm).elim, fun hs ↦ by rw [abs_sub_comm]; exact h.2 hs.symm⟩
-    · have lo := weightStep D τ 0 (l' + 1) (by omega)
-      have hi := weightStep D τ 0 (l + 1 + o) (by omega)
-      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · exact ⟨fun e ↦ (mixed l' b' l b (by omega) e.symm).elim, fun h ↦ (h rfl).elim⟩
     · refine ⟨fun e ↦ ?_, fun h ↦ (h rfl).elim⟩
       have step := centreOrder D τ (l + 1 + o) (l' + 1 + o)
       have eq : l = l' := by apply Fin.ext; omega
       subst l'
-      have eb : b = b' := by apply Fin.ext; omega
+      have eb : b = b' := Fin.ext (offset e)
       rw [eb]
   refine ⟨fun {x y} h ↦ D.gridBlockEquiv.injective ((both x y).1 h), par, ?_⟩
   intro x y he
@@ -1451,12 +1470,11 @@ theorem heightFromStrip : LowHeightExclusion := by
 -- first derivative with coefficient 1. Its integrated mass is ≤ 3/2.
 open RHRed.Box
 
--- For x = r*d, the quadratic lower bound on exp(x²/2) suffices.
--- Eight times its excess over x² - 1/2 + x/2 is
--- (x²-3)² + 2(x-1)² + 1. Both signs now use the same wide Gaussian.
+-- For x = r*d, use (x-2)² and (9*x+2)² to bound the two signs
+-- with one square each. The combined variation is 2 + (9/4)(3/2).
 private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
     |1 / 2 + d| ≤ Real.exp ((r*d)^2 / 2) ∧
-    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ Real.exp ((r*d)^2 / 2) := by
+    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ 9 / 4 * Real.exp ((r*d)^2 / 2) := by
   have hr0 := zero_lt_one.trans_le hr
   have hsq : r ≤ r^2 := by rw [sq]; exact le_mul_of_one_le_right hr0.le hr
   have hd : r * d^2 ≤ (r*d)^2 := by
@@ -1467,29 +1485,21 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
   · have hd' := (le_mul_of_one_le_left (sq_nonneg d) hr).trans hd
     exact abs_le.mpr ⟨by linarith only [he, hd', sq_nonneg (d+1)],
       by linarith only [he, hd', sq_nonneg (d-1)]⟩
-  · have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
-    have splitBend : r * (d ^ 2 + d / 2 - 1 / (2 * r ^ 2)) =
-        ((r*d)^2 - 1/2) / r + (r*d)/2 := by
-      field_simp <;> ring
-    rw [pull, splitBend]
+  · have hm : r * (1 / (2 * r^2)) ≤ 1 / 2 := by
+      rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
+      linarith only [hsq]
+    have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
+    rw [pull]
     apply abs_le.mpr
     constructor
-    · have hlow : -(1/2 : ℝ) ≤ ((r*d)^2 - 1/2) / r := by
-        rw [le_div_iff₀ hr0]
-        linarith only [hr, sq_nonneg (r*d)]
-      linarith only [he, hlow, sq_nonneg (r*d+1/2)]
-    · have hq := Real.quadratic_le_exp_of_nonneg (show 0 ≤ (r*d)^2/2 by positivity)
-      have hpos : 0 ≤ Real.exp ((r*d)^2 / 2) - (r*d)/2 := by
-        linarith only [he, sq_nonneg (r*d-1/2)]
-      have hu : (r*d)^2 - 1/2 ≤ Real.exp ((r*d)^2 / 2) - (r*d)/2 := by
-        linarith only [hq, sq_nonneg ((r*d)^2-3), sq_nonneg (r*d-1)]
-      rw [← le_sub_iff_add_le, div_le_iff₀ hr0]
-      exact hu.trans (le_mul_of_one_le_right hpos hr)
+    · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (9*(r*d)+2)]
+    · have hpos : 0 ≤ r * (1 / (2*r^2)) := by positivity
+      linarith only [he, hd, sq_nonneg (r*d-2), hpos]
 
 private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
     Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
     Real.sqrt (heatTime h) * |scoreBend m h b x| ≤
-      wide (heatTime h) (center m h b) x := by
+      9 / 4 * wide (heatTime h) (center m h b) x := by
   let r := Real.sqrt (heatTime h)
   let d := scoreDrift m h b x
   let H := scoreBell m h b x
@@ -1527,28 +1537,30 @@ private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : 
   · unfold scoreBend
     rw [abs_mul, abs_of_nonneg hH, ← mul_assoc]
     have h := mul_le_mul_of_nonneg_right h₂ hH
-    rw [hW] at h
+    rw [mul_assoc (9 / 4 : ℝ), hW] at h
     exact h
 
 theorem variation {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool)
     {a c : ℝ} (hac : a ≤ c) :
     Real.sqrt (heatTime h) * (|scoreSlope m h b a| + |scoreSlope m h b c| +
-      ∫ x in a..c, |scoreBend m h b x|) ≤ 7 / 2 := by
+      ∫ x in a..c, |scoreBend m h b x|) ≤ 43 / 8 := by
   let W := wide (heatTime h) (center m h b)
   have ht0 : 0 < heatTime h := by linarith
   have hwc : Continuous W := by unfold W wide; fun_prop
   have hbc : Continuous (scoreBend m h b) := by
     unfold scoreBend scoreDrift scoreBell
     fun_prop
-  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 3 / 2 := by
+  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 9 / 4 * (3 / 2) := by
     rw [← intervalIntegral.integral_const_mul]
     calc
-      _ ≤ ∫ x in a..c, W x :=
+      _ ≤ ∫ x in a..c, 9 / 4 * W x :=
         intervalIntegral.integral_mono_on hac
           ((continuous_const.mul hbc.abs).intervalIntegrable a c)
-          (hwc.intervalIntegrable a c)
+          ((continuous_const.mul hwc).intervalIntegrable a c)
           (fun x _ => (waveControl (m := m) ht b x).2)
-      _ ≤ _ := high_wide_integral ht0 hac (center m h b)
+      _ ≤ _ := by
+        rw [intervalIntegral.integral_const_mul]
+        exact mul_le_mul_of_nonneg_left (high_wide_integral ht0 hac (center m h b)) (by norm_num)
   linarith only [hi, (waveControl (m := m) ht b a).1, (waveControl (m := m) ht b c).1]
 
 /-- One rate constant works for every box, shift and admissible width. -/
@@ -1558,7 +1570,7 @@ theorem waveUniform :
         Real.sqrt (heatTime h) * |∫ v in a..c, Real.exp v *
           deriv (gaussWeight m h b) (Real.exp v) * boxSum hT (Real.exp v)| ≤ C := by
   obtain ⟨M, hM, h⟩ := gaussWave_ibp heightFromStrip
-  refine ⟨5 * M * (7 / 2), by positivity, ?_⟩
+  refine ⟨5 * M * (43 / 8), by positivity, ?_⟩
   intro T hT a c ha hac m k b ht
   have hw := mul_le_mul_of_nonneg_left (h T hT a c ha hac m k b)
     (Real.sqrt_nonneg (heatTime k))
