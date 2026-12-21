@@ -24,10 +24,12 @@ theorem logCylinder_fundamental
   intro u
   obtain ⟨y,hy,hu⟩ := ZSpan.exist_unique_vadd_mem_fundamentalDomain b (P.symm u).2
   refine ⟨e.symm y, ?_, ?_⟩
-  · rw [logCylinder, Set.mem_preimage, ha, e.apply_symm_apply]
+  · change (P.symm (e.symm y +ᵥ u)).2 ∈ ZSpan.fundamentalDomain b
+    rw [ha, e.apply_symm_apply]
     exact hy
   intro g hg
-  rw [logCylinder, Set.mem_preimage, ha] at hg
+  change (P.symm (g +ᵥ u)).2 ∈ ZSpan.fundamentalDomain b at hg
+  rw [ha] at hg
   exact e.eq_symm_apply.mpr (hu (e g) hg)
 
 theorem cylinder_measure
@@ -36,14 +38,22 @@ theorem cylinder_measure
     ∃ ν : Measure (ι → ℝ), IsFiniteMeasure ν ∧
       MeasurePreserving P (volume.prod ν) (volume.restrict (logCylinder P S)) ∧
       ∃ c : NNReal, ν = c • (volume.restrict S) := by
-  let c₀ := Measure.addHaarScalarFactor volume (Measure.map P volume)
+  haveI : Measure.IsAddHaarMeasure (volume : Measure (ℝ × (ι → ℝ))) := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
+  haveI : Measure.IsAddHaarMeasure (volume : Measure (LogSpace r c)) := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
+  haveI : Measure.IsAddHaarMeasure (Measure.map P volume) :=
+    ContinuousLinearEquiv.isAddHaarMeasure_map P volume
+  let c₀ := Measure.addHaarScalarFactor (volume : Measure (LogSpace r c)) (Measure.map P volume)
   let μ : Measure (ι → ℝ) := volume.restrict S
   haveI : IsFiniteMeasure μ := ⟨by
     rw [show μ = volume.restrict S from rfl, Measure.restrict_apply_univ]
     exact hb.measure_lt_top⟩
   refine ⟨c₀ • μ, inferInstance, ⟨P.continuous.measurable, ?_⟩, c₀, rfl⟩
   have hp : (volume : Measure (LogSpace r c)) = c₀ • (Measure.map P volume) :=
-    Measure.isAddLeftInvariant_eq_smul _ _
+    Measure.isAddLeftInvariant_eq_smul (volume : Measure (LogSpace r c)) (Measure.map P volume)
   have hs : MeasurableSet (logCylinder P S) := hS.preimage P.symm.continuous.snd.measurable
   have he : P ⁻¹' logCylinder P S = Set.univ ×ˢ S := by
     ext z

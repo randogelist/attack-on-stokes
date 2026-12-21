@@ -11,16 +11,23 @@ variable {r c : ℕ}
 
 theorem integral_archShift (f : LogSpace r c → ℝ) :
     (∫ u, (2 : ℝ)^c * f (archShift u)) = ∫ z, f z := by
+  haveI : Measure.IsAddRightInvariant (volume : Measure (LogSpace r c)) := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
   let A := Prod.map (id : (Fin r → ℝ) → (Fin r → ℝ)) (fun v : Fin c → ℝ => (2 : ℝ) • v)
   let b : LogSpace r c := (fun _ => Real.log Real.pi / 2, fun _ => Real.log (2 * Real.pi))
   have hi : Function.Injective A := by
     intro x y he
-    refine Prod.ext (congrArg Prod.fst he) ?_
+    have hx := congrArg Prod.fst he
+    refine Prod.ext hx ?_
     have h : (2 : ℝ) • x.2 = (2 : ℝ) • y.2 := congrArg Prod.snd he
     funext i
     have hh : (2 : ℝ) * x.2 i = 2 * y.2 i := congrFun h i
     linarith only [hh]
-  have hc : Continuous A := continuous_fst.prodMk (continuous_const.smul continuous_snd)
+  have hc : Continuous A := by
+    have hc₂ : Continuous (fun x : LogSpace r c => (2 : ℝ) • x.2) :=
+      continuous_snd.const_smul (2 : ℝ)
+    exact continuous_fst.prodMk hc₂
   have he : MeasurableEmbedding A := hc.measurableEmbedding hi
   have hmap : Measure.map A volume =
       ENNReal.ofReal ((2 : ℝ)^c)⁻¹ • (volume : Measure (LogSpace r c)) := by
@@ -47,6 +54,9 @@ def orbitWeight (v : LogSpace r c) (x : ℝ) (u : LogSpace r c) : ℝ :=
 theorem orbit_integral (δ : ℝ) {N : ℕ} (hN : N ≠ 0)
     (v : LogSpace r c) (hv : weightedLog v = Real.log (N : ℝ) - δ / 2) (x : ℝ) :
     (∫ u, orbitWeight v x u) = logCell r c δ N x := by
+  haveI : Measure.IsAddRightInvariant (volume : Measure (LogSpace r c)) := by
+    rw [Measure.volume_eq_prod]
+    infer_instance
   let g (u : LogSpace r c) := (2 : ℝ)^c *
     (logWeight (archShift u) * Real.exp (x * logParameter δ N (archShift u)))
   have he (u : LogSpace r c) : orbitWeight v x u = g (u + v) := by
