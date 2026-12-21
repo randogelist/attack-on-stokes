@@ -208,6 +208,9 @@ theorem unified :
 
 end QQRHPrimeRootArithmetic.Compact
 
+#check QQRHPrimeRootArithmetic.PartB.Compact.lowTail
+#check QQRHPrimeRootArithmetic.Compact.partA
+#check QQRHPrimeRootArithmetic.Compact.partB
 #check QQRHPrimeRootArithmetic.Compact.partAB
 #check QQRHPrimeRootArithmetic.Compact.unified
 #print axioms QQRHPrimeRootArithmetic.Compact.unified

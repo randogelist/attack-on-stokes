@@ -71,3 +71,10 @@ log x ≤ 2N/3, y ≥ N and 0 < t ≤ N/63 give (log x − y)/(2t) ≤ −1/2.
 Hence the derivative is nonnegative. Integrating the bound 2T f′(x)
 gives at most 2T f(T) ≤ 2 exp(−N/8) and removes the wide-tail estimate
 from this branch. The rest of the window uses the existing bounds.
+
+## Proof-only run
+
+The separate target `qqrhReduce` takes a `qqrh-reduce-` request on Leaner 2.
+It requires the original cached imports, checks only `QQRHCompact.lean`
+and reports its combined axioms. A cache miss stops the job. This target
+does not call the measurement scripts or build any exporter.

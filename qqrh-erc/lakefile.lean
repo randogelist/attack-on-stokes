@@ -13,3 +13,11 @@ target qqrhERC pkg : Unit := do
       proc { cmd := "/bin/bash", args := #[(pkg.dir / "measure.sh").toString] }
       return ()
   return job
+
+/-- Check only the reduced proof against existing compiled imports. -/
+target qqrhReduce pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    buildAction (BuildTrace.nil "QQRH reductions") (pkg.buildDir / "qqrh-reduce.trace") do
+      proc { cmd := "/bin/bash", args := #[(pkg.dir / "check-reduction.sh").toString] }
+      return ()
+  return job
