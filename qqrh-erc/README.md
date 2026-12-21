@@ -18,6 +18,11 @@ The six files under `lean4export/` come unmodified from
 [leanprover/lean4export v4.33.0](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659)
 under the [Apache 2.0 license](lean4export/LICENSE).
 
+The standalone resolver selects the first directory for each top-level
+namespace. Part A and Part B both supply AngularMaster modules. The meter
+merges split directories through symlinks in its private checkout, rejects
+conflicting module files and leaves every original library unchanged.
+
 Each ERC includes one metadata line and every subsequent NDJSON record.
 The reader compares line and byte totals to a separate decompression,
 resolves names, counts grouped inductive declarations individually and

@@ -70,7 +70,9 @@ cp "$meter/count-four.sh" "$out/"
 # Obtain the exact project and dependency paths without adding the meter.
 export_path=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
 [[ -n "$export_path" ]] || fail "empty LEAN_PATH"
-export LEAN_PATH="$export_path"
+view=$(mktemp -d "$meter/.lake/erc-view.XXXXXXXX")
+perl "$meter/merge-imports.pl" "$view/lib" "$export_path"
+export LEAN_PATH="$view/lib:$export_path"
 printf 'LEAN_PATH=%s\n' "$LEAN_PATH" >> "$out/inputs.txt"
 
 for leaf in partAB unified; do

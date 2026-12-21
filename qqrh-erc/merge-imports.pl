@@ -1,0 +1,51 @@
+#!/usr/bin/perl
+# Lean's standalone resolver commits to the first directory for a top-level
+# namespace. Present split library trees as one view in the meter checkout.
+use strict;
+use warnings;
+use Cwd qw(abs_path);
+use File::Compare qw(compare);
+
+my ($dest, $path) = @ARGV;
+die "New view directory required\n" unless defined($path) && !-e $dest;
+my %seen;
+my @roots = grep { defined && !$seen{$_}++ } map { abs_path($_) }
+            grep { length && -d } split /:/, $path;
+die "No import roots\n" unless @roots;
+my ($dirs, $links) = (0, 0);
+sub merge_dirs {
+    my ($view, @src) = @_;
+    mkdir($view, 0700) or die "mkdir $view: $!";
+    ++$dirs;
+    my %tree;
+    for my $src (@src) {
+        opendir my $dh, $src or die "open $src: $!";
+        while (my $leaf = readdir $dh) {
+            next if $leaf eq "." || $leaf eq "..";
+            my $p = "$src/$leaf";
+            next unless -d $p || $leaf =~ /\.(?:olean(?:\.(?:private|server))?|ir|ilean|so)\z/;
+            push @{$tree{$leaf}}, $p;
+        }
+        closedir $dh;
+    }
+    for my $leaf (sort keys %tree) {
+        my ($first, @others) = @{$tree{$leaf}};
+        my $dst = "$view/$leaf";
+        if (@others && -d $first) {
+            die "Import directory conflict at $leaf\n" if grep { !-d } @others;
+            merge_dirs($dst, $first, @others);
+        } else {
+            for my $p (@others) {
+                die "Conflicting modules $first and $p\n" if -d $p || compare($first,$p) != 0;
+            }
+            symlink($first, $dst) or die "link $dst: $!";
+            ++$links;
+        }
+    }
+}
+merge_dirs($dest, @roots);
+for my $file (qw(QQRH_PartA/Combined QQRH_PartB/main AngularMaster/Chain
+                 AngularMaster/ZeroGeometry RHMaster/QQRHClosure RHRed/LocalCap)) {
+    die "Missing restored module $file\n" unless -s "$dest/$file.olean";
+}
+print "QQRH_ERC_VIEW roots=", scalar @roots, " directories=$dirs links=$links\n";
