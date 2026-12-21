@@ -484,183 +484,6 @@ lemma arrowBySymmetry {j : ℕ} {P} (D : Data P) {i : ℕ} z (h : i + j < D.m) :
 end Data
 
 
-section
--- Adapted from rh-red/RHRed/Projection.lean
-/-!
-The lattice count adapts Lib/ClassField/GreenbergWiles/ExtendCharacter.lean
-from the compact GRH proof by Levent Alpöge with Claude, copyright 2026
-Anthropic, PBC. See the compact project's NOTICE and LICENSE (Apache 2.0).
-We count the image of the averaging projection directly from its two blocks.
--/
-
-namespace RHRed.Projection
-
-open Polynomial in
-private lemma projCount {K V : Type} [Field K] [AddCommGroup V] [Module K V]
-    [Module.Finite K V] (p : Submodule K V) (f : Module.End K V) (hf : LinearMap.IsProj p f) :
-    Nat.card p = Nat.card K ^ (f.charpoly.rootMultiplicity 1) := by
-  have hz (n : ℕ) : ((X : Polynomial K) ^ n).rootMultiplicity 1 = 0 :=
-    rootMultiplicity_eq_zero (by simp [Polynomial.IsRoot])
-  rw [Module.natCard_eq_pow_finrank (K := K), hf.eq_conj_prodMap, LinearEquiv.charpoly_conj,
-    LinearMap.charpoly_prodMap, LinearMap.charpoly_zero,
-    show (LinearMap.id : p →ₗ[K] p) = 1 from rfl, LinearMap.charpoly_one, mul_comm,
-    ← map_one (Polynomial.C : K →+* Polynomial K),
-    rootMultiplicity_mul_X_sub_C_pow (pow_ne_zero _ (X_ne_zero (R := K))), hz, zero_add]
-
-open Module Nat Submodule AddSubgroup Fint Function LinearMap Matrix MonoidAlgebra Representation
-
-attribute [local simp] toMatrix_apply Matrix.sum_apply bot_inf_eq finrank_quotient_eq_of_le_torsion
-
-variable {B C : Type} [AddCommGroup B] [AddCommGroup C]
-
-set_option maxHeartbeats 0 in
-/-- Let a finite group Δ act on a finite set Z, a finitely generated abelian group C and a finite
-projective 𝔽_l[Δ]-module B (∑ gτg⁻¹ = 1). If an equivariant C → ℝ^Z has full rank and rank C ≤ #Z,
-then #Hom_Δ(C/torsion, B) = #Map_Δ(Z, B). -/
-lemma card_hom_lattice_eq_card_equivariant (l : ℕ) [NeZero l] [Module.Finite ℤ C] {Δ Z : Type}
-  [Group Δ] [Fintype Δ] [Finite
-  B] [MulAction Δ Z] [Fact l.Prime] {σ : Representation ℤ Δ B} {τ : B →+ B} (hτ : ∀ a, ∑ g, σ g (τ
-  (σ g⁻¹ a)) = a) [Module (ZMod l) B] {ρ} {Λ : Z → C →ₗ[ℤ] ℝ} (h : ∀ g z y, Λ z (ρ g⁻¹ y) = Λ (g •
-  z) y) (hi : LinearIndependent ℝ Λ) (hr : finrank ℤ C ≤ .card Z) : Nat.card {f : IntertwiningMap
-  ρ σ // torsion ℤ C ≤ ker f.1} = .card {F : Z → B // ∀ g z, F (g • z) = σ g (F z)} := by
-  let c := finBasis (ZMod l) B
-  let N g i j : ℤ := (c.repr (σ g (τ (c j))) i).val
-  let ρ' := ρ.quotient (torsion ..) fun g _ ↦ .imp (by simp_all [← map_smul])
-  have i := hi.of_comp (lcomp ℝ ℝ (mkQ _)) (v := fun z ↦ liftQ (torsion ℤ C) _ fun _ ⟨_, h⟩ ↦ by
-    simpa [Submonoid.smul_def] using congr(Λ z $h))
-  have := i.finite
-  have k {L ι} [AddCommGroup L] [Free ℤ L] [Module.Finite ℤ L] [Finite ι] (b :
-    Basis ι ℤ L) ρ : Nat.card (linHom ρ σ).invariants = .card _ ^ ((∑ g, (toMatrix b b (ρ
-    g⁻¹))ᵀ.kronecker (of (N g))).charpoly.map (algebraMap _ (ZMod l))).rootMultiplicity 1 := (by
-  let π := ((∑ g, ρ.linHom σ g) ∘ₗ .compRight ℤ τ.toIntLinearMap).toAddMonoidHom.toZModLinearMap l
-  rw [← charpoly_map, (?_ : map _ _ = _), π.charpoly_toMatrix (((Pi.basis fun _ ↦ c).reindex
-   (.sigmaEquivProd ..)).map (b.constr _))]
-  let P := AddSubgroup.toZModSubmodule l (linHom ρ σ).invariants.toAddSubgroup
-  refine projCount P π ⟨fun x g ↦ self_norm_apply (linHom ρ σ) g
-    (τ.toIntLinearMap ∘ₗ x), ?_⟩
-  intro x hx
-  have H := (mem_linHom_invariants_iff_isIntertwining (ρ := ρ) (σ := σ) x).mp hx
-  ext y
-  simp [π, H.isIntertwining, hτ]
-  aesop)
-  let γ := basisOfLinearIndependentOfCardEqFinrank' _ i (i.fintype_card_le_finrank.antisymm (by
-    simp_all [finrank_linearMap]))
-  rw [card_congr (.trans (.mk (fun ⟨f, h⟩ ↦ ⟨liftQ _ _ h, (linearMap_qext _ <| f.2 ·)⟩) (⟨·.comp ⟨_,
-    fun _ ↦ rfl⟩, le_comap_mkQ _ (ker _)⟩)) (invariantsEquivIntertwiningMap ρ' _).symm.toEquiv),
-    k (finBasis ..), ← (k (basis ..) (ofMulAction ..)).symm.trans (card_congr (((basis ..).constr
-    ℕ).symm.subtypeEquiv fun _ ↦ inv_surjective.forall.trans (by simp [MonoidAlgebra.lhom_ext'_iff,
-    LinearMap.ext_ring_iff, inv_apply_eq_iff])))]
-  congr 3
-  simp [← (Polynomial.map_injective _ (algebraMap _ ℝ).injective_int).eq_iff, ← charpoly_map]
-  convert ((∑ g, TensorProduct.map (lcomp ℝ ℝ (ρ' g⁻¹)) (toLin' (of (N g · ·)))).charpoly_toMatrix
-    (.tensorProduct (.ofEquivFun ((finBasis ..).constr ℝ).symm) (Pi.basisFun ..))).trans
-    (charpoly_toMatrix _ (γ.tensorProduct (Pi.basisFun ..))).symm <;> ext ⟨⟩ ⟨⟩ <;> simp [mul_comm,
-    basis, Finsupp.single_apply, eq_inv_smul_iff, eq_comm, show ∀ g z, (ρ' g⁻¹).lcomp ℝ ℝ (γ z) = γ
-    (g • z) by clear * - h; aesop]
-
-end RHRed.Projection
-end
-
-section
--- Adapted from rh-red/prime-root/RHRedPrimeRoot/Line.lean
-/-!
-The stabilizer calculation adapts Lib/Weil/Unramified/HeckeGL.lean from the
-compact GRH project by Levent Alpöge with Claude, copyright 2026 Anthropic,
-PBC, Apache 2.0. See the compact project's NOTICE and LICENSE.
-
-The action of GL on lines is already transitive. Transport that action
-through the equivalence between invertible matrices and linear automorphisms.
--/
-
-namespace RHRedPrimeRoot
-
-open Matrix Module Finset Projectivization
-universe u_1 u_5
-
-open scoped Classical
-
-theorem lineIndex {n : Type u_1} [Fintype n] {F : Type u_5}
-    [Field F] [Finite F] (i : n) {H : Subgroup (GL n F)}
-    (h : ∀ g, g ∈ H ↔ ∀ j ≠ i, g j i = 0) :
-    H.index = ∑ j ∈ range (Fintype.card n), Nat.card F ^ j := by
-  have : MulAction.IsPretransitive (LinearMap.GeneralLinearGroup F (n → F))
-      (Projectivization F (n → F)) := MulAction.isPretransitive_of_is_two_pretransitive
-  have : MulAction.IsPretransitive (GL n F) (Projectivization F (n → F)) := by
-    refine .of_smul_eq (GeneralLinearGroup.toLin (n := n) (R := F)).symm ?_
-    intro c x
-    obtain ⟨g, rfl⟩ := (GeneralLinearGroup.toLin (n := n) (R := F)).surjective c
-    rw [MulEquiv.symm_apply_apply]
-    rfl
-  exact (H.ext (by
-    simp [mk_eq_mk_iff', funext_iff, Units.smul_def, ite_eq_iff', forall_and]
-    grind)).substr ((MulAction.index_stabilizer_of_transitive (GL n F)
-      (Projectivization.mk F (Pi.single i 1) (by simp))).trans (card_of_finrank _ _ (finrank_pi _)))
-
-end RHRedPrimeRoot
-end
-
-section
--- Adapted from rh-red/RHRed/FactorialStep.lean
-/-!
-An exact substitute for Data.heightPerRow_le.
-The final lemma adapts New/Endgame/ShortAndEnough.lean, lines 48–71, in
-the compact project by Levent Alpöge with Claude, copyright 2026
-Anthropic, PBC. See the compact project's NOTICE and LICENSE (Apache 2.0).
-The factorial input is replaced by a one-step logarithm bound.
--/
-
-open Real
-
-namespace RHRed.FactorialStep
-
-private theorem log_step (x : ℝ) (hx : 0 < x) :
-    1 ≤ (x + 1 / 2) * (log (x + 1) - log x) := by
-  have he : 1 + 1 / x = (x + 1) / x := by field_simp <;> ring
-  have h := Real.le_log_one_add_of_nonneg (show (0 : ℝ) ≤ 1 / x by positivity)
-  rw [he, Real.log_div (show x + 1 ≠ 0 by positivity) hx.ne'] at h
-  calc
-    (1 : ℝ) = (x + 1 / 2) * (2 * (1 / x) / (1 / x + 2)) := by
-      field_simp <;> ring
-    _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
-
-/-- Retain the coefficient 1/2 of the logarithm in the original bound. -/
-theorem log_factorial_le (n : ℕ) (hn : 1 ≤ n) :
-    log n.factorial ≤ n * log n - n + (1 + log n / 2) := by
-  induction n, hn using Nat.le_induction with
-  | base => norm_num
-  | succ n hn ih =>
-    have hn' : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n from hn)
-    have hf : 0 < (n.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos n
-    rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ, Real.log_mul (show (n : ℝ) + 1 ≠ 0 by positivity) hf.ne']
-    linear_combination ih + log_step n hn'
-
-end RHRed.FactorialStep
-
-open Data Finset Module Parameters Submodule LevelPlaces.LevelForm
-variable {P : Parameters}
-
-theorem RHRed.FactorialStep.heightPerRow_le (D : Data P) : D.heightPerRow ≤ D.mainHeight - D.m * D.remainder + D.budget := by
-  set w := (∑ τ, (D.nominalWeight τ).log) / D.f
-  set G := (D.gProd * D.rootDisc / (2 * π)).log with hG
-  have fac := RHRed.FactorialStep.log_factorial_le D.a
-    (D.nat_le_of_hasLogBound : 1 ≤ D.a)
-  have excess : D.jetSize D.a - D.mainAsk ≤ D.a * (w + G) + (1 + log D.a / 2) := by
-    simp [jetSize, mainAsk, hG, bigOmega, log_div, log_mul, (HasLogBound.pos D).ne']
-    bound
-  -- the left side is `logLevelTarget`
-  have level : D.m * (w + G) - (G + 15 / 2 * D.logB) ≤
-    log D.N := by grind [D.log_N_mem_window.1, logLevelTarget]
-  calc D.heightPerRow = D.mainHeight - D.m * D.remainder + #_ *
-      (D.m * (D.jetSize D.a - D.mainAsk) - D.a * log D.N) := by
-        simp [heightPerRow, mainHeight, remainder]
-        ring
-    _ ≤ D.mainHeight - D.m * D.remainder + #D.tops * (D.m * (_ + (1 + log D.a / 2)) -
-        D.a * (_ - (G + _))) := by bound
-    -- `m a (w + G)` cancels
-    _ = _ + #D.tops * (D.m * (1 + log D.a / 2) + D.a * (G + 15 / 2 * D.logB)) := by ring
-    _ ≤ _ := add_le_add_right D.le_of_hasLogBound _
-end
-
 namespace QQRHGrid
 open Lean
 abbrev Renames := Std.HashMap Name Name
@@ -784,6 +607,45 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
+-- Proof-local contractions adapted from rh-red/prime-root/PrimeRootPacking.
+-- Retain all theorem types and universes. Share the transformed terms
+-- within each proof, with an independent cache for the next theorem.
+private partial def compactBody (e : Expr) : StateM (Std.HashMap Expr Expr) Expr := do
+  match e with
+  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
+  | _ =>
+    if let some v := (← get)[e]? then return v
+    let a ← e.traverseChildren compactBody
+    let r := match a with
+      | .mdata _ b => b
+      | .lam _ t b bi =>
+        match b with
+        | .app f (.bvar 0) =>
+          if !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1
+          else Expr.lam `_ t b bi
+        | _ => Expr.lam `_ t b bi
+      | .forallE _ t b bi => Expr.forallE `_ t b bi
+      | .letE _ t v b nd =>
+        if b == mkBVar 0 then v
+        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
+        else Expr.letE `_ t v b nd
+      | .app (.lam _ _ (.bvar 0) _) v => v
+      | _ => a
+    modify fun cache => cache.insert e r
+    return r
+
+/-- Only support closed imported theorem proofs. Each result gets a
+    fresh name and is kernel checked at the original, unmodified type. -/
+def compactSeed (src dst : Name) : CoreM (Name × Name) := do
+  let th ← proofAt (← getEnv) src
+  let start ← IO.monoMsNow
+  let value := (compactBody th.value).run' {}
+  if value.getUsedConstants.contains src then throwError "Self reference in compact {src}"
+  addDecl (.thmDecl { th with name := dst, value, all := [dst] })
+  let elapsed := (← IO.monoMsNow) - start
+  logInfo m!"QQRH_BODY proof={src} elapsed_ms={elapsed}"
+  return (src, dst)
+
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
 in dependency order. The steepness proof already uses the new gap directly.
@@ -801,9 +663,6 @@ def stage (env : Environment) (root : Name)
     seeds := seeds.insert ids[idx.toNat]!
     let th ← proofAt env src
     let fresh := Name.num `QQRHGrid.InputCheck swaps.size
-    let repl ← proofAt env dest
-    if repl.value.getUsedConstants.contains src then
-      throwError "Replacement proof calls its original theorem: {src}"
     let value := mkConst dest (th.levelParams.map Level.param)
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     swaps := swaps.insert src dest
@@ -842,12 +701,11 @@ def stage (env : Environment) (root : Name)
     names := names.insert n fresh
   let some staged := names[root]? | throwError "No change reached {root}"
   for (src, _) in changes do
-    unless names.contains src do throwError "Missed proof replacement {src}"
+    unless names.contains src do throwError "Missed grid lemma {src}"
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
   let rebuilt ← IO.monoMsNow
   logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
   logInfo m!"QQRH_MODULES filter_ms={filtered - start} kept={(scanMask.filter id).size} total={scanMask.size}"
-  logInfo m!"QQRH_REPLACEMENTS selected={swaps.size}"
   logInfo m!"QQRH_GRID redirected={names.size} structures={structures} examined={work.order.size}"
   return (staged, names)
 
@@ -1769,11 +1627,18 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
+  let s_lattice ← QQRHGrid.compactSeed ``IntegralPlace.exists_isLatticeLevel `QQRHGrid.Packed.lattice
+  let s_periods ← QQRHGrid.compactSeed ``stdExchange_of_periods `QQRHGrid.Packed.periods
+  let s_count ← QQRHGrid.compactSeed ``SplitPlaces.card_trivialised_of_isHigmanProjective `QQRHGrid.Packed.count
+  let s_coset ← QQRHGrid.compactSeed ``Data.cosetKernelSum_eq_fNatural `QQRHGrid.Packed.coset
+  let s_form ← QQRHGrid.compactSeed ``CMLattice.exists_formal_parameter `QQRHGrid.Packed.form
   let _ ← QQRHGrid.stage (← Lean.getEnv)
     ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
-      (``card_hom_lattice_eq_card_equivariant, ``RHRed.Projection.card_hom_lattice_eq_card_equivariant),
-      (``_root_.index_stabilizer_line, ``RHRedPrimeRoot.lineIndex),
-      (``Data.heightPerRow_le, ``RHRed.FactorialStep.heightPerRow_le),
+      s_lattice,
+      s_periods,
+      s_count,
+      s_coset,
+      s_form,
       (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),

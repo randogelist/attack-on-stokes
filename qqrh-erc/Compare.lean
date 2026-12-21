@@ -32,7 +32,9 @@ def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   let (mods, rest) := args.span (· != "--")
   let imports := mods.toArray.map fun m => { module := Syntax.decodeNameLit ("`" ++ m) |>.get! }
+  let beforeImport ← IO.monoMsNow
   let env ← importModules imports {}
+  let imported ← IO.monoMsNow
   if mods.contains "QQRHReduced" || mods.contains "QQRHCompact" then
     let candidate := if mods.contains "QQRHCompact" then `QQRHPrimeRootArithmetic.Compact else `QQRHPrimeRootArithmetic.Reduced
     for leaf in ["partA", "partAB", "unified"] do
@@ -50,8 +52,15 @@ def main (args : List String) : IO Unit := do
       | throw <| IO.userError "missing candidate Part B"
     unless a.type == b.type do throw <| IO.userError "different Part B statements"
     IO.eprintln "QQRH_SAME_TYPE partB"
+  let checked ← IO.monoMsNow
   let idx ← M.run env do
     initState env
     return (← get).recursorMap
+  let ready ← IO.monoMsNow
+  if mods.contains "QQRHCompact" then
+    IO.eprintln s!"QQRH_SETUP imports_ms={imported - beforeImport} types_ms={checked - imported} recursors_ms={ready - checked}"
   for s in rest.drop 1 do
+    let beforeRoot ← IO.monoMsNow
     measureOne env idx (Syntax.decodeNameLit ("`" ++ s) |>.get!)
+    if mods.contains "QQRHCompact" then
+      IO.eprintln s!"QQRH_ROOT_WALL theorem={s} including_cleanup_ms={(← IO.monoMsNow) - beforeRoot}"

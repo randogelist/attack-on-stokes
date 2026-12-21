@@ -82,6 +82,7 @@ Timings are individual observations and vary with worker load.
 | [r20](https://github.com/randogelist/test/actions/runs/50720926438/job/156512825950) | 94,445,611 | 1,155,332 | 150.791 | 259.129 |
 | [r21](https://github.com/randogelist/test/actions/runs/50721387974/job/156514308477) | 94,446,565 | 1,154,378 | 75.896 | 285.109 |
 | [r23](https://github.com/randogelist/test/actions/runs/50723003606/job/156519435094) | 94,442,868 | 1,158,075 | 0.059 | 198.703 |
+| [r24](https://github.com/randogelist/test/actions/runs/50723729451/job/156521729039) | 94,443,938 | 1,157,005 | 0.085 | 110.366 |
 
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
@@ -105,6 +106,14 @@ an averaging map. The line stabilizer uses the transitive general linear
 action. The row estimate uses a one-step bound for the logarithm of a
 factorial. Every substitution is checked against the source theorem and
 must reach the proof. Only a new one-root measurement determines savings.
+
+The r28 experiment works on five large theorem bodies from the r23
+profile. It standardizes private binder names and contracts identity
+applications, eta expansions and unused let bindings. All original types,
+universe parameters and the final invocation of Part A are retained.
+Lean checks each new body before its callers. The counter reports import,
+type comparison, recursor indexing and per-root wall time separately.
+These timings leave record accounting unchanged.
 
 The combined proof applies the cofinal implication to the Part B score
 witness. The implication uses the cofinal hypothesis alone. The shared
