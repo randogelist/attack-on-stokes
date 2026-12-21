@@ -47,7 +47,11 @@ tool="$view/tool"
 mkdir "$tool"
 cp lean4export/{Export.lean,Main.lean,lakefile.toml,lake-manifest.json,lean-toolchain,LICENSE} "$tool/"
 cp Compare.lean "$tool/"
-perl record-sink.pl <lean4export/Export.lean >"$tool/CountExport.lean"
+flags=()
+if [[ $binding == "QQRH_ERC_BINDING request=qqrh-erc-opt-b-ab-top-"* ]]; then
+  flags=(--profile)
+fi
+perl record-sink.pl "${flags[@]}" <lean4export/Export.lean >"$tool/CountExport.lean"
 cat >> "$tool/lakefile.toml" <<'TOML'
 
 [[lean_lib]]
@@ -83,9 +87,19 @@ if [[ $candidate == QQRHCompact ]]; then
   if [[ $mode == compact ]]; then
     roots=(QQRHPrimeRootArithmetic.Compact.unified "${roots[@]}")
   fi
-  LEAN_PATH="$view:$testpath" "$counter" QQRH_PartA.Combined QQRHCompact -- \
-    "${roots[@]}" | tee "$out/compare.log"
+  if ! LEAN_PATH="$view:$testpath" "$counter" QQRH_PartA.Combined QQRHCompact -- \
+      "${roots[@]}" 2>"$out/visit.log" | tee "$out/compare.log"; then
+    tail -n 25 "$out/visit.log" >&2
+    fail "compact count failed"
+  fi
+  sed '/^QQRH_COST /d' "$out/visit.log" >&2
   perl "$meter/compare.pl" "$out" "$mode" | tee "$out/deltas.log"
+  if (( ${#flags[@]} )); then
+    LC_ALL=C sort -k2,2nr "$out/visit.log" |
+      awk '/^QQRH_COST / { if (++n <= 8) print "QQRH_LARGEST", $2, $3
+        if (/QQRHPrimeRootArithmetic/ && ++q <= 12) print "QQRH_LOCAL", $2, $3
+      } END { if (!n) exit 1 }' | tee "$out/largest.log"
+  fi
   echo "QQRH_COMPARISON_COMPLETE roots=${#roots[@]} directory=$out"
   return 0
 fi

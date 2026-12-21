@@ -19,4 +19,12 @@ $s =~ s/^(partial def dumpExprAux .*?)^where$/
    my $block = $1; $block =~ s{\.mkObj \[}{discardObj [}g; $block . "where"
 /mse or die "expression visitor";
 die "Unhandled output" if $s =~ /IO\.println/;
+if (@ARGV && $ARGV[0] eq '--profile') {
+  # Measure the records added while emitting each theorem *after* dumpDeps.
+  # Keep just a Nat across dumpObj. Retaining a State would copy the tables.
+  $s =~ s/^(  \| \.thmInfo val => do\n    dumpDeps val.type\n    dumpDeps val.value\n)/$1    let priorRecords := (← get).records\n/m
+    or die "theorem start";
+  $s =~ s/^  \| \.quotInfo _ =>/    let added := (← get).records - priorRecords\n    if added ≥ 1000 then\n      IO.eprintln s!"QQRH_COST {added} {c}"\n  | .quotInfo _ =>/m
+    or die "theorem end";
+}
 print "-- Modified for QQRH record counting only. See lean4export\/LICENSE.\n", $s;

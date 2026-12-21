@@ -658,6 +658,61 @@ theorem rounding : TermRounding := by
   have hp' : Nat.Prime p := (Finset.mem_filter.mp hp).2
   exact (Enclosure.primeTracks _ (centerParam m h b) ht p hp'.two_le).accurate (scale_pos m)
 
+-- Each summand costs one unit. Reserve the unused index 1 for the main term.
+private theorem sampleCount (m : ℕ) :
+    1 + (fullPrimes m).card ≤ 2 ^ (4 * m ^ 2) := by
+  let X : ℕ := 2 ^ (4 * m ^ 2)
+  have sub : fullPrimes m ⊂ Finset.Icc 1 X := by
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      obtain ⟨hr, hprime⟩ := Finset.mem_filter.mp hp
+      exact Finset.mem_Icc.mpr ⟨hprime.pos, Nat.le_of_lt_succ (Finset.mem_range.mp hr)⟩
+    · intro hs
+      have h1 : 1 ∈ Finset.Icc 1 X :=
+        Finset.mem_Icc.mpr ⟨le_rfl, (by unfold X; positivity : 0 < X)⟩
+      exact Nat.not_prime_one (Finset.mem_filter.mp (hs h1)).2
+  have hc := Finset.card_lt_card sub
+  rw [Nat.card_Icc, Nat.add_sub_cancel] at hc
+  rw [Nat.add_comm]
+  exact hc
+
+private theorem scaleHalf (m : ℕ) :
+    (((scale m : ℤ) / 2 : ℤ) : ℝ) = (scale m : ℝ) / 2 := by
+  have hd : (2 : ℤ) ∣ (scale m : ℤ) := by
+    rw [scale, Nat.cast_pow, Nat.cast_ofNat]
+    exact dvd_pow_self _ (Nat.succ_ne_zero (4 * m ^ 2 + 5))
+  apply (eq_div_iff (by norm_num : (2:ℝ) ≠ 0)).2
+  exact_mod_cast Int.ediv_mul_cancel hd
+
+open Enclosure in
+theorem roundingError {m h : ℕ} (hm : 1024 ≤ m) (hh : h ∈ widths m) (b : Bool) :
+    |(sample m h b : ℝ) - (scale m : ℝ) * raw m h b| ≤ (scale m : ℝ) / 64 := by
+  let a := (rounded (scale m) (mainTerm (timeParam h) (centerParam m h b)) : ℝ) -
+    (scale m : ℝ) * exactMain m h b
+  let f := fun p : ℕ =>
+    (rounded (scale m) (primeTerm (timeParam h) (centerParam m h b) p) : ℝ) -
+      (scale m : ℝ) * exactPrime m h b p
+  obtain ⟨ha,hp⟩ := rounding m hm h hh b
+  have hf : |∑ p ∈ fullPrimes m, f p| ≤ ((fullPrimes m).card : ℝ) := calc
+    _ ≤ ∑ p ∈ fullPrimes m, |f p| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _p ∈ fullPrimes m, (1 : ℝ) := Finset.sum_le_sum fun p h => (hp p h).2
+    _ = _ := by simp
+  have eq : (sample m h b : ℝ) - (scale m : ℝ) * raw m h b =
+      a - ∑ p ∈ fullPrimes m, f p := by
+    simp only [sample, sampleOn, raw, a, f, Int.cast_sub, Int.cast_sum, scaleHalf,
+      Finset.sum_sub_distrib, ← Finset.mul_sum]
+    ring
+  rw [eq]
+  calc
+    _ ≤ |a| + |∑ p ∈ fullPrimes m, f p| := by
+      simpa only [sub_eq_add_neg, abs_neg] using
+        abs_add_le a (-(∑ p ∈ fullPrimes m, f p))
+    _ ≤ 1 + ((fullPrimes m).card : ℝ) := add_le_add ha.2 hf
+    _ ≤ (↑(2 ^ (4 * m ^ 2) : ℕ) : ℝ) := by exact_mod_cast sampleCount m
+    _ = _ := by
+      rw [show scale m = 2 ^ (4 * m ^ 2) * 64 from pow_add (2:ℕ) (4 * m ^ 2) 6, Nat.cast_mul,
+        Nat.cast_ofNat, mul_div_cancel_right₀ _ (by norm_num : (64:ℝ) ≠ 0)]
+
 -- Bernoulli with denominators cleared, using only natural arithmetic.
 private theorem bern (k n : ℕ) : (k + n) * k ^ n ≤ k * (k + 1) ^ n := by
   induction n with
@@ -721,7 +776,7 @@ theorem factor16 : PrimeRootFactor16 score := by
   intro h hh
   have hs : (0 : ℝ) < scale m := by exact_mod_cast scale_pos m
   have sample_lt (b : Bool) : (sample m h b).natAbs < 4 * scale m := by
-    have hd := rounding_le rounding hm hh b
+    have hd := roundingError hm hh b
     have he := mul_le_mul_of_nonneg_left (hN m ((le_max_left _ _).trans hq) h hh b) hs.le
     have ha := abs_add_le ((sample m h b : ℝ) - (scale m : ℝ) * raw m h b)
       ((scale m : ℝ) * raw m h b)

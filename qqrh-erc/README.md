@@ -147,3 +147,17 @@ cofinal slopes. The generic bundle is retained for compatibility.
 For factor 16 it suffices to show that the successor score vanishes.
 The integer threshold now uses Bernoulli directly at k(k+1), giving
 a factor of k+2 for k ≥ 2. At k=1 the required ratio is exactly 4.
+
+## Rounding and dependency costs
+
+For X = 2^(4m²), the primes through X form a proper subset of [1,X]
+because 1 is missing. This leaves one index for the main term.
+The aggregate rounding error is at most X = scale m / 64.
+The old scale m / 32 estimate needed a separate lower bound on m.
+
+An optional `qqrh-erc-opt-b-ab-top-` request uses the same one-root visitor.
+It samples the record counter after each theorem's dependencies and again
+after emission. Entries adding at least 1,000 records enter a worker-local
+log. The report lists up to eight largest entries overall and up to twelve
+in QQRH. Shared records are charged to the first visit, so these numbers
+depend on traversal order. Removing a proof can save fewer records.
