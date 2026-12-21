@@ -111,6 +111,30 @@ and [Fusion](../rh-red/prime-root/PrimeRootPacking/Fusion.lean).
 Lean checks every replacement. The original exporter and count
 controls remain in force.
 
+The [r33 check](https://github.com/randogelist/test/actions/runs/50727564308/job/156533865235)
+finished in 350.850 s, including 31.921 s for the scan and 64.791 s for
+reconstruction. The largest local effect was in stdExchange_of_periods,
+from 311,143 to 257,754 nodes.
+
+The r35 experiment combines the r26 lattice construction and r25 gap
+argument with the seven r31 choices. For each of those seven proofs and
+the three large imported proofs below, it tries only the previously
+winning substitution depth. It recomputes the original and new sizes,
+keeps the original if there is no local gain, and checks every change.
+The lattice block proof has no prior depth result, so it gets both trials.
+
+| Source in the r33 check | Local nodes removed | r35 action |
+| --- | ---: | --- |
+| stdExchange_of_periods | 53,389 | Narrow |
+| SplitPlaces.card_trivialised_of_isHigmanProjective | 10,154 | Wide |
+| CMLattice.exists_formal_parameter | 6,865 | Wide |
+| IntegralPlace.exists_isLatticeLevel | 1,113 | Use the r26 block proof |
+| Data.cosetKernelSum_eq_fNatural | 60 | Retain original |
+
+Those counts are local. Only a separate full-root measurement can show
+how much sharing survives in a combined proof. The r34 equality experiment
+remains [separately recoverable](https://github.com/randogelist/attack-on-stokes/commit/3691df161f9980e27599fab2c7a6b67f35ab0c07).
+
 ### Earlier experiments
 
 The [r25 grid proof](https://github.com/randogelist/test/actions/runs/50723468237/job/156520887790)

@@ -710,223 +710,123 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
--- Adapted from rh-red/RHRed/Rewrite.lean and
--- rh-red/prime-root/PrimeRootPacking/Fusion.lean. Apply both sets of
--- reductions during redirection. Also update owners of nested projections.
-namespace GridEq
-open Lean
+namespace SmallProof
 
-theorem chain.{u} {α : Sort u} {a b c d : α}
-    (h : a = b) (i : b = c) (j : c = d) : a = d :=
-  h.trans (i.trans j)
+private def reflProof : Expr → Bool
+  | .app (.app (.const n _) _) _ => n == ``Eq.refl
+  | _ => false
 
-theorem mapBoth.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w}
-    (f : α → β → γ) {x y : α} {a b : β} (p : x = y) (q : a = b) :
-    f x a = f y b :=
-  congr (congrArg f p) q
+-- Avoid expensive normalization of matrix and representation data. Only
+-- explicit reflexivity proofs permit these equality steps to disappear.
+private def trimEq (e : Expr) : Expr :=
+  match e with
+  | .app (.app (.app (.app (.app (.app (.const n _) _) _) _) _) h) k =>
+    if n == ``Eq.trans then
+      if reflProof h then k else if reflProof k then h else e
+    else e
+  | .app (.app (.app (.app (.const n _) _) _) h) v =>
+    if (n == ``Eq.mp || n == ``Eq.mpr) && reflProof h then v else e
+  | _ => e
 
-theorem mapLeft.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w}
-    (f : α → β → γ) {x y : α} (a : β) (p : x = y) : f x a = f y a :=
-  congrFun' (congrArg f p) a
+-- Two bounded beta/zeta trials adapted from PrimeRootPacking. The depth
+-- checks apply *after* child contraction so a new redex cannot recursively
+-- expand an increasingly large telescope. Keep binder names as supplied.
+private def fits (wide : Bool) (v b : Expr) : Bool :=
+  if wide then b.approxDepth ≤ 144 && (v.approxDepth ≤ 24 || !v.hasLooseBVars)
+  else b.approxDepth ≤ 64 && (v.approxDepth ≤ 8 || !v.hasLooseBVars)
 
-private def compactTrans (e : Expr) (us : List Level) : Expr := Id.run do
-  let a := e.getArg! 1 6
-  let b := e.getArg! 2 6
-  let c := e.getArg! 3 6
-  let h := e.getArg! 4 6
-  let k := e.appArg!
-  if a == b || h.isAppOfArity ``Eq.refl 2 then return k
-  if b == c || k.isAppOfArity ``Eq.refl 2 then return h
-  let α := e.getArg! 0 6
-  if a == c then return mkApp2 (mkConst ``Eq.refl us) α a
-  if k.isAppOfArity ``Eq.trans 6 then
-    return mkApp8 (mkConst ``chain us) α a b (k.getArg! 2 6) c h (k.getArg! 4 6) k.appArg!
-  if h.isAppOfArity ``Eq.trans 6 then
-    return mkApp8 (mkConst ``chain us) α a (h.getArg! 2 6) b c (h.getArg! 4 6) h.appArg! k
-  return e
-
-private def compactCongr (e : Expr) (us : List Level) (both : Bool) : Expr := Id.run do
-  let n := if both then 8 else 6
-  let h := e.appFn!.appArg!
-  unless h.isAppOfArity ``congrArg 6 do return e
-  let [u, _] := h.getAppFn.constLevels! | return e
-  let f := h.getArg! 4 6
-  let α := h.getArg! 0 6
-  let β := e.getArg! 0 n
-  let γ := e.getArg! 1 n
-  let x := h.getArg! 2 6
-  let y := h.getArg! 3 6
-  if both then
-    return mkApp10 (mkConst ``mapBoth (u :: us)) α β γ f x y
-      (e.getArg! 4 n) (e.getArg! 5 n) h.appArg! e.appArg!
-  return mkApp8 (mkConst ``mapLeft (u :: us)) α β γ f x y e.appArg! h.appArg!
-
-private def simplify (e : Expr) : Expr := Id.run do
-  let .app fn arg := e | return e
-  let .const name us := e.getAppFn | return e
-  if name == ``id && e.getAppNumArgs == 2 then return arg
-  if name == ``Eq.trans && e.getAppNumArgs == 6 then return compactTrans e us
-  if name == ``congr && e.getAppNumArgs == 8 then return compactCongr e us true
-  if name == ``congrFun' && e.getAppNumArgs == 6 then return compactCongr e us false
-  if name == ``Eq.symm && e.getAppNumArgs == 4 then
-    if arg.isAppOfArity ``Eq.symm 4 then return arg.appArg!
-    if arg.isAppOfArity ``Eq.refl 2 then return arg
-  if (name == ``Eq.mp || name == ``Eq.mpr) && e.getAppNumArgs == 4 then
-    let eq := fn.appArg!
-    let a := e.getArg! 0 4
-    let b := e.getArg! 1 4
-    if a == b || eq.isAppOfArity ``Eq.refl 2 then return arg
-    if eq.isAppOfArity ``propext 3 then
-      let rule := if name == ``Eq.mp then ``Iff.mp else ``Iff.mpr
-      return mkApp4 (mkConst rule) a b eq.appArg! arg
-  if e.getAppNumArgs == 2 then
-    if (name == ``of_eq_true && arg.isAppOfArity ``eq_true 2) ||
-        (name == ``of_eq_false && arg.isAppOfArity ``eq_false 2) then
-      return arg.appArg!
-  return e
-
-
-theorem transport.{u} {α : Sort u} {x y : α} (P : α → Prop) (h : x = y) (p : P x) : P y :=
-  h ▸ p
-
-theorem transportBack.{u} {α : Sort u} {x y : α} (P : α → Prop) (h : x = y) (p : P y) : P x :=
-  h.symm ▸ p
-
-theorem mapTrans.{u,v} {α : Sort u} {β : Sort v} {x y z : α} (f : α → β)
-    (h : x = y) (k : y = z) : f x = f z :=
-  congrArg f (h.trans k)
-
-theorem mapSymm.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β)
-    (h : x = y) : f y = f x :=
-  congrArg f h.symm
-
-theorem twice.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w} {x y : α}
-    (f : α → β) (g : β → γ) (h : x = y) : g (f x) = g (f y) :=
-  congrArg g (congrArg f h)
-
-theorem mapThen.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β) {z : β}
-    (h : x = y) (k : f y = z) : f x = z :=
-  (congrArg f h).trans k
-
-theorem thenMap.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β) {z : β}
-    (h : z = f x) (k : x = y) : z = f y :=
-  h.trans (congrArg f k)
-
-theorem leftInv.{u} {α : Sort u} {x y z : α} (h : y = x) (k : y = z) : x = z :=
-  h.symm.trans k
-
-theorem rightInv.{u} {α : Sort u} {x y z : α} (h : x = y) (k : z = y) : x = z :=
-  h.trans k.symm
-
-/-- A simplifier proof ending with reflexivity already contains a proof
-of the original equality. Recover it directly from the two congruences. -/
-private def closingEq (h : Expr) : Option Expr := do
-  if h.isAppOfArity ``mapLeft 8 then
-    guard ((h.getArg! 3 8).isAppOfArity ``Eq 1)
-    return h.appArg!
-  if h.isAppOfArity ``mapBoth 10 then
-    let eq := h.getArg! 3 10
-    guard (eq.isAppOfArity ``Eq 1)
-    return mkApp6 (mkConst ``rightInv eq.getAppFn.constLevels!) eq.appArg!
-      (h.getArg! 4 10) (h.getArg! 5 10) (h.getArg! 6 10) (h.getArg! 8 10) h.appArg!
-  if h.isAppOfArity ``congrArg 6 then
-    let eq := h.getArg! 4 6
-    guard (eq.isAppOfArity ``Eq 2)
-    return mkApp4 (mkConst ``Eq.symm eq.getAppFn.constLevels!) (h.getArg! 0 6)
-      (h.getArg! 2 6) (h.getArg! 3 6) h.appArg!
-  none
-
-/-- Eliminate repeated intermediate endpoints of transitivity and congruence.
-No type inference or unfolding is needed to recognize these patterns. -/
-def fuse (e : Expr) : Expr := Id.run do
-  let .app fn k := e | return e
-  let .const n us := e.getAppFn | return e
-  if n == ``congrArg && e.getAppNumArgs == 6 then
-    let f := fn.appArg!
-    if k.isAppOfArity ``Eq.trans 6 then
-      return mkApp8 (mkConst ``mapTrans us) (e.getArg! 0 6) (e.getArg! 1 6)
-        (e.getArg! 2 6) (k.getArg! 2 6) (e.getArg! 3 6) f (k.getArg! 4 6) k.appArg!
-    if k.isAppOfArity ``Eq.symm 4 then
-      return mkApp6 (mkConst ``mapSymm us) (e.getArg! 0 6) (e.getArg! 1 6)
-        (e.getArg! 3 6) (e.getArg! 2 6) f k.appArg!
-    if k.isAppOfArity ``congrArg 6 then
-      let [u, _] := k.getAppFn.constLevels! | return e
-      return mkApp8 (mkConst ``twice (u :: us)) (k.getArg! 0 6) (e.getArg! 0 6)
-        (e.getArg! 1 6) (k.getArg! 2 6) (k.getArg! 3 6) (k.getArg! 4 6) f k.appArg!
-  if (n == ``Eq.mp || n == ``Eq.mpr) && e.getAppNumArgs == 4 then
-    let h := fn.appArg!
-    if h.isAppOfArity ``congrArg 6 then
-      -- Eq.mp and Eq.mpr can move data as well as proofs. The transport
-      -- lemmas here only cover congruences of Prop-valued predicates.
-      unless h.getArg! 1 6 == mkSort .zero do return e
-      let [u, _] := h.getAppFn.constLevels! | return e
-      let rule := if n == ``Eq.mp then ``transport else ``transportBack
-      return mkApp6 (mkConst rule [u]) (h.getArg! 0 6) (h.getArg! 2 6) (h.getArg! 3 6)
-        (h.getArg! 4 6) h.appArg! k
-  if n == ``of_eq_true && e.getAppNumArgs == 2 && k.isAppOfArity ``eq_true 2 then
-    return k.appArg!
-  if n == ``Eq.trans && e.getAppNumArgs == 6 then
-    let h := fn.appArg!
-    if k.isAppOfArity ``eq_self 2 then
-      if let some p := closingEq h then
-        return mkApp2 (mkConst ``eq_true) (e.getArg! 1 6) p
-    if h.isAppOfArity ``congrArg 6 then
-      return mkApp8 (mkConst ``mapThen h.getAppFn.constLevels!) (h.getArg! 0 6)
-        (h.getArg! 1 6) (h.getArg! 2 6) (h.getArg! 3 6) (h.getArg! 4 6)
-        (e.getArg! 3 6) h.appArg! k
-    if k.isAppOfArity ``congrArg 6 then
-      return mkApp8 (mkConst ``thenMap k.getAppFn.constLevels!) (k.getArg! 0 6)
-        (k.getArg! 1 6) (k.getArg! 2 6) (k.getArg! 3 6) (k.getArg! 4 6)
-        (e.getArg! 1 6) h k.appArg!
-    if h.isAppOfArity ``Eq.symm 4 then
-      return mkApp6 (mkConst ``leftInv us) (e.getArg! 0 6) (e.getArg! 1 6)
-        (e.getArg! 2 6) (e.getArg! 3 6) h.appArg! k
-    if k.isAppOfArity ``Eq.symm 4 then
-      return mkApp6 (mkConst ``rightInv us) (e.getArg! 0 6) (e.getArg! 1 6)
-        (e.getArg! 2 6) (e.getArg! 3 6) h k.appArg!
-  return e
-
-
-private partial def visit (names : Renames) (e : Expr) :
+private partial def contract (mode : Nat) (e : Expr) :
     StateM (Std.HashMap Expr Expr) Expr := do
   match e with
-  | .const n us => return .const ((names[n]?).getD n) us
-  | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
+  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
   | _ =>
-    if let some r := (← get)[e]? then return r
-    let node ← e.traverseChildren (visit names)
-    let r := match node with
-      | .proj n i x => Expr.proj ((names[n]?).getD n) i x
-      | .mdata _ x => x
-      | .app .. => fuse (simplify node)
-      | _ => node
+    if let some v := (← get)[e]? then return v
+    let a ← e.traverseChildren (contract mode)
+    let r := match a with
+      | .mdata _ b => b
+      | .letE n t v b _ =>
+        if mode == 0 then Expr.letE n t v b false
+        else if b == mkBVar 0 then v
+        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
+        else if fits (mode == 2) v b then b.instantiate1 v
+        else Expr.letE n t v b false
+      | .app (.lam _ _ b _) v =>
+        if mode != 0 && fits (mode == 2) v b then b.instantiate1 v else a
+      | .lam _ _ (.app f (.bvar 0)) _ =>
+        if mode != 0 && !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1 else a
+      | _ => if mode == 0 then a else trimEq a
     modify fun cache => cache.insert e r
     return r
 
-def redirectProof (names : Renames) (src fresh : Name) (body : Expr) : CoreM Expr := do
-  unless src == ``Data.exists_isTriangle ||
-      (#[27, 68, 84, 90, 139, 151, 171, 178] : Array Nat).contains names.size do
-    return Bridge.redirect names body
+
+/-- Local comparison only. Stop counting as soon as the candidate
+    cannot beat the current selection. The full root is metered separately. -/
+private def weight (e : Expr) (limit : Nat) : IO Nat := do
+  let size ← IO.mkRef 0
+  e.forEach' fun _ => do
+    let n ← size.get
+    if n ≥ limit then return false
+    size.set (n + 1)
+    return decide (n + 1 < limit)
+  size.get
+
+/-- Use the successful r31 bounds by source name. The grid and
+    three imported proofs are selected independently of stage numbering. -/
+private def trials (src : Name) : List Nat :=
+  if src == `Data.exists_isTriangle then [2] else
+  if src == `Data.exists_besselSystem then [2] else
+  if src == `Data.instIsAdmissibleEFilling then [2] else
+  if src == `Data.endPeriod_mem then [1] else
+  if src == `Data.hasRoute_succ then [2] else
+  if src == `Data.unfoldStage_even then [2] else
+  if src == `Data.exists_isAdmissibleComb_unfolding then [1] else
+  if src == `stdExchange_of_periods then [1] else
+  if src == `SplitPlaces.card_trivialised_of_isHigmanProjective then [2] else
+  if src == `CMLattice.exists_formal_parameter then [2] else
+  if src == ``IntegralPlace.latticeLevelByBlocks then [1, 2] else []
+
+def choose (src fresh : Name) (value : Expr) : CoreM Expr := do
+  let modes := trials src
+  if modes.isEmpty then return value
   let start ← IO.monoMsNow
-  let folded := (visit names body).run' {}
+  let base : Expr := (contract 0 value).run' {}
+  let original ← weight base 400001
+  if original > 400000 then return value
+  let mut best := value
+  let mut cost := original
+  let mut chosen := 0
+  for mode in modes do
+    let candidate : Expr := (contract mode base).run' {}
+    let count ← weight candidate cost
+    if count < cost then
+      best := candidate
+      cost := count
+      chosen := mode
   let elapsed := (← IO.monoMsNow) - start
-  logInfo m!"QQRH_EQ stage={fresh} src={src} elapsed_ms={elapsed}"
-  return folded
+  logInfo m!"QQRH_LOCAL_CHOICE stage={fresh} src={src} mode={chosen} before={original} after={cost} elapsed_ms={elapsed}"
+  if chosen == 0 then return value
+  return ShareCommon.shareCommon' best
 
 /-- Fold the concrete block proof once, before the graph is built. -/
 def lattice : CoreM Name := do
   let th ← proofAt (← getEnv) ``IntegralPlace.latticeLevelByBlocks
   let fresh := `QQRHGrid.latticeFolded
-  let start ← IO.monoMsNow
-  let value := (visit {} th.value).run' {}
+  let value ← choose th.name fresh th.value
   if value == th.value then return th.name
   if value.getUsedConstants.contains th.name then throwError "Lattice proof retained its source"
   addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
-  let elapsed := (← IO.monoMsNow) - start
-  logInfo m!"QQRH_EQ stage={fresh} src={th.name} elapsed_ms={elapsed}"
   return fresh
 
-end GridEq
+/-- A smaller local proof is still checked at its original imported type. -/
+def importedChoice (src fresh : Name) : CoreM (Array (Name × Name)) := do
+  let th ← proofAt (← getEnv) src
+  let value ← choose src fresh th.value
+  if value == th.value then return #[]
+  if value.getUsedConstants.contains src then throwError "Self reference in compact {src}"
+  addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+  return #[(src, fresh)]
+
+end SmallProof
 
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
@@ -971,8 +871,9 @@ def stage (env : Environment) (root : Name)
     match env.find? n with
     | some (.thmInfo th) =>
       let type := Bridge.redirect names th.type
-      let value ← GridEq.redirectProof names n fresh th.value
+      let value := Bridge.redirect names th.value
       if type == th.type && value == th.value then continue
+      let value ← SmallProof.choose n fresh value
       addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
     | some (.defnInfo d) =>
       let type := Bridge.redirect names d.type
@@ -1914,15 +1815,19 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
-  let blocks ← QQRHGrid.GridEq.lattice
+  let mut chosen : Array (Lean.Name × Lean.Name) := #[]
+  chosen := chosen ++ (← QQRHGrid.SmallProof.importedChoice ``stdExchange_of_periods `QQRHGrid.Packed.periods)
+  chosen := chosen ++ (← QQRHGrid.SmallProof.importedChoice ``SplitPlaces.card_trivialised_of_isHigmanProjective `QQRHGrid.Packed.count)
+  chosen := chosen ++ (← QQRHGrid.SmallProof.importedChoice ``CMLattice.exists_formal_parameter `QQRHGrid.Packed.form)
+  let blocks ← QQRHGrid.SmallProof.lattice
   let _ ← QQRHGrid.stage (← Lean.getEnv)
-    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
+    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget (chosen ++ #[
       (``IntegralPlace.exists_isLatticeLevel, blocks),
       (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
       (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
-      (``Data.exists_isSteep, ``Data.steepByRank)]
+      (``Data.exists_isSteep, ``Data.steepByRank)])
   pure ()
 
 /-- The score on just the successor suffices for the cofinal comparison. -/
