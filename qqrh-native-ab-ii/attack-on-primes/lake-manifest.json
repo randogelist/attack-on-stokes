@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "NativeMathlib433",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../../LeanCutout/NativeMathlib/Mathlib433"
+    }
+  ],
+  "name": "AttackOnPrimes",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

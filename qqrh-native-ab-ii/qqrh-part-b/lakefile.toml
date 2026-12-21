@@ -1,0 +1,38 @@
+name = "QQRHPartBCandidate"
+defaultTargets = ["QQRH_PartB"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "AttackOnPrimes"
+path = "../attack-on-primes"
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[lean_lib]]
+name = "CX_this"
+
+[[lean_lib]]
+name = "QQRHMassXi"
+roots = ["AWPIRH.XiCore"]
+
+[[lean_lib]]
+name = "HVRResolvent"
+roots = ["RiemannHypothesis.ComplexAnalysis.MellinGrowth", "RiemannHypothesis.Xi.ThetaKernelMellinGrowth"]
+
+[[lean_lib]]
+name = "QQRHMassGeometry"
+roots = ["AngularMaster.ZeroGeometry"]
+
+[[lean_lib]]
+name = "QQRHMassHeight"
+roots = ["AngularMaster.ThetaKernelExplicitBound", "AngularMaster.ZeroFreeSeed"]
+
+[[lean_lib]]
+name = "QQRH_PartB"
+globs = ["QQRH_PartB.+"]

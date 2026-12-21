@@ -1,0 +1,54 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "QQRHPartBCandidate",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../qqrh-part-b"
+    },
+    {
+      "type": "path",
+      "name": "AttackOnPrimes",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../attack-on-primes"
+    },
+    {
+      "type": "path",
+      "name": "NativeMathlib433",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../../LeanCutout/NativeMathlib/Mathlib433"
+    },
+    {
+      "type": "path",
+      "name": "RHRed",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../rh-red"
+    },
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../GRH"
+    }
+  ],
+  "name": "QQRHPartA",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

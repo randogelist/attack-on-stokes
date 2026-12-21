@@ -1,0 +1,19 @@
+name = "QQRHPartA"
+defaultTargets = ["QQRH_PartA"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "QQRHPartBCandidate"
+path = "../qqrh-part-b"
+
+[[lean_lib]]
+name = "QQRHPartAAngular"
+roots = ["AngularMaster.QQRHGeometry", "RHMaster.QQRHClosure"]
+
+[[lean_lib]]
+name = "QQRH_PartA"
+globs = ["QQRH_PartA.+"]

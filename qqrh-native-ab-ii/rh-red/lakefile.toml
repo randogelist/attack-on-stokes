@@ -1,0 +1,34 @@
+name = "RHRed"
+defaultTargets = ["RHRed"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "GRH"
+path = "../GRH"
+
+[[lean_lib]]
+name = "DonorPsiCenter"
+
+[[lean_lib]]
+name = "Development"
+globs = ["Development.+"]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000 }
+
+[[lean_lib]]
+name = "RemoteAHVRSources"
+roots = ["DonorReciprocalBase", "DonorReciprocal", "RHNative.CompactPrimeError"]
+leanOptions = { linter.all = false }
+
+[[lean_lib]]
+name = "RHCriterion"
+
+[[lean_lib]]
+name = "RHInterchange"
+
+[[lean_lib]]
+name = "RHRed"
+globs = ["RHRed.+"]

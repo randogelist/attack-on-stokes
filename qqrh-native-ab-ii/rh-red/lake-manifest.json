@@ -1,0 +1,27 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../GRH"
+    },
+    {
+      "type": "path",
+      "name": "NativeMathlib433",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../../LeanCutout/NativeMathlib/Mathlib433"
+    }
+  ],
+  "name": "RHRed",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
