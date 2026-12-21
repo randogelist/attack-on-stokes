@@ -14,7 +14,9 @@ request, run, toolchain and printed axiom list. The consumer looks for
 this module only when CI selects slot 02 as a donor. A matching
 `QQRH_LEAF_RESTORED` and `QQRH_LEAF_REUSED` pair identifies the producer.
 On a miss it checks only the compact module. A missing dependency stops
-the job. The meter compares the types of all four endpoints and checks
+the job. Leaner 1 retains a private tool package for each distinct set of meter
+inputs and profile mode. Lake checks compatibility on every use.
+The meter compares the types of all four endpoints and checks
 its counts against the pinned exporter on two small theorems.
 
 ## Cached proof check on Leaner 2
@@ -71,7 +73,7 @@ from the operator's PowerShell preview. Proof time includes one leaf
 check and its axiom report. Traversal time excludes imports and cleanup.
 Timings are individual observations and vary with worker load.
 
-| Revision | In-memory records | Saved from r8 | Proof (s) | Traversal (s) |
+| Revision | In-memory records | Saved from r8 | Leaf check or reuse (s) | Traversal (s) |
 | --- | ---: | ---: | ---: | ---: |
 | [r8](https://github.com/randogelist/attack-on-stokes/blob/7acb8e558631d6c8ef3a751779225a256824a511/qqrh-erc/QQRHCompact.lean) | 95,600,943 | 0 | — | 133.23 |
 | [r11](https://github.com/randogelist/attack-on-stokes/blob/ec6ef9e69323cff92c431c5bc668a26ce206865d/qqrh-erc/QQRHCompact.lean) | 95,584,410 | 16,533 | 12.944 | 126.954 |
@@ -79,6 +81,22 @@ Timings are individual observations and vary with worker load.
 | [r13](https://github.com/randogelist/attack-on-stokes/blob/b03861ec1a14dd4d409ca490a123677ffd95dc3a/qqrh-erc/QQRHCompact.lean) | 95,579,817 | 21,126 | 12.529 | 136.286 |
 | [r20](https://github.com/randogelist/test/actions/runs/50720926438/job/156512825950) | 94,445,611 | 1,155,332 | 150.791 | 259.129 |
 | [r21](https://github.com/randogelist/test/actions/runs/50721387974/job/156514308477) | 94,446,565 | 1,154,378 | 75.896 | 285.109 |
+| [r23](https://github.com/randogelist/test/actions/runs/50723003606/job/156519435094) | 94,442,868 | 1,158,075 | 0.059 | 198.703 |
+
+Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
+from Leaner 2. That accounts for the 59 ms leaf step. The standalone
+tools took 9.275 s and the full measurement action took 280.631 s.
+The count-only visitor uses a single lookup per primitive and reserves
+space for the root expression table. The two exporter controls returned
+348 and 1,138 records. Runtime varies with load and includes profiling at r23.
+
+The largest r23 theorem contribution was `IntegralPlace.exists_isLatticeLevel`
+at 305,160 records, followed by `stdExchange_of_periods` at 266,916.
+The r26 experiment substitutes the block proof from
+[Trials/LatticeLevel](../rh-red/prime-root/RHRedPrimeRoot/Trials/LatticeLevel.lean)
+on the r23 baseline. The same pass checks the old type and rebuilds
+affected callers for the lattice and the five grid changes. Contributions
+include shared terms and do not predict the final reduction exactly.
 
 The combined proof applies the cofinal implication to the Part B score
 witness. The implication uses the cofinal hypothesis alone. The shared

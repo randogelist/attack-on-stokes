@@ -74,6 +74,40 @@ name = "qqrhCount"
 root = "Compare"
 supportInterpreter = true
 TOML
+# A private tool package survives the CI checkout. Lake still checks the
+# native outputs before each use. Never retain the math imports in it.
+if [[ $slot == 01 && $mode == compact-ab ]]; then
+  cache_home=$HOME/.qqrh-meter-4.33.0
+  mkdir -p -m 700 -- "$cache_home"
+  [[ -d $cache_home && ! -L $cache_home && -O $cache_home &&
+     $(stat -c %a "$cache_home") == 700 ]] || fail "unsafe private meter path"
+  # Read existing source object IDs. Compare the full generated inputs too.
+  tool_ids=$(git -C "$meter" rev-parse HEAD:qqrh-erc/lean4export HEAD:qqrh-erc/record-sink.pl HEAD:qqrh-erc/Compare.lean HEAD:qqrh-erc/compare.sh)
+  mapfile -t parts <<<"$tool_ids"
+  [[ ${#parts[@]} == 4 ]] || fail "missing meter input"
+  for k in "${parts[@]}"; do [[ $k =~ ^[0-9a-f]{40}$ ]] || fail "invalid meter input"; done
+  key=$(IFS=-; echo "${parts[*]}")
+  keep="$cache_home/$key-${#flags[@]}"
+  if [[ ! -e $keep && ! -L $keep ]]; then
+    stage=$(mktemp -d "$cache_home/.new.XXXXXXXX")
+    cp -- "$tool"/* "$stage/"
+    mv -Tn -- "$stage" "$keep"
+    [[ ! -e $stage ]] || fail "overlapping meter creation"
+    echo "QQRH_TOOL_PACKAGE new"
+  else
+    echo "QQRH_TOOL_PACKAGE existing"
+  fi
+  [[ -d $keep && ! -L $keep && -O $keep && $(stat -c %a "$keep") == 700 ]] ||
+    fail "unsafe private meter package"
+  for f in "$tool"/*; do
+    dest="$keep/${f##*/}"
+    [[ -f $dest && ! -L $dest && -O $dest ]] && cmp -s -- "$f" "$dest" ||
+      fail "meter input differs: ${f##*/}"
+  done
+  [[ ! -L $keep/.lake && ( ! -e $keep/.lake || -O $keep/.lake ) ]] ||
+    fail "unsafe meter output path"
+  tool=$keep
+fi
 cd "$tool"
 if "$lake" --no-cache --offline --no-build build lean4export qqrhCount >"$out/tool-restore.log" 2>&1; then
   echo 'QQRH_METER_RESTORED lean4export qqrhCount'
