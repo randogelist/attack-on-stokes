@@ -1,0 +1,75 @@
+#!/bin/bash
+# Sourced only after measure.sh validates the slot, immutable input trees
+# and a cache-only restore of the original Combined module.
+set -euo pipefail
+
+prior='QQRH_ERC_BINDING request=qqrh-erc-10cdb554b8-e02-r3 slot=02 source=10cdb554b8aaa1f92421d16eaea323d36cdc5dfb run=50701465858 attempt=1'
+for receipt in "$HOME"/QQRH_ERC.????????/inputs.txt; do
+  [[ -f "$receipt" ]] && grep -Fqx -- "$prior" "$receipt" || continue
+  old=$(dirname "$receipt")
+  for leaf in partAB unified; do
+    if [[ -s "$old/$leaf.counts" && -d "$old/$leaf" ]]; then
+      grep '^QQRH_ERC_RESULT ' "$old/$leaf.counts" | tee -a "$out/reference.log"
+    else
+      echo "QQRH_REFERENCE incomplete=$leaf"
+    fi
+  done
+done
+
+export_path=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
+[[ -n "$export_path" ]] || fail "empty LEAN_PATH"
+view=$(mktemp -d "$meter/.lake/compare.XXXXXXXX")
+perl "$meter/merge-imports.pl" "$view/lib" "$export_path"
+# The first path is absolute. Resolve relative Lake paths from the original cwd.
+export_path=$(perl -MCwd=abs_path -e 'print join ":", map { abs_path($_) } grep { length && -d } split /:/, $ARGV[0]' "$export_path")
+testpath="$view/lib:$export_path"
+
+# Exactly one new mathematical leaf. No dependency builder is available here.
+cd "$meter"
+start=$(date +%s%3N)
+LEAN_PATH="$testpath" "$LEAN_SYSROOT/bin/lean" --tstack=400000 -o "$view/QQRHReduced.olean" QQRHReduced.lean 2>&1 | tee "$out/leaf.log"
+[[ -s "$view/QQRHReduced.olean" ]] || fail "no reduced module"
+echo "QQRH_LEAF module=QQRHReduced elapsed_ms=$(( $(date +%s%3N) - start ))" | tee -a "$out/leaf.log"
+
+# Isolated, offline tool package with no mathematical dependencies.
+tool="$view/tool"
+mkdir "$tool"
+cp lean4export/{Export.lean,Main.lean,lakefile.toml,lake-manifest.json,lean-toolchain,LICENSE} "$tool/"
+cp Compare.lean "$tool/"
+perl record-sink.pl <lean4export/Export.lean >"$tool/CountExport.lean"
+cat >> "$tool/lakefile.toml" <<'TOML'
+
+[[lean_lib]]
+name = "CountExport"
+
+[[lean_exe]]
+name = "qqrhCount"
+root = "Compare"
+supportInterpreter = true
+TOML
+cd "$tool"
+if ! "$lake" --no-cache --offline build lean4export qqrhCount >"$out/tool.log" 2>&1; then
+  tail -n 40 "$out/tool.log" >&2
+  fail "counter build failed"
+fi
+counter="$tool/.lake/build/bin/qqrhCount"
+reference="$tool/.lake/build/bin/lean4export"
+# Two real single-theorem streams and a repeated selector after a different root.
+"$counter" Init -- funext Nat.add_comm funext >"$out/control.log"
+for thm in funext Nat.add_comm; do
+  n=$("$reference" Init -- "$thm" | wc -l)
+  [[ $n -gt 1 ]] || fail "empty fixture $thm"
+  expected=1
+  if [[ $thm == funext ]]; then expected=2; fi
+  [[ $(grep -Fc "QQRH_COUNT theorem=$thm records=$n " "$out/control.log") == "$expected" ]] ||
+    { cat "$out/control.log"; fail "fixture $thm expected $n"; }
+  echo "QQRH_CONTROL theorem=$thm exporter=$n counter=$n repetitions=$expected"
+done
+
+# Import both leaf modules, but start a new export state for each selector.
+# Swap order across the two pairs to reduce bias from cold file access.
+LEAN_PATH="$view:$testpath" "$counter" QQRH_PartA.Combined QQRHReduced -- \
+  QQRHPrimeRootArithmetic.{PartA,Reduced}.unified \
+  QQRHPrimeRootArithmetic.{Reduced,PartA}.partAB | tee "$out/compare.log"
+perl "$meter/compare.pl" "$out" | tee "$out/deltas.log"
+echo "QQRH_COMPARISON_COMPLETE roots=4 directory=$out"

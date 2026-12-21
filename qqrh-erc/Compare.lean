@@ -1,0 +1,43 @@
+import CountExport
+open Lean
+
+/- Only the environment and immutable recursor index are shared. -/
+def measureOne (env : Environment) (idx : NameMap NameSet) (root : Name) : IO Unit := do
+  let some (.thmInfo _) := env.find? root
+    | throw <| IO.userError s!"not a theorem: {root}"
+  let start ← IO.monoMsNow
+  M.run env do
+    modify fun st => { st with recursorMap := idx, noMDataExprs := {} }
+    dumpMetadata
+    dumpConstant root
+    let st ← get
+    let names := st.visitedNames.size - 1
+    let levels := st.visitedLevels.size - 1
+    let exprs := st.visitedExprs.size
+    unless st.visitedConstants.contains root && st.visitedNames.contains root &&
+           st.records == 1 + names + levels + exprs + st.declarations do
+      throw <| IO.userError s!"record accounting failed for {root}"
+    let ms := (← IO.monoMsNow) - start
+    let axs := String.intercalate "," (st.seenAxioms.toList.map toString)
+    IO.println s!"QQRH_COUNT theorem={root} records={st.records} names={names} levels={levels} exprs={exprs} declaration_records={st.declarations} traversal_ms={ms} axioms=#[{axs}]"
+    (← IO.getStdout).flush
+
+def main (args : List String) : IO Unit := do
+  initSearchPath (← findSysroot)
+  let (mods, rest) := args.span (· != "--")
+  let imports := mods.toArray.map fun m => { module := Syntax.decodeNameLit ("`" ++ m) |>.get! }
+  let env ← importModules imports {}
+  if mods.contains "QQRHReduced" then
+    for leaf in ["partA", "partAB", "unified"] do
+      let a := Name.str `QQRHPrimeRootArithmetic.PartA leaf
+      let b := Name.str `QQRHPrimeRootArithmetic.Reduced leaf
+      let some (.thmInfo old) := env.find? a | throw <| IO.userError s!"missing {a}"
+      let some (.thmInfo newThm) := env.find? b | throw <| IO.userError s!"missing {b}"
+      unless old.type == newThm.type do
+        throw <| IO.userError s!"different statements for {leaf}"
+      IO.eprintln s!"QQRH_SAME_TYPE {leaf}"
+  let idx ← M.run env do
+    initState env
+    return (← get).recursorMap
+  for s in rest.drop 1 do
+    measureOne env idx (Syntax.decodeNameLit ("`" ++ s) |>.get!)

@@ -36,3 +36,28 @@ lines. Four GNU wc workers count disjoint sets of parts in parallel.
 The reader checks the decompressed records in their original order.
 The prepared parts and count-four.sh remain together for future recounts.
 Only counts, identities and diagnostics enter the job log.
+
+## Cached comparison
+
+On the same assigned slot, a request with prefix `qqrh-erc-opt-` selects
+`compare.sh` after the cache-only restore. A miss stops the job. The only
+new proof module is `QQRHReduced.lean`. It reuses the original Part B theorem
+and its separate cap-based RH result to obtain cofinal slopes. Part A uses
+one slope at each candidate zero on the right. The original independent
+cap-to-wedge proof and its audit stay available in the baseline package.
+The candidate prints the axiom set of the combined theorem once.
+
+The private comparison tool builds offline from the pinned exporter.
+`record-sink.pl` counts at the three output sites and skips expression JSON
+construction. It preserves the visitor, metadata stripping, declaration
+grouping and default options. The worker checks single-root line counts
+for funext and Nat.add_comm against the original tool and repeats funext.
+It also compares any completed counts saved by the prior r3 request.
+
+The four large counts are computed in memory, without producing export
+files or byte sizes. The tool checks both theorem types and the generic
+implication before walking their dependencies. Each traversal starts with
+fresh tables and one metadata record. Only the environment and recursor
+index are shared. Traversal time excludes import and teardown. Leaf time
+includes Lean startup and the one combined axiom report. It is not a
+full build time or a direct benchmark of the original 24-report audit.

@@ -33,7 +33,7 @@ LeanCutout 29e1bd520e93b8bf93355931b32d2cca39d8818b
 attack-on-primes 891e980f3e8bc5cfaa59d380ad7621d7658683c6
 qqrh-part-a 7245ebb454ee6c640c9d1d9134922d53b6f88c99
 qqrh-part-b e4150d0c473d087791b4346962d2e047363fec71
-rh-red d5a9ff588d230b7b685893d18d6b95bb1355916d
+rh-red 790bd60cf75be1b14a6ea7e2b9c76c5f6521dbfa
 INPUTS
 out=$(mktemp -d "$HOME/QQRH_ERC.XXXXXXXX")
 trap 'echo "QQRH_ERC_STOP line=$LINENO diagnostics=$out" >&2' ERR
@@ -49,6 +49,10 @@ if ! "$lake" --no-cache --offline --no-build build "+$module:leanArts" >"$out/re
 fi
 [[ -s .lake/build/lib/lean/QQRH_PartA/Combined.olean ]] || fail "no restored Combined.olean"
 echo "QQRH_ERC_RESTORED $module"
+if [[ $binding == "QQRH_ERC_BINDING request=qqrh-erc-opt-"* ]]; then
+  source "$meter/compare.sh"
+  exit 0
+fi
 if [[ ! -x "$exporter" ]]; then
   exporter=/usr/local/bin/leanexport-4.33.0
 fi
