@@ -493,7 +493,8 @@ def supported (env : Environment) (d : InductiveVal) : Bool := Id.run do
   if d.isUnsafe || d.isRec || d.numNested != 0 || d.all != [d.name] ||
       d.ctors.length != 1 then return false
   let some i := env.getModuleIdxFor? d.name | return (`RHRedPrimeRoot).isPrefixOf d.name
-  let m := env.header.moduleNames[i.toNat]!
+  let some modInfo := env.header.modules[i.toNat]? | return false
+  let m := modInfo.module
   return (`New).isPrefixOf m || (`Lib).isPrefixOf m || (`RHNative).isPrefixOf m ||
     (`RHRedPrimeRoot).isPrefixOf m
 
@@ -519,14 +520,19 @@ def rebuild (env : Environment) (names : Renames) (d : InductiveVal)
 
 end Bridge
 
--- Read just the constants and projection owners. No term-size table is needed.
+-- Core's compiled fold deduplicates all constants. Collect projection
+-- owners separately: the fold visits a projection's operand but ignores
+-- its owner. The projection scan must also traverse nested projections.
 private def references (e : Expr) : IO (Array Name) := do
-  let deps ← IO.mkRef ({} : Std.HashSet Name)
-  e.forEachWhere (fun t => t.isConst || t.isProj) fun t => do
-    match t with
-    | .const n _ | .proj n _ _ => deps.modify (·.insert n)
-    | _ => pure ()
-  return (← deps.get).toArray
+  let constNames := e.getUsedConstants
+  if (e.find? Expr.isProj).isNone then return constNames
+  let owners ← IO.mkRef ({} : Std.HashSet Name)
+  e.forEachWhere Expr.isProj fun t => do
+    if let .proj n _ _ := t then owners.modify (·.insert n)
+  let mut result := constNames
+  for n in (← owners.get).toArray do
+    if !constNames.contains n then result := result.push n
+  return result
 
 private def summarize (env : Environment) (ci : ConstantInfo) : IO Entry := do
   let mut deps ← references ci.type
@@ -540,7 +546,27 @@ private def summarize (env : Environment) (ci : ConstantInfo) : IO Entry := do
           if n != d.name && !deps.contains n then deps := deps.push n
   return ⟨deps⟩
 
-def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat) : IO Result := do
+/-- A declaration from an imported module can only refer to a grid
+    lemma if its module defines or transitively imports that lemma.
+    A missing or forward module edge keeps the entire affected branch.
+    Local declarations, including the new grid lemmas, are always scanned. -/
+private def gridCallers (env : Environment) (ids : Array Name) (seeds : NameHashSet) :
+    Array Bool := Id.run do
+  let mods := env.header.moduleData
+  if mods.size != ids.size then return Array.replicate ids.size true
+  let mut known : NameHashSet := {}
+  let mut live := seeds
+  let mut scanMask := #[]
+  for i in [:mods.size] do
+    let n := ids[i]!
+    if (mods[i]!).imports.any (fun im => !known.contains im.module || live.contains im.module) then
+      live := live.insert n
+    known := known.insert n
+    scanMask := scanMask.push (live.contains n)
+  return scanMask
+
+def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat)
+    (scanMask : Array Bool) : IO Result := do
   let mut graph := cache
   let mut reached : NameHashSet := {}
   let mut order := #[]
@@ -556,6 +582,7 @@ def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule :
     -- No earlier module can mention a declaration in the grid modules.
     if let some idx := env.getModuleIdxFor? n then
       if idx.toNat < firstModule then continue
+      unless (scanMask[idx.toNat]?).getD true do continue
     let mut row := graph[n]?
     if row.isNone then
       let some ci := env.find? n | throw (IO.userError s!"Missing declaration {n}")
@@ -580,10 +607,13 @@ def stage (env : Environment) (root : Name)
     (changes : Array (Name × Name)) : CoreM (Name × Renames) := do
   let mut swaps : Renames := {}
   let mut graph : Graph := {}
-  let mut cutoff := env.header.moduleNames.size
+  let ids := env.header.moduleNames
+  let mut cutoff := ids.size
+  let mut seeds : NameHashSet := {}
   for (src, dest) in changes do
     let some idx := env.getModuleIdxFor? src | throwError "Unimported input {src}"
     cutoff := min cutoff idx.toNat
+    seeds := seeds.insert ids[idx.toNat]!
     let th ← proofAt env src
     let fresh := Name.num `QQRHGrid.InputCheck swaps.size
     let value := mkConst dest (th.levelParams.map Level.param)
@@ -591,7 +621,9 @@ def stage (env : Environment) (root : Name)
     swaps := swaps.insert src dest
     graph := graph.insert src ⟨#[dest]⟩
   let start ← IO.monoMsNow
-  let work ← scanClosure env root graph cutoff
+  let scanMask := gridCallers env ids seeds
+  let filtered ← IO.monoMsNow
+  let work ← scanClosure env root graph cutoff scanMask
   let scanned ← IO.monoMsNow
   let mut names : Renames := {}
   let mut structures : Nat := 0
@@ -626,6 +658,7 @@ def stage (env : Environment) (root : Name)
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
   let rebuilt ← IO.monoMsNow
   logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
+  logInfo m!"QQRH_MODULES filter_ms={filtered - start} kept={(scanMask.filter id).size} total={scanMask.size}"
   logInfo m!"QQRH_GRID redirected={names.size} structures={structures} examined={work.order.size}"
   return (staged, names)
 
