@@ -84,6 +84,34 @@ Timings are individual observations and vary with worker load.
 | [r23](https://github.com/randogelist/test/actions/runs/50723003606/job/156519435094) | 94,442,868 | 1,158,075 | 0.059 | 198.703 |
 | [r24](https://github.com/randogelist/test/actions/runs/50723729451/job/156521729039) | 94,443,938 | 1,157,005 | 0.085 | 110.366 |
 | [r25](https://github.com/randogelist/test/actions/runs/50723968635/job/156522475169) | 94,435,237 | 1,165,706 | 0.077 | 239.496 |
+| [r26](https://github.com/randogelist/test/actions/runs/50724546592/job/156524305814) | 94,404,085 | 1,196,858 | 0.241 | 1394.253 |
+
+On 21 December 2026, the [r26 block lattice proof](https://github.com/randogelist/attack-on-stokes/commit/33c1eebe5a94ca5240da01ab495dda45c35b3df0)
+saved 38,783 records relative to its r23 base and 31,152 relative to
+the previous best, r25. Leaner 1 restored the exact checked leaf from
+Leaner 2 and reported 1,362,374 names, 13,563 levels, 92,823,773
+expressions, 204,374 declaration records and one metadata row.
+The two controls agreed at 348 and 1,138. The full action took
+1,901.788 s. Traversal was slower than r25. The cause is undetermined.
+
+### Experiments after the lattice change
+
+The [r31 proof check](https://github.com/randogelist/test/actions/runs/50726707772/job/156531196481)
+found smaller local bodies in seven grid theorems. Together their
+local counts fell by 53,644 nodes. Shared subterms can change that
+difference in either direction when the whole theorem is measured.
+
+The r34 candidate combines the r25 gap proof with r26's block lattice
+proof and uses the r26 cost profile. It composes equality chains and
+congruences inside the lattice proof and eight costly grid stages.
+The grid pass performs both name redirection and simplification in
+one traversal. It keeps projection owners aligned with the rebuilt
+structures. The rules come from [Rewrite](../rh-red/RHRed/Rewrite.lean)
+and [Fusion](../rh-red/prime-root/PrimeRootPacking/Fusion.lean).
+Lean checks every replacement. The original exporter and count
+controls remain in force.
+
+### Earlier experiments
 
 The [r25 grid proof](https://github.com/randogelist/test/actions/runs/50723468237/job/156520887790)
 saved 7,631 records over r23. It checks parity once for the common

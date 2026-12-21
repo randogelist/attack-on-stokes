@@ -6,10 +6,6 @@ import RHMaster.QQRHClosure
 import PrimeRootInfinitude
 
 
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK imports ms={stamp}"
-
 /- The following five replacements are the project's grid lemmas.
    Only their callers are specialized, using the checked substitution
    stage of rh-red/prime-root/PrimeRootPacking.lean and its Bridge. -/
@@ -507,6 +503,90 @@ lemma arrowBySymmetry {j : ℕ} {P} (D : Data P) {i : ℕ} z (h : i + j < D.m) :
 end Data
 
 
+section
+/-!
+Experimental replacement for `IntegralPlace.exists_isLatticeLevel`.
+The ordinary PrimeRoot endpoint does not import this module.
+
+Adapted from New/Filling/StandardLevel.lean of the compact GRH proof by
+Levent Alpöge with Claude, copyright 2026 Anthropic, PBC. Apache 2.0.
+See the compact project's NOTICE and LICENSE.
+
+Separate the exceptional two-dimensional plane from the orthonormal part
+before multiplying the Gram matrices. Carry integrality through the three
+factors of the floor basis without expanding the entries of their product.
+-/
+
+open Filter Fintype Level MatMul Matrix MeasureTheory NNReal Place Pointwise SemilocalField Sum
+  Topology MeasureTheory.Measure
+
+attribute [local simp] HyperbolicBasis.floorBasis Finset.mul_sum IsIntMatrix mul_mem
+  IntegralPlace.data_mem flatChart IsStarStable.star_mem Size.HasMatSize Size.vecsOfSize
+  ascConv funext_iff inclMatrix intVectors ite_mem mul_add mul_assoc sub_mem sum_mem
+
+variable {ι : Type} {𝔰 : Shape} [Fintype ι] {m : ℕ}
+variable {A : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] {g : Aˣ}
+
+set_option maxHeartbeats 0 in
+/-- At a finite place, for self-conjugate N in R and a self-conjugate unit g of A lying in R,
+and |κ| = |ι| + 2m + 1, the form in the lattice basis has a lattice level
+`IntegralPlace.IsLatticeLevel` of modulus g. -/
+lemma IntegralPlace.latticeLevelByBlocks {N} [IsHermUnit (latMiddleGram 𝔰 N).splitGram] (hN :
+  N ∈ R ∧ star N = N) (hg : g.1 ∈ R ∧ star g.1 = g) (hm : 𝔰.k = card ι + 2 * m + 1) : ∃ F :
+  Level ι (latMiddleGram 𝔰 N) m, P.IsLatticeLevel F ∧ F.g = g := by
+  obtain ⟨⟨c, hc, e⟩, u, f⟩ := P.isAdelic.exists_norm_neg_one, isUnimodular_latMiddleGram 𝔰 hN,
+    (equivOfCardEq (by simp +arith [hm]) : SplitIndex m ι ≃ {i // 𝔰.k₀ ≠ i})
+  let E := inclMatrix A (![inl 𝔰.k₀, inr ()] ⊕ᵥ (inl <| f ·)) * @fromBlocks _ (SplitIndex m ι) _
+    (SplitIndex m ι) A !![-1, -N * P.τ; 0, 1] 0 0 (fromBlocks 1 (fromCols 0 (P.τ • 1))
+    (fromRows 0 (c • 1)) (fromBlocks 1 0 0 ((-star P.τ * c) • 1)))
+  have hE : IsIntMatrix R E := .mul (by simp) (by simp [*])
+  have restricted : (latMiddleGram 𝔰 N).submatrix
+      (![inl 𝔰.k₀, inr ()] ⊕ᵥ (inl <| f ·)) (![inl 𝔰.k₀, inr ()] ⊕ᵥ (inl <| f ·)) =
+      fromBlocks !![0, -1; -1, -N] 0 0 (1 : Matrix (SplitIndex m ι) (SplitIndex m ι) A) := by
+    simp [entrywise, latMiddleGram, diagonal, (f _).2.symm, Subtype.val_inj] <;> grind
+  let F : HyperbolicBasis ι (latMiddleGram 𝔰 N) m := ⟨E, by
+    rw [gram_mul, gram_inclMatrix, restricted]
+    simp [entrywise] <;> grind, by lia, by grind [md_det_eq_one, u.2]⟩
+  have floorInt : IsIntMatrix R (F.floorBasis 𝔰.top) := by
+    rw [HyperbolicBasis.floorBasis]
+    exact .mul (.mul (by simp) (by simp [F, hE _, diagonal])) (by simp)
+  let l := 𝔰.besselFrame 𝔰.top; let x : 𝔰.BesselIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
+  let J := (latMiddleGram 𝔰 N).splitGram; let φ p :=
+    F.floorBasis 𝔰.top *ᵥ flatChart (hyperbolicGram _ 1) (P.skewUnitMul (J l l)) p
+  obtain ⟨t, hx⟩ : (∀ p, φ p 𝔰.z = p.1.1) ∧ star x ᵥ* J = Pi.single l 1 ∧ x l = 0 :=
+    by simp +zetaDelta [entrywise, splitGram, latMiddleGram, diagonal]
+  have M := measurable_unitary_of_coe (f := fun p ↦
+    U.of IsHermUnit.isUnit _ (exists_eichler_orbitPoint_eq (e := φ p) hx).1) (by fun_prop)
+  have C := isClosed_of_entries_eq_one (J := J) (mem_floorGroup (l := 𝔰.n))
+  have w := MeasurableEmbedding.subtype_coe C.measurableSet
+  let ν : Measure besselH := .inv (haarMeasure ⟨⟨_, unitaryLevel_open_compact.2.inv.preimage_val
+    C⟩, 1, by simp [unitaryLevel_open_compact.1.preimage_val.interior_eq]⟩)
+  have n := (w.map_apply ν (unitaryLevel R 1 J)).trans ((inv_apply ..).trans haarMeasure_self)
+  refine ⟨.mk F _ _ g _ _ _ (neZero_measureH := ⟨(by simp [·] at n)⟩) ⟨(ae_map_iff M.aemeasurable
+    measurableSet_floorGroup).2 (.of_forall fun _ ↦ (exists_eichler_orbitPoint_eq hx).2.1 fun i
+    k ↦ by simp [φ, ← mulVec_mulVec]; exact Finset.sum_eq_zero (by simp; grind [floorOf])),
+    (Measure.map_map (by fun_prop) M).trans (.trans (Measure.map_congr
+    ((quasiMeasurePreserving_fst.ae (quasiMeasurePreserving_fst.ae ae_isUnit)).mono fun p k ↦
+    (exists_eichler_orbitPoint_eq hx).2.2 ?_ (by simpa [t])))
+    (Measure.map_map (g := mulVec _) (by fun_prop) (by fun_prop)).symm)⟩ ⟨w.ae_map_iff.2 (by simp),
+    fun s k ↦ (mconv_dirac ..).trans ((w.2.measurePreserving _).of_semiconj
+    (measurePreserving_mul_right ν ⟨s, k⟩) (by tauto) (by fun_prop)).2, fun y ↦ by
+    simp_rw [← n, w.map_apply]; exact measure_le_of_div_mem fun x ⟨v, b, c⟩ ↦ ⟨x, fun k ⟨w, e, f⟩ ↦
+      mem_unitaryLevel_of_besselU_mul (mul_mem e ((besselS_le_normalizer_besselU
+      (mem_unitriGroup_of_mem_floorGroup (k / x).2) _).1 (inv_mem b))) (k / x).2 (by
+      simpa [div_eq_mul_inv] using div_mem f c)⟩⟩ hg.2 ⟨intVectors_open_compact_vol.1, by simp,
+    intVectors_open_compact_vol.2.1.closure⟩ ⟨unitaryLevel_open_compact.2,
+    unitaryLevel_open_compact.1.mul_left.measurableSet⟩, ⟨⟨u.splitGram, hE, hg⟩, ⟨.trans (by
+    simp [intVectors_open_compact_vol, -intVectors]) ((measure_mono (s := (intUnits ×ˢ intVectors R
+    _) ×ˢ {b | b.1 ∈ R}) ?_).trans (le_map_apply M.aemeasurable _)), by tauto⟩, x, hx⟩, rfl⟩
+  · dsimp; erw [star_mulVec_dotProduct, mulVec_mulVec, mulVec_mulVec, F.gram_floorBasis,
+      form_flatChart] <;> simp +zetaDelta [k]
+  rintro ⟨⟨_, w⟩, b⟩ ⟨⟨⟨d, v, r, rfl⟩, y⟩, a⟩
+  refine (fun c : ∀ i, φ ((v, w), b) i ∈ R ↦ u.splitGram.mem_unitaryLevel ?_ ?_) (floorInt.mulVec
+    ?_) <;> simp (maxDischargeDepth := 19) [-sum_sum_type, entrywise, vecMulVec_apply, add_mem,
+    vecMul, x, u.splitGram.isIntMatrix _, F, hE _, J, y _, a.out, *]
+end
+
 namespace QQRHGrid
 open Lean
 abbrev Renames := Std.HashMap Name Name
@@ -630,94 +710,223 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
-namespace SmallProof
+-- Adapted from rh-red/RHRed/Rewrite.lean and
+-- rh-red/prime-root/PrimeRootPacking/Fusion.lean. Apply both sets of
+-- reductions during redirection. Also update owners of nested projections.
+namespace GridEq
+open Lean
 
-private def reflProof : Expr → Bool
-  | .app (.app (.const n _) _) _ => n == ``Eq.refl
-  | _ => false
+theorem chain.{u} {α : Sort u} {a b c d : α}
+    (h : a = b) (i : b = c) (j : c = d) : a = d :=
+  h.trans (i.trans j)
 
--- Avoid expensive normalization of matrix and representation data. Only
--- explicit reflexivity proofs permit these equality steps to disappear.
-private def trimEq (e : Expr) : Expr :=
-  match e with
-  | .app (.app (.app (.app (.app (.app (.const n _) _) _) _) _) h) k =>
-    if n == ``Eq.trans then
-      if reflProof h then k else if reflProof k then h else e
-    else e
-  | .app (.app (.app (.app (.const n _) _) _) h) v =>
-    if (n == ``Eq.mp || n == ``Eq.mpr) && reflProof h then v else e
-  | _ => e
+theorem mapBoth.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w}
+    (f : α → β → γ) {x y : α} {a b : β} (p : x = y) (q : a = b) :
+    f x a = f y b :=
+  congr (congrArg f p) q
 
--- Two bounded beta/zeta trials adapted from PrimeRootPacking. The depth
--- checks apply *after* child contraction so a new redex cannot recursively
--- expand an increasingly large telescope. Keep binder names as supplied.
-private def fits (wide : Bool) (v b : Expr) : Bool :=
-  if wide then b.approxDepth ≤ 144 && (v.approxDepth ≤ 24 || !v.hasLooseBVars)
-  else b.approxDepth ≤ 64 && (v.approxDepth ≤ 8 || !v.hasLooseBVars)
+theorem mapLeft.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w}
+    (f : α → β → γ) {x y : α} (a : β) (p : x = y) : f x a = f y a :=
+  congrFun' (congrArg f p) a
 
-private partial def contract (mode : Nat) (e : Expr) :
+private def compactTrans (e : Expr) (us : List Level) : Expr := Id.run do
+  let a := e.getArg! 1 6
+  let b := e.getArg! 2 6
+  let c := e.getArg! 3 6
+  let h := e.getArg! 4 6
+  let k := e.appArg!
+  if a == b || h.isAppOfArity ``Eq.refl 2 then return k
+  if b == c || k.isAppOfArity ``Eq.refl 2 then return h
+  let α := e.getArg! 0 6
+  if a == c then return mkApp2 (mkConst ``Eq.refl us) α a
+  if k.isAppOfArity ``Eq.trans 6 then
+    return mkApp8 (mkConst ``chain us) α a b (k.getArg! 2 6) c h (k.getArg! 4 6) k.appArg!
+  if h.isAppOfArity ``Eq.trans 6 then
+    return mkApp8 (mkConst ``chain us) α a (h.getArg! 2 6) b c (h.getArg! 4 6) h.appArg! k
+  return e
+
+private def compactCongr (e : Expr) (us : List Level) (both : Bool) : Expr := Id.run do
+  let n := if both then 8 else 6
+  let h := e.appFn!.appArg!
+  unless h.isAppOfArity ``congrArg 6 do return e
+  let [u, _] := h.getAppFn.constLevels! | return e
+  let f := h.getArg! 4 6
+  let α := h.getArg! 0 6
+  let β := e.getArg! 0 n
+  let γ := e.getArg! 1 n
+  let x := h.getArg! 2 6
+  let y := h.getArg! 3 6
+  if both then
+    return mkApp10 (mkConst ``mapBoth (u :: us)) α β γ f x y
+      (e.getArg! 4 n) (e.getArg! 5 n) h.appArg! e.appArg!
+  return mkApp8 (mkConst ``mapLeft (u :: us)) α β γ f x y e.appArg! h.appArg!
+
+private def simplify (e : Expr) : Expr := Id.run do
+  let .app fn arg := e | return e
+  let .const name us := e.getAppFn | return e
+  if name == ``id && e.getAppNumArgs == 2 then return arg
+  if name == ``Eq.trans && e.getAppNumArgs == 6 then return compactTrans e us
+  if name == ``congr && e.getAppNumArgs == 8 then return compactCongr e us true
+  if name == ``congrFun' && e.getAppNumArgs == 6 then return compactCongr e us false
+  if name == ``Eq.symm && e.getAppNumArgs == 4 then
+    if arg.isAppOfArity ``Eq.symm 4 then return arg.appArg!
+    if arg.isAppOfArity ``Eq.refl 2 then return arg
+  if (name == ``Eq.mp || name == ``Eq.mpr) && e.getAppNumArgs == 4 then
+    let eq := fn.appArg!
+    let a := e.getArg! 0 4
+    let b := e.getArg! 1 4
+    if a == b || eq.isAppOfArity ``Eq.refl 2 then return arg
+    if eq.isAppOfArity ``propext 3 then
+      let rule := if name == ``Eq.mp then ``Iff.mp else ``Iff.mpr
+      return mkApp4 (mkConst rule) a b eq.appArg! arg
+  if e.getAppNumArgs == 2 then
+    if (name == ``of_eq_true && arg.isAppOfArity ``eq_true 2) ||
+        (name == ``of_eq_false && arg.isAppOfArity ``eq_false 2) then
+      return arg.appArg!
+  return e
+
+
+theorem transport.{u} {α : Sort u} {x y : α} (P : α → Prop) (h : x = y) (p : P x) : P y :=
+  h ▸ p
+
+theorem transportBack.{u} {α : Sort u} {x y : α} (P : α → Prop) (h : x = y) (p : P y) : P x :=
+  h.symm ▸ p
+
+theorem mapTrans.{u,v} {α : Sort u} {β : Sort v} {x y z : α} (f : α → β)
+    (h : x = y) (k : y = z) : f x = f z :=
+  congrArg f (h.trans k)
+
+theorem mapSymm.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β)
+    (h : x = y) : f y = f x :=
+  congrArg f h.symm
+
+theorem twice.{u,v,w} {α : Sort u} {β : Sort v} {γ : Sort w} {x y : α}
+    (f : α → β) (g : β → γ) (h : x = y) : g (f x) = g (f y) :=
+  congrArg g (congrArg f h)
+
+theorem mapThen.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β) {z : β}
+    (h : x = y) (k : f y = z) : f x = z :=
+  (congrArg f h).trans k
+
+theorem thenMap.{u,v} {α : Sort u} {β : Sort v} {x y : α} (f : α → β) {z : β}
+    (h : z = f x) (k : x = y) : z = f y :=
+  h.trans (congrArg f k)
+
+theorem leftInv.{u} {α : Sort u} {x y z : α} (h : y = x) (k : y = z) : x = z :=
+  h.symm.trans k
+
+theorem rightInv.{u} {α : Sort u} {x y z : α} (h : x = y) (k : z = y) : x = z :=
+  h.trans k.symm
+
+/-- A simplifier proof ending with reflexivity already contains a proof
+of the original equality. Recover it directly from the two congruences. -/
+private def closingEq (h : Expr) : Option Expr := do
+  if h.isAppOfArity ``mapLeft 8 then
+    guard ((h.getArg! 3 8).isAppOfArity ``Eq 1)
+    return h.appArg!
+  if h.isAppOfArity ``mapBoth 10 then
+    let eq := h.getArg! 3 10
+    guard (eq.isAppOfArity ``Eq 1)
+    return mkApp6 (mkConst ``rightInv eq.getAppFn.constLevels!) eq.appArg!
+      (h.getArg! 4 10) (h.getArg! 5 10) (h.getArg! 6 10) (h.getArg! 8 10) h.appArg!
+  if h.isAppOfArity ``congrArg 6 then
+    let eq := h.getArg! 4 6
+    guard (eq.isAppOfArity ``Eq 2)
+    return mkApp4 (mkConst ``Eq.symm eq.getAppFn.constLevels!) (h.getArg! 0 6)
+      (h.getArg! 2 6) (h.getArg! 3 6) h.appArg!
+  none
+
+/-- Eliminate repeated intermediate endpoints of transitivity and congruence.
+No type inference or unfolding is needed to recognize these patterns. -/
+def fuse (e : Expr) : Expr := Id.run do
+  let .app fn k := e | return e
+  let .const n us := e.getAppFn | return e
+  if n == ``congrArg && e.getAppNumArgs == 6 then
+    let f := fn.appArg!
+    if k.isAppOfArity ``Eq.trans 6 then
+      return mkApp8 (mkConst ``mapTrans us) (e.getArg! 0 6) (e.getArg! 1 6)
+        (e.getArg! 2 6) (k.getArg! 2 6) (e.getArg! 3 6) f (k.getArg! 4 6) k.appArg!
+    if k.isAppOfArity ``Eq.symm 4 then
+      return mkApp6 (mkConst ``mapSymm us) (e.getArg! 0 6) (e.getArg! 1 6)
+        (e.getArg! 3 6) (e.getArg! 2 6) f k.appArg!
+    if k.isAppOfArity ``congrArg 6 then
+      let [u, _] := k.getAppFn.constLevels! | return e
+      return mkApp8 (mkConst ``twice (u :: us)) (k.getArg! 0 6) (e.getArg! 0 6)
+        (e.getArg! 1 6) (k.getArg! 2 6) (k.getArg! 3 6) (k.getArg! 4 6) f k.appArg!
+  if (n == ``Eq.mp || n == ``Eq.mpr) && e.getAppNumArgs == 4 then
+    let h := fn.appArg!
+    if h.isAppOfArity ``congrArg 6 then
+      -- Eq.mp and Eq.mpr can move data as well as proofs. The transport
+      -- lemmas here only cover congruences of Prop-valued predicates.
+      unless h.getArg! 1 6 == mkSort .zero do return e
+      let [u, _] := h.getAppFn.constLevels! | return e
+      let rule := if n == ``Eq.mp then ``transport else ``transportBack
+      return mkApp6 (mkConst rule [u]) (h.getArg! 0 6) (h.getArg! 2 6) (h.getArg! 3 6)
+        (h.getArg! 4 6) h.appArg! k
+  if n == ``of_eq_true && e.getAppNumArgs == 2 && k.isAppOfArity ``eq_true 2 then
+    return k.appArg!
+  if n == ``Eq.trans && e.getAppNumArgs == 6 then
+    let h := fn.appArg!
+    if k.isAppOfArity ``eq_self 2 then
+      if let some p := closingEq h then
+        return mkApp2 (mkConst ``eq_true) (e.getArg! 1 6) p
+    if h.isAppOfArity ``congrArg 6 then
+      return mkApp8 (mkConst ``mapThen h.getAppFn.constLevels!) (h.getArg! 0 6)
+        (h.getArg! 1 6) (h.getArg! 2 6) (h.getArg! 3 6) (h.getArg! 4 6)
+        (e.getArg! 3 6) h.appArg! k
+    if k.isAppOfArity ``congrArg 6 then
+      return mkApp8 (mkConst ``thenMap k.getAppFn.constLevels!) (k.getArg! 0 6)
+        (k.getArg! 1 6) (k.getArg! 2 6) (k.getArg! 3 6) (k.getArg! 4 6)
+        (e.getArg! 1 6) h k.appArg!
+    if h.isAppOfArity ``Eq.symm 4 then
+      return mkApp6 (mkConst ``leftInv us) (e.getArg! 0 6) (e.getArg! 1 6)
+        (e.getArg! 2 6) (e.getArg! 3 6) h.appArg! k
+    if k.isAppOfArity ``Eq.symm 4 then
+      return mkApp6 (mkConst ``rightInv us) (e.getArg! 0 6) (e.getArg! 1 6)
+        (e.getArg! 2 6) (e.getArg! 3 6) h k.appArg!
+  return e
+
+
+private partial def visit (names : Renames) (e : Expr) :
     StateM (Std.HashMap Expr Expr) Expr := do
   match e with
-  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
+  | .const n us => return .const ((names[n]?).getD n) us
+  | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
   | _ =>
-    if let some v := (← get)[e]? then return v
-    let a ← e.traverseChildren (contract mode)
-    let r := match a with
-      | .mdata _ b => b
-      | .letE n t v b _ =>
-        if mode == 0 then Expr.letE n t v b false
-        else if b == mkBVar 0 then v
-        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
-        else if fits (mode == 2) v b then b.instantiate1 v
-        else Expr.letE n t v b false
-      | .app (.lam _ _ b _) v =>
-        if mode != 0 && fits (mode == 2) v b then b.instantiate1 v else a
-      | .lam _ _ (.app f (.bvar 0)) _ =>
-        if mode != 0 && !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1 else a
-      | _ => if mode == 0 then a else trimEq a
+    if let some r := (← get)[e]? then return r
+    let node ← e.traverseChildren (visit names)
+    let r := match node with
+      | .proj n i x => Expr.proj ((names[n]?).getD n) i x
+      | .mdata _ x => x
+      | .app .. => fuse (simplify node)
+      | _ => node
     modify fun cache => cache.insert e r
     return r
 
-
-/-- Local comparison only. Stop counting as soon as the candidate
-    cannot beat the current selection. The full root is metered separately. -/
-private def weight (e : Expr) (limit : Nat) : IO Nat := do
-  let size ← IO.mkRef 0
-  e.forEach' fun _ => do
-    let n ← size.get
-    if n ≥ limit then return false
-    size.set (n + 1)
-    return decide (n + 1 < limit)
-  size.get
-
-/-- Rebuild a selected imported proof only if its body locally shrinks.
-    The original declaration supplies its exact type and universe parameters. -/
-def shrink (src fresh : Name) : CoreM (Array (Name × Name)) := do
-  let th ← proofAt (← getEnv) src
-  let value := th.value
+def redirectProof (names : Renames) (src fresh : Name) (body : Expr) : CoreM Expr := do
+  unless src == ``Data.exists_isTriangle ||
+      (#[27, 68, 84, 90, 139, 151, 171, 178] : Array Nat).contains names.size do
+    return Bridge.redirect names body
   let start ← IO.monoMsNow
-  let base : Expr := (contract 0 value).run' {}
-  let original ← weight base 400001
-  if original > 400000 then return #[]
-  let mut best := value
-  let mut cost := original
-  let mut chosen := 0
-  for mode in [1, 2] do
-    let candidate : Expr := (contract mode base).run' {}
-    let count ← weight candidate cost
-    if count < cost then
-      best := candidate
-      cost := count
-      chosen := mode
+  let folded := (visit names body).run' {}
   let elapsed := (← IO.monoMsNow) - start
-  logInfo m!"QQRH_IMPORT_CHOICE stage={fresh} src={src} mode={chosen} before={original} after={cost} elapsed_ms={elapsed}"
-  if chosen == 0 then return #[]
-  if best.getUsedConstants.contains src then throwError "Self reference in compact {src}"
-  let packed := ShareCommon.shareCommon' best
-  addDecl (.thmDecl { th with name := fresh, value := packed, all := [fresh] })
-  return #[(src, fresh)]
+  logInfo m!"QQRH_EQ stage={fresh} src={src} elapsed_ms={elapsed}"
+  return folded
 
-end SmallProof
+/-- Fold the concrete block proof once, before the graph is built. -/
+def lattice : CoreM Name := do
+  let th ← proofAt (← getEnv) ``IntegralPlace.latticeLevelByBlocks
+  let fresh := `QQRHGrid.latticeFolded
+  let start ← IO.monoMsNow
+  let value := (visit {} th.value).run' {}
+  if value == th.value then return th.name
+  if value.getUsedConstants.contains th.name then throwError "Lattice proof retained its source"
+  addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
+  let elapsed := (← IO.monoMsNow) - start
+  logInfo m!"QQRH_EQ stage={fresh} src={th.name} elapsed_ms={elapsed}"
+  return fresh
+
+end GridEq
 
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
@@ -736,6 +945,10 @@ def stage (env : Environment) (root : Name)
     seeds := seeds.insert ids[idx.toNat]!
     let th ← proofAt env src
     let fresh := Name.num `QQRHGrid.InputCheck swaps.size
+    if src == ``IntegralPlace.exists_isLatticeLevel then
+      let repl ← proofAt env dest
+      if repl.value.getUsedConstants.contains src then
+        throwError "Lattice replacement depends on its original theorem"
     let value := mkConst dest (th.levelParams.map Level.param)
     addDecl (.thmDecl { th with name := fresh, value, all := [fresh] })
     swaps := swaps.insert src dest
@@ -758,7 +971,7 @@ def stage (env : Environment) (root : Name)
     match env.find? n with
     | some (.thmInfo th) =>
       let type := Bridge.redirect names th.type
-      let value := Bridge.redirect names th.value
+      let value ← GridEq.redirectProof names n fresh th.value
       if type == th.type && value == th.value then continue
       addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
     | some (.defnInfo d) =>
@@ -771,10 +984,11 @@ def stage (env : Environment) (root : Name)
       structures := structures + 1
       continue
     | _ => throwError "Unsupported caller of a grid replacement: {n}"
+    if names.size == 27 then logInfo m!"QQRH_STAGE_NAME {fresh} source={n}"
     names := names.insert n fresh
   let some staged := names[root]? | throwError "No change reached {root}"
   for (src, _) in changes do
-    unless names.contains src do throwError "Missed grid lemma {src}"
+    unless names.contains src do throwError "Missed proof replacement {src}"
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
   let rebuilt ← IO.monoMsNow
   logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
@@ -794,10 +1008,6 @@ ends of a small edge modulo 24. The 960 admissible residues have
 coordinates of sizes 4, 4, 6 and 10. Only the checked local inequalities
 are needed from the table, so the proof is independent of the packing scheme.
 -/
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK jump ms={stamp}"
-
 namespace QQRHPrimeRootArithmetic.PackedJump
 open PrimeSeedAdmissibility
 
@@ -1082,10 +1292,6 @@ theorem jump14Infinite : PrimeRootJump14Infinite := by
   intro N
   obtain ⟨i,hi,_,h⟩ := jump14Window (max N 2) (le_max_right _ _)
   exact ⟨i, (le_max_left _ _).trans hi, h⟩
-
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK jump_end ms={stamp}"
 
 end QQRHPrimeRootArithmetic.PackedJump
 
@@ -1703,34 +1909,21 @@ run_cmd Lean.Elab.Command.liftCoreM do
     old := src
     fresh := dst
 
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK grid ms={stamp}"
-
 -- The grid replacements apply to the common arithmetic supplier of both branches.
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
-  let mut chosen : Array (Lean.Name × Lean.Name) := #[]
-  chosen := chosen ++ (← QQRHGrid.SmallProof.shrink ``IntegralPlace.exists_isLatticeLevel `QQRHGrid.Packed.lattice)
-  chosen := chosen ++ (← QQRHGrid.SmallProof.shrink ``stdExchange_of_periods `QQRHGrid.Packed.periods)
-  chosen := chosen ++ (← QQRHGrid.SmallProof.shrink ``SplitPlaces.card_trivialised_of_isHigmanProjective `QQRHGrid.Packed.count)
-  chosen := chosen ++ (← QQRHGrid.SmallProof.shrink ``Data.cosetKernelSum_eq_fNatural `QQRHGrid.Packed.coset)
-  chosen := chosen ++ (← QQRHGrid.SmallProof.shrink ``CMLattice.exists_formal_parameter `QQRHGrid.Packed.form)
-  Lean.logInfo m!"QQRH_IMPORT_REPLACEMENTS selected={chosen.size}"
+  let blocks ← QQRHGrid.GridEq.lattice
   let _ ← QQRHGrid.stage (← Lean.getEnv)
-    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget (chosen ++ #[
+    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
+      (``IntegralPlace.exists_isLatticeLevel, blocks),
       (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
       (``Data.paramsCorrespond_first_arrow, ``Data.arrowBySymmetry),
-      (``Data.exists_isSteep, ``Data.steepByRank)])
+      (``Data.exists_isSteep, ``Data.steepByRank)]
   pure ()
-
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK factor ms={stamp}"
 
 /-- The score on just the successor suffices for the cofinal comparison. -/
 theorem factor16 : PrimeRootFactor16 score := by
@@ -1843,12 +2036,4 @@ end QQRHPrimeRootArithmetic.Compact
 #check QQRHPrimeRootArithmetic.Compact.partA
 #check QQRHPrimeRootArithmetic.Compact.partB
 #check QQRHPrimeRootArithmetic.Compact.partAB
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK report ms={stamp}"
-
 #print axioms QQRHPrimeRootArithmetic.Compact.partAB
-
-run_cmd Lean.Elab.Command.liftCoreM do
-  let stamp ← IO.monoMsNow
-  Lean.logInfo m!"QQRH_TICK end ms={stamp}"
