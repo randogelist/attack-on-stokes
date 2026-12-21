@@ -35,14 +35,15 @@ theorem generatorTrace_spec :
     ∃ ν : Measure (logSpace K), IsFiniteMeasure ν ∧
       MeasurePreserving (archChart K) (volume.prod ν)
         (volume.restrict (logCylinder (archChart K) (unitBox K))) ∧
+      (∃ c : NNReal, ν = c • (volume.restrict (unitBox K))) ∧
       ∀ (_F : DedekindContinuation K) (δ x : ℝ), 2 ≤ x →
       (∫ t, generatorTrace K δ ν t * Real.exp (x * t)) =
         ∑' I : Ideal (𝓞 K), logCell (InfinitePlace.nrRealPlaces K)
           (InfinitePlace.nrComplexPlaces K) δ (Ideal.absNorm I) x := by
-  obtain ⟨ν,hν,hp⟩ := cylinder_measure (archChart K) (unitBox K)
+  obtain ⟨ν,hν,hp,hs⟩ := cylinder_measure (archChart K) (unitBox K)
     (ZSpan.fundamentalDomain_measurableSet _) (ZSpan.fundamentalDomain_isBounded _)
   letI : IsFiniteMeasure ν := hν
-  refine ⟨ν,hν,hp,?_⟩
+  refine ⟨ν,hν,hp,hs,?_⟩
   intro F δ x hx
   exact cylinder_moment F (cylinder_domain K) (logAction_weight K)
     δ (fun I => generatorVector I δ) (fun I => generatorVector_weight I δ)

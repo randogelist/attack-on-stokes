@@ -24,6 +24,10 @@ theorem unitHaar_chart :
       (volume.restrict (logCylinder (archChart K) (unitBox K))) :=
   (Classical.choose_spec (generatorTrace_spec K)).2.1
 
+theorem unitHaar_restrict :
+    ∃ c : NNReal, unitHaar K = c • (volume.restrict (unitBox K)) :=
+  (Classical.choose_spec (generatorTrace_spec K)).2.2.1
+
 def classTheta (δ : ℝ) := generatorTrace K δ (unitHaar K)
 
 theorem classTheta_nonneg (δ t : ℝ) : 0 ≤ classTheta K δ t := by
@@ -58,7 +62,7 @@ theorem classTheta_moment (F : DedekindContinuation K) (δ : ℝ) {x : ℝ} (hx 
       ((∫ t, classTheta K δ t * Real.exp (x * t) : ℝ) : ℂ) =
         dedekindMoment K (nrRealPlaces K) (nrComplexPlaces K) δ x :=
   integrable_of_cell_sum F _ _ δ hx _
-    ((Classical.choose_spec (generatorTrace_spec K)).2.2 F δ x hx)
+    ((Classical.choose_spec (generatorTrace_spec K)).2.2.2 F δ x hx)
 
 end IdealOrbit
 

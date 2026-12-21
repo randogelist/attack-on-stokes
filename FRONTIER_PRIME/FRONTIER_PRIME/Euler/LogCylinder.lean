@@ -34,13 +34,14 @@ theorem cylinder_measure
     (P : (ℝ × (ι → ℝ)) ≃L[ℝ] LogSpace r c)
     (S : Set (ι → ℝ)) (hS : MeasurableSet S) (hb : Bornology.IsBounded S) :
     ∃ ν : Measure (ι → ℝ), IsFiniteMeasure ν ∧
-      MeasurePreserving P (volume.prod ν) (volume.restrict (logCylinder P S)) := by
+      MeasurePreserving P (volume.prod ν) (volume.restrict (logCylinder P S)) ∧
+      ∃ c : NNReal, ν = c • (volume.restrict S) := by
   let c₀ := Measure.addHaarScalarFactor volume (Measure.map P volume)
   let μ : Measure (ι → ℝ) := volume.restrict S
   haveI : IsFiniteMeasure μ := ⟨by
     rw [show μ = volume.restrict S from rfl, Measure.restrict_apply_univ]
     exact hb.measure_lt_top⟩
-  refine ⟨c₀ • μ, inferInstance, P.continuous.measurable, ?_⟩
+  refine ⟨c₀ • μ, inferInstance, ⟨P.continuous.measurable, ?_⟩, c₀, rfl⟩
   have hp : (volume : Measure (LogSpace r c)) = c₀ • (Measure.map P volume) :=
     Measure.isAddLeftInvariant_eq_smul _ _
   have hs : MeasurableSet (logCylinder P S) := hS.preimage P.symm.continuous.snd.measurable
