@@ -114,6 +114,22 @@ or the order of the declaration checks. A full measurement is needed to
 evaluate the proof change. Neither a scan time nor the cost attributed
 to an individual declaration measures a reduction in the root count.
 
+The r31 experiment takes r25 as its proof baseline. In the r25 grid
+profile, seven reconstructed proofs were each charged over 74,000
+records. The largest of those was stage 27 at 167,523. While checking the
+same dependency graph, try contracting small function applications and
+local bindings inside those proof bodies. Keep the original value unless
+a candidate reduces its number of distinct expression nodes. The
+QQRH_LOCAL_CHOICE rows identify the declarations and local costs.
+These are selection heuristics. The original type and universe parameters
+are preserved and each selected body is checked by Lean as before.
+
+The r31 meter combines the expression lookup, insertion and record increment
+in one state update. Each newly seen expression is counted on entry. The
+recursive visits, normalization, primitive key types and per-root checks
+are unchanged. Both exporter controls and the sum of all record classes
+must agree before accepting a result.
+
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
 tools took 9.275 s and the full measurement action took 280.631 s.

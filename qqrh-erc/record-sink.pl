@@ -40,6 +40,30 @@ $s =~ s/^(partial def dumpExprAux .*?)^where$/
 $s =~ s/^      removeMData e$/      if (e.find? requiresCleanup).isNone then return e\n      removeMData e/m or die "metadata fast path";
 $s =~ s/^(partial def dumpConstant \(c : Name\) : M Unit := do\n)/$1  if (← get).visitedConstants.contains c then return\n/m or die "constant guard";
 $s =~ s/ \|\| \(← get\)\.visitedConstants\.contains c then$/ then/m or die "constant guard duplicate";
+# Nearly all records are Expr keys. Destructure the State before insertion
+# to keep a unique table, and combine entry + counting in one state update.
+# No other code relies on serialized indices. Keep all original visits and
+# the global count's increase by one per key, including under --profile.
+my ($state) = $s =~ /structure State where\n(.*?)^abbrev M :=/ms or die "missing state";
+my @fields = $state =~ /^  (\w+) : /gm;
+die "unsupported exporter state" unless join(' ', @fields) eq
+    'records declarations seenAxioms visitedNames visitedLevels visitedExprs visitedConstants noMDataExprs exportMData exportUnsafe ignoreMissing recursorMap';
+
+my $hot = <<'LEAN';
+@[inline] def countExprKey (x : Expr) (visit : M Json) : M Nat := do
+  let seen ← modifyGet fun (st : State) =>
+    let ⟨nr, nd, axs, ns, ls, es, cs, clean, md, un, missing, recs⟩ := st
+    let (found, es') := es.containsThenInsertIfNew x 0
+    let nr' := if found then nr else nr + 1
+    (found, State.mk nr' nd axs ns ls es' cs clean md un missing recs)
+  unless seen do
+    let _ ← visit
+    pure ()
+  return 0
+LEAN
+$s =~ s/^mutual\n/$hot\nmutual\n/m or die "mutual";
+$s =~ s/^  getIdx e "ie" \(·\.visitedExprs\) \(\{ · with visitedExprs := · \}\) do$/  countExprKey e do/m
+  or die "expression entry";
 die "Unhandled output" if $s =~ /IO\.println/;
 if (@ARGV && $ARGV[0] eq '--profile') {
   # Measure the records added while emitting each theorem *after* dumpDeps.
