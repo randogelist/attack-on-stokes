@@ -28,3 +28,14 @@ target oddZetaDag pkg : Unit := do
       runInspection driver
       return ()
   return job
+
+/-- Count a single cached theorem in memory. Only the measuring tools may build. -/
+target t05FastERC pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    let driver := pkg.dir / "t05-erc.sh"
+    if (← getNoBuild) then
+      runInspection driver #["--probe"]
+    buildAction (BuildTrace.nil "T05 fast ERC") (pkg.buildDir / "t05-erc.trace") do
+      runInspection driver
+      return ()
+  return job
