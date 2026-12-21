@@ -49,7 +49,7 @@ sub merge_dirs {
 merge_dirs($dest, @roots);
 if (defined $scope) {
     die "Invalid view scope\n" unless $scope eq "viaPaired" && $slot eq "02" &&
-        ($ENV{LEANER_NATIVE_LEASE} // "") =~ /"request":"rhred-vpdag-[a-f0-9]{10}-e02-r1"/;
+        ($ENV{LEANER_NATIVE_LEASE} // "") =~ /"request":"rhred-vpdag-[a-f0-9]{10}-e02-r2"/;
     for my $file (qw(RHRed/FitRoute RHRed/FitBudget RHRed/Ladder RHRed/LogThree New/Data/DataExist)) {
         die "Missing restored module $file\n" unless -s "$dest/$file.olean";
     }

@@ -17,7 +17,7 @@ binding=$(perl -MJSON::PP -e '
   my $prefix = substr($ARGV[0],0,10);
   die "Require assigned viaPaired DAG request on worker 02\n"
     unless ($b->{slot} // "") eq "02" && ($b->{source} // "") eq $ARGV[0]
-      && ($b->{request} // "") =~ /\Arhred-vpdag-$prefix-e02-r1\z/
+      && ($b->{request} // "") =~ /\Arhred-vpdag-$prefix-e02-r2\z/
       && $b->{run} && $b->{attempt};
   print join(" ", "VIA_DAG_BINDING", map { "$_=$b->{$_}" } qw(request slot source run attempt));
 ' "$(git rev-parse --verify HEAD)")
@@ -68,4 +68,10 @@ export LEAN_PATH="$view/lib:$paths"
     "$out/dag.partial" Init,Std,Lean,Mathlib
 mv "$out/dag.partial" "$out/dag.json"
 perl "$driver/report.pl" "$out" declaration
+# Check across the external graph boundary using Lean's own command.
+printf 'import %s\n#check %s\n#print axioms %s\n' "$module" "$root" "$root" |
+    "$lean" --tstack=400000 --stdin | tee "$out/axioms.txt"
+grep -Fxq "$root : RiemannHypothesis" "$out/axioms.txt" || fail "type mismatch"
+grep -Fxq "'$root' depends on axioms: [propext, Classical.choice, Quot.sound]" "$out/axioms.txt" ||
+    fail "axioms differ from the original work check"
 echo "VIA_DAG_COMPLETE declaration directory=$out"

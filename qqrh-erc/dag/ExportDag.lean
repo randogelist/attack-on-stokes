@@ -101,13 +101,6 @@ def main (args : List String) : IO UInt32 := do
         th.type == mkConst ("RiemannHypothesis".toName) do
       throw <| IO.userError "Expected exactly RiemannHypothesis"
     IO.println "VIA_TYPE RHRed.Twist.viaPaired : RiemannHypothesis"
-    -- Same traversal as #print axioms. No namespace or module exclusions.
-    let (axs, _) ← CoreM.toIO (Lean.collectAxioms rootsCsv.toName)
-      { fileName := "<viaPaired>", fileMap := default } { env := env }
-    let names := (axs.map (·.toString)).qsort (· < ·)
-    IO.println s!"VIA_AXIOMS {jsonStrArray names}"
-    unless names == #["Classical.choice", "Quot.sound", "propext"] do
-      throw <| IO.userError "Unexpected viaPaired axioms"
 
   -- Incremental BFS JSON serialization.
   let h ← IO.FS.Handle.mk outPath .write
