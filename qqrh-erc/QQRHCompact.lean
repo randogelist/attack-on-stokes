@@ -274,8 +274,10 @@ theorem jump14Window (n : ℕ) (hn : 2 ≤ n) :
   have hlen : node t - 1 + 12 ≤ max 28 (node t + 11) :=
     (show node t - 1 + 12 = node t + 11 from
       congrArg (fun q : ℕ => q + 11) (Nat.sub_add_cancel ha)).le.trans (le_max_right _ _)
+  have hw : t+2 + (node t-1) + 12 ≤ t+2 + max 28 (node t + 11) :=
+    (Nat.add_assoc _ _ _).le.trans (Nat.add_le_add (le_refl (t+2)) hlen)
   exact obstruct t (forced (t+2) (node t-1) hn hstart
-    (fun j hj hj' => hs j hj (hj'.trans_le (Nat.add_le_add (le_refl _) hlen)))).1
+    (fun j hj hj' => hs j hj (hj'.trans_le hw))).1
 
 theorem jump14Tight (n : ℕ) (hn : 2 ≤ n) :
     ∃ i : ℕ, n ≤ i ∧ i < n + primeChain 5 (n - 2) + 26 ∧
@@ -285,7 +287,8 @@ theorem jump14Tight (n : ℕ) (hn : 2 ≤ n) :
   have hw : max 28 (primeChain 5 (n - 2) + 11) ≤ primeChain 5 (n - 2) + 26 :=
     max_le ((by decide : 28 ≤ 3+26).trans (Nat.add_le_add ha (le_refl 26)))
       (Nat.add_le_add (le_refl _) (by decide : 11 ≤ 26))
-  exact ⟨i,hi,hu.trans_le (Nat.add_le_add (le_refl n) hw),h⟩
+  exact ⟨i,hi,hu.trans_le ((Nat.add_le_add (le_refl n) hw).trans
+    (Nat.add_assoc n (primeChain 5 (n - 2)) 26).symm.le),h⟩
 
 theorem jump14 : PrimeRootJump14 := by
   intro n hn
@@ -379,7 +382,7 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
         -(1 / (8 * heatTime h)) * (v - center m h b) ^ 2 := by
       unfold k d scoreDrift
       field_simp
-      <;> ring
+      ring
     unfold scoreBell wide
     rw [← mul_div_assoc, ← Real.exp_add, hex]
   have hk : 16 * d ^ 2 ≤ k := by
@@ -667,7 +670,8 @@ private theorem bern (k n : ℕ) : (k + n) * k ^ n ≤ k * (k + 1) ^ n := by
       exact Nat.add_le_add le_rfl (Nat.le_add_right k n)
     calc
       _ = ((k + n + 1) * k) * k ^ n := by
-        rw [pow_succ, ← Nat.mul_assoc, Nat.mul_right_comm (k + n.succ) (k ^ n) k]
+        rw [pow_succ, ← Nat.mul_assoc, Nat.mul_right_comm (k + n.succ) (k ^ n) k,
+          Nat.add_succ k n, Nat.succ_eq_add_one]
       _ ≤ ((k + n) * (k + 1)) * k ^ n := Nat.mul_le_mul_right _ h
       _ = ((k + n) * k ^ n) * (k + 1) := Nat.mul_right_comm _ _ _
       _ ≤ (k * (k + 1) ^ n) * (k + 1) := Nat.mul_le_mul_right _ ih
