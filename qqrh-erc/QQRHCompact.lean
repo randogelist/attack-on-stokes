@@ -170,10 +170,6 @@ attribute [local typevec] gridParam gridSigns ite_odd_eq_sub_emod entrySign_eq p
 set_option maxHeartbeats 0 in
 lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     (_H : o = 0 ∨ i = 0 := by simp) : (D.gridParam z o i j τ).HasGap D.h := by
-  have par : ∀ x, Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
-    norm_cast
-    push_cast [typevec, reindex_equiv D.gridBlockEquiv.symm, Sum.forall, Int.even_iff]
-    grind -ring (splits := 60) [D.card_gridIndex_mod_two z i j]
   let base (x : D.GridIndex z i j) : ℤ :=
     (D.gridBlockEquiv x).elim (Sum.elim (2 * D.rowParameter τ ·.1)
       fun (l, b) ↦ 2 * D.w (l + 1) τ + D.t - 1 - 2 * b)
@@ -184,6 +180,27 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     rw [ite_odd_eq_sub_emod]
     unfold shift
     cases z <;> simp only [Bool.cond_true, Bool.cond_false, sub_eq_add_neg]
+  -- The entry is even before shifting. Only the common shift depends
+  -- on the parity of the grid size.
+  have correction : (shift + (Fintype.card (D.GridIndex z i j) : ℤ) - 1) % 2 = 0 := by
+    have hc := D.card_gridIndex_mod_two z i j
+    unfold shift
+    cases z
+    · rw [if_neg (by decide : ¬ false = true)] at hc
+      rw [Bool.cond_false]
+      omega
+    · rw [if_pos (rfl : true = true)] at hc
+      rw [Bool.cond_true]
+      omega
+  have par (x : D.GridIndex z i j) :
+      Even (D.gridParam z o i j τ x + Fintype.card (D.GridIndex z i j) - 1) := by
+    have evenBase : base x % 2 = 0 := by
+      obtain ⟨k, hk⟩ := D.t_odd
+      unfold base
+      generalize D.gridBlockEquiv x = X
+      rcases X with (a | ⟨l, b⟩) | ⟨l, b⟩ <;> dsimp only [Sum.elim] <;> omega
+    rw [atEntry, Int.even_iff, add_assoc, add_sub_assoc, Int.add_emod, evenBase, correction]
+    rfl
   have hz : z.toNat ≤ 1 := by cases z <;> decide
   have ht := D.k_add_t_add_one_le_h₂
   have hh : D.h = 2 * D.h₂ := rfl
@@ -193,6 +210,13 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
     refine ⟨((lt_add_of_pos_right a hStepPos).trans_le hab).ne, ?_⟩
     rw [abs_sub_comm]
     exact (le_sub_iff_add_le'.mpr hab).trans (le_abs_self _)
+  have mixed (l b l' b' : ℕ) (hb : b ≤ D.t) :
+      2 * (D.w (l + 1) τ : ℤ) + D.t - 1 - 2 * b ≠
+        (D.t : ℤ) - 1 - 2 * ((D.w (l' + 1 + o) τ : ℤ) + z.toNat) - 2 * b' := by
+    have lo := weightStep D τ 0 (l + 1) (Nat.succ_pos _)
+    omega
+  have offset {v : ℤ} {b b' : ℕ} (e : v - 2 * b = v - 2 * b') : b = b' := by
+    omega
   have both (x y : D.GridIndex z i j) :
       (D.gridParam z o i j τ x = D.gridParam z o i j τ y →
         D.gridBlockEquiv x = D.gridBlockEquiv y) ∧
@@ -220,21 +244,17 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
       have step := centreOrder D τ (l + 1) (l' + 1)
       have eq : l = l' := by apply Fin.ext; omega
       subst l'
-      have eb : b = b' := by apply Fin.ext; omega
+      have eb : b = b' := Fin.ext (offset e)
       rw [eb]
-    · have lo := weightStep D τ 0 (l + 1) (by omega)
-      have hi := weightStep D τ 0 (l' + 1 + o) (by omega)
-      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · exact ⟨fun e ↦ (mixed l b l' b' (by omega) e).elim, fun h ↦ (h rfl).elim⟩
     · have h := negativeBlock D τ o j a' l b z.toNat l.isLt (by omega)
       exact ⟨fun e ↦ (h.1 e.symm).elim, fun hs ↦ by rw [abs_sub_comm]; exact h.2 hs.symm⟩
-    · have lo := weightStep D τ 0 (l' + 1) (by omega)
-      have hi := weightStep D τ 0 (l + 1 + o) (by omega)
-      exact ⟨fun e ↦ by omega, fun h ↦ (h rfl).elim⟩
+    · exact ⟨fun e ↦ (mixed l' b' l b (by omega) e.symm).elim, fun h ↦ (h rfl).elim⟩
     · refine ⟨fun e ↦ ?_, fun h ↦ (h rfl).elim⟩
       have step := centreOrder D τ (l + 1 + o) (l' + 1 + o)
       have eq : l = l' := by apply Fin.ext; omega
       subst l'
-      have eb : b = b' := by apply Fin.ext; omega
+      have eb : b = b' := Fin.ext (offset e)
       rw [eb]
   refine ⟨fun {x y} h ↦ D.gridBlockEquiv.injective ((both x y).1 h), par, ?_⟩
   intro x y he
@@ -573,12 +593,14 @@ private def gridCallers (env : Environment) (ids : Array Name) (seeds : NameHash
     scanMask := scanMask.push (live.contains n)
   return scanMask
 
-def scanClosure (env : Environment) (root : Name) (cache : Graph) (firstModule : Nat)
+def scanClosure (env : Environment) (root budgetRoot : Name) (cache : Graph) (firstModule : Nat)
     (scanMask : Array Bool) : IO Result := do
   let mut graph := cache
   let mut reached : NameHashSet := {}
   let mut order := #[]
-  let mut todo := #[(root, false)]
+  -- The concrete budget is an argument to the raw estimate. Both dependency
+  -- trees share one scan so that no budget caller is checked twice.
+  let mut todo := #[(root, false), (budgetRoot, false)]
   while !todo.isEmpty do
     let (n, done) := todo.back!
     todo := todo.pop
@@ -607,50 +629,11 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
--- Proof-local contractions adapted from rh-red/prime-root/PrimeRootPacking.
--- Retain all theorem types and universes. Share the transformed terms
--- within each proof, with an independent cache for the next theorem.
-private partial def compactBody (e : Expr) : StateM (Std.HashMap Expr Expr) Expr := do
-  match e with
-  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
-  | _ =>
-    if let some v := (← get)[e]? then return v
-    let a ← e.traverseChildren compactBody
-    let r := match a with
-      | .mdata _ b => b
-      | .lam _ t b bi =>
-        match b with
-        | .app f (.bvar 0) =>
-          if !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1
-          else Expr.lam `_ t b bi
-        | _ => Expr.lam `_ t b bi
-      | .forallE _ t b bi => Expr.forallE `_ t b bi
-      | .letE _ t v b nd =>
-        if b == mkBVar 0 then v
-        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
-        else Expr.letE `_ t v b nd
-      | .app (.lam _ _ (.bvar 0) _) v => v
-      | _ => a
-    modify fun cache => cache.insert e r
-    return r
-
-/-- Only support closed imported theorem proofs. Each result gets a
-    fresh name and is kernel checked at the original, unmodified type. -/
-def compactSeed (src dst : Name) : CoreM (Name × Name) := do
-  let th ← proofAt (← getEnv) src
-  let start ← IO.monoMsNow
-  let value := (compactBody th.value).run' {}
-  if value.getUsedConstants.contains src then throwError "Self reference in compact {src}"
-  addDecl (.thmDecl { th with name := dst, value, all := [dst] })
-  let elapsed := (← IO.monoMsNow) - start
-  logInfo m!"QQRH_BODY proof={src} elapsed_ms={elapsed}"
-  return (src, dst)
-
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
 in dependency order. The steepness proof already uses the new gap directly.
 The resulting declarations still have ordinary kernel-checked bodies. -/
-def stage (env : Environment) (root : Name)
+def stage (env : Environment) (root budgetRoot : Name)
     (changes : Array (Name × Name)) : CoreM (Name × Renames) := do
   let mut swaps : Renames := {}
   let mut graph : Graph := {}
@@ -670,7 +653,7 @@ def stage (env : Environment) (root : Name)
   let start ← IO.monoMsNow
   let scanMask := gridCallers env ids seeds
   let filtered ← IO.monoMsNow
-  let work ← scanClosure env root graph cutoff scanMask
+  let work ← scanClosure env root budgetRoot graph cutoff scanMask
   let scanned ← IO.monoMsNow
   let mut names : Renames := {}
   let mut structures : Nat := 0
@@ -680,6 +663,7 @@ def stage (env : Environment) (root : Name)
       continue
     if names.contains n || !work.graph[n]!.deps.any (fun d => names.contains d) then continue
     let fresh := if n == root then `QQRHGrid.eventualRaw
+      else if n == budgetRoot then `QQRHGrid.tailBudget
       else if n == ``RHRed.Box.cap then `QQRHGrid.cap
       else Name.num `QQRHGrid.Stage names.size
     match env.find? n with
@@ -703,6 +687,7 @@ def stage (env : Environment) (root : Name)
   for (src, _) in changes do
     unless names.contains src do throwError "Missed grid lemma {src}"
   unless names.contains ``RHRed.Box.cap do throwError "Cap did not use new grid proofs"
+  unless names[budgetRoot]? == some `QQRHGrid.tailBudget do throwError "Tail update missed budget"
   let rebuilt ← IO.monoMsNow
   logInfo m!"QQRH_TIMES scan_ms={scanned - start} check_ms={rebuilt - scanned}"
   logInfo m!"QQRH_MODULES filter_ms={filtered - start} kept={(scanMask.filter id).size} total={scanMask.size}"
@@ -1074,6 +1059,23 @@ private theorem high_wide_integral {t a c : ℝ} (ht : 0 < t) (hac : a ≤ c) (y
     _ = Real.sqrt 2 := hw'
     _ ≤ _ := by nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
 
+-- Share the Gaussian change of width between the budget and the wave.
+private theorem widenBell {m h : ℕ} {b : Bool} (ht : 0 < heatTime h) (v : ℝ) :
+    Real.exp (heatTime h * scoreDrift m h b v ^ 2 / 2) * scoreBell m h b v =
+      wide (heatTime h) (center m h b) v := by
+  have hex : heatTime h * scoreDrift m h b v ^ 2 / 2 +
+      -((v - center m h b) ^ 2) / (4 * heatTime h) =
+        -(1 / (8 * heatTime h)) * (v - center m h b) ^ 2 := by
+    unfold scoreDrift
+    field_simp
+    ring
+  unfold scoreBell wide
+  rw [← mul_div_assoc, ← Real.exp_add, hex]
+
+private theorem drift_abs (d : ℝ) : |1 / 2 + d| ≤ 1 / 2 + |d| := by
+  simpa only [abs_of_pos (half_pos (one_pos : (0 : ℝ) < 1))] using
+    abs_add_le (1 / 2 : ℝ) d
+
 private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
     (p : BudgetParams m h b N a c) (v : ℝ) :
     |scoreSlope m h b v| ≤ (5 / 8) * wide (heatTime h) (center m h b) v ∧
@@ -1084,22 +1086,15 @@ private theorem slope_pair {m h : ℕ} {b : Bool} {N a c : ℝ}
   have ht := p.tpos
   have hH : 0 ≤ scoreBell m h b v := by unfold scoreBell; positivity
   have hw : Real.exp (k+k) * scoreBell m h b v = wide (heatTime h) (center m h b) v := by
-    have hex : k+k + -((v - center m h b) ^ 2) / (4 * heatTime h) =
-        -(1 / (8 * heatTime h)) * (v - center m h b) ^ 2 := by
-      unfold k d scoreDrift
-      field_simp
-      ring
-    unfold scoreBell wide
-    rw [← mul_div_assoc, ← Real.exp_add, hex]
+    rw [show k+k = heatTime h * d^2 / 2 by unfold k; ring]
+    exact widenBell (m := m) (b := b) ht v
   have hk : 16 * d ^ 2 ≤ k := by
     unfold k
     linarith only [mul_le_mul_of_nonneg_right p.tlo (sq_nonneg d)]
   have hs : |scoreSlope m h b v| ≤ 5 / 8 * (Real.exp k * scoreBell m h b v) := by
     have hcoef : |1 / 2 + d| ≤ 5 / 8 * Real.exp k := by
-      apply abs_le.mpr
-      constructor
-      · linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*d+1), sq_nonneg d]
-      · linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*d-1), sq_nonneg d]
+      refine (drift_abs d).trans ?_
+      linarith only [hk, Real.add_one_le_exp k, sq_nonneg (4*|d|-1), sq_abs d, sq_nonneg d]
     unfold scoreSlope
     rw [abs_mul, abs_neg, abs_of_nonneg hH, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right hcoef hH
@@ -1207,6 +1202,34 @@ noncomputable section
 private theorem logFour : Real.log 4 ≤ 2 := by
   rw [show (4 : ℝ) = 2 * 2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
   linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+
+-- Outside the window, |v - (y+t)| ≥ N/3. The same distance absorbs
+-- both 4y + 2t + N and t, with reciprocal constants 21 and 1/21.
+private theorem shiftedTail {m h : ℕ} {b : Bool} {N a c : ℝ}
+    (p : BudgetParams m h b N a c) {v : ℝ} (hv : v ≤ a ∨ c ≤ v) :
+    Real.exp (v / 2) * scoreBell m h b v ≤
+      Real.exp (-(N / 8)) * wide (heatTime h) (center m h b + heatTime h) v := by
+  let u := v - (center m h b + heatTime h)
+  have ht := p.tpos
+  have hd : N ≤ 3 * |u| := by
+    have hl := neg_le_abs u
+    have hr := le_abs_self u
+    unfold u at hl hr ⊢
+    rcases hv with lo | hi
+    · linarith only [lo, p.left, p.ylo, ht, hl]
+    · linarith only [hi, p.clo, p.yhi, p.thi, p.large, hr]
+  have h₁ : 4 * center m h b + 2 * heatTime h + N ≤ 21 * |u| := by
+    linarith only [p.yhi, p.thi, p.large, hd]
+  have h₂ : heatTime h ≤ |u| / 21 := by linarith only [p.thi, hd]
+  have hprod := mul_le_mul h₁ h₂ ht.le (by positivity)
+  have hu := sq_abs u
+  unfold u at hprod hu
+  unfold scoreBell wide
+  rw [← mul_div_assoc, ← mul_div_assoc, ← Real.exp_add, ← Real.exp_add]
+  apply div_le_div_of_nonneg_right _ (Real.sqrt_nonneg _)
+  rw [Real.exp_le_exp]
+  field_simp
+  linarith only [hprod, hu]
 
 private theorem upperBoundary {m h : ℕ} {b : Bool} {N a c : ℝ}
     (p : BudgetParams m h b N a c) :
@@ -1503,8 +1526,8 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
   have he := Real.add_one_le_exp ((r*d)^2 / 2)
   constructor
   · have hd' := (le_mul_of_one_le_left (sq_nonneg d) hr).trans hd
-    exact abs_le.mpr ⟨by linarith only [he, hd', sq_nonneg (d+1)],
-      by linarith only [he, hd', sq_nonneg (d-1)]⟩
+    refine (drift_abs d).trans ?_
+    linarith only [he, hd', sq_nonneg (|d| - 1), sq_abs d]
   · have hm : r * (1 / (2 * r^2)) ≤ 1 / 2 := by
       rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
       linarith only [hsq]
@@ -1529,14 +1552,8 @@ private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : 
   have hr2 : r ^ 2 = heatTime h := Real.sq_sqrt ht0.le
   have hH : 0 ≤ H := by unfold H scoreBell; positivity
   have hW : Real.exp ((r*d)^2 / 2) * H = W := by
-    have hex : (r*d)^2 / 2 + -((x - center m h b)^2) / (4 * heatTime h) =
-        -(1 / (8 * heatTime h)) * (x - center m h b)^2 := by
-      rw [mul_pow, hr2]
-      unfold d scoreDrift
-      field_simp
-      ring
-    unfold H W scoreBell wide
-    rw [← mul_div_assoc, ← Real.exp_add, hex]
+    rw [mul_pow, hr2]
+    exact widenBell (m := m) (b := b) ht0 x
   have hn : r * W ≤ 1 := by
     unfold W wide
     rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
@@ -1627,18 +1644,11 @@ set_option maxRecDepth 8192 in
 set_option maxHeartbeats 0 in
 set_option Elab.async false in
 run_cmd Lean.Elab.Command.liftCoreM do
-  let s_lattice ← QQRHGrid.compactSeed ``IntegralPlace.exists_isLatticeLevel `QQRHGrid.Packed.lattice
-  let s_periods ← QQRHGrid.compactSeed ``stdExchange_of_periods `QQRHGrid.Packed.periods
-  let s_count ← QQRHGrid.compactSeed ``SplitPlaces.card_trivialised_of_isHigmanProjective `QQRHGrid.Packed.count
-  let s_coset ← QQRHGrid.compactSeed ``Data.cosetKernelSum_eq_fNatural `QQRHGrid.Packed.coset
-  let s_form ← QQRHGrid.compactSeed ``CMLattice.exists_formal_parameter `QQRHGrid.Packed.form
   let _ ← QQRHGrid.stage (← Lean.getEnv)
-    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget #[
-      s_lattice,
-      s_periods,
-      s_count,
-      s_coset,
-      s_form,
+    ``QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget
+    ``QQRHPrimeRootArithmetic.PartB.Compact.budget #[
+      (``QQRHPrimeRootArithmetic.PartB.BudgetParams.bell_tail,
+        ``QQRHPrimeRootArithmetic.PartB.Compact.shiftedTail),
       (``Data.abs_gridParam_le, ``Data.absByCentres),
       (``Data.hasGap_gridParam, ``Data.gapByOrder),
       (``Data.gridParam_interlace, ``Data.interlaceByCounts),
@@ -1648,7 +1658,7 @@ run_cmd Lean.Elab.Command.liftCoreM do
 
 /-- The score on just the successor suffices for the cofinal comparison. -/
 theorem factor16 : PrimeRootFactor16 score := by
-  obtain ⟨N, hN⟩ := QQRHGrid.eventualRaw budget
+  obtain ⟨N, hN⟩ := QQRHGrid.eventualRaw QQRHGrid.tailBudget
   intro L
   let n := max L (max N 1024)
   let m := PrimeSeedAdmissibility.primeChain 5 (n + 1)

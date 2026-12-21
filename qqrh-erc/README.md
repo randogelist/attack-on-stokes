@@ -83,6 +83,15 @@ Timings are individual observations and vary with worker load.
 | [r21](https://github.com/randogelist/test/actions/runs/50721387974/job/156514308477) | 94,446,565 | 1,154,378 | 75.896 | 285.109 |
 | [r23](https://github.com/randogelist/test/actions/runs/50723003606/job/156519435094) | 94,442,868 | 1,158,075 | 0.059 | 198.703 |
 | [r24](https://github.com/randogelist/test/actions/runs/50723729451/job/156521729039) | 94,443,938 | 1,157,005 | 0.085 | 110.366 |
+| [r25](https://github.com/randogelist/test/actions/runs/50723968635/job/156522475169) | 94,435,237 | 1,165,706 | 0.077 | 239.496 |
+
+The [r25 grid proof](https://github.com/randogelist/test/actions/runs/50723468237/job/156520887790)
+saved 7,631 records over r23. It checks parity once for the common
+shift and shares a separation argument across both block orders.
+The r24 Gaussian experiment added 1,070 records relative to r23.
+Both experiments passed on their own revision. The r26 lattice
+[proof check](https://github.com/randogelist/test/actions/runs/50723968635/job/156522475078)
+also passed and reached 199 redirected names.
 
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
@@ -114,6 +123,16 @@ universe parameters and the final invocation of Part A are retained.
 Lean checks each new body before its callers. The counter reports import,
 type comparison, recursor indexing and per-root wall time separately.
 These timings leave record accounting unchanged.
+
+The r29 experiment starts at r25. The largest contributions local to
+the QQRH package included bell_tail (8,663), slope_pair (7,846) and
+separation (6,682). For u = v − (y + t) outside the window, the width
+bounds give N ≤ 3|u|. Hence 4y + 2t + N ≤ 21|u| and t ≤ |u|/21.
+Multiplication gives exactly the exponent inequality needed in the tail.
+The concrete budget and the generic raw estimate are traversed together.
+The slope and wave arguments share a single Gaussian width identity.
+The final root is still the explicit Part A application to the Part B
+score witness and the cofinal theorem.
 
 The combined proof applies the cofinal implication to the Part B score
 witness. The implication uses the cofinal hypothesis alone. The shared
