@@ -6,7 +6,7 @@ use warnings;
 use Cwd qw(abs_path);
 use File::Compare qw(compare);
 
-my ($dest, $path, $slot) = @ARGV;
+my ($dest, $path, $slot, $scope) = @ARGV;
 $slot //= "02";
 die "Invalid worker slot\n" unless $slot =~ /\A0[123]\z/ ||
     ($slot eq "04" && ($ENV{LEANER_NATIVE_LEASE} // "") =~ /"request":"qqrh-dag-[a-f0-9]{10}-e04-r[0-9]+"/);
@@ -47,6 +47,15 @@ sub merge_dirs {
     }
 }
 merge_dirs($dest, @roots);
+if (defined $scope) {
+    die "Invalid view scope\n" unless $scope eq "viaPaired" && $slot eq "02" &&
+        ($ENV{LEANER_NATIVE_LEASE} // "") =~ /"request":"rhred-vpdag-[a-f0-9]{10}-e02-r1"/;
+    for my $file (qw(RHRed/FitRoute RHRed/FitBudget RHRed/Ladder RHRed/LogThree New/Data/DataExist)) {
+        die "Missing restored module $file\n" unless -s "$dest/$file.olean";
+    }
+    print "VIA_VIEW roots=", scalar @roots, " directories=$dirs links=$links\n";
+    exit 0;
+}
 if ($slot eq "03") {
     for my $file (qw(Mathlib RHMaster/QQRHClosure RHRed/LocalCap
                      QQRH_PartB/Spine/AbelReduction QQRH_PartB/Spine/BudgetMain

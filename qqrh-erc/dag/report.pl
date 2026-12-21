@@ -13,8 +13,9 @@ my $file = $source ? "import_dag.json" : "dag.json";
 open my $fh, '<:raw', "$out/$file" or die "$file: $!";
 my $g = decode_json(do { local $/; <$fh> });
 close $fh;
-die "Wrong module\n" unless $g->{root_module} eq 'QQRH_PartA.Combined';
-my $root = "QQRHPrimeRootArithmetic.PartA.partAB";
+my $paired = !$source && $g->{root_module} eq "RHRed.FitRoute";
+die "Wrong module\n" unless $paired || $g->{root_module} eq 'QQRH_PartA.Combined';
+my $root = $paired ? "RHRed.Twist.viaPaired" : "QQRHPrimeRootArithmetic.PartA.partAB";
 my $modules = $source ? $g->{nodes} : $g->{modules};
 my $key = $source ? "imports" : "imports_in_cone";
 my (%index, %degree, %rev);
@@ -58,7 +59,7 @@ if (open my $inv, '<:raw', "$out/source-files.tsv") {
     close $dead or die "close outside list: $!";
     close $inv;
 }
-print "QQRH_FILES $mode matched=$live lines=$live_lines outside=$other outside_lines=$other_lines\n";
+print "QQRH_FILES $mode matched=$live lines=$live_lines outside=$other outside_lines=$other_lines\n" unless $paired;
 # Indexed, line-bounded JSON diagnostics. No source, proof terms or binaries.
 sub row {
     my ($tag, $value) = @_;
@@ -86,6 +87,12 @@ for my $i (0 .. $#$nodes) {
     my $name = $nodes->[$i]{name};
     die "Duplicate declaration\n" if exists $id{$name};
     $id{$name} = $i;
+}
+if ($paired) {
+    for my $d (qw(RHRed.Twist.fromPaired RHRed.Twist.singletonSupply RHRed.Twist.fromLifts
+                  exists_isFitFamily Data.exists_family_covolumeSq_le)) {
+        die "Expected dependency $d\n" unless exists $id{$d};
+    }
 }
 row("dag", \%header);
 row("module", $_) for @$modules;

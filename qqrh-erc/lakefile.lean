@@ -61,3 +61,14 @@ target qqrhDag04 pkg : Unit := do
       runQQRHAction driver
       return ()
   return job
+
+/-- Read the original viaPaired proof only from a restored Leaner 2 cache. -/
+target viaPairedDag pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    let driver := pkg.dir / "dag" / "via-paired.sh"
+    if (← getNoBuild) then
+      runQQRHAction driver #["--probe"]
+    buildAction (BuildTrace.nil "viaPaired dependencies") (pkg.buildDir / "via-paired.trace") do
+      runQQRHAction driver
+      return ()
+  return job
