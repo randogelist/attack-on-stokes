@@ -1,14 +1,26 @@
 # Uniform prime-root windows for RH-RED
 
-**Lean 4.33.0 · 20 December 2026**
+**Lean 4.33.0 · 21 December 2026**
 
 The full package passed its native build at `7dfc10426e`. The [standalone ERC comparison](ERC-7dfc10426e.md) records the source revisions, theorem, assumptions and counting method. The package uses relative Lake paths into this repository.
 
 ## Optimization status
 
-[Revision `3ba85592f1`](https://github.com/randogelist/attack-on-stokes/commit/3ba85592f18d9f831dc27fe470400415c2146baf) is a source candidate for `RHRedPrimeRoot.radialRH : RiemannHypothesis`. Its [worker 3 request](https://github.com/randogelist/test/actions/runs/50685227862/job/156399747886) targets the full package. Native acceptance and a standalone ERC for this revision are pending. The measured count of 92,527,167 belongs to `7dfc10426e`.
+**The lowest complete PrimeRoot export measured here contains 92,527,167 records** at [`7dfc10426e`](ERC-7dfc10426e.md). Reaching the 87 million range would require saving at least 4,527,168 more records in a standalone export of `RHRedPrimeRoot.radialRH : RiemannHypothesis`.
 
-[GridBound](RHRedPrimeRoot/GridBound.lean) bounds every row and both types of block by the same final weight. A common final step absorbs a shift of at most one. The packer checks `Data.absByCentres` against the type of `Data.abs_gridParam_le`. It also normalizes the names of bound variables and universe parameters on internal theorems to allow more sharing. The final declaration keeps the original RH type. Its dependency checks still require the prime-root predicate and both window theorems.
+[Revision `428263cbe8`](https://github.com/randogelist/attack-on-stokes/tree/428263cbe88c59be5c91fc055c43b656d7ac9f4a/rh-red/prime-root) adds five replacements to the six used for the measured baseline. [Prepared](RHRedPrimeRoot/Prepared.lean) checks each replacement at the original type, then rebuilds the affected callers. It also compares two ways of deriving RH from the same `fixedBound` and selects the smaller dependency graph.
+
+| Replaced lemma | New argument |
+|---|---|
+| `Data.abs_gridParam_le` | [Bound rows and blocks by the final weight](RHRedPrimeRoot/GridBound.lean) |
+| `Data.hasGap_gridParam` | [Use the order of block centres](RHRedPrimeRoot/GridGap.lean) |
+| `Data.paramsCorrespond_first_arrow` | [Apply symmetry to the first arrow](RHRedPrimeRoot/Arrow.lean) |
+| `Data.exists_isSteep` | [Use rank differences](RHRedPrimeRoot/GridFurther.lean) |
+| `groupCohomology.exists_div_of_norm_eq_one` | [Sum over one cycle of the generator](RHRedPrimeRoot/Hilbert90.lean) |
+
+[Leaner 3](https://github.com/randogelist/test/actions/runs/50697357571/job/156438220589) built `RHRedPrimeRoot.Prepared` and selected `RHRedPrimeRoot.Receiver.fromFixedBound`. The checked intermediate proof used 142,288,992 compound nodes, down from 144,378,375 in its direct control. Both had the same three reported axioms. The job was cancelled during `RHRedPrimeRoot.main`, before the package checks and standalone export. **ERC for this revision is unmeasured.** The node difference cannot be subtracted from the baseline ERC.
+
+[Main](RHRedPrimeRoot/main.lean) selects `.proofs` for the final pass. This mode keeps the prepared definitions, structures and named theorem statements fixed. It embeds a proof only at its original universe parameters and tries beta and zeta reduction on bodies of up to 8,192 distinct nodes. The experimental `.grid` and `.full` modes also rebuild selected definitions and structures. The final checks require the prime-root predicate, the fixed and uniform windows and the original conclusion.
 
 ### Optional lattice experiment
 
