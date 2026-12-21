@@ -1,0 +1,19 @@
+name = "AttackOnPrimes"
+defaultTargets = ["PrimeRootInfinitude"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "PrimeRootDecomposition"
+
+[[lean_lib]]
+name = "PrimeRootInfinitude"
+
+[[lean_lib]]
+name = "PrimeSeedAdmissibility"
+
+[[lean_lib]]
+name = "PrimeSeedPrimality"

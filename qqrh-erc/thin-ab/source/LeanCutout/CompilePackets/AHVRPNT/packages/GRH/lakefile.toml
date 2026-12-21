@@ -1,0 +1,23 @@
+name = "GRH"
+srcDir = "../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src"
+defaultTargets = ["Lib","New"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../../../../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Lib"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "New"
+globs = ["New.+"]

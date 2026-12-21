@@ -1,0 +1,78 @@
+name = "QQRHPartBCandidate"
+defaultTargets = ["QQRH_PartB"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "AttackOnPrimes"
+path = "../attack-on-primes"
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[lean_lib]]
+name = "CX_this"
+
+[[lean_lib]]
+name = "QQRH_PartB"
+roots = [
+  "QQRH_PartB.Spine.Score",
+  "QQRH_PartB.Spine.Rounding",
+  "QQRH_PartB.Spine.GaussianKernel",
+  "QQRH_PartB.Spine.BudgetDefinition",
+  "QQRH_PartB.Spine.GaussianDerivative",
+  "QQRH_PartB.Spine.BudgetBasis",
+  "QQRH_PartB.Spine.BudgetLow",
+  "QQRH_PartB.Spine.BudgetHigh",
+  "QQRH_PartB.Spine.BudgetMain",
+  "QQRH_PartB.Spine.Budget",
+  "QQRH_PartB.Spine.GaussianAbel",
+  "QQRH_PartB.Spine.PrimePowers",
+  "QQRH_PartB.Spine.GaussianWave",
+  "QQRH_PartB.Spine.LowHeight",
+  "QQRH_PartB.Spine.Variation",
+  "QQRH_PartB.Spine.Threshold",
+  "QQRH_PartB.Spine.AbelReduction",
+  "QQRH_PartB.Spine.Cap",
+  "QQRH_PartB.Spine.Jump",
+  "QQRH_PartB.Spine.Factor",
+  "QQRH_PartB.Spine.RawEndpoint",
+  "QQRH_PartB.Spine.Enclosure",
+  "QQRH_PartB.Spine.Accuracy",
+  "QQRH_PartB.Spine.TermCertificate",
+  "QQRH_PartB.Spine.Atan",
+  "QQRH_PartB.Spine.Log",
+  "QQRH_PartB.Spine.Interval",
+  "QQRH_PartB.Spine.Exp",
+  "QQRH_PartB.Spine.ExpPoint",
+  "QQRH_PartB.Spine.Sqrt",
+  "QQRH_PartB.Spine.Square",
+  "QQRH_PartB.Spine.TermProof",
+  "QQRH_PartB.main",
+]
+
+[[lean_lib]]
+name = "QQRHMassXi"
+srcDir = "../LeanCutout/QUASIQUASI-RIEMANN-HYPOTHESIS/ae2d1401c94fa8d4c3c2d178d8a2965df0010718/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0/QQRH_FULL_X_ANCHOR_2_LEAN_v0_1_0"
+roots = [
+  "AWPIRH.XiCore",
+]
+
+[[lean_lib]]
+name = "QQRHMassGeometry"
+srcDir = "../LeanCutout/CompilePackets/RemoteQQRH/sources"
+roots = [
+  "AngularMaster.ZeroGeometry",
+]
+
+[[lean_lib]]
+name = "QQRHMassHeight"
+srcDir = "../LeanCutout/Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5"
+roots = [
+  "AngularMaster.ThetaKernelExplicitBound",
+  "AngularMaster.ZeroFreeSeed",
+]

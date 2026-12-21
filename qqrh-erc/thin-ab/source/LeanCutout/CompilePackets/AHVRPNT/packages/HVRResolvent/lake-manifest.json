@@ -1,0 +1,27 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../GRH"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../../../../../../../../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "HVRResolvent",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

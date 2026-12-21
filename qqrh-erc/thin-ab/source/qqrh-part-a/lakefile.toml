@@ -1,0 +1,29 @@
+name = "QQRHPartA"
+defaultTargets = ["QQRH_PartA"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "QQRHPartBCandidate"
+path = "../qqrh-part-b"
+
+[[lean_lib]]
+name = "QQRH_PartA"
+roots = [
+  "QQRH_PartA.Spine.Cofinal",
+  "QQRH_PartA.main",
+  "QQRH_PartA.Spine.CapWedge",
+  "QQRH_PartA.Combined",
+  "QQRH_PartA.Audit",
+]
+
+[[lean_lib]]
+name = "QQRHPartAAngular"
+srcDir = "../LeanCutout/CompilePackets/RemoteQQRH/sources"
+roots = [
+  "AngularMaster.QQRHGeometry",
+  "RHMaster.QQRHClosure",
+]

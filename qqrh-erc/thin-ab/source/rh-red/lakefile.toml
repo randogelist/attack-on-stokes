@@ -1,0 +1,25 @@
+name = "RHRed"
+defaultTargets = ["RHRed"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RemoteAHVR"
+path = "../LeanCutout/CompilePackets/RemoteAHVR"
+
+[[lean_lib]]
+name = "RHCriterion"
+
+[[lean_lib]]
+name = "RHInterchange"
+
+[[lean_lib]]
+name = "RHRed"
+roots = [
+  "RHRed.Box",
+  "RHRed.LocalCap",
+  "RHRed.Mass",
+]

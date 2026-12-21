@@ -1,0 +1,22 @@
+name = "RemoteAHVR"
+defaultTargets = ["RemoteAHVRSources"]
+moreLeanArgs = ["--tstack=400000"]
+enableArtifactCache = true
+
+[leanOptions]
+maxHeartbeats = 4000000
+linter.all = false
+
+[[require]]
+name = "AHVRPNT"
+path = "../AHVRPNT"
+
+[[lean_lib]]
+name = "RemoteAHVRSources"
+srcDir = "upstream"
+roots = [
+  "DonorReciprocal",
+  "DonorReciprocalBase",
+  "RHNative.CompactPrimeError",
+  "RHNative.ZeroExclusion",
+]

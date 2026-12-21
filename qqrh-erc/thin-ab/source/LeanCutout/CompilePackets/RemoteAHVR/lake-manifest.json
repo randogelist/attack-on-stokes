@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "name": "AHVRPNT",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "../AHVRPNT"
+    },
+    {
+      "type": "path",
+      "name": "GRH",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../AHVRPNT/packages/GRH"
+    },
+    {
+      "type": "path",
+      "name": "HVRResolvent",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "dir": "../AHVRPNT/packages/HVRResolvent"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../../../../../../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "RemoteAHVR",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

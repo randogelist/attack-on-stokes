@@ -1,0 +1,15 @@
+name = "HVRResolvent"
+srcDir = "../../../../Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/hvr-resolvent-4330-v1/project/src"
+defaultTargets = ["HVRResolvent"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "GRH"
+path = "../GRH"
+
+[[lean_lib]]
+name = "HVRResolvent"
+roots = [
+  "RiemannHypothesis.ComplexAnalysis.MellinGrowth",
+  "RiemannHypothesis.Xi.ThetaKernelMellinGrowth",
+]

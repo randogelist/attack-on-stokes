@@ -1,0 +1,51 @@
+module	change	lines_in_prior_core	lines_now
+CX_this	narrow imports	44	44
+AWPIRH.XiCore	original excerpt, omitted lines 22–23, 28–34, 40–49, 112–138 and narrow imports	139	91
+AngularMaster.ZeroGeometry	original excerpt, omitted lines 54–57	67	64
+RiemannHypothesis.Xi.ThetaKernelMellinGrowth	original excerpt, omitted lines 10–26, 66–211, 227–244	245	65
+RHMaster.QQRHClosure	original excerpt, omitted lines 66–68	73	71
+QQRH_PartB.Spine.Score	original excerpt, omitted lines 183–206	209	185
+QQRH_PartA.main	move side results and their original checks to Audit	46	35
+DonorPsiCenter	narrow imports	17	19
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.SummableNinePowMulInvSqSucc	narrow imports	322	334
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TsumOneDivRpowLe	narrow imports	92	104
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsFactorOrder	narrow imports	41	53
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormOneSubConjMul	narrow imports	243	243
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionStrip	narrow imports	134	134
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.NormSubOneMulRiemannZetaLe	narrow imports	217	229
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ImportsMore	narrow imports	177	177
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.ExistsBoundRight	narrow imports	359	359
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivEqOrderDivAddAnalytic	narrow imports	41	53
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.CompletedLFunctionNeZeroOfReNonpos	narrow imports	148	160
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.LogDerivLFunctionNearZero	narrow imports	177	177
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.BdIntEqZeroOfPrimitive	narrow imports	217	229
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.AnalyticAtDslope	narrow imports	298	298
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunction	narrow imports	337	337
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.PerronIntegralShiftPrimitiveLFunctionStatement	narrow imports	7	6
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FinsumMemLeOfSubset	original excerpt, omitted lines 16–24 and narrow imports	108	99
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.FiniteBox	narrow imports	125	125
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronKernel	narrow imports	404	416
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedPerronPsi	narrow imports	608	608
+Development.AbelianVarietyTheory.Proofs.GlobalInterpolation.TruncatedExplicitFormula	narrow imports	72	72
+RHRed.Box	narrow imports	33	33
+Lib.General.LinearAlgebra.Base	narrow imports	160	720
+RHCriterion	original excerpt, omitted lines 5–7, 34–88 and narrow imports	89	30
+RHInterchange	original excerpt, omitted lines 11–13	14	11
+RHRed.LocalCap	narrow imports	54	55
+QQRH_PartB.Spine.BudgetBasis	narrow imports	149	150
+QQRH_PartB.Spine.Budget	narrow imports	110	111
+RHNative.ZeroExclusion	narrow imports	45	46
+QQRH_PartB.Spine.GaussianAbel	narrow imports	107	108
+QQRH_PartB.Spine.PrimePowers	narrow imports	59	60
+AngularMaster.ZeroFreeSeed	original excerpt, omitted lines 107–114	129	122
+QQRH_PartB.Spine.Variation	narrow imports	124	125
+PrimeRootInfinitude	narrow imports	50	50
+QQRH_PartB.Spine.Jump	narrow imports	234	235
+QQRH_PartB.Spine.Atan	narrow imports	71	72
+QQRH_PartB.main	move side results and their original checks to Audit	46	37
+QQRH_PartA.Combined	move side results and their original checks to Audit	79	49
+QQRH_PartA.Audit	downstream reporting module	1	77
+RieszRoute	unused module removed	15	0
+RHRed.Error	unused module removed	72	0
+RHRed.Explicit	unused module removed	46	0
+QQRH_PartA.Spine.Frozen	projections moved to Audit	17	0
