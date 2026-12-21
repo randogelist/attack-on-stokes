@@ -136,7 +136,7 @@ private theorem nodeRow (i : ℕ) (hi : 2 ≤ i) : admissibleRow (node i % 9240)
   have hgt : 11 < node (j+1) := hle.trans_lt (increasing (show 1 < j+1 from hi))
   have hp := (nodePrime (j+1)).1
   have h8 : node (j+1) % 8 = 1 ∨ node (j+1) % 8 = 7 := by
-    letI : Fact (Nat.Prime (node (j+1))) := ⟨hp⟩
+    let : Fact (Nat.Prime (node (j+1))) := ⟨hp⟩
     have hne : node (j+1) ≠ 2 := ((by decide : 2 ≤ 11).trans_lt hgt).ne'
     exact (ZMod.exists_sq_eq_two_iff (p := node (j+1)) hne).mp
       (prime_factor_two_isSquare (nodePrime j).1 (nodePrime j).2 hp (nodeEdge j).divides)
@@ -758,9 +758,162 @@ private theorem belowThreshold {s u : ℕ} (hu : u < 4 * s) :
     _ = s * (4 * k ^ (k * (k + 1))) := by rw [Nat.mul_comm 4 s, Nat.mul_assoc]
     _ ≤ _ := Nat.mul_le_mul_left s hfour
 
+-- Both the slope proof and the box proof start with a zero in the open strip.
+theorem stripZero {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1)
+    (hz : riemannZeta s = 0) : AWPIRH.NontrivialZero s := by
+  refine ⟨hz, ?_, ?_⟩
+  · rintro ⟨n, hn⟩
+    have hre := congrArg Complex.re hn
+    simp [Complex.mul_re] at hre
+    linarith only [h0, hre, (Nat.cast_nonneg n : (0:ℝ) ≤ n)]
+  · intro hs
+    rw [hs, Complex.one_re] at h1
+    exact (lt_irrefl _ h1)
+
+theorem heightFromStrip : LowHeightExclusion := by
+  intro T s hs
+  obtain ⟨h0,h1,_,hz⟩ := hs
+  have hζ : riemannZeta s = 0 := by
+    simpa only [DirichletCharacter.LFunction_modOne_eq] using hz
+  exact lt_of_not_ge fun hsmall =>
+    AngularMaster.actual_xi_ne_zero_of_low_height h0.le h1.le hsmall
+      (AWPIRH.xi_zero_of_nontrivialZero (stripZero h0 h1 hζ))
+
+-- At unit or greater heat time the same Gaussian also bounds the
+-- first derivative with coefficient 1. Its integrated mass is ≤ 3/2.
+open RHRed.Box
+
+private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
+    |1 / 2 + d| ≤ Real.exp ((r*d)^2 / 2) ∧
+    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ 3 * Real.exp ((r*d)^2 / 2) := by
+  have hr0 := zero_lt_one.trans_le hr
+  have hsq : r ≤ r^2 := by rw [sq]; exact le_mul_of_one_le_right hr0.le hr
+  have hd : r * d^2 ≤ (r*d)^2 := by
+    rw [mul_pow]
+    exact mul_le_mul_of_nonneg_right hsq (sq_nonneg d)
+  have he := Real.add_one_le_exp ((r*d)^2 / 2)
+  constructor
+  · have hd' := (le_mul_of_one_le_left (sq_nonneg d) hr).trans hd
+    exact abs_le.mpr ⟨by linarith only [he, hd', sq_nonneg (d+1)],
+      by linarith only [he, hd', sq_nonneg (d-1)]⟩
+  · have hm : r * (1 / (2 * r^2)) ≤ 1 / 2 := by
+      rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
+      linarith only [hsq]
+    have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
+    rw [pull]
+    exact abs_le.mpr ⟨by linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d),
+        sq_nonneg (r*d+1), sq_nonneg (r*d)],
+      by linarith only [he, hd, sq_nonneg (r*d-1),
+        (by positivity : 0 ≤ r * (1 / (2*r^2)))]⟩
+
+private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
+    Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
+    Real.sqrt (heatTime h) * |scoreBend m h b x| ≤
+      3 * wide (heatTime h) (center m h b) x := by
+  let r := Real.sqrt (heatTime h)
+  let d := scoreDrift m h b x
+  let H := scoreBell m h b x
+  let W := wide (heatTime h) (center m h b) x
+  have ht0 : 0 < heatTime h := by linarith
+  have hr : 1 ≤ r := by simpa [r] using Real.sqrt_le_sqrt ht
+  have hr2 : r ^ 2 = heatTime h := Real.sq_sqrt ht0.le
+  have hH : 0 ≤ H := by unfold H scoreBell; positivity
+  have hW : Real.exp ((r*d)^2 / 2) * H = W := by
+    have hex : (r*d)^2 / 2 + -((x - center m h b)^2) / (4 * heatTime h) =
+        -(1 / (8 * heatTime h)) * (x - center m h b)^2 := by
+      rw [mul_pow, hr2]
+      unfold d scoreDrift
+      field_simp
+      ring
+    unfold H W scoreBell wide
+    rw [← mul_div_assoc, ← Real.exp_add, hex]
+  have hn : r * W ≤ 1 := by
+    unfold W wide
+    rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
+    have he : Real.exp (-(1 / (8 * heatTime h)) * (x - center m h b) ^ 2) ≤ 1 :=
+      Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg
+        (neg_nonpos.mpr (by positivity)) (sq_nonneg _))
+    have hrle : r ≤ Real.sqrt (4 * Real.pi * heatTime h) :=
+      Real.sqrt_le_sqrt (le_mul_of_one_le_left ht0.le (by linarith [Real.pi_gt_three]))
+    exact (mul_le_of_le_one_right (zero_le_one.trans hr) he).trans (by simpa using hrle)
+  obtain ⟨h₁,h₂⟩ := profile (d := d) hr
+  rw [hr2] at h₂
+  constructor
+  · unfold scoreSlope
+    rw [abs_mul, abs_neg, abs_of_nonneg hH]
+    have h := mul_le_mul_of_nonneg_right h₁ hH
+    rw [hW] at h
+    exact (mul_le_mul_of_nonneg_left h (zero_le_one.trans hr)).trans hn
+  · unfold scoreBend
+    rw [abs_mul, abs_of_nonneg hH, ← mul_assoc]
+    have h := mul_le_mul_of_nonneg_right h₂ hH
+    rw [mul_assoc (3 : ℝ), hW] at h
+    exact h
+
+theorem variation {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool)
+    {a c : ℝ} (hac : a ≤ c) :
+    Real.sqrt (heatTime h) * (|scoreSlope m h b a| + |scoreSlope m h b c| +
+      ∫ x in a..c, |scoreBend m h b x|) ≤ 13 / 2 := by
+  let W := wide (heatTime h) (center m h b)
+  have ht0 : 0 < heatTime h := by linarith
+  have hwc : Continuous W := by unfold W wide; fun_prop
+  have hbc : Continuous (scoreBend m h b) := by
+    unfold scoreBend scoreDrift scoreBell
+    fun_prop
+  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 3 * (3 / 2) := by
+    rw [← intervalIntegral.integral_const_mul]
+    calc
+      _ ≤ ∫ x in a..c, 3 * W x :=
+        intervalIntegral.integral_mono_on hac
+          ((continuous_const.mul hbc.abs).intervalIntegrable a c)
+          ((continuous_const.mul hwc).intervalIntegrable a c)
+          (fun x _ => (waveControl (m := m) ht b x).2)
+      _ ≤ _ := by
+        rw [intervalIntegral.integral_const_mul]
+        exact mul_le_mul_of_nonneg_left (high_wide_integral ht0 hac (center m h b)) (by norm_num)
+  linarith only [hi, (waveControl (m := m) ht b a).1, (waveControl (m := m) ht b c).1]
+
+/-- One rate constant works for every box, shift and admissible width. -/
+theorem waveUniform :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (T : ℝ) (hT : 2 ≤ T) (a c : ℝ),
+      4 ≤ Real.exp a → a ≤ c → ∀ (m h : ℕ) (b : Bool), 1 ≤ heatTime h →
+        Real.sqrt (heatTime h) * |∫ v in a..c, Real.exp v *
+          deriv (gaussWeight m h b) (Real.exp v) * boxSum hT (Real.exp v)| ≤ C := by
+  obtain ⟨M, hM, h⟩ := gaussWave_ibp heightFromStrip
+  refine ⟨5 * M * (13 / 2), by positivity, ?_⟩
+  intro T hT a c ha hac m k b ht
+  have hw := mul_le_mul_of_nonneg_left (h T hT a c ha hac m k b)
+    (Real.sqrt_nonneg (heatTime k))
+  rw [mul_left_comm (Real.sqrt (heatTime k)) (5 * M)] at hw
+  exact hw.trans (mul_le_mul_of_nonneg_left
+    (variation (m := m) ht b hac) (by positivity))
+
+-- Specialize just the two cached proof terms between the wave
+-- estimate and EventualRaw. Every new declaration keeps its original
+-- type and is submitted to the kernel with the replacement proof.
+open Lean in
+set_option Elab.async false in
+run_cmd Lean.Elab.Command.liftCoreM do
+  let mut old := ``QQRHPrimeRootArithmetic.PartB.wave_uniform
+  let mut fresh := ``QQRHPrimeRootArithmetic.PartB.Compact.waveUniform
+  for (src, dst) in #[
+      (``QQRHPrimeRootArithmetic.PartB.wave_x_bound,
+        `QQRHPrimeRootArithmetic.PartB.Compact.waveBound),
+      (``QQRHPrimeRootArithmetic.PartB.eventualRaw_of_budget,
+        `QQRHPrimeRootArithmetic.PartB.Compact.rawFromBudget)] do
+    let some (.thmInfo th) := (← getEnv).find? src | throwError "Expected theorem {src}"
+    let body := th.value.replace fun e => match e with
+      | .const n us => if n == old then some (.const fresh us) else none
+      | _ => none
+    unless body.getUsedConstants.contains fresh && !body.getUsedConstants.contains old do
+      throwError "Could not specialize {src} at {old}"
+    addDecl (.thmDecl { th with name := dst, value := body, all := [dst] })
+    old := src
+    fresh := dst
+
 /-- The score on just the successor suffices for the cofinal comparison. -/
 theorem factor16 : PrimeRootFactor16 score := by
-  obtain ⟨N, hN⟩ := eventualRaw_of_budget budget
+  obtain ⟨N, hN⟩ := rawFromBudget budget
   intro L
   let n := max L (max N 1024)
   let m := PrimeSeedAdmissibility.primeChain 5 (n + 1)
@@ -829,8 +982,13 @@ theorem reflectCap : _root_.RiemannHypothesis := by
   rw [← Real.exp_sub, ← mul_sub, hprod] at h₂
   linarith only [h₂, Real.add_one_le_exp 2]
 
-theorem cofinal : RHMaster.CofinalSlopeQQRH :=
-  RHMaster.cofinalSlopeQQRH_of_all (RHMaster.allSlopeQQRH_of_rh reflectCap)
+theorem cofinal : RHMaster.CofinalSlopeQQRH := by
+  intro M _
+  refine ⟨M, le_rfl, ?_⟩
+  intro s h0 h1 hw hz
+  have h := PartB.Compact.stripZero h0 h1 hz
+  rw [reflectCap s hz h.2.1 h.2.2, sub_self, abs_zero, mul_zero] at hw
+  exact (not_lt_of_ge (abs_nonneg s.im)) hw
 
 /-- Reassemble the same score, jumps, equivalence and arithmetic witness. -/
 theorem partB : CX_this PartB.score :=
@@ -857,6 +1015,8 @@ end QQRHPrimeRootArithmetic.Compact
 #check QQRHPrimeRootArithmetic.PartB.Compact.lowTail
 #check QQRHPrimeRootArithmetic.PartB.Compact.budget_high
 #check QQRHPrimeRootArithmetic.PartB.Compact.budgetAt
+#check QQRHPrimeRootArithmetic.PartB.Compact.variation
+#check QQRHPrimeRootArithmetic.PartB.Compact.roundingError
 #check QQRHPrimeRootArithmetic.PartB.Compact.factor16
 #check QQRHPrimeRootArithmetic.Compact.reflectCap
 #check QQRHPrimeRootArithmetic.Compact.partA

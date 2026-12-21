@@ -161,3 +161,15 @@ after emission. Entries adding at least 1,000 records enter a worker-local
 log. The report lists up to eight largest entries overall and up to twelve
 in QQRH. Shared records are charged to the first visit, so these numbers
 depend on traversal order. Removing a proof can save fewer records.
+
+## Variation on the logarithmic interval
+
+Write r = √t ≥ 1 and d = (v − y)/(2t). Then
+|1/2 + d| ≤ 1 + d²/2 ≤ exp((rd)²/2). Each weighted endpoint costs
+at most 1. The bend term costs at most 3 times the mass of the
+wide Gaussian, giving 2 + 3(3/2) = 13/2 in place of 10.
+
+The low-height estimate uses the strip bounds from the box itself.
+Two cached theorem bodies are specialized to this wave estimate.
+Lean checks each body at its original type. The original modules
+remain available, and the score still uses the Abel reduction.
