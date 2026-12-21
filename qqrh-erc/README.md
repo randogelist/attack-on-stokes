@@ -83,6 +83,8 @@ The proof-only revision checks six possible residue and multiplier
 pairs modulo 24. A kernel proof enumerates the 385 blocks covering the
 full period 9240. The label table has 960 slots of five bits. The
 transitions themselves are checked independently of the packing scheme.
+The offset proof handles the mod-8 and mod-3 conditions for both
+ends once. The repeated checks need only divisibility by 5, 7 and 11.
 Only 1,440 candidate edges survive the source filter. Of these, 855 have
 admissible targets, the same as in the original graph.
 
@@ -97,6 +99,12 @@ steps. The preceding prime then divides a strictly larger prime.
 For n ≥ 3 the bound is n + a + 11 since the chain starts 5, 31.
 For n = 2 it is n + 28. Both the earlier +26 bound and the frozen
 +27 bound follow. The original declarations are unchanged.
+
+The compact file imports the needed Part B modules directly.
+Its Part B import closure goes from 33 modules to 27, omitting main,
+RawEndpoint, Jump, Cap, Budget and BudgetLow. The two boundary estimates
+share a single bound on log 4. Cache restoration still requires the
+existing Combined build. These are structural counts, not ERC results.
 
 ## Explicit Gaussian window
 

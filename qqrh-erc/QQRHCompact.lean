@@ -1,4 +1,9 @@
-import QQRH_PartB.main
+import QQRH_PartB.Spine.AbelReduction
+import QQRH_PartB.Spine.BudgetHigh
+import QQRH_PartB.Spine.BudgetMain
+import QQRH_PartB.Spine.Factor
+import QQRH_PartB.Spine.TermProof
+import RHNative.ZeroExclusion
 import RHMaster.QQRHClosure
 import PrimeRootInfinitude
 
@@ -21,13 +26,15 @@ private instance decGood (a : ℕ) : Decidable (good a) := by
   unfold good
   infer_instance
 
-private def admissibleRow (a : ℕ) : Prop :=
-  (a % 8 = 1 ∨ a % 8 = 7) ∧
-  a % 3 ≠ 0 ∧ a % 5 ≠ 0 ∧ a % 7 ≠ 0 ∧ a % 11 ≠ 0
+-- The offset theorem handles 8 and 3 once, for both ends of a step.
+private def coprimeRow (a : ℕ) : Prop :=
+  a % 5 ≠ 0 ∧ a % 7 ≠ 0 ∧ a % 11 ≠ 0
 
-private instance decAdm (a : ℕ) : Decidable (admissibleRow a) := by
-  unfold admissibleRow
+private instance decCoprimeRow (a : ℕ) : Decidable (coprimeRow a) := by
+  unfold coprimeRow
   infer_instance
+
+private def admissibleRow (a : ℕ) : Prop := good a ∧ coprimeRow a
 
 -- Count survival in the first 28 rounds, with five bits per row.
 private def table : ℕ :=
@@ -39,19 +46,19 @@ private def label (a : ℕ) : ℕ :=
 
 private def localTest (a k : ℕ) : Prop :=
   let b := (2 * k * a + 1) % 9240
-  admissibleRow b →
-    (label b < label a ∨ 28 ≤ label a) ∧
-    (28 ≤ label a → 12 ≤ label b → k = 1 ∧ 28 ≤ label b)
+  coprimeRow b →
+    (if label a < 28 then decide (label b < label a)
+     else decide (label b < 12 ∨ (k = 1 ∧ 28 ≤ label b))) = true
 
 private instance decLocal (a k : ℕ) : Decidable (localTest a k) := by
   unfold localTest
   infer_instance
 
 private def blockTest (q : ℕ) : Prop :=
-  (admissibleRow (24*q + 1) → localTest (24*q + 1) 3) ∧
-  (admissibleRow (24*q + 7) → localTest (24*q + 7) 5) ∧
-  (admissibleRow (24*q + 17) → localTest (24*q + 17) 3 ∧ localTest (24*q + 17) 4) ∧
-  (admissibleRow (24*q + 23) → localTest (24*q + 23) 1 ∧ localTest (24*q + 23) 4)
+  (coprimeRow (24*q + 1) → localTest (24*q + 1) 3) ∧
+  (coprimeRow (24*q + 7) → localTest (24*q + 7) 5) ∧
+  (coprimeRow (24*q + 17) → localTest (24*q + 17) 3 ∧ localTest (24*q + 17) 4) ∧
+  (coprimeRow (24*q + 23) → localTest (24*q + 23) 1 ∧ localTest (24*q + 23) 4)
 
 private instance decBlock (q : ℕ) : Decidable (blockTest q) := by
   unfold blockTest
@@ -73,7 +80,7 @@ private theorem good_of_row {a : ℕ} (h : admissibleRow a) : good (a % 24) := b
   unfold good
   rw [Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 24),
     Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 24)]
-  exact ⟨h.1, h.2.1⟩
+  exact h.1
 
 private theorem step_mod (a k d : ℕ) :
     (2*k*a+1) % d = (2*k*(a % d)+1) % d := by
@@ -81,9 +88,8 @@ private theorem step_mod (a k d : ℕ) :
     Nat.mul_mod (2*k) a, Nat.mul_mod (2*k) (a % d), Nat.mod_mod]
 
 private theorem edgeTest {a k : ℕ} (ha : a < 9240) (hrow : admissibleRow a)
-    (hk : 1 ≤ k) (hk' : k ≤ 6) : localTest a k := by
-  dsimp only [localTest]
-  intro hnext
+    (hk : 1 ≤ k) (hk' : k ≤ 6) (hnext : admissibleRow ((2*k*a+1) % 9240)) :
+    localTest a k := by
   have hs := good_of_row hnext
   rw [Nat.mod_mod_of_dvd _ (by decide : 24 ∣ 9240), step_mod a k 24] at hs
   have hc := offsets ⟨a % 24, Nat.mod_lt _ (by decide)⟩ ⟨k, by omega⟩ hk
@@ -92,7 +98,7 @@ private theorem edgeTest {a k : ℕ} (ha : a < 9240) (hrow : admissibleRow a)
     (a%24 = 17 ∧ k = 3) ∨ (a%24 = 17 ∧ k = 4) ∨
     (a%24 = 23 ∧ k = 1) ∨ (a%24 = 23 ∧ k = 4) at hc
   have hb : blockTest (a / 24) := checked ⟨a / 24, by omega⟩
-  have ht : admissibleRow a → localTest a k := by
+  have ht : coprimeRow a → localTest a k := by
     rw [← Nat.div_add_mod a 24]
     rcases hc with ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩
     all_goals rw [h]
@@ -102,7 +108,7 @@ private theorem edgeTest {a k : ℕ} (ha : a < 9240) (hrow : admissibleRow a)
     · exact fun hr => (hb.2.2.1 hr).2
     · exact fun hr => (hb.2.2.2 hr).1
     · exact fun hr => (hb.2.2.2 hr).2
-  exact ht hrow hnext
+  exact ht hrow.2
 
 private def node (i : ℕ) := primeChain 5 i
 
@@ -134,13 +140,13 @@ private theorem nodeRow (i : ℕ) (hi : 2 ≤ i) : admissibleRow (node i % 9240)
     by_contra hb
     have hroot := isPrimeRoot_of_mod_eight hp (by omega)
     exact hroot.2.2 ⟨node j, (nodePrime j).1, (nodePrime j).2, rfl⟩
-  unfold admissibleRow
+  unfold admissibleRow good coprimeRow
   rw [Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 9240),
       Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 9240),
       Nat.mod_mod_of_dvd _ (by decide : 5 ∣ 9240),
       Nat.mod_mod_of_dvd _ (by decide : 7 ∣ 9240),
       Nat.mod_mod_of_dvd _ (by decide : 11 ∣ 9240)]
-  exact ⟨h8, avoid hp (by decide) (by omega), avoid hp (by decide) (by omega),
+  exact ⟨⟨h8, avoid hp (by decide) (by omega)⟩, avoid hp (by decide) (by omega),
     avoid hp (by decide) (by omega), avoid hp (by decide) (by omega)⟩
 
 private def height (i : ℕ) := label (node i % 9240)
@@ -167,13 +173,20 @@ private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
     omega
   have hres : node (i+1) % 9240 = (2*k*(node i % 9240)+1) % 9240 := by
     rw [hq, step_mod (node i) k 9240]
-  have hcheck := edgeTest (Nat.mod_lt _ (by decide : 0 < 9240)) (nodeRow i hi) hk1 hk6
+  have hnext := nodeRow (i+1) (by omega)
+  have hn := hnext
+  rw [hres] at hn
+  have hcheck := edgeTest (Nat.mod_lt _ (by decide : 0 < 9240)) (nodeRow i hi) hk1 hk6 hn
   dsimp only [localTest] at hcheck
   rw [← hres] at hcheck
-  obtain ⟨hr, hu⟩ := hcheck (nodeRow (i+1) (by omega))
-  refine ⟨hr, fun h ht => ?_⟩
-  obtain ⟨he,hb⟩ := hu h ht
-  exact ⟨by rw [hq, he, mul_one], hb⟩
+  have ht := hcheck hnext.2
+  change (if height i < 28 then decide (height (i+1) < height i)
+    else decide (height (i+1) < 12 ∨ (k = 1 ∧ 28 ≤ height (i+1)))) = true at ht
+  split at ht <;> simp only [decide_eq_true_eq] at ht
+  · exact ⟨Or.inl ht, fun h => False.elim (by omega)⟩
+  · refine ⟨Or.inr (by omega), fun _ h => ?_⟩
+    obtain ⟨he,hb⟩ := ht.resolve_left (not_lt_of_ge h)
+    exact ⟨by rw [hq, he, mul_one], hb⟩
 
 private theorem survives (d : ℕ) (hd : d ≤ 28) {i : ℕ} (hi : 2 ≤ i)
     (hs : ∀ j : ℕ, i ≤ j → j < i + d → node (j+1) < 14 * node j + 1) :
@@ -277,6 +290,19 @@ namespace QQRHPrimeRootArithmetic.PartB.Compact
 open MeasureTheory
 noncomputable section
 
+private theorem logFour : Real.log 4 ≤ 2 := by
+  rw [show (4 : ℝ) = 2 * 2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
+  linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+
+private theorem upperBoundary {m h : ℕ} {b : Bool} {N a c : ℝ}
+    (p : BudgetParams m h b N a c) :
+    gaussWeight m h b (Real.exp c) * (Real.log 4 * Real.exp c) ≤
+      2 * Real.exp (-(N / 8)) := by
+  rw [mul_left_comm]
+  have hb := p.boundary_tail (v := c) (Or.inr le_rfl)
+  exact (mul_le_mul_of_nonneg_left (le_abs_self _) (Real.log_nonneg (by norm_num : (1 : ℝ) ≤ 4))).trans
+    (mul_le_mul logFour hb (abs_nonneg _) (by norm_num))
+
 theorem lowTail {m h : ℕ} {b : Bool} {N a c : ℝ} (p : BudgetParams m h b N a c) :
     (∫ x in (1 : ℝ)..Real.exp a, |deriv (gaussWeight m h b) x| * (Real.log 4 * x)) ≤
       2 * Real.exp (-(N / 8)) := by
@@ -296,9 +322,6 @@ theorem lowTail {m h : ℕ} {b : Bool} {N a c : ℝ} (p : BudgetParams m h b N a
     exact ((gaussWeight_smooth m h b).differentiableOn_one.differentiableAt
       (isOpen_Ioi.mem_nhds (incl hx))).hasDerivAt
 
-  have h4 : Real.log 4 ≤ 2 := by
-    rw [show (4 : ℝ) = 2 * 2 by norm_num, Real.log_mul (by norm_num) (by norm_num)]
-    linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
   have he : f T * T ≤ Real.exp (-(N/8)) :=
     (le_abs_self _).trans (p.boundary_tail (v := a) (Or.inl le_rfl))
   calc
@@ -329,10 +352,9 @@ theorem lowTail {m h : ℕ} {b : Bool} {N a c : ℝ} (p : BudgetParams m h b N a
         exact mul_nonneg (Real.exp_pos _).le hpos
       change |deriv f x| * (Real.log 4 * x) ≤ (2 * T) * deriv f x
       rw [abs_of_nonneg hn, mul_comm (deriv f x)]
-      exact mul_le_mul_of_nonneg_right (mul_le_mul h4 hx.2 hx0.le (by norm_num)) hn
+      exact mul_le_mul_of_nonneg_right (mul_le_mul logFour hx.2 hx0.le (by norm_num)) hn
     _ = 2 * (f T * T - f 1 * T) := by
-      rw [intervalIntegral.integral_const_mul, hd]
-      ring
+      rw [intervalIntegral.integral_const_mul, hd, mul_assoc, mul_comm T, sub_mul]
     _ ≤ _ := by
       have hf : 0 ≤ f 1 * T := by unfold f gaussWeight T; positivity
       exact mul_le_mul_of_nonneg_left ((sub_le_self _ hf).trans he) (by norm_num)
@@ -344,7 +366,7 @@ private theorem log_primeCut (m : ℕ) :
   unfold primeCut
   rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]
   push_cast
-  ring
+  rfl
 
 private theorem parameters_of_width {m h : ℕ} (hm : (64 : ℝ) ≤ m)
     (hh : h ∈ widths m) (b : Bool) :
@@ -426,7 +448,7 @@ theorem budgetAt {A S : ℝ} (hA : 0 < A) {m : ℕ}
   have he := poly_exp_bound (A := A) (S := S) hA hm' hL
   change (8 + A * (64 * N ^ 2 + 8 * N + 2 * |S|)) * Real.exp (-(N / 8)) ≤ 1 at he
   have h₁ := budget_main p
-  have h₂ := budget_boundary p
+  have h₂ := upperBoundary p
   have h₃ := lowTail p
   have h₄ := budget_high (A := A) (S := S) p hA
   rw [hX] at h₁ h₂ h₄
