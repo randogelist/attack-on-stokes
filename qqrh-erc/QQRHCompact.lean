@@ -119,12 +119,12 @@ private lemma rowPairGap (o j a b : ℕ)
     (hs : entrySign o j (a + 1 - D.k) ≠ entrySign o j (b + 1 - D.k)) :
     2 * (D.h : ℤ) ≤ |2 * D.rowParameter τ a - 2 * D.rowParameter τ b| := by
   have hn : a + 1 - D.k ≠ b + 1 - D.k := fun e => hs (congrArg (entrySign o j) e)
-  rw [le_abs]
+  rw [← mul_sub, abs_mul, abs_of_nonneg (by decide : (0 : ℤ) ≤ 2)]
+  refine mul_le_mul_of_nonneg_left ?_ (by decide : (0 : ℤ) ≤ 2)
   rcases lt_or_gt_of_ne hn with h | h
-  · have := rowRankStep D τ a b h
-    omega
-  · have := rowRankStep D τ b a h
-    omega
+  · exact (rowRankStep D τ a b h).trans (le_abs_self _)
+  · rw [abs_sub_comm]
+    exact (rowRankStep D τ b a h).trans (le_abs_self _)
 
 /-- All positive blocks lie above all the rows. -/
 private lemma aboveRows (a l b : ℕ) (hb : b ≤ D.t) :
@@ -187,14 +187,18 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
   have hz : z.toNat ≤ 1 := by cases z <;> decide
   have ht := D.k_add_t_add_one_le_h₂
   have hh : D.h = 2 * D.h₂ := rfl
-  have cancel (a b c : ℤ) : a + c - (b + c) = a - b := by omega
-  have cancelEq (a b c : ℤ) : a + c = b + c ↔ a = b := by omega
+  have hStepPos : (0 : ℤ) < 2 * D.h := by omega
+  have separated {a b : ℤ} (hab : a + 2 * (D.h : ℤ) ≤ b) :
+      a ≠ b ∧ 2 * (D.h : ℤ) ≤ |a - b| := by
+    refine ⟨((lt_add_of_pos_right a hStepPos).trans_le hab).ne, ?_⟩
+    rw [abs_sub_comm]
+    exact (le_sub_iff_add_le'.mpr hab).trans (le_abs_self _)
   have both (x y : D.GridIndex z i j) :
       (D.gridParam z o i j τ x = D.gridParam z o i j τ y →
         D.gridBlockEquiv x = D.gridBlockEquiv y) ∧
       (D.gridSigns z o i j x ≠ D.gridSigns z o i j y →
         2 * (D.h : ℤ) ≤ |D.gridParam z o i j τ x - D.gridParam z o i j τ y|) := by
-    rw [atEntry, atEntry, cancelEq, cancel]
+    rw [atEntry, atEntry, add_right_cancel_iff, add_sub_add_right_eq_sub]
     unfold base gridSigns
     generalize D.gridBlockEquiv x = X
     generalize D.gridBlockEquiv y = Y
@@ -202,15 +206,16 @@ lemma gapByOrder (z : Bool) (i j : ℕ) (o := 0)
       rcases Y with (a' | ⟨l', b'⟩) | ⟨l', b'⟩ <;>
       dsimp only [Sum.elim, Pi.one_apply]
     · refine ⟨fun e ↦ ?_, rowPairGap D τ o j a a'⟩
-      have hrow : D.rowParameter τ a = D.rowParameter τ a' := by omega
+      have hrow : D.rowParameter τ a = D.rowParameter τ a' :=
+        mul_left_cancel₀ (by decide : (2 : ℤ) ≠ 0) e
       have eq : a = a' := Fin.ext ((D.varsigma_strictAnti τ).injective hrow)
       rw [eq]
     · have h := aboveRows D τ a l' b' (by omega)
-      exact ⟨fun e ↦ by omega, fun _ ↦ by rw [le_abs]; omega⟩
+      exact ⟨fun e ↦ ((separated h).1 e).elim, fun _ ↦ (separated h).2⟩
     · have h := negativeBlock D τ o j a l' b' z.toNat l'.isLt (by omega)
       exact ⟨fun e ↦ (h.1 e).elim, h.2⟩
     · have h := aboveRows D τ a' l b (by omega)
-      exact ⟨fun e ↦ by omega, fun _ ↦ by rw [le_abs]; omega⟩
+      exact ⟨fun e ↦ ((separated h).1 e.symm).elim, fun _ ↦ by rw [abs_sub_comm]; exact (separated h).2⟩
     · refine ⟨fun e ↦ ?_, fun h ↦ (h rfl).elim⟩
       have step := centreOrder D τ (l + 1) (l' + 1)
       have eq : l = l' := by apply Fin.ext; omega
