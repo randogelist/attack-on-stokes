@@ -114,6 +114,13 @@ def emit (env : Environment) (outPath : String) : IO Unit := do
   h.putStr "{\"root_module\":\"RHRed.FitRoute\",\"roots\":[\"RHRed.Twist.viaPaired\"],\"skip_prefixes\":[],\"nodes\":[\n"
   let mut pos := 0
   let mut edges := 0
+  -- Induced subgraph on project modules. Still traverse every library declaration.
+  let mut projectDecls := 0
+  let mut projectEdges := 0
+  let mut projectTerms := 0
+  let mut projectModules : Std.HashSet String := {}
+  let mut projectBoundary : NameHashSet := {}
+  let mut boundaryNames := 0
   let mut seen : NameHashSet := {}
   let mut axs : Array String := #[]
   let mut counts : Std.HashMap String Nat := {}
@@ -125,6 +132,10 @@ def emit (env : Environment) (outPath : String) : IO Unit := do
     let m := modOf cur
     let g := family m
     let some entry := r.graph[cur]? | throw <| IO.userError s!"missing entry {cur}"
+    if g != "other" then
+      projectDecls := projectDecls + 1
+      projectTerms := projectTerms + entry.size
+      projectModules := projectModules.insert m
     if let .axiomInfo _ := ci then axs := axs.push cur.toString
     counts := counts.insert m (counts.getD m 0 + 1)
     groups := groups.insert g (groups.getD g 0 + 1)
@@ -136,6 +147,12 @@ def emit (env : Environment) (outPath : String) : IO Unit := do
       unless seen.contains d do throw <| IO.userError s!"non-DAG edge {cur} -> {d}"
       ds := ds.push d.toString
       let md := modOf d
+      if g != "other" then
+        if family md != "other" then
+          projectEdges := projectEdges + 1
+        else if !projectBoundary.contains d then
+          projectBoundary := projectBoundary.insert d
+          boundaryNames := boundaryNames + 1
       if md != m then links := links.insert md
     seen := seen.insert cur
     importsByMod := importsByMod.insert m links
@@ -158,13 +175,17 @@ def emit (env : Environment) (outPath : String) : IO Unit := do
   h.putStr (toJson axs).compress
   h.putStr ",\"external_boundary_count\":0,\"summary\":"
   h.putStr (Json.mkObj [("nodes", toJson pos), ("compound_nodes", toJson r.nodes), ("edges", toJson edges),
-    ("modules", toJson counts.size), ("axioms", toJson axs.size)]).compress
+    ("modules", toJson counts.size), ("axioms", toJson axs.size),
+    ("project_nodes", toJson projectDecls), ("project_edges", toJson projectEdges),
+    ("project_compound_nodes", toJson projectTerms), ("project_modules", toJson projectModules.size),
+    ("project_boundary_decls", toJson boundaryNames)]).compress
   h.putStrLn "}"
   h.flush
   unless axs == #["Classical.choice", "Quot.sound", "propext"] do
     throw <| IO.userError s!"unexpected axiom list {axs}"
   for g in #["RHRed", "RHNative", "Lib", "New", "other"] do
     IO.println s!"PAIRED_GROUP {g} declarations={groups.getD g 0} compound_nodes={sizes.getD g 0}"
+  IO.println s!"PAIRED_PROJECT declarations={projectDecls} edges={projectEdges} modules={projectModules.size} compound_nodes={projectTerms} external_declarations={boundaryNames}"
   IO.println s!"PAIRED_GRAPH nodes={pos} edges={edges} modules={counts.size} compound_nodes={r.nodes} axioms={axs}"
 
 end PairedExport
