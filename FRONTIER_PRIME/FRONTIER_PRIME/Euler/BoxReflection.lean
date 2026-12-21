@@ -12,8 +12,11 @@ theorem box_reflection {ι : Type} [Fintype ι]
     (f : (ι → ℝ) → ℝ) (hf : ∀ (g : L) (x : ι → ℝ), f (g +ᵥ x) = f x)
     (b : ι → ℝ) :
     (∫ x in S, f (b - x)) = ∫ x in S, f x := by
+  haveI : VAddInvariantMeasure L (ι → ℝ) volume :=
+    ⟨fun g _ hs => (measurePreserving_add_left (volume : Measure (ι → ℝ)) g.val).measure_preimage
+      hs.nullMeasurableSet⟩
   let D := fun x : ι → ℝ => b - x
-  have hp : MeasurePreserving D volume volume := measurePreserving_sub_left volume b
+  have hp : MeasurePreserving D volume volume := Measure.measurePreserving_sub_left volume b
   have hd : MeasurableEmbedding D := hp.measurable.measurableEmbedding
     (show Function.Injective D from fun x y h => by
       change b - x = b - y at h
