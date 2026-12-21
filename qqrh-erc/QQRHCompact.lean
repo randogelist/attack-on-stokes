@@ -1451,11 +1451,12 @@ theorem heightFromStrip : LowHeightExclusion := by
 -- first derivative with coefficient 1. Its integrated mass is ≤ 3/2.
 open RHRed.Box
 
--- For x = r*d, use (x-2)² and (9*x+2)² to bound the two signs
--- with one square each. The combined variation is 2 + (9/4)(3/2).
+-- For x = r*d, the quadratic lower bound on exp(x²/2) suffices.
+-- Eight times its excess over x² - 1/2 + x/2 is
+-- (x²-3)² + 2(x-1)² + 1. Both signs now use the same wide Gaussian.
 private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
     |1 / 2 + d| ≤ Real.exp ((r*d)^2 / 2) ∧
-    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ 9 / 4 * Real.exp ((r*d)^2 / 2) := by
+    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ Real.exp ((r*d)^2 / 2) := by
   have hr0 := zero_lt_one.trans_le hr
   have hsq : r ≤ r^2 := by rw [sq]; exact le_mul_of_one_le_right hr0.le hr
   have hd : r * d^2 ≤ (r*d)^2 := by
@@ -1466,21 +1467,29 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
   · have hd' := (le_mul_of_one_le_left (sq_nonneg d) hr).trans hd
     exact abs_le.mpr ⟨by linarith only [he, hd', sq_nonneg (d+1)],
       by linarith only [he, hd', sq_nonneg (d-1)]⟩
-  · have hm : r * (1 / (2 * r^2)) ≤ 1 / 2 := by
-      rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
-      linarith only [hsq]
-    have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
-    rw [pull]
+  · have pull (x : ℝ) : r * |x| = |r * x| := by rw [abs_mul, abs_of_pos hr0]
+    have splitBend : r * (d ^ 2 + d / 2 - 1 / (2 * r ^ 2)) =
+        ((r*d)^2 - 1/2) / r + (r*d)/2 := by
+      field_simp <;> ring
+    rw [pull, splitBend]
     apply abs_le.mpr
     constructor
-    · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (9*(r*d)+2)]
-    · have hpos : 0 ≤ r * (1 / (2*r^2)) := by positivity
-      linarith only [he, hd, sq_nonneg (r*d-2), hpos]
+    · have hlow : -(1/2 : ℝ) ≤ ((r*d)^2 - 1/2) / r := by
+        rw [le_div_iff₀ hr0]
+        linarith only [hr, sq_nonneg (r*d)]
+      linarith only [he, hlow, sq_nonneg (r*d+1/2)]
+    · have hq := Real.quadratic_le_exp_of_nonneg (show 0 ≤ (r*d)^2/2 by positivity)
+      have hpos : 0 ≤ Real.exp ((r*d)^2 / 2) - (r*d)/2 := by
+        linarith only [he, sq_nonneg (r*d-1/2)]
+      have hu : (r*d)^2 - 1/2 ≤ Real.exp ((r*d)^2 / 2) - (r*d)/2 := by
+        linarith only [hq, sq_nonneg ((r*d)^2-3), sq_nonneg (r*d-1)]
+      rw [← le_sub_iff_add_le, div_le_iff₀ hr0]
+      exact hu.trans (le_mul_of_one_le_right hpos hr)
 
 private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
     Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
     Real.sqrt (heatTime h) * |scoreBend m h b x| ≤
-      9 / 4 * wide (heatTime h) (center m h b) x := by
+      wide (heatTime h) (center m h b) x := by
   let r := Real.sqrt (heatTime h)
   let d := scoreDrift m h b x
   let H := scoreBell m h b x
@@ -1518,30 +1527,28 @@ private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : 
   · unfold scoreBend
     rw [abs_mul, abs_of_nonneg hH, ← mul_assoc]
     have h := mul_le_mul_of_nonneg_right h₂ hH
-    rw [mul_assoc (9 / 4 : ℝ), hW] at h
+    rw [hW] at h
     exact h
 
 theorem variation {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool)
     {a c : ℝ} (hac : a ≤ c) :
     Real.sqrt (heatTime h) * (|scoreSlope m h b a| + |scoreSlope m h b c| +
-      ∫ x in a..c, |scoreBend m h b x|) ≤ 43 / 8 := by
+      ∫ x in a..c, |scoreBend m h b x|) ≤ 7 / 2 := by
   let W := wide (heatTime h) (center m h b)
   have ht0 : 0 < heatTime h := by linarith
   have hwc : Continuous W := by unfold W wide; fun_prop
   have hbc : Continuous (scoreBend m h b) := by
     unfold scoreBend scoreDrift scoreBell
     fun_prop
-  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 9 / 4 * (3 / 2) := by
+  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 3 / 2 := by
     rw [← intervalIntegral.integral_const_mul]
     calc
-      _ ≤ ∫ x in a..c, 9 / 4 * W x :=
+      _ ≤ ∫ x in a..c, W x :=
         intervalIntegral.integral_mono_on hac
           ((continuous_const.mul hbc.abs).intervalIntegrable a c)
-          ((continuous_const.mul hwc).intervalIntegrable a c)
+          (hwc.intervalIntegrable a c)
           (fun x _ => (waveControl (m := m) ht b x).2)
-      _ ≤ _ := by
-        rw [intervalIntegral.integral_const_mul]
-        exact mul_le_mul_of_nonneg_left (high_wide_integral ht0 hac (center m h b)) (by norm_num)
+      _ ≤ _ := high_wide_integral ht0 hac (center m h b)
   linarith only [hi, (waveControl (m := m) ht b a).1, (waveControl (m := m) ht b c).1]
 
 /-- One rate constant works for every box, shift and admissible width. -/
@@ -1551,7 +1558,7 @@ theorem waveUniform :
         Real.sqrt (heatTime h) * |∫ v in a..c, Real.exp v *
           deriv (gaussWeight m h b) (Real.exp v) * boxSum hT (Real.exp v)| ≤ C := by
   obtain ⟨M, hM, h⟩ := gaussWave_ibp heightFromStrip
-  refine ⟨5 * M * (43 / 8), by positivity, ?_⟩
+  refine ⟨5 * M * (7 / 2), by positivity, ?_⟩
   intro T hT a c ha hac m k b ht
   have hw := mul_le_mul_of_nonneg_left (h T hT a c ha hac m k b)
     (Real.sqrt_nonneg (heatTime k))
