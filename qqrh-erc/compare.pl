@@ -3,7 +3,8 @@ use strict;
 use warnings;
 use JSON::PP qw(decode_json);
 my $out = shift;
-my $compact = (@ARGV && $ARGV[0] eq 'compact');
+my $mode = shift // '';
+die "Unknown selection" unless $mode =~ /\A(?:compact(?:-ab)?)?\z/;
 my %seen;
 open my $log, '<', "$out/compare.log" or die $!;
 while (<$log>) {
@@ -16,9 +17,11 @@ while (<$log>) {
       join(',', sort split /,\s*/, $axs) eq 'Classical.choice,Quot.sound,propext';
     $seen{$route}{$leaf} = [$n, $ms];
 }
-if ($compact) {
+if ($mode) {
     die "Unexpected route" unless keys(%seen) == 1 && exists $seen{Compact};
-    for my $leaf (qw(unified partAB)) {
+    my @leaves = $mode eq 'compact-ab' ? ('partAB') : qw(unified partAB);
+    die "Unexpected number of roots" unless keys(%{$seen{Compact}}) == @leaves;
+    for my $leaf (@leaves) {
         my $v = $seen{Compact}{$leaf} // die "Missing Compact.$leaf";
         print "QQRH_COMPACT leaf=$leaf candidate=$v->[0] traversal_ms=$v->[1]\n";
     }

@@ -3,8 +3,14 @@
 # and a cache-only restore of the original Combined module.
 set -euo pipefail
 
+mode=compact
+if [[ $binding == "QQRH_ERC_BINDING request=qqrh-erc-opt-b-ab-"* ]]; then
+  mode=compact-ab
+fi
+
 prior='QQRH_ERC_BINDING request=qqrh-erc-10cdb554b8-e02-r3 slot=02 source=10cdb554b8aaa1f92421d16eaea323d36cdc5dfb run=50701465858 attempt=1'
 for receipt in "$HOME"/QQRH_ERC.????????/inputs.txt; do
+  [[ $mode == compact-ab ]] && break
   [[ -f "$receipt" ]] && grep -Fqx -- "$prior" "$receipt" || continue
   old=$(dirname "$receipt")
   for leaf in partAB unified; do
@@ -71,13 +77,16 @@ for thm in funext Nat.add_comm; do
   echo "QQRH_CONTROL theorem=$thm exporter=$n counter=$n repetitions=$expected"
 done
 
-# Compare the second variant with recorded results from the first experiment.
-# No other proof traversal is required for the two new roots.
+# Use a single selector for the combined theorem unless both were requested.
 if [[ $candidate == QQRHCompact ]]; then
+  roots=(QQRHPrimeRootArithmetic.Compact.partAB)
+  if [[ $mode == compact ]]; then
+    roots=(QQRHPrimeRootArithmetic.Compact.unified "${roots[@]}")
+  fi
   LEAN_PATH="$view:$testpath" "$counter" QQRH_PartA.Combined QQRHCompact -- \
-    QQRHPrimeRootArithmetic.Compact.{unified,partAB} | tee "$out/compare.log"
-  perl "$meter/compare.pl" "$out" compact | tee "$out/deltas.log"
-  echo "QQRH_COMPARISON_COMPLETE roots=2 directory=$out"
+    "${roots[@]}" | tee "$out/compare.log"
+  perl "$meter/compare.pl" "$out" "$mode" | tee "$out/deltas.log"
+  echo "QQRH_COMPARISON_COMPLETE roots=${#roots[@]} directory=$out"
   return 0
 fi
 

@@ -129,6 +129,12 @@ theorems directly at the parameters used by the frozen score.
 
 ## Single theorem target
 
+Requests starting with `qqrh-erc-opt-b-ab-` select one in-memory count
+on Leaner 2. The worker checks all four original theorem types and visits
+only the combined theorem's dependencies. It rejects a second count,
+an unexpected axiom, or a mismatch in the record totals. The reported
+milliseconds cover the traversal alone. No large stream is serialized.
+
 The measured theorem is `QQRHPrimeRootArithmetic.Compact.partAB`.
 Its proof still applies Part A to the actual Part B score witness and
 cofinal slopes. The generic bundle is retained for compatibility.
