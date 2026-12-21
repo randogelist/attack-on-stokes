@@ -29,9 +29,9 @@ private instance decAdm (a : ℕ) : Decidable (admissibleRow a) := by
   unfold admissibleRow
   infer_instance
 
--- Count survival in the first 27 rounds, with five bits per row.
+-- Count survival in the first 28 rounds, with five bits per row.
 private def table : ℕ :=
-  0xd9066100a70a3759da42be23adda97942b98e8a4294a5014a1dd2b8942d98e766ac4d32eae6084210802108535405a0616246dae1981ee8e800000000000018c611806318cca9052033ac6000000000000042108420084142e843c00360ca54b6350150c63aadb401991b6eace3606aef1084210042089d8a4241b882f2108420c83190254b6350110c525cd91ac63182e6ca360e94a000000000000042108420084142e843c003604a4294a5014a1626ad4c01988764ac4b306ae10802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086627a9663887742e843c08460e857b6355e18ca3aadb435991b6eace3606aef0802108421086617a9663887720c832108420e857b6355e18ca1a46b1b598142e6ca360694a10f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a00000000000000000000000000000000000000000000000000000000000000000000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c000000000000
+  0xe1066100a70a3959da42be23ae5a97942b98e8a4294a5014a1e52b8942d98e766ac4d32eae6084210802108535405a0616246dae1981ee8e800000000000018c611806318cca9052033ac6000000000000042108420084142e843c00360ca54b6350150c63aadb401991b6eace3606aef1084210042089d8a4241b882f2108420c83190254b6350110c525cd91ac63182e6ca360e94a000000000000042108420084142e843c003604a4294a5014a1626ad4c01988764ac4b306ae10802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086627a9663887742e843c08460e857b6355e18ca3aadb435991b6eace3606aef0802108421086617a9663887720c832108420e857b6355e18ca1a46b1b598142e6ca360694a10f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a00000000000000000000000000000000000000000000000000000000000000000000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c000000000000
 
 private def label (a : ℕ) : ℕ :=
   let i := 240 * (a / 6 % 4) + 60 * (a % 5) + 10 * (a % 7) + a % 11 - 71
@@ -40,7 +40,8 @@ private def label (a : ℕ) : ℕ :=
 private def localTest (a k : ℕ) : Prop :=
   let b := (2 * k * a + 1) % 9240
   admissibleRow b →
-    (label b < label a ∨ 27 ≤ label a) ∧ (27 ≤ label b → k = 1)
+    (label b < label a ∨ 28 ≤ label a) ∧
+    (28 ≤ label a → 12 ≤ label b → k = 1 ∧ 28 ≤ label b)
 
 private instance decLocal (a k : ℕ) : Decidable (localTest a k) := by
   unfold localTest
@@ -146,8 +147,9 @@ private def height (i : ℕ) := label (node i % 9240)
 
 private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
     (hs : node (i+1) < 14 * node i + 1) :
-    (height (i+1) < height i ∨ 27 ≤ height i) ∧
-    (27 ≤ height (i+1) → node (i+1) = 2 * node i + 1) := by
+    (height (i+1) < height i ∨ 28 ≤ height i) ∧
+    (28 ≤ height i → 12 ≤ height (i+1) →
+      node (i+1) = 2 * node i + 1 ∧ 28 ≤ height (i+1)) := by
   obtain ⟨k, hk⟩ := (nodeEdge i).progression
   have hl := (nodeEdge i).lower_bound
   have hp := (nodePrime i).2
@@ -169,11 +171,11 @@ private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
   dsimp only [localTest] at hcheck
   rw [← hres] at hcheck
   obtain ⟨hr, hu⟩ := hcheck (nodeRow (i+1) (by omega))
-  refine ⟨hr, fun h => ?_⟩
-  have he : k = 1 := hu h
-  rw [hq, he, mul_one]
+  refine ⟨hr, fun h ht => ?_⟩
+  obtain ⟨he,hb⟩ := hu h ht
+  exact ⟨by rw [hq, he, mul_one], hb⟩
 
-private theorem survives (d : ℕ) (hd : d ≤ 27) {i : ℕ} (hi : 2 ≤ i)
+private theorem survives (d : ℕ) (hd : d ≤ 28) {i : ℕ} (hi : 2 ≤ i)
     (hs : ∀ j : ℕ, i ≤ j → j < i + d → node (j+1) < 14 * node j + 1) :
     d ≤ height i := by
   induction d generalizing i with
@@ -184,17 +186,20 @@ private theorem survives (d : ℕ) (hd : d ≤ 27) {i : ℕ} (hi : 2 ≤ i)
     have hr := (smallEdge hi (hs i le_rfl (by omega))).1
     omega
 
-private theorem forced (i L : ℕ) (hi : 2 ≤ i)
-    (hs : ∀ j : ℕ, i ≤ j → j < i + L + 27 → node (j+1) < 14 * node j + 1) :
-    node (i + L) + 1 = 2 ^ L * (node i + 1) := by
+-- After 28 small steps the starting residue is in the stable set.
+-- An exit leaves at most 11 further small steps.
+private theorem forced (i L : ℕ) (hi : 2 ≤ i) (hstart : 28 ≤ height i)
+    (hs : ∀ j : ℕ, i ≤ j → j < i + L + 12 → node (j+1) < 14 * node j + 1) :
+    node (i + L) + 1 = 2 ^ L * (node i + 1) ∧ 28 ≤ height (i+L) := by
   induction L with
-  | zero => simp
+  | zero => simpa using hstart
   | succ L ih =>
-    have htail := survives 27 le_rfl (i := i+L+1) (by omega)
+    obtain ⟨hprev,hprevH⟩ := ih (fun j hj hj' => hs j hj (by omega))
+    have htail := survives 12 (by decide) (i := i+L+1) (by omega)
       (fun j hj hj' => hs j (by omega) (by omega))
-    have hstep := (smallEdge (i := i+L) (by omega)
-      (hs (i+L) (by omega) (by omega))).2 htail
-    have hprev := ih (fun j hj hj' => hs j hj (by omega))
+    obtain ⟨hstep,hb⟩ := (smallEdge (i := i+L) (by omega)
+      (hs (i+L) (by omega) (by omega))).2 hprevH htail
+    refine ⟨?_, hb⟩
     rw [show i + L.succ = i + L + 1 by omega, hstep, pow_succ]
     calc
       _ = 2 * (node (i+L) + 1) := by omega
@@ -230,20 +235,29 @@ private theorem obstruct (t : ℕ)
   have hprime : Nat.Prime b := (nodePrime _).1
   rcases (Nat.dvd_prime hprime).mp hbad with he | he <;> omega
 
-/-- Twenty-seven surviving successor steps force a doubling edge.
-    This saves one index in the original window. -/
+/-- A small-edge path of length 28 must start in the stable set.
+    The preceding prime obstructs a run of p_(n-2) - 1 doubling steps. -/
+theorem jump14Window (n : ℕ) (hn : 2 ≤ n) :
+    ∃ i : ℕ, n ≤ i ∧ i < n + max 28 (primeChain 5 (n - 2) + 11) ∧
+      14 * primeChain 5 i + 1 ≤ primeChain 5 (i + 1) := by
+  obtain ⟨t,rfl⟩ : ∃ t, n = t+2 := ⟨n-2, by omega⟩
+  change ∃ i : ℕ, t+2 ≤ i ∧ i < t+2 + max 28 (node t + 11) ∧
+    14 * node i + 1 ≤ node (i+1)
+  by_contra hb
+  have hs : ∀ j : ℕ, t+2 ≤ j → j < t+2 + max 28 (node t + 11) →
+      node (j+1) < 14 * node j + 1 :=
+    fun j hj hj' => lt_of_not_ge (fun h => hb ⟨j,hj,hj',h⟩)
+  have hstart := survives 28 le_rfl hn (fun j hj hj' => hs j hj (by omega))
+  have ha := (nodePrime t).2
+  exact obstruct t (forced (t+2) (node t-1) hn hstart
+    (fun j hj hj' => hs j hj (by omega))).1
+
 theorem jump14Tight (n : ℕ) (hn : 2 ≤ n) :
     ∃ i : ℕ, n ≤ i ∧ i < n + primeChain 5 (n - 2) + 26 ∧
       14 * primeChain 5 i + 1 ≤ primeChain 5 (i + 1) := by
-  obtain ⟨t,rfl⟩ : ∃ t, n = t+2 := ⟨n-2, by omega⟩
-  change ∃ i : ℕ, t+2 ≤ i ∧ i < t+2 + node t + 26 ∧
-    14 * node i + 1 ≤ node (i+1)
-  by_contra hb
-  apply obstruct t
-  apply forced (t+2) (node t - 1) hn
-  intro j hj hj'
-  have ha := (nodePrime t).2
-  exact lt_of_not_ge (fun h => hb ⟨j,hj,by omega,h⟩)
+  obtain ⟨i,hi,hu,h⟩ := jump14Window n hn
+  have ha : 3 ≤ primeChain 5 (n - 2) := (nodePrime _).2
+  exact ⟨i,hi,by omega,h⟩
 
 theorem jump14 : PrimeRootJump14 := by
   intro n hn
@@ -252,7 +266,7 @@ theorem jump14 : PrimeRootJump14 := by
 
 theorem jump14Infinite : PrimeRootJump14Infinite := by
   intro N
-  obtain ⟨i,hi,_,h⟩ := jump14Tight (max N 2) (le_max_right _ _)
+  obtain ⟨i,hi,_,h⟩ := jump14Window (max N 2) (le_max_right _ _)
   exact ⟨i, (le_max_left _ _).trans hi, h⟩
 
 end QQRHPrimeRootArithmetic.PackedJump
@@ -492,6 +506,7 @@ theorem unified :
 
 end QQRHPrimeRootArithmetic.Compact
 
+#check QQRHPrimeRootArithmetic.PackedJump.jump14Window
 #check QQRHPrimeRootArithmetic.PackedJump.jump14Tight
 #check QQRHPrimeRootArithmetic.PackedJump.jump14
 #check QQRHPrimeRootArithmetic.PackedJump.jump14Infinite

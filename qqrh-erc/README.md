@@ -86,11 +86,17 @@ transitions themselves are checked independently of the packing scheme.
 Only 1,440 candidate edges survive the source filter. Of these, 855 have
 admissible targets, the same as in the original graph.
 
-Every small edge reaching a successor of height at least 27 has multiplier
-one. Applying that rule after 27 surviving edges gives
-`PackedJump.jump14Tight`, with an exclusive upper bound of
-n + primeChain 5 (n − 2) + 26. The original bound with +27 follows
-immediately. The frozen declarations are unchanged.
+Only 3959, 6599, 7919 and 9239 can start a path of 28 small edges.
+A small edge from that set either doubles the node and adds one,
+staying in the set, or leaves at most 11 further small edges.
+The proof checks this implication directly. With a = primeChain 5 (n − 2),
+a path of length max(28, a + 11) therefore starts with a − 1 doubling
+steps. The preceding prime then divides a strictly larger prime.
+
+`PackedJump.jump14Window` gives the exclusive bound n + max(28, a + 11).
+For n ≥ 3 the bound is n + a + 11 since the chain starts 5, 31.
+For n = 2 it is n + 28. Both the earlier +26 bound and the frozen
++27 bound follow. The original declarations are unchanged.
 
 ## Explicit Gaussian window
 
