@@ -22,7 +22,7 @@ binding=$(perl -MJSON::PP -e '
   print join(" ", "QQRH_ERC_BINDING", map { "$_=$b->{$_}" } qw(request slot source run attempt));
 ' "$(git rev-parse --verify HEAD)")
 [[ "$LAKE_CACHE_DIR" == "$slot_cache" ]] || fail "expected assigned slot 02 cache"
-[[ -x "$lake" && -x "$exporter" ]] || fail "need $lake and $exporter"
+[[ -x "$lake" ]] || fail "need $lake"
 [[ $(<lean-toolchain) == leanprover/lean4:v4.33.0 ]] || fail "toolchain mismatch"
 # Look up existing directory IDs. Match the complete proof inputs, including
 # the pinned foundation, even when unrelated research has advanced on main.
@@ -49,6 +49,24 @@ if ! "$lake" --no-cache --offline --no-build build "+$module:leanArts" >"$out/re
 fi
 [[ -s .lake/build/lib/lean/QQRH_PartA/Combined.olean ]] || fail "no restored Combined.olean"
 echo "QQRH_ERC_RESTORED $module"
+if [[ ! -x "$exporter" ]]; then
+  exporter=/usr/local/bin/leanexport-4.33.0
+fi
+if [[ ! -x "$exporter" ]]; then
+  # The slot account need not have the interactive user's launcher. Build
+  # only the pinned meter in a separate package with zero dependencies.
+  exporter="$meter/lean4export/.lake/build/bin/lean4export"
+  if ! (cd "$meter/lean4export" && "$lake" --no-cache --offline build lean4export) >"$out/tool.log" 2>&1; then
+    tail -n 25 "$out/tool.log" >&2
+    fail "pinned measurement tool build failed"
+  fi
+  echo "QQRH_ERC_TOOL leanprover/lean4export@15f6055e299ad5b89345e533cc2192f4cc00f659"
+else
+  echo "QQRH_ERC_TOOL installed=$exporter"
+fi
+[[ -x "$exporter" ]] || fail "missing pinned measurement tool"
+printf 'EXPORTER=%s\n' "$exporter" >> "$out/inputs.txt"
+cp "$meter/count-four.sh" "$out/"
 # Obtain the exact project and dependency paths without adding the meter.
 export_path=$("$lake" --no-cache --offline env /usr/bin/printenv LEAN_PATH)
 [[ -n "$export_path" ]] || fail "empty LEAN_PATH"
@@ -57,19 +75,21 @@ printf 'LEAN_PATH=%s\n' "$LEAN_PATH" >> "$out/inputs.txt"
 
 for leaf in partAB unified; do
   theorem="QQRHPrimeRootArithmetic.PartA.$leaf"
-  partial="$out/$leaf.partial.gz"
+  partial="$out/$leaf.partial"
+  mkdir "$partial"
   started=$SECONDS
-  if ! "$exporter" "$module" -- "$theorem" 2>"$out/$leaf.log" | gzip -1c >"$partial"; then
+  if ! "$exporter" "$module" -- "$theorem" 2>"$out/$leaf.log" |
+    split -l 1000000 -d -a 6 --filter='gzip -1c > "$FILE.gz"' - "$partial/part-"; then
     tail -n 20 "$out/$leaf.log" >&2
     fail "export failed for $theorem, see $out/$leaf.log"
   fi
   export_seconds=$((SECONDS - started))
-  sizes=$(gzip -dc "$partial" | wc -lc)
-  read -r lines bytes <<<"$sizes"
-  compressed=$(stat -c %s "$partial")
-  gzip -dc "$partial" | perl "$meter/records.pl" "$theorem" "$lines" "$bytes" "$compressed" >"$out/$leaf.counts"
-  mv "$partial" "$out/$leaf.jsonl.gz"
+  sizes=$(bash "$out/count-four.sh" "$partial")
+  read -r lines bytes compressed parts <<<"$sizes"
+  echo "QQRH_ERC_WC theorem=$theorem workers=4 records=$lines bytes=$bytes parts=$parts"
+  gzip -dc -- "$partial"/part-*.gz | perl "$meter/records.pl" "$theorem" "$lines" "$bytes" "$compressed" >"$out/$leaf.counts"
+  mv "$partial" "$out/$leaf"
   cat "$out/$leaf.counts"
-  echo "QQRH_ERC_SAVED theorem=$theorem export_seconds=$export_seconds file=$out/$leaf.jsonl.gz"
+  echo "QQRH_ERC_SAVED theorem=$theorem export_seconds=$export_seconds directory=$out/$leaf"
 done
 echo "QQRH_ERC_COMPLETE exports=2 directory=$out"
