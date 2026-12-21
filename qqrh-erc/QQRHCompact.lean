@@ -374,15 +374,41 @@ attribute [local grind] Bool rowParameter sum_range_zero sum_range_succ
 attribute [local grind norm] ite_mul card_gridIndex
 local grind_pattern w_add_gap_le => D.w a τ, D.w b τ
 
-/-- Extending a progression by one increases its clipped count by at most
-one. It increases by one below the lower cutoff and by zero above the upper. -/
+/-- Count a progression in either order. The entering endpoint is the
+last term of a descending list or the first term of its reversal. -/
+private lemma progressionStep (x n a : ℤ) (hn : 0 ≤ n) :
+    let count (k y : ℤ) := max 0 (min k ((y - x) / 2))
+    let test (b : ℤ) : ℤ := if x < b then 1 else 0
+    count n (a + 1) + test (a - 2 * n) = count (n + 1) (a + 1) ∧
+    count n (a - 1) + test a = count (n + 1) (a + 1) := by
+  dsimp only
+  rw [show (a - 1 - x) / 2 = (a + 1 - x) / 2 - 1 by omega]
+  constructor <;> split <;> omega
+
+/-- Squeeze the old count between its two neighbours. -/
 private lemma clipIncrement (x n a lo hi : ℤ)
     (hn : 0 ≤ n) (hl : lo ≤ a - 2 * n) (hu : a ≤ hi) :
     let count (k y : ℤ) := max 0 (min k ((y - x) / 2))
     let diff := count (n + 1) (a + 1) - count n a
     (if x < lo then 1 else 0) ≤ diff ∧ diff ≤ (if x < hi then 1 else 0) := by
-  dsimp only
-  split_ifs <;> omega
+  let count (k y : ℤ) := max 0 (min k ((y - x) / 2))
+  let test (b : ℤ) : ℤ := if x < b then 1 else 0
+  have mono : Monotone (count n) := by
+    intro b c h
+    exact max_le_max le_rfl (min_le_min le_rfl (show (b-x)/2 ≤ (c-x)/2 by omega))
+  have testMono : Monotone test := by
+    intro b c h
+    by_cases hb : x < b
+    · simp only [test, if_pos hb, if_pos (hb.trans_le h), le_refl]
+    · simp only [test, if_neg hb]
+      split <;> decide
+  have step := progressionStep x n a hn
+  change test lo ≤ count (n + 1) (a + 1) - count n a ∧
+    count (n + 1) (a + 1) - count n a ≤ test hi
+  have up : count n a ≤ count n (a + 1) := mono (le_add_of_nonneg_right zero_le_one)
+  have dn : count n (a - 1) ≤ count n a := mono (sub_le_self _ zero_le_one)
+  exact ⟨le_sub_iff_add_le'.mpr ((add_le_add up (testMono hl)).trans (le_of_eq step.1)),
+    sub_le_iff_le_add'.mpr ((le_of_eq step.2.symm).trans (add_le_add dn (testMono hu)))⟩
 
 set_option maxHeartbeats 0 in
 lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
@@ -390,8 +416,26 @@ lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
       #{i | x < D.gridParam false 0 D.m D.m τ i} : ℤ) ∈ Icc 0 1 := by
   let φ y : ℤ := ite (x < y) 1 0; let g n y := max 0 (min n ((y - x) / 2))
   have C A n : ∑ i ∈ range n, φ (A - 2 * i) = g n (A + 1) ∧ ∑ i ∈ range n, φ (-1 + -(A - 2 * i)) =
-      g n (2 * n - A - 2) := by induction n <;> grind -funext
-  apply (by grind : ∀ s, Icc (φ s) (φ (-1 + -s)) ⊆ _) (2 * D.rowParameter τ D.r)
+      g n (2 * n - A - 2) := by
+    induction n with
+    | zero =>
+      have hz (y : ℤ) : g 0 y = 0 := max_eq_left (min_le_left _ _)
+      simp only [sum_range_zero, Nat.cast_zero]
+      exact ⟨(hz _).symm, (hz _).symm⟩
+    | succ n ih =>
+      rw [sum_range_succ, sum_range_succ, ih.1, ih.2]
+      simp only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_succ]
+      have hn : (0 : ℤ) ≤ n := Nat.cast_nonneg n
+      constructor
+      · exact (progressionStep x n A hn).1
+      · let b := -1 + -(A - 2 * (n : ℤ))
+        rw [show 2 * (n : ℤ) - A - 2 = b - 1 by unfold b; omega,
+          show 2 * ((n : ℤ) + 1) - A - 2 = b + 1 by unfold b; omega]
+        exact (progressionStep x n b hn).2
+  have subset (s : ℤ) : Icc (φ s) (φ (-1 + -s)) ⊆ Icc (0 : ℤ) 1 := by
+    apply Icc_subset_Icc <;> dsimp only [φ] <;> split <;> decide
+  apply subset (2 * D.rowParameter τ D.r)
+  clear subset
   push_cast [card_filter]; show ∑ _, φ _ - ∑ _, φ _ ∈ _
   simp [reindex_equiv D.gridBlockEquiv.symm, gridParam, sum_prod_type,
     sum_fin_eq_sum_range, ↓← mem_range, sum_range_succ, -neg_sub, ← two_mul, C]
@@ -404,8 +448,15 @@ lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
   let w : ℤ := 2 * D.w (m + 1) τ
   let q := 2 * D.rowParameter τ (D.k - 1 + m)
   let r := 2 * D.rowParameter τ (D.k - 1 + (m + 1))
-  have hr : r ≤ (D.t : ℤ) - w - 2 * D.t := by grind
-  have hq : (D.t : ℤ) - w ≤ q := by grind
+  obtain ⟨hr, hq⟩ : r ≤ (D.t : ℤ) - w - 2 * D.t ∧ (D.t : ℤ) - w ≤ q := by
+    have hk : 1 ≤ D.k := D.k_pos
+    have ht := D.k_add_t_add_one_le_h₂
+    have lo := D.varsigma_add_w_gap (m + 1) τ (D.k - 1 + m)
+    have hi := D.varsigma_add_w_gap (m + 1) τ (D.k - 1 + (m + 1))
+    rw [if_pos (show D.k - 1 + m < D.posRank (m + 1) by unfold posRank; omega)] at lo
+    rw [if_neg (show ¬ D.k - 1 + (m + 1) < D.posRank (m + 1) by unfold posRank; omega)] at hi
+    unfold r w q
+    omega
   have negStep : φ r ≤ g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ∧
       g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ≤ φ q :=
     clipIncrement x D.t (D.t - w) r q (by omega) hr hq
@@ -414,7 +465,7 @@ lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
     have ht := D.r_add_six_le_t
     simpa only [sub_add_cancel] using
       clipIncrement x ((D.t : ℤ) - 1) (w + D.t - 1) (-1 + -q) (-1 + -r)
-        (by omega) (by linarith only [hq]) (by linarith only [hr])
+        (by omega) (by omega) (by omega)
   clear hr hq
   -- The two inequalities suffice from here. Avoid splitting the four clips again.
   clear C
@@ -626,92 +677,6 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
   let some (.thmInfo th) := env.find? n | throwError "Expected theorem {n}"
   return th
 
-namespace SmallProof
-
-private def reflProof : Expr → Bool
-  | .app (.app (.const n _) _) _ => n == ``Eq.refl
-  | _ => false
-
--- Avoid expensive normalization of matrix and representation data. Only
--- explicit reflexivity proofs permit these equality steps to disappear.
-private def trimEq (e : Expr) : Expr :=
-  match e with
-  | .app (.app (.app (.app (.app (.app (.const n _) _) _) _) _) h) k =>
-    if n == ``Eq.trans then
-      if reflProof h then k else if reflProof k then h else e
-    else e
-  | .app (.app (.app (.app (.const n _) _) _) h) v =>
-    if (n == ``Eq.mp || n == ``Eq.mpr) && reflProof h then v else e
-  | _ => e
-
--- Two bounded beta/zeta trials adapted from PrimeRootPacking. The depth
--- checks apply *after* child contraction so a new redex cannot recursively
--- expand an increasingly large telescope. Keep binder names as supplied.
-private def fits (wide : Bool) (v b : Expr) : Bool :=
-  if wide then b.approxDepth ≤ 144 && (v.approxDepth ≤ 24 || !v.hasLooseBVars)
-  else b.approxDepth ≤ 64 && (v.approxDepth ≤ 8 || !v.hasLooseBVars)
-
-private partial def contract (mode : Nat) (e : Expr) :
-    StateM (Std.HashMap Expr Expr) Expr := do
-  match e with
-  | .const .. | .bvar .. | .sort .. | .lit .. | .fvar .. | .mvar .. => return e
-  | _ =>
-    if let some v := (← get)[e]? then return v
-    let a ← e.traverseChildren (contract mode)
-    let r := match a with
-      | .mdata _ b => b
-      | .letE n t v b _ =>
-        if mode == 0 then Expr.letE n t v b false
-        else if b == mkBVar 0 then v
-        else if !b.hasLooseBVar 0 then b.lowerLooseBVars 1 1
-        else if fits (mode == 2) v b then b.instantiate1 v
-        else Expr.letE n t v b false
-      | .app (.lam _ _ b _) v =>
-        if mode != 0 && fits (mode == 2) v b then b.instantiate1 v else a
-      | .lam _ _ (.app f (.bvar 0)) _ =>
-        if mode != 0 && !f.hasLooseBVar 0 then f.lowerLooseBVars 1 1 else a
-      | _ => if mode == 0 then a else trimEq a
-    modify fun cache => cache.insert e r
-    return r
-
-
-/-- Local comparison only. Stop counting as soon as the candidate
-    cannot beat the current selection. The full root is metered separately. -/
-private def weight (e : Expr) (limit : Nat) : IO Nat := do
-  let size ← IO.mkRef 0
-  e.forEach' fun _ => do
-    let n ← size.get
-    if n ≥ limit then return false
-    size.set (n + 1)
-    return decide (n + 1 < limit)
-  size.get
-
-/-- Only consider proofs already being rebuilt in this pass.
-    The r25 positions are a cost hint, never a proof identification. -/
-def choose (src fresh : Name) (idx : Nat) (value : Expr) : CoreM Expr := do
-  unless src == ``Data.exists_isTriangle ||
-      (#[27, 68, 81, 129, 141, 161, 168] : Array Nat).contains idx do return value
-  let start ← IO.monoMsNow
-  let base : Expr := (contract 0 value).run' {}
-  let original ← weight base 400001
-  if original > 400000 then return value
-  let mut best := value
-  let mut cost := original
-  let mut chosen := 0
-  for mode in [1, 2] do
-    let candidate : Expr := (contract mode base).run' {}
-    let count ← weight candidate cost
-    if count < cost then
-      best := candidate
-      cost := count
-      chosen := mode
-  let elapsed := (← IO.monoMsNow) - start
-  logInfo m!"QQRH_LOCAL_CHOICE stage={fresh} src={src} mode={chosen} before={original} after={cost} elapsed_ms={elapsed}"
-  if chosen == 0 then return value
-  return ShareCommon.shareCommon' best
-
-end SmallProof
-
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
 in dependency order. The steepness proof already uses the new gap directly.
@@ -753,7 +718,6 @@ def stage (env : Environment) (root : Name)
       let type := Bridge.redirect names th.type
       let value := Bridge.redirect names th.value
       if type == th.type && value == th.value then continue
-      let value ← SmallProof.choose n fresh names.size value
       addDecl (.thmDecl { th with name := fresh, type, value, all := [fresh] })
     | some (.defnInfo d) =>
       let type := Bridge.redirect names d.type

@@ -99,6 +99,13 @@ the scan examined 17,587 declarations in 112.296 s. Rechecking the affected
 declarations took 63.437 s. These times exclude the other work in the
 400.23 s action.
 
+The [r28 proof check](https://github.com/randogelist/test/actions/runs/50724699259/job/156524803176)
+passed with the same axiom list. The five proof transformations took
+15.848 s in total. The scan visited 6,601 declarations in 91.138 s.
+Rechecking the affected declarations took 80.916 s. The full action took
+662.159 s. The original source and the checked module are bound to the
+same revision for the separate one-root measurement.
+
 The r30 experiment starts from the measured r25 proof. It uses the two
 vertical edges of the fixed strip and a finite disk bound in the quadratic
 twist estimate. Multiplication by a single exponential makes the two
@@ -129,6 +136,18 @@ in one state update. Each newly seen expression is counted on entry. The
 recursive visits, normalization, primitive key types and per-root checks
 are unchanged. Both exporter controls and the sum of all record classes
 must agree before accepting a result.
+
+The r32 proof isolates the grid count change against r25. It keeps
+the r31 meter. For the clipped count g(n,y) and the indicator φ(b) of
+x < b, the two progression orders give a common successor count
+
+    g(n+1,a+1) = g(n,a+1) + φ(a−2n) = g(n,a−1) + φ(a).
+
+Monotonicity in y bounds g(n+1,a+1) − g(n,a) between φ(a−2n)
+and φ(a). The same recurrence therefore handles the two sums
+and their increment. The indices k−1+m and k−1+(m+1) immediately
+straddle the rank k+(m+1)−1. Applying the existing row gap to those
+two indices gives both cutoffs used by the interlacing argument.
 
 Leaner 1 reused the [r23 proof](https://github.com/randogelist/test/actions/runs/50722355046/job/156517378716)
 from Leaner 2. That accounts for the 59 ms leaf step. The standalone
