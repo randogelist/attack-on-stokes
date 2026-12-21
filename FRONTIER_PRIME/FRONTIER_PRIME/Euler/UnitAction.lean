@@ -49,9 +49,10 @@ theorem logAction_measurable : MeasurableConstVAdd (Powers K) (PlaceVector K) :=
   ⟨fun n => (measurable_const : Measurable (fun _ : PlaceVector K => freeLog K n)).add measurable_id⟩
 
 theorem logAction_invariant : VAddInvariantMeasure (Powers K) (PlaceVector K) volume := by
-  haveI : Measure.IsAddLeftInvariant (volume : Measure (PlaceVector K)) := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
+  haveI : Measure.IsAddHaarMeasure (volume : Measure (PlaceVector K)) :=
+    Measure.prod.instIsAddHaarMeasure
+      (volume : Measure (Fin (InfinitePlace.nrRealPlaces K) → ℝ))
+      (volume : Measure (Fin (InfinitePlace.nrComplexPlaces K) → ℝ))
   refine ⟨fun n s hs => ?_⟩
   exact (measurePreserving_add_left (volume : Measure (PlaceVector K))
     (freeLog K n)).measure_preimage hs.nullMeasurableSet

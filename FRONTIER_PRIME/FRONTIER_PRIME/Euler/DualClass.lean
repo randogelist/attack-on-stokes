@@ -20,8 +20,12 @@ def differentRep : (Ideal (𝓞 K))⁰ :=
 def dualClass : Equiv.Perm (ClassGroup (𝓞 K)) where
   toFun C := ClassGroup.mk0 (differentRep K) * C⁻¹
   invFun C := ClassGroup.mk0 (differentRep K) * C⁻¹
-  left_inv C := by rw [mul_inv_rev, inv_inv, mul_left_comm, mul_inv_cancel, mul_one]
-  right_inv C := by rw [mul_inv_rev, inv_inv, mul_left_comm, mul_inv_cancel, mul_one]
+  left_inv C := by
+    change ClassGroup.mk0 (differentRep K) * (ClassGroup.mk0 (differentRep K) * C⁻¹)⁻¹ = C
+    rw [mul_inv_rev, inv_inv, mul_left_comm, mul_inv_cancel, mul_one]
+  right_inv C := by
+    change ClassGroup.mk0 (differentRep K) * (ClassGroup.mk0 (differentRep K) * C⁻¹)⁻¹ = C
+    rw [mul_inv_rev, inv_inv, mul_left_comm, mul_inv_cancel, mul_one]
 
 theorem dualClass_spec (C : ClassGroup (𝓞 K)) :
     ClassGroup.mk0 (inverseClassRep K (dualClass K C)) =

@@ -61,9 +61,6 @@ theorem idealEmbedding_map_volume :
       ENNReal.ofReal (((Ideal.absNorm (inverseClassRep K C).val : ℝ) *
         (2⁻¹) ^ nrComplexPlaces K * Real.sqrt |NumberField.discr K|)⁻¹) •
         (volume : Measure (mixedSpace K)) := by
-  haveI : Measure.IsAddHaarMeasure (volume : Measure (mixedSpace K)) := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
   rw [← classLattice_covolume K C, idealEmbedding, basis_volume_map]
   exact basis_covolume volume (classLattice K C) (idealRealBasis K C) (idealRealBasis_span K C)
 

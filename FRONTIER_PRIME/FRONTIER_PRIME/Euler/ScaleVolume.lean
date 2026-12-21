@@ -71,9 +71,6 @@ theorem scaleLinear_det (u : PlaceVector K) {c : ℝ} (hu : placeWeight u = 0) (
 theorem scaleMixed_volume (u : PlaceVector K) {c : ℝ} (hu : placeWeight u = 0) (hc : 0 < c) :
     Measure.map (scaleMixed K u c) volume =
       ENNReal.ofReal (c / (2 : ℝ) ^ nrComplexPlaces K) • (volume : Measure (mixedSpace K)) := by
-  haveI : Measure.IsAddHaarMeasure (volume : Measure (mixedSpace K)) := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
   change Measure.map (scaleLinear K u c) volume = _
   have hn : LinearMap.det (scaleLinear K u c) ≠ 0 := by
     rw [scaleLinear_det K u hu hc]

@@ -1,4 +1,4 @@
-import FRONTIER_PRIME.ExpandedVolumeChecks
+import FRONTIER_PRIME.ExpandedArithmeticChecks
 import FRONTIER_PRIME.ExpandedE09
 
 open FrontierPrime.Expanded TheEndOfRH
@@ -22,12 +22,9 @@ example : E02_DepthStatement ∧ E03_HitStatement ∧ (CX_DedekindGRH → E15_Re
 #print axioms FrontierPrime.Expanded.gaussian_poisson
 #print axioms FrontierPrime.Expanded.lattice_average_reflection
 #print axioms FrontierPrime.Expanded.scale_pair
-#print axioms FrontierPrime.Expanded.lattice_mellin
-#print axioms FrontierPrime.Expanded.E09_of_epstein_average
 #print axioms FrontierPrime.Expanded.log_cell_sum
 #print axioms FrontierPrime.Expanded.normalized_integrand
 #print axioms FrontierPrime.Expanded.integrable_of_cell_sum
-#print axioms FrontierPrime.Expanded.E09_of_unfolding
 #print axioms FrontierPrime.Expanded.FRONTIER_PRIME_FINAL_OF_E09
 #print axioms FrontierPrime.Expanded.integral_archShift
 #print axioms FrontierPrime.Expanded.orbit_integral
@@ -35,7 +32,6 @@ example : E02_DepthStatement ∧ E03_HitStatement ∧ (CX_DedekindGRH → E15_Re
 #print axioms FrontierPrime.Expanded.unit_cylinder_integral
 #print axioms FrontierPrime.Expanded.ideal_cylinder_integral
 #print axioms FrontierPrime.Expanded.cylinder_moment
-#print axioms FrontierPrime.Expanded.E09_of_cylinder
 #print axioms FrontierPrime.Expanded.inverse_class_generator
 #print axioms FrontierPrime.Expanded.generator_unit_unique
 #print axioms FrontierPrime.Expanded.positive_ideal_generator
@@ -49,7 +45,6 @@ example : E02_DepthStatement ∧ E03_HitStatement ∧ (CX_DedekindGRH → E15_Re
 #print axioms FrontierPrime.Expanded.generatorVector_weight
 #print axioms FrontierPrime.Expanded.logCylinder_fundamental
 #print axioms FrontierPrime.Expanded.cylinder_measure
-#print axioms FrontierPrime.Expanded.E09_of_generator_traces
 #print axioms FrontierPrime.Expanded.archChart_weight
 #print axioms FrontierPrime.Expanded.chart_unit
 #print axioms FrontierPrime.Expanded.archChart_real
@@ -79,8 +74,6 @@ example : E02_DepthStatement ∧ E03_HitStatement ∧ (CX_DedekindGRH → E15_Re
 #print axioms FrontierPrime.Expanded.IdealOrbit.card_coord
 #print axioms FrontierPrime.Expanded.IdealOrbit.classPoint_bijective
 #print axioms FrontierPrime.Expanded.IdealOrbit.classPointEquiv_apply
-#print axioms FrontierPrime.Expanded.scaled_theta_measurable
-#print axioms FrontierPrime.Expanded.scaled_theta_integrable
 #print axioms FrontierPrime.Expanded.IdealOrbit.latticeLog_unit
 #print axioms FrontierPrime.Expanded.IdealOrbit.translate_unit
 #print axioms FrontierPrime.Expanded.IdealOrbit.lengths_periodic
@@ -136,4 +129,6 @@ example : E02_DepthStatement ∧ E03_HitStatement ∧ (CX_DedekindGRH → E15_Re
 #print axioms FrontierPrime.Expanded.IdealOrbit.integral_pairs
 #print axioms FrontierPrime.Expanded.E09_unconditional
 #print axioms FrontierPrime.Expanded.E09_family
+#print axioms FrontierPrime.Expanded.E10_from_completion
+#print axioms FrontierPrime.Expanded.E11_from_completion
 #print axioms FrontierPrime.Expanded.FRONTIER_PRIME_FINAL

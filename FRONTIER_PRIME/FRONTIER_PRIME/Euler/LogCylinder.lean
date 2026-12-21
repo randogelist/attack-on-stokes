@@ -41,9 +41,8 @@ theorem cylinder_measure
   haveI : Measure.IsAddHaarMeasure (volume : Measure (ℝ × (ι → ℝ))) := by
     rw [Measure.volume_eq_prod]
     infer_instance
-  haveI : Measure.IsAddHaarMeasure (volume : Measure (LogSpace r c)) := by
-    rw [Measure.volume_eq_prod]
-    infer_instance
+  haveI : Measure.IsAddHaarMeasure (volume : Measure (LogSpace r c)) :=
+    Measure.prod.instIsAddHaarMeasure (volume : Measure (Fin r → ℝ)) (volume : Measure (Fin c → ℝ))
   haveI : Measure.IsAddHaarMeasure (Measure.map P volume) :=
     ContinuousLinearEquiv.isAddHaarMeasure_map P volume
   let c₀ := Measure.addHaarScalarFactor (volume : Measure (LogSpace r c)) (Measure.map P volume)
