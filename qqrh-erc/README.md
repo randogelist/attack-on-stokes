@@ -87,3 +87,17 @@ admissible residue, so its label fits in one five-bit field. The checked
 local transitions imply the original jump interval and the infinite version.
 The packed lemma enters the proof of the fixed score through the same
 rounding, eventual bound and reflection theorems as before.
+
+## Explicit Gaussian window
+
+Let C = 8 + A(72 + 2|S|) with A > 0. The theorem
+`PartB.Compact.budgetAt` uses every integer m ≥ max(64, √(16 log C)).
+The bounds log C ≤ m²/16 and 4 log m ≤ 4m ≤ m²/16 give
+C m⁴ ≤ exp(m²/8). The left boundary also exceeds 40⁸ at these scales.
+The original integer score and its cutoff at 1024 are unchanged.
+
+`Compact.reflectCap` chooses y = 2/(Re z − 1/2). At X = exp(y)
+the existing project cap for a right-strip zero implies exp(2) ≤ 2.
+This single-scale contradiction supplies both the reflection branch and
+the cofinal witness. The rounding proof applies the two enclosure
+theorems directly at the parameters used by the frozen score.

@@ -325,8 +325,7 @@ theorem lowTail {m h : ℕ} {b : Bool} {N a c : ℝ} (p : BudgetParams m h b N a
       exact mul_le_mul_of_nonneg_left ((sub_le_self _ hf).trans he) (by norm_num)
 
 
-/- The cutoff parameters and the cubic estimate follow Part B's Budget.lean.
-   The low endpoint now costs 2 exp(-N/8) throughout the window. -/
+-- Use the width inequalities already at m ≥ 64.
 private theorem log_primeCut (m : ℕ) :
     Real.log (primeCut m) = 4 * (m : ℝ) ^ 2 * Real.log 2 := by
   unfold primeCut
@@ -334,7 +333,7 @@ private theorem log_primeCut (m : ℕ) :
   push_cast
   ring
 
-private theorem parameters_of_width {m h : ℕ} (hm : (1024 : ℝ) ≤ m)
+private theorem parameters_of_width {m h : ℕ} (hm : (64 : ℝ) ≤ m)
     (hh : h ∈ widths m) (b : Bool) :
     BudgetParams m h b ((m : ℝ)^2) (2 * (m : ℝ)^2 / 3) (Real.log (primeCut m)) := by
   obtain ⟨_,_,hl,hu⟩ := Finset.mem_filter.mp hh
@@ -369,55 +368,50 @@ private theorem parameters_of_width {m h : ℕ} (hm : (1024 : ℝ) ≤ m)
     have hlog : Real.log 2 ≤ (3 : ℝ) / 4 := by linarith [Real.log_two_lt_d9]
     linarith only [mul_le_mul_of_nonneg_left hlog (sq_nonneg (m : ℝ))]
 
-private theorem poly_exp_bound {A S N : ℝ} (hA : 0 < A) (hn : 1 ≤ N)
-    (hsize : 24 ^ 3 * (8 + A * (72 + 2 * |S|)) ≤ N) :
-    (8 + A * (64 * N ^ 2 + 8 * N + 2 * |S|)) * Real.exp (-(N / 8)) ≤ 1 := by
-  have hn0 : 0 < N := zero_lt_one.trans_le hn
-  have hsq : N ≤ N ^ 2 := by nlinarith
-  have hc : 8 ≤ 8 * N ^ 2 := by linarith only [hn, hsq]
-  have hp : 64 * N ^ 2 + 8 * N + 2 * |S| ≤ (72 + 2 * |S|) * N ^ 2 := by
-    linarith only [hsq, mul_le_mul_of_nonneg_left (hn.trans hsq) (abs_nonneg S)]
-  have he : N / 24 ≤ Real.exp (N / 24) := by linarith [Real.add_one_le_exp (N / 24)]
-  have hcub := pow_le_pow_left₀ (by positivity) he 3
-  have hex : Real.exp (N / 24) ^ 3 = Real.exp (N / 8) := by
-    rw [pow_succ, sq, ← Real.exp_add, ← Real.exp_add]
-    congr 1
-    ring
-  rw [hex] at hcub
+/-- A logarithmic size condition absorbs both powers of N = m². -/
+private theorem poly_exp_bound {A S m : ℝ} (hA : 0 < A) (hm : 64 ≤ m)
+    (hsize : 16 * Real.log (8 + A * (72 + 2 * |S|)) ≤ m ^ 2) :
+    (8 + A * (64 * (m ^ 2) ^ 2 + 8 * m ^ 2 + 2 * |S|)) *
+      Real.exp (-(m ^ 2 / 8)) ≤ 1 := by
+  let C := 8 + A * (72 + 2 * |S|)
+  have hm0 : 0 < m := by linarith
+  have hn : 1 ≤ m ^ 2 := by nlinarith
+  have hsq : m ^ 2 ≤ (m ^ 2) ^ 2 := by nlinarith only [hn]
+  have he : C * (m ^ 2) ^ 2 ≤ Real.exp (m ^ 2 / 8) := by
+    have hc : 0 < C := by unfold C; positivity
+    apply (Real.log_le_iff_le_exp (by positivity)).mp
+    rw [Real.log_mul hc.ne' (by positivity), Real.log_pow, Real.log_pow]
+    push_cast
+    unfold C
+    linarith only [hsize, Real.log_le_sub_one_of_pos hm0, mul_le_mul_of_nonneg_right hm hm0.le]
   rw [Real.exp_neg, ← div_eq_mul_inv, div_le_iff₀ (Real.exp_pos _), one_mul]
-  calc
-    _ ≤ (8 + A * (72 + 2 * |S|)) * N ^ 2 := by
-      linarith only [hc, mul_le_mul_of_nonneg_left hp hA.le]
-    _ ≤ (N / 24) ^ 3 := by
-      linarith only [mul_le_mul_of_nonneg_right hsize (sq_nonneg N)]
-    _ ≤ _ := hcub
+  have hs := mul_le_mul_of_nonneg_left (hn.trans hsq) (abs_nonneg S)
+  unfold C at he
+  linarith only [he, hn.trans hsq, mul_le_mul_of_nonneg_left hsq hA.le,
+    mul_le_mul_of_nonneg_left hs hA.le]
 
-/-- The window begins at exp(2m²/3). The index is independent of the width and shift. -/
-theorem budget : GaussianBudget := by
-  intro A S hA
-  let L : ℝ := 24 ^ 3 * (8 + A * (72 + 2 * |S|))
-  obtain ⟨k, hk⟩ := exists_nat_ge (max 1024 (max (2 * (40 : ℝ)^8) L))
-  refine ⟨k, ?_⟩
-  intro m hm h hh b
+/-- Every m beyond this explicit threshold works for every allowed width and shift. -/
+theorem budgetAt {A S : ℝ} (hA : 0 < A) {m : ℕ}
+    (hm : max 64 (Real.sqrt (16 * Real.log (8 + A * (72 + 2 * |S|)))) ≤ (m : ℝ))
+    {h : ℕ} (hh : h ∈ widths m) (b : Bool) :
+    ∃ T : ℝ, (40 : ℝ) ^ 8 ≤ T ∧ T ≤ primeCut m ∧ gaussianBudget A S T m h b ≤ 3 := by
   let N := (m : ℝ)^2
   let a := 2 * N / 3
   let c := Real.log (primeCut m)
-  have hbase := hk.trans (by exact_mod_cast hm : (k : ℝ) ≤ m)
-  have hm' : (1024 : ℝ) ≤ m := (le_max_left _ _).trans hbase
-  have hmN : (m : ℝ) ≤ N := by unfold N; nlinarith
-  have hL : L ≤ N :=
-    (le_max_right _ _).trans ((le_max_right _ _).trans (hbase.trans hmN))
-  have hcut : 2 * (40 : ℝ)^8 ≤ N :=
-    (le_max_left _ _).trans ((le_max_right _ _).trans (hbase.trans hmN))
+  have hm' : (64 : ℝ) ≤ m := (le_max_left _ _).trans hm
+  have hL := (Real.sqrt_le_iff.mp ((le_max_right _ _).trans hm)).2
   have p : BudgetParams m h b N a c := parameters_of_width hm' hh b
   have hp : (0 : ℝ) < primeCut m := by unfold primeCut; positivity
   have hX : Real.exp c = primeCut m := Real.exp_log hp
   have hT : (40 : ℝ)^8 ≤ Real.exp a := by
-    linarith only [p.left, hcut, Real.add_one_le_exp a]
+    apply (Real.log_le_iff_le_exp (by positivity)).mp
+    rw [Real.log_pow]
+    push_cast
+    linarith only [p.left, p.large, Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 40)]
   have hTX : Real.exp a ≤ primeCut m := (Real.exp_le_exp.mpr p.ac).trans hX.le
   refine ⟨Real.exp a, hT, hTX, ?_⟩
-  have he := poly_exp_bound (A := A) (S := S) (N := N) hA
-    (by linarith [p.large]) hL
+  have he := poly_exp_bound (A := A) (S := S) hA hm' hL
+  change (8 + A * (64 * N ^ 2 + 8 * N + 2 * |S|)) * Real.exp (-(N / 8)) ≤ 1 at he
   have h₁ := budget_main p
   have h₂ := budget_boundary p
   have h₃ := lowTail p
@@ -426,6 +420,19 @@ theorem budget : GaussianBudget := by
   simp only [gaussianBudget]
   linarith only [he, h₁, h₂, h₃, h₄]
 
+theorem budget : GaussianBudget := by
+  intro A S hA
+  obtain ⟨k, hk⟩ := exists_nat_ge (max 64 (Real.sqrt (16 * Real.log (8 + A * (72 + 2 * |S|)))))
+  exact ⟨k, fun m hm _ hh b => budgetAt (S := S) hA (hk.trans (Nat.cast_le.mpr hm)) hh b⟩
+
+/-- Apply the interval certificates at the actual score parameters. -/
+theorem rounding : TermRounding := by
+  intro m _ h _ b
+  have ht : 0 < timeParam h := by unfold timeParam; positivity
+  refine ⟨(Enclosure.mainTracks (timeParam h) (centerParam m h b)).accurate (scale_pos m), ?_⟩
+  intro p hp
+  have hp' : Nat.Prime p := (Finset.mem_filter.mp hp).2
+  exact (Enclosure.primeTracks _ (centerParam m h b) ht p hp'.two_le).accurate (scale_pos m)
 
 end
 end QQRHPrimeRootArithmetic.PartB.Compact
@@ -445,15 +452,34 @@ theorem partA (K : ℕ → ℕ) :
   have h₀ : 0 < s.re := (half_pos (show (0 : ℝ) < 1 from one_pos)).trans hs
   exact hw s h₀ h₁ ((lt_add_of_pos_right _ one_pos).trans_le ((div_le_iff₀ hd).mp hm))
 
+/-- At the scale exp(2 / (Re z - 1/2)) a right-hand zero would give exp 2 ≤ 2. -/
+theorem reflectCap : _root_.RiemannHypothesis := by
+  apply RHNative.riemannHypothesis_of_zeroFreeRightStrip
+  intro z hhalf hone hzeta
+  have hz : z ∈ RHRed.Box.zeros (|z.im| + 1) := by
+    refine ⟨(half_pos (show (0 : ℝ) < 1 from one_pos)).trans hhalf, hone,
+      lt_add_of_pos_right _ one_pos, ?_⟩
+    simpa only [DirichletCharacter.LFunction_modOne_eq] using hzeta
+  have hd : 0 < z.re - 1/2 := sub_pos.mpr hhalf
+  let y : ℝ := 2 / (z.re - 1/2)
+  have hy : 4 ≤ y := (le_div_iff₀ hd).mpr (by linarith only [hone])
+  have he : 4 ≤ Real.exp y := by linarith only [hy, Real.add_one_le_exp y]
+  have hc := RHRed.Box.cap he hz
+  rw [Real.sqrt_eq_rpow, ← Real.exp_mul, ← Real.exp_mul] at hc
+  have h₂ := (div_le_iff₀ (Real.exp_pos _)).mpr hc
+  have hprod : y * (z.re - 1/2) = 2 := div_mul_cancel₀ _ hd.ne'
+  rw [← Real.exp_sub, ← mul_sub, hprod] at h₂
+  linarith only [h₂, Real.add_one_le_exp 2]
+
 theorem cofinal : RHMaster.CofinalSlopeQQRH :=
-  RHMaster.cofinalSlopeQQRH_of_all (RHMaster.allSlopeQQRH_of_rh PartB.reflectCap)
+  RHMaster.cofinalSlopeQQRH_of_all (RHMaster.allSlopeQQRH_of_rh reflectCap)
 
 /-- Reassemble the same score, jumps, equivalence and arithmetic witness. -/
 theorem partB : CX_this PartB.score :=
-  let hf := PartB.factor16_of_eventual PartB.termRounding
+  let hf := PartB.factor16_of_eventual PartB.Compact.rounding
     (PartB.eventualRaw_of_budget PartB.Compact.budget)
   ⟨⟨PackedJump.jump14, PackedJump.jump14Infinite,
-    ⟨fun _ => PartB.reflectCap, fun _ => hf⟩⟩, hf⟩
+    ⟨fun _ => reflectCap, fun _ => hf⟩⟩, hf⟩
 
 theorem partAB : _root_.RiemannHypothesis :=
   partA PartB.score partB cofinal
@@ -470,6 +496,8 @@ end QQRHPrimeRootArithmetic.Compact
 #check QQRHPrimeRootArithmetic.PackedJump.jump14
 #check QQRHPrimeRootArithmetic.PackedJump.jump14Infinite
 #check QQRHPrimeRootArithmetic.PartB.Compact.lowTail
+#check QQRHPrimeRootArithmetic.PartB.Compact.budgetAt
+#check QQRHPrimeRootArithmetic.Compact.reflectCap
 #check QQRHPrimeRootArithmetic.Compact.partA
 #check QQRHPrimeRootArithmetic.Compact.partB
 #check QQRHPrimeRootArithmetic.Compact.partAB
