@@ -1,6 +1,8 @@
 import FRONTIER_PRIME.Euler.UnitBasis
 import FRONTIER_PRIME.Euler.LogCylinder
-import FRONTIER_PRIME.Euler.GeneratorTraces
+import FRONTIER_PRIME.Euler.CylinderIntegral
+import FRONTIER_PRIME.Euler.GeneratorVector
+import FRONTIER_PRIME.Euler.LatticeMoments
 
 /-! The inverse classes, generators and transverse measure are now fixed.
 The Haar constant is prescribed by the log chart. -/
