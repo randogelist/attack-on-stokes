@@ -1,4 +1,4 @@
-import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.Identification
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.FieldsHecke
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHGrandDirect.Spine.Scope
 
 /-!
@@ -48,6 +48,22 @@ theorem URH_of_rows
     (cxGrand : GRAND_RH_on U) (cxMot : O04.StandardProducts M U) :
     UNIVERSAL_RH selectedUniversal :=
   URH_of_grand_direct (realization_of_rows (F := selectedFamilies) fields grand hecke finite)
+    (identify_of_rows motivic) cxGrand cxMot
+
+/-- A link from finite-order labels into the general Hecke sector
+can include further Euler deletions. The two carriers remain distinct. -/
+theorem URH_of_shared_hecke
+    (fields : FieldValues U) (grand : GrandRows selectedFamilies.grand U)
+    (hecke : DegreeOneRows (R03.remainder selectedFamilies.hecke) U)
+    (link : ∀ L : (R03.remainder selectedFamilies.finiteHecke).Object,
+      ∃ m : selectedFamilies.hecke.Object,
+        WX01.OmitsFactors ((R03.remainder selectedFamilies.finiteHecke).value L)
+          (selectedFamilies.hecke.value m))
+    (motivic : MotivicRows (R03.remainder selectedFamilies.motivic) M)
+    (cxGrand : GRAND_RH_on U) (cxMot : O04.StandardProducts M U) :
+    UNIVERSAL_RH selectedUniversal :=
+  URH_of_grand_direct
+    (realization_of_shared_hecke (F := selectedFamilies) fields grand hecke link)
     (identify_of_rows motivic) cxGrand cxMot
 
 /-- The full class-field product can replace the finite-order row test.
@@ -109,6 +125,7 @@ theorem selected_iff_grand (a : Realization selectedFamilies U)
 #print axioms URH_of_grand_direct
 #print axioms URH_of_rows
 #print axioms URH_of_rows_and_product
+#print axioms URH_of_shared_hecke
 #print axioms URH_of_prime_laguerre
 #print axioms grand_of_selected
 #print axioms selected_iff_grand
