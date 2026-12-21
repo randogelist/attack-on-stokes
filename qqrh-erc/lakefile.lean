@@ -49,3 +49,15 @@ target qqrhInspectRH pkg : Unit := do
       runQQRHAction (pkg.dir / "inspect-rh.sh")
       return ()
   return job
+
+/-- Inspect the original Part A/B proof. A miss may produce a source
+    inventory only. No mathematical target can be rebuilt here. -/
+target qqrhDag04 pkg : Unit := do
+  let job : Job Unit ← Job.async do
+    let driver := pkg.dir / "dag" / "inspect.sh"
+    if (← getNoBuild) then
+      runQQRHAction driver #["--probe"]
+    buildAction (BuildTrace.nil "QQRH dependency report") (pkg.buildDir / "qqrh-dag04.trace") do
+      runQQRHAction driver
+      return ()
+  return job
