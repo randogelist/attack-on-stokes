@@ -79,14 +79,18 @@ It requires the original cached imports, checks only `QQRHCompact.lean`
 and reports its combined axioms. A cache miss stops the job. This target
 does not call the measurement scripts or build any exporter.
 
-The proof-only revision includes the packed jump certificate in the same
-module. The checker uses the only four possible offsets modulo 24. It
-checks a binary tree of 512 blocks, or 2,048 row tests. Every group of
-six consecutive residues starting at a multiple of six contains at most one
-admissible residue, so its label fits in one five-bit field. The checked
-local transitions imply the original jump interval and the infinite version.
-The packed lemma enters the proof of the fixed score through the same
-rounding, eventual bound and reflection theorems as before.
+The proof-only revision checks six possible residue and multiplier
+pairs modulo 24. A kernel proof enumerates the 385 blocks covering the
+full period 9240. The label table has 960 slots of five bits. The
+transitions themselves are checked independently of the packing scheme.
+Only 1,440 candidate edges survive the source filter. Of these, 855 have
+admissible targets, the same as in the original graph.
+
+Every small edge reaching a successor of height at least 27 has multiplier
+one. Applying that rule after 27 surviving edges gives
+`PackedJump.jump14Tight`, with an exclusive upper bound of
+n + primeChain 5 (n − 2) + 26. The original bound with +27 follows
+immediately. The frozen declarations are unchanged.
 
 ## Explicit Gaussian window
 

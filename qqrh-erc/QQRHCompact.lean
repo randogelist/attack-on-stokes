@@ -6,14 +6,20 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
 /-!
-Quantitative prime-root jumps. The finite certificate stores the number
-of rounds (capped at 28) for which each residue survives. Only the local
-inequalities proved by the checker are used. No assumption on primality
-of any fixed record seed is needed.
+Check only the six residue and multiplier pairs compatible with both
+ends of a small edge modulo 24. The 960 admissible residues have
+coordinates of sizes 4, 4, 6 and 10. Only the checked local inequalities
+are needed from the table, so the proof is independent of the packing scheme.
 -/
-
 namespace QQRHPrimeRootArithmetic.PackedJump
 open PrimeSeedAdmissibility
+
+private def good (a : ℕ) : Prop :=
+  (a % 8 = 1 ∨ a % 8 = 7) ∧ a % 3 ≠ 0
+
+private instance decGood (a : ℕ) : Decidable (good a) := by
+  unfold good
+  infer_instance
 
 private def admissibleRow (a : ℕ) : Prop :=
   (a % 8 = 1 ∨ a % 8 = 7) ∧
@@ -23,87 +29,79 @@ private instance decAdm (a : ℕ) : Decidable (admissibleRow a) := by
   unfold admissibleRow
   infer_instance
 
--- The possible offsets mod 24 are 1, 7, 17, 23. Each aligned block of six
--- therefore needs only one 5-bit label. The kernel checks the transitions.
--- Start with S₀ the admissible residues. Keep a in Sᵢ₊₁ iff it is
--- admissible and some (2*k*a+1) mod 9240, 1 ≤ k ≤ 6, belongs to Sᵢ.
--- The label is the count of memberships in S₁ through S₂₈.
+-- Count survival in the first 27 rounds, with five bits per row.
 private def table : ℕ :=
-  0xe0073030b20000000400b3700006400140010000a9000054e1d2c0800220a0000b00000804728cb004e6020000995e000404cbc00000370800002940980102804000024000000006000ca3000010081850000105c01b0001000b02c9a0000001800566a0b0443014001000061080001c1a0c0f00000b80009340000060210a00056118000d4860206c2e2c000006f88000038e08a80c0126000140680000000005099000e10001468000100001940008063040a00000025c0005000c04a40140010000490a000001a800b0370000000760000806a29004054e120000dea20404c490000000474000005a60b080088de0000043000000020010b4001410001008000104200540020060004a3000001bc0035840e05c4014001000000c8004ee101800066a080000850000806209083001c12000088000601248a00000060280000296004c08d4860002c2500000006000016000e10080c00000105400b00000006050990000041c0094b20900040100008000010a0069e0bdc0803000100003440008073290b20000120000b9b0000640a60000006aa8000034e0d2c08dea20000c49000000040010b0002600080090000104001bc0040037000b400000380003384088424014001000068ca006c01cbc180244070000ab0000800b0009a046e100000766a008443850000006260000001c0b8c0f30000001243000000060010a00016100808d0000086c01ac001806f00016000006280004260a8540004000000029080044e1e1c1404720900000140008063010a0069e020000b5000284a4cc0000007348000000007880bb8f0000240480000006002004000e10080808000104c01800028047010b00000058800099e0104040140010000290a005d419001002440080000540008060288a306c01180007d840485c4ab0000000b0000004ae001800366a000043300000006001c83001c10080f88000001201b4000006000ca00000084c0075460d06c2000001000088000038e18a80c04260c00006b0000000629099014e120000ac32068004b00000006300000069e00dc089d000000a43000000060030b2000010080b50000006401e0003006a02004000001ac0036a20984c4000001000040ca005a60b0800005e008000cbc0008037290b405d412000001840884240200000060680000040073c1835840001c4700000000002c9a002e1008007000010440050003806201c8300000a0c0048000b81240140000000290a003d6184c08054607800062c000806f28016010e11800001a60a8540c20000000620000044e069c14ac32000004b000000060040a0001e000408b0000104a01c400
+  0xd9066100a70a3759da42be23adda97942b98e8a4294a5014a1dd2b8942d98e766ac4d32eae6084210802108535405a0616246dae1981ee8e800000000000018c611806318cca9052033ac6000000000000042108420084142e843c00360ca54b6350150c63aadb401991b6eace3606aef1084210042089d8a4241b882f2108420c83190254b6350110c525cd91ac63182e6ca360e94a000000000000042108420084142e843c003604a4294a5014a1626ad4c01988764ac4b306ae10802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086627a9663887742e843c08460e857b6355e18ca3aadb435991b6eace3606aef0802108421086617a9663887720c832108420e857b6355e18ca1a46b1b598142e6ca360694a10f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a010f029c6b9780e7b9e6e7a96010c6118c63181250da4e51840000000000000084290a5294a00000000000000000000000000000000000000000000000000000000000000000000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c0000000000000802108421086607a96638877200832108420a807a2085e188a0243b135980c000000000000
 
-private def label (a : ℕ) : ℕ := Nat.shiftRight table (5 * (a / 6)) % 32
+private def label (a : ℕ) : ℕ :=
+  let i := 240 * (a / 6 % 4) + 60 * (a % 5) + 10 * (a % 7) + a % 11 - 71
+  Nat.shiftRight table (5 * i) % 32
 
 private def localTest (a k : ℕ) : Prop :=
   let b := (2 * k * a + 1) % 9240
   admissibleRow b →
-    (label b < label a ∨ 28 ≤ label a) ∧ (28 ≤ label b → k = 1)
+    (label b < label a ∨ 27 ≤ label a) ∧ (27 ≤ label b → k = 1)
 
 private instance decLocal (a k : ℕ) : Decidable (localTest a k) := by
   unfold localTest
   infer_instance
 
-private def rowTest (a : ℕ) : Prop :=
-  a < 9240 → admissibleRow a →
-    localTest a 1 ∧ localTest a 2 ∧ localTest a 3 ∧
-    localTest a 4 ∧ localTest a 5 ∧ localTest a 6
-
-private instance decRow (a : ℕ) : Decidable (rowTest a) := by
-  unfold rowTest
-  infer_instance
-
 private def blockTest (q : ℕ) : Prop :=
-  rowTest (24*q + 1) ∧ rowTest (24*q + 7) ∧
-  rowTest (24*q + 17) ∧ rowTest (24*q + 23)
+  (admissibleRow (24*q + 1) → localTest (24*q + 1) 3) ∧
+  (admissibleRow (24*q + 7) → localTest (24*q + 7) 5) ∧
+  (admissibleRow (24*q + 17) → localTest (24*q + 17) 3 ∧ localTest (24*q + 17) 4) ∧
+  (admissibleRow (24*q + 23) → localTest (24*q + 23) 1 ∧ localTest (24*q + 23) 4)
 
 private instance decBlock (q : ℕ) : Decidable (blockTest q) := by
   unfold blockTest
   infer_instance
 
-private def inspect : ℕ → ℕ → Bool
-  | 0, a => decide (blockTest a)
-  | d + 1, a => inspect d a && inspect d (a + 2 ^ d)
-
-private theorem sound (d a : ℕ) (h : inspect d a = true) :
-    ∀ x : ℕ, a ≤ x → x < a + 2 ^ d → blockTest x := by
-  induction d generalizing a with
-  | zero =>
-    intro x hx hxa
-    have he : x = a := by rw [pow_zero] at hxa; omega
-    subst x
-    exact of_decide_eq_true (show decide (blockTest a) = true from h)
-  | succ d ih =>
-    intro x hx hxa
-    rw [inspect, Bool.and_eq_true] at h
-    rw [pow_succ] at hxa
-    by_cases hlt : x < a + 2 ^ d
-    · exact ih a h.1 x hx hlt
-    · exact ih (a + 2 ^ d) h.2 x (by omega) (by omega)
-
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 8192 in
-private theorem checked : inspect 9 0 = true := by
+private theorem checked : ∀ q : Fin 385, blockTest q.val := by
   decide +kernel
 
-private theorem offsets : ∀ r : Fin 24,
-    (r.val % 8 = 1 ∨ r.val % 8 = 7) → r.val % 3 ≠ 0 →
-    r.val = 1 ∨ r.val = 7 ∨ r.val = 17 ∨ r.val = 23 := by
+private theorem offsets : ∀ r : Fin 24, ∀ k : Fin 7, 1 ≤ k.val →
+    good r.val → good ((2 * k.val * r.val + 1) % 24) →
+    (r.val = 1 ∧ k.val = 3) ∨ (r.val = 7 ∧ k.val = 5) ∨
+    (r.val = 17 ∧ k.val = 3) ∨ (r.val = 17 ∧ k.val = 4) ∨
+    (r.val = 23 ∧ k.val = 1) ∨ (r.val = 23 ∧ k.val = 4) := by
   decide +kernel
+
+private theorem good_of_row {a : ℕ} (h : admissibleRow a) : good (a % 24) := by
+  unfold good
+  rw [Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 24),
+    Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 24)]
+  exact ⟨h.1, h.2.1⟩
+
+private theorem step_mod (a k d : ℕ) :
+    (2*k*a+1) % d = (2*k*(a % d)+1) % d := by
+  rw [Nat.add_mod (2*k*a) 1, Nat.add_mod (2*k*(a % d)) 1,
+    Nat.mul_mod (2*k) a, Nat.mul_mod (2*k) (a % d), Nat.mod_mod]
 
 private theorem edgeTest {a k : ℕ} (ha : a < 9240) (hrow : admissibleRow a)
     (hk : 1 ≤ k) (hk' : k ≤ 6) : localTest a k := by
-  have hb := sound 9 0 checked (a / 24) (Nat.zero_le _) (by norm_num; omega)
-  have ht : rowTest a := by
-    have hc := offsets ⟨a % 24, Nat.mod_lt _ (by decide)⟩
-    simp only [Nat.mod_mod_of_dvd _ (by decide : 8 ∣ 24),
-      Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 24)] at hc
+  dsimp only [localTest]
+  intro hnext
+  have hs := good_of_row hnext
+  rw [Nat.mod_mod_of_dvd _ (by decide : 24 ∣ 9240), step_mod a k 24] at hs
+  have hc := offsets ⟨a % 24, Nat.mod_lt _ (by decide)⟩ ⟨k, by omega⟩ hk
+    (good_of_row hrow) hs
+  change (a%24 = 1 ∧ k = 3) ∨ (a%24 = 7 ∧ k = 5) ∨
+    (a%24 = 17 ∧ k = 3) ∨ (a%24 = 17 ∧ k = 4) ∨
+    (a%24 = 23 ∧ k = 1) ∨ (a%24 = 23 ∧ k = 4) at hc
+  have hb : blockTest (a / 24) := checked ⟨a / 24, by omega⟩
+  have ht : admissibleRow a → localTest a k := by
     rw [← Nat.div_add_mod a 24]
-    rcases hc hrow.1 hrow.2.1 with h | h | h | h
-    · rw [h]; exact hb.1
-    · rw [h]; exact hb.2.1
-    · rw [h]; exact hb.2.2.1
-    · rw [h]; exact hb.2.2.2
-  obtain ⟨h1,h2,h3,h4,h5,h6⟩ := ht ha hrow
-  interval_cases k <;> assumption
+    rcases hc with ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩ | ⟨h,rfl⟩
+    all_goals rw [h]
+    · exact hb.1
+    · exact hb.2.1
+    · exact fun hr => (hb.2.2.1 hr).1
+    · exact fun hr => (hb.2.2.1 hr).2
+    · exact fun hr => (hb.2.2.2 hr).1
+    · exact fun hr => (hb.2.2.2 hr).2
+  exact ht hrow hnext
 
 private def node (i : ℕ) := primeChain 5 i
 
@@ -148,13 +146,13 @@ private def height (i : ℕ) := label (node i % 9240)
 
 private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
     (hs : node (i+1) < 14 * node i + 1) :
-    (height (i+1) < height i ∨ 28 ≤ height i) ∧
-    (28 ≤ height (i+1) → node (i+1) = 2 * node i + 1) := by
+    (height (i+1) < height i ∨ 27 ≤ height i) ∧
+    (27 ≤ height (i+1) → node (i+1) = 2 * node i + 1) := by
   obtain ⟨k, hk⟩ := (nodeEdge i).progression
   have hl := (nodeEdge i).lower_bound
   have hp := (nodePrime i).2
   have hq : node (i+1) = 2 * k * node i + 1 := by
-    rw [show 2 * k * node i = 2 * node i * k by ring, ← hk]
+    rw [Nat.mul_right_comm 2 k (node i), ← hk]
     omega
   have hk1 : 1 ≤ k := by
     by_contra h
@@ -166,8 +164,7 @@ private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
     have hle := Nat.mul_le_mul_right (node i) (show 14 ≤ 2*k by omega)
     omega
   have hres : node (i+1) % 9240 = (2*k*(node i % 9240)+1) % 9240 := by
-    rw [hq, Nat.add_mod (2*k*node i) 1, Nat.add_mod (2*k*(node i % 9240)) 1,
-      Nat.mul_mod (2*k) (node i), Nat.mul_mod (2*k) (node i % 9240), Nat.mod_mod]
+    rw [hq, step_mod (node i) k 9240]
   have hcheck := edgeTest (Nat.mod_lt _ (by decide : 0 < 9240)) (nodeRow i hi) hk1 hk6
   dsimp only [localTest] at hcheck
   rw [← hres] at hcheck
@@ -176,30 +173,24 @@ private theorem smallEdge {i : ℕ} (hi : 2 ≤ i)
   have he : k = 1 := hu h
   rw [hq, he, mul_one]
 
-private theorem survives (d : ℕ) {i : ℕ} (hi : 2 ≤ i)
+private theorem survives (d : ℕ) (hd : d ≤ 27) {i : ℕ} (hi : 2 ≤ i)
     (hs : ∀ j : ℕ, i ≤ j → j < i + d → node (j+1) < 14 * node j + 1) :
-    min d 28 ≤ height i := by
+    d ≤ height i := by
   induction d generalizing i with
   | zero => simp
   | succ d ih =>
-    have hnext := ih (i := i+1) (by omega)
+    have hnext := ih (i := i+1) (by omega) (by omega)
       (fun j hj hj' => hs j (by omega) (by omega))
     have hr := (smallEdge hi (hs i le_rfl (by omega))).1
-    by_cases hd : d < 28
-    · rw [min_eq_left hd.le] at hnext
-      rw [min_eq_left (show d.succ ≤ 28 by omega)]
-      omega
-    · rw [min_eq_right (le_of_not_gt hd)] at hnext
-      rw [min_eq_right (show 28 ≤ d.succ by omega)]
-      omega
+    omega
 
 private theorem forced (i L : ℕ) (hi : 2 ≤ i)
-    (hs : ∀ j : ℕ, i ≤ j → j < i + L + 28 → node (j+1) < 14 * node j + 1) :
+    (hs : ∀ j : ℕ, i ≤ j → j < i + L + 27 → node (j+1) < 14 * node j + 1) :
     node (i + L) + 1 = 2 ^ L * (node i + 1) := by
   induction L with
   | zero => simp
   | succ L ih =>
-    have htail := survives 28 (i := i+L+1) (by omega)
+    have htail := survives 27 le_rfl (i := i+L+1) (by omega)
       (fun j hj hj' => hs j (by omega) (by omega))
     have hstep := (smallEdge (i := i+L) (by omega)
       (hs (i+L) (by omega) (by omega))).2 htail
@@ -207,7 +198,7 @@ private theorem forced (i L : ℕ) (hi : 2 ≤ i)
     rw [show i + L.succ = i + L + 1 by omega, hstep, pow_succ]
     calc
       _ = 2 * (node (i+L) + 1) := by omega
-      _ = _ := by rw [hprev]; ring
+      _ = _ := by rw [hprev, Nat.mul_left_comm 2 (2 ^ L), Nat.mul_assoc (2 ^ L) 2]
 
 private theorem obstruct (t : ℕ)
     (h : node (t+2 + (node t - 1)) + 1 =
@@ -234,15 +225,18 @@ private theorem obstruct (t : ℕ)
       b+1 = 2 ^ (a-1) * (p+1) := h
       _ = 2 ^ (a-1) * (r*x+2) := by rw [show p+1 = r*x+2 by omega]
       _ = 2 ^ (a-1) * (r*x) + (r*y+1) := by rw [Nat.mul_add, h2]
-      _ = _ := by ring
+      _ = _ := by
+        rw [Nat.mul_add r (2 ^ (a-1) * x) y, Nat.mul_left_comm r (2 ^ (a-1)) x, Nat.add_assoc]
   have hprime : Nat.Prime b := (nodePrime _).1
   rcases (Nat.dvd_prime hprime).mp hbad with he | he <;> omega
 
-/-- Some edge in the specified finite interval expands by at least 14. -/
-theorem jump14 : PrimeRootJump14 := by
-  intro n hn
+/-- Twenty-seven surviving successor steps force a doubling edge.
+    This saves one index in the original window. -/
+theorem jump14Tight (n : ℕ) (hn : 2 ≤ n) :
+    ∃ i : ℕ, n ≤ i ∧ i < n + primeChain 5 (n - 2) + 26 ∧
+      14 * primeChain 5 i + 1 ≤ primeChain 5 (i + 1) := by
   obtain ⟨t,rfl⟩ : ∃ t, n = t+2 := ⟨n-2, by omega⟩
-  change ∃ i : ℕ, t+2 ≤ i ∧ i < t+2 + node t + 27 ∧
+  change ∃ i : ℕ, t+2 ≤ i ∧ i < t+2 + node t + 26 ∧
     14 * node i + 1 ≤ node (i+1)
   by_contra hb
   apply obstruct t
@@ -251,10 +245,15 @@ theorem jump14 : PrimeRootJump14 := by
   have ha := (nodePrime t).2
   exact lt_of_not_ge (fun h => hb ⟨j,hj,by omega,h⟩)
 
+theorem jump14 : PrimeRootJump14 := by
+  intro n hn
+  obtain ⟨i,hi,hu,h⟩ := jump14Tight n hn
+  exact ⟨i,hi,Nat.lt_succ_of_lt hu,h⟩
+
 theorem jump14Infinite : PrimeRootJump14Infinite := by
   intro N
-  obtain ⟨i,hi,_,h⟩ := jump14 (N+2) (by omega)
-  exact ⟨i, by omega, h⟩
+  obtain ⟨i,hi,_,h⟩ := jump14Tight (max N 2) (le_max_right _ _)
+  exact ⟨i, (le_max_left _ _).trans hi, h⟩
 
 end QQRHPrimeRootArithmetic.PackedJump
 
@@ -493,6 +492,7 @@ theorem unified :
 
 end QQRHPrimeRootArithmetic.Compact
 
+#check QQRHPrimeRootArithmetic.PackedJump.jump14Tight
 #check QQRHPrimeRootArithmetic.PackedJump.jump14
 #check QQRHPrimeRootArithmetic.PackedJump.jump14Infinite
 #check QQRHPrimeRootArithmetic.PartB.Compact.lowTail
