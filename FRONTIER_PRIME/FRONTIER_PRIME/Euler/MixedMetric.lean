@@ -25,6 +25,14 @@ theorem flatten_norm_sq (x : mixedSpace K) :
   rw [LinearIsometryEquiv.norm_map, WithLp.prod_norm_sq_eq_of_L2,
     EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq] <;> rfl
 
+theorem flatten_inner (x y : mixedSpace K) :
+    ⟪flatten K x, flatten K y⟫_ℝ = (∑ w, ⟪x.1 w, y.1 w⟫_ℝ) +
+      (∑ w, ⟪x.2 w, y.2 w⟫_ℝ) := by
+  change ⟪(flatBasis K).repr ((euclidean.toMixed K).symm x),
+    (flatBasis K).repr ((euclidean.toMixed K).symm y)⟫_ℝ = _
+  rw [LinearIsometryEquiv.inner_map_map, WithLp.prod_inner_apply,
+    PiLp.inner_apply, PiLp.inner_apply] <;> rfl
+
 theorem flatten_preserving : MeasurePreserving (flatten K) :=
   (flatBasis K).measurePreserving_repr.comp (euclidean.volumePreserving_toMixed_symm K)
 

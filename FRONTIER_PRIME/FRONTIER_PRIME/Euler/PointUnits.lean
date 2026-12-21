@@ -39,7 +39,9 @@ def unitPermutation (e : (𝓞 K)ˣ) : Equiv.Perm (NZ (Coord K)) where
   toFun := unitIndex K C e
   invFun := unitIndex K C e⁻¹
   left_inv := unitIndex_leftInverse K C e
-  right_inv := by simpa only [inv_inv] using unitIndex_leftInverse K C e⁻¹
+  right_inv := by
+    intro n
+    simpa only [inv_inv] using unitIndex_leftInverse K C e⁻¹ n
 
 def latticeLog (δ : ℝ) (n : NZ (Coord K)) :=
   pointVector K δ (classPointEquiv K (C,n))
