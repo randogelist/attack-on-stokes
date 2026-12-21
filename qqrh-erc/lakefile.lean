@@ -7,17 +7,17 @@ package QQRHExport where
 
 /-- Show the cache receipt before the compact proof starts, even if a
     later step is cancelled. Preserve the supervised process group. -/
-private def runQQRHAction (script : System.FilePath) : IO Unit := do
+private def runQQRHAction (actionPath : System.FilePath) : IO Unit := do
   let child ← IO.Process.spawn {
     cmd := "/bin/bash"
-    args := #[script.toString]
+    args := #[actionPath.toString]
     stdin := .null
     stdout := .inherit
     stderr := .inherit
   }
   let code ← child.wait
   unless code == 0 do
-    throw <| IO.userError s!"{script} exited with code {code}"
+    throw <| IO.userError s!"{actionPath} exited with code {code}"
 
 /-- A fresh export action. Lake's cache probes must never run the meter or
     reuse a previous result. This package imports no mathematical modules. -/
