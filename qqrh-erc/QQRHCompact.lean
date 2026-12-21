@@ -304,7 +304,7 @@ lemma steepByRank {P} (D : Data P) (z : Bool) :
     (ν y + 1 < D.k → (D.gridParam z 0 0 0 τ).lowestKType y = 0) := by
     have count : Fintype.card (D.GridIndex z 0 0) = D.r + z.toNat :=
       (Fintype.card_congr ν).trans (Fintype.card_fin _)
-    have corr := rankCorrection (D.hasGap_gridParam τ z 0 0) y
+    have corr := rankCorrection (D.gapByOrder τ z 0 0) y
     constructor
     · simpa only [count, (p y).2] using corr.1
     intro hy
@@ -380,15 +380,18 @@ lemma interlaceByCounts {P} (D : Data P) (τ : D.Φ) x :
   let w : ℤ := 2 * D.w (m + 1) τ
   let q := 2 * D.rowParameter τ (D.k - 1 + m)
   let r := 2 * D.rowParameter τ (D.k - 1 + (m + 1))
+  have hr : r ≤ (D.t : ℤ) - w - 2 * D.t := by grind
+  have hq : (D.t : ℤ) - w ≤ q := by grind
   have negStep : φ r ≤ g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ∧
       g (D.t + 1) (D.t - w + 1) - g D.t (D.t - w) ≤ φ q :=
-    clipIncrement x D.t (D.t - w) r q (by omega) (by grind) (by grind)
+    clipIncrement x D.t (D.t - w) r q (by omega) hr hq
   have posStep : φ (-1 + -q) ≤ g (D.t : ℤ) (w + D.t) - g ((D.t : ℤ) - 1) (w + D.t - 1) ∧
       g (D.t : ℤ) (w + D.t) - g ((D.t : ℤ) - 1) (w + D.t - 1) ≤ φ (-1 + -r) := by
     have ht := D.r_add_six_le_t
     simpa only [sub_add_cancel] using
       clipIncrement x ((D.t : ℤ) - 1) (w + D.t - 1) (-1 + -q) (-1 + -r)
-        (by omega) (by grind) (by grind)
+        (by omega) (by linarith only [hq]) (by linarith only [hr])
+  clear hr hq
   -- The two inequalities suffice from here. Avoid splitting the four clips again.
   clear C
   clear_value g
@@ -601,7 +604,7 @@ private def proofAt (env : Environment) (n : Name) : CoreM TheoremVal := do
 
 /-- Check each exchange at its original type. For scheduling, give the old
 lemma a single edge to its new proof. This visits replacements themselves
-in dependency order, so the gap change also reaches the two new grid proofs.
+in dependency order. The steepness proof already uses the new gap directly.
 The resulting declarations still have ordinary kernel-checked bodies. -/
 def stage (env : Environment) (root : Name)
     (changes : Array (Name × Name)) : CoreM (Name × Renames) := do
@@ -1443,9 +1446,11 @@ theorem heightFromStrip : LowHeightExclusion := by
 -- first derivative with coefficient 1. Its integrated mass is ≤ 3/2.
 open RHRed.Box
 
+-- For x = r*d, use (x-2)² and (9*x+2)² to bound the two signs
+-- with one square each. The combined variation is 2 + (9/4)(3/2).
 private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
     |1 / 2 + d| ≤ Real.exp ((r*d)^2 / 2) ∧
-    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ 3 * Real.exp ((r*d)^2 / 2) := by
+    r * |d ^ 2 + d / 2 - 1 / (2 * r ^ 2)| ≤ 9 / 4 * Real.exp ((r*d)^2 / 2) := by
   have hr0 := zero_lt_one.trans_le hr
   have hsq : r ≤ r^2 := by rw [sq]; exact le_mul_of_one_le_right hr0.le hr
   have hd : r * d^2 ≤ (r*d)^2 := by
@@ -1463,14 +1468,14 @@ private theorem profile {r d : ℝ} (hr : 1 ≤ r) :
     rw [pull]
     apply abs_le.mpr
     constructor
-    · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (r*d+1), sq_nonneg (r*d)]
+    · linarith only [he, hm, mul_nonneg hr0.le (sq_nonneg d), sq_nonneg (9*(r*d)+2)]
     · have hpos : 0 ≤ r * (1 / (2*r^2)) := by positivity
-      linarith only [he, hd, sq_nonneg (r*d-1), sq_nonneg (r*d), hpos]
+      linarith only [he, hd, sq_nonneg (r*d-2), hpos]
 
 private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : ℝ) :
     Real.sqrt (heatTime h) * |scoreSlope m h b x| ≤ 1 ∧
     Real.sqrt (heatTime h) * |scoreBend m h b x| ≤
-      3 * wide (heatTime h) (center m h b) x := by
+      9 / 4 * wide (heatTime h) (center m h b) x := by
   let r := Real.sqrt (heatTime h)
   let d := scoreDrift m h b x
   let H := scoreBell m h b x
@@ -1508,23 +1513,23 @@ private theorem waveControl {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool) (x : 
   · unfold scoreBend
     rw [abs_mul, abs_of_nonneg hH, ← mul_assoc]
     have h := mul_le_mul_of_nonneg_right h₂ hH
-    rw [mul_assoc (3 : ℝ), hW] at h
+    rw [mul_assoc (9 / 4 : ℝ), hW] at h
     exact h
 
 theorem variation {m h : ℕ} (ht : 1 ≤ heatTime h) (b : Bool)
     {a c : ℝ} (hac : a ≤ c) :
     Real.sqrt (heatTime h) * (|scoreSlope m h b a| + |scoreSlope m h b c| +
-      ∫ x in a..c, |scoreBend m h b x|) ≤ 13 / 2 := by
+      ∫ x in a..c, |scoreBend m h b x|) ≤ 43 / 8 := by
   let W := wide (heatTime h) (center m h b)
   have ht0 : 0 < heatTime h := by linarith
   have hwc : Continuous W := by unfold W wide; fun_prop
   have hbc : Continuous (scoreBend m h b) := by
     unfold scoreBend scoreDrift scoreBell
     fun_prop
-  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 3 * (3 / 2) := by
+  have hi : Real.sqrt (heatTime h) * (∫ x in a..c, |scoreBend m h b x|) ≤ 9 / 4 * (3 / 2) := by
     rw [← intervalIntegral.integral_const_mul]
     calc
-      _ ≤ ∫ x in a..c, 3 * W x :=
+      _ ≤ ∫ x in a..c, 9 / 4 * W x :=
         intervalIntegral.integral_mono_on hac
           ((continuous_const.mul hbc.abs).intervalIntegrable a c)
           ((continuous_const.mul hwc).intervalIntegrable a c)
@@ -1541,7 +1546,7 @@ theorem waveUniform :
         Real.sqrt (heatTime h) * |∫ v in a..c, Real.exp v *
           deriv (gaussWeight m h b) (Real.exp v) * boxSum hT (Real.exp v)| ≤ C := by
   obtain ⟨M, hM, h⟩ := gaussWave_ibp heightFromStrip
-  refine ⟨5 * M * (13 / 2), by positivity, ?_⟩
+  refine ⟨5 * M * (43 / 8), by positivity, ?_⟩
   intro T hT a c ha hac m k b ht
   have hw := mul_le_mul_of_nonneg_left (h T hT a c ha hac m k b)
     (Real.sqrt_nonneg (heatTime k))
@@ -1566,7 +1571,8 @@ run_cmd Lean.Elab.Command.liftCoreM do
     let body := th.value.replace fun e => match e with
       | .const n us => if n == old then some (.const fresh us) else none
       | _ => none
-    unless body.getUsedConstants.contains fresh && !body.getUsedConstants.contains old do
+    let usedNames := body.getUsedConstants
+    unless usedNames.contains fresh && !usedNames.contains old do
       throwError "Could not specialize {src} at {old}"
     addDecl (.thmDecl { th with name := dst, value := body, all := [dst] })
     old := src
