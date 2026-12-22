@@ -30,7 +30,7 @@ theorem form_positive_of_unmixed {c : Code} {D : ℕ} (h : Upper c D) (b : D ≤
         exact mul_nonneg_of_nonpos_of_nonpos hi.le hj
       rcases lt_or_eq_of_le hi with hi | hi
       · have hj : 0 ≤ v j := le_of_not_gt (fun e => hn ⟨j, i, e, hi⟩)
-        exact mul_nonneg hi hj
+        exact mul_nonneg hi.le hj
       · rw [← hi, zero_mul]
     rw [mul_right_comm]
     exact mul_nonneg hij (entry_nonneg h b m i.val j.val hm)

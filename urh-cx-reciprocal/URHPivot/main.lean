@@ -2,6 +2,7 @@ import URHConditional.main
 import URHPivot.Spine.Factors
 import URHPivot.Spine.Budget
 import URHPivot.Spine.Mixed
+import URHPivot.Spine.Support
 
 /-!
 URH · Work order S01, S03, S02. The project predicates are imported unchanged.
@@ -90,3 +91,10 @@ end URHConditional.Pivot
 
 #print axioms URHConditional.Pivot.zeta_iff
 #print axioms URHConditional.Pivot.zeta_mixed_necessary
+
+#print axioms URHConditional.Pivot.zeta_pairs
+#print axioms URHConditional.Pivot.character_pairs
+#print axioms URHConditional.Pivot.zeta_iff_three
+#print axioms URHConditional.Pivot.character_iff_three
+#print axioms URHConditional.Pivot.zeta_pass_small
+#print axioms URHConditional.Pivot.character_pass_small
