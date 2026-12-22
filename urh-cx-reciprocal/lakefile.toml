@@ -24,3 +24,9 @@ globs = ["URHCXSpine.main", "URHCXSpine.Spine.+"]
 name = "URHCXReciprocal"
 roots = ["URHCXReciprocal.main"]
 globs = ["URHCXReciprocal.main", "URHCXReciprocal.Spine.+"]
+
+# Opt-in conditional theorem. The default build stays unchanged.
+[[lean_lib]]
+name = "URHConditional"
+roots = ["URHConditional.main"]
+globs = ["URHConditional.main", "URHConditional.Spine.+"]
