@@ -1,0 +1,180 @@
+TOP10_ARITHMETIC | AHVRSeven | A01–A07
+22 December 2026
+
+Scope
+
+PreLean against randogelist/attack-on-stokes, main at a73871796d017c5334d580925fe9b7c311b8ae25.
+Lean 4.33.0. Package rh-red. This is a source overlay for the existing checkout.
+The archive preserves the repository-relative directory rh-red/RHRed/AHVRSeven.
+It contains no compiler, build cache or scheduler request.
+
+The independent entry point RHRed.AHVRSeven.main imports the seven bridges.
+The optional RHRed.AHVRSeven.Attach also imports RHRed.FitBudget and
+RHRed.AHVRQuick.Spine.Selection at the same revision. Each Spine.A0i
+module can be checked separately. No native run is claimed for this packet.
+
+Status at preparation
+  0/10 native passes recorded in this count
+  3/10 previously submitted as AHVRQuick on leaner-e-02, A08–A10
+  7/10 prepared here, A01–A07, no submission
+  10/10 have PreLean source
+
+Earlier request ID  ahvrquick-a08-a10-e02-a73871796d01
+Earlier request revision  b2be91aeb2018eccbc11b83fa735d1452814b9ab
+That request covers the earlier sources only. It cannot verify this overlay.
+
+Entry points
+
+All seven restored statements live in RHRed.AHVRSeven.
+The names on the right are the upstream statement references.
+
+  A01  exists_isFitFamily
+  A02  denominatorLe_rowBudget
+  A03  ribet_columns
+  A04  sum_blockLoss_le
+  A05  block_defect_le_at_place
+  A06  exists_mFoldTwist_selmerLengthLe
+  A07  exists_length_shaOdd_le
+
+The conclusion of each restored declaration and its explicit binder list
+were compared with the reference source, ignoring whitespace. This is a
+source check. Only Lean can check implicit parameters, inferred instances,
+proof elaboration, actual axiom use and definitional equality.
+
+Proof dependencies
+
+A05 supplies the local inequalities for A04. A04 and A07 enter the
+first-order construction in A03. A03 supplies the tied-column witnesses
+for A02. A02, A06 and A07 supply the denominator and twist construction
+in A01. The main entry point derives optimal_fit from the resulting family.
+
+A01 | Existence of a fit family and least prices
+  Source    New/Selmer/FitTwistsExist.lean and New/Selmer/FitTwists.lean
+  Inputs    A02, A06, A07, row existence and the compact log-budget bounds
+  Proofs    intrinsic_minimum, fit_iff_intrinsic, A01_intrinsic, optimal_fit
+
+For fixed D, family θ, lift j and rational prime l, let S_l contain all
+nonnegative b passing both denominator tests at every embedding above l.
+A signed price γ_l can be clipped at zero. For any finite set of primes T,
+the clipped sum is the original sum on the subset where γ_l≥0. This
+retains the original bound B₀. Hence each S_l is nonempty.
+
+Every test has the form u≤exp(k b) with k≥0. If k=0 or u≤0 the bound
+passes directly to inf S_l. Otherwise log(u)/k is a lower bound for S_l,
+so the inequality holds at inf S_l. Thus the infimum is attained, passes
+both tests and is at most every admissible nonnegative price. Summation
+gives the least price on every finite T. Conversely those least prices
+supply the existential budgets. Coprimality and the ramified height bound
+remain unchanged. This optimum holds for fixed θ and j. It does not
+optimize across families or over proof sizes.
+
+A02 | Scalar radius of the Gram determinants
+  Source    New/Selmer/DenominatorBound.lean
+  Inputs    A03, the compact Hecke, projection and integral-form estimates
+  Proofs    radius_iff, A02_radius
+
+Take d=finrank ℂ Z. Let S consist of 0 and the p-adic norms of all
+allowed d by d Gram determinants. Keep the tests at all embeddings on
+the first family and at the specified embedding on the tested second
+family. The price β is admissible exactly when S is bounded above and
+sup S≤exp(d · card(r) · β). Every sample is bounded by the supremum.
+Conversely the original pointwise inequality is an upper bound for S
+since the exponential is positive. Equality d=finrank ℂ Z restores
+the original dimension quantifier. Boundedness is essential for a
+real-valued supremum. The set of test forms may still be infinite.
+
+A03 | A coefficient in the image of the annihilator space
+  Source    New/Selmer/RibetElement.lean and New/Selmer/RibetFirstOrder.lean
+  Inputs    A04, A07, the trace ideal, triangle and first-order Ribet lemma
+  Proofs    coefficientCut_iff, coefficientCut_iff_not_subset, A03_cut
+
+Let B be the determinant family β, considered as a constant polynomial.
+Require B∈S and β=0 on the lift locus. Among f∈S with fB∈𝒥 and all
+proper divisors of the full product absent on that locus, take the
+coefficient of the full product at π. The image is an O-submodule of
+the coefficient ring L. Addition and O-scaling preserve the annihilator
+and vanishing conditions and commute with coefficient extraction.
+A03 asks whether this image meets the valuation bound
+  ellVal(chosenGroupOrder³ · d) ≤ card(r) · rowBudget.
+Membership supplies an actual f. Equivalently the image is not contained
+in the strict failure set. This formulation is valid even when a valuation
+infimum is unattained. The exponent 27 and original Selmer precision stay
+in force. The construction uses the first-order lemma and the same odd
+length and block-loss inputs as the compact calculation.
+
+A04 | One cutoff, independent maximizing moduli
+  Source    New/Selmer/RibetElement.lean
+  Inputs    A05, local charts, the cocycle length estimates and block ranks
+  Proofs    blockMax_iff, A04_cut
+
+For each block i write g_i(m) for the normalized loss at modulus m.
+At a common cutoff N each maximum max_{m≤N} g_i(m) is attained. Apply
+the local estimates to one independently chosen maximizer per block,
+sum over places and use the rank bound. This gives
+  Σ_i max_{m≤N} g_i(m) ≤ 4 · card(r) · f · loss(D,l).
+For any vector of moduli take N equal to its largest component. The
+sum of the original losses is bounded by that of these maxima. Conversely
+the original vector inequality applies to the maximizing vector. No
+monotonicity is required. Testing all blocks only at m=N would be weaker.
+
+A05 | A bounded quotient inside the pairing intersection
+  Source    New/Selmer/OnePlaceDefect.lean
+  Inputs    the compact tame and crystalline local estimates
+  Proofs    pairingCut_iff, A05_cut
+
+Let S be the crystalline cocycles of the dual block and T the cup
+orthogonal. The relative length is length(S/(S∩T)). A witness K≤S∩T
+with normalized length of S/K within the prescribed bound suffices by
+monotonicity. Conversely choose K=S∩T. Restricting this submodule to S
+gives exactly the restriction of T, so the lengths agree, including at
+infinite length. The original two local cases, jump conditions, index
+factor and distinct row and character denominators are retained.
+
+A06 | Simultaneous witnesses for all powers
+  Source    New/Selmer/TwistForRows.lean
+  Inputs    balanced lattices and the anticyclotomic twist theorem
+  Proof     A06_uniform
+
+Choose γ_i and its scalar on the balanced lattice for each row i before
+specializing the admissible power n. The auxiliary twist is trivial at
+the relevant inertia. The same scalar maps to every sufficiently large
+coefficient ring. The lattice comparison and length inequality still
+apply for each n, with the original bound on ramified ratios. Forget the
+uniform choice to recover A06. This is a strengthening derived from the
+construction. The weaker existential quantifiers alone do not justify
+interchanging the choices. No finite matrix algorithm is asserted.
+
+A07 | A bounded class-number quotient
+  Source    Lib/Cyclotomic/OddSha/OddShaBound.lean
+  Inputs    detecting points, Stickelberger bounds and character projection
+  Proofs    A07_divisible, A07_quotient
+
+The common integer from the detecting-point construction contains the
+factor h_E=classNumber E. Keep this divisibility when bounding all lengths.
+Writing X=c h_E, positivity of h_E and X≠0 give
+  1 ≤ c ≤ 2^(4(N+t+3)^27).
+The same c works simultaneously for the primes, coefficient rings, twists
+e<t and all truncation levels n. Multiplication by h_E recovers A07.
+This bounds the integer search space. It does not decide the remaining
+universal length comparisons by a finite computation.
+
+Optional connection to A08–A10
+
+RHRed.Twist.supplyFromSeven uses A01 when applying the paired height
+bounds to the rows and all lift factors. RHRed.Twist.star gives attached_A08.
+The normalized cut and the polar window give attached_A09. The orbit
+identity attached_A10 is a separate finite input to the selection proof.
+The attachment does not depend on the optional single-test or band estimates.
+
+Scope and outstanding checks
+
+The proof sources use the compact arithmetic project. Some imported modules
+also define earlier versions of the endpoints. In particular rowBudget
+contains the original choice of the common integer. This packet preserves
+that definition and relies on proof irrelevance for identical existential
+propositions. It does not assert an independent derivation of the seven
+geometric and arithmetic inputs from AHVRPNT. No reduction of the exponent
+27, global proof-size optimum, cached build or compilation result is claimed.
+
+The entry points include axiom-report directives for a later authorized
+native check. No local Lean, Lake or kernel work was run.
