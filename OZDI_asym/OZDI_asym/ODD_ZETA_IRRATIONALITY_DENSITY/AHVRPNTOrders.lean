@@ -41,9 +41,10 @@ theorem signed (R : NativeArtinOrderReadout F.artin B)
   rw [(ProviderRH07.brauer P R).signed_identity L s hi]
   apply Finset.sum_congr rfl
   intro i _
-  change P.exponent (R.embed L) i *
-    (meromorphicOrderAt (value (P.factors (R.embed L) i)) s).untop₀ = _
-  rw [DirichletPrimitiveOrders.order _ s hi, primitive _ hs] <;> rfl
+  let T : Label := P.factors (R.embed L) i
+  exact congrArg (fun z : ℤ => P.exponent (R.embed L) i * z)
+    ((congrArg (fun w : WithTop ℤ => w.untop₀)
+      (DirichletPrimitiveOrders.order T s hi)).trans (primitive (prim T) hs))
 
 /-- Line support needs only the realization and its packet. -/
 theorem line (D : Realization F A B) (P : BrauerGermFactorization allLevels B) :
@@ -72,9 +73,9 @@ theorem regular_iff (D : Realization F A B) (P : BrauerGermFactorization allLeve
   rw [ArtinJoint.line_iff D (line D P)]
   constructor
   · intro h L hL t
-    have hr : (criticalPoint t).re = (1:ℝ)/2 := by simp [criticalPoint]
+    have hr : (AHVR.PrimeReconstruction.criticalPoint t).re = (1:ℝ)/2 := by simp [AHVR.PrimeReconstruction.criticalPoint]
     have hn := h L hL _ hr
-    rw [signed D.readout P _ hr, criticalPoint_im] at hn
+    rw [signed D.readout P _ hr, AHVR.PrimeReconstruction.criticalPoint_im] at hn
     exact hn
   · intro h L hL s hs
     rw [signed D.readout P _ hs]
