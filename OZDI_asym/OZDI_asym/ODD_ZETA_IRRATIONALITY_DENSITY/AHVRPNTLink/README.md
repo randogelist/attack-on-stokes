@@ -14,12 +14,16 @@ Artin holomorphy datum of the supplied realization.
 | RH06 | `DedekindVarying.selected_finite` | Selected URH and one local finite Hecke presentation of zeta |
 | RH07 | `AHVRPNTOrders.line` | Artin realization and a packet of all-level Dirichlet factors |
 | RH08 | `AHVRPNTLink.artin` | Same realization and packet, expansions for its nonprincipal primitive factors, signed moment test |
-| RH10, RH18 | `AHVRPNTSelected.pair` | Selected URH and the Dedekind-to-Hecke and Hecke-to-Grand zero covers carried by `DownwardProviders` |
+| RH10, RH18 | [AHVRPNTSelected.pair](../AHVRPNTSelected.lean) | Selected URH and the Dedekind-to-Hecke and Hecke-to-Grand zero covers carried by `DownwardProviders` |
 | RH18 separately | `AHVRPNTSelected.grand` | Selected URH and a selected-family extension with a principal index |
 
 `results_iff` combines these eleven predicates under the displayed
-structural inputs. Its reverse implication reads URH from RH22 and the
-signed test from RH08. `main` then applies `selected_urh_iff_xi`. This
+structural inputs. Extracting the two conditions from the bundle uses
+URH in RH22 and the signed test equivalence for RH08. The separate
+`artinProvider` gives `ArtinRegularitySupply` from the realization,
+factorization, expansions and passing tests.
+
+`main` applies `selected_urh_iff_xi`. This
 requires the motivic cover, matched AHVRPNT extension, prime statistic
 identity, resolvent decompositions, factorizations away from the principal
 index and the principal xi germ. The remaining right-hand side consists of
@@ -84,7 +88,11 @@ reading at each odd anchor. For all sufficiently large windows, each
 fixed window eventually sees prime moments above half that reading.
 [AHVRPNTPrincipalZero](../AHVRPNTPrincipalZero.lean) identifies a nonzero
 critical trace with existence of a marked critical-line zero at the same
-index. This says nothing about possible additional off-line zeros by itself.
+index. Its `one_anchor` theorem needs the prime-limit match for **every**
+window at one fixed odd anchor. That anchor need not equal the zero's
+height. The conclusion leaves possible additional off-line zeros open.
+The separate xi equivalence in `main` uses decompositions for all
+indices and anchors.
 
 ## Conductor-one check
 
