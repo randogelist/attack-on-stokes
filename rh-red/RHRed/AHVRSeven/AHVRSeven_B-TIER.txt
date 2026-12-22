@@ -15,9 +15,9 @@ module can be checked separately. The original archive predates the fixes below.
 
 TOP10_ARITHMETIC count | 22 December 2026
 
-  4/10 individual endpoint modules built on leaner-e-06 (A04, A05, A06, A07)
-  0/10 endpoints covered by a successful complete main target
-  6/10 without a confirmed endpoint build (A01–A03 and A08–A10)
+  7/10 endpoints built individually or in a complete target (A04–A10)
+  3/10 endpoints covered by a successful complete main target (A08–A10)
+  3/10 without a confirmed endpoint build (A01–A03)
   10/10 prepared and submitted
 
 Count a named endpoint once when its module builds. A helper module adds
@@ -31,12 +31,16 @@ Current requests for rh-red
   leaner-e-02  ahvrquick-a08-a10-e02-budget-ca97c038f239
   Source ca97c038f2394ff8279c1b83fbed0664711ada47
   https://github.com/randogelist/test/actions/runs/51002529383/job/157458951913
-  Scheduler acknowledged. Result pending. Restored the Parameters import and normalized the orbit budget.
+  Attempt 1 FINISHED with exit 0. AHVRQuick.main built A08, A09 and A10.
+  All seven axiom reports list only propext, Classical.choice and Quot.sound.
+  A08 uses the existing Twist.singletonSupply and its imported fit family.
+  The separate route through AHVRSeven.A01 still requires the Attach check.
 
   leaner-e-06  ahvrseven-a01-a07-e06-coeff-9b15f58acd68
   Source 9b15f58acd681ecc1964c1081b6c449e7d2ac1f8
   https://github.com/randogelist/test/actions/runs/51002710797/job/157459544525
-  Scheduler acknowledged. Result pending. Passed the underlying coefficient explicitly to the valuation lemma.
+  Build step in progress at observation. No terminal receipt available.
+  The correction passes the underlying coefficient explicitly to the valuation lemma.
 
 Native build evidence for rh-red, scoped to the listed source revisions
 
