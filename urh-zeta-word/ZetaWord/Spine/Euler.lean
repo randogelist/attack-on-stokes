@@ -40,7 +40,7 @@ private theorem principal_euler {s : ℂ} (hs : 1 < s.re) :
     (1 : DirichletCharacter ℂ 1) DirichletCharacter.isPrimitive_one_level_one hs
   unfold AHVR.characterResponse at h
   rw [eqXi, DirichletCharacter.LFunction_modOne_eq] at h
-  simp only [AHVR.PrimeReconstruction.completionCorrection, if_pos rfl, if_pos he,
+  simp only [AHVR.PrimeReconstruction.completionCorrection, if_true, if_pos he,
     Nat.cast_one, add_zero, hlog, Complex.ofReal_neg] at h
   change deriv entireRiemannXi s / entireRiemannXi s = _
   rw [h, Complex.digamma_apply_add_one _ hh, inv_div, div_eq_mul_inv (2 : ℂ) s]
