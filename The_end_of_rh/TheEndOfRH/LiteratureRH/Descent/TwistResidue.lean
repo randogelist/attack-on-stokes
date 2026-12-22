@@ -17,7 +17,7 @@ theorem twist_term (a : ℕ → ℂ) (s z : ℂ) :
   · subst n
     simp
   rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn,
-    Complex.cpow_add (Nat.cast_ne_zero.mpr hn), Complex.cpow_neg, div_eq_mul_inv,
+    Complex.cpow_add s z (Nat.cast_ne_zero.mpr hn), Complex.cpow_neg, div_eq_mul_inv,
     div_eq_mul_inv, mul_inv_rev, mul_assoc]
 
 theorem centered (a : ℕ → ℂ) (l : ℂ)
@@ -43,7 +43,7 @@ theorem vertical (a : ℕ → ℂ) (l : ℂ)
   let c (n : ℕ) := b n * (n : ℂ) ^ (-z)
   have hc : Tendsto (fun n => (∑ k ∈ Finset.Icc 1 n, c k) / (n : ℂ)) atTop (𝓝 0) := by
     simp only [← sum_eq]
-    exact mean_zero b (centered a l ha) (-z) (by simp [z, Complex.mul_I_re])
+    exact mean_zero b (centered a l ha) (-z) (by simp [z])
   have hone (s : ℂ) (h : 1 < s.re) : LSeriesSummable (1 : ℕ → ℂ) s :=
     LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (by simp) h
   have hsum (x : ℝ) (hx : 1 < x) : LSeriesSummable c x := by
@@ -70,7 +70,8 @@ theorem vertical (a : ℕ → ℂ) (l : ℂ)
   have hb : LSeries b (shift u x) = LSeries a (shift u x) - l * riemannZeta (shift u x) := by
     rw [show b = a - l • (1 : ℕ → ℂ) from rfl, LSeries_sub (hs _ h) ((hone _ h).smul l),
       LSeries_smul, LSeries_one_eq_riemannZeta h]
-  simp only [he, hb, Function.comp_apply, PoleBalance.dx, Complex.ofReal_sub, Complex.ofReal_one] <;> ring
+  simp only [he, hb, Function.comp_apply, PoleBalance.dx]
+  ring
 
 variable (K : Type) [Field K] [NumberField K]
 
