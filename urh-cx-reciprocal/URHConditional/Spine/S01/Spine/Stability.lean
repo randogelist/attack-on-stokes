@@ -126,10 +126,10 @@ private theorem reciprocal_step (x : ℚ) (hx : 0 < x) :
   <;> nlinarith [show 0 ≤ x^2 by positivity, show 0 ≤ x^3 by positivity]
 
 private theorem extra_term {c : Code} {D : ℕ} (h : Controlled c D)
-    (n i k : ℕ) (hk : 2 ≤ k) (hkn : k+1 ≤ n) :
+    (n i k : ℕ) (hk : 1 ≤ k) (hkn : k+1 ≤ n) :
     |digitQ c n (k+1) / ((k : ℚ)+1)^(6+i)| ≤
       ((D : ℚ) / 2) * (1 / (k : ℚ)^4 - 1 / ((k : ℚ)+1)^4) := by
-  have hkq : (2 : ℚ) ≤ k := by exact_mod_cast hk
+  have hkq : (1 : ℚ) ≤ k := by exact_mod_cast hk
   have hkp : (0 : ℚ) < k := by linarith
   have hd : (1 : ℚ) ≤ D := by exact_mod_cast h.positive
   have hn : (1 : ℚ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
@@ -149,11 +149,10 @@ private theorem extra_term {c : Code} {D : ℕ} (h : Controlled c D)
     _ = ((D : ℚ) / 2) * (4 / ((k : ℚ)+1)^5) := by field_simp <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (reciprocal_step _ hkp) (by positivity)
 
-private theorem extra_error {c : Code} {D : ℕ} (h : Controlled c D)
-    (m n i : ℕ) (hm : 2 ≤ m) (hmn : m ≤ n) (hd : D ≤ m) :
-    |partialQ c n i n - partialQ c n i m| ≤ 1 / (2 * (m : ℚ)^3) := by
-  have mp : 0 < m := by omega
-  have mp' : (0 : ℚ) < m := by positivity
+private theorem tail_bound {c : Code} {D : ℕ} (h : Controlled c D)
+    (m n i : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) :
+    |partialQ c n i n - partialQ c n i m| ≤
+      ((D : ℚ) / 2) * (1 / (m : ℚ)^4 - 1 / (n : ℚ)^4) := by
   have cum (k : ℕ) (hk : m ≤ k) (hkn : k ≤ n) :
       |partialQ c n i k - partialQ c n i m| ≤
         ((D : ℚ) / 2) * (1 / (m : ℚ)^4 - 1 / (k : ℚ)^4) := by
@@ -172,8 +171,16 @@ private theorem extra_error {c : Code} {D : ℕ} (h : Controlled c D)
       refine (abs_add_le _ _).trans ?_
       refine (add_le_add (extra_term h n i k (by omega) hkn) (ih (by omega))).trans ?_
       exact le_of_eq (by ring)
+  exact cum n hmn le_rfl
+
+private theorem extra_error {c : Code} {D : ℕ} (h : Controlled c D)
+    (m n i : ℕ) (hm : 2 ≤ m) (hmn : m ≤ n) (hd : D ≤ m) :
+    |partialQ c n i n - partialQ c n i m| ≤ 1 / (2 * (m : ℚ)^3) := by
+  have mp : 0 < m := by omega
+  have mp' : (0 : ℚ) < m := by positivity
   calc
-    _ ≤ ((D : ℚ) / 2) * (1 / (m : ℚ)^4 - 1 / (n : ℚ)^4) := cum n hmn le_rfl
+    _ ≤ ((D : ℚ) / 2) * (1 / (m : ℚ)^4 - 1 / (n : ℚ)^4) :=
+      tail_bound h m n i (by omega) hmn
     _ ≤ ((D : ℚ)/2) * (1 / (m : ℚ)^4) :=
       mul_le_mul_of_nonneg_left (sub_le_self _ (by positivity)) (by positivity)
     _ ≤ ((m : ℚ)/2) * (1 / (m : ℚ)^4) :=
@@ -215,6 +222,43 @@ theorem stable_samples {c : Code} {D : ℕ} (h : Controlled c D) (m n : ℕ)
     |sample c m i.val - sample c n i.val| ≤ 2 / (m : ℚ)^3 :=
   stable_samples_twice h m n hm hd (by omega) i
 
+/-- For every dimension, the original finite sample is strictly positive.
+Only the coefficient bound and a bias at least D are needed. -/
+theorem sample_pos {c : Code} {D : ℕ} (h : Controlled c D) (hb : D ≤ c.bias)
+    (n i : ℕ) (hn : 2 ≤ n) : 0 < sample c n i := by
+  have hp : (2 : ℚ) ≤ n := by exact_mod_cast hn
+  have hd : (1 : ℚ) ≤ D := by exact_mod_cast h.positive
+  have hb' : (D : ℚ) ≤ c.bias := by exact_mod_cast hb
+  have ht := tail_bound h 1 n i le_rfl (by omega)
+  have he : partialQ c n i 1 = 0 := by
+    unfold partialQ
+    rw [Finset.Icc_eq_empty (by decide : ¬ (2 : ℕ) ≤ 1), Finset.sum_empty]
+  rw [he, sub_zero, Nat.cast_one, one_pow, div_one] at ht
+  have hu : partialQ c n i n ≤ (D : ℚ) / 2 :=
+    (le_abs_self _).trans (ht.trans
+      (mul_le_of_le_one_right (by positivity) (sub_le_self _ (by positivity))))
+  have hh : (1 : ℚ) ≤ harmonic (6+i) := by
+    have mem : (1 : ℕ) ∈ Finset.Icc 1 (6+i) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
+    simpa only [Nat.cast_one, div_one, harmonic] using
+      (Finset.single_le_sum (f := fun r : ℕ => 1 / (r : ℚ)) (fun _ _ => by positivity) mem)
+  have hbase : (D : ℚ) ≤ (c.bias : ℚ) * harmonic (6+i) :=
+    hb'.trans (le_mul_of_one_le_right (by positivity) hh)
+  have hpole : 0 ≤ (c.pole : ℚ) / (5+(i : ℚ)) := by positivity
+  have hr := (abs_le.mp (rounding c n i hn)).1
+  have hc : 1 / (n : ℚ)^3 ≤ 1 / (2 : ℚ)^3 :=
+    one_div_le_one_div_of_le (by norm_num) (pow_le_pow_left₀ (by norm_num) hp 3)
+  unfold rawSample at hr
+  linarith only [hu, hbase, hpole, hr, hc, hd]
+
+theorem grid_pos {c : Code} {D : ℕ} (h : Controlled c D) (hb : D ≤ c.bias)
+    (n i j : ℕ) (hn : 2 ≤ n) : 0 < grid c n i j := by
+  unfold grid
+  refine add_pos_of_pos_of_nonneg
+    (div_pos (add_pos (sample_pos h hb n i hn) (sample_pos h hb n j hn)) (by positivity)) ?_
+  split <;> positivity
+
 end URHConditional.S01Core
 
 #print axioms URHConditional.S01Core.stable_samples
+
+#print axioms URHConditional.S01Core.grid_pos
