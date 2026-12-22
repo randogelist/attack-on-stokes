@@ -6,7 +6,7 @@ set_option autoImplicit false
 
 namespace URHConditional.Pivot
 
-private theorem window_add {n : ℕ} (A B : MatQ n) (v : Fin n → ℚ) :
+theorem window_add {n : ℕ} (A B : MatQ n) (v : Fin n → ℚ) :
     form (fun i j => A i j + B i j) v = form A v + form B v := by
   simp only [form, mul_add, add_mul, Finset.sum_add_distrib]
 
@@ -21,7 +21,7 @@ private theorem window_rank {n : ℕ} (d v : Fin n → ℚ) (p : ℚ) (hp : 0 �
   rw [h]
   exact mul_nonneg hp (sq_nonneg _)
 
-private theorem window_guard {n : ℕ} (A : MatQ n) (B r : ℚ) (hb : 0 ≤ B)
+theorem window_guard {n : ℕ} (A : MatQ n) (B r : ℚ) (hb : 0 ≤ B)
     (hr : (n : ℚ) * B < r) (ha : ∀ i j, |A i j| ≤ B) :
     Positive (fun i j => A i j + if i = j then r else 0) := by
   intro v hv

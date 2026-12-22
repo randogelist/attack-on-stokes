@@ -6,12 +6,12 @@ set_option autoImplicit false
 namespace URHConditional.Pivot.PairError
 
 -- The rounding calculation follows the project's S01Core.Stability proof.
-private def digitQ (c : Code) (m r : ℕ) : ℚ := (c.digit m r : ℚ) / (m : ℚ)^4
+def digitQ (c : Code) (m r : ℕ) : ℚ := (c.digit m r : ℚ) / (m : ℚ)^4
 
-private def partialQ (c : Code) (m i k : ℕ) : ℚ :=
+def partialQ (c : Code) (m i k : ℕ) : ℚ :=
   ∑ r ∈ Finset.Icc 2 k, digitQ c m r / (r : ℚ)^(6+i)
 
-private def rawSample (c : Code) (m i : ℕ) : ℚ :=
+def rawSample (c : Code) (m i : ℕ) : ℚ :=
   (c.bias : ℚ) * harmonic (6+i) + (c.pole : ℚ) / (5+(i : ℚ)) - partialQ c m i m
 
 private theorem floor_gap (a b : ℤ) (hb : 0 < b) :
@@ -28,7 +28,7 @@ private theorem floor_gap (a b : ℤ) (hb : 0 < b) :
   · rw [sub_le_iff_le_add, div_le_iff₀ hb']
     linarith
 
-private theorem rounding (c : Code) (m i : ℕ) (hm : 2 ≤ m) :
+theorem rounding (c : Code) (m i : ℕ) (hm : 2 ≤ m) :
     |sample c m i - rawSample c m i| ≤ 1 / (m : ℚ)^3 := by
   let A := (m : ℚ)^4 * c.bias * harmonic (6+i)
   let B := (m : ℚ)^4 * c.pole / (5+(i : ℚ))

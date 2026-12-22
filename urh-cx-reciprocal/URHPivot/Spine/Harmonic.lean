@@ -45,7 +45,7 @@ theorem approxH_err (N i : ℕ) (hN : 0 < N) :
   rw [sub_sub_cancel]
   simpa only [Nat.cast_add, Nat.cast_ofNat] using harmonic_tail_q N (6+i) hN
 
-private theorem approxH_succ (N i : ℕ) :
+theorem approxH_succ (N i : ℕ) :
     approxH (N+1) i = approxH N i +
       (1 / ((N : ℚ) + 1) - 1 / (((N : ℚ) + 1 + 1/2) + (11/2 + (i : ℚ)))) := by
   have hc : ((N + (6+i) : ℕ) : ℚ) + 1 =
