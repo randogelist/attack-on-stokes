@@ -5,12 +5,12 @@ set_option autoImplicit false
 noncomputable section
 namespace URHStrong.Moments
 open Finset
-open URHConditional (Code word sample harmonic)
+open URHConditional (Code word sample)
 
 def scaled (c : Code) (m r : ℕ) : ℝ := (c.digit m r : ℝ)/(m : ℝ)^4
 
 def raw (c : Code) (m i : ℕ) : ℝ :=
-  (c.bias : ℝ) * (harmonic (6+i) : ℝ) + (c.pole : ℝ) / (5+(i : ℝ)) -
+  (c.bias : ℝ) * (URHConditional.harmonic (6+i) : ℝ) + (c.pole : ℝ) / (5+(i : ℝ)) -
     ∑ r ∈ Icc 2 m, scaled c m r / (r : ℝ)^(6+i)
 
 theorem scaled_abs (c : Code) (m r : ℕ) : |scaled c m r| = (digitSize c m r : ℝ) := by
@@ -40,7 +40,7 @@ private theorem div_pair (a b : ℤ) (hb : 0 < b) :
 
 private theorem word_error (c : Code) (m i : ℕ) (hm : 2 ≤ m) :
     |(word c m i : ℝ) - (m : ℝ)^4 * raw c m i| ≤ (m : ℝ) := by
-  let a : ℚ := (m : ℚ)^4 * (c.bias : ℚ) * harmonic (6+i)
+  let a : ℚ := (m : ℚ)^4 * (c.bias : ℚ) * URHConditional.harmonic (6+i)
   let b : ℚ := (m : ℚ)^4 * (c.pole : ℚ) / (5+(i : ℚ))
   let t (r : ℕ) : ℝ := (c.digit m r : ℝ) / (r : ℝ)^(6+i)
   let q (r : ℕ) : ℤ := c.digit m r / (r : ℤ)^(6+i)

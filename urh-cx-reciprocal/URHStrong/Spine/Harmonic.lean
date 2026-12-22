@@ -148,10 +148,10 @@ private theorem pole_high (v : Fin m → ℚ) (a : ℝ) (ha : 0 < a) (ha1 : a �
         _ = 2 * (t^11 * |B v (t^2)|) := by ring
         _ ≤ _ := mul_le_mul_of_nonneg_left hb (by norm_num)
     _ = _ := by
-      rw [intervalIntegral.integral_const_mul,
-        integral_zpow (n := -2) (Or.inr ⟨by norm_num, hz⟩)]
-      norm_num
-      <;> ring
+      rw [intervalIntegral.integral_const_mul]
+      apply congrArg (fun z : ℝ => 2 * W v * z)
+      rw [integral_zpow (n := -2) (Or.inr ⟨by norm_num, hz⟩)]
+      norm_num <;> ring
 
 theorem pole_bound (v : Fin m → ℚ) (a M : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
     (hb : ∀ t ∈ Set.Icc (0:ℝ) a, |B v (t^2)| ≤ M) :

@@ -103,8 +103,13 @@ theorem factors_of_pos {n : ℕ} (A : Fin n → Fin n → ℚ)
         | succ j => simp [L', prep]
       | succ i =>
         cases j using Fin.cases with
-        | zero => omega
-        | succ j => simpa [L', prep] using upper i j (by omega)
+        | zero =>
+          change i.val.succ < 0 at hij
+          exact (Nat.not_lt_zero _ hij).elim
+        | succ j =>
+          change i.val.succ < j.val.succ at hij
+          have hij' : i < j := Nat.lt_of_succ_lt_succ hij
+          simpa [L', prep] using upper i j hij'
     · intro k
       cases k using Fin.cases with
       | zero => simpa [prep] using hd

@@ -148,6 +148,10 @@ theorem factor_at (mode : Bool) (h : ℕ) (x : ℚ) :
       ((if mode then cheb h (4*x-1) else x^h : ℚ) : ℝ) := by
   cases mode <;> simp [factor, cp_eval]
 
+private theorem gain_true_real (h : ℕ) : (gain true h : ℝ) = rev h (1/2) := by
+  rw [rev_half]
+  simp [gain]
+
 theorem factor_bound (mode : Bool) (h : ℕ) (x : ℝ) (hx : x ∈ Set.Icc (0:ℝ) (1/2)) :
     (gain mode h : ℝ) * |(factor mode h).eval x| ≤ |((factor mode h).reflect h).eval x| := by
   cases mode with
@@ -160,8 +164,7 @@ theorem factor_bound (mode : Bool) (h : ℕ) (x : ℝ) (hx : x ∈ Set.Icc (0:�
     rw [abs_of_nonneg (pow_nonneg hx.1 _), ← mul_pow]
     exact pow_le_one₀ (by linarith only [hx.1]) (by linarith only [hx.2])
   | true =>
-    have hg : (gain true h : ℝ) = rev h (1/2) := by simp [gain, rev_half]
-    rw [hg]
+    rw [gain_true_real]
     change rev h (1/2) * |(cp h).eval x| ≤ |rev h x|
     calc
       _ ≤ rev h (1/2) * 1 := mul_le_mul_of_nonneg_left (cp_abs h x hx) (rev_pos_inc h).1.le
@@ -173,8 +176,7 @@ theorem gain_real_pos (mode : Bool) (h : ℕ) : 0 < (gain mode h : ℝ) := by
   cases mode with
   | false => simp [gain] <;> positivity
   | true =>
-    have hg : (gain true h : ℝ) = rev h (1/2) := by simp [gain, rev_half]
-    rw [hg]
+    rw [gain_true_real]
     exact (rev_pos_inc h).1
 
 end BlockProof

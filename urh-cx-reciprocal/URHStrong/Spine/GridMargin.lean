@@ -11,7 +11,7 @@ noncomputable section
 
 namespace URHStrong.Moments
 open Finset
-open URHConditional (Code harmonic word sample grid)
+open URHConditional (Code word sample grid)
 
 variable {m : ℕ}
 
@@ -112,8 +112,8 @@ theorem margin_of_raw {m : ℕ} (c : URHConditional.Code) (v : Fin m → ℚ)
   linarith only [hn, hlo, h]
 
 theorem margin_one (c : URHConditional.Code) (v : Fin 1 → ℚ) : Margin c 1 v := by
-  have hh : 0 ≤ harmonic (6+0) := by
-    unfold harmonic
+  have hh : 0 ≤ URHConditional.harmonic (6+0) := by
+    unfold URHConditional.harmonic
     exact Finset.sum_nonneg fun _ _ => by positivity
   have hei : Finset.Icc 2 (1 : ℕ) = ∅ := by
     ext n

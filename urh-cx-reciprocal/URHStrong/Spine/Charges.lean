@@ -8,23 +8,23 @@ set_option autoImplicit false
 noncomputable section
 namespace URHStrong.Moments
 open Finset
-open URHConditional (Code harmonic)
+open URHConditional (Code)
 
 variable {m : ℕ}
 
 theorem raw_eq (v : Fin m → ℚ) (c : Code) :
     F v (raw c m) =
-      (c.bias : ℝ) * F v (fun i => (harmonic (6+i) : ℝ)) +
+      (c.bias : ℝ) * F v (fun i => (URHConditional.harmonic (6+i) : ℝ)) +
         (c.pole : ℝ) * pole v -
         ∑ r ∈ Icc 2 m, (scaled c m r / (r:ℝ)^6) * B v (1/(r:ℝ)) := by
   have he : raw c m = fun i =>
-      ((c.bias:ℝ) * (harmonic (6+i) : ℝ) +
+      ((c.bias:ℝ) * (URHConditional.harmonic (6+i) : ℝ) +
         (c.pole:ℝ) * (1 / (5+(i:ℝ)))) -
         ∑ r ∈ Icc 2 m, (scaled c m r / (r:ℝ)^6) * (1/(r:ℝ))^i := by
     funext i
     unfold raw
     rw [mul_one_div]
-    apply congrArg (fun z : ℝ => (c.bias:ℝ) * (harmonic (6+i) : ℝ) +
+    apply congrArg (fun z : ℝ => (c.bias:ℝ) * (URHConditional.harmonic (6+i) : ℝ) +
       (c.pole:ℝ) / (5+(i:ℝ)) - z)
     refine sum_congr rfl fun r hr => ?_
     have hr' : (0:ℝ) < r := by
