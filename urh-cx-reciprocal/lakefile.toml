@@ -36,3 +36,9 @@ globs = ["URHConditional.main", "URHConditional.Spine.+"]
 name = "URHPivot"
 roots = ["URHPivot.main"]
 globs = ["URHPivot.main", "URHPivot.Spine.+"]
+
+# Opt-in frozen arithmetic stage using URHConditional.Registry.full.
+[[lean_lib]]
+name = "URHStage01"
+roots = ["URHStage01.main"]
+globs = ["URHStage01.main", "URHStage01.Spine.+"]
