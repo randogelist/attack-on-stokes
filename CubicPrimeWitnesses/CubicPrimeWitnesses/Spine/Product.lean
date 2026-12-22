@@ -47,7 +47,7 @@ theorem primePart_le {p N : ℕ} (hp : p.Prime)
   | empty =>
     rw [Finset.lcm_empty, Nat.factorization_one, Finsupp.zero_apply, pow_zero]
     exact f_pos N
-  | @insert n s hn ih =>
+  | @insert n s _hn ih =>
     have hne : s.lcm F ≠ 0 :=
       Finset.lcm_ne_zero_iff.mpr fun i _ => (f_pos i).ne'
     have h₁ : p ^ ((F n).factorization p) ≤ F N := by
@@ -55,7 +55,7 @@ theorem primePart_le {p N : ℕ} (hp : p.Prime)
         (hp.pow_dvd_iff_le_factorization (f_pos n).ne').mpr le_rfl
       exact (Nat.le_of_dvd (f_pos n) hd).trans (f_le (hs n (mem_insert_self n s)))
     have h₂ := ih (fun i hi => hs i (mem_insert_of_mem hi))
-    rw [Finset.lcm_insert hn, lcm_eq_nat_lcm, Nat.factorization_lcm (f_pos n).ne' hne,
+    rw [Finset.lcm_insert, lcm_eq_nat_lcm, Nat.factorization_lcm (f_pos n).ne' hne,
       Finsupp.sup_apply]
     rcases le_total ((F n).factorization p) ((s.lcm F).factorization p) with h | h
     · rw [sup_eq_right.mpr h]
