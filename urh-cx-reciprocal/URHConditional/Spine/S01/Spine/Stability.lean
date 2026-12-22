@@ -31,7 +31,7 @@ private theorem floor_gap (a b : ℤ) (hb : 0 < b) :
     0 ≤ (a : ℚ) / b - ((a / b : ℤ) : ℚ) ∧
     (a : ℚ) / b - ((a / b : ℤ) : ℚ) ≤ 1 := by
   have he : (↑(a % b) : ℚ) + (b : ℚ) * ↑(a / b) = (a : ℚ) := by
-    exact_mod_cast Int.emod_add_mul a b
+    exact_mod_cast Int.emod_add_mul_ediv a b
   have h0 : (0 : ℚ) ≤ ↑(a % b) := by exact_mod_cast Int.emod_nonneg a hb.ne'
   have h1 : (↑(a % b) : ℚ) < b := by exact_mod_cast Int.emod_lt_of_pos a hb
   have hb' : (0 : ℚ) < b := by exact_mod_cast hb
@@ -113,8 +113,8 @@ private theorem common_error {c : Code} {D : ℕ} (h : Controlled c D)
           _ ≤ (r : ℚ)^4 := pow_le_pow_left₀ (by norm_num) hrq 4
           _ ≤ (r : ℚ)^(6+i) := pow_le_pow_right₀ (by linarith) (by omega)
       rw [← sub_div, abs_div, abs_of_pos (show (0 : ℚ) < (r : ℚ)^(6+i) by linarith)]
-      exact div_le_div₀ (by linarith [h.consistent m n r hr'.1 hr'.2 hmn])
-        (by unfold err; positivity) (by norm_num) hx
+      exact div_le_div₀ (by unfold err; positivity)
+        (by linarith only [h.consistent m n r hr'.1 hr'.2 hmn, hpow]) (by norm_num) hx
     _ = ((Finset.Icc 2 m).card : ℚ) * (2 * err m / 16) := by simp
     _ ≤ (m : ℚ) * (2 * err m / 16) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (by unfold err; positivity)
@@ -145,7 +145,7 @@ private theorem extra_term {c : Code} {D : ℕ} (h : Controlled c D)
   rw [abs_div, abs_of_pos (pow_pos hp _)]
   calc
     _ ≤ 2 * D * ((k : ℚ)+1) / ((k : ℚ)+1)^6 :=
-      div_le_div₀ hx (by positivity) (pow_pos hp 6) (pow_le_pow_right₀ (by linarith) (by omega))
+      div_le_div₀ (by positivity) hx (pow_pos hp 6) (pow_le_pow_right₀ (by linarith) (by omega))
     _ = ((D : ℚ) / 2) * (4 / ((k : ℚ)+1)^5) := by field_simp <;> ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (reciprocal_step _ hkp) (by positivity)
 
