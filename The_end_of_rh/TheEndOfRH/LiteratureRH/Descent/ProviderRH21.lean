@@ -14,7 +14,8 @@ theorem normSquare (G : WeilFamily) (L : G.Object) :
     (Real.rpow (G.q L : ℝ) ((G.degree L : ℝ) / 2)) ^ 2 =
       (G.q L : ℝ) ^ G.degree L := by
   have hp : (0 : ℝ) < G.q L := by
-    exact_mod_cast (show 0 < G.q L lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) (G.q_ge_two L))
+    have hq : 0 < G.q L := lt_of_lt_of_le (by decide : 0 < (2 : ℕ)) (G.q_ge_two L)
+    exact_mod_cast hq
   rw [pow_two, ← Real.rpow_add hp, add_halves, Real.rpow_natCast]
 
 theorem descent : CX_RH21 G ↔ Squared G := by
