@@ -121,7 +121,7 @@ theorem A03_cut (hc : IsApt V c ϑ) {J' ψ Q} (hq : IsAuxTwist (badPlaces D ℓ)
     (odd ℓ _ ⟨ζ, inferInstance⟩ e (e.2.trans_le hJ.t_le) ν)), fun c k b ↦ hr _ e c
     (tri.isNewPlaces.mem_selmerModule_of_tame_eq_zero (N c k) (by simp [b])) (by simp +contextual
     [b])⟩) fun c k ↦ N.mem_selmerModule_of_tame_eq_zero (obeyingCocycles.mem_selmerModule hC U (H c
-    k).1 (by simp [obeying])) (H c k).2.1).elim fun d k ↦ cut_of_term (good := fun v ↦
+    k).1 (by simp [obeying])) (H c k).2.1).elim fun d k ↦ cut_of_term (d := d.1) (good := fun v ↦
     @ellVal ℓ _ (D.chosenGroupOrder ^ 3 * v) ≤ card r * rowBudget D ℓ) k.1 (.trans (by
     grw [ellVal_mul_le, (normLength_addVal d).ge, k.2, card_union_le, card_image_le]) ?H)
   rw [← @Nat.cast_le ℝ≥0∞] at hs
