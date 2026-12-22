@@ -417,3 +417,25 @@ globs = [
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalXiJets",
   "FDSN_OZDI_TRANSFER.PreLean.DAI.AHVRPrincipalWitnessJets",
 ]
+
+# BX-38 only. Reuse the existing KTheta6N source overlay and pinned dependencies.
+# Keep the downstream polynomial applications out of this check.
+[[lean_lib]]
+name = "AnnihilatorPNT"
+srcDir = "../AnnihilatorPNT"
+roots = []
+globs = [
+  "AnnihilatorPNT.Spine.Dyadic",
+  "AnnihilatorPNT.Spine.Staircase",
+  "AnnihilatorPNT.Spine.Transfer",
+  "AnnihilatorPNT.Spine.Bernoulli",
+  "AnnihilatorPNT.Spine.Residues",
+  "AnnihilatorPNT.Spine.Primes",
+  "AnnihilatorPNT.Spine.Limits",
+  "AnnihilatorPNT.Spine.BernoulliPNT",
+]
+
+[[lean_lib]]
+name = "BKQRAnnihilator"
+roots = ["BKQRAnnihilator.main"]
+globs = ["BKQRAnnihilator.main"]

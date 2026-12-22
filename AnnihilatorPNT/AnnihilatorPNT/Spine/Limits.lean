@@ -31,7 +31,8 @@ theorem bernoulli_mean : (∫ t in (0 : ℝ)..1, bernoulli t) = 0 := by
     continuous_id.intervalIntegrable _ _
   have hp : IntervalIntegrable (fun t : ℝ => t ^ 2) volume 0 1 :=
     (continuous_id.pow 2).intervalIntegrable _ _
-  rw [he, intervalIntegral.integral_add (hp.sub hi) intervalIntegrable_const,
+  rw [he, intervalIntegral.integral_add (hp.sub hi)
+      (intervalIntegrable_const (c := (1 / 6 : ℝ))),
     intervalIntegral.integral_sub hp hi, integral_pow, integral_id,
     intervalIntegral.integral_const, smul_eq_mul]
   norm_num
@@ -58,8 +59,8 @@ theorem integer_response {s : Family} {Z : ℕ → ℝ} {a : ℤ}
     Response s Z (Real.log 2 / 3) := by
   have hc : Slope .primes (fun _ => (a : ℝ)) (1 / 6) := by
     have he (n : ℕ) : bernoulli ((n : ℝ) * (a : ℝ)) = 1 / 6 := by
-      rw [← Int.cast_natCast n, ← Int.cast_mul]
-      simp [bernoulli]
+      rw [← Int.cast_natCast n, ← Int.cast_mul, bernoulli, Int.fract_intCast]
+      ring
     have h := Filter.Tendsto.mul_const (1 / 6 : ℝ) hm
     rw [one_mul] at h
     refine h.congr' (Eventually.of_forall fun x => ?_)

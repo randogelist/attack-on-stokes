@@ -1,10 +1,11 @@
+import AnnihilatorPNT.Spine.BernoulliPNT
 import AnnihilatorPNT.Spine.Cofinal
 
 /-!
 # Annihilator PNT
 
 Source reconstruction of GGDMRH BX-37 and BX-38. The polynomial and threshold
-criteria extend the historical statement. Prepared for Lean 4.33.0, uncompiled.
+criteria extend the historical statement. The core test is in Spine.BernoulliPNT.
 
 The original paper argument is in attack-on-zeta-odd/GGDMRH/
 GGDMRH_URH_JUNCTION_B-TIER.txt, section 17, at attack-on-stokes revision
@@ -37,37 +38,6 @@ open Filter
 open scoped Topology
 
 namespace AnnihilatorPNT
-
-/-- Slope, pointwise cancellation and the signed common-cutoff limit. -/
-def Law (s : Family) (Z : ℕ → ℝ) (c : ℝ) : Prop :=
-  Slope s Z c ∧
-  Tendsto (fun x : ℝ => annihilator (W s Z) x / x) atTop (𝓝 0) ∧
-  Response s Z (2 * Real.log 2 * c)
-
-theorem law_of_slope {s : Family} {Z : ℕ → ℝ} {c : ℝ} (h : Slope s Z c) :
-    Law s Z c := ⟨h, pointwise_limit (W s Z) h, response_of_slope h⟩
-
-/-- BX-38. The full single-phase formula, including every reduced denominator.
-For all primes use thin_primes. Only the root case needs a sieve estimate. -/
-theorem PRIME_ROOT_BERNOULLI_ANNIHILATOR_PNT
-    {s : Family} {Z : ℕ → ℝ} {α : ℝ}
-    (hv : LinearEquidistribution) (hap : AP primeWeight) (hu : UnitMoment)
-    (hs : Thin s) (hZ : Phase Z α) :
-    (Irrational α → Law s Z 0) ∧
-    (∀ q : ℚ, α = (q : ℝ) → Law s Z (rationalSlope q)) ∧
-    (Response s Z 0 ↔ Irrational α) := by
-  refine ⟨fun ha => law_of_slope (slope_irrational hv hs hZ ha), ?_, ?_⟩
-  · intro q hq
-    rw [hq] at hZ
-    exact law_of_slope (slope_rational q hap hu hs hZ)
-  · refine ⟨?_, irrational_response hv hs hZ⟩
-    intro hz
-    rintro ⟨q, hq⟩
-    rw [← hq] at hZ
-    have hr := response_of_slope (slope_rational q hap hu hs hZ)
-    have hlog : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
-    exact (mul_ne_zero (mul_ne_zero (by norm_num) hlog) (rationalSlope_ne q))
-      (tendsto_nhds_unique hr hz)
 
 /-- All positive integer multiples remove the need for the residue theorem
 and finite moment. A rational input is caught at its own denominator. -/

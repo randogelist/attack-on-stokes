@@ -61,12 +61,13 @@ def Response (s : Family) (Z : ℕ → ℝ) (v : ℝ) : Prop :=
 
 theorem response_of_slope {s : Family} {Z : ℕ → ℝ} {c : ℝ} (h : Slope s Z c) :
     Response s Z (2 * Real.log 2 * c) :=
-  cutoff_limit (W s Z) (stair_integrable _) h
+  cutoff_limit (W s Z)
+    (stair_integrable (fun n => weight s n * bernoulli ((n : ℝ) * Z n))) h
 
 theorem primeWeight_nonneg (n : ℕ) : 0 ≤ primeWeight n := by
   by_cases hn : Nat.Prime n
   · rw [primeWeight, if_pos hn]
-    exact Real.log_nonneg (by exact_mod_cast Nat.succ_le_of_lt hn.pos)
+    exact Real.log_nonneg (by exact_mod_cast hn.one_lt.le)
   · simp [primeWeight, hn]
 
 theorem removed_nonneg (s : Family) (n : ℕ) : 0 ≤ removed s n := by

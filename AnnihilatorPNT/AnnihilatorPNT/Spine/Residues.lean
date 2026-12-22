@@ -23,7 +23,12 @@ def unitMean (q : ℚ) : ℝ :=
 
 theorem ap_pnt {w : ℕ → ℝ} (h : AP w) :
     Tendsto (fun x : ℝ => stair w x / x) atTop (𝓝 1) := by
-  simpa [Nat.totient_one] using h 1 Nat.one_pos 0 (Finset.mem_range.mpr Nat.one_pos)
+  have he : (fun n : ℕ => if n % 1 = 0 then w n else 0) = w := by
+    funext n
+    exact if_pos (Nat.mod_one n)
+  have h₁ := h 1 Nat.one_pos 0 (Finset.mem_range.mpr Nat.one_pos)
+  rw [he] at h₁
+  simpa [Nat.totient_one] using h₁
 
 private theorem bernoulli_mod_den (n : ℕ) (q : ℚ) :
     bernoulli (((n % q.den : ℕ) : ℝ) * (q : ℝ)) = bernoulli ((n : ℝ) * (q : ℝ)) := by
