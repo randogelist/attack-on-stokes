@@ -123,7 +123,7 @@ private theorem upper_step (x : Row) (hs : Size x) (m i k : ℕ) (hk : 1 ≤ k) 
   have h := floor_quotient (x.code.digit m (k+1))
     (((k+1 : ℕ) : ℤ)^(6+i)) (by positivity)
   have he : ((((k+1 : ℕ) : ℤ)^(6+i) : ℤ) : ℝ) =
-      ((k : ℝ)+1)^(6+i) := by simp only [Int.cast_pow, Int.cast_natCast, Nat.cast_add, Nat.cast_one]
+      ((k : ℝ)+1)^(6+i) := by push_cast; rfl
   rw [he] at h
   have ha := (abs_le.mp (hs.2 (k+1) (by omega))).2
   rw [Nat.cast_add, Nat.cast_one] at ha
