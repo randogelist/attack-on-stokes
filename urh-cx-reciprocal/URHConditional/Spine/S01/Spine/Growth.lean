@@ -70,7 +70,7 @@ theorem LocalFactors.bound_of_growth (L : LocalFactors) (h : L.Growth)
       have hu := (h.count a ha).trans (Nat.le_succ _)
       have hu' := (Nat.cast_le (α := ℝ)).mpr hu
       push_cast at hu'
-      simpa only [apply_ite (Nat.cast : ℕ → ℝ), Nat.cast_zero] using hu'
+      simpa only [apply_ite (Nat.cast : ℕ → ℝ), Nat.cast_zero, Nat.cast_add, Nat.cast_one] using hu'
 
 end URHConditional.S01Core.Full
 end
