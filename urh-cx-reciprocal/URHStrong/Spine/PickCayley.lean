@@ -39,9 +39,8 @@ theorem J_to_K {x h : Fin n → ℝ} (hx : ∀ i, 0 < x i)
     funext i j
     have hi := add_pos_of_nonneg_of_pos (J_nonneg hx hp i) ha
     have hj := add_pos_of_nonneg_of_pos (J_nonneg hx hp j) ha
-    have hij := add_pos (hx i) (hx j)
-    unfold K ratio c J
-    field_simp <;> ring
+    exact scaled_entry (h i-a) (h j-a) (2*a) (h i+h j) (x i+x j)
+      hi.ne' hj.ne' (by ring)
   rw [he]
   exact ps_scale hp c (2*a) (by positivity)
 

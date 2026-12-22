@@ -39,6 +39,20 @@ def reduce (a b : ℝ) := (b - a) / (1 - a*b)
 theorem reduce_pos {a b : ℝ} (ha : a^2 < 1) (hb : b^2 ≤ 1) : 0 < 1-a*b := by
   nlinarith only [ha, hb, sq_nonneg (a-b)]
 
+/-- The two coordinate denominators cancel together. The kernel denominator
+is common to both sides and need not be cancelled. -/
+theorem scaled_entry {p q : ℝ} (u v e f t : ℝ) (hp : p ≠ 0) (hq : q ≠ 0)
+    (he : p*q - u*v = e*f) :
+    (1 - (u/p)*(v/q))/t = e * p⁻¹ * (f/t) * q⁻¹ := by
+  have h : 1 - (u/p)*(v/q) = e*f / (p*q) := by
+    rw [div_mul_div_comm]
+    apply (eq_div_iff (mul_ne_zero hp hq)).mpr
+    rw [sub_mul, one_mul, div_mul_cancel₀ _ (mul_ne_zero hp hq)]
+    exact he
+  rw [h]
+  simp only [div_eq_mul_inv, mul_inv_rev]
+  ring
+
 theorem K_reduce {x w : Fin n → ℝ} (hx : ∀ i, 0 < x i) (hp : ps (K x w))
     {a : ℝ} (ha : a^2 < 1) :
     ps (K x (fun i => reduce a (w i))) := by
@@ -48,9 +62,8 @@ theorem K_reduce {x w : Fin n → ℝ} (hx : ∀ i, 0 < x i) (hp : ps (K x w))
     funext i j
     have hi := reduce_pos ha (K_bound hx hp i)
     have hj := reduce_pos ha (K_bound hx hp j)
-    have hij := add_pos (hx i) (hx j)
-    unfold K reduce c
-    field_simp <;> ring
+    exact scaled_entry (w i-a) (w j-a) (1-a^2) (1-w i*w j) (x i+x j)
+      hi.ne' hj.ne' (by ring)
   rw [he]
   exact ps_scale hp c _ (sub_nonneg.mpr ha.le)
 

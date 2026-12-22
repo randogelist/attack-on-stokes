@@ -74,7 +74,7 @@ theorem q_eq {r : Row} (hr : Regular r) {z : ℂ} (hz : z ∈ far) :
   unfold q paired
   rw [(h₁.hasDerivAt.mul h₂.hasDerivAt).deriv, deriv_conj_conj, map_div₀]
   simp only [Function.comp_apply, Pi.mul_apply]
-  field_simp <;> ring
+  field_simp
 
 theorem q_bound {r : Row} (hr : Regular r) :
     ∃ C : ℝ, 0 < C ∧ ∀ z ∈ far, ‖q r z‖ ≤ C := by
@@ -90,10 +90,10 @@ theorem q_bound {r : Row} (hr : Regular r) :
 
 theorem q_node {r : Row} (hr : Regular r) (i : ℕ) :
     q r (node i) = ((deriv r.G (node i) / r.G (node i)).re : ℂ) := by
-  rw [q_eq hr (node_far i), show conj (node i) = node i by simp [node]]
-  generalize deriv r.G (node i) / r.G (node i) = a
-  apply (div_eq_iff (by norm_num : (2:ℂ) ≠ 0)).mpr
-  ext <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
+  have hi : conj (node i) = node i := by
+    rw [node, map_add, Complex.conj_ofNat, Complex.conj_natCast]
+  rw [q_eq hr (node_far i), hi]
+  exact (Complex.re_eq_add_conj (deriv r.G (node i) / r.G (node i))).symm
 
 end URHStrong.Exclusion
 end
