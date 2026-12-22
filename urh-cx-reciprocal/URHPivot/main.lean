@@ -3,7 +3,7 @@ import URHPivot.Spine.Factors
 import URHPivot.Spine.Budget
 import URHPivot.Spine.Mixed
 import URHPivot.Spine.Tail
-import URHPivot.Spine.LastBlock
+import URHPivot.Spine.Reduction
 
 /-!
 URH · Work order S01, S03, S02. The project predicates are imported unchanged.
@@ -111,3 +111,8 @@ end URHConditional.Pivot
 #print axioms URHConditional.Pivot.window_positive
 #print axioms URHConditional.Pivot.zeta_last_block
 #print axioms URHConditional.Pivot.character_last_block
+
+#print axioms URHConditional.Pivot.split_high
+#print axioms URHConditional.Pivot.zeta_reduced
+#print axioms URHConditional.Pivot.character_reduced
+#print axioms URHConditional.Pivot.stage01_of_reduced
