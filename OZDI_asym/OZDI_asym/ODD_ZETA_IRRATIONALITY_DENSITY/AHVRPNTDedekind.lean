@@ -33,7 +33,7 @@ private theorem sumCast {n : ℕ} (a : Fin n → ℤ) (S : Finset (Fin n)) :
   | @insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, WithTop.coe_add, ih]
 
 theorem list_order (P : ListData allLevels) (hs : s.re = (1:ℝ)/2) :
-    orders P s = ((∑ i, (mult (chars P i) s.im : ℤ)) : WithTop ℤ) := by
+    orders P s = ((∑ i, (mult (chars P i) s.im : ℤ) : ℤ) : WithTop ℤ) := by
   rw [sumCast]
   exact Finset.sum_congr rfl fun i _ => one (P.L i) hs
 
@@ -47,7 +47,7 @@ theorem order (P : Packet allLevels f s) (hs : s.re = (1:ℝ)/2) :
     orders P.num s - orders P.den s = (mass (factors P) (signs P) s.im : WithTop ℤ) := by
   rw [list_order P.num hs, list_order P.den hs, ← WithTop.coe_sub]
   apply congrArg (fun z : ℤ => (z : WithTop ℤ))
-  unfold mass
+  unfold AHVRPNTTest.mass
   rw [Fin.sum_univ_add]
   simp [factors, signs, Fin.append_left, Fin.append_right, Finset.sum_neg_distrib, sub_eq_add_neg]
 
