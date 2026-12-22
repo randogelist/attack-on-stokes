@@ -61,7 +61,8 @@ theorem pair_kernel_pos (c : Code) (m i j : ℕ) (hm : 0 < m) (hij : i < j)
   rw [show 11 + (i : ℚ) + (i : ℚ) = 11 + 2 * (i : ℚ) by ring,
       show 11 + (j : ℚ) + (j : ℚ) = 11 + 2 * (j : ℚ) by ring,
       add_right_comm (11 : ℚ) (j : ℚ) (i : ℚ), add_comm (sample c m j) (sample c m i)]
-  convert add_pos_of_pos_of_nonneg raw correction using 1 <;> ring
+  simp only [add_zero]
+  linarith only [raw, correction]
 
 end URHConditional.Pivot
 
