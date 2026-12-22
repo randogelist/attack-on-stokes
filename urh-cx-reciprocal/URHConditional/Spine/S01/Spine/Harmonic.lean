@@ -106,7 +106,10 @@ theorem htail (n s : ℕ) :
   induction s with
   | zero => simp
   | succ s ih =>
-      rw [← Nat.add_assoc, hstep (n+s), Nat.cast_succ, Nat.cast_add]
+      change 0 ≤ harmonic (n+(s+1)) - harmonic n ∧
+        ((n : ℚ)+1) * (harmonic (n+(s+1)) - harmonic n) ≤ ((s+1 : ℕ) : ℚ)
+      rw [← Nat.add_assoc, hstep (n+s)]
+      push_cast
       have hp : (0 : ℚ) < n + (s : ℚ) + 1 := by positivity
       have hb : ((n : ℚ)+1) * (1 / (n + (s : ℚ) + 1)) ≤ 1 := by
         rw [← mul_div_assoc, mul_one, div_le_iff₀ hp]
