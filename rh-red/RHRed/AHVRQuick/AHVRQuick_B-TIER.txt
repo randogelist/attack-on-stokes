@@ -1,0 +1,96 @@
+TOP10_ARITHMETIC | AHVRQuick | A08, A09, A10
+Scope and evidence
+
+On-paper derivations and PreLean. Native checking is a separate step.
+Use the meanings of Parameters, Data, primeError and lambdaClass in the
+compact project. The statements A08, A09 and A10 are rederived from project
+inputs. No implication from sharp AHVRPNT alone is asserted for all three.
+
+1. Finite character projection and A10
+Dependencies — residueClass_apply, RHRed.Radial.primeError_eq_sum,
+RHRed.RadialOrbit.orbitRow, the compact formula for mainAsk.
+
+Write q=N₀, T=#thick, U=#tops, x=X, y=X₁, R_q(z)=primeError d q z.
+At n the raw AHVR coefficient for χ is χ(n)Λ(n). Average all characters
+modulo q, multiply by 1−χ_K(n), then take real parts. Orthogonality gives
+λ_q(n)=1_{n≡1 (mod q)} Λ(n)(1−χ_K(n)), including when n is not a unit.
+This uses all characters. A primitive-character estimate needs a separate
+induction-of-characters argument to supply estimates at this level.
+
+For any integer A≥max(x,y)>0 put G_A(z,n)=(A/n−A/z)₊/A.
+Shell_q(x,y)=Σ_{1≤n≤A} λ_q(n)(G_A(x,n)−G_A(y,n))−(log x−log y)/φ(q).
+Subtract the two project radial identities. Their constant cancels, giving
+Shell_q(x,y)=R_q(x)−R_q(y), independently of A. At level one the whole
+remaining row is Base(y)=Σ λ_1(n)G_A(y,n)−log y+1+chowlaSelbergConst d.
+This is R_1(y) by re_logDerivMean_one.
+
+At a fixed n charge the y weight to every top. Charge its x minus y
+correction only on the transported thick set. The orbit identity counts
+this correction T times at level q. Summing and subtracting U times
+mainAsk cancels the two main terms since f=Uφ(q). Hence A10 gives
+  remainder = a [T Shell_q(x,y) + U Base(y)].
+This proof uses the individual orbit row, not the existing A10 conclusion.
+
+2. A08, equivalent cut
+Dependencies — A10, a>0, budget=f a (log b)^3, RHRed.Twist.star and
+RHRed.Twist.singletonSupply for the existing paired height construction.
+
+Cancel the positive a on both sides. A08 is equivalent to
+  m [T Shell_q(x,y) + U Base(y)] ≤ f (log b)^5.
+Multiplying back recovers A08, even at T=0. The cutoff ceil(max(x,y))
+is the least integer satisfying both radial support assumptions. This is
+a restricted optimum. No claim concerns minimal arithmetic complexity.
+The existing paired family supplies exponent 2 in Twist.star, hence A08.
+
+3. A09, selected cut
+Dependencies — exists_data, isPolar_primeError, RHRed.coarseWindow,
+the scale comparisons for Data, the cut of section 2.
+
+For each sufficiently large x, put t=10^6 log x. Choose the admissible
+data with log b=x^ε and T≥U/log b. In particular T>0. The polar window
+with multiplier U/T gives u in [t,t²] for which
+  R_q(exp u)−(U/T)R_1(exp u) ≤ exp(−t).
+This is an admissible replacement for log y. Apply the cut only here.
+After division by mT it follows that
+  R_q(x) ≤ f(log b)^5/(mT)+exp(−t)
+         ≤ φ(q)x^(6ε−1/2)+x^(−10^6) ≤ x^(8ε−1/2)
+eventually for the fixed q and 0<ε<1/100. The original threshold and
+exponent are preserved. No new analytic assumption enters this route.
+
+4. Separate sufficient condition for A09
+Dependencies — finite projection, coarseWindow with multiplier zero.
+Input for this route only — BandBound P ε C, C≥0.
+
+Set a₀=4ε−1/2<0. Suppose Shell_q(x,y)≤C x^a₀ eventually for all
+2x≤y≤4x. Set K=C/(1−2^a₀). Then F(x)=R_q(x)−K x^a₀ satisfies F(x)≤F(y)
+on each such interval, since y^a₀≤2^a₀ x^a₀. Every y≥2x can be reached
+by doublings followed by one step of factor in [2,4]. Thus F(x)≤R_q(y).
+Given any t>0 and any lower cutoff A, use the polar window at a parameter
+v≥max(A,1−log t) with multiplier zero. It gives y=exp u≥A with
+R_q(y)≤exp(−v)<t. Consequently F(x)≤0. Absorb K into x^(4ε) eventually.
+A limit hypothesis for R_q is unnecessary.
+
+5. Single moving test
+Dependencies — finite Abel summation and elementary real powers.
+Input for this route only — an eventual uniform bound C≥0 on the tests.
+
+Use b_i=(Re χ(i+1)Λ(i+1)−1_{q=1})(i+1)^(−1/2)W(log(i+1)) for a primitive χ.
+W(0)=2/3 and W(u)=4(u−sin u)/u³ for positive u. Positivity follows from
+sin u<u and W(u)≥2/u² for u≥2. The inversion works for any real b_i.
+In row n take a_n=1/sqrt(log(n+1)), w_i=(i+1)^(−a_n), v_i=(i+1)^η,
+η>0. Eventually 3a_n≤η, so w_i³v_i increases and w_i decreases.
+The identity (u−w)²(u+2w)=u³−3uw²+2w³ gives
+  2v_i(w_i−w_{i+1}) ≤ w_{i+1}v_{i+1}−w_i v_i.
+Let S_i=Σ_{j≤i} b_j and enlarge C by the finite initial sum of |S_i|.
+Abel summation writes the test as w_n S_n+Σ_{i<n} S_i(w_i−w_{i+1}).
+Inductively |S_i|≤2C v_i. The second term is bounded by C w_n v_n
+by telescoping. The test itself is bounded by C≤C w_n v_n. Division by
+w_n>0 proves |S_n|≤2C(n+1)^η. No limit and sum are interchanged.
+
+Boundary of the work
+
+The proof of A09 in section 3 uses the project height and polar inputs.
+The sufficient conditions in sections 4 and 5 are proved as implications.
+This packet does not derive the moving-test bound from the zero statistic,
+nor the signed band bound from the moving test. It does not assert an
+independent AHVRPNT-only proof of the compact estimates.
