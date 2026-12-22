@@ -12,6 +12,42 @@ The short-index witness gives both bounds for the same scalar.
 
 set_option autoImplicit true
 
+section
+open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
+variable {P} (D : Data P)
+
+lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
+  - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  Set.image2 (B ·) t D.integralRamified) → D.GPIndexLe y (#t) (#t * finrank ℂ D.Column * D.budget) := by
+  -- `q` divides out the gains, less the allowed losses
+  obtain ⟨q, q0, e, v⟩ := exists_rat_log_eq_and_padic_norm_eq (D.nonsplitPrimes ∪ {D.N})
+    (fun l ↦ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes)
+    (D.gain l) 0⌋) (by grind [N_prime]) (by grind [allowedLoss, Int.floor_zero])
+  exact ⟨q, q0, (q : ℂ) • D.projectedPoincare, rfl,
+    D.gp_short_arch_at (q := q) q0 e, D.gp_short_index_at (q := q) v⟩
+end
+
+-- New/Endgame/LongForms.lean L78–92
+section
+open Finset LinearMap Real Submodule LevelPlaces.LevelForm
+lemma Data.gp_family_tight {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, LinearIndependent ℂ y ∧
+    (1 - 4 / D.b ^ 2) * D.rowDim ≤ n ∧
+  (∃ nt, ∃ δ ≤ 5 * D.rowDim * log (1 + D.b ^ 2) * D.budget, D.GPIndexLe y nt δ) ∧ ∀ σ,
+  covolumeSq (D.Θ 1 ∘ y) σ ≤ exp (n * (D.mainHeight - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) := by
+  obtain ⟨⟨q, q0, B, hB, ⟨S, hS, sp, size⟩, index⟩, -, -, t, ht, big⟩ :=
+    D.gp_short_forms_tight, D.enough_forms
+  -- the family: a basis among the translates
+  let Y := Set.image2 (B ·) t S
+  obtain ⟨y, hy, -, i⟩ := exists_fun_fin_finrank_span_eq ℂ Y
+  rw [(by simp [Y, ← Set.iUnion_image_left, span_iUnion₂, sp]
+          simp [hB, range_smul, q0.ne'] : iSup _ = span ℂ Y)] at big
+  -- index and length
+  exact ⟨_, y, i, big, ⟨#t, _, mul_le_mul_of_nonneg_right ht (HasLogBound.pos D).le, index t _ y
+    (Set.image2_subset_left hS <| hy ·)⟩, fun σ ↦ covolumeSq_le
+    (have ⟨s, _, φ, h, e⟩ := hy ·; by simpa [e] using size φ h s σ)⟩
+end
+
 namespace GPArithmetic
 open Finset IntermediateField Module Real AdjoinSimple
 noncomputable section
@@ -72,10 +108,11 @@ theorem gp_certificate :
         (by simp [field]; simp [(Z _).1])).nonneg
     unfold Data.mainHeight at h0 ⊢
     unfold Data.gpLiftArch
-    try push_cast at h0 ⊢
     apply sub_nonneg.mp
-    convert add_nonneg (sub_nonneg.mpr (gp_reserve D hl))
-      (div_nonneg h0 (by norm_num : (0 : ℝ) ≤ 2)) using 1 <;> ring
+    refine (add_nonneg (sub_nonneg.mpr (gp_reserve D hl))
+      (div_nonneg h0 (by norm_num : (0 : ℝ) ≤ 2))).trans_eq ?_
+    try push_cast
+    ring
   · intro i
     have hp : (0 : ℝ) < i.1.val := by exact_mod_cast i.1.property.pos
     rw [he]

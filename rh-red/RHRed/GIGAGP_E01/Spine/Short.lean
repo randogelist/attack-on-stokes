@@ -22,24 +22,20 @@ lemma Data.gpIndex_le (nt p : ℕ) :
     split_ifs <;> positivity
   rw [gpIndex, gpIndexPower, Nat.cast_mul]
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-    (Nat.floor_le hn) (Nat.cast_nonneg nt)) (log_natCast_nonneg p)).trans_eq (by ac_rfl)
+    (Nat.floor_le hn) (Nat.cast_nonneg nt)) (log_natCast_nonneg p)).trans_eq (by
+      rw [mul_comm (D.allowedLoss p) (finrank ℂ D.Column : ℝ)]
+      simp only [mul_assoc])
 
-lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
-  D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
-  - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
-  Set.image2 (B ·) t D.integralRamified) → D.GPIndexLe y (#t) (#t * finrank ℂ D.Column * D.budget) := by
-  -- `q` divides out the gains, less the allowed losses
-  obtain ⟨q, q0, e, v⟩ := exists_rat_log_eq_and_padic_norm_eq (D.nonsplitPrimes ∪ {D.N})
-    (fun l ↦ ⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes)
-    (D.gain l) 0⌋) (by grind [N_prime]) (by grind [allowedLoss, Int.floor_zero])
+set_option maxHeartbeats 12000000 in
+/-- All integral translate bounds at the given rational multiplier. -/
+lemma Data.gp_short_index_at {q : ℚ}
+    (v : ∀ (l : ℕ) [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^
+      (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℤ)) :
+    ∀ (t : Finset D.G) n (y : Fin n → _),
+      (∀ i, y i ∈ Set.image2 (((q : ℂ) • D.projectedPoincare) ·) t D.integralRamified) →
+        D.GPIndexLe y (#t) (#t * finrank ℂ D.Column * D.budget) := by
   choose Ψ G S using D.seesaw.choose_spec
-  refine ⟨q, q0, _, rfl, ⟨_, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩, D.span_short_ramifiedColumns,
-    fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
-    (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
-    (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
-    grw [e, heightPerRow_le, Int.floor_le]
-    simp [sub_mul, -mem_filter, -union_singleton]
-    grw [sum_allowedLoss_mul_log_le] <;> first | rfl | exact le_of_eq (by ring_nf))⟩, fun t n y h ↦
+  refine fun t n y h ↦
     ⟨fun U ↦ by
       refine (sum_le_sum (fun p _ ↦ D.gpIndex_le _ p)).trans ?_
       rw [← mul_sum]
@@ -52,32 +48,12 @@ lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.
     erw [weylGauge_smul, congr($(S ..).1 g)]
     simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
     fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
-    fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩⟩
+    fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩
   · apply (Valuation.valuationSubring.integers _).le_of_dvd at k
     simp [norm_p_eq_inv, ← NNReal.coe_le_coe] at k
     grw [← k, ← le_log_iff_exp_le] <;> simp [NeZero.pos]
     have hfl : (n : ℝ) ≤ (⌊D.allowedLoss l * finrank ℂ D.Column⌋₊ : ℝ) :=
       Nat.cast_le.mpr (Nat.le_floor a.1)
     simp only [gpIndex, gpIndexPower, Nat.cast_mul]
-    linarith [mul_le_mul_of_nonneg_right hfl (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
-end
-
--- New/Endgame/LongForms.lean L78–92
-section
-open Finset LinearMap Real Submodule LevelPlaces.LevelForm
-lemma Data.gp_family_tight {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, LinearIndependent ℂ y ∧
-    (1 - 4 / D.b ^ 2) * D.rowDim ≤ n ∧
-  (∃ nt, ∃ δ ≤ 5 * D.rowDim * log (1 + D.b ^ 2) * D.budget, D.GPIndexLe y nt δ) ∧ ∀ σ,
-  covolumeSq (D.Θ 1 ∘ y) σ ≤ exp (n * (D.mainHeight - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) := by
-  obtain ⟨⟨q, q0, B, hB, ⟨S, hS, sp, size⟩, index⟩, -, -, t, ht, big⟩ :=
-    D.gp_short_forms_tight, D.enough_forms
-  -- the family: a basis among the translates
-  let Y := Set.image2 (B ·) t S
-  obtain ⟨y, hy, -, i⟩ := exists_fun_fin_finrank_span_eq ℂ Y
-  rw [(by simp [Y, ← Set.iUnion_image_left, span_iUnion₂, sp]
-          simp [hB, range_smul, q0.ne'] : iSup _ = span ℂ Y)] at big
-  -- index and length
-  exact ⟨_, y, i, big, ⟨#t, _, mul_le_mul_of_nonneg_right ht (HasLogBound.pos D).le, index t _ y
-    (Set.image2_subset_left hS <| hy ·)⟩, fun σ ↦ covolumeSq_le
-    (have ⟨s, _, φ, h, e⟩ := hy ·; by simpa [e] using size φ h s σ)⟩
+    linarith only [mul_le_mul_of_nonneg_right hfl (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
 end

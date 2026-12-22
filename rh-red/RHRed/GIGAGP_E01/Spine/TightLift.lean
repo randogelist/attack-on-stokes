@@ -35,6 +35,23 @@ section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 variable {P} (D : Data P)
 
+set_option maxHeartbeats 12000000 in
+/-- Size and spanning at a given rational multiplier. -/
+lemma Data.gp_short_arch_at {q : ℚ} (q0 : 0 < q)
+    (e : log q = ∑ l ∈ D.nonsplitPrimes ∪ {D.N},
+      (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℤ) * log l) :
+    ∃ S ⊆ D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ,
+      (D.Θ 1 (((q : ℂ) • D.projectedPoincare) s φ)).normSqAt σ ≤
+        exp (D.mainHeight - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget)) := by
+  choose Ψ G S using D.seesaw.choose_spec
+  refine ⟨_, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩, D.span_short_ramifiedColumns,
+    fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
+    (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
+    (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
+    grw [e, heightPerRow_le, Int.floor_le]
+    simp [sub_mul, -mem_filter, -union_singleton]
+    grw [sum_allowedLoss_mul_log_le] <;> first | rfl | exact le_of_eq (by ring_nf))⟩
+
 lemma Data.gp_short_cost_le : D.x ^ 99 + 5 * D.budget ≤ D.logB * D.budget :=
   D.le_of_hasLogBound
 end
@@ -86,8 +103,10 @@ lemma gp_reserve {l : ℕ} (hn : (1 - 4 / D.b ^ 2) * D.rowDim ≤ l) :
   rw [hmk] at hl hs ⊢
   rw [hr]
   apply sub_nonneg.mp
-  convert add_nonneg (sub_nonneg.mpr hl)
-    (mul_nonneg (Nat.cast_nonneg D.rowDim) (sub_nonneg.mpr hs)) using 1 <;> ring
+  refine (add_nonneg (sub_nonneg.mpr hl)
+    (mul_nonneg (Nat.cast_nonneg D.rowDim) (sub_nonneg.mpr hs))).trans_eq ?_
+  try push_cast
+  ring
 
 end
 end GPArithmetic
