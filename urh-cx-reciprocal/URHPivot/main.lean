@@ -1,6 +1,7 @@
 import URHConditional.main
 import URHPivot.Spine.Factors
 import URHPivot.Spine.Budget
+import URHPivot.Spine.Mixed
 
 /-!
 URH · Work order S01, S03, S02. The project predicates are imported unchanged.
@@ -60,6 +61,11 @@ theorem from_tests (U : UniversalCompletedLFamily) (C : ℕ → Code) (h : ℕ �
     UNIVERSAL_RH U :=
   ordered U C h ((stage01_iff_tests C).mpr tests) s03 s02
 
+/-- Instantiation at every representative of the original eight-sector registry. -/
+theorem catalogue_integer_iff {F : RHFamilyData} (P : Registry.Providers F) :
+    Stage01 (Registry.full P) ↔ CofinalTests (Registry.full P) :=
+  stage01_iff_tests _
+
 end URHConditional.Pivot
 
 #print axioms URHConditional.urh_conditional
@@ -75,3 +81,12 @@ end URHConditional.Pivot
 #print axioms URHConditional.Pivot.nonnegative_registry
 #print axioms URHConditional.Pivot.ordered
 #print axioms URHConditional.Pivot.from_tests
+
+#print axioms URHConditional.Pivot.catalogue_integer_iff
+#print URHConditional.Pivot.character_unmixed
+#print axioms URHConditional.Pivot.character_unmixed
+#print URHConditional.Pivot.full_registry_iff
+#print axioms URHConditional.Pivot.full_registry_iff
+
+#print axioms URHConditional.Pivot.zeta_iff
+#print axioms URHConditional.Pivot.zeta_mixed_necessary
