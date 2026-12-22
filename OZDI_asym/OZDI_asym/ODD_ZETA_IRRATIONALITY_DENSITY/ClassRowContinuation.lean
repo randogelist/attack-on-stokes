@@ -21,7 +21,8 @@ theorem singular (r : Row H) (h : Same r.coeff (WX01.idealCounts K)) :
     simpa using (Complex.continuous_ofReal.continuousWithinAt :
       ContinuousWithinAt (fun x : ℝ => (x : ℂ)) (Set.Ioi 1) 1).tendsto
   have hz : Tendsto (scaled r.standard) (𝓝[>] (1 : ℝ)) (𝓝 0) := by
-    simpa only [scaled, Function.comp_def, sub_self, zero_mul] using
+    change Tendsto (fun x : ℝ => ((x : ℂ) - 1) * r.standard x) _ _
+    simpa only [Function.comp_def, sub_self, zero_mul] using
       (ht.sub_const (1 : ℂ)).mul (hc.tendsto.comp ht)
   exact (mainTerm_ne_zero_iff (1 : ClassCharacter K)).mpr rfl
     (tendsto_nhds_unique (r.scaled_tendsto ha) hz)
