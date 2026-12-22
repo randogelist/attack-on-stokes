@@ -86,25 +86,27 @@ private theorem bare_bound (c : Code) (m n : ℕ)
       dsimp only [B]
       ring
 
-/-- A nonnegative leading block at a later size forces strict positivity at m. -/
-theorem descending (c : Code) (m n : ℕ) (hm : 2 ≤ m) (hn : 4*m ≤ n)
+def block (c : Code) (n : ℕ) {d : ℕ} (v : Fin d → ℚ) : ℚ :=
+  ∑ i : Fin d, ∑ j : Fin d, v i * grid c n i.val j.val * v j
+
+/-- A signed test at an independently chosen size is enough for one vector.
+The trailing block may lose up to a third of the original diagonal. -/
+theorem signed_descent (c : Code) (m n : ℕ) (hm : 2 ≤ m) (hn : 2*m ≤ n)
     (stable : ∀ i : Fin m, |sample c m i.val - sample c n i.val| ≤ 2 / (m : ℚ)^3)
-    (late : ∀ v : Fin m → ℚ, 0 ≤
-      ∑ i : Fin m, ∑ j : Fin m, v i * grid c n i.val j.val * v j) :
-    Strict c m := by
+    (v : Fin m → ℚ) (hv : v ≠ 0)
+    (late : 0 ≤ block c n v + ((m : ℚ)⁻¹)^2 / 3 * ∑ i, (v i)^2) :
+    0 < form c m v := by
   have mp : 0 < m := lt_of_lt_of_le (by decide : 0 < 2) hm
   have hmp : (0 : ℚ) < (m : ℚ) := by exact_mod_cast mp
-  have hnm : 4 * (m : ℚ) ≤ (n : ℚ) := by exact_mod_cast hn
-  have hi : (n : ℚ)⁻¹ ≤ (4 * (m : ℚ))⁻¹ := by
+  have hnm : 2 * (m : ℚ) ≤ (n : ℚ) := by exact_mod_cast hn
+  have hi : (n : ℚ)⁻¹ ≤ (2 * (m : ℚ))⁻¹ := by
     simpa only [one_div] using one_div_le_one_div_of_le (by positivity) hnm
-  have hs : ((n : ℚ)⁻¹)^2 ≤ ((4 * (m : ℚ))⁻¹)^2 :=
+  have hs : ((n : ℚ)⁻¹)^2 ≤ ((2 * (m : ℚ))⁻¹)^2 :=
     pow_le_pow_left₀ (by positivity) hi 2
-  have gap : 2 * (m : ℚ) * (2 / (m : ℚ)^3 / 11) + ((n : ℚ)⁻¹)^2 <
+  have gap : 2 * (m : ℚ) * (2 / (m : ℚ)^3 / 11) + ((n : ℚ)⁻¹)^2 + ((m : ℚ)⁻¹)^2 / 3 <
       ((m : ℚ)⁻¹)^2 := by
-    refine lt_of_le_of_lt (add_le_add le_rfl hs) ?_
+    refine lt_of_le_of_lt (add_le_add (add_le_add le_rfl hs) le_rfl) ?_
     field_simp <;> norm_num <;> nlinarith
-  refine ⟨mp, ?_⟩
-  intro v hv
   have some_ne : ∃ i : Fin m, v i ≠ 0 := by
     by_contra! h
     exact hv (funext h)
@@ -112,14 +114,23 @@ theorem descending (c : Code) (m n : ℕ) (hm : 2 ≤ m) (hn : 4*m ≤ n)
   have epos : 0 < (∑ j : Fin m, (v j)^2) :=
     Finset.sum_pos' (fun j _ => sq_nonneg (v j))
       ⟨i, Finset.mem_univ _, sq_pos_of_ne_zero hi'⟩
-  have h := late v
-  rw [separate_diag] at h
+  unfold block at late
+  rw [separate_diag] at late
   unfold form
   rw [separate_diag]
-  linarith only [h, bare_bound c m n stable v, mul_lt_mul_of_pos_right gap epos]
+  linarith only [late, bare_bound c m n stable v, mul_lt_mul_of_pos_right gap epos]
 
-def block (c : Code) (n : ℕ) {d : ℕ} (v : Fin d → ℚ) : ℚ :=
-  ∑ i : Fin d, ∑ j : Fin d, v i * grid c n i.val j.val * v j
+/-- A nonnegative leading block at a later size forces strict positivity at m. -/
+theorem descending (c : Code) (m n : ℕ) (hm : 2 ≤ m) (hn : 4*m ≤ n)
+    (stable : ∀ i : Fin m, |sample c m i.val - sample c n i.val| ≤ 2 / (m : ℚ)^3)
+    (late : ∀ v : Fin m → ℚ, 0 ≤
+      ∑ i : Fin m, ∑ j : Fin m, v i * grid c n i.val j.val * v j) :
+    Strict c m := by
+  refine ⟨by omega, ?_⟩
+  intro v hv
+  apply signed_descent c m n hm (by omega) stable v hv
+  exact add_nonneg (late v) (mul_nonneg (by positivity)
+    (Finset.sum_nonneg fun i _ => sq_nonneg _))
 
 /-- Restrict an actual passing factorization to the first d rows. -/
 theorem block_nonneg {c : Code} {n d : ℕ} (hp : Pass c n) (hd : d ≤ n)
@@ -154,3 +165,5 @@ end URHConditional.S01Core
 
 #print axioms URHConditional.S01Core.descending
 #print axioms URHConditional.S01Core.block_nonneg
+
+#print axioms URHConditional.S01Core.signed_descent
