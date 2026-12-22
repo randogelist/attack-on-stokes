@@ -4,7 +4,7 @@ import TheEndOfRH.LiteratureRH.Descent.ProviderRH10
 set_option autoImplicit false
 noncomputable section
 namespace TheEndOfRH.LiteratureRH.Descent.ArtinSignedProducts
-open CanonicalProviders ArtinIntrinsic
+open LanglandsAssembly CanonicalProviders ArtinIntrinsic
 
 structure Word (H : StripLFamily) where
   count : ℕ
