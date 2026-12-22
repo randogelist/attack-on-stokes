@@ -84,6 +84,22 @@ under the alignment and gap arguments. The reverse implication reads the URH com
 - [Independent22AHVR](../../../../../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Independent22AHVR.lean) connects the field, Hecke, Artin and grand arguments to the earlier AHVRPNT work. It tests only residual fields in the appropriate class. RH07 can use arbitrary Dirichlet levels. RH08 needs the realization, factor expansions and signed moment tests.
 - For RH21, `Independent22AHVR.marked` obtains a marked zero from a primitive Dirichlet zero. Under selected URH, `rh21_iff` identifies the spectral gap with nonemptiness and the squared Frobenius norm law. The [norm calculation](../ProviderRH21.lean) identifies that law with RH21. This leaves the geometric content of purity in the hypothesis.
 
+## Exact tests using real parts
+
+[Independent22RealPart](../../../../../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/Independent22RealPart.lean) gives an alternative for RH07, RH09, RH11–RH17, RH19 and RH20. A completed zero at $s$ of weight $w$ only needs a marked universal zero with real part $\mathrm{Re}(s)-w/2$. Its imaginary part may differ. The signed Artin condition uses no weight shift. The elliptic condition uses weight one.
+
+Three theorems distinguish construction from equivalence.
+
+1. `RealPart.forget` turns any original pointwise witness into a real-part witness. This step does not use URH.
+2. `RealPart.gap_iff` identifies the projected condition with the original statement for each matched index under selected URH. In the converse direction an existing marked primitive zero suffices once the desired line is known.
+3. `RealPart.joint` gives the following statement for an aligned registry.
+
+```lean
+AllStatements R ↔ UNIVERSAL_RH selectedUniversal ∧ RealPart.Shared R
+```
+
+The right side keeps 17 explicit conditions. The equivalence measures their logical strength and leaves their construction open. Using the desired conclusion to obtain a projected witness would be circular in a proof of that conclusion.
+
 ## Scope checks
 
 [Checks](Checks.lean) uses deliberately artificial inputs. The first experiment preserves all five selected identifications. It tests each freely supplied family slot against an incorrect zero line, a missing irreducible case or an incorrect norm. The second experiment varies the abstract family data and uses empty sectors and an artificial signed order. These tests concern the interface. They say nothing about emptiness of a selected sector or failure of a classical conjecture.
