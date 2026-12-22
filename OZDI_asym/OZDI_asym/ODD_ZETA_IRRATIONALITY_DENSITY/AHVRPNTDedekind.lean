@@ -45,11 +45,13 @@ def signs (P : Packet allLevels f s) : Fin (P.num.n + P.den.n) → ℤ :=
 
 theorem order (P : Packet allLevels f s) (hs : s.re = (1:ℝ)/2) :
     orders P.num s - orders P.den s = (mass (factors P) (signs P) s.im : WithTop ℤ) := by
-  rw [list_order P.num hs, list_order P.den hs, ← WithTop.coe_sub]
-  apply congrArg (fun z : ℤ => (z : WithTop ℤ))
-  unfold AHVRPNTTest.mass
-  rw [Fin.sum_univ_add]
-  simp [factors, signs, Fin.append_left, Fin.append_right, Finset.sum_neg_distrib, sub_eq_add_neg]
+  have he : AHVRPNTTest.mass (factors P) (signs P) s.im =
+      (∑ i, (mult (chars P.num i) s.im : ℤ)) - (∑ i, (mult (chars P.den i) s.im : ℤ)) := by
+    unfold AHVRPNTTest.mass
+    rw [Fin.sum_univ_add]
+    simp [factors, signs, Fin.append_left, Fin.append_right, Finset.sum_neg_distrib,
+      sub_eq_add_neg]
+  rw [list_order P.num hs, list_order P.den hs, he] <;> rfl
 
 def Checks (R : Rows allLevels f) (r : Readout) : Prop :=
   ∀ (z : ℂ) (hl : 1 / 2 ≤ z.re) (hr : z.re < 1), z.re = 1 / 2 →
