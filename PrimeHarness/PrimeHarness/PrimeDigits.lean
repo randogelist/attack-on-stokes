@@ -160,8 +160,7 @@ theorem pos_lower (h : P.Valid p) (j : ℕ) : j + 1 ≤ P.pos j := by
   induction j with
   | zero => exact h.2.2.1
   | succ j ih =>
-    have ht := pos_strict h (Nat.lt_succ_self j)
-    omega
+    exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (pos_strict h (Nat.lt_succ_self j)))
 
 theorem gaps (h : P.Valid p) (m : ℕ) : Gap P.delta m := by
   let n := P.pos m
