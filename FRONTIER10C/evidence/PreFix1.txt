@@ -1,0 +1,29 @@
+FRONTIER10C PreFix | source review
+All ten proposition definitions, including helper definitions, match the PreLean statement module byte for byte.
+Each E01 through E10 has a proof declaration in FRONTIER10C.Proof and is included in FRONTIER10C.main.
+Default module graph is acyclic. Every local import resolves and all 17 Spine modules are reachable.
+The two optional files are outside the default target.
+Balanced delimiter and namespace checks passed. No proof placeholders, custom axioms or native_decide commands found.
+Static checks do not determine whether Lean elaborates or accepts a proof.
+No Lean or Lake execution and no worker submission.
+
+Combined source order
+FRONTIER10C.Spine.Prefix
+FRONTIER10C.Spine.Statements
+FRONTIER10C.Spine.Tails
+FRONTIER10C.Spine.Decoding
+FRONTIER10C.Spine.Laurent
+FRONTIER10C.Spine.Truncation
+FRONTIER10C.Spine.Place
+FRONTIER10C.Spine.LogBound
+FRONTIER10C.Spine.Gap
+FRONTIER10C.Spine.Dominance
+FRONTIER10C.Spine.Descent
+FRONTIER10C.Spine.Finite
+FRONTIER10C.Spine.Sampling
+FRONTIER10C.Spine.Window
+FRONTIER10C.Spine.Test
+FRONTIER10C.Spine.Recognition
+FRONTIER10C.Spine.Seven
+FRONTIER10C.main
+FRONTIER10C

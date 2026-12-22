@@ -1,0 +1,187 @@
+{
+  "name": "FRONTIER10C",
+  "date": "2026-12-22",
+  "branch": "main",
+  "mode": "A-Tier candidate",
+  "registry": "FRONTIER10C.Targets",
+  "native_check": "Source only. Use the private request and its exact revision for native status.",
+  "entries": [
+    {
+      "id": "E01",
+      "title": "Factorial bands",
+      "lean_name": "FRONTIER10C.E01",
+      "dependencies": [],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E01",
+      "spine": [
+        "FRONTIER10C.Spine.Prefix"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "Leading Euler tail",
+      "lean_name": "FRONTIER10C.E02",
+      "dependencies": [
+        "E01"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E02",
+      "spine": [
+        "FRONTIER10C.Spine.Tails"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "Separation beyond every power",
+      "lean_name": "FRONTIER10C.E03",
+      "dependencies": [
+        "E01",
+        "E02"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E03",
+      "spine": [
+        "FRONTIER10C.Spine.Tails"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "Logarithmic decoding",
+      "lean_name": "FRONTIER10C.E04",
+      "dependencies": [
+        "E01",
+        "E02"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E04",
+      "spine": [
+        "FRONTIER10C.Spine.Decoding",
+        "FRONTIER10C.Spine.Tails"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "Dominance of Laurent monomials",
+      "lean_name": "FRONTIER10C.E05",
+      "dependencies": [
+        "E01",
+        "E02",
+        "E03"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E05",
+      "spine": [
+        "FRONTIER10C.Spine.Laurent"
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "Valuation of a quotient",
+      "lean_name": "FRONTIER10C.E06",
+      "dependencies": [
+        "E05"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E06",
+      "spine": [
+        "FRONTIER10C.Spine.Laurent"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "Exact truncation and arithmetic separation",
+      "lean_name": "FRONTIER10C.E07",
+      "dependencies": [
+        "E01"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E07",
+      "spine": [
+        "FRONTIER10C.Spine.Truncation",
+        "FRONTIER10C.Spine.Place",
+        "FRONTIER10C.Spine.LogBound"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Joint algebraic independence",
+      "lean_name": "FRONTIER10C.E08",
+      "dependencies": [
+        "E01",
+        "E02",
+        "E03",
+        "E07"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E08",
+      "spine": [
+        "FRONTIER10C.Spine.Gap",
+        "FRONTIER10C.Spine.Dominance",
+        "FRONTIER10C.Spine.Descent"
+      ]
+    },
+    {
+      "id": "E09",
+      "title": "Finite coefficient reconstruction",
+      "lean_name": "FRONTIER10C.E09",
+      "dependencies": [
+        "E01"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E09",
+      "spine": [
+        "FRONTIER10C.Spine.Finite",
+        "FRONTIER10C.Spine.Sampling",
+        "FRONTIER10C.Spine.Window"
+      ]
+    },
+    {
+      "id": "E10",
+      "title": "Single-prime equivalence",
+      "lean_name": "FRONTIER10C.E10",
+      "dependencies": [
+        "E08",
+        "E09"
+      ],
+      "lean_source": "Proof draft",
+      "paper": "Derivation in FRONTIER10C.md",
+      "proof_name": "FRONTIER10C.Proof.E10",
+      "spine": [
+        "FRONTIER10C.Spine.Recognition",
+        "FRONTIER10C.Spine.Finite",
+        "FRONTIER10C.Spine.Test",
+        "FRONTIER10C.Spine.Seven"
+      ]
+    }
+  ],
+  "release": "PreFix2",
+  "proof": "FRONTIER10C.main",
+  "status": "Uncompiled Lean proof drafts, finite checks replayed",
+  "single_generator": {
+    "scope": "One unscaled Euler derivative of any path, at any order",
+    "criterion": "Prime p and firstDegree (w 0) < p",
+    "uniform_criterion": "Prime p and 7 ≤ p",
+    "proof_drafts": [
+      "FRONTIER10C.gate_jet_iff",
+      "FRONTIER10C.runFirst_iff",
+      "FRONTIER10C.runFirst_eq_runTest",
+      "FRONTIER10C.gate_all_jets_iff",
+      "FRONTIER10C.accepted_first_bit",
+      "FRONTIER10C.all_euler_values"
+    ],
+    "optional": "FRONTIER10C.PrimeAdapter.same_prime_jet",
+    "finite_report": "evidence/JetCheck.txt"
+  },
+  "package": "FRONTIER10C",
+  "requested_worker": "leaner-e-02",
+  "requested_target": "+FRONTIER10C.main:leanArts"
+}

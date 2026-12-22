@@ -1,0 +1,4 @@
+PreFix | clipped reads | 15872 cases | 4096 acceptances
+PreFix | p=7 | 256 of 256 eight-bit prefixes accepted at degree 2 or 6
+PreFix | endpoint and rational-unit controls | 126 passed
+Only finite inputs and test behavior were checked.

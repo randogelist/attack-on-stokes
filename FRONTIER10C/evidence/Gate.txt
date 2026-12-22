@@ -1,0 +1,9 @@
+E10 sample F Theta(F) - 6 F^2, prefix 10, D=2, J=1, n=1
+Lmax=720, c=1, height=6, bound=1440, next prime=1447
+p=2,3,7 rejected. p=727,1447,1451 accepted at degree 726 with coefficient 714.
+The sufficient bound need not be the first successful prime.
+E10 sample (F Theta(F) - 6 F^2)/5 + 1/11, c=55, height=66
+p=1451 accepted at degree 726 with reduced coefficient 714/5.
+E10 sample controls at 727 rejected F/727 and 727F+1, accepted F+1/727. Composite 729 rejected.
+E10 additional rational polynomial samples | 36 | nonzero positive-degree selected residues | 132
+All finite checks passed. No infinite theorem or Lean verification is inferred.

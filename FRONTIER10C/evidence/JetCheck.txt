@@ -1,0 +1,5 @@
+Single-jet comparison | inputs 0..727 | 256 eight-bit prefixes | 38 Euler orders (0..32, 63, 64, 127, 255, 1024)
+Exact comparisons | 7081984 | acceptances 1235456 | mismatches 0
+At p=7 | 9728 accepted | least common prime among sampled cases 7
+Scope control | 7F rejected at p=7, accepted at p=11 for both first bits.
+Finite arithmetic only. No analytic limit or Lean result is inferred.

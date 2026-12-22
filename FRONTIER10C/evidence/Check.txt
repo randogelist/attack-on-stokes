@@ -1,0 +1,10 @@
+E01/E02 | prefix intervals and both child exponents at lengths 1..7 | 254
+E03 | separated prefix pairs and cutoff reversals | 10795
+E04 | dyadic boundary exponent identities only | 7
+E05 | signed Laurent comparisons in [-2,2]^4 at three depths | 585000
+E06 | valuation-vector addition on samples only | 1875
+E07 | exact polynomial truncations | 225 | strict-bound counterexamples | 3
+E08 | rational denominator clearings only | 270
+E09 | first variation modulo Z^(2 L) and Euler product comparisons | 225
+E10 | integer coefficient tests | 14 | rational imitation controls | 1
+Finite exact checks passed. No infinite conclusion or Lean verification is inferred.

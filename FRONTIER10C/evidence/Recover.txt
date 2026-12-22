@@ -1,0 +1,4 @@
+E09 | cancellation example | h12=0, h726=714, h1440=714, det=714
+E09 | exact polynomial recoveries: 37 | sampled coefficients: 892
+E09 | entire sparse blocks: 146 | nonzero offset coefficients: 1043
+E09 | both guard controls passed. All calculations were finite.
