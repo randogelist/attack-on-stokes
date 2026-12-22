@@ -1,4 +1,4 @@
-import Mathlib.Data.Nat.Factorization.Basic
+import RHRed.GIGAGP.Spine.TableProduct
 
 /-!
 # GIGA_GP
@@ -14,25 +14,10 @@ namespace GPArithmetic
 
 noncomputable section
 
-/-- The integer formed from the prime powers in the table. -/
-def C (κ : ℕ →₀ ℕ) : ℕ := κ.prod (· ^ ·)
-
-/-- The divisibility assertion at one scale. -/
-def GIGA_GP (b : ℕ) (κ : ℕ →₀ ℕ) : Prop := b ∣ C κ
-
 /-- The part of b left after cancellation. -/
 def residual (b : ℕ) (κ : ℕ →₀ ℕ) : ℕ := b / Nat.gcd b (C κ)
 
 variable {b p : ℕ} {κ : ℕ →₀ ℕ}
-
-theorem C_ne_zero (hκ : ∀ p ∈ κ.support, Nat.Prime p) : C κ ≠ 0 := by
-  unfold C
-  rw [Finsupp.prod_ne_zero_iff]
-  exact fun p hp => pow_ne_zero _ (hκ p hp).ne_zero
-
-theorem factorization_C (hκ : ∀ p ∈ κ.support, Nat.Prime p) :
-    (C κ).factorization = κ :=
-  Nat.prod_pow_factorization_eq_self hκ
 
 theorem GIGA_GP_iff (hb : b ≠ 0) (hκ : ∀ p ∈ κ.support, Nat.Prime p) :
     GIGA_GP b κ ↔ ∀ p : ℕ, p.Prime → b.factorization p ≤ κ p := by

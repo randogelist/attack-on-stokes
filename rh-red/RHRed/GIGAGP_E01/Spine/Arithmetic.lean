@@ -1,4 +1,5 @@
-import RHRed.GIGAGP_E01.Spine.Budget
+import RHRed.GIGAGP.Spine.Norm
+import RHRed.GIGAGP_E01.Spine.Shared
 
 /-!
 GIGA_GP E01 · Arithmetic
@@ -76,29 +77,6 @@ noncomputable section
 
 variable {Q : Parameters} (D : Data Q)
 
--- New/Selmer/FitTwistsExist.lean L38–54. Here the original budget is summed.
-open Data in
-lemma gpLoose_sum (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) :
-    ∑ p ∈ S, gpLoose D p ≤ D.B₀ := by
-  choose s s' using fun T (hT : ∀ l ∈ T, Nat.Prime l) ↦ show ∑ l ∈ T, rowBudget D l * log l ≤ D.B₀ ∧
-      ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 by -- the budgets, summed over the primes
-    clear * - hT
-    have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by grw [log_of_nat_eq_posLog,
-      log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ subset_union_right,
-      ← T.subset_union_left] <;> simp_all [Nat.factorization_def]
-    push_cast [rowBudget, _root_.loss, lambdaLoss, crudeUnit, add_mul, @mul_assoc ℝ,
-      sum_add_distrib, ← mul_sum]
-    grw [L, sum_le_sum fun _ _ ↦ by grw [mul_comm, log_le_self (by simp)], sum_le_hasSum _ (by simp)
-      (hasSum_coe_mul_geometric_of_norm_lt_one (by bound)), L, (exists_length_shaOdd_le
-      ..).choose_spec.2.1, classNumber_le, L, L, prod_le_prod' (by simp; tauto), prod_const,
-      Nat.card_Ioc, tsub_tsub_le_tsub_add, add_tsub_cancel_left]
-    push_cast [↓log_of_nat_eq_posLog, sub_half, Nat.cast_natAbs, abs_discr_eq_rootDiscr_pow,
-      finrank_eq_two_mul_card_infinitePlace]
-    all_goals try exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
-    exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
-      D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
-  exact s S hS
-
 -- The norm uses the full set of embeddings of the generated field.
 theorem gp_reduced_norm (W : ℂ) (hW : IsAlgebraic ℚ W) :
     ∃ (s : Finset (ℚ⟮W⟯ →ₐ[ℚ] ℂ)) (σ : (ℚ⟮W⟯ →ₐ[ℚ] ℂ) → ℂ ≃+* ℂ)
@@ -128,6 +106,29 @@ theorem gp_reduced_norm (W : ℂ) (hW : IsAlgebraic ℚ W) :
   rw [hp, hq, Rat.cast_def]
   exact div_mul_cancel₀ _ (by exact_mod_cast q.den_nz)
 
+-- New/Selmer/FitTwistsExist.lean L38–54. Here the original budget is summed.
+open Data in
+lemma gpLoose_sum (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) :
+    ∑ p ∈ S, gpLoose D p ≤ D.B₀ := by
+  choose s s' using fun T (hT : ∀ l ∈ T, Nat.Prime l) ↦ show ∑ l ∈ T, rowBudget D l * log l ≤ D.B₀ ∧
+      ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 by -- the budgets, summed over the primes
+    clear * - hT
+    have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by grw [log_of_nat_eq_posLog,
+      log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ subset_union_right,
+      ← T.subset_union_left] <;> simp_all [Nat.factorization_def]
+    push_cast [rowBudget, _root_.loss, lambdaLoss, crudeUnit, add_mul, @mul_assoc ℝ,
+      sum_add_distrib, ← mul_sum]
+    grw [L, sum_le_sum fun _ _ ↦ by grw [mul_comm, log_le_self (by simp)], sum_le_hasSum _ (by simp)
+      (hasSum_coe_mul_geometric_of_norm_lt_one (by bound)), L, (exists_length_shaOdd_le
+      ..).choose_spec.2.1, classNumber_le, L, L, prod_le_prod' (by simp; tauto), prod_const,
+      Nat.card_Ioc, tsub_tsub_le_tsub_add, add_tsub_cancel_left]
+    push_cast [↓log_of_nat_eq_posLog, sub_half, Nat.cast_natAbs, abs_discr_eq_rootDiscr_pow,
+      finrank_eq_two_mul_card_infinitePlace]
+    all_goals try exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
+    exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
+      D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
+  exact s S hS
+
 lemma gp_rows_bound {l nt : ℕ} {y : Fin l → D.rows} {δ : ℝ} (I : D.GPIndexLe y nt δ)
     (p : ℕ) (hp : p.Prime) :
     gpTableCost D nt p ≤ 2 * δ + (D.rowDim : ℝ) * D.m * ((D.r : ℝ) + D.k) * D.B₀ := by
@@ -147,14 +148,8 @@ theorem gp_table_exists (n : ℕ) (T : ℕ → ℝ) {L : ℝ}
     intro p hf
     have hp : p.Prime := by by_contra hn; simp [f, hn] at hf
     have hl := log_pos (show (1 : ℝ) < p by exact_mod_cast hp.one_lt)
-    have h1 : 1 ≤ ⌊(n : ℝ) * T p / log p⌋₊ := by
-      simpa [f, hp] using Nat.one_le_iff_ne_zero.mpr hf
-    have hu' : 1 ≤ (n : ℝ) * T p / log p := by
-      by_cases hx : 0 ≤ (n : ℝ) * T p / log p
-      · have hy : (1 : ℝ) ≤ (⌊(n : ℝ) * T p / log p⌋₊ : ℝ) := by exact_mod_cast h1
-        exact hy.trans (Nat.floor_le hx)
-      · rw [Nat.floor_of_nonpos (not_le.mp hx).le] at h1
-        omega
+    have hu' : 1 ≤ (n : ℝ) * T p / log p :=
+      Nat.floor_pos.mp (by simpa only [f, if_pos hp] using Nat.pos_of_ne_zero hf)
     rw [le_div_iff₀ hl, one_mul] at hu'
     have hz := hu'.trans (mul_le_mul_of_nonneg_left (hu p hp) (Nat.cast_nonneg n))
     have hle : (p : ℝ) ≤ exp (n * L) := by

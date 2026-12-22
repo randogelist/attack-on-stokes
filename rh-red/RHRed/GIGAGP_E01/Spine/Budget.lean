@@ -19,11 +19,7 @@ noncomputable section
 
 variable {Q : Parameters} (D : Data Q)
 
-def gpLoose (p : ℕ) : ℝ := rowBudget D p * log p
 def gpExtra : ℝ := 2 * (D.k : ℝ) + 10 * D.m + 5 * D.m * D.t
-def gpProjection (p : ℕ) : ℝ :=
-  (D.rowDim : ℝ) * D.m * ((D.r : ℝ) + D.k) * gpLoose D p
-def gpTableCost (nt p : ℕ) : ℝ := 2 * D.gpIndex nt p + gpProjection D p
 
 private lemma reserve_core {A B C X q : ℝ} (L : ℝ) (hc : 0 ≤ C) (hx : 0 ≤ X)
     (hq : 0 ≤ q) (h : A + 9 * q ≤ B) :
@@ -63,14 +59,6 @@ lemma gp_absorb (nt p : ℕ) :
   unfold gpExtra at hc
   unfold gpTableCost gpProjection Data.gpLiftCost
   linarith only [hc]
-
-def gpPrimes := (range ⌈D.x₁⌉₊).filter Nat.Prime
-def gpExponent (p : ℕ) := ⌈2 * (D.rowDim : ℝ) * D.m * D.k * D.forcedPart p⌉₊
-def gpPplus : ℂ := ∏ p ∈ gpPrimes D, (p : ℂ) ^ gpExponent D p
-
-lemma gpPplus_ne : gpPplus D ≠ 0 := by
-  refine prod_ne_zero_iff.mpr fun p hp => pow_ne_zero _ ?_
-  exact_mod_cast (mem_filter.mp hp).2.ne_zero
 
 lemma gp_forced_zero {p : ℕ} (hp : p.Prime) (hout : p ∉ gpPrimes D) :
     D.forcedPart p = 0 := by

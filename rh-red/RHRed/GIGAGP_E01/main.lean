@@ -1,12 +1,11 @@
-import RHRed.GIGAGP_E01.Spine.Rows
-import RHRed.GIGAGP_E01.Spine.Arithmetic
+import RHRed.GIGAGP_E01.Spine.CompactRows
 
 /-!
 GIGA_GP E01 · main
 Adapted from the New/ sources in the compact GRH proof by Levent Alpöge
 with Claude, copyright 2026 Anthropic, PBC. Licensed under Apache 2.0.
 Source revision 3038dd369aadc77de952249f68bc0b729c222e5c, attack-on-stokes.
-The E01 variants keep pointwise bounds and a common comparison scalar.
+The short-index witness gives both bounds for the same scalar.
 -/
 
 set_option autoImplicit true
@@ -36,11 +35,65 @@ theorem gp_certificate :
       (∀ p ∈ κ.support, Nat.Prime p) ∧
       (∀ p : ℕ, p.Prime → κ p = ⌊(s.card : ℝ) * gpTableCost D nt p / log p⌋₊) ∧
       GIGA_GP b κ := by
-  obtain ⟨l, nt, y, δ, W, hi, hl, hδ, hI, hw, hA, ha, hf⟩ := gp_rows D
-  obtain ⟨s, σ, a, b, hall, hσ, hr, hs, hb, hc, hq⟩ := gp_reduced_norm W hA
-  obtain ⟨κ, hκ, hT⟩ := gp_table_exists s.card (gpTableCost D nt) (gp_rows_bound D hI)
-  exact ⟨l, nt, y, δ, W, s, σ, a, b, κ, hi, hl, hδ, hI, hw, hA, ha, hf, hall, hσ, hr, hs, hb, hc,
-    hq, hκ, hT, gp_exact s σ (gpTableCost D nt) hb hκ hc hq hf (fun p hp => (hT p hp).ge)⟩
+  classical
+  obtain ⟨l, y, hi, hl, ⟨nt, δ, hδ, hI⟩, hV⟩ := D.gp_family_tight
+  obtain ⟨B, hB, hv, hIX⟩ := gp_index_den D hI
+  let W : ℂ := (B : ℂ)⁻¹
+  have hw : (B : ℂ) ≠ 0 := by exact_mod_cast hB
+  have hA : IsAlgebraic ℚ W := (isAlgebraic_natCast (R := ℚ) (A := ℂ) B).inv
+  have hbot : ℚ⟮W⟯ = ⊥ :=
+    adjoin_simple_eq_bot_iff.mpr ((⊥ : IntermediateField ℚ ℂ).inv_mem (natCast_mem _ B))
+  have hu (j : ℚ⟮W⟯ →ₐ[ℚ] ℂ) : j = ℚ⟮W⟯.val :=
+    algHom_ext_of_eq_adjoin ℚ (hbot.trans (adjoin_empty ℚ ℂ).symm) (by simp)
+  let s : Finset (ℚ⟮W⟯ →ₐ[ℚ] ℂ) := {ℚ⟮W⟯.val}
+  obtain ⟨κ, _, hκ, hT⟩ := gp_rounded_table D 1 nt
+  have hu0 (p : ℕ) : 0 ≤ gpUnits D p := by unfold gpUnits; positivity
+  have he (p : ℕ) : gpTableCost D nt p =
+      (gpUnits D p + (B.factorization p : ℝ)) * log p := by
+    rw [hv, gpTableCost, add_mul, add_comm]
+    simp only [gpProjection, gpLoose, gpUnits, Data.gpIndex, Nat.cast_mul, Nat.cast_ofNat, mul_assoc]
+  refine ⟨l, nt, y, δ, W, s, fun _ => RingEquiv.refl ℂ, 1, B, κ, hi, hl, hδ, hI,
+    inv_ne_zero hw, hA, ?_, ?_, fun j => mem_singleton.mpr (hu j), fun j => by rw [hu j] <;> rfl,
+    by rw [show s.card = 1 from card_singleton _, hbot, IntermediateField.finrank_bot],
+    by simp [s], hB, by simp, ?_, hκ, ?_, ?_⟩
+  · intro σ
+    have hp : (0 : ℝ) < B := by exact_mod_cast Nat.pos_of_ne_zero hB
+    unfold W
+    rw [map_inv₀, map_natCast, norm_inv, Complex.norm_natCast, ← exp_log hp, ← exp_neg]
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right (gp_forced_arch D σ) (exp_pos _).le)
+    rw [← exp_add, exp_le_exp]
+    obtain ⟨θ, o⟩ := exists_isFitFamily D
+    obtain ⟨_, _, Z⟩ := D.volume_iota_eq_prod_liftVolume
+    have hd := Data.heightLe_volume_rows hi hl hIX hV o
+    have h0 : 0 ≤ 2 * (_ + _ + _) + _ :=
+      (((hd.pow 2).mul (Data.gp_tight_volume_sq o)).mono le_rfl
+        (by simp [field]; simp [(Z _).1])).nonneg
+    unfold Data.mainHeight at h0 ⊢
+    unfold Data.gpLiftArch
+    try push_cast at h0 ⊢
+    apply sub_nonneg.mp
+    convert add_nonneg (sub_nonneg.mpr (gp_reserve D hl))
+      (div_nonneg h0 (by norm_num : (0 : ℝ) ≤ 2)) using 1 <;> ring
+  · intro i
+    have hp : (0 : ℝ) < i.1.val := by exact_mod_cast i.1.property.pos
+    rw [he]
+    refine le_trans ?_ (exp_le_exp.mpr (mul_le_mul_of_nonneg_right
+      (le_add_of_nonneg_left (hu0 i.1.val)) (log_natCast_nonneg i.1.val)))
+    unfold W
+    have ht : (B : ℚ_[i.1.val]) ≠ 0 := by exact_mod_cast hB
+    rw [map_inv₀, norm_inv, map_natCast, ← map_natCast (algebraMap ℚ_[i.1.val] (PadicAlgCl i.1.val)) B]
+    change ‖((B : ℚ_[i.1.val]) : PadicAlgCl i.1.val)‖⁻¹ ≤ _
+    rw [PadicAlgCl.norm_extends, Padic.norm_eq_zpow_neg_valuation ht, Padic.valuation_natCast,
+      zpow_neg, zpow_natCast, inv_inv, Nat.factorization_def B i.1.property, exp_nat_mul, exp_log hp]
+  · rw [show s = {ℚ⟮W⟯.val} from rfl, prod_singleton, Int.cast_one]
+    exact inv_mul_cancel₀ hw
+  · intro p hp
+    have hlp : 0 < log (p : ℝ) := log_pos (by exact_mod_cast hp.one_lt)
+    simp only [s, card_singleton, Nat.cast_one, one_mul, he p, mul_div_cancel_right₀ _ hlp.ne',
+      Nat.floor_add_natCast (hu0 p), hT p, if_pos hp, hv p]
+  · refine Nat.dvd_prod_pow_of_factorization_le hB (f := κ) fun p => ?_
+    rw [hv, hT]
+    exact Nat.le_add_left _ _
 
 end
 end GPArithmetic

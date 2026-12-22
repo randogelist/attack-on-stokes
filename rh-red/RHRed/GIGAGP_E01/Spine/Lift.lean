@@ -1,3 +1,4 @@
+import RHRed.GIGAGP_E01.Spine.Shared
 import RHRed.GIGAGP_E01.Spine.Envelope
 import New.Rows.LiftVolumeHeight
 
@@ -18,7 +19,6 @@ open NumberField Multiset Data Int Fintype Real WeilData Data.Pair Additive Func
 variable {P} {D : Data P}
 namespace Data
 
-noncomputable def gpJet (D : Data P) := ∑ τ, D.jetSize (D.w 0 τ)
 noncomputable def gpForced (D : Data P) (l : ℕ) := D.forcedPart l * log l
 
 lemma gp_norm_trivialLift_sq {j p} (H : @IsRankOne P D p j) :
@@ -148,9 +148,6 @@ namespace Data
 variable {P} {D : Data P} {j : D.LiftIndex} {ϑ : D.Twist} {gl : Tables j →ₗ[ℂ]
   (D.auxPair ϑ j).FormV} {L : Submodule ℂ _} {β} (sep : ∀ z : L, gl.adjoint z = 0 → z = 0)
   (tst : ∀ (z : SubmoduleElem L), (D.auxPair ϑ.toTameChar j).IsTested D.e₀ Lᗮ (gl ((adjoint gl) z)))
-
-noncomputable def gpLiftArch (D : Data P) : ℝ :=
-  D.rowDim * (2 * (D.r * D.B₀) + D.k * (3 * D.B₀ - D.gpJet))
 
 noncomputable def gpLiftCost (D : Data P) (p : ℕ) : ℝ :=
   D.rowDim * (D.r * D.gpBeta p + D.k *

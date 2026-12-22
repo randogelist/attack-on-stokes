@@ -26,19 +26,17 @@ lemma Data.gpIndex_le (nt p : ℕ) :
   have hn : 0 ≤ D.allowedLoss p * (finrank ℂ D.Column : ℝ) := by
     unfold Data.allowedLoss Data.loss
     split_ifs <;> positivity
-  unfold gpIndex gpIndexPower
-  rw [Nat.cast_mul]
-  have h := mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_left (Nat.floor_le hn) (Nat.cast_nonneg nt)) (log_natCast_nonneg p)
-  exact h.trans_eq (by ring)
+  rw [gpIndex, gpIndexPower, Nat.cast_mul]
+  exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+    (Nat.floor_le hn) (Nat.cast_nonneg nt)) (log_natCast_nonneg p)).trans_eq (by ac_rfl)
 
 def Data.GPIndexLe {n} (y : Fin n → D.rows) (nt : ℕ) δ := let e := D.gpIndex nt; (∀ U, ∑ l ∈ U, e l ≤ δ) ∧
   ∀ l [Fact l.Prime] (ι : PadicPlace l) ϑ, l.Coprime ϑ.levelNorm → ∃ u :
   Matrix _ _ embValRing, (-e l).exp ≤ ‖ιₚ u.det‖ ∧ ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι
 
-lemma Data.gp_short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
+lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
   D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
-  - D.m * D.remainder + D.logB * D.budget)) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
+  - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) ∧ ∀ (t : Finset D.G) n (y : Fin n → _), (∀ i, y i ∈
   Set.image2 (B ·) t D.integralRamified) → D.GPIndexLe y (#t) (#t * finrank ℂ D.Column * D.budget) := by
   -- `q` divides out the gains, less the allowed losses
   obtain ⟨q, q0, e, v⟩ := exists_rat_log_eq_and_padic_norm_eq (D.nonsplitPrimes ∪ {D.N})
@@ -51,7 +49,7 @@ lemma Data.gp_short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projec
     (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
     grw [e, heightPerRow_le, Int.floor_le]
     simp [sub_mul, -mem_filter, -union_singleton]
-    grw [sum_allowedLoss_mul_log_le]; ring; simpa using D.le_of_hasLogBound)⟩, fun t n y h ↦
+    grw [sum_allowedLoss_mul_log_le] <;> first | rfl | exact le_of_eq (by ring_nf))⟩, fun t n y h ↦
     ⟨fun U ↦ by
       refine (sum_le_sum (fun p _ ↦ D.gpIndex_le _ p)).trans ?_
       rw [← mul_sum]
@@ -72,17 +70,20 @@ lemma Data.gp_short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projec
       Nat.cast_le.mpr (Nat.le_floor a.1)
     simp only [gpIndex, gpIndexPower, Nat.cast_mul]
     linarith [mul_le_mul_of_nonneg_right hfl (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
+
+lemma Data.gp_short_cost_le : D.x ^ 99 + 5 * D.budget ≤ D.logB * D.budget :=
+  D.le_of_hasLogBound
 end
 
 -- New/Endgame/LongForms.lean L78–92
 section
 open Finset LinearMap Real Submodule LevelPlaces.LevelForm
-lemma Data.gp_family {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, LinearIndependent ℂ y ∧
+lemma Data.gp_family_tight {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, LinearIndependent ℂ y ∧
     (1 - 4 / D.b ^ 2) * D.rowDim ≤ n ∧
   (∃ nt, ∃ δ ≤ 5 * D.rowDim * log (1 + D.b ^ 2) * D.budget, D.GPIndexLe y nt δ) ∧ ∀ σ,
-  covolumeSq (D.Θ 1 ∘ y) σ ≤ exp (n * (D.mainHeight - D.m * D.remainder + D.logB * D.budget)) := by
+  covolumeSq (D.Θ 1 ∘ y) σ ≤ exp (n * (D.mainHeight - D.m * D.remainder + (D.x ^ 99 + 5 * D.budget))) := by
   obtain ⟨⟨q, q0, B, hB, ⟨S, hS, sp, size⟩, index⟩, -, -, t, ht, big⟩ :=
-    D.gp_short_forms, D.enough_forms
+    D.gp_short_forms_tight, D.enough_forms
   -- the family: a basis among the translates
   let Y := Set.image2 (B ·) t S
   obtain ⟨y, hy, -, i⟩ := exists_fun_fin_finrank_span_eq ℂ Y
@@ -92,4 +93,25 @@ lemma Data.gp_family {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, LinearIndepe
   exact ⟨_, y, i, big, ⟨#t, _, mul_le_mul_of_nonneg_right ht (HasLogBound.pos D).le, index t _ y
     (Set.image2_subset_left hS <| hy ·)⟩, fun σ ↦ covolumeSq_le
     (have ⟨s, _, φ, h, e⟩ := hy ·; by simpa [e] using size φ h s σ)⟩
+end
+
+-- New/Endgame/LongForms.lean L19–32, prior to the final coarse estimate.
+section
+open Finset LinearMap Real Submodule LevelPlaces.LevelForm
+variable {P} {D : Data P}
+
+/-- Keep the exact square cost. The single-lift theorem remains unchanged. -/
+lemma Data.gp_tight_volume_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 * D.rowDim *
+  (D.logB * D.budget - D.mainHeight + (D.m : ℝ)^2 * D.t * D.x^999))
+    fun ι ↦ D.𝔷 (1 : D.MFoldTwist) ^ 2 / D.𝔷 (θ ι) ^ 2 := by
+  -- `vol : 𝔷 ϑ = ‖c ϑ‖ ^ D ∏ⱼ λⱼ ϑ`
+  choose c const _ vol using D.volume_iota_eq_prod_liftVolume
+  -- each of the `m` lifts has height `D k (log b B₀ - 𝖴)`; `m k B₀ = budget` and `m k 𝖴 = h_main`
+  have lifts : HeightLe (D.rowDim * (D.logB * D.budget - D.mainHeight))
+      (∏ j ∈ Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (θ ι) j) := (HeightLe.prod
+    fun j h ↦ by exact heightLe_liftVolume_ratio o ⟨j, mem_Icc.1 h⟩).mono
+    (by simp [mainHeight]; field_simp [(HasLogBound.pos D).ne']; rfl) fun _ ↦ le_rfl
+  exact ((lifts.pow 2).mul ((const θ o).pow D.rowDim)).mono
+    (by apply le_of_eq; push_cast; ring) fun ι ↦
+    (congrArg (‖ι.2 ·‖) (by simp [vol, mul_pow, div_pow, ← pow_mul]; ring)).le
 end
