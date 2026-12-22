@@ -61,12 +61,10 @@ hold also if the thick set is empty. No division by its cardinality occurs. -/
 theorem star_iff_cut : D.m * D.remainder ≤ D.logB ^ 2 * D.budget ↔ Cut D := by
   obtain ⟨hx, hy⟩ := (support_iff D (supportBound D)).mp le_rfl
   have ha : 0 < (D.a : ℝ) := HasLogBound.pos D
-  rw [remainder_from_sum D hx hy, Data.budget, Cut]
-  constructor
-  · intro h
-    apply le_of_mul_le_mul_left _ ha
-    convert h using 1 <;> ring
-  · intro h
-    convert mul_le_mul_of_nonneg_left h ha.le using 1 <;> ring
+  have hbudget : D.logB ^ 2 * D.budget = (D.a : ℝ) * (D.f * D.logB ^ 5) := by
+    simp only [Data.budget, Nat.cast_mul]
+    ring
+  rw [remainder_from_sum D hx hy, Cut, hbudget, mul_left_comm (D.m : ℝ) (D.a : ℝ)]
+  exact ⟨fun h => le_of_mul_le_mul_left h ha, fun h => mul_le_mul_of_nonneg_left h ha.le⟩
 
 end RHRed.AHVRQuick

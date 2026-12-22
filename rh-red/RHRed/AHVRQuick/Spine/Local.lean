@@ -1,6 +1,7 @@
 import RHRed.AHVRQuick.Spine.Arithmetic
 import RHRed.AHVRQuick.Spine.Band
 import RHRed.LogThree
+import New.Data.AdmissibleData
 
 /-!
 A separate path to A09. The upper estimate on a finite band of signed
@@ -14,7 +15,7 @@ open Real Filter Parameters
 
 theorem small_values (P : Parameters) (t : ℝ) (ht : 0 < t) (A : ℝ) :
     ∃ y ≥ A, primeError P.d P.N₀ y < t := by
-  have polar := isPolar_primeError PrimeSevenModEight.mod_eight
+  have polar := isPolar_primeError (d := P.d) (M := P.N₀) PrimeSevenModEight.mod_eight
     (P.coprime_N₁_d 0).coprime_mul_right
   obtain ⟨T, W⟩ := eventually_atTop.1 (RHRed.coarseWindow polar polar)
   let v := max T (max A (1 - log t))
