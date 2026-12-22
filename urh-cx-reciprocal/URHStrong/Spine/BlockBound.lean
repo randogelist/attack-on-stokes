@@ -53,8 +53,9 @@ theorem interpolate {m h : ℕ} {mode : Bool} (v : Fin m → ℚ) (q : Fin (m-h)
     vecP v = factor mode h * vecP q := by
   have hinj : Function.Injective (fun j : Fin m => ((j.val : ℚ) : ℝ)) := by
     intro i j e
-    apply Fin.ext
-    exact_mod_cast e
+    change ((i.val : ℚ) : ℝ) = ((j.val : ℚ) : ℝ) at e
+    rw [Rat.cast_inj, Nat.cast_inj] at e
+    exact Fin.ext e
   apply Polynomial.eq_of_natDegree_lt_card_of_eval_eq _ _ hinj
   · intro i
     rw [vecP_rat, eval_mul, factor_at, vecP_rat, hv, Rat.cast_mul]
@@ -71,7 +72,8 @@ theorem interpolate {m h : ℕ} {mode : Bool} (v : Fin m → ℚ) (q : Fin (m-h)
 
 private theorem middle (m : ℕ) (p : ℝ[X]) :
     (p * p.reflect m).coeff m = ∑ i ∈ range (m+1), (p.coeff i)^2 := by
-  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ]
+  rw [coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+    (fun i j => p.coeff i * (p.reflect m).coeff j) m]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hi' : i ≤ m := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
   rw [coeff_reflect, revAt_le (Nat.sub_le m i), show m - (m-i) = i by omega, sq]
