@@ -54,3 +54,9 @@ globs = ["URHStrong.PartA", "URHStrong.main", "URHStrong.Stage03", "URHStrong.Sp
 name = "URHFive"
 roots = ["URHFive.main"]
 globs = ["URHFive.main", "URHFive.Spine.+"]
+
+# Opt-in joint RR–Herglotz E09 and E10 work target.
+[[lean_lib]]
+name = "RRHerglotzFrontier"
+roots = ["RRHerglotzFrontier.main"]
+globs = ["RRHerglotzFrontier.main", "RRHerglotzFrontier.Spine.+"]
