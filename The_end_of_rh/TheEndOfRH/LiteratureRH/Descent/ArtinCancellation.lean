@@ -16,8 +16,7 @@ theorem regroup {n : ℕ} (a v : Fin n → ℤ) (key : Fin n → Fin n)
     apply Finset.sum_congr rfl
     intro i _
     rw [Finset.sum_eq_single (key i)]
-    · simp only [if_pos rfl]
-      rw [← same i]
+    · rw [if_pos (rfl : key i = key i), ← same i]
     · intro j _ hj
       rw [if_neg (Ne.symm hj), zero_mul]
     · intro hn
