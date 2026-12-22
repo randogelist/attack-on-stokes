@@ -281,3 +281,12 @@ globs = [
 name = "SecondgenAHVRDifferentialAssumingE04"
 roots = []
 globs = ["PreLean.Spine.Admission.AHVRDifferential.AssumingE04"]
+
+# The three-hypothesis OZT theorem has its own opt-in target.
+[[lean_lib]]
+name = "OZTConditional"
+roots = []
+globs = [
+  "OZTConditional.Spine.Definitions",
+  "OZTConditional.main",
+]
