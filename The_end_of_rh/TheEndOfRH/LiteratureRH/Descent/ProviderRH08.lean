@@ -10,7 +10,7 @@ open CanonicalProviders
 theorem regular {f : ℂ → ℂ} (h : MeromorphicOn f Set.univ) (s : ℂ)
     (ho : 0 ≤ meromorphicOrderAt f s) :
     DifferentiableAt ℂ (toMeromorphicNFOn f Set.univ) s := by
-  have hn := meromorphicNFOn_toMeromorphicNFOn f Set.univ s (Set.mem_univ s)
+  have hn := meromorphicNFOn_toMeromorphicNFOn f Set.univ (Set.mem_univ s)
   apply AnalyticAt.differentiableAt
   apply hn.meromorphicOrderAt_nonneg_iff_analyticAt.mp
   rw [meromorphicOrderAt_congr (h.toMeromorphicNFOn_eq_self_on_nhdsNE (Set.mem_univ s))]
