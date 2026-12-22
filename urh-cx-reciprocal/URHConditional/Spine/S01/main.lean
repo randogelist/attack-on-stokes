@@ -1,3 +1,6 @@
+import URHConditional.Spine.S01.Spine.Arithmetic
+import URHConditional.Spine.S01.Spine.Places
+import URHConditional.Spine.S01.Spine.Growth
 import URHConditional.Spine.S01.Spine.Full
 import URHConditional.Spine.S01.Spine.Stability
 import URHConditional.Spine.S01.Spine.Descent
@@ -238,7 +241,7 @@ private theorem integer_test (c : Code) (m n : ℕ) :
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hw, hw]
+      simp only [hw]
       ring
     have hn := h w
     rw [eq] at hn
@@ -253,6 +256,118 @@ theorem integer_iff (P : Providers F) (size : ∀ x, (profile P x).Bounded) :
   rw [twice_iff P size]
   exact ⟨fun h x m hm hd => (integer_test _ m (2*m)).mp (h x m hm hd),
     fun h x m hm hd => (integer_test _ m (2*m)).mpr (h x m hm hd)⟩
+
+
+theorem fieldRow_bounded_of_places
+    (places : ∀ (K : Type) [Field K] [NumberField K], ∀ q : ℕ, 2 ≤ q →
+      primePlaces K q ≤ Module.finrank ℚ K)
+    (x : LiteralDedekindValue) :
+    (fieldRow x).Bounded := by
+  let w := Classical.choice (hasModel x)
+  letI : Field w.K := w.fieldInst
+  letI : NumberField w.K := w.numberInst
+  change (fieldData w.K).Bounded
+  exact ⟨Nat.succ_pos _, field_bound_of_places w.K (places w.K)⟩
+
+theorem LocalFactors.bounded (L : LocalFactors) (h : L.TraceBound) : L.profile.Bounded :=
+  ⟨Nat.succ_pos _, L.bound_of_trace h⟩
+
+theorem fieldRow_bounded (x : LiteralDedekindValue) :
+    (fieldRow x).Bounded :=
+  fieldRow_bounded_of_places primePlaces_le_finrank x
+
+/-- The arithmetic conditions for the abstract sectors can differ even
+between objects of one sector. None involves a marked zero. -/
+def LocalFactors.Admissible (L : LocalFactors) : Prop :=
+  L.Growth ∨ L.TraceBound ∨ L.profile.Bounded
+
+theorem LocalFactors.bounded_of_admissible (L : LocalFactors) (h : L.Admissible) :
+    L.profile.Bounded := by
+  rcases h with g | t | b
+  · exact ⟨Nat.succ_pos _, L.bound_of_growth g⟩
+  · exact L.bounded t
+  · exact b
+
+structure ArithmeticInputs (F : RHFamilyData) where
+  data : Providers F
+  grand : ∀ x, (data.grand x).Admissible
+  generalHecke : ∀ x, (data.generalHecke x).Admissible
+  finiteHecke : ∀ x, (data.finiteHecke x).Admissible
+  motivic : ∀ x, (data.motivic x).Admissible
+
+theorem ArithmeticInputs.sizes (A : ArithmeticInputs F) :
+    ∀ x, (profile A.data x).Bounded := by
+  rintro ⟨tag,x⟩
+  cases tag with
+  | original => exact character_bounded x
+  | grand => exact (A.data.grand x).bounded_of_admissible (A.grand x)
+  | generalHecke => exact (A.data.generalHecke x).bounded_of_admissible (A.generalHecke x)
+  | representedDedekind => exact fieldRow_bounded x
+  | literalDedekind => exact fieldRow_bounded x
+  | finiteHecke => exact (A.data.finiteHecke x).bounded_of_admissible (A.finiteHecke x)
+  | dirichlet => exact character_bounded x
+  | motivic => exact (A.data.motivic x).bounded_of_admissible (A.motivic x)
+
+theorem arithmetic_criterion (A : ArithmeticInputs F) :
+    PartA (C₀ A.data) ↔ ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m →
+      (profile A.data x).bound ≤ m → ∀ w : Fin m → ℤ,
+        0 ≤ block (profile A.data x).toCode (2*m) (fun i => (w i : ℚ)) :=
+  integer_iff A.data A.sizes
+
+theorem LocalFactors.bias_bound (L : LocalFactors) : L.profile.bound ≤ L.profile.bias := by
+  change L.degreeBound + 1 ≤ 32 * (L.degreeBound + L.conductor + L.archBound + 1)
+  omega
+
+theorem field_bias (x : LiteralDedekindValue) : (fieldRow x).bound ≤ (fieldRow x).bias := by
+  let w := Classical.choice (hasModel x)
+  letI : Field w.K := w.fieldInst
+  letI : NumberField w.K := w.numberInst
+  change Module.finrank ℚ w.K + 1 ≤ 32 * (Module.finrank ℚ w.K + (NumberField.discr w.K).natAbs + 1)
+  omega
+
+theorem character_bias (x : PrimitiveDirichletFactor) :
+    (character x).bound ≤ (character x).bias := by
+  change 1 ≤ 32 * (x.modulus + 2)
+  omega
+
+theorem bias_bound (P : Providers F) :
+    ∀ x, (profile P x).bound ≤ (profile P x).bias := by
+  rintro ⟨tag,x⟩
+  cases tag with
+  | original => exact character_bias x
+  | grand => exact (P.grand x).bias_bound
+  | generalHecke => exact (P.generalHecke x).bias_bound
+  | representedDedekind => exact field_bias x
+  | literalDedekind => exact field_bias x
+  | finiteHecke => exact (P.finiteHecke x).bias_bound
+  | dirichlet => exact character_bias x
+  | motivic => exact (P.motivic x).bias_bound
+
+/-- All vectors with pairwise nonnegative products pass at every n ≥ 2. -/
+theorem one_sign (P : Providers F) (x : (family F).Object)
+    (h : (profile P x).Bounded) {m n : ℕ} (hn : 2 ≤ n) (w : Fin m → ℤ)
+    (hw : ∀ i j, 0 ≤ w i * w j) :
+    0 ≤ block (profile P x).toCode n (fun i => (w i : ℚ)) := by
+  unfold block
+  refine Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => ?_
+  have hg := grid_pos ((profile P x).controlled h) (bias_bound P x) n i.val j.val hn
+  have hp : (0 : ℚ) ≤ (w i : ℚ) * (w j : ℚ) := by exact_mod_cast hw i j
+  rw [mul_right_comm]
+  exact mul_nonneg hp hg.le
+
+/-- All eight sectors. The only remaining directions have both signs. -/
+theorem mixed_sign_iff (P : Providers F) (size : ∀ x, (profile P x).Bounded) :
+    PartA (C₀ P) ↔ ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m →
+      (profile P x).bound ≤ m → ∀ w : Fin m → ℤ, (∃ i j, w i * w j < 0) →
+        0 ≤ block (profile P x).toCode (2*m) (fun i => (w i : ℚ)) := by
+  rw [integer_iff P size]
+  constructor
+  · exact fun h x m hm hd w _ => h x m hm hd w
+  · intro h x m hm hd w
+    by_cases hw : ∃ i j, w i * w j < 0
+    · exact h x m hm hd w hw
+    · exact one_sign P x (size x) (by omega : 2 ≤ 2*m) w
+        (fun i j => le_of_not_gt (fun hl => hw ⟨i,j,hl⟩))
 
 end Full
 end URHConditional.S01Core
@@ -270,3 +385,10 @@ end
 #print axioms URHConditional.S01Core.Full.signed_iff
 #print axioms URHConditional.S01Core.Full.twice_iff
 #print axioms URHConditional.S01Core.Full.integer_iff
+
+#print axioms URHConditional.S01Core.Full.fieldRow_bounded
+#print axioms URHConditional.S01Core.Full.ArithmeticInputs.sizes
+#print axioms URHConditional.S01Core.Full.arithmetic_criterion
+
+#print axioms URHConditional.S01Core.Full.one_sign
+#print axioms URHConditional.S01Core.Full.mixed_sign_iff
