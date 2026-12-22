@@ -12,7 +12,7 @@ def pole (D : Label) : ℤ := if D.χ = 1 then 1 else 0
 theorem order (D : Label) : HasOrder (fun x : ℝ => value D x) (pole D) := by
   letI := D.positive
   by_cases h : D.χ = 1
-  · have hp : pole D = 1 := if_pos h
+  · have hp : pole D = 1 := by simp [pole, h]
     rw [hp]
     refine ⟨LFunctionTrivChar₁ D.q 1, LFunctionTrivChar₁_apply_one_ne_zero _, ?_⟩
     have hc : ContinuousAt (LFunctionTrivChar₁ D.q) 1 :=
@@ -22,7 +22,7 @@ theorem order (D : Label) : HasOrder (fun x : ℝ => value D x) (pole D) := by
     have hn : (x : ℂ) ≠ 1 := fun e => hx (sub_eq_zero.mpr e)
     simp only [Function.comp_apply, LFunctionTrivChar₁, Function.update_of_ne hn,
       LFunctionTrivChar, value, h, dx, zpow_one]
-  · have hp : pole D = 0 := if_neg h
+  · have hp : pole D = 0 := by simp [pole, h]
     rw [hp]
     refine ⟨LFunction D.χ 1, LFunction_apply_one_ne_zero h, ?_⟩
     have hc : ContinuousAt (LFunction D.χ) 1 :=
@@ -59,6 +59,19 @@ theorem original (P : DedekindSignedProducts.Factors K) :
   filter_upwards [self_mem_nhdsWithin] with x hx
   exact P.agreement (x : ℂ) (by simpa using (show 1 < x from hx))
 
+theorem netSum (P : DedekindSignedProducts.Factors K) :
+    ∑ i, pole (P.D i) * ArtinDirichletProduct.net P.a P.key i = 1 := by
+  apply signed (K := K)
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  have he := (DedekindSignedProducts.continuation P).euler_agreement (x : ℂ)
+    (by simpa using (show 1 < x from hx))
+  refine he.symm.trans ?_
+  change (∏ i, value (P.D i) x ^ (ArtinDirichletProduct.net P.a P.key i).toNat) = _
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [← zpow_natCast, Int.toNat_of_nonneg (P.pos i)]
+
+#print axioms netSum
 #print axioms order
 #print axioms signed
 #print axioms active
