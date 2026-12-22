@@ -20,7 +20,7 @@ private theorem factor {r : Row} (hr : Regular r) {w : ℂ}
   have hnot : ¬ ∀ᶠ z in 𝓝 w, paired r z = 0 := by
     intro he
     have hc : IsPreconnected rightDomain :=
-      (Complex.convex_halfSpace_re_gt (1/2)).isPreconnected
+      (convex_halfSpace_re_gt (1/2)).isPreconnected
     have ht := ha.eqOn_zero_of_preconnected_of_eventuallyEq_zero hc hw he
     exact paired_ne hr (node_far 0) (ht (far_right (node_far 0)))
   have hw0 : paired r w = 0 := by simp [paired, hzero]

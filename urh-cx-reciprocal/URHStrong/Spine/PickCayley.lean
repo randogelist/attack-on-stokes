@@ -123,6 +123,7 @@ theorem solve_positive {x h : Fin (n+1) → ℝ} (hx : ∀ i, 0 < x i)
     refine ⟨fun s => lift (h 0) (g s), lift_diff _ hg hlt,
       fun s hs => lift_re ha (hlt s hs), ?_, ?_⟩
     · intro i
+      change lift (h 0) (g (point (x i))) = (h i : ℂ)
       rw [hv i]
       exact lift_value ha (J_nonneg hx hp i)
     · intro s hs

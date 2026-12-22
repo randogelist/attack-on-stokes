@@ -63,6 +63,7 @@ theorem solve (n : ℕ) : Solvable n := by
       refine ⟨fun s => psi (w 0) (g s), psi_diff ha hg hlt,
         fun s hs => (psi_disc ha (hlt s hs)).2.le, ?_⟩
       intro i
+      change psi (w 0) (g (point (x i))) = (w i : ℂ)
       rw [hv i]
       exact psi_value ha (K_bound hx hp i)
 
