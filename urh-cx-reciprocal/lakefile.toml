@@ -1,0 +1,26 @@
+name = "URHCXReciprocalCandidate"
+version = "0.1.0"
+defaultTargets = ["URHCXReciprocal"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "GRH"
+path = "../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+
+[[require]]
+name = "TheEndOfRH"
+path = "../The_end_of_rh"
+
+[[lean_lib]]
+name = "URHCXSpine"
+roots = ["URHCXSpine.main"]
+globs = ["URHCXSpine.main", "URHCXSpine.Spine.+"]
+
+[[lean_lib]]
+name = "URHCXReciprocal"
+roots = ["URHCXReciprocal.main"]
+globs = ["URHCXReciprocal.main", "URHCXReciprocal.Spine.+"]
