@@ -182,14 +182,14 @@ private theorem extra_error {c : Code} {D : ℕ} (h : Controlled c D)
     _ = _ := by field_simp <;> ring
 
 /-- All signed digit floors are included. No limit of the samples is assumed. -/
-theorem stable_samples {c : Code} {D : ℕ} (h : Controlled c D) (m n : ℕ)
-    (hm : 2 ≤ m) (hd : D ≤ m) (hn : 4*m ≤ n) (i : Fin m) :
+theorem stable_samples_twice {c : Code} {D : ℕ} (h : Controlled c D) (m n : ℕ)
+    (hm : 2 ≤ m) (hd : D ≤ m) (hn : 2*m ≤ n) (i : Fin m) :
     |sample c m i.val - sample c n i.val| ≤ 2 / (m : ℚ)^3 := by
   have hmn : m ≤ n := by omega
   have mp : 0 < m := by omega
   have mp' : (0 : ℚ) < m := by positivity
-  have hnq : 4 * (m : ℚ) ≤ n := by exact_mod_cast hn
-  have hn3 : 1 / (n : ℚ)^3 ≤ 1 / (4 * (m : ℚ))^3 :=
+  have hnq : 2 * (m : ℚ) ≤ n := by exact_mod_cast hn
+  have hn3 : 1 / (n : ℚ)^3 ≤ 1 / (2 * (m : ℚ))^3 :=
     one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ (by positivity) hnq 3)
   have dec : sample c m i.val - sample c n i.val =
       (sample c m i.val - rawSample c m i.val) +
@@ -209,6 +209,11 @@ theorem stable_samples {c : Code} {D : ℕ} (h : Controlled c D) (m n : ℕ)
   field_simp
   <;> norm_num
   <;> linarith [pow_pos mp' 3]
+
+theorem stable_samples {c : Code} {D : ℕ} (h : Controlled c D) (m n : ℕ)
+    (hm : 2 ≤ m) (hd : D ≤ m) (hn : 4*m ≤ n) (i : Fin m) :
+    |sample c m i.val - sample c n i.val| ≤ 2 / (m : ℚ)^3 :=
+  stable_samples_twice h m n hm hd (by omega) i
 
 end URHConditional.S01Core
 
