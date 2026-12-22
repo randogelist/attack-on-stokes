@@ -15,9 +15,9 @@ module can be checked separately. The original archive predates the fixes below.
 
 TOP10_ARITHMETIC count | 22 December 2026
 
-  7/10 endpoints built individually or in a complete target (A04–A10)
+  9/10 endpoints built individually or in a complete target (A02–A10)
   3/10 endpoints covered by a successful complete main target (A08–A10)
-  3/10 without a confirmed endpoint build (A01–A03)
+  1/10 without a confirmed endpoint build (A01)
   10/10 prepared and submitted
 
 Count a named endpoint once when its module builds. A helper module adds
@@ -36,13 +36,21 @@ Current requests for rh-red
   A08 uses the existing Twist.singletonSupply and its imported fit family.
   The separate route through AHVRSeven.A01 still requires the Attach check.
 
+  leaner-e-06  ahvrseven-a01-a07-e06-split-7cb296d75fa5
+  Source 7cb296d75fa5323dd15c94fe212e74bb3d23eae9
+  https://github.com/randogelist/test/actions/runs/51004579900
+  SUBMITTED. Scheduler validation observed. Native result pending.
+  The prime sums now have their own proof. Only prime_budgets and
+  A01_intrinsic use the increased limit of 12,000,000 heartbeats each.
+
+Native build evidence for rh-red, scoped to the listed source revisions
+
   leaner-e-06  ahvrseven-a01-a07-e06-coeff-9b15f58acd68
   Source 9b15f58acd681ecc1964c1081b6c449e7d2ac1f8
   https://github.com/randogelist/test/actions/runs/51002710797/job/157459544525
-  Build step in progress at observation. No terminal receipt available.
-  The correction passes the underlying coefficient explicitly to the valuation lemma.
-
-Native build evidence for rh-red, scoped to the listed source revisions
+  Attempt 1 finished with exit 1. Built A03 and A02. A01_intrinsic reached
+  the 4,000,000 heartbeat limit at whnf. A01 could not use that declaration.
+  The main target and its axiom reports did not run.
 
   leaner-e-06  ahvrseven-a01-a07-e06-0e10d00bf2b1
   Source 0e10d00bf2b12a5e61446feff91726bdd3c758eb
