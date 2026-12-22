@@ -157,6 +157,7 @@ theorem binom_factor (p q : ℤ) (n k : ℕ) (f : ℕ → ℚ)
       unfold binomQ
       rw [Finset.prod_range_succ, Nat.factorial_succ]
       push_cast
+      rw [div_mul_eq_div_div]
       ring
     rw [eq]
     exact affine _ _ ih _ _ i
@@ -452,7 +453,7 @@ theorem cm_recp (N : ℕ) {a : ℚ} (ha : 0 < a) : CM N (recp a) := by
         field_simp
         <;> ring
       rw [dif_succ, he]
-      exact (ih b hb).mul (ih (b+1) (by positivity)) k (by omega) i hi
+      exact (ih b hb).mul (ih (b+1) (by positivity)) k (by omega) i (by omega)
 
 theorem cm_geometric (N : ℕ) (r : ℚ) (h : 0 ≤ r) (h' : r ≤ 1) :
     CM N (fun n => r^n) := by
@@ -514,7 +515,7 @@ private theorem dif_recp (k i j : ℕ) :
 
 private theorem cm_recp_x (N k j : ℕ) :
     CM N (fun i => dif k (recp (5+(i:ℚ))) j) := by
-  have he : (fun i => dif k (recp (5+(i:ℚ))) j) =
+  have he : (fun i : ℕ => dif k (recp (5+(i:ℚ))) j) =
       dif k (recp (5+(j:ℚ))) := funext (fun i => dif_recp k i j)
   rw [he]
   intro l i hi
@@ -700,8 +701,8 @@ private theorem half_bound (L : Input) (m : ℕ) (i j : Fin m)
   rw [half_sub, half_add, half_mul, half_mul]
   refine le_trans (abs_sub _ _) ?_
   refine le_trans (add_le_add (abs_add_le _ _) hr) ?_
-  rw [abs_mul, abs_mul, abs_of_nonneg (Nat.cast_nonneg L.code.bias),
-    abs_of_nonneg (Nat.cast_nonneg L.code.pole)]
+  rw [abs_mul, abs_mul, abs_of_nonneg (Nat.cast_nonneg (α := ℚ) L.code.bias),
+    abs_of_nonneg (Nat.cast_nonneg (α := ℚ) L.code.pole)]
   refine le_trans (add_le_add (add_le_add hh' he') le_rfl) ?_
   change _ ≤ 3 * c * (workBound L m : ℚ) / 2
   unfold workBound
@@ -774,8 +775,9 @@ theorem interpolation_entry (L : Input) (m : ℕ) (he : eligible L m)
       (11+(i.val : ℚ)+(j.val : ℚ)) : ℚ) : ℝ) - (reconstructed L m i j : ℝ)| ≤
       1 / (100*(m : ℝ)^3) := by
   have h := DiffBound.interpolate_Q L m he hp hl hr i j
-  push_cast
-  exact_mod_cast h
+  have hr' := (Rat.cast_le (K := ℝ)).mpr h
+  push_cast at hr' ⊢
+  exact hr'
 
 end URHConditional.RRHerglotzFrontier
 end

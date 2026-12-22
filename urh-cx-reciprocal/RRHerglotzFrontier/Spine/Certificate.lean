@@ -242,6 +242,39 @@ private theorem rrWitness (hc : E09) (hb : GridBound) (L : Input) (m : ℕ)
   intro M hM
   exact ⟨(htail M hM).le, rejects L.code u M (by omega) (hneg M hM)⟩
 
+/-- The strict, quantitative forward implication from (C24). -/
+theorem score_margin (hc : E09) (hb : GridBound) (L : Input) (m M : ℕ)
+    (he : eligible L m) (hM : 2*m ≤ M) (hp : Pass L.code M)
+    (z : Node L m → ℚ) (hz : z ≠ 0) :
+    9 * (∑ i, (liftVec L m z i)^2) / (400*(m : ℚ)^2) < score L m z := by
+  let v := liftVec L m z
+  let x : Fin m → ℝ := fun i => (v i : ℝ)
+  have hx : x ≠ 0 := rrCastNe v (liftVec_ne_zero L m (hc L m he).2.2.2.2.1 z hz)
+  have hm0 : 0 < m := by unfold eligible at he; omega
+  have hmM : m ≤ M := by omega
+  have hpos : 0 ≤ quad (realGrid L.code M) m x := by
+    have hu : 0 ≤ (S01Core.block L.code M v : ℝ) :=
+      Rat.cast_nonneg.mpr (S01Core.block_nonneg hp hmM v)
+    simpa only [S01Core.block, quad, realGrid, x, Rat.cast_sum, Rat.cast_mul] using hu
+  have hr := rrRatio x (by omega : 0 < 2*m) hM
+  rw [show normSq x / (((2*m : ℕ) : ℝ)^2) =
+    1/4 * (normSq x / (m : ℝ)^2) by push_cast; ring] at hr
+  have hw := (abs_le.mp (rrWord hb L M m (le_trans he hmM) hmM x)).2
+  have heq := (abs_lt.mp (rrInputError hc L m he x hx)).2
+  rw [score_lift]
+  apply rrCastLt
+  have hs : (certEnergy L m v : ℝ) = approxQuad L m x + (tau m : ℝ) * normSq x := by
+    simp only [certEnergy, approxQuad, normSq, x, Rat.cast_add, Rat.cast_sum, Rat.cast_mul,
+      Rat.cast_pow]
+  have hl : ((9 * (∑ i, (v i)^2) / (400*(m : ℚ)^2) : ℚ) : ℝ) =
+      9/400 * (normSq x / (m : ℝ)^2) := by
+    unfold normSq x
+    push_cast
+    ring
+  change ((9 * (∑ i, (v i)^2) / (400*(m : ℚ)^2) : ℚ) : ℝ) < (certEnergy L m v : ℝ)
+  rw [hl, hs, rrTau]
+  linarith only [hpos, hw, hr, heq]
+
 /-- Assemble the four clauses of the frozen E10. -/
 theorem certificate (hc : E09) (hb : GridBound) : E10 := by
   intro L m he

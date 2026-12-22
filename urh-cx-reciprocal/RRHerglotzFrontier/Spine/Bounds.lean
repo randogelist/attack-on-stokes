@@ -24,7 +24,9 @@ private theorem rrSampleAbs (L : Input) (M i : ℕ) (he : eligible L M) :
   have hd' : (L.d : ℝ) ≤ M := by exact_mod_cast hd
   have hr : |(sample L.code M i : ℝ) - (rawSample L.code M i : ℝ)| ≤
       1 / (M : ℝ)^3 := by
-    exact_mod_cast raw_rounding L.code M i hm
+    have h := (Rat.cast_le (K := ℝ)).mpr (raw_rounding L.code M i hm)
+    push_cast at h
+    exact h
   have ha := raw_error L M i (by omega)
   have hc : (7 : ℝ)/320 + L.d/4 ≤ (53/200)*(M : ℝ) := by
     linarith only [hm', hd']

@@ -47,7 +47,7 @@ private theorem reciprocal_hasSum (k : ℕ) :
     exact sub_le_self _ (by dsimp [f]; positivity))
   have ht : Tendsto (fun n : ℕ => (n : ℝ) + 1 + k) atTop atTop :=
     tendsto_atTop_mono (f := fun n : ℕ => (n : ℝ))
-      (fun n => by dsimp; linarith [Nat.cast_nonneg (α := ℝ) k])
+      (fun n => by linarith [Nat.cast_nonneg (α := ℝ) k])
       tendsto_natCast_atTop_atTop
   have hz : Tendsto f atTop (𝓝 0) := by
     simpa only [f, one_div, Function.comp_def] using tendsto_inv_atTop_zero.comp ht
