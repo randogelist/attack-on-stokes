@@ -9,15 +9,15 @@ namespace URHConditional.S01Core.Full
 open SignStarts
 variable {F : TheEndOfRH.RHFamilyData}
 
-def Remaining (P : Providers F) : Prop :=
+def UncertifiedDirections (P : Providers F) : Prop :=
   ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m →
     (profile P x).bound ≤ m → ∀ w : Fin m → ℤ, (∃ i j, w i * w j < 0) →
       ¬ Certified (profile P x) (2*m) w →
       0 ≤ block (profile P x).toCode (2*m) (fun i => (w i : ℚ))
 
-theorem partATarget_iff_remaining (P : Providers F)
+theorem partATarget_iff_uncertified (P : Providers F)
     (size : ∀ x, (profile P x).Bounded) :
-    PartATarget P ↔ Remaining P := by
+    PartATarget P ↔ UncertifiedDirections P := by
   refine (mixed_sign_iff P size).trans ?_
   constructor
   · exact fun h x m hm hd w hw _ => h x m hm hd w hw
@@ -41,7 +41,7 @@ theorem partATarget_iff_fifth (P : Providers F)
   · intro h x m hm hd w hw _
     exact (mixed_sign_iff P size).mp h x m hm hd w hw
   · intro h
-    apply (partATarget_iff_remaining P size).mpr
+    apply (partATarget_iff_uncertified P size).mpr
     intro x m hm hd w hw hn
     refine h x m hm hd w hw ?_
     intro hs
@@ -67,7 +67,7 @@ theorem partATarget_iff_above_runs (P : Providers F)
   · intro h x m hm hd w hw _
     exact (mixed_sign_iff P size).mp h x m hm hd w hw
   · intro h
-    apply (partATarget_iff_remaining P size).mpr
+    apply (partATarget_iff_uncertified P size).mpr
     intro x m hm hd w hw hn
     exact h x m hm hd w hw (lt_of_not_ge fun hs =>
       hn (certified_of_runs (law m w) hs (funded x m hm hd)))

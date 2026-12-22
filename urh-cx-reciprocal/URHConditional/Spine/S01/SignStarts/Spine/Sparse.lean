@@ -299,12 +299,12 @@ theorem finite_bound (k : ℕ) (hk : k ≤ 10) (S : Finset (Fin m)) (v : Fin m �
       rw [Finset.prod_insert hj, mul_pow, mul_assoc, ← hw0]
       exact hw.trans (mul_le_mul_of_nonneg_left (ih w) (sq_nonneg _))
 
+/-- The Cauchy energy is the integral. The moment convention uses twice it. -/
 theorem from_support (v : Fin m → ℝ) (S : Finset (Fin m))
     (hS : ∀ i, v i ≠ 0 → i ∈ S) (k : ℕ) (hk : k ≤ 10) :
-    energy (pole S) ((k : ℝ)/2) v = realMoment v k := by
-  unfold energy realMoment
+    2 * energy (pole S) ((k : ℝ)/2) v = realMoment v k := by
+  simp only [energy, realMoment, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   by_cases hi : v i = 0
   · simp [hi]
@@ -313,10 +313,10 @@ theorem from_support (v : Fin m → ℝ) (S : Finset (Fin m))
   have hi' : -node i + (k : ℝ)/2 < 0 := by linarith [node_gt k hk i]
   have hj' : -node j + (k : ℝ)/2 < 0 := by linarith [node_gt k hk j]
   have he : -(-node i + (k : ℝ)/2) + -(-node j + (k : ℝ)/2) =
-      (11 - (k : ℝ) + (i.val : ℝ) + (j.val : ℝ))/2 := by unfold node; ring
+      11 - (k : ℝ) + (i.val : ℝ) + (j.val : ℝ) := by unfold node; ring
   simp only [pole, if_pos (hS i hi), if_pos (hS j hj), K, if_neg (not_lt.mpr hi'.le),
     if_neg (not_lt.mpr hj'.le), abs_of_neg hi', abs_of_neg hj', he]
-  simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
+  simp only [div_eq_mul_inv]
   ring
 
 end SparseAux
@@ -335,8 +335,9 @@ theorem sparseBound : SparseBound := by
   have h := SparseAux.finite_bound k hk S v
   have h0 := SparseAux.from_support v S hS 0 (by decide)
   rw [Nat.cast_zero, zero_div] at h0
-  rw [SparseAux.from_support v S hS k hk, h0, ← he] at h
-  exact h
+  rw [← SparseAux.from_support v S hS k hk, ← h0, he]
+  exact (mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 2)).trans_eq
+    (mul_left_comm _ _ _)
 
 end URHConditional.S01Core.SignStarts
 end
