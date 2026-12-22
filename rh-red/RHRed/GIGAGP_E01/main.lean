@@ -1,3 +1,5 @@
+import RHRed.GIGAGP_E01.Spine.Short
+import RHRed.GIGAGP_E01.Spine.TightLift
 import RHRed.GIGAGP_E01.Spine.CompactRows
 
 /-!

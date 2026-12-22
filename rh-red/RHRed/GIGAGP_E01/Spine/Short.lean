@@ -1,4 +1,4 @@
-import New.Endgame.LongForms
+import RHRed.GIGAGP_E01.Spine.Shared
 
 /-!
 GIGA_GP E01 · Short
@@ -15,12 +15,6 @@ section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 variable {P} (D : Data P)
 
-noncomputable def Data.gpIndexPower (nt p : ℕ) : ℕ :=
-  nt * ⌊D.allowedLoss p * finrank ℂ D.Column⌋₊
-
-noncomputable def Data.gpIndex (nt p : ℕ) : ℝ :=
-  (D.gpIndexPower nt p : ℝ) * log p
-
 lemma Data.gpIndex_le (nt p : ℕ) :
     D.gpIndex nt p ≤ nt * (finrank ℂ D.Column : ℝ) * (D.allowedLoss p * log p) := by
   have hn : 0 ≤ D.allowedLoss p * (finrank ℂ D.Column : ℝ) := by
@@ -29,10 +23,6 @@ lemma Data.gpIndex_le (nt p : ℕ) :
   rw [gpIndex, gpIndexPower, Nat.cast_mul]
   exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
     (Nat.floor_le hn) (Nat.cast_nonneg nt)) (log_natCast_nonneg p)).trans_eq (by ac_rfl)
-
-def Data.GPIndexLe {n} (y : Fin n → D.rows) (nt : ℕ) δ := let e := D.gpIndex nt; (∀ U, ∑ l ∈ U, e l ≤ δ) ∧
-  ∀ l [Fact l.Prime] (ι : PadicPlace l) ϑ, l.Coprime ϑ.levelNorm → ∃ u :
-  Matrix _ _ embValRing, (-e l).exp ≤ ‖ιₚ u.det‖ ∧ ∀ i, D.Θ ϑ (∑ k, u i k • y k) ∈ integralForms ι
 
 lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projectedPoincare ∧ (∃ S ⊆
   D.integralRamified, span ℂ S = ⊤ ∧ ∀ φ ∈ S, ∀ s σ, (D.Θ 1 (B s φ)).normSqAt σ ≤ exp (D.mainHeight
@@ -70,9 +60,6 @@ lemma Data.gp_short_forms_tight : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.
       Nat.cast_le.mpr (Nat.le_floor a.1)
     simp only [gpIndex, gpIndexPower, Nat.cast_mul]
     linarith [mul_le_mul_of_nonneg_right hfl (mul_nonneg (#t).cast_nonneg (log_natCast_nonneg l))]
-
-lemma Data.gp_short_cost_le : D.x ^ 99 + 5 * D.budget ≤ D.logB * D.budget :=
-  D.le_of_hasLogBound
 end
 
 -- New/Endgame/LongForms.lean L78–92
@@ -93,25 +80,4 @@ lemma Data.gp_family_tight {P} (D : Data P) : ∃ n, ∃ y : Fin n → _, Linear
   exact ⟨_, y, i, big, ⟨#t, _, mul_le_mul_of_nonneg_right ht (HasLogBound.pos D).le, index t _ y
     (Set.image2_subset_left hS <| hy ·)⟩, fun σ ↦ covolumeSq_le
     (have ⟨s, _, φ, h, e⟩ := hy ·; by simpa [e] using size φ h s σ)⟩
-end
-
--- New/Endgame/LongForms.lean L19–32, prior to the final coarse estimate.
-section
-open Finset LinearMap Real Submodule LevelPlaces.LevelForm
-variable {P} {D : Data P}
-
-/-- Keep the exact square cost. The single-lift theorem remains unchanged. -/
-lemma Data.gp_tight_volume_sq {θ} (o : D.IsFitFamily θ) : HeightLe (2 * D.rowDim *
-  (D.logB * D.budget - D.mainHeight + (D.m : ℝ)^2 * D.t * D.x^999))
-    fun ι ↦ D.𝔷 (1 : D.MFoldTwist) ^ 2 / D.𝔷 (θ ι) ^ 2 := by
-  -- `vol : 𝔷 ϑ = ‖c ϑ‖ ^ D ∏ⱼ λⱼ ϑ`
-  choose c const _ vol using D.volume_iota_eq_prod_liftVolume
-  -- each of the `m` lifts has height `D k (log b B₀ - 𝖴)`; `m k B₀ = budget` and `m k 𝖴 = h_main`
-  have lifts : HeightLe (D.rowDim * (D.logB * D.budget - D.mainHeight))
-      (∏ j ∈ Icc 1 D.m, fun ι ↦ D.liftVolume 1 j / D.liftVolume (θ ι) j) := (HeightLe.prod
-    fun j h ↦ by exact heightLe_liftVolume_ratio o ⟨j, mem_Icc.1 h⟩).mono
-    (by simp [mainHeight]; field_simp [(HasLogBound.pos D).ne']; rfl) fun _ ↦ le_rfl
-  exact ((lifts.pow 2).mul ((const θ o).pow D.rowDim)).mono
-    (by apply le_of_eq; push_cast; ring) fun ι ↦
-    (congrArg (‖ι.2 ·‖) (by simp [vol, mul_pow, div_pow, ← pow_mul]; ring)).le
 end
