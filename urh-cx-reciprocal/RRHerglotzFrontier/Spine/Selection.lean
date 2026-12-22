@@ -85,7 +85,8 @@ theorem chosen_card_bound (L : Input) (m : ℕ) :
     (i.val - nodeStart m l i.val, Nat.log 2 (3 + i.val))
   let t := (Finset.range (2*l)).product (Finset.range (1 + Nat.log 2 (m+2)))
   have ht : t.card = 2 * l * (1 + Nat.log 2 (m+2)) := by
-    simp only [t, Finset.card_product, Finset.card_range]
+    exact (Finset.card_product (Finset.range (2*l)) (Finset.range (1 + Nat.log 2 (m+2)))).trans
+      (by rw [Finset.card_range, Finset.card_range])
   refine le_trans ?_ ht.le
   apply Finset.card_le_card_of_injOn f
   · intro i hi
@@ -97,9 +98,8 @@ theorem chosen_card_bound (L : Input) (m : ℕ) :
       ⟨Finset.mem_range.mpr (show i.val - nodeStart m l i.val < 2*l by omega),
        Finset.mem_range.mpr (show Nat.log 2 (3 + i.val) < 1 + Nat.log 2 (m+2) by omega)⟩
   · intro i hi j hj hij
-    have lg : Nat.log 2 (3 + i.val) = Nat.log 2 (3 + j.val) := congrArg Prod.snd hij
-    have off : i.val - nodeStart m l i.val = j.val - nodeStart m l j.val :=
-      congrArg Prod.fst hij
+    dsimp only [f] at hij
+    obtain ⟨off, lg⟩ := Prod.mk.inj hij
     have eq : nodeStart m l i.val = nodeStart m l j.val := by
       unfold nodeStart middle spanLen «first» block
       rw [lg]

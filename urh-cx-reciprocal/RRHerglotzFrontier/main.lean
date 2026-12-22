@@ -1,28 +1,35 @@
-import RRHerglotzFrontier.Spine.Geometry
-import RRHerglotzFrontier.Spine.Lift
-import RRHerglotzFrontier.Spine.Control
+import RRHerglotzFrontier.Spine.Bounds
+import RRHerglotzFrontier.Spine.Compression
+import RRHerglotzFrontier.Spine.Interpolation
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
 noncomputable section
 namespace URHConditional.RRHerglotzFrontier
 
-/- Joint E09 + E10 work target. This first layer proves the selection
-and rational energy subgoals. The final estimates are separate obligations. -/
-theorem finite_layer (L : Input) (m : ℕ) (he : eligible L m) :
-    (chosen L m).card ≤ 2 * degreeCount L m * (1 + Nat.log 2 (m+2)) ∧
-    (∀ z : Node L m → ℚ, score L m z = certEnergy L m (liftVec L m z)) ∧
-    (Check L m → ∀ x : Fin m → ℝ, 0 ≤ approxQuad L m x + (tau m : ℝ) * normSq x) :=
-  ⟨(selection L m he).2.2.2.1, score_lift L m, cert_nonneg_real L m⟩
+/- Joint endpoints on the frozen row. No assumed accuracy inputs. -/
+theorem interpolation_accuracy : InterpolationAccuracy := by
+  intro L m he i j
+  obtain ⟨hp, hl, hr, _, hw⟩ := selection L m he
+  exact interpolation_entry L m he hp hl hr hw i j
 
-#print axioms selection
-#print axioms score_lift
-#print axioms cert_nonneg_real
-#print axioms controlled
-#print axioms raw_rounding
-#print axioms mixed_of_negative
-#print axioms rejects
-#print axioms finite_layer
+theorem e09 : E09 := compression prefix_error interpolation_accuracy
+
+theorem e10 : E10 := certificate e09 grid_bound
+
+theorem main : E09 ∧ E10 := ⟨e09, e10⟩
+
+theorem cofinal_iff (L : Input) : Late L ↔ LateCheck L := late_iff_lateCheck e10 L
+
+theorem pass_twice (L : Input) (m : ℕ) (he : eligible L m) (hp : Pass L.code (2*m)) :
+    ∀ n : ℕ, eligible L n → n ≤ m → Pass L.code n :=
+  pass_twice_implies_through e10 L m he hp
+
+#print axioms e09
+#print axioms e10
+#print axioms main
+#print axioms cofinal_iff
+#print axioms pass_twice
 
 end URHConditional.RRHerglotzFrontier
 end
