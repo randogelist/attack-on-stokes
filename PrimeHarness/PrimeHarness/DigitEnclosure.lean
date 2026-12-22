@@ -161,8 +161,8 @@ def enclosure {x : ℝ} (hp : 1 < p) (s : ℕ → Fin p)
     rw [hs] at hl he
     have hQ : 4 * M * d * d < p ^ precision p d M :=
       Nat.le_pow_clog hp (4 * M * d * d + 1)
-    simp only [Int.cast_natCast, Nat.cast_pow]
-    simpa only [Nat.cast_pow] using scaled_error a hQ (star_mem_open x) hl he
+    simpa only [Int.cast_natCast, Int.cast_pow, Nat.cast_pow] using
+      scaled_error a hQ (star_mem_open x) hl he
 
 /-- One base fixed before all levels. Each accepted exponent uses a finite prefix. -/
 theorem fixed_iff {x : ℝ} (hp : 1 < p) (s : ℕ → Fin p)
