@@ -1,0 +1,25 @@
+name = "URHZetaWord"
+version = "0.1.0"
+defaultTargets = ["ZetaWord"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "URHCXReciprocalCandidate"
+path = "../urh-cx-reciprocal"
+
+[[require]]
+name = "RHRedPrimeRoot"
+path = "../rh-red/prime-root"
+
+[[require]]
+name = "AHVRPNT"
+path = "../LeanCutout/CompilePackets/AHVRPNT"
+
+[[lean_lib]]
+name = "ZetaWord"
+roots = ["ZetaWord.main"]
+globs = ["ZetaWord.main", "ZetaWord.Spine.+"]
