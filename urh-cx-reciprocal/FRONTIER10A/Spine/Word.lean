@@ -104,8 +104,9 @@ theorem determinant (h : Solves G a b u v) (t : ℚ) :
   have e11 : (rows a b t * columns u v) 1 1 = t * ev a v := by
     simp [Matrix.mul_apply, rows, columns, ev, Finset.mul_sum, mul_assoc]
   rw [fac, Matrix.det_mul, Matrix.det_one_add_mul_comm, Matrix.det_fin_two]
+  refine congrArg (fun z : ℚ => G.det * z) ?_
   simp only [Matrix.add_apply, e00, e01, e10, e11, cross h]
-  simp [Matrix.one_apply, disc] <;> ring
+  simp [disc] <;> ring
 
 /-- Completing a square avoids square roots and real eigenvectors. -/
 theorem main (h : Solves G a b u v) (hp : StrictQ G) (hu : u ≠ 0) (t : ℚ) :

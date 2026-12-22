@@ -108,7 +108,7 @@ namespace C02
 
 /-- Apply with f the evaluation function of the selected integral polynomial. -/
 def rootCount (f : ℤ → ℤ) (p : ℕ) : ℕ :=
-  ((Finset.range p).filter fun u => f (u : ℤ) % (p : ℤ) = 0).card
+  ((Finset.range p).filter fun (u : ℕ) => f (u : ℤ) % (p : ℤ) = 0).card
 
 def primesBelow (N : ℕ) : Finset ℕ := (Finset.range N).filter Nat.Prime
 

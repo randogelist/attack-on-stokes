@@ -148,7 +148,8 @@ theorem step (c : Code) (h : 11 * (k - 1) < m) (v : Fin k → ℚ)
     congr 1
     by_cases hil : i = l
     · subst l
-      simp only [if_pos rfl, div_eq_mul_inv, inv_pow]
+      rw [if_pos (rfl : 11 * i.val = 11 * i.val), if_pos (rfl : i = i)]
+      simp only [div_eq_mul_inv, inv_pow]
       ring
     · have hne : 11 * i.val ≠ 11 * l.val := by
         intro he
