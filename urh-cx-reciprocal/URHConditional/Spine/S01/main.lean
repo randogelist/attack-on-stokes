@@ -26,7 +26,7 @@ theorem EulerData.rounding_bound (e : EulerData) (m a : ℕ) (hm : 0 < m) :
   push_cast
   change |(⌊(m : ℝ)^4 * e.coeff a⌋ : ℝ) / (m : ℝ)^4 - e.coeff a| ≤ 1 / (m : ℝ)^4
   have eq (z : ℝ) : z / (m : ℝ)^4 - e.coeff a = (z - (m : ℝ)^4 * e.coeff a) / (m : ℝ)^4 := by
-    field_simp <;> ring
+    field_simp
   rw [eq, abs_div, abs_of_pos hp]
   exact div_le_div_of_nonneg_right (abs_le.mpr ⟨by linarith, by linarith⟩) hp.le
 
@@ -170,6 +170,90 @@ theorem primitive_rows (P : Providers F)
     (downwardTagFamily literalDirichletFamily (actual F)) .dirichlet D
   exact (all_objects_iff P size).mp h x M
 
+/-- The arithmetic test may use a different n for each v. The sign of
+the block itself is unrestricted up to the displayed error. -/
+def SignedTest (P : Providers F) : Prop :=
+  ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m → (profile P x).bound ≤ m →
+    ∀ v : Fin m → ℚ, v ≠ 0 → ∃ n : ℕ, 2*m ≤ n ∧
+      0 ≤ block (profile P x).toCode n v + ((m : ℚ)⁻¹)^2 / 3 * ∑ i, (v i)^2
+
+theorem signed_iff (P : Providers F) (size : ∀ x, (profile P x).Bounded) :
+    PartA (C₀ P) ↔ SignedTest P := by
+  constructor
+  · intro h x m hm hd v _
+    obtain ⟨n, hn, hp⟩ := (all_objects_iff P size).mp h x (2*m)
+    refine ⟨n, hn, ?_⟩
+    exact add_nonneg (block_nonneg hp (by omega : m ≤ n) v)
+      (mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => sq_nonneg _))
+  · intro h
+    apply stage01_of_forms
+    intro x m hm hd v hv
+    obtain ⟨n, hn, hl⟩ := h x m hm hd v hv
+    exact signed_descent _ m n hm hn
+      (stable_samples_twice ((profile P x).controlled (size x)) m n hm hd hn) v hv hl
+
+/-- Alternatively the same size, twice the dimension, works for every v. -/
+theorem twice_iff (P : Providers F) (size : ∀ x, (profile P x).Bounded) :
+    PartA (C₀ P) ↔ ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m →
+      (profile P x).bound ≤ m → ∀ v : Fin m → ℚ, 0 ≤ block (profile P x).toCode (2*m) v := by
+  constructor
+  · intro h x m hm hd v
+    have hs : Strict (profile P x).toCode (2*m) :=
+      (stage01_iff P size).mp h x (2*m) (by omega)
+        (show (profile P x).bound ≤ 2*m by omega)
+    exact block_nonneg ((pass_iff_strict _ _).mpr hs) (by omega : m ≤ 2*m) v
+  · intro h
+    apply (signed_iff P size).mpr
+    intro x m hm hd v _
+    refine ⟨2*m, le_rfl, ?_⟩
+    exact add_nonneg (h x m hm hd v)
+      (mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => sq_nonneg _))
+
+private theorem clear_denominators {m : ℕ} (v : Fin m → ℚ) :
+    ∃ (d : ℚ) (w : Fin m → ℤ), 0 < d ∧ ∀ i, (w i : ℚ) = d * v i := by
+  let D := ∏ i : Fin m, (v i).den
+  have hp : 0 < D := Finset.prod_pos fun i _ => (v i).den_pos
+  have ex (i : Fin m) : ∃ w : ℤ, (w : ℚ) = (D : ℚ) * v i := by
+    let k := ∏ j ∈ Finset.univ.erase i, (v j).den
+    have hk : D = (v i).den * k :=
+      (Finset.mul_prod_erase Finset.univ (fun j => (v j).den) (Finset.mem_univ i)).symm
+    refine ⟨(k : ℤ) * (v i).num, ?_⟩
+    have pos : (0 : ℚ) < (v i).den := by exact_mod_cast (v i).den_pos
+    have he := (div_eq_iff pos.ne').mp (v i).num_div_den
+    rw [hk, Nat.cast_mul, Int.cast_mul, Int.cast_natCast, he]
+    ring
+  exact ⟨D, fun i => Classical.choose (ex i), by exact_mod_cast hp,
+    fun i => Classical.choose_spec (ex i)⟩
+
+private theorem integer_test (c : Code) (m n : ℕ) :
+    (∀ v : Fin m → ℚ, 0 ≤ block c n v) ↔
+    (∀ w : Fin m → ℤ, 0 ≤ block c n (fun i => (w i : ℚ))) := by
+  constructor
+  · exact fun h w => h (fun i => (w i : ℚ))
+  · intro h v
+    obtain ⟨d,w,hd,hw⟩ := clear_denominators v
+    have eq : block c n (fun i => (w i : ℚ)) = d^2 * block c n v := by
+      unfold block
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [hw, hw]
+      ring
+    have hn := h w
+    rw [eq] at hn
+    exact le_of_not_gt fun hneg => (not_lt_of_ge hn) (mul_neg_of_pos_of_neg (pow_pos hd 2) hneg)
+
+/-- A fixed-size arithmetic test, with no rational factorization or
+search for a larger dimension in the assertion. -/
+theorem integer_iff (P : Providers F) (size : ∀ x, (profile P x).Bounded) :
+    PartA (C₀ P) ↔ ∀ x : (family F).Object, ∀ m : ℕ, 2 ≤ m →
+      (profile P x).bound ≤ m → ∀ w : Fin m → ℤ,
+        0 ≤ block (profile P x).toCode (2*m) (fun i => (w i : ℚ)) := by
+  rw [twice_iff P size]
+  exact ⟨fun h x m hm hd => (integer_test _ m (2*m)).mp (h x m hm hd),
+    fun h x m hm hd => (integer_test _ m (2*m)).mpr (h x m hm hd)⟩
+
 end Full
 end URHConditional.S01Core
 end
@@ -182,3 +266,7 @@ end
 #print axioms URHConditional.S01Core.Full.primitive_rows
 #print axioms URHConditional.S01Core.Full.finite_failure_iff
 #print axioms URHConditional.S01Core.Full.stage01_of_forms
+
+#print axioms URHConditional.S01Core.Full.signed_iff
+#print axioms URHConditional.S01Core.Full.twice_iff
+#print axioms URHConditional.S01Core.Full.integer_iff
