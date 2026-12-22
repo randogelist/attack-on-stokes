@@ -7,7 +7,7 @@ namespace URHFive
 open URHConditional
 
 def biasPart (c : Code) (m i : ℕ) : ℚ :=
-  (m : ℚ)^4 * c.bias * harmonic (6+i)
+  (m : ℚ)^4 * c.bias * URHConditional.harmonic (6+i)
 
 def polePart (c : Code) (m i : ℕ) : ℚ :=
   (m : ℚ)^4 * c.pole / (5+(i : ℚ))

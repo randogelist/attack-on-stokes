@@ -20,7 +20,7 @@ theorem frozen_decomposition (c : Code) (m : ℕ) :
     Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
   by_cases h : i = j
   · subst j
-    simp only [frozen, grid, samples, K, Nat.cast_ofNat, if_pos rfl]
+    simp only [frozen, grid, samples, K, Nat.cast_ofNat, if_true]
     ring
   · have hn : i.val ≠ j.val := fun e => h (Fin.ext e)
     simp only [frozen, grid, samples, K, Nat.cast_ofNat, if_neg h, if_neg hn]
