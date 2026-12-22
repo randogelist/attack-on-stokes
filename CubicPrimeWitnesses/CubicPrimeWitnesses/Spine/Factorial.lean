@@ -231,10 +231,10 @@ private theorem valuation_bound (N p : ℕ) (hp : p.Prime) :
     _ = ∑ x ∈ t, ∑ n ∈ s with r n = x, v n :=
       (Finset.sum_fiberwise_of_maps_to hmap v).symm
     _ ≤ ∑ _x ∈ t, c := Finset.sum_le_sum (fun x _ => hfiber x)
-    _ = t.card * c := by rw [Finset.sum_const, nsmul_eq_mul]
+    _ = t.card * c := by rw [Finset.sum_const, Nat.nsmul_eq_mul]
     _ ≤ 6 * c := Nat.mul_le_mul_right c ht
     _ = _ := by
-      rw [Nat.factorization_pow, Finsupp.smul_apply, nsmul_eq_mul]
+      rw [Nat.factorization_pow, Finsupp.smul_apply, Nat.nsmul_eq_mul]
 
 theorem divides (N : ℕ) :
     blockProduct N ∣ (Nat.factorial (N-1) * blockLcm N)^6 := by
