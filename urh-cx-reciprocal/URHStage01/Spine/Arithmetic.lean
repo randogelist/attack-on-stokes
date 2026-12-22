@@ -84,7 +84,7 @@ theorem zeta_bound :
 theorem dirichlet_bound (D : PrimitiveDirichletFactor) :
     1 ≤ (dirichlet D).degree ∧
       ∀ n : ℕ, 2 ≤ n → |(dirichlet D).coeff n| ≤ ((dirichlet D).degree : ℝ) * n := by
-  letI : NeZero D.modulus := D.nonzero
+  let _ : NeZero D.modulus := D.nonzero
   refine ⟨le_rfl, ?_⟩
   intro n hn
   change |(D.character (n : ZMod D.modulus)).re * ArithmeticFunction.vonMangoldt n| ≤
@@ -111,7 +111,7 @@ private theorem floor_quotient (a b : ℤ) (hb : 0 < b) :
     ((a / b : ℤ) : ℝ) * b ≤ (a : ℝ) := by
   have he : a / b * b ≤ a := by
     rw [mul_comm]
-    have h := Int.emod_add_mul a b
+    have h := Int.emod_add_mul_ediv a b
     have hu := Int.emod_nonneg a hb.ne'
     exact (le_add_of_nonneg_left hu).trans h.le
   exact_mod_cast he
@@ -123,7 +123,7 @@ private theorem upper_step (x : Row) (hs : Size x) (m i k : ℕ) (hk : 1 ≤ k) 
   have h := floor_quotient (x.code.digit m (k+1))
     (((k+1 : ℕ) : ℤ)^(6+i)) (by positivity)
   have he : ((((k+1 : ℕ) : ℤ)^(6+i) : ℤ) : ℝ) =
-      ((k : ℝ)+1)^(6+i) := by push_cast <;> rfl
+      ((k : ℝ)+1)^(6+i) := by simp only [Int.cast_pow, Int.cast_natCast, Nat.cast_add, Nat.cast_one]
   rw [he] at h
   have ha := (abs_le.mp (hs.2 (k+1) (by omega))).2
   rw [Nat.cast_add, Nat.cast_one] at ha
@@ -142,7 +142,7 @@ private theorem upper_step (x : Row) (hs : Size x) (m i k : ℕ) (hk : 1 ≤ k) 
     _ = ((m : ℝ)^4 * x.degree) * (1 / ((k : ℝ)+1)^2) := by field_simp
     _ ≤ _ := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
-      field_simp <;> linarith
+      field_simp; linarith
 
 private theorem upper_sum (x : Row) (hs : Size x) (m i : ℕ) :
     (∑ r ∈ Finset.Icc 2 m, x.code.digit m r / (r : ℤ)^(6+i)) ≤
@@ -276,6 +276,7 @@ theorem block_of_integer_mixed (c : Code) (n d : ℕ)
     refine Finset.sum_congr rfl fun r _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
+    change (z r : ℚ) * grid c n r.val s.val * (z s : ℚ) = _
     rw [hz r, hz s]
     ring
   have h := hm z hmix
