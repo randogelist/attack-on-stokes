@@ -79,7 +79,7 @@ theorem criterion {r : Readout} (h : Reconstruct D r) :
     have hl := signed_limit D e h f
     rw [measure D e f] at hl
     have hn : 0 ≤ ∑' t, (mass D e t : ℝ) * f t :=
-      tsum_nonneg fun t => mul_nonneg (Int.cast_nonneg.mpr (hm t)) (hf t).1
+      tsum_nonneg fun t => mul_nonneg (by exact_mod_cast hm t) (hf t).1
     exact (hl.eventually (Ioi_mem_nhds (lt_of_lt_of_le (by norm_num : -(1:ℝ)/2 < 0) hn))).frequently
   · intro hp t
     obtain ⟨f,hb,hl⟩ := detect D e h t
