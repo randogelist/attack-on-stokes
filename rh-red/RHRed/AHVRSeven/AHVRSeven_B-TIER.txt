@@ -11,17 +11,52 @@ It contains no compiler, build cache or scheduler request.
 The independent entry point RHRed.AHVRSeven.main imports the seven bridges.
 The optional RHRed.AHVRSeven.Attach also imports RHRed.FitBudget and
 RHRed.AHVRQuick.Spine.Selection at the same revision. Each Spine.A0i
-module can be checked separately. No native run is claimed for this packet.
+module can be checked separately. The original archive predates the fixes below.
 
-Status at preparation
-  0/10 native passes recorded in this count
-  3/10 previously submitted as AHVRQuick on leaner-e-02, A08–A10
-  7/10 prepared here, A01–A07, no submission
-  10/10 have PreLean source
+TOP10_ARITHMETIC count | 22 December 2026
+
+  4/10 individual endpoint modules built on leaner-e-06 (A04, A05, A06, A07)
+  0/10 endpoints covered by a successful complete main target
+  6/10 without a confirmed endpoint build (A01–A03 and A08–A10)
+  10/10 prepared and submitted
+
+Count a named endpoint once when its module builds. A helper module adds
+nothing to the count. The complete-target count requires a matching FINISHED
+receipt with exit 0 for +RHRed.AHVRSeven.main:leanArts (A01–A07) or
++RHRed.AHVRQuick.main:leanArts (A08–A10). The optional attachment has its
+own check. Final certification and database admission remain separate.
+
+Current requests for rh-red
+
+  leaner-e-02  ahvrquick-a08-a10-e02-budget-ca97c038f239
+  Source ca97c038f2394ff8279c1b83fbed0664711ada47
+  https://github.com/randogelist/test/actions/runs/51002529383/job/157458951913
+  Scheduler acknowledged. Result pending. Restored the Parameters import and normalized the orbit budget.
+
+  leaner-e-06  ahvrseven-a01-a07-e06-coeff-9b15f58acd68
+  Source 9b15f58acd681ecc1964c1081b6c449e7d2ac1f8
+  https://github.com/randogelist/test/actions/runs/51002710797/job/157459544525
+  Scheduler acknowledged. Result pending. Passed the underlying coefficient explicitly to the valuation lemma.
+
+Native build evidence for rh-red, scoped to the listed source revisions
+
+  leaner-e-06  ahvrseven-a01-a07-e06-0e10d00bf2b1
+  Source 0e10d00bf2b12a5e61446feff91726bdd3c758eb
+  https://github.com/randogelist/test/actions/runs/51000335140/job/157451790392
+  Attempt 1 finished with exit 1. Built A04, A05 and A06. A07 failed on a cast.
+
+  leaner-e-06  ahvrseven-a01-a07-e06-cast-ed16d7651281
+  Source ed16d76512819f014ce29d3a49cf56b8aeb54d45
+  https://github.com/randogelist/test/actions/runs/51001015022/job/157454022737
+  Attempt 1 finished with exit 1. Built A07. A03 failed on the coefficient valuation rewrite.
+
+  leaner-e-02  ahvrquick-a08-a10-e02-inv-2d158cd98c35
+  Source 2d158cd98c3599dfe96771b6a2710945ada534bc
+  https://github.com/randogelist/test/actions/runs/51000908921/job/157453678860
+  Attempt 1 finished with exit 1. Built Arithmetic and Test. Local and Orbit failed.
 
 Earlier request ID  ahvrquick-a08-a10-e02-a73871796d01
 Earlier request revision  b2be91aeb2018eccbc11b83fa735d1452814b9ab
-That request covers the earlier sources only. It cannot verify this overlay.
 
 Entry points
 
@@ -174,7 +209,6 @@ contains the original choice of the common integer. This packet preserves
 that definition and relies on proof irrelevance for identical existential
 propositions. It does not assert an independent derivation of the seven
 geometric and arithmetic inputs from AHVRPNT. No reduction of the exponent
-27, global proof-size optimum, cached build or compilation result is claimed.
+27 or global proof-size optimum is claimed. Native results are recorded above.
 
-The entry points include axiom-report directives for a later authorized
-native check. No local Lean, Lake or kernel work was run.
+Both main targets include axiom reports. No local Lean, Lake or kernel work was run.
