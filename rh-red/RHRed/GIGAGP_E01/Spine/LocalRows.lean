@@ -53,8 +53,7 @@ lemma Data.gp_lattice_at {q : ℚ} {l : ℕ} [Fact l.Prime] [ι : PadicPlace l]
     (v : ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^
       (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℤ)) :
     ∃ r : ℕ, r ≤ ⌊D.allowedLoss l * finrank ℂ D.Column⌋₊ ∧
-      ∃ N : Submodule embValRing D.Column,
-        IndexDvd D.integralColumns N ((l : embValRing) ^ r) ∧
+      ∃ N, IndexDvd (Data.integralColumns (D := D) (p := l)) N ((l : embValRing) ^ r) ∧
         ∀ s (φ : D.ramifiedColumns), φ.1 ∈ N →
           D.Θ ϑ (((q : ℂ) • D.projectedPoincare) s φ) ∈ integralForms ι := by
   have hq := gp_scale_norm (l := l) (ι := ι) (q := q) (A := D.allowedLoss l)
