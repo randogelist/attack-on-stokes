@@ -1,0 +1,16 @@
+name = "CubicPrimeWitnesses"
+version = "0.1.0"
+defaultTargets = ["CubicPrimeWitnesses"]
+fixedToolchain = true
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "CubicPrimeWitnesses"
+roots = ["CubicPrimeWitnesses.main"]
+globs = ["CubicPrimeWitnesses.main", "CubicPrimeWitnesses.Spine.+"]
