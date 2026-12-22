@@ -27,7 +27,7 @@ theorem projected_eq (n : ℕ) : projected d M n = lambdaClass d M n := by
       (ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod M) n : ℂ) := by
     rw [ArithmeticFunction.vonMangoldt.residueClass_apply
       (isUnit_one : IsUnit (1 : ZMod M))]
-    simp only [inv_one, map_one, one_mul, twistTerm]
+    simp only [ZMod.inv_one M, map_one, one_mul, twistTerm]
   unfold projected
   simp only [hc, ← Complex.ofReal_mul, Complex.ofReal_re, lambdaClass]
 
