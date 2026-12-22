@@ -1,9 +1,10 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.AHVRPNTLink.Spine.Packets
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.AHVRPNTPrincipalZero
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.AHVRPNTCalibration
 
-/-! Conditional interface to eleven literature predicates. The reverse
-direction uses the URH component of RH22 and the separate regularity
-component RH08. No existence of the Artin model, extension, coverage
+/-! Conditional interface to eleven literature predicates. Extracting the two tests
+from the bundle uses the URH component of RH22 and the separate
+regularity component RH08. No existence of the Artin model, extension, coverage
 maps or field data is inferred by this equivalence. -/
 set_option autoImplicit false
 noncomputable section
@@ -29,6 +30,15 @@ structure Results (A : ArtinHolomorphyData) : Prop where
 variable {A : ArtinHolomorphyData} {B : NativeArtinMeromorphicFamily}
   {G : GlobalPLSIAdapter selectedFamilies.grand.nontrivialZero}
   {H : PrincipalAHVR} {s : ℂ}
+
+/-- Return the existing regularity provider directly from the signed
+moment test. The construction is independent of the choice of root. -/
+def artinProvider {F : RHFamilyData} (U : UniversalCompletedLFamily)
+    (D : Realization F A B) (P : BrauerGermFactorization allLevels B)
+    (hx : ∀ L, A.irreducibleNontrivial L → ∀ i,
+      Expansion (AHVRPNTOrders.factors D.readout P (D.index L) i))
+    (ht : AHVRPNTArtin.Pass D P moments) : ArtinRegularitySupply U A :=
+  ArtinProviders.ofEntire U ((artin D P hx).2.mpr ht)
 
 theorem results_iff (hf : Fields)
     (pkt : DedekindPackets.Packet selectedFamilies.finiteHecke riemannZeta s)
@@ -70,8 +80,11 @@ theorem main (hf : Fields)
   (results_iff hf pkt C D P hx).trans
     (and_congr (selected_urh_iff_xi C cover E ident dec T xi) Iff.rfl)
 
+#print axioms artinProvider
 #print axioms results_iff
 #print axioms main
+#print axioms AHVRPNTCalibration.principal
+#print axioms AHVRPNTCalibration.interchange
 #print axioms AHVRPNTPrincipalZero.selected
 #print axioms AHVRPNTTest.criterion
 #print axioms AHVRPNTArtin.both
