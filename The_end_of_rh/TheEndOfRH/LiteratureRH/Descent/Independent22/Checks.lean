@@ -158,7 +158,7 @@ theorem cover (F : RHFamilyData) : ZeroCover (root (altered F)) (root F) := by
 theorem badOrder_fails : ¬ CX_RH07 badOrder := by
   intro h
   have e := h.2 () (((1 : ℝ) / 4 : ℝ) : ℂ) (by norm_num [InCriticalStrip])
-    (by norm_num [badOrder])
+    (show (1 : ℤ) ≠ 0 from one_ne_zero)
   norm_num at e
 
 /-- Even with a nonempty Artin carrier, signed-order support cannot be
