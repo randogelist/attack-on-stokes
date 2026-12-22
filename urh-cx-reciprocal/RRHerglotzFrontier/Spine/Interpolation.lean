@@ -523,7 +523,7 @@ private theorem cm_recp_x (N k j : ℕ) :
     intro s t f
     induction s with
     | zero => rfl
-    | succ s ih => simp only [dif, ih, Nat.add_succ]
+    | succ s ih => exact congrArg df ih
   rw [eq]
   exact cm_recp (N+k) (by positivity : 0 < 5+(j:ℚ)) _ _ (by omega)
 
