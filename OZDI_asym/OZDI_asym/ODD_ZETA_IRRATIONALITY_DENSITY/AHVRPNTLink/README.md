@@ -34,8 +34,8 @@ number fields would require further work.
 ## A prime test with a half-unit margin
 
 Write the signed packet as primitive characters indexed by a finite set
-with integer exponents $e_i$. For a compactly supported continuous test
-$0\leq f\leq 1$, let $S_X(f)=\sum_i e_i R_i(X,f)$, where $R_i$ is the
+with integer exponents $e_i$. For a continuous test $f$ of compact support
+with $0\leq f\leq 1$, let $S_X(f)=\sum_i e_i R_i(X,f)$, where $R_i$ is the
 historical prime-power statistic or its prime-moment version. Both retain
 the completion corrections in the source package.
 
@@ -72,9 +72,9 @@ of the separate `ahvrpntUnconditional` axiom is needed.
 ## Dedekind and principal specializations
 
 [AHVRPNTDedekind](../AHVRPNTDedekind.lean) assigns signs $+1$ to the
-numerator and $-1$ to the denominator. The test is sufficient for the
-local order balance and is requested only for rows with a critical-line
-denominator zero. [Spine/Packets.lean](Spine/Packets.lean) uses the
+numerator and $-1$ to the denominator. In the combined theorem both the test and the local expansions are required
+only for rows with a critical-line denominator zero. This suffices for
+the local order balance. [Spine/Packets.lean](Spine/Packets.lean) uses the
 literal Dirichlet line theorem, Euler agreement, meromorphicity and the
 gamma equation to construct a continuation in this case. The older
 cofinal class-row and selected finite-Hecke routes remain available.
@@ -85,3 +85,13 @@ fixed window eventually sees prime moments above half that reading.
 [AHVRPNTPrincipalZero](../AHVRPNTPrincipalZero.lean) identifies a nonzero
 critical trace with existence of a marked critical-line zero at the same
 index. This says nothing about possible additional off-line zeros by itself.
+
+## Conductor-one check
+
+[AHVRPNTCalibration](../AHVRPNTCalibration.lean) treats any finite packet
+of principal primitive characters. The moment test holds exactly when
+the sum of the signed exponents is nonnegative. The positive principal
+reading ensures that at least one multiplicity is positive, which is
+needed for the converse. No nonprincipal expansion is required in this
+case. For other packets the sharp and moment tests can also be compared
+using the local expansions and the individual boundary prime estimates.
