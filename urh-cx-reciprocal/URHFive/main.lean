@@ -1,5 +1,5 @@
 import URHFive.Spine.Remainder
-import URHFive.Spine.Attach
+import URHFive.Spine.Check
 
 /-! The constructive endpoints E01–E05 for the unchanged arithmetic predicate.
 There is no assertion that the required positive witnesses occur cofinally. -/
@@ -18,6 +18,12 @@ theorem partA_iff_witness (C : ℕ → Code) :
     obtain ⟨m, hm, pos, hw⟩ := h r M
     exact ⟨m, hm, (pass_iff_witness (C r) m pos).mpr hw⟩
 
+theorem partA_iff_checked (C : ℕ → Code) :
+    PartA C ↔ ∀ r M : ℕ, ∃ m : ℕ, M ≤ m ∧
+      ∃ U : SQMat m, checkCertificate (C r) m U = true := by
+  unfold PartA CX_PICK
+  simp only [pass_iff_checkCertificate]
+
 end URHFive
 
 #print axioms URHFive.sample_remainder
@@ -30,4 +36,6 @@ end URHFive
 #print axioms URHFive.optimal_normal
 #print axioms URHFive.pass_iff_certificate
 #print axioms URHFive.pass_iff_witness
+#print axioms URHFive.pass_iff_checkCertificate
 #print axioms URHFive.partA_iff_witness
+#print axioms URHFive.partA_iff_checked
