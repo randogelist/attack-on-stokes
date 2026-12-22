@@ -73,8 +73,7 @@ variable {G : CompletedFamily}
 theorem completed (p : Registry22.Route selectedFamilies G) :
     CompletedCover selectedUniversal G := by
   cases p with
-  | finitePart h => exact ProductBridge.cover h
-      (canonicalFiniteHeckeCover literalDirichletFamily selectedFamilies)
+  | finitePart h => exact ProductBridge.cover h (canonicalFiniteHeckeCover literalDirichletFamily selectedFamilies)
   | generalPart h => exact ProductBridge.hecke selectedFamilies h
   | motivicPart h => exact ProductBridge.motivic selectedFamilies h
 
