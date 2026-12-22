@@ -43,6 +43,25 @@ with $0\leq f\leq 1$, let $S_X(f)=\sum_i e_i R_i(X,f)$, where $R_i$ is the
 historical prime-power statistic or its prime-moment version. Both retain
 the completion corrections in the source package.
 
+For $X\ge 2$ set $a_X=(\log X)^{-1/2}$ and $w=2+it$. The sharp version
+uses the prime powers up to $X$ and the same width. In the moment version $X$ sets the width
+$a_X$. Each moment is an absolutely convergent series at $w$,
+
+$$
+ M_{\chi,k}(w)=\sum_{n\ge1}\chi(n)\Lambda(n)(\log n)^k n^{-w}.
+$$
+
+With $C_\chi$ the package's `eulerCorrection`, the moment statistic is
+
+$$
+ R_\chi(X,f)=\frac{1}{\pi}\int_{\mathbb R} f(t)\,
+ \Re\sum_{k\ge0}\frac{(a_X-3/2)^k}{k!}
+ \left(C_\chi^{(k)}(w)-(-1)^k M_{\chi,k}(w)\right)\,dt .
+$$
+
+This distinction matters for computation. The moment theorem supplies
+no error bound for truncating either series at a finite index.
+
 Given reconstruction for the factors, [AHVRPNTTest.criterion](../AHVRPNTTest.lean)
 proves the equivalence
 
@@ -63,7 +82,7 @@ $\sum_t f(t)\sum_i e_i m_i(t)$. A negative signed order is at most $-1$.
 [AHVRPNTAtoms](../AHVRPNTAtoms.lean) constructs one compact test equal to
 one at that height and zero at every other contributing height in the
 packet. The limit for this test is at most $-1$, so eventually every
-cutoff fails the half-unit test. The opposite direction follows from
+larger value of $X$ fails the half-unit test. The opposite direction follows from
 nonnegativity of the limiting measure. No rate or joint limit is used.
 
 [AHVRPNTArtin](../AHVRPNTArtin.lean) provides both tests under the historical
