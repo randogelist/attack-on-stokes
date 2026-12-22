@@ -42,10 +42,10 @@ theorem persistent_deficit (D : Realization F A B) (P : BrauerGermFactorization 
   have hn := mt (packet D P h).2.mpr bad
   unfold Pass at hn
   obtain ⟨L, hn⟩ := not_forall.mp hn
-  obtain ⟨hL, hf⟩ := not_imp.mp hn
+  obtain ⟨hL, hf⟩ := Classical.not_imp.mp hn
   unfold Test at hf
   obtain ⟨f, hf⟩ := not_forall.mp hf
-  obtain ⟨hb, hbad⟩ := not_imp.mp hf
+  obtain ⟨hb, hbad⟩ := Classical.not_imp.mp hf
   exact ⟨L,hL,f,hb,(not_frequently.mp hbad).mono (fun _ hx => le_of_not_gt hx)⟩
 
 #print axioms packet
