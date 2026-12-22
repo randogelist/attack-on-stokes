@@ -1,0 +1,20 @@
+import TheEndOfRH.LiteratureRH.Descent.Spine.ProductBridge
+
+set_option autoImplicit false
+noncomputable section
+namespace TheEndOfRH.LiteratureRH.Descent.ProviderRH14
+open LanglandsAssembly
+
+variable {H : StripLFamily} {G : CompletedFamily} {U : UniversalCompletedLFamily}
+
+theorem provider (P : ProductBridge.Data H G) (C : ZeroCover H.marked U) :
+    CompletedCover U G :=
+  ProductBridge.cover P C
+
+theorem descent (P : ProductBridge.Data H G) (C : ZeroCover H.marked U)
+    (hu : UNIVERSAL_RH U) : CX_RH14 G :=
+  URH_to_CX_RH14 (provider P C) hu
+
+#print axioms provider
+#print axioms descent
+end TheEndOfRH.LiteratureRH.Descent.ProviderRH14
