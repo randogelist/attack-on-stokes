@@ -1,6 +1,6 @@
 # CX_CUT_UNCONDITIONAL
 
-[The frozen statement](CX_CUT_UNCONDITIONAL.lean) · [E05](CX_CUT_UNCONDITIONAL/E05.lean) · [E06](CX_CUT_UNCONDITIONAL/E06.lean) · [Arithmetic derivations](Arithmetic.md)
+[The frozen statement](CX_CUT_UNCONDITIONAL.lean) · [E05](CX_CUT_UNCONDITIONAL/E05.lean) · [E06](CX_CUT_UNCONDITIONAL/E06.lean) · [E07](CX_CUT_UNCONDITIONAL/E07.lean) · [Arithmetic derivations](Arithmetic.md)
 
 The first standalone work target is `+CX_CUT_UNCONDITIONAL.E05:leanArts` in package `CX_CUT_UNCONDITIONAL`. The theorem is `CutConstruction.CX_CUT_E05`. It asserts equality of the two registry sums for every index below 290 and every odd index. Its only package imports are the statement, the registry proof and the concrete definitions. The other six proofs and the combined reduction are outside the E05 build.
 
@@ -17,6 +17,16 @@ $$
 Since $P_j(0)=j$, the energy at zero is $k$. Cauchy–Schwarz gives $P_k(x)^2\le k^2e^x$ for $x\ge0$. At $x=13\log n$ this cancels the factor $\sqrt n/n^7$ from the normalized Euler coefficient. Each remaining term is at most $k\log n\le k^2$ in absolute value. The number of retained indices is at most $(49/30)^k$, since $3^4\,30^9\le49^9$.
 
 Including the pole correction gives a bound of $(13k^2+4)(49/30)^k\le22000(49/30)^k$ for a normalized row. For each of the 41 cofactors, the Lean proof uses the integer comparison $44000\,49^k<(724k)^3 30^k$. Each difference contributes at most $m^3$. The independent script `checks/E06.cjs` checks the same constants.
+
+## Standalone E07 argument
+
+The work target `+CX_CUT_UNCONDITIONAL.E07:leanArts` checks `CutConstruction.CX_CUT_E07`. It keeps all coefficients, the strict prime cutoff and the full range $k\ge100$ of the frozen statement. It uses no project conjecture. Native verification is tracked by request and source revision.
+
+For $L=\log p$, write $g(z)=\exp(-13Lz/(1-z))$, $s=7+13z/(1-z)$ and $T=(1-z)/z$. On the circle of radius $6/7$, expand $z^{-k}=(1+T)^k$. Integrating the derivatives of $T^{j+1}g$ evaluates the resulting finite sum as the Laguerre polynomial. Integrating the derivative of $-42Lg/(kz^k)$ turns the filtered coefficient into the contour integral of $Ls(s-1)g/z^{k+1}$.
+
+The angular bound uses $d=\Re(s)-1$. For $d\le3$ the amplitude $|s(s-1)|$ is at most $(883/20)|d'|$. On the remaining arc $L|s(s-1)|e^{-Ld}\le1/10$ for $L\ge4$. The variation of $e^{-Ld}$ on the two semicircles is at most two, giving a mean bounded by $71/5$. The normalization contributes $13/42$, so the resulting constant is below $22/5$.
+
+The arithmetic proof counts roots over the prime field and bounds the weighted Mangoldt sum by comparing factorials. Finite partial summation gives the reciprocal-prime estimate with correction $3/(2\log k)$. The largest retained index has logarithm at most $k/2$ for these orders. The file `checks/E07.cjs` checks the rational constants independently.
 
 ## Original reductions
 
