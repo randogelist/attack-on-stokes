@@ -257,8 +257,174 @@ theorem grid_pos {c : Code} {D : ℕ} (h : Controlled c D) (hb : D ≤ c.bias)
     (div_pos (add_pos (sample_pos h hb n i hn) (sample_pos h hb n j hn)) (by positivity)) ?_
   split <;> positivity
 
+
+private theorem partial_decay {c : Code} {D : ℕ} (h : Controlled c D)
+    (n i : ℕ) (hn : 2 ≤ n) : |partialQ c n i n| ≤ (D : ℚ) / 2 / (2 : ℚ)^i := by
+  have cum (k : ℕ) (hk : 1 ≤ k) (hkn : k ≤ n) :
+      |partialQ c n i k| ≤ ((D : ℚ)/2) * (1 - 1/(k : ℚ)^4) / 2^i := by
+    induction k, hk using Nat.le_induction with
+    | base =>
+      unfold partialQ
+      rw [Finset.Icc_eq_empty (by decide : ¬ (2 : ℕ) ≤ 1), Finset.sum_empty]
+      norm_num
+    | succ k hmk ih =>
+      have he : Finset.Icc 2 (k+1) = insert (k+1) (Finset.Icc 2 k) := by
+        ext t
+        simp only [Finset.mem_insert, Finset.mem_Icc]
+        omega
+      have hh : partialQ c n i (k+1) =
+          digitQ c n (k+1) / ((k : ℚ)+1)^(6+i) + partialQ c n i k := by
+        unfold partialQ
+        rw [he, Finset.sum_insert (by simp), Nat.cast_add, Nat.cast_one]
+      have hp : (2 : ℚ) ≤ (k : ℚ)+1 := by
+        exact_mod_cast (show 2 ≤ k+1 by omega)
+      have dec : |digitQ c n (k+1) / ((k : ℚ)+1)^(6+i)| ≤
+          ((D : ℚ)/2) * (1/(k : ℚ)^4 - 1/((k : ℚ)+1)^4) / 2^i := by
+        rw [pow_add, ← div_div, abs_div, abs_of_pos (by positivity : 0 < ((k : ℚ)+1)^i)]
+        have hh0 := extra_term h n 0 k hmk hkn
+        exact (div_le_div_of_nonneg_left (abs_nonneg _) (by positivity : (0 : ℚ) < 2^i)
+          (pow_le_pow_left₀ (by norm_num) hp i)).trans
+            (div_le_div_of_nonneg_right hh0 (by positivity))
+      rw [hh, Nat.cast_add, Nat.cast_one]
+      refine (abs_add_le _ _).trans ((add_le_add dec (ih (by omega))).trans ?_)
+      exact le_of_eq (by ring)
+  refine (cum n (by omega) le_rfl).trans ?_
+  exact div_le_div_of_nonneg_right
+    (mul_le_of_le_one_right (by positivity) (sub_le_self _ (by positivity))) (by positivity)
+
+
+private theorem harmonic_add_one (k : ℕ) :
+    harmonic (k+1) = 1 / ((k : ℚ)+1) + harmonic k := by
+  have he : Finset.Icc 1 (k+1) = insert (k+1) (Finset.Icc 1 k) := by
+    ext t
+    simp only [Finset.mem_insert, Finset.mem_Icc]
+    omega
+  unfold harmonic
+  rw [he, Finset.sum_insert (by simp), Nat.cast_add, Nat.cast_one]
+
+private theorem harmonic_four_le (i : ℕ) :
+    (25 : ℚ) / 12 ≤ harmonic (6+i) := by
+  have h0 : harmonic 0 = 0 := by
+    unfold harmonic
+    rw [Finset.Icc_eq_empty (by decide : ¬ (1 : ℕ) ≤ 0), Finset.sum_empty]
+  have h4 : harmonic 4 = (25 : ℚ) / 12 := by
+    change harmonic ((((0+1)+1)+1)+1) = (25 : ℚ) / 12
+    rw [harmonic_add_one, harmonic_add_one, harmonic_add_one, harmonic_add_one, h0]
+    norm_num
+  rw [← h4]
+  unfold harmonic
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · intro j hj
+    exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hj).1,
+      le_trans (Finset.mem_Icc.mp hj).2 (by omega)⟩
+  · intros
+    positivity
+
+private theorem scale_index (i : ℕ) : (i : ℚ)+7 ≤ 7 * (2 : ℚ)^i := by
+  induction i with
+  | zero => norm_num
+  | succ i ih =>
+    rw [Nat.cast_succ, pow_succ]
+    linarith [show (0 : ℚ) ≤ i by positivity]
+
+private theorem sample_envelope {c : Code} {D : ℕ} (h : Controlled c D)
+    (n i j : ℕ) (hn : 2 ≤ n) (hij : i ≤ j) (hscale : (i : ℚ)+7 ≤ (n : ℚ)^3) :
+    |(sample c n j - ((c.bias : ℚ) * harmonic (6+j) + (c.pole : ℚ)/(5+(j : ℚ)))) *
+      ((i : ℚ)+7)| ≤ 5 * (D : ℚ) := by
+  have hD : (1 : ℚ) ≤ D := by exact_mod_cast h.positive
+  have hw : (0 : ℚ) < (i : ℚ)+7 := by positivity
+  have hp : (0 : ℚ) < (2 : ℚ)^j := by positivity
+  have hq : (i : ℚ)+7 ≤ 7 * (2 : ℚ)^j :=
+    (scale_index i).trans (mul_le_mul_of_nonneg_left
+      (pow_le_pow_right₀ (by norm_num) hij) (by norm_num))
+  have hs : |partialQ c n j n| * ((i : ℚ)+7) ≤ 4 * (D : ℚ) := by
+    calc
+      _ ≤ ((D : ℚ)/2/(2 : ℚ)^j) * (7 * (2 : ℚ)^j) :=
+        mul_le_mul (partial_decay h n j hn) hq hw.le (by positivity)
+      _ = 7 * ((D : ℚ)/2) := by field_simp <;> ring
+      _ ≤ _ := by linarith
+  have hr : |sample c n j - rawSample c n j| * ((i : ℚ)+7) ≤ (D : ℚ) := by
+    have hnp : (0 : ℚ) < n := by exact_mod_cast (show 0 < n by omega)
+    calc
+      _ ≤ (1 / (n : ℚ)^3) * (n : ℚ)^3 :=
+        mul_le_mul (rounding c n j hn) hscale hw.le (by positivity)
+      _ = 1 := div_mul_cancel₀ _ (pow_pos hnp 3).ne'
+      _ ≤ _ := hD
+  rw [← abs_of_pos hw, ← abs_mul] at hs hr
+  have hs' := abs_le.mp hs
+  have hr' := abs_le.mp hr
+  unfold rawSample at hr'
+  rw [abs_le]
+  constructor <;> linarith only [hs'.1, hs'.2, hr'.1, hr'.2]
+
+/-- At twice the dimension both the sample and the reciprocal-weighted
+diagonal ratio are ordered. All estimates are rational. -/
+theorem sample_step {c : Code} {D : ℕ} (h : Controlled c D)
+    (hb : 32*D ≤ c.bias) (hp : c.pole ≤ c.bias)
+    (m : ℕ) (hm : 2 ≤ m) (i : ℕ) (hi : i+1 < m) :
+    sample c (2*m) i ≤ sample c (2*m) (i+1) ∧
+    (11+2*(i:ℚ)) * sample c (2*m) (i+1) ≤
+      (11+2*((i:ℚ)+1)) * sample c (2*m) i := by
+  have hD : (1 : ℚ) ≤ D := by exact_mod_cast h.positive
+  have hbq : 32 * (D : ℚ) ≤ c.bias := by exact_mod_cast hb
+  have hpq : (c.pole : ℚ) ≤ c.bias := by exact_mod_cast hp
+  have hn : 2 ≤ 2*m := by omega
+  have hiq : (0 : ℚ) ≤ i := by positivity
+  have hw : (0 : ℚ) < (i : ℚ)+7 := by positivity
+  have hscale : (i : ℚ)+7 ≤ ((↑(2*m) : ℚ))^3 := by
+    have h1 : (i : ℚ)+7 ≤ 4 * (↑(2*m) : ℚ) := by
+      exact_mod_cast (show i + 7 ≤ 4 * (2*m) by omega)
+    have h2 : (2 : ℚ) ≤ ↑(2*m) := by exact_mod_cast hn
+    have h3 : (4 : ℚ) ≤ (↑(2*m) : ℚ)^2 := by
+      exact (by norm_num : (4 : ℚ) ≤ 2^2).trans (pow_le_pow_left₀ (by norm_num) h2 2)
+    rw [pow_succ]
+    exact h1.trans (mul_le_mul_of_nonneg_right h3 (by positivity))
+  have he := abs_le.mp (sample_envelope h (2*m) i i hn le_rfl hscale)
+  have he' := abs_le.mp (sample_envelope h (2*m) i (i+1) hn (by omega) hscale)
+  have hbase : 2 * (c.bias : ℚ) ≤ sample c (2*m) i := by
+    have hh := mul_le_mul_of_nonneg_left (harmonic_four_le i)
+      (show 0 ≤ (c.bias : ℚ) by positivity)
+    have ht : 0 ≤ (c.pole : ℚ)/(5+(i : ℚ)) := by positivity
+    have hneg : -(D : ℚ) ≤ sample c (2*m) i -
+        ((c.bias : ℚ) * harmonic (6+i) + (c.pole : ℚ)/(5+(i : ℚ))) := by
+      apply le_of_mul_le_mul_right _ hw
+      linarith only [he.1, mul_nonneg (show (0 : ℚ) ≤ D by positivity) hiq, hD]
+    linarith only [hneg, hh, ht, hbq, hD]
+  have hrec : harmonic (6+(i+1)) = 1/((i : ℚ)+7) + harmonic (6+i) := by
+    rw [← Nat.add_assoc, harmonic_add_one]
+    rw [show (↑(6+i) : ℚ)+1 = (i : ℚ)+7 by push_cast; ring]
+  have hshift : (5 : ℚ) + (↑(i+1) : ℚ) = 6 + (i : ℚ) := by push_cast; ring
+  rw [hrec, hshift] at he'
+  have hdiff : ((c.pole : ℚ)/(5+(i : ℚ)) - (c.pole : ℚ)/(6+(i : ℚ))) *
+      ((i : ℚ)+7) = (c.pole : ℚ) * ((i : ℚ)+7) / ((5+(i : ℚ))*(6+(i : ℚ))) := by
+    field_simp <;> ring
+  have hpol : 0 ≤ ((c.pole : ℚ)/(5+(i : ℚ)) - (c.pole : ℚ)/(6+(i : ℚ))) *
+      ((i : ℚ)+7) ∧
+      ((c.pole : ℚ)/(5+(i : ℚ)) - (c.pole : ℚ)/(6+(i : ℚ))) * ((i : ℚ)+7) ≤
+        (c.bias : ℚ)/4 := by
+    rw [hdiff]
+    refine ⟨by positivity, ?_⟩
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    have hv : 4 * ((i : ℚ)+7) ≤ (5+(i : ℚ)) * (6+(i : ℚ)) := by
+      nlinarith only [hiq, sq_nonneg (i : ℚ)]
+    linarith only [mul_le_mul_of_nonneg_right hpq hw.le,
+      mul_le_mul_of_nonneg_left hv (show 0 ≤ (c.bias : ℚ) by positivity)]
+  have heq : (c.bias : ℚ) * (1/((i : ℚ)+7)) * ((i : ℚ)+7) = (c.bias : ℚ) := by
+    rw [mul_assoc, div_mul_cancel₀ _ hw.ne', mul_one]
+  have hd : 0 ≤ sample c (2*m) (i+1) - sample c (2*m) i := by
+    apply le_of_mul_le_mul_right _ hw
+    rw [zero_mul]
+    linarith only [he.2, he'.1, hpol.2, hbq, hD, heq]
+  have hu : (sample c (2*m) (i+1) - sample c (2*m) i) * ((i : ℚ)+7) ≤
+      2 * (c.bias : ℚ) := by
+    linarith only [he.1, he'.2, hpol.1, hbq, hD, heq]
+  exact ⟨sub_nonneg.mp hd, by linarith only [hu, hd, hbase]⟩
+
+
 end URHConditional.S01Core
 
 #print axioms URHConditional.S01Core.stable_samples
 
 #print axioms URHConditional.S01Core.grid_pos
+
+#print axioms URHConditional.S01Core.sample_step
