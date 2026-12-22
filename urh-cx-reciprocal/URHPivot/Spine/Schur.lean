@@ -92,11 +92,11 @@ theorem ldl_of_step {a : MatQ (n+1)} (hs : SymmQ a) (hp : 0 < a 0 0)
     | succ i => exact hl i
   · intro i j
     cases j using Fin.cases with
-    | zero => intro hij; omega
+    | zero => exact fun hij => False.elim (Nat.not_lt_zero i.val hij)
     | succ j =>
       cases i using Fin.cases with
       | zero => exact fun _ => m0s j
-      | succ i => exact fun hij => hu i j (by omega)
+      | succ i => exact fun hij => hu i j (Nat.lt_of_succ_lt_succ hij)
   · intro k
     cases k using Fin.cases with
     | zero => exact hp

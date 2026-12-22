@@ -47,10 +47,10 @@ private theorem lower_inj {n : ℕ} (L : MatQ n)
     let y : Fin n → ℚ := fun i => v i.succ
     have hy : y = 0 := by
       refine ih T (fun i => hl i.succ)
-        (fun i j hij => hu i.succ j.succ (by omega)) y ?_
+        (fun i j hij => hu i.succ j.succ (Nat.succ_lt_succ hij)) y ?_
       intro j
       have hh := h j.succ
-      rw [Fin.sum_univ_succ, hu 0 j.succ (by omega), mul_zero, zero_add] at hh
+      rw [Fin.sum_univ_succ, hu 0 j.succ (Nat.succ_pos j.val), mul_zero, zero_add] at hh
       exact hh
     have ht (i : Fin n) : v i.succ = 0 := congrFun hy i
     have hz := h 0
