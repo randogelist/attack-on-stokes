@@ -134,6 +134,28 @@ end Family
 
 open Multiset
 
+-- These finite sums depend only on D and the prime set. Check them outside
+-- the row and twist construction so they have a separate elaboration budget.
+set_option maxHeartbeats 12000000 in
+private theorem prime_budgets {P} (D : Data P) (T : Finset ℕ) (hT : ∀ l ∈ T, Nat.Prime l) :
+    (∑ l ∈ T, rowBudget D l * log l ≤ D.B₀) ∧
+    (∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999) := by
+  have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by grw [log_of_nat_eq_posLog,
+    log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ subset_union_right,
+    ← T.subset_union_left] <;> simp_all [Nat.factorization_def]
+  push_cast [rowBudget, _root_.loss, lambdaLoss, crudeUnit, add_mul, @mul_assoc ℝ,
+    sum_add_distrib, ← mul_sum]
+  grw [L, sum_le_sum fun _ _ ↦ by grw [mul_comm, log_le_self (by simp)], sum_le_hasSum _ (by simp)
+    (hasSum_coe_mul_geometric_of_norm_lt_one (by bound)), L, (A07
+    ..).choose_spec.2.1, classNumber_le, L, L, prod_le_prod' (by simp; tauto), prod_const,
+    Nat.card_Ioc, tsub_tsub_le_tsub_add, add_tsub_cancel_left]
+  push_cast [↓log_of_nat_eq_posLog, sub_half, Nat.cast_natAbs, abs_discr_eq_rootDiscr_pow,
+    finrank_eq_two_mul_card_infinitePlace]
+  all_goals try exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
+  exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
+    D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
+
+set_option maxHeartbeats 12000000 in
 /-- A01 with the arbitrary denominator budgets eliminated. -/
 theorem A01_intrinsic {P} (D : Data P) : ∃ θ, IntrinsicFit D θ := by
   choose R' F' using fun {ℓ} {_ : ThePrime ℓ} {ι : PadicIso ℓ} (p : {p : D.Pair × D.LiftIndex //
@@ -149,23 +171,7 @@ theorem A01_intrinsic {P} (D : Data P) : ∃ θ, IntrinsicFit D θ := by
   choose τ H using fun κ : PrimePadicIso ↦ @A06 _ D κ.1 ⟨⟩ ⟨κ.2⟩ _ _
     (·.getRight?.map 0 |> @RowBlockIndex _ 1) _
     (Sum.rec _ _) (Sum.rec (⟨_, F · |>.1⟩) (⟨_, F' · |>.1⟩)) ⌊D.r * rowBudget D κ.1⌋₊.succ
-  choose s s' using fun T (hT : ∀ l ∈ T, Nat.Prime l) ↦ show ∑ l ∈ T, rowBudget D l * log l ≤ D.B₀ ∧
-      ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 by -- the budgets, summed over the primes
-    clear * - hT
-    have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by grw [log_of_nat_eq_posLog,
-      log_nat_eq_sum_factorization, Finsupp.sum_of_support_subset _ subset_union_right,
-      ← T.subset_union_left] <;> simp_all [Nat.factorization_def]
-    push_cast [rowBudget, _root_.loss, lambdaLoss, crudeUnit, add_mul, @mul_assoc ℝ,
-      sum_add_distrib, ← mul_sum]
-    grw [L, sum_le_sum fun _ _ ↦ by grw [mul_comm, log_le_self (by simp)], sum_le_hasSum _ (by simp)
-      (hasSum_coe_mul_geometric_of_norm_lt_one (by bound)), L, (A07
-      ..).choose_spec.2.1, classNumber_le, L, L, prod_le_prod' (by simp; tauto), prod_const,
-      Nat.card_Ioc, tsub_tsub_le_tsub_add, add_tsub_cancel_left]
-    push_cast [↓log_of_nat_eq_posLog, sub_half, Nat.cast_natAbs, abs_discr_eq_rootDiscr_pow,
-      finrank_eq_two_mul_card_infinitePlace]
-    all_goals try exact neg_one_lt_zero.le.trans (Nat.cast_nonneg _)
-    exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
-      D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
+  choose s s' using prime_budgets D
   refine ⟨τ, ?_⟩
   exact ⟨fun κ ↦ (@coprime_q_of_isAuxiliary _ _ _ ⟨⟩ _ (H κ ⟨1, .refl,
     D.nat_le_of_hasLogBound⟩).1.1).1, fun j ↦ budget_of_tests D τ j _ s (fun κ ↦
