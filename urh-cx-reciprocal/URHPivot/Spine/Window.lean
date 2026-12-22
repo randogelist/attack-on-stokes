@@ -62,9 +62,11 @@ private theorem window_guard {n : ℕ} (A : MatQ n) (B r : ℚ) (hb : 0 ≤ B)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.sum_eq_single i]
-    · rw [if_pos rfl]
+    · change v i * (if i = i then r else 0) * v i = r * v i ^ 2
+      rw [if_pos rfl]
       ring
     · intro j _ hji
+      change v i * (if i = j then r else 0) * v j = 0
       rw [if_neg (Ne.symm hji), mul_zero, zero_mul]
     · intro h
       exact (h (Finset.mem_univ i)).elim
