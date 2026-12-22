@@ -1,0 +1,26 @@
+name = "CX_CUT_UNCONDITIONAL"
+version = "0.1.0"
+defaultTargets = ["CX_CUT_UNCONDITIONAL"]
+fixedToolchain = true
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "UniversalRows"
+
+[[lean_lib]]
+name = "CX_CUT_Registry"
+
+[[lean_lib]]
+name = "CX_CUT_Targets"
+
+[[lean_lib]]
+name = "CX_CUT_Integer"
+
+[[lean_lib]]
+name = "CX_CUT_UNCONDITIONAL"
