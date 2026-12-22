@@ -13,35 +13,7 @@ open Filter CanonicalProviders ProviderRH08Dirichlet
 
 theorem variesAbove {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (R : ℝ) :
     ∃ x : ℝ, max 1 R < x ∧ DirichletCharacter.LFunction χ x ≠ 1 := by
-  by_contra! h
-  let f : ℕ → ℂ := fun n => χ n
-  have hf : LSeries.abscissaOfAbsConv f < ⊤ := by
-    refine lt_of_le_of_lt (LSeries.abscissaOfAbsConv_le_of_le_const ?_) (by simp)
-    exact ⟨1, fun n _ => χ.norm_le_one n⟩
-  have hd : LSeries.abscissaOfAbsConv LSeries.delta < ⊤ := by
-    refine lt_of_le_of_lt (LSeries.abscissaOfAbsConv_le_of_le_const ?_) (by simp)
-    refine ⟨1, ?_⟩
-    intro n _
-    by_cases hn : n = 1 <;> simp [LSeries.delta, hn]
-  have he : (fun x : ℝ => LSeries f x) =ᶠ[atTop] fun x => LSeries LSeries.delta x := by
-    filter_upwards [eventually_gt_atTop (max 1 R)] with x hx
-    have hx1 : 1 < x := lt_of_le_of_lt (le_max_left _ _) hx
-    rw [LSeries_delta, Pi.one_apply]
-    exact (DirichletCharacter.LFunction_eq_LSeries χ (s := x) (by simpa using hx1)).symm.trans
-      (h x hx)
-  have hc := LSeries.eq_of_LSeries_eventually_eq hf hd he (n := q + 1) (Nat.succ_ne_zero q)
-  have hq : q + 1 ≠ 1 := by
-    have hq0 := NeZero.ne q
-    omega
-  have hdq : LSeries.delta (q + 1) = 0 := by
-    unfold LSeries.delta
-    rw [if_neg hq]
-  rw [hdq] at hc
-  change χ ((q + 1 : ℕ) : ZMod q) = 0 at hc
-  have hcast : ((q + 1 : ℕ) : ZMod q) = 1 := by
-    rw [Nat.cast_add, Nat.cast_one, ZMod.natCast_self, zero_add]
-  rw [hcast, map_one] at hc
-  exact one_ne_zero hc
+  exact ArtinVariation.variesAbove χ R
 
 variable {H : StripLFamily} {B : NativeArtinMeromorphicFamily}
 
