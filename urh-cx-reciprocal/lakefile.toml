@@ -42,3 +42,9 @@ globs = ["URHPivot.main", "URHPivot.Spine.+"]
 name = "URHStage01"
 roots = ["URHStage01.main"]
 globs = ["URHStage01.main", "URHStage01.Spine.+"]
+
+# Opt-in URHStrong Stage 01 arithmetic proof and dependency checks.
+[[lean_lib]]
+name = "URHStrong"
+roots = ["URHStrong.PartA"]
+globs = ["URHStrong.PartA", "URHStrong.Spine.+"]
