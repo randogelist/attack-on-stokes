@@ -93,7 +93,7 @@ theorem A07_divisible N t [NeZero N] E [Field E] [NumberField E] [IsCMField E] [
 theorem A07_quotient N t [NeZero N] E [Field E] [NumberField E] [IsCMField E] [Algebra E Ω]
   (h : ∀ x, algebraMap E Ω x ∈ cycloField N) : ∃ c : ℕ, c ≠ 0 ∧ c ≤ 2 ^ (4 * (N + t + 3) ^ 27) ∧
   ∀ l [_L : ThePrime l] O [CommRing O] [PadicIntegerRing O l], HasEnoughRootsOfUnity O
-  (Monoid.exponent (ZMod N)ˣ) → ∀ e < t, ∀ n, Module.length O (shaOdd l E O e n) ≤ addVal O (c * classNumber E) := by
+  (Monoid.exponent (ZMod N)ˣ) → ∀ e < t, ∀ n, Module.length O (shaOdd l E O e n) ≤ addVal O ((c * classNumber E : ℕ) : O) := by
   obtain ⟨X, hX, ⟨c, hc⟩, hsize, hall⟩ := A07_divisible N t E h
   rw [mul_comm] at hc
   subst X
