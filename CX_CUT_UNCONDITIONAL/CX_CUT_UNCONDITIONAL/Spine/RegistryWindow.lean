@@ -12,10 +12,11 @@ private theorem cofactor_bounds (m j : ℕ) (lo : 1 ≤ m) (hi : m ≤ 29869)
     1 ≤ m / j ∧ m / j ≤ 41 ∧ 724 * (m / j) ≤ m := by
   have e := Nat.div_mul_cancel hd
   have lower : 1 ≤ m / j := by
-    by_contra! h
-    have z : m / j = 0 := by omega
+    change 0 < m / j
+    apply Nat.pos_of_ne_zero
+    intro z
     rw [z, zero_mul] at e
-    omega
+    exact (Nat.ne_of_gt (show 0 < m from lo)) e.symm
   have small : 724 * (m / j) ≤ m := by
     rw [mul_comm]
     exact (Nat.mul_le_mul_left _ hj).trans_eq e
@@ -38,7 +39,7 @@ private theorem divisor_count (m : ℕ) (lo : 1 ≤ m) (hi : m ≤ 29869) :
       have eq : m / (i+1) * (i+1) = m / (i+1) * (j+1) := by
         rw [Nat.div_mul_cancel di, he, Nat.div_mul_cancel dj]
       exact Nat.add_right_cancel (Nat.eq_of_mul_eq_mul_left pos eq)
-  exact h.trans (by rw [Nat.card_Icc] <;> decide)
+  exact h.trans (by rw [Nat.card_Icc])
 
 private theorem scalar_window (k : ℕ) (lo : 1 ≤ k) (hi : k ≤ 41) :
     44000 * 49^k < (724*k)^3 * 30^k := by
