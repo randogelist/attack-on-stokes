@@ -16,7 +16,9 @@ theorem right : Tendsto (fun x : ℝ => (x : ℂ)) (𝓝[>] (1 : ℝ)) (𝓝 (1 
     ContinuousWithinAt (fun x : ℝ => (x : ℂ)) (Set.Ioi 1) 1).tendsto
 
 theorem dx_zero : Tendsto dx (𝓝[>] (1 : ℝ)) (𝓝 0) := by
-  simpa only [dx, sub_self] using right.sub_const (1 : ℂ)
+  have h := PoleBalance.right.sub_const (1 : ℂ)
+  rw [sub_self] at h
+  exact h
 
 theorem dx_ne : ∀ᶠ x in 𝓝[>] (1 : ℝ), dx x ≠ 0 := by
   filter_upwards [self_mem_nhdsWithin] with x hx
