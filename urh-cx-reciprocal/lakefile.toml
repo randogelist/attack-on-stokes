@@ -48,3 +48,9 @@ globs = ["URHStage01.main", "URHStage01.Spine.+"]
 name = "URHStrong"
 roots = ["URHStrong.PartA", "URHStrong.Stage03"]
 globs = ["URHStrong.PartA", "URHStrong.main", "URHStrong.Stage03", "URHStrong.Spine.+"]
+
+# Opt-in exact arithmetic and positivity witnesses E01 through E05.
+[[lean_lib]]
+name = "URHFive"
+roots = ["URHFive.main"]
+globs = ["URHFive.main", "URHFive.Spine.+"]
