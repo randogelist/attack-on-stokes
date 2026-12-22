@@ -108,7 +108,7 @@ theorem LocalFactors.bound_of_trace (L : LocalFactors) (h : L.TraceBound)
     (a : ℕ) (ha : 2 ≤ a) :
     |L.coefficient a| ≤ ((L.degreeBound + 1 : ℕ) : ℝ) * a :=
   coefficient_bound a L.degreeBound ha
-    (fun q e => ((L.roots q).map (fun z => (z^e).re)).sum) h
+    (fun (q e : ℕ) => ((L.roots q).map (fun z : ℂ => Complex.re (z^e))).sum) h
 
 private theorem sum_roots (l : List ℂ) (e : ℕ) (h : ∀ z ∈ l, ‖z‖ ≤ 1) :
     |(l.map (fun z => (z^e).re)).sum| ≤ (l.length : ℝ) := by
