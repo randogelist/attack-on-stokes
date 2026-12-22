@@ -1,0 +1,87 @@
+# AHVRPNT and selected RH descent
+
+The entry point is [main.lean](main.lean) in the namespace
+`Secondgen.Admission.OddURH.AHVRPNTLink`. All files here use the existing
+`OZDI_asym` package and its pinned dependencies. The parameter `A` is the
+Artin holomorphy datum of the supplied realization.
+
+## What to apply
+
+| Goal | Declaration | Inputs that matter |
+| --- | --- | --- |
+| RH01, RH02, RH22 | `CanonicalProviders.selected_direct` | Selected URH |
+| RH03, RH04, RH05 | `AHVRPNTLink.three` | Selected URH and one route per residual field |
+| RH06 | `DedekindVarying.selected_finite` | Selected URH and one local finite Hecke presentation of zeta |
+| RH07 | `AHVRPNTOrders.line` | Artin realization and a packet of all-level Dirichlet factors |
+| RH08 | `AHVRPNTLink.artin` | Same realization and packet, expansions for its nonprincipal primitive factors, signed moment test |
+| RH10, RH18 | `AHVRPNTSelected.pair` | Selected URH and the Dedekind-to-Hecke and Hecke-to-Grand zero covers carried by `DownwardProviders` |
+| RH18 separately | `AHVRPNTSelected.grand` | Selected URH and a selected-family extension with a principal index |
+
+`results_iff` combines these eleven predicates under the displayed
+structural inputs. Its reverse implication reads URH from RH22 and the
+signed test from RH08. `main` then applies `selected_urh_iff_xi`. This
+requires the motivic cover, matched AHVRPNT extension, prime statistic
+identity, resolvent decompositions, factorizations away from the principal
+index and the principal xi germ. The remaining right-hand side consists of
+the corresponding factor bounds and the Artin moment tests.
+
+The family declaration `RHAX00_FAMILY_DATA` supplies the selected data.
+The theorems do not construct its extensions, covers, packets or realizations.
+An arbitrary Artin representation need not come with a factorization over
+Dirichlet characters of the rationals. A general Hecke factorization over
+number fields would require further work.
+
+## A prime test with a half-unit margin
+
+Write the signed packet as primitive characters indexed by a finite set
+with integer exponents $e_i$. For a compactly supported continuous test
+$0\leq f\leq 1$, let $S_X(f)=\sum_i e_i R_i(X,f)$, where $R_i$ is the
+historical prime-power statistic or its prime-moment version. Both retain
+the completion corrections in the source package.
+
+Given reconstruction for the factors, [AHVRPNTTest.criterion](../AHVRPNTTest.lean)
+proves the equivalence
+
+$$
+\left(\forall t,\; \sum_i e_i m_i(t)\geq 0\right)
+\quad\Longleftrightarrow\quad
+\left(\forall f,\; \forall N,\; \exists X\geq N,\; S_X(f)>-1/2\right).
+$$
+
+Here $m_i(t)$ is the completed multiplicity at $1/2+it$.
+[AHVRPNTOrders](../AHVRPNTOrders.lean) identifies the signed sum with the
+actual meromorphic order for the Artin realization. Passing to primitive
+characters preserves order in the strip. Repeated factors and cancellations
+at the same ordinate remain in the signed sum.
+
+For each fixed test, reconstruction gives the limit
+$\sum_t f(t)\sum_i e_i m_i(t)$. A negative signed order is at most $-1$.
+[AHVRPNTAtoms](../AHVRPNTAtoms.lean) constructs one compact test equal to
+one at that height and zero at every other contributing height in the
+packet. The limit for this test is at most $-1$, so eventually every
+cutoff fails the half-unit test. The opposite direction follows from
+nonnegativity of the limiting measure. No rate or joint limit is used.
+
+[AHVRPNTArtin](../AHVRPNTArtin.lean) provides both tests under the historical
+`AHVR.ArithmeticHilbertVectorResolvent` premise.
+[AHVRPNTLocal](../AHVRPNTLocal.lean) reduces the moment version to
+regularized expansions of the nonprincipal characters present in each
+packet. Conductor one uses the existing principal witness. No invocation
+of the separate `ahvrpntUnconditional` axiom is needed.
+
+## Dedekind and principal specializations
+
+[AHVRPNTDedekind](../AHVRPNTDedekind.lean) assigns signs $+1$ to the
+numerator and $-1$ to the denominator. The test is sufficient for the
+local order balance and is requested only for rows with a critical-line
+denominator zero. [Spine/Packets.lean](Spine/Packets.lean) uses the
+literal Dirichlet line theorem, Euler agreement, meromorphicity and the
+gamma equation to construct a continuation in this case. The older
+cofinal class-row and selected finite-Hecke routes remain available.
+
+[AHVRPNTActivity](../AHVRPNTActivity.lean) gives a positive principal
+reading at each odd anchor. For all sufficiently large windows, each
+fixed window eventually sees prime moments above half that reading.
+[AHVRPNTPrincipalZero](../AHVRPNTPrincipalZero.lean) identifies a nonzero
+critical trace with existence of a marked critical-line zero at the same
+index. This says nothing about possible additional off-line zeros by itself.
