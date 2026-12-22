@@ -33,9 +33,10 @@ private theorem potential_step (a : ℕ) (ha : 0 < a) :
   have hx : (0 : ℝ) < a := by exact_mod_cast ha
   have he : potential a - factor 5 a * potential (2 * (a : ℝ)) =
       40 / (3 * (a : ℝ)^2 * ((a : ℝ)+3)) := by
+    have hd : 2 * (a : ℝ) + 11 - ((5 : ℕ) : ℝ) = 2 * ((a : ℝ) + 3) := by
+      norm_num <;> ring
     unfold factor potential
-    norm_num
-    have hd : 0 < 2 * (a : ℝ) + 11 - 5 := by linarith
+    rw [hd]
     field_simp <;> ring
   rw [← sub_nonneg, he]
   positivity

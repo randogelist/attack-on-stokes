@@ -229,7 +229,8 @@ theorem tail_cost (v : Fin m → ℝ) (n : ℕ) :
     apply (div_le_iff₀ hp).mpr
     rw [mul_add]
     refine le_trans (add_le_add (hh i).2 (hh j).2) ?_
-    exact le_mul_of_one_le_right (by dsimp [B]; positivity) hn
+    exact le_mul_of_one_le_right
+      (add_nonneg (Nat.cast_nonneg (6+i.val)) (Nat.cast_nonneg (6+j.val))) hn
   have hab : |v i * F * v j| ≤ |v i| * B * |v j| := by
     rw [abs_mul, abs_mul, abs_of_nonneg hf]
     exact mul_le_mul_of_nonneg_right
