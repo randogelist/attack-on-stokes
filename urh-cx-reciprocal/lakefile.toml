@@ -60,3 +60,9 @@ globs = ["URHFive.main", "URHFive.Spine.+"]
 name = "RRHerglotzFrontier"
 roots = ["RRHerglotzFrontier.main"]
 globs = ["RRHerglotzFrontier.main", "RRHerglotzFrontier.Spine.+"]
+
+# Opt-in FRONTIER10A finite arithmetic and grid identities E01 through E10.
+[[lean_lib]]
+name = "FRONTIER10A"
+roots = ["FRONTIER10A.main"]
+globs = ["FRONTIER10A.main", "FRONTIER10A.Spine.+"]
