@@ -35,28 +35,28 @@ structure Registry where
   universal : UniversalCompletedLFamily
 
 def Statement (R : Registry) : EndpointID → Prop
-  | .rh01 => RH01
-  | .rh02 => RH02
-  | .rh03 => RH03
-  | .rh04 => RH04
-  | .rh05 => RH05
-  | .rh06 => RH06 R.finiteHecke
-  | .rh07 => RH07 R.artin
-  | .rh08 => RH08 R.artinHolomorphy
-  | .rh09 => RH09 R.algebraicWeil
-  | .rh10 => RH10 R.unitaryHecke
-  | .rh11 => RH11
-  | .rh12 => RH12 R.symmetricPower
-  | .rh13 => RH13 R.ellipticTRCM
-  | .rh14 => RH14 R.tensorAndTwists
-  | .rh15 => RH15 R.modular
-  | .rh16 => RH16 R.rankinSelberg
-  | .rh17 => RH17 R.automorphic
-  | .rh18 => RH18 R.grand
-  | .rh19 => RH19 R.motivic
-  | .rh20 => RH20 R.selberg
-  | .rh21 => RH21 R.finiteFieldWeil
-  | .rh22 => RH22 R.universal
+  | .rh01 => CX_RH01
+  | .rh02 => CX_RH02
+  | .rh03 => CX_RH03
+  | .rh04 => CX_RH04
+  | .rh05 => CX_RH05
+  | .rh06 => CX_RH06 R.finiteHecke
+  | .rh07 => CX_RH07 R.artin
+  | .rh08 => CX_RH08 R.artinHolomorphy
+  | .rh09 => CX_RH09 R.algebraicWeil
+  | .rh10 => CX_RH10 R.unitaryHecke
+  | .rh11 => CX_RH11
+  | .rh12 => CX_RH12 R.symmetricPower
+  | .rh13 => CX_RH13 R.ellipticTRCM
+  | .rh14 => CX_RH14 R.tensorAndTwists
+  | .rh15 => CX_RH15 R.modular
+  | .rh16 => CX_RH16 R.rankinSelberg
+  | .rh17 => CX_RH17 R.automorphic
+  | .rh18 => CX_RH18 R.grand
+  | .rh19 => CX_RH19 R.motivic
+  | .rh20 => CX_RH20 R.selberg
+  | .rh21 => CX_RH21 R.finiteFieldWeil
+  | .rh22 => CX_RH22 R.universal
 
 /-- Receiving interface only; not a new project goal or a theorem asserting RH. -/
 def AllStatements (R : Registry) : Prop :=
@@ -74,28 +74,28 @@ theorem restrictCM (R : Registry)
   RH04_of_RH05 h
 
 -- Explicit elaboration surface for the native interface check.
-#check RH01
-#check RH02
-#check RH03
-#check RH04
-#check RH05
-#check RH06
-#check RH07
-#check RH08
-#check RH09
-#check RH10
-#check RH11
-#check RH12
-#check RH13
-#check RH14
-#check RH15
-#check RH16
-#check RH17
-#check RH18
-#check RH19
-#check RH20
-#check RH21
-#check RH22
+#check CX_RH01
+#check CX_RH02
+#check CX_RH03
+#check CX_RH04
+#check CX_RH05
+#check CX_RH06
+#check CX_RH07
+#check CX_RH08
+#check CX_RH09
+#check CX_RH10
+#check CX_RH11
+#check CX_RH12
+#check CX_RH13
+#check CX_RH14
+#check CX_RH15
+#check CX_RH16
+#check CX_RH17
+#check CX_RH18
+#check CX_RH19
+#check CX_RH20
+#check CX_RH21
+#check CX_RH22
 #check Statement
 #check AllStatements
 
