@@ -65,9 +65,11 @@ theorem right_analytic (e : Agrees K f) {s : ℂ} (hs : 1 < s.re) : AnalyticAt �
     refine LSeriesSummable_of_sum_norm_bigO_and_nonneg ?_
       (fun k => show 0 ≤ TwistResidue.ideals K k from Nat.cast_nonneg _) zero_le_one hy
     exact isBigO_atTop_natCast_rpow_of_tendsto_div_rpow (by simpa using TwistResidue.mean K)
-  have ht := LSeries_analyticOnNhd (fun n => (TwistResidue.ideals K n : ℂ)) s (ha.trans_lt (EReal.coe_lt_coe.mpr hs))
+  have hlt : ((1 : ℝ) : EReal) < (s.re : EReal) := by exact_mod_cast hs
+  have ht := LSeries_analyticOnNhd (fun n => (TwistResidue.ideals K n : ℂ)) s (ha.trans_lt hlt)
   have hz : AnalyticAt ℂ (dedekindZeta K) s := by
-    simpa only [dedekindZeta, TwistResidue.ideals, Complex.ofReal_natCast] using ht
+    simp only [TwistResidue.ideals, Complex.ofReal_natCast] at ht
+    exact ht
   have he : dedekindZeta K =ᶠ[𝓝 s] f := by
     filter_upwards [(Complex.continuous_re.tendsto s).eventually (Ioi_mem_nhds hs)] with x hx
     exact (e x hx).symm
