@@ -141,6 +141,79 @@ theorem digit_bound_one (x : Registry.Row) (m : ℕ) (hm : 2 ≤ m)
   change |⌊(m:ℝ)^4 * x.coeff r⌋| ≤ _
   exact_mod_cast hz
 
+
+/-- In a high index range the numerator at every prime power is bounded
+by its divisor. The lower bound on n leaves room for both floor errors. -/
+private theorem window_power (n : ℕ) (hn : 8 ≤ n) :
+    2 * (4*n)^4 ≤ 2^(5+3*n) := by
+  induction n, hn using Nat.le_induction with
+  | base => norm_num
+  | succ n hn ih =>
+    rw [show 5+3*(n+1) = 5+3*n+3 by omega, pow_add]
+    calc
+      _ ≤ 2 * (5*n)^4 := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left (by omega) 4)
+      _ ≤ 2 * (4*n)^4 * 2^3 := by
+        rw [mul_pow, mul_pow]
+        linarith only [Nat.zero_le (n^4)]
+      _ ≤ _ := Nat.mul_le_mul_right _ ih
+
+private theorem window_digit (c : Code) (n i : ℕ) (hn : 8 ≤ n) (hi : 3*n ≤ i)
+    (size : ∀ r : ℕ, 2 ≤ r → r ≤ 4*n →
+      |c.digit (4*n) r| ≤ 2 * ((4*n:ℕ):ℤ)^4 * (r:ℤ))
+    (r : ℕ) (hr : 2 ≤ r) (hrm : r ≤ 4*n) :
+    |digitQ c (4*n) r / (r:ℚ)^(6+i)| ≤ 1 / ((4*n:ℕ):ℚ)^4 := by
+  have hrp : 0 < r := by omega
+  have hmp : 0 < 4*n := by omega
+  have d : 2 * (4*n)^4 * r ≤ r^(6+i) := by
+    have low : 2^(5+3*n) ≤ r^(5+i) :=
+      (Nat.pow_le_pow_left hr _).trans (pow_le_pow_right₀ (by omega : 1 ≤ r) (by omega))
+    rw [show 6+i = 5+i+1 by omega, pow_succ]
+    exact Nat.mul_le_mul_right r ((window_power n hn).trans low)
+  have bd : |(c.digit (4*n) r : ℚ)| ≤ (r:ℚ)^(6+i) := by
+    have di : 2 * ((4*n:ℕ):ℤ)^4 * (r:ℤ) ≤ (r:ℤ)^(6+i) := by exact_mod_cast d
+    exact_mod_cast (size r hr hrm).trans di
+  unfold digitQ
+  rw [abs_div, abs_div, abs_of_pos (by positivity : 0 < ((4*n:ℕ):ℚ)^4),
+    abs_of_pos (by positivity : 0 < (r:ℚ)^(6+i)), div_right_comm]
+  exact div_le_div_of_nonneg_right ((div_le_iff₀ (by positivity)).mpr
+    (by simpa only [one_mul] using bd)) (by positivity)
+
+theorem high_error (c : Code) (n i : ℕ) (hn : 8 ≤ n) (hi : 3*n ≤ i)
+    (size : ∀ r : ℕ, 2 ≤ r → r ≤ 4*n →
+      |c.digit (4*n) r| ≤ 2 * ((4*n:ℕ):ℤ)^4 * (r:ℤ)) :
+    |sample c (4*n) i - ((c.bias:ℚ) * URHConditional.harmonic (6+i) +
+        (c.pole:ℚ)/(5+(i:ℚ)))| ≤ 2 / ((4:ℚ)*n)^3 := by
+  have hm : 2 ≤ 4*n := by omega
+  have hmp : 0 < 4*n := by omega
+  have hp : (0:ℚ) < ((4*n:ℕ):ℚ) := by exact_mod_cast hmp
+  have hcard : (Finset.Icc 2 (4*n)).card ≤ 4*n := by rw [Nat.card_Icc]; omega
+  have hpart : |partialQ c (4*n) i (4*n)| ≤ 1 / ((4*n:ℕ):ℚ)^3 := by
+    unfold partialQ
+    calc
+      _ ≤ ∑ r ∈ Finset.Icc 2 (4*n), |digitQ c (4*n) r / (r:ℚ)^(6+i)| :=
+        Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _r ∈ Finset.Icc 2 (4*n), (1:ℚ) / ((4*n:ℕ):ℚ)^4 := by
+        refine Finset.sum_le_sum fun r hr => ?_
+        exact window_digit c n i hn hi size r (Finset.mem_Icc.mp hr).1 (Finset.mem_Icc.mp hr).2
+      _ = ((Finset.Icc 2 (4*n)).card:ℚ) * (1 / ((4*n:ℕ):ℚ)^4) := by
+        rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ((4*n:ℕ):ℚ) * (1 / ((4*n:ℕ):ℚ)^4) :=
+        mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
+      _ = _ := by field_simp
+  have eq : sample c (4*n) i - ((c.bias:ℚ) * URHConditional.harmonic (6+i) +
+      (c.pole:ℚ)/(5+(i:ℚ))) =
+        (sample c (4*n) i - rawSample c (4*n) i) + (-partialQ c (4*n) i (4*n)) := by
+    unfold rawSample
+    ring
+  rw [eq]
+  refine (abs_add_le _ _).trans ?_
+  rw [abs_neg]
+  refine (add_le_add (rounding c (4*n) i hm) hpart).trans ?_
+  push_cast
+  exact le_of_eq (by ring)
+
 end URHConditional.Pivot.PairError
 
 #print axioms URHConditional.Pivot.PairError.weighted_sample
+
+#print axioms URHConditional.Pivot.PairError.high_error
