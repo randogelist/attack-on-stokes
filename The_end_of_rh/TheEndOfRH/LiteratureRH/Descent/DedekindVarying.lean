@@ -29,7 +29,9 @@ theorem varies (e : Agrees K f) (hm : ∀ z, MeromorphicAt f z) (s : ℂ) :
       rw [meromorphicOrderAt_congr he]
       exact analyticAt_const.meromorphicOrderAt_nonneg
     rw [DedekindReflection.order_one e (hm 1)] at hn
-    norm_num at hn
+    have hlt : ((-1 : ℤ) : WithTop ℤ) < ((0 : ℤ) : WithTop ℤ) :=
+      WithTop.coe_lt_coe.mpr (by decide)
+    exact hlt.not_ge hn
   apply hg.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
     (Set.mem_univ 1) (Set.mem_univ s) ho
   exact meromorphicOrderAt_eq_top_iff.mpr (hc.mono fun _ hz => sub_eq_zero.mpr hz)
