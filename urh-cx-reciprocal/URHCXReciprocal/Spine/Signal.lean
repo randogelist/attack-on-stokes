@@ -72,7 +72,7 @@ private theorem cast_square (x : ℤ) :
     simp
   | negSucc n =>
     change (((n+1)^2 : ℕ) : ℝ) = ((-((n+1 : ℕ) : ℤ) : ℤ) : ℝ) ^ 2
-    simp
+    simp <;> ring
 
 theorem energy_cast (t : Test) (q : ℕ) :
     (energy t q : ℝ) =

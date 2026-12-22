@@ -71,7 +71,9 @@ theorem remainder_of_local {T : TowerData} {j : ℕ} {D : ℝ → ℝ}
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   refine (Finset.sum_le_sum h).trans ?_
   rw [Finset.sum_const, nsmul_eq_mul, Nat.card_Icc, Nat.add_sub_cancel]
-  rw [show (7 : ℝ) + δ = 1 + (6 + δ) by ring, Real.rpow_add pos, Real.rpow_one]
+  have scale : (M : ℝ) ^ ((7 : ℝ) + δ) = (M : ℝ) * (M : ℝ) ^ ((6 : ℝ) + δ) := by
+    rw [show (7 : ℝ) + δ = 1 + (6 + δ) by ring, Real.rpow_add pos, Real.rpow_one]
+  rw [scale]
   exact le_of_eq (by ring)
 
 end URHCXSpine
