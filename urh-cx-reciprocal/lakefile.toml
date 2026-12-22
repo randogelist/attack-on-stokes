@@ -30,3 +30,9 @@ globs = ["URHCXReciprocal.main", "URHCXReciprocal.Spine.+"]
 name = "URHConditional"
 roots = ["URHConditional.main"]
 globs = ["URHConditional.main", "URHConditional.Spine.+"]
+
+# Opt-in S01 rational elimination and integer tests.
+[[lean_lib]]
+name = "URHPivot"
+roots = ["URHPivot.main"]
+globs = ["URHPivot.main", "URHPivot.Spine.+"]
