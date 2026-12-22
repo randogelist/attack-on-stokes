@@ -39,8 +39,8 @@ theorem atom_exists : ∃ t, 0 < mult unitFactor t := by
 theorem principal {n : ℕ} (D : Fin n → PrimitiveDirichletFactor) (e : Fin n → ℤ)
     (hp : ∀ i, (D i).character = 1) :
     Test D e moments ↔ 0 ≤ ∑ i, e i := by
-  have hm (t : ℝ) : mass D e t = (∑ i, e i) * (mult unitFactor t : ℤ) := by
-    rw [mass, Finset.sum_mul]
+  have hm (t : ℝ) : AHVRPNTTest.mass D e t = (∑ i, e i) * (mult unitFactor t : ℤ) := by
+    rw [AHVRPNTTest.mass, Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
     rw [principal_eq (D i) (hp i)]
