@@ -13,7 +13,7 @@ There are 149 working states and one terminal label. The only halt instruction i
 
 ## Lean scope
 
-**[Leaner 2 verified the implication from M149 nonhalting to Dirichlet GRH](VERIFICATION.md).** The converse has two premises in this target. The [native run](https://github.com/randogelist/test/actions/runs/51403200770) checked [`9715ddcd0643`](https://github.com/randogelist/attack-on-stokes/commit/9715ddcd0643c62f871d0802d1c06bfd19e9ebe5). Lean reported only `propext`, `Classical.choice` and `Quot.sound` as axioms for the main results.
+**[M149 nonhalting implies Dirichlet GRH](VERIFICATION.md)** with no further hypotheses. For **[GRH implying M149 nonhalting](REDUCED_FORWARD.md)**, use the reduced version. It requires the averaged Hadamard identity and the Perron estimates under GRH. Leaner 2 [checked both versions of this forward theorem](https://github.com/randogelist/test/actions/runs/51405407645), including the one that supplies all 20,041 bounded comparisons via native evaluation.
 
 [Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093. [Tape.lean](../RHRed/GIGAGP/M149Proof/Tape.lean) supplies the five-pass computation for every admissible pair.
 
@@ -21,9 +21,10 @@ The following theorems are in `GPArithmetic.M149.Trajectory`. Here `DirichletLZe
 
 * `halt_iff_violation` proves that the binary machine halts if and only if some admissible pair violates (A) below.
 * `grh_of_nonhalt` proves that blank nonhalting implies Dirichlet GRH. Equivalently, `halt_of_not_grh` proves that failure of Dirichlet GRH forces a halt.
-* `nonhalt_iff_grh` gives the equivalence assuming `DirichletLZerosOnLine → GridFormula` and `FiniteComparisons`. The latter covers $2\le q<100$ and $q<n<256$ for both parities. The bounded replays below check those values outside Lean.
+* [`nonhalt_of_grh_reduced`](../weakpnt/RHRedWeakPNT/M149/ReducedForward.lean) uses the two analytic inputs and the Boolean premise `Check.allRows = true`. Like the reverse direction, it uses only `propext`, `Classical.choice` and `Quot.sound`.
+* [`nonhalt_of_grh_reduced_native`](../weakpnt/RHRedWeakPNT/M149/ReducedForwardNative.lean) supplies the Boolean result using Lean's native evaluator. Its companion `grh_iff_nonhalt_reduced_native` gives the equivalence conditional only on the two analytic inputs, with the same trust in native evaluation.
 
-The native check target is `+RHRedWeakPNT.M149.Trajectory:leanArts` in `rh-red/weakpnt`. The script [check-table.cjs](check-table.cjs) compares all literal Lean actions with the CSV. Run it from this directory with `node check-table.cjs` in a checkout containing the [machine module](../RHRed/GIGAGP/M149Proof/Machine.lean).
+The combined target is `+RHRedWeakPNT.M149.ReducedForwardNative:leanArts` in `rh-red/weakpnt`. The script [check-table.cjs](check-table.cjs) compares all literal Lean actions with the CSV. Run it from this directory with `node check-table.cjs` in a checkout containing the [machine module](../RHRed/GIGAGP/M149Proof/Machine.lean).
 
 ## 1. What the machine searches
 

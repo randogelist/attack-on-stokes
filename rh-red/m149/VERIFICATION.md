@@ -1,5 +1,7 @@
 # M149 verification on Leaner 2
 
+This record covers the original trajectory build. The [reduced forward proof](REDUCED_FORWARD.md) supplies the finite comparisons through native evaluation and replaces the grid estimate with two analytic inputs.
+
 The implication from blank nonhalting to Dirichlet GRH has no additional premises. The converse remains conditional. The [Lean source](https://github.com/randogelist/attack-on-stokes/blob/9715ddcd0643c62f871d0802d1c06bfd19e9ebe5/rh-red/weakpnt/RHRedWeakPNT/M149/Trajectory.lean) gives these statements inside `GPArithmetic.M149.Trajectory`.
 
 ```lean
