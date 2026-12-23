@@ -98,8 +98,6 @@ theorem Zplus_inverseVolumeQuotient_local
     ‖i.2 (F.Zplus * (volumeQuotient D θ i)⁻¹)‖ ≤
       exp (inverseEnvelopeCost D i.1.val) := by
   rw [F.Zplus_eq]
-  have hq : volumeQuotient D θ i ≠ 0 :=
-    div_ne_zero (F.volume_ne (θ i)) (F.volume_ne 1)
   have hEq : (volumeQuotient D θ i)⁻¹ =
       D.𝔷 (1 : D.MFoldTwist) / D.𝔷 (θ i) := by
     simp [volumeQuotient, div_eq_mul_inv, inv_div, F.volume_ne]
