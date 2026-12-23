@@ -1,6 +1,8 @@
 import RHRedWeakPNT.M149.Main
 import RHRed.GIGAGP.M149Proof.Simulation
-import RHRed.GIGAGP.M149Proof.Straight
+import RHRed.GIGAGP.M149Proof.Copy
+import RHRed.GIGAGP.M149Proof.TrialTail
+import RHRed.GIGAGP.M149Proof.Weights
 
 set_option autoImplicit false
 namespace GPArithmetic.M149
