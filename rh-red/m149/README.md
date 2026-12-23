@@ -13,12 +13,15 @@ There are 149 working states and one terminal label. The only halt instruction i
 
 ## Lean scope
 
-[Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093.
+**[Leaner 2 verified the implication from M149 nonhalting to Dirichlet GRH](VERIFICATION.md).** The converse has two premises in this target. The [native run](https://github.com/randogelist/test/actions/runs/51403200770) checked [`9715ddcd0643`](https://github.com/randogelist/attack-on-stokes/commit/9715ddcd0643c62f871d0802d1c06bfd19e9ebe5). Lean reported only `propext`, `Classical.choice` and `Quot.sound` as axioms for the main results.
 
-The theorem `GPArithmetic.M149.Trajectory.nonhalt_iff_dirichlet` is **conditional**. `DirichletLZerosOnLine` quantifies over all Dirichlet characters of every positive modulus and all zeros in the open critical strip.
+[Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093. [Tape.lean](../RHRed/GIGAGP/M149Proof/Tape.lean) supplies the five-pass computation for every admissible pair.
 
-* From nonhalting to Dirichlet GRH, `dirichlet_of_nonhalt` needs only `Evaluates`. On every reachable later input, the machine must finish computing the two products and reach the specified comparison tape.
-* The converse additionally needs a proof of `DirichletLZerosOnLine → GridFormula` and a proof of `FiniteComparisons`. The latter covers $2 ≤ q < 100$ and $q < n < 256$ for both parities. The bounded replays below check those values outside Lean.
+The following theorems are in `GPArithmetic.M149.Trajectory`. Here `DirichletLZerosOnLine` quantifies over all Dirichlet characters of every positive modulus and all zeros in the open critical strip.
+
+* `halt_iff_violation` proves that the binary machine halts if and only if some admissible pair violates (A) below.
+* `grh_of_nonhalt` proves that blank nonhalting implies Dirichlet GRH. Equivalently, `halt_of_not_grh` proves that failure of Dirichlet GRH forces a halt.
+* `nonhalt_iff_grh` gives the equivalence assuming `DirichletLZerosOnLine → GridFormula` and `FiniteComparisons`. The latter covers $2\le q<100$ and $q<n<256$ for both parities. The bounded replays below check those values outside Lean.
 
 The native check target is `+RHRedWeakPNT.M149.Trajectory:leanArts` in `rh-red/weakpnt`. The script [check-table.cjs](check-table.cjs) compares all literal Lean actions with the CSV. Run it from this directory with `node check-table.cjs` in a checkout containing the [machine module](../RHRed/GIGAGP/M149Proof/Machine.lean).
 
@@ -100,10 +103,14 @@ The independent C++17 replay reads only the CSV. It executes the first compariso
 
 The C++ checker independently verifies the two original bounded ranges. It uses the actual totient and directed fixed-point integer intervals at scale $10^8$. For $v\in[0,1/3]$, the positive odd-power expansion of $2\operatorname{atanh}v$ through exponent 23 has tail below one fixed-point unit. Factoring out powers of two reduces all needed logs to this case. Integer bisection encloses the roots. All 98 analytic margins were positive, the least lower endpoint being $0.02480228$ at $q=3$. The C++ product check uses natural logarithms and a separate sieve. All 20,041 comparisons were strict, including 9,996 parity-matched pairs. The smallest lower endpoint of the natural log gap over **both** parities was $404.38445081$ at $(2,3)$. This particular pair is outside the machine's parity class.
 
+The [integer weight replay](check-weights.cjs) independently computes the sums in [Weights.lean](../RHRed/GIGAGP/M149Proof/Weights.lean). It uses the bit length of the exact eighth power of each prime and accumulates the two weighted sums with arbitrary-precision integers. All 20,041 upper bounds on the left fit under the lower bounds on the right. The smallest integer gap is 4,439 at $(2,3)$. This is a gap between integer weights, distinct from the natural log gap above.
+
 Run these commands from this directory with Node.js 20+ and a C++17 compiler supporting signed 128-bit integers, such as GCC on Linux or WSL.
 
 ```sh
 node Dirichlet_GRH_149.cjs
+node check-table.cjs
+node check-weights.cjs
 g++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o verify
 ./verify
 node forward/finite.js
