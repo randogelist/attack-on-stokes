@@ -91,14 +91,15 @@ theorem denominator_sum_le (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
     2 * (∑ p ∈ (b.factorization - κ).support,
       (b.factorization p : ℝ) * log (p : ℝ)) ≤ c := by
   let v : ℕ → ℝ := fun p => (b.factorization p : ℝ) * log (p : ℝ)
+  have hcancel (x : ℝ) : Real.exp x ^ 2 * Real.exp (-(x + x)) = 1 := by
+    rw [pow_two, ← Real.exp_add, ← Real.exp_add]
+    simp
   have hc : HeightLe (c + ∑ p ∈ (b.factorization - κ).support, -(2 * v p)) 1 := by
     refine pay_on_primes h (fun p => -(2 * v p)) (fun _ hp => prime_of_deficit_mem hp) ?_ ?_
     · intro i hi
       simp only [Pi.one_apply, selectedSquare, if_pos hi, map_one, norm_one, map_pow,
         norm_pow, reduced_local_norm hb hcop hrel i hi, v]
-      rw [two_mul, exp_add, exp_neg, sq]
-      rw [pow_two, ← Real.exp_add, Real.exp_neg]
-      exact le_of_eq (mul_inv_cancel₀ (Real.exp_ne_zero _)).symm
+      simpa only [pow_two] using (le_of_eq (hcancel (v i.1.val)).symm)
     · intro i hi
       simp [selectedSquare, hi]
   have h0 := hc.nonneg
