@@ -315,3 +315,17 @@ inverseProduct. The projection identity alone does not establish that
 factor. The empty-use specialization makes the factor 1 but can be
 mathematically uninformative. The useful nonempty-use comparison and the
 scalar-to-integrated-potential bridge remain open.
+
+## Revision 20: explicit projection-cost repair
+
+Pass 14 withdraws the claim that the Classical.choose denominator witness
+inside projectionCost is automatically the explicit gpLoose budget.
+The safer mathematical route is to use the generic deficiency_bound
+directly with proj=gpProjection; gpLoose_sum controls its prime sum
+without invoking the chosen IsFitFamily witness.
+
+The remaining local comparison still requires the extra
+norm(inverseProduct) factor. GPFit supplies upper bounds on inverse
+ramified ratios, not this lower comparison. The finite one-prime lemma
+does not construct its arithmetic maximizing prime. The scalar coupling
+and M_URH integrated-potential transfer remain open.
