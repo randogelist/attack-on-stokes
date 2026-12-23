@@ -20,6 +20,10 @@ eight proofs under three receivers on Leaner 7. The direct orbit proof
 144,044,209 nodes with it, leaving **97,228 additional nodes** per
 application. The two selected URH implications remain conditional.
 
+## Related machine proofs
+
+The [M149 and M40 results on Leaner](LEANER_MACHINE_RESULTS.md) list the checked revisions and the assumptions for each Dirichlet GRH implication.
+
 ## Measured results
 
 Every row proves the closed Mathlib statement. The first three changes
