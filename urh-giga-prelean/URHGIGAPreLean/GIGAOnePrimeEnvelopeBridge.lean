@@ -52,6 +52,7 @@ structure GIGAOnePrimeFactorization
   Hinv : ℂ
   Hdir_ne : Hdir ≠ 0
   Hinv_ne : Hinv ≠ 0
+  volume_ne : ∀ τ : D.MFoldTwist, D.𝔷 τ ≠ 0
   direct_arch :
     ∀ σ : ℂ ≃+* ℂ,
       ‖σ Hdir‖ ≤ exp (V + D.rowDim * D.b)
@@ -63,7 +64,8 @@ structure GIGAOnePrimeFactorization
     ∀ σ : ℂ ≃+* ℂ, ‖σ Hinv‖ ≤ exp (D.m * D.gpLiftArch)
   inverse_local :
     ∀ i : PrimePadicIso,
-      ‖i.2 (Hinv * (volumeQuotient D θ i)⁻¹)‖ ≤
+      ‖i.2 (Hinv *
+        (D.𝔷 (1 : D.MFoldTwist) / D.𝔷 (θ i)))‖ ≤
         exp (inverseEnvelopeCost D i.1.val)
   A0 : ℂ
   Zplus : ℂ
@@ -96,6 +98,12 @@ theorem Zplus_inverseVolumeQuotient_local
     ‖i.2 (F.Zplus * (volumeQuotient D θ i)⁻¹)‖ ≤
       exp (inverseEnvelopeCost D i.1.val) := by
   rw [F.Zplus_eq]
+  have hq : volumeQuotient D θ i ≠ 0 :=
+    div_ne_zero (F.volume_ne (θ i)) (F.volume_ne 1)
+  have hEq : (volumeQuotient D θ i)⁻¹ =
+      D.𝔷 (1 : D.MFoldTwist) / D.𝔷 (θ i) := by
+    simp [volumeQuotient, div_eq_mul_inv, inv_div, F.volume_ne]
+  rw [hEq]
   exact F.inverse_local i
 
 /-- The two local costs fit the exact E01 table budget. -/
