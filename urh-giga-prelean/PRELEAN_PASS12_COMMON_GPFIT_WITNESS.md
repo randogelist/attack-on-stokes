@@ -60,7 +60,16 @@ Do not include the factor m in d again; it is already the cardinality
 of the full lift-index set.
 
 Together with `e p = gpIndex D nt p`, the native certificate local bound
-has exactly the row shape consumed by `fit_deficiency_bound`.
+matches the exponential cost factor in the row estimate. It does NOT by
+itself prove the full `W_row` field consumed by `fit_deficiency_bound`,
+which is
+
+    ‖i(Wstar)‖ ≤ ‖i(inverseProduct θ t u)‖ * exp(2*e p + projectionCost).
+
+The extra `‖i(inverseProduct ...)‖` factor and its exact occurrence list
+must be handled using the same GPFit inverse-ratio witnesses. The common
+θ construction is needed precisely to retain those witnesses; the
+projection identity alone is insufficient.
 
 ## 4. Adapter correction: one denominator/table only
 
@@ -99,7 +108,10 @@ dyadic scalar into the GIGA certificate.
 
 - GPFit local denominator data: existing source endpoint.
 - GPFit → IsFitFamily denominator upgrade: on-paper route via `gp_spare`,
-  `gpLoose_sum`, and DenominatorLe monotonicity.
+  `gpLoose_sum`, and DenominatorLe monotonicity, conditional on retaining
+  the same θ and its global height witness.
+- Native local exponent → full W_row: still open because the fit receiver
+  includes the additional inverseProduct norm factor.
 - Common θ retaining global height: construction still needs one combined
   existence proof; separate existential witnesses are insufficient.
 - Exact projection identity: derived on paper under the common θ.
