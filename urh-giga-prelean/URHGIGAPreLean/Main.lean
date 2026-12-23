@@ -57,7 +57,7 @@ structure GIGAURHBridge
   QAt : ℕ → Parameters
   dataAt : (w : ℕ) → Data (QAt w)
   nativeSound :
-    ∀ w : ℕ, admissible w = true →
+    ∀ w : ℕ, admissible w = true → score w < 0 →
       GPArithmetic.NativeGIGACertificate (dataAt w)
         (Wstar (QAt w) (dataAt w)) →
       MURHEquivalence.AllPass provider level
@@ -77,12 +77,12 @@ def witnessBackend
   F := B.score
   sound := by
     intro hw
-    obtain ⟨w, hadm, _hscore⟩ := hw
+    obtain ⟨w, hadm, hscore⟩ := hw
     have hcert :
         GPArithmetic.NativeGIGACertificate (B.dataAt w)
           (Wstar (B.QAt w) (B.dataAt w)) :=
       GPArithmetic.cx_giga_gp_nativeCertificate hCX (B.QAt w) (B.dataAt w)
-    exact B.nativeSound w hadm hcert
+    exact B.nativeSound w hadm hscore hcert
 
 /-- Conditional composition theorem. Once the substantive bridge
 constructions in GIGAURHBridge are proved, CX_GIGA_GP alone supplies the
