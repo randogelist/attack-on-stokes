@@ -402,3 +402,30 @@ selected-window remainder statistic. Keep the M_URH row/coverage bridge
 separate.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 19 — paired envelopes remove the need for a new selected prime
+
+Correction to pass 17 scope: GPFit.inv alone does not reverse. But
+Data.gp_direct and Data.gp_inverse are paired GPEnvelope theorems
+for Qθ=D.z(θ)/D.z(1) and Qθ^{-1}. Their actual multipliers Hdir
+and Hinv give the candidate split A0=gpPplus*Hdir, Zplus=Hinv.
+
+gp_forced plus gp_direct gives
+  ||i(A0*Qθ(i))|| <= exp(Cdir-2*forcedCost);
+gp_inverse gives
+  ||i(Zplus/Qθ(i))|| <= exp(Cinv).
+gp_absorb proves the combined exponent is at most gpTableCost.
+These hold at every prime-place embedding. Once A0/Zplus are authenticated
+as those exact factors, the selected local hypothesis of OnePrimeSelection
+is available at its maximizing prime without a new prime-window or twist.
+
+The remaining exact bridge is to identify the analytical A0/Zplus with
+the two envelope multipliers, and to convert the local p-adic norm
+inequalities into the normalized denominator contribution s(p),
+including the sum over embeddings above p. Then the existing finite
+max-ratio lemma bounds the full denominator contribution.
+
+See PRELEAN_PASS19_ALL_PRIME_QUOTIENTS.md and
+URHGIGAPreLean/GIGAOnePrimeEnvelopeBridge.lean.
+
+Remaining WX endpoints: 3.
