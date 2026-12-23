@@ -69,7 +69,12 @@ theorem reduced_local_norm (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
   have hu := nat_local_norm i ha
   rw [Nat.factorization_eq_zero_of_not_dvd hna, pow_zero, inv_one] at hu
   have hn : ‖i.2 (a : ℂ)‖ = 1 := by
-    cases a <;> simpa using hu
+    cases a with
+    | ofNat n => simpa using hu
+    | negSucc n =>
+        change ‖i.2 (-(n + 1 : ℂ))‖ = 1
+        rw [map_neg, norm_neg]
+        simpa using hu
   have hm : ‖i.2 (W * (b : ℂ))‖ = ‖i.2 (a : ℂ)‖ :=
     congrArg (fun z : ℂ => ‖i.2 z‖) hrel
   have hp : (0 : ℝ) < (i.1.val : ℝ) := by exact_mod_cast i.1.property.pos
@@ -91,7 +96,9 @@ theorem denominator_sum_le (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
     · intro i hi
       simp only [Pi.one_apply, selectedSquare, if_pos hi, map_one, norm_one, map_pow,
         norm_pow, reduced_local_norm hb hcop hrel i hi, v]
-      rw [two_mul, exp_add, exp_neg, sq, mul_inv_cancel₀ (by positivity)]
+      rw [two_mul, exp_add, exp_neg, sq]
+      rw [pow_two, ← Real.exp_add, Real.exp_neg]
+      exact le_of_eq (mul_inv_cancel₀ (Real.exp_ne_zero _)).symm
     · intro i hi
       simp [selectedSquare, hi]
   have h0 := hc.nonneg
