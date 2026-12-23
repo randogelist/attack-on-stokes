@@ -94,3 +94,40 @@ WX04 — eliminate `RHAX00_FAMILY_DATA` for the selected-family specialization.
 - No CX-only URH theorem established.
 
 Remaining WX endpoints: 4.
+## Exact tail identity and cancellation bottleneck
+
+The source `GrandRHEulerTaylorExchange.primeLaguerreIdentity_of_eulerGerm`
+derives the exact coefficient identity from the Euler germ, scalar Laguerre
+expansion, continuation and absolute prime moment. The source
+`GrandRHLaguerreEnvelope.exponentialTail_of_primeIdentity_and_absoluteMoment`
+then proves the omitted-tail estimate with ratio 677/1000.
+
+Consequently, up to a uniformly bounded (indeed exponentially decaying)
+difference,
+
+  finitePrimeLaguerre(A,D,k) = taylorCoefficient(A,D,k).
+
+The existing `subexponential_iff_of_boundedDifference` transfers the
+subexponential property between these two sequences. Thus the finite
+arithmetic bound is exactly the Taylor-coefficient subexponential bound
+once the analytic Euler/Taylor inputs are in place.
+
+The native Laguerre envelope only gives a crude absolute majorant of
+order 5^k for the prime-sum component. That does NOT imply subexponential
+growth in the project's sense (every base b>1). The needed result is
+cancellation between the pole Taylor coefficient and the truncated
+von-Mangoldt/Laguerre sum. This is the actual RH-bearing arithmetic
+content; no absolute-value estimate alone can close it.
+
+## GIGA transfer test
+
+Existing GIGA endpoints (`gpTableCost`, `gp_rounded_table`,
+`gp_certificate_finite`, `fit_deficiency_bound`) provide prime-local
+costs, an exact exponent table, and a residual-deficiency inequality.
+No inspected declaration identifies these with
+`A.vonMangoldt D n`, `poleTaylorCoefficient A D k`, or the exact
+Laguerre-weighted cutoff sum. The new bridge therefore must construct
+that coefficient-level identification before using any GIGA bound.
+
+Do not claim the finite arithmetic bound from `gpTableCost` alone.
+An exact coefficient transport and a cancellation estimate are required.
