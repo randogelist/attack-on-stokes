@@ -86,3 +86,34 @@ preferred active derivation while the direct fit adapter remains usable.
 - No CX-only URH implication established.
 
 Remaining WX endpoints: 3.
+## PreLean pass 11 — exact projection witness reduction
+
+New source inference: `Data.GPFit θ` already contains both DenominatorLe
+statements needed by `Data.IsFitFamily θ`, with the tighter parameter
+`gpRowBudget*log`. Increase the budget witness to
+`γ_j(p)=gpLoose D p=rowBudget*log p`.
+
+`gp_spare` proves the pointwise budget increase is admissible, and
+`gpLoose_sum` proves its finite-prime total is at most B₀. Since
+`LiftIndex=Icc 1 D.m`, its cardinal is D.m. With A=univ and
+`d=rowDim*(r+k)`, the projection cost is exactly
+
+  projectionCost = rowDim*(r+k)*m*rowBudget*log = gpProjection.
+
+This fixes the pass-4 parameter placement: do not include m in d as well
+as in the cardinal of LiftIndex.
+
+Remaining common-witness issue: produce one θ with both GPFit and the
+global `height_le` field of IsFitFamily. `exists_gpFit` and
+`exists_isFitFamily` are separate existential declarations; their
+witnesses cannot be silently identified.
+
+Adapter simplification: use `NativeGIGAData` as the sole source of b, κ,
+s, σ, a and the exact GIGA saturation. Remove duplicate adapter table
+fields to eliminate an unnecessary matching obligation.
+
+WX01 now consists of the common witness, exact scalar coupling and
+uniform residual-to-integrated-potential estimate. WX02 RowCalibration
+and WX03 selected Coverage remain unchanged.
+
+Remaining WX endpoints: 3.
