@@ -24,7 +24,7 @@ noncomputable section
 namespace URHGIGAPreLean
 
 open TheEndOfRH TheEndOfRH.RHAxioms
-open GPArithmetic
+open GPArithmetic Module
 
 /-- The only intended conjectural input: fixed-scalar GIGA admission. -/
 abbrev GIGAAdmission
