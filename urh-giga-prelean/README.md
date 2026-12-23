@@ -107,9 +107,11 @@ adapter does not prove it from the residual estimate.
 `SixLinkAttachment.lean` uses the exact receiver
 `URH_of_galois_grh_direct`. It derives O01 and Galois continuations from one
 standard `FieldBackground` using `FieldBackground.onTower` and
-`FieldBackground.continuations`. It reduces O02 to the concrete obligation
-`CX_GIGA_GP -> CX_PNT_SPLIT_FOURTH T`, then reuses
-`galois_grh_of_O02`.
+`FieldBackground.continuations`. It reduces O02 to the exact obligation
+`CX_GIGA_GP -> O02Riesz.FieldLevels T`, then reuses
+`O02_of_field_riesz` and `galois_grh_of_O02`. `FieldLevels` is equivalent
+to the cofinal fourth-power Riesz estimate for the actual Dedekind
+`fieldWeight`.
 O03-O06 are compressed into one shared automorphic universe: residual Grand
 products, two GL(1) identifications, and a normalized motivic standard-product
 identity, all with one common `GRAND_RH_on U` consequence from CX.
@@ -124,7 +126,9 @@ certificate.
 This is an attachment contract, not a proof of those fields. In particular,
 `GRAND_RH_on U` and `CX_PNT_SPLIT_FOURTH T` are RH-bearing outputs and must be
 derived from CX_GIGA_GP. The arithmetic identifications and O01 tower
-construction must also be supplied. See `SIX_LINK_ATTACHMENT_AUDIT.md`.
+construction must also be supplied. The O02 bridge must identify the GIGA
+prime readout with the actual Dedekind field-weighted Riesz sum; an upper
+bound on the GIGA residual alone does not provide the required lower bound. See `SIX_LINK_ATTACHMENT_AUDIT.md`.
 
 ## Three explicit bridge obligations
 
