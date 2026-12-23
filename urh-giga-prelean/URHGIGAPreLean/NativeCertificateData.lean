@@ -22,6 +22,8 @@ set_option autoImplicit false
 
 namespace GPArithmetic
 
+variable {Q : Parameters}
+
 /-- All native certificate data for the exact prescribed scalar. -/
 structure NativeGIGAData {Q : Parameters} (D : Data Q) (W : ℂ) where
   l nt : ℕ
