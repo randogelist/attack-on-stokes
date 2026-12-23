@@ -5,7 +5,7 @@ import Mathlib.Algebra.BigOperators.Pi
 /-!
 Pass from a selected height to the denominator of a rational product of
 conjugates. The finite list of automorphisms may contain repetitions.
--/
+-/ 
 
 set_option autoImplicit false
 
@@ -73,7 +73,7 @@ theorem reduced_local_norm (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
     | ofNat n => simpa using hu
     | negSucc n =>
         rw [Int.cast_negSucc, map_neg, norm_neg]
-        simpa using hu
+        simpa [Int.natAbs_negSucc] using hu
   have hm : ‖i.2 (W * (b : ℂ))‖ = ‖i.2 (a : ℂ)‖ :=
     congrArg (fun z : ℂ => ‖i.2 z‖) hrel
   have hp : (0 : ℝ) < (i.1.val : ℝ) := by exact_mod_cast i.1.property.pos
@@ -99,7 +99,7 @@ theorem denominator_sum_le (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
     · intro i hi
       simp only [Pi.one_apply, selectedSquare, if_pos hi, map_one, norm_one, map_pow,
         norm_pow, reduced_local_norm hb hcop hrel i hi, v]
-      exact le_of_eq (hcancel (v i.1.val)).symm
+      simpa [v] using (le_of_eq (hcancel (v i.1.val)).symm)
     · intro i hi
       simp [selectedSquare, hi]
   have h0 := hc.nonneg
