@@ -1,4 +1,5 @@
 import RHRed.GIGAGP_E01.CX_GIGA_GP
+import URHGIGAPreLean.GIGAFourthBridge
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.main
@@ -58,8 +59,7 @@ structure GIGASixLinkAttachment
     (Wstar : (Q : GPArithmetic.Parameters) → GPArithmetic.Data Q → ℂ) where
   T : Secondgen.Admission.OddURH.SplitPNT.Tower
   fieldBackground : Secondgen.Admission.OddURH.Infrastructure.FieldBackground
-  splitFourth : ∀ hCX : GPArithmetic.CX_GIGA_GP Wstar,
-    Secondgen.Admission.OddURH.SplitPNT.CX_PNT_SPLIT_FOURTH T
+  fieldEncoding : GIGAFieldEncoding Wstar T
   upper : GIGAUpperFourLinks Wstar
 
 /-- Recover the four upper links from the common Grand-RH universe.
@@ -97,7 +97,7 @@ theorem selected_URH_of_CX_GIGA_GP_six_links
   let O01 := A.fieldBackground.onTower A.T
   let continuations := A.fieldBackground.continuations
   have hGalois := Secondgen.Admission.OddURH.O02.galois_grh_of_O02
-    O01 continuations (A.splitFourth hCX)
+    O01 continuations (splitFourth_of_CX_and_encoding hCX A.fieldEncoding)
   exact Secondgen.Admission.OddURH.O02Riesz.URH_of_galois_grh_direct
     O01 hGalois g h f m
 
