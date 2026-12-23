@@ -362,3 +362,23 @@ twist before applying `fit_deficiency_bound`.
 
 This is a source-level dependency reduction, not a proof of the
 integrated-potential estimate.
+## Revision 24: inverseProduct local direction audit
+
+The source audit confirms that `RamifiedUse` forms `inverseProduct` from
+weighted inverse `Pair.ratio` values. `GPFit.inv` and the underlying
+twist-existence theorem bound those inverse ratios from above. But the
+fit-deficiency `W_row` requires a lower bound on the p-adic norm of the
+whole inverse product, equivalently upper bounds on the original ratios.
+
+The all-sign inverse-ratio estimate does not by itself reverse direction
+at the same twist. `Pair.ratio_ne_zero_and_real` and `Pair.lValueProd_eq`
+are reusable identities, but the latter leaves twisted/untwisted
+L-value product terms uncontrolled. `HeightLe` for the p-indexed family
+also does not supply a pointwise local lower bound.
+
+Thus the nonempty-use hrow remains open. The next precise endpoint is a
+local reciprocal-control lemma for the actual ramified-use list with
+fixed sign, twist and embedding dependencies.
+
+Evidence correction: the GPFit-to-IsFitFamily module and adapter
+simplification are prepared source, not Lean-verified BX endpoints.
