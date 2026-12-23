@@ -103,12 +103,21 @@ adapter does not prove it from the residual estimate.
 ## Six-link URH attachment
 
 `SixLinkAttachment.lean` uses the exact receiver
-`URH_of_galois_grh_direct`. It reduces O02 to the concrete obligation
+`URH_of_galois_grh_direct`. It derives O01 and Galois continuations from one
+standard `FieldBackground` using `FieldBackground.onTower` and
+`FieldBackground.continuations`. It reduces O02 to the concrete obligation
 `CX_GIGA_GP -> CX_PNT_SPLIT_FOURTH T`, then reuses
-`galois_grh_of_O02` with the ordinary tower and Galois continuation data.
+`galois_grh_of_O02`.
 O03-O06 are compressed into one shared automorphic universe: residual Grand
 products, two GL(1) identifications, and a normalized motivic standard-product
 identity, all with one common `GRAND_RH_on U` consequence from CX.
+
+This removes a duplicated O01/continuation input. A cofinal Galois tower and
+the standard field background are still required. Also note that the existing
+`grh_iff_continuations_and_cofinal` theorem identifies the cofinal fourth-power
+condition with Galois Dedekind RH once the background is supplied: O02 is the
+main RH-bearing implication to prove, not a routine consequence of a local
+certificate.
 
 This is an attachment contract, not a proof of those fields. In particular,
 `GRAND_RH_on U` and `CX_PNT_SPLIT_FOURTH T` are RH-bearing outputs and must be
