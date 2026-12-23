@@ -32,4 +32,4 @@ The [compiler report](AXIOMS.txt) lists `propext`, `Classical.choice` and `Quot.
 
 The [immutable request](https://github.com/randogelist/test/blob/ac0c9a2e1fab3227fc78b850dbf87bd75480326f/requests/m40-grh-e01-cdb19418d62b-r6.json) targeted `+BA089.Main:leanArts` in `rh-red/ba089`. Attempt 1 finished with exit code 0 after 10,062 jobs including dependencies. This is a scoped native work pass. Final certification and database admission are separate.
 
-[Endpoint manifest](../m40/ENDPOINTS.json) · [Paper argument](../m40/GRH-RR-M40-B-Tier.md)
+[Machine and checks](../m40/README.md) · [Even samples](../m40/EVEN_SAMPLES.md) · [Endpoint manifest](../m40/ENDPOINTS.json) · [Paper argument](../m40/GRH-RR-M40-B-Tier.md)
