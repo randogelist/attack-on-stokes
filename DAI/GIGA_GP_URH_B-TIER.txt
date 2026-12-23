@@ -160,3 +160,39 @@ on-paper subbridges awaiting Lean verification. WX01 is reduced to
 the actual scalar identity and residual-to-integrated-potential estimate.
 
 Remaining WX endpoints: 3.
+
+
+## PreLean pass 14 — exact boundary of the projection transfer
+
+The GPFit -> IsFitFamily derivation closes the same-twist fit-family
+subbridge on paper. The exact projection identity also closes the
+exponential projection-cost matching.
+
+However, do not overstate the output of
+nativeGIGA_local_fits_fit_row. It proves only
+
+  ||i(Wstar)|| <= exp(2*gpIndex + projectionCost).
+
+The actual W_row hypothesis of fit_deficiency_bound is
+
+  ||i(Wstar)|| <= ||i(inverseProduct θ t u)|| *
+                   exp(2*e + projectionCost).
+
+The extra inverseProduct local norm factor is not supplied by the
+projection identity. GPFit gives upper bounds for inverse ramified ratios,
+not automatically the lower comparison needed here.
+
+Safe specialization: t=∅ gives inverseProduct=1, P=1, R=0, and makes
+W_row available from the native local certificate. But then the residual
+estimate can reduce to a tautological nonnegative upper bound and does
+not yield the signed M_URH integrated potential.
+
+Therefore WX01 remains open for the useful nonempty ramified-use case:
+construct P and the exact inverseProduct comparison, control correction
+terms, and identify Wstar=A0*Zplus with the frozen signed M_URH statistic.
+
+The adapter currently records both gpFit and fit for the same θ. Once
+the GPFit -> IsFitFamily helper is formalized, the separate fit field
+can be derived from gpFit and removed from the adapter.
+
+Remaining WX endpoints: 3.
