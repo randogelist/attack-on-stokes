@@ -1,0 +1,119 @@
+# GIGA_TO_SPLIT_FOURTH_B-TIER.txt
+
+Branch: main
+Target: CX_GIGA_GP -> CX_PNT_SPLIT_FOURTH(T)
+Mode: B-Tier / pre-lean
+Source base: 0b246dd930f80f7bbad4a2392ed067cde13208de
+Provider policy pin: d6e45427d42404ef1dc0b6e3962c917522965e30
+
+## Exact target
+
+For one fixed cofinal Galois tower T, derive
+
+  GPArithmetic.CX_GIGA_GP Wstar
+    -> Secondgen.Admission.OddURH.SplitPNT.CX_PNT_SPLIT_FOURTH T.
+
+The existing definition is
+
+  CX_PNT_SPLIT_FOURTH T :=
+    UnboundedLevels (fun j =>
+      FourthAt (T.stage j).K (exponent j)).
+
+For a number field K and exponent a, FourthAt K a is
+
+  exists C >= 0, eventually in m,
+    (m^4)/2 - C * (m^4)^a
+      <= riesz (fieldWeight K) (m^4).
+
+Here fieldWeight K n is the degree-weighted contribution of rational
+primes that split completely in K. It is not the GIGA table cost.
+
+## Existing reusable endpoints
+
+GIGA:
+- GPArithmetic.cx_giga_gp_nativeCertificate
+- GPArithmetic.gp_fixed_iff
+- GPArithmetic.gp_table_product
+- GPArithmetic.gp_index_den_eq
+- GPArithmetic.gpIndexScalar_arch
+- GPArithmetic.gpIndexScalar_local
+
+O02 / split-prime:
+- SplitPNT.FourthAt
+- SplitPNT.CX_PNT_SPLIT_FOURTH
+- SplitPNT.fourth_levels
+- O02.O02_of_cofinal_counts
+- O02.galois_grh_of_O02
+
+The O02 conversion from CX_PNT_SPLIT_FOURTH to Galois Dedekind RH is
+already implemented, conditional on TowerBackground and
+GaloisContinuations.
+
+## Exact GIGA arithmetic available
+
+For the GIGA prime table:
+
+  kappa = rho + (B^n).factorization
+  C(kappa) = B^n * C(rho).
+
+For the denominator:
+
+  (B : C)^(-1) = gpIndexScalar D nt.
+
+These are exact prime-valuation/product identities. They do not yet identify
+rho, kappa, gpUnits, or gpTableCost with the actual splitting-prime weight
+fieldWeight K.
+
+## Required bridge decomposition
+
+Introduce a fixed tower interpretation with:
+
+1. QAt : Nat -> GPArithmetic.Parameters
+2. dataAt j : GPArithmetic.Data (QAt j)
+3. a cofinal set of admissible levels;
+4. a prime-row transfer theorem taking the native certificate for the
+   prescribed Wstar (QAt j) (dataAt j) to FourthAt (T.stage j).K
+   (exponent j).
+
+The prepared Lean interface calls this GIGAFieldEncoding.
+
+The composition theorem splitFourth_of_CX_and_encoding is straightforward:
+CX supplies the native certificate at each indexed data instance, and the
+encoding's prime-row transfer supplies the exact FourthAt result.
+
+## Active WX endpoints
+
+WX01 (cofinal field encoding):
+Construct a cofinal set of tower levels with compatible GIGA Parameters/Data
+instances, without selecting unrelated Data objects at each level.
+
+WX02 (prime-row/Riesz transfer):
+From the exact same prescribed-scalar native certificate, prove the
+degree-weighted completely-split-prime Riesz lower bound required by
+FourthAt. This requires an actual identification or domination theorem
+between the GIGA local prime table and fieldWeight K; equality of prime
+indices or a generic valuation bound is insufficient.
+
+No theorem currently inspected establishes WX01 or WX02.
+
+## Logical guards
+
+- Do not assume FourthAt, CX_PNT_SPLIT_FOURTH, GALOIS_DEDEKIND_RH,
+  or any RH/GRH statement as a bridge field.
+- Do not replace the prescribed scalar Wstar with an existential scalar
+  returned by gp_rows_from_joint.
+- TowerBackground and GaloisContinuations are standard field-theoretic
+  suppliers for the O02 receiver; they are not proved by the GIGA arithmetic
+  identity and must be separately constructed from standard mathematics.
+- Even after this O02 bridge closes, O03-O06 and elimination of
+  RHAX00_FAMILY_DATA remain necessary for the full selected URH theorem.
+
+## Evidence status
+
+- Existing source declarations inspected at the source base above.
+- New Lean interface is prepared, not compiled.
+- No worker assignment or CI submission.
+- No WX endpoint promoted to BX.
+- No CX-only Galois Dedekind RH or URH theorem established.
+
+Remaining WX endpoints for this target: 2.
