@@ -131,3 +131,27 @@ that coefficient-level identification before using any GIGA bound.
 
 Do not claim the finite arithmetic bound from `gpTableCost` alone.
 An exact coefficient transport and a cancellation estimate are required.
+## PreLean pass 9 refinement: Taylor coefficient is the true arithmetic target
+
+Source-level reuse now sharpens the target. The exact Euler/Taylor identity
+and the 677/1000 omitted-tail theorem give a bounded difference between
+`finitePrimeLaguerre A D` and `taylorCoefficient A D`. The existing
+`subexponential_iff_of_boundedDifference` therefore makes the finite
+arithmetic bound equivalent to Taylor-coefficient subexponential growth
+once the Euler germ, scalar Laguerre expansion, absolute prime moment and
+continuation/pole analyticity are supplied.
+
+The global absolute Laguerre envelope is only of order 5^k. It cannot
+establish subexponential growth for every base b>1. The true RH-bearing
+arithmetic task is cancellation between the pole Taylor coefficient and
+the truncated von-Mangoldt/Laguerre sum.
+
+The GIGA certificate controls a fixed algebraic scalar and a rounded
+prime-local height table. No inspected endpoint identifies that table
+with the actual `vonMangoldt` coefficients or the pole Taylor term of
+every datum in an all-automorphic `AutomorphicData A`.
+
+See `urh-giga-prelean/PRELEAN_PASS9_TAYLOR_CANCELLATION.md` for the
+four refined WX endpoints and exact receiver chain.
+
+Remaining WX endpoints for the finite-Laguerre route: 4.
