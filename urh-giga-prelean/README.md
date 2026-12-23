@@ -100,6 +100,21 @@ replacing the fixed scalar with the separate M_URH dyadic encoding. Its
 `IntegratedPotentialControlled` predicate is still an open comparison; the
 adapter does not prove it from the residual estimate.
 
+## Six-link URH attachment
+
+`SixLinkAttachment.lean` uses the exact receiver
+`URH_of_galois_grh_direct`. It reduces O02 to the concrete obligation
+`CX_GIGA_GP -> CX_PNT_SPLIT_FOURTH T`, then reuses
+`galois_grh_of_O02` with the ordinary tower and Galois continuation data.
+O03-O06 are compressed into one shared automorphic universe: residual Grand
+products, two GL(1) identifications, and a normalized motivic standard-product
+identity, all with one common `GRAND_RH_on U` consequence from CX.
+
+This is an attachment contract, not a proof of those fields. In particular,
+`GRAND_RH_on U` and `CX_PNT_SPLIT_FOURTH T` are RH-bearing outputs and must be
+derived from CX_GIGA_GP. The arithmetic identifications and O01 tower
+construction must also be supplied. See `SIX_LINK_ATTACHMENT_AUDIT.md`.
+
 ## Three explicit bridge obligations
 
 1. **Finite extraction.**
