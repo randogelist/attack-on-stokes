@@ -1,3 +1,21 @@
+# STATUS CORRECTION — 23 Dec 2026
+
+The GIGA E_s fields are abelian Galois over Q. They cannot by themselves
+be the universal O02 Tower, whose `occurs` field requires an embedding
+of every number field into some stage. Nonabelian Galois fields obstruct
+that identification. The old WX01 proposal to use E_s as the universal
+tower is withdrawn.
+
+The selected congruence prime windows still prove split-prime witnesses
+for E_s, but do not imply splitting in arbitrary tower stages or the
+full `FourthAt` Riesz lower bound.
+
+Preferred route: `DAI/GIGA_TO_GRAND_DIRECT_B-TIER.txt`. The O02 route is
+optional and must use an independently constructed universal tower.
+
+Remaining WX endpoints for this optional O02 target: 2.
+
+---
 # GIGA_TO_SPLIT_FOURTH_B-TIER.txt
 
 Branch: main
