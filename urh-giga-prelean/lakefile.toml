@@ -1,0 +1,16 @@
+name = "URHGIGAPreLean"
+version = "0.1.0"
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[[require]]
+name = "RHRed"
+path = "../rh-red"
+
+[[require]]
+name = "OZDIAsym"
+path = "../OZDI_asym"
+
+[[lean_lib]]
+name = "URHGIGAPreLean"
+roots = ["URHGIGAPreLean.Main"]
