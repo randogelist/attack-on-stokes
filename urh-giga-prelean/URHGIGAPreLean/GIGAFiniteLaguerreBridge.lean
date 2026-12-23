@@ -50,7 +50,7 @@ structure GIGAFiniteLaguerreSuppliers
 conditional Grand-RH closure after the standard analytic and coverage
 interfaces are supplied. The existing direct URH receiver then closes
 the selected family without O01/O02 tower or split-prime estimates. -/
-theorem selected_URH_of_CX_GIGA_GP_via_finite_laguerre
+theorem universal_of_CX_GIGA_GP_via_finite_laguerre
     {Wstar : (Q : GPArithmetic.Parameters) → GPArithmetic.Data Q → ℂ}
     {F : RHFamilyData}
     (hCX : GPArithmetic.CX_GIGA_GP Wstar)
@@ -69,7 +69,7 @@ theorem selected_URH_of_CX_GIGA_GP_via_finite_laguerre
     (hCX : GPArithmetic.CX_GIGA_GP Wstar)
     (S : GIGAFiniteLaguerreSuppliers Wstar TheEndOfRH.RHAxioms.selectedFamilies) :
     TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal :=
-  selected_URH_of_CX_GIGA_GP_via_finite_laguerre hCX S
+  universal_of_CX_GIGA_GP_via_finite_laguerre hCX S
 
 end URHGIGAPreLean
 
