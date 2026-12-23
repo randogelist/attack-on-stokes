@@ -1,0 +1,72 @@
+# GIGA_TO_GRAND_DIRECT_B-TIER.txt
+
+Branch: main
+Target: CX_GIGA_GP -> UNIVERSAL_RH (canonicalFamily F)
+Selected target: CX_GIGA_GP -> UNIVERSAL_RH selectedUniversal
+Mode: B-Tier / pre-lean
+Provider pin: d6e45427d42404ef1dc0b6e3962c917522965e30
+
+## CORRECTION: O02 split-prime bridge is optional, not the shortest route
+
+The source `URHGrandDirect/Spine/Arithmetic.lean` contains:
+- `literal_of_trivial`: trivial GL(1) model + GRAND_RH_on U -> represented Dedekind RH;
+- `fields_of_values`: FieldValues U -> GL1Model trivialHeckeSector U;
+- `grand_of_cover`: GrandMatch + literal Dedekind RH + GRAND_RH_on U -> Grand RH for the family;
+- `canonical_iff_motivic`: a Realization plus Grand RH reduces universal RH to the remaining motivic RH;
+- `URH_of_grand_direct`: existing selected-family receiver using Realization, motivic identification, Grand RH and StandardProducts.
+
+`URHGrandDirect/Spine/FieldsHecke.lean` additionally provides:
+- `all_fields_of_values`: FieldValues U + GRAND_RH_on U -> ALL_FIELD_DEDEKIND_RH;
+- `galois_of_euler`: EulerFields U + GRAND_RH_on U -> GALOIS_DEDEKIND_RH.
+
+Thus a direct Grand route can discharge the zero-location role previously assigned to O01/O02. It does not need `CX_PNT_SPLIT_FOURTH`, `GIGAFieldEncoding`, or the O02 universal split-prime tower, provided the common degree-one Dedekind realization is supplied.
+
+## Prepared bridge
+
+`URHGIGAPreLean/GIGAGrandDirectBridge.lean` defines `GIGAGrandDirectSuppliers` and the generic composition `universal_of_CX_GIGA_GP_via_grand`.
+
+Supplier fields are:
+1. `FieldValues U`: degree-one standard-L realization of every Dedekind zeta;
+2. `GrandMatch F.grand U`: value-level realization of non-character Grand labels;
+3. general Hecke GL(1) model;
+4. finite-order Hecke model or fixed cover;
+5. `GRAND_RH_on U` derived from the same CX;
+6. normalized motivic identification and `StandardProducts`.
+
+The generic receiver constructs `GrandDirect.Realization` and calls the existing `GrandDirect.universal_of_grand`. The selected-family specialization is also stated, but still inherits the existing selected-family datum dependency.
+
+## Why this is shorter
+
+The old O02 route required:
+- a universal cofinal tower covering every number field;
+- GIGA data compatible with cofinally many tower levels;
+- the full completely-split-prime Riesz lower bound.
+
+The GIGA source fields `E = Q(sqrt(-d))(zeta_N1)` are abelian over Q. They cannot themselves be the universal tower stages required by `Tower.covers`, which must eventually contain embeddings of arbitrary number fields, including nonabelian Galois fields. Prime splitting in E also does not imply splitting in a larger arbitrary tower stage.
+
+Therefore do not identify the GIGA E_s sequence with the universal O02 tower. The prime-window congruence remains a valid field-specific split-prime witness, but it does not close O02.
+
+The GrandDirect route replaces that entire tower/Riesz branch by the stronger shared supplier `GRAND_RH_on U` plus `FieldValues U`. This is a route reduction, not a proof of those suppliers.
+
+## Active WX endpoints
+
+WX01 — GIGA -> `GRAND_RH_on U` for one fixed, nonvacuous automorphic universe.
+This is the central RH-bearing bridge. It must not be assumed as a supplier field.
+
+WX02 — GIGA -> exact common realization data (`FieldValues`, `GrandMatch`, Hecke and finite-Hecke models) for the actual family labels.
+
+WX03 — GIGA -> normalized motivic identification and `StandardProducts` for the same U.
+
+WX04 — eliminate `RHAX00_FAMILY_DATA` / construct the exact selected family without a hidden axiom.
+
+Existing receiver composition is reused. No separate O01 relative quotient or O02 split-prime estimate is required on this route, but the corresponding zero-location conclusion is supplied through the trivial GL(1) component of Grand RH.
+
+## Evidence boundary
+
+- Existing GrandDirect source endpoints inspected; no new theorem compiled.
+- New Lean module is a pre-lean interface only.
+- No worker assignment or CI submission.
+- No CX-only URH proof established.
+- `RHAX00_FAMILY_DATA` remains a forbidden hidden dependency for the requested sole-premise result.
+
+Remaining WX endpoints: 4.
