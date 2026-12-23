@@ -109,10 +109,9 @@ comparison; it is not implied by the fit-deficiency theorem alone. -/
 def IntegratedPotentialControlled
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {hCX : CX_GIGA_GP Wstar}
     {h : MURHEquivalence.Provider} {L j k : ℕ}
-    (B : ActualGIGAFitAdapter
-      (hCX := Classical.choice (Classical.propComplete (CX_GIGA_GP Wstar)))
-      h L j k) : Prop :=
+    (B : ActualGIGAFitAdapter hCX h L j k) : Prop :=
   MURHEquivalence.IntegratedPotential h L j k ≤ 200 * (k : ℚ) ^ 3
 
 end URHGIGAPreLean
