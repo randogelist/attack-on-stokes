@@ -74,7 +74,7 @@ constructs both.
 
 `GALOIS_DEDEKIND_RH` is not a harmless helper: it is a full RH statement
 for every finite Galois number field. The revised contract does not assume
-it directly: it asks GIGA to produce `CX_PNT_SPLIT_FOURTH T` and reuses
+it directly: it asks GIGA to produce `O02Riesz.FieldLevels T` (equivalent to `CX_PNT_SPLIT_FOURTH T`) and reuses
 `galois_grh_of_O02` with O01 and Galois continuations. `GRAND_RH_on U` is
 also an RH statement for the selected automorphic universe and must itself
 be derived from CX_GIGA_GP, not imported as an unproved field.
