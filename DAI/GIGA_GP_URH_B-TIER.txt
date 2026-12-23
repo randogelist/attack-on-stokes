@@ -278,3 +278,42 @@ The projectionCost choose-witness issue, nonempty inverseProduct hrow,
 scalar/provider coupling and integrated-potential estimate remain open.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 17 — inverseProduct lower-bound audit
+
+Source inspected:
+- `RamifiedUse` stores a pair, sign and natural weight;
+- `inverseProduct` is the finite product of inverse `Pair.ratio` values
+  raised to those weights;
+- `Data.GPFit.inv` and the underlying
+  `exists_mFoldTwist_selmerLengthLe` supply upper bounds on the
+  inverse ratios, for every sign s;
+- `Pair.ratio_ne_zero_and_real` supplies nonzeroness and reality;
+- `Pair.lValueProd_eq` relates a product of squared ratios to the
+  twisted/untwisted L-value products and the twist-level norm.
+
+Direction check: the hrow factor requires a lower bound on
+`||i(inverseProduct)||`, equivalently upper bounds on the original
+ratios. The existing GPFit inverse-ratio estimate is the opposite
+direction. Varying the sign s does not by itself identify the ratio
+with the reciprocal at the same twist. The product identity does not
+give the needed local lower bound without additional control of its
+L-value product terms.
+
+HeightLe for inverseProduct is also an upper global height statement
+for a p-indexed family of twists; it does not yield a pointwise lower
+bound at each deficient prime. The twist θ(i) varies with the p-adic
+embedding, so a global product formula for one fixed algebraic number
+cannot be applied without a separate coherence theorem.
+
+Therefore no existing source endpoint closes the nonempty-use hrow.
+Safe next target is an explicit local reciprocal-control lemma for the
+actual finite ramified-use list, with all sign, twist and embedding
+dependencies fixed. Do not claim it follows from `GPFit.inv` alone.
+
+CORRECTION to pass-15 status: the GPFit -> IntrinsicFit -> IsFitFamily
+source derivation is prepared and indexed, but remains uncompiled; it is
+not yet a Lean-verified BX endpoint. The adapter field elimination is
+source-level only.
+
+Remaining WX endpoints: 3.
