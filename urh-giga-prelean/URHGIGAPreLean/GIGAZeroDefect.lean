@@ -16,6 +16,26 @@ set_option autoImplicit false
 
 namespace GPArithmetic
 
+/-- A native fixed-scalar certificate forces its prescribed scalar to be
+algebraic over Q. This is a mandatory compatibility test for the analytic
+instantiation Wstar = A0 * Zplus. -/
+theorem nativeGIGACertificate_algebraic
+    {Q : Parameters} {D : Data Q} {W : ℂ}
+    (hcert : NativeGIGACertificate D W) :
+    IsAlgebraic ℚ W := by
+  rcases hcert with ⟨l, nt, y, δ, s, σ, a, b, κ, hrest⟩
+  rcases hrest with ⟨_, _, _, _, _, hAlg, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  exact hAlg
+
+/-- CX therefore forces the prescribed analytical scalar to be algebraic
+at every admissible Data instance. -/
+theorem cx_giga_gp_algebraic
+    {Wstar : (Q : Parameters) → Data Q → ℂ}
+    (hCX : CX_GIGA_GP Wstar)
+    (Q : Parameters) (D : Data Q) :
+    IsAlgebraic ℚ (Wstar Q D) :=
+  nativeGIGACertificate_algebraic (cx_giga_gp_nativeCertificate hCX Q D)
+
 /-- A native fixed-scalar certificate has no residual denominator. -/
 theorem nativeGIGACertificate_residual_eq_one
     {Q : Parameters} {D : Data Q} {W : ℂ}
