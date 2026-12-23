@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -124,7 +124,7 @@
     },
     {
       "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt",
-      "role": "BA-089. Dirichlet GRH to M40 acceptance through real Poisson samples and moment reconstruction."
+      "role": "BA-089. From the UniversalRR equivalence to M40 acceptance through arithmetic and spectral moments."
     },
     {
       "path": "ENDPOINTS_BY_TIER.txt",
@@ -241,6 +241,14 @@
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt"
       ],
       "source_roots": [
+        "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT",
+        "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean",
+        "urh-zeta-word/ZetaWord/Spine/Digamma.lean",
+        "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean",
+        "The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean",
+        "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/AHVRPNTOrders.lean",
+        "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
+        "rh-red/weakpnt/RHRedWeakPNT/M149",
         "rh-red/RHRed/GIGAGP/M40",
         "rh-red/weakpnt/RHRedWeakPNT/M40"
       ],
@@ -608,8 +616,8 @@
     "Historical evidence remains bound to its exact recorded source and target."
   ],
   "latest_scoped_refresh": {
-    "source_snapshot": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
-    "scope": "BA-089 only. Dirichlet GRH to acceptance on prescribed M40 inputs.",
+    "source_snapshot": "77cd6cc79ed4438470b5f8bb1881453537980101",
+    "scope": "BA-089 only. Index eleven Leaner jobs and reduce the conditional M40 argument to the zero mass and integrated shift identities.",
     "family_register": "rh-red/m40/ENDPOINTS.json"
   }
 }

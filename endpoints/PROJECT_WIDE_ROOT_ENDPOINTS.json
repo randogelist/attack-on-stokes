@@ -1,7 +1,7 @@
 {
   "$schema": "PROJECT_WIDE_ENDPOINT_INDEX.schema.json",
   "schema": "attack-on-stokes-project-wide-root-endpoints-v2",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_snapshot": "a4a84c0f241d0b889d7b36d5353d2aa33e887ed4",
@@ -9,8 +9,8 @@
   "classification": "STATIC_PROJECT_WIDE_PRINCIPAL_ROOT_INVENTORY",
   "authority_index": "endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json",
   "latest_scoped_refresh": {
-    "source_snapshot": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
-    "scope": "BA-089 only. Dirichlet GRH to acceptance on prescribed M40 inputs.",
+    "source_snapshot": "77cd6cc79ed4438470b5f8bb1881453537980101",
+    "scope": "BA-089 only. Index eleven Leaner jobs and reduce the conditional M40 argument to the zero mass and integrated shift identities.",
     "family_register": "rh-red/m40/ENDPOINTS.json"
   },
   "status_axes": {
@@ -215,11 +215,11 @@
       "provider_state": "OPEN",
       "request_state": "NONE",
       "main_project_goal": false,
-      "summary": "Under Dirichlet GRH, a common spectrum at integer arguments determines the integrated prime sum and yields M40.AllYes for all q ≥ 2 and n ≥ 0, with both parities.",
+      "summary": "The checked UniversalRR equivalence at a = 3/2 and the real expansions supply the characterwise starting point. The paper derives M40.AllYes under Dirichlet GRH for q ≥ 2 and n ≥ 0, with both parities.",
       "depends_on_roots": [],
-      "open_conditions": ["Formalize the normalized primitive Poisson identities under Dirichlet GRH.", "Derive the arithmetic profile moments from the shared spectral samples, then assemble the bounds into GridFormula in Lean."],
+      "open_conditions": ["Sum the two checked responses, transport analytic multiplicities from centered RR roots to StripZero and obtain HadamardIdentity under GRH.", "Prove the compact prime and correction moments, reindex by ℕ and recover the integrated formula. Bound its remainder to obtain PerronEstimates.shift.", "Compose gridFormula_of_dirichlet and yes_of_grid with the finite comparisons. No single Lean target has checked this composition with the two derived inputs."],
       "aliases": ["BA-089"],
-      "notes": ["See rh-red/m40/ENDPOINTS.json for the paper, finite checks and exact source revisions of the supporting Lean results.", "The open conditions describe Lean formalization. The paper assumes GRH and makes no assertion about M149 equivalence or blank-tape search."]
+      "notes": ["Eleven exact work passes are recorded in rh-red/m40/ENDPOINTS.json. The two remaining analytic inputs feed the existing grid implication.", "The open conditions describe Lean formalization. The paper assumes GRH and makes no assertion about M149 equivalence or blank-tape search."]
     },
     {
       "id": "HARDY-LITTLEWOOD-AFFINE",

@@ -13,17 +13,62 @@
   "conclusion": "GPArithmetic.M40.AllYes",
   "statement": "For every q >= 2 and n >= 0 there is a finite time when the run from testInput q n is in state YES.",
   "input": "U_q(t) is the product of (q*j+1)^(t-j) over 1 <= j <= t with q*j+1 prime. A = U_q(2*n^2), B = U_q(n*(n+q))^4. The externally supplied tape is singleInput (2^A) B.",
-  "scope": "Both parities. The paper asserts only the forward implication on fresh inputs. RR denotes the Dirichlet Poisson identity for all real heights and positive widths.",
+  "scope": "One-way acceptance on fresh tapes for both parities. RR is the Universal Riemann Rebirth Resolvent. Only real arguments s > 1 are used for the arithmetic response.",
   "paper_steps": [
     {
-      "sections": "2–3",
-      "result": "Primitive completions give one spectrum per modulus for all integer s >= 2. At s = 1 the value is defined from that spectrum.",
-      "reference": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRAssembly.lean"
+      "sections": "2.1",
+      "result": "Restrict to primitive characters. Use the forward implication of UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT at centered shift a = 3/2 (s = 2).",
+      "reference": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean"
     },
     {
-      "sections": "4–6",
-      "result": "Moment inversion and the explicit bounds give the arithmetic GridFormula.",
-      "reference": "rh-red/RHRed/GIGAGP/M149Proof/ForwardExtra.lean"
+      "sections": "2.2",
+      "result": "Zero defect at one shift forces every centered root onto the line. Apply UniversalRR.full_expansion at each s > 1 with a = s - 1/2.",
+      "reference": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean"
+    },
+    {
+      "sections": "3.1–3.2",
+      "result": "Pair UniversalRR.full_eq_xi with Zeta7GDMRH.primitiveEulerResponse_eq_negMangoldt on the same completion. Sum over primitive inducers with all multiplicities.",
+      "reference": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean"
+    },
+    {
+      "sections": "3.3–4",
+      "result": "Use the nonnegative coefficients and their sum at two for uniform convergence of the compact prime profile. Use the spectral inequality p_1 ≤ 3 p_2 for the correction.",
+      "reference": "rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean"
+    },
+    {
+      "sections": "4.1",
+      "result": "Apply arch_series_nonneg at s/2 and (s+1)/2. Split the two absolutely convergent series by elementary fractions.",
+      "reference": "urh-zeta-word/ZetaWord/Spine/Digamma.lean"
+    },
+    {
+      "sections": "4.2",
+      "result": "The even samples increase from s = 6, whereas a finite spectrum would tend to zero. Enumerate the countably infinite occurrence set by ℕ.",
+      "reference": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean"
+    },
+    {
+      "sections": "4.2",
+      "result": "Apply moment_spectrum unchanged and recover the integrated formula by moment_unique.",
+      "reference": "rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean"
+    },
+    {
+      "sections": "5",
+      "result": "Apply hadamardTotal_le with characterEstimates to bound the mass. Bound the fixed correction coefficients using the sample at two.",
+      "reference": "rh-red/weakpnt/RHRedWeakPNT/M149/Reduction.lean"
+    },
+    {
+      "sections": "6.1",
+      "result": "Use strip_iff and DirichletPrimitiveOrders.order to pass from level to primitive zeros. Combine AHVRPNTOrders.primitive and Primitive.normalization with translation and division by a nonzero constant.",
+      "reference": "The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean"
+    },
+    {
+      "sections": "6.1",
+      "result": "Use the identity of analytic orders on the critical line, including central and multiple zeros, before grouping the occurrence sums over StripZero.",
+      "reference": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/AHVRPNTOrders.lean"
+    },
+    {
+      "sections": "6.1",
+      "result": "Supply HadamardIdentity and PerronEstimates.shift with k = 1 − e and b = B₀ under GRH. Apply gridFormula_of_dirichlet.",
+      "reference": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean"
     },
     {
       "sections": "7–8",
@@ -32,8 +77,9 @@
     }
   ],
   "open_lean_steps": [
-    "Formalize the normalized primitive Poisson identities under Dirichlet GRH.",
-    "Derive the arithmetic profile moments from the shared spectral samples, then assemble the bounds into GridFormula in Lean."
+    "Sum the two checked responses, transport analytic multiplicities from centered RR roots to StripZero and obtain HadamardIdentity under GRH.",
+    "Prove the compact prime and correction moments, reindex by ℕ and recover the integrated formula. Bound its remainder to obtain PerronEstimates.shift.",
+    "Compose gridFormula_of_dirichlet and yes_of_grid with the finite comparisons. No single Lean target has checked this composition with the two derived inputs."
   ],
   "finite_checks": [
     {
@@ -54,6 +100,285 @@
   ],
   "supporting_runs": [
     {
+      "source_commit": "8852ae32e986c46d6ca8613c31f433f2164ef37f",
+      "package": "OZDI_asym",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT.main:leanArts",
+      "worker": "leaner-e-02",
+      "request": "urr-resolvent-e02-8852ae32e986-r1",
+      "request_url": "https://github.com/randogelist/test/blob/a7750c7477967df42f8f31cbaa6f9f227a3c9908/requests/urr-resolvent-e02-8852ae32e986-r1.json",
+      "run_id": 51083588230,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51083588230/job/157734967888",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Expansion.lean",
+          "declaration": "Secondgen.Admission.OddURH.GrandReadout.Completed.rr_expansion",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Defect.lean",
+          "declaration": "Secondgen.Admission.OddURH.GrandReadout.Completed.rr_prime_eq",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.xi_nonzero",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.full_expansion",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.critical_summable",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.defect_nonneg",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.off_hasSum",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.lower_bound",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean",
+          "declaration": "UniversalRR.character_iff",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean",
+          "declaration": "UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean",
+          "declaration": "UniversalRR.unbundled",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean",
+          "declaration": "UniversalRR.three_halves",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean",
+          "declaration": "UniversalRR.one_shift_each",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "The equivalence at each fixed shift a > 1/2, the primitive full expansion and the prime-series identity. All 13 listed declarations have the same three reported axioms. The job did not build the M40 argument."
+    },
+    {
+      "source_commit": "fbcab0f830410ea0c29f02f5e8b017e46ba92f0a",
+      "package": "attack-on-zeta",
+      "target": "+ZETA7_GDMRH_CONDITIONAL.GDMRHCP:leanArts",
+      "worker": "leaner-e-01",
+      "request": "zeta7-gdmrh-cp-20261212-e01-r16",
+      "request_url": "https://github.com/randogelist/test/blob/d88abab4273ef6fadd3aa33cf924009534295c76/requests/zeta7-gdmrh-cp-20261212-e01-r16.json",
+      "run_id": 48942189262,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/48942189262/job/150529604722",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean",
+          "declaration": "Zeta7GDMRH.primitiveEulerResponse_eq_negMangoldt",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "Same completion as UniversalRR. The named Euler response was printed with only the three standard axioms in the successful GDMRHCP run. No AHVR premise occurs in this declaration."
+    },
+    {
+      "source_commit": "6fce3a46fd4164ecfaf5040c2032d6c481ac6df3",
+      "package": "rh-red/weakpnt",
+      "target": "+RHRedWeakPNT.M149.NativeCriterion:leanArts",
+      "worker": "leaner-e-01",
+      "request": "m149-giga-gp-e01-6fce3a46fd41-r1",
+      "request_url": "https://github.com/randogelist/test/blob/a30cedadef6357cc46a0cd7b1285473bea8f0cd4/requests/m149-giga-gp-e01-6fce3a46fd41-r1.json",
+      "run_id": 51405292483,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51405292483/job/158835236968",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean",
+          "declaration": "GPArithmetic.M149.primitiveValue_sum_nonneg",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean",
+          "declaration": "GPArithmetic.M149.slope_expansion",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean",
+          "declaration": "GPArithmetic.M149.eulerSlope",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/Reduction.lean",
+          "declaration": "GPArithmetic.M149.characterEstimates",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "Coefficient positivity, the prime series at two and all three character estimates. They give a summable majorant for the arithmetic profile and feed hadamardTotal_le."
+    },
+    {
+      "source_commit": "91765e6dc1016d121ed8514c7b149fedbf53a48c",
+      "package": "urh-zeta-word",
+      "target": "+ZetaWord.main:leanArts",
+      "worker": "leaner-e-01",
+      "request": "urh-zeta-word-e01-91765e6dc101-02",
+      "request_url": "https://github.com/randogelist/test/blob/91234c27130b88f7a678f6121710e999af4a237e/requests/urh-zeta-word-e01-91765e6dc101-02.json",
+      "run_id": 51037697423,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51037697423/job/157577788745",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "urh-zeta-word/ZetaWord/Spine/Digamma.lean",
+          "declaration": "URHConditional.ZetaWord.arch_series_nonneg",
+          "evidence": "Imported in the successful target, without a separate axiom report in this job."
+        },
+        {
+          "source": "urh-zeta-word/ZetaWord/Spine/Arch.lean",
+          "declaration": "URHConditional.ZetaWord.arch_positive",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "The imported arch_series_nonneg supplies the convergent digamma series. The job printed arch_positive, which uses that series, with the three standard axioms. The series had no separate axiom print."
+    },
+    {
+      "source_commit": "37539c5331df0662b605bb44a2bba4a51a5bc8fe",
+      "package": "OZDI_asym",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.main:leanArts",
+      "worker": "leaner-e-06",
+      "request": "dai-urh-o02-riesz-37539c5331df-e06",
+      "request_url": "https://github.com/randogelist/test/blob/2f5daa815f47163b1ed2d3daa3d4b6c185317495/requests/dai-urh-o02-riesz-37539c5331df-e06.json",
+      "run_id": 50607483648,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/50607483648/job/156156080553",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean",
+          "declaration": "Secondgen.Admission.OddURH.O02Riesz.gamma_slope_step",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean",
+          "declaration": "Secondgen.Admission.OddURH.O02Riesz.prime_compact_moment",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "The shift-by-two recurrence for the real gamma factor applies here. The paired number-field tent moment uses different coefficients and samples. It is included for comparison only."
+    },
+    {
       "source_commit": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
       "package": "rh-red/weakpnt",
       "target": "+RHRedWeakPNT.M40.Resolvent:leanArts",
@@ -68,22 +393,183 @@
       "declarations": [
         {
           "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean",
-          "declaration": "GPArithmetic.M40.RR.moment_unique"
+          "declaration": "GPArithmetic.M40.RR.moment_unique",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
         },
         {
           "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean",
-          "declaration": "GPArithmetic.M40.RR.moment_spectrum"
+          "declaration": "GPArithmetic.M40.RR.moment_spectrum",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
         }
       ],
       "scope": "Continuous moment uniqueness and the summed spectral moment identity. Both printed axiom reports contain propext, Classical.choice and Quot.sound."
     },
     {
-      "source_commit": "4e5899aa7eb4d809df40d76ba58066bb63213aa3",
+      "source_commit": "b4d8b4b8490fde2de7aadf0ca230e741a0f8fbe6",
+      "package": "The_end_of_rh",
+      "target": "+TheEndOfRH.LiteratureRH.Descent.DirichletPrimitiveOrders:leanArts",
+      "worker": "leaner-e-08",
+      "request": "urh-dirichletprimitiveorders-e08-b4d8b4b8490f-r1",
+      "request_url": "https://github.com/randogelist/test/blob/f8d554a7752b2b5ffd953736a3d6f98ff2365839/requests/urh-dirichletprimitiveorders-e08-b4d8b4b8490f-r1.json",
+      "run_id": 51080299901,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51080299901/job/157723537011",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean",
+          "declaration": "TheEndOfRH.LiteratureRH.Descent.DirichletPrimitiveOrders.order",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean",
+          "declaration": "TheEndOfRH.LiteratureRH.Descent.DirichletPrimitiveOrders.correctionOrder",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletAllLevels.lean",
+          "declaration": "TheEndOfRH.LiteratureRH.Descent.DirichletAllLevels.strip_iff",
+          "evidence": "Imported in the successful target, without a separate axiom report in this job."
+        }
+      ],
+      "scope": "The equality of meromorphic orders and the zero equivalence in the open strip pass from a level character to its primitive inducer. Conversion to centered analytic orders remains."
+    },
+    {
+      "source_commit": "2d7daa20aabfb89b618fd04e6f6fdd90ffe02723",
+      "package": "LeanCutout/CompilePackets/AHVRPNT",
+      "target": "+AHVRPNTChecks:leanArts",
+      "worker": "leaner-e-01",
+      "request": "full-ahvrpnt-20261212-2d7daa20-e01-r1",
+      "request_url": "https://github.com/randogelist/test/blob/cc10c813d7d405fb5e4e8cd2a7d1fc019e49bfb8/requests/full-ahvrpnt-20261212-2d7daa20-e01-r1.json",
+      "run_id": 48947914024,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/48947914024/job/150548081753",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
+          "declaration": "AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity",
+          "evidence": "The A34 import check printed the signature. The job did not print a separate axiom report for this declaration."
+        }
+      ],
+      "scope": "A34 checks that a primitive L-function and the AHVR completion have equal analytic order on the critical line, including central and multiple zeros."
+    },
+    {
+      "source_commit": "63987f688f6ec3f4a23125f799b13af56a1c05d5",
+      "package": "OZDI_asym",
+      "target": "+OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.AHVRPNTOrders:leanArts",
+      "worker": "leaner-e-08",
+      "request": "urh-ahvrpntorders-e08-63987f688f6e-r2",
+      "request_url": "https://github.com/randogelist/test/blob/a55fbf6fc9a831d493e1f393426451d253207cd1/requests/urh-ahvrpntorders-e08-63987f688f6e-r2.json",
+      "run_id": 51096291856,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51096291856/job/157779438692",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/AHVRPNTOrders.lean",
+          "declaration": "Secondgen.Admission.OddURH.AHVRPNTOrders.primitive",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "On the critical line the primitive meromorphic order, after applying untop₀, is the integer cast of the completion multiplicity. No Artin or AHVR assumption appears in primitive."
+    },
+    {
+      "source_commit": "48fc651fb9f04834ef78c4c58226af1e595ed817",
+      "package": "rh-red/weakpnt",
+      "target": "+RHRedWeakPNT.M149.NativeCriterion:leanArts",
+      "worker": "leaner-e-01",
+      "request": "m149-giga-gp-e01-48fc651fb9f0-r1",
+      "request_url": "https://github.com/randogelist/test/blob/7b6a309950d503dd3baede459c8bc9b0c658ee9b/requests/m149-giga-gp-e01-48fc651fb9f0-r1.json",
+      "run_id": 51403585316,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51403585316/job/158829237775",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.critical_weight",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.hadamardTotal_le",
+          "evidence": "Imported in the successful target, without a separate axiom report in this job."
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.zeroSum_bound",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.imprimitive_bound",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.level_projection",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean",
+          "declaration": "GPArithmetic.M149.gridFormula_of_dirichlet",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "scope": "GridFormula from HadamardIdentity, CharacterEstimates, PerronEstimates and GRH. The proof uses the imprimitive bound and projection. The scalar mass inequality needs only CharacterEstimates."
+    },
+    {
+      "source_commit": "f80266a755d94ada7b0b513579903e967b084739",
       "package": "rh-red/weakpnt",
       "target": "+RHRedWeakPNT.M40.FromGRH:leanArts",
       "worker": "leaner-e-01",
-      "request": "m40-grh-e01-4e5899aa7eb4-r1",
-      "request_url": "https://github.com/randogelist/test/blob/d2188a1a02c16db2a4a1a6eda12191e00d8688d0/requests/m40-grh-e01-4e5899aa7eb4-r1.json",
+      "request": "m40-grh-e01-f80266a755d9-r1",
+      "request_url": "https://github.com/randogelist/test/blob/252fe352a3546cddd58b770fcd4b80b16c5b882d/requests/m40-grh-e01-f80266a755d9-r1.json",
       "run_id": 51407794373,
       "attempt": 1,
       "job_url": "https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902",
@@ -92,19 +578,30 @@
       "declarations": [
         {
           "source": "rh-red/RHRed/GIGAGP/M40/Singleton.lean",
-          "declaration": "GPArithmetic.M40.accepts_of_le"
+          "declaration": "GPArithmetic.M40.accepts_of_le",
+          "printed_axioms": [
+            "propext",
+            "Quot.sound"
+          ]
         },
         {
           "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean",
-          "declaration": "GPArithmetic.M40.yes_of_grid"
+          "declaration": "GPArithmetic.M40.yes_of_grid",
+          "evidence": "Imported in the successful target, without a separate axiom report in this job."
         },
         {
           "source": "rh-red/weakpnt/RHRedWeakPNT/M40/FromGRH.lean",
-          "declaration": "GPArithmetic.M40.allYes_of_grh"
+          "declaration": "GPArithmetic.M40.allYes_of_grh",
+          "printed_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "Check.computed._native.native_decide.ax_1_1"
+          ]
         }
       ],
       "scope": "The machine and grid implications are supporting steps. The earlier allYes_of_grh still assumes HadamardIdentity and DirichletLZerosOnLine → PerronEstimates in addition to GRH. Its finite scan uses native_decide."
     }
   ],
-  "evidence_boundary": "No Lean declaration or work pass for the full paper implication. No certification or database admission."
+  "evidence_boundary": "The eleven successful jobs are separate work passes at the recorded revisions. The number-field tent theorem is only a comparison. There is no Lean pass for the full paper implication, certification or database admission."
 }

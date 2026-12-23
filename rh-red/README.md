@@ -24,7 +24,7 @@ application. The two selected URH implications remain conditional.
 
 The [M149 and M40 results on Leaner](LEANER_MACHINE_RESULTS.md) list the checked revisions and the assumptions for each Dirichlet GRH implication.
 
-[BA-089](m40/GRH-RR-M40-B-Tier.md) derives M40 acceptance from Dirichlet GRH on paper using real Poisson samples. The [endpoint manifest](m40/ENDPOINTS.json) separates the checked steps from the open Lean work.
+[BA-089](m40/GRH-RR-M40-B-Tier.md) derives M40 acceptance from Dirichlet GRH on paper using the [UniversalRR equivalence](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26) checked on Leaner 2 and the M40 results checked on Leaner 1. The [eleven supporting jobs](m40/ENDPOINTS.json) include the primitive Euler response, the digamma series, preservation of zero orders and the grid implication. The mass and shift identities remain to be formalized under GRH.
 
 ## Measured results
 

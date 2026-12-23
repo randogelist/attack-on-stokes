@@ -2,7 +2,7 @@
 
 **[BA-089](../../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt) · B-Tier derivation · 23 December 2026**  
 [Endpoint manifest](ENDPOINTS.json) · [Project-wide index](../../endpoints/README.md)  
-Paper proof conditional on Dirichlet GRH, including the conductor-one zeta function. The finite computations are reproducible with the two linked scripts. Sections 1–6 give the analytic argument. Sections 7–8 give the arithmetic and machine argument. Section 9 records what Leaner 1 checked.
+Paper proof conditional on Dirichlet GRH, including the conductor-one zeta function. The finite computations are reproducible with the two linked scripts. Sections 1–6 give the analytic argument. Sections 7–8 give the arithmetic and machine argument. Section 9 separates eleven supporting Leaner runs from the remaining formalization.
 
 ## 1. Statement
 
@@ -14,75 +14,112 @@ $$
 
 **Theorem.** Under Dirichlet GRH, for every such $q,n$ there exists a finite time at which the literal 40-working-state machine reaches YES on the fresh tape with unary denominator $2^A$ and the single row $(2,B)$. Both parities are allowed. The quantifiers are $\forall q,n\,\exists T$, with a new input for each pair.
 
-We will prove
+**RR** is the [Universal Riemann Rebirth Resolvent](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26). The proof uses real shifts only. Its first step is the forward direction of a Lean equivalence. The following steps connect that result to the M40 lemmas.
 
+| Step | Mathematical output | Evidence |
+|---|---|---|
+| Primitive GRH | Every RR defect vanishes at $a=3/2$ | [Leaner 2](https://github.com/randogelist/test/actions/runs/51083588230/job/157734967888) checked the equivalence for every fixed $a>1/2$. |
+| Characterwise RR | The same real log derivative has both a pole sum and a prime expansion | The RR expansion and the [primitive Euler response](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean#L186-L198) use the same completion. §3 sums over the characters. |
+| Moments | The integrated prime sum has the expansion (9) | [Leaner 1](https://github.com/randogelist/test/actions/runs/51412023058/job/158858522688) checked the spectral moments and uniqueness. The arithmetic moment calculation is in §4. |
+| Error bounds | The progression satisfies `GridFormula` | The paper supplies the mass and shift required by the [checked grid implication](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L429-L439). |
+| Comparison and execution | $A\le B$ and M40 reaches YES | [Leaner 1](https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902) checked the implication from the grid and finite comparisons. |
+
+## 2. Start at the checked RR equivalence
+
+### 2.1. One fixed shift
+
+Restrict the [all-character hypothesis](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/dependencies/compact-4330/project/src/Statements.lean#L10-L16) to primitive characters. This gives [TheEndOfRH.DIRICHLET_GRH](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/The_end_of_rh/DirichletGRH/Statement.lean#L11-L23), including conductor one. For each primitive factor $\eta$, write $\Xi_\eta$ for [its entire completion](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L21-L27). The centered function and its distinct roots are
+$$
+ h_\eta(z)=\Xi_\eta(1/2+z)/\Xi_\eta(3),\qquad
+ z_i=\beta_i+i\gamma_i,\qquad m_i=\operatorname{ord}_{z_i} h_\eta.
+$$
+The [root type is countable](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandDivisor.lean#L120-L132), and each mass is analytic order. [UniversalRR.full_eq_xi](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean#L35-L44) cancels the normalization at 3. For $a>1/2$ write
+$$
+ R_\eta(a)=\Re\frac{\Xi'_\eta}{\Xi_\eta}(1/2+a),\qquad
+ D_\eta(a)=R_\eta(a)-\sum_{\beta_i=0}m_i\frac{a}{a^2+\gamma_i^2}.
+$$
+The [Lean theorem](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26) states, for any such fixed $a$,
+$$
+ \mathrm{DIRICHLET\_GRH}\ \Longleftrightarrow\
+ \forall\eta\text{ primitive},\ D_\eta(a)=0.
+$$
+Apply it once at $a=3/2$, corresponding to $s=2$. This gives $D_\eta(3/2)=0$ for every $\eta$. The cached specialization named [three_halves](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L42-L45) instead sets $s=3/2$, or $a=1$. We use the general theorem.
+
+### 2.2. One root set for every sample
+
+The [off-line sum and witness bound](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean#L64-L82) give
+$$
+ D_\eta(a)=\sum_{\beta_i\ne0}m_i
+       \frac{a-\beta_i}{(a-\beta_i)^2+\gamma_i^2}.
+$$
+Every term is strictly positive because $\beta_i<1/2<a$. The zero defect at $3/2$ therefore forces $\beta_i=0$ for every root. This is the content of [rr_zero_iff](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Defect.lean#L72-L80). Now apply [UniversalRR.full_expansion](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Dirichlet.lean#L60-L67) at **any** $a>1/2$ and substitute $\beta_i=0$ to get
+$$
+ R_\eta(a)=\sum_i m_i\frac{a}{a^2+\gamma_i^2}.\tag{1}
+$$
+This is a convergent sum. A central root contributes $m_i/a$. The expansion is already proved using [Primitive.order](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrimitive.lean#L130-L150) and [Completed.rr_expansion](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Expansion.lean#L113-L123). No independent Hadamard product, nonprincipal divisor supply or identity at arbitrary imaginary heights is required.
+
+**Why one shift suffices here.** The defect is evaluated on actual zeros and detects every off-line zero. This argument would fail for a list of arbitrary real numbers fitted to the value at two. The fixed root set in (1) supplies the subsequent moments.
+
+## 3. Combine the two checked expansions
+
+### 3.1. The prime response of one primitive factor
+
+Let $f$ be the conductor of $\eta$, let $\epsilon$ be zero for an even character and one for an odd character, and put $\delta=\mathbf 1_{f=1}$. There is a direct arithmetic evaluation of (1). [Zeta7GDMRH.primitiveEulerResponse_eq_negMangoldt](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean#L186-L198) assumes primitivity and $\Re s>1$. Its left side is the complex logarithmic derivative of the [same completion](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L21-L27) as in §2. Take its real part at real $s>1$ and use the [definition of the correction](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L70-L75). Writing $\psi=\Gamma'/\Gamma$ gives
 $$
  \begin{aligned}
- \mathrm{Dirichlet\ GRH}&\Longrightarrow\mathrm{Poisson\ identities}
- \Longrightarrow\mathrm{real\ samples}\\
- &\Longrightarrow\mathrm{GridFormula}
- \Longrightarrow A\le B\Longrightarrow\mathrm{M40.AllYes}.
+ R_\eta(s-1/2)
+  &=\delta\left(\frac1s+\frac1{s-1}\right)+\frac12\log(f/\pi)
+    +\frac12\psi((s+\epsilon)/2)\\
+  &\quad-\sum_{m\ge2}\frac{\Lambda(m)\Re\eta(m)}{m^s}.
  \end{aligned}
 $$
+The correction includes $\delta/s$. The theorem adds $\delta/(s-1)$ separately. The series $\sum_{m\ge2}\Lambda(m)\Re\eta(m)m^{-s}$ converges absolutely to $-\Re(L'/L)(s,\eta)$. The [companion identity](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean#L136-L140) gives the logarithmic derivative directly. This particular result uses no AHVR premise. The encompassing GDMRHCP theorem is unnecessary here.
 
-Here **RR** means the two-real-variable identity in [AHVR.PoissonIdentity](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRAssembly.lean#L19), with the [primitive completion](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRCharacter.lean#L18) and the [WA03 interpretation](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/The_end_of_rh/B-Tier.txt#L261-L281). Only the scalar identity is needed. The all-scale additive KGRH criterion is a different claim. This proof uses neither additive KGRH nor a comparison between machines.
+The [general RR prime identity](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/Spine/Defect.lean#L113-L119) gives a second route through the completion factor and the logarithmically weighted Euler coefficients. The direct evaluation above avoids redoing that differentiation.
 
-## 2. From GRH to one spectrum at every height and width
+### 3.2. One countable spectrum at level $q$
 
-For a primitive character $\eta$ of conductor $f$ and parity $\epsilon\in\{0,1\}$, use
+Fix $q\ge2$, put $d=\varphi(q)$ and take all characters $\chi\bmod q$ with primitive inducers $\chi^*$ of conductors $f_\chi$. Form the countable set
 $$
- \Xi_\eta(s)=
- [s(s-1)]^{\mathbf 1_{f=1}}
- (f/\pi)^{(s+\epsilon)/2}\Gamma((s+\epsilon)/2)L(s,\eta).
+ I_q=\coprod_{\chi\bmod q}\ \coprod_{i\in\operatorname{Root}(h_{\chi^*})}
+       \{1,\ldots,m_i\}.
 $$
-A nonzero factor independent of $s$ has no effect. In particular the conductor-one branch is a constant multiple of Riemann's entire $\xi$.
+For an occurrence $\nu=(\chi,i,r)$ let $t_\nu=\gamma_i$. Repeating an ordinate $m_i$ times retains its exact mass. Characters with coincident ordinates contribute separately. Hereafter $i$ in an unqualified spectral sum indexes occurrences in $I_q$.
 
-We use the classical unconditional facts about these completions. They are entire of order at most one. Their zeros are precisely the nontrivial zeros with multiplicity, and the functional equation and conjugation give
-$H(z)=\omega\overline{H(-\bar z)}$ for $H(z)=\Xi_\eta(1/2+z)$ and $|\omega|=1$. The unconditional nonvanishing on $\Re s=1$, the functional equation and removal of the conductor-one poles take care of the strip boundaries. See [Helfgott, Part I, §§3.5.5 and 3.7.3–4](https://webusers.imj-prg.fr/~harald.helfgott/anglais/PartI.pdf#page=58). The primitive cases are included in the hypothesis for all moduli. GRH is used here to place every zero of $H$ on the imaginary axis.
-
-Write its central multiplicity as $m$ and the other zeros as $i\gamma$, repeating each occurrence. The centered genus-one factorization is
-$$
- H(z)=z^m e^{c+bz}\prod_{\gamma\ne0}
-       \left(1-\frac z{i\gamma}\right)\exp\left(\frac z{i\gamma}\right),
- \qquad \sum_{\gamma\ne0}\gamma^{-2}<\infty .
-$$
-Each noncentral factor is invariant under reflection followed by conjugation. The central factor contributes only a sign. Comparing the logarithmic derivatives of the remaining exponentials gives $b=-\bar b$. In each logarithmic derivative of a noncentral factor the correcting constant $1/(i\gamma)$ is also purely imaginary. Thus for **the same ordinates** and every $\tau\in\mathbb R$, $a>0$,
-$$
- \Re\frac{\Xi'_\eta}{\Xi_\eta}(1/2+a+i\tau)
- =\sum_\gamma\frac{a}{a^2+(\tau-\gamma)^2}. \tag{1}
-$$
-The sum includes $m$ copies of zero. It converges absolutely by the displayed inverse-square bound. This argument works for each complex character separately. It does not require the ordinates of a single character to come in opposite pairs.
-
-## 3. The countable certificate actually used
-
-Fix $q\ge2$, put $d=\varphi(q)$, and sum over all $d$ characters $\chi\bmod q$ using their primitive inducers $\chi^*$ of conductors $f_\chi$. **The character sums below are totals, with no division by $d$.** Write $e,o$ for the even and odd counts. At $q=2$ these are $1,0$. For $q>2$ they are $d/2,d/2$ by orthogonality at $-1$. There is one conductor-one summand. Define
+**The character sums below are totals, with no division by $d$.** Write $e,o$ for the even and odd counts. At $q=2$ these are $1,0$. For $q>2$ they are $d/2,d/2$ since summing $\chi(-1)$ gives $e-o=0$ by orthogonality and the primitive inducer agrees at $-1$. Exactly the principal character has conductor one. Define
 $$
  D=\sum_\chi\log f_\chi,\quad C=\frac{D-d(\log\pi+\gamma_E)}2,
  \quad F(s)=-\sum_\chi\Re\frac{L'}{L}(s,\chi^*)\quad(s>1),
 $$
-where $\gamma_E$ is Euler's constant. With $\psi=\Gamma'/\Gamma$, put
+where $\gamma_E$ is Euler's constant. Put
 $$
  H_q(s)=\frac1s+\frac1{s-1}+\frac{D-d\log\pi}{2}
     +\frac e2\psi(s/2)+\frac o2\psi((s+1)/2).
 $$
-
-**Real sample condition.** There is one multiset of real ordinates $(t_i)_i$ for this $q$ such that, for every integer $s\ge2$,
+Sum (1) and the prime response in §3.1 over the same finite family. The nonnegative series in (1) can be grouped by character, so for every real $s>1$,
 $$
  P(s):=\sum_i p_s(t_i)=H_q(s)-F(s),\qquad
  p_s(t)=\frac{s-1/2}{(s-1/2)^2+t^2}. \tag{2}
 $$
-The sums must converge. Equation (1) gives (2) by disjoint union over $\chi$, taking $\tau=0$, $a=s-1/2$. This proves the sample condition under GRH. In the rest of the proof the ordinates can be any witnesses of (2). Their identification with actual zeros is no longer needed.
 
-The total at $s=2$ fixes
+### 3.3. The samples consumed by M40
+
+| Purpose | Argument $s$ | Centered shift $a$ | Source |
+|---|---|---|---|
+| Spectral mass | $2$ | $3/2$ | Twice (2) |
+| Moment $n\ge0$ | $n+3$ | $n+5/2$ | (2) on the same $I_q$ |
+| Constant $u$ | $1$ | $1/2$ | Comparison with the mass, outside the RR shift range |
+
+At $s=2$ we obtain
 $$
  \begin{aligned}
  W&=2P(2)=\sum_i\frac3{9/4+t_i^2}=3+D-d\,g_q-2F(2),\\
  g_q&=\log\pi+\gamma_E+\frac{2o}{d}(\log2-1).
  \end{aligned} \tag{3}
 $$
-Indeed $\psi(1)=-\gamma_E$ and $\psi(3/2)=2-\gamma_E-2\log2$. Define $u=P(1)$ **from the ordinates**. There is no evaluation of the singular Euler expression at 1. Term by term $0\le p_1(t)\le(3/2)\,2p_2(t)$, so $0\le u\le3W/2$. In particular the only arithmetic samples required are $2,3,\ldots$.
+Indeed $\psi(1)=-\gamma_E$ and $\psi(3/2)=2-\gamma_E-2\log2$. Define $u=\sum_i p_1(t_i)$ **from the ordinates**. Since $0\le p_1(t)\le3p_2(t)$ termwise, this sum converges and $0\le u\le3W/2$. We never plug $s=1$ into (2) or into the two singular summands on its right.
 
-The original certificate has a continuum of test points. Its restriction here consists of countably many scalar identities on one common spectrum. A single bound at $2$ controls size but does not determine the prime sum. The remaining samples do that work.
+Only integer arguments of (2) are used from now on. Equations (2) and (3) retain the conductor and parity conventions of the [grid proof](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L81-L101). The moments use $I_q$ directly. Section 6 identifies the corresponding weighted sums on the project’s strip zeros to reuse the existing grid theorem.
 
 ## 4. Recover the primitive prime sum by ordinary moments
 
@@ -95,7 +132,21 @@ $$
  \mathcal T_s S:=\int_1^\infty S(y)y^{-s-2}\,dy
  =\frac{F(s)}{s(s+1)}. \tag{4}
 $$
-In fact the integral of $(y-m)_+$ against this weight is $m^{-s}/[s(s+1)]$. Absolute convergence follows from $\Lambda(m)\le\log m$ and the [Dirichlet Euler product](https://dlmf.nist.gov/25.15#E2).
+Let $c_m=\Lambda(m)\sum_\chi\Re\chi^*(m)$. There is a compact proof of (4) using the same interval as [moment_unique](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean#L55-L71). For $0<x\le1$,
+$$
+ x^3 S(1/x)=\sum_{m\ge2} c_m x^2(1-mx)_+.
+$$
+The [coefficient positivity theorem](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean#L54-L70) gives $c_m\ge0$, including at primes dividing $q$. Sum [slope_expansion](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean#L72-L98) at the primitive characters. The result is
+$$
+ \sum_{m\ge2}\frac{c_m}{m^2}=F(2)=-\operatorname{primitiveSlope}(q).
+$$
+Every summand of the compact profile is continuous on $[0,1]$ and vanishes at zero. Its absolute value is at most $c_m/m^2$ since it vanishes for $x\ge1/m$. The very same series therefore proves uniform convergence, continuity at zero and the validity of termwise integration. For $s=n+3$,
+$$
+ \int_0^1 x^{n+2}(1-mx)_+\,dx
+ =\int_0^{1/m}(x^{s-1}-mx^s)\,dx
+ =\frac{m^{-s}}{s(s+1)}.
+$$
+Thus the ordinary $n$th moment of this compact profile is exactly $F(s)/[s(s+1)]$ by §3.1. For (4) at $s=2$ as well, integrate $(y-m)_+$ against $y^{-s-2}$ directly. Absolute convergence follows from $\sum_{m\ge2}|c_m|m^{-s}<\infty$.
 
 ### 4.1. The elementary terms
 
@@ -103,8 +154,6 @@ Write $b_j=e$ for even $j$ and $b_j=o$ for odd $j$. Set
 $$
  c_0=-1+C-o\log2,\qquad c_{-1}=-\frac32+C+e(1-\log2).
 $$
-These are the finite parts of $H_q$ at $0,-1$. To check them, the pole of $\psi(z)$ at zero is $-1/z$, its finite part there is $-\gamma_E$, and
-$\psi(1/2)=-\gamma_E-2\log2$, $\psi(-1/2)=\psi(1/2)+2$.
 Put
 $$
  B_0=c_0+u,\quad B_{-1}=c_{-1}+W/2,\quad
@@ -116,19 +165,31 @@ $$
 $$
 No coefficient in this expression is fitted to the desired inequality.
 
-Here is a direct check of its transform. The [digamma expansion](https://dlmf.nist.gov/5.7#E6) gives
+For the gamma terms use [ZetaWord.arch_series_nonneg](https://github.com/randogelist/attack-on-stokes/blob/91765e6dc1016d121ed8514c7b149fedbf53a48c/urh-zeta-word/ZetaWord/Spine/Digamma.lean#L104-L112) at $v/2$ and divide by two. With the [digamma values and recurrence](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Gamma/Digamma.lean#L47-L58), for $v>0$ this gives
 $$
- H_q(s)=\frac1s+\frac1{s-1}+C+
- \sum_{r\ge0}\left(\frac d{2r+2}-\frac e{s+2r}-\frac o{s+2r+1}\right).
+ V(v)=\sum_{r\ge1}\frac{v}{2r(2r+v)}
+     =\frac{\psi(1+v/2)+\gamma_E}{2},\qquad
+ \frac{\psi(v/2)+\gamma_E}{2}=V(v)-\frac1v .
 $$
-Truncate in complete $r$-blocks and divide by $s(s+1)$. The truncated rational function tends to zero at infinity. Its partial fractions at $1,0,-1$ are
+Thus $H_q(s)=1/(s-1)+(1-e)/s-o/(s+1)+C+eV(s)+oV(s+1)$. Apply the following two termwise identities.
 $$
- \frac{1}{2(s-1)},\qquad
- \frac{1-e}{s^2}+\frac{c_0-(1-e)}s,\qquad
- \frac{o}{(s+1)^2}+\frac{o-c_{-1}}{s+1},
+ \begin{aligned}
+ \frac{V(s)}{s(s+1)}
+ &=\sum_{r\ge1}\frac{1/(s+1)-1/(s+2r)}{2r(2r-1)},\\
+ \frac{V(s+1)}{s(s+1)}
+ &=\sum_{r\ge1}\frac{1/s-1/(s+2r+1)}{2r(2r+1)}.
+ \end{aligned}
 $$
-using the finite parts of the truncation in this calculation. Each further pole $-j$, $j\ge2$, gives $-b_j/[j(j-1)(s+j)]$. The paired summands are locally $O_q((1+|s|)/r^2)$ away from the poles, so the finite parts converge after removing the specified principal parts. The tail fractions converge absolutely. Since
-$\mathcal T_s(y^{v+1})=1/(s-v)$ and $\mathcal T_s(y^{v+1}\log y)=1/(s-v)^2$ for $v=1,0,-1,-2,\ldots$, this proves
+All series are absolutely convergent. The second row's coefficients sum to $V(1)=1-\log2$. Those in the first sum to $\log2$, since both sets together sum to $\sum_{j\ge2}1/[j(j-1)]=1$. Collecting terms gives
+$$
+ \begin{aligned}
+ \frac{H_q(s)}{s(s+1)}
+  &=\frac{1}{2(s-1)}+\frac{1-e}{s^2}+\frac{c_0-(1-e)}s\\
+  &\quad+\frac{o}{(s+1)^2}+\frac{o-c_{-1}}{s+1}
+    -\sum_{j\ge2}\frac{b_j}{j(j-1)(s+j)} .
+ \end{aligned}
+$$
+For $v=1,0,-1,-2,\ldots$ we have $\mathcal T_s(y^{v+1})=1/(s-v)$ and $\mathcal T_s(y^{v+1}\log y)=1/(s-v)^2$. Substituting (5) now yields
 $$
  \mathcal T_s\big(y^2/2+R(y)\big)
  =\frac{H_q(s)}{s(s+1)}+\frac{u}{s}-\frac{W/2}{s+1}.
@@ -160,11 +221,22 @@ $$
 For the last identity, decompose the fraction into
 $1/[(s-\rho)s(s+1)]+1/(\rho s)-1/[(\rho+1)(s+1)]$ before taking real parts.
 
+**Use the existing sequence theorem unchanged.** [moment_wave](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean#L79-L109) proves (8) for one ordinate. [moment_spectrum](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean#L124-L149) uses a sequence indexed by $\mathbb N$. Here is a short proof that $I_q$ is countably infinite, using only the same samples.
+
+For integers $s\ge6$, $F(s+2)\le F(s)$ by the nonnegative coefficients in §4. The [shift by two for the gamma factor](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L24-L43), equivalently the digamma recurrence, yields
+$$
+ H_q(s+2)-H_q(s)=\frac e s+\frac o{s+1}
+ -\frac2{s(s+2)}-\frac2{(s-1)(s+1)}>0.
+$$
+Indeed $e+o=d\ge1$. After multiplication by $s+1$ the two losses together are at most $2/s+2/(s-1)<1$. By (2) we have $P(s+2)>P(s)$. In particular $P(8)>P(6)\ge0$. If $I_q$ had finite cardinality $N$, we would have $P(8+2k)\le N/(15/2+2k)$ for every $k$, contradicting $P(8+2k)\ge P(8)>0$.
+
+Choose a bijection $\mathbb N\to I_q$ and let $\gamma$ be its ordinate sequence. The weight sum for $\gamma$ is $W$ by (3). Reindexing (8) therefore permits direct use of the checked continuity and moment theorems with every multiplicity intact.
+
 Define $f(0)=0$ and for $0<x\le1$ let
 $$
  f(x)=x^3\big[y^2/2+R(y)-S(y)\big],\qquad y=1/x.
 $$
-This is continuous. Each new summand of $S$ enters with value zero, $S(y)=O_q(y^2\log(2y))$, and $R(y)=O_q(y\log(2y))$. Changing variables gives
+This is continuous. The compact prime sum is continuous by §4, the tail in (5) converges uniformly, and $R(y)=O_q(y\log(2y))$ as $y$ tends to infinity. Changing variables gives
 $$
  \int_0^1 x^n f(x)\,dx
  =\mathcal T_{n+3}\big(y^2/2+R-S\big)
@@ -179,9 +251,7 @@ The absolute sum of the spectral terms is at most $y^{3/2} W$. This derives the 
 
 ## 5. Bound the constants at the precision the existing grid proof uses
 
-First $F(2)\ge0$. For $p\nmid q$ the sum of $\Re\chi^*(p^k)$ is $d$ times the indicator of $p^k\equiv1\bmod q$. For $p^v\Vert q$, write $q=p^v m$. Only characters trivial on the $p^v$ component have a nonzero primitive value there. They are in bijection with characters modulo $m$, so the sum is $\varphi(m)$ times the indicator of $p^k\equiv1\bmod m$. These nonnegative coefficients prove the assertion. At $q=2$ the ten terms of $-\zeta'/\zeta(2)$ with indices $2,3,4,5,7,8,9,11,13,16$ already sum to more than $0.50486$.
-
-The principal conductor is one, hence $D\le(d-1)\log q$. Also $\log\pi+\gamma_E\ge1.721$. For example, $H_{16}^{\rm harm}-\log16-1/32\ge0.5768$ is a lower bound for $\gamma_E$, since $H_m^{\rm harm}-\log m-1/(2m)$ increases to $\gamma_E$ by the trapezoid inequality for $1/x$. Use $\pi>3.1415$ to get $\log\pi>1.1445$. Consequently $g_q\ge1.414$ when $q>2$. Equation (3) now gives
+At this stage (3) is exactly the scalar expression bounded by [hadamardTotal_le](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L127-L142). Its only analytic input is supplied by [characterEstimates](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/Reduction.lean#L13-L19). The latter gives $\log\pi+\gamma_E\ge1.721$, $F(2)\ge0.5$ for $q=2$ and $F(2)\ge0$ for $q\ge3$. The [conductor estimate](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L109-L126) uses the principal conductor one to give $D\le(d-1)\log q$. Thus $g_q\ge1.414$ when $q>2$. Substitution gives
 $$
  0\le W\le d\,Z_q,\qquad
  Z_q=\begin{cases}
@@ -191,7 +261,7 @@ $$
 $$
 In the exceptional case the upper bound before rounding is $3-1.721-1=0.279$.
 
-Here is a shortcut for the finite parts. Put $J=3+D-dg_q$. From (3) we have $0\le W\le J\le3+d\log q$. The identity $J=3+2C+2o(1-\log2)$ gives
+To bound the constants in (5), use the same sample at two. Put $J=3+D-dg_q$. From (3) we have $0\le W\le J\le3+d\log q$. The identity $J=3+2C+2o(1-\log2)$ gives
 $$
  B_0=u+J/2-5/2-o,\qquad
  B_{-1}=(J+W)/2-3+(e-o)(1-\log2).
@@ -232,7 +302,20 @@ $$
  \frac{7+3\log q+(1+\log q/\log2)\log y}{\sqrt y}
  +\frac{26+\log q}{y}.
 $$
-At $y=qt+1$ this is exactly [GridFormula](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M149Proof/ForwardExtra.lean#L80). It was derived using only (2) as the spectral assumption. In particular neither an assumed equality between a witness list and actual zeros nor an assumed remainder estimate is needed for this implication.
+At $y=qt+1$ this is exactly [GridFormula](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M149Proof/ForwardExtra.lean#L80). This establishes the bound directly on paper.
+
+### 6.1. Reuse the checked grid implication
+
+The [grid implication](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L429-L439) also gives a shorter formal route. Its zero type [StripZero](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L27-L45) uses all characters at level $q$, with multiplicity attached to each distinct zero. The following identification supplies the required normalization.
+
+* For a fixed $\chi$ put $\rho=1/2+z$. The completion has [all its zeros in the open strip](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrimitive.lean#L67-L72). [DirichletAllLevels.strip_iff](https://github.com/randogelist/attack-on-stokes/blob/b4d8b4b8490fde2de7aadf0ca230e741a0f8fbe6/The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletAllLevels.lean#L27-L44) and [twistedCompletion_zero_iff at zero twist](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXHeckeTwist.lean#L110-L120) give a bijection between the level zeros and the centered roots for $\chi^*$. [DirichletPrimitiveOrders.order](https://github.com/randogelist/attack-on-stokes/blob/b4d8b4b8490fde2de7aadf0ca230e741a0f8fbe6/The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean#L31-L53) gives equal meromorphic orders for the two $L$-functions. Both are analytic there, so their analytic orders agree.
+* Under the GRH hypothesis, $\Re\rho=1/2$. Apply [lFunction_order_eq_multiplicity](https://github.com/randogelist/attack-on-stokes/blob/2d7daa20aabfb89b618fd04e6f6fdd90ffe02723/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean#L38-L47) to $\chi^*$. It identifies the primitive analytic order with the [multiplicity of its completion](https://github.com/randogelist/attack-on-stokes/blob/2d7daa20aabfb89b618fd04e6f6fdd90ffe02723/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeZeros.lean#L29-L32), even at $\rho=1/2$. The [primitive order theorem](https://github.com/randogelist/attack-on-stokes/blob/63987f688f6ec3f4a23125f799b13af56a1c05d5/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/AHVRPNTOrders.lean#L14-L26) gives this step directly in the meromorphic-order convention of the preceding result after applying `untop₀`. Its proof only needs the primitive factor and the line condition.
+* [Primitive.normalization](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWXGrandPrimitive.lean#L26-L32) equates this completion with $\Xi_{\chi^*}$. Multiplication by $1/\Xi_{\chi^*}(3)\ne0$ and translation by $1/2$ preserve the order by [analyticOrderAt_mul](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Analytic/Order.lean#L509-L517) and [analyticOrderAt_comp_of_deriv_ne_zero](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/Analytic/Order.lean#L573-L580). Hence $m_i=\operatorname{analyticOrderNatAt}(L(\,\cdot\,,\chi),\rho)$.
+* Group the $m_i$ equal terms in $I_q$ over each distinct pair $(\chi,\rho)$. Equations (3) and (7) ensure absolute convergence. The resulting mass and wave sums are exactly the sums of `hadamardWeight` and `zeroTerm` in the project.
+
+Consequently (3) gives [HadamardIdentity](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L98-L107). Equation (9) with (5) gives [PerronEstimates.shift](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L386-L391) with **one pair for each modulus**, $k=1-e$ and $b=B_0$. After subtracting $y[k(\log y-1)+b]$, the remaining expression is exactly $o(\log y+1)-B_{-1}-T(y)$, bounded in §5 for every $y\ge8$.
+
+Under the fixed GRH hypothesis, these two inputs and `characterEstimates` feed `gridFormula_of_dirichlet`. Its proof already includes `zeroSum_bound`, `imprimitive_bound` and `level_projection`. Only its arithmetic conclusion is used here.
 
 ## 7. From the grid estimate to the prime products
 
@@ -304,13 +387,38 @@ The fresh tape contains $2^A$ live marks, a bar, two live marks, a colon, $B$ li
 
 The [checked singleton invariant](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M40/Singleton.lean#L38-L62) consumes one exponent mark per trial. With $2^a$ live denominator marks, a positive $a$ leads to $2^{a-1}$ marks, and a single survivor is restored on every further trial. The finish path reaches YES when the exponent is exhausted and one mark remains. Induction on the remaining exponent gives acceptance whenever $a\le b$ on the tape with denominator $2^a$ and row $(2,b)$. Substitute $a=A$, $b=B$.
 
-**This proves the stated conditional implication on paper.** Generating $q,n,A,B$ and writing the tapes is external. The theorem concerns fresh inputs only and requires no M149 machine theorem.
+**This proves the conditional implication on paper.** Generating $q,n,A,B$ and writing the tapes is external. The theorem concerns fresh inputs only and requires no M149 machine theorem.
 
 ## 9. Lean boundary and reproducibility
 
-See the [machine results on Leaner](../LEANER_MACHINE_RESULTS.md) for the full build history.
+### Which results have already been checked?
 
-* [Moments.lean](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean) proves uniqueness for continuous real profiles from all natural moments. [Resolvent.lean](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean) proves the partial fractions, uniform control, continuity and summed moment identity in §4.2. [Leaner 1](https://github.com/randogelist/test/actions/runs/51412023058/job/158858522688) passed at **35cc1d4f4ae841b322d6daa99b43bb48c48d075b**. The two printed results use only propext, Classical.choice and Quot.sound.
-* [Direct.lean](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean) supplies the path from the grid estimate and finite comparisons to M40.AllYes. The [earlier Leaner 1 run](https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902) checked that route at **f80266a755d94ada7b0b513579903e967b084739**. The older end theorem takes two additional analytic premises. Its built-in finite check uses native evaluation.
-* The GRH-to-completion argument, the translation from the real arithmetic samples to the moments of the specific prime profile, and the assembly of these estimates into GridFormula remain paper steps for the new route. This document does not report a Lean proof from GRH alone, a database admission or a proof of GRH.
-* Execute **python rr-margins.py** and **node ../m149/check-weights.cjs** from this folder to reproduce the rational and integer checks. The analytic calculation adapts the project's [integrated formula](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/m149/forward/forward.md#L57) to total sums, a countable sample condition and the existing [grid constants](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M149Proof/Forward.lean#L37-L47).
+| Job | What BA-089 can use |
+|---|---|
+| [E02 · 51083588230](https://github.com/randogelist/test/actions/runs/51083588230/job/157734967888) | [UniversalRR](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26) and the full pole expansion. All 13 printed reports use only `propext`, `Classical.choice` and `Quot.sound`. |
+| [E01 · 48942189262](https://github.com/randogelist/test/actions/runs/48942189262/job/150529604722) | [Primitive Euler response](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/Spine/PrimitiveEulerResponse.lean#L186-L198) for the same completion. This [printed declaration](https://github.com/randogelist/attack-on-stokes/blob/fbcab0f830410ea0c29f02f5e8b017e46ba92f0a/attack-on-zeta/ZETA7_GDMRH_CONDITIONAL/GDMRHCP.lean#L81-L82) has only those three axioms. |
+| [E01 · 51405292483](https://github.com/randogelist/test/actions/runs/51405292483/job/158835236968) | [Positivity and the sum at two](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/EulerSlope.lean#L54-L105) supply the arithmetic majorant. [characterEstimates](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/Reduction.lean#L13-L14) supplies the numerical estimates. |
+| [E01 · 51037697423](https://github.com/randogelist/test/actions/runs/51037697423/job/157577788745) | [arch_series_nonneg](https://github.com/randogelist/attack-on-stokes/blob/91765e6dc1016d121ed8514c7b149fedbf53a48c/urh-zeta-word/ZetaWord/Spine/Digamma.lean#L104-L112) gives the gamma series. It is [used in the proof of arch_positive](https://github.com/randogelist/attack-on-stokes/blob/91765e6dc1016d121ed8514c7b149fedbf53a48c/urh-zeta-word/ZetaWord/Spine/Arch.lean#L88-L112). The job printed the axiom report for `arch_positive`. |
+| [E06 · 50607483648](https://github.com/randogelist/test/actions/runs/50607483648/job/156156080553) | [gamma_slope_step](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Recurrence.lean#L24-L43) gives the recurrence in §4.2. The [number-field tent calculation](https://github.com/randogelist/attack-on-stokes/blob/37539c5331df0662b605bb44a2bba4a51a5bc8fe/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHO02Riesz/Spine/Tent.lean#L134-L179) uses paired coefficients and a different sequence of moments. It cannot supply (4) directly. |
+| [E01 · 51412023058](https://github.com/randogelist/test/actions/runs/51412023058/job/158858522688) | [moment_spectrum](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean#L124-L149) and [moment_unique](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean#L55-L71). |
+| [E08 · 51080299901](https://github.com/randogelist/test/actions/runs/51080299901/job/157723537011) | [DirichletPrimitiveOrders.order](https://github.com/randogelist/attack-on-stokes/blob/b4d8b4b8490fde2de7aadf0ca230e741a0f8fbe6/The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/DirichletPrimitiveOrders.lean#L31-L53) preserves orders on descent to primitive characters. |
+| [E01 · 48947914024](https://github.com/randogelist/test/actions/runs/48947914024/job/150548081753) | [A34](https://github.com/randogelist/attack-on-stokes/blob/2d7daa20aabfb89b618fd04e6f6fdd90ffe02723/LeanCutout/CompilePackets/AHVRPNT/AHVRPNTChecks/A34.lean#L1-L3) checks the signature of [lFunction_order_eq_multiplicity](https://github.com/randogelist/attack-on-stokes/blob/2d7daa20aabfb89b618fd04e6f6fdd90ffe02723/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean#L38-L47) for primitive characters on the line. |
+| [E08 · 51096291856](https://github.com/randogelist/test/actions/runs/51096291856/job/157779438692) | [AHVRPNTOrders.primitive](https://github.com/randogelist/attack-on-stokes/blob/63987f688f6ec3f4a23125f799b13af56a1c05d5/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/AHVRPNTOrders.lean#L14-L26) converts the primitive meromorphic order to completion multiplicity. Its printed report uses only the three standard axioms. |
+| [E01 · 51403585316](https://github.com/randogelist/test/actions/runs/51403585316/job/158829237775) | [gridFormula_of_dirichlet](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L429-L439) contains the projection and error estimates. It requires the two identities supplied on paper in §6.1. |
+| [E01 · 51407794373](https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902) | [yes_of_grid](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean#L27-L39) uses the grid and finite comparisons. The [native finite check](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/weakpnt/RHRedWeakPNT/M149/ArithmeticChecks.lean#L12-L17) adds a `native_decide` axiom to the earlier `allYes_of_grh`. |
+
+### What remains to formalize
+
+1. **Sum the responses and identify the zeros.** Prove (2)–(3) with the actual parity counts and the conductor-one term. Transfer multiplicities through normalization and translation as in §6.1. This yields `HadamardIdentity` under the given GRH hypothesis.
+2. **Match the compact moments.** Formalize the prime profile, the two rational gamma identities and the sequence reindexing. Use the existing moment theorems to obtain (9). With the coefficient bounds of §5, take $k=1-e$ and $b=B_0$ in `PerronEstimates.shift`.
+3. **Compose the checked implications.** Once those two inputs exist as Lean terms, the remaining application has the following form. Here `hfinite` is the explicit finite premise or its native proof.
+
+```lean
+GPArithmetic.M40.yes_of_grid
+  (GPArithmetic.M149.gridFormula_of_dirichlet hh
+    GPArithmetic.M149.characterEstimates hp grh) hfinite
+```
+
+This application is a proposed proof term. The [endpoint manifest](ENDPOINTS.json) binds the eleven supporting jobs to their own sources and distinguishes declarations with individual axiom reports from imported lemmas. The [machine results](../LEANER_MACHINE_RESULTS.md) record the older conditional theorem. There is no single checked Lean declaration for the full implication from GRH alone. BA-089 remains a conditional B-Tier derivation.
+
+Run `python rr-margins.py` and `node ../m149/check-weights.cjs` from this folder to reproduce the rational and integer checks. The analytic calculation adapts the project's [integrated formula](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/m149/forward/forward.md#L57) to total sums and the existing [grid constants](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M149Proof/Forward.lean#L37-L47).

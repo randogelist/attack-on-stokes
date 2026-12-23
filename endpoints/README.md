@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
 **Prior scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
-**Latest scoped refresh:** `35cc1d4f4ae841b322d6daa99b43bb48c48d075b` (BA-089, Dirichlet GRH to M40 only)  
+**Latest scoped refresh:** `77cd6cc79ed4438470b5f8bb1881453537980101` (BA-089, UniversalRR to M40 only)  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -81,7 +81,7 @@ packaging, or an equivalence theorem does not promote WA/WX to AX.
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, initial Montgomery indexing, Apéry zeta(5), and Monster continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt) | Montgomery path consolidation and corrected ordinary/graded root classification. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) | AHVR historical donor, verified-at-r7 GDMRH receiver, and pending GDMRHCP root. |
-| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt) | BA-089 covers the conditional Dirichlet GRH to M40 derivation. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt) | BA-089 uses the checked UniversalRR equivalence in the conditional M40 proof. |
 | [`../ENDPOINTS_BY_TIER.txt`](../ENDPOINTS_BY_TIER.txt) | Historical full-source endpoint inventory; not current precedence authority. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central AX/identity register. |
 | [`../A_TIER/README.md`](../A_TIER/README.md) | A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation. |
@@ -150,14 +150,18 @@ although its package-local canonical ledger owns exact mirror/source evidence.
 
 ### Dirichlet GRH and M40
 
-**[BA-089 · GRH-RR-M40](../rh-red/m40/GRH-RR-M40-B-Tier.md)** is a B-Tier paper implication.
-Under Dirichlet GRH, real Poisson samples determine the integrated prime
-sum by moment uniqueness. The resulting comparison gives YES on the fresh
-M40 input for each modulus and index, including both parities.
+**[BA-089 · GRH-RR-M40](../rh-red/m40/GRH-RR-M40-B-Tier.md)** starts from
+the [Universal Riemann Rebirth Resolvent](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26).
+[Leaner 2](https://github.com/randogelist/test/actions/runs/51083588230/job/157734967888) checked the equivalence at every fixed shift above one half.
+At shift $3/2$ the forward direction puts every centered root on the line.
+The checked primitive Euler response uses the same completion. The paper
+sums over characters, recovers the integrated prime sum by moments and
+identifies the multiplicities used in the existing grid implication.
 
-The [endpoint manifest](../rh-red/m40/ENDPOINTS.json) lists the finite checks,
-the two supporting Leaner 1 runs and the remaining formalization steps.
-The full implication has no matching Lean work pass.
+The [endpoint manifest](../rh-red/m40/ENDPOINTS.json) records eleven supporting
+jobs. The missing Lean proofs are the mass identity and the integrated
+remainder estimate under GRH. The grid and M40 implications already exist.
+Acceptance on every prescribed fresh tape remains a B-Tier result.
 
 ### 4. Hardy–Littlewood, Twin Prime, Montgomery, and Goldbach
 
