@@ -75,7 +75,9 @@ projection identity alone is insufficient.
 
 `ActualGIGAFitAdapter.lean` has been revised to receive the fixed-scalar
 CX premise and obtain `NativeGIGAData` directly from
-`nativeGIGADataOfCX hCX Q D`.
+`nativeGIGADataOfCX hCX Q D`. It now also requires both `gpFit : D.GPFit θ`
+and `fit : D.IsFitFamily θ` as fields over the SAME stored θ, so the
+inverse-ratio witnesses cannot silently come from a different twist.
 
 The adapter no longer stores a second independent `a,b,κ,s,σ` or a
 separate `fit_table_saturated` premise. The fit-deficiency theorem uses
