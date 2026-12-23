@@ -42,6 +42,7 @@ mathematical certification.
 - `URHGIGAPreLean/GIGAGrandDirectBridge.lean`: alternate direct Grand receiver that exposes the automorphic supplier package.
 - `URHGIGAPreLean/GIGAFiniteLaguerreBridge.lean`: preferred direct route through the finite prime-Laguerre arithmetic bound.
 - `PRELEAN_PASS8_FINITE_LAGUERRE_ROUTE.md`: exact finite-Laguerre statistic and GIGA comparison obligation.
+- `PRELEAN_PASS9_MOVING_SCALE_LAGUERRE.md`: uses the existing `exists_data` construction and universal CX quantifier to cover each finite Laguerre cutoff; isolates coefficient identity and pole remainder as the true remaining bridge.
 - `PRELEAN_PASS7_O02_DIRICHLET_REUSE.md`: records the exact abelian/all-field boundary.
 - `O02_DATA_FIELD_REALIZATION_AUDIT.md`: documents why the GIGA cyclotomic CM fields are not automatically the arbitrary finite Galois fields in O02.
 - `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt`: active two-WX derivation register for that bridge.
