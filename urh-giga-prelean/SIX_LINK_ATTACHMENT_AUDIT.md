@@ -199,3 +199,23 @@ WX04: eliminate `RHAX00_FAMILY_DATA` or reconstruct the exact selected
   family without it.
 
 Remaining WX endpoints for the direct GrandDirect route: 4.
+## Revision 13: finite-prime-Laguerre arithmetic route
+
+The previous GrandDirect bridge exposed `GRAND_RH_on U` as a supplier.
+The source `GrandRHArithmeticSkeleton` shows a sharper existing route:
+
+`GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL A U coverage analytic hFinite`
+derives `GRAND_RH_on U` from `FiniteArithmeticBound A`, where
+`FiniteArithmeticBound A := ∀ D, Subexponential (finitePrimeLaguerre A D)`.
+
+`finitePrimeLaguerre` is the actual finite sum of the pole Taylor
+coefficient minus the von-Mangoldt/Laguerre sum through
+`floor(exp(4*k))`. This gives the GIGA project a concrete arithmetic
+target rather than the RH-strength supplier `GRAND_RH_on U`.
+
+`GIGAFiniteLaguerreBridge.lean` packages this chain and calls the existing
+GrandDirect receiver. The remaining central task is to transfer the
+prescribed-scalar GIGA prime table and local norm bounds to this exact
+finite Laguerre sum with matching coefficients, cutoff and normalization.
+
+Remaining WX endpoints for the finite-Laguerre route: 4.
