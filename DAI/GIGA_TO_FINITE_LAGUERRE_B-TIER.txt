@@ -1,0 +1,96 @@
+# GIGA_TO_FINITE_LAGUERRE_B-TIER.txt
+
+Branch: main
+Target: CX_GIGA_GP -> FiniteArithmeticBound A -> GRAND_RH_on U -> URH
+Mode: B-Tier / pre-lean
+Provider pin: d6e45427d42404ef1dc0b6e3962c917522965e30
+
+## Exact existing receiver chain
+
+From `LanglandsAssembly.GrandRHArithmeticSkeleton`:
+
+  FiniteArithmeticBound A
+    := forall D : A.Datum, Subexponential (finitePrimeLaguerre A D)
+
+  GRAND_RH_CONDITIONAL_FORMAL_CLOSURE A ForwardConditions hFinite
+    : GRAND_RH A
+
+  GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL A U ExactAutomorphicCoverage
+    ForwardConditions hFinite : GRAND_RH_on U
+
+The finite sum is the actual expression
+
+  poleTaylorCoefficient A D k
+    - 5 * sum_{2 <= n <= floor(exp(4*k))}
+        vonMangoldt(D,n) / n^3 * LaguerreOne(k, 5*log n).
+
+The target bound is subexponential in k, uniformly for each datum D:
+
+  forall b > 1, exists C >= 0, forall k,
+    norm(finitePrimeLaguerre A D k) <= C * b^k.
+
+This is the concrete arithmetic endpoint to derive from the GIGA fixed-scalar
+certificate. It is not the same statement as a split-prime Riesz lower bound.
+
+## Preferred URH receiver
+
+`URHGrandDirect.URH_of_prime_laguerre` already composes:
+- a common `Realization selectedFamilies U`;
+- the normalized motivic identification;
+- `AutomorphicData A`;
+- `ExactAutomorphicCoverage A U`;
+- `ForwardConditions A` (functional-equation reflection, exponential tail,
+  and Taylor obstruction);
+- `FiniteArithmeticBound A`;
+- motivic `StandardProducts`.
+
+`URHGIGAPreLean/GIGAFiniteLaguerreBridge.lean` packages this chain for a
+generic RHFamilyData F and has a selected-family specialization. It calls
+`GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL` from the exact finite bound, then
+the existing `GrandDirect.universal_of_grand` receiver.
+
+## Why this is better than O02 split-prime
+
+The O02 Tower must contain embeddings of every number field. The GIGA
+quadratic/cyclotomic fields E_s are abelian over Q and cannot alone form
+that universal tower. Their prime windows prove selected split-prime
+existence in E_s, not the full Riesz mass for arbitrary tower stages.
+
+The finite Laguerre route instead targets the actual arithmetic object
+used by the Grand-RH skeleton and avoids the universal split-prime tower.
+
+## Required exact GIGA identification
+
+Construct an encoding for each A.Datum D that identifies:
+1. the actual coefficients `A.vonMangoldt D n` and the GIGA prime table;
+2. the exact cutoff `floor(exp(4*k))`;
+3. the Laguerre weight `laguerreOne k (5*log n)`;
+4. the pole Taylor coefficient and the GIGA scalar normalization;
+5. the fixed prescribed scalar Wstar, never an unrelated existential scalar.
+
+Then use the GIGA local norm/table bounds and the exact product identity
+to prove the subexponential bound. A generic upper bound for gpTableCost
+does not suffice unless it is transferred to this exact weighted sum.
+
+## Active WX endpoints
+
+WX01 — GIGA -> `FiniteArithmeticBound A`: exact prime/Laguerre coefficient
+and cutoff transfer. This is the principal arithmetic bottleneck.
+
+WX02 — construct/verify `ExactAutomorphicCoverage A U` and
+`ForwardConditions A` from standard automorphic and analytic inputs.
+
+WX03 — construct the common `Realization F U` and normalized motivic
+identification/products from the same CX-derived arithmetic data.
+
+WX04 — eliminate `RHAX00_FAMILY_DATA` for the selected-family specialization.
+
+## Evidence
+
+- Existing GrandRH finite arithmetic receiver inspected.
+- New Lean module is pre-lean only; not compiled.
+- No worker assignment or CI submission.
+- No `FiniteArithmeticBound` derived from CX_GIGA_GP yet.
+- No CX-only URH theorem established.
+
+Remaining WX endpoints: 4.
