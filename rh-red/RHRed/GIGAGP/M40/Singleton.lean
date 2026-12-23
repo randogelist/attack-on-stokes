@@ -39,19 +39,19 @@ theorem accept_stage (a e k c : ℕ) (x : Cell) (hx : x = live ∨ x = counted) 
     Accepts (R 0 [] (den k (2^a) ++ row x c e)) := by
   induction e generalizing a k c x with
   | zero =>
-    rw [show a = 0 by omega, pow_zero]
+    rw [show a = 0 by omega, Nat.pow_zero]
     exact finish k c x hx
   | succ e ih =>
     apply (consume k _ c e x hx).accepts
     cases a with
     | zero =>
-      rw [pow_zero]
+      rw [Nat.pow_zero]
       exact (isolated k (c+1) e).accepts (ih 0 k (c+1) counted (Or.inr rfl) (by omega))
     | succ a =>
       obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (show (2 : ℕ)^a ≠ 0 from
         Nat.ne_of_gt (Nat.pow_pos (by decide)))
       have hi := ih a (k+k+1) (c+1) live (Or.inl rfl) (by omega)
-      rw [pow_succ', hn]
+      rw [Nat.pow_succ, Nat.mul_comm (2^a) 2, hn]
       rw [hn] at hi
       exact (paired k n (c+1) e).accepts hi
 

@@ -20,8 +20,13 @@ def testInput (q n : ℕ) : Config := singleInput (2 ^ A q n) (B q n)
 /-- An external supplier gives a fresh tape for each pair. -/
 def AllYes : Prop := ∀ q n : ℕ, 2 ≤ q → Accepts (testInput q n)
 
+theorem accepts_of_giga {a e : ℕ}
+    (h : GIGA_GP (2 ^ a) (Finsupp.single 2 e)) : Accepts (singleInput (2 ^ a) e) :=
+  accepts_of_le ((single_two_iff a e).mp h)
+
 theorem yes_of_grid (hg : GridFormula) (hf : FiniteComparisons) : AllYes := by
   intro q n hq
+  unfold testInput
   apply accepts_of_le
   rcases le_or_gt n q with hn | hn
   · exact comparison_of_le hn
