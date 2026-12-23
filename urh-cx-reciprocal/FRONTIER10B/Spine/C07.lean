@@ -254,7 +254,11 @@ theorem stride_grid (c : Code) (m : ℕ) (z : Fin k → ℚ) :
   rw [Finset.sum_div]
   refine sum_congr rfl ?_
   intro i _
-  simp [mul_ite, div_eq_mul_inv, inv_pow] <;> ring
+  rw [Finset.sum_eq_single i]
+  · rw [if_pos rfl, div_eq_mul_inv, inv_pow, pow_two (z i)]
+  · intro l _ hli
+    rw [if_neg (Ne.symm hli), mul_zero]
+  · simp
 
 theorem stride_nonneg_of_pass (c : Code) (m : ℕ) (z : Fin k → ℚ)
     (fits : 11*(k-1) < m) (hp : Pass c m) : 0 ≤ stride m (row c m k) z := by

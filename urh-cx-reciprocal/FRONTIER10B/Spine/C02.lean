@@ -10,7 +10,7 @@ open Finset
 
 /-- Each residue class has one representative in [0,p). -/
 def rootCount (f : Polynomial ℤ) (p : ℕ) : ℕ :=
-  ((range p).filter (fun u => f.eval (u : ℤ) % (p : ℤ) = 0)).card
+  ((range p).filter (fun u : ℕ => f.eval (u : ℤ) % (p : ℤ) = 0)).card
 
 def primesLT (n : ℕ) : Finset ℕ := (range n).filter Nat.Prime
 

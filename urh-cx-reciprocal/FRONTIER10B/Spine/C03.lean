@@ -65,12 +65,18 @@ theorem sum_abs (a c : ℤ) (hc : 0 ≤ c) (len : ℕ) :
     (∑ j ∈ range len, |a - c * ((j : ℤ)+1)|) = gapArea a c len := by
   rcases hc.eq_or_lt with he | hp
   · subst c
-    simp [gapArea, nsmul_eq_mul]
+    simp [gapArea]
   have hcut : (range len).filter (fun j => j < crossing a c len) =
       range (crossing a c len) := by
-    ext j
-    simp only [mem_filter, mem_range, crossing]
-    omega
+    have hle : crossing a c len ≤ len := min_le_left len (a / c).toNat
+    apply Finset.ext
+    intro j
+    constructor
+    · intro hj
+      exact Finset.mem_range.mpr (Finset.mem_filter.mp hj).2
+    · intro hj
+      have hlt : j < crossing a c len := Finset.mem_range.mp hj
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (hlt.trans_le hle), hlt⟩
   calc
     _ = ∑ j ∈ range len,
           ((if j < crossing a c len then 2 * (a - c * ((j : ℤ)+1)) else 0)

@@ -32,12 +32,12 @@ private def segment (x : Row) (m i : ℕ) : ℝ :=
   ∑ r ∈ Finset.Icc 2 m, x.coeff r / (r : ℝ)^(6+i)
 
 private def raw (x : Row) (m i : ℕ) : ℝ :=
-  (((x.code.bias : ℚ) * harmonic (6+i) : ℚ) : ℝ) +
+  (((x.code.bias : ℚ) * URHConditional.harmonic (6+i) : ℚ) : ℝ) +
     (((x.code.pole : ℚ) / (5+(i : ℚ)) : ℚ) : ℝ) - segment x m i
 
 private theorem rounding (x : Row) (m i : ℕ) (hm : 2 ≤ m) :
     |(sample x.code m i : ℝ) - raw x m i| ≤ 1 / (m : ℝ)^3 := by
-  let A : ℚ := (m : ℚ)^4 * x.code.bias * harmonic (6+i)
+  let A : ℚ := (m : ℚ)^4 * x.code.bias * URHConditional.harmonic (6+i)
   let B : ℚ := (m : ℚ)^4 * x.code.pole / (5+(i : ℚ))
   let t (r : ℕ) := (m : ℝ)^4 * x.coeff r / (r : ℝ)^(6+i)
   let u (r : ℕ) := x.code.digit m r / (r : ℤ)^(6+i)
@@ -139,7 +139,9 @@ theorem compare_samples (x : Row) (hs : Size x) {n m : ℕ} (hn : x.cutoff ≤ n
     refine (abs_sub_le _ (raw x n i) _).trans ?_
     refine (add_le_add h₁ ((abs_sub_le _ (raw x m i) _).trans (add_le_add h₃ h₂))).trans ?_
     exact le_of_eq (by ring)
-  exact_mod_cast h
+  apply (Rat.cast_le (K := ℝ)).mp
+  push_cast
+  exact h
 
 theorem uniform_compare (x : Row) (hs : Size x) {n m : ℕ} (hn : x.cutoff ≤ n)
     (hnm : n ≤ m) (i : ℕ) :

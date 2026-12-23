@@ -148,20 +148,32 @@ theorem determinant (hs : Sym G) (hu : Solve G u a) (hv : Solve G v b) (t : ℚ)
   have fac : update G a b t = G * (1 + U * V) := by
     rw [Matrix.mul_add, Matrix.mul_one, ← Matrix.mul_assoc]
     ext i j
-    have hu' : (G * U) i 0 = a i := by simpa [Matrix.mul_apply, U] using hu i
-    have hv' : (G * U) i 1 = b i := by simpa [Matrix.mul_apply, U] using hv i
+    have hu' : (G * U) i 0 = a i := by
+      rw [Matrix.mul_apply]
+      simpa [U] using hu i
+    have hv' : (G * U) i 1 = b i := by
+      rw [Matrix.mul_apply]
+      simpa [U] using hv i
     rw [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, hu', hv']
     simp [update, V]
     <;> ring
   have red : (1 + V * U).det = disc (lin a u) (lin b v) (lin a v) t := by
     have h (x z : Vec n) : (∑ i, t*x i*z i) = t*lin x z := by
       simp only [lin, Finset.mul_sum, mul_assoc]
-    have h00 : (V * U) 0 0 = t * lin b u := by simpa [Matrix.mul_apply, U, V] using h b u
-    have h01 : (V * U) 0 1 = t * lin b v := by simpa [Matrix.mul_apply, U, V] using h b v
-    have h10 : (V * U) 1 0 = t * lin a u := by simpa [Matrix.mul_apply, U, V] using h a u
-    have h11 : (V * U) 1 1 = t * lin a v := by simpa [Matrix.mul_apply, U, V] using h a v
+    have h00 : (V * U) 0 0 = t * lin b u := by
+      rw [Matrix.mul_apply]
+      simpa [U, V] using h b u
+    have h01 : (V * U) 0 1 = t * lin b v := by
+      rw [Matrix.mul_apply]
+      simpa [U, V] using h b v
+    have h10 : (V * U) 1 0 = t * lin a u := by
+      rw [Matrix.mul_apply]
+      simpa [U, V] using h a u
+    have h11 : (V * U) 1 1 = t * lin a v := by
+      rw [Matrix.mul_apply]
+      simpa [U, V] using h a v
     rw [Matrix.det_fin_two]
-    simp [Matrix.add_apply, Matrix.one_apply, h00, h01, h10, h11, cross hs hu hv, disc]
+    simp [Matrix.add_apply, h00, h01, h10, h11, cross hs hu hv, disc]
     <;> ring
   rw [fac, Matrix.det_mul, Matrix.det_one_add_mul_comm, red]
 

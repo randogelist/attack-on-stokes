@@ -71,8 +71,11 @@ private theorem orthogonal_spectrum (A : Sq m) :
   · have hd := h.conjStarAlgAut_star_eigenvectorUnitary
     rw [Unitary.conjStarAlgAut_star_apply] at hd
     change star U * (A * Aᴴ) * U = diagonal h.eigenvalues at hd
-    rw [starU, Matrix.conjTranspose_eq_transpose_of_trivial] at hd
-    exact hd
+    rw [starU] at hd
+    calc
+      _ = Uᵀ * (A * Aᴴ) * U := by
+        rw [Matrix.conjTranspose_eq_transpose_of_trivial]
+      _ = _ := hd
 
 /-- With orthogonal rows of squared lengths d, the inverse uses only
 a transpose and scalar divisions. Taking one diagonal entry gives the norm. -/
@@ -105,7 +108,7 @@ private theorem normal_matrix (A U : Sq m) (d : Fin m → ℝ)
   have he : P * Pᵀ = A * Aᵀ + y^2 • (1 : Sq m) := by
     simp only [P, Matrix.transpose_add, Matrix.transpose_smul, Matrix.transpose_one,
       Matrix.add_mul, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul,
-      Matrix.one_mul, smul_smul, ha, smul_neg, pow_two]
+      Matrix.one_mul, smul_add, smul_smul, ha, smul_neg, pow_two]
     abel
   change (Uᵀ * P) * (Uᵀ * P)ᵀ = _
   calc

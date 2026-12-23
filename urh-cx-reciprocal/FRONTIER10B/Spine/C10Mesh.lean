@@ -155,7 +155,7 @@ theorem cofinal_iff_finite (u : Row) (hs : Size u) :
     exact (cofinal_iff_all_fits u hs).mpr fun n hn => finite_sound (h n hn)
 
 def dictionary (c : Code) (n : ℕ) : Finset ℚ :=
-  (range (mesh c n + 1)).image (fun a => (a : ℚ) / mesh c n)
+  (range (mesh c n + 1)).image (fun a : ℕ => (a : ℚ) / mesh c n)
 
 /-- A dual witness on this whole dictionary excludes cofinality. -/
 theorem not_cofinal_of_separator (u : Row) (hs : Size u) (hn : u.cutoff ≤ n)
