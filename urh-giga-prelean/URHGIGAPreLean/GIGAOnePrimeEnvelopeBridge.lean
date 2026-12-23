@@ -95,7 +95,7 @@ estimate directly, with no reversal of GPFit.inv. -/
 theorem Zplus_inverseVolumeQuotient_local
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     {nt : ℕ} {V : ℝ}
-    (F : GIGAOnePrimeFactorization Wstar Q D θ nt)
+    (F : GIGAOnePrimeFactorization Wstar Q D θ nt V)
     (i : PrimePadicIso) :
     ‖i.2 (F.Zplus * (volumeQuotient D θ i)⁻¹)‖ ≤
       exp (inverseEnvelopeCost D i.1.val) := by
