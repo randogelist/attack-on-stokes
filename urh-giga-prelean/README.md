@@ -37,7 +37,8 @@ mathematical certification.
 - `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
-- `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; derives the O02 input from CX plus an explicit cofinal field-encoding/prime-row transfer package.
+- `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
+- `O02_DATA_FIELD_REALIZATION_AUDIT.md`: documents why the GIGA cyclotomic CM fields are not automatically the arbitrary finite Galois fields in O02.
 - `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt`: active two-WX derivation register for that bridge.
 - `URHGIGAPreLean/Main.lean`: package entry point.
 - `MURH_ATTACHMENT_AUDIT.md`: exact frozen receiver and unresolved attachment obligations.
@@ -122,6 +123,12 @@ the standard field background are still required. Also note that the existing
 condition with Galois Dedekind RH once the background is supplied: O02 is the
 main RH-bearing implication to prove, not a routine consequence of a local
 certificate.
+
+The current `GIGAFieldEncoding` now explicitly requires `stageFieldEmbedding`:
+`(dataAt j).E →ₐ[ℚ] (T.stage j).K`. This prevents the prime-row transfer
+from silently treating an unrelated GIGA datum as the O02 field. The
+embedding itself still has to be constructed on a cofinal set of stages.
+See `O02_DATA_FIELD_REALIZATION_AUDIT.md`.
 
 This is an attachment contract, not a proof of those fields. In particular,
 `GRAND_RH_on U` and `CX_PNT_SPLIT_FOURTH T` are RH-bearing outputs and must be
