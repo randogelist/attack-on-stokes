@@ -40,6 +40,8 @@ mathematical certification.
 - `URHGIGAPreLean/GIGAFourthBridge.lean`: original direct split-fourth bridge interface, retained for comparison.
 - `URHGIGAPreLean/GIGAFieldFourthBridge.lean`: refined O02 interface targeting the full Dedekind logarithmic Euler row `FieldFourth`, then reusing `fourth_of_fieldFourth` to recover `FourthAt`.
 - `PRELEAN_PASS13_O02_FIELD_ROW_COMPOSITUM.md`: common-compositum cofinal tower and exact Frobenius-order/prime-power analysis.
+- `PRELEAN_PASS14_QUADRATIC_EULER_READOUT.md`: exact `lambdaClass = Λ(1-χ_d)` quadratic-character interpretation of the GIGA `primeSum`.
+- `PRELEAN_PASS15_GIGA_QUADRATIC_READOUT.md`: connects `gpJet-dirCost`, `forcedPart`, `primeSum_eq_sum_localAsk`, and `gp_forced_arch` into the actual quadratic anti-invariant prime-power readout.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
 - `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma as a weaker alternative when only one local quotient estimate is available.
 - `URHGIGAPreLean/SelectedWindowZeroDefect.lean`: extracts exact residual one and removes the selected-window logarithmic defect term directly from the fixed-scalar CX certificate.
@@ -148,7 +150,7 @@ condition with Galois Dedekind RH once the background is supplied: O02 is the
 main RH-bearing implication to prove, not a routine consequence of a local
 certificate.
 
-The refined `GIGAFieldFourthEncoding` requires the same explicit field embedding but targets `FieldFourth` rather than `FourthAt`. The existing theorem `fourth_iff_fieldFourth` justifies this receiver reduction for exponents above 1/2.
+The refined `GIGAFieldFourthEncoding` requires the same explicit field embedding but targets `FieldFourth` rather than `FourthAt`. The existing theorem `fourth_iff_fieldFourth` justifies this receiver reduction for exponents above 1/2. A more concrete quadratic subroute is now identified: the GIGA archimedean scalar `gpPplus` encodes `gpJet-dirCost`, which is exactly the sum of the quadratic anti-invariant `primeSum` readout over places. See pass 15. The partial-summation/Riesz transfer and the nonabelian generalization remain open.
 
 The current `GIGAFieldEncoding` now explicitly requires `stageFieldEmbedding`:
 `(dataAt j).E →ₐ[ℚ] (T.stage j).K`. This prevents the prime-row transfer
