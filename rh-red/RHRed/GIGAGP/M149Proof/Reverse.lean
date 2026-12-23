@@ -124,7 +124,7 @@ theorem lower_of_eventual (h : Comparisons) (q : ℕ) (hq : 2 ≤ q) (c : ℝ)
     · have h0 : lowerShape q t ≤ 0 := by
         unfold lowerShape
         have hsq := Real.sq_sqrt (Nat.cast_nonneg (α := ℝ) t)
-        have h1 := mul_le_mul_of_nonneg_right hsmall (Real.sqrt_nonneg _)
+        have h1 := mul_le_mul_of_nonneg_right hsmall (Real.sqrt_nonneg (t : ℝ))
         have h2 := mul_le_mul_of_nonneg_left (show (t : ℝ) ≤ loss q * √(t : ℝ) by
           nlinarith only [hsq, h1]) (Nat.cast_nonneg (α := ℝ) t)
         linarith only [h2]
