@@ -66,3 +66,9 @@ globs = ["RRHerglotzFrontier.main", "RRHerglotzFrontier.Spine.+"]
 name = "FRONTIER10A"
 roots = ["FRONTIER10A.main"]
 globs = ["FRONTIER10A.main", "FRONTIER10A.Spine.+"]
+
+# Opt-in FRONTIER10B identities C01 through C10 and the signed-grid prefix.
+[[lean_lib]]
+name = "FRONTIER10B"
+roots = ["FRONTIER10B.main"]
+globs = ["FRONTIER10B.main", "FRONTIER10B.Spine.+"]
