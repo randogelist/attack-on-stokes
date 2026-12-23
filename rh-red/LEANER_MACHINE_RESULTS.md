@@ -1,6 +1,6 @@
 # M149 and M40 results on Leaner
 
-**23 December 2026** · 12 successful builds on two workers. Each source link in the table opens the exact revision Leaner checked.
+**23 December 2026** · 12 successful scheduler builds on Leaner 1 and 2, plus a separate standalone implementation on Leaner 3. Each source link in the table opens the exact revision Leaner checked.
 
 ## What passed
 
@@ -11,9 +11,11 @@
 - E01 checked [the two equivalences](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/NativeCriterion.lean). Under the analytic assumptions below, `dirichlet_iff_blank_nonhalt` relates Dirichlet GRH to M149 nonhalting and `dirichlet_iff_giga_instances` relates it to the full family of admissible `GIGA_GP` comparisons.
 - E02 checked [the forward proof through strict violations](https://github.com/randogelist/attack-on-stokes/blob/6fce3a46fd4164ecfaf5040c2032d6c481ac6df3/rh-red/weakpnt/RHRedWeakPNT/M149/ReducedForwardNative.lean). Under the same assumptions, `nonhalt_of_grh_reduced_native` derives nonhalting from Dirichlet GRH. See the [reduced proof and axiom reports](m149/REDUCED_FORWARD.md).
 
+**Standalone M149 proof on Leaner 3.** A [second tape representation](https://github.com/randogelist/attack-on-stokes/blob/ed47fc67be85f4544b4b7522be1a3c56b83595b8/rh-red/m149/leaner-03/README.md) uses streams of bits. All 17 published Lean files at [`ed47fc67be85`](https://github.com/randogelist/attack-on-stokes/commit/ed47fc67be85f4544b4b7522be1a3c56b83595b8) matched the worker sources byte for byte. All 298 transition actions agreed with the shared CSV. The [axiom reports](https://github.com/randogelist/attack-on-stokes/blob/ed47fc67be85f4544b4b7522be1a3c56b83595b8/rh-red/m149/leaner-03/AXIOMS.txt) cover `M149.dirichlet_of_nonhalting` and the [conditional equivalence](https://github.com/randogelist/attack-on-stokes/blob/ed47fc67be85f4544b4b7522be1a3c56b83595b8/rh-red/m149/leaner-03/M149/AnalyticReduction.lean). The latter uses `Bounded.cert._native.native_decide.ax_1_1` for the finite check. This standalone build has no scheduler run and is separate from the twelve rows below.
+
 **M40 on supplied inputs.** For every $q\ge 2$ and $n\ge 0$, [the direct M40 proof](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/weakpnt/RHRedWeakPNT/M40/FromGRH.lean) gives acceptance and excludes rejection of the tape `singleInput (2 ^ A q n) (B q n)` under Dirichlet GRH and the same analytic assumptions. This covers both parities. Each pair requires a fresh input. M40 [accepts a blank tape in eleven steps](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/RHRed/GIGAGP/M40/Binary.lean).
 
-**M40 spectral calculation.** The [resolvent build](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean) includes the corrected [moment uniqueness theorem](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean). Continuous real functions on $[0,1]$ with equal moments at every nonnegative integer agree there. For a sequence of real ordinates with summable weights, `moment_spectrum` computes those moments from corrected Poisson samples at $n+3$. This calculation leaves the analytic inputs open.
+**M40 spectral calculation.** The [resolvent build](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean) includes the corrected [moment uniqueness theorem](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean). Continuous real functions on $[0,1]$ with equal moments at every nonnegative integer agree there. For a sequence of real ordinates with summable weights, `moment_spectrum` computes those moments from corrected Poisson samples at $n+3$. The [BA-089 paper](m40/GRH-RR-M40-B-Tier.md) gives the broader argument under Dirichlet GRH. The Lean results here leave the two analytic inputs open.
 
 ## Assumptions and finite evaluation
 
@@ -21,7 +23,7 @@ Both forward arguments require the averaged `HadamardIdentity` at 2 and `Dirichl
 
 The native forward theorems supply all 20,041 bounded comparisons via `Check.computed`. Their axiom reports include `Check.computed._native.native_decide.ax_1_1` in addition to `propext`, `Classical.choice` and `Quot.sound`. The versions with an explicit finite premise, `nonhalt_of_grh_reduced` and `allYes_of_grh_with_finite`, use only the standard three. So do `grh_of_nonhalt`, `moment_unique` and `moment_spectrum`.
 
-## Successful builds
+## Successful scheduler builds
 
 Each row records a completed build with exit code 0 and a successful scheduler run on attempt 1. The worker link opens its immutable request. The first module belongs to `rh-red`, and the others belong to `rh-red/weakpnt`. Each Lake target is `+<module>:leanArts`. Job counts include dependencies. Earlier passes apply to their own revisions and hypotheses. The [trajectory record](m149/VERIFICATION.md) describes how the machine assumptions were removed.
 
