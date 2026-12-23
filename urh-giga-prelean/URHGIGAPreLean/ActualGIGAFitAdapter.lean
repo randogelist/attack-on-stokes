@@ -2,6 +2,7 @@ import RHRed.GIGAGP_E01.CX_GIGA_GP
 import RHRed.GIGAGP.Spine.FitFamily
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.M_URH_EQUIVALENCE.main
 import URHGIGAPreLean.NativeCertificateData
+import URHGIGAPreLean.GPFitToIntrinsicFit
 
 /-!
 # Exact adapter from the fixed-scalar CX certificate to the frozen M_URH row
