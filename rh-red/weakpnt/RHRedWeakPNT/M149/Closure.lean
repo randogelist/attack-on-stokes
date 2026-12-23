@@ -1,5 +1,6 @@
 import RHRedWeakPNT.M149.Main
 import RHRed.GIGAGP.M149Proof.Simulation
+import RHRed.GIGAGP.M149Proof.Straight
 
 set_option autoImplicit false
 namespace GPArithmetic.M149

@@ -197,7 +197,7 @@ theorem power (r x y a h n p : ℕ) (hn : 0 < n) :
       (candidate q r (Program.power (p+1) x a) y (h+a) n p) := by
   rw [Program.power_eq]
   induction a generalizing x h with
-  | zero => simpa only [pow_zero, Nat.mul_one] using m.powerDone r x y h n p
+  | zero => simpa only [pow_zero, Nat.mul_one, Nat.add_zero] using m.powerDone r x y h n p
   | succ a ih =>
     refine (m.powerMore _ _ _ _ _ _ _).trans ((m.multiply r x y a (h+1) n p 0 hn).trans ?_)
     rw [Nat.zero_add, pow_succ', ← Nat.mul_assoc, show h+(a+1)=h+1+a by omega]

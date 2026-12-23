@@ -95,4 +95,19 @@ theorem crossL (h : transition s b = ⟨w, false, some s⟩) (n : ℕ) (l r : Li
     rw [bits_cons] at ht
     exact ht
 
+theorem turnL (t : State) (n : ℕ) (l r : List Bool) :
+    Moves (L t (bits true n (true :: l)) r) (L t (true :: bits true n l) r) := by
+  rw [bits_flip]
+  exact Moves.refl _
+
+theorem turnR (t : State) (n : ℕ) (l r : List Bool) :
+    Moves (R t l (bits true n (true :: r))) (R t l (true :: bits true n r)) := by
+  rw [bits_flip]
+  exact Moves.refl _
+
+theorem bits_one (b : Bool) (l : List Bool) : bits b 1 l = b :: l := by rfl
+theorem bits_two (b : Bool) (l : List Bool) : bits b 2 l = b :: b :: l := by rfl
+theorem bits_two_more (b : Bool) (n : ℕ) (l : List Bool) :
+    bits b (n+2) l = b :: b :: bits b n l := by rfl
+
 end GPArithmetic.M149.Machine.Symbolic
