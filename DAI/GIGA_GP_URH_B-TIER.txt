@@ -227,3 +227,41 @@ WX01 remains the scalar/provider coupling plus nonempty-use hrow and
 uniform integrated-potential bound. WX02 RowCalibration; WX03 Coverage.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 15 — same-witness GPFit -> IsFitFamily
+
+`URHGIGAPreLean/GPFitToIntrinsicFit.lean` is now indexed from Main.
+For one fixed θ with `o : D.GPFit θ`:
+- `o.coprime` gives intrinsic coprimality;
+- `o.proj` gives the two exact local `TestsAt` inequalities at
+  `gpBeta=gpRowBudget*log`;
+- `gp_spare` and nonnegativity give `gpBeta <= gpLoose`, and
+  `gpLoose_sum` gives the finite B0 budget;
+- `o.inv` gives the pointwise inverse-ratio bound;
+- the copied public form of `AHVRSeven.A01.prime_budgets` gives the
+  finite sum `Σ 9*crudeUnit*log <= x^999`; `HeightLe.of_le` gives
+  the intrinsic height field;
+- `fit_iff_intrinsic` yields `IsFitFamily θ` for the SAME θ.
+
+`exists_gpFit_and_isFitFamily` uses one `D.exists_gpFit` witness.
+This closes the common-witness/fit-family subbridge on paper.
+
+Projection-cost caution: the `Classical.choose` inside `projectionCost`
+is not proven equal to the explicit gpBeta witness, so no equality
+`projectionCost=gpProjection` is asserted. Use the generic
+`deficiency_bound` with explicit `proj=gpProjection` if needed.
+
+Residual-route caution: same-scalar CX already forces residual=1, so
+`fit_deficiency_bound` on that table gives a zero defect bound and does
+not itself imply the M_URH signed integrated-potential estimate.
+The selected-window zero-defect route remains separate and open.
+
+Latest O02 field-row analysis has a common-compositum cofinal tower,
+but Frobenius order f>1 means selected primes split in E_j need not
+split in K_j; their first field-row contribution is at p^f. The full
+FieldFourth Riesz main-term lower bound remains open.
+
+WX01 scalar/provider and useful nonempty-use or selected-window bridge;
+WX02 RowCalibration; WX03 selected Coverage.
+
+Remaining WX endpoints: 3.
