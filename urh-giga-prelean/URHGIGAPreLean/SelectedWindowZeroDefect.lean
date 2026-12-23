@@ -3,14 +3,14 @@ import URHGIGAPreLean.GIGAZeroDefect
 /-!
 # Selected-window zero-defect transfer from the fixed-scalar CX endpoint
 
-This module isolates the direct conditional route: when CX_GIGA_GP is
-instantiated at the exact analytic scalar Wstar = A0 * Zplus, its native
-certificate supplies GIGA_GP for the reduced norm denominator and exponent
-table of that same scalar. The residual denominator is therefore exactly 1.
+When CX_GIGA_GP is instantiated at the exact analytic scalar Wstar = A0*Zplus,
+its native certificate supplies GIGA_GP for the reduced norm denominator and
+exponent table of that same scalar. The residual denominator is therefore
+exactly one.
 
-The selected-window estimate is left as an explicit input; this module only
-removes its denominator-defect term. No window existence or zero-exclusion
-theorem is asserted here.
+The selected-window estimate remains an explicit input. This module only
+removes its denominator-defect term; it does not assert window existence or
+zero exclusion.
 -/
 
 set_option autoImplicit false
@@ -33,22 +33,20 @@ theorem cx_giga_gp_logResidual_eq_zero
   rw [hres]
   norm_num
 
-/-- Remove the exact denominator-defect term from a selected-window
-remainder estimate. The scalar, denominator and table must be the same
-ones supplied by the fixed-scalar CX certificate. -/
+/-- Remove the denominator-defect term from any selected-window remainder
+estimate that uses the same denominator/table supplied by CX_GIGA_GP. -/
 theorem selectedRemainder_of_CX_zeroDefect
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     (hCX : CX_GIGA_GP Wstar)
     (Q : Parameters) (D : Data Q)
     (main error remainder scale : ℝ)
-    (hscale : scale ≠ 0)
-    (hbound : remainder ≤ main + error +
-      (Classical.choose (Classical.choose_spec
-        (cx_giga_gp_logResidual_eq_zero hCX Q D))).1 / scale) :
+    (hbound : ∀ b : ℕ, ∀ κ : ℕ →₀ ℕ,
+      b ≠ 0 →
+      Real.log (residual b κ : ℝ) = 0 →
+      remainder ≤ main + error + Real.log (residual b κ : ℝ) / scale) :
     remainder ≤ main + error := by
   obtain ⟨b, κ, hb, hlog⟩ := cx_giga_gp_logResidual_eq_zero hCX Q D
-  have hbound' : remainder ≤ main + error + 0 / scale := by
-    simpa [hlog] using hbound
-  simpa using hbound'
+  have h := hbound b κ hb hlog
+  simpa [hlog] using h
 
 end URHGIGAPreLean
