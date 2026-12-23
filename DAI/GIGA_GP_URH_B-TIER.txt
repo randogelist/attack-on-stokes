@@ -265,3 +265,16 @@ WX01 scalar/provider and useful nonempty-use or selected-window bridge;
 WX02 RowCalibration; WX03 selected Coverage.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 16 — adapter field eliminated
+
+`ActualGIGAFitAdapter` no longer stores both `gpFit` and a separate
+`fit : IsFitFamily`. The latter is derived as
+`gpFit_to_isFitFamily D B.gpFit` from the exact same θ and passed
+directly to `fit_deficiency_bound`.
+
+This removes a redundant supplier field; it does not close WX01.
+The projectionCost choose-witness issue, nonempty inverseProduct hrow,
+scalar/provider coupling and integrated-potential estimate remain open.
+
+Remaining WX endpoints: 3.
