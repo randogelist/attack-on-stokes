@@ -23,9 +23,10 @@ open Finset Multiset Real GPArithmetic
 
 /-- Publicly expose the finite-prime inverse-ratio height budget used
 privately in AHVRSeven.A01. -/
-theorem gpFit_height_budget_public {P} (D : Data P)
+theorem gpFit_prime_budgets_public {P} (D : Data P)
     (T : Finset ℕ) (hT : ∀ l ∈ T, Nat.Prime l) :
-    ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 := by
+    (∑ l ∈ T, rowBudget D l * log l ≤ D.B₀) ∧
+    (∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999) := by
   have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by
     grw [log_of_nat_eq_posLog, log_nat_eq_sum_factorization,
       Finsupp.sum_of_support_subset _ subset_union_right,
@@ -66,7 +67,7 @@ theorem gpFit_to_intrinsicFit {P} (D : Data P)
   · intro j p s hp
     apply HeightLe.of_le
     · intro T hT
-      exact gpFit_height_budget_public D T hT
+      exact (gpFit_prime_budgets_public D T hT).2
     · intro i
       exact o.inv i j p s hp
 
