@@ -34,8 +34,10 @@ mathematical certification.
 - `lakefile.toml`: isolated package depending on rh-red and OZDI_asym.
 - `lean-toolchain`: pinned to Lean 4.33.0.
 - `URHGIGAPreLean/Audit.lean`: explicit bridge obligations and composition.
-- `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one from the native GIGA certificate.
+- `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
+- `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
 - `URHGIGAPreLean/Main.lean`: package entry point.
+- `MURH_ATTACHMENT_AUDIT.md`: exact frozen receiver and unresolved attachment obligations.
 
 ## Cross-inferred receiver structure
 
@@ -63,6 +65,25 @@ scalar supplied by CX_GIGA_GP.
 This removes residual denominator deficiency at the certificate level. It
 does not yet identify the zero-defect statement with an M_URH digit score or
 a PLSI prime statistic; those receiver maps remain open.
+
+## M_URH direct receiver reduction
+
+The frozen provider is `ℕ → ℕ → ℤ`; its `signedPrefix`, `digit`,
+`cubicSum`, `Pass`, `AllPass` and `SpecNonhalt` definitions are reused.
+`MURHDirectReceiver.lean` formalizes the direct implication from the
+uniform integrated bound `T_j(k²) ≤ 200*k³` to `AllPass` and `SpecNonhalt`.
+This is the receiver-side BX109 reduction only; it does not prove the
+uniform bound from GIGA.
+
+The actual GIGA RH receiver `fit_deficiency_bound` additionally requires
+an `IsFitFamily`, the same inverseProduct data, auxiliary polynomial P,
+finite-place bounds and deficient-prime row comparison. The E01 native
+certificate does not automatically supply these objects.
+
+**Fixed-scalar gate:** `NativeGIGACertificate` contains `IsAlgebraic ℚ W`,
+so CX_GIGA_GP forces the prescribed `Wstar` to be algebraic. The proposed
+`Wstar = A0 * Zplus` must meet this requirement. Its exact source
+identification is still open.
 
 ## Three explicit bridge obligations
 
