@@ -78,6 +78,7 @@ selected-place quotient estimate. Its exponent is exactly the direct
 cost minus twice the forced cost. -/
 theorem A0_volumeQuotient_local
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {nt : ℕ} {V : ℝ}
     (F : GIGAOnePrimeFactorization Wstar Q D θ nt V)
     (i : PrimePadicIso) :
     ‖i.2 (F.A0 * volumeQuotient D θ i)‖ ≤
@@ -93,6 +94,7 @@ theorem A0_volumeQuotient_local
 estimate directly, with no reversal of GPFit.inv. -/
 theorem Zplus_inverseVolumeQuotient_local
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {nt : ℕ} {V : ℝ}
     (F : GIGAOnePrimeFactorization Wstar Q D θ nt)
     (i : PrimePadicIso) :
     ‖i.2 (F.Zplus * (volumeQuotient D θ i)⁻¹)‖ ≤
@@ -106,7 +108,7 @@ theorem Zplus_inverseVolumeQuotient_local
 
 /-- The two local costs fit the exact E01 table budget. -/
 theorem onePrime_cost_le_nativeTable
-    (p : ℕ) :
+    {nt : ℕ} (p : ℕ) :
     (directEnvelopeCost D nt p - 2 * forcedEnvelopeCost D p) +
       inverseEnvelopeCost D p ≤ gpTableCost D nt p := by
   simpa [directEnvelopeCost, inverseEnvelopeCost, forcedEnvelopeCost]
@@ -116,6 +118,7 @@ theorem onePrime_cost_le_nativeTable
 this is the fixed-scalar gate required before applying CX_GIGA_GP. -/
 theorem prescribed_scalar_factorization
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {nt : ℕ} {V : ℝ}
     (F : GIGAOnePrimeFactorization Wstar Q D θ nt) :
     Wstar Q D = F.A0 * F.Zplus :=
   F.prescribed_scalar
@@ -124,6 +127,7 @@ theorem prescribed_scalar_factorization
 native scalar bound, now with the two factors exposed separately. -/
 theorem prescribed_scalar_local_from_factors
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {nt : ℕ} {V : ℝ}
     (F : GIGAOnePrimeFactorization Wstar Q D θ nt V)
     (i : PrimePadicIso) :
     ‖i.2 (Wstar Q D)‖ ≤ exp (gpTableCost D nt i.1.val) := by
