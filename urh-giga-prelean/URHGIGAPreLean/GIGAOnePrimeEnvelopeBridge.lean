@@ -47,15 +47,14 @@ analytical scalar Wstar=A0*Zplus. -/
 structure GIGAOnePrimeFactorization
     (Wstar : (Q : Parameters) → Data Q → ℂ)
     (Q : Parameters) (D : Data Q) (θ : PrimePadicIso → D.MFoldTwist)
-    (nt : ℕ) where
+    (nt : ℕ) (V : ℝ) where
   Hdir : ℂ
   Hinv : ℂ
   Hdir_ne : Hdir ≠ 0
   Hinv_ne : Hinv ≠ 0
   direct_arch :
     ∀ σ : ℂ ≃+* ℂ,
-      ‖σ Hdir‖ ≤ exp (D.rowDim * D.b +
-        (D.rowDim : ℝ) * D.m * D.m * D.t * D.gpLiftArch)
+      ‖σ Hdir‖ ≤ exp (V + D.rowDim * D.b)
   direct_local :
     ∀ i : PrimePadicIso,
       ‖i.2 (Hdir * volumeQuotient D θ i)‖ ≤
@@ -77,7 +76,7 @@ selected-place quotient estimate. Its exponent is exactly the direct
 cost minus twice the forced cost. -/
 theorem A0_volumeQuotient_local
     {Wstar : (Q : Parameters) → Data Q → ℂ}
-    (F : GIGAOnePrimeFactorization Wstar Q D θ nt)
+    (F : GIGAOnePrimeFactorization Wstar Q D θ nt V)
     (i : PrimePadicIso) :
     ‖i.2 (F.A0 * volumeQuotient D θ i)‖ ≤
       exp (directEnvelopeCost D nt i.1.val -
