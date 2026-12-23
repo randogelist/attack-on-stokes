@@ -1,20 +1,17 @@
 import RHRed.GIGAGP_E01.CX_GIGA_GP
 import RHRed.GIGAGP.Spine.FitFamily
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.M_URH_EQUIVALENCE.main
+import URHGIGAPreLean.NativeCertificateData
 
 /-!
-# Exact adapter contract: fixed-scalar GIGA fit data for the frozen M_URH row
+# Exact adapter from the fixed-scalar CX certificate to the frozen M_URH row
 
-This file packages the exact hypotheses consumed by
-GPArithmetic.fit_deficiency_bound. It does not construct those hypotheses.
+The native norm denominator, exponent table, embeddings and norm relation
+are not copied into a second adapter record. They are extracted once from
+the exact fixed-scalar CX witness by NativeCertificateData.nativeGIGADataOfCX.
 
-The scalar field W is required to equal the prescribed CX scalar Wstar Q D.
-The same W is used in the full conjugate-product relation and every local
-row estimate. This prevents substitution of the separate dyadic receiver
-encoding scalar.
-
-The resulting residual budget is exposed for subsequent comparison with the
-actual M_URH integrated potential. No such comparison is asserted here.
+The remaining fields are the genuinely separate fit-family, ramified-use,
+auxiliary-polynomial and provider-row constructions.
 -/
 
 set_option autoImplicit false
@@ -25,14 +22,14 @@ namespace URHGIGAPreLean
 
 open GPArithmetic
 
-/-- All data required by the existing GIGA fit-deficiency theorem, tied to
-one prescribed CX scalar and one frozen M_URH provider row. -/
+/-- Fit and receiver data attached to the exact scalar certified by CX.
+All denominator/norm/table data are obtained canonically from the same
+native certificate, not duplicated as independent fields. -/
 structure ActualGIGAFitAdapter
-    {Q : Parameters} (D : Data Q)
-    (Wstar : (Q : Parameters) → Data Q → ℂ)
+    {Q : Parameters} {D : Data Q}
+    {Wstar : (Q : Parameters) → Data Q → ℂ}
+    (hCX : CX_GIGA_GP Wstar)
     (h : MURHEquivalence.Provider) (L j k : ℕ) where
-  W : ℂ
-  scalar_eq : W = Wstar Q D
   θ : PrimePadicIso → D.MFoldTwist
   fit : D.IsFitFamily θ
   J : Type
@@ -41,21 +38,7 @@ structure ActualGIGAFitAdapter
   A : Finset D.LiftIndex
   d : ℝ
   d_nonneg : 0 ≤ d
-  s : Finset (ℚ⟮W⟯ →ₐ[ℚ] ℂ)
-  σ : (ℚ⟮W⟯ →ₐ[ℚ] ℂ) → ℂ ≃+* ℂ
-  s_nonempty : 0 < s.card
   e : ℕ → ℝ
-  a : ℤ
-  b : ℕ
-  κ : ℕ →₀ ℕ
-  /-- The fit adapter's own denominator/table is saturated. This is a
-  separate premise until it is identified with the table in the CX witness. -/
-  fit_table_saturated : GIGA_GP b κ
-  b_nonzero : b ≠ 0
-  κ_prime : ∀ p ∈ κ.support, Nat.Prime p
-  numerator_coprime : Nat.Coprime a.natAbs b
-  norm_relation :
-    (∏ j' ∈ s, σ j' W) * (b : ℂ) = (a : ℂ)
   P : ℂ
   P_nonzero : P ≠ 0
   R : ℝ
@@ -63,68 +46,73 @@ structure ActualGIGAFitAdapter
     ∀ τ : ℂ ≃+* ℂ, ‖τ P‖ ≤ exp R
   P_deficient :
     ∀ i : PrimePadicIso,
-      i.1.val ∈ (b.factorization - κ).support → ‖i.2 P‖ ≤ 1
+      i.1.val ∈
+        ( (nativeGIGADataOfCX hCX Q D).b.factorization -
+          (nativeGIGADataOfCX hCX Q D).κ ).support →
+        ‖i.2 P‖ ≤ 1
   P_complementary :
     ∀ i : PrimePadicIso,
-      i.1.val ∉ (b.factorization - κ).support →
+      i.1.val ∉
+        ( (nativeGIGADataOfCX hCX Q D).b.factorization -
+          (nativeGIGADataOfCX hCX Q D).κ ).support →
         ‖i.2 P‖ ≤ ‖i.2 (inverseProduct θ t u i)‖ ^ 2
   W_row :
     ∀ i : PrimePadicIso,
-      i.1.val ∈ (b.factorization - κ).support →
-        ‖i.2 W‖ ≤ ‖i.2 (inverseProduct θ t u i)‖ *
-          exp (2 * e i.1.val + projectionCost fit A d i.1.val)
+      i.1.val ∈
+        ( (nativeGIGADataOfCX hCX Q D).b.factorization -
+          (nativeGIGADataOfCX hCX Q D).κ ).support →
+        ‖i.2 (Wstar Q D)‖ ≤
+          ‖i.2 (inverseProduct θ t u i)‖ *
+            exp (2 * e i.1.val + projectionCost fit A d i.1.val)
 
-/-- Reuse the existing GIGA theorem without rebuilding its local-height,
-prime-support, or projection arguments. The scalar is exactly Wstar Q D. -/
-theorem actualGIGAFitAdapter_residual_bound
-    {Q : Parameters} {D : Data Q}
-    {Wstar : (Q : Parameters) → Data Q → ℂ}
-    {h : MURHEquivalence.Provider} {L j k : ℕ}
-    (B : ActualGIGAFitAdapter D Wstar h L j k) :
-    log (residual B.b B.κ : ℝ) / (B.s.card : ℝ) ≤
-      inverseCost B.t B.u + B.R / 2 +
-      (∑ p ∈ (B.b.factorization - B.κ).support,
-        correction B.s.card B.e B.κ p) +
-      B.d * ((B.A.card : ℝ) * D.B₀) := by
-  simpa using
-    (GPArithmetic.fit_deficiency_bound
-      (D := D) B.fit B.t B.u B.A B.d B.d_nonneg
-      B.s B.σ B.s_nonempty B.e
-      B.b_nonzero B.κ_prime B.numerator_coprime B.norm_relation
-      B.P_nonzero B.P_archimedean B.P_deficient B.P_complementary B.W_row)
-
-/-- The fit adapter's own denominator/table has exact zero residual. This uses
-its explicit saturation field. Identification with the existential table
-inside the CX certificate remains a separate obligation. -/
+/-- The adapter uses exactly the reduced denominator and exponent table
+from the fixed-scalar native CX certificate. -/
 theorem actualGIGAFitAdapter_residual_eq_one
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     {h : MURHEquivalence.Provider} {L j k : ℕ}
-    (B : ActualGIGAFitAdapter D Wstar h L j k) :
-    residual B.b B.κ = 1 :=
-  (GIGA_GP_iff_residual_eq_one B.b_nonzero).mp
-    B.fit_table_saturated
+    (hCX : CX_GIGA_GP Wstar)
+    (_B : ActualGIGAFitAdapter hCX h L j k) :
+    residual (nativeGIGADataOfCX hCX Q D).b
+      (nativeGIGADataOfCX hCX Q D).κ = 1 := by
+  exact (GIGA_GP_iff_residual_eq_one
+    (nativeGIGADataOfCX hCX Q D).denominator_pos)
+      (nativeGIGADataOfCX hCX Q D).exact_GIGA
 
-/-- A CX certificate supplies the native certificate for the exact scalar
-used by the adapter. This is the only use of CX in this adapter layer. -/
-theorem actualGIGAFitAdapter_has_native_certificate
+/-- Reuse the existing GIGA fit-deficiency theorem. The denominator, table,
+conjugate embeddings and norm relation all come from one certificate. -/
+theorem actualGIGAFitAdapter_residual_bound
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     {h : MURHEquivalence.Provider} {L j k : ℕ}
     (hCX : CX_GIGA_GP Wstar)
-    (B : ActualGIGAFitAdapter D Wstar h L j k) :
-    NativeGIGACertificate D B.W := by
-  rw [B.scalar_eq]
-  exact cx_giga_gp_nativeCertificate hCX Q D
+    (B : ActualGIGAFitAdapter hCX h L j k) :
+    log (residual (nativeGIGADataOfCX hCX Q D).b
+        (nativeGIGADataOfCX hCX Q D).κ : ℝ) /
+        ((nativeGIGADataOfCX hCX Q D).s.card : ℝ) ≤
+      inverseCost B.t B.u + B.R / 2 +
+      (∑ p ∈ ((nativeGIGADataOfCX hCX Q D).b.factorization -
+        (nativeGIGADataOfCX hCX Q D).κ).support,
+        correction (nativeGIGADataOfCX hCX Q D).s.card
+          B.e (nativeGIGADataOfCX hCX Q D).κ p) +
+      B.d * ((B.A.card : ℝ) * D.B₀) := by
+  let N := nativeGIGADataOfCX hCX Q D
+  simpa [N] using
+    (GPArithmetic.fit_deficiency_bound
+      (D := D) B.fit B.t B.u B.A B.d B.d_nonneg
+      N.s N.σ N.degree_pos B.e
+      N.denominator_pos N.prime_support N.reduced N.norm_relation
+      B.P_nonzero B.P_archimedean B.P_deficient B.P_complementary B.W_row)
 
-/-- Explicit missing comparison: the GIGA residual budget must dominate the
-frozen M_URH integrated potential. It is deliberately stated as an open
-obligation, not supplied by the adapter theorem. -/
+/-- The actual provider integrated-potential target remains a separate
+comparison; it is not implied by the fit-deficiency theorem alone. -/
 def IntegratedPotentialControlled
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     {h : MURHEquivalence.Provider} {L j k : ℕ}
-    (B : ActualGIGAFitAdapter D Wstar h L j k) : Prop :=
+    (B : ActualGIGAFitAdapter
+      (hCX := Classical.choice (Classical.propComplete (CX_GIGA_GP Wstar)))
+      h L j k) : Prop :=
   MURHEquivalence.IntegratedPotential h L j k ≤ 200 * (k : ℚ) ^ 3
 
 end URHGIGAPreLean
