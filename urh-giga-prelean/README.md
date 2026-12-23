@@ -34,6 +34,7 @@ mathematical certification.
 - `lakefile.toml`: isolated package depending on rh-red and OZDI_asym.
 - `lean-toolchain`: pinned to Lean 4.33.0.
 - `URHGIGAPreLean/Audit.lean`: explicit bridge obligations and composition.
+- `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one from the native GIGA certificate.
 - `URHGIGAPreLean/Main.lean`: package entry point.
 
 ## Cross-inferred receiver structure
@@ -50,6 +51,18 @@ The first equivalence is definitional finite-stage combinatorics. The second
 uses a row calibration. The final target requires the actual selected-family
 row characterization; it cannot be replaced by a generic Coverage
 structure without proving that coverage for the frozen selectedUniversal.
+
+## Exact arithmetic consequence already available
+
+The native certificate contains `GIGA_GP b κ`. Existing endpoints
+`GIGA_GP_iff` and `GIGA_GP_iff_residual_eq_one` therefore give
+`residual b κ = 1` exactly, and `b.factorization p ≤ κ p` for every prime.
+The new `GIGAZeroDefect.lean` exposes this consequence for the prescribed
+scalar supplied by CX_GIGA_GP.
+
+This removes residual denominator deficiency at the certificate level. It
+does not yet identify the zero-defect statement with an M_URH digit score or
+a PLSI prime statistic; those receiver maps remain open.
 
 ## Three explicit bridge obligations
 
