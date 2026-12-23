@@ -21,7 +21,7 @@ theorem moment_unique_zero (f : ℝ → ℝ) (hc : ContinuousOn f (Set.Icc 0 1))
       rw [integral_add (intP p) (intP q), h₁, h₂, add_zero]
     | monomial n a =>
       simp only [Polynomial.eval_monomial, mul_assoc]
-      rw [integral_const_mul, show (∫ x in (0 : ℝ)..1, x ^ n * f x) = 0 from hm n, mul_zero]
+      rw [intervalIntegral.integral_const_mul, show (∫ x in (0 : ℝ)..1, x ^ n * f x) = 0 from hm n, mul_zero]
   intro z hz
   by_contra hn
   have hsq : ContinuousOn (fun x => f x ^ 2) (Set.Icc 0 1) := hc.pow 2
@@ -49,7 +49,7 @@ theorem moment_unique_zero (f : ℝ → ℝ) (hc : ContinuousOn f (Set.Icc 0 1))
     have h := abs_lt.mp (hp' x hx)
     nlinarith only [sq_nonneg (p.eval x),
       mul_nonneg (sub_nonneg.mpr h.1.le) (sub_nonneg.mpr h.2.le)]
-  rw [integral_add hint hconst, integral_const_mul, hp, integral_const,
+  rw [integral_add hint hconst, intervalIntegral.integral_const_mul, hp, intervalIntegral.integral_const,
     sub_zero, one_smul, mul_zero, zero_add] at hbound
   exact hes.not_ge hbound
 
@@ -62,8 +62,10 @@ theorem moment_unique {f g : ℝ → ℝ} (hf : ContinuousOn f (Set.Icc 0 1))
   have hp : ContinuousOn (fun t : ℝ => t ^ n) (Set.Icc 0 1) :=
     (continuous_id.pow n).continuousOn
   simp only [moment, mul_sub]
-  rw [integral_sub ((hp.mul hf).intervalIntegrable_of_Icc zero_le_one)
-    ((hp.mul hg).intervalIntegrable_of_Icc zero_le_one)]
+  have hi (u : ℝ → ℝ) (hu : ContinuousOn u (Set.Icc 0 1)) :
+      IntervalIntegrable (fun t => t ^ n * u t) volume 0 1 :=
+    (hp.mul hu).intervalIntegrable_of_Icc zero_le_one
+  rw [intervalIntegral.integral_sub (hi f hf) (hi g hg)]
   exact sub_eq_zero.mpr (h n)
 
 #print axioms moment_unique
