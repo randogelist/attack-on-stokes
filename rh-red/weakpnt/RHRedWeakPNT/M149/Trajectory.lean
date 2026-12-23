@@ -1,5 +1,5 @@
 import RHRed.GIGAGP.M149Proof.Initial
-import RHRed.GIGAGP.M149Proof.Progress
+import RHRed.GIGAGP.M149Proof.Tape
 import RHRedWeakPNT.M149.Main
 
 /-!
@@ -167,15 +167,47 @@ theorem nonhalt_iff_allGIGA (s : Progress) :
 /-- The reverse direction needs only the physical product computation. -/
 theorem dirichlet_of_nonhalt (e : Evaluates) (h : ¬ HaltsOnBlank) :
     DirichletLZerosOnLine :=
-  dirichlet_of_allGIGA ((nonhalt_iff_allGIGA (progress_of_evaluates e)).mp h)
+  dirichlet_of_allGIGA ((Trajectory.nonhalt_iff_allGIGA (progress_of_evaluates e)).mp h)
 
 /-- The forward direction adds an explicit-formula bound on the grid
 and the bounded comparisons. Both are explicit premises of this result. -/
 theorem nonhalt_iff_dirichlet (e : Evaluates)
     (hg : DirichletLZerosOnLine → GridFormula) (hf : FiniteComparisons) :
     (¬ HaltsOnBlank) ↔ DirichletLZerosOnLine :=
-  (nonhalt_iff_allGIGA (progress_of_evaluates e)).trans
+  (Trajectory.nonhalt_iff_allGIGA (progress_of_evaluates e)).trans
     (dirichlet_iff_allGIGA hg hf).symm
+
+/-- The five-pass routine computes the two products on every admissible
+input, including the reachable inputs used in the checkpoint argument. -/
+theorem evaluates : Evaluates := by
+  intro q n p z h _ _
+  exact (Machine.implements q h.1).pass_run n p z h
+
+/-- The literal binary table halts exactly on existence of a strict reversal. -/
+theorem halt_iff_violation :
+    HaltsOnBlank ↔ ∃ q n, Admissible q n ∧ B q n < A q n := by
+  have he := nonhalt_iff_comparisons (progress_of_evaluates evaluates)
+  constructor
+  · intro h
+    by_contra hn
+    refine he.mpr ?_ h
+    intro q n hqn
+    exact le_of_not_gt fun bad => hn ⟨q, n, hqn, bad⟩
+  · rintro ⟨q, n, hqn, bad⟩
+    exact Classical.byContradiction fun h => (Nat.not_lt_of_ge (he.mp h q n hqn)) bad
+
+/-- No machine or analytic hypothesis beyond blank nonhalting. -/
+theorem grh_of_nonhalt (h : ¬ HaltsOnBlank) : DirichletLZerosOnLine :=
+  dirichlet_of_nonhalt evaluates h
+
+theorem halt_of_not_grh (h : ¬ DirichletLZerosOnLine) : HaltsOnBlank :=
+  Classical.byContradiction fun hn => h (grh_of_nonhalt hn)
+
+/-- Only the forward analytic and finite premises remain. -/
+theorem nonhalt_iff_grh
+    (hg : DirichletLZerosOnLine → GridFormula) (hf : FiniteComparisons) :
+    (¬ HaltsOnBlank) ↔ DirichletLZerosOnLine :=
+  nonhalt_iff_dirichlet evaluates hg hf
 
 #print axioms Machine.unique_halt
 #print axioms Machine.haltsOnBlank_iff_firstPair
@@ -183,9 +215,14 @@ theorem nonhalt_iff_dirichlet (e : Evaluates)
 #print axioms first_visit
 #print axioms Machine.second_pair
 #print axioms halt_of_failure
-#print axioms nonhalt_iff_allGIGA
+#print axioms Trajectory.nonhalt_iff_allGIGA
 #print axioms progress_of_evaluates
 #print axioms dirichlet_of_nonhalt
 #print axioms nonhalt_iff_dirichlet
+#print axioms evaluates
+#print axioms halt_iff_violation
+#print axioms grh_of_nonhalt
+#print axioms halt_of_not_grh
+#print axioms nonhalt_iff_grh
 
 end GPArithmetic.M149.Trajectory
