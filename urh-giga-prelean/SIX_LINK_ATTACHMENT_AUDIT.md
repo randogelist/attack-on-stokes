@@ -125,3 +125,28 @@ The raw `splitFourth` field has been replaced in `SixLinkAttachment.lean` by
 `CX_PNT_SPLIT_FOURTH T`, then reuses `galois_grh_of_O02`. The remaining
 sub-obligations are cofinal field encoding and prime-row/Riesz transfer.
 Neither is currently proved from GIGA.
+
+## New GIGA quadratic/cyclotomic field identification
+
+Source inspection of the original `New.Data` modules found a concrete
+candidate field map for O02. The GIGA parameter field is the quadratic
+field K = Q(sqrt(-d)); `Data.nonsplitPrimes` is defined by the condition
+`chiK P.d p != 1`. The E01 denominator index set is exactly
+`insert D.N D.nonsplitPrimes`, and its index exponent vanishes off this set.
+
+The associated field is `E = K(zeta_{N1})`. The source defines
+`M_omega = (N0*d)^(s+6)` and proves `N1*d | M_omega`. Every prime supplied
+by `Data.exists_prime_window` satisfies `p = 1 mod M_omega^2`, hence
+`p = 1 mod N1*d`; away from the conductor this forces complete splitting
+in E. This is a concrete route for identifying the selected GIGA prime
+windows with split primes of the quadratic/cyclotomic field E.
+
+Limitation: this identifies the window witnesses, not the full O02
+Riesz mass. `FourthAt` requires a weighted split-prime sum of order N/2;
+one prime in each log-window of width sqrt(logB) does not by itself give
+that lower bound. Also, a family of such E fields must still be shown
+cofinal in the O02 tower of arbitrary finite Galois fields.
+
+The O02 register therefore remains at two WX endpoints:
+1. compatible cofinal field/tower encoding;
+2. full completely-split-prime Riesz mass transfer.
