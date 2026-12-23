@@ -196,3 +196,34 @@ the GPFit -> IsFitFamily helper is formalized, the separate fit field
 can be derived from gpFit and removed from the adapter.
 
 Remaining WX endpoints: 3.
+
+
+## PreLean pass 14 — projection witness correction
+
+CORRECTION: the pass-13 assertion projectionCost o A d = gpProjection
+is not established merely by constructing the IsFitFamily existential
+with gamma=gpLoose. The definition of projectionCost uses Classical.choose
+on the existential denominator witness; no equality between that chosen
+function and the constructed gamma has been proved. Withdraw that exact
+identity as BX.
+
+Safer route: use the generic GPArithmetic.deficiency_bound with the
+explicit prime-cost function proj=gpProjection. The native local estimate
+already has exactly this exponent, and gpLoose_sum directly bounds the
+finite sum of gpProjection by rowDim*m*(r+k)*B0. This bypasses the
+arbitrary projectionCost choice.
+
+The remaining local row hypothesis still needs the extra factor
+||i(inverseProduct)||. Native CX gives the exponential bound without
+that factor. GPFit inverse-ratio upper bounds do not automatically prove
+the needed lower comparison. The abstract OnePrimeDenominatorTransfer
+lemma does not construct its selected prime or strict local estimate.
+
+The private A01.prime_budgets second conjunct can be exposed for the
+inverseProduct HeightLe construction. That is a reusable technical
+subbridge, not the principal RH-bearing gap.
+
+WX01 remains the scalar/provider coupling plus nonempty-use hrow and
+uniform integrated-potential bound. WX02 RowCalibration; WX03 Coverage.
+
+Remaining WX endpoints: 3.
