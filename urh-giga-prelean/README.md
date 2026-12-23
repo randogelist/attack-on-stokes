@@ -37,7 +37,9 @@ mathematical certification.
 - `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: now obtains the denominator, exponent table, embeddings and norm relation directly from `NativeGIGAData` extracted from the same fixed-scalar CX certificate; duplicate `b/κ/s/σ` and fit-table saturation fields have been removed.
-- `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
+- `URHGIGAPreLean/GIGAFourthBridge.lean`: original direct split-fourth bridge interface, retained for comparison.
+- `URHGIGAPreLean/GIGAFieldFourthBridge.lean`: refined O02 interface targeting the full Dedekind logarithmic Euler row `FieldFourth`, then reusing `fourth_of_fieldFourth` to recover `FourthAt`.
+- `PRELEAN_PASS13_O02_FIELD_ROW_COMPOSITUM.md`: common-compositum cofinal tower and exact Frobenius-order/prime-power analysis.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
 - `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma as a weaker alternative when only one local quotient estimate is available.
 - `URHGIGAPreLean/SelectedWindowZeroDefect.lean`: extracts exact residual one and removes the selected-window logarithmic defect term directly from the fixed-scalar CX certificate.
@@ -145,6 +147,8 @@ the standard field background are still required. Also note that the existing
 condition with Galois Dedekind RH once the background is supplied: O02 is the
 main RH-bearing implication to prove, not a routine consequence of a local
 certificate.
+
+The refined `GIGAFieldFourthEncoding` requires the same explicit field embedding but targets `FieldFourth` rather than `FourthAt`. The existing theorem `fourth_iff_fieldFourth` justifies this receiver reduction for exponents above 1/2.
 
 The current `GIGAFieldEncoding` now explicitly requires `stageFieldEmbedding`:
 `(dataAt j).E →ₐ[ℚ] (T.stage j).K`. This prevents the prime-row transfer
