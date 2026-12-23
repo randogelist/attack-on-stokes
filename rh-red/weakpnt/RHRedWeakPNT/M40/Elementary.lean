@@ -77,9 +77,8 @@ private theorem monolog (n p : ℕ) (hp : 0 < p) :
     Eval n (fun x => x ^ p * Real.log x) (-1 / ((n : ℝ) + p + 1)^2) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨j,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
-    simpa only [pow_succ, mul_assoc] using
-      ((continuous_id.pow j).mul Real.continuous_mul_log).continuousOn
-        (s := Set.Icc (0 : ℝ) 1)
+    simp only [pow_succ, mul_assoc]
+    exact ((continuous_id.pow j).mul Real.continuous_mul_log).continuousOn
   · simp only [moment, ← mul_assoc, ← pow_add, log_integral, Nat.cast_add]
 
 end Eval

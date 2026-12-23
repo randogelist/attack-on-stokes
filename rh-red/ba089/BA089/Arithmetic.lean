@@ -17,6 +17,9 @@ namespace GPArithmetic.M40.BridgeDraft
 
 open GPArithmetic.M149 Finset DirichletCharacter
 open LanglandsAssembly.AHVRPNTSharpCutoff
+
+private theorem neg_one_mod_two : (-1 : ZMod 2) = 1 := by decide
+
 open scoped Classical
 
 variable {q : ℕ} [NeZero q]
@@ -60,7 +63,8 @@ private theorem sampleGamma_three :
     rw [Complex.ofReal_one, Complex.digamma_one_half, hl,
       Real.eulerMascheroniConstant_eq_neg_deriv]
     norm_num [Complex.mul_re]
-    <;> ring
+    rw [hl, Complex.ofReal_re]
+    ring
   rw [show (3 : ℝ) = 1 + 2 by norm_num, sampleGamma_step _ zero_lt_one, hh]
   ring
 
@@ -69,7 +73,7 @@ private theorem characterParity (q : ℕ) [NeZero q] (hq : 2 ≤ q) :
   rw [← Complex.re_sum, DirichletCharacter.sum_characters_eq ℂ]
   by_cases he : q = 2
   · subst q
-    rw [if_pos (show (-1 : ZMod 2) = 1 by decide)]
+    rw [if_pos neg_one_mod_two]
     simp [d, oddCount]
   · letI : Fact (2 < q) := ⟨by omega⟩
     rw [if_neg ZMod.neg_one_ne_one, Complex.zero_re, oddCount, if_neg he]

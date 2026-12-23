@@ -72,7 +72,7 @@ private theorem primeTent_sum (q : ℕ) [NeZero q] (x : ℝ) (hx : 0 ≤ x) :
     refine Finset.sum_congr rfl fun m hm => ?_
     have hmx : (m : ℝ) * x ≤ 1 := by
       rw [← le_div_iff₀ hx, one_div]
-      exact (Nat.le_floor (inv_nonneg.mpr hx.le)).mp (Finset.mem_Icc.mp hm).2
+      exact (Nat.cast_le.mpr (Finset.mem_Icc.mp hm).2).trans (Nat.floor_le (inv_nonneg.mpr hx.le))
     rw [primeTent, max_eq_left (sub_nonneg.mpr hmx)]
     simp only [primeCoeff, primitiveValue, Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun χ _ => ?_
@@ -83,7 +83,7 @@ private theorem primeTent_sum (q : ℕ) [NeZero q] (x : ℝ) (hx : 0 ≤ x) :
     have hn : ¬ m ≤ ⌊x⁻¹⌋₊ := fun h => hm (Finset.mem_Icc.mpr ⟨hm', h⟩)
     have hmx : 1 ≤ (m : ℝ) * x := by
       rw [← div_le_iff₀ hx, one_div]
-      exact (lt_of_not_ge fun h => hn ((Nat.le_floor (inv_nonneg.mpr hx.le)).mpr h)).le
+      exact (lt_of_not_ge fun h => hn (Nat.le_floor h)).le
     simp [primeTent, max_eq_right (sub_nonpos.mpr hmx)]
 
 /-- Integrate only up to the moving breakpoint. This is the elementary

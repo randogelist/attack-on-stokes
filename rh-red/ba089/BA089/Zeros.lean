@@ -165,6 +165,11 @@ theorem strip_response (hg : DirichletLZerosOnLine) (q : ℕ) [NeZero q] (hq : 2
       (PoissonLelong.center z.val.2).im^2)) = _
   rw [mass_eq hg z, kernel_eq] <;> rfl
 
+theorem strip_countable (q : ℕ) [NeZero q] : Countable (StripZero q) := by
+  letI : ∀ χ : DirichletCharacter ℂ q, Countable (UniversalRR.centeredData (inducer χ)).Root :=
+    fun χ => (UniversalRR.centeredData (inducer χ)).countable
+  exact (stripEquiv q).injective.countable
+
 #print axioms GPArithmetic.M40.BridgeDraft.strip_response
 
 end GPArithmetic.M40.BridgeDraft
