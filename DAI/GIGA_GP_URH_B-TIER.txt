@@ -133,3 +133,30 @@ zero exclusion, or the M_URH integrated potential bound.
 The module is indexed from `URHGIGAPreLean.Main`. It has not been compiled.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 13 — close common fit-family witness subbridge
+
+CORRECTION: WX01 no longer includes a common-witness problem.
+The same O : D.GPFit θ yields D.IsFitFamily θ:
+- coprimality is shared definitionally;
+- O.proj supplies both DenominatorLe bounds at gpRowBudget*log;
+- gp_spare and monotonicity enlarge those to gpLoose=rowBudget*log;
+- gpLoose_sum supplies the B₀ finite-prime budget;
+- O.inv plus the second prime-budget estimate in
+  RHRed.AHVRSeven.Spine.A01.prime_budgets gives the local and global
+  bounds required by HeightLe.of_le, hence height_le.
+
+The only helper to expose for a compact Lean attachment is the second
+conjunct of prime_budgets:
+Σ_{p∈T} 9*crudeUnit(D,p)*log p ≤ D.x^999.
+The existing source proof is already present; its helper is private.
+
+Then exists_gpFit D supplies the common θ. With A=univ and
+d=rowDim*(r+k), card LiftIndex=m gives projectionCost=gpProjection
+exactly.
+
+Thus fit-family existence and exact local projection are BX-level
+on-paper subbridges awaiting Lean verification. WX01 is reduced to
+the actual scalar identity and residual-to-integrated-potential estimate.
+
+Remaining WX endpoints: 3.
