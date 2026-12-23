@@ -9,8 +9,9 @@ Expose the finite-prime height budget used privately by A01, then convert
 the exact same GPFit twist to the intrinsic and ordinary fit-family
 interfaces. No second existential twist is selected.
 
-This module does not claim that projectionCost's Classical.choose is
-equal to the explicit GPFit budget.
+The denominator budget uses GPFit's exact gpBeta and the existing
+gp_spare/gpLoose_sum chain. No Classical.choose projection-cost identity
+is asserted.
 -/
 
 set_option autoImplicit false
@@ -20,11 +21,11 @@ namespace URHGIGAPreLean
 
 open Finset Multiset Real GPArithmetic
 
-/-- Publicly expose the two finite-prime budgets used in A01. -/
-theorem gpFit_prime_budgets_public {P} (D : Data P)
+/-- Publicly expose the finite-prime inverse-ratio height budget used
+privately in AHVRSeven.A01. -/
+theorem gpFit_height_budget_public {P} (D : Data P)
     (T : Finset ℕ) (hT : ∀ l ∈ T, Nat.Prime l) :
-    (∑ l ∈ T, rowBudget D l * log l ≤ D.B₀) ∧
-    (∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999) := by
+    ∑ l ∈ T, 9 * crudeUnit l D * log l ≤ D.x ^ 999 := by
   have L {a} : ∑ l ∈ T, padicValNat l a * log l ≤ log⁺ a := by
     grw [log_of_nat_eq_posLog, log_nat_eq_sum_factorization,
       Finsupp.sum_of_support_subset _ subset_union_right,
@@ -42,21 +43,30 @@ theorem gpFit_prime_budgets_public {P} (D : Data P)
   exacts [⟨add_halves D.B₀ ▸ add_le_add D.le_of_hasLogBound D.le_of_hasLogBound,
     D.le_of_hasLogBound⟩, D.nat_le_of_hasLogBound, D.algebraMap_mem_cycloField]
 
-/-- GPFit already contains the local tests; the public prime budget supplies
-the exact finite-sum and height estimates. -/
+/-- GPFit already contains the local denominator tests. Its exact gpBeta
+budget has finite total at most B0 by gp_spare and gpLoose_sum. -/
 theorem gpFit_to_intrinsicFit {P} (D : Data P)
     {θ : PrimePadicIso → D.MFoldTwist} (o : D.GPFit θ) :
     RHRed.AHVRSeven.IntrinsicFit D θ := by
   refine ⟨o.coprime, ?_, ?_⟩
   · intro j
     refine RHRed.AHVRSeven.budget_of_tests D θ j
-      (fun p ↦ gpRowBudget D p * log p)
-      (fun T hT ↦ (gpFit_prime_budgets_public D T hT).1)
+      (fun p ↦ gpBeta D p)
+      (fun T hT ↦ ?_)
       (fun i ↦ o.proj j i)
+    calc
+      (∑ l ∈ T, gpBeta D l) ≤ ∑ l ∈ T, gpLoose D l := by
+        apply sum_le_sum
+        intro l hl
+        have h := gp_spare D l
+        have hn : 0 ≤ gpExtra D * D.gpUnit l := by positivity
+        unfold Data.gpBeta gpLoose at *
+        linarith
+      _ ≤ D.B₀ := gpLoose_sum D T hT
   · intro j p s hp
     apply HeightLe.of_le
     · intro T hT
-      exact (gpFit_prime_budgets_public D T hT).2
+      exact gpFit_height_budget_public D T hT
     · intro i
       exact o.inv i j p s hp
 
