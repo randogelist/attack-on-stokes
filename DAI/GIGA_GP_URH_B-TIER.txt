@@ -317,3 +317,37 @@ not yet a Lean-verified BX endpoint. The adapter field elimination is
 source-level only.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 18 — direct/inverse envelopes supply the local quotient directions
+
+New source inference: `Data.gp_direct` gives a GPEnvelope for
+`Qθ(i)=D.z(θ(i))/D.z(1)` with local cost
+`Cdir=2*gpIndex+4*rowDim*m^2*t*gpUnit`.
+`Data.gp_inverse` gives a GPEnvelope for `Qθ(i)^-1` with local cost
+`Cinv=m*gpLiftCost+rowDim*m^2*t*gpUnit`.
+
+The two envelope multipliers Hdir,Hinv combine in `gp_joint`; its
+product family is identically one and the E01 scalar is
+`gpPplus*Hdir*Hinv`. Candidate analytic factors are therefore
+`A0=gpPplus*Hdir` and `Zplus=Hinv`.
+
+`gp_forced` supplies the negative local exponent
+`-2*forcedCost`, where `forcedCost=rowDim*m*k*gpForced`.
+Thus the two desired local quotient estimates follow:
+- `||i(A0*Qθ(i))|| <= exp(Cdir-2*forcedCost)`;
+- `||i(Zplus/Qθ(i))|| <= exp(Cinv)`.
+
+`gp_absorb` proves
+`Cdir+Cinv-2*forcedCost <= gpTableCost`.
+So the sum of the two local costs is exactly controlled by the native
+GIGA exponent table. This is the correct direction; no reversal of
+`GPFit.inv` is needed.
+
+Crucial remaining gate: authenticate that the actual analytical
+`A0,Zplus` are exactly these two envelope factors with the same
+normalization, not merely similarly named quantities.
+
+See `PRELEAN_PASS18_DIRECT_INVERSE_ENVELOPES.md` and
+`URHGIGAPreLean/GIGAOnePrimeEnvelopeBridge.lean`.
+
+Remaining WX endpoints: 3.
