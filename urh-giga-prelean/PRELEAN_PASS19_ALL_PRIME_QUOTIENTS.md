@@ -46,7 +46,7 @@ Combining with the direct envelope:
   ||i(A0*Qθ(i))|| <= exp(C_dir(p)-2*forcedCost(p)).
 
 The inverse envelope gives:
-  ||i(Zplus/Qθ(i))|| <= exp(C_inv(p).
+  ||i(Zplus/Qθ(i))|| <= exp(C_inv(p)).
 
 gp_absorb gives
   C_dir(p)+C_inv(p)-2*forcedCost(p) <= gpTableCost(nt,p).
