@@ -1,13 +1,18 @@
 {
   "$schema": "PROJECT_WIDE_ENDPOINT_INDEX.schema.json",
   "schema": "attack-on-stokes-project-wide-root-endpoints-v2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_snapshot": "a4a84c0f241d0b889d7b36d5353d2aa33e887ed4",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
   "classification": "STATIC_PROJECT_WIDE_PRINCIPAL_ROOT_INVENTORY",
   "authority_index": "endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json",
+  "latest_scoped_refresh": {
+    "source_snapshot": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
+    "scope": "BA-089 only. Dirichlet GRH to acceptance on prescribed M40 inputs.",
+    "family_register": "rh-red/m40/ENDPOINTS.json"
+  },
   "status_axes": {
     "status_surface": "Project AX/WX/identity/target overlay from the authority index.",
     "evidence_stage": "Source-bound evidence marker; never inferred from tier or provider status.",
@@ -195,6 +200,26 @@
       "open_conditions": ["sharp one-point AHVRPNT provider"],
       "aliases": [],
       "notes": []
+    },
+    {
+      "id": "GRH-RR-M40",
+      "title": "Dirichlet GRH implies M40 acceptance on every prescribed tape",
+      "family": "DIRICHLET_GRH_M40",
+      "kind": "conditional_implication",
+      "canonical_path": "rh-red/m40/GRH-RR-M40-B-Tier.md",
+      "declaration": null,
+      "declaration_binding": "register_summary",
+      "status_surface": ["WA-OPEN", "B_TIER_DERIVATION"],
+      "evidence_stage": "B_TIER_DERIVATION",
+      "source_visibility": "PAPER_ONLY",
+      "provider_state": "OPEN",
+      "request_state": "NONE",
+      "main_project_goal": false,
+      "summary": "Under Dirichlet GRH, a common spectrum at integer arguments determines the integrated prime sum and yields M40.AllYes for all q ≥ 2 and n ≥ 0, with both parities.",
+      "depends_on_roots": [],
+      "open_conditions": ["Formalize the normalized primitive Poisson identities under Dirichlet GRH.", "Derive the arithmetic profile moments from the shared spectral samples, then assemble the bounds into GridFormula in Lean."],
+      "aliases": ["BA-089"],
+      "notes": ["See rh-red/m40/ENDPOINTS.json for the paper, finite checks and exact source revisions of the supporting Lean results.", "The open conditions describe Lean formalization. The paper assumes GRH and makes no assertion about M149 equivalence or blank-tape search."]
     },
     {
       "id": "HARDY-LITTLEWOOD-AFFINE",

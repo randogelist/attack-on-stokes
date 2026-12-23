@@ -3,7 +3,8 @@
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
-**Latest scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
+**Prior scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
+**Latest scoped refresh:** `35cc1d4f4ae841b322d6daa99b43bb48c48d075b` (BA-089, Dirichlet GRH to M40 only)  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -80,6 +81,7 @@ packaging, or an equivalence theorem does not promote WA/WX to AX.
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, initial Montgomery indexing, Apéry zeta(5), and Monster continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt) | Montgomery path consolidation and corrected ordinary/graded root classification. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt) | AHVR historical donor, verified-at-r7 GDMRH receiver, and pending GDMRHCP root. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt) | BA-089 covers the conditional Dirichlet GRH to M40 derivation. |
 | [`../ENDPOINTS_BY_TIER.txt`](../ENDPOINTS_BY_TIER.txt) | Historical full-source endpoint inventory; not current precedence authority. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central AX/identity register. |
 | [`../A_TIER/README.md`](../A_TIER/README.md) | A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation. |
@@ -145,6 +147,17 @@ open native adapters or paper derivations into verified theorems.
 
 `master-package` is canonical source. `sieg-und-heil` is a publication mirror,
 although its package-local canonical ledger owns exact mirror/source evidence.
+
+### Dirichlet GRH and M40
+
+**[BA-089 · GRH-RR-M40](../rh-red/m40/GRH-RR-M40-B-Tier.md)** is a B-Tier paper implication.
+Under Dirichlet GRH, real Poisson samples determine the integrated prime
+sum by moment uniqueness. The resulting comparison gives YES on the fresh
+M40 input for each modulus and index, including both parities.
+
+The [endpoint manifest](../rh-red/m40/ENDPOINTS.json) lists the finite checks,
+the two supporting Leaner 1 runs and the remaining formalization steps.
+The full implication has no matching Lean work pass.
 
 ### 4. Hardy–Littlewood, Twin Prime, Montgomery, and Goldbach
 

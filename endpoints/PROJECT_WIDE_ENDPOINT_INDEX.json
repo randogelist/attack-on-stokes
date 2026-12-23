@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -11,7 +11,8 @@
   "tier_deltas": [
     "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
     "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt",
-    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt"
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_05.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt"
   ],
   "coverage": {
     "model": "registry_of_registries",
@@ -122,6 +123,10 @@
       "role": "AHVR historical donor, exact-revision zeta(7) GDMRH receiver, and unverified GDMRHCP / contracted route."
     },
     {
+      "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt",
+      "role": "BA-089. Dirichlet GRH to M40 acceptance through real Poisson samples and moment reconstruction."
+    },
+    {
       "path": "ENDPOINTS_BY_TIER.txt",
       "role": "Historical exhaustive source inventory; not current precedence authority."
     },
@@ -222,6 +227,24 @@
         "langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffMaster.lean"
       ],
       "anti_inference": "Fixed compact-test reconstruction is not moving-test, family-uniform, or mixed additive-phase control."
+    },
+    {
+      "id": "DIRICHLET_GRH_M40",
+      "name": "Dirichlet GRH and M40",
+      "status_surface": [
+        "WA-OPEN",
+        "B_TIER_DERIVATION"
+      ],
+      "canonical_registers": [
+        "rh-red/m40/ENDPOINTS.json",
+        "rh-red/m40/GRH-RR-M40-B-Tier.md",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt"
+      ],
+      "source_roots": [
+        "rh-red/RHRed/GIGAGP/M40",
+        "rh-red/weakpnt/RHRedWeakPNT/M40"
+      ],
+      "anti_inference": "The forward implication assumes Dirichlet GRH. Each (q,n) gets a fresh tape. No blank-tape search, converse, machine equivalence or end-to-end Lean pass follows."
     },
     {
       "id": "HARDY_LITTLEWOOD",
@@ -585,8 +608,8 @@
     "Historical evidence remains bound to its exact recorded source and target."
   ],
   "latest_scoped_refresh": {
-    "source_snapshot": "2d7daa20aabfb89b618fd04e6f6fdd90ffe02723",
-    "scope": "GGDMRH actual construction, metric theorem and selected-row frontier only",
-    "family_register": "attack-on-zeta-odd/GGDMRH/GGDMRH_CONSTRUCTION_B-TIER.txt"
+    "source_snapshot": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
+    "scope": "BA-089 only. Dirichlet GRH to acceptance on prescribed M40 inputs.",
+    "family_register": "rh-red/m40/ENDPOINTS.json"
   }
 }

@@ -24,6 +24,8 @@ application. The two selected URH implications remain conditional.
 
 The [M149 and M40 results on Leaner](LEANER_MACHINE_RESULTS.md) list the checked revisions and the assumptions for each Dirichlet GRH implication.
 
+[BA-089](m40/GRH-RR-M40-B-Tier.md) derives M40 acceptance from Dirichlet GRH on paper using real Poisson samples. The [endpoint manifest](m40/ENDPOINTS.json) separates the checked steps from the open Lean work.
+
 ## Measured results
 
 Every row proves the closed Mathlib statement. The first three changes

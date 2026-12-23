@@ -1,0 +1,36 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 06
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+SUPPLEMENTS: 01, 02, 03, 04, 05
+SCOPED SOURCE SNAPSHOT: 35cc1d4f4ae841b322d6daa99b43bb48c48d075b
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+
+B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
+======================================
+
+[BA-089] Dirichlet GRH implies M40 acceptance on every prescribed tape
+  Root: GRH-RR-M40
+  Family: DIRICHLET_GRH_M40
+  Evidence: B_TIER_DERIVATION
+  Paper: rh-red/m40/GRH-RR-M40-B-Tier.md
+  Register: rh-red/m40/ENDPOINTS.json
+
+  Assume Dirichlet GRH, including conductor one. For each q >= 2 the
+  primitive completions give a common spectrum for the real Poisson
+  samples at s = 2, 3, ... . The value at 2 bounds the mass. The other
+  samples determine the integrated prime sum by moment uniqueness.
+  The grid estimate and finite checks give A(q,n) <= B(q,n) for every
+  n >= 0. M40 reaches YES on the fresh singleton input (2^A, (2,B)).
+
+  The prime products and tape are supplied externally for each pair.
+  Both parities are allowed. There is no M149 equivalence or blank-tape
+  enumeration claim.
+
+  Leaner 1 checked supporting results at two exact source revisions.
+  The GRH-to-Poisson proof and the arithmetic moment and grid assembly
+  remain to be formalized. The older allYes_of_grh declaration retains
+  two analytic premises. See the register for the exact run bindings.
+
+This supplement adds one paper endpoint. It changes no earlier tier,
+worker assignment, certification, admission or project goal.

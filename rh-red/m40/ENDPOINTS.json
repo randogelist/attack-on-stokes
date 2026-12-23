@@ -1,0 +1,110 @@
+{
+  "id": "GRH-RR-M40",
+  "tier_id": "BA-089",
+  "family": "DIRICHLET_GRH_M40",
+  "title": "Dirichlet GRH implies M40 acceptance on every prescribed tape",
+  "tier": "B-Tier but A-Tierable within our scope",
+  "evidence_stage": "B_TIER_DERIVATION",
+  "declaration": null,
+  "canonical_paper": "rh-red/m40/GRH-RR-M40-B-Tier.md",
+  "tier_register": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt",
+  "principal_roots": "endpoints/PROJECT_WIDE_ROOT_ENDPOINTS.json",
+  "hypothesis": "DirichletLZerosOnLine, including the conductor-one zeta function",
+  "conclusion": "GPArithmetic.M40.AllYes",
+  "statement": "For every q >= 2 and n >= 0 there is a finite time when the run from testInput q n is in state YES.",
+  "input": "U_q(t) is the product of (q*j+1)^(t-j) over 1 <= j <= t with q*j+1 prime. A = U_q(2*n^2), B = U_q(n*(n+q))^4. The externally supplied tape is singleInput (2^A) B.",
+  "scope": "Both parities. The paper asserts only the forward implication on fresh inputs. RR denotes the Dirichlet Poisson identity for all real heights and positive widths.",
+  "paper_steps": [
+    {
+      "sections": "2–3",
+      "result": "Primitive completions give one spectrum per modulus for all integer s >= 2. At s = 1 the value is defined from that spectrum.",
+      "reference": "LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/project/src/AHVRAssembly.lean"
+    },
+    {
+      "sections": "4–6",
+      "result": "Moment inversion and the explicit bounds give the arithmetic GridFormula.",
+      "reference": "rh-red/RHRed/GIGAGP/M149Proof/ForwardExtra.lean"
+    },
+    {
+      "sections": "7–8",
+      "result": "The grid estimate and the finite comparisons imply acceptance.",
+      "reference": "rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean"
+    }
+  ],
+  "open_lean_steps": [
+    "Formalize the normalized primitive Poisson identities under Dirichlet GRH.",
+    "Derive the arithmetic profile moments from the shared spectral samples, then assemble the bounds into GridFormula in Lean."
+  ],
+  "finite_checks": [
+    {
+      "source": "rh-red/m40/rr-margins.py",
+      "moduli": 98,
+      "least_margin_lower_bound": "0.02081049",
+      "at_q": 3
+    },
+    {
+      "source": "rh-red/m149/check-weights.cjs",
+      "pairs": 20041,
+      "minimum_integer_gap": 4439,
+      "at_q_n": [
+        2,
+        3
+      ]
+    }
+  ],
+  "supporting_runs": [
+    {
+      "source_commit": "35cc1d4f4ae841b322d6daa99b43bb48c48d075b",
+      "package": "rh-red/weakpnt",
+      "target": "+RHRedWeakPNT.M40.Resolvent:leanArts",
+      "worker": "leaner-e-01",
+      "request": "m40-grh-e01-35cc1d4f4ae8-r1",
+      "request_url": "https://github.com/randogelist/test/blob/17c3c228b250ee65b795570be515e097a6b50b96/requests/m40-grh-e01-35cc1d4f4ae8-r1.json",
+      "run_id": 51412023058,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51412023058/job/158858522688",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Moments.lean",
+          "declaration": "GPArithmetic.M40.RR.moment_unique"
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Resolvent.lean",
+          "declaration": "GPArithmetic.M40.RR.moment_spectrum"
+        }
+      ],
+      "scope": "Continuous moment uniqueness and the summed spectral moment identity. Both printed axiom reports contain propext, Classical.choice and Quot.sound."
+    },
+    {
+      "source_commit": "4e5899aa7eb4d809df40d76ba58066bb63213aa3",
+      "package": "rh-red/weakpnt",
+      "target": "+RHRedWeakPNT.M40.FromGRH:leanArts",
+      "worker": "leaner-e-01",
+      "request": "m40-grh-e01-4e5899aa7eb4-r1",
+      "request_url": "https://github.com/randogelist/test/blob/d2188a1a02c16db2a4a1a6eda12191e00d8688d0/requests/m40-grh-e01-4e5899aa7eb4-r1.json",
+      "run_id": 51407794373,
+      "attempt": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902",
+      "exit_code": 0,
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "declarations": [
+        {
+          "source": "rh-red/RHRed/GIGAGP/M40/Singleton.lean",
+          "declaration": "GPArithmetic.M40.accepts_of_le"
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean",
+          "declaration": "GPArithmetic.M40.yes_of_grid"
+        },
+        {
+          "source": "rh-red/weakpnt/RHRedWeakPNT/M40/FromGRH.lean",
+          "declaration": "GPArithmetic.M40.allYes_of_grh"
+        }
+      ],
+      "scope": "The machine and grid implications are supporting steps. The earlier allYes_of_grh still assumes HadamardIdentity and DirichletLZerosOnLine → PerronEstimates in addition to GRH. Its finite scan uses native_decide."
+    }
+  ],
+  "evidence_boundary": "No Lean declaration or work pass for the full paper implication. No certification or database admission."
+}
