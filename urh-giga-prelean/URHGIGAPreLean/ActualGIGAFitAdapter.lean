@@ -31,9 +31,8 @@ structure ActualGIGAFitAdapter
     (hCX : CX_GIGA_GP Wstar)
     (h : MURHEquivalence.Provider) (L j k : ℕ) where
   θ : PrimePadicIso → D.MFoldTwist
-  /-- Both structures must be supplied for this exact same θ. -/
+  /-- The fit-family structure is derived from this same GPFit witness. -/
   gpFit : D.GPFit θ
-  fit : D.IsFitFamily θ
   J : Type
   t : Finset J
   u : J → RamifiedUse D
@@ -101,7 +100,7 @@ theorem actualGIGAFitAdapter_residual_bound
   let N := nativeGIGADataOfCX hCX Q D
   simpa [N] using
     (GPArithmetic.fit_deficiency_bound
-      (D := D) B.fit B.t B.u B.A B.d B.d_nonneg
+      (D := D) (gpFit_to_isFitFamily D B.gpFit) B.t B.u B.A B.d B.d_nonneg
       N.s N.σ N.degree_pos B.e
       N.denominator_pos N.prime_support N.reduced N.norm_relation
       B.P_nonzero B.P_archimedean B.P_deficient B.P_complementary B.W_row)
