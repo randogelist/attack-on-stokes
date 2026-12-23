@@ -191,3 +191,30 @@ cofinality and prime-row/Riesz transfer are the exact open obligations.
 prescribed-scalar native certificate. This is a formal composition, not a
 proof of the encoding fields. The B-Tier register is
 `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt` (two WX endpoints).
+
+## Revision 12: direct GrandDirect route
+
+`URHGIGAPreLean/GIGAGrandDirectBridge.lean` now imports the existing
+`URHGrandDirect` receiver. This is shorter than the O02 split-prime route:
+`GrandDirect.literal_of_trivial` obtains represented Dedekind RH from the
+trivial GL(1) model and `GRAND_RH_on U`; `URH_of_grand_direct` assembles
+the selected family from a shared `Realization`, motivic identification,
+Grand RH and normalized standard products.
+
+The new `GIGAGrandDirectSuppliers` exposes the exact remaining construction
+obligations: `FieldValues`, `GrandMatch`, general and finite Hecke models,
+`GRAND_RH_on U`, motivic identification and `StandardProducts`.
+`universal_of_CX_GIGA_GP_via_grand` is only the conditional composition
+from those fields; it does not derive them from CX.
+
+CORRECTION: the O02 `GIGAFieldEncoding`/split-fourth route is now optional
+and not the preferred route. The GIGA cyclotomic fields `E = K(zeta_N1)`
+are abelian over Q, whereas the O02 `Tower` must cover embeddings of every
+number field, including nonabelian Galois fields. The E-sequence cannot
+itself be that universal tower. The selected prime-window splitting fact
+remains valid for E, but does not imply splitting in arbitrary larger
+tower stages or the required Riesz mass.
+
+`RHAX00_FAMILY_DATA` remains unresolved for the exact selected-family
+specialization. The generic `canonicalFamily F` theorem is kept separate
+from the selected theorem so this dependency is not hidden.
