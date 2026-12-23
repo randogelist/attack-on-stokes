@@ -1,6 +1,7 @@
 import RHRed.GIGAGP_E01.CX_GIGA_GP
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO01Artin.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO03Grand.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO04Hecke.main
 
@@ -56,8 +57,7 @@ CX-dependent bridge obligations.
 structure GIGASixLinkAttachment
     (Wstar : (Q : GPArithmetic.Parameters) → GPArithmetic.Data Q → ℂ) where
   T : Secondgen.Admission.OddURH.SplitPNT.Tower
-  O01 : Secondgen.Admission.OddURH.SplitPNT.TowerBackground T
-  galoisContinuations : Secondgen.Admission.OddURH.O02.GaloisContinuations
+  fieldBackground : Secondgen.Admission.OddURH.Infrastructure.FieldBackground
   splitFourth : ∀ hCX : GPArithmetic.CX_GIGA_GP Wstar,
     Secondgen.Admission.OddURH.SplitPNT.CX_PNT_SPLIT_FOURTH T
   upper : GIGAUpperFourLinks Wstar
@@ -94,9 +94,11 @@ theorem selected_URH_of_CX_GIGA_GP_six_links
     (A : GIGASixLinkAttachment Wstar) :
     TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal := by
   obtain ⟨g, h, f, m⟩ := upper_four_links_of_CX hCX A.upper
+  let O01 := A.fieldBackground.onTower A.T
+  let continuations := A.fieldBackground.continuations
   have hGalois := Secondgen.Admission.OddURH.O02.galois_grh_of_O02
-    A.O01 A.galoisContinuations (A.splitFourth hCX)
+    O01 continuations (A.splitFourth hCX)
   exact Secondgen.Admission.OddURH.O02Riesz.URH_of_galois_grh_direct
-    A.O01 hGalois g h f m
+    O01 hGalois g h f m
 
 end URHGIGAPreLean
