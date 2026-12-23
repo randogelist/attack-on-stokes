@@ -103,6 +103,7 @@ theorem sqrt_moment (f : ℝ → ℝ) (n : ℕ) :
   apply intervalIntegral.integral_congr
   intro t ht
   rw [Set.uIcc_of_le zero_le_one] at ht
+  change (t^2)^n * f (Real.sqrt (t^2)) * (2*t) = 2 * (t^(2*n+1) * f t)
   rw [Real.sqrt_sq ht.1, pow_add t (2*n) 1, pow_mul t 2 n]
   ring
 
