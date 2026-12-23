@@ -94,6 +94,18 @@ theorem actualGIGAFitAdapter_residual_bound
       B.b_nonzero B.κ_prime B.numerator_coprime B.norm_relation
       B.P_nonzero B.P_archimedean B.P_deficient B.P_complementary B.W_row)
 
+/-- The fit adapter's own denominator/table has exact zero residual. This
+uses its explicit native-table compatibility field, so it cannot silently
+borrow the table from a different existential certificate. -/
+theorem actualGIGAFitAdapter_residual_eq_one
+    {Q : Parameters} {D : Data Q}
+    {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {h : MURHEquivalence.Provider} {L j k : ℕ}
+    (B : ActualGIGAFitAdapter D Wstar h L j k) :
+    residual B.b B.κ = 1 :=
+  (GIGA_GP_iff_residual_eq_one B.b_nonzero).mp
+    B.native_table_compatibility
+
 /-- A CX certificate supplies the native certificate for the exact scalar
 used by the adapter. This is the only use of CX in this adapter layer. -/
 theorem actualGIGAFitAdapter_has_native_certificate
