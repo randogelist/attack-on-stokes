@@ -220,3 +220,19 @@ tower stages or the required Riesz mass.
 `RHAX00_FAMILY_DATA` remains unresolved for the exact selected-family
 specialization. The generic `canonicalFamily F` theorem is kept separate
 from the selected theorem so this dependency is not hidden.
+## Revision 13: expose the actual arithmetic input to Grand RH
+
+`GIGAFiniteLaguerreBridge.lean` improves the direct route by removing
+`GRAND_RH_on U` as a supplier field. It uses the existing
+`GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL` theorem, whose explicit arithmetic
+input is `FiniteArithmeticBound A` (subexponential growth of the actual
+finite prime-Laguerre sums at cutoff `floor(exp(4*k))`).
+
+The new `GIGAFiniteLaguerreSuppliers` record keeps the analytic
+`ForwardConditions`, exact automorphic coverage, selected-family
+realization, and motivic products visible, while the central new
+CX-dependent target is now `FiniteArithmeticBound A`.
+
+This is a sharper target than assuming Grand RH, but it remains open.
+The exact coefficient, Laguerre weight, cutoff, pole Taylor normalization
+and prescribed GIGA scalar must all be matched.
