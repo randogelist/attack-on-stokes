@@ -168,7 +168,8 @@ theorem reprint (p : ℕ) (t : List Bool) :
   rewrite [run_one 2, printR 24 23 false rfl]
   rewrite [run_one 1, printR 23 23 true rfl]
   rewrite [run_one 0, printR 23 22 false rfl]
-  simp only [Nat.sub_sub] <;> rfl
+  simp only [Nat.sub_sub]
+  rfl
 
 /-- Exactly the strict reversal halts here. Otherwise the routine
 resets the counters and reaches state 22 on the unchanged n,b,p suffix. -/

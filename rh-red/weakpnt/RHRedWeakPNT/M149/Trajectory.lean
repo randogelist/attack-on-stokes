@@ -1,12 +1,12 @@
-import RHRed.GIGAGP.M149Proof.Comparison
+import RHRed.GIGAGP.M149Proof.Initial
 import RHRed.GIGAGP.M149Proof.Forward
 import RHRed.GIGAGP.M149Proof.Reverse
 
 /-!
 # From physical comparison checkpoints to the Dirichlet GRH criterion
 
-The two implementation obligations below concern finite paths between
-specified tape configurations. Neither one assumes a halting equivalence.
+The initial comparison follows by direct table reduction. Progress concerns
+the finite path between successive comparison configurations after a pass.
 The comparison itself is handled by the binary-table theorem flag_iff.
 The analytic hypotheses of the two directions are separate.
 -/
@@ -25,10 +25,18 @@ def checkpoint (q n : ℕ) (c : Config) : Prop :=
 
 def visit (q n t : ℕ) : Prop := checkpoint q n (run t blank)
 
-/-- A finite initial segment and strictly later checkpoints after passes.
-These are the remaining simulation obligations, not axioms. -/
+/-- The first comparison follows directly from the blank tape. -/
+theorem first_visit : visit 2 0 1021 := by
+  refine ⟨2, 7, ?_⟩
+  have hu : U 2 0 = 1 := by
+    simp [U, Finset.Icc_eq_empty_of_lt (by decide : (0 : ℕ) < 1)]
+  have ha : A 2 0 = 1 := by simp [A, hu]
+  have hb : B 2 0 = 1 := by simp [B, hu]
+  rw [ha, hb]
+  exact first_flag
+
+/-- Only the move to a strictly later checkpoint after a pass remains. -/
 structure Progress : Prop where
-  first : ∃ t, visit 2 0 t
   advance : ∀ q n t, Admissible q n → visit q n t → A q n ≤ B q n →
     ∃ u, t < u ∧ visit (if n = 0 then 2 else q + 1) (if n = 0 then q else n - 1) u
 
@@ -68,11 +76,11 @@ theorem comparisons_of_nonhalt (s : Progress) (inf : ¬ HaltsOnBlank) :
       rw [ei] at h0
       have v := ih (b + 1) (by omega) h0
       have hv := move (2 + a) (b + 1) (by unfold Admissible; omega) v
-      simpa only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel] using hv
+      simpa only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, Nat.add_assoc] using hv
   have row : ∀ k : ℕ, ∃ t, visit 2 (2 * k) t := by
     intro k
     induction k with
-    | zero => exact s.first
+    | zero => exact ⟨1021, first_visit⟩
     | succ k ih =>
       have v := along (2 * k) 0 (by omega) ih
       have hv := move (2 + 2 * k) 0 (by unfold Admissible; omega) v
@@ -91,7 +99,7 @@ theorem comparisons_of_nonhalt (s : Progress) (inf : ¬ HaltsOnBlank) :
 private theorem run_add (m n : ℕ) (c : Config) :
     run (m + n) c = run n (run m c) := by
   induction m generalizing c with
-  | zero => rw [Nat.zero_add] <;> rfl
+  | zero => rw [Nat.zero_add]; rfl
   | succ m ih =>
     rw [Nat.succ_add]
     exact ih (step c)
@@ -111,8 +119,7 @@ theorem nonhalt_of_comparisons (s : Progress) (h : Comparisons) : ¬ HaltsOnBlan
     intro k
     induction k with
     | zero =>
-      obtain ⟨t, ht⟩ := s.first
-      exact ⟨2, 0, t, by unfold Admissible; decide, Nat.zero_le _, ht⟩
+      exact ⟨2, 0, 1021, by unfold Admissible; decide, Nat.zero_le _, first_visit⟩
     | succ k ih =>
       obtain ⟨q, n, t, hqn, hkt, v⟩ := ih
       obtain ⟨u, htu, hu⟩ := s.advance q n t hqn v (h q n hqn)
@@ -172,6 +179,8 @@ theorem nonhalt_iff_dirichlet (s : Progress) (pnt : QualitativeLower)
 #print axioms Machine.unique_halt
 #print axioms Machine.haltsOnBlank_iff_firstPair
 #print axioms Machine.flag_iff
+#print axioms first_visit
+#print axioms Machine.second_pair
 #print axioms halt_of_failure
 #print axioms nonhalt_iff_allGIGA
 #print axioms easy_range
