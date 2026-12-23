@@ -30,13 +30,6 @@ abbrev GIGAAdmission
 
 /-- The selected row statement whose full meaning must be recovered from
 the frozen selectedUniversal family. -/
-def SelectedRows : Prop :=
-  ∀ j : ℕ, 1 ≤ j → True
-
-/-- Exact receiver characterization. This is intentionally a named
-mathematical obligation: it is not supplied by a generic Coverage witness. -/
-def SelectedRowCharacterization : Prop :=
-  (SelectedRows ↔ UNIVERSAL_RH selectedUniversal)
 
 /-- The finite M_URH provider data, with each witness tied to one actual
 GIGA Data object and the prescribed scalar on that object. -/
@@ -46,10 +39,11 @@ structure ArithmeticRealization
   level : ℕ
   admissible : ℕ → Bool
   score : ℕ → ℤ
+  line : ℕ → Prop
   QAt : ℕ → Parameters
   dataAt : (w : ℕ) → Data (QAt w)
   rowCalibration :
-    MURHEquivalence.RowCalibration provider level SelectedRows
+    MURHEquivalence.RowCalibration provider level line
 
 /-- GIGA admission must produce an admissible negative-score finite witness.
 This is the principal arithmetic extraction obligation. -/
@@ -74,7 +68,8 @@ actual selected family, not postulated as an abstract equivalence. -/
 def SelectedReceiverSoundness
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     (A : ArithmeticRealization Wstar) : Prop :=
-  SelectedRowCharacterization
+  ((∀ j : ℕ, 1 ≤ j → A.line j) ↔
+    UNIVERSAL_RH selectedUniversal)
 
 /-- The three bridge obligations, kept separate for independent derivation
 and evidence tracking. -/
@@ -121,7 +116,7 @@ theorem selected_URH_of_CX_GIGA_GP
     (O : GIGAURHObligations Wstar) :
     UNIVERSAL_RH selectedUniversal := by
   have hp := allPass_of_CX hCX O
-  have hrows : SelectedRows :=
+  have hrows : ∀ j : ℕ, 1 ≤ j → O.arithmetic.line j :=
     (MURHEquivalence.all_pass_iff_rows
       O.arithmetic.rowCalibration).mp hp
   exact O.selectedReceiver.mp hrows
