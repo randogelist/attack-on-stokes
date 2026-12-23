@@ -48,6 +48,10 @@ structure ActualGIGAFitAdapter
   a : ℤ
   b : ℕ
   κ : ℕ →₀ ℕ
+  /-- Explicit same-denominator/table compatibility with the native CX
+  certificate. This is not inferred merely from existence of another
+  certificate table. -/
+  native_table_compatibility : GIGA_GP b κ
   b_nonzero : b ≠ 0
   κ_prime : ∀ p ∈ κ.support, Nat.Prime p
   numerator_coprime : Nat.Coprime a.natAbs b
@@ -95,6 +99,7 @@ used by the adapter. This is the only use of CX in this adapter layer. -/
 theorem actualGIGAFitAdapter_has_native_certificate
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
+    {h : MURHEquivalence.Provider} {L j k : ℕ}
     (hCX : CX_GIGA_GP Wstar)
     (B : ActualGIGAFitAdapter D Wstar h L j k) :
     NativeGIGACertificate D B.W := by
