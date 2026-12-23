@@ -1,0 +1,23 @@
+name = "BA089"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["BA089"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRedWeakPNT"
+path = "../weakpnt"
+
+[[require]]
+name = "OZDIAsym"
+path = "../../OZDI_asym"
+
+[[require]]
+name = "AttackOnZeta"
+path = "../../attack-on-zeta"
+
+[[lean_lib]]
+name = "BA089"
