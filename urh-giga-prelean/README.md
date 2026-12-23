@@ -37,6 +37,8 @@ mathematical certification.
 - `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
+- `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; derives the O02 input from CX plus an explicit cofinal field-encoding/prime-row transfer package.
+- `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt`: active two-WX derivation register for that bridge.
 - `URHGIGAPreLean/Main.lean`: package entry point.
 - `MURH_ATTACHMENT_AUDIT.md`: exact frozen receiver and unresolved attachment obligations.
 
@@ -167,3 +169,14 @@ performed.
 - Prove the row calibration and selectedUniversal characterization.
 - Submit the package to the authorized native Leaner worker after these
   source preparations.
+
+
+## O02 split-fourth pre-lean
+
+`GIGAFourthBridge.lean` now removes the raw `CX_PNT_SPLIT_FOURTH` supplier
+from the six-link contract. It replaces it with `GIGAFieldEncoding`, whose
+cofinality and prime-row/Riesz transfer are the exact open obligations.
+`splitFourth_of_CX_and_encoding` then obtains the O02 input from the
+prescribed-scalar native certificate. This is a formal composition, not a
+proof of the encoding fields. The B-Tier register is
+`DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt` (two WX endpoints).
