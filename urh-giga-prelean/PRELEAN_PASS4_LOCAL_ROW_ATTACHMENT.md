@@ -63,7 +63,10 @@ Then the native local bound supplies hrow; all P bounds are trivial.
 The existing fit_deficiency_bound can be applied without reconstructing
 the local norm argument.
 
-However, GIGA_GP b κ already implies residual(b,κ)=1. Thus this
+However, the current ActualGIGAFitAdapter has its own fit_table_saturated
+field. That field is not yet proved to be the same b,κ pair extracted from
+CX_GIGA_GP; an explicit equality/matching construction is still required.
+Even after that matching, GIGA_GP b κ implies residual(b,κ)=1. Thus this
 specialization proves a zero-defect statement for the same algebraic
 scalar; it does not yet bound the M_URH integrated potential.
 
