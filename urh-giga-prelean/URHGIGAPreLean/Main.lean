@@ -4,3 +4,4 @@ import URHGIGAPreLean.MURHDirectReceiver
 import URHGIGAPreLean.ActualGIGAFitAdapter
 import URHGIGAPreLean.NativeCertificateData
 import URHGIGAPreLean.SixLinkAttachment
+import URHGIGAPreLean.GIGAFourthBridge
