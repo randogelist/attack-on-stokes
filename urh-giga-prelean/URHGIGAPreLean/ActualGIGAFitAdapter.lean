@@ -31,6 +31,8 @@ structure ActualGIGAFitAdapter
     (hCX : CX_GIGA_GP Wstar)
     (h : MURHEquivalence.Provider) (L j k : ℕ) where
   θ : PrimePadicIso → D.MFoldTwist
+  /-- Both structures must be supplied for this exact same θ. -/
+  gpFit : D.GPFit θ
   fit : D.IsFitFamily θ
   J : Type
   t : Finset J
