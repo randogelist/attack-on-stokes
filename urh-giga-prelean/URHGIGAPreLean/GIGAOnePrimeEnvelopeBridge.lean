@@ -119,7 +119,7 @@ this is the fixed-scalar gate required before applying CX_GIGA_GP. -/
 theorem prescribed_scalar_factorization
     {Wstar : (Q : Parameters) → Data Q → ℂ}
     {nt : ℕ} {V : ℝ}
-    (F : GIGAOnePrimeFactorization Wstar Q D θ nt) :
+    (F : GIGAOnePrimeFactorization Wstar Q D θ nt V) :
     Wstar Q D = F.A0 * F.Zplus :=
   F.prescribed_scalar
 
