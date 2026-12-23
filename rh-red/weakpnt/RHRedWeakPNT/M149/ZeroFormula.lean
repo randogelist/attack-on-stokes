@@ -246,17 +246,149 @@ theorem imprimitive_bound (q : ℕ) (hq : 2 ≤ q) {y : ℝ} (hy : 8 ≤ y) :
   rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, ← Nat.card_eq_fintype_card,
     DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity]
 
+private def gridSupport (q : ℕ) (y : ℝ) :=
+  (Icc 1 ⌊y⌋₊).filter (fun n => n ≡ 1 [MOD q])
+
+private def gridWeight (y : ℝ) (n : ℕ) := (y - (n : ℝ)) * ArithmeticFunction.vonMangoldt n
+
+private theorem level_orthogonality (q : ℕ) [NeZero q] (y : ℝ) :
+    levelTotal q y = q.totient * ∑ n ∈ gridSupport q y, gridWeight y n := by
+  unfold levelTotal smoothCharacter gridSupport
+  rw [Finset.sum_comm, Finset.sum_filter, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun n hn => ?_
+  rw [← Finset.mul_sum, ← Complex.re_sum, DirichletCharacter.sum_characters_eq]
+  have e : (n : ZMod q) = 1 ↔ n ≡ 1 [MOD q] := by
+    simpa only [Nat.cast_one] using ZMod.natCast_eq_natCast_iff n 1 q
+  unfold gridWeight
+  by_cases h : n ≡ 1 [MOD q]
+  · rw [if_pos (e.mpr h), if_pos h, Complex.natCast_re, mul_comm]
+  · rw [if_neg (mt e.mp h), if_neg h, Complex.zero_re, mul_zero, mul_zero]
+
+private theorem grid_primes (q t : ℕ) (hq : 2 ≤ q) :
+    let y := (q : ℝ) * t + 1
+    gridR q t = ∑ n ∈ (gridSupport q y).filter Nat.Prime, gridWeight y n := by
+  intro y
+  let S := (Icc 1 t).filter (fun j => (q * j + 1).Prime)
+  let f := fun j : ℕ => q * j + 1
+  have hq0 : 0 < q := by omega
+  have hfloor : ⌊y⌋₊ = q * t + 1 := by
+    have e : y = ((q * t + 1 : ℕ) : ℝ) := by unfold y; simp
+    rw [e, Nat.floor_natCast]
+  have hi : Set.InjOn f (↑S : Set ℕ) := by
+    intro i _ j _ he
+    exact Nat.eq_of_mul_eq_mul_left hq0 (Nat.add_right_cancel he)
+  have he : (gridSupport q y).filter Nat.Prime = S.image f := by
+    ext n
+    simp only [gridSupport, hfloor, S, Finset.mem_filter, Finset.mem_Icc, Finset.mem_image]
+    constructor
+    · rintro ⟨⟨⟨h1,h2⟩,hm⟩,hp⟩
+      obtain ⟨j,hj⟩ := (Nat.modEq_iff_dvd' h1).mp hm.symm
+      have e : q*j+1 = n := by omega
+      have hj1 : 1 ≤ j := by
+        by_contra! h
+        have hn := hp.two_le
+        rw [show j = 0 by omega, mul_zero] at e
+        omega
+      exact ⟨j, ⟨⟨hj1, Nat.le_of_mul_le_mul_left (by omega : q*j ≤ q*t) hq0⟩,
+        e.symm ▸ hp⟩, e⟩
+    · rintro ⟨j,⟨⟨h1,h2⟩,hp⟩,rfl⟩
+      refine ⟨⟨⟨by unfold f; omega, Nat.add_le_add_right (Nat.mul_le_mul_left _ h2) _⟩,
+        Nat.ModEq.symm ?_⟩,hp⟩
+      rw [Nat.modEq_iff_dvd' (show 1 ≤ f j by unfold f; omega)]
+      simpa only [f, Nat.add_sub_cancel] using dvd_mul_right q j
+  rw [he, Finset.sum_image hi]
+  unfold gridR
+  refine Finset.sum_congr rfl fun j hj => ?_
+  have hp := (Finset.mem_filter.mp hj).2
+  unfold gridWeight f y
+  rw [ArithmeticFunction.vonMangoldt_apply_prime hp]
+  simp
+
+private theorem grid_powers (q : ℕ) {y : ℝ} (hy : 0 ≤ y) :
+    powerTail q y = ∑ i ∈ (gridSupport q y).filter (fun i => ¬ i.Prime), gridWeight y i := by
+  let S : Finset (Σ _ : ℕ, ℕ) := ((Icc 2 ⌊y⌋₊).filter Nat.Prime).sigma fun p =>
+    (Icc 2 ⌊y⌋₊).filter (fun k => p ^ k ≡ 1 [MOD q])
+  let f : (Σ _ : ℕ, ℕ) → ℕ := fun x => x.1 ^ x.2
+  let T := S.filter fun x => f x ≤ ⌊y⌋₊
+  let w : (Σ _ : ℕ, ℕ) → ℝ := fun x =>
+    max (y - (x.1 : ℝ)^x.2) 0 * Real.log (x.1 : ℝ)
+  have hs (x) (hx : x ∈ T) : x.1.Prime ∧ 2 ≤ x.2 ∧ f x ≤ ⌊y⌋₊ ∧ f x ≡ 1 [MOD q] := by
+    simp only [T, S, Finset.mem_filter, Finset.mem_sigma, Finset.mem_Icc] at hx
+    exact ⟨hx.1.1.2, hx.1.2.1.1, hx.2, hx.1.2.2⟩
+  have hi : Set.InjOn f (↑T : Set (Σ _ : ℕ, ℕ)) := by
+    rintro ⟨p,k⟩ hp ⟨a,b⟩ ha h
+    obtain ⟨hp',hk,_⟩ := hs _ hp
+    obtain ⟨ha',hb,_⟩ := hs _ ha
+    change 2 ≤ k at hk
+    change 2 ≤ b at hb
+    obtain ⟨rfl,rfl⟩ := Nat.Prime.pow_inj' (show p.Prime from hp')
+      (show a.Prime from ha') (by omega : k ≠ 0) (by omega : b ≠ 0) h
+    rfl
+  have hsub : T.image f ⊆ (gridSupport q y).filter (fun i => ¬ i.Prime) := by
+    intro i hi'
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hi'
+    obtain ⟨hp,hk,hle,he⟩ := hs _ hx
+    exact Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
+      ⟨Finset.mem_Icc.mpr ⟨Nat.pow_pos hp.pos, hle⟩, he⟩, Nat.Prime.not_prime_pow hk⟩
+  unfold powerTail
+  rw [Finset.sum_sigma']
+  calc
+    _ = ∑ x ∈ T, w x := by
+      symm
+      change ∑ x ∈ T, w x = ∑ x ∈ S, w x
+      refine Finset.sum_subset (Finset.filter_subset _ _) fun x hx hnot => ?_
+      have hbad : ¬ f x ≤ ⌊y⌋₊ := fun he => hnot (Finset.mem_filter.mpr ⟨hx,he⟩)
+      have hlt : y < ↑(f x) := lt_of_not_ge (fun he => hbad (Nat.le_floor he))
+      unfold f at hlt
+      rw [Nat.cast_pow] at hlt
+      unfold w
+      rw [max_eq_right (sub_nonpos.mpr hlt.le), zero_mul]
+    _ = ∑ i ∈ T.image f, gridWeight y i := by
+      rw [Finset.sum_image hi]
+      refine Finset.sum_congr rfl fun x hx => ?_
+      obtain ⟨hp,hk,hle,_⟩ := hs _ hx
+      have hyx : (f x : ℝ) ≤ y := (Nat.le_floor_iff hy).mp hle
+      unfold f at hyx
+      rw [Nat.cast_pow] at hyx
+      unfold gridWeight f w
+      rw [ArithmeticFunction.vonMangoldt_apply_pow
+        (by omega : x.2 ≠ 0), ArithmeticFunction.vonMangoldt_apply_prime hp,
+        Nat.cast_pow, max_eq_left (sub_nonneg.mpr hyx)]
+    _ = _ := by
+      refine Finset.sum_subset hsub fun n hn hx => ?_
+      unfold gridWeight
+      rw [ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr ?_, mul_zero]
+      intro hpp
+      obtain ⟨p,hp,k,hk,hprime,hk0,rfl⟩ := (isPrimePow_nat_iff_bounded n).mp hpp
+      simp only [Finset.mem_filter, gridSupport, Finset.mem_Icc] at hn
+      have hk2 : 2 ≤ k := by
+        by_contra! h
+        rw [show k = 1 by omega, pow_one] at hn
+        exact hn.2 hprime
+      apply hx
+      refine Finset.mem_image.mpr ⟨⟨p,k⟩,?_,rfl⟩
+      simp only [T, S, f, Finset.mem_filter, Finset.mem_sigma, Finset.mem_Icc]
+      exact ⟨⟨⟨⟨hprime.two_le, hp.trans hn.1.1.2⟩, hprime⟩,
+        ⟨⟨hk2, hk.trans hn.1.1.2⟩, hn.1.2⟩⟩,hn.1.1.2⟩
+
+theorem level_projection (q t : ℕ) (hq : 2 ≤ q) :
+    let y := (q : ℝ) * t + 1
+    levelTotal q y = q.totient * (gridR q t + powerTail q y) := by
+  intro y
+  letI : NeZero q := ⟨by omega⟩
+  have ep : gridR q t = ∑ n ∈ (gridSupport q y).filter Nat.Prime, gridWeight y n :=
+    grid_primes q t hq
+  rw [level_orthogonality, ep, grid_powers q (show 0 ≤ y by unfold y; positivity),
+    Finset.sum_filter_add_sum_filter_not]
+
 /-- The shift has a single pair of Laurent coefficients k,b per modulus,
-independent of the height. Projection is a finite identity. -/
+independent of the height. -/
 structure PerronEstimates : Prop where
   shift : ∀ (q : ℕ) [NeZero q], 2 ≤ q →
     ∃ k b : ℝ, |k| ≤ (q.totient : ℝ) ∧ |b| ≤ q.totient * (6 + 3 * log q) ∧
       ∀ y : ℝ, 8 ≤ y →
         |primitiveTotal q y - y ^ 2 / 2 + (∑' z : StripZero q, zeroTerm y z) -
           y * (k * (log y - 1) + b)| ≤ q.totient * (√y * (26 + log q))
-  projection : ∀ q t : ℕ, 2 ≤ q →
-    let y := (q : ℝ) * t + 1
-    levelTotal q y = q.totient * (gridR q t + powerTail q y)
 
 private theorem residue_bound {q : ℕ} {y k b : ℝ} (hy : 8 ≤ y)
     (hk : |k| ≤ (q.totient : ℝ)) (hb : |b| ≤ q.totient * (6 + 3 * log q)) :
@@ -302,12 +434,14 @@ theorem gridFormula_of_dirichlet (hh : HadamardIdentity) (hc : CharacterEstimate
     exact_mod_cast Nat.totient_pos.mpr (show 0 < q by omega)
   have y0 : 0 < y := by linarith
   obtain ⟨k, b, hk, hb, hv⟩ := hp.shift q hq
-  exact combine_grid y0 hφ (hp.projection q t hq)
+  exact combine_grid y0 hφ (level_projection q t hq)
     (zeroSum_bound hh hc hg hq y0) (residue_bound hy hk hb)
     (hv y hy) (imprimitive_bound q hq hy)
 
 #print axioms critical_weight
 #print axioms zeroSum_bound
+#print axioms imprimitive_bound
+#print axioms level_projection
 #print axioms gridFormula_of_dirichlet
 end
 end GPArithmetic.M149
