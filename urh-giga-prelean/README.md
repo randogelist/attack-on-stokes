@@ -39,6 +39,9 @@ mathematical certification.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
 - `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
+- `URHGIGAPreLean/GIGAGrandDirectBridge.lean`: alternate direct Grand receiver that exposes the automorphic supplier package.
+- `URHGIGAPreLean/GIGAFiniteLaguerreBridge.lean`: preferred direct route through the finite prime-Laguerre arithmetic bound.
+- `PRELEAN_PASS8_FINITE_LAGUERRE_ROUTE.md`: exact finite-Laguerre statistic and GIGA comparison obligation.
 - `PRELEAN_PASS7_O02_DIRICHLET_REUSE.md`: records the exact abelian/all-field boundary.
 - `O02_DATA_FIELD_REALIZATION_AUDIT.md`: documents why the GIGA cyclotomic CM fields are not automatically the arbitrary finite Galois fields in O02.
 - `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt`: active two-WX derivation register for that bridge.
@@ -104,6 +107,17 @@ The adapter explicitly records `W = Wstar Q D`. This prevents silently
 replacing the fixed scalar with the separate M_URH dyadic encoding. Its
 `IntegratedPotentialControlled` predicate is still an open comparison; the
 adapter does not prove it from the residual estimate.
+
+## Direct Grand / finite-Laguerre alternative
+
+The package now also exposes a direct receiver that bypasses O01/O02:
+`FiniteArithmeticBound A -> GRAND_RH_on U -> UNIVERSAL_RH selectedUniversal`.
+The exact statistic is `finitePrimeLaguerre A D k`, and the required bound is
+subexponential in k for every automorphic datum D. This is a shorter receiver
+chain than the six-link tower, but GIGA must still be shown to control the
+actual von Mangoldt/Laguerre coefficients and pole Taylor term for every
+D. Its prime table is not automatically that statistic. See
+`PRELEAN_PASS8_FINITE_LAGUERRE_ROUTE.md`.
 
 ## Six-link URH attachment
 
