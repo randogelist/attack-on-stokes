@@ -38,7 +38,9 @@ private theorem primitiveValue_mul (n : ℕ) (χ ψ : DirichletCharacter ℂ q)
       primitiveCharacter_apply_of_isCoprime _ hc.isCoprime, MulChar.mul_apply,
       changeLevel_eq_cast_of_dvd' _ _ hc.isCoprime,
       changeLevel_eq_cast_of_dvd' _ _ hc.isCoprime] at h
-    simpa only [Int.cast_natCast] using h
+    unfold primitiveValue
+    simp only [Int.cast_natCast] at h
+    exact h
   · have he : ¬ n.Coprime (χ * ψ).conductor := by
       intro hh
       have hi : n.Coprime χ⁻¹.conductor := by rwa [conductor_inv]
