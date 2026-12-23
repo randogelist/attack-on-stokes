@@ -117,7 +117,7 @@ theorem along (i q n k : ℕ) (h : pair i = (q, n)) (hk : k ≤ n) :
   induction k with
   | zero => simpa using h
   | succ k ih =>
-    rw [Nat.succ_eq_add_one k, ← Nat.add_assoc, pair, ih (by omega)]
+    rw [← Nat.add_assoc, pair, ih (by omega)]
     simp only [advance, if_neg (show n - k ≠ 0 by omega), Nat.sub_sub, Nat.add_assoc]
 
 theorem diagonal (d : ℕ) : ∃ i, pair i = (2, 2 * d) := by

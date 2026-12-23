@@ -119,8 +119,8 @@ theorem mainRatio_large_lower {q n : ℝ} (hq : 0 < q) (hn : q ≤ n) :
     _ = 1.19992 * q ^ 3 * n ^ 2 * (6 * n + 4 * q) := by
       unfold Y X
       ring_nf
-      <;> rw [Real.sq_sqrt hq.le]
-      <;> ring
+      rw [Real.sq_sqrt hq.le]
+      ring
     _ ≤ 4 * Y ^ 2 - X ^ 2 := by
       unfold Y X
       linarith only [mul_le_mul_of_nonneg_left hn (show 0 ≤ q ^ 3 * n ^ 2 by positivity),
@@ -257,7 +257,9 @@ theorem mainRatio_small_lower {q n : ℝ} (hq : 0 < q) (hn : 256 ≤ n) :
       (show 0 ≤ q ^ 2 * n * (n + q / 2) * √q by positivity)
     have a := mul_le_mul_of_nonneg_left sy hy.le
     have b := mul_le_mul_of_nonneg_left sx hx.le
-    unfold Y X at a b ⊢
+    unfold Y at a
+    unfold X at b
+    unfold Y X
     unfold D
     linarith only [a, b, e]
   change 4 * q * √q / D ≤ mainRatio Y X
@@ -268,8 +270,8 @@ theorem mainRatio_small_lower {q n : ℝ} (hq : 0 < q) (hn : 256 ≤ n) :
     _ = _ := by
       unfold Y X
       ring_nf
-      <;> rw [Real.sq_sqrt hq.le]
-      <;> ring
+      rw [Real.sq_sqrt hq.le]
+      ring
 
 def HigherPowerBound : Prop :=
   ∀ q : ℕ, 2 ≤ q → ∀ y : ℝ, 8 ≤ y →

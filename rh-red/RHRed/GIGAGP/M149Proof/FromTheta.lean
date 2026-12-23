@@ -42,7 +42,8 @@ theorem theta_slope (q t : ℕ) (hq : 2 ≤ q) :
     refine Finset.mem_image.mpr ⟨i/q, Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨?_, ?_⟩,
       by rw [he]; exact hp⟩, he⟩
     · by_contra! h
-      rw [show i/q = 0 by omega, Nat.mul_zero] at he
+      have hz : i/q = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ h)
+      rw [hz, Nat.mul_zero] at he
       omega
     · have hhi := (Finset.mem_Icc.mp hi).2
       exact Nat.le_of_mul_le_mul_left (by omega : q*(i/q) ≤ q*t) hq0
