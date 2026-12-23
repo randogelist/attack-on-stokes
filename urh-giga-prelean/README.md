@@ -36,10 +36,13 @@ mathematical certification.
 - `URHGIGAPreLean/Audit.lean`: explicit bridge obligations and composition.
 - `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
-- `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
+- `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: now obtains the denominator, exponent table, embeddings and norm relation directly from `NativeGIGAData` extracted from the same fixed-scalar CX certificate; duplicate `b/κ/s/σ` and fit-table saturation fields have been removed.
 - `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
-- `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma showing one selected coefficient-prime local estimate controls the full reduced-denominator mass.
+- `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma as a weaker alternative when only one local quotient estimate is available.
+- `URHGIGAPreLean/SelectedWindowZeroDefect.lean`: extracts exact residual one and removes the selected-window logarithmic defect term directly from the fixed-scalar CX certificate.
+- `PRELEAN_PASS11_DIRECT_ZERO_DEFECT.md`: explains why the coefficient prime `p_*` is unnecessary under exact same-scalar GIGA saturation.
+- `PRELEAN_PASS12_COMMON_GPFIT_WITNESS.md`: records the shared GPFit/IsFitFamily witness construction and exact projection identity.
 - `PRELEAN_PASS10_FIXED_SCALAR_ONE_PRIME.md`: corrects the distinction between assuming fixed-scalar CX and deriving it from the existential E01 construction.
 - `URHGIGAPreLean/GIGAGrandDirectBridge.lean`: alternate direct Grand receiver that exposes the automorphic supplier package.
 - `URHGIGAPreLean/GIGAFiniteLaguerreBridge.lean`: preferred direct route through the finite prime-Laguerre arithmetic bound.
@@ -278,7 +281,7 @@ The Grand finite-Laguerre route remains an alternate. Its all-automorphic
 coefficient realization and Taylor cancellation are a wider bridge.
 
 Active B-Tier register: `DAI/GIGA_GP_URH_B-TIER.txt` (three WX endpoints).
-See `PRELEAN_PASS10_MURH_ROUTE_PRIORITY.md`.
+See `PRELEAN_PASS10_MURH_ROUTE_PRIORITY.md` and `PRELEAN_PASS12_COMMON_GPFIT_WITNESS.md`.
 ## Revision 16: GPFit supplies the exact local projection interface
 
 `PRELEAN_PASS11_GPFIT_PROJECTION_BRIDGE.md` records a source-level
