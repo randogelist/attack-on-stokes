@@ -386,3 +386,21 @@ fixed sign, twist and embedding dependencies.
 
 Evidence correction: the GPFit-to-IsFitFamily module and adapter
 simplification are prepared source, not Lean-verified BX endpoints.
+## Revision 25: direct/inverse envelope split
+
+`GIGAOnePrimeEnvelopeBridge.lean` exposes the two existing E01
+`GPEnvelope` estimates for `D.z(θ)/D.z(1)` and its reciprocal.
+Together with `gp_forced`, they give the local quotient estimates
+needed by the one-prime denominator argument, with total local exponent
+controlled by `gp_absorb` and the exact native `gpTableCost`.
+
+The candidate analytic split is `A0=gpPplus*Hdir`, `Zplus=Hinv`,
+where Hdir/Hinv are the actual multipliers in the direct/inverse
+envelopes. The fixed-scalar identity `Wstar=A0*Zplus` must be
+authenticated for the same Data, twist family, row basis and
+normalization. It is not inferred from notation.
+
+If authenticated, the local quotient estimates hold for every
+prime-place embedding, so the finite max-ratio selection is not needed
+for this local part. The remaining tasks are the global cost sum and
+the selected-window/M_URH transport. No compilation or proof promotion.
