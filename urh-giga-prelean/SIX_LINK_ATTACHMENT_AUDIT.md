@@ -47,8 +47,8 @@ found in the existing source.
 `URHGIGAPreLean/SixLinkAttachment.lean` defines:
 
 - `GIGAUpperFourLinks Wstar`: the common-universe arithmetic realization;
-- `GIGASixLinkAttachment Wstar`: O01 standard tower background, O02 as a
-  CX-dependent Galois Dedekind RH bridge, and the shared upper-four package;
+- `GIGASixLinkAttachment Wstar`: O01 standard tower background, O02 as a CX-dependent split-fourth estimate, converted to Galois Dedekind RH
+  by the existing `galois_grh_of_O02`, and the shared upper-four package;
 - `upper_four_links_of_CX`: constructs O03-O06 using the existing endpoints;
 - `selected_URH_of_CX_GIGA_GP_six_links`: applies the frozen direct receiver.
 
@@ -61,7 +61,7 @@ have already been derived from CX.
 | Link | Existing endpoint | What GIGA attachment must construct |
 |---|---|---|
 | O01 | `O01_of_aramata`, `O01_of_relative`, `TowerBackground` | A cofinal tower and the standard relative-factor/completion data. This is intended to be ordinary number-field mathematics, not an extra CX premise. |
-| O02 | `galois_grh_of_O02`, `galois_grh_of_count` | A GIGA-derived cofinal prime/count estimate or direct Dedekind zero-line law. This is the principal RH-bearing bridge. |
+| O02 | `galois_grh_of_O02` | Derive `CX_PNT_SPLIT_FOURTH T` from GIGA, then reuse the existing theorem with `GaloisContinuations` and O01. This is the principal RH-bearing bridge. |
 | O03 | `O03_of_standard_products` | Residual standard-factor product for each non-character Grand label, plus the shared Grand-RH input. |
 | O04 | `O04_of_gl1` | Value-level GL(1) identification of the remaining general Hecke labels. |
 | O05 | `O05_of_gl1` or `O05_of_class_field` | Separate finite-order GL(1) identification or class-field product. |
@@ -70,9 +70,11 @@ have already been derived from CX.
 ## Critical logical guard
 
 `GALOIS_DEDEKIND_RH` is not a harmless helper: it is a full RH statement
-for every finite Galois number field. `GRAND_RH_on U` is also an RH statement
-for the selected automorphic universe. Neither may be imported as an
-unproved field if the goal is unconditional under CX_GIGA_GP alone.
+for every finite Galois number field. The revised contract does not assume
+it directly: it asks GIGA to produce `CX_PNT_SPLIT_FOURTH T` and reuses
+`galois_grh_of_O02` with O01 and Galois continuations. `GRAND_RH_on U` is
+also an RH statement for the selected automorphic universe and must itself
+be derived from CX_GIGA_GP, not imported as an unproved field.
 
 The GIGA endpoint presently proves a fixed-scalar algebraic certificate
 and exact denominator saturation. No inspected endpoint maps that
