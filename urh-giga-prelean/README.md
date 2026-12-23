@@ -335,3 +335,20 @@ norm(inverseProduct) factor. GPFit supplies upper bounds on inverse
 ramified ratios, not this lower comparison. The finite one-prime lemma
 does not construct its arithmetic maximizing prime. The scalar coupling
 and M_URH integrated-potential transfer remain open.
+## Revision 22: same-witness GPFit to IsFitFamily
+
+`URHGIGAPreLean/GPFitToIntrinsicFit.lean` is indexed from Main. It
+converts one `GPFit θ` into `IntrinsicFit θ` using the exact local
+denominator tests, `gp_spare`/`gpLoose_sum` and the public copy of the
+A01 finite inverse-ratio budget. `fit_iff_intrinsic` then yields
+`IsFitFamily θ` for the same twist. No second existential witness is
+combined.
+
+The conversion does not prove the `Classical.choose` denominator witness
+inside `projectionCost` equals the explicit GPFit budget; the old
+projectionCost=gpProjection claim remains withdrawn.
+
+Also, exact same-scalar CX saturation gives residual=1, so the
+fit-deficiency residual bound alone cannot provide the M_URH signed
+integrated-potential bound. The selected-window zero-defect route remains
+separate and requires window existence and universal zero transport.
