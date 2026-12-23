@@ -45,8 +45,8 @@ theorem one_prime_controls_all
     intro p hp
     have hratio : s p / omega p < 1 :=
       lt_of_le_of_lt (H.ratio_max p hp) hselectedRatio
-    have hlt : s p < omega p :=
-      (div_lt_iff₀ (H.omega_pos p hp)).1 hratio
+    have hlt : s p < omega p := by
+      simpa using (div_lt_iff₀ (H.omega_pos p hp)).1 hratio
     exact le_of_lt hlt
   calc
     (∑ p ∈ S, s p) ≤ ∑ p ∈ S, omega p := by
