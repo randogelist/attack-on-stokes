@@ -6,9 +6,9 @@ coverage, certificate soundness or existence is asserted. -/
 namespace MURHEquivalence
 abbrev Provider := ℕ → ℕ → ℤ
 def denominator (L m : ℕ) : ℕ := 2 ^ (Nat.clog 2 m + L)
-def prefix (h : Provider) (L j r : ℕ) : ℚ :=
+def signedPrefix (h : Provider) (L j r : ℕ) : ℚ :=
   -(∑ m ∈ Finset.Icc 2 r, (h j m : ℚ) / (denominator L m : ℚ)) / 200
-def digit (h : Provider) (L j r : ℕ) : ℤ := ⌊prefix h L j r⌋
+def digit (h : Provider) (L j r : ℕ) : ℤ := ⌊signedPrefix h L j r⌋
 def cubicSum (h : Provider) (L j k : ℕ) : ℤ :=
   ∑ r ∈ Finset.range (k^2), digit h L j r
 def Pass (h : Provider) (L j k : ℕ) : Prop :=
@@ -65,7 +65,7 @@ theorem finiteWitness_iff_not_nonhalt (h : Provider) (L : ℕ) :
   classical
   rw [spec_nonhalt_iff]
   unfold FiniteWitness AllPass
-  push_neg
+  push Not
   tauto
 theorem target_of_finite_certificate {h : Provider} {L : ℕ} {U : Prop}
     (equiv : SpecNonhalt h L ↔ U) (check : ℕ → Bool)
