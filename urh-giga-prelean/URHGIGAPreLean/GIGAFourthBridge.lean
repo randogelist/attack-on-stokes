@@ -31,8 +31,16 @@ structure GIGAFieldEncoding
   cofinal : ∀ J : ℕ, ∃ j : ℕ, J ≤ j ∧ 3 ≤ j ∧ admissible j
   QAt : ℕ → GPArithmetic.Parameters
   dataAt : (j : ℕ) → GPArithmetic.Data (QAt j)
+  /-- The actual CM/cyclotomic field carried by GIGA data must be related
+  to the O02 tower stage. This is not implied by matching the index j. -/
+  stageFieldEmbedding : ∀ j : ℕ, admissible j →
+    Nonempty ((dataAt j).E →ₐ[ℚ] (T.stage j).K)
+  /-- The genuine prime-row comparison. It must use the displayed field
+  embedding and the exact GIGA prime table to control the Dedekind
+  `fieldWeight` Riesz sum. -/
   primeRowTransfer :
-    ∀ j : ℕ, admissible j →
+    ∀ j : ℕ, (hj : admissible j) →
+      (dataAt j).E →ₐ[ℚ] (T.stage j).K →
       GPArithmetic.NativeGIGACertificate (dataAt j)
         (Wstar (QAt j) (dataAt j)) →
       FourthAt (T.stage j).K (exponent j)
@@ -50,6 +58,7 @@ theorem splitFourth_of_CX_and_encoding
   obtain ⟨j, hJ, hj, hadm⟩ := E.cofinal J
   exact ⟨j, hJ, hj,
     E.primeRowTransfer j hadm
+      (Classical.choice (E.stageFieldEmbedding j hadm))
       (GPArithmetic.cx_giga_gp_nativeCertificate hCX (E.QAt j) (E.dataAt j))⟩
 
 /-- Existing O02 receiver, with its exact remaining arithmetic bridge
