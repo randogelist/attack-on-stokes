@@ -352,3 +352,12 @@ Also, exact same-scalar CX saturation gives residual=1, so the
 fit-deficiency residual bound alone cannot provide the M_URH signed
 integrated-potential bound. The selected-window zero-defect route remains
 separate and requires window existence and universal zero transport.
+## Revision 23: derive adapter fit from GPFit
+
+`ActualGIGAFitAdapter` now stores only `gpFit : D.GPFit θ`.
+The redundant `fit : D.IsFitFamily θ` field is removed; the adapter
+derives it through `gpFit_to_isFitFamily D B.gpFit` from the same
+twist before applying `fit_deficiency_bound`.
+
+This is a source-level dependency reduction, not a proof of the
+integrated-potential estimate.
