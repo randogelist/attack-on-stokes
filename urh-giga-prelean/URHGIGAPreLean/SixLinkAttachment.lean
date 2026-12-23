@@ -1,4 +1,5 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Riesz.main
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO02Chebotarev.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO03Grand.main
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.URHO04Hecke.main
 
@@ -55,8 +56,9 @@ structure GIGASixLinkAttachment
     (Wstar : (Q : GPArithmetic.Parameters) → GPArithmetic.Data Q → ℂ) where
   T : Secondgen.Admission.OddURH.SplitPNT.Tower
   O01 : Secondgen.Admission.OddURH.SplitPNT.TowerBackground T
-  O02 : ∀ hCX : GPArithmetic.CX_GIGA_GP Wstar,
-    TheEndOfRH.GALOIS_DEDEKIND_RH
+  galoisContinuations : Secondgen.Admission.OddURH.O02.GaloisContinuations
+  splitFourth : ∀ hCX : GPArithmetic.CX_GIGA_GP Wstar,
+    Secondgen.Admission.OddURH.SplitPNT.CX_PNT_SPLIT_FOURTH T
   upper : GIGAUpperFourLinks Wstar
 
 /-- Recover the four upper links from the common Grand-RH universe.
@@ -91,7 +93,9 @@ theorem selected_URH_of_CX_GIGA_GP_six_links
     (A : GIGASixLinkAttachment Wstar) :
     TheEndOfRH.UNIVERSAL_RH TheEndOfRH.RHAxioms.selectedUniversal := by
   obtain ⟨g, h, f, m⟩ := upper_four_links_of_CX hCX A.upper
+  have hGalois := Secondgen.Admission.OddURH.O02.galois_grh_of_O02
+    A.O01 A.galoisContinuations (A.splitFourth hCX)
   exact Secondgen.Admission.OddURH.O02Riesz.URH_of_galois_grh_direct
-    A.O01 (A.O02 hCX) g h f m
+    A.O01 hGalois g h f m
 
 end URHGIGAPreLean
