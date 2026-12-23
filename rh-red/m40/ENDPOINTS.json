@@ -4,8 +4,8 @@
   "family": "DIRICHLET_GRH_M40",
   "title": "Dirichlet GRH implies M40 acceptance on every prescribed tape",
   "tier": "B-Tier but A-Tierable within our scope",
-  "evidence_stage": "B_TIER_DERIVATION",
-  "declaration": null,
+  "evidence_stage": "WORK_PASS_EXACT_REVISION",
+  "declaration": "GPArithmetic.M40.allYes_of_dirichlet",
   "canonical_paper": "rh-red/m40/GRH-RR-M40-B-Tier.md",
   "tier_register": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt",
   "principal_roots": "endpoints/PROJECT_WIDE_ROOT_ENDPOINTS.json",
@@ -76,11 +76,7 @@
       "reference": "rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean"
     }
   ],
-  "open_lean_steps": [
-    "Sum the two checked responses, transport analytic multiplicities from centered RR roots to StripZero and obtain HadamardIdentity under GRH.",
-    "Prove the compact prime and correction moments, reindex by ℕ and recover the integrated formula. Bound its remainder to obtain PerronEstimates.shift.",
-    "Compose gridFormula_of_dirichlet and yes_of_grid with the finite comparisons. No single Lean target has checked this composition with the two derived inputs."
-  ],
+  "open_lean_steps": [],
   "finite_checks": [
     {
       "source": "rh-red/m40/rr-margins.py",
@@ -603,5 +599,81 @@
       "scope": "The machine and grid implications are supporting steps. The earlier allYes_of_grh still assumes HadamardIdentity and DirichletLZerosOnLine → PerronEstimates in addition to GRH. Its finite scan uses native_decide."
     }
   ],
-  "evidence_boundary": "The eleven successful jobs are separate work passes at the recorded revisions. The number-field tent theorem is only a comparison. There is no Lean pass for the full paper implication, certification or database admission."
+  "evidence_boundary": "The full implication has a scoped Leaner 1 work pass at the source revision above. The eleven older supporting runs retain their own source bindings. The B-Tier register is unchanged in classification. Final certification, independent replay and database admission are separate.",
+  "lean_source": "rh-red/ba089/BA089/Main.lean",
+  "lean_argument": "Sum the primitive RR expansion on the actual character-labelled zeros with their analytic orders at s = 2r + 2. At s = 2 obtain the Hadamard mass. At s = 2n + 4 obtain equality of odd moments, then use x ↦ x² and continuous moment uniqueness. Apply the fixed bounds and the grid implication.",
+  "full_implication_run": {
+    "source_commit": "cdb19418d62b037ab15baf9ce5df737b0ce12854",
+    "package": "rh-red/ba089",
+    "target": "+BA089.Main:leanArts",
+    "worker": "leaner-e-01",
+    "request": "m40-grh-e01-cdb19418d62b-r6",
+    "request_url": "https://github.com/randogelist/test/blob/ac0c9a2e1fab3227fc78b850dbf87bd75480326f/requests/m40-grh-e01-cdb19418d62b-r6.json",
+    "run_id": 51427380090,
+    "attempt": 1,
+    "job_url": "https://github.com/randogelist/test/actions/runs/51427380090/job/158911278104",
+    "finished_utc": "2026-12-23T20:11:39.396827+00:00",
+    "exit_code": 0,
+    "evidence_stage": "WORK_PASS_EXACT_REVISION",
+    "jobs_including_dependencies": 10062,
+    "declarations": [
+      {
+        "source": "rh-red/ba089/BA089/Samples.lean",
+        "declaration": "GPArithmetic.M40.BridgeDraft.level_samples",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "source": "rh-red/ba089/BA089/Samples.lean",
+        "declaration": "GPArithmetic.M40.BridgeDraft.mass_of_grh",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "source": "rh-red/ba089/BA089/Main.lean",
+        "declaration": "GPArithmetic.M40.BridgeDraft.perron_of_grh",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "source": "rh-red/ba089/BA089/Main.lean",
+        "declaration": "GPArithmetic.M40.allYes_of_dirichlet_with_finite",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "source": "rh-red/ba089/BA089/Main.lean",
+        "declaration": "GPArithmetic.M40.allYes_of_dirichlet",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "Check.computed._native.native_decide.ax_1_1"
+        ]
+      },
+      {
+        "source": "rh-red/ba089/BA089/Main.lean",
+        "declaration": "GPArithmetic.M40.accepts_of_dirichlet",
+        "printed_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "Check.computed._native.native_decide.ax_1_1"
+        ]
+      }
+    ],
+    "scope": "Dirichlet GRH implies AllYes. Both analytic inputs are derived. The version with explicit FiniteComparisons has the standard three axioms. The GRH-only theorem supplies that finite input with native_decide."
+  }
 }

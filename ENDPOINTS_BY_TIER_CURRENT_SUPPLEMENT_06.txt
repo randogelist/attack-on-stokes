@@ -1,9 +1,9 @@
 ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 06
-VERSION: 1.1
+VERSION: 1.2
 BRANCH: main
 BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
 SUPPLEMENTS: 01, 02, 03, 04, 05
-SCOPED SOURCE SNAPSHOT: 77cd6cc79ed4438470b5f8bb1881453537980101
+SCOPED SOURCE SNAPSHOT: cdb19418d62b037ab15baf9ce5df737b0ce12854
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
 
 B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
@@ -12,11 +12,15 @@ B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
 [BA-089] Dirichlet GRH implies M40 acceptance on every prescribed tape
   Root: GRH-RR-M40
   Family: DIRICHLET_GRH_M40
-  Evidence: B_TIER_DERIVATION
+  Evidence: WORK_PASS_EXACT_REVISION
+  Declaration: GPArithmetic.M40.allYes_of_dirichlet
+  Source: rh-red/ba089/BA089/Main.lean
+  Target: rh-red/ba089  +BA089.Main:leanArts
+  Leaner 1: 51427380090  cdb19418d62b  attempt 1  exit 0
   Paper: rh-red/m40/GRH-RR-M40-B-Tier.md
   Register: rh-red/m40/ENDPOINTS.json
 
-  The starting point is UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT in OZDI_asym.
+  The paper's starting point is UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT in OZDI_asym.
   Leaner 2 checked the equivalence between primitive Dirichlet GRH and
   vanishing RR defect at any fixed real shift a > 1/2. BA-089 uses the
   forward implication at a = 3/2. Zero defect places every centered root
@@ -31,10 +35,12 @@ B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
 
   Preservation of zero orders under passage to primitive characters
   connects this calculation to the existing strip-zero grid theorem.
-  The two outstanding Lean inputs under GRH are HadamardIdentity and
-  PerronEstimates.shift with k = 1 - e and b = B_0. Once supplied,
-  gridFormula_of_dirichlet and yes_of_grid give M40 acceptance with
-  the finite comparisons. The older allYes_of_grh keeps its premises.
+  Lean sums the character-labelled zeros directly at s = 2r + 2.
+  The sample at 2 gives HadamardIdentity. At s = 2n + 4 equality of
+  odd moments, the substitution u = x^2 and the fixed bounds give
+  PerronEstimates. Both theorems have only the standard three axioms.
+  allYes_of_dirichlet_with_finite accepts the finite comparisons as
+  a premise. allYes_of_dirichlet uses the native check for 20,041 pairs.
 
   The prime products and tape are supplied externally for each pair.
   Both parities are allowed. There is no M149 equivalence or blank-tape
@@ -54,4 +60,5 @@ B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
     Leaner 1   51407794373   f80266a755d9   grid to machine acceptance
 
 This revision updates BA-089 in place. Its B-Tier classification and
-the project goal are unchanged. No end-to-end pass or admission is claimed.
+the project goal are unchanged. The pass is scoped to the named
+revision and target. Certification and database admission are separate.

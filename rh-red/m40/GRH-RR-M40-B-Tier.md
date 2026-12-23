@@ -2,7 +2,7 @@
 
 **[BA-089](../../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_06.txt) · B-Tier derivation · 23 December 2026**  
 [Endpoint manifest](ENDPOINTS.json) · [Project-wide index](../../endpoints/README.md)  
-Paper proof conditional on Dirichlet GRH, including the conductor-one zeta function. The finite computations are reproducible with the two linked scripts. Sections 1–6 give the analytic argument. Sections 7–8 give the arithmetic and machine argument. Section 9 separates eleven supporting Leaner runs from the remaining formalization.
+Paper proof conditional on Dirichlet GRH, including the conductor-one zeta function. The finite computations are reproducible with the two linked scripts. Sections 1–6 give the analytic argument. Sections 7–8 give the arithmetic and machine argument. Section 9 links the [full Lean proof](../ba089/README.md) and eleven earlier supporting runs.
 
 ## 1. Statement
 
@@ -407,18 +407,10 @@ The [checked singleton invariant](https://github.com/randogelist/attack-on-stoke
 | [E01 · 51403585316](https://github.com/randogelist/test/actions/runs/51403585316/job/158829237775) | [gridFormula_of_dirichlet](https://github.com/randogelist/attack-on-stokes/blob/48fc651fb9f04834ef78c4c58226af1e595ed817/rh-red/weakpnt/RHRedWeakPNT/M149/ZeroFormula.lean#L429-L439) contains the projection and error estimates. It requires the two identities supplied on paper in §6.1. |
 | [E01 · 51407794373](https://github.com/randogelist/test/actions/runs/51407794373/job/158843829902) | [yes_of_grid](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/weakpnt/RHRedWeakPNT/M40/Direct.lean#L27-L39) uses the grid and finite comparisons. The [native finite check](https://github.com/randogelist/attack-on-stokes/blob/f80266a755d94ada7b0b513579903e967b084739/rh-red/weakpnt/RHRedWeakPNT/M149/ArithmeticChecks.lean#L12-L17) adds a `native_decide` axiom to the earlier `allYes_of_grh`. |
 
-### What remains to formalize
+### Full implication on Leaner 1
 
-1. **Sum the responses and identify the zeros.** Prove (2)–(3) with the actual parity counts and the conductor-one term. Transfer multiplicities through normalization and translation as in §6.1. This yields `HadamardIdentity` under the given GRH hypothesis.
-2. **Match the compact moments.** Formalize the prime profile, the two rational gamma identities and the sequence reindexing. Use the existing moment theorems to obtain (9). With the coefficient bounds of §5, take $k=1-e$ and $b=B_0$ in `PerronEstimates.shift`.
-3. **Compose the checked implications.** Once those two inputs exist as Lean terms, the remaining application has the following form. Here `hfinite` is the explicit finite premise or its native proof.
+[Leaner 1](https://github.com/randogelist/test/actions/runs/51427380090/job/158911278104) checked [`GPArithmetic.M40.allYes_of_dirichlet`](https://github.com/randogelist/attack-on-stokes/blob/cdb19418d62b037ab15baf9ce5df737b0ce12854/rh-red/ba089/BA089/Main.lean#L48-L61) at `cdb19418d62b`. Dirichlet GRH is its only mathematical hypothesis. The [Lean proof](../ba089/README.md) sums over the actual character-labelled zeros and uses the even samples $s=2,4,6,\ldots$. The first supplies the mass. The others determine the odd moments, which suffice by the substitution $u=x^2$. This avoids the paper's enumeration of the spectrum.
 
-```lean
-GPArithmetic.M40.yes_of_grid
-  (GPArithmetic.M149.gridFormula_of_dirichlet hh
-    GPArithmetic.M149.characterEstimates hp grh) hfinite
-```
-
-This application is a proposed proof term. The [endpoint manifest](ENDPOINTS.json) binds the eleven supporting jobs to their own sources and distinguishes declarations with individual axiom reports from imported lemmas. The [machine results](../LEANER_MACHINE_RESULTS.md) record the older conditional theorem. There is no single checked Lean declaration for the full implication from GRH alone. BA-089 remains a conditional B-Tier derivation.
+The [axiom reports](../ba089/AXIOMS.txt) for both analytic inputs and the theorem with explicit finite comparisons use only the standard three axioms. The GRH-only version also uses the existing native check for 20,041 pairs. The [manifest](ENDPOINTS.json) binds the full implication and the earlier supporting jobs to their respective sources.
 
 Run `python rr-margins.py` and `node ../m149/check-weights.cjs` from this folder to reproduce the rational and integer checks. The analytic calculation adapts the project's [integrated formula](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/m149/forward/forward.md#L57) to total sums and the existing [grid constants](https://github.com/randogelist/attack-on-stokes/blob/35cc1d4f4ae841b322d6daa99b43bb48c48d075b/rh-red/RHRed/GIGAGP/M149Proof/Forward.lean#L37-L47).

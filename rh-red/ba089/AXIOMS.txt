@@ -1,0 +1,32 @@
+Leaner 1   m40-grh-e01-cdb19418d62b-r6
+Source     cdb19418d62b037ab15baf9ce5df737b0ce12854
+Package    rh-red/ba089
+Target     +BA089.Main:leanArts
+Job        https://github.com/randogelist/test/actions/runs/51427380090/job/158911278104
+Finished   2026-12-23T20:11:39.396827+00:00    exit 0
+
+Compiler output for the final two modules, including the style warning
+
+info: BA089/Samples.lean:18:0: 'GPArithmetic.M40.BridgeDraft.level_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BA089/Samples.lean:19:0: 'GPArithmetic.M40.BridgeDraft.mass_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10062/10062] Built BA089.Main (3.0s)
+warning: BA089/Main.lean:19:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: BA089/Main.lean:39:0: 'GPArithmetic.M40.BridgeDraft.mass_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BA089/Main.lean:40:0: 'GPArithmetic.M40.BridgeDraft.perron_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BA089/Main.lean:59:0: 'GPArithmetic.M40.allYes_of_dirichlet_with_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BA089/Main.lean:60:0: 'GPArithmetic.M40.allYes_of_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Check.computed._native.native_decide.ax_1_1]
+info: BA089/Main.lean:61:0: 'GPArithmetic.M40.accepts_of_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Check.computed._native.native_decide.ax_1_1]
+Build completed successfully (10062 jobs).

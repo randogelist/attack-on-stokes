@@ -1,7 +1,7 @@
 {
   "$schema": "PROJECT_WIDE_ENDPOINT_INDEX.schema.json",
   "schema": "attack-on-stokes-project-wide-root-endpoints-v2",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_snapshot": "a4a84c0f241d0b889d7b36d5353d2aa33e887ed4",
@@ -9,8 +9,8 @@
   "classification": "STATIC_PROJECT_WIDE_PRINCIPAL_ROOT_INVENTORY",
   "authority_index": "endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json",
   "latest_scoped_refresh": {
-    "source_snapshot": "77cd6cc79ed4438470b5f8bb1881453537980101",
-    "scope": "BA-089 only. Index eleven Leaner jobs and reduce the conditional M40 argument to the zero mass and integrated shift identities.",
+    "source_snapshot": "cdb19418d62b037ab15baf9ce5df737b0ce12854",
+    "scope": "BA-089 only. Record the full Dirichlet GRH to M40 implication checked on Leaner 1, including the native finite check.",
     "family_register": "rh-red/m40/ENDPOINTS.json"
   },
   "status_axes": {
@@ -206,20 +206,20 @@
       "title": "Dirichlet GRH implies M40 acceptance on every prescribed tape",
       "family": "DIRICHLET_GRH_M40",
       "kind": "conditional_implication",
-      "canonical_path": "rh-red/m40/GRH-RR-M40-B-Tier.md",
-      "declaration": null,
-      "declaration_binding": "register_summary",
-      "status_surface": ["WA-OPEN", "B_TIER_DERIVATION"],
-      "evidence_stage": "B_TIER_DERIVATION",
-      "source_visibility": "PAPER_ONLY",
-      "provider_state": "OPEN",
-      "request_state": "NONE",
+      "canonical_path": "rh-red/ba089/BA089/Main.lean",
+      "declaration": "GPArithmetic.M40.allYes_of_dirichlet",
+      "declaration_binding": "literal",
+      "status_surface": ["ID-CLOSED", "WORK_PASS_EXACT_REVISION"],
+      "evidence_stage": "WORK_PASS_EXACT_REVISION",
+      "source_visibility": "CURRENT",
+      "provider_state": "CLOSED",
+      "request_state": "FINISHED",
       "main_project_goal": false,
-      "summary": "The checked UniversalRR equivalence at a = 3/2 and the real expansions supply the characterwise starting point. The paper derives M40.AllYes under Dirichlet GRH for q ≥ 2 and n ≥ 0, with both parities.",
+      "summary": "Assuming Dirichlet GRH, each fresh M40 input for q ≥ 2 and n ≥ 0 reaches YES. Lean derives the mass and shift identities from even samples of the RR expansion.",
       "depends_on_roots": [],
-      "open_conditions": ["Sum the two checked responses, transport analytic multiplicities from centered RR roots to StripZero and obtain HadamardIdentity under GRH.", "Prove the compact prime and correction moments, reindex by ℕ and recover the integrated formula. Bound its remainder to obtain PerronEstimates.shift.", "Compose gridFormula_of_dirichlet and yes_of_grid with the finite comparisons. No single Lean target has checked this composition with the two derived inputs."],
+      "open_conditions": [],
       "aliases": ["BA-089"],
-      "notes": ["Eleven exact work passes are recorded in rh-red/m40/ENDPOINTS.json. The two remaining analytic inputs feed the existing grid implication.", "The open conditions describe Lean formalization. The paper assumes GRH and makes no assertion about M149 equivalence or blank-tape search."]
+      "notes": ["Leaner 1 checked +BA089.Main:leanArts at cdb19418d62b037ab15baf9ce5df737b0ce12854 in run 51427380090. See rh-red/m40/ENDPOINTS.json for exact bindings.", "The GRH-only implication includes native evaluation of 20,041 comparisons. The explicit finite-premise version uses only the standard three axioms. The work pass is separate from certification and admission."]
     },
     {
       "id": "HARDY-LITTLEWOOD-AFFINE",

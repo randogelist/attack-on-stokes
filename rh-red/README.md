@@ -24,7 +24,7 @@ application. The two selected URH implications remain conditional.
 
 The [standalone M149 proof](m149/leaner-03/README.md) establishes the blank-tape equivalence with Dirichlet GRH and applies the compact GRH theorem to prove nonhalting. Its finite check uses native evaluation. The [M149 and M40 results on Leaner](LEANER_MACHINE_RESULTS.md) list the checked revisions and the assumptions for each Dirichlet GRH implication.
 
-[BA-089](m40/GRH-RR-M40-B-Tier.md) derives M40 acceptance from Dirichlet GRH on paper using the [UniversalRR equivalence](https://github.com/randogelist/attack-on-stokes/blob/8852ae32e986c46d6ca8613c31f433f2164ef37f/OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT/main.lean#L15-L26) checked on Leaner 2 and the M40 results checked on Leaner 1. The [eleven supporting jobs](m40/ENDPOINTS.json) include the primitive Euler response, the digamma series, preservation of zero orders and the grid implication. The mass and shift identities remain to be formalized under GRH.
+[BA-089](ba089/README.md) proves in Lean that Dirichlet GRH implies M40 acceptance on every prescribed fresh tape for $q\ge2$ and $n\ge0$. [Leaner 1](https://github.com/randogelist/test/actions/runs/51427380090/job/158911278104) checked the [full implication](https://github.com/randogelist/attack-on-stokes/blob/cdb19418d62b037ab15baf9ce5df737b0ce12854/rh-red/ba089/BA089/Main.lean), including the mass and remainder estimates. The final theorem uses native evaluation for 20,041 finite comparisons. The [version with an explicit finite premise](ba089/AXIOMS.txt) has only the standard three axioms. See the [paper argument](m40/GRH-RR-M40-B-Tier.md) and [endpoint manifest](m40/ENDPOINTS.json).
 
 ## Measured results
 

@@ -4,7 +4,7 @@
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
 **Prior scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
-**Latest scoped refresh:** `77cd6cc79ed4438470b5f8bb1881453537980101` (BA-089, UniversalRR to M40 only)  
+**Latest scoped refresh:** `cdb19418d62b037ab15baf9ce5df737b0ce12854` (BA-089, Dirichlet GRH to M40 only)  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -158,10 +158,12 @@ The checked primitive Euler response uses the same completion. The paper
 sums over characters, recovers the integrated prime sum by moments and
 identifies the multiplicities used in the existing grid implication.
 
-The [endpoint manifest](../rh-red/m40/ENDPOINTS.json) records eleven supporting
-jobs. The missing Lean proofs are the mass identity and the integrated
-remainder estimate under GRH. The grid and M40 implications already exist.
-Acceptance on every prescribed fresh tape remains a B-Tier result.
+[Leaner 1](https://github.com/randogelist/test/actions/runs/51427380090/job/158911278104) checked
+[the full implication](../rh-red/ba089/BA089/Main.lean) for every prescribed fresh tape.
+The [Lean proof](../rh-red/ba089/README.md) derives both analytic inputs using
+even samples. The final theorem uses the native check for 20,041 finite comparisons.
+The [endpoint manifest](../rh-red/m40/ENDPOINTS.json) records the exact source
+and the eleven earlier supporting jobs.
 
 ### 4. Hardy–Littlewood, Twin Prime, Montgomery, and Goldbach
 

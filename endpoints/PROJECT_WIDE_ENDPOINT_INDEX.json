@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -232,8 +232,8 @@
       "id": "DIRICHLET_GRH_M40",
       "name": "Dirichlet GRH and M40",
       "status_surface": [
-        "WA-OPEN",
-        "B_TIER_DERIVATION"
+        "ID-CLOSED",
+        "WORK_PASS_EXACT_REVISION"
       ],
       "canonical_registers": [
         "rh-red/m40/ENDPOINTS.json",
@@ -250,9 +250,10 @@
         "LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeOrderTransfer.lean",
         "rh-red/weakpnt/RHRedWeakPNT/M149",
         "rh-red/RHRed/GIGAGP/M40",
-        "rh-red/weakpnt/RHRedWeakPNT/M40"
+        "rh-red/weakpnt/RHRedWeakPNT/M40",
+        "rh-red/ba089/BA089"
       ],
-      "anti_inference": "The forward implication assumes Dirichlet GRH. Each (q,n) gets a fresh tape. No blank-tape search, converse, machine equivalence or end-to-end Lean pass follows."
+      "anti_inference": "The implication assumes Dirichlet GRH and uses native evaluation for the finite check. Each (q,n) gets a fresh tape. No blank-tape search, converse or machine equivalence follows."
     },
     {
       "id": "HARDY_LITTLEWOOD",
@@ -616,8 +617,8 @@
     "Historical evidence remains bound to its exact recorded source and target."
   ],
   "latest_scoped_refresh": {
-    "source_snapshot": "77cd6cc79ed4438470b5f8bb1881453537980101",
-    "scope": "BA-089 only. Index eleven Leaner jobs and reduce the conditional M40 argument to the zero mass and integrated shift identities.",
+    "source_snapshot": "cdb19418d62b037ab15baf9ce5df737b0ce12854",
+    "scope": "BA-089 only. Record the full Dirichlet GRH to M40 implication checked on Leaner 1, including the native finite check.",
     "family_register": "rh-red/m40/ENDPOINTS.json"
   }
 }
