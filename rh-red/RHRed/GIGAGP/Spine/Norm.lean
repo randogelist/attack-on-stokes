@@ -72,7 +72,8 @@ theorem reduced_local_norm (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
     cases a with
     | ofNat n => simpa using hu
     | negSucc n =>
-        simpa only [Int.cast_negSucc, map_neg, norm_neg] using hu
+        rw [Int.cast_negSucc, map_neg, norm_neg]
+        simpa using hu
   have hm : ‖i.2 (W * (b : ℂ))‖ = ‖i.2 (a : ℂ)‖ :=
     congrArg (fun z : ℂ => ‖i.2 z‖) hrel
   have hp : (0 : ℝ) < (i.1.val : ℝ) := by exact_mod_cast i.1.property.pos
@@ -90,8 +91,8 @@ theorem denominator_sum_le (hb : b ≠ 0) (hcop : Nat.Coprime a.natAbs b)
       (b.factorization p : ℝ) * log (p : ℝ)) ≤ c := by
   let v : ℕ → ℝ := fun p => (b.factorization p : ℝ) * log (p : ℝ)
   have hcancel (x : ℝ) :
-      Real.exp x * Real.exp x * Real.exp (-(2 * x)) = 1 := by
-    rw [← Real.exp_add, show x + x = 2 * x by ring, Real.exp_neg]
+      Real.exp x ^ 2 * Real.exp (-(2 * x)) = 1 := by
+    rw [pow_two, ← Real.exp_add, show x + x = 2 * x by ring, Real.exp_neg]
     exact mul_inv_cancel₀ (Real.exp_ne_zero _)
   have hc : HeightLe (c + ∑ p ∈ (b.factorization - κ).support, -(2 * v p)) 1 := by
     refine pay_on_primes h (fun p => -(2 * v p)) (fun _ hp => prime_of_deficit_mem hp) ?_ ?_
