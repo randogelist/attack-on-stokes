@@ -38,6 +38,8 @@ mathematical certification.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
 - `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
+- `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
+- `PRELEAN_PASS7_O02_DIRICHLET_REUSE.md`: records the exact abelian/all-field boundary.
 - `O02_DATA_FIELD_REALIZATION_AUDIT.md`: documents why the GIGA cyclotomic CM fields are not automatically the arbitrary finite Galois fields in O02.
 - `DAI/GIGA_TO_SPLIT_FOURTH_B-TIER.txt`: active two-WX derivation register for that bridge.
 - `URHGIGAPreLean/Main.lean`: package entry point.
