@@ -1,0 +1,38 @@
+M149.Anchored.grid_of_grh references [M149.Anchored.grid_of_grh,
+ M149Samples.samples_of_grh,
+ UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT]
+M149.Anchored.grid_of_grh axioms [propext, Classical.choice, Quot.sound]
+M149.dirichlet_of_nonhalting references [M149.dirichlet_of_nonhalting, M149.δ]
+M149.dirichlet_of_nonhalting axioms [propext, Classical.choice, Quot.sound]
+M149.blank_iff_grh references [M149.Bounded.cert,
+ M149.Anchored.grid_of_grh,
+ M149.dirichlet_of_nonhalting,
+ M149.δ,
+ M149.nonhalting_of_dirichlet,
+ M149Samples.samples_of_grh,
+ UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT]
+M149.blank_iff_grh axioms [propext, Classical.choice, Quot.sound, M149.Bounded.cert._native.native_decide.ax_1_1]
+M149.blank_never_halts references [New.grh,
+ LFunction_eq_zero_re,
+ M149.Bounded.cert,
+ M149.Anchored.grid_of_grh,
+ M149.δ,
+ M149.nonhalting_of_dirichlet,
+ M149Samples.samples_of_grh,
+ UNIVERSAL_RIEMANN_REBIRTH_RESOLVENT]
+M149.blank_never_halts axioms [propext, Classical.choice, Quot.sound, M149.Bounded.cert._native.native_decide.ax_1_1]
+theorem M149.blank_iff_grh : ¬M149.Halts M149.blank ↔ DirichletLZerosOnLine :=
+M149.nonhalting_iff_grh
+theorem M149.nonhalting_of_dirichlet : DirichletLZerosOnLine → M149.Nonhalting :=
+fun h => M149.nonhalting_of_explicit_estimate (M149.Anchored.grid_of_grh h)
+theorem M149.nonhalting : M149.Nonhalting :=
+M149.nonhalting_of_dirichlet LFunction_eq_zero_re
+theorem M149.blank_never_halts : ∀ (k : ℕ), (M149.run k M149.blank).q ≠ 149 :=
+fun k hk => M149.nonhalting (Exists.intro k hk)
+def DirichletLZerosOnLine : Prop :=
+∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2
+def M149.Halts : M149.C → Prop :=
+fun x => ∃ k, (M149.run k x).q = 149
+def M149.blank : M149.C :=
+M149.R 0 M149.Z M149.Z

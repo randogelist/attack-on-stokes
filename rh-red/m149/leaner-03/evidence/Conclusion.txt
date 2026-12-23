@@ -1,0 +1,21 @@
+'M149.Anchored.grid_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.iff_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.dirichlet_of_nonhalting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.nonhalting_of_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'M149.nonhalting_iff_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'M149.blank_iff_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.nonhalting' depends on axioms: [propext, Classical.choice, Quot.sound, Bounded.cert._native.native_decide.ax_1_1]
+'M149.blank_never_halts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]

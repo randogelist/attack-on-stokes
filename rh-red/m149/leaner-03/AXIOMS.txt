@@ -23,3 +23,72 @@ Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51e
  Classical.choice,
  Quot.sound,
  Bounded.cert._native.native_decide.ax_1_1]
+
+Additional results from the incremental build
+
+Moments
+'GPArithmetic.M40.RR.moment_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Wave
+'GPArithmetic.M40.RR.moment_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EvenBase
+'M149.Anchored.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EvenIff
+'M149.Anchored.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+
+PrimeRows
+'M149.Anchored.prime_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+M149Samples
+'M149Samples.samples_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149Samples.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149Samples.even_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Spectrum
+'M149.Anchored.spectral_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Arch
+'M149.Anchored.level_arch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.anchor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelBound
+'M149.Anchored.D_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+KernelMoment
+'M149.Anchored.D_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Supply
+'M149.Anchored.arithmetic_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.supply_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.Anchored.grid_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Conclusion
+'M149.Anchored.grid_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.iff_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.dirichlet_of_nonhalting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.nonhalting_of_dirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'M149.nonhalting_iff_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'M149.blank_iff_grh' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M149.nonhalting' depends on axioms: [propext, Classical.choice, Quot.sound, Bounded.cert._native.native_decide.ax_1_1]
+'M149.blank_never_halts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Bounded.cert._native.native_decide.ax_1_1]

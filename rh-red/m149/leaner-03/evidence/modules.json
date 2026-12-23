@@ -1,0 +1,162 @@
+{
+  "M149/Core": {
+    "source_bytes": 12637,
+    "worker_output_bytes": 1134584,
+    "log_bytes": 0
+  },
+  "M149/Rules": {
+    "source_bytes": 61254,
+    "worker_output_bytes": 727432,
+    "log_bytes": 47672
+  },
+  "M149/Local": {
+    "source_bytes": 60418,
+    "worker_output_bytes": 630144,
+    "log_bytes": 0
+  },
+  "M149/Blocks": {
+    "source_bytes": 16489,
+    "worker_output_bytes": 455872,
+    "log_bytes": 0
+  },
+  "M149/Copy": {
+    "source_bytes": 3027,
+    "worker_output_bytes": 184656,
+    "log_bytes": 0
+  },
+  "M149/Division": {
+    "source_bytes": 6225,
+    "worker_output_bytes": 715664,
+    "log_bytes": 0
+  },
+  "M149/Loops": {
+    "source_bytes": 4002,
+    "worker_output_bytes": 225680,
+    "log_bytes": 0
+  },
+  "M149/Product": {
+    "source_bytes": 3862,
+    "worker_output_bytes": 297048,
+    "log_bytes": 0
+  },
+  "M149/Search": {
+    "source_bytes": 3730,
+    "worker_output_bytes": 436400,
+    "log_bytes": 163
+  },
+  "M149/Converse": {
+    "source_bytes": 20635,
+    "worker_output_bytes": 1535720,
+    "log_bytes": 90
+  },
+  "M149/Bounds": {
+    "source_bytes": 46482,
+    "worker_output_bytes": 5738896,
+    "log_bytes": 4550
+  },
+  "M149/Finite": {
+    "source_bytes": 4800,
+    "worker_output_bytes": 432624,
+    "log_bytes": 0
+  },
+  "M149/Result": {
+    "source_bytes": 1734,
+    "worker_output_bytes": 47368,
+    "log_bytes": 162
+  },
+  "M149/NativeCert": {
+    "source_bytes": 233,
+    "worker_output_bytes": 5864,
+    "log_bytes": 114
+  },
+  "M149": {
+    "source_bytes": 651,
+    "worker_output_bytes": 7952,
+    "log_bytes": 444
+  },
+  "M149/ZeroFormula": {
+    "source_bytes": 34609,
+    "worker_output_bytes": 2392752,
+    "log_bytes": 3274
+  },
+  "M149/AnalyticReduction": {
+    "source_bytes": 599,
+    "worker_output_bytes": 8408,
+    "log_bytes": 221
+  },
+  "RHRedWeakPNT/M40/Moments": {
+    "source_bytes": 3477,
+    "worker_output_bytes": 223864,
+    "log_bytes": 95
+  },
+  "Wave": {
+    "source_bytes": 7000,
+    "worker_output_bytes": 456672,
+    "log_bytes": 264
+  },
+  "EvenBase": {
+    "source_bytes": 4986,
+    "worker_output_bytes": 951904,
+    "log_bytes": 163
+  },
+  "EvenIff": {
+    "source_bytes": 464,
+    "worker_output_bytes": 7264,
+    "log_bytes": 296
+  },
+  "TBase": {
+    "source_bytes": 5939,
+    "worker_output_bytes": 313224,
+    "log_bytes": 0
+  },
+  "PrimeRows": {
+    "source_bytes": 6498,
+    "worker_output_bytes": 527216,
+    "log_bytes": 989
+  },
+  "GammaStep": {
+    "source_bytes": 6612,
+    "worker_output_bytes": 430344,
+    "log_bytes": 370
+  },
+  "M149Samples": {
+    "source_bytes": 3356,
+    "worker_output_bytes": 144912,
+    "log_bytes": 255
+  },
+  "Spectrum": {
+    "source_bytes": 5604,
+    "worker_output_bytes": 454824,
+    "log_bytes": 423
+  },
+  "Arch": {
+    "source_bytes": 8808,
+    "worker_output_bytes": 801888,
+    "log_bytes": 868
+  },
+  "Kernel": {
+    "source_bytes": 4959,
+    "worker_output_bytes": 478048,
+    "log_bytes": 0
+  },
+  "KernelBound": {
+    "source_bytes": 3996,
+    "worker_output_bytes": 404976,
+    "log_bytes": 83
+  },
+  "KernelMoment": {
+    "source_bytes": 4938,
+    "worker_output_bytes": 642312,
+    "log_bytes": 82
+  },
+  "Supply": {
+    "source_bytes": 3317,
+    "worker_output_bytes": 703216,
+    "log_bytes": 599
+  },
+  "Conclusion": {
+    "source_bytes": 1400,
+    "worker_output_bytes": 14112,
+    "log_bytes": 982
+  }
+}

@@ -2,22 +2,24 @@
 
 **Recovered construction and independent checks · 23 December 2026**
 
-On the two-way all-zero binary tape, start in state 0. For the [recovered CSV](Dirichlet_GRH_149.csv) the paper-level result is
+On the two-way all-zero binary tape, start in state 0. For the [recovered CSV](Dirichlet_GRH_149.csv) the [standalone Leaner 3 proof](leaner-03/Conclusion.lean) establishes
 
 $$
 \boxed{M_{149}\uparrow\quad\Longleftrightarrow\quad
 \text{Dirichlet GRH including }\zeta.}
 $$
 
-There are 149 working states and one terminal label. The only halt instruction is $(145,0)\mapsto(0,R,H)$. The [original construction](Dirichlet_GRH_149.md) is dated 22 December 2026. Its [checker](Dirichlet_GRH_149.cjs) regenerated the table and reproduced the finite certificates. This package also contains a [separate C++ check](verify.cpp), an [alternative forward argument](forward/forward.md), and a strengthened converse below. The proof uses classical results on Dirichlet $L$-functions. The Lean results below establish a conditional form of the equivalence. Establishing an equivalence leaves the truth value of both sides open.
+There are 149 working states and one terminal label. The only halt instruction is $(145,0)\mapsto(0,R,H)$. The [original construction](Dirichlet_GRH_149.md) is dated 22 December 2026. Its [checker](Dirichlet_GRH_149.cjs) regenerated the table and reproduced the finite certificates. This package also contains a [separate C++ check](verify.cpp), an [alternative forward argument](forward/forward.md), and a strengthened converse below. The proof uses classical results on Dirichlet $L$-functions. The standalone proof uses native evaluation for the finite check. A separate application of the compact GRH theorem yields nonhalting.
 
 ## Lean scope
 
-The [Leaner build record](../LEANER_MACHINE_RESULTS.md) links the checked M149 revisions on both workers and the related M40 finite-input results.
+**[Leaner 3 checked both directions](leaner-03/README.md)** for the same CSV machine using streams of bits. In [Conclusion.lean](leaner-03/Conclusion.lean), `M149.blank_iff_grh` has no additional mathematical premises. It uses `native_decide` for the 20,041 bounded comparisons. The [dependency report](leaner-03/evidence/CheckProof.txt) separates the equivalence from `M149.blank_never_halts`, which also uses the compact Dirichlet GRH proof.
 
-**[M149 nonhalting implies Dirichlet GRH](VERIFICATION.md)** with no further hypotheses. For **[GRH implying M149 nonhalting](REDUCED_FORWARD.md)**, use the reduced version. It requires the averaged Hadamard identity and the Perron estimates under GRH. Leaner 2 [checked both versions of this forward theorem](https://github.com/randogelist/test/actions/runs/51405407645), including the one that supplies all 20,041 bounded comparisons via native evaluation.
+The [Leaner build record](../LEANER_MACHINE_RESULTS.md) also covers the earlier scheduler builds and the related M40 finite-input results.
 
-The [standalone Leaner 3 proof](leaner-03/README.md) uses a separate stream model of the same CSV machine. It proves the implication from nonhalting to Dirichlet GRH and records the two analytic hypotheses for the converse. Its [axiom reports](leaner-03/AXIOMS.txt) cover the standalone sources.
+### Earlier implementation on Leaner 1 and 2
+
+The [implication from nonhalting to Dirichlet GRH](VERIFICATION.md) uses no additional hypotheses. The [reduced forward theorem](REDUCED_FORWARD.md) in this implementation requires the averaged Hadamard identity and the Perron estimates under GRH. Leaner 2 [checked both versions](https://github.com/randogelist/test/actions/runs/51405407645), including the one with native evaluation of the finite range.
 
 [Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093. [Tape.lean](../RHRed/GIGAGP/M149Proof/Tape.lean) supplies the five-pass computation for every admissible pair.
 
