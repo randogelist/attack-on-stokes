@@ -351,3 +351,54 @@ See `PRELEAN_PASS18_DIRECT_INVERSE_ENVELOPES.md` and
 `URHGIGAPreLean/GIGAOnePrimeEnvelopeBridge.lean`.
 
 Remaining WX endpoints: 3.
+
+## PreLean pass 18 — two-envelope factorization of the analytic scalar
+
+New module: `URHGIGAPreLean/GIGAOnePrimeEnvelopeBridge.lean`.
+
+Source chain:
+- `Data.gp_direct` gives `GPEnvelope` for
+  `Qθ(i)=D.z(θ i)/D.z(1)` with cost
+  `Cdir=2*gpIndex+4*rowDim*m^2*t*gpUnit`;
+- `Data.gp_inverse` gives `GPEnvelope` for `Qθ(i)^-1` with cost
+  `Cinv=m*gpLiftCost+rowDim*m^2*t*gpUnit`;
+- `gp_forced` gives `||i(gpPplus)|| <= exp(-2*forcedCost)`,
+  `forcedCost=rowDim*m*k*gpForced`;
+- `gp_absorb` proves `Cdir+Cinv-2*forcedCost <= gpTableCost`.
+
+Writing the actual GPEnvelope multipliers as Hdir and Hinv, the
+natural factor split is
+
+  A0 = gpPplus * Hdir,
+  Zplus = Hinv,
+  Wstar = A0 * Zplus.
+
+Then, for every prime-place embedding i, the existing source bounds
+give the two required local quotient estimates:
+
+  ||i(A0*Qθ(i))|| <= exp(Cdir-2*forcedCost),
+  ||i(Zplus/Qθ(i))|| <= exp(Cinv).
+
+Their product recombines to the native local bound for Wstar. This is
+stronger than the old one-selected-prime proposal: if the A0/Zplus
+factorization is the authenticated analytical normalization, the
+local estimates hold at every prime-place embedding, so the max-ratio
+selection step is unnecessary for this local part.
+
+Critical gate remains: authenticate that the actual analytical A0 and
+Zplus are exactly these two GPEnvelope multipliers for one common
+theta, Data, row basis and normalization. Similar names or a product
+identity only after existential witness selection are insufficient.
+
+The new Lean module is a pre-lean interface; not compiled. Its
+`GIGAOnePrimeFactorization` record makes the factor identity explicit;
+`A0_volumeQuotient_local`, `Zplus_inverseVolumeQuotient_local`, and
+`prescribed_scalar_local_from_factors` compose the source estimates.
+
+Next: derive the finite sum of Cdir+Cinv-2*forced over the denominator
+support from gpIndexTotal, gpLoose_sum and the A01 gpUnit budget, then
+identify the resulting normalized denominator contribution with the
+selected-window remainder statistic. Keep the M_URH row/coverage bridge
+separate.
+
+Remaining WX endpoints: 3.
