@@ -1,6 +1,7 @@
 import URHGIGAPreLean.Audit
 import URHGIGAPreLean.GIGAZeroDefect
 import URHGIGAPreLean.MURHDirectReceiver
+import URHGIGAPreLean.GPFitToIntrinsicFit
 import URHGIGAPreLean.ActualGIGAFitAdapter
 import URHGIGAPreLean.NativeCertificateData
 
@@ -14,4 +15,3 @@ import URHGIGAPreLean.GIGAFiniteLaguerreBridge
 import URHGIGAPreLean.OnePrimeDenominatorTransfer
 import URHGIGAPreLean.SelectedWindowZeroDefect
 import URHGIGAPreLean.GIGAFieldFourthBridge
-import URHGIGAPreLean.GPFitToIntrinsicFit
