@@ -82,7 +82,7 @@ theorem copy_all (u k d z : ℕ) (l : List Bool) :
 
 theorem copy_route (i u d : ℕ) (rest : List ℕ) :
     Route (fromRight 49 (i :: rest) u [d+1])
-      (fromRight 77 (u+1 :: i :: rest) (d+(u+1)) []) := by
+      (fromRight 77 ((u+1) :: i :: rest) (d+(u+1)) []) := by
   apply by_moves
   intro l z
   obtain ⟨z', hz⟩ := copy_all u 0 d z (bits true i (side rest l))
