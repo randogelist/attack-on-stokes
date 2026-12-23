@@ -279,3 +279,20 @@ coefficient realization and Taylor cancellation are a wider bridge.
 
 Active B-Tier register: `DAI/GIGA_GP_URH_B-TIER.txt` (three WX endpoints).
 See `PRELEAN_PASS10_MURH_ROUTE_PRIORITY.md`.
+## Revision 16: GPFit supplies the exact local projection interface
+
+`PRELEAN_PASS11_GPFIT_PROJECTION_BRIDGE.md` records a source-level
+reduction: `Data.GPFit` supplies the two `DenominatorLe` estimates
+required by `Data.IsFitFamily`. Enlarging the witness budget from
+`gpRowBudget*log` to `gpLoose=rowBudget*log` is permitted by `gp_spare`,
+and `gpLoose_sum` retains the B₀ total.
+
+Because `LiftIndex=Icc 1 D.m`, choosing A=univ and
+`d=rowDim*(r+k)` gives the exact identity
+`projectionCost = gpProjection`. The common θ must still carry the
+global `height_le` condition; separate existential witnesses are not
+identified automatically.
+
+The pass also recommends eliminating duplicate b/κ/table fields in
+`ActualGIGAFitAdapter` by using the exact `NativeGIGAData` certificate
+witness throughout.
