@@ -117,3 +117,19 @@ uniform residual-to-integrated-potential estimate. WX02 RowCalibration
 and WX03 selected Coverage remain unchanged.
 
 Remaining WX endpoints: 3.
+## PreLean pass 12 — exact zero-defect term removal
+
+`SelectedWindowZeroDefect.lean` now exposes two source-level lemmas:
+- `cx_giga_gp_logResidual_eq_zero`: CX supplies a denominator/table with
+  `log (residual b κ)=0` for every prescribed Data instance;
+- `selectedRemainder_of_CX_zeroDefect`: any selected-window remainder
+  estimate whose additive defect is exactly `log(residual b κ)/scale`
+  loses that term when instantiated with the CX witness.
+
+This is a valid conditional simplification of an already-derived window
+estimate. It does NOT prove the window estimate, window existence,
+zero exclusion, or the M_URH integrated potential bound.
+
+The module is indexed from `URHGIGAPreLean.Main`. It has not been compiled.
+
+Remaining WX endpoints: 3.
