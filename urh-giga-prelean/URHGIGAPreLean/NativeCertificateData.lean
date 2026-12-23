@@ -99,6 +99,22 @@ theorem nativeGIGA_table_floor
   rw [← gpTableCost_split]
   exact N.table_floor p hp
 
+/-- The exact CX certificate supplies the local side of the GIGA fit row
+comparison as soon as the chosen fit-family projection witness is identified
+with the E01 projection term. This isolates the only required pointwise
+matching equality. -/
+theorem nativeGIGA_local_fits_fit_row
+    {Q : Parameters} {D : Data Q} {W : ℂ}
+    {θ : PrimePadicIso → D.MFoldTwist}
+    (N : NativeGIGAData D W)
+    (o : D.IsFitFamily θ) (A : Finset D.LiftIndex) (d : ℝ)
+    (hproj : ∀ p : ℕ, projectionCost o A d p = gpProjection D p)
+    (i : PrimePadicIso) :
+    ‖i.2 W‖ ≤ exp
+      (2 * D.gpIndex N.nt i.1.val + projectionCost o A d i.1.val) := by
+  rw [hproj]
+  simpa only [gpTableCost_split] using N.local i
+
 /-- The exact CX certificate already supplies the pointwise local estimate
 needed as the left-hand side of the fit row comparison. The right-hand side
 still has to be matched to the actual fit-family projection cost. -/
