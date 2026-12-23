@@ -123,43 +123,52 @@ def flag (X Y p : ℕ) (t : List Bool) : Config :=
 def nextConfig (p : ℕ) (t : List Bool) : Config :=
   atState 22 (nextLeft ++ bits false p []) t
 
-/-- After clearing, the terminal segment of the printer is entered.
-The first eleven cells to the left may be implicit blanks. -/
+private theorem printL (s u : State) (w : Bool)
+    (h : transition s false = ⟨w, false, some u⟩) (p : ℕ) (r : List Bool) :
+    step (atState s (bits false p []) (false :: r)) =
+      atState u (bits false (p - 1) []) (false :: w :: r) := by
+  cases p <;> simp [step, atState, h, bits]
+
+private theorem printR (s u : State) (b : Bool)
+    (h : transition s b = ⟨b, true, some u⟩) (l r : List Bool) :
+    step (atState s l (b :: r)) = atState u (b :: l) r := by
+  simp [step, atState, h]
+
+private theorem run_one (n : ℕ) (c : Config) : run (n + 1) c = run n (step c) := rfl
+
+/-- At each of the eleven left moves the tape supplies an explicit
+or implicit zero. The sixteen right moves leave the suffix unchanged. -/
 theorem reprint (p : ℕ) (t : List Bool) :
     run 27 (erased p [] (true :: false :: true :: false :: t)) = nextConfig (p - 11) t := by
-  cases p with
-  | zero => rfl
-  | succ p =>
-    cases p with
-    | zero => rfl
-    | succ p =>
-      cases p with
-      | zero => rfl
-      | succ p =>
-        cases p with
-        | zero => rfl
-        | succ p =>
-          cases p with
-          | zero => rfl
-          | succ p =>
-            cases p with
-            | zero => rfl
-            | succ p =>
-              cases p with
-              | zero => rfl
-              | succ p =>
-                cases p with
-                | zero => rfl
-                | succ p =>
-                  cases p with
-                  | zero => rfl
-                  | succ p =>
-                    cases p with
-                    | zero => rfl
-                    | succ p =>
-                      cases p with
-                      | zero => rfl
-                      | succ p => rfl
+  unfold erased
+  rewrite [run_one 26, printL 10 11 false rfl]
+  rewrite [run_one 25, printL 11 12 true rfl]
+  rewrite [run_one 24, printL 12 13 false rfl]
+  rewrite [run_one 23, printL 13 14 true rfl]
+  rewrite [run_one 22, printL 14 15 true rfl]
+  rewrite [run_one 21, printL 15 16 false rfl]
+  rewrite [run_one 20, printL 16 17 true rfl]
+  rewrite [run_one 19, printL 17 18 true rfl]
+  rewrite [run_one 18, printL 18 19 true rfl]
+  rewrite [run_one 17, printL 19 20 true rfl]
+  rewrite [run_one 16, printL 20 21 true rfl]
+  rewrite [run_one 15, printR 21 27 false rfl]
+  rewrite [run_one 14, printR 27 27 true rfl]
+  rewrite [run_one 13, printR 27 27 true rfl]
+  rewrite [run_one 12, printR 27 27 true rfl]
+  rewrite [run_one 11, printR 27 27 true rfl]
+  rewrite [run_one 10, printR 27 27 true rfl]
+  rewrite [run_one 9, printR 27 26 false rfl]
+  rewrite [run_one 8, printR 26 26 true rfl]
+  rewrite [run_one 7, printR 26 26 true rfl]
+  rewrite [run_one 6, printR 26 25 false rfl]
+  rewrite [run_one 5, printR 25 25 true rfl]
+  rewrite [run_one 4, printR 25 24 false rfl]
+  rewrite [run_one 3, printR 24 24 true rfl]
+  rewrite [run_one 2, printR 24 23 false rfl]
+  rewrite [run_one 1, printR 23 23 true rfl]
+  rewrite [run_one 0, printR 23 22 false rfl]
+  simp only [Nat.sub_sub] <;> rfl
 
 /-- Exactly the strict reversal halts here. Otherwise the routine
 resets the counters and reaches state 22 on the unchanged n,b,p suffix. -/

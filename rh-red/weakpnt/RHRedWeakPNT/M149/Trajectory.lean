@@ -91,7 +91,7 @@ theorem comparisons_of_nonhalt (s : Progress) (inf : ¬ HaltsOnBlank) :
 private theorem run_add (m n : ℕ) (c : Config) :
     run (m + n) c = run n (run m c) := by
   induction m generalizing c with
-  | zero => rw [Nat.zero_add]; rfl
+  | zero => rw [Nat.zero_add] <;> rfl
   | succ m ih =>
     rw [Nat.succ_add]
     exact ih (step c)
