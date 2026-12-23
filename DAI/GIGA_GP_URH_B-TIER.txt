@@ -1,0 +1,88 @@
+# GIGA_GP_URH_B-TIER.txt
+
+Branch: main
+Target: CX_GIGA_GP -> UNIVERSAL_RH selectedUniversal
+Mode: B-Tier / pre-lean
+Primary route: GIGA fixed-scalar certificate -> M_URH -> selectedUniversal
+
+## Exact receiver chain
+
+Existing M_URH source uses the frozen provider
+`MURHEquivalence.Provider = Nat -> Nat -> Int`.
+
+`MURHDirectReceiver.lean` proves:
+- IntegratedCubicBound -> AllPass;
+- AllPass -> SpecNonhalt via `spec_nonhalt_iff`;
+- with RowCalibration and two-way Coverage, SpecNonhalt -> selected target.
+
+Thus the direct target is the actual frozen inequality
+
+  IntegratedPotential h L j k <= 200 * k^3
+
+for all j>=1 and k>=2, followed by the exact row/selected-family
+characterization. The receiver-side implication is already prepared.
+
+## Reusable GIGA source
+
+`CX_GIGA_GP Wstar` supplies a native certificate for the exact prescribed
+scalar `Wstar Q D` at every GIGA Data instance. The certificate contains:
+- algebraicity of Wstar;
+- archimedean conjugate bounds;
+- local p-adic norm bounds;
+- rounded prime table and exact denominator saturation `GIGA_GP b κ`.
+
+`NativeCertificateData.lean` extracts the same witness and proves the
+exact local identity `gpTableCost = 2*gpIndex + gpProjection`.
+`GPArithmetic.fit_deficiency_bound` derives the residual logarithmic
+deficiency estimate from an actual fit family, auxiliary polynomial and
+matched local row bounds. `ActualGIGAFitAdapter.lean` packages those
+hypotheses while requiring its scalar to equal the prescribed Wstar.
+
+`ActualGIGAFitAdapter_residual_eq_one` is exact for the adapter's own
+table. The adapter table must still be identified with the same table in
+the CX certificate; do not silently substitute another witness.
+
+## Active WX endpoints
+
+WX01 — fixed-scalar / fit realization / integrated-potential control:
+Construct the actual frozen provider h and fit family for each required
+(Q,D,L,j,k); authenticate `Wstar = A0*Zplus` and its algebraicity;
+identify the adapter's denominator/table with the exact CX certificate;
+construct the actual P, inverseProduct, ramified-use and deficient-prime
+row data; derive `IntegratedPotentialControlled` uniformly.
+
+WX02 — RowCalibration:
+Prove RowCalibration for the actual selectedUniversal obstruction rows.
+
+WX03 — selected receiver:
+Prove the two-way Coverage equivalence between the actual calibrated
+rows and `UNIVERSAL_RH selectedUniversal`. Do not assume an abstract
+equivalence whose content is already the target.
+
+## Known obstruction: scalar coupling
+
+The actual GIGA scalar is identified in project notes as
+`W_GP = A0 * Zplus`. The M_URH singleton/dyadic receiver scalar is
+`W_scalar = 2^(-Z)`. They are not interchangeable. The required equality
+or controlled quotient must be proved with all normalization and local
+factors retained. The existing fit adapter explicitly preserves Wstar;
+it does not solve this coupling.
+
+## Alternative finite-Laguerre route
+
+`GIGAFiniteLaguerreBridge.lean` is retained as an alternate route through
+`FiniteArithmeticBound A -> GRAND_RH_on U -> GrandDirect.universal_of_grand`.
+It requires a coefficient-level realization of all automorphic
+von-Mangoldt/Laguerre data and Taylor cancellation for every covered
+datum. This is broader than the M_URH-specific fit route and is not the
+preferred active derivation while the direct fit adapter remains usable.
+
+## Evidence boundary
+
+- CX_GIGA_GP r5: historical native build pass, not final certification.
+- Existing fit-deficiency and M_URH receiver declarations: source inspected.
+- New adapters and receiver composition: pre-lean only, not compiled.
+- No WX endpoint promoted to BX in this register.
+- No CX-only URH implication established.
+
+Remaining WX endpoints: 3.
