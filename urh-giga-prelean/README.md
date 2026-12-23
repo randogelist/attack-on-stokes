@@ -39,6 +39,8 @@ mathematical certification.
 - `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
 - `URHGIGAPreLean/GIGAFourthBridge.lean`: exact O02 split-fourth bridge interface; now exposes the GIGA CM-field embedding into each O02 stage separately from the prime-row/Riesz transfer.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
+- `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma showing one selected coefficient-prime local estimate controls the full reduced-denominator mass.
+- `PRELEAN_PASS10_FIXED_SCALAR_ONE_PRIME.md`: corrects the distinction between assuming fixed-scalar CX and deriving it from the existential E01 construction.
 - `URHGIGAPreLean/GIGAGrandDirectBridge.lean`: alternate direct Grand receiver that exposes the automorphic supplier package.
 - `URHGIGAPreLean/GIGAFiniteLaguerreBridge.lean`: preferred direct route through the finite prime-Laguerre arithmetic bound.
 - `PRELEAN_PASS8_FINITE_LAGUERRE_ROUTE.md`: exact finite-Laguerre statistic and GIGA comparison obligation.
