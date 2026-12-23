@@ -2,3 +2,4 @@ import URHGIGAPreLean.Audit
 import URHGIGAPreLean.GIGAZeroDefect
 import URHGIGAPreLean.MURHDirectReceiver
 import URHGIGAPreLean.ActualGIGAFitAdapter
+import URHGIGAPreLean.NativeCertificateData
