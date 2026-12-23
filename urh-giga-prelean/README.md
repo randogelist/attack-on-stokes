@@ -251,3 +251,15 @@ CX-dependent target is now `FiniteArithmeticBound A`.
 This is a sharper target than assuming Grand RH, but it remains open.
 The exact coefficient, Laguerre weight, cutoff, pole Taylor normalization
 and prescribed GIGA scalar must all be matched.
+## Revision 14: Taylor-cancellation reduction
+
+`PRELEAN_PASS9_TAYLOR_CANCELLATION.md` records the exact source-level
+equivalence between the finite prime-Laguerre statistic and the Taylor
+coefficient subexponential bound, using the existing Euler/Taylor identity
+and omitted-tail results. The absolute Laguerre envelope is only O(5^k)
+and does not close the required every-base subexponential estimate.
+
+The true GIGA bridge must identify the prescribed scalar/prime table with
+the actual automorphic von-Mangoldt coefficients and pole Taylor term,
+then prove cancellation for every covered automorphic datum. This remains
+open; no WX endpoint is promoted.
