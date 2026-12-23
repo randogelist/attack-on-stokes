@@ -404,3 +404,19 @@ If authenticated, the local quotient estimates hold for every
 prime-place embedding, so the finite max-ratio selection is not needed
 for this local part. The remaining tasks are the global cost sum and
 the selected-window/M_URH transport. No compilation or proof promotion.
+## Revision 26: paired envelopes supply both local quotient directions
+
+Pass 19 distinguishes the earlier GPFit.inv-only limitation from the
+stronger paired source results gp_direct and gp_inverse. These give
+GPEnvelope bounds for the volume quotient and its reciprocal. Together
+with gp_forced and gp_absorb, they derive both local quotient
+inequalities and their combined native table cost at every prime-place
+embedding, provided the actual analytic factors satisfy
+A0=gpPplus*Hdir, Zplus=Hinv for the same envelope multipliers.
+
+If authenticated, the local quotient estimates hold for every
+prime-place embedding, so the finite max-ratio selection is not needed
+for this local part. The remaining conversion from p-adic local norms
+to the normalized denominator contribution, including all embeddings
+above p, is still an explicit proof obligation. No compilation or proof
+promotion.
