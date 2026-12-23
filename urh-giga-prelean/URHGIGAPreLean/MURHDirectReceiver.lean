@@ -33,7 +33,8 @@ theorem cubicSum_le_signedPrefix
       ∑ r ∈ Finset.range (k ^ 2), signedPrefix h L j r := by
   rw [cubicSum, Int.cast_sum]
   refine Finset.sum_le_sum fun r hr => ?_
-  simpa [digit] using (Int.floor_le (signedPrefix h L j r))
+  change (digit h L j r : ℚ) ≤ signedPrefix h L j r
+  exact_mod_cast (Int.floor_le (signedPrefix h L j r))
 
 /-- The integrated potential bound gives the exact M_URH Pass inequality.
 This is the existing receiver's direct integrated-prefix shortcut. -/
