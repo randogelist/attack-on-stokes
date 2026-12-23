@@ -66,4 +66,15 @@ theorem specNonhalt_of_integratedCubicBound
     SpecNonhalt h L :=
   (spec_nonhalt_iff h L).mpr (allPass_of_integratedCubicBound h L hb)
 
+/-- Direct selected-target composition: only the actual provider bound,
+RowCalibration and two-way Coverage remain as inputs. -/
+theorem target_of_integratedCubicBound
+    {h : Provider} {L : ℕ} {line : ℕ → Prop} {U : Prop}
+    (hc : RowCalibration h L line)
+    (cov : Coverage line U)
+    (hb : IntegratedCubicBound h L) :
+    U :=
+  (spec_nonhalt_iff_target hc cov).mp
+    (specNonhalt_of_integratedCubicBound h L hb)
+
 end MURHEquivalence
