@@ -48,10 +48,9 @@ structure ActualGIGAFitAdapter
   a : ℤ
   b : ℕ
   κ : ℕ →₀ ℕ
-  /-- Explicit same-denominator/table compatibility with the native CX
-  certificate. This is not inferred merely from existence of another
-  certificate table. -/
-  native_table_compatibility : GIGA_GP b κ
+  /-- The fit adapter's own denominator/table is saturated. This is a
+  separate premise until it is identified with the table in the CX witness. -/
+  fit_table_saturated : GIGA_GP b κ
   b_nonzero : b ≠ 0
   κ_prime : ∀ p ∈ κ.support, Nat.Prime p
   numerator_coprime : Nat.Coprime a.natAbs b
@@ -94,9 +93,9 @@ theorem actualGIGAFitAdapter_residual_bound
       B.b_nonzero B.κ_prime B.numerator_coprime B.norm_relation
       B.P_nonzero B.P_archimedean B.P_deficient B.P_complementary B.W_row)
 
-/-- The fit adapter's own denominator/table has exact zero residual. This
-uses its explicit native-table compatibility field, so it cannot silently
-borrow the table from a different existential certificate. -/
+/-- The fit adapter's own denominator/table has exact zero residual. This uses
+its explicit saturation field. Identification with the existential table
+inside the CX certificate remains a separate obligation. -/
 theorem actualGIGAFitAdapter_residual_eq_one
     {Q : Parameters} {D : Data Q}
     {Wstar : (Q : Parameters) → Data Q → ℂ}
@@ -104,7 +103,7 @@ theorem actualGIGAFitAdapter_residual_eq_one
     (B : ActualGIGAFitAdapter D Wstar h L j k) :
     residual B.b B.κ = 1 :=
   (GIGA_GP_iff_residual_eq_one B.b_nonzero).mp
-    B.native_table_compatibility
+    B.fit_table_saturated
 
 /-- A CX certificate supplies the native certificate for the exact scalar
 used by the adapter. This is the only use of CX in this adapter layer. -/
