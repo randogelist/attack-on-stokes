@@ -294,7 +294,9 @@ Because `LiftIndex=Icc 1 D.m`, choosing A=univ and
 `d=rowDim*(r+k)` gives the exact identity
 `projectionCost = gpProjection`. The common θ must still carry the
 global `height_le` condition; separate existential witnesses are not
-identified automatically.
+identified automatically. Correction: this matches only the exponential
+cost; it does not prove the full `W_row`, which also contains the
+`inverseProduct` norm factor.
 
 The pass also recommends eliminating duplicate b/κ/table fields in
 `ActualGIGAFitAdapter` by using the exact `NativeGIGAData` certificate
