@@ -41,7 +41,9 @@ It proves:
 - `cubicSum_le_signedPrefix`;
 - `pass_of_integratedCubicBound`;
 - `allPass_of_integratedCubicBound`;
-- `specNonhalt_of_integratedCubicBound`.
+- `specNonhalt_of_integratedCubicBound`;
+- `target_of_integratedCubicBound`, composing the bound with the existing
+  `RowCalibration` and two-way `Coverage` receiver.
 
 This is the Lean form of the paper reduction BX109:
 if the actual frozen provider satisfies
@@ -58,7 +60,7 @@ Its hypotheses explicitly include:
 - actual `IsFitFamily θ`;
 - finite `RamifiedUse` data `t,u`;
 - finite lift set `A` and nonnegative projection parameter `d`;
-- nonempty conjugate family `s), embeddings `σ`, and exact norm relation;
+- nonempty conjugate family `s`, embeddings `σ`, and exact norm relation;
 - reduced denominator `b`, prime-supported `κ`, coprime numerator;
 - nonzero auxiliary polynomial `P`;
 - conjugate-uniform archimedean bound;
