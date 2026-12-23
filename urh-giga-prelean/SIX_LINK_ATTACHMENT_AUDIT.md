@@ -150,3 +150,52 @@ cofinal in the O02 tower of arbitrary finite Galois fields.
 The O02 register therefore remains at two WX endpoints:
 1. compatible cofinal field/tower encoding;
 2. full completely-split-prime Riesz mass transfer.
+## Revision 12: O02 bypass through GrandDirect
+
+Source inspection found a shorter existing receiver in
+`URHGrandDirect/Spine/Arithmetic.lean` and `FieldsHecke.lean`:
+
+- `literal_of_trivial`: `GL1Model trivialHeckeSector U` plus
+  `GRAND_RH_on U` yields the represented Dedekind zero law;
+- `fields_of_values`: `FieldValues U` constructs the trivial GL(1) model;
+- `all_fields_of_values`: `FieldValues U` plus Grand RH yields all-field
+  Dedekind RH;
+- `URH_of_grand_direct`: one `Realization`, motivic identification,
+  `GRAND_RH_on U` and normalized `StandardProducts` yield universal RH.
+
+Therefore the O01/O02 analytic zero-location role can be bypassed as a
+separate root input on the GrandDirect route. This is not a derivation of
+O01/O02 as standalone roots; it is a shorter final receiver.
+
+The new `GIGAGrandDirectBridge.lean` packages this route with explicit
+CX-dependent suppliers. It still requires `GRAND_RH_on U`, `FieldValues U`,
+GrandMatch, Hecke/finite-Hecke models, motivic identification and
+StandardProducts. These are construction obligations, not established
+consequences of CX_GIGA_GP.
+
+### Correction to the GIGA E_s tower proposal
+
+The GIGA field `E_s = Q(sqrt(-d))(zeta_{N1})` is abelian Galois over Q.
+The O02 `Tower` definition requires `occurs` for every number field K:
+some stage must admit a Q-algebra embedding K -> T.stage j. A tower whose
+stages are only these abelian E_s cannot satisfy this for nonabelian
+Galois number fields: a Galois subfield of an abelian extension is
+abelian. Thus the E_s sequence cannot itself instantiate the universal
+O02 tower. Its selected congruence primes do split in E_s, but that does
+not transfer to arbitrary larger tower stages.
+
+Accordingly, the previous O02 WX01 field-tower proposal is withdrawn as
+a direct identification. The O02 split-fourth route remains optional only
+if an independent universal tower and full split-prime Riesz transfer are
+constructed.
+
+### Active direct-route WX register
+
+WX01: derive `GRAND_RH_on U` from the fixed-scalar GIGA certificate.
+WX02: derive `FieldValues U` and the common Grand/Hecke/finite-Hecke
+  realization for the actual family labels.
+WX03: derive normalized motivic identification and `StandardProducts`.
+WX04: eliminate `RHAX00_FAMILY_DATA` or reconstruct the exact selected
+  family without it.
+
+Remaining WX endpoints for the direct GrandDirect route: 4.
