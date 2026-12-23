@@ -46,7 +46,8 @@ mathematical certification.
 - `PRELEAN_PASS17_PRIME_ERROR_REUSE.md`: reuses `RHRed.Radial.primeError_eq_sum` and `RadialOrbit.remainder_eq` as the exact compact transform.
 - `PRELEAN_PASS18_A08_A09_QUADRATIC_SCOPE.md`: existing `AHVRQuick.A08/A09` supply the quadratic primeError estimate independently of CX; this does not cover nonabelian fields.
 - `PRELEAN_PASS19_CYCLIC_RELATIVE_PRD.md`: reduces all-Galois O02 on paper to cyclic prime-degree relative zero exclusion and the exact fourth-power negative-deficit estimate BX-64.
-- `PRELEAN_PASS20_ODD_CYCLIC_CHARACTER_OBSTRUCTION.md`: expands the exact Kummer polynomial discrepancy into order-ell characters and proves why the current quadratic GIGA readout cannot detect odd-prime cyclic extensions.
+- `PRELEAN_PASS20_ODD_CYCLIC_CHARACTER_OBSTRUCTION.md`: expands the exact Kummer polynomial discrepancy into order-ell characters and proves the abstract odd-prime limitation of quadratic readout.
+- `PRELEAN_PASS21_EXPLICIT_KUMMER_SUPPORT_TEST.md`: gives an explicit irreducible pair `f=X²+d`, `g=X^(2ell)+d` whose discrepancy is supported exactly where the same-discriminant quadratic GIGA coefficient vanishes.
 - `URHGIGAPreLean/O02DirichletReuse.lean`: reuses the compact prime-error theorem to obtain the all-character Dirichlet zero-line endpoint; this does not prove nonabelian Galois Dedekind RH.
 - `URHGIGAPreLean/OnePrimeDenominatorTransfer.lean`: formalizes the finite max-ratio lemma as a weaker alternative when only one local quotient estimate is available.
 - `URHGIGAPreLean/SelectedWindowZeroDefect.lean`: extracts exact residual one and removes the selected-window logarithmic defect term directly from the fixed-scalar CX certificate.
