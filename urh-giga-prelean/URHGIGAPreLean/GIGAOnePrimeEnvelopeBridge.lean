@@ -120,4 +120,34 @@ theorem prescribed_scalar_factorization
     Wstar Q D = F.A0 * F.Zplus :=
   F.prescribed_scalar
 
+/-- Recombine the two local quotient estimates. This recovers the exact
+native scalar bound, now with the two factors exposed separately. -/
+theorem prescribed_scalar_local_from_factors
+    {Wstar : (Q : Parameters) → Data Q → ℂ}
+    (F : GIGAOnePrimeFactorization Wstar Q D θ nt V)
+    (i : PrimePadicIso) :
+    ‖i.2 (Wstar Q D)‖ ≤ exp (gpTableCost D nt i.1.val) := by
+  have hq : volumeQuotient D θ i ≠ 0 :=
+    div_ne_zero (F.volume_ne (θ i)) (F.volume_ne 1)
+  have hfactor : F.A0 * F.Zplus =
+      (F.A0 * volumeQuotient D θ i) *
+        (F.Zplus * (volumeQuotient D θ i)⁻¹) := by
+    field_simp
+  rw [F.prescribed_scalar, hfactor, map_mul, norm_mul]
+  have hA := A0_volumeQuotient_local F i
+  have hZ := Zplus_inverseVolumeQuotient_local F i
+  calc
+    ‖i.2 (F.A0 * volumeQuotient D θ i)‖ *
+        ‖i.2 (F.Zplus * (volumeQuotient D θ i)⁻¹)‖
+      ≤ exp (directEnvelopeCost D nt i.1.val -
+          2 * forcedEnvelopeCost D i.1.val) *
+        exp (inverseEnvelopeCost D i.1.val) :=
+          mul_le_mul hA hZ (norm_nonneg _) (exp_pos _).le
+    _ = exp ((directEnvelopeCost D nt i.1.val -
+          2 * forcedEnvelopeCost D i.1.val) +
+          inverseEnvelopeCost D i.1.val) := by rw [← Real.exp_add]
+    _ ≤ exp (gpTableCost D nt i.1.val) :=
+          Real.exp_le_exp.mpr (onePrime_cost_le_nativeTable D nt i.1.val)
+
+
 end URHGIGAPreLean
