@@ -301,3 +301,17 @@ cost; it does not prove the full `W_row`, which also contains the
 The pass also recommends eliminating duplicate b/κ/table fields in
 `ActualGIGAFitAdapter` by using the exact `NativeGIGAData` certificate
 witness throughout.
+## Revision 19: same-witness fit-family derivation and row-factor boundary
+
+The new pass-13 derivation shows how GPFit supplies IsFitFamily on the
+same twist: the local denominator estimates enlarge via gp_spare, the
+global B0 budget follows from gpLoose_sum, and the ramified height follows
+from the second prime-budget estimate plus HeightLe.of_le.
+
+Correction to the projection-transfer conclusion: the native local
+comparison proves the exponential projection cost, but the full
+fit_deficiency_bound hypothesis W_row also contains the local norm of
+inverseProduct. The projection identity alone does not establish that
+factor. The empty-use specialization makes the factor 1 but can be
+mathematically uninformative. The useful nonempty-use comparison and the
+scalar-to-integrated-potential bridge remain open.
