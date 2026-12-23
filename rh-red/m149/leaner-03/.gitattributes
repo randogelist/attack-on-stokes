@@ -1,0 +1,6 @@
+# Preserve the native build inputs byte for byte.
+*.lean -text whitespace=cr-at-eol
+lean-toolchain text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf

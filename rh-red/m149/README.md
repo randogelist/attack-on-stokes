@@ -17,6 +17,8 @@ The [Leaner build record](../LEANER_MACHINE_RESULTS.md) links the checked M149 r
 
 **[M149 nonhalting implies Dirichlet GRH](VERIFICATION.md)** with no further hypotheses. For **[GRH implying M149 nonhalting](REDUCED_FORWARD.md)**, use the reduced version. It requires the averaged Hadamard identity and the Perron estimates under GRH. Leaner 2 [checked both versions of this forward theorem](https://github.com/randogelist/test/actions/runs/51405407645), including the one that supplies all 20,041 bounded comparisons via native evaluation.
 
+The [standalone Leaner 3 proof](leaner-03/README.md) uses a separate stream model of the same CSV machine. It proves the implication from nonhalting to Dirichlet GRH and records the two analytic hypotheses for the converse. Its [axiom reports](leaner-03/AXIOMS.txt) cover the standalone sources.
+
 [Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093. [Tape.lean](../RHRed/GIGAGP/M149Proof/Tape.lean) supplies the five-pass computation for every admissible pair.
 
 The following theorems are in `GPArithmetic.M149.Trajectory`. Here `DirichletLZerosOnLine` quantifies over all Dirichlet characters of every positive modulus and all zeros in the open critical strip.
