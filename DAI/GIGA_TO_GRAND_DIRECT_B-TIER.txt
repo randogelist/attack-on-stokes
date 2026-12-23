@@ -70,3 +70,17 @@ Existing receiver composition is reused. No separate O01 relative quotient or O0
 - `RHAX00_FAMILY_DATA` remains a forbidden hidden dependency for the requested sole-premise result.
 
 Remaining WX endpoints: 4.
+## Route refinement: finite Laguerre arithmetic input
+
+Do not stop at an assumed `GRAND_RH_on U`. The existing
+`GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL` theorem derives it from
+`ForwardConditions A`, `ExactAutomorphicCoverage A U` and
+`FiniteArithmeticBound A`.
+
+The preferred supplier route is now `DAI/GIGA_TO_FINITE_LAGUERRE_B-TIER.txt`.
+`GIGAFiniteLaguerreBridge.lean` exposes the exact finite-prime-Laguerre
+bound as the central GIGA-dependent endpoint. The earlier
+`GIGAGrandDirectBridge` remains a valid receiver composition if Grand RH
+is independently available, but is no longer the preferred derivation.
+
+Remaining WX endpoints for the finite-Laguerre route: 4.
