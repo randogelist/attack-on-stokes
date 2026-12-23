@@ -9,11 +9,16 @@ $$
 \text{Dirichlet GRH including }\zeta.}
 $$
 
-There are 149 working states and one terminal label. The only halt instruction is $(145,0)\mapsto(0,R,H)$. The [original construction](Dirichlet_GRH_149.md) is dated 22 December 2026. Its [checker](Dirichlet_GRH_149.cjs) regenerated the table and reproduced the finite certificates. This package also contains a [separate C++ check](verify.cpp), an [alternative forward argument](forward/forward.md), and a strengthened converse below. The proof uses classical results on Dirichlet $L$-functions. There is no Lean certification here. Establishing an equivalence leaves the truth value of both sides open.
+There are 149 working states and one terminal label. The only halt instruction is $(145,0)\mapsto(0,R,H)$. The [original construction](Dirichlet_GRH_149.md) is dated 22 December 2026. Its [checker](Dirichlet_GRH_149.cjs) regenerated the table and reproduced the finite certificates. This package also contains a [separate C++ check](verify.cpp), an [alternative forward argument](forward/forward.md), and a strengthened converse below. The proof uses classical results on Dirichlet $L$-functions. The Lean results below establish a conditional form of the equivalence. Establishing an equivalence leaves the truth value of both sides open.
 
 ## Lean scope
 
-[Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). Its criterion is **conditional**. The structure `Progress` requires reaching the first comparison on the blank tape and reaching the next comparison at a strictly later time after a pass. These obligations include the intervening product computations. The reverse implication also requires `QualitativeLower`. The forward implication requires obtaining `ForwardEstimates` from textbook Dirichlet GRH. The finite checks below do not discharge those hypotheses in Lean.
+[Trajectory.lean](../weakpnt/RHRedWeakPNT/M149/Trajectory.lean) connects the physical [comparator](../RHRed/GIGAGP/M149Proof/Comparison.lean) to the [diagonal search](../RHRed/GIGAGP/M149.lean). [Initial.lean](../RHRed/GIGAGP/M149Proof/Initial.lean) reduces the literal table to the complete tape at step 1,021, where the products for $(2,0)$ both equal one. It also checks the tape for $(2,2)$ at step 1,093.
+
+The theorem `GPArithmetic.M149.Trajectory.nonhalt_iff_dirichlet` is **conditional**. `DirichletLZerosOnLine` quantifies over all Dirichlet characters of every positive modulus and all zeros in the open critical strip.
+
+* From nonhalting to Dirichlet GRH, `dirichlet_of_nonhalt` needs only `Evaluates`. On every reachable later input, the machine must finish computing the two products and reach the specified comparison tape.
+* The converse additionally needs a proof of `DirichletLZerosOnLine → GridFormula` and a proof of `FiniteComparisons`. The latter covers $2 ≤ q < 100$ and $q < n < 256$ for both parities. The bounded replays below check those values outside Lean.
 
 The native check target is `+RHRedWeakPNT.M149.Trajectory:leanArts` in `rh-red/weakpnt`. The script [check-table.cjs](check-table.cjs) compares all literal Lean actions with the CSV. Run it from this directory with `node check-table.cjs` in a checkout containing the [machine module](../RHRed/GIGAGP/M149Proof/Machine.lean).
 

@@ -1,6 +1,6 @@
 import RHRed.GIGAGP.M149Proof.Initial
-import RHRed.GIGAGP.M149Proof.Forward
-import RHRed.GIGAGP.M149Proof.Reverse
+import RHRed.GIGAGP.M149Proof.Progress
+import RHRedWeakPNT.M149.Main
 
 /-!
 # From physical comparison checkpoints to the Dirichlet GRH criterion
@@ -8,7 +8,7 @@ import RHRed.GIGAGP.M149Proof.Reverse
 The initial comparison follows by direct table reduction. Progress concerns
 the finite path between successive comparison configurations after a pass.
 The comparison itself is handled by the binary-table theorem flag_iff.
-The analytic hypotheses of the two directions are separate.
+Only the forward direction requires analytic and finite inputs.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
@@ -32,7 +32,7 @@ theorem first_visit : visit 2 0 1021 := by
     simp [U, Finset.Icc_eq_empty_of_lt (by decide : (0 : ℕ) < 1)]
   have ha : A 2 0 = 1 := by simp [A, hu]
   have hb : B 2 0 = 1 := by simp [B, hu]
-  rw [ha, hb]
+  rewrite [ha, hb]
   exact first_flag
 
 /-- Only the move to a strictly later checkpoint after a pass remains. -/
@@ -52,6 +52,43 @@ private theorem next_ok {q n : ℕ} (h : Admissible q n) :
     Admissible (if n = 0 then 2 else q + 1) (if n = 0 then q else n - 1) := by
   unfold Admissible at *
   split <;> omega
+
+/-- Only the computation of the two products on reachable inputs after
+the first pair remains. No scheduling or halting condition is assumed. -/
+def Evaluates : Prop :=
+  ∀ q n p z : ℕ, Admissible q n → 2 < q + n → (∃ i, run i blank = prep q n p z) →
+    ∃ j p' z', run j (prep q n p z) = flag (A q n) (B q n) p' (pairRight q n z')
+
+private theorem next_prep (q n p z : ℕ) :
+    ∃ j z', run j (nextPair q n p z) =
+      prep (if n = 0 then 2 else q + 1) (if n = 0 then q else n - 1) p z' := by
+  cases n with
+  | zero => exact ⟨_, _, zero_advance q p z⟩
+  | succ n => exact ⟨_, _, positive_advance q n p z⟩
+
+/-- The comparison, reset and diagonal successor have positive total
+duration. A product computation of any finite length therefore suffices. -/
+theorem progress_of_evaluates (e : Evaluates) : Progress := by
+  constructor
+  intro q n t hqn hv hle
+  obtain ⟨p, z, he⟩ := hv
+  obtain ⟨k, hk⟩ := flag_progress _ _ p (pairRight q n z) hle
+  let p' := p + (1 + 4 + A q n + (B q n + 1)) - 11
+  obtain ⟨j, z', hj⟩ := next_prep q n p' z
+  let a := if n = 0 then 2 else q + 1
+  let b := if n = 0 then q else n - 1
+  have reached : run (t + (k + 1) + j) blank = prep a b p' z' := by
+    change run t blank = flag (A q n) (B q n) p (pairRight q n z) at he
+    rw [Machine.run_add _ j, Machine.run_add t, he, hk]
+    exact hj
+  have hab : 2 < a + b := by
+    unfold a b
+    unfold Admissible at hqn
+    split <;> omega
+  obtain ⟨u, p'', z'', hu⟩ := e a b p' z' (next_ok hqn) hab ⟨_, reached⟩
+  refine ⟨t + (k + 1) + j + u, by omega, p'', z'', ?_⟩
+  rw [Machine.run_add _ u, reached]
+  exact hu
 
 /-- Under nonhalting every comparison reached must pass. Iterating the
 actual successor rule covers a whole diagonal and then the next one. -/
@@ -96,22 +133,6 @@ theorem comparisons_of_nonhalt (s : Progress) (inf : ¬ HaltsOnBlank) :
   rw [ha] at ht
   exact le_of_not_gt fun bad => inf (halt_of_failure ht bad)
 
-private theorem run_add (m n : ℕ) (c : Config) :
-    run (m + n) c = run n (run m c) := by
-  induction m generalizing c with
-  | zero => rw [Nat.zero_add]; rfl
-  | succ m ih =>
-    rw [Nat.succ_add]
-    exact ih (step c)
-
-private theorem stopped {c : Config} (h : c.state = none) (n : ℕ) :
-    run n c = c := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    change run n (step c) = c
-    rw [show step c = c by simp [step, h], ih]
-
 /-- Passing forever supplies checkpoints at unbounded physical times.
 An absorbing terminal configuration cannot occur before such a checkpoint. -/
 theorem nonhalt_of_comparisons (s : Progress) (h : Comparisons) : ¬ HaltsOnBlank := by
@@ -130,7 +151,7 @@ theorem nonhalt_of_comparisons (s : Progress) (h : Comparisons) : ¬ HaltsOnBlan
   have ht : run t blank = run m blank := by
     calc
       run t blank = run (m + (t - m)) blank := by rw [Nat.add_sub_of_le hmt]
-      _ = run m blank := by rw [run_add, stopped hm]
+      _ = run m blank := by rw [Machine.run_add, run_terminal _ hm]
   rw [← ht, he] at hm
   change some (135 : State) = none at hm
   cases hm
@@ -143,38 +164,18 @@ theorem nonhalt_iff_allGIGA (s : Progress) :
     (¬ HaltsOnBlank) ↔ AllGIGA :=
   (nonhalt_iff_comparisons s).trans comparisons_iff_allGIGA
 
-/-- Monotonicity handles the small indices independently of the explicit
-formula and the finite numerical checks. -/
-theorem easy_range (q n : ℕ) (h : n ≤ q) : A q n ≤ B q n := by
-  have ht : 2 * n ^ 2 ≤ n * (n + q) := by
-    calc
-      2 * n ^ 2 = n * (n + n) := by ring
-      _ ≤ n * (n + q) := Nat.mul_le_mul_left n (Nat.add_le_add_left h n)
-  have hl := log_U_mono q ht
-  have h0 := pos_U q (2 * n ^ 2)
-  have h1 := pos_U q (n * (n + q))
-  have hu : U q (2 * n ^ 2) ≤ U q (n * (n + q)) := by
-    have hr := (Real.log_le_log_iff (by exact_mod_cast h0 : (0 : ℝ) < U q (2 * n ^ 2))
-      (by exact_mod_cast h1 : (0 : ℝ) < U q (n * (n + q)))).mp hl
-    exact_mod_cast hr
-  exact hu.trans (by
-    change U q (n * (n + q)) ≤ U q (n * (n + q)) ^ 4
-    simpa only [pow_one] using
-      (pow_le_pow_right₀ (show 1 ≤ U q (n * (n + q)) from h1) (by decide : 1 ≤ 4)))
+/-- The reverse direction needs only the physical product computation. -/
+theorem dirichlet_of_nonhalt (e : Evaluates) (h : ¬ HaltsOnBlank) :
+    DirichletLZerosOnLine :=
+  dirichlet_of_allGIGA ((nonhalt_iff_allGIGA (progress_of_evaluates e)).mp h)
 
-theorem all_comparisons (f : ForwardEstimates) : Comparisons := by
-  intro q n h
-  rcases le_or_gt n q with hn | hn
-  · exact easy_range q n hn
-  · exact comparison_of_forwardEstimates f h.1 hn
-
-/-- The nonhalting criterion for the concrete table, conditional on the
-physical trajectory, qualitative lower estimate and forward estimates. -/
-theorem nonhalt_iff_dirichlet (s : Progress) (pnt : QualitativeLower)
-    (f : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis → ForwardEstimates) :
-    (¬ HaltsOnBlank) ↔ CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis := by
-  exact (nonhalt_iff_comparisons s).trans
-    ⟨fun h => dirichlet_of_comparisons h pnt, fun g => all_comparisons (f g)⟩
+/-- The forward direction adds an explicit-formula bound on the grid
+and the bounded comparisons. Both are explicit premises of this result. -/
+theorem nonhalt_iff_dirichlet (e : Evaluates)
+    (hg : DirichletLZerosOnLine → GridFormula) (hf : FiniteComparisons) :
+    (¬ HaltsOnBlank) ↔ DirichletLZerosOnLine :=
+  (nonhalt_iff_allGIGA (progress_of_evaluates e)).trans
+    (dirichlet_iff_allGIGA hg hf).symm
 
 #print axioms Machine.unique_halt
 #print axioms Machine.haltsOnBlank_iff_firstPair
@@ -183,7 +184,8 @@ theorem nonhalt_iff_dirichlet (s : Progress) (pnt : QualitativeLower)
 #print axioms Machine.second_pair
 #print axioms halt_of_failure
 #print axioms nonhalt_iff_allGIGA
-#print axioms easy_range
+#print axioms progress_of_evaluates
+#print axioms dirichlet_of_nonhalt
 #print axioms nonhalt_iff_dirichlet
 
 end GPArithmetic.M149.Trajectory
