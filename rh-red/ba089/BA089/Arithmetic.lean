@@ -17,9 +17,6 @@ namespace GPArithmetic.M40.BridgeDraft
 
 open GPArithmetic.M149 Finset DirichletCharacter
 open LanglandsAssembly.AHVRPNTSharpCutoff
-
-private theorem neg_one_mod_two : (-1 : ZMod 2) = 1 := by decide
-
 open scoped Classical
 
 variable {q : ℕ} [NeZero q]
@@ -73,9 +70,9 @@ private theorem characterParity (q : ℕ) [NeZero q] (hq : 2 ≤ q) :
   rw [← Complex.re_sum, DirichletCharacter.sum_characters_eq ℂ]
   by_cases he : q = 2
   · subst q
-    rw [if_pos neg_one_mod_two]
+    rw [if_pos (ZMod.neg_eq_self_mod_two 1)]
     simp [d, oddCount]
-  · letI : Fact (2 < q) := ⟨by omega⟩
+  · let : Fact (2 < q) := ⟨by omega⟩
     rw [if_neg ZMod.neg_one_ne_one, Complex.zero_re, oddCount, if_neg he]
     ring
 
