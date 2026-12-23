@@ -19,7 +19,7 @@ namespace MURHEquivalence
 /-- The unscaled integrated potential; it is 200 times the sum of the
 signedPrefix values used by the frozen digit receiver. -/
 def IntegratedPotential (h : Provider) (L j k : ℕ) : ℚ :=
-  ∑ r ∈ Finset.range (k ^ 2), 200 * signedPrefix h L j r
+  200 * (∑ r ∈ Finset.range (k ^ 2), signedPrefix h L j r)
 
 /-- Exact receiver-side cubic bound. -/
 def IntegratedCubicBound (h : Provider) (L : ℕ) : Prop :=
@@ -33,8 +33,7 @@ theorem cubicSum_le_signedPrefix
       ∑ r ∈ Finset.range (k ^ 2), signedPrefix h L j r := by
   rw [cubicSum, Int.cast_sum]
   refine Finset.sum_le_sum fun r hr => ?_
-  refine Finset.sum_le_sum fun _ _ => ?_
-  exact Int.floor_le _
+  simpa [digit] using (Int.floor_le (signedPrefix h L j r))
 
 /-- The integrated potential bound gives the exact M_URH Pass inequality.
 This is the existing receiver's direct integrated-prefix shortcut. -/
