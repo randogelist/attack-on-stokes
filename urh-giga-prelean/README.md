@@ -36,6 +36,7 @@ mathematical certification.
 - `URHGIGAPreLean/Audit.lean`: explicit bridge obligations and composition.
 - `URHGIGAPreLean/GIGAZeroDefect.lean`: extracts exact residual denominator one and algebraicity from the fixed-scalar native GIGA certificate.
 - `URHGIGAPreLean/MURHDirectReceiver.lean`: proves the exact integrated-potential-to-AllPass/SpecNonhalt receiver implication.
+- `URHGIGAPreLean/ActualGIGAFitAdapter.lean`: packages the exact hypotheses of the existing `fit_deficiency_bound` theorem, preserving the prescribed scalar and reusing its conclusion.
 - `URHGIGAPreLean/Main.lean`: package entry point.
 - `MURH_ATTACHMENT_AUDIT.md`: exact frozen receiver and unresolved attachment obligations.
 
@@ -84,6 +85,20 @@ certificate does not automatically supply these objects.
 so CX_GIGA_GP forces the prescribed `Wstar` to be algebraic. The proposed
 `Wstar = A0 * Zplus` must meet this requirement. Its exact source
 identification is still open.
+
+## Exact fit adapter
+
+`ActualGIGAFitAdapter.lean` mirrors the actual arguments of
+`GPArithmetic.fit_deficiency_bound`: fit family, ramified-use data, lift
+set, projection budget, conjugate product, reduced denominator/table,
+auxiliary polynomial, archimedean and finite-place bounds, and the same
+scalar's deficient-prime row comparison. Its theorem reuses the existing
+GIGA deficiency result rather than reproving it.
+
+The adapter explicitly records `W = Wstar Q D`. This prevents silently
+replacing the fixed scalar with the separate M_URH dyadic encoding. Its
+`IntegratedPotentialControlled` predicate is still an open comparison; the
+adapter does not prove it from the residual estimate.
 
 ## Three explicit bridge obligations
 
