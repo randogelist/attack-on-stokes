@@ -28,9 +28,6 @@ abbrev GIGAAdmission
     (Wstar : (Q : Parameters) → Data Q → ℂ) : Prop :=
   GPArithmetic.CX_GIGA_GP Wstar
 
-/-- The selected row statement whose full meaning must be recovered from
-the frozen selectedUniversal family. -/
-
 /-- The finite M_URH provider data, with each witness tied to one actual
 GIGA Data object and the prescribed scalar on that object. -/
 structure ArithmeticRealization
