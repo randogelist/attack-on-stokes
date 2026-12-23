@@ -263,3 +263,17 @@ The true GIGA bridge must identify the prescribed scalar/prime table with
 the actual automorphic von-Mangoldt coefficients and pole Taylor term,
 then prove cancellation for every covered automorphic datum. This remains
 open; no WX endpoint is promoted.
+## Revision 15: route priority correction
+
+The direct M_URH fit route is now the preferred active derivation. It has
+more source-level overlap with the actual GIGA certificate: exact scalar,
+p-adic row bounds, rounded prime table, denominator saturation and the
+existing `fit_deficiency_bound` theorem. The frozen M_URH receiver then
+maps the integrated potential to AllPass/SpecNonhalt and the selected
+target under explicit RowCalibration and Coverage.
+
+The Grand finite-Laguerre route remains an alternate. Its all-automorphic
+coefficient realization and Taylor cancellation are a wider bridge.
+
+Active B-Tier register: `DAI/GIGA_GP_URH_B-TIER.txt` (three WX endpoints).
+See `PRELEAN_PASS10_MURH_ROUTE_PRIORITY.md`.
