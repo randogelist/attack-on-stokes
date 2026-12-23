@@ -29,49 +29,68 @@ Universal RH, and any additional CX endpoint are not permitted as premises.
 The GIGA r5 worker build passed. That is a native build receipt, not final
 mathematical certification.
 
-## Prepared files
+## Prepared package
 
 - `lakefile.toml`: isolated package depending on rh-red and OZDI_asym.
 - `lean-toolchain`: pinned to Lean 4.33.0.
-- `URHGIGAPreLean/Main.lean`: explicit composition interface.
+- `URHGIGAPreLean/Audit.lean`: explicit bridge obligations and composition.
+- `URHGIGAPreLean/Main.lean`: package entry point.
 
-## Dependency spine
+## Cross-inferred receiver structure
 
-1. **Analytical scalar identification.** Fix the exact project scalar
-   `Wstar(Q,D)`, intended to be the normalized `A0 * Zplus`. It must be
-   defined independently of the certificate witnesses. This is not yet
-   present in the GIGA E01 package and remains open.
-2. **CX admission.** Apply the existing native extractor to the exact
-   `Data(Q)` attached to each witness. No existential scalar substitution.
-3. **Finite witness extraction.** Derive an admissible witness with negative
-   score from CX_GIGA_GP. This is the central arithmetic bridge and remains
-   open; it is represented by
-   `GIGAURHBridge.finiteWitness_of_admission`.
-4. **Certificate soundness.** Convert the native certificate for that same
-   witness into all M_URH pass inequalities. This remains open and is
-   represented by `GIGAURHBridge.nativeSound`.
-5. **Receiver calibration and coverage.** Prove the existing M_URH row
-   calibration and coverage statements for the frozen
-   `selectedUniversal` family. These remain explicit fields:
-   `rowCalibration` and `selectedCoverage`.
+The existing M_URH source proves:
+
+```lean
+SpecNonhalt h L ↔ AllPass h L
+AllPass h L ↔ (∀ j, 1 ≤ j → line j)
+SpecNonhalt h L ↔ U
+```
+
+The first equivalence is definitional finite-stage combinatorics. The second
+uses a row calibration. The final target requires the actual selected-family
+row characterization; it cannot be replaced by a generic Coverage
+structure without proving that coverage for the frozen selectedUniversal.
+
+## Three explicit bridge obligations
+
+1. **Finite extraction.**
+   From CX_GIGA_GP derive an admissible witness with negative score:
+   `GIGAFiniteExtraction`. This is the main arithmetic obligation.
+2. **Certificate soundness.**
+   The native GIGA certificate for the exact `Wstar(Q,D)` and the exact
+   witness Data must imply `AllPass`: `GIGACertificateSoundness`.
+3. **Selected receiver.**
+   Derive the row predicate from the actual selectedUniversal family:
+   `SelectedReceiverSoundness`. It must not be assumed through an abstract
+   equivalence whose content is already URH.
+
+The analytical scalar itself remains open: `Wstar` must be identified with
+the authenticated, normalized `A0 * Zplus` from the analytical construction.
+
+## Important correction
+
+The earlier Main scaffold used a generic `Coverage` field. That field
+encodes both directions of the desired target equivalence and is therefore
+not a derivation from GIGA. The revised Audit module instead exposes the
+actual row predicate and the exact selected-family characterization as an
+explicit open theorem obligation.
 
 ## Formal status
 
-The prepared composition theorem is conditional on a constructed
-`GIGAURHBridge Wstar`. It does not claim that this structure exists and
-does not yet prove the requested CX-only implication.
+This is PreLean preparation. The composition theorem is conditional on the
+three bridge obligations being constructed. It does not claim that they
+follow from CX_GIGA_GP yet.
 
 No `axiom`, `sorry`, or hidden conjectural assumption has been added by
-the PreLean scaffold. The unresolved fields are visible as construction
-obligations.
+the PreLean scaffold. No Lean compilation of this new package has yet been
+performed.
 
 ## Next work order
 
-- Recover the authenticated analytical definition of `Wstar = A0 * Zplus`.
-- Identify the exact map from the GIGA Data family to the M_URH Provider,
-  level, admissibility predicate and score.
-- Derive finite witness extraction and native-certificate soundness on paper.
-- Close row calibration and coverage against `selectedUniversal`.
-- Only then submit the isolated package to Leaner for native compilation.
-
-PreLean preparation is not proof closure or Lean verification.
+- Authenticate `Wstar = A0 * Zplus`.
+- Derive finite negative-score witness extraction from the GIGA denominator
+  and prime-exponent data.
+- Derive certificate-to-AllPass soundness uniformly.
+- Prove the row calibration and selectedUniversal characterization.
+- Submit the package to the authorized native Leaner worker after these
+  source preparations.
