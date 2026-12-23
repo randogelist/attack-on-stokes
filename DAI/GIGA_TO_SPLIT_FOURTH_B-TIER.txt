@@ -117,3 +117,71 @@ No theorem currently inspected establishes WX01 or WX02.
 - No CX-only Galois Dedekind RH or URH theorem established.
 
 Remaining WX endpoints for this target: 2.
+## New source-level identification (23 Dec 2026)
+
+The GIGA Data is not an arbitrary prime-index package. Its underlying
+Parameters contains the quadratic field K = Q(sqrt(-d)); the source
+`New.Data.Different` identifies chiK P.d as its quadratic splitting
+character. In `New.Columns.SizeEstimates`:
+
+  Data.nonsplitPrimes = {p < ceil(x1) | p.Prime and chiK P.d p != 1}.
+
+The GIGA E01 `gpIndexSet` is exactly
+
+  insert D.N D.nonsplitPrimes,
+
+and `gpIndexPower` vanishes off that set. Thus the denominator's local
+valuation support is concentrated on nonsplit primes of the underlying
+quadratic field (plus the distinguished prime N).
+
+Further, the original Data source defines
+
+  E = K(zeta_{N1}),
+  M_omega = (N0*d)^(s+6),
+  N1*d | M_omega,
+
+and requires a prime-window witness p with
+
+  p = 1 mod M_omega^2.
+
+Therefore p = 1 mod N1*d. At primes outside the ramified conductor, this
+forces splitting in K and in the cyclotomic component, hence complete
+splitting in E = K(zeta_{N1}). This gives a concrete candidate field
+interpretation for the selected prime-window witnesses.
+
+## What this does and does not discharge
+
+Useful exact reuse:
+- quadratic splitting character: `chiK_eq_one_of_dvd` and `chiK_eq_legendreSym`;
+- nonsplit support: `Data.nonsplitPrimes`, `gpIndexSet`, `gpIndexPower_off`;
+- cyclotomic divisibility: `N1_mul_d_dvd_M_omega`;
+- selected split-prime windows: `Data.exists_prime_window`.
+
+This is a genuine identification route for the GIGA quadratic/cyclotomic
+field E. It does NOT yet construct the O02 cofinal tower of arbitrary
+finite Galois fields, nor prove `FourthAt E a`.
+
+In particular, `exists_prime_window` supplies one completely split prime
+in each prescribed interval of log p of width sqrt(logB). That is not by
+itself the Riesz lower bound
+
+  (m^4)/2 - C*(m^4)^a <= riesz (fieldWeight E) (m^4),
+
+which requires mass of order m^4 in the weighted sum. A sparse sequence
+of one prime per log-window cannot be promoted to this estimate without
+an additional counting/weighting argument. Do not equate window existence
+with a split-prime PNT.
+
+## Refined active WX endpoints
+
+WX01 (tower/field encoding):
+Use the exact quadratic field K and cyclotomic compositum E attached to
+each GIGA Parameters instance; construct compatible cofinal tower levels
+and verify that their field identity matches the O02 `fieldWeight` field.
+
+WX02 (full split-prime Riesz mass):
+Upgrade the GIGA local prime table plus selected split windows to the
+full `FourthAt` Riesz lower bound. This must quantify the total weighted
+mass of completely split primes, not just exhibit isolated split primes.
+
+Remaining WX endpoints for this target: 2.
