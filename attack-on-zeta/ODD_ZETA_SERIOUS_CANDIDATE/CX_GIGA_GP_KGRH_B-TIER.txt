@@ -92,3 +92,19 @@ C05 standalone machine package registration unresolved; C07 exact module unresol
 No polling, local execution, new certification or WX promotion.
 Earlier inspection-only blocker superseded by explicit compilation authorization.
 Remaining WX endpoints: 3
+
+R04 — RECOVERED COMBINED ATTACHMENTS
+C05 package rh-red/m149/giga-attachment, +M149GIGAConclusion:leanArts.
+Archived r7 work pass reported in README: source 75f8e8527fc5a217b131725df05f5a67e6b41164, E03, run 51478992528 job 159086760063 attempt 1, build exit 0. Not independently reread native log this turn.
+blank_iff_allGIGA; envelope_CX; blank_iff_envelope_CX; blank_iff_prescribed_CX_of_identity; blank_iff_prescribed_factors. Constructed envelope is not arbitrary prescribed scalar. WX01 narrowed to prescribed-factor normalization (PrescribedFactorBounds); exact target remains original fixed scalar.
+C07 package secondgen, +PreLean.Spine.Admission.AHVRDifferential.main:leanArts.
+E03 moment_ratio_limit: ratio P a tends to gradient P a for IsLead P.vars a.
+E05 ratio_liminf: liminf norm ratio = norm gradient.
+E04 CX_AHVRPNT_DIFFERENTIAL: forall P a, IsLead -> Relation -> liminf norm ratio = 0.
+E06 algebraicIndependent_iff_ahvr_differential: AlgebraicIndependent Q zetaJet iff E04.
+N01 OZDI.of_ahvrpnt_differential: E04 -> OZDI.Statement. Do not import AssumingE04 as proof.
+New immutable requests, same source 8663e86dea28722c6f4e45565ebc981750ef0949 and worker leaner-e-01:
+06 giga-kgrh-e01-20261224-06 C05 publication a600c640d0181df8b575f6d57a9bf3d931889e14
+07 giga-kgrh-e01-20261224-07 C07 publication c401c9d93d59a96c2aee9450d12459bfd5f05aca
+All seven SUBMITTED; later native states UNKNOWN. No polling or evidence promotion.
+Remaining WX endpoints: 3
