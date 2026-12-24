@@ -126,4 +126,33 @@ theorem PC31_RELABEL_IMAGE_MEASURABLE (R : ℕ) :
       exact measurable_const
   exact MeasurableEquiv.setOfPred.measurable.comp hf
 
+theorem PC31_RELABEL_SUBSET (R : ℕ)
+    (A : Set ↥(boxBondImage R)) :
+    PC31_relabelImage R A ⊆
+      (bondEdges R : Set (BondVertex R × BondVertex R)) := by
+  intro e he
+  change (∃ h : e ∈ bondEdges R,
+    PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A) at he
+  exact he.choose
+
+theorem PC31_RELABEL_MEM (R : ℕ)
+    (A : Set ↥(boxBondImage R)) (e : ↥(bondEdges R)) :
+    e.val ∈ PC31_relabelImage R A ↔
+      PC31_BOND_IMAGE_EQUIV R e ∈ A := by
+  rcases e with ⟨e,he⟩
+  change (∃ h : e ∈ bondEdges R,
+    PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A) ↔ _
+  constructor
+  · rintro ⟨h,hh⟩
+    exact hh
+  · intro h
+    exact ⟨he,h⟩
+
+theorem PC31_RELABEL_INJECTIVE (R : ℕ) :
+    Function.Injective (PC31_relabelImage R) := by
+  intro A B h
+  ext x
+  obtain ⟨e,rfl⟩ := (PC31_BOND_IMAGE_EQUIV R).surjective x
+  rw [← PC31_RELABEL_MEM R A e, ← PC31_RELABEL_MEM R B e, h]
+
 end IsingMatching.PC31Physical
