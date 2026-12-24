@@ -204,7 +204,12 @@ theorem PC31_INTERNAL_BOND_COMPLETE
     PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩
   have hd : boxEdgeDirection R e = i := by
     apply PC31_STEP_DIRECTION_INJECTIVE x
-    rw [← h₁, ← PCD_BOX_EDGE_STEP R e, h₂, h₁]
+    calc
+      step x (boxEdgeDirection R e) =
+          step (boxShift R e.val.1) (boxEdgeDirection R e) :=
+        congrArg (fun z => step z (boxEdgeDirection R e)) h₁.symm
+      _ = boxShift R e.val.2 := (PCD_BOX_EDGE_STEP R e).symm
+      _ = step x i := h₂
   have he : boxBondEmbedding R e = (x,i) := Prod.ext h₁ hd
   rw [← he]
   exact PC31_BOND_IMAGE_MEM R e
