@@ -466,7 +466,6 @@ theorem PC31_REACHABLE_LIFT (R : ℕ) (ω : Configuration)
   | refl =>
     refine ⟨x, rfl, ?_⟩
     rw [SimpleGraph.reachable_iff_reflTransGen]
-    exact Relation.ReflTransGen.refl
   | @tail b c _ hbc ih =>
     obtain ⟨y,hy,hr⟩ := ih
     let w := boxUnshift R ⟨c,hbc.2.1⟩
@@ -523,7 +522,9 @@ theorem PC31_LOCAL_PATTERN_EXISTS (R : ℕ) (ω : Configuration) :
   constructor
   · exact And.right
   · intro h
-    obtain ⟨he, _⟩ := h
+    have he : e ∈ bondEdges R := by
+      obtain ⟨he, _⟩ := h
+      exact he
     exact ⟨he,h⟩
 
 theorem PC31_LOCAL_EVENT_TRANSPORT (R : ℕ) : LocalEventTransport R := by
