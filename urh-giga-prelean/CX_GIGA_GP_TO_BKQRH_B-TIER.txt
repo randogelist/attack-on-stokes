@@ -25,3 +25,30 @@ O01 subwork: same-scalar prime-error budget upper bound or direct pi4/M149 attac
 O02 subwork: actual fixed scalar realization and arithmetic rigidity; no rationality implication established. Finite Euler sums/products have denominator obstructions; Gram positivity alone insufficient.
 No new theorem closure, cache hit, kernel audit or certification claimed. No local Lean. No polling.
 Remaining WX endpoints: 2 (terminal register; subbridges unresolved).
+
+REVISION 2 — 2026-12-24
+Pinned source 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9.
+C02 inspected AHVRPNTChecks/GPExceedance/main.lean. Namespace AHVR.PrimeReconstruction.GPExceedance.
+GP_EXCEEDANCE_LIMIT: Tendsto L atTop (nhds (mass shadow)).
+GP_EXCEEDANCE_RH_IFF: RiemannHypothesis iff Tendsto L atTop (nhds 0).
+GP_EXCEEDANCE_SUBSEQ_IFF: RH iff exists strictly monotone subsequence with L tending to zero.
+RH_of_prime_exceedance: PrimeExceedanceVanishes -> RH.
+Package LeanCutout/CompilePackets/AHVRPNT; target +AHVRPNTChecks.GPExceedance.main:leanArts.
+Request bkqr-giga-e01-c02-pi4-20261224-r1; publication 7f3907501a662ebca93c16793393720748a155fa; SUBMITTED, result UNKNOWN.
+C03a inspected rh-red/RHRed/GIGAGP/M149.lean.
+GPArithmetic.M149.single_two_iff: GIGA_GP (2^a) (Finsupp.single 2 b) iff a<=b.
+comparisons_iff_allGIGA; search_nonhalt_iff_allGIGA; machine_nonhalt_iff_allGIGA requires machine soundness/completeness.
+Package rh-red; target +RHRed.GIGAGP.M149:leanArts.
+Request bkqr-giga-e01-c03-m149-20261224-r1; publication 31719bdecab942524805aa4b46201ccf91bbc110; SUBMITTED, result UNKNOWN.
+C03b inspected rh-red/m149/leaner-03/Conclusion.lean and README.
+M149.blank_iff_grh: (not Halts blank) iff DirichletLZerosOnLine. Prior incremental worker 03 evidence reported; native_decide trust axiom for bounded comparisons. Standalone module root Conclusion, no lakefile.toml found; no scheduler request for this standalone root. Exact cross-module comparison identification pending.
+O01 preferred bridge: CX(Wstar) -> PrimeExceedanceVanishes, or strictly monotone subsequence with L -> 0. Alternative CX -> GPArithmetic.M149.AllGIGA requires same-scalar realization of singleton tables; not implied by generic divisibility.
+C07 inspected URHGIGAPreLean/GIGAZeroDefect.lean.
+GPArithmetic.cx_giga_gp_algebraic: CX -> IsAlgebraic Q (Wstar Q D).
+GPArithmetic.nativeGIGACertificate_factorization_le_table: exists b,kappa with b nonzero and b.factorization p <= kappa p for all primes.
+GPArithmetic.cx_giga_gp_residual_eq_one: exists b,kappa with residual b kappa=1.
+Package urh-giga-prelean; target +URHGIGAPreLean.GIGAZeroDefect:leanArts.
+Request bkqr-giga-e01-c07-defect-20261224-r1; publication 212288dbbc53088b33a92429a44698d8ed2bb00c; SUBMITTED, result UNKNOWN.
+O02: native algebraicity and denominator receiver inspected; actual odd-zeta arithmetic realization remains open.
+All requests worker leaner-e-01. No polling, local Lean or evidence promotion. C04-C06 exact inspection pending.
+Remaining WX endpoints: 2
