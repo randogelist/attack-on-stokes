@@ -18,7 +18,11 @@ theorem PCD_LOCAL_CONNECTED_EVENT_MEASURABLE (R : ℕ) :
     MeasurableSet (localConnectedEvent R) := by
   classical
   unfold localConnectedEvent
-  exact MeasurableSet.biUnion_finset (fun A _ => measurableSet_singleton _)
+  apply MeasurableSet.iUnion
+  intro A
+  apply MeasurableSet.iUnion
+  intro hA
+  exact measurableSet_singleton _
 
 theorem PCD_LOCAL_BOUNDARY_MASS (R : ℕ) (p : Set.Icc (0 : ℝ) 1) :
     (setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p).real
@@ -28,7 +32,6 @@ theorem PCD_LOCAL_BOUNDARY_MASS (R : ℕ) (p : Set.Icc (0 : ℝ) 1) :
   rw [PCD_FINITE_SET_EVENT_SUM p (bondEdges R) (connectedPatterns R)]
   · unfold connectedPatterns bondW
     rw [Finset.sum_filter]
-    rfl
   · intro A hA
     exact Finset.mem_powerset.mp ((Finset.mem_filter.mp (show A ∈
       (bondEdges R).powerset.filter (boundaryConnected R) from hA)).1)
