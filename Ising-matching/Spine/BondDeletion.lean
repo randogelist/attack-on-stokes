@@ -435,3 +435,44 @@ theorem PC31_EXPECTED_CROSSING_DOMINATION (R : ℕ)
       (fun A _ => PC31_CROSSING_SUM_DOMINATION R A J x y hJ)
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+theorem PC31_COMBINED_EVENT_FACTOR (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R) (p : ℝ) :
+    bernoulliExpectation (bondEdges R)
+      (fun A => pc31ClusterIndicator R K A * pc31CrossingConnection R K x y A) p =
+    bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p *
+    bernoulliExpectation (pc31InternalEdges R K) (pc31CrossingConnection R K x y) p := by
+  classical
+  obtain ⟨hd, hu⟩ := PC31_INTERNAL_EXTERNAL_PARTITION R K
+  rw [PC31_CLUSTER_FULL_MARGINAL]
+  apply PC31_BERNOULLI_LOCAL_FACTOR
+  · exact hd.symm
+  · rw [Finset.union_comm]
+    exact hu
+  · exact fun A hA => PC31_CLUSTER_INDICATOR_LOCAL R K A hA
+  · exact fun A _ => PC31_COMBINED_CROSSING_LOCAL R K x y A
+
+theorem PC31_EXPECTED_COMBINED_DOMINATION (R : ℕ)
+    (J : Finset (Set (BondVertex R))) (x y : BondVertex R)
+    (p : ℝ) (hp : p ∈ Set.Icc 0 1)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K) :
+    (∑ K ∈ J, bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p *
+      bernoulliExpectation (pc31InternalEdges R K) (pc31CrossingConnection R K x y) p)
+      ≤ bernoulliExpectation (bondEdges R) (fun A => bondEdgeDifference R A (x,y)) p := by
+  classical
+  calc
+    _ = ∑ K ∈ J, bernoulliExpectation (bondEdges R)
+        (fun A => pc31ClusterIndicator R K A * pc31CrossingConnection R K x y A) p := by
+      apply Finset.sum_congr rfl
+      intro K _
+      exact (PC31_COMBINED_EVENT_FACTOR R K x y p).symm
+    _ = bernoulliExpectation (bondEdges R)
+        (fun A => ∑ K ∈ J, pc31ClusterIndicator R K A * pc31CrossingConnection R K x y A) p :=
+      (PC31_EXPECTATION_SUM _ _ _ _).symm
+    _ ≤ _ := BERNOULLI_EXPECTATION_MONO _ _ _ p hp
+      (fun A _ => PC31_COMBINED_CROSSING_SUM_DOMINATION R A J x y hJ)
+
+end IsingMatching
