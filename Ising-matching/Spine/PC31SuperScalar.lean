@@ -1,0 +1,40 @@
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Tactic
+open Set
+namespace IsingMatching
+theorem PC31_SUPER_SCALAR (W D : ℝ → ℝ) (a b : ℝ)
+    (hab : a ≤ b) (hc : ContinuousOn W (Icc a b))
+    (ha : 0 ≤ W a)
+    (hd : ∀ t ∈ Ioo a b, HasDerivAt W (D t) t)
+    (hs : ∀ t ∈ Ioo a b, 1-W t ≤ D t) :
+    1-Real.exp (a-b) ≤ W b := by
+  let F : ℝ → ℝ := fun t => (1-W t)*Real.exp t
+  have hF : ContinuousOn F (Icc a b) :=
+    (continuousOn_const.sub hc).mul Real.continuous_exp.continuousOn
+  have hFd (t : ℝ) (ht : t ∈ Ioo a b) :
+      HasDerivAt F ((1-W t-D t)*Real.exp t) t := by
+    have hh := HasDerivAt.mul
+      (HasDerivAt.sub (hasDerivAt_const t (1 : ℝ)) (hd t ht))
+      (Real.hasDerivAt_exp t)
+    convert hh using 1 <;> first | rfl | ring
+  have hm : AntitoneOn F (Icc a b) := by
+    apply antitoneOn_of_deriv_nonpos (convex_Icc a b) hF
+    · intro t ht
+      rw [interior_Icc] at ht
+      exact (hFd t ht).differentiableAt.differentiableWithinAt
+    · intro t ht
+      rw [interior_Icc] at ht
+      rw [(hFd t ht).deriv]
+      exact mul_nonpos_of_nonpos_of_nonneg
+        (by linarith [hs t ht]) (Real.exp_pos t).le
+  have hh := hm (show a ∈ Icc a b from ⟨le_rfl,hab⟩)
+    (show b ∈ Icc a b from ⟨hab,le_rfl⟩) hab
+  change (1-W b)*Real.exp b ≤ (1-W a)*Real.exp a at hh
+  have hb : (1-W b)*Real.exp b ≤ Real.exp a :=
+    hh.trans (by nlinarith [Real.exp_pos a])
+  have hk := mul_le_mul_of_nonneg_right hb (Real.exp_pos (-b)).le
+  rw [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero,
+      mul_one, ← Real.exp_add] at hk
+  linarith
+end IsingMatching
