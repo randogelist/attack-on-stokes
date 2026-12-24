@@ -271,4 +271,36 @@ theorem PC31_LOCAL_AE_SUPPORT (R : ℕ)
       B ⊆ (bondEdges R : Set (BondVertex R × BondVertex R)) :=
   setBernoulli_ae_subset
 
+theorem PC31_RELABEL_SINGLETON_EQ (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) (B : Set (BondVertex R × BondVertex R)) :
+    ((setBernoulli (Set.univ : Set ↥(boxBondImage R)) p).map
+      (PC31_relabelImage R)) {B} =
+    setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p {B} := by
+  classical
+  by_cases hB : B ⊆ (bondEdges R : Set (BondVertex R × BondVertex R))
+  · obtain ⟨A, rfl⟩ := PC31_RELABEL_RANGE R B hB
+    rw [PC31_RELABEL_ATOM_MAP]
+    let T : Finset ↥(boxBondImage R) := A.toFinset
+    have hT : (T : Set ↥(boxBondImage R)) = A := by simp [T]
+    have h := PC31_RELABEL_ATOM_MASS R p T
+    rw [hT] at h
+    unfold Measure.real at h
+    exact (ENNReal.toReal_eq_toReal_iff'
+      (measure_ne_top _ _) (measure_ne_top _ _)).mp h
+  · have he : PC31_relabelImage R ⁻¹' {B} = ∅ := by
+      ext A
+      constructor
+      · intro h
+        change PC31_relabelImage R A = B at h
+        exact (hB (h ▸ PC31_RELABEL_SUBSET R A)).elim
+      · simp
+    rw [Measure.map_apply (PC31_RELABEL_IMAGE_MEASURABLE R)
+      (measurableSet_singleton _), he, measure_empty]
+    symm
+    apply Measure.mono_null _ (PC31_LOCAL_AE_SUPPORT R p)
+    intro C hC
+    change C = B at hC
+    subst C
+    exact hB
+
 end IsingMatching.PC31Physical
