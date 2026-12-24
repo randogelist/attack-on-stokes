@@ -360,7 +360,9 @@ theorem PC31_ORIENTED_OPEN_TRANSPORT (R : ℕ)
 theorem PC31_OPEN_ADJ_SYMM (ω : Configuration) (x y : Vertex) :
     OpenAdj ω x y → OpenAdj ω y x := by
   intro h
-  exact h.symm
+  rcases h with h | h
+  · exact Or.inr h
+  · exact Or.inl h
 
 theorem PC31_OPEN_ADJ_FORWARD (R : ℕ) (ω : Configuration)
     (A : Finset (BondVertex R × BondVertex R))
