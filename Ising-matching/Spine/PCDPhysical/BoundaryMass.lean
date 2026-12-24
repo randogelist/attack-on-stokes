@@ -213,4 +213,25 @@ theorem PC31_RELABEL_FINSET_COE (R : ℕ)
     exact ⟨PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩, ha,
       (PC31_BOND_IMAGE_EQUIV R).symm_apply_apply _⟩
 
+theorem PC31_RELABEL_ATOM_MASS (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) (A : Finset ↥(boxBondImage R)) :
+    (setBernoulli (Set.univ : Set ↥(boxBondImage R)) p).real
+      {(A : Set ↥(boxBondImage R))} =
+    (setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p).real
+      {PC31_relabelImage R (A : Set ↥(boxBondImage R))} := by
+  classical
+  have hs : PC31_relabelFinset R A ⊆ bondEdges R := by
+    intro e he
+    apply PC31_RELABEL_SUBSET R (A : Set ↥(boxBondImage R))
+    rw [← PC31_RELABEL_FINSET_COE]
+    exact he
+  rw [← PC31_RELABEL_FINSET_COE,
+    PCD_FINITE_SET_BERNOULLI_WEIGHT p (bondEdges R) (PC31_relabelFinset R A) hs,
+    PC31_RELABEL_CARD]
+  have hu : ((Finset.univ : Finset ↥(boxBondImage R)) :
+      Set ↥(boxBondImage R)) = Set.univ := by simp
+  rw [← hu, PCD_FINITE_SET_BERNOULLI_WEIGHT p Finset.univ A
+    (Finset.subset_univ A)]
+  simp [PCD_BOX_BOND_IMAGE_CARD]
+
 end IsingMatching.PC31Physical
