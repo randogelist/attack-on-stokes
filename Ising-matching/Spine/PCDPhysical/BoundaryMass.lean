@@ -303,4 +303,24 @@ theorem PC31_RELABEL_SINGLETON_EQ (R : ℕ)
     subst C
     exact hB
 
+theorem PC31_BERNOULLI_RELABEL (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) :
+    (setBernoulli (Set.univ : Set ↥(boxBondImage R)) p).map
+      (PC31_relabelImage R) =
+    setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p := by
+  classical
+  apply Measure.ext_of_singleton
+  intro B
+  exact PC31_RELABEL_SINGLETON_EQ R p B
+
+theorem PC31_LOCAL_RESTRICTION (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) : LocalRestrictionLaw R p := by
+  unfold LocalRestrictionLaw
+  rw [PC31_RESTRICTION_FACTOR, ← Measure.map_map
+    (PC31_RELABEL_IMAGE_MEASURABLE R)
+    (PCD_SET_RESTRICTION_MEASURABLE (boxBondImage R))]
+  unfold bondLaw
+  rw [PCD_SET_BERNOULLI_RESTRICT]
+  exact PC31_BERNOULLI_RELABEL R p
+
 end IsingMatching.PC31Physical
