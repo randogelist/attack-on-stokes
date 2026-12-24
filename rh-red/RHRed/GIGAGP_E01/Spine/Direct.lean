@@ -82,7 +82,7 @@ lemma Data.gp_direct {P} {D : Data P} {n nt : ℕ} {y : Fin n → D.rows} {δ V 
     have hk : (k : ℝ) ≤ D.rowDim := by exact_mod_cast hku
     have h0 := D.gpUnit_nonneg l
     simp only [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul, Nat.cast_ofNat, Nat.cast_mul]
-    grw [hk] <;> first | exact le_of_eq (by ring) | positivity) (fun _ ↦ le_rfl)
+    grw [hk] <;> first | exact le_of_eq (by simp only [Pi.mul_apply, Pi.ofNat_apply]; ring) | positivity) (fun _ ↦ le_rfl)
   simpa using (norm_inner_le_one _ _ ⟨j⟩
     (fun g ↦ by erw [D.classAut_eq_bot_of_le_chosenLevel (Subgroup.map_mono fun _ h ↦
     funext fun _ ↦ (h (.inl _) ⟨⟩).2) (by bound [D.card_Y_le .refl])]) a b :)

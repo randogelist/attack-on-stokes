@@ -156,9 +156,12 @@ theorem gp_certificate_finite {B nt : ℕ} (hB : B ≠ 0)
     change ‖((B : ℚ_[i.1.val]) : PadicAlgCl i.1.val)‖⁻¹ ≤ _
     rw [PadicAlgCl.norm_extends, Padic.norm_eq_zpow_neg_valuation ht, Padic.valuation_natCast,
       zpow_neg, zpow_natCast, inv_inv, Nat.factorization_def B i.1.property, exp_nat_mul, exp_log hp]
-  · change (∏ _j ∈ s, W) * (B : ℂ) = (1 : ℂ)
-    rw [Finset.prod_const, hs, pow_one]
-    exact inv_mul_cancel₀ hw
+  · calc
+      _ = (∏ _j ∈ s, W) * (B : ℂ) := by
+        apply congrArg (fun z : ℂ => z * (B : ℂ))
+        exact Finset.prod_congr rfl (fun _ _ => by simp only [RingEquiv.refl_apply])
+      _ = W * (B : ℂ) := by rw [Finset.prod_const, hs, pow_one]
+      _ = ((1 : ℤ) : ℂ) := by simpa only [Int.cast_one] using inv_mul_cancel₀ hw
   · intro p hp
     have hlp : 0 < log (p : ℝ) := log_pos (by exact_mod_cast hp.one_lt)
     simp only [hs, Nat.cast_one, one_mul, he p, mul_div_cancel_right₀ _ hlp.ne',
