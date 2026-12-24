@@ -257,3 +257,13 @@ Do not add proof placeholders. Final admission requires exact recursive assumpti
 ACTIVE STATUS: BX01–BX19 paper closed; 0 WX; A-tier certification incomplete.
 A-Tierability ready
 Remaining WX endpoints: 0
+
+REVISION — CRITICAL-PATH CUT (implementation organization only)
+C1 GP support: use J = all K containing center and disjoint from boundary. Prove marginal by exclusive sum and boundary exclusion; apply existing PC31_GP_UNIFORM_EXTRACTION, not unrestricted PC31_GP_CENTER_FLUX. For K in J, every lattice neighbor of K lies in box, hence finite flux equals full lattice flux after coordinate transport. This is the precise GP residual.
+C2 HVR: reuse exit support and component locality donors; establish disjoint-block gluing and translated one-arm bound; obtain eventual contraction and shift sequence if needed. Attach quadratic decay, not merely zero infimum (diagonal root convergence needs rate).
+C3 scalar/cut: attach GP positivity and HVR zero/decay to same lattice flux cut; prove cut in (0,1) or use existing endpoint-safe convergence receiver with endpoint cases explicitly checked. Do not assume nontriviality.
+C4 physical: prove restriction pushforward and finite path event transport; attach existing infinite event intersection and measure continuity. Then identify external Boolean law and positive parameter set.
+C5 capstone: import C1-C4 and selected root receiver; reconcile generic flux rename. Final certification and database admission separate.
+Parallel easy lane: scalar receivers, infimum properties, exact assumption/dependency audit of native-passed modules. Do not place these on HVR critical path unnecessarily.
+Evidence unchanged from previous revision; no new native check or admission. No new CX. Original BX01–19 paper register preserved.
+Remaining WX endpoints: 0
