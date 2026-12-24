@@ -26,7 +26,7 @@ PCD_BOND_ORDERED_MODEL is a no-extra-hypothesis statement for the explicit
 box definition. This is not a kernel receipt; its finite dependencies and
 the new source require CI.
 
-## Generalized G-function receiver
+## Optional generalized G-function receiver (not the primary goal)
 
 Use independent n,j in the rational FK polynomial
 
@@ -52,11 +52,9 @@ for homotopy on every real z (the actual branch is local, containing 0 and
 
 ## Exact scope and honest remaining obligations
 
-* Analytical: instantiate the generalized rational inverse function and
-  prove the endpoint equality, rational formal series, exponential
-  arithmetic bounds and differential-finite classification if asserting
-  full Siegel-G membership. The new bridge requires only the terminal
-  activity equality, not the classification or arbitrary real-z homotopy.
+* Optional G-function research: the inverse function and classification
+  are separate from physical critical-threshold attachment. They are not
+  required for the revised primary goal below.
 * Physical q=1: prove theta_external(p)=theta_box(p) for 0≤p≤1 with the
   actual infinite i.i.d. measure. On paper use continuity from above for
   decreasing one-arm events, their intersection equals the infinite
@@ -82,56 +80,50 @@ Opt-in Lake library PCDOrderedAttachment.
 **PASS**: [Leaner-03 r2 / run 51631886362](https://github.com/randogelist/test/actions/runs/51631886362), source `567d309321a3b47b56f94ba94df1d087ed96cf7e`, target `+Spine.PCDBondOrderedAttachment:leanArts`. Native logs show the requested module built and exit code 0. Scheduler commit `fa6f41e335d997e1023b6f1244b3aaa7c4f3fb2a`. The result verifies the stated model theorem, all-level root constructions and conditional receivers; it does not discharge the physical or inverse-branch inputs, nor assert a separate axiom audit.
 
 
-## Revised goal after native PASS
 
-The primary objective is now **an unconditional analytical attachment to
-the bond slice of the remote-interface adapter**, not evaluation of a
-candidate decimal and not the stronger diagonal convergence theorem.
+## Primary goal (corrected): analytical attachment to pc(3,1)
 
-The target is a concretely constructed two-index family of algebraic
-analytic inverse germs `Phi : ℕ → ℕ → ℂ → ℂ` such that, for the actual
-infinite cubic Bernoulli measure (not a supplied arbitrary function),
+**Do not target construction of a G-function or its classification.**
+The desired theorem is the equality of the concrete ordered FK analytical
+value with the actual physical cubic bond-percolation threshold:
 
-    inf_j sup_n p(Phi(n,j,1)) = externalBond(theta_Bernoulli_Z3),
-    p(v)=v/(1+v).
+    r_(n,j) = inf {p in [0,1] : 1/(j+2) ≤ W_(n+1)(p)},
+    PCD31   = inf_j sup_n r_(n,j),
+    PCD31   = pc(3,1).
 
-The real activity is the real part of the terminal complex value, which is
-proved equal to the selected positive real activity. This is the ordered
-model of the physical threshold, rather than a single G-function for the
-infinite limit.
+Here W_R is the exact finite Bernoulli connectivity observable already
+implemented in the Lean spine. The physical threshold is defined for the
+actual independent-bond infinite lattice measure; no numerical candidate
+or arbitrary percolation function is invented.
 
-### A-tier admission order (bond slice)
+### Current proof chain
 
-| ID | Obligation | Evidence / next action |
-|---|---|---|
-| A00 | All finite levels, ordered quantile, rational polynomial, positive simple root and terminal receiver | **PASS** on Leaner-03 r2: `PCD_BOND_ALL_LEVELS`, `PCD_BOND_ORDERED_RATIONAL_ROOT`, `PCD_BOND_ORDERED_SIMPLE_ROOT`, `PCD_BOND_ORDERED_MODEL`, `PCD_BOND_ORDERED_G_TERMINAL`, `PCD_BOND_ORDERED_G_REMOTE`. The latter two have their explicit hypotheses. |
-| A01 | Complexify the actual rational polynomial | Prove its complex evaluation is analytic, vanishes at the selected real activity, and has nonzero complex derivative there by compatibility of polynomial evaluation and derivative under the real-to-complex map. Reuse A00, not an arbitrary supplied analytic function. |
-| A02 | Construct the local inverse and rational anchor for each n,j | Use the current `BondSiegelInverseGerm` / `BondSiegelRationalAnalyticBranch` source. Discharge the local inverse identities and choose a disk and rational anchor so the homotopy is analytic on a disk containing 0 and 1. Do not assume a global homotopy. Current source endpoints require their own verification. |
-| A03 | Assemble the actual family and remove hterminal | From A01–A02, obtain `Phi n j 1 = (pcdBondOrderedActivity n j : ℂ)` for all n,j. Invoke `PCD_BOND_ORDERED_G_TERMINAL`. No physical input is needed for equality to the explicit ordered box value. |
-| P01 | Remove hphysical for the canonical infinite Bernoulli measure | Prove finite marginal equality, decreasing finite one-arm events, their intersection is the infinite-cluster event, and continuity of probability from above. Compose to get theta_Bernoulli_Z3(p) = inf_n W_(n+1)(p) on [0,1]. Invoke `PCD_BOND_ORDERED_G_REMOTE`. |
+1. **PASS**: `PCD_BOND_ALL_LEVELS` — exact finite-level quantile and
+   crossing equivalence for all independent n,j.
+2. **PASS**: `PCD_BOND_ORDERED_MODEL` — ordered threshold equals
+   `externalBond (pcdBoxInf pcdBondBoxes)`.
+3. **PASS conditional receiver**: `PCD_BOND_ORDERED_REMOTE` — whenever
+   the actual infinite one-arm function agrees with the infimum of finite
+   one-arm observables on [0,1], it proves the equality with the external
+   threshold.
+4. **OPEN — sole direct attachment obligation (P01)**: construct or import
+   the canonical cubic-lattice Bernoulli measure and prove
 
-A01–A03 are one analytical chain and P01 is one physical bridge. Both need
-verification to claim unconditional attachment of the analytic representation
-to the actual bond observable. For a strict Siegel-G *classification*
-claim, additionally formalize rational series coefficients, exponential
-arithmetic bounds and differential finiteness; those stronger results are
-not prerequisites of the ordered terminal receiver. No diagonal
-subcritical-rate estimate is in the new primary target.
+       ∀ p ∈ [0,1], theta_Z3(p) = inf_n W_(n+1)(p).
 
-### Ising slice follows after the bond spine
+   On paper this follows by identifying finite box events with finite
+   Bernoulli marginals, proving nesting of the one-arm events and that their
+   intersection is the infinite-cluster event, and applying continuity of
+   probability from above. Specify the actual external mathematical object
+   before asserting the equality; where no remote Lean declaration exists,
+   distinguish the local adapter from the upstream problem contract.
 
-For q=2 use the integer-FK donor finite probabilities, integer partition
-polynomials, wired boundary convention and the same two independent
-indices. Prove the finite q=2 regularity and rational simple-root
-properties, Edwards–Sokal identification of the plus-boundary spin
-observable, the infinite-volume correspondence, and the coupling transport
-K=-log(1-p)/2. Only then combine both physical slices with the existing
-`ExternalSliceMatches` adapter. Do not extrapolate the integer-q proof to
-general real q. The external repository's existing rational-enclosure task
-is a separate specification; an exact analytic representation does not by
-itself yield certified numerical bounds or an upstream accepted Lean proof.
+Upon P01, `PCD_BOND_ORDERED_REMOTE` yields the desired analytical
+attachment without a diagonal decay estimate, without a G-function, and
+without evaluating the threshold numerically. A proof of P01 for the real
+infinite measure is needed, not a definition of theta as the finite infimum.
+The q=2 Ising slice is a separate follow-on objective, not part of pc(3,1).
 
-**Development priority:** A01 → A02 → A03, then P01. Work on the actual
-polynomial and physical finite-box measure; leave the square-loop and GP4
-numerical approximants, diagonal sharpness, and external numerical
-submission out of this proof path.
+**CI scope:** verify P01 and its composition with the existing native-passed
+receiver on the assigned worker. The existing PASS covers the conditional
+receiver, not yet the unconditional physical attachment.
