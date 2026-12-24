@@ -91,3 +91,29 @@ theorem PC31_FINITE_FLUX_MONOTONE {E I : Type*} [DecidableEq E]
   exact (mul_le_mul_of_nonneg_left hs hp.1).trans
     (mul_le_mul_of_nonneg_right hpq hz)
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_BOX_INF_MONOTONE (W : ℕ → ℝ → ℝ)
+    (hn : ∀ n p, p ∈ Set.Icc (0 : ℝ) 1 → 0 ≤ W n p)
+    (hm : ∀ n, MonotoneOn (W n) (Set.Icc 0 1)) :
+    MonotoneOn (fun p => ⨅ n, W n p) (Set.Icc 0 1) := by
+  intro p hp q hq hpq
+  have hb : BddBelow (Set.range (fun n => W n p)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    exact hn n p hp
+  apply le_ciInf
+  intro n
+  exact (ciInf_le hb n).trans (hm n hp hq hpq)
+
+theorem PC31_BOX_INF_DOMINATION (W : ℕ → ℝ → ℝ)
+    (hn : ∀ n p, p ∈ Set.Icc (0 : ℝ) 1 → 0 ≤ W n p)
+    (n : ℕ) (p : ℝ) (hp : p ∈ Set.Icc 0 1) :
+    (⨅ k, W k p) ≤ W n p := by
+  apply ciInf_le
+  refine ⟨0, ?_⟩
+  rintro _ ⟨k, rfl⟩
+  exact hn k p hp
+
+end IsingMatching
