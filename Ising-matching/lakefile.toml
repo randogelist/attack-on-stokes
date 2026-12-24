@@ -14,3 +14,8 @@ roots = ["main", "Spine.OrderedRootCapstone", "Spine.BondAnalyticalBridge", "Spi
 [[lean_lib]]
 name = "IsingCriticality"
 roots = ["IsingCriticality.FinitePartition", "IsingCriticality.Identification"]
+
+# Optional PCD ordered analytical receiver; not a default target.
+[[lean_lib]]
+name = "PCDOrderedAttachment"
+roots = ["Spine.PCDBondOrderedAttachment"]

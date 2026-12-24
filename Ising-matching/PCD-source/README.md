@@ -94,3 +94,7 @@ finite certificates and infinite-volume identification.
 
 This source supply does not modify dependencies, register an active Lake
 target, run Lean or claim an unconditional result.
+
+## Current analytical attachment
+
+[PCD ordered remote PreLean](PCD_ORDERED_REMOTE_PRELEAN.md) bridges the recovered finite FK architecture to an independent volume/level construction and the existing remote bond receiver. It is an opt-in source target, not a fresh CI receipt.
