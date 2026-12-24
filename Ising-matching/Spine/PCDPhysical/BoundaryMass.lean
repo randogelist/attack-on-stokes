@@ -158,9 +158,14 @@ theorem PC31_RELABEL_INJECTIVE (R : ℕ) :
 theorem PC31_RELABEL_ATOM_PREIMAGE (R : ℕ)
     (A : Set ↥(boxBondImage R)) :
     PC31_relabelImage R ⁻¹' {PC31_relabelImage R A} = {A} := by
-  ext B
+  apply Set.ext
+  intro B
   change PC31_relabelImage R B = PC31_relabelImage R A ↔ B = A
-  exact ⟨PC31_RELABEL_INJECTIVE R, congrArg (PC31_relabelImage R)⟩
+  constructor
+  · intro h
+    exact PC31_RELABEL_INJECTIVE R h
+  · intro h
+    exact congrArg (PC31_relabelImage R) h
 
 theorem PC31_RELABEL_ATOM_MAP (R : ℕ)
     (p : Set.Icc (0 : ℝ) 1) (A : Set ↥(boxBondImage R)) :
