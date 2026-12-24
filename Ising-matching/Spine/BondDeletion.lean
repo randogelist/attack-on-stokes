@@ -160,3 +160,47 @@ theorem PC31_BERNOULLI_TRIPLE_FACTORIZATION
         (fun A => f (A ∩ U) * g (A ∩ V)) h p
     _ = _ := by rw [PC31_BERNOULLI_FACTORIZATION U V hUV]
 end IsingMatching
+
+
+namespace IsingMatching
+theorem PC31_EXPECTATION_ONE {E : Type*} [DecidableEq E]
+    (S : Finset E) (p : ℝ) :
+    bernoulliExpectation S (fun _ => 1) p = 1 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp [BERNOULLI_EXPECTATION_EMPTY]
+  | @insert e S he ih =>
+    rw [BERNOULLI_EXPECTATION_INSERT S e he]
+    change (1-p)*bernoulliExpectation S (fun _ => 1) p +
+      p*bernoulliExpectation S (fun _ => 1) p = 1
+    rw [ih]
+    ring
+
+theorem PC31_EXPECTATION_MARGINAL {E : Type*} [DecidableEq E]
+    (U S : Finset E) (hU : U ⊆ S) (f : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (fun A => f (A ∩ U)) p =
+      bernoulliExpectation U f p := by
+  classical
+  have hd : Disjoint U (S \ U) := Finset.disjoint_left.mpr (by
+    intro e he hf
+    exact (Finset.mem_sdiff.mp hf).2 he)
+  have heq : U ∪ (S \ U) = S := by
+    ext e
+    simp only [Finset.mem_union, Finset.mem_sdiff]
+    constructor
+    · rintro (he | he)
+      · exact hU he
+      · exact he.1
+    · intro he
+      by_cases hh : e ∈ U
+      · exact Or.inl hh
+      · exact Or.inr ⟨he, hh⟩
+  calc
+    _ = bernoulliExpectation (U ∪ (S \ U))
+        (fun A => f (A ∩ U) * (fun _ : Finset E => (1 : ℝ)) (A ∩ (S \ U))) p := by
+      rw [heq]
+      simp
+    _ = bernoulliExpectation U f p * bernoulliExpectation (S \ U) (fun _ => 1) p :=
+      PC31_BERNOULLI_FACTORIZATION U (S \ U) hd f (fun _ => 1) p
+    _ = _ := by rw [PC31_EXPECTATION_ONE, mul_one]
+end IsingMatching
