@@ -330,3 +330,25 @@ theorem PC31_CLUSTER_MARGINAL {E C : Type*} [DecidableEq E] [DecidableEq C]
   intro A hA
   exact PC31_CLUSTER_PARTITION_INDICATOR clusters (cluster A) (hcover A hA) P
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_BERNOULLI_LOCAL_FACTOR
+    {E : Type*} [DecidableEq E] (S U V : Finset E)
+    (hd : Disjoint U V) (hunion : U ∪ V = S)
+    (f g : Finset E → ℝ) (p : ℝ)
+    (hf : ∀ A ⊆ S, f A = f (A ∩ U))
+    (hg : ∀ A ⊆ S, g A = g (A ∩ V)) :
+    bernoulliExpectation S (fun A => f A * g A) p =
+      bernoulliExpectation U f p * bernoulliExpectation V g p := by
+  calc
+    _ = bernoulliExpectation S
+        (fun A => f (A ∩ U) * g (A ∩ V)) p := by
+      apply PC31_EXPECTATION_CONGR
+      intro A hA
+      rw [← hf A hA, ← hg A hA]
+    _ = _ := by
+      rw [← hunion]
+      exact PC31_BERNOULLI_FACTORIZATION U V hd f g p
+
+end IsingMatching
