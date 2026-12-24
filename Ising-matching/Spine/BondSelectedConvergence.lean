@@ -64,7 +64,7 @@ end IsingMatching
 
 namespace IsingMatching
 open scoped BigOperators
-noncomputable def pc31FiniteFlux {E I : Type*} [DecidableEq E]
+noncomputable def pc31GenericFiniteFlux {E I : Type*} [DecidableEq E]
     (S : Finset E) (J : Finset I) (f : I → Finset E → ℝ) (p : ℝ) : ℝ :=
   p * ∑ i ∈ J, bernoulliExpectation S (f i) p
 
@@ -72,9 +72,9 @@ theorem PC31_FINITE_FLUX_MONOTONE {E I : Type*} [DecidableEq E]
     (S : Finset E) (J : Finset I) (f : I → Finset E → ℝ)
     (hf : ∀ i ∈ J, Monotone (f i))
     (hn : ∀ i ∈ J, ∀ A ⊆ S, 0 ≤ f i A) :
-    MonotoneOn (pc31FiniteFlux S J f) (Set.Icc 0 1) := by
+    MonotoneOn (pc31GenericFiniteFlux S J f) (Set.Icc 0 1) := by
   intro p hp q hq hpq
-  unfold pc31FiniteFlux
+  unfold pc31GenericFiniteFlux
   have hs : (∑ i ∈ J, bernoulliExpectation S (f i) p) ≤
       ∑ i ∈ J, bernoulliExpectation S (f i) q := by
     apply Finset.sum_le_sum
