@@ -413,3 +413,37 @@ globs = [
   "PAdmissionOZIConditional.AdmissionCheck",
   "PAdmissionOZIConditional.Spine.+",
 ]
+
+# Scoped import of current Measureman donor modules for the Royal Court bridge.
+# Shares the existing NativeMathlib433 foundation.
+[[lean_lib]]
+name = "RoyalCourtMeasuremanDonors"
+srcDir = "../B-Tier-Lean-Tree-Mirror"
+roots = []
+globs = [
+  "BTierLeanTreeMirror.MMSM.Action",
+  "BTierLeanTreeMirror.MMSM.Common",
+  "BTierLeanTreeMirror.MMSM.PrefixTightness",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.CoverLogicCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.InducedCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.LimitCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MassExtensionCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureAECore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureMassCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.NormalizedMassCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.OuterConstructorCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.OuterNullCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.SeriesCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.ENNRealCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.MeasurableSetCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.SigmaPredicateCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.NullPredicateCore",
+]
