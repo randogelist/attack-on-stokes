@@ -111,8 +111,9 @@ theorem PC31_CONTRACTION_INF_ZERO (u : ℕ → ℝ) (L : ℕ) (c : ℝ)
   obtain ⟨N, hN⟩ := exists_nat_gt (K / (⨅ n, u n))
   have hN0 : 0 ≤ (N : ℝ) := by positivity
   have hmul := (div_lt_iff₀ hp).mp hN
+  have hmul' : K < (⨅ n, u n) * (N : ℝ) := by nlinarith [hmul]
   have hle := (ciInf_le hb N).trans (hdec N)
   have hh := (le_div_iff₀ (show 0 < ((N : ℝ)+1)^2 by positivity)).mp hle
   have hs : (N : ℝ) ≤ ((N : ℝ)+1)^2 := by nlinarith
-  exact (not_lt_of_ge (le_trans (mul_le_mul_of_nonneg_left hs hp.le) hh)) hmul
+  exact (not_lt_of_ge (le_trans (mul_le_mul_of_nonneg_left hs hp.le) hh)) hmul'
 end IsingMatching
