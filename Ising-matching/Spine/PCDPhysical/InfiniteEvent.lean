@@ -117,7 +117,7 @@ theorem PCD_FINITE_VERTEX_BOUND (A : Set Vertex) (hA : A.Finite) :
   have hb : Int.natAbs (x i) ≤ M := by
     change (fun xi : Vertex × Fin 3 => Int.natAbs (xi.1 xi.2)) (x,i) ≤
       T.sup (fun xi : Vertex × Fin 3 => Int.natAbs (xi.1 xi.2))
-    exact Finset.le_sup hmem
+    exact Finset.le_sup (f := fun xi : Vertex × Fin 3 => Int.natAbs (xi.1 xi.2)) hmem
   have hcast : ((x i).natAbs : ℤ) ≤ (M : ℤ) := by exact_mod_cast hb
   have hu : x i ≤ ((x i).natAbs : ℤ) := Int.le_natAbs
   have hl : -x i ≤ ((x i).natAbs : ℤ) := by
