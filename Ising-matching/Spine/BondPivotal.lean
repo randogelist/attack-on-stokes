@@ -212,3 +212,35 @@ theorem PC31_RELATION_PATH_TRANSPORT {V : Type*}
     exact ⟨hclosed _ _ ih.1 hyz, ih.2.tail (htransport _ _ ih.1 hyz)⟩
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_CROSSING_PRESERVED (R : ℕ)
+    (A A' : Finset (BondVertex R × BondVertex R))
+    (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
+    (hagree : A \ pc31InternalEdges R (pc31BoundaryCluster R A) =
+      A' \ pc31InternalEdges R (pc31BoundaryCluster R A))
+    (x y : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hy : y ∉ pc31BoundaryCluster R A) :
+    ¬ (openGraph R A').Adj x y := by
+  intro hxy
+  have hyx : (openGraph R A').Adj y x := hxy.symm
+  have ht := PC31_EXTERNAL_ADJ_TRANSPORT R A A'
+    (pc31BoundaryCluster R A) hA hA' hagree y x hy
+  exact PC31_CLUSTER_ADJ_CLOSED R A x y hx hy (ht.mpr hyx).symm
+
+theorem PC31_CLUSTER_REGION_PRESERVED (R : ℕ)
+    (A A' : Finset (BondVertex R × BondVertex R))
+    (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
+    (hagree : A \ pc31InternalEdges R (pc31BoundaryCluster R A) =
+      A' \ pc31InternalEdges R (pc31BoundaryCluster R A))
+    (x y : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hxy : (openGraph R A').Adj x y) :
+    y ∈ pc31BoundaryCluster R A := by
+  classical
+  by_contra hy
+  exact PC31_CLUSTER_CROSSING_PRESERVED R A A' hA hA' hagree x y hx hy hxy
+
+end IsingMatching
