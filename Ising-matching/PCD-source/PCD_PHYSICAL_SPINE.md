@@ -38,3 +38,7 @@ All new sources are PreLean until independently native-verified. The
 existing `Spine.PCDBondOrderedAttachment` target passed Leaner-03 r2
 (source 567d309, run 51631886362). That is not a receipt for these new
 modules or conditional admission. No unconditional closure is claimed.
+
+## Native conditional admission receipt
+
+**PASS — Leaner-03 r6**, source `297d332f3ae831d2bbea057c9d1e5b627e9d7ec5`, [run 51637711499](https://github.com/randogelist/test/actions/runs/51637711499), job 159612520494, target `+Spine.PCDPhysical.ConditionalAdmission:leanArts`, native exit 0. Scheduler and cache-inventory steps also passed. All seven modules compile at this pinned source. `PC31_CONDITIONAL_FORMAL_CLOSURE`, `PC31_CONDITIONAL_THETA`, and `PC31_CONDITIONAL_EXTERNAL_CLOSURE` are native-checked statements with `PC31PhysicalTransport` as their explicit premise. `LocalRestrictionLaw` and `LocalEventTransport` remain to be established for the unconditional attachment. There is no fresh standalone axiom audit in this receipt.
