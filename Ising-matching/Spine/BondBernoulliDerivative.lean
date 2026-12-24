@@ -39,7 +39,7 @@ theorem BERNOULLI_HAS_DERIV_NONNEG {E : Type*} [DecidableEq E]
         funext x
         exact BERNOULLI_EXPECTATION_INSERT S e he f x
       rw [heq]
-      convert HasDerivAt.add hl hr using 1 <;> simp [Pi.add_apply, Pi.mul_apply, id] <;> ring
+      convert HasDerivAt.add hl hr using 1 <;> first | rfl | (funext x; rfl) | (simp [id] <;> ring) | ring
 
 theorem BOND_INDICATOR_MONOTONE (R : ℕ) : Monotone (bondIndicator R) := by
   classical
@@ -92,7 +92,7 @@ theorem BOND_DERIVATIVE_POS (R : ℕ) (hR : 0 < R) (p : ℝ)
   have hd : HasDerivAt (bondW R)
       ((1-p)*df+p*dg+(bernoulliExpectation S g p-bernoulliExpectation S f p)) p := by
     rw [heq]
-    convert HasDerivAt.add hl hr using 1 <;> simp [Pi.add_apply, Pi.mul_apply, id] <;> ring
+    convert HasDerivAt.add hl hr using 1 <;> first | rfl | (funext x; rfl) | (simp [id] <;> ring) | ring
   rw [hd.deriv]
   exact add_pos_of_nonneg_of_pos (add_nonneg
     (mul_nonneg (sub_nonneg.mpr hpc.2) hdf) (mul_nonneg hpc.1 hdg)) (sub_pos.mpr hs)
