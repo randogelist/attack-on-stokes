@@ -244,3 +244,43 @@ theorem PC31_CLUSTER_REGION_PRESERVED (R : ℕ)
   exact PC31_CLUSTER_CROSSING_PRESERVED R A A' hA hA' hagree x y hx hy hxy
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_INTERNAL_INVARIANCE (R : ℕ)
+    (A A' : Finset (BondVertex R × BondVertex R))
+    (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
+    (hagree : A \ pc31InternalEdges R (pc31BoundaryCluster R A) =
+      A' \ pc31InternalEdges R (pc31BoundaryCluster R A)) :
+    pc31BoundaryCluster R A' = pc31BoundaryCluster R A := by
+  classical
+  ext x
+  constructor
+  · intro hx
+    by_contra hn
+    have hr : pc31BoundaryReachable R A x := by
+      by_contra hh
+      exact hn hh
+    obtain ⟨y, hy, hxy⟩ := hr
+    have ht := PC31_RELATION_PATH_TRANSPORT
+      (openGraph R A).Adj (openGraph R A').Adj
+      (fun z => z ∉ pc31BoundaryCluster R A)
+      (fun u v hu huv => fun hv =>
+        hu ((PC31_CLUSTER_ADJ_MEM_IFF R A u v huv).mpr hv))
+      (fun u v hu huv =>
+        (PC31_EXTERNAL_ADJ_TRANSPORT R A A'
+          (pc31BoundaryCluster R A) hA hA' hagree u v hu).mp huv)
+      hn (SimpleGraph.reachable_iff_reflTransGen.mp hxy)
+    exact hx ⟨y, hy, SimpleGraph.reachable_iff_reflTransGen.mpr ht.2⟩
+  · intro hx hr
+    obtain ⟨y, hy, hxy⟩ := hr
+    have ht := PC31_RELATION_PATH_TRANSPORT
+      (openGraph R A').Adj (openGraph R A').Adj
+      (fun z => z ∈ pc31BoundaryCluster R A)
+      (fun u v hu huv =>
+        PC31_CLUSTER_REGION_PRESERVED R A A' hA hA' hagree u v hu huv)
+      (fun _ _ _ huv => huv)
+      hx (SimpleGraph.reachable_iff_reflTransGen.mp hxy)
+    exact PC31_CLUSTER_DISJOINT_BOUNDARY R A y ht.1 hy
+
+end IsingMatching
