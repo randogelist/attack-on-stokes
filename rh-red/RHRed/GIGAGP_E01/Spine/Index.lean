@@ -92,7 +92,7 @@ theorem gp_balance_at {l : ℕ} {y : Fin l → D.rows} {δ : ℝ}
   obtain ⟨θ, o⟩ := exists_isFitFamily D
   obtain ⟨_, _, Z⟩ := D.volume_iota_eq_prod_liftVolume
   have hd := Data.heightLe_volume_rows hi hn I hV o
-  have h0 : 0 ≤ 2 * (_ + _ + _) + _ :=
+  have h0 : (0 : ℝ) ≤ 2 * (_ + _ + _) + _ :=
     (((hd.pow 2).mul (Data.gp_tight_volume_sq o)).mono le_rfl
       (by simp [field]; simp [(Z _).1])).nonneg
   apply sub_nonneg.mp

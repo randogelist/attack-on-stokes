@@ -48,20 +48,27 @@ end
 section
 open Finset LinearMap Real Submodule LevelPlaces.LevelForm
 
-lemma Data.gp_direct {P} {D : Data P} {n nt : ℕ} {y : Fin n → _} {δ V : ℝ}
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxSynthPendingDepth 3 in
+set_option diagnostics true in
+lemma Data.gp_direct {P} {D : Data P} {n nt : ℕ} {y : Fin n → D.rows} {δ V : ℝ}
     (i : LinearIndependent ℂ y) (hn : (1 - 4 / D.b ^ 2) * D.rowDim ≤ n)
     (I : D.GPIndexLe y nt δ) (hV : ∀ σ, covolumeSq (D.Θ 1 ∘ y) σ ≤ exp V)
     {θ} (o : D.GPFit θ) :
     GPEnvelope (V + D.rowDim * D.b)
       (fun p ↦ 2 * D.gpIndex nt p + 4 * (D.rowDim : ℝ) * D.m * D.m * D.t * D.gpUnit p)
       fun ι ↦ D.𝔷 (θ ι) / D.𝔷 (1 : D.MFoldTwist) := by
+  letI : NormedAddCommGroup (SubmoduleElem D.rows) := D.rows.normedAddCommGroup
+  letI : InnerProductSpace ℂ (SubmoduleElem D.rows) := Submodule.innerProductSpace D.rows
   obtain ⟨⟨he, HI⟩, γ, hγ, s⟩ := I, D.gp_crude_rows
   -- the basis: `z a` is the good part of the auxiliary form `ψ a`
   choose k z ψ J c using exists_extend_basis_of_span_eq_top i ((s ▸ span_image
     (D.goodProjTranslate 1)).trans (by simp [range_smul, NeZero.ne, Module.End.one_eq_id]; rfl))
   choose ψ hψ ez using ψ
   -- size and completion; the matrices of the index, extended by the scalar of the auxiliary forms
-  refine (gp_one_determinant (e := D.gpIndex nt) D.Θ (by simp) J (by simpa) (fun _ ↦ norm_map_det_gram_le fun σ ↦
+  refine (gp_one_determinant (θ := θ) (o := (1 : D.MFoldTwist))
+    (W := SubmoduleElem D.rows) (e := D.gpIndex nt) D.Θ (by simp) J (by simpa) (fun _ ↦ norm_map_det_gram_le fun σ ↦
     Sum.comp_elim .. ▸ covolumeSq_elim_le (ez · ▸ normSqAt_goodProjTranslate_le ((hψ _).2 σ))
     (hV σ)) (by simp) (GPEnvelope.local_only (hγ θ o)) (fun _ j ↦ (integralForms ⟨j⟩).carrier) k (fun ι j _ a _ b ↦ ?_)
     fun ι j ↦ (HI _ ⟨j⟩ _ (o.coprime ι)).imp' ((algebraMap ..).mapMatrix · |>.fromBlocks 0 0 ((γ (θ ι) /

@@ -89,7 +89,7 @@ theorem gp_certificate_arch {l B : ℕ} {y : Fin l → D.rows}
   obtain ⟨θ, o⟩ := exists_isFitFamily D
   obtain ⟨_, _, Z⟩ := D.volume_iota_eq_prod_liftVolume
   have hd := Data.heightLe_volume_rows hi hl hIX hV o
-  have h0 : 0 ≤ 2 * (_ + _ + _) + _ :=
+  have h0 : (0 : ℝ) ≤ 2 * (_ + _ + _) + _ :=
     (((hd.pow 2).mul (Data.gp_tight_volume_sq o)).mono le_rfl
       (by simp [field]; simp [(Z _).1])).nonneg
   unfold Data.mainHeight at h0 ⊢
@@ -130,10 +130,11 @@ theorem gp_certificate_finite {B nt : ℕ} (hB : B ≠ 0)
   have hw : (B : ℂ) ≠ 0 := by exact_mod_cast hB
   have hA : IsAlgebraic ℚ W := (isAlgebraic_natCast (R := ℚ) (A := ℂ) B).inv
   have hbot : ℚ⟮W⟯ = ⊥ :=
-    adjoin_simple_eq_bot_iff.mpr ((⊥ : IntermediateField ℚ ℂ).inv_mem (natCast_mem _ B))
+    adjoin_simple_eq_bot_iff.mpr ((⊥ : IntermediateField ℚ ℂ).inv_mem (IntermediateField.natCast_mem _ B))
   have hu (j : ℚ⟮W⟯ →ₐ[ℚ] ℂ) : j = ℚ⟮W⟯.val :=
     algHom_ext_of_eq_adjoin ℚ (hbot.trans (adjoin_empty ℚ ℂ).symm) (by simp)
   let s : Finset (ℚ⟮W⟯ →ₐ[ℚ] ℂ) := {ℚ⟮W⟯.val}
+  have hs : s.card = 1 := card_singleton _
   obtain ⟨κ, _, hκ, hT⟩ := gp_rounded_table D 1 nt
   have hu0 (p : ℕ) : 0 ≤ gpUnits D p := by unfold gpUnits; positivity
   have he (p : ℕ) : gpTableCost D nt p =
@@ -142,8 +143,8 @@ theorem gp_certificate_finite {B nt : ℕ} (hB : B ≠ 0)
     simp only [gpProjection, gpLoose, gpUnits, Data.gpIndex, Nat.cast_mul, Nat.cast_ofNat, mul_assoc]
   refine ⟨s, fun _ => RingEquiv.refl ℂ, κ,
     inv_ne_zero hw, hA, ?_, fun j => mem_singleton.mpr (hu j), fun j => by rw [hu j] <;> rfl,
-    by rw [show s.card = 1 from card_singleton _, hbot, IntermediateField.finrank_bot],
-    by simp [s], hB, by simp, ?_, hκ, ?_, ?_⟩
+    by rw [hs, hbot, IntermediateField.finrank_bot],
+    by rw [hs]; decide, hB, by simp, ?_, hκ, ?_, ?_⟩
   · intro i
     have hp : (0 : ℝ) < i.1.val := by exact_mod_cast i.1.property.pos
     rw [he]
@@ -155,11 +156,12 @@ theorem gp_certificate_finite {B nt : ℕ} (hB : B ≠ 0)
     change ‖((B : ℚ_[i.1.val]) : PadicAlgCl i.1.val)‖⁻¹ ≤ _
     rw [PadicAlgCl.norm_extends, Padic.norm_eq_zpow_neg_valuation ht, Padic.valuation_natCast,
       zpow_neg, zpow_natCast, inv_inv, Nat.factorization_def B i.1.property, exp_nat_mul, exp_log hp]
-  · rw [show s = {ℚ⟮W⟯.val} from rfl, prod_singleton, Int.cast_one]
+  · change (∏ _j ∈ s, W) * (B : ℂ) = (1 : ℂ)
+    rw [Finset.prod_const, hs, pow_one]
     exact inv_mul_cancel₀ hw
   · intro p hp
     have hlp : 0 < log (p : ℝ) := log_pos (by exact_mod_cast hp.one_lt)
-    simp only [s, card_singleton, Nat.cast_one, one_mul, he p, mul_div_cancel_right₀ _ hlp.ne',
+    simp only [hs, Nat.cast_one, one_mul, he p, mul_div_cancel_right₀ _ hlp.ne',
       Nat.floor_add_natCast (hu0 p), hT p, if_pos hp, hv p]
   · refine Nat.dvd_prod_pow_of_factorization_le hB (f := κ) fun p => ?_
     rw [hv, hT]
