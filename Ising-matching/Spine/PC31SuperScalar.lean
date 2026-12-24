@@ -39,3 +39,33 @@ theorem PC31_SUPER_SCALAR (W D : ℝ → ℝ) (a b : ℝ)
   rw [← sub_eq_add_neg a b] at hk
   linarith
 end IsingMatching
+
+namespace IsingMatching
+theorem PC31_SUPER_SCALAR_POS (W D : ℝ → ℝ) (a b : ℝ)
+    (hab : a < b) (hc : ContinuousOn W (Icc a b))
+    (ha : 0 ≤ W a)
+    (hd : ∀ t ∈ Ioo a b, HasDerivAt W (D t) t)
+    (hs : ∀ t ∈ Ioo a b, 1-W t ≤ D t) :
+    0 < W b := by
+  have hh := PC31_SUPER_SCALAR W D a b hab.le hc ha hd hs
+  have he : Real.exp (a-b) < 1 := by
+    rw [← Real.exp_zero]
+    exact Real.exp_lt_exp.mpr (sub_neg.mpr hab)
+  linarith
+
+theorem PC31_SUPER_SCALAR_UNIFORM (W D : ℕ → ℝ → ℝ) (a b : ℝ)
+    (hab : a < b)
+    (hc : ∀ n, ContinuousOn (W n) (Icc a b))
+    (ha : ∀ n, 0 ≤ W n a)
+    (hd : ∀ n t, t ∈ Ioo a b → HasDerivAt (W n) (D n t) t)
+    (hs : ∀ n t, t ∈ Ioo a b → 1-W n t ≤ D n t) :
+    ∃ c : ℝ, 0 < c ∧ ∀ n, c ≤ W n b := by
+  refine ⟨1-Real.exp (a-b), ?_, ?_⟩
+  · have he : Real.exp (a-b) < 1 := by
+      rw [← Real.exp_zero]
+      exact Real.exp_lt_exp.mpr (sub_neg.mpr hab)
+    linarith
+  · intro n
+    exact PC31_SUPER_SCALAR (W n) (D n) a b hab.le (hc n) (ha n) (hd n) (hs n)
+
+end IsingMatching
