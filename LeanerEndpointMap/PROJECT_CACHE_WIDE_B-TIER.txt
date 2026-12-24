@@ -541,3 +541,9 @@ CACHE_NAME Q18 07/4.33.0/vendored RHRedWeakPNT.uniformTheta
 CACHE_NAME Q19 07/4.33.0/vendored RHRedWeakPNT.exists_prime_dyadic
 CACHE_NAME Q20 07/4.33.0/vendored RHRedWeakPNT.exists_prime_modEq_one_log_mem
 SCAN_RESULT primary=20/20 history=0/0 bases=26 outputs=52820 pairs=48066 owner_records=12 skipped=0
+
+BX contract register — scoped native work checks
+BX-GPFIT: exists_gpFit_and_isFitFamily; same witness from D.exists_gpFit and gpFit_to_isFitFamily. Dependencies: prime budgets, intrinsic fit, height bound. Request project-cache-bx-gpfit-e02-f8988703f145.json; publication b58a690c58966c51317ec78e7cd50e7fc106a650. Native result UNKNOWN.
+BX-ZD01: cx_giga_gp_logResidual_eq_zero; CX_GIGA_GP supplies residual=1, log(1)=0. BX-ZD02: selectedRemainder_of_CX_zeroDefect; requires hbound for the supplied witness, substitutes log residual=0. Does not establish hbound. Request project-cache-bx-zero-defect-e02-f8988703f145.json; publication 2cf92dd44842240397d692a37ae31ba361603084. Native result UNKNOWN.
+Reconciled inspection totals: 296/350 name matches; 54 unconfirmed; not a WX count. No new kernel closure.
+Remaining WX endpoints: UNKNOWN
