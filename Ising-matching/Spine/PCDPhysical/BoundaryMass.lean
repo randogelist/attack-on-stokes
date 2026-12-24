@@ -323,4 +323,19 @@ theorem PC31_LOCAL_RESTRICTION (R : ℕ)
   rw [PCD_SET_BERNOULLI_RESTRICT]
   exact PC31_BERNOULLI_RELABEL R p
 
+theorem PC31_LOCAL_EVENT_MEM (R : ℕ)
+    (B : Set (BondVertex R × BondVertex R)) :
+    B ∈ localConnectedEvent R ↔
+      ∃ A : Finset (BondVertex R × BondVertex R),
+        A ⊆ bondEdges R ∧ boundaryConnected R A ∧
+          (A : Set (BondVertex R × BondVertex R)) = B := by
+  classical
+  simp only [localConnectedEvent, Set.mem_iUnion, Set.mem_singleton_iff,
+    connectedPatterns, Finset.mem_filter, Finset.mem_powerset]
+  constructor
+  · rintro ⟨A, ⟨hs,hc⟩, h⟩
+    exact ⟨A,hs,hc,h.symm⟩
+  · rintro ⟨A,hs,hc,h⟩
+    exact ⟨A,⟨hs,hc⟩,h.symm⟩
+
 end IsingMatching.PC31Physical
