@@ -436,4 +436,35 @@ theorem PC31_REACHABLE_FORWARD (R : ℕ) (ω : Configuration)
       PCD_BOX_SHIFT_IN_CUBE R c,
       (PC31_OPEN_ADJ_EQ R ω A hA b c).mp hbc⟩
 
+theorem PC31_REACHABLE_LIFT (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω)
+    (x : BondVertex R) (z : Vertex)
+    (h : Relation.ReflTransGen (Within R ω) (boxShift R x) z) :
+    ∃ y : BondVertex R, boxShift R y = z ∧
+      (openGraph R A).Reachable x y := by
+  induction h with
+  | refl => exact ⟨x, rfl, SimpleGraph.Reachable.refl _⟩
+  | @tail b c _ hbc ih =>
+    obtain ⟨y,hy,hr⟩ := ih
+    let w := boxUnshift R ⟨c,hbc.2.1⟩
+    have hw : boxShift R w = c := PCD_BOX_SHIFT_UNSHIFT R _
+    have ha : (openGraph R A).Adj y w := by
+      apply (PC31_OPEN_ADJ_EQ R ω A hA y w).mpr
+      rw [hy,hw]
+      exact hbc.2.2
+    refine ⟨w,hw,?_⟩
+    rw [SimpleGraph.reachable_iff_reflTransGen] at hr ⊢
+    exact hr.tail ha
+
+theorem PC31_REACHABLE_REVERSE (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω)
+    (x y : BondVertex R)
+    (h : Relation.ReflTransGen (Within R ω) (boxShift R x) (boxShift R y)) :
+    (openGraph R A).Reachable x y := by
+  obtain ⟨w,hw,hr⟩ := PC31_REACHABLE_LIFT R ω A hA x _ h
+  have he := PCD_BOX_SHIFT_INJECTIVE R hw
+  simpa only [he] using hr
+
 end IsingMatching.PC31Physical
