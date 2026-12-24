@@ -514,7 +514,8 @@ theorem PC31_LOCAL_PATTERN_EXISTS (R : ℕ) (ω : Configuration) :
 
 theorem PC31_LOCAL_EVENT_TRANSPORT (R : ℕ) : LocalEventTransport R := by
   unfold LocalEventTransport
-  ext ω
+  apply Set.ext
+  intro ω
   change ω ∈ oneArm R ↔ localRestriction R ω ∈ localConnectedEvent R
   rw [PC31_LOCAL_EVENT_MEM]
   constructor
