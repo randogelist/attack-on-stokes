@@ -40,3 +40,84 @@ theorem BERNOULLI_EXPECTATION_INSERT {E : Type*} [DecidableEq E]
     exact he (Finset.mem_powerset.mp hA (Finset.mem_insert_self _ _))
 
 end IsingMatching
+
+
+namespace IsingMatching
+open scoped BigOperators
+
+theorem PC31_EXPECTATION_CONGR {E : Type*} [DecidableEq E]
+    (S : Finset E) (f g : Finset E → ℝ) (p : ℝ)
+    (h : ∀ A ⊆ S, f A = g A) :
+    bernoulliExpectation S f p = bernoulliExpectation S g p := by
+  unfold bernoulliExpectation
+  apply Finset.sum_congr rfl
+  intro A hA
+  rw [h A (Finset.mem_powerset.mp hA)]
+
+theorem PC31_EXPECTATION_CONST_MUL {E : Type*} [DecidableEq E]
+    (S : Finset E) (f : Finset E → ℝ) (p c : ℝ) :
+    bernoulliExpectation S (fun A => c * f A) p =
+      c * bernoulliExpectation S f p := by
+  unfold bernoulliExpectation
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro A hA
+  ring
+
+theorem PC31_BERNOULLI_FACTORIZATION {E : Type*} [DecidableEq E]
+    (U V : Finset E) (h : Disjoint U V)
+    (f g : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation (U ∪ V)
+      (fun A => f (A ∩ U) * g (A ∩ V)) p =
+    bernoulliExpectation U f p * bernoulliExpectation V g p := by
+  classical
+  induction U using Finset.induction_on generalizing f with
+  | empty =>
+    simp only [Finset.empty_union, Finset.inter_empty, BERNOULLI_EXPECTATION_EMPTY]
+    rw [← PC31_EXPECTATION_CONST_MUL]
+    apply PC31_EXPECTATION_CONGR
+    intro A hA
+    rw [Finset.inter_eq_left.mpr hA]
+  | @insert e U he ih =>
+    have hUV : Disjoint U V := Finset.disjoint_left.mpr (by
+      intro a ha hv
+      exact (Finset.disjoint_left.mp h) (Finset.mem_insert_of_mem ha) hv)
+    have hev : e ∉ V := fun hv =>
+      (Finset.disjoint_left.mp h) (Finset.mem_insert_self _ _) hv
+    have heu : e ∉ U ∪ V := by simp [he, hev]
+    rw [Finset.insert_union, BERNOULLI_EXPECTATION_INSERT _ e heu,
+      BERNOULLI_EXPECTATION_INSERT U e he]
+    have hleft : bernoulliExpectation (U ∪ V)
+        (fun A => f (A ∩ insert e U) * g (A ∩ V)) p =
+        bernoulliExpectation (U ∪ V)
+          (fun A => f (A ∩ U) * g (A ∩ V)) p := by
+      apply PC31_EXPECTATION_CONGR
+      intro A hA
+      have hna : e ∉ A := fun ha => heu (hA ha)
+      have hi : A ∩ insert e U = A ∩ U := by
+        ext a
+        by_cases hae : a = e
+        · subst a
+          simp [hna]
+        · simp [hae]
+      rw [hi]
+    have hright : bernoulliExpectation (U ∪ V)
+        (fun A => f (insert e A ∩ insert e U) * g (insert e A ∩ V)) p =
+        bernoulliExpectation (U ∪ V)
+          (fun A => f (insert e (A ∩ U)) * g (A ∩ V)) p := by
+      apply PC31_EXPECTATION_CONGR
+      intro A hA
+      have hi : insert e A ∩ insert e U = insert e (A ∩ U) := by
+        ext a
+        by_cases hae : a = e <;> simp [hae]
+      have hj : insert e A ∩ V = A ∩ V := by
+        ext a
+        by_cases hae : a = e
+        · subst a
+          simp [hev]
+        · simp [hae]
+      rw [hi, hj]
+    rw [hleft, hright, ih hUV f, ih hUV (fun A => f (insert e A))]
+    ring
+
+end IsingMatching
