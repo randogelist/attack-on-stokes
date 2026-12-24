@@ -170,4 +170,47 @@ theorem PC31_RELABEL_ATOM_MAP (R : ℕ)
   rw [Measure.map_apply (PC31_RELABEL_IMAGE_MEASURABLE R)
     (measurableSet_singleton _), PC31_RELABEL_ATOM_PREIMAGE]
 
+/-- Finite configurations relabel by the inverse coordinate equivalence
+followed by the subtype embedding into local edge labels. -/
+noncomputable def PC31_relabelFinset (R : ℕ)
+    (A : Finset ↥(boxBondImage R)) :
+    Finset (BondVertex R × BondVertex R) :=
+  (A.map (PC31_BOND_IMAGE_EQUIV R).symm.toEmbedding).map
+    (Function.Embedding.subtype (fun e => e ∈ bondEdges R))
+
+theorem PC31_RELABEL_CARD (R : ℕ)
+    (A : Finset ↥(boxBondImage R)) :
+    (PC31_relabelFinset R A).card = A.card := by
+  simp [PC31_relabelFinset]
+
+theorem PC31_RELABEL_FINSET_COE (R : ℕ)
+    (A : Finset ↥(boxBondImage R)) :
+    (PC31_relabelFinset R A : Set (BondVertex R × BondVertex R)) =
+      PC31_relabelImage R (A : Set ↥(boxBondImage R)) := by
+  classical
+  ext e
+  constructor
+  · intro he
+    change e ∈ PC31_relabelFinset R A at he
+    unfold PC31_relabelFinset at he
+    obtain ⟨b,hb,hbe⟩ := Finset.mem_map.mp he
+    obtain ⟨a,ha,hab⟩ := Finset.mem_map.mp hb
+    change b.val = e at hbe
+    subst e
+    apply (PC31_RELABEL_MEM R _ b).2
+    change (PC31_BOND_IMAGE_EQUIV R b) ∈ A
+    change (PC31_BOND_IMAGE_EQUIV R).symm a = b at hab
+    rw [← hab, Equiv.apply_symm_apply]
+    exact ha
+  · intro he
+    obtain ⟨h,ha⟩ := (show ∃ h : e ∈ bondEdges R,
+      PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ (A : Set ↥(boxBondImage R)) from he)
+    change e ∈ PC31_relabelFinset R A
+    unfold PC31_relabelFinset
+    apply Finset.mem_map.mpr
+    refine ⟨⟨e,h⟩, ?_, rfl⟩
+    apply Finset.mem_map.mpr
+    exact ⟨PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩, ha,
+      (PC31_BOND_IMAGE_EQUIV R).symm_apply_apply _⟩
+
 end IsingMatching.PC31Physical
