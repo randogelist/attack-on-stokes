@@ -267,3 +267,16 @@ C5 capstone: import C1-C4 and selected root receiver; reconcile generic flux ren
 Parallel easy lane: scalar receivers, infimum properties, exact assumption/dependency audit of native-passed modules. Do not place these on HVR critical path unnecessarily.
 Evidence unchanged from previous revision; no new native check or admission. No new CX. Original BX01–19 paper register preserved.
 Remaining WX endpoints: 0
+
+REVISION — SPINE AND RECURSIVE BRIDGE REINDEX
+Preserve historical BX01–19 identities and paper status. New implementation parent IDs IB01–IB07 are aliases/groupings, not evidence promotions.
+IB01 Foundation [BX01–04,06]: finite graph, polynomial, Bernoulli and Russo suppliers; native work evidence partial; audit exact dependencies.
+IB02 GP [BX05,10–12]: (a) cluster locality/factorization and weighted differential native work PASS; (b) boundary-disjoint center-cluster marginal; (c) finite-to-lattice flux equality; (d) derivative normalization and scalar positivity attachment. Do not use unrestricted all-center-cluster positive flux premise.
+IB03 HVR [BX07–09]: (a) origin-component locality; (b) disjoint-block exit factorization; (c) translated one-arm comparison; (d) eventual radius contraction; (e) quantitative decay receiver. Reuse native exit/locality donors; reconcile exact signatures.
+IB04 Threshold [BX13–14]: (a) common lattice flux cut; (b) GP/HVR threshold equality; (c) nontriviality or explicit endpoint cases; (d) box infimum properties.
+IB05 Physical [BX15–17]: (a) finite bond embedding surjectivity; (b) restriction pushforward; (c) finite connectivity event transport; (d) nested event and continuity from above.
+IB06 External [BX19]: (a) Set/Bool measurable equivalence; (b) product law equality; (c) infinite event transport; (d) positive parameter set and threshold equality.
+IB07 Capstone [BX18 plus IB04–06]: selected-root quantitative bracket and external limit rewrite; unified imports; final certification.
+Spine lanes: GP=IB01->IB02; HVR=IB01->IB03; physical=IB05->IB06. GP/HVR join IB04. IB04 and IB06 join IB07. IB05 may proceed independently of GP/HVR. Scalar/infimum receivers and dependency audits are parallel easy work.
+Evidence: native work receipts previously recorded remain unchanged; no IB parent declared closed; no !=!; no database admission. Exact count of recursive Lean leaves UNKNOWN. No new CX, no theorem or project-goal change. Original active BX01–19 paper closed.
+Remaining WX endpoints: 0
