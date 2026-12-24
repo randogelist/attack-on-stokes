@@ -56,7 +56,7 @@ theorem cs05_degree_nonempty (K : Type u) [Field K] [Algebra K ℂ] [Countable K
     apply Prod.ext
     · apply Subtype.ext
       exact congrArg (fun z : P × DirichletLIndex => z.1.val) hab
-    · exact congrArg Prod.snd hab
+    · exact congrArg (fun z : P × DirichletLIndex => z.2) hab
   have hsub : AlgebraicIndependent K (rcFamily F T) := hAI.comp e he
   have hprod := cs05_index_product_card T hT
   have hi : Cardinal.aleph0 ≤ Cardinal.mk (T × DirichletLIndex) := by
