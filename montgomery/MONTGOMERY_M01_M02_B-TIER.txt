@@ -1,0 +1,2284 @@
+MONTGOMERY_MAXIMAL_PNT — M01 / M02' TWO-OBLIGATION REGISTER
+B-Tier | 2026-12-24 | attack-on-stokes / montgomery/
+Proposed standalone register: montgomery/MONTGOMERY_M01_M02_B-TIER.txt
+Status: PAPER REDUCTION; TWO OPEN MATHEMATICAL ROOTS; NEW LEAN PORT NOT RUN
+
+CURRENT PREFERRED PRECHAINS (Sections 20--28 supersede earlier choices):
+  Arithmetic: M01_FIRST_HIT_EXPONENT, exact dyadic integer residue /
+              modular counting equivalent; optional M01 pressure donor.
+  Analytical: M02_RIESZ_SECANT, equivalent square-LCM / sparse-mesh
+              sharp upper asymptotic; checked CX_PNT_Q_FOURTH -> RH receiver.
+  Capstone: both -> MONTGOMERY_MAXIMAL_PNT via positive smoothing and
+            cubic sign transfer. Both root estimates OPEN.
+  New Section 23: exact integrated-zero secant; Section 24: finite
+  binomial/Fejer collision and proved ellipsoid-strip truncation;
+  Section 25: cache/receiver check plan; Section 26: finite all-zero
+  secant; Section 27: exact integer coefficient certificate;
+  Section 28: final consolidated two-root prechain map.
+  Historical sections retained to preserve mathematical derivations,
+  alternative sufficient donors, original evidence and dependency scope.
+
+======================================================================
+00. EVIDENCE AND SCOPE
+======================================================================
+
+Target: ordinary Riemann zeta and the actual right-continuous Chebyshev
+function psi(x) = sum_{n<=x} Lambda(n). Not Montgomery pair correlation;
+not the graded AM128 theorem. No fixed conjectural hypothesis (including
+RH) is needed in the proposed two-root implication.
+
+Status keys:
+  OPEN   = genuinely unresolved sufficient mathematical input.
+  PAPER  = derivation established in this register on paper.
+  CLASS  = standard mathematical theorem, Lean port/reconnect to check.
+  SRC    = exact repository source found; no matching native receipt for
+           this new use. Files named _uncompiled are not promoted.
+  CACHE  = historical source-bound native evidence identified; exact
+           declaration/source pin and old hypotheses must be preserved.
+           It does not certify the new theorem or its current imports.
+
+No Lean/Lake/kernel run, CI request, publication or theorem-binary
+admission was performed for this register. The current source was read
+from randogelist/attack-on-stokes main; code-search snapshot identified
+2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9. Historical receipts are recorded
+at their own revisions below, not transferred to this snapshot.
+
+======================================================================
+01. FROZEN TARGET AND TWO OPEN ROOTS
+======================================================================
+
+E(t) = exp(-t/2)(psi(exp t)-exp t), t>=0; E(t)=0 for t<0.
+For H>=2 let gamma_j be distinct positive ordinates of actual nontrivial
+zeta zeros ON the critical line with gamma_j<=H; d_H counts distinct
+ordinates. Let m_j be analytic multiplicity.
+  w_j = 2 m_j / sqrt(1/4 + gamma_j^2)
+  A_H = sum_j w_j
+  S_H(t) = -sum_j w_j sin(gamma_j t).
+Under RH, Riemann-von Mangoldt + partial summation:
+  A_H = (log H)^2/(2*pi) + O(log H).
+
+[M01_ARITHMETIC] OPEN — INCOMPATIBLE THETA COSET GAP
+
+For every eta>0, arbitrarily large H with d_H>=1 satisfy, for
+L_H = exp(H^(1+eta)),
+  mu_H = min_{k in Z^d_H, sum_j k_j = 2 mod 4}
+         [sum_j k_j^2/(H w_j) + L_H^2 (sum_j k_j gamma_j)^2]
+       >= d_H + 1.
+
+Only the class 2 mod 4 of the actual zero-ordinate lattice is needed.
+No linear independence of all zeros is asserted or assumed. Cofinality
+for each arbitrarily small time slack is essential. Finite tests alone
+cannot prove this cofinal statement.
+
+[M02_ANALYTICAL] OPEN — COMPACT PRIME-ERROR WAVELET LAW (M02')
+
+Freeze K once and for all: convolution of the probability densities
+uniform on [-ell_j/2,ell_j/2], j>=1, with ell_j = j^(-2)/zeta(2).
+K is an even nonnegative probability density supported on [-1/2,1/2],
+with positive variance sigma_K^2 = sum_j ell_j^2/12, and
+|Khat(v)| <= C exp(-c sqrt(|v|)). This is the compact Gevrey kernel
+route in Li_108; use the normalized E-convolution below, NOT the
+center-normalized compact psi smoothing or bandlimited spline.
+
+  C_h(t) = integral_R K(u) E(t+u/h) du
+  D_h(t) = C_(2h)(t)-C_h(t).
+
+There exist C,B0>0 such that uniformly for all real B>=B0 and
+2<=h<=2 exp(B/2),
+  integral_{B-2}^{B+2} |D_h(t)|^4 dt
+    <= C (1+log B/h)^4 /
+       [h (log(2h))^6 (log(log(3h)))^4].
+
+M02' makes NO RH assumption. Same wavelet at fixed h proves RH;
+same wavelet at h>=log B proves the uniform explicit-formula tail.
+It is a sufficient donor stronger than a mere upper-envelope statement.
+Do not identify it with the older RH-conditional fixed fourth-moment
+provider, or assert it follows from the existing AHVRPNT fixed-test limit.
+
+[CAP_MONTGOMERY_M01_M02] PAPER:
+  M01_ARITHMETIC AND M02_ANALYTICAL
+  => limsup_{x->infty} (psi(x)-x)/(sqrt(x)(log log log x)^2) = 1/(2*pi)
+  AND liminf_{x->infty} (psi(x)-x)/(sqrt(x)(log log log x)^2) = -1/(2*pi).
+Both roots OPEN. This reduction is not an unconditional proof of either.
+
+======================================================================
+02. ARITHMETICAL CHAIN — A01 ... A09 (NEW MONTGOMERY IDS)
+======================================================================
+
+[M-A01] PAPER + CLASS PORT: actual finite packet / multiplicity
+  Distinct critical-line zeros with actual analytic order. No fake
+  zero table or independence. On RH, full positive-height weighted
+  occurrence count is the actual Riemann-von Mangoldt count.
+
+[M-A02] PAPER: Gaussian localizer.
+  z_j=H w_j, D=diag(z_j), gamma=(gamma_j), theta=-pi/2.
+  g_z(x)=sum_{n in Z} exp(-z(x-2*pi*n)^2/2).
+  g_z(x)=(2*pi*z)^(-1/2) sum_{k in Z} exp(-k^2/(2*z)) exp(i*k*x).
+  Q=D^(-1)+L_H^2 gamma gamma^T.
+  Theta_r(Q)=sum_{k:sum k_j=r mod 4} exp(-k^T Q k/2).
+  J=E_{t~N(0,L_H^2)} prod_j g_(z_j)(gamma_j*t-theta)
+    = [Theta_0(Q)-Theta_2(Q)] / [(2*pi)^(d_H/2) sqrt(det D)].
+  Odd classes cancel under k -> -k. J>0, no sign-free approximation.
+  Use absolute convergence of the Gaussian series for finite d_H.
+
+[M-A03] PAPER: positive dual.
+  a_n=theta*1+2*pi*n; C=L_H^(-2)+gamma^T D gamma.
+  Q^(-1)=D-D gamma gamma^T D/C.
+  J=(1+L_H^2 gamma^T D gamma)^(-1/2)
+     sum_{n in Z^d_H} exp(-a_n^T Q^(-1) a_n/2).
+  Explicit inhomogeneous lattice-point representation.
+
+[M-A04] PAPER: shortest incompatible coset receiver.
+  Lambda_0={k:sum k_j=0 mod4}; Lambda_2=Lambda_0+2e_1.
+  For 0<alpha<1, with mu_H from M01,
+    Theta_2(Q) <= exp(-(1-alpha)mu_H/2) Theta_2(alpha Q)
+               <= exp(-(1-alpha)mu_H/2) alpha^(-d_H/2) Theta_0(Q).
+  First inequality: shortest coset distance.
+  Second: Poisson summation, theta maximum at lattice point, and
+  scaling of the centered lattice. For mu_H>d_H, alpha=d_H/mu_H:
+    Theta_2/Theta_0 <= exp[-(mu_H-d_H-d_H log(mu_H/d_H))/2].
+  M01: mu_H>=d_H+1 -> Theta_0-Theta_2 >= c/d_H
+  (uniform positive c; Theta_0>=1). Only polynomial defect required.
+
+[M-A05] PAPER: optional finite mode cutoff / effective dimension.
+  Sum_{k^TQk>R^2} exp(-k^TQk/2)
+    <= exp(-R^2/4) prod_j sum_{n in Z} exp(-n^2/(4 H w_j)).
+  Log of product = O(H log H) by the actual zero count.
+  R^2=C H log H suffices for arbitrary reserve in exponential tail.
+  d_eff(s)=s E_{compatible Gibbs(sQ)}[k^TQk] in [0,d_H].
+  log(Theta_2/Theta_0) <= inf_{0<alpha<1}
+    ( integral_alpha^1 d_eff(s) ds/s - (1-alpha)mu_H )/2.
+  This optimization is a secondary donor. The frozen M01 is unchanged.
+
+[M-A06] PAPER: theta defect to phase concentration.
+  For z>=1, g_z(x)<=C exp(-z(1-cos x)).
+  For the frozen weights z_j=H w_j>=1 at sufficiently large H.
+  log normalization in A02=O(H log H) and d_H=O(H log H).
+  M01 implies J>=exp[-O(H log H)], hence
+    E_t exp[-H (A_H-S_H(t))] >= exp[-O(H log H)].
+  (theta=-pi/2 gives cos(gamma t+pi/2)=-sin(gamma t).)
+  More generally a theta difference >= exp[-o(H(log H)^2)] suffices.
+
+[M-A07] PAPER: Gaussian time localization.
+  Discard |t|<L_H^(1/2) and |t|>2 L_H sqrt(H A_H).
+  Total Gaussian probability O(L_H^(-1/2)+exp(-2 H A_H)) is
+  negligible against the lower expectation, for each fixed eta>0.
+  Integrand <=1, so a retained time has A_H-S_H(t)=O(log H)=o(A_H)
+  after RH yields sharp mass. If the time is negative replace t by |t|;
+  the sign may change. In either case
+    |S_H(t_H)|=(1-o(1)) A_H,
+    log log(t_H)=(1+eta+o(1)) log H,
+    t_H>0.
+
+[M-A08] PAPER: ordinary opposite-face transport.
+  1-sin(3 theta) = (1+sin theta)(1-2 sin theta)^2
+                  <=9(1+sin theta).
+  Replace theta by -theta for the other direction. Apply to the same
+  positive weights. One face at t_H gives the opposite face at 3 t_H.
+  log log(3 t_H) = log log(t_H)+o(1).
+
+[M-A09] PAPER: extend low-zero packet to cutoff log t_H.
+  For fixed eta>0, log(t_H)>H eventually. The difference costs at most
+  A_(log t_H)-A_H; the sharp zero mass formula gives the normalized
+  lower magnitude >= [2/(1+eta)^2 -1]/(2*pi)+o(1).
+  Let eta decrease to zero by choosing cofinal heights (diagonal).
+  Apply M02 tail to both faces. This gives both sharp extremal lower
+  inequalities. Use same H at triple time; the cost changes by o(scale).
+  No low-face statement has been promoted into the high-tail estimate.
+
+======================================================================
+03. ANALYTICAL CHAIN — B01 ... B09 (NEW MONTGOMERY IDS)
+======================================================================
+
+[M-B01] PAPER/classical port: compact kernel.
+  Fourier product Khat(v)=prod_{j>=1} sinc(v ell_j/2).
+  Infinite convolution exists as distribution of absolutely convergent
+  sum of independent bounded centered uniform variables. For
+  1<=j<=c sqrt(|v|) the sinc arguments have magnitude>=2, so those
+  factors <=1/2, all others <=1. Exponential square-root decay follows.
+  Fourier inversion supplies smooth probability density. Its support
+  and variance follow from the product construction. M(z)=integral
+  K(u)exp(z u) du entire; M(z)=1+sigma_K^2 z^2/2+O(z^4).
+
+[M-B02] PAPER + CLASS PORT: true prime-error Mellin/Laplace identity.
+  Initially Re s>1/2, set q=s+1/2:
+    F(s)=integral_0^infty E(t)e^(-s t)dt
+        =-zeta'(q)/(q zeta(q)) - 1/(q-1).
+  Standard von Mangoldt Dirichlet series, partial summation/integration.
+  Bilateral transform of D_h:
+    L D_h(s)=[M(s/(2h))-M(s/h)] F(s).
+  Extension E(t)=0 for t<0 is essential; bilateral convolution avoids
+  a missing boundary term. D_h vanishes far enough to the left.
+
+[M-B03] PAPER: M02' -> ordinary RH, no external RH hypothesis.
+  Fix any sufficiently large real h. M02' local fourth moment implies
+  at most polynomial-logarithmic local L1 growth by Holder, so bilateral
+  L D_h is holomorphic on Re s>0 (uniform on compact sub-halfplanes).
+  A zero rho with Re rho>1/2 causes an uncancelled pole of F at
+  s0=rho-1/2 !=0 (nontrivial zero, not the pole at q=1).
+  For large fixed h,
+    M(s0/(2h))-M(s0/h)= -3 sigma_K^2 s0^2/(8h^2)+O_s0(h^(-4)) !=0.
+  Meromorphic continuation of identity contradicts that pole.
+  Classical functional-equation symmetry now gives RH.
+  This is why the low-h factor in M02' was retained; do not remove it
+  and assume RH or obtain RH from a different project's claimed result.
+
+[M-B04] PAPER + CLASS PORT: under RH use actual explicit formula.
+  E(t)=Z(t)+exp(-t/2) a(t) at continuity points / almost everywhere;
+  Z=-sum_{rho=1/2+i gamma} exp(i gamma t)/rho, with actual multiplicity;
+  a(t)=-log(2*pi)-(1/2)log(1-exp(-2t)).
+  Unit-bin reciprocal masses O(log(2+|j|)/(1+|j|)), square summable.
+  Smooth local majorant and unit-bin Schur sums -> locally L2 convergence
+  and uniform translated unit-cell L2 tail O(log^2 T/T).
+  The RH bound E(t)=O((1+t)^2) and right-continuous psi are standard.
+  Convolution of the normalized E with compact K is legitimate. Avoid
+  applying the noncompact spline transform to off-line zeros before RH.
+
+[M-B05] PAPER: high-shell spectral truncation for the SAME compact kernel.
+  C_h(t) = -sum_rho [Khat(gamma/h)/rho] exp(i gamma t)
+           + O(exp(-B/2)) on local cells t~B, h>=2.
+  Difference D_h uses Khat(gamma/(2h))-Khat(gamma/h).
+  Truncate at T_h=C_N h (log(2h))^2 using exp(-c sqrt(|gamma|/h)).
+  By dyadic counting, sum of absolute omitted reciprocal coefficients
+  = O_N(h^(-N)), uniformly in t. Constants fixed for required N.
+  The resulting finite exponential sum is supported in [-T_h,T_h].
+  All shifts and differences refer to this actual prime-error wavelet;
+  do not replace it by the cubic spline packet without a transfer.
+
+[M-B06] PAPER: local bandlimited reproduction.
+  For a polynomial P with frequencies in [-T_h,T_h], choose a Schwartz
+  reproducing multiplier equal to 1 on [-1,1] and scale it by T_h.
+  Split convolution inside [B-2,B+2] and outside, use Holder and decay.
+  sup_{|t-B|<=1}|D_h(t)|
+     <= C (T_h integral_{B-2}^{B+2}|D_h|^4)^(1/4)
+        + O(h^(-2) + T_h^(1/4) exp(-B/2))
+  (increase truncation N to absorb amplified errors).
+  On h>=H=log B, M02' -> sup <= C/[log(2h) log(log(3h))]
+  plus summable errors.
+
+[M-B07] PAPER: Dini sum and exact telescoping.
+  h_j=2^j H. Choose least J with h_J>=exp(B/2), so
+  h_J<2 exp(B/2). Sum j<J:
+    C_(h_J)(t)=C_H(t)+sum_j D_(h_j)(t).
+  sum 1/[log h_j log log h_j] = O(log log B)
+    = o((log log B)^2).
+  T_h^(1/4) exp(-B/2) sums to o(1) even at the terminal scale.
+
+[M-B08] PAPER: smooth low -> sharp low and terminal two-sided sandwich.
+  K even, compact: 1-Khat(v)=O(v^2) for |v|<=1.
+  sum_{gamma<=H} m_gamma gamma/H^2 = O(log H);
+  sum_{gamma>H} m_gamma/|rho| * exp(-c sqrt(gamma/H))=O(log H).
+  Replacing exact reciprocal-zero coefficients by the chosen sine
+  weights incurs only O(1), from sum m_gamma/gamma^2<infty.
+  Therefore C_H(t)-S_H(t)=O(log H) uniformly on the local cell.
+  At h_J, use compact support and shift t by +/-1/h_J. Monotonicity
+  of psi and RH polynomial E bound give upper/lower interpolation
+  with O(1) error since exp(B/2)/h_J<=1, including prime jumps.
+  Low packet change on these shifts is o(1) (derivative O(H log H)).
+  No smoothing ambiguity at jumps or unbounded tails.
+
+[M-B09] PAPER: uniform tail.
+  For t in local blocks, E(t)-S_(log B)(t)
+    = O(log log B)+o((log log B)^2).
+  Cover Y<=t<=2Y with local centers B comparable to Y; the difference
+  between log B and log Y in the cutoff costs O(log log Y) by RvM
+  (or use A_H main term with bounded log ratio).
+  Therefore
+    sup_{Y<=t<=2Y}|E(t)-S_(log Y)(t)|=o((log log Y)^2).
+  In particular limsup |E(t)|/(log log t)^2 <= 1/(2*pi).
+  M-A09 supplies the two reverse extremal inequalities.
+
+======================================================================
+04. INSPECTED HISTORICAL COMPILED SOURCE / LEAN CACHE DONORS
+======================================================================
+
+C01 — AHVRPNT release v12, imported reduction native evidence [CACHE]
+Package: LeanCutout/CompilePackets/AHVRPNT
+Release source: LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src
+Selectors: +AHVRPNTChecks.A01 ... +AHVRPNTChecks.A36.
+Evidence: LeanCutout/CompilePackets/AHVRPNT/reductions/evidence/README.md
+  reduction project 2174a7c0c4ade772339295ce0b792a1139e34386;
+  original Stokes export 4a8238de0ea6ab5808a249b7f8286ccd906f99a9;
+  Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+  README records original/reduced public declarations and axiom lists:
+  all 36 release declarations + PriorityBase: propext, Classical.choice,
+  Quot.sound. Native replay recorded 59-module A01 and release aggregate.
+  See endpoint-axioms.tsv and native-replays.tsv. This is historical
+  reduced-export evidence, not a new check of this consumer revision.
+  endpoints.json's source-index verification flag is STATIC_ONLY.
+
+Selected EXACT declarations (all IDs below are AHVRPNT selector IDs,
+not the new M-Axx/M-Bxx mathematical nodes):
+  A04 AHVR.PrimeReconstruction.primeSum_by_parts
+      AHVRPrimeArithmetic.lean: finite Abel identity.
+      Reuse B02 partial summation after q=1 and actual Lambda adapter.
+  A06 AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin
+      AHVRPrimeMellin.lean: finite Mellin identity, X>=1, Re(s)>0 and
+      integrability; not the bilateral wavelet Laplace transform.
+      Reuse B02 finite identity support; the limit/analyticity is new.
+  A15 AHVR.PrimeReconstruction.poissonIdentity_of_characterWitness
+      AHVRPrimeIdentification.lean: requires CharacterWitness.
+      One-particle Poisson identity; optional spectral carrier.
+  A16 AHVR.PrimeReconstruction.multiplicity_eq_spectral_fiber
+      Same file: CharacterWitness -> multiplicity equals occurrence
+      fiber sum. Use A01 only with actual principal specialization.
+  A17 AHVR.PrimeReconstruction.spectrumStatistic_eq_zeroStatistic
+      Same file: CharacterWitness and f:C_c(R,R); fixed compact test.
+      Does NOT provide moving fourth-moment law.
+  A18 AHVR.PrimeReconstruction.poisson_spectrum_weak_limit
+      AHVRPrimeSpectral.lean: fixed-test weak limit; not uniform Dini.
+  A19 AHVR.PrimeReconstruction.zeroStatistic_from_logDerivative
+      AHVRPrimeResponse.lean: source-side log derivative receiver.
+  A24 AHVR.PrimeReconstruction.hasSum_primePowerMoment
+  A26 AHVR.PrimeReconstruction.eulerGerm_iteratedDeriv_eq_primePowerMoment
+      AHVRPrimeMoments.lean: convergent prime-power/germ moments.
+      Can support coefficient identities, not M01 or M02'.
+  A30 AHVR.PrimeReconstruction.dyadic_zero_reciprocal_bound
+      AHVRPrimeZeroSum.lean: finite Z, z, multiplicities, critical-line
+      condition and dyadic count hypotheses -> coarse O(K*(L+K)) mass.
+      Reuse B04-B05 / coarse support. Not sharp coefficient 1/(2*pi).
+  A31 AHVR.PrimeReconstruction.rawCharacterEstimate_of_truncatedExplicitFormula
+      AHVRPrimeExplicitFormula.lean: textbook GRH + truncated explicit
+      formula + reciprocal-zero bound -> RawCharacterEstimate.
+      Conditional receiver; cannot supply B03 RH.
+  A32 AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula_and_zeroCounts
+      Same file: AHVR, primitive chi, actual formula and count, fixed
+      f:C_c(R,R); not an explicit-formula proof or uniform moving test.
+  A34 AHVR.PrimeReconstruction.lFunction_order_eq_multiplicity
+      AHVRPrimeOrderTransfer.lean: multiplicity/analytic order bridge.
+      Additional source-bound recorded selector E01 run 48947914024,
+      job 150548081753, consumer 2d7daa20aabfb89b618fd04e6f6fdd90ffe02723,
+      identified in rh-red/m40/GRH-RR-M40-B-Tier.md.
+  A35 AHVR.PrimeReconstruction.characterDyadicZeroCount_of_ahvr
+      AHVRPrimeCount.lean: ArithmeticHilbertVectorResolvent and primitive
+      character -> CharacterDyadicZeroCount; preserve premises.
+  A36 AHVR.zeroCountingMeasure_from_primePowers_of_explicitFormula
+      Same file: AHVR and primitive chi and TruncatedCharacterExplicitFormula
+      -> fixed compact test limit (A35 count internally). No uniform Dini.
+
+C02 — AHVR spectral carrier and xi count reconnect [SRC / CACHE AREA]
+  LeanCutout/Library/AHVR-4330-v6/file_0000000074588243b694003a9dc7fac8-v1/
+  project/src/AHVRBuild.lean: CharacterWitness, maximalMultiplication,
+    diagonalResolvent, resolventGram, principal_character_ahvr (historical
+    source; individual original witness-level audit not recovered here).
+  HVR resolvent source:
+    LeanCutout/Hilber-Vector-Resolvent-Theory/
+    29249c8ff158e97b20475320323206a29626e3b5/
+    RiemannHypothesis/Xi/EntireXiMellinGrowth.lean
+    entireXiPullbackThetaDyadicBoundaryGrowthData.toDyadicCumulativeCountData.
+    RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean:
+      canonicalPositiveHeightOccurrenceEquivZetaOccurrence
+      canonicalPositiveHeightOccurrenceCount_eq_zetaWeightedZeroCount
+      canonicalPositiveHeightOccurrenceSet_finite.
+  These exact source names and connections are indexed in
+  WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md; Montgomery reconnect is SRC.
+  Coarse dyadic count does not itself yield sharp RvM main term or all
+  unit interval counts. BacklundCanonicalDivisor explicitly leaves
+  genuine quantitative RvM theorem external. CLASS port for actual
+  N(T)=T/(2*pi)log(T/(2*pi))-T/(2*pi)+O(log T) is needed; standard theorem,
+  not a new open research premise. Check exact multiplicity conventions.
+
+C03 — Historical Montgomery compatibility receivers [CACHE, old scope]
+  Package: Montgomery_theorem_package, +MontgomeryTheoremPackage:leanArts.
+  README confirms historical Leaner-e-01 source-bound AX/WX work checks;
+  exact old terminal receipt not recovered in this inspection. Do not
+  present a current native PASS for any optimized WA07 module.
+  MontgomeryTheoremPackage/Spine/AXWXReceiver.lean:
+    MontgomeryTheoremPackage.montgomery_wx_to_wa_chain
+    MontgomeryTheoremPackage.montgomery_ax_wx_chain
+    MontgomeryTheoremPackage.MONTGOMERY_AX_WX_CONDITIONAL_CLOSURE
+    MontgomeryTheoremPackage.MONTGOMERY_MAXIMAL_PNT (Receiver.lean)
+  Historical capstone consumes AHVRPNT, RH, boundary, positive and
+  negative recurrence through explicit input bundle/WA/WX interfaces.
+  It is generic in PrimeCountingProfile. Can reuse abstract final
+  receiver if exact actual psi, normalizer, limsup/liminf and any input
+  fields are identified. Do not import AHVRPNT as a new extra hypothesis
+  in this capstone: either discharge it with a genuinely compatible
+  theorem or use a direct elementary receiver for the exposed bounds.
+  The optimized source facade WA07_MONTGOMERY_CANONICAL_DIAGONAL.Holds
+  and ACTUAL_MONTGOMERY_MAXIMAL_PNT are SRC only (not these old checks).
+
+C04 — RHRed / QQRH source-bound zero-line support [CACHE, OPTIONAL]
+  rh-red/B-Tier.txt reports the 9e9551f322ffc24138d3d458af57753178f76e63
+  source-bound e02 run 50567720109 (+RHRed:leanArts, Lean 4.33.0):
+    RHRed.Box.cap, RHRed.Box.error_budget, RHRed.Box.deficit_envelope,
+    RHRed.Box.integral_wave_le, RHRed.Box.bounded_mass,
+    RHRed.primeSquareLower, RHRed.viaPrimeSquares,
+    RHRed.fromPrimeSquaresDirect.
+  The register records standard-three axiom reports at that revision;
+  not newly audited here. qqrh-part-b/README.md expressly notes that
+  reflectCap and the budget use the upstream cap; this is no independent
+  Montgomery proof. Do not treat source claims as establishing the
+  actual unsolved mathematical theorem. B03 does not depend on these
+  results. They may help reconnect exact formula / local bounds only
+  after scope, statements, and dependencies have been checked.
+
+C05 — M149 standalone Leaner-03 [CACHE, OPTIONAL CROSS-CHECK]
+  rh-red/m149/leaner-03/README.md and evidence/Conclusion.txt,
+  evidence/CheckProof.txt: incremental standalone source-bound check
+  23 Dec 2026, 32 proof files + separate dependency checker.
+    M149.blank_iff_grh : (not Halts blank) <-> DirichletLZerosOnLine
+    M149.blank_never_halts : forall k, (run k blank).q != 149
+    M149.Anchored.grid_of_grh; M149.dirichlet_of_nonhalting.
+  Equivalence uses additional native_decide trust for 20,041 bounded
+  comparisons. Separate nonhalting proof depends on imported compact
+  GRH. No scheduler receipt for this direct build; no final certification.
+  GRH->ordinary RH is a potential optional route; does NOT provide
+  linear-form separation of zero ordinates, weighted theta gap,
+  or compact wavelet law. Do not identify M01 with M149 nonhalting.
+  B03 and the capstone do not depend on M149.
+
+======================================================================
+05. EXACT MONTGOMERY SOURCE PORTS / NEW LEAN ENDPOINT PLAN
+======================================================================
+
+Core directory:
+  Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/
+  WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/
+
+Existing prepared files and role (SRC, not native pass):
+  ActualZetaPackets_uncompiled.lean: actual zeros and multiplicities.
+  BandlimitedWavelet_uncompiled.lean:
+    upperFourthWaveletPacket, upperFourthGroupedCoefficientIdentity,
+    bandlimitedWaveletProfileFacts. Actual cubic spline multiplier,
+    NOT the compact kernel of M02'. Secondary spectral comparison.
+  ZeroCountSquareMass_uncompiled.lean; RHPairCorrelationSquareMass_uncompiled.lean:
+    coarse and RH multiplicity-aware second-moment support only.
+  HighShellPairSumEnergy_uncompiled.lean;
+  HighShellExactDiniFunctional_uncompiled.lean:
+    signed pair-energy and Dini threshold, compatible alternative donors.
+  PhaseDefects_uncompiled.lean; RelationLattice_uncompiled.lean:
+    finite phase and lattice definitions, basis for M-A02--M-A08.
+  UPPER_DINI_THRESHOLD.md: classical/local reproduction Dini receiver.
+  RH_PAIR_CORRELATION_SQUARE_MASS.md: coarse-square-mass refinement.
+  WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md: xi count reconnect proposal.
+
+Older paper sources:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+    MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_100--Li_104)
+    MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_105--Li_109)
+    MONTGOMERY_MAXIMAL_PNT.md (Li_79--Li_83).
+  RH is explicitly assumed for older spectral estimates; the
+  fourth-moment donor is open. The compact Gevrey kernel and local
+  reproduction are theoremic tools. New B03 supplies RH from M02' itself.
+  montgomery/README.md, B-Tier.txt, ENDPOINTS.json:
+    existing ordinary WA07/graded architecture, not this new two-root
+    capstone; preserve the frozen existing main goal.
+
+Proposed declaration names (NEW, not found as compiled endpoints):
+  MONT.M01.holds
+  MONT.M02.holds
+  MONT.CompactKernel.exponentialSqrtFourierDecay
+  MONT.PrimeError.bilateralMellin
+  MONT.PrimeError.waveletLaplace
+  MONT.M02.impliesRH
+  MONT.ZeroMass.sharp_asymptotic
+  MONT.CompactWavelet.finiteApprox
+  MONT.CompactWavelet.localReproduction
+  MONT.CompactWavelet.diniTail
+  MONT.CompactWavelet.terminalSandwich
+  MONT.M02.impliesUniformTail
+  MONT.QuarterTheta.poissonIdentity
+  MONT.QuarterTheta.positiveDual
+  MONT.QuarterTheta.cosetRatioUpper
+  MONT.QuarterTheta.dimensionGap
+  MONT.QuarterTheta.localizedFace
+  MONT.QuarterTheta.cubicTransfer
+  MONT.M01.recurrence
+  MONT.actualMontgomery_of_M01_M02
+
+Dependency DAG:
+  compact kernel + prime Mellin identity + M02 -> RH
+  RH + classical RvM + actual explicit formula + M02 -> uniform tail
+  actual zero occurrence + classical theta/lattice + M01 -> finite faces
+  uniform tail + finite faces + sharp zero mass + cubic -> capstone.
+
+Only M01 and M02 may appear as genuine unresolved mathematical inputs.
+Classical RvM, real/complex Fourier & Mellin, explicit formula and
+Poisson summation are theorem ports, not new conjectural assumptions.
+Do not silently package them as unproved fields or custom axioms.
+Final Lean statement must use actual riemannZeta, actual psi and
+standard mathematical limit types, not an arbitrary PrimeCountingProfile
+with the desired conclusion already placed in fields.
+
+======================================================================
+06. SECONDARY ANALYTICAL ATTACHMENT — AHVR TENSOR CROSS-RESOLVENT
+======================================================================
+
+For a finite actual spectral wavelet D_h(t)=<u,e^(itT)v>, coefficients
+preserve analytic multiplicities and +/- frequencies.
+T2=T tensor I+I tensor T; U=u tensor u; V=v tensor v.
+  D_h(t)^2=<U,e^(itT2)V>.
+For a>0, P_a(x)=a/[pi(a^2+x^2)], exact centered cross-resolvent:
+  R_(a,B,h)(x)=<U,P_a(T2-x)e^(i B T2)V>.
+  integral |R|^2 dx=(1/(2*pi)) integral exp(-2a|u|)|D_h(B+u)|^4 du.
+The finite spectral packet and actual coefficients must match the
+receiver. The signed two-vector pairing is essential; a positive
+one-vector trace does not automatically transfer center phases.
+For the compact M02' wavelet, apply to the B05 truncated packet after RH.
+For the bandlimited spline packet the identity applies directly, but
+that packet differs from the frozen M02' compact wavelet. Do not
+assume the two bounds equivalent. The AHVR one-particle Poisson limit
+does not estimate the uniform two-particle cross-resolvent.
+This optional route does not discharge M02' or B03.
+
+======================================================================
+07. VERIFICATION ORDER / NEXT ACTION
+======================================================================
+
+1. Reuse historical AHVR reduced cache selectors A04,A06,A15,A16,A17,
+   A30,A31,A34,A35,A36 with exact pinned Mathlib/toolchain. Check actual
+   owner signatures and axiom reports, not merely names. Reuse narrow
+   source imports from the donor package when compatible.
+2. Recover the exact classical RvM theorem port, true explicit formula,
+   normalized prime-error and functional-equation adapter; check this
+   does not import the conclusion as an axiom.
+3. Build finite kernel/Mellin, then theta/coset receivers as new actual
+   source modules, parameterized only where mathematical proof requires.
+4. Compose M02' -> RH -> tail and M01 -> recurrence, then actual capstone.
+5. Native work check exact target, source/worker/toolchain, print axiom
+   sets, review dependency graph and preserve receipts. No sorry/admit,
+   no placeholders in theorem bodies, no M01 or M02 custom axioms.
+   These roots remain theorem premises until supplied.
+6. Do not claim closure of the two OPEN roots, or A-Tier status, from
+   a conditional receiver passing. No authorization for a CI run or
+   repository publication was inferred merely from this mapping request.
+
+FINAL CLASSIFICATION:
+  Two mathematical obligations: M01_ARITHMETIC, M02_ANALYTICAL.
+  All other links classical/theoremic on paper, with narrower compiled
+  donor interfaces and explicit new Lean formalization work.
+  Montgomery maximal PNT remains OPEN.
+
+
+
+======================================================================
+08. DEVELOPMENT ROUND 1 — FINITE PRIME WINDOW / CENTER NORMALIZATION
+======================================================================
+
+2026-12-24 | PAPER REFINEMENT | M01 unchanged.
+No third mathematical root is introduced. This section develops an
+equivalent form of M02' and a concrete, stronger additive-moment donor.
+No new Lean or CI run was performed.
+
+[M-B10] PAPER — exact center normalization.
+Keep the same frozen compact kernel K from Section 01. Define
+  C^c_h(t) = exp(-t/2) integral K(u)
+              [psi(exp(t+u/h))-exp(t+u/h)] du
+  D^c_h(t) = C^c_(2h)(t)-C^c_h(t).
+For t>=1 this equals the weighted convolution
+  C^c_h(t)=integral K(u)exp(u/(2h)) E(t+u/h)du.
+For all t define the latter with E extended by zero at negative times.
+It agrees with the actual prime expression on every relevant large cell.
+This convention makes the bilateral Laplace transform exact.
+
+Let F_K(v)=integral_{-infty}^v K(u)du, W(v)=F_K(v)-F_K(2v).
+Even K implies W is odd, compactly supported on [-1/2,1/2],
+smooth, and of fixed total variation. For x large (h>=2):
+  D^c_h(log x)
+    = x^(-1/2) integral_{0}^infty W(h log(u/x)) d(psi(u)-u).
+Proof: change the integration order in the compact smoothing,
+using the coefficient 1-F_K(h log(n/x)) for C_h^c;
+the difference of the two tail kernels is W. For the continuous
+main term the same calculation with Lebesgue measure is exact.
+The difference kernel vanishes outside its compact support.
+
+Define the ACTUAL finite arithmetic functional
+  Q_h(x) = sum_{n>=1} (Lambda(n)-1) W(h log(n/x)).
+Only n in [x exp(-1/(2h)),x exp(1/(2h))] occur.
+The centered integral differs from Q_h(x) by O(1), from the
+floor-function Stieltjes integration and total variation of W.
+Hence D^c_h(log x)=x^(-1/2) Q_h(x)+O(x^(-1/2)).
+No asymptotic prime distribution theorem is needed for this identity.
+
+[M02_WINDOW] OPEN, EQUIVALENT REPRESENTATION OF M02':
+  integral_{exp(B-2)}^{exp(B+2)} x^(-3)|Q_h(x)|^4 dx
+    <= C (1+log B/h)^4 /
+      [h (log(2h))^6 (log(log(3h)))^4],
+uniformly for sufficiently large real B and 2<=h<=2 exp(B/2).
+
+The change of variables t=log x gives the x^(-3) factor exactly.
+The discrete centering error has fourth moment O(exp(-2B)); it is
+uniformly negligible relative to the displayed budget, including the
+terminal scale. Minkowski gives the equivalence with the centered
+D^c_h local fourth moment law. This is not the original normalized
+D_h until the following two-way equivalence has been proved.
+
+[M-B11] PAPER — center-window law detects off-line zeros.
+For fixed h and Re s>1/2, the bilateral transform is
+  L D^c_h(s) = [M((s+1/2)/(2h))-M((s+1/2)/h)] F(s)
+where F(s) is the true E-transform from B02. If rho is an off-line
+zero with Re rho>1/2, evaluate the multiplier at s0=rho-1/2:
+  -3 sigma_K^2 rho^2/(8h^2)+O_rho(h^(-4)) != 0
+for sufficiently large fixed h. M02_WINDOW => every fixed h local
+L4 bound is polylogarithmic in B, hence its transform holomorphic
+for Re s>0. Contradiction at s0. Functional equation supplies RH.
+No circular use of RH in the window identity or zero-line proof.
+
+[M-B12] PAPER — center-window moving-shell transport.
+Under the RH just derived, center-normalized compact smoothing
+multiplies the exact zero term exp(i gamma t)/rho by M(rho/h).
+The uniform infinite convolution of compact boxes supplies
+|M((1/2+i gamma)/h)| <= C exp(-c sqrt(|gamma|/h)).
+For proof use the product of sinh(z ell_j/2)/(z ell_j/2);
+the factors with j<=c' sqrt(|gamma|/h) each gain a fixed
+geometric factor, while all real-part exponential losses multiply
+to a bounded exp(O(1/h)). Exact variance gives M(z)=1+O(|z|^2)
+on bounded z. Thus the same truncation bandwidth
+T_h=C_N h (log(2h))^2, local reproduction, Dini summation,
+smooth-to-sharp cutoff and terminal two-sided sandwiches of B05--B09
+apply to the center-normalized wavelet. The latter is especially
+direct because psi is monotone and the center factor is fixed.
+It follows that M02_WINDOW -> RH + M02's uniform tail, and therefore
+E(t)=O((log log t)^2) at all sufficiently large t.
+
+[M-B13] PAPER — equivalence, not a second analytical premise.
+The original normalized M02' also implies the preceding E bound
+by B03--B09. Under either donor, for h>=2 on the local cell,
+  |D^c_h(t)-D_h(t)| <= C (log log B)^2/h
+by |exp(u/(2h))-1|<=C/h and compact kernel support.
+Let H=log B. The local fourth-power error is
+O((log H)^8/h^4). Its ratio to the frozen moment budget is bounded by
+  C (log H)^8 * h (log(2h))^6 (log(log(3h)))^4 / (h+H)^4
+  = O((log H)^14 (log log H)^4 / H^3)=o(1)
+uniformly for h>=2. Split h<=H and h>=H; elementary log/h
+monotonicity suffices for the latter. Minkowski transfers either
+moment law to the other. Thus
+   M02_WINDOW <=> M02'   (at the level of eventual uniform bounds).
+The exact finite window law is a preferred computational/Abel form;
+it is not a new independent root.
+
+======================================================================
+09. ADDITIVE FOURTH MOMENT DONOR AND ABEL CACHE RECONNECT
+======================================================================
+
+[M-B14] OPEN STRONGER DONOR (not a third root).
+For real X large, integer ell>=1, define the actual additive error
+  Delta_ell(y)=psi(y+ell)-psi(y)-ell
+  A4(X,ell)=(1/X) integral_X^(2X)|Delta_ell(y)|^4 dy
+  q_ell=max(2,X/ell).
+
+For a fixed sufficiently large absolute C0, the single law
+  A4(X,ell)
+    <= C X ell (1+log log X/q_ell)^4 /
+       [(log(2 q_ell))^6 (log(log(3 q_ell)))^4]
+uniformly for X^(1/10)<=ell<=C0 X, suffices for M02_WINDOW.
+No RH or Hardy-Littlewood assumption is inserted. This is an upper
+bound in a moving interval-length range, not a claim of the stronger
+conjectural Gaussian fourth-moment asymptotic.
+
+[M-B15] PAPER — finite prefix receiver, including short prefixes.
+Put X=exp B, divide [exp(B-2),exp(B+2)] into a bounded number
+of cells Z<=x<=2Z, Z comparable to X, and put n=floor x.
+On each cell choose the fixed integer
+  R=ceil(2 Z (exp(1/(2h))-1))+2, L=2R+1.
+For h>=2 the radius R<=2 Z (exp(1/4)-1)+O(1)<0.57 Z+O(1),
+so all n-R,...,n+R are positive for large X, both endpoint
+weights are zero, and this includes the entire actual W window.
+Also L is comparable to X/h since h<=2 exp(B/2).
+
+Write a_m=Lambda(m)-1 and w_x(d)=W(h log((n+d)/x)).
+Adjacent nonzero weight differences are O(h/X), uniformly in x;
+the total weight variation is O(1). If V_l(n)=sum_{j=1}^l a_(n-R-1+j)
+for prefixes inside the positive shift interval, finite Abel summation
+gives
+  |D^c_h(log x)| <= C X^(-1/2) L^(-1) sum_{l<=L}|V_l(n)|
+                      + O(X^(-1/2)),
+with fixed L comparable to X/h. V_l is exactly Delta_l at n-R-1.
+On unit x-cells V_l(floor x) is constant; dt=dx/x comparable to dx/X.
+Cover the relevant y-intervals by finitely many dyadic cells with
+base Z~X. All long prefix moments in the B14 hypothesis thus have
+fourth norm bounded by
+  C (X L)^(1/4) (1+log log X/h) /
+  [(log(2h))^(3/2) log(log(3h))].
+Here q_l>=c h and ell<=C L, so the scale functions transfer with fixed
+constants, even on the fixed-h part of the range.
+Short prefixes l<=C X^(1/10) have deterministic |V_l|<=C X^(1/10)log X
+and, after multiplying X^(-1/2), contribute O(X^(-2/5)log X).
+This is negligible at the strongest terminal scale h~sqrt X as well
+as all smaller h. The quadrature and cell errors are controlled.
+Minkowski, averaging over l, and taking fourth powers now yield
+  integral_{B-2}^{B+2}|D^c_h(t)|^4 dt
+    <= C (1+log B/h)^4 /
+       [h (log(2h))^6(log(log(3h)))^4].
+Thus B14 -> M02_WINDOW <=> M02'; no extra research premise in B15.
+
+[M-B16] SRC / CACHE RECONNECT.
+  AHVRPNT.A04
+    AHVR.PrimeReconstruction.primeSum_by_parts
+    AHVRPrimeArithmetic.lean (actual finite Abel identity):
+    Historical release cache as indexed in C01. Narrow new adaptation
+    required for arbitrary compact real weights and centered prefix sums.
+  AHVRPNT.A06
+    AHVR.PrimeReconstruction.correctedPrimeSum_eq_finiteMellin
+    AHVRPrimeMellin.lean (boundary normalization)
+    Reuse B02/B11 with exact ordinary principal-character psi adapter.
+  Li_95 / Li_102 / Li_108 in:
+    MONTGOMERY_CENTERED_HL_AGGREGATE.md
+    MONTGOMERY_LOCAL_FOURTH_MOMENT.md
+    MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md
+    Existing compact centering, Abel-prefix fourth norm transfer and
+    smoothing spectral cutoff. Their prior estimates are explicitly
+    conditional where stated. B15 is the adapted receiving implication
+    with one moment budget valid also at fixed scales; no RH used
+    in the Abel transfer itself.
+
+Proposed new Lean endpoints (not compiled):
+  MONT.CompactWindow.exactStieltjes
+  MONT.CompactWindow.integerCenteredError
+  MONT.CompactWindow.centeredLaplace
+  MONT.CompactWindow.momentImpliesRH
+  MONT.CompactWindow.normalizedMomentEquiv
+  MONT.AdditiveFourthMoment.holds
+  MONT.AdditiveFourthMoment.toCompactWindow
+  MONT.actualMontgomery_of_M01_M02_window
+
+Root count remains EXACTLY TWO:
+  M01_ARITHMETIC (unchanged actual quarter-coset gap)
+  M02_ANALYTICAL (M02' <=> M02_WINDOW).
+B14 is an optional stronger sufficient donor; not a new hypothesis
+required in the final joint implication. No claim B14 or either root
+is established by the older compiled packages. No formal check yet.
+
+
+
+======================================================================
+10. DEVELOPMENT ROUND 2 — UNCONDITIONAL FAR DISTINCT-PATTERN TRANSPORT
+======================================================================
+
+[M-B17] PAPER — finite Newton absorption, no RH.
+On a relevant cell set v_n=x^(-1/2)(Lambda(n)-1) W(h log(n/x)),
+C=sum v_n, p_r=sum v_n^r, and Q4=sum ordered distinct quadruples
+v_(n1) v_(n2) v_(n3) v_(n4). Exact Newton identity:
+  C^4 = Q4 + 6 p2 C^2 - 8 p3 C - 3 p2^2 + 6 p4.
+For ANY finite real vector, |p3|<=p2^(3/2), p4<=p2^2, so Young gives
+  |C^4-Q4| <= (1/2) C^4 + C_abs p2^2.
+Two-sided inequalities with absolute constants follow, including
+  C^4 <= 2 Q4 + C'_abs p2^2.
+The right side is nonnegative by the inequality; Q4 itself is signed,
+not separately nonnegative. Integrate the upper bounds with their
+signs preserved.
+
+[M-B18] CLASS + PAPER — unconditional repeated-pattern budget.
+Let X=exp B and terminal h<=2 sqrt X. The compact support has length
+ell comparable to X/h, at least c sqrt X. Brun-Titchmarsh at this
+window length bounds the prime weighted sum by O(ell); the prime-power
+contribution is O(sqrt X) using Chebyshev's upper theta bound, hence
+also O(ell). Since Lambda(n)^2 <= C B Lambda(n) in the window,
+  p2 <= C X^(-1) B ell <= C B/h.
+No RH or actual prime variance estimate is required.
+Integrating p2^2 over the fixed log cell gives O(B^2/h^2).
+For every fixed delta>0, uniformly for B^(2+delta)<=h<=2 sqrt X,
+  [B^2/h^2] / W(B,h) = o(1),
+where W(B,h) denotes the M02 moment budget. Indeed
+B^2 log(2h)^6 log(log(3h))^4/h decreases eventually in h, and
+at B^(2+delta) is O(B^(-delta) polylog B)=o(1).
+Thus the far-shell local fourth moment is equivalent, at the needed
+upper-bound scale, to the signed distinct-index aggregate, up to
+negligible repeated terms and discrete centering.
+
+[M-B19] PAPER — sharper reduced-residue singular-series model.
+In a fixed dyadic x-cell let L be the shift window length, L~X/h
+and L>>sqrt X. Let P=product_{p<=X^10}p (a mathematical modulus,
+NOT enumerated), b=P/phi(P)~log X, and r uniform mod P.
+  Y_d=b*1_{gcd(r+d,P)=1}-1.
+For distinct indices d, E prod Y_d is the finite centered singular
+series S0_P of the shift set, by CRT and centering.
+Use the classical fixed fourth-order reduced-residue estimate
+as in Li_96 (Montgomery--Vaughan/Montgomery--Soundararajan);
+it gives E|sum_{j<=l}Y_j|^4 << (l b)^2[1+O(l^(-1/28)b^18)].
+For l>=L^(1/3) the error stays bounded since L>=c sqrt X.
+Short prefixes l<L^(1/3) obey deterministic bound l(b+1)<=C sqrt(L b).
+Finite Abel and Minkowski thus give, for actual bounded-variation
+weights w and also w^2,
+   E|sum w_d Y_d|^4 << L^2 b^2,
+   E|sum w_d^2 Y_d|^2 << L b.
+The key additional identity uses the two values b-1 and -1:
+   Y_d^2=(b-2)Y_d+(b-1).
+With model p2=sum w_d^2 Y_d^2,
+   E p2^2 << b^2(E|sum w_d^2 Y_d|^2 + L^2)
+           << b^2(L b+L^2) << L^2 b^2.
+Apply B17 to the model vector w_d Y_d and take expectation:
+   |sum_{d_i distinct} prod w_(d_i) S0_P({d_i})| << L^2 b^2.
+For primes >X^10 all nonzero shift differences are smaller than p;
+true local factors are 1+O(p^-2). The correction from finite to
+infinite singular series is O(L^4 b^4 X^(-10)), negligible.
+Hence
+   |sum_{d_i distinct} prod w_(d_i) S0({d_i})|
+       << L^2 (log X)^2,
+improving the L^2 (log X)^4 model bound in Li_96. The improvement
+is in the model only, NOT in actual prime correlations.
+
+[M-B20] PAPER — exact signed far discrepancy receiver.
+Let n=floor x, w_x(d)=W(h log((n+d)/x)), a(m)=Lambda(m)-1.
+Define on each comparable x-cell the distinct signed discrepancy
+  Err(X,h)=integral_cell x^(-3)
+      sum_{d1,...,d4 distinct} prod_i w_x(di)
+      [prod_i a(n+di)-S0({di})] dx.
+The model's normalized contribution is O(B^2/h^2) by B19.
+The repeated actual terms are also negligible at the M02 scale
+for h>=B^(2+delta) by B18, using the B17 absorption inequalities.
+Therefore the signed upper bound
+   sum_of_cells Err(X,h) << W(B,h)
+is equivalent to the M02_WINDOW far sector (constants allowed).
+This is a receiver; the required moving signed discrepancy for
+actual Lambda, including all prime powers, is OPEN. Do not equate
+the finite residue model with actual primes. The near sector
+h<B^(2+delta) cannot discard the large repeated terms.
+
+New candidate Lean names (source not yet written or checked):
+  MONT.DistinctFourth.newtonIdentity
+  MONT.DistinctFourth.absorbRepeats
+  MONT.DistinctFourth.actualSquareMass
+  MONT.ResidueModel.twoValuedSquare
+  MONT.ResidueModel.weightedSquareMass
+  MONT.ResidueModel.centeredDistinctBound
+  MONT.FarMoment.signedDiscrepancyEquiv
+Sources: Li_95--Li_99, MONTGOMERY_CENTERED_HL_AGGREGATE.md.
+The exact two-valued identity and Young absorption are new elementary
+algebra ports; classical Brun-Titchmarsh and the qualified fixed-order
+residue estimate are theorem ports, not new conjectural roots.
+
+======================================================================
+11. DEVELOPMENT ROUND 3 — EQUIVALENT ONE-ROOT WICK LAW
+======================================================================
+
+[M-B21] DEFINITION — exact local moment normalization.
+For either compact wavelet (normalized D or centered D^c) define
+   V(B,h) = (1/4) integral_{B-2}^{B+2}|D_h(t)|^2 dt
+   M4(B,h)=(1/4) integral_{B-2}^{B+2}|D_h(t)|^4 dt
+   C4(B,h)=M4(B,h)-3 V(B,h)^2.
+This is the fourth Wick DEFECT of the actual centered prime wavelet;
+not asserted to be the probabilistic central cumulant if its cell
+mean is nonzero. V^2<=M4 by Cauchy-Schwarz. Let W(B,h) be the
+frozen M02 moment budget.
+
+[M02_WICK] OPEN — equivalent analytical representation:
+   max(0,C4(B,h)) + exp(-h) V(B,h)^2 <= C W(B,h)
+uniformly over the SAME B,h range. The variance term is a deliberate
+minimal zero-line seal: exp(-h)>0 at fixed h and negligible when h
+grows. It can be replaced by any bounded strictly positive function
+of fixed h. No separate variance conjecture is imposed.
+
+[M-B22] PAPER — M02_WICK -> RH by the anchored fixed-scale detector.
+For each fixed h, its positive exp(-h) V^2 term bounds local V and
+hence local L1 of D_h polynomial-logarithmically in B. Thus its
+bilateral Laplace transform is holomorphic on Re s>0.
+Reuse B03 or B11 nonzero multiplier at any putative off-line pole
+rho-1/2, by choosing a sufficiently large FIXED h. The numerical size
+of exp(-h) can change constants depending on h but not the growth
+in B. This proves RH from the very same law without independent RH.
+
+[M-B23] CLASS + PAPER — translated local second moment under the RH
+just derived. In the compact spectral wavelet the reciprocal-zero
+multipliers are
+   O(min((1+|gamma|)^2/h^2, exp(-c sqrt(|gamma|/h))))
+before dividing by |rho|. For the centered multiplier use M(rho/h);
+for normalized use Khat(gamma/h). Split into unit bins j; their
+sum of absolute coefficients is bounded by
+   C log(2+|j|)/(1+|j|)
+      min((1+|j|)^2/h^2, C exp(-c sqrt(|j|/h))).
+This uses multiplicity-aware N(T+1)-N(T)=O(log(2+T)).
+Squared bin masses sum to O(log^2(2h)/h): sum j<=h gives
+h^-4 sum_{j<=h}(1+j)^2 log^2(2+j), and dyadic high bins give
+a convergent exponentially decaying series. A fixed smooth
+majorant of the translated local cell has Fourier differences
+O((1+|gamma-gamma'|)^(-2)); unit-bin Schur row sums are bounded
+independently of B. Hence
+   V(B,h) << log^2(2h)/h + exp(-B)
+            << log^2(2h)/h
+uniformly on the frozen range (including terminal height).
+This is the ordinary coarse RH spectral variance bound, not a
+fourth-moment improvement or an assumption of independent zeros.
+
+[M-B24] PAPER — quantitative equivalence.
+Under RH from B22, using H=log B,
+   V(B,h)^2 / W(B,h)
+      << h^3 log^10(2h) log^4(log(3h))/(h+H)^4 = o(1)
+uniformly for 2<=h<=2 exp(B/2). For h<=H bound h^3/(h+H)^4
+by 1/H and the logs at H; for h>=H use 1/h and eventual decrease.
+Therefore M4=C4+3V^2<=C4_++3V^2 << W(B,h).
+Conversely M4<<W implies C4_+<=M4 and exp(-h)V^2<=M4.
+Hence the exact two-way analytical reduction is
+   M02_WICK <=> M02' <=> M02_WINDOW.
+No separately assumed RH, Wick independence, prime-pair theorem or
+unproved variance supplier. At moving scales the positive Wick
+defect is the real unsolved bound; the damped variance term is the
+fixed-scale seal. M02_WICK does not claim C4 is already controlled.
+In particular, one may not derive RH from a signed fourth cumulant
+alone (it could be negative even for a very large wavelet).
+
+New Lean candidates (B-Tier, uncompiled):
+  MONT.Wick.M02
+  MONT.Wick.fixedScaleL1
+  MONT.Wick.impliesRH
+  MONT.Wick.RHLocalSecondMoment
+  MONT.Wick.varianceBudgetLittleO
+  MONT.Wick.equivalentM02
+  MONT.actualMontgomery_of_M01_M02_wick
+Cache reuse: AHVR A30 and A35 coarse bin/count infrastructure with
+their exact original premises; RHRed zero-line claims OPTIONAL only;
+classical unit-bin RvM and actual waveform transport must be ported.
+Existing lower-level Montgomery files:
+  WA07_H4_CONNECTED_FOURTH/B-Tier.txt,
+  PRIME_CONNECTED_FOURTH_TRANSPORT.md,
+  HighShellFourthCorrelation_uncompiled.lean.
+They remain prepared sources, not an available proof of the new Wick law.
+
+FINAL UPDATED REDUCTION (PAPER):
+  M01_ARITHMETIC AND M02_WICK -> MONTGOMERY_MAXIMAL_PNT.
+Equivalently replace M02_WICK by M02' or M02_WINDOW.
+M01 and M02 remain the only unresolved MATHEMATICAL root obligations.
+The M02_B14 additive donor and B20 far-sector comparison are
+sufficient mechanisms, not extra required roots. Both roots OPEN;
+no native check or publication performed for this development.
+
+
+
+======================================================================
+12. DEVELOPMENT ROUND 4 — TRIMMED L1 / EXCESS DINI REDUCTION
+======================================================================
+
+2026-12-24 | PAPER | New weaker sufficient analytical root, M01 unchanged.
+M02_EXCESS below supersedes M02' as the preferred weaker SUFFICIENT
+donor. M02' / M02_WINDOW / M02_WICK remain equivalent stronger donors;
+do not claim converse from the new root to the full fourth moment.
+
+[M-B25] PAPER — local upper-tail functional
+For the same actual compact wavelet D_h, set I_B=[B-2,B+2],
+T_h=h log^2(2h), f(t)=|D_h(t)|. Define the nonnegative scalar
+   J(B,h)=inf_{a>=0} [a+T_h integral_{I_B}(f(t)-a)_+ dt].
+Let f^*(s) be decreasing rearrangement with respect to Lebesgue measure
+on I_B of length 4. Since T_h>=1/4, one has
+   J(B,h)=T_h integral_0^(1/T_h) f^*(s) ds.
+Equivalently J is the average of the largest 1/T_h-length part
+of the cell (ties may be fractionally included). Proof by layer cake,
+or optimize a at the quantile of mass 1/T_h.
+In particular
+   (1/4) integral_{I_B}|D_h| <= J(B,h) <= ess sup_{I_B}|D_h|.
+No fourth moment appears in this local functional.
+
+[M02_EXCESS] OPEN — ONE quantitative weighted Dini input
+Use FIXED dyadic h_j=2^j, j>=1. Let H=log B and let h_J be the least
+dyadic height >= exp(B/2), h_J<2 exp(B/2).
+Sum over active 1<=j<J. Define omega(B,h)=min(1,(h/H)^4).
+Require as B->infinity:
+   sum_{active h_j} omega(B,h_j) J(B,h_j) = o((log H)^2).
+
+This is a single law on actual normalized wavelets; the low and high
+scales are different evaluation regimes of the same scalar sum, not
+separate hypothesis fields. The fixed grid is important: every fixed
+large dyadic h occurs for all sufficiently large B, which is needed
+for the Mellin pole-exclusion seal. At the moving lower cutoff choose
+the first dyadic h>=H; this is in [H,2H], and the sharp low zero mass
+difference is O(log H) by RvM.
+
+[M-B26] PAPER — fixed-scale seal
+For fixed dyadic h, positivity of J and of all weights gives
+   integral_{I_B}|D_h| <= 4 J(B,h)
+     <= 4 (H/h)^4 o((log H)^2)
+for sufficiently large B. Thus its translated local L1 growth
+is polynomial-logarithmic and bilateral Laplace transform holomorphic
+for Re s>0. Apply B02/B03 (or B11 for centered wavelet) to sufficiently
+large FIXED dyadic h to rule out each off-line zero. This proves RH
+from M02_EXCESS, with no imported RH theorem.
+
+[M-B27] PAPER — exact local tail-to-pointwise receiver
+Under RH from B26, use the same compact-wavelet approximation B05
+with frequencies bounded by C_N T_h and error O_N(h^-N+exp(-B/2))
+on I_B. Denote the finite polynomial by P_h.
+Choose a Schwartz reproducing kernel R_h with Fourier multiplier 1
+on that band. Its L1 norm is O(1) and L-infinity norm O(T_h).
+For the inner local-cell convolution, split f<=a and (f-a)_+.
+Outside I_B, use rapid decay of the reproducing kernel and
+global O(log h) bound for P_h from coarse zero counting.
+For any a>=0,
+  sup_{|t-B|<=1}|D_h(t)|
+     <= C[a + T_h integral_{I_B}(|D_h|-a)_+]
+        + O(h^-2 + T_h exp(-B/2)).
+The truncation N is chosen large enough to absorb amplified
+polynomial approximation errors. For the exponential archimedean
+term one can use the L1 norm of the reproducing kernel directly,
+rather than its L-infinity norm, to get O(exp(-B/2)); this sharper
+version is needed for summability near the terminal height:
+  sup_{|t-B|<=1}|D_h(t)| <= C J(B,h)+O(h^-2+exp(-B/2)).
+Here replace P_h by D_h in the local integral at cost sup-error times
+the reproducer's L1 norm; do NOT amplify archimedean residual by T_h.
+Use infimum in a. The error is summable on the active moving grid.
+At h>=H weights equal one, so M02_EXCESS controls all high shells
+above the first dyadic h>=H by o((log H)^2). Telescoping and the
+compact terminal interpolation of B07--B09 complete the uniform
+explicit formula approximation. Therefore
+  M02_EXCESS -> RH + uniform Montgomery tail.
+
+[M-B28] PAPER — older full moment donor implies EXCESS
+Take a_h=1/[log(2h) log(log(3h))].
+The elementary inequality (f-a)_+ <= f^4/a^3 gives
+  J(B,h) <= a_h + T_h a_h^-3 integral f^4
+          << a_h (1+H/h)^4
+under M02'. Multiplication by min(1,(h/H)^4) bounds each term by
+C a_h on both regimes. Over the dyadic grid, sum a_h=O(log H):
+the endpoint log h_J is O(B), integrate 1/(u log u) in
+u=log h. Thus the sum is o((log H)^2).
+Converse to full M02' not asserted: the new sufficient problem may
+be weaker quantitatively. M01 with M02_EXCESS already implies the
+same maximal-PNT capstone.
+
+[M-B29] PAPER — even weaker subexponential fixed-scale seal.
+Replace omega by
+  omega_SE(B,h)=exp(-B/log B) for h<H; 1 for h>=H.
+For fixed h the weighted condition now permits L1 growth
+exp(B/log B) o((log H)^2)=exp(o(B)); this still yields holomorphy
+throughout Re(s)>0 and hence RH via the same fixed-scale mechanism.
+The moving Dini bound is unchanged. Conversely, after RH the global
+compact-wavelet supremum O(log(2h)) (including the negligible local
+archimedean error) makes the low-shell weighted sum negligible.
+Thus this single SE-weighted scalar condition is exactly equivalent
+to ordinary RH plus the local upper-tail Dini law over h>=H;
+RH is not an explicit premise in its formulation.
+It is weaker than polynomial damping: exp(-B/log B) <= (h/H)^4
+for all fixed-grid h<H and all sufficiently large B.
+Use this as the preferred minimally sealed analytical endpoint
+if subexponential fixed-scale growth is convenient.
+
+======================================================================
+13. DEVELOPMENT ROUND 5 — ONE SIGNED LINEAR PRIME-TEST BODY
+======================================================================
+
+[M-B30] PAPER — exact linear dual of the excess functional.
+For real-valued actual D_h, the decreasing-rearrangement formula
+is equivalently
+  J(B,h)=sup_{g real, |g|<=T_h a.e., integral_{I_B}|g|<=1}
+             |integral_{I_B} g(t) D_h(t) dt|.
+Proof: upper bound by splitting at a and using the two constraints;
+attainment up to ties/approximation by placing mass density T_h
+on the largest absolute values, choosing the sign of D_h.
+This is a bounded-density test dual, not an unrestricted distribution
+nor a delta probe. It does not impose a new moment assumption.
+
+[M-B31] PAPER — centered/normalized transfer for Dini.
+The same proofs B25--B29 apply directly to the centered D^c_h
+using B11 and B12. Under either Dini donor the resulting Montgomery
+envelope E(t)=O((log log t)^2) gives
+  |D^c_h-D_h|<=C(log H)^2/h on I_B.
+The linear dual in B30 is 1-Lipschitz in the cell L-infinity norm:
+  |J^c(B,h)-J(B,h)|<=sup_{I_B}|D^c_h-D_h|.
+After multiplying by omega and summing, the difference is
+O((log H)^2/H)=o((log H)^2): for h<=H sum (h/H)^4/h,
+for h>=H sum 1/h. The SE variant is even smaller.
+Consequently normalized and center-normalized forms of the new
+analytical Dini law are equivalent.
+
+[M-B32] PAPER — exact actual finite prime test.
+For the centered D^c_h, define for n>0
+  K_(B,h,g)(n)=integral_{I_B} g(t) exp(-t/2)
+                        W(h (log n-t)) dt.
+The exact window identity B10 and its O(exp(-B/2)) centering
+error, together with the constraint integral |g|<=1, give
+  |J^c(B,h) -
+    sup_g |sum_{n>=1}(Lambda(n)-1)K_(B,h,g)(n)|| <= C exp(-B/2).
+Finite n support:
+  n in [exp(B-2-1/(2h)), exp(B+2+1/(2h))].
+Total variation of the real-argument kernel <=
+  integral |g(t)| exp(-t/2) TV(W) dt = O(exp(-B/2)).
+This is an exact family of moving signed prime tests, not the
+fixed-test convergence law of AHVRPNT. The latter cannot be
+promoted to the missing uniform estimate.
+
+[M-B33] PAPER — combine all scales into a single test body.
+Let an admissible family G=(g_h)_h choose each g_h independently.
+Given either omega or omega_SE, define
+  K_(B,G)(n)=sum_{active h} omega(B,h) K_(B,h,g_h)(n).
+Symmetry of each test class under sign reversal lets independent
+suprema align their sign. Thus exactly, up to centering error,
+  |sum_h omega J^c(B,h) -
+      sup_G |sum_n (Lambda(n)-1) K_(B,G)(n)|| <= C B exp(-B/2).
+The latter error tends to zero; support lies in one fixed-relative
+interval about exp B. Hence the preferred analytical root can be
+stated as one uniform linear functional:
+  sup_G |sum_n (Lambda(n)-1) K_(B,G)(n)| = o((log log B)^2),
+with the SE weights and the canonical admissible test body.
+The two open roots are still M01 and this M02 linear Dini donor.
+The older prime fourth-moment, Wick-defect and additive moment laws
+are stronger sufficient ways to supply the same envelope.
+
+[M-B34] PAPER — Fourier multiplier of the moving test class.
+With hat f(xi)=integral f(y) exp(-i xi y)dy (real log coordinate),
+  hat[K_(B,h,g)(exp(.))](xi)
+      = h^-1 hat W(xi/h) *hat[g(.)exp(-./2)](xi)
+(product, not convolution in the frequency variable).
+Since W'=K(.)-2K(2.), exactly
+  i xi hat W(xi)=hat K(xi)-hat K(xi/2).
+The multiplier hat W vanishes linearly at xi=0 (K even, variance>0);
+at high frequencies it decays at square-root exponential rate.
+Combined with |hat(g exp(-./2))|<=C exp(-B/2), this provides
+an explicit uniform transform envelope, but not signed arithmetic
+cancellation of the actual prime sum. The latter remains OPEN.
+
+New candidate Lean names (all uncompiled):
+  MONT.Excess.topMean
+  MONT.Excess.boundedDensityDual
+  MONT.Excess.fixedScaleLaplace
+  MONT.Excess.impliesRH
+  MONT.Excess.localReproduction
+  MONT.Excess.uniformTail
+  MONT.Excess.fromFourthMoment
+  MONT.Excess.centerEquiv
+  MONT.PrimeTest.exactFiniteDual
+  MONT.PrimeTest.sumDual
+  MONT.PrimeTest.logFourierMultiplier
+  MONT.actualMontgomery_of_M01_M02_excess
+
+Existing donors: AHVR A04 finite Abel and A06 finite Mellin identity;
+A15/16 actual one-particle spectral carrier with its witness premise;
+Li_106 reproduction/truncated variance and Li_108 compact Gevrey.
+No new cache evidence promoted. The remaining analytic root is a
+uniform moving-test admission, not a theorem available from A01 or
+A18 fixed compact-test weak convergence. The capstone remains Paper.
+
+FINAL PREFERRED WEAKER TWO-ROOT REDUCTION:
+  M01_ARITHMETIC AND M02_EXCESS_SE => MONTGOMERY_MAXIMAL_PNT.
+Both roots still OPEN. M02' / M02_WINDOW / M02_WICK imply
+M02_EXCESS; the weaker root does not imply the full fourth-moment
+bound merely from the receiver. No new native Lean check, CI request,
+or GitHub publication.
+
+
+
+======================================================================
+14. DEVELOPMENT ROUND 6 — ONE-INTEGER ARITHMETICAL GRID MINIMUM
+======================================================================
+
+2026-12-24 | PAPER | New weaker sufficient arithmetic input.
+The previous theta-coset shortest-distance law is a sufficient donor
+for this replacement, not an additional required hypothesis.
+As always the sharp zero mass / count is supplied after deriving RH
+from the chosen analytical root. For large integer H let gamma_j,
+w_j and A_H be the same actual distinct critical-line packet of
+Section 01; require d_H>=1. Define the genuine phase-distance loss
+  Dgrid_H(n)=A_H^(-1) sum_j w_j
+             || n gamma_j/(2*pi*H)+1/4 ||_{R/Z}^2
+with distance to nearest integer, so 0<=Dgrid<=1/4.
+
+[M01_GRID] OPEN — for every fixed eta>0,
+  liminf_{H integer -> infinity} min_{ceil(H e^H)<=n<=
+       floor(H exp(H^(1+eta)))} Dgrid_H(n) = 0.
+The finite minimum ranges over positive integers in the indicated
+time mesh; d_H>=1 and nonempty interval hold eventually under RH.
+
+[M-A10] PAPER — grid receiver, no separate independence premise.
+If Dgrid_H(n_H)=o(1), set t_H=n_H/H. The elementary circle estimate
+  1+sin(gamma_j t_H) <= 2*pi^2
+           ||gamma_j t_H/(2*pi)+1/4||^2
+gives A_H-S_H(t_H)=o(A_H). For each fixed eta the time range gives
+  H <= log(t_H) <= H^(1+eta).
+Use cubic transfer for the opposite face and A09 for extra low block
+mass between H and log(t_H). Let eta decrease to zero cofinally.
+The uniform analytical approximation completes the extremal law.
+
+[M-A11] PAPER — former M01 coset-gap donor -> M01_GRID (under RH).
+From A07 at a SMALLER fixed time slack, say eta/2, obtain t_H>0
+with |S_H(t_H)|=(1-o(1)) A_H. If needed apply cubic transfer first
+so the positive face is selected; 3t_H remains below exp(H^(1+eta))
+eventually, and above exp(H) because the Gaussian localization lower
+endpoint has log t_H >= (1/2) H^(1+eta/2).
+Round the height up to integer H'=ceil H. The admitted additional
+zero mass is O(log H/H) from the unit count, in any event o(A_H).
+Use a still smaller slack if needed before this rounding.
+Round t_H to nearest n/H'. The distance of phases in R/Z changes
+in weighted L2 norm by at most
+  (sum_j w_j gamma_j^2)^1/2 / (2*pi*H')
+and
+  sum_{gamma<=H'} w_gamma gamma^2 = O(H'^2 log H')
+from zero counting and multiplicities. Squared normalized cost
+O(log H'/A_H')=o(1). The modular triangle inequality then proves
+M01_GRID. Use slack margin to keep t and rounded grid time strictly
+inside the permitted range. This proof does not establish a converse
+to the old much stronger theta-gap condition.
+
+[M-A12] PAPER — exact finite integer residue version.
+For a fixed eta and integer H, put N_H=floor(H exp(H^(1+eta))).
+Choose integer Q>=H^2 N_H (a power of 2 also suffices).
+Choose integers a_j,W_j>0 with
+  |a_j-Q gamma_j/(2*pi H)|<=1,
+  |W_j-H^2 w_j|<=2.
+Use certified rational zero and weight approximations; exact rounding
+on a half-integer boundary is NOT required. W_j can be made positive.
+The required absolute phase precision may be astronomically small,
+and the exact complete zero packet/count must be justified.
+Define dist_M(r)=min_{k in Z}|r-M k| for integer r,M>0.
+Then the literal modular objective is
+  Dint_H(n) = [sum_j W_j dist_(4Q)(4 n a_j+Q)^2] /
+             [(4Q)^2 sum_j W_j].
+For n in the permitted range, the R/Z phase error is <=N_H/Q<=H^-2.
+Distance to Z is 1-Lipschitz, bounded 1/2, so the squared phase errors
+are O(H^-2) uniformly. Because w_j>=2/sqrt(1/4+H^2),
+the relative rounding error of W_j/H^2 is O(1/H); numerator and
+denominator change uniformly by O(1/H) in normalized value.
+Consequently sup_n |Dint_H(n)-Dgrid_H(n)|=O(H^-1).
+The vanishing cofinal minimum is EQUIVALENT for these two objectives.
+Each exact finite integer minimization is finite arithmetic after
+certified zero inputs; the quantified asymptotic remains OPEN.
+A finite success or verification of a truncated zero table is not
+a proof of the required cofinal limit.
+
+New named Lean candidates, not checked:
+  MONT.Grid.phaseLossBound
+  MONT.Grid.weightedRounding
+  MONT.Grid.integerResidueApprox
+  MONT.Grid.integerMinEquiv
+  MONT.Grid.recurrence
+Existing source support: actual zero multiplicity and count ports
+(C01 A16/A17/A30/A34, C02); ordinary cubic sign-transfer;
+Mathlib finite sums, integer modular distance and weighted Cauchy
+Schwarz. No current source supplies the actual vanishing minimum;
+none of M149, CX_GIGA_GP or fixed-test AHVRPNT implies it here.
+
+======================================================================
+15. DEVELOPMENT ROUND 7 — ONE TELESCOPED ANALYTICAL CONTRAST
+======================================================================
+
+[M-B35] PAPER / DEFINITION — exact two-scale compact contrast
+Use the center-normalized compact smoothing C^c_h of B10.
+For B large put H_B=log B; h_0=least dyadic h>=H_B, h_*=
+least dyadic h>=exp(B/2). Define the total contrast
+   U_B(t)=C^c_(h_*)(t)-C^c_(h_0)(t),
+   T_*=h_* log^2(2h_*).
+This telescopes from h_0 to h_*, preserving all cancellations
+between high shells. For a function f on I_B=[B-2,B+2], define
+   J_T(f)=inf_{a>=0}[a+T integral_{I_B}(|f|-a)_+ dt].
+B25/B30 are the exact rearrangement and linear dual formulae for J_T
+at all T>=1/4. Write J(B,h)=J_(T_h)(D^c_h).
+
+[M02_CONTRAST] OPEN — one scalar law:
+   J_(T_*)(U_B) +
+     exp(-B/log B) sum_{fixed dyadic 2<=h_j<h_0} J(B,h_j)
+       = o((log log B)^2).
+No RH or separate high-shell comparison is assumed. The low-scale
+part is a subexponential fixed-scale analytic seal from B29; the
+high contrast uses one upper-tail functional, not a sum of absolute
+shell budgets. It can be considered a sufficient donor equivalent
+to the original sharp actual-prime-error approximation M02.
+
+[M-B36] PAPER — M02_CONTRAST -> RH and sharp tail.
+For each fixed dyadic h (eventually h<h_0), the low positive term
+and J>=local mean imply local L1 growth exp(o(B)) of D^c_h.
+B11 multiplier argument forces RH before any spectral formula is used.
+Under RH, both C^c_(h_*) and C^c_(h_0) have absolutely convergent
+compact-smoothed spectral representations (B12). Truncate both at
+their respective bandwidths C_N h log^2(2h). O_N(h_0^-N)+
+O_N(h_*^-N)+O(exp(-B/2)) uniform local residual; common bandwidth
+<=C_N T_*. Global finite spectral supremum O(log^2(2h_*)).
+Convolution reproduction as B27 applies to the single difference
+U_B and yields
+  sup_{|t-B|<=1}|U_B(t)| <= C J_(T_*)(U_B)+o(1).
+Use the L1-norm bound when replacing local polynomial values by
+actual smoothed data; no factor T_* amplifies the local sup error.
+Outside the cell use Schwartz decay with the global spectral bound.
+Thus the whole high-frequency contrast is o((log log B)^2).
+Smooth low h_0 differs from sharp S_(log B) by O(log log B),
+including the bounded dyadic ratio. Terminal interpolation at h_*,
+as B08, gives the required actual local E(t) approximation,
+including jumps. Cover Y<=t<=2Y by fixed local cells to get raw M02.
+
+[M-B37] PAPER — converse sharp M02 -> M02_CONTRAST.
+M02 gives RH by the Mellin bound and E(t)=O((log log t)^2).
+For the cell I_B and compact shifts of size O(1/h_*), use raw
+M02 uniform on blocks containing the cell, with sharp cutoff log B
+up to a bounded-ratio O(log log B) mass cost. The derivative of the
+low packet is O(h_0 log(2h_0)). Thus C^c_(h_*)=S_(log B)+
+o((log log B)^2) locally. Independently the Fourier decay / actual
+zero count shows C^c_(h_0)=S_(log B)+O(log log B) under RH.
+Their difference is uniformly small, hence J_(T_*)(U_B) is small
+(J never exceeds the essential supremum). The low seal is negligible:
+under RH each compact D^c_h has O(log(2h)) spectral supremum and local
+decaying remainder, and the number of h_j<h_0 is O(log log B).
+Thus the analytic scalar law is EQUIVALENT to raw sharp M02.
+Earlier M02_EXCESS_SE implies it, not conversely asserted.
+
+[M-B38] PAPER — exact prime-side finite linear body for the contrast
+Define W_(a,b)(v)=F_K(a v)-F_K(b v) with a=h_0,b=h_*.
+This is the telescoped kernel; by the even positive time kernel,
+support lies within [-1/(2a),1/(2a)], total variation <=2.
+The actual identity, by Stieltjes/Fubini (B10), is
+  U_B(log x)=x^(-1/2) sum_n (Lambda(n)-1)
+        W_(h_0,h_*)(log(n/x)) + O(x^(-1/2)).
+Thus for g supported on I_B, |g|<=T_*, integral|g|<=1,
+  K_(B,g)(n)=integral_{I_B} g(t) exp(-t/2)
+                         W_(h_0,h_*)(log n-t) dt.
+J_(T_*)(U_B) differs from sup_g |sum_n (Lambda(n)-1)K_(B,g)(n)|
+by O(exp(-B/2)). Low-scale terms use B32 independent tests, with
+weight exp(-B/log B) and the same compact-support identification.
+Sign symmetry lets all suprema combine:
+  A_B=sup_{admissible g_H and low g_h}
+       |sum_n (Lambda(n)-1)
+          [K_(B,g_H)(n)+exp(-B/log B)sum_{h<h_0}K_(B,h,g_h)(n)]|
+       = J_(T_*)(U_B)+low seal+O(B exp(-B/2)).
+This is exactly one finite linear moving-test body, not the
+intermediate shell family. No four-point or two-particle moment
+estimate required if this direct functional can be bounded.
+Existing AHVR A04 finite Abel and A06 finite Mellin are donor
+interfaces; they do not prove the uniform moving-test admission.
+
+New Lean targets (names proposed, not compiled):
+  MONT.Contrast.compactTelescoping
+  MONT.Contrast.fixedScaleSeal
+  MONT.Contrast.impliesRH
+  MONT.Contrast.localReproduction
+  MONT.Contrast.uniformTailEquiv
+  MONT.Contrast.finitePrimeTestDual
+  MONT.actualMontgomery_of_grid_contrast
+
+======================================================================
+16. UPDATED PREFERRED TWO-ROOT CAPSTONE (PAPER)
+======================================================================
+
+  M01_GRID_INTEGER_RESIDUE
+  AND M02_CONTRAST
+  -------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+Absolute sharp ordinary limsup/liminf = +/-1/(2*pi), no explicit
+RH or ELI additional premise. The arithmetic root is the vanishing
+cofinal one-integer modular objective with certified actual zero
+input and explicit time range. The analytical root is the compact
+telescoped smoothing contrast with one integrated subexponential
+fixed-scale seal. M02' / M02_WINDOW / M02_WICK / M02_EXCESS_SE and
+original M01 theta gap remain stronger sufficient donor routes.
+The mathematical links are on paper; new formalization, exact
+current source-bound Lean evidence and both genuine open estimates
+are still required. No CI or publication performed.
+
+
+
+======================================================================
+17. DEVELOPMENT ROUND 8 — INDEPENDENT POSITIVE-SMOOTHING LOWER EXTREMA
+======================================================================
+
+2026-12-24 | PAPER | New weaker analytical root. M01_GRID unchanged.
+The earlier raw uniform-tail M02 was stronger than is necessary for
+the arithmetic faces. Do not silently use M02 for their transport.
+
+[M-A13] PAPER — positive bandlimited smoothing of a low face.
+Under RH, use the actual normalized prime-error convolution with
+  K_+(u)=(3/(8*pi)) sinc^4(u/4), Fourier multiplier m(v)=B(2v)
+where B is the normalized cubic B-spline in BandlimitedWavelet.
+K_+>=0, integral K_+=1, support of m in [-1,1],
+1-m(v)=O(v^2) for |v|<=1, and K_+(u)=O((1+|u|)^-4).
+The actual normalized E is extended by zero to negative t.
+Explicit formula under RH and uniform local L2 convergence of the
+reciprocal-zero series justify the smoothing identity
+  integral K_+(u) E(t+u/H) du
+    = -sum_{|gamma|<=H} m_gamma*m(gamma/H) exp(i gamma t)/rho
+      + O(exp(-t/4)+H^(-3)t^(-3))
+for large positive t. Split the compact-positive-time part of the
+formula residual at t/2 and sum translated unit-cell residual norms
+against the fourth-power tail; this is the polynomial-decay variant
+of Li_105. The actual smoothed zero sum on the RHS differs from
+S_H(t) by O(log H) from the low multiplier quadratic error and the
+summable reciprocal-to-sine correction (B08).
+Thus the smoothed prime error agrees with S_H(t) up to O(log H)
+and a decaying residual; NO uniform sharp-cutoff approximation of
+the unsmoothed E is needed.
+
+[M-A14] PAPER — lower extremal extraction from positive average.
+From M01_GRID obtain t_H in [exp(H), exp(H^(1+eta))] with
+  S_H(t_H)=(1-o(1)) A_H
+for cofinally large integer H (take diagonal precision as needed).
+Apply A13. By RH, |E(s)|<=C(1+|s|)^2 for all real s after extension.
+For |u|>H t_H/2, the absolute contribution of the positive kernel is
+  << t_H^2 (H t_H)^(-3) + H^(-2) (H t_H)^(-1)
+  = O(H^(-3)/t_H).
+On the retained integral, K_+ is nonnegative, integrates to at most
+one, and t_H+u/H lies in [t_H/2,3t_H/2]. Therefore
+  sup_{s in [t_H/2,3t_H/2]} E(s) >= (1-o(1)) A_H.
+Select a point within arbitrarily small error of the supremum if
+not attained; right-continuous psi is sufficient. No high-zero tail
+bound is invoked. The cubic identity A08 gives the negative low
+face at 3 t_H and the same averaging argument gives a negative
+actual prime-error point. Both times tend to infinity and their
+log log scale is unchanged up to o(1) from multiplication by a
+constant. For each eta>0 the normalized lower magnitude is at least
+  1/[2*pi*(1+eta)^2]
+and cofinal eta->0 proves the two sharp extremal lower inequalities.
+Thus
+  RH AND M01_GRID => Montgomery's two lower extremal inequalities
+independent of the uniform high-tail approximation.
+
+======================================================================
+18. DEVELOPMENT ROUND 9 — TERMINAL POSITIVE UPPER-EXCESS ROOT
+======================================================================
+
+[M02_UPPER] OPEN — equivalent to the sharp upper envelope,
+strictly no uniform sharp-cutoff approximation is demanded here.
+
+For B large, c_B=(log log B)^2/(2*pi). Let h_* be the least dyadic
+height >= exp(B/2), h_*<2 exp(B/2), and T_B=h_* B^4.
+Let C^c_h be the exact compact center-normalized prime smoothing
+(B10), and D^c_h its adjacent-scale difference. Choose the actual
+terminal positive excess
+  P_B(t)=(|C^c_(h_*)(t)|-c_B)_+  on I_B=[B-2,B+2].
+Use J_T(f) from B25/B30. Let fixed dyadic h_j=2^j,
+T_h=h log^2(2h).
+The ONE analytical law is
+  J_(T_B)(P_B)
+   + exp(-B/log B) sum_{2<=h_j<log B} J_(T_h)(D^c_(h_j))
+       = o((log log B)^2).
+The second positive term is the same subexponential fixed-scale
+seal, not an external RH premise. The first is only the terminal
+smoothed excess over the intended upper constant.
+There is no uniform approximation to a low-zero block and no
+signed high-shell cancellation required in the statement.
+
+[M-B39] PAPER — RH first, as before.
+For any fixed dyadic h, the second term bounds local L1 of D^c_h
+by exp(o(B)) (because J>=local mean). Reuse B11 bilateral Laplace
+and the actual nonzero multiplier at any off-line pole to derive RH.
+This avoids assuming RH in the upper-bound proof.
+
+[M-B40] PAPER — pointwise positive excess from the local upper-tail mean.
+After RH, E(s)=O((1+|s|)^2). For center-normalized smoothing write
+   C^c_h(t)=integral h K(hv) exp(v/2) E(t+v) dv.
+Its derivative exists by differentiating the shifted smooth compact
+kernel in the integral variable s=t+v, using local boundedness of E.
+The derivative L1 norm of h K(hv) exp(v/2) is O(h), so
+   sup_{I_B}|(C^c_(h_*))'| <= C h_* B^2 .
+Absolute value and positive-part truncation preserve Lipschitz bound.
+For every |t-B|<=1 choose an interval of length 1/T_B containing t
+inside I_B. On that interval P_B(s)>=P_B(t)-O(B^-2).
+Since J_T averages the top 1/T-length portion, it dominates this
+particular local average. Thus
+  sup_{|t-B|<=1}P_B(t) <= J_(T_B)(P_B)+O(B^-2).
+This receiver preserves the leading constant; no norm-of-reproducer
+factor multiplies c_B. It does NOT need a high-frequency spectral
+truncation or a sign cancellation estimate.
+
+[M-B41] PAPER — sharp upper envelope and converse.
+M02_UPPER gives sup_{|t-B|<=1}|C^c_(h_*)(t)| <= c_B+o(c_B).
+The unconditional compact one-sided monotonicity comparison of psi
+sandwiches E at |t-B|<=1/2 with C^c_(h_*)(t+/-1/h_*), allowing O(1)
+main-term and normalization corrections (under the derived RH bound,
+exp(B/2)/h_*<=1, B^2/h_* small). Therefore
+  limsup_{t->infty}|E(t)|/(log log t)^2 <= 1/(2*pi).
+Conversely this sharp upper envelope forces RH by the Mellin argument:
+E(t)=O((log log t)^2) makes F(s) holomorphic on Re(s)>0, contradicting
+an off-line pole. It bounds compact positive C^c_(h_*) uniformly
+on I_B by c_B+o(c_B), as shifts are tiny and normalization factor
+1+O(1/h_*). So J_(T_B)(P_B) <= sup P_B=o(c_B). The fixed-scale seal
+is automatically negligible after RH by coarse spectral wavelet
+bound O(log(2h)) and the exponentially small weight.
+Thus M02_UPPER is equivalent to the sharp upper envelope, not to the
+stronger raw uniform-tail approximation. M02_CONTRAST implies it;
+no reverse implication to M02_CONTRAST is asserted.
+
+[M-B42] PAPER — finite terminal prime-window form.
+For x=exp t and C^c_h, the exact expression is
+ C^c_h(log x)=x^(-1/2)[sum_{n>=1} Lambda(n)(1-F_K(h log(n/x)))
+                        -x M(1/h)].
+All prime terms are finite n<=x exp(1/(2h)); the kernel is 1 on
+n<=x exp(-1/(2h)), transitions on the compact window, zero beyond.
+This is the actual normalized smoothed cumulative prime error.
+Partial summation (AHVRPNT.A04 donor) gives exact alternative prefix
+form; A06 supplies finite Mellin identity infrastructure for the
+fixed-scale seal. Terminal excess is defined directly on this scalar
+without importing an unproved absolute tail statement.
+Existing M02_CONTRAST, M02_EXCESS_SE and fourth Wick moment donors
+remain optional mechanisms, not extra required inputs.
+
+New named Lean candidates (not compiled):
+  MONT.PositiveSmoothing.splineIdentity
+  MONT.PositiveSmoothing.lowerFace
+  MONT.PositiveSmoothing.oppositeLowerFace
+  MONT.TerminalUpper.holds
+  MONT.TerminalUpper.impliesRH
+  MONT.TerminalUpper.lipschitz
+  MONT.TerminalUpper.topMeanToSup
+  MONT.TerminalUpper.sharpEnvelopeEquiv
+  MONT.actualMontgomery_of_grid_terminalUpper
+
+======================================================================
+19. SHARPEST CURRENT TWO-ROOT CAPSTONE (PAPER)
+======================================================================
+
+  M01_GRID_INTEGER_RESIDUE
+  AND M02_UPPER_TERMINAL_EXCESS
+  -------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+M02_UPPER yields RH and the sharp upper envelope.
+M01_GRID + derived RH yields BOTH lower extremal inequalities via
+positive bandlimited smoothing, independent of any uniform tail.
+Therefore ordinary maximal-PNT with exact constants +/-1/(2*pi).
+The two open mathematical obligations are preserved; the analytical
+one is weakened from uniform explicit-formula approximation to the
+equivalent upper-envelope terminal excess. This is the preferred
+separated endpoint pair, not a purported proof of either.
+No new native check, CI request, publication or certification.
+
+
+
+======================================================================
+20. DEVELOPMENT ROUND 10 — SQUARE-LCM AND PRIME-PRODUCT SECANT PRECHAIN
+======================================================================
+
+2026-12-24 | PAPER + CACHE RECONNECT.
+No uniform smoothing estimate is needed in the final analytical
+endpoint. Use the actual compiled-library number-theoretic functions.
+
+[M02_SQUARE_LCM] OPEN — precise equivalent upper-envelope input:
+  limsup_{n integer -> infinity}
+    |log(lcm(1,...,n^2))-n^2| /
+    [n (log log log (n^2))^2] <= 1/(2*pi).
+
+[M-B43] CLASS/CACHE SOURCE — exact mathlib identity and sandwich.
+Source: LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/Chebyshev.lean
+  Chebyshev.psi_eq_log_lcmUpto (n : Nat) : psi n = log(lcmUpto n)
+  Chebyshev.psi_mono : Monotone psi
+  Chebyshev.theta_mono : Monotone theta
+  Chebyshev.theta_eq_log_primorial (x : Real) :
+    theta x = log(primorial floor_nat x)
+  Chebyshev.psi_sub_theta_le_mul_sqrt :
+    exists C, forall x, psi x-theta x <= C*sqrt x
+  Chebyshev.isBigO_psi_sub_theta_sqrt
+  Chebyshev.theta_le_psi.
+Actual library declarations inspected. No new native replay of the
+specific Montgomery combination performed. Do not use the weaker
+sqrt(x) log(x) bound when the stronger sqrt(x) theorem is available.
+If n^2<=x<(n+1)^2, monotonicity brackets psi(x) by square values.
+Center main terms differ by <=2n+1=o(sqrt(x)(log log log x)^2).
+Thus M02_SQUARE_LCM <=> sharp two-sign upper
+envelope limsup |psi(x)-x|/[sqrt(x)(log log log x)^2]<=1/(2*pi).
+Here "two-sign upper envelope" means both signs bounded, not existence
+of two extremal sequences. It implies RH by the Mellin argument (B02)
+or the cache-backed fourth-power receiver below. No separate RH seal.
+Together with M01 and the positive lower-face receiver A13--A14
+this proves Montgomery. Conversely upper envelope implies the
+square law (it does not itself imply M01).
+
+[M-B44] PAPER — exact C product recurrence / first difference.
+The already-defined actual prime product:
+  Secondgen.Admission.OddURH.PrincipalFourth.primeProduct
+  C(N)=product_{p<N, p prime}p^(N-p).
+Then C(N+1)=C(N)*primorial(N) by finite prime products.
+  log C(N+1)-log C(N)=theta(N).
+Thus the first-difference version of the square law is equivalent to
+M02_SQUARE_LCM: psi(N)-theta(N)=O(sqrt N), a known theorem.
+The recurrence is a new elementary port, not a previously checked
+name called primeProduct_succ. The source supplies the actual C
+definition and its Riesz identity, not this new Montgomery bound.
+
+[M-B45] PAPER — use only Riesz product values at consecutive squares.
+Put a=n^2,b=(n+1)^2,d=b-a=2n+1. Telescoping B44 gives
+  [log C(b)-log C(a)]/d - (a+b-1)/2
+    = (1/d) sum_{k=a}^{b-1}(theta(k)-k).
+Define M02_RIESZ_SECANT as
+  limsup_n |[log C((n+1)^2)-log C(n^2)]/(2n+1)
+              -(n^2+(n+1)^2-1)/2|
+         / [n (log log log(n^2))^2] <= 1/(2*pi).
+The monotone theta at a mesh boundary is between the preceding
+and following adjacent interval averages; both arithmetic mean
+centers differ by O(n). Interpolate inside the cell again, and
+use psi-theta=O(sqrt x). Hence M02_RIESZ_SECANT is equivalent to
+M02_SQUARE_LCM and M02_UPPER. The existing primeProduct is sampled
+without needing a direct first-difference theorem at n^2+1.
+
+[M-B46] PAPER — adaptive sparse mesh optional.
+Let L(x)=log log log x, choose integer x_0 large, and define
+  d_r=max(1,floor(sqrt(x_r)L(x_r)^2/log(3+L(x_r)))),
+  x_(r+1)=x_r+d_r.
+Then d_r=o(sqrt(x_r)L(x_r)^2) and d_r/x_r->0.
+The same secant identity and adjacent monotone comparison work with
+a=x_r,b=x_(r+1). The equivalent analytical law:
+  limsup_r |log C(b)-log C(a) - d_r(a+b-1)/2| /
+          [d_r sqrt(x_r)L(x_r)^2] <= 1/(2*pi).
+The mesh count up to X is of order
+  sqrt(X) log(3+L(X))/L(X)^2
+by summing reciprocal mesh gaps or integral comparison for the slowly
+varying log factors. It reduces sampling relative to squares. A
+fourth-power-only mesh has gaps too large for this elementary receiver;
+do not infer the sharp bound from fourth-power Riesz values.
+Square secants have simpler natural-number parameterization, so keep
+M02_RIESZ_SECANT as the preferred formal target and sparse mesh as
+an equivalent option.
+
+[M-B47] PAPER + HISTORICAL CHECKED RECEIVER — direct zero-line prechain.
+From M02_RIESZ_SECANT, for every 1/2<a<1,
+  theta(x) >= x - C_a x^a eventually,
+since sqrt(x)L(x)^2=o(x^a). Increase C_a for finite small x if needed.
+Integrate:
+  log C(N)=integral_0^N theta(u)du
+    >= N^2/2-B_a N^(1+a).
+For N=m^4, divide by N:
+  log C(m^4)/m^4 >= m^4/2-B_a (m^4)^a.
+This is the EXACT original CX_PNT_Q_FOURTH predicate:
+  Secondgen.Admission.OddURH.PrincipalFourth.CX_PNT_Q_FOURTH.
+Owner:
+  OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/
+       CX_PNT_Q_FOURTH/main.lean
+Endpoints inspected:
+  primeProduct
+  log_product_riesz
+  fourth_of_product
+  riemannHypothesis_of_CX_PNT_Q_FOURTH.
+Historical E02 native work evidence for CX_PNT_Q_FOURTH -> RH:
+  source 3f3b117a555681b8e9b44b233d70973b107388d0
+  https://github.com/randogelist/test/actions/runs/50598367483/job/156127543297
+  as recorded in CX_PNT_Q_FOURTH_CONVERSE/DERIVATION.md.
+The estimate is an explicit theorem argument; the reverse direction
+and sharp inequality have different paper/source evidence. No
+promotion of any project claim into an unconditional RH proof.
+New B47 gives a direct CACHE-backed receiver chain for zero line:
+  M02_RIESZ_SECANT -> CX_PNT_Q_FOURTH -> ordinary RH.
+It uses exact same C(N) object. It does NOT prove M02 from the older
+one-sided fourth-power lower bound, which is much weaker.
+
+Optional auxiliary exact integrated explicit-formula transport:
+  P(N)=sum_{k<N} psi(k)=log product_{k<N} lcmUpto(k).
+  T(N)=log C(N)=sum_{k<N} theta(k).
+  P(N)-T(N)=O(N^(3/2)) globally, but its DIFFERENCE across a local
+  cell [a,b] is O((b-a)*sqrt b) by termwise Chebyshev bound.
+Hence the local Riesz secant of P and of T differ only O(sqrt x)
+and have identical sharp upper target. Contrast the global
+O(x^(3/2)) Riesz error divided by a small gap: that crude bound
+is NOT sufficient for M02.
+Source-bound RHRed e02 receipt in C04 is a separate optional
+receiver:
+  RHRed.primeSum_integral
+  RHRed.deficit_of_squares (h : PrimeSquareLower)
+  RHRed.fromPrimeSquaresDirect (h : PrimeSquareLower) : RiemannHypothesis
+  RHRed.Box.integral_wave_le (hz, hT, hTX, hcap).
+Inspected source confirms the last two explicit hypotheses; do not
+erase them on the strength of the historical work-pass label.
+The sharp secant root is the open local estimate, not the existing
+coarse integrated wave inequality.
+
+======================================================================
+21. DEVELOPMENT ROUND 11 — ARITHMETIC FIRST HIT AND DYADIC INTEGER WEIGHTS
+======================================================================
+
+[M-A15] PAPER — remove lower time cutoff.
+For each epsilon>0, H>=2 with packet nonempty, define
+  T_H(epsilon)=1+(1/H)*min{n>=0 : Dgrid_H(n)<=epsilon}
+with inf=+infinity when empty. Use exact Dgrid phase from Section 14
+for this mathematical definition (integer modular approximation below
+is on each bounded candidate horizon, not unbounded n).
+
+[M01_FIRST_HIT] OPEN — upper first-hit exponent only:
+  lim_{epsilon downarrow 0} liminf_{H integer -> infinity}
+    log(log(e^e+T_H(epsilon)))/log H <= 1.
+The epsilon limit exists in the extended sense by monotonicity.
+Equivalently require a hit of any prescribed arbitrarily small
+defect tolerance cofinally in H with 0<=n<=H exp(H^(1+eta))
+for arbitrarily small positive eta (adjust slack by a smaller eta
+when converting logarithmic exponents).
+Former M01_GRID implies this; the explicit lower time guard is
+not required.
+
+[M-A16] PAPER — lower first-hit exponent automatic from M02.
+If M02 holds, it proves RH and the sharp upper envelope.
+At a grid hit t=n/H the low face has
+  S_H(t) >= (1-2*pi^2 epsilon) A_H.
+Positive spline smoothing A13 applies as t->infty. For bounded t,
+the local average remains bounded uniformly in H by the bound
+E(s)=O((1+|s|)^2) and integrability of K_+(u)u^2; hence such bounded
+times cannot achieve diverging A_H for fixed small epsilon.
+More generally truncate |u|<=H(1+t)/2. The tail absolute cost
+O(H^-3/(1+t)) is negligible. The positive average supplies
+a point s<=C(1+t) (ignore negative extension values) where
+E(s) >= (1-2*pi^2 epsilon-o(1)) A_H. By the upper envelope,
+  log log(e^e+T_H(epsilon))/log H
+    >= sqrt(1-2*pi^2 epsilon-o(1)).
+For epsilon<1/(2*pi^2) and finite hits, this is valid uniformly
+for large H. Empty hit set causes no issue. Thus the limit of
+liminf first-hit exponents as epsilon->0 is at least 1 whenever
+M02 holds. M01_FIRST_HIT is JUST THE REVERSE UPPER BOUND.
+Select cofinal heights/precision by diagonal and use the exact
+positive smoothing and cubic transfer to get both lower signs.
+No arbitrary lower time condition is needed in arithmetic target.
+
+[M-A17] PAPER — reduce to dyadic integer multiplicity weights, no
+real-weight rounding.
+By replacing H at a cofinal hit by greatest dyadic H'=2^J<=H
+and rounding t to nearest n/H', discard only O(log H) of the
+A_H mass (ratio H/H'<=2) and phase shift weighted squared cost
+O(log H'). The time exponent normalizer log H' differs by O(1).
+Thus vanishing-defect first-hit exponent is equivalent if packet
+heights restricted to dyadic 2^J; use slightly smaller slack
+to preserve horizon. For 2^(j-1)<gamma<=2^j define j=j(gamma);
+for 0<gamma<=1 set j=0. Exact positive integer weight:
+  W_gamma,J=m_gamma * 2^(J-j(gamma)).
+For all gamma<=2^J, W_gamma,J/H is comparable to
+2 m_gamma/sqrt(1/4+gamma^2), with absolute constants.
+After normalizing by total weight, vanishing weighted defect with
+one weight system iff it vanishes with the other, adjusting
+epsilon by constants. From RvM and dyadic comparison:
+  W=sum_j W_gamma,J ~ order H (log H)^2;
+  d_H <= C H log H.
+No numerical rounding of w_gamma is needed.
+
+[M-A18] PAPER — exact modular residue implementation.
+For any finite horizon N=floor(H exp(H^(1+eta))) choose POWER OF
+TWO Q>=H^2 N, Q>=4. Choose ODD integers a_gamma satisfying
+|a_gamma - Q gamma/(2*pi H)|<=2 using certified zero intervals.
+Odd means invertible modulo Q; if exact rounding lies on boundary,
+choose an approximate odd within the allowed fixed error.
+Uniform finite phase approximation error <=2N/Q=O(H^-2).
+With exact dyadic W_gamma,J, define
+  Dint_H(n) =
+    sum W_gamma,J dist_(4Q)(4 n a_gamma+Q)^2 /
+    [(4Q)^2 W], 0<=n<=N.
+Its vanishing minimum is equivalent (up to vanishing precision
+error and constant comparison of weights) to the original real
+weighted phase objective over that horizon.
+The complete actual zero and multiplicity certification input
+remains necessary. A finite table truncated at unjustified height,
+or finite successful searches, do not prove cofinal hit existence.
+
+[M-A19] PAPER — finite residue counting polynomial / DFT.
+For fixed 0<epsilon<1/8, let I_epsilon be residues s mod Q with
+dist_Q(s+Q/4)<=epsilon Q. Define the integer bad weight
+  B_H(n)=sum_gamma W_gamma,J [1-1_{a_gamma*n mod Q in I_epsilon}].
+Good mass >=(1-epsilon)W is equivalent to B_H(n)<=epsilon W.
+Markov gives B_H(n)/W <= Dint_H(n)/epsilon^2;
+conversely Dint_H(n)<=epsilon^2+B_H(n)/(4W).
+Thus requiring some n within the critical horizon with bad-weight
+fraction tending to zero as face tolerance tends to zero is
+equivalent to M01_FIRST_HIT (tolerance adjustment allowed).
+Define exact finite polynomial
+  P_H,N(z)=sum_{n=0}^N z^B_H(n).
+The event exists iff sum_{k<=epsilon W} [z^k]P_H,N(z)>0.
+For each gamma, f_gamma(s)=z^W_gamma+
+(1-z^W_gamma)*1_{s in I_epsilon}, s mod Q.
+Let hat f(m)=Q^(-1)sum_s f(s)exp(-2*pi*i*m*s/Q).
+Then exact by finite DFT:
+  P_H,N(z)=sum_{m in (Z/Q)^d} prod_gamma hat f_gamma(m_gamma)
+            sum_{n=0}^N exp(2*pi*i*n*(sum a_gamma m_gamma)/Q).
+This is an integer polynomial equality; complex Fourier
+representations are exact, not numerical anti-concentration.
+The coefficient positivity is an OPEN cofinal arithmetic claim.
+
+[M-A20] OPEN STRONGER ARITHMETIC DONOR + PAPER pressure receiver
+For fixed epsilon and eta, evaluate z=e^-1. Let p=|I_epsilon|/Q,
+p comparable to epsilon as Q large. Independent residue constant
+Fourier term
+  Z0=prod_gamma [p+(1-p)e^(-W_gamma)] >= p^d_H.
+A genuine sufficient finite signed-pressure donor:
+  P_H,N(e^-1)/(N+1) >= (1/2) Z0
+cofinally in H at the prescribed critical horizon, for each fixed
+epsilon and eta. This is stronger than first-hit existence.
+Indeed the LHS <= exp(-min_n B_H(n)), whence
+  min_n B_H(n)/W <= [d_H log(1/p)+log 2]/W
+                = O_epsilon(1/log H) -> 0.
+Then A19 gives weighted phase defect at most epsilon^2+o(1).
+Take epsilon down to zero and eta down to zero cofinally.
+The positive constant term is elementary; signed nonconstant finite
+Fourier cancellation for the certified actual zero frequencies is
+the OPEN donor. No assumption of independence, CRT across different
+coordinates, or uniform small divisors is silently inserted.
+
+======================================================================
+22. STRENGTHENED ANALYTICAL / ARITHMETICAL PRECHAIN INDEX
+======================================================================
+
+PREFERRED FROZEN TWO-ROOT CAPSTONE (paper):
+   M01_FIRST_HIT_EXPONENT (dyadic exact residue equivalent)
+   AND M02_RIESZ_SECANT (square or sparse mesh equivalent)
+   -> RH + both lower extrema + sharp upper envelope
+   -> MONTGOMERY_MAXIMAL_PNT.
+
+ANALYTICAL PRECHAIN:
+  [OPEN]  M02_RIESZ_SECANT: signed adjacent Riesz-product secants.
+  [PAPER] B44-B46: finite C product recurrence / Riesz averages /
+                  monotone mesh interpolation.
+  [CACHE/CLASS SOURCES] Chebyshev.theta_mono, psi_mono,
+      theta_eq_log_primorial, psi_eq_log_lcmUpto,
+      psi_sub_theta_le_mul_sqrt, isBigO_psi_sub_theta_sqrt.
+  [PAPER] sharp upper prime error envelope.
+  [PAPER] B47: integrate weaker x^a envelope for every a>1/2,
+               exact CX_PNT_Q_FOURTH predicate.
+  [CACHE] Secondgen.Admission.OddURH.PrincipalFourth.
+      riemannHypothesis_of_CX_PNT_Q_FOURTH
+      (historical E02 receipt above, with CX as explicit premise).
+  [PAPER] RH follows within the capstone, with no new open root.
+  Optional analytic donors: M02_UPPER, M02_CONTRAST, M02_EXCESS_SE,
+      M02_WICK, M02_WINDOW, M02'; all prior wavelet identities
+      conserved. The historical RHRed integrated formula and AHVR
+      Mellin/Poisson source endpoints are reusable support, not a
+      verified uniform sharp secant estimate.
+
+ARITHMETICAL PRECHAIN:
+  [OPEN] M01_FIRST_HIT_EXPONENT, equivalently a cofinal weighted
+      modular bad-mass count using exact dyadic multiplicities.
+  [PAPER] A17-A19: grid, integer coefficient normalization,
+      finite cyclic Fourier polynomial / coefficient positivity.
+  [OPTIONAL OPEN STRONGER DONOR] A20 finite pressure lower bound.
+  [CACHE/SRC] actual multiplicity, analytic order, count and
+      spectral occurrence ports A16, A17, A30, A34, A35, C02.
+      A35 is a conditional coarse dyadic count, not the classical
+      sharp Riemann-von Mangoldt theorem.
+  [CLASS] Riemann-von Mangoldt standard sharp mass asymptotic
+      under derived RH, required formal port;
+      no further mathematical conjecture.
+  [PAPER] A15-A16: no artificial lower time restriction, analytic
+      upper envelope forces lower first-hit exponent.
+  [PAPER] A13-A14: existing cubic-spline positive smoothing
+      transports two low faces to actual prime errors, independent
+      of a uniform high-zero approximation.
+  [PAPER] cubic sign transfer and eta/epsilon diagonal complete
+      the lower extremal inequalities.
+
+New Lean cache reconnect priorities (not yet requested or compiled):
+  P01 MONT.PrimeProduct.succ_primorial
+  P02 MONT.PrimeProduct.log_secant
+  P03 MONT.PrimeProduct.secant_iff_upperEnvelope
+  P04 MONT.PrimeProduct.secant_to_CX_PNT_Q_FOURTH
+      Reuse historical log_product_riesz / CX -> RH receiver at exact
+      source scope. Check namespace, casts, floors and actual psi.
+  P05 MONT.Grid.dyadicIntegerWeights
+  P06 MONT.Grid.firstHit_iff_badMass
+  P07 MONT.Grid.finiteCountingDFT
+  P08 MONT.Grid.pressureToFirstHit
+  P09 MONT.FirstHit.positiveSmoothingLower
+  P10 MONT.actualMontgomery_of_firstHit_rieszSecant
+
+Do not claim these P01--P10 are existing compiled declarations:
+they are proposed theorem names and typed mathematical obligations
+for source development. The inspected cache donors above are
+existing theorem names with historical evidence and explicit
+hypotheses; use them instead of rebuilding where exact compatibility
+is established. In particular no hidden RH, ELI, Hardy-Littlewood,
+AHVR, M149 or CX_GIGA_GP hypothesis in the final capstone.
+No new CI/read-poll loop or GitHub publication conducted in this
+file development. Both actual mathematical roots remain OPEN.
+
+
+
+======================================================================
+23. DEVELOPMENT ROUND 12 — EXACT INTEGRATED-ZERO SECANT INTERFACE
+======================================================================
+
+2026-12-24 | PAPER + CLASSICAL FORMULA PORT | No new root.
+Use the actual integrated Mangoldt sum
+  P(x)=sum_{k<=x}(x-k)Lambda(k),
+and C,T from B44-B45. P is the first Riesz mean of the actual psi.
+For x>1 the integrated explicit formula (absolute sum, with analytic
+multiplicities) is
+  P(x)=x^2/2 - log(2*pi)*x
+       - sum_rho x^(1+rho)/(rho(1+rho))
+       + zeta'(-1)/zeta(-1)
+       - sum_{j>=1} x^(1-2j)/(2j(2j-1)).
+See CX_PNT_Q_FOURTH_CONVERSE/DERIVATION.md Section 3 and standard
+integrated explicit formula. Every actual nontrivial zero participates,
+including off-line zeros; no RH is inserted at this step.
+At any fixed x, absolute convergence follows from the count
+O(T log T) and the two reciprocal factors. The weighted cutoff
+vanishes at jumps, so no half-weight correction is needed.
+
+[M-B48] PAPER — local signed integrated-zero secant.
+For a,b integer mesh neighbors, delta=(b-a)/a>0, Delta=b-a,
+define
+  F_delta(rho)=[(1+delta)^(1+rho)-1]/[delta(1+rho)]
+              = integral_0^1 (1+delta*u)^rho du.
+The exact signed normalized secant relation (bounded archimedean
+and prime-power correction) is
+  [log C(b)-log C(a)-Delta(a+b-1)/2]/[Delta sqrt(a)]
+    = -sum_rho [a^(rho-1/2)/rho] F_delta(rho) + O(1)
+uniformly when b/a is bounded and a->infty.
+Derivation: subtract the P(b) and P(a) integrated formulas, divide
+by Delta sqrt(a); the constant cancels and the trivial-zero derivative
+is O(a^-2). Then use
+  |[P(b)-T(b)]-[P(a)-T(a)]| <= C Delta sqrt(b)
+from the ACTUAL term-by-term psi-theta bound, not a difference of two
+crude global O(x^(3/2)) errors. The discrete main term adjustment
+(a+b-1)/2 versus (a+b)/2 is O(1) before normalization.
+The formula is valid at each fixed pair a,b without RH. The exact
+all-zero sum is absolutely convergent at that pair from rho(1+rho)
+denominator. All normalizations and signs preserved.
+
+Consequently M02_RIESZ_SECANT is equivalent to the ALL-ZERO signed
+quantity:
+  limsup |sum_rho a^(rho-1/2) F_delta(rho)/rho| / L(a)^2
+    <= 1/(2*pi),
+where a,b are the consecutive square (or proven sparse mesh)
+endpoints and L(a)=log log log a.
+No off-line terms are suppressed by assumption: the secant law
+itself excludes them through the analytical prechain.
+
+[M-B49] PAPER + CACHE BOUNDARY — actual integrated wave kernel.
+Under RH,
+  |F_delta(rho)| <= C min(1,1/(delta |1+rho|))
+for bounded b/a. First bound from the integral representation.
+Second from the finite endpoint-difference formula. On RH,
+a^(rho-1/2)=exp(i gamma log a), exposing the exact signed phase.
+This is the high-frequency kernel cutoff and transport appropriate
+to the local Riesz estimate. The crude absolute high-zero tail
+is not automatically o(L(a)^2); do not replace the signed sum by
+separate absolute bounds and assert the target.
+Inspected historical cache owner RHRed/RHRed/Wave.lean (relative
+to package rh-red: RHRed/Wave.lean):
+  RHRed.Box.wave_integrable
+  RHRed.Box.integral_wave_le {z : C} (hz : 0 < z.re)
+    {T X : R} (hT : 2<=T) (hTX : T<=X)
+    (hcap : X^z.re <= 2 sqrt X) :
+     integral_T^X (wave z u).re <= 4*(X sqrt X)*weight z.
+This bound is an existing integrated-wave receiver with explicit cap.
+It is NOT the normalized sharp LOCAL secant cancellation.
+Also RHRed/DirectSum.lean:
+  RHRed.primeSum_integral (N) (hN:1<=N) :
+    primeSum N = integral_1^N classPsi 1 t
+  RHRed.deficit_of_squares (h : PrimeSquareLower)
+  RHRed.fromPrimeSquaresDirect (h : PrimeSquareLower).
+These names were inspected at main; C04 records historical e02
+source-bound evidence. Keep the explicit hypotheses. Do not rely on
+unverified current axiom reports or claim a closed RH theorem.
+The new B48 port may reuse the actual integrated formula and these
+finite-wave/prime-sum primitives; controlling its normalized signed
+local secant is still the OPEN M02 estimate. The proof of
+M02 -> RH should prefer the checked CX_PNT_Q_FOURTH receiver B47.
+
+======================================================================
+24. DEVELOPMENT ROUND 13 — FINITE BINOMIAL / FEJER ARITHMETIC PRECHAIN
+======================================================================
+
+[M-A21] PAPER — exact finite binomial phase localizer.
+Use the dyadic H=2^J, certified modular approximants a_j/Q (Q power
+of two, a_j odd), exact integer weights W_j, W=sum_j W_j from A17-18,
+and horizon N=floor(H exp(H^(1+eta))) (smaller slack when transporting).
+For each j let independent integer variable
+  K_j = Binomial(2W_j,1/2)-W_j.
+K=sum K_j, R=sum a_j K_j mod Q.
+Exact trigonometric-polynomial expansion:
+  cos(phi/2)^(2W_j)
+    = 4^(-W_j) sum_{k=-W_j}^{W_j} binom(2W_j,W_j+k) exp(i k phi).
+Let
+  Loc(n)=prod_j cos(pi*a_j*n/Q+pi/4)^(2W_j),
+  nu_N(n)=(N+1-|n|)/(N+1)^2, n=-N,...,N.
+Then
+  sum_n nu_N(n) Loc(n)
+    = E_K[cos(pi*K/2) Fejer_N(R)],
+  Fejer_N(R)=|(1/(N+1)) sum_{n=0}^N exp(2*pi*i*n*R/Q)|^2.
+This is an exact finite identity, obtained by DFT and symmetry.
+The triangular weights are nonnegative and sum to 1.
+Odd classes vanish. Class 0 mod4 contributes positively and class 2
+negatively; all Fejer factors are nonnegative. There is no
+oscillatory center-phase multiplier. All underlying binomial
+probabilities are rational; Fourier operations on residues mod Q
+are exact algebraic identities, not floating-point evidence.
+
+[M-A22] PAPER — pressure-to-first-hit receiver.
+Let Dint_H be the modular squared defect from A18. For each phase
+x mod 1, |sin(pi*x)|>=2||x||. Since (1-y)^W<=exp(-W*y) for 0<=y<=1,
+  Loc(n) <= exp[-4 W Dint_H(n)].
+If the signed pressure in A21 is at least exp[-o(W)] cofinally
+at every arbitrarily small fixed time slack, at least one
+|n|<=N has Dint_H(n)=o(1). For negative n use the corresponding
+opposite face at positive time and cubic transfer, with smaller
+slack allowed to multiply time by 3. Rational approximation error
+is o(1) uniformly over the extended symmetric horizon. Thus A16
+positive-smoothing/time-cost receiver gives M01_FIRST_HIT.
+Under RH just derived from M02, W~order H(log H)^2; the zero-mode
+probability is
+  q0=prod_j 4^(-W_j) binom(2W_j,W_j)
+      >= prod_j 1/(2W_j+1) >= exp[-C H log H].
+First inequality uses the central binomial as largest term of
+a probability distribution with 2W_j+1 terms. Second follows
+from dyadic zero count and analytic multiplicities:
+  sum_j log(2W_j+1)
+    <= sum_j [C log(2+H/max(1,gamma_j))+C log(1+m_j)]
+    <= C' H log H
+by dyadic shells and sum_j m_j=O(H log H).
+Hence a constant fraction of q0 is a sufficient pressure lower
+bound, with room in the exponent. This is stronger than the first
+hit itself; not necessary and not an additional required root.
+
+[M-A23] PAPER — finite modular ellipsoid cutoff.
+For each K_j:
+  E exp(u K_j)=(cosh(u/2))^(2W_j)<=exp(W_j u^2/4),
+  Pr(|K_j|>v)<=2 exp(-v^2/W_j),
+  E exp(K_j^2/(2W_j))<=3.
+Last bound follows by integration of the tail; no normal
+approximation. Independence then gives
+  Pr(sum K_j^2/W_j>R0^2)<=3^d_H exp(-R0^2/2).
+Set R0^2=C H log H with C sufficiently large relative to the
+constant in the lower q0 estimate.
+
+To sharpen the finite time sieve, take r=ceil(C1 H log H),
+M=floor(N/r). Let n be a sum of r independent differences of
+uniform integers on {0,...,M}. This probability law is symmetric
+and supported on [-r M,r M] subset [-N,N]. Its characteristic
+function at the residue R is
+  Fejer_M(R)^r = |(1/(M+1)) sum_{n=0}^M exp(2*pi*i*n*R/Q)|^(2r).
+It replaces Fejer_N in the exact identity A21, still with the
+same mod-4 signs. For nonzero R, dist_Q(R)<=Q/2 and
+sin(pi dist_Q(R)/Q)>=2 dist_Q(R)/Q, so the geometric sum yields
+  Fejer_M(R)^r <= min(1,Q/[2(M+1)dist_Q(R)])^(2r).
+Outside dist_Q(R)<=C2 r Q/N the factor is exponentially small
+in r (take fixed C2 large and M+1>=N/r). Thus both tails together
+are o(q0) by fixed large constants C,C1,C2.
+The finite ellipsoid-strip remaining region is
+   sum_j k_j^2/W_j <= C H log H,
+   dist_Q(sum_j a_j k_j) <= C2 r Q/N
+          = O(H log H Q/N).
+On this region the exact incompatible class is sum k_j=2 mod4.
+A sufficient open donor is
+   sum_{k in that region, sum k_j=2 mod4}
+       prod_j 4^(-W_j) binom(2W_j,W_j+k_j) <= q0/2.
+Only k_j in [-W_j,W_j] have nonzero weight. This drops the Fejer
+factor <=1, so stronger than the needed weighted comparison.
+All compatible modes can only help. Then signed pressure
+>= q0/2-o(q0) and A22 supplies first-hit recurrence.
+No claim that actual certified zero ordinates satisfy this bound.
+Only one arithmetic root remains: M01_FIRST_HIT (or equivalent
+dyadic weighted residue counting), not both binomial and first hit.
+
+Proposed new Lean endpoints (not checked):
+  MONT.IntegratedSecant.explicitFormulaDifference
+  MONT.IntegratedSecant.primePowerDifference
+  MONT.IntegratedSecant.signedZeroSecantEquiv
+  MONT.BinomialFejer.cosPowerExpansion
+  MONT.BinomialFejer.mod4CollisionIdentity
+  MONT.BinomialFejer.pressureToFirstHit
+  MONT.BinomialFejer.centeredSubGaussian
+  MONT.BinomialFejer.ellipsoidStripTail
+  MONT.BinomialFejer.incompatibleMassDonor
+Use native finite sums, binomial identity, complex roots of unity and
+actual zero multiplicities: these are narrow mathematical ports, not
+existing compiled theorem names. The actual signed secant bound and
+finite incompatible-mode mass comparison are not proved by the
+historical cache. Classical explicit formula/zero counting ports and
+finite algebra identities are the theoremic receiving infrastructure.
+
+======================================================================
+25. FINAL CONSOLIDATED STRONGEST PRECHAINS / CHECK PLAN
+======================================================================
+
+MERGED SINGLE B-TIER REGISTER. All earlier rounds are kept as donor
+routes or alternatives. The preferred simplest final roots remain:
+
+  (A) M01_FIRST_HIT_EXPONENT
+      dyadic exact multiplicity-weighted modular minimum / hit count.
+  (B) M02_RIESZ_SECANT
+      sparse or consecutive-square secants of the frozen actual C(N).
+
+Analytical prechain to (B):
+  actual C(N) = exp(T(N))                     CACHE identity
+  actual P(N) = sum (N-j)Lambda(j)            CACHE/CLASS identity
+  local prime-power difference O(Delta sqrt b) CLASS/PAPER
+  exact integrated-zero secant (B48)          PAPER/CLASS PORT
+  signed local secant upper law               OPEN, equivalent B
+  monotone square/sparse interpolation        PAPER + CACHE theta_mono
+  psi-theta O(sqrt x)                         CACHE support
+  CX_PNT_Q_FOURTH from B47                    PAPER new adapter
+  riemannHypothesis_of_CX_PNT_Q_FOURTH        CACHE E02 conditional
+  sharp actual upper envelope + RH           derived if B supplied.
+
+Arithmetical prechain to (A):
+  actual zero occurrence and multiplicity    CACHE + CLASS reconnect
+  dyadic integer weights, certified residues PAPER
+  weighted bad-mass count / first hit         PAPER equivalent root
+  finite binomial/Fejer identity (A21)        PAPER
+  ellipsoid and strip truncation (A23)        PAPER
+  incompatible mass <= q0/2                  OPEN stronger donor
+  first-hit exponent upper law                OPEN (A)
+  lower exponent forced by analytical upper  PAPER
+  positive spline smoothing + cubic transfer PAPER/CLASS port
+  both lower extremal inequalities            derived if A and B hold.
+
+Final:
+  M01_FIRST_HIT AND M02_RIESZ_SECANT
+  -> MONTGOMERY_MAXIMAL_PNT.
+
+Exact evidence anchors already recovered:
+  AHVRPNT release v12 reduction evidence (C01)
+  CX_PNT_Q_FOURTH E02 50598367483/job/156127543297
+       source 3f3b117a555681b8e9b44b233d70973b107388d0
+  RHRed e02 50567720109 source 9e9551f322ffc24138d3d458af57753178f76e63
+       historical endpoint inventory and shown explicit hypotheses
+  Montgomery old AX/WX conditional receiver (historical documented
+       source-bound work pass; exact receipt not found in this review).
+No new CI check was requested or performed, and neither of the
+two open root estimates has a native or paper proof.
+
+
+
+======================================================================
+26. DEVELOPMENT ROUND 14 — FINITE ALL-ZERO SECANT, NO RH PREMISE
+======================================================================
+
+2026-12-24 | PAPER + CLASSICAL FORMALIZATION PORT.
+The exact signed secant B48 is already absolutely convergent at each
+fixed a,b. The following quantitative truncation strengthens the
+analytical prechain without assuming the very RH conclusion it yields.
+
+[M-B50] PAPER — uniform finite spectral cutoff.
+For current consecutive-square or the proposed sparse-mesh endpoints
+a<b, let Delta=b-a, delta=Delta/a. We have Delta>>sqrt a and
+delta<=1 eventually. Every actual nontrivial zero rho satisfies
+0<Re rho<1; multiplicities are included in every sum.
+For |Im rho|>=1,
+  |a^(rho-1/2) F_delta(rho)/rho|
+    <= C sqrt a / [delta (1+|Im rho|)^2].
+Proof: |a^(rho-1/2)|<=sqrt a, and the difference-of-powers formula
+for F_delta in B48 bounds it by C/[delta |1+rho|], uniformly
+for 0<Re rho<1 and 0<delta<=1.
+Actual unconditional zero count O(T log T), multiplicity-aware,
+gives the absolute tail by dyadic summation:
+  sum_{|Im rho|>T} |a^(rho-1/2) F_delta(rho)/rho|
+    <= C (sqrt a/delta) log(2T)/T.
+Here sqrt a/delta = a^(3/2)/Delta << a.
+Set T_a=a*(log(2a))^2. Then the tail is O(1/log a).
+This proof uses only the full nontrivial-strip geometry and coarse
+zero count, not the critical line, actual signed local cancellation,
+or any off-line zero exclusion. HVR/xi cumulative-count and exact
+occurrence transport (C02) are the natural narrower Lean cache
+donors; check the all-zero (NOT just critical-line) carrier.
+The standard coarse count port is required, not a new conjecture.
+
+[M02_FINITE_ALLZERO] OPEN, EQUIVALENT ANALYTICAL ROOT:
+For a,b consecutive endpoints in the selected square/sparse mesh,
+with delta=(b-a)/a,
+  limsup |sum_{actual rho: |Im rho|<=a*(log(2a))^2}
+                   [a^(rho-1/2)/rho] F_delta(rho)|
+         /(log log log a)^2 <= 1/(2*pi).
+Weights include analytic multiplicities and both signs of height.
+No zero-line filtering, omissions, artificial zeros or mode
+replacement. By B48 and B50 this is EXACTLY equivalent to
+M02_RIESZ_SECANT, up to vanishing normalized O(1) translation.
+Keep M02_RIESZ_SECANT as preferred simple statement already matching
+primeProduct; the finite all-zero formulation is a new exact
+spectral prechain representation, not a third required root.
+It may help source development because the target sum is finite.
+
+Proposed Lean reconnects (not yet actual source declarations):
+  MONT.IntegratedSecant.allStripCoefficientBound
+  MONT.IntegratedSecant.allZeroReciprocalTail
+  MONT.IntegratedSecant.finiteAllZeroEquiv
+Cache area: C02 actual HVR xi occurrence multiplicity count and
+RiemannHypothesis/Reduction/BacklundCanonicalDivisor.lean actual
+zeta occurrence equivalences. RHRed.Box.integral_wave_le is an
+integrated estimate requiring hcap; it cannot prove this signed
+finite estimate without an additional argument. Preserve its
+original premise. Formalize the all-strip bound directly from the
+exact finite-difference kernel, then use the existing count port.
+
+======================================================================
+27. DEVELOPMENT ROUND 15 — LITERAL INTEGER COEFFICIENT PRECHAIN
+======================================================================
+
+[M-A24] PAPER — exact group-ring coefficient encoding.
+Fix a dyadic H=2^J with certified actual critical-line ordinate
+packet as in A17-18. Exact positive integer W_j=m_j 2^(J-j(gamma_j))
+(or special finite low bin), total W. For prescribed time slack,
+N=floor(H exp(H^(1+eta))) and power-of-two Q>=H^2 N, Q>=4;
+choose odd a_j with |a_j-Q gamma_j/(2*pi H)|<=2.
+No evaluation of real weights or precise half-integer rounding.
+Define the positive common denominator Lw=lcm_j W_j.
+Work with integer coefficients in the group ring of Z/4 x Z/Q,
+with extra ordinary polynomial indeterminate U:
+  X^4=1, Y^Q=1.
+Form
+  P(U,X,Y)=product_j sum_{k=-W_j}^{W_j}
+          binom(2 W_j,W_j+k) U^(Lw*k^2/W_j) X^(k mod 4)
+                               Y^(a_j*k mod Q).
+Every U exponent is a nonnegative INTEGER because W_j|Lw.
+All X,Y group exponents are canonical residues. This polynomial
+has finite integer coefficients and an exact coefficient
+interpretation:
+  [U^e X^c Y^r]P =
+  sum_{k vector: sum Lw*k_j^2/W_j=e,
+                   sum k_j=c mod4, sum a_j k_j=r mod Q}
+       prod_j binom(2 W_j,W_j+k_j).
+This follows by finite distributivity; no asymptotic or probability
+assumption. Sparse coefficient convolution of the factors is an
+optional implementation, with energy above the cutoff safely
+discarded because U exponents are nonnegative. Size may be
+prohibitive in practice; no claim of efficient exhaustive search.
+
+[M-A25] PAPER — integer strip, energy and central binomial count.
+Choose sufficiently large FIXED natural constants C0,C1,C2.
+Since H=2^J, H log H is comparable to HJ. Set
+  E0=C0 HJ Lw,  r0=C1 HJ,  M=floor(N/r0),
+  R0=ceil(C2*r0*Q/N).
+For sufficiently large H, M>=1. All cutoffs E0,r0,R0 are integers
+(the last is integer ceiling of a rational number).
+Define
+  BADINT(H,Q,N)=sum_{0<=e<=E0, dist_Q(r)<=R0}
+                              [U^e X^2 Y^r]P(U,X,Y).
+  CENTRAL(H)=prod_j binom(2 W_j,W_j).
+This is a nonnegative natural integer sum. Normalize by 4^W:
+  BADINT/4^W = total binomial probability in the incompatible
+  class inside the ellipsoid-strip cutoff of A23.
+  CENTRAL/4^W = q0.
+Thus literal sufficient finite comparison (stronger donor):
+  2*BADINT(H,Q,N) <= CENTRAL(H).
+Because A23 bounds the outside tails by o(q0) with sufficiently
+large constants, the positive signed binomial/Fejer pressure is at
+least q0/2-o(q0) at each such height. By A22, that is
+exp[-O(H log H)] = exp[-o(W)] after the derived RH and count/mass
+asymptotics. Therefore there exists a hit with vanishing defect,
+and the critical time cost plus cubic/smoothing receivers yields
+M01_FIRST_HIT_EXPONENT. Cofinal validity of the comparison at
+each prescribed arbitrarily small time slack is OPEN.
+The finite comparison is a sufficient donor stronger than the
+first-hit minimum itself. It is not a third required root.
+
+[M-A26] PAPER — precise finite formalization interface.
+Use Nat/Int arithmetic, Finset sums/products and finite cyclic residue
+types ZMod 4, ZMod Q (or explicit indices Fin 4 / Fin Q).
+The U energy accumulator is Nat, with exact division by W_j via
+Lw being their lcm. Coefficient expansion can be modeled directly
+by finite functions on bounded energy/state triples; avoid requiring
+a general multivariate polynomial library if costly. Central product,
+bad coefficient sum and inequality are exact nonnegative integers.
+Candidate theorem names (NOT existing checked declarations):
+  MONT.BinomialFejer.coefficientProduct
+  MONT.BinomialFejer.badIntegerMass
+  MONT.BinomialFejer.centralIntegerMass
+  MONT.BinomialFejer.integerCertificateToPressure
+  MONT.BinomialFejer.integerCertificateToFirstHit.
+Existing exact source ports for actual zero counts/multiplicity
+remain the AHVR/HVR selectors indexed in C01/C02 and Section 22.
+Nat.choose/big-operator/finite residue algebra are elementary Lean
+infrastructure, not a claim that the new integer estimate has
+already been formalized in attack-on-stokes.
+No actual numerical coefficient computation is asserted here.
+
+======================================================================
+28. FINAL CONSOLIDATED PRECHAIN MAP — SINGLE B-TIER DELIVERABLE
+======================================================================
+
+PREFERRED MATHEMATICAL ROOTS (both remain OPEN):
+  M01_FIRST_HIT_EXPONENT (dyadic exact residue equivalent)
+  M02_RIESZ_SECANT (equivalent M02_FINITE_ALLZERO).
+
+ARITHMETIC donor flow:
+  actual zero occurrence and multiplicity       [CACHE/SRC]
+  H=2^J integer weights + modular approximants  [PAPER]
+  binomial Fourier product / cyclic Fejer       [PAPER]
+  subGaussian ellipsoid + high-power strip tail [PAPER]
+  group-ring coefficient interpretation         [PAPER]
+  2*BADINT<=CENTRAL cofinally                  [OPTIONAL OPEN DONOR]
+  first-hit exponent                            [OPEN ROOT M01]
+  derived-RH positive smoothing + cubic        [PAPER/CLASS PORT]
+  sharp lower extrema of actual psi.
+
+ANALYTICAL donor flow:
+  actual C(N) product/Riesz identity            [CACHE]
+  actual local Mangoldt-prime-power comparison  [CLASS/CACHE SOURCE]
+  integrated explicit formula finite secant     [PAPER/CLASS PORT]
+  unconditional finite all-zero truncation     [PAPER/CLASS PORT]
+  signed finite secant asymptotic              [OPEN ROOT M02]
+  monotonic sparse/square secants -> envelope   [PAPER]
+  exact original CX_PNT_Q_FOURTH predicate       [PAPER NEW ADAPTER]
+  CX_PNT_Q_FOURTH -> RH                         [HISTORICAL E02]
+  sharp upper envelope + RH.
+
+CAPSTONE:
+  M01 + M02 -> MONTGOMERY_MAXIMAL_PNT.
+No additional mathematical conjectural premise. Neither root proved.
+Mathematical identities / truncations and source reconnects are
+B-Tier paper results; native verification must respect actual statement,
+source pin, worker, dependency/axiom evidence. No new native work pass.
+All prior development rounds, sufficient older wavelet and theta
+routes, and inspected cache evidence are contained in this single TXT.
+
