@@ -283,7 +283,8 @@ open scoped BigOperators
 
 noncomputable def pc31CenterClusters (R : ℕ) : Finset (Set (BondVertex R)) := by
   classical
-  exact Finset.univ.filter (fun K => IsingCriticality.boxCenter 3 R ∈ K)
+  exact Finset.univ.filter (fun K => IsingCriticality.boxCenter 3 R ∈ K ∧
+    ∀ x ∈ K, ¬ IsingCriticality.OnBoxBoundary 3 R x)
 
 theorem PC31_CENTER_CLUSTER_MARGINAL (R : ℕ) (p : ℝ) :
     (∑ K ∈ pc31CenterClusters R, bernoulliExpectation (bondEdges R)
@@ -298,7 +299,13 @@ theorem PC31_CENTER_CLUSTER_MARGINAL (R : ℕ) (p : ℝ) :
   rw [hh]
   have hm : pc31BoundaryCluster R A ∈ pc31CenterClusters R ↔
       ¬ boundaryConnected R A := by
-    simp [pc31CenterClusters, PC31_CENTER_CLUSTER_IFF]
+    constructor
+    · intro h
+      exact (PC31_CENTER_CLUSTER_IFF R A).mp (Finset.mem_filter.mp h).2.1
+    · intro h
+      apply Finset.mem_filter.mpr
+      exact ⟨Finset.mem_univ _, (PC31_CENTER_CLUSTER_IFF R A).mpr h,
+        fun x hx => PC31_CLUSTER_DISJOINT_BOUNDARY R A x hx⟩
   by_cases h : boundaryConnected R A
   · have hn : pc31BoundaryCluster R A ∉ pc31CenterClusters R := fun he => hm.mp he h
     simp [hn, bondIndicator, h]
@@ -312,7 +319,7 @@ theorem PC31_GP_CENTER_FLUX (R : ℕ) (p c : ℝ)
   classical
   apply PC31_GP_UNIFORM_EXTRACTION R (pc31CenterClusters R) p c hp
   · intro K hK
-    exact (Finset.mem_filter.mp hK).2
+    exact (Finset.mem_filter.mp hK).2.1
   · exact hc
   · exact PC31_CENTER_CLUSTER_MARGINAL R p
 
