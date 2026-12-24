@@ -335,3 +335,27 @@ theorem PC31_CLUSTER_INDICATOR_LOCAL (R : ℕ)
   rw [propext he]
 
 end IsingMatching
+
+namespace IsingMatching
+
+noncomputable def pc31RestrictedConnection (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R)
+    (A : Finset (BondVertex R × BondVertex R)) : ℝ := by
+  classical
+  exact if x ∈ K ∧ y ∈ K ∧
+    (openGraph R (A ∩ pc31InternalEdges R K)).Reachable x y then 1 else 0
+
+theorem PC31_RESTRICTED_CONNECTION_LOCAL (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R)
+    (A : Finset (BondVertex R × BondVertex R)) :
+    pc31RestrictedConnection R K x y A =
+      pc31RestrictedConnection R K x y (A ∩ pc31InternalEdges R K) := by
+  classical
+  have hh : (A ∩ pc31InternalEdges R K) ∩ pc31InternalEdges R K =
+      A ∩ pc31InternalEdges R K := by
+    ext e
+    simp [Finset.mem_inter, and_assoc]
+  unfold pc31RestrictedConnection
+  rw [hh]
+
+end IsingMatching
