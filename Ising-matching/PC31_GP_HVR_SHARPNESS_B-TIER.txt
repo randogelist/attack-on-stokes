@@ -244,3 +244,16 @@ BX19: map set configurations to Boolean configurations by membership indicator; 
 ACTIVE STATUS (supersedes prior status): BX01–BX19 paper closed; no WX. No new Lean verification claimed.
 A-Tierability ready
 Remaining WX endpoints: 0
+
+REVISION — CONSOLIDATED A-TIER SPINE (native work evidence, not final admission)
+GP finite supplier: BondPivotal -> BondExpectation -> BondDeletion -> BondBernoulliDerivative.
+Native receipts: 51648396214 (24848d6d1b5e8071b64a9b0a3e91b40949f9f5d9), 51648959593 (weighted GP), 51649052166 (uniform extraction), 51649162982 (concrete center marginal and GP), 51649271249 (scalar uniform). All observed FINISHED exit 0 on e02. Keep BX03/04/10 and finite BX11 as native work-pass suppliers; no final certification or database admission inferred.
+GP remaining: restrict flux lower bound to boundary-disconnected clusters (all center-containing subsets include full box with zero flux); prove boundary-disjoint support and use only supported clusters. Identify finite flux with lattice flux for these sets; normalize p(1-p) and attach scalar positivity. BX12 scalar uniform work PASS; infimum receiver pending.
+HVR remaining: BX07/08 origin component gluing, exit support, translated radius contraction; BX09 scalar decay receiver pending. Reuse existing PC31ExitSupport and PC31ClusterLocality native donors after exact signature reconciliation.
+Threshold branch: BX13 identify cut from GP and HVR; BX14 infimum receivers pending; BX18 attach selected root convergence.
+Physical branch: BX15-17 finite restriction law and event transport, continuity from above; BX19 external Boolean law and threshold adapter.
+Import conflict: generic pc31FiniteFlux renamed pc31GenericFiniteFlux at 0100da153dcdb3f300c04666f1d267ba8300a974; reconcile downstream references and native unified imports.
+Do not add proof placeholders. Final admission requires exact recursive assumptions and certification evidence. No new native execution in this revision.
+ACTIVE STATUS: BX01–BX19 paper closed; 0 WX; A-tier certification incomplete.
+A-Tierability ready
+Remaining WX endpoints: 0
