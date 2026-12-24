@@ -118,3 +118,12 @@ C11 blank_iff_envelope_CX and blank_iff_prescribed_factors: reverse-to-nonhaltin
 C12 equivalence_iff_admission: full iff equivalent to admission in that imported environment.
 CORRECTION to R04: PrescribedFactorBounds is sufficient to prove admission, not necessary for forward implication assuming admission. WX01 is independent CX_GIGA_GP W -> AllGIGA (no imported GRH/nonhalting proof). WX02 E04 degree-one cancellation; WX03 strong cofinal KGRH. No new native requests; C08-C12 covered by existing request 06. All native states after publication UNKNOWN; no polling.
 Remaining WX endpoints: 3
+
+R06 — PRIME-VALUATION SANDWICH
+C13 RHRed.GIGAGP.Spine.TableProduct: C kappa = kappa.prod (pow); GIGA_GP b kappa := b divides C kappa; factorization_C identifies factorization with prime-supported kappa.
+C14 RHRed.GIGAGP_E01.Spine.Fixed.gp_fixed_iff: fixed rows and scalar admission iff native reduced norm certificate; kappa(p)=floor_nonnegative(degree*gpTableCost/log p).
+BX06 GK209: positive certificate denominator b_D divides C(kappa_D), hence v2(b_D)<=kappa_D(2).
+BX07 GK210 receiver: if for every admissible q,n an actual instance D has A(q,n)<=v2(b_D) and kappa_D(2)<=B(q,n), then Comparisons, AllGIGA and machine nonhalting follow by transitivity and C05 arithmetic receiver. No singleton table equality required.
+WX01 remains open: construct D and prove both inequalities for actual prescribed scalar and its certificate, without assuming Comparisons or GRH. Bounds must hold for a common certificate. WX02 and WX03 unchanged.
+C13/C14 are dependencies of requests 02/01; no duplicate requests. Seven SUBMITTED; subsequent states UNKNOWN. No polling or evidence promotion.
+Remaining WX endpoints: 3
