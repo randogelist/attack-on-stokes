@@ -488,4 +488,32 @@ theorem PC31_BOUNDARY_CONNECTED_EQ (R : ℕ) (ω : Configuration)
       rw [PCD_BOX_CENTER_SHIFT, hx]
       exact hr
 
+theorem PC31_LOCAL_PATTERN_EXISTS (R : ℕ) (ω : Configuration) :
+    ∃ A : Finset (BondVertex R × BondVertex R),
+      A ⊆ bondEdges R ∧
+      (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω := by
+  classical
+  let A := (bondEdges R).filter (fun e => e ∈ localRestriction R ω)
+  refine ⟨A, Finset.filter_subset _ _, ?_⟩
+  ext e
+  change e ∈ A ↔ e ∈ localRestriction R ω
+  simp only [A, Finset.mem_filter]
+  constructor
+  · exact And.right
+  · intro h
+    obtain ⟨he, _⟩ := h
+    exact ⟨he,h⟩
+
+theorem PC31_LOCAL_EVENT_TRANSPORT (R : ℕ) : LocalEventTransport R := by
+  unfold LocalEventTransport
+  ext ω
+  change ω ∈ oneArm R ↔ localRestriction R ω ∈ localConnectedEvent R
+  rw [PC31_LOCAL_EVENT_MEM]
+  constructor
+  · intro h
+    obtain ⟨A,hs,ha⟩ := PC31_LOCAL_PATTERN_EXISTS R ω
+    exact ⟨A,hs,(PC31_BOUNDARY_CONNECTED_EQ R ω A ha).mpr h,ha⟩
+  · rintro ⟨A,hs,hc,ha⟩
+    exact (PC31_BOUNDARY_CONNECTED_EQ R ω A ha).mp hc
+
 end IsingMatching.PC31Physical
