@@ -101,10 +101,13 @@ theorem PCD_BOX_EDGE_STEP (R : ℕ) (e : ↥(bondEdges R)) :
     boxShift R e.val.2 = step (boxShift R e.val.1) (boxEdgeDirection R e) := by
   funext j
   by_cases hj : j = boxEdgeDirection R e
-  · subst j
+  · rw [hj]
     have he := (PCD_BOX_EDGE_DIRECTION_SPEC R e).1
-    simp only [boxShift, step, if_pos rfl]
-    omega
+    change ((e.val.2 (boxEdgeDirection R e)).val : ℤ) - (R : ℤ) =
+      ((e.val.1 (boxEdgeDirection R e)).val : ℤ) - (R : ℤ) +
+        (if boxEdgeDirection R e = boxEdgeDirection R e then 1 else 0)
+    simp only [if_pos rfl, he, Nat.cast_add, Nat.cast_one]
+    ring
   · have he := (PCD_BOX_EDGE_DIRECTION_SPEC R e).2 j hj
     simp [boxShift, step, Ne.symm hj, he]
 

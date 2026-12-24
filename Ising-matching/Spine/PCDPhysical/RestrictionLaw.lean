@@ -22,12 +22,14 @@ theorem PCD_SET_BERNOULLI_RESTRICT {ι : Type*}
     (setBernoulli (Set.univ : Set ι) p).map (restrictSet S) =
       setBernoulli (Set.univ : Set S) p := by
   simp only [setBernoulli_eq_map, Set.mem_univ]
-  rw [Measure.map_map (PCD_SET_RESTRICTION_MEASURABLE S)
-    (MeasurableEquiv.setOfPred.measurable)]
+  have hm1 : Measurable (fun a : ι → Prop => {i | a i}) :=
+    MeasurableEquiv.setOfPred.measurable
+  have hm2 : Measurable (fun a : S → Prop => {i | a i}) :=
+    MeasurableEquiv.setOfPred.measurable
+  rw [Measure.map_map (PCD_SET_RESTRICTION_MEASURABLE S) hm1]
   have he : restrictSet S ∘ (fun a : ι → Prop => {i | a i}) =
       (fun a : S → Prop => {i | a i}) ∘ S.restrict := rfl
-  rw [he, ← Measure.map_map (MeasurableEquiv.setOfPred.measurable)
-    (Finset.measurable_restrict S)]
+  rw [he, ← Measure.map_map hm2 (Finset.measurable_restrict S)]
   rw [Measure.infinitePi_map_restrict]
 
 theorem PCD_SET_BERNOULLI_EVENT_PULLBACK {ι : Type*}
