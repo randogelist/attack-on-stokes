@@ -46,6 +46,7 @@ private lemma gp_index_norm_of_dvd {l : ℕ} [hl : Fact l.Prime] [ι : PadicPlac
   simpa [norm_p_eq_inv, ← NNReal.coe_le_coe, inv_pow] using h
 
 /-- All integral translate bounds at the given rational multiplier. -/
+set_option maxHeartbeats 16000000 in
 lemma Data.gp_short_index_at {q : ℚ}
     (v : ∀ (l : ℕ) [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^
       (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℤ)) :

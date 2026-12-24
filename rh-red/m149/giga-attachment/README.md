@@ -67,3 +67,7 @@ Source `43f63d85c3b802526ad85d2856520824eaf67e76`, request `m149-giga-attachment
 - The historical standalone `Conclusion` rebuilt successfully with its reported native finite-evaluation trust axiom. No change to those files.
 - The requested combined target exited 1 in three upstream GIGA E01 modules: `Short` (generic submodule typeclass elaboration), `Triangle` and `Lift` (implicit scalar action/coercion elaboration). The envelope and combined attachment were not compiled.
 - R2 prepares proof-body-only changes using the concrete restricted-scalar index construction and explicit pointwise scalar equalities. No theorem statements, scalar choices or bounds are weakened. The r2 native result must be checked independently.
+
+## Native r2 evidence and repair
+
+Source `e7b18c3240f793a2c08bda370817e8ef90087989`, request `m149-giga-attachment-e7b18c3-e03-r2`, Leaner-03, [run 51473396111, job 159068106738](https://github.com/randogelist/test/actions/runs/51473396111/job/159068106738), attempt 1: the combined build exited 1. Short and Lift reached the deterministic 4,000,000-heartbeat limit at declaration elaboration; Triangle additionally exposed an unconstrained Hecke-operator metavariable. R3 binds the chosen operator `p ϑ i` explicitly, uses a typed pointwise adjoint identity, and raises only the three affected declarations' heartbeat limits to 16,000,000. The mathematical statements and chosen scalar are unchanged. No promotion of E02/E03 before the new native result.

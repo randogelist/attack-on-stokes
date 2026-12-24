@@ -153,6 +153,7 @@ noncomputable def gpLiftCost (D : Data P) (p : ℕ) : ℝ :=
   D.rowDim * (D.r * D.gpBeta p + D.k *
     (2 * D.gpUnit p + D.gpBeta p + 2 * D.gpForced p) + 10 * D.m * D.gpUnit p)
 
+set_option maxHeartbeats 16000000 in
 lemma gp_lift {θ} (O : D.GPFit θ) (j : D.LiftIndex) :
     GPEnvelope D.gpLiftArch D.gpLiftCost fun ι ↦
       D.liftVolume 1 j / D.liftVolume (θ ι) j := by
@@ -164,8 +165,10 @@ lemma gp_lift {θ} (O : D.GPFit θ) (j : D.LiftIndex) :
   replace tst (ϑ : D.Twist) (y : SubmoduleElem (D.goodForms (D.spaceW j))) :=
     have ey : A.adjoint (conj (γ ϑ) • y) =
         (gl ϑ).adjoint ((D.goodLift ϑ.toTameChar j) y) := by
-      simpa only [map_smul, LinearMap.comp_apply, LinearMap.smul_apply] using
-        congr($(adjoint_comp_eq_conj_smul (ad ϑ)) y).symm
+      rw [A.adjoint.map_smul]
+      change (conj (γ ϑ) • A.adjoint) y =
+        ((gl ϑ).adjoint ∘ₗ D.goodLift ϑ.toTameChar j) y
+      exact congr($(adjoint_comp_eq_conj_smul (ad ϑ)) y).symm
     ey ▸ tst ϑ (conj (γ ϑ) • y)
   let u (ϑ : D.Twist) := (compressedGramOp (smallHookNumber j) (D.goodLift ϑ j).range (gl ϑ)).det
   have V ϑ : _ * u ϑ = _ := adjoint_comp_eq_conj_smul (ad ϑ) ▸ d ϑ ▸ det_compressedGramOp _
