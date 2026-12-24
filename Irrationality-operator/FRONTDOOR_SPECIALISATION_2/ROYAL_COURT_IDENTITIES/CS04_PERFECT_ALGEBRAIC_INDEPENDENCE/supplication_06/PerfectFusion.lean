@@ -67,7 +67,7 @@ theorem cs04_countable_fusion {X : Type*} [MetricSpace X] [CompleteSpace X] [Non
       apply lt_of_le_of_lt (hN N le_rfl)
       exact (ENNReal.ofReal_lt_ofReal_iff hδ).mpr (by linarith)
     have hC : PiNat.cylinder x (N+1) ∈ 𝓝 x :=
-      (PiNat.isOpen_cylinder x (N+1)).mem_nhds (PiNat.self_mem_cylinder x (N+1))
+      (PiNat.isOpen_cylinder (fun _ : ℕ => Bool) x (N+1)).mem_nhds (PiNat.self_mem_cylinder x (N+1))
     filter_upwards [hC] with y hy
     have he := cs04_prefix_eq_of_agree (N+1) (PiNat.mem_cylinder_iff.mp hy)
     have hgy := hg y N
