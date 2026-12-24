@@ -254,4 +254,21 @@ theorem PC31_RELABEL_RANGE (R : ℕ)
     refine ⟨hB he, ?_⟩
     simpa [A] using he
 
+theorem PC31_RELABEL_AE_SUPPORT (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) :
+    ∀ᵐ B ∂((setBernoulli (Set.univ : Set ↥(boxBondImage R)) p).map
+      (PC31_relabelImage R)),
+      B ⊆ (bondEdges R : Set (BondVertex R × BondVertex R)) := by
+  rw [ae_map_iff (PC31_RELABEL_IMAGE_MEASURABLE R).aemeasurable]
+  · exact Filter.Eventually.of_forall (PC31_RELABEL_SUBSET R)
+  · classical
+    exact (Set.to_countable _).measurableSet
+
+theorem PC31_LOCAL_AE_SUPPORT (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) :
+    ∀ᵐ B ∂setBernoulli
+      (bondEdges R : Set (BondVertex R × BondVertex R)) p,
+      B ⊆ (bondEdges R : Set (BondVertex R × BondVertex R)) :=
+  setBernoulli_ae_subset
+
 end IsingMatching.PC31Physical
