@@ -24,3 +24,7 @@ roots = ["Spine.PCDBondOrderedAttachment"]
 [[lean_lib]]
 name = "PCDPhysicalSpine"
 roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission"]
+
+[[lean_lib]]
+name = "PC31SuperScalar"
+roots = ["Spine.PC31SuperScalar"]
