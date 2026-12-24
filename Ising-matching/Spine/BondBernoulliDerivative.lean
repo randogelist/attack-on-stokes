@@ -248,3 +248,32 @@ theorem PC31_WEIGHTED_GP (R : ℕ)
     _ = _ := by rw [← PC31_BOND_CLOSED_RUSSO]; ring
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+theorem PC31_GP_UNIFORM_EXTRACTION (R : ℕ)
+    (J : Finset (Set (BondVertex R))) (p c : ℝ)
+    (hp : p ∈ Set.Icc 0 1)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K)
+    (hc : ∀ K ∈ J, c ≤ pc31FiniteFlux R K p)
+    (hm : (∑ K ∈ J, bernoulliExpectation (bondEdges R)
+      (pc31ClusterIndicator R K) p) = 1 - bondW R p) :
+    c * (1 - bondW R p) ≤ p * (1-p) * deriv (bondW R) p := by
+  classical
+  rw [← hm, Finset.mul_sum]
+  refine le_trans (Finset.sum_le_sum ?_) (PC31_WEIGHTED_GP R J p hp hJ)
+  intro K hK
+  have hn : 0 ≤ bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p := by
+    unfold bernoulliExpectation
+    apply Finset.sum_nonneg
+    intro A _
+    have hi : 0 ≤ pc31ClusterIndicator R K A := by
+      unfold pc31ClusterIndicator
+      split_ifs <;> norm_num
+    exact mul_nonneg (mul_nonneg hi (pow_nonneg hp.1 _))
+      (pow_nonneg (sub_nonneg.mpr hp.2) _)
+  rw [mul_comm c]
+  exact mul_le_mul_of_nonneg_left (hc K hK) hn
+
+end IsingMatching
