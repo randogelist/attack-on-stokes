@@ -147,7 +147,7 @@ theorem PCD_INF_EQ_EXTERNAL_BOND (theta : ℝ → ℝ)
     rw [hp.2] at hpos
     exact (lt_irrefl 0) hpos
 
-abbrev pcdBondBoxes : ℕ → ℝ → ℝ := fun n => bondW (n+1)
+noncomputable abbrev pcdBondBoxes : ℕ → ℝ → ℝ := fun n => bondW (n+1)
 
 theorem PCD_BOND_STRICT (n : ℕ) : StrictMonoOn (pcdBondBoxes n) (Icc 0 1) := by
   apply strictMonoOn_of_deriv_pos (convex_Icc 0 1)
@@ -285,7 +285,7 @@ theorem PCD_BOND_ORDERED_F_DIAGONAL (n : ℕ) :
     pcdBondOrderedF n n = bondF (n+1) := by
   funext v
   unfold pcdBondOrderedF bondF
-  push_cast <;> ring
+  push_cast; ring
 
 noncomputable def pcdBondOrderedH (n j : ℕ) (v : ℝ) : ℝ :=
   ((j : ℝ)+2) * bondW (n+1) (IsingCriticality.probabilityOfActivity v) - 1
@@ -296,7 +296,6 @@ theorem PCD_BOND_ORDERED_FACTORIZATION (n j : ℕ) (v : ℝ) (hv : 0 ≤ v) :
   rw [BOND_ACTIVITY_COORDINATE (n+1) v hv]
   have hz := ne_of_gt (BOND_PARTITION_POS (n+1) v hv)
   field_simp
-  <;> ring
 
 theorem PCD_BOND_ORDERED_H_ZERO (n j : ℕ) :
     pcdBondOrderedH n j (pcdBondOrderedActivity n j) = 0 := by
