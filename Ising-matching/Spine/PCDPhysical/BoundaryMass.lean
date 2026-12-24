@@ -391,4 +391,36 @@ theorem PC31_ORIENTED_OPEN_REVERSE (R : ℕ)
   rw [hs, he]
   exact ho
 
+theorem PC31_STEP_NE (x : Vertex) (i : Fin 3) :
+    step x i ≠ x := by
+  intro h
+  have hi := congrFun h i
+  simp [step] at hi
+
+theorem PC31_OPEN_ADJ_EQ (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω)
+    (x y : BondVertex R) :
+    (openGraph R A).Adj x y ↔
+      OpenAdj ω (boxShift R x) (boxShift R y) := by
+  constructor
+  · exact PC31_OPEN_ADJ_FORWARD R ω A hA x y
+  · intro h
+    change x ≠ y ∧ ((x,y) ∈ A ∨ (y,x) ∈ A)
+    rcases h with ⟨i,hi,ho⟩ | ⟨i,hi,ho⟩
+    · refine ⟨?_, Or.inl ?_⟩
+      · intro he
+        subst y
+        exact PC31_STEP_NE _ i hi.symm
+      · have hm := PC31_ORIENTED_OPEN_REVERSE R ω x y i hi ho
+        rw [← hA] at hm
+        exact hm
+    · refine ⟨?_, Or.inr ?_⟩
+      · intro he
+        subst y
+        exact PC31_STEP_NE _ i hi.symm
+      · have hm := PC31_ORIENTED_OPEN_REVERSE R ω y x i hi ho
+        rw [← hA] at hm
+        exact hm
+
 end IsingMatching.PC31Physical
