@@ -23,7 +23,7 @@ roots = ["Spine.PCDBondOrderedAttachment"]
 # Opt-in PCD31 physical attachment and conditional formal admission.
 [[lean_lib]]
 name = "PCDPhysicalSpine"
-roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission"]
+roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission", "Spine.PCDPhysical.AtomBoundary"]
 
 [[lean_lib]]
 name = "PC31SuperScalar"

@@ -1,0 +1,89 @@
+PC31 — REORGANIZED DIRECT PHYSICAL SPINE
+2026-12-24. Source-level plan and candidate; no unconditional claim.
+
+PRIMARY FROZEN TARGET
+  IsingMatching.PC31Physical.physicalPC31
+  theorem target:
+    pcdOrderedValue pcdBondBoxes = physicalPC31
+
+The right side is defined from the independent infinite-volume Set-Bernoulli law
+on positive-coordinate bonds of Z^3, not from the box infimum. The left side is
+the existing ordered analytical receiver. Do not silently substitute the
+diagonal selectedBondRoot convergence or an external numerical threshold.
+
+A. EXISTING NATIVE FOUNDATION
+A01 Spine.PCDBondOrderedAttachment
+    PCD_ORDERED_BOX_IDENTIFICATION, PCD_BOND_ORDERED_REMOTE
+    native source 567d309321a3b47b56f94ba94df1d087ed96cf7e,
+    https://github.com/randogelist/test/actions/runs/51631886362
+A02 Spine.PCDPhysical.SetLaw
+    bondLaw, physicalTheta, PCD_FINITE_SET_BERNOULLI_WEIGHT
+A03 Spine.PCDPhysical.RestrictionLaw
+    PCD_SET_BERNOULLI_RESTRICT, PCD_SET_BERNOULLI_EVENT_PULLBACK,
+    PCD_FINITE_SET_EVENT_SUM
+A04 Spine.PCDPhysical.LatticeTransport
+    boxVertexEquiv, PCD_BOX_CENTER_SHIFT, PCD_BOX_BOUNDARY_TRANSPORT,
+    boxBondEmbedding, PCD_BOX_EDGE_STEP, PCD_BOX_BOND_IMAGE_CARD
+A05 Spine.PCDPhysical.BoundaryMass
+    PCD_LOCAL_CONNECTED_EVENT_MEASURABLE, PCD_LOCAL_RESTRICTION_MEASURABLE,
+    PCD_LOCAL_BOUNDARY_MASS
+A06 Spine.PCDPhysical.InfiniteEvent
+    PCD_BOUNDARY_EVENTS_ANTITONE, PCD_ORIGIN_INFINITE_EQ_IINTER
+A07 Spine.PCDPhysical.CriticalIdentity
+    PCD_BOND_PHYSICAL_THETA_IDENTIFICATION, PCD_PC31_PHYSICAL_ATTACHMENT
+A08 Spine.PCDPhysical.ConditionalAdmission
+    PC31_CONDITIONAL_FORMAL_CLOSURE explicitly takes both transport fields.
+A02–A08 native source 297d332f3ae831d2bbea057c9d1e5b627e9d7ec5,
+    https://github.com/randogelist/test/actions/runs/51637711499
+    job 159612520494: native exit 0. No fresh axiom audit.
+
+B. NEW DIRECT CUT — FIRST BUILD TARGET
+Spine.PCDPhysical.AtomBoundary
+B01 PCD_IMAGE_PATTERN_CARD — image of any finite pattern A preserves cardinality.
+B02 PCD_LOCAL_ATOM_PULLBACK — two independently defined atom preimages agree.
+B03 PCD_LOCAL_ATOM_WEIGHT — actual global law mass of local pattern A equals
+    p^|A| (1-p)^(|E|-|A|), directly from the compiled finite marginal law.
+B04 PCD_BOUNDARY_MASS_FROM_ATOMS — sum exactly the connected atoms.
+B05 PC31_PHYSICAL_FROM_EVENT_TRANSPORT — conditional receiver requiring only
+    the pointwise graph transport, IF B01–B05 native-compile.
+
+All B01–B05 are new source candidates, not yet native receipts. This cut
+bypasses (does not claim to prove) the full LocalRestrictionLaw equality on
+all measurable events. Exact mass of every needed finite connected atom
+is sufficient for the existing threshold receiver. Preserve the old
+conditional endpoint and all previously verified imports.
+
+C. REMAINING GEOMETRIC LEAF
+C01 Use the finite filtered open-pattern A_R(omega) whose set coercion is
+    localRestriction R omega. Show it is a subset of bondEdges R.
+C02 Show local openGraph adjacency at x,y iff Within R omega at their
+    shifted vertices. Forward: existing PCD_BOX_EDGE_STEP and edge
+    embedding. Reverse: an actual open global step between cube vertices
+    lifts to the ordered pair in bondEdges; use equality of coordinates
+    and compare the selected direction at the changed coordinate.
+C03 Transport reachability through boxVertexEquiv, using
+    SimpleGraph.reachable_iff_reflTransGen or direct walk induction.
+    The intermediate relation is on the cube subtype; project paths to
+    ambient Within and lift paths whose vertices are confined to cube.
+C04 Rewrite center and boundary using A04 and connectedPatterns membership.
+    Proposed endpoint: forall R, LocalEventTransport R.
+C05 Consume C04 in B05. Proposed final endpoint:
+    theorem PC31_PHYSICAL_UNCONDITIONAL :
+      pcdOrderedValue pcdBondBoxes = physicalPC31
+No proof claim for C01–C05 until the actual source and native receipt exist.
+
+D. SEPARATE SHARPNESS / DIAGONAL BRANCH
+The existing PC31_GP_HVR_SHARPNESS_B-TIER.txt retains the stronger diagonal
+goal. Native passes for the actual finite Bernoulli factorization (BX03),
+exact Russo derivative (BX04), box infimum properties (BX14), scalar
+comparison (BX12 subbridge) and contraction iteration (BX09 subbridges)
+are reusable. They do not prove the actual contraction or differential
+inequality for cubic bond boxes. New cluster locality / exit-factorization
+work is tracked independently; do not make those heavier targets mandatory
+for A01–C05. Diagonal convergence, exact external Boolean-model adaptation,
+and Siegel-G construction are separate corollaries or optional branches.
+
+BUILD ORDER
+First target +Spine.PCDPhysical.AtomBoundary:leanArts, then C01–C04 in
+a separate module, then C05. No default Lake target widening, source deletions,
+new axioms, placeholders, or dependency/provider pin changes.
