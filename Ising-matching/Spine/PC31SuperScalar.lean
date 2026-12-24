@@ -69,3 +69,15 @@ theorem PC31_SUPER_SCALAR_UNIFORM (W D : ℕ → ℝ → ℝ) (a b : ℝ)
     exact PC31_SUPER_SCALAR (W n) (D n) a b hab.le (hc n) (ha n) (hd n) (hs n)
 
 end IsingMatching
+
+namespace IsingMatching
+theorem PC31_SUPER_INF_POS (W D : ℕ → ℝ → ℝ) (a b : ℝ)
+    (hab : a < b)
+    (hc : ∀ n, ContinuousOn (W n) (Icc a b))
+    (ha : ∀ n, 0 ≤ W n a)
+    (hd : ∀ n t, t ∈ Ioo a b → HasDerivAt (W n) (D n t) t)
+    (hs : ∀ n t, t ∈ Ioo a b → 1-W n t ≤ D n t) :
+    0 < ⨅ n, W n b := by
+  obtain ⟨c, hcpos, hbound⟩ := PC31_SUPER_SCALAR_UNIFORM W D a b hab hc ha hd hs
+  exact hcpos.trans_le (le_ciInf hbound)
+end IsingMatching
