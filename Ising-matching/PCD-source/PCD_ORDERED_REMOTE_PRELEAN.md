@@ -80,3 +80,58 @@ Opt-in Lake library PCDOrderedAttachment.
 ## Native CI receipt (2026-12-24)
 
 **PASS**: [Leaner-03 r2 / run 51631886362](https://github.com/randogelist/test/actions/runs/51631886362), source `567d309321a3b47b56f94ba94df1d087ed96cf7e`, target `+Spine.PCDBondOrderedAttachment:leanArts`. Native logs show the requested module built and exit code 0. Scheduler commit `fa6f41e335d997e1023b6f1244b3aaa7c4f3fb2a`. The result verifies the stated model theorem, all-level root constructions and conditional receivers; it does not discharge the physical or inverse-branch inputs, nor assert a separate axiom audit.
+
+
+## Revised goal after native PASS
+
+The primary objective is now **an unconditional analytical attachment to
+the bond slice of the remote-interface adapter**, not evaluation of a
+candidate decimal and not the stronger diagonal convergence theorem.
+
+The target is a concretely constructed two-index family of algebraic
+analytic inverse germs `Phi : ℕ → ℕ → ℂ → ℂ` such that, for the actual
+infinite cubic Bernoulli measure (not a supplied arbitrary function),
+
+    inf_j sup_n p(Phi(n,j,1)) = externalBond(theta_Bernoulli_Z3),
+    p(v)=v/(1+v).
+
+The real activity is the real part of the terminal complex value, which is
+proved equal to the selected positive real activity. This is the ordered
+model of the physical threshold, rather than a single G-function for the
+infinite limit.
+
+### A-tier admission order (bond slice)
+
+| ID | Obligation | Evidence / next action |
+|---|---|---|
+| A00 | All finite levels, ordered quantile, rational polynomial, positive simple root and terminal receiver | **PASS** on Leaner-03 r2: `PCD_BOND_ALL_LEVELS`, `PCD_BOND_ORDERED_RATIONAL_ROOT`, `PCD_BOND_ORDERED_SIMPLE_ROOT`, `PCD_BOND_ORDERED_MODEL`, `PCD_BOND_ORDERED_G_TERMINAL`, `PCD_BOND_ORDERED_G_REMOTE`. The latter two have their explicit hypotheses. |
+| A01 | Complexify the actual rational polynomial | Prove its complex evaluation is analytic, vanishes at the selected real activity, and has nonzero complex derivative there by compatibility of polynomial evaluation and derivative under the real-to-complex map. Reuse A00, not an arbitrary supplied analytic function. |
+| A02 | Construct the local inverse and rational anchor for each n,j | Use the current `BondSiegelInverseGerm` / `BondSiegelRationalAnalyticBranch` source. Discharge the local inverse identities and choose a disk and rational anchor so the homotopy is analytic on a disk containing 0 and 1. Do not assume a global homotopy. Current source endpoints require their own verification. |
+| A03 | Assemble the actual family and remove hterminal | From A01–A02, obtain `Phi n j 1 = (pcdBondOrderedActivity n j : ℂ)` for all n,j. Invoke `PCD_BOND_ORDERED_G_TERMINAL`. No physical input is needed for equality to the explicit ordered box value. |
+| P01 | Remove hphysical for the canonical infinite Bernoulli measure | Prove finite marginal equality, decreasing finite one-arm events, their intersection is the infinite-cluster event, and continuity of probability from above. Compose to get theta_Bernoulli_Z3(p) = inf_n W_(n+1)(p) on [0,1]. Invoke `PCD_BOND_ORDERED_G_REMOTE`. |
+
+A01–A03 are one analytical chain and P01 is one physical bridge. Both need
+verification to claim unconditional attachment of the analytic representation
+to the actual bond observable. For a strict Siegel-G *classification*
+claim, additionally formalize rational series coefficients, exponential
+arithmetic bounds and differential finiteness; those stronger results are
+not prerequisites of the ordered terminal receiver. No diagonal
+subcritical-rate estimate is in the new primary target.
+
+### Ising slice follows after the bond spine
+
+For q=2 use the integer-FK donor finite probabilities, integer partition
+polynomials, wired boundary convention and the same two independent
+indices. Prove the finite q=2 regularity and rational simple-root
+properties, Edwards–Sokal identification of the plus-boundary spin
+observable, the infinite-volume correspondence, and the coupling transport
+K=-log(1-p)/2. Only then combine both physical slices with the existing
+`ExternalSliceMatches` adapter. Do not extrapolate the integer-q proof to
+general real q. The external repository's existing rational-enclosure task
+is a separate specification; an exact analytic representation does not by
+itself yield certified numerical bounds or an upstream accepted Lean proof.
+
+**Development priority:** A01 → A02 → A03, then P01. Work on the actual
+polynomial and physical finite-box measure; leave the square-loop and GP4
+numerical approximants, diagonal sharpness, and external numerical
+submission out of this proof path.
