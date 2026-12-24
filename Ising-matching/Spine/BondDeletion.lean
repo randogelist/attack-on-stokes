@@ -375,3 +375,33 @@ theorem PC31_CLUSTER_EVENT_FACTOR (R : ℕ)
   · exact fun A _ => PC31_RESTRICTED_CONNECTION_LOCAL R K x y A
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_FULL_MARGINAL (R : ℕ)
+    (K : Set (BondVertex R)) (p : ℝ) :
+    bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p =
+    bernoulliExpectation (bondEdges R \ pc31InternalEdges R K)
+      (pc31ClusterIndicator R K) p := by
+  classical
+  obtain ⟨hd, hu⟩ := PC31_INTERNAL_EXTERNAL_PARTITION R K
+  have hh := PC31_BERNOULLI_LOCAL_FACTOR
+    (bondEdges R) (bondEdges R \ pc31InternalEdges R K)
+    (pc31InternalEdges R K) hd.symm
+    (by rw [Finset.union_comm]; exact hu)
+    (pc31ClusterIndicator R K) (fun _ => 1) p
+    (fun A hA => PC31_CLUSTER_INDICATOR_LOCAL R K A hA)
+    (fun _ _ => rfl)
+  simpa only [mul_one, PC31_EXPECTATION_ONE] using hh
+
+theorem PC31_CLUSTER_EVENT_FACTOR_FULL (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R) (p : ℝ) :
+    bernoulliExpectation (bondEdges R)
+      (fun A => pc31ClusterIndicator R K A *
+        pc31RestrictedConnection R K x y A) p =
+    bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p *
+    bernoulliExpectation (pc31InternalEdges R K)
+      (pc31RestrictedConnection R K x y) p := by
+  rw [PC31_CLUSTER_EVENT_FACTOR, ← PC31_CLUSTER_FULL_MARGINAL]
+
+end IsingMatching
