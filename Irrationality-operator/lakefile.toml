@@ -447,3 +447,8 @@ globs = [
   "BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow",
   "BTierLeanTreeMirror.NativeImports.Nativizer05.NullPredicateCore",
 ]
+
+# NATIVE_FRONT: opt-in native exponential-discrepancy relative frontier.
+[[lean_lib]]
+name = "NativeFront"
+roots = ["SCHANUEL.NativeFront"]
