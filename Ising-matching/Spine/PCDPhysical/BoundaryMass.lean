@@ -369,4 +369,26 @@ theorem PC31_OPEN_ADJ_FORWARD (R : ℕ) (ω : Configuration)
     rw [← hA]
     exact hyx
 
+theorem PC31_ORIENTED_OPEN_REVERSE (R : ℕ)
+    (ω : Configuration) (x y : BondVertex R) (i : Fin 3)
+    (hy : boxShift R y = step (boxShift R x) i)
+    (ho : (boxShift R x,i) ∈ ω) :
+    (x,y) ∈ localRestriction R ω := by
+  have hc := PC31_INTERNAL_BOND_COMPLETE R (boxShift R x) i
+    (PCD_BOX_SHIFT_IN_CUBE R x)
+    (hy ▸ PCD_BOX_SHIFT_IN_CUBE R y)
+  unfold boxBondImage at hc
+  obtain ⟨e, _, he⟩ := Finset.mem_map.mp hc
+  have h₁ : boxShift R e.val.1 = boxShift R x := congrArg Prod.fst he
+  have hi : boxEdgeDirection R e = i := congrArg Prod.snd he
+  have h₂ : boxShift R e.val.2 = boxShift R y := by
+    rw [PCD_BOX_EDGE_STEP R e, h₁, hi, ← hy]
+  have hp : e.val = (x,y) := Prod.ext
+    (PCD_BOX_SHIFT_INJECTIVE R h₁) (PCD_BOX_SHIFT_INJECTIVE R h₂)
+  have hm : (x,y) ∈ bondEdges R := hp ▸ e.property
+  refine ⟨hm, ?_⟩
+  have hs : (⟨(x,y),hm⟩ : ↥(bondEdges R)) = e := Subtype.ext hp.symm
+  rw [hs, he]
+  exact ho
+
 end IsingMatching.PC31Physical
