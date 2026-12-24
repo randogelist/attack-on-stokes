@@ -43,7 +43,10 @@ theorem BOND_SELECTED_SIMPLE_ROOT (n : ℕ) :
   have hwpos := BOND_DERIVATIVE_POS R (by dsimp [R]; omega) _ hp
   have hc := hw.hasDerivAt.comp v (BOND_ACTIVITY_DERIV v hv)
   have hh : HasDerivAt (bondH R) (((R:ℝ)+1)*(deriv (bondW R) (IsingCriticality.probabilityOfActivity v)*(1/(1+v)^2))) v := by
-    simpa [bondH] using (hc.const_mul ((R:ℝ)+1)).sub_const 1
+    unfold bondH
+    have hm := hc.const_mul ((R:ℝ)+1)
+    have hk := hasDerivAt_const v (1 : ℝ)
+    convert HasDerivAt.sub hm hk using 1 <;> first | rfl | ring
   have hz : DifferentiableAt ℝ (bondZ R) v := by
     unfold bondZ
     fun_prop
