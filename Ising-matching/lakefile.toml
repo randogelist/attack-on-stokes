@@ -28,3 +28,7 @@ roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.
 [[lean_lib]]
 name = "PC31SuperScalar"
 roots = ["Spine.PC31SuperScalar"]
+
+[[lean_lib]]
+name = "PC31GeometricDecay"
+roots = ["Spine.PC31GeometricDecay"]
