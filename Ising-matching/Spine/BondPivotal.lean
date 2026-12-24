@@ -161,3 +161,39 @@ theorem PC31_INTERNAL_EXTERNAL_PARTITION (R : ℕ) (K : Set (BondVertex R)) :
       · exact Or.inr ⟨he, hi⟩
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_ADJ_MEM_IFF (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
+    (hxy : (openGraph R A).Adj x y) :
+    x ∈ pc31BoundaryCluster R A ↔ y ∈ pc31BoundaryCluster R A := by
+  constructor
+  · intro hx
+    exact PC31_CLUSTER_REACHABLE_CONFINED R A x y hx hxy.reachable
+  · intro hy
+    exact PC31_CLUSTER_REACHABLE_CONFINED R A y x hy hxy.symm.reachable
+
+theorem PC31_EXTERNAL_ADJ_TRANSPORT (R : ℕ)
+    (A A' : Finset (BondVertex R × BondVertex R))
+    (K : Set (BondVertex R))
+    (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
+    (hagree : A \ pc31InternalEdges R K = A' \ pc31InternalEdges R K)
+    (x y : BondVertex R) (hx : x ∉ K) :
+    (openGraph R A).Adj x y ↔ (openGraph R A').Adj x y := by
+  classical
+  have hxy : (x,y) ∉ pc31InternalEdges R K := by
+    intro h
+    exact hx (Finset.mem_filter.mp h).2.1
+  have hyx : (y,x) ∉ pc31InternalEdges R K := by
+    intro h
+    exact hx (Finset.mem_filter.mp h).2.2
+  have hm (e : BondVertex R × BondVertex R)
+      (he : e ∉ pc31InternalEdges R K) : e ∈ A ↔ e ∈ A' := by
+    have hh := congrArg (fun S : Finset (BondVertex R × BondVertex R) => e ∈ S) hagree
+    simpa [Finset.mem_sdiff, he] using Iff.of_eq hh
+  change (x ≠ y ∧ ((x,y) ∈ A ∨ (y,x) ∈ A)) ↔
+    (x ≠ y ∧ ((x,y) ∈ A' ∨ (y,x) ∈ A'))
+  rw [hm (x,y) hxy, hm (y,x) hyx]
+
+end IsingMatching
