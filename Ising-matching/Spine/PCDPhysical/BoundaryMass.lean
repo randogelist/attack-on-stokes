@@ -155,4 +155,19 @@ theorem PC31_RELABEL_INJECTIVE (R : ℕ) :
   obtain ⟨e,rfl⟩ := (PC31_BOND_IMAGE_EQUIV R).surjective x
   rw [← PC31_RELABEL_MEM R A e, ← PC31_RELABEL_MEM R B e, h]
 
+theorem PC31_RELABEL_ATOM_PREIMAGE (R : ℕ)
+    (A : Set ↥(boxBondImage R)) :
+    PC31_relabelImage R ⁻¹' {PC31_relabelImage R A} = {A} := by
+  ext B
+  change PC31_relabelImage R B = PC31_relabelImage R A ↔ B = A
+  exact ⟨PC31_RELABEL_INJECTIVE R, congrArg (PC31_relabelImage R)⟩
+
+theorem PC31_RELABEL_ATOM_MAP (R : ℕ)
+    (p : Set.Icc (0 : ℝ) 1) (A : Set ↥(boxBondImage R)) :
+    ((setBernoulli (Set.univ : Set ↥(boxBondImage R)) p).map
+      (PC31_relabelImage R)) {PC31_relabelImage R A} =
+    setBernoulli (Set.univ : Set ↥(boxBondImage R)) p {A} := by
+  rw [Measure.map_apply (PC31_RELABEL_IMAGE_MEASURABLE R)
+    (measurableSet_singleton _), PC31_RELABEL_ATOM_PREIMAGE]
+
 end IsingMatching.PC31Physical
