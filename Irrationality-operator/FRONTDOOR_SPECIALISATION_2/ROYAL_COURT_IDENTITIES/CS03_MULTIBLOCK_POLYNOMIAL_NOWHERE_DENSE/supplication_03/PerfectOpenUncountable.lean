@@ -39,7 +39,7 @@ theorem cs03_perfect_open_uncountable (Q : Set ℝ) (hQ : Perfect Q)
   intro hCount
   have hdCount : D.Countable := (hCount.image ((↑) : Q → ℝ)).mono hDU
   have hdCard := cardinality_eq_continuum_of_perfect hD.1 hD.2
-  exact Cardinal.aleph0_lt_continuum.not_le
+  exact (not_le_of_gt Cardinal.aleph0_lt_continuum)
     (hdCard ▸ hdCount.le_aleph0)
 
 end NumberTheory.FrontdoorSpecialisation2.RoyalCourt
