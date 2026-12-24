@@ -49,4 +49,31 @@ theorem ising_match (theta : PercolationProbability) (P : ℕ → ℝ → ℝ)
     isingCoupling (P 3 2) = externalIsing magnetization :=
   (ising_slice theta P h).trans bridge
 
+/-- Pure specialization contract; no physical identification is asserted. -/
+def EndpointSliceMatches (theta : PercolationProbability)
+    (P : ℕ → ℝ → ℝ) : Prop :=
+  P 3 1 = p_c theta 3 1 ∧
+  isingCoupling (P 3 2) = isingCoupling (p_c theta 3 2)
+
+theorem ENDPOINT_SLICE_MATCHES (theta : PercolationProbability)
+    (P : ℕ → ℝ → ℝ) (h : PC_CRITICAL_THRESHOLD theta P) :
+    EndpointSliceMatches theta P :=
+  ⟨bond_slice theta P h, ising_slice theta P h⟩
+
+/-- Local translations of the external mathematical quantities. -/
+def ExternalSliceMatches (P : ℕ → ℝ → ℝ)
+    (bondTheta magnetization : ℝ → ℝ) : Prop :=
+  P 3 1 = externalBond bondTheta ∧
+  isingCoupling (P 3 2) = externalIsing magnetization
+
+theorem EXTERNAL_ENDPOINT_SLICE_MATCHES
+    (theta : PercolationProbability) (P : ℕ → ℝ → ℝ)
+    (bondTheta magnetization : ℝ → ℝ)
+    (h : PC_CRITICAL_THRESHOLD theta P)
+    (hb : p_c theta 3 1 = externalBond bondTheta)
+    (hi : isingCoupling (p_c theta 3 2) = externalIsing magnetization) :
+    ExternalSliceMatches P bondTheta magnetization :=
+  ⟨bond_match theta P bondTheta h hb,
+   ising_match theta P magnetization h hi⟩
+
 end IsingMatching
