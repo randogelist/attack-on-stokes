@@ -19,6 +19,7 @@ theorem PC31_BOX_W_ANTITONE (p : ℝ) (hp : p ∈ Icc 0 1) :
       (PCD_LOCAL_RESTRICTION_MEASURABLE (n+1))
       (PC31_LOCAL_RESTRICTION (n+1) q) (PC31_LOCAL_EVENT_TRANSPORT (n+1))
   intro a b hab
+  change pcdBondBoxes b p ≤ pcdBondBoxes a p
   rw [← hm b, ← hm a]
   exact measureReal_mono (PCD_BOUNDARY_EVENTS_ANTITONE (Nat.succ_le_succ hab))
 
