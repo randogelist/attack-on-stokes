@@ -145,4 +145,25 @@ def Within (R : ℕ) (ω : Configuration) (x y : Vertex) : Prop :=
 def oneArm (R : ℕ) : Set Configuration :=
   {ω | ∃ x ∈ boundary R, Relation.ReflTransGen (Within R ω) (0 : Vertex) x}
 
+theorem PC31_BOND_IMAGE_MEM (R : ℕ) (e : ↥(bondEdges R)) :
+    boxBondEmbedding R e ∈ boxBondImage R := by
+  classical
+  unfold boxBondImage
+  exact Finset.mem_map.mpr ⟨e, Finset.mem_attach _ _, rfl⟩
+
+noncomputable def PC31_BOND_IMAGE_EQUIV (R : ℕ) :
+    ↥(bondEdges R) ≃ ↥(boxBondImage R) :=
+  Equiv.ofBijective
+    (fun e => ⟨boxBondEmbedding R e, PC31_BOND_IMAGE_MEM R e⟩)
+    (by
+      constructor
+      · intro a b h
+        exact (boxBondEmbedding R).injective (congrArg Subtype.val h)
+      · intro b
+        classical
+        have hb := b.property
+        unfold boxBondImage at hb
+        obtain ⟨a, _, ha⟩ := Finset.mem_map.mp hb
+        exact ⟨a, Subtype.ext ha⟩)
+
 end IsingMatching.PC31Physical
