@@ -30,7 +30,7 @@ theorem PCD_SET_BERNOULLI_RESTRICT {ι : Type*}
   have he : restrictSet S ∘ (fun a : ι → Prop => {i | a i}) =
       (fun a : S → Prop => {i | a i}) ∘ S.restrict := rfl
   rw [he, ← Measure.map_map hm2 (Finset.measurable_restrict S)]
-  rw [Measure.infinitePi_map_restrict]
+  rw [Measure.infinitePi_map_restrict, Measure.infinitePi_eq_pi]
 
 theorem PCD_SET_BERNOULLI_EVENT_PULLBACK {ι : Type*}
     (S : Finset ι) (p : Set.Icc (0 : ℝ) 1)

@@ -106,7 +106,7 @@ theorem PCD_BOX_EDGE_STEP (R : ℕ) (e : ↥(bondEdges R)) :
     change ((e.val.2 (boxEdgeDirection R e)).val : ℤ) - (R : ℤ) =
       ((e.val.1 (boxEdgeDirection R e)).val : ℤ) - (R : ℤ) +
         (if boxEdgeDirection R e = boxEdgeDirection R e then 1 else 0)
-    simp only [if_pos rfl, he, Nat.cast_add, Nat.cast_one]
+    simp only [he, Nat.cast_add, Nat.cast_one, if_true]
     ring
   · have he := (PCD_BOX_EDGE_DIRECTION_SPEC R e).2 j hj
     simp [boxShift, step, Ne.symm hj, he]
