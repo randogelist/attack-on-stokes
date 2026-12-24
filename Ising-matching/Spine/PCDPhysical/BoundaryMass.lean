@@ -89,4 +89,16 @@ theorem PCD_BOUNDARY_CYLINDER_SUM (R : ℕ) (p : Set.Icc (0 : ℝ) 1)
       rw [hlaw]
       exact PCD_LOCAL_BOUNDARY_MASS R p
 
+/-- Relabel the finite physical marginal as a set of local edge labels. -/
+noncomputable def PC31_relabelImage (R : ℕ)
+    (A : Set ↥(boxBondImage R)) : Set (BondVertex R × BondVertex R) :=
+  {e | ∃ h : e ∈ bondEdges R, PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A}
+
+theorem PC31_RESTRICTION_FACTOR (R : ℕ) :
+    localRestriction R =
+      PC31_relabelImage R ∘ restrictSet (boxBondImage R) := by
+  funext ω
+  ext e
+  rfl
+
 end IsingMatching.PC31Physical
