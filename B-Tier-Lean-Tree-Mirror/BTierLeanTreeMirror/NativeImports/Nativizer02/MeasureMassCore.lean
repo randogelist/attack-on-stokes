@@ -87,7 +87,7 @@ theorem measure_iUnion {m0 : MeasurableSpace α} {μ : Measure α} [Countable ι
     μ (⋃ i, f i) = ∑' i, μ (f i) := by
   rw [measure_eq_extend (Nativizer04.MeasurableSetCore.iUnion_countable h),
     extend_iUnion Nativizer04.MeasurableSetCore.empty _
-      Nativizer04.MeasurableSetCore.iUnion_nat _ hn h]
+      (fun {_} hf => Nativizer04.MeasurableSetCore.iUnion_nat hf) _ hn h]
   · simp [measure_eq_extend, h]
   · exact μ.empty
   · exact μ.m_iUnion
