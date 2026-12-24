@@ -15,7 +15,7 @@ theorem primeTerm_continuous (L n : ℕ) :
     Continuous (fun sigma : ℝ => primeTerm L n sigma) := by
   by_cases hn : n = 0
   · subst n
-    simp [primeTerm, progressionPrimeWeight]
+    simpa [primeTerm, progressionPrimeWeight] using (continuous_const : Continuous (fun _ : ℝ => (0 : ℝ)))
   · have hnpos : 0 < (n : ℝ) := by
       exact_mod_cast Nat.pos_of_ne_zero hn
     have hpow : Continuous (fun sigma : ℝ => (n : ℝ) ^ sigma) :=
@@ -46,7 +46,8 @@ theorem logDerivative_analyticAt {k L : ℕ}
     H.analytic 1 (by norm_num)
   have hK0 : H.K 1 ≠ 0 :=
     H.zeroFree 1 (by norm_num)
-  simpa [logDerivative] using (hK.deriv.div hK hK0).neg
+  change AnalyticAt ℂ (fun z => -(deriv H.K z / H.K z)) 1
+  exact (hK.deriv.div hK hK0).neg
 
 /-- The logarithmic derivative is bounded on a sufficiently small right-hand
 neighborhood of one. -/
@@ -91,7 +92,8 @@ theorem rational_value_contradicts_strong_slice
     (hqL : r.den ∣ L) : False := by
   let C : ℝ := ‖logDerivative H 1‖ + 1
   have hphi : 0 < (L.totient : ℝ) := by
-    exact_mod_cast (Nat.totient_pos.mpr (by omega : 0 < L))
+    have hL : 0 < L := lt_of_lt_of_le (by decide : 0 < 2) H.modulus_ge_two
+    exact_mod_cast (Nat.totient_pos.mpr hL)
   have hnormBound := logDerivative_norm_bounded_eventually H
   have hfiniteBound (N : ℕ) :
       ∀ᶠ sigma : ℝ in nhdsWithin 1 (Ioi 1),
