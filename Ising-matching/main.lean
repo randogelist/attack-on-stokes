@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.NormNum
 
 /-! Prepared standalone matching harness. External physical functions are
 explicit inputs, not claimed canonical realizations. -/
