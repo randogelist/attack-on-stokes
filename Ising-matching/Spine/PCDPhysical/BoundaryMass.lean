@@ -423,4 +423,17 @@ theorem PC31_OPEN_ADJ_EQ (R : ℕ) (ω : Configuration)
         rw [← hA] at hm
         exact hm
 
+theorem PC31_REACHABLE_FORWARD (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω)
+    (x y : BondVertex R) (h : (openGraph R A).Reachable x y) :
+    Relation.ReflTransGen (Within R ω) (boxShift R x) (boxShift R y) := by
+  rw [SimpleGraph.reachable_iff_reflTransGen] at h
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | @tail b c _ hbc ih =>
+    exact ih.tail ⟨PCD_BOX_SHIFT_IN_CUBE R b,
+      PCD_BOX_SHIFT_IN_CUBE R c,
+      (PC31_OPEN_ADJ_EQ R ω A hA b c).mp hbc⟩
+
 end IsingMatching.PC31Physical
