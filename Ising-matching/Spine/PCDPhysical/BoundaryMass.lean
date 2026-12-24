@@ -101,4 +101,29 @@ theorem PC31_RESTRICTION_FACTOR (R : ℕ) :
   ext e
   rfl
 
+theorem PC31_RELABEL_IMAGE_MEASURABLE (R : ℕ) :
+    Measurable (PC31_relabelImage R) := by
+  classical
+  let F : Set ↥(boxBondImage R) → (BondVertex R × BondVertex R → Prop) :=
+    fun A e => ∃ h : e ∈ bondEdges R, PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A
+  have hf : Measurable F := by
+    apply measurable_pi_lambda
+    intro e
+    by_cases he : e ∈ bondEdges R
+    · have hh : (fun A => F A e) =
+          fun A => PC31_BOND_IMAGE_EQUIV R ⟨e,he⟩ ∈ A := by
+        funext A
+        apply propext
+        simp [F, he]
+      rw [hh]
+      exact (measurable_pi_apply (PC31_BOND_IMAGE_EQUIV R ⟨e,he⟩)).comp
+        MeasurableEquiv.setOfPred.symm.measurable
+    · have hh : (fun A => F A e) = (fun _ : Set ↥(boxBondImage R) => False) := by
+        funext A
+        apply propext
+        simp [F, he]
+      rw [hh]
+      exact measurable_const
+  exact MeasurableEquiv.setOfPred.measurable.comp hf
+
 end IsingMatching.PC31Physical
