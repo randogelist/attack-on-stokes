@@ -171,7 +171,7 @@ theorem PC31_STEP_DIRECTION_INJECTIVE (x : Vertex) :
   intro i j h
   by_contra hij
   have he := congrFun h i
-  simp [step, hij, Ne.symm hij] at he
+  simp [step, Ne.symm hij] at he
 
 theorem PC31_INTERNAL_EDGE_MEM
     (R : ℕ) (x : Vertex) (i : Fin 3)
@@ -181,15 +181,25 @@ theorem PC31_INTERNAL_EDGE_MEM
   classical
   unfold bondEdges IsingCriticality.boxEdges
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, i, ?_, ?_⟩
-  · have h₁ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩) i
+  · change (boxUnshift R ⟨step x i,hy⟩ i).val =
+      (boxUnshift R ⟨x,hx⟩ i).val + 1
+    have h₁ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩) i
     have h₂ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩) i
-    simp only [boxShift, step, if_true] at h₁ h₂
+    change ((boxUnshift R ⟨x,hx⟩ i).val : ℤ) - (R : ℤ) = x i at h₁
+    change ((boxUnshift R ⟨step x i,hy⟩ i).val : ℤ) - (R : ℤ) =
+      step x i i at h₂
+    simp only [step, if_true] at h₂
     omega
   · intro j hj
     apply Fin.ext
+    change (boxUnshift R ⟨step x i,hy⟩ j).val =
+      (boxUnshift R ⟨x,hx⟩ j).val
     have h₁ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩) j
     have h₂ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩) j
-    simp only [boxShift, step, if_neg (Ne.symm hj), add_zero] at h₁ h₂
+    change ((boxUnshift R ⟨x,hx⟩ j).val : ℤ) - (R : ℤ) = x j at h₁
+    change ((boxUnshift R ⟨step x i,hy⟩ j).val : ℤ) - (R : ℤ) =
+      step x i j at h₂
+    simp only [step, if_neg (Ne.symm hj), add_zero] at h₂
     omega
 
 theorem PC31_INTERNAL_BOND_COMPLETE
