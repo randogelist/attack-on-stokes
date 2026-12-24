@@ -6,7 +6,7 @@ namespace IsingMatching
 
 abbrev FiniteObservable := ℕ → ℝ → ℕ → ℝ → ℝ
 
-def orderedLevel (j : ℕ) : ℝ := 1 / ((j : ℝ) + 2)
+noncomputable def orderedLevel (j : ℕ) : ℝ := 1 / ((j : ℝ) + 2)
 
 noncomputable def orderedRoot (W : FiniteObservable)
     (d : ℕ) (q : ℝ) (n j : ℕ) : ℝ :=
