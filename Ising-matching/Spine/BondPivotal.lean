@@ -344,8 +344,10 @@ theorem PC31_CLUSTER_INDICATOR_LOCAL (R : ℕ)
       exact ⟨ha, hn⟩
   have he := PC31_CLUSTER_EQ_LOCAL R K A B hA hB hh
   change pc31ClusterIndicator R K A = pc31ClusterIndicator R K B
-  unfold pc31ClusterIndicator
-  rw [propext he]
+  by_cases h : pc31BoundaryCluster R A = K
+  · simp [pc31ClusterIndicator, h, he.mp h]
+  · have hn : pc31BoundaryCluster R B ≠ K := fun hb => h (he.mpr hb)
+    simp [pc31ClusterIndicator, h, hn]
 
 end IsingMatching
 
