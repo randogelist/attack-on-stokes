@@ -234,4 +234,24 @@ theorem PC31_RELABEL_ATOM_MASS (R : ℕ)
     (Finset.subset_univ A)]
   simp [PCD_BOX_BOND_IMAGE_CARD]
 
+theorem PC31_RELABEL_RANGE (R : ℕ)
+    (B : Set (BondVertex R × BondVertex R))
+    (hB : B ⊆ (bondEdges R : Set (BondVertex R × BondVertex R))) :
+    ∃ A : Set ↥(boxBondImage R), PC31_relabelImage R A = B := by
+  let A : Set ↥(boxBondImage R) :=
+    {x | ((PC31_BOND_IMAGE_EQUIV R).symm x).val ∈ B}
+  refine ⟨A, ?_⟩
+  ext e
+  constructor
+  · intro he
+    change (∃ h : e ∈ bondEdges R,
+      PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A) at he
+    obtain ⟨h,ha⟩ := he
+    simpa [A] using ha
+  · intro he
+    change ∃ h : e ∈ bondEdges R,
+      PC31_BOND_IMAGE_EQUIV R ⟨e,h⟩ ∈ A
+    refine ⟨hB he, ?_⟩
+    simpa [A] using he
+
 end IsingMatching.PC31Physical
