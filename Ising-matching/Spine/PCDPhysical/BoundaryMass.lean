@@ -293,12 +293,15 @@ theorem PC31_RELABEL_SINGLETON_EQ (R : ℕ)
     exact (ENNReal.toReal_eq_toReal_iff'
       (measure_ne_top _ _) (measure_ne_top _ _)).mp h
   · have he : PC31_relabelImage R ⁻¹' {B} = ∅ := by
-      ext A
+      apply Set.ext
+      intro A
+      change PC31_relabelImage R A = B ↔ False
       constructor
       · intro h
-        change PC31_relabelImage R A = B at h
-        exact (hB (h ▸ PC31_RELABEL_SUBSET R A)).elim
-      · simp
+        apply hB
+        rw [← h]
+        exact PC31_RELABEL_SUBSET R A
+      · exact False.elim
     rw [Measure.map_apply (PC31_RELABEL_IMAGE_MEASURABLE R)
       (measurableSet_singleton _), he, measure_empty]
     symm
