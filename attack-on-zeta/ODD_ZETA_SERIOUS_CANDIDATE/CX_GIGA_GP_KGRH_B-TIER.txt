@@ -153,3 +153,13 @@ AX02 candidate native restored work-check supply: GPArithmetic.M149.single_two_i
 C02 receiver remains unverified: 03 failed, 03-r2 submitted. C03-C05/C07 terminal evidence not observed. No new status reads in this indexing turn.
 WX01 independent CX -> AllGIGA; WX02 degree-one E04; WX03 strong cofinal KGRH. No closure or certification promotion.
 Remaining WX endpoints: 3
+
+R10 — NATIVE TERMINAL RECEIPT INDEX
+All receipts E01 attempt 1. Original source 8663e86dea28722c6f4e45565ebc981750ef0949 except 03-r2.
+AX03 candidate C02: 03-r2 FINISHED build exit 0 source 34711b614c3aeeb2d9bb0ed640fd16798ff38b88 run 51616311811 job 159540876974. ODD_ZETA_SERIOUS_CANDIDATE standard three axioms. Public all-odd and zeta7 receivers retain KGRHStrongCofinal and KGRHStrongCofinalSeven premises.
+AX04 candidate C03: 04 FINISHED restored exit 0 run 51615238324 job 159537330940. GP_4D_PRINCIPAL_MOMENT, GP_4D_ZETA_MOMENT, GP_4D_A27_IFF, GP_4D_A21_IFF_A21_AND_A28.
+AX05 candidate C04: 05 FINISHED restored exit 0 run 51615245492 job 159537344609. GP_EXCEEDANCE_LIMIT, GP_EXCEEDANCE_RH_IFF, GP_EXCEEDANCE_SUBSEQ_IFF. No vanishing proof.
+AX06 candidate C05/C08-C12: 06 FINISHED restored exit 0 run 51615487449 job 159538131025. Combined M149GIGAConclusion; retain dependency on imported M149.nonhalting for envelope iff; independent bridge not supplied.
+C07: 07 FINISHED build exit 1 run 51615492765 job 159538145444. Channels.lean:21:81 unsolved goals. No native admission for full differential target. Ancillary BKQ.RHRamanujan.RAM_BKQR_IFF_ALL_ODD_IRRATIONAL and BKQRH_IFF_RH_AND_ALL_ODD_IRRATIONAL and RH_AND_ALL_ODD_IRRATIONAL_IFF_BKQRH printed standard three axioms during build; not a successful full target receipt.
+Six of seven targets native work-pass/restored. No final certification or WX promotion. No retry in inspection-only turn.
+Remaining WX endpoints: 3
