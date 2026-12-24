@@ -260,7 +260,8 @@ theorem PC31_EXIT_EVENT_FACTOR {E : Type*} [DecidableEq E]
       (if e ∈ A ∩ {e} then 1 else 0) * h (A ∩ T)) p =
       bernoulliExpectation U f p * p * bernoulliExpectation T h p := by
   rw [PC31_AMBIENT_TRIPLE_FACTORIZATION S U {e} T hu
-    (Finset.singleton_subset_iff.mpr he) ht hue hut het]
+    (Finset.singleton_subset_iff.mpr he) ht hue hut het
+    f (fun A => if e ∈ A then (1 : ℝ) else 0) h p]
   rw [PC31_SINGLETON_OPEN]
 
 theorem PC31_EXIT_SUM_BOUND {I : Type*} [DecidableEq I]
