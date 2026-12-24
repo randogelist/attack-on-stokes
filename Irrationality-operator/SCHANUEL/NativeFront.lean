@@ -54,7 +54,8 @@ theorem relative_frontier_dimensions
   have hw : finrank K W ≤ finrank K D := Submodule.finrank_mono hW
   have hw' : finrank K W' ≤ finrank K D' := Submodule.finrank_mono hW'
   have hsum := Submodule.finrank_sup_add_finrank_inf_eq D W'
-  refine ⟨?_, ?_, ?_⟩ <;> unfold frontier transportRank collapse creation <;> omega
+  simp only [frontier, transportRank, collapse, creation]
+  exact ⟨by omega, by omega, by omega⟩
 
 end Linear
 
@@ -131,7 +132,10 @@ the entire target frontier is the creation term. -/
 theorem NATIVE_FRONT_zero_base (t : Finset ℂ) :
     nativeDimension t =
       creation (observationSpace ∅) (observationSpace t) (constraintSpace t) := by
-  simp [nativeDimension, frontier, creation, observationSpace]
+  have hzero : observationSpace (∅ : Finset ℂ) = ⊥ := by
+    simp only [observationSpace, Finset.coe_empty, Set.image_empty, Set.union_empty,
+      Submodule.span_empty]
+  simp [nativeDimension, frontier, creation, hzero]
 
 /-- Fixed observation space: no new directions are created, and every
 additional independent constraint removes one frontier dimension. -/
@@ -141,8 +145,10 @@ theorem NATIVE_FRONT_fixed_observations (s t : Finset ℂ) (hst : s ⊆ t)
         (finrank ℂ (constraintSpace t) - finrank ℂ (constraintSpace s)) =
       nativeDimension s := by
   have h := (NATIVE_FRONT s t hst).2.2
-  simpa [collapse, creation, hD, inf_of_le_right (constraint_le_observation t),
-    sup_of_le_right (constraint_le_observation t)] using h
+  unfold collapse creation at h
+  rw [hD, inf_of_le_right (constraint_le_observation t),
+    sup_of_le_right (constraint_le_observation t), Nat.sub_self, Nat.add_zero] at h
+  exact h
 
 /-- The precise external rank input identifies the native frontier with
 the public numerical surplus. No external result is silently postulated. -/
