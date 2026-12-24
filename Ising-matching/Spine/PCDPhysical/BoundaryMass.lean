@@ -384,9 +384,11 @@ theorem PC31_ORIENTED_OPEN_REVERSE (R : ℕ)
     (hy : boxShift R y = step (boxShift R x) i)
     (ho : (boxShift R x,i) ∈ ω) :
     (x,y) ∈ localRestriction R ω := by
+  have hc' : step (boxShift R x) i ∈ cube R := by
+    rw [← hy]
+    exact PCD_BOX_SHIFT_IN_CUBE R y
   have hc := PC31_INTERNAL_BOND_COMPLETE R (boxShift R x) i
-    (PCD_BOX_SHIFT_IN_CUBE R x)
-    (hy ▸ PCD_BOX_SHIFT_IN_CUBE R y)
+    (PCD_BOX_SHIFT_IN_CUBE R x) hc'
   unfold boxBondImage at hc
   obtain ⟨e, _, he⟩ := Finset.mem_map.mp hc
   have h₁ : boxShift R e.val.1 = boxShift R x := congrArg Prod.fst he
