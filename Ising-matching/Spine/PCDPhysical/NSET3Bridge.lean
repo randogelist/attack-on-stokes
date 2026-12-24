@@ -17,13 +17,9 @@ abbrev PC31PrefixTightness (p : Set.Icc (0 : ℝ) 1) : Prop :=
 proofs; no measurability or physical cross-law assumption is introduced. -/
 theorem PC31_NSET3_PREFIX_NULL (p : Set.Icc (0 : ℝ) 1)
     (h : PC31PrefixTightness p) : bondLaw p infiniteOrigin = 0 := by
-  rw [← PC31_RADIUS_BUDGET_TOP]
-  apply BTierLeanTreeMirror.MMSM.infiniteBudget_null_of_prefixTightness
-    (bondLaw p) pc31RadiusBudget pc31PrefixBudget
-  · intro n ω
-    exact le_iSup (fun j => pc31PrefixBudget j ω) n
-  · exact PC31_RADIUS_ESCAPE
-  · exact h
+  rw [PCD_ORIGIN_INFINITE_EQ_IINTER]
+  exact NSET3Prefix.NSET3_PREFIX_NULL_OF_TIGHT (bondLaw p)
+    pc31OneArmWindows PC31_ONE_ARM_WINDOWS_ANTITONE h
 
 theorem PC31_PREFIX_TAIL_MASS (H : PC31PhysicalTransport)
     (p : Set.Icc (0 : ℝ) 1) (n M : ℕ) (hn : M < n) :

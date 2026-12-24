@@ -240,3 +240,19 @@ against the same vendored Mathlib foundation, without a second Mathlib library
 or a new package/manifest dependency. Default targets are unchanged.
 These are unverified source candidates. No actual source or type compatibility
 has been tested by a native compiler yet.
+
+PRELEAN — INDEPENDENT T3 FIRST TARGET
+Spine.NSET3PrefixCore is now a separate generic decreasing-event module.
+It imports the actual MMSM PrefixTightness donor but no PC31 geometry or
+NSE solution. Its NSET3_PREFIX_NULL_OF_TIGHT supplies below-budget and
+pathwise escape by finite filter cardinalities, proving zero measure of
+the given nested intersection from the exact donor-prefix-tightness premise.
+RadiusBudget specializes this core to H_n=oneArm(n+1); NSET3Bridge attaches
+that intersection to infiniteOrigin and the conditional ordered receiver.
+Build sequence (one named target at a time):
+  +Spine.NSET3PrefixCore:leanArts
+  +Spine.PCDPhysical.RadiusBudget:leanArts
+  +Spine.PCDPhysical.NSET3Bridge:leanArts
+This separates the first check from the in-progress MB01/02 compiler repairs.
+The target has not been submitted or native verified. Use only a worker
+explicitly assigned for compilation, not a prior read-only cache assignment.
