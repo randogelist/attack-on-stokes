@@ -113,3 +113,51 @@ theorem PC31_CLUSTER_CROSSING_CLOSED (R : ℕ)
   exact ⟨fun he => hc ⟨hne, Or.inl he⟩, fun he => hc ⟨hne, Or.inr he⟩⟩
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_DISJOINT_BOUNDARY (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A) :
+    ¬ IsingCriticality.OnBoxBoundary 3 R x := by
+  intro hb
+  exact hx ⟨x, hb, SimpleGraph.Reachable.refl⟩
+
+theorem PC31_CLUSTER_REACHABLE_CONFINED (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hxy : (openGraph R A).Reachable x y) :
+    y ∈ pc31BoundaryCluster R A := by
+  intro hy
+  exact hx (PC31_BOUNDARY_REACHABLE_PROPAGATE R A x y hxy hy)
+
+noncomputable def pc31InternalEdges (R : ℕ) (K : Set (BondVertex R)) :
+    Finset (BondVertex R × BondVertex R) := by
+  classical
+  exact (bondEdges R).filter (fun e => e.1 ∈ K ∧ e.2 ∈ K)
+
+theorem PC31_INTERNAL_EDGES_SUBSET (R : ℕ) (K : Set (BondVertex R)) :
+    pc31InternalEdges R K ⊆ bondEdges R := by
+  classical
+  intro e he
+  exact (Finset.mem_filter.mp he).1
+
+theorem PC31_INTERNAL_EXTERNAL_PARTITION (R : ℕ) (K : Set (BondVertex R)) :
+    Disjoint (pc31InternalEdges R K) (bondEdges R \ pc31InternalEdges R K) ∧
+    pc31InternalEdges R K ∪ (bondEdges R \ pc31InternalEdges R K) = bondEdges R := by
+  classical
+  constructor
+  · exact Finset.disjoint_left.mpr (fun e hi ho => (Finset.mem_sdiff.mp ho).2 hi)
+  · ext e
+    simp only [Finset.mem_union, Finset.mem_sdiff]
+    have hs := PC31_INTERNAL_EDGES_SUBSET R K
+    constructor
+    · rintro (hi | ho)
+      · exact hs hi
+      · exact ho.1
+    · intro he
+      by_cases hi : e ∈ pc31InternalEdges R K
+      · exact Or.inl hi
+      · exact Or.inr ⟨he, hi⟩
+
+end IsingMatching
