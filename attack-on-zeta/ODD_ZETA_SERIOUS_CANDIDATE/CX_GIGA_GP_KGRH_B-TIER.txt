@@ -127,3 +127,14 @@ BX07 GK210 receiver: if for every admissible q,n an actual instance D has A(q,n)
 WX01 remains open: construct D and prove both inequalities for actual prescribed scalar and its certificate, without assuming Comparisons or GRH. Bounds must hold for a common certificate. WX02 and WX03 unchanged.
 C13/C14 are dependencies of requests 02/01; no duplicate requests. Seven SUBMITTED; subsequent states UNKNOWN. No polling or evidence promotion.
 Remaining WX endpoints: 3
+
+R07 — EXACT LOCAL NORM RECEIVER
+C15 RHRed.GIGAGP_E01.Spine.Arithmetic.gp_reduced_norm: reduced numerator/denominator of Algebra.norm Q (gen Q W), full embedding set.
+C16 gp_norm_local, gp_exact: local upper bounds imply denominator valuation upper bounds and GIGA divisibility.
+C17 gp_rows_bound: gpTableCost D nt p <= 2*delta + rowDim*m*(r+k)*B0.
+C18 Spine.Budget.gp_absorb, gp_forced: local envelope absorption and forced factor norm upper bound.
+BX08 GK211: v2(b_D)=max(0,sum_j log_2 |iota_2(sigma_j W)|_2) by reduced norm and multiplicativity.
+BX09 GK212: for A>0, WX01a iff sum_j log_2 |iota_2(sigma_j W)|_2 >= A. M149 A is positive (finite product of positive factors).
+WX01a requires lower bound, not supplied by gp_norm_local or gp_forced. WX01b requires actual instance and cost/degree upper bound. Both remain open. No new closure.
+C15-C18 existing dependencies of request 01/06; seven SUBMITTED, later states UNKNOWN. No polling.
+Remaining WX endpoints: 3
