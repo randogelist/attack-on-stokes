@@ -25,7 +25,10 @@ theorem cs01_real_polynomial_fiber (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
     funext i
     rw [← hcx]
     exact cs01_readout_at_code b σ hb hs ht d i
-  exact ⟨d, by simpa only [← hread] using hx.2, hcx⟩
+  refine ⟨d, ?_, hcx⟩
+  change MvPolynomial.eval (dirichletLSeries b σ d) P = 0
+  rw [← hread]
+  exact hx.2
 
 theorem cs01_real_coordinate_fiber (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
     (hs : 0 ≤ σ) (ht : σ ≤ 1) (i : DirichletLIndex) (z : ℂ) :
