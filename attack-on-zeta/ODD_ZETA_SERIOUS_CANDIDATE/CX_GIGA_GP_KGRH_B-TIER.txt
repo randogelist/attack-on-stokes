@@ -146,3 +146,10 @@ R08 — CI REPAIR AND ONE-SHOT DIAGNOSTICS
 03-r2 SUBMITTED scheduler f2e0d4d2bcef0e40fad1dfbdcdbec8f75d652aa0; worker 01 same module, corrected source. Later state UNKNOWN.
 04 workflow in progress; 05-07 workflow queued at one-shot observation; native state UNKNOWN. No polling, no duplicate pending submissions. No new proof closure.
 Remaining WX endpoints: 3
+
+R09 — NATIVE CACHE ENDPOINT INDEX
+AX01 candidate admitted as native restored work-check supply (not final certification): GPArithmetic.fixedScalarGIGAAdmission_iff_nativeGIGACertificate; GPArithmetic.cx_giga_gp_nativeCertificate. Request 01, exact source 8663e86dea28722c6f4e45565ebc981750ef0949, run 51615217950 job 159537250748 attempt 1, E01 restored exit 0. Premise fixed-scalar CX retained.
+AX02 candidate native restored work-check supply: GPArithmetic.M149.single_two_iff, comparisons_iff_allGIGA, search_nonhalt_iff_allGIGA, machine_nonhalt_iff_allGIGA (soundness/completeness premises retained). Request 02, same source, run 51615224631 job 159537275640 attempt 1, E01 restored exit 0.
+C02 receiver remains unverified: 03 failed, 03-r2 submitted. C03-C05/C07 terminal evidence not observed. No new status reads in this indexing turn.
+WX01 independent CX -> AllGIGA; WX02 degree-one E04; WX03 strong cofinal KGRH. No closure or certification promotion.
+Remaining WX endpoints: 3
