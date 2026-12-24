@@ -121,7 +121,7 @@ theorem PC31_CLUSTER_DISJOINT_BOUNDARY (R : ℕ)
     (hx : x ∈ pc31BoundaryCluster R A) :
     ¬ IsingCriticality.OnBoxBoundary 3 R x := by
   intro hb
-  exact hx ⟨x, hb, SimpleGraph.Reachable.refl⟩
+  exact hx ⟨x, hb, SimpleGraph.Reachable.refl x⟩
 
 theorem PC31_CLUSTER_REACHABLE_CONFINED (R : ℕ)
     (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
