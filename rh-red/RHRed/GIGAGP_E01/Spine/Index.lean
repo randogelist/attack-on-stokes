@@ -95,9 +95,12 @@ theorem gp_balance_at {l : ℕ} {y : Fin l → D.rows} {δ : ℝ}
   have h0 : (0 : ℝ) ≤ 2 * (_ + _ + _) + _ :=
     (((hd.pow 2).mul (Data.gp_tight_volume_sq o)).mono le_rfl
       (by simp [field]; simp [(Z _).1])).nonneg
+  unfold Data.mainHeight at h0 ⊢
   apply sub_nonneg.mp
-  convert add_nonneg (sub_nonneg.mpr (gp_reserve D hn))
-    (div_nonneg h0 (by norm_num : (0 : ℝ) ≤ 2)) using 1 <;> ring
+  refine (add_nonneg (sub_nonneg.mpr (gp_reserve D hn))
+    (div_nonneg h0 (by norm_num : (0 : ℝ) ≤ 2))).trans_eq ?_
+  try push_cast
+  ring
 
 /-- Translate the forced prime product back to the original bound. -/
 lemma gp_arch_bridge (l : ℕ) (σ : ℂ ≃+* ℂ) :

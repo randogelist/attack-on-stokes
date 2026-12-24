@@ -83,3 +83,7 @@ Source `463b92b35f60001ec6c1766af2b985b90de62fdf`, request `m149-giga-attachment
 ## Native r5 evidence and repair
 
 Source `ed9255d74c2120c3a8462ece854184821d12d0a6`, request `m149-giga-attachment-ed9255d-e03-r5`, Leaner-03, [run 51478063971, job 159083684984](https://github.com/randogelist/test/actions/runs/51478063971/job/159083684984), attempt 1. Both remaining compilations now completed elaboration far enough to expose isolated goals: `main` needs the explicit integer-one cast and equality of the embedding-product integrands; `Direct` needs pointwise multiplication of the local cost functions before ring normalization. R6 supplies these exact equalities, preserving all inputs and outputs. Neither combined target nor the original prescribed scalar is certified by this repair.
+
+## Native r6 evidence and repair
+
+Source `750954eedd067705fccaf9fc538739ec569476c6`, request `m149-giga-attachment-750954e-e03-r6`, Leaner-03, [run 51478520906, job 159085185364](https://github.com/randogelist/test/actions/runs/51478520906/job/159085185364), attempt 1. Both `GIGAGP_E01.main` and `Spine.Direct` now built. The only required failing module was `Spine.Index`, at the final real-height balance conversion. R7 replaces proposition-level conversion with the same explicit real inequality/transitivity and normalized ring equality technique already verified in `gp_certificate_arch`. No statement or scalar changes. The full conclusion is still awaiting native verification.
