@@ -135,7 +135,9 @@ theorem NATIVE_FRONT_zero_base (t : Finset ℂ) :
   have hzero : observationSpace (∅ : Finset ℂ) = ⊥ := by
     simp only [observationSpace, Finset.coe_empty, Set.image_empty, Set.union_empty,
       Submodule.span_empty]
-  simp [nativeDimension, frontier, creation, hzero]
+  unfold nativeDimension frontier creation
+  rw [hzero]
+  simp
 
 /-- Fixed observation space: no new directions are created, and every
 additional independent constraint removes one frontier dimension. -/
@@ -147,7 +149,7 @@ theorem NATIVE_FRONT_fixed_observations (s t : Finset ℂ) (hst : s ⊆ t)
   have h := (NATIVE_FRONT s t hst).2.2
   unfold collapse creation at h
   rw [hD, inf_of_le_right (constraint_le_observation t),
-    sup_of_le_right (constraint_le_observation t), Nat.sub_self, Nat.add_zero] at h
+    sup_eq_left.mpr (constraint_le_observation t), Nat.sub_self, Nat.add_zero] at h
   exact h
 
 /-- The precise external rank input identifies the native frontier with
