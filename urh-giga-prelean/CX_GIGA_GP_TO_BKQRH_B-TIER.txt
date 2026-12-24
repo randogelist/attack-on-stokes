@@ -59,3 +59,14 @@ C05: BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/main.lean inspected. BKQ.bkqrh_of_st
 Request bkqr-giga-e01-c05-bkqr-20261224-r1, package BKQRH_OZI, target +BKQRH_ODD_ZETA_IRRATIONALITY.main:leanArts, scheduler publication 76aef388c73e99ba74e82a71470a4cbeacfa5644. SUBMITTED; result UNKNOWN.
 All six requests bind source 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9 and worker leaner-e-01. C06 and standalone M149 package pending. No new native observations, no polling, no local Lean.
 Remaining WX endpoints: 2
+
+REVISION 4 — 2026-12-24
+C06a PairCheck.lean, PairSeparation.lean, PrimePolynomial.lean inspected at pinned source 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9. Already in C05 import closure; no duplicate CI request.
+BKQ.rationalPhase k p = p^(3(k+1)-1)*(p-1)*sum_{1<=a<p} a^(-oddOrder k), oddOrder k=2(k+1)+1.
+BKQ.checkPair checks primality, factorial congruences, rational gap >1/5.
+BKQ.checkPair_downward; cofinal_iff_separated; irrational_of_cofinal_pairs (no Weyl input); cofinal_pairs_iff (requires ProgressionWeyl).
+BKQ.rational_gap_small: rational row implies uniformly small gap at all sufficiently late factorial levels.
+BKQ.pair_from_average: positive pairMass and pairAverage k 1 j X < 1-2delta imply separated pair in window.
+O02 candidate sufficient bound: for every k,j exists X with pairMass>0 and pairAverage k 1 j X <3/5. Alternative liminf along unbounded levels suffices. Actual GIGA-to-average map remains WX; ProgressionWeyl separately needed for terminal assembly. PrimePolynomialWeyl + FixedProgressionDensity -> ProgressionWeyl via BKQ.progressionWeyl_of_prime_polynomials. Do not equate OZI phase-limit predicate with AllOddIrrational without Weyl.
+No additional request, no new native result. Six prior requests SUBMITTED; results UNKNOWN. C06 GP Hankel/Apery rank and standalone M149 package remain pending.
+Remaining WX endpoints: 2
