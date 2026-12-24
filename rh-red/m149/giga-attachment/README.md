@@ -1,0 +1,60 @@
+# M149–CX_GIGA_GP attachment · PreLean 01/02
+
+Source pin: `randogelist/attack-on-stokes` main at `56ef673d06b024a7a65477e09eb1261dc0efdf13` (source inspected 24 December 2026 UTC).
+
+**Status: source-derived PreLean, not Lean PASS.** This packet contains new proof source with no `sorry`, `admit`, or newly declared axioms. The new modules have not undergone elaboration, compilation or an axiom audit. Native execution is governed by the repository worker assignment contract.
+
+## E01 — literal blank tape to arithmetic GIGA
+
+`M149GIGAArithmetic.lean` imports `M149.Search` (Leaner 3, physical machine) and `RHRed.GIGAGP.M149`. Both definitions of `Comparisons` are literally the same:
+
+```
+U(q,t) = product of (q*j+1)^(t-j) for 1 <= j <= t, q*j+1 prime
+A(q,n) = U(q,2*n^2)
+B(q,n) = U(q,n*(n+q))^4
+Admissible(q,n) = 2 <= q and (q+n)%2 = 0
+```
+
+The singleton identity `GIGA_GP (2^a) (Finsupp.single 2 b) ↔ a ≤ b` transfers the all-pairs condition. `blank_iff_allGIGA` is a direct two-way composition, not a detour through GRH. The original source reports `M149.blank_iff_comparisons` uses only the standard three Lean axioms. The GIGA theorem and the new composition must be audited in the combined workspace. This module does not import `M149.NativeCert` or `Conclusion`.
+
+## E02 — real fixed scalar constructed from both envelopes
+
+`M149GIGAEnvelope.lean` freezes a common row family, index, volume estimate and GPFit twist before the fixed scalar is defined. The source `Data.gp_family` and `Data.exists_gpFit` provide the row and twist choices. For this choice, `Data.gp_direct` and `Data.gp_inverse` give actual nonzero multipliers `Hdir`, `Hinv` by classical choice.
+
+Write `q_i = D.𝔷(theta_i)/D.𝔷(1)`. The paired bounds concern `Hdir*q_i` and `Hinv/q_i`. Their products cancel `q_i` exactly. Set
+
+```
+A0(D) = gpPplus(D) * Hdir(D)
+Zplus(D) = Hinv(D)
+Wenv(Q,D) = A0(D) * Zplus(D)
+```
+
+The archimedean norm is controlled by multiplying the two envelope bounds. For every p-adic embedding, multiply the two local bounds, then multiply by the forced prime product bound. `gp_absorb` gives the exact table cost rather than a relaxed one. `factor_admission_of_bounds` packages this into the existing `FixedScalarGIGAAdmission` definition. `envelope_CX` fixes a specific source-derived family independently of *later* reduced-norm and table witnesses; `envelope_native` invokes the exact `fixedScalarGIGAAdmission_iff_nativeGIGACertificate` bridge for this same family.
+
+This selects witnesses noncomputably from the actual paired row/volume envelopes. It is not a proof that a previously defined analytic scalar equals that choice. Nor does it claim that the upstream envelopes have no dependency on imported analytic results; inspect the new `#print axioms` output and import/dependency graph.
+
+## E03 — full logical iff, with scope clearly separated
+
+`M149GIGAConclusion.lean` additionally imports the already checked standalone M149 conclusion. It gives:
+
+* `blank_iff_envelope_CX`: the iff for the concretely constructed Wenv. Both sides are separately supplied by existing proof spines. This is a logical equivalence, **not** an independent new proof of Dirichlet GRH or another arithmetic search reduction.
+* `blank_iff_prescribed_CX_of_bridge`: the direct composition if an actual `AllGIGA ↔ CX_GIGA_GP W` bridge is proved.
+* `blank_iff_prescribed_CX_of_identity`: if the intended analytic W equals Wenv pointwise.
+* `blank_iff_prescribed_factors`: a more flexible receiving theorem, not demanding equality to the selected multipliers. Prove the original A0 and Zplus themselves come from some common row/twist choice and obey the two exact envelope bounds (`PrescribedFactorBounds`). This is the remaining normalization gate if those functions were prescribed independently.
+* `equivalence_iff_admission`: because the existing imported `M149.nonhalting` theorem proves the physical machine never halts, the desired logical iff for any prescribed W is now equivalent to proving `CX_GIGA_GP W`. The M149 theorem is not a license to assert fixed-scalar admission for arbitrary W.
+
+`M149.nonhalting` includes the previously reported native-decision axiom of the bounded comparison certificate. E01 deliberately does not require that theorem or this new conclusion module. Do not claim an axiom-free or kernel-only proof for E03 from the source read alone.
+
+## Build and evidence
+
+The isolated Lake package at `rh-red/m149/giga-attachment` registers both the new modules and the unchanged standalone Leaner-03 source through `srcDir`. The fixed Lean 4.33.0 toolchain and merged path manifest reuse the existing RHRed, KTheta6N and OZDIAsym packages. The native work-check target is `+M149GIGAConclusion:leanArts`, which imports both earlier modules. The independent targets `+M149GIGAArithmetic:leanArts` and `+M149GIGAEnvelope:leanArts` may also be checked separately. Record matching compiler output and `#print axioms` receipts. Do not conflate definitionally identical comparison predicates with a new equivalence to the prescribed scalar. The current packet is not a standalone copy of Mathlib or the existing upstream corpus.
+
+Source references (all in the pinned repository):
+- `rh-red/m149/leaner-03/M149/{Core,Product,Search}.lean`
+- `rh-red/m149/leaner-03/{Conclusion.lean,AXIOMS.txt,evidence/CheckProof.txt}`
+- `rh-red/RHRed/GIGAGP/M149.lean`
+- `rh-red/RHRed/GIGAGP_E01/CX_GIGA_GP.lean`
+- `rh-red/RHRed/GIGAGP_E01/Spine/{Shared,Rows,Envelope,Direct,Inverse,Budget}.lean`
+- `urh-giga-prelean/PRELEAN_PASS19_ALL_PRIME_QUOTIENTS.md`
+
+Next exact target: authenticate the independently specified analytic A0 and Zplus by `PrescribedFactorBounds`. If they are defined to be the constructed paired-envelope factors in this packet, this gate is satisfied by the construction; if they are otherwise specified, prove their actual factorization and norms instead of silently redefining them.
