@@ -1,5 +1,5 @@
 import Mathlib.RingTheory.Kaehler.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Exponential
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic
 
@@ -54,8 +54,7 @@ theorem relative_frontier_dimensions
   have hw : finrank K W ≤ finrank K D := Submodule.finrank_mono hW
   have hw' : finrank K W' ≤ finrank K D' := Submodule.finrank_mono hW'
   have hsum := Submodule.finrank_sup_add_finrank_inf_eq D W'
-  unfold frontier transportRank collapse creation
-  omega
+  refine ⟨?_, ?_, ?_⟩ <;> unfold frontier transportRank collapse creation <;> omega
 
 end Linear
 
@@ -142,9 +141,8 @@ theorem NATIVE_FRONT_fixed_observations (s t : Finset ℂ) (hst : s ⊆ t)
         (finrank ℂ (constraintSpace t) - finrank ℂ (constraintSpace s)) =
       nativeDimension s := by
   have h := (NATIVE_FRONT s t hst).2.2
-  rw [hD, inf_of_le_right (constraint_le_observation t),
-    sup_of_le_left (constraint_le_observation t)] at h ⊢
-  simpa [collapse, creation] using h
+  simpa [collapse, creation, hD, inf_of_le_right (constraint_le_observation t),
+    sup_of_le_right (constraint_le_observation t)] using h
 
 /-- The precise external rank input identifies the native frontier with
 the public numerical surplus. No external result is silently postulated. -/
