@@ -1,0 +1,224 @@
+NSET3 -> PC31 — STRONG MEASUREMAN FIXED-LAW BRIDGE
+B-TIER | 2026-12-24 | reference source c0357923adab8b5b7c3500aaa3416e46d268d8c7
+
+SCOPE
+Transfer the generic finite-cutoff, fixed-law Measureman theorem used in the
+NSE T3 program to the independently defined cubic bond percolation model.
+This does not assume or prove global NSE regularity. It is an exact
+specialization of a shared measure-theoretic architecture. A literal
+implication from the physical T3 Gaussian action to a Bernoulli configuration
+requires a further cross-law comparison, separated below as XM01–02.
+
+Frozen PC31 objects (namespace IsingMatching.PC31Physical):
+  Configuration = Set Bond, Bond = (Fin 3 -> Z) x Fin 3
+  bondLaw p = setBernoulli univ p, p : [0,1]
+  H_r = oneArm r, r >= 1
+  theta(p) = physicalTheta p (on [0,1])
+  physicalPC31 = IsingCriticality.pcInf physicalTheta
+  W_r(p) = IsingMatching.bondW r p
+The direct analytical receiver is pcdOrderedValue pcdBondBoxes.
+
+SOURCE AND CACHE EVIDENCE
+T3/Measureman read-only inventory on Leaner-10:
+  https://github.com/randogelist/test/actions/runs/51655986113
+  worker job 159673359131, controller 4b38d09506400e30acaf2d110c7e7e82d35cdbbf
+  reference 41dc899ec8f1956a979195868af294b8aa62fa50
+  12/12 native action/lifetime names, 16/16 generic budget/window names,
+  0/14 historical cylinder names, 4/5 mirror receiver names.
+  32/47 name-level matches, not a fresh type or recursive axiom audit.
+
+T3 donors:
+  PriorityBase/CanonicalIdentities/XRegular/StrongMeasuremanBudget.lean
+    AttackOnStokes.XRegular.T3_NATIVE_ACTION_DICHOTOMY
+    T3_CUTOFF_ACTION_LT_TOP
+    T3_SUP_ACTION_LT_TOP_IFF_BEFORE
+    T3_REGULAR_IFF_QFB_SUP_ACTION_LT_TOP
+    Cache names present on E10 (also E02--E12).
+  B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean
+    StrongMeasureman.finiteSection_failure_identity
+    StrongMeasureman.tendsto_budget_tail
+    StrongMeasureman.uniform_tight_of_infiniteBudget_null
+    StrongMeasureman.infiniteBudget_null_iff_exists_tight_subsequence
+    StrongMeasureman.budget_coverage_iff_exists_tight_subsequence
+    Cache names present E02/E04.
+  B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean
+    BTierLeanTreeMirror.MMSM.PrefixTightness
+    BTierLeanTreeMirror.MMSM.cutoffTailMass_bounds
+    BTierLeanTreeMirror.MMSM.infiniteBudget_null_of_prefixTightness
+    BTierLeanTreeMirror.MMSM.coverage_of_prefixTightness
+    The three theorem names are present E10; coverage has additional model
+    lift hypotheses and is not needed in the PC31 specialization.
+  B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/MeasureWindow.lean
+    measure_iInter_antitone_nat — cache name present E10.
+
+Historical reference:
+  PriorityBase/Compatibility/SelectedTorus3/StrongMeasuremanCylinderMass.lean
+    infiniteBudget_null_iff_frequently_small_cutoffs
+    torus_prefix_tail_eq_marginal
+  Source-level historical donors, NOT located by this cache scan.
+  Do not depend on these modules merely to obtain the generic theorem.
+  endpoints/T3_FIXED_LAW_CLOSURE.md records the open T3 Gaussian input.
+
+PC31 donors:
+  Spine.PCDPhysical.InfiniteEvent:
+    PCD_BOUNDARY_EVENTS_ANTITONE
+    PCD_ORIGIN_INFINITE_EQ_IINTER
+  Spine.PCDPhysical.BoundaryMass:
+    PCD_LOCAL_CONNECTED_EVENT_MEASURABLE
+    PCD_LOCAL_RESTRICTION_MEASURABLE
+    PCD_BOUNDARY_CYLINDER_SUM (conditional finite transport receiver)
+  Spine.PCDPhysical.CriticalIdentity:
+    PCD_BOND_PHYSICAL_THETA_IDENTIFICATION
+    PCD_PC31_FROM_LOCAL_TRANSPORT
+  Spine.PCDBondOrderedAttachment:
+    PCD_BOND_ORDERED_MODEL
+    PC31_BOX_INF_PROPERTIES
+  Physical spine native conditional build:
+    https://github.com/randogelist/test/actions/runs/51637711499
+    source 297d332f3ae831d2bbea057c9d1e5b627e9d7ec5.
+  MB01 = PC31_LOCAL_RESTRICTION and MB02 = PC31_LOCAL_EVENT_TRANSPORT
+  have candidate source in the separate deductive line; verify their own
+  exact native receipts before claiming either established.
+
+B01 — CUT-OFF BUDGET (proposed Lean: pc31PrefixBudget, pc31RadiusBudget)
+For a configuration omega, define in ENNReal:
+  C_n(omega) = sum_{j=0}^{n-1} 1_{H_(j+1)}(omega)
+  K(omega) = sup_n C_n(omega).
+Every cutoff is finite with 0 <= C_n <= n and n -> C_n nondecreasing.
+This is a finite integer-count statistic of nested one-arm events, not the
+Navier-Stokes physical action or its actual Gaussian law.
+
+B02 — EXACT TAIL EVENT (proposed PC31_PREFIX_TAIL_EVENT)
+For every n,M in N:
+  {omega | M < C_n(omega)} =
+     H_(M+1)   if M < n,
+     empty     otherwise.
+Proof. If n <= M then C_n <= n <= M. If n > M and omega belongs to H_(M+1),
+antitonicity gives membership in each of H_1,...,H_(M+1), hence C_n >= M+1.
+Conversely if omega is outside H_(M+1), all later events fail and only
+H_1,...,H_M can contribute, hence C_n <= M.
+This is the precise counterpart of the T3 projected cutoff-tail event.
+
+B03 — PATHWISE DICHOTOMY (proposed PC31_RADIUS_BUDGET_TOP, PC31_RADIUS_ESCAPE)
+  {omega | K(omega)=infinity} = infiniteOrigin.
+  K(omega)=infinity -> C_n(omega)=n for all n -> C_n(omega) tends to infinity.
+Proof: infiniteOrigin = intersection_{r>=1} H_r by the compiled first-exit
+intersection theorem. If all H_r occur, C_n=n. If some H_r fails, all later
+events fail and C_n<=r-1 for every n. This realizes the pathwise escape
+contract of the T3 theorem without any new dynamical estimate.
+All finite cutoffs remain finite even on the infinite-origin event.
+
+B04 — MEASURE INTERFACE (proposed PC31_PREFIX_MEASURABLE,
+                              PC31_PREFIX_TAIL_MASS)
+MB02 identifies each H_r as a pullback of a measurable finite local event;
+therefore each indicator, finite sum C_n and countable supremum K are
+measurable. MB01 and PCD_BOUNDARY_CYLINDER_SUM then give, under the fixed
+bondLaw p:
+  P_p(C_n > M) = W_(M+1)(p)   for n > M,
+                 0            otherwise.
+  P_p(K > M) = W_(M+1)(p).
+The second event equality also follows directly from B02: K>M iff some
+C_n>M. No limit changes the law p, and no global regularity hypothesis enters.
+
+B05 — THE GENERIC T3 PREFIX-TIGHTNESS SPECIALIZATION
+Define proposed Lean predicate:
+  PC31_PrefixTightness p :=
+    BTierLeanTreeMirror.MMSM.PrefixTightness (bondLaw p) pc31PrefixBudget.
+Expanded:
+  forall eps>0, exists M : N, frequently n->infinity,
+       (bondLaw p).real {omega | M < C_n(omega)} < eps.
+B02 yields a stronger exact reduction, for each fixed p:
+  PC31_PrefixTightness p <-> forall eps>0, exists M, W_(M+1)(p)<eps
+                         <-> inf_M W_(M+1)(p)=0.
+The first equivalence uses eventual n>M, and the second uses nonnegativity
+and the definition of infimum (the range is nonempty and bounded below).
+With B03--B04 and continuity from above:
+  theta(p) = 0 <-> PC31_PrefixTightness p.
+The forward implication follows directly by choosing a finite M with
+P_p(K>M)<eps. The reverse can also dock into the cached generic
+infiniteBudget_null_of_prefixTightness with C_n<=K and B03. Use the actual
+same law and actual nested windows, not a generic abstract "regularity" set.
+Proposed endpoints:
+  PC31_PREFIX_TIGHTNESS_IFF_BOX_INF_ZERO
+  PC31_PREFIX_TIGHTNESS_IFF_NO_INFINITE_CLUSTER.
+The first can be a finite-box analytical statement; the second requires
+the verified physical mass identification.
+
+B06 — EXACT CAPPED-MEAN / ACTION READOUT (proposed PC31_PREFIX_CAPPED_MEAN)
+At finite n and integer M, for each configuration:
+  min(C_n,M) = sum_{r=1}^{min(n,M)} 1_{H_r}.
+Proof: H_r are an initial segment (possibly empty or all radii).
+Taking expectation under the fixed law and B04 gives:
+  E_p[min(C_n,M)] = sum_{r=1}^{min(n,M)} W_r(p).
+In particular for n>=M the mean is independent of n. For M>=1,
+  lim_{M->infinity} (1/M) E_p[min(K,M)] = theta(p)
+by Cesaro convergence of W_r(p) down to theta(p).
+Also E_p[C_n] = sum_{r=1}^n W_r(p). For real t>0, the finite exact identity
+  E_p[exp(t*C_n)] =
+    1 + (exp(t)-1) sum_{r=1}^n exp(t*(r-1)) W_r(p)
+follows by telescoping exp(t*k) for integer 0<=k<=n and B02.
+These are the PC31 analogues of T3 capped-burst and moment observables.
+A uniform first-moment or exponential-moment bound implies prefix tightness,
+but the converse does not follow; do not infer a quantitative decay rate
+from mere tightness at the threshold.
+
+B07 — THRESHOLD DOCKING (proposed PC31_PREFIX_CRITICAL, PC31_T3_STYLE_ATTACHMENT)
+Define the derived prefix-critical parameter:
+  p_budget = inf {p in [0,1] : not PC31_PrefixTightness(p)}.
+Since theta(p) >= 0 and B05 holds, the defining set is exactly
+  {p in [0,1] : theta(p)>0}.
+Hence p_budget = physicalPC31. With MB01 and MB02 the existing compiled
+conditional physical receiver gives:
+  pcdOrderedValue pcdBondBoxes = p_budget = physicalPC31.
+This proves an equality of threshold constructions, not a numerical
+evaluation or a proof of diagonal sharpness. No physical NSE premise is
+needed for B01--B07.
+
+XM01 — OPTIONAL LITERAL T3 -> PC31 LAW TRANSFER (OPEN)
+If the intended arrow is a deduction from actual T3 fixed-Gaussian
+tightness, not reuse of the generic theorem, freeze the two laws:
+  mu_T = prescribed T3 Gaussian law, C^T_n = actual T3 prefix action;
+  mu_p = bondLaw p, C^P_n = pc31PrefixBudget.
+A sufficient explicit comparison would be a measurable F from Bernoulli
+configurations to the T3 sample space with (mu_p).map F=mu_T, and one
+finite integer c such that for every n, mu_p-a.e.,
+  C^P_n(omega) <= C^T_n(F(omega)) + c.
+Then P_p(C^P_n > M+c) <= P_T(C^T_n > M).
+Thus T3 prefix tightness implies PC31 prefix tightness at this p, giving
+theta(p)=0 by B05. This is a genuine conditional transfer theorem with
+its comparison exposed; no such law map with the required domination
+has been supplied by the existing cache or source. It is not permissible
+to substitute an arbitrary Gaussian or assume the domination conclusion.
+A version using a suitably reindexed cofinal family needs its own
+index/frequently transport argument.
+
+XM02 — OPTIONAL MATCHING OF CRITICAL CUTS (OPEN)
+To deduce a whole parametric threshold equality from the physical T3
+criterion itself, one needs two directions (tightness and non-tightness),
+or a direct equality of the appropriate parameter cuts for the given
+law family. A one-way domination for one p does not determine the
+critical value. The T3 Gaussian tightness estimate remains open in the
+T3 project. No implication PC31 -> global NSE regularity is claimed.
+
+LEAN ADMISSION PLAN (all proposed names, no compilation in this note)
+1. Small new PC31 radius module: C_n, K, C_n<=n, monotonicity,
+   PC31_PREFIX_TAIL_EVENT, PC31_RADIUS_BUDGET_TOP and PC31_RADIUS_ESCAPE.
+   Imports only the existing physical window/first-exit definitions.
+2. Measurability and exact probability/polynomial layer after native MB01/02.
+3. Generic prefix-tightness receiver; choose direct finite-tail proof
+   or import the scoped proven MMSM generic theorem using a compatible
+   package/manifest. Never import an unavailable historical T3 module
+   merely to use a result already present in generic form.
+4. Capped-mean/moment leaves and threshold equality.
+5. Optional XM01/02 remain separate from the unconditional local model
+   attachment; audit any actual cross-law proof before claiming a transfer.
+6. Native verify exact source, worker, target; recursive axiom audit and
+   certification separate. No new custom axiom, sorry, vacuous premise,
+   law replacement, or solver claim is authorized.
+
+STATUS
+B01--B07: elementary paper derivation, exact mathematical target preindexed.
+B04--B07 still require the concrete native PC31 MB01/MB02 receipt for the
+physical conclusion. The PC31/T3 budget minibridge itself is not yet a Lean
+module or a native PASS. XM01--02 are open cross-law obligations, not
+hidden inputs to the generic specialization. T3 fixed-law NSE remains open.
