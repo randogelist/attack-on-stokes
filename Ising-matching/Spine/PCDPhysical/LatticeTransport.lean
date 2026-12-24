@@ -173,4 +173,40 @@ theorem PC31_STEP_DIRECTION_INJECTIVE (x : Vertex) :
   have he := congrFun h i
   simp [step, hij, Ne.symm hij] at he
 
+theorem PC31_INTERNAL_EDGE_MEM
+    (R : ℕ) (x : Vertex) (i : Fin 3)
+    (hx : x ∈ cube R) (hy : step x i ∈ cube R) :
+    (boxUnshift R ⟨x,hx⟩,
+      boxUnshift R ⟨step x i,hy⟩) ∈ bondEdges R := by
+  classical
+  unfold bondEdges IsingCriticality.boxEdges
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, i, ?_, ?_⟩
+  · have h₁ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩) i
+    have h₂ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩) i
+    simp only [boxShift, step, if_true] at h₁ h₂
+    omega
+  · intro j hj
+    apply Fin.ext
+    have h₁ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩) j
+    have h₂ := congrFun (PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩) j
+    simp only [boxShift, step, if_neg (Ne.symm hj), add_zero] at h₁ h₂
+    omega
+
+theorem PC31_INTERNAL_BOND_COMPLETE
+    (R : ℕ) (x : Vertex) (i : Fin 3)
+    (hx : x ∈ cube R) (hy : step x i ∈ cube R) :
+    (x,i) ∈ boxBondImage R := by
+  let e : ↥(bondEdges R) :=
+    ⟨(boxUnshift R ⟨x,hx⟩, boxUnshift R ⟨step x i,hy⟩),
+      PC31_INTERNAL_EDGE_MEM R x i hx hy⟩
+  have h₁ : boxShift R e.val.1 = x := PCD_BOX_SHIFT_UNSHIFT R ⟨x,hx⟩
+  have h₂ : boxShift R e.val.2 = step x i :=
+    PCD_BOX_SHIFT_UNSHIFT R ⟨step x i,hy⟩
+  have hd : boxEdgeDirection R e = i := by
+    apply PC31_STEP_DIRECTION_INJECTIVE x
+    rw [← h₁, ← PCD_BOX_EDGE_STEP R e, h₂, h₁]
+  have he : boxBondEmbedding R e = (x,i) := Prod.ext h₁ hd
+  rw [← he]
+  exact PC31_BOND_IMAGE_MEM R e
+
 end IsingMatching.PC31Physical
