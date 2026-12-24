@@ -1,5 +1,6 @@
 import Spine.BondDeletion
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 namespace IsingMatching
 theorem BERNOULLI_HAS_DERIV_NONNEG {E : Type*} [DecidableEq E]
     (S : Finset E) (f : Finset E → ℝ) (p : ℝ)
