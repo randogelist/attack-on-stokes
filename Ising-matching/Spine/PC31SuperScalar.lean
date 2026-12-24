@@ -17,7 +17,7 @@ theorem PC31_SUPER_SCALAR (W D : ℝ → ℝ) (a b : ℝ)
     have hh := HasDerivAt.mul
       (HasDerivAt.sub (hasDerivAt_const t (1 : ℝ)) (hd t ht))
       (Real.hasDerivAt_exp t)
-    convert hh using 1 <;> first | rfl | ring
+    convert hh using 1 <;> first | rfl | (simp only [Pi.sub_apply]; ring)
   have hm : AntitoneOn F (Icc a b) := by
     apply antitoneOn_of_deriv_nonpos (convex_Icc a b) hF
     · intro t ht
@@ -36,5 +36,6 @@ theorem PC31_SUPER_SCALAR (W D : ℝ → ℝ) (a b : ℝ)
   have hk := mul_le_mul_of_nonneg_right hb (Real.exp_pos (-b)).le
   rw [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero,
       mul_one, ← Real.exp_add] at hk
+  rw [← sub_eq_add_neg a b] at hk
   linarith
 end IsingMatching
