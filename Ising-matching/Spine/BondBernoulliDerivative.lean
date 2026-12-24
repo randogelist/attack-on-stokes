@@ -9,7 +9,11 @@ theorem BERNOULLI_HAS_DERIV_NONNEG {E : Type*} [DecidableEq E]
   induction S using Finset.induction_on generalizing f with
   | empty =>
     refine ⟨0, le_rfl, ?_⟩
-    simpa only [BERNOULLI_EXPECTATION_EMPTY] using hasDerivAt_const p (f ∅)
+    have heq : bernoulliExpectation ∅ f = (fun _ : ℝ => f ∅) := by
+      funext x
+      exact BERNOULLI_EXPECTATION_EMPTY f x
+    rw [heq]
+    exact hasDerivAt_const p (f ∅)
   | @insert e S he ih =>
     let g : Finset E → ℝ := fun A => f (insert e A)
     have hg : Monotone g := by
@@ -26,14 +30,15 @@ theorem BERNOULLI_HAS_DERIV_NONNEG {E : Type*} [DecidableEq E]
         (mul_nonneg hp.1 hdg)) (sub_nonneg.mpr hc)
     · have hid := hasDerivAt_id p
       have hconst := hasDerivAt_const p (1 : ℝ)
-      have hl := (hconst.sub hid).mul hDf
-      have hr := hid.mul hDg
+      have hsub : HasDerivAt (fun x : ℝ => 1-x) (0-1) p := HasDerivAt.sub hconst hid
+      have hl := HasDerivAt.mul hsub hDf
+      have hr := HasDerivAt.mul hid hDg
       have heq : bernoulliExpectation (insert e S) f = fun x =>
           (1-x)*bernoulliExpectation S f x+x*bernoulliExpectation S g x := by
         funext x
         exact BERNOULLI_EXPECTATION_INSERT S e he f x
       rw [heq]
-      convert hl.add hr using 1 <;> ring
+      convert HasDerivAt.add hl hr using 1 <;> ring
 
 theorem BOND_INDICATOR_MONOTONE (R : ℕ) : Monotone (bondIndicator R) := by
   classical
@@ -80,12 +85,13 @@ theorem BOND_DERIVATIVE_POS (R : ℕ) (hR : 0 < R) (p : ℝ)
     exact BERNOULLI_EXPECTATION_INSERT S e heS f x
   have hid := hasDerivAt_id p
   have hc := hasDerivAt_const p (1 : ℝ)
-  have hl := (hc.sub hid).mul hDf
-  have hr := hid.mul hDg
+  have hsub : HasDerivAt (fun x : ℝ => 1-x) (0-1) p := HasDerivAt.sub hc hid
+  have hl := HasDerivAt.mul hsub hDf
+  have hr := HasDerivAt.mul hid hDg
   have hd : HasDerivAt (bondW R)
       ((1-p)*df+p*dg+(bernoulliExpectation S g p-bernoulliExpectation S f p)) p := by
     rw [heq]
-    convert hl.add hr using 1 <;> ring
+    convert HasDerivAt.add hl hr using 1 <;> ring
   rw [hd.deriv]
   exact add_pos_of_nonneg_of_pos (add_nonneg
     (mul_nonneg (sub_nonneg.mpr hpc.2) hdf) (mul_nonneg hpc.1 hdg)) (sub_pos.mpr hs)
