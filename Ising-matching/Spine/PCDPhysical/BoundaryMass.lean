@@ -463,7 +463,10 @@ theorem PC31_REACHABLE_LIFT (R : ℕ) (ω : Configuration)
     ∃ y : BondVertex R, boxShift R y = z ∧
       (openGraph R A).Reachable x y := by
   induction h with
-  | refl => exact ⟨x, rfl, SimpleGraph.Reachable.refl _⟩
+  | refl =>
+    refine ⟨x, rfl, ?_⟩
+    rw [SimpleGraph.reachable_iff_reflTransGen]
+    exact Relation.ReflTransGen.refl
   | @tail b c _ hbc ih =>
     obtain ⟨y,hy,hr⟩ := ih
     let w := boxUnshift R ⟨c,hbc.2.1⟩
