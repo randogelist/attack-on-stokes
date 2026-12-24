@@ -100,3 +100,14 @@ WX-O01 analytical: CX(Wstar) -> GP exceedance vanishing subsequence -> RH -> Str
 WX-O02 arithmetic: CX(Wstar) -> cofinal nonzero cyclotomic defects with uniformly bounded reduced norm denominator -> AllOddIrrational; also supply ProgressionWeyl or alternative ordered prime-pair continuation realization. Same-scalar identification is unresolved. Uniform bound on entire table sufficient but stronger than reduced norm denominator bound.
 Assembly BKQ.bkqrh_of_stripRH_and_odd requires ProgressionWeyl, StripRH, AllOddIrrational. Do not confuse OZI phase limit with AllOddIrrational. No new native evidence, no polling, no local Lean. Two terminal groups; atomic subbridge count not established.
 Remaining WX endpoints: 2
+
+REVISION 10 — REQUEST-BOUND CI EVIDENCE (2026-12-24)
+One-shot operator-requested inspection of six workflow runs, jobs and native terminal logs. All source 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9, slot 01, runner Leaner, attempt 1. Supersedes UNKNOWN statuses for these requests only.
+C01 run 51614723501 job 159535590377 FINISHED exit 0 phase restored, assigned cache probe 5.345s.
+C02 run 51614895768 job 159536176188 FINISHED exit 0 phase restored, assigned cache probe 3.942s.
+C03 run 51614902327 job 159536212523 FINISHED exit 0 phase restored, assigned cache probe 0.536s.
+C04 run 51615066488 job 159536760562 FINISHED exit 0 phase restored, assigned cache probe 3.742s.
+C05 run 51615071092 job 159536772319 FINISHED exit 0 phase build; assigned and slot03 donor probes exit 3 (stale); native build completed successfully (8756 jobs). C06a/c dependencies covered by C05 target scope.
+C07 run 51614909230 job 159536229098 FINISHED exit 1 phase worker-check; exact error: Commit lake-manifest.json for a dependency-bearing or executable Lake configuration. No Lean compilation reached. Repair pinned manifest before fresh authorized request; no retry issued.
+Four restored native work passes, one native build pass, one preflight failure. No fresh kernel replay for restored targets; no final certification or bridge closure. C03b historical only. O01/O02 remain open; no evidence promotion of paper BX. No polling, local Lean or fallback.
+Remaining WX endpoints: 2 (terminal groups).
