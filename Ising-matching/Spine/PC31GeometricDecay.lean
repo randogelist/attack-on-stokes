@@ -96,3 +96,23 @@ theorem PC31_QUADRATIC_DECAY (u : ℕ → ℝ) (L : ℕ) (c : ℝ)
     _ ≤ 4*(L : ℝ)^2 := PC31_WEIGHTED_DECAY u L c hL hc hc1 hu hstep R
 
 end IsingMatching
+
+namespace IsingMatching
+theorem PC31_CONTRACTION_INF_ZERO (u : ℕ → ℝ) (L : ℕ) (c : ℝ)
+    (hL : 0 < L) (hc : 0 ≤ c) (hc1 : c < 1)
+    (hu : ∀ n, u n ≤ 1) (hn : ∀ n, 0 ≤ u n)
+    (hstep : ∀ n, u (n+L) ≤ c*u n) :
+    (⨅ n, u n) = 0 := by
+  have hb : BddBelow (Set.range u) := ⟨0, by rintro _ ⟨n, rfl⟩; exact hn n⟩
+  apply le_antisymm _ (le_ciInf hn)
+  by_contra h
+  have hp : 0 < ⨅ n, u n := lt_of_not_ge h
+  obtain ⟨K, hK, hdec⟩ := PC31_QUADRATIC_DECAY u L c hL hc hc1 hu hstep
+  obtain ⟨N, hN⟩ := exists_nat_gt (K / (⨅ n, u n))
+  have hN0 : 0 ≤ (N : ℝ) := by positivity
+  have hmul := (div_lt_iff₀ hp).mp hN
+  have hle := (ciInf_le hb N).trans (hdec N)
+  have hh := (le_div_iff₀ (show 0 < ((N : ℝ)+1)^2 by positivity)).mp hle
+  have hs : (N : ℝ) ≤ ((N : ℝ)+1)^2 := by nlinarith
+  exact (not_lt_of_ge (le_trans (mul_le_mul_of_nonneg_left hs hp.le) hh)) hmul
+end IsingMatching
