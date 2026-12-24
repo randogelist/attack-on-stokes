@@ -197,3 +197,18 @@ theorem PC31_EXTERNAL_ADJ_TRANSPORT (R : ℕ)
   rw [hm (x,y) hxy, hm (y,x) hyx]
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_RELATION_PATH_TRANSPORT {V : Type*}
+    (r s : V → V → Prop) (P : V → Prop)
+    (hclosed : ∀ x y, P x → r x y → P y)
+    (htransport : ∀ x y, P x → r x y → s x y)
+    {x y : V} (hx : P x) (h : Relation.ReflTransGen r x y) :
+    P y ∧ Relation.ReflTransGen s x y := by
+  induction h with
+  | refl => exact ⟨hx, Relation.ReflTransGen.refl⟩
+  | tail hxy hyz ih =>
+    exact ⟨hclosed _ _ ih.1 hyz, ih.2.tail (htransport _ _ ih.1 hyz)⟩
+
+end IsingMatching
