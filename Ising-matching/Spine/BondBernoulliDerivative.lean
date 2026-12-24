@@ -173,3 +173,43 @@ theorem PC31_RUSSO_EXACT {E : Type*} [DecidableEq E]
     convert HasDerivAt.add hl hr using 1 <;> first | rfl | (funext x; rfl) | (simp [id] <;> ring) | ring
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+noncomputable def pc31ClosedDifference {E : Type*} [DecidableEq E]
+    (f : Finset E → ℝ) (e : E) (A : Finset E) : ℝ :=
+  if e ∈ A then 0 else f (insert e A) - f A
+
+theorem PC31_CLOSED_DIFFERENCE_EXPECTATION {E : Type*} [DecidableEq E]
+    (S : Finset E) (e : E) (he : e ∈ S)
+    (f : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (pc31ClosedDifference f e) p =
+      (1-p) * bernoulliExpectation (S.erase e)
+        (fun A => f (insert e A) - f A) p := by
+  classical
+  conv_lhs => rw [← Finset.insert_erase he]
+  rw [BERNOULLI_EXPECTATION_INSERT _ e (Finset.notMem_erase _ _)]
+  have h₀ : bernoulliExpectation (S.erase e) (pc31ClosedDifference f e) p =
+      bernoulliExpectation (S.erase e) (fun A => f (insert e A) - f A) p := by
+    apply PC31_EXPECTATION_CONGR
+    intro A hA
+    have hn : e ∉ A := fun h => (Finset.notMem_erase e S) (hA h)
+    simp [pc31ClosedDifference, hn]
+  have h₁ : bernoulliExpectation (S.erase e)
+      (fun A => pc31ClosedDifference f e (insert e A)) p = 0 := by
+    unfold bernoulliExpectation
+    simp [pc31ClosedDifference]
+  rw [h₀, h₁]
+  ring
+
+theorem PC31_CLOSED_RUSSO {E : Type*} [DecidableEq E]
+    (S : Finset E) (f : Finset E → ℝ) (p : ℝ) :
+    (1-p) * deriv (bernoulliExpectation S f) p =
+      ∑ e ∈ S, bernoulliExpectation S (pc31ClosedDifference f e) p := by
+  rw [(PC31_RUSSO_EXACT S f p).deriv, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro e he
+  exact (PC31_CLOSED_DIFFERENCE_EXPECTATION S e he f p).symm
+
+end IsingMatching
