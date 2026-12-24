@@ -138,3 +138,11 @@ BX09 GK212: for A>0, WX01a iff sum_j log_2 |iota_2(sigma_j W)|_2 >= A. M149 A is
 WX01a requires lower bound, not supplied by gp_norm_local or gp_forced. WX01b requires actual instance and cost/degree upper bound. Both remain open. No new closure.
 C15-C18 existing dependencies of request 01/06; seven SUBMITTED, later states UNKNOWN. No polling.
 Remaining WX endpoints: 3
+
+R08 — CI REPAIR AND ONE-SHOT DIAGNOSTICS
+01 FINISHED restored exit 0 run 51615217950 job 159537250748 attempt 1; assigned cache probe 3.745s.
+02 FINISHED restored exit 0 run 51615224631 job 159537275640 attempt 1; assigned cache probe 0.538s.
+03 FINISHED build exit 1 run 51615234245 job 159537315129 attempt 1. LogDerivative and StrongAll built; ArithmeticContradiction errors at 17,49,94. Repair candidate source 34711b614c3aeeb2d9bb0ed640fd16798ff38b88: explicit constant continuity, pointwise negative quotient, modulus positivity from H.modulus_ge_two. No statement changes.
+03-r2 SUBMITTED scheduler f2e0d4d2bcef0e40fad1dfbdcdbec8f75d652aa0; worker 01 same module, corrected source. Later state UNKNOWN.
+04 workflow in progress; 05-07 workflow queued at one-shot observation; native state UNKNOWN. No polling, no duplicate pending submissions. No new proof closure.
+Remaining WX endpoints: 3
