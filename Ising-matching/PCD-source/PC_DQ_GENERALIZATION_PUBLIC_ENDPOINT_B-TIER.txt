@@ -176,3 +176,22 @@ then consumes ORDERED_ROOT_IDENTIFICATION. First target:
   +Spine.PCDQOrderedConvergence:leanArts
 This is the conditional *general receiver*, not a supplied actual wired
 FK backend. No source evidence yet for DQ01--DQ06 physical universal closure.
+
+RESEARCH STATEMENT AND CUBIC SLICE COMPATIBILITY
+General conditional receiver PC_DQ_ORDERED_CONVERGENCE native PASS at
+c9cb24e6ee9a0ac40d21a2cbc6cac82c388e07c1, Leaner-01 run 51661865819.
+The new Spine.PCDQResearchStatement makes the broad/cubic link explicit:
+  CubicSliceCompatible W := forall n p, W 3 1 n p = pcdBondBoxes n p.
+  PCDQ_CUBIC_ROOT_EQ, PCDQ_CUBIC_VOLUME_EQ, PCDQ_CUBIC_ORDERED_EQ,
+  PCDQ_CUBIC_THRESHOLD_EQ, PCDQ_CUBIC_VOLUME_TENDSTO,
+  PCDQ_RESEARCH_STATEMENT.
+The theorem packages actual broad convergence under OrderedBackend and
+VolumeAntitone and exact cubic identification under CubicSliceCompatible.
+The compatibility is a finite-observable restriction condition, not an
+assumed equality of critical values. The actual cubic threshold result
+and adaptive Tendsto are theorems with their physical suppliers discharged.
+Spine.PCDQBooleanResearchStatement adds the corresponding statements to
+the common Boolean critical cut via PC31_BOOLEAN_CRITICAL_EQ, still pending
+verification. Literal OAI.CriticalZ3.bondCritical import equality remains
+separate (compiler version/source alignment). No general physical FK
+backend is introduced by this assembly. No new custom axiom/sorry.
