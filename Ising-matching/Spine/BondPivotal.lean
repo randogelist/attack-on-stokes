@@ -31,7 +31,7 @@ theorem BOND_OPEN_GRAPH_MONO (R : ℕ)
     {A B : Finset (BondVertex R × BondVertex R)} (hAB : A ⊆ B) :
     openGraph R A ≤ openGraph R B := by
   intro x y h
-  exact ⟨h.1,h.2.imp hAB hAB⟩
+  exact ⟨h.1,h.2.imp (fun hxy => hAB hxy) (fun hyx => hAB hyx)⟩
 
 theorem BOND_CONNECTIVITY_MONO (R : ℕ)
     {A B : Finset (BondVertex R × BondVertex R)} (hAB : A ⊆ B)
