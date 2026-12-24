@@ -97,3 +97,79 @@ theorem BOND_DERIVATIVE_POS (R : ℕ) (hR : 0 < R) (p : ℝ)
   exact add_pos_of_nonneg_of_pos (add_nonneg
     (mul_nonneg (sub_nonneg.mpr hpc.2) hdf) (mul_nonneg hpc.1 hdg)) (sub_pos.mpr hs)
 end IsingMatching
+
+
+namespace IsingMatching
+open scoped BigOperators
+
+theorem PC31_EXPECTATION_SUB {E : Type*} [DecidableEq E]
+    (S : Finset E) (f g : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (fun A => f A - g A) p =
+      bernoulliExpectation S f p - bernoulliExpectation S g p := by
+  unfold bernoulliExpectation
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro A hA
+  ring
+
+theorem PC31_RUSSO_EXACT {E : Type*} [DecidableEq E]
+    (S : Finset E) (f : Finset E → ℝ) (p : ℝ) :
+    HasDerivAt (bernoulliExpectation S f)
+      (∑ e ∈ S, bernoulliExpectation (S.erase e)
+        (fun A => f (insert e A) - f A) p) p := by
+  classical
+  induction S using Finset.induction_on generalizing f with
+  | empty =>
+    have heq : bernoulliExpectation ∅ f = (fun _ : ℝ => f ∅) := by
+      funext x
+      exact BERNOULLI_EXPECTATION_EMPTY f x
+    rw [heq, Finset.sum_empty]
+    exact hasDerivAt_const p (f ∅)
+  | @insert a S ha ih =>
+    let g : Finset E → ℝ := fun A => f (insert a A)
+    have hf := ih f
+    have hg := ih g
+    have hid := hasDerivAt_id p
+    have hc := hasDerivAt_const p (1 : ℝ)
+    have hs : HasDerivAt (fun x : ℝ => 1-x) (0-1) p :=
+      HasDerivAt.sub hc hid
+    have hl := HasDerivAt.mul hs hf
+    have hr := HasDerivAt.mul hid hg
+    have heq : bernoulliExpectation (insert a S) f = fun x =>
+        (1-x)*bernoulliExpectation S f x+x*bernoulliExpectation S g x := by
+      funext x
+      exact BERNOULLI_EXPECTATION_INSERT S a ha f x
+    have hsum :
+        (∑ e ∈ insert a S, bernoulliExpectation ((insert a S).erase e)
+          (fun A => f (insert e A) - f A) p) =
+        bernoulliExpectation S g p - bernoulliExpectation S f p +
+        (1-p)*(∑ e ∈ S, bernoulliExpectation (S.erase e)
+          (fun A => f (insert e A) - f A) p) +
+        p*(∑ e ∈ S, bernoulliExpectation (S.erase e)
+          (fun A => g (insert e A) - g A) p) := by
+      rw [Finset.sum_insert ha, Finset.erase_insert ha]
+      rw [PC31_EXPECTATION_SUB]
+      have hterms :
+          (∑ e ∈ S, bernoulliExpectation ((insert a S).erase e)
+            (fun A => f (insert e A) - f A) p) =
+          (∑ e ∈ S, ((1-p)*bernoulliExpectation (S.erase e)
+            (fun A => f (insert e A) - f A) p +
+            p*bernoulliExpectation (S.erase e)
+            (fun A => g (insert e A) - g A) p)) := by
+        apply Finset.sum_congr rfl
+        intro e he
+        have hne : a ≠ e := fun h => ha (h ▸ he)
+        have hae : a ∉ S.erase e := fun h => ha (Finset.mem_erase.mp h).2
+        have hset : (insert a S).erase e = insert a (S.erase e) := by
+          ext x
+          simp [Finset.mem_erase, hne]
+          aesop
+        rw [hset, BERNOULLI_EXPECTATION_INSERT _ a hae]
+        simp only [g, Finset.insert_comm a e]
+      rw [hterms, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
+      change bernoulliExpectation S g p - bernoulliExpectation S f p + _ = _
+      ring
+    rw [heq, hsum]
+    convert HasDerivAt.add hl hr using 1 <;> first | rfl | (funext x; rfl) | (simp [id] <;> ring) | ring
+
+end IsingMatching
