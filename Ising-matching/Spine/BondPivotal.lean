@@ -469,3 +469,24 @@ theorem PC31_CROSSING_SUM_DOMINATION (R : ℕ)
   · exact BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_EDGE_DIFFERENCE_SWAP (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R) :
+    bondEdgeDifference R A (x,y) = bondEdgeDifference R A (y,x) := by
+  classical
+  have hg : openGraph R (insert (x,y) A) = openGraph R (insert (y,x) A) := by
+    ext u v
+    change (u ≠ v ∧ ((u,v) ∈ insert (x,y) A ∨ (v,u) ∈ insert (x,y) A)) ↔
+      (u ≠ v ∧ ((u,v) ∈ insert (y,x) A ∨ (v,u) ∈ insert (y,x) A))
+    simp only [Finset.mem_insert, Prod.mk.injEq]
+    tauto
+  have hb : boundaryConnected R (insert (x,y) A) ↔
+      boundaryConnected R (insert (y,x) A) := by
+    unfold boundaryConnected
+    rw [hg]
+  unfold bondEdgeDifference bondIndicator
+  rw [propext hb]
+
+end IsingMatching
