@@ -222,3 +222,21 @@ B04--B07 still require the concrete native PC31 MB01/MB02 receipt for the
 physical conclusion. The PC31/T3 budget minibridge itself is not yet a Lean
 module or a native PASS. XM01--02 are open cross-law obligations, not
 hidden inputs to the generic specialization. T3 fixed-law NSE remains open.
+
+CONSTRUCTIVE PRELEAN SOURCE UPDATE
+RadiusBudget.lean implements B01--B03, using finite-filter cardinalities and
+compiled antitone windows. NSET3Bridge.lean imports the actual reusable
+BTierLeanTreeMirror.MMSM.PrefixTightness module, not a restated axiom.
+  PC31_NSET3_PREFIX_NULL : PC31PrefixTightness p -> bondLaw p infiniteOrigin = 0
+supplies the concrete below-budget and escape fields to the actual donor.
+  PC31_PREFIX_TIGHTNESS_IFF_NO_INFINITE H
+  PC31_PREFIX_CRITICAL_EQ H
+  PC31_NSET3_ORDERED_ATTACHMENT H
+are the finite-transport-conditional capstones. H is the existing
+PC31PhysicalTransport, not an additional T3 assumption. B06 capped moments
+remain indexed for a subsequent leaf. XM01/XM02 remain explicitly open.
+The opt-in scoped source library exposes the original MMSM/Nativizer sources
+against the same vendored Mathlib foundation, without a second Mathlib library
+or a new package/manifest dependency. Default targets are unchanged.
+These are unverified source candidates. No actual source or type compatibility
+has been tested by a native compiler yet.

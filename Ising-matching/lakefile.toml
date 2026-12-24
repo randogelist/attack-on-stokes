@@ -23,7 +23,7 @@ roots = ["Spine.PCDBondOrderedAttachment"]
 # Opt-in PCD31 physical attachment and conditional formal admission.
 [[lean_lib]]
 name = "PCDPhysicalSpine"
-roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission", "Spine.PCDPhysical.AtomBoundary"]
+roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission", "Spine.PCDPhysical.AtomBoundary", "Spine.PCDPhysical.RadiusBudget", "Spine.PCDPhysical.NSET3Bridge"]
 
 [[lean_lib]]
 name = "PC31SuperScalar"
@@ -40,3 +40,11 @@ roots = ["Spine.PC31ExitSupport"]
 [[lean_lib]]
 name = "PC31ClusterLocality"
 roots = ["Spine.PC31ClusterLocality"]
+
+# Opt-in import of the exact MMSM/T3 donor source using the same vendored
+# NativeMathlib433 foundation, not a second Mathlib package.
+[[lean_lib]]
+name = "PC31T3NativeDonors"
+srcDir = "../B-Tier-Lean-Tree-Mirror"
+roots = []
+globs = ["BTierLeanTreeMirror.MMSM.+", "BTierLeanTreeMirror.NativeImports.+"]
