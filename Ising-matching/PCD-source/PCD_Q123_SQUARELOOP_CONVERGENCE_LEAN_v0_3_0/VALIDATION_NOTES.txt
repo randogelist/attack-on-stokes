@@ -1,0 +1,34 @@
+VALIDATION NOTES
+
+The final source packet was compiled from a freshly cleared local output
+directory using the official Lean 4.33.0 Linux release and official Mathlib
+v4.33.0. All 48 Lean files passed with warningAsError=true.
+The per-module outcomes and final theorem/dependency output are recorded in
+LEAN_BUILD_LOG.txt. The final dependency audit contains 51 reports, all using
+only propext, Classical.choice, and Quot.sound.
+
+The host required a path-lookup compatibility shim: when the compiler asks
+libc readlink for /proc/<its own process id>/exe, the shim uses the available
+/proc/self/exe path. No Lean shared library, parser, elaborator, tactic, or
+kernel function was modified. The official compiler commit matches the
+commit enforced by run.cmd. This shim is unnecessary for native Windows and
+is not a dependency of the delivered packet.
+
+The native Windows runner was reviewed for source coverage and dependency
+order, and retains the version/platform/commit checks and strict warning
+setting of the uploaded packet. It was not executed on Windows here.
+Its next local run is the platform-specific validation.
+
+The original nineteen PCD modules preserve every mathematical definition,
+theorem statement, and proof body. Only four umbrella import lines were
+replaced with PCD.Prelude, and the official quotient-derivative module was
+added to CorrectionTransfer.lean.
+
+The eighteen new numerical rows additionally passed exact rational
+preflight checks of every Taylor/interval inequality. Independent decimal
+calculations fell inside the rational intervals. The Lean kernel checks,
+rather than floating-point calculations, certify the model roundings.
+
+No physical infinite-lattice threshold identification or all-orders lattice
+correction bound is asserted. Those remain explicit premises of the
+correction-transfer theorems.

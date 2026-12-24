@@ -1,0 +1,106 @@
+DERIVATION OF THE q=1,2 EXTENSION
+
+1. Preserve the common construction
+
+Let v=p/(1-p) and t(v,q)=v/(q+v). For a seed v_B(d,q), set
+  t_B(d,q) = t(v_B(d,q),q)
+  delta_2(q) = log(sqrt(q)/v_B(2,q))
+  delta_square(d,q) = (d-1)*delta_2(q)*(t_B(d,q)/t_B(2,q))^4
+  v_square(d,q) = v_B(d,q)*exp(delta_square(d,q))
+  P_square(d,q) = v_square(d,q)/(1+v_square(d,q)).
+
+This is the same recipe as the uploaded q=3 packet. The exponent four
+and the dimension factor d-1 are inherited model choices. A q=3-only
+definition does not uniquely determine an extension to other q; the
+new ingredient is the corresponding q=1,2 Bethe seed.
+
+2. Derive the q=1,2 seed in the correct coordinates
+
+On a regular degree-2d tree, the branching number is m=2d-1.
+For q=1,2 the random-cluster critical seed is
+  p_B(d,q) = q/(m+q-1) = q/(2*d+q-2).
+The same critical value holds with free and wired boundary conditions
+in this range. See Grimmett-Janson [1], p.13, equation (4.10) and the
+formula immediately below it. Its activity is
+  v_B = p_B/(1-p_B) = q/[2*(d-1)].
+Consequently
+  t_B(d,q) = v_B/(q+v_B) = 1/(2*d-1),
+  t_B(d,q)/t_B(2,q) = 3/(2*d-1).
+The Lean methodology module checks the t-coordinate and t-ratio identities.
+It does not formalize the probabilistic tree critical-point theorem.
+
+3. Determine the planar calibration
+
+The exact square-lattice threshold for q>=1 is sqrt(q)/(1+sqrt(q)),
+so its activity is sqrt(q). See Beffara-Duminil-Copin [2].
+Since v_B(2,q)=q/2, the required odds correction is
+  delta_2(q) = log(2/sqrt(q)).
+For the two integer values under consideration:
+  delta_2(1)=log(2),   delta_2(2)=log(2)/2.
+Thus delta_2(q)=log(2)/q for q in {1,2}. This specialized expression
+is the Lean definition; it is not extended to arbitrary q.
+
+4. Apply the unchanged square-loop transport
+
+Substitution yields
+  delta_square(d,q)=81*(d-1)*log(2)/[q*(2*d-1)^4].
+Let k_d=81*(d-1)/(2*d-1)^4. Then
+  exp(delta_square)=2^(k_d/q),
+  P_square(d,q)=q*2^(k_d/q)/[2*(d-1)+q*2^(k_d/q)].
+At d=2, v_B*exp(delta_2)=sqrt(q); hence the exact planar anchor holds.
+
+The seed and planar anchor are mathematically established objects.
+The selected fourth-power transport is an approximation rule. These
+facts alone do not identify P_square(d,q) with the physical threshold
+for d>=3.
+
+5. Compatibility with the original q=3 family
+
+For the original coexistence seed, with a=q-1 and x=a^(1/d),
+  v_B(d,q) = a*(x-1)/(a-x)  (q>2).
+At d=2 this equals sqrt(q-1), so
+  delta_2(q) = (1/2)*log(q/(q-1)).
+For q=3 this recovers every definition in the uploaded packet exactly.
+As q decreases to 2, x=1+(q-2)/d+O((q-2)^2), yielding
+  v_B(d,q) -> 1/(d-1),
+  delta_2(q) -> log(2)/2.
+Thus the q=2 branch joins the original family at its removable endpoint.
+This q-continuity calculation is explanatory mathematics in this note;
+it is not a theorem about real q in the finite-domain Lean interface.
+The q=1 branch uses the continuous-transition tree seed directly.
+
+6. Why the existing proof machinery applies
+
+For d>=2, put h=d-2. Then
+  (2*d-1)^4 - 81*(d-1)
+    = h*(16*h^3+96*h^2+216*h+135) >= 0.
+Therefore 0<k_d<=1, and for q=1,2:
+  0<delta_square(d,q)<=log(2)<1.
+On d>=3 the activity satisfies 0<v_B<1.
+The Lean model-bound theorem certifies the requested finite grid.
+The original exponential/Taylor and odds-map proofs then apply without
+any physical premise, giving model enclosures and their convergence.
+
+7. Exact root form of the new model
+
+At integer d and q=1,2, k_d/q is rational, so the newly defined model
+is algebraic. In particular, its d=3 values are the unique p in (0,1)
+satisfying respectively
+  q=1: (4*p)^625 = 2^162*(1-p)^625;
+  q=2: (2*p)^625 = 2^81*(1-p)^625.
+These are explanatory identities, not separately formalized theorems
+in this packet. No conclusion about algebraicity or transcendence of
+the physical thresholds is inferred.
+
+REFERENCES
+[1] Geoffrey Grimmett and Svante Janson, Branching Processes, and
+    Random-Cluster Measures on Trees, arXiv:math/0410311, p.13,
+    equation (4.10) and the following free/wired comparison.
+    https://arxiv.org/abs/math/0410311
+[2] Vincent Beffara and Hugo Duminil-Copin, The self-dual point of the
+    two-dimensional random-cluster model is critical for q>=1,
+    arXiv:1006.5073; Probability Theory and Related Fields.
+    https://arxiv.org/abs/1006.5073
+[3] Uploaded source packet: PCD_Q3_CONVERGENCE_LEAN_v0_2_3_FIX3.
+    Source of the original q=3 seed, normalized fourth-power correction,
+    numerical certificates, convergence framework, and Windows runner.

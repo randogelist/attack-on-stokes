@@ -1,0 +1,39 @@
+{
+  "package": "PCD_INTEGER_FK_FOUR_FILES_v0_3_0_RUNNER_FIX3",
+  "core_lean_files": [
+    "PCD/PCInf.lean",
+    "PCD/PCTheo.lean",
+    "PCD/PCNumerics.lean",
+    "PCD/PCIdentification.lean"
+  ],
+  "lean_target": "4.33.0, existing user Mathlib cache",
+  "lean_compiler_found_in_authoring_environment": false,
+  "lean_compilation_performed": false,
+  "kernel_checked_new_proofs_here": false,
+  "identification_theorem": "pc_inf_eq_pc_theo (hf : FiniteFKFacts d q) (hs : FKSharpnessFacts d q)",
+  "fk_fact_structures_instantiated": false,
+  "independent_infinite_volume_measure_formalized": false,
+  "finite_FK_polynomials_evaluated_numerically": false,
+  "physical_threshold_accuracy_certified": false,
+  "cross_branch_selected": "calibrated rational susceptibility q=1,2; original square-loop q=3",
+  "cross_branch_complete_other_odds_map_recovered": false,
+  "cross_branch_calibration_input": "0.24881182 at d=3,q=1",
+  "fast_formula_R_m": null,
+  "FK_estimator_R_m": "R=m=n+2, n>=0",
+  "q12_rounding": "18 exact rational interval checks executed in Python; not Lean checked",
+  "q3_rounding": "legacy Lean source unchanged; 80/120-digit Decimal reproduction; not recompiled",
+  "floating_precision_rounding_crosscheck": "PASS: 80 and 120 decimal digits agree in all 27 rounded outputs",
+  "source_package": "PCD_INTEGER_FK_FOUR_FILES_v0_3_0_SOURCE",
+  "revision_scope": "PCTheo_PROOF_STEPS_AND_DEPRECATED_ALIAS_ONLY",
+  "entrypoint": "run.cmd",
+  "runner_executed_in_authoring_environment": false,
+  "predecessor_package": "PCD_INTEGER_FK_FOUR_FILES_v0_3_0_RUNNER_FIX2",
+  "predecessor_user_build": "PCInf_PASS_PCTheo_FAIL_ABS_ADD_AND_POLYNOMIAL_POWER_EVALUATION",
+  "changed_lean_files": [
+    "PCD/PCTheo.lean"
+  ],
+  "unchanged_lean_file_count": 16,
+  "patch_validation": "STATIC_DIFF_DECLARATION_HEADERS_IMPORTS_HASHES_AND_ZIP_ONLY",
+  "inherited_numerical_checks_reexecuted_for_FIX3": false,
+  "user_reported_PCInf_PASS_applies_to_predecessor": true
+}

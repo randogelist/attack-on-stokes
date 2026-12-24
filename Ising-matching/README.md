@@ -19,3 +19,7 @@ Plan:
 5. Prove physical bounds or exact values against the external contracts.
 
 No compilation authorized or performed. No external submission. No provider pin change.
+
+## Recovered PCD analytical sources
+
+See [PCD-source](PCD-source/README.md) for the four recovered PCD source snapshots and the analytical attachment index. These are isolated donor copies alongside the unchanged pinned submodule, not new active Lake roots or a fresh CI pass.
