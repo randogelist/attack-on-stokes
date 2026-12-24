@@ -1,0 +1,53 @@
+CX_GIGA_GP => KGRH | B-TIER | R01 | 2026-12-24
+Source inspection snapshot: 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9
+Worker assignment: leaner-e-01. No request submitted yet.
+Target: derive canonical strong cofinal KGRH from fixed-scalar CX_GIGA_GP alone.
+Track rational sector and weak odd-zeta sector separately; neither implies strong by itself.
+
+SOURCE-INSPECTED CACHE CANDIDATES (not new native evidence)
+C01 rh-red | +RHRed.GIGAGP.M149:leanArts
+ GPArithmetic.M149.single_two_iff: GIGA_GP (2^a) (single 2 b) iff a<=b.
+ comparisons_iff_allGIGA; search_nonhalt_iff_allGIGA.
+ machine_nonhalt_iff_allGIGA requires machine soundness and completeness.
+ C01 does NOT derive AllGIGA from fixed-scalar CX.
+C02 attack-on-zeta | +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+ AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC:
+ KGRHStrongCofinal -> forall k>=1, Irrational (oddZeta k).
+ ZETA7_KGRH_CONDITIONAL_PUBLIC: KGRHStrongCofinalSeven -> Irrational (oddZeta 3).
+ Canonical phase exponent in handoff is 3k-1, not 2k+2 used in earlier discussion.
+C03 LeanCutout/CompilePackets/AHVRPNT | +AHVRPNTChecks.GP4D.main:leanArts
+ GP_4D_PRINCIPAL_MOMENT; GP_4D_ZETA_MOMENT; GP_4D_A27_IFF;
+ GP_4D_A21_IFF_A21_AND_A28 (retains ContinuedPrimeReconstruction).
+C04 same package | +AHVRPNTChecks.GPExceedance.main:leanArts
+ README indexes GP_EXCEEDANCE_RH_IFF and GP_EXCEEDANCE_SUBSEQ_IFF.
+ Exact source declarations not yet inspected; no vanishing proof inferred.
+C05 rh-red/m149/leaner-03/Conclusion.lean: M149.blank_iff_grh
+ README-reported only; inspect exact statement and package before submission.
+C06 RHRed.GIGAGP_E01.CX_GIGA_GP: fixed-scalar certificate receiver;
+ exact current source and package binding pending.
+C07 AHVRPNT differential E03/E04, OZDI integer row receiver: library-indexed;
+ exact native module binding pending.
+
+PAPER RECEIVERS
+BX01 singleton prime table equivalence (C01).
+BX02 rational phase collapses for factorial modulus divisible by denominator;
+ prime progression divergence contradicts regular log derivative at 1.
+BX03 weak cofinal phase cancellation iff irrationality (classical prime
+ polynomial equidistribution); not strong continuation.
+BX04 degree-one integer row receiver: independent integer rows (q,p)
+ with |q*zeta-p| arbitrarily small imply irrationality.
+BX05 phase Gram determinant = 1-|weighted mean phase|^2;
+ isometry preserves but does not prove strict positivity.
+
+ACTIVE WX
+WX01 derive C01 AllGIGA from the actual fixed-scalar CX, then authenticate
+ exact machine implementation and GRH scope; rational-sector attachment.
+WX02 derive original AHVRPNT degree-one normalized error transfer from
+ same-scalar GIGA data; weak odd-zeta attachment.
+WX03 derive strong cofinal KGRH continuation for canonical phase, not
+ merely weak cancellation or ordinary RH; principal target.
+No extra conjecture adopted. No closure signal.
+CI: scheduler contract read; research mirror differs in scope. Provider pin,
+ full patch-note review and inspection-only request route not yet resolved.
+ No cache availability, new build, kernel check or FINISHED receipt claimed.
+Remaining WX endpoints: 3
