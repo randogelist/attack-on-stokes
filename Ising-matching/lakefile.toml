@@ -9,7 +9,7 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "IsingMatching"
-roots = ["main", "Spine.OrderedRootCapstone", "Spine.BondAnalyticalBridge", "Spine.BondConcreteFK", "Spine.BondFiniteRoots", "Spine.BondNormalization", "Spine.BondAlgebraicRealization", "Spine.BondFactorization", "Spine.BondPivotal"]
+roots = ["main", "Spine.OrderedRootCapstone", "Spine.BondAnalyticalBridge", "Spine.BondConcreteFK", "Spine.BondFiniteRoots", "Spine.BondNormalization", "Spine.BondAlgebraicRealization", "Spine.BondFactorization", "Spine.BondPivotal", "Spine.BondExpectation"]
 
 [[lean_lib]]
 name = "IsingCriticality"
