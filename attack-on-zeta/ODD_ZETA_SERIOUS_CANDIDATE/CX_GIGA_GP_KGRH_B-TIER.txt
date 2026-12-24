@@ -51,3 +51,24 @@ CI: scheduler contract read; research mirror differs in scope. Provider pin,
  full patch-note review and inspection-only request route not yet resolved.
  No cache availability, new build, kernel check or FINISHED receipt claimed.
 Remaining WX endpoints: 3
+
+R02 — STATIC DECLARATION INSPECTION
+C04 AHVR.PrimeReconstruction.GPExceedance.GP_EXCEEDANCE_RH_IFF:
+ RiemannHypothesis iff Tendsto L atTop (nhds 0).
+ GP_EXCEEDANCE_LIMIT: Tendsto L atTop (nhds (mass shadow)).
+ GP_EXCEEDANCE_SUBSEQ_IFF: RH iff exists strictly monotone subsequence with limit zero.
+ C04 does not establish PrimeExceedanceVanishes.
+C05 rh-red/m149/leaner-03/Conclusion.lean:
+ M149.blank_iff_grh : (not Halts blank) iff DirichletLZerosOnLine.
+ M149.nonhalting separately invokes _root_.LFunction_eq_zero_re.
+ Imports EvenIff and Supply. Do not conflate equivalence and unconditional corollary.
+C06 rh-red/RHRed/GIGAGP_E01/CX_GIGA_GP.lean:
+ GPArithmetic.CX_GIGA_GP Wstar := forall Q D, FixedScalarGIGAAdmission D (Wstar Q D).
+ fixedScalarGIGAAdmission_iff_nativeGIGACertificate D W:
+ FixedScalarGIGAAdmission D W iff NativeGIGACertificate D W.
+ cx_giga_gp_nativeCertificate hCX Q D: NativeGIGACertificate D (Wstar Q D).
+ Imports RHRed.GIGAGP_E01.Spine.Fixed. No AllGIGA implication in this declaration.
+CI BLOCKER: ordinary requests may compile on cache miss; inspection-only routes
+ documented for worker 07, not worker 01. No inspection-only request submitted.
+ No native receipt, cache presence or new kernel evidence. No WX promotion.
+Remaining WX endpoints: 3
