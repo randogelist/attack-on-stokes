@@ -398,3 +398,31 @@ theorem PC31_CROSSING_PIVOTAL (R : ℕ)
   exact ⟨z, hz, (hr.mono hm).trans (he.reachable.trans (hyz.mono hm))⟩
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CROSSING_INDICATOR_DOMINATION (R : ℕ)
+    (K : Set (BondVertex R))
+    (A : Finset (BondVertex R × BondVertex R))
+    (x y : BondVertex R)
+    (ho : IsingCriticality.boxCenter 3 R ∈ K)
+    (hx : x ∈ K) (hy : y ∉ K) :
+    pc31ClusterIndicator R K A *
+      pc31RestrictedConnection R K (IsingCriticality.boxCenter 3 R) x A
+      ≤ bondEdgeDifference R A (x,y) := by
+  classical
+  by_cases hk : pc31BoundaryCluster R A = K
+  · by_cases hr : (openGraph R (A ∩ pc31InternalEdges R K)).Reachable
+        (IsingCriticality.boxCenter 3 R) x
+    · have hm : A ∩ pc31InternalEdges R K ⊆ A :=
+        fun _ he => (Finset.mem_inter.mp he).1
+      have hp := PC31_CROSSING_PIVOTAL R A x y
+        (hk.symm ▸ ho) (hk.symm ▸ hx) (hk.symm ▸ hy)
+        (hr.mono (BOND_OPEN_GRAPH_MONO R hm))
+      simp [pc31ClusterIndicator, pc31RestrictedConnection, hk, ho, hx, hr, hp.2]
+    · simpa [pc31ClusterIndicator, pc31RestrictedConnection, hk, hr] using
+        BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
+  · simpa [pc31ClusterIndicator, hk] using
+      BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
+
+end IsingMatching
