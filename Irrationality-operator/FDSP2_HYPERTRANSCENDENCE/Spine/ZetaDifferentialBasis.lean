@@ -24,9 +24,8 @@ def zetaShift (h : ℂ) : ℂ → ℂ := fun s => riemannZeta (s + h)
 shift functions, with derivative taken in the complex variable s. -/
 theorem zetaShift_jet_realization (h : ℂ) (m : ℕ) :
     germ (iteratedDeriv m (zetaShift h)) = zetaJetGerm (h,m) := by
-  apply congrArg germ
-  unfold zetaShift
-  exact iteratedDeriv_comp_add_const
+  unfold zetaShift zetaJetGerm
+  exact congrArg germ (iteratedDeriv_comp_add_const m riemannZeta h)
 
 /-- The field generated over K by all zeta derivative jets. -/
 def zetaDifferentialAdjoin :
@@ -36,12 +35,12 @@ def zetaDifferentialAdjoin :
 private theorem ordinary_value_mem_diffAdjoin (u : Option NonZetaOrdinary) :
     nonZetaValue u ∈ zetaDifferentialAdjoin := by
   let v : zetaJointCoefficientField :=
-    ⟨nonZetaValue u, IntermediateField.subset_adjoin (Set.mem_range_self u)⟩
+    ⟨nonZetaValue u, IntermediateField.subset_adjoin ℂ (Set.range nonZetaValue) (Set.mem_range_self u)⟩
   exact zetaDifferentialAdjoin.algebraMap_mem v
 
 private theorem zeta_value_mem_diffAdjoin (j : ZetaJointIndex) :
     zetaJointValue j ∈ zetaDifferentialAdjoin :=
-  IntermediateField.subset_adjoin (Set.mem_range_self j)
+  IntermediateField.subset_adjoin zetaJointCoefficientField (Set.range zetaJointValue) (Set.mem_range_self j)
 
 /-- Each element of the generated germ algebra maps into the field generated
 by K and all zeta jets. -/
