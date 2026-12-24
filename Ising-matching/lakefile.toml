@@ -36,3 +36,7 @@ roots = ["Spine.PC31GeometricDecay"]
 [[lean_lib]]
 name = "PC31ExitSupport"
 roots = ["Spine.PC31ExitSupport"]
+
+[[lean_lib]]
+name = "PC31ClusterLocality"
+roots = ["Spine.PC31ClusterLocality"]
