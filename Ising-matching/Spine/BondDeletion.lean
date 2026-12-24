@@ -241,3 +241,92 @@ theorem PC31_AMBIENT_TRIPLE_FACTORIZATION {E : Type*} [DecidableEq E]
         (fun A => f (A ∩ U) * g (A ∩ V) * h (A ∩ T)) p
     _ = _ := PC31_BERNOULLI_TRIPLE_FACTORIZATION U V T hUV hUT hVT f g h p
 end IsingMatching
+
+
+namespace IsingMatching
+open scoped BigOperators
+theorem PC31_SINGLETON_OPEN {E : Type*} [DecidableEq E] (e : E) (p : ℝ) :
+    bernoulliExpectation {e} (fun A => if e ∈ A then 1 else 0) p = p := by
+  classical
+  have he : e ∉ (∅ : Finset E) := by simp
+  rw [show ({e} : Finset E) = insert e ∅ from rfl, BERNOULLI_EXPECTATION_INSERT _ e he]
+  simp [BERNOULLI_EXPECTATION_EMPTY]
+
+theorem PC31_EXIT_EVENT_FACTOR {E : Type*} [DecidableEq E]
+    (S U T : Finset E) (e : E) (hu : U ⊆ S) (he : e ∈ S) (ht : T ⊆ S)
+    (hue : Disjoint U {e}) (hut : Disjoint U T) (het : Disjoint {e} T)
+    (f h : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (fun A => f (A ∩ U) *
+      (if e ∈ A ∩ {e} then 1 else 0) * h (A ∩ T)) p =
+      bernoulliExpectation U f p * p * bernoulliExpectation T h p := by
+  rw [PC31_AMBIENT_TRIPLE_FACTORIZATION S U {e} T hu
+    (Finset.singleton_subset_iff.mpr he) ht hue hut het]
+  rw [PC31_SINGLETON_OPEN]
+
+theorem PC31_EXIT_SUM_BOUND {I : Type*} [DecidableEq I]
+    (J : Finset I) (a b : I → ℝ) (p w : ℝ)
+    (hp : 0 ≤ p) (ha : ∀ i ∈ J, 0 ≤ a i) (hb : ∀ i ∈ J, b i ≤ w) :
+    (∑ i ∈ J, a i * p * b i) ≤ (∑ i ∈ J, a i * p) * w := by
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i hi
+  exact mul_le_mul_of_nonneg_left (hb i hi) (mul_nonneg (ha i hi) hp)
+
+theorem PC31_CLUSTER_SUM_EXCHANGE {C E : Type*} [DecidableEq C] [DecidableEq E]
+    (clusters : Finset C) (edges : Finset E) (a : C → ℝ)
+    (incident : C → E → Prop) [DecidableRel incident] :
+    (∑ K ∈ clusters, a K * ∑ e ∈ edges, (if incident K e then 1 else 0)) =
+    ∑ e ∈ edges, ∑ K ∈ clusters, (if incident K e then a K else 0) := by
+  calc
+    _ = ∑ K ∈ clusters, ∑ e ∈ edges, a K * (if incident K e then 1 else 0) := by
+      apply Finset.sum_congr rfl
+      intro K hK
+      rw [Finset.mul_sum]
+    _ = ∑ e ∈ edges, ∑ K ∈ clusters, a K * (if incident K e then 1 else 0) := Finset.sum_comm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro e he
+      apply Finset.sum_congr rfl
+      intro K hK
+      by_cases h : incident K e <;> simp [h]
+
+theorem PC31_CLUSTER_PARTITION_INDICATOR {C : Type*} [DecidableEq C]
+    (clusters : Finset C) (K₀ : C) (hK : K₀ ∈ clusters)
+    (P : C → Prop) [DecidablePred P] :
+    (∑ K ∈ clusters, (if K = K₀ ∧ P K then (1 : ℝ) else 0)) =
+      (if P K₀ then 1 else 0) := by
+  classical
+  calc
+    _ = (if K₀ = K₀ ∧ P K₀ then (1 : ℝ) else 0) := by
+      apply Finset.sum_eq_single K₀
+      · intro K hmem hne
+        simp [hne]
+      · intro hn
+        exact (hn hK).elim
+    _ = _ := by simp
+
+theorem PC31_EXPECTATION_SUM {E I : Type*} [DecidableEq E]
+    (S : Finset E) (J : Finset I) (f : I → Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (fun A => ∑ i ∈ J, f i A) p =
+      ∑ i ∈ J, bernoulliExpectation S (f i) p := by
+  classical
+  unfold bernoulliExpectation
+  calc
+    _ = ∑ A ∈ S.powerset, ∑ i ∈ J, f i A * p^A.card * (1-p)^(S.card-A.card) := by
+      apply Finset.sum_congr rfl
+      intro A hA
+      rw [Finset.sum_mul, Finset.sum_mul]
+    _ = _ := Finset.sum_comm
+
+theorem PC31_CLUSTER_MARGINAL {E C : Type*} [DecidableEq E] [DecidableEq C]
+    (S : Finset E) (clusters : Finset C) (cluster : Finset E → C)
+    (P : C → Prop) [DecidablePred P] (p : ℝ)
+    (hcover : ∀ A ⊆ S, cluster A ∈ clusters) :
+    (∑ K ∈ clusters, bernoulliExpectation S
+      (fun A => if K = cluster A ∧ P K then 1 else 0) p) =
+    bernoulliExpectation S (fun A => if P (cluster A) then 1 else 0) p := by
+  rw [← PC31_EXPECTATION_SUM]
+  apply PC31_EXPECTATION_CONGR
+  intro A hA
+  exact PC31_CLUSTER_PARTITION_INDICATOR clusters (cluster A) (hcover A hA) P
+end IsingMatching
