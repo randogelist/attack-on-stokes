@@ -1,0 +1,27 @@
+CX_GIGA_GP_TO_BKQRH_B-TIER
+Revision 1 | 2026-12-24 | main
+Goal: CX_GIGA_GP(Wstar) -> BKQRH; exact Wstar must be frozen.
+Source inspected: 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9
+Terminal WX O01 analytical: CX -> RH (Cayley defect zero).
+Terminal WX O02 arithmetic: CX -> OZI (all zeta(2k+1), k>=1, irrational).
+Assembly: project-recorded BKQRH iff RH and OZI; exact Lean receiver pending source inspection.
+CACHE INDEX
+C01 rh-red/+RHRed.GIGAGP_E01.CX_GIGA_GP:leanArts
+Source inspected rh-red/RHRed/GIGAGP_E01/CX_GIGA_GP.lean.
+GPArithmetic.CX_GIGA_GP: forall Q D, FixedScalarGIGAAdmission D (Wstar Q D).
+GPArithmetic.fixedScalarGIGAAdmission_iff_nativeGIGACertificate: exact fixed scalar equivalence.
+GPArithmetic.cx_giga_gp_nativeCertificate: CX -> NativeGIGACertificate for same Wstar.
+Native certificate: nonzero, algebraic, reduced norm, finite prime table and GIGA_GP divisibility.
+Dependency RHRed.GIGAGP_E01.Spine.Fixed / GPArithmetic.gp_fixed_iff.
+Request bkqr-giga-e01-cache-20261224-r1, worker leaner-e-01.
+Scheduler publication commit e4fe7984ca9a9a9e4c99a7b66fab5b9f357a36e3; SUBMITTED only. Native result UNKNOWN.
+C02 GP_4D_RH_Equivalence: candidate analytical receiver; exact path/declaration/commit pending.
+C03 M149 nonhalting iff GRH: reported receiver; exact machine, scope and path pending.
+C04 RHRed.Radial.primeError_eq_sum and RHRed.RadialOrbit.remainder_eq: recorded source names, exact module and cache receipt pending.
+C05 BKQR disk and RH/OZI equivalence: recorded paper receiver; exact Lean source pending.
+C06 Apéry rank and GP Hankel: candidate arithmetic receivers; exact Lean source pending.
+C07 URHGIGAPreLean.GIGAZeroDefect: README inspected, declaration inspection pending.
+O01 subwork: same-scalar prime-error budget upper bound or direct pi4/M149 attachment; no reverse norm inequality established.
+O02 subwork: actual fixed scalar realization and arithmetic rigidity; no rationality implication established. Finite Euler sums/products have denominator obstructions; Gram positivity alone insufficient.
+No new theorem closure, cache hit, kernel audit or certification claimed. No local Lean. No polling.
+Remaining WX endpoints: 2 (terminal register; subbridges unresolved).
