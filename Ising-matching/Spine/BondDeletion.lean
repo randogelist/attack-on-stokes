@@ -121,3 +121,42 @@ theorem PC31_BERNOULLI_FACTORIZATION {E : Type*} [DecidableEq E]
     ring
 
 end IsingMatching
+
+
+namespace IsingMatching
+theorem PC31_BERNOULLI_TRIPLE_FACTORIZATION
+    {E : Type*} [DecidableEq E] (U V T : Finset E)
+    (hUV : Disjoint U V) (hUT : Disjoint U T) (hVT : Disjoint V T)
+    (f g h : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation (U ∪ V ∪ T)
+      (fun A => f (A ∩ U) * g (A ∩ V) * h (A ∩ T)) p =
+    bernoulliExpectation U f p * bernoulliExpectation V g p *
+      bernoulliExpectation T h p := by
+  classical
+  have hd : Disjoint (U ∪ V) T := Finset.disjoint_left.mpr (by
+    intro e he ht
+    rcases Finset.mem_union.mp he with hu | hv
+    · exact Finset.disjoint_left.mp hUT hu ht
+    · exact Finset.disjoint_left.mp hVT hv ht)
+  calc
+    _ = bernoulliExpectation (U ∪ V ∪ T)
+        (fun A => (f ((A ∩ (U ∪ V)) ∩ U) *
+          g ((A ∩ (U ∪ V)) ∩ V)) * h (A ∩ T)) p := by
+      apply PC31_EXPECTATION_CONGR
+      intro A hA
+      have hU : (A ∩ (U ∪ V)) ∩ U = A ∩ U := by
+        ext e
+        simp only [Finset.mem_inter, Finset.mem_union]
+        tauto
+      have hV : (A ∩ (U ∪ V)) ∩ V = A ∩ V := by
+        ext e
+        simp only [Finset.mem_inter, Finset.mem_union]
+        tauto
+      rw [hU, hV]
+    _ = bernoulliExpectation (U ∪ V)
+        (fun A => f (A ∩ U) * g (A ∩ V)) p *
+        bernoulliExpectation T h p :=
+      PC31_BERNOULLI_FACTORIZATION (U ∪ V) T hd
+        (fun A => f (A ∩ U) * g (A ∩ V)) h p
+    _ = _ := by rw [PC31_BERNOULLI_FACTORIZATION U V hUV]
+end IsingMatching
