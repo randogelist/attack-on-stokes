@@ -367,3 +367,37 @@ theorem PCD_BOND_ORDERED_G_REMOTE (Phi : ℕ → ℕ → ℂ → ℂ)
     (PCD_BOND_ORDERED_REMOTE bondTheta hphysical)
 
 end IsingMatching
+
+
+namespace IsingMatching
+open Set
+
+/-- BX14: canonical finite-box infimum properties, without physical premises. -/
+theorem PC31_BOX_INF_PROPERTIES :
+    MonotoneOn (pcdBoxInf pcdBondBoxes) (Icc 0 1) ∧
+    pcdBoxInf pcdBondBoxes 0 = 0 ∧
+    pcdBoxInf pcdBondBoxes 1 = 1 ∧
+    (∀ p ∈ Icc (0 : ℝ) 1, 0 ≤ pcdBoxInf pcdBondBoxes p) ∧
+    (∀ n p, p ∈ Icc (0 : ℝ) 1 → pcdBoxInf pcdBondBoxes p ≤ bondW (n+1) p) ∧
+    IsingCriticality.pcInf (pcdBoxInf pcdBondBoxes) ∈ Icc 0 1 := by
+  have h0 : ∀ n, pcdBondBoxes n 0 = 0 := fun n => BOND_ZERO (n+1) (by omega)
+  have h1 : ∀ n, pcdBondBoxes n 1 = 1 := fun n => BOND_ONE (n+1)
+  have hz : pcdBoxInf pcdBondBoxes 0 = 0 := by simp [pcdBoxInf, h0]
+  have ho : pcdBoxInf pcdBondBoxes 1 = 1 := by simp [pcdBoxInf, h1]
+  refine ⟨PCD_BOX_INF_MONO pcdBondBoxes PCD_BOND_STRICT h0, hz, ho,
+    PCD_BOX_INF_NONNEG pcdBondBoxes PCD_BOND_STRICT h0, ?_, ?_⟩
+  · intro n p hp
+    unfold pcdBoxInf
+    exact ciInf_le ⟨0, by
+      rintro _ ⟨k, rfl⟩
+      exact PCD_BOX_NONNEG pcdBondBoxes PCD_BOND_STRICT h0 k p hp⟩ n
+  · constructor
+    · unfold IsingCriticality.pcInf
+      apply le_csInf
+      · exact ⟨1, by norm_num, by rw [ho]; norm_num⟩
+      · intro p hp
+        exact hp.1.1
+    · exact IsingCriticality.pcInf_le_of_positive (pcdBoxInf pcdBondBoxes)
+        (by norm_num) (by rw [ho]; norm_num)
+
+end IsingMatching
