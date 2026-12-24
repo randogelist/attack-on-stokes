@@ -476,3 +476,43 @@ theorem PC31_EXPECTED_COMBINED_DOMINATION (R : ℕ)
       (fun A _ => PC31_COMBINED_CROSSING_SUM_DOMINATION R A J x y hJ)
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+noncomputable def pc31FiniteFlux (R : ℕ)
+    (K : Set (BondVertex R)) (p : ℝ) : ℝ :=
+  p * ∑ e ∈ bondEdges R,
+    bernoulliExpectation (pc31InternalEdges R K)
+      (pc31CrossingConnection R K e.1 e.2) p
+
+theorem PC31_FINITE_FLUX_AGGREGATION (R : ℕ)
+    (J : Finset (Set (BondVertex R))) (p : ℝ)
+    (hp : p ∈ Set.Icc 0 1)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K) :
+    (∑ K ∈ J, bernoulliExpectation (bondEdges R)
+      (pc31ClusterIndicator R K) p * pc31FiniteFlux R K p)
+      ≤ p * ∑ e ∈ bondEdges R,
+        bernoulliExpectation (bondEdges R) (fun A => bondEdgeDifference R A e) p := by
+  classical
+  calc
+    _ = p * ∑ K ∈ J, ∑ e ∈ bondEdges R,
+        bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p *
+        bernoulliExpectation (pc31InternalEdges R K)
+          (pc31CrossingConnection R K e.1 e.2) p := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro K _
+      unfold pc31FiniteFlux
+      rw [← Finset.mul_sum]
+      ring
+    _ = p * ∑ e ∈ bondEdges R, ∑ K ∈ J,
+        bernoulliExpectation (bondEdges R) (pc31ClusterIndicator R K) p *
+        bernoulliExpectation (pc31InternalEdges R K)
+          (pc31CrossingConnection R K e.1 e.2) p := by
+      rw [Finset.sum_comm]
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (Finset.sum_le_sum (fun e _ =>
+        PC31_EXPECTED_COMBINED_DOMINATION R J e.1 e.2 p hp hJ)) hp.1
+
+end IsingMatching
