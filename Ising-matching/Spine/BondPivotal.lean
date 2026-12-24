@@ -247,6 +247,19 @@ end IsingMatching
 
 namespace IsingMatching
 
+theorem PC31_GRAPH_REACHABLE_TRANSPORT {V : Type*}
+    (G H : SimpleGraph V) (P : V → Prop)
+    (hc : ∀ x y, P x → G.Adj x y → P y)
+    (ht : ∀ x y, P x → G.Adj x y → H.Adj x y)
+    {x y : V} (hx : P x) (h : G.Reachable x y) :
+    P y ∧ H.Reachable x y := by
+  obtain ⟨w⟩ := h
+  induction w with
+  | nil => exact ⟨hx, SimpleGraph.Reachable.refl _⟩
+  | cons ha w ih =>
+    have hh := ih (hc _ _ hx ha)
+    exact ⟨hh.1, (ht _ _ hx ha).reachable.trans hh.2⟩
+
 theorem PC31_CLUSTER_INTERNAL_INVARIANCE (R : ℕ)
     (A A' : Finset (BondVertex R × BondVertex R))
     (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
@@ -262,25 +275,25 @@ theorem PC31_CLUSTER_INTERNAL_INVARIANCE (R : ℕ)
       by_contra hh
       exact hn hh
     obtain ⟨y, hy, hxy⟩ := hr
-    have ht := PC31_RELATION_PATH_TRANSPORT
-      (openGraph R A).Adj (openGraph R A').Adj
+    have ht := PC31_GRAPH_REACHABLE_TRANSPORT
+      (openGraph R A) (openGraph R A')
       (fun z => z ∉ pc31BoundaryCluster R A)
       (fun u v hu huv => fun hv =>
         hu ((PC31_CLUSTER_ADJ_MEM_IFF R A u v huv).mpr hv))
       (fun u v hu huv =>
         (PC31_EXTERNAL_ADJ_TRANSPORT R A A'
           (pc31BoundaryCluster R A) hA hA' hagree u v hu).mp huv)
-      hn (SimpleGraph.reachable_iff_reflTransGen.mp hxy)
-    exact hx ⟨y, hy, SimpleGraph.reachable_iff_reflTransGen.mpr ht.2⟩
+      hn hxy
+    exact hx ⟨y, hy, ht.2⟩
   · intro hx hr
     obtain ⟨y, hy, hxy⟩ := hr
-    have ht := PC31_RELATION_PATH_TRANSPORT
-      (openGraph R A').Adj (openGraph R A').Adj
+    have ht := PC31_GRAPH_REACHABLE_TRANSPORT
+      (openGraph R A') (openGraph R A')
       (fun z => z ∈ pc31BoundaryCluster R A)
       (fun u v hu huv =>
         PC31_CLUSTER_REGION_PRESERVED R A A' hA hA' hagree u v hu huv)
       (fun _ _ _ huv => huv)
-      hx (SimpleGraph.reachable_iff_reflTransGen.mp hxy)
+      hx hxy
     exact PC31_CLUSTER_DISJOINT_BOUNDARY R A y ht.1 hy
 
 end IsingMatching
