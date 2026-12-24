@@ -1,0 +1,57 @@
+PC31 / OPENAI CRITICAL-CUT ABSTRACT INVARIANT — PRELEAN
+Reference OAI model: openai/math 25d68c071b4859f800ddbe07a3d51f37830104d2,
+  lean/OAI/Probability/CriticalZ3/Model.lean
+  lean/OAI/Probability/CriticalZ3/Main.lean
+
+A. Abstract invariant
+  Spine.PC31CriticalInvariant
+  Observation.mass : R -> ENNReal
+  critical X := inf {p in [0,1] | 0 < X.mass p}
+  CriticalVanishing X := X.mass (critical X) = 0
+  SameObservation X Y := equality of their order parameters on [0,1].
+  critical_eq_of_same transports the cut; criticalVanishing_iff_of_same
+  transports the zero-at-critical statement when the critical parameter is
+  in [0,1]; same_of_map supplies equality from explicit law/event transport.
+  No critical-vanishing axiom is introduced.
+
+B. Model adapter
+  Spine.PCDPhysical.BooleanInvariant
+  physicalInvariant = actual independent Set-Bernoulli law and infiniteOrigin.
+  booleanInvariant = product of Bool Bernoulli laws and Boolean open cluster
+  at 0, following the precise external Model.lean definitions.
+  PC31_SET_BOOL_TRUE / PC31_BOOLEAN_CONNECTED_EQ / PC31_BOOLEAN_EVENT_PREIMAGE
+      exact geometry of the membership-coordinate map.
+  PC31_BOOLEAN_LAW_MAP
+      actual product measure pushforward, using setBernoulli_eq_map,
+      infinitePi_map_pi, and map_bernoulliMeasure'.
+  PC31_SAME_BOOLEAN_INVARIANT
+      all order parameters equal on [0,1].
+  PC31_PHYSICAL_INVARIANT_CRITICAL / PC31_ORDERED_BOOLEAN_INVARIANT
+      ordered analytical value equals Boolean-law critical cut.
+  PC31_BOOLEAN_CRITICAL_VANISHING_IFF
+      abstraction of exact common OpenAI/local critical vanishing goal.
+  All new B declarations are source candidates only, not a native PASS.
+
+C. Literal external endpoint adapter — separate import compatibility
+  With the pinned external Model.lean imported in a compatible workspace:
+    OAIObservation := ofMeasure OAI.CriticalZ3.bondLaw
+      (OAI.CriticalZ3.bondInfiniteAt 0)
+    critical OAIObservation = OAI.CriticalZ3.bondCritical
+      by unfolding/rfl.
+    CriticalVanishing OAIObservation is the exact OAI bond_critical_origin
+      proposition by unfolding/rfl.
+  The local Boolean definitions use the same coordinate, step, adjacency,
+  path, cluster, parameter and measure definitions, but the external
+  namespace has NOT been imported or native compared here. The proposed
+  local Boolean adapter is not a port or reproduction of OpenAI's proof
+  of critical vanishing. That proof uses additional subunit/coarse arguments.
+  To match OpenAI's full bond_critical_no_infinite result, also need
+  translation to every vertex and countable all-vertex nullity.
+  Neither our ordered PC31 equality nor this invariant proves that
+  critical vanishing holds, and no site-percolation theorem is claimed.
+
+D. Native target plan
+  +Spine.PC31CriticalInvariant:leanArts (generic)
+  +Spine.PCDPhysical.BooleanInvariant:leanArts (concrete local model)
+  Exact-source imports, no new custom axiom/sorry, final axiom audit separate.
+  No compiled work has been requested by this note.
