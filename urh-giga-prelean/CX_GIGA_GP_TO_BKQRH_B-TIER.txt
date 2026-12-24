@@ -86,3 +86,17 @@ Remaining WX endpoints: 2
 REVISION 8 — 2026-12-24
 GB204-205: finite rational phases have common denominator D; normalized rational weights a_p/B sum to one. S=sum a_p*zeta_D^r_p, defect E=1-S*conj(S)/B^2 lies in maximal real cyclotomic field K. N=B^2 E is a totally nonnegative algebraic integer; all conjugates of E in [0,1]. If E nonzero, all conjugates positive. For d=[K:Q], norm(N) positive integer gives E>=B^(-2d). More generally if reduced norm denominator b divides C(kappa), then E>=Norm(E)>=1/C(kappa), since other conjugates <=1. Uniform bound on C(kappa) along cofinal positive-mass windows with E nonzero would imply persistent gap and OZI. Nonzero alone and denominator coverage alone insufficient. Exact GIGA same-scalar realization and uniform effective norm denominator bound remain WX; degree may grow. Paper derivations only. ProgressionWeyl still needed for assembly. Six prior requests SUBMITTED, native results UNKNOWN; no polling or local Lean.
 Remaining WX endpoints: 2
+
+REVISION 9 — CONSOLIDATED ACTIVE INDEX
+Source binding for all six requests: 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9; worker leaner-e-01. Publication acknowledgement only; current native states UNKNOWN.
+C01 fixed scalar certificate | C02 GP exceedance | C03 M149 arithmetic | C04 RadialOrbit | C05 BKQR terminal | C07 zero defect: source inspected, requests published (see revisions 1–3 for exact bindings).
+C03b literal M149: historical worker03 evidence, standalone scheduler binding and cross-module adapter pending.
+C06a cofinal pairs; C06c Fourier factorization: source inspected, C05 dependencies. C06b Hankel/Apery: candidate, exact source pending.
+BX-P01 tent Fourier identity and corrected single-frequency bound (rev6).
+BX-P02 persistent first-frequency gap implies AllOddIrrational (rev7).
+BX-P03 cyclotomic defect algebraicity, total nonnegativity, norm lower bound (rev8).
+BX-P04 conditional uniform reduced norm denominator implies persistent gap (rev8). Norm must be taken in Q(E), the native certificate field; same argument applies there since all conjugates lie in [0,1].
+WX-O01 analytical: CX(Wstar) -> GP exceedance vanishing subsequence -> RH -> StripRH. Alternative M149 route requires exact singleton-table realization and literal machine adapter.
+WX-O02 arithmetic: CX(Wstar) -> cofinal nonzero cyclotomic defects with uniformly bounded reduced norm denominator -> AllOddIrrational; also supply ProgressionWeyl or alternative ordered prime-pair continuation realization. Same-scalar identification is unresolved. Uniform bound on entire table sufficient but stronger than reduced norm denominator bound.
+Assembly BKQ.bkqrh_of_stripRH_and_odd requires ProgressionWeyl, StripRH, AllOddIrrational. Do not confuse OZI phase limit with AllOddIrrational. No new native evidence, no polling, no local Lean. Two terminal groups; atomic subbridge count not established.
+Remaining WX endpoints: 2
