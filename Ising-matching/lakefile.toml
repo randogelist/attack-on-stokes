@@ -48,3 +48,8 @@ name = "PC31T3NativeDonors"
 srcDir = "../B-Tier-Lean-Tree-Mirror"
 roots = []
 globs = ["BTierLeanTreeMirror.MMSM.+", "BTierLeanTreeMirror.NativeImports.+"]
+
+# Optional general d,q convergence receiver; no concrete FK axioms are added.
+[[lean_lib]]
+name = "PCDQOrderedConvergence"
+roots = ["Spine.PCDQOrderedConvergence"]

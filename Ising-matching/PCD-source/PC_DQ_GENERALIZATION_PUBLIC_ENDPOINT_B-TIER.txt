@@ -165,3 +165,14 @@ LITERATURE
   https://lefttosolve.com/physics/p/cubic-lattice-bond-percolation-threshold
   This existing public problem is a certified numerical-bound problem,
   NOT the proposed general Lean formalization contract.
+
+PRELEAN ADMISSION RECEIVER
+Spine.PCDQOrderedConvergence now adds actual iterated filter convergence
+for all admissible d,q, using OrderedBackend theta W and explicit
+VolumeAntitone W. DQ_ROOT_MONOTONE_VOLUME derives root monotonicity from
+crossing and volume comparisons; DQ_ROOT_ANTITONE_LEVEL and
+DQ_VOLUME_ROOT_ANTITONE derive the other limit. PC_DQ_ORDERED_CONVERGENCE
+then consumes ORDERED_ROOT_IDENTIFICATION. First target:
+  +Spine.PCDQOrderedConvergence:leanArts
+This is the conditional *general receiver*, not a supplied actual wired
+FK backend. No source evidence yet for DQ01--DQ06 physical universal closure.
