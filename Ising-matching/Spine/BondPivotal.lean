@@ -284,3 +284,54 @@ theorem PC31_CLUSTER_INTERNAL_INVARIANCE (R : ℕ)
     exact PC31_CLUSTER_DISJOINT_BOUNDARY R A y ht.1 hy
 
 end IsingMatching
+
+namespace IsingMatching
+
+noncomputable def pc31ClusterIndicator (R : ℕ)
+    (K : Set (BondVertex R))
+    (A : Finset (BondVertex R × BondVertex R)) : ℝ := by
+  classical
+  exact if pc31BoundaryCluster R A = K then 1 else 0
+
+theorem PC31_CLUSTER_EQ_LOCAL (R : ℕ)
+    (K : Set (BondVertex R))
+    (A A' : Finset (BondVertex R × BondVertex R))
+    (hA : A ⊆ bondEdges R) (hA' : A' ⊆ bondEdges R)
+    (hagree : A \ pc31InternalEdges R K = A' \ pc31InternalEdges R K) :
+    pc31BoundaryCluster R A = K ↔ pc31BoundaryCluster R A' = K := by
+  constructor
+  · intro h
+    have hh := PC31_CLUSTER_INTERNAL_INVARIANCE R A A' hA hA'
+      (by rw [h]; exact hagree)
+    exact hh.trans h
+  · intro h
+    have hh := PC31_CLUSTER_INTERNAL_INVARIANCE R A' A hA' hA
+      (by rw [h]; exact hagree.symm)
+    exact hh.trans h
+
+theorem PC31_CLUSTER_INDICATOR_LOCAL (R : ℕ)
+    (K : Set (BondVertex R))
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : A ⊆ bondEdges R) :
+    pc31ClusterIndicator R K A =
+      pc31ClusterIndicator R K
+        (A ∩ (bondEdges R \ pc31InternalEdges R K)) := by
+  classical
+  let B := A ∩ (bondEdges R \ pc31InternalEdges R K)
+  have hB : B ⊆ bondEdges R := by
+    intro e he
+    exact (Finset.mem_sdiff.mp (Finset.mem_inter.mp he).2).1
+  have hh : A \ pc31InternalEdges R K = B \ pc31InternalEdges R K := by
+    ext e
+    simp only [B, Finset.mem_sdiff, Finset.mem_inter]
+    constructor
+    · rintro ⟨ha, hn⟩
+      exact ⟨⟨ha, hA ha, hn⟩, hn⟩
+    · rintro ⟨⟨ha, _, _⟩, hn⟩
+      exact ⟨ha, hn⟩
+  have he := PC31_CLUSTER_EQ_LOCAL R K A B hA hB hh
+  change pc31ClusterIndicator R K A = pc31ClusterIndicator R K B
+  unfold pc31ClusterIndicator
+  rw [propext he]
+
+end IsingMatching
