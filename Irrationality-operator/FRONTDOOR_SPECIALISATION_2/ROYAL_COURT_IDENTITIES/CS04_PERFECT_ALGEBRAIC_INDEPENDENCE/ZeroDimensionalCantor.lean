@@ -54,6 +54,7 @@ structure ZeroDimensionalCantorConclusion (K : Type u) [Field K]
 /-- The real parameter set has zero Hausdorff dimension and zero Lebesgue
 measure, yet every indexed deformed odd primitive L-value on it is jointly
 algebraically independent over the given countable field. -/
+set_option maxHeartbeats 2000000 in
 theorem KINGS_ZERO_DIMENSIONAL_CANTOR (K : Type u) [Field K]
     [Algebra K ℂ] [Countable K] (b : ℕ) (hb : 2 ≤ b) :
     ∃ P : Set ℝ, ZeroDimensionalCantorConclusion K b hb P := by
@@ -77,10 +78,12 @@ theorem KINGS_ZERO_DIMENSIONAL_CANTOR (K : Type u) [Field K]
       dimH P ≤ dimH (H b 0) := dimH_mono hPH
       _ = 0 := by simpa using hfront.dimension 0 le_rfl zero_le_one
   have hvol : volume P = 0 := by
-    rw [← hausdorffMeasure_real]
-    apply hausdorffMeasure_of_dimH_lt
-    rw [hdim]
-    norm_num
+    have hl : dimH P < ((1 : NNReal) : ENNReal) := by
+      rw [hdim]
+      norm_num
+    have hzero := hausdorffMeasure_of_dimH_lt (s := P) (d := 1) hl
+    rw [hausdorffMeasure_real] at hzero
+    exact hzero
   have hdegrees (T : Set ℝ) (hTP : T ⊆ P) (hT : T.Nonempty) :
       rcDegree K F T = max Cardinal.aleph0 (Cardinal.mk T) :=
     cs05_degree_nonempty K F P T hTP hAI hT
