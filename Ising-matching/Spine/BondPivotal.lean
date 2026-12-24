@@ -520,3 +520,35 @@ theorem PC31_COMBINED_CROSSING_DOMINATION (R : ℕ)
     exact BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
 
 end IsingMatching
+
+namespace IsingMatching
+
+open scoped BigOperators
+
+theorem PC31_COMBINED_CROSSING_LOCAL (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R)
+    (A : Finset (BondVertex R × BondVertex R)) :
+    pc31CrossingConnection R K x y A =
+      pc31CrossingConnection R K x y (A ∩ pc31InternalEdges R K) := by
+  classical
+  unfold pc31CrossingConnection
+  split_ifs
+  · exact PC31_RESTRICTED_CONNECTION_LOCAL R K (IsingCriticality.boxCenter 3 R) x A
+  · exact PC31_RESTRICTED_CONNECTION_LOCAL R K (IsingCriticality.boxCenter 3 R) y A
+  · rfl
+
+theorem PC31_COMBINED_CROSSING_SUM_DOMINATION (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R))
+    (J : Finset (Set (BondVertex R))) (x y : BondVertex R)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K) :
+    (∑ K ∈ J, pc31ClusterIndicator R K A * pc31CrossingConnection R K x y A)
+      ≤ bondEdgeDifference R A (x,y) := by
+  classical
+  rw [PC31_CLUSTER_EXCLUSIVE_SUM]
+  split_ifs with h
+  · have hh := PC31_COMBINED_CROSSING_DOMINATION R
+      (pc31BoundaryCluster R A) A x y (hJ _ h)
+    simpa [pc31ClusterIndicator] using hh
+  · exact BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
+
+end IsingMatching
