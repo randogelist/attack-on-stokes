@@ -75,5 +75,8 @@ for homotopy on every real z (the actual branch is local, containing 0 and
   unconditional two-slice closure is claimed.
 
 Source: [Spine/PCDBondOrderedAttachment.lean](../Spine/PCDBondOrderedAttachment.lean).
-Opt-in Lake library PCDOrderedAttachment. No new native compilation or CI
-receipt is recorded in this note.
+Opt-in Lake library PCDOrderedAttachment.
+
+## Native CI receipt (2026-12-24)
+
+**PASS**: [Leaner-03 r2 / run 51631886362](https://github.com/randogelist/test/actions/runs/51631886362), source `567d309321a3b47b56f94ba94df1d087ed96cf7e`, target `+Spine.PCDBondOrderedAttachment:leanArts`. Native logs show the requested module built and exit code 0. Scheduler commit `fa6f41e335d997e1023b6f1244b3aaa7c4f3fb2a`. The result verifies the stated model theorem, all-level root constructions and conditional receivers; it does not discharge the physical or inverse-branch inputs, nor assert a separate axiom audit.
