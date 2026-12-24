@@ -1,0 +1,167 @@
+PROPOSED PUBLIC FORMALIZATION ENDPOINT — GENERAL pc(d,q)
+B-TIER | 2026-12-24 | proposed, not submitted externally
+
+TITLE
+A universal two-scale algebraic-root representation for the wired
+random-cluster critical probability on Z^d, d >= 2 and real q >= 1.
+
+MATHEMATICAL PROBLEM
+For every integer d >= 2, real q >= 1, let phi^w_{d,p,q} be the standard
+infinite-volume wired random-cluster measure on the nearest-neighbor
+edges of Z^d, obtained by weak cylinder limits of wired finite-volume
+FK measures (not by defining the order parameter as a finite-box infimum).
+Let theta^w(d,q,p) = phi^w_{d,p,q}(0 connected to infinity), and
+  pc^w(d,q) = inf {p in [0,1] | theta^w(d,q,p) > 0}.
+
+For R >= 1 let E_(d,R) be the internal positive-oriented bond labels of
+the centered cube [-R,R]^d. Identify all boundary vertices for the purpose
+of counting components but retain every original labeled edge, including
+parallel edges/loops after identification. Let k_w(A) count components
+of the spanning wired quotient graph with open bond set A subset E.
+Including or excluding the wired component changes all weights by the
+same factor q, and hence leaves the normalized law unchanged.
+
+For activity v>0 define the two finite polynomials
+  Z_(d,q,R)(v) = sum_{A subset E} q^k_w(A) v^|A|,
+  C_(d,q,R)(v) = sum_{A subset E, 0 connected to the box boundary in A}
+                                           q^k_w(A) v^|A|.
+The connectivity event uses actual original internal paths that hit the
+boundary; boundary wiring determines weights, not artificial path steps.
+p = v/(1+v), and W_(d,q,R)(p) = C(v)/Z(v). At p=0,1 use the equivalent
+finite probability weights p^|A|(1-p)^(|E|-|A|) q^k_w(A).
+
+For independent n,j in N, R=n+1, let alpha_(d,q,n,j)>0 be the unique root
+  (j+2)*C_(d,q,n+1)(v) - Z_(d,q,n+1)(v) = 0.
+Let r_(d,q,n,j) = alpha/(1+alpha).
+Then the proposed public Lean endpoint is
+  forall d q, 2 <= d -> 1 <= q ->
+    Tendsto (fun j => sup_n r_(d,q,n,j)) atTop (nhds (pc^w(d,q)))
+  and forall j,
+    Tendsto (fun n => r_(d,q,n,j)) atTop (nhds (sup_n r_(d,q,n,j))).
+Consequently pc^w(d,q)=inf_j sup_n r_(d,q,n,j), and a cofinal choice n(j)>=j
+gives actual single-sequence convergence.
+
+For arbitrary real q the finite polynomials are in Q(q)[v] (and arise
+by specializing polynomials in q and v with integer coefficients).
+They have rational coefficients when q is rational, not for every
+real q. Do not claim universal algebraicity or effective approximation.
+
+WHY THE PUBLIC ENDPOINT IS APPROPRIATE
+The currently passed PC31 slice is d=3, q=1, with source-bound native
+physical equality and adaptive convergence. At q=1 the cluster weight
+disappears; restricting the infinite independent law is exact.
+The existing pcdBoxRoot in PCDBondOrderedAttachment uses (fun _ _ => W).
+Its d,q labels are dummy labels for a scalar family, NOT a proved
+physical random-cluster generalization. The reusable general capstone
+is OrderedSolution W d q with a genuine FiniteObservable backend.
+No finite q>1 marginal is asserted to be independent or Bernoulli.
+
+EXISTING NATIVE ENDPOINTS / REUSE
+  Ising-matching/main.lean
+    Admissible d q := 2 <= d and 1 <= q
+    PC_CRITICAL_THRESHOLD
+  Spine.OrderedRootCapstone.lean
+    OrderedBackend theta W
+    ORDERED_ROOT_IDENTIFICATION
+    PC_ORDERED_GENERALIZED_SOLUTION
+  Compiled in import closure of passed physical spine.
+  Spine.PCDPhysical.ConditionalAdmission
+    PC31_ORDERED_PHYSICAL — native PASS, source 48c8546c0281ea3ace4728b5412eb1dbb68e2fab
+    https://github.com/randogelist/test/actions/runs/51657148444
+  Spine.PCDPhysical.AnalyticConvergence
+    PC31_ADAPTIVE_ANALYTIC_TENDSTO — native PASS, source 5a0e0738b2fd6b0ca42676653f66e8333fb89c9c
+    https://github.com/randogelist/test/actions/runs/51660267449
+  IsingCriticality.FinitePartition has all-dimensional box geometry,
+  activity transforms, and integer-q spin/Potts partition polynomials.
+  Its wired spin observable is not the full real-q FK law.
+
+PROPOSED SOLUTION / B-TIER SPINE
+DQ01 — generalized actual lattice:
+  Vertex d = Fin d -> Z; Bond d = Vertex d x Fin d.
+  Generalize centered-shift, positive-oriented edge labels, first exit
+  and finite-path transport from the passed d=3 geometry.
+
+DQ02 — weighted finite FK model:
+  construct the wired quotient preserving original edge labels; define
+  component count via finite reachability equivalence; define exact
+  finite weights and probability law. Nonnegative weights, positive
+  normalizer, continuity p in [0,1], endpoints W(0)=0,W(1)=1.
+  q=1 reduction to product Bernoulli is a direct normalization equality.
+
+DQ03 — FK comparison / FKG and wired-volume monotonicity:
+  prove finite positive association or Holley comparison for q>=1.
+  Derive monotonicity in p and domain comparison for wired measures.
+  This replaces the q=1 independent-product restriction law. The local
+  marginal of a larger FK box is generally not the smaller wired law.
+
+DQ04 — strict root crossing:
+  finite W(p) is continuous and nondecreasing. In activity coordinates,
+  it is a rational function with nonzero denominator for v>0. If two
+  distinct interior points had equal values, monotonicity makes W
+  constant on their interval, so C-cZ vanishes at infinitely many
+  distinct v. A finite polynomial with infinitely many roots is zero.
+  This contradicts the different endpoint values. Boundary equality
+  would imply an interior constant interval by the same reasoning.
+  Hence W is strictly increasing, each reciprocal level lies in (0,1),
+  and roots exist uniquely with the crossing iff. No differential
+  sharpness estimate is needed for this ordered construction.
+
+DQ05 — independently constructed infinite-volume wired probability:
+  for fixed cylinders, use wired domain comparison for increasing
+  cylinder events; general cylinders are finite combinations of
+  increasing coordinate events. Their limits are consistent and extend
+  to a probability law on all bond configurations. This is the standard
+  thermodynamic wired law, not a threshold-dependent construction.
+  Prove infinite-origin event measurable and equal to intersection of
+  confined finite one-arm events H_R using DQ01.
+
+DQ06 — exact one-arm identification (key physical transport):
+  write W_R = phi_R^w(H_R).
+  For the wired infinite law phi^w, stochastic dominance on finite
+  increasing events gives W_R >= phi^w(H_R) >= theta^w.
+  Fix S. For R>=S, H_R subset H_S, so
+       W_R <= phi_R^w(H_S) -> phi^w(H_S)
+  as R grows (H_S is a fixed cylinder). Taking the infimum over S and
+  continuity from above gives lim_R W_R <= theta^w.
+  Together with the lower bound and volume monotonicity:
+       theta^w(d,q,p) = inf_R W_(d,q,R)(p).
+  This is the established random-cluster finite-volume identity; the
+  cited literature provides a mathematical proof route, not a Lean
+  declaration already in our project.
+
+DQ07 — reuse general receiver:
+  supply actual W and theta^w to OrderedBackend:
+  root_mem, root_crossing, infinite_identification, finite_nonneg.
+  Consume ORDERED_ROOT_IDENTIFICATION / PC_ORDERED_GENERALIZED_SOLUTION.
+  For actual Tendsto, use DQ03 to lift volume monotonicity to roots,
+  ordered-level antitonicity, bounded monotone convergence, and the
+  native PC31-style cofinal volume selection/squeeze argument.
+
+DQ08 — slice checks:
+  q=1 general d: exact product measure reduction, requiring DQ01
+  generalized lattice geometry; d=3,q=1 must recover PC31_ORDERED_PHYSICAL.
+  q=2: with additional Edwards–Sokal wired spin/cluster correspondence,
+  compare to Ising critical coupling K_c=-log(1-p_c)/2.
+  Do not silently identify q=2 with the independent Bernoulli formula.
+
+PRECISE STATUS
+  DQ07 general abstract receiver is available conditional on
+  OrderedBackend. The actual all-d, real-q backend DQ01--DQ06 is not
+  supplied by the cubic slice. DQ08 beyond the cubic bond slice is open
+  in this Lean project. Public literature establishes the underlying
+  wired finite-volume identities, so the proposed contribution is a
+  unified formalization/constructive ordered-root representation, not
+  a claim of solving a newly open general numerical-value problem.
+  No claim of critical vanishing for all q (false in some models),
+  effective rate, exact numerical threshold, or new public submission.
+
+LITERATURE
+  Geoffrey Grimmett, Probability on Graphs, Chapter 8.3 (wired limits
+  and domain comparisons; exercise 8.8 finite-volume one-arm identity):
+  https://www.statslab.cam.ac.uk/~grg1000/books/USpgs-rev3.pdf
+  Geoffrey Grimmett, The Random-Cluster Model:
+  https://arxiv.org/abs/math/0205237
+  Public cubic bond endpoint:
+  https://lefttosolve.com/physics/p/cubic-lattice-bond-percolation-threshold
+  This existing public problem is a certified numerical-bound problem,
+  NOT the proposed general Lean formalization contract.
