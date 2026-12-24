@@ -52,3 +52,10 @@ Request bkqr-giga-e01-c07-defect-20261224-r1; publication 212288dbbc53088b33a924
 O02: native algebraicity and denominator receiver inspected; actual odd-zeta arithmetic realization remains open.
 All requests worker leaner-e-01. No polling, local Lean or evidence promotion. C04-C06 exact inspection pending.
 Remaining WX endpoints: 2
+
+REVISION 3 — 2026-12-24
+C04: RHRed.Radial.primeError_eq_sum and RHRed.RadialOrbit.remainder_eq inspected; RadialOrbit imports Radial. Request bkqr-giga-e01-c04-radial-20261224-r1, package rh-red, target +RHRed.RadialOrbit:leanArts, scheduler publication 00c601d938a950621d3c40fcbbd4bf834571ade0. SUBMITTED; result UNKNOWN.
+C05: BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/main.lean inspected. BKQ.bkqrh_of_stripRH_and_odd requires ProgressionWeyl, StripRH, AllOddIrrational. BKQ.bkqrh_iff_stripRH_and_odd additionally requires AperyAtThree and ZetaEnclosures. BKQ.odd_zeta_of_cofinal_pairs: (forall k, CofinalPairs k) -> AllOddIrrational. BKQ.bkqrh_iff_stripRH_and_pairs has same three inputs as equivalence. Native BKQRH_OZI/main.lean supplies ozi_zeta_enclosures and uses fixedProgressionDensity and ozi_apery; prime Weyl remains explicit. Do not silently drop ProgressionWeyl or StripRH adapter. O02 now includes ordered prime-pair realization / ProgressionWeyl and AllOddIrrational, or an alternative direct continuation proof. O01 includes RH to StripRH adapter. Two terminal groups, not two atomic lemmas.
+Request bkqr-giga-e01-c05-bkqr-20261224-r1, package BKQRH_OZI, target +BKQRH_ODD_ZETA_IRRATIONALITY.main:leanArts, scheduler publication 76aef388c73e99ba74e82a71470a4cbeacfa5644. SUBMITTED; result UNKNOWN.
+All six requests bind source 2a628e4e5d6d5a25e4f83f5a9d93559004fa30a9 and worker leaner-e-01. C06 and standalone M149 package pending. No new native observations, no polling, no local Lean.
+Remaining WX endpoints: 2
