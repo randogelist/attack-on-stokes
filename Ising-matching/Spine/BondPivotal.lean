@@ -372,3 +372,29 @@ theorem PC31_RESTRICTED_CONNECTION_LOCAL (R : ℕ)
   rw [hh]
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CROSSING_PIVOTAL (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R))
+    (x y : BondVertex R)
+    (ho : IsingCriticality.boxCenter 3 R ∈ pc31BoundaryCluster R A)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hy : y ∉ pc31BoundaryCluster R A)
+    (hr : (openGraph R A).Reachable (IsingCriticality.boxCenter 3 R) x) :
+    (x,y) ∉ A ∧ bondEdgeDifference R A (x,y) = 1 := by
+  classical
+  have hn := (PC31_CLUSTER_CROSSING_CLOSED R A x y hx hy).1
+  have hne : x ≠ y := fun h => hy (h ▸ hx)
+  have hreach : pc31BoundaryReachable R A y := by
+    by_contra h
+    exact hy h
+  obtain ⟨z, hz, hyz⟩ := hreach
+  have hm := BOND_OPEN_GRAPH_MONO R (Finset.subset_insert (x,y) A)
+  have he : (openGraph R (insert (x,y) A)).Adj x y :=
+    ⟨hne, Or.inl (Finset.mem_insert_self _ _)⟩
+  refine ⟨hn, BOND_PIVOTAL_DIFFERENCE R A (x,y)
+    ((PC31_CENTER_CLUSTER_IFF R A).mp ho) ?_⟩
+  exact ⟨z, hz, (hr.mono hm).trans (he.reachable.trans (hyz.mono hm))⟩
+
+end IsingMatching
