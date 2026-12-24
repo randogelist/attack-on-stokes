@@ -338,4 +338,35 @@ theorem PC31_LOCAL_EVENT_MEM (R : ℕ)
   · rintro ⟨A,hs,hc,h⟩
     exact ⟨A,⟨hs,hc⟩,h.symm⟩
 
+theorem PC31_ORIENTED_OPEN_TRANSPORT (R : ℕ)
+    (ω : Configuration) (x y : BondVertex R)
+    (h : (x,y) ∈ localRestriction R ω) :
+    OpenAdj ω (boxShift R x) (boxShift R y) := by
+  change ∃ he : (x,y) ∈ bondEdges R,
+    boxBondEmbedding R ⟨(x,y),he⟩ ∈ ω at h
+  obtain ⟨he,ho⟩ := h
+  let e : ↥(bondEdges R) := ⟨(x,y),he⟩
+  left
+  exact ⟨boxEdgeDirection R e, PCD_BOX_EDGE_STEP R e, ho⟩
+
+theorem PC31_OPEN_ADJ_SYMM (ω : Configuration) (x y : Vertex) :
+    OpenAdj ω x y → OpenAdj ω y x := by
+  intro h
+  exact h.symm
+
+theorem PC31_OPEN_ADJ_FORWARD (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω)
+    (x y : BondVertex R) (h : (openGraph R A).Adj x y) :
+    OpenAdj ω (boxShift R x) (boxShift R y) := by
+  change x ≠ y ∧ ((x,y) ∈ A ∨ (y,x) ∈ A) at h
+  rcases h.2 with hxy | hyx
+  · apply PC31_ORIENTED_OPEN_TRANSPORT R ω x y
+    rw [← hA]
+    exact hxy
+  · apply PC31_OPEN_ADJ_SYMM
+    apply PC31_ORIENTED_OPEN_TRANSPORT R ω y x
+    rw [← hA]
+    exact hyx
+
 end IsingMatching.PC31Physical
