@@ -490,3 +490,33 @@ theorem PC31_EDGE_DIFFERENCE_SWAP (R : ℕ)
   rw [propext hb]
 
 end IsingMatching
+
+namespace IsingMatching
+
+noncomputable def pc31CrossingConnection (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R)
+    (A : Finset (BondVertex R × BondVertex R)) : ℝ := by
+  classical
+  exact if x ∈ K ∧ y ∉ K then
+    pc31RestrictedConnection R K (IsingCriticality.boxCenter 3 R) x A
+  else if y ∈ K ∧ x ∉ K then
+    pc31RestrictedConnection R K (IsingCriticality.boxCenter 3 R) y A
+  else 0
+
+theorem PC31_COMBINED_CROSSING_DOMINATION (R : ℕ)
+    (K : Set (BondVertex R))
+    (A : Finset (BondVertex R × BondVertex R))
+    (x y : BondVertex R)
+    (ho : IsingCriticality.boxCenter 3 R ∈ K) :
+    pc31ClusterIndicator R K A * pc31CrossingConnection R K x y A
+      ≤ bondEdgeDifference R A (x,y) := by
+  classical
+  unfold pc31CrossingConnection
+  split_ifs with hxy hyx
+  · exact PC31_CROSSING_INDICATOR_DOMINATION R K A x y ho hxy.1 hxy.2
+  · rw [PC31_EDGE_DIFFERENCE_SWAP R A x y]
+    exact PC31_CROSSING_INDICATOR_DOMINATION R K A y x ho hyx.1 hyx.2
+  · rw [mul_zero]
+    exact BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
+
+end IsingMatching
