@@ -32,3 +32,7 @@ roots = ["Spine.PC31SuperScalar"]
 [[lean_lib]]
 name = "PC31GeometricDecay"
 roots = ["Spine.PC31GeometricDecay"]
+
+[[lean_lib]]
+name = "PC31ExitSupport"
+roots = ["Spine.PC31ExitSupport"]
