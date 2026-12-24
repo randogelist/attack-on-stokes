@@ -66,3 +66,50 @@ theorem BOND_CONFIGURATION_WEIGHT_POS (m k : ℕ) (p : ℝ) (hp0 : 0 < p) (hp1 :
   mul_pos (pow_pos hp0 _) (pow_pos (sub_pos.mpr hp1) _)
 
 end IsingMatching
+
+namespace IsingMatching
+
+def pc31BoundaryReachable (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x : BondVertex R) : Prop :=
+  ∃ y : BondVertex R, IsingCriticality.OnBoxBoundary 3 R y ∧
+    (openGraph R A).Reachable x y
+
+def pc31BoundaryCluster (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) : Set (BondVertex R) :=
+  {x | ¬ pc31BoundaryReachable R A x}
+
+theorem PC31_CENTER_CLUSTER_IFF (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) :
+    IsingCriticality.boxCenter 3 R ∈ pc31BoundaryCluster R A ↔
+      ¬ boundaryConnected R A := Iff.rfl
+
+theorem PC31_BOUNDARY_REACHABLE_PROPAGATE (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
+    (hxy : (openGraph R A).Reachable x y)
+    (hy : pc31BoundaryReachable R A y) :
+    pc31BoundaryReachable R A x := by
+  obtain ⟨z, hz, hyz⟩ := hy
+  exact ⟨z, hz, hxy.trans hyz⟩
+
+theorem PC31_CLUSTER_ADJ_CLOSED (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hy : y ∉ pc31BoundaryCluster R A) :
+    ¬ (openGraph R A).Adj x y := by
+  classical
+  intro hxy
+  have hy' : pc31BoundaryReachable R A y := by
+    by_contra hn
+    exact hy hn
+  exact hx (PC31_BOUNDARY_REACHABLE_PROPAGATE R A x y hxy.reachable hy')
+
+theorem PC31_CLUSTER_CROSSING_CLOSED (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R)) (x y : BondVertex R)
+    (hx : x ∈ pc31BoundaryCluster R A)
+    (hy : y ∉ pc31BoundaryCluster R A) :
+    (x,y) ∉ A ∧ (y,x) ∉ A := by
+  have hne : x ≠ y := fun h => hy (h ▸ hx)
+  have hc := PC31_CLUSTER_ADJ_CLOSED R A x y hx hy
+  exact ⟨fun he => hc ⟨hne, Or.inl he⟩, fun he => hc ⟨hne, Or.inr he⟩⟩
+
+end IsingMatching
