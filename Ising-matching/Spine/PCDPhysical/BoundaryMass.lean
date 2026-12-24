@@ -338,13 +338,20 @@ theorem PC31_LOCAL_EVENT_MEM (R : ℕ)
         A ⊆ bondEdges R ∧ boundaryConnected R A ∧
           (A : Set (BondVertex R × BondVertex R)) = B := by
   classical
-  simp only [localConnectedEvent, Set.mem_iUnion, Set.mem_singleton_iff,
-    connectedPatterns, Finset.mem_filter, Finset.mem_powerset]
   constructor
-  · rintro ⟨A, ⟨hs,hc⟩, h⟩
-    exact ⟨A,hs,hc,h.symm⟩
+  · intro h
+    unfold localConnectedEvent at h
+    obtain ⟨A,h⟩ := Set.mem_iUnion.mp h
+    obtain ⟨hA,h⟩ := Set.mem_iUnion.mp h
+    have hh := Finset.mem_filter.mp (show A ∈ connectedPatterns R from hA)
+    exact ⟨A, Finset.mem_powerset.mp hh.1, hh.2,
+      (Set.mem_singleton_iff.mp h).symm⟩
   · rintro ⟨A,hs,hc,h⟩
-    exact ⟨A,⟨hs,hc⟩,h.symm⟩
+    unfold localConnectedEvent
+    apply Set.mem_iUnion.mpr
+    refine ⟨A, Set.mem_iUnion.mpr ⟨?_, ?_⟩⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hs,hc⟩
+    · exact Set.mem_singleton_iff.mpr h.symm
 
 theorem PC31_ORIENTED_OPEN_TRANSPORT (R : ℕ)
     (ω : Configuration) (x y : BondVertex R)
