@@ -108,3 +108,13 @@ New immutable requests, same source 8663e86dea28722c6f4e45565ebc981750ef0949 and
 07 giga-kgrh-e01-20261224-07 C07 publication c401c9d93d59a96c2aee9450d12459bfd5f05aca
 All seven SUBMITTED; later native states UNKNOWN. No polling or evidence promotion.
 Remaining WX endpoints: 3
+
+R05 — CORRECTION: DIRECTION AND DEPENDENCY AUDIT
+Inspected M149GIGAConclusion.lean and M149GIGAEnvelope.lean at source 8663e86dea28722c6f4e45565ebc981750ef0949.
+C08 GPArithmetic.M149Envelope.PrescribedFactorBounds A Z: forall Q D, exists common RowChoice R and H K, A=gpPplus*H, Z=K, direct and inverse HasEnvelopeBounds.
+C09 prescribed_CX_of_factor_bounds: C08 -> CX_GIGA_GP (A*Z).
+C10 M149GIGAAttachment.blank_iff_prescribed_CX_of_bridge: assumes AllGIGA iff CX; does not prove that bridge.
+C11 blank_iff_envelope_CX and blank_iff_prescribed_factors: reverse-to-nonhalting direction uses imported M149.nonhalting, which invokes compact Dirichlet GRH.
+C12 equivalence_iff_admission: full iff equivalent to admission in that imported environment.
+CORRECTION to R04: PrescribedFactorBounds is sufficient to prove admission, not necessary for forward implication assuming admission. WX01 is independent CX_GIGA_GP W -> AllGIGA (no imported GRH/nonhalting proof). WX02 E04 degree-one cancellation; WX03 strong cofinal KGRH. No new native requests; C08-C12 covered by existing request 06. All native states after publication UNKNOWN; no polling.
+Remaining WX endpoints: 3
