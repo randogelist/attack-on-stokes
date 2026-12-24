@@ -353,3 +353,25 @@ theorem PC31_BERNOULLI_LOCAL_FACTOR
       exact PC31_BERNOULLI_FACTORIZATION U V hd f g p
 
 end IsingMatching
+
+namespace IsingMatching
+
+theorem PC31_CLUSTER_EVENT_FACTOR (R : ℕ)
+    (K : Set (BondVertex R)) (x y : BondVertex R) (p : ℝ) :
+    bernoulliExpectation (bondEdges R)
+      (fun A => pc31ClusterIndicator R K A *
+        pc31RestrictedConnection R K x y A) p =
+    bernoulliExpectation (bondEdges R \ pc31InternalEdges R K)
+      (pc31ClusterIndicator R K) p *
+    bernoulliExpectation (pc31InternalEdges R K)
+      (pc31RestrictedConnection R K x y) p := by
+  classical
+  obtain ⟨hd, hu⟩ := PC31_INTERNAL_EXTERNAL_PARTITION R K
+  apply PC31_BERNOULLI_LOCAL_FACTOR
+  · exact hd.symm
+  · rw [Finset.union_comm]
+    exact hu
+  · exact fun A hA => PC31_CLUSTER_INDICATOR_LOCAL R K A hA
+  · exact fun A _ => PC31_RESTRICTED_CONNECTION_LOCAL R K x y A
+
+end IsingMatching
