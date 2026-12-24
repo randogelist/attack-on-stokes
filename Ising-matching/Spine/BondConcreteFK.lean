@@ -1,5 +1,5 @@
 import Spine.BondAnalyticalBridge
-import Mathlib.Combinatorics.SimpleGraph.Connectivity
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Tactic
 
 open scoped BigOperators
