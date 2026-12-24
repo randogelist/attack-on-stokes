@@ -204,3 +204,40 @@ theorem PC31_EXPECTATION_MARGINAL {E : Type*} [DecidableEq E]
       PC31_BERNOULLI_FACTORIZATION U (S \ U) hd f (fun _ => 1) p
     _ = _ := by rw [PC31_EXPECTATION_ONE, mul_one]
 end IsingMatching
+
+
+namespace IsingMatching
+theorem PC31_AMBIENT_TRIPLE_FACTORIZATION {E : Type*} [DecidableEq E]
+    (S U V T : Finset E) (hu : U ⊆ S) (hv : V ⊆ S) (ht : T ⊆ S)
+    (hUV : Disjoint U V) (hUT : Disjoint U T) (hVT : Disjoint V T)
+    (f g h : Finset E → ℝ) (p : ℝ) :
+    bernoulliExpectation S (fun A => f (A ∩ U) * g (A ∩ V) * h (A ∩ T)) p =
+      bernoulliExpectation U f p * bernoulliExpectation V g p *
+        bernoulliExpectation T h p := by
+  classical
+  let Q := U ∪ V ∪ T
+  have hQ : Q ⊆ S := Finset.union_subset (Finset.union_subset hu hv) ht
+  calc
+    _ = bernoulliExpectation S
+        (fun A => f ((A ∩ Q) ∩ U) * g ((A ∩ Q) ∩ V) * h ((A ∩ Q) ∩ T)) p := by
+      apply PC31_EXPECTATION_CONGR
+      intro A hA
+      have hU : (A ∩ Q) ∩ U = A ∩ U := by
+        ext e
+        simp only [Q, Finset.mem_inter, Finset.mem_union]
+        tauto
+      have hV : (A ∩ Q) ∩ V = A ∩ V := by
+        ext e
+        simp only [Q, Finset.mem_inter, Finset.mem_union]
+        tauto
+      have hT : (A ∩ Q) ∩ T = A ∩ T := by
+        ext e
+        simp only [Q, Finset.mem_inter, Finset.mem_union]
+        tauto
+      rw [hU, hV, hT]
+    _ = bernoulliExpectation Q
+        (fun A => f (A ∩ U) * g (A ∩ V) * h (A ∩ T)) p :=
+      PC31_EXPECTATION_MARGINAL Q S hQ
+        (fun A => f (A ∩ U) * g (A ∩ V) * h (A ∩ T)) p
+    _ = _ := PC31_BERNOULLI_TRIPLE_FACTORIZATION U V T hUV hUT hVT f g h p
+end IsingMatching
