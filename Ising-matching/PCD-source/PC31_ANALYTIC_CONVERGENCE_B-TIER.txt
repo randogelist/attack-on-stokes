@@ -1,0 +1,45 @@
+PC31 ANALYTICAL CONVERGENCE TO THE COMMON CRITICAL VALUE — PRELEAN
+Frozen direct physical theorem: PC31_ORDERED_PHYSICAL, native Leaner-01 PASS
+source 48c8546c0281ea3ace4728b5412eb1dbb68e2fab
+https://github.com/randogelist/test/actions/runs/51657148444
+
+For p in [0,1], proved finite law and event transport identify W_(n+1)(p)
+with probability of the physical one-arm event H_(n+1). The already proved
+event antitonicity therefore makes n -> W_(n+1)(p) antitone.
+For each fixed crossing level j, the strictly increasing continuous finite
+polynomial observable has unique probability root r(n,j) with W_(n+1)(r)=1/(j+2).
+Thus n -> r(n,j) is monotone and bounded in [0,1]. It converges to
+  v_j = sup_n r(n,j).
+For fixed n, j -> r(n,j) is antitone; so is j -> v_j. Therefore
+  lim_j v_j = inf_j sup_n r(n,j) = physicalPC31.
+This is actual iterated filter convergence, not only equality of lattice cuts.
+
+A single sequence of genuine finite rational-polynomial roots:
+Choose the least n(j)>=j with v_j - 1/(j+2) < r(n(j),j).
+Existence follows from the fixed-level volume convergence; the tolerance is
+positive and n can be chosen arbitrarily large. Then
+  v_j - 1/(j+2) < r(n(j),j) <= v_j.
+Squeeze gives lim_j r(n(j),j) = physicalPC31.
+The finite activity a(n(j),j) is a root of the actual rational polynomial
+  (j+2) C_(n(j)+1)(v) - Z_(n(j)+1)(v)
+and r(n(j),j) = a/(1+a).
+This uses noncomputable least-index selection, not an effective algorithm or
+a claimed convergence rate. It does NOT prove convergence of prescribed n=j.
+
+Source:
+  Spine.PCDPhysical.AnalyticConvergence
+    PC31_VOLUME_TENDSTO
+    PC31_ORDERED_TENDSTO_PHYSICAL
+    PC31_ADAPTIVE_ANALYTIC_TENDSTO
+    PC31_ADAPTIVE_ANALYTIC_POLYNOMIAL_ROOT
+  Spine.PCDPhysical.BooleanConvergence
+    PC31_ORDERED_TENDSTO_BOOLEAN_INVARIANT
+    PC31_ANALYTIC_TENDSTO_BOOLEAN_INVARIANT
+
+The second module consumes the separate PreLean BooleanInvariant model
+transport (critical booleanInvariant matches the form of OpenAI's bondCritical).
+A native imported equality to OAI.CriticalZ3.bondCritical is still separate:
+verify the exact external namespace and map law, rather than relabel a scalar.
+Neither convergence statement proves critical vanishing or diagonal sharpness,
+or a numerical enclosure. No new custom axioms or sorry. All new declarations
+are source candidates awaiting native work-check and recursive axiom audit.
