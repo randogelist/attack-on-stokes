@@ -72,3 +72,23 @@ CI BLOCKER: ordinary requests may compile on cache miss; inspection-only routes
  documented for worker 07, not worker 01. No inspection-only request submitted.
  No native receipt, cache presence or new kernel evidence. No WX promotion.
 Remaining WX endpoints: 3
+
+R03 — AUTHORIZED NATIVE WORK CHECK BATCH
+Worker leaner-e-01; compilation on cache misses explicitly authorized.
+All requests bind source 8663e86dea28722c6f4e45565ebc981750ef0949.
+Request prefix giga-kgrh-e01-20261224-; scheduler randogelist/test/main.
+01 C06 rh-red +RHRed.GIGAGP_E01.CX_GIGA_GP:leanArts
+ publication e6b159031a6180596bd36f2fa52fa6bc05b17aa2
+02 C01 rh-red +RHRed.GIGAGP.M149:leanArts
+ publication 0ac46d742082888832301de7f84c1f066432b52b
+03 C02 attack-on-zeta +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+ publication 0600dd4c4d467be5e7505251cd317e005ff3a502
+04 C03 LeanCutout/CompilePackets/AHVRPNT +AHVRPNTChecks.GP4D.main:leanArts
+ publication 40213571badde3df710885bea97379a877bd401b
+05 C04 LeanCutout/CompilePackets/AHVRPNT +AHVRPNTChecks.GPExceedance.main:leanArts
+ publication 98f4716ed2f6ce542707779dd59f897823308f64
+All five SUBMITTED; queued/running/finished and cache hit status UNKNOWN.
+C05 standalone machine package registration unresolved; C07 exact module unresolved.
+No polling, local execution, new certification or WX promotion.
+Earlier inspection-only blocker superseded by explicit compilation authorization.
+Remaining WX endpoints: 3
