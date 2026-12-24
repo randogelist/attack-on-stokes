@@ -161,8 +161,12 @@ lemma gp_lift {θ} (O : D.GPFit θ) (j : D.LiftIndex) :
     .one by rw [TameChar.pow]; congr <;> apply one_pow]
   obtain ⟨γ, A, gl, H, ad, sur, tst, int, S⟩ := exists_comparison_forms j
   have d ϑ := finrank_range_of_inj (f := D.goodLift ϑ j) (by simp [auxLift_injective])
-  replace tst ϑ y :=
-    (A.adjoint.map_smul ..).trans congr($(adjoint_comp_eq_conj_smul (ad ϑ)) y).symm ▸ tst ϑ _
+  replace tst (ϑ : D.Twist) (y : SubmoduleElem (D.goodForms (D.spaceW j))) :=
+    have ey : A.adjoint (conj (γ ϑ) • y) =
+        (gl ϑ).adjoint ((D.goodLift ϑ.toTameChar j) y) := by
+      simpa only [map_smul, LinearMap.comp_apply, LinearMap.smul_apply] using
+        congr($(adjoint_comp_eq_conj_smul (ad ϑ)) y).symm
+    ey ▸ tst ϑ (conj (γ ϑ) • y)
   let u (ϑ : D.Twist) := (compressedGramOp (smallHookNumber j) (D.goodLift ϑ j).range (gl ϑ)).det
   have V ϑ : _ * u ϑ = _ := adjoint_comp_eq_conj_smul (ad ϑ) ▸ d ϑ ▸ det_compressedGramOp _
   have T ϑ := right_ne_zero_of_mul ((V ϑ).trans_ne (by simp [H,

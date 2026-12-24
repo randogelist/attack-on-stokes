@@ -120,7 +120,9 @@ lemma Data.gp_volume : ∃ c, D.GPSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ �
     (V := D.spaceY 0) (fun _ ↦ (g i h ϑ · _)) (H (i + 1) (by simpa) _).2
   choose _ k _ t K using (gp_exists_isTriangle ..).choose_spec.inner_weightedChain_eq rfl (fun ϑ i ↦
     C i • D.heckeOnGood _ _)
-    (fun i h ϑ x ↦ (e ϑ i h x ·.1 |>.trans (inner_smul_right ..).symm)) _ _ (zero_add _)
+    (fun i h ϑ x y ↦ by
+      refine (e ϑ i h x y.1).trans ?_
+      simp only [LinearMap.smul_apply, Submodule.coe_smul, inner_smul_right] <;> rfl) _ _ (zero_add _)
   refine D.stdLevelIndex_lastResLevel_eq.elim fun γ ⟨l, H⟩ ↦
     ⟨_, k.mul (.of_norm_sq_eq_mul_card_zpow (c := fun ϑ ↦ (∏ i : Fin D.m, C i /
     A i.succ) * Nat.card (WeylIndex (D.Y D.m) D.columnsY) * γ * Nat.card (D.𝔪 ϑ 0).ResRing ^ l) 0 _

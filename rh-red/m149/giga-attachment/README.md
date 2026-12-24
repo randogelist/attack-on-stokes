@@ -2,7 +2,7 @@
 
 Source pin: `randogelist/attack-on-stokes` main at `56ef673d06b024a7a65477e09eb1261dc0efdf13` (source inspected 24 December 2026 UTC).
 
-**Status: source-derived PreLean, not Lean PASS.** This packet contains new proof source with no `sorry`, `admit`, or newly declared axioms. The new modules have not undergone elaboration, compilation or an axiom audit. Native execution is governed by the repository worker assignment contract.
+**Status: E01 native module pass at r1; combined target not yet PASS.** This packet contains new proof source with no `sorry`, `admit`, or newly declared axioms. The r1 native build checked the arithmetic attachment and rebuilt the original M149 conclusion. The new envelope and combined conclusion remain unverified. Native execution is governed by the repository worker assignment contract.
 
 ## E01 — literal blank tape to arithmetic GIGA
 
@@ -58,3 +58,12 @@ Source references (all in the pinned repository):
 - `urh-giga-prelean/PRELEAN_PASS19_ALL_PRIME_QUOTIENTS.md`
 
 Next exact target: authenticate the independently specified analytic A0 and Zplus by `PrescribedFactorBounds`. If they are defined to be the constructed paired-envelope factors in this packet, this gate is satisfied by the construction; if they are otherwise specified, prove their actual factorization and norms instead of silently redefining them.
+
+## Native r1 evidence and repair
+
+Source `43f63d85c3b802526ad85d2856520824eaf67e76`, request `m149-giga-attachment-43f63d8-e03-r1`, Leaner-03, [run 51472089547, job 159063652833](https://github.com/randogelist/test/actions/runs/51472089547/job/159063652833), attempt 1.
+
+- `M149GIGAArithmetic` built successfully. Both `comparisons_eq` and `blank_iff_allGIGA` report exactly `propext`, `Classical.choice`, and `Quot.sound`.
+- The historical standalone `Conclusion` rebuilt successfully with its reported native finite-evaluation trust axiom. No change to those files.
+- The requested combined target exited 1 in three upstream GIGA E01 modules: `Short` (generic submodule typeclass elaboration), `Triangle` and `Lift` (implicit scalar action/coercion elaboration). The envelope and combined attachment were not compiled.
+- R2 prepares proof-body-only changes using the concrete restricted-scalar index construction and explicit pointwise scalar equalities. No theorem statements, scalar choices or bounds are weakened. The r2 native result must be checked independently.

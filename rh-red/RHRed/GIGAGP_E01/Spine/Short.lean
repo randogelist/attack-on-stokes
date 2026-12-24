@@ -55,13 +55,25 @@ lemma Data.gp_short_index_at {q : ℚ}
   intro t n y hy
   refine ⟨D.gp_index_sum_le (#t), ?_⟩
   intro l hl ι ϑ c
-  exact GPArithmetic.gp_index_matrix
-    (O := embValRing) (K := ℂ) (p := (l : embValRing)) (M := D.integralColumns)
-    (bound := ⌊D.allowedLoss l * finrank ℂ D.Column⌋₊)
-    D.ramifiedColumns.subtype ((q : ℂ) • D.projectedPoincare)
-    (D.Θ ϑ) (integralForms ι)
-    (D.gp_lattice_at (q := q) (l := l) (ι := ι) ϑ c (v l))
-    (A := D.integralRamified) (fun _ hx ↦ hx l) t y hy
-    (fun d ↦ exp (-D.gpIndex (#t) l) ≤ ‖ιₚ d‖)
-    (gp_index_norm_of_dvd (l := l) (ι := ι) (D.gpIndexPower (#t) l))
+  -- Use the concrete restricted-scalar maps, as in Data.short_forms.
+  -- This avoids inferring generic additive/module instances through the
+  -- SubmoduleElem coercion when invoking gp_index_matrix.
+  obtain ⟨r, hr, N, hN, hp⟩ :=
+    D.gp_lattice_at (q := q) (l := l) (ι := ι) ϑ c (v l)
+  obtain ⟨u, hu, hU⟩ := IndexDvd.sup
+    (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing))
+    (f := ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing))
+    (fun s ↦ hN.comap (D.ramifiedColumns.subtype.restrictScalars _) le_rfl
+      (fun φ _ hφ ↦ hp s φ hφ)) t _ y
+    (fun k ↦ subset_span (.inl (Set.image2_subset_left
+      (by exact fun _ ↦ (· l)) (hy k))))
+  rw [← pow_mul] at hu
+  have hrt : r * #t ≤ D.gpIndexPower (#t) l := by
+    unfold Data.gpIndexPower
+    exact (Nat.mul_le_mul_right (#t) hr).trans_eq (Nat.mul_comm _ _)
+  have hd : u.det ∣ (l : embValRing) ^ D.gpIndexPower (#t) l :=
+    hu.trans ⟨(l : embValRing) ^ (D.gpIndexPower (#t) l - r * #t),
+      by rw [← pow_add, Nat.add_sub_of_le hrt]⟩
+  exact ⟨u, gp_index_norm_of_dvd (l := l) (ι := ι)
+    (D.gpIndexPower (#t) l) u.det hd, hU⟩
 end
