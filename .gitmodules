@@ -4,3 +4,7 @@
 [submodule "LeanCutout/NavierStokesAndEulerFull"]
 	path = LeanCutout/NavierStokesAndEulerFull
 	url = https://github.com/openai/NavierStokesAndEuler.git
+[submodule "Ising-matching/ISING_CRITICALITY"]
+	path = Ising-matching/ISING_CRITICALITY
+	url = https://github.com/randogelist/ISING_CRITICALITY.git
+	branch = main
