@@ -10,9 +10,11 @@ def openGraph (R : ℕ) (A : Finset (BondVertex R × BondVertex R)) :
     SimpleGraph (BondVertex R) where
   Adj x y := x ≠ y ∧ ((x,y) ∈ A ∨ (y,x) ∈ A)
   symm := by
+    constructor
     intro x y h
     exact ⟨Ne.symm h.1, h.2.symm⟩
   loopless := by
+    constructor
     intro x h
     exact h.1 rfl
 def boundaryConnected (R : ℕ) (A : Finset (BondVertex R × BondVertex R)) : Prop :=
@@ -42,7 +44,7 @@ theorem BOND_OBSERVABLE_NONNEG (R : ℕ) (p : ℝ) (hp : p ∈ Set.Icc 0 1) :
 theorem BOND_OBSERVABLE_CONTINUOUS (R : ℕ) : Continuous (bondW R) := by
   classical
   unfold bondW
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro A hA
   split_ifs
   · exact (continuous_id.pow _).mul ((continuous_const.sub continuous_id).pow _)
