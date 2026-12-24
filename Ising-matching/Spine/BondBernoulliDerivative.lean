@@ -277,3 +277,43 @@ theorem PC31_GP_UNIFORM_EXTRACTION (R : ℕ)
   exact mul_le_mul_of_nonneg_left (hc K hK) hn
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+noncomputable def pc31CenterClusters (R : ℕ) : Finset (Set (BondVertex R)) := by
+  classical
+  exact Finset.univ.filter (fun K => IsingCriticality.boxCenter 3 R ∈ K)
+
+theorem PC31_CENTER_CLUSTER_MARGINAL (R : ℕ) (p : ℝ) :
+    (∑ K ∈ pc31CenterClusters R, bernoulliExpectation (bondEdges R)
+      (pc31ClusterIndicator R K) p) = 1 - bondW R p := by
+  classical
+  rw [← PC31_EXPECTATION_SUM, BOND_EXPECTATION_IDENTITY,
+    ← PC31_EXPECTATION_ONE (bondEdges R) p, ← PC31_EXPECTATION_SUB]
+  apply PC31_EXPECTATION_CONGR
+  intro A hA
+  have hh := PC31_CLUSTER_EXCLUSIVE_SUM R A (pc31CenterClusters R) (fun _ => 1)
+  simp only [mul_one] at hh
+  rw [hh]
+  have hm : pc31BoundaryCluster R A ∈ pc31CenterClusters R ↔
+      ¬ boundaryConnected R A := by
+    simp [pc31CenterClusters, PC31_CENTER_CLUSTER_IFF]
+  by_cases h : boundaryConnected R A
+  · have hn : pc31BoundaryCluster R A ∉ pc31CenterClusters R := fun he => hm.mp he h
+    simp [hn, bondIndicator, h]
+  · have he := hm.mpr h
+    simp [he, bondIndicator, h]
+
+theorem PC31_GP_CENTER_FLUX (R : ℕ) (p c : ℝ)
+    (hp : p ∈ Set.Icc 0 1)
+    (hc : ∀ K ∈ pc31CenterClusters R, c ≤ pc31FiniteFlux R K p) :
+    c * (1 - bondW R p) ≤ p * (1-p) * deriv (bondW R) p := by
+  classical
+  apply PC31_GP_UNIFORM_EXTRACTION R (pc31CenterClusters R) p c hp
+  · intro K hK
+    exact (Finset.mem_filter.mp hK).2
+  · exact hc
+  · exact PC31_CENTER_CLUSTER_MARGINAL R p
+
+end IsingMatching
