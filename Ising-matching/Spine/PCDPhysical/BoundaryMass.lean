@@ -1,0 +1,89 @@
+import Spine.PCDPhysical.RestrictionLaw
+import Spine.PCDPhysical.LatticeTransport
+
+/-! S04: exact finite event sum and the two explicit coordinate-transport
+obligations. The probability sum itself is no longer an open input. -/
+namespace IsingMatching.PC31Physical
+open Set MeasureTheory ProbabilityTheory
+open scoped ENNReal BigOperators
+
+noncomputable def connectedPatterns (R : ℕ) : Finset (Finset (BondVertex R × BondVertex R)) := by
+  classical
+  exact (bondEdges R).powerset.filter (boundaryConnected R)
+
+noncomputable def localConnectedEvent (R : ℕ) : Set (Set (BondVertex R × BondVertex R)) :=
+  ⋃ A ∈ connectedPatterns R, {(A : Set (BondVertex R × BondVertex R))}
+
+theorem PCD_LOCAL_CONNECTED_EVENT_MEASURABLE (R : ℕ) :
+    MeasurableSet (localConnectedEvent R) := by
+  classical
+  unfold localConnectedEvent
+  exact MeasurableSet.biUnion_finset (fun A _ => measurableSet_singleton _)
+
+theorem PCD_LOCAL_BOUNDARY_MASS (R : ℕ) (p : Set.Icc (0 : ℝ) 1) :
+    (setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p).real
+      (localConnectedEvent R) = bondW R (p : ℝ) := by
+  classical
+  unfold localConnectedEvent
+  rw [PCD_FINITE_SET_EVENT_SUM p (bondEdges R) (connectedPatterns R)]
+  · unfold connectedPatterns bondW
+    rw [Finset.sum_filter]
+    rfl
+  · intro A hA
+    exact Finset.mem_powerset.mp ((Finset.mem_filter.mp (show A ∈
+      (bondEdges R).powerset.filter (boundaryConnected R) from hA)).1)
+
+noncomputable def localRestriction (R : ℕ) (ω : Configuration) :
+    Set (BondVertex R × BondVertex R) :=
+  {e | ∃ h : e ∈ bondEdges R, boxBondEmbedding R ⟨e,h⟩ ∈ ω}
+
+theorem PCD_LOCAL_RESTRICTION_MEASURABLE (R : ℕ) :
+    Measurable (localRestriction R) := by
+  classical
+  let F : Configuration → (BondVertex R × BondVertex R → Prop) :=
+    fun ω e => ∃ h : e ∈ bondEdges R, boxBondEmbedding R ⟨e,h⟩ ∈ ω
+  have hf : Measurable F := by
+    apply measurable_pi_lambda
+    intro e
+    by_cases he : e ∈ bondEdges R
+    · have hh : (fun ω => F ω e) =
+          fun ω => boxBondEmbedding R ⟨e,he⟩ ∈ ω := by
+        funext ω
+        apply propext
+        simp [F, he]
+      rw [hh]
+      exact (measurable_pi_apply (boxBondEmbedding R ⟨e,he⟩)).comp
+        MeasurableEquiv.setOfPred.symm.measurable
+    · have hh : (fun ω => F ω e) = (fun _ : Configuration => False) := by
+        funext ω
+        apply propext
+        simp [F, he]
+      rw [hh]
+      exact measurable_const
+  exact MeasurableEquiv.setOfPred.measurable.comp hf
+
+/-- Exact finite open-edge-set restriction is the remaining transport task:
+pushforward onto the actual finite edge set, including absence outside it. -/
+def LocalRestrictionLaw (R : ℕ) (p : Set.Icc (0 : ℝ) 1) : Prop :=
+  (bondLaw p).map (localRestriction R) =
+    setBernoulli (bondEdges R : Set (BondVertex R × BondVertex R)) p
+
+/-- This is pointwise graph/path correspondence, rather than a statement
+about masses. The finite event is defined independently from oneArm. -/
+def LocalEventTransport (R : ℕ) : Prop :=
+  oneArm R = localRestriction R ⁻¹' localConnectedEvent R
+
+theorem PCD_BOUNDARY_CYLINDER_SUM (R : ℕ) (p : Set.Icc (0 : ℝ) 1)
+    (hm : Measurable (localRestriction R))
+    (hlaw : LocalRestrictionLaw R p) (hgraph : LocalEventTransport R) :
+    (bondLaw p).real (oneArm R) = bondW R (p : ℝ) := by
+  calc
+    _ = (bondLaw p).real (localRestriction R ⁻¹' localConnectedEvent R) := by
+      rw [hgraph]
+    _ = ((bondLaw p).map (localRestriction R)).real (localConnectedEvent R) :=
+      (map_measureReal_apply hm (PCD_LOCAL_CONNECTED_EVENT_MEASURABLE R)).symm
+    _ = _ := by
+      rw [hlaw]
+      exact PCD_LOCAL_BOUNDARY_MASS R p
+
+end IsingMatching.PC31Physical
