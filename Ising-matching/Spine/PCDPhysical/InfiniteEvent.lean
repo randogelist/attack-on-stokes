@@ -16,11 +16,8 @@ theorem PCD_ZERO_IN_CUBE (R : ℕ) : (0 : Vertex) ∈ cube R := by
   omega
 
 theorem PCD_CUBE_FINITE (R : ℕ) : (cube R).Finite := by
-  have he : cube R = Set.Icc (fun _ : Fin 3 => -(R : ℤ)) (fun _ : Fin 3 => (R : ℤ)) := by
-    ext x
-    simp [cube, Pi.le_def, forall_and]
-  rw [he]
-  exact Set.finite_Icc _ _
+  letI : Finite (cube R) := Finite.of_equiv (BondVertex R) (boxVertexEquiv R)
+  exact Set.toFinite _
 
 /-- With both endpoints inside D, retain the original relation. -/
 def Inside {V : Type*} (D : Set V) (r : V → V → Prop) (x y : V) : Prop :=
@@ -62,20 +59,20 @@ theorem PCD_EXIT_HITS_BOUNDARY (R : ℕ) (ω : Configuration) {x y : Vertex}
   rcases hxy with ⟨k, rfl, hk⟩ | ⟨k,hk,hopen⟩
   · by_cases hki : k = i
     · subst k
-      simp only [step, if_pos rfl] at hi
+      simp [step] at hi
       refine ⟨i,Or.inr ?_⟩
       omega
     · simp [step, hki] at hi
-      exact False.elim (hi hxi)
+      omega
   · subst x
     by_cases hki : k = i
     · subst k
-      simp only [step, if_pos rfl] at hxi
+      simp [step] at hxi
       refine ⟨i,Or.inl ?_⟩
-      simp only [step, if_pos rfl]
+      simp [step]
       omega
     · simp [step, hki] at hxi
-      exact False.elim (hi hxi)
+      omega
 
 theorem PCD_ONE_ARM_OF_OUTSIDE (R : ℕ) (ω : Configuration) {x : Vertex}
     (h : Connected ω (0 : Vertex) x) (hx : x ∉ cube R) :
@@ -117,7 +114,10 @@ theorem PCD_FINITE_VERTEX_BOUND (A : Set Vertex) (hA : A.Finite) :
   refine ⟨M+1, ?_⟩
   intro x hx i
   have hmem : (x,i) ∈ T := Finset.mem_product.mpr ⟨hA.mem_toFinset.mpr hx,Finset.mem_univ _⟩
-  have hb : Int.natAbs (x i) ≤ M := Finset.le_sup hmem
+  have hb : Int.natAbs (x i) ≤ M := by
+    change (fun xi : Vertex × Fin 3 => Int.natAbs (xi.1 xi.2)) (x,i) ≤
+      T.sup (fun xi : Vertex × Fin 3 => Int.natAbs (xi.1 xi.2))
+    exact Finset.le_sup hmem
   have hcast : ((x i).natAbs : ℤ) ≤ (M : ℤ) := by exact_mod_cast hb
   have hu : x i ≤ ((x i).natAbs : ℤ) := Int.le_natAbs
   have hl : -x i ≤ ((x i).natAbs : ℤ) := by
