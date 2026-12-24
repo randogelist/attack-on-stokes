@@ -166,4 +166,11 @@ noncomputable def PC31_BOND_IMAGE_EQUIV (R : ℕ) :
         obtain ⟨a, _, ha⟩ := Finset.mem_map.mp hb
         exact ⟨a, Subtype.ext ha⟩)
 
+theorem PC31_STEP_DIRECTION_INJECTIVE (x : Vertex) :
+    Function.Injective (step x) := by
+  intro i j h
+  by_contra hij
+  have he := congrFun h i
+  simp [step, hij, Ne.symm hij] at he
+
 end IsingMatching.PC31Physical
