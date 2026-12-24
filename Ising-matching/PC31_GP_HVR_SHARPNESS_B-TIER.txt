@@ -1,0 +1,246 @@
+PC31_GP_HVR_SHARPNESS — B-TIER PREINDEX
+Branch: main (last confirmed); 2026-12-24
+Goal: Tendsto selectedBondRoot atTop (nhds physical cubic bond pc).
+Scope: q=1,d=3; diagonal W_(n+1)(r_n)=1/(n+2). No numerical or Siegel-G requirement.
+Evidence: prior native build receipts, not fresh audit. No CX assumptions authorized for final target.
+
+AX DONORS (namespace IsingMatching unless stated)
+AX01 Spine.BondConcreteFK: BondVertex, bondEdges, openGraph, boundaryConnected, bondW, BOND_OBSERVABLE_NONNEG, BOND_OBSERVABLE_CONTINUOUS, BOND_ACTIVITY_COORDINATE.
+AX02 Spine.BondPivotal: FINITE_PIVOTAL_EXISTS, BOND_PIVOTAL_EXISTS, BOND_OPEN_GRAPH_MONO, BOND_CONNECTIVITY_MONO, bondIndicator, bondEdgeDifference, BOND_EDGE_DIFFERENCE_NONNEG, BOND_PIVOTAL_DIFFERENCE.
+AX03 Spine.BondExpectation: bernoulliExpectation, BERNOULLI_EXPECTATION_EMPTY, BERNOULLI_EXPECTATION_MONO, BERNOULLI_EXPECTATION_STRICT, BOND_EXPECTATION_IDENTITY.
+AX04 Spine.BondDeletion: BERNOULLI_EXPECTATION_INSERT.
+AX05 Spine.BondBernoulliDerivative: BERNOULLI_HAS_DERIV_NONNEG, BOND_INDICATOR_MONOTONE, BOND_DERIVATIVE_POS.
+AX06 Spine.BondRationalPolynomial: bondCPolynomial, bondZPolynomial, bondFPolynomial, BOND_C_POLYNOMIAL_EVAL, BOND_Z_POLYNOMIAL_EVAL, BOND_F_POLYNOMIAL_EVAL, BOND_RATIONAL_POLYNOMIAL_ROOT.
+AX07 Spine.BondSimpleRoot: BOND_W_DIFFERENTIABLE_AT, BOND_SELECTED_SIMPLE_ROOT.
+AX08 Spine.BondAlgebraicRealization: BOND_FULL_CONNECTED, BOND_ONE, BOND_INTERIOR_ROOT, selectedBondRoot, selectedBondRoot_mem, selectedBondRoot_spec.
+AX09 Spine.BondSelectedConvergence: BERNOULLI_PARAMETER_MONOTONE, BOND_FINITE_MONOTONE, BOND_SELECTED_ROOT_CONVERGENCE. Native exit 0, source 874006dfc02d5d0887efd6ed217e5cf40d968be3, run 51632007507 job 159593474915. Last theorem conditional on theta monotonicity, normalization, interiority, decay and domination.
+AX10 IsingCriticality.Identification: crossingRoots_tendsto, finiteRoots_tendsto_pcInf, theta_positive_above_pcInf, quadratic_bound_eventually_below, positive_bound_eventually_above. Submodule last inspected ba79cd935b51c0025c06fd683ff482b6a984bb25.
+AX11 Spine.OrderedRootCapstone: ORDERED_ROOT_IDENTIFICATION (conditional; not a replacement for diagonal target).
+Historical donors: GP finite flux, HVR gluing, SUB/SUPER, archived PCD-source/PCD_INTEGER_FK_FOUR_FILES_v0_3_0_RUNNER_FIX3/PCD/PCIdentification.lean. Historical derivations are not verified imports. Graph-Laplacian and Siegel-G optional only.
+
+DEFINITIONS
+T_S(x,y;p): Bernoulli probability of connection restricted to induced finite region S.
+phi_p(S): p times sum of T_S(0,x;p) over oriented exiting nearest-neighbor edges (x,y), x in S, y outside S.
+Theta(p): inf_n bondW(n+1,p); p_*: inf {p in [0,1] : Theta(p)>0}.
+p_flux: sup {p in [0,1] : exists finite S containing 0 with phi_p(S)<1}.
+
+ACTIVE WX (all proposed names, not existing Lean declarations)
+WX01 PC31_RESTRICTED_CONNECTIVITY | AX01,02 | Define induced region and two-point indicator; prove embedding and monotonicity. Gap: lattice translations and finite region geometry.
+WX02 PC31_CONNECTIVITY_POLYNOMIAL | WX01 AX03,06 | Sum rational monomials over connecting configurations; normalize by (1+v)^|E|. Gap: generic evaluation transport.
+BX03 PC31_BERNOULLI_FACTORIZATION | AX03,04 | Factor expectations on disjoint edge sets via insertion induction. Gap: split configuration bijection. Not BK.
+BX04 PC31_RUSSO_EXACT | AX02,03,04,05 | derivative B_S(f,p)=sum_e B_(S\e)(f(insert e A)-f(A),p). Induct using deletion formula and product rule; regroup erase sums. Gap: complete finite sum induction.
+WX05 PC31_BOUNDARY_FLUX | WX01,02 | Define phi with each exiting edge counted once; prove nonnegative and polynomial. Gap: edge enumeration.
+WX06 PC31_FLUX_MONOTONE | WX05 AX09 | Product of nonnegative increasing factors. Gap: restricted indicator monotonicity assembly.
+WX07 PC31_HVR_CONNECTIVITY_GLUING | WX01,03 | First-exit path decomposition with disjoint occurrence or exploration proof. Gap: BK or equivalent valid inequality; disjoint-edge factorization alone insufficient.
+WX08 PC31_SUBCRITICAL_CONTRACTION | WX05,07 | W_R <= phi_p(S) W_(R-L) for suitable L bounding exit vertices. Gap: translated geometry and union bound.
+WX09 PC31_SUBCRITICAL_DECAY | WX08 | Iterate contraction for phi<1; derive (n+2)W_(n+1)->0. Gap: uniform radius indexing and geometric decay.
+WX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION | WX01,03 | Partition by vertices not connected to boundary; internal edges independent of event specifying that set. Gap: exact finite event measurability and partition.
+WX11 PC31_SHARPNESS_DIFFERENTIAL | WX04,05,10 | W'_R >= (1-W_R)/(p(1-p)) * inf_{0 in S subset interior} phi_p(S), 0<p<1. Gap: closed pivotal counting and conditional factorization.
+WX12 PC31_SUPERCRITICAL_POSITIVITY | WX11 | Above p_flux every eligible flux >=1; integrate differential inequality from intermediate parameter, uniform positive lower bound. Gap: integration and endpoint handling.
+WX13 PC31_FLUX_THRESHOLD_EQ | WX06,09,12,14 | Below p_flux use monotonicity and supremum to find witness; above use positivity; conclude p_flux=p_*. Gap: bounded sets and endpoint cases.
+BX14 PC31_BOX_INF_PROPERTIES | AX01,08,09 | Theta nonnegative, monotone, endpoints 0 and 1, dominated by each box. Closed on paper in revision below; no measure identification yet.
+WX15 PC31_INFINITE_BERNOULLI | AX01 | Construct product probability on countable undirected Z^3 edges. Gap: actual native Mathlib API and marginal proof.
+WX16 PC31_FINITE_EVENT_IDENTIFICATION | WX01,15 | Translate box edges to lattice; cylinder event probability equals bondW; events nested. Gap: graph equivalence and marginal transport.
+WX17 PC31_PHYSICAL_THETA_EQ | WX14,16 | Intersection of nested one-arm events equals infinite cluster event by local finiteness; continuity from above. Gap: measure and graph proof; external endpoint identity must be checked, not assumed.
+WX18 PC31_CROSSING_CONVERGENCE | WX09,13,14 AX09,10 | Eventual subcritical crossing from decay, supercritical from positive Theta; adapt receiver to pc in [0,1] (endpoint cases one-sided). Gap: formal assembly and generalized receiver.
+WX19 PC31_UNCONDITIONAL_ATTACHMENT | WX17,18 | Rewrite limit to independently defined physical threshold; match zero-set supremum if needed. Gap: actual remote endpoint signature/identity, final native verification.
+
+BATCH ORDER
+I: WX01,02,03,04,05,06,14. II: WX07,08,09 and WX10,11,12 then WX13. III parallel: WX15,16,17. IV: WX18,19.
+Suggested modules: PC31/Spine/{RestrictedConnectivity,ConnectivityPolynomial,BernoulliFactorization,RussoExact,BoundaryFlux,HVRGluing,Subcritical,BoundaryCluster,Supercritical,BoxInf,Sharpness,InfiniteBernoulli,PhysicalIdentification,Convergence}.lean; PC31/main.lean.
+CORRECTION: univariate Russo induction avoids multivariate calculus; do not assume independence of disjoint occurrence. Physical identification and sharpness can proceed independently. Optional susceptibility route needs finite subcritical susceptibility plus cluster-size integrability; not an extra mandatory WX.
+No BX promotions. No source publication, new CI, local Lean, or fresh workflow pin validation. Current remote endpoint identity not established. Prior native exit zero is not final certification.
+
+REVISED SPINE — HARD MODULE REUSE / PROOF CONTRACTS
+WX04 induction detail: write B_insert=(1-p)B_f+pB_g, g(A)=f(insert e A). Differentiate to obtain B_g-B_f+(1-p)B_f'+pB_g'. First difference is the e contribution. For each a in S, deletion-contraction on e in the erased edge set combines the two derivative contributions. Requires erase/insert commutation for a != e and linearity of expectation. No monotonicity needed for exact identity.
+WX07 alternative to BK: explore the origin cluster within S. Conditional on the explored cluster C, edges from C to S\C are closed, while exiting edges and unexamined edges outside C retain independent Bernoulli laws. Any connection to a distant boundary has a last exit from C; bound the remaining path by unrestricted translated one-arm probability. Must formalize exploration conditioning and ensure exit edge is not reused. This is a candidate proof route, not a closed endpoint.
+WX10/11: partition by S = vertices not connected to the outer boundary. The event specifying S depends only on edges not internal to S; crossing edges are closed and outside vertices connect to boundary outside S. For each exiting edge, internal origin-to-tail connection then implies closed pivotality. Sum over S containing origin and use independence of internal edges. Russo plus P(closed pivotal)=(1-p)P(pivotal) gives the displayed differential inequality. Verify finite partition and edge geometry before closure.
+WX12: for p_flux<a<b<1, flux inf >=1, hence W' >= 1-W (since p(1-p)<=1). Integrating gives W_R(b)>=1-exp(-(b-a)), uniformly in R, using W_R(a)>=0. Can use monotonicity of exp(p)*(1-W_R(p)) instead of integration library. Native mean-value API compatibility remains to be checked.
+WX14/18: use canonical box infimum and one-sided endpoint cases to avoid separate pc interiority theorem. WX19 must still match independent physical endpoint, not define it to be the desired limit.
+IMPORT POLICY: first batch imports BondDeletion, BondBernoulliDerivative, BondRationalPolynomial and BondSelectedConvergence; reuse graph and root modules transitively. Historical HVR and GP names are mathematical donors only. No invented declarations are presented as existing.
+No status changes from prior index: derivation sketches are not complete on-paper closures.
+Historical count before revision: 19
+
+REVISION — CANONICAL INFIMUM BRIDGE AND HARD-DONOR IMPORT CUT
+BX14 PC31_BOX_INF_PROPERTIES (on-paper closed; native verification pending).
+Define thetaBox(p) = inf_n bondW(n+1,p). For p in [0,1], AX01 gives every term >=0, so the nonempty range is bounded below by 0. Hence 0 <= thetaBox(p) and thetaBox(p) <= bondW(n+1,p) for every n. For a<=b in [0,1], AX09 gives bondW(n+1,a)<=bondW(n+1,b). Thus thetaBox(a)<=bondW(n+1,b) for every n; taking the infimum gives thetaBox(a)<=thetaBox(b). AX08 and BondNormalization.BOND_ZERO give constant sequences 1 and 0 at the endpoints respectively, so their infima are 1 and 0. The positive parameter set contains 1 and is bounded below by 0, so its infimum p_* lies in [0,1]. This proves every stated WX14 property without a physical measure assumption.
+Proposed Lean declaration (signature only, not compiled):
+  theorem PC31_BOX_INF_PROPERTIES :
+    MonotoneOn thetaBox (Set.Icc 0 1) ∧
+    thetaBox 0 = 0 ∧ thetaBox 1 = 1 ∧
+    (∀ p ∈ Set.Icc 0 1, 0 ≤ thetaBox p) ∧
+    (∀ n p, p ∈ Set.Icc 0 1 → thetaBox p ≤ bondW (n+1) p) ∧
+    IsingCriticality.pcInf thetaBox ∈ Set.Icc 0 1
+Lean route: le_ciInf, ciInf_le, ciInf_mono, simp for constant infima, le_csInf, csInf_le. Exact native API not checked.
+
+CORRECTION — sharpen SUB exploration contract (WX07 remains open):
+For finite S containing 0, condition on C, the origin component in the induced graph on S. The event C=K is determined by edges internal to K and edges between K and S\K. It imposes no conditions on edges with both endpoints outside K or edges from K to outside S. A simple path to the distant boundary has a last vertex x in K, followed by y outside S (edges from K to S\K are closed). Its suffix avoids K. Conditional on C=K, the edge xy and the suffix event use disjoint unconditioned edge sets. Bound the suffix by the unrestricted translated one-arm probability at radius R-L, where L bounds the norm of every exit vertex y. Sum over exits and K; the coefficient becomes p sum_{(x,y) exiting S} P(x in C)=phi_p(S). This avoids assuming independence of arbitrary disjoint-occurrence events. Formal geometry and finite conditioning are still outstanding; no WX07 or WX08 promotion.
+
+IMPORT CUT: make BoxInf a parallel leaf importing BondSelectedConvergence and BondNormalization. Exact Russo should import BondBernoulliDerivative and BondDeletion; no inverse-germ or Siegel-G development is required. BoundaryCluster and HVRGluing should share the finite conditioning lemma from BernoulliFactorization. RationalPolynomial remains a donor for exact flux coefficients, not a prerequisite for measure continuity. Preserve existing source imports until a separately authorized refactor.
+BATCH I UPDATE: WX01–06 plus BX14 (native check only). WX13, WX17, WX18 consume BX14. No new remote requests or workflow pin adoption. Existing remote endpoint signature still unresolved.
+Historical WX count before latest revision: 18
+
+REVISION — EXACT FINITE PRODUCT AND RUSSO BRIDGES
+Status overrides: BX03 and BX04 on-paper closed; native verification pending. Earlier gap descriptions for these two entries are superseded by the proofs below. No other WX promotion.
+
+BX03 PC31_BERNOULLI_FACTORIZATION
+Let U,V be disjoint finite edge sets, p real, and w_U(A)=p^|A|(1-p)^(|U|-|A|) for A subset U. The map A -> (A intersect U,A intersect V) from subsets of U union V to pairs of subsets is bijective, inverse (B,C)->B union C: disjointness and A subset U union V prove both inverse identities. Cardinality additivity gives w_(U union V)(B union C)=w_U(B)w_V(C), including p=0,1 by natural exponent addition. Consequently for arbitrary real functions f,g on configurations,
+ B_(U union V)(A -> f(A intersect U)*g(A intersect V),p)=B_U(f,p)*B_V(g,p).
+Proof: reindex by the bijection, substitute the weight identity, and distribute the two finite sums. Taking g=1 uses normalization B_V(1,p)=1, proved by induction on V using AX04: empty value 1, insertion gives (1-p)*1+p*1=1. Thus marginal restriction and independence of events on disjoint fixed edge sets follow, including zero-probability events without division. This does not establish BK or arbitrary exploration independence.
+Proposed Lean endpoint (signature only):
+ theorem PC31_BERNOULLI_FACTORIZATION {E : Type*} [DecidableEq E]
+   (U V : Finset E) (h : Disjoint U V) (f g : Finset E -> Real) (p : Real) :
+   bernoulliExpectation (U union V) (fun A => f (A intersect U) * g (A intersect V)) p =
+   bernoulliExpectation U f p * bernoulliExpectation V g p
+Notation union/intersect above is pseudocode for Finset operations. Import BondDeletion. Suggested implementation: finite sum bijection or induction on U using AX04; no new measure library.
+
+BX04 PC31_RUSSO_EXACT
+For finite S and arbitrary real f, put D_e f(A)=f(insert e A)-f(A). Claim HasDerivAt (B_S f) (sum_{e in S} B_(S erase e)(D_e f,p)) p for every real p. Base S empty: B_empty f is constant by AX03; empty sum zero. Inductive step S=insert a T, a notin T. Put g(A)=f(insert a A). AX04 gives B_S f=(1-p)B_T f+pB_T g as functions. Product and sum rules with induction give derivative B_T g-B_T f+(1-p)sum_{e in T} B_(T erase e)(D_e f,p)+p sum_{e in T} B_(T erase e)(D_e g,p). Linearity of B follows termwise by distributing the finite sum, so first difference is B_T(D_a f,p). For each e in T, e != a; S erase e=insert a (T erase e), a notin T erase e. Insert commutation gives D_e g(A)=D_e f(insert a A). Apply AX04 to D_e f on S erase e to combine the two weighted terms for e into B_(S erase e)(D_e f,p). Distribute scalar multiplication over the finite sums and use sum_insert. The a term is exactly the missing summand because S erase a=T. This proves the claimed derivative identity for all p, with no monotonicity assumption. For an increasing indicator, D_e is the indicator of pivotality on the erased-edge configurations, so the usual Russo sum follows. BX03 gives marginal transport if pivotality is viewed on the full edge set.
+Proposed Lean endpoint (signature only):
+ theorem PC31_RUSSO_EXACT {E : Type*} [DecidableEq E]
+   (S : Finset E) (f : Finset E -> Real) (p : Real) :
+   HasDerivAt (bernoulliExpectation S f)
+     (sum e in S, bernoulliExpectation (S.erase e)
+       (fun A => f (insert e A) - f A) p) p
+Use actual Lean sum notation in implementation. Import BondBernoulliDerivative and BondDeletion. Native API compatibility not yet tested.
+
+READJUSTED SPINE: shared BX03 product algebra feeds WX07 and WX10; BX04 exact derivative feeds WX11. BX14 canonical infimum feeds WX13, WX17, WX18. Keep rational polynomial donor for WX02/05; do not require Siegel-G, graph-Laplacian or historical HVR code as formal imports without exact declarations. Next hard batch: WX01, WX05, WX10, WX11; native verification of BX03/04/14 when authorized. No source publication, new CI, local Lean execution or fresh provider pin validation. Remote physical endpoint signature remains unresolved.
+Remaining WX endpoints: 16
+
+REVISION — SCALAR SHARPNESS AND CONVERGENCE CUT (2026-12-24)
+Reconciliation: the actual incoming TXT ended at 16 WX, not the conversational 14. Restore the two missing scalar proofs below, then close two further assembly bridges. Status is on-paper only; explicit upstream premises are not discharged by these proofs.
+BX09 PC31_SUBCRITICAL_DECAY (depends WX08). Fix p and integer L>=1, 0<=c<1. Assume 0<=W_R<=1 for R>=1 and W_R<=c W_(R-L) for R>L. Induction on R gives W_R<=c^floor((R-1)/L): base R<=L has exponent zero; step uses floor((R-L-1)/L)+1=floor((R-1)/L). If c=0, W_R=0 for R>L. Otherwise put k=floor((R-1)/L); R+1<=L(k+1)+1, and k tends to infinity. The sequence (k+1)c^k tends to zero: its consecutive ratio c(k+2)/(k+1) is eventually <=(1+c)/2<1, so a geometric majorant applies. Squeeze gives (R+1)W_R ->0. Lean target: Tendsto (fun n => ((n:Real)+2)*bondW (n+1) p) atTop (nhds 0), under contraction and bounds. Bounds follow from finite monotonicity and endpoint normalization. Import BondSelectedConvergence; geometric limit API to inspect.
+BX12 PC31_SUPERCRITICAL_POSITIVITY (depends WX11). For p_flux<a<b<1, all eligible fluxes >=1 by definition of supremum. The differential inequality gives W'_R(t)>=1-W_R(t) on (a,b), since 0<=W_R<=1 and 0<t(1-t)<=1. H(t)=exp(t)(1-W_R(t)) has derivative exp(t)(1-W_R(t)-W'_R(t))<=0. Mean value theorem gives H(b)<=H(a)<=exp(a), hence W_R(b)>=1-exp(a-b)>0 uniformly in R. Taking infimum preserves this lower bound. Lean target: 1-Real.exp (a-b) <= thetaBox b, with explicit derivative premise and interval conditions. Import BondSimpleRoot, BoxInf; mean value API must be checked on worker.
+BX13 PC31_FLUX_THRESHOLD_EQ (depends WX06, BX09, BX12, BX14). Let F={p in [0,1] | exists finite S containing 0 with phi_p(S)<1}. F contains 0 (choose singleton origin, flux zero) and is bounded above by 1. Thus t=sSup F in [0,1]. For 0<p<t, there is q in F with p<q by supremum property. Flux monotonicity gives the same witness at p. BX09 implies W_R(p)->0 (nonnegative, bounded above by (R+1)W_R); hence thetaBox(p)=0 by domination and nonnegativity. At p=0 use BX14. Therefore every positive thetaBox parameter is >=t, giving t<=p_*. For t<b<1 choose a=(t+b)/2; BX12 gives thetaBox(b)>0, hence p_*<=b. If t<1 and p_*>t, choose b=(t+p_*)/2, contradiction. If t=1, p_*<=1 already. Thus p_*=t, including endpoint cases. Lean target: IsingCriticality.pcInf thetaBox = fluxThreshold, under explicit flux monotonicity, witness-decay and uniform supercritical premises. Import BoxInf, BoundaryFlux, Subcritical, Supercritical. No physical measure premise.
+BX18 PC31_CROSSING_CONVERGENCE (depends BX09, BX13, BX14, AX09). Write t=p_* in [0,1]. For any a<t: if a<0 then a<r_n always. Otherwise p=(a+t)/2 satisfies 0<p<t and p<1. BX13 and witness decay give (n+2)W_(n+1)(p)->0, eventually <1, so W_(n+1)(p)<1/(n+2). If r_n<=p, finite monotonicity and root equation contradict this inequality. Hence eventually a<r_n. For b>t: if b>1 then r_n<b always. Otherwise p=(t+b)/2 lies in (t,1), and thetaBox(p)>0 by monotonicity and positive-set infimum (AX10). Domination and AX10 positive_bound_eventually_above imply eventually W_(n+1)(p)>1/(n+2). If p<=r_n, finite monotonicity contradicts this inequality. Hence eventually r_n<b. tendsto_order proves convergence, also for t=0 or 1. Lean target: Tendsto selectedBondRoot atTop (nhds (IsingCriticality.pcInf thetaBox)), with explicit witness-decay and threshold equality premises. No strict interiority premise; no physical identification claimed.
+IMPORT CUT: BoxInf -> Sharpness -> Convergence; finite Russo and factorization feed SUB/SUPER in parallel. Do not import optional Siegel-G or historical HVR as if verified. WX19 remains open because independent physical endpoint signature and measure identification remain unresolved. BX status here means complete conditional bridge derivation, not proof of upstream premises or native verification.
+ACTIVE STATUS (authoritative; supersedes earlier index and counts):
+WX01 PC31_RESTRICTED_CONNECTIVITY
+WX02 PC31_CONNECTIVITY_POLYNOMIAL
+BX03 PC31_BERNOULLI_FACTORIZATION
+BX04 PC31_RUSSO_EXACT
+WX05 PC31_BOUNDARY_FLUX
+WX06 PC31_FLUX_MONOTONE
+WX07 PC31_HVR_CONNECTIVITY_GLUING
+WX08 PC31_SUBCRITICAL_CONTRACTION
+BX09 PC31_SUBCRITICAL_DECAY
+WX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION
+WX11 PC31_SHARPNESS_DIFFERENTIAL
+BX12 PC31_SUPERCRITICAL_POSITIVITY
+BX13 PC31_FLUX_THRESHOLD_EQ
+BX14 PC31_BOX_INF_PROPERTIES
+WX15 PC31_INFINITE_BERNOULLI
+WX16 PC31_FINITE_EVENT_IDENTIFICATION
+WX17 PC31_PHYSICAL_THETA_EQ
+BX18 PC31_CROSSING_CONVERGENCE
+WX19 PC31_UNCONDITIONAL_ATTACHMENT
+END ACTIVE STATUS
+No new source inspection, publication, CI, local Lean or workflow pin adoption in this revision.
+Remaining WX endpoints: 12
+
+REVISION — GENERIC FINITE GRAPH SUPER KERNEL AND POLYNOMIAL TRANSPORT
+Incoming authoritative registry has 12 WX, not the previously reported 10. Restore generic BX10/11 below; keep lattice specialization explicitly in WX01/05. Close generic polynomial evaluation BX02 and monotonicity BX06 as conditional bridges. No claim that proposed names already exist in Lean.
+
+BX02 PC31_CONNECTIVITY_POLYNOMIAL (depends WX01; AX03,06).
+For finite edge set E and a Boolean connectivity predicate I on its subsets, define K = sum_{A subset E, I(A)} X^|A| in Q[X]. Evaluation at real v commutes with finite sums and powers, hence K(v)=sum_A 1_I(A) v^|A|. For v>=0 put p=v/(1+v); 1-p=1/(1+v). Each configuration weight is v^|A|/(1+v)^|E|, because |A|<=|E| and the two denominator exponents add to |E|. Summing yields B_E(1_I,p)=K(v)/(1+v)^|E|. Denominator positive. This covers any restricted two-point predicate once WX01 defines it. At p=1 use the original probability polynomial rather than the activity coordinate. Proposed Lean endpoints PC31_CONNECTIVITY_POLYNOMIAL_EVAL and PC31_CONNECTIVITY_POLYNOMIAL (generic E, decidable predicate, v>=0). Import BondRationalPolynomial and BondExpectation. No geometric premise discharged.
+
+BX06 PC31_FLUX_MONOTONE (depends WX05 and WX01; AX09).
+For fixed finite S, every restricted connection indicator is increasing under inclusion of open edges: an existing path remains open after adding edges. AX09 BERNOULLI_PARAMETER_MONOTONE therefore gives T_S(0,x;a)<=T_S(0,x;b) for 0<=a<=b<=1. All terms are nonnegative by nonnegative configuration weights. Summing over the same finite exiting-edge set yields 0<=F(a)<=F(b). Then a F(a)<=b F(a)<=b F(b). Thus phi_a(S)<=phi_b(S). Proposed Lean endpoint PC31_FLUX_MONOTONE: MonotoneOn (flux S) (Set.Icc 0 1), with restricted indicator and flux definitions supplied by WX01/05. Import BondSelectedConvergence. No geometry or flux definition assumed already formalized.
+
+BX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION (generic finite graph; depends WX01, BX03).
+Fix finite graph with each undirected edge once, boundary B, origin o outside B. For configuration A let U be vertices not connected to B. For any K disjoint from B, U=K iff every edge crossing K to its complement is closed and every vertex outside K has an open path to B entirely outside K. Forward: a crossing open edge would connect its K endpoint to B; paths from outside to B cannot enter K since that would connect K to B. Reverse: closed crossing edges prevent all K vertices reaching B; stipulated paths connect all others. Thus event U=K depends only on noninternal edges. Split E into internal edges of K and complement; BX03 yields E[1_{U=K} f(A restricted K)]=P(U=K) E_K[f] for any real f, even when event probability zero. The events partition configurations; those with o in K partition failure of origin-boundary connectivity. Proposed Lean endpoints PC31_BOUNDARY_CLUSTER_EVENT_IFF and PC31_BOUNDARY_CLUSTER_DECOMPOSITION. Import BernoulliFactorization, RestrictedConnectivity.
+
+BX11 PC31_SHARPNESS_DIFFERENTIAL (generic finite graph; depends BX04, BX10, WX05).
+For p in (0,1), let H be origin-boundary connectivity. Russo gives W'=sum_e P(e pivotal), pivotality depending only on edges other than e. Hence (1-p)W'=sum_e P(e closed and pivotal). For U=K with o in K, an exiting edge e=(x,y) with x in K and y outside K is closed. If o connects to x internally in K, opening e connects o to B via the outside path from y. Thus e is closed pivotal. For each fixed e the events U=K are disjoint, so summing their sufficient conditions gives a lower bound on its closed pivotal probability. Summing over e and K, BX10 factors each term into P(U=K) T_K(o,x;p). Each crossing undirected edge has exactly one orientation out of K. Consequently (1-p)W' >= sum_{K containing o} P(U=K) sum_{e exiting K} T_K(o,x;p) = (1/p) sum_K P(U=K) phi_p(K). Bound each flux below by the minimum over eligible K (nonempty family since singleton origin is eligible), and use sum_K P(U=K)=1-W. Divide by positive 1-p to obtain W'>=(1-W) min_K phi_p(K)/(p(1-p)). Proposed Lean endpoint PC31_SHARPNESS_DIFFERENTIAL with generic finite graph and explicit boundary. To apply to cubic boxes, WX01/05 must prove every edge leaving an interior K in Z^3 occurs in the box and matches the finite enumeration. No external sharpness axiom used. Import RussoExact, BoundaryCluster, BoundaryFlux.
+
+IMPORT CUT: generic connectivity polynomial and flux monotonicity are now reusable leaves. SUB remains WX07/08: fixed-cluster conditioning proof must establish translated suffix containment and exact finite marginal transport; no arbitrary disjoint-occurrence independence. Physical WX15–17 remain open. WX19 remains open pending actual independent remote endpoint signature. No new repository inspection, workflow pin validation, publication or Lean execution in this revision.
+ACTIVE STATUS (authoritative; supersedes all previous registries):
+WX01 PC31_RESTRICTED_CONNECTIVITY
+BX02 PC31_CONNECTIVITY_POLYNOMIAL
+BX03 PC31_BERNOULLI_FACTORIZATION
+BX04 PC31_RUSSO_EXACT
+WX05 PC31_BOUNDARY_FLUX
+BX06 PC31_FLUX_MONOTONE
+WX07 PC31_HVR_CONNECTIVITY_GLUING
+WX08 PC31_SUBCRITICAL_CONTRACTION
+BX09 PC31_SUBCRITICAL_DECAY
+BX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION
+BX11 PC31_SHARPNESS_DIFFERENTIAL
+BX12 PC31_SUPERCRITICAL_POSITIVITY
+BX13 PC31_FLUX_THRESHOLD_EQ
+BX14 PC31_BOX_INF_PROPERTIES
+WX15 PC31_INFINITE_BERNOULLI
+WX16 PC31_FINITE_EVENT_IDENTIFICATION
+WX17 PC31_PHYSICAL_THETA_EQ
+BX18 PC31_CROSSING_CONVERGENCE
+WX19 PC31_UNCONDITIONAL_ATTACHMENT
+END ACTIVE STATUS
+Remaining WX endpoints: 8
+
+REVISION — FINITE GEOMETRY AND PHYSICAL MEASURE SPINE
+Incoming registry has 8 WX, not 4. Restore finite SUB proofs and add physical measure derivations below. All BX are on-paper bridges, not Lean receipts. Proposed Lean names are not existing declarations.
+BX01 PC31_RESTRICTED_CONNECTIVITY: use vertices Z^3, edges (x,i) with i in Fin 3 representing {x,x+e_i}; each unordered nearest-neighbor pair has exactly one such representation (unique differing coordinate and smaller coordinate endpoint). For radius R the coordinate translation x -> x+(R,R,R) bijects [-R,R]^3 with Fin(2R+1)^3, preserves adjacency, center and boundary. For finite S restrict to edges with both endpoints in S. Paths in the induced graph are exactly ambient paths with all vertices in S and all edges open: each direction follows by mapping the vertex list, preserving each consecutive adjacency. Reachability is monotone in open edges by retaining the same path. This supplies restricted two-point indicators for BX02. Proposed Lean declarations PC31_BOX_VERTEX_EQUIV, PC31_BOX_EDGE_EQUIV, PC31_RESTRICTED_CONNECTIVITY. Import BondConcreteFK, BondPivotal.
+BX05 PC31_BOUNDARY_FLUX: define exiting edges as ambient edges with exactly one endpoint in S, orient from inside to outside. Finite enumeration by pairs (x, signed coordinate direction), x in S, neighbor outside S, is bijective by uniqueness of the inside endpoint and direction. Define phi(S,p)=p times sum of restricted two-point probabilities over these pairs. If S lies in the strict interior of a box, all its neighbors lie in the box, so enumeration agrees exactly with the box crossing edges. This supplies the lattice specialization of BX11. Proposed PC31_BOUNDARY_FLUX, PC31_FLUX_BOX_EQ. Import RestrictedConnectivity, ConnectivityPolynomial.
+BX07 PC31_HVR_CONNECTIVITY_GLUING: fix finite S containing origin and inside box. Condition on K, the origin component in the induced graph on S. Event K is specified by connectivity of every vertex of K to origin within K and closure of all edges from K to S\\K; no other edges are constrained. This follows in both directions from the definition of component. For an open simple origin-boundary path, its last exit from K uses an edge x in K to y outside S (edges to S\\K are closed). Its suffix avoids K. The exit edge and all suffix edges lie in disjoint fixed edge sets, also disjoint from the edges determining the component event. For fixed K and exit edge, BX03 thus bounds the joint probability by P(component=K) p times probability of a suffix connection from y avoiding K. Dropping avoidance only increases probability. Union bound over exits and sum over K gives the bound with coefficient p sum_{x in S,y outside S adjacent} P(x in origin component of S), because sum_{K containing x} P(component=K) equals restricted two-point probability. No BK assumption. Proposed PC31_ORIGIN_COMPONENT_EVENT_IFF, PC31_HVR_CONNECTIVITY_GLUING. Import BernoulliFactorization, RestrictedConnectivity.
+BX08 PC31_SUBCRITICAL_CONTRACTION: choose integer L>=1 with S and its neighbors inside [-L,L]^3. For R>L, any suffix from y to boundary of radius R reaches distance at least R-L from y in sup norm. Truncate at first such distance; nearest-neighbor steps change sup norm by at most one. The truncated path lies in the translated box of radius R-L about y, which lies inside original box by triangle inequality. Its probability is bounded by the unrestricted connectivity probability in that translated box, exactly W_(R-L) by edge bijection and BX03 marginal restriction. Substitute in BX07 to get W_R<=phi(S,p) W_(R-L). BX09 then applies when phi<1. Proposed PC31_TRANSLATED_SUFFIX, PC31_SUBCRITICAL_CONTRACTION. Import HVRGluing, BoundaryFlux.
+BX15 PC31_INFINITE_BERNOULLI (classical product-measure bridge): ambient edge index E=Z^3 x Fin 3, countable. On Omega=E -> Bool take product sigma algebra and countable product of Bernoulli measures assigning masses p and 1-p for p in [0,1]. Existence follows from the countable probability product measure theorem; coordinate cylinders are measurable and have product masses. Each coordinate measure is a probability since masses sum to one. No custom axiom needed mathematically. Proposed Lean definitions PC31Edge, PC31Config, pc31Measure and theorem PC31_INFINITE_BERNOULLI: IsProbabilityMeasure (pc31Measure p hp). Exact pinned Mathlib product API/import and availability remain uninspected; if absent, formalize countable product theorem rather than postulate it. Import candidate Mathlib.MeasureTheory.Constructions.Pi (not confirmed sufficient for infinite products).
+BX16 PC31_FINITE_EVENT_IDENTIFICATION: for finite edge set F and A subset F, cylinder requiring open exactly A in F has probability p^|A|(1-p)^(|F|-|A|) by product cylinder formula BX15. Cylinders are disjoint for distinct A and partition Omega. For finite box connectivity, event is union of precisely those cylinders whose restricted configuration connects center to boundary; finite additivity and BX01 edge/path bijection identify probability with bondW R p. Proposed PC31_CYLINDER_MASS, PC31_FINITE_EVENT_IDENTIFICATION. Import InfiniteBernoulli, RestrictedConnectivity, BondConcreteFK. No external endpoint identity asserted.
+BX17 PC31_PHYSICAL_THETA_EQ (canonical model only): let H_R be origin-to-boundary event in radius R. H_(R+1) subset H_R by truncating a path at first hit of radius R. Intersection over R>=1 equals event of infinite origin component: an infinite component cannot fit in a finite box, hence paths to outside every box hit its boundary; conversely hitting every boundary forces infinitely many vertices in component. Each H_R is measurable by BX16; countable intersection measurable. Continuity from above for probability measures yields P(intersection H_R)=inf_R P(H_R)=thetaBox(p). This is the physical one-arm observable for the explicitly constructed product measure. Proposed PC31_NESTED_EVENTS, PC31_INFINITE_CLUSTER_IFF, PC31_PHYSICAL_THETA_EQ. Import InfiniteBernoulli, FiniteEventIdentification, BoxInf. If external endpoint uses an infinite simple ray instead of infinite component, add locally finite graph Konig infinity lemma and prove equivalence; do not assume definitional equality.
+WX19 PC31_UNCONDITIONAL_ATTACHMENT: canonical capstone follows by rewriting BX18 with BX17 and unfolding pcInf; if external zero-set supremum is required use monotonicity, normalization and nonnegativity (BX14) and the elementary inf/sup cut identity, including endpoints. Independent remote declaration, exact source revision and convention still not recovered, so actual external attachment remains WX. Do not equate local externalBond receiver with independent remote acceptance. Proposed signature only: Tendsto selectedBondRoot atTop (nhds remotePC31). Resolve remotePC31 before writing final Lean statement.
+IMPORT ORDER: RestrictedConnectivity -> BernoulliFactorization/ConnectivityPolynomial -> BoundaryFlux -> HVRGluing/Subcritical and RussoExact/BoundaryCluster/Supercritical -> Sharpness -> Convergence; parallel InfiniteBernoulli -> FiniteEventIdentification -> PhysicalIdentification; final main imports both. No mandatory Siegel-G, graph-Laplacian or historical unverified imports. Classical measure theorem is a mathematical dependency, not a verified native import. No fresh provider pin validation, source publication or native compilation.
+ACTIVE STATUS (authoritative; supersedes earlier registries):
+BX01 PC31_RESTRICTED_CONNECTIVITY
+BX02 PC31_CONNECTIVITY_POLYNOMIAL
+BX03 PC31_BERNOULLI_FACTORIZATION
+BX04 PC31_RUSSO_EXACT
+BX05 PC31_BOUNDARY_FLUX
+BX06 PC31_FLUX_MONOTONE
+BX07 PC31_HVR_CONNECTIVITY_GLUING
+BX08 PC31_SUBCRITICAL_CONTRACTION
+BX09 PC31_SUBCRITICAL_DECAY
+BX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION
+BX11 PC31_SHARPNESS_DIFFERENTIAL
+BX12 PC31_SUPERCRITICAL_POSITIVITY
+BX13 PC31_FLUX_THRESHOLD_EQ
+BX14 PC31_BOX_INF_PROPERTIES
+BX15 PC31_INFINITE_BERNOULLI
+BX16 PC31_FINITE_EVENT_IDENTIFICATION
+BX17 PC31_PHYSICAL_THETA_EQ
+BX18 PC31_CROSSING_CONVERGENCE
+WX19 PC31_UNCONDITIONAL_ATTACHMENT
+END ACTIVE STATUS
+Remaining WX endpoints: 1
+
+REVISION — CANONICAL CAPSTONE AND REMOTE ABI SEPARATION
+Canonical capstone is an on-paper corollary, not an independent remote match. Define canonicalTheta(p)=P_p(origin component infinite) for p in [0,1], extending by zero outside if a total function is required. BX17 gives equality to thetaBox on [0,1]. Therefore the positive parameter sets in pcInf are equal by extensionality, so their infima are equal. BX18 then yields Tendsto selectedBondRoot atTop (nhds (pcInf canonicalTheta)). Proposed theorem PC31_CANONICAL_LIMIT imports Convergence and PhysicalIdentification. This is a BX18 corollary, not a new active registry entry.
+Remote ABI adapter: require exact remote import, declaration, revision and proof of equality of its positive parameter set (or zero parameter set) with the canonical model. Equality of threshold values follows by congruence of sInf (or the inf/sup cut identity for the zero-set convention). No remote declaration has been recovered; do not introduce a free real named remotePC31 and claim unconditional attachment. WX19 remains open.
+Implementation cut: first compile generic Factorization and RussoExact independently using BondDeletion; then RestrictedConnectivity and BoundaryFlux; then HVRGluing and BoundaryCluster; then Subcritical and Supercritical; then Sharpness and Convergence. Parallel measure branch: InfiniteBernoulli, FiniteEventIdentification, PhysicalIdentification. CanonicalLimit imports both branches; RemoteAttachment imports CanonicalLimit and the actual external module only after ABI recovery. Existing rational polynomial and simple root modules are supporting donors, not mandatory new proof obligations. No fresh repository or workflow inspection, compilation or publication in this revision.
+ACTIVE STATUS (authoritative; supersedes earlier registries):
+BX01 PC31_RESTRICTED_CONNECTIVITY
+BX02 PC31_CONNECTIVITY_POLYNOMIAL
+BX03 PC31_BERNOULLI_FACTORIZATION
+BX04 PC31_RUSSO_EXACT
+BX05 PC31_BOUNDARY_FLUX
+BX06 PC31_FLUX_MONOTONE
+BX07 PC31_HVR_CONNECTIVITY_GLUING
+BX08 PC31_SUBCRITICAL_CONTRACTION
+BX09 PC31_SUBCRITICAL_DECAY
+BX10 PC31_BOUNDARY_CLUSTER_DECOMPOSITION
+BX11 PC31_SHARPNESS_DIFFERENTIAL
+BX12 PC31_SUPERCRITICAL_POSITIVITY
+BX13 PC31_FLUX_THRESHOLD_EQ
+BX14 PC31_BOX_INF_PROPERTIES
+BX15 PC31_INFINITE_BERNOULLI
+BX16 PC31_FINITE_EVENT_IDENTIFICATION
+BX17 PC31_PHYSICAL_THETA_EQ
+BX18 PC31_CROSSING_CONVERGENCE
+WX19 PC31_UNCONDITIONAL_ATTACHMENT
+END ACTIVE STATUS
+Remaining WX endpoints: 1
+
+REVISION — EXTERNAL BOOLEAN MODEL ATTACHMENT
+External source: openai/math at 25d68c071b4859f800ddbe07a3d51f37830104d2, lean/OAI/Probability/CriticalZ3/Model.lean. Actual endpoint OAI.CriticalZ3.bondCritical.
+BX19: map set configurations to Boolean configurations by membership indicator; inverse is the true-coordinate set. Both maps measurable by coordinate cylinders. For every finite J and Boolean pattern, the pushforward internal setBernoulli law and external infinitePi law assign p^a(1-p)^(|J|-a). Finite cylinders form a generating pi-system; uniqueness of probability measures gives equality. Open adjacency is preserved in both directions by identical step and bond labels. Reflexive-transitive closure induction gives identical origin clusters. Infinite event measurable by BX17; its preimage under the bijection is the internal infinite event. Pushforward equality gives equal masses; real mass positivity agrees with ENNReal positivity because probability masses are finite. Both threshold definitions restrict p to [0,1], hence their positive parameter sets and sInf agree. BX18 and BX17 then give the diagonal limit to the external bondCritical. No CX. External import compatibility and native recursive verification remain outstanding.
+ACTIVE STATUS (supersedes prior status): BX01–BX19 paper closed; no WX. No new Lean verification claimed.
+A-Tierability ready
+Remaining WX endpoints: 0
