@@ -467,4 +467,25 @@ theorem PC31_REACHABLE_REVERSE (R : ℕ) (ω : Configuration)
   have he := PCD_BOX_SHIFT_INJECTIVE R hw
   simpa only [he] using hr
 
+theorem PC31_BOUNDARY_CONNECTED_EQ (R : ℕ) (ω : Configuration)
+    (A : Finset (BondVertex R × BondVertex R))
+    (hA : (A : Set (BondVertex R × BondVertex R)) = localRestriction R ω) :
+    boundaryConnected R A ↔ ω ∈ oneArm R := by
+  constructor
+  · rintro ⟨x,hx,hr⟩
+    refine ⟨boxShift R x, (PCD_BOX_BOUNDARY_TRANSPORT R x).mp hx, ?_⟩
+    have h := PC31_REACHABLE_FORWARD R ω A hA _ x hr
+    rw [PCD_BOX_CENTER_SHIFT] at h
+    exact h
+  · rintro ⟨z,hz,hr⟩
+    have hc : z ∈ cube R := hz.1
+    let x := boxUnshift R ⟨z,hc⟩
+    have hx : boxShift R x = z := PCD_BOX_SHIFT_UNSHIFT R _
+    refine ⟨x, (PCD_BOX_BOUNDARY_TRANSPORT R x).mpr ?_, ?_⟩
+    · rw [hx]
+      exact hz
+    · apply PC31_REACHABLE_REVERSE R ω A hA
+      rw [PCD_BOX_CENTER_SHIFT, hx]
+      exact hr
+
 end IsingMatching.PC31Physical
