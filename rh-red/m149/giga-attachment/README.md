@@ -1,8 +1,8 @@
-# M149–CX_GIGA_GP attachment · PreLean 01/02
+# M149–CX_GIGA_GP attachment · Native work pass r7
 
 Source pin: `randogelist/attack-on-stokes` main at `56ef673d06b024a7a65477e09eb1261dc0efdf13` (source inspected 24 December 2026 UTC).
 
-**Status: E01 native module pass at r1; combined target not yet PASS.** This packet contains new proof source with no `sorry`, `admit`, or newly declared axioms. The r1 native build checked the arithmetic attachment and rebuilt the original M149 conclusion. The new envelope and combined conclusion remain unverified. Native execution is governed by the repository worker assignment contract.
+**Status: native work PASS for the combined target at the exact r7 source revision `75f8e8527fc5a217b131725df05f5a67e6b41164`.** The fixed scalar is the constructed paired-envelope family `envelopeW`. This is not a proof of admission for an independently prescribed analytical scalar without its factor-bound identification. It is not final certification, database admission or binary publication. Native execution is governed by the repository worker assignment contract.
 
 ## E01 — literal blank tape to arithmetic GIGA
 
@@ -87,3 +87,30 @@ Source `ed9255d74c2120c3a8462ece854184821d12d0a6`, request `m149-giga-attachment
 ## Native r6 evidence and repair
 
 Source `750954eedd067705fccaf9fc538739ec569476c6`, request `m149-giga-attachment-750954e-e03-r6`, Leaner-03, [run 51478520906, job 159085185364](https://github.com/randogelist/test/actions/runs/51478520906/job/159085185364), attempt 1. Both `GIGAGP_E01.main` and `Spine.Direct` now built. The only required failing module was `Spine.Index`, at the final real-height balance conversion. R7 replaces proposition-level conversion with the same explicit real inequality/transitivity and normalized ring equality technique already verified in `gp_certificate_arch`. No statement or scalar changes. The full conclusion is still awaiting native verification.
+
+## Native r7 work-pass receipt
+
+- Source: `75f8e8527fc5a217b131725df05f5a67e6b41164`
+- Scheduler commit: `85e701b42d05f91b9fe180de851704544f1d09fc`
+- Immutable request: `m149-giga-attachment-75f8e85-e03-r7`
+- Package: `rh-red/m149/giga-attachment`
+- Target: `+M149GIGAConclusion:leanArts`
+- Worker: `leaner-e-03` (Leaner-03); [run 51478992528, job 159086760063](https://github.com/randogelist/test/actions/runs/51478992528/job/159086760063), attempt 1
+- Native phase `build`, exit code 0; completed 2026-12-24 01:06:45 UTC. Lake reported 10,039 completed jobs (not a claim that every job was rebuilt from scratch).
+
+The native log reports the following axiom sets:
+
+| Endpoint | Axioms |
+| --- | --- |
+| `M149GIGAAttachment.blank_iff_allGIGA` (r1, unchanged source imported in r7) | Standard three |
+| `GPArithmetic.M149Envelope.factor_admission_of_bounds` | Standard three |
+| `GPArithmetic.M149Envelope.prescribed_CX_of_factor_bounds` | Standard three |
+| `GPArithmetic.M149Envelope.envelope_CX` | Standard three |
+| `GPArithmetic.M149Envelope.envelope_native` | Standard three |
+| `M149GIGAAttachment.blank_iff_prescribed_CX_of_bridge` | Standard three |
+| `M149GIGAAttachment.blank_iff_envelope_CX` | Standard three + M149 finite native-decision axiom |
+| `M149GIGAAttachment.blank_iff_prescribed_CX_of_identity` | Standard three + M149 finite native-decision axiom |
+| `M149GIGAAttachment.blank_iff_prescribed_factors` | Standard three + M149 finite native-decision axiom |
+| `M149GIGAAttachment.equivalence_iff_admission` | Standard three + M149 finite native-decision axiom |
+
+Standard three = `propext`, `Classical.choice`, `Quot.sound`. Additional axiom = `M149.Bounded.cert._native.native_decide.ax_1_1`. The full equivalence imports the existing nonhalting proof, while the direct arithmetic iff and the separately constructed fixed-envelope admission do not depend on that finite native evaluation. This report is scoped to the exact source, request, worker, target and native run above; this documentation-only revision does not constitute a new native work pass. The original prescribed analytical `A0*Zplus` requires `PrescribedFactorBounds` or the explicit identity bridge unless defined to be the constructed factors.
