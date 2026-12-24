@@ -4,7 +4,7 @@ open Filter Topology
 namespace IsingMatching
 theorem BOND_FINITE_MONOTONE (R : ℕ) (hR : 0 < R) :
     MonotoneOn (bondW R) (Set.Icc 0 1) := by
-  apply (strictMonoOn_of_deriv_pos (convex_Icc (0:ℝ) 1) (BOND_OBSERVABLE_CONTINUOUS R).continuousOn ?_).monotoneOn
+  apply (Convex.strictMonoOn_of_deriv_pos (convex_Icc (0:ℝ) 1) (BOND_OBSERVABLE_CONTINUOUS R).continuousOn ?_).monotoneOn
   intro p hp
   rw [interior_Icc] at hp
   exact BOND_DERIVATIVE_POS R hR p hp
