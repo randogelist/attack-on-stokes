@@ -4846,3 +4846,44 @@ identify the full Hilbert carriers.
 The remaining relation-sensitive theorem must force these signed
 finite combinations to vanish. Positivity of the underlying diagonal
 Gram increments does not do this by itself.
+
+
+======================================================================
+44. ALTERNATIVE ORDINARY M01/M02 TWO-OBLIGATION REGISTER
+======================================================================
+
+See montgomery/MONTGOMERY_M01_M02_B-TIER.txt for the consolidated
+standalone B-Tier development (paper-level receiver and donor index).
+
+Preferred open roots:
+
+  M01_FIRST_HIT_EXPONENT
+    cofinal actual zero-ordinate modular recurrence, expressible via
+    dyadic multiplicity weights and finite integer residue counts.
+
+  M02_RIESZ_SECANT
+    sharp actual prime-product adjacent secant upper asymptotic,
+    equivalently a square-LCM bound or finite signed all-zero secant.
+
+The indexed paper chains are:
+
+  M02 -> sharp ordinary upper envelope
+      -> CX_PNT_Q_FOURTH -> RH (historical conditional receiver)
+
+  RH + M01 -> positive-smoothing face recurrence
+            -> opposite face by cubic sign transport
+            -> sharp lower extremal inequalities
+
+  M01 + M02 -> MONTGOMERY_MAXIMAL_PNT.
+
+The finite binomial/Fejer integer coefficient comparison is an
+optional stronger arithmetic donor, not a third required root.
+The earlier wavelet, theta, and uniform-tail conditions are
+retained as alternative sufficient donor routes in the new register.
+
+Both preferred root estimates remain OPEN. The new receiver proofs
+and formalization connections are B-Tier paper/source preparation;
+no new native work pass, certification, or binary evidence is claimed.
+Historical cache endpoint evidence retains its precise original
+scope. This alternative register is additive and does not replace
+ORD-G/WA07, the canonical machine manifest, or the frozen project goal.
