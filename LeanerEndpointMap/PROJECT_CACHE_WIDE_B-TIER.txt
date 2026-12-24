@@ -547,3 +547,10 @@ BX-GPFIT: exists_gpFit_and_isFitFamily; same witness from D.exists_gpFit and gpF
 BX-ZD01: cx_giga_gp_logResidual_eq_zero; CX_GIGA_GP supplies residual=1, log(1)=0. BX-ZD02: selectedRemainder_of_CX_zeroDefect; requires hbound for the supplied witness, substitutes log residual=0. Does not establish hbound. Request project-cache-bx-zero-defect-e02-f8988703f145.json; publication 2cf92dd44842240397d692a37ae31ba361603084. Native result UNKNOWN.
 Reconciled inspection totals: 296/350 name matches; 54 unconfirmed; not a WX count. No new kernel closure.
 Remaining WX endpoints: UNKNOWN
+
+Nativizer scoped work-check bindings (source f8988703f145c3eae28aac477c7527c4d7086bfd, worker leaner-e-02):
+FiniteTraceCore: 5 declarations; dfa3c7955248ebee1dd65befb25f04e92f2f6be8; UNKNOWN.
+MeasureAECore: 9 declarations; 825df118cbe760dc919f4a793ccb2ce65f0ba951; UNKNOWN.
+MeasureWindow: 6 declarations, one previously unconfirmed; b7de2604f15bd958ad7af5ca67f3f44a93c8f149; UNKNOWN.
+Derived paper attachment: finiteTracePred_exhaust + finiteTracePred_monotone + tendsto_measure_iUnion_nat (after predicate-to-set transport) imply convergence of finite-budget masses to admitted mass. No universal admission follows. Attachment not compiled.
+Remaining WX endpoints: UNKNOWN
