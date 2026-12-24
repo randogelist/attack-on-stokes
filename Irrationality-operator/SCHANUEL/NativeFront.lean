@@ -136,8 +136,7 @@ theorem NATIVE_FRONT_zero_base (t : Finset ℂ) :
     simp only [observationSpace, Finset.coe_empty, Set.image_empty, Set.union_empty,
       Submodule.span_empty]
   unfold nativeDimension frontier creation
-  rw [hzero]
-  simp
+  rw [hzero, bot_sup_eq]
 
 /-- Fixed observation space: no new directions are created, and every
 additional independent constraint removes one frontier dimension. -/
