@@ -45,8 +45,11 @@ private lemma gp_index_norm_of_dvd {l : ℕ} [hl : Fact l.Prime] [ι : PadicPlac
   rw [exp_neg, exp_nat_mul, exp_log hp]
   simpa [norm_p_eq_inv, ← NNReal.coe_le_coe, inv_pow] using h
 
+set_option maxHeartbeats 8000000 in
+set_option diagnostics true in
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxSynthPendingDepth 3 in
 /-- All integral translate bounds at the given rational multiplier. -/
-set_option maxHeartbeats 16000000 in
 lemma Data.gp_short_index_at {q : ℚ}
     (v : ∀ (l : ℕ) [Fact l.Prime], ‖(q : ℂ_[l])‖ = ‖(l : ℂ_[l])‖ ^
       (⌊D.allowedLoss l - ite (l ∈ D.nonsplitPrimes) (D.gain l) 0⌋ : ℤ)) :
@@ -56,16 +59,31 @@ lemma Data.gp_short_index_at {q : ℚ}
   intro t n y hy
   refine ⟨D.gp_index_sum_le (#t), ?_⟩
   intro l hl ι ϑ c
+  -- Supply the canonical subgroup and scalar instances directly.
+  letI : AddCommGroup (SubmoduleElem D.Column) := D.Column.addCommGroup
+  letI : Module ℂ (SubmoduleElem D.Column) := D.Column.module
+  letI : Module embValRing (SubmoduleElem D.Column) := D.Column.module'
+  letI : AddCommGroup (SubmoduleElem D.ramifiedColumns) := D.ramifiedColumns.addCommGroup
+  letI : Module ℂ (SubmoduleElem D.ramifiedColumns) := D.ramifiedColumns.module
+  letI : Module embValRing (SubmoduleElem D.ramifiedColumns) := D.ramifiedColumns.module'
+  letI : AddCommGroup (SubmoduleElem D.rows) := D.rows.addCommGroup
+  letI : Module ℂ (SubmoduleElem D.rows) := D.rows.module
+  letI : Module embValRing (SubmoduleElem D.rows) := D.rows.module'
   -- Use the concrete restricted-scalar maps, as in Data.short_forms.
   -- This avoids inferring generic additive/module instances through the
   -- SubmoduleElem coercion when invoking gp_index_matrix.
   obtain ⟨r, hr, N, hN, hp⟩ :=
     D.gp_lattice_at (q := q) (l := l) (ι := ι) ϑ c (v l)
-  obtain ⟨u, hu, hU⟩ := IndexDvd.sup
-    (N' := (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing))
-    (f := ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing))
-    (fun s ↦ hN.comap (D.ramifiedColumns.subtype.restrictScalars _) le_rfl
-      (fun φ _ hφ ↦ hp s φ hφ)) t _ y
+  let inc : SubmoduleElem D.ramifiedColumns →ₗ[embValRing] SubmoduleElem D.Column :=
+    D.ramifiedColumns.subtype.restrictScalars embValRing
+  let B : D.G → SubmoduleElem D.ramifiedColumns →ₗ[embValRing] SubmoduleElem D.rows :=
+    fun s ↦ (((q : ℂ) • D.projectedPoincare) s).restrictScalars embValRing
+  let R : Submodule embValRing (SubmoduleElem D.rows) :=
+    (integralForms ι).comap ((D.Θ ϑ).restrictScalars embValRing)
+  have hc' (s : D.G) : IndexDvd ((Data.integralColumns (D := D) (p := l)).comap inc)
+      (R.comap (B s)) ((l : embValRing) ^ r) :=
+    hN.comap inc le_rfl (fun φ _ hφ ↦ hp s φ hφ)
+  obtain ⟨u, hu, hU⟩ := IndexDvd.sup (N' := R) (f := B) hc' t _ y
     (fun k ↦ subset_span (.inl (Set.image2_subset_left
       (by exact fun _ ↦ (· l)) (hy k))))
   rw [← pow_mul] at hu

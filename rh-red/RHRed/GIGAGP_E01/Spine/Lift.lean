@@ -153,7 +153,25 @@ noncomputable def gpLiftCost (D : Data P) (p : ℕ) : ℝ :=
   D.rowDim * (D.r * D.gpBeta p + D.k *
     (2 * D.gpUnit p + D.gpBeta p + 2 * D.gpForced p) + 10 * D.m * D.gpUnit p)
 
-set_option maxHeartbeats 16000000 in
+-- Separate this ordinary finite-dimensional linear algebra calculation
+-- from the dependent modular-form types of the caller.
+private lemma gp_adjoint_apply_eq {T U V : Type*}
+    [NormedAddCommGroup T] [InnerProductSpace ℂ T] [Module.Finite ℂ T]
+    [NormedAddCommGroup U] [InnerProductSpace ℂ U] [Module.Finite ℂ U]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V]
+    {gl : T →ₗ[ℂ] V} {u : U →ₗ[ℂ] V} {A : T →ₗ[ℂ] U} {γ : ℂ}
+    (ad : u.adjoint ∘ₗ gl = γ • A) (y : U) :
+    A.adjoint (conj γ • y) = gl.adjoint (u y) := by
+  calc
+    _ = conj γ • A.adjoint y := A.adjoint.map_smul _ _
+    _ = _ := by
+      simpa only [LinearMap.comp_apply, LinearMap.smul_apply] using
+        (congrArg (fun f : U →ₗ[ℂ] T => f y) (adjoint_comp_eq_conj_smul ad)).symm
+
+set_option maxHeartbeats 8000000 in
+set_option diagnostics true in
+set_option synthInstance.maxHeartbeats 200000 in
+set_option maxSynthPendingDepth 3 in
 lemma gp_lift {θ} (O : D.GPFit θ) (j : D.LiftIndex) :
     GPEnvelope D.gpLiftArch D.gpLiftCost fun ι ↦
       D.liftVolume 1 j / D.liftVolume (θ ι) j := by
@@ -163,13 +181,8 @@ lemma gp_lift {θ} (O : D.GPFit θ) (j : D.LiftIndex) :
   obtain ⟨γ, A, gl, H, ad, sur, tst, int, S⟩ := exists_comparison_forms j
   have d ϑ := finrank_range_of_inj (f := D.goodLift ϑ j) (by simp [auxLift_injective])
   replace tst (ϑ : D.Twist) (y : SubmoduleElem (D.goodForms (D.spaceW j))) :=
-    have ey : A.adjoint (conj (γ ϑ) • y) =
-        (gl ϑ).adjoint ((D.goodLift ϑ.toTameChar j) y) := by
-      rw [A.adjoint.map_smul]
-      change (conj (γ ϑ) • A.adjoint) y =
-        ((gl ϑ).adjoint ∘ₗ D.goodLift ϑ.toTameChar j) y
-      exact congr($(adjoint_comp_eq_conj_smul (ad ϑ)) y).symm
-    ey ▸ tst ϑ (conj (γ ϑ) • y)
+    (gp_adjoint_apply_eq (gl := gl ϑ) (u := D.goodLift ϑ.toTameChar j)
+      (A := A) (γ := γ ϑ) (ad ϑ) y) ▸ tst ϑ (conj (γ ϑ) • y)
   let u (ϑ : D.Twist) := (compressedGramOp (smallHookNumber j) (D.goodLift ϑ j).range (gl ϑ)).det
   have V ϑ : _ * u ϑ = _ := adjoint_comp_eq_conj_smul (ad ϑ) ▸ d ϑ ▸ det_compressedGramOp _
   have T ϑ := right_ne_zero_of_mul ((V ϑ).trans_ne (by simp [H,
