@@ -71,8 +71,9 @@ theorem cs04_refine_list_on {X J D : Type*} [TopologicalSpace X] [Finite J]
     refine ⟨V, fun i => ⟨(hV i).1, (hV i).2.1,
       (hV i).2.2.trans (hW i).2.2⟩, ?_⟩
     intro a ha t ht
-    rcases List.mem_cons.mp ha with rfl | ha
-    · exact hWd t (fun i => (hV (j d i)).2.2 (ht i))
+    rcases List.mem_cons.mp ha with he | ha
+    · subst a
+      exact hWd t (fun i => (hV (j d i)).2.2 (ht i))
     · exact hVL a ha t ht
 
 /-- At stage N, handle every ordered injective tuple for each of the first
@@ -153,9 +154,10 @@ theorem cs04_prefix_separates_tuple {m : ℕ} (x : Fin m → (ℕ → Bool))
   intro a b hab
   by_contra hne
   have hv : v (a,b) ≤ N := Finset.le_sup (Finset.mem_univ _)
-  have hi : Classical.choose (hd a b hne) < max N (k + 1) := by
-    simpa only [v, dif_pos hne] using lt_of_lt_of_le (Nat.lt_succ_self
-      (Classical.choose (hd a b hne))) (hv.trans (le_max_left N (k+1)))
+  have hv' : Classical.choose (hd a b hne) + 1 ≤ N := by
+    simpa only [v, dif_pos hne] using hv
+  have hi : Classical.choose (hd a b hne) < max N (k + 1) :=
+    lt_of_lt_of_le (Nat.lt_succ_self _) (hv'.trans (le_max_left N (k+1)))
   exact (Classical.choose_spec (hd a b hne)) (cs04_agree_of_prefix_eq _ hab _ hi)
 
 /-- Shrink an open patch around a point, with its closure still inside
@@ -169,10 +171,13 @@ theorem cs04_small_open {X : Type*} [MetricSpace X] (U : Set X)
     rw [ENNReal.div_pos_iff]
     exact ⟨ne_of_gt hε, by simp⟩
   have hxB : x ∈ Metric.eball x (ε / 2) := Metric.mem_eball_self hr
+  have hsub : ({x} : Set X) ⊆ U ∩ Metric.eball x (ε / 2) := by
+    intro y hy
+    rw [Set.mem_singleton_iff.mp hy]
+    exact ⟨hx,hxB⟩
   obtain ⟨V, hoV, hxV, hV⟩ :=
     normal_exists_closure_subset (isClosed_singleton : IsClosed ({x} : Set X))
-      (ho.inter Metric.isOpen_eball)
-      (by intro y hy; have hyx : y = x := by simpa using hy; subst y; exact ⟨hx,hxB⟩)
+      (ho.inter Metric.isOpen_eball) hsub
   refine ⟨V, hoV, ⟨x, hxV (by simp)⟩, fun y hy => (hV hy).1, ?_⟩
   calc
     Metric.ediam (closure V) ≤ Metric.ediam (Metric.eball x (ε / 2)) :=
@@ -180,7 +185,7 @@ theorem cs04_small_open {X : Type*} [MetricSpace X] (U : Set X)
     _ ≤ 2 * (ε / 2) := Metric.ediam_eball_le
     _ = ε := by rw [mul_comm, ENNReal.div_mul_cancel] <;> norm_num
 
-theorem cs04_split_open_pair {X : Type*} [T2Space X]
+theorem cs04_split_open_pair {X : Type*} [TopologicalSpace X] [T2Space X]
     (U : Set X) (ho : IsOpen U) (htwo : U.Nontrivial) :
     ∃ V W : Set X, (IsOpen V ∧ V.Nonempty ∧ V ⊆ U) ∧
       (IsOpen W ∧ W.Nonempty ∧ W ⊆ U) ∧ Disjoint V W := by
@@ -263,6 +268,9 @@ theorem cs04_fusion_levels {X : Type*} [MetricSpace X] [Nonempty X]
         ∀ t : Fin (R k).arity → X, (∀ a, t a ∈ closure ((L (n+1)).patch (j a))) →
           t ∉ (R k).bad := by
   classical
+  letI : Subsingleton (RCBinaryNodes 0) := by
+    change Subsingleton Unit
+    infer_instance
   let L0 : RCFusionLevel X 0 := ⟨fun _ => univ,fun _ => isOpen_univ,
     fun _ => univ_nonempty,fun i j hij => (hij (Subsingleton.elim i j)).elim⟩
   let step (n : ℕ) (L : RCFusionLevel X n) :=
