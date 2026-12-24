@@ -213,3 +213,38 @@ theorem PC31_CLOSED_RUSSO {E : Type*} [DecidableEq E]
   exact (PC31_CLOSED_DIFFERENCE_EXPECTATION S e he f p).symm
 
 end IsingMatching
+
+namespace IsingMatching
+open scoped BigOperators
+
+theorem PC31_BOND_CLOSED_RUSSO (R : ℕ) (p : ℝ) :
+    (1-p) * deriv (bondW R) p =
+      ∑ e ∈ bondEdges R,
+        bernoulliExpectation (bondEdges R) (fun A => bondEdgeDifference R A e) p := by
+  classical
+  have hw : bondW R = bernoulliExpectation (bondEdges R) (bondIndicator R) := by
+    funext t
+    exact BOND_EXPECTATION_IDENTITY R t
+  rw [hw, PC31_CLOSED_RUSSO]
+  apply Finset.sum_congr rfl
+  intro e he
+  apply PC31_EXPECTATION_CONGR
+  intro A hA
+  by_cases h : e ∈ A
+  · simp [pc31ClosedDifference, bondEdgeDifference, h, Finset.insert_eq_of_mem h]
+  · simp [pc31ClosedDifference, bondEdgeDifference, h]
+
+theorem PC31_WEIGHTED_GP (R : ℕ)
+    (J : Finset (Set (BondVertex R))) (p : ℝ)
+    (hp : p ∈ Set.Icc 0 1)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K) :
+    (∑ K ∈ J, bernoulliExpectation (bondEdges R)
+      (pc31ClusterIndicator R K) p * pc31FiniteFlux R K p)
+      ≤ p * (1-p) * deriv (bondW R) p := by
+  calc
+    _ ≤ p * ∑ e ∈ bondEdges R,
+        bernoulliExpectation (bondEdges R) (fun A => bondEdgeDifference R A e) p :=
+      PC31_FINITE_FLUX_AGGREGATION R J p hp hJ
+    _ = _ := by rw [← PC31_BOND_CLOSED_RUSSO]; ring
+
+end IsingMatching
