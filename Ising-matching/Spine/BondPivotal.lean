@@ -426,3 +426,46 @@ theorem PC31_CROSSING_INDICATOR_DOMINATION (R : ℕ)
       BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
 
 end IsingMatching
+
+namespace IsingMatching
+
+open scoped BigOperators
+
+theorem PC31_CLUSTER_EXCLUSIVE_SUM (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R))
+    (J : Finset (Set (BondVertex R)))
+    (g : Set (BondVertex R) → ℝ) :
+    (∑ K ∈ J, pc31ClusterIndicator R K A * g K) =
+      if pc31BoundaryCluster R A ∈ J then g (pc31BoundaryCluster R A) else 0 := by
+  classical
+  by_cases h : pc31BoundaryCluster R A ∈ J
+  · rw [if_pos h]
+    rw [Finset.sum_eq_single (pc31BoundaryCluster R A)]
+    · simp [pc31ClusterIndicator]
+    · intro K hK hn
+      simp [pc31ClusterIndicator, Ne.symm hn]
+    · intro hn
+      exact (hn h).elim
+  · rw [if_neg h]
+    apply Finset.sum_eq_zero
+    intro K hK
+    have hn : pc31BoundaryCluster R A ≠ K := fun he => h (he.symm ▸ hK)
+    simp [pc31ClusterIndicator, hn]
+
+theorem PC31_CROSSING_SUM_DOMINATION (R : ℕ)
+    (A : Finset (BondVertex R × BondVertex R))
+    (J : Finset (Set (BondVertex R))) (x y : BondVertex R)
+    (hJ : ∀ K ∈ J, IsingCriticality.boxCenter 3 R ∈ K ∧ x ∈ K ∧ y ∉ K) :
+    (∑ K ∈ J, pc31ClusterIndicator R K A *
+      pc31RestrictedConnection R K (IsingCriticality.boxCenter 3 R) x A)
+      ≤ bondEdgeDifference R A (x,y) := by
+  classical
+  rw [PC31_CLUSTER_EXCLUSIVE_SUM]
+  split_ifs with h
+  · obtain ⟨ho, hx, hy⟩ := hJ _ h
+    have hh := PC31_CROSSING_INDICATOR_DOMINATION R
+      (pc31BoundaryCluster R A) A x y ho hx hy
+    simpa [pc31ClusterIndicator] using hh
+  · exact BOND_EDGE_DIFFERENCE_NONNEG R A (x,y)
+
+end IsingMatching
