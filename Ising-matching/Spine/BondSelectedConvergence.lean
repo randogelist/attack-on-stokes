@@ -60,3 +60,34 @@ theorem BOND_SELECTED_ROOT_CONVERGENCE (theta : ℝ → ℝ)
   · exact hsub
   · exact hdom
 end IsingMatching
+
+
+namespace IsingMatching
+open scoped BigOperators
+noncomputable def pc31FiniteFlux {E I : Type*} [DecidableEq E]
+    (S : Finset E) (J : Finset I) (f : I → Finset E → ℝ) (p : ℝ) : ℝ :=
+  p * ∑ i ∈ J, bernoulliExpectation S (f i) p
+
+theorem PC31_FINITE_FLUX_MONOTONE {E I : Type*} [DecidableEq E]
+    (S : Finset E) (J : Finset I) (f : I → Finset E → ℝ)
+    (hf : ∀ i ∈ J, Monotone (f i))
+    (hn : ∀ i ∈ J, ∀ A ⊆ S, 0 ≤ f i A) :
+    MonotoneOn (pc31FiniteFlux S J f) (Set.Icc 0 1) := by
+  intro p hp q hq hpq
+  unfold pc31FiniteFlux
+  have hs : (∑ i ∈ J, bernoulliExpectation S (f i) p) ≤
+      ∑ i ∈ J, bernoulliExpectation S (f i) q := by
+    apply Finset.sum_le_sum
+    intro i hi
+    exact BERNOULLI_PARAMETER_MONOTONE S (f i) (hf i hi) hp hq hpq
+  have hz : 0 ≤ ∑ i ∈ J, bernoulliExpectation S (f i) q := by
+    apply Finset.sum_nonneg
+    intro i hi
+    unfold bernoulliExpectation
+    apply Finset.sum_nonneg
+    intro A hA
+    exact mul_nonneg (mul_nonneg (hn i hi A (Finset.mem_powerset.mp hA))
+      (pow_nonneg hq.1 _)) (pow_nonneg (sub_nonneg.mpr hq.2) _)
+  exact (mul_le_mul_of_nonneg_left hs hp.1).trans
+    (mul_le_mul_of_nonneg_right hpq hz)
+end IsingMatching
