@@ -46,3 +46,24 @@ theorem PC31_CLUSTER_MINIMAL_LOCALITY {V : Type*} (S : Set V)
       have haK : _ ∈ K := ⟨hbc.1, hab⟩
       exact ih.tail ⟨hbc.1, hbc.2.1, (h _ _ haK hbc.2.1).mp hbc.2.2⟩
 end IsingMatching
+
+
+namespace IsingMatching
+theorem PC31_CLUSTER_EVENT_LOCALITY {V : Type*}
+    (S K : Set V) (r s : V → V → Prop) (o : V) (ho : o ∈ S)
+    (h : ∀ x y, x ∈ K → y ∈ S → (r x y ↔ s x y)) :
+    pc31RestrictedCluster S r o = K ↔ pc31RestrictedCluster S s o = K := by
+  constructor
+  · intro hr
+    have hh := PC31_CLUSTER_MINIMAL_LOCALITY S r s o ho (by
+      intro x y hx hy
+      rw [hr] at hx
+      exact h x y hx hy)
+    exact hh.trans hr
+  · intro hs
+    have hh := PC31_CLUSTER_MINIMAL_LOCALITY S s r o ho (by
+      intro x y hx hy
+      rw [hs] at hx
+      exact (h x y hx hy).symm)
+    exact hh.trans hs
+end IsingMatching
