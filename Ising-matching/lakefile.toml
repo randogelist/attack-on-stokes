@@ -9,4 +9,4 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "IsingMatching"
-roots = ["main"]
+roots = ["main", "Spine.OrderedRootCapstone"]
