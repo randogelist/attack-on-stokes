@@ -382,3 +382,162 @@ Known aggregate: I01 78/80, I02 38/38, I03 62/62, I04 25/25. Historical misses: 
 GPFit BX request: project-cache-bx-gpfit-e02-f8988703f145.json; submission b58a690c58966c51317ec78e7cd50e7fc106a650; result UNKNOWN.
 GIGA active WX: scalar/provider coupling and integrated potential; row calibration; coverage. Physical transport: local restriction law and event transport remain open.
 Remaining WX endpoints: UNKNOWN
+
+Native receipt reconciliation:
+I05 run=51639600651 job=159618726671
+CACHE_BINDING request=nativizer-cache-e02-f8988703f145 worker=Leaner-02 commit=89b76ac2e3225e24db52d330acfe43aaa108c5c2 run=51639600651 attempt=1 reference_source=f8988703f145c3eae28aac477c7527c4d7086bfd historical_registry=79d3c3c8f501
+CACHE_NAME N01 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.subset_toMeasurable
+CACHE_NAME N02 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.measurableSet_toMeasurable
+CACHE_NAME N03 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.measure_toMeasurable
+CACHE_NAME N04 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.exists_measurable_superset_ae_eq
+CACHE_NAME N05 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.toMeasurable_ae_eq
+CACHE_NAME N06 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.compl_toMeasurable_compl_ae_eq
+CACHE_NAME N07 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.exists_measurable_subset_ae_eq
+CACHE_NAME N08 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.exists_null_pairwise_disjoint_sdiff
+CACHE_NAME N09 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.ae_eq_empty
+CACHE_NAME N10 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.ae_le_set
+CACHE_NAME N11 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.ae_eq_iff_native
+CACHE_NAME N12 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.ae_eq_compl
+CACHE_NAME N13 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.ae_eq_iUnion_countable
+CACHE_NAME N14 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.sdiff_ae_eq_self
+CACHE_NAME N15 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.sdiff_null_ae_eq_self
+CACHE_NAME N16 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.measure_mono_ae
+CACHE_NAME N17 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation.measure_congr
+CACHE_NAME N18 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.exists_subordinate_pairwise_disjoint
+CACHE_NAME N19 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.measure_iUnion₀
+CACHE_NAME N20 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.measure_union₀_aux
+CACHE_NAME N21 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.measure_add_measure_compl₀
+CACHE_NAME N22 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.measure_compl₀
+CACHE_NAME N23 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.prob_le_one
+CACHE_NAME N24 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.one_le_prob_iff
+CACHE_NAME N25 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.measure_ne_top
+CACHE_NAME N26 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.prob_compl_eq_one_sub₀
+CACHE_NAME N27 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.prob_compl_eq_zero_iff₀
+CACHE_NAME N28 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass.prob_compl_eq_zero_iff
+CACHE_NAME N29 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.measurable_disjointedNat
+CACHE_NAME N30 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.measure_biUnion_finset
+CACHE_NAME N31 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.measure_iUnion_nat
+CACHE_NAME N32 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.one_sub_iSup
+CACHE_NAME N33 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.mass_eq_one_sub_compl
+CACHE_NAME N34 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity.measure_iInter_nat
+CACHE_NAME N35 01/4.33.0/vendored,02/4.33.0/locked BTierLeanTreeMirror.MMSM.window_mass_native04
+CACHE_NAME N36 UNCONFIRMED BTierLeanTreeMirror.MMSM.Windows.mem_allAdmittedPred_iff
+CACHE_NAME N37 UNCONFIRMED BTierLeanTreeMirror.MMSM.Windows.admittedPred_antitone
+CACHE_NAME N38 UNCONFIRMED BTierLeanTreeMirror.MMSM.finiteTracePred_monotone
+CACHE_NAME N39 UNCONFIRMED BTierLeanTreeMirror.MMSM.finiteTracePred_subset
+CACHE_NAME N40 UNCONFIRMED BTierLeanTreeMirror.MMSM.finiteTracePred_exhaust
+CACHE_NAME N41 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.measure_iUnion_directed_nat
+CACHE_NAME N42 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.measure_iUnion_monotone_nat
+CACHE_NAME N43 UNCONFIRMED BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.tendsto_measure_iUnion_nat
+CACHE_NAME N44 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.measure_iInter_directed_nat
+CACHE_NAME N45 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.measure_iInter_antitone_nat
+CACHE_NAME N46 01/4.33.0/locked,01/4.33.0/vendored,02/4.33.0/locked,03/4.33.0/locked,04/4.33.0/locked,05/4.33.0/locked,06/4.33.0/locked,07/4.33.0/locked,08/4.33.0/locked,09/4.33.0/locked,10/4.33.0/locked,11/4.33.0/locked,12/4.33.0/locked BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow.measure_iUnion_null_nat
+SCAN_RESULT primary=31/46 history=0/0 bases=26 outputs=52820 pairs=48066 owner_records=47 skipped=0
+I06 run=51639712643 job=159619088123
+CACHE_BINDING request=ahvr-analytical-cache-e02-f8988703f145 worker=Leaner-02 commit=d4ed49892272322668aed142696c1abe8ed1a0f6 run=51639712643 attempt=1 reference_source=f8988703f145c3eae28aac477c7527c4d7086bfd historical_registry=79d3c3c8f501
+CACHE_NAME G001 01/4.33.0/vendored Secondgen.Admission.exists_ahvr_window_basis
+CACHE_NAME G002 01/4.33.0/vendored Secondgen.Admission.ahvrSamples_eq
+CACHE_NAME G003 01/4.33.0/vendored Secondgen.Admission.exists_pTransform_finite_window
+CACHE_NAME G004 01/4.33.0/vendored Secondgen.Admission.ahvrPrimeSamples_limit
+CACHE_NAME G005 01/4.33.0/vendored Secondgen.Admission.exists_pTransform_prime_limit
+CACHE_NAME G006 01/4.33.0/vendored Secondgen.Admission.exists_ahvr_finite_transfer
+CACHE_NAME G007 01/4.33.0/vendored Secondgen.Admission.ahvr_threshold_of_cutoff
+CACHE_NAME G008 01/4.33.0/vendored Secondgen.Admission.ahvr_explicit_threshold
+CACHE_NAME G009 01/4.33.0/vendored Secondgen.Admission.exists_ahvr_single_threshold
+CACHE_NAME G010 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_recurrence
+CACHE_NAME G011 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_small_subsequences
+CACHE_NAME G012 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_diagonal
+CACHE_NAME G013 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_exponential
+CACHE_NAME G014 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_subexponential
+CACHE_NAME G015 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_log_rate
+CACHE_NAME G016 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_sparse_subexponential
+CACHE_NAME G017 01/4.33.0/vendored Secondgen.Admission.ahvr_subexponential_iff_scalar_growth
+CACHE_NAME G018 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_scalar_log_rate
+CACHE_NAME G019 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_binomial
+CACHE_NAME G020 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_binomial_test
+CACHE_NAME G021 01/4.33.0/vendored Secondgen.Admission.algebraicIndependent_iff_ahvr_finite_inequality
+CACHE_NAME G022 01/4.33.0/vendored Secondgen.Admission.CX_BR.cofinal_finite_inequality
+CACHE_NAME G023 01/4.33.0/vendored Secondgen.Admission.CX_BR.cofinal_affine_test
+CACHE_NAME G024 01/4.33.0/vendored Secondgen.Admission.CX_BR.finite_inequality_iff_finite_response_rank
+CACHE_NAME G025 01/4.33.0/vendored Secondgen.Admission.ahvr_finite_inequality_iff_centered
+CACHE_NAME G026 01/4.33.0/vendored Secondgen.Admission.CX_BR.local_rank_iff_centered
+CACHE_NAME G027 01/4.33.0/vendored Secondgen.Admission.CX_BR.finite_inequality_iff_trace_return
+CACHE_NAME G028 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.log_rate_of_scaled_limit
+CACHE_NAME G029 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.ahvr_hasSum
+CACHE_NAME G030 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.ahvr_shift_re
+CACHE_NAME G031 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.ahvr_germ_jet_eq
+CACHE_NAME G032 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.ahvr_euler_pairing
+CACHE_NAME G033 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.relation_zero_of_independent
+CACHE_NAME G034 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.exists_minimal_transverse_relation
+CACHE_NAME G035 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,05/4.33.0/vendored,06/4.33.0/vendored,07/4.33.0/vendored,08/4.33.0/vendored Secondgen.Admission.exists_transverse_relation
+CACHE_NAME G036 01/4.33.0/vendored Secondgen.Admission.ahvrPowerAtoms_eq
+CACHE_NAME G037 01/4.33.0/vendored Secondgen.Admission.ahvrPowerMoments_eq
+CACHE_NAME G038 01/4.33.0/vendored Secondgen.Admission.ahvrPowerDecode_exact
+CACHE_NAME G039 01/4.33.0/vendored Secondgen.Admission.pTransform_from_power_block
+CACHE_NAME G040 01/4.33.0/vendored Secondgen.Admission.ahvr_spectrum_from_power_block
+CACHE_NAME G041 01/4.33.0/vendored Secondgen.Admission.exists_ahvr_dyadic_atom
+CACHE_NAME G042 01/4.33.0/vendored Secondgen.Admission.ahvrPowerMix_injective
+SCAN_RESULT primary=42/42 history=0/0 bases=26 outputs=52820 pairs=48066 owner_records=48 skipped=0
+I07 run=51639840659 job=159619521135
+CACHE_BINDING request=giga-urh-cache-e02-f8988703f145 worker=Leaner-02 commit=55205c9326f4e53a928dde2d3ce1848856b127ed run=51639840659 attempt=1 reference_source=f8988703f145c3eae28aac477c7527c4d7086bfd historical_registry=79d3c3c8f501
+CACHE_NAME U001 UNCONFIRMED URHGIGAPreLean.actualGIGAFitAdapter_residual_eq_one
+CACHE_NAME U002 UNCONFIRMED URHGIGAPreLean.actualGIGAFitAdapter_residual_bound
+CACHE_NAME U003 UNCONFIRMED URHGIGAPreLean.splitFourth_of_CX_fieldFourth
+CACHE_NAME U004 UNCONFIRMED URHGIGAPreLean.galoisDedekind_of_CX_fieldFourth
+CACHE_NAME U005 UNCONFIRMED URHGIGAPreLean.universal_of_CX_GIGA_GP_via_finite_laguerre
+CACHE_NAME U006 UNCONFIRMED URHGIGAPreLean.selected_URH_of_CX_GIGA_GP_via_finite_laguerre
+CACHE_NAME U007 UNCONFIRMED URHGIGAPreLean.splitFourth_of_CX_and_encoding
+CACHE_NAME U008 UNCONFIRMED URHGIGAPreLean.galoisDedekind_of_CX_and_encoding
+CACHE_NAME U009 UNCONFIRMED URHGIGAPreLean.universal_of_CX_GIGA_GP_via_grand
+CACHE_NAME U010 UNCONFIRMED URHGIGAPreLean.selected_URH_of_CX_GIGA_GP_via_grand
+CACHE_NAME U011 UNCONFIRMED URHGIGAPreLean.A0_volumeQuotient_local
+CACHE_NAME U012 UNCONFIRMED URHGIGAPreLean.Zplus_inverseVolumeQuotient_local
+CACHE_NAME U013 UNCONFIRMED URHGIGAPreLean.onePrime_cost_le_nativeTable
+CACHE_NAME U014 UNCONFIRMED URHGIGAPreLean.prescribed_scalar_factorization
+CACHE_NAME U015 UNCONFIRMED URHGIGAPreLean.prescribed_scalar_local_from_factors
+CACHE_NAME U016 UNCONFIRMED GPArithmetic.nativeGIGACertificate_algebraic
+CACHE_NAME U017 UNCONFIRMED GPArithmetic.cx_giga_gp_algebraic
+CACHE_NAME U018 UNCONFIRMED GPArithmetic.nativeGIGACertificate_residual_eq_one
+CACHE_NAME U019 UNCONFIRMED GPArithmetic.nativeGIGACertificate_factorization_le_table
+CACHE_NAME U020 UNCONFIRMED GPArithmetic.cx_giga_gp_residual_eq_one
+CACHE_NAME U021 UNCONFIRMED URHGIGAPreLean.gpFit_prime_budgets_public
+CACHE_NAME U022 UNCONFIRMED URHGIGAPreLean.gpFit_to_intrinsicFit
+CACHE_NAME U023 UNCONFIRMED URHGIGAPreLean.gpFit_to_isFitFamily
+CACHE_NAME U024 UNCONFIRMED URHGIGAPreLean.exists_gpFit_and_isFitFamily
+CACHE_NAME U025 UNCONFIRMED MURHEquivalence.cubicSum_le_signedPrefix
+CACHE_NAME U026 UNCONFIRMED MURHEquivalence.pass_of_integratedCubicBound
+CACHE_NAME U027 UNCONFIRMED MURHEquivalence.allPass_of_integratedCubicBound
+CACHE_NAME U028 UNCONFIRMED MURHEquivalence.specNonhalt_of_integratedCubicBound
+CACHE_NAME U029 UNCONFIRMED MURHEquivalence.target_of_integratedCubicBound
+CACHE_NAME U030 UNCONFIRMED URHGIGAPreLean.compact_prime_error_supplies_CX1
+CACHE_NAME U031 UNCONFIRMED URHGIGAPreLean.dirichlet_zeros_on_line_of_compact_prime_error
+CACHE_NAME U032 UNCONFIRMED URHGIGAPreLean.dirichlet_zeros_on_line_of_CX_GIGA_GP
+CACHE_NAME U033 UNCONFIRMED URHGIGAPreLean.one_prime_controls_all
+CACHE_NAME U034 UNCONFIRMED URHGIGAPreLean.cx_giga_gp_logResidual_eq_zero
+CACHE_NAME U035 UNCONFIRMED URHGIGAPreLean.selectedRemainder_of_CX_zeroDefect
+CACHE_NAME U036 UNCONFIRMED URHGIGAPreLean.upper_four_links_of_CX
+CACHE_NAME U037 UNCONFIRMED URHGIGAPreLean.selected_URH_of_CX_GIGA_GP_six_links
+SCAN_RESULT primary=0/37 history=0/0 bases=26 outputs=52820 pairs=48066 owner_records=1 skipped=0
+I09 run=51640198909 job=159620711982
+CACHE_BINDING request=qqrh-rhred-cache-e02-f8988703f145 worker=Leaner-02 commit=13bad612d5946b400321369902d63807930d4c47 run=51640198909 attempt=1 reference_source=f8988703f145c3eae28aac477c7527c4d7086bfd historical_registry=79d3c3c8f501
+CACHE_NAME Q01 02/4.33.0/vendored,06/4.33.0/vendored QQRHPrimeRootArithmetic.PartA.partA
+CACHE_NAME Q02 02/4.33.0/vendored,06/4.33.0/vendored QQRHPrimeRootArithmetic.PartA.partA_score
+CACHE_NAME Q03 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartA.cofinal_of_CX_this
+CACHE_NAME Q04 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartB.partB_of_raw
+CACHE_NAME Q05 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartB.partB_of_budget
+CACHE_NAME Q06 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartB.partB_score_tail
+CACHE_NAME Q07 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartB.partB_factor16
+CACHE_NAME Q08 02/4.33.0/vendored QQRHPrimeRootArithmetic.PartB.partB
+CACHE_NAME Q09 07/4.33.0/vendored RHRed.RadialOrbit.eventual
+CACHE_NAME Q10 07/4.33.0/vendored RHRed.RadialOrbit.fixedBound
+CACHE_NAME Q11 07/4.33.0/vendored RHRed.RadialOrbit.closedRH
+CACHE_NAME Q12 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,07/4.33.0/vendored RHRedPrimeRoot.multiplicative_root_window
+CACHE_NAME Q13 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,07/4.33.0/vendored RHRedPrimeRoot.fixed_log_root_window
+CACHE_NAME Q14 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,07/4.33.0/vendored RHRedPrimeRoot.uniform_prime_root_window
+CACHE_NAME Q15 01/4.33.0/vendored,02/4.33.0/vendored,03/4.33.0/vendored,07/4.33.0/vendored RHRedPrimeRoot.prime_window
+CACHE_NAME Q16 02/4.33.0/vendored RHRedDiscNext.root_window
+CACHE_NAME Q17 07/4.33.0/vendored RHRedWeakPNT.primePowerError
+CACHE_NAME Q18 07/4.33.0/vendored RHRedWeakPNT.uniformTheta
+CACHE_NAME Q19 07/4.33.0/vendored RHRedWeakPNT.exists_prime_dyadic
+CACHE_NAME Q20 07/4.33.0/vendored RHRedWeakPNT.exists_prime_modEq_one_log_mem
+SCAN_RESULT primary=20/20 history=0/0 bases=26 outputs=52820 pairs=48066 owner_records=12 skipped=0
