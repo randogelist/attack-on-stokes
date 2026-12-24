@@ -16,6 +16,23 @@ current root classification.
 The frozen repository goal remains `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`.
 Montgomery is an auxiliary number-theory package and does not change that goal.
 
+## Alternative ordinary two-obligation B-Tier register
+
+[Montgomery M01/M02 — analytical and arithmetic prechains](MONTGOMERY_M01_M02_B-TIER.txt)
+records a separate sufficient reduction of the ordinary maximal-PNT target:
+
+- `M01_FIRST_HIT_EXPONENT`: actual zero-ordinate modular recurrence, with
+  finite integer binomial/Fejer coefficient donors.
+- `M02_RIESZ_SECANT`: sharp actual prime-product secant asymptotic, with an
+  equivalent finite all-zero formulation.
+
+The register derives ordinary RH and the sharp upper envelope from M02, and
+the two lower extrema from M01 using positive smoothing and cubic transfer.
+Both estimates remain open. Its new mathematical reductions are paper-level;
+the historical native receipts retain their original scope. This is an
+alternative B-Tier route, not a replacement of the canonical WA07
+classification, a new certified endpoint, or a change to the frozen project goal.
+
 ## Targets
 
 ### Ordinary target
