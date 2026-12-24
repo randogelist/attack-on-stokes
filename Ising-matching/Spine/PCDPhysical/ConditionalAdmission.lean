@@ -28,4 +28,11 @@ theorem PC31_CONDITIONAL_EXTERNAL_CLOSURE (H : PC31PhysicalTransport) :
     pcdOrderedValue pcdBondBoxes = externalBond physicalTheta :=
   PCD_BOND_ORDERED_REMOTE physicalTheta (PC31_CONDITIONAL_THETA H)
 
+theorem PC31_PHYSICAL_TRANSPORT : PC31PhysicalTransport :=
+  ⟨PC31_LOCAL_RESTRICTION, PC31_LOCAL_EVENT_TRANSPORT⟩
+
+theorem PC31_ORDERED_PHYSICAL :
+    pcdOrderedValue pcdBondBoxes = physicalPC31 :=
+  PC31_CONDITIONAL_FORMAL_CLOSURE PC31_PHYSICAL_TRANSPORT
+
 end IsingMatching.PC31Physical
