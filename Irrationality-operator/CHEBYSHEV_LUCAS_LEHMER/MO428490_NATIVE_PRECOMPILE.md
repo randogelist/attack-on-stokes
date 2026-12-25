@@ -853,3 +853,43 @@ Since the preceding 1455-line snapshot, +114 lines:
   +19 split-Frobenius order-bound lines
   +86 nonsplit-Frobenius proof-source lines
   +9 native donor import/check lines.
+
+
+## Exact Legendre order branch and proof-source pre-Lean
+
+The nonsplit candidate now includes an explicit contradiction elimination
+in the fixed-root branch. A separate exact order wrapper was created:
+  MO428490_Prelean_OrderByCharacter.lean
+  traceUnit_order_legendre_cases
+
+It combines:
+  discriminant_legendre_cases
+  traceUnit_order_dvd_card_sub_one_of_isSquare
+  traceUnit_order_dvd_card_add_one_of_nonsquare
+to obtain the exact two-case order bound:
+  Legendre(D,q)=+1 ⇒ ord(t)|(q−1)
+  Legendre(D,q)=−1 ⇒ ord(t)|(q+1).
+
+No new native imports were needed beyond request #16. The exact local
+order source remains uncompiled and unaudited; this is pre-Lean only.
+
+Updated twelve-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 37
+  NativeImports 209
+  total 1607
+Baseline 526 lines; net +1081 Lean lines.
+Since the preceding 1455-line snapshot, +152 lines:
+  +19 split-Frobenius q−1 order bridge
+  +87 nonsplit-Frobenius root descent and q+1 bridge
+  +37 exact Legendre-indexed order wrapper
+  +9 native split-polynomial donor lines.
