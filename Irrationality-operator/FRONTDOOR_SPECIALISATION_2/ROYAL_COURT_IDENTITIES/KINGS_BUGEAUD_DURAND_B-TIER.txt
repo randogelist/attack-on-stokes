@@ -588,3 +588,33 @@ the intrinsic sparse forced-zero digit branch; boundary t=2; dyadic
 upper hit-shell count-to-cover receiver and exact final capstone. Only
 two intended arithmetic WX hypotheses survive the mathematical proof
 outline; the newly written modules are not independently certified.
+
+R15 — Intrinsic ternary fair-digit measure and shared Frostman receiver
+Source registration: e047b431c9d5da660d5d123e6dbcccce08a440fc
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +433 Lean source lines (153 UniformGridPrelean, 280 IntrinsicMeasurePrelean).
+Newly compiled: 0.
+
+UniformGridPrelean:
+  UniformGrid(nu,s,N) is the explicit interval bound
+  nu([x,y]) <= ((y-x)*3^n+2)*3^(-ns), n>=N.
+  BD_uniform_grid_singleton_zero, BD_uniform_grid_interval_power,
+  BD_uniform_grid_frostman, BD_uniform_grid_hausdorff_positive generalize
+  the prior hit-law receiver to the actual masked digit product law.
+
+IntrinsicMeasurePrelean:
+  fair uniform Fin 2 law, bitLaw = countable independent product law.
+  maskedDigits/freePositions/freeCount: forced positions are literal zero.
+  BD_masked_cylinder_mass_le: prefix probability <= 2^(-F(n)).
+  BD_masked_grid: F(n)*log2 >= s*n*log3 implies the actual uniform grid
+  bound at all depths n>=N, using native finite ternary span count.
+  BD_masked_rational_null, BD_maskedLaw_cantor:
+  atomless law and mass 1 on Cantor set.
+  BD_cantor_irrational_dim_lower: all-free specialization supplies
+  ofReal(delta) <= dimH(C minus Q), derived without a dimension premise.
+
+Remaining intrinsic branch: construct sparse forced-zero mask with F(n)/n
+eventually above every a<1/t, and prove its actual rational approximation
+support via reduced ternary truncations. This is a deterministic analytical
+construction, not a third arithmetic WX. Boundary t=2 needs Dirichlet and
+the Cantor upper cover. Upper shell and final capstone still to assemble.
