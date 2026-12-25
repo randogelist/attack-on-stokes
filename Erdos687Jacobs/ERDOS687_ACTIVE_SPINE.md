@@ -319,3 +319,26 @@ FiniteReindex + FiniteSquareSieve and their dependency closure.
 No precompile build has run, and the pinned provider's runtime is still
 unimplemented/unverified. No ! or !! signal.
 D82/D90 remains the sole active WX.
+
+
+## 16. D91 correction and local-operator interface
+
+Correction: a scalar product over all local factors does not encode the
+separate congruence exclusions, because a factor associated with q'
+can be divisible by q. The scalar reduction in the first D91 draft is
+withdrawn.
+
+The valid interface is the family F_q(a)=product_{k in A}(a-b_{q,k})
+with q|F_q(a) iff a lies in one of the forbidden residue classes modulo q.
+Admissibility is the vector of local conditions q∤F_q(a), not avoidance
+of small prime divisors of one scalar integer.
+
+The square-sieve donor therefore needs a multi-modulus local predicate
+and a re-proved pointwise majorant. The exact CRT row density and
+rho(l) error analysis remain valid. See
+ERDOS687_PRECOMPILE_ATTACHMENTS.md §§12–16.
+
+This is a material correction, not closure. The existing native
+FiniteSquareSieve operators remain precompile candidates, but their
+integer-divisibility majorant is not yet attached to the local vector
+predicate.
