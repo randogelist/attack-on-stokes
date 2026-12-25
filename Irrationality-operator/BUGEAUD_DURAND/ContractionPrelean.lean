@@ -54,7 +54,7 @@ theorem BD_absorb_constant {h k : ℕ} {u v K P Q : ℝ}
     (hK : K ≤ weight h k (u-v))
     (hstep : weight h k u * Q ≤ K * P) :
     weight h k v * Q ≤ P := by
-  apply (mul_le_mul_left₀ (BD_weight_pos h k (u-v))).mp
+  apply (mul_le_mul_iff_of_pos_left (BD_weight_pos h k (u-v))).mp
   calc
     _ = weight h k u * Q := by
       rw [← mul_assoc, ← BD_weight_exponent_add]
@@ -136,7 +136,7 @@ theorem BD_collision_geometric (C : ℕ → ℝ) (s v K : ℝ)
     (hs : s < v) (hscaled : ∀ n, weight 0 n v * C n ≤ K) (n : ℕ) :
     weight 0 n s * C n ≤ K * ((3 : ℝ)^(s-v))^n := by
   have hw := (BD_weight_pos 0 n (v-s))
-  apply (mul_le_mul_left₀ hw).mp
+  apply (mul_le_mul_iff_of_pos_left hw).mp
   calc
     _ = weight 0 n v * C n := by
       rw [← mul_assoc, ← BD_weight_exponent_add]
