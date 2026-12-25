@@ -398,3 +398,34 @@ No conjectural inputs in these declarations. N02 still needs the
 fraction-field coprimality adapter; N03 resultant/evaluation and N04
 numerical tangent receiver remain to implement. N05 actual arithmetic
 tangent admission remains open.
+
+13. NATIVE LEAN CERTIFICATE: FRACTION-FIELD BEZOUT R1
+----------------------------------------------------
+Source SCHANUEL/MO438294Bezout.lean
+Pinned source c28adc702b6521d0675c6120c1f96c02bf716415
+https://github.com/randogelist/test/actions/runs/51696557832/job/159807632832
+Native PASS, 2994 jobs, exit code 0; five audits, each only
+propext, Classical.choice, Quot.sound.
+
+Promoted N02/N03 via Gauss lemma and field-valued evaluation:
+  fraction_coprime_of_not_dvd
+  eval₂_ne_zero_of_fraction_coprime
+  irreducible_relation_tangent_ne_zero
+  eq_zero_of_admission
+  admission_iff_injective
+
+Exact generic theorem: over any characteristic-zero field K, with
+injective coefficient evaluation f : K[X] → L into a field, nonzero
+y in L and nonzero alpha in K, an irreducible P in K[X][Y] with
+ev_f,y(P)=0 has ev_f,y(E_alpha P) !=0.
+The proof uses the native single-monomial result, Gauss's lemma,
+Bézout in K(X)[Y], extension of f via IsFractionRing.lift, and
+evaluation. It avoids explicit denominator normalization.
+Factorization induction yields the exact equivalence between
+arithmetic tangent admission on all P and injectivity of the
+bivariate evaluation, without requiring that a minimal relation
+be supplied as a hypothesis.
+N04 generic receiver compiled. Specialization to the exact numerical
+MO-438294 parameter field and algebraic-independent pair is next.
+N05 actual numerical tangent admission remains OPEN. This certificate
+does not prove it or the original number-theoretic statement.
