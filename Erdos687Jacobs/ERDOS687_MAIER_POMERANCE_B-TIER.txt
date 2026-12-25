@@ -1574,3 +1574,118 @@ TWELFTH CROSS-INFERENCE PASS: EXACT CRT INCLUSION-EXCLUSION AND INTERVAL DISCREP
 
   ACTIVE WX COUNT: 7 (D05,D12,D15,D21,D35,D42,D47).
   No active WX closed in this pass.
+
+
+THIRTEENTH CROSS-INFERENCE PASS: AUDIT THE ACTUAL LEFTTOSOLVE ROUTE TREE
+
+  SOURCE CHECK
+    Upstream problem definition:
+      google-deepmind/formal-conjectures/
+      FormalConjectures/ErdosProblems/687.lean
+      commit 5f2098d5aa4410777edbbc2d49b5b8671eec7835.
+    Exact Y:
+      Y(x)=sSup {y | Green46.IsCoveredByResidues x y}.
+      Here x is the largest allowed prime, not the number of primes.
+      The conjecture is Y(x)=O(x log^(2+epsilon) x) for every epsilon>0.
+    Exact upstream reduction R1:
+      H1 = exists C>=0, Y(x)=O(x log²x (loglog x)^C).
+      H2 = fixed loglog powers are absorbed by any positive extra log power.
+      R1.H1.R1 child:
+        H1 = Y(x)=O(x log²x) (stronger, optional sufficient leaf).
+        H2 = child -> parent via C=0, proved upstream.
+    Our direct Lean theorem erdos687_maier_pomerance_of_parent
+    correctly formalizes R1's parent-to-target implication. We do not
+    need the stronger C=0 child if we prove the parent estimate directly.
+
+  IMPORTANT ALTERNATIVE UPSTREAM ROUTE R2
+    Upstream source:
+      reductions/Erdos687.erdos_687.variants.maier_pomerance.R2.lean
+      commit e7f3012bac1c63db278975046092823cdf4decc9.
+    R2 decomposes a cover into:
+      H1: initial small-prime sieve leaves more survivors than remaining
+          primes (singleton assignment obstruction);
+      H2: every partial packing U of multi-survivor prime classes leaves
+          more unassigned survivors than unused primes (packing obstruction).
+    Its exact combinatorial lemma:
+      cover_iff_packing_budget.
+    Its pair-label lemma:
+      prime_label_unique: for p,q>sqrt(y), two distinct positions
+      cannot be congruent modulo both p and q, because pq>y.
+    Dossier shows R2 has two open hypotheses H1 and H2, with a large
+    nested reduction tree beneath H2. It is not a one-leaf route and
+    should not be called simpler overall without closing H2.
+
+  D48 — ERDOS687_R2_INITIAL_SURVIVOR_BUDGET
+    Upstream R2.H1 statement:
+      for y=floor(x log^(2+epsilon)x)+1 and z=min(x,sqrt(y)),
+      survivors after arbitrary forbidden classes p<=z
+      exceed the number of remaining primes z<p<=x.
+    The R2 source comment explicitly invokes OpenAI Theorem 1.2 from
+    "A quadratic bound for Jacobsthal's function":
+      initial survivors >= c*y*loglog(y)/(log y)^2
+      after sieving a prefix of asymptotic length y/4 with cutoff
+      about sqrt(y)*log(y)/4.
+    Since y~x log^(2+epsilon)x and log y~log x,
+      survivors >= c' x log^epsilon(x) loglog(x).
+    By PNT,
+      #{p:z<p<=x} <= pi(x) << x/log x.
+    Their ratio is >> log^(1+epsilon)(x) loglog(x) -> infinity.
+    Thus R2.H1 follows for every fixed epsilon>0, uniformly in the
+    arbitrary residue assignment, conditional only on the stated
+    OpenAI survivor theorem and standard PNT.
+    Classification: CX-assisted derivation (not a new unconditional
+    theorem of this project). If Theorem 1.2 is accepted as an explicit
+    literature input, the on-paper derivation is complete.
+    This can eliminate the R2 singleton obstruction, but R2.H2 remains.
+
+  R2.H2 REMAINING PACKING OBSTRUCTION
+    H2 asks, for every partial packing U of survivors into prime classes
+    p>sqrt(y), with each used class containing at least two survivors:
+      |U| + (#unused primes) < (#all initial survivors).
+    prime_label_unique proves that any pair of positions can share
+    at most one such prime. This exact uniqueness fact does not by
+    itself yield the required packing budget.
+    Pair uniqueness gives
+      sum_p binom(g_p,2) <= binom(S,2),
+    where g_p is the size of the p-labelled group and S is the total
+    survivor count. This is too weak to imply
+      sum_p(g_p-1) < S - pi(x; z,x)
+    without an additional distribution/packing estimate.
+    Therefore H2 remains a substantive arithmetic-combinatorial input.
+    Do not mark the R2 route closed merely from prime_label_unique.
+
+  ROUTE DECISION
+    R1 parent route remains the primary target because it has one
+    selected analytic parent obligation and an already verified
+    parent-to-conjecture reduction. Its stronger C=0 child is optional.
+    R2.H1 is now a tractable CX-assisted side result (D48), but R2.H2
+    has a substantial separate packing tree. Do not switch primary
+    target to R2 until H2 is materially reduced.
+
+  EVIDENCE AND SCOPE CORRECTION
+    The upstream FormalConjectures statement confirms:
+      OAI26a proves only the stated Jacobsthal quadratic bound
+      h(k)<<k², yielding Y(x)<<x²/log²x and Y=o(x²).
+    The stronger survivor-count input used in R2.H1 is specifically
+    Theorem 1.2 as cited in the R2 reduction comment; keep it as an
+    explicit CX_OAI_SURVIVOR_THEOREM_1_2 input and verify its exact
+    hypotheses from the preprint before using it. Do not conflate it
+    with the weaker h(k)<<k² corollary.
+
+  UPDATED ACTIVE PRIMARY WX
+    The primary R1 parent target is still:
+      D05: exists C>=0, Y(x)=O(x log²x (loglog x)^C).
+    Its internal analytic route may use:
+      D12 first-removal estimate,
+      D15 periodic-to-short-interval transition,
+      D21 shifted survivor energy/variance,
+      D35 autocorrelation discrepancy,
+      D42 weighted gcd large-sieve.
+    D47 blockwise CRT is an alternative candidate, not independently
+    necessary if D42 closes.
+    R2 side route:
+      D48 initial survivor budget is CX-assisted and potentially closable.
+      R2.H2 packing budget remains OPEN, with its own nested leaves.
+    For the primary R1 target, retain active WX count 6 as previously
+    registered (D05,D12,D15,D21,D35,D42). D47 is an alternative provider
+    and is not counted as a separate primitive obligation.
