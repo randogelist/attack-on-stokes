@@ -80,7 +80,8 @@ UNKNOWN.
 ## Current status
 
 Prepared and registered in the opt-in NativeImports library.
-Native worker request: not yet recorded in this file.
+Native worker request: SUBMITTED; see Scheduler binding below.
+Native worker queue/run state: UNKNOWN (no polling performed).
 Native build result: UNKNOWN.
 Cache receipt: UNKNOWN.
 
