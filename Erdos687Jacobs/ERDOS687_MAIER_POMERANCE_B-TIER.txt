@@ -6303,3 +6303,48 @@ BATCH J UPDATE — CHARACTER PARSEVAL PRECOMPILE RETRY
   The first failure was a tactic mismatch, not a mathematical
   counterexample. The corrected exact-term rewrite is now under
   native verification.
+
+
+PAP FREEZE: PAP-687 IS NOW THE FINAL PRIME-ARITHMETIC INTERFACE
+
+  Frozen statement:
+    For every x≥2 and arbitrary assignment a(p) of one forbidden
+    residue modulo each prime p≤x, choose B(x) and z(x)≤x and form
+      S_{x,a}={1≤n≤B(x): n≠a(p) mod p for all p≤z(x)}.
+    The frozen PAP-687 inequality is
+      Σ_{z(x)<p≤x} #{n∈S_{x,a}:n≡a(p) mod p} < |S_{x,a}|,
+    uniformly in x and a, with
+      B(x)=O(x log²x (loglog x)^C), C≥0.
+
+  This is the direct sufficient prime-arithmetic property. It is
+  intentionally stronger/more concrete than the bare D137-D139
+  variance statement. The variance/large-sieve formulation is now
+  classified only as a candidate route to PAP-687; no unproved
+  variance-to-occupancy implication is assumed.
+
+  DOWNSTREAM LEAN CHAIN:
+    PAP687
+      -> D12Input
+      -> ERDOS687_R1_H1
+      -> ERDOS687_MAIER_POMERANCE.
+
+  The finite union-bound receiver and D12-to-parent-to-target chain
+  are source-formalized. The old admitted d90_unionBound_budget theorem
+  was removed; PAP687 is an explicit hypothesis, not an axiom and not
+  a proved arithmetic theorem.
+
+  Frozen specification:
+    Erdos687Jacobs/ERDOS687_PAP_FROZEN.md
+  Lean carrier:
+    Erdos687Jacobs.Spine.PAP687
+  Package-root endpoint:
+    Erdos687Jacobs.ERDOS687_PAP687_CONDITIONAL_CLOSURE
+
+  The remaining mathematical obligation is now exactly PAP-687 itself.
+  Native package compilation is pending; do not call the Lean chain
+  build-verified until its matching worker receipt passes.
+
+  Lean source delta for PAP interface:
+    D90Attempt.lean: 115 -> 122 lines (+7 net; sorry removed).
+    Erdos687Jacobs.lean: 30 -> 40 lines (+10).
+    Total theorem source delta: +17 lines.
