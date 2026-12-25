@@ -91,7 +91,9 @@ theorem NDS_gate_preservation_iff {d : ℕ} (q : ℕ) (U : Finset (GridIndex d))
   constructor
   · intro hn
     have H := dvd_sub hn hold
-    simpa [add_comm,add_sub_cancel_right] using H
+    have he : spectralGate q U x y l l' + gateIncrement q U x y h k l l' -
+        spectralGate q U x y l l' = gateIncrement q U x y h k l l' := by ring
+    rwa [he] at H
   · exact dvd_add hold
 
 def gateCheck {d : ℕ} (q : ℕ) (U A L : Finset (GridIndex d)) : Prop :=
@@ -107,12 +109,13 @@ theorem NDS_gateCheck_iff {d : ℕ} (q : ℕ) (U A L : Finset (GridIndex d))
   constructor
   · intro h l hl l' hl' hne
     have H := h l (hL hl) l' (hL hl') hne
-    simpa [spectralGate,maskIndicator,hl,hl',NDS_maskFunctional_indicator q U A hA] using H
+    rw [spectralGate,NDS_maskFunctional_indicator q U A hA] at H
+    simpa [maskIndicator,hl,hl'] using H
   · intro h l _ l' _ hne
     by_cases hl : l ∈ L
     · by_cases hl' : l' ∈ L
-      · simpa [spectralGate,maskIndicator,hl,hl',NDS_maskFunctional_indicator q U A hA]
-          using h l hl l' hl' hne
+      · rw [spectralGate,NDS_maskFunctional_indicator q U A hA]
+        simpa [maskIndicator,hl,hl'] using h l hl l' hl' hne
       · simp [spectralGate,maskIndicator,hl']
     · simp [spectralGate,maskIndicator,hl]
 
