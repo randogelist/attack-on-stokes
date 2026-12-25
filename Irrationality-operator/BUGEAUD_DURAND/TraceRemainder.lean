@@ -37,8 +37,11 @@ theorem BD_totient_divisor_sum (q : ℕ) :
     (∑ d ∈ q.divisors, ArithmeticFunction.moebius d*((q/d:ℕ):ℤ)) =
       (q.totient:ℤ) := by
   have he := BD_totient_zero_mode q
-  rw [ArithmeticFunction.mul_apply, Nat.sum_divisorsAntidiagonal] at he
-  simpa [ArithmeticFunction.id_apply] using he
+  rw [ArithmeticFunction.mul_apply] at he
+  calc
+    _ = ∑ i ∈ q.divisorsAntidiagonal, ArithmeticFunction.moebius i.1*(i.2:ℤ) :=
+      (Nat.sum_divisorsAntidiagonal (fun d e : ℕ => ArithmeticFunction.moebius d*(e:ℤ)) (n := q)).symm
+    _ = _ := by simpa [ArithmeticFunction.id_apply] using he
 
 /-- Zero-mode Möbius coefficient of a positive denominator greater
 than one. The unit-boundary term cancels exactly. -/
@@ -48,8 +51,8 @@ theorem BD_mobius_window_zero (q c : ℕ) (hq : q ≠ 1) :
   classical
   calc
     _ = ∑ d ∈ q.divisors,
-        (2:ℤ)*c*(ArithmeticFunction.moebius d*((q/d:ℕ):ℤ))+
-          ArithmeticFunction.moebius d := by
+        ((2:ℤ)*c*(ArithmeticFunction.moebius d*((q/d:ℕ):ℤ))+
+          ArithmeticFunction.moebius d) := by
       apply Finset.sum_congr rfl
       intro d hd
       push_cast
@@ -78,8 +81,7 @@ theorem BD_reduced_trace_split {K : Type*} [Field K] {M : ℕ}
   simp_rw [hw,mul_add]
   rw [Finset.sum_add_distrib]
   have he := congrArg (fun x : ℤ => (x:K)) (BD_mobius_window_zero q c hq1)
-  push_cast at he
-  push_cast
+  simp only [Int.cast_sum,Int.cast_mul,Int.cast_natCast,Int.cast_ofNat] at he
   rw [he]
 
 #print axioms BD_windowTrace_split
