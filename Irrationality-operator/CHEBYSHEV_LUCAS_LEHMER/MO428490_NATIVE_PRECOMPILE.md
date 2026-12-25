@@ -622,3 +622,57 @@ Baseline 526 lines; net +675 Lean lines.
 Since the preceding 1136-line snapshot, +65 lines:
   +64 Fibonacci proof-source lines
   +1 native gcd-scaling #check line.
+
+
+## Exact Frobenius / quadratic-character donor expansion — request #12
+
+Expanded NativeImports/MO428490.lean with the exact native declarations:
+  FiniteField.orderOf_frobeniusAlgHom
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+  FiniteField.roots_X_pow_card_sub_X
+  ZMod.frobenius_zmod
+  ZMod.orderOf_units_dvd_card_sub_one
+  ZMod.orderOf_dvd_card_sub_one
+  IntermediateField.adjoin.finrank
+  Polynomial.Irreducible.natDegree_dvd_finrank
+
+Static source inspection matched all eight declarations to the pinned
+native source files. These are the precise ingredients for the remaining
+Legendre branch:
+- χ(D,q)=1: D is a square in ZMod q, so the quadratic trace polynomial
+  splits and Frobenius fixes the selected root; use the prime-field
+  order-divides-q−1 theorem.
+- χ(D,q)=−1: D is nonsquare, so the quadratic is irreducible; the
+  generated simple extension has degree two, and Frobenius has order
+  two, yielding t^q=t⁻¹ and order divides q+1.
+
+This route is now attached to the native donor surface. The actual
+quadratic-formula/irreducibility and Frobenius-action bridge remains
+to be formalized in proof source; no endpoint is promoted by #check.
+
+Immutable request #12:
+  mo428490-native-precompile-e04-20261225-12
+  source commit 5ce9738e8e7374903cf72c134e279c0a6df039c5
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-12.json
+  publication acknowledgement 078830dfb2a36acd9dd37674c5c993101d2ed012
+  request read-back SHA 12954d4ed267e1cbf21b3e4204c3660419aaa152
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no proof candidate is imported into the donor module.
+
+Updated seven-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 181
+  total 1209
+Baseline 526 lines; net +683 Lean lines.
+Since the preceding 1201-line snapshot, +8 lines, all native #check
+attachments. No mathematical proof source lines were added in this batch.
