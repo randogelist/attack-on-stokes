@@ -1426,3 +1426,14 @@ FROZEN_ERDOS_MIN interface. The package root imports the alias.
 This is exact algebraic pre-Lean preparation only. The centered
 inequality is not estimated; compilation is UNKNOWN; no worker
 request or evidence promotion. The primitive WX remains one.
+
+
+## 13. Maximal-deviation pre-Lean bridge
+
+Prepared module: `Erdos687Jacobs.Spine.FrozenErdosMinMaximal`.
+It accepts a one-sided envelope for each selected prime deviation,
+sums those bounds into the centered discrepancy, and maps a strict
+aggregate envelope margin to the existing PAP687 carrier. This is
+the exact finite receiver for a D141-style provider. It does not
+supply the arithmetic pointwise or aggregate estimates. Package root
+imports the module. Source-only; no compilation or worker request.
