@@ -109,21 +109,27 @@ theorem traceUnit_order_dvd_card_sub_one_or_add_one [Fintype K] (c : K) :
   have hq : φ (traceUnit c) = (traceUnit c) ^ Fintype.card K := by
     rw [FiniteField.coe_frobeniusAlgHom]
   rcases frobenius_traceUnit_eq_or_inv (K := K) c with hfix | hswap
-  · have hpow : (traceUnit c) ^ (Fintype.card K - 1) = 1 := by
+  · have htq : (traceUnit c) ^ Fintype.card K = traceUnit c := by
+      calc
+        (traceUnit c) ^ Fintype.card K = φ (traceUnit c) := hq.symm
+        _ = traceUnit c := hfix
+    have hpow : (traceUnit c) ^ (Fintype.card K - 1) = 1 := by
       have hmul :
           (traceUnit c) ^ (Fintype.card K - 1) * traceUnit c =
             1 * traceUnit c := by
-        rw [← pow_succ, Nat.sub_add_cancel hcard, hq] at hfix
-        simpa [φ] using hfix.symm
+        rw [← pow_succ, Nat.sub_add_cancel hcard, htq]
       exact mul_right_cancel₀ ht hmul
     exact Or.inl (orderOf_dvd_iff_pow_eq_one.mpr hpow)
-  · have hpow : (traceUnit c) ^ (Fintype.card K + 1) = 1 := by
+  · have htq : (traceUnit c) ^ Fintype.card K = (traceUnit c)⁻¹ := by
+      calc
+        (traceUnit c) ^ Fintype.card K = φ (traceUnit c) := hq.symm
+        _ = (traceUnit c)⁻¹ := hswap
+    have hpow : (traceUnit c) ^ (Fintype.card K + 1) = 1 := by
       calc
         (traceUnit c) ^ (Fintype.card K + 1) =
             (traceUnit c) ^ Fintype.card K * traceUnit c := by
               rw [pow_succ]
-        _ = (traceUnit c)⁻¹ * traceUnit c := by
-              rw [← hq, hswap]
+        _ = (traceUnit c)⁻¹ * traceUnit c := by rw [htq]
         _ = 1 := inv_mul_cancel₀ ht
     exact Or.inr (orderOf_dvd_iff_pow_eq_one.mpr hpow)
 
