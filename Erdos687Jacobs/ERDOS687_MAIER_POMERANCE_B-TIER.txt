@@ -5491,3 +5491,75 @@ PRELEAN ROUND 63: D129 EXACT PRINCIPAL-CHARACTER MEAN OF PREFIX DISCREPANCY
   No worker request submitted.
   No ! or !! worker signal.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 64: D130 EXACT LOCAL FACTORIZATION OF THE RAMANUJAN PRINCIPAL TERM
+
+  This resolves the moving-set caveat left open in D129 at the
+  coefficient level. It uses the actual p-dependent CRT product set,
+  not a fixed R_l substituted into the unit-mean formula.
+
+  Let l=∏_{q|l}q be squarefree, B_q=A mod q as a DISTINCT residue set,
+  ν_q=|B_q|, and choose one b_q∈B_q for each q|l. The CRT tuple
+  b=(b_q) corresponds to one residue modulo l. Let
+    c_q=(l/q)*(l/q)^(-1 mod q) mod l.
+  For h mod l, the additive phase from the translated forbidden
+  residue tuple is
+    e_l(-h Σ_q c_q a_q) * e_l(hp Σ_q c_q b_q).
+  Average the p-dependent factor over p∈(Z/lZ)^×. By CRT,
+    (1/φ(l))Σ_{p∈U_l}e_l(hp Σ_q c_q b_q)
+      =∏_{q|l} c_q(hb_q)/(q-1),
+  where c_q(n)=Σ_{u mod q,u≠0}e_q(un) is the prime Ramanujan sum:
+      c_q(n)=q-1 if q|n, and -1 otherwise.
+  The sum over all distinct CRT tuples b∈∏B_q factors. Thus the exact
+  principal-character projection of the CRT Fourier coefficient is
+    P_h(A,a,l)
+      =∏_{q|l} e_q(-ξ_q a_q) M_q(h,A),
+  with ξ_q=h*(l/q)^(-1 mod q) mod q and
+    M_q(h,A)=
+      ν_q                         if q|h,
+      (q-ν_q)/(q-1)               if q∤h and 0∈B_q,
+      -ν_q/(q-1)                  if q∤h and 0∉B_q.
+  This is an exact local factorization for the moving translated
+  product set, uniform in all arbitrary labels a_q.
+
+  In particular:
+    |M_q(h,A)|≤ν_q if q|h;
+    |M_q(h,A)|≤max(ν_q,q-ν_q)/(q-1)≤1 if q∤h.
+  Therefore
+    |P_h(A,a,l)|
+      <= (∏_{q|l,q|h}ν_q) *
+         (∏_{q|l,q∤h} max(ν_q,q-ν_q)/(q-1)).
+  For q>diam(A), ν_q=r and 0∉B_q (if A⊆[1,K] and q>K), so
+    M_q=-r/(q-1) whenever q∤h, giving a factor r/(q-1).
+  Thus the principal projection has strong large-prime suppression
+  at every frequency not divisible by the corresponding q. Frequencies
+  divisible by many large q are sparse and are handled by D122-D126.
+
+  D130 PRINCIPAL PREFIX SUM:
+    The actual principal contribution to the D97 prefix error is the
+      finite sum over h=1,...,l-1 of c_l(h,s)P_h(A,a,l),
+    with c_l(h,s)=l^(-1)Σ_{0≤n<s}e_l(hn).
+  D130 gives P_h as an explicit product of local factors. The h-sum
+  is no longer an opaque moving-set rank discrepancy: it is a
+  multiplicative local weight over the CRT coordinates, paired with
+  the known interval-prefix Fourier coefficient.
+  The remaining task is to bound this h-sum uniformly in s and labels,
+  then sum over l and A with D112 coefficients. Because the local
+  factors depend only on whether q|h and whether 0∈A mod q, the
+  h-sum can be regrouped by gcd(h,l), followed by an exact incomplete
+  Ramanujan sum over the reduced modulus. This is the next finite
+  identity to derive.
+
+  CLASSIFICATION:
+    D130: AX exact principal-character factorization.
+    Uniform bound for the weighted h-prefix sum: WX subproblem.
+    D128 nonprincipal GRH contribution: still requires complete
+    weighted summation.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact factorization of the moving principal term.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
