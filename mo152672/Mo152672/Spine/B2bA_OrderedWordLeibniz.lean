@@ -68,6 +68,14 @@ theorem orderedWord_leibniz
         apply List.map_congr_left
         intro p hp
         exact hterm p
+      have hsum (l : List (List ι × List ι)) :
+          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
+            orderedWordTerm D a b (p.1, i :: p.2))).sum =
+          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2))).sum +
+            (l.map (fun p => orderedWordTerm D a b (p.1, i :: p.2))).sum := by
+        induction l with
+        | nil => simp
+        | cons p l ih => simp [ih, add_assoc]
       calc
         ((List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w)).sum)
             =
