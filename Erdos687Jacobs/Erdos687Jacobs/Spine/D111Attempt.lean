@@ -113,8 +113,8 @@ product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
 the binomial coefficient counts the offset subsets containing that image.
 
-This is the finite D111 identity. Its proof is deliberately left as the
-single formalization task for the assigned Leaner-02 attempt. -/
+This is the finite D111 identity. The proof expands the local factors,
+exchanges the finite sums, and counts extensions of each assignment image. -/
 theorem d111_cross_prime_moment_expand
     {Q K : Type*} [Fintype Q] [DecidableEq Q] [Fintype K] [DecidableEq K]
     (J : Finset K) (z : Q → K → ℂ) (r : ℕ) :
