@@ -1699,3 +1699,20 @@ LiteratureLimitCX.lean +154 lines, source
  177f774890348ca2ad55ce564ffeec89dc4bb810.
 R1 https://github.com/randogelist/test/actions/runs/51749318757
  submitted; verification pending. No red signal.
+
+LITERATURELIMITCX R1 NATIVE PASS (08:43 CET)
+https://github.com/randogelist/test/actions/runs/51749318757/job/159978384044
+Actual compiler exit0; five clean standard-axiom audit lists.
++154 Lean lines (3013 NDS source plus 4-line donor repair).
+NDS_GL_spectral_limit_from_CXs verified:
+  CX_GL_compactness -> CX_LM_test_duality ->
+  CX_KLM_convolution_test -> CX_GL_spectral ->
+  given bounded measurable stages and limit, finite union volumes,
+  actual symmetric-difference volume ->0, positive mass, stage
+  spectrality -> isSpectral B.
+This is strict conditional analytical closure relative to those
+four established literature interfaces. Moving-kernel and test
+transport are actual native proofs. The general nonmonotone
+arithmetic-tower geometry and existence still need attachment.
+No red signal until exact RemoteEndpoint is obtained without
+open arithmetic or bridge inputs.
