@@ -9719,3 +9719,141 @@ still requires a separate estimate for these linear forms.
 
 Status: D375-D376 on-paper closed; D377 dependency update.
 The single primitive WX remains PAP-687/HM.
+
+
+
+## 313. D378 — Aggregate factorial collision count over large primes
+
+Fix θ=2/5, z=x^{2/5}, and B<z^3. Let S⊂[1,B]
+be the rough population, N=|S|. For j≥2 define
+  T_j(p)=Σ_{b mod p}(M_p(b))_j.
+Equivalently, T_j(p) counts ordered j-tuples of pairwise
+distinct elements of S that are all congruent modulo p.
+
+For any fixed ordered distinct tuple (t_1,…,t_j), every
+prime p>z contributing to this tuple divides the nonzero
+difference t_2−t_1. By B<z^3, that difference has at most
+two distinct prime factors exceeding z. Therefore the tuple
+is counted by at most two primes p>z.
+
+Interchanging finite sums gives the exact aggregate bound
+  Σ_{z<p≤x} T_j(p) ≤ 2 (N)_j ≤ 2N^j.
+
+More generally, for any dyadic block P⊂(z,x],
+  Σ_{p∈P}T_j(p)≤2N^j.
+
+This is uniform in the CRT translation and all forbidden
+residue labels. It is substantially stronger than estimating
+T_j(p) separately by N(B/p)^{j−1} and then summing p.
+
+The bound uses only pairwise distinctness and the short
+interval diameter. It does not use a distribution theorem
+for rough numbers.
+
+
+## 314. D379 — Exact coefficient generating function for the centered moment
+
+The D340 coefficient
+  A_{m,j}(λ)=Σ_{r=j}^m binom(m,r)(−λ)^{m−r}{r brace j}
+has the exponential generating function
+  A_{m,j}(λ)
+    = (m!/j!) [t^m] e^{−λt}(e^t−1)^j.
+
+This follows from
+  (e^t−1)^j/j! = Σ_{r≥j}{r brace j}t^r/r!
+and multiplication by e^{−λt}.
+
+Thus
+  μ_m(p)=Σ_{j=0}^m A_{m,j}(N/p)T_j(p)
+is the exact factorial-moment expansion, with T_0(p)=p
+and T_1(p)=N.
+
+Combining D378 with this formula gives a tempting aggregate
+bound for j≥2:
+  Σ_{p∼P} |A_{m,j}(N/p)| T_j(p)
+    ≤ 2N^j sup_{p∼P}|A_{m,j}(N/p)|.
+
+However, this absolute-coefficient bound is not known to be
+at the HM scale. The coefficients alternate and can be large
+when N/p≫m. Taking absolute values before summing j destroys
+the centering. The complete signed Stirling combination must
+be retained or reorganized.
+
+D379 is an exact coefficient identity; no HM estimate follows
+from the naive absolute sum.
+
+
+## 315. D380 — Common-prime divisibility is stronger than edgewise collision counting
+
+For a fixed ordered distinct j-tuple, the condition that all
+coordinates lie in one residue class modulo p is
+  p | gcd(t_2−t_1,…,t_j−t_1).
+Hence the number of contributing primes p>z is bounded by
+the number of prime divisors >z of this single gcd, and is
+therefore at most two under B<z^3.
+
+This is sharper than counting all pairwise collision edges:
+the common-class condition is controlled by one anchored gcd,
+not by the union of binom(j,2) differences.
+
+Consequently D378 has no m² loss:
+  Σ_{z<p≤x}T_j(p)≤2(N)_j.
+
+This suggests changing the order of operations in HM:
+first sum the factorial occupancy moments over p using the
+common gcd, then apply the signed coefficient transform.
+The obstacle is that λ=N/p varies with p, so A_{m,j}(N/p)
+cannot be pulled outside the prime sum without a uniform
+coefficient majorant. A Taylor/derivative expansion in λ
+would introduce weighted prime sums of T_j(p) log p or
+p^{-s}T_j(p); these remain bounded by the same two-prime
+support only when the weights are controlled pointwise.
+
+A viable closure would require a signed identity that combines
+the j-sum before applying the common-gcd divisor bound.
+No such identity is established here.
+
+
+## 316. D381 — Revised high-moment target using common gcd
+
+The exact moment can also be written directly as
+  μ_m(p)=Σ_{(t_1,…,t_m)∈S^m} K_{p,m}(t_1,…,t_m),
+where K is D146's centered partition kernel.
+
+For each tuple, let g(t)=gcd of all nonzero differences
+among its distinct coordinate values (take g=0 if all
+coordinates are equal). If the tuple has at least two
+distinct values, then every p>z for which π_p(t) is
+coarser than π_Z(t) divides g(t). Thus there are at most
+two exceptional primes p>z.
+
+The sum over p in a dyadic block can therefore be split into:
+  (i) non-collision baseline terms, for which π_p=π_Z;
+  (ii) at most two collision corrections per tuple.
+
+Unlike D337's pairwise-edge count, this is a common-gcd
+support bound with O(1) exceptional primes per tuple.
+
+But the baseline contribution is present for almost every
+prime and can be large with alternating sign. The at-most-two
+correction bound does not by itself control its cancellation.
+This is the precise point where the full centered kernel must
+be summed before taking absolute values.
+
+D378-D381 are exact aggregate support reductions. They do
+not establish HM or PAP-687.
+
+
+## 317. Updated priority
+
+The best new arithmetic entry point is D378/D380:
+  Σ_{p>z} T_j(p)≤2N^j.
+
+This removes the combinatorial m² exceptional-prime loss
+from the factorial occupancy counts. The next step is to
+derive a centered factorial transform in which the p-dependent
+coefficients A_{m,j}(N/p) are combined before absolute values,
+or to find a direct polynomial in the common gcd whose
+large-prime divisor sum is bounded by the two-prime support.
+
+The active primitive WX remains one: prove HM/PAP-687.
