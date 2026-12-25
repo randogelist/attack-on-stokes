@@ -55,7 +55,8 @@ theorem BD_upper_counts_of_remainder (A : GlobalRemainderArithmetic) :
   have hp1 : 1 ≤ ((2:ℝ)^s)^j := one_le_pow₀ hbase
   by_cases hj : 5 ≤ j
   · have hQ : 1 ≤ (shellQ j:ℝ) := by
-      exact_mod_cast BD_shellQ_pos j
+      have hN : 1 ≤ shellQ j := BD_shellQ_pos j
+      exact_mod_cast hN
     have hex : 2-(1-δ)*t ≤ s := by
       have hh : 2-(1-δ)*t ≤ countExponent t := le_max_right _ _
       dsimp [s]
@@ -65,7 +66,7 @@ theorem BD_upper_counts_of_remainder (A : GlobalRemainderArithmetic) :
         _ ≤ L*((shellQ j:ℕ):ℝ)^(2-(1-δ)*t) := by
           unfold globalZeroMode
           have he := BD_global_zero_mode_bound t (by linarith) j 2
-          simpa [L] using he
+          convert he using 1 <;> norm_num [L]
         _ ≤ L*((shellQ j:ℕ):ℝ)^s :=
           mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hQ hex) hL
         _ = _ := by rw [BD_shell_Q_rpow]
@@ -80,7 +81,7 @@ theorem BD_upper_counts_of_remainder (A : GlobalRemainderArithmetic) :
       exact Finset.single_le_sum (fun k _ => Nat.cast_nonneg (totalHits t k)) hjs
     calc
       _ ≤ D := hsingle
-      _ ≤ D*((2:ℝ)^s)^j := by nlinarith only [mul_le_mul_of_nonneg_left hp1 hD]
+      _ ≤ D*((2:ℝ)^s)^j := by simpa using mul_le_mul_of_nonneg_left hp1 hD
       _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) hp
 
 #print axioms BD_shell_Q_rpow
