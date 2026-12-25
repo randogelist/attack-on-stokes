@@ -806,3 +806,23 @@ request. The prior 49-line request remains unchanged.
 State SUBMITTED only. No lifecycle observation or polling. The main
 D111 identity still has one sorry. This is not a verified compile.
 Lean source delta on resubmission: +0 lines.
+
+
+## 36. D111 exact Mathlib product-of-sums reduction
+
+The pinned Mathlib API Finset.prod_univ_sum in
+Mathlib/Algebra/BigOperators/Ring/Finset.lean exactly expands the
+product of finite local Fourier sums into a sum over piFinset.
+Together with Fintype.prod_sum_type for the Bool sign coordinate,
+this gives the finite assignment expansion needed by D111.
+
+The shortest proof route is now:
+  product-of-sums expansion
+  -> assignments whose image lies in A
+  -> finite sum exchange
+  -> group by image
+  -> d111_count_extensions for the binomial coefficient.
+
+This removes the need to formalize partition-lattice Möbius inversion
+for D111. The dependent piFinset membership and sum reindexing remain
+to be written and checked. No Lean source changed; +0 lines.
