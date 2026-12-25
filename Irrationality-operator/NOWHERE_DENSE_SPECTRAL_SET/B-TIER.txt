@@ -950,3 +950,67 @@ Dutkay--Lai, https://arxiv.org/pdf/1202.6028, Corollary 2.6 and
 Proposition 6.1 (general compact probability JP criterion).
 Landau, Necessary density conditions for sampling and interpolation
 of certain entire functions, Acta Mathematica 117 (1967), 37--52.
+
+LITERATURE SCREEN R2 NATIVE PASS (2026-12-25 07:35 CET)
+Source c35185ad2facf721bfcff874fe7c6b5003fe37d3, combined +257 Lean lines.
+R1 https://github.com/randogelist/test/actions/runs/51740207705/job/159949215992
+  DLResidueScreen built, four clean audits; JP finite-sum rewrite failed.
+R2 https://github.com/randogelist/test/actions/runs/51740464046/job/159950037718
+  3864 jobs, actual compiler exit0, four additional JP clean audits.
+NDS_DL_spectrum_coset_cover: every canonical DL spectrum point belongs
+  to a coset of the actual native P_n^T Z^d with representative in
+  DL_freq D n. NDS_DL_freq_card_le bounds the representative count by
+  DL_M D n. Native integral matrix-vector closure, lattice antitonicity
+  and finite prefix persistence are proved. The remaining analytic
+  volume inequality / eventual-full torus obstruction is paper only.
+NDS_JP_orthogonal_of_Q: for probability mu, Q_mu,Lambda(t)=1 all t
+  forces all orthogonality from the two-term finite summand inequality.
+NDS_literatureSupport_closed and NDS_literatureSupport_subset prove
+  compact support from actual compact full-mass K.
+NDS_remote_from_JP_AC (hd) (J : CX_JP) (U : CX_DL_uniformity)
+  (mu Lambda K) (probability, compact K, nowhere-dense K, mu<<volume,
+  full concentration on K, Q(t)=1 all t) : RemoteEndpoint.
+No separate orthogonality, uniform-density or measure-transport
+hypotheses and no canonical DL digit-frequency hypothesis.
+1542 NDS Lean lines plus four donor repair lines.
+
+NEW GENERAL CONSTRUCTIVE LIMIT ROUTE (paper, literature-backed)
+Greenfeld--Lev, Spectrality and tiling by cylindric domains (2016),
+Lemma 3.1 and Corollary 3.2, https://arxiv.org/abs/1602.08850.
+Their weak-limit argument for fixed Fourier tiling kernel extends
+directly to varying kernels converging in L1, as follows.
+Let A_n be bounded spectral sets in a common compact box with
+ 1_{A_n}->1_A in L1 and |A|>0. Let M_n=|A_n|, M=|A|.
+Their normalized Fourier energy kernels f_n=|hat(1_{A_n})|^2/M_n^2
+converge in L1 to f=|hat(1_A)|^2/M^2, by L2 Plancherel and
+ |||u|^2-|v|^2||_1 <= ||u-v||_2 (||u||_2+||v||_2).
+Choose spectra Lambda_n. They are uniformly separated: all normalized
+Fourier transforms of 1_{A_n} differ from 1 by at most
+ 2*pi*R*||xi|| at xi near 0, where R is the common support radius,
+so nonzero differences of frequencies cannot be arbitrarily small.
+Translate each spectrum to contain 0 and extract a locally weakly
+convergent subsequence Lambda_n -> Lambda from uniformly discrete
+configuration compactness. For nonnegative smooth compactly supported
+phi with integral 1, let Phi_n(x)=sum_{lambda in Lambda_n} phi(x+lambda).
+Uniform separation implies a common L-infinity bound. Local weak
+convergence gives weak-star convergence in L-infinity to Phi.
+The exact spectral tiling identities give integral f_n Phi_n=1.
+Hence |integral(f_n-f)Phi_n| <= C ||f_n-f||_1 -> 0; by weak-star
+convergence integral f Phi_n -> integral f Phi. Therefore integral
+f Phi=1 for all such phi. This is precisely Greenfeld--Lev's proof
+with an additional vanishing L1 difference term. It gives the JP
+energy equality a.e.; the same normalized Fourier transform
+continuity and local Bessel inequality for the limiting orthogonal
+family yield completeness, or use the literature's spectral
+tiling criterion directly. Consequently A is spectral.
+
+This general route requires NO common nested spectrum or prescribed
+integer DL tower. New constructive target: a sequence of genuinely
+spectral bounded sets A_n in a common box, converging in measure
+to a positive-volume nowhere-dense A (e.g. nested positive-mass
+spectral puncturings). Spectrality of each stage is essential and
+not supplied by ordinary fat Cantor geometry. Proper translational
+tiles as all stages cannot be silently assumed to produce such a
+limit. Literature weak-limit stability supplies the analytic limit
+mechanism, not existence of the required sequence. This is a new
+research target, not a red-signal closure.
