@@ -381,3 +381,27 @@ Use Real.ofDigits to map paths onto the ternary Cantor set.
 This route still needs its concrete dependent recursion, cylinder-event
 rectangle and probability calculation in Lean; no analytical hypothesis
 is introduced at the mathematical level.
+
+ROUND 9 — DONOR PASS (!) AND PRODUCT-SEED PATH PROBABILITY PRELEAN
+Donor-only run 51705314223/job/159836300171 PASS, 3792 jobs, exit 0.
+https://github.com/randogelist/test/actions/runs/51705314223/job/159836300171
+Ten audited declarations with standard axioms only. No !! signal yet.
+
+SeedPrelean source/registration commit 54b13cb1c2b28d91971183f1d361dc51b1f5fb4b.
+Prepared exact types:
+ Plan (finite nonempty coordinate alphabet and child maps),
+ SeedIndex = stage × dependent parent,
+ SeedSpace, path, seedLaw, seedMeasure.
+Prepared proofs:
+ BD_path_restrict — all selected words agree with ancestors;
+ BD_prescribedIndex_injective — coordinates selected by distinct stages are distinct;
+ BD_path_event_iff, BD_path_event_rectangle — finite path event exactly a
+ rectangle over prescribed coordinates;
+ BD_seed_factor_mass — uniform finite coordinate event size/count;
+ BD_seed_path_mass — native infinitePi yields product of those fractions.
+This is source-only prelean. Remaining: instantiate Plan with enumerated
+actual hit pairs (so selectionCount equals hitMultiplicity), construct
+increasing depths and compatible infinite digit stream, show its measurability
+and pushforward, connect probability products to FlowPrelean collision law,
+then derive Frostman via summable bad-prefix masses. Do not submit a serious
+attempt or claim formal closure before all these and upper shell bridges exist.
