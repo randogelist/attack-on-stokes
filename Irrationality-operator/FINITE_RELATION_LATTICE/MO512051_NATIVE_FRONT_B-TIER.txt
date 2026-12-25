@@ -213,3 +213,31 @@ and transitive #print axioms audits of exact root.
 
 Status: GREEN (complete proof on paper; A-Tierable).
 No claim of a new mathematical discovery or accepted public submission.
+
+8. NATIVE LEAN CERTIFICATE R1 — EXACT PUBLIC TARGET PASS
+-------------------------------------------------------
+Source FINITE_RELATION_LATTICE/Core.lean
+Pinned source 2384eaa48da26408884a6fe8d6092166928a41eb
+https://github.com/randogelist/test/actions/runs/51699521028/job/159817382659
+Native PASS, 3000 jobs, exit code 0.
+Seven explicit audits: only propext, Classical.choice, Quot.sound.
+
+  NativeRelationLattice.native_index_front
+  NativeRelationLattice.exponentMap_surjective
+  NativeRelationLattice.kernel_index
+  NativeRelationLattice.rowLattice_le_ker
+  NativeRelationLattice.matrix_range_index
+  NativeRelationLattice.determinant_eq_card_mul_defect
+  NativeRelationLattice.MO_512051
+
+All AX01-AX05 and exact multiplicative defect in AX06 compiled.
+The public statement is implemented exactly under its stated
+hypotheses; no additional hypotheses, sorry, custom axioms,
+or conjectural dependencies. The optional prime-valuation
+refinement and saturation/gcd theorem are on paper, not yet
+part of this audited root.
+
+No mathematical obligations or CI failures remain for the
+public formalization target. This is native verification of a
+known result, not a new solution to the broader Galois question.
+No public Left To Solve submission or acceptance is claimed.
