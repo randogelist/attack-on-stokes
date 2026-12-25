@@ -7246,3 +7246,104 @@ translated rough integers, equivalently the frozen PAP-687
 inequality. D318 supplies an exact divisor/CRT expansion,
 not a quantitative closure.
 
+
+
+
+## 243. D319 — Exact baseline-plus-collision decomposition of the moment kernel
+
+Fix m=2k and a tuple t=(t_1,…,t_m) in S_I^m.
+Let π_Z(t) be the partition of {1,…,m} by exact equality
+of the integer coordinates. Let π_p(t) be the partition by
+congruence modulo p. Then π_p(t) is obtained from π_Z(t)
+by merging blocks whose distinct integer values coincide
+modulo p.
+
+For a partition π with r blocks define
+  κ_{p,m}(π)
+   = Σ_{B∈π}(1−1/p)^{|B|} (−1/p)^{m−|B|}
+       +(p−r)(−1/p)^m.
+
+The exact centered local kernel is
+  K_{p,m}(t)=κ_{p,m}(π_p(t)).
+Let
+  κ^0_{p,m}(t)=κ_{p,m}(π_Z(t)).
+Then identically
+  K_{p,m}(t)
+   = κ^0_{p,m}(t)
+     + 1_{π_p(t)≠π_Z(t)}
+         [κ_{p,m}(π_p(t))−κ_{p,m}(π_Z(t))].
+
+Consequently, for a dyadic prime block Pset(P),
+  Σ_{p∈Pset(P)} μ_m(p)
+   = Σ_{t∈S_I^m} [
+       π_P κ^0_{p,m}(t)
+       + Σ_{p∈Pset(P): π_p(t)≠π_Z(t)}
+           (κ_{p,m}(π_p(t))−κ_{p,m}(π_Z(t)))
+     ],
+where κ^0_{p,m} still depends on p and π_P is the number
+of primes in the block. The formula is exact with the p-dependence
+inside the first sum understood termwise:
+  Σ_{t∈S_I^m} Σ_{p∈Pset(P)} κ_{p,m}(π_Z(t))
+  + Σ_{t∈S_I^m} Σ_{p∈Pset(P):π_p(t)≠π_Z(t)}
+       [κ_{p,m}(π_p(t))−κ_{p,m}(π_Z(t))].
+
+The second sum is supported only on primes dividing a nonzero
+difference between two distinct integer values among the tuple.
+The first and second sums must remain combined: their cancellation
+is the centering mechanism. No termwise absolute-value estimate
+is asserted.
+
+
+## 244. D320 — Exceptional-prime count for each rough tuple
+
+For a fixed tuple t∈[A+1,A+B]^m, every exceptional prime p>P
+that merges two distinct integer-value blocks divides one of
+at most binom(m,2) nonzero differences t_i−t_j, each of
+absolute value at most B−1.
+
+Therefore
+  #{p∈Pset(P):π_p(t)≠π_Z(t)}
+    ≤ binom(m,2) log B/log P.
+
+For P≥z=x^θ and B=O(x log²x(loglog x)^C),
+  log B/log P ≤ 1/θ+o(1).
+Thus the number of exceptional primes per fixed tuple is
+  O_θ(m²).
+
+At the D148 choice m≈log P/loglog P, this is
+  O_θ((log P/loglog P)²).
+
+This is a genuine sparsity fact, but it does not by itself
+prove HM: the collision correction can be large, and its signed
+cancellation against the baseline term in D319 is essential.
+
+
+## 245. D321 — Where D125 averaged collision products can attach
+
+The exceptional-prime set in D320 is the union of prime divisors
+of the tuple-difference values. D125's averaged exceptional-prime
+product bound is a candidate tool for controlling products such as
+  ∏_{q|Δ(t)} (1+c m/q)
+after averaging over suitable offset subsets.
+
+The exact transfer boundary is:
+- D125 averages a uniformly selected subset of distinct offsets.
+- D319-D320 involve ordered tuples drawn from the sifted rough
+  population S_I, with repetitions and a signed partition kernel.
+- The rough-population tuple law is not uniform sampling from
+  [1,B], and its coordinates are coupled by the common condition
+  gcd(t_i,Q)=1.
+
+A valid transfer must first establish a comparison/majorant for
+the rough-tuple distribution that preserves the signed D319
+baseline-collision cancellation. D125 cannot be applied directly
+to the tuple sum.
+
+A possible route is to stratify by the exact equality partition
+π_Z, then apply a weighted subset argument to its distinct
+integer values, with the roughness indicator retained as a
+multiplicative weight. The resulting weight-comparison inequality
+is itself part of the quantitative HM proof and is not established.
+
+Status: D319-D320 exact identities/bounds; D321 donor attachment
+map with explicit transfer gap. Active WX unchanged.
