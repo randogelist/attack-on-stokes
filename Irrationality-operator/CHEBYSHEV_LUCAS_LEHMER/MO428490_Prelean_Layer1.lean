@@ -43,6 +43,25 @@ def lucasU : ℕ → ℤ → ℤ
 theorem lucasU_step (n : ℕ) (c : ℤ) :
     lucasU (n + 2) c = c * lucasU (n + 1) c - lucasU n c := rfl
 
+/-- The recursive Lucas sequence is native rescaled Chebyshev S at index n-1. -/
+theorem lucasU_eq_S_eval (n : ℕ) (c : ℤ) :
+    lucasU n c =
+      (Polynomial.Chebyshev.S ℤ ((n : ℤ) - 1)).eval c := by
+  induction n using Nat.twoStepInduction with
+  | zero =>
+      simp [lucasU, Polynomial.Chebyshev.S_neg_one]
+  | one =>
+      simp [lucasU, Polynomial.Chebyshev.S_zero]
+  | more n h₁ h₂ =>
+      rw [lucasU_step, h₁, h₂]
+      have h := congrArg (fun P : Polynomial ℤ => P.eval c)
+        (Polynomial.Chebyshev.S_add_two ℤ ((n : ℤ) - 1))
+      have hleft : ((n + 2 : ℕ) : ℤ) - 1 = (n : ℤ) + 1 := by omega
+      have hmid : ((n + 1 : ℕ) : ℤ) - 1 = (n : ℤ) := by omega
+      rw [hleft, hmid] at h
+      simpa [Polynomial.eval_sub, Polynomial.eval_mul,
+        Polynomial.eval_X] using h
+
 /-- Native Chebyshev C product identity, evaluated at c. -/
 theorem V_trace_add (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
     OMA.S_mo_428490.V (m+n) c + OMA.S_mo_428490.V (m-n) c =
