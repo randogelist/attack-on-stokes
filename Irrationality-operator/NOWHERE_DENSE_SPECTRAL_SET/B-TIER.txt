@@ -2600,3 +2600,39 @@ stage spectrum works with EVERY prior carrier. 36 previous sites
 removed without reentry. This latter search is the relevant condition
 for compressed variable carrier fibers; still only finite, and
 must verify actual hole deadlines and geometry. No B01 closure.
+
+AXIS-DEPENDENT EMPTY-INTERSECTION SPECTRA (10:38 CET)
+AxisSpectrumFamily.lean +188 Lean lines, registered source
+e400a020a543c1f8f2518088efcc08e0691ce35c.
+CI R1 https://github.com/randogelist/test/actions/runs/51764249949
+Native audit pending. Exact computational witness replay:
+experiments/axis_spectrum_family_certificate.js.
+91 common six-site trade spectra for A,A'; found six spectra
+pairwise axis-compatible with empty total intersection. Axis w=245
+in binary code; transform frequencies by replacing bit 0 with
+parity(w & l), dual-transform carrier points by XOR (w xor 1) if
+their bit 0 is 1. Now every unequal-first-bit cross pair and every
+within-spectrum distinct pair gives a zero on either carrier.
+580 distinct required Walsh-zero differences. Stronger extra result:
+all 316 same-first-bit cross differences give identical Walsh
+coefficients on both carriers (verified computationally). This lets
+the carrier choice vary freely by digit, rather than only off axis.
+
+PROPOSED EXACT HIGH-DIGIT SPECTRUM LIFT (paper)
+On radix k, carrier is union k A_b+b with each A_b one of the same
+two base carriers. Spectrum is union 2u+L_(selector(u_0)), with six
+spectra chosen by the first high digit. Same selected spectrum:
+off-diagonal base differences cancel; equal base frequency and
+distinct high digits cancel by full DFT. Cross-spectrum with
+different base first bits: base coefficient zero on either carrier.
+Cross-spectrum with equal base first bits: common base coefficient
+is independent of b, and u_0 != v_0 implies first-digit DFT zero.
+Thus exact spectrality if the 316 equal coefficients are native.
+Surjective selector removes every full inherited 2Z^11 coset from
+the SELECTED spectrum by the empty intersection. For k=6R with six
+contiguous blocks of length R, any high-coordinate arithmetic
+progression of step m<=R meets all six blocks, so every selected
+full lattice coset of stride <=R is broken (paper geometry).
+Actual carrier may still admit old periodic spectra; no claim
+of persistent holes or B01. Need use new spectrum for fresh
+carrier modifications not restricted to old full-digit fibers.
