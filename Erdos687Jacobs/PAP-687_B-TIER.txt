@@ -6419,3 +6419,63 @@ Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate, uniformly over all
 adversarial centers and sparse signed selectors, below
 (1−H)√N.
+
+
+## 209. D290 — Semiprime CRT center and divisor expansion
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SemiprimeCRTAdapter.lean
+Source blob:
+  9284277cc6ac6124306d72938569455b459ad0bc
+Static source length: 85 lines.
+
+Defines explicit semiprime CRT data with distinct prime moduli,
+an integer CRT center, and its two local residue coordinates.
+The semiprime Ramanujan packet is expanded exactly as
+  1 − p·1_{p|n−b} − q·1_{q|n−b}
+    + pq·1_{p|n−b}1_{q|n−b}.
+The corresponding finite sum is the four-term occupancy
+identity behind D181. The two local divisibility indicators are
+retained explicitly; the final equivalence with a single
+pq-divisibility indicator is left to the coprime CRT adapter.
+
+## 210. D291 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  0080252bf3fcbd0ac3cb4ab92120e46bd6e52034
+Static source length: 37 lines.
+
+Added:
+  Spine.PAP687.SemiprimeCRTAdapter
+
+## 211. Updated prelean inventory
+
+New module:
+- SemiprimeCRTAdapter.lean: 85 lines.
+Prefix extension:
+- PreleanPrefix.lean: +1 line.
+
+Batch candidate Lean delta: +86 lines.
+Cumulative candidate Lean delta: +4,092 lines across 76
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The import prefix remains uncompiled.
+
+Next:
+1. Prove the two local divisibility indicators combine to
+   pq | (n−b) using the coprimality field in D290.
+2. Connect D288's off-diagonal Gram to this single semiprime
+   Ramanujan packet.
+3. Attach D181's exact divisor expansion to the sparse adjoint
+   Gram without dropping the ε_p ε_q signs.
+4. Bound the resulting rough-set occupancy discrepancy in
+   operator norm below the D177 threshold.
+
+Active primitive WX remains one: the normalized rough-number
+CRT Gram discrepancy operator estimate, uniformly over
+adversarial centers and sparse signed selectors, below
+(1−H)√N.
