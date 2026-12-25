@@ -1394,3 +1394,46 @@ Proof-source delta: 0.
 
 Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
 Remaining WX endpoints: 4
+
+
+
+## Lucas-Lehmer quadratic-unit transfer surface — precompile #27
+
+Attached native declarations:
+  LucasLehmer.X.closed_form
+  LucasLehmer.X.card_units_lt
+  LucasLehmer.mersenne_coe_X
+  LucasLehmer.ω_pow_formula
+  LucasLehmer.ω_pow_eq_neg_one
+  LucasLehmer.ω_pow_eq_one
+  LucasLehmer.two_lt_q
+  LucasLehmer.sZMod_eq_s
+  LucasLehmer.residue_eq_zero_iff_sMod_eq_zero
+  LucasLehmer.lucasLehmerResidue
+  LucasLehmer.order_ω
+  LucasLehmer.order_ineq
+
+These expose the complete useful internal spine of the existing
+Lucas-Lehmer Mersenne proof: quadratic-algebra closed form, recurrence
+residue, minimum-prime-factor quotient, exact unit order and cardinality
+bound. The intended MO adapter must still identify its c=3 trace unit
+with a suitable unit in LucasLehmer.X. No such isomorphism is claimed.
+
+Immutable request #27:
+  requests/mo428490-native-precompile-e04-20261225-27.json
+  source commit 42ce6f4fb6caab81d626ddba749c61b341da3618
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit c9dfe2edb110985f022b4f8d3bd40dfbfd01af4f
+  read-back SHA aed5b2b54c9f03998aec8615262ba5b21d1be752
+
+SUBMITTED only; no worker lifecycle or native/cache receipt observed.
+
+Exact source count: fourteen Lean files, 1840 lines.
+Baseline: 526; net +1314 Lean lines.
+Latest batch: +15 Lean lines, all native #check declarations.
+Proof-source delta: 0.
+
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+Remaining WX endpoints: 4
