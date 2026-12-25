@@ -4074,3 +4074,61 @@ PRELEAN ROUND 41: D90 SERIOUS ATTEMPT ADMITTED AND SUBMITTED
     Total Lean source delta: +105 lines.
     Remaining WX endpoint: D95/D100 aggregate occupancy estimate.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 42: D108-D109 COLLISION-PAIR NORMALIZER CONTROL
+
+  D108 — STRONGER COLLISION-PAIR INEQUALITY
+    Let r=|A|, nu_q=|A mod q|, c_q=r-nu_q, and
+      P_q=#{unordered offset pairs congruent mod q}.
+    If residue fiber sizes are n_1,...,n_nu, then
+      P_q=(Σ n_j²-r)/2.
+    Cauchy gives Σ n_j²>=r²/nu, hence
+      P_q>=r(r-nu)/(2nu)=r*c_q/(2nu).
+    Thus
+      c_q/nu_q<=2P_q/r.
+    Summing with log q:
+      Σ_{q<=L} (c_q/nu_q)log q
+        <=(2/r)Σ_q P_q log q
+        <=(r-1)log L,
+    because each pair difference has prime-divisor log sum <=log L.
+    This improves the earlier c_q budget by a factor about r.
+    Classification: AX.
+
+  D109 — TRUNCATED NORMALIZER COMPARISON
+    For q>r define universal t_q^0=r/(q-r) and actual
+      t_q=nu_q/(q-nu_q).
+    Exact ratio:
+      t_q/t_q^0
+       =1/[(1+c_q/nu_q)(1+c_q/(q-r))].
+    Hence
+      log(t_q^0/t_q)<=c_q/nu_q+c_q/(q-r).
+    For q>2r, c_q/(q-r)<=c_q/nu_q, so
+      Σ_{2r<q<=L}log(t_q^0/t_q)
+        <=2(r-1)log L/log(2r).
+    For r<q<=2r, each loss <=2log(2r), with at most r primes,
+    giving <=2r log(2r).
+    Set E(r,L)=2r log(2r)+2(r-1)log L/log(2r).
+    On any finite squarefree support D, define G_r^>(D) by summing
+    universal factors r/(q-r) over d∈D with all prime factors q>r.
+    Then, provided L>=diam(A), all nondegenerate local factors and
+    the collision support conditions hold,
+      G_A(D)>=exp(-E(r,L))*G_r^>(D).
+    This is a genuine truncated-support comparison; it does not
+    replace the truncated sum by the full Euler product.
+    The proof discards nonnegative terms containing q<=r and compares
+    every large-prime-only term by the product of all local ratios.
+    Classification: AX on paper.
+
+  LIMITATION:
+    D109 controls the optimized main energy 1/G_A, not the weighted
+    row discrepancy E_A(w*) or D100 prime-remainder average.
+    It therefore improves the main-term input to D95 but does not close
+    the sole active WX.
+
+  STATUS:
+    D108/D109: AX on paper.
+    Lean source delta: +0.
+    No precompile build/cache receipt or new worker lifecycle evidence.
+    D95/D100 remains the single active WX.
+    Remaining WX endpoints: 1.
