@@ -736,3 +736,48 @@ Batch B is an identified existing package target, not yet isolated.
 No Lean source lines were added in this round; this was a native source
 inspection and mathematical interface update. No worker build/cache
 receipt exists. No ! or !! signal.
+
+
+## 32. Native precompile request submitted — SieveCRT Batch A
+
+The isolated harness was corrected before submission:
+- Added a pinned lake-manifest.json for the sole path dependency NativeMathlib433.
+- Confirmed Lean 4.33.0.
+- Corrected the documented Lake root to AttackOnCollatz.SieveCRT.
+- Confirmed the source import chain:
+  SieveCRT -> SieveEnergy -> FiniteSquareSieve -> FiniteReindex
+  -> Inputs -> Definitions -> Mathlib.
+- Kept the harness isolated from the full AttackOnCollatz Lake graph.
+
+Immutable request:
+  request_id: erdos687-sievecrt-precompile-e01-20261225-01
+  source repository: randogelist/attack-on-stokes
+  source commit: e93359c795ed25f550176565fe2bbba5b2fb3af2
+  package: Erdos687Jacobs/precompile-square-sieve
+  target: +Erdos687SquareSieveCache:leanArts
+  worker: leaner-e-01
+  scheduler repository: randogelist/test
+  scheduler branch: main
+  scheduler commit: 3018690728a70160e20009e176a24bbdbf85678a
+  request readback: 95ef491933e366f4996f3d348da7a7093d6db5c9
+
+Evidence:
+  request publication acknowledged and exact five fields read back.
+  State is SUBMITTED only. QUEUED/RUNNING/FINISHED not observed.
+  No .olean/cache receipt claimed.
+  This is precompile only; it is not a D12/D90 proof attempt.
+
+Signal:
+  ! = precompile-only request submitted.
+  !! not emitted: no serious D12 proof attempt is running.
+
+CI static audit:
+  Consumer CI_WORKFLOW and ci/workflow.json were inspected.
+  No scheduler/controller configuration defect was found.
+  The harness had been missing its dependency manifest and its README
+  described the wrong root; both were corrected before submission.
+  No CI/GitHub polling was performed, consistent with the project rule.
+
+Lean line delta:
+  +0 Lean source lines. Changes were Lake manifest, harness README,
+  and immutable scheduler request only.
