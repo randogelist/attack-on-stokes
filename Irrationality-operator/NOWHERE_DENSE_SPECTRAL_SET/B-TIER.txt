@@ -244,3 +244,77 @@ some essential support geometry (not known), or force a full-rank
 lattice in the closure of the difference set (not known), or exclude
 the singular-continuous cross-mass for all nonperiodic spectra.
 No full closure; +0 newly compiled Lean lines.
+
+R4 — UNIFORM FINITE FOURIER-GRAM WITNESS (paper)
+This round is independent of the weak-tiling CX and strengthens N12.
+Write F(t)=hat(1_A)(t), M=|A|>0, A bounded nowhere dense.
+Let C be any nonempty compact family of invertible real d x d matrices.
+For example all matrices with operator norm <=R and smallest singular
+value >=r>0. Columns of B generate the frequency lattice B Z^d.
+
+N13 — COMPACT FAMILY UNIFORMITY
+For every B in C, N12 supplies k_B in Z^d\{0} with |F(B k_B)|>0.
+Continuity of B -> F(B k_B) gives an open neighborhood U_B where
+ |F(B' k_B)| > |F(B k_B)|/2.
+Compactness gives finitely many U_{B_i} covering C.
+Let N=max_i ||k_{B_i}||_infty, delta=min_i |F(B_i k_{B_i})|/2>0.
+Then
+  exists N>=1, delta>0, forall B in C,
+    max_{0<||k||_infty<=N} |F(B k)| >= delta.
+Uniform finite witness, rather than a separate infinite-lattice
+obstruction for each individual lattice.
+
+N14 — ROBUST GRID REJECTION
+Since A is bounded, C_A=2*pi*integral_A ||x|| dx is finite and positive.
+|F(s)-F(t)| <= C_A ||s-t|| by |exp(iu)-exp(iv)|<=|u-v|.
+If a true orthogonal frequency set Lambda has, for some B in C and a,
+points lambda_k in Lambda with ||lambda_k-(a+B k)|| <= epsilon
+for all k in [-N,N]^d intersect Z^d,
+then ||lambda_k-lambda_0-B k|| <= 2epsilon.
+Take epsilon < min(r/2,delta/(2*C_A)), where r is the uniform
+smallest singular value over C. For nonzero k, lambda_k !=lambda_0,
+hence F(lambda_k-lambda_0)=0 by orthogonality.
+Thus |F(B k)| <= 2 C_A epsilon < delta for every such k,
+contradicting N13. In particular this rules out fixed-scale arbitrarily
+large approximate grids uniformly in all well-conditioned bases.
+
+N15 — EXPLICIT FEJER WITNESS FOR EACH LATTICE
+On the torus of the dual lattice, use coordinates z in (R/Z)^d.
+Take P(z) = periodized indicator of A as in N12, with
+mean m=M/v>0 and essential upper bound H<infinity.
+There is some open cube ||z-z0||_infty<rho with P=0, 0<rho<1/2.
+Let K_N(z)=product_i F_N(z_i), with F_N the order N Fejer kernel
+having Fourier coefficients (1-|k|/(N+1))_+.
+K_N>=0, integral K_N=1, and its mass outside the rho cube is
+ <= d / ((N+1)*sin(pi*rho)^2).
+Thus (P*K_N)(z0) <= H*d/((N+1)*sin(pi*rho)^2).
+Choose N with N+1 >= 2 H d/(m*sin(pi*rho)^2).
+Then the convolution at z0 is <=m/2.
+The finite Fourier expansion and triangle inequality give
+ max_{0<||k||_infty<=N} |hat(P)(k)| >= m/(2*((2N+1)^d-1)).
+Using hat(P)(k)=F(Bk)/v proves
+ max |F(Bk)| >= M/(2*((2N+1)^d-1)) >0.
+Explicit analytic certificate depending on the torus hole and
+periodization bound. Native finite DFT / geometric sum machinery
+is a candidate donor for Fejer positivity and coefficient expansion;
+the actual torus Haar and integral transfer must still be built.
+
+N16 — WHY RELATIVE DENSITY ALONE DOES NOT CLOSE
+Fix irrational alpha, 0<a<1/4. The rotation return set
+ L={n in Z : fractional_part(n*alpha) in [0,a]}
+is uniformly discrete and relatively dense. Relative density follows
+from the finite subcover of the circle by translates of (0,a).
+But L-L is contained in {n in Z : ||n*alpha||_{R/Z}<=a}.
+It cannot contain any nonzero one-dimensional lattice t Z:
+t must be a nonzero integer; its irrational rotation multiples
+are dense in the circle and cannot all satisfy the displayed bound.
+Taking L x Z^(d-1) gives a Delone set lacking any full-rank lattice
+in its (closed) difference set. Hence one cannot derive such a lattice
+from spectral relative density and uniform discreteness alone.
+No assertion this return set is an actual spectrum.
+
+OPEN N17
+Use spectral completeness (Parseval at every frequency, not just
+relative density/orthogonality) to force an N14 prohibited finite grid,
+or contradict the half-mass singular-continuous closure-defect law.
+Neither is established. No full endpoint; +0 newly compiled Lean lines.
