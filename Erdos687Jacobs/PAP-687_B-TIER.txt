@@ -2174,3 +2174,159 @@ operators only. The active arithmetic WX remains the uniform
 factorial/cumulant excess estimate for translated z-rough numbers.
 
 Lean source delta: +0. No new submission this audit.
+
+
+## 59. D177 — Adjoint incidence operator for the PAP discrepancy
+
+The adjoint route is the natural way to attach the native Gram and
+character-Parseval operators. It moves the adversarial prime labels
+from the sifted set into a sparse dual test vector.
+
+Let S⊂[1,B], N=|S|, and let
+  Ω={(p,b): z<p≤x prime, b∈ZMod p}.
+Define the centered incidence matrix
+  A((p,b),n)=1_{n≡b (mod p)}−1/p,
+for (p,b)∈Ω and n∈S.
+
+Use counting inner products on ℝ^S and ℝ^Ω. Define
+  (Tf)(p,b)=Σ_{n∈S}A((p,b),n)f(n),
+  (T* g)(n)=Σ_{(p,b)∈Ω}A((p,b),n)g(p,b).
+Then T* is exactly the Hilbert adjoint of T, by finite Fubini.
+For f=1_S (the constant-one vector on S),
+  (T f)(p,b)=M_p(b)−N/p.
+
+For each p choose one label b_p attaining D_p and choose
+ε_p∈{−1,+1} to make the selected discrepancy nonnegative.
+Define the sparse dual vector
+  g(p,b)=ε_p 1_{b=b_p}.
+Then exactly
+  Σ_{z<p≤x}D_p = <Tf,g> = <f,T*g>.
+This is the adjoint formulation of D141, with no inequality loss.
+
+The adjoint vector is explicitly
+  (T*g)(n)=Σ_{z<p≤x} ε_p
+        (1_{n≡b_p (mod p)}−1/p).
+Its squared norm is the exact Gram quadratic form
+  ||T*g||²
+   =Σ_{n∈S}Σ_{p,q}
+       ε_p ε_q
+       (1_{n≡b_p (mod p)}−1/p)
+       (1_{n≡b_q (mod q)}−1/q).
+For p≠q, CRT gives one joint residue class modulo pq in the
+ambient integers; for p=q the same-prime term is explicit.
+The remaining issue is the count of that CRT class inside S,
+which is exactly a rough-number progression correlation.
+
+Thus PAP follows if one proves the uniform restricted adjoint norm
+  sup_{(b_p),(ε_p)}
+      ||T*g||_{ℓ²(S)}
+       < (1−H(z,x))N,
+because ||f||₂=√N and the adjoint pairing would then give
+ΣD_p < (1−H)N. More precisely, the sufficient threshold is
+  sup ||T*g||₂ < (1−H)√N.
+This is the same inequality with the normalization corrected.
+
+D177 identifies the right operator endpoint:
+  restricted adjoint norm of the centered prime-residue incidence
+  operator on the z-rough set in arbitrary translated intervals.
+It is stronger and more targeted than the unrestricted additive
+large sieve, because g has exactly one signed coordinate per prime.
+It is not proved by the ordinary operator norm without exploiting
+the arithmetic structure of S.
+
+## 60. D178 — Native attachments to the adjoint incidence operator
+
+Three actual source families attach directly to D177's finite
+operator architecture.
+
+A. SplitWeights Gram:
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+  split_gram_union, splitDiagonal, split_plan_form.
+Interpretation: a precomputed positive Gram kernel and its exact
+diagonal factorization. The PAP task is to prove that the local
+CRT incidence Gram has a multiplicative kernel admitting the
+same divisor-poset diagonalization. Existing split local identity
+does not automatically apply to ν_q(H)/q.
+
+B. Dirichlet packet Parseval:
+  Erdos687Jacobs/precompile-character-parseval/
+    Erdos687CharacterParseval/CharacterParseval.lean
+  DIRICHLET_PACKET_PARSEVAL_COMPLEX (custom wrapper; currently
+  failed compile) and native
+  DirichletCharacter.sum_char_inv_mul_char_eq.
+Interpretation: after CRT, the p≠q Gram entries are indexed by
+unit residues modulo pq or their reduced gcd/conductor. Group
+the dual coefficients by equal reduced unit residues, then use
+native character orthogonality to diagonalize the unit-group
+Gram. The custom wrapper is optional and currently not usable;
+the native orthogonality theorem is already available.
+
+C. Finite square-sieve row operator:
+  attack-on-collatz/AttackOnCollatz/FiniteSquareSieve.lean
+  finiteSieveSquareSum_eq_rows,
+  finiteSieveSquareSum_le_energy.
+Interpretation: exact pair expansion and weighted row-error
+majorization. It can model T*T or T T* after replacing divisibility
+rows by CRT incidence rows. The unit row-error hypothesis must be
+replaced by the PAP multiplicity ρ(l).
+
+These are adjoint/Gram attachments, not independent arithmetic
+bounds. Their common interface should be a finite matrix A, its
+adjoint A*, and the Gram kernel A*A or AA*. The local arithmetic
+proof supplies the entries; the native finite linear algebra
+supplies adjunction, positivity, and diagonalization.
+
+## 61. D179 — Exact CRT form of the off-diagonal adjoint Gram entry
+
+For distinct primes p,q>z and chosen residues b_p mod p,
+b_q mod q, put
+  C_{p,q}=#{n∈S:n≡b_p (mod p), n≡b_q (mod q)}.
+The corresponding centered Gram entry is exactly
+  G_{p,q}
+   =C_{p,q}−M_p(b_p)/q−M_q(b_q)/p+N/(pq).
+This follows by expanding the two centered indicators and summing
+over n∈S.
+
+By CRT, the simultaneous congruences define one residue class
+c_{p,q} modulo pq. Hence C_{p,q} is the rough-number count in
+that single class:
+  C_{p,q}=#{n∈S:n≡c_{p,q} (mod pq)}.
+The diagonal entry is
+  G_{p,p}=M_p(b_p)(1−1/p)^2
+            +(N−M_p(b_p))/p²
+          =M_p(b_p)(1−2/p)+N/p².
+If the sign ε_p is included, the full adjoint norm is
+  ||T*g||²=Σ_p G_{p,p}+2Σ_{p<q}ε_pε_q G_{p,q}.
+The p≠q CRT count is the only arithmetic input in the off-diagonal
+kernel. Its average main term is N/(pq); the centered expression
+subtracts the two one-prime marginals exactly.
+
+This is a finite exact identity. A generic upper bound for C_{p,q}
+is not enough: the signs ε_pε_q and the marginal subtractions must
+be retained. The needed estimate is a uniform quadratic-form bound
+for this centered CRT correlation matrix, not a pointwise
+progression estimate.
+
+## 62. Adjoint attachment decision
+
+The best attachment sequence is now:
+1. Define the finite centered incidence matrix A and prove T*=Aᵀ
+   by finite-sum rearrangement (small new local Lean module).
+2. Attach the native SplitWeights Gram diagonalization as a
+   candidate abstract positive-kernel interface; prove the PAP
+   local factorization separately.
+3. Attach native Dirichlet character orthogonality to diagonalize
+   reduced-unit CRT packets where the gcd/conductor decomposition
+   makes the residue map injective after coefficient aggregation.
+4. Use the square-sieve row expansion only if its row error is
+   upgraded from 1 to ρ(l).
+5. Derive a restricted operator norm for sparse dual vectors with
+   one coordinate per prime. This is the actual arithmetic WX.
+
+The adjoint rewrite is a simplification of the target operator,
+not a proof of the required norm. It preserves the exact PAP target
+and makes the reusable native components explicit.
+
+Lean source delta: +0. No precompile or worker request.
+Active primitive WX remains one: restricted adjoint incidence norm
+/ equivalently the centered CRT Gram quadratic-form bound.
