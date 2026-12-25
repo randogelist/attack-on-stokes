@@ -1,7 +1,7 @@
 # Erdős 687 square-sieve precompile harness
 
 Purpose: compile the exact project-native source closure rooted at
-`AttackOnCollatz.SieveCRT` on the authorized native Leaner-01 worker.
+`AttackOnCollatz.SieveCRT` on Leaner-01.
 
 The six source files under `AttackOnCollatz/` are copied byte-for-byte
 from the project donor:
@@ -12,17 +12,17 @@ from the project donor:
 - SieveEnergy
 - SieveCRT
 
-The explicit root module `Erdos687SquareSieveCache.lean` imports
-`AttackOnCollatz.SieveCRT`. The library root now matches the Lake library
-name. This corrects the previous `unknown module Erdos687SquareSieveCache`
-cache-probe failure.
+The package exposes them through the Lake library
+`AttackOnCollatz`, with package root `AttackOnCollatz.lean` importing
+`AttackOnCollatz.SieveCRT`. The requested target is therefore
+`+AttackOnCollatz:leanArts`, not the separate cache-label module.
+This corrects the previous failure where the root module could not resolve
+the AttackOnCollatz source prefix because those files were not registered
+as a Lake library.
 
-The harness uses Lean 4.33.0 and the exact upstream Mathlib revision
-db584cd6d46c92f209a44c0f1c829460d327499d. The source modules retain their
-original module names and declarations. A successful native build is
-required before claiming reusable compiled imports.
+Toolchain: Lean 4.33.0.
+Mathlib: exact upstream revision db584cd6d46c92f209a44c0f1c829460d327499d.
 
-This is a cache-producer workspace only. It does not change the
-Erdos687Jacobs package graph or the mathematical theorem target.
-No local Lean/Lake/kernel execution was performed. A fresh immutable
-request is required for this source revision.
+This is a cache-producer workspace only. It does not modify the main
+Erdos687Jacobs Lake graph or theorem target. No local Lean/Lake/kernel
+execution was performed.
