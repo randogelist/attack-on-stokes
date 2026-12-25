@@ -4277,3 +4277,97 @@ PRELEAN ROUND 47: D111 FINITE ASSIGNMENT HELPERS ADDED
     Prior Leaner-02 request binds the older 63-line snapshot.
     No new request submitted.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 48: GENERIC VARIABLE-DENSITY GRAM FACTORIZATION (D112)
+
+  D112 — GENERIC D94 KERNEL, NOT JUST A SPLIT-PRIME SPECIALIZATION
+
+  Let Q be a finite prime index set and D ⊆ powerset(Q) be downward
+  closed and contain ∅. For each q∈Q choose 0<g_q<1. Write
+    g(s)=product_{q∈s}g_q,
+    h(s)=product_{q∈s}g_q(1-g_q),
+    K(d,e)=product_{q∈d∪e}g_q.
+
+  Exact subset expansion:
+    K(d,e)
+      = sum_{r⊆d∩e} h(r) g((d∪e)\r).
+
+  Proof is coordinatewise. For q in d∩e, the two choices are
+    q∈r:     g_q(1-g_q),
+    q∉r:     g_q^2.
+  Their sum is g_q. For q in the symmetric difference, q cannot
+  lie in r and contributes g_q. Multiplication over Q proves the
+  identity. Downward closure ensures every r⊆d∩e belongs to D.
+
+  Therefore, for real weights w_d,
+    Q(w)=sum_{d,e∈D} w_d w_e K(d,e)
+        =sum_{r∈D} h(r)
+           (sum_{d∈D,r⊆d} w_d g(d\r))^2.
+  This is the exact generic variable-density D94 Gram factorization.
+  It specializes to:
+    SplitWeights: g_q=1/(q-1);
+    Erdős offset incidence: g_q=nu_q(A)/q.
+  The latter is valid in the nondegenerate case 1<=nu_q(A)<q.
+  If nu_q(A)=q, the corresponding common fiber is empty and is
+  separated before applying the positive-kernel formula.
+
+  Generic optimizer:
+    Put x_r=sum_{d⊇r}w_d g(d\r).
+  Möbius inversion on the downward-closed subset poset gives
+    w_d=sum_{s⊇d,s∈D} mu(s\d) g(s\d) x_s.
+  In particular, normalization w_∅=1 is equivalent to
+    sum_{r∈D} mu(r)g(r)x_r=1.
+  Cauchy therefore yields
+    Q(w)>=1/G,
+    G=sum_{r∈D} g(r)^2/h(r)
+     =sum_{r∈D} product_{q∈r} g_q/(1-g_q).
+  Equality is attained by
+    x_r=mu(r)g(r)/(h(r)G).
+  This proves the generic finite-dimensional optimizer, not merely
+  the kernel factorization.
+
+  IMPORTANT LIMITATION:
+    D112 closes the algebraic optimization layer of D94 on arbitrary
+    downward-closed support. It does not estimate the optimized
+    weighted row error E_A(w*) from D97/D98, nor the prime remainder
+    average in D100. Thus it does not close the active analytic WX.
+
+  SOURCE AUDIT / CORRECTION:
+    The Lean module previously called D90Attempt was not the B-Tier
+    D90 fixed-window high-moment receiver. It was a separate finite
+    first-moment union-bound construction. Its names have now been
+    disambiguated to D90UnionBound*.
+    The initial survivor set is no longer an arbitrary supplied family:
+      d90UnionBoundInitialSurvivors(B,z,x,a)
+        = {n∈[1,B(x)] : n avoids all assigned classes p<=z(x)}.
+    This prevents the input structure from encoding avoidance of the
+    remaining large primes. Bound/cutoff/growth parameters are still
+    inputs and their existence/growth must be proved; the aggregate
+    first-moment budget remains admitted.
+    The two previous non-Prop theorem declarations were changed to defs.
+    No compilation was run; this is static source preparation only.
+
+  CLASSIFICATION:
+    D112 generic Gram factorization + optimizer: AX on paper.
+    SplitWeights exact specialization: native PASS already recorded.
+    Generic Lean Gram adapter: previous build failed at a redundant
+    tactic; corrected request exists separately.
+    D90UnionBound source: one sorry remains; not native-verified.
+
+  DELTA:
+    D90Attempt.lean: 114 -> 115 lines, +1 Lean line.
+    Identifier disambiguation and two theorem-to-def corrections:
+    no net line increase.
+    No package root import change.
+    No worker request submitted this round.
+    No proof evidence promoted.
+
+  ACTIVE WX:
+    D95/D100 weighted optimized row-discrepancy and prime-remainder
+    estimate remains the single primitive arithmetic WX in the latest
+    active spine. The older D05/D12/D15/D21/D35/D42/D47 labels are
+    dependency/alternative formulations in the broader register and
+    are not counted as seven independent primitive WX in this current
+    reduction.
+    Remaining WX endpoints: 1.
