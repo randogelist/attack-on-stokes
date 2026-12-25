@@ -250,3 +250,25 @@ BD_COPRIME_HIT_MOBIUS; BD_DIGIT_CHARACTER_PRODUCT;
 BD_TOTIENT_MAIN_TERM; BD_PREFIX_PAIR_COUNT;
 BD_QUADRATIC_COLLISION_FUSION; BD_CANTOR_ENERGY_BOUND;
 BD_INTRINSIC_DIMENSION_LOWER; BD_CONDITIONAL_FULL_DIMENSION.
+
+ROUND 4 — NATIVE PREBUILD EVIDENCE (2026-12-25)
+Leaner-01 R2: https://github.com/randogelist/test/actions/runs/51703333690/job/159829826817
+Source commit 588a22a0e9d15c4cb97815de0f426ba18481b842.
+Module BUGEAUD_DURAND.NativeCore; 1319 jobs; exit code 0.
+Exact namespace BugeaudDurand.Native.
+Audited declarations:
+ BD_digit_words_length
+ BD_digit_character_product
+ BD_prefix_character
+ BD_mobius_divisor_sum
+ BD_totient_zero_mode
+ BD_zero_mode
+ BD_pair_mass
+ BD_terminal_collision
+ BD_weighted_parent_sum
+ BD_weighted_parent_bound
+Each depends on a subset of {propext, Classical.choice, Quot.sound}.
+The certified convolution uses the native Nat.sum_totient and arithmetic
+Möbius inverse, not an external axiom. These are native preparatory identities;
+the exact coprime hit-to-Fourier summation and limit/energy receivers
+have not yet been assembled in Lean. WX-A2 and WX-B3 remain OPEN.
