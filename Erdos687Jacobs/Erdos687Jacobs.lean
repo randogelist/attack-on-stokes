@@ -1,4 +1,5 @@
 import Erdos687Jacobs.Spine.Transfer
+import Erdos687Jacobs.Spine.OccupancyRecurrence
 import Erdos687Jacobs.Spine.ConditionalClosure
 import Erdos687Jacobs.LeftToSolve.Attach687
 
