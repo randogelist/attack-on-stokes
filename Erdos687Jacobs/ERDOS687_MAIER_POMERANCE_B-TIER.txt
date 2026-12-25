@@ -6348,3 +6348,93 @@ PAP FREEZE: PAP-687 IS NOW THE FINAL PRIME-ARITHMETIC INTERFACE
     D90Attempt.lean: 115 -> 122 lines (+7 net; sorry removed).
     Erdos687Jacobs.lean: 30 -> 40 lines (+10).
     Total theorem source delta: +17 lines.
+
+
+PRELEAN ROUND 75: D140 EXACT REINDEXING OF EACH LARGE-PRIME HIT AS A SHORT SIFTED INTERVAL
+
+  This is a direct reformulation of frozen PAP-687. It removes the
+  CRT notation from the individual p-hit and exposes the actual
+  short-interval sieve problem.
+
+  Let z<p≤x, r_p be the representative 0≤r_p<p of a(p) mod p.
+  Every n∈[1,B] with n≡a(p) mod p is uniquely
+    n=r_p+p m.
+  The admissible m form the consecutive integer interval
+    I_p={m∈Z:1≤r_p+pm≤B}.
+  If nonempty, write I_p=[L_p,U_p]∩Z, where
+    L_p=1 if r_p=0, and L_p=0 otherwise,
+    U_p=floor((B-r_p)/p).
+  (If U_p<L_p, I_p is empty.)
+
+  For every small prime q≤z, p is invertible modulo q. The original
+  small-prime avoidance condition
+    r_p+p m ≠ a(q) (mod q)
+  is equivalent to
+    m ≠ b_q^(p) (mod q),
+  where
+    b_q^(p)=(a(q)-r_p)*p^(-1) mod q.
+
+  Define the shifted sifted interval count
+    S_z(I,b)=#{m∈I: m≠b_q (mod q) for every prime q≤z}.
+  Then the following identity is exact:
+    #{n∈S_{x,a}:n≡a(p) (mod p)}
+      = S_z(I_p,b^(p)).
+  Also
+    |S_{x,a}|=S_z([1,B],a).
+  Hence PAP-687 is equivalent to
+    Σ_{z<p≤x} S_z(I_p,b^(p))
+       < S_z([1,B],a),
+  uniformly in the original labels a(q),a(p).
+
+  This shows why a pointwise sieve estimate for each p is not enough:
+  the short interval I_p has length about B/p, which ranges from
+  B/z down to O(B/x). For p near x, its length is only
+  O(log²x (loglog x)^C), much shorter than the small-prime cutoff z.
+  Arbitrary shifted residue systems can have unusually high sifted
+  density on such short intervals. The essential issue is the
+  coupling b_q^(p)=(a(q)-a(p))*p^(-1) across p; these shifts are not
+  independent and cannot be replaced by random residues.
+
+  CANDIDATE SCALE WINDOW:
+    Put z=x^θ and B≈x(log x)²(loglog x)^C.
+    The expected main-term ratio of the total large-prime hits to
+    |S| is governed by
+      Σ_{z<p≤x}1/p → log(1/θ).
+    Thus the expected main term is below the survivor population
+    when θ>e^(-1).
+    On the other hand, the lower-bound linear-sieve parameter for
+    the initial interval is
+      s=log B/log z →1/θ;
+    the dimension-one lower-bound sieve has positive lower function
+    for s>2, suggesting θ<1/2.
+    Therefore the nonempty scale window
+      e^(-1)<θ<1/2
+    is compatible with both the expected large-prime main term and
+    a positive lower-bound sieve main term.
+    This is only a scale calculation. It does NOT prove a uniform
+    short-interval upper bound or PAP-687. The hard error is precisely
+    the aggregate excess of the shifted short-interval counts over
+    their expected density.
+
+  D140 REDUCTION OF THE OPEN OBLIGATION:
+    Prove, for some θ∈(e^(-1),1/2), B of the frozen growth, and
+    z=x^θ, the uniform shifted-sieve inequality
+      Σ_{z<p≤x} S_z(I_p,b^(p))
+        < S_z([1,B],a)
+    for every original residue assignment, where the shifts are
+      b_q^(p)=(a(q)-a(p))*p^(-1) mod q.
+    Any proof must preserve this cross-p coupling. A bound for arbitrary
+    independent shifts at each p is too weak and may be false at the
+    required scale.
+
+  CLASSIFICATION:
+    D140 reindexing identity: AX exact.
+    θ-window main-term compatibility: AX scale calculation.
+    Uniform coupled short-interval sifted-count inequality: WX;
+      this is exactly PAP-687, not a new independent endpoint.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact reduction to coupled short-interval sieve counts.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
