@@ -733,3 +733,16 @@ Source 9c62e7d953600548d02116db3e8d8621d5fa729a; full conditional
 R19 request commit fd9ce39653f2bbf9bf7d9bd9dd8cf4b960e4a78c.
 Same target +BUGEAUD_DURAND.UpperCostPrelean:leanArts; no weakening of
 the capstone or replacement by a partial build. WX-A2 and WX-B3 remain open.
+
+R20 — Dependent seed proof compiler repairs
+R19 run 51710219379/job 159852433314: FlowPrelean (140 lines)
+and CoverPrelean (177 lines) built cleanly, +317 newly compiled lines.
+The next failure was SeedPrelean: reserved keyword extends, dependent
+membership rewrites and the actual uniform measure lemma argument.
+Renamed the field extendsParent in abstract and concrete plans;
+simplified dependent predicate before rewriting; corrected uniform
+measure application and finite measurable-set side goals.
+Delta: +6 net Lean source lines. Same two-WX capstone; no weakening.
+Source c44671776e18cd20f43c088b831b5de0d9a35335.
+R20 request 08e1956e38e0ba73384b19afd33da82ef1222598, full target
++BUGEAUD_DURAND.UpperCostPrelean:leanArts; awaiting native result.
