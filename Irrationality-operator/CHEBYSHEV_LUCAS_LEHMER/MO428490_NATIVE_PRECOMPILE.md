@@ -1527,3 +1527,45 @@ Proof-source delta: 0.
 
 Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
 Remaining WX endpoints: 4
+
+
+
+## Small-index divisor and modular conversion surface — precompile #30
+
+New native checks:
+  Nat.dvd_of_mod_eq_zero
+  Nat.modEq_zero_iff_dvd
+  Nat.dvd_prime
+  Nat.Prime.dvd_iff_eq
+  Nat.Prime.eq_two_or_odd
+  Nat.Prime.odd_of_ne_two
+  Nat.Coprime.mul_dvd_of_dvd_of_dvd
+  Nat.Coprime.pow
+  Nat.Coprime.pow_left
+  Nat.Coprime.pow_right
+  Nat.dvd_gcd
+  Nat.gcd_dvd_left
+  Nat.gcd_dvd_right
+
+This surface supports the finite-index reduction: gcd(A,B)|gcd(M,k),
+with k among 2,3,4,5, followed by exact small Lucas-term divisibility
+and common-factor cancellation. It is an import/#check donor addition;
+the signed-base gcd(N,U_g)=1 derivations remain open.
+
+Immutable request #30:
+  source commit 550d65275796e3bcbabd7de44395f46f5ad0cac9
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit 6efd1c6a780e230a035a7cd2601ac8d97265a64e
+  read-back SHA fb7462062e7dae52cb253ddac8fe36cffc969f83
+
+SUBMITTED only; no worker lifecycle or native/cache receipt observed.
+
+Exact source count: fourteen Lean files, 1893 lines.
+Baseline: 526; net +1367 Lean lines.
+Latest batch: +16 lines, all native #check additions.
+Proof-source delta: 0.
+
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+Remaining WX endpoints: 4
