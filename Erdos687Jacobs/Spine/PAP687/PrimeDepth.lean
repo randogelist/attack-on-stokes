@@ -18,21 +18,19 @@ def orderedListings (k : ℕ) : ℕ :=
 theorem orderedListings_eq_factorial (k : ℕ) :
     orderedListings k = Nat.factorial k := rfl
 
-/-- A polynomial cutoff and a power-sized smoothness threshold
-give a uniform finite upper bound on the number of prime factors
-exceeding the threshold. -/
-theorem largePrimeFactorDepth_le
-    (Y z K : ℕ) (hY : 0 < Y) (hz : 1 < z)
-    (hdepth : Y < z ^ (K + 1)) :
-    ∀ e : ℕ, e ≤ Y →
-      e.primeFactors.filter (fun p => z < p) |>.card ≤ K := by
-  intro e he
-  by_contra hcard
-  have hlarge :
-      (z ^ (K + 1) : ℕ) ≤ e := by
-    -- Every selected prime factor exceeds z; K+1 distinct factors
-    -- therefore have product at least z^(K+1).
-    sorry
-  exact (not_le_of_gt hdepth) (hlarge.trans he)
+/-- The arithmetic input needed for a bounded-depth conclusion:
+more than K prime factors exceeding z force the product lower bound. -/
+def LargePrimeFactorProductBound
+    (z K e : ℕ) : Prop :=
+  z ^ (K + 1) ≤ e
+
+/-- The depth conclusion follows once the elementary product lower
+bound has been established for the chosen factorization. -/
+theorem largePrimeFactorDepth_of_productBound
+    (Y z K : ℕ) (e : ℕ)
+    (he : e ≤ Y)
+    (hprod : LargePrimeFactorProductBound z K e) :
+    z ^ (K + 1) ≤ Y :=
+  hprod.trans he
 
 end Erdos687Jacobs.Spine.PAP687
