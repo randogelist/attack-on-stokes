@@ -26,18 +26,36 @@ def smoothScalarSubring (d : ℕ) : Subring (SmoothEuc d) where
   one_mem' := by
     change ContDiff ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin d) => (1 : ℝ))
     exact contDiff_const
-  add_mem' := fun hf hg => hf.add hg
-  mul_mem' := fun hf hg => hf.mul hg
-  neg_mem' := fun hf => hf.neg
+  add_mem' := by
+    intro f g hf hg
+    change ContDiff ℝ ∞ f at hf
+    change ContDiff ℝ ∞ g at hg
+    change ContDiff ℝ ∞ (f+g)
+    exact hf.add hg
+  mul_mem' := by
+    intro f g hf hg
+    change ContDiff ℝ ∞ f at hf
+    change ContDiff ℝ ∞ g at hg
+    change ContDiff ℝ ∞ (f*g)
+    exact hf.mul hg
+  neg_mem' := by
+    intro f hf
+    change ContDiff ℝ ∞ f at hf
+    change ContDiff ℝ ∞ (-f)
+    exact hf.neg
 
 abbrev SmoothScalar (d : ℕ) := ↥(smoothScalarSubring d)
+
+private theorem smoothScalar_contDiff (f : SmoothScalar d) : ContDiff ℝ ∞ f.1 :=
+  f.2
 
 /-- Coordinate differentiation preserves the smooth scalar subring. -/
 noncomputable def smoothPartialDeriv (i : Fin d) :
     SmoothScalar d → SmoothScalar d :=
-  fun f =>
-    ⟨partialDeriv i f.1,
-      (f.2.fderiv_right (by simp)).clm_apply contDiff_const⟩
+  fun f => ⟨partialDeriv i f.1, by
+    change ContDiff ℝ ∞ (partialDeriv i f.1)
+    unfold partialDeriv
+    exact ((smoothScalar_contDiff f).fderiv_right (by simp)).clm_apply contDiff_const⟩
 
 private theorem smoothPartialDeriv_add (i : Fin d)
     (f g : SmoothScalar d) :
@@ -48,10 +66,12 @@ private theorem smoothPartialDeriv_add (i : Fin d)
   change fderiv ℝ (f.1 + g.1) x (EuclideanSpace.single i (1 : ℝ)) =
     fderiv ℝ f.1 x (EuclideanSpace.single i (1 : ℝ)) +
       fderiv ℝ g.1 x (EuclideanSpace.single i (1 : ℝ))
-  rw [fderiv_add
-    ((f.2.differentiable (by simp) x))
-    ((g.2.differentiable (by simp) x))]
-  rfl
+  have H := congrArg
+    (fun A : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ =>
+      A (EuclideanSpace.single i (1 : ℝ)))
+    (((smoothScalar_contDiff f).differentiable (by simp) x).hasFDerivAt.add
+      ((smoothScalar_contDiff g).differentiable (by simp) x).hasFDerivAt).fderiv
+  simpa only [ContinuousLinearMap.add_apply] using H
 
 private theorem smoothPartialDeriv_zero (i : Fin d) :
     smoothPartialDeriv i (0 : SmoothScalar d) = 0 := by
@@ -65,7 +85,7 @@ private theorem smoothPartialDeriv_mul (i : Fin d)
       smoothPartialDeriv i f * g + f * smoothPartialDeriv i g := by
   apply Subtype.ext
   funext x
-  exact congrFun (partialDeriv_mul f.2 g.2 i) x
+  exact congrFun (partialDeriv_mul (smoothScalar_contDiff f) (smoothScalar_contDiff g) i) x
 
 theorem smoothPartialDeriv_orderedWord_leibniz
     (w : List (Fin d)) (f g : SmoothScalar d) :
