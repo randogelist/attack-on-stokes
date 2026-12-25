@@ -11821,3 +11821,19 @@ primitive WX endpoint.
 
 Source scripts are static-prepared only; no Lean execution or worker
 request. Native compilation UNKNOWN. No BX promotion.
+
+
+## 384. FROZEN_ERDOS_MIN — maximal-deviation provider bridge
+
+Prepared Lean module:
+  Erdos687Jacobs/Spine/FrozenErdosMinMaximal.lean
+
+It packages a one-sided selected-residue deviation envelope D(p),
+proves that its sum bounds the exact centered discrepancy, and
+constructs the existing PAP687 carrier when the envelope sum lies
+strictly below (1−H_x)N_x. This is the finite D141-to-centered-budget
+receiver. It does not prove the pointwise envelope or aggregate
+strict margin. The package root imports the module.
+
+This remains source-only pre-Lean preparation. No native build,
+worker request, or evidence promotion. One primitive WX remains.
