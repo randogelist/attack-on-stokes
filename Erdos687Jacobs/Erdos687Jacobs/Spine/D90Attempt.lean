@@ -69,25 +69,6 @@ def D90UnionBoundBudget (I : D90UnionBoundInput) : Prop :=
       (d90UnionBoundResidueHits (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card) <
         (d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card
 
-/-- Frozen prime-arithmetic property PAP-687. It states directly
-that, after the initial small-prime sieve, the total number of hits by
-all remaining assigned prime residue classes is smaller than the
-initial survivor population, uniformly in the cutoff and all labels. -/
-structure PAP687 where
-  initial : D90UnionBoundInput
-  primeResidueBudget : D90UnionBoundBudget initial
-
-/-- PAP-687 supplies the exact D12 finite survivor input. -/
-def d12Input_of_PAP687 (P : PAP687) : D12Input :=
-  d12Input_of_unionBoundBudget P.initial P.primeResidueBudget
-
-/-- The frozen prime-arithmetic property implies the selected
-Maier-Pomerance theorem through the already formal D12 receiver. -/
-theorem conditional_maier_pomerance_of_PAP687
-    (P : PAP687) :
-    Erdos687Jacobs.LeftToSolve.ERDOS687_MAIER_POMERANCE :=
-  conditional_maier_pomerance_of_D12 (d12Input_of_PAP687 P)
-
 /-- The finite union-bound receiver converts D90's aggregate occupancy
 budget into the exact uniform survivor certificate required by D12. -/
 def d12Input_of_unionBoundBudget
@@ -116,5 +97,25 @@ def d12Input_of_unionBoundBudget
   · have hpLarge : p ∈ P :=
       Finset.mem_filter.mpr ⟨hp, Nat.lt_of_not_ge hsmall⟩
     exact hnLarge p hpLarge
+
+/-- Frozen prime-arithmetic property PAP-687. It states directly
+that, after the initial small-prime sieve, the total number of hits by
+all remaining assigned prime residue classes is smaller than the
+initial survivor population, uniformly in the cutoff and all labels. -/
+structure PAP687 where
+  initial : D90UnionBoundInput
+  primeResidueBudget : D90UnionBoundBudget initial
+
+/-- PAP-687 supplies the exact D12 finite survivor input. -/
+def d12Input_of_PAP687 (P : PAP687) : D12Input :=
+  d12Input_of_unionBoundBudget P.initial P.primeResidueBudget
+
+/-- The frozen prime-arithmetic property implies the selected
+Maier-Pomerance theorem through the already formal D12 receiver. -/
+theorem conditional_maier_pomerance_of_PAP687
+    (P : PAP687) :
+    Erdos687Jacobs.LeftToSolve.ERDOS687_MAIER_POMERANCE :=
+  conditional_maier_pomerance_of_D12 (d12Input_of_PAP687 P)
+
 
 end Erdos687Jacobs.Spine
