@@ -1097,3 +1097,116 @@ EIGHTH CROSS-INFERENCE PASS: DIVISIBILITY EXPANSION SHARPENS SHORT-SHIFT SINGULA
     Active WX count: 5 (D05, D12, D15, D21, D27).
     No active WX has been closed in this pass.
     D25 has not been native Lean-verified and is not BX.
+
+
+NINTH CROSS-INFERENCE PASS: TWO-DIMENSIONAL LOCAL DENSITY AND FOURIER FACTORIZATION
+
+  D28 — ERDOS687_TWO_POINT_LOCAL_DENSITY
+    For an odd prime q != p, consider pairs (n,d) mod q satisfying
+      n != a_q,
+      n + d*p != a_q.
+    Since p is invertible mod q, the two forbidden conditions define
+    two distinct affine lines in F_q^2. They intersect at the single
+    point (n,d)=(a_q,0). Their union has 2q-1 points.
+    Therefore the allowed set has exactly
+      q^2-(2q-1)=(q-1)^2
+    points, and local density
+      (1-1/q)^2.
+    Equivalently, for d=0 there are q-1 allowed n; for each of the
+    q-1 nonzero d there are q-2 allowed n, giving
+      (q-1)+(q-1)(q-2)=(q-1)^2.
+    This explains the mean-one singular factor: averaged over d mod q,
+    the pair density is exactly the square of the one-point density.
+    Classification: AX, complete finite derivation.
+
+  D29 — ERDOS687_LOCAL_TWO_DIMENSIONAL_FOURIER_TRANSFORM
+    Let
+      A_q(n,d)=1_(n != a_q) * 1_(n+pd != a_q)
+    on F_q^2, with additive Fourier transform
+      Ahat_q(u,v)=sum_{n,d mod q} A_q(n,d)e_q(un+vd).
+    Expanding the two exclusions gives the exact formula
+      Ahat_q(u,v)
+       = q^2*1_(u=0,v=0)
+         - q*e_q(u*a_q)*1_(v=0)
+         - q*e_q(u*a_q)*1_(v=u*p)
+         + e_q(u*a_q).
+    (The last term is the intersection point contribution.)
+    At (u,v)=(0,0), this is (q-1)^2, agreeing with D28.
+    For every nonzero frequency the magnitude is at most 2q+1.
+    Classification: AX, complete finite character-sum derivation.
+    The formula is independent of the actual residue assignment in
+    magnitude; phases carry the assignment.
+
+  D30 — ERDOS687_GLOBAL_TWO_DIMENSIONAL_CRT_DENSITY
+    Let P be a finite set of odd primes q distinct from p, Q=product P.
+    The simultaneous two-point survivor set
+      A={(n,d) mod Q : n!=a_q and n+dp!=a_q for every q in P}
+    has exactly product_q(q-1)^2 = phi(Q)^2 elements.
+    Proof: CRT identifies (Z/QZ)^2 with product_q F_q^2, and D28
+    gives the local count. Thus the exact density on a complete Q-by-Q
+    block is delta_P^2, where delta_P=phi(Q)/Q.
+    Classification: AX, complete finite CRT derivation.
+
+  D31 — ERDOS687_RECTANGLE_FOURIER_FORMULA
+    For an arbitrary integer rectangle I x J, the count of allowed
+    pairs is exactly
+      (1/Q^2) sum_{u,v mod Q} Ahat_Q(u,v)
+         * sum_{n in I} e_Q(-un)
+         * sum_{d in J} e_Q(-vd),
+    with normalization fixed by the chosen Fourier transform.
+    CRT factors Ahat_Q into the product of the local transforms D29
+    after identifying frequencies by CRT.
+    The zero-frequency term is |I||J|delta_P^2.
+    The remaining terms are the exact rectangle discrepancy.
+    Classification: AX, finite Fourier inversion identity.
+    This is the right two-dimensional replacement for counting one CRT
+    class at a time. It does not by itself bound the nonzero-frequency
+    sum when Q exceeds both side lengths.
+
+  D32 — ERDOS687_TWO_DIMENSIONAL_FOURIER_LARGE_SIEVE
+    Required analytic estimate:
+      nonzero-frequency contribution in D31 is
+        o(N L delta_P^2)
+    (or a quantitatively sufficient upper bound) uniformly for
+    N=x log^2 x (loglog x)^C, L=N/p, and all residue assignments.
+    The local transform D29 shows each nonzero local mode is smaller
+    than the zero mode by O(1/q), but there are many compatible
+    global frequency tuples. Need an l1/l2 estimate for their product
+    against the two interval exponential sums.
+    Candidate donors:
+      finite Selberg Gram expansion;
+      Montgomery short-interval Fourier discrepancy;
+      MONTGOMERY_M01_M02 finite Fourier moment machinery.
+    Evidence boundary:
+      GAB BX-61/62 concern a different energy family; only the Fourier
+      identity and geometric-sum method transfer. No D32 bound is proved.
+    Status: WX.
+
+  CORRECTION: WHY D27 WAS NOT YET CLOSED
+    D28-D31 improve the model: the full two-variable local density is
+    exactly delta_P^2, not merely an average of a one-variable singular
+    factor. But the finite rectangle can be much smaller than the CRT
+    period in both coordinates. D31 isolates the exact nonzero modes;
+    controlling them is still necessary. The previous Q/delta boundary
+    estimate is avoided at the identity level, not yet at the analytic
+    estimate level.
+
+  UPDATED DEPENDENCIES
+    AX (complete on paper, not native-verified):
+      D10, D11, D14, D16, D17, D19, D20, D22, D23, D24, D25,
+      D28, D29, D30, D31.
+    WX:
+      D05 parent estimate.
+      D12 uniform survivor-conditioned first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D27 two-dimensional survivor rectangle discrepancy.
+      D32 two-dimensional Fourier large-sieve bound.
+    D27 is the rectangle-count consequence of D32; D21/D12 can follow
+    from a sufficiently strong D27.
+    D13 follows from D12+D16+Mertens.
+    D18 is a Fourier restatement of D21.
+    D08/D09 inactive alternatives; D06 optional stronger child.
+
+  ACTIVE WX COUNT: 6 (D05, D12, D15, D21, D27, D32).
+  No active WX closed in this pass.
