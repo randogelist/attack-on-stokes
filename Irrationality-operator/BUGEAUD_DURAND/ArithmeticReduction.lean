@@ -137,10 +137,11 @@ theorem BD_terminal_occupancy_necessary {h m Q c : ℕ} (hh : h ≤ m)
     exact_mod_cast hLocal.1
   have hsingle := Finset.single_le_sum
     (f := fun k => (3:ℝ)^(u*((k-h:ℕ):ℝ)) *
-      (collisionAt (hitMultiplicity Q c) w k:ℝ))
-    (fun k _ => mul_nonneg (Real.rpow_nonneg (by norm_num) _) (Nat.cast_nonneg _))
+      (collisionAt (m := m) (hitMultiplicity Q c) w k:ℝ))
+    (fun k _ => mul_nonneg (Real.rpow_nonneg (by norm_num : (0:ℝ)≤3) _)
+      (Nat.cast_nonneg (collisionAt (m := m) (hitMultiplicity Q c) w k)))
     (Finset.mem_Icc.mpr ⟨hh,le_rfl⟩)
-  have he : collisionAt (hitMultiplicity Q c) w m =
+  have he : collisionAt (m := m) (hitMultiplicity Q c) w m =
       prefixMass hh (hitMultiplicity Q c) w := by
     unfold collisionAt
     rw [dif_pos hh,dif_pos (le_rfl : m ≤ m)]
