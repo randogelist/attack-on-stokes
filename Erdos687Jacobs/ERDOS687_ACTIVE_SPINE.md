@@ -1153,3 +1153,27 @@ D127 is conditional on CX_DirichletGRH. It is a per-frequency bound,
 not the complete weighted D100 sum. The crude r^ω(l) assignment
 count remains too costly; use D110/D111 joint offset moments.
 D95/D100 remains WX. No Lean source delta or compile request.
+
+
+## 44. D128 correction: additive prime sums have a Ramanujan main term
+
+Correction to the previous D127 summary: the pure square-root bound
+for an additive prime sum is false because the principal multiplicative
+character has coefficient μ(m)/φ(m) for squarefree m and (a,m)=1.
+
+The exact decomposition is
+  Σ_{P<p≤2P}e_m(ap)
+   = μ(m)/φ(m) * #{P<p≤2P:p∤m}
+     + O(√(Pφ(m))log²(2mP)+ω(m)),
+conditional on CX_DirichletGRH for the nonprincipal characters.
+For frequency t mod squarefree l, use reduced conductor
+m=l/gcd(t,l), a=t/gcd(t,l).
+
+Thus D100 has three pieces:
+1. exact zero additive p-frequency (D122-D126);
+2. Ramanujan principal main term μ(m)/φ(m), requiring signed
+   aggregate summation;
+3. nonprincipal GRH error with the reduced conductor.
+
+The principal contribution cannot be discarded or absorbed into the
+GRH error. D95/D100 remains WX. No Lean source delta or compilation.
