@@ -132,6 +132,45 @@ theorem d111_cross_prime_moment_expand
             if u.2 then z u.1 (f u).1
             else star (z u.1 (f u).1)
       else 0) := by
-  sorry
+  classical
+  let S : Finset (Finset {k // k ∈ J}) := J.attach.powersetCard r
+  let T : Finset ((Q × Bool) → {k // k ∈ J}) := Finset.univ
+  let P : ((Q × Bool) → {k // k ∈ J}) → Finset {k // k ∈ J} → Prop :=
+    fun f A => d111SignedImage J f ⊆ A
+  let g : ((Q × Bool) → {k // k ∈ J}) → ℂ :=
+    fun f => ∏ u : Q × Bool,
+      d111SignedFactor (fun q x => z q x.1) u (f u)
+  have hleft :
+      (∑ A ∈ S,
+        ∏ q : Q, d111LocalFourierSum J z q A *
+          star (d111LocalFourierSum J z q A))
+      =
+      ∑ A ∈ S, ∑ f ∈ T.filter (fun f => P f A), g f := by
+    apply Finset.sum_congr rfl
+    intro A hA
+    rw [d111_local_square_eq_signed_product]
+    rw [d111_signed_product_expand]
+    apply Finset.sum_congr
+    · ext f
+      simp [T, P, d111_mem_signed_assignments_iff]
+    · intro f hf
+      rfl
+  rw [hleft]
+  rw [d111_exchange_filtered_sums S T P g]
+  apply Finset.sum_congr rfl
+  intro f hf
+  by_cases hcard : (d111SignedImage J f).card ≤ r
+  · have hcount :=
+      d111_sum_over_extensions J (d111SignedImage J f) r hcard (g f)
+    simpa [S, P, g, hcard, d111SignedFactor] using hcount
+  · have hfilter : S.filter (fun A => P f A) = ∅ := by
+      apply Finset.eq_empty_iff_forall_not_mem.mpr
+      intro A hA
+      have hsub : d111SignedImage J f ⊆ A := (Finset.mem_filter.mp hA).2
+      have hle := Finset.card_le_card hsub
+      have hAr : A.card = r := (Finset.mem_powersetCard.mp (Finset.mem_powersetCard.mp
+        (Finset.mem_filter.mp hA).1)).2
+      exact hcard (hle.trans_eq hAr)
+    simp [hfilter, P, g, hcard]
 
 end Erdos687Jacobs.Spine
