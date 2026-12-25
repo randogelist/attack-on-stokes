@@ -30,8 +30,15 @@ def papFullBoxMain
   ((S.card : ℝ) / (papCRTModulus primeModulus : ℝ)) *
     fullCRTMainGram primeModulus x y
 
-/-- The PAP discrepancy is relative to the explicit, correctly
-normalized D184/D185 full-box main term. -/
+/-- Normalized prime-pair columns contribute an additional 1/d
+factor to the raw Ramanujan Gram. -/
+def papNormalizedFullBoxMain
+    (S : Finset ℤ)
+    (x y : FullCRTBox primeModulus) : ℝ :=
+  ((S.card : ℝ) / (papCRTModulus primeModulus : ℝ) ^ 2) *
+    fullCRTMainGram primeModulus x y
+
+/-- Raw Ramanujan Gram discrepancy, normalized as in D185. -/
 def papRoughGramDiscrepancy
     (packet : FullCRTBox primeModulus → ℤ → ℝ)
     (S : Finset ℤ) (x y : FullCRTBox primeModulus) : ℝ :=
