@@ -1453,3 +1453,66 @@ The latest proof-source extension adds 21 lines over the preceding
 1031-line snapshot (+21 delta).
 
 Remaining WX endpoints: 4
+
+
+44. PELL c=4 FULL STRONG-DIVISIBILITY CLOSURE CANDIDATE
+Updated:
+  MO428490_Prelean_Pell.lean
+Candidate declarations:
+  gcd_add_of_dvd_right
+  gcd_mul_left_cancel_of_coprime
+  pell_yn_gcd_euclidean
+  pell_yn_strong_divisibility
+  lucasU4_strong_divisibility
+
+The Euclidean reduction uses:
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m),
+  Y_m | Y_(m*(n/m)),
+  Coprime(Y_m, X_(m*(n/m))).
+The two generic gcd transport lemmas cancel the additive multiple
+and coprime multiplicative factor. Nat.gcd.induction then proves:
+  gcd(Y_m,Y_n)=Y_gcd(m,n).
+The recurrence identification transfers this to U_n(4).
+
+This is now a complete source-level proof candidate for the c=4
+strong-divisibility endpoint. It is not Lean-verified and is not BX:
+native compilation, exact theorem elaboration, and axiom inspection
+remain outstanding.
+
+45. NATIVE GCD-TRANSPORT DONOR PRECOMPILE #10
+Expanded NativeImports/MO428490.lean with:
+  Nat.dvd_antisymm
+  Nat.dvd_add_iff_left
+  Nat.Coprime.dvd_mul_right
+  Nat.dvd_mul_of_dvd_left
+  Nat.dvd_mul_of_dvd_right
+  Nat.gcd_greatest
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-10
+  Test request file requests/mo428490-native-precompile-e04-20261225-10.json
+  publication acknowledgement 1441e22762b0efdf2bcf9a87336f85f5d4933470
+  request read-back SHA 0e907ffa9dcbd70622be04b38fb3a49e4c1467b4
+  source commit 92db21d761eec997cc29e833d82493673ca05e5e
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  NativeImports 172
+  total 1136
+Baseline 526 lines; net +610 Lean lines.
+Since the preceding 1052-line snapshot, +84 Lean lines:
+  +76 Pell proof-source lines
+  +8 native donor #check lines.
+
+Remaining WX endpoints: 4
