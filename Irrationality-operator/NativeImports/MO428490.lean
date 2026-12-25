@@ -52,8 +52,8 @@ retain compatible compiled artifacts on the native E cache.
 #check LucasLehmer.ωUnit_coe
 #check LucasLehmer.ω_pow_eq_neg_one
 #check LucasLehmer.ω_pow_eq_one
-#check LucasLehmer.lucas_lehmer_sufficiency
-#check LucasLehmer.lucas_lehmer_necessity
+#check lucas_lehmer_sufficiency
+#check lucas_lehmer_necessity
 #check LucasLehmer.order_ω
 #check LucasLehmer.order_ineq
 #check lucas_primality
