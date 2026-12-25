@@ -2029,3 +2029,21 @@ SAME fixed schedule. NDS_B01_of_finite_prefix -> exact prior B01 ->
 NDS_REMOTE_FROM_CXs_AND_FINITE_PREFIX. Strong sufficient reformulation,
 not an assertion that arbitrary-depth feasible prefixes exist.
 R1 compilation pending. No red signal.
+
+FINITE PREFIX CLOSURE R2 NATIVE PASS (09:20 CET)
+Source c0c76dd13e583b741a99979ca64c47468afc8e59.
+https://github.com/randogelist/test/actions/runs/51754217491/job/159994029040
+Actual exit0, 4010 build jobs, five clean standard-axiom audits.
+R1 failed only on exposing eventual membership under Tendsto; R2 fixed.
++233 Lean lines, 4079 NDS source plus four-line donor repair.
+D04 native closed. NDS_finite_prefix_compact, NDS_prefixMass_cast,
+NDS_prefixGrid_local, NDS_B01_of_finite_prefix,
+NDS_REMOTE_FROM_CXs_AND_FINITE_PREFIX.
+Single new open target B01_finite_prefix:
+  exists d>=2, exists ONE fixed positive cofinal mesh/rational-budget/
+  finite-deadline schedule S, for every N exists actual finite
+  dependent data array of length N+1 satisfying the stage, edge and
+  persistent-hole tests through N. No compatibility between separately
+  chosen finite arrays is assumed; compact extraction proves it.
+This is a sufficient arithmetic reformulation, not an equivalence or
+proof of unbounded feasible depth. No literature-only closure yet.
