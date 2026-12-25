@@ -3745,3 +3745,57 @@ PRELEAN ROUND 34: SIEVECRT NATIVE PRECOMPILE REQUEST
     analytic provider for D82/D90.
     D82/D90 remains the sole active arithmetic WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 35: FIX CI CACHE FOUNDATION AND RESUBMIT COMPATIBLE PRECOMPILE
+
+  CI AUDIT:
+    Inspected pinned provider contract, consumer CI_WORKFLOW.md,
+    ci/workflow.json, private unified-leaner.yml, plan_requests.py,
+    and build_package.py.
+    Request schema/target/package/worker route are valid.
+    Found harness cache mismatch: NativeMathlib433 path alias is not
+    recognized by controller's Mathlib cache-key detection; controller
+    would classify the package as lean-only rather than target Mathlib.
+    No scheduler/controller defect.
+
+  CORRECTION:
+    Harness now pins upstream mathlib4 at exact target revision
+      db584cd6d46c92f209a44c0f1c829460d327499d
+    and copies the full Erdos687Jacobs lake-manifest dependency graph.
+    Lean 4.33.0 and root AttackOnCollatz.SieveCRT unchanged.
+    Donor API compatibility against upstream Mathlib remains to be
+    tested by the actual native build.
+
+  REQUESTS:
+    Original immutable request:
+      erdos687-sievecrt-precompile-e01-20261225-01
+      source e93359c795ed25f550176565fe2bbba5b2fb3af2
+      scheduler commit 3018690728a70160e20009e176a24bbdbf85678a
+      old NativeMathlib433 foundation; do not treat as target-cache reuse.
+
+    Corrected immutable request:
+      erdos687-sievecrt-upstream-cache-e01-20261225-02
+      source 94beb816c089eefe50a7adcfd254be19688bfa3d
+      package Erdos687Jacobs/precompile-square-sieve
+      target +Erdos687SquareSieveCache:leanArts
+      worker leaner-e-01
+      scheduler commit 5915c1533abb30fcb31434c75cad8815e28670d1
+      request readback 9431e2fe2537514b813a9b9874f9953f0f11dd7e
+
+  STATE:
+    Both publication acknowledgements establish SUBMITTED only.
+    No QUEUED/RUNNING/FINISHED observations. No polling.
+    No compiler/cache receipt.
+    Signal ! = corrected precompile-only request submitted.
+    No !!; no D12/D90 serious attempt running.
+
+  DELTA:
+    Lean source lines: +0.
+    Lakefile/manifest/README only; no Lean source declarations changed.
+
+  MATHEMATICS:
+    D94/D97/D98 paper identities retained.
+    D95/D100 discrepancy transfer remains WX.
+    D82/D90 remains the sole active arithmetic WX.
+    Remaining WX endpoints: 1.
