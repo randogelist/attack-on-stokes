@@ -523,3 +523,20 @@ axiom audit, upstream recheck).
 These are planned endpoint names and signatures, not existing compiled
 theorems. The prebuild also records exact native donor paths and limits.
 No Lean source was compiled and no worker request was submitted.
+
+
+13. PRE-LEAN SOURCE CANDIDATE (2026-12-25)
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean.lean
+Commit:
+  608f364573e9f8b6cf5bba11142dd5f221a71685
+Contains candidate declarations:
+  OMA.MO428490_Prelean.V_eq_C_eval
+  OMA.MO428490_Prelean.V_comp
+The source imports the exact public statement module and native
+Mathlib Chebyshev polynomial module. V_eq_C_eval identifies public V
+with Polynomial.Chebyshev.C evaluation; V_comp derives composition
+from Polynomial.Chebyshev.C_mul.
+IMPORTANT: static pre-Lean candidate only. No compilation, no worker
+submission, and no axiom audit. If Leaner-04 reports errors, repair the
+candidate based on diagnostics before adding further layers.
