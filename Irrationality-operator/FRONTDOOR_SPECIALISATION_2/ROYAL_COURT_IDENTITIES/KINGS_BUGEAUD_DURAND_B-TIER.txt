@@ -758,3 +758,13 @@ Delta: +4 net Lean source lines. Same exact two-WX capstone.
 Source 5173708cdcfb0d5a4f99e9c951273931af555710;
 R21 request 88ca6c126d4acee365684c7d6392249ebb82a0b2,
 run 51710749880/job 159854172812. Pending native result.
+
+R22 — Sigma extensionality, direct congruence
+R21 run 51710749880/job 159854172812: empty-root proof and explicit
+hit membership repaired, but dependent generalize/rewrite in the
+left inverse failed. No additional complete module compiled.
+Replace the dependent cases/rewrite by Sigma.ext and congrArg
+followed by Equiv.apply_symm_apply. Delta: -4 net Lean source lines.
+Source eb9b2ecbbce3f97686180f3ae46931b0c7049096;
+R22 request 4763d71b1763925b8a4742efdf9f54dac230acab,
+run 51710907039; same full exact conditional target.
