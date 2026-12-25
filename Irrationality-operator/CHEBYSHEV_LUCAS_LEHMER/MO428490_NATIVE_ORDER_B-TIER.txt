@@ -2740,3 +2740,64 @@ Previous exact total 1840; this batch +16 Lean lines,
 all in NativeImports/MO428490.lean. Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+
+78. PELL ADDITION / DIVISIBILITY / PRIME-POWER DONORS — PRECOMPILE #29
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+New native declarations attached:
+  Pell.pellZd_add
+  Pell.xn_add
+  Pell.yn_add
+  Pell.pellZd_sub
+  Pell.xz_sub
+  Pell.yz_sub
+  Pell.xy_coprime
+  Pell.y_mul_dvd
+  Pell.y_dvd_iff
+  Pell.xy_modEq_yn
+  Pell.ysq_dvd_yy
+  Pell.dvd_of_ysq_dvd
+  Pell.yn_modEq_a_sub_one
+  Pell.yn_modEq_two
+  Pell.xn_modEq_x2n_add
+  Pell.xn_modEq_x2n_sub
+  Pell.xn_modEq_x4n_add
+  Pell.xn_modEq_x4n_sub
+
+These expose the exact native c=4/Pell recurrence algebra:
+addition and subtraction in the quadratic integer ring, coprimality
+of Pell coordinates, strong divisibility of the y-sequence, square
+divisibility descent, and congruences at indices 2n and 4n.
+
+This is directly relevant to WX3/WX4 and the c=4 factor-allocation
+route. In particular, Pell.y_dvd_iff and Pell.dvd_of_ysq_dvd provide
+a strong divisibility/descent interface that may shorten the custom
+c=4 proof. The adapter from the MO sequence U_n(4) to Pell.yn and
+the global prime-exclusion argument remain mathematical obligations.
+
+Immutable request #29:
+  requests/mo428490-native-precompile-e04-20261225-29.json
+  publication commit 0f71c78ca765c75cf460a1974b8e5cf2a0651f25
+  request read-back SHA 28b268c6e2059148266b10f4595b050fd1e60067
+  source commit 3c5031ef294f396ed18fdcffb792653d75645f93
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 357.
+  total 1877 Lean lines.
+Baseline 526; net +1351 Lean lines.
+Previous exact total 1856; this batch +21 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
