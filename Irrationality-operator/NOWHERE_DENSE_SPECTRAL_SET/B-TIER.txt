@@ -2755,3 +2755,35 @@ A localized zero/double pair creates a completely empty folded
 fine subcell at cost 24/4^12 per changed pair. This needs general
 paired-axis native lemma, then a recurrence preserving old holes.
 Neither finite localization nor this one-use template is B01.
+
+EMPTY-DOUBLE EXTENSION CRITERION (11:21 CET, B-TIER PAPER)
+See EMPTY_DOUBLE_EXTENSION_B-TIER.txt (detailed proof and exact
+finite data) and experiments/empty_double_extension_certificate.js.
+For ANY even q and even radix k=2h, pair spatial first digits
+r and r+h; high frequency first digit parity selects L0/L1.
+The general zero/sum/difference mask conditions prove exact
+spectrality for any subset of edited digit pairs. In an empty-double
+pair X=empty, Y=A disjoint-union(A+t), with forbidden register F,
+the local reserve problem reduces to a concrete modular system:
+  M t = (q/2)*1 mod q,    t notin (A-A) union (F-A),
+where M rows are cross-spectrum differences with nonzero base
+Fourier coefficient (and equal axis first coordinate). The
+first-coordinate-unequal cross differences must already vanish.
+Every old cell gains an actual subcell hole if one pair is edited;
+F^+ = full-refinement(F) union {k*a+b_* : a in A}, where b_*
+is the designated empty digit. Both losses exactly m/Q^d per
+edited pair, mass m/q^d fixed, old pure-axis Fourier defect -2m*s
+times one unit phase when edited r's coincide.
+If the template can regenerate in the reachable states at one
+fixed d, choose k_n large to force summable losses and get B01.
+This is the remaining exact local extension target, not a proof
+of template regeneration.
+Initial d12 q2 template: m=24, reserve t=e_11, X=empty, Y48;
+1968 exact ordered Walsh tests passed. At radix2 mass3/512,
+98304 sites, one edit costs24/4^12 and introduces a hole in
+every old carrier cell. The reserve bit is consumed on that
+pair; cannot simply repeat with no new reserve.
+Restricted d11 screen: 5742 (six L0 times 957 even disjoint t)
+trials of shared-spectrum reserve extension, maximum additional
+compatible frequency count ZERO. No general impossibility claim.
+New B-tier derivation +0 Lean lines. No full-closure signal.
