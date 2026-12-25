@@ -245,8 +245,12 @@ theorem NDS_gridPair_fiberSwitch {d k q : ℕ} (hq : 0 < q) (hk : 0 < k)
         simp only [ξ,switchFreqCode]
         push_cast
         field_simp [hqr,hkr] <;> ring
-      simp only [sub_self,zero_div,zero_mul,Finset.sum_const_zero,mul_zero,
-        Complex.exp_zero,Finset.sum_const,nsmul_eq_mul,mul_one,hcard]
+      have hinner (b : SwitchDigit d k) :
+          (∑ a ∈ A b, exponentialCharacter
+            (fun i => ((l i : ℝ)-(l i : ℝ))/q) (fun i => (a i : ℝ))) =
+          (L.card : ℂ) := by
+        simp [exponentialCharacter,hcard]
+      simp_rw [hinner]
       rw [← Finset.mul_sum,hξ,NDS_switch_fullDigit_zero u v huv,mul_zero]
     · have hzero (b : SwitchDigit d k) :
           (∑ a ∈ A b, exponentialCharacter
