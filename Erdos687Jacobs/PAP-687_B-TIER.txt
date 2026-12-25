@@ -8295,3 +8295,112 @@ The small-prime singular-series factors q≤2j and the
 finite-interval sieve remainder are explicitly retained as
 unclosed parts of D346. No theorem is silently imported from
 D125. The active primitive WX remains one: prove HM/PAP-687.
+
+
+
+## 276. D348 — Deterministic large-q collision-energy bound in the top block
+
+Fix θ=2/5, z=x^{2/5}, B≤C_0 x(log x)^2(loglog x)^A,
+and a top dyadic prime block p∈(x/2,x]. The offset interval
+length satisfies
+  L≤2B/x≤C_1(log x)^2(loglog x)^A.
+
+Choose j=⌈c log x/loglog x⌉ with fixed c>0. For sufficiently
+large x,
+  log L/log(2j) ≤ C_2(A,c),
+so every nonzero offset difference d with |d|<L has at most
+C_2 distinct prime factors q>2j.
+
+Define
+  X_{>2j}(H)=Σ_{q>2j} c_q(H)/q.
+Since
+  c_q(H)≤Σ_{1≤a<b≤j}1_{q|h_a−h_b},
+we have
+  X_{>2j}(H)
+   ≤Σ_{a<b} Σ_{q>2j,q|h_a−h_b}1/q
+   ≤binom(j,2) C_2/(2j)
+   ≤C_3 j.
+
+This is a deterministic pointwise bound, not merely a first
+moment. Consequently
+  exp(C X_{>2j}(H))≤exp(C'j)
+for every offset tuple in the top dyadic block.
+
+Thus the large-q portion of the D345 singular-series factor
+requires no forest probability estimate in the top block.
+The D308 forest expansion is unnecessary for this portion
+at this parameter choice.
+
+Scope limitation: for a lower dyadic block p≈P, the offset
+length is L≈B/P and log L/log(2j) need not be bounded
+independently of x. D348 is therefore a top-block result only.
+A dyadic decomposition in P or a different treatment of lower
+blocks is still required.
+
+
+## 277. D349 — Exact isolation of the small-q singular factor
+
+For an admissible offset tuple H=(h_1,…,h_j), define
+  S_{≤2j}(H)
+   =∏_{q≤2j}
+      [1−ν_q(H)/q]/(1−1/q)^j.
+
+Admissibility means ν_q(H)<q for every q≤z; hence all
+factors in this product are positive.
+
+The crude uniform bound is
+  S_{≤2j}(H)
+    ≤∏_{q≤2j}(1−1/q)^{−j}
+    =exp(O(j loglog j)).
+This is too large for the D346 target exp(O(j)).
+
+D348 and the exact D345 local-factor inequality show that,
+for top-block offsets, the remaining large-q factor is
+uniformly exp(O(j)). Therefore the only singular-series
+obstruction in the top block is the averaged small-prime
+factor S_{≤2j}(H), together with the finite-interval base-point
+remainder.
+
+The exact required estimate is
+  (1/|Ω_adm|)
+    Σ_{H∈Ω_adm} S_{≤2j}(H)
+      ≤ exp(O(j)),
+where Ω_adm is the set of distinct offset tuples satisfying
+ν_q(H)<q for every q≤z, with the actual base-point weights
+specified by D344. Uniform sampling from all distinct tuples
+is not automatically the same measure as this weighted
+admissible law.
+
+No such estimate is asserted. D349 isolates the small-prime
+factor as the next finite combinatorial target.
+
+
+## 278. D350 — Why pointwise admissibility does not bound the small-q product
+
+For each q≤2j, admissibility gives only ν_q(H)≤q−1, so
+  1−ν_q(H)/q ≥1/q.
+This is a lower bound on the numerator, not an upper bound.
+For an upper bound on S_{≤2j}, the trivial numerator estimate
+1−ν_q/q≤1 gives
+  F_q(H)≤(1−1/q)^{−j}.
+Multiplying yields exp(O(j loglog j)), as in D349.
+
+It is invalid to infer a better pointwise bound from
+ν_q(H)≤q−1. Tuples can have ν_q(H)=1 for several small q,
+and the CRT constraints among the offsets and the short
+interval length must be used to show such simultaneous
+concentration is rare under the relevant average.
+
+The next possible route is to expand
+  1−ν_q(H)/q
+through the number of occupied residue classes, then average
+the product over offset tuples using a multivariate occupancy
+count. For a fixed finite set of small primes, CRT gives exact
+uniformity only when the offset interval spans the product
+modulus; here the product of primes up to 2j is much larger
+than L. Hence a direct full-CRT independence argument is
+unavailable.
+
+D348 closes the large-q factor for the top block only.
+D349-D350 isolate, rather than close, the small-q average.
+The single active WX remains unchanged.
