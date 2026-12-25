@@ -9857,3 +9857,126 @@ or to find a direct polynomial in the common gcd whose
 large-prime divisor sum is bounded by the two-prime support.
 
 The active primitive WX remains one: prove HM/PAP-687.
+
+
+
+## 318. D382 — Exact prime-first to tuple-first interchange
+
+Let Pset(P)={p prime:P<p≤2P, p≤x}, with P≥z,
+and let m=2k. The factorial transform is
+  μ_m(p)=Σ_{j=0}^m A_{m,j}(N/p)T_j(p),
+where
+  A_{m,j}(λ)=m!/j! [t^m]e^{−λt}(e^t−1)^j,
+  T_0(p)=p, T_1(p)=N.
+
+For j≥2, let Ω_j(S) be the set of ordered pairwise-distinct
+j-tuples in S. For τ=(t_1,…,t_j), define
+  g(τ)=gcd(|t_2−t_1|,…,|t_j−t_1|).
+Then
+  T_j(p)=Σ_{τ∈Ω_j(S)}1_{p|g(τ)}.
+
+Interchanging finite sums gives the exact identity
+  Σ_{p∈Pset(P)} μ_m(p)
+   =Σ_{p∈Pset(P)}
+       [A_{m,0}(N/p)p + A_{m,1}(N/p)N]
+     +Σ_{j=2}^m Σ_{τ∈Ω_j(S)}
+        Σ_{p∈Pset(P),p|g(τ)} A_{m,j}(N/p).
+
+By B<z^3, every nonzero g(τ)≤B has at most two prime
+divisors greater than z. Hence the innermost sum has at most
+two terms, each with its exact p-dependent Charlier coefficient.
+
+This is the desired tuple-first form. It preserves all signed
+coefficients and uses the common-GCD support before taking
+absolute values. It is an exact finite identity.
+
+
+## 319. D383 — Coefficient variation across the at-most-two primes
+
+For fixed m,j,N, the function
+  p ↦ A_{m,j}(N/p)
+is a polynomial in N/p of degree at most m−j. This follows
+immediately from its defining coefficient formula.
+
+If a nonzero gcd g has two prime divisors p_1,p_2>z,
+then both lie in (z,B^{1/2}) and their product is at most B.
+There is no general reason for p_1 and p_2 to be close.
+Thus replacing
+  A_{m,j}(N/p_1)+A_{m,j}(N/p_2)
+by twice one representative coefficient is unjustified.
+
+A safe bound is
+  |Σ_{p∈Pset(P),p|g}A_{m,j}(N/p)|
+    ≤Σ_{p|g,p∈Pset(P)}|A_{m,j}(N/p)|,
+with at most two terms. But after summing over τ, this yields
+  2 (N)_j sup_{p∈Pset(P)}|A_{m,j}(N/p)|,
+which is not known to be at the HM scale.
+
+The remaining useful possibility is to exploit the exact
+two-prime factorization g=p_1p_2 u and the polynomial
+dependence on 1/p, grouping tuples by their large-prime
+factor pair before estimating. No sufficient bound is yet
+derived.
+
+
+## 320. D384 — Charlier coefficient recurrence
+
+The exponential generating function gives a useful recurrence.
+Set
+  C_{m,j}(λ)=A_{m,j}(λ)/m!.
+Then
+  C_{m,j}(λ)=[t^m]e^{−λt}(e^t−1)^j/j!.
+
+Differentiating the generating function in t yields
+  (m+1)A_{m+1,j}(λ)
+    = (j−λ)A_{m,j}(λ)
+      + j A_{m,j−1}(λ)
+      +? 
+The displayed recurrence requires careful coefficient
+normalization and is not accepted as stated. The safe identity
+is the generating function in D379. A recurrence may be
+derived by differentiating
+  F_j(t)=e^{−λt}(e^t−1)^j:
+  F'_j(t)=−λF_j(t)+j e^t e^{−λt}(e^t−1)^{j−1}.
+Since e^t(e^t−1)^{j−1}
+=(e^t−1)^j+(e^t−1)^{j−1},
+we obtain, for normalized coefficients
+  c_{m,j}(λ)=[t^m]F_j(t),
+  (m+1)c_{m+1,j}
+    =−λ c_{m,j}
+      +j c_{m,j}
+      +j c_{m,j−1}.
+Equivalently,
+  (m+1)c_{m+1,j}
+    =(j−λ)c_{m,j}+j c_{m,j−1}.
+Because A_{m,j}=m! c_{m,j}/j!, this becomes
+  A_{m+1,j}
+    =(j−λ)A_{m,j}/j
+      + A_{m,j−1}.
+This recurrence is exact for j≥1, with boundary terms
+handled by A_{m,0}=(-λ)^m and A_{m,j}=0 for j>m.
+
+
+## 321. D385 — Why coefficient recurrence does not alone close HM
+
+D384 supplies a stable algebraic recurrence for the signed
+factorial coefficients. It may support interval or complex
+analytic bounds for A_{m,j}(N/p).
+
+However, the p-dependence remains coupled to the divisor
+condition p|g(τ). A uniform coefficient supremum followed by
+D382's at-most-two-prime support gives the bound identified
+in D383, which is not sufficient at the required scale.
+
+The next possible route is to sum the two possible prime
+coefficients together as a function of the factor pair
+(p_1,p_2), and exploit that a tuple with both p_1,p_2
+dividing all coordinate differences lies in one residue
+class modulo p_1p_2. Since p_1p_2>z²=x^{4/5}, this
+pair condition is much sparser than either single-prime
+condition. A CRT count for such tuples may give an additional
+factor p_1^{-1}p_2^{-1}, but it must be proved for the
+rough population and short interval before use.
+
+D382 and D384 are exact. D383 and D385 identify the
+quantitative gap. Active primitive WX remains one.
