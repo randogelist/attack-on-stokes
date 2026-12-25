@@ -166,6 +166,17 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.minFac_dvd
 #check Nat.minFac_le_of_dvd
 
+/-! ## Native Lucas primality and primitive-order criteria -/
+#check lucas_primality
+#check reverse_lucas_primality
+#check lucas_primality_iff
+#check orderOf_eq_of_pow_and_pow_div_prime
+#check Nat.card_units_zmod_lt_sub_one
+#check ZMod.isCyclic_units_prime
+#check IsCyclic.exists_generator
+#check orderOf_eq_card_of_forall_mem_zpowers
+#check orderOf_dvd_iff_pow_eq_one
+
 /-! ## Prime-field roots of unity -/
 #check ZMod.rootsOfUnity_eq_top
 
