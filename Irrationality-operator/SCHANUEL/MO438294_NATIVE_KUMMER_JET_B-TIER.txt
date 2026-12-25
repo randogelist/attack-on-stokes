@@ -461,3 +461,209 @@ No Schanuel, Gelfond-Schneider or external target proof is imported.
 The source is axiom-clean; the mathematical premise is NOT proved.
 All algebraic/fraction/evaluation adapters of the shortest spine
 are now compiled. N05 alone remains the new mathematical obstacle.
+
+15. R3: PERIOD-GRID AUXILIARY CONSTRUCTION — SUBSTANTIVE PROVIDER SEARCH
+-----------------------------------------------------------------------
+The exact tangent receiver N04 is complete. This round does not add
+another equivalent receiver: it constructs actual auxiliary functions
+under the hypothetical dependence and gives an explicit finite detector.
+All results in sections 15-19 are newly derived on paper, not new CI PASS.
+
+Fix squarefree d>=2, w=exp(i*pi*sqrt(d)).
+Assume a nonzero irreducible integer relation P(pi,w)=0, primitive in Y
+over Q[X], with delta=degree_Y(P)>0, h=degree_X(P),
+P(X,Y)=sum_{j=0}^delta a_j(X)Y^j, l(X)=a_delta(X), and H=||P||_1>=1.
+The known transcendence of pi gives l(pi)!=0.
+Work over Z[i,sqrt(d)] with basis 1,i,sqrt(d),i*sqrt(d);
+since d is squarefree>=2, this is a rank-four integral lattice.
+We use its coefficient norm weighted by 1,1,sqrt(d),sqrt(d);
+the norm is submultiplicative. Extending it to polynomials by sum of
+coefficient norms preserves submultiplicativity.
+
+15.1 Explicit bounded-degree power reduction
+For every integer j>=0 there exist integer polynomials B_{j,k}, k<delta,
+satisfying
+  l(pi)^j w^j = sum_{k<delta} B_{j,k}(pi) w^k,
+  max_k deg B_{j,k} <= h*j,
+  sum_k ||B_{j,k}||_1 <= H^j.
+For j<delta take the single component l(X)^j. For j>=delta use
+  C_j = -sum_{v<delta} a_v(X) l(X)^(delta-v-1) C_{j-delta+v},
+where C_j is the coefficient vector. The degree estimate is h*j.
+Each summand length is <= ||a_v||_1 H^(j-1), giving the norm estimate.
+For 0<=j<=s, multiplication by l^(s-j) gives a single denominator
+l(pi)^s, with all numerator degrees <=h*s and total length <=H^s.
+
+15.2 Actual arithmetic matrix
+Let A,B,C,M,R be positive integers. Consider
+  F(t)=sum_{a=0}^A sum_{b=0}^B sum_{c=0}^C
+         v_{abc} t^a exp(i(b+c*sqrt(d))*t),
+with v_{abc} integers.
+N=(A+1)(B+1)(C+1) unknown coefficients.
+Require F^(r)(m*pi)=0 for 1<=m<=M, 0<=r<R.
+At each such point:
+  F^(r)(m*pi)
+   = sum v_{abc} (-1)^(mb) w^(mc)
+       sum_{j=0}^{min(a,r)} binom(r,j) (a)_j
+       (m*pi)^(a-j) (i(b+c*sqrt(d)))^(r-j).
+Clear the common denominator l(pi)^(MC) using 15.1.
+The expression is now delta polynomials in pi of degree <=A+hMC,
+with coefficients in the rank-four integer lattice above, multiplying
+1,w,...,w^(delta-1). Requiring all these coefficients to vanish is
+a sufficient homogeneous integer system for the desired zeros.
+
+Thus this actual construction has at most
+  S=4*delta*M*R*(A+h*M*C+1)
+integer rows and N columns. For the weighted norm, each coefficient
+is bounded in absolute value by
+  E=H^(MC) * M^A * max(1,A+B+C*sqrt(d))^(R-1).
+Use the binomial theorem in the derivative expansion for this bound.
+An integer matrix with zero rows can be padded to exactly S rows.
+
+15.3 Concrete small-coefficient kernel
+If S<N, there exists a nonzero integer vector v with Av=0 and
+  ||v||_infty <= floor((3*N*max(1,E))^(S/(N-S)))+1.
+Proof: apply pigeonhole to the images of {0,...,L}^N, using at most
+(2*N*E*L+1)^S image tuples and choose the displayed L.
+This is the actual place to attach the native Mathlib theorem:
+LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/SiegelsLemma.lean
+  Int.Matrix.exists_ne_zero_int_vec_norm_le
+  Int.Matrix.exists_ne_zero_int_vec_norm_le'
+These exact declarations were identified in source, not audited in this
+round. They give a sharper standard version of the same kernel bound.
+The exponential frequencies are distinct because sqrt(d) irrational.
+Nonzero v therefore gives F not identically zero:
+apply (d/dt - chosen frequency)^(A+1) to eliminate that frequency;
+the other coefficient polynomials remain nonzero by the already
+certified scalar_step_nonzero/eigen_coefficient mechanism.
+This is a genuine use of MO438294Tangent, not functional independence
+mistaken for numerical independence.
+
+16. R3: ANALYTICAL DISK ESTIMATE WITH EXPLICIT GROWTH
+---------------------------------------------------
+Set Omega=B+C*sqrt(d) and K_v=||v||_infty.
+For |t|=rho, |F(t)|<=N*K_v*max(1,rho)^A*exp(Omega*rho).
+The quotient F(t)/prod_{m=1}^M(t-m*pi)^R is entire.
+If r<=rho and rho>M*pi, maximum modulus yields
+  sup_{|t|<=r}|F(t)|
+  <= N*K_v*max(1,rho)^A*exp(Omega*rho)
+     *((r+M*pi)/(rho-M*pi))^(MR).
+Derivatives at interior points are bounded by Cauchy's formula using
+a disk with positive margin. Every factor is explicit and constructive.
+
+Example: M=1, A=B=C=n, choose
+  R=floor(epsilon*N/(4*delta*(n+h*n+1)))
+with fixed 0<epsilon<1/4 and sufficiently large n.
+Then S<=epsilon*N, R asymptotic to a positive constant times n^2.
+The kernel bound yields log(K_v) <=
+  (epsilon/(1-epsilon)+o(1))*R*log n.
+For a fixed disk radius r, choose rho=R/Omega asymptotic to a
+positive constant times n. The disk estimate gives
+  log sup|F| <= -(1-epsilon/(1-epsilon)+o(1))*R*log n.
+Thus the hypothetical algebraic relation produces nonzero, controlled
+integer coefficient exponential polynomials with an actual
+exp(-c_{P,d} n^2 log n) smallness bound on fixed disks.
+This is a derived auxiliary construction, not a conjectural estimate.
+
+17. R3: EXACT FINITE PERIOD DETECTOR (NO DEPENDENCE ASSUMPTION)
+--------------------------------------------------------------
+For arbitrary nonzero coefficients v_{abc} over C, define
+  p_{b,c}(T)=sum_{a<=A} v_{abc} T^a,
+  Q_{c,r}(T)=sum_{b<=B} (partial_T + i(b+c*sqrt(d)))^r p_{b,c}(T).
+At even period lattice points, for every r,
+  F^(r)(2*pi*m)=sum_{c=0}^C (w^(2c))^m Q_{c,r}(2*pi*m).
+The bases w^(2c) are pairwise distinct and nonzero: any equality
+would make a nonzero integer multiple of sqrt(d) integral.
+
+For a fixed r, this is an exponential-polynomial sequence in m,
+annihilated by
+  prod_{c=0}^C (shift - w^(2c))^(A+1).
+The recurrence has order T=(A+1)(C+1).
+Thus vanishing for T consecutive m implies vanishing for all subsequent m.
+Independence of the sequences lambda^m times polynomials in m follows
+from the same frequency elimination: shift-lambda acts on a polynomial
+coefficient by taking a finite difference if its base is lambda, or by
+an invertible triangular transformation on bounded-degree polynomials
+if the base differs from lambda.
+Hence Q_{c,r}=0 for every c.
+
+If r=0,...,B and all these sequences vanish, expand Q_{c,r}
+as (partial_T+i*c*sqrt(d)+i*b)^r. Induction on r gives
+  sum_{b=0}^B (i*b)^r p_{b,c}(T)=0  for each c and r<=B.
+The square Vandermonde on distinct numbers i*b is invertible, so each
+p_{b,c}=0, contradiction.
+Consequently EVERY nonzero F has at least one nonzero test
+  F^(r)(2*pi*m) != 0
+with 1<=m<=(A+1)(C+1) and 0<=r<=B.
+This finite detector does not require analytic continuation of a
+hypothetical branch, GS, Schanuel, or any conjecture. It identifies
+a specific finite evaluation matrix whose injectivity can be
+formalized by native recurrence + Vandermonde machinery.
+
+18. R3: ARITHMETICAL LOWER BOUND AND AUDIT
+-------------------------------------------
+Under hypothetical P, any nonzero test in section 17 can be represented
+as Q(pi,w), with Q integer-coefficient after expanding algebraic
+coefficients in the fixed rank-four number field (or over its integer
+ring). For a clean rational-integer resultant lower-bound model,
+take an integer Q and suppose P does not divide Q in Q(X)[Y].
+Then R_Q(X)=Res_Y(P,Q) is nonzero. Its degree is at most
+  delta*deg_X Q + h*deg_Y Q,
+and its length at most (delta+deg_Y Q)! H^(deg_Y Q) ||Q||_1^delta.
+Sylvester adjugate gives polynomials A_0,B_0 with
+  A_0*P+B_0*Q=R_Q,
+and at (pi,w) the absolute value of B_0 is bounded by the cofactor
+estimate: (delta+deg_Y Q)* (delta+deg_Y Q-1)! times a max-entry
+bound to the power delta+deg_Y Q-1. Thus
+  |Q(pi,w)| >= |R_Q(pi)| / (cofactor bound).
+For algebraic coefficients one must take a fixed number-field norm
+of the resultant and bound the other conjugates, which adds losses.
+Do not use the rational-integer bound directly for arbitrary
+algebraic-coefficient Q.
+
+Established quantitative pi transcendence measure (classical input,
+not an audited Lean donor):
+  -log|R(pi)| <= C0*D*(log H_R + D log D)*(1+log D)
+for nonzero integer R of degree <=D and length/height <=H_R,
+with suitable harmless max(2,...) conventions.
+Reference: "Algebraic Values of Certain Analytic Functions",
+IMRN 2015, Fact 2.6 (Waldschmidt measure),
+https://academic.oup.com/imrn/article/2015/4/1141/779889 .
+This classical estimate is not a solution of Schanuel and is not
+assumed in the native compiled receiver.
+
+Even for a FIXED even period 2*pi*m and bounded r, in the example
+A=B=C=n the raw evaluated polynomial has degree_X=O(n),
+degree_Y=O(n) and log length O(n^2 log n). The corresponding resultant
+has degree O_P(n) and log length O_P(n^2 log n). The standard
+pi measure gives a lower bound of order exp(-O_P(n^3 (log n)^2)).
+The fixed-disk analytical bound exp(-c n^2 log n) is not small enough
+to contradict it. At growing detector points the gap is larger.
+
+Therefore neither the power reduction, the Siegel kernel, nor the
+finite detector alone produces numerical admission. The specific
+quantitative barriers are the degree/height loss in arithmetic
+nonzero separation and extending the fixed-disk smallness estimates
+to the whole detector window. This comparison explains why simply
+adding more auxiliary monomials is insufficient.
+
+19. R3: ONE PRECISE PROVIDER TARGET, NOT A CLAIM OF SOLUTION
+-----------------------------------------------------------
+NATIVE_PERIOD_GRID_EXTRAPOLATION:
+For a putative dependence P and squarefree d, construct a nonzero
+integer auxiliary vector in the kernel of 15.2 and prove that its
+analytic smallness exceeds the arithmetic nonzero lower separation
+at ALL the finite detector evaluations of section 17 (including
+derivatives of orders 0,...,B). The exact norm and range needed are
+defined by the degree parameters and integer kernel, not arbitrary
+convergence of traces. Such an estimate forces those evaluations
+to vanish; section 17 then contradicts nonzero auxiliary vector,
+eliminating P. It would therefore imply numerical tangent admission
+and the native A-Tier equivalence from section 14.
+
+This is a genuine sufficient arithmetic-analytic extrapolation task;
+no upper/lower separation of the required strength has been proved.
+It is an alternative to the earlier jet-growth provider B05.
+For formal work prioritize sections 15.1/15.3 (integer polynomial
+degree/length and native Siegel), section 17 (finite recurrence
+detector), then work on extrapolation, not on more equivalent forms
+of the already certified numerical admission proposition.
