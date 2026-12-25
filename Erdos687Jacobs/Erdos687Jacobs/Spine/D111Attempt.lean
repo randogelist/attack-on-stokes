@@ -100,7 +100,6 @@ image-containment predicate. -/
 theorem d111_exchange_filtered_sums
     {A F : Type*} [DecidableEq A] [DecidableEq F]
     (S : Finset A) (T : Finset F) (P : F → A → Prop)
-    [DecidablePred fun a : A => ∃ f ∈ T, P f a]
     (g : F → ℂ) :
     (∑ a ∈ S, ∑ f ∈ T.filter (fun f => P f a), g f)
       =
