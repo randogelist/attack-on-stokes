@@ -6268,3 +6268,38 @@ PRELEAN ROUND 74: D139 EXACT LOCAL ORBIT KERNEL FOR THE D138 PAIR INCIDENCE
   Signal !!: exact local pair-orbit kernel derived.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+BATCH J UPDATE — CHARACTER PARSEVAL PRECOMPILE RETRY
+
+  First attempt request erdos687-character-parseval-precompile-e01-20261225-01:
+    run 51720637422, native build exit 1.
+    Exact diagnostic: CharacterParseval.lean:26:32,
+      `simp made no progress`
+    at the broad simp_rw of MulChar.star_apply' and inv_apply'.
+
+  Correction:
+    Replace the broad simp_rw with the explicit term rewrite
+      rw [MulChar.star_apply' (χ) (e i), MulChar.inv_apply_eq_inv'].
+    This follows the exact theorem usage pattern already present in
+    the project's native character/Gauss-sum sources.
+
+  Corrected source commit:
+    fba9ef83910be31b02cf37899268266664a870c9
+  Fresh request:
+    erdos687-character-parseval-precompile-e01-20261225-02
+  Scheduler publication:
+    f82781eaf8a451b7eb04b2504ddf568a25c035a5
+  Run:
+    51720917185
+  Worker:
+    Leaner-01
+  Target:
+    +Erdos687CharacterParseval:leanArts
+  Latest observed lifecycle:
+    request validation PASS; native build IN_PROGRESS.
+  No compiler PASS claimed yet.
+
+  The first failure was a tactic mismatch, not a mathematical
+  counterexample. The corrected exact-term rewrite is now under
+  native verification.
