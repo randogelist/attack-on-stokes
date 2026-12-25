@@ -3,6 +3,8 @@ import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Separable
+import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
