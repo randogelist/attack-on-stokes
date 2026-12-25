@@ -1358,3 +1358,57 @@ The donor module itself is now 147 lines, down from 148 due to duplicate
 check removal.
 
 Remaining WX endpoints: 4
+
+
+42. EUCLIDEAN GCD / COPRIME CANCELLATION NATIVE DONORS — PRECOMPILE #09
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  38ff4ca162b2d16f3488ed3301f16baea9606758
+Attached:
+  Nat.gcd.induction
+  Nat.gcd_rec
+  Nat.gcd_dvd_left
+  Nat.gcd_dvd_right
+  Nat.dvd_gcd
+  Nat.Coprime.coprime_dvd_left
+  Nat.Coprime.coprime_dvd_right
+  Nat.Coprime.dvd_of_dvd_mul_left
+  Nat.Coprime.dvd_of_dvd_mul_right
+  Nat.gcd_sub_self_left
+  Nat.gcd_self_sub_left
+  Pell.xn_add
+
+Mathematical use: complete the missing reverse divisibility in the
+c=4 Pell/Lucas gcd identity. Euclidean gcd induction reduces n,m to
+n%m,m. Pell x/y addition, y_mul_dvd, and xy_coprime are the inputs for
+the modular recurrence and coprime cancellation. This is a credible
+route but not yet a completed derivation or theorem.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-09
+  Test request file requests/mo428490-native-precompile-e04-20261225-09.json
+  publication acknowledgement 360bb925c01165c6fb713e4aee643d8b20f52e2d
+  request read-back SHA 35a26f48c137a252be5eaa0488cdd0339b5f64d5
+  source commit 38ff4ca162b2d16f3488ed3301f16baea9606758
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 164
+  total 1031
+Baseline 526 lines; net +505 Lean lines.
+The #09 donor expansion added 17 lines over the prior 147-line
+NativeImports version (+17 total and +17 delta).
+
+Remaining WX endpoints: 4
