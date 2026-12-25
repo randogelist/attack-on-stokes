@@ -27,14 +27,6 @@ structure ResidualPairingBound
         Real.sqrt (∑ a : α, ‖u a‖ ^ 2) *
         Real.sqrt (∑ b : β, ‖v b‖ ^ 2)
 
-/-- Finite-rank contribution bound, supplied by the attached
-one-variable estimates. -/
-structure FiniteRankPairingBound
-    {α β ι : Type*} [Fintype α] [Fintype β] [Fintype ι]
-    (D : KernelDecomposition (α := α) (β := β) (W := fun _ _ => (0 : ℂ))) where
-  rankBudget : ℝ
-  rankBudget_nonneg : 0 ≤ rankBudget
-
 /-- The final bilinear budget is the sum of the finite-rank
 contribution and the residual-kernel contribution. -/
 theorem kernelPairing_budget
