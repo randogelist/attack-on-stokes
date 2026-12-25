@@ -32,6 +32,30 @@ def frozenErdosMinCenteredDiscrepancy
   frozenErdosMinOccupancy x I a -
     frozenErdosMinPopulation x I a * frozenErdosMinHarmonicMass x I
 
+/-- The selected-residue discrepancy at one large prime. -/
+def frozenErdosMinPrimeDeviation
+    (x : ℕ) (I : D90UnionBoundInput) (a : ℕ → ℕ) (p : ℕ) : ℝ :=
+  ((d90UnionBoundResidueHits
+      (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ) -
+    frozenErdosMinPopulation x I a / (p : ℝ)
+
+/-- The global centered discrepancy is exactly the sum of the
+individual selected-residue deviations. -/
+theorem frozenErdosMinCentered_eq_sum_primeDeviation
+    (x : ℕ) (I : D90UnionBoundInput) (a : ℕ → ℕ) :
+    frozenErdosMinCenteredDiscrepancy x I a =
+      ∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+        frozenErdosMinPrimeDeviation x I a p := by
+  unfold frozenErdosMinCenteredDiscrepancy
+    frozenErdosMinOccupancy frozenErdosMinHarmonicMass
+    frozenErdosMinPrimeDeviation
+  rw [Finset.sum_sub_distrib]
+  congr 1
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro p hp
+  ring
+
 /-- Exact algebraic equivalence between the strict occupancy budget
 and the centered discrepancy budget.  No estimate for the discrepancy
 or for the survivor population is assumed. -/
