@@ -911,3 +911,21 @@ Latest commit:
 The two directions of U_n=0 ↔ t^(2n)=1 now use explicit natural
 exponent equalities (2*n=n+n and n*2=2*n) rather than relying on
 commutativity simp. This is a static source cleanup only.
+
+
+30. E24 EXACT M±k ORDER FORM
+Quadratic-unit source extended:
+  MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  52a03f86961def7637702fbd0f680538835d7c2c
+New candidate declaration:
+  local_lucas_product_zero_iff_order_Mk
+
+Given A+B=M, A−B=k, and B≤A, this packages:
+  U_A(c)U_B(c)=0 mod q
+    iff orderOf(t)|M+k OR orderOf(t)|M−k.
+This is the requested exact local order alternative. It remains a
+prime-local statement; it does not prove q^e divisibility or global
+composite exclusion. Endpoint prebuild updated at commit:
+  4256c64b54e81335e987c653652951787a4a790a
+No native compilation or axiom audit was performed.
