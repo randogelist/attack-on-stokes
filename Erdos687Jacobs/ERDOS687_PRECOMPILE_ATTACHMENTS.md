@@ -823,3 +823,43 @@ Signal:
 
 Lean source delta this round: +0 lines.
 Lake/config changes only; no Lean declarations or source modules added.
+
+
+## 34. CI static recovery audit — current scheduler route is valid
+
+Re-read current randogelist/test/.github/workflows/unified-leaner.yml,
+ci/plan_requests.py, and ci/build_package.py.
+
+Confirmed:
+- A push adding one immutable five-field request is the scheduler trigger.
+- The planner validates repository, full commit, package-relative path,
+  one Lake target, and worker label leaner-e-01.
+- The build job is assigned [leaner-e, leaner-e-01], checks out the
+  exact source commit, and invokes the native controller's pinned
+  lake build TARGET on the E worker.
+- The controller checks the source commit, package directory, toolchain,
+  manifest, dependency revisions, Mathlib cache foundation and target
+  syntax before build.
+- The request target +Erdos687SquareSieveCache:leanArts is accepted by
+  the controller's target grammar.
+- The corrected harness has dependency name mathlib at the exact
+  Erdos revision and copies the full target transitive manifest.
+- The private provider's proposed production five-route API remains
+  unimplemented, but it is not required for this existing native
+  package work-check route.
+
+CI conclusion:
+  No further scheduler/controller fix is indicated by static inspection.
+  The earlier harness cache-foundation mismatch is already corrected.
+  The immutable requests remain SUBMITTED by publication acknowledgement.
+  No lifecycle polling or state query was performed; QUEUED/RUNNING/
+  FINISHED remain UNKNOWN. Do not infer a stuck worker from missing
+  observation.
+
+No code change to CI was necessary in this audit.
+
+Signal:
+  ! = precompile-only request submitted (corrected request).
+  !! = not emitted; no D12/D90 serious attempt running.
+
+Lean source delta this audit: +0 lines.
