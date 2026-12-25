@@ -136,7 +136,10 @@ theorem NDS_GL_kernel_tendsto_of_change {d : ℕ}
   have hfou := NDS_GL_fourier_tendsto_of_change A B hm hB hf hD t
   have hmass := NDS_GL_mass_tendsto_of_change A B hm hB hf hD
   have hh := (hfou.norm.pow 2).div (hmass.pow 2) (pow_ne_zero 2 hp.ne')
-  simpa only [GL_kernel,measureReal_def] using hh
+  change Tendsto (fun n => ‖literatureFourier (volume.restrict (A n)) t‖^2 /
+    (volume.real (A n))^2) atTop
+      (𝓝 (‖literatureFourier (volume.restrict B) t‖^2 / (volume.real B)^2)) at hh
+  exact hh
 
 theorem NDS_GL_kernel_L1_of_energy {d : ℕ}
     (A : ℕ → Set (X d)) (B : Set (X d))
@@ -154,6 +157,26 @@ theorem NDS_GL_kernel_L1_of_energy {d : ℕ}
     (fun n x => div_nonneg (sq_nonneg _) (sq_nonneg _))
     (fun x => div_nonneg (sq_nonneg _) (sq_nonneg _)) hpoint hmass
 
+/-- Only the actual Plancherel energy identities and kernel integrability
+remain beyond geometric measure convergence in the L1 Fourier bridge. -/
+theorem NDS_GL_kernel_L1_of_change_and_plancherel {d : ℕ}
+    (A : ℕ → Set (X d)) (B : Set (X d))
+    (hm : ∀ n, MeasurableSet (A n)) (hB : MeasurableSet B)
+    (hf : ∀ n, volume (A n ∪ B) ≠ ⊤)
+    (hD : Tendsto (fun n => volume.real (GL_change (A n) B)) atTop (𝓝 0))
+    (hp : 0 < volume.real B)
+    (hi : ∀ n, Integrable (GL_kernel (A n)) volume)
+    (hiB : Integrable (GL_kernel B) volume)
+    (hkm : ∀ n, Measurable (GL_kernel (A n))) (hkmB : Measurable (GL_kernel B))
+    (hP : ∀ n, (∫ x, GL_kernel (A n) x) = (volume.real (A n))⁻¹)
+    (hPB : (∫ x, GL_kernel B x) = (volume.real B)⁻¹) :
+    Tendsto (fun n => ∫ x, ‖GL_kernel (A n) x-GL_kernel B x‖)
+      atTop (𝓝 0) := by
+  apply NDS_GL_kernel_L1_of_energy A B hi hiB hkm hkmB
+  · exact Eventually.of_forall (NDS_GL_kernel_tendsto_of_change A B hm hB hf hD hp)
+  · simp_rw [hP,hPB]
+    exact (NDS_GL_mass_tendsto_of_change A B hm hB hf hD).inv₀ hp.ne'
+
 #print axioms NDS_nonnegative_L1_of_pointwise_and_mass
 #print axioms NDS_GL_fourier_change_bound
 #print axioms NDS_GL_fourier_tendsto_of_change
@@ -161,5 +184,6 @@ theorem NDS_GL_kernel_L1_of_energy {d : ℕ}
 #print axioms NDS_GL_mass_tendsto_of_change
 #print axioms NDS_GL_kernel_tendsto_of_change
 #print axioms NDS_GL_kernel_L1_of_energy
+#print axioms NDS_GL_kernel_L1_of_change_and_plancherel
 
 end NowhereDenseSpectralNative
