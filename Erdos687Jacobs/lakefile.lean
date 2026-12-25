@@ -10,3 +10,6 @@ require mathlib from git
 @[default_target]
 lean_lib Erdos687Jacobs where
   roots := #[`Erdos687Jacobs]
+
+lean_lib PAP687 where
+  roots := #[`PAP687]
