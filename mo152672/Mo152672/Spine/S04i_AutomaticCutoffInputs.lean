@@ -73,25 +73,30 @@ theorem cutoff_test_memLp_top
   exact continuous_compact_memLp_top
     (hχsmooth.continuous.mul hφ.continuous) hχ.mul_right
 
-/-- Each weak-product integrand has support inside the cutoff support. -/
+/-- Each weak-product integrand has support inside the closed support
+of the cutoff. The derivative term uses the native theorem that
+differentiation cannot enlarge topological support. -/
 theorem cutoffProduct_integrand_support
     {χ φ u g : EucS04i d → ℝ} (i : Fin d) :
-    Function.support (fun x => u x * (partialDeriv i χ x * φ x)) ⊆
-        Function.support χ ∧
-    Function.support (fun x => u x * (χ x * partialDeriv i φ x)) ⊆
-        Function.support χ ∧
-    Function.support (fun x => g x * (χ x * φ x)) ⊆
-        Function.support χ := by
+    Function.support (fun x => u x * (partialDeriv i χ x * φ x)) ⊆ tsupport χ ∧
+    Function.support (fun x => u x * (χ x * partialDeriv i φ x)) ⊆ tsupport χ ∧
+    Function.support (fun x => g x * (χ x * φ x)) ⊆ tsupport χ := by
+  have hderiv : tsupport (partialDeriv i χ) ⊆ tsupport χ := by
+    change tsupport (fderiv ℝ χ · (EuclideanSpace.single i (1 : ℝ))) ⊆ tsupport χ
+    exact tsupport_fderiv_apply_subset ℝ _
   constructor
-  · intro x hx hχzero
+  · intro x hx hxχ
     apply hx
-    simp [hχzero]
+    have hzero : partialDeriv i χ x = 0 := by
+      change fderiv ℝ χ x (EuclideanSpace.single i (1 : ℝ)) = 0
+      exact congrFun (fderiv_of_notMem_tsupport ℝ hxχ) _
+    simp [hzero]
   constructor
-  · intro x hx hχzero
+  · intro x hx hxχ
     apply hx
-    simp [hχzero]
-  · intro x hx hχzero
+    simp [hxχ]
+  · intro x hx hxχ
     apply hx
-    simp [hχzero]
+    simp [hxχ]
 
 end OMA.S_mo_152672.Spine
