@@ -778,3 +778,26 @@ All four Proposition declarations typechecked and audited to
 admitted by the declaration check. 1024 NDS Lean lines plus 4 donor repair.
 Next: native spectral-measure-to-spectral-set transport; prove the actual
 Hadamard construction, no-overlap, mass identification and tail floor.
+
+DL PRIMARY/TAIL READJUSTMENT R2 NATIVE PASS (2026-12-25 07:21 CET)
+Source 040b5b9e320b9742a34b6c9122b2369bc5036dea, +162 Lean lines.
+https://github.com/randogelist/test/actions/runs/51738720526/job/159944464461
+3860 jobs, actual compiler exit 0, five clean audits.
+CX_DL_p := CX_DL, primary Rayleigh frame statement.
+CX_DL_t := CX_DL_tail, special tail-Fourier lower-bound statement.
+The two are alternative literature routes.
+NDS_spectralPair_of_probability: unconditional normalized measure spectrality
+  -> actual spectralPair for restricted volume, with positive finite mass
+  and measurability. Proves coefficient equality, nonzero scalar elimination,
+  L² MemLp transfer, a.e. equivalence via inverse weighting, and vanishing
+  orthogonal complement of actual exponential span.
+DL_carrier D tail Ω := DL_positiveVolumeAttachment D tail Ω AND
+  DL_weakTailLaws D tail AND DL_noOverlap D tail AND compact support.
+NDS_remote_from_DL_p (hd) (C : CX_DL_p) (D) (tail) (Ω)
+  (A : DL_carrier D tail Ω) (F : DL_frameFloor D tail) : RemoteEndpoint.
+NDS_remote_from_DL_t (hd) (C : CX_DL_t) (D) (tail) (Ω)
+  (A : DL_carrier D tail Ω) (F : DL_tailFloor D tail) : RemoteEndpoint.
+Thus no separate abstract L² transport premise: it is native-proven.
+The exact literature theorem is an explicit input, and actual carrier and
+one concrete positive floor remain unproved. No unconditional KLM closure.
+1186 NDS source lines plus 4-line donor repair.
