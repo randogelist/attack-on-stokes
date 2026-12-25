@@ -102,7 +102,7 @@ structure ArithmeticSpectralGridTower (d : ℕ) where
     ∃ a ∈ A n, gridRefines (q n) (q (n+1)) a b
   mass : ∃ c : ℝ≥0∞, 0 < c ∧
     ∀ n, c ≤ ((A n).card : ℝ≥0∞) * (ENNReal.ofReal ((q n : ℝ)⁻¹))^d
-  omit : ∀ n a, a ∈ A n →
+  omittedCell : ∀ n a, a ∈ A n →
     ∃ m b, b ∉ A m ∧ gridRefines (q n) (q m) a b
 
 theorem NDS_arithmeticGrid_nested {d : ℕ} (T : ArithmeticSpectralGridTower d) :
@@ -129,7 +129,7 @@ theorem NDS_arithmeticGrid_holes {d : ℕ} (T : ArithmeticSpectralGridTower d)
   have hxn := h n hx
   obtain ⟨a,ha⟩ := mem_iUnion.mp hxn
   obtain ⟨haA,hxa⟩ := mem_iUnion.mp ha
-  obtain ⟨k,b,hb,href⟩ := T.omit n a haA
+  obtain ⟨k,b,hb,href⟩ := T.omittedCell n a haA
   let z := gridMid (T.q k) b
   have hza : z ∈ gridClosedCell (T.q n) a :=
     NDS_gridRefines_subset (T.pair n).1 (T.pair k).1 href
