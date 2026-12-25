@@ -1005,3 +1005,10 @@ With h near 2 log_3 Q, this yields the expected elementary
 Farey-packing baseline O(Q^{2 delta}), not the stronger WX-A2 exponent.
 The next task is to exploit residue cancellation and local occupancy
 at coarser-than-Farey scales. Unconditional RemoteEndpoint remains open.
+
+A02 submitted on user request after the previous frontier-sieve job
+completed successfully. Same source 6c6431f36e381b8301b55083bf1e673ab209ce23;
+request c87f79f166e020fe40afaa483ecd9e9d2e4da6fb, run 51714593560,
+target +BUGEAUD_DURAND.CoarsePacking:leanArts (includes repaired A01).
+Delta +0 additional source lines at resubmission; +191 in A02 prelean.
+This is isolated native arithmetic precompile, not a full closure attempt.
