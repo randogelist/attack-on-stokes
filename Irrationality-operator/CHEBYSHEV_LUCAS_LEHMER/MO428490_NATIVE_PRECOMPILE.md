@@ -1098,3 +1098,66 @@ Exact refetch of all twelve tracked Lean files gives 1,641 total lines,
 not 1,652. The native-import module is 239 lines (previously 228),
 so the actual batch delta is +11 lines, not +22. Baseline remains 526;
 cumulative net delta is +1,115 lines. The proof-source delta remains 0.
+
+
+## Prime-power allocation / coprime Lucas-factor donors — request #20
+
+Expanded NativeImports/MO428490.lean with:
+  Nat.eq_iff_prime_padicValNat_eq
+  Nat.prod_primeFactors_pow_factorization
+  Nat.pairwise_coprime_pow_primeFactors_factorization
+  Nat.dvd_iff_prime_pow_dvd_dvd
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+  Nat.Coprime.pow
+  Nat.Coprime.pow_left
+  Nat.Coprime.pow_right
+
+Pinned native source signatures inspected. The prime-power factorization
+theorem reconstructs every nonzero N as the product of q^(v_q(N)) over
+its prime factors; the pairwise-coprime theorem makes these components
+pairwise coprime. The prime-p-adic-valuation equality theorem reconstructs
+equality from all prime valuations. The Coprime.dvd_mul_left/right
+interfaces are the exact cancellation tools needed to allocate q^e
+wholly to one Lucas factor once gcd(U_A,U_B) is coprime to N.
+
+Mathematical bridge now explicit:
+  N | U_A U_B
+  + gcd(U_A,U_B) coprime to N
+  ⇒ each prime-power component q^e || N divides exactly one side
+  ⇒ split N = N_A*N_B with N_A|U_A, N_B|U_B and Coprime(N_A,N_B).
+
+The decomposition theorem itself has not yet been written. This is donor
+preparation, not closure of composite exclusion.
+
+Immutable request #20:
+  mo428490-native-precompile-e04-20261225-20
+  source commit d5a955e21c0c6a669dbe2976e7db7482c7fe02b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-20.json
+  publication acknowledgement e18fa878097088bce11c822ebc2bcf1a2c4d8cd5
+  request read-back SHA 8c6736d2d5e15c6b1bb10ae599bf3e000364532a
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no serious proof attempt is running.
+
+Updated twelve-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 250
+  total 1652
+Baseline 526 lines; net +1126 Lean lines.
+Since the preceding 1641-line snapshot, +11 lines, all native donor
+#checks; proof-source delta 0.
