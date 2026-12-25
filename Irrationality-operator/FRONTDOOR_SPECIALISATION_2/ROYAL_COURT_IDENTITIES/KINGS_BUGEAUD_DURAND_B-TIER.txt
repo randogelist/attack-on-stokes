@@ -356,3 +356,28 @@ FORMAL ASSEMBLY REMAINING (not new mathematical WX):
 Expected exact conditional capstone uses WX-A2 and WX-B3 only. Do not
 submit or signal Lean conditional closure until all these receivers are
 assembled without additional open analytic fields.
+
+ROUND 8 — DONOR PRECOMPILE (!) and PRODUCT-SEED MEASURE ROUTE
+User convention: ! = isolated native donor precompile; !! = serious
+conditional closure attempt at exact remote endpoint. No !! yet.
+DonorPrecompile imports only NativeCore, RemoteEndpoint, existing
+FRONTDOOR/King's Court and Mathlib probability/cover modules.
+Leaner-01 precompile run https://github.com/randogelist/test/actions/runs/51705314223
+source 022261b600a3aa0ad59403c0b9312704feb69625; pending.
+
+Measure-construction adjustment: native ProjectiveFamilyContent explicitly
+says the general Kolmogorov/Ionescu-Tulcea extension results are not present
+in that foundation. Avoid requiring this unbuilt donor. Instead construct
+independent uniform seed coordinates indexed by (stage, possible parent),
+a countable sigma of finite word types. The coordinate alphabet is the
+finite set of actual hit pairs/child words extending that parent, nonempty
+by WX-B3. Measure.infinitePi of PMF.uniformOfFintype is already native.
+A path recursively selects the coordinate indexed by its current parent.
+A prescribed finite path is a finite rectangle of independent seed
+coordinates; the probability of choosing a word is its hit multiplicity
+divided by the total parent count. Therefore the exact finite flow from
+FlowPrelean is obtained without a general projective extension theorem.
+Use Real.ofDigits to map paths onto the ternary Cantor set.
+This route still needs its concrete dependent recursion, cylinder-event
+rectangle and probability calculation in Lean; no analytical hypothesis
+is introduced at the mathematical level.
