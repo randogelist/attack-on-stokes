@@ -493,3 +493,8 @@ roots = ["FINITE_RELATION_LATTICE.Core"]
 [[lean_lib]]
 name = "BugeaudDurandNative"
 roots = ["BUGEAUD_DURAND.NativeCore", "BUGEAUD_DURAND.RemoteEndpoint", "BUGEAUD_DURAND.ApproxReceiver", "BUGEAUD_DURAND.PrefixPrelean", "BUGEAUD_DURAND.CoverPrelean", "BUGEAUD_DURAND.FlowPrelean"]
+
+# Donor-only precompile, intentionally independent of speculative prelean receivers.
+[[lean_lib]]
+name = "BugeaudDurandDonorPrecompile"
+roots = ["BUGEAUD_DURAND.DonorPrecompile"]
