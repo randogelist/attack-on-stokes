@@ -18,7 +18,7 @@ noncomputable section
 variable {T a : ℝ} (B : SparseBlocks T a)
 
 def truncRat (z : Bits) (j : ℕ) : ℚ :=
-  (ternaryNumerator (maskedPrefix (freeMask B) z (start B j)) : ℤ) /.
+  Rat.divInt (ternaryNumerator (maskedPrefix (freeMask B) z (start B j)) : ℤ)
     ((3 : ℤ)^(start B j))
 
 theorem BD_truncRat_cast (z : Bits) (j : ℕ) :
@@ -125,7 +125,7 @@ theorem BD_truncRat_tendsto (z : Bits) :
     filter_upwards [eventually_ge_atTop k] with j hj
     exact hj.trans ((Nat.le_succ j).trans (hge (j+1)))
   have hr := BD_radius_tends_zero.comp he
-  apply Metric.tendsto_iff_dist_tendsto_zero.mpr
+  apply tendsto_iff_dist_tendsto_zero.mpr
   apply squeeze_zero (fun _ => dist_nonneg) _ hr
   intro j
   rw [Real.dist_eq,abs_sub_comm]
@@ -151,7 +151,7 @@ theorem BD_truncation_infinite (z : Bits) (t : ℝ) (ht : 0 < t) (hTt : t < T)
   obtain ⟨pq,hpq,hval⟩ := hx
   have hq : (pq.2:ℝ) ≠ 0 := ne_of_gt (by exact_mod_cast hpq.1)
   apply hi
-  refine ⟨pq.1 /. pq.2,?_⟩
+  refine ⟨Rat.divInt pq.1 pq.2,?_⟩
   simpa only [Rat.cast_divInt_of_ne_zero _ hq] using hval
 
 theorem BD_sparse_mem_approximationSet (z : Bits) (t : ℝ) (ht : 0 < t)
@@ -214,7 +214,7 @@ theorem BD_intrinsic_lower (t s : ℝ) (ht : 1 < t) (hs : 0 < s)
     apply (div_lt_div_iff₀ hd.1 hT0).mpr
     simpa using hsδT
   let a' : ℝ := (s/δ+1/T')/2
-  have ha0 : 0 < a' := by dsimp [a']; positivity
+  have ha0 : 0 < a' := div_pos (add_pos (div_pos hs hd.1) (one_div_pos.mpr hT0)) (by norm_num)
   have has : s/δ < a' := by dsimp [a']; linarith
   have haT : a' < 1/T' := by dsimp [a']; linarith
   have haT' : a'*T' < 1 := (lt_div_iff₀ hT0).mp haT
