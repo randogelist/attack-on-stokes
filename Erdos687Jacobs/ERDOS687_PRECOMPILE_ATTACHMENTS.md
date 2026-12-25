@@ -1340,3 +1340,66 @@ another package-level compile cycle while the current D90 request is
 unobserved.
 
 No Lean source or Lake changes in this round. No new precompile request.
+
+
+## 49. D111 — exact cross-prime product second moment by partition Möbius inversion
+
+This is the first exact joint moment for the common offset set; it does not assume independence across primes.
+
+Let Q be a finite index set of CRT primes, let J be an N-element interval, and for each q∈Q fix a frequency θ_q∈R/Z. Define
+  L_q(A)=Σ_{k∈A} e(θ_q k),  |A|=r.
+Then
+  M_Q(r)=Σ_{A⊆J, |A|=r} Π_{q∈Q}|L_q(A)|².
+
+Create the 2|Q|-element position set
+  U=Q×{+,-}.
+For u=(q,+), put λ_u=θ_q; for u=(q,-), put λ_u=-θ_q.
+Expanding every square gives
+  M_Q(r)=Σ_{f:U→J, |im f|≤r}
+      binom(N-|im f|, r-|im f|)
+      e(Σ_{u∈U} λ_u f(u)).
+
+Group maps f by their exact kernel partition π=ker(f), a set partition of U. For a partition π with b blocks, its labels are an injective map from π's blocks into J. Let
+  Θ_B=Σ_{u∈B}λ_u
+for each block B∈π. Then
+  M_Q(r)=Σ_{π∈Part(U), |π|≤r}
+      binom(N-|π|,r-|π|)
+      Inj_J(Θ_B : B∈π),
+where
+  Inj_J(Θ_B)=Σ_{injective x:π→J} Π_{B∈π} e(Θ_B x(B)).
+
+The injective sum has the exact partition-lattice Möbius formula
+  Inj_J(Θ_B)
+    =Σ_{σ∈Part(π)}
+       μ(π,σ) Π_{C∈σ}
+          S_J(Σ_{B∈C}Θ_B),
+where σ ranges over coarsenings of π and
+  μ(π,σ)=Π_{C∈σ}(-1)^(|{B∈π:B⊆C}|-1)
+                              (|{B∈π:B⊆C}|-1)!,
+and
+  S_J(α)=Σ_{k∈J}e(αk).
+This is ordinary Möbius inversion on the partition lattice, equivalently inclusion-exclusion for collisions among the block labels.
+
+Since J is an interval,
+  |S_J(α)|≤min(N, 1/(2||α||))
+for nonintegral α, with the trivial bound N at α=0. Thus the full joint moment is explicitly bounded by a finite sum over two nested partition lattices, with each term a product of geometric sums at aggregate frequencies.
+
+For the D98 frequencies θ_q = -h_q c_q p/q, each local frequency is nonzero modulo q when h_q≠0 and p is invertible mod q. However, aggregate frequencies Σ_{u∈B}λ_u can vanish or nearly resonate across distinct q. Such resonances must be counted; it is invalid to apply the local nonzero-frequency bound to every aggregate block frequency.
+
+This is the exact cross-prime second-moment receiver missing after D110. It exposes the only possible cancellation mechanisms:
+- partition blocks whose aggregate frequency is nonzero and separated from integers;
+- resonant blocks with aggregate frequency zero or near zero;
+- combinatorial multiplicities from the partition Möbius coefficients.
+
+A D100 closure would follow from a uniform bound for the weighted partition sum after summing over CRT moduli and prime remainders. No such bound is yet established.
+
+Classification: D111 exact finite identity (AX); uniform resonant partition-sum estimate remains WX.
+
+## 50. Pre-Lean receiver decision
+
+D111 is finite combinatorics and a geometric-sum estimate. A Lean module can formalize the exact identity independently of the unresolved analytic estimate, but it should be kept out of the D90 serious package until:
+1. the generic finite partition/Möbius API is chosen;
+2. the exact complex exponential conventions are fixed;
+3. the target-level bound is derived on paper.
+
+No Lean source or Lake changes this round. No new precompile request. Prior A/B requests remain submitted with no lifecycle/cache evidence newly observed. No !/!! status change.
