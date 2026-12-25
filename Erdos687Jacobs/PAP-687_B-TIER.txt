@@ -11453,3 +11453,32 @@ independence under random CRT sampling.
 
 D426-D431 are exact product-space reductions and diagnostics.
 The active primitive WX remains PAP-687.
+
+
+
+## 372. CORRECTION — D428 diagonal coefficients
+
+The first displayed diagonal term in D428 was miscomputed.
+From
+  σ²(S)=Σ_p (1/p)
+       [#{(n,m)∈S²:p|(n−m)}−N_0²/p],
+the exact expansion is
+  σ²(S)
+   =Σ_{n,m∈S}Σ_p
+       [1_{p|(n−m)}/p²−1/p³].
+For n=m, the summand is 1/p²−1/p³. Hence the correct
+diagonal contribution is
+  N_0 Σ_p(1/p²−1/p³),
+not N_0 Σ_p(1/p−1/p²).
+
+For n≠m, the contribution is
+  Σ_{p|n−m}1/p²−Σ_p1/p³.
+Thus the complete corrected identity is
+  σ²(S)
+   =N_0 Σ_p(1/p²−1/p³)
+     +Σ_{n≠m∈S}
+        [Σ_{p|n−m}1/p²−Σ_p1/p³].
+
+This correction changes the scale of the conditional variance
+and must be used in any subsequent estimate. D426-D427 remain
+valid; D428's prior diagonal term is withdrawn.
