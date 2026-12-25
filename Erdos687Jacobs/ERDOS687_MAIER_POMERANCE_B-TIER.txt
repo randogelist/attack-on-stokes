@@ -3225,3 +3225,118 @@ CORRECTION TO D85 AND EXACT THEOREM-1.2 CUTOFF MATCH
          CX input.
     D82: still WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 25: D84 FINITE INCIDENCE LEMMA — NATIVE RECEIVER SPECIFICATION
+
+  TARGET MODULE:
+    Erdos687Jacobs/Spine/D84Incidence.lean
+  MODE:
+    Static preparation only. No local Lean/Lake/kernel execution.
+    No compilation assignment. No source proof is promoted by this note.
+
+  EXACT FINITE OBJECTS
+    Let S : Finset ℕ be contained in Icc 1 y.
+    Let P : Finset ℕ be a finite set of primes p with z0 < p.
+    Let a : ℕ -> ℕ be arbitrary.
+    Define H(p) = S.filter (fun n => n % p = a p % p).
+    For p≠q in P and z0^2>y:
+      (H(p) ∩ H(q)).card <= 1.
+    Proof: if n,m lie in both and n≠m, then p|n-m and q|n-m.
+    Distinct primality gives pq|n-m. But 0<|n-m|<y<z0^2<pq,
+    contradiction. This is the exact integer form to port.
+
+  D84 TARGET THEOREM
+    sum_{p in P} Nat.choose (H(p).card) 2
+      <= Nat.choose S.card 2.
+    Preferred Lean proof architecture:
+      1. Define hitPairs p as (H p).product (H p) filtered by a<b.
+      2. Prove hitPairs p and hitPairs q are disjoint for p≠q
+         using the two-point CRT uniqueness lemma.
+      3. Prove hitPairs p embeds into S.product S restricted to
+         ordered pairs a<b.
+      4. Use finite pairwise-disjoint union cardinality and the
+         identity card {a<b in S}=Nat.choose S.card 2.
+    Alternative: use Sym2 S if the pinned Mathlib API is verified.
+    Do not guess Sym2 cardinality lemmas before inspecting the pinned
+    Mathlib source. Finset.product/filter route is more explicit.
+
+  D84 DERIVED CAUCHY BOUND
+    Put m=S.card, K=P.card, t_p=H(p).card, and K+=#{p:t_p>0}.
+    Since choose(t,2) >= (t-1)^2/2 for t>=1:
+      sum_{p:t_p>0}(t_p-1)^2 <= m(m-1).
+    Cauchy:
+      sum_p t_p <= K+ + sqrt(K+ * m(m-1)).
+    IMPORTANT: after dividing by m this is
+      K+/m + sqrt(K+)*sqrt((m-1)/m),
+    not K+/m + sqrt(K+/m).
+    Therefore m>>K does not imply sum_p t_p=o(m).
+    This route does not close the union bound.
+
+  EXACT OPENAI THEOREM 1.2 INPUT / CUTOFF MATCH
+    The upstream LeftToSolve reduction
+      reductions/Erdos687.erdos_687.variants.maier_pomerance.R2.H1.R1.lean
+    states: for real u large, L=log u, Y0=floor(u^2/L^2),
+      w=L/(log L)^2, B=L/log w, V0=prod_{p<=w}(1-1/p),
+    every arbitrary residue assignment for all primes p<=u leaves
+      >= c*Y0*V0/B^2
+    survivors in [1,Y0].
+    Its survivors_lower lemma weakens this, using Mertens, to
+      >= c1*Y0/(log Y0)^2.
+    To apply to interval [1,y], choose
+      u = sqrt(y)*log(sqrt(y)).
+    Then Y0=floor(y*(log sqrt(y))^2/(log u)^2), and
+      y/8 <= Y0 <= y
+    for sufficiently large y; also u^2>y.
+    Thus all primes <=u are already sieved, and every remaining
+    prime p>u has pairwise product pq>u^2>y. This matches D84.
+    At y=x log^(2+epsilon)x (loglog x)^C, this yields
+      m >= c2*x*log^epsilon(x)*(loglog x)^C
+    after fixed-constant comparison (or a stronger loglog factor if
+    retaining the full theorem-1.2 product).
+    Hence m >> pi(x), which closes the singleton budget only.
+
+  NEXT ARITHMETIC TARGET AFTER D84
+    Need exploit more than pairwise intersections <=1 to prove
+      sum_{u<p<=x} |H(p)| < m
+    or directly exhibit an n in S outside all H(p).
+    Pairwise uniqueness only gives a linear-hypergraph bound of order
+      pi(x) + m*sqrt(pi(x)),
+    which is insufficient.
+    Potential additional structures to test:
+      - H(p) is not an arbitrary hyperedge: it is S intersect one
+        arithmetic progression modulo p.
+      - differences n-m in H(p) are multiples of p, and each nonzero
+        difference has at most one prime factor >u because u^2>y.
+      - the survivor set S itself is the output of the explicit
+        decreasing-prime sieve, not an arbitrary m-set.
+    The second bullet recovers pair uniqueness only; a new estimate on
+    the distribution/multiplicity of large prime factors of survivor
+    differences is required. No such estimate is presently proved.
+
+  LEAN DEPENDENCY PLAN
+    D84ResidueClass.lean:
+      residueClassHit
+      hitPair
+      hitPair_disjoint
+      hitPair_card_eq_choose
+      sum_choose_hit_le_choose_survivors
+    D84Scale.lean:
+      incidence_cauchy_bound
+      survivor_count_beats_prime_count
+      (only singleton budget; do not state union avoidance)
+    ConditionalClosure.lean:
+      remains unchanged; D12Input still explicit.
+    Package root:
+      add imports only after source proof and prelean review are complete.
+    Native compile:
+      prohibited at this prelean stage; no Lean execution requested.
+
+  STATUS UPDATE
+    D84 finite incidence identity: AX on paper, not yet native-verified.
+    Theorem-1.2 cutoff match: CX input matched on paper.
+    Singleton assignment budget: conditionally closed.
+    Multi-occupancy / union avoidance: WX.
+    D82 aggregate occupancy: WX; D84 does not close it.
+    No analytical/arithmetic evidence promotion.
+    Remaining WX endpoints: 1.
