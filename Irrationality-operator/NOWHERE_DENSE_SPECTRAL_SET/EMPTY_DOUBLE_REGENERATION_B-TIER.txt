@@ -266,3 +266,61 @@ spectrum of B or move beyond the full-refinement form of Y.
 Neither impossibility result proves the original conjecture false.
 
 Delta Lean lines: +0. No native CI or full-closure claim.
+
+11. Stronger universal extension divisibility — replaces section 10
+Let G=F2^d, U contain 0 and span G; g a positive integer such
+that every Walsh coefficient W_U(z) is divisible by g.
+Suppose U is a proper subset of a spectrum R of C. For any x
+put c_y=W_U(x+y)/g, y in C. By expanding the Walsh sum and
+using orthogonality of U in C, for every u in U,
+   sum_(y in C) c_y (-1)^(u dot (x+y)) = |C|/g.
+In particular g divides |C| and sum c_y=|C|/g.
+Reduce modulo 4 using (-1)^b=1-2b mod4:
+   u dot (XOR_(y with c_y odd)(x+y))=0 for every u in U.
+As U spans G, the XOR vector vanishes. It follows for EVERY
+v in G (not only U) that
+   sum_(y in C) c_y (-1)^(v dot(x+y)) = |C|/g mod4.
+If v in R\U, orthogonality between v and U makes the left
+side exactly zero. Therefore:
+  U proper-subset R, (C,R) spectral, U spans G,
+  g divides every W_U(z)   =>   4g divides |C|.
+This proof has no special assumption on C, no containment
+of the old seed A, and no search hypothesis. For the actual
+24-point U in F2^11, g=8 by the exact Walsh histogram and
+U spans all 11 coordinates (24-order rank rigidity).
+Thus 32 divides the cardinal of ANY strict spectral
+extension of U in this group. In particular 48 and 72 are
+impossible. The section-10 full-refinement 48-point target
+is thereby rigorously eliminated, not merely unsolved.
+The first multiple p*24 allowed by this obstruction, for
+p>1, is p=4 (96 sites). Multiplicity p=4 is necessary for
+this subclass, not sufficient for actual existence.
+The earlier seed-specific modular congruence is a corollary
+of the same proof with C=A and no added frequency.
+
+12. Constructive corrected phase architecture
+Use four high-frequency types L_0,...,L_3, pair-block digit
+b0=r+e*h at radix k=4h for e=0,1,2,3. Write omega=i.
+For each block use four spatial sets X_e of total cardinal
+4m; for unchanged blocks use A in every phase. With low
+axis equality, difference of high labels s,t contributes
+the exact block Fourier coefficient
+  sum_(e=0)^3 omega^(e*(s-t)) W_Xe(l-l').
+Low-axis-unequal coefficients must vanish individually.
+For unchanged blocks and diagonal frequencies the old
+geometric-sum proof works unchanged. The empty/all-into-one
+template X_0=X_1=X_2=empty, X_3=Y requires a spectral
+96-point extension R=disjoint-union of four 24-point
+spectra of the current projected carrier, with the old
+cross-axis zero and protected hole conditions. More
+general uneven four-tuples allow nonzero individual
+coefficients as long as their four-point DFT vanishes at
+the required modes. One must avoid R consisting of all
+four translates of U along a two-dimensional subgroup:
+that forces hyperplane spectral slices of size 24 by
+finite Fourier inversion and violates rank rigidity.
+The previous binary pair theorem does not automatically
+certify this four-phase architecture; it is a paper
+receiver and a new concrete arithmetic search direction.
+Neither this nor the divisibility theorem proves full
+closure of B01. Delta Lean lines for this paper round: +0.
