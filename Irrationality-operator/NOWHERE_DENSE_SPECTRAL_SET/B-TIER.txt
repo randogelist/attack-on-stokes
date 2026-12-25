@@ -1104,3 +1104,32 @@ Reproducible script experiments/grid_seed_search.js, commit
 Next: exact SAT/constraint search over cyclotomic mask divisibility
 with arithmetic parent/omission/mass constraints; select genuinely
 noncanonical finite child rather than assume a product split.
+
+GREENFELD--LEV CX PRECOMPILE (2026-12-25 08:06 CET)
+Primary reference https://arxiv.org/pdf/1602.08850 (v2, Lemma 3.1,
+proof equations (3.2)-(3.3), Lemma 2.1).
+CX_GL: faithful fixed nonnegative L1 kernel and uniformly separated
+weakly convergent frequency-set tiling statement.
+CX_GL_duality: the proof's uniform test-sum bound and L1 weak pairing,
+with smooth compactly supported normalized tests.
+CX_GL_spectral: Lemma 2.1 Fourier tiling criterion for actual
+Lebesgue spectralPair.
+NDS_GL_pairing_error: native bound
+  |integral(f*p)-integral(g*p)| <= C*integral|f-g|.
+NDS_GL_moving_pairing: native L1 moving-kernel limit using fixed-kernel
+weak testing, with no conclusion-level hypothesis.
+NDS_GL_test_identity_of_moving: applies CX_GL_duality to the actual
+translated test sum and transports normalized stage test identities.
+R1 source f0aa7c7a69541eabfc39c165784b0c91207a406d
+  https://github.com/randogelist/test/actions/runs/51744368204/job/159962572429
+  3867 jobs, six clean audits, compiler exit0.
+R2 source c299543d8e560db27e1c0bc5c3e10dc3794badc3:
+  https://github.com/randogelist/test/actions/runs/51744598944
+  corrects Mathlib smoothness order to infinity (C∞ instead of Cω);
+  submitted.
++133 Lean source lines, total 2140 (plus 4-line donor repair).
+Remaining for GL_antitoneSpectralLimit: native normalized Fourier L1
+convergence, separated spectra subsequence extraction, stage tiling
+to normalized tests by Tonelli/translation, and test identities back
+to a.e. tiling. The actual all-level arithmetic tower is still open.
+CX_GL is not a relabeling of the broader derived statement. No red.
