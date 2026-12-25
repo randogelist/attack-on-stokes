@@ -93,7 +93,9 @@ theorem BD_upper_from_strict_exponents (t : ℝ) (ht : 2 < t)
     dimH (exponentStratum t) ≤ predictedDim t := by
   have ht0 : t ≠ 0 := by linarith
   letI : NeBot (𝓝[Set.Iio t] t) := nhdsWithin_Iio_neBot le_rfl
-  apply ge_of_tendsto (BD_predicted_continuousAt t ht0).continuousWithinAt
+  have hlim : Tendsto predictedDim (𝓝[Set.Iio t] t) (𝓝 (predictedDim t)) :=
+    (BD_predicted_continuousAt t ht0).continuousWithinAt
+  refine ge_of_tendsto hlim ?_
   filter_upwards [self_mem_nhdsWithin,
     mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds ht)] with s hst hs
   exact (BD_dim_stratum_upper hst).trans (hApprox s hs)
