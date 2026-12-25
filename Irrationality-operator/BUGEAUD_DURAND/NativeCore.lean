@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.NumberTheory.ArithmeticFunction.Totient
+import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+import Mathlib.Data.Nat.Totient
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 
@@ -65,11 +66,32 @@ theorem BD_mobius_divisor_sum (n : ℕ) :
       (1 : ArithmeticFunction ℤ) n := by
   rw [← ArithmeticFunction.coe_mul_zeta_apply, ArithmeticFunction.moebius_mul_coe_zeta]
 
+/-- Local arithmetic-function wrapper, because the native 4.33 cutout does
+not include Mathlib.NumberTheory.ArithmeticFunction.Totient. The two
+convolution identities use Nat.sum_totient and the existing Möbius inverse. -/
+def bdTotient : ArithmeticFunction ℕ :=
+  ⟨Nat.totient, Nat.totient_zero⟩
+
+@[simp] theorem bdTotient_apply (n : ℕ) : bdTotient n = n.totient := rfl
+
+theorem BD_totient_mul_zeta : bdTotient * ζ = ArithmeticFunction.id := by
+  ext n
+  simp_rw [ArithmeticFunction.mul_zeta_apply, ArithmeticFunction.id_apply,
+    bdTotient_apply, Nat.sum_totient]
+
+theorem BD_zeta_mul_totient : ζ * bdTotient = ArithmeticFunction.id := by
+  rw [mul_comm, BD_totient_mul_zeta]
+
+theorem BD_mobius_mul_id :
+    (μ * ArithmeticFunction.id : ArithmeticFunction ℤ) = bdTotient := by
+  rw [← BD_zeta_mul_totient, ArithmeticFunction.natCoe_mul, ← mul_assoc,
+    ArithmeticFunction.moebius_mul_coe_zeta, one_mul]
+
 /-- The arithmetic convolution giving the totient part of the zero mode. -/
 theorem BD_totient_zero_mode (n : ℕ) :
     (ArithmeticFunction.moebius * ArithmeticFunction.id : ArithmeticFunction ℤ) n =
       (n.totient : ℤ) := by
-  rw [ArithmeticFunction.moebius_mul_coe_id]
+  rw [BD_mobius_mul_id]
   rfl
 
 /-- The two convolution terms of the zero Fourier mode combine exactly, for n ≠ 1. -/
