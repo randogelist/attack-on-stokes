@@ -158,6 +158,7 @@ theorem BD_actual_probability_step (S : HitSchedule) (j : ℕ)
   rw [BD_selected_fiber_card S j _ v hv]
   unfold hits
   rw [BD_childHits_card]
+  rfl
 
 /-- The probability recurrence is the exact normalized finite flow
 used by the collision identities. -/
