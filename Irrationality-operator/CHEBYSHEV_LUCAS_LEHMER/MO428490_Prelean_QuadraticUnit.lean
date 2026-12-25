@@ -60,7 +60,16 @@ theorem traceUnit_trace (c : K) :
     _ = algebraMap K (AlgebraicClosure K) c :=
       (div_eq_iff ht).2 hmul
 
-/-- Nondegeneracy: the two reciprocal roots are distinct when c²≠4. -/
+/-- The quadratic trace polynomial splits into the reciprocal pair t,t⁻¹. -/
+theorem tracePolynomial_factor (c : K) :
+    tracePolynomial (K := K) c =
+      (X - C (traceUnit c)) * (X - C ((traceUnit c)⁻¹)) := by
+  have ht := traceUnit_ne_zero (K := K) c
+  rw [← traceUnit_trace (K := K) c]
+  simp only [tracePolynomial, C_add]
+  rw [← C_mul, mul_inv_cancel₀ ht]
+  ring
+
 theorem traceUnit_ne_inv (c : K)
     (hD : c^2 ≠ 4) :
     traceUnit c ≠ (traceUnit c)⁻¹ := by
