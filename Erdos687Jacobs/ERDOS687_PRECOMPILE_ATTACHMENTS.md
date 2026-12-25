@@ -478,3 +478,72 @@ Precompile priority remains:
   Batch C: RR/M40 deferred.
 
 No native build/cache artifact exists. No ! or !! signal.
+
+
+## 21. D96 — explicit optimal-weight formula and coefficient bound
+
+For the D94 optimizer, Möbius inversion gives the explicit coefficient
+  w_d* = (mu(d)/(G_A * product_{q|d}(1-g_q)))
+          * sum_{k: dk in D, (k,d)=1}
+              product_{q|k} g_q/(1-g_q).
+Because D is downward closed, the inner sum is a sub-sum of the full
+product over all primes q in the support but not dividing d:
+  product_{q∤d}(1 + g_q/(1-g_q))
+    = product_{q∤d}(1-g_q)^(-1).
+Also
+  G_A * product_{q|d}(1-g_q)
+  >= product_{q∤d}(1-g_q)^(-1),
+since G_A includes every squarefree subset of the support with the
+same positive local factors. Hence
+  |w_d*| <= 1.
+For the full Boolean support consisting of every squarefree product
+of the local primes, equality holds and w_d*=mu(d).
+
+This is a useful coefficient bound, but the crude absolute row error
+still satisfies only
+  E_A(w*) <= sum_{d,e in D} rho_A(lcm(d,e)).
+For full Boolean support, the right side factorizes as
+  product_{q<=u}(1+3 nu_q).
+This is generally far too large. Thus coefficient boundedness alone
+does not close the error budget.
+
+## 22. D97 — exact row-discrepancy refinement
+
+For a fixed modulus l and a set R of rho distinct residues in [0,l),
+write p = kl+s, 0<=s<l. Then
+  # {0<=a<p : a mod l in R}
+    = k*rho + |R intersect [0,s)|.
+Therefore the centered row error is exactly
+  |R intersect [0,s)| - rho*s/l.
+This is sharper than the generic bound rho. It is controlled by the
+discrepancy of R against the initial segment [0,s), and is zero if
+R is uniformly distributed in that segment at the relevant scale.
+The CRT residue set R is a product set modulo l, assembled from the
+translated local sets R_q(A). Its initial-segment discrepancy is the
+actual row-error object to estimate, rather than rho alone.
+
+This is a new route: use CRT product structure to estimate interval
+discrepancy of the residue family, potentially by a finite Fourier
+factorization over q|l. It does not assume random residues. A usable
+bound must be uniform in the prior labels a_q and offset set A.
+
+D97 is an exact identity (AX). The needed uniform discrepancy estimate
+is a WX provider and could substantially reduce the D92 weighted error
+without changing the optimized main quadratic form.
+
+## 23. Revised next receiver
+
+The preferred receiver is now:
+  finiteResidueSquareSum_le_energy_discrepancy
+with:
+- main term Q_A(w*) = 1/G_A from D94;
+- coefficient bound |w_d*|<=1 from D96;
+- exact CRT row discrepancy from D97;
+- a uniform sum of those discrepancies against the finite d,e support.
+
+This is better than bounding every row error by rho(l). The remaining
+analytic question is whether the product residue sets R_l(A) have
+enough initial-segment discrepancy uniformly over the arbitrary labels.
+
+No Lean source or Lake dependency changes. No local execution, precompile
+build, or CI request. No ! or !! signal.
