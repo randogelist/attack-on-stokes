@@ -1,38 +1,43 @@
 import OMAStatements.S_mo_428490
+import CHEBYSHEV_LUCAS_LEHMER.MO428490_CX
 
 /-!
 MO-428490 admitted closure work-check.
 
-This module deliberately admits only the four unresolved large-exponent
-implications, one per signed-base branch. The finite p≤31 branch remains
-provided by the upstream theorem. The final theorem is assembled with the
-exact public statement type, but its four WX assumptions remain explicit
-axioms and are NOT proofs of the target.
+This module assembles the exact public theorem from four explicitly named
+CX assumptions. The finite p≤31 branch remains provided by the upstream
+theorem. The four CX declarations are conjectural assumptions with
+literature provenance recorded in MO428490_CX.lean; they are not proofs
+of the four implications.
 -/
 
 namespace OMA.MO428490_AdmittedClosure
 
 open OMA.S_mo_428490
 
-/-- WX1 admission: Mersenne branch, a = -2. -/
-axiom WX1_mersenne
+/-- CX1 wrapper: Mersenne branch, a = -2. -/
+theorem WX1_mersenne
     (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
-    test (-2) 7 3 (p : ℤ) p → (N (-2) p).natAbs.Prime
+    test (-2) 7 3 (p : ℤ) p → (N (-2) p).natAbs.Prime :=
+  OMA.MO428490_CX.CX1_mersenne p hp hp3
 
-/-- WX2 admission: Wagstaff branch, a = +2. -/
-axiom WX2_wagstaff
+/-- CX2 wrapper: Wagstaff branch, a = +2. -/
+theorem WX2_wagstaff
     (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
-    test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime
+    test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime :=
+  OMA.MO428490_CX.CX2_wagstaff p hp hp3
 
-/-- WX3 admission: base-three Wagstaff branch, a = +3. -/
-axiom WX3_base3_wagstaff
+/-- CX3 wrapper: base-three Wagstaff branch, a = +3. -/
+theorem WX3_base3_wagstaff
     (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
-    test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime
+    test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime :=
+  OMA.MO428490_CX.CX3_base3_wagstaff p hp hp3
 
-/-- WX4 admission: base-three repunit branch, a = -3. -/
-axiom WX4_base3_repunit
+/-- CX4 wrapper: base-three repunit branch, a = -3. -/
+theorem WX4_base3_repunit
     (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
-    test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime
+    test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime :=
+  OMA.MO428490_CX.CX4_base3_repunit p hp hp3
 
 /-- Exact public theorem shape, conditional only on the four explicit WX admissions. -/
 theorem main :
