@@ -4892,3 +4892,78 @@ PRELEAN ROUND 55: D121 EXACT INVERSE-SINE-WEIGHTED CRT RESONANCE SUM
     correction.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 56: D122 FIRST-MOMENT CRT ZERO-FREQUENCY SUPPORT
+
+  This separates the actual D113/D100 first-moment row discrepancy
+  from D114/D121's second-moment resonance calculation.
+
+  Fix p and A⊆J_p⊆{1,...,K}, and for each q|l define the SET
+    R_q(A,p)={a_q-kp mod q:k∈A},
+  of cardinality ν_q(A)=|A mod q|. The CRT product R_l has Fourier
+  transform
+    Rhat_l(h)=∏_{q|l} Σ_{b∈R_q(A,p)} e_q(-h*c_q*b).
+  Expanding the product selects one residue b_q∈R_q for each q|l.
+  The p-dependent phase is
+    e_l(h*p*Σ_q c_q k_q)
+  up to a fixed label phase, where k_q is a representative in A
+  of the selected residue b_q.
+
+  For a fixed h, a selected tuple has zero p-frequency iff
+    q | h*k_q for every q|l.
+  Put
+    m_q(A)=1 if 0∈A mod q, and 0 otherwise.
+  Since R_q is a set, there is at most one zero residue. Therefore
+  the exact number of zero-p-frequency tuples is
+    R_h^(1)(A,l)
+      =∏_{q|l,q∤h}m_q(A) *
+       ∏_{q|l,q|h}ν_q(A).
+
+  If q>K and A⊆{1,...,K}, then m_q(A)=0. Thus every zero-p-frequency
+  tuple must have h divisible by every q|l with q>K. Define
+    Q_big(l,K)=∏_{q|l,q>K}q.
+  Then
+    R_h^(1)(A,l)=0 unless Q_big(l,K)|h.
+  In particular, if Q_big(l,K)>1, the zero-p-frequency contribution
+  is supported only on the sparse set
+    h=Q_big*t, 0<=t<l/Q_big.
+  The reduced additive conductor l/gcd(h,l) then divides the product
+  of the small primes q≤K.
+
+  This is much stronger than the second-moment condition q|h(k-k'):
+  the first-moment zero mode requires q|h*k itself, and all large
+  q>K must divide h. No large-prime zero mode survives at a frequency
+  coprime to Q_big.
+
+  IMPORTANT SET/MULTIPLICITY DISTINCTION:
+  This formula uses the distinct residue set R_q, not the multiset
+  indexed by k∈A. Replacing R_q by A with multiplicity would
+  incorrectly count repeated residues. The exact local factor is
+  ν_q(A) for q|h and the indicator m_q(A) for q∤h.
+
+  CONSEQUENCE:
+  The first-moment D100 error can be split into:
+    (i) sparse low-conductor frequencies h divisible by Q_big,
+        handled by an explicit small-prime conductor calculation;
+    (ii) all remaining frequencies, where every assignment has
+         nonzero p-frequency and the prime-character estimate applies.
+  The exceptional h set has size l/Q_big. Its actual weighted sum
+  with the prefix coefficient
+    |Σ_{a<s}e_l(ha)|/l
+  must still be bounded. The D106/D108 collision estimates control
+  which small q divide offsets, but a completed aggregate estimate
+  is not yet available.
+
+  CLASSIFICATION:
+    D122: AX exact first-moment zero-frequency classification.
+    Sparse low-conductor weighted sum: WX.
+    Uniform nonzero prime-character sum and total weighted summation: WX.
+    D121 remains a second-moment diagnostic; it is not substituted
+    for the first-moment D100 expression.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact first-moment resonance support reduction.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
