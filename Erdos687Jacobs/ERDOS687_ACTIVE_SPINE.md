@@ -1092,3 +1092,37 @@ coefficients still requires collision-sensitive control; nonzero
 p-frequencies still require the uniform prime-character estimate.
 D95/D100 remains WX.
 No Lean source delta; no precompile request.
+
+
+## 42. D124-D125: collision-sensitive average of first-moment zero modes
+
+For A⊂[1,K], |A|=r≤K, let E_A be the primes q≤K dividing
+at least one offset k∈A. In D124, the exceptional divisor
+d=∏_{q|L,q∤t}q must divide the product of offsets, so d|∏_{k∈A}k
+and d is supported on E_A. The exact prefix coefficient summation
+gives
+  Σ_t R_{Qt}^{(1)}|c_l(Qt,s)|
+   ≤ C r^ω(Q)/Q * log(2K^r)
+      * ∏_{q∈E_A∩L}(1+r/q)
+      * ∏_{q∈L\\E_A}(r/q).
+
+D125 averages the exceptional-prime product over uniform r-subsets
+A⊂[1,K], assuming K≥2r². For q≤r, the product
+∏(1+r/q) is deterministically exp(O(r)). For q>r, expand it over
+squarefree S. Assign each q|S to one of r offsets; for a fixed
+assignment the probability of all divisibilities is at most 2/S
+because (K)_r≥K^r/2. There are at most r^ω(S) assignments, so
+P(S⊂E_A)≤2r^ω(S)/S. Consequently
+  E_A ∏_{r<q≤K}(1+(r/q)1_{q∈E_A})
+   ≤2∏_{r<q≤K}(1+r²/q²)
+   ≤exp(O(r)).
+The complementary product ∏_{q∈L\\E_A}(r/q) is also ≤exp(O(r)).
+Therefore
+  E_A[Σ_t R_{Qt}^{(1)}|c_l(Qt,s)|]
+    ≤exp(O(r)) log(2K^r),
+uniformly in l,s, with additional factor r^ω(Q)/Q retained.
+
+D125 is AX on paper for the unweighted uniform offset-subset average.
+The D112 optimizer and D90 moment weights depend on A through ν_q(A);
+their weighted average is not yet controlled. Summation over l and
+the nonzero prime-character part remain WX. No Lean source change.
