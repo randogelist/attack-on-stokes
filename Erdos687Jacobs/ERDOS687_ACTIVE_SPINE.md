@@ -788,3 +788,21 @@ Current source: 63 lines, one sorry. The earlier Leaner-02 request
 is immutable and targets the previous 49-line source commit; this
 14-line refinement is not yet submitted or compiled.
 Lean source delta this round: +14.
+
+
+## 35. D111 refined source resubmitted to Leaner-02
+
+The current 63-line D111Attempt.lean, including the proved
+d111_count_extensions helper, is resubmitted under a new immutable
+request. The prior 49-line request remains unchanged.
+
+  request: erdos687-d111-cross-prime-moment-e02-20261225-07
+  source: 6e4d5722b8c0bed28f773328e5f3410720ab489e
+  worker: leaner-e-02
+  target: +Erdos687Jacobs:leanArts
+  scheduler publication: 07573395c760ab97297bf39810f44ac56ececaf1
+  readback: 7ae79a9c97ae66ac6fc65c4eaf8f4ab7b7f97dc8
+
+State SUBMITTED only. No lifecycle observation or polling. The main
+D111 identity still has one sorry. This is not a verified compile.
+Lean source delta on resubmission: +0 lines.
