@@ -63,7 +63,8 @@ cardinal mass and persistent holes expressed by integer endpoints.
 No independent analytic bridge or spectral limit field. -/
 structure NonmonotoneArithmeticGrid (d : ℕ) where
   q : ℕ → ℕ
-  A L : ℕ → Finset (GridIndex d)
+  A : ℕ → Finset (GridIndex d)
+  L : ℕ → Finset (GridIndex d)
   pair : ∀ n, gridCyclotomicPair (q n) (A n) (L n)
   r : ℕ → ℕ
   C : ℕ → Finset (GridIndex d)
