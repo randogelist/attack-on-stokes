@@ -138,3 +138,31 @@ The exact R2 packing identity rewrites the obstruction as a linear excess-occupa
 ## 9. Promotion rule
 
 D12 moves WX→BX only after a complete on-paper derivation of the uniform occupancy estimate with the weighted error budget. The project becomes A-Tierable only when no active WX remains. A-Tierability is not Lean verification. The conditional-formal-closure signal requires a kernel-checked Lean theorem with explicit CX assumptions and a finished authorized worker result.
+
+
+## 10. CONDITIONAL FORMAL CLOSURE — NATIVE KERNEL CHECK PASSED
+
+The explicit D12-parameterized conditional closure is now native-verified.
+
+- Request: `erdos687-d12-conditional-e01-20261225-03`
+- Source commit: `b843296119a4ebdb1e4853d49c854801de0f5397`
+- Scheduler commit: `e7b8555af02452690fffcc0172018d1d5ec0eb2e`
+- Worker: `leaner-e-01` / Leaner-01
+- Lean toolchain: Lean 4.33.0
+- Run: [51702680479](https://github.com/randogelist/test/actions/runs/51702680479)
+- Native target: `+Erdos687Jacobs:leanArts`
+- Build: 8,713 jobs, exit code 0.
+- Confirmed modules: `Spine.OccupancyRecurrence`,
+  `Spine.ConditionalClosure`, package root `Erdos687Jacobs`.
+
+The public theorem
+`Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE`
+is kernel-checked with the explicit hypothesis `Spine.D12Input`.
+
+Signal: `conditional-formal-closure`.
+
+Scope: this closes the formal implication from the explicit finite
+survivor certificate plus its growth bound to the Maier–Pomerance target.
+It does NOT prove the D12 arithmetic certificate or the stagewise
+uniform survivor-occupancy estimate. Those remain the single primitive
+WX obligation. No unconditional Erdős 687 proof is claimed.
