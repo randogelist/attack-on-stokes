@@ -3249,3 +3249,130 @@ uniform adversarial-center packet estimate remains necessary.
 Active primitive WX remains one: coefficient-aware bilinear/
 character packet bound for the Mobius-weighted Ramanujan remainder.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 81. D192 — Exact character packetization of the inverse-residue Möbius sum
+
+D186 gives
+  R_d(R,b)=Σ_{e|P(z)} μ(e) C_d(J_e,e⁻¹b),
+where (e,d)=1. Fourier expansion on the reduced additive
+frequencies modulo squarefree d gives
+  C_d(J_e,e⁻¹b)
+    =Σ_{h mod d,(h,d)=1} e_d(−h e⁻¹b) G_{e,d}(h),
+  G_{e,d}(h)=Σ_{m∈J_e}e_d(hm).
+For each fixed h and d, the function
+  e↦e_d(−h e⁻¹b)
+is a function on the finite unit group (Z/dZ)^×. Hence it has
+the exact multiplicative-character expansion
+  e_d(−h e⁻¹b)
+    =Σ_{χ mod d} α_{d,b,h}(χ) χ(e),
+  α_{d,b,h}(χ)
+    =φ(d)⁻¹ Σ_{u∈(Z/dZ)^×}
+        e_d(−h u⁻¹b) overline(χ(u)).
+Thus
+  R_d(R,b)
+    =Σ_{h∈(Z/dZ)^×}Σ_{χ mod d}α_{d,b,h}(χ)
+       Σ_{e|P(z)} μ(e)χ(e)G_{e,d}(h).             (R9)
+This is exact. It removes the inverse e-residue from the phase
+and packages it into finite character coefficients. It is the
+precise interface to the project's character-PNT and
+Möbius-character Hardy donors.
+
+Important: the inner e-sum is NOT the ordinary Mertens sum
+Σ_{e≤Y}μ(e)χ(e). It has:
+- squarefree z-smooth support e|P(z);
+- the e-dependent geometric interval factor G_{e,d}(h);
+- a cutoff/endpoint dependence through J_e.
+Therefore the Li_64 estimate for unrestricted μ(e)χ(e) cannot
+be substituted directly. A valid transfer needs a decomposition
+of G_{e,d}(h) into smooth weights on dyadic e-ranges and a
+separate treatment of the z-smooth support, or a new estimate
+for the restricted smooth Möbius character sum.
+
+## 82. D193 — Project donor comparison: Li_47–Li_52 centered Vaughan
+
+Source:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+    URH_CENTERED_VAUGHAN.md
+Paper identities:
+  Li_47 exact arithmetic convolution Λ=μ*log and Vaughan
+    decomposition with finite coefficient sequence;
+  Li_48 two-moment principal-normalized finite mollifier;
+  Li_49 exact principal centering and bounded Type I errors;
+  Li_50 long-prime-only bilinear reduction;
+  Li_51 continuous centering;
+  Li_52 zero-defect transfer to long factors.
+Status in donor dossier: B-Tier on-paper, not native-verified.
+The actual fixed-character Type II cancellation remains open.
+
+Potential transfer to PAP:
+The Li_47 identity is the correct donor if R9 can be converted
+to a Dirichlet convolution in e whose outer coefficient is Λ
+or μ*log. Li_48/Li_49 then offer a two-moment centering mechanism
+for the principal character, and Li_50 isolates a long-prime
+bilinear term. Li_64 from URH_MOBIUS_HARDY_GRAM supplies a
+fixed-character Mertens exponent bound under its stated
+analytic assumptions.
+
+Exact transfer obstruction:
+R9 is supported on e|P(z), and its coefficient
+G_{e,d}(h) depends on the interval J_e and the modular inverse
+phase already moved into χ(e). No current identity makes this
+coefficient a function only of e's product with a prime variable,
+or turns the z-smooth support into the full μ*log convolution.
+The two-moment Li_48 mollifier also changes μ beyond its initial
+range; that is useful for a prime convolution but does not
+preserve the exact finite Euler product 1_{e|P(z)}.
+
+Therefore the correct PAP attachment is not "apply Vaughan
+directly". It is first prove an exact smooth-support decomposition:
+  μ(e)1_{P⁺(e)≤z}G_{e,d}(h)
+    = Type-I short-divisor part
+      + Type-II bilinear part
+      + explicit smooth-support boundary error,
+with coefficient norms and support ranges sufficient for the
+existing Li_47–Li_52 estimates. The Type-II estimate itself is
+not available in the donor project and remains open.
+
+## 83. D194 — Restricted smooth Möbius character sum as the exact bridge
+
+After D192, the analytic core can be isolated as the family
+  S_{χ,d,h}(Y;z)
+    =Σ_{e≤Y, μ²(e)=1, P⁺(e)≤z}
+       μ(e)χ(e) G_{e,d}(h),
+where G_{e,d}(h) is the geometric interval factor from R9.
+For a smooth dyadic weight W(e) supported on E<e≤2E,
+the needed estimate is
+  |Σ_{E<e≤2E, P⁺(e)≤z}
+       μ(e)χ(e) W(e)G_{e,d}(h)|
+  ≤ (target packet bound),
+uniformly in χ mod d, h∈(Z/dZ)^×, b, and interval translation.
+
+A naive application of Li_64's unrestricted bound
+  Σ_{e≤Y}μ(e)χ(e)≪Y^(βχ+ε)
+is invalid because the smooth-support indicator is not a smooth
+weight and is correlated with μ(e). One possible exact expansion
+is by the largest prime factor:
+  1_{P⁺(e)≤z}=1−Σ_{q>z,q|e}1
+with inclusion-exclusion over all distinct prime factors >z.
+For e≤Y this expansion is finite, but its terms are convolutions
+over large prime factors and recreate a bilinear/Type-II problem.
+This is precisely where the Vaughan/Harman machinery might attach,
+provided the resulting coefficient ranges are controlled.
+
+Thus the most useful bridge theorem is a smooth-restricted
+Möbius-character estimate, not another ordinary PNT:
+  uniform cancellation for μ(e)χ(e) on z-smooth squarefree e,
+  with the specific geometric weight G_{e,d}(h).
+It would imply the needed R_d bound after summing h and χ with
+the exact finite Fourier coefficients α.
+
+D192 is AX exact finite character expansion.
+D193 is donor comparison with explicit non-transfer boundary.
+D194 isolates the required smooth-restricted character estimate.
+No claim that Li_64 or Vaughan closes it.
+
+Active primitive WX remains one: prove the uniform
+z-smooth Möbius-character packet bound (D194), then sum its
+Fourier/character coefficients within the PAP Gram budget.
+Lean source delta: +0. No precompile or worker request.
