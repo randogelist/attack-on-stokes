@@ -9,6 +9,8 @@ import Mo152672.Spine.S04b_PartialIterSingle
 import Mo152672.Spine.S04c_FirstOrderWeakProduct
 import Mo152672.Spine.S04d_CutoffTestSupport
 import Mo152672.Spine.S04e_LocalizedIntegrability
+import Mo152672.Spine.S04f_BoundedSmoothCoefficient
+import Mo152672.Spine.S04g_CutoffDerivativeLp
 import Mo152672.Spine.S05_GlobalMemLp
 import Mo152672.Spine.S06_TranslationContinuity
 import Mo152672.Spine.S07_StrongApproxIdentity
