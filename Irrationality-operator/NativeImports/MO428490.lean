@@ -291,3 +291,15 @@ retain compatible compiled artifacts on the native E cache.
 #check Units.coeHom
 #check Units.ext
 #check ZMod.neg_one_ne_one
+
+
+/-! ## Prime-divisor and least-prime-factor composite witnesses -/
+import Mathlib.Data.Nat.Prime.Basic
+#check Nat.exists_dvd_of_not_prime2
+#check Nat.not_prime_iff_exists_dvd_lt
+#check Nat.coprime_of_lt_minFac
+#check Nat.gcd_eq_one_of_lt_minFac
+#check Nat.Prime.not_coprime_iff_dvd
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.Prime.mul_eq_prime_sq_iff
+#check Nat.Prime.dvd_mul_of_dvd_ne
