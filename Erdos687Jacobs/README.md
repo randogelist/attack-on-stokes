@@ -1,8 +1,10 @@
-# Erdős 687 — Jacobsthal primorial transfer
+# Erdős 687 — conditional survivor spine
 
-Target: `ERDOS687_JACOBSTHAL_PRIMORIAL_TRANSFER`
+Primary target: `ERDOS687_D12_CONDITIONAL_CLOSURE`
 
-Construction: ROOT, conditional (soft A-Tier).
+Construction: ROOT with explicit CX input; source prepared, native compilation UNKNOWN.
+
+The earlier `ERDOS687_JACOBSTHAL_PRIMORIAL_TRANSFER` remains a separate, weaker conditional endpoint.
 
 ## Exact conclusion
 
@@ -70,7 +72,7 @@ claimed.
 The current primary spine is recorded in
 [ERDOS687_ACTIVE_SPINE.md](ERDOS687_ACTIVE_SPINE.md).
 
-The new Lean module
+The Lean module
 [ConditionalClosure.lean](Erdos687Jacobs/Spine/ConditionalClosure.lean)
 defines the explicit input structure `Spine.D12Input`. It contains:
 - a uniform finite survivor certificate for every prime cutoff and every
@@ -78,7 +80,7 @@ defines the explicit input structure `Spine.D12Input`. It contains:
 - a growth majorant of order
   `x * log(x)^2 * log(log x)^C` for one fixed nonnegative C.
 
-From this input, the module is intended to prove:
+From this input, the source proves:
 1. no interval of length at least the survivor bound is covered;
 2. the exact supremum function `Problem687.Y` is bounded by that majorant;
 3. the selected LeftToSolve parent endpoint `ERDOS687_R1_H1`;
@@ -87,6 +89,10 @@ From this input, the module is intended to prove:
 
 Package-root theorem:
 `Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE`.
+
+The exact D16 recurrence is source-formalized in
+[OccupancyRecurrence.lean](Erdos687Jacobs/Spine/OccupancyRecurrence.lean),
+with `occupancyRun_eq` and `occupancyRun_nonneg_of_budget`.
 
 Evidence: source prepared and published; no native compilation result is
 claimed. The D12 structure is an explicit CX parameter, not an axiom.
