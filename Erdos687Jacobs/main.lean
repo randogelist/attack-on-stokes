@@ -1,4 +1,4 @@
-import Erdos687Jacobs.Spine.Transfer
+import Spine.Transfer
 
 namespace Erdos687Jacobs
 
