@@ -504,3 +504,41 @@ no polling was performed, so QUEUED/RUNNING/FINISHED are UNKNOWN.
 Signal ! applies to the corrected precompile-only submission.
 No !!: D12/D90 serious attempt is not running.
 Lean source delta: +0 lines.
+
+
+## 24. D102 exact coefficient bridge to FrontierPrime SplitWeights
+
+The D94 optimal coefficients are exactly the native FrontierPrime.SW
+splitCoef coefficients at local density g_q=1/(q-1).
+
+The normalizer agrees:
+  G_A = sum_{d in family} product_{q|d}g_q/(1-g_q)
+      = sum_{d in family} product_{q|d}1/(q-2)
+      = splitMass(m,J).
+
+Möbius inversion gives
+  w_d*=mu(d)/G_A * product_{q|d}(1-g_q)^(-1)
+       * sum_{k:dk in D,(k,d)=1} product_{q|k}g_q/(1-g_q).
+At g_q=1/(q-1), this is exactly
+  paritySign(d)*splitAbove(m,J,d)/(splitMass(m,J)*splitG(d))
+  = splitCoef(m,J,d).
+The bijection is t=dk in the downward-closed support; splitBeta(t)
+factorizes as splitBeta(d)splitBeta(k).
+
+Thus splitCoef, split_transform, split_transform_sq, split_gram_union,
+splitDiagonal and split_plan_form already implement the D94 optimizer
+for the split local-density profile. The generic D94 theorem can be
+proved once and specialized to the existing native module. For D90,
+only the local profile changes to nu_q(A)/q; the weighted discrepancy
+obstruction remains.
+
+Batch B dependency audit:
+SplitWeights.Gram transitively imports TripleWeights and Spine modules,
+including Spine.Kummer -> DedekindRH.Statement from TheEndOfRH, and the
+parent package requires AttackOnPrimes. It must not be mixed into the
+Batch A upstream-Mathlib harness without reconciling its inherited
+NativeMathlib433 graph. No Batch B request submitted.
+
+Batch A precompile lifecycle remains unobserved since publication;
+no polling. No cache receipt claimed.
+Lean source delta this round: +0 lines.
