@@ -2,6 +2,7 @@ import Mathlib.RingTheory.Polynomial.Chebyshev
 import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
@@ -17,14 +18,34 @@ retain compatible compiled artifacts on the native E cache.
 -/
 
 /-! ## Polynomial trace and Chebyshev composition -/
+#check Polynomial.Chebyshev.C_zero
+#check Polynomial.Chebyshev.C_one
 #check Polynomial.Chebyshev.C_add_two
+#check Polynomial.Chebyshev.C_sub_two
+#check Polynomial.Chebyshev.S_zero
+#check Polynomial.Chebyshev.S_one
+#check Polynomial.Chebyshev.S_neg_one
 #check Polynomial.Chebyshev.S_add_two
+#check Polynomial.Chebyshev.S_add_one
+#check Polynomial.Chebyshev.S_sub_two
 #check Polynomial.Chebyshev.S_eq
 #check Polynomial.Chebyshev.C_eq_S_sub_X_mul_S
 #check Polynomial.Chebyshev.C_mul_C
 #check Polynomial.Chebyshev.C_mul
 
 /-! ## Lucas–Lehmer and Lucas primality donors -/
+#check LucasLehmer.X
+#check LucasLehmer.X.mul_fst
+#check LucasLehmer.X.mul_snd
+#check LucasLehmer.X.card_eq
+#check LucasLehmer.ω
+#check LucasLehmer.ωb
+#check LucasLehmer.ω_mul_ωb
+#check LucasLehmer.ωb_mul_ω
+#check LucasLehmer.ωUnit
+#check LucasLehmer.ωUnit_coe
+#check LucasLehmer.ω_pow_eq_neg_one
+#check LucasLehmer.ω_pow_eq_one
 #check LucasLehmer.lucas_lehmer_sufficiency
 #check LucasLehmer.lucas_lehmer_necessity
 #check LucasLehmer.order_ω
@@ -38,12 +59,24 @@ retain compatible compiled artifacts on the native E cache.
 #check FiniteField.coe_frobeniusAlgHom
 #check FiniteField.frobeniusAlgEquivOfAlgebraic
 #check FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+#check FiniteField.Extension.frob
+#check FiniteField.Extension.frob_apply
+#check FiniteField.Extension.frob_iterate_apply
+#check FiniteField.Extension.exists_frob_pow_eq
+#check FiniteField.finrank_extension
+#check FiniteField.card_algEquiv_extension
 #check orderOf_dvd_iff_pow_eq_one
 
 /-! ## Quadratic-character and simple-extension degree interfaces -/
+#check legendreSym.eq_pow
+#check legendreSym.eq_one_or_neg_one
+#check legendreSym.sq_one
 #check legendreSym.eq_one_iff
 #check legendreSym.eq_neg_one_iff
 #check legendreSym.eq_zero_iff
 #check IntermediateField.adjoin.finrank
+#check IntermediateField.adjoin.finiteDimensional
+#check IntermediateField.adjoin.isAlgebraic_adjoin_simple
+#check IntermediateField.adjoin.powerBasis
 #check IntermediateField.finrank_adjoin_simple_eq_one_iff
 #check minpoly.degree_dvd
