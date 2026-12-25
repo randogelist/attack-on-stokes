@@ -1014,3 +1014,39 @@ tiles as all stages cannot be silently assumed to produce such a
 limit. Literature weak-limit stability supplies the analytic limit
 mechanism, not existence of the required sequence. This is a new
 research target, not a red-signal closure.
+
+FINITE SPECTRAL GRID CLOSURE R2 NATIVE PASS (2026-12-25 07:43 CET)
+Source aec6cabfe8c6e46d90b96ad8e8609684948abb1f, +189 Lean lines.
+https://github.com/randogelist/test/actions/runs/51741577700/job/159953574069
+3865 jobs, actual compiler exit0, five clean audits.
+CX_KM_gridLift: scaled/closed-grid specialization of Kolountzakis--Matolcsi
+Tiles with no spectra, Thm 4.2 (https://arxiv.org/abs/math/0406127).
+A finite spectral pair in (Z/qZ)^d, realized in [0,q)^d, gives a planar
+or higher-dimensional union of grid cubes with Euclidean spectrum
+L+qZ^d. The closed vs half-open boundaries are null, proved natively.
+GL_antitoneSpectralLimit is the B-Tier varying-kernel extension of
+Greenfeld--Lev Lemma 3.1; not a published verbatim theorem or native
+proof. It remains an explicit input to the capstone.
+NDS_gridHalfCell_disjoint: actual distinct half-open cells disjoint.
+NDS_gridDomain_ae: closed/half-open unions agree a.e.
+NDS_gridClosedDomain_volume: |A|*q^(-d) in actual Lebesgue measure.
+NDS_gridTower_admissible: compact nested grids + hole witnesses +
+  positive cardinal mass guarantee exact public geometric hypotheses.
+NDS_remote_from_gridTower hd KM Glim T: exact conditional public
+endpoint for actual SpectralGridTower data. All native transport and
+volume arguments passed. Existence of the spectral tower remains open.
+1731 NDS Lean lines plus four donor repair lines.
+
+REFINEMENT CONSTRAINT (paper)
+If B subset A are finite spectral sets in the same finite group and
+C,D are spectra of A,B respectively, with A\B nonempty, then
+ |C intersection D| <= |A\B|.
+Indeed every two distinct common frequencies are orthogonal on A and
+on B, hence also on the difference by subtraction. They are nonzero
+orthogonal functions on the finite deleted set, so cardinality is at
+most its dimension. In particular if D subset C, proper deletion
+requires |B|<=|A|/2. This rules out maintaining both full spectra
+and carrier nesting with small deletions. The GL route is meaningful
+precisely because it allows nearly all finite-stage frequencies to
+change. The finite low-frequency prefix can survive only to the
+extent permitted by this cardinal bound.
