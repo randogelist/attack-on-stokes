@@ -2609,3 +2609,97 @@ This is the cleanest adjoint RR bridge currently available.
 Active primitive WX remains one: bound the largest eigenvalue /
 signed finite-interval remainder of the PAP Ramanujan divisor Gram.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 69. D184 — Exact local Ramanujan Gram diagonalization at one prime
+
+Fix a prime q and define
+  r_b(n)=c_q(n−b)=q·1_{n=b}−1,
+for b,n∈F_q. The normalized full-residue Gram matrix is
+  K_q(b,b')=(1/q)Σ_{n mod q}r_b(n)r_{b'}(n).
+A direct evaluation gives
+  K_q(b,b')=
+    q−1 if b=b',
+    −1  if b≠b'.
+Equivalently,
+  K_q=q I_q−J_q,
+where J_q is the all-ones matrix.
+
+Its eigenspaces are exact:
+- constant vector 1: eigenvalue 0;
+- mean-zero subspace 1^⊥: eigenvalue q.
+
+Thus K_q is positive semidefinite and
+  Σ_{b,b'}v_b K_q(b,b')v_{b'}
+    =q Σ_b|v_b|²
+for every coefficient vector with Σ_b v_b=0.
+For arbitrary v,
+  v*K_q v=q||v||²−|Σ_bv_b|²≤q||v||².
+
+The unnormalized Gram is qK_q=q²I−qJ. This is the exact local
+Ramanujan orthogonality identity underlying the native
+Dirichlet-character orthogonality theorem, but it is purely
+additive and needs no custom character packet wrapper.
+
+For a squarefree modulus d, the full-residue Gram of
+  r_b(n)=c_d(n−b)=∏_{q|d}c_q(n−b_q)
+is the tensor product
+  K_d=⊗_{q|d}(qI_q−J_q).
+Its eigenvalues are products of local eigenvalues 0 or q.
+On the tensor product of local mean-zero spaces the eigenvalue
+is d; on any component containing a local constant direction
+the eigenvalue is zero. This is the exact diagonalization for
+the full CRT residue box.
+
+## 70. D185 — What survives after restricting the Gram to rough numbers
+
+The PAP Gram is not averaged over the full residue box modulo d;
+it is averaged over S_R, the rough numbers in a translated
+interval of length B. Let
+  K_d^S(b,b')=Σ_{n∈S_R}c_d(n−b)c_d(n−b').
+The full-box model predicts
+  K_d^S(b,b') ≈ (N/d) K_d(b,b')
+after normalizing the local product appropriately. The exact
+difference is the discrepancy of S_R in the CRT classes modulo
+the union of the two center packets.
+
+D182 proves that a single nontrivial Ramanujan packet has zero
+independent-density main term. D184 shows that products of packets
+have a nonzero local Gram main term qI−J at shared coordinates.
+Thus the correct Gram decomposition is:
+  full-box tensor Gram (explicit PSD main term)
+  + rough-number CRT discrepancy remainder.
+It is incorrect to claim that every product packet has zero main
+term; only a single nontrivial squarefree Ramanujan packet does.
+
+The rough-number remainder is exactly the finite-interval error
+for the residue classes modulo [d,e]. A uniform operator bound for
+this remainder, with the D184 tensor Gram as the positive main
+term, is the desired PAP estimate.
+
+D185 is an exact structural decomposition once the normalized
+full-box main term is defined coordinatewise. It does not bound
+the remainder. The active WX is now a restricted operator norm
+for the rough-number CRT discrepancy matrix relative to the
+explicit tensor Gram K_d.
+
+## 71. Revised RR attachment map
+
+1. Use D180 to express each centered prime incidence as c_p/p.
+2. Use D181 to express off-diagonal entries as squarefree
+   semiprime Ramanujan packets and their divisor expansion.
+3. Use D184 to diagonalize the local full-residue Gram qI−J.
+4. Tensor the local Gram over squarefree CRT moduli.
+5. Use the native Selberg divisor-poset Gram to organize the
+   coefficient quadratic form.
+6. Prove a uniform rough-number discrepancy bound for the
+   difference between the actual restricted Gram and the
+   full-box tensor Gram.
+
+This is the precise RR structure. The project-native split Gram
+can donate abstract PSD/diagonalization lemmas, but its special
+local arithmetic weights must not be substituted for qI−J.
+
+Active primitive WX remains one: bound the rough-number CRT Gram
+remainder in operator norm strongly enough for the D177 threshold.
+Lean source delta: +0. No precompile or worker request.
