@@ -551,3 +551,40 @@ construction under arithmetic WX-B3, measurability/support of the actual
 approximation set and removal of countable rational points. Upper shell
 arithmetic and intrinsic/t=2 branches are still to assemble. No new
 unproved analytical hypothesis added to the intended capstone.
+
+R14 — Actual approximation-set support and cofinal arithmetic schedule
+Source registration: 642f4f4118a99e504910ed40f86eef266efff799
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +332 Lean source lines (175 LowerSupportPrelean, 157 ArithmeticSchedulePrelean).
+Newly compiled: 0.
+
+LowerSupportPrelean:
+  BD_witness_event_measurable -> BD_infinite_witness_measurable ->
+  BD_approximationSet_measurable.
+  BD_rationalRange_null: all rational points removed using actual atomlessness.
+  BD_approximation_complement_null: actual restricted seed law supported on
+  approximationSet(t) modulo the rational null set.
+  BD_actual_approximation_mass_positive -> BD_lower_from_schedule:
+  collision sum, depth/slack and disjoint shell scale inputs imply
+  ofReal(s) <= dimH(approximationSet(t)). No independent dimension premise.
+
+ArithmeticSchedulePrelean:
+  CofinalOccupancy(t,u,K) := for each parent depth h, shell cutoff Qmin,
+  depth separation r, there exist common finite integer-shell/depth data
+  (q,m) carrying LocalCollisionEstimate for every word of length h.
+  Includes q>=Qmin, m>h, m>=h+r, 3*3^(-m)<(2*q)^(-t).
+  This is the cofinal version of WX-B3, not an asserted theorem.
+  BD_exists_depth_slack: choose r from u-v>0 so
+  K <= 3^((u-v)*(m-h)) whenever m>=h+r.
+  BD_schedule_shell_gap: recursively choose Qmin_next=2*q.
+  BD_schedule_local, BD_schedule_scale, BD_schedule_depth_slack:
+  eliminate all abstract choice of measure/schedule from the receiver.
+  BD_lower_from_cofinal_occupancy: for 0<s<=1 and s<u,
+  CofinalOccupancy(t,u,K), K>=0, t>0 imply
+  ofReal(s) <= dimH(approximationSet(t)).
+  
+Remaining formal assembly: pass s up to the external branch exponent;
+the intrinsic sparse forced-zero digit branch; boundary t=2; dyadic
+upper hit-shell count-to-cover receiver and exact final capstone. Only
+two intended arithmetic WX hypotheses survive the mathematical proof
+outline; the newly written modules are not independently certified.
