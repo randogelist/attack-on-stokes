@@ -13,6 +13,7 @@ is applied to χφ, whose support is contained in Ω.
 namespace OMA.S_mo_152672.Spine
 
 open OMA.S_mo_152672
+open scoped ContDiff
 
 variable {d : ℕ}
 abbrev E'' (d : ℕ) := EuclideanSpace ℝ (Fin d)
