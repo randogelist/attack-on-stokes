@@ -1183,3 +1183,32 @@ D95/D100. Compilation and diagnostics are still outstanding.
 Lean source delta this round: +104 lines in D90Attempt.lean.
 Additional package-root delta: +1 import line.
 Total Lean source delta: +105 lines.
+
+
+## 45. CI/source correction — D90 attempt resubmitted
+
+Static source inspection found two issues before relying on the serious attempt:
+1. The growth field uses the scoped =O[atTop] notation, so the module must activate open Filter and open scoped Asymptotics.
+2. The finite-union contradiction previously passed n∉H where the existential required the actual avoidance predicate. It now constructs hAvoid : ∀ p∈P, n%p ≠ a p%p explicitly from n∉P.biUnion ... and Finset.mem_biUnion.
+
+Both corrections are committed in D90Attempt.lean. The one admitted arithmetic endpoint remains unchanged:
+  d95_d100_large_prime_budget.
+
+Corrected immutable request:
+  request_id: erdos687-d90-serious-attempt-e01-20261225-05
+  source commit: d8b44c53d64830bfb2a19c5b960f5a04917e993c
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-01
+  scheduler publication commit: 322a8c17360423f6423d21e39c2cbcf91d14646b
+  exact request readback: e4bcf50dbf7830e3ad5d28534075e47a2e360b2d
+
+The previous request remains immutable at the earlier source commit. The corrected request is SUBMITTED by publication acknowledgement and exact readback only. No QUEUED/RUNNING/FINISHED observation; no polling. !! is therefore not emitted.
+
+CI static audit: current workflow/planner/controller target syntax and five-field request schema remain valid. No scheduler defect found. The source-level proof issue and missing scope activation were corrected. The request targets the corrected full package commit.
+
+Lean delta for this correction:
+  D90Attempt.lean: 104 -> 114 lines, +10.
+  Package root import: +0 this round.
+  Net Lean source delta: +10 lines.
+  Sorry count: remains exactly 1.
