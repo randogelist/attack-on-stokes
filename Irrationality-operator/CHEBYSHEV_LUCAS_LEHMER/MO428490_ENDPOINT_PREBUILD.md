@@ -656,3 +656,12 @@ classification with the split/nonsplit Frobenius results:
   (D/q)=−1 ⇒ ord(t)|q+1.
 This is the requested q−Legendre(D,q) local order result in its
 two-case form. Source remains uncompiled and unaudited.
+
+
+## Exact local order bridge normalization
+
+The combined Legendre theorem rewrites the algebraic-closure base-field
+cardinality through ZMod.card so the final divisibility is stated with q,
+not Fintype.card (ZMod q). It also explicitly assumes
+NeZero (2 : ZMod q), matching the odd-prime local factors required by
+the public arithmetic setting. Source remains uncompiled.
