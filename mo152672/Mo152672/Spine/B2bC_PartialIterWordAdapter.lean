@@ -34,7 +34,7 @@ private theorem orderedWordDeriv_replicate
   | zero => rfl
   | succ n ih =>
       rw [List.replicate_succ]
-      simp [orderedWordDeriv, ih, Function.iterate_succ_apply]
+      simp [orderedWordDeriv, ih, Function.iterate_succ_apply']
 
 private theorem orderedWordDeriv_flatMap
     {ι A : Type*} (D : ι → A → A) (l : List ι)
