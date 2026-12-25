@@ -1,4 +1,5 @@
 import Mathlib.Data.ZMod.QuotientRing
+import Spine.PAP687.SemiprimeCRTAdapter
 
 /-!
 PAP-687 prelean: derive the semiprime joint-divisibility
@@ -80,5 +81,32 @@ theorem nativeSemiprime_joint_dvd
       exact dvd_mul_right p q
     · apply dvd_trans h
       exact dvd_mul_left q p
+
+
+/-- Build the earlier semiprime packet structure from native CRT
+data. Its joint-divisibility field is now derived, not assumed. -/
+def NativeSemiprimeCRTData.toSemiprimeCRTData
+    {p q : ℕ} (C : NativeSemiprimeCRTData p q) :
+    SemiprimeCRTData p q where
+  p_prime := C.pPrime
+  q_prime := C.qPrime
+  distinct := C.distinct
+  coprime := C.coprime
+  center := nativeCRTIntegerCenter C
+  centerP := C.centerP
+  centerQ := C.centerQ
+  joint_dvd_center := nativeSemiprime_joint_dvd C
+  residueP := (ZMod.chineseRemainder C.coprime C.crtCenter).1
+  residueQ := (ZMod.chineseRemainder C.coprime C.crtCenter).2
+  center_mod_p := by
+    have h := congrArg (ZMod.chineseRemainder C.coprime)
+      (nativeCRTIntegerCenter_cast C)
+    exact (congrArg Prod.fst h).trans C.localP
+  center_mod_q := by
+    have h := congrArg (ZMod.chineseRemainder C.coprime)
+      (nativeCRTIntegerCenter_cast C)
+    exact (congrArg Prod.snd h).trans C.localQ
+  centerP_mod_p := C.localP
+  centerQ_mod_q := C.localQ
 
 end Erdos687Jacobs.Spine.PAP687
