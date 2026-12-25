@@ -1,0 +1,12 @@
+name = "Mo152672"
+version = "0.1.0"
+defaultTargets = ["Mo152672Prefix"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Mo152672Prefix"
+roots = ["Mo152672.Main"]
