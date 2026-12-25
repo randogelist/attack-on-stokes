@@ -65,8 +65,9 @@ theorem frobenius_sends_traceUnit_to_inv_of_nonsquare
       (traceUnit c)⁻¹ := by
   rcases frobenius_traceUnit_eq_or_inv (K := K) c with hfix | hinv
   · have hbase := frobenius_fixed_mem_range (K := K) (traceUnit c) hfix
-    exact (tracePolynomial_root_not_in_range (K := K) c hD
-      (traceUnit c) (traceUnit_sq (K := K) c)) hbase
+    exact False.elim <|
+      (tracePolynomial_root_not_in_range (K := K) c hD
+        (traceUnit c) (traceUnit_sq (K := K) c)) hbase
   · exact hinv
 
 /-- The nonsplit order bound is q+1. -/
