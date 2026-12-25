@@ -56,10 +56,17 @@ theorem BD_actual_bad_bound (s : ℝ) (n : ℕ) :
     (prefixLawMass S n) (fun _ _ => ENNReal.toReal_nonneg)
     (fun w _ => (BD_prefix_mass_ofReal S n w).symm)
     (threshold s n) he
-  change seedMeasure (hitPlan S) (badSet S s n) ≤ _
-  convert hh using 1
-  unfold threshold prefixCollision
-  rw [div_inv_eq_mul, mul_comm]
+  have hset : badSet S s n =
+      ⋃ i ∈ (Finset.univ : Finset (Word n)).filter (fun i => threshold s n < prefixLawMass S n i),
+        codeCylinder S n i := by
+    ext u
+    simp [badSet,badWords]
+  have heq : (∑ i : Word n, (prefixLawMass S n i)^2) / threshold s n =
+      weight 0 n s * prefixCollision S n := by
+    unfold threshold prefixCollision
+    rw [div_inv_eq_mul,mul_comm]
+  rw [hset, ← heq]
+  exact hh
 
 /-- Every good-tail point eventually avoids all bad cylinders. -/
 theorem BD_goodTail_union (s : ℝ) :
@@ -132,7 +139,7 @@ theorem BD_restricted_cylinder_bound (s : ℝ) {N n : ℕ} (hn : N ≤ n)
     exact zero_le
   · calc
       _ ≤ seedMeasure (hitPlan S) (codeCylinder S n w) :=
-        Measure.restrict_le_self _ _
+        Measure.restrict_le_self _
       _ = ENNReal.ofReal (prefixLawMass S n w) :=
         (BD_prefix_mass_ofReal S n w).symm
       _ ≤ _ := ENNReal.ofReal_le_ofReal (le_of_not_gt hw)
