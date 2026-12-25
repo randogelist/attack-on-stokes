@@ -111,7 +111,7 @@ theorem NDS_DL_freq_card_le {d : ℕ} (D : DLHadamardTower d) (n : ℕ) :
   induction n with
   | zero => simp [DL_freq,DL_M]
   | succ n ih =>
-    rw [DL_freq,DL_M,Finset.prod_range_succ,← D.sameCard]
+    rw [DL_freq,DL_M,Finset.prod_range_succ,D.sameCard n]
     calc
       _ ≤ ((DL_freq D n).product (D.L n)).card := Finset.card_image_le
       _ = (DL_freq D n).card * (D.L n).card := Finset.card_product _ _
