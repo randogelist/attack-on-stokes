@@ -801,3 +801,50 @@ Thus no separate abstract L² transport premise: it is native-proven.
 The exact literature theorem is an explicit input, and actual carrier and
 one concrete positive floor remain unproved. No unconditional KLM closure.
 1186 NDS source lines plus 4-line donor repair.
+
+DL GEOMETRY SCREEN (B-Tier paper deduction; not native Lean PASS)
+Source hypothesis: integral Hadamard triples of Dutkay--Lai Definition 1.1,
+https://arxiv.org/html/1509.04511, sections 1 and 2.
+Let D_i=|det R_i| and N_i=|B_i|=|L_i|; both digit and frequency residue
+classes are distinct by Hadamard unitarity. In the finite group G_i of
+order D_i, orthogonality says the Fourier transform of the indicator of
+B_i vanishes at L_i-L_i except zero. If N_i>D_i/2, L_i-L_i equals the
+whole dual group (each translate of L_i intersects L_i). Inversion
+forces the indicator constant, so B_i is all residue classes.
+Consequently every genuinely deficient stage has N_i/D_i<=1/2.
+
+Write P_n=R_n...R_1 and K_n for the compact tail support. The exact
+finite-support decomposition into at most product N_i translates yields
+ vol(K_0) <= (product_{i<=n} N_i/D_i) vol(P_n K_n).
+No overlap assumption is required for this upper inequality.
+With k(n) deficient stages and vol(K_0)>0, it follows that
+ vol(P_n K_n) >= 2^{k(n)} vol(K_0).
+In particular bounded rescaled tail volumes force eventual full digits.
+Ordinary scalar mixed-radix canonical boxes satisfy the boundedness
+condition. They cannot maintain positive measure and infinitely many
+Hadamard deletions.
+
+For eventual full residues, assume cumulative inverse meshes tend to zero
+and the actual compact rebased tail contains all full-digit prefix
+representatives (e.g. convergent digit series with zero-padding). Their
+images modulo the rebased integer lattice are all the ever finer lattice
+grids, hence dense. The compact tail projects onto the entire torus.
+Its countably many integer translates cover Euclidean space; Baire
+implies nonempty interior. The original support then has nonempty
+interior by finite prefix translation and invertible linear rebasing.
+Since support of normalized Lebesgue restriction is contained in the
+closure of the carrier, a nowhere-dense carrier is impossible in this
+class. The argument does not exclude arbitrary nonuniform rescaled
+tails, or our unrelated fusion/deletion construction, or KLM 7.1 itself.
+A contracting DL witness must evade at least one of these hypotheses;
+do not spend CI on canonical bounded-tail towers as candidate witnesses.
+
+DL p/t lower bounds: in the exact literature setting, finite unweighted
+H_n is square unitary and F_n=diag(|hat(mu_{>n})(lambda)|) H_n.
+Consequently F_n*F_n is unitarily similar to the diagonal squares and
+its minimum eigenvalue is exactly min_lambda |hat(mu_{>n})(lambda)|^2.
+Thus the two lower bounds are equivalent for the same tower, not
+independent ways to cure a vanishing tail Fourier coefficient.
+Next possible native lemma: prove this Rayleigh-floor equivalence
+from actual finite prefix unitarity; preserve the separate Q/residual
+fusion route and prioritize viable carrier geometry first.
