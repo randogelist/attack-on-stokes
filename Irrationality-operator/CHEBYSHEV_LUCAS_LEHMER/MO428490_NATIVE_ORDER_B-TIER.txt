@@ -1760,3 +1760,41 @@ Since the preceding 1261-line snapshot, +7 lines; native donor delta +7,
 proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+52. LEGENDRE SQUARE-BRANCH PRE-LEAN CORRECTION
+Updated:
+  MO428490_Prelean_Legendre.lean
+The native signature of legendreSym.eq_one_iff requires an explicit
+nonzero residue hypothesis. The earlier wrapper did not provide that
+argument. It now constructs:
+  hD' : (a^2 - 4 : ZMod q) ≠ 0
+from the stated discriminant nonzero hypothesis, and passes hD' to
+legendreSym.eq_one_iff before simplifying the cast.
+This is a source-level signature correction, not a Lean diagnostic.
+The file remains uncompiled and unaudited.
+
+The quadratic Vieta donor family remains attached in NativeImports:
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+Its precompile request #15 remains pinned to source commit
+4cc3c38faab644512c791eb3b78bc1fceccdb4ac. The Legendre proof-source
+correction does not alter that donor source or require a new precompile.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  NativeImports 200
+  total 1270
+Baseline 526 lines; net +744 Lean lines.
+Since the preceding 1268-line snapshot, +2 Lean lines in the corrected
+Legendre proof source; native donor delta 0.
+
+Remaining WX endpoints: 4
