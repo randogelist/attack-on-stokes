@@ -10743,3 +10743,120 @@ F_1 from above at the required scale.
 D406-D408 are a valid original-coordinate incidence branch.
 They are independent of the withdrawn D402-D405 claims.
 The single active primitive WX remains PAP-687.
+
+
+
+## 348. D409 — Two-sided incidence second-factorial identity
+
+Let A be the N×π incidence matrix
+  A_{n,p}=1_{n≡a(p) (mod p)}, n∈S, z<p≤x.
+Its row sums are d_n=Σ_p A_{n,p}; its column sums are
+M_p=Σ_n A_{n,p}. Put F=Σ_n d_n=Σ_p M_p.
+
+The two second-factorial incidence sums agree:
+  Σ_{n∈S} binom(d_n,2)
+    =Σ_{z<p<q≤x} M_{p,q},
+where
+  M_{p,q}=Σ_{n∈S}A_{n,p}A_{n,q}
+         =#{n∈S:n≡a(p) (mod p), n≡a(q) (mod q)}.
+
+This is exact double counting of a row containing a pair
+of prime columns.
+
+The pairwise row-intersection estimate D406 gives
+  Σ_{p<q} binom(M_{p,q},2)
+   =Σ_{n<n'} binom(|P_n∩P_{n'}|,2)
+   ≤binom(N,2),
+because |P_n∩P_{n'}|≤2 and hence binom(|P_n∩P_n'|,2)≤1.
+
+Thus the incidence matrix satisfies both
+  Σ_n binom(d_n,2)=Σ_{p<q}M_{p,q},
+and
+  Σ_{p<q}binom(M_{p,q},2)≤binom(N,2).
+
+These are the two sides of the incidence geometry. They do
+not by themselves bound F below N: a family of singleton rows
+has F=N and zero pair incidences, while a family of rows with
+large pairwise-disjoint column sets can have F≫N and still
+satisfy the same pairwise row-intersection condition.
+
+
+## 349. D410 — CRT upper bound for column-pair intersections
+
+For distinct primes p,q>z, the two congruences
+  n≡a(p) (mod p), n≡a(q) (mod q)
+specify one residue class modulo pq by CRT. Therefore, in
+the original interval [1,B],
+  M_{p,q}≤floor((B−1)/(pq))+1.
+
+If pq>B, then M_{p,q}≤1, and the pair contributes either
+zero or one row to the second factorial incidence sum.
+If pq≤B, the crude upper bound is B/(pq)+1.
+
+Combining D409 and D410:
+  Σ_n binom(d_n,2)
+   =Σ_{p<q}M_{p,q}
+   ≤Σ_{p<q, pq≤B}(B/(pq)+1)
+      + #{p<q:z<p<q≤x, pq>B, M_{p,q}=1}.
+
+The first term is at most
+  B/2 (Σ_{z<p≤x}1/p)^2 + O(π(x)^2),
+which is O(B)+O(x²/log²x). This is too large relative to N
+at the frozen scale. The second term is bounded trivially by
+π(x)^2/2, also too large.
+
+A useful estimate must exploit the simultaneous small-prime
+sift condition on the CRT class modulo pq, or average over
+the original common translation R. No such estimate follows
+from the elementary CRT count alone.
+
+
+## 350. D411 — Row-degree cap from the global CRT modulus
+
+Let P(x)=∏_{p≤x}p and choose R modulo P(x) by CRT.
+For n∈S, put m=n−R. Since n avoids the forbidden class
+for every q≤z, gcd(m,P(z))=1. Every p∈P_n divides m.
+
+Choose 0≤R<P(x). Then |m|≤P(x)+B. Hence
+  d_n=|P_n|
+    ≤ log(P(x)+B)/log z
+    ≤ θ(x)/log z + o(1),
+where θ(x)=Σ_{p≤x}log p is Chebyshev's theta function.
+
+Using θ(x)≤Cx and log z=(2/5)log x,
+  d_n≤C' x/log x.
+
+This is an exact deterministic row-degree cap of order π(x),
+not the desired O(1) cap. It is the strongest immediate
+bound from the global modulus size alone. It does not imply
+the average row degree F/N<1.
+
+
+## 351. D412 — What additional information would close the incidence branch
+
+The exact incidence identities D409-D410 show that a closure
+could follow from either of the following stronger estimates:
+
+(A) A uniform first-factorial row-degree bound:
+  Σ_n d_n < N.
+
+This is PAP itself.
+
+(B) A second-factorial plus sparsity estimate:
+  Σ_n binom(d_n,2) ≤ c F
+with a constant c<1/2, together with a separate lower/upper
+constraint on the nonzero row degrees that forces F<N.
+No such constraint is presently available; a second-factorial
+bound alone does not control rows of degree one.
+
+(C) A strong column-pair estimate:
+  Σ_{p<q} M_{p,q} ≤ C N
+with C small enough, plus a bound on the number of rows
+with d_n=0. Again, this is not established.
+
+The incidence branch is therefore a structural diagnostic,
+not a shortcut around the first-moment target. The most
+promising quantitative route remains the uniform translated
+rough mean estimate or the D145 high-moment estimate.
+
+The active primitive WX remains one: PAP-687.
