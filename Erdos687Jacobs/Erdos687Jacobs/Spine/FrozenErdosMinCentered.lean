@@ -45,31 +45,35 @@ theorem frozenErdosMin_centeredBudget_iff
     frozenErdosMinCenteredDiscrepancy x I a <
       (1 - frozenErdosMinHarmonicMass x I) *
         frozenErdosMinPopulation x I a := by
-  have hcast :
-      (∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
-        (d90UnionBoundResidueHits
-          (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ)
-      =
-      frozenErdosMinOccupancy x I a := by
-    simp [frozenErdosMinOccupancy]
-  have hpop :
-      ((d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card : ℝ)
-      = frozenErdosMinPopulation x I a := by
-    rfl
   constructor
   · intro h
-    have h' : frozenErdosMinOccupancy x I a <
-        frozenErdosMinPopulation x I a := by
+    have hReal :
+        (∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+          ((d90UnionBoundResidueHits
+            (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ))
+          <
+        ((d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card : ℝ) := by
       exact_mod_cast h
+    have hOcc :
+        frozenErdosMinOccupancy x I a <
+          frozenErdosMinPopulation x I a := by
+      simpa [frozenErdosMinOccupancy, frozenErdosMinPopulation] using hReal
     rw [frozenErdosMinCenteredDiscrepancy]
     linarith
   · intro h
-    have h' :
+    have hOcc :
         frozenErdosMinOccupancy x I a <
           frozenErdosMinPopulation x I a := by
-      rw [← frozenErdosMinCenteredDiscrepancy]
+      rw [frozenErdosMinCenteredDiscrepancy] at h
       linarith
-    exact_mod_cast h'
+    have hReal :
+        (∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+          ((d90UnionBoundResidueHits
+            (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ))
+          <
+        ((d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card : ℝ) := by
+      simpa [frozenErdosMinOccupancy, frozenErdosMinPopulation] using hOcc
+    exact_mod_cast hReal
 
 /-- The centered budget is available uniformly exactly when the
 original PAP-687 budget is available uniformly. -/
