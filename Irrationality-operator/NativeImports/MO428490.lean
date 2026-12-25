@@ -143,6 +143,17 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.yn_modEq_two
 
 
+/-! ## Prime-power allocation across coprime Lucas factors -/
+#check Nat.eq_iff_prime_padicValNat_eq
+#check Nat.prod_primeFactors_pow_factorization
+#check Nat.pairwise_coprime_pow_primeFactors_factorization
+#check Nat.dvd_iff_prime_pow_dvd_dvd
+#check Nat.Coprime.dvd_mul_left
+#check Nat.Coprime.dvd_mul_right
+#check Nat.Coprime.pow
+#check Nat.Coprime.pow_left
+#check Nat.Coprime.pow_right
+
 /-! ## Prime-power allocation and exact valuations -/
 #check Nat.factorization_gcd
 #check Nat.factorization_lcm
