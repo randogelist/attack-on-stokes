@@ -5,20 +5,15 @@ open scoped Topology
 
 namespace Erdos687Jacobs.LeftToSolve
 
-/-- The selected LeftToSolve Erdős 687 endpoint is parameterized by the
-problem's covering function Y. The caller supplies the exact Y from the
-Erdős 687 statement; this module does not redefine or assume its estimates. -/
-variable (Y : ℕ → ℕ)
-
 /-- LeftToSolve R1.H1.R1: the remaining arithmetic estimate
 Y(x) = O(x * log(x)^2). This is an open obligation, not proved here. -/
-def R1_H1_R1_H1 : Prop :=
+def R1_H1_R1_H1 (Y : ℕ → ℕ) : Prop :=
   (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
     (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 : ℝ))
 
 /-- Parent endpoint R1.H1: an estimate with an arbitrary fixed
 nonnegative log-log exponent. -/
-def R1_H1 : Prop :=
+def R1_H1 (Y : ℕ → ℕ) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧
     (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop]
       (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 : ℝ) *
@@ -26,18 +21,18 @@ def R1_H1 : Prop :=
 
 /-- The child-to-parent transfer supplied by LeftToSolve.
 The child estimate is the stronger case C = 0. -/
-def R1_H1_R1_H2 : Prop :=
+def R1_H1_R1_H2 (Y : ℕ → ℕ) : Prop :=
   R1_H1_R1_H1 Y → R1_H1 Y
 
-lemma transfer_is_proved :
+lemma transfer_is_proved (Y : ℕ → ℕ) :
     R1_H1_R1_H2 Y := by
   intro hY
   refine ⟨0, le_rfl, ?_⟩
-  simpa using hY
+  simpa [R1_H1_R1_H1, Real.rpow_zero] using hY
 
 /-- The exact reduction main theorem: the open child H1 and proved transfer
 H2 imply the parent H1. -/
-theorem main :
+theorem main (Y : ℕ → ℕ) :
     R1_H1_R1_H1 Y →
       R1_H1_R1_H2 Y →
         R1_H1 Y := by
