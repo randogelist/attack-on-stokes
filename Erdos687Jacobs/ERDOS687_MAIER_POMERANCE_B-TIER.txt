@@ -759,3 +759,114 @@ FIFTH CROSS-INFERENCE PASS: MULTIPLICATIVE SURVIVAL RECURRENCE AND FOURIER DISCR
     Active WX count: 4 (D05, D12, D15, D18).
     No active WX has been closed by this cross-inference pass.
     D16/D17 are AX on paper only; no Lean verification is claimed.
+
+
+SIXTH CROSS-INFERENCE PASS: SHIFT-CORRELATION FORM OF THE SURVIVOR FOURIER ENERGY
+
+  D19 — ERDOS687_RESIDUE_PAIR_CORRELATION_IDENTITY
+    Let S be any finite subset of [1,N], p prime, and
+      c_r = #{n in S : n = r mod p}.
+    Then exactly:
+      sum_{r mod p} c_r^2
+        = #{(n,m) in S x S : n=m mod p}
+        = |S| + 2 * sum_{1<=d<=floor((N-1)/p)}
+            #{n : n in S and n+d*p in S}.
+    Also:
+      sum_r (c_r-|S|/p)^2
+        = sum_r c_r^2 - |S|^2/p.
+    Proof: expand c_r^2 as ordered pairs and partition by signed
+    difference; the zero difference contributes |S| and positive/negative
+    differences contribute equal counts. The variance identity follows
+    from sum_r c_r=|S|.
+    Classification: AX, complete finite derivation. No native Lean module yet.
+
+  D20 — ERDOS687_TWO-RESIDUE_SHIFTED_SIEVE
+    Specialize S=S_(i-1), the integers surviving earlier primes q<p.
+    For each shift d*p, a pair n,n+d*p both survives iff for every q<p,
+      n avoids the two residues
+        a_q mod q and (a_q-d*p) mod q.
+    The two residues coincide iff q divides d (since q!=p).
+    Thus the pair-count summand in D19 is exactly a one-dimensional
+    sifted count with
+      nu_q(d)=1 if q|d,
+      nu_q(d)=2 if q does not divide d,
+    forbidden residue classes modulo q.
+    This is a precise bridge from survivor autocorrelation to a
+    dimension-one/two-residue upper-bound sieve.
+    Classification: AX for the finite residue translation; the analytic
+    uniform upper bound for these sifted counts remains WX.
+    Native source candidates:
+      attack-on-collatz/AttackOnCollatz/FiniteSquareSieve.lean
+        finiteSieveSquareSum_eq_rows
+        finiteSieveSquareSum_le_energy
+      FRONTIER_WITNESS/Spine/SupplySetup.lean
+        CellPairSieve (but note this bounds prime pairs, not arbitrary
+        integer survivor pairs).
+    Limitation:
+      A generic two-residue upper-bound sieve for the pair count must retain
+      the dependence on d through primes q|d. It must also be uniform in
+      all previous residue assignments. Existing CellPairSieve is not
+      that theorem and cannot be substituted without proof.
+
+  D21 — ERDOS687_SHIFTED_SURVIVOR_ENERGY_BOUND
+    Candidate analytic statement:
+      For all p in the large-prime range and every prior residue assignment,
+      sum_{1<=d<=N/p} |S_(i-1) intersect (S_(i-1)-d*p)|
+        <= |S_(i-1)|^2/p + E_p,
+    or, more directly, a sufficiently strong bound on
+      sum_{d} #{n : n,n+dp in S_(i-1)}.
+    By D19 this controls the variance of residue occupancies modulo p.
+    Status: WX. The bound is not implied by the trivial estimate
+      #{n:n,n+dp in S} <= |S|,
+    nor by ambient CRT alone.
+    Need to compare its error with the multiplicative recurrence budget.
+
+  FOURIER CROSS-INFERENCE SHARPENING
+    D17's Fourier energy is exactly the same object as D19:
+      (1/p) sum_{h!=0}|S_hat(h)|^2
+        = sum_r c_r^2 - |S|^2/p
+        = 2 sum_{d>=1} pairCount_S(dp) + |S| - |S|^2/p.
+    Thus the Fourier and shift-correlation routes are not separate
+    obligations. D19 provides a purely arithmetic interpretation of D17.
+    Replace the generic D18 name by the more concrete D21 as the preferred
+    provider for D12. D18 remains a Fourier formulation, not an additional
+    independent WX.
+
+  LIMITATION / REQUIRED STRENGTH
+    A variance estimate V_p only gives
+      max_a |c_a-|S|/p| <= sqrt(V_p).
+    To make the first-removal recurrence effective, it must give
+      sqrt(V_p) <= e_p
+    with
+      sum_p e_p * product_{r>p}(1-1/r)
+        = o(N/log x)
+    at N=x log^2 x (loglog x)^C,
+    or a direct one-sided maximum-occupancy estimate with that budget.
+    A standard two-residue upper-bound sieve may yield only a constant-factor
+    upper bound for sum c_r^2; after subtracting |S|^2/p this can be too
+    large. The required precision is a variance/correlation saving, not
+    merely a sieve upper bound of the correct order.
+
+  UPDATED ACTIVE DEPENDENCIES
+    AX (complete on paper, not yet native-verified):
+      D10 first-removal ledger.
+      D11 general CRT interval row error.
+      D14 periodic survivor-conditioned CRT row identity.
+      D16 multiplicative first-removal recurrence.
+      D17 finite Fourier discrepancy / Parseval variance.
+      D19 shift-correlation identity.
+      D20 two-residue shifted-sieve translation.
+    WX:
+      D05 parent estimate Y(x)=O(x log^2 x (loglog x)^C).
+      D12 uniform survivor-conditioned first-removal estimate.
+      D15 periodic-to-short-interval transition after accumulated modulus
+          exceeds the interval length.
+      D21 shifted survivor energy/variance bound sufficient for D12.
+    D13 is a consequence of D12 + D16 + Mertens product.
+    D18 is the Fourier restatement of D21, not a separate active obligation.
+    D08/D09 remain inactive alternatives; D06 remains optional stronger child.
+
+  CURRENT COUNT
+    Active WX endpoints: 4 (D05, D12, D15, D21).
+    No active WX closed in this pass.
+    D19 and D20 are AX on paper only; no Lean verification is claimed.
