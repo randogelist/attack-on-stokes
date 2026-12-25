@@ -1170,3 +1170,129 @@ With u=t−b_p, the interval endpoints are exactly
 The roughness equivalence gcd(m,P)=1 iff gcd(u,P)=1 remains valid.
 The earlier plus-sign substitution is withdrawn. D160's stated
 Beatty-window location is correct with this corrected substitution.
+
+
+## 34. D162 — Exact difference-coordinate expansion of the p-th moment
+
+Work in the globally translated rough-number interval I_R of D153,
+which has exactly B consecutive integers. Let
+  T_p(R,c)=#{m∈I_R:gcd(m,P(z))=1, m≡c (mod p)}.
+For an integer m≥2,
+  Σ_{c mod p}T_p(R,c)^m
+counts ordered m-tuples (m_1,…,m_m) of rough integers in I_R
+whose coordinates are all congruent modulo p.
+
+Every such tuple has a unique representation
+  m_i=u+p h_i,  h_1=0,
+where u=m_1 and h_i=(m_i-m_1)/p. Let
+  H=(h_1,…,h_m), ρ(H)=max_i h_i−min_i h_i.
+The condition m_i∈I_R for all i restricts u to the exact
+intersection interval
+  I_H= ⋂_{i=1}^m (I_R−p h_i),
+which has
+  |I_H|=max(0,B−pρ(H))
+for an interval I_R of B consecutive integers.
+
+For each q≤z, p is invertible modulo q. The simultaneous
+roughness conditions are
+  u ≠ −p h_i (mod q) for all i.
+Let
+  ν_q(H)=|{h_i mod q:1≤i≤m}|.
+There are exactly q−ν_q(H) allowed residue classes for u modulo q.
+By CRT, the exact local density of admissible u modulo P(z) is
+  δ_z(H)=∏_{q≤z}(1−ν_q(H)/q).
+
+Thus the m-th raw occupancy moment has the exact expansion
+  Σ_{c mod p}T_p(R,c)^m
+    =Σ_{H:h_1=0, ρ(H)<B/p}
+       #{u∈I_H:u≠−p h_i (mod q) for all q≤z}.
+This is an exact identity, uniform in R and c. It replaces a
+high-dimensional tuple sieve by a one-dimensional sieve for the
+base point u, with a set of ν_q(H) forbidden residues at each q.
+
+The finite interval count has main term
+  |I_H| δ_z(H)
+plus a remainder. Since P(z)≫|I_H| for the relevant parameters,
+the full CRT period cannot be used directly; a truncated
+multidimensional/upper-bound sieve is needed for the remainder.
+
+D162 is AX exact reindexing and local density. It is the most direct
+interface between D145 and Donor 2.
+
+## 35. D163 — Singular-series factorization by the integer offset pattern
+
+Let t=|{h_1,…,h_m}| be the number of distinct integer offsets.
+For an admissible pattern (ν_q(H)<q for all q≤z), define
+  S_z(H)=∏_{q≤z}
+       (1−ν_q(H)/q)/(1−1/q)^t.
+Then
+  δ_z(H)=V(z)^t S_z(H),
+  V(z)=∏_{q≤z}(1−1/q).
+
+If q>ρ(H), distinct integer offsets remain distinct modulo q,
+so ν_q(H)=t. In that range,
+  (1−t/q)/(1−1/q)^t ≤1
+by Bernoulli's inequality. Therefore
+  S_z(H)≤∏_{q≤ρ(H)} S_q(H),
+and every prime above the diameter contributes a factor at most one.
+All possible singular-series inflation is supported on primes
+dividing at least one nonzero difference h_i−h_j.
+
+This is a useful exact separation:
+- q>ρ(H): universal noncollision tail, no loss;
+- q≤ρ(H): exceptional collision primes, entirely determined by
+  the integer difference pattern.
+
+For a fixed H, the exceptional product can be large. Uniform
+pointwise control is not expected to be sufficient. The moment sum
+in D162 averages over H in a box of diameter B/p, so the needed
+input is an averaged singular-series bound over these offset patterns.
+
+D163 is AX factorization and tail inequality. The average bound
+with t growing like log P/loglog P remains open.
+
+## 36. D164 — Exact average of each local singular factor over a full residue box
+
+Fix a prime q and t independent residues h_1,…,h_t uniformly
+distributed modulo q. Let ν be the number of distinct residues.
+Then
+  E[1−ν/q]=(1−1/q)^t.
+Proof: 1−ν/q is q⁻¹ times the number of residues a missed by
+all h_i. For each fixed a, the miss probability is (1−1/q)^t;
+sum over a and divide by q.
+
+Consequently
+  E[(1−ν/q)/(1−1/q)^t]=1.
+For a squarefree modulus d, CRT makes the t-tuples of residues
+modulo its prime factors independent, so
+  (1/d^t)Σ_{h_1,…,h_t mod d}
+       ∏_{q|d}(1−ν_q(H)/q)/(1−1/q)^t =1.
+This is an exact finite mean-one singular-series identity.
+
+Limitation: in D162 the offsets lie in a short interval of length
+L=B/p, whereas the product modulus d can be much larger than L.
+The full-residue-box average cannot be substituted for the short
+box average. A discrepancy estimate for the singular-series
+product over h_i∈[−L,L], uniform for t growing, is precisely
+the missing estimate. D164 gives the correct mean and identifies
+the obstacle as short-box equidistribution, not local density.
+
+D162-D164 are AX exact finite identities. They do not prove (HM).
+
+## 37. Updated active register
+
+The high-moment problem is now reduced to an averaged singular-series
+bound for the offset patterns H in D162:
+  average_H S_z(H) ≤ C^t
+(or a quantitatively equivalent bound strong enough after the
+partition-kernel coefficients and interval lengths are included),
+uniformly for t≤2k≈log P/loglog P and L≈B/P.
+
+The local density is exactly V(z)^t S_z(H), and the large-prime
+tail q>diam(H) is at most one. Only small-prime collision factors
+remain. The full-box mean is exactly one by D164, but the offset
+box is too short for direct CRT averaging.
+
+Active primitive WX count: 1 (PAP-687 / growing-order short-box
+singular-series moment bound).
+Lean source delta: +0. No precompile or worker request.
