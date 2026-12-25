@@ -990,3 +990,104 @@ Baseline 526; cumulative delta +1531 Lean lines.
 No WX promotion; four admissions remain explicit.
 
 Remaining WX endpoints: 4
+
+
+
+20. PRECISE WX→CX LITERATURE-BOUND CONVERSION — PRELEAN
+
+New source:
+  CHEBYSHEV_LUCAS_LEHMER/MO428490_CX.lean
+Namespace:
+  OMA.MO428490_CX
+
+Four exact conjectural declarations have been registered:
+  CX1_mersenne
+  CX2_wagstaff
+  CX3_base3_wagstaff
+  CX4_base3_repunit
+
+Each declaration preserves the exact public test predicate, signed base,
+seed, c-value, m-argument, p.Prime and 3≤p hypotheses, and Nat.Prime
+conclusion. These are explicit conjectural assumptions for conditional
+closure. They are NOT claims that the cited literature proves the
+MO-428490 implications.
+
+Precise literature-to-endpoint mapping:
+
+LIT-1 — K. S. Chua, "Chebyshev polynomials and higher order
+Lucas-Lehmer algorithm", arXiv:2010.02677 (2020):
+  https://arxiv.org/abs/2010.02677
+  Supports the higher-order Chebyshev/Lucas-Lehmer recurrence framework
+  and prime-local congruence mechanism. It does not by itself establish
+  any of CX1–CX4.
+
+LIT-2 — R. Baillie and S. S. Wagstaff Jr., "Lucas Pseudoprimes",
+Mathematics of Computation 35 (1980), 1391–1417:
+  https://doi.org/10.1090/S0025-5718-1980-0583518-6
+  Supports Lucas sequence divisibility and pseudoprime/order theory.
+  It does not establish the four exact MO test implications.
+
+LIT-3 — J. Brillhart, D. H. Lehmer, J. L. Selfridge,
+"New Primality Criteria and Factorizations of 2^m ± 1",
+Mathematics of Computation 29 (1975), 620–647:
+  https://doi.org/10.1090/S0025-5718-1975-0384673-1
+  Supplies independent unconditional N−1/N+1 primality criteria.
+  It is an alternative proof route, not a derivation of the MO test.
+
+Endpoint mapping:
+  CX1 Mersenne (a=−2, s0=7, c=3, m=p):
+    Chua/Lucas-Lehmer structural framework; exact public seed/index
+    transfer remains conjectural.
+  CX2 Wagstaff (a=+2, s0=7, c=3, m=p):
+    Chua framework plus Baillie–Wagstaff Lucas pseudoprime theory;
+    exact Chebyshev sufficiency remains conjectural.
+  CX3 base-3 Wagstaff (a=+3, s0=52, c=4, m=N(3,p)):
+    higher-order Chebyshev and c=4 Pell/Lucas structure; no exact
+    published sufficiency theorem identified.
+  CX4 base-3 repunit (a=−3, s0=52, c=4, m=N(−3,p)):
+    higher-order Chebyshev and c=4 Pell/Lucas structure; no exact
+    published sufficiency theorem identified.
+
+Critical logical separation:
+  * Chua prime-local congruence is a literature theorem candidate/AX
+    foundation after exact formal matching.
+  * The four CX declarations are the conjectural global sufficiency
+    extensions.
+  * The test-to-Lucas-product bridge E13 and all local/global order
+    transfer lemmas remain separate proof dependencies.
+  * The public conditional theorem can be assembled from CX1–CX4,
+    but this does not discharge the corresponding unconditional WX
+    research obligations.
+  * CX2's literature connection is strongest; CX1 has the classical
+    Lucas–Lehmer special case; CX3/CX4 have structural analogies only.
+
+Closure integration:
+  MO428490_AdmittedClosure.lean now imports MO428490_CX and exposes
+  theorem wrappers WX1_mersenne ... WX4_base3_repunit that delegate to
+  the corresponding CX declarations. The public main assembly is
+  unchanged. The former four local admissions have been centralized
+  into the named CX source module.
+  MO428490Prelean.lean and MO428490PreleanPrefix.lean import the CX
+  module; Lake globs include it in both opt-in targets.
+
+Evidence:
+  Source registration only. No Lean compilation, kernel check or
+  transitive axiom audit has yet been performed on this revised graph.
+  The previous prefix PASS predates this CX-module change and does not
+  verify the new dependency.
+
+Current exact tracked source: twenty Lean files, 2120 lines.
+Previous count: 2057 lines.
+Latest delta: +63 Lean lines.
+Baseline: 526 lines.
+Cumulative delta: +1594 Lean lines.
+Latest delta consists of the 56-line CX module plus import/comment
+adjustments; existing proof-source derivations were not promoted.
+
+Status:
+  Explicit CX assumptions registered: 4.
+  Active unconditional WX obligations: 4.
+  BX endpoints closed by this change: 0.
+  Conditional theorem after revised CX import: awaiting Leaner-05 check.
+
+Remaining WX endpoints: 4
