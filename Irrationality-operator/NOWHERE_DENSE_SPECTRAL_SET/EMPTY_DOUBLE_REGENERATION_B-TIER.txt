@@ -74,22 +74,20 @@ fine-digit carry, the necessary condition is
 for every active delta in the screen. Indeed v0=0 and varying
 carry at odd t_i cannot change the above dot products.
 
-Disjointness B intersect (B+t)=empty also supplies at least
-one such w whose projection to the first 11 coarse bits is
-not in A-A. To see it, put b into b+t mod2=e0, the expanded
-digit with both A and A+e11. Unless t mod2=e0, b is not the
-empty digit, so B has all A there. Disjointness for that
-fiber excludes both A-A and A-A+e11, exactly the projection
-condition. If t mod2=e0, instead use any ordinary paired
-digit not in {0,e0}; disjointness excludes A-A, and the
-coarse carry in the last coordinate cannot vary (t11 even).
-If the last coarse shift is 1, the last coordinate alone
-could allow that ordinary digit; this special case requires
-a separate test and is NOT eliminated by the even screen.
-Consequently the exact zero result below is a proof of
-nonregeneration for all even t, and for all odd t with
-t mod2 different from e0. The remaining special odd-axis
-shift is not silently discarded.
+Disjointness B intersect (B+t)=empty AND permanent-hole avoidance
+(B+t) intersect F=empty supply at least one such w whose
+projection to the first 11 coarse bits is not in A-A.
+Put b into b+t mod2=e0, the expanded digit with both A and
+A+e11. Unless t mod2=e0, b is not the empty digit, so B has
+all A there. Disjointness for that fiber excludes both A-A
+and A-A+e11, exactly the projection condition.
+If t mod2=e0, the expanded digit b=e0 instead moves into
+digit 0. Its source contains A and A+e11, whereas the permanent
+forbidden register at digit 0 contains A. Avoiding F therefore
+again excludes both A-A and A-A+e11 for the coarse displacement
+of that fiber. The same binary congruence screen applies.
+This covers every reserve translation, including the special
+odd-axis shift, provided the old hole is permanent.
 
 5. Exact computation
 For even t=2w, there are 3828 valid w, because w projected
@@ -103,13 +101,13 @@ of axis-compatible outside types (not necessarily mutually
 orthogonal) are
   [4048,760,760,96,0,760,0,0,760,760,0,4048].
 Replay: experiments/empty_double_regeneration_screen.js.
-No floating point tests or necessary conditions omitted in
-the even-t calculation. This rules out the even-reserve
-extension while keeping this exact inherited spectrum T,
-not every possible second-stage spectrum or repair.
-Need change the donor spectrum or permit more general X,Y
-in place of a single translated duplicate, or investigate
-the remaining odd-axis case. This is a genuine next-stage
-screen, rather than a larger repetition of the first lift.
+No floating point tests occur. The exact zero result together
+with section 4 rules out EVERY single-translate empty/double
+regeneration that keeps this exact inherited spectrum T and
+protects the old hole, regardless of the new chosen axis,
+radix, or reserve displacement. It does NOT rule out changing
+both spectra or general X,Y in place of a single translated
+duplicate. This is a genuine next-stage screen, rather than a
+larger repetition of the first lift.
 
 Delta Lean lines: +0. No native CI and no closure signal.
