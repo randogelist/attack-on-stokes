@@ -1381,3 +1381,45 @@ revised nonmonotone arithmetic grid system B01, using established
 literature plus the proved paper analytic argument.
 This does not show existence of B01, nor has the A01-A06 sequence
 been fully Lean-verified. No red signal. Delta Lean lines +0.
+
+FOURIER ENERGY LIMIT PRECOMPILE (08:17 CET)
+New module FourierEnergyLimit.lean, R3 +189 lines (total 2329 NDS
+source lines plus 4-line donor repair).
+R1 source 0df12140eab7fe1b855b21567e6ea43981d1696c:
+ https://github.com/randogelist/test/actions/runs/51745646556/job/159966649522
+ fixed-spectrum Fourier change and raw Fourier convergence clean;
+ Scheffe integral rewrite failed (no module PASS).
+R2 source cf9ba1965541cceddd61f268df0c9cbbaaef4f03:
+ https://github.com/randogelist/test/actions/runs/51745904775/job/159967476842
+ Scheffe, raw Fourier change, raw Fourier convergence, zero mass,
+ mass convergence and L1 receiver clean audits;
+ normalized quotient elaboration failed (no module PASS).
+R3 source 88222c53635ad62835247a87a2d97b0421760580:
+ https://github.com/randogelist/test/actions/runs/51746111685
+ explicit pointwise quotient plus actual Plancherel energy receiver.
+Pending. No red signal.
+NDS_nonnegative_L1_of_pointwise_and_mass proves the Scheffe argument.
+NDS_GL_fourier_change_bound bounds the actual raw Fourier difference
+by the actual Lebesgue symmetric difference.
+NDS_GL_fourier_tendsto_of_change, NDS_GL_fourier_zero_mass,
+NDS_GL_mass_tendsto_of_change, NDS_GL_kernel_tendsto_of_change.
+NDS_GL_kernel_L1_of_change_and_plancherel reduces to actual kernel
+measurability, integrability and Plancherel integral identity, rather
+than independent pointwise or mass convergence.
+STRONGER DONORS FOUND:
+D1Transfer.fourierInv_ae_eq_L2_of_integrable in
+ Spine/lateral/D1-TRANSFER/FourierMomentBounds.lean
+ proves actual L1-L2 inverse Fourier compatibility using the
+ Lp-to-tempered-distribution equality and
+ ae_eq_of_integral_contDiff_smul_eq. Forward phase analogue replaces
+ -inner_l by inner_l and uses Lp.fourier_toTemperedDistribution_eq.
+ The same smooth-test uniqueness lemma directly fits A06.
+Mathlib v4.33.0 Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:
+ PiLp.volume_preserving_ofLp,
+ PiLp.volume_preserving_toLp and
+ EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp
+ give measure-preserving coordinate equivalence, not an assumed
+ Lebesgue volume compatibility.
+Mathlib LpSpace.lean: indicatorConstLp, indicatorConstLp_coeFn;
+ L2Space.lean: L2.inner_def and actual norm-square integral.
+Next Plancherel attachment can combine these exact operators.
