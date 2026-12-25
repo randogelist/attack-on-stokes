@@ -4371,3 +4371,118 @@ PRELEAN ROUND 48: GENERIC VARIABLE-DENSITY GRAM FACTORIZATION (D112)
     are not counted as seven independent primitive WX in this current
     reduction.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 49: D113-D114 CRT-COORDINATE RESONANCE REDUCTION
+
+  D113 — EXACT SELBERG RECEIVER FOR THE TRANSPOSED FIBER
+
+  Fix a prime p, an offset set A⊆J_p, and the local forbidden sets
+    R_q(A,p)={a_q-kp mod q:k∈A}.
+  For a squarefree divisor d supported on a finite prime set Q, let
+    R_d(A,p) be the CRT product of the R_q over q|d.
+  For Selberg coefficients λ_d with λ_1=1, define
+    F(a)=Σ_{d∈D} λ_d * 1_{a mod d ∈ R_d(A,p)}.
+  If a avoids every local forbidden set, only d=1 contributes,
+  so F(a)=1. Consequently
+    |G_{p,A}| <= Σ_{0<=a<p} F(a)^2
+      = Σ_{d,e∈D} λ_d λ_e N_{p,l}(R_l),
+  where l=lcm(d,e), R_l is the CRT intersection, and
+    N_{p,l}(R_l)=#{0<=a<p:a mod l∈R_l}.
+  Writing ρ_l=|R_l|=∏_{q|l}ν_q(A), D97 gives the exact formula
+    N_{p,l}(R_l)=p*ρ_l/l + Δ_l(p mod l).
+  Hence
+    |G_{p,A}| <= p*Q_A(λ)+E_{p,A}(λ),
+  with
+    Q_A(λ)=Σ_{d,e}λ_dλ_e*∏_{q|lcm(d,e)}ν_q(A)/q
+  and
+    E_{p,A}(λ)=Σ_{d,e}λ_dλ_e Δ_l(p mod l).
+  D112 gives the exact minimum Q_A(λ)=1/G_A and its optimizer.
+  This identifies the precise error term that D95/D100 must bound.
+  The identity is exact; no prime average has yet been estimated.
+
+  D114 — CRT IDEMPOTENT RESONANCE CLASSIFICATION
+
+  Let l=∏_{q|l}q be squarefree and
+    c_q=(l/q)*(l/q)^(-1 mod q) mod l.
+  Then c_q is the CRT idempotent: c_q=1 mod q and 0 mod q'≠q.
+  The local Fourier factors in D98 have the form
+    F_{q,h}(p)=Σ_{k∈A} e_q(-h*c_q*p*k).
+  Their squared product expands exactly as
+    ∏_{q|l}|F_{q,h}(p)|²
+      =Σ_{(k_q,k'_q)∈A^{2ω(l)}}
+        e_l(-h*p*Σ_q c_q(k_q-k'_q)).
+  Put Δ_q=k_q-k'_q. The global frequency is zero mod l iff
+    q | h*Δ_q for every q|l.
+  Since c_q is a unit in its own q-coordinate and zero in all
+  other CRT coordinates, there is no cancellation between distinct
+  prime coordinates.
+
+  Therefore the exact number of zero-frequency assignments is
+    R_h(A,l)=
+      ∏_{q|l,q∤h} E_q(A) *
+      ∏_{q|l,q|h} |A|²,
+  where
+    E_q(A)=#{(k,k')∈A²:k≡k' mod q}
+          =Σ_{b mod q}|A∩(b+qZ)|².
+  In particular, if q>diam(A), then E_q(A)=|A|, so that coordinate
+  contributes only the diagonal assignments. If h is coprime to l
+  and every q|l exceeds diam(A), the only global resonance is
+  k_q=k'_q for every q.
+
+  This corrects the overly broad D111 resonance warning: for the
+  actual CRT-idempotent frequencies, exact cross-prime cancellation
+  cannot create additional zero frequencies. The remaining issues are
+  (i) small q dividing offset differences, quantified by E_q(A), and
+  (ii) nonzero additive prime sums for the nonresonant assignments.
+  Near-resonance is not an extra exact zero mode; it is handled by a
+  uniform nonzero additive-character estimate.
+
+  CONDITIONAL PRIME-SUM FORM:
+  Under the selected CX_DirichletGRH input, the needed uniform estimate
+  is of the shape
+    |Σ_{P<p<=2P} e_l(tp)|
+       <= C*sqrt(P*l)*log²(2Pl)
+  for squarefree l in the permitted modulus range and t≠0 mod l,
+  with endpoint differences for a general prime interval.
+  Substituting D114 gives a diagonal term |Pset|*R_h(A,l) and an
+  off-diagonal error bounded by the number of nonresonant assignments
+  times this prime-character estimate.
+  The uniform modulus range, imprimitive-character terms, and the
+  total weighted sum over d,e,h,A still have to be proved explicitly;
+  the displayed estimate is a target adapter, not asserted here as
+  an already established theorem.
+
+  D106/D108 INTERFACE:
+  E_q(A)=|A|+2P_q(A), where P_q counts unordered colliding pairs.
+  D106 supplies
+    Σ_{q<=diam(A)}( |A|-ν_q(A) )log q
+      <= binom(|A|,2)log diam(A),
+  and D108 supplies
+    P_q(A)>=|A|(|A|-ν_q(A))/(2ν_q(A)).
+  These identities quantify collision support, but do not yet bound
+  the product of E_q(A) over all exceptional q sharply enough for
+  the high-moment sum. A weighted product estimate is still required.
+
+  CORRECTION TO D100 STATUS:
+  D100 is now split into two mathematically distinct tasks:
+    (a) exact CRT-idempotent resonance count, solved by D114;
+    (b) aggregate nonzero prime-character sum with D112 optimal
+        coefficients and D111 assignment multiplicities, still open.
+  The original blanket “cross-prime resonant partition” formulation
+  can be narrowed to the second task plus exceptional small-q collision
+  factors. No independent-prime assumption is used.
+
+  CLASSIFICATION:
+    D113 exact Selberg receiver: AX identity.
+    D114 exact CRT resonance classification: AX identity.
+    CX_DirichletGRH prime-sum adapter: conditional target, not yet
+    instantiated with complete uniform modulus/error summation.
+    D95/D100 weighted aggregate discrepancy: remains WX.
+
+  DELTA:
+    Lean source lines +0.
+    B-Tier derivations only; no source module, package root, or request
+    changed.
+    No worker submission: pre-Lean only.
+    Remaining WX endpoints: 1.
