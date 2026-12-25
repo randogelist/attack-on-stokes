@@ -746,3 +746,15 @@ Delta: +6 net Lean source lines. Same two-WX capstone; no weakening.
 Source c44671776e18cd20f43c088b831b5de0d9a35335.
 R20 request 08e1956e38e0ba73384b19afd33da82ef1222598, full target
 +BUGEAUD_DURAND.UpperCostPrelean:leanArts; awaiting native result.
+
+R21 — Concrete hit-seed proof repairs
+R20 native run 51710476289/job 159853287562: SeedPrelean compiled
+(191 additional source lines, including R20's +6). The next failure
+was HitSeedPrelean: dependent empty-root rewrite and missing explicit
+subtype membership proof for the child-hit fiber inverse.
+Repair: use the depth-zero equality as a separate omega hypothesis;
+prove sigma membership from the actual selected reduced hit.
+Delta: +4 net Lean source lines. Same exact two-WX capstone.
+Source 5173708cdcfb0d5a4f99e9c951273931af555710;
+R21 request 88ca6c126d4acee365684c7d6392249ebb82a0b2,
+run 51710749880/job 159854172812. Pending native result.
