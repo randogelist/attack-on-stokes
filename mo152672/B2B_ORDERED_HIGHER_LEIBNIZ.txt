@@ -184,3 +184,26 @@ finite-measure proof. r11 now:
   the resulting ordered word with the original partialIter fold.
 
 Request r11 is published; verification pending.
+
+
+## r12: exact fold and smooth commutation batch
+
+Two source corrections were made after the r10 diagnostics:
+- B2bA now uses a three-step calc: map derivative over the split sum,
+  distribute a list sum by explicit induction, then identify the two
+  appended split lists with orderedWordSplits (i :: w).
+- B2bC uses Function.iterate_succ_apply' so the repeated derivative
+  recurrence has the same outer-application orientation as orderedWordDeriv.
+
+Added B2bD_SmoothMixedPartialCommute.lean, adapting the project's
+LocalizedDatum.commD proof to EuclideanSpace ℝ (Fin d) and the exact
+EuclideanSpace.single directions. It proves equality of two second
+coordinate derivatives of a globally smooth scalar function by
+symmetry of the second Fréchet derivative. This only reorders smooth
+cutoff/test derivatives, not weak derivatives of u.
+
+Request r12:
+- source commit: aed6f38a3320918de756a82f92b6beb426e33fc7
+- request commit: 44d7e0ae871dea193b7c8b197b04b9b068b4ac37
+- target: +Mo152672:leanArts, worker leaner-e-07.
+- status: SUBMITTED; no subsequent CI/GitHub polling performed.
