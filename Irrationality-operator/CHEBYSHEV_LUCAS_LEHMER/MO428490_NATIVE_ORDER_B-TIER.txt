@@ -1675,3 +1675,42 @@ Since the preceding 1209-line snapshot, +12 lines: eight #checks and
 four explicit imports; proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+50. EXACT LEGENDRE/DISCRIMINANT BRANCH PRE-LEAN
+Created:
+  MO428490_Prelean_Legendre.lean
+Candidate declarations:
+  discriminant_legendre_eq_one_iff_isSquare
+  discriminant_legendre_eq_neg_one_iff_not_isSquare
+  discriminant_legendre_cases
+
+For q prime, a∈ℤ and D=(a:ZMod q)^2−4:
+  legendreSym q (a²−4)=1 ↔ IsSquare D (D≠0);
+  legendreSym q (a²−4)=−1 ↔ ¬IsSquare D;
+  D≠0 implies the exact +1/−1 dichotomy.
+
+This wraps native legendreSym.eq_one_iff, eq_neg_one_iff and
+eq_one_or_neg_one. Those operators were already attached to the
+import-only precompile module, so no additional precompile request was
+needed. The quadratic formula, polynomial splitting/irreducibility,
+and Frobenius action on the chosen trace root remain open. No WX
+endpoint is discharged by this wrapper.
+
+Source is static, uncompiled and unaudited.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 40
+  NativeImports 193
+  total 1261
+Baseline 526 lines; net +735 Lean lines.
+Since the preceding 1221-line snapshot, +40 Lean lines, all in the
+Legendre proof-source bridge; native donor line delta 0.
+
+Remaining WX endpoints: 4
