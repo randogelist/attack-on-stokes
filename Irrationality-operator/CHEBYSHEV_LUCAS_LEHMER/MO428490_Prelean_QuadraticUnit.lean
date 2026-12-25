@@ -1,5 +1,6 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.Finite.Basic
 
 /-!
 MO-428490 finite-field pre-Lean Layer.
@@ -80,6 +81,51 @@ theorem tracePolynomial_root_eq_or_inv (c : K) {x : AlgebraicClosure K}
   rcases mul_eq_zero.mp hprod with h | h
   · exact Or.inl (sub_eq_zero.mp h)
   · exact Or.inr (sub_eq_zero.mp h)
+
+/-- Frobenius over a finite base field sends the trace unit to one
+of the two reciprocal roots. -/
+theorem frobenius_traceUnit_eq_or_inv [Fintype K] (c : K) :
+    let φ := FiniteField.frobeniusAlgHom K (AlgebraicClosure K)
+    φ (traceUnit c) = traceUnit c ∨
+      φ (traceUnit c) = (traceUnit c)⁻¹ := by
+  let φ := FiniteField.frobeniusAlgHom K (AlgebraicClosure K)
+  apply tracePolynomial_root_eq_or_inv (K := K) c
+  have hroot := traceUnit_sq (K := K) c
+  have hmap := map_eq_zero φ hroot
+  have hmap' :
+      φ (traceUnit c) ^ 2 -
+        algebraMap K (AlgebraicClosure K) c * φ (traceUnit c) + 1 = 0 := by
+    simpa [φ, map_sub, map_mul, map_pow, map_add, AlgHom.commutes] using hmap
+  simpa [Polynomial.IsRoot, tracePolynomial] using hmap'
+
+/-- The order of the quadratic trace unit divides q−1 or q+1,
+where q is the cardinality of the finite base field. -/
+theorem traceUnit_order_dvd_card_sub_one_or_add_one [Fintype K] (c : K) :
+    orderOf (traceUnit c) ∣ Fintype.card K - 1 ∨
+      orderOf (traceUnit c) ∣ Fintype.card K + 1 := by
+  let φ := FiniteField.frobeniusAlgHom K (AlgebraicClosure K)
+  have ht := traceUnit_ne_zero (K := K) c
+  have hcard : 1 ≤ Fintype.card K := Fintype.card_pos
+  have hq : φ (traceUnit c) = (traceUnit c) ^ Fintype.card K := by
+    rw [FiniteField.coe_frobeniusAlgHom]
+  rcases frobenius_traceUnit_eq_or_inv (K := K) c with hfix | hswap
+  · have hpow : (traceUnit c) ^ (Fintype.card K - 1) = 1 := by
+      have hmul :
+          (traceUnit c) ^ (Fintype.card K - 1) * traceUnit c =
+            1 * traceUnit c := by
+        rw [← pow_succ, Nat.sub_add_cancel hcard, hq] at hfix
+        simpa [φ] using hfix.symm
+      exact mul_right_cancel₀ ht hmul
+    exact Or.inl (orderOf_dvd_iff_pow_eq_one.mpr hpow)
+  · have hpow : (traceUnit c) ^ (Fintype.card K + 1) = 1 := by
+      calc
+        (traceUnit c) ^ (Fintype.card K + 1) =
+            (traceUnit c) ^ Fintype.card K * traceUnit c := by
+              rw [pow_succ]
+        _ = (traceUnit c)⁻¹ * traceUnit c := by
+              rw [← hq, hswap]
+        _ = 1 := inv_mul_cancel₀ ht
+    exact Or.inr (orderOf_dvd_iff_pow_eq_one.mpr hpow)
 
 theorem traceUnit_ne_inv (c : K)
     (hD : c^2 ≠ 4) :
