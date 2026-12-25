@@ -405,3 +405,43 @@ increasing depths and compatible infinite digit stream, show its measurability
 and pushforward, connect probability products to FlowPrelean collision law,
 then derive Frostman via summable bad-prefix masses. Do not submit a serious
 attempt or claim formal closure before all these and upper shell bridges exist.
+
+ROUND 10 — CONCRETE HIT-SEED ALPHABET / REAL SUPPORT PRELEAN
+Combined source registration commit 5e5f81990f9d87e795899e15108e3c53eb6bb54e.
+No CI. Source proof candidates only; no !! yet.
+
+HitSeedPrelean:
+ BD_childHits_card — finite sigma of extending word and coprime pair
+   has exactly the prefix hit mass.
+ hitEquiv, chosenHit, hitPlan — actual finite alphabet, explicit selection.
+ BD_selected_hit, BD_selected_fiber_card — selected child accompanied by
+   a genuine hit; its seed fiber has exactly hit multiplicity.
+ BD_digit_agrees — growing compatible paths give one infinite ternary stream.
+ BD_real_mem_cantor, BD_wordOfDigits_path, BD_measurable_path,
+ BD_measurable_digits, BD_measurable_realValue, realLaw —
+   exact measurable map from independent product seeds to Cantor reals.
+ Positivity/occupancy of hit counts is supplied by the open arithmetic input.
+
+RealSupportPrelean:
+ BD_real_mem_selected_cylinder — actual path's real value lies in the chosen cylinder.
+ BD_selectedPair_bounds — selected true coprime numerator/denominator and shell.
+ BD_selectedPair_approx — the exact residual bounds the real approximation
+   error by (c+1)3^(-depth).
+ BD_selectedWitness_good, BD_selectedWitness_injective —
+   fine scales and disjoint shells give distinct witnesses in the literal
+   remote rationalWitnesses predicate.
+ BD_realValue_mem_approximationSet — every irrational support path with
+   these arithmetic scales belongs to ApproxReceiver.approximationSet(t).
+ Nonatomicity/removal of rationals still requires subsequent collision work.
+
+REMAINING FORMAL ASSEMBLY:
+  - Prove exact step recurrence of path masses using insertion of the new
+    coordinate into the prior finite rectangle; equality of prefix selection
+    counts then connects the product law to FlowPrelean.
+  - Weighted prefix collision recurrence, summability, bad-prefix removal,
+    Frostman interval/set bound and probability normalization.
+  - Upper unbounded witnesses -> dyadic hit shell, arithmetic remainder ->
+    geometric shell costs; intrinsic lower construction/Dirichlet t=2.
+  - Construct coherent schedule from arithmetic local occupancy, and assemble
+    conditional exact RemoteEndpoint using no extra analytical hypotheses.
+No full capstone CI submission has been made.
