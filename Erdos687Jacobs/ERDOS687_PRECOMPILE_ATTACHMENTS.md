@@ -566,3 +566,48 @@ This is the correct general coefficient bound. It may still grow with d and does
 If D is the full Boolean support of all squarefree products of the local primes, then the product factorization is exact and w_d*=mu(d), so |w_d*|=1. That special case is not the truncated level support used in the intended sieve.
 
 D97's exact interval discrepancy identity is unaffected. The preferred receiver remains the weighted sum of exact CRT product-set discrepancies; no coefficient-size closure is claimed.
+
+
+## 25. D98 — CRT product-set Fourier factorization
+
+Let l=product_{q∈Q}q be squarefree and let
+  R_l = {r mod l : r mod q ∈ R_q for every q∈Q},
+where R_q⊂Z/qZ are the translated forbidden residue sets. Then |R_l|=rho(l)=product_q nu_q.
+
+For any integer h, CRT and additive-character factorization give
+  sum_{r∈R_l} exp(2πi h r/l)
+   = product_{q|l} sum_{b∈R_q}
+       exp(2πi h c_q b/q),
+where c_q is the inverse of l/q modulo q (up to the fixed CRT convention). In particular the Fourier coefficient factors exactly into local sums.
+
+For the initial-segment discrepancy
+  Δ_l(R_l;s)=|R_l∩[0,s)| - s*rho(l)/l,
+Fourier inversion gives
+  Δ_l(R_l;s)
+   = (1/l) sum_{h=1}^{l-1}
+       (sum_{r∈R_l}exp(-2πihr/l))
+       (sum_{a=0}^{s-1}exp(2πiha/l)).
+This is exact. The h=0 term cancels the expected density.
+
+The local sets have the special form
+  R_q={a_q-kp mod q:k∈A}.
+For h≠0, each local Fourier factor is a phase times
+  sum_{k∈A} exp(-2πi h c_q p k/q).
+Since p is invertible modulo q, the frequency is nonzero modulo q. Thus D98 reduces the row-discrepancy problem to products of nontrivial additive Fourier coefficients of the same offset set A, evaluated at CRT-rescaled frequencies.
+
+Uniformly in arbitrary a_q, the phases disappear in absolute value. But for arbitrary A, the trivial bound for each local factor is |A|=r, and multiplying these bounds recovers rho(l). A saving requires a nontrivial aggregate bound over h for the product of Fourier coefficients of A, uniform in A and p. This is a genuine multiplicative/additive large-sieve problem, not supplied by the existing one-class interval count.
+
+D98 is an exact Fourier identity and a sharper formulation of the D97 WX discrepancy target. It does not assert a saving.
+
+## 26. Precompile mapping after D94–D98
+
+The exact reusable project-native operator layers are:
+- AttackOnCollatz.SieveCRT: interval residue counts and CRT row error for one residue.
+- AttackOnCollatz.SieveEnergy: divisor Möbius inversion, LCM energy diagonalization, explicit one-dimensional Selberg weights.
+- FrontierPrime.SW.SplitWeights.Gram/Inversion: exact Gram factorization and finite Möbius transform for a nontrivial local density model.
+
+D94 is the generic local-kernel diagonalization that the new receiver must implement. D97/D98 specify the row-error interface. D95 is the remaining error-aware optimization problem.
+
+The precompile target remains the isolated SieveCRT root. The SplitWeights donor is a second possible cache batch, but its dependency closure has not yet been reduced. No new import should be added to Erdos687Jacobs until cache identity is resolved.
+
+No native worker compilation, cache receipt, or serious proof attempt exists in this pass.
