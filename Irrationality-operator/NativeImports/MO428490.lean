@@ -174,6 +174,14 @@ retain compatible compiled artifacts on the native E cache.
 #check Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
 #check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
 
+/-! ## Fixed-field and quadratic-extension descent interfaces -/
+#check IntermediateField.isSimpleOrder_of_finrank_prime
+#check Subalgebra.isSimpleOrder_of_finrank_prime
+#check AlgHom.mem_equalizer
+#check Algebra.IsAlgebraic.algEquivEquivAlgHom
+#check FiniteField.frobeniusAlgEquivOfAlgebraic
+#check FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
 /-! ## Frobenius fixed-root descent through split polynomials -/
 #check Polynomial.splits_iff_card_roots
 #check Polynomial.Splits.mem_range_of_isRoot
