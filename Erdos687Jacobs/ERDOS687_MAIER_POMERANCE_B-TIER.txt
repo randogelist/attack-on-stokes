@@ -4809,3 +4809,86 @@ PRELEAN ROUND 54: D120 RANKIN-WEIGHTED EULER PRODUCT FOR TRUNCATED RESONANCE MAS
   Signal !!: exact truncated-modulus aggregate bound derived.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 55: D121 EXACT INVERSE-SINE-WEIGHTED CRT RESONANCE SUM
+
+  This round inserts D97's Parseval multiplier into D114's exact
+  resonance count. It is the first exact calculation that includes
+  the inverse-sine weight rather than only the unweighted h-sum.
+
+  For squarefree l=∏_{q|l}q and nonempty finite A of size r, D114 gives
+    R_h(A,l)=∏_{q|l,q∤h}E_q(A) * ∏_{q|l,q|h}r²,
+  where E_q(A)=Σ_{b mod q}|A∩(b+qZ)|².
+  The h=0 term is R_0=r^(2ω(l)).
+
+  LEMMA — PRIMITIVE COSECANT SQUARE SUM:
+    For every integer L>1,
+      Σ_{1≤t<L, gcd(t,L)=1} csc²(πt/L)
+        = (L²/3)∏_{q|L}(1-q^(-2)).
+    Proof: start with
+      Σ_{1≤t<L}csc²(πt/L)=(L²-1)/3.
+    Apply Möbius inversion to the condition gcd(t,L)=1:
+      Σ_{d|L} μ(L/d) * ((d²-1)/3).
+    Since L>1, Σ_{d|L}μ(L/d)=0, and
+      Σ_{d|L}μ(L/d)d²=L²∏_{q|L}(1-q^(-2)).
+    This proves the formula.
+
+  D121 — EXACT WEIGHTED RESONANCE IDENTITY:
+    Group nonzero h mod l by g=gcd(h,l), and put L=l/g.
+    Then L>1, h=g t with gcd(t,L)=1, and
+      R_h= r^(2ω(g))*∏_{q|L}E_q(A).
+    Applying the primitive cosecant identity gives
+      Σ_{1≤h<l} R_h(A,l)csc²(πh/l)
+       = (1/3) Σ_{g|l,g<l}
+          r^(2ω(g)) ∏_{q|l/g}E_q(A)
+                         * (l/g)²∏_{q|l/g}(1-q^(-2)).
+    Since l is squarefree, this factors exactly:
+      = (1/3) [
+          ∏_{q|l}(r²+(q²-1)E_q(A))
+          - r^(2ω(l))
+        ].
+    Therefore the D97-normalized contribution is
+      (1/l)Σ_{1≤h<l}R_h csc²(πh/l)
+       = [∏_{q|l}(r²+(q²-1)E_q(A))-r^(2ω(l))]/(3l).
+
+  INTERPRETATION:
+    This is exact, includes the singular low-frequency amplification,
+    and removes the need to estimate each h separately for the exact
+    zero-p-frequency assignments. It is not automatically small.
+    For q>diam(A), E_q(A)=r, so the normalized local factor in the
+    product is
+      (r²+(q²-1)r)/(q r²)
+       = 1/q + (q²-1)/(q r),
+    which is of order q/r, not small when q≫r.
+    Thus the inverse-sine multiplier can make the exact diagonal
+    resonance contribution large. D120's unweighted Rankin estimate
+    cannot be reused without incorporating this factor.
+
+  CONSEQUENCE / ROUTE CORRECTION:
+    A direct absolute-value bound on the inverse-sine-weighted
+    resonant mass is likely too expensive. The D97 prefix discrepancy
+    is centered; its Fourier coefficients have phase and signed
+    cancellation. Taking absolute values before combining the p-sum
+    discards that cancellation.
+    Therefore the next viable route must either:
+      (i) retain the signed h-sum and use prime-character cancellation
+          before absolute values; or
+      (ii) subtract the exact diagonal/resonant baseline and prove a
+          variance bound for the centered off-diagonal remainder.
+    Do not claim D121 closes D100. It gives an exact diagnostic and
+    identifies why the naive absolute Parseval route loses the budget.
+
+  CLASSIFICATION:
+    Primitive cosecant identity: AX.
+    D121 weighted resonance formula: AX exact.
+    Smallness of its product: false in general at the required scale;
+      no such claim.
+    Signed cancellation / centered off-diagonal control: WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact inverse-sine-weighted resonance identity and route
+    correction.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
