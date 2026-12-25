@@ -256,3 +256,32 @@ The current main reduction and small-exponent proof remain as indexed above.
 PR #322268 and PR #323056 are still open and unmerged at the latest search.
 No additional open solution PR was found.
 No native Leaner compile or transitive axiom audit was performed in this pass.
+
+
+11. STRONG-DIVISIBILITY STRUCTURE FOR THE TWO LUCAS FACTORS (ON PAPER)
+For fixed c in {3,4}, U_0=0, U_1=1, U_(n+2)=c U_(n+1)-U_n
+is the Lucas sequence U_n(P=c,Q=1), hence a strong divisibility sequence:
+  gcd(U_A(c), U_B(c)) = U_g(c), where g=gcd(A,B),
+with positive values for A,B>0.
+Since A-B=k, g divides k. Consequently U_g(c) divides U_k(c).
+The small values are:
+  c=3: U_2=3, U_4=21;
+  c=4: U_3=15, U_5=209=11*19.
+For p>31 prime, direct residue/order checks show:
+  gcd(N,U_k(c))=1 in every k>0 signed-base case.
+For bases ±2 this uses that p is not divisible by 3 and v_3(2^p+1)=1
+in the Wagstaff case; for c=4 it uses that p is not divisible by
+5 or 9, together with the multiplicative orders of 3 modulo 5, 11, 19.
+Thus for k>0:
+  gcd(N, U_A(c), U_B(c))=1 in the stronger sense
+  gcd(N, gcd(U_A(c),U_B(c)))=1.
+If N | U_A(c) U_B(c), each prime power q^e || N must be assigned
+entirely to exactly one of U_A or U_B. Equivalently there exist coprime
+positive factors N_A,N_B with N_A*N_B=N, N_A|U_A and N_B|U_B.
+This is a genuine structural reduction but does NOT imply N is prime:
+nontrivial coprime allocation remains possible and must be excluded.
+The k=0 case (a=-2, p≡3 mod4) has A=B and gives only N|U_A^2;
+the strong-divisibility separation does not apply. This branch requires
+a separate square-factor/valuation analysis.
+Status: on-paper classical Lucas-sequence identity and residue checks;
+no new Lean declaration or native CI evidence yet.
