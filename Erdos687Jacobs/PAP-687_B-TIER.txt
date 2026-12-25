@@ -4030,3 +4030,75 @@ Classification:
   classical fixed-character input; not a new Lean theorem.
 - D203 outer Type-II/ℓ² estimate: WX.
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D203 — Scope of the multiplicative large sieve
+
+Li_78's multiplicative large sieve averages over moduli and
+Dirichlet characters:
+  Σ_{q≤Q} q/φ(q) Σ_{χ mod q}^* |Σ_n a_nχ(n)|².
+It does NOT directly estimate the outer sum over prime products
+Q=q_1…q_k in D203 for one fixed character χ. Its direct role is
+to control the aggregate α_{d,b,h}(χ) character-packet norm
+across d and χ, once the coefficients are in the large-sieve
+normalization. The outer Q-sum requires a separate multilinear
+prime/Type-II estimate (or a proved conversion to a Vaughan
+bilinear form). The phrase "Li_78 handles Q" is withdrawn.
+
+## 95. D204 — Exact multilinear prime-factor form and Vaughan interface
+
+Fix k≤K and a dyadic block Q∼R for the product of k distinct
+primes q_i>z. The D200/D203 outer contribution can be written
+as the symmetric multilinear form
+  B_k(R)=
+    Σ_{\substack{q_1,…,q_k>z\ distinct\\R<Q=∏q_i≤2R}}
+       χ(Q)
+       Σ_m e_d(hm) W_{k,d,h}(m,Q)
+       F_{χ,Q}(I(m,Q)),
+where F_{χ,Q}(I)=Σ_{t∈I,(t,Q)=1}μ(t)χ(t), and W contains
+the exact endpoint/Fourier coefficient inherited from D201.
+The factor 1/k! is kept outside when summing ordered tuples.
+
+D202 supplies a uniform bound for F_{χ,Q}(I), but inserting it
+and taking absolute values over q_i is not enough. Instead
+the needed estimate is a multilinear operator norm:
+  |B_k(R)|
+    ≤ ||c_k||_{2,Q∼R} · ||T_{k,R}(W)||_{2,Q∼R},
+where c_k(Q) is the aggregated character/multiplicity
+coefficient and T_{k,R} is the endpoint-weight transform.
+For k=1 this is a prime-linear form; for k=2 it is a
+Type-II bilinear form over q_1,q_2; higher k≤K are bounded-depth
+multilinear forms.
+
+A Vaughan interface exists only if one can factor, on dyadic
+boxes q_i∼R_i,
+  W_{k,d,h}(m,q_1…q_k)
+    =Σ_{j≤J0} A_j(m,q_1…q_{k-1}) B_j(m,q_k)
+       + Error,
+with J0 and the coefficient norms controlled uniformly in
+d,h,b and the interval translation. Then one may fix the first
+k−1 prime variables and apply the existing two-variable
+Vaughan Type-II architecture to the last prime and the residual
+factor. No such finite-rank/separable approximation has been
+proved for the floor endpoints in J_e.
+
+D204 is an exact reindexing plus a sufficient operator-norm
+interface. It does not assert the separable factorization.
+
+## 96. Current active register
+
+- D202: residual coprimality-restricted Mertens interval bound,
+  uniform for Q with boundedly many prime factors >z.
+- D203: character-packet large sieve role corrected; it averages
+  d/χ packets, not the outer prime products Q.
+- D204: outer Q sum isolated as a bounded-depth multilinear
+  prime-factor operator. The missing transfer is a uniform
+  finite-rank/separable approximation of the endpoint weight,
+  or a direct multilinear Type-II estimate.
+
+The single primitive WX is now:
+  prove the outer bounded-depth multilinear prime-factor operator
+  bound in D204, uniformly in the adversarial CRT center, with
+  D202's residual saving and D192's character coefficient norm.
+
+Lean source delta: +0. No precompile or worker request.
