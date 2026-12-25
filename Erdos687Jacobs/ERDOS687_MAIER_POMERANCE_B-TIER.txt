@@ -5563,3 +5563,82 @@ PRELEAN ROUND 64: D130 EXACT LOCAL FACTORIZATION OF THE RAMANUJAN PRINCIPAL TERM
   Signal !!: exact factorization of the moving principal term.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 65: D131 GCD-STRATIFIED PRINCIPAL PREFIX AS AN INCOMPLETE RAMANUJAN SUM
+
+  D130 gave
+    P_h=∏_{q|l,q|h}ν_q *
+        ∏_{q|l,q∤h} m_q(A)e_q(-h*(l/q)^(-1)*a_q),
+  where m_q=(q-ν_q)/(q-1) if 0∈A mod q and
+        m_q=-ν_q/(q-1) otherwise.
+
+  Group h mod l by g=gcd(h,l), and put L=l/g. Then h=g t with
+  t∈(Z/LZ)^×. For q|g the local factor is ν_q. For q|L,
+    g*(l/q)^(-1) ≡ (L/q)^(-1) (mod q),
+  so the product of label phases is
+    e_L(-t A_L), where
+      A_L=Σ_{q|L}(L/q)*(L/q)^(-1 mod q)*a_q mod L
+  is the CRT residue with coordinates a_q.
+
+  The normalized prefix coefficient is
+    c_l(h,s)=l^(-1)Σ_{0≤n<s}e_l(hn)
+            =l^(-1)Σ_{0≤n<s}e_L(tn).
+  Hence summing over all h with gcd(h,l)=g gives the exact identity
+    Σ_{h mod l, gcd(h,l)=g} c_l(h,s)P_h
+      = [∏_{q|g}ν_q * ∏_{q|L}m_q]/l
+          * Σ_{0≤n<s} c_L(n-A_L),
+  where c_L is the classical Ramanujan sum.
+  The h=0 stratum g=l has L=1 and is treated separately; it is
+  the zero Fourier frequency and vanishes for the centered prefix
+  discrepancy.
+
+  Thus the entire D130 principal h-sum is a divisor sum of shifted
+  incomplete Ramanujan sums, with an explicit multiplicative
+  coefficient depending only on ν_q(A) and whether 0∈A mod q.
+  The arbitrary residue labels enter only through the CRT shift A_L.
+
+  EXACT FULL-PERIOD L1 NORM:
+    For squarefree L,
+      Σ_{n mod L}|c_L(n)|
+        =∏_{q|L}Σ_{a mod q}|c_q(a)|
+        =∏_{q|L}2(q-1)
+        =2^ω(L)φ(L).
+  Therefore any interval prefix of length s has the crude bound
+    |Σ_{0≤n<s}c_L(n-A_L)|
+      <= (floor(s/L)+1)*2^ω(L)φ(L).
+  Since s<l=gL, this is at most
+      (g+1)*2^ω(L)φ(L).
+  The exact incomplete sum is retained in D131; the full-period
+  estimate is only a fallback and may be too weak.
+
+  LARGE-PRIME LOCAL COEFFICIENT:
+    If q>K and A⊆[1,K], then 0∉A mod q and ν_q=r, so
+      m_q=-r/(q-1).
+    Thus every q|L with q>K contributes r/(q-1) in absolute value
+    to the principal coefficient. This supplies a product saving
+    over the large-prime coordinates, complementary to D122's
+    sparse zero-p-frequency condition.
+
+  NEXT TARGET:
+    Bound the divisor sum
+      Σ_{g|l,g<l} [∏_{q|g}ν_q * ∏_{q|l/g}|m_q|]/l
+        * |Σ_{n<s}c_{l/g}(n-A_{l/g})|
+    using the exact incomplete Ramanujan sums, rather than their
+    full-period L1 norm. The shifts A_L are arbitrary CRT residues,
+    so a uniform interval-prefix bound is needed. This is now a
+    purely finite Ramanujan-sum discrepancy problem before the
+    outer l,A,p sums.
+
+  CLASSIFICATION:
+    D131 exact gcd-stratified principal identity: AX.
+    Uniform incomplete Ramanujan prefix bound with the local
+      coefficients: WX.
+    Complete weighted D100 principal sum: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact principal h-sum reduced to shifted Ramanujan sums.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
