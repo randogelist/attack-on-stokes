@@ -6187,3 +6187,82 @@ Next:
 Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate, uniformly over
 adversarial centers and sparse selectors, below the D177 margin.
+
+
+## 197. D283 — Normalized incidence Gram bridge
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NormalizedIncidenceGram.lean
+Source blob:
+  659fddadbfc0af9c532f557d3dd3f8ff9460e76f
+Static source length: 87 lines.
+
+This separates the raw Ramanujan Gram from the Gram of centered
+prime-incidence columns. For raw c_d columns, D185 predicts
+  K_d^S ≈ (N/d) K_d.
+For the product of normalized centered columns c_d/d, the
+corresponding main term is
+  (N/d²) K_d.
+The module defines the normalized restricted Gram and the
+normalized full-box main, proves their exact decomposition, and
+records the 1/d scaling from the raw discrepancy.
+
+## 198. CORRECTION — D281 now carries both raw and normalized scales
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/RestrictedGramMainAdapter.lean
+Current source blob:
+  354b91c50843a973e5715d0efdb64c5a89403ab6
+Static source length: 65 lines.
+
+The raw D185 main is N/d times K_d, not N times K_d.
+The normalized D180 incidence-column main is N/d² times K_d.
+Both are now represented separately. The earlier D281 draft
+used N*K_d; that normalization was incorrect and has been
+replaced. The D271 generic adapter remains only a generic
+algebraic receiver and is not the critical normalization source.
+
+## 199. D284 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  89160efdac45410d796ce02e18dfb9452e30a5d6
+Static source length: 34 lines.
+
+Added:
+  Spine.PAP687.NormalizedIncidenceGram
+
+The prefix now exposes both the raw D185 decomposition and the
+normalized D180 incidence Gram scale.
+
+## 200. Updated prelean inventory
+
+New module:
+- NormalizedIncidenceGram.lean: 87 lines.
+Existing module source expansion:
+- RestrictedGramMainAdapter.lean: +22 lines.
+Prefix extension:
+- PreleanPrefix.lean: +1 line.
+
+Batch candidate Lean delta: +110 lines.
+Cumulative candidate Lean delta: +3,860 lines across 73
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The prefix has not been compiled.
+
+Next:
+1. Ensure P indexes distinct prime divisors, so the CRT product
+   modulus is squarefree and the coordinate model is valid.
+2. Attach the native CRT equivalence for those pairwise-coprime
+   prime moduli.
+3. Identify the actual D274 prime-pair packet with the normalized
+   c_p/p columns; then its p≠q pair uses d=pq and the N/d²
+   scale above.
+4. Prove the normalized rough Gram discrepancy operator norm
+   below the D177 strict threshold, uniformly in centers/signs.
+
+Active primitive WX remains one: the normalized rough-number
+CRT Gram discrepancy operator estimate below (1−H)√N.
