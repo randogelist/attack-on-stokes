@@ -730,3 +730,56 @@ Updated seven-file Lean source count:
 Baseline 526 lines; net +695 Lean lines.
 Since the preceding 1209-line snapshot, +12 lines: eight #check
 declarations and four explicit import lines. Proof-source delta is 0.
+
+
+## Quadratic Vieta root reconstruction donor — request #15
+
+Added the native polynomial theorem family:
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+
+Explicit import:
+  Mathlib.RingTheory.Polynomial.SmallDegreeVieta
+
+These are Vieta iff interfaces: for a quadratic with nonzero leading
+coefficient, the roots are exactly a prescribed pair iff their sum and
+product match the coefficient relations. This is a more direct route
+than generic root counting for the split discriminant branch. With
+s²=D=c²−4, the intended roots are (c+s)/2 and (c−s)/2; their sum is c
+and product is 1. The native Vieta theorem can then certify that the
+quadratic trace polynomial has exactly this pair of roots.
+
+The corresponding aroots theorem is relevant for comparing base-field
+roots with the chosen algebraic-closure trace unit. The explicit
+Frobenius-fixes-selected-root argument remains proof work.
+
+Immutable request #15:
+  mo428490-native-precompile-e04-20261225-15
+  source commit 4cc3c38faab644512c791eb3b78bc1fceccdb4ac
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-15.json
+  publication acknowledgement 9dd02374e15e77ec8489d59328e8e5aae3a1f29b
+  request read-back SHA bf231c421dce33dea284e658a45c0bda09aa5437
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no proof candidate is imported.
+
+Updated eight-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 40
+  NativeImports 200
+  total 1268
+Baseline 526 lines; net +742 Lean lines.
+Since the preceding 1261-line snapshot, +7 lines: one explicit import,
+four #check declarations, and two section/spacing lines. No proof-source
+lines were added in this batch.
