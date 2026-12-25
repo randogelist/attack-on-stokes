@@ -2601,11 +2601,14 @@ removed without reentry. This latter search is the relevant condition
 for compressed variable carrier fibers; still only finite, and
 must verify actual hole deadlines and geometry. No B01 closure.
 
-AXIS-DEPENDENT EMPTY-INTERSECTION SPECTRA (10:38 CET)
+AXIS-DEPENDENT EMPTY-INTERSECTION SPECTRA (10:38 CET) — NATIVE PASS
 AxisSpectrumFamily.lean +188 Lean lines, registered source
 e400a020a543c1f8f2518088efcc08e0691ce35c.
 CI R1 https://github.com/randogelist/test/actions/runs/51764249949
-Native audit pending. Exact computational witness replay:
+R2 source 9ef69b8d99439ca48d2b9a568d21ad6be06c5ab3 native PASS,
+4021 jobs, exit 0; five audits only the three standard axioms.
+https://github.com/randogelist/test/actions/runs/51764563639/job/160027442563
+Exact computational witness replay:
 experiments/axis_spectrum_family_certificate.js.
 91 common six-site trade spectra for A,A'; found six spectra
 pairwise axis-compatible with empty total intersection. Axis w=245
