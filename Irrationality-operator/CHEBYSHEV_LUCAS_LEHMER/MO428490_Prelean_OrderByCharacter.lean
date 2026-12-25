@@ -27,11 +27,15 @@ theorem traceUnit_order_legendre_cases
   rcases discriminant_legendre_cases (q := q) a hD with hplus | hminus
   · left
     refine ⟨hplus, ?_⟩
-    apply traceUnit_order_dvd_card_sub_one_of_isSquare
-    exact (discriminant_legendre_eq_one_iff_isSquare (q := q) a hD).mp hplus
+    simpa only [ZMod.card] using
+      (traceUnit_order_dvd_card_sub_one_of_isSquare
+        (c := (a : ZMod q))
+        ((discriminant_legendre_eq_one_iff_isSquare (q := q) a hD).mp hplus))
   · right
     refine ⟨hminus, ?_⟩
-    apply traceUnit_order_dvd_card_add_one_of_nonsquare
-    exact (discriminant_legendre_eq_neg_one_iff_not_isSquare (q := q) a).mp hminus
+    simpa only [ZMod.card] using
+      (traceUnit_order_dvd_card_add_one_of_nonsquare
+        (c := (a : ZMod q))
+        ((discriminant_legendre_eq_neg_one_iff_not_isSquare (q := q) a).mp hminus))
 
 end OMA.MO428490_Prelean_OrderByCharacter
