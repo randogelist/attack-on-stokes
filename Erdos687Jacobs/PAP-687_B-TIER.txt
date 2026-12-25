@@ -5346,3 +5346,146 @@ Next reduction:
 Active primitive WX remains one: prove the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate, with residue
 collisions handled and the adversarial-center supremum preserved.
+
+
+## 153. D249 — Native conjugation/inversion adapter simplified
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/NativeDirichletPacket.lean
+Source blob:
+  b9e4de7ed850a2a2805195e4c9236c63339e9874
+
+The previous explicit CharacterStarCompatible hypothesis has
+been removed. The proof now follows the exact existing donor
+pattern using:
+  MulChar.star_apply'
+  MulChar.inv_apply_eq_inv'
+  DirichletCharacter.sum_char_inv_mul_char_eq
+
+This is a genuine source-level reduction: the conjugation/
+inversion compatibility is supplied by the native multiplicative
+character API rather than a project-local hypothesis. Compilation
+and kernel verification remain outstanding.
+
+## 154. D250 — Character collision aggregation interface
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CharacterCollisionAggregation.lean
+Source blob:
+  b7376611697645ad748a4125d95219abe5537614
+Static source length: 50 lines.
+
+Defines residue fibers, aggregate coefficients, and an explicit
+collision-aggregation certificate. It makes the condition needed
+to apply injective-residue Parseval visible. The fiber-reindexing
+identity is still an explicit certificate field; it is not
+silently assumed for arbitrary residue maps.
+
+## 155. D251 — CRT product packet model
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTProductPacket.lean
+Source blob:
+  256b36ddd5f1669eefd3470dd8f140e95d501b5c
+Static source length: 38 lines.
+
+Defines dependent local residue coordinates and a local packet
+model. It supplies coordinate extensionality, not yet the
+Chinese-remainder ring equivalence or factorization of the
+global PAP character.
+
+## 156. D252 — Rank-truncation pairing receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RankTruncationPairing.lean
+Source blob:
+  223b3cffb10807a6b73e4b0078a1cb941ca7a974
+Static source length: 35 lines.
+
+The incomplete index-reindexing attempt was removed. The module
+now accepts an exact KernelDecomposition certificate and
+transfers it to the generic bilinear pairing identity. It is a
+receiver, not a proof that the PAP kernel has finite rank.
+
+## 157. D253 — Collision-aware native character Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CollisionParseval.lean
+Source blob:
+  c7689f0224d36a4d573c9d7d7cf9edddfbf1a3c5
+Static source length: 91 lines.
+
+This is the key new reduction. It removes the injectivity
+assumption from the character Gram by retaining the exact
+off-diagonal collision condition:
+  Σ_χ star(χ(e_i)) χ(e_j)
+    = φ(q) if e_i=e_j, else 0.
+The resulting complex Parseval identity retains all pairs
+(i,j) whose residues collide. This is the correct formula for
+PAP packets before any fiber aggregation.
+
+## 158. D254 — Collision-aware real Parseval
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CollisionParsevalReal.lean
+Source blob:
+  1dc6d6f850a29356317f04ae4548068806642103
+Static source length: 28 lines.
+
+Converts the complex collision Gram to a real norm identity,
+preserving the off-diagonal fiber terms.
+
+## 159. D255 — Parseval after fiber aggregation
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CollisionAggregatedParseval.lean
+Source blob:
+  0f729a0dcd5ff6dacaf292506c5c35cd59133299
+Static source length: 46 lines.
+
+Once the exact fiber-aggregation certificate is supplied, the
+quotient packet is indexed by distinct residue classes and the
+native injective-residue Parseval theorem applies. This gives
+two compatible routes:
+- direct collision Gram (D253-D254);
+- aggregate fibers, then use ordinary Parseval (D250/D255).
+
+The direct collision formula is preferable until the fiber
+identity is separately proved.
+
+## 160. Three-round prelean inventory
+
+New modules since D248:
+- CharacterCollisionAggregation.lean: 50 lines.
+- CRTProductPacket.lean: 38 lines.
+- RankTruncationPairing.lean: 35 lines.
+- CollisionParseval.lean: 91 lines.
+- CollisionAggregatedParseval.lean: 46 lines.
+- CollisionParsevalReal.lean: 28 lines.
+
+Batch candidate Lean delta: +288 lines.
+Cumulative candidate Lean delta: +2,626 lines across 47
+isolated modules.
+Verified Lean delta: +0.
+
+NativeDirichletPacket.lean was simplified but is not counted as
+new lines. No module imported into main.lean. No local
+Lean/Lake/kernel execution. No native worker request. No serious
+attempt running.
+
+Next reduction:
+1. Use D253 directly for the actual PAP e↦e mod d packet; do not
+   assume injectivity.
+2. Identify the residue-fiber Gram and compare its exact
+   off-diagonal terms with the local Ramanujan Gram D223/D239.
+3. Only aggregate fibers if the D250 certificate is proved.
+4. Tensorize the collision Gram over squarefree CRT factors.
+5. Apply D245/D246 only after the residue collision structure
+   has been resolved.
+6. Feed the resulting coefficient norm into D204's multilinear
+   endpoint-kernel estimate and D219's final margin.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate, now with the
+collision-aware character Gram explicitly available as an AX
+finite identity candidate.
