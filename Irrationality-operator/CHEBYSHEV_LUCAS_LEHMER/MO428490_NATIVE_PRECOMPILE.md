@@ -290,3 +290,46 @@ Immutable request:
 
 Request read-back and execution state are recorded separately. This
 remains PRECOMPILE_ONLY; it does not compile candidate proof files.
+
+
+## Prime-power / valuation donor expansion — request #06
+
+Expanded NativeImports/MO428490.lean with the native factorization and
+valuation interfaces needed for exact q^e allocation:
+  Nat.factorization_gcd
+  Nat.factorization_mul
+  Nat.factorization_pow
+  Nat.factorization_prime_le_iff_dvd
+  Nat.prod_factorization_pow_eq_self
+  padicValNat_dvd_iff_le
+  padicValNat.mul
+  padicValNat.prime_pow
+  padicValNat.div_pow
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.minFac_prime
+  Nat.minFac_dvd
+  Nat.minFac_le_of_dvd
+
+These operators allow us to express N|U_A*U_B prime-by-prime, compare
+the exact exponents v_q(N), v_q(U_A), v_q(U_B), and select a least
+prime divisor for composite-exclusion arguments. They do not themselves
+prove that the Lucas factors are coprime or exclude composite N.
+
+Static source inspection also corrected the two Lucas-Lehmer declarations
+to their actual root namespace:
+  lucas_lehmer_sufficiency
+  lucas_lehmer_necessity
+rather than the incorrect LucasLehmer-qualified names.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-06
+  source commit 8a3e2f7d442ec013f40455817a89de209a37063f
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication acknowledgement 98226e6f1f0f2475fda2510ad750072e5b467d29
+  request read-back SHA f5e10222ed270ceb35e63f0142797ffbcc89f15e
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no candidate proof file is included.
