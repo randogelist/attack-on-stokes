@@ -19,7 +19,7 @@ Literature provenance:
   Supplies related Lucas sequence and pseudoprime theory, not the
   exact four MO-428490 implications.
 * J. Brillhart, D. H. Lehmer, J. L. Selfridge,
-  "New Primality Criteria and Factorizations of 2^m +/- 1",
+  "New Primality Criteria and Factorizations of 2^m plus or minus 1",
   Mathematics of Computation 29 (1975), 620-647:
   https://doi.org/10.1090/S0025-5718-1975-0384673-1
   Supplies alternative unconditional N-1/N+1 primality criteria;
