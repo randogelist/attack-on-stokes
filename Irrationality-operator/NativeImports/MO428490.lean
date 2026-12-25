@@ -3,6 +3,7 @@ import Mathlib.NumberTheory.LucasLehmer
 import Mathlib.NumberTheory.LucasPrimality
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Finite.Extension
+import Mathlib.FieldTheory.Fixed
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.Splits
@@ -173,6 +174,16 @@ retain compatible compiled artifacts on the native E cache.
 #check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
 #check Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
 #check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+
+/-! ## Fixed-point field and Galois action interfaces -/
+#check FixedPoints.subfield
+#check FixedPoints.finrank_eq_card
+#check FixedPoints.finrank_le_card
+#check FixedPoints.toAlgAut_bijective
+#check FixedPoints.toAlgAutMulEquiv
+#check FixedPoints.toAlgAut_surjective
+#check FixedPoints.minpoly_eq_minpoly
+#check FixedPoints.minpoly.irreducible
 
 /-! ## Fixed-field and quadratic-extension descent interfaces -/
 #check IntermediateField.isSimpleOrder_of_finrank_prime
