@@ -1977,3 +1977,38 @@ carrier against the same L. Delta +273 Lean lines, total 3668
 NDS Lean lines plus prior four-line donor repair. No B01 existence
 or full literature-only closure. Next D03 exact loss and common core;
 then genuinely spectrum-changing (not fixed periodic cosets) moves.
+
+SWITCH LOSS R2 NATIVE PASS (09:12 CET)
+Source e31aab55e9fd69bfdfefeca215b297c4d01378e7.
+https://github.com/randogelist/test/actions/runs/51753094603/job/159990404176
+4009 jobs, actual compiler exit0; six clean standard-axiom audits.
++178 Lean lines (3846 NDS source plus four-line donor repair).
+NDS_switchCommon_left/right: exact integer common-core refinement.
+NDS_switch_common_card_budget:
+ k^d |A0| <= |C| + #{b:A_b!=A0}|A0|,
+ C={(ka+b): a in A0 intersect A_b}.
+NDS_switch_mass_eq: with equal fiber cardinality, gridMass(kq,A')
+ equals gridMass(q,A0).
+NDS_switch_cost: both B01 cost inequalities with actual switchLoss
+ = #{changed fibers} * |A0| /(kq)^d. No other loss hypothesis.
+NDS_switch_local_hole: a notin A_b implies every cell of A' is apart
+ from ka+b, which is an integer subcell of a. Only a ONE-STEP hole.
+D03 native-closed, D06 persistent nonperiodic spectrum-changing
+moves still open. No literature-only closure.
+
+EXACT FINITE SPECTRUM SCREEN (09:11 CET)
+Source 50415bcb509bf3dd8f5148f84fcf4f6de73cb5a1,
+experiments/spectral_switch_screen.js. Reproducible integer arithmetic
+on the Matolcsi Z_3^4 seed and its q=6 switch (k=2), one translated
+fiber and 15 original fibers. Tested all 80 nonzero translations and
+all outside frequency candidates for each. All new carriers are
+spectral with the given 96 frequencies. Every outsider conflicts with
+at least 16 original frequencies (minimum attained in 6 cases).
+No single-frequency replacement; replacing only 16 cannot be
+concluded impossible without further analysis of joint conflicts.
+Also enumerated 12 size-six spectra containing 0 at q=3; including
+translations, no alternative that can split a single parity axis
+against the chosen base spectrum while preserving every mixed
+frequency zero. These are finite screens, not general obstructions.
+Next: a genuinely frequency-changing construction or finite-prefix
+compactness with a nontrivial all-depth extension guarantee.
