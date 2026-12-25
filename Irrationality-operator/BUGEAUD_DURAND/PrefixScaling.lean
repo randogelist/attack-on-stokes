@@ -11,6 +11,9 @@ open BugeaudDurand.Prefix BugeaudDurand.PrefixCardinality BugeaudDurand.PrefixPr
 open BugeaudDurand.UpperShell BugeaudDurand.EarlyEnvelope BugeaudDurand.WeightedFlow
 open BugeaudDurand.EarlyEnvelope
 
+open OMA.S_bugeaud_durand_cantor_irrationality_exponents
+open BugeaudDurand.IntrinsicMeasure BugeaudDurand.Boundary
+
 noncomputable section
 
 /-- Zero-mode mass falls by one factor of two per extra digit. -/
