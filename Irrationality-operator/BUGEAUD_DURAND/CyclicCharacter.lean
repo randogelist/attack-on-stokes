@@ -70,7 +70,8 @@ theorem BD_character_delta {K : Type*} [Field K] {M : ℕ}
     (hr : r < M) (hs : s < M) :
     (∑ l ∈ Finset.range M, Z.z^(l*phase M r s)) =
       if r=s then (M:K) else 0 := by
-  rw [BD_character_orthogonal Z _ (Nat.mod_lt _ hM),BD_phase_zero hM hr hs]
+  have hphase : phase M r s < M := Nat.mod_lt _ hM
+  rw [BD_character_orthogonal Z (phase M r s) hphase,BD_phase_zero hM hr hs]
 
 /-- Window reconstruction without division: M times the exact
 indicator equals the cyclic double character sum. -/
