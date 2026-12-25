@@ -1458,3 +1458,112 @@ Still open: A03 uniform spectral separation/translation to 0;
 A04 separated frequency weak compactness; A05-A06 Tonelli and smooth
 test uniqueness transport; B01 existence of the nonmonotone
 arithmetic tower. No red signal.
+
+CROSS-BRANCH ANALYTICAL IDENTITY HARVEST (08:26 CET)
+Inspected sources pinned at 2edbe0580e48ea2ee59a147e013709060375a31f.
+The following are exact source declarations/patterns from the project;
+fresh target-native compilation is not asserted for these attachments.
+
+A03 — FDSN / AHVRPNT phase rigidity and Haar normalization
+MethbokeAddon.FDSN.norm_phase_sub_one_le:
+  |exp(i θ)-1| <= |θ|
+MethbokeAddon.FDSN.norm_phase_mul_sub_le:
+  |exp(i θ) z-z| <= |θ| |z|.
+Source LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/
+ Material/MethbokeAddon/FDSN/Phase.lean.
+AHVRPNT TruncatedPerronKernel.lean uses the same bound in Perron
+kernel estimates. Applying to theta=-2π<t,x> and integration over A
+gives
+  |F_A(t)-M| <= 2π*d*R ||t||_infty M
+when ||x||_infty<=R on A. At spectral differences F_A(a-b)=0,
+so ||a-b||_infty >= 1/(2π*d*R). Actual Gram-to-Fourier identification
+already available via target-native NDS_Lp_gram and NDS_character_pair
+in DLAttachment; no new orthogonality premise needed.
+EulerLpTranslation.translation_ae, translation_add, translation_norm_le
+from LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/
+ Euler/LpTranslation.lean, and the QNSEDCompactness Haar pullback
+pattern supply invariant frequency shifts via
+ measurePreserving_add_right volume and phase modulation.
+For GL_tiles, translating Lambda by -lambda0 amounts to translating
+the variable x by lambda0, so a.e. tiling and spectralPair persist
+using CX_GL_spectral; no direct Lp modulation proof necessary.
+
+A04 — COUNTABLE COMPACT EXTRACTION / FRONTDOOR-STYLE BOOLEAN WINDOWS
+SingularClosure.compact_subsequence_of_countable_nhds and
+SingularClosure.countable_compact_family_subsequence are generic,
+not NSE-specific. Source:
+ PriorityBase/CanonicalIdentities/Native/SingularClosure/
+ CountableCompactExtraction.lean.
+They select one strictly increasing subsequence making every
+coordinate of a countable compact family converge.
+SingularClosure.AX6_CANONICAL_GALERKIN_H0_UNIFORM_SUBSEQUENCE
+and D1Transfer.PlanarLimit.expanding_square_test_subsequence use
+this with bounded continuous windows and Arzela-Ascoli.
+NEW SIMPLER ATTACHMENT: use compact Boolean coordinate space instead
+of function-space Arzela–Ascoli on distance functions.
+Index half-open dyadic cubes C_{k,z} (k>=0,z∈Z^d) in R^d of side 2^-k.
+For spectra Lambda_n define
+  b_n(k,z) = 1{Lambda_n ∩ C_{k,z} nonempty}.
+CountableCompactExtraction with E_i=Bool and K_i=univ produces a
+single subsequence phi on which each b_n(k,z) is eventually constant.
+This is the FRONTDOOR finite-window coding architecture; no coding
+probability law required. Define L as the set of cluster points of
+points in Lambda_{phi(n)} with n->infinity, i.e.
+ intersection_N closure(union_{n>=N} Lambda_{phi(n)}).
+If every Lambda_n contains 0 then L contains 0.
+Fix epsilon>0,R>0 and a dyadic mesh with sup-norm diameter <epsilon/3.
+Only finitely many cells meet B_(R+1). All their occupancy bits
+stabilize at a common stage.
+For a in Lambda_{phi(n)}∩B_R at a late stage, its occupied cell has
+stable bit 1. Choose one representative in this cell at every
+subsequent stage; compact closure yields a cluster point b in L
+within mesh diameter of a. For b in L∩B_R, by definition choose
+a late representative within min(epsilon/3,1/2) of b. Its cell has
+stable bit 1, so it has a representative in every late Lambda_{phi(n)}
+at distance <epsilon from b. Thus the literal GL_weak condition
+follows. For distinct a,b∈L, choose late approximants simultaneously;
+uniform delta separation survives their limit. This gives
+NDS_GL_separated_weak_subseq without proving all distance-function
+compatibility or invoking a new compactness axiom.
+Native adapters still needed: dyadic floor index, finite active
+cells, and translation of Boolean convergence to eventual equality.
+This is the preferred A04 route.
+
+A05 — FRONTIER_PRIME translated-sum interchange
+FrontierPrime.Expanded.cube_integral:
+  integral_R^d f(x) dx =
+    integral_(0,1]^d sum_{n∈Z^d} f(x+n) dx.
+Source FRONTIER_PRIME/FRONTIER_PRIME/Euler/CubeIntegral.lean.
+FrontierPrime.Expanded.integral_of_positive_sums (private source
+lemma, recreate if needed) in Euler/IdealCylinder.lean:
+ integral sum_i f_i = sum_i integral f_i for nonnegative integrable
+ family with finite integral sum.
+QQRH/GRH/src/Lib/Adelic/QuotientMeasure/CocompactIntegrable.lean
+uses lintegral_tsum and integral_tsum; port-base/OddZeta/Analytic/
+IntegralRepAux.lean gives explicit finite nonnegative integral
+majorant from lintegral_tsum. These are pattern donors for exact
+nonnegative Tonelli on countable arbitrary Lambda, not an assumption
+that spectral frequencies form a lattice.
+Pair with D1 Haar shift to derive
+ integral phi(x) sum_lambda f(x-lambda)
+   = integral f(x) sum_lambda phi(x+lambda).
+
+A06 — MEASUREMAN / FOURIERMAN distributional uniqueness
+Measureman.isClosed_bounded_L2_observation in
+ PriorityBase/Compatibility/DeterministicSupply/
+ MeasuremanEuclideanWeakBounds.lean uses weak compactness and
+ ae_eq_of_integral_contDiff_smul_eq for actual real Lebesgue tests.
+FouriermanWholeSpace and D1 FourierMomentBounds use same lemma
+to identify pointwise with L2-Fourier representatives.
+Native EuclideanPlancherel already used and certified that same
+uniqueness lemma on the forward Fourier transform.
+Apply to T=sum_lambda f(x-lambda) and constant 1, after local
+integrability from finite packing, with arbitrary C∞ compact tests.
+Then T=1 a.e.; CX_GL_spectral gives the actual public L² spectrum.
+Need no new test-separation CX.
+
+PRIORITY: A03 phase bound (short), A04 Boolean-window compactness
+(more structural than distance functions), A05 nonnegative translated
+sum, A06 uniqueness. A01-A02 already native PASS. These donor
+attachments are not yet a full literature-only endpoint.
+Delta Lean lines +0 for this source-inference round.
