@@ -562,3 +562,15 @@ This closes only the character-to-square classification wrapper.
 The separate quadratic formula, polynomial splitting/irreducibility,
 and Frobenius action on the chosen root remain open. No WX is discharged.
 Source candidate is uncompiled and unaudited.
+
+
+## Legendre wrapper signature correction
+
+The +1 branch now explicitly constructs the nonzero residue hypothesis
+required by the native legendreSym.eq_one_iff theorem before invoking
+it. This repairs a source-level omission in the earlier candidate.
+The wrapper remains uncompiled; the correction is not a Lean PASS.
+
+The Vieta root-pair operators are already included in the donor precompile
+module and were submitted under request #15. The Legendre proof-source
+edit does not change the precompile target.
