@@ -886,3 +886,50 @@ verification. D111 is admission-free at source level, not yet Lean PASS.
 This does not close the separate D90 D95/D100 arithmetic endpoint.
 
 Lean source delta: +79 lines (98 -> 177).
+
+
+## 34. D112 generic variable-density Gram factorization
+
+For finite prime set Q, downward-closed D⊆P(Q), and 0<g_q<1:
+  K(d,e)=∏_{q∈d∪e}g_q
+factors exactly as
+  K(d,e)=Σ_{r⊆d∩e} h(r)g((d∪e)\r),
+  h(r)=∏_{q∈r}g_q(1-g_q).
+
+Thus
+  Q(w)=Σ_{r∈D}h(r)
+       (Σ_{d∈D,r⊆d}w_d g(d\r))².
+Möbius inversion gives the normalized optimizer
+  Q(w)≥1/G,
+  G=Σ_{r∈D}∏_{q∈r}g_q/(1-g_q),
+with equality at x_r=μ(r)g(r)/(h(r)G).
+
+This is the generic D94 finite-dimensional optimizer. It specializes
+to the compiled SplitWeights donor at g_q=1/(q-1), and to the Erdős
+offset incidence profile g_q=ν_q(A)/q when 1≤ν_q(A)<q. Full local
+density ν_q=q is handled as an empty-fiber branch.
+
+Limitation: D112 closes only the Gram optimization. D97/D98 weighted
+row discrepancy and D100 prime-remainder averaging remain open.
+
+## 35. D90 source nomenclature and survivor-set correction
+
+The Lean source formerly named D90Attempt was a finite first-moment
+union-bound receiver, not the B-Tier D90 fixed-window high-moment
+receiver. It has been renamed internally to D90UnionBound* to avoid
+conflating these distinct proof routes.
+
+Its initial survivor family is now defined exactly as the interval
+[1,B(x)] sifted only by the assigned small-prime classes p≤z(x).
+It is no longer an arbitrary input family capable of encoding
+large-prime avoidance. Bound/cutoff/growth parameters remain inputs
+and still require construction. One admitted first-moment occupancy
+budget remains. The previous non-Prop theorem declarations were
+changed to defs.
+
+No compilation or kernel check was performed for this source update.
+The serious D90 attempt run 51717031105 previously failed with exit 1;
+it is not currently running and has no proof-pass status.
+
+Lean source delta: +1 line (114→115).
+No package-root import change.
