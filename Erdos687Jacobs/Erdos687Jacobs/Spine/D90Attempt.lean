@@ -1,5 +1,8 @@
 import Erdos687Jacobs.Spine.ConditionalClosure
 
+open Filter
+open scoped Asymptotics
+
 namespace Erdos687Jacobs.Spine
 
 /-- Remaining large primes after the initial small-prime sieve. -/
@@ -27,7 +30,13 @@ theorem d90_exists_avoiding_large_primes
   have hsub : S ⊆ H := by
     intro n hnS
     by_contra hnH
-    exact hnone ⟨n, hnS, hnH⟩
+    have hAvoid : ∀ p ∈ P, n % p ≠ a p % p := by
+      intro p hp hEq
+      apply hnH
+      change n ∈ P.biUnion (fun p => d90ResidueHits S a p) at *
+      exact Finset.mem_biUnion.mpr
+        ⟨p, hp, Finset.mem_filter.mpr ⟨hnS, hEq⟩⟩
+    exact hnone ⟨n, hnS, hAvoid⟩
   exact (not_le_of_gt hlt) (Finset.card_le_card hsub)
 
 /-- Initial-sieve data, separated from the remaining large-prime
