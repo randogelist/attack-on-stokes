@@ -28,10 +28,10 @@ theorem native_index_front {L : Type*} [AddCommGroup L]
       W.relIndex D * (D ⊔ W').relIndex D' := by
   have ht : (D ⊓ W').relIndex D = W'.relIndex (D ⊔ W') := by
     rw [AddSubgroup.inf_relIndex_left, AddSubgroup.relIndex_sup_right]
-  have h1 := AddSubgroup.relIndex_mul_relIndex (le_inf hW hWW)
+  have h1 := AddSubgroup.relIndex_mul_relIndex W (D ⊓ W') D (le_inf hW hWW)
     (inf_le_left : D ⊓ W' ≤ D)
   rw [ht] at h1
-  have h2 := AddSubgroup.relIndex_mul_relIndex (le_sup_right : W' ≤ D ⊔ W')
+  have h2 := AddSubgroup.relIndex_mul_relIndex W' (D ⊔ W') D' (le_sup_right : W' ≤ D ⊔ W')
     (sup_le hD hW')
   refine ⟨?_, h2.symm, ?_⟩
   · rw [← h1, mul_comm]
