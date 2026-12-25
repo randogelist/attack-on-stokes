@@ -157,7 +157,7 @@ theorem lucasTraceU_zero_iff_order_dvd (n : ℕ) (c t : AlgebraicClosure K)
     (hdistinct : t ≠ t⁻¹) :
     lucasTraceU n c = 0 ↔ orderOf t ∣ 2*n := by
   rw [lucasTraceU_zero_iff_pow_eq_one n c t ht htrace hdistinct]
-  exact orderOf_dvd_iff_pow_eq_one
+  exact orderOf_dvd_iff_pow_eq_one.symm
 
 /-- Frobenius over a finite base field sends the trace unit to one
 of the two reciprocal roots. -/
