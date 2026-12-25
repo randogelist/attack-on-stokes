@@ -436,3 +436,34 @@ Classification: D133-D134 AX on paper for the principal mean;
 D135-D136 conditional AX estimates, insufficient scale. D95/D100
 remains WX. No Lean source change or worker submission.
 Lean source delta: +0.
+
+
+## Pre-Lean rounds 71–73 — D137/D138 and Batch J
+
+D137 combines all additive frequencies before multiplicative-character
+expansion. Define G(u) as the number of CRT offset tuples whose
+translated residue lies in the prefix interval. Its character
+expansion has principal coefficient E_u G(u), controlled by D133-D134,
+and exact nonprincipal coefficient energy
+  Σ_{χ≠χ0}|Cχ|²=Var_{u∈U_l}(G(u)).
+This preserves cancellation between additive frequencies before
+applying GRH.
+
+D138 writes E G² as an exact pair-incidence sum over CRT tuples.
+Pairs are stratified by g=gcd(k-k',l), with multiplicity
+  ∏_{q|g}ν_q(A)∏_{q|l/g}ν_q(A)(ν_q(A)-1).
+The reduced-residue difference orbit is explicit; the simultaneous
+absolute-position interval condition remains the open global kernel.
+
+Batch J extracts the project-native finite Dirichlet packet Parseval
+operator from
+sieg-und-heil/MasterPackage/ConditionalDirichletEnergy_uncompiled.lean.
+The isolated target is +Erdos687CharacterParseval:leanArts, worker E-01,
+request erdos687-character-parseval-precompile-e01-20261225-01.
+Source commit 9e73d78a7e555eebeaccfb1ca5da88d36d3cbb36; scheduler
+publication cd1ccf25e447849605649b05d162a3ce6033eea6.
+The request is publication-acknowledged only; no worker lifecycle
+state or compiler receipt claimed.
+
+Lean source delta: +98 lines (97-line Parseval module + 1 root).
+No main theorem spine change. D95/D100 remains WX.
