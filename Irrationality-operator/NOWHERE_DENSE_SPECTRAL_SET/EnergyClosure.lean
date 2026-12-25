@@ -1,6 +1,8 @@
 import NOWHERE_DENSE_SPECTRAL_SET.StageExtension
 import Mathlib.Analysis.InnerProductSpace.Orthonormal
-import Mathlib.Tactic.Nlinarith
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 
 /-! Conditional full spectral closure through a finite Gram-energy residual.
 The actual construction schedule and the test-energy exhaustion are
@@ -104,7 +106,7 @@ theorem NDS_normalized_orthonormal {d : ℕ} (S : FusionSchedule d) :
   by_cases hij : i = j
   · subst j
     rw [if_pos rfl, NDS_Lp_gram, NDS_gram_diagonal]
-    simp only [map_inv₀, isROrC_conj_ofReal, Complex.conj_ofReal]
+    simp only [map_inv₀, RCLike.conj_ofReal, Complex.conj_ofReal]
     have hsq : (Real.sqrt (volume.real S.limitSet) : ℂ)^2 =
         (volume.real S.limitSet : ℂ) := by
       rw [← Complex.ofReal_pow, Real.sq_sqrt hm.le]
