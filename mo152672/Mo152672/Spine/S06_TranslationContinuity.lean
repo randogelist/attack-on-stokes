@@ -28,11 +28,20 @@ theorem euclideanTranslationMap_continuous :
   exact continuous_snd.add continuous_fst
 
 /-- The Lp translation orbit, represented by composition with x ↦ x+a. -/
-def lpTranslate {p : ℝ≥0∞} [Fact (1 ≤ p)]
+noncomputable def lpTranslate {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (a : Euc d) (f : Lp ℝ p (volume : Measure (Euc d))) :
     Lp ℝ p (volume : Measure (Euc d)) :=
   Lp.compMeasurePreserving (euclideanTranslationMap a)
     (measurePreserving_add_right (volume : Measure (Euc d)) a) f
+
+/-- Translation by zero acts as the identity on Lp. -/
+theorem lpTranslate_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (f : Lp ℝ p (volume : Measure (Euc d))) :
+    lpTranslate (d := d) (0 : Euc d) f = f := by
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_compMeasurePreserving f
+    (measurePreserving_add_right (volume : Measure (Euc d)) (0 : Euc d))] with x hx
+  simpa [lpTranslate, euclideanTranslationMap] using hx
 
 /-- Finite-exponent Lp translations depend continuously on the translation vector. -/
 theorem lpTranslate_continuous {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -51,6 +60,6 @@ theorem lpTranslate_tendsto_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
     Filter.Tendsto (fun a : Euc d => lpTranslate (d := d) a f)
       (nhds 0) (nhds f) := by
   have h := (lpTranslate_continuous (d := d) hp f).continuousAt
-  simpa [lpTranslate, euclideanTranslationMap] using h
+  simpa only [lpTranslate_zero] using h
 
 end OMA.S_mo_152672.Spine
