@@ -574,3 +574,25 @@ The wrapper remains uncompiled; the correction is not a Lean PASS.
 The Vieta root-pair operators are already included in the donor precompile
 module and were submitted under request #15. The Legendre proof-source
 edit does not change the precompile target.
+
+
+## Split quadratic formula / Vieta root-pair candidate
+
+Created:
+  MO428490_Prelean_QuadraticFormula.lean
+
+Candidate endpoints:
+  reciprocal_quadratic_aroots_of_discriminant
+  reciprocal_quadratic_root_product
+
+For fields K⊂L with 2 invertible and s²=c²−4, this uses the native
+aroots Vieta iff theorem to identify the mapped roots as
+(c+s)/2 and (c−s)/2. Their sum is c and product is 1, giving the
+reciprocal pair. This supplies the explicit square-discriminant root
+construction. It does not yet identify the arbitrarily selected
+traceUnit with a particular root, nor does it prove the nonsplit
+Frobenius branch. Source is uncompiled and not BX.
+
+The required native Vieta operator was already attached in
+NativeImports.MO428490 and precompile request #15; no new precompile
+request was needed.
