@@ -140,7 +140,7 @@ theorem BD_truncation_infinite (z : Bits) (t : ℝ) (ht : 0 < t) (hTt : t < T)
   let x := maskedValue (freeMask B) z
   let F := (fun pq : ℤ × ℤ => (pq.1:ℝ)/(pq.2:ℝ)) '' rationalWitnesses x t
   by_contra hn
-  have hf : (rationalWitnesses x t).Finite := by simpa [Set.Infinite] using hn
+  have hf : (rationalWitnesses x t).Finite := Classical.byContradiction hn
   have hF : F.Finite := hf.image _
   have hx : x ∈ F := hF.isClosed.mem_of_tendsto (BD_truncRat_tendsto B z)
     (Filter.Eventually.of_forall fun j => by
