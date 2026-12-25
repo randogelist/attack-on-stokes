@@ -893,3 +893,15 @@ Since the preceding 1455-line snapshot, +152 lines:
   +87 nonsplit-Frobenius root descent and q+1 bridge
   +37 exact Legendre-indexed order wrapper
   +9 native split-polynomial donor lines.
+
+
+## Local order wrapper normalization
+
+MO428490_Prelean_OrderByCharacter.lean now rewrites the extension-field
+cardinality using ZMod.card, so the resulting order bounds are stated
+with the prime q itself. It also explicitly carries the odd-characteristic
+instance NeZero (2 : ZMod q), as required by the quadratic formula branch.
+
+Final tracked source count after this source normalization:
+  12 Lean files, 1611 lines total
+  baseline 526 lines; net +1085 Lean lines.
