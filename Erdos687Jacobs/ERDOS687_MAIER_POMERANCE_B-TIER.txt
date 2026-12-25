@@ -5,13 +5,10 @@ BRANCH: main
 
 GOAL
   FormalConjectures / Erdős 687:
-    For every epsilon > 0,
-      Y(x) = O(x * log(x)^(2 + epsilon)).
+    For every epsilon > 0, Y(x) = O(x * log(x)^(2 + epsilon)).
   Equivalent selected LeftToSolve parent:
-      exists C >= 0,
-        Y(x) = O(x * log(x)^2 * (log log x)^C).
-  The stronger child R1.H1.R1.H1 is:
-      Y(x) = O(x * log(x)^2).
+    exists C >= 0, Y(x) = O(x * log(x)^2 * (log log x)^C).
+  Stronger optional child: Y(x) = O(x * log(x)^2).
   Do not confuse the stronger child with the parent target.
 
 DEFINITIONS
@@ -19,35 +16,25 @@ DEFINITIONS
     exists a : Nat -> Nat,
       forall m in [1,y], exists p <= x, Prime p and m = a(p) [MOD p].
   Y(x) := sSup {y | IsCoveredByResidues(x,y)}.
-  Exact local Lean translation:
-    Erdos687Jacobs/Problem687.lean
+  Exact local Lean translation: Erdos687Jacobs/Problem687.lean
   Upstream source:
     google-deepmind/formal-conjectures,
     FormalConjectures/ErdosProblems/687.lean,
     commit 5f2098d5aa4410777edbbc2d49b5b8671eec7835.
 
 LOCAL LEAN ENDPOINTS
-  AX/BX candidate:
-    Spine.crtShift
-      Simultaneous CRT shift for one forbidden class per prime.
-    Spine.quadraticCoveringTransfer
-      Conditional finite covering survivor from JacobsthalQuadratic.
-    Problem687.Y
-      Exact local definition of Y.
-    LeftToSolve.R1_H1_R1
-      Lean 4.33 translation of selected reduction.
-    LeftToSolve.erdos687_transfer
-      Child O(x log^2 x) -> parent loglog^C estimate.
-    LeftToSolve.erdos687_maier_pomerance_of_parent
-      Parent loglog^C estimate -> all epsilon Maier-Pomerance target.
+  Spine.crtShift: simultaneous CRT shift for one forbidden class per prime.
+  Spine.quadraticCoveringTransfer: conditional finite covering survivor.
+  Problem687.Y: exact local definition of Y.
+  LeftToSolve.R1_H1_R1: Lean 4.33 translation of selected reduction.
+  LeftToSolve.erdos687_transfer:
+    child O(x log^2 x) -> parent loglog^C estimate.
+  LeftToSolve.erdos687_maier_pomerance_of_parent:
+    parent loglog^C estimate -> all-epsilon Maier-Pomerance target.
   Native evidence:
-    Quadratic transfer and exact LeftToSolve attachment compiled on Leaner-01.
-    Last successful exact attachment run:
-      https://github.com/randogelist/test/actions/runs/51697076549
-    Direct parent-reduction request submitted:
-      erdos687-maier-pomerance-parent-direct-e01-20261225-01
-      source commit 1c0277c023c5959bd494dba7ba15f14c831805e8
-    Its latest worker state was in progress; compiler result not confirmed.
+    Exact attachment run 51697076549: PASS.
+    Direct parent-reduction run 51697427400: PASS.
+    No proof of the parent estimate itself.
 
 KNOWN EXTERNAL RESULTS (NOT NEW PROOFS BY THIS PROJECT)
   1. OpenAI Jacobsthal quadratic/loglog result:
@@ -56,40 +43,142 @@ KNOWN EXTERNAL RESULTS (NOT NEW PROOFS BY THIS PROJECT)
        Y(x) << x^2 / ((log x)^2 (log log x)^2).
      This gives Y=o(x^2), not the Maier-Pomerance target.
 
-  2. Banthia, 2026-12-04, "A logarithmic gain for unrestricted prime coverings":
+  2. Banthia, 2026-12-04:
        Y(x) << x^2 / (log x)^(2+1/8),
        h(k) << k^2 / (log k)^(1/8).
      The argument extends a sieve cutoff z to z(log z)^(1/16), bounding losses from each added prime by a progression estimate.
+     Source: anotb/erdos-687-log-gain, commit d0c4bd3162ce3b8aa5e4d824d7d0b727bc404bfd.
      Lean proof is published for Lean 4.34.1 / 4.35.0-rc2 ports.
-     Source:
-       anotb/erdos-687-log-gain,
-       commit d0c4bd3162ce3b8aa5e4d824d7d0b727bc404bfd.
 
-  3. Yoon, 2026-12-19, "Arbitrary logarithmic savings for prime coverings and Jacobsthal's function":
+  3. Yoon, 2026-12-19, arbitrary logarithmic savings:
        For every fixed A>0:
          Y(x) <<_A x^2/(log x)^A,
          h(k) <<_A k^2/(log k)^A.
-       Also a uniform survivor-count theorem for fixed A>=2.
-     Lean source:
-       hoonseokyoon/prime-coverings,
-       commit 64ffca6ec48c1d1fcd868c5b9e7824c9844cb5e7.
-       Statements:
-         AllLogPowers.logarithmic_powers
-         AllLogPowers.many_survivors
-       This repository uses Lean 4.35.0-rc2 and Mathlib 065356...; it is not directly import-compatible with our Lean 4.33.0 package.
+       Uniform survivor theorem for fixed A>=2:
+         survivors >= c * N * V0(z) / B(z)^2,
+         N = floor(z^2 / (log z)^A),
+         w(z) = log z/(loglog z)^2,
+         B(z) = log z/log(w(z)).
+     Source: hoonseokyoon/prime-coverings, commit 64ffca6ec48c1d1fcd868c5b9e7824c9844cb5e7.
+     Statements: AllLogPowers.logarithmic_powers and AllLogPowers.many_survivors.
+     Uses Lean 4.35.0-rc2 and Mathlib 4.35; not directly import-compatible with our Lean 4.33 package.
+     Caution: many_survivors is a LOWER bound on survivors, not an upper bound on the number hit by a later prime class.
 
-  4. Banthia, 2026-12-21, "Prime coverings and the number of survivors", v0.3.0:
-       Uniformly for arbitrary sets of at most k primes, the survivor count is
-         W_m >> m (log log m)^2/(log m)^2
-       when
-         m >= k^2 exp(-c(log log k)^2).
-       Consequence recorded in research notes:
-         Y(x), h(k) << x^2 exp(-b(log log x)^2)
-       (with the corresponding k-version).
+  4. Banthia, 2026-12-21, arbitrary-prime survivor count, v0.3.0:
+       W_m >> m (log log m)^2/(log m)^2
+     when m >= k^2 exp(-c(loglog k)^2), uniformly for arbitrary sets of at most k primes.
+     Research-note consequence:
+       Y(x), h(k) << x^2 exp(-b(loglog x)^2).
      This is x^(2-o(1)) scale, not x(log x)^2.
+     Sources: anotb/erdos-687-log-gain README v0.3.0 and anotb/discovery-notes mathematics-and-sat/erdos-687.md.
+
+NATIVE SOURCE CROSS-INFERENCE
+  A. Generic finite Selberg/Gram expansion:
+     Source: FRONTIER_PRIME/FRONTIER_PRIME/Spine/Sieve.lean
+     Exact identities:
+       sieveWeight_sq
+       sieve_hits_le
+       sieve_square_sum
+       abs_sieveForm_le_sieveError
+       selberg_upper_bound
+       SieveCertificate.card_le
+     Relevance:
+       Expands a squared weighted incidence sum into pair moments, separates
+       a main kernel from a signed error kernel, and supplies a finite
+       certificate for counting a target subset.
+     Candidate transfer:
+       Let Omega be the initial survivor set S_z. For a finite family D of
+       simultaneous large-prime congruence constraints, define A_d(n)=1
+       iff n satisfies all congruences indexed by d. Then
+       A_d(n)*A_e(n)=A_(d union e), and the pair moment is the number of
+       S_z elements in the combined CRT progression.
+     Limitation:
+       The source is algebraic only. It supplies no uniform pair-moment
+       estimate on S_z for arbitrary residue assignments.
+
+  B. Exact finite row/pair-moment source:
+     Source: attack-on-collatz/AttackOnCollatz/FiniteSquareSieve.lean
+     Exact identities:
+       finiteSieveSquareSum_eq_rows
+       finiteSieveSquareSum_le_energy
+       largePrime_card_le_squareSum
+     Relevance:
+       Closest native pattern for an incidence-Gram proof: exact pair
+       expansion, lcm-density main term, and an L1 error budget.
+     Limitation:
+       Current tests are divisibility indicators d|n, not translated residue
+       indicators n = a_p (mod p). Its row estimate is an explicit premise.
+       largePrime_card_le_squareSum counts prime integers in a dyadic class;
+       it is not a bound for large-prime loss on S_z.
+
+  C. Exact subset Gram diagonalization:
+     Sources:
+       FRONTIER_PRIME/FRONTIER_PRIME/TripleWeights/Gram.lean
+       FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+     Exact identities:
+       gram_union
+       form_density
+       plan_form
+       split_gram_union
+       split_plan_form
+     Relevance:
+       These prove a Gram identity on a finite subset lattice. For distinct
+       prime congruences, CRT gives model density
+         density(J)=1/product_{p in J} p,
+       and simultaneous events for J,K are indexed by J union K.
+       The subset-lattice inversion/diagonalization is structurally
+       compatible with this event algebra.
+     Limitation:
+       Current density is for roots of project forms modulo lcm; it is not
+       the distribution of S_z in arbitrary translated CRT classes.
+       Missing transfer: a uniform finite-interval pair-moment estimate for
+       the survivor set, with errors summable against Gram weights.
+
+  D. Prime heat / prime Gram identities:
      Source:
-       anotb/erdos-687-log-gain README at v0.3.0;
-       anotb/discovery-notes mathematics-and-sat/erdos-687.md.
+       OZDI_asym/.../PrimeRadialHeatIsometry/Spine/PrimeGram.lean
+     Relevance:
+       Exact prime-indexed positive Gram/Parseval identities.
+     Limitation:
+       Kernel is built from prime heat moments, not congruence incidence.
+       No proved map from its vectors to residue-class hit indicators exists.
+       Do not attach this source merely because both constructions use primes.
+
+  E. Existing arithmetic/analytic infrastructure:
+     FRONTIER_PRIME/Spine/Sieve.lean is the best first receiver.
+     Mathlib SelbergSieve provides abstract upper-bound weights and
+     diagonalization, but no uniform pair estimate for this residue problem.
+     PNT infrastructure can sum over p only after the correct per-progression
+     or pair-moment estimate is supplied.
+
+PROPOSED NEW BRIDGE
+  Endpoint: ERDOS687_RESIDUE_INCIDENCE_PAIR_MOMENTS
+  Finite setup:
+    z < p <= x, a_p arbitrary, S_z = {n in [1,N] : n avoids all chosen
+    residue classes modulo q<=z}.
+    For a finite subset J of large primes define
+      E_J = {n in S_z : n = a_p (mod p) for every p in J}.
+    Exact event algebra:
+      1_(E_J)(n) * 1_(E_K)(n) = 1_(E_(J union K))(n).
+    CRT main density on a complete residue system:
+      density(E_J relative to ambient integers) = 1/product_{p in J} p.
+    Required finite-interval estimate:
+      ||E_J| - expected_main(J; S_z)| <= Error(J,z,N),
+    uniformly in residue assignments, with errors controlled after summing
+    against a finite Selberg/Gram weight system.
+  Goal:
+    Lower-bound the number of n in S_z avoiding every large-prime class at
+    N = x log^2 x (loglog x)^C.
+  Evidence:
+    Event identity and CRT main density: elementary finite derivations.
+    Uniform survivor-conditioned pair moments: WX, not proved.
+    Gram weighted error budget: generic native source exists, but must be
+    specialized and its hypotheses proved.
+  Critical caution:
+    A first/second-moment bound for the number of hits does not automatically
+    upper-bound the union of hit sets. The certificate must target the
+    uncovered indicator or a valid lower-bound sieve. Overlap control alone
+    does not close the covering problem.
 
 DEPENDENCIES / DERIVATIONS
   D01: Y(x) = j(P(x))-1.
@@ -107,7 +196,11 @@ DEPENDENCIES / DERIVATIONS
        Y(x) = O(x log^2 x).
        Status: WX / OPEN; do not make this the primary target.
   D07: parent -> Maier-Pomerance all epsilon:
-       Status: formalized in local Lean 4.33 source; pending latest direct-parent CI.
+       Status: native Leaner-01 PASS, run 51697427400.
+  D08: residue-conditioned pair moments for E_J:
+       Status: WX / OPEN.
+  D09: weighted lower-bound sieve certificate for the uncovered set:
+       Status: WX / OPEN.
 
 GAP ANALYSIS
   For every fixed A, x^2/(log x)^A divided by x(log x)^2(loglog x)^C
@@ -115,28 +208,29 @@ GAP ANALYSIS
   Likewise x^2 exp(-b(loglog x)^2) divided by x(log x)^2(loglog x)^C
   tends to infinity because log x dominates (loglog x)^2.
   Therefore none of the known bounds above implies the selected parent.
-  Increasing A as a function of x is invalid: the constants and thresholds
-  in the all-logarithmic-powers theorem depend on fixed A.
+  Increasing A as a function of x is invalid: constants and thresholds in
+  the all-logarithmic-powers theorem depend on fixed A.
 
-  The missing ingredient is a new scale transition from a quadratic or
-  x^(2-o(1)) bound to a near-linear bound. A CRT/Jacobsthal reformulation
-  alone cannot supply that improvement.
+  Missing ingredient: a new scale transition from a quadratic or x^(2-o(1))
+  bound to a near-linear bound. A CRT/Jacobsthal reformulation alone cannot
+  supply that improvement.
 
 RESEARCH ROUTE
-  R01: Audit the Yoon all-log-powers survivor theorem and Banthia v0.3
-       arbitrary-prime survivor theorem for an unexploited uniformity
-       in the number/range of added primes.
-  R02: Quantify the large-prime loss when the initial sieve cutoff is
-       z ~ sqrt(y/log^A y); current reciprocal-progression loss dominates
-       the survivor count when trying y ~ x(log x)^2.
-  R03: Seek a genuinely stronger estimate for the total removed survivors,
-       not another Jacobsthal max-gap estimate.
-  R04: Only promote to BX after a complete derivation of the new loss bound.
-  R05: Formalize in Lean 4.33 only after B-Tier closure; compile on authorized
+  R01: Port only the statement-level interface of Yoon's many_survivors
+       theorem to Lean 4.33 if needed; do not copy the full 4.35 proof graph.
+  R02: Derive survivor-conditioned CRT pair moments for E_J, including
+       exact interval boundary errors.
+  R03: Instantiate FrontierPrime.Sieve or finite square-sieve row identity
+       with residue-incidence tests.
+  R04: Prove a valid lower-bound sieve/certificate for the uncovered set;
+       verify signed error budget is smaller than the survivor main term at
+       N=x log^2 x (loglog x)^C.
+  R05: Only promote to BX after a complete derivation of the new loss bound.
+  R06: Formalize in Lean 4.33 only after B-Tier closure; compile on authorized
        native Leaner-01 worker.
 
 STATUS
   Active open mathematical obligations:
-    WX: 1 (selected parent D05)
-    Stronger optional child D06: 1 (not required if D05 closed)
+    WX: 3 (D05 parent estimate; D08 pair moments; D09 lower-bound certificate).
+  D06 is a stronger optional child and is not required if D05 closes.
   No proof of D05 is currently established.
