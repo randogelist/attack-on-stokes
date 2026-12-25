@@ -471,3 +471,37 @@ The #09 donor expansion added 17 lines over the prior 147-line
 NativeImports version (+17 total and +17 delta).
 
 No serious proof attempt is running; classification remains !.
+
+
+## Euclidean Pell reduction — source extension after precompile #09
+
+The proof-source file MO428490_Prelean_Pell.lean now includes:
+  pell_yn_dvd_multiple
+  pell_yn_coprime_xn_multiple
+  pell_yn_euclidean_decomposition
+
+The key quotient/remainder identity is:
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m).
+
+Also, Y_m divides Y_(m*(n/m)), and X_(m*(n/m)) is coprime to Y_m.
+Together these are the precise inputs for showing:
+  gcd(Y_m,Y_n) = gcd(Y_m,Y_(n%m)),
+then applying Nat.gcd.induction to obtain full Pell strong divisibility.
+The final gcd reduction theorem is not yet written or verified.
+
+This is proof-source preparation only. The existing #09 precompile
+request remains correctly bound to its donor module source commit
+38ff4ca162b2d16f3488ed3301f16baea9606758; the proof-source file is not
+part of the donor-only target and no new precompile request is needed.
+
+Updated six-file line count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 81
+  NativeImports 164
+  total 1052
+Baseline 526 lines; net +526 Lean lines.
+The Pell proof-source extension adds 21 lines since the preceding
+six-file snapshot (1031 lines).
