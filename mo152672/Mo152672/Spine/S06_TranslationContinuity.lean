@@ -12,6 +12,7 @@ identity estimate.
 namespace OMA.S_mo_152672.Spine
 
 open MeasureTheory
+open scoped ENNReal Topology
 
 variable {d : ℕ}
 abbrev Euc (d : ℕ) := EuclideanSpace ℝ (Fin d)
