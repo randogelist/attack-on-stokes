@@ -4534,3 +4534,123 @@ Next dependency:
 Active primitive WX remains one: prove the PAP-specific
 finite-rank/multilinear endpoint-kernel estimate uniformly in the
 adversarial CRT center, with error below the D177 adjoint budget.
+
+
+## 111. D213 — Sparse adversarial dual selector
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SparseDual.lean
+Source blob:
+  24d90455a338cb7f296d91a4694e74fda5918670
+Static source length: 53 lines.
+
+Definitions:
+  PAP687.sparseDual
+  PAP687.fullDualPairing
+  PAP687.selectedDualPairing
+  PAP687.sparseDualNormSquared
+
+Candidate identity:
+  PAP687.fullDualPairing_sparse
+
+This isolates the exact one-selected-residue-per-prime dual
+support pattern used in D177. It is an abstract finite-index
+identity, with no arithmetic prime or residue implementation.
+
+## 112. D214 — Inverse-residue character packet
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/InverseResiduePacket.lean
+Source blob:
+  25d4454bf5938a0b5588627941c2136777d25e9a
+Static source length: 48 lines.
+Imports CharacterPacket.lean.
+
+Definitions:
+  PAP687.inverseResiduePhase
+  PAP687.inverseResidueCoefficient
+  PAP687.inverseResiduePacketEnergy
+
+Candidate exact identity:
+  PAP687.inverseResiduePacket_reconstruct
+
+This packages u↦phase(u⁻¹b) as a finite character packet and
+reconstructs it from the abstract orthogonal system. The native
+Dirichlet-character unit-group instantiation remains separate.
+
+## 113. D215 — Centered incidence and occupancy discrepancy
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/IncidenceBudget.lean
+Source blob:
+  0e7f9d7e3b9c6f0bb68fa82b85234af7f8b39ae6
+Static source length: 59 lines.
+
+Definitions:
+  PAP687.centeredIncidenceEntry
+  PAP687.selectedDiscrepancy
+  PAP687.totalSelectedDiscrepancy
+  PAP687.incidenceSparsePairing
+
+Candidate exact identity:
+  PAP687.incidenceSparsePairing_eq_discrepancy
+
+This connects a finite centered hit-incidence matrix to the signed
+selected occupancy discrepancies. The arithmetic specialization
+must set density(p)=1/p and supply the actual PAP hit relation.
+
+## 114. D216 — Restricted Mertens convolution receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RestrictedMertens.lean
+Source blob:
+  e824cac64eda2df161751d33c27240b1564eb49e
+Static source length: 73 lines.
+
+Definitions:
+  PAP687.restrictedConvolution
+  PAP687.restrictedCoefficientMass
+  PAP687.RestrictedPacketBudget
+
+Candidate inequalities:
+  PAP687.restrictedConvolution_bound
+  PAP687.restrictedConvolution_budget
+
+This transfers a supplied residual-prefix envelope through a
+finite restricted convolution, with the coefficient ℓ¹ mass
+explicit. It deliberately does not assert that this ℓ¹ mass is
+small enough for PAP; replacing it by a Gram/large-sieve ℓ²
+bound is still part of the analytic WX.
+
+## 115. Prelean inventory after three further rounds
+
+Additional isolated modules:
+- PacketEnergy.lean: 69 lines.
+- AdjointGram.lean: 73 lines.
+- GramBudget.lean: 66 lines.
+- SparseDual.lean: 53 lines.
+- InverseResiduePacket.lean: 48 lines.
+- IncidenceBudget.lean: 59 lines.
+- RestrictedMertens.lean: 73 lines.
+
+Together with the original five modules, total candidate source
+delta is +774 Lean lines across 12 isolated modules.
+Verified Lean delta remains +0.
+
+No source has been imported into main.lean. No local Lean/Lake/
+kernel execution. No native worker request. No serious attempt
+running. The source proofs are candidates, not BX.
+
+Next downstream attachment:
+1. Instantiate the finite character system with native
+   DirichletCharacter orthogonality on (ZMod d)ˣ.
+2. Replace the abstract sparse selector by PAP's actual
+   one-residue-per-prime selector.
+3. Replace the restricted convolution's ℓ¹ coefficient mass by
+   a proved character/Gram ℓ² packet bound.
+4. Insert the actual D204 endpoint kernel and compare its
+   finite-rank plus residual budget with the D177 strict margin.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate, with the
+adversarial-center supremum and coefficient norm under control.
