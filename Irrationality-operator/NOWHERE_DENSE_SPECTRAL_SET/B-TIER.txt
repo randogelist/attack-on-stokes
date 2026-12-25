@@ -1773,3 +1773,172 @@ No residual carrier, completeness, geometry, convergence, phase or
 moving-kernel hypotheses. This is conditional formal closure relative
 to the cited literature and B01. Existence of B01 is not established.
 No red signal of FULL closure; no external solution submission.
+
+
+B01 CROSS-BRANCH ARITHMETIC DONOR INDEX (08:59 CET)
+Scope: actual NonmonotoneArithmeticGrid d. Source inspection at branch
+zeta-joint-algind-atier and default-source commit
+d44ec06f2babd34985b52861b123880415476d87. No new proof of B01.
+Evidence classes: N = target-native compiled with the cited audits;
+S = exact source theorem inspected; fresh native/cache audit needed.
+P = paper consequence/attachment to develop.
+
+1. FINITE CHARACTER MASK AND GRAM (B01.pair)
+N: NOWHERE_DENSE_SPECTRAL_SET/GridCyclotomic.lean
+ NDS_gridRoot_pow, NDS_gridMask_aeval, NDS_gridMask_zero_iff,
+ NDS_gridPair_iff_cyclotomic.
+ source 36563f4b399190f6ccf754b51a63ba17e9fc3727;
+ https://github.com/randogelist/test/actions/runs/51742669887/job/159957087254.
+ Exact equivalence between root-of-unity orthogonality and rational
+ cyclotomic divisibility. This is the arithmetic verification engine.
+N: BUGEAUD_DURAND/PrimeDFT.lean
+ BugeaudDurand.PrimeDFT.gram_grid, BD_dft_column_gram.
+ NDS_grid_gram, NDS_grid_column_gram in NDS NativePreassembly.
+ Native predecessor FRONTIER_WITNESS DFT source
+ 9fe46ef0cc1461751fdbd377aed9e742bac09892, run 51715049392;
+ NDS preassembly run 51734384019/job/159930604637.
+ H*H=I; (HV)*(HV)=V*V (conjugate transpose notation).
+S: qqrh-native-ab-ii/GRH/src/Lib/Weil/GaussSum/LocalHomUnit.lean
+ sum_addChar_dotProduct: sum_(x in R^d) psi(z dot x)
+     = if z=0 then |R|^d else 0, primitive additive character.
+ matrixFourier_matrixFourier: F(F(f))(y)=|matrix space| f(-y).
+ exists_sum_smul_addChar_trace_eq: complete finite-ring inversion.
+ TensorChain.lift_pure: recursively factor iterated tensor products.
+ Source theorem uses actual finite ring R, primitive character input;
+ request on pinned QQRH package or port the short dot-product proof,
+ not a generic assertion that arbitrary submatrices are unitary.
+S: Erdos687Jacobs/Spine/PAP687/CharacterPacket.lean
+ Erdos687Jacobs.Spine.PAP687.packet_fourier_inversion.
+ S: adjacent NonprincipalAdditiveGram.lean
+ nonprincipalAdditiveGram_eq, nonprincipalAdditiveGram_qIminusJ.
+ These receivers have explicit complete-orthogonality fields. They
+ handle finite restriction and rank-one correction, NOT existence of
+ an equal-cardinality orthogonal subset. Source on default commit only.
+
+2. REFINEMENT AND INTEGER COMMON-CORE LOSS
+N: NDS ArithmeticGridTower.lean, NDS_gridRefines_subset,
+ NDS_gridMid_omitted, NDS_gridCell_dist_le.
+ https://github.com/randogelist/test/actions/runs/51742236340/job/159955687152.
+N: NDS NonmonotoneArithmeticClosure.lean, NDS_gridCommon_subset,
+ NDS_gridApart_disjoint, NDS_GL_cost_bound, NDS_GL_gridCarrier_hole;
+ https://github.com/randogelist/test/actions/runs/51750596801/job/159982448538.
+ Use the common refinement r=lcm(q,q'), and lift both A,A' to r.
+ C=intersection of the two lifted cell lists. Both refinement conditions
+ become integer floor tests. If q' = kq use C={ka+b:a in A,
+ b in {0,...,k-1}^d} intersect A'. Grid loss is computed exactly:
+ lossL=(k^d |A|-|C|)/(kq)^d,
+ lossR=(|A'|-|C|)/(kq)^d. Choose loss=max(lossL,lossR).
+ Summable symmetric difference follows from the native cost bound.
+S: attack-on-collatz/AttackOnCollatz/SieveCRT.lean
+ AttackOnCollatz.intervalResidue_card_bounds,
+ intervalResidue_error_le_one, dyadic_coprime_lcm.
+ Useful arithmetic bounds for residue interval counts and denominator
+ coordination; not directly a spectral theorem.
+S: Erdos687Jacobs/Spine/CRT.lean
+ Erdos687Jacobs.Spine.crtShift:
+ exists t, for every prime p<=x, t mod p=(p-a(p) mod p) mod p.
+ Source default commit only. Potential simultaneous modular hole
+ placement; compatibility with Fourier equations remains to be proved.
+
+3. INFINITE SCHEDULE, LOSS AND MASS
+N: NDS RemainingBridgeDonors.lean
+ NDS_GL_countable_compact_family_subsequence, NDS_GL_compact_slots
+ https://github.com/randogelist/test/actions/runs/51747663621/job/159973140224.
+ Derived from SingularClosure.countable_compact_family_subsequence
+ in PriorityBase/CanonicalIdentities/Native/SingularClosure/
+ CountableCompactExtraction.lean.
+ Instantiate each coordinate with finite discrete stage data. For fixed
+ finite q_n, r_n, positive rational floor c and summable rational
+ budgets e_n, choose finite hole deadlines, then all constraints at a
+ finite prefix concern finitely many coordinates. Arbitrarily long
+ feasible prefixes imply an infinite schedule via compact extraction:
+ take a prefix of each length, pad by a default stage, stabilize every
+ finite coordinate along a strict subsequence. This is a genuine
+ finite-prefix reduction; existence of arbitrarily long prefixes is open.
+N: RoyalCourt.cs04_countable_fusion and cs04_branch_limit
+ exact full names NumberTheory.FrontdoorSpecialisation2.RoyalCourt.*
+ Source Irrationality-operator/FRONTDOOR_SPECIALISATION_2/
+ ROYAL_COURT_IDENTITIES/CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/
+ supplication_06/PerfectFusion.lean. Imported and audited in NDS
+ NativePreassembly run 51734384019/job/159930604637.
+ These prove countable relation avoidance on a perfect complete carrier
+ under nontrivial-open and closed nowhere-dense relation premises.
+ Their finite-relation scheduling architecture is reusable; they do
+ NOT supply the spectral extension or a positive Lebesgue mass.
+N: BTierLeanTreeMirror.MMSM.infiniteBudget_null_of_prefixTightness,
+ source B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/
+ PrefixTightness.lean; imported in NDS NativePreassembly. Requires
+ fixed probability, cutoff domination, escape and tightness.
+ Better direct receiver for this target is the native NDS
+ NonmonotoneMeasureman.lean:
+ NDS_GL_change_limit_subset_tail, NDS_GL_change_limit_tendsto,
+ NDS_GL_eventualCarrier_pos, NDS_GL_eventualCarrier_nowhereDense.
+ https://github.com/randogelist/test/actions/runs/51750073307/job/159980787256.
+ If stage mass m_0>sum e_n then m_n>=m_0-sum_{j<n}e_j>0
+ via common retained mass and costL. This removes a separate mass
+ search when a strict total loss budget is established (paper).
+ Neither a Haar coding measure nor a compact antitone limit may
+ substitute for the actual Lebesgue nonmonotone construction.
+
+4. NEW PREFERRED ARITHMETIC ATTACHMENT: EXACT FIBER SWITCHING (P)
+ Given q,k>=1, a fixed finite spectrum L in (Z/qZ)^d and, for each
+ b in {0,...,k-1}^d, a set A_b with gridCyclotomicPair(q,A_b,L), put
+   A'={k a+b : b in [k]^d, a in A_b},
+   L'={l+q u : l in L, u in [k]^d}, q'=kq.
+ Both encodings injective by Euclidean digit decomposition and
+ |A'|=|L'|=k^d |L|. For (l,u)!=(l',u') the Fourier difference is
+   sum_b exp(2pi i [(l-l')+q(u-u')] dot b/(kq))
+          * sum_(a in A_b) exp(2pi i (l-l') dot a/q).
+ If l!=l', inner sums vanish by the spectral condition of each fiber.
+ If l=l', inner sums equal |L| and the outer sum vanishes by full
+ grid character orthogonality when u!=u'.
+ This constructs an exact spectrally admissible local switch without
+ requiring A_b to be identical. Equal stage mass is automatic.
+ If A_b=A except on at most s of the k^d fibers, then
+ both common-core losses <= s |A|/(kq)^d, so an arbitrary small
+ one-step perturbation is obtained by choosing k sufficiently large.
+ To remove a specific subcell ka+b, choose A_b avoiding a with the
+ same L; translations preserve finite spectrality but must honor
+ previous persistent holes. The missing step is an all-depth
+ hole-preserving extension with genuine changes in frequency structure.
+ IMPORTANT OBSTRUCTION: if the same periodic frequency cosets are
+ retained forever, the limit has a fixed periodic spectrum (if that
+ spectral convergence is established). In fact a bounded nowhere-dense
+ positive-measure set cannot have even a full coset l+q Z^d in its
+ spectrum: the nonzero Fourier coefficients of its qZ^d-periodization
+ vanish from pairwise orthogonality, so the periodization is a positive
+ constant a.e. Boundedness implies only finitely many translates meet
+ a fundamental cube. A finite union of nowhere-dense translates
+ cannot occupy that cube a.e. (there is a nonempty open hole).
+ Thus use this as a finite switching donor, NOT as an infinite
+ periodic-spectrum solution. Need nonperiodic spectrum-changing
+ moves, or a proof that no fixed coset survives.
+
+5. PRIME-POWER EXACT MASK SCREEN (P)
+ For q=p^h (p prime,h>=1), replace gridMask by its residue histogram
+ H(X)=sum_{r=0}^{q-1} c_r X^r, c_r=number of a with
+ gridExponent(q,a,l,l') mod q=r.
+ Since X^q=1 at the primitive root, the vanishing condition is exactly
+   c_{v}=c_{v+p^(h-1)}=...=c_{v+(p-1)p^(h-1)}
+ for each 0<=v<p^(h-1).
+ Proof: Phi_q(X)=sum_{j=0}^{p-1} X^(j p^(h-1)); quotient of H
+ by Phi_q when divisible has degree < p^(h-1), so coefficients
+ are identical across each block. Conversely assemble this quotient.
+ This reduces finite prime-power spectral tests to integer counts,
+ avoiding complex evaluators and high-degree rational polynomials.
+ Target specifically moduli 3^h in d>=4 (Matolcsi seed), not planar
+ prime moduli where spectral pairs are tiles. Need fresh Lean port
+ of prime-power cyclotomic coefficient formula and histogram equivalence.
+
+PROPOSED CACHE/LEANER-01 ORDER (not yet submitted)
+ B01-D01: existing gridMask_zero_iff + gridPair_iff_cyclotomic;
+ B01-D02: dot-product orthogonality + full-grid DFT + fiber switching;
+ B01-D03: exact cardinal common-refinement budgets;
+ B01-D04: fixed finite schedule compact extraction;
+ B01-D05: prime-power residue histogram screen;
+ B01-D06: actual nonperiodic spectral switching subject to prior holes.
+ D01 and direct cost/limit/slot donors already native PASS. D02-D05
+ are concrete new adapters, no new arithmetic existence postulates.
+ D06 is the real remaining construction; even one successful finite
+ switch (or arbitrarily many unrelated examples) does not discharge it.
+ No red signal. Delta Lean lines +0 (source indexing only).
