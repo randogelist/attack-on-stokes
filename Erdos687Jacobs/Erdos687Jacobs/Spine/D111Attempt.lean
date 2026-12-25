@@ -19,6 +19,20 @@ def d111SignedImage
     Finset {k // k ∈ J} :=
   Finset.univ.image f
 
+/-- Exact number of r-element offset sets containing a fixed image.
+This is the counting coefficient in the D111 assignment expansion. -/
+theorem d111_count_extensions
+    {K : Type*} [DecidableEq K]
+    (J : Finset K) (I : Finset {k // k ∈ J}) (r : ℕ)
+    (hIr : I.card ≤ r) :
+    ((J.attach.powersetCard r).filter (I ⊆ ·)).card =
+      Nat.choose (J.card - I.card) (r - I.card) := by
+  have hIJ : I ⊆ J.attach := by
+    intro x hx
+    exact Finset.mem_attach J x
+  simpa using
+    (Finset.card_filter_powersetCard_subset I J.attach r hIJ hIr)
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
