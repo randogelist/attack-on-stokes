@@ -700,3 +700,26 @@ at:
   Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_ENDPOINT_PREBUILD.md
 The four signed-base arithmetic witness instantiations remain to be
 proved. E13 source remains uncompiled and unverified.
+
+
+20. CANONICAL LUCAS SPLIT PRE-LEAN (2026-12-25)
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  b9584ab88d0b92eafd7ddf14445f9cc7c97c92a1
+New candidate endpoints:
+  splitA
+  splitB
+  splitA_add_splitB
+  splitA_sub_splitB
+  splitB_le_splitA
+  LucasTraceSplit
+  canonicalSplit
+  public_test_iff_lucas_product_of_split
+
+The canonical split uses A=(M+k)/2 and B=(M-k)/2 and packages
+A+B=M, A-B=k, B≤A under k≤M and parity equality. The E13 wrapper
+then consumes the package without duplicating split arithmetic.
+The four signed-base wrappers still need to provide k≤M, parity, seed,
+power, idx, quotient, and discriminant-coprimality witnesses.
+Static source only; no compile or axiom audit.
