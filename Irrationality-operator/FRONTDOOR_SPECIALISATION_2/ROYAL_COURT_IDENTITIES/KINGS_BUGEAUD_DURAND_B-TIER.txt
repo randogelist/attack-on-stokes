@@ -853,3 +853,22 @@ Delta: +0 net Lean source lines.
 Source 48c6799e65a765fa7d969494978c85ef9c74708f;
 R29 request 9d45d34bcf78c8b279572962b436f721a0a91026,
 run 51712407328. Same full two-WX capstone; pending native result.
+
+R30 — Intrinsic reduced rational support
+R29 run 51712407328/job 159859517352: ArithmeticSchedulePrelean (157),
+IntrinsicMeasurePrelean (280), SparseMaskPrelean (240) PASS.
++677 newly compiled lines, printed declarations standard axioms only.
+Thus finite arithmetic occupancy -> infinite schedule -> actual measure
+-> lower dimension is native-compiled, and the sparse mask's uniform
+free-prefix bound is native-compiled. Next blocker:
+IntrinsicSupportPrelean used unavailable rational notation /., wrong
+namespace for the distance-limit theorem, and positivity automation
+did not use the already proved delta>0. Replaced with explicit
+Rat.divInt, native unqualified tendsto_iff_dist_tendsto_zero, and
+explicit positive quotient sum. Same constructor fix in Boundary.
+Delta: +0 net Lean lines.
+Source 02004ddf589e34c318f38ea38252ae22b1a9a0a5;
+R30 request e4a115d64f612780ad76e2799b609fc19005a19b,
+run 51712588468. Five source modules remain before the exact conditional
+capstone can be certified: IntrinsicSupport, LowerMerge, Boundary,
+UpperShell, UpperCost. WX-A2 and WX-B3 remain open.
