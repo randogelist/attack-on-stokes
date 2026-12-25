@@ -1038,3 +1038,11 @@ axiom lists restricted to propext, Classical.choice, Quot.sound,
 including exact hit Mobius expansion, terminal necessary occupancy,
 coarse hit projection, local cap, and global coarse cap.
 This is finite arithmetic progress only; both WX estimates remain OPEN.
+
+A04 PRELEAN (source only, not a full closure request)
+Source a38398e4792169f892d70c2ba97c8fd6c53036d3; +114 Lean lines: BUGEAUD_DURAND/MobiusWindows.lean.
+BD_gcd_divisor_filter: gcd divisors = filtered denominator divisors.
+BD_reducedNumerator_mobius: exact fixed-q Möbius inversion of reduced numerator counts.
+BD_reducedNumerator_modular: substitute two disjoint modular residue windows for each q/d raw count.
+A03 native precompile queued: https://github.com/randogelist/test/actions/runs/51715282750/job/159868827236
+WX-A2 nonzero-mode cancellation and WX-B3 uniform cofinal prefix collision remain OPEN. No arithmetic hypotheses are admitted as final closure.
