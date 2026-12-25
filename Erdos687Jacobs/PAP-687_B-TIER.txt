@@ -7001,13 +7001,18 @@ uniform bound for λ_max(K_S) has been proved.
 ## 234. D312 — Correct quantitative target after covariance compression
 
 The arithmetic target can now be stated without an artificial
-entrywise error budget. With the exact selector normalization
-and the PAP-specific rough population S, prove
-  sup_{admissible centers}
-  λ_max(K_S)
-    < (1-H)^2 |S|
-(or the precisely equivalent D177 normalization after its
-N/|S| convention is fixed).
+entrywise error budget. For every selector ε, the exact condition
+is
+  εᵀ K_S ε < (1-H)^2 N,
+where N is the exact population parameter in the frozen D177
+statement. By the spectral theorem, a sufficient uniform
+condition for all selectors with ||ε||₂² ≤ E is
+  sup_{admissible centers} λ_max(K_S)
+    < (1-H)^2 N/E.
+For unit-modulus coordinates, E is the number of selected
+prime coordinates; for ℓ²-normalized selectors, E=1.
+The selector class and N=|S| convention must be matched to the
+frozen receiver before choosing E.
 
 The full-box comparison matrix D is known exactly. The remaining
 task is to control the top eigenvalue of K_S-D while preserving
