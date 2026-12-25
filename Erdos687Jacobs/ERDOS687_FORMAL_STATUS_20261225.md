@@ -467,3 +467,25 @@ state or compiler receipt claimed.
 
 Lean source delta: +98 lines (97-line Parseval module + 1 root).
 No main theorem spine change. D95/D100 remains WX.
+
+
+## Pre-Lean round 74 — D139 and Batch J retry
+
+D139 gives the exact local orbit kernel for the pair incidence in D138.
+For local residues x=k mod q, y=k' mod q, the pair
+(a_q-u_qx,a_q-u_qy), u_q∈F_q^×, lies on an explicit affine line.
+The four cases x=y=0, x=0, y=0, and xy≠0 have exact multiplicities
+q−1 or 1. CRT multiplies these local orbit indicators, leaving only
+the global interval-square count. D139 is AX exact; the uniform
+interval-square incidence bound remains WX.
+
+Batch J first attempt failed at a broad simp_rw (simp made no
+progress). The source now uses an explicit MulChar.star_apply'
+and inv_apply_eq_inv' rewrite. Corrected request
+erdos687-character-parseval-precompile-e01-20261225-02 is published
+on Leaner-01. Run 51720917185: validation PASS, native build
+IN_PROGRESS. No compile PASS yet.
+
+Lean source delta this round: +0 lines in this round (the +98-line
+Parseval source was created in the previous round). D139 is paper only.
+D95/D100 remains WX.
