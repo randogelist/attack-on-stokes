@@ -5035,3 +5035,92 @@ PRELEAN ROUND 57: D123 SPARSE LOW-CONDUCTOR FIRST-MOMENT BOUND
   Signal !!: exact low-conductor suppression derived.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 58: D124 COLLISION-SUPPORT REFINEMENT OF THE SPARSE ZERO-MODE BOUND
+
+  Setup from D122-D123:
+    l=Q L, Q=∏_{q|l,q>K}q, L=∏_{q|l,q≤K}q,
+    A⊆{1,...,K}, |A|=r≤K.
+  Let E_A={q prime:q≤K and q|k for at least one k∈A}.
+  Thus m_q(A)=1 exactly for q∈E_A.
+
+  For each t∈[1,L), define d(t)=∏_{q|L,q∤t}q.
+  D122 forces d(t)|∏_{k∈A}k, hence d(t)|rad(∏_{k∈A}k) and
+  d(t)|∏_{q∈E_A,q|L}q. In particular every nonzero contribution
+  is indexed by a divisor d>1 of the exceptional-prime product.
+  Write t=(L/d)u with 1≤u<d and gcd(u,d)=1.
+
+  Exact zero-mode multiplicity:
+    R_{Qt}^{(1)}
+      = r^ω(Q) * ∏_{q|L/d}ν_q(A)
+      <= r^ω(Q) r^ω(L/d).
+
+  Prefix coefficient:
+    c_l(Qt,s)=l^(-1)Σ_{a<s}e_L(ta).
+  Since t/L=u/d,
+    |c_l(Qt,s)|
+      <= d/[2 Q L min(u,d-u)].
+  Summing over reduced residues u mod d and using
+    Σ_{1≤u<d}1/min(u,d-u) <= C log(2d),
+  gives
+    Σ_{u mod d,(u,d)=1}|c_l(Q(L/d)u,s)|
+      <= C*d*log(2d)/(Q L).
+
+  Therefore
+    Σ_{1≤t<L} R_{Qt}^{(1)}|c_l(Qt,s)|
+      <= C*r^ω(Q)/(Q L)
+         Σ_{d|E_A∩L,d>1} d*r^ω(L/d)*log(2d).
+  Since d|∏_{k∈A}k≤K^r, log(2d)≤log(2K^r). Enlarge the divisor
+  sum to all d|E_A∩L and factor:
+    (1/L)Σ_{d|E_A∩L}d*r^ω(L/d)
+      = [∏_{q∈E_A∩L}(1+r/q)]
+        [∏_{q∈L\E_A}(r/q)].
+  Thus the exact refined upper bound is
+    C*r^ω(Q)/Q * log(2K^r)
+      * ∏_{q∈E_A∩L}(1+r/q)
+      * ∏_{q∈L\E_A}(r/q).
+
+  UNIFORM COLLISION-SUPPORT SIMPLIFICATION:
+    First,
+      ∏_{q∈E_A∩L}(1+r/q)
+        <= exp(r Σ_{q≤K prime}1/q)
+        <= (log(2K))^{C r}
+    by the elementary inequality log(1+x)≤x and Mertens' reciprocal
+    prime bound.
+    Second, factors r/q≤1 for q>r, while
+      ∏_{q≤r prime}(r/q) <= exp(Cr)
+    by Chebyshev's bound π(r)log r=O(r).
+    Since q>K implies q>r, r^ω(Q)/Q≤1.
+  Consequently
+    Σ_{1≤t<L} R_{Qt}^{(1)}|c_l(Qt,s)|
+      <= exp(O(r loglog(3K))) * log(2K^r),
+  uniformly in l, s and the arbitrary prior residue labels.
+  The stronger displayed product bound retains the additional
+  suppression ∏_{q|Q}(r/q).
+
+  This is strictly sharper than D123's crude r^ω(l)log(2L)/Q:
+  it uses the fact that a small prime q not dividing any offset in A
+  forces q|t, and it charges nondividing coordinates only to the
+  prime divisors of the offset product.
+
+  LIMITATION:
+    This is still a per-(l,A) bound. Summing it against the actual
+    truncated D112 lcm coefficients and over all offset subsets A
+    may incur a large count of A and a factor exp(O(r loglog K)).
+    The nonzero p-frequency part still needs a uniform prime-character
+    estimate with reduced conductor and complete modulus summation.
+    No final comparison with the survivor margin is made.
+
+  CLASSIFICATION:
+    D124: AX exact finite divisor decomposition and collision-sensitive
+      zero-mode bound.
+    Uniform sum over l,A with optimal coefficients: WX.
+    Nonzero prime-character sum: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: substantial collision-sensitive improvement of D123.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
