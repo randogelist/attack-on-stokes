@@ -238,3 +238,83 @@ The isolated harness remains:
   target +Erdos687SquareSieveCache:leanArts
 
 This is still a cache-producer candidate, not an executed build. The provider pin's runtime remains specified as unimplemented/unverified, so no ! signal and no !! signal are warranted.
+
+
+## 12. D91 — exact polynomial-value square-sieve adapter, including multiplicity
+
+The translated-residue polynomial can be made a literal input to the donor's divisibility square-sieve only after preserving the parameter a as an index, not by taking a Finset image (which can collapse repeated values).
+
+For fixed p and offset set A, choose integer representatives b_{q,k} in [0,q) for a_q-kp mod q and define
+  F(a)=product_{q<=u prime} product_{k in A} (a-b_{q,k}),
+with duplicate factors retained. Then for every prime q<=u:
+  q | F(a) iff a mod q belongs to R_q(A).
+This equivalence is exact, including duplicate residues.
+
+For an admissible a, q does not divide F(a) for every q<=u. Hence no squarefree d>1 supported on primes <=u divides |F(a)|. Define
+  N_a = NatAbs(F(a))  (or Int.natAbs after casting the polynomial to ℤ).
+The donor's pointwise majorant applies to N_a provided F(a)≠0; admissibility implies this because if F(a)=0 then every prime factor q divides F(a), contradicting q∤F(a) for any q<=u. For u>=2 there is at least one such q.
+
+The correct finite square sum is a parameter-indexed sum:
+  Sum_{0<=a<p} (sum_{d in D, d|N_a} w_d)^2.
+Do not define A := (Finset.range p).image N; that loses multiplicity when N_a=N_a' for distinct a,a'.
+
+For squarefree d,e supported on q<=u, l=lcm(d,e), the row condition l|N_a is equivalent to, for every q|l, a lying in one of nu_q(A) residue classes modulo q. CRT gives exactly
+  rho_A(l)=product_{q|l} nu_q(A)
+  distinct classes modulo l.
+Thus for the interval a∈[0,p):
+  | #{a<p:l|N_a} - p*rho_A(l)/l | <= rho_A(l).
+This is the precise translated-residue row estimate.
+
+## 13. D92 — weighted rho-error requirement and current donor failure
+
+Applying the donor expansion gives a main term
+  p * sum_{d,e in D} w_d*w_e*rho_A(lcm(d,e))/lcm(d,e)
+and an absolute row-error at most
+  E_rho(D,A)=sum_{d,e in D}|w_d*w_e|*rho_A(lcm(d,e)).
+
+Since nu_q(A)<=r, multiplicativity gives
+  rho_A(lcm(d,e)) <= r^omega(lcm(d,e))
+                    <= r^omega(d)*r^omega(e).
+Consequently
+  E_rho(D,A) <= (sum_{d in D}|w_d| r^omega(d))^2.
+
+This is exact but the existing donor bound only provides
+  sum_d |w_d| <= u^2
+and pointwise |w_d|<=d. It does not bound the r^omega-weighted L1 norm at the scale required by D90. The crude estimate
+  sum_{d<=D, squarefree}|w_d| r^omega(d)
+    <= sum_{d<=D} d*r^omega(d)
+is too large for the available survivor margin for the intended growing r.
+
+Therefore finiteSieveSquareSum_le_energy cannot be reused by simply replacing its row estimate with rho(l). The needed new native operator is:
+  finiteResidueSquareSum_le_weightedEnergy
+with an explicit bound for the weighted rho-error, preferably using weights optimized for the multiplicity profile nu_q(A), not the generic odd-squarefree weights.
+
+## 14. D93 — multiplicity-adapted Selberg weight target
+
+The natural local dimension is nu_q(A), not the worst-case r at every prime. Define
+  g_A(q)=nu_q(A)/q
+and extend multiplicatively to squarefree d:
+  g_A(d)=product_{q|d}g_A(q).
+The main quadratic form becomes
+  Q_A(w)=sum_{d,e} w_d*w_e*g_A(lcm(d,e)).
+A Selberg optimization should choose coefficients with the constraint w_1=1 and minimize Q_A(w), while controlling
+  R_A(w)=sum_{d,e}|w_d*w_e|*rho_A(lcm(d,e)).
+The standard one-dimensional Selberg weights in the donor optimize the special case nu_q(A)=1. They are not automatically optimal for the variable-dimensional profile nu_q(A).
+
+A viable D90 closure would require a uniform pair of estimates, for every p and every offset set A of size r:
+  Q_A(w_A) <= Main_A(p,r)
+  R_A(w_A) <= Error_A(p,r),
+with the total over p and the moment conversion from D88 fitting below the survivor margin. No such optimized weight or aggregate bound is currently derived.
+
+## 15. Precompile decision: donor source remains useful, but cache is not closure
+
+The exact reusable declarations remain:
+- finiteSieveSquareSum_eq_rows: algebraic template.
+- finiteSieveSquareSum_le_energy: template only; current row-error premise is too strong for D92.
+- largePrime_card_le_squareSum: pointwise positivity template, reusable after indexing over a rather than a set image.
+- finiteSieveEnergy: template for the new multiplicity kernel Q_A.
+- sieveRowCount: must be replaced by the polynomial-value row count with multiplicity.
+
+The isolated cache producer still targets only AttackOnCollatz.FiniteReindex and AttackOnCollatz.FiniteSquareSieve. The translated-residue receiver is not yet ready to compile.
+
+No local Lean/Lake/kernel execution. No CI request submitted. No cache artifact exists. The provider pin remains runtime-unimplemented/unverified, so neither ! nor !! is warranted.
