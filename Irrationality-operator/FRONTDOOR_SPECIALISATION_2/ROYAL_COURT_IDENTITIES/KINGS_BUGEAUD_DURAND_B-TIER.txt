@@ -804,3 +804,16 @@ Delta: +7 net Lean source lines.
 Source 92ba5325c42adde0f2576f1f24258671e92079e0;
 R25 request cc7ff5d7c69811fb4660efa98f3770440cfe938c,
 run 51711624938. Same full two-WX capstone; pending native result.
+
+R26 — Finite ternary grid and donor visibility
+R25 run 51711624938/job 159857006537: GoodTailPrelean compiled
+(153 newly compiled lines, standard axioms only on printed declarations).
+GridPrelean blockers: commuted multiplier, native donor's private
+finite integer-span lemma, missing namespace qualification and
+recursive simp on ENNReal conversion. Reproduced the exact credited
+Frontdoor.PrefixGridEdge proof locally because the original is private;
+explicit sum/cast conversion in Grid and IntrinsicMeasure.
+Delta: +23 net Lean source lines.
+Source 900d43ad8c9e2249f20ca8c61cdc7e45f2f25e95;
+R26 request e1a9f1af882320ea2dbf59eb6d60df80a95100e5,
+run 51711836625. Same full two-WX capstone; pending native result.
