@@ -145,9 +145,13 @@ theorem BD_collision_geometric (C : ℕ → ℝ) (s v K : ℝ)
     _ ≤ K := hscaled n
     _ = _ := by
       rw [← BD_weight_zero_pow n (s-v)]
-      rw [← mul_assoc, mul_comm (weight 0 n (v-s) * K),
-        mul_assoc, ← BD_weight_exponent_add]
-      simp [weight]
+      calc
+        K = K * weight 0 n 0 := by simp [weight]
+        _ = K * (weight 0 n (v-s) * weight 0 n (s-v)) := by
+          rw [← BD_weight_exponent_add]
+          congr 2
+          ring
+        _ = _ := by ring
 
 /-- Summability required by the already-precompiled Borel–Cantelli receiver. -/
 theorem BD_bad_prefix_majorant_summable (C : ℕ → ℝ) (hC : ∀ n, 0 ≤ C n)
