@@ -9617,3 +9617,105 @@ the restriction P^−(m)>2j; extending to the full Euler product
 and taking absolute values loses the needed endpoint saving.
 
 D374 is a sufficient scalar estimate, not yet proved.
+
+
+
+## 310. D375 — Elementary Rankin closure of the one-edge divisor sum
+
+Fix C>0 and j≥1. For primes q>2j put
+  a_q=exp(Cj/q)−1.
+Since 0<Cj/q≤C/2,
+  a_q≤C_C j/q
+with C_C depending only on C.
+
+Extend a_j multiplicatively to squarefree integers all of
+whose prime factors exceed 2j:
+  a_j(m)=∏_{q|m,q>2j}a_q,
+and a_j(1)=1.
+
+For every L≥1, Rankin's elementary inequality gives
+  Σ_{m≤L, μ²(m)=1, P⁻(m)>2j} a_j(m)
+   ≤ L Σ_{m≤L} a_j(m)/m
+   ≤ L ∏_{q>2j}(1+a_q/q).
+
+The Euler product converges and
+  log ∏_{q>2j}(1+a_q/q)
+    ≤ Σ_{q>2j}a_q/q
+    ≤ C_C j Σ_{n>2j}n^{-2}
+    ≤ C'_C.
+Therefore
+  Σ_{m≤L, μ²(m)=1, P⁻(m)>2j}a_j(m)
+    ≤ e^{C'_C} L.
+
+This proves the D374 scalar divisor-sum estimate with an
+absolute-in-j constant depending only on the fixed exponential
+parameter C. No prime number theorem or D125 transfer is
+needed. The finite endpoint remainder R_j(L) is O_C(1).
+
+
+## 311. D376 — One-edge exponential moment and lower-block collision closure
+
+For independent uniform h_1,h_2 in an interval J of L
+consecutive integers, set W=w(h_1,h_2), w(a,a)=0.
+The exact squarefree expansion D371 and the interval bound
+  P(m|h_1−h_2)≤1/m+1/L
+give
+  E exp(CjW)
+   ≤ ∏_{q>2j}(1+a_q/q)
+      + L^{-1}Σ_{m≤L, μ²(m)=1,P⁻(m)>2j}a_j(m)
+   ≤ exp(O_C(1))
+by D375.
+
+The same bound holds for one anchored edge W=w(0,h), with
+h uniform in any interval of L consecutive integers containing
+0: for every m>1,
+  P(m|h, h≠0)≤1/m+1/L
+after adjusting the harmless conditioning factor, provided
+L≥2. The exact one-sided interval count is at most L/m+1.
+
+Now take j offset vertices with h_1 fixed at zero and the
+remaining h_i independent uniform in J before conditioning
+on distinctness. Edge-colour K_j into χ≤j matchings. Within
+each matching, edge variables are independent because they
+use disjoint random offset coordinates; at most one edge
+touches the fixed vertex. Generalized Hölder gives
+  E exp(CX)≤exp(O_C(j)).
+Conditioning on all offsets being distinct costs
+  L^j/(L)_j=exp(O(j²/L))=exp(o(j))
+when L/j²→∞.
+
+Thus the lower-block large-q collision exponential estimate
+  E_{H distinct} exp(C X(H))≤exp(C'j)
+is now closed uniformly for all dyadic P∈[z,x] in the
+D148 parameter range, subject to the interval-length
+hypothesis L/j²→∞.
+
+This closes only the offset-difference collision singular
+factor q|(h_i−h_l), not the actual roughness conditions
+q|(r+p h_i). The latter remain untouched.
+
+
+## 312. D377 — Revised analytic dependency after collision closure
+
+The lower-block collision route is now:
+  D370 matching decomposition
+    → D371 one-edge squarefree expansion
+    → D375 Rankin divisor-sum bound
+    → D376 one-edge exponential moment
+    → E exp(CX(H))≤exp(O(j)).
+
+D348 still gives a stronger deterministic top-block bound,
+but is no longer needed for the averaged lower-block collision
+factor. D363's overstrong all-block pointwise claim remains
+withdrawn; D366's first-moment estimate is superseded for the
+collision exponential purpose by D376.
+
+The remaining analytic problem is the actual roughness weight
+  ∏_{i=1}^j 1_{gcd(r+p h_i,P(z))=1}
+in D359. The collision exponential estimate does not bound
+that weight's correlation with the offset tuple or the signed
+Stirling combination. A uniform factorial-moment/HM proof
+still requires a separate estimate for these linear forms.
+
+Status: D375-D376 on-paper closed; D377 dependency update.
+The single primitive WX remains PAP-687/HM.
