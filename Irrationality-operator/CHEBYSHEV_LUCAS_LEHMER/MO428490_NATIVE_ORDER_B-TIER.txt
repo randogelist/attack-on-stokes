@@ -901,3 +901,13 @@ The endpoint inventory records this route in:
 Latest inventory commit:
   ddd632bf3879a36656fe260784bf85f58c9a11a4
 No compile or axiom audit was performed.
+
+
+29. E23 STATIC EXPONENT NORMALIZATION
+Updated quadratic-unit source:
+  MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  8395823d4891255e99274d2a7ab5f0b4d7548ee2
+The two directions of U_n=0 ↔ t^(2n)=1 now use explicit natural
+exponent equalities (2*n=n+n and n*2=2*n) rather than relying on
+commutativity simp. This is a static source cleanup only.
