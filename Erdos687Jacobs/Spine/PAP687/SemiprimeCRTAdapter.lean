@@ -31,12 +31,12 @@ structure SemiprimeCRTData (p q : ℕ) where
   q_prime : Nat.Prime q
   distinct : p ≠ q
   coprime : Nat.Coprime p q
-  joint_dvd_center : ∀ n : ℤ,
-    ((p : ℤ) ∣ n - centerP ∧ (q : ℤ) ∣ n - centerQ) ↔
-      ((p * q : ℤ) ∣ n - center)
   center : ℤ
   centerP : ℤ
   centerQ : ℤ
+  joint_dvd_center : ∀ n : ℤ,
+    ((p : ℤ) ∣ n - centerP ∧ (q : ℤ) ∣ n - centerQ) ↔
+      ((p * q : ℤ) ∣ n - center)
   residueP : ZMod p
   residueQ : ZMod q
   center_mod_p : (center : ZMod p) = residueP
@@ -55,11 +55,11 @@ theorem semiprimeCRTKernel_divisorExpansion
     {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) :
     semiprimeCRTKernel C n =
       1
-        - (p : ℝ) * intDivIndicator p (n - C.center)
-        - (q : ℝ) * intDivIndicator q (n - C.center)
+        - (p : ℝ) * intDivIndicator p (n - C.centerP)
+        - (q : ℝ) * intDivIndicator q (n - C.centerQ)
         + (p : ℝ) * (q : ℝ) *
-            intDivIndicator p (n - C.center) *
-            intDivIndicator q (n - C.center) := by
+            intDivIndicator p (n - C.centerP) *
+            intDivIndicator q (n - C.centerQ) := by
   unfold semiprimeCRTKernel semiprimeCRTProduct
   rw [primeRamanujanPacket_eq_indicator,
     primeRamanujanPacket_eq_indicator]
@@ -114,5 +114,44 @@ theorem semiprimeCRTKernel_divisorExpansion_single
             intDivIndicator (p * q) (n - C.center) := by
   rw [semiprimeCRTKernel_divisorExpansion]
   rw [← semiprimeIndicator_product C]
+
+
+/-- The normalized off-diagonal prime-pair Gram is the
+semiprime CRT Ramanujan packet at the combined center. -/
+theorem primePairGram_offdiag_CRT
+    {p q : ℕ} (C : SemiprimeCRTData p q)
+    (S : Finset ℤ) :
+    (∑ n ∈ S,
+      normalizedPrimeColumn p C.centerP n *
+        normalizedPrimeColumn q C.centerQ n) =
+      ((p : ℝ) * q)⁻¹ *
+        ∑ n ∈ S, semiprimeCRTKernel C n := by
+  simpa [semiprimeCRTKernel] using
+    primePairGram_offdiag p q C.p_prime.pos C.q_prime.pos
+      S C.centerP C.centerQ
+
+/-- The off-diagonal Gram is exactly the four-term CRT occupancy
+combination, with the joint term at the combined pq center. -/
+theorem primePairGram_offdiag_occupancy
+    {p q : ℕ} (C : SemiprimeCRTData p q)
+    (S : Finset ℤ) :
+    (∑ n ∈ S,
+      normalizedPrimeColumn p C.centerP n *
+        normalizedPrimeColumn q C.centerQ n) =
+      ((p : ℝ) * q)⁻¹ *
+        ((S.card : ℝ)
+          - (p : ℝ) *
+              (∑ n ∈ S, intDivIndicator p (n - C.centerP))
+          - (q : ℝ) *
+              (∑ n ∈ S, intDivIndicator q (n - C.centerQ))
+          + (p : ℝ) * (q : ℝ) *
+              (∑ n ∈ S,
+                intDivIndicator (p * q) (n - C.center))) := by
+  rw [primePairGram_offdiag_CRT, semiprimeCRTGram_divisorExpansion]
+  rw [← Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro n hn
+  rw [semiprimeCRTKernel_divisorExpansion_single]
 
 end Erdos687Jacobs.Spine.PAP687
