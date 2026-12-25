@@ -547,3 +547,22 @@ enough initial-segment discrepancy uniformly over the arbitrary labels.
 
 No Lean source or Lake dependency changes. No local execution, precompile
 build, or CI request. No ! or !! signal.
+
+
+## 24. CORRECTION to D96 coefficient bound
+
+The previous D96 claim |w_d*|<=1 used a full Boolean-support product that is not available for the truncated divisor support D={squarefree n<=Dmax}. Downward closure does not imply closure under adjoining every squarefree factor. Withdraw |w_d*|<=1 for the truncated support.
+
+The exact formula remains
+  |w_d*| =
+    [sum_{k:dk in D,(k,d)=1} t(k)]
+    / [G_A * product_{q|d}(1-g_q)],
+where t(k)=product_{q|k}g_q/(1-g_q), and
+  G_A=sum_{m in D}t(m).
+Since D is downward closed, every k with dk∈D also belongs to D. Hence the numerator is at most G_A, giving the valid bound
+  |w_d*| <= product_{q|d}(1-g_q)^(-1).
+This is the correct general coefficient bound. It may still grow with d and does not by itself control E_A.
+
+If D is the full Boolean support of all squarefree products of the local primes, then the product factorization is exact and w_d*=mu(d), so |w_d*|=1. That special case is not the truncated level support used in the intended sieve.
+
+D97's exact interval discrepancy identity is unaffected. The preferred receiver remains the weighted sum of exact CRT product-set discrepancies; no coefficient-size closure is claimed.
