@@ -462,3 +462,25 @@ omission and stale README root were fixed before submission. No CI
 polling was performed.
 
 Lean source delta this round: +0 lines.
+
+
+## 22. CI cache-foundation correction and second immutable precompile request
+
+Static CI inspection found the first harness used NativeMathlib433 as a path dependency, while the Erdos target pins upstream mathlib at db584cd6d46c92f209a44c0f1c829460d327499d. The private controller keys compatible cache reuse on the dependency named mathlib; the first alias would be classified lean-only.
+
+The harness now pins the exact upstream Mathlib revision and copies the full Erdos lake-manifest dependency graph. This makes the precompile target cache-compatible in principle; source API compatibility remains to be tested by the build.
+
+Corrected immutable request:
+  erdos687-sievecrt-upstream-cache-e01-20261225-02
+  source 94beb816c089eefe50a7adcfd254be19688bfa3d
+  package Erdos687Jacobs/precompile-square-sieve
+  target +Erdos687SquareSieveCache:leanArts
+  worker leaner-e-01
+  scheduler commit 5915c1533abb30fcb31434c75cad8815e28670d1
+  request readback 9431e2fe2537514b813a9b9874f9953f0f11dd7e
+
+The original request remains immutable at its old source commit. Both are SUBMITTED by publication acknowledgement only; no lifecycle observation, poll, compiler receipt or cache receipt exists.
+
+CI workflow/controller static checks found no further scheduler defect. The dependency alias mismatch was fixed in the harness.
+Signal ! applies to the corrected precompile-only submission. No !!.
+Lean source delta this round: +0 lines.
