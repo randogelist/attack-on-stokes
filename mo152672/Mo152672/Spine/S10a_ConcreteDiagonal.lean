@@ -103,11 +103,11 @@ theorem MO152672_DIAGONAL_FROM_LOCAL
   intro V hV hVΩ α hα
   obtain ⟨N,hN⟩ := K.cofinal V hV hVΩ
   have he : Tendsto ε atTop (𝓝 0) := by
-    simpa [ε] using (ENNReal.continuous_ofReal.continuousAt.tendsto.comp
+    simpa [ε, Function.comp_def] using (ENNReal.continuous_ofReal.continuousAt.tendsto.comp
       (tendsto_one_div_add_atTop_nhds_zero_nat :
         Tendsto (fun n : ℕ => 1 / ((n:ℝ)+1)) atTop (𝓝 0)))
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le'
-    tendsto_const_nhds he (Eventually.of_forall (fun n => zero_le _)) ?_
+    tendsto_const_nhds he (Eventually.of_forall (fun n => bot_le)) ?_
   filter_upwards [eventually_ge_atTop N] with n hn
   exact (eLpNorm_mono_measure _ (Measure.restrict_mono
     (hN.trans (K.monotone hn)) le_rfl)).trans ((hf n).2 α hα)
