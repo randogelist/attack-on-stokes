@@ -8680,3 +8680,125 @@ Consequently:
 
 Do not promote D351-D353 to a PAP proof or a complete
 factorial-moment estimate.
+
+
+
+## 287. D359 — Exact residue-class base-variable formulation
+
+Fix p>z and represent each residue class modulo p by
+  r∈{1,…,p}.
+The integers of I in that class are
+  t=r+p h, h∈J_r,
+where J_r is a consecutive interval of length either
+floor(B/p) or ceil(B/p), with endpoint shifts determined by r.
+
+Then
+  T_j(p)
+   = Σ_{r mod p} Σ_{(h_1,…,h_j)∈J_r^j, pairwise distinct}
+       ∏_{i=1}^j 1_{gcd(r+p h_i,Q)=1}.
+
+This is the exact factorial occupancy count. It makes the two
+summation variables explicit:
+- r ranges over p residue classes;
+- each h_i ranges over a short interval of length ≈B/p.
+
+For fixed r and a fixed dual CRT residue R modulo Q_y,
+the D351 factor for q≤y can be represented by requiring each
+h_i to avoid R modulo q, in addition to the actual roughness
+condition h_i≠−r p^{-1} modulo q. Thus for q≤y each h_i
+avoids the union of at most two classes; for y<q≤z it
+avoids the one actual roughness class.
+
+The weighted count for fixed r,R is therefore
+  (A_{r,R}(J_r))_j
+or its ordered version, where
+  A_{r,R}(J_r)=#{h∈J_r:
+       h≠−r p^{-1} (mod q) for all q≤z,
+       h≠R (mod q) for all q≤y}.
+
+This is an exact reorganization after the dual averaging,
+with the distinctness represented by a falling factorial.
+It does not turn the full q≤z roughness condition into a
+small-prime sieve: the forbidden classes for y<q≤z remain.
+
+
+## 288. D360 — Distinguish singular-series collision factors from roughness
+
+The D348 deterministic bound concerns primes q>2j dividing
+differences h_i−h_l. It controls the large-q part of the
+normalized singular-series factor
+  ∏_q [1−ν_q(H)/q]/(1−1/q)^j.
+
+It does NOT control primes q>2j dividing the individual
+linear forms r+p h_i. Those are the actual roughness exclusions
+in D359. The two divisor systems are different:
+  collision divisors: q | (h_i−h_l);
+  roughness divisors: q | (r+p h_i).
+
+A bound on the number of large prime divisors of each difference
+cannot be used to bound the number of h_i removed by roughness.
+In particular, D348 does not close the q>2j portion of the
+actual base-point weight.
+
+This distinction is essential. The remaining large-prime
+roughness condition is a sifted progression problem averaged
+over r and the offset tuples, not a collision-product problem.
+
+
+## 289. D361 — Averaged base-variable target
+
+The correct target after D359 is an averaged factorial count:
+  Σ_{r mod p} (A_r(J_r))_j,
+where
+  A_r(J_r)=#{h∈J_r:
+       gcd(r+p h,Q)=1},
+and the desired comparison is with the Poisson-scale value
+  p (L V(z))^j
+up to the j-dependent factor permitted by HM.
+
+The r-average is over a complete set of residues modulo p,
+but each r has a short, endpoint-dependent interval J_r.
+For fixed h, r↦r+ph is a bijection modulo every q≤z
+only when r is averaged over a complete modulus divisible
+by q; the interval 1≤r≤p is not a complete set modulo q
+unless q|p, which is false for q≤z<p. It is nearly uniform
+with an O(1) remainder per residue, but the j-fold product
+creates a remainder depending on the number of local
+admissible patterns.
+
+A possible route is to separate the O(j)-sized boundary
+classes where J_r changes, then use a multidimensional
+upper-bound sieve in r for the j linear forms
+  r+p h_1,…,r+p h_j.
+The local density is exactly
+  ∏_{q≤z}(1−ν_q(H)/q).
+The sieve dimension is the number of distinct offsets modulo
+q and can be as large as j. At level D≤p, the sieve parameter
+is only log p/log z≈5/2, far below the growing dimension.
+Thus a direct dimension-j upper sieve is not viable.
+
+The required HM estimate must exploit averaging over H
+before applying the sieve in r, or use a dispersion/large-sieve
+method that sees the common r variable and the short offset
+intervals jointly. This is the actual remaining analytic
+problem; the dimension-one D352 estimate alone does not solve it.
+
+
+## 290. D362 — Active WX sharpened
+
+D359 gives the exact two-variable residue/offset formulation.
+D360 prevents an invalid transfer from collision-prime sparsity
+to individual roughness exclusions.
+D361 shows that direct fixed-offset sieve in the base variable
+has growing dimension j and insufficient level.
+
+The promising unresolved operation is therefore to average
+the local density product over the offset tuple H first, while
+retaining the r-dependent finite-interval weight, and only
+then estimate the base-variable sum. This is a weighted
+version of the CRT dualization D351, but its weight is
+A_r(J_r) and its full roughness range extends to z.
+
+No quantitative bound has been proved. The single active WX
+remains the uniform factorial-moment estimate HM, equivalently
+PAP-687.
