@@ -143,7 +143,7 @@ theorem pell_yn_strong_divisibility (m n : ℕ) :
   | H0 =>
       simp [Pell.yn_zero]
   | H1 m n hm ih =>
-      have hmpos : 0 < m := Nat.pos_of_ne_zero hm
+      have hmpos : 0 < m := hm
       rw [← Nat.gcd_rec m n] at ih
       rw [pell_yn_gcd_euclidean m n hmpos, Nat.gcd_comm]
       exact ih
