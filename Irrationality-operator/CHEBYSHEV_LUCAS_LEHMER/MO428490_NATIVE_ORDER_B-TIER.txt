@@ -1102,3 +1102,49 @@ Immutable conditional-prefix request #42:
   request read-back SHA bc33145097f5cad9cb4fb2d677a59628bfb8c370
 Publication and exact five-field read-back confirmed.
 No matching workflow run visible at first read; execution state UNKNOWN.
+
+
+
+21. ISOLATED CONDITIONAL LEAN-ADMIT TARGET — REQUEST #43
+
+User instruction: "Lean admit".
+Interpretation implemented: explicitly admit only the four named CX
+conjectural endpoints, then compile the exact public theorem conditional
+on them. Do not import the unfinished candidate proof modules.
+
+Created root:
+  Irrationality-operator/MO428490Conditional.lean
+  21 lines
+  imports public statement, MO428490_CX and MO428490_AdmittedClosure
+  aliases exact public theorem as OMA.MO428490Conditional.main
+  includes #print axioms main for transitive axiom visibility.
+
+Created opt-in Lake library:
+  MO428490Conditional
+  roots=["MO428490Conditional"]
+  globs only root, public statement, CX module and closure module.
+  Existing defaultTargets unchanged.
+
+Immutable request #43:
+  requests/mo428490-conditional-cx-e05-20261225-43.json
+  source commit 4f9e478fef313b78ef684a7c7d5ca861c5c5e85b
+  package Irrationality-operator
+  target +MO428490Conditional:leanArts
+  worker leaner-e-05
+  publication commit 1b5d256fd452fda1f50326946ee6d8c32cecf19d
+  request read-back SHA 6bb080cdbef31852fb7d4ae838d94eca2415e585
+
+Publication and exact five-field read-back confirmed.
+No matching workflow run visible at first read; execution state UNKNOWN.
+The previous CI prefix PASS predates the CX conversion and does not
+verify this target. Conditional theorem remains unverified until the
+request-bound native worker finishes and diagnostics are read.
+
+Exact tracked Lean source: 21 files, 2141 lines.
+Previous 20-file count: 2120; latest delta +21 Lean lines.
+Baseline 526; cumulative delta +1615 Lean lines.
+CX assumptions: 4 explicit.
+Unconditional WX endpoints: 4 active.
+No WX-to-BX promotion.
+
+Remaining WX endpoints: 4
