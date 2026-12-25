@@ -1,4 +1,4 @@
-import Erdos687Jacobs.Spine.CRT
+import Spine.CRT
 import Mathlib.NumberTheory.Primorial
 import Mathlib.NumberTheory.PrimeCounting
 
