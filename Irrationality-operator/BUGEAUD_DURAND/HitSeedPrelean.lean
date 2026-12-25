@@ -63,7 +63,7 @@ def hitPlan : Plan S.depth where
     rw [BD_childHits_card]
     exact S.occupancy j w
   select := fun j w i => (chosenHit S j w i).1.1
-  extends := by
+  extendsParent := by
     intro j w i
     have hi := (chosenHit S j w i).2
     have he := (Finset.mem_sigma.mp hi).1
