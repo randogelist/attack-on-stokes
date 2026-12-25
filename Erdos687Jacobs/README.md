@@ -71,7 +71,7 @@ The current primary spine is recorded in
 [ERDOS687_ACTIVE_SPINE.md](ERDOS687_ACTIVE_SPINE.md).
 
 The new Lean module
-[ConditionalClosure.lean](Erdos687/Spine/ConditionalClosure.lean)
+[ConditionalClosure.lean](Erdos687Jacobs/Spine/ConditionalClosure.lean)
 defines the explicit input structure `Spine.D12Input`. It contains:
 - a uniform finite survivor certificate for every prime cutoff and every
   arbitrary forbidden-residue assignment;
