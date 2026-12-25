@@ -1126,7 +1126,7 @@ R1 source f0aa7c7a69541eabfc39c165784b0c91207a406d
 R2 source c299543d8e560db27e1c0bc5c3e10dc3794badc3:
   https://github.com/randogelist/test/actions/runs/51744598944
   corrects Mathlib smoothness order to infinity (C∞ instead of Cω);
-  submitted.
+  PASS native, 3867 jobs, six clean audits, compiler exit0.
 +133 Lean source lines, total 2140 (plus 4-line donor repair).
 Remaining for GL_antitoneSpectralLimit: native normalized Fourier L1
 convergence, separated spectra subsequence extraction, stage tiling
