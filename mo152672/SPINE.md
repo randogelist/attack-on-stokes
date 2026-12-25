@@ -89,7 +89,7 @@ under explicit hypotheses:
 Do not assume the derivative family has commuting mixed derivatives.
 Only permute derivatives of χ and φ, where smoothness justifies it.
 
-### Batch B — ordered higher derivatives\n\nSee `B2B_ORDERED_HIGHER_LEIBNIZ.txt`. `B2bA_OrderedWordLeibniz.lean` now formalizes the abstract ordered-subset induction for additive derivation operators. It remains uncompiled and must be instantiated with `partialDeriv`; grouping subsets into multi-indices still requires smooth mixed-partial commutation. Native `iteratedDeriv_mul` is a one-dimensional cross-check; `norm_iteratedFDeriv_mul_le` is only an inequality and is not a substitute.
+### Batch B — ordered higher derivatives\n\nSee `B2B_ORDERED_HIGHER_LEIBNIZ.txt`. `B2bA_OrderedWordLeibniz.lean` formalizes the abstract ordered-subset induction, but its current additivity/Leibniz hypotheses range over all functions. Since totalized `fderiv` is not additive on arbitrary non-differentiable functions, direct instantiation with `partialDeriv` is invalid. The dossier now specifies the required smooth-function subtype (preferred) or a `Good`-predicate restriction. B2b remains WX until that correction is implemented and compiled. Native `iteratedDeriv_mul` is a one-dimensional cross-check; `norm_iteratedFDeriv_mul_le` is only an inequality and is not a substitute.
 
 Induct over the exact `List.finRange d` fold and the repeated coordinate
 iteration in `partialIter`. Keep the derivative order fixed. Prove the
