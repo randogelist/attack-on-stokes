@@ -2012,3 +2012,20 @@ against the chosen base spectrum while preserving every mixed
 frequency zero. These are finite screens, not general obstructions.
 Next: a genuinely frequency-changing construction or finite-prefix
 compactness with a nontrivial all-depth extension guarantee.
+
+FINITE PREFIX CLOSURE R1 (09:18 CET)
+Source 0cd2e398682fb73fab32e0ef2b2101782cdd1df2, FinitePrefixClosure.lean +232 lines.
+https://github.com/randogelist/test/actions/runs/51753979880/job/159993249892
+D04: finite discrete coordinate compact extraction from native donor.
+Fix q_n,r_n,holeMod_n,deadline_n, positive rational floor and summable
+nonnegative rational loss budgets. Each prefix N chooses actual finite
+dependent array (A_i,L_i,C_i,H_i)_{i<=N}. Tests: exact cyclotomic
+pair and rational cardinal floor per stage, rational cost and integer
+refinement per consecutive edge, for each i,j<=N with j>=deadline_i
+require the chosen holes of stage i to be apart from every stage-j
+site. Prefix feasibility unaffected by padding. Compactness yields
+one compatible infinite array IF every depth is feasible under the
+SAME fixed schedule. NDS_B01_of_finite_prefix -> exact prior B01 ->
+NDS_REMOTE_FROM_CXs_AND_FINITE_PREFIX. Strong sufficient reformulation,
+not an assertion that arbitrary-depth feasible prefixes exist.
+R1 compilation pending. No red signal.
