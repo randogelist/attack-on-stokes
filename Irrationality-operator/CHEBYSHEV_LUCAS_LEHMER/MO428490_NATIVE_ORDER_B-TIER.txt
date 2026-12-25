@@ -1516,3 +1516,60 @@ Since the preceding 1052-line snapshot, +84 Lean lines:
   +8 native donor #check lines.
 
 Remaining WX endpoints: 4
+
+
+46. c=3 EVEN-FIBONACCI STRONG-DIVISIBILITY PRE-LEAN
+Created:
+  MO428490_Prelean_Fibonacci.lean
+Candidate declarations:
+  lucasU3
+  fib_four_step
+  lucasU3_eq_fib_even
+  gcd_even_indices
+  fib_even_strong_divisibility
+  lucasU3_strong_divisibility
+
+Core identity:
+  U_n(3)=F_(2n)
+via F_(n+4)=3F_(n+2)-F_n.
+Then Nat.fib_gcd and Nat.gcd_mul_left give:
+  gcd(F_(2m),F_(2n))=F_(2*gcd(m,n)),
+hence:
+  gcd(U_m(3),U_n(3))=U_gcd(m,n)(3).
+
+This is a full source-level strong-divisibility candidate for c=3,
+but it remains uncompiled and unaudited; not BX.
+
+47. NATIVE GCD-SCALING PRECOMPILE #11
+NativeImports/MO428490.lean now also checks:
+  Nat.gcd_mul_left
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-11
+  Test request file requests/mo428490-native-precompile-e04-20261225-11.json
+  publication acknowledgement 0cc4e90dd41e3a3ac0f888f926acc35372dcb318
+  request read-back SHA de2c20b9d56e755ea17a37b843a0e509459f459b
+  source commit ec41de67d044ba4ad2bc28413e00a5a00000f3bc
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 173
+  total 1201
+Baseline 526 lines; net +675 Lean lines.
+Since the preceding 1136-line snapshot, +65 lines:
+  +64 Fibonacci proof-source lines
+  +1 native gcd-scaling #check line.
+
+Remaining WX endpoints: 4
