@@ -134,7 +134,7 @@ theorem NDS_switch_cost {d k q : ℕ} (hk : 0 < k) (hq : 0 < q)
       gridMass (k*q) (switchCommon A₀ A) + switchLoss (q := q) A₀ A := by
     unfold gridMass switchLoss
     rw [NDS_switchCarrier_card hk A A₀ hcard,← add_mul]
-    exact mul_le_mul_right' hcast _
+    gcongr
   exact ⟨hmass ▸ hright,hright⟩
 
 /-- Exact omission of a switched-out digit, by injectivity of the encoding. -/
