@@ -7453,3 +7453,104 @@ difference graph before taking absolute values.
 
 D322-D324 are exact local algebra and combinatorial reductions.
 The uniform weighted graph sum remains the same active PAP-687 WX.
+
+
+
+## 249. D325 — Canonical star-forest merge bound
+
+Fix a tuple t=(t_1,…,t_m). Start from its integer-equality
+blocks; each block carries its multiplicity among the m coordinates.
+For a prime p, the final residue classes modulo p group these
+integer-equality blocks into components.
+
+In each component choose the least-index integer-equality block
+as root, and attach every other block directly to that root.
+This defines a deterministic star forest. Merge the blocks in
+increasing index order. At every step the current cluster has
+some total coordinate size a and the next block has size b.
+D323 gives the exact increment
+  Δ_{a,b}=(u^a−v^a)(u^b−v^b)v^{m-a-b},
+  u=1−1/p, v=−1/p.
+
+If a component contains s equality blocks with total coordinate
+multiplicity M, then every merge in that component has
+a+b≤M. Therefore
+  |Δ_{a,b}|≤(1+1/p)^2 p^{-(m-M)}.
+There are s−1 merges in that component. Summing over all
+components gives the exact telescoping representation and bound
+  |K_{p,m}(π_p)−K_{p,m}(π_Z)|
+   ≤ (1+1/p)^2
+       Σ_{components C}(s_C−1) p^{-(m-M_C)}.
+
+Here s_C counts integer-equality blocks in C and M_C counts
+tuple coordinates in C. Since M_C≤c+1 for collision rank
+c=m−r, every exponent m−M_C is at least r−1. Hence
+  |K_{p,m}(π_p)−K_{p,m}(π_Z)|
+    ≤ (1+1/p)^2 c p^{-(r−1)}.
+
+This is a sharper canonical form of the D322 rank bound:
+the number of merge edges is exactly c, and each edge is
+labelled by a specific difference from the component root.
+It does not estimate the tuple sum.
+
+
+## 250. D326 — Collision edges as prime divisors of anchored differences
+
+For each final residue component C, let its canonical root
+integer value be v_C. For every other distinct integer value
+w in C, the star edge is labelled by the nonzero difference
+d_{C,w}=w−v_C.
+
+The prime p creates that component precisely when
+  p | d_{C,w}
+for every edge in its star. In particular, p divides at least
+one of the at most m−r anchored differences.
+
+The D325 correction can therefore be written as a sum over
+pairs (p,e), where e is a canonical anchored difference and
+p divides e, with the edge weight
+  (u^a−v^a)(u^b−v^b)v^{m-a-b}
+determined by the current accumulated multiplicity a and
+the next block multiplicity b.
+
+This gives a deterministic map from every exceptional prime
+collision to a small set of anchored integer differences. It
+avoids summing over all possible spanning trees and removes
+the m^{m−2} Cayley factor from the combinatorial description.
+
+The anchor and merge order depend on the tuple and p through
+the residue components. To use D125, one must group tuples
+so that these anchors are fixed on each group; otherwise the
+offset family changes with p and the subset-averaging theorem
+cannot be applied directly.
+
+
+## 251. D327 — Precise D125 transfer obligation
+
+After fixing an integer-equality partition and a canonical
+anchor in each prospective collision component, the relevant
+offsets are differences
+  d_i=t_i−t_anchor.
+
+The D125 donor controls averaged products over a uniformly
+chosen subset A of distinct offsets, of the shape
+  E_A ∏_{q|∏_{d∈A}d}(1+m/q) ≤ exp(Cm),
+under its stated size/range hypotheses.
+
+The PAP moment sum instead samples ordered coordinates from
+  S_I={t∈I:gcd(t,P(z))=1}
+and weights them by the signed centered kernel. The missing
+comparison is an inequality that transfers the rough-tuple
+measure, conditional on its equality partition, to the
+uniform-subset measure required by D125, with a loss at most
+exp(O(m)) and without replacing the signed kernel by its
+absolute value.
+
+No such comparison is currently established. In particular,
+the fact that S_I has density about 1/log z is not enough:
+conditioning all m coordinates to be rough can bias the
+difference offsets and their large-prime divisors.
+
+D325-D327 thus give a deterministic graph representation and
+identify the exact averaging transfer needed to exploit D125.
+The uniform HM estimate remains open.
