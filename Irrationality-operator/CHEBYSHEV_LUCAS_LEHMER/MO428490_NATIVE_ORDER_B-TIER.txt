@@ -827,3 +827,25 @@ The E20/E21 endpoint inventory was updated at:
 Latest inventory commit:
   eb203d1edcf8c0cd7bfda74cf62167a7b4d8359e
 No Leaner-04 compilation or axiom audit was performed.
+
+
+26. PRE-LEAN E23 — LUCAS ZERO / ORDER EQUIVALENCE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  cc409d2436485f25b90ace258ef16f70a9999380
+Candidate declarations:
+  lucasTraceU
+  lucasTraceU_zero
+  lucasTraceU_one
+  lucasTraceU_step
+  lucasTraceU_eq_binet
+  lucasTraceU_zero_iff_pow_eq_one
+  lucasTraceU_zero_iff_order_dvd
+
+The Binet identity in the algebraic closure yields:
+  U_n(c)=0 iff t^(2*n)=1 iff orderOf(t)|2*n,
+provided t≠0 and t≠t⁻¹. This is the exact local criterion required
+for each prime q|N. It is not a prime-power lifting theorem.
+The E23 inventory was updated in MO428490_ENDPOINT_PREBUILD.md.
+No native compile or axiom audit was performed.
