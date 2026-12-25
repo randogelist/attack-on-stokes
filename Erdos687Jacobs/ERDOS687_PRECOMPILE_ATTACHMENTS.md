@@ -1743,3 +1743,58 @@ Lean source delta for Batch F:
   FirstRemovalLedger.lean: +40 lines.
   Main Erdős theorem spine: +0 lines.
 Signal: ! precompile-only submission. No !! serious attempt observed RUNNING.
+
+
+## 39. CI failure repair and narrowed precompile targets
+
+Native evidence:
+- Batch C FrontierPrime: PASS, run 51713741326, 8,706 jobs, exit 0.
+- Batch E FrontierWitness DFT: PASS, run 51715049392, 2,009 jobs, exit 0; modules Grid, DFT and library root built.
+- Batch A broad AttackOnCollatz.SieveCRT: FAILED, run 51714641761.
+  The source closure is not compatible with the target upstream Mathlib
+  pin: FiniteSquareSieve has real syntax/API/proof errors at lines 41,
+  173, 165 and 294. Do not retry the full donor unchanged.
+- Batch D full D111: FAILED, run 51715044440.
+  Errors at D111Operator.lean lines 67, 83, 103, 105 and 153. The
+  cross-prime expansion is not compiled.
+
+Batch D narrowed core:
+- New `D111Core.lean` contains only the initial five declarations whose
+  proof bodies had no diagnostics in the full-module compiler log:
+  d111LocalFourierSum, d111SignedImage, d111_count_extensions,
+  d111SignedFactor, d111_signed_product_expand.
+- Library/target: D111Core / +D111Core:leanArts.
+- Source commit: dedb03582697c7faca71bcc7014454b73fc6fdb3.
+- Request: erdos687-d111-core-precompile-e02-20261225-01.
+- Assigned worker: leaner-e-02.
+- This is not the D111 cross-prime moment expansion.
+
+Batch G — isolated CRT interval row operator:
+- Extracted the exact intervalResidue, intervalResidue_card_bounds and
+  intervalResidue_error_le_one source from AttackOnCollatz.SieveCRT.
+- Defined the positive interval directly, avoiding the unrelated
+  FiniteSquareSieve dependency closure.
+- Source: precompile-crt-row/CRTRow.lean, 96 lines.
+- Library/target: CRTRow / +CRTRow:leanArts.
+- Source commit: 2f752c8238354b85c25f5fc01e79477c51b30f1f.
+- Request: erdos687-crt-row-precompile-e03-20261225-01.
+- Scheduler publication: f8d9f753fd3a31ec28e98f223fd978845c80db07.
+- Assigned worker: leaner-e-03.
+- This is an ambient interval row estimate, not the survivor-conditioned
+  D12 estimate.
+
+Batch F first-removal ledger remains submitted on E-01; no native result
+is yet recorded. The prior D111 and DFT wrapper requests are not retried:
+their corrected/narrowed successors have new immutable IDs.
+
+Signal:
+- ! — batches C and E have native precompile PASS; narrowed D and G
+  submitted for precompilation.
+- !! — no serious D12/D95/D100 mathematical closure attempt is observed
+  RUNNING.
+
+Lean source delta from this repair:
+- D111Core: +60 lines.
+- CRTRow: +96 lines.
+- Total new Lean source: +156 lines.
+- Main Erdős theorem spine: +0 lines.
