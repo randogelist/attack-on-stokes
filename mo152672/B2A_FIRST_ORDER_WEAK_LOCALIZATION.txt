@@ -1,0 +1,75 @@
+mo-152672 — B2a first-order weak localization preparation
+===========================================================
+
+Frozen target
+-------------
+OMA.S_mo_152672.mainStatement : Prop
+Original definitions are in Mo152672/Main.lean. Do not change their
+proposition or the List.finRange.foldr convention.
+
+Native anchors
+--------------
+1. Mathlib.Analysis.Calculus.FDeriv.Mul:
+   HasFDerivAt.mul / fderiv_mul.
+2. Spine/lateral/D1-TRANSFER/WeakMomentum.lean:
+   private theorem prodD — exact scalar coordinate product rule obtained
+   by evaluating the derivative of a product on the Euclidean basis.
+3. Same file:
+   private theorem ibp — compact-support integration by parts using
+   integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable.
+4. Existing mo-152672 S03:
+   partialIter_eq_partialFold preserves the exact fold order.
+
+New source
+----------
+S04a_SmoothProductRule.lean proves the pointwise identity for the actual
+partialDeriv definition:
+  partialDeriv i (f*g)
+    = partialDeriv i f * g + f * partialDeriv i g
+for smooth f and g.
+
+This is an actual Lean theorem candidate, not merely a goal contract.
+It is submitted separately for native verification.
+
+First-order weak product derivation
+-----------------------------------
+Let e_i(j)=1 when j=i and 0 otherwise. Let χ be smooth with compact
+support K contained in Ω, and let φ be a smooth compactly supported test.
+
+The original weak identity, applied to ψ=χφ, gives
+  ∫ g χφ = - ∫ u partialIter(e_i)(χφ).
+
+To reach the target, establish the exact adapter
+  partialIter(e_i)(χφ) = partialDeriv i (χφ),
+then apply S04a:
+  partialDeriv i (χφ)
+    = (partialDeriv i χ)φ + χ(partialDeriv i φ).
+
+Substitution gives
+  ∫ χg φ
+    = -∫ u (partialDeriv i χ)φ - ∫ χu partialDeriv i φ.
+Rearrange:
+  ∫ ((partialDeriv i χ)u + χg)φ
+    = -∫ χu partialDeriv i φ.
+
+Support and integrability obligations
+-------------------------------------
+W1. Prove HasCompactSupport (χ*φ) from compact support of χ.
+W2. Prove tsupport (χ*φ) ⊆ Ω from tsupport χ ⊆ Ω.
+W3. Prove partialIter(e_i) = partialDeriv i for the exact fold.
+W4. Justify all three integrals. The factors involving χ or its derivative
+    are supported in K. Use local MemLp data on a compact K'⊆Ω containing
+    K and boundedness/continuity of χ, φ and their derivatives.
+W5. Match the sign convention in HasWeakPartial: its right side has
+    (-1)^|e_i| = -1.
+
+Do not silently commute derivatives of u. No such commutation is needed
+for the first-order product rule. Higher-order induction must preserve the
+original fold and only use smooth mixed-partial commutation for χ and φ.
+
+Status
+------
+S04a pointwise product rule: source added; native Lean pass pending.
+W1–W5: WX, not yet proved in Lean.
+S04 global weak localization: remains open until W1–W5 and the ordered
+higher-order induction are complete.
