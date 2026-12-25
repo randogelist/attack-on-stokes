@@ -5,6 +5,7 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.Polynomial.Splits
 import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
@@ -172,6 +173,14 @@ retain compatible compiled artifacts on the native E cache.
 #check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
 #check Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
 #check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+
+/-! ## Frobenius fixed-root descent through split polynomials -/
+#check Polynomial.splits_iff_card_roots
+#check Polynomial.Splits.mem_range_of_isRoot
+#check Polynomial.Splits.roots_map_of_injective
+#check FiniteField.roots_X_pow_card_sub_X
+#check FiniteField.X_pow_card_sub_X_natDegree_eq
+#check FiniteField.X_pow_card_sub_X_ne_zero
 
 /-! ## Quadratic discriminant and separability interfaces -/
 #check FiniteField.unit_isSquare_iff
