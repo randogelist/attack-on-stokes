@@ -170,3 +170,17 @@ Both modules are included in request
 mo152672-b2a-b2b-smooth-subtype-e07-20261225-r10.
 Source commit: f839a31af2e80ef04ea4021e81e2c1d2ca6e6c6e.
 Compiler verification pending.
+
+
+## r10 diagnostics and r11 corrections
+
+Run 51747211799 failed only in B2bA's final equality between a sum of
+pointwise two-term sums and the sum of the two split lists, and S04j's
+finite-measure proof. r11 now:
+- proves the sum distribution by an explicit induction on the split list;
+- uses Measure.restrict_apply_univ to reduce finiteness to compact K;
+- includes B2bC_PartialIterWordAdapter.lean, which expands each α_i
+  into a repeated coordinate block in List.finRange order and identifies
+  the resulting ordered word with the original partialIter fold.
+
+Request r11 is published; verification pending.
