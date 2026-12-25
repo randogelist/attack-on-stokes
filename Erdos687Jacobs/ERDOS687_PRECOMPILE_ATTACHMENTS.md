@@ -318,3 +318,31 @@ The exact reusable declarations remain:
 The isolated cache producer still targets only AttackOnCollatz.FiniteReindex and AttackOnCollatz.FiniteSquareSieve. The translated-residue receiver is not yet ready to compile.
 
 No local Lean/Lake/kernel execution. No CI request submitted. No cache artifact exists. The provider pin remains runtime-unimplemented/unverified, so neither ! nor !! is warranted.
+
+
+## 16. CORRECTION to D91: no scalar polynomial encoding
+
+The proposed scalar product
+  F(a)=product_{q<=u} product_{k in A}(a-b_{q,k})
+does NOT satisfy
+  q|F(a) iff a mod q lies in R_q(A),
+because a factor belonging to a different prime q' can also be divisible by q. This invalidates the claimed scalar-integer input to largePrime_card_le_squareSum. Withdraw that direct adapter.
+
+The correct exact object is the family of local polynomials
+  F_q(a)=product_{k in A}(a-b_{q,k}),
+with
+  q|F_q(a) iff a mod q lies in R_q(A).
+Admissibility is the vector of conditions q∤F_q(a), one for each q≤u. It is not equivalent to avoiding small prime divisors of one scalar product.
+
+Therefore the donor must be generalized from one integer divisibility predicate d|n to a vector/local predicate:
+  LocalAvoid(a,d) := for every q|d, q∤F_q(a),
+or, for the complementary square-sieve majorant,
+  LocalHit(a,d) := for every q|d, q|F_q(a).
+The row count is then a CRT count with rho_A(d)=product_{q|d}nu_q(A), and the main density rho_A(d)/d. The pair expansion remains algebraically available for any chosen local weights, but the donor's pointwise large-prime majorant must be reproved for LocalAvoid; it is not inherited from the scalar integer lemma.
+
+D92's rho-error calculation remains valid for this local predicate:
+  |#{a<p: LocalHit(a,l)} - p*rho_A(l)/l| <= rho_A(l).
+The weighted error remains E_rho=sum_{d,e}|w_d w_e|rho_A(lcm(d,e)).
+D93 remains the correct optimization target, now explicitly a multi-modulus Selberg/square-sieve operator rather than an integer-valued polynomial square sieve.
+
+This correction preserves the useful CRT row analysis but removes the invalid scalar reduction. No proof or evidence promotion is claimed.
