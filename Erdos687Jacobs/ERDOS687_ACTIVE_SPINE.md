@@ -1392,3 +1392,19 @@ FROZEN_ERDOS_MIN is an exact named alias of the frozen PAP-687 strict occupancy 
 The alias register indexes the project's exact identities and candidate providers: D140/D141/D145, D10/D11/D14/D16, D17/D19/D20/D22-D25/D34-D42, D43-D62, D406-D412, and D413-D436. It also records the withdrawn/corrected claims so they cannot be reused as proof steps.
 
 Active primitive WX count remains 1: the uniform strict occupancy inequality. No BX or Lean evidence promotion occurred.
+
+
+## 11. FROZEN_ERDOS_MIN — native pre-Lean alias
+
+Prepared module: Erdos687Jacobs.Spine.FrozenErdosMin
+Source: Erdos687Jacobs/Spine/FrozenErdosMin.lean
+
+The module defines FROZEN_ERDOS_MIN as an abbreviation of the existing
+Spine.PAP687 carrier and exposes the exact equivalence, occupancy-budget
+projection, and conditional downstream closure. The package root imports
+the module. No second structure or additional arithmetic assumption is
+introduced.
+
+Static inspection only; no Lean execution or worker request. Native
+compilation remains UNKNOWN. The primitive strict occupancy budget
+remains WX; no BX or A-Tierability promotion.
