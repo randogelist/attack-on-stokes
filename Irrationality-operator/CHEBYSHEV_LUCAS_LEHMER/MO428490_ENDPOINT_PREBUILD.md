@@ -534,3 +534,31 @@ reverse divisibility and full strong-divisibility identity.
 The Euclidean gcd/coprime native donors are attached in
 NativeImports.MO428490 and included in precompile request #09.
 The final reduction theorem remains a source task, not a closed endpoint.
+
+
+## E22a — Exact Legendre/discriminant branch pre-Lean
+
+Created:
+  MO428490_Prelean_Legendre.lean
+
+Candidate declarations:
+  discriminant_legendre_eq_one_iff_isSquare
+  discriminant_legendre_eq_neg_one_iff_not_isSquare
+  discriminant_legendre_cases
+
+For q prime, a∈ℤ and D=(a:ZMod q)^2−4:
+  legendreSym q (a²−4)=1 ↔ IsSquare D, provided D≠0;
+  legendreSym q (a²−4)=−1 ↔ ¬ IsSquare D;
+  if D≠0, the symbol is exactly +1 or −1.
+
+This directly instantiates native:
+  legendreSym.eq_one_iff
+  legendreSym.eq_neg_one_iff
+  legendreSym.eq_one_or_neg_one
+
+The native declarations were already present in NativeImports.MO428490,
+so no additional precompile request or import change was necessary.
+This closes only the character-to-square classification wrapper.
+The separate quadratic formula, polynomial splitting/irreducibility,
+and Frobenius action on the chosen root remain open. No WX is discharged.
+Source candidate is uncompiled and unaudited.
