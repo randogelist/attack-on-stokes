@@ -363,3 +363,57 @@ are not additional active obligations unless a route is explicitly
 selected and its independent necessity established.
 
 Remaining WX endpoints: 1
+
+
+## 11. Pre-Lean — native carrier attachment
+
+Prepared Lean module:
+  Erdos687Jacobs/Spine/FrozenErdosMin.lean
+Lean module:
+  Erdos687Jacobs.Spine.FrozenErdosMin
+
+Existing carrier reused:
+  Erdos687Jacobs.Spine.PAP687
+  source: Erdos687Jacobs/Spine/D90Attempt.lean
+
+Prepared declarations:
+  FROZEN_ERDOS_MIN : Type := PAP687
+  frozenErdosMin_iff_PAP687 :
+    FROZEN_ERDOS_MIN ↔ PAP687
+  frozenErdosMin_budget (h : FROZEN_ERDOS_MIN) :
+    D90UnionBoundBudget h.initial
+  frozenErdosMin_conditional_closure (h : FROZEN_ERDOS_MIN) :
+    LeftToSolve.ERDOS687_MAIER_POMERANCE
+
+The alias module imports the existing PAPClosure receiver and
+introduces no new arithmetic premise, no duplicate structure,
+no sorry, and no evidence promotion. The package root
+Erdos687Jacobs.lean imports the new module.
+
+Static source inspection confirms:
+- the PAP687 carrier still quantifies over every x≥2 and every
+  assignment a : ℕ → ℕ;
+- its initial data retains cutoff_le and the selected growth bound;
+- its primeResidueBudget field is exactly the strict aggregate
+  occupancy inequality;
+- the downstream theorem is reused, not reproved or assumed.
+
+This is source preparation only. No local Lean execution,
+CI request, worker assignment, or native compilation was run.
+Compilation status of the new module and changed package root:
+UNKNOWN.
+
+Source commits:
+  alias module: 600f26cb185652d802ca42fd22b21759eab82494
+  package root import: 8b8a7d717b5178d47495aa07065d8bb0bd255007
+  later source readback confirms module blob:
+    0917c2fdf099dfb722aa47b6a661bdf0cdcf077c
+  package root blob:
+    825152c2ca3e3cf01cf4f7453e40a478be7181ab
+
+Lean source delta:
+  +29 lines new alias module;
+  +1 import line in Erdos687Jacobs.lean.
+No other theorem source changed.
+
+Remaining WX endpoints: 1
