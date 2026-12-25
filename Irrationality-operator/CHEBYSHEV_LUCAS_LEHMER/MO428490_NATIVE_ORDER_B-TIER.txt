@@ -1,0 +1,234 @@
+MO-428490 — NATIVE CHEBYSHEV / LUCAS–LEHMER ORDER SPINE (B-TIER)
+Updated: 2026-12-25
+Public target: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-428490.lean
+Original spine basis: commit 739ae26a549dac15454885937ffea229c6e6e7e4
+Status: B-Tier reduction strengthened; no full closure; no A-Tierability.
+
+0. EXACT PUBLIC ENDPOINT
+Namespace OMA.S_mo_428490.
+Definitions are upstream and must remain unchanged:
+  V : ℕ → ℤ → ℤ
+  N (a : ℤ) (p : ℕ) := (-(a ^ p) - 1) / (-a - 1)
+  S (a s0 : ℤ) : ℕ → ℤ
+  idx (a m : ℤ) : ℕ
+  test (a s0 c m : ℤ) (p : ℕ) : Prop
+Target:
+  ∀ p : ℕ, p.Prime → 3 ≤ p →
+    (test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime) ∧
+    (test (-2) 7 3 (p : ℤ) p → (N (-2) p).natAbs.Prime) ∧
+    (test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime) ∧
+    (test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime).
+Do not alter quantifiers, signed bases, initial values, or idx arguments.
+
+1. UPSTREAM LEFTTOSOLVE STATUS (RECHECKED 2026-12-25)
+Main currently contains:
+  reductions/mo-428490.R1.lean
+  proofs/mo-428490.R1.H1.lean
+The reduction defines H1 = all four implications for prime 3 ≤ p ≤ 31,
+and H2 = all four implications for prime p > 31.
+Exact declarations:
+  OMA.R_mo_428490_R1.H1
+  OMA.R_mo_428490_R1.H2
+  OMA.R_mo_428490_R1.small_exponents
+  OMA.R_mo_428490_R1.main
+The main proof file proves H1 by interval_cases/norm_num and proves the public endpoint from H1 and H2.
+Therefore small exponents are closed; the unresolved branch is p > 31.
+
+Two open upstream batch PRs were rechecked:
+  https://github.com/lefttosolve2/open-math-agents/pull/322268
+  https://github.com/lefttosolve2/open-math-agents/pull/323056
+Both remain open and unmerged at inspection. Both contain a proposed
+reductions/mo-428490.R1.H2.R1.lean. PR #322268 contains the substantive
+670-line algebraic reduction below. PR #323056 contains only a split of
+p = 37 versus p ≠ 37, not a proof of either branch. Do not treat either
+submission, local oma.sh check, or an open PR as merged proof/CI evidence.
+The duplicate path across these PRs is a conflict risk; prefer the substantive
+#322268 mathematical reduction if continuing upstream review.
+
+2. SUBSTANTIVE UPSTREAM ALGEBRA REDUCTION (PR #322268; NOT MERGED)
+Proposed file:
+  reductions/mo-428490.R1.H2.R1.lean
+Exact declaration names (private unless noted):
+  U
+  V_step
+  U_step
+  trace_gap
+  trace_difference
+  trace_add
+  trace_composition
+  iteration_trace
+  fib_even_step
+  U_three_eq_fib
+  U_four_eq_chebyshev
+  N_neg_two_eq
+  N_pos_two_eq
+  N_pos_three_eq
+  N_neg_three_eq
+  coprime_five_of_not_dvd
+  coprime_twelve_of_odd_not_three
+  idx_pos_two_mod1
+  idx_pos_two_mod3
+  idx_neg_two_mod1
+  idx_neg_two_mod3
+  idx_pos_three_mod1
+  idx_pos_three_mod3
+  idx_neg_three_mod1
+  S_two_eq
+  S_three_eq
+  modEq_imp_dvd_sub
+Public reduction declarations:
+  H1 (Mersenne / a = -2)
+  H2 (Wagstaff / a = 2)
+  H3 (base-3 Wagstaff / a = 3)
+  H4 (base-3 repunit / a = -3)
+  main : H1 → H2 → H3 → H4 → OMA.R_mo_428490_R1.H2
+
+The proposal derives the exact trace composition:
+  V (m*n) c = V m (V n c)
+and exact iteration:
+  S a (V a.natAbs c) i = V (a.natAbs^(i+1)) c.
+It derives:
+  V (m+n) c - V (m-n) c
+    = (c^2-4) * U m c * U n c, for n ≤ m.
+For A=(M+k)/2 and B=(M-k)/2 this is the requested
+  V M c - V k c = (c^2-4) * U A c * U B c.
+It identifies U n 3 = Nat.fib (2*n), and
+  U n 4 = (Polynomial.Chebyshev.U ℤ (n-1)).eval 2.
+It derives the exact four integer N formulas for odd prime p:
+  N (-2) p = 2^p - 1
+  N 2 p   = (2^p + 1)/3
+  N 3 p   = (3^p + 1)/4
+  N (-3) p = (3^p - 1)/2.
+It also derives idx reductions and coprimality allowing cancellation of
+the fixed discriminants 5 and 12.
+
+Important status distinction: these declarations occur in an open PR patch,
+not on upstream main and not in this repository's native Lean cache as
+verified declarations. The patch body is a mathematical/formal candidate;
+it is not evidence of native Leaner CI PASS or axiom audit.
+
+3. FOUR REMAINING WX ENDPOINTS
+The proposed reduction factors the large-exponent public branch into four
+independent primality implications:
+
+WX1 (a = -2, Mersenne):
+  ∀ p prime, p>31,
+    p%4=3 → (2^p-1) | (Nat.fib (2^p))^2 → Prime(2^p-1)
+  and
+    p%4=1 → (2^p-1) | Nat.fib(2^p+2)*Nat.fib(2^p-2)
+      → Prime(2^p-1).
+
+WX2 (a = 2, Wagstaff):
+  ∀ p prime, p>31,
+    p%4=1 → ((2^p+1)/3) | Nat.fib(2^p+2)*Nat.fib(2^p-2)
+      → Prime((2^p+1)/3)
+  and
+    p%4=3 → ((2^p+1)/3) | Nat.fib(2^p+4)*Nat.fib(2^p-4)
+      → Prime((2^p+1)/3).
+
+WX3 (a = 3, base-3 Wagstaff):
+  ∀ p prime, p>31, the two residue-class cases of the exact Chebyshev-U
+  product divisibility stated in proposed H3 imply Prime((3^p+1)/4).
+
+WX4 (a = -3, base-3 repunit):
+  ∀ p prime, p>31,
+    ((3^p-1)/2) | U_{m+1}(2)*U_{m-2}(2)
+      → Prime((3^p-1)/2), m=(3^p-1)/2,
+  where U_n(2) is Polynomial.Chebyshev.U ℤ (n-1) evaluated at 2.
+
+These are not established merely by proving trace identities or by proving
+prime(N) -> test. The difficult direction remains divisibility -> primality.
+No endpoint among WX1–WX4 is closed here.
+
+4. NATIVE LEAN DONORS INSPECTED (SOURCE TYPES)
+At repository revision inspected on 2026-12-25:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LucasLehmer.lean
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LucasPrimality.lean
+
+LucasLehmer.lean defines:
+  mersenne (p : ℕ) : ℕ := 2^p - 1
+  LucasLehmer.s, sZMod, sMod
+  LucasLehmer.X q := ZMod q × ZMod q
+  LucasLehmer.X.ω, ωb, ω_mul_ωb, closed_form
+  LucasLehmer.ωUnit
+  LucasLehmer.order_ω
+  LucasLehmer.order_ineq
+  LucasLehmerTest
+and theorems:
+  LucasLehmer.lucas_lehmer_sufficiency
+  LucasLehmer.lucas_lehmer_necessity.
+The standard Mathlib theorem is
+  lucas_lehmer_sufficiency (p : ℕ) (w : 1 < p) :
+    LucasLehmerTest p → (mersenne p).Prime.
+Its proof uses the minimum prime factor q, a quadratic algebra X q,
+a unit ω with order exactly 2^p, and the bound
+  2^p < q^2.
+This is a genuine structural donor for composite exclusion in WX1,
+but it is not the same recurrence/seed/trace condition and is not yet
+an exact proof of WX1. It does not directly solve WX2–WX4.
+
+LucasPrimality.lean defines and proves:
+  lucas_primality
+  reverse_lucas_primality
+  lucas_primality_iff.
+These are ordinary multiplicative-order certificates in ZMod p, requiring
+a witness of order p-1. They are not direct proofs of any WX endpoint:
+the public test only gives a split order alternative for each prime
+factor, not a single primitive-root witness of order N-1.
+
+The Universal Prime Monster source is not an appropriate donor for this
+primality task: its inspected B-Tier theorem bounds polynomial evaluation
+image cardinalities and circuit degree/depth over finite fields. It contains
+no matching Lucas sequence, quadratic-extension order, or composite
+exclusion theorem. Do not claim a native import or direct attachment.
+
+5. FINITE-FIELD ORDER REDUCTION (ON PAPER)
+For a prime q|N, with q not dividing D=c^2-4, let t be a root of
+X^2-cX+1 in F_(q^2). Then t is a unit, t+t^-1=c.
+Writing χ=(D/q), Frobenius gives t^q=t in the split case and t^q=t^-1
+in the nonsplit case, so ord(t) | q-χ.
+The local trace congruence is equivalent to:
+  ord(t) | M-k OR ord(t) | M+k.
+This is a local necessary condition for every prime divisor q|N. It is not
+a global composite exclusion, particularly for non-squarefree N.
+The finite-field construction, Frobenius/order divisibility, and local
+equivalence remain B-Tier derivations until corresponding native Lean
+declarations and axiom audits are inspected.
+
+6. COUNTEREXAMPLE SEARCH (BOUNDED, NOT A PROOF)
+A bounded modular recurrence screen was run for odd prime p≤1200, all
+four signed bases, using the exact public recurrence iteration modulo N
+and the public idx formula. It found no composite passing case with a
+detected factor below 200000. This is only a bounded small-factor screen:
+it does not certify primality of all tested N, does not exclude composites
+whose least factor exceeds the search cap, and is not evidence for the
+universal theorem. No counterexample found.
+
+7. AXIOM / CI / PUBLICATION STATUS
+No native Lean compilation was run by this inspection.
+No native axiom audit was run.
+No Leaner worker result for this MO-428490 reduction was obtained.
+The open upstream PR claims oma.sh checks but remains unmerged; that does
+not satisfy the acceptance condition of native Lean CI PASS.
+No proof with sorry/admit or extra research axioms is accepted.
+A final audit must show only propext, Classical.choice, Quot.sound.
+
+8. NEXT WORK
+1. Port the PR #322268 trace identities into the native E-worker package
+   only after its upstream reduction status is resolved; preserve exact
+   upstream public definitions.
+2. Build the quadratic-extension unit for each q|N in a single generic
+   theorem parameterized by c and D, then specialize c=3,4.
+3. Derive a rank-of-apparition / order lower bound from q|U_A or q|U_B.
+   Do not assume ord(t) is A or B: U_A=0 only gives t^(2A)=1 and
+   t^A≠1, so ord(t)|2A but ord(t)∤A; the odd part can be a proper divisor.
+4. Handle the product divisibility across distinct factors and prime powers;
+   in particular do not replace N|xy by a claim that one factor is divisible
+   by N.
+5. Seek an exact analogue of the Mathlib Lucas-Lehmer q^2 bound for WX1,
+   then investigate whether a separate order/valuation argument works
+   for WX2–WX4.
+6. Recheck upstream main, both pending PRs, and new solution PRs before
+   any submission.
+
+Remaining WX endpoints: 4
