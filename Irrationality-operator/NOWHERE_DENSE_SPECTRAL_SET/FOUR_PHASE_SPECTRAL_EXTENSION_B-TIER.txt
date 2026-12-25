@@ -108,3 +108,71 @@ construction. Further regeneration and the all-depth arithmetic
 remain open. No new native PASS claimed by this document.
 
 Delta Lean lines: +0 for this paper and search round.
+
+6. Stronger translate pruning and a smaller slice construction
+For a 96-point spectral pair (C,R), R cannot contain THREE
+distinct translates U,U+g,U+h of the 24-frequency seed.
+Indeed T-T={0,g,h,g+h} is the full two-dimensional subgroup.
+Then for every nonzero d in U-U, W_C(d+k)=0 for all k in this
+subgroup, and W_C(k)=0 for k!=0. Fourier inversion on the four
+spatial slices gives cardinal 24 and orthogonality of U in every
+slice. Their affine ambient dimension is 9; rank rigidity
+contradicts this. Thus the first frequency candidate in section 3
+is eliminated by this stronger filter (its partial 48-row
+certificate remains valid).
+
+Among the 112 four-quadratic-compatible configurations recorded
+from trial 105, 64 contain three translates of U0 or U2 and are
+eliminated. The surviving 48 consist of two U-type and two V-type
+spectra, V a shift of U2, of the form
+  R=U union (U+g) union V union (V+h), g,h distinct.
+If g=h, Fourier inversion splits C into two size-48
+spectral carriers for U union V in a hyperplane. Projected U
+still spans that group and its Walsh coefficients are divisible
+by 8, violating the universal extension divisibility.
+All 48 surviving configurations have distinct g,h. For example:
+  U=U0, g=312, V=U2+426, h=954.
+A search of 336 short tabu trajectories, 168000 steps in total,
+over all 112 candidates found no clique larger than 48;
+this is a heuristic negative, not an upper bound.
+
+For the surviving 2+2 configuration, partition C into four
+affine 512-site slices C_ab by g dot x=a and h dot x=b.
+Orthogonality of all cross U/V pairs and their shifts gives
+zero cross Fourier coefficients on EACH slice, because R-R
+contains d+span(g,h) for every d in U-V, and the 4-point
+Fourier inversion applies. Each fixed-a union of two slices
+has 48 sites and contains U as an orthogonal family; each
+fixed-b union has 48 sites and contains V as an orthogonal family.
+Let A_ab and B_ab be the evaluation matrices of U,V on C_ab.
+Then A_ab^T B_ab=0; the fixed-a sum of A_ab^T A_ab is 48 I24
+and the fixed-b sum of B_ab^T B_ab is 48 I24.
+The two rank inequalities in each fixed union give
+ sum rank(A_ab)>=48 and sum rank(B_ab)>=48.
+Within a slice their column ranges are orthogonal, so
+ rank(A_ab)+rank(B_ab)<=|C_ab|. Summing forces equality everywhere.
+Since the two complementary positive Gram matrices in a fixed
+union sum to 48 I and their ranks sum to 24, each is 48 times
+an orthogonal projector. (Diagonalize the first matrix;
+an eigenvalue strictly between 0 and 48 would contribute to
+both ranks.) Consequently
+ A_ab A_ab^T+B_ab B_ab^T=48 I_|C_ab|,
+ rank(A_ab)=rank(B_ab)=|C_ab|/2
+by trace, as both evaluation matrices have diagonal row norm 24.
+This provides exact smaller slice targets:
+ - choose four even-cardinality sets in dimension 9,
+ - each with orthogonal rows for projected U union V (48 columns),
+   with cross-column zero and each of the two rank fractions;
+ - each fixed-a pair yields the U tight frame 48 I;
+   each fixed-b pair yields the V tight frame 48 I.
+These equations suffice for all 96 spectrum columns to be
+orthogonal by inverse 4-point Fourier expansion. Cardinalities
+sum 96. This is a genuine constructive reduction to 512-site
+slice problems plus pair assembly, instead of a 2048-site clique.
+All 48 remaining configurations have 48 distinct projected
+U/V frequencies on the 9-dimensional quotient; their distinct
+cross difference counts range 188 to 228 (exact enumeration).
+Full slice existence is OPEN. Pursue the slice frame construction,
+not the already excluded triple-translate candidate.
+
+Delta Lean lines: +0 for this paper round.
