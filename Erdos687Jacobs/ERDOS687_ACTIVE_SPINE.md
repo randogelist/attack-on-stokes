@@ -253,3 +253,43 @@ ERDOS687_D84_PRELEAN.md, updated with exact endpoint-window
 decomposition and D88–D90.
 No Lean source or package imports changed; no local execution or CI.
 D82 remains the single primitive arithmetic WX.
+
+
+## 14. Native operator precompile plan
+
+The user-defined precompile phase is now recorded in
+ERDOS687_PRECOMPILE_ATTACHMENTS.md.
+
+Priority donor:
+  AttackOnCollatz.FiniteSquareSieve
+  finiteSieveSquareSum_eq_rows
+  finiteSieveSquareSum_le_energy
+  largePrime_card_le_squareSum
+  finiteSieveEnergy
+  sieveRowCount
+These provide the closest existing native square/energy operators for
+the future D90 translated-residue receiver. Their current predicates are
+divisibility predicates d|n, so a translated-residue CRT adapter remains
+necessary.
+
+Secondary donor:
+  FrontierWitness.MovingFrame / moving_of_cells
+This is only the D67 special-root side branch and does not close D82.
+
+Deferred donor:
+  GPArithmetic.M40.RR moment_spectrum / moment_wave
+The transitive package graph is large and the prime progression moments
+do not directly control adversarial survivor incidences.
+
+Compatibility finding:
+All candidate packages use Lean 4.33.0. Erdős currently depends on
+upstream mathlib commit db584cd6..., while AttackOnCollatz and
+FRONTIER_WITNESS use repository-local NativeMathlib433. A single
+Finset/Powerset source file matches byte-for-byte, but this alone is not
+a full cache-compatibility certificate. Do not add conflicting Mathlib
+package roots or Lake dependencies before full graph reconciliation.
+
+No precompile CI request has been submitted. The next step is to resolve
+the package/cache identity and obtain a module-scoped or minimal
+precompile target for the square-sieve donor. D82/D90 remains the sole
+active WX.
