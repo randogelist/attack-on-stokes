@@ -22,8 +22,7 @@ adversarial parameter space. -/
 abbrev CenterAssignment := P → B
 
 /-- Finite sign alphabet. -/
-def UnitSign : Finset ℂ :=
-  {1, -1}
+abbrev UnitSign := {z : ℂ // z = 1 ∨ z = -1}
 
 /-- Sign assignments taking values in {+1,-1}. -/
 def SignAssignment (P : Type*) := P → UnitSign
