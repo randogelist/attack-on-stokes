@@ -4163,3 +4163,63 @@ Delta:
 Active primitive WX remains one: prove a uniform finite-rank
 approximation or direct multilinear Type-II bound for the
 PAP floor-endpoint kernel, with error below the D177 adjoint budget.
+
+
+## 99. D206 — Downstream Lean prelean: exact interval Fubini adapter
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/IntervalFubini.lean
+Source blob:
+  36d6e453eed59bb91ee8147a0181541dcf489a53
+Static source length: 60 lines.
+Not imported by main.lean and not compiled.
+
+Definitions:
+  PAP687.intervalFubiniSum
+  PAP687.intervalCoefficient
+
+Candidate exact identities:
+  PAP687.intervalFubiniSum_swap
+  PAP687.intervalFubiniSum_eq_coefficients
+
+The module fixes finite E⊂ℕ and M⊂ℤ, interval endpoints A,B,
+and the exact product condition A≤e*m<A+B. It swaps the e and m
+sums and isolates the interval-restricted coefficient for each m.
+This is the finite algebraic core of D201, with negative translated
+interval coordinates retained in ℤ.
+
+Evidence boundary:
+- Prepared source only; no local Lean/Lake/kernel execution.
+- Not imported by main.lean.
+- No worker request or compilation assignment.
+- Exact endpoint formulas and the link to the original J_e
+  definition still need a separate arithmetic adapter.
+- The module contains no Möbius cancellation estimate.
+
+Delta:
+  IntervalFubini: +60 candidate Lean lines.
+  FiniteRank: +73 candidate Lean lines.
+  Total candidate Lean delta: +133.
+  Verified Lean delta: +0.
+
+## 100. Downstream prelean dependency order
+
+1. IntervalFubini: prove and attach the D201 variable swap.
+2. ResidualMertens: formalize the finite convolution identity
+   behind D202 with the fixed-character prefix estimate explicit.
+3. FiniteRank: attach the separable-kernel receiver to the D204
+   outer Type-II form.
+4. PAP packet adapter: define the actual W(m,Q;d,h,b) and prove
+   a uniform finite-rank approximation or direct ℓ² estimate.
+5. Only then import/attach the Vaughan Type-II budget and
+   multiplicative character large-sieve packet bound.
+6. Keep all candidate modules outside main.lean until a native
+   worker has checked them and the analytic hypotheses are explicit.
+
+Prelean status:
+  2 source modules prepared, 133 candidate lines.
+  No source module compiled or kernel-checked.
+  No worker request submitted.
+  No serious attempt running.
+  The D204 finite-rank/Type-II arithmetic factorization remains
+  the single active primitive WX.
