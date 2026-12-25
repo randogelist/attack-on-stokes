@@ -13,13 +13,15 @@ noncomputable section
 theorem BD_geom_sum_cap (r : ℝ) (hr : 0 ≤ r) (hr' : r < 1) (n : ℕ) :
     (∑ i ∈ Finset.range n, r^i) ≤ 1/(1-r) := by
   induction n with
-  | zero => simp [div_nonneg (by norm_num : (0:ℝ) ≤ 1) (by linarith : 0 ≤ 1-r)]
+  | zero =>
+    simp only [Finset.range_zero,Finset.sum_empty]
+    exact div_nonneg (by norm_num) (by linarith)
   | succ n ih =>
     rw [Finset.sum_range_succ']
     simp only [pow_zero,pow_succ,← Finset.sum_mul]
     calc
       _ ≤ (1/(1-r))*r+1 := by
-        exact add_le_add_right (mul_le_mul_of_nonneg_right ih hr) 1
+        exact add_le_add (mul_le_mul_of_nonneg_right ih hr) le_rfl
       _ = _ := by
         field_simp [show 1-r ≠ 0 by linarith]
         <;> ring
