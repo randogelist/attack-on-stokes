@@ -6920,3 +6920,98 @@ centered rough-number occupancy Gram remainder R_centered,
 strong enough to put the full adjoint norm below
   (1−H)√N
 for every adversarial center and sparse signed selector.
+
+
+
+## 232. D310 — Exact empirical covariance form of the centered Gram
+
+Let P be a finite index set of pairwise distinct primes p, let S be
+the actual finite rough population, and choose one residue center b_p
+for each p. Define
+  I_p(n) = 1_{p | n-b_p},
+  X_p(n) = I_p(n) - 1/p,
+  δ_p = sum_{n∈S} I_p(n) - |S|/p.
+
+For p≠q, let b_pq be the native CRT center satisfying
+  I_p(n) I_q(n) = 1_{pq | n-b_pq}.
+Then the centered pair discrepancy is exactly
+  C_pq := sum_{n∈S} X_p(n) X_q(n)
+        = δ_pq - δ_p/q - δ_q/p.
+
+On the diagonal, since I_p²=I_p,
+  sum_{n∈S} X_p(n)^2
+    = |S|(p-1)/p² + (1-2/p)δ_p.
+
+Therefore, for every real selector ε,
+  sum_{n∈S} (sum_p ε_p X_p(n))²
+    = |S| sum_p ε_p²(p-1)/p²
+      + sum_p ε_p²(1-2/p)δ_p
+      + sum_{p≠q} ε_p ε_q C_pq.
+
+This is the empirical covariance identity underlying D301.
+It identifies the complete centered remainder as a covariance
+matrix difference, not as unrelated one-prime and semiprime errors.
+
+Proof: expand the square; use I_p²=I_p on the diagonal and the
+native CRT joint-indicator identity off the diagonal. No averaging,
+independence, or estimate is used.
+
+Status: exact on-paper identity; the source-level algebraic
+decomposition already exists in CenteredOccupancyExpansion.lean.
+The compact covariance formulation is not yet a separately
+compiled Lean endpoint.
+
+
+## 233. D311 — PSD covariance receiver and trace limitation
+
+Define the real matrix
+  K_S(p,q) = sum_{n∈S} X_p(n)X_q(n).
+
+Then K_S is positive semidefinite because, for every real vector ε,
+  εᵀ K_S ε = sum_{n∈S}(sum_p ε_p X_p(n))² ≥ 0.
+
+Its diagonal is
+  K_S(p,p) = |S|(p-1)/p² + (1-2/p)δ_p.
+
+Let D be the diagonal matrix with
+  D(p,p)=|S|(p-1)/p².
+Then the D301 remainder is exactly K_S-D.
+
+This gives a clean spectral reformulation:
+  λ_max(K_S) = λ_max(D + R_S),
+and the required sparse-selector estimate is an upper bound on
+this largest eigenvalue in the selector norm used by D177.
+
+CORRECTION: PSD alone does not close the target. The trace bound
+  λ_max(K_S) ≤ tr(K_S)
+contains the full diagonal main
+  |S| sum_p (p-1)/p²,
+which is generally much larger than the available strict
+survivor margin. Likewise, entrywise absolute values of R_S
+can discard the needed cancellation.
+
+The viable use of PSD is therefore as a structural constraint
+inside a sharper variance/operator argument, not as a standalone
+trace estimate.
+
+Status: exact algebraic/spectral reduction. No quantitative
+uniform bound for λ_max(K_S) has been proved.
+
+
+## 234. D312 — Correct quantitative target after covariance compression
+
+The arithmetic target can now be stated without an artificial
+entrywise error budget. With the exact selector normalization
+and the PAP-specific rough population S, prove
+  sup_{admissible centers}
+  λ_max(K_S)
+    < (1-H)^2 |S|
+(or the precisely equivalent D177 normalization after its
+N/|S| convention is fixed).
+
+The full-box comparison matrix D is known exactly. The remaining
+task is to control the top eigenvalue of K_S-D while preserving
+the covariance constraints and the dependence among the
+small-prime sift conditions defining S.
+
+No estimate is inferred from D310-D311. The endpoint remains WX.
