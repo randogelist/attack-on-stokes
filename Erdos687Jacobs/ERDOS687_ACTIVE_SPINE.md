@@ -223,3 +223,33 @@ uncovered set.
 
 No Lean source or CI work was added in this pre-Lean pass.
 D82 remains the single active arithmetic WX.
+
+
+## 13. D88–D90 pre-Lean extension
+
+The large-prime fiber is now transposed into the residue parameter a_p:
+for n=a+kp, each prior q-sieve condition becomes
+a != a_q-kp (mod q).
+
+The endpoint range is made exact by writing y+1=Kp+r with 0<=r<p:
+the common complete k-window is 1,...,K-1, and the two boundary
+positions k=0,K contribute at most 2 per residue.
+
+D88 gives the exact fixed-window moment identity:
+  sum_{a<p} choose(T_p^o(a),r)
+    = sum_{A subset J_p, |A|=r} |G_{p,A}|.
+For q>|J_p|, the r forbidden residues in the parameter a are distinct.
+
+D89 identifies the remaining upper-sieve difficulty: fixed r leaves a
+p^(1/r) loss when taking a maximum, while growing r requires a
+growing-dimension sieve with a uniform level/remainder not currently
+available.
+
+D90 is the exact receiver: a uniform bound for the sum of |G_{p,A}|
+strong enough to control all selected fibers across p. It remains WX.
+
+Pre-Lean artifact:
+ERDOS687_D84_PRELEAN.md, updated with exact endpoint-window
+decomposition and D88–D90.
+No Lean source or package imports changed; no local execution or CI.
+D82 remains the single primitive arithmetic WX.
