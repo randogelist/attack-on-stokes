@@ -1403,3 +1403,39 @@ D111 is finite combinatorics and a geometric-sum estimate. A Lean module can for
 3. the target-level bound is derived on paper.
 
 No Lean source or Lake changes this round. No new precompile request. Prior A/B requests remain submitted with no lifecycle/cache evidence newly observed. No !/!! status change.
+
+
+## 51. D111 formalization submitted to Leaner-02
+
+New Lean module:
+  Erdos687Jacobs/Spine/D111Attempt.lean
+  49 lines, one explicit sorry at d111_cross_prime_moment_expand.
+
+The statement formalizes the finite cross-prime second-moment expansion:
+- left side: sum over r-element subsets of the offset window;
+- local factors: squared complex Fourier sums over the same subset;
+- right side: signed assignments from Q×Bool to the offset window;
+- assignments grouped by their finite image;
+- binomial coefficient counts the r-subsets containing that image.
+
+The package root now imports D111Attempt.
+
+Immutable request:
+  request_id: erdos687-d111-cross-prime-moment-e02-20261225-06
+  source commit: 3dc24628981f3150c71dd7ec6c1d04a8fc794607
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-02
+  scheduler publication commit: 31638eeb7a1024e153d61ae4460af1a046b98a79
+  exact request readback: 893e1d9e9f97f136019909b318fc283c06427e92
+
+State: SUBMITTED by publication acknowledgement and exact five-field readback.
+No QUEUED/RUNNING/FINISHED observation. No polling performed.
+Therefore !! is not emitted yet. This is a D111 formalization attempt,
+not a D90 closure result. The package also contains the existing D90
+admission; the two explicit admissions are in separate endpoint modules.
+
+Lean source delta:
+  D111Attempt.lean: +49 lines.
+  Erdos687Jacobs.lean: +1 import line.
+  Total: +50 Lean source lines.
