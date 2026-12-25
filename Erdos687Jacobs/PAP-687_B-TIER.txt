@@ -3591,3 +3591,179 @@ D197 is an attachment audit only.
 Lean source delta: +0. No precompile or worker request.
 Active primitive WX remains one: coefficient-aware bilinear
 adapter and uniform smooth Möbius-character packet bound.
+
+
+## 87. D198 — Strongest additional donor: direct Möbius Hardy/Gram energy
+
+Source:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+    URH_MOBIUS_HARDY_GRAM.md, Li_63–Li_67
+    URH_LOCAL_MOBIUS_GRAM.md, Li_68–Li_73
+    URH_DIRECT_MERTENS_ENERGY.md, Li_74–Li_78
+
+These are project B-Tier analytical donors, not native-verified
+Lean operators. Their classical inputs and exact identities must
+retain their stated scope.
+
+### Donor 1 — Li_64/Li_66: character-twisted Mertens bounds
+
+For a fixed primitive Dirichlet character χ, the donor records
+  M_χ(Y)=Σ_{n≤Y}μ(n)χ(n)
+        =O_{χ,ε}(Y^(βχ+ε)),
+where βχ is the actual rightmost nontrivial zero abscissa, and
+the classical fixed-character strong estimate
+  M_χ(Y)≪χ Y exp(−cχ√log Y).
+The first is zero-sensitive; the second is an unconditional
+fixed-character classical estimate. Neither is uniform in
+growing conductor without additional hypotheses.
+
+PAP fit:
+D192 converts the inverse-residue phase into χ(e). This gives
+the correct character variable for these bounds. But the PAP
+sum is restricted to squarefree e|P(z) and has the weight
+G_{e,d}(h), so the unrestricted prefix estimate cannot be
+inserted directly. It becomes attachable after a valid
+partial-summation decomposition of G into smooth dyadic weights
+and a separately controlled z-smooth support boundary.
+
+### Donor 2 — Li_65/Li_72: finite positive Möbius Gram
+
+Li_65 gives the exact log-kernel Gram
+  Hχ(U)=Σ_{m,n}v_m conjugate(v_n)
+       (1/16)e^(−|log(m/n)|)
+       (log(m/n)^2+3|log(m/n)|+3),
+with a positive-definite kernel. Li_72 gives a compactly
+supported spline Gram with an explicit finite matrix K_U(m,n),
+positive semidefinite and banded in log(m/n).
+
+PAP fit:
+After D192, group the e-coefficients by character and dyadic
+size. If the geometric weight G_{e,d}(h) can be represented as
+a linear functional of a smoothed Dirichlet polynomial in e,
+the Li_65/Li_72 positive Gram can control the ℓ² norm of the
+character packet. This is the closest donor for the coefficient
+ℓ² loss identified in D191.
+
+Transfer gap:
+The PAP weight G_e depends on floor(A/e), floor((A+B)/e),
+and modular inverse phases. It is not currently the fixed smooth
+taper used by Li_65/Li_72. A bounded-variation/Mellin adapter
+with a uniform endpoint remainder is required. The Gram donor
+also controls an averaged energy, not the supremum over all
+adversarial centers by itself.
+
+### Donor 3 — Li_73: diagonal/off-diagonal separation
+
+For the local Möbius Gram, the diagonal is bounded by
+  Dχ(U)≪χ (log U)^(7/2) loglog(3U),
+while the positive off-diagonal part carries the exact
+zero-abscissa exponent. The remaining endpoint is explicitly
+the subpower upper bound for the off-diagonal.
+
+PAP fit:
+D184 already diagonalizes the full-residue local Ramanujan Gram.
+The analogous PAP strategy is to split its restricted rough-set
+Gram into:
+  explicit full-residue diagonal/main term
+  + off-diagonal endpoint discrepancy.
+Li_73 is a model for proving that the diagonal is harmless and
+isolating all arithmetic difficulty in the off-diagonal.
+
+Transfer gap:
+The PAP off-diagonal is indexed by CRT centers and semiprime
+moduli pq, not by the multiplicative pairs (m,n) of Li_72.
+Its coefficient kernel must first be mapped to the PAP local
+Ramanujan tensor Gram.
+
+### Donor 4 — Li_76/Li_77: direct prefix energy and fixed-modulus variance
+
+Li_76 gives the exact finite identity
+  Eχ(N)=Σ_{k<N}|Mχ(k)|²/[k(k+1)]
+and its positive Gram kernel
+  Σ_{m,n≤X} μ(m)χ(m) conjugate(μ(n)χ(n))
+       (1/max(m,n)−1/X).
+Li_77 gives the exact fixed-modulus character orthogonality identity
+  V_q(X)=φ(q)⁻¹ Σ_{χ mod q}Eχ(X).
+
+PAP fit:
+Use D192 to group the Möbius divisor coefficients into characters,
+then seek a prefix-energy majorant for the weighted sums
+  Σ_{e≤Y, P⁺(e)≤z} μ(e)χ(e)G_e.
+The direct prefix energy is cheaper than the spline Gram and
+could be the preferred attachment if G_e admits summation by
+parts with a controlled variation norm.
+
+Transfer gap:
+The z-smooth restriction and e-dependent G_e remain. Li_76's
+kernel applies to ordinary prefixes, not arbitrary sparse
+subsets with endpoint weights. Li_77 is fixed-modulus only.
+
+### Donor 5 — Li_78: multiplicative large-sieve conductor average
+
+The donor records
+  Σ_{q≤Q} q/φ(q) Σ_{χ mod q}^*
+       |Σ_{n≤x}a_nχ(n)|²
+    ≤(Q²+x)Σ_{n≤x}|a_n|²,
+and after integrating x^(-2) obtains a direct Mertens-energy
+conductor average.
+
+PAP fit:
+After D192, this is a candidate for summing the character packets
+over moduli d in a controlled range. It can replace a sum of
+individual character bounds by one averaged ℓ² estimate.
+
+Transfer gap:
+The PAP character coefficients α_{d,b,h}(χ) depend on the
+adversarial center b and frequency h. Need an ℓ² coefficient
+bound compatible with the large-sieve weights and the smooth
+e-support. Li_78's conductor average does not yield a bound for
+each fixed d or arbitrary center packet.
+
+### Attachment priority
+
+1. Li_76 direct prefix energy: simplest positive receiver if the
+   G_e weight can be handled by summation by parts.
+2. Li_65/Li_72 finite positive Gram: strongest ℓ² packet donor
+   if a smooth/Mellin adapter is derived.
+3. Li_78 multiplicative large sieve: average over d/χ after the
+   center-dependent coefficients are aggregated.
+4. Li_64/Li_66 Mertens bounds: control smooth dyadic character
+   prefixes, but not the raw z-smooth restriction.
+5. Li_73 diagonal estimate: guide the PAP full-main/off-diagonal
+   split after the local Ramanujan tensor is attached.
+
+Classification:
+- Exact finite Gram/prefix identities: AX candidates on paper.
+- Classical fixed-character Mertens and multiplicative large sieve:
+  external classical theorem inputs, fixed-character/range scope.
+- Their PAP-specific smooth-support transfer: WX.
+- No new CX conjecture is needed for these unconditional donor
+  statements; CX-01 Dirichlet GRH remains optional for a
+  zero-sensitive stronger character bound.
+
+## 88. D199 — Reduced exact bridge target after donor audit
+
+The most economical next theorem is not a full Vaughan identity.
+It is a weighted-prefix transfer lemma:
+
+For each character packet (d,h,χ), find a decomposition
+  G_{e,d}(h)=G^sm_{d,h}(e)+Δ_{d,h}(e)
+such that:
+1. G^sm has a Mellin or bounded-variation representation with
+   norm uniform in d,h,b and interval translation;
+2. the weighted smooth Möbius sum is bounded by Li_76 prefix
+   energy or Li_65/Li_72 finite Gram;
+3. the endpoint remainder satisfies a separate bound whose
+   total over e|P(z), h and χ fits the PAP adjoint budget;
+4. the α_{d,b,h}(χ) coefficients satisfy a multiplicative
+   large-sieve-compatible ℓ² bound when summed over d,h,χ.
+
+This is the precise interface joining D192 to the strongest
+existing project Möbius/Gram donors. It is smaller than the
+previous proposed full smooth-support Vaughan adapter and does
+not assume that the endpoint sawtooth is small.
+
+No proof of this transfer lemma is recorded. It is the same
+single active PAP-687 WX, stated as a concrete donor interface.
+
+Lean source delta: +0. No precompile or worker request.
