@@ -27,7 +27,8 @@ theorem BD_radius_tends_zero : Tendsto cylinderRadius atTop (𝓝 0) := by
   have h := (summable_geometric_of_lt_one
     (by norm_num : (0 : ℝ) ≤ (3:ℝ)⁻¹)
     (by norm_num : (3:ℝ)⁻¹ < 1)).tendsto_atTop_zero
-  simpa only [cylinderRadius, inv_pow] using h
+  change Tendsto (fun n : ℕ => ((3:ℝ)^n)⁻¹) atTop (𝓝 0)
+  simpa only [inv_pow] using h
 
 theorem BD_threshold_radius (s : ℝ) (n : ℕ) :
     threshold s n = cylinderRadius n ^ s := by
@@ -44,8 +45,9 @@ theorem BD_threshold_tends_zero (s : ℝ) (hs : 0 < s) :
     Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (neg_neg_of_pos hs)
   have he (n : ℕ) : threshold s n = ((3 : ℝ)^(-s))^n := by
     unfold threshold
-    rw [BD_weight_zero_pow, ← inv_pow, ← Real.rpow_neg (by norm_num)]
-  simpa only [he] using (summable_geometric_of_lt_one hr hr').tendsto_atTop_zero
+    rw [BugeaudDurand.Contraction.BD_weight_zero_pow, ← inv_pow, ← Real.rpow_neg (by norm_num)]
+  rw [show threshold s = (fun n : ℕ => ((3:ℝ)^(-s))^n) from funext he]
+  exact (summable_geometric_of_lt_one hr hr').tendsto_atTop_zero
 
 /-- Atomlessness follows from the uniform fine-cylinder bound. -/
 theorem BD_restricted_real_singleton_zero (S : HitSchedule) (s : ℝ) (hs : 0 < s)
@@ -172,7 +174,7 @@ theorem BD_hausdorff_positive_from_mass (S : HitSchedule) (s : ℝ)
         norm_num
   have hp : 0 < μ A := by
     rw [show μ A = ENNReal.ofReal ((18:ℝ)⁻¹)*ν A by simp [μ,Measure.smul_apply,smul_eq_mul]]
-    exact mul_pos (ENNReal.ofReal_pos.mpr (by norm_num)) hMass
+    exact ENNReal.mul_pos (ne_of_gt (ENNReal.ofReal_pos.mpr (by norm_num))) (ne_of_gt hMass)
   exact hp.trans_le (Measure.le_iff'.1 hcmp A)
 
 #print axioms BD_restricted_real_singleton_zero
