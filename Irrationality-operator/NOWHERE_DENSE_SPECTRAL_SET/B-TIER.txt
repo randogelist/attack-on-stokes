@@ -759,3 +759,22 @@ example (KLM excludes 1D bounded nowhere-dense spectral sets).
 No paper supplies the complete missing schedule + energy exhaustion.
 Next: native finite lower-frame receiver inspired by L03, then seek
 the actual uniform lower bound for the constructed frequency batches.
+
+LITERATURE DECLARATION PRECOMPILE R1 NATIVE PASS (2026-12-25 07:15 CET)
+Source 1721484fcd95a87a934e2ca4cf58312114a86bae, +195 Lean lines.
+https://github.com/randogelist/test/actions/runs/51737888414/job/159941808373
+3859 jobs, actual compiler and Lake exit 0.
+LiteratureCX.lean:
+  CX_JP: compact-probability orthogonal-family formulation of JP Lemma 3.3.
+  CX_DL: actual DL Theorem 1.2 Rayleigh-form statement, with integer expansive
+    matrices, inverse products, finite integral digit sets, H*H=I,
+    prefix positions and frequencies, weak tail convolution laws,
+    no-overlap, compact support, and uniform positive frame floor.
+  CX_DL_tail: the same theorem's uniform tail Fourier sufficient condition.
+  DL_positiveVolumeAttachment: candidate positive-volume bounded ND carrier
+    and normalized restricted Lebesgue measure equality.
+All four Proposition declarations typechecked and audited to
+[propext, Classical.choice, Quot.sound]. No theorem proofs imported or
+admitted by the declaration check. 1024 NDS Lean lines plus 4 donor repair.
+Next: native spectral-measure-to-spectral-set transport; prove the actual
+Hadamard construction, no-overlap, mass identification and tail floor.
