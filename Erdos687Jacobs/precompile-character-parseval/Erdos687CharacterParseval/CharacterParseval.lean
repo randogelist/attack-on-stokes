@@ -23,7 +23,7 @@ theorem characterGram
     (i j : I) (hi : i ∈ S) (hj : j ∈ S) :
     (∑ χ : DirichletCharacter ℂ q, star (χ (e i)) * χ (e j)) =
       if i = j then (q.totient : ℂ) else 0 := by
-  simp_rw [MulChar.star_apply', MulChar.inv_apply']
+  rw [MulChar.star_apply' (χ) (e i), MulChar.inv_apply_eq_inv']
   rw [DirichletCharacter.sum_char_inv_mul_char_eq ℂ (hunit i hi)]
   by_cases h : i = j
   · subst j
