@@ -986,3 +986,36 @@ Only SUBMITTED is evidenced by request publication. QUEUED/RUNNING/FINISHED,
 native exit code and retained cache receipt are UNKNOWN. No CI/GitHub polling
 or status read was performed. Do not issue !!; no serious proof attempt is
 running. The precompile-only signal is !.
+
+
+33. PRECOMPILE SOURCE-BINDING REPAIR (2026-12-25)
+Static CI-contract inspection found the first request
+  mo428490-native-precompile-e04-20261225-01
+was pinned to source commit 77f584b93369fa606eb83c2adc2fb6d337da718d,
+before the Lake target registration was committed. Since requests are
+immutable, it was superseded rather than edited.
+
+Corrected exact source commit:
+  80de6483ea185d4c2becc7d1d04912aa0a74aa95
+At that revision, read-back confirmed:
+  - lakefile.toml registers NativeImports.MO428490 in the NativeImports library;
+  - NativeImports/MO428490.lean exists;
+  - lean-toolchain is Lean 4.33.0;
+  - lake-manifest.json records the NativeMathlib433 path dependency.
+
+Replacement request:
+  requests/mo428490-native-precompile-e04-20261225-02.json
+  request ID mo428490-native-precompile-e04-20261225-02
+  scheduler publication commit 047295cd5666a071a5c6ddec4c75f8f4e34963f7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+The request was read back from Test main with exact bindings.
+Classification remains ! PRECOMPILE ONLY.
+Request state SUBMITTED; QUEUED/RUNNING/FINISHED, native exit and
+cache receipt UNKNOWN. No CI polling/status read was performed.
+The static binding defect is repaired; successful CI/native execution
+is not yet established.
+
+Remaining WX endpoints: 4
