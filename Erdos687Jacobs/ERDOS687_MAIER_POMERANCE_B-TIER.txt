@@ -1995,3 +1995,107 @@ SIXTEENTH CROSS-INFERENCE PASS: RECTANGULAR CRT ROWS AND THE DIMENSION-TWO SIEVE
     counted because it does not yet meet the sharp D21 scale.
     D55 is AX, not WX.
     Active WX count: 6. No active WX closed in this pass.
+
+
+SEVENTEENTH CROSS-INFERENCE PASS: QUANTITATIVE RECEIVER COST FOR THE NATIVE SQUARE SIEVE
+
+  D57 — ERDOS687_RECTANGLE_SELBERG_ERROR_BUDGET
+    Let divisor support D0 consist of squarefree d<=D0, with real weights
+    w_d. For a pair of support divisors d,e, the combined modulus is
+      m=lcm(d,e)<=D0^2.
+    Applying D55 at modulus m gives a two-variable row error bounded by
+      m(N+L)+m^2 <= D0^2(N+L)+D0^4.
+    Summing the absolute row errors against the pair coefficients gives
+      Error <= (sum_d |w_d|)^2 *
+                (D0^2(N+L)+D0^4).
+    The native AttackOnCollatz.FiniteSquareSieve source supplies the
+    coarse l1 estimate sum|w_d|<=D0^2 for its explicit odd-squarefree
+    weights. Therefore
+      Error <= D0^6(N+L)+D0^8.
+    This is a complete conditional derivation from D55 and the native
+    l1 identity. Classification: AX as an error-budget implication.
+    It does not assert the main term or prove the required analytic bound.
+
+  D58 — ERDOS687_SHORT_SHIFT_LEVEL_BARRIER
+    The expected two-point main term at sieve level D0 is of scale
+      N L / (log D0)^2
+    under Mertens for a dimension-two local density.
+    In the critical range p~x and N=x(log x)^2(loglog x)^C,
+      L=N/p ~= (log x)^2(loglog x)^C.
+    Since N>=L, D57's error is dominated by D0^6 N (up to D0^8).
+    For this error to be o(NL/(log D0)^2), a sufficient level condition is
+      D0^6 (log D0)^2 = o(L).
+    Thus
+      D0 << L^(1/6) / (log L)^(1/3)
+    is a safe scale.
+    At L~(log x)^2(loglog x)^C this permits only
+      D0 << (log x)^(1/3) (loglog x)^(C/6)
+    up to smaller logarithmic factors.
+    The initial survivor density needs prime information up to a much
+    larger cutoff, roughly sqrt(N) times logarithmic factors. Hence the
+    unmodified native l1 bound and D55 rectangle error cannot by
+    themselves reach the needed sieve range.
+    Classification: AX, scale derivation conditional on the stated
+    main-term comparison. It is an obstruction for this particular
+    coarse receiver, not an impossibility theorem for all Selberg weights.
+
+  D59 — ERDOS687_WEIGHTED_RECTANGLE_ENERGY_IMPROVEMENT
+    Required native-source upgrade:
+      replace the crude bound
+        (sum |w_d|)^2 * max_{d,e} rowError(lcm(d,e))
+      by a genuinely averaged weighted error
+        sum_{d,e} |w_d w_e| * Error(lcm(d,e),N,L)
+      exploiting multiplicativity, lcm overlap and the Selberg
+      coefficient signs/structure.
+    To reach D0 near sqrt(L), the weighted error must save about
+      D0^6 / L
+    relative to the coarse bound at the critical range.
+    Existing finiteSieveSquareSum_le_energy retains signed main
+    coefficients but bounds the error by the full l1 square. No
+    stronger residue-rectangle weighted error theorem is currently
+    present in the inspected source.
+    Status: WX provider candidate for D21/D42.
+
+  ADDITIVE LARGE-SIEVE AUDIT
+    The direct additive-character expansion of one residue indicator is
+      1_(n=a_p mod p)=(1/p)sum_{h mod p} e_p(h(n-a_p)).
+    Frequencies h/p have separation as small as 1/x^2 across p<=x.
+    The generic additive large sieve therefore has a conductor term x^2.
+    Since the interval length N~x log^2 x is smaller than x^2, this
+    generic inequality does not produce the required short-interval
+    discrepancy. A successful use would need extra structure:
+      - restrict to a sparse frequency subfamily with stronger spacing;
+      - exploit the exact multiplicative gcd spectrum D37;
+      - or average over p/assignments with a justified cancellation input.
+    No such improvement is established by the project's current moving
+    frame identities, whose phases are not the arbitrary additive
+    residue phases a_p.
+    This is a scale obstruction to the naive large-sieve import, not a
+    proof that every refined large sieve must fail.
+
+  ROUTE DECISION
+    The current finite square-sieve receiver is too expensive at the
+    critical short-shift length if used with its crude l1 error.
+    Keep it as an algebraic identity donor, but do not proceed to a
+    Lean port of the full rectangle energy until D59 has a paper-level
+    improved weighted error.
+    The more promising analytic work is now either:
+      (i) prove D59 with averaged lcm weights; or
+      (ii) find a packing/entropy argument in R2.H2 that avoids
+           estimating every pair moment.
+    Neither route is closed.
+
+  UPDATED ACTIVE PRIMARY WX
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D59 improved weighted rectangle error (provider candidate, not an
+    independent primitive until it is shown necessary).
+    D47 alternative blockwise provider; D56 generic dimension-two sieve
+    candidate; neither counted as an independent primitive.
+    Active WX count remains 6 (D05,D12,D15,D21,D35,D42).
+    D57/D58 are AX derivations of the current receiver's cost/limitation.
+    No active WX closed in this pass.
