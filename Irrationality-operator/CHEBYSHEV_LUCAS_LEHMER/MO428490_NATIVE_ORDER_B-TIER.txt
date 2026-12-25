@@ -232,3 +232,27 @@ A final audit must show only propext, Classical.choice, Quot.sound.
    any submission.
 
 Remaining WX endpoints: 4
+
+
+9. CORRECTION — LOCAL ORDER CONSEQUENCE (2026-12-25)
+A previous draft incorrectly asserted:
+  U_A(c)=0 mod q -> ord(t)|2A and ord(t)∤A.
+The second clause is false. Since
+  U_A(c)=(t^A-t^(-A))/(t-t^(-1)),
+and t-t^(-1) is nonzero when q does not divide D,
+U_A(c)=0 iff t^(2A)=1. This includes the case t^A=1.
+Therefore the only valid order consequence is ord(t)|2A.
+Likewise U_B(c)=0 iff ord(t)|2B.
+The exact local test is consequently:
+  ord(t)|M+k OR ord(t)|M-k,
+with no exclusion of the half-exponents A or B.
+Any proof relying on ord(t) not dividing A or B is invalid and must be repaired.
+This correction does not change the four WX endpoints or their count.
+
+10. LATEST UPSTREAM RECHECK (2026-12-25)
+The exact public statement remains unchanged (blob
+ed9657c3b2c95093a42514768a005bccc3b331f1).
+The current main reduction and small-exponent proof remain as indexed above.
+PR #322268 and PR #323056 are still open and unmerged at the latest search.
+No additional open solution PR was found.
+No native Leaner compile or transitive axiom audit was performed in this pass.
