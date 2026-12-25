@@ -9,3 +9,13 @@ for(let v=0;v<N;v++)if(!U.includes(v)){
  hist[n]=(hist[n]??0)+1;let min=Math.min(...c);minHist[min]=(minHist[min]??0)+1;
 }
 console.log(JSON.stringify({hist,minHist}));if(Object.keys(hist).some(k=>k!=="0"))throw Error("negative unit level not empty");
+
+let l=new Int32Array(N);U.forEach(x=>l[x]++);const WU=fw(l);
+let bad=0;
+for(let x=0;x<N;x++){
+ let v=0,sum=0;
+ for(let a of A){let z=x^a;if(WU[z]%8)throw Error("Walsh divisibility failed");const c=WU[z]/8;sum+=c;if(c&1)v^=z;}
+ if(v!==0||sum!==3)bad++;
+}
+if(bad)throw Error("compact modular certificate failed");
+console.log(JSON.stringify({modularCertificate:true,testedWords:N}));
