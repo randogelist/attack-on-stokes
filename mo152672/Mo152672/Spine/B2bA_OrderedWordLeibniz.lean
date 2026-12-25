@@ -69,6 +69,15 @@ theorem orderedWord_leibniz
         intro p hp
         exact hterm p
       rw [hmap]
-      simp [orderedWordSplits, List.map_append, List.sum_append]
+      have hsum (l : List (List ι × List ι)) :
+          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
+            orderedWordTerm D a b (p.1, i :: p.2))).sum =
+          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2))).sum +
+            (l.map (fun p => orderedWordTerm D a b (p.1, i :: p.2))).sum := by
+        induction l with
+        | nil => simp
+        | cons p l ih => simp [ih, add_assoc]
+      simpa [orderedWordSplits, List.map_append, List.sum_append,
+        Function.comp_def] using hsum (orderedWordSplits w)
 
 end OMA.S_mo_152672.Spine
