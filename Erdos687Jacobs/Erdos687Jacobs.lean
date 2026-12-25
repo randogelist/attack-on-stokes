@@ -6,6 +6,7 @@ import Erdos687Jacobs.Spine.FrozenErdosMin
 import Erdos687Jacobs.Spine.FrozenErdosMinMaximal
 import Erdos687Jacobs.Spine.FrozenErdosMinAdjoint
 import Erdos687Jacobs.Spine.FrozenErdosMinCauchy
+import Erdos687Jacobs.Spine.FrozenErdosMinRealPairing
 import Erdos687Jacobs.Spine.D111Attempt
 import Erdos687Jacobs.LeftToSolve.Attach687
 
