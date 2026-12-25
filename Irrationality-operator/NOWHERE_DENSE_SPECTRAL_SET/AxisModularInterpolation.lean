@@ -104,6 +104,9 @@ theorem NDS_axis_scaled_lookup (z : Fin 2048) :
   intro u _
   exact NDS_axis_fast_sign u z
 
+def axisTranslateCode (x : Fin 2048) (i : Fin 24) : ℕ :=
+  x.val ^^^ axisCarrierCode 0 i
+
 private theorem axisCarrierCode_bound :
     ∀ i : Fin 24, axisCarrierCode 0 i < 2048 := by decide
 
