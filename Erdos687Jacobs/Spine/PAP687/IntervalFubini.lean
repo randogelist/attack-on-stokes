@@ -51,8 +51,9 @@ theorem intervalFubiniSum_eq_coefficients
   rw [intervalFubiniSum_swap]
   unfold intervalCoefficient
   refine Finset.sum_congr rfl fun m hm => ?_
-  simp_rw [mul_ite, mul_zero]
-  congr 1
-  simp [mul_comm]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun e he => ?_
+  by_cases h : A ≤ (e : ℤ) * m ∧ (e : ℤ) * m < A + B <;>
+    simp [h, mul_comm, mul_left_comm, mul_assoc]
 
 end Erdos687Jacobs.Spine.PAP687
