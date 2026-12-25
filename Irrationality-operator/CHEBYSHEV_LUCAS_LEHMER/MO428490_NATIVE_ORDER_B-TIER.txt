@@ -308,7 +308,8 @@ For p>31 prime, the required residue checks give:
   gcd(N,U_k(c))=1 in every k>0 family.
 
 The checks use:
-  b=2: N avoids 3 and 7 (and 5 for the listed c=3 indices).
+  b=2: N avoids 3 and 7 for the listed c=3 indices; gcd(N,5)=1 is
+       separately required to cancel the trace discriminant.
   b=3: N avoids 3,5,11,19 for the listed c=4 indices.
 The p>31 prime restriction is essential in excluding the relevant
 small multiplicative-order exponents.
