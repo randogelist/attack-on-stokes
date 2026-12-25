@@ -35,8 +35,7 @@ theorem frozenErdosMin_centered_le_envelope
     frozenErdosMinCenteredDiscrepancy x I a ≤
       ∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x), D p := by
   rw [frozenErdosMinCentered_eq_sum_primeDeviation]
-  exact Finset.sum_le_sum fun p hp =>
-    Finset.sum_le_sum fun _ _ => le_rfl
+  exact Finset.sum_le_sum fun p hp => hpoint p hp
 
 /-- A pointwise deviation envelope whose total is below the exact
 strict margin proves the centered PAP budget at this x and assignment. -/
