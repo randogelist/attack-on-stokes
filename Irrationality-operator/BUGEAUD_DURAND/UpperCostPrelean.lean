@@ -40,7 +40,7 @@ theorem BD_shell_cost_real (t d : ℝ) (hd : 0 ≤ d) (j : ℕ) :
   have he (w : ↥(hitWords t j)) :
       Metric.ediam (cylinderInterval w.val)^d =
       ENNReal.ofReal (cylinderRadius (shellDepth t j)^d) := by
-    rw [BD_cylinder_ediam,← ENNReal.ofReal_rpow_of_nonneg
+    rw [BD_cylinder_ediam,ENNReal.ofReal_rpow_of_nonneg
       (BD_cylinderRadius_pos _).le hd]
   simp_rw [he]
   rw [Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
@@ -131,9 +131,9 @@ theorem BD_upper_hausdorff_zero (A : UpperCountArithmetic)
     rw [← ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr
       (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) hslack)
-  apply BD_geometric_tail_hausdorff_zero d (approximationSet t)
+  refine BD_geometric_tail_hausdorff_zero d (approximationSet t)
     (fun j (w : ↥(hitWords t j)) => cylinderInterval w.val)
-    r hr hra _ _ (ENNReal.ofReal (C*(3:ℝ)^d)) ρ ENNReal.ofReal_ne_top hρ
+    r hr hra ?_ ?_ (ENNReal.ofReal (C*(3:ℝ)^d)) ρ ENNReal.ofReal_ne_top hρ ?_
   · intro j w
     rw [BD_cylinder_ediam]
     exact ENNReal.ofReal_le_ofReal (BD_shell_radius t ht0 j).2
