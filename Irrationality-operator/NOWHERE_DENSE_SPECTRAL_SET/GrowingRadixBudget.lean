@@ -15,6 +15,8 @@ open scoped ENNReal BigOperators
 
 def growRadix (n : ℕ) : ℕ := 2^(n+1)
 
+instance (n : ℕ) : NeZero (growRadix n) := ⟨by unfold growRadix; positivity⟩
+
 def growModulus : ℕ → ℕ
   | 0 => 3
   | n+1 => growRadix n * growModulus n
