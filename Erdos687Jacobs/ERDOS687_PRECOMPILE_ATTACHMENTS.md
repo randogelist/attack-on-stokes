@@ -863,3 +863,79 @@ Signal:
   !! = not emitted; no D12/D90 serious attempt running.
 
 Lean source delta this audit: +0 lines.
+
+
+## 35. D102 — exact SplitWeights coefficient identification
+
+The D94 optimal weights specialize exactly to the existing native
+FrontierPrime.SW.SplitWeights coefficients, not merely to the same Gram
+kernel.
+
+Take g_q=1/(q-1), q>3, q∤m. Then:
+  g_q/(1-g_q)=1/(q-2),
+  (1-g_q)^(-1)=(q-1)/(q-2),
+  h_q=g_q(1-g_q)=(q-2)/(q-1)^2.
+
+For the downward-closed support D=family(m,J), the D94 normalizer is
+  G_A = sum_{d in D} product_{q|d} g_q/(1-g_q)
+      = sum_{d in D} product_{q|d}1/(q-2)
+      = splitMass(m,J).
+
+The D94 optimizer obtained by Möbius inversion is
+  w_d* = mu(d)/G_A *
+         product_{q|d}(1-g_q)^(-1) *
+         sum_{k: dk in D, (k,d)=1}
+             product_{q|k}g_q/(1-g_q).
+
+Substituting the split profile:
+  w_d* = mu(d)/splitMass *
+         product_{q|d}(q-1)/(q-2) *
+         sum_{k:dk in D,(k,d)=1} product_{q|k}1/(q-2).
+
+Since D is downward closed and d,k are coprime, t=dk gives a bijection
+between the inner index set and t∈D with d⊆t. Also
+  splitBeta(t)=product_{q|t}1/(q-2).
+Therefore
+  w_d* = mu(d) * splitAbove(m,J,d) /
+         (splitMass(m,J)*splitG(d))
+        = splitCoef(m,J,d).
+This is exactly the native declaration FrontierPrime.SW.splitCoef.
+
+Thus the native split_transform, split_transform_sq,
+split_gram_union, splitDiagonal, and split_plan_form are not just
+a test fixture: they already implement the D94 optimal coefficients
+for the split local-density profile.
+
+For Erdős 687, replace 1/(q-1) by nu_q(A)/q. The same generic
+Möbius-inversion formula gives the D90 optimal coefficients on any
+finite downward-closed support. The remaining difference is the
+weighted row discrepancy, not the Gram optimization.
+
+This is an exact on-paper bridge D102. It does not resolve D95/D100.
+
+## 36. Batch B precompile compatibility decision
+
+FrontierPrime.SW.SplitWeights.Gram imports:
+  SplitWeights.Arithmetic
+  SplitWeights.Inversion
+  TripleWeights.Gram
+and transitively:
+  TripleWeights.Support/Roots/Inversion
+  Spine.ThreeForms/Diagonal/Sift/Aggregate/Kummer.
+Spine.Kummer imports DedekindRH.Statement, supplied by the
+TheEndOfRH package. The parent FRONTIER_PRIME Lake graph also requires
+AttackOnPrimes and TheEndOfRH and inherits additional NativeMathlib433
+path packages.
+
+Therefore Batch B cannot be safely added to the Batch A isolated
+workspace as a single extra root without importing a second Mathlib
+package identity or pulling in the parent graph. Do not merge the two
+cache foundations.
+
+Batch B remains a separate native package/cache candidate. Before
+submission, determine whether the authorized Leaner-01 cache already
+contains the exact NativeMathlib433 graph and whether the existing
+FRONTIER_PRIME package build target is sufficiently scoped. Do not
+submit a whole-package build under the guise of a module-only precompile.
+
+No Lean source or Lake changes made in this section.
