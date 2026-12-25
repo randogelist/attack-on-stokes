@@ -31,11 +31,12 @@ theorem globalGramBudget_nonneg
 /-- A tensor-factorized global Gram certificate carries the
 coordinatewise product budget as explicit analytic data. -/
 structure CollisionTensorBudgetCertificate
-    {P : Type*} [Fintype P]
-    (W : (∀ p, Fin (2 : ℕ)) → (∀ p, Fin (2 : ℕ)) → ℂ) where
+    (P : Type*) [Fintype P] (α : Type*)
+    (W : α → α → ℂ) where
   localBudget : LocalGramBudget P
   globalBound : ℝ
   globalBound_nonneg : 0 ≤ globalBound
   product_le : globalGramBudget localBudget ≤ globalBound
+  kernel_nonnegative : ∀ x, 0 ≤ (W x x).re
 
 end Erdos687Jacobs.Spine.PAP687
