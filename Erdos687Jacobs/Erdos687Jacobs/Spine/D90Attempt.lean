@@ -32,8 +32,9 @@ theorem d90_exists_avoiding_large_primes
     by_contra hnH
     have hAvoid : ∀ p ∈ P, n % p ≠ a p % p := by
       intro p hp hEq
-      apply hnH
-      change n ∈ P.biUnion (fun p => d90ResidueHits S a p) at *
+      have hnH' : n ∉ P.biUnion (fun p => d90ResidueHits S a p) := by
+        simpa [H] using hnH
+      apply hnH'
       exact Finset.mem_biUnion.mpr
         ⟨p, hp, Finset.mem_filter.mpr ⟨hnS, hEq⟩⟩
     exact hnone ⟨n, hnS, hAvoid⟩
