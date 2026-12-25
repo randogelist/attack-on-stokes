@@ -31,7 +31,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 |
 +-- B2: Ordered weak calculus
 |   +-- S03 partialIter fold convention
-|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [CORRECTED SOURCE; compile pending]\n|   +-- S04c first-order weak product theorem           [SOURCE; compile pending]\n|   +-- S04d cutoff-test support lemmas                 [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [COMPILED]\n|   +-- S04c first-order weak product theorem           [COMPILED; explicit hypotheses]\n|   +-- S04d cutoff-test support lemmas                 [SOURCE; compile pending]\n|   +-- S04e localized product integrability            [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
 |   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
 |   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
 |
@@ -72,7 +72,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 
 ## Next implementation order
 
-### Batch A — first-order weak product bridge\n\nSee `B2A_FIRST_ORDER_WEAK_LOCALIZATION.txt` for the derivation and source anchors. S04a isolates the smooth pointwise product rule; S04b attempts the exact single-coordinate `partialIter` adapter. S04a is COMPILED (run `51742540198`). S04b was corrected after the r2 failure; S04c now contains an explicit-integrability first-order weak product theorem. Both are included in r3. The distributional proof still requires integral/support justifications.
+### Batch A — first-order weak product bridge\n\nSee `B2A_FIRST_ORDER_WEAK_LOCALIZATION.txt` for the derivation and source anchors. S04a isolates the smooth pointwise product rule; S04b attempts the exact single-coordinate `partialIter` adapter. S04a is COMPILED (run `51742540198`). S04b and S04c both COMPILED in run `51742993421` (request r3, exit 0). S04c proves the first-order weak product identity given explicit support and integrability hypotheses. S04d/S04e add support and finite-measure integrability adapters; their new request is pending. The distributional proof still requires integral/support justifications.
 
 For a coordinate i and test function φ, use χφ in the original weak
 identity. Establish:
@@ -126,4 +126,4 @@ exhaustion containment and the local identity χ=1 near V.
 - OPEN: no proof is present.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
-No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a package source: `ff093f1c61453ed143fa5c8981a41db3d56c493b`. Request `mo152672-b2a-e07-20261225-r3` is published and was RUNNING at last observation. S04a has PASS evidence; S04b/S04c remain pending. S04d adds compact-support and support-containment lemmas but has not been submitted.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest first-order proof source: `652c98ba46501a4d302911ead129f37b6b4a5c31` (S04a–S04c compiled). Latest support/integrability source: `c603266e44fa314a8b98a170bcee46bbd0399eca`; request `mo152672-b2a-integrability-e07-20261225-r1` is published, compilation pending.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
