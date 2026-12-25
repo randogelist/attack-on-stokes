@@ -1,0 +1,13 @@
+name = "Erdos687SquareSieveCache"
+version = "0.1.0"
+defaultTargets = ["Erdos687SquareSieveCache"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Erdos687SquareSieveCache"
+srcDir = "../../attack-on-stokes/attack-on-collatz"
+roots = ["AttackOnCollatz.FiniteSquareSieve"]
