@@ -225,3 +225,16 @@ Source: 76366d5ba1e892ed2c5f4fc732f168ce9f8fa8b0.
 Request: mo152672-b2a-b2b-sum-repair-e07-20261225-r13.
 Request publication commit: 9dc17876dddd79b427b6038e615de13717a20855.
 No scheduler run had been observed at the time this dossier was updated.
+
+
+## r13 static CI repair
+
+The map proof in B2bA now aligns the intermediate expression exactly:
+`List.map D (List.map term splits)`, then rewrites `List.map_map`
+inside a dedicated hmap calculation before applying the pointwise
+Leibniz split. B2bD now follows the exact native
+`(isSymmSndFDerivAt ...).eq _ _` pattern from
+`Spine/lateral/D1-TRANSFER/LocalizedDatum.lean`.
+
+These are source-level corrections only. Request r13 is published;
+no compiler result is claimed.
