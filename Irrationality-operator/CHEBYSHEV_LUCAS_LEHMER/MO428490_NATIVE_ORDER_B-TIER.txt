@@ -2161,3 +2161,63 @@ Since the preceding 1619-line snapshot, +11 lines:
 Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+62. NATIVE LUCAS PRIMALITY / PRIMITIVE-ORDER DONORS — PRECOMPILE #19
+Expanded NativeImports/MO428490.lean with:
+  lucas_primality
+  reverse_lucas_primality
+  lucas_primality_iff
+  orderOf_eq_of_pow_and_pow_div_prime
+  Nat.card_units_zmod_lt_sub_one
+  ZMod.isCyclic_units_prime
+  IsCyclic.exists_generator
+  orderOf_eq_card_of_forall_mem_zpowers
+  orderOf_dvd_iff_pow_eq_one
+
+Pinned LucasPrimality signatures inspected. The native criterion is:
+  a^(p−1)=1 and
+  ∀ prime q|p−1, a^((p−1)/q)≠1
+  ⇒ p.Prime.
+The reverse theorem constructs such a primitive-root witness for
+prime p. This is not yet equivalent to the MO-428490 Chebyshev test:
+we would still need to prove the trace unit has full order modulo N.
+The exact-order theorem is useful for converting prime-factor
+noncollapse into order equality.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-19
+  Test request file requests/mo428490-native-precompile-e04-20261225-19.json
+  publication acknowledgement d5844ca69068f732db38776635531548a9e4c78a
+  request read-back SHA 25d1283e51d4c51974d6aad9655e8c5c3b7dbfd9
+  source commit 34111534be943c6593c5a275d9816167b298bebe
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+63. LINE-COUNT CORRECTION AFTER #19
+The previous precompile-document draft overcounted the delta as +22.
+Exact refetch of all twelve tracked Lean files gives:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell 157
+  Fibonacci 64
+  Legendre 42
+  QuadraticFormula 70
+  FrobeniusSplit 134
+  FrobeniusNonsplit 87
+  OrderByCharacter 41
+  NativeImports 239
+  total 1641
+Baseline 526 lines; net +1115 Lean lines.
+Correct batch delta from the preceding 1630-line snapshot is +11 lines
+(9 #check declarations plus 2 structural/blank lines), not +22.
+Proof-source delta 0.
+
+Remaining WX endpoints: 4
