@@ -131,4 +131,42 @@ theorem V_trace_difference (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
   simpa [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
     Polynomial.eval_X, V_eq_C_eval, lucasU_eq_S_eval, hmn] using h
 
+
+/-- The exact public-test/Lucas-product equivalence, parameterized by
+the quotient, index, and power identities for one signed-base case. -/
+theorem public_test_iff_lucas_product
+    (a s0 c m : ℤ) (p M k A B n : ℕ)
+    (hseed : s0 = OMA.S_mo_428490.V a.natAbs c)
+    (hpower : a.natAbs ^ (p - 1 + 1) = M)
+    (hidx : OMA.S_mo_428490.idx a m = k)
+    (hsum : A + B = M)
+    (hdiff : A - B = k)
+    (hBA : B ≤ A)
+    (hN : OMA.S_mo_428490.N a p = (n : ℤ))
+    (hcop : IsCoprime (n : ℤ) (c^2 - 4)) :
+    OMA.S_mo_428490.test a s0 c m p ↔
+      (n : ℤ) ∣ lucasU A c * lucasU B c := by
+  have hmodEq (x y : ℤ) :
+      (x ≡ y [ZMOD (n : ℤ)]) ↔ (n : ℤ) ∣ x - y := by
+    constructor
+    · intro h
+      exact Int.modEq_iff_dvd.mp h.symm
+    · intro h
+      exact (Int.modEq_iff_dvd.mpr h).symm
+  have htrace :
+      OMA.S_mo_428490.V M c - OMA.S_mo_428490.V k c =
+        (c^2 - 4) * lucasU A c * lucasU B c := by
+    rw [← hsum, ← hdiff]
+    exact V_trace_difference A B c hBA
+  unfold OMA.S_mo_428490.test
+  rw [iteration_trace a s0 c (p-1) hseed, hpower, hidx, hN, hmodEq]
+  constructor
+  · intro h
+    apply hcop.dvd_of_dvd_mul_left
+    simpa [htrace, mul_assoc] using h
+  · intro h
+    have h' : (n : ℤ) ∣ (c^2 - 4) * (lucasU A c * lucasU B c) :=
+      dvd_mul_of_dvd_right h (c^2 - 4)
+    simpa [htrace, mul_assoc] using h'
+
 end OMA.MO428490_Prelean_Layer1
