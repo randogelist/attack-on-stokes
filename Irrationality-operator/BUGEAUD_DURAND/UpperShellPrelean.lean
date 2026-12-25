@@ -47,7 +47,7 @@ theorem BD_shell_exists (q : ℕ) (hq : 0 < q) :
   let j := Nat.find hex
   refine ⟨j,?_,?_⟩
   · cases hj : j with
-    | zero => simpa [shellQ] using hq
+    | zero => simpa [shellQ] using (Nat.succ_le_of_lt hq)
     | succ k =>
       have hk : k < Nat.find hex := by change k < j; rw [hj]; omega
       have hh := Nat.find_min hex hk
@@ -231,9 +231,11 @@ theorem BD_witness_to_hit (x t : ℝ) (ht : 1 ≤ t) (hx : x ∈ cantorSet)
     dsimp [M] at hres
     exact_mod_cast hres
   have hmem : (q,p) ∈ hitPairs (shellQ j) 2 w := by
-    simp only [hitPairs,Finset.mem_filter,Finset.mem_product,Finset.mem_Ico,
-      Finset.mem_range]
-    exact ⟨⟨⟨hqlo,hqhi⟩,by omega⟩,hpqN,hpqC,hresI⟩
+    unfold hitPairs
+    apply Finset.mem_filter.mpr
+    refine ⟨?_,hpqN,hpqC,hresI⟩
+    exact Finset.mem_product.mpr ⟨Finset.mem_Ico.mpr ⟨hqlo,hqhi⟩,
+      Finset.mem_range.mpr (by omega)⟩
   refine ⟨w,?_,hw⟩
   apply Finset.mem_filter.mpr
   exact ⟨Finset.mem_univ _,Finset.card_pos.mpr ⟨(q,p),hmem⟩⟩
