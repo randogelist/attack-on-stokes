@@ -11229,3 +11229,99 @@ The original uniform PAP-687 obligation remains WX because
 Chebyshev cannot exclude all exceptional CRT translations.
 
 No A-Tier promotion is justified.
+
+
+
+## 365. D424 — Sliding-window representation of the global CRT discrepancy
+
+Let M=P(x), and define the M-periodic function on integers
+  f(m)=1_{gcd(m,P(z))=1}
+       [ω_{(z,x]}(|m|)−H],
+with f(0)=0 (zero is not z-rough).
+For each integer R, define
+  Z_R=F_R−H N_R=Σ_{n=1}^B f(n−R).
+
+This is exactly a length-B moving sum of one periodic
+arithmetic function. It gives the finite-difference identity
+  Z_{R+1}−Z_R=f(−R)−f(B−R).
+
+Similarly, if s(m)=1_{gcd(m,P(z))=1}, then
+  N_{R+1}−N_R=s(−R)−s(B−R),
+so
+  |N_{R+1}−N_R|≤1.
+
+For 0≤R<M, choose representatives so |n−R|≤M+B.
+Since every prime counted by ω_{(z,x]}(|n−R|) exceeds z,
+  |f(n−R)|≤log(M+B)/log z+H
+           ≪ x/log x.
+Therefore
+  |Z_{R+1}−Z_R|≪x/log x.
+
+If the uniform lower-sieve bound N_R≥cB/log z is available,
+then a violation
+  Z_R≥(1−H)N_R
+with a fixed positive margin persists for at least
+  ≍ [B/log z]/[x/log x]
+  ≍ log²x(loglog x)^A
+consecutive translations, up to constants depending on c and θ.
+
+This gives a minimum cluster length for exceptional translations.
+Combined with D422's variance count, it bounds the number of
+exceptional clusters by O(M/(N log²x)), but does not force
+that number to be zero because M=P(x) is exponentially large.
+Thus the sliding-window regularity is a valid deterministic
+supplement to the variance branch, not a uniform closure.
+
+
+## 366. D425 — Exact relation between variance and the cyclic Fourier spectrum
+
+On Z/MZ, let
+  hat f(r)=Σ_{m mod M} f(m)e(−rm/M).
+Then
+  Z_R=Σ_{n=1}^B f(n−R)
+has Fourier transform
+  hat Z(r)=hat f(r) overline{hat 1_{[1,B]}(r)}
+(up to the fixed Fourier normalization).
+
+Parseval gives
+  (1/M)Σ_R |Z_R|²
+    =(1/M²)Σ_r |hat f(r)|²
+       |hat 1_{[1,B]}(r)|²
+under the convention hat f unnormalized as above.
+
+The zero frequency vanishes because E_R Z_R=0. D421 computes
+this spectral energy exactly in physical space via the
+triangular divisor kernel.
+
+A uniform PAP bound would require control of
+  max_R Z_R,
+not merely its L² norm. A sufficient Fourier condition is
+  (1/M)Σ_{r≠0}
+       |hat f(r)| |hat 1_{[1,B]}(r)| / M
+    < (1−H) inf_R N_R,
+with normalization adjusted to the chosen transform.
+This is simply Fourier inversion plus triangle inequality;
+it is generally too strong unless one proves cancellation
+among the CRT frequencies.
+
+The exact spectrum is a possible entry point for the
+project's additive/Gram machinery, but no spectral max bound
+is established.
+
+
+## 367. Updated status after D421
+
+D420-D421: exact sign cancellation and
+  Var_R(Z_R)≪B/log z.
+
+D422: average-case exceptional translation proportion
+  ≪log z/B at any fixed positive normalized threshold.
+
+D424: sliding-window representation and logarithmic-squared
+      persistence of a fixed-margin violation.
+
+D425: exact cyclic Fourier representation.
+
+These strengthen the average-case diagnostic but do not
+establish the required supremum over all CRT translations.
+The single active primitive WX remains PAP-687.
