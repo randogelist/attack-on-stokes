@@ -1569,3 +1569,23 @@ Proof-source delta: 0.
 
 Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
 Remaining WX endpoints: 4
+
+
+## Explicit admitted public-endpoint work-check — #32
+
+Added MO428490_AdmittedClosure.lean with four separately named
+axioms, one for each public signed-base implication, and a theorem
+assembling the exact public main statement. This permits compilation
+of the endpoint shape while keeping every unresolved obligation
+explicitly admitted. It is not a proof closure.
+
+Request #32:
+  requests/mo428490-admitted-prelean-e04-20261225-32.json
+  source commit 2a20adba25ad722ce2fa573d3b380eb5e36ee1a8
+  target +MO428490Prelean:leanArts
+  worker leaner-e-04
+  publication commit fca7d85b1870bdd7483d0b0486eeac8d9addf7de
+  request read-back SHA 35143663cf215b7b877c0226b558ad0ef52997f3
+
+Publication/read-back confirmed; native execution/cache receipt UNKNOWN.
+Lean delta: +50 lines.
