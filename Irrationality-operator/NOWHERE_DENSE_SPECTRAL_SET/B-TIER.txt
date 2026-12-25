@@ -2639,3 +2639,52 @@ full lattice coset of stride <=R is broken (paper geometry).
 Actual carrier may still admit old periodic spectra; no claim
 of persistent holes or B01. Need use new spectrum for fresh
 carrier modifications not restricted to old full-digit fibers.
+
+HIGH-DIGIT LIFT PRELEAN (10:47 CET)
+AxisCrossEquality.lean +124 and AxisHighDigitLift.lean +238 lines.
+R1 source e7103eb64a250d1645e063507b8cd46c4b82e3b0, failed only
+locally reducing z=gridRoot 2 in the histogram evaluation lemma.
+R2 source 16c28ed5eb9423c17f280c8862cfe4b2cba57ee3 running:
+https://github.com/randogelist/test/actions/runs/51765585480.
+NDS_axis_highdigit_spectral intended actual spectrality with free
+choices of the two carriers on all fine digits and six spectra
+based on the first high digit. NDS_axis_lift_omit_residue intended
+absence of every complete old low-residue class in selected lift.
+
+STRONGER OBSTRUCTION / UNEQUAL FIBERS (10:49 CET, paper + computation)
+Empty intersection of several spectra is not enough: if the selected
+high-digit spectra are pairwise intersecting, every pure high-digit
+difference 2w is still in the spectrum difference set. Orthogonality
+then forces folded carrier occupancy constant. Must find missing
+pure high-digit differences, not just missing full selected cosets.
+
+Found two disjoint compatible spectra L and M=L XOR 97 (in the
+axis-normalized coordinates), and a genuine unequal-mass pair X,Y
+of actual coarse masks of sizes 16,32. X,Y split the union of
+axis-normalized A0 with its disjoint XOR-8 translate; both X,Y
+are invariant under XOR-1 (first coordinate), so every odd first-bit
+Walsh difference vanishes individually. At required even differences:
+within either L or M, F_X+F_Y=0 off diagonal; cross L/M, F_X-F_Y=0.
+Exact checks 1152 zero / 528 within-sum / 288 cross-difference
+ordered tests; compress to 128,66,67 distinct differences.
+Proof search: mod-101 row rank screens 480 of 957 even disjoint
+translations for possible nonzero signed mass; first exact MITM
+candidate t=8 succeeds. This rank screen only prioritizes candidates,
+the resulting Boolean witness is checked in exact integers.
+Replay actual arrays and all conditions:
+experiments/axis_unequal_mass_certificate.js (commit f48b59387...).
+At q=4 choose X or Y according to spatial first low digit b0
+and choose L or M according to first high frequency digit u0.
+Other digits full. Mixed-radix phase factoring:
+- low first bit differs: inner zero on both X,Y;
+- low first bit equal, high first digit same: F_X+F_Y, zero if
+  low freqs differ; if low freqs equal, remaining digit DFT cancels;
+- low first bit equal, high first digit differs: F_X-F_Y=0 by cross.
+Cardinal = 24*2^11 = 49152, density =3/256 as before.
+Folded occupancy is no longer constant: 16 or 32 coarse points
+over fine first digits. Selected spectrum has missing pure high
+differences with odd high first-axis shift, since L and M disjoint.
+This directly breaks the stronger folded-occupancy obstruction
+for the finite transition, not just absence of one selected coset.
+Not yet native spectral lift; next certify this exact unequal
+transition and find recurrence preserving earlier holes.
