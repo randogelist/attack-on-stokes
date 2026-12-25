@@ -1665,3 +1665,81 @@ Lean source delta this round:
   current source: 177 lines;
   delta: +79 lines.
   no package-root import change.
+
+
+## 37. Native worker evidence and root-registration corrections
+
+Batch C — FrontierPrime.Spine.Sieve:
+- Corrected request: erdos687-frontier-sieve-rootfix-e01-20261225-02.
+- Worker run: 51713741326, Leaner-01.
+- Native build: 8,706 jobs, exit code 0.
+- Exact source commit: c1b4f006b27343855b41719edc254c9ad1ceeb18.
+- This is a genuine precompile PASS for the copied FrontierPrime finite
+  Selberg/error-budget module under the Erdős Mathlib pin.
+
+Batch A — SieveCRT:
+- The explicit root wrapper first failed because AttackOnCollatz was not
+  registered as a Lake library (unknown module prefix AttackOnCollatz).
+- Corrected harness now registers AttackOnCollatz as a Lake library and
+  requests +AttackOnCollatz:leanArts.
+- Fresh request: erdos687-sievecrt-libraryfix-e01-20261225-04.
+- Publication acknowledged and read back; worker state is QUEUED at last
+  observation. No compilation result yet.
+
+Batch D — D111:
+- First request failed because D111Operator was not registered as a Lake
+  library (unknown module prefix D111Operator).
+- Corrected Lake library: D111Operator; target +D111Operator:leanArts.
+- Fresh request: erdos687-d111-libraryfix-e01-20261225-02.
+- Publication acknowledged and read back; no worker result yet.
+
+Batch E — DFT:
+- First request was cancelled by runner shutdown before compiler execution.
+- Corrected Lake library: FRONTIER_WITNESS; explicit root module added;
+  target +FRONTIER_WITNESS:leanArts.
+- Fresh request: erdos687-dft-libraryfix-e01-20261225-02.
+- Publication acknowledged and read back; no worker result yet.
+
+No scheduler/controller defect is indicated. The observed failures were
+Lake library registration/root issues in isolated cache workspaces.
+No polling is performed; missing lifecycle observations remain UNKNOWN.
+
+## 38. Batch F — generic first-removal ledger operator
+
+A new isolated operator is extracted from the project source
+sieg-und-heil/MasterPackage/SieveLedgerEdges_uncompiled.lean.
+
+New source:
+  Erdos687Jacobs/precompile-ledger/FirstRemovalLedger.lean
+
+Declarations:
+- Erdos687FirstRemoval.removal
+- Erdos687FirstRemoval.removal_subset
+- Erdos687FirstRemoval.ledger_conservation
+
+The generic ledger identity is:
+  card(S N) + sum_{i<N} card(S_i \ S_{i+1}) = card(S_0),
+under the nestedness hypotheses S_{i+1} ⊆ S_i.
+It records exact first-removal conservation without importing the donor's
+affine-form/Goldbach dependencies.
+
+Mathematical limitation:
+This identity eliminates double counting but supplies no bound on any
+individual removal class. It does not prove D12's uniform
+survivor-conditioned occupancy estimate or the aggregate removal budget.
+
+Immutable request:
+  erdos687-first-removal-ledger-precompile-e01-20261225-01
+  source commit 26f5bb44475be9c7f036d26b613eec16dd0dfd23
+  package Erdos687Jacobs/precompile-ledger
+  target +FirstRemovalLedger:leanArts
+  worker leaner-e-01
+  scheduler publication 83d27ee7b63100b46b541f2029628c65b8d90402
+
+State: SUBMITTED by publication acknowledgement. No QUEUED/RUNNING/
+FINISHED observation, compiler result, or cache receipt claimed.
+
+Lean source delta for Batch F:
+  FirstRemovalLedger.lean: +40 lines.
+  Main Erdős theorem spine: +0 lines.
+Signal: ! precompile-only submission. No !! serious attempt observed RUNNING.
