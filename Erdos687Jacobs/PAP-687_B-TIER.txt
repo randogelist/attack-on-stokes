@@ -3019,3 +3019,92 @@ D188 is an attachment audit, not an evidence promotion.
 Lean source delta: +0. No precompile or worker request.
 Active WX remains one: uniform Möbius/inverse-residue sawtooth
 correlation for PAP-687.
+
+
+## 77. D189 — AX/CX classification of project PNT attachments to R_d
+
+The user's AX/CX distinction is applied as follows.
+
+### AX — internal project PNT endpoints
+
+AX-PNT-1:
+  OddZeta.PNT.chebyshev_asymptotic
+  OddZeta.tendsto_theta_div_atTop
+  OddZeta.tendsto_psi_div_atTop
+Source: port-base/OddZeta/PNT/Main.lean.
+Role: unconditional outer-prime normalization, dyadic prime mass,
+and partial-summation consequences such as the reciprocal-prime
+main term H(z,x). It cannot estimate the inner Möbius divisor sum.
+
+AX-PNT-2:
+  BKQ.progression_log_limit
+  BKQ.fixedProgressionDensity
+Source: BKQRH_OZI/BKQRH_OZI/Spine/Density.lean.
+Role: unconditional fixed-modulus AP prime density, after the
+Fourier/conductor decomposition is truncated to a fixed finite
+set of moduli. It supplies no uniformity for moduli growing with x.
+
+AX-PNT-3:
+  KTheta.Stage2High.wsum_tendsto
+  KTheta.RatePrimeClose.affineCellSum_tendsto
+Sources: KThetaStage2High.lean, RatePrimeClose.lean.
+Role: unconditional prime-window first/zeroth moments for affine
+weights, once the R_d outer prime coefficients have been reduced
+to that shape. It does not handle arbitrary modular inverse phases.
+
+### CX — external conditional character PNT
+
+CX-PNT-1:
+  CX-01 DIRICHLET_GRH
+External input: every nontrivial zero of every primitive Dirichlet
+L-function lies on Re(s)=1/2.
+Project derivation: GGDMRH_CONSTRUCTION_B-TIER.txt, AX-02 and
+CX-01. Under CX-01 the character estimate is
+  Σ_{n≤X}Λ(n)χ(n)
+    = δ_χ X + O(√X log²(mX))
+for characters modulo m, with the dossier's stated absolute
+implied-constant convention, after accounting for imprimitive
+prime-power terms.
+Classification: CX is external; the displayed character PNT is a
+conditional consequence, not an unconditional AX theorem.
+
+Potential PAP attachment:
+After converting the outer prime variable in the Fourier-expanded
+R_d into Dirichlet-character sums modulo a conductor m, this
+estimate can control the prime sum for each character. It may
+handle the growing-conductor tail where fixed-modulus AP-PNT
+cannot, subject to the total character-coefficient norm and
+conductor range.
+
+Critical limitations:
+- It does not estimate Σ_{e|P(z)}μ(e)ψ((U_e−e⁻¹b)/r) directly:
+  e is a squarefree divisor variable, not a prime variable.
+- It does not create cancellation in μ(e).
+- Summing the pointwise character error over all characters may
+  lose a factor comparable to the coefficient ℓ¹ norm or √φ(m).
+  A Parseval/large-sieve packet bound is still required.
+- The modulus m may contain r|d and grow with x. The GRH error
+  √X log²(mX) must be summed against the actual packet coefficients;
+  no saving is claimed until this is done.
+
+### Attachment order
+
+1. AX-PNT-1 fixes the outer prime main term and H(z,x).
+2. AX-PNT-2 handles bounded fixed-conductor terms.
+3. Rewrite the growing-conductor inverse-residue phase as
+   character packets, aggregating repeated residues first.
+4. If the unconditional packet estimate is insufficient, CX-PNT-1
+   supplies the conditional character PNT for those packets.
+5. AX-PNT-3 evaluates any remaining smooth/affine prime-window
+   weights after the oscillatory cancellation is established.
+
+No existing PNT, AX or CX, controls the inner Möbius divisor
+correlation by itself. The unresolved step is the coefficient-aware
+bilinear/character estimate that transfers the e-Möbius sum into
+the outer prime-character packets without losing the target saving.
+
+Classification update:
+  AX-PNT-1/2/3: internal available endpoints.
+  CX-PNT-1: external conjectural input; conditional character PNT.
+  PAP-specific transfer: WX, not promoted.
+Lean source delta: +0. No precompile or worker request.
