@@ -5356,3 +5356,79 @@ PRELEAN ROUND 61: D127 DIRICHLET-GRH ADDITIVE PRIME SUM VIA CHARACTER L2 EXPANSI
   Lean source delta: +0. No Lean source or package imports changed.
   No worker request submitted. No serious attempt running.
   Remaining WX endpoints: 1.
+
+
+CORRECTION TO D127: THE PRINCIPAL CHARACTER CONTRIBUTION WAS OMITTED
+
+  The previously stated pure square-root bound for
+    Σ_{P<p≤2P}e_m(ap), (a,m)=1,
+  is false in general. The character expansion includes the principal
+  character, whose coefficient is the Ramanujan sum divided by φ(m).
+  For squarefree m and (a,m)=1 this coefficient is μ(m)/φ(m), not zero.
+  The prime sum therefore has a genuine main term of size about
+  π(P)/φ(m). Withdraw the D127 bound without this term.
+
+PRELEAN ROUND 62: D128 EXACT RAMANUJAN MAIN TERM + GRH ERROR
+
+  Let m≥2 be squarefree and (a,m)=1. Expand e_m(au) on U_m:
+    e_m(au)=Σ_{χ mod m}c_χχ(u),
+    c_χ=φ(m)^(-1)Σ_{u∈U_m}e_m(au)overline(χ(u)).
+  Parseval gives Σχ|cχ|²=1.
+  For the principal character χ0,
+    c_{χ0}=φ(m)^(-1)Σ_{u∈U_m}e_m(au)
+           =μ(m)/φ(m),
+  because the Ramanujan sum c_m(a)=μ(m) for squarefree m and
+  (a,m)=1.
+
+  Let Π_m(P,2P)=#{P<p≤2P:p∤m}. Separate primes dividing m:
+    Σ_{P<p≤2P}e_m(ap)
+      = μ(m)/φ(m) * Π_m(P,2P)
+        + Σ_{χ≠χ0}cχ Σ_{P<p≤2P}χ(p)
+        + O(ω(m)).
+  Under CX_DirichletGRH, every nonprincipal character modulo m
+  (including imprimitive characters induced from nonprincipal
+  primitive characters) satisfies
+    |Σ_{P<p≤2P}χ(p)|<=C√P log²(2mP).
+  By Parseval and Cauchy,
+    |Σ_{χ≠χ0}cχ Σ_pχ(p)|
+      <= (Σ_{χ≠χ0}|cχ|²)^(1/2)
+         (Σ_{χ≠χ0}|Σ_pχ(p)|²)^(1/2)
+      <= C√(Pφ(m))log²(2mP).
+  Thus the correct estimate is
+    Σ_{P<p≤2P}e_m(ap)
+      = μ(m)/φ(m)*Π_m(P,2P)
+        + O(√(Pφ(m))log²(2mP)+ω(m)).
+  This is the exact principal/nonprincipal decomposition.
+
+  For a nonzero frequency t mod squarefree l, set
+    g=gcd(t,l), m=l/g, a=t/g.
+  Then e_l(tp)=e_m(ap), (a,m)=1, and the same formula holds with
+  reduced conductor m. The principal coefficient is μ(m)/φ(m).
+
+  CONSEQUENCE FOR D100:
+    D122-D126 classified the genuinely zero additive p-frequency
+    t≡0 mod l. D128 shows a second, distinct contribution: every
+    nonzero frequency has a principal multiplicative-character
+    average μ(m)/φ(m). It must not be put into the GRH error.
+    The D100 remainder must now be split into:
+      (i) exact zero p-frequency terms, controlled by D122-D126;
+      (ii) Ramanujan principal main terms μ(m)/φ(m), summed with the
+           actual D97 prefix and D112 optimal coefficients;
+      (iii) nonprincipal GRH error, controlled per frequency by
+           C√(Pφ(m))log²(2mP)+O(ω(m)).
+    The principal main terms may have signed cancellation across
+    assignments/frequencies, but no such cancellation is assumed
+    until an exact aggregate identity is proved.
+
+  CLASSIFICATION:
+    D128 exact character decomposition: AX.
+    Nonprincipal GRH error: CX_DirichletGRH conditional estimate.
+    Weighted aggregate Ramanujan main term: WX.
+    Complete nonprincipal weighted sum: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  CORRECTION emitted: D127's pure square-root estimate is withdrawn.
+  No ! or !! worker signal: no precompile or serious attempt this round.
+  Remaining WX endpoints: 1.
