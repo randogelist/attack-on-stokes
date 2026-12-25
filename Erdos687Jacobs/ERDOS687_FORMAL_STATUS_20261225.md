@@ -319,3 +319,31 @@ the Fourier-frequency range. It does not yet incorporate optimal
 Selberg coefficients or D97 Fourier weights, and does not estimate
 nonzero prime-character sums. D95/D100 remains WX.
 Lean source delta: +0. No Lean compilation or kernel check.
+
+
+## Pre-Lean rounds 52–54 — D118-D120
+
+D118: On full Boolean support the D112 optimizer is λ_d=μ(d), and
+the lcm coefficient α_l=Σ_{lcm(d,e)=l}λ_dλ_e factors coordinatewise
+to μ(l). This gives |α_l|=1 but full support has excessive maximum
+modulus if all primes through the sieve cutoff are included.
+
+D119 removes that tradeoff for truncated support. D96 gives
+|λ_d|≤∏_{q|d}(1-g_q)^(-1). Therefore
+|α_l|≤W(l)=∏_{q|l}(1+(1-g_q)^(-1))².
+If d,e≤Z then lcm(d,e)≤Z². This is an exact multiplicative
+majorant on the actual truncated coefficient support.
+
+D120 applies Rankin with X=Z² and σ=1+1/log X:
+  Σ_{l≤X}∏_{q|l}w_qF_q
+    ≤X^σ∏_{q≤X}(1+w_qF_q/q^σ)
+    ≪X C(r)(log X)^9,
+where C(r) is an explicit finite small-prime factor bounded crudely
+by exp(O(r log r)). For q>2r, w_q≤9; for q>max(2r,diam(A)),
+w_qF_q≤27/(2r).
+
+These are exact coefficient and zero-resonance majorants. They do
+not yet include D97's inverse-sine Fourier multiplier, the nonzero
+prime-character sums, or the full p,A summation. The C(r) cost has
+not been shown to fit the survivor margin. D95/D100 remains WX.
+No Lean source delta or compile request.
