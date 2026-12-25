@@ -74,7 +74,12 @@ theorem toMeasurable_ae_eq (h : NullMeasurableSet s μ) : toMeasurable μ s =ᵐ
   exact (exists_measurable_superset_ae_eq h).choose_spec.2.2
 
 theorem compl_toMeasurable_compl_ae_eq (h : NullMeasurableSet s μ) : (toMeasurable μ sᶜ)ᶜ =ᵐ[μ] s :=
-  by simpa only [compl_compl] using ae_eq_compl (toMeasurable_ae_eq h.compl)
+  by
+    filter_upwards [toMeasurable_ae_eq h.compl] with x hx
+    change (x ∉ toMeasurable μ sᶜ) = (x ∈ s)
+    change (x ∈ toMeasurable μ sᶜ) = (x ∈ sᶜ) at hx
+    rw [hx]
+    simp only [Set.mem_compl_iff, not_not]
 
 theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
     ∃ t ⊆ s, MeasurableSet t ∧ t =ᵐ[μ] s :=
