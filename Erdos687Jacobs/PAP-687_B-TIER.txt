@@ -1523,3 +1523,91 @@ Updated status:
 Active primitive WX remains one: prove the exponential-moment
 short-box singular-series estimate (or another route to HM).
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D169 — Endpoint strata and fixed-coordinate bookkeeping
+
+The proposed endpoint-stratification argument needs one refinement:
+conditioning on the exact minimum/maximum indices and values leaves
+the remaining distinct offsets sampled without replacement from the
+interior interval, not independently. Since t²/L=o(1) at the
+target scale, this conditioning costs a factor
+  (1−O(t²/L))⁻¹=1+o(1)
+for estimates of nonnegative functions under the corresponding
+product-box measure. This justifies transferring the Hölder bound
+to the distinct-offset stratum once the endpoint cases are summed.
+
+The fixed-fixed pair contribution is bounded by the reciprocal
+prime-divisor estimate for at most three pairs. Endpoint/index
+strata form a mixture, so a uniform conditional bound is averaged
+without multiplying by the number of strata.
+
+Accordingly D169 is retained as a derived candidate bound for the
+distinct-offset average, with this explicit without-replacement
+factor. It does not include the multiplicity-partition sum in HM.
+
+## 45. D170 — Exact cumulant expansion removes singleton partitions
+
+This gives a more natural organization of D146's signed partition
+sum.
+
+Fix a residue tuple a_1,…,a_m∈Z/pZ and let B be uniform in Z/pZ.
+Put
+  X_i=1_{B=a_i}−1/p.
+Then E X_i=0 and
+  K_{p,m}(a_1,…,a_m)=p E[∏_{i=1}^m X_i].
+Let κ_J be the joint cumulant of (X_i)_{i∈J}, defined by
+  κ_J=Σ_{σ partition of J} (|σ|−1)! (−1)^(|σ|−1)
+          ∏_{C∈σ} E[∏_{i∈C}X_i].
+The moment–cumulant identity gives exactly
+  K_{p,m}(a_1,…,a_m)
+    =p Σ_{π partition of {1,…,m}
+             with every block size at least 2}
+          ∏_{C∈π} κ_C.
+Singleton blocks vanish because κ_{ {i} }=E X_i=0.
+
+For any nonempty J, with s=|J|, the joint moment entering κ_J
+has the explicit equality-pattern formula
+  E∏_{i∈J}X_i
+   =p⁻¹ 1_{all a_i (i∈J) equal}
+     +Σ_{∅≠T⊊J} (−1/p)^(s−|T|) p⁻¹
+          1_{all a_i (i∈T) equal}
+     +(−1/p)^s.
+Thus every cumulant is an explicit finite rational function of p
+and the equality partition of the residues a_i. No analytic input
+is used.
+
+The number of set partitions of m coordinates with no singleton
+blocks is at most
+  m!/(2^(m/2)(m/2)!) * exp(O(m))
+  ≤ (C m)^(m/2)
+for even m, by the standard exponential generating function
+exp(e^z−z−1) and a saddle-point/Cauchy bound. This is of order
+(Ck)^k for m=2k, exactly the combinatorial scale permitted by
+D145/HM, unlike the full Bell number m^m.
+
+The remaining task is to exploit the p-adic size of κ_J:
+when all residues in J coincide, κ_J is of order (|J|−1)!/p;
+when J splits into several residue classes, the explicit formula
+has additional powers of 1/p. A uniform bound of the form
+  |κ_J|≤(|J|−1)! C^|J| p^(−r_J)
+with r_J≥1 and a sharper r_J when J has multiple residue classes
+would combine with D169's distinct-offset singular-series estimate.
+The exact exponent r_J must be derived from the displayed formula;
+it is not assumed here.
+
+D170 is AX exact moment–cumulant algebra and a finite partition
+count. The required residue-pattern-sensitive cumulant bound and
+its summed rough-number application remain WX.
+
+## 46. Updated active register
+
+- D169: distinct-offset averaged singular-series bound, with
+  endpoint-stratum without-replacement correction.
+- D170: exact cumulant expansion; singleton partitions removed;
+  no-singleton partition count is (Ck)^k scale.
+- Remaining primitive WX: prove the residue-pattern-sensitive
+  cumulant bound and sum it against the D169 rough-number
+  tuple estimates to establish HM.
+
+Lean source delta: +0. No precompile or worker request.
