@@ -105,8 +105,8 @@ theorem NDS_normalized_orthonormal {d : ℕ} (S : FusionSchedule d) :
   rw [inner_smul_left, inner_smul_right]
   by_cases hij : i = j
   · subst j
-    rw [if_pos rfl, NDS_Lp_gram, NDS_gram_diagonal]
-    simp only [map_inv₀, RCLike.conj_ofReal, Complex.conj_ofReal]
+    rw [if_pos rfl, NDS_Lp_gram (NDS_schedule_limitFinite S), NDS_gram_diagonal]
+    simp only [map_inv₀, Complex.conj_ofReal]
     have hsq : (Real.sqrt (volume.real S.limitSet) : ℂ)^2 =
         (volume.real S.limitSet : ℂ) := by
       rw [← Complex.ofReal_pow, Real.sq_sqrt hm.le]
