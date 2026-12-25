@@ -190,8 +190,8 @@ theorem BD_masked_grid (free : ℕ → Bool) (s : ℝ) (N : ℕ)
     have hp := BD_masked_cylinder_mass_le free n w
     have he : ((2 : ENNReal)⁻¹) ^ freeCount free n =
         ENNReal.ofReal (((2:ℝ)^(freeCount free n))⁻¹) := by
-      rw [← inv_pow, ENNReal.ofReal_inv_of_pos (by positivity : 0 < (2:ℝ)^(freeCount free n)),
-        ENNReal.ofReal_pow (by norm_num : (0:ℝ)≤2)]
+      rw [← inv_pow, ENNReal.ofReal_pow (by norm_num : (0:ℝ)≤(2:ℝ)⁻¹),
+        ENNReal.ofReal_inv_of_pos (by norm_num : (0:ℝ)<2)]
       norm_num
     rw [he] at hp
     exact hp.trans (ENNReal.ofReal_le_ofReal (BD_free_count_power free n s (hcount n hn)))
