@@ -11325,3 +11325,131 @@ D425: exact cyclic Fourier representation.
 These strengthen the average-case diagnostic but do not
 establish the required supremum over all CRT translations.
 The single active primitive WX remains PAP-687.
+
+
+
+## 368. D426 — Conditional product-space decomposition over large-prime CRT coordinates
+
+Write the global CRT variable as
+  R=(R_small,R_large)
+  ∈∏_{q≤z} Z/qZ × ∏_{z<p≤x} Z/pZ.
+Fix R_small. The small-prime survivor set
+  S(R_small)={1≤n≤B:n≠R_small(q) (mod q) for all q≤z}
+is now deterministic, with size N_0.
+
+For each large prime p define the centered column function
+  X_p(R_p)=#{n∈S(R_small):n≡R_p (mod p)}−N_0/p.
+Then exactly
+  Z_R=F_R−H N_R=Σ_{z<p≤x}X_p(R_p).
+
+Conditional on R_small, the variables X_p are independent
+and have mean zero, because the large CRT coordinates R_p
+are independent uniform residues. Their conditional variances
+are
+  E[X_p²|R_small]
+    = (1/p)Σ_{b mod p}(M_p(b)−N_0/p)²
+    = V_p(R_small)/p,
+where M_p(b) is the occupancy of the fixed set S(R_small).
+
+Thus
+  E[Z_R²|R_small]=Σ_p V_p(R_small)/p.
+Averaging over R_small recovers the D421 global variance
+after the appropriate diagonal/off-diagonal decomposition.
+
+This is an exact conditional product-space decomposition.
+It identifies the global discrepancy as a sum of independent
+large-prime coordinate fluctuations after the small-prime
+sieve has been fixed.
+
+
+## 369. D427 — Conditional Bernstein parameters
+
+For fixed R_small, each column fluctuation satisfies
+  |X_p|≤max_b M_p(b)+N_0/p≤B/p+1+N_0/p.
+Since N_0≤B, a crude bound is
+  |X_p|≤2B/p+1.
+
+The conditional total variance is
+  σ²(R_small)=Σ_p V_p(R_small)/p.
+Bernstein's inequality therefore gives
+  P(|Z_R|≥t | R_small)
+    ≤2 exp(−t²/[2σ²(R_small)+(2/3)L_*t]),
+where
+  L_* = max_{z<p≤x}(2B/p+1)≤2B/z+1.
+
+At t≈(1−H)N_0, the bounded-increment term is too large
+under the crude estimate:
+  L_* t≈(B/z)N_0,
+while the desired exponent to union bound over all large-prime
+coordinate choices would need to exceed
+  log ∏_{z<p≤x}p = θ(x)−θ(z)≈x.
+No such exponent follows from the present variance bound.
+
+This does, however, give a valid conditional tail estimate
+for random large-prime assignments, uniformly after fixing
+the small-prime survivor set. It is an average-case theorem,
+not the adversarial uniform PAP statement.
+
+
+## 370. D428 — Conditional variance exact second-moment receiver
+
+The exact conditional variance in D426 can be expressed using
+the fixed survivor set S=S(R_small):
+  σ²(S)=Σ_{z<p≤x} (1/p)
+      [#{(n,m)∈S²:p|(n−m)}−N_0²/p]
+    =Σ_{n,m∈S}
+       Σ_{z<p≤x}
+         [1_{p|(n−m)}/p²−1/p³].
+
+This is a weighted gcd sum over differences of original
+integers n−m, each bounded by B−1. By B<z³, each nonzero
+difference has at most two prime factors >z. Therefore
+  σ²(S)
+   =N_0(1−1/p sum? )
+and the exact expression is
+  σ²(S)
+   =N_0 Σ_p(1/p−1/p²)
+     +Σ_{n≠m∈S}Σ_{p|n−m}(1/p²−?).
+The diagonal/off-diagonal terms must be kept with the
+correct coefficients:
+  σ²(S)
+   =N_0 Σ_p(1/p−1/p²)
+     +Σ_{n≠m∈S}
+        [Σ_{p|n−m}1/p²−Σ_p1/p³].
+This follows by expanding V_p/p. The off-diagonal bracket
+has negative baseline Σ_p p^{-3}, not Σ_p p^{-2}.
+
+This gives a conditional variance expression distinct from
+D415's global covariance variance. It may be combined with
+the two-prime divisor support, but no uniform bound over
+all S(R_small) is yet proved.
+
+
+## 371. D429 — Conditional independence does not solve the adversarial maximum
+
+The decomposition D426 makes the large-prime CRT coordinates
+independent only under the uniform product measure. PAP-687
+requires the inequality for every assignment of these
+coordinates. A probability estimate such as D427 cannot
+exclude a single exceptional assignment unless its failure
+probability is strictly below the reciprocal of the total
+number of assignments, which is
+  exp(−θ(x)+θ(z)).
+The current Bernstein exponent does not approach this scale.
+
+The exact deterministic target after fixing R_small is
+  sup_{(R_p)_{p>z}} Σ_p X_p(R_p)
+    =Σ_p max_{b mod p} X_p(b)
+    < (1−H)N_0.
+Thus PAP-687 is equivalent to a sum-of-column-maxima bound
+for every small-prime survivor set S(R_small).
+
+This recovers D141's maximal discrepancy formulation, but
+now exposes its precise product-space meaning. The conditional
+variance controls average column fluctuations; PAP needs
+their maxima. A valid next step must bound the maxima directly
+or exploit arithmetic dependence of the columns beyond
+independence under random CRT sampling.
+
+D426-D431 are exact product-space reductions and diagnostics.
+The active primitive WX remains PAP-687.
