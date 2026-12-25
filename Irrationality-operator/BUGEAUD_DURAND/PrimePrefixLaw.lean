@@ -1,5 +1,6 @@
 import BUGEAUD_DURAND.ContractionPrelean
 import BUGEAUD_DURAND.PrimeRealSupport
+import BUGEAUD_DURAND.PrimeSeedRecurrence
 
 /-! Prime-only transport of the existing verified PrefixLaw donor.
 The selected hit law is restricted to prime denominators; no quantitative
