@@ -1,0 +1,14 @@
+name = "Erdos687FrontierSieveCache"
+version = "0.1.0"
+defaultTargets = ["Erdos687FrontierSieveCache"]
+fixedToolchain = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "Erdos687FrontierSieveCache"
+srcDir = "../../FRONTIER_PRIME"
+roots = ["FRONTIER_PRIME.Spine.Sieve"]
