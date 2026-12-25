@@ -404,3 +404,129 @@ UPDATED ACTIVE OBLIGATIONS
     D12/D13: survivor-conditioned row estimate and first-removal budget.
   D06 remains a stronger optional child, not required.
   D10/D11 are finite identity bridges to derive next; not counted WX.
+
+
+THIRD CROSS-INFERENCE PASS: THREE-CHARGE SURVIVOR SUPPLY
+
+  I. Three-exclusion survivor construction:
+     Source:
+       FRONTIER_WITNESS/FRONTIER_WITNESS/Spine/SupplySetup.lean
+       FRONTIER_WITNESS/FRONTIER_WITNESS/Spine/SupplyCover.lean
+       FRONTIER_WITNESS/FRONTIER_WITNESS/Spine/Supply.lean
+     Declarations:
+       Cell.band_lower
+       Cell.small_charge
+       Cell.slow_charge
+       Cell.large_charge
+       Cell.prev_cover
+       Cell.slow_cover
+       Cell.exists_good
+       cellSupply_of_sieve
+     Core structure:
+       A band contains > 3N prime candidates.
+       Three explicitly defined failure classes each have cardinality <= N.
+       Hence a candidate survives all three exclusions.
+     Exact finite implication:
+       |S| > 3N, |A|<=N, |B|<=N, |C|<=N
+       => S is not a subset of A union B union C.
+     Relevance:
+       This is a reusable three-budget architecture for proving a survivor
+       exists without controlling pairwise overlaps. The project already
+       has a source proof of the finite set-counting step and explicit
+       pair-sieve interfaces to bound two failure classes.
+     Erdős 687 adaptation candidate:
+       Partition large-prime failures into:
+         (i) exceptional small quotient / predecessor cases;
+         (ii) late-prime first-removal cases;
+         (iii) structured slow/large quotient cases.
+       Establish a candidate pool S of small-prime survivors in a short
+       interval, then prove each failure class consumes at most N/3.
+     Limitation:
+       FRONTIER_WITNESS is prelean/source-only, and its root condition is
+       specific to primeStep and M^k progressions. It is not a theorem about
+       arbitrary residue assignments. Its analytic assumptions
+       CellSiegelWalfisz and CellPairSieve remain explicit.
+       The three-way partition for Erdős 687 has not been constructed.
+     Source link:
+       https://github.com/randogelist/attack-on-stokes/tree/main/FRONTIER_WITNESS
+
+  J. First-removal plus three-charge synthesis:
+     Combine SieveLedgerEdges' exact disjoint removal ledger with
+     FRONTIER_WITNESS' three-charge budget.
+     The ledger supplies disjointness in time/order:
+       S_(i+1) = S_i \ R_i,
+       S_final and all R_i form a disjoint partition of S_0.
+     The three-charge method supplies a coarse partition of the bad
+     candidates into three classes, each charged once.
+     For Erdős 687, process primes in increasing order and assign each
+     covered n to its first covering prime. Then the first-removal classes
+     are already disjoint; no Bonferroni truncation is needed for the
+     counting identity.
+     This is a cleaner finite architecture than high-order incidence Gram.
+     It does NOT bound any class. The first-covering-prime class may still
+     have size close to the entire current survivor set for an adversarial
+     residue assignment.
+     Therefore use the architecture to formulate a sharper per-stage
+     conditional estimate, not as a claimed saving.
+
+CORRECTION: ROUTE SIMPLIFICATION
+  The earlier D08/D09 Bonferroni-Gram route is not the preferred first route.
+  The exact first-removal ledger makes a high-order Bonferroni expansion
+  unnecessary for the basic uncovered-set decomposition.
+  Keep the finite Selberg Gram machinery as an optional estimator for
+  individual first-removal classes, not as a required global Bonferroni
+  construction.
+  This preserves the goal and all evidence levels while reducing the
+  immediate target to one uniform per-stage removal estimate plus its
+  aggregate budget.
+
+REVISED ACTIVE DEPENDENCY GRAPH
+  AX candidates (elementary finite derivations, not yet native-verified):
+    D10: ERDOS687_FIRST_REMOVAL_LEDGER.
+    D11: ERDOS687_GENERAL_CRT_ROW_ERROR.
+  WX:
+    D05: ERDOS687_PARENT_ESTIMATE
+         Y(x)=O(x log^2 x (loglog x)^C).
+    D12: ERDOS687_SURVIVOR_CONDITIONED_FIRST_REMOVAL
+         Uniform bound for the class first covered at prime p, conditional
+         on all earlier chosen residue classes.
+    D13: ERDOS687_FIRST_REMOVAL_BUDGET
+         Sum of the D12 bounds is strictly below the initial survivor
+         count at N=x log^2 x (loglog x)^C.
+  Inactive alternative route (not counted as active WX):
+    D08: all subset survivor-conditioned pair moments.
+    D09: high-order Bonferroni/Gram certificate.
+  D08/D09 remain valid alternative research routes but are not dependencies
+  of the preferred first-removal route.
+
+TRANSFER DETAILS FOR D12
+  Let P be primes z<p<=x in increasing order and let a_p be arbitrary.
+  Define S_0 as integers in [1,N] surviving all chosen classes for q<=z.
+  Define S_i as those in S_0 avoiding the first i large-prime classes.
+  For p_i the next prime define
+    R_i = {n in S_(i-1) : n = a_(p_i) mod p_i}.
+  Then S_i = S_(i-1) \ R_i and
+    |S_final| = |S_0| - sum_i |R_i|.
+  The required estimate is not |R_i|<=|S_(i-1)|/p_i without proof.
+  It must be uniform in the prior residue choices, and exploit the
+  arithmetic structure of S_(i-1) or average over an explicitly justified
+  set of earlier choices.
+  CRT alone gives an ambient interval count N/p_i+O(1), not the
+  conditional count inside S_(i-1).
+
+  Potential local route:
+    Use the exact CRT interval row count to handle a block of earlier
+    constraints when their product modulus remains <=N.
+    Once the product exceeds N, switch to a short-interval discrepancy
+    or a structured first-removal decomposition.
+    Any claimed transition must quantify the accumulated boundary errors.
+
+UPDATED STATUS
+  Active open obligations: 3
+    WX D05 parent estimate.
+    WX D12 survivor-conditioned first-removal estimate.
+    WX D13 aggregate first-removal budget.
+  D06 remains a stronger optional child, not required.
+  D08/D09 are inactive alternatives, not active WX.
+  D10/D11 are AX candidates only; they still need complete on-paper
+  derivations and later native verification before AX promotion.
