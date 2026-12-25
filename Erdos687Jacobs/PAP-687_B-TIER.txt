@@ -3494,3 +3494,100 @@ where e^{-s}_{Dir} means the integer e raised to the complex
 power −s, not the exponential constant. The subsequent Mellin
 formula (R10) already uses the correct factor exp(−s log e).
 No other part of D195 is changed.
+
+
+## 87. D197 — Additional project PNT donors: Harman and Siegel–Walfisz
+
+A stronger PNT audit found two further classical estimates already
+listed as AX inputs in the GGDMRH construction dossier, AX-12,
+and used concretely in BX-43.
+
+### AX-PNT-4 — Siegel–Walfisz, fixed/polylogarithmic AP moduli
+
+For every fixed A,C>0, uniformly for (a,q)=1 and
+q≤(log X)^C, the classical estimate has the shape
+  ψ(X;q,a)=X/φ(q)+O_{A,C}(X/(log X)^A).
+This is an external classical theorem adopted as an AX input in
+the project dossier, not a theorem proved by the PAP Lean package.
+The GGDMRH BX-43 application uses it for q=L with L≤(log x)^2,
+after expanding the progression indicator and applying partial
+summation to a smooth weight.
+
+PAP attachment:
+If the Fourier expansion is truncated so that the conductor r
+is fixed or polylogarithmic and the outer prime variable occurs
+as an ordinary reduced progression p≡a (mod r), this estimate
+controls that bounded-conductor prime component with a strong
+uniform error. It is the best existing project PNT for that
+specific low-conductor range.
+
+Boundary:
+In the current R_d expression, the inverse residue e⁻¹b mod r
+does not by itself put p in a fixed AP. The centers b_p are
+arbitrary and depend on p. One must first group the p-dependent
+coefficients into fixed residue classes; without that grouping,
+Siegel–Walfisz does not apply.
+
+### AX-PNT-5 — Harman single-frequency polynomial prime sum
+
+The GGDMRH construction dossier AX-12 records the classical
+Harman estimate, in the single-frequency form used in BX-43:
+  |Σ_{n≤X}Λ(n)e(f(n))|
+    ≪_{d,ε} X^(1+ε)
+       (b⁻¹+X⁻¹/²+bX⁻ᵈ)^κ,
+for degree d polynomial f with leading coefficient α admitting
+|α−a/b|<b⁻², uniformly in its lower coefficients, in the stated
+range and with κ=4^(1−d) in the dossier's application.
+It is cited there to Harman, Trigonometric sums over primes I,
+Mathematika 28 (1981), eq. (22), and the single-frequency
+specialization of Karthick Babu, arXiv:1901.01853v2, Proposition 1.
+
+PAP attachment:
+If, after D192 and a bilinear decomposition, the outer prime p
+appears in a bounded-degree polynomial phase with an irrational
+leading coefficient and controlled rational approximants, Harman
+can estimate that single-frequency prime sum. The project already
+has a concrete implementation pattern: expand a fixed AP indicator
+additively, apply the polynomial prime sum uniformly in lower
+coefficients, then partial-sum against a bounded-variation weight.
+
+Boundary:
+The PAP phase is currently e_d(−h e⁻¹ b) with d containing p or
+pq, and b_p is adversarial. As written it is a residue-dependent
+constant in the e-sum, not a polynomial phase in p. Harman cannot
+be applied until the bilinear adapter produces an actual polynomial
+phase in p with controlled leading coefficient. It also does not
+give cancellation for the e-Möbius sum.
+
+### Updated PNT classification
+
+AX internal/project-adopted:
+- AX-PNT-1 Chebyshev PNT.
+- AX-PNT-2 fixed-modulus AP-PNT.
+- AX-PNT-3 affine prime-window moments.
+- AX-PNT-4 Siegel–Walfisz for fixed/polylogarithmic AP moduli.
+- AX-PNT-5 Harman single-frequency polynomial prime sum.
+
+CX external:
+- CX-PNT-1 Dirichlet GRH character PNT:
+  Σ_{n≤X}Λ(n)χ(n)=δχX+O(√X log²(mX)).
+
+Best current attachment:
+- Low conductor after a genuine fixed-AP regrouping: AX-PNT-4.
+- Polynomial oscillation in the outer prime after a valid phase
+  reduction: AX-PNT-5.
+- General growing character conductor: CX-PNT-1, but only with
+  coefficient-aware packet ℓ² control.
+- The inner smooth Möbius divisor sum: none of these PNT inputs
+  applies directly.
+
+The PNT menu is now sufficiently identified. The remaining
+research is not finding another PNT; it is deriving the exact
+coefficient/phase adapter from D192's smooth Möbius packet to
+one of the established prime-sum shapes without losing the
+adversarial-center uniformity.
+
+D197 is an attachment audit only.
+Lean source delta: +0. No precompile or worker request.
+Active primitive WX remains one: coefficient-aware bilinear
+adapter and uniform smooth Möbius-character packet bound.
