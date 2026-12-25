@@ -35,11 +35,11 @@ theorem BD_raw_inequality_iff (x t : ℝ) (p q : ℤ) (hq : 0 < q) :
   rw [he,hp,mul_lt_mul_iff_of_pos_left hqR]
 
 def reducePair (p q : ℤ) : ℤ × ℤ :=
-  ((p /. q).num,(p /. q).den)
+  ((Rat.divInt p q).num,(Rat.divInt p q).den)
 
 theorem BD_reducePair_value (p q : ℤ) :
     ((reducePair p q).1:ℝ)/((reducePair p q).2:ℝ) = (p:ℝ)/(q:ℝ) := by
-  let r : ℚ := p /. q
+  let r : ℚ := Rat.divInt p q
   have he : (r:ℝ) = (p:ℝ)/(q:ℝ) := Rat.cast_divInt p q
   have hc : (r:ℝ) = (r.num:ℝ)/(r.den:ℝ) := Rat.cast_def r
   simpa [reducePair,r] using hc.symm.trans he
@@ -48,7 +48,7 @@ theorem BD_reducePair_witness (x t : ℝ) (ht : 0 < t)
     (p q : ℤ) (hq : 0 < q)
     (herr : |x-(p:ℝ)/(q:ℝ)| < (q:ℝ)^(-t)) :
     reducePair p q ∈ rationalWitnesses x t := by
-  let r : ℚ := p /. q
+  let r : ℚ := Rat.divInt p q
   have hd : 0 < r.den := r.den_pos
   have hdZ : (0:ℤ) < (r.den:ℤ) := by exact_mod_cast hd
   have hdvd : ((r.den:ℤ) ∣ q) := Rat.den_dvd p q
@@ -80,7 +80,9 @@ theorem BD_rawCofinal_infinite_reduced (x t : ℝ) (ht : 1 ≤ t)
   have hE : 0 < E := abs_pos.mpr (sub_ne_zero.mpr (hirr.ne_rational pq.1 pq.2))
   have hB : E⁻¹ ≤ B := by
     unfold B E
-    exact Finset.single_le_sum (fun z _ => inv_nonneg.mpr (abs_nonneg _))
+    exact Finset.single_le_sum
+      (f := fun z : ℤ × ℤ => (|x-(z.1:ℝ)/(z.2:ℝ)|)⁻¹)
+      (fun z _ => inv_nonneg.mpr (abs_nonneg _))
       (hF.mem_toFinset.mpr hmem)
   have hqR : (0:ℝ) < q := by exact_mod_cast hq
   have hq1Z : (1:ℤ) ≤ q := by omega
