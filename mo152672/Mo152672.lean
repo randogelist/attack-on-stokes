@@ -4,6 +4,7 @@ import Mo152672.Spine.S01_CompactExhaustion
 import Mo152672.Spine.S02_SmoothPlateauCutoff
 import Mo152672.Spine.S03_PartialIterFold
 import Mo152672.Spine.S04_WeakLocalization
+import Mo152672.Spine.S04a_SmoothProductRule
 import Mo152672.Spine.S05_GlobalMemLp
 import Mo152672.Spine.S06_TranslationContinuity
 import Mo152672.Spine.S07_StrongApproxIdentity
