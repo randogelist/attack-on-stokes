@@ -23,11 +23,12 @@ theorem constant_add_meanZero
 
 /-- The constant mode is the normalized total sum. -/
 theorem sum_constantModeVector
-    (v : B → ℂ) :
+    (v : B → ℂ)
+    (hcard : (Fintype.card B : ℂ) ≠ 0) :
     (∑ b : B, constantModeVector v b) = ∑ b : B, v b := by
   classical
   unfold constantModeVector constantModeCoefficient
-  simp [Fintype.card, div_eq_mul_inv]
-  ring
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  field_simp
 
 end Erdos687Jacobs.Spine.PAP687
