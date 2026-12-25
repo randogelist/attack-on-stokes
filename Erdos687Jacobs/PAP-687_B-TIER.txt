@@ -938,3 +938,118 @@ A-Tierability: NO.
 Lean source delta: +0.
 No worker request or precompile submitted.
 Remaining WX endpoints: 1.
+
+
+## 27. D157 — Exact cancellation of the random residue main terms
+
+This is the key algebraic refinement of D149. It isolates the
+centered moment entirely into deviations of the j-fold collision
+counts from their random-residue main terms.
+
+Write
+  T_0(p)=p,
+  T_j(p)=Σ_{b mod p}M_p(b)^j
+        =#{(n_1,…,n_j)∈S^j:n_1≡…≡n_j (mod p)}
+        for j≥1.
+Put λ=N/p and define
+  E_j(p)=T_j(p)-p λ^j
+        =T_j(p)-N^j/p^(j-1),
+with E_0(p)=0.
+
+The binomial expansion from D149 is
+  μ_m(p)=Σ_{j=0}^m binom(m,j)(-λ)^(m-j)T_j(p).
+The pure random main terms cancel exactly:
+  Σ_{j=0}^m binom(m,j)(-λ)^(m-j) p λ^j
+    =p λ^m (1-1)^m=0.
+Therefore
+  μ_m(p)=Σ_{j=0}^m binom(m,j)(-N/p)^(m-j)E_j(p).
+Since E_0=E_1=0, this starts at j=2.
+
+There is a second exact identity. Write δ_b=M_p(b)-λ, so
+Σ_bδ_b=0. Then
+  E_j(p)=Σ_b[(λ+δ_b)^j-λ^j]
+        =Σ_{t=2}^j binom(j,t)λ^(j-t) C_t(p),
+  C_t(p)=Σ_bδ_b^t.
+In particular C_m(p)=μ_m(p) for even m.
+
+This shows precisely why a termwise estimate of T_j is wasteful:
+its leading random main term cancels across j before any absolute
+values. Any proof of (HM) should estimate E_j, not T_j.
+
+D157 is AX exact algebra. No new estimate is asserted.
+
+## 28. D158 — Tuplewise prime-divisor discrepancy
+
+For j≥2 and a tuple n=(n_1,…,n_j)∈S^j, define
+  Δ(n)=gcd(n_2−n_1,…,n_j−n_1),
+with Δ=0 if all entries are equal. Then
+  E_j(p)=Σ_{n∈S^j}
+    [1_{p|Δ(n)}−p^(1−j)].
+This is exact: the first term counts tuples all congruent mod p;
+the second is the random-residue probability p^{-(j-1)}.
+
+Insert into D157 and sum over a dyadic prime block:
+  Σ_{p∼P}μ_m(p)
+   =Σ_{j=2}^m binom(m,j)(−N)^(m-j)
+      Σ_{n∈S^j}
+       Σ_{p∼P}p^{j-m}
+         [1_{p|Δ(n)}−p^(1-j)].
+
+For Δ(n)≠0, the positive part is supported on prime divisors
+p|Δ(n), and there are at most log B/log P such primes in the block.
+For Δ(n)=0, every p divides Δ, but these are the fully diagonal
+tuples; their contribution must be evaluated together with the
+negative baseline and not bounded separately.
+
+This is a tuplewise dispersion formula. The centered subtraction
+p^(1-j) remains inside the prime sum, so it is not legitimate to
+discard it before averaging over n. The desired (HM) is equivalent
+to a strong bound on this signed gcd-discrepancy sum.
+
+A possible next split:
+- fully diagonal tuples Δ=0: compute exactly;
+- nonzero Δ with one large prime divisor in (P,2P]: sparse;
+- tuples with several pairwise differences sharing p: collision
+  strata from D146/D156;
+- generic tuples with no p-divisibility: contribute only the
+  negative centering term and cancel against the aggregate
+  positive divisor incidence.
+
+D158 is AX exact. The signed average bound remains the single WX.
+
+## 29. D159 — Exact fully diagonal contribution
+
+For the fully diagonal tuple n_1=…=n_j, there are exactly N
+choices, and Δ=0. Its contribution to E_j(p) is
+  N(1-p^(1-j)).
+Thus its contribution to the j-th term in D157 is
+  binom(m,j)(−N/p)^(m-j) N(1-p^(1-j)).
+Summing this over j=2,…,m gives an explicit diagonal polynomial
+  D_m(p,N)=N^m Σ_{j=2}^m
+    binom(m,j)(−1)^(m-j)p^(j-m)(1-p^(1-j)).
+This is now a one-variable expression; it should be simplified
+before estimating any off-diagonal tuples. It is not permissible
+to replace it by the absolute sum of its j-terms, since the
+binomial signs cancel.
+
+For even m, the diagonal contribution to μ_m(p) can also be
+read directly from the partition kernel D146: it is N times
+K_{p,m}(the one-block partition). Both expressions are equal
+and provide an independent algebraic check.
+
+D159 is AX exact polynomial reduction. No scale estimate is
+claimed yet.
+
+## 30. Active target after D157-D159
+
+The random-residue main terms have been removed exactly. The
+remaining moment is a signed sum over gcds of differences of
+tuples from the translated rough-number set.
+
+The next concrete step is to simplify D_m(p,N), then derive a
+uniform upper bound for the nonzero-Δ part of D158 using the
+rough-number structure. The bound must preserve the signed
+subtraction p^(1-j); divisor sparsity alone is insufficient.
+
+Active primitive WX remains one: PAP-687 / (HM).
+Lean source delta: +0. No precompile or worker request.
