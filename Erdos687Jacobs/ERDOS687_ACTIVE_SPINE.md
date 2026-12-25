@@ -1200,3 +1200,57 @@ for these moving CRT product sets is still required.
 D129 is AX exact finite identity. The principal projection's useful
 uniform bound remains WX; nonprincipal GRH error still needs complete
 weighted summation. No Lean source delta or compile request.
+
+
+## 46. D133-D136: principal mean and nonprincipal L2 reduction
+
+D133 returns to the actual moving CRT tuple. For a tuple K mod l
+with gcd(K,l)=g and L=l/g, averaging p uniformly over U_l reduces
+to counting reduced residues in t consecutive integers modulo L.
+Inclusion-exclusion gives the uniform discrepancy
+  |mean_{p∈U_l}1_{a-pK mod l<s}-s/l|
+    ≤2*2^ω(L)/φ(L)
+    =2∏_{q|L}2/(q-1).
+Summing over local residue tuples yields
+  |PrincipalMean_l(A,a,s)|
+    ≤2∏_{q|l}[m_q+(ν_q-m_q)2/(q-1)],
+where m_q=1_{0∈A mod q}. This is uniform in arbitrary labels and s.
+
+D134 averages that local product over uniform r-subsets A⊂[1,K].
+For q≤2r, the product is deterministically exp(O(r)). For q>2r,
+the local factor is ≤1 unless q divides a selected offset, in which
+case it is ≤1+2r/(q-1). The D125 assignment probability then gives
+  E_A ∏_{q|l}F_q(A)≤exp(O(r)).
+Combining with D126's A-independent optimizer majorant and Rankin:
+  E_A Σ_{l≤X}|α_l(A)|*|PrincipalMean_l|
+    ≤ C X exp(O(r))(log(2X))^9.
+This closes the weighted principal-character aggregate at the
+pre-outer-normalization level.
+
+D135: For the combined CRT tuple function on U_l, multiplicative
+character Parseval gives the exact L2 coefficient mass
+  Σχ|c_{h,χ}|²=∏_{q|l}V_q(h,A),
+  V_q=ν_q² if q|h, and ν_q(q-ν_q)/(q-1) otherwise.
+Under CX_DirichletGRH, Cauchy gives the per-frequency nonprincipal
+prime sum bound
+  ≪√(Pφ(l))log²(2Pl)*∏q√V_q.
+Summing prefix frequencies by gcd strata gives the local divisor
+factor
+  H_l(A)=∏_{q|l}[ν_q/q+√(ν_q(q-ν_q)/(q-1))]
+         -∏_{q|l}ν_q/q.
+
+D136 applies Rankin to W_r(l)H_l(A), obtaining
+  Σ_{l≤X}W_r(l)H_l(A)
+    ≪X exp(O(r))(log(2X))^(C√r).
+But after the individual-modulus GRH conductor factor and summing
+absolute values over l, the bound is only
+  ≪√P X^(3/2) exp(O(r))
+      (log(2PX))²(log(2X))^(C√r+1).
+At the natural X≈P scale this is not small enough. The bottleneck
+has moved from local assignment counting to the conductor factor
+and absolute modulus summation.
+
+Conclusion: the principal character aggregate is controlled before
+outer normalization. The nonprincipal part needs a mean-value
+large sieve over moduli/frequencies or a short-modulus/large-prime
+decomposition. D95/D100 remains WX.
