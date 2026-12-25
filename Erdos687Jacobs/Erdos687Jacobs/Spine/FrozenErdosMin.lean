@@ -39,6 +39,16 @@ theorem frozenErdosMin_centered_form
   (frozenErdosMin_uniformCenteredBudget_iff h.initial).1
     h.primeResidueBudget
 
+/-- Build the named frozen endpoint from a proved uniform
+centered-discrepancy estimate. -/
+def frozenErdosMin_of_centeredBudget
+    (I : D90UnionBoundInput)
+    (h : ∀ x (hx : 2 ≤ x) (a : ℕ → ℕ),
+      frozenErdosMinCenteredDiscrepancy x I a <
+        (1 - frozenErdosMinHarmonicMass x I) *
+          frozenErdosMinPopulation x I a) : FROZEN_ERDOS_MIN :=
+  pap687_of_centeredBudget I h
+
 /-- Reuse the already prepared conditional downstream receiver.
 This theorem is conditional on the arithmetic endpoint itself. -/
 theorem frozenErdosMin_conditional_closure
