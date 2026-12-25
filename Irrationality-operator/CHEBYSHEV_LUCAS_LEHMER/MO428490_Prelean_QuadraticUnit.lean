@@ -91,7 +91,7 @@ theorem frobenius_traceUnit_eq_or_inv [Fintype K] (c : K) :
   let φ := FiniteField.frobeniusAlgHom K (AlgebraicClosure K)
   apply tracePolynomial_root_eq_or_inv (K := K) c
   have hroot := traceUnit_sq (K := K) c
-  have hmap := map_eq_zero φ hroot
+  have hmap := congrArg φ hroot
   have hmap' :
       φ (traceUnit c) ^ 2 -
         algebraMap K (AlgebraicClosure K) c * φ (traceUnit c) + 1 = 0 := by
