@@ -4598,3 +4598,62 @@ PRELEAN ROUND 51: D117 MULTIPLICATIVE WEIGHTED RESONANCE FACTORIZATION
   Signal !!: exact weighted Euler-factor reduction on paper.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 52: D118 FULL-BOOLEAN OPTIMIZER HAS EXACT MULTIPLICATIVE LCM COEFFICIENTS
+
+  D96 establishes that on full squarefree Boolean support D=P(Q), the
+  exact D112 optimizer simplifies to
+    λ_d*=μ(d).
+  For squarefree l, define the lcm coefficient
+    α_l=Σ_{d,e∈D, lcm(d,e)=l} λ_d* λ_e*.
+  For each q|l, the local membership patterns are
+    (q∤d,q|e), (q|d,q∤e), (q|d,q|e),
+  with signed contributions
+    (+1)(-1), (-1)(+1), (-1)(-1).
+  Their sum is -1. The local choices factor over q|l, hence
+    α_l=(-1)^ω(l)=μ(l).
+  Therefore |α_l|=1 exactly. No separate multiplicative majorant
+  or coefficient-growth estimate is needed on full Boolean support.
+
+  INSERTING D117:
+    The absolute coefficient majorant is W(l)=1. Thus the exact
+    aggregate zero-resonance majorant over all l|Q is
+      Σ_{l|Q} Z(l,A)
+       =∏_{q|Q}(1+F_q(A))-∏_{q|Q}(1+1/q),
+    where F_q(A)=((q-1)E_q(A)+r²)/(q r²).
+  This removes the coefficient-majorant obstruction for this support.
+
+  IMPORTANT COST / LIMITATION:
+    Full Boolean support has maximum modulus Q=∏_{q∈P}q.
+    If P contains all primes up to sieve level u, then log Q=θ(u),
+    so Q is exponentially large in u. The D100 prime-character
+    estimate with conductor l is not useful uniformly for all such
+    moduli. D118 solves coefficient multiplicativity but not
+    modulus-size control. The original truncated support keeps l
+    within a manageable level but loses exact μ coefficients.
+    This is a genuine tradeoff, not a closure.
+
+  NEXT CANDIDATE:
+    Use full Boolean support only on a prime block B with
+      ∏_{q∈B}q <= P^(1-δ)
+    for the prime summation scale P. Then every modulus l|∏B
+    lies in a GRH-compatible range below P^(1-δ), while the exact
+    coefficient identity α_l=μ(l) remains available on that block.
+    Need a valid decomposition of the full survivor/Gram form across
+    blocks, with cross-block terms controlled and no independence
+    assumption. A naive product of block estimates is not justified.
+    The omitted/larger-prime coordinates must be carried by a
+    separate positive remainder or a telescoping inequality.
+
+  CLASSIFICATION:
+    D118: AX exact finite identity on full Boolean support.
+    Block decomposition and cross-block transfer: WX candidate.
+    Uniform nonzero prime-character sum and total error: WX.
+    D95/D100 remains the sole active primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact coefficient simplification on paper.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
