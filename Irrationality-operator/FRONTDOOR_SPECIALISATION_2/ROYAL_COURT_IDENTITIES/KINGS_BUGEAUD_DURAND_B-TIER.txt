@@ -768,3 +768,15 @@ followed by Equiv.apply_symm_apply. Delta: -4 net Lean source lines.
 Source eb9b2ecbbce3f97686180f3ae46931b0c7049096;
 R22 request 4763d71b1763925b8a4742efdf9f54dac230acab,
 run 51710907039; same full exact conditional target.
+
+R23 — Exact probability recurrence and rational witness repairs
+R22 run 51710907039/job 159854675564: HitSeedPrelean PASS (234 lines).
+All five printed hit-seed audit declarations use standard axioms only.
+Next blockers: parentWord vs restrictWord definitional equality;
+opaque pair Finset.product membership, positive multiplier comparison
+lemma and Int/Nat projection casts. Repaired those and the same
+positive-multiplier API in ContractionPrelean.
+Delta: +3 net Lean source lines; +234 newly compiled in R22.
+Source f1d217374653ec7856c5728ec53dc646fc3d3ae8;
+R23 request 443357fc35a12280e5131b0ff4c1ac5afbd45e8e,
+run 51711123206. Same exact two-WX capstone; pending native verification.
