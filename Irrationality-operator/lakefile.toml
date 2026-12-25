@@ -480,3 +480,7 @@ roots = ["SCHANUEL.MO438294Tangent"]
 [[lean_lib]]
 name = "MO438294Bezout"
 roots = ["SCHANUEL.MO438294Bezout"]
+
+[[lean_lib]]
+name = "MO438294Numeric"
+roots = ["SCHANUEL.MO438294Numeric"]
