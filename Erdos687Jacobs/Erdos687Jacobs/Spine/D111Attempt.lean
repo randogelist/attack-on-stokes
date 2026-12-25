@@ -68,6 +68,22 @@ theorem d111_mem_signed_assignments_iff
       d111SignedImage J f ⊆ A := by
   simp [d111SignedImage]
 
+/-- The product of local squared Fourier sums is the product over
+the signed Boolean index of the corresponding signed local sums. -/
+theorem d111_local_square_eq_signed_product
+    {Q K : Type*} [Fintype Q] [DecidableEq Q]
+    [Fintype K] [DecidableEq K]
+    (J : Finset K) (z : Q → K → ℂ)
+    (A : Finset {k // k ∈ J}) :
+    (∏ q : Q,
+      d111LocalFourierSum J z q A *
+        star (d111LocalFourierSum J z q A))
+      =
+    (∏ u : Q × Bool,
+      ∑ k ∈ A, d111SignedFactor (fun q x => z q x.1) u k) := by
+  rw [← Fintype.prod_prod_type]
+  simp [d111SignedFactor, d111LocalFourierSum]
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
