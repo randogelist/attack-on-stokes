@@ -33,7 +33,7 @@ theorem firstOrderWeakLocalization_of_InWkpLoc
     {χ φ : EucS04k d → ℝ}
     (hχ : HasCompactSupport χ) (hχsmooth : ContDiff ℝ ∞ χ)
     (hχK : tsupport χ ⊆ K)
-    (hφ : ContDiff ℝ ∞ φ) (hφcompact : HasCompactSupport φ)
+    (hφ : ContDiff ℝ ∞ φ)
     (i : Fin d) :
     ∫ x, ((partialDeriv i χ x * u x) +
         χ x * D (Pi.single i 1) x) * φ x =
@@ -45,7 +45,7 @@ theorem firstOrderWeakLocalization_of_InWkpLoc
   have hψcompact : HasCompactSupport (fun x => χ x * φ x) :=
     cutoff_mul_test_hasCompactSupport hχ
   have hψinside : tsupport (fun x => χ x * φ x) ⊆ Ω :=
-    cutoff_mul_test_support_inside (hχK.trans hKinside) χ φ
+    cutoff_mul_test_support_inside (hχK.trans hKinside)
   exact firstOrderWeakProduct i hweak (by simp)
     hχsmooth hφ hψcompact hψinside hint.1 hint.2.1 hint.2.2
 
