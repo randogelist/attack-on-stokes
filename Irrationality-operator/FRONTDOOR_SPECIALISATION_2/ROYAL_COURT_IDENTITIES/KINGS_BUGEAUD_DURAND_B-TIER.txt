@@ -480,3 +480,38 @@ Remaining formal work:
  the pushed real law and obtain a positive-mass Frostman subset; finish the
  opposite upper arithmetic-to-shell receiver and intrinsic/t=2 branch.
  No capstone attempted. The two arithmetic WX remain unchanged.
+
+ROUND 12 — ACTUAL PREFIX PROBABILITY / CUMULATIVE CONTRACTION PRELEAN
+Combined registration commit 5b78fb8dee2d85a27c3e15a752c0798087a56fa2.
+Lean LOC net delta: +358 (ContractionPrelean 185, PrefixLawPrelean 173).
+Both modules source-only; no CI, no !! signal.
+
+ContractionPrelean:
+ BD_absorb_constant — absorb uniform K via positive exponent slack across a
+ sufficiently large chosen stage gap.
+ BD_depth_brackets — every finite digit depth lies in a selected block.
+ BD_terminal_scaled_bound, BD_all_levels_scaled_bound — propagate terminal
+ contraction and interpolate all levels, using hLocal weighted block estimate.
+ BD_collision_geometric, BD_bad_prefix_majorant_summable,
+ BD_bad_prefix_majorant_finite — a single geometric majorant proves
+ summability of the actual bad-prefix measure bounds once attached.
+
+PrefixLawPrelean:
+ BD_codePrefix_restrict, BD_prefix_event_eq_union, BD_prefix_probability_sum —
+ literal arbitrary-depth code cylinders are disjoint unions of stage events,
+ with exact probability equal to a finite prefix sum.
+ BD_prefix_mass_sum, BD_prefix_stage_mass,
+ BD_prefix_collision_intermediate — connect actual seed probabilities to
+ the normalized finite flow.
+ BD_prefixCollision_zero, BD_prefix_collision_block,
+ BD_actual_collision_summable — actual prefix second moments have summable
+ weighted majorant under local arithmetic estimate and depth-gap condition.
+ Depth gap is an arithmetic scale choice obtainable by choosing large Q;
+ constructing the schedule remains a formal receiver task.
+
+NEXT: apply finite bad-prefix Markov/Borel-Cantelli to the actual law,
+normalize a positive-mass good subset, derive interval grid/Frostman bound,
+remove rational points; then the lower receiver is assembled. Upper
+unbounded witness -> dyadic shell and geometric arithmetic bound, and
+intrinsic/t=2 construction still remain. No separate unproved mathematical
+analytic premise is introduced in the intended capstone.
