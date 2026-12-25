@@ -913,3 +913,41 @@ Source 8cff04c9a027100074916c0574256936be12d00d;
 R33 request a6f3d93556fd6b14c972352dfb17e6537661e09c,
 run 51713124035. Only UpperCost verification remains. Conditional
 capstone not yet audited cleanly; both arithmetic WX still open.
+
+R33 FINAL RESULT — NATIVE PASS, EXACT CONDITIONAL ANALYTICAL CLOSURE
+2026-12-25 02:57:40 UTC. Leaner-01, Lean 4.33.
+Source 8cff04c9a027100074916c0574256936be12d00d.
+CI https://github.com/randogelist/test/actions/runs/51713124035/job/159861827473
+Build completed successfully (3073 jobs); native compiler exit 0.
+27 BD modules, 4641 Lean source lines at pinned source.
++174 newly compiled lines (UpperCostPrelean), +0 net R33 source delta.
+
+Kernel audit:
+ BugeaudDurand.UpperCost.BD_shell_cost_bound:
+   [propext, Classical.choice, Quot.sound]
+ BugeaudDurand.UpperCost.BD_predicted_upper_from_counts:
+   [propext, Classical.choice, Quot.sound]
+ BugeaudDurand.UpperCost.BD_REMOTE_CONDITIONAL:
+   [propext, Classical.choice, Quot.sound]
+Exact endpoint:
+ BD_REMOTE_CONDITIONAL (A : UpperCountArithmetic)
+   (B : ExternalOccupancyArithmetic) : RemoteEndpoint
+
+ANALYTICAL CHAIN: VERIFIED, no separate analytic premises.
+ARITHMETIC OBLIGATIONS: OPEN (sufficient finite estimates, not
+asserted equivalent to the original conjecture):
+ WX-A2 UpperCountArithmetic:
+   for each t>2 and epsilon>0, exists C>=0, for every j>=0,
+   totalHits(t,j) <= C*2^((max(delta,2-(1-delta)t)+epsilon)*j).
+   Q=2^j, m=floor(t*j*delta), c=2. Counts literal reduced pairs
+   and ternary words satisfying |q*a-3^m*p|<=2q.
+ WX-B3 ExternalOccupancyArithmetic:
+   for t>2, delta/t<delta+2/t-1 and 0<u<delta+2/t-1,
+   exists K>=0 such that for every parent depth h, minimum
+   denominator cutoff Qmin and minimum depth gap r,
+   a common arithmetic stage with q>=Qmin, m>h, m>=h+r,
+   3*3^(-m)<(2q)^(-t) has positive occupancy and local weighted
+   quadratic collision sum <= K*H_w^2 for all parent words w.
+   These are not supplied as Lean axioms, but explicit unproved
+   hypotheses of the theorem.
+No claim of unconditional solution or A-Tierability for the full conjecture.
