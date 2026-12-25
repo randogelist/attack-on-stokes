@@ -32,7 +32,8 @@ theorem NDS_finite_prefix_compact {E : ℕ → Type*} [∀ i, Fintype (E i)]
   have he (i : ℕ) : ∀ᶠ m in atTop, w (φ m) i = u i := by
     have ho : IsOpen ({u i} : Set (E i)) := isOpen_discrete _
     have hn : ({u i} : Set (E i)) ∈ 𝓝 (u i) := ho.mem_nhds (by simp)
-    exact (hconv i hn).mono (by intro m hm; exact Set.mem_singleton_iff.mp hm)
+    have ht : ∀ᶠ m in atTop, w (φ m) i ∈ ({u i} : Set (E i)) := hconv i hn
+    exact ht.mono (by intro m hm; exact Set.mem_singleton_iff.mp hm)
   have hall : ∀ᶠ m in atTop, ∀ i : Fin (n+1), w (φ m) i.val = u i.val :=
     eventually_all.2 (fun i => he i.val)
   obtain ⟨m,hm,hmn⟩ := (hall.and (eventually_ge_atTop n)).exists
