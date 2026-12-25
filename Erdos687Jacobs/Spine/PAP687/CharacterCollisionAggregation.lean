@@ -12,6 +12,8 @@ noncomputable section
 
 namespace Erdos687Jacobs.Spine.PAP687
 
+variable {q : ℕ} [NeZero q]
+
 /-- Aggregate coefficients over all indices representing one
 residue class. -/
 def residueAggregate
