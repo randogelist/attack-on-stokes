@@ -76,7 +76,9 @@ theorem BD_global_count_decomposition (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5
         (∑ a : Word (shellDepth t j),
           shellRemainder (complexRootCharacter (3^shellDepth t j) (by positivity))
             (shellQ j) 2 a).re := by
-    simpa [Complex.mul_re,BD_shellZero_real_part] using he
+    have hpow : (3:ℂ)^shellDepth t j = (((3:ℝ)^shellDepth t j):ℂ) := by push_cast <;> rfl
+    have hre : ((3:ℂ)^shellDepth t j).re = (3:ℝ)^shellDepth t j := by rw [hpow,Complex.ofReal_re]
+    simpa [Complex.mul_re,BD_shellZero_real_part,hre] using he
   have hM : ((3^shellDepth t j:ℕ):ℝ) ≠ 0 := by positivity
   have hn := (eq_div_iff hM).mpr (by simpa only [mul_comm] using he')
   unfold globalZeroMode globalRemainder cylinderRadius
