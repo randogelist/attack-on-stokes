@@ -2300,3 +2300,87 @@ the exact rational W/D equations with within-class sums zero but
 individual masks not both spectral. Such a finite move is not itself
 an all-depth proof; then seek a persistent-hole extension invariant.
 Delta Lean lines +0 for this B-Tier strengthening round. No red signal.
+
+PUBLIC 1M+ LEAN INDEX CROSS-INFERENCE (09:48 CET)
+https://randogelion.xyz/research/index.html#million-line-endpoints
+The index is a 15 Dec snapshot (module binary and transitive source
+size, not a fresh theorem-specific axiom audit). Strongest relevant
+listed donors ranked by current B01 usefulness, not total lines:
+
+M01 DualGP -- strongest direct arithmetic-correction certificate.
+ AttackOnStokes.normalEquation_mass / packetScore_completion /
+ packetScore_optimum, module Spine.M04.DualGP. Listed compiled,
+ 1,278,003 projected lines. Actual source inspected on current branch.
+ The source theorem assumes (I+LL*)z=r and gives the exact completion
+ of the regularized residual objective at L*z. New B01 application:
+ convert cyclotomic remainder coefficients to integer matrix M, and
+ fix forbidden variables before defining free correction h. Required
+ residual Mh=r. Every such h satisfies the exact dual lower bound
+   ||h||_2^2 >= 2 <r,z> - ||M^T z||_2^2
+ for any rational row-vector z: expand ||h-M^T z||^2 >= 0.
+ For Boolean mask changes h_i in {-1,0,1}, squared norm is the exact
+ changed-site count. If the bound exceeds the permitted budget, the
+ prefix extension is impossible for that fixed choice of spectrum
+ and exclusions. Optimize rational z by exact normal-equation solve;
+ no rounding or assumed integrality. This rejects infeasible edits,
+ not proves integer feasibility. The regularized DualGP optimum
+ is an alternate exact bound on achievable correction score.
+
+M02 GGH finite cells -- constructive integer-block inverse pattern.
+ AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS,
+ GGH_FINITE_CELL_INVERSE, gghFiniteCausalNilpotent, listed compiled
+ 1,279,433 lines. Source Spine/M07/RegularRepresentation.lean inspected.
+ Their actual theorem requires finite causal cuts, diagonal norm <=1/2
+ and prefix advancement; it constructs a bounded real inverse.
+ For integer spectral matrix, seek an elimination partition whose
+ diagonal blocks are unimodular and whose remaining operator is
+ strictly triangular. Then nilpotent series inverse is integral:
+   M=D(I-H), H^s=0 => M^-1=(sum_{j<s}H^j)D^-1.
+ Must prove chosen integer blocks, right-hand-side compatibility and
+ Boolean sign/box constraints. Cannot transfer a real inverse directly.
+
+M03 NSE_NOH Fourier decomposition -- direct analytical CX replacement.
+ NSE_NOH.complexL2_zeroFirstSpectral_factorization, featured card;
+ proof explicitly invokes UnitAddTorus.hasSum_mFourier_series_L2.
+ NSE_NOH.n02_energy_join_finset, listed compiled; actual source
+ LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/
+ NSE_NOH_N02_Split.lean inspected. The latter is a vector coordinate
+ split, not parity-mask split. Archived FourierSpectral source not
+ found by current default-branch search; request pinned/cache source.
+ Use torus Fourier completeness to prove KM grid lift natively:
+ for f in L2(E_A), write f_a(t)=f((a+t)/q) on unit cube. If f is
+ orthogonal to l+qZ^d for every l in L, then each
+   g_l(t)=exp(-2pi i l dot t/q) sum_a exp(-2pi i l dot a/q)f_a(t)
+ has all integer Fourier coefficients zero. Torus completeness gives
+ g_l=0; invert the square finite DFT Gram matrix to get f_a=0.
+ This is a genuine proof route for removing CX_KM_gridLift, not an
+ arithmetic carrier generator. Also gives folded-periodicity no-go.
+
+M04 FDSN triad -- nontranslation pruning for proposed edits.
+ MethbokeAddon.FDSN.triadCorrelation_translation,
+ triad_phase_not_translation, public featured and compiled.
+ Exact source LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/
+ Material/MethbokeAddon/FDSN/Phase.lean inspected. For mask Fourier
+ coefficients, B_A(u,v)=F_A(u)F_A(v)conj(F_A(u+v)) is invariant
+ under spatial translation. Distinct exact ternary/cyclotomic B_A
+ certifies a nontranslation move, but does not force coset breaking
+ or spectrality; use alongside our P-functional and coset screens.
+
+M05 Emperor Fourier coordinate isomorphism / moment factorization.
+ Emperor.ANALYTICAL_EMPORER_IDENTITY (featured, 2,953,676 lines)
+ is a smooth solenoidal T3 Fourier representation with arithmetic
+ prime-product frequency indexing. PriorityBase/PR01/PR01.lean
+ inspected as receiver. Useful for coordinate reindexing / harmonic
+ reconstruction only, not for indicator-valued finite carrier masks.
+ LeanPaper.Section2LagrangeFunctional.theorem_2_5 (featured, 2,947,262)
+ exact rational Vandermonde/diagonal factorization supplies a pattern
+ for residue moment inversion. Need actual cyclotomic coefficients
+ rather than the zeta-pole moments. RHAnchor.norm_gramOperator_sub_id
+ and asymptotic Gram convergence can bound approximate frames, not
+ exact spectrality. Do not rank large line counts as proof strength.
+
+RECOMMENDATION: native dual correction budget certificate M01 plus
+integer block elimination M02 for D06; separately precompile torus
+Fourier completeness M03 to discharge KM. Use M04 only as finite
+rejection test. All B01 existence obligations unchanged.
+Delta Lean lines +0, no fresh CI in this index round.
