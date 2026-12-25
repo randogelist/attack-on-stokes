@@ -438,3 +438,27 @@ Precompile batches:
   C: RR/M40 deferred.
 No native worker build or cache receipt. No ! or !!.
 No Lean source lines added this round: +0 Lean lines.
+
+
+## 21. SieveCRT Batch A submitted for precompile
+
+Immutable native E worker request:
+  erdos687-sievecrt-precompile-e01-20261225-01
+  source commit e93359c795ed25f550176565fe2bbba5b2fb3af2
+  package Erdos687Jacobs/precompile-square-sieve
+  target +Erdos687SquareSieveCache:leanArts
+  worker leaner-e-01
+  scheduler commit 3018690728a70160e20009e176a24bbdbf85678a
+
+The harness now includes a pinned dependency manifest and its README
+names the exact SieveCRT root. The immutable request was read back.
+State: SUBMITTED; QUEUED/RUNNING/FINISHED not observed. No cache receipt.
+
+Signal ! applies to this precompile-only submission. No !! signal:
+the D12/D90 serious proof attempt is not running.
+
+CI static audit found no scheduler/controller defect. The manifest
+omission and stale README root were fixed before submission. No CI
+polling was performed.
+
+Lean source delta this round: +0 lines.
