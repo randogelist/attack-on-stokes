@@ -342,3 +342,26 @@ This is a material correction, not closure. The existing native
 FiniteSquareSieve operators remain precompile candidates, but their
 integer-divisibility majorant is not yet attached to the local vector
 predicate.
+
+
+## 17. D94 generic CRT row operator and revised precompile root
+
+The precompile target is now AttackOnCollatz.SieveCRT, not only
+FiniteSquareSieve. The import closure includes SieveEnergy,
+FiniteSquareSieve, FiniteReindex, Inputs and Definitions.
+
+The exact donor operator intervalResidue_error_le_one(X,M,s) bounds
+one residue class count in [1,X] by X/M with absolute error at most 1.
+For a finite set R of rho distinct residues modulo M, the classes are
+disjoint; summing gives
+  |count({n<=X : n mod M in R}) - X*rho/M| <= rho.
+This is exactly the D92 row-error shape after CRT, with
+  rho = product_{q|M} nu_q(A).
+
+Thus the interval/CRT counting part of the transfer is available as
+native source. The remaining arithmetic work is the weighted Selberg
+error sum and a valid multi-residue pointwise majorant.
+
+The isolated harness root is updated to SieveCRT. SieveCRT and
+SieveEnergy are source candidates, not native PASS. No precompile
+has run; no ! or !! signal.
