@@ -68,16 +68,22 @@ theorem orderedWord_leibniz
         apply List.map_congr_left
         intro p hp
         exact hterm p
-      rw [hmap]
-      have hsum (l : List (List ι × List ι)) :
-          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
-            orderedWordTerm D a b (p.1, i :: p.2))).sum =
-          (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2))).sum +
-            (l.map (fun p => orderedWordTerm D a b (p.1, i :: p.2))).sum := by
-        induction l with
-        | nil => simp
-        | cons p l ih => simp [ih, add_assoc]
-      simpa [orderedWordSplits, List.map_append, List.sum_append,
-        Function.comp_def] using hsum (orderedWordSplits w)
+      calc
+        ((List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w)).sum)
+            =
+          (List.map
+            (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
+              orderedWordTerm D a b (p.1, i :: p.2))
+            (orderedWordSplits w)).sum := by
+              exact congrArg List.sum hmap
+        _ =
+          (List.map (fun p => orderedWordTerm D a b (i :: p.1, p.2))
+            (orderedWordSplits w)).sum +
+          (List.map (fun p => orderedWordTerm D a b (p.1, i :: p.2))
+            (orderedWordSplits w)).sum := hsum (orderedWordSplits w)
+        _ =
+          ((orderedWordSplits (i :: w)).map (orderedWordTerm D a b)).sum := by
+              simp [orderedWordSplits, List.map_append, List.sum_append,
+                Function.comp_def]
 
 end OMA.S_mo_152672.Spine
