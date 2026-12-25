@@ -2349,3 +2349,49 @@ Since the preceding 1652-line snapshot, +74 lines:
   +13 native donor/import lines.
 
 Remaining WX endpoints: 4
+
+
+67. PRIME-POWER ALLOCATION THEOREM — SOURCE CANDIDATE
+Created:
+  MO428490_Prelean_PrimePowerAllocation.lean
+Candidate declaration:
+  prime_pow_dvd_mul_of_coprime
+
+Statement:
+  Prime p → Coprime x y → p^e ∣ x*y
+  → p^e ∣ x ∨ p^e ∣ y.
+
+Proof strategy: induction on e. The base case is trivial. For the
+successor step, first allocate p^e by induction, then apply the native
+one-step escalation theorem
+Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+with the other exponent zero. If the next p-factor is forced onto the
+opposite side, the already allocated p^e on the first side gives p
+dividing both x and y; coprimality then forces p=1, contradicting
+primality. This is the exact prime-power indivisibility lemma needed
+for coprime Lucas-factor allocation.
+
+Source is static, uncompiled and unaudited. It is not BX.
+
+68. CURRENT SOURCE LINE COUNT — POST ALLOCATION PRE-LEAN
+Exact refetch of fourteen tracked Lean files:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  FactorAllocation bridge 61
+  PrimePowerAllocation bridge 57
+  NativeImports 263
+  total 1783
+Baseline 526 lines; net +1257 Lean lines.
+Since the preceding 1726-line snapshot, +57 lines, all in the
+prime-power allocation proof-source candidate. Native donor delta 0.
+
+Remaining WX endpoints: 4
