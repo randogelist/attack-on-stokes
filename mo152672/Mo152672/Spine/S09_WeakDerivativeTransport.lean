@@ -1,4 +1,5 @@
 import Mo152672.Spine.S08_ConvolutionSmoothness
+import Mo152672.Main
 
 /-!
 # S09 — global weak derivative transport contract
@@ -14,7 +15,7 @@ namespace OMA.S_mo_152672.Spine
 
 open OMA.S_mo_152672
 open MeasureTheory
-open scoped Convolution
+open scoped Convolution ContDiff
 
 variable {d : ℕ}
 abbrev EucS09 (d : ℕ) := EuclideanSpace ℝ (Fin d)
