@@ -84,6 +84,17 @@ theorem d111_local_square_eq_signed_product
   rw [← Fintype.prod_prod_type]
   simp [d111SignedFactor, d111LocalFourierSum]
 
+/-- Summing a constant over all r-element extensions of I gives
+the binomial multiplicity used after exchanging the two finite sums. -/
+theorem d111_sum_over_extensions
+    {K : Type*} [DecidableEq K]
+    (J : Finset K) (I : Finset {k // k ∈ J}) (r : ℕ)
+    (hIr : I.card ≤ r) (c : ℂ) :
+    (∑ A ∈ (J.attach.powersetCard r).filter (I ⊆ ·), c)
+      = (Nat.choose (J.card - I.card) (r - I.card) : ℂ) * c := by
+  rw [Finset.sum_const, d111_count_extensions J I r hIr]
+  simp
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
