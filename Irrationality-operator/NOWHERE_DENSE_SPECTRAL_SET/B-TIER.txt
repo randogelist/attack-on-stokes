@@ -2726,3 +2726,32 @@ cross parity difference zero. Full tail and h-point DFT then
 gives spectrality while exact loss per designated pair is
 24/(2k)^11. Need native arbitrary-even-radix version and recurrence
 that preserves earlier holes. Finite level, not full B01.
+
+LOCALIZED UNEQUAL REPAIR — NATIVE PASS (11:16 CET)
+LocalizedUnequalRepair.lean +312 Lean lines. Source
+9a103ad10df6a3e75060c7795289f7d0aae83854.
+https://github.com/randogelist/test/actions/runs/51768889622/job/160041353572
+4026 jobs exit 0; four standard-only axiom audits.
+NDS_localized_spectral: independently choose baseline 24/24 or
+edited 16/32 in each of 1024 paired tail fibers; same exact q=4
+spectrum, cardinal 49152, mass 3/256.
+NDS_localized_common_card: common cardinal =49152-24*s, where
+s is number of selected paired tail fibers, both-side loss exactly
+24*s fine cells. NDS_localized_axis_defect: pure old high-axis
+Fourier entry -16*s; for s>0 this breaks old residue cosets for
+any spectrum of the actual carrier. A single edit costs 1/2048 of
+the mass. The common-core bound is actual integer geometry.
+Paired quotient computational search: 264 six-site alternatives
+for the fixed two projected common spectra. 200 give the same
+8/16 quotient slice sizes, 64 give 12/12. Beam 12 rounds, 331
+expanded and 85676 distinct states seen, no slice smaller than 8.
+Restricted search only, not a proof of impossibility.
+Alternative fixed dimension 12 empty/double template (paper +
+integer computation): A0 embeds in bit11=0, X empty, Y=A0 union
+(A0 XOR 2048); L0 same base spectrum, L1=L0 XOR 2048.
+1968 paired Walsh integer tests pass, including baseline odd-axis
+and within-sum zeros. Whole mass 3/512; q4 carrier 98304 sites.
+A localized zero/double pair creates a completely empty folded
+fine subcell at cost 24/4^12 per changed pair. This needs general
+paired-axis native lemma, then a recurrence preserving old holes.
+Neither finite localization nor this one-use template is B01.
