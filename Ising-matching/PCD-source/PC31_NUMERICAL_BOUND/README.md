@@ -53,3 +53,7 @@ bound 2987149754368/13421648578125 0.22256205986770844
 ```
 
 The pinned donor C++ checker independently reproduced its original benchmark in 35.572 s and passed at p=5563/25000 (0.22252), giving 0.22255946362726872... by the original monotonicity bound. The stronger NumPy replay above does not depend on running or trusting that executable. The external Left to Solve reviewer has not yet accepted the result.
+
+### Comparable pending results (25 December 2026)
+
+The catalogue still shows no checked contributions, but the upstream review queue contains stronger unaccepted claims for the same problem. [Francisco Perez #344376](https://github.com/lefttosolve2/open-math-agents/pull/344376) reports lower endpoint 0.229412; [chelindos-eng #346320](https://github.com/lefttosolve2/open-math-agents/pull/346320) reports 0.2244. On the upper side [semyonfox #356785](https://github.com/lefttosolve2/open-math-agents/pull/356785) reports 645/2048. The first and last PRs have passed automatic checks but are explicitly held for mathematical review; neither is accepted. These claims are not combined into a certified interval. Our result is an independently replayable refinement of the Qiu et al. method, not the strongest pending numerical claim.
