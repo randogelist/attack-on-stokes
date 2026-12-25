@@ -43,7 +43,8 @@ theorem BD_shell_fine_scale (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5 ≤ j) :
   have hb := (div_le_div_iff₀ hm (by positivity : 0 < Q^2)).mp he'
   have hg := mul_lt_mul_of_pos_right hQ hQp
   have hs : (8:ℝ)*Q < (3:ℝ)^m := by nlinarith only [hb,hg]
-  exact_mod_cast hs
+  have hsN : 8*shellQ j < 3^shellDepth t j := by exact_mod_cast hs
+  omega
 
 theorem BD_shellZero_real_part (Q c : ℕ) :
     (shellZero ℂ Q c).re = shellZero ℝ Q c := by
