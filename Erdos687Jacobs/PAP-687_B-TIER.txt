@@ -3376,3 +3376,106 @@ Active primitive WX remains one: prove the uniform
 z-smooth Möbius-character packet bound (D194), then sum its
 Fourier/character coefficients within the PAP Gram budget.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 84. D195 — Finite Euler-product transform of the smooth Möbius character packet
+
+For a Dirichlet character χ modulo d and complex s, the
+unweighted smooth-support coefficients have the exact finite
+Dirichlet polynomial
+  E_{χ,z}(s)
+   =Σ_{e|P(z)} μ(e)χ(e)e^(−s)
+   =∏_{q≤z}(1−χ(q)q^(−s)).
+This is an exact Euler product because P(z) is squarefree.
+It separates the z-smooth support from the character oscillation
+and is the natural object for the existing fixed-character
+Mertens/Euler-product estimates.
+
+If a packet weight admits a Mellin representation
+  G_{e,d}(h)= (1/2πi)∫_{(σ)} W_{d,h}(s)e^(−s log e) ds
+with sufficient absolute convergence, then formally and, under
+that convergence, exactly,
+  Σ_{e|P(z)}μ(e)χ(e)G_{e,d}(h)
+   =(1/2πi)∫_{(σ)}W_{d,h}(s)
+       ∏_{q≤z}(1−χ(q)q^(−s)) ds.                 (R10)
+This would turn the smooth Möbius packet into a finite Euler
+product, where prime sums over q≤z can be handled by the
+project's PNT inputs or character estimates.
+
+However the actual G_{e,d}(h)=Σ_{m∈J_e}e_d(hm) is not presently
+a function of log e alone: its endpoints contain floor(A/e)
+and floor((A+B)/e). It also has discontinuities as e varies.
+No Mellin kernel W_{d,h} with the required uniform absolute
+convergence has been constructed. Therefore (R10) is a conditional
+transform criterion, not yet an identity for the actual PAP weight.
+
+A viable next step is to split G_e into:
+  (i) a smooth main approximation depending on B/e and A/e;
+  (ii) an endpoint sawtooth remainder.
+The smooth main may admit Mellin inversion and finite Euler-product
+evaluation. The endpoint remainder is a divisor/sawtooth
+correlation and must be retained as a separate error. The split
+must be uniform in the CRT translation A and in h,d; otherwise
+it cannot close the adversarial PAP supremum.
+
+## 85. D196 — Exact floor/sawtooth split of the geometric interval factor
+
+For any real A, integer e≥1, and B a positive integer, the
+integer interval
+  J_e={m∈Z:A≤em<A+B}
+has endpoints
+  L_e=ceil(A/e),  U_e=floor((A+B−1)/e),
+and length max(0,U_e−L_e+1).
+For h coprime to d, put ξ=e_d(h). The exact geometric sum is
+  G_{e,d}(h)
+   =Σ_{m=L_e}^{U_e}ξ^m
+   =ξ^{L_e}(1−ξ^{U_e−L_e+1})/(1−ξ)
+when the interval is nonempty, and zero otherwise.
+
+Write
+  L_e=A/e + λ_e,
+  U_e=(A+B)/e + υ_e,
+where λ_e and υ_e are bounded endpoint sawtooth corrections
+(with the fixed integer-endpoint convention). Thus G_e is the
+difference of two endpoint exponentials divided by 1−ξ,
+multiplied by phases involving λ_e,υ_e. The smooth part is
+controlled by A/e and B/e; all nonsmooth dependence is confined
+to the bounded periodic endpoint corrections.
+
+For the original interval I_R=[1−R,B−R], take A=1−R.
+The endpoint corrections depend on A/e modulo 1 and (A+B)/e
+modulo 1. They are not uniformly small, but are bounded and
+periodic in the fractional parts.
+
+Consequently D195's Mellin route can be split exactly into:
+- a smooth endpoint model, depending on e through 1/e;
+- a bounded endpoint sawtooth error, depending on A/e and
+  (A+B)/e.
+
+The boundedness alone is insufficient because
+Σ_{e|P(z)}1=2^{π(z)}. The endpoint sawtooth must itself be
+averaged against μ(e)χ(e). This is the same Möbius correlation
+as D194, but now isolated from the smooth Euler-product main.
+
+D196 is AX exact endpoint decomposition. It does not bound the
+endpoint correlation and does not promote the Mellin criterion.
+
+## 86. Updated active register
+
+- D192: exact finite character expansion of inverse-residue phase.
+- D193: centered Vaughan donor mapped; direct transfer invalid.
+- D194: uniform z-smooth Möbius-character estimate is the bridge.
+- D195: exact finite Euler product for unweighted smooth Möbius
+  coefficients; Mellin transfer conditional on a smooth packet weight.
+- D196: exact smooth-endpoint plus bounded sawtooth decomposition
+  of the geometric interval factor.
+
+The next target is the endpoint-sawtooth correlation, not another
+ordinary PNT. If it can be bounded separately, the smooth main
+factor may be evaluated through the finite Euler product (R10)
+and existing AX/CX character-PNT inputs.
+
+Active primitive WX remains one: uniform z-smooth
+Möbius-character endpoint-sawtooth packet estimate, with the
+coefficient norm needed for the final PAP Gram budget.
+Lean source delta: +0. No precompile or worker request.
