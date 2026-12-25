@@ -52,7 +52,6 @@ theorem orderedWord_leibniz
       change D i (orderedWordDeriv D w (a * b)) =
         ((orderedWordSplits (i :: w)).map (orderedWordTerm D a b)).sum
       rw [ih, orderedWordDeriv_list_sum D hadd hzero i]
-      rw [List.map_map]
       have hterm (p : List ι × List ι) :
           D i (orderedWordTerm D a b p) =
             orderedWordTerm D a b (i :: p.1, p.2) +
@@ -60,14 +59,22 @@ theorem orderedWord_leibniz
         simpa [orderedWordTerm, orderedWordDeriv] using
           hmul i (orderedWordDeriv D p.1 a) (orderedWordDeriv D p.2 b)
       have hmap :
-          List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w) =
+          List.map (D i) ((orderedWordSplits w).map (orderedWordTerm D a b)) =
           List.map
             (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
               orderedWordTerm D a b (p.1, i :: p.2))
             (orderedWordSplits w) := by
-        apply List.map_congr_left
-        intro p hp
-        exact hterm p
+        calc
+          _ = List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w) := by
+            rw [List.map_map]
+          _ =
+            List.map
+              (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
+                orderedWordTerm D a b (p.1, i :: p.2))
+              (orderedWordSplits w) := by
+                apply List.map_congr_left
+                intro p hp
+                exact hterm p
       have hsum (l : List (List ι × List ι)) :
           (l.map (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
             orderedWordTerm D a b (p.1, i :: p.2))).sum =
@@ -77,7 +84,7 @@ theorem orderedWord_leibniz
         | nil => simp
         | cons p l ih => simp [ih, add_assoc]
       calc
-        ((List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w)).sum)
+        ((List.map (D i) ((orderedWordSplits w).map (orderedWordTerm D a b))).sum)
             =
           (List.map
             (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
