@@ -3836,3 +3836,54 @@ PRELEAN ROUND 36: CI STATIC RECOVERY AUDIT
     CI code lines +0.
     Register/spine documentation only.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 37: D102 EXACT SPLITWEIGHTS COEFFICIENT BRIDGE
+
+  D102 — D94 OPTIMAL WEIGHTS EQUAL NATIVE splitCoef
+    For local profile g_q=1/(q-1), q>3 and q∤m:
+      g_q/(1-g_q)=1/(q-2),
+      (1-g_q)^(-1)=(q-1)/(q-2),
+      h_q=g_q(1-g_q)=(q-2)/(q-1)^2.
+    On D=family(m,J), the D94 normalizer is
+      G_A=Σ_{d∈D} Π_{q|d}g_q/(1-g_q)
+         =Σ_{d∈D}Π_{q|d}1/(q-2)
+         =splitMass(m,J).
+    Möbius inversion gives
+      w_d*=μ(d)/G_A * Π_{q|d}(1-g_q)^(-1)
+        * Σ_{k:dk∈D,(k,d)=1} Π_{q|k}g_q/(1-g_q).
+    Substitute the split profile and use t=dk, a bijection between
+    coprime k with dk∈D and t∈D with d⊆t:
+      w_d*=μ(d)*splitAbove(m,J,d)/
+             (splitMass(m,J)*splitG(d))
+           =splitCoef(m,J,d).
+    Therefore existing native declarations
+      splitCoef, split_transform, split_transform_sq,
+      split_gram_union, splitDiagonal, split_plan_form
+    implement the exact D94 optimal weights and Gram form for this
+    profile. This is an exact specialization, not analogy.
+
+  D90 GENERIC ATTACHMENT:
+    Prove one finite generic local-density theorem for 0<g_q<1.
+    Instantiate at g_q=1/(q-1) to recover SplitWeights.
+    Instantiate at g_q=nu_q(A)/q for the D88 offset family.
+    The Gram optimization and coefficient formula are thereby reused;
+    only the row-discrepancy/error estimate remains different.
+
+  BATCH B CACHE AUDIT:
+    SplitWeights.Gram imports Arithmetic, Inversion and TripleWeights.Gram.
+    Its closure reaches TripleWeights.Support/Roots/Inversion and
+    Spine.ThreeForms/Diagonal/Sift/Aggregate/Kummer.
+    Kummer imports DedekindRH.Statement from TheEndOfRH; parent package
+    also requires AttackOnPrimes and inherits NativeMathlib433 packages.
+    Do not merge this graph into Batch A's upstream Mathlib harness.
+    No Batch B request submitted pending separate cache compatibility.
+
+  STATUS:
+    D102 AX on paper.
+    D95/D100 weighted discrepancy remains the sole active WX.
+    Batch A precompile request: previously submitted; lifecycle not
+    observed in this round; no cache receipt.
+    Batch B: not submitted.
+    Lean source delta: +0 lines.
+    Remaining WX endpoints: 1.
