@@ -16,7 +16,6 @@ namespace Erdos687Jacobs.Spine.PAP687
 variable {P B S : Type*}
 variable [Fintype P] [Fintype B] [Fintype S]
 
-/-- Whether population element n hits residue r at prime-index p. -/
 /-- Centered incidence entry with a supplied real density. -/
 noncomputable def centeredIncidenceEntry
     (hit : P → B → S → Prop) (density : P → ℝ)
