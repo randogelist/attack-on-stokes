@@ -2032,3 +2032,69 @@ Legendre-indexed order wrapper (cardinality normalization and odd
 characteristic guard).
 
 Remaining WX endpoints: 4
+
+
+60. FIXED-FIELD / QUADRATIC-EXTENSION NATIVE DONORS — PRECOMPILE #17
+Expanded NativeImports/MO428490.lean with:
+  IntermediateField.isSimpleOrder_of_finrank_prime
+  Subalgebra.isSimpleOrder_of_finrank_prime
+  AlgHom.mem_equalizer
+  Algebra.IsAlgebraic.algEquivEquivAlgHom
+  FiniteField.frobeniusAlgEquivOfAlgebraic
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
+Pinned native source signatures inspected:
+  IntermediateField.isSimpleOrder_of_finrank_prime :
+    Nat.Prime (Module.finrank F E) →
+    IsSimpleOrder (IntermediateField F E)
+  Subalgebra.isSimpleOrder_of_finrank_prime :
+    (finrank F A).Prime →
+    IsSimpleOrder (Subalgebra F A)
+  frobeniusAlgEquivOfAlgebraic :
+    algebraic-extension Frobenius automorphism
+  orderOf_frobeniusAlgEquivOfAlgebraic :
+    orderOf(Frobenius) = Module.finrank K L
+  AlgHom.mem_equalizer :
+    elementwise fixed-point/equalizer criterion
+
+Alternative nonsplit proof route: show the quadratic trace extension
+has degree 2; Frobenius has order two by the native order theorem;
+therefore it is the nonidentity automorphism. The degree-two
+intermediate-field simplicity theorem then gives the fixed-field
+dichotomy and forces Frobenius to exchange the two reciprocal roots.
+This may replace or shorten the current polynomial root-descent proof.
+The route is only indexed; no proof endpoint is added or promoted.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-17
+  Test request file requests/mo428490-native-precompile-e04-20261225-17.json
+  publication acknowledgement d59754abc798f9d2b71277bc2ad6e85d808faa13
+  request read-back SHA c26ec099aa9ad93e1ca0b31e2f1ba783a83d3941
+  source commit c8058b78e053f2cdf454c772a1f5512cd4630722
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 217
+  total 1619
+Baseline 526 lines; net +1093 Lean lines.
+Since the preceding 1611-line snapshot, +8 lines, all native #check
+donor attachments; proof-source delta 0.
+
+Remaining WX endpoints: 4
