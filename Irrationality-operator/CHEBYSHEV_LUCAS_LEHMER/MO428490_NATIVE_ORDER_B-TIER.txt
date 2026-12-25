@@ -645,3 +645,48 @@ are source candidates only; no native compile or axiom audit was run.
 The next interface E13 still needs the exact four-case equivalence
 between the public test and Lucas-product divisibility. Do not mark E13
 closed from these helper declarations alone.
+
+
+18. PRE-LEAN E13 — EXACT PUBLIC-TEST / LUCAS-PRODUCT EQUIVALENCE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  053e2a6af26392dbc4b0157e155e62ca5d51b10b
+New candidate declaration:
+  OMA.MO428490_Prelean_Layer1.public_test_iff_lucas_product
+
+Its inputs explicitly retain:
+  hseed  : s0 = V |a| c
+  hpower : |a|^(p-1+1) = M
+  hidx   : idx a m = k
+  hsum   : A+B=M
+  hdiff  : A-B=k
+  hBA    : B≤A
+  hN     : N a p = (n:ℤ)
+  hcop   : IsCoprime (n:ℤ) (c²-4)
+
+Its conclusion is the exact equivalence:
+  test a s0 c m p ↔ (n:ℤ) ∣ lucasU A c * lucasU B c.
+
+Proof path:
+  iteration_trace rewrites the recursive public S value to V_M;
+  hidx rewrites the public right-hand index to k;
+  Int.ModEq is converted to integer divisibility of V_M - V_k;
+  V_trace_difference rewrites the trace difference to
+    (c²-4)*U_A*U_B;
+  hcop cancels the discriminant in the forward direction, and
+  multiplication gives the converse.
+
+This is generic in the signed base and avoids repeating the trace
+factorization in four case proofs. It is the E13 interface, conditional
+on the exact per-case arithmetic witnesses listed above.
+Source candidate only; no native compilation, worker request, or axiom
+audit has been performed. E13 is NOT Lean-verified.
+
+Remaining arithmetic inputs to instantiate E13 for the four cases:
+  +2: seed 7=V_2(3), M=2^p, idx k=2/4, N=(2^p+1)/3, D=5.
+  -2: seed 7=V_2(3), M=2^p, idx k=2/0, N=2^p-1, D=5.
+  +3: seed 52=V_3(4), M=3^p, idx k=3/5, N=(3^p+1)/4, D=12.
+  -3: seed 52=V_3(4), M=3^p, idx k=3, N=(3^p-1)/2, D=12.
+For each branch define A=(M+k)/2 and B=(M-k)/2 and prove
+the natural exactness/parity witnesses, including B≤A.
