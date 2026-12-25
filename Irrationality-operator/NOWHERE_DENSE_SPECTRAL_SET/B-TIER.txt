@@ -2142,3 +2142,69 @@ from the script, not a separately compiled PrefixGridFeasible term.
 All-depth feasibility remains unproved. Next target product Fourier
 slice realization and the resulting genuinely changed spectrum used
 for a subsequent carrier switch. No red signal.
+
+CROSS-BRANCH P-FUNCTIONAL / BKQRH / KGRH ATTACHMENT (09:35 CET)
+Inspected actual project donors, not identification with zeta inputs:
+ secondgen/PreLean/Spine/Admission/PFunctional.lean:
+ Secondgen.Admission.PFunctional_add_tangent / _smul_tangent;
+ PGram.lean: pFunctional_eq_gramPairing, exists_gp_riesz (positive
+ Gram construction on zeta features, not automatically our geometry);
+ secondgen/PreLean/FDSP_OSCULATING_P_FUNCTIONAL.md: higher jets.
+ BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/PrimePairs.lean:
+ BKQ.pairMoment_factor = exact weighted pair moment |single moment|^2;
+ PairCheck.lean: BKQ.checkPair_downward and cofinal_iff_separated.
+ Exact analogous grid identity: Gram defect sum over l!=l' of
+ |F_x(l-l')|^2 = sum_{v!=0} C_v(y)|F_x(v)|^2 >=0,
+ C_v(y)=sum_l y_l*y_(l-v). Off-diagonal spectrality iff zero for
+ Boolean frequency weights; positive Gram alone does not force zero.
+ attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/
+ AHVRPNT_KGRH_RR_Herglotz.lean: KGRHRRScaleHerglotz,
+ KGRRAllScaleRRHerglotz.rrSubexponential (conditional on actual
+ Herglotz fields). Finite normalized character moments are already
+ positive definite, but root growth does not enforce orthogonal bases.
+ BKQRH's cofinal factorial test is a model for cofinal feasible depth,
+ not a source of carrier masks. No direct implication from BKQRH or
+ KGRH conjectures asserted.
+
+P-FUNCTIONAL SWITCH R1 NATIVE PASS
+Source 58e1c52f34b58e981e0357fc289ab1856b4494fd.
+https://github.com/randogelist/test/actions/runs/51756102165/job/160000202069
+4012 jobs, actual compiler exit0, six clean standard-axiom audits.
++152 Lean lines. Weighted mask F_{l,l'}(x)=sum_a C(x_a)X^exponent.
+P(x,y)=C(y_l*y_l')F(x) in Q[X], with cyclotomic divisibility.
+Exact increment P(x+h,y+k)-P(x,y)=J1+J2+J3, with
+ J1=y_l*y_l'F(h)+(k_l*y_l'+y_l*k_l')F(x),
+ J2=(k_l*y_l'+y_l*k_l')F(h)+k_l*k_l'F(x),
+ J3=k_l*k_l'F(h), interpreting scalar factors as C-polynomials.
+NDS_gateCheck_iff: Boolean gate divisibility exactly equivalent
+ to original off-diagonal mask tests (cardinalities/bounds separate).
+NDS_gateCheck_discrete_update: new gates valid iff each exact summed
+ increment divisible, from old valid gates. No need to impose zero
+ first variation separately; cancellations between variations allowed.
+Fixed spectrum k=0 reduces to a linear finite P-functional kernel.
+The five literature CX premises in the remote capstone remain explicit
+ until individually internalized or bypassed. B_finite_prefix remains
+ a genuine open construction rather than a sixth literature result.
+
+ACTUAL DEPTH-TEN COMPRESSED PREFIX (09:35 CET)
+Reproducible exact script experiments/common_spectrum_packing.js,
+source b2d5d3a7e21b83ac59891b39092ebd5c0b1b295b. For fixed original
+ternary six-frequency spectrum, square character matrices give dual
+zero-difference graph. Exhaustive anchored 6-clique enumeration +
+translation gives 12 anchored and 162 distinct six-site carriers.
+110 disjoint from original seed. Coloring-bound maximum disjoint
+packing search: 27,710 branch nodes, maximum containing original seed
+11 mutually disjoint carriers; every carrier's actual 30 histogram
+rows checked (two of every residue) and all 66 sites distinct.
+Define q_n=3*2^n, A_n=union_b(2^n A_{s(b)}+b), where b ranges over
+[2^n]^4 and s(b) counts the n all-zero vector binary digits of b.
+For n<=10, s(b)<=10, so each A_s is in the packing. Native fiber
+switching gives spectrality with same lifted L at each stage. On
+next digit, only zero child switches A_s to A_{s+1}; other 15 keep
+A_s. Every old hole along a history corresponds to an earlier state
+and cannot reappear because all eleven packed A_i are disjoint.
+Mass 2/27, loss <=1/216 per edge. Depth 10 q=3072, retained
+6*16^10 = 6,597,069,766,656 sites, represented by counts not materialized.
+Fixed schedule uses budget 1/216 for first ten steps then summable tail.
+Improves four levels but NOT all-depth existence. Finite script and
+paper construction; no Lean verification of the full packing yet.
