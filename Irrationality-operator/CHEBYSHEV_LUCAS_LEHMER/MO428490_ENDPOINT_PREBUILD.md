@@ -258,3 +258,27 @@ No source theorem axiom dependencies have been audited in this prebuild. The abo
 - Counterexample: none found in bounded searches.
 
 Remaining WX endpoints: 4
+
+
+## E13 — Generic exact public-test equivalence (source candidate added)
+
+Candidate declaration:
+  OMA.MO428490_Prelean_Layer1.public_test_iff_lucas_product
+
+Exact interface:
+  test a s0 c m p ↔ (n:ℤ) ∣ lucasU A c * lucasU B c
+
+Required witnesses:
+  seed: s0 = V |a| c
+  power: |a|^(p-1+1)=M
+  index: idx a m=k
+  split: A+B=M and A-B=k, B≤A
+  quotient: N a p=(n:ℤ)
+  discriminant: IsCoprime (n:ℤ) (c²-4)
+
+The proof composes iteration_trace, V_trace_difference, and Int.ModEq
+divisibility, then cancels the discriminant. It is generic in a and
+does not alter the public definition.
+
+Status: source candidate only; no native compilation or axiom audit.
+The four signed-base instantiations still need explicit witness proofs.
