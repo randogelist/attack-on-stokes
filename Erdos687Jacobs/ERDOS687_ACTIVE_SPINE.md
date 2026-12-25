@@ -961,3 +961,28 @@ This narrows the old D111 resonance warning. Remaining work:
 Classification: D113/D114 AX on paper. D95/D100 remains WX.
 No Lean source change, no compile request, no evidence promotion.
 Lean source delta: +0.
+
+
+## 37. D116 exact aggregate CRT resonance mass
+
+For squarefree l=∏q and offset set A of size r, define
+E_q(A)=Σ_{b mod q}|A∩(b+qZ)|².
+D114 gives the exact zero-frequency count R_h for each Fourier
+frequency h. Summing by S_h={q:q|h} yields
+  Σ_{h mod l} R_h(A,l)
+    = ∏_{q|l} ((q-1)E_q(A)+r²).
+Subtract h=0:
+  Σ_{1≤h<l}R_h(A,l)
+    = ∏_{q|l} ((q-1)E_q(A)+r²)-r^(2ω(l)).
+The normalized proportion is
+  ∏_{q|l} [((q-1)/q)E_q(A)/r² + 1/q] - 1/l.
+Every local factor is ≤1. For q>diam(A), E_q(A)=r and
+the local factor is (q+r-1)/(qr).
+
+D116 is AX exact finite arithmetic. It aggregates all exact resonances
+rather than bounding each frequency separately. It does not yet include
+the D113 optimal Selberg coefficients or D97 Fourier weights, and
+does not bound the nonzero prime-character sums. Those weighted sums
+remain the D100 WX.
+No Lean source change, no compile request, no evidence promotion.
+Lean source delta: +0.
