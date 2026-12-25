@@ -4212,3 +4212,35 @@ PRELEAN ROUND 44: D111 EXACT CROSS-PRIME PRODUCT SECOND MOMENT
     Prior Batch A/B and serious-attempt submissions retain their last
     publication-only status; no lifecycle polling.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 46: D111 PRODUCT-OF-SUMS OPERATOR
+
+  PINNED API:
+    Mathlib revision db584cd6d46c92f209a44c0f1c829460d327499d.
+    Source Mathlib/Algebra/BigOperators/Ring/Finset.lean.
+    Exact theorem Finset.prod_univ_sum:
+      ∏ i, ∑ j∈t i, f i j
+        = ∑ x∈piFinset t, ∏ i, f i (x i).
+    This is the exact finite distributivity step for D111.
+
+  REDUCED D111 PROOF:
+    - Use index Q×Bool; Bool selects z(q,k) or star(z(q,k)).
+    - Apply prod_univ_sum to expand the product into assignments.
+    - Use Fintype.prod_sum_type to recover the local product
+      (Σ z)*(star Σ z).
+    - Rewrite piFinset membership as image/range(f)⊆A.
+    - Exchange finite sums over A and assignments.
+    - Group by d111SignedImage.
+    - Apply d111_count_extensions to obtain choose(N-|image|,r-|image|).
+
+  The assignment/image proof is shorter than the partition-lattice
+  route. It uses exact APIs verified in the target Mathlib pin.
+  Remaining explicit proof work: subtype/piFinset membership and
+  finite sum reindexing. No source change or worker compilation yet.
+
+  DELTA:
+    Lean source lines +0.
+    D111Attempt remains 63 lines with one sorry.
+    Prior Leaner-02 request targets the same 63-line source snapshot.
+    Remaining WX endpoints: 1.
