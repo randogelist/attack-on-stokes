@@ -567,3 +567,14 @@ Static readback only; no Lean execution or worker request. Native
 compilation UNKNOWN. No BX promotion.
 
 Remaining WX endpoints: 1
+
+
+### D177 strictness correction
+
+The adjoint provider in FrozenErdosMinAdjoint.lean uses a strict
+inequality `<`, not `≤`:
+  sqrt(L2Energy(T* g)) < (1−H) sqrt(N).
+This preserves the strict margin required by PAP-687. The source
+change is `d0c07a1621792295363cb83625c5bc97a1d260e2`. It remains an
+unproved provider hypothesis; no implication from Gram identities
+to this norm estimate is asserted.
