@@ -429,3 +429,35 @@ N04 generic receiver compiled. Specialization to the exact numerical
 MO-438294 parameter field and algebraic-independent pair is next.
 N05 actual numerical tangent admission remains OPEN. This certificate
 does not prove it or the original number-theoretic statement.
+
+14. NATIVE LEAN CERTIFICATE: EXACT NUMERICAL TANGENT RECEIVER R2
+---------------------------------------------------------------
+Source SCHANUEL/MO438294Numeric.lean
+Pinned source 4f82526987dc656a3258231dbd5a08f85529e403
+CI https://github.com/randogelist/test/actions/runs/51697451036/job/159810575988
+Native PASS, 8702 jobs, exit code 0; six printed audits each ONLY
+propext, Classical.choice, Quot.sound.
+
+Promoted N04 numerical specialization:
+  pack_injective / pack_surjective
+  nested_injective_iff_independent
+  pi_transcendental_algNums
+  native_tangent_iff
+  MO_438294_from_native_tangent
+
+The compiled version uses the coordinate pi rather than theta=2*pi*i.
+Its coefficient field is algebraicClosure Q C, alpha_d=i*sqrt(d).
+This rescales the B-Tier tangent by an invertible algebraic factor.
+For y_d=exp(pi*i*sqrt(d)), f=aeval_pi over AlgNums, numerical admission
+is EXACTLY:
+  forall P in AlgNums[X][Y],
+    eval_{f,y_d}(P)=0 -> eval_{f,y_d}(expTangent alpha_d P)=0.
+The compiled equivalence native_tangent_iff d (hd:2<=d) says:
+  NumericalAdmission d <-> AlgebraicIndependent Q ![pi,y_d].
+The compiled MO_438294_from_native_tangent receiver has ONE explicit
+unresolved premise:
+  forall d : Nat, 2<=d -> Squarefree d -> NumericalAdmission d.
+No Schanuel, Gelfond-Schneider or external target proof is imported.
+The source is axiom-clean; the mathematical premise is NOT proved.
+All algebraic/fraction/evaluation adapters of the shortest spine
+are now compiled. N05 alone remains the new mathematical obstacle.
