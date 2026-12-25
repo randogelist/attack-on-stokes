@@ -399,3 +399,23 @@ Precompile donor inventory:
   AttackOnCollatz.SieveCRT/SieveEnergy/FiniteSquareSieve
   FrontierPrime.SW.SplitWeights.Gram/Inversion
 No worker build or cache receipt exists. No ! or !! signal.
+
+
+## 19. D99–D100 pre-Lean update
+
+D99 gives the exact centered Parseval formula for the initial-segment
+discrepancy of a CRT product residue set:
+  sum_s |Delta(s)-mean Delta|^2
+    = (1/l) sum_{h=1}^{l-1}|Rhat(h)|^2/(4 sin^2(pi*h/l)).
+The centering term is necessary because the cyclic prefix sum has a
+nonzero-frequency inverse but an undetermined mean.
+
+D100 identifies the exact RR connection: average Delta(p mod l) over
+the prime family by expanding in additive characters and bounding
+sum_p e_l(hp), uniformly across the lcm support. RR/M40 currently
+provides a smoothed integrated progression estimate, not this
+unsmoothed character sum; differencing and uniform modulus-error
+summation remain WX.
+
+No precompile was executed. No cache artifact exists. No ! or !!.
+D82/D90 remains the sole active arithmetic WX.
