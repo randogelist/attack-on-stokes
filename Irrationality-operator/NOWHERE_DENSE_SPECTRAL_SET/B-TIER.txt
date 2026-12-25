@@ -2385,7 +2385,7 @@ Fourier completeness M03 to discharge KM. Use M04 only as finite
 rejection test. All B01 existence obligations unchanged.
 Delta Lean lines +0, no fresh CI in this index round.
 
-DUAL MASK BUDGET / TERNARY OVERLAP (09:54 CET)
+DUAL MASK BUDGET / TERNARY OVERLAP (09:54 CET) — NATIVE PASS
 DualMaskBudget.lean (+122 source lines), source registered at
 650f17a603d4e9f73d04273e9c0026bfb54b69bd.
 CI R1 https://github.com/randogelist/test/actions/runs/51758574037
@@ -2395,7 +2395,8 @@ NDS_boolean_delta_energy exact changed-site cost;
 NDS_boolean_dual_obstruction and NDS_boolean_budget_of_rows
 specialize to actual indicator changes and specified target rows.
 ternaryMaskRow provides explicit residue 0/1 minus residue 2 rows.
-This is PRELEAN until native CI/audit completes, not a B01 proof.
+Native R1 PASS: 4013 jobs, exit 0. Six explicit theorem audits each
+[propext, Classical.choice, Quot.sound]. This is not a B01 proof.
 
 Exact reproducible computation experiments/ternary_overlap_screen.js:
 123 anchored DFS nodes, 12 anchored cliques, 162 translated carriers.
