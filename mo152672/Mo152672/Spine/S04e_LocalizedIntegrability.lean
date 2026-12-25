@@ -29,6 +29,7 @@ theorem localizedTerm_integrable
 /-- Finite sums of localized products remain integrable. -/
 theorem localizedFiniteSum_integrable
     {ι : Type*} [Fintype ι]
+    {a f : ι → X → ℝ}
     (hp : 1 ≤ p)
     (hcoeff : ∀ i : ι, MemLp (a i) ∞ μ)
     (hderiv : ∀ i : ι, MemLp (f i) p μ) :
