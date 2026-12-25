@@ -1434,3 +1434,27 @@ The actual scalar Plancherel proof is the next receiver.
 EuclideanPlancherel.lean R1 +100 lines, source 74745b385bcfd8112a71402ce89d22b7404c3fad.
 Forward analogue of D1 donor inverse compatibility, L² scalar energy
 and Euclidean indicator energy. Submitted to e01; not yet PASS.
+
+NATIVE A01-A02 CLOSURE (08:24 CET)
+EuclideanPlancherel R2 +153 lines, source
+ dd562f4ec246bbab2f48d51266b599e4eac24f79.
+ https://github.com/randogelist/test/actions/runs/51746613522/job/159969757139
+ 3872 jobs, exit0, six clean standard-axiom audits.
+ Actual forward L1-L2 Fourier compatibility, L² scalar energy,
+ indicator energy, measure-preserving coordinate equivalence, phase
+ equality and actual integral coordinate transfer.
+GLPlancherelClosure R1 +91 lines, source
+ 9fa5f4706ac22f4b8005100b5b6d70805183a553.
+ https://github.com/randogelist/test/actions/runs/51746808917/job/159970370143
+ 3874 jobs, exit0, two clean audit lists.
+ NDS_GL_kernel_plancherel proves the actual normalized Fourier kernel
+ measurable, integrable, integral precisely (volume.real A)^(-1).
+ NDS_GL_kernel_L1_native proves L1 convergence solely from measurable
+ carriers, finite union volumes, positive masses, and symmetric
+ difference volume tending to zero. No explicit external Plancherel
+ or convergence hypothesis. A01-A02 NATIVE CLOSED.
+Total NDS source 2573 lines plus four donor repair lines.
+Still open: A03 uniform spectral separation/translation to 0;
+A04 separated frequency weak compactness; A05-A06 Tonelli and smooth
+test uniqueness transport; B01 existence of the nonmonotone
+arithmetic tower. No red signal.
