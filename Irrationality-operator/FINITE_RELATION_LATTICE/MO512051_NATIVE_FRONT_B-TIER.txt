@@ -241,3 +241,24 @@ No mathematical obligations or CI failures remain for the
 public formalization target. This is native verification of a
 known result, not a new solution to the broader Galois question.
 No public Left To Solve submission or acceptance is claimed.
+
+9. PUBLICATION / UPSTREAM AUDIT
+-------------------------------
+The direct pre-publication GitHub check found the exact restricted
+MO-512051 proof already on upstream main:
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-512051.lean
+(blob b0630ab2c6c72883a9e0115813a57b595c9d563e).
+The Left To Solve problem page had not yet displayed that result.
+Two open same-file pull requests also exist (#300205, #215110).
+Do not file a duplicate proof or claim first-solver credit.
+
+The independently certified stronger native finite-index conservation
+and exact determinant-defect theorem is now published as a standalone
+public GitHub dossier, with exact-byte Core.lean, README, lean-toolchain
+and stock Mathlib tagged replay configuration:
+https://github.com/randogelist/PRIMES-ARE-SAFE/tree/5ddbe7047046b33f7b2ec4584d577dd7036b9661/NATIVE_RELATION_LATTICE_FRONT
+The publication explicitly credits the existing restricted result and
+does not claim to solve the broader original Galois question.
+All four published files were verified byte-for-byte.
+Native certificate is unchanged; independent stock-package replay has
+not been run. No duplicate Left To Solve PR was filed.
