@@ -347,3 +347,29 @@ not yet include D97's inverse-sine Fourier multiplier, the nonzero
 prime-character sums, or the full p,A summation. The C(r) cost has
 not been shown to fit the survivor margin. D95/D100 remains WX.
 No Lean source delta or compile request.
+
+
+## Pre-Lean rounds 58–59 — D124/D125
+
+D124 refines D123 by identifying the exceptional small-prime support
+E_A={q≤K prime:q divides some k∈A}. Every nonzero exceptional
+frequency h=Qt has a divisor d=∏_{q|L,q∤t}q supported on E_A and
+dividing the product of offsets. Summing the harmonic prefix envelope
+over reduced residues modulo d gives
+  C*r^ω(Q)/Q*log(2K^r)*
+    ∏_{q∈E_A∩L}(1+r/q)*
+    ∏_{q∈L\\E_A}(r/q).
+
+D125 averages this over uniform r-subsets A⊂[1,K], K≥2r².
+A union bound over assignments of primes q|S to r selected offsets
+gives P(S⊂E_A)≤2r^ω(S)/S. Euler expansion then yields
+  E_A ∏_{q∈E_A}(1+r/q)≤exp(O(r)),
+and the complementary product is also exp(O(r)). Hence the averaged
+zero-mode prefix contribution is at most exp(O(r))log(2K^r),
+with the factor r^ω(Q)/Q available as extra saving.
+
+This is AX on paper for the unweighted uniform A-average. It does not
+yet handle the A-dependent D112 optimal coefficients/D90 moment
+weights, the full l-sum, or nonzero prime-character sums. D95/D100
+remains WX. No Lean source or compilation changed.
+Lean source delta: +0.
