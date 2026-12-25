@@ -11849,3 +11849,20 @@ energy to the selected prime-pair Gram. The analytic operator norm
 estimate and the constant-vector Cauchy step remain explicit; neither
 is claimed from the Gram identity alone. The module is imported by
 the package root. Source-only pre-Lean; no native build or BX promotion.
+
+
+## 386. FROZEN_ERDOS_MIN — finite constant-vector Cauchy receiver
+
+Prepared module `Erdos687Jacobs.Spine.FrozenErdosMinCauchy` proves the
+generic finite-dimensional bound of the constant-vector pairing by
+`sqrt(card S)` times the counting-measure L2 norm. It uses the finite
+norm triangle inequality and `Real.sum_mul_le_sqrt_mul_sqrt`; the
+cardinality identification is an explicit theorem argument.
+
+This completes the generic Cauchy step after the sparse-adjoint
+representation. The arithmetic specialization still needs the exact
+real-part identification with PAP's centered discrepancy (selector
+coefficients fixed to 1), and the strict Gram/adjoint-energy estimate.
+The module is imported by the package root. Source-only preparation;
+not included in the earlier frozen Leaner-03 request. No compilation
+or evidence promotion.
