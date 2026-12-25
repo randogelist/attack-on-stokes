@@ -518,3 +518,8 @@ roots = ["BUGEAUD_DURAND.PrimeSeedRecurrence", "BUGEAUD_DURAND.PrimePrefixLaw", 
 [[lean_lib]]
 name = "BugeaudDurandLiterature"
 roots = ["BUGEAUD_DURAND.LiteratureRawBridge", "BUGEAUD_DURAND.LiteratureNearCritical", "BUGEAUD_DURAND.LiteraturePrimeMiddle", "BUGEAUD_DURAND.LiteratureUpper", "BUGEAUD_DURAND.LiteratureIntrinsicExtrinsic", "BUGEAUD_DURAND.ArithmeticCX"]
+
+# KLM Problem 7.1: exact declaration receiver, no default target change.
+[[lean_lib]]
+name = "NowhereDenseSpectral"
+roots = ["NOWHERE_DENSE_SPECTRAL_SET.RemoteEndpoint"]
