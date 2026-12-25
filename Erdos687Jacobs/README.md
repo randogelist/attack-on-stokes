@@ -48,10 +48,18 @@ An exact compatible import/attachment is a separate follow-up.
 The standard Chebyshev estimate `π(x) = O(x/log x)` then yields the
 quadratic covering consequence `Y(x) = O(x²/log² x)`.
 
-## Evidence
+## Native work request
 
-Source preparation only. No Lean/Lake/kernel execution was performed by the
-assistant. No native worker request or compiler result is claimed. The
-conditional theorem must pass the assigned native E worker before receiving
-a conditional-formal-closure signal. The stronger near-linear endpoint
-`Y(x) << x^(1+o(1))` is not claimed.
+- Source commit: `b2c92a32030c4acb5b05e9041edac5c2f88f12d7`
+- Package: `Erdos687Jacobs`
+- Target: `+Erdos687Jacobs:leanArts`
+- Worker: `leaner-e-01`
+- Request: `requests/erdos687-jacobsthal-transfer-e01-20261225-01.json`
+- Submission acknowledgement: `b98c0fb2182c8deea4d4c00f96becc769449fafb`
+- State: `SUBMITTED`; no queue/run/finish observation has been read.
+
+No Lean/Lake/kernel execution was performed by the assistant. No native
+compiler result is claimed. The conditional theorem must finish on the
+assigned native E worker before receiving a conditional-formal-closure
+signal. The stronger near-linear endpoint `Y(x) << x^(1+o(1))` is not
+claimed.
