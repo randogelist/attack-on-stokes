@@ -1287,3 +1287,56 @@ normalizer comparison AX on paper, subject to the stated finite-support
 and nondegeneracy hypotheses.
 
 No Lean source or Lake changes. No compilation or worker-state action.
+
+
+## 47. D110 — exact local Fourier second moment over offset subsets
+
+Let J be a finite interval of N distinct integers, q prime, and ξ a
+nonzero frequency modulo q. Put z_k=e_q(ξk). For every r with
+2≤r≤N, expand the square and count how often a fixed index or a fixed
+ordered pair occurs in an r-subset:
+  Σ_{A⊆J, |A|=r} |Σ_{k∈A} z_k|²
+    = binom(N-1,r-1)N
+      + binom(N-2,r-2)(|Σ_{k∈J}z_k|²-N)
+    = binom(N-2,r-2)|Σ_{k∈J}z_k|²
+      + binom(N-2,r-1)N.
+For r=1, the identity is simply |Σ_{k∈J}|z_k|²=N.
+
+Since J is an interval, the geometric-series estimate gives
+  |Σ_{k∈J} e_q(ξk)|
+    ≤ min(N, 1/(2||ξ/q||)),
+where ||·|| is distance to the nearest integer (a harmless absolute
+constant may be inserted depending on the exponential convention).
+Thus the average local Fourier energy over all r-subsets is explicitly
+controlled by a binomial main term plus a single geometric-series term.
+
+For the translated residue family
+  R_q(A)={a_q-kp mod q:k∈A},
+the phase from a_q and the invertible dilation by p do not change the
+absolute values. Therefore D110 is uniform in the arbitrary labels and
+in p, provided q∤p.
+
+This is a new exact input to D104/D98: it controls the second moment
+over A of each local Fourier factor. It does not by itself control
+the product over many q for one common A. A valid next step must use
+Hölder with sufficiently high local moments, a decoupling argument,
+or a collision-pattern decomposition; multiplying the local second
+moments as if A factored independently across q would be invalid.
+
+Classification: D110 AX identity and local estimate. The cross-prime
+product moment needed by D100 remains WX.
+
+## 48. Lean/precompile decision after D110
+
+D110 is finite combinatorics plus a geometric sum, and is suitable for
+a small standalone Lean module after the generic finite Gram interface
+is attached. It does not depend on the unresolved D95/D100 prime
+averaging theorem.
+
+Do not add it to the serious D90 attempt yet: first establish the
+generic local Fourier second-moment lemma and its exact finite interval
+indexing, then attach it as an auxiliary theorem. This avoids creating
+another package-level compile cycle while the current D90 request is
+unobserved.
+
+No Lean source or Lake changes in this round. No new precompile request.
