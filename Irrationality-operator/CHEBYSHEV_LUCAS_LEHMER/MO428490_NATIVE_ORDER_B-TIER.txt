@@ -762,3 +762,30 @@ removing a shorthand alias that obscured implicit parameters.
 Latest source commit:
   f0fdc13218c7116c3a711800eb28d2b50cd27c32
 Still static only; no Lean compile.
+
+
+23. PRE-LEAN E20/E21 EXTENSION — FROBENIUS ROOT PAIR AND ORDER ALTERNATIVE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  2c38e7993b4abb10a1be9ec05535d7b1a07cece0
+Candidate declarations now include:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+
+The construction uses:
+  FiniteField.frobeniusAlgHom
+  FiniteField.coe_frobeniusAlgHom
+  orderOf_dvd_iff_pow_eq_one
+
+Mathematical result prepared:
+  orderOf(t) | #K-1 OR orderOf(t) | #K+1
+for K finite and t a root of X²-cX+1 in AlgebraicClosure K.
+
+This is the generic split/nonsplit alternative. The remaining E21
+subtask is to identify the branch by the quadratic character of D=c²−4,
+and E22 must specialize #K=q and prove the exact q−χ form.
+The proof source is static and uncompiled; no worker result or axiom
+audit is available.
