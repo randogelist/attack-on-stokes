@@ -83,7 +83,7 @@ theorem BD_selectedPair_approx (u : SeedSpace (hitPlan S)) (j : ℕ)
   have hnear :
       |cylinderAnchor a - (p : ℝ)/(q : ℝ)| ≤ (S.c : ℝ)*cylinderRadius (S.depth (j+1)) := by
     unfold cylinderAnchor cylinderRadius
-    apply (mul_le_mul_left₀ (mul_pos hq hM)).mp
+    apply (mul_le_mul_iff_of_pos_left (mul_pos hq hM)).mp
     calc
       _ ≤ (S.c : ℝ)*(q : ℝ) := hres
       _ = _ := by field_simp <;> ring
