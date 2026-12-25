@@ -10353,3 +10353,144 @@ the uniformity in R.
 
 Active primitive WX remains one: prove the translated
 rough mean-incidence inequality uniformly in R.
+
+
+
+## 335. D398 — Exact factorial decomposition of medium-prime incidence
+
+Use the global CRT translation D393. Let
+  S_R={m∈I_R : gcd(m,P(z))=1},
+  N_R=|S_R|,
+and for nonzero m define
+  Ω_{z,x}(m)=Σ_{z<p≤x}1_{p|m}.
+PAP-687 is exactly
+  Σ_{m∈S_R} Ω_{z,x}(m)<N_R.
+
+For every integer r≥1, the falling factorial identity gives
+  (Ω_{z,x}(m))_r
+    = r! Σ_{z<p_1<…<p_r≤x}
+          1_{p_1…p_r|m}.
+Therefore the r-th aggregate factorial incidence is exactly
+  F_r(R)
+    :=Σ_{m∈S_R}(Ω_{z,x}(m))_r
+     =r! Σ_{z<p_1<…<p_r≤x}
+          #{k∈Z: p_1…p_r k∈I_R,
+                    gcd(k,P(z))=1}.
+
+This uses that every p_i>z is coprime to P(z), so
+gcd(p_1…p_r k,P(z))=1 iff gcd(k,P(z))=1.
+
+In particular,
+  F_1(R)=Σ_{z<p≤x} S_z(I_R/p),
+and
+  F_2(R)=2Σ_{z<p<q≤x} S_z(I_R/(pq)),
+where S_z(J)=#{k∈J:gcd(k,P(z))=1} and I_R/d denotes
+the exact integer quotient interval {k:dk∈I_R}.
+
+These are exact identities for all translations R. They give
+a Buchstab/factorial-moment route to the mean incidence:
+  F_1(R)/N_R < 1.
+Higher F_r can constrain the tail Ω≥r, but do not alone
+determine F_1 without an additional distribution estimate.
+
+
+## 336. D399 — Quotient-length regimes for the pair incidence
+
+For d=pq with z<p<q≤x, the quotient interval I_R/d has
+length at most
+  B/(pq)+1.
+Since pq>z²=x^{4/5},
+  B/(pq)≪x^{1/5}(log x)^2(loglog x)^A.
+Thus every pair-fiber is substantially shorter than the
+original interval, but still polynomially long for p,q near z.
+
+There are three natural regimes:
+  (i) pq≤B / (log x)^K: quotient interval long enough for
+      a finite-level dimension-one sieve with useful level;
+  (ii) B/(log x)^K < pq ≤ B: quotient interval is short,
+      and only a truncated sieve level is available;
+  (iii) pq>B: each pair contributes at most one quotient k.
+
+The exact F_2 identity splits accordingly. For regime (iii),
+  Σ_{p<q, pq>B} S_z(I_R/(pq))
+    ≤ #{(p,q): z<p<q≤x, pq>B, I_R contains a multiple of pq}.
+The crude bound by the number of prime pairs is too large;
+the location of I_R and the actual roughness of k must be used.
+
+For regime (i), the quotient k is itself z-rough. Since the
+quotient interval length is at most B/z²≈x^{1/5}polylog(x),
+it can still exceed z^α only for small enough α. A uniform
+upper sieve is possible only below that available level.
+
+No regime is closed by this decomposition. It identifies
+where a Buchstab or bilinear factorization estimate must enter.
+
+
+## 337. D400 — Exact least-prime-factor Buchstab partition
+
+For each positive rough integer m with gcd(m,P(z))=1, either:
+  (a) m has no prime factor in (z,x], so Ω_{z,x}(m)=0;
+  (b) it has a least prime factor p_1>z.
+
+Writing m=p_1 u, every prime factor of u is at least p_1.
+The contribution Ω_{z,x}(m) is
+  1 + Ω_{(p_1,x]}(u)
+when p_1≤x, and zero when p_1>x.
+
+Hence the total first incidence can be partitioned exactly
+by the least prime factor:
+  F_1(R)
+   =Σ_{z<p≤x}
+      Σ_{substack{u:pu∈I_R\
+                   P^-(u)≥p}}
+         [1+Ω_{(p,x]}(u)].
+Here P^-(u)≥p includes u=1 by convention.
+
+The inner condition is stronger than z-roughness and is
+suitable for Buchstab iteration. The corresponding counting
+function is a translated interval count of p-rough integers,
+with p varying across the outer sum.
+
+This identity does not give a saving by itself. A useful
+estimate would need a uniform Buchstab asymptotic or upper
+bound for these translated p-rough intervals, with errors
+summable over p and uniform in R. The intervals have length
+B/p, which is polylogarithmic for p≈x, so a pointwise
+asymptotic is not available from the standard long-interval
+sieve alone.
+
+
+## 338. D401 — Exact divisor-multiplicity bound on the positive interval
+
+The translated interval I_R may contain negative and positive
+integers. Split it into I_R^+ and I_R^- by sign. For each
+nonzero m, Ω_{z,x}(|m|) is unchanged by sign. The zero integer
+is never z-rough for z≥2 and contributes nothing.
+
+Thus F_1(R) is the sum of two positive-interval incidence
+counts, each over an interval of length at most B. All
+identities D398-D400 can be applied separately to the two
+sign components. This removes any ambiguity about negative
+quotients and least prime factors.
+
+The interval endpoints after translation can be arbitrary;
+the estimates must be uniform in both components' starting
+points. No averaging over R is available because PAP requires
+every original residue assignment.
+
+
+## 339. Canonical spine update — rough-factorial incidence branch
+
+Add a parallel exact branch after D393:
+  D398: factorial incidence identities F_r(R);
+  D399: pair-product quotient-length regimes;
+  D400: least-prime-factor Buchstab partition;
+  D401: sign split and positive-interval normalization.
+
+This branch is an alternative analytic route to the same
+frozen first-moment target. It does not replace HM unless
+F_1(R)<N_R is proved uniformly. The earlier HM spine remains
+valid as a sufficient route.
+
+Active primitive WX remains one: the uniform translated
+rough mean-incidence inequality, equivalently PAP-687.
