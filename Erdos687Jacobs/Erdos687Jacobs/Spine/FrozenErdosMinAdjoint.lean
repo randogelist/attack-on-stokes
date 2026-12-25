@@ -72,7 +72,7 @@ def frozenErdosMinAdjointProvider
     (hit : P → B → S → Prop) (density : P → ℝ)
     (b : P → B) (eps : P → ℂ) (N H : ℝ) : Prop :=
   Real.sqrt (frozenErdosMinAdjointEnergy
-    (frozenErdosMinAdjointVector hit density b eps)) ≤
+    (frozenErdosMinAdjointVector hit density b eps)) <
       (1 - H) * Real.sqrt N
 
 end Erdos687Jacobs.Spine
