@@ -17,13 +17,12 @@ variable {P B S : Type*}
 variable [Fintype P] [Fintype B] [Fintype S]
 
 /-- Whether population element n hits residue r at prime-index p. -/
-variable (hit : P → B → S → Prop) [DecidableRel (fun q : P × B => True)]
-
 /-- Centered incidence entry with a supplied real density. -/
-def centeredIncidenceEntry
+noncomputable def centeredIncidenceEntry
     (hit : P → B → S → Prop) (density : P → ℝ)
-    (p : P) (r : B) (n : S) : ℂ :=
-  (if hit p r n then (1 : ℂ) else 0) - (density p : ℂ)
+    (p : P) (r : B) (n : S) : ℂ := by
+  classical
+  exact (if hit p r n then (1 : ℂ) else 0) - (density p : ℂ)
 
 /-- The selected centered discrepancy at one prime-index. -/
 def selectedDiscrepancy
