@@ -1409,3 +1409,117 @@ must be retained when recombining the j-moments.
 
 Active primitive WX count: 1 (PAP-687 / summed tuple-sieve remainder).
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D165/D166 — Forest-edge count and moment slack
+
+The D165 forest argument as written undercounted the number of
+distinct offset-pair edges. A separate spanning forest is chosen
+for each prime q, and the union of these forests can use as many
+as binom(t,2) different pairs, not t−1. Grouping primes by their
+assigned pair therefore gives only
+  log S_z(H) ≪ t²(1+logloglog(3L))
+from the stated reciprocal-prime-divisor estimate.
+The stronger O(t logloglog L) pointwise bound is withdrawn.
+
+Consequently D166's claim that D165's pointwise loss is within the
+allowed A(P)^k budget is also withdrawn. With
+t≈k≈log P/loglog P, the corrected pointwise exponent
+O(k² logloglog L) is too large for the D166 logarithmic slack.
+
+The local estimate log F_q≤C(t−ν_q)/q remains valid, as does the
+reciprocal-prime-divisor estimate for each fixed pair. The failure
+is only the global edge-count summation.
+
+## 41. D167 — Average collision energy over a short offset box
+
+Although the pointwise product bound is too weak, its logarithm
+has a much smaller first moment over offset tuples.
+
+Take t offsets h_1,…,h_t independently and uniformly from an
+integer interval J of length L, initially without conditioning
+on distinctness. For q>2t define
+  c_q=t−ν_q(H),
+  X(H)=Σ_{2t<q≤z} c_q/q.
+Since c_q≤Σ_{i<j}1_{q|h_i−h_j},
+  E X
+   ≤binom(t,2) Σ_{2t<q≤z} q⁻¹ P(q|h_1−h_2).
+
+For two independent uniform integers in an interval of L
+consecutive integers,
+  P(q|h_1−h_2)≤1/q+1/L.
+Therefore
+  E X
+   ≪t²(Σ_{q>2t}q⁻² + L⁻¹Σ_{q≤z}q⁻¹)
+   ≪t + (t² loglog(3z))/L.
+
+At the top block P≈x,
+  L≈B/P≈log²x(loglog x)^C,
+  t≈log x/loglog x,
+so
+  E X=O(t)+O(1/loglog x)=O(t).
+Conditioning on distinct offsets costs a factor
+(1−O(t²/L))⁻¹=1+o(1), since t²/L=o(1).
+
+For q≤2t, the deterministic local product satisfies
+  ∏_{q≤2t}F_q(H)
+   ≤∏_{q≤2t}(1−1/q)^(1−t)
+   ≤exp(O(t loglog(3t))).
+For q>2t, logF_q≤C c_q/q, so
+  E log S_z(H)≤O(t loglog(3t))+O(t).
+
+This is a genuine average logarithmic collision bound. It is not
+yet an average bound for S_z(H): Jensen gives
+  E S_z(H)=E exp(log S_z(H)) ≥ exp(E log S_z(H)),
+not an upper bound. A first-moment estimate for log S cannot be
+exponentiated in the required direction.
+
+Thus D167 does NOT establish the singular-series moment bound.
+It identifies the next precise task: an exponential-moment or
+tail estimate for X(H), uniformly for t≈log P/loglog P and
+L≈B/P. One needs, for example,
+  E exp(C X(H)) ≤ exp(O(t))
+with the correct constant range, or a stronger direct estimate
+for the product ∏_{q>2t}F_q(H).
+
+D167 is AX for the first-moment collision-energy calculation.
+The exponential-moment estimate remains WX.
+
+## 42. D168 — Why pairwise first moments do not suffice
+
+The variable
+  X(H)=Σ_{q>2t}c_q(H)/q
+is a sum of highly dependent divisibility indicators. Pair events
+for different q share the same offsets h_i. It is invalid to
+multiply their individual probabilities or to assume independence
+across q.
+
+A deterministic bound is
+  X(H)≪t²(1+logloglog(3L)),
+from the corrected D165 edge count. Combining this with
+E X=O(t) by the elementary inequality
+  E e^{C X} ≤ 1 + (e^{C X_max}−1) E X/X_max
+does not give exp(O(t)); it retains essentially the large
+pointwise exponent.
+
+The missing step is a genuine concentration inequality for the
+prime-divisibility graph on random short-box offsets. A viable
+route is to expand
+  e^{C X} = ∏_{q>2t} exp(C c_q/q)
+and organize the resulting multi-prime collision constraints by
+their graph components. For a selected set of prime-labelled
+edges, the simultaneous congruences impose divisibility of
+differences along a spanning forest; if an edge carries modulus d,
+its conditional probability in an interval of length L is at most
+1/d+1/L. The combinatorics of choosing the forest and controlling
+the 1/L terms must be made explicit. This is the next derivation,
+not an established bound.
+
+Updated status:
+- D165 pointwise bound corrected to O(t² logloglog L).
+- D166 compatibility claim with that pointwise bound withdrawn.
+- D167 average log singular-series bound O(t loglog t).
+- D168 exponential-moment/concentration problem isolated.
+Active primitive WX remains one: prove the exponential-moment
+short-box singular-series estimate (or another route to HM).
+Lean source delta: +0. No precompile or worker request.
