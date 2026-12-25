@@ -1,5 +1,4 @@
 import Spine.PCDQOrderedConvergence
-import Spine.PCDPhysical.PrimeLevelObstruction
 import Spine.PCDPhysical.AlgebraicityResidual
 import Mathlib.Topology.Algebra.Polynomial
 
