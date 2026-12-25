@@ -817,3 +817,15 @@ Delta: +23 net Lean source lines.
 Source 900d43ad8c9e2249f20ca8c61cdc7e45f2f25e95;
 R26 request e1a9f1af882320ea2dbf59eb6d60df80a95100e5,
 run 51711836625. Same full two-WX capstone; pending native result.
+
+R27 — Frostman function-limit identity and extended-real positivity
+R26 run 51711836625/job 159857668737: GridPrelean PASS (195 lines);
+all four printed endpoints have only standard axioms. Next blocker:
+FrostmanPrelean's function eta-reduction during limit transport,
+unqualified native BD_weight_zero_pow, and ENNReal product positivity.
+Explicit function equality, qualified weight lemma, ENNReal.mul_pos
+with nonzero factors; same positivity correction in UniformGrid.
+Delta: +2 net Lean source lines; +195 newly compiled lines.
+Source bc03d1e40c405c248fb9f9b638a79376a9506ec2;
+R27 request 4f72011060cb756b36ebefdcbae1261e4fc9dfe7,
+run 51712018149. Same full two-WX capstone; pending native result.
