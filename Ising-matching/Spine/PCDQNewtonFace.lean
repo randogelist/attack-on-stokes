@@ -17,7 +17,9 @@ theorem PCDQ_NEWTON_NORMALIZED_LIMIT {I : Type*}
       (𝓝 (∑ i ∈ S, if e i = 0 then a i else 0)) := by
   apply tendsto_finset_sum
   intro i hi
-  have h := (tendsto_const_nhds.mul (ht.pow (e i))).mul (hu.pow (b i))
+  have h : Tendsto (fun n => a i*(t n)^e i*(u n)^b i) atTop
+      (𝓝 (a i*(0:ℝ)^e i*(1:ℝ)^b i)) :=
+    (tendsto_const_nhds.mul (ht.pow (e i))).mul (hu.pow (b i))
   by_cases he : e i = 0
   · simpa [he] using h
   · simpa [he, zero_pow he] using h
