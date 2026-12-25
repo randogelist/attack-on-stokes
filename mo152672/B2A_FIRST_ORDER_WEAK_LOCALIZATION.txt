@@ -91,9 +91,12 @@ Latest S04e corrected source: `862fc974897a38017a0f5f606c56cc0364ffa4b6`; reques
 W1. S04b verification — CLOSED by run `51742993421`.
 W2. S04c verification — CLOSED under its explicit support/integrability inputs by run `51742993421`.
 W3. S04d proves compact support and support containment; PASS in run `51743311392`.
-W4. S04e derives integrability of L-infinity × Lp products on finite-measure regions; corrected source r2 pending.
-W4a. S04f derives L-infinity membership from bounded continuity on finite measure.
-W4b. S04g derives boundedness and L-infinity membership of compact smooth cutoff derivatives.
+W4. S04e derives integrability of L-infinity × Lp products on finite-measure regions; PASS in run `51744052156`.
+W4a. S04f derives L-infinity membership from bounded continuity on finite measure; compiled in run `51744398728`.
+W4b. S04g derives boundedness and L-infinity membership of compact smooth cutoff derivatives; first attempt failed, corrected with native `continuous_fderiv`, pending.
+W4c. S04h derives integrability from `InWkpLoc` given coefficient and support inputs; first attempt failed on product order, corrected with `mul_comm`, pending.
+W4d. S04i derives coefficient L-infinity and support facts automatically; pending.
+W4e. S04j combines S04h/S04i into automatic first-order integrability; pending.
 W5. Connect actual compactly restricted `InWkpLoc` data to these hypotheses.
 W6. Extend the first-order theorem through the exact ordered fold.
 
