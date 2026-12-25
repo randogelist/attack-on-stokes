@@ -481,3 +481,47 @@ Lean source delta in this pre-Lean extension:
 No existing PAP theorem or proof was modified.
 
 Remaining WX endpoints: 1
+
+
+## 13. Pre-Lean III — maximal-deviation provider bridge
+
+New source module:
+  Erdos687Jacobs/Spine/FrozenErdosMinMaximal.lean
+Module:
+  Erdos687Jacobs.Spine.FrozenErdosMinMaximal
+
+This module imports the named frozen endpoint and provides the
+following exact interfaces:
+  frozenErdosMinDeviationEnvelope
+  frozenErdosMinEnvelopeBudget
+  frozenErdosMin_centered_le_envelope
+  frozenErdosMin_budget_of_envelope
+  frozenErdosMin_of_uniformEnvelope
+
+For a supplied envelope D(p), the pointwise condition
+  δ_p(x,a) ≤ D(p)
+for every selected large-prime coordinate implies
+  Δ_x(x,a) ≤ Σ_{z<p≤x}D(p).
+If that envelope sum is strictly below (1−H_x)N_x(a), the exact
+centered PAP budget follows. Uniform such data constructs the existing
+FROZEN_ERDOS_MIN/PAP687 carrier.
+
+This is the finite summation bridge from a maximal/one-sided
+occupancy estimate to the frozen endpoint. It does not construct D,
+prove the pointwise envelope, or prove its strict aggregate budget.
+Those remain the arithmetic content of the one WX endpoint.
+
+The package root Erdos687Jacobs.lean now imports
+Erdos687Jacobs.Spine.FrozenErdosMinMaximal.
+The named alias remains the existing PAP687 carrier.
+
+Source commits:
+  module initial: fa21438396f9e62437ebdaed1088d6153b902111
+  corrected pointwise summation: d61b14ab37cacb51cf740dcb4df455ba66a369d0
+  import named carrier: 504d3b10c0145b4250cb17028a11cdc661a53ecc
+  package root import: e8566d42c6d8654e7b5e28094da809c1e54b2647
+
+Static inspection only. No local Lean execution, no CI request,
+no worker assignment. Native compilation UNKNOWN. No BX promotion.
+
+Remaining WX endpoints: 1
