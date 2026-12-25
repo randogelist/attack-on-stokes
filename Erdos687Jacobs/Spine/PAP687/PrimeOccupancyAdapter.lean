@@ -1,4 +1,5 @@
 import Spine.PAP687.PrimePairRamanujanGram
+import Spine.PAP687.SemiprimeCRTAdapter
 
 /-!
 PAP-687 prelean: convert the diagonal Ramanujan sum into the
