@@ -204,3 +204,87 @@ Candidate target:
 A proof that merely bounds sum_p V_p and applies Cauchy over p cannot reach D82.
 
 Static pre-Lean only. No Lean source or package imports changed; no local execution or CI submission.
+
+
+## 10. D88 — transpose the large-prime fiber into the residue parameter
+
+Fix a remaining prime p>u and choose representatives a in {0,...,p-1}. Write
+
+\[
+T_p(a)=|\{k\in\mathbb Z:1\le a+kp\le y,\ a+kp\in S\}|.
+\]
+
+Then \(T_p(a)=|H_p(a)|\), and the number of possible k-values is at most \(L_p=\lceil y/p\rceil+1\).
+
+For every q≤u, the condition \(a+kp\not\equiv a_q\pmod q\) is equivalent, since p is invertible modulo q, to
+
+\[
+a\not\equiv a_q-kp\pmod q.
+\]
+
+For a fixed r-element set K of distinct k-values, the simultaneous conditions \(a+kp\in S\) for all k∈K therefore require a to avoid the residue set
+
+\[
+\{a_q-kp\bmod q:k\in K\}
+\]
+
+for every q≤u. If q>L_p, the residues in this set are pairwise distinct, because distinct k,k' satisfy \(0<|k-k'|<q\).
+
+Consequently, for each K the admissible a-values form a one-dimensional sifted set in [0,p), with exactly r forbidden residues modulo every prime q in (L_p,u]. This is a transpose of the original problem: the variable is now the residue label a_p, and the sieve dimension is r.
+
+The exact r-th moment identity is
+
+\[
+\sum_{a\bmod p}\binom{T_p(a)}r
+=
+\sum_{\substack{K\subseteq\mathcal K_p\\|K|=r}}
+\#\{a\bmod p:\ a+kp\in S\ \forall k\in K\},
+\]
+
+where \(\mathcal K_p\) is the full set of k with \(1\le a+kp\le y\) interpreted for the chosen representative a; for a fully canonical statement use the pairs \((a,k)\) with \(a\in[0,p)\) and \(1\le a+kp\le y\), then sum over K after fixing the common admissible k-window. The moment identity must be formalized with this endpoint dependence handled explicitly; do not silently treat \(\mathcal K_p\) as independent of a.
+
+A safer fixed-window version is to choose an interval J_p of k-values such that \(1\le a+kp\le y\) for every a∈[0,p) and k∈J_p. Then define \(T_{p,J}(a)\) by restricting k to J_p. The exact moment identity holds for this fixed J_p. Boundary k-values are handled by at most two partial windows, or by partitioning [1,y] into complete p-blocks plus one remainder. This is the preferred formalization.
+
+Classification: AX for the residue transformation and fixed-window moment identity.
+
+## 11. D89 — high-moment sieve target and level barrier
+
+For fixed p and a fixed r-element set K of k-values in a complete p-block, the admissible a-values avoid r distinct residues modulo each prime q>L_p. A hypothetical uniform upper-sieve estimate of the form
+
+\[
+A_{p,K}\le p\,\Delta_r(L_p,u)+\mathcal R_{p,K}
+\]
+
+would imply, after summing K,
+
+\[
+\binom{T_{p,J}(a)}r
+\le \binom{|J_p|}r
+\left(p\,\Delta_r+\mathcal R\right).
+\]
+
+This is the correct high-moment receiver for bounding the maximum fiber over all adversarial a_p.
+
+The expected local density from q∈(L_p,u] is
+
+\[
+\Delta_r\approx\prod_{L_p<q\le u}(1-r/q)
+\asymp
+\left(\frac{\log L_p}{\log u}\right)^r
+\]
+
+when r is fixed and the product range is in the Mertens regime. But the interval for a has length p, while u is only about p^{1/2} times logarithmic factors. A direct Selberg sieve with moduli supported on q≤u has level at most around u², and the fundamental-lemma parameter \(\log D/\log u\) is only bounded (roughly 2, up to log corrections). It does not justify r growing like log p. Fixed r leaves the factor p^{1/r} in the maximum-fiber estimate; allowing r to grow invalidates the fixed-dimension sieve constants and level argument.
+
+Thus the transpose is an exact and promising reformulation, but a growing-dimension, near-square-root-level sieve theorem is still needed. No such theorem has been established here.
+
+Classification: D89 WX provider candidate; not a closure.
+
+## 12. CORRECTION: endpoint windows
+
+The k-range for \(a+kp\in[1,y]\) depends on the representative a∈[0,p). Therefore the unrestricted moment identity must not be written with a single a-independent \(\mathcal K_p\). Use complete p-blocks with fixed k-windows, then isolate the final partial block. This boundary decomposition is exact and costs at most one partial block of length p; its contribution must be retained in any aggregate estimate.
+
+## 13. Pre-Lean decision
+
+Do not write or import D84 Lean source yet. The finite D84 theorem is straightforward once the exact two-point CRT lemma is formalized, but it does not advance the open multi-occupancy estimate. The next meaningful source-level Lean module should wait until D89 has a paper-level upper bound with a stated range and error.
+
+Static preparation only: no Lean/Lake/kernel execution, no CI submission, no evidence promotion.
