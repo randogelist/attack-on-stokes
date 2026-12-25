@@ -29,8 +29,7 @@ theorem mo_translate_error_tendsto {p : ℝ≥0∞}
       (hm.quasiMeasurePreserving.ae_eq_comp hg.coeFn_toLp)
     filter_upwards [hc] with x hx
     change lpTranslate a G x-g x = g (x+a)-g x
-    change G.compMeasurePreserving (euclideanTranslationMap a) hm x =
-      g (x+a) at hx
+    change (lpTranslate (d := d) a G) x = g (x+a) at hx
     rw [hx]
   have hplus : Tendsto (fun a : Euc d =>
       eLpNorm (fun x => g (x+a)-g x) p volume) (𝓝 0) (𝓝 0) := by
