@@ -83,3 +83,28 @@ Prepared and registered in the opt-in NativeImports library.
 Native worker request: not yet recorded in this file.
 Native build result: UNKNOWN.
 Cache receipt: UNKNOWN.
+
+
+## Scheduler binding
+
+Request ID:
+  mo428490-native-precompile-e04-20261225-01
+Scheduler repository:
+  randogelist/test
+Scheduler branch:
+  main
+Request file:
+  requests/mo428490-native-precompile-e04-20261225-01.json
+Publication acknowledgement commit:
+  e862b16f383754cb9a7305f0a9cfda00cbd652d4
+
+State:
+  SUBMITTED (immutable request publication acknowledged)
+  QUEUED: UNKNOWN
+  RUNNING: UNKNOWN
+  FINISHED: UNKNOWN
+  native exit code: UNKNOWN
+  cache receipt: UNKNOWN
+
+No CI/GitHub polling or status read was performed. The request is
+donor-only and targets no MO-428490 proof candidate.
