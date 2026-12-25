@@ -6,6 +6,8 @@ import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.RingTheory.ZMod.Torsion
 
 /-!
 # MO-428490 native operator precompile surface
@@ -66,6 +68,22 @@ retain compatible compiled artifacts on the native E cache.
 #check FiniteField.finrank_extension
 #check FiniteField.card_algEquiv_extension
 #check orderOf_dvd_iff_pow_eq_one
+
+
+/-! ## Fibonacci strong divisibility (the c=3 Lucas specialization) -/
+#check Nat.fib_zero
+#check Nat.fib_one
+#check Nat.fib_add_two
+#check Nat.fib_two_mul
+#check Nat.fib_two_mul_add_one
+#check Nat.fib_two_mul_add_two
+#check Nat.fib_gcd
+#check Nat.isStrongDvdSequence_fib
+#check Nat.isDvdSequence_fib
+#check Nat.fib_coprime_fib_succ
+
+/-! ## Prime-field roots of unity -/
+#check ZMod.rootsOfUnity_eq_top
 
 /-! ## Quadratic-character and simple-extension degree interfaces -/
 #check legendreSym.eq_pow
