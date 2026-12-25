@@ -307,3 +307,52 @@ intermediate prefixes. BD_collision_le_mass_sq is the unconditional
 unweighted baseline only. LocalCollisionEstimate states the weighted local
 arithmetic hypothesis; it does not assert the hypothesis is true.
 No CI request was made for either the repair or PrefixPrelean.
+
+ROUND 7 — GEOMETRIC COVER AND NORMALIZED FLOW (PRELEAN ONLY)
+Combined source/registration commit 9a5cd8949d3c5fe4ad341c9970d406d822802073.
+No CI request; hold all partial admissions until capstone preparation.
+
+CoverPrelean:
+ BD_digit_prefix_sum — integer ternary numerator to actual Real.ofDigits prefix.
+ BD_cantor_prefix_cover — Mathlib cantorSet covered by actual arithmetic words.
+ BD_cylinder_distance, BD_scaled_residual, BD_cylinder_hit_forward,
+ BD_cylinder_hit_reverse — exact geometric/rational metric transfer.
+ BD_geometric_tail_hausdorff_zero — countable tail cover from a finite
+ shell cost bound Aρ^n, ρ<1; uses actual Mathlib Hausdorff comparison.
+ BD_dimH_le_from_null — Hausdorff zero to dimension upper bound.
+These are uncompiled proposed proofs, not new AX.
+
+FlowPrelean:
+ BD_lift_fiber, BD_lift_intermediate, BD_lift_total —
+ explicit normalized child mass P(parent)*hitMultiplicity/parentHitCount,
+ exact parent conservation, local intermediate mass, probability total.
+ BD_lift_collision_fiber, BD_lift_collision_total —
+ exact quantitative collision formula at intermediate prefixes.
+The use of multiplicities (rather than uniform over distinct hit words)
+removes any dependence on at-most-one rational representative for these
+flow identities. The arithmetic collision estimate already counts multiplicity.
+
+NATIVE DONOR TYPES MATCHED BY SOURCE:
+ Frontdoor.NativeHausdorffUpper.native_hausdorffMeasure_upper uses
+ Measure.hausdorffMeasure_le_liminf_sum.
+ Frontdoor.FrostmanMeasureEdge.hausdorffMeasure_pos_of_frostman_bound:
+   ν S=1 and ν A≤K*ediam(A)^s at small diameters imply positive Hausdorff s measure.
+ Frontdoor.CodingMeasureEdge.codeCylinder_mass, codeLaw_prefix_union_le:
+   exact product-measure prefix law, suitable for intrinsic branch.
+ Native Mathlib Real.ofDigits_eq_sum_add_ofDigits,
+ Real.abs_ofDigits_sub_ofDigits_le, cantorSet_eq_zero_two_ofDigits,
+ Measure.hausdorffMeasure_le_liminf_tsum are present.
+ These donors are not asserted to prove the new capstone unchanged.
+
+FORMAL ASSEMBLY REMAINING (not new mathematical WX):
+ 1. Unbounded rational witnesses -> dyadic hit shell, with exact finite
+    q,p restrictions, dyadic scales and arithmetic remainder -> geometric cost.
+ 2. Consistent normalized prefix flow -> probability measure on Cantor paths;
+    connect projective extension or equivalent finite-partition construction.
+ 3. Weighted collision estimate -> summable bad-prefix masses -> Frostman
+    measure on positive-mass subset; use native Hausdorff lower receiver.
+ 4. Intrinsic free-digit construction and t=2 endpoint; combine with
+    certified remote declaration and ApproxReceiver.
+Expected exact conditional capstone uses WX-A2 and WX-B3 only. Do not
+submit or signal Lean conditional closure until all these receivers are
+assembled without additional open analytic fields.
