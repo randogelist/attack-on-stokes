@@ -3048,3 +3048,111 @@ TWENTY-THIRD CROSS-INFERENCE PASS: THE LOG 2 UNION-BUDGET REDUCTION
     Earlier D12 remains the single primitive WX endpoint; D82 is its
     sharper final-stage receiver, not an additional obligation.
     Remaining WX endpoints: 1.
+
+
+TWENTY-FOURTH CROSS-INFERENCE PASS: SHARP INCIDENCE CONSEQUENCE OF LARGE-PRIME CRT UNIQUENESS
+
+  D84 — ERDOS687_LINEAR_HYPERGRAPH_INCIDENCE_BOUND
+    Let S be a finite set with m elements and let P be a family of K
+    distinct primes such that pq>diam(S) for every distinct p,q in P.
+    For arbitrary residues a_p mod p define
+      H_p={n in S:n=a_p mod p}, t_p=|H_p|.
+    Any two distinct points n,n' in S can belong to at most one H_p:
+      if both p and q divide n-n', then pq divides n-n', impossible
+      because 0<|n-n'|<=diam(S)<pq.
+    Hence the sets of unordered pairs [H_p choose 2] are pairwise
+    disjoint and
+      sum_p binom(t_p,2) <= binom(m,2).
+    Let P_+={p:t_p>0}, K_+=|P_+|, and T=sum_p t_p.
+    Since binom(t,2) >= (t-1)^2/2 for every integer t>=1,
+      sum_{p in P_+}(t_p-1)^2 <= m(m-1).
+    Cauchy-Schwarz yields
+      T-K_+ <= sqrt(K_+ m(m-1)),
+    so
+      T <= K_+ + sqrt(K_+ m(m-1)).
+    This is the strongest direct first-moment consequence of pairwise
+    CRT uniqueness without extra information on the t_p distribution.
+    Classification: AX.
+
+  D85 — ERDOS687_LINEAR_HYPERGRAPH_SCALE_OBSTRUCTION
+    In the Erdős 687 target range,
+      K_+ <= pi(x) << x/log x,
+      m=|S_z| >= c x(log x)^epsilon loglog x
+    under the cited initial survivor theorem.
+    D84 only gives
+      T/m <= K_+/m + sqrt(K_+/m)
+        << 1/sqrt(log^(1+epsilon)x loglog x),
+    IF the pairwise uniqueness condition applies to every p,q in the
+    selected family, i.e. pq>diam(S_z).
+    Critical check: for p,q>z~sqrt(y), pq>z^2 is only approximately y,
+    and floor/endpoint conventions must ensure strict pq>diam([1,y]).
+    With p,q>sqrt(y), indeed pq>y-1, and for distinct primes integer
+    pq>y once y is integer and p,q>sqrt(y) (verify endpoint separately).
+    Under this condition D84 actually gives T=o(m), which is stronger
+    than the D82 budget and would close the large-prime stage by the
+    union bound!
+    However, this conclusion conflicts with known covering constructions
+    unless the model's residue classes or the interval diameter differ.
+    Recheck: a fixed H_p is a residue class modulo p; two points in H_p
+    differ by a multiple of p. If two points lie in H_p and H_q, then
+    pq divides their difference. Since |n-n'|<y and pq>y, impossible.
+    Thus the H_p are pairwise intersecting in at most one point.
+    For m~x log^epsilon x and K~x/log x, D84 gives T/m <= sqrt(K/m)
+      ~ 1/log^((1+epsilon)/2)x,
+    hence T=o(m). This would imply every such S_z has a point avoiding
+    all large-prime classes, a very strong deterministic fact.
+    The initial survivor lower bound cited for arbitrary residues may
+    not apply to the same S_z with z=sqrt(y) and the precise interval
+    [1,y], or the original cover model's prime classes include p<=sqrt(y)
+    differently. This is a decisive hypothesis audit: before promotion,
+    verify the exact survivor theorem's quantifiers and its cutoff z.
+    If it truly gives m>>K uniformly at z=sqrt(y), then the large-prime
+    stage is solved by pair uniqueness alone.
+    Classification: CONDITIONAL derivation pending exact source-hypothesis
+    audit; do not mark D82 closed until the cutoff and survivor theorem
+    are matched exactly.
+
+  D86 — ERDOS687_SURVIVOR_CUTOFF_HYPOTHESIS_AUDIT
+    Required source statement to use D84:
+      For every integer y sufficiently large and every assignment
+      a_p mod p for all primes p<=sqrt(y), the set
+        S={1<=n<=y : n != a_p mod p for every p<=sqrt(y)}
+      has cardinality
+        |S| >= c y loglog y/(log y)^2
+    with an absolute c>0.
+    Check whether the cited OpenAI Theorem 1.2 states exactly this,
+    or instead a different interval, a cutoff c*sqrt(y)log y,
+    a sieve over only a prefix, or a lower bound with extra hypotheses.
+    The R2 comment described a prefix of asymptotic length y/4 and
+    cutoff about sqrt(y)log y/4; that is NOT automatically the cutoff
+    sqrt(y) required here. If its cutoff is larger, D84's pairwise
+    uniqueness fails for p,q near that cutoff because pq can be
+    comparable to y log²y > y (actually still >y, so uniqueness holds);
+    however the remaining prime family then starts at z~sqrt(y)log y,
+    whose reciprocal mass tends to log 2 as well. The key is that all
+    primes through that actual cutoff have been removed and the survivor
+    theorem is uniform at precisely that cutoff.
+    The cardinality bound and cutoff must be read from the exact paper
+    before using the implication. Status: CX hypothesis audit.
+
+  MAJOR ROUTE CORRECTION
+    If the exact arbitrary-residue survivor theorem supplies
+      m >> x(log x)^epsilon loglog x
+    after a cutoff z satisfying z^2>y and z<x,
+    then K=pi(x) << x/log x is o(m), and D84 gives
+      T <= K + sqrt(K*m(m-1)) = o(m).
+    Therefore the union of all large-prime hit sets has size <=T=o(m),
+    leaving a survivor. In this case D82 follows immediately, with no
+    RR, GRH, D75, or aggregate Fourier cancellation needed.
+    This would be a major simplification. But the exact source theorem
+    cutoff must be verified; do not infer it from a summary/comment.
+
+  UPDATED STATUS
+    D84 exact incidence inequality: AX.
+    D85 conditional scale consequence: pending source/cutoff match.
+    D86 exact survivor theorem audit: open verification task.
+    D82 remains the only active arithmetic WX until D86 is resolved.
+    If D86 matches, the large-prime part closes on paper and the
+    remaining arithmetic obligation is only the initial survivor input.
+    No evidence promotion in this pass.
+    Remaining WX endpoints: 1.
