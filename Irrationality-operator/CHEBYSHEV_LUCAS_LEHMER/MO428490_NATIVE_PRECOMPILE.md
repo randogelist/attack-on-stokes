@@ -174,3 +174,36 @@ has finished remains UNKNOWN. Do not restart, duplicate, or cancel.
 
 Classification remains PRECOMPILE_ONLY (!). Lean source line delta is
 unchanged by this CI inspection.
+
+
+## Expanded native operator precompile — request #03
+
+The import-only module was expanded with additional native operators and
+source-bound declarations, then pinned to:
+  94beb816c089eefe50a7adcfd254be19688bfa3d
+
+Additional attachments include:
+- Chebyshev C/S initial values, backward recurrences and subtraction recurrences;
+- Lucas–Lehmer quadratic algebra X, multiplication coordinates, cardinality,
+  reciprocal units, exact powers and order bounds;
+- finite-field extension Frobenius iterates and extension-degree/cardinality;
+- Legendre Euler criterion, square/nonsquare and character identities;
+- simple-extension power basis, finrank and minimal-polynomial degree.
+
+The exact module was read back at the pinned commit. Its 52 #check names
+were matched against the inspected native source declarations. This is
+static declaration/source matching, not Lean elaboration.
+
+Immutable replacement/expansion request:
+  request ID mo428490-native-precompile-e04-20261225-03
+  Test request file requests/mo428490-native-precompile-e04-20261225-03.json
+  publication acknowledgement commit f22cf71dcbc5e6d15b85d1bc33af6b12ee967b01
+  exact source commit 94beb816c089eefe50a7adcfd254be19688bfa3d
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back confirmed all five fields. State is SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt are UNKNOWN.
+Request #03 expands the donor precompile only; it imports no proof
+candidate and does not change any WX status.
