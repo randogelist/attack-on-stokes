@@ -35,3 +35,7 @@ roots = ["Mo152672.Spine.S09c_BufferedWeakTransport"]
 [[lean_lib]]
 name = "Mo152672DirectClosure"
 roots = ["Mo152672.Spine.S11_DirectClosure"]
+
+[[lean_lib]]
+name = "Mo152672SubmissionReplay"
+roots = ["Mo152672.SubmissionReplay"]
