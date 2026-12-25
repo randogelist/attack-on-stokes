@@ -1213,3 +1213,171 @@ L1 situation and remains analytically useful. Existence of spectral
 stages with these constraints is genuinely open. No red signal.
 All donor file paths above inspected at 2edbe0580e48ea2ee59a147e013709060375a31f.
 No fresh Lean declarations in this source-inference round.
+
+B-TIER FULL ANALYTICAL ATTACHMENT (2026-12-25 08:12 CET)
+Paper derivation only; not a new native certificate.
+This replaces the *compact antitone limit* as final construction by a
+general measurable L1 limit. The earlier conditional grid/GL modules
+are preserved as reusable interfaces, not asserted to yield a witness.
+
+A01. MASS AND NORMALIZATION (Measureman, finite-budget)
+Let A_n,A be bounded measurable subsets of common bounded box Q in R^d,
+M_n=|A_n|>0, M=|A|>0, D_n=|A_n triangle A| -> 0.
+Then |M_n-M|<=D_n. For u_n=1_A_n/M_n, u=1_A/M,
+  ||u_n-u||_1 <= D_n/M_n + |M_n-M|/M_n <= 2D_n/M_n.
+In particular M_n eventually >=M/2. All measures actual Lebesgue.
+Use Measureman measure_iInter_antitone_nat, measure_iUnion_null_nat for
+the construction below; do not identify a coding law with Lebesgue.
+
+A02. FOURIER ENERGY L1 (D1 FourierMomentBounds, Plancherel)
+Let F_n=hat(u_n), F=hat(u) in the exact phase from literatureFourier;
+then sup_t |F_n(t)-F(t)|<=||u_n-u||_1. Also |F_n|,|F|<=1.
+Let f_n=|F_n|², f=|F|², the actual GL_kernel A_n and A.
+Thus f_n -> f pointwise (indeed uniformly).
+Scalar Plancherel gives
+  integral f_n=||u_n||_2²=1/M_n, integral f=1/M.
+This uses Lp.fourierTransformₗᵢ and norm_fourier_eq, not a velocity
+hypothesis; Euclidean-space coordinate/phase identification remains
+a native adapter. Crucial simplification: no product Cauchy–Schwarz
+or L2 convergence of transforms is needed once the total energies
+are computed. With m_n=min(f_n,f), we have 0<=m_n<=f and m_n->f
+pointwise. Dominated convergence gives integral m_n->integral f.
+Exact nonnegative identity |f_n-f|=f_n+f-2m_n then gives
+  integral |f_n-f| -> 0.
+This is the Scheffe argument proved here, rather than a new CX.
+Proposed declarations: NDS_normalized_indicator_L1,
+NDS_GL_kernel_integral (actual Fourier normalization),
+NDS_nonnegative_L1_of_pointwise_and_mass, NDS_GL_kernel_L1.
+Anchor existing NDS_gram_tendsto plus dominated convergence.
+All prerequisites here are consequences of boundedness, positive
+mass and D_n->0; none is a separate conjectural analytical input.
+
+A03. UNIFORM SEPARATION (actual normalized Fourier zero set)
+For a positive Euclidean bound R with ||x||<=R on Q,
+  |F_n(t)-1| <= integral u_n(x)|exp(-2*pi*i*t.x)-1| dx
+               <= 2*pi*R*||t||.
+If Lambda_n is a spectrum, every nonzero frequency difference is a
+zero of F_n. Thus it has length >=1/(2*pi*R). Translate each nonempty
+Lambda_n to contain 0 (unitary modulation, hence still a spectrum).
+Use delta=1/(4*pi*R), uniform strict separation.
+Transport Euclidean norm to Pi norm by the dimension-dependent
+norm inequality (all finite dimensional norms equivalent).
+No independent separation hypothesis remains.
+
+A04. FREQUENCY COMPACTNESS (NSE PlanarWeakLimit donor, explicit proof)
+Let d_n(x)=inf_{lambda in Lambda_n}||x-lambda||.
+Since 0 in Lambda_n, 0<=d_n(x)<=||x||. Each d_n is 1-Lipschitz.
+Use the countable dense rational grid and diagonal extraction of
+convergent bounded real evaluations (equivalently Arzela-Ascoli on
+successive compact balls). This is the product-compactness pattern
+in D1Transfer.PlanarLimit.expanding_square_test_subsequence.
+The Lipschitz bound and finite epsilon nets upgrade convergence
+on the dense grid to uniform convergence on every compact ball.
+Denote the locally uniform limit d_infty; let Lambda={x:d_infty(x)=0}.
+It contains 0. For a fixed x choose nearest points lambda_n in
+Lambda_n (closed uniformly discrete nonempty set; compactness in
+a bounded ball suffices). They remain bounded because d_n(x)<=||x||.
+Extract a subsequence lambda_n -> lambda. Local uniform convergence
+and Lipschitz continuity give d_infty(lambda)=0 and
+||x-lambda||=d_infty(x). Conversely for lambda in Lambda,
+||x-lambda||>=d_infty(x) by 1-Lipschitzness. Thus d_infty is precisely
+distance to Lambda, not an arbitrary limit function.
+For a in Lambda_n∩B_R, dist(a,Lambda)=d_infty(a)<=
+sup_B_R |d_n-d_infty|, and for b in Lambda∩B_R the reverse bound
+dist(b,Lambda_n)=d_n(b)<=the same supremum. Hence GL_weak.
+For distinct a,b in Lambda choose approximating a_n,b_n in Lambda_n;
+for n large they are distinct. Their separation gives separation
+of Lambda. Reindex f_n by the same strict subsequence; L1 preserved.
+Proposed declaration NDS_GL_separated_weak_subseq with hypotheses
+only uniform separation/0 membership, not the spectral conclusion.
+
+A05. TONELLI AND NORMALIZED TESTS (D1/KTHETA Fubini donor)
+Fix any nonnegative smooth compactly supported phi, integral phi=1.
+Use GL Lemma 2.1 to convert stage spectrality into actual tiling:
+  T_n(x)=sum_{lambda in Lambda_n} f_n(x-lambda)=1 a.e.
+The sums are countable by uniform separation. Nonnegativity permits
+Tonelli, and Haar translation yields
+  integral phi(x) T_n(x) dx
+   = sum_lambda integral phi(x) f_n(x-lambda) dx
+   = sum_lambda integral f_n(y) phi(y+lambda) dy
+   = integral f_n(y) Phi_n(y) dy =1,
+where Phi_n is exactly GL_testSum (Lambda_n) phi.
+D1 Fubini transport supplies change-of-variable pattern; infinite
+nonnegative Tonelli must be used instead of the finite-box lemma alone.
+Proposed native NDS_GL_tiling_test_identity.
+CX_GL_duality is the published Lemma 3.1 proof (3.2)-(3.3) L1 weak
+testing with uniform L∞ bound. Apply the already native-passed
+NDS_GL_test_identity_of_moving, using A02 and A04, to obtain
+  integral f(y) Phi(y) dy=1.
+The same nonnegative Tonelli yields integral phi(x) T(x) dx=1.
+
+A06. TEST UNIQUENESS AND SPECTRALITY
+T(x)=sum_{lambda in Lambda} f(x-lambda)>=0 is locally integrable:
+for each compact W the number of separated lambda in W-y is
+uniformly bounded in y by disjoint delta/2 ball packing inside a
+fixed-radius enlargement (translation invariant), so
+  integral_W T <= C_W integral f < infinity.
+For any nonnegative smooth compactly supported test psi, normalize
+by integral psi unless zero; the preceding equality implies
+integral psi*(T-1)=0. Differences of nonnegative smooth tests give
+the assertion for arbitrary smooth compact test functions, by
+using a smooth bump greater than |psi| on its support.
+Since T-1 is locally integrable, distributional uniqueness (or
+convolution with compact mollifiers and local L1 approximation)
+gives T=1 a.e. In particular HasSum f(x-lambda) 1 a.e.
+Apply CX_GL_spectral (GL Lemma 2.1) to obtain spectralPair A Lambda.
+This completes the paper moving-domain spectral stability theorem:
+  bounded common Q + positive M + |A_n triangle A|->0 +
+  every A_n spectral => A spectral.
+It uses exact published GL duality and tiling criterion, Plancherel,
+ordinary measure/topology, and the native scalar pairing theorem.
+The literal CX_GL fixed-kernel proposition alone is not claimed to
+imply the moving case without those proof ingredients.
+Candidate native capstone: NDS_GL_spectral_of_measure_limit.
+No new independent analytical conjecture, but A01-A06 still require
+native adapter proofs as specified. Do NOT report native closure yet.
+
+B01. REVISED EXACT ARITHMETIC TOWER (candidate sole open construction)
+Represent each stage by a finite spectral pair (q_n,B_n,L_n) in the
+finite torus (Z/q_nZ)^d, gridHalfDomain q_n B_n subset [0,1]^d.
+Use NDS_gridPair_iff_cyclotomic and CX_KM_gridLift for spectrality.
+A_n=gridHalfDomain q_n B_n; closed/half-open equality is native a.e.
+For lcm r_n=lcm(q_n,q_(n+1)), expand each site to its r_n child sites.
+Let U_n,V_n be these common-grid expansions of B_n,B_(n+1).
+Then EXACT symmetric-difference cost
+  e_n=|U_n triangle V_n|/r_n^d
+     = volume(A_n triangle A_(n+1)).
+No antitone condition. Require sum_n e_n < |B_0|/q_0^d.
+For every rational open basis box W_j choose rational nonempty open
+subbox H_j inside W_j, and N_j such that for n>=N_j no retained
+stage cell intersects H_j in positive measure. This is executable
+finite arithmetic at each stage using cell rational endpoints.
+All n>=N_j are constrained; holes need not immediately persist
+before N_j. A positive measure hole inside essential closure is
+not required to be open. Avoid assuming that the indicator is the
+indicator of the compact residual support. N06 excludes that.
+ 
+B02. FINITE-BUDGET LIMIT (Measureman proof)
+Let E_n=A_n triangle A_(n+1). For each N:
+  volume(union_{n>=N} E_n) <= sum_{n>=N} e_n -> 0.
+Thus outside a null limsup(E_n), binary membership eventually
+stabilizes. Let A=liminf_n A_n, a measurable bounded set.
+For each n, A_n triangle A subset union_{k>=n} E_k (even without
+a.e. stabilization, changing membership is necessary if discrepant).
+Hence D_n<=sum_{k>=n}e_k->0 and |A|>=|A_0|-sum e_n>0.
+For each H_j the eventual omission implies |A intersect H_j|=0;
+remove the countable union H of H_j, preserving mass and Fourier
+integrals. A*=A\H is bounded measurable nowhere dense because
+H is open dense, and has the same positive measure and spectrality.
+Spectrality transfers by a.e. equality or apply A01-A06 directly
+to A* since D_n unchanged. Its essential closure differs by positive
+measure, by N06 as a necessary consequence, not an input.
+Suggested native NDS_measureman_summable_changes,
+NDS_nonmonotone_grid_carrier, NDS_remote_from_nonmonotone_tower_CX.
+
+OUTCOME
+B-Tier paper chain now reduces the question to the existence of the
+revised nonmonotone arithmetic grid system B01, using established
+literature plus the proved paper analytic argument.
+This does not show existence of B01, nor has the A01-A06 sequence
+been fully Lean-verified. No red signal. Delta Lean lines +0.
