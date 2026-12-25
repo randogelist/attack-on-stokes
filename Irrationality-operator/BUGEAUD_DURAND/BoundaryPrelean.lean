@@ -23,8 +23,8 @@ theorem BD_ratPair_injective : Function.Injective ratPair := by
   have hn : q.num = r.num := congrArg Prod.fst h
   have hd : (q.den:ℤ) = (r.den:ℤ) := congrArg Prod.snd h
   calc
-    q = q.num /. (q.den:ℤ) := (Rat.num_divInt_den q).symm
-    _ = r.num /. (r.den:ℤ) := by rw [hn,hd]
+    q = Rat.divInt q.num (q.den:ℤ) := (Rat.num_divInt_den q).symm
+    _ = Rat.divInt r.num (r.den:ℤ) := by rw [hn,hd]
     _ = r := Rat.num_divInt_den r
 
 /-- Attach the actual Mathlib Dirichlet theorem to the literal remote
