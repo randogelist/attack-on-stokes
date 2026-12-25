@@ -6600,3 +6600,107 @@ Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate, uniformly over all
 adversarial centers and sparse signed selectors, below the
 D177 threshold.
+
+
+## 217. D295 — Native ZMod semiprime CRT derivation
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SemiprimeCRTNative.lean
+Source blob:
+  269cd6e4188e9ca9e2c38b04f2b1ceb1107b29db
+Static source length: 113 lines.
+
+This is the native CRT construction route. It imports
+Mathlib.Data.ZMod.QuotientRing and packages:
+- distinct prime moduli p,q;
+- Nat.Coprime p q;
+- separate local adversarial centers centerP, centerQ;
+- a combined residue in ZMod(p*q);
+- the two local projection identities from
+  ZMod.chineseRemainder.
+
+The candidate theorem nativeSemiprime_joint_dvd derives
+  p | n−centerP ∧ q | n−centerQ
+    ↔ pq | n−centerCRT
+using injectivity of the native ZMod Chinese remainder
+equivalence and ZMod.intCast_zmod_eq_zero_iff_dvd.
+The adapter NativeSemiprimeCRTData.toSemiprimeCRTData then
+constructs the older packet structure, discharging its former
+joint_dvd_center field from the native CRT theorem.
+
+This removes the independent joint-divisibility assumption at
+the source-architecture level. Proof scripts are not compiled;
+in particular, the CRT map simplification and divisibility
+orientation require native worker checking.
+
+## 218. D296 — Prime occupancy diagonal adapter
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrimeOccupancyAdapter.lean
+Source blob:
+  13329dbfec978508fe9ecce11e1687e05233d80b
+Static source length: 42 lines.
+
+Defines the selected residue occupancy
+  M_p(b)=#{n∈S : p | n−b}
+and states
+  Σ_{n∈S} c_p(n−b)=p M_p(b)−N.
+It then rewrites the D288 diagonal Gram as
+  M_p(b)(1−2/p)+N/p²,
+matching D179/R4. The finite-filter/sum proof is source-prepared
+and remains uncompiled.
+
+## 219. D297 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  f9bacd56051e0896f513b092ee68f0e3ab703439
+Static source length: 40 lines.
+
+Added:
+  Spine.PAP687.SemiprimeCRTNative
+  Spine.PAP687.PrimeOccupancyAdapter
+
+The direct prefix now includes native semiprime CRT construction
+and the diagonal occupancy normalization.
+
+## 220. CORRECTION — Distinguish source-level CRT construction from checked proof
+
+The previous D292 structure accepted joint_dvd_center as a
+field. D295 now provides a native ZMod CRT construction intended
+to derive that field. This is a genuine dependency reduction,
+but the Lean proof has not been compiled. Do not promote the
+CRT bridge to AX/BX until the authorized worker checks it.
+
+## 221. Updated inventory
+
+New modules:
+- SemiprimeCRTNative.lean: 113 lines.
+- PrimeOccupancyAdapter.lean: 42 lines.
+
+Existing source expansion:
+- SemiprimeCRTAdapter.lean: +48 lines since D292.
+Prefix extension:
+- PreleanPrefix.lean: +2 lines.
+
+Batch candidate Lean delta: +205 lines.
+Cumulative candidate Lean delta: +4,397 lines across 79
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The direct prefix remains uncompiled.
+
+Next:
+1. Have Leaner check D295's ZMod CRT cast simplifications and
+   the integer divisibility directions.
+2. Connect D296's diagonal occupancy formula to D293's signed
+   diagonal contribution.
+3. Instantiate D290's semiprime centers from D295, then connect
+   D288's off-diagonal Gram to the four-term occupancy formula.
+4. Assemble the signed full Gram and subtract the correctly
+   normalized D184/D185 full-box main.
+5. Prove the single active WX: the normalized rough-number CRT
+   Gram discrepancy operator norm below (1−H)√N, uniformly
+   over all adversarial centers and sparse signed selectors.
