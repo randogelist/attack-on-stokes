@@ -4541,3 +4541,60 @@ PRELEAN ROUND 50: D116 EXACT AGGREGATE CRT RESONANCE MASS
   Signal !!: exact structural arithmetic identity.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 51: D117 MULTIPLICATIVE WEIGHTED RESONANCE FACTORIZATION
+
+  Let P be a finite set of primes, and for each q∈P let F_q be
+    F_q(A)=((q-1)E_q(A)+r²)/(q*r²),
+  the normalized local factor from D116. For a squarefree
+  l supported on P, the normalized nonzero-frequency resonance mass
+  is
+    Z(l,A)=∏_{q|l}F_q(A)-1/l.
+
+  Let W be a nonnegative multiplicative squarefree weight:
+    W(l)=∏_{q|l}w_q, with w_q≥0 and W(1)=1.
+  Then the complete weighted divisor sum factors exactly:
+    Σ_{l|∏P} W(l) Z(l,A)
+      = ∏_{q∈P}(1+w_q F_q(A))
+        - ∏_{q∈P}(1+w_q/q).
+  Proof: expand both Euler products over all subsets of P. The
+  coefficient for l in the first product is W(l)∏_{q|l}F_q;
+  in the second it is W(l)/l. Their difference is W(l)Z(l,A).
+  The l=1 terms cancel.
+
+  For q>diam(A), E_q(A)=r, so
+    F_q(A)=(q+r-1)/(q*r),
+    F_q(A)-1/q=(r-1)/(q*r).
+  Thus the local difference in the two Euler factors is exactly
+    w_q*(r-1)/(q*r)
+  on every noncollision coordinate.
+
+  USE:
+    D117 converts the all-moduli aggregate zero-resonance sum into
+    an Euler-product comparison whenever the absolute divisor weights
+    induced by the Selberg coefficients are multiplicative.
+    It avoids a separate sum over each l and each Fourier frequency.
+
+  LIMITATION / COMPATIBILITY:
+    D113's actual coefficient on l is
+      α_l=Σ_{d,e:lcm(d,e)=l} λ_d λ_e.
+    For the truncated D112 optimizer, α_l need not be multiplicative.
+    Therefore D117 applies directly only after proving a multiplicative
+    majorant W(l)≥|α_l| on the exact truncated support, or after
+    choosing a full Boolean support where the optimizer is explicitly
+    multiplicative. The cost of such a majorant must be included in
+    the final D95 error budget; no free factorization is assumed.
+    D117 only controls exact zero modes, not the nonzero prime sums.
+
+  CLASSIFICATION:
+    D117: AX exact finite identity.
+    Multiplicative majorant for the actual truncated optimal weights:
+      WX subproblem of D95/D100.
+    Uniform nonzero prime-character sum: WX subproblem of D95/D100.
+
+  Lean source delta: +0. No Lean compilation or kernel check.
+  No worker request submitted.
+  Signal !!: exact weighted Euler-factor reduction on paper.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
