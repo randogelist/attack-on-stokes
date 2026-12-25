@@ -696,3 +696,25 @@ Source commits:
   readback module blob: f4ff5b80d5008fdda2a9dfa337d85c5ea62d5232
 
 Remaining WX endpoints: 1
+
+
+## 18. Native Leaner-03 work-check submission — real-pairing module
+
+A fresh immutable request was published to private `randogelist/test/main`:
+  request: requests/pap687-frozen-erdos-min-realpairing-e03-20261225-02.json
+  scheduler publication commit: 2aa49e699cdc34f7bc61e198f8ca0b0a8fa4cfea
+
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: 741160d2a4b43cd1c4cca24906b1c6bf88294a81
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs.Spine.FrozenErdosMinRealPairing:leanArts
+  worker: leaner-e-03
+
+The request is immutable and distinct from the earlier adjoint-module
+request. Publication acknowledgement establishes SUBMITTED only.
+No CI polling was performed. QUEUED/RUNNING/FINISHED remain UNKNOWN
+until a matching authorized native observation is supplied. This work
+check covers the real-pairing module and imported dependency chain; it
+does not prove the strict adjoint-energy estimate or FROZEN_ERDOS_MIN.
+No compiler pass, kernel verification, or evidence promotion is claimed.
