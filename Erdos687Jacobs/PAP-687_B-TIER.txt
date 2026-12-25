@@ -5739,3 +5739,123 @@ Next reduction:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 175. D268 — Nonprincipal additive Gram = qI−J
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NonprincipalAdditiveGram.lean
+Source blob:
+  a84d3973a377e4a2e8ce812a4b098a399656e610
+Static source length: 61 lines.
+
+For a finite complete additive-character system, removing the
+distinguished constant-one character gives exactly
+  q·1_(x=y)−1.
+This is the qI−J local Gram from D184. Complete orthogonality and
+the principal-character normalization are explicit structure
+fields; the module does not claim their native ZMod instantiation.
+
+## 176. D269 — Fiber Gram quadratic receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/FiberEnergyGram.lean
+Source blob:
+  cfe97d98bf2bd32085e91b03ba91e75c03e78647
+Static source length: 38 lines.
+
+Connects the collision energy to the squared L2 norm of the
+residue-fiber coefficient vector, provided the exact finite
+partition certificate D256 is supplied. This is the coefficient
+aggregation form of D253.
+
+## 177. D270 — CRT separated energy factorization
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTSeparatedEnergy.lean
+Source blob:
+  4bbdd9bac995aea4372143bde8e4eff9237172ec
+Static source length: 37 lines.
+
+Restates the tensor Gram identity as a product of local quadratic
+energies for separated coefficient vectors. It applies to pure
+tensor packets; general PAP coefficient vectors still need a
+controlled tensor decomposition or global operator bound.
+
+## 178. D271 — Actual restricted Ramanujan Gram split
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RestrictedRamanujanGram.lean
+Source blob:
+  b64fc8e98985d86f484e834a37d122bb955e74fd
+Static source length: 54 lines.
+
+Defines the actual finite rough-population Gram, the full-box
+main Gram scaled by population size N, and the exact discrepancy
+  E_d^S = K_d^S − N K_d.
+The identity K_d^S = N K_d + E_d^S is exact. The entrywise
+uniform discrepancy bound remains the analytic obligation.
+
+## 179. D272 — Restricted Gram quadratic split
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RestrictedGramQuadratic.lean
+Source blob:
+  e900c236df1660675f389603b0a0fa63b31511bc
+Static source length: 55 lines.
+
+Carries D271's exact decomposition to the coefficient quadratic
+form:
+  v* K_d^S v = N(v* K_d v) + v* E_d^S v.
+No operator estimate for E_d^S is claimed. This is the precise
+downstream interface to D177's adjoint norm.
+
+## 180. CORRECTION — Prefer the direct Ramanujan route over custom character wrappers
+
+D180-D185 already give the exact adjoint/Ramanujan normal form:
+- D180: centered prime incidence is c_p(n−b)/p;
+- D181: semiprime Ramanujan divisor expansion;
+- D184: local full-residue Gram qI−J and its mean-zero eigenvalue;
+- D185: actual rough-set Gram = full-box tensor main + CRT discrepancy.
+
+Therefore the custom multiplicative-character packet chain
+D192-D255 is not needed for the first adjoint reduction. It may
+remain a secondary analytic tool for estimating the discrepancy,
+but should not sit on the critical spine. The simpler route is:
+  D180-D181 exact Ramanujan identities
+  → D184 tensor full-box Gram
+  → D185/D271 restricted Gram discrepancy
+  → D272 quadratic form
+  → prove ||E_d^S||_op below the D177 strict margin.
+
+This is a CORRECTION: it reduces dependencies without changing
+the target, assumptions, or evidence status. It also avoids
+unnecessary injectivity/fiber-Parseval obligations on the critical
+path. The active WX should be stated as the restricted rough-number
+CRT Gram discrepancy operator norm, uniformly over adversarial
+centers and signed sparse selectors.
+
+## 181. Updated prelean inventory
+
+New modules:
+- NonprincipalAdditiveGram.lean: 61 lines.
+- FiberEnergyGram.lean: 38 lines.
+- CRTSeparatedEnergy.lean: 37 lines.
+- RestrictedRamanujanGram.lean: 54 lines.
+- RestrictedGramQuadratic.lean: 55 lines.
+
+Batch candidate Lean delta: +245 lines.
+Cumulative candidate Lean delta: +3,362 lines across 64
+isolated modules.
+Verified Lean delta: +0.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+
+Critical-path recommendation:
+Prelean D271-D272 and the D177 sparse-adjoint receiver first.
+Keep D192-D255 as optional donor machinery, not mandatory imports.
+The sole WX is now the uniform operator bound for the rough-number
+CRT Gram discrepancy E_d^S relative to the explicit D184 tensor
+main Gram, with the D177 threshold normalization
+  ||T* g||₂ < (1−H)√N.
