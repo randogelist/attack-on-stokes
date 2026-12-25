@@ -419,3 +419,22 @@ summation remain WX.
 
 No precompile was executed. No cache artifact exists. No ! or !!.
 D82/D90 remains the sole active arithmetic WX.
+
+
+## 20. D101 exact native test fixture
+
+The FrontierPrime.SW.SplitWeights donor is now confirmed as an exact
+specialization of the D94 local-density Gram kernel:
+  g_q=1/(q-1), h_q=g_q(1-g_q).
+The local identity (q-2)g_q^2=h_q makes split_gram_union exactly the
+tensor-product diagonalization used in D94. This is stronger than a
+structural analogy and provides a native test fixture for a generic
+local-density theorem with g_q=nu_q(A)/q.
+
+Precompile batches:
+  A: isolated AttackOnCollatz.SieveCRT cache workspace (only prepared).
+  B: existing FRONTIER_PRIME package's SplitWeights.Inversion/Gram
+     on its own Leaner cache (identified, not isolated).
+  C: RR/M40 deferred.
+No native worker build or cache receipt. No ! or !!.
+No Lean source lines added this round: +0 Lean lines.
