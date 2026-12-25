@@ -5612,3 +5612,130 @@ Next reduction:
 Active primitive WX remains one: prove the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 168. D262 — Principal/mean-zero mode split
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrincipalModeSplit.lean
+Source blob:
+  5fce79f5a775b228bbe2fe64eb018fc2bcb1ab52
+Static source length: 43 lines.
+
+Defines the constant mode and mean-zero projection. The local
+qI−J kernel annihilates the constant vector only when the scalar
+q equals the cardinality of the local residue index set; this
+normalization is now an explicit theorem hypothesis. The
+mean-zero projection sum also retains the nonzero-cardinality
+condition.
+
+## 169. D263 — Collision Parseval energy receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/FiberParsevalBudget.lean
+Source blob:
+  4a2a6de14c8c2aa0ee1fe6c409792dce282fdc82
+Static source length: 45 lines.
+
+Connects D254's collision-aware native Parseval identity to the
+real collision-fiber energy. It exposes nonnegativity once the
+fiber/collision energy is nonnegative. It does not replace the
+D256 finite partition identity.
+
+## 170. D264 — CRT local budget product
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTLocalBudgetProduct.lean
+Source blob:
+  8c7a058abe9a1fa0561e1d1a3142dbfaa81e7dd9
+Static source length: 30 lines.
+
+For nonnegative local factors bounded by coordinate budgets,
+the product of the factors is bounded by the product budget.
+This is the elementary quantitative receiver for a proved CRT
+tensor factorization.
+
+## 171. D265 — Principal plus mean-zero reconstruction
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrincipalModeDecomposition.lean
+Source blob:
+  d9a09f335f6dda9c56b18ebceeac0bd6aaf126e5
+Static source length: 35 lines.
+
+Defines the constant-mode vector and the exact reconstruction
+v = v_const + v_mean-zero. The total-sum normalization retains
+an explicit nonzero-cardinality hypothesis.
+
+## 172. D266 — Finite-rank tail Hilbert-Schmidt budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RankTailBudget.lean
+Source blob:
+  b9ccb9f7980a0401bc85c2f8b767d36642553a39
+Static source length: 48 lines.
+
+A uniform pointwise truncation error ε yields the finite
+Hilbert-Schmidt energy bound
+  Σ_{a,b}|E(a,b)|² ≤ |A||B| ε².
+This is an elementary finite-dimensional estimate; the actual
+PAP endpoint kernel still needs a useful uniform ε or a stronger
+nonuniform L2 approximation.
+
+## 173. D267 — Depth-to-final-margin bridge
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/DepthMarginBridge.lean
+Source blob:
+  2f72d6315d8cba1d9e3276013a6679cbbee7e3a3
+Static source length: 31 lines.
+
+Connects the explicit depthwise packet budget to the final
+strict-margin receiver. All finite-rank, residual and depth
+contributions remain quantitative inputs.
+
+## 174. Four-round prelean inventory
+
+New modules:
+- PrincipalModeSplit.lean: 43 lines.
+- FiberParsevalBudget.lean: 45 lines.
+- CRTLocalBudgetProduct.lean: 30 lines.
+- PrincipalModeDecomposition.lean: 35 lines.
+- RankTailBudget.lean: 48 lines.
+- DepthMarginBridge.lean: 31 lines.
+
+Batch candidate Lean delta: +232 lines.
+Cumulative candidate Lean delta: +3,117 lines across 59
+isolated modules.
+Verified Lean delta: +0.
+
+Additional source discovery:
+  Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+provides AddChar.wInner_cWeight_eq_boole for finite abelian
+groups and is a native donor for D257. The next adapter should
+instantiate this theorem for ZMod q rather than retain an
+abstract additive Parseval field.
+
+Static correction:
+- D262 now requires q=card(local residue set) before asserting
+  that qI−J annihilates constants.
+- D265 retains the nonzero-cardinality condition for normalized
+  constant projection.
+- D257 keeps additive Parseval as explicit structure data;
+  no placeholder proof remains.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+
+Next reduction:
+1. Instantiate D257 from AddChar orthogonality on ZMod q.
+2. Identify the nonprincipal additive character Gram with qI−J.
+3. Prove D256's fiber identity and connect it to D263.
+4. Tensorize local mean-zero factors under the actual CRT map.
+5. Apply D266 to the D248 rank truncation, or derive a sharper
+   Hilbert-Schmidt estimate.
+6. Feed the depthwise estimate into D267/D219.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
