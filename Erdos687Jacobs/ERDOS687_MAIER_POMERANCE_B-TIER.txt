@@ -2947,3 +2947,104 @@ TWENTY-SECOND CROSS-INFERENCE PASS: EXACT PARSEVAL VARIANCE FOR ARBITRARY RESIDU
     formulation, not a second primitive WX.
     No active WX has been closed.
     Remaining WX endpoints: 1.
+
+
+TWENTY-THIRD CROSS-INFERENCE PASS: THE LOG 2 UNION-BUDGET REDUCTION
+
+  CORRECTION / ROUTE SIMPLIFICATION
+    For the R2 split, let y=floor(x log^(2+epsilon)x)+1 and
+      z=floor(sqrt(y)).
+    Let S_z be the survivors after all arbitrary forbidden classes
+    modulo primes q<=z. Let P={p prime:z<p<=x}.
+    The reciprocal-prime mass satisfies
+      sum_{z<p<=x}1/p
+        = log log x - log log z + o(1)
+        -> log 2,
+    since log z=(1/2)log x + O(loglog x).
+    Thus the total expected one-class removal over all remaining primes
+    is only (log 2+o(1))*|S_z|, strictly below |S_z|.
+    The unused fraction is asymptotically 1-log 2 > 0.
+    This is a more direct budget than the full D16 weighted recurrence
+    for the final large-prime stage.
+
+  D81 — ERDOS687_LARGE_PRIME_UNION_BUDGET
+    For each p in P let
+      H_p={n in S_z : n=a_p mod p}.
+    If one can prove the aggregate occupancy estimate
+      sum_{p in P}|H_p|
+        <= |S_z| sum_{p in P}1/p + E_z,
+    with
+      E_z < (1 - sum_{p in P}1/p)|S_z|,
+    then
+      |union_{p in P}H_p| <= sum_p|H_p| < |S_z|,
+    so at least one survivor avoids every remaining prime class.
+    This is a direct union-bound certificate; no pair moments or
+    Bonferroni truncation are needed once the aggregate first-moment
+    estimate is available.
+    Since sum_{p in P}1/p -> log 2, it suffices eventually to prove
+      E_z <= c_0 |S_z|
+    for any fixed c_0<1-log 2.
+    Classification: AX, exact combinatorial implication + classical
+    Mertens asymptotic. The aggregate occupancy estimate itself is WX.
+
+  D82 — ERDOS687_AGGREGATE_RESIDUE_HIT_ERROR
+    The only required arithmetic provider for D81 is now
+      sum_{z<p<=x}
+        ( |S_z intersect {n=a_p mod p}| - |S_z|/p )
+        <= c_0 |S_z|,
+    uniformly over all independent residue labels a_p, for some
+      c_0 < 1-log 2.
+    A one-sided upper bound suffices; no absolute discrepancy and no
+    per-prime estimate are required.
+    This is strictly weaker than proving
+      |H_p|<=|S_z|/p+e_p for each p with an individually summable
+    absolute error, because cancellation/averaging across p is allowed
+    only in the actual one-sided total. However, the labels are
+    adversarial, so a proof cannot assume random phases.
+    Status: WX, preferred analytic receiver for D12's large-prime stage.
+
+  D83 — ERDOS687_CRT_PAIR_CAPACITY_FOR_LARGE_PRIMES
+    For distinct p,q>z with pq>y, and fixed residues a_p,a_q,
+    the simultaneous congruences
+      n=a_p mod p, n=a_q mod q
+    form one CRT class modulo pq. Since pq>y, an interval [1,y]
+    contains at most one such n. Hence
+      |H_p intersect H_q|<=1.
+    This is exact, uniform in labels. For k distinct primes p_i>z,
+    the intersection is one class modulo product p_i, and is empty
+    or has at most one representative in [1,y] whenever product p_i>y.
+    Classification: AX.
+
+  SCALE / CONSEQUENCE
+    D83 gives strong control of pair and higher intersections, but D81
+    needs an upper bound on the union. Pairwise intersection upper
+    bounds do not upper-bound the union below the first moment; they
+    can only improve a lower Bonferroni estimate. The simple sufficient
+    route is therefore D82, an aggregate first-moment upper estimate.
+    D83 may help construct a lower-bound sieve for the complement, but
+    is not a substitute for D82 without a correctly signed truncation.
+    Do not claim that log 2 alone closes the cover problem.
+
+  INITIAL SURVIVOR INPUT
+    The cited arbitrary-residue survivor theorem at z~sqrt(y) gives
+      |S_z| >= c y loglog y/(log y)^2
+    (subject to its exact theorem hypotheses and cutoff convention).
+    With y=x log^(2+epsilon)x this is
+      |S_z| >= c' x log^epsilon x loglog x.
+    Since |P|<=pi(x)<<x/log x, this also proves the R2 singleton budget
+    with a large margin, conditional on that cited survivor theorem.
+    But it does not prove D82's aggregate occupancy error.
+
+  UPDATED RESEARCH PRIORITY
+    Replace the generic D12 per-stage formulation at the terminal large
+    prime block by D82:
+      aggregate one-sided residue-hit error < (1-log 2)|S_z|.
+    Try to prove D82 by:
+      (i) average CRT inclusion-exclusion over p with the a_p retained;
+      (ii) weighted divisor expansion with reciprocal-prime sum;
+      (iii) a complement lower-bound sieve using D83 and correct
+           Bonferroni signs.
+    D81 is AX. D83 is AX. D82 is the sole preferred WX provider.
+    Earlier D12 remains the single primitive WX endpoint; D82 is its
+    sharper final-stage receiver, not an additional obligation.
+    Remaining WX endpoints: 1.
