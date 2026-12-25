@@ -8135,3 +8135,163 @@ survivors are selected by a common adversarial residue system.
 The exact missing analytic estimate is now sharply specified.
 The active primitive WX remains one: establish the required
 uniform averaged factorial-moment bound, equivalently HM/PAP-687.
+
+
+
+## 271. D344 — Rough-base correlation identity for factorial occupancy
+
+Fix p>z, an interval I of B consecutive integers, and
+S_I={t∈I:gcd(t,Q)=1}, Q=P(z). Let J_p be the interval of
+integer h for which t_0+ph∈I. For the j-th factorial occupancy
+moment
+  T_j(p)=Σ_{b mod p}(M_b)_j,
+each ordered distinct j-tuple in one residue class modulo p
+has a unique representation
+  t_i=t_0+p h_i, 1≤i≤j,
+with h_1=0 and h_2,…,h_j distinct nonzero integers in the
+appropriate translated interval.
+
+Consequently T_j(p) is exactly the sum over such offset
+tuples H=(0,h_2,…,h_j) and admissible base points t_0 of
+  ∏_{i=1}^j 1_{gcd(t_0+p h_i,Q)=1}.
+
+For each q≤z, since p is invertible modulo q, the forbidden
+residue classes for t_0 are
+  t_0 ≡ −p h_i (mod q), 1≤i≤j.
+Their number is
+  ν_q(H)=|{h_1,…,h_j} mod q|.
+The exact local density is
+  α_q(H)=1−ν_q(H)/q.
+
+Thus the formal singular-series factor relative to j
+independent roughness densities is
+  S_z(H)=∏_{q≤z}
+       [1−ν_q(H)/q]/(1−1/q)^j.
+If ν_q(H)=q for some q≤z, the local factor is zero and
+there are no admissible base points.
+
+This is an exact CRT local-density calculation. It preserves
+the common base point and the actual offset tuple. No
+independence approximation or finite-box asymptotic is asserted.
+
+
+## 272. D345 — Large-prime part of the offset singular series
+
+For q>2j, put c_q(H)=j−ν_q(H). Since h_1=0, c_q is the
+number of reductions in the number of distinct residue classes.
+The normalized local factor is
+  F_q(H)=[1−ν_q(H)/q]/(1−1/q)^j
+        =[1−1/q+c_q(H)/q]/(1−1/q)^j.
+
+For q>2j, elementary logarithmic inequalities give
+  log F_q(H) ≤ C c_q(H)/q
+whenever F_q(H)≥1, with an absolute C. If F_q(H)<1 it can
+be discarded in an upper bound. Also
+  c_q(H) ≤ #{i<j : q | h_i−h_j},
+because each residue-class reduction requires at least one
+pair collision.
+
+For offsets in an interval of length L, all nonzero differences
+have absolute value <L, so only q<L contribute. For uniformly
+sampled distinct offsets, a fixed pair satisfies
+  P(q | h_i−h_j) ≤ 1/q + 1/L
+(up to the harmless without-replacement factor when L≥2j).
+
+Therefore the first-moment collision energy obeys
+  E Σ_{2j<q≤L} c_q(H)/q
+    ≪ j² Σ_{q>2j} (1/q² + 1/(Lq))
+    ≪ j + (j² log L)/L.
+
+At the PAP scale L≈B/p≈log²x(loglog x)^A for p≈x
+and j≈log x/loglog x, this first moment is O(j).
+
+This is only a first-moment estimate. To bound E S_z(H)
+one needs an exponential moment, not merely E log S_z(H).
+The D308 forest expansion is the candidate route: expand
+exp(CΣ c_q/q), group prime-labelled collision edges into
+forests, and use the exact interval congruence probability
+  P(d_e | h_i−h_j for all forest edges)
+    ≤∏_e(1/d_e+1/L).
+The resulting weighted forest sum has not yet been bounded
+uniformly by exp(O(j)).
+
+
+## 273. D346 — Conditional rough-base sieve transfer lemma
+
+The exact D344 identity suggests the following sufficient
+analytic lemma.
+
+For every j≤c log x/loglog x, every p∈(z,x], every
+translated interval I of length B, and the associated offset
+interval J_p of length L≈B/p, prove
+  Σ_{H∈J_p^{j−1}, distinct}
+    #{t_0 : t_0+p h_i∈I and
+             gcd(t_0+p h_i,Q)=1 for all i}
+  ≤ B V(z)^j (C L)^{j−1}
+       × [the required factorial normalization],
+where V(z)=∏_{q≤z}(1−1/q).
+
+More usefully, after dividing by the number of admissible
+offset tuples, the average base-point count should be bounded
+by
+  B V(z)^j exp(O(j))
+with a uniform constant, after accounting for the exact
+singular series S_z(H) and the finite-interval sieve remainder.
+
+D345 supplies a plausible exp(O(j)) average for the large-q
+part of S_z(H), conditional on the corresponding exponential
+forest-moment bound. The small primes q≤2j must be treated
+together with admissibility; their pointwise product bound
+alone costs exp(O(j loglog j)) and is not sufficient.
+
+The other missing component is a growing-dimension upper-bound
+sieve for the base point t_0, with a remainder uniform in H,
+p, and the interval translation. Since Q=P(z) is much larger
+than B, the raw CRT density cannot be substituted for the
+finite interval count.
+
+D346 is a sufficient lemma interface, not a proved theorem.
+It identifies two sub-estimates within the same active WX:
+  (i) an exp(O(j)) averaged full singular-series bound;
+  (ii) a growing-dimension finite-interval sieve remainder
+       that preserves this average.
+
+
+## 274. D347 — Parameter compatibility for the offset average
+
+Fix θ=2/5, z=x^{2/5}, B≈x(log x)^2(loglog x)^A,
+and p∈[x/2,x]. Then the offset interval length satisfies
+  L≈B/p≈(log x)^2(loglog x)^A.
+
+Choose j≈c log x/loglog x. Then
+  L/j² ≈ (loglog x)^{A+2}/c² →∞.
+
+Thus the short offset interval is nevertheless long enough
+to sample j-tuples with a substantial without-replacement
+margin. This is precisely the range in which the forest
+probability 1/d+1/L can be useful.
+
+For lower dyadic blocks p≈P, the offset length is B/P,
+which is larger. Hence the top block is the worst case for
+the finite-interval correction j² log L/L.
+
+This verifies parameter compatibility for the proposed
+averaging method, but does not prove the exponential forest
+sum or the growing-dimensional sieve remainder.
+
+
+## 275. Updated critical chain
+
+D340 factorial moments
+  → D344 exact rough-base/offset correlation
+  → D345 large-prime singular-series energy
+  → D308 forest exponential moment
+  → D346 growing-dimension base-point sieve transfer
+  → D145 high-moment estimate HM
+  → D141 maximal discrepancy
+  → PAP-687.
+
+The small-prime singular-series factors q≤2j and the
+finite-interval sieve remainder are explicitly retained as
+unclosed parts of D346. No theorem is silently imported from
+D125. The active primitive WX remains one: prove HM/PAP-687.
