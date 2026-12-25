@@ -41,6 +41,22 @@ theorem nativeDirichlet_orthogonality
     DirichletCharacter.sum_char_inv_mul_char_eq
       (R := ℂ) (n := d) (a := (u : ZMod d))
       (ha := u.isUnit) (b := (v : ZMod d))
-  simpa only [nativeDirichletEval, hstar, Units.ext_iff] using h
+  have hrewrite :
+      (∑ χ : DirichletCharacter ℂ d,
+        star (nativeDirichletEval d χ u) *
+          nativeDirichletEval d χ v) =
+      ∑ χ : DirichletCharacter ℂ d,
+        χ ((u : ZMod d)⁻¹) * χ (v : ZMod d) := by
+    refine Finset.sum_congr rfl fun χ hχ => ?_
+    rw [hstar χ u]
+    rfl
+  rw [hrewrite]
+  have hunit : ((u : ZMod d) = (v : ZMod d)) ↔ u = v := by
+    constructor
+    · intro huv
+      exact Units.ext huv
+    · intro huv
+      simpa [huv]
+  simpa only [hunit] using h
 
 end Erdos687Jacobs.Spine.PAP687
