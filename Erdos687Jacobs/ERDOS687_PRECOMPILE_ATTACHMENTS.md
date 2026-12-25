@@ -1212,3 +1212,78 @@ Lean delta for this correction:
   Package root import: +0 this round.
   Net Lean source delta: +10 lines.
   Sorry count: remains exactly 1.
+
+
+## 46. D108–D109 — collision-pair strengthening and truncated normalizer comparison
+
+Let r=|A|, nu_q=|A mod q|, c_q=r-nu_q, and let
+  P_q(A)=#{unordered pairs {k,k'}⊆A : k≠k', k≡k' mod q}.
+If the q-residue fibers have sizes n_1,...,n_nu, then
+  P_q=(sum_j n_j^2-r)/2.
+By Cauchy, sum n_j^2 >= r^2/nu_q, hence
+  P_q >= r(r-nu_q)/(2nu_q)=r*c_q/(2nu_q).
+Thus
+  c_q/nu_q <= 2P_q/r.
+Summing with log q and using that each pair difference has total
+prime-divisor logarithm at most log|k-k'|<=log L gives the stronger
+weighted estimate
+  sum_{q<=L prime} (c_q/nu_q) log q
+    <= (2/r) sum_q P_q log q
+    <= (r-1) log L.
+This improves the previous c_q-only bound by a factor of order r.
+
+For q>r define the universal r-profile
+  t_q^0=r/(q-r)
+and the actual local Selberg factor
+  t_q=nu_q/(q-nu_q).
+Their ratio is exactly
+  t_q/t_q^0
+    = (nu_q/r)*(q-r)/(q-nu_q)
+    = 1 / [(1+c_q/nu_q)*(1+c_q/(q-r))].
+Therefore
+  log(t_q^0/t_q)
+    = log(1+c_q/nu_q)+log(1+c_q/(q-r))
+    <= c_q/nu_q+c_q/(q-r).
+
+For q>2r, nu_q<=r implies c_q/(q-r)<=c_q/r<=c_q/nu_q, so
+  sum_{2r<q<=L} log(t_q^0/t_q)
+    <= 2 sum_{q>2r} c_q/nu_q
+    <= 2(r-1)log L/log(2r).
+
+For r<q<=2r, use the crude uniform bound
+  log(t_q^0/t_q)
+    <= log r + log(2r/(q-r))
+    <= 2 log(2r),
+and there are at most r integers in this range. Hence the total loss
+there is at most 2r log(2r).
+
+Define the universal truncated normalizer on the large-prime-only
+support by
+  G_r^>(D)=sum_{d∈D, all prime factors q of d satisfy q>r}
+             product_{q|d} r/(q-r).
+For any finite downward-closed squarefree support D and actual
+normalizer
+  G_A(D)=sum_{d∈D} product_{q|d} nu_q/(q-nu_q),
+the termwise comparison gives
+  G_A(D) >= exp(-E(r,L))*G_r^>(D),
+where
+  E(r,L)=2r log(2r)+2(r-1)log L/log(2r),
+provided L>=diam(A), and empty/degenerate local fibers are split off.
+Reason: every q>r local ratio is <=1; the product of all such ratios
+is at least exp(-E), and D's downward closure ensures the large-prime
+only support is contained in D. Terms containing small primes q<=r
+are nonnegative and may be discarded.
+
+This is a nontrivial lower bound for the actual truncated Selberg
+normalizer, not merely the full Boolean product. It isolates the
+collision penalty and may be inserted into the D95 main-term side.
+
+Caution: this only controls the optimized main quadratic form 1/G_A.
+It does not bound the weighted row discrepancy E_A(w*) or D100's
+prime-remainder averaging. It therefore does not close D82/D90.
+
+Classification: D108 pair-collision inequality AX; D109 truncated
+normalizer comparison AX on paper, subject to the stated finite-support
+and nondegeneracy hypotheses.
+
+No Lean source or Lake changes. No compilation or worker-state action.
