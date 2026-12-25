@@ -312,3 +312,35 @@ This is generic for a field K; specialize K=ZMod q.
 This only constructs the local quadratic trace unit. It does NOT yet
 prove the Frobenius dichotomy or order bound q−χ. Those are E21/E22.
 Source candidate only; no native compilation or axiom audit.
+
+
+## E21–E24 — Finite-field Frobenius/order donor refinement
+
+Exact native source inspected:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/FieldTheory/Finite/Basic.lean
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/GroupTheory/OrderOfElement.lean
+
+Relevant declarations and types:
+  FiniteField.frobeniusAlgHom :
+    R →ₐ[K] R
+  FiniteField.coe_frobeniusAlgHom :
+    ⇑(frobeniusAlgHom K R) = (· ^ Fintype.card K)
+  FiniteField.frobeniusAlgEquivOfAlgebraic :
+    Gal(L/K)
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic :
+    orderOf (frobeniusAlgEquivOfAlgebraic K L) = Module.finrank K L
+  orderOf_dvd_iff_pow_eq_one :
+    orderOf x ∣ n ↔ x^n=1
+
+For K=ZMod q, the intended route is:
+1. Work in the finite simple extension K⟮t⟯, not the full infinite algebraic closure.
+2. Prove [K⟮t⟯:K] is 1 or 2 from X²-cX+1.
+3. Use the Frobenius algebra automorphism and its order (= extension degree).
+4. Degree 1 gives t^q=t and t^(q-1)=1.
+5. Degree 2 gives the nontrivial conjugate t^q=t⁻¹ and t^(q+1)=1.
+6. Identify degree 1 versus 2 with the quadratic character of D=c²-4.
+7. Convert t^(q±1)=1 to orderOf t ∣ q±1.
+
+This route avoids trying to treat the whole algebraic closure as a finite
+field. The full algebraic closure is infinite, so applying a finite-field
+cardinality theorem directly to it would be invalid.
