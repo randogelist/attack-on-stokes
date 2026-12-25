@@ -929,3 +929,40 @@ prime-local statement; it does not prove q^e divisibility or global
 composite exclusion. Endpoint prebuild updated at commit:
   4256c64b54e81335e987c653652951787a4a790a
 No native compilation or axiom audit was performed.
+
+
+31. DONOR-ONLY NATIVE PRECOMPILE SURFACE (2026-12-25)
+Created:
+  Irrationality-operator/NativeImports/MO428490.lean
+  Irrationality-operator/MO428490_NATIVE_PRECOMPILE.md
+Registered opt-in target in:
+  Irrationality-operator/lakefile.toml
+Exact source commit containing the module and target registration:
+  77f584b93369fa606eb83c2adc2fb6d337da718d
+Package:
+  Irrationality-operator
+Toolchain:
+  Lean 4.33.0
+Named Lake target:
+  +NativeImports.MO428490:leanArts
+Authorized worker assignment:
+  leaner-e-04
+
+This import-only module attaches the native Chebyshev C/S recurrence,
+composition, trace-product identities; Lucas–Lehmer and Lucas-primality
+theorems; finite-field Frobenius maps; multiplicative-order divisibility;
+Legendre-symbol square criteria; and simple-extension degree interfaces.
+It contains only imports and #check commands. It imports no MO-428490
+candidate proof module and cannot close any target endpoint.
+
+Classification:
+  PRECOMPILE_ONLY
+  no theorem submission
+  no E endpoint promotion
+  no WX reduction
+The source request is intended to build the named module and retain
+compatible compiled imports on the native E cache. A precompile request
+acknowledgement is not a native build result; only request-bound exit 0
+plus diagnostics/cache evidence can establish the precompile work pass.
+No CI polling is permitted. Until an actual worker result is observed,
+native build and cache receipt remain UNKNOWN.
