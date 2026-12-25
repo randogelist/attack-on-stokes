@@ -1,7 +1,7 @@
 # Erdős 687 square-sieve precompile harness
 
 Purpose: compile the existing project-native module
-`AttackOnCollatz.FiniteSquareSieve` and its transitive Lean imports on the
+`AttackOnCollatz.SieveCRT` and its transitive Lean imports on the
 authorized native Leaner-01 worker, without importing the full AttackOnCollatz
 package into the Erdős target.
 
@@ -10,9 +10,10 @@ This is a cache-producer workspace only. It does not change
 
 ## Minimal source closure
 
-`FiniteSquareSieve` imports `FiniteReindex`, which imports `Inputs`, which
-imports `Definitions`, which imports Mathlib. Lake's root selection should
-build this root and its actual import closure only.
+`SieveCRT` imports `SieveEnergy`, which imports `FiniteSquareSieve`; that
+imports `FiniteReindex`, then `Inputs`, then `Definitions`, then Mathlib.
+Lake's explicit root selection builds this chain and its actual import
+closure only.
 
 ## Dependency identity
 
@@ -24,9 +25,10 @@ identity has been reconciled.
 
 ## Execution
 
-No local Lean/Lake/kernel execution is permitted. No CI request is submitted
-until an authorized, independently verified native E worker route exists.
-The current workflows-paradise v3.0.0 provider describes the runtime as
-unimplemented/unverified and requires separate Lean execution authorization.
+No local Lean/Lake/kernel execution is permitted. The consumer's pinned
+CI_WORKFLOW authorizes immutable five-field requests through the private
+randogelist/test scheduler to the assigned native E worker. This is a
+native work-check/precompile only, not the unimplemented production API,
+final certification, or proof admission. The user has assigned Leaner-01.
 
 Expected eventual build target: `+Erdos687SquareSieveCache:leanArts`.
