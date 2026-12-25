@@ -35,7 +35,9 @@ theorem mo_translate_error_tendsto {p : ℝ≥0∞}
       eLpNorm (fun x => g (x+a)-g x) p volume) (𝓝 0) (𝓝 0) := by
     exact ht.congr' (Eventually.of_forall he)
   have hneg : Tendsto (fun t : Euc d => -t) (𝓝 0) (𝓝 0) := by
-    simpa using continuous_neg.continuousAt (x := (0 : Euc d))
+    have h : Tendsto (fun t : Euc d => -t) (𝓝 (0 : Euc d))
+        (𝓝 (-(0 : Euc d))) := continuous_neg.continuousAt
+    simpa only [neg_zero] using h
   simpa only [Function.comp_def,sub_eq_add_neg] using hplus.comp hneg
 
 theorem mo_probability_translation_error_tendsto
