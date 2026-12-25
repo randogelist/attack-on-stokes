@@ -107,9 +107,10 @@ theorem cutoffProduct_integrand_support
   · intro x hx
     by_contra hxχ
     change g x * (χ x * φ x) ≠ 0 at hx
-    have hgerm : χ =ᶠ[𝓝 x] 0 :=
-      notMem_tsupport_iff_eventuallyEq.mp hxχ
-    have hzero : χ x = 0 := hgerm.self_of_nhds
+    have hnot : x ∉ Function.support χ :=
+      fun hs => hxχ (subset_tsupport χ hs)
+    have hzero : χ x = 0 := by
+      simpa [Function.support] using hnot
     simp [hzero] at hx
 
 end OMA.S_mo_152672.Spine
