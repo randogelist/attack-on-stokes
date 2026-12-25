@@ -150,3 +150,23 @@ Worker/target: Leaner-07 / `+Mo152672:leanArts`.
 No CI status was polled after publication, per the no-polling constraint.
 Compilation state for r13 is therefore UNKNOWN until a separately supplied
 result is available.
+
+
+## Latest CI repair note
+
+The last available native diagnostics (r10) identified the B2bA list-sum
+calc and S04j restricted-measure proof. Source-only repairs have now been
+made to B2bA, S04j, B2bC (iterate orientation), and B2bD (native Hessian
+symmetry pattern). The current package root imports these modules.
+
+Latest source commits:
+- B2bA `a189f11531e0d8fa0c64905d554b11bd60f03136`
+- S04j `5fbb9583df0073dab67500fa68a9fe10a169facf`
+- B2bC `089b8db7f1acdf32bd8cf1d315d48577133924a5`
+- B2bD `22a6241cf185502850cdf3cfb2c190bbd2242ac1`
+
+No fresh compilation request has been sent. The available tool inventory
+does not expose the authenticated private compiler endpoint required by
+the compiler-route contract. Do not substitute GitHub Actions scheduling
+or local Lean execution. Compilation state for these latest edits is
+UNKNOWN; they are not PASS evidence.
