@@ -564,3 +564,19 @@ sacrifices summable and Gram inverse controlled.
 The far-frequency construction alone does not guarantee such
 energy gains. This is the precise frequency-selection problem.
 No final submission; no Lean compile in R7; +0 newly compiled lines.
+
+NATIVE DECLARATION & DONOR PREASSEMBLY
+Lean 4.33.0 RemoteEndpoint.lean native PASS 51733524924/job/159927906440,
+source 750a6747470459dcfa941efbccc944fb44fdc82f, +101 Lean lines.
+RemoteEndpoint and InfiniteOrthogonalityEndpoint are Prop declarations;
+spectralPair_orthogonalPair is an actual theorem. All three printed
+axiom lists: propext, Classical.choice, Quot.sound. No sorryAx.
+Preassembly source 2d776f0056d947c3623d0b1f771025a15227043c, +81 Lean lines.
+Request randogelist/test requests/nds-native-preassembly-e01-2d776f0.json.
+NativePreassembly imports exact finite DFT Gram, Royal Court countable
+fusion and branch limit, Frontdoor coding measure, Measureman antitone
+intersection and prefix tightness. New receiver NDS_fusion_admissible
+uses actual Lebesgue measure and a supplied uniform positive mass bound.
+No claim that zero-dimensional coding measure is positive Lebesgue mass.
+Preassembly native result pending. R7 small-deletion repair and L2
+completeness not claimed as native theorems.
