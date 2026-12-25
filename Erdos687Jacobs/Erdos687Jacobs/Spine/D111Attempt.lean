@@ -168,8 +168,8 @@ theorem d111_cross_prime_moment_expand
       intro A hA
       have hsub : d111SignedImage J f ⊆ A := (Finset.mem_filter.mp hA).2
       have hle := Finset.card_le_card hsub
-      have hAr : A.card = r := (Finset.mem_powersetCard.mp (Finset.mem_powersetCard.mp
-        (Finset.mem_filter.mp hA).1)).2
+      have hAr : A.card = r :=
+        (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hA).1).2
       exact hcard (hle.trans_eq hAr)
     simp [hfilter, P, g, hcard]
 
