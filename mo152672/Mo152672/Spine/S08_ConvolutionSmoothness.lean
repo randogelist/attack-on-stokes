@@ -11,6 +11,7 @@ setting used by the local Sobolev approximation construction.
 namespace OMA.S_mo_152672.Spine
 
 open MeasureTheory
+open ContinuousLinearMap
 open scoped Convolution
 
 variable {d : ℕ}
