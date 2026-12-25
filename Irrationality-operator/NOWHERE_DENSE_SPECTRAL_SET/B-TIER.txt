@@ -385,3 +385,92 @@ countable. In dimensions >=2 neither assertion is justified by
 analyticity of hat(1_A), and the mere nowhere density of the boundary
 does not make it null for a singular measure.
 No final submission; +0 newly compiled Lean lines.
+
+R6 — CONSTRUCTIVE PIVOT: POSITIVE-MASS FINITE FOURIER FRAMES
+Objective: construct an actual bounded nowhere-dense spectral set.
+Previous impossibility lemmas serve as design constraints, not target.
+No claim of a complete infinite spectrum in this round.
+
+C01 — NONCLOSED FAT-CANTOR MOTIF
+Fix d>=2 and let K=C^d for a symmetric positive-measure fat Cantor set
+C subset (0,1), compact nowhere dense with Lebesgue measure of each
+nonempty relatively open neighborhood positive. Then K has the same
+properties. Let (U_j) enumerate rational open balls meeting K.
+Choose compact E_j subset U_j intersect K of positive measure and
+measure <= 2^(-j-3)*|K| (j>=0), using nonatomicity and inner regularity.
+Let A=union_j E_j. Then A is Borel F_sigma, bounded nowhere dense,
+0<|A|<=|K|/4, support(volume.restrict A)=K and |K\A|>=3|K|/4.
+This is deliberately nonclosed even up to null sets. The ordinary
+dimension-zero Royal Court Cantor set cannot supply positive volume;
+use a fat Cantor construction and the countable prefix schedule instead.
+No claim that A itself is spectral.
+
+C02 — EXACT FINITE GRAM FAMILY ON A POSITIVE-MEASURE NOWHERE-DENSE SET
+For integer q>=2 let D_q={0,...,q-1}^d and
+ A_q = union_{a in D_q} (a+A)/q, K_q likewise from K.
+Because A subset (0,1)^d, these copies are disjoint.
+|A_q|=|A|=M; |K_q|=|K|; A_q has essential support K_q.
+Each A_q is bounded, measurable, nowhere dense, uncountable and
+of positive measure, and has nonzero essential closure defect.
+Exact scaling/translation identity, F_A=hat(1_A):
+ F_{A_q}(xi)=q^(-d) F_A(xi/q)
+              product_{j=1}^d sum_{a=0}^{q-1} exp(-2*pi*i*xi_j*a/q).
+For integer k not in q Z^d, the product vanishes. Hence for distinct
+lambda,mu in D_q the Gram entries are
+ <e_lambda,e_mu>_{L2(A_q)} = M * KroneckerDelta(lambda,mu).
+This constructs q^d exact orthogonal exponentials on an admissible
+positive-measure nowhere-dense set, for arbitrarily large q.
+A_q DEPENDS ON q; one may not pass to a common limit without a convergence
+argument. Orthogonality of finite D_q is not spectral completeness.
+Native attachment: FrontierWitness gram_grid and
+BugeaudDurand.PrimeDFT.BD_dft_column_gram; tensor product and
+continuous change-of-variables transfer required.
+This is a genuine constructive finite endpoint, not a counterexample
+to N12: the frequency grid size is finite and A_q changes at every q.
+
+C03 — CONSTRUCTIVE INFINITE CLOSURE CRITERION
+Fix a compact positive-measure nowhere-dense container K.
+Construct measurable A_n subset K, finite nested frequency sets L_n,
+and positive tail budgets eps_n with:
+ (a) |A_n| >= m0>0 and ||1_{A_n}-1_{A_{n+1}}||_1 <= eps_n;
+     sum eps_n finite, delta_n=sum_{j>=n}eps_j;
+     (1+#L_n) delta_n ->0.
+ (b) exact Gram orthogonality for L_n on A_n, or uniform errors
+     tending to zero for all previously fixed distinct frequencies.
+ (c) for enumerated rational frequencies xi_1,xi_2,..., all i<=n:
+     0 <= |A_n|^2 - sum_{lambda in L_n}|F_{A_n}(xi_i-lambda)|^2
+       <= eta_n, eta_n ->0 (when exact orthogonality holds).
+ (d) support can be fixed by ensuring positive lower mass in each
+     prescribed basis neighborhood eventually, and upper mass <=|K|/2.
+Proof: L1-Cauchy indicators converge to an indicator 1_A in L1,
+with A subset K a.e.; take its representative inside K. The positive
+lower mass survives. The Fourier transforms converge uniformly, with
+each |F_{A_n}-F_A|<=delta_n. Fixed-pair orthogonality passes to the limit.
+For any xi_i, uniform Fourier error bounds the difference of the
+finite sums by 2|K| #L_n delta_n; squared mass error <=2|K|delta_n.
+Hence the normalized projection residual tends to zero on all rational
+xi_i. Their exponential span is dense in L2(A): orthogonality to each
+implies the Fourier transform of the zero-extended, integrable function
+vanishes on dense rational frequencies, hence everywhere, hence f=0.
+Thus L=union_n L_n is a complete orthogonal exponential family for A,
+and A is an actual solution of the remote existential endpoint.
+These statements are paper-level reduction, not a constructed sequence.
+
+C04 — LOCAL FINITE STEP VIA VECTOR MEASURE
+For finite frequencies Xi, measurable E of positive mass, and
+0<c<1, Lyapunov convexity of nonatomic finite-dimensional vector measures
+gives measurable B subset E with
+ |B|=c|E|, F_B(xi)=c F_E(xi) for every xi in Xi.
+Use vector v=(1, Re e_{-xi}, Im e_{-xi}) and the segment joining
+0 and the full vector integral. This exact moment-splitting provider
+can preserve an existing finite Gram zero list while changing mass.
+It does NOT produce zeros at new differences or ensure completeness.
+Literature theorem is classical, not yet imported into native Lean.
+
+OPEN C05 — CONSTRUCTIVE FUSION STEP
+Given current A_n, L_n and the frozen tail budget, construct A_{n+1},
+larger L_{n+1} and decreased projection residual on the next tests,
+with exact old/new Gram compatibility and the small symmetric-difference
+bound. This is the actual remaining constructive goal; C02 alone
+cannot supply it. Do not select all lattice frequencies (N12).
+No Lean compile in R6; +0 newly compiled Lean lines.
