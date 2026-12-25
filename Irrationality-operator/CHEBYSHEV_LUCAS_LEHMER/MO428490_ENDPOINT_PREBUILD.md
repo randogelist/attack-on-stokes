@@ -386,3 +386,27 @@ algebra homomorphism over a finite base field preserves the quadratic
 equation and hence permutes this root pair. Its action yields the
 generic q−1/q+1 order alternative. The remaining character step must
 identify split versus nonsplit from LegendreSym(D,q).
+
+
+## E23 — Lucas-zero / multiplicative-order equivalence (source candidate added)
+
+Updated source:
+  MO428490_Prelean_QuadraticUnit.lean
+
+Candidate declarations:
+  lucasTraceU
+  lucasTraceU_zero
+  lucasTraceU_one
+  lucasTraceU_step
+  lucasTraceU_eq_binet
+  lucasTraceU_zero_iff_pow_eq_one
+  lucasTraceU_zero_iff_order_dvd
+
+The Binet formula is
+  U_n(c) = (t^n - (t^n)^(-1)) / (t - t^(-1)).
+With t≠0 and t≠t⁻¹, it yields
+  U_n(c)=0 ↔ t^(2*n)=1 ↔ orderOf(t) ∣ 2*n.
+The final specialization maps c∈ZMod q into AlgebraicClosure (ZMod q).
+This is a local prime-field criterion; it says nothing about lifting
+divisibility from q to q^e.
+Source candidate only; no native compilation.
