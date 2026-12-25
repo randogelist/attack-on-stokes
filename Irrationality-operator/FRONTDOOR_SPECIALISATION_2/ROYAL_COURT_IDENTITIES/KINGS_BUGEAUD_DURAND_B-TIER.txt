@@ -1030,3 +1030,11 @@ denominator count using these exact reduced residue windows, then
 bound nonzero Fourier modes with native ternary digit product;
 local prefix-weighted counts must also be controlled.
 Neither WX-A2 nor WX-B3 is closed; A03 is uncompiled source.
+
+A02 NATIVE PASS — 51714593560/job 159866577708, build 3074 jobs,
+exit 0 at 03:11:40 UTC. ArithmeticReduction (163 lines) and CoarsePacking
+(190 lines) compiled: +353 newly compiled lines. All eight printed
+axiom lists restricted to propext, Classical.choice, Quot.sound,
+including exact hit Mobius expansion, terminal necessary occupancy,
+coarse hit projection, local cap, and global coarse cap.
+This is finite arithmetic progress only; both WX estimates remain OPEN.
