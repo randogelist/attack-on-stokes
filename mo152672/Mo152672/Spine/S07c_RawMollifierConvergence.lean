@@ -73,7 +73,7 @@ theorem mo_bump_convolution_error_tendsto {p : ℝ≥0∞}
       atTop (𝓝 0) := by
   let g' := hg.aemeasurable.mk g
   have he : g =ᵐ[volume] g' := hg.aemeasurable.ae_eq_mk
-  have hg' : MemLp g' p volume := hg.congr he
+  have hg' : MemLp g' p volume := (memLp_congr_ae he).mp hg
   have hl' : LocallyIntegrable g' volume := hgl.congr he
   apply (mo_bump_convolution_error_tendsto_measurable hp hpt g' hg'
     hg.aemeasurable.measurable_mk hl').congr'
