@@ -3487,3 +3487,47 @@ PRELEAN ROUND 27: EXACT TRANSPOSED FIBER MOMENTS
     No local execution, no compilation assignment, no evidence promotion.
     D82 remains the single active WX.
     Remaining WX endpoints: 1.
+
+
+PRECOMPILE ATTACHMENT REGISTER — ROUND 28
+  Canonical file:
+    Erdos687Jacobs/ERDOS687_PRECOMPILE_ATTACHMENTS.md
+  Published commit:
+    7475aa1bef34c3dbec5397c912c06b5dd7ceb33c
+  Active spine update:
+    63a160bdb30fe4ff183bc9d314c76fc06ac71204
+
+  PRIMARY NATIVE OPERATOR DONOR:
+    attack-on-collatz/AttackOnCollatz/FiniteSquareSieve.lean
+    finiteSieveSquareSum_eq_rows
+    finiteSieveSquareSum_le_energy
+    largePrime_card_le_squareSum
+    finiteSieveEnergy
+    sieveRowCount
+    oddSquarefreeWeight_l1_le
+  Use: algebraic template for translated-residue square energy.
+  Limitation: existing rows count divisibility d|n, not translated
+  residue conditions n=a_q mod q.
+
+  SECONDARY:
+    FRONTIER_WITNESS/Spine/Moving.lean
+    MovingFrame, moving_of_cells, frame, gram_error, gram_error_linear.
+    D67 special-root side branch only; not a D82 closure.
+
+  DEFERRED:
+    RHRedWeakPNT.M40.Resolvent
+    moment_wave, moment_spectrum, spectrum_continuous.
+    Heavy transitive graph and no direct survivor-incidence transfer.
+
+  COMPATIBILITY:
+    Every inspected package uses Lean 4.33.0.
+    Erdős package uses upstream mathlib db584cd6...
+    AttackOnCollatz and FRONTIER_WITNESS use repository-local
+    NativeMathlib433. One Finset/Powerset file matches the upstream
+    source blob, but this is not a full package/cache compatibility
+    proof. Do not add two Mathlib roots or change the current Erdős
+    Lake graph until full dependency reconciliation.
+  No precompile request submitted. No source or package imports changed.
+  Next: establish minimal module-scoped precompile for FiniteSquareSieve
+  and reconcile cache identity.
+  Remaining WX endpoints: 1.
