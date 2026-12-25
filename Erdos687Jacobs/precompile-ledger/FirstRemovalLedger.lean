@@ -33,7 +33,7 @@ theorem ledger_conservation (S : ℕ → Finset α) (N : ℕ)
       rw [Finset.sum_range_succ]
       have hstep := Finset.card_sdiff_add_card_eq_card
         (hnested N (Nat.lt_succ_self N))
-      simp only [removal] at hstep
+      change (S N \ S (N + 1)).card + (S (N + 1)).card = (S N).card at hstep
       omega
 
 end Erdos687FirstRemoval
