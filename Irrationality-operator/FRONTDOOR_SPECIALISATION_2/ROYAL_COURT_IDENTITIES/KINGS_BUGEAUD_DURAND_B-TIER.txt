@@ -272,3 +272,15 @@ The certified convolution uses the native Nat.sum_totient and arithmetic
 Möbius inverse, not an external axiom. These are native preparatory identities;
 the exact coprime hit-to-Fourier summation and limit/energy receivers
 have not yet been assembled in Lean. WX-A2 and WX-B3 remain OPEN.
+
+ROUND 5 — REMOTE ENDPOINT DECLARATION PASS
+Remote upstream exact statement blob 9186f018cb4ede5cd6692b5cb1389294b30ea6b1.
+Source commit aed911f850740badee049b5c351655b0101d796b.
+Module BUGEAUD_DURAND.RemoteEndpoint imports the certified NativeCore.
+Lean 4.33 native PASS: https://github.com/randogelist/test/actions/runs/51703831126/job/159831463822
+2589 jobs, exit 0.
+BugeaudDurand.RemoteEndpoint : Prop (literal upstream theorem TYPE).
+BugeaudDurand.remote_endpoint_exact — Iff.rfl, standard axioms only.
+Upstream δ and irrationalityExponent preserved and audited.
+This port contains no theorem asserting RemoteEndpoint and no sorry or axiom.
+The actual conditional proof of the proposition from WX-A2 and WX-B3 is the next formal assembly task.
