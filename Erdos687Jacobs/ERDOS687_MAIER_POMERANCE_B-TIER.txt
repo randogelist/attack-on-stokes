@@ -2857,3 +2857,93 @@ TWENTY-FIRST CROSS-INFERENCE PASS: EXACT FOURIER EXPRESSION FOR RR-WEIGHTED RESI
     D75: CRT-expanded survivor Fourier transfer (WX provider).
     D76: modular mismatch / no automatic RR absorption (AX).
     No active D12 obligation is closed. Remaining WX endpoints: 1.
+
+
+TWENTY-SECOND CROSS-INFERENCE PASS: EXACT PARSEVAL VARIANCE FOR ARBITRARY RESIDUE OCCUPANCY
+
+  D77 — ERDOS687_RESIDUE_OCCUPANCY_PARSEVAL_IDENTITY
+    Let S be a finite set of distinct integers, p prime, and
+      C_p(a)=#{n in S : n=a mod p},  a in Z/pZ.
+    Define
+      Shat_p(h)=sum_{n in S} exp(2*pi*i*h*n/p).
+    Fourier inversion gives
+      C_p(a)-|S|/p
+        =(1/p)sum_{h!=0} exp(-2*pi*i*h*a/p) Shat_p(h).
+    Parseval gives the exact variance identity
+      sum_{a mod p}(C_p(a)-|S|/p)^2
+        =(1/p)sum_{h!=0}|Shat_p(h)|^2
+        =sum_{a mod p}C_p(a)^2-|S|^2/p.
+    In particular
+      max_a C_p(a)
+        <= |S|/p
+          + sqrt(sum_a C_p(a)^2-|S|^2/p).
+    This is exact for every S and every arbitrary residue assignment.
+    Classification: AX.
+
+  D78 — ERDOS687_AMBIENT_INTERVAL_PARSEVAL_BOUND
+    If S is a subset of an interval I of N consecutive integers, then
+    for each n in S there are at most floor((N-1)/p)+1 integers of I
+    congruent to n mod p. Hence
+      sum_a C_p(a)^2
+        = #{(n,m) in S^2 : n=m mod p}
+        <= |S| (floor((N-1)/p)+1).
+    Therefore
+      max_a C_p(a)
+        <= |S|/p
+          + sqrt(|S|(floor((N-1)/p)+1)-|S|^2/p).
+    This improves the trivial capacity N/p+1 when S is sparse, and is
+    independent of the actual forbidden labels.
+    Classification: AX, complete finite derivation.
+
+  D79 — ERDOS687_PARSEVAL_SCALE_TEST
+    At the target scales N=x log^(2+epsilon)x and p~x, the initial
+    survivor theorem has |S| on the order at least N loglog N/(log N)^2
+    (or a comparable sparse scale, depending on the exact cutoff).
+    D78 gives per-prime discrepancy at best on the order
+      sqrt(|S| * N/p)
+        ~ sqrt(|S| log^(2+epsilon)x).
+    Summing this bound over about x/log x primes is much larger than
+    the D16 allowable weighted error budget, which is of order the
+    final survivor main term, roughly |S| times a Mertens ratio.
+    Thus individual Parseval variance does not close D12.
+    Classification: AX, scale obstruction to this direct route.
+
+  D80 — ERDOS687_BLOCK_AGGREGATE_VARIANCE_TARGET
+    The next useful target is not a pointwise max_a estimate for every p.
+    Partition p in dyadic blocks P_j=(P,2P]. Seek a bound for the total
+    adversarially selected occupancy excess
+      sum_{p in P_j} ( C_p(a_p)-|S|/p )
+    or its positive part, with a bound substantially smaller than the
+    sum of individual D78 square roots.
+    Since a_p is chosen independently, any proof must either:
+      (i) control sum_p max_a(C_p(a)-|S|/p), or
+      (ii) prove a simultaneous lower-bound sieve certificate for the
+           uncovered set, avoiding a false cancellation assumption.
+    A generic additive large sieve for fractions h/p has spacing
+    about 1/P^2 and conductor term P^2. At the critical interval length
+    N~x log^(2+epsilon)x, this is only useful for P^2<=N, i.e. P up
+    to about sqrt(N); it does not handle the top prime blocks p~x.
+    The RR progression estimate controls p in fixed residue classes
+    modulo q, but cannot cancel the independent phases a_p mod p.
+    Status: WX provider candidate for D12, not an additional primitive.
+
+  CORRECTION TO D75
+    The CRT expansion of S_z does not automatically produce a
+    manageable rational-frequency sum: the lcm of a CRT divisor d and
+    the prime modulus p is dp when p∤d, but the incomplete interval
+    Fourier coefficient still has size up to N. Absolute summation over
+    all d recreates the 2^omega(P(z)) loss. D75 must therefore be treated
+    as a target for a weighted/averaged estimate, not as a nearly closed
+    adapter. No cancellation is obtained merely by writing the expansion.
+
+  UPDATED RR / D12 ROUTE
+    RR-GRH remains a source of progression-weighted prime supply.
+    D73-D78 are exact Fourier/variance identities and finite bounds.
+    D79 rules out the naive individual-Parseval route at the target scale.
+    D80 is the preferred next analytic receiver: a block-aggregate
+    adversarial occupancy bound or a genuine uncovered-set lower-bound
+    certificate.
+    The selected arithmetic problem remains D12. D80 is a provider
+    formulation, not a second primitive WX.
+    No active WX has been closed.
+    Remaining WX endpoints: 1.
