@@ -26,4 +26,14 @@ theorem ERDOS687_D12_CONDITIONAL_CLOSURE
     LeftToSolve.ERDOS687_MAIER_POMERANCE :=
   Spine.conditional_maier_pomerance_of_D12 hD12
 
+
+/-- Frozen PAP-687 is the sole prime-arithmetic input. Everything
+downstream—from finite survivor construction through the selected
+Maier-Pomerance conclusion—is proved in the Lean spine. -/
+theorem ERDOS687_PAP687_CONDITIONAL_CLOSURE
+    (hPAP : Spine.PAP687) :
+    LeftToSolve.ERDOS687_MAIER_POMERANCE :=
+  Spine.conditional_maier_pomerance_of_PAP687 hPAP
+
+
 end Erdos687Jacobs
