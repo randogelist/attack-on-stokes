@@ -3354,3 +3354,70 @@ PRELEAN ARTIFACT PUBLISHED
   budget. D84's Cauchy consequence does not close multi-occupancy.
   D82 remains the sole active WX.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 26: PINNED D84 API AND D87 GLOBAL DIFFERENCE VARIANCE
+
+  D84 LEAN API READBACK
+    Pinned mathlib: db584cd6d46c92f209a44c0f1c829460d327499d.
+    Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean provides:
+      Finset.card_biUnion
+      Finset.card_biUnion_le
+      Finset.card_disjiUnion
+    Mathlib/Data/Finset/Powerset.lean provides:
+      Finset.card_powersetCard.
+    Preferred source proof:
+      hitPairs(p) := (residueClassHit S a p).powersetCard 2;
+      prove pairwise disjointness for p in P;
+      form P.biUnion hitPairs;
+      inject/subset into S.powersetCard 2;
+      rewrite card_biUnion and card_powersetCard.
+    This removes the need for Sym2 or product/filter encodings.
+    D84 source has not yet been written or compiled.
+
+  D87 — ERDOS687_GLOBAL_DIFFERENCE_VARIANCE
+    For S subset [1,y], m=|S|, define
+      r_S(d)=#{(n,n') in S^2 : n<n', n'-n=d}.
+    For prime p and residue a, let C_p(a)=#{n in S:n=a mod p}
+    and V_p=sum_{a mod p}(C_p(a)-m/p)^2.
+    Exact identity:
+      V_p = m + 2*sum_{1<=d<y, p|d} r_S(d) - m^2/p.
+    Summing over P=(u,x]:
+      sum_p V_p
+        = |P|m + 2*sum_{d<y}r_S(d)*omega_P(d)
+          -m^2*sum_{p in P}1/p,
+    where omega_P(d)=#{p in P:p|d}.
+    If u^2>y then omega_P(d)<=1 for every 0<d<y, and
+      sum_{d<y}r_S(d)=choose(m,2).
+    Hence
+      0<=sum_p V_p
+        <= |P|m + m(m-1) - m^2*sum_{p in P}1/p.
+    At u=sqrt(y)log(sqrt(y)), Mertens gives reciprocal mass ->log 2.
+    With |P|=O(x/log x) and m>>x/log x, this is
+      sum_p V_p <= (1-log 2+o(1))*m^2.
+    Classification: AX, exact global L2 identity and upper bound.
+
+  D87 LIMITATION
+    For each p, max_a(C_p(a)-m/p)_+ <= sqrt(V_p).
+    Therefore Cauchy over p yields only
+      sum_p max_a(C_p(a)-m/p)_+
+        <= sqrt(|P|*sum_p V_p)
+        << m*sqrt(|P|).
+    This is too large to fit D82. Global L2 energy alone cannot close
+    the adversarial one-residue-per-prime sum.
+
+  REVISED ANALYTIC TARGET
+    Need a maximal-fiber estimate retaining the arithmetic difference
+    multiplicities r_S(d), stronger than global variance:
+      sum_{p in P} max_a(C_p(a)-m/p)_+ = o(m)
+    or a direct lower-bound certificate for the complement.
+    No random-phase assumption is admissible because each a_p is
+    chosen independently and adversarially.
+    D87 is a new exact identity, not closure.
+
+  FILES
+    ERDOS687_D84_PRELEAN.md updated with D87 and pinned API confirmation.
+    No Lean module written, no package import changed, no local execution,
+    no CI submission, no evidence promotion.
+    D82 remains the single active WX.
+    Remaining WX endpoints: 1.
