@@ -445,3 +445,38 @@ REMAINING FORMAL ASSEMBLY:
   - Construct coherent schedule from arithmetic local occupancy, and assemble
     conditional exact RemoteEndpoint using no extra analytical hypotheses.
 No full capstone CI submission has been made.
+
+ROUND 11 — EXACT SEED RECURRENCE AND WEIGHTED COLLISION PRELEAN
+Combined registration commit 215ac03ef3383e6bf8fbfe2858cb74d342ba2b9a.
+No CI; no !! sign.
+
+SeedRecurrencePrelean:
+ BD_coordinates_succ, BD_coordinate_fresh — exact addition of one independent
+ seed coordinate for the new path stage, distinct from all earlier ones.
+ BD_old_selection_count, BD_new_selection_count — old factors preserved;
+ new factor is actual finite selected-child cardinal.
+ BD_seed_path_step, BD_actual_probability_step, BD_stageMass_lift —
+ actual probability recurrence, followed by normalized real mass flow.
+ Neither independent parents nor the missing projective extension is assumed.
+
+WeightedFlowPrelean:
+ BD_local_normalized_bound — divide the local arithmetic collision estimate
+ by the positive square of its hit count.
+ BD_lifted_collision_at_eq — connect actual normalized collision to finite flow.
+ BD_global_weighted_collision — sum local bounds across parents, obtaining
+ the stage weighted collision bound with the same uniform K.
+ BD_terminal_collision_weighted — endpoint of each block gives exact quadratic
+ contraction. Needs the arithmetic LocalCollisionEstimate only; not a new AX.
+
+CollisionPrelean:
+ BD_bad_prefix_mass, BD_bad_prefix_measure — second-moment Markov inequality.
+ BD_bad_prefix_limsup_null — native Borel–Cantelli consumes a summable
+ sequence of arithmetic collision majorants.
+ This is a finite / summability receiver, not yet the final Frostman theorem.
+
+Remaining formal work:
+ Build stage schedule from WX-B3, prove cumulative collision contraction and
+ summable bad-prefix bounds across all levels, pass the prefix masses to
+ the pushed real law and obtain a positive-mass Frostman subset; finish the
+ opposite upper arithmetic-to-shell receiver and intrinsic/t=2 branch.
+ No capstone attempted. The two arithmetic WX remain unchanged.
