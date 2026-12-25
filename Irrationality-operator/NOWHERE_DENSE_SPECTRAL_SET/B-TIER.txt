@@ -1423,3 +1423,14 @@ Mathlib v4.33.0 Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:
 Mathlib LpSpace.lean: indicatorConstLp, indicatorConstLp_coeFn;
  L2Space.lean: L2.inner_def and actual norm-square integral.
 Next Plancherel attachment can combine these exact operators.
+
+FOURIER ENERGY LIMIT R3 PASS (08:18 CET)
+https://github.com/randogelist/test/actions/runs/51746111685/job/159968141300
+source 88222c53635ad62835247a87a2d97b0421760580; 3868 jobs, exit0,
+eight standard-axiom audits. All eight declarations above now native
+PASS, including NDS_GL_kernel_L1_of_change_and_plancherel.
+No remaining separate pointwise or normalized volume hypotheses.
+The actual scalar Plancherel proof is the next receiver.
+EuclideanPlancherel.lean R1 +100 lines, source 74745b385bcfd8112a71402ce89d22b7404c3fad.
+Forward analogue of D1 donor inverse compatibility, L² scalar energy
+and Euclidean indicator energy. Submitted to e01; not yet PASS.
