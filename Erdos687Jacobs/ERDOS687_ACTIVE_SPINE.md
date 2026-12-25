@@ -651,3 +651,27 @@ No polling per user workflow. This is a serious attempt submission,
 not a verified compilation or closure.
 
 Lean source delta: +104 module lines +1 root import = +105.
+
+
+## 29. D90 CI/source correction and resubmission
+
+Static inspection found and corrected:
+- Missing open Filter / open scoped Asymptotics for the growth notation.
+- Invalid finite-union contradiction: now explicitly constructs the
+  residue-avoidance predicate from nonmembership in the biUnion.
+
+The sole admitted arithmetic endpoint remains d95_d100_large_prime_budget.
+
+Corrected request:
+  erdos687-d90-serious-attempt-e01-20261225-05
+  source d8b44c53d64830bfb2a19c5b960f5a04917e993c
+  target +Erdos687Jacobs:leanArts
+  worker leaner-e-01
+  scheduler publication 322a8c17360423f6423d21e39c2cbcf91d14646b
+  exact readback e4bcf50dbf7830e3ad5d28534075e47a2e360b2d
+
+State SUBMITTED only. No polling, no lifecycle observation, no compiler
+receipt. Do not emit !! until RUNNING is observed.
+
+Lean source delta: +10 lines (D90Attempt 104 -> 114); package root +0.
+Sorry count remains 1.
