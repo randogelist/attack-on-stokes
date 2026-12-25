@@ -1940,3 +1940,39 @@ Lean source delta this turn:
   GramDiagonal.lean: +85 lines.
   FirstRemovalLedger.lean: +0 net lines (one proof line corrected).
   Main Erdős theorem spine: +0 lines.
+
+
+## 43. Gram precompile source-access obstruction and reassignment
+
+Batch H first attempt:
+- Request: erdos687-gram-diagonal-precompile-e04-20261225-01.
+- Run: 51716721778; assigned worker Leaner-04.
+- Scheduler validation passed, but source checkout failed before Lean/Lake
+  execution: GitHub returned `Repository not found` while fetching
+  randogelist/attack-on-stokes at the exact source commit.
+- This is a source-access/worker authorization obstruction, not a Lean
+  proof failure. No compiler result exists for GramDiagonal on E-04.
+
+Recovery:
+- Kept source commit, package, and target unchanged.
+- Published a fresh immutable request on worker Leaner-02:
+  `erdos687-gram-diagonal-precompile-e02-20261225-02`.
+- Source commit: 56f999046f2cf37cbbfb1c778824fc73aa924d6d.
+- Target: +GramDiagonal:leanArts.
+- Scheduler publication: b2382cfc773317abb14bc373232652a9acb8de92.
+- Exact request readback succeeded.
+- Run 51716877769; request validation was still in progress at last
+  observation. No compiler state/result yet.
+
+Batch F — first-removal ledger:
+- Request `erdos687-first-removal-ledger-fix-e01-20261225-04`
+  (source bf6352a3c125a9c798f7aff5de7f9ed924cba578) is now observed
+  RUNNING on Leaner-01, after dependency preparation and cache probes.
+- No terminal compiler result yet.
+
+Signal: `!` — Gram precompile request reassigned after source-access
+failure; first-removal precompile is RUNNING.
+Signal `!!` withheld: Batch F is an operator precompile, not a serious
+D12/D95/D100 mathematical closure attempt.
+
+Lean source delta this pass: +0 lines.
