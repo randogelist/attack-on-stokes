@@ -6038,3 +6038,104 @@ PRELEAN ROUND 70: D136 RANKIN BOUND FOR THE COMPLETE NONPRINCIPAL L2 PREFIX FACT
   Signal !!: exact L2 reduction plus quantified scale obstruction.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 71: D137 COHERENT RECOMBINATION BEFORE MULTIPLICATIVE CHARACTER EXPANSION
+
+  The D135 route applies the character expansion separately for each
+  additive frequency h, then sums absolute values over h. This loses
+  cancellation between frequencies. Instead sum h first.
+
+  Let l be squarefree, K_l(A) the CRT product set
+    K_l(A)={k mod l:k mod q∈A mod q for every q|l},
+  and a the CRT residue of the arbitrary forbidden labels. Let
+    I_s={0,...,s-1}, 0≤s<l.
+  Define the exact moving fiber-count function on U_l:
+    G_{l,A,a,s}(u)
+      =#{k∈K_l(A): a-u*k mod l ∈ I_s}.
+  Fourier inversion of 1_{I_s} gives
+    G(u)=Σ_{h mod l} c_l(h,s)e_l(-ha)
+                         Σ_{k∈K_l(A)}e_l(huk),
+  with c_l(h,s)=l^(-1)Σ_{n<s}e_l(hn).
+  Thus D130's entire principal/nonprincipal character decomposition
+  is exactly the multiplicative-character expansion of the SINGLE
+  function G(u), not a sum of unrelated h-estimates.
+
+  Define
+    C_χ=(1/φ(l))Σ_{u∈U_l}G(u)overline{χ(u)}.
+  Then
+    C_{χ0}=mean_{u∈U_l}G(u), the principal term bounded in D133-D134,
+  and Parseval gives the exact nonprincipal coefficient energy
+    Σ_{χ≠χ0}|C_χ|²
+      =(1/φ(l))Σ_{u∈U_l}|G(u)-C_{χ0}|²
+      =Var_{u∈U_l}(G(u)).
+  Consequently the prime sum over p∈(P,2P], p∤l is
+    C_{χ0} Π_l(P,2P)
+      +Σ_{χ≠χ0}C_χ Σ_pχ(p),
+  and under CX_DirichletGRH the nonprincipal term is bounded by
+    C sqrt(P φ(l)) log²(2Pl) * sqrt(Var_{U_l}(G))
+  plus the primes dividing l.
+
+  This is strictly better organized than D135's triangle inequality
+  over h: all h-cancellation is retained inside G before Cauchy.
+  The principal coefficient is precisely D133's reduced-residue
+  mean, so D134 remains applicable.
+
+  CLASSIFICATION:
+    D137: AX exact recombination and character Parseval identity.
+    Useful uniform variance bound for G: WX.
+    Complete l,A sum under D112 weights: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+PRELEAN ROUND 72: D138 EXACT PAIR-INCIDENCE FORMULA FOR THE COHERENT VARIANCE
+
+  Expanding G(u)^2 gives
+    E_{u∈U_l}G(u)^2
+      =Σ_{k,k'∈K_l(A)}
+         P_u(a-uk∈I_s and a-uk'∈I_s).
+  Therefore
+    Var(G)=Σ_{k,k'∈K_l(A)}
+      P_u(a-uk∈I_s, a-uk'∈I_s)
+      -(E G)^2.
+  This is an exact finite identity, uniform in the arbitrary labels.
+
+  For each pair k,k', put d=k-k' mod l and g=gcd(d,l), L=l/g.
+  The difference of the two interval points is u*d mod l.
+  As u ranges over U_l, u*d ranges uniformly over the reduced
+  residue orbit
+    {g v mod l:v∈U_L},
+  each value with multiplicity φ(g). Thus the difference coordinate
+  has an exact reduced-residue distribution. The remaining absolute
+  position is constrained by a-uk∈I_s and depends on the common
+  multiplier u; it cannot be discarded.
+
+  The pair sum can be stratified by the local equality pattern:
+    q|g iff k≡k' mod q.
+  The number of ordered pairs (k,k') with this pattern g is exactly
+    ∏_{q|g}ν_q(A) *
+    ∏_{q|l/g}ν_q(A)(ν_q(A)-1).
+  This is the same local collision profile as D135, but now paired
+  with the interval-pair incidence kernel rather than a product of
+  separate h-frequency norms.
+
+  Useful bound needed:
+    uniformly in a, s, and the CRT offset product set,
+      Var_{U_l}(G)
+        <= (explicit collision-pair main term)
+           + o((E G)^2)
+  after summation over l with D112 coefficients.
+  D138 identifies the exact kernel that such a bound must estimate.
+  No independence of local coordinates is asserted for the interval
+  condition; the interval is a global order constraint.
+
+  CLASSIFICATION:
+    D138 exact pair-incidence identity and collision stratification: AX.
+    Uniform interval-pair incidence/variance bound: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: coherent Fourier recombination removes the h-wise
+    triangle-inequality loss.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
