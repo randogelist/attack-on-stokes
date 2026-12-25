@@ -842,3 +842,26 @@ the proved extension-count helper; the prod_univ_sum proof route is
 identified but not yet implemented. State SUBMITTED only; no lifecycle
 observation or polling. No compile PASS or !!.
 Lean source delta on resubmission: +0.
+
+
+## 38. D111 assignment expansion and image characterization implemented
+
+D111Attempt.lean now has:
+- d111_count_extensions: count r-subsets containing a fixed image;
+- d111_signed_product_expand: product-of-sums expansion via pinned
+  Finset.prod_univ_sum;
+- d111_mem_signed_assignments_iff: piFinset membership iff assignment
+  image is contained in A.
+
+The dependent product is Fintype.piFinset, not Finset.piFinset; the
+source namespace was corrected after reading the pinned Mathlib
+definition and membership theorem.
+
+Current source: 98 lines, one sorry. Remaining main proof tasks:
+(1) bridge the original product of squared local sums to the signed
+Bool-indexed product; (2) exchange the finite sums and group assignments
+by image; (3) apply d111_count_extensions.
+
+No Lean compilation or kernel verification. The previous Leaner-02
+request binds the earlier 63-line snapshot; no new request submitted.
+Lean source delta this round: +35 lines.
