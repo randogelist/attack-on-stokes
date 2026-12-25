@@ -1,0 +1,110 @@
+FOUR-PHASE SPECTRAL EXTENSION — B-TIER
+2026-12-25
+Status: exact necessary constraints, explicit candidate frequency array
+and 48-row orthogonality certificate. Full 96-point existence OPEN.
+
+1. Quadratic receiver beyond divisibility
+For a spectral extension (C,R) of U containing 0 and spanning F2^d,
+with W_U divisible by g, define c_z=W_U(z)/g on z in x+C.
+The mod-4 proof in EMPTY_DOUBLE_REGENERATION_B-TIER forces
+all coordinate first moments sum_z c_z z_i to be even. In addition
+sum_z c_z=|C|/g. Using the Boolean expansion modulo 8,
+ (-1)^(v dot z)=1-2 sum_i v_i z_i
+                 +4 sum_(i<j) v_i v_j z_i z_j mod8.
+Therefore the quadratic Boolean polynomial
+ P(v)=sum_i v_i (sum_z c_z z_i)/2
+      -sum_(i<j) v_i v_j sum_z c_z z_i z_j mod2
+satisfies
+ P|_U=0, P|_(R\U)= |C|/(4g) mod2.
+For our U: m=24, g=8, |C|=96, the second value is 1.
+For each of four disjoint native 24-spectra U_i (each Fourier
+divisible by 8 and spanning affinely), after dephasing at an
+element of U_i we require an affine quadratic P_i with value
+0 on U_i and 1 on all three other U_j.
+This is a finite 67-variable GF(2) linear system for each i.
+
+2. No four translates of one 24-spectrum
+If R=U+T with four disjoint copies, translate T to contain 0.
+Let H=span T, rank at most 3. If rank=2, T=H, so orthogonality
+of R and finite Fourier inversion along H forces each of the
+four spatial H-annihilator slices to be spectral for U with
+24 sites. Such slices have affine dimension at most 9, impossible
+by 24-order rank rigidity.
+If rank=3, T={0,t1,t2,t3} independent, T-T consists of every
+H element except t1+t2+t3. For each nonzero difference d of U,
+W_C(d+h)=0 for all h in T-T. Along H, inverse Walsh transform
+shows the eight spatial slice coefficients at d are proportional
+to the sign of the missing Walsh character. At d=0 the same
+calculation gives slice sizes 12 plus/minus a common scalar.
+Union any two slices with opposite signs: cardinal 24 and
+all U difference coefficients zero. That union lies in an
+affine space of dimension at most (11-3)+1=9, again impossible.
+Therefore at least one of the four spectra must be a genuine
+nontranslate of U or the four-phase strategy must vary carrier form.
+
+3. Exact positive frequency certificate from native cross spectra
+Let U0=axisSpectrumCode 0 and U2=axisSpectrumCode 2.
+Take four disjoint 24-sets
+  R0=U0,
+  R1=U0 XOR 312,
+  R2=U0 XOR 426,
+  R3=U2 XOR 528.
+All share native projected axisCarrier(0) as a spectrum donor
+by character translation. The four affine quadratic separators
+(in bit order constant, 11 linear coefficients, then 55 pairs
+i<j in lexicographic order) are explicitly:
+  20532691629663300072
+  98573451639843192833
+  18158936281487245313
+  54210157840036302881.
+The combined 96 column set passes all 384 separator value tests.
+A deterministic search over nullspace forms found 112 mutually
+disjoint nontranslate configurations passing all four quadratic
+systems at trial 105; they are frequency candidates only.
+For the first R, the 1037 nonzero differences generate the
+actual row compatibility graph on F2^11: x~y iff W_R(x+y)=0.
+The exact search yielded 48 mutually orthogonal distinct rows,
+listed in experiments/four_phase_quadratic_certificate.js.
+The 48x96 sign matrix is a partial Hadamard matrix of row norm
+squared 96; all 1128 distinct row inner products are zero.
+That particular 48-set is maximal under adding one row, and
+has no compatible translate that completes it. This is not
+a bound on the largest possible clique, and 48 is NOT a
+spectral pair with the 96 frequencies.
+
+4. Direct finite carrier target and further restrictions
+It suffices to find a 96-clique in this graph or another of the
+quadratic-compatible candidate frequency graphs. This is exactly
+a 2048-site Boolean Walsh system, not an asymptotic approximation.
+A restricted meet-in-the-middle search for an exact union of
+four disjoint translated native A0/A1 donors, with A0 held
+as the first donor, tested 3724 possible added translates and
+6932226 unordered pairs. Two independent 32-bit additive
+projections of the required zero Fourier vector yielded zero
+matching triple candidates. Since every exact solution would
+match both projections, the restricted negative result is exact.
+It says nothing about non-union carrier shapes.
+
+An additional useful exact restriction: a full affine 32-flat
+cannot occur inside a spectral 96-point C. Its 32 orthogonal
+rows force the spectrum projections onto the dual of the flat
+to have multiplicity 3 each. Any exterior row orthogonal to
+all full-flat rows would force character sums over these fibers
+to vanish, impossible for an odd number of signs. Thus a candidate
+may use near-flats but cannot simply union three flat carriers.
+
+5. Attachment to the physical hole repair
+If a 96-point C with spectrum R0 union R1 union R2 union R3 is
+found, embed C in last coarse bit 1 and refine it fully to
+a modulus-four Y. The existing modulus-four repaired carrier B
+has four spectra induced by R_i (high-head parity determines
+last low bit). Across projected first-axis unequal frequencies
+the B coefficients vanish by its exact Fourier factor;
+within Y all four spectra form the single doubled-again spectrum.
+The four-phase receiver can use(0,0,0,Y) in one selected block,
+keeping B in unchanged blocks, to register another permanent
+hole while preserving mass. This is a sufficient one-step
+construction. Further regeneration and the all-depth arithmetic
+remain open. No new native PASS claimed by this document.
+
+Delta Lean lines: +0 for this paper and search round.
