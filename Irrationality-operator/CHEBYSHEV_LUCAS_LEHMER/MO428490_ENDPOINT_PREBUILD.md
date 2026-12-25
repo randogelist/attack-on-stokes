@@ -487,3 +487,27 @@ that these donor imports are available in the compatible native cache; it
 does not verify a MO-428490 endpoint, alter the four WX obligations, or
 authorize target submission. Native execution and cache receipt remain
 UNKNOWN until request-bound worker diagnostics are available.
+
+
+## c=4 native Pell/Lucas pre-Lean bridge
+
+Source:
+  MO428490_Prelean_Pell.lean
+
+Candidate declarations:
+  lucasU4
+  pell_yn_four_step
+  lucasU4_eq_pell_yn
+  pell_yn_gcd_dvd
+  lucasU4_gcd_dvd
+
+The c=4 Lucas-U recurrence is identified with Pell.yn for Pell parameter
+a=2. The current gcd result proves only U_gcd(m,n)(4) divides the gcd
+of U_m(4),U_n(4). The reverse divisibility is still needed for the full
+strong-divisibility theorem; do not promote this partial result to BX.
+
+The import-only native donor module also corrected the actual
+Lucas-Lehmer quadratic algebra namespace to LucasLehmer.X.*.
+Replacement precompile request #08 pins source commit
+7acb30a6ce79f7976bf830641ac7428b3e6f26c0 and has publication/read-back
+acknowledgement. Execution remains UNKNOWN.
