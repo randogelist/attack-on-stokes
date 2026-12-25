@@ -1,0 +1,102 @@
+NOWHERE_DENSE_SPECTRAL_SET — B-TIER R1
+KLM Problem 7.1 | 2026-12-25
+Status: paper deductions, no new Lean compile, no final submission.
+
+REMOTE EXACT TARGET
+https://lefttosolve.com/p/NowhereDenseSpectralSet.exists_nowhereDense_spectralSet
+FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean
+exists d : Nat, 2 <= d and exists Omega :
+  Set (Fin d -> Real), IsBounded Omega and MeasurableSet Omega
+  and IsNowhereDense Omega and 0 < volume Omega and isSpectral Omega.
+Upstream predicates:
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Analysis/Fourier/SpectralSets.lean
+spectralPair uses actual Lp exponentials, orthogonality and dense span.
+No full solution identified in Left to Solve / PR search as of this round.
+Existing R1 reduction splits planar translational tile construction H1 and
+planar tile-to-spectral H2; H1 is mathematically impossible (see below).
+https://github.com/lefttosolve2/open-math-agents/pull/129834
+Do not use the R1 reduction as a constructive route.
+
+N01 — FIXED MASS PACKING OBSTRUCTION (paper proof)
+Let Omega be bounded, measurable, nowhere dense, of positive finite mass M.
+Suppose translations {Omega+t : t in T} cover a.e., pairwise overlap null.
+For a bounded ball B containing any finite subset F of T,
+all translates with t in F are contained in a single bounded ball C.
+Their union has measure |F| M <= |C|.
+Consequently T intersect B is finite (arbitrarily large finite subsets
+of an infinite set would violate this uniform cardinal bound).
+Fix a nonempty bounded open ball U. By boundedness of Omega, any
+translate meeting U must have translation vector in a fixed bounded ball.
+Only finitely many such translates exist. The union of their closures is
+nowhere dense; thus U contains a nonempty open ball outside all translates.
+This has positive Lebesgue measure, contradicting a.e. coverage.
+Candidate Lean endpoint: NDS_NOT_TRANSLATION_TILE
+Applicable in every positive dimension. This refutes the existing H1,
+not the full spectral-existence question. No Steinhaus lemma needed.
+
+N02 — CONTINUOUS FOURIER GRAM (paper identity)
+M = volume Omega > 0, e_xi(x) = exp(2*pi*i*<xi,x>).
+F_Omega(t) = integral_Omega exp(-2*pi*i*<t,x>) dx.
+G_{lambda,mu} = integral_Omega conjugate(e_lambda) e_mu
+              = F_Omega(lambda-mu).
+Orthogonality gives G_{lambda,mu}=M KroneckerDelta(lambda,mu).
+Completeness/Parseval gives sum_{lambda in Lambda}
+  |F_Omega(xi-lambda)|^2 = M^2, all xi.
+This identity requires a genuine spectrum and its completeness; finite
+DFT orthogonality does not imply it on arbitrary measurable sets.
+Native donor: BugeaudDurand.PrimeDFT.gram_grid,
+BugeaudDurand.PrimeDFT.BD_dft_column_gram.
+Irrationality-operator/BUGEAUD_DURAND/PrimeDFT.lean,
+native donor 9fe46ef0cc1461751fdbd377aed9e742bac09892.
+Need Lp inner-product and Parseval transport with exact remote spectralPair.
+
+N03 — WEAK TILING (literature CX)
+Lev–Matolcsi / KLM, https://arxiv.org/html/2209.04540v3, Theorem 1.2:
+spectral Omega implies exists positive locally finite Borel nu with
+1_Omega * nu = 1_{Omega^c} a.e.
+Define Delta(Omega) = {t : volume(Omega intersect (Omega+t)) > 0}.
+Tonelli over Omega gives integral Delta-overlap(t) dnu(t)=0, so
+nu(Delta(Omega))=0. This is NOT a proper translation tiling result.
+KLM theorem 4.9: if a measurable packing region D contains Omega,
+has strictly larger mass, and Delta(D) subset Delta(Omega), no weak tiling.
+Known symmetric positive-measure Cantor sets excluded (Theorem 1.8);
+Cartesian products of such sets also excluded (Theorem 1.7).
+CX here means published mathematical implication, not a proven Lean import.
+
+N04 — CENTRAL HOLE / GLOBAL BOX DENSITY (paper proof)
+Suppose bounded Omega lies in Q=[0,1]^d, d>=1, with deficit e=1-M.
+For translations t satisfying ||t||_infty <= r < 1:
+  |Omega intersect (Omega+t)| >= product_i(1-|t_i|) - 2e
+                            >= (1-r)^d - 2e.
+If e < 2^(-d-1), choose r strictly between 1/2 and 1 such that
+(1-r)^d > 2e. Then [-r,r]^d subset Delta(Omega).
+For x in U=(1-r,r)^d and y in Omega, x-y lies in [-r,r]^d.
+Thus (1_Omega * nu)(x)=0 for all x in U for any positive nu
+with nu(Delta(Omega))=0. Weak tiling would force U\Omega null.
+But nowhere density ensures an open ball in U\closure(Omega),
+of positive measure. Contradiction.
+Hence for every bounding axis-parallel box Q of positive volume,
+  |Omega| / |Q| <= 1 - 2^(-d-1)
+for a bounded nowhere-dense spectral set (using affine rescaling).
+d=2 ceiling 7/8; d=3 ceiling 15/16.
+This is a global bounding-box density bound, not a local-density claim;
+Lebesgue density theorem does NOT close the conjecture from it.
+
+N05 — OPEN UNIVERSAL BRIDGE
+Show that every bounded positive-measure nowhere-dense Omega admits a
+strictly larger measurable packing region as in KLM 4.9, or otherwise
+show that no measure nu supported off Delta(Omega) weakly tiles its
+complement. The packing-region claim is a candidate sufficient condition,
+not established for arbitrary Omega and not asserted equivalent.
+Do not assume it as a hidden input or replace actual geometry by a
+freely selected Gram matrix. Positive-measure non-product fractals remain.
+The current R1 excludes proper translational tiles and sufficiently
+high-density sets, but does not close the general spectral problem.
+
+NATIVE NEXT
+N01 finite-window counting using volume additivity and finite union of
+nowhere-dense closed sets.
+N02 actual Lp inner product + completeness, not just DFT.
+N03 literature receiver with explicit CX until theorem is verified.
+N04 overlap lower bound + weak tiling support + nowhere density.
+N05 gap is open. No A-Tier claim and no final submission.
