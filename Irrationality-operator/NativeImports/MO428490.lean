@@ -150,6 +150,14 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.factorization_mul_apply_of_coprime
 #check Nat.factorization_prime_le_iff_dvd
 
+/-! ## Prime-power allocation proof support -/
+#check Nat.dvd_sub
+#check Nat.dvd_pow_self
+#check Nat.eq_one_of_dvd_coprimes
+#check Nat.Prime.ne_one
+#check Nat.mul_dvd_of_dvd_div
+#check Nat.Prime.dvd_mul
+
 /-! ## One-step prime-power allocation across coprime factors -/
 #check Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
 #check Nat.Prime.dvd_mul
