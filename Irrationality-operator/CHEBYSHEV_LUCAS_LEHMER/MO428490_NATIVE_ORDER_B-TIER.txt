@@ -1625,3 +1625,53 @@ Since the preceding 1201-line snapshot, +8 lines, all native #check
 attachments; proof-source delta this batch is 0.
 
 Remaining WX endpoints: 4
+
+
+49. QUADRATIC DISCRIMINANT / POLYNOMIAL ROOT NATIVE DONORS — PRECOMPILE #14
+Expanded NativeImports/MO428490.lean with:
+  FiniteField.unit_isSquare_iff
+  FiniteField.isSquare_iff
+  Polynomial.separable_iff_derivative_ne_zero
+  Polynomial.Irreducible.separable
+  Polynomial.mem_roots
+  Polynomial.mem_roots'
+  Polynomial.card_roots_le_one_of_irreducible
+  Polynomial.roots_eq_zero_of_irreducible_of_natDegree_ne_one
+
+Explicit imports added:
+  Mathlib.FieldTheory.Separable
+  Mathlib.Algebra.Polynomial.Roots
+
+Use: discriminate the split/nonsplit quadratic trace polynomial using
+D=c²−4; connect Legendre character to square/nonsquare status; use
+irreducibility and root bounds to identify degree two. The quadratic
+formula and Frobenius action bridge remain open.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-14
+  Test request file requests/mo428490-native-precompile-e04-20261225-14.json
+  publication acknowledgement b73509c6a2e2b7ae40a98bf4ba2746fa7d441325
+  request read-back SHA 879d8f5f022f37c704d9a47a3b32c594ed4ae4d9
+  source commit c93b05307b0aee184f31dfc5e73eee13b4dfa880
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 193
+  total 1221
+Baseline 526 lines; net +695 Lean lines.
+Since the preceding 1209-line snapshot, +12 lines: eight #checks and
+four explicit imports; proof-source delta 0.
+
+Remaining WX endpoints: 4
