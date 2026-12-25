@@ -10,3 +10,8 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 [[lean_lib]]
 name = "Mo152672"
 roots = ["Mo152672"]
+
+# Isolated direct-buffered route; avoids B2bC/B2bD aggregate root.
+[[lean_lib]]
+name = "Mo152672ProbabilityMollifier"
+roots = ["Mo152672.Spine.S07a_ProbabilityIntegralBound", "Mo152672.Spine.S07b_ProbabilityMollifier", "Mo152672.Spine.S10a_ConcreteDiagonal"]
