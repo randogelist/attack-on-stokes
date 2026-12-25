@@ -70,19 +70,25 @@ theorem firstOrderWeakProduct_integrability_of_InWkpLoc
       (volume : Measure (EucS04h d)) := by
     change Integrable (fun x => u x * (partialDeriv i χ x * φ x))
       (volume.restrict K)
-    simpa [mul_comm] using localizedTerm_integrable hp hU hcoeffA
+    simpa [mul_comm, mul_left_comm, mul_assoc] using
+      (localizedTerm_integrable (p := p) (a := fun x => partialDeriv i χ x * φ x)
+        (f := u) hp hU hcoeffA)
   have hBon : IntegrableOn
       (fun x => u x * (χ x * partialDeriv i φ x)) K
       (volume : Measure (EucS04h d)) := by
     change Integrable (fun x => u x * (χ x * partialDeriv i φ x))
       (volume.restrict K)
-    exact localizedTerm_integrable hp hU hcoeffB
+    simpa [mul_comm, mul_left_comm, mul_assoc] using
+      (localizedTerm_integrable (p := p) (a := fun x => χ x * partialDeriv i φ x)
+        (f := u) hp hU hcoeffB)
   have hCon : IntegrableOn
       (fun x => D (Pi.single i 1) x * (χ x * φ x)) K
       (volume : Measure (EucS04h d)) := by
     change Integrable (fun x => D (Pi.single i 1) x * (χ x * φ x))
       (volume.restrict K)
-    simpa [mul_comm] using localizedTerm_integrable hp hG hcoeffC
+    simpa [mul_comm, mul_left_comm, mul_assoc] using
+      (localizedTerm_integrable (p := p) (a := fun x => χ x * φ x)
+        (f := D (Pi.single i 1)) hp hG hcoeffC)
   exact ⟨integrable_of_integrableOn_support_subset hAon hsuppA,
     integrable_of_integrableOn_support_subset hBon hsuppB,
     integrable_of_integrableOn_support_subset hCon hsuppC⟩
