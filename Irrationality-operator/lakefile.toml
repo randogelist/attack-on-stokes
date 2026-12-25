@@ -513,3 +513,8 @@ roots = ["BUGEAUD_DURAND.PrimeDFT", "BUGEAUD_DURAND.PrimeSpectrum", "BUGEAUD_DUR
 [[lean_lib]]
 name = "BugeaudDurandPrimeLower"
 roots = ["BUGEAUD_DURAND.PrimeSeedRecurrence", "BUGEAUD_DURAND.PrimePrefixLaw", "BUGEAUD_DURAND.PrimeGoodTail", "BUGEAUD_DURAND.PrimeGrid", "BUGEAUD_DURAND.PrimeFrostman", "BUGEAUD_DURAND.PrimeLowerSupport", "BUGEAUD_DURAND.PrimeArithmeticSchedule", "BUGEAUD_DURAND.PrimeWindowStage", "BUGEAUD_DURAND.PrimeLowerMerge"]
+
+# Literature-backed near-critical lower bound receiver (no research axiom).
+[[lean_lib]]
+name = "BugeaudDurandLiterature"
+roots = ["BUGEAUD_DURAND.LiteratureRawBridge", "BUGEAUD_DURAND.LiteratureNearCritical"]
