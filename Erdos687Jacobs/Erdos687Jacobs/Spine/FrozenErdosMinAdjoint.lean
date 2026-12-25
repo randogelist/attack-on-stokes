@@ -60,13 +60,19 @@ theorem frozenErdosMin_adjoint_energy_eq_gram
   exact PAP687.sparseAdjoint_energy_eq_gram
     (frozenErdosMinIncidenceKernel hit density) b eps
 
+/-- Squared counting-measure L2 energy of a finite complex vector. -/
+def frozenErdosMinAdjointEnergy
+    (V : S → ℂ) : ℝ :=
+  ∑ n : S, ‖V n‖ ^ 2
+
 /-- The exact adjoint/Gram provider target for the frozen endpoint.
-The norm estimate is deliberately an explicit hypothesis, not a
+The L2 estimate is deliberately an explicit hypothesis, not a
 claim that the imported Gram identities establish it. -/
 def frozenErdosMinAdjointProvider
     (hit : P → B → S → Prop) (density : P → ℝ)
     (b : P → B) (eps : P → ℂ) (N H : ℝ) : Prop :=
-  ‖frozenErdosMinAdjointVector hit density b eps‖ ≤
+  Real.sqrt (frozenErdosMinAdjointEnergy
+    (frozenErdosMinAdjointVector hit density b eps)) ≤
       (1 - H) * Real.sqrt N
 
 end Erdos687Jacobs.Spine
