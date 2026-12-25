@@ -525,3 +525,45 @@ Static inspection only. No local Lean execution, no CI request,
 no worker assignment. Native compilation UNKNOWN. No BX promotion.
 
 Remaining WX endpoints: 1
+
+
+## 14. Pre-Lean IV — incidence to adjoint/Gram attachment
+
+New Lean module:
+  Erdos687Jacobs/Spine/FrozenErdosMinAdjoint.lean
+Module:
+  Erdos687Jacobs.Spine.FrozenErdosMinAdjoint
+
+The module instantiates the project's generic finite incidence
+operator with the centered occupancy kernel and the one-selected-residue
+per prime sparse dual vector. It prepares:
+  frozenErdosMinIncidenceKernel
+  frozenErdosMinAdjointVector
+  frozenErdosMin_pairing_eq_adjoint_sum
+  frozenErdosMin_adjoint_energy_eq_gram
+  frozenErdosMinAdjointEnergy
+  frozenErdosMinAdjointProvider
+
+The first identity identifies the total selected centered discrepancy
+pairing with the sum of the entries of the sparse adjoint vector.
+The second rewrites its counting-measure complex energy as the existing
+sparse prime-pair Gram. The provider target is stated in explicit
+counting-measure L2 form, avoiding ambiguity about a function-space
+sup norm.
+
+This is exact finite operator algebra. It does not establish the
+operator norm bound, the constant-vector Cauchy pairing estimate, or
+the strict PAP margin. In particular, the D177 threshold is retained
+as a candidate sufficient analytic provider, not promoted to a proved
+implication in this module. The arithmetic estimate remains WX.
+
+The package root Erdos687Jacobs.lean imports this module.
+Source commits:
+  module initial: 505518d32cb72e209a281be2afb4a6248622a0a0
+  L2 norm specification: abcc06102749da5f366e2548b9e1fd48aa6ff3ef
+  package root import: ab3bdbc4c63d0f6440f9168f8979625403f4437e
+
+Static readback only; no Lean execution or worker request. Native
+compilation UNKNOWN. No BX promotion.
+
+Remaining WX endpoints: 1
