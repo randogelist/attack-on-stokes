@@ -61,10 +61,10 @@ theorem NDS_gridHalfCell_disjoint {d : ℕ} (q : ℕ) (hq : 0 < q)
   rcases lt_or_gt_of_ne hi with hlt | hgt
   · have hstep : (a i : ℝ)+1 ≤ (b i : ℝ) := by
       exact_mod_cast Nat.succ_le_of_lt hlt
-    exact (not_lt_of_ge ((div_le_div_iff_of_pos_right hqr).mpr hstep |>.trans hb.1)) ha.2
+    exact (not_lt_of_ge (((div_le_div_iff_of_pos_right hqr).mpr hstep).trans hb.1)) ha.2
   · have hstep : (b i : ℝ)+1 ≤ (a i : ℝ) := by
       exact_mod_cast Nat.succ_le_of_lt hgt
-    exact (not_lt_of_ge ((div_le_div_iff_of_pos_right hqr).mpr hstep |>.trans ha.1)) hb.2
+    exact (not_lt_of_ge (((div_le_div_iff_of_pos_right hqr).mpr hstep).trans ha.1)) hb.2
 
 theorem NDS_gridHalfCell_volume {d : ℕ} (q : ℕ) (a : GridIndex d) :
     volume (gridHalfCell q a) = (ENNReal.ofReal ((q : ℝ)⁻¹))^d := by
