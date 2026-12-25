@@ -618,3 +618,39 @@ eventually above every a<1/t, and prove its actual rational approximation
 support via reduced ternary truncations. This is a deterministic analytical
 construction, not a third arithmetic WX. Boundary t=2 needs Dirichlet and
 the Cantor upper cover. Upper shell and final capstone still to assemble.
+
+R16 — Deterministic sparse mask to literal rational witnesses
+Source registration: 1911bb0df753fc152cf4c65c4e81a4d8436f0e94
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +490 Lean source lines (240 SparseMaskPrelean, 250 IntrinsicSupportPrelean).
+Newly compiled: 0.
+
+SparseMaskPrelean:
+  BD_block_exists: for T>1, a>0, a*T<1, given previous depth p, choose
+  n>p satisfying (1-aT)n > p+2a and m=ceil(T*n)+1.
+  Then T*n<m and a*m<=n-p.
+  sparseBlocks recursively chooses such blocks, E(0)=0.
+  freeMask is zero on [n_j,E_{j+1}) and free on [E_j,n_j).
+  BD_freeCount_end and BD_freeCount_grows_in_gap:
+  endpoint and intermediate finite cardinality bounds.
+  BD_freeCount_all: a*k<=F(k) for every k, with no density premise.
+  BD_sparse_uniform_grid: s log3<=a log2 supplies actual Frostman grid.
+
+IntrinsicSupportPrelean:
+  truncRat is the actual reduced rational of the ternary prefix.
+  BD_truncRat_den_le follows from Rat.den_dvd.
+  BD_truncation_error: |x-r_j|<=3^(-E_{j+1}).
+  BD_truncWitness_good: for 0<t<T, all reduced pairs satisfy the
+  literal remote rationalWitnesses predicate.
+  BD_truncRat_tendsto, BD_truncation_infinite:
+  finite witnesses would put the irrational limit in a finite closed
+  rational image. No unsupported distinct-denominator hypothesis.
+  BD_sparse_approximation_mass_positive: rational exception null.
+  BD_intrinsic_lower: for 1<t and 0<s<delta/t, obtains
+  ofReal(s)<=dimH(approximationSet(t)), with no arithmetic conjecture input.
+  Choose T in (t,delta/s) and a in (s/delta,1/T).
+
+Next: merge both lower exponents by passage to the supremum; boundary
+t=2 via Dirichlet and full Cantor upper cover; dyadic shell count and
+geometric upper receiver, exact conditional remote capstone. The above
+source proof is uncompiled; no Lean closure claim.
