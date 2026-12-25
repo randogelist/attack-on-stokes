@@ -16,6 +16,7 @@ import Spine.PAP687.NativeSemiprimeGram
 import Spine.PAP687.SparseAdjointOperator
 import Spine.PAP687.SparseAdjointGram
 import Spine.PAP687.SignedRamanujanGram
+import Spine.PAP687.SignedGramOccupancy
 import Spine.PAP687.RamanujanLocalGram
 import Spine.PAP687.RestrictedRamanujanGram
 import Spine.PAP687.FullCRTMainGram
