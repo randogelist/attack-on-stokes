@@ -90,4 +90,17 @@ theorem frozenErdosMin_uniformCenteredBudget_iff
   · intro h x hx a
     exact (frozenErdosMin_centeredBudget_iff x hx I a).2 (h x hx a)
 
+
+/-- Any uniform centered-discrepancy estimate with the exact strict
+margin constructs the existing PAP-687 carrier. -/
+def pap687_of_centeredBudget
+    (I : D90UnionBoundInput)
+    (h : ∀ x (hx : 2 ≤ x) (a : ℕ → ℕ),
+      frozenErdosMinCenteredDiscrepancy x I a <
+        (1 - frozenErdosMinHarmonicMass x I) *
+          frozenErdosMinPopulation x I a) : PAP687 where
+  initial := I
+  primeResidueBudget :=
+    (frozenErdosMin_uniformCenteredBudget_iff I).2 h
+
 end Erdos687Jacobs.Spine
