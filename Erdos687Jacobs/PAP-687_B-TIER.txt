@@ -6479,3 +6479,37 @@ Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate, uniformly over
 adversarial centers and sparse signed selectors, below
 (1−H)√N.
+
+
+## 212. D292 — Collapse semiprime joint occupancy to pq class
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/SemiprimeCRTAdapter.lean
+Current source blob:
+  c292d30cb60dcf75324c19a42c24ac4392b3cf7d
+Static source length: 114 lines.
+
+The semiprime CRT data now carries an explicit coprimality
+certificate and the exact joint-divisibility equivalence
+  p|t ∧ q|t ↔ pq|t.
+The new theorem semiprimeIndicator_product collapses the product
+of local divisibility indicators to the single pq indicator.
+The final divisor expansion therefore has the D181 form
+  1 − p·1_{p|t} − q·1_{q|t} + pq·1_{pq|t}.
+This closes the finite CRT occupancy identity at the source
+level, conditional only on the explicit native coprime CRT
+certificate. It is not compiled.
+
+Source delta since D290: +29 candidate Lean lines.
+Cumulative candidate Lean delta: +4,121 lines across 76
+isolated modules.
+Verified Lean delta: +0.
+
+Next:
+1. Instantiate joint_dvd from the native integer divisibility
+   theorem for coprime distinct primes.
+2. Connect the resulting pq-class count to D288's off-diagonal
+   Gram formula.
+3. Preserve ε_p ε_q in the signed double sum.
+4. The only active WX remains the normalized rough-number CRT
+   Gram discrepancy operator estimate below (1−H)√N.
