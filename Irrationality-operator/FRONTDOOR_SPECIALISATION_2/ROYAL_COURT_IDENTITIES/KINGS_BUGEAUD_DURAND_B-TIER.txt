@@ -284,3 +284,26 @@ BugeaudDurand.remote_endpoint_exact — Iff.rfl, standard axioms only.
 Upstream δ and irrationalityExponent preserved and audited.
 This port contains no theorem asserting RemoteEndpoint and no sorry or axiom.
 The actual conditional proof of the proposition from WX-A2 and WX-B3 is the next formal assembly task.
+
+ROUND 6 — PREFIX PRELEAN (NO RESUBMISSION, USER DIRECTION)
+ApproxReceiver R1 failed only at left-neighborhood filter elaboration:
+https://github.com/randogelist/test/actions/runs/51704232893/job/159832771521.
+Seven rational-witness/stratum lemmas and continuity printed clean standard
+axiom dependencies during the failed build. This is diagnostic evidence,
+not a native PASS of the module. Filter repair source commit
+9f83d7bbede38da46f5515ec668d288aa5798b62; uncompiled.
+New PrefixPrelean module source and registration commit:
+6e1a2e17814030f037a1465f614e5acc1e0baef9.
+Prepared declarations: ternaryNumerator, restrictWord, hitPairs,
+hitMultiplicity, prefixMass, collisionCount, LocalCollisionEstimate.
+Prepared proof lemmas:
+ BD_restrict_comp, BD_restrict_self, BD_mem_extensions,
+ BD_cross_identity, BD_cross_unique, BD_prefix_partition,
+ BD_prefix_terminal, BD_collision_le_mass_sq.
+BD_cross_unique proves equality of rational values under separation; exact
+uniqueness of reduced fraction representatives still a next bridge.
+BD_prefix_partition is conservation of finite hit multiplicities across
+intermediate prefixes. BD_collision_le_mass_sq is the unconditional
+unweighted baseline only. LocalCollisionEstimate states the weighted local
+arithmetic hypothesis; it does not assert the hypothesis is true.
+No CI request was made for either the repair or PrefixPrelean.
