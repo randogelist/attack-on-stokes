@@ -5089,3 +5089,144 @@ Next downstream attachment:
 Active primitive WX remains one: prove the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient L2 control.
+
+
+## 139. D237 — Native unit-character norm attachment
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NativeCharacterNorm.lean
+Source blob:
+  0c04e74515d23fe8b8442a2b43c720d10d6dc78b
+Static source length: 28 lines.
+Imports the project's NativeMathlib theorem
+  DirichletCharacter.unit_norm_eq_one
+from NumberTheory/DirichletCharacter/Bounds.lean.
+This is the actual norm-one endpoint for complex Dirichlet
+characters on units. It is source-attached, not worker-verified.
+It supplies the unit-modulus field required by D234.
+
+## 140. D238 — Coefficient-aware packet Cauchy receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PacketCauchySchwarz.lean
+Source blob:
+  f35ef2acf53f71418a52f22b174b2f5100af4d06
+Static source length: 42 lines.
+The finite Cauchy-Schwarz inequality is represented as an explicit
+certificate and projected through packetPairing_norm_le. This
+avoids relying on an unchecked Mathlib theorem name in a
+precompile-only source. A later adapter should replace the
+certificate field with the pinned finite-sum Cauchy-Schwarz lemma.
+
+## 141. D239 — Local Ramanujan Gram PSD receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RamanujanGramPSD.lean
+Source blob:
+  b59a1f2d7406b0ec1bf747f0ec68c4f58578d619
+Static source length: 40 lines.
+Defines the qI−J quadratic form and candidate exact identity
+  q Σ_b |v_b|² − |Σ_b v_b|².
+The mean-zero PSD statement is downstream of that identity.
+The additive Ramanujan identification and CRT tensorization
+remain separate attachments.
+
+## 142. D240 — Uniform adversarial-center budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/AdversarialCenterBudget.lean
+Source blob:
+  cdcebbc8414d564c820d804f34cd98395f04a066
+Static source length: 54 lines.
+Defines finite center assignments, a subtype of unit signs,
+and an explicit UniformAdversarialBound receiver. It records
+the supremum over all adversarial centers/signs as an explicit
+hypothesis, rather than selecting a non-adversarial center.
+
+## 143. D241 — Depthwise packet budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/DepthwisePacketBudget.lean
+Source blob:
+  2586e660c907a57ad09b03c811cefea51a199c2a
+Static source length: 55 lines.
+Combines per-depth coefficient and operator costs, preserving
+the k=0,…,K losses. It supplies monotonicity and nonnegativity
+receivers for the bounded-depth Type-II decomposition.
+
+## 144. D242 — Concrete CRT residue-family adapter
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTResidueAdapter.lean
+Source blob:
+  d7bf5b2eef0a48eae1568948bb34c264c70c1062
+Static source length: 39 lines.
+Defines a dependent residue family p↦ZMod(modulus p), the exact
+integer hit relation, finite occupancy, and centered discrepancy.
+The density 1/p and primality of each modulus remain explicit
+arithmetic specialization data.
+
+## 145. D243 — Residual-kernel operator L2 receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/ResidualOperatorL2.lean
+Source blob:
+  fc9b11edda3b133ea7bced3fbb346da62822b42d
+Static source length: 43 lines.
+Packages a uniform finite-kernel bilinear L2 estimate as an
+explicit operator-bound structure and exposes the residual
+pairing theorem consumed by the Gram budget.
+
+## 146. D244 — Multilinear depth receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/MultilinearDepthReceiver.lean
+Source blob:
+  f95866683dcc04c3dc4fc819d110293e39f6117c
+Static source length: 41 lines.
+Combines each depth's coefficient/operator estimate into the
+total bounded-depth budget. It is a receiver only; no Type-II
+bound for any depth is asserted.
+
+## 147. Four-round prelean inventory
+
+New modules:
+- NativeCharacterNorm.lean: 28 lines.
+- PacketCauchySchwarz.lean: 42 lines.
+- RamanujanGramPSD.lean: 40 lines.
+- AdversarialCenterBudget.lean: 54 lines.
+- DepthwisePacketBudget.lean: 55 lines.
+- CRTResidueAdapter.lean: 39 lines.
+- ResidualOperatorL2.lean: 43 lines.
+- MultilinearDepthReceiver.lean: 41 lines.
+
+Batch candidate Lean delta: +342 lines.
+Cumulative candidate Lean delta: +2,098 lines across 37
+isolated modules.
+Verified Lean delta: +0.
+
+Static correction/quality boundary:
+- NativeCharacterNorm now points to the exact native
+  unit_norm_eq_one theorem; no norm-one fact is conjectured.
+- PacketCauchySchwarz keeps the inequality explicit pending
+  a pinned theorem adapter.
+- The previous unit-sign alphabet is represented as a subtype
+  {z : ℂ // z=1 ∨ z=−1}.
+- No module is imported into main.lean.
+- No local Lean/Lake/kernel execution.
+- No native worker request or serious attempt running.
+
+Next prelean attachment:
+1. Instantiate D224 using D237 and native orthogonality.
+2. Prove the conjugation/inversion adapter from D237's norm-one
+   theorem and complex norm identities.
+3. Attach D239's local Gram to the exact additive Ramanujan
+   evaluation and D235 tensor receiver.
+4. Instantiate D242 with prime moduli and density 1/p.
+5. Replace the explicit PacketCauchySchwarz certificate and
+   ResidualOperatorL2 hypothesis with a proved PAP ℓ² estimate.
+6. Feed the D204 multilinear bound into D244 and D219.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
