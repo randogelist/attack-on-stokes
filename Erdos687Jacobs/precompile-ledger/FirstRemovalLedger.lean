@@ -34,6 +34,14 @@ theorem ledger_conservation (S : ℕ → Finset α) (N : ℕ)
       have hstep := Finset.card_sdiff_add_card_eq_card
         (hnested N (Nat.lt_succ_self N))
       change (S N \ S (N + 1)).card + (S (N + 1)).card = (S N).card at hstep
-      omega
+      calc
+        (S (N + 1)).card +
+            ((∑ i ∈ Finset.range N, (removal S i).card) +
+              (S N \ S (N + 1)).card)
+            = ((S N \ S (N + 1)).card + (S (N + 1)).card) +
+                ∑ i ∈ Finset.range N, (removal S i).card := by omega
+        _ = (S N).card + ∑ i ∈ Finset.range N, (removal S i).card := by
+          rw [hstep]
+        _ = (S 0).card := ih
 
 end Erdos687FirstRemoval
