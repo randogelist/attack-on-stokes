@@ -64,7 +64,25 @@ theorem orderedWord_leibniz
         ((orderedWordSplits (i :: w)).map
           (orderedWordTerm D f g)).sum
       rw [ih, orderedWordDeriv_list_sum D hadd hzero i]
-      simp [orderedWordSplits, orderedWordTerm, hmul,
-        List.map_append, List.sum_append]
+      have hterm (p : List ι × List ι) :
+          D i (orderedWordTerm D f g p) =
+            orderedWordTerm D f g (i :: p.1, p.2) +
+              orderedWordTerm D f g (p.1, i :: p.2) := by
+        simpa [orderedWordTerm, orderedWordDeriv] using
+          hmul i (orderedWordDeriv D p.1 f) (orderedWordDeriv D p.2 g)
+      calc
+        ((List.map (D i ∘ orderedWordTerm D f g) (orderedWordSplits w)).sum)
+            =
+          (List.map
+            (fun p => orderedWordTerm D f g (i :: p.1, p.2) +
+              orderedWordTerm D f g (p.1, i :: p.2))
+            (orderedWordSplits w)).sum := by
+              apply List.sum_congr
+              intro p hp
+              exact hterm p
+        _ =
+          ((orderedWordSplits (i :: w)).map
+            (orderedWordTerm D f g)).sum := by
+              simp [orderedWordSplits, List.map_append, List.sum_append]
 
 end OMA.S_mo_152672.Spine
