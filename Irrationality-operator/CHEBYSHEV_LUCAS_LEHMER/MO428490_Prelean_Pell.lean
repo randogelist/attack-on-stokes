@@ -83,14 +83,11 @@ theorem lucasU4_gcd_dvd (m n : ℕ) :
 theorem gcd_add_of_dvd_right (a b c : ℕ) (hc : a ∣ c) :
     Nat.gcd a (b + c) = Nat.gcd a b := by
   apply Nat.dvd_antisymm
-  · apply Nat.gcd_greatest
+  · apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_left a (b+c)
     · exact (Nat.dvd_add_iff_left
         (Nat.dvd_trans (Nat.gcd_dvd_left a (b+c)) hc)).mp
           (Nat.gcd_dvd_right a (b+c))
-    · intro d hda hdb
-      apply Nat.dvd_gcd hda
-      exact (Nat.dvd_add_iff_left (Nat.dvd_trans hda hc)).mpr hdb
   · apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_left a b
     · exact Nat.dvd_add (Nat.gcd_dvd_right a b) (Nat.dvd_trans (Nat.gcd_dvd_left a b) hc)
@@ -100,15 +97,12 @@ theorem gcd_mul_left_cancel_of_coprime (a x y : ℕ)
     (hcop : Nat.Coprime a x) :
     Nat.gcd a (x*y) = Nat.gcd a y := by
   apply Nat.dvd_antisymm
-  · apply Nat.gcd_greatest
+  · apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_left a (x*y)
     · have hdx : Nat.Coprime (Nat.gcd a (x*y)) x :=
         hcop.coprime_dvd_left (Nat.gcd_dvd_left a (x*y))
       exact (hdx.dvd_mul_right).mp
         (by simpa [mul_comm] using Nat.gcd_dvd_right a (x*y))
-    · intro d hda hprod
-      have hdx : Nat.Coprime d x := hcop.coprime_dvd_left hda
-      exact (hdx.dvd_mul_right).mp (by simpa [mul_comm] using hprod)
   · apply Nat.dvd_gcd
     · exact Nat.gcd_dvd_left a y
     · exact dvd_mul_of_dvd_right (Nat.gcd_dvd_right a y) x
@@ -145,13 +139,14 @@ induction on the two indices. -/
 theorem pell_yn_strong_divisibility (m n : ℕ) :
     Nat.gcd (Pell.yn pellParam m) (Pell.yn pellParam n) =
       Pell.yn pellParam (Nat.gcd m n) := by
-  refine Nat.gcd.induction m n ?_ ?_
-  · intro n
-    simp [Pell.yn_zero]
-  · intro m n hm ih
-    have hmpos : 0 < m := Nat.pos_of_ne_zero hm
-    rw [pell_yn_gcd_euclidean m n hmpos, Nat.gcd_comm,
-      ih, ← Nat.gcd_rec]
+  induction m, n using Nat.gcd.induction with
+  | H0 =>
+      simp [Pell.yn_zero]
+  | H1 m n hm ih =>
+      have hmpos : 0 < m := Nat.pos_of_ne_zero hm
+      rw [← Nat.gcd_rec m n] at ih
+      rw [pell_yn_gcd_euclidean m n hmpos, Nat.gcd_comm]
+      exact ih
 
 /-- Full strong divisibility for the c=4 Lucas-U sequence. -/
 theorem lucasU4_strong_divisibility (m n : ℕ) :
