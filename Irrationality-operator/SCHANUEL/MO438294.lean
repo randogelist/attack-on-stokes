@@ -30,7 +30,7 @@ theorem squarefree_sqrt_irrational (d : ℕ) (hd : 2 ≤ d) (hs : Squarefree d) 
     Irrational (Real.sqrt d) := by
   apply irrational_sqrt_natCast_iff.mpr
   rintro ⟨k, hk⟩
-  have hdiv : k * k ∣ d := by rw [hk]; exact dvd_refl _
+  have hdiv : k * k ∣ d := by rw [hk]
   have hu : IsUnit k := hs k hdiv
   have hk1 : k = 1 := Nat.isUnit_iff.mp hu
   simp [hk1] at hk
@@ -89,21 +89,21 @@ theorem independent_of_adjoin_trdeg (v : Fin 2 → ℂ)
   let K := adjoin ℚ (Set.range v)
   let w : Fin 2 → K := fun i => ⟨v i, subset_adjoin ℚ _ ⟨i, rfl⟩⟩
   let L := adjoin ℚ (Set.range w)
-  have himg : K.subtype '' Set.range w = Set.range v := by
+  have himg : K.val '' Set.range w = Set.range v := by
     ext x
     constructor
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
       exact ⟨i, rfl⟩
     · rintro ⟨i, rfl⟩
       exact ⟨w i, ⟨i, rfl⟩, rfl⟩
-  have hmap : L.map K.subtype = K := by
-    change (adjoin ℚ (Set.range w)).map K.subtype = K
+  have hmap : L.map K.val = K := by
+    change (adjoin ℚ (Set.range w)).map K.val = K
     rw [IntermediateField.adjoin_map, himg]
   have htop : L = ⊤ := by
     apply top_unique
     intro x _
-    have hx : (x : ℂ) ∈ L.map K.subtype := by rw [hmap]; exact x.property
-    change ∃ y ∈ L, K.subtype y = (x : ℂ) at hx
+    have hx : (x : ℂ) ∈ L.map K.val := by rw [hmap]; exact x.property
+    change ∃ y ∈ L, K.val y = (x : ℂ) at hx
     obtain ⟨y, hy, hyx⟩ := hx
     have he : y = x := Subtype.ext hyx
     simpa [he] using hy
@@ -120,7 +120,7 @@ theorem independent_of_adjoin_trdeg (v : Fin 2 → ℂ)
     simpa [K] using hv
   have hw := (Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite ℚ w hcard)
   have hi := (isTranscendenceBasis_iff_algebraicIndependent_isAlgebraic.mp hw).1
-  simpa [w, Function.comp_def] using hi.map' (f := K.subtype) K.subtype.injective
+  simpa [w, Function.comp_def] using hi.map' (f := K.val) K.val.injective
 
 /-- Exact reduction to the rank-two input, with no numerical approximation. -/
 theorem MO_438294_from_schanuel (hS : SchanuelInput) : endpoint := by
