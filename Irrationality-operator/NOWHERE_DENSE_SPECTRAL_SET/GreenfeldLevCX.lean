@@ -14,7 +14,7 @@ noncomputable section
 namespace NowhereDenseSpectralNative
 
 open MeasureTheory Set Filter
-open scoped ENNReal Topology
+open scoped ENNReal Topology ContDiff
 
 def GL_separated {d : ℕ} (δ : ℝ) (Λ : Set (X d)) : Prop :=
   ∀ a ∈ Λ, ∀ b ∈ Λ, a ≠ b → δ ≤ dist a b
@@ -45,7 +45,7 @@ uniform infinity bound. The local finite sum is measurable. -/
 def CX_GL_duality : Prop :=
   ∀ (d : ℕ) (δ : ℝ) (Λ : ℕ → Set (X d)) (L : Set (X d)),
     0 < δ → (∀ n, GL_separated δ (Λ n)) → GL_weak Λ L →
-    ∀ φ : X d → ℝ, ContDiff ℝ ⊤ φ → HasCompactSupport φ →
+    ∀ φ : X d → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
       (∀ x, 0 ≤ φ x) → (∫ x, φ x) = 1 →
       (∀ n, AEStronglyMeasurable (GL_testSum (Λ n) φ) volume) ∧
       ∃ C : ℝ, 0 ≤ C ∧
@@ -109,7 +109,7 @@ theorem NDS_GL_test_identity_of_moving {d : ℕ} (G : CX_GL_duality)
     (δ : ℝ) (Λ : ℕ → Set (X d)) (L : Set (X d))
     (hδ : 0 < δ) (hs : ∀ n, GL_separated δ (Λ n)) (hw : GL_weak Λ L)
     (f : ℕ → X d → ℝ) (g φ : X d → ℝ)
-    (hφ : ContDiff ℝ ⊤ φ) (hcφ : HasCompactSupport φ)
+    (hφ : ContDiff ℝ ∞ φ) (hcφ : HasCompactSupport φ)
     (hnφ : ∀ x, 0 ≤ φ x) (h1 : (∫ x, φ x) = 1)
     (hf : ∀ n, Integrable (f n) volume) (hg : Integrable g volume)
     (hL1 : Tendsto (fun n => ∫ x, ‖f n x-g x‖) atTop (𝓝 0))
