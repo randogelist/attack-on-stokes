@@ -1158,3 +1158,15 @@ be o(N_R) or at least below (1−H)N_R.
 
 This is the same PAP-687/WX in a more geometric coordinate system.
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D160 — Shift sign
+
+The change of variable in D160 must be u=t−b_p, not u=t+b_p.
+Indeed k_pP=c_p+p b_p and
+  m=c_p+p t=k_pP+p(t−b_p).
+With u=t−b_p, the interval endpoints are exactly
+  ceil((1−R−k_pP)/p) ≤ u ≤ floor((B−R−k_pP)/p).
+The roughness equivalence gcd(m,P)=1 iff gcd(u,P)=1 remains valid.
+The earlier plus-sign substitution is withdrawn. D160's stated
+Beatty-window location is correct with this corrected substitution.
