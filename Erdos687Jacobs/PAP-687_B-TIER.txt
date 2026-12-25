@@ -3767,3 +3767,119 @@ No proof of this transfer lemma is recorded. It is the same
 single active PAP-687 WX, stated as a concrete donor interface.
 
 Lean source delta: +0. No precompile or worker request.
+
+
+## 89. D200 — Exact finite inclusion–exclusion for the z-smooth support
+
+This gives an exact way to expose the support obstruction in D194
+and to connect it to bilinear prime-factor decompositions.
+
+For squarefree e, let
+  Ω_z(e)={q prime:q|e and q>z},
+  j_z(e)=|Ω_z(e)|.
+Then
+  1_{P⁺(e)≤z}
+    =Σ_{k≥0} (−1)^k binom(j_z(e),k).
+The sum is finite and equals 1 if j_z(e)=0 and 0 otherwise.
+If e≤Y, then
+  j_z(e)≤J(Y,z):=floor(log Y/log z).
+Therefore, for any coefficient F(e),
+  Σ_{e≤Y, μ²(e)=1, P⁺(e)≤z} μ(e)χ(e)F(e)
+  =Σ_{k=0}^{J(Y,z)} (−1)^k/k!
+      Σ_{\substack{q_1,…,q_k>z\\ distinct primes}}
+      Σ_{\substack{m≤Y/(q_1…q_k)\\
+                    μ²(m)=1\\(m,q_1…q_k)=1}}
+        μ(mq_1…q_k)χ(mq_1…q_k)
+        F(mq_1…q_k).                              (R11)
+The ordered q-tuples and factor 1/k! count each k-element subset
+of Ω_z(e) exactly once. Since all factors are squarefree and
+coprime, μ(mq_1…q_k)=μ(m)(−1)^k and
+χ(mq_1…q_k)=χ(m)∏χ(q_i). Thus the outer sign cancels the Möbius
+sign, and (R11) may equivalently be written with positive
+combinatorial sign and coefficient μ(m)χ(m)∏χ(q_i).
+
+This is an exact finite identity. It transforms the z-smooth
+Möbius sum into a finite family of sums with k explicit
+prime factors q_i>z and one residual squarefree factor m.
+The number of explicit large prime factors is at most
+J(Y,z), which is bounded when Y is a fixed power of x and
+z=x^θ.
+
+For the PAP weight F(e)=W(e)G_{e,d}(h), the dependence on the
+product q_1…q_k remains. If W is smooth and G has a usable
+bilinear separation, the k=1 term is a Type-I/II prime-factor
+sum and the higher k terms have bounded prime-factor depth.
+This is the exact place where the existing Vaughan/Harman
+prime-sum machinery may attach.
+
+LIMITATION:
+The identity alone gives no cancellation. The q_i are prime
+factors of e, not the outer PAP prime p; their ranges and the
+weight F(mq_1…q_k) are coupled. The interval endpoints in G_e
+still depend on the full product e. A bilinear or multilinear
+separation of that product weight is required, with total
+coefficient norms summed over k≤J(Y,z). Taking absolute values
+over the q_i or m loses the Möbius cancellation.
+
+A parameter observation: if Y≤x^C and z=x^θ, then
+  J(Y,z)≤floor(C/θ),
+a constant independent of x. Thus the support restriction has
+bounded prime-factor depth in every polynomially truncated
+e-range. This is useful for a finite-depth Vaughan-style
+decomposition, but does not bound the residual multilinear sums.
+
+## 90. D201 — Exact dyadic factorization of the geometric weight
+
+For a fixed Fourier frequency h mod d, write
+  G_{e,d}(h)=Σ_{m∈J_e}e_d(hm),
+  J_e={m∈Z:A≤em<A+B}.
+Equivalently, by exchanging the finite e- and m-sums,
+  Σ_{e≤Y, μ²(e)=1,P⁺(e)≤z}
+      μ(e)χ(e)G_{e,d}(h)
+   =Σ_{m∈Z} e_d(hm)
+      Σ_{\substack{e≤Y,\ e m∈[A,A+B)\\
+                    μ²(e)=1,\ P⁺(e)≤z}}
+           μ(e)χ(e).                               (R12)
+Only finitely many m occur for e≤Y. For each fixed nonzero m,
+the e-range is the interval
+  A/m ≤ e < (A+B)/m
+with endpoints reversed when m<0, intersected with [1,Y].
+Thus the geometric weight can be removed from the e-sum at the
+cost of a short interval whose endpoints depend on m.
+
+The m=0 term, if 0 lies in [A,A+B), contributes
+  Σ_{e≤Y,P⁺(e)≤z} μ(e)χ(e)
+and must be kept separately; it is not covered by division by m.
+
+D200 can now be applied to each inner interval in (R12). This
+produces bounded-depth prime-factor sums with an interval cutoff
+depending on m. The outer additive phase e_d(hm) is independent
+of e, which is an advantage over the original inverse-residue
+phase. The remaining obstacle is uniformity in m and the
+summation over m, whose number can be as large as O(B) in the
+untruncated original range.
+
+D201 is an exact finite Fubini/factorization identity. It does
+not estimate the interval-restricted smooth Möbius sums.
+
+## 91. Updated active register
+
+The exact bridge is now:
+  D192: inverse-residue phase -> Dirichlet characters;
+  D200: z-smooth support -> bounded-depth explicit primes >z
+        plus a residual squarefree factor, on polynomial e-ranges;
+  D201: geometric interval weight -> outer additive m-phase and
+        interval-restricted smooth Möbius prefixes.
+
+This is a more concrete Vaughan/Harman interface. The next
+quantitative target is a uniform interval estimate for the
+residual factor m in D200, with the product weight from D201,
+and a coefficient norm summable over the bounded depth k.
+
+No claim of Type II cancellation is imported from the donor
+projects. Their Type II endpoint remains open in its own scope.
+
+Active primitive WX remains one: prove the bounded-depth
+multilinear smooth-Möbius packet estimate from D200-D201 with
+the coefficient norm required by the PAP adjoint Gram budget.
+Lean source delta: +0. No precompile or worker request.
