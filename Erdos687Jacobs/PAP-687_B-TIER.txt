@@ -9031,3 +9031,136 @@ through D145/D141. All other listed items are interfaces,
 identities, candidate donors, or downstream receivers.
 
 Remaining WX endpoints: 1
+
+
+
+## 292. D363 — Uniform all-block large-q singular-factor bound
+
+This strengthens D348 from the top dyadic block to every
+dyadic block P∈[z,x], for θ=2/5.
+
+Let p∈(P,2P] and let J_p be the offset interval in a p-class,
+with length L_p≤B/p+1. For the D148 moment order choose
+  j=ceil(c log P/loglog P)
+with fixed c>0. Since P≥z=x^{2/5},
+  log P≥(2/5)log x,
+and
+  log L_p≤log(B/P+1)≤log B
+          =log x+O(loglog x).
+Also L_p/j²→∞ uniformly in P∈[z,x], because its minimum
+occurs at P≈x and is of order
+  (loglog x)^{A+2}/c².
+
+For any distinct offsets h_a,h_b∈J_p,
+  0<|h_a−h_b|<L_p.
+For q>L_p, no such q divides any offset difference, so
+  ν_q(H)=j.
+If q>L_p>j, Bernoulli's inequality gives
+  1−j/q ≤ (1−1/q)^j,
+hence the normalized local factor
+  F_q(H)=[1−ν_q(H)/q]/(1−1/q)^j
+is at most one.
+
+For 2j<q≤L_p,
+  log F_q(H)≤C c_q(H)/q,
+and
+  c_q(H)≤Σ_{a<b}1_{q|h_a−h_b}.
+For each fixed pair difference d,
+  Σ_{q>2j,q|d}1/q
+   ≤ [log L_p/log(2j)]/(2j)
+   = log L_p/[2j log(2j)].
+Therefore
+  Σ_{2j<q≤L_p} c_q(H)/q
+   ≤ binom(j,2) log L_p/[2j log(2j)]
+   ≪ j log L_p/log(2j).
+
+But j log(2j)≍c log P, and
+  log L_p/log P
+   ≤ log B/log z
+   = 5/2+o(1).
+Thus
+  Σ_{q>2j} log^+ F_q(H) ≪_c j
+uniformly for every offset tuple, every p∈(P,2P], and
+every dyadic P∈[z,x].
+
+Consequently the complete large-q collision singular factor
+satisfies
+  ∏_{2j<q≤z}F_q(H) ≤ exp(C_c j)
+uniformly over all dyadic blocks, not merely the top block.
+
+This is a deterministic pointwise bound. It uses only the
+short offset diameter and the chosen moment order. No
+averaging, forest expansion, or D125 transfer is needed for
+the q>2j collision singular factor.
+
+
+## 293. CORRECTION — Scope of D348
+
+D348's top-block restriction is unnecessary for the
+large-q collision singular factor. D363 proves the same
+exp(O(j)) bound uniformly for all dyadic blocks P∈[z,x],
+after choosing j≈c log P/loglog P.
+
+This does NOT control the actual roughness factors
+q | (r+p h_i). As D360 emphasizes, collision divisors
+q | (h_i−h_l) and roughness divisors q | (r+p h_i)
+are distinct. D363 closes only the normalized offset
+collision singular-series tail.
+
+
+## 294. D364 — Exact split of the factorial-moment local product
+
+For a fixed distinct offset tuple H and a prime q≤z, put
+  F_q(H)=[1−ν_q(H)/q]/(1−1/q)^j.
+
+Split
+  S_z(H)=S_{≤2j}(H) S_{(2j,z]}(H).
+
+D363 proves the pointwise bound
+  S_{(2j,z]}(H)≤exp(Cj)
+uniformly in all dyadic blocks, provided L_p/j²→∞ and
+the stated B,z,θ parameters hold.
+
+Thus the only averaged singular-series factor still requiring
+a separate estimate is
+  S_{≤2j}(H)=∏_{q≤2j}F_q(H).
+
+D351's CRT dualization and D352's dimension-one upper sieve
+are designed for exactly this small-q product. Their
+unweighted-offset estimate can therefore be used after D363
+without any large-q forest sum.
+
+However, the actual factorial moment still includes the
+base-variable roughness indicator
+  ∏_i 1_{gcd(r+p h_i,P(z))=1}.
+D363-D364 do not bound this indicator or its average. The
+weighted transfer problem D355-D361 remains.
+
+
+## 295. D365 — Parameter audit for the uniform collision bound
+
+For P∈[x^{2/5},x], take
+  j=ceil(c log P/loglog P),
+  L_p≈B/P.
+
+Then uniformly:
+  L_p/j² ≳ (loglog x)^{A+2}/c² →∞,
+and
+  log L_p/log P ≤ 5/2+o(1).
+
+Hence the constants in D363 can be chosen independently
+of the dyadic block P and the translated interval.
+
+The low-q part q≤2j is also within the finite-interval range:
+  (2j)^{1+δ}<L_p
+for any fixed 0<δ<1 and sufficiently large x, because
+L_p/j²→∞. This permits a dimension-one Selberg level
+D=(2j)^{1+δ}<L_p with sieve parameter 1+δ.
+
+Therefore the unweighted small-q average route D351-D353
+and the pointwise large-q bound D363 are simultaneously
+parameter-compatible across all dyadic blocks.
+
+Still open: transfer from unweighted H to the actual
+base-point-weighted rough factorial moment, including
+q>2j divisibility of r+p h_i. HM/PAP-687 remains WX.
