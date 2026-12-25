@@ -1,0 +1,298 @@
+# PAP-687_B-TIER.txt
+
+Branch: main
+Target: Frozen PAP-687
+Mode: B-Tier
+Version: 1
+Status: one active primitive WX endpoint — PAP-687 itself.
+
+## 0. Frozen target
+
+Choose functions B(x), z(x) with z(x)≤x and
+  B(x)=O(x log²x (loglog x)^C)
+for one fixed C≥0.
+
+For every x≥2 and every assignment a(p) of one forbidden residue
+class modulo each prime p≤x, define
+  S_{x,a}={1≤n≤B(x): n≠a(p) (mod p) for every prime p≤z(x)}.
+
+PAP-687 is the uniform strict occupancy inequality
+  Σ_{z(x)<p≤x} #{n∈S_{x,a}:n≡a(p) (mod p)} < |S_{x,a}|.
+It implies a survivor avoiding all assigned classes p≤x by the
+finite union bound. The downstream Lean conditional closure from
+PAP-687 to the selected Maier–Pomerance conclusion has native
+build evidence; PAP-687 itself is not proved.
+
+Frozen specification:
+  Erdos687Jacobs/ERDOS687_PAP_FROZEN.md
+Conditional Lean endpoint:
+  Erdos687Jacobs.Spine.PAP687_conditional_closure
+Native build run:
+  51721848815, exact target +Erdos687Jacobs.Spine.PAPClosure:leanArts,
+  exit 0. This verifies only the conditional downstream chain.
+
+## 1. Definitions and exact reductions
+
+### D140 — Coupled short-interval reindexing (AX)
+
+For z<p≤x, let r_p∈[0,p) represent a(p) modulo p. Write every
+hit uniquely as n=r_p+pm. Then the admissible m form a consecutive
+interval I_p, and for q≤z the small-prime condition becomes
+  m≠b_q^(p) (mod q),
+  b_q^(p)=(a(q)-r_p)p⁻¹ (mod q).
+If S_z(I,b) counts integers in I avoiding all assigned classes
+modulo q≤z, then exactly
+  #{n∈S_{x,a}:n≡a(p) (mod p)}=S_z(I_p,b^(p)).
+Thus PAP-687 is equivalent to
+  Σ_{z<p≤x} S_z(I_p,b^(p)) < S_z([1,B],a).
+The transformed shifts are coupled through the original labels;
+they are not independent random residue systems.
+
+### D141 — Maximal residue discrepancy (AX)
+
+Let N=|S| and
+  M_p(b)=#{n∈S:n≡b (mod p)},
+  D_p=max_{b mod p}|M_p(b)-N/p|,
+  H=Σ_{z<p≤x}1/p.
+Then
+  Σ_p M_p(a(p))≤HN+Σ_pD_p.
+It is sufficient that
+  Σ_pD_p<(1-H)N.                                      (D141)
+
+For F(α)=Σ_{n∈S}e(nα), exact Fourier orthogonality and Cauchy give
+  D_p≤p⁻¹/²(Σ_{1≤h<p}|F(h/p)|²)¹/²,
+and
+  Σ_pD_p≤H¹/²(Σ_pΣ_{1≤h<p}|F(h/p)|²)¹/².
+The fractions h/p are distinct and x⁻²-separated. The generic
+additive large sieve gives
+  Σ_pΣ_h|F(h/p)|²≤(B+x²)N.
+Hence a sufficient condition is
+  H(B+x²)<(1-H)²N.
+At z=x^θ, H→log(1/θ). The generic bound is too weak at
+B≈x log²x and N≈x log x; its x² term loses a factor of order
+sqrt(x/log x). The required improvement must use the small-prime
+sifted structure of S.
+
+## 2. Three theorem/operator donors (D142)
+
+### Donor 1 — Dimension-one lower linear sieve
+
+Purpose: establish N=|S|≫B/log z uniformly in the arbitrary
+small-prime residue labels.
+
+Let R solve R≡a(q) mod q for all q≤z. Then
+  q | (n-R) iff n≡a(q) mod q.
+So S is the ordinary divisibility-sifted set of the translated
+interval [1,B]-R. For every squarefree d supported on q≤z,
+the count of n∈[1,B] with d|(n-R) is B/d+O(1), uniformly in R.
+
+Take D=z^(2+δ), with δ>0 small and D<B. The lower linear-sieve
+parameter is s=log D/log z=2+δ>2, where the dimension-one lower
+sieve function is positive. The total divisor remainder from the
+finite lower-sieve weights is O(D(log D)^C0) for a fixed exponent
+C0, which is o(B/log z) when θ<1/2 with a fixed margin and
+D=x^(θ(2+δ)).
+Candidate conclusion:
+  |S|≫B/log z.
+Evidence boundary: classical theorem port / paper derivation, not
+currently a completed Lean lower-linear-sieve theorem. The native
+Mathlib SelbergSieve file is an upper-bound sieve.
+
+### Donor 2 — Selberg Λ² upper sieve and native Gram identities
+
+Native source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/SelbergSieve.lean
+Important declarations:
+  siftedSum_le_mainSum_errSum_of_UpperBoundSieve
+  upperMoebius_of_lambda_sq
+  lambdaSquared_mainSum_eq_diag_quad_form
+
+Compiled project donor:
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+Important declarations:
+  FrontierPrime.SW.split_gram_union
+  FrontierPrime.SW.splitDiagonal
+  FrontierPrime.SW.split_plan_form
+  FrontierPrime.SW.split_lift_total
+Exact donor build previously passed in run 51717278363.
+
+Use: upper-bound a p-fiber after D140's substitution m=(n-r_p)/p.
+For squarefree d supported on q≤z, the simultaneous local
+restrictions specify one CRT class modulo d, so interval counts
+have main term |I_p|/d and O(1) remainder. Selberg Λ² gives
+main term plus weighted divisor error; Gram diagonalization
+optimizes the finite quadratic main term.
+
+Limitations:
+- For p≈x, |I_p|≈B/p≈log²x, so a pointwise sieve cannot reach
+  level z=x^θ. The p-fiber errors must be averaged over p.
+- SplitWeights is the exact split-prime density specialization,
+  not yet the arbitrary ν_q(A)/q PAP incidence profile.
+- D112 is a paper-level generic variable-density Gram extension;
+  it is not yet a new native theorem.
+
+### Donor 3 — Bombieri–Davenport multiplicative large sieve
+
+Classical inequality:
+  Σ_{q≤Q} q/φ(q) Σ_{χ mod q}^*
+      |Σ_{n≤N} a_n χ(n)|²
+    ≤ (Q²+N) Σ_{n≤N}|a_n|².
+
+Project-native research derivations:
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/URH_LOCAL_PRIME_WINDOW.md
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/URH_DIRECT_MERTENS_ENERGY.md
+The first records the Bombieri–Davenport inequality and its compact
+prime-window use; the second records its conductor-average form.
+These are project research sources, not a Lean theorem imported
+into the Erdős package.
+
+Use: D137 recombines additive frequencies into one function G_l(u)
+on U_l. Its nonprincipal multiplicative-character coefficient
+energy is exactly Var(G_l). A dual large sieve is a natural way to
+combine these packets across moduli and avoid D136's separate
+per-modulus GRH estimate and √φ(l) loss.
+
+Limitations:
+- Standard Q²+N barrier remains.
+- Current lcm support l≤Z², so Q=Z²=x^(2θ) yields Q²=x^(4θ),
+  too large compared with N≈x throughout θ>e⁻¹.
+- Need sparse squarefree-modulus savings, a shorter-modulus
+  decomposition, or a stronger variance profile.
+- Principal character is separate and is handled by D133-D134.
+
+Non-transfer warning:
+Bombieri–Vinogradov and Brun–Titchmarsh concern primes in
+arithmetic progressions. They do not directly bound integers in
+the adversarially sifted set S hitting a(p). They can only enter
+after a valid character/large-sieve reduction.
+
+## 3. Scale window (D140/D142)
+
+Set z=x^θ and B≈x log²x(loglog x)^C.
+The expected large-prime main-term ratio is
+  H(z,x)→log(1/θ),
+which is <1 when θ>e⁻¹.
+
+The initial lower-sieve parameter is asymptotically 1/θ, and
+the dimension-one lower function is positive for 1/θ>2,
+suggesting θ<1/2.
+
+Candidate window:
+  e⁻¹ < θ < 1/2.
+This is only main-term compatibility. It does not prove the
+uniform coupled short-interval inequality.
+
+## 4. D143 — Exact pair-correlation identity for the D141 Fourier energy
+
+For each prime p in (z,x], put
+  V_p=Σ_{b mod p}(M_p(b)-N/p)².
+Since M_p(b) is an integer count,
+  Σ_b M_p(b)²
+    = #{(n,m)∈S²:p|(n-m)}.
+Therefore the exact identity is
+  V_p
+   = #{(n,m)∈S²:p|(n-m)} - N²/p
+   = N + #{(n,m)∈S²:n≠m, p|(n-m)} - N²/p.
+
+Summing over p gives
+  Σ_p V_p
+   = N(π(x)-π(z))
+     + Σ_{n≠m∈S} ω_{(z,x]}(|n-m|)
+     - H N²,
+where ω_(z,x](d)=#{z<p≤x:p|d}.
+
+Also by Fourier orthogonality,
+  Σ_{h=1}^{p-1}|F(h/p)|² = p V_p.
+Thus D141's energy is exactly a centered prime-divisor correlation
+of differences of elements of S.
+
+Scale diagnostic:
+- For every nonzero d≤B, ω_(z,x](d)≤log B/log z≈1/θ.
+- This pointwise bound is not enough: after summing over N²
+  pairs it loses the cancellation against H N².
+- The diagonal term contributes N(π(x)-π(z)); hence the second
+  moment alone, followed by D_p≤sqrt(V_p), is too crude to
+  prove ΣD_p<(1-H)N at the target scale.
+
+What is needed is not merely a bound on the total pair count, but
+a centered high-moment or maximal-discrepancy estimate that retains
+the special structure of S and avoids paying the diagonal term
+at square-root scale.
+
+Classification: D143 is an exact AX identity and diagnostic,
+not a new primitive WX.
+
+## 5. D144 — Exact inclusion–exclusion formula for the Fourier transform
+
+Let P(z)=∏_{q≤z}q. For each squarefree d|P(z), let c_d be the
+CRT residue satisfying c_d≡a(q) mod q for every q|d, represented
+mod d. Then
+  1_S(n)=∏_{q≤z}(1-1_{n≡a(q) mod q})
+        =Σ_{d|P(z)} μ(d)1_{n≡c_d mod d}.
+
+For p>z and 1≤h<p, every such d is coprime to p. Let
+  J_d={j∈Z:1≤c_d+dj≤B},
+a consecutive integer interval (possibly empty). Then the exact
+Fourier transform is
+  F(h/p)
+   =Σ_{d|P(z)} μ(d)e_p(h c_d)
+       Σ_{j∈J_d}e_p(h d j).
+
+The inner geometric progression has exact closed form
+  Σ_{j=L_d}^{U_d}e_p(hdj)
+   = e_p(hdL_d)
+      (1-e_p(hd(U_d-L_d+1)))/(1-e_p(hd)),
+with the empty interval interpreted as zero. Since p∤hd,
+the denominator is nonzero, and
+  |inner sum|≤min(|J_d|, 1/(2||hd/p||)).
+
+This exposes the precise arithmetic cancellation problem: sum over
+squarefree d with Möbius signs, CRT phases c_d, and the p-dependent
+geometric progression. Taking absolute values termwise loses the
+Möbius/CRT cancellation and is not sufficient.
+
+D144 is AX exact. It suggests a bilinear/dispersion treatment of
+the d-sum, potentially using Donor 3 after grouping d into
+short/long ranges. The split must keep the original c_d phases;
+no independence of residue labels is available.
+
+## 6. Current reduction and dependency map
+
+  Donor 1: lower sieve gives N≫B/log z.
+  Donor 2: Selberg Λ² bounds p-fibers by main term + remainder.
+  Donor 3: multiplicative large sieve averages character packets.
+  D143: exact pair-difference formulation of Fourier energy.
+  D144: exact Möbius/CRT expansion of Fourier transform.
+
+The desired final estimate remains
+  Σ_{z<p≤x} max_b |M_p(b)-N/p| < (1-H)N.
+
+A plausible next route is:
+1. use Donor 1 to fix the survivor lower margin;
+2. use D144 to split the Fourier transform into d-ranges;
+3. use Donor 2 to optimize the short/diagonal range;
+4. use Donor 3 on the long/off-diagonal character packets;
+5. use D143/D138 collision structure to control the diagonal
+   and repeated-residue configurations;
+6. compare the complete error with (1-H)N.
+
+This is a proposed proof plan, not a completed derivation.
+The key missing estimate is a sifted-set large-sieve/dispersion
+bound uniform in all a(q), a(p), with enough saving at
+B≈x log²x(loglog x)^C.
+
+## 7. Active endpoints and evidence
+
+- Frozen PAP-687: fixed interface; unproved.
+- D140 reindexing: AX.
+- D141 maximal discrepancy: AX; generic large sieve insufficient.
+- D142 three donors: identified; transfer estimates incomplete.
+- D143 pair-correlation identity: AX.
+- D144 inclusion–exclusion Fourier identity: AX.
+- Conditional PAP-to-Maier–Pomerance Lean chain: native build PASS,
+  run 51721848815, exact dedicated target.
+- Unconditional PAP-687: not proved.
+- No new Lean source or worker request in this B-Tier round.
+
+Active primitive WX count: 1 (PAP-687).
+A-Tierability: NO.
