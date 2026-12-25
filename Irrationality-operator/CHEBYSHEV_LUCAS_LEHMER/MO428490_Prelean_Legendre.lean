@@ -17,8 +17,10 @@ theorem discriminant_legendre_eq_one_iff_isSquare
     (a : ℤ) (hD : (a : ZMod q)^2 - 4 ≠ 0) :
     legendreSym q (a^2 - 4) = 1 ↔
       IsSquare ((a : ZMod q)^2 - 4) := by
-  apply legendreSym.eq_one_iff
-  simpa [Int.cast_sub, Int.cast_pow] using hD
+  have hD' : (a ^ 2 - 4 : ZMod q) ≠ 0 := by
+    simpa [Int.cast_sub, Int.cast_pow] using hD
+  simpa [Int.cast_sub, Int.cast_pow] using
+    (legendreSym.eq_one_iff (p := q) (a := a ^ 2 - 4) hD')
 
 /-- The -1 Legendre branch is exactly the nonsquare-discriminant branch. -/
 theorem discriminant_legendre_eq_neg_one_iff_not_isSquare
