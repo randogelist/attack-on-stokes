@@ -24,10 +24,7 @@ theorem factorPairSum_swap (f g : ℕ → ℂ) (X : ℕ) :
         if a * b ≤ X then g a * f b else 0 := by
   classical
   unfold factorPairSum
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun b hb => ?_
-  refine Finset.sum_congr rfl fun a ha => ?_
-  simp only [Nat.mul_comm a b]
+  exact Finset.sum_comm
 
 /-- The factor-pair sum is a weighted sum of residual prefixes. -/
 def residualPrefix (f : ℕ → ℂ) (Y : ℕ) : ℂ :=
