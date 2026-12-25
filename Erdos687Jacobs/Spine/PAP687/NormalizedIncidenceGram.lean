@@ -54,7 +54,6 @@ theorem papCRTModulus_inv_pos :
   apply inv_pos.mpr
   exact_mod_cast papCRTModulus_pos primeModulus hprime
 
-end Erdos687Jacobs.Spine.PAP687
 
 
 /-- The normalized main term is exactly 1/d times the raw
@@ -83,3 +82,5 @@ theorem papNormalizedDiscrepancy_eq_scaledRaw
     papRawRestrictedGram, papNormalizedFullBoxMain_eq_scaledRaw]
   rw [papRoughGramDiscrepancy]
   ring
+
+end Erdos687Jacobs.Spine.PAP687
