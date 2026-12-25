@@ -109,3 +109,38 @@ State:
 
 No CI/GitHub polling or status read was performed. The request is
 donor-only and targets no MO-428490 proof candidate.
+
+
+## Corrected source binding — immutable replacement request
+
+Static preflight found the first request was bound to source commit
+77f584b93369fa606eb83c2adc2fb6d337da718d, which preceded the Lake
+configuration commit registering NativeImports.MO428490. The requested
+Lake target therefore was not guaranteed to exist at the first request's
+pinned source revision. The first request is superseded; it was not edited.
+
+Corrected source commit:
+  80de6483ea185d4c2becc7d1d04912aa0a74aa95
+At that exact commit, read-back confirmed:
+  Irrationality-operator/lakefile.toml contains NativeImports.MO428490
+  Irrationality-operator/NativeImports/MO428490.lean exists
+  Irrationality-operator/lean-toolchain = leanprover/lean4:v4.33.0
+  Irrationality-operator/lake-manifest.json pins NativeMathlib433 path dependency
+
+Replacement request:
+  mo428490-native-precompile-e04-20261225-02
+  requests/mo428490-native-precompile-e04-20261225-02.json
+  publication acknowledgement commit 047295cd5666a071a5c6ddec4c75f8f4e34963f7
+  exact package Irrationality-operator
+  exact target +NativeImports.MO428490:leanArts
+  exact worker leaner-e-04
+
+State:
+  first request: SUPERSEDED_BY_CORRECTED_SOURCE_BINDING
+  replacement: SUBMITTED (publication acknowledgement read-back verified)
+  QUEUED/RUNNING/FINISHED: UNKNOWN
+  native exit code/cache receipt: UNKNOWN
+
+No CI/GitHub polling or status read was performed. The repair fixes
+the source/target binding defect; it does not claim that the scheduler
+or native worker has completed the precompile.
