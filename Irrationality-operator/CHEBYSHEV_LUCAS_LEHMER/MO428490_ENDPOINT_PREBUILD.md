@@ -511,3 +511,26 @@ Lucas-Lehmer quadratic algebra namespace to LucasLehmer.X.*.
 Replacement precompile request #08 pins source commit
 7acb30a6ce79f7976bf830641ac7428b3e6f26c0 and has publication/read-back
 acknowledgement. Execution remains UNKNOWN.
+
+
+## c=4 strong-divisibility Euclidean reduction — next bridge
+
+The current Pell proof-source candidates are:
+  lucasU4_eq_pell_yn
+  pell_yn_dvd_multiple
+  pell_yn_coprime_xn_multiple
+  pell_yn_euclidean_decomposition
+  pell_yn_gcd_dvd
+  lucasU4_gcd_dvd
+
+The quotient/remainder identity
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m)
+and the coprimality
+  Coprime(Y_m, X_(m*(n/m)))
+are now explicit. Together with Y_m | Y_(m*(n/m)), these should yield
+gcd(Y_m,Y_n)=gcd(Y_m,Y_(n%m)); then Nat.gcd.induction closes the
+reverse divisibility and full strong-divisibility identity.
+
+The Euclidean gcd/coprime native donors are attached in
+NativeImports.MO428490 and included in precompile request #09.
+The final reduction theorem remains a source task, not a closed endpoint.
