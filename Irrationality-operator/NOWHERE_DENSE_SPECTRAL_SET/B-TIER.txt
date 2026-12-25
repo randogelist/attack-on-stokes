@@ -318,3 +318,70 @@ Use spectral completeness (Parseval at every frequency, not just
 relative density/orthogonality) to force an N14 prohibited finite grid,
 or contradict the half-mass singular-continuous closure-defect law.
 Neither is established. No full endpoint; +0 newly compiled Lean lines.
+
+R5 — DIFFRACTION GRAM AND ESSENTIAL-DIFFERENCE BOUNDARY
+Use the actual LM symmetric positive-definite measure
+ mu=delta_0+nu=hat(gamma)/M, hat(mu)=gamma/M.
+gamma is a positive measure with atom of mass 1 at 0.
+https://arxiv.org/html/1904.12262, Theorem 3.1.
+
+N18 — POSITIVE DIFFRACTION GRAM
+For compactly supported smooth f,
+ E_mu(f)=integral conjugate(f(x)) (f*mu)(x) dx
+        = (1/M) integral |hat(f)(xi)|^2 dgamma(xi)
+        >= |integral f|^2/M.
+Extend this inequality to bounded compactly supported measurable f
+by smoothing (uniform sup bound, common compact support, L1 convergence).
+The bilinear error is controlled by ||f-g||_1 times the uniform bound
+of the other factor times mu(C-C); use symmetry for the other slot.
+Thus for bounded measurable sets B_i of masses b_i,
+ G_ij=integral 1_{B_i}(x)(1_{B_j}*mu)(x) dx,
+ G - (b_i b_j/M)_ij is positive semidefinite.
+For the input set A, mu*1_A=1, so its Gram row equals the corresponding
+rank-one row exactly. The remainder is a positive defect.
+In particular for B of mass b, using g_B(t)=|B intersect (B+t)|,
+ integral g_B(t) dnu(t) >= b^2/M - b.
+If b>M, there must exist positive weighted overlap for B on the
+translation set where A has zero overlap. Equivalently a packing region
+Delta(B) subset Delta(A) cannot have larger mass than A.
+This is the positive-Gram formulation of the known packing obstruction
+(KLM section 4); no novelty assertion. For B=K or D, the identity
+quantifies a required nonzero defect whenever the mass exceeds M.
+
+N19 — EXACT BOUNDARY RESTRICTION
+Let K be the essential support of A as in N06.
+We have closure(Delta(A))=K-K:
+ - if g_A(t)>0 then actual positive overlap occurs inside K (a.e.),
+   hence t in K-K, which is compact;
+ - for a,b in K every pair of small neighborhoods of a,b has positive
+   intersection mass with A; their Cartesian product has positive mass.
+   By Tonelli and the change of variables t=x-y, the integral of
+   g_A over every neighborhood of a-b is positive. Thus each such
+   neighborhood intersects Delta(A).
+Consequently Delta(K)\Delta(A) is contained in the boundary of
+Delta(A) and is nowhere dense.
+Put D=K\A and h(t)=|A intersect (D+t)|.
+If h(t)>0 then g_K(t)>0 because A,D are contained in K.
+By N08, Tonelli gives
+ M <= integral_A (1_D*nu_sc)(x) dx = integral h(t) dnu_sc(t).
+But nu_sc(Delta(A))=0 and h<=M, giving the new quantitative restriction
+  nu_sc( Delta(K)\Delta(A) ) >= 1.
+Thus any hypothetical real spectral set forces at least a unit of
+singular-continuous diffraction mass on the internal essential-difference
+boundary rather than merely somewhere in Euclidean space.
+In particular the gap Delta(K)\Delta(A) must be uncountable.
+This rules out a gap that is empty, finite or countable even without
+assuming A agrees a.e. with its essential support.
+
+N20 — ONE SPECIFIC SUFFICIENT OPEN TARGET
+NDS_BOUNDARY_NULL:
+ For every bounded measurable positive-measure spectral A with nowhere
+ dense closure, the LM singular-continuous measure of
+ Delta(K)\Delta(A) is zero.
+Proving this genuine-source assertion would directly refute the public
+endpoint by N19. It is not assumed or regarded as established.
+A geometrical sufficient alternative is that this internal boundary is
+countable. In dimensions >=2 neither assertion is justified by
+analyticity of hat(1_A), and the mere nowhere density of the boundary
+does not make it null for a singular measure.
+No final submission; +0 newly compiled Lean lines.
