@@ -90,6 +90,14 @@ retain compatible compiled artifacts on the native E cache.
 
 
 
+/-! ## GCD transport through sums and products -/
+#check Nat.dvd_antisymm
+#check Nat.dvd_add_iff_left
+#check Nat.Coprime.dvd_mul_right
+#check Nat.dvd_mul_of_dvd_left
+#check Nat.dvd_mul_of_dvd_right
+#check Nat.gcd_greatest
+
 /-! ## Euclidean gcd induction and coprime cancellation -/
 #check Nat.gcd.induction
 #check Nat.gcd_rec
