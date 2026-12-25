@@ -1187,3 +1187,60 @@ The #05 native operator expansion added 18 lines over the prior
 100-line NativeImports version (+18 total and +18 delta).
 
 Remaining WX endpoints: 4
+
+
+38. PRIME-POWER / VALUATION NATIVE OPERATOR PRECOMPILE #06
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  8a3e2f7d442ec013f40455817a89de209a37063f
+New native donors:
+  Nat.factorization_gcd
+  Nat.factorization_mul
+  Nat.factorization_pow
+  Nat.factorization_prime_le_iff_dvd
+  Nat.prod_factorization_pow_eq_self
+  padicValNat_dvd_iff_le
+  padicValNat.mul
+  padicValNat.prime_pow
+  padicValNat.div_pow
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.minFac_prime
+  Nat.minFac_dvd
+  Nat.minFac_le_of_dvd
+
+Use: prime-by-prime exact exponents for q^e||N, valuation additivity
+across Lucas factors, and least-prime-factor exclusion. These operators
+support but do not solve the q^e allocation or global composite exclusion.
+
+Static source correction:
+  lucas_lehmer_sufficiency and lucas_lehmer_necessity are top-level
+  declarations, not members of namespace LucasLehmer. Native import
+  #checks were corrected before this request's source commit.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-06
+  Test request file requests/mo428490-native-precompile-e04-20261225-06.json
+  publication acknowledgement 98226e6f1f0f2475fda2510ad750072e5b467d29
+  read-back SHA f5e10222ed270ceb35e63f0142797ffbcc89f15e
+  source commit 8a3e2f7d442ec013f40455817a89de209a37063f
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 137
+  total 944
+Baseline 526 lines; net +418 Lean lines.
+The #06 expansion added 19 lines over the prior 118-line NativeImports
+version (+19 total and +19 delta).
+
+Remaining WX endpoints: 4
