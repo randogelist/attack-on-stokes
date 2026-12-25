@@ -6200,3 +6200,71 @@ PRELEAN ROUND 73: BATCH J — NATIVE DIRICHLET-PACKET PARSEVAL PRECOMPILE
   Signal !: exact project-native character Parseval operator submitted.
   Signal !!: no serious D95/D100 proof attempt running.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 74: D139 EXACT LOCAL ORBIT KERNEL FOR THE D138 PAIR INCIDENCE
+
+  D138's pair probability can be made fully explicit without assuming
+  independence of the two interval coordinates.
+
+  Fix squarefree l, two CRT offset tuples k,k' mod l, and a label
+  a mod l. For each q|l write x_q=k mod q, y_q=k' mod q. As u ranges
+  over U_l, its CRT coordinates u_q range independently over
+  F_q^×. The pair
+    (a-uk, a-uk') mod l
+  therefore has local q-coordinate orbit
+    (a_q-u_q x_q, a_q-u_q y_q), u_q∈F_q^×.
+
+  Define the local orbit multiplicity
+    J_q^{x,y}(v,w)
+      = #{u∈F_q^×: v=a_q-u x, w=a_q-u y}.
+  It has the following exact cases:
+    x=y=0:
+      J_q(v,w)=q-1 if (v,w)=(a_q,a_q), else 0.
+    x=0,y≠0:
+      J_q(v,w)=1 if v=a_q and w≠a_q, else 0.
+    x≠0,y=0:
+      J_q(v,w)=1 if w=a_q and v≠a_q, else 0.
+    x,y≠0:
+      J_q(v,w)=1 if v≠a_q and
+        w-a_q=((y/x) mod q)*(v-a_q) mod q, else 0.
+
+  Thus the exact joint probability is
+    P_u(a-uk∈I_s, a-uk'∈I_s)
+      = 1/φ(l) *
+        Σ_{v,w∈I_s mod l} ∏_{q|l}J_q^{k_q,k'_q}(v,w),
+  where I_s is represented by {0,...,s-1} modulo l.
+  This is an exact CRT-local orbit formula. The global interval
+  restriction remains the only nonfactorized part; all arithmetic
+  dependence on the pair (k,k') is captured by the local slopes
+  k'_q/k_q and zero-coordinate cases.
+
+  COLLISION STRATA:
+    q|gcd(k-k',l) iff x_q=y_q. In the both-nonzero case this gives
+    slope 1, so the local orbit is the diagonal v=w, v≠a_q.
+    If x_q=y_q=0, it is the singleton (a_q,a_q) with multiplicity q-1.
+    If x_q≠y_q, the orbit is a non-diagonal affine line through
+    (a_q,a_q), with the point (a_q,a_q) deleted.
+  Thus D138's gcd stratification is refined by whether the common
+  residue is zero. This distinction matters because zero offsets
+  have multiplicity q-1 rather than one.
+
+  CONSEQUENCE:
+    The variance can be written exactly as a finite sum over local
+    slope patterns and interval-pair intersections. For each fixed
+    slope pattern, the admissible pairs (v,w) lie on a CRT-defined
+    product of affine lines. A large-sieve/spacing estimate now needs
+    to bound the number of points of this product set inside the
+    square I_s×I_s, uniformly in its local slopes and label center.
+    This is the concrete D139 incidence problem.
+
+  CLASSIFICATION:
+    D139 exact local orbit kernel: AX.
+    Uniform square-incidence bound over all local slope patterns: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact local pair-orbit kernel derived.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
