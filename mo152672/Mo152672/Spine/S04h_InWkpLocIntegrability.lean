@@ -61,7 +61,7 @@ theorem firstOrderWeakProduct_integrability_of_InWkpLoc
     Integrable (fun x => D (Pi.single i 1) x * (χ x * φ x))
         (volume : Measure (EucS04h d)) := by
   have hU : MemLp u p ((volume : Measure (EucS04h d)).restrict K) := by
-    exact (hSob.2 0 (by simp) |>.2 K hKcompact hKinside).trans (by rw [hSob.1])
+    simpa [hSob.1] using (hSob.2 0 (by simp)).2 K hKcompact hKinside
   have hG : MemLp (D (Pi.single i 1)) p
       ((volume : Measure (EucS04h d)).restrict K) := by
     exact (hSob.2 (Pi.single i 1) (by simp [hk])).2 K hKcompact hKinside
