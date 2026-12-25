@@ -1050,3 +1050,57 @@ and carrier nesting with small deletions. The GL route is meaningful
 precisely because it allows nearly all finite-stage frequencies to
 change. The finite low-frequency prefix can survive only to the
 extent permitted by this cardinal bound.
+
+ARITHMETIC GRID TOWER R2 NATIVE PASS (2026-12-25 07:48 CET)
+Source 11cbd9886c4d58159ee1e3f5c6a5bd5cfc5772cd, +165 Lean lines.
+https://github.com/randogelist/test/actions/runs/51742236340/job/159955687152
+3866 jobs, actual compiler exit0, six clean audits.
+NDS_gridRefines_subset: integer cross-multiplied cell endpoint
+  inequalities imply actual closed box inclusion.
+NDS_gridMid_omitted: midpoint of an omitted cell is outside the domain.
+NDS_gridCell_dist_le: diam <=1/q.
+NDS_arithmeticGrid_nested and NDS_arithmeticGrid_holes:
+  parent cross-multiplied inclusion witnesses, cofinal integer mesh,
+  and omitted subcell inside every retained cell imply all geometry.
+NDS_remote_from_arithmeticGrid hd KM Glim T: only arithmetic tower,
+  the explicit KM lift and the paper-derived GL varying-domain limit
+  statement remain. Actual carrier nesting, holes, measure and mass
+  transport are native-proven. No actual all-level tower yet.
+1896 NDS source lines plus four donor repair lines.
+
+EXACT CYCLOTOMIC GRID TEST R2 NATIVE PASS (2026-12-25 07:52 CET)
+Source 36563f4b399190f6ccf754b51a63ba17e9fc3727, +111 Lean lines.
+https://github.com/randogelist/test/actions/runs/51742669887/job/159957087254
+3993 jobs, exit0, three standard-axiom audits.
+gridExponent q a l l' = sum_i (l_i+q-l'_i) a_i, natural.
+gridMask q A l l' = sum_{a in A} X^(gridExponent q a l l'), polynomial over Q.
+NDS_gridMask_aeval: aeval at primitive root exp(2*pi*I/q) equals exact
+Fourier entry. Integer shift contributes phase 1.
+NDS_gridMask_zero_iff: cyclotomic q Q divides gridMask iff Fourier zero.
+NDS_gridPair_iff_cyclotomic: actual finite spectral-pair predicate
+equivalent to rational-polynomial divisibility checks for every distinct
+frequency pair, with cardinal and representative conditions. No complex
+numerical zero tolerance; not an actual all-level witness.
+2007 NDS source lines plus four donor repair lines.
+
+FIRST EXACT FINITE REFINEMENT SAMPLE
+Seed from Matolcsi, Fuglede's conjecture fails in dimension 4,
+https://arxiv.org/abs/math/0611936, Theorem 3.1 explicit L,T matrices.
+q=3, d=4, six sites {0,e1,e2,e3,e4,(2,2,2,2)}, six spectrum points
+given by rows of L. Refine each site with all binary subcells,
+A'=2A+{0,1}^4 in (Z/6Z)^4, L'=L+3{0,1}^4, |A'|=|L'|=96.
+Exact integer sixth-root coefficient arithmetic verified all 96 rows.
+Tested removal of 6 sites: 16 uniform patterns (same child removed
+from each base site), plus 40 reproducibly seeded random patterns.
+For each candidate B of size 90, build the zero-difference graph
+on nonzero frequencies with Fourier value zero. Translating a
+spectrum to contain 0 requires an 89-vertex clique in this graph.
+A proper greedy coloring provides an upper bound on clique size,
+plus one for zero. Across 56 samples the max bound was 11, min 2:
+all 56 ruled out. This is not exhaustive and not a no-go for general
+refinement; no valid 90-point child found.
+Reproducible script experiments/grid_seed_search.js, commit
+938c9da8fc44bc3971389d35684de88d795b963d.
+Next: exact SAT/constraint search over cyclotomic mask divisibility
+with arithmetic parent/omission/mass constraints; select genuinely
+noncanonical finite child rather than assume a product split.
