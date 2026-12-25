@@ -10665,3 +10665,81 @@ from B.
 No conclusion about PAP-687 is inferred from D402-D405.
 The canonical spine remains D393/D396 plus the HM route,
 with uniformity in the global CRT translation R retained.
+
+
+
+## 345. D406 — Pairwise row-intersection bound in the original coordinates
+
+This result is stated in the original interval variable n and
+does not use factorization of the globally translated value n−R.
+
+Let
+  A_p={n∈S:n≡a(p) (mod p)},
+  P_n={p∈(z,x] prime:n∈A_p}.
+For distinct n,n'∈S, every p∈P_n∩P_{n'} divides n−n'.
+Since 0<|n−n'|<B<z³, there are at most two such primes:
+  |P_n∩P_{n'}|≤2.
+
+Let d_n=|P_n| and M_p=|A_p|. Double counting ordered
+pairs (n,n') and common primes gives the exact identity
+  Σ_{p} M_p²
+    =Σ_{n,n'∈S}|P_n∩P_{n'}|
+    ≤Σ_{n∈S}d_n + 2N(N−1).
+Since Σ_n d_n=Σ_p M_p=:F_1(R), this yields
+  **Σ_p M_p² ≤ F_1(R)+2N(N−1).**
+
+This is a nontrivial incidence-energy bound uniform in all
+adversarial residue assignments. It is exact up to the
+at-most-two divisor estimate.
+
+
+## 346. D407 — What the incidence-energy bound does and does not imply
+
+By Cauchy,
+  F_1(R)^2
+    =(Σ_p M_p)^2
+    ≤ π(x) Σ_p M_p²
+    ≤ π(x)[F_1(R)+2N(N−1)].
+Hence
+  F_1(R)≤[π(x)+sqrt(π(x)^2+8π(x)N(N−1))]/2
+        ≪ N sqrt(π(x))+π(x).
+
+At the frozen scale N≈x log x and π(x)≈x/log x,
+this is much larger than N. Thus D406 alone does not
+prove PAP-687.
+
+It does show that the column occupancies cannot concentrate
+arbitrarily: their squared sum is controlled by their first
+sum plus O(N²). A closure would need an independent lower
+bound on the number of active columns, or a sharper bound
+on their maximum/variance, to turn this into F_1<N.
+
+
+## 347. D408 — Pairwise overlap as a sparse set-system constraint
+
+The family {P_n:n∈S} is a set system on the large primes
+(z,x], with pairwise intersections at most two. PAP-687 asks
+that its total incidence count satisfy
+  Σ_n |P_n|<N.
+
+The pairwise intersection condition alone does not imply
+this: a family of pairwise disjoint sets can have arbitrarily
+large total incidence. The arithmetic restriction that each
+P_n consists of prime divisors of n−R must be used together
+with the overlap condition.
+
+A potentially useful additional statistic is the number of
+rows containing a given pair of primes:
+  M_{p,q}=|A_p∩A_q|
+         =#{n∈S:n≡a(p) (mod p), n≡a(q) (mod q)}.
+Then
+  Σ_{p<q} M_{p,q}
+    =Σ_{n∈S} binom(d_n,2).
+This is the second factorial incidence F_2 from D398.
+It measures within-row multiplicity, whereas D406 measures
+between-row overlap. Both are exact but neither alone bounds
+F_1 from above at the required scale.
+
+D406-D408 are a valid original-coordinate incidence branch.
+They are independent of the withdrawn D402-D405 claims.
+The single active primitive WX remains PAP-687.
