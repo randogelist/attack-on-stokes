@@ -1714,3 +1714,49 @@ Since the preceding 1221-line snapshot, +40 Lean lines, all in the
 Legendre proof-source bridge; native donor line delta 0.
 
 Remaining WX endpoints: 4
+
+
+51. QUADRATIC VIETA ROOT-PAIR NATIVE DONORS — PRECOMPILE #15
+Expanded NativeImports/MO428490.lean with:
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+Explicit import:
+  Mathlib.RingTheory.Polynomial.SmallDegreeVieta
+
+Use: certify the split quadratic trace polynomial roots directly from
+the sum/product of (c+s)/2 and (c−s)/2, where s²=c²−4. The aroots
+version connects roots over the base field to roots in the algebraic
+closure. This is the intended split-branch route; Frobenius action on
+the selected traceUnit remains to be formalized.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-15
+  Test request file requests/mo428490-native-precompile-e04-20261225-15.json
+  publication acknowledgement 9dd02374e15e77ec8489d59328e8e5aae3a1f29b
+  request read-back SHA bf231c421dce33dea284e658a45c0bda09aa5437
+  source commit 4cc3c38faab644512c791eb3b78bc1fceccdb4ac
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 40
+  NativeImports 200
+  total 1268
+Baseline 526 lines; net +742 Lean lines.
+Since the preceding 1261-line snapshot, +7 lines; native donor delta +7,
+proof-source delta 0.
+
+Remaining WX endpoints: 4
