@@ -2280,3 +2280,72 @@ Since the preceding 1641-line snapshot, +11 lines, all native #check
 donor attachments; proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+65. INDEX-GCD / LUCAS-FACTOR COMMON-DIVISOR PRE-LEAN
+Created:
+  MO428490_Prelean_FactorAllocation.lean
+Candidate declarations:
+  split_indices_gcd_dvd_base_gcd
+  lucasU3_factor_gcd
+  lucasU4_factor_gcd
+  lucasU3_common_factor_index
+  lucasU4_common_factor_index
+
+For A+B=M and A−B=k:
+  gcd(A,B)|gcd(M,k).
+This is an exact consequence of Nat.dvd_add and Nat.dvd_sub.
+For c=3 and c=4, the prepared strong-divisibility identities give:
+  gcd(U_A(c),U_B(c))=U_gcd(A,B)(c).
+Thus the common factor is controlled by an index divisor of gcd(M,k).
+Next obligation: prove the resulting Lucas term is coprime to N in
+each signed-base case. Source remains uncompiled and unaudited.
+
+66. PRIME-POWER ONE-STEP ESCALATION DONOR — PRECOMPILE #21
+Expanded NativeImports/MO428490.lean with:
+  Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+  Nat.Prime.dvd_mul
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+
+Inspected exact native theorem:
+  p^k|m → p^l|n → p^(k+l+1)|m*n
+  → p^(k+1)|m ∨ p^(l+1)|n.
+This gives a direct induction tool for allocating each prime-power
+component of N wholly to one coprime Lucas factor.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-21
+  Test request file requests/mo428490-native-precompile-e04-20261225-21.json
+  publication acknowledgement 12fbba3aaf1b6ab235fe50c5b15fccda8da6b416
+  request read-back SHA c10f0e98968595705140533a691ef9d6ea11caad
+  source commit 2243e5a8e0ab14160b2e38580889257c78d52751
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (thirteen files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  FactorAllocation bridge 61
+  NativeImports 263
+  total 1726
+Baseline 526 lines; net +1200 Lean lines.
+Since the preceding 1652-line snapshot, +74 lines:
+  +61 factor-allocation proof-source lines
+  +13 native donor/import lines.
+
+Remaining WX endpoints: 4
