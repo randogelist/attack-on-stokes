@@ -2221,3 +2221,62 @@ Correct batch delta from the preceding 1630-line snapshot is +11 lines
 Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+64. PRIME-POWER ALLOCATION / COPRIME LUCAS-FACTOR DONORS — PRECOMPILE #20
+Expanded NativeImports/MO428490.lean with:
+  Nat.eq_iff_prime_padicValNat_eq
+  Nat.prod_primeFactors_pow_factorization
+  Nat.pairwise_coprime_pow_primeFactors_factorization
+  Nat.dvd_iff_prime_pow_dvd_dvd
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+  Nat.Coprime.pow
+  Nat.Coprime.pow_left
+  Nat.Coprime.pow_right
+
+Native signatures inspected in pinned sources:
+- Every nonzero N is the product over prime factors q of q^(N.factorization q).
+- These prime-power components are pairwise coprime.
+- Equality of nonzero naturals is equivalent to equality of all prime p-adic valuations.
+- Coprime.dvd_mul_left/right provide exact prime-power cancellation.
+
+Use in MO-428490: once gcd(U_A,U_B) is shown coprime to N, every
+prime-power q^e dividing N must be allocated wholly to exactly one
+Lucas factor. This yields a coprime split N=N_A*N_B with N_A|U_A and
+N_B|U_B. The allocation/decomposition theorem is not yet written.
+This is precompile infrastructure only; no WX closure is claimed.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-20
+  Test request file requests/mo428490-native-precompile-e04-20261225-20.json
+  publication acknowledgement e18fa878097088bce11c822ebc2bcf1a2c4d8cd5
+  request read-back SHA 8c6736d2d5e15c6b1bb10ae599bf3e000364532a
+  source commit d5a955e21c0c6a669dbe2976e7db7482c7fe02b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 250
+  total 1652
+Baseline 526 lines; net +1126 Lean lines.
+Since the preceding 1641-line snapshot, +11 lines, all native #check
+donor attachments; proof-source delta 0.
+
+Remaining WX endpoints: 4
