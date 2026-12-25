@@ -3108,3 +3108,144 @@ Classification update:
   CX-PNT-1: external conjectural input; conditional character PNT.
   PAP-specific transfer: WX, not promoted.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 78. D190 — Project-native Vaughan/Mobius-Mangoldt attachment audit
+
+A further internal donor family was found. It is an exact Vaughan
+identity plus coefficient/support/energy lemmas, but its Type II
+cancellation is explicitly open.
+
+Sources:
+  BKQRH_OZI/BKQRH_OZI/Spine/Vaughan.lean
+  BKQRH_OZI/BKQRH_OZI/Spine/VaughanCoefficients.lean
+  BKQRH_OZI/BKQRH_OZI/Spine/VaughanTail.lean
+  BKQRH_OZI/BKQRH_OZI/Spine/VaughanBounds.lean
+  BKQRH_OZI/BKQRH_OZI/Spine/VaughanEnergy.lean
+
+Exact internal declarations include:
+  BKQ.vaughan_split
+  BKQ.twisted_vaughan
+  BKQ.cutMoebius_bound
+  BKQ.cutConvolution_bound
+  BKQ.cutConvolution_zero
+  BKQ.vaughanMoebius_zero
+  BKQ.vaughanMoebius_bound
+  BKQ.vaughanMangoldt_zero
+  BKQ.vaughanMangoldt_bound
+  BKQ.vaughanII_collect
+  BKQ.vaughanII_budget_bound
+  BKQ.vaughanII_zero_of_budget
+
+The identity is
+  Λ = A*log − A*ζ*B + B + (μ−A)*ζ*(Λ−B),
+with A and B truncated Möbius/Mangoldt functions.
+Its twisted image is exact. The Type I short block is controlled;
+the remaining Type II term is collected as a bilinear form and
+bounded by a positive divisor-energy budget. The project source
+explicitly states that the Type I and Type II cancellation limits
+are still open. In particular, vaughanII_budget_bound is only
+Cauchy–Schwarz and its singleton partition is minimal among the
+nonnegative budgets; it does not prove the budget tends to zero.
+
+Potential PAP attachment:
+The R_d expression has a Möbius divisor variable e and an outer
+prime variable p (or p,q in the Gram). If a valid finite transform
+first packages the e-sum into coefficients of a von Mangoldt/prime
+convolution, then vaughan_split can separate:
+  - short divisor / Type I terms, where existing support and
+    coefficient bounds may apply;
+  - long divisor / prime Type II terms, where the actual
+    inverse-residue sawtooth phase is retained.
+The exact coefficient bounds cutMoebius_bound,
+vaughanMoebius_bound, and cutConvolution_bound are ready-made
+finite Lean operators for such an adapter.
+
+Non-transfer boundary:
+Vaughan's identity decomposes Λ, not an arbitrary Möbius-weighted
+sawtooth sum. No identity currently rewrites
+  Σ_{e|P(z)} μ(e) C_d(J_e,e⁻¹b)
+as a Λ convolution. Such a rewrite must be derived, not assumed.
+Moreover the Type II phase depends on arbitrary adversarial centers
+b_p,b_q. The existing polynomial-twist Type II estimates concern
+a fixed polynomial phase and do not control arbitrary residue-center
+coefficients. The project Vaughan Type II budget is itself an
+open endpoint, not an available cancellation theorem.
+
+Classification:
+  Vaughan convolution identity and finite coefficient/support
+    bounds: AX exact internal operators.
+  Type I estimates: AX within their stated polynomial-twist scope.
+  Type II cancellation: WX in its source project.
+  PAP adapter from R_d to Vaughan form: WX, not yet derived.
+This is a plausible bridge donor, not a closure input.
+
+## 79. D191 — Adversarial-center obstruction to direct PNT attachment
+
+The outer prime PNT endpoints and the character PNT do not
+automatically control the current R_d Fourier sum because the
+centers b_p are selected adversarially, independently for each p.
+
+After Fourier expansion, a typical coefficient has the form
+  a_p(h,e,r)=ε_p * exp(−2πi h e⁻¹ b_p/r).
+Even if a uniform character PNT supplies
+  Σ_{n≤X}Λ(n)χ(n)=δχX+O(√X log²(mX))
+for every fixed character χ, the sum needed here is weighted by
+the p-dependent coefficients a_p. A pointwise PNT error cannot
+be summed against arbitrary coefficients without paying their
+ℓ¹ norm. Character orthogonality only helps after the coefficient
+packets are grouped and an ℓ²/large-sieve estimate for the packet
+map is proved.
+
+A simple adversarial principle explains the obstruction: for any
+finite set of primes and any unit-modulus phase θ_p determined
+before the choice of center, the available center b_p may be
+chosen to align a selected additive frequency whenever that frequency
+runs through all residues modulo p. Thus no cancellation in p
+follows from the ordinary PNT alone. The maximum over b_p is
+precisely what prevents replacing the coefficients by a smooth
+prime weight.
+
+Consequently:
+- AX Chebyshev PNT controls only unweighted/smooth outer prime mass.
+- AX fixed-modulus AP-PNT controls a fixed conductor after
+  coefficient independence from the prime variable is established.
+- CX Dirichlet-GRH character PNT controls fixed character sums,
+  but still needs a coefficient-aware packet norm to handle
+  arbitrary b_p.
+- AX Vaughan is an exact decomposition tool only after a genuine
+  Λ-convolution representation is proved; its Type II estimate
+  remains open even in its original scope.
+
+The most promising combination is therefore:
+  D190 Vaughan exact decomposition
+  + D137/D180 Ramanujan/character packetization
+  + native Dirichlet orthogonality
+  + multiplicative large sieve / split Gram
+  + (optionally) CX character PNT for the residual character sums.
+The critical new theorem is a uniform ℓ² packet bound that absorbs
+the adversarial center coefficients without paying ℓ¹ loss.
+
+D190-D191 are source-audited attachment/restriction statements.
+They do not change the frozen PAP target or promote evidence.
+
+## 80. AX-only versus AX+CX decision
+
+AX-only candidate:
+  Use exact Vaughan/Mobius convolution identities where a valid
+  adapter exists, native Ramanujan Gram diagonalization, and the
+  multiplicative large sieve. This is the preferred unconditional
+  route. It still needs the PAP packet norm / Type II estimate.
+
+AX+CX candidate:
+  Add CX-01 Dirichlet GRH to obtain square-root character PNT
+  errors for the grouped prime packets. This may shorten the
+  prime-sum estimate, but cannot remove the need to aggregate
+  arbitrary center coefficients in ℓ².
+
+Do not assert conditional PAP closure merely from CX-01. The
+uniform adversarial-center packet estimate remains necessary.
+
+Active primitive WX remains one: coefficient-aware bilinear/
+character packet bound for the Mobius-weighted Ramanujan remainder.
+Lean source delta: +0. No precompile or worker request.
