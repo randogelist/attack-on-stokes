@@ -690,3 +690,49 @@ The native modules to cache remain:
 D94 is the generic local-density Gram identity; D99 is the exact discrepancy second moment; D100 is the RR prime-remainder receiver. The native donor packages provide the algebraic proof patterns, not the missing D100 prime-character estimate.
 
 Precompile state: source workspace prepared, but no authenticated native E-worker build or cache receipt. No ! or !! signal.
+
+
+## 30. D101 — exact native donor specialization of D94
+
+The FrontierPrime.SW.SplitWeights donor is not merely analogous to D94: it is an exact specialization of the D94 local kernel with
+  g_q = 1/(q-1), for primes q>3 not dividing m.
+
+Indeed:
+  splitG(s) = product_{q in s} g_q,
+  splitBeta(s)^(-1) = product_{q in s}(q-2),
+and
+  (q-2)*g_q^2 = g_q*(1-g_q) = h_q.
+Therefore the native identity split_gram_union is exactly
+  K(d,e)=sum_{r|d,r|e} h(r)g(d/r)g(e/r)
+for this local profile. splitDiagonal and split_plan_form package the corresponding Gram and normalized Selberg plan.
+
+This gives a concrete test fixture for the generic D94 theorem:
+- instantiate the generic local profile at g_q=1/(q-1);
+- compare its diagonal coordinates and normalizer G_A with splitBeta, splitG, and splitMass;
+- derive the generic theorem so that the split-prime donor is a specialization lemma, not a separate proof.
+
+For Erdős 687, the desired profile is g_q=nu_q(A)/q. It differs from the split-prime profile, but the combinatorial Gram factorization is identical whenever 0<nu_q(A)<q. Thus the reusable theorem should be parameterized by a finite prime index type and arbitrary rational local densities, with the degenerate nu_q=q factors split off.
+
+## 31. Precompile priority revised
+
+Batch A remains:
+  AttackOnCollatz.SieveCRT
+  -> SieveEnergy -> FiniteSquareSieve -> FiniteReindex.
+
+Batch B is now promoted as the exact Gram test fixture:
+  FrontierPrime.SW.SplitWeights.Inversion
+  FrontierPrime.SW.SplitWeights.Gram
+  import closure includes SplitWeights.Arithmetic, SplitWeights.Basis,
+  TripleWeights.Support, TripleWeights.Inversion, TripleWeights.Gram,
+  TripleWeights.Roots, Spine.ThreeForms, Spine.Diagonal, Spine.Kummer.
+The parent FRONTIER_PRIME Lake graph additionally requires AttackOnPrimes
+and TheEndOfRH, so do not import the whole package into Erdős. If
+precompiling Batch B, use the existing FRONTIER_PRIME package on its
+own native worker cache, preserving its own Mathlib433 dependency graph.
+
+Batch A remains the only isolated precompile harness currently prepared.
+Batch B is an identified existing package target, not yet isolated.
+
+No Lean source lines were added in this round; this was a native source
+inspection and mathematical interface update. No worker build/cache
+receipt exists. No ! or !! signal.
