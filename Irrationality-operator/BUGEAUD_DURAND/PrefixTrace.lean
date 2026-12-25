@@ -32,9 +32,9 @@ theorem BD_hit_trace_split {K : Type*} [Field K] {m Q c : ℕ}
   rw [Finset.mul_sum]
   calc
     _ = ∑ q ∈ Finset.Ico Q (2*Q),
-        (2:K)*c*q.totient +
+        ((2:K)*c*q.totient +
           ∑ d ∈ q.divisors,
-            (ArithmeticFunction.moebius d:K)*windowRemainder Z (ternaryNumerator a) (q/d) c := by
+            (ArithmeticFunction.moebius d:K)*windowRemainder Z (ternaryNumerator a) (q/d) c) := by
       apply Finset.sum_congr rfl
       intro q hq
       have hq' := Finset.mem_Ico.mp hq
