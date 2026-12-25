@@ -97,6 +97,9 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.yn_add
 #check Pell.yz_sub
 #check Pell.yn_succ_succ
+#check Pell.yz_succ_succ
+#check Pell.yz_sub
+#check Pell.y_mul_dvd
 #check Pell.xy_coprime
 #check Pell.y_dvd_iff
 #check Pell.y_mul_dvd
@@ -106,14 +109,22 @@ retain compatible compiled artifacts on the native E cache.
 
 /-! ## Prime-power allocation and exact valuations -/
 #check Nat.factorization_gcd
+#check Nat.factorization_lcm
+#check Nat.factorization_div
+#check Nat.factorization_mul_apply_of_coprime
+#check Nat.factorization_eq_of_coprime_left
+#check Nat.factorization_eq_of_coprime_right
 #check Nat.factorization_mul
 #check Nat.factorization_pow
 #check Nat.factorization_prime_le_iff_dvd
+#check Nat.Prime.pow_dvd_iff_le_factorization
 #check Nat.prod_factorization_pow_eq_self
 #check padicValNat_dvd_iff_le
 #check padicValNat.mul
 #check padicValNat.prime_pow
 #check padicValNat.div_pow
+#check padicValNat_mul_pow_left
+#check padicValNat_mul_pow_right
 #check Nat.Prime.dvd_of_dvd_pow
 #check Nat.minFac_prime
 #check Nat.minFac_dvd
