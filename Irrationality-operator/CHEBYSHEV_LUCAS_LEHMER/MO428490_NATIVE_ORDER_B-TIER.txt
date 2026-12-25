@@ -690,3 +690,13 @@ Remaining arithmetic inputs to instantiate E13 for the four cases:
   -3: seed 52=V_3(4), M=3^p, idx k=3, N=(3^p-1)/2, D=12.
 For each branch define A=(M+k)/2 and B=(M-k)/2 and prove
 the natural exactness/parity witnesses, including B≤A.
+
+
+19. E13 INVENTORY LINK / READ-BACK (2026-12-25)
+The endpoint prebuild inventory now records the generic exact
+public-test/Lucas-product equivalence:
+  OMA.MO428490_Prelean_Layer1.public_test_iff_lucas_product
+at:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_ENDPOINT_PREBUILD.md
+The four signed-base arithmetic witness instantiations remain to be
+proved. E13 source remains uncompiled and unverified.
