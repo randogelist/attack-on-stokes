@@ -146,3 +146,27 @@ induction bookkeeping.
 
 Until this restriction is implemented, B2bA is an abstract algebraic
 candidate only, not a proved bridge to the frozen partialIter operator.
+
+
+## Smooth-subtype implementation batch (r10)
+
+The abstract algebra theorem is now generalized from function carriers
+to an arbitrary algebra A in B2bA_OrderedWordLeibniz.lean. This removes
+the earlier function-space limitation.
+
+B2bB_SmoothDerivationAlgebra.lean defines the subring of globally smooth
+scalar functions and the coordinate derivation on its subtype. It attempts
+to establish:
+- derivative closure, using ContDiff.fderiv_right and clm_apply;
+- additivity, using fderiv_add with differentiability supplied by the
+  subtype invariant;
+- zero preservation;
+- the product rule, reusing compiled S04a.
+
+It then instantiates the ordered-word theorem on this smooth subring.
+This is the correct domain restriction for totalized fderiv.
+
+Both modules are included in request
+mo152672-b2a-b2b-smooth-subtype-e07-20261225-r10.
+Source commit: f839a31af2e80ef04ea4021e81e2c1d2ca6e6c6e.
+Compiler verification pending.
