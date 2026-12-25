@@ -85,26 +85,27 @@ theorem cutoffProduct_integrand_support
     change tsupport (fderiv ℝ χ · (EuclideanSpace.single i (1 : ℝ))) ⊆ tsupport χ
     exact tsupport_fderiv_apply_subset ℝ _
   constructor
-  · intro x hx hxχ
+  · intro x hx
+    by_contra hxχ
     change u x * (partialDeriv i χ x * φ x) ≠ 0 at hx
     have hzero : partialDeriv i χ x = 0 := by
       change fderiv ℝ χ x (EuclideanSpace.single i (1 : ℝ)) = 0
       exact congrFun (fderiv_of_notMem_tsupport ℝ hxχ) _
     simp [hzero] at hx
   constructor
-  · intro x hx hxχ
+  · intro x hx
+    by_contra hxχ
     change u x * (χ x * partialDeriv i φ x) ≠ 0 at hx
-    have hzero : χ x = 0 := by
-      have hnot : x ∉ Function.support χ :=
-        fun h => hxχ (Function.support_subset_tsupport h)
-      simpa [Function.support] using hnot
+    have hgerm : χ =ᶠ[𝓝 x] 0 :=
+      notMem_tsupport_iff_eventuallyEq.mp hxχ
+    have hzero : χ x = 0 := hgerm.self_of_nhds
     simp [hzero] at hx
-  · intro x hx hxχ
+  · intro x hx
+    by_contra hxχ
     change g x * (χ x * φ x) ≠ 0 at hx
-    have hzero : χ x = 0 := by
-      have hnot : x ∉ Function.support χ :=
-        fun h => hxχ (Function.support_subset_tsupport h)
-      simpa [Function.support] using hnot
+    have hgerm : χ =ᶠ[𝓝 x] 0 :=
+      notMem_tsupport_iff_eventuallyEq.mp hxχ
+    have hzero : χ x = 0 := hgerm.self_of_nhds
     simp [hzero] at hx
 
 end OMA.S_mo_152672.Spine
