@@ -1793,3 +1793,93 @@ FOURTEENTH CROSS-INFERENCE PASS: R2 PACKING IS THE SAME OCCUPANCY OBSTRUCTION AS
     D42 weighted gcd large-sieve.
     D47 remains an alternative provider, not primitive.
     D49/D50 are AX; D51 is AX as a weak bound, not a closure.
+
+
+FIFTEENTH CROSS-INFERENCE PASS: SHORT-SHIFT TRUNCATION AT d<=L
+
+  D52 — ERDOS687_EXACT_SHORT_SHIFT_DIVISOR_IDENTITY
+    From D38:
+      C_Q(t)=sum_{d|Q,d|t} A(d),
+      A(d)=product_{q|d}(q^2-2q)>=0.
+    If p is coprime to Q, then d|pj iff d|j. Therefore, for
+    J={1,...,L},
+      sum_{j=1}^L C_Q(pj)
+        = sum_{d|Q,d<=L} A(d) floor(L/d).
+    Divisors d>L contribute zero, so this is exact and independent
+    of the size of Q beyond its divisors <=L.
+    Classification: AX, complete finite rearrangement.
+
+  D53 — ERDOS687_SHORT_SHIFT_DIVISOR_ROUNDING
+    Applying |floor(L/d)-L/d|<1:
+      |sum_{j<=L}C_Q(pj)
+        - L sum_{d|Q,d<=L} A(d)/d|
+       <= sum_{1<d|Q,d<=L} A(d).
+    This is exact. The crude bound A(d)<=d^2 gives
+      RHS <= sum_{d<=L}d^2 <= L(L+1)(2L+1)/6.
+    This is not sufficient by itself; the truncated main term
+    also differs from the complete mean, and the complete mean's
+    large-divisor tail cannot be inserted when L is short.
+    Classification: AX, complete derivation, no analytic closure.
+
+  D54 — ERDOS687_SHORT_SHIFT_SINGULAR_FACTOR_SPLIT
+    Use the positive local expansion from D25:
+      F_q(j)=b_q+c_q*1_(q|j),
+      b_q=1-1/(q-1)^2,
+      c_q=q/(q-1)^2.
+    Split primes into q<=L and q>L. Since no q>L divides any
+    1<=j<=L,
+      F_P(j)=B_tail * F_{P_small}(j),
+      B_tail=product_{L<q<=x} b_q.
+    For the small-prime product, the same positive divisor expansion
+    and complete-interval rounding give
+      |sum_{j<=L}F_{P_small}(j)-L|
+        <= product_{q<=L}q/(q-1)
+        = 1/delta(L).
+    Also
+      0<=1-B_tail
+        <= sum_{q>L}1/(q-1)^2
+        <= sum_{n>L}1/(n-1)^2
+        <= 1/(L-1)  (for L>1).
+    Consequently
+      |sum_{j<=L}F_P(j)-L|
+        <= 1/delta(L) + L/(L-1).
+    By Mertens, 1/delta(L) << log L, so the normalized singular
+    factor has short-shift mean L+O(log L), uniformly in x>=L and
+    in the residue assignments.
+    Classification: AX, complete on-paper derivation from positive
+    expansion and Mertens. This sharpens the earlier O(log x) error
+    to O(log L) for the singular factor itself.
+
+  IMPORTANT LIMIT
+    D54 controls only the periodic complete-n-residue autocorrelation
+    C_Q(pj)/Q, i.e. the singular factor. It does NOT control the
+    actual count in a short n-interval I when |I|=N<Q.
+    The missing n-boundary Fourier term from D41 remains. Do not infer
+    D35/D42 or the first-removal estimate from D54 alone.
+
+  SOURCE CONNECTION
+    This is the cleanest meeting point of:
+      - D38 autocorrelation divisor expansion;
+      - D25 positive local singular-series expansion;
+      - elementary divisor interval counts;
+      - Mertens product for the small-prime normalizer.
+    It avoids a full-period argument and avoids summing over all
+    divisors of Q. It may become the main term input to D42 after a
+    separate n-short-interval discrepancy estimate is established.
+
+  UPDATED CLASSIFICATION
+    AX (complete on paper, not native-verified):
+      D10,D11,D14,D16,D17,D19,D20,D22,D23,D24,D25,D28,D29,D30,D31,
+      D33,D34,D36,D37,D38,D39,D40,D41,D43,D44,D45,D46,D49,D50,D51,
+      D52,D53,D54.
+    WX primary:
+      D05 parent estimate.
+      D12 first-removal/occupancy estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance.
+      D35 short-shift autocorrelation discrepancy.
+      D42 weighted gcd large-sieve.
+    D47 alternative blockwise provider; D48 CX-assisted side input;
+    D27/D32 superseded formulations; D49-D51 R2 audit; D52-D54
+    exact short-shift singular factor calculations.
+    Active WX count: 6. No active WX closed in this pass.
