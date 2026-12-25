@@ -2718,3 +2718,138 @@ operator comparisons must use the normalized convention
   K_d^S = N K_d + E_d^S.
 This corrects the normalization in D185; the tensor eigenvalues
 in D184 are unchanged.
+
+
+## 72. D186 — Collapse the divisor remainder to incomplete Ramanujan sums
+
+D182's remainder is
+  R_d(R,b)=Σ_{f|d}f μ(d/f) Σ_{e|P(z)}μ(e) ε_{e,f},
+where ε_{e,f} is the interval-count error for
+  n≡0 (mod e), n≡b (mod f).
+Instead of bounding ε_{e,f} separately, interchange the finite
+sums before taking absolute values.
+
+Write the translated interval I_R=[A,A+B)∩Z. Since (e,d)=1,
+the condition e|n gives n=e m, with m in the consecutive interval
+  J_e=[ceil(A/e), ceil((A+B)/e))∩Z,
+of length L_e=B/e+O(1). The Ramanujan divisor identity gives
+  Σ_{f|d}f μ(d/f)1_{n≡b (mod f)}=c_d(n−b).
+Therefore the exact remainder is
+  R_d(R,b)
+    =Σ_{e|P(z)} μ(e) Σ_{m∈J_e}c_d(e m−b).
+Because e is a unit modulo d, multiplication by e permutes
+reduced additive frequencies, and
+  c_d(e m−b)=c_d(m−e⁻¹b).
+Thus
+  R_d(R,b)
+    =Σ_{e|P(z)} μ(e) C_d(J_e,e⁻¹b),
+  C_d(J,a)=Σ_{m∈J}c_d(m−a).                    (R7)
+This is exact. It removes the divisor f and its factor f entirely
+before estimating the interval error.
+
+For a consecutive interval J of length L, additive Fourier gives
+  C_d(J,a)=Σ_{h mod d,(h,d)=1}
+             e_d(−ha) Σ_{m∈J}e_d(hm).
+Hence
+  |C_d(J,a)|
+    ≤Σ_{h∈(Z/dZ)^×}
+       min(L, 1/(2||h/d||))
+    ≤ C d log(2d),
+uniformly in L,a. Also the trivial bound is
+  |C_d(J,a)|≤L φ(d) in the worst case after summing absolute
+  values of the φ(d) unit frequencies, so the useful combined
+  estimate is
+  |C_d(J,a)|≤min(L φ(d), C d log(2d)).
+The second bound is independent of the interval length once L
+exceeds the conductor scale.
+
+This is a strict structural reduction: the PAP Gram remainder is
+a Möbius-weighted sum of incomplete Ramanujan sums, with no
+remaining CRT pair-count notation.
+
+LIMITATION:
+Taking absolute values over e gives
+  |R_d|≤Σ_{e|P(z)}min((B/e+1)φ(d), C d log(2d)),
+which is still far too large. The μ(e) signs must be retained.
+The exact expression (R7) is now the target for a bilinear/
+dispersion treatment; the large-sieve donor can act on the
+e-dependent centers e⁻¹b and interval lengths B/e only after
+the e-range is truncated and grouped.
+
+D186 is AX exact reindexing and Fourier bound. The signed
+Möbius-weighted incomplete-Ramanujan sum remains the same single
+PAP-687 WX.
+
+## 73. D187 — Exact prefix formula and divisor-frequency regrouping
+
+For squarefree d, the Ramanujan sum has the divisor expansion
+  c_d(n−a)=Σ_{r|d} r μ(d/r)1_{n≡a (mod r)}.
+Summing over a consecutive interval J=[U,U+L) gives
+  C_d(J,a)
+    =Σ_{r|d}r μ(d/r)
+       [L/r + ψ((U−a)/r)−ψ((U+L−a)/r)],
+where ψ(t)=t−floor(t)−1/2 is the centered sawtooth, with the
+endpoint convention adjusted when an endpoint is integral.
+The L/r main terms cancel exactly because
+  L Σ_{r|d}μ(d/r)=0 for d>1.
+Therefore
+  C_d(J,a)
+    =Σ_{r|d}r μ(d/r)
+       [ψ((U−a)/r)−ψ((U+L−a)/r)].               (R8)
+This is an exact finite divisor-sawtooth formula.
+
+Substitute (R8) into (R7):
+  R_d(R,b)
+   =Σ_{e|P(z)}μ(e)Σ_{r|d}r μ(d/r)
+      [ψ((U_e−e⁻¹b)/r)
+       −ψ((U_e+L_e−e⁻¹b)/r)].
+Interchange the r and e sums. For each r|d, the phase is
+  e⁻¹b mod r and the endpoints are floor/ceiling functions of
+  A/e and (A+B)/e. This is a one-dimensional Möbius/sawtooth
+  correlation over e|P(z).
+
+The sawtooth has the finite Fourier expansion modulo r:
+  ψ(n/r) = −(1/r)Σ_{1≤h<r} csc(πh/r) sin(2πhn/r)
+for nonintegral n/r, with the integral endpoint handled as zero.
+Thus the remaining expression is a finite sum of products of:
+- the small-prime Möbius coefficient μ(e);
+- additive phases involving e⁻¹b mod r;
+- endpoint phases involving A/e and (A+B)/e;
+- the explicit inverse-sine Fourier weights.
+
+This makes the connection to D97/D121 literal. The inverse-sine
+multiplier appears from the exact prefix sawtooth, not from an
+auxiliary second-moment estimate. The remaining analytic task is
+to bound the resulting Möbius-weighted inverse-residue phase sum
+uniformly in the CRT center b and interval translation A.
+
+D187 is AX exact divisor-sawtooth expansion (with endpoint
+convention). The uniform Möbius/sawtooth correlation estimate
+remains WX.
+
+## 74. Active remainder register
+
+The rough-number Gram remainder has now been reduced through:
+  D182: zero independent-density main term;
+  D186: Möbius sum of incomplete Ramanujan prefixes;
+  D187: finite divisor-sawtooth / inverse-sine phase expansion.
+
+The exact outstanding object is
+  Σ_{e|P(z)} μ(e) Σ_{r|d} r μ(d/r)
+    [ψ((U_e−e⁻¹b)/r)−ψ((U_e+L_e−e⁻¹b)/r)].
+A useful estimate must preserve μ(e), the inverse-residue phases,
+and the endpoint dependence. Absolute values over e or over h
+lose the required cancellation.
+
+Native attachment:
+- Selberg Λ² supplies truncation/majorant for the e-divisor sum.
+- Dirichlet orthogonality / Ramanujan Parseval handles the h-phase
+  after the e-range is grouped.
+- SplitWeights Gram supplies an abstract positive quadratic-form
+  organization once the PAP local kernel is inserted.
+No one of these alone proves the correlation estimate.
+
+Active primitive WX remains one: uniform Möbius-weighted
+inverse-residue sawtooth correlation (equivalently the PAP
+restricted Ramanujan Gram remainder).
+Lean source delta: +0. No precompile or worker request.
