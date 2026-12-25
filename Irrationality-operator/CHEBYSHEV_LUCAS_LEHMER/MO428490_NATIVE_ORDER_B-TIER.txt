@@ -1148,3 +1148,55 @@ Unconditional WX endpoints: 4 active.
 No WX-to-BX promotion.
 
 Remaining WX endpoints: 4
+
+
+
+22. CONDITIONAL BUILD #43 — COMMENT LEXING FAILURE AND REPAIR
+
+CI:
+  run #2941
+  https://github.com/randogelist/test/actions/runs/51724257563
+  run ID 51724257563
+  worker Leaner-05
+  job 159898086313
+  target +MO428490Conditional:leanArts
+
+Request validation and exact source checkout passed. Native build was
+reached. Compiler diagnostic:
+  CHEBYSHEV_LUCAS_LEHMER/MO428490_CX.lean:57:0:
+  unterminated comment
+  Lean exit 1
+
+Cause:
+  Literature prose inside the block comment contained the literal token
+  "+/- 1". Lean recognizes the substring "/-" as the start of a nested
+  block comment, so the prose accidentally opened a nested comment.
+
+Correction:
+  Replaced "2^m +/- 1" with "2^m plus or minus 1" in
+  MO428490_CX.lean. No theorem statement or assumption changed.
+
+Corrected source commit:
+  8f5a478b8f42160bef464a788b96115deed7c873
+
+Fresh immutable request #44:
+  requests/mo428490-conditional-cx-e05-20261225-44.json
+  source commit 8f5a478b8f42160bef464a788b96115deed7c873
+  package Irrationality-operator
+  target +MO428490Conditional:leanArts
+  worker leaner-e-05
+  publication commit d329729372d34c616dd7f7dc296578e54678f635
+  request read-back SHA 425112ae71ae6482259fb01b04202555fe6cdb22
+
+Publication and exact five-field read-back confirmed.
+No workflow run visible at first read; execution state UNKNOWN.
+The #43 failure is a source-comment syntax defect, not a CX theorem
+or closure proof failure. Request #44 must confirm the repaired file
+compiles and then expose the transitive #print axioms result.
+
+Current tracked Lean source: 21 files, 2141 lines.
+Latest source delta: +0. Cumulative delta: +1615 from baseline 526.
+Four CX assumptions explicit; four unconditional WX remain active.
+No WX-to-BX promotion.
+
+Remaining WX endpoints: 4
