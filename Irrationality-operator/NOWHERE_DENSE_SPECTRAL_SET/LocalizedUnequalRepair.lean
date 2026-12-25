@@ -91,7 +91,8 @@ theorem NDS_local_sum_zero (p : Bool) (s : Fin 2) (l l' : GridIndex 11)
     (hne : l ≠ l') (hb : l 0 = l' 0) :
     localFourier p 0 l l' + localFourier p 1 l l' = 0 := by
   cases p
-  · simp [localFourier,localPair,← baselineFourier,NDS_baseline_within_zero s l l' hl hl' hne hb]
+  · change baselineFourier l l' + baselineFourier l l' = 0
+    rw [NDS_baseline_within_zero s l l' hl hl' hne hb,add_zero]
   · simpa [localFourier,localPair,unequalFourier] using NDS_unequal_within_sum_zero s l l' hl hl' hne hb
 
 theorem NDS_local_cross_equal (p : Bool) (s t : Fin 2) (hst : s ≠ t)
@@ -107,12 +108,12 @@ theorem NDS_local_pair_card (p : Bool) :
 
 theorem NDS_local_fourier_dia_sum (p : Bool) (l : GridIndex 11) :
     localFourier p 0 l l + localFourier p 1 l l = 48 := by
-  cases p <;> simp [localFourier,localPair,exponentialCharacter,NDS_unequal_cards.1,
+  cases p <;> norm_num [localFourier,localPair,exponentialCharacter,NDS_unequal_cards.1,
     NDS_unequal_cards.2.1,NDS_axis_cards.1]
 
 theorem NDS_local_fourier_dia_diff (p : Bool) (l : GridIndex 11) :
     localFourier p 0 l l - localFourier p 1 l l = if p then -16 else 0 := by
-  cases p <;> simp [localFourier,localPair,exponentialCharacter,NDS_unequal_cards.1,
+  cases p <;> norm_num [localFourier,localPair,exponentialCharacter,NDS_unequal_cards.1,
     NDS_unequal_cards.2.1,NDS_axis_cards.1]
 
 def localizedCarrier (pick : SwitchDigit 10 2 → Bool) : Finset (GridIndex 11) :=
