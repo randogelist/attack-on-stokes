@@ -1266,11 +1266,13 @@ TENTH CROSS-INFERENCE PASS: LINEAR COORDINATE CHANGE REDUCES TWO-DIMENSIONAL SIE
       fhat_Q(h)=product_q fhat_q(h_q),
     where fhat_q(0)=q-1 and |fhat_q(h_q)|=1 for h_q!=0.
     Therefore
-      |fhat_Q(h)|^2 = product_q (q-1)^2
-                        * product_{q|gcd(h,Q),?}
-    More precisely, if h_q=0 then factor (q-1)^2; if h_q!=0
-    then factor 1. This exact formula yields a highly structured
-    multiplicative spectrum.
+      |fhat_Q(h)|^2 = product_{q|Q} W_q(h_q),
+    where W_q(h_q)=(q-1)^2 if h_q=0 and W_q(h_q)=1 otherwise.
+    Equivalently, relative to the zero-frequency weight phi(Q)^2,
+      |fhat_Q(h)|^2/phi(Q)^2
+        = product_{q: h_q!=0} 1/(q-1)^2.
+    This exact formula yields a highly structured multiplicative
+    spectrum.
     Status: WX. The sum over nonzero CRT frequencies against the
     short geometric progression is not yet bounded sufficiently.
 
