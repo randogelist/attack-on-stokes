@@ -474,3 +474,93 @@ with exact old/new Gram compatibility and the small symmetric-difference
 bound. This is the actual remaining constructive goal; C02 alone
 cannot supply it. Do not select all lattice frequencies (N12).
 No Lean compile in R6; +0 newly compiled Lean lines.
+
+R7 — CONSTRUCTIVE MONOTONE ORTHOGONAL FUSION
+This closes the exact Gram-repair / one-point extension part of C05
+on paper. It does NOT supply completeness. Uses classical Lyapunov
+finite nonatomic vector-measure convexity as an external theorem.
+Reference for regularity/convexity of the range:
+https://arxiv.org/abs/1102.2534
+No claim of a computationally effective subset choice.
+
+C06 — EXACT SMALL MOMENT REPAIR
+Let E be bounded measurable of mass m>0; let phi:E->R^s bounded
+measurable (coordinates cos/sin of distinct nonzero frequency gaps).
+Put r=integral_E phi, G=integral_E phi phi^T, B=sup ||phi||.
+Assume G positive definite and choose c in (0,1/2) with
+ B ||(1-c) G^{-1} r|| <= c/2.
+Write a=(1-c)G^{-1}r and w(x)=c+a^T phi(x).
+Then c/2 <= w <= 3c/2 <1 and
+ integral_E w phi = c r+G a = r.
+By Lyapunov and layer-cake, the vector integral
+ integral_E w(1,phi) lies in the compact convex range of the vector
+ measure R -> integral_R(1,phi). Thus there is measurable R subset E
+ with |R|=integral w <=(3/2)c m and integral_R phi=r.
+Consequently E'=E\R has exact zero moments for phi and differs
+from E by an arbitrarily small specified mass if r is small enough.
+This is a finite inverse-Gram repair with a positivity-safe weight;
+no signed measure or negative mass is used.
+
+C07 — ONE NEW FREQUENCY WITH ARBITRARILY SMALL DELETION
+Given E of positive mass with a finite exact orthogonal set Lambda,
+and any deletion budget eps>0, choose a new frequency lambda=t v
+for fixed nonzero v and arbitrarily large t.
+Let phi_old be cos/sin coordinates for the finite distinct nonzero
+old frequency gaps, with one representative per pair {xi,-xi}.
+Let phi_new list cos/sin for lambda-lambda_j, lambda_j in Lambda.
+For sufficiently large t, these new gaps and their negatives
+are distinct and disjoint from the old gaps.
+The old mean is zero by orthogonality. Each new coordinate mean
+tends to zero by the Riemann-Lebesgue lemma.
+The finite Gram G_t=integral_E (phi_old,phi_new)(phi_old,phi_new)^T
+has limiting block form
+  G_t -> diag(G_old, (m/2) I_{2|Lambda|}).
+The mixed terms and high-frequency sums tend to zero by
+Riemann-Lebesgue. The frequency differences lambda_i-lambda_j
+give m delta_ij by the existing exact orthogonality.
+G_old is positive definite because a nonzero finite real
+trigonometric polynomial cannot vanish on a set of positive
+Lebesgue measure (real-analytic uniqueness). If there are no old
+gaps, omit this block. Therefore ||G_t^{-1}|| stays bounded.
+Also ||phi|| is uniformly bounded in t by sqrt(number of coordinates).
+Choose c small so (3/2)c m<eps, then t sufficiently large to
+satisfy C06. This gives
+ E' subset E, |E\E'|<eps,
+ F_{E'}(lambda_i-lambda_j)=0 for all distinct
+ lambda_i,lambda_j in Lambda union {lambda}.
+Hence an exact one-point orthogonal extension with arbitrarily
+small mass sacrifice. No completeness or density claim for lambda.
+
+C08 — ONE FIXED POSITIVE-MASS NOWHERE-DENSE SET WITH INFINITE GRAM
+Begin with any bounded nowhere-dense measurable E0 of positive
+mass m0 (e.g. C01), and Lambda0={0}. Choose eps_n>0 with
+sum eps_n < m0/2. Apply C07 recursively with E_n, Lambda_n.
+This yields decreasing sets E_{n+1} subset E_n, nested finite
+orthogonal frequency sets Lambda_n (one new point per stage),
+|E_n\E_{n+1}|<eps_n.
+Let E_infty=intersection_n E_n and Lambda_infty=union_n Lambda_n.
+Continuity from above proves |E_infty|>=m0-sum eps_n>m0/2.
+E_infty is bounded, measurable and nowhere dense as a subset of E0.
+Dominated convergence passes every frozen orthogonality identity:
+  forall distinct lambda,mu in Lambda_infty,
+  integral_{E_infty} conjugate(e_lambda)e_mu=0.
+Thus one and the SAME admissible set supports a genuine countably
+infinite orthogonal exponential system. The set may be chosen
+nonclosed (no compactness assumption in subset purification).
+One can choose directions cycling coordinate axes and t sufficiently
+large to obtain full affine frequency span, or impose any lower
+bound on the next frequency magnitude.
+If the magnitudes are chosen >=2^n, the resulting frequency set
+is deliberately sparse; it cannot satisfy the positive-density
+necessary condition for an actual spectrum. Do not equate infinite
+orthogonality with completeness.
+
+C09 — ONLY REMAINING CONSTRUCTIVE FUSION REQUIREMENT
+C07 repairs arbitrary new sufficiently-small cross moments.
+To reach C03 COMPLETE, select frequency batches with large enough
+projection-energy gains on the dense rational test schedule,
+while keeping their cross moments small enough for C06, mass
+sacrifices summable and Gram inverse controlled.
+The far-frequency construction alone does not guarantee such
+energy gains. This is the precise frequency-selection problem.
+No final submission; no Lean compile in R7; +0 newly compiled lines.
