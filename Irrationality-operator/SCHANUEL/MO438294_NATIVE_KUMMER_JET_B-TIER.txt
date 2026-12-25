@@ -1,0 +1,208 @@
+MO438294_NATIVE_KUMMER_JET_B-TIER
+2026-12-25 | Independent rank-one numerical transcendence route
+STATUS: B-Tier (new on-paper reductions; not new kernel certificates).
+No Schanuel assumption, no import of the public Schanuel theorem, no
+replacement of a numerical statement by functional transcendence.
+
+0. NOTATION AND EXACT VERIFIED RECEIVERS
+----------------------------------------
+d >= 2 squarefree; alpha = sqrt(d)/2; theta = 2*pi*i;
+w = exp(alpha*theta) = exp(i*pi*sqrt(d)); K = Q(pi);
+D = universal Kaehler derivation of C over K.
+
+A01 (native PASS): SCHANUEL/MO438294Native.lean
+ source 65b66005e940ecb8d700e4cd3394905d300b2f96
+ https://github.com/randogelist/test/actions/runs/51693906316/job/159798877547
+ declarations: pi_transcendental; derivation_kills_algebraic;
+ phase_algebraic_over_pi; phase_relative_D_zero;
+ relative_discrepancy_exact; relative_discrepancy_ne_zero_iff;
+ transcendental_of_relative_discrepancy;
+ independent_from_relative_transcendence;
+ MO_438294_from_relative_discrepancy; MO_438294_native_receiver.
+ π transcendence uses Trevor Morris's actual Lean donor, not Schanuel.
+ Every audited root: propext, Classical.choice, Quot.sound only.
+ Explicit mathematical input to final receiver: relativeDiscrepancy d != 0.
+
+A02 (native PASS): SCHANUEL/MO438294Trace.lean
+ source 9c25e4e6fbccbd60451c003ed43cbaa4d7522137
+ https://github.com/randogelist/test/actions/runs/51694555100/job/159801024489
+ declarations: traceValue_eq_real; trace_differential;
+ trace_factor_zero_differential_zero; trace_differential_ne_zero_iff;
+ real_cosine_native_receiver; power_log_differential.
+ T_d = w+w^(-1) = 2 cos(pi sqrt(d)).
+ D(T_d) = (1-w^(-2)) D(w).
+ D(T_d) != 0 iff relativeDiscrepancy(d) != 0.
+ w^(-n) D(w^n) = n w^(-1) D(w) for n>0.
+ Every audited root: three standard axioms only.
+ The relative Kähler D is NOT ordinary analytic differentiation.
+
+1. B01: REDUCTIO TO AN ALGEBRAIC FUNCTION FIELD
+-----------------------------------------------
+Assume D(T_d)=0? We do not require the converse Kaehler theorem in Lean.
+Instead assume the desired two-coordinate algebraic independence fails.
+Since pi is transcendental, w is algebraic over Q(pi).
+Set k = algebraic closure of Q inside C.
+Then F=k(theta,w) is a finite extension of k(theta), theta transcendental.
+Choose irreducible P(X,Y) in k[X,Y] with P(theta,w)=0, degree_Y P>0.
+Separability in characteristic zero and transcendence of theta show that
+the discriminant/leading coefficient of P as a polynomial in Y are
+nonzero at theta. The analytic implicit function theorem produces a
+unique germ y(t) with y(theta)=w, P(t,y(t))=0.
+
+Gelfond-Schneider (classical established theorem, not yet native Lean
+donor in this spine) implies w=(-1)^sqrt(d) is transcendental over k.
+Indeed sqrt(d) is irrational algebraic and the logarithm branch is i*pi.
+Thus y is nonconstant as a rational function on the normalized smooth
+projective curve C/k with function field F.
+Reference: Ivan Niven, Irrational Numbers, Theorem 10.1,
+https://doi.org/10.5948/9781614440116.011 .
+Alternative to be formalized: native proof of this Gelfond-Schneider
+slice; do not count it as a new mathematical conjecture.
+
+2. B02: ADDITIVE RESIDUE / INFINITE MONODROMY
+---------------------------------------------
+Choose a point v on C with m_v = ord_v(y) != 0. Such a point exists:
+a nonconstant function on a projective connected curve cannot have
+trivial divisor. On a local parameter u, y=u^(m_v) h with h a unit.
+Thus Res_v(dy/y)=m_v.
+
+Define a(t)=t/theta, b(t)=(alpha*t - log y(t))/theta,
+where the branch has log y(theta)=alpha*theta.
+Then (a,b)(theta)=(1,0) in the affine group with law
+(a,b)*(a',b')=(aa', b+a b').
+The branch is smooth in t. Under one closed analytic continuation
+loop around v, the coordinate t returns and
+b -> b - m_v. Indeed log y changes by 2*pi*i*m_v.
+Paths can avoid all finitely many singular/branch/zero/pole locations;
+take the loop on the smooth complex curve, not necessarily in a
+single t-coordinate chart.
+
+B02 theorem (on paper): the affine coordinates a,b are algebraically
+independent as analytic germs over C.
+Proof: if Q(a,b)=0 on a germ, continue this identity along repeated
+loops. For each fixed nearby point, Q(a,b-n*m_v)=0 for all integers n.
+As a univariate polynomial in its second variable it has infinitely
+many distinct roots. Consequently all its coefficient polynomials in a
+vanish for a in an open disk. They are identically zero. Hence Q=0.
+This uses only nonconstant algebraic y, not a transcendence theorem
+about the numerical point (other than the classical GS slice).
+
+3. B03: EXACT KUMMER DEGREE AND FOURIER / GRAM TRACE
+----------------------------------------------------
+This is the single-coordinate specialization of the divisor-order
+mechanism from SCHANUEL/Native_schanuel_Four_Assertions.md, sections 2-4.
+That earlier file is an on-paper B-Tier, not a compiled proof donor.
+
+Let delta=deg_Y P and H=deg_X P. For any v of C, |ord_v(y)|<=delta*H:
+at a finite base point, orders of nonzero coefficient polynomials lie
+between 0 and H before ramification; at infinity between -H and 0.
+The ramification index <=delta. In the relation P(t,y)=0 the smallest
+valuation of the nonzero summands occurs at least twice, which gives
+the stated bound. Choose v with m_v != 0 as above.
+
+For every prime p>delta*H put z_p=exp(alpha*theta/p).
+Then z_p^p=w and [F(z_p):F]=p.
+Proof: extend v to F(z_p); the extended discrete valuation ord' satisfies
+p*ord'(z_p) = e*m_v. Since p does not divide m_v, p divides the ramification
+index e. Thus extension degree >=p and <=p. F contains all roots of unity.
+The p conjugates of z_p over F are z_p*zeta_p^j, 0<=j<p.
+Reference for Kummer extension structure:
+https://stacks.math.columbia.edu/tag/09I6 .
+
+Define T_p = (1/p) Tr_{F(z_p)/F}:
+ T_p(z_p^r) = 0 for 0<|r|<p,
+ T_p(1)=1, T_p(z_p^p)=w.
+For r=0,...,p-1, T_p((z_p-1)^r)=(-1)^r.
+Exact normalized Gram matrix for 1<=N<=p:
+ G_{ij}=T_p(z_p^(i-j))/z_p^(i-j)=delta_ij, 0<=i,j<N.
+ G_N=I_N; det G_N=1; rank G_N=N.
+This is the finite cyclic Fourier orthogonality identity. It is the
+actual math-level bridge to the project's Gram/projection machinery,
+not an assertion that the GIGA_GP scalar theorem implies transcendence.
+A02 normalized log-power identity has the same power scaling, but
+its coefficient derivation and the analytic residue derivation differ.
+Neither is used as a substitute for the other.
+
+4. B04: QUADRATIC MEAN-JET LOWER BOUND (new native reduction)
+------------------------------------------------------------
+For integer L>=1 let V_L=C[A,B]_{total degree <= L}.
+N_L=dim V_L=(L+1)(L+2)/2.
+Jet map J_r : V_L -> C^r sends Q to the coefficients of the
+first r powers of t-theta in Q(a(t),b(t)).
+F_L^r=ker J_r; F_L^0=V_L.
+B02 proves injectivity of the full power-series map, so this finite
+dimensional descending filtration eventually reaches zero.
+Define h_L=sum_{r>=1} dim F_L^r, and mean mu_L=h_L/N_L.
+
+Rank J_r <= r gives dim F_L^r >= max(N_L-r,0).
+Therefore
+ h_L >= N_L(N_L-1)/2,
+ mu_L >= (N_L-1)/2 = (L^2+3L)/4.
+Equivalently any basis adapted to the filtration has mean order at
+least (N_L-1)/2. This lower bound does not require estimating high
+individual derivatives. It is finite-dimensional rank-nullity.
+
+5. B05: ONLY REMAINING NEW ESTIMATE (OPEN)
+-----------------------------------------
+NATIVE_RANK_ONE_JET_BOUND:
+For every squarefree d>=2 and every putative irreducible dependence
+P(theta,w)=0 as above, there is a finite C_{d,P} independent of L
+such that for an unbounded sequence of positive integers L,
+  mu_L <= C_{d,P} L.
+Even mu_L=o(L^2) along an unbounded sequence would suffice.
+The bound must concern these actual branch jets and cannot merely
+be a bound on a differently filtered abstract representation.
+
+B04 contradicts B05 for L>4*C_{d,P}. Hence no P exists:
+ w transcendental over Q(pi).
+A01 gives AlgInd_Q(pi,w). In characteristic zero the relative
+Kaehler derivation kills exactly the elements algebraic over the base
+(standard via transcendence basis/separability; converse not yet
+formalized in our native module); so also D(w)!=0 and A02 yields
+D(2 cos(pi sqrt(d)))!=0.
+
+This is a genuine change of obstruction: from numerical nonvanishing
+to an explicit average jet-growth estimate on a hypothesized curve.
+It does NOT prove that estimate. It is not a reduction in difficulty
+unless the upper bound is actually established. This form is inspired
+by the mean-order method of the public Schanuel preprint, but no
+theorem or arithmetic mean-order bound from that proof is assumed.
+
+6. NO-GO / AUDIT OF INFERENCES
+------------------------------
+* The fixed complex branch z_p tends to 1; under Kummer conjugacy the
+  other p-1 branches are spread around the circle. T_p(z_p)=0 exactly.
+  Thus T_p(z_p-1)=-1. Ordinary complex convergence cannot give
+  convergence of arithmetic traces as the extension varies.
+* Positivity and PSD of G_N are consistent with G_N=I_N. They do
+  not imply rank loss. A separate arithmetic/analytic compatibility
+  or mean-jet upper estimate must force the contradiction.
+* Functional independence of b does not imply numerical independence
+  of pi,w without B05. In particular analytic d/dt is not D over K.
+* No transfer from ZETA_JOINT_ALGIND, PC31, or NSE to this numerical
+  endpoint is made. Their functional/physical types do not match.
+* No new Lean PASS is claimed; only A01 and A02 are certified.
+
+7. PRELEAN ORDER
+----------------
+L01: finite jet rank lower bound, for a linear map V -> Fin r -> C.
+      Prove sum_{r=1}^{N-1} dim ker J_r >= N*(N-1)/2.
+      Pure finite-dimensional LinearMap.finrank_range_add_finrank_ker.
+L02: general cyclic Gram orthogonality over p-th roots of unity;
+      prove normalized finite geometric sums, exact identity matrix.
+L03: field valuation/Kummer prime degree; reuse old B-Tier divisor
+      approach, not a certified cache hit.
+L04: algebraic branch construction + nonconstant logarithm
+      monodromy / residue (requires curve/analytic API).
+L05: bridge L01-L04 to B05 and A01/A02.
+L06: actual arithmetic upper mean-jet estimate B05 (OPEN).
+Formalize L01-L02 first. Then work on B05, not another equivalent
+numerical receiver. Importing the complete public Schanuel theorem
+would defeat the independent-native objective.
+
+SPINE:
+ A01+A02 <- transcendental_K(w) <- no algebraic branch P
+ <- (B02+B04) incompatible with B05
+ with B03 giving exact arithmetic Kummer structure for the upper-bound
+ research. All new B-nodes are on paper; one new mathematical estimate
+ remains, plus Lean implementation of standard supporting facts.
