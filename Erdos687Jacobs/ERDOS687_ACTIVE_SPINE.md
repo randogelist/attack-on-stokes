@@ -1314,3 +1314,38 @@ D139 is AX exact. The remaining analytic task is a uniform count of
 points in I_s×I_s on these CRT products of affine lines, over all
 local slopes and labels. This is the concrete variance/large-sieve
 receiver for D137-D138.
+
+
+## 49. D140: PAP-687 as coupled short-interval sieve inequality
+
+For each large prime z<p≤x, let r_p be a(p) mod p in [0,p).
+The hit n∈[1,B], n≡r_p mod p, is uniquely n=r_p+pm with
+m in the consecutive interval I_p={m:1≤r_p+pm≤B}.
+For q≤z, p is invertible mod q and the original small-prime
+avoidance condition becomes
+  m≠b_q^(p) mod q,
+  b_q^(p)=(a(q)-r_p)p^(-1) mod q.
+Thus exactly
+  |{n∈S_{x,a}:n≡a(p) mod p}|=S_z(I_p,b^(p)),
+and |S_{x,a}|=S_z([1,B],a).
+PAP-687 is precisely
+  Σ_{z<p≤x}S_z(I_p,b^(p))<S_z([1,B],a).
+
+The transformed shifts b_q^(p) are coupled across p through the
+same original labels a(q),a(p); they cannot be treated as independent
+random residue systems. The interval length is about B/p, as short
+as O(log²x(loglog x)^C) for p near x. Uniform pointwise sieve
+density estimates on these short intervals are therefore unavailable
+without exploiting this coupling.
+
+Scale calculation: for z=x^θ and B≈x log²x(loglog x)^C,
+the expected large-prime main-term ratio is Σ_{z<p≤x}1/p→log(1/θ).
+It is <1 when θ>e^(−1). The initial lower-bound linear-sieve
+parameter tends to 1/θ, and its dimension-one lower function is
+positive for 1/θ>2, suggesting θ<1/2. Hence e^(−1)<θ<1/2 is a
+nonempty candidate scale window. This is not a proof of the required
+uniform coupled short-interval inequality.
+
+D140 is AX exact reindexing plus scale compatibility. The coupled
+short-interval sieve estimate is still PAP-687/WX.
+No Lean source delta; no precompile request.
