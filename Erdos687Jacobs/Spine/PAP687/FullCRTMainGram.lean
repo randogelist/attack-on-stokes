@@ -6,8 +6,8 @@ PAP-687 prelean: explicit D184 full-residue CRT tensor Gram.
 
 For each prime coordinate p, the local factor is pI-J on
 ZMod p. The global full-box kernel is the product of these
-local factors. This fixes the normalization that was left
-abstract in D271.
+local factors. Off-diagonal entries are generally nonzero:
+each differing coordinate contributes -1.
 -/
 
 noncomputable section
@@ -46,14 +46,20 @@ theorem fullCRTMainGram_diag
   unfold fullCRTMainGram fullCRTLocalFactor
   simp
 
-/-- If two CRT vectors differ at one local coordinate, the
-full-box tensor Gram entry vanishes. -/
-theorem fullCRTMainGram_offdiag
-    (x y : FullCRTBox primeModulus)
-    (p₀ : P) (hxy : x p₀ ≠ y p₀) :
-    fullCRTMainGram primeModulus x y = 0 := by
-  unfold fullCRTMainGram
-  apply Finset.prod_eq_zero (Finset.mem_univ p₀)
+/-- The full tensor entry is exactly the product of its local
+diagonal/off-diagonal values. -/
+theorem fullCRTMainGram_entry
+    (x y : FullCRTBox primeModulus) :
+    fullCRTMainGram primeModulus x y =
+      ∏ p : P,
+        (if x p = y p then (primeModulus p : ℝ) - 1 else -1) := by
+  rfl
+
+/-- At every differing local coordinate, the corresponding
+tensor factor is -1 (the full product need not vanish). -/
+theorem fullCRTLocalFactor_offdiag
+    (p : P) (x y : ZMod (primeModulus p)) (hxy : x ≠ y) :
+    fullCRTLocalFactor primeModulus p x y = -1 := by
   simp [fullCRTLocalFactor, hxy]
 
 end Erdos687Jacobs.Spine.PAP687
