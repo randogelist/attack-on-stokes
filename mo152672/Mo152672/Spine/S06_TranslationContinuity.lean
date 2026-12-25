@@ -59,7 +59,7 @@ theorem lpTranslate_tendsto_zero {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) (f : Lp ℝ p (volume : Measure (Euc d))) :
     Filter.Tendsto (fun a : Euc d => lpTranslate (d := d) a f)
       (nhds 0) (nhds f) := by
-  have h := (lpTranslate_continuous (d := d) hp f).continuousAt
-  simpa only [lpTranslate_zero] using h
+  simpa only [lpTranslate_zero] using
+    (lpTranslate_continuous (d := d) hp f).continuousAt (x := (0 : Euc d))
 
 end OMA.S_mo_152672.Spine
