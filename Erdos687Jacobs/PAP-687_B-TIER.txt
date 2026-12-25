@@ -6323,3 +6323,99 @@ Remaining WX:
 prove the normalized rough-number CRT Gram discrepancy operator
 bound, uniformly over adversarial centers and sparse signed
 selectors, below (1−H)√N.
+
+
+## 204. D287 — Explicit normalized D184 full-residue kernel
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/FullCRTMainGram.lean
+Current source blob:
+  7762b7a26c6662cf11fb5595d5c21eb30d85f123
+Static source length: 82 lines.
+
+Adds fullCRTNormalizedGram, the full-residue average
+  K_d = (1/d) · ⊗_{p|d}(pI−J).
+The existing fullCRTMainGram remains the unnormalized complete
+residue sum ⊗(pI−J). This separates the D184 tensor eigenvalue
+normalization from the D185 averaging convention.
+
+## 205. D288 — Exact D180 prime-pair Gram formulas
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrimePairRamanujanGram.lean
+Source blob:
+  f2b1ea036c16fba0306345da3be1f7b9d40c0d79
+Static source length: 72 lines.
+
+Defines normalized prime columns c_p(n−b)/p and the semiprime
+CRT product packet. Candidate exact identities:
+- primePairGram_offdiag: the p≠q column Gram is 1/(pq)
+  times the restricted c_p c_q product sum (R3).
+- primeRamanujanPacket_sq: c_p(t)^2=(p−1)+(p−2)c_p(t).
+- primePairGram_diag: the exact diagonal formula (R4).
+
+The off-diagonal center is still represented by its two local
+residue labels; the CRT identification with one class modulo pq
+is delegated to D285. The source proofs are uncompiled candidates.
+
+## 206. D289 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  cb8057d614ea3086a8eecde0be3753813aedb128
+Static source length: 36 lines.
+
+Added:
+  Spine.PAP687.PrimePairRamanujanGram
+
+## 207. CORRECTION — Resolve D185 normalization consistently
+
+The B-Tier source distinguishes:
+- unnormalized complete-residue sum:
+    K_un = ⊗_{p|d}(pI−J);
+- normalized full-residue average:
+    K_d = d⁻¹ K_un.
+
+Thus for N rough integers:
+  raw Ramanujan Gram ≈ N K_d = (N/d)K_un.
+For the normalized D180 prime-pair columns, which contribute
+one additional factor 1/d to c_d:
+  normalized incidence Gram ≈ (N/d)K_d = (N/d²)K_un.
+
+D281 now uses the first scale; D283 uses the second. D287
+makes K_d explicit. This agrees with the D185 correction in the
+source register and avoids the earlier ambiguity between the
+complete residue sum and its average.
+
+## 208. Updated prelean inventory
+
+New module:
+- PrimePairRamanujanGram.lean: 72 lines.
+Existing source expansion:
+- FullCRTMainGram.lean: +22 lines.
+Prefix extension:
+- PreleanPrefix.lean: +1 line.
+
+Batch candidate Lean delta: +95 lines.
+Cumulative candidate Lean delta: +4,006 lines across 75
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The import prefix remains uncompiled.
+
+Next:
+1. Prove the CRT center map for each p≠q using D285's
+   squarefree CRT equivalence.
+2. Connect primePairGram_offdiag directly to the single
+   c_{pq}(n−b_{p,q}) packet.
+3. Attach D181's divisor expansion for c_{pq}.
+4. Express D274's full sparse adjoint Gram using R3/R4.
+5. Estimate the normalized discrepancy in operator norm below
+   the D177 strict threshold.
+
+Active primitive WX remains one: the normalized rough-number
+CRT Gram discrepancy operator estimate, uniformly over all
+adversarial centers and sparse signed selectors, below
+(1−H)√N.
