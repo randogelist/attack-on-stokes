@@ -7650,3 +7650,127 @@ value.
 
 No uniform graph-class count or weighted divisor-product bound
 has yet been proved. Active HM/PAP-687 WX is unchanged.
+
+
+
+## 255. D330 — Choose the sieve exponent to force at most two large prime divisors per difference
+
+Choose a fixed exponent
+  θ=2/5,
+which lies in the admissible main-term window
+  e^{-1}<θ<1/2.
+
+Let z=x^{2/5} and suppose the frozen interval bound is
+  B(x)≤C_0 x(log x)^2(loglog x)^A
+for fixed constants C_0,A and all sufficiently large x.
+Then
+  B(x)/z^3
+   ≤ C_0 x^{-1/5}(log x)^2(loglog x)^A → 0.
+Thus for all sufficiently large x,
+  B(x)<z^3.
+
+Every nonzero difference d between two integers in [1,B]
+satisfies |d|<z^3. If three distinct primes q_1,q_2,q_3>z
+divided d, then
+  |d|≥q_1q_2q_3>z^3,
+a contradiction. Therefore
+  #{q prime:q>z, q|d}≤2
+for every nonzero tuple difference.
+
+This improves the generic bound log B/log z to the exact
+uniform bound 2, after fixing θ=2/5. The choice remains inside
+the scale window where the expected large-prime main is
+log(5/2)<1 and the dimension-one lower-sieve parameter is
+5/2>2.
+
+The conclusion applies to integer differences in the original
+interval [1,B], independent of the CRT translation R: although
+the translated rough coordinates t=n−R can be large, their
+pairwise differences are unchanged and bounded by B−1.
+
+
+## 256. D331 — At most two exceptional primes per tuple edge
+
+For an ordered m-tuple n=(n_1,…,n_m)∈[1,B]^m, let D(n)
+be the set of nonzero differences between its distinct integer
+values. Then
+  |D(n)|≤binom(m,2).
+
+By D330, each d∈D(n) is divisible by at most two primes
+greater than z. Hence the complete exceptional-prime set
+  E(n)={p prime:z<p≤x, π_p(n)≠π_Z(n)}
+satisfies
+  |E(n)|≤2 binom(m,2)=m(m−1).
+
+This is an exact support bound for every tuple, including
+tuples with repeated coordinates. It removes the factor
+log B/log z from D320 and gives an absolute constant.
+
+For a fixed tuple, the collision correction in the D319
+moment expansion is therefore supported on at most m(m−1)
+primes. Combining with the corrected D325 bound gives the
+pointwise estimate
+  Σ_{p∈E(n)}
+    |K_{p,m}(π_p(n))−K_{p,m}(π_Z(n))|
+  ≤ m(m−1) (1+1/z)^2 c z^{-(r−1)},
+where r is the number of residue classes modulo the relevant p
+inside each summand; since r varies with p, the displayed
+right side is to be read termwise with r=r_p, or more safely as
+  Σ_{p∈E(n)} (1+1/p)^2 c_p p^{-(r_p−1)}.
+
+This is still only a tuplewise support/weight bound. Summing
+over all rough tuples and all equality patterns requires a
+uniform weighted tuple-count estimate; no HM conclusion follows
+without it.
+
+
+## 257. D332 — Collision-prime overlap classes
+
+For each tuple n and each nonzero difference d∈D(n), define
+  P_z(d)={p prime:p>z and p|d}.
+D330 gives |P_z(d)|≤2.
+
+For each p∈E(n), define its edge set
+  E_p(n)={d∈D(n):p|d}.
+The family {E_p(n)} has the following exact properties:
+1. Every edge d belongs to at most two sets E_p(n).
+2. E_p(n) is the edge set of a disjoint union of cliques,
+   one clique for each residue class modulo p among the
+   distinct integer values.
+3. The canonical star forest for p is a subgraph of E_p(n)
+   with s−r_p edges.
+
+Thus
+  Σ_{p∈E(n)} |E_p(n)| ≤ 2|D(n)| ≤ m(m−1),
+while the sum of canonical merge-edge counts is
+  Σ_{p∈E(n)}(s−r_p) ≤ m(m−1).
+
+The first inequality is exact double counting of incidences
+(p,d). It is a useful bounded-overlap property for the
+D125-style product transfer: no difference edge can be charged
+to more than two large primes.
+
+The remaining obstacle is the rough-tuple weighted average
+and the signed kernel; bounded overlap alone does not establish
+the required moment estimate.
+
+
+## 258. Updated status and parameter choice
+
+The main-term window permits the fixed choice θ=2/5:
+  H→log(5/2)<1,
+  s=1/θ=5/2>2.
+
+D330-D332 give a stronger divisor-support statement than the
+previous O_θ(m²) bound:
+- each nonzero tuple difference has at most two prime factors
+  above z;
+- each tuple has at most m(m−1) exceptional prime incidences;
+- each difference is charged to at most two prime blocks.
+
+This is useful for a finite combinatorial transfer to D125.
+It does not control how often the relevant difference graphs
+occur among rough tuples, and it does not prove the signed
+high-moment bound HM.
+
+The single active primitive WX remains PAP-687/HM.
