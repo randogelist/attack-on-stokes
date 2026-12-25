@@ -38,7 +38,7 @@ theorem BD_hit_shell_numerators {m Q c : ℕ} (a : Word m) :
     rw [Finset.mem_filter, Finset.mem_range]
     unfold reducedNumerators
     rw [Finset.mem_filter, BD_rawNumerator_mem]
-    have hcast : ((3^m:ℕ):ℤ) = (3:ℤ)^m := by push_cast
+    have hcast : ((3^m:ℕ):ℤ) = (3:ℤ)^m := by push_cast <;> rfl
     rw [hcast]
     unfold P
     omega
@@ -52,7 +52,9 @@ theorem BD_hit_shell_numerators {m Q c : ℕ} (a : Word m) :
       simp
     _ = ∑ q ∈ Finset.Ico Q (2*Q),
         ∑ p ∈ Finset.range (2*Q+1), if P q p then (1:ℕ) else 0 := by
-      rw [Finset.sum_product]
+      exact Finset.sum_product (s := Finset.Ico Q (2*Q))
+        (t := Finset.range (2*Q+1)) (f := fun qp : ℕ × ℕ =>
+          if P qp.1 qp.2 then (1:ℕ) else 0)
     _ = _ := by
       apply Finset.sum_congr rfl
       intro q hq
