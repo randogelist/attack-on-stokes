@@ -1009,3 +1009,47 @@ Decision:
   a module-only precompile.
 
 No Lean source lines added in this section.
+
+
+## 39. Batch B submitted — isolated SplitWeights Gram precompile
+
+The Batch B harness was read back before submission:
+- Lake root: FRONTIER_PRIME.SplitWeights.Gram.
+- Toolchain: Lean 4.33.0.
+- Dependency graph: NativeMathlib433 + TheEndOfRH and the copied
+  transitive path-manifest entries.
+- It does not import AttackOnPrimes or build the full FRONTIER_PRIME root.
+- It deliberately uses its own NativeMathlib433 foundation; it is not
+  claimed to share the Erdős upstream Mathlib cache.
+
+Immutable request:
+  request_id: erdos687-splitweights-gram-precompile-e01-20261225-03
+  source commit: 12b4940c62e683ba25ff6b48b0e0cdad9fb73856
+  package: Erdos687Jacobs/precompile-splitweights
+  target: +Erdos687SplitWeightsCache:leanArts
+  worker: leaner-e-01
+  scheduler repository: randogelist/test
+  scheduler publication commit: d2d43090f04657dfabbb54063c81c9b946b0d7a7
+  exact request readback: b9d2154fe341696c5c415e6aa8ed58e768ca0088
+
+The request publication and exact five-field readback establish SUBMITTED
+only. No QUEUED/RUNNING/FINISHED observation, no compiler receipt and no
+.olean/cache receipt. No polling performed.
+
+CI/static checks:
+  - The isolated package has a package-local Lean 4.33.0 toolchain.
+  - The root imports only the intended SplitWeights Gram dependency
+    closure, including TheEndOfRH.
+  - NativeMathlib433 is intentionally retained as its own foundation.
+  - Controller will treat this as lean-only rather than upstream
+    mathlib-cache reuse; this is acceptable only as a separate donor
+    cache build and is not represented as reuse of Erdős' Mathlib cache.
+  - No scheduler/controller defect identified; no CI source fix needed.
+
+Signal:
+  ! = Batch B precompile-only request submitted.
+  !! = not emitted; no D12/D90 serious attempt running.
+
+Lean source delta: +0 lines.
+Lake/config source delta: Batch B harness was prepared in earlier rounds;
+this round adds only the immutable request and register entries.
