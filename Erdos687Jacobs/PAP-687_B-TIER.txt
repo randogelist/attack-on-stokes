@@ -4997,3 +4997,95 @@ Next prelean dependency:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 135. D234 — Unitary character conjugation/inversion
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CharacterUnitNorm.lean
+Source blob:
+  a4d9be829f61204269581eda5ff08c1cee2be526
+Static source length: 37 lines.
+
+A UnitaryComplexCharacter carries both a group homomorphism
+into complex units and the explicit unit-modulus property.
+The source derives conjugation equals inversion and then identifies
+the inverse value with evaluation at the group inverse.
+
+This removes the logical gap in treating an arbitrary map into
+nonzero complex numbers as unitary. The native Dirichlet character
+instantiation still needs its value-norm-one lemma and compilation.
+
+## 136. D235 — Tensor Gram factorization
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/TensorGram.lean
+Source blob:
+  bb3fb4905f7fd0b6f7bc8a3f4fdcd1176e19a40f
+Static source length: 60 lines.
+
+Definitions:
+  PAP687.tensorKernel
+  PAP687.tensorSeparatedVector
+
+Candidate identities:
+  PAP687.tensorKernel_quadratic_separated
+  PAP687.tensorEigenvalue_mul
+
+This is the finite tensor-product receiver for the local qI−J
+Gram factors from D223. It handles separated coefficient vectors;
+general PAP coefficients require a sum of tensor components or
+a direct operator norm estimate.
+
+## 137. D236 — Endpoint approximation error envelope
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/EndpointErrorBudget.lean
+Source blob:
+  fc9a924265ff725da493fa2403fdbd48b63dbbca
+Static source length: 59 lines.
+
+Structure:
+  PAP687.KernelErrorEnvelope
+
+Candidate theorem:
+  PAP687.kernelError_pairing_bound
+
+The module now uses an explicit uniform entrywise envelope rather
+than a supremum requiring nonempty finite index types. It converts
+that envelope to a bilinear pairing bound with the ℓ¹ norms of the
+two coefficient vectors. It is a safe fallback/error receiver;
+the target is still an ℓ²/Gram estimate to avoid the ℓ¹ loss.
+
+## 138. Three-round prelean inventory
+
+New modules:
+- CharacterUnitNorm.lean: 37 lines.
+- TensorGram.lean: 60 lines.
+- EndpointErrorBudget.lean: 59 lines.
+
+New candidate Lean delta: +156 lines.
+Cumulative candidate Lean delta: +1,756 lines across 32
+isolated modules.
+Verified Lean delta: +0.
+
+Static correction:
+- CharacterUnitNorm now explicitly assumes unit modulus rather
+  than incorrectly inferring it from membership in complex units.
+- EndpointErrorBudget now uses an explicit envelope structure,
+  avoiding a hidden nonempty-index assumption.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+
+Next downstream attachment:
+1. Prove native Dirichlet character values on units have norm one.
+2. Use D234 to discharge CharacterStarCompatible in D232.
+3. Attach D235 to tensorize the local Ramanujan Gram.
+4. Use D236 only for the endpoint error until a stronger L2
+   remainder estimate is derived.
+5. Connect the resulting PAP-specific Gram estimate to D219.
+
+Active primitive WX remains one: prove the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient L2 control.
