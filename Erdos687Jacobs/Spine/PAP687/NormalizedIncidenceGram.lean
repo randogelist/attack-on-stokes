@@ -55,3 +55,31 @@ theorem papCRTModulus_inv_pos :
   exact_mod_cast papCRTModulus_pos primeModulus hprime
 
 end Erdos687Jacobs.Spine.PAP687
+
+
+/-- The normalized main term is exactly 1/d times the raw
+D185 main term. -/
+theorem papNormalizedFullBoxMain_eq_scaledRaw
+    (S : Finset ℤ) (x y : FullCRTBox primeModulus) :
+    papNormalizedFullBoxMain primeModulus S x y =
+      (papCRTModulus primeModulus : ℝ)⁻¹ *
+        papFullBoxMain primeModulus S x y := by
+  rw [papNormalizedFullBoxMain, papFullBoxMain]
+  have hmod : (papCRTModulus primeModulus : ℝ) ≠ 0 := by
+    exact (ne_of_gt (by exact_mod_cast
+      papCRTModulus_pos primeModulus hprime))
+  field_simp [hmod]
+  ring
+
+/-- The normalized discrepancy is exactly 1/d times the raw
+Ramanujan discrepancy. -/
+theorem papNormalizedDiscrepancy_eq_scaledRaw
+    (packet : FullCRTBox primeModulus → ℤ → ℝ)
+    (S : Finset ℤ) (x y : FullCRTBox primeModulus) :
+    papNormalizedDiscrepancy primeModulus packet S x y =
+      (papCRTModulus primeModulus : ℝ)⁻¹ *
+        papRoughGramDiscrepancy primeModulus packet S x y := by
+  rw [papNormalizedDiscrepancy, papNormalizedRestrictedGram,
+    papRawRestrictedGram, papNormalizedFullBoxMain_eq_scaledRaw]
+  rw [papRoughGramDiscrepancy]
+  ring
