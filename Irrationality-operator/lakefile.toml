@@ -424,6 +424,16 @@ name = "OMAStatements"
 roots = ["OMAStatements.S_mo_428490"]
 globs = ["OMAStatements.S_mo_428490"]
 
+
+# Isolated integration check: public statement + explicit WX admissions
+# + native donor imports. This avoids conflating integration with unfinished
+# candidate proof modules.
+[[lean_lib]]
+name = "MO428490AdmittedCheck"
+roots = ["MO428490AdmittedCheck"]
+globs = ["MO428490AdmittedCheck", "OMAStatements.S_mo_428490",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure", "NativeImports.MO428490"]
+
 # MO-428490 prelean work-check. This compiles the prepared proof layers
 # and native donor surface as one opt-in target; it is not the final theorem.
 [[lean_lib]]
