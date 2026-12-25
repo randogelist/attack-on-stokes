@@ -951,3 +951,30 @@ asserted equivalent to the original conjecture):
    These are not supplied as Lean axioms, but explicit unproved
    hypotheses of the theorem.
 No claim of unconditional solution or A-Tierability for the full conjecture.
+
+ARITHMETIC PHASE A01 — user-corrected objective
+Do not use the two arithmetic estimates as assumed final inputs.
+R33 is the verified analytical spine. The unconditional target is only
+reached by proving concrete arithmetic lemmas yielding both estimates.
+No new research axiom or "closure" flag at this stage.
+
+A01 ArithmeticReduction.lean: +162 Lean source lines, isolated finite
+arithmetic prebuild. Attach to R33 native cross-product separation,
+Möbius divisor selector and finite terminal collision operator.
+1. BD_reduced_cross_injective and BD_hit_pair_unique:
+   when 8*c*Q^2 < 3^m, each fine word has 0 or 1 reduced hit.
+2. BD_terminal_local_collision: terminal collision sum = H_w in
+   this separation regime. Thus the terminal contribution is exactly
+   3^(u*(m-h))*H_w, not an arbitrary quadratic loss.
+3. BD_hit_mobius_exact: literal hitMultiplicity equals the sum over
+   the raw integer residual alphabet of the Mobius divisor sum of gcd(p,q).
+4. BD_terminal_occupancy_necessary: in the fine separation regime the
+   open local bound forces H_w >= 3^(u*(m-h))/K when K>0; this is a
+   necessary consequence of WX-B3, NOT a proof of WX-B3.
+Next: exact Fourier expansion of the unclipped residual alphabet
+and prefix-dependent cancellation, plus scale-free local pair count.
+Do not classify the arithmetic estimates as solved merely from
+finite identities, finite checks, or an endpoint accepting hypotheses.
+Source 7a8292e61c9c88c4b1cdb6f894f50fed7f7f8a3b;
+A01 isolated request 581dc9cb77a2c5b2a7b98575080a7fc11f1a2257,
+run 51713729574. No newly compiled arithmetic lines verified yet.
