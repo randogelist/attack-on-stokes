@@ -868,3 +868,73 @@ arbitrary residue classes modulo primes p>z. The dependence on all
 small-prime labels has been reduced to one interval shift R.
 
 Lean source delta: +0. No precompile or worker request.
+
+
+## 25. D156 — Exact centered kernel for the all-distinct and one-collision strata
+
+For m even and a tuple whose residue equality partition modulo p
+is π with r blocks, the D146 kernel can be written
+  K_{p,m}(π)
+   =p^(−m)[Σ_{B∈π}(−1)^(m−|B|)(p−1)^|B|
+                 +(p−r)(−1)^m].
+This depends only on the block sizes of π.
+
+For the all-distinct partition (r=m, every block size 1),
+  K_distinct=−(m−1)/p^(m−1).
+
+For exactly one colliding pair and m−2 singleton blocks,
+  K_onePair=1/p^(m−2)−(m−1)/p^(m−1)
+           =(p−m+1)/p^(m−1).
+
+Thus one pair collision raises the kernel by one power of p
+relative to the all-distinct baseline. More generally, if π has
+largest block size s_max, then
+  |K_{p,m}(π)|≤C_m p^(s_max−m)
+for p≥2m, with C_m depending only on m. This follows by bounding
+each block term by p^|B| and the final term by p.
+
+This identifies the hierarchy:
+- all-distinct tuples contribute the small universal baseline;
+- isolated pair collisions contribute at scale p^(2−m);
+- larger collision clusters contribute progressively larger powers;
+- the dangerous strata are tuples with a large block, i.e. many
+  elements of S lying in one residue class modulo p.
+
+The bound on the number of tuples in a stratum obtained by replacing
+each additional coordinate with the trivial interval bound B/p is
+too weak by logarithmic powers at the frozen scale. The required
+improvement is precisely a uniform or averaged bound for the
+occupancy M_p(b) of the rough-number set. This returns to PAP's
+single WX and does not create a new endpoint.
+
+D156 is AX exact kernel algebra plus a block-size hierarchy.
+No Lean source change or worker submission.
+
+## 26. Final B-Tier state for this continuation
+
+D153 globally normalizes all small-prime labels by one CRT shift R.
+The initial set becomes the z-rough integers in one translated
+length-B interval. Every large-prime label becomes an arbitrary
+progression residue c_p modulo p.
+
+D154 gives the exact Möbius expansion of each rough-number
+progression. D155 recasts the target as maximal discrepancy on
+the translated rough-number set. D156 resolves the local centered
+moment kernel by collision block size.
+
+The three selected donors remain:
+1. dimension-one lower linear sieve for |S|;
+2. Selberg Λ² upper sieve and native Gram optimizer;
+3. Bombieri–Davenport multiplicative large sieve for coherent
+   character packets.
+
+The best current sufficient analytic target remains D145 (HM).
+D149-D156 provide exact expansions and collision structure but do
+not prove HM. In particular, termwise absolute values and trivial
+B/p occupancy bounds lose the necessary logarithmic saving.
+
+Active WX count: 1 (PAP-687 / uniform high-moment occupancy).
+A-Tierability: NO.
+Lean source delta: +0.
+No worker request or precompile submitted.
+Remaining WX endpoints: 1.
