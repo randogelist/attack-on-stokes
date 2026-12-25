@@ -676,3 +676,20 @@ any 0<=a<=volume.real E admits a measurable B subset E of exact mass a.
 No external Lyapunov theorem required for this scalar foundation.
 673 NDS Lean lines plus 4 donor repair lines. Next C10 finite partition,
 C11 geometric correction and C07 high-frequency Gram extension.
+
+CONDITIONAL ENERGY CAPSTONE R2 NATIVE PASS
+Source 0f640fe6af57ae2207ecb5f07e9ca4a321547052, +156 Lean lines.
+https://github.com/randogelist/test/actions/runs/51736946412/job/159938782154
+3858 jobs, exit0, five standard-axiom audits, no sorryAx.
+NDS_energy_residual_identity: exact finite Bessel projection discrepancy.
+NDS_dense_span_of_energy: dense test + finite energy exhaustion gives span.
+NDS_gram_diagonal and NDS_normalized_orthonormal: exact public L2 basis normalization.
+NDS_remote_from_constructive_CX (hd : 2 <= d) (S : FusionSchedule d)
+ (C : CX_DenseResidual S) : RemoteEndpoint.
+CX_DenseResidual S = exists a countable dense L2 test family, every test
+and positive tolerance admits a finite subset of S.limitFreq with
+energyResidual < tolerance^2.
+This proves the conditional formal closure of the exact public endpoint.
+The constructive schedule and finite energy exhaustion are explicit
+unproved inputs; the theorem is NOT an unconditional spectral example.
+829 NDS Lean lines plus 4 donor repair lines.
