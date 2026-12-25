@@ -1798,3 +1798,47 @@ Lean source delta from this repair:
 - CRTRow: +96 lines.
 - Total new Lean source: +156 lines.
 - Main Erdős theorem spine: +0 lines.
+
+
+## 40. Latest native outcomes and CRT row correction
+
+Batch D — narrowed D111 core:
+- Request: erdos687-d111-core-precompile-e02-20261225-01.
+- Run: 51715821468; assigned worker Leaner-02.
+- Target: +D111Core:leanArts.
+- Result: FINISHED, exit 0.
+- The five finite local Fourier/core declarations in D111Core are now
+  native compiled. This does not compile the full D111Operator or its
+  cross-prime expansion theorem.
+
+Batch G — isolated CRT row:
+- First request: erdos687-crt-row-precompile-e03-20261225-01.
+- Run: 51715869126; assigned worker Leaner-03.
+- Failed at two arithmetic proof steps in CRTRow.lean, lines 45 and 55.
+- Correction: replace the lower-bound omega step by an explicit
+  positivity-to-successor bound and replace the upper range omega step
+  by Nat.lt_succ_of_le.
+- Corrected source commit: ffe882d87ed2eb6635e0412081db25c63b9a7510.
+- Fresh request: erdos687-crt-row-precompile-e03-20261225-02.
+- Target: +CRTRow:leanArts; worker Leaner-03.
+- Scheduler publication: 9c15f8c0e53adc18812bd3a262114ace4758d57b.
+- Publication acknowledged. No new worker lifecycle state yet.
+
+Batch F — first-removal ledger:
+- Corrected request: erdos687-first-removal-ledger-fix-e01-20261225-02.
+- Run: 51716063243; worker Leaner-01.
+- At last observation the native build job remained RUNNING.
+- No compiler result is claimed.
+
+Confirmed successful precompile targets now include:
+  FrontierPrime.Spine.Sieve (Batch C),
+  FRONTIER_WITNESS.Spine.Grid / DFT (Batch E),
+  D111Core (Batch D narrowed core).
+
+Signal: `!` — precompile only; D111Core newly passed and CRT row
+corrected/resubmitted.
+Signal `!!` remains withheld: no serious D12/D95/D100 proof attempt
+is observed RUNNING.
+
+Lean source delta this pass: +0 lines (two existing proof lines edited;
+no new Lean declarations).
