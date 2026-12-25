@@ -3698,3 +3698,50 @@ PRELEAN ROUND 33: EXACT FRONTIERPRIME SPLITWEIGHTS TEST FIXTURE FOR D94
     No ! precompile signal and no !! serious-attempt signal.
     D82/D90 remains the sole active arithmetic WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 34: SIEVECRT NATIVE PRECOMPILE REQUEST
+
+  CI STATIC AUDIT:
+    Read the consumer-pinned CI_WORKFLOW.md and ci/workflow.json,
+    plus the private scheduler's unified-leaner.yml, plan_requests.py,
+    and build_package.py.
+    No scheduler/controller configuration defect found.
+    The isolated harness lacked a committed dependency manifest and
+    its README described the old FiniteSquareSieve root. Both were
+    corrected before request publication.
+    No polling performed.
+
+  PRECOMPILE REQUEST:
+    request_id:
+      erdos687-sievecrt-precompile-e01-20261225-01
+    source commit:
+      e93359c795ed25f550176565fe2bbba5b2fb3af2
+    package:
+      Erdos687Jacobs/precompile-square-sieve
+    target:
+      +Erdos687SquareSieveCache:leanArts
+    worker:
+      leaner-e-01
+    scheduler commit:
+      3018690728a70160e20009e176a24bbdbf85678a
+    exact request readback:
+      95ef491933e366f4996f3d348da7a7093d6db5c9
+
+  STATE:
+    SUBMITTED acknowledged.
+    QUEUED/RUNNING/FINISHED not observed.
+    No native compiler receipt or .olean cache receipt.
+    Signal ! = precompile-only request submitted.
+    No !!; no D12/D90 serious attempt running.
+
+  DELTA:
+    Lean source lines added: +0.
+    Lake manifest and harness README changed; no Lean source changed.
+
+  MATHEMATICAL STATUS:
+    D94/D97/D98 remain paper identities.
+    D95/D100 error/prime-remainder transfer remains the unresolved
+    analytic provider for D82/D90.
+    D82/D90 remains the sole active arithmetic WX.
+    Remaining WX endpoints: 1.
