@@ -355,3 +355,19 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.xn_modEq_x2n_sub
 #check Pell.xn_modEq_x4n_add
 #check Pell.xn_modEq_x4n_sub
+
+
+/-! ## Small-index divisor and modular-to-divisibility interfaces -/
+#check Nat.dvd_of_mod_eq_zero
+#check Nat.modEq_zero_iff_dvd
+#check Nat.dvd_prime
+#check Nat.Prime.dvd_iff_eq
+#check Nat.Prime.eq_two_or_odd
+#check Nat.Prime.odd_of_ne_two
+#check Nat.Coprime.mul_dvd_of_dvd_of_dvd
+#check Nat.Coprime.pow
+#check Nat.Coprime.pow_left
+#check Nat.Coprime.pow_right
+#check Nat.dvd_gcd
+#check Nat.gcd_dvd_left
+#check Nat.gcd_dvd_right
