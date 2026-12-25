@@ -1046,3 +1046,5 @@ BD_reducedNumerator_mobius: exact fixed-q Möbius inversion of reduced numerator
 BD_reducedNumerator_modular: substitute two disjoint modular residue windows for each q/d raw count.
 A03 native precompile queued: https://github.com/randogelist/test/actions/runs/51715282750/job/159868827236
 WX-A2 nonzero-mode cancellation and WX-B3 uniform cofinal prefix collision remain OPEN. No arithmetic hypotheses are admitted as final closure.
+
+A03 NATIVE PASS (04:18 CET, 25 Dec 2026): source 8fa690e508c191d37497835fabccbc6050560618. +203 compiled Lean lines; 3074 jobs, exit 0. BD_residue_hit_iff, BD_rawNumerator_residue_count, BD_rescale_member, BD_divisible_raw_count all audited [propext, Classical.choice, Quot.sound]. CI https://github.com/randogelist/test/actions/runs/51715282750/job/159868827236. A04 remains source-only; both quantitative WX remain open.
