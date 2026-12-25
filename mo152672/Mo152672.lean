@@ -8,12 +8,14 @@ import Mo152672.Spine.S05_GlobalMemLp
 import Mo152672.Spine.S06_TranslationContinuity
 import Mo152672.Spine.S07_StrongApproxIdentity
 import Mo152672.Spine.S08_ConvolutionSmoothness
+import Mo152672.Spine.S09_WeakDerivativeTransport
+import Mo152672.Spine.S10_CommonScaleDiagonal
 
 /-!
 # mo-152672 package root
 
 Precompile target for the frozen endpoint, native Mathlib anchors,
 localization interfaces, finite-Lp translation continuity, shrinking bump
-approximation, and smooth convolution adapter. This is not a proof of the
-root theorem.
+approximation, convolution smoothness, derivative-transport contract, and
+finite common-scale/diagonal contracts. This is not a proof of the root theorem.
 -/
