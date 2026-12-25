@@ -2341,3 +2341,138 @@ and Σ_p D_p=<Tf,g>=<f,T*g>, Cauchy requires exactly
   ||T*g||₂ < (1−H)√N.
 The corrected threshold is already stated immediately below the
 withdrawn line in D177 and is the only valid version.
+
+
+## 63. D180 — Exact Ramanujan-sum representation of the adjoint vector
+
+This makes the RR connection literal, not merely structural.
+
+For a prime p, the prime Ramanujan sum is
+  c_p(t)=Σ_{h mod p, h≠0} e_p(ht)
+        = p−1 if p|t, and −1 otherwise.
+Therefore the centered residue indicator has the exact identity
+  1_{n≡b (mod p)}−1/p = c_p(n−b)/p.             (R1)
+
+Choose the adversarial residue b_p and sign ε_p for each p.
+The D177 adjoint vector is consequently
+  V(n)=(A*g)(n)=Σ_{z<p≤x} ε_p c_p(n−b_p)/p.
+Its norm is the exact Ramanujan quadratic form
+  ||V||²
+    =Σ_{p,q} ε_pε_q/(pq)
+       Σ_{n∈S}c_p(n−b_p)c_q(n−b_q).             (R2)
+
+For distinct primes p≠q, CRT gives a unique b_{p,q} mod pq
+with b_{p,q}≡b_p (mod p), b_{p,q}≡b_q (mod q).
+Multiplicativity of Ramanujan sums at coprime moduli gives
+  c_p(n−b_p)c_q(n−b_q)=c_{pq}(n−b_{p,q}).
+Thus every off-diagonal Gram entry is exactly
+  G_{p,q}=1/(pq) Σ_{n∈S}c_{pq}(n−b_{p,q}).     (R3)
+This is the centered CRT correlation from D179, now expressed as
+one Ramanujan sum modulo the product pq.
+
+For the diagonal p=q, the two arguments agree and
+  c_p(t)^2=(p−1)+(p−2)c_p(t).
+Hence
+  G_{p,p}
+    =(p−1)N/p²
+      +(p−2)/p² Σ_{n∈S}c_p(n−b_p).             (R4)
+Since Σ_{n∈S}c_p(n−b_p)=pM_p(b_p)−N, this equals
+  M_p(b_p)(1−2/p)+N/p²,
+agreeing exactly with D179.
+
+Combining:
+  ||A*g||²
+   =Σ_p ε_p²[(p−1)N+(p−2)(pM_p(b_p)−N)]/p²
+     +2Σ_{p<q} ε_pε_q/(pq)
+         Σ_{n∈S}c_{pq}(n−b_{p,q}).
+
+This is the exact RR/Gram normal form of PAP. The off-diagonal
+terms are Ramanujan sums at squarefree semiprime moduli pq.
+The adversarial labels enter only through the CRT centers b_{p,q};
+the signs remain as a quadratic form and must not be discarded.
+
+A possible next attachment is the native Ramanujan-sum multiplicativity
+identity (or a short finite proof from additive-character CRT) plus
+the native Gram positivity/diagonalization operator. This avoids
+the failed custom multiplicative-character Parseval wrapper for
+the first adjoint reduction: no character expansion is needed to
+obtain (R1)-(R4).
+
+## 64. D181 — Exact divisor expansion of the semiprime Ramanujan kernel
+
+For squarefree m,
+  c_m(t)=Σ_{d|(m,t)} d μ(m/d).
+For m=pq with distinct primes,
+  c_{pq}(t)=
+    (p−1)(q−1) if pq|t,
+    −(p−1) if p|t, q∤t,
+    −(q−1) if q|t, p∤t,
+    1 if gcd(t,pq)=1.
+Equivalently,
+  c_{pq}(t)
+   =1−p·1_{p|t}−q·1_{q|t}
+      +pq·1_{pq|t}.                              (R5)
+(The last identity follows by multiplying
+ c_p(t)=p1_{p|t}−1 and c_q(t)=q1_{q|t}−1.)
+
+Therefore the off-diagonal entry (R3) is exactly
+  G_{p,q}
+    =N/(pq)
+      −M_p(b_p)/q
+      −M_q(b_q)/p
+      +C_{p,q},
+where
+  C_{p,q}=#{n∈S:n≡b_p (p), n≡b_q (q)}.
+This recovers D179 without any approximation and confirms the
+normalization of the Ramanujan kernel.
+
+More importantly, it gives a divisor-poset interpretation:
+the adjoint Gram is the four-term inclusion/exclusion of the
+one-prime and two-prime CRT incidence counts. The split Gram
+diagonalization can be tested against this exact squarefree
+divisor kernel.
+
+For a squarefree modulus d with one selected residue b_q per q|d,
+let b_d be their CRT combination. Then
+  c_d(n−b_d)=∏_{q|d}c_q(n−b_q)
+            =Σ_{e|d} μ(d/e)e·1_{n≡b_d (mod e)}.
+Thus the same Ramanujan representation extends from pq to every
+squarefree CRT packet. This is the natural bridge to Selberg
+divisor weights and the native divisor-poset Gram operator.
+
+D180-D181 are AX exact finite identities. They do not establish the
+restricted norm bound; the remaining task is to bound the signed
+quadratic form (R2) uniformly in all b_p, ε_p.
+
+## 65. RR attachment map
+
+The PAP adjoint vector is literally a sum of normalized prime
+Ramanujan kernels:
+  V(n)=Σ_p ε_p c_p(n−b_p)/p.
+
+The Gram entries are:
+- diagonal: explicit c_p² reduction (R4);
+- off-diagonal: one semiprime Ramanujan sum c_{pq} (R3);
+- general squarefree packet: c_d with its divisor expansion (R5).
+
+Native attachment opportunities:
+1. prove/import prime Ramanujan evaluation c_p(t)=p1_{p|t}−1;
+2. prove multiplicativity c_{pq}(t)=c_p(t)c_q(t) for coprime p,q
+   with CRT-compatible centers;
+3. attach the native Selberg divisor-poset Gram to the squarefree
+   expansion c_d=Σ_{e|d}μ(d/e)e·1_{class mod e};
+4. use the existing split Gram only after verifying its local
+   density matches this c_d kernel, not by formal name similarity.
+
+The adjoint PAP estimate is now equivalently a restricted
+Ramanujan-kernel quadratic-form estimate:
+  sup_{b_p,ε_p}
+    Σ_{p,q} ε_pε_q/(pq)
+      Σ_{n∈S}c_p(n−b_p)c_q(n−b_q)
+       < (1−H)^2 N.
+This squared form is exactly equivalent to the corrected D177
+threshold ||A*g||₂<(1−H)√N.
+
+Active primitive WX remains one: prove this restricted Ramanujan
+quadratic-form bound on translated z-rough numbers.
+Lean source delta: +0. No precompile or worker request.
