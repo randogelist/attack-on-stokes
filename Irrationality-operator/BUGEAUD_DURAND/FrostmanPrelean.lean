@@ -161,7 +161,7 @@ theorem BD_hausdorff_positive_from_mass (S : HitSchedule) (s : ℝ)
   let μ : Measure ℝ := ENNReal.ofReal ((18:ℝ)⁻¹) • ν
   have hcmp : μ ≤ Measure.hausdorffMeasure s := by
     apply Measure.le_hausdorffMeasure s μ
-      (ENNReal.ofReal (cylinderRadius N/4)) (ENNReal.ofReal_pos.mpr (by positivity [BD_cylinderRadius_pos N]))
+      (ENNReal.ofReal (cylinderRadius N/4)) (ENNReal.ofReal_pos.mpr (div_pos (BD_cylinderRadius_pos N) (by norm_num)))
     intro B hB
     calc
       μ B = ENNReal.ofReal ((18:ℝ)⁻¹)*ν B := by simp [μ,Measure.smul_apply,smul_eq_mul]
