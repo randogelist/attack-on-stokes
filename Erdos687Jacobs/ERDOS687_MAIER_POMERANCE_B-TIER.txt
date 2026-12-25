@@ -2099,3 +2099,97 @@ SEVENTEENTH CROSS-INFERENCE PASS: QUANTITATIVE RECEIVER COST FOR THE NATIVE SQUA
     Active WX count remains 6 (D05,D12,D15,D21,D35,D42).
     D57/D58 are AX derivations of the current receiver's cost/limitation.
     No active WX closed in this pass.
+
+
+EIGHTEENTH CROSS-INFERENCE PASS: CAN THE REMAINING GAP BE REDUCED TO PNT?
+
+  CONCLUSION
+    Classical PNT plus Mertens is already enough for:
+      (i) pi(x) ~ x/log x;
+      (ii) product_{p<=x}(1-1/p) ~ e^(-gamma)/log x;
+      (iii) sum_{z<p<=x}1/p = log log x - log log z + o(1)
+           in the standard ranges.
+    These control the number of prime classes and the expected
+    multiplicative survivor density. They do not control the placement
+    of the arbitrary forbidden residue classes a_p inside the current
+    survivor set.
+
+  D60 — ERDOS687_SURVIVOR_PNT_DISCREPANCY
+    Define, for an arbitrary residue assignment (a_q) and prime p,
+      S_p^-={1<=n<=N : n != a_q (mod q) for every earlier q<p}.
+    Define the residue occupancy
+      C_p(a)=#{n in S_p^- : n=a (mod p)}.
+    A PNT-type input sufficient for the first-removal recurrence is
+      C_p(a_p) <= |S_p^-|/p + e_p
+    uniformly in all prior residue assignments and all selected a_p,
+    with weighted error budget
+      sum_{z<p<=x} e_p * product_{p<r<=x}(1-1/r)
+        < c |S_0| product_{z<p<=x}(1-1/p)
+    for some fixed c<1.
+    Then D16 and Mertens imply a positive final survivor count.
+    This is exactly a prime-indexed equidistribution theorem for the
+    survivor sequence, not the classical PNT for primes.
+    Classification: WX, equivalent-strength provider formulation for
+    D12/D15, not a new independent result.
+
+  D61 — ERDOS687_CLASSICAL_PNT_INSUFFICIENCY_AUDIT
+    PNT and Mertens only determine prime counts and reciprocal-prime
+    main terms. They do not constrain C_p(a) for an arbitrary set S_p^-.
+    For an arbitrary finite S, the occupancy can be |S| in one residue
+    class, so no bound C_p(a)<=|S|/p+o(|S|/p) follows from cardinality.
+    The survivor set has additional CRT structure, but exploiting that
+    structure is exactly D15/D21/D35/D42.
+    Therefore a reduction to ordinary PNT alone would be circular or
+    false as a claimed implication unless a new structural theorem is
+    supplied.
+    Classification: AX, complete logical scope audit.
+
+  D62 — ERDOS687_SIFTED_SEQUENCE_PNT_CANDIDATE
+    A genuinely useful stronger theorem would be a uniform PNT-like
+    estimate for the sifted sequence:
+      max_{a mod p} |C_p(a)-|S_p^-|/p| <= E(N,p,z)
+    for arbitrary forbidden residues at all q<p, with E satisfying
+    the D60 weighted budget.
+    Equivalently, one can seek a one-sided upper discrepancy only,
+    since the first-removal recurrence needs no lower occupancy bound.
+    This is a clean analytic statement that can replace the Fourier
+    and pair-energy formulations as the top-level receiver.
+    Its proof may use D35/D42, but it is not supplied by classical PNT,
+    Siegel-Walfisz, or Bombieri-Vinogradov without a new adapter:
+    those theorems concern primes in progressions, whereas C_p counts
+    integers in an adversarially sifted set.
+    Status: WX, equivalent receiver formulation, not an extra primitive
+    beyond D12/D15/D21/D35/D42.
+
+  SCALE CHECK
+    At the target N=x log^(2+epsilon)x and the initial survivor lower
+    bound |S_0| roughly N/log z (or the cited stronger survivor bound),
+    the main multiplicative survival factor from z to x is log z/log x.
+    The weighted D60 error must be smaller than the resulting final
+    survivor scale, which is at least a positive multiple of N/log x
+    under the corresponding initial-density input.
+    Merely proving C_p(a) <= (1+o(1))|S|/p pointwise with an unspecified
+    o(1) is insufficient: the errors must be summable with the remaining
+    Mertens weights.
+
+  ROUTE DECISION
+    Do not replace the target by classical PNT. It is already available
+    and does not address the hard part.
+    Recast the primary analytic objective as D60/D62, a uniform
+    one-sided PNT for the dynamically sifted survivor sequence.
+    This is mathematically honest and gives a single clean interface
+    for whichever proof provider wins: weighted gcd Fourier, two-point
+    Selberg energy, or packing/entropy.
+    No evidence promotion: D60/D62 remain WX.
+
+  UPDATED ACTIVE PRIMARY WX
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D60/D62 are receiver restatements of this same obstruction, not
+    additional independent WX.
+    D47/D56 remain alternative providers.
+    Active WX count: 6. No active WX closed in this pass.
