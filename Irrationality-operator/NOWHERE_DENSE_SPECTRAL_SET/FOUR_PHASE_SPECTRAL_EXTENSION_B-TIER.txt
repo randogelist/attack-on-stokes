@@ -264,3 +264,50 @@ The next search should place this mod-5 autocorrelation screen
 immediately after the cheaper disjointness and quadratic checks,
 or explore a truly different non-full-refinement transition.
 No full B01 closure. Delta Lean lines: +0 for this paper round.
+
+
+10. General difference-set obstruction and fresh four-class screen
+Let D=(R XOR R) minus {0}. For a 24-point donor U subset R
+with full affine span and Walsh coefficients divisible by 8,
+reject R whenever there are g!=0 and v in R\U such that
+  g XOR (U XOR U) subset D,
+  g XOR v XOR U subset D.
+Both tests require nonzero differences. This generalizes the
+repeated-translate obstruction to spectra without repeated
+translation classes. Split C into two slices g dot x=0,1.
+Each has size 48 because g belongs to D. Fourier two-point
+inversion shows that on each slice X the U columns have Gram
+48 I and the v column is orthogonal to them. Dephase U so
+that it contains zero. For fixed x in X put c_y=W_U(x XOR y)/8.
+The resulting row identities give sum c_y=6 and
+  sum_y c_y chi_u(x XOR y)=6 for u in U,
+  sum_y c_y chi_v(x XOR y)=0.
+Reducing modulo 4 forces XOR of (x XOR y) for odd c_y to
+vanish by spanning. Hence the v sum equals 6 modulo 4, a
+contradiction. The needed differences are unchanged by dephasing.
+
+Example U0, U1 XOR 731, U2 XOR 1459, U3 XOR 787 passes the
+quadratic screens but fails this test for donor U0, g=362,
+v=731. Thus even distinct translation classes can be rejected
+without a carrier search.
+
+A new candidate with four distinct translation classes:
+  U1, U2 XOR 530, U3 XOR 1789, U4 XOR 281.
+Its separator masks (constant, 11 linear coefficients, then
+55 lexicographic quadratic pairs) are
+  91395923147236716680, 38361546819273113729,
+  126844682703251994633, 23303689770895361.
+The candidate satisfies the four quadratic separators and
+survives the two-slice difference screen for the four
+designated donors. It has 1517 nonzero differences and
+1083 nonzero Walsh zeros. However, the exact autocorrelation
+matrix over F5 has 1518 equations, 1083 variables, rank 1083
+and an inconsistent augmented column. Thus this candidate
+also cannot have any 96-point spectral carrier. The additional
+candidate is included in experiments/four_distinct_autocorrelation_screen.py.
+A 32-row orthogonal partial matrix is insufficient to fix this.
+
+No general impossibility or B01 closure follows. Eliminate
+these candidate spectra before further proof search; investigate
+a different non-full-refinement transition or other four-class
+frequency families. Delta Lean lines: +0. No new native PASS.
