@@ -1573,3 +1573,55 @@ Since the preceding 1136-line snapshot, +65 lines:
   +1 native gcd-scaling #check line.
 
 Remaining WX endpoints: 4
+
+
+48. EXACT FROBENIUS / QUADRATIC-CHARACTER NATIVE DONORS — PRECOMPILE #12
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  5ce9738e8e7374903cf72c134e279c0a6df039c5
+New declarations attached:
+  FiniteField.orderOf_frobeniusAlgHom
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+  FiniteField.roots_X_pow_card_sub_X
+  ZMod.frobenius_zmod
+  ZMod.orderOf_units_dvd_card_sub_one
+  ZMod.orderOf_dvd_card_sub_one
+  IntermediateField.adjoin.finrank
+  Polynomial.Irreducible.natDegree_dvd_finrank
+
+These are the native donors for the exact q−1/q+1 branch. The split
+case uses LegendreSym.eq_one_iff and prime-field order divisibility.
+The nonsplit case uses eq_neg_one_iff, irreducibility, degree-two
+simple extension, and order-two Frobenius. The bridge connecting the
+quadratic formula, extension restriction, and selected trace root
+remains proof work. Native #checks do not close E22.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-12
+  Test request file requests/mo428490-native-precompile-e04-20261225-12.json
+  publication acknowledgement 078830dfb2a36acd9dd37674c5c993101d2ed012
+  request read-back SHA 12954d4ed267e1cbf21b3e4204c3660419aaa152
+  source commit 5ce9738e8e7374903cf72c134e279c0a6df039c5
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 181
+  total 1209
+Baseline 526 lines; net +683 Lean lines.
+Since the preceding 1201-line snapshot, +8 lines, all native #check
+attachments; proof-source delta this batch is 0.
+
+Remaining WX endpoints: 4
