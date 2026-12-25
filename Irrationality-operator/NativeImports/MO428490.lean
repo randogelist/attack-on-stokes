@@ -101,6 +101,7 @@ retain compatible compiled artifacts on the native E cache.
 /-! ## Euclidean gcd induction and coprime cancellation -/
 #check Nat.gcd.induction
 #check Nat.gcd_rec
+#check Nat.gcd_mul_left
 #check Nat.gcd_dvd_left
 #check Nat.gcd_dvd_right
 #check Nat.dvd_gcd
