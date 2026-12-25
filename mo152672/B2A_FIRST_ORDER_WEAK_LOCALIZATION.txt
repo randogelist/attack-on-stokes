@@ -1,75 +1,101 @@
-mo-152672 — B2a first-order weak localization preparation
+mo-152672 — B2a first-order weak localization
 ===========================================================
 
-Frozen target
--------------
-OMA.S_mo_152672.mainStatement : Prop
-Original definitions are in Mo152672/Main.lean. Do not change their
-proposition or the List.finRange.foldr convention.
+## Frozen target and compiled baseline
 
-Native anchors
---------------
-1. Mathlib.Analysis.Calculus.FDeriv.Mul:
-   HasFDerivAt.mul / fderiv_mul.
-2. Spine/lateral/D1-TRANSFER/WeakMomentum.lean:
-   private theorem prodD — exact scalar coordinate product rule obtained
-   by evaluating the derivative of a product on the Euclidean basis.
-3. Same file:
-   private theorem ibp — compact-support integration by parts using
-   integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable.
-4. Existing mo-152672 S03:
-   partialIter_eq_partialFold preserves the exact fold order.
+Root proposition: `OMA.S_mo_152672.mainStatement`.
+Original declarations: `Mo152672/Main.lean`.
+The original `partialIter` definition is the `List.finRange.foldr`
+and must remain unchanged.
 
-New source
-----------
-S04a_SmoothProductRule.lean proves the pointwise identity for the actual
-partialDeriv definition:
-  partialDeriv i (f*g)
-    = partialDeriv i f * g + f * partialDeriv i g
-for smooth f and g.
+Baseline compilation:
+- Source: `7b7aaee17a50cc998964c20089dce0933467c924`
+- Leaner-07 run: `51741918980`
+- Result: PASS, exit 0, target `+Mo152672:leanArts`.
 
-This is an actual Lean theorem candidate, not merely a goal contract.
-It is submitted separately for native verification.
+## Native anchors
 
-First-order weak product derivation
------------------------------------
-Let e_i(j)=1 when j=i and 0 otherwise. Let χ be smooth with compact
-support K contained in Ω, and let φ be a smooth compactly supported test.
+1. `Mathlib.Analysis.Calculus.FDeriv.Mul`: `HasFDerivAt.mul`.
+2. `Spine/lateral/D1-TRANSFER/WeakMomentum.lean`: `prodD` and `ibp`.
+3. Native `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` for
+   compactly supported integration by parts.
+4. `S03_PartialIterFold`: exact original fold representation.
 
-The original weak identity, applied to ψ=χφ, gives
-  ∫ g χφ = - ∫ u partialIter(e_i)(χφ).
+## S04a — smooth pointwise product rule
 
-To reach the target, establish the exact adapter
-  partialIter(e_i)(χφ) = partialDeriv i (χφ),
-then apply S04a:
-  partialDeriv i (χφ)
-    = (partialDeriv i χ)φ + χ(partialDeriv i φ).
+File: `Mo152672/Spine/S04a_SmoothProductRule.lean`.
 
-Substitution gives
-  ∫ χg φ
-    = -∫ u (partialDeriv i χ)φ - ∫ χu partialDeriv i φ.
-Rearrange:
-  ∫ ((partialDeriv i χ)u + χg)φ
-    = -∫ χu partialDeriv i φ.
+Theorem: `partialDeriv_mul`.
 
-Support and integrability obligations
--------------------------------------
-W1. Prove HasCompactSupport (χ*φ) from compact support of χ.
-W2. Prove tsupport (χ*φ) ⊆ Ω from tsupport χ ⊆ Ω.
-W3. Prove partialIter(e_i) = partialDeriv i for the exact fold.
-W4. Justify all three integrals. The factors involving χ or its derivative
-    are supported in K. Use local MemLp data on a compact K'⊆Ω containing
-    K and boundedness/continuity of χ, φ and their derivatives.
-W5. Match the sign convention in HasWeakPartial: its right side has
-    (-1)^|e_i| = -1.
+Statement:
+`partialDeriv i (f*g) = partialDeriv i f * g + f * partialDeriv i g`
+for smooth scalar functions. It evaluates the Fréchet product derivative
+on the exact direction `EuclideanSpace.single i 1`.
 
-Do not silently commute derivatives of u. No such commutation is needed
-for the first-order product rule. Higher-order induction must preserve the
-original fold and only use smooth mixed-partial commutation for χ and φ.
+Status: COMPILED.
+Request `mo152672-b2a-e07-20261225-r1`.
+Run `51742540198`, job `159956671549`, exit 0.
 
-Status
-------
-S04a pointwise product rule: source added; native Lean pass pending.
-W1–W5: WX, not yet proved in Lean.
-S04 global weak localization: remains open until W1–W5 and the ordered
-higher-order induction are complete.
+## S04b — exact single-coordinate fold adapter
+
+File: `Mo152672/Spine/S04b_PartialIterSingle.lean`.
+
+Target:
+`partialIter (Pi.single i 1) f = partialDeriv i f`.
+
+The first attempt exposed a brittle `simp` proof of finRange membership
+and nodup. It is corrected to use the native lemmas
+`List.mem_finRange i` and `List.nodup_finRange d`.
+
+Status: corrected source; compilation pending.
+The previous request r2 failed at the earlier source revision, line 68.
+
+## S04c — first-order weak product theorem
+
+File: `Mo152672/Spine/S04c_FirstOrderWeakProduct.lean`.
+
+The theorem `firstOrderWeakProduct` derives the distributional identity
+from the frozen `HasWeakPartial` definition. It makes the support and
+integrability hypotheses explicit.
+
+Given:
+- weak derivative datum for `Pi.single i 1`;
+- the explicit degree-one identity;
+- smooth cutoff χ and test φ;
+- compact support of χφ and support containment in Ω;
+- integrability of the three product terms;
+
+it proves:
+`∫ ((∂ᵢχ)u + χg) φ = -∫ χu ∂ᵢφ`.
+
+The proof path is:
+1. apply the original weak identity to χφ;
+2. rewrite the exact `partialIter` by S04b;
+3. expand using S04a;
+4. split the integral using explicit integrability;
+5. rearrange the resulting scalar identity.
+
+Status: source prepared; compilation pending. This theorem does not
+yet discharge the cutoff support or local-Lp integrability side conditions.
+
+## Current requests
+
+- r1: S04a only — PASS.
+- r2: earlier S04b attempt — FAIL at finRange proof; superseded.
+- r3: corrected S04b + S04c — SUBMITTED.
+
+Latest source: `652c98ba46501a4d302911ead129f37b6b4a5c31`.
+Request commit: `9d13a3f9368c5c003854d68f043d3816368f39fe`.
+
+## Remaining B2a obligations
+
+W1. Verify S04b.
+W2. Verify S04c.
+W3. Derive compact support of χφ from cutoff/test support.
+W4. Derive `tsupport (χφ) ⊆ Ω`.
+W5. Discharge integrability hypotheses from the actual local `MemLp`
+    assumptions and compact support.
+W6. Extend the first-order theorem through the exact ordered fold.
+
+Only after W1–W6 can B2a/B2c be promoted from WX. Source compilation
+alone does not close the mathematical bridge.
