@@ -723,3 +723,34 @@ then consumes the package without duplicating split arithmetic.
 The four signed-base wrappers still need to provide k≤M, parity, seed,
 power, idx, quotient, and discriminant-coprimality witnesses.
 Static source only; no compile or axiom audit.
+
+
+21. PRE-LEAN E20 — GENERIC QUADRATIC TRACE UNIT
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  fac69e603a91a114a3364fb200161a53c230f459
+Candidate declarations:
+  OMA.MO428490_Prelean_QuadraticUnit.tracePolynomial
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_isRoot
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_sq
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_ne_zero
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_trace
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_ne_inv
+
+Native dependencies inspected:
+  Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+  Mathlib.FieldTheory.IsAlgClosed.Basic
+  IsAlgClosed.exists_root
+  AlgebraicClosure.instField
+  AlgebraicClosure.isAlgClosed
+
+For arbitrary field K and c∈K, the source chooses t in AlgebraicClosure K
+with t²-c*t+1=0, proves t≠0 and t+t⁻¹=c; if c²≠4 it proves
+t≠t⁻¹. This supplies the generic root/unit construction for K=ZMod q.
+
+E21/E22 remain open: show Frobenius sends t to t or t⁻¹ according
+to the quadratic character, then derive orderOf(t)|q−1 or q+1.
+No native compile, worker submission, or axiom audit was performed.
+The endpoint inventory records this distinction.
