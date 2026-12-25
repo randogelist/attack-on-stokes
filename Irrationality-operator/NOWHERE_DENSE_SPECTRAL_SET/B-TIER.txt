@@ -604,3 +604,59 @@ NDS_remote_of_denseTest_schedule (hd) (S) (test) (hDense) (hApprox)
 The real L2 dense linear span is derived by finite coefficient vector
 approximation; the actual schedule and dense test approximations are open.
 407 NDS Lean lines plus 4 donor repair lines. No full solution claimed.
+
+R8 — NATIVE LOCAL THRESHOLD RECEIVER AND SCALAR REPAIR ROUTE
+StageExtension.lean +136 lines, source dda0dbb08265007cb4d8d07ea485b8c68ff877f9.
+Native request nds-stage-extension-e01-dda0dbb; precompile pending.
+ThresholdExtension d := every finite orthogonal measurable node of
+positive volume can be extended to a larger finite frequency set while
+shrinking its carrier and retaining any specified strictly smaller mass.
+NDS_schedule_of_thresholds recursively builds a schedule from this
+single local law, using explicit lower thresholds.
+NDS_schedule_of_localExtension supplies b_n=m/2+m/(n+2), c=m/2,
+so no external choice of convergence schedule is required.
+NDS_infinite_of_localExtension reduces R7 to one local extension and
+one positive-measure nowhere-dense enclosure.
+
+C10 — SCALAR APPROXIMATE PURIFICATION (paper replacement for Lyapunov)
+For bounded Lebesgue-measurable E in R^d (d>=1), every 0<=a<=|E|
+is the measure of some measurable R subset E: slice by x_1<=t.
+Its distribution function is continuous because each coordinate
+hyperplane is Lebesgue null, and ranges from 0 to |E|.
+For bounded vector phi:E->R^s, w:E->[0,1] and delta>0, partition
+the bounded range of phi into finitely many cells of diameter <=delta.
+For each inverse-image cell E_i choose R_i subset E_i of exact mass
+integral_{E_i} w using the scalar split. R=union_i R_i.
+Then |R|=integral_E w and
+ ||integral_R phi - integral_E w phi|| <= 2 delta |E|,
+by subtracting a fixed representative phi_i on each cell and using
+equal masses for the constant pieces.
+This is approximate vector purification with exact scalar mass.
+No general finite vector-measure convexity theorem is required.
+
+C11 — EXACT REPAIR VIA SUMMABLE GEOMETRIC CORRECTIONS (paper)
+Let E_0 positive bounded of mass M, phi fixed bounded by B>0.
+Put G_0=integral_E0 phi phi^T with min eigenvalue kappa>0.
+Let r_j=integral_Ej phi. Require initial r_0 small enough that
+  4B||r_0||/kappa <1/2, and
+  12 B M ||r_0||/kappa < min(eps, kappa/(2B^2), M/2).
+Inductively removed total mass <= kappa/(2B^2) ensures
+ min eigenvalue G_j >= kappa/2 by the rank-one norm bound.
+If r_j=0, stop. Otherwise choose
+ c_j=4B||r_j||/kappa,
+ a_j=(1-c_j)G_j^{-1}r_j,
+ w_j=c_j+a_j^T phi in [c_j/2,3c_j/2] subset [0,1].
+Exactly integral w_j phi=r_j.
+Apply C10 with cell diameter small enough that residual error <=||r_j||/2,
+and remove R_j of exact scalar mass integral w_j. Thus
+ ||r_{j+1}|| <= ||r_j||/2,
+ |R_j| <= (3/2)c_j M = 6 B M ||r_j||/kappa.
+Geometric summation bounds total deletion by 12 B M ||r_0||/kappa.
+The induction preserves G_j coercivity, positivity of mass,
+and the small c_j bound. Dominated convergence on decreasing E_j
+gives zero moments on E_infty, with total removed volume <eps.
+Therefore the C07 one-step extension can be proved using scalar
+splitting, finite partition and finite-dimensional linear algebra
+instead of external Lyapunov convexity.
+Actual scalar split and approximate-purification Lean modules are next;
+frequency batch energy gains for full completeness remain open.
