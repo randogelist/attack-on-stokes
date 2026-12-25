@@ -1883,3 +1883,16 @@ FIFTEENTH CROSS-INFERENCE PASS: SHORT-SHIFT TRUNCATION AT d<=L
     D27/D32 superseded formulations; D49-D51 R2 audit; D52-D54
     exact short-shift singular factor calculations.
     Active WX count: 6. No active WX closed in this pass.
+
+
+CORRECTION TO D54 ERROR BOOKKEEPING
+  The tail factor estimate must multiply the full small-prime sum:
+    |B_tail sum_{j<=L}F_small(j)-L|
+      <= |sum F_small-L| + (1-B_tail) sum F_small.
+  Since sum F_small <= L+1/delta(L), the fully explicit bound is
+      <= 1/delta(L)
+         + (L+1/delta(L))/(L-1).
+  The previous displayed bound omitted the final
+  1/((L-1)delta(L)) term. It is still O(log L) by Mertens, so
+  the asymptotic conclusion O(log L) remains valid, but use this
+  corrected explicit inequality in any future formalization.
