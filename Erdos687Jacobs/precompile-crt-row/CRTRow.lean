@@ -42,7 +42,7 @@ theorem intervalResidue_card_bounds (X M s : ℕ) (hM : 0 < M) (hs : s < M) :
         change (M*k+a)%M=a%M at h
         exact h.trans haMod
       exact Finset.mem_filter.mpr
-        ⟨Finset.mem_Icc.mpr ⟨by exact le_trans ha0.le (Nat.le_add_left _ _),hle⟩,hmod⟩
+        ⟨Finset.mem_Icc.mpr ⟨by exact le_trans (Nat.succ_le_of_lt ha0) (Nat.le_add_left _ _),hle⟩,hmod⟩
     · intro k hk j hj he
       have he' : M*k+a=M*j+a := he
       exact Nat.eq_of_mul_eq_mul_left hM (Nat.add_right_cancel he')
