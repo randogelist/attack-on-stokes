@@ -17,11 +17,13 @@ closure only.
 
 ## Dependency identity
 
-This harness uses the same repository-local `NativeMathlib433` path package
-as the donor source and pins Lean 4.33.0. It is not yet certified compatible
-with the Erdős package's upstream Mathlib git dependency. Do not attach the
-resulting Mathlib imports to Erdos687Jacobs until full dependency/cache
-identity has been reconciled.
+This harness now uses the exact upstream Mathlib Git revision and transitive
+manifest from Erdos687Jacobs: db584cd6d46c92f209a44c0f1c829460d327499d.
+This deliberately aligns the precompile cache key with the target package.
+The donor source was originally developed against NativeMathlib433, so this
+build will also test whether its imports are source-compatible with the
+upstream pinned Mathlib tree. A successful build is still required before
+claiming reusable imports.
 
 ## Execution
 
