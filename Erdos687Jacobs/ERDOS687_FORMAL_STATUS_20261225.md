@@ -580,3 +580,33 @@ Lean source delta since PAP freeze:
   PAPClosure.lean: +15 lines.
   Earlier PAP freeze: +17 lines total (D90Attempt +7, package root +10).
   Current PAP-specific cumulative delta: +32 lines.
+
+
+## Native CI result — PAP conditional closure PASS
+
+Request: erdos687-pap-conditional-closure-e01-20261225-02
+Workflow run: 51721848815, attempt 1
+Worker: Leaner-01
+Package: Erdos687Jacobs
+Target: +Erdos687Jacobs.Spine.PAPClosure:leanArts
+Exact source commit: 648cf84fcfb87af0e4d7d1787995587a4cee0aa3
+
+Observed job: 159890227798 — completed, success.
+Native receipt:
+  phase=build
+  exit_code=0
+  request_id matches the immutable request
+  source_commit matches the immutable request
+  target matches the immutable request
+Log: Build completed successfully (8711 jobs).
+Cache inventory job 159891127656 also completed successfully.
+
+Conclusion:
+- The dedicated PAPClosure module and its imported downstream dependency
+  chain are now native Lean build-verified at the exact source commit.
+- This verifies the conditional theorem PAP687 -> Maier-Pomerance.
+- It does not prove PAP687, does not verify the unrelated entire
+  package umbrella target, and is not final theorem certification.
+- PAP687 remains the single explicit unproved arithmetic hypothesis.
+
+No Lean source delta in this status update.
