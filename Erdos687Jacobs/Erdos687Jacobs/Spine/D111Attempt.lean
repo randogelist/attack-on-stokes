@@ -95,6 +95,20 @@ theorem d111_sum_over_extensions
   rw [Finset.sum_const, d111_count_extensions J I r hIr]
   simp
 
+/-- Exchange the offset-set and assignment sums while retaining the
+image-containment predicate. -/
+theorem d111_exchange_filtered_sums
+    {A F : Type*} [DecidableEq A] [DecidableEq F]
+    (S : Finset A) (T : Finset F) (P : F → A → Prop)
+    [DecidablePred fun a : A => ∃ f ∈ T, P f a]
+    (g : F → ℂ) :
+    (∑ a ∈ S, ∑ f ∈ T.filter (fun f => P f a), g f)
+      =
+    (∑ f ∈ T, ∑ a ∈ S.filter (fun a => P f a), g f) := by
+  classical
+  simp_rw [Finset.sum_filter]
+  rw [Finset.sum_comm]
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
