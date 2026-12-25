@@ -5968,3 +5968,73 @@ PRELEAN ROUND 69: D135 EXACT MULTIPLICATIVE-CHARACTER L2 ENERGY OF THE CRT TUPLE
   Signal !!: substantial exact L2 reduction of nonprincipal assignment sum.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 70: D136 RANKIN BOUND FOR THE COMPLETE NONPRINCIPAL L2 PREFIX FACTOR
+
+  D135's aggregate h-factor is
+    H_l(A)=∏_{q|l}
+      [ν_q/q + sqrt(ν_q(q-ν_q)/(q-1))]
+      - ∏_{q|l}ν_q/q,
+  and is bounded above by the product without the subtraction.
+
+  Multiply by D126's uniform optimizer coefficient majorant:
+    W_r(l)=∏_{q|l}(1+b_q(r))²,
+    b_q(r)=q if q≤r, q/(q-r) if q>r.
+  Define the local nonprincipal factor
+    G_q(r,A)=(1+b_q(r))²*
+      [ν_q/q + sqrt(ν_q(q-ν_q)/(q-1))].
+
+  For q≤2r, use ν_q≤r, sqrt(ν_q(q-ν_q)/(q-1))≤r+1,
+  and b_q(r)≤2r+1. Thus
+    1+G_q/q <= 1+O(r³),
+  and the product over q≤2r is exp(O(r)) by π(2r)≪r/log r.
+
+  For q>2r, b_q<2, so (1+b_q)²<9. Also
+    sqrt(ν_q(q-ν_q)/(q-1))<=sqrt(2r),
+    ν_q/q<=1/2.
+  Hence G_q<=C sqrt(r) for an absolute C.
+
+  Apply Rankin with X=Z² and σ=1+1/log X:
+    Σ_{l≤X,squarefree}W_r(l)H_l(A)
+      <= X^σ∏_{q≤X}(1+G_q/q^σ)
+      <= C X exp(Cr)(log(2X))^(C sqrt(r)).
+  This is uniform in A and the arbitrary residue labels.
+  The h-prefix harmonic factor from D135 adds one further log(2X).
+
+  Combining D135 with GRH, the current per-block nonprincipal
+  aggregate is bounded crudely by
+    C sqrt(P X) log²(2PX)
+       * X exp(Cr)(log(2X))^(C sqrt(r))*log(2X),
+  i.e.
+    C sqrt(P) X^(3/2) exp(Cr)
+       (log(2PX))²(log(2X))^(C sqrt(r)+1),
+  before the exact outer D90 moment normalization.
+  This is a valid explicit upper bound under CX_DirichletGRH, but
+  it is not presently small enough at the natural initial-sieve scale
+  X≈P up to logarithms. We do not claim closure.
+
+  CORRECTION / STRATEGIC CONSEQUENCE:
+    The obstruction is no longer the local offset assignment count;
+    D135 reduces it to a square-root local factor. The remaining loss
+    is the conductor factor √φ(l) and summing absolute values over l.
+    Applying GRH separately to each modulus and then summing is too
+    expensive at X≈P. A successful closure likely needs a mean-value
+    large sieve over moduli/frequencies (Barban-Davenport-Halberstam
+    or a dual large-sieve inequality), or a shorter-modulus
+    decomposition with a separately controlled large-prime tail.
+    Any such theorem must retain the adversarial residue labels and
+    D97 prefix weights; ordinary prime-count progression averages
+    do not automatically control these additive phases.
+
+  CLASSIFICATION:
+    D136: AX conditional Rankin majorant and explicit GRH upper bound.
+    Scale sufficiency at the target: NOT established.
+    Mean-value modulus/frequency saving: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact L2 reduction plus quantified scale obstruction.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
