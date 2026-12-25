@@ -1782,3 +1782,96 @@ bound. The summed weighted cycle-partition estimate remains WX.
   rough-number collision sum at the HM-A scale.
 
 Lean source delta: +0. No precompile or worker request.
+
+
+## 51. D173 — Factorial-moment decomposition into multinomial baseline and distinct-tuple discrepancy
+
+This is a cleaner exact decomposition of the centered moment than
+the unrestricted power-moment expansion D149.
+
+For each prime p, write M_b=M_p(b), λ=N/p, and define the
+factorial collision counts
+  U_r(p)=Σ_{b mod p}(M_b)_r,
+where (u)_r=u(u−1)…(u−r+1), with U_0=p.
+Then
+  M_b^j=Σ_{r=0}^j {j \brace r}(M_b)_r,
+so
+  μ_m(p)=Σ_{b mod p}(M_b−λ)^m
+        =Σ_{r=0}^m C_{m,r}(λ)U_r(p),
+where
+  C_{m,r}(λ)=Σ_{j=r}^m binom(m,j)(−λ)^(m−j){j \brace r}.
+The exponential generating function gives the exact closed form
+  C_{m,r}(λ)
+    =1/r! Σ_{a=0}^r (−1)^(r−a)binom(r,a)(a−λ)^m.
+
+Now compare with the uniform multinomial model: assign each of
+the N distinct elements of S independently and uniformly to
+one of p residue classes. The expected factorial collision count is
+  U_0^*=p,
+  U_1^*=N,
+  U_r^*=(N)_r/p^(r−1)  (r≥2),
+because each ordered r-tuple of distinct elements lands in one
+common class with probability p^(1−r).
+
+Define the exact arithmetic excess
+  E_r(p)=U_r(p)−(N)_r/p^(r−1),  r≥2.
+Since U_0 and U_1 agree exactly with their model means,
+  μ_m(p)=μ_m^*(p)+Σ_{r=2}^m C_{m,r}(N/p)E_r(p),
+where μ_m^*(p) is the expected centered moment in the uniform
+multinomial model. This identity is exact.
+
+The baseline is already of the required high-moment scale.
+For m=2k and λ=N/p≥k, the standard Bernstein/Rosenthal moment
+bound for Binomial(N,1/p) gives
+  E|Bin(N,1/p)−λ|^(2k)≤(Ckλ)^k.
+Summing over the p residue classes,
+  μ_{2k}^*(p)≤C^k k^k N^k/p^(k−1).
+Summing over primes p∼P gives
+  Σ_{p∼P}μ_{2k}^*(p)
+    ≤C^k k^k N^k P^(2−k)/log P,
+exactly the D145/HM scale. At the top block λ≈log x(loglog x)^C
+and k≈log x/loglog x, so λ≥k; for lower blocks λ is larger.
+
+Therefore the entire excess over the desired Gaussian/multinomial
+baseline is captured by
+  Σ_{p∼P}Σ_{r=2}^{2k}
+      C_{2k,r}(N/p)
+      [U_r(p)−(N)_r/p^(r−1)].
+No Bell-number partition sum is needed at this stage.
+
+For distinct n_1,…,n_r∈S,
+  U_r(p)=Σ_{n_1,…,n_r distinct}
+            1_{p | gcd(n_2−n_1,…,n_r−n_1)}.
+Thus E_r(p) is exactly the centered prime-divisor discrepancy
+for distinct rough-number tuples. The D169 singular-series bound
+applies to the corresponding offset patterns.
+
+LIMITATION:
+The coefficients C_{2k,r}(N/p) alternate and can be large.
+The remaining task is to bound the complete signed r-sum after
+inserting the distinct-tuple gcd expansion. Bounding each r
+separately by absolute values is not justified and may lose the
+cancellation that produces the multinomial baseline.
+D173 has reduced the high-moment problem to one explicit signed
+factorial-collision sum, with the baseline already at the target
+scale. This is the next and only active quantitative gap.
+
+D173 is AX exact algebra. The binomial moment bound is a standard
+probability inequality to be instantiated with constants; the
+arithmetic excess estimate remains WX.
+
+## 52. Active register after D173
+
+The target (HM-A) decomposes into:
+1. multinomial baseline, already at C^k k^k N^k P^(2−k)/logP;
+2. signed arithmetic excess
+   Σ_{p∼P}Σ_{r=2}^{2k}C_{2k,r}(N/p)E_r(p).
+
+D169 supplies an averaged singular-series bound for the distinct
+offset patterns occurring in E_r. The remaining step is to preserve
+the finite-difference signs in C_{2k,r} while summing over r and
+the gcd divisors. No separate r-wise absolute bound is assumed.
+
+Active primitive WX count: 1 (signed factorial-collision excess
+bound for translated rough numbers).
+Lean source delta: +0. No precompile or worker request.
