@@ -269,3 +269,31 @@ in p, A and all prior residue labels.
 - A-Tierability: NO.
 - Lean source delta in this update: +1 line in D90Attempt; no other
   theorem source changed.
+
+
+## Pre-Lean update — D113/D114 (2026-12-25)
+
+D113 now writes the exact Selberg upper-bound receiver for each
+transposed offset fiber:
+  |G_{p,A}| <= p Q_A(λ) + E_{p,A}(λ),
+where Q_A is the local-density Gram form and E is the weighted D97
+prefix-discrepancy remainder. D112 supplies the exact optimizer for
+Q_A, with minimum 1/G_A.
+
+D114 corrects the overly broad D111 resonance warning. For CRT
+idempotents c_q, the frequency modulo q depends only on the q-coordinate.
+The exact zero-frequency assignment count in the second moment is
+  ∏_{q|l,q∤h} E_q(A) * ∏_{q|l,q|h}|A|²,
+where E_q(A)=Σ_b |A∩(b+qZ)|².
+For q>diam(A), E_q(A)=|A|; no cross-prime cancellation creates extra
+exact zero modes.
+
+This reduces D100 to:
+- weighted exceptional-small-prime collision product;
+- uniform nonzero additive prime-character sums under CX_DirichletGRH;
+- total summation over optimal coefficients and Fourier frequencies.
+
+The required GRH prime-character estimate and its complete modulus-
+weighted summation have not been proved here. D95/D100 remains WX.
+No Lean source, root import, or worker request changed.
+Lean source delta: +0.
