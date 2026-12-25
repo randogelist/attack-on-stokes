@@ -1,0 +1,115 @@
+EMPTY–DOUBLE REGENERATION: EXACT FOURIER SUPPORT SCREEN — B-TIER
+2026-12-25
+Scope: first d=12, q=2 seed, radix two, one empty/double edit
+at b*=0 paired with b1=e0. Growing-coarse-grid recurrence is open.
+All statements below are paper deductions and exact integer tests,
+not a new Lean PASS.
+
+1. Fixed coarse modulus obstruction (any even radix)
+For k=2h, every paired digit (r,tail),(r+h,tail) carries 2m
+sites in total. Hence periodizing the physical cubical carrier
+over the torus shifts e0/(2q), ei/q (i>0) gives constant 2m
+almost everywhere in the fundamental box.
+Folding all remaining coordinates once more gives constant 2^d*m
+on the common (1/(2q))^d fundamental box. Thus choosing larger k,
+changing the edit locations or rotating which coordinate is paired,
+at the SAME coarse q, cannot yield the eventual persistent-hole
+property at positive mass: if all carriers eventually avoid a dense
+union of scheduled open holes, intersect finitely many translations
+of that dense open union to find a common patch. Each translates
+into a specified permanent hole; take the maximum of the finite
+deadlines. The folded count then vanishes, contradicting positivity.
+More generally p-phase total pm forces folding at pq; with
+empty/all-in-one and mass >=c, capacity pm<=q^d implies p<=1/c.
+A fixed common multiple of pq for all permitted p yields the same
+no-go. Must grow the coarse q or vary total occupancy across orbits.
+
+2. Exact full Fourier factor for the first repaired seed
+Write A and L0,L1 in F2^12 as in EMPTY_DOUBLE_EXTENSION_B-TIER.
+A has last bit zero and is invariant under XOR e0. Let B be the
+actual modulus-4 carrier obtained by refining every A site into
+all 2^12 digit cells, then deleting A at digit 0 and adding
+A+e11 at digit e0, preserving the original A at digit e0.
+Let T be its inherited spectrum {2u+l : u in F2^12,
+l in L_(u0)}. For v in (Z/4)^12 and delta=v mod2:
+  W_B(v)=W_A(delta)*[ prod_i (1+i^v_i) - 1 + i^v_0*(-1)^v_11 ].
+Here W_A is the integer Walsh sum. This identity is exact by
+decomposing the base carrier, the deleted fiber, and the added
+fiber. No grid enumeration or floating point is required.
+
+3. Restricted second-step screen: hold T as one native spectrum
+For ANY proposed next axis j and reserve translation t, a new
+spectrum T' must be disjoint from T (otherwise the zero difference
+violates W_B(0)*(1+1)=0). For every candidate f' in T', its active
+differences with T must have v_j=0 and v dot t=2 mod4.
+Classify f'=2a+f by only f in F2^12 and h=a0 in F2; all high
+tail choices behave identically as the high tail of T is full.
+There are only 8192 types; each has 2048 high-tail lifts.
+For l in L_s, delta=f XOR l; if W_A(delta)=0 ignore it.
+Otherwise delta0=0 by axis invariance, and v0=2*(h XOR s).
+For i>0, v_i independently ranges over the two mod-4 residues
+of parity delta_i. The set of coordinates that CAN be nonzero
+on an active difference is the exact mask:
+ v0=2, delta11=1: empty (both terms in bracket vanish).
+ v0=2, delta11=0: all 12 (bracket=-2).
+ v0=0, delta11=1: all except 0 (bracket=D-2).
+ v0=0, delta11=0: exactly the odd coordinates of delta (bracket=D).
+D=prod_i(1+i^v_i); D=0 iff some v_i=2; if D!=0 in the
+third case its modulus is 2^(12-popcount(delta)/2)>2,
+so cancellation with 2 is impossible.
+Union these masks across all old l. The next axis j must be
+outside this union. In particular every active difference then
+has v0=0 (second case excludes every axis).
+
+4. Arbitrary reserve displacement reduces to a binary screen
+For every nonignored active delta, varying any odd coordinate
+between its two mod-4 residues preserves activity; therefore
+a candidate t satisfying v dot t=2 must be even at every
+such odd coordinate. In the third case activity holds for
+all high-tail choices, forcing all tail coordinates of t even.
+In the fourth case the even v_i are zero on active differences.
+Thus, for any coarse displacement w obtained from t by a
+fine-digit carry, the necessary condition is
+  delta dot w = 1 mod2
+for every active delta in the screen. Indeed v0=0 and varying
+carry at odd t_i cannot change the above dot products.
+
+Disjointness B intersect (B+t)=empty also supplies at least
+one such w whose projection to the first 11 coarse bits is
+not in A-A. To see it, put b into b+t mod2=e0, the expanded
+digit with both A and A+e11. Unless t mod2=e0, b is not the
+empty digit, so B has all A there. Disjointness for that
+fiber excludes both A-A and A-A+e11, exactly the projection
+condition. If t mod2=e0, instead use any ordinary paired
+digit not in {0,e0}; disjointness excludes A-A, and the
+coarse carry in the last coordinate cannot vary (t11 even).
+If the last coarse shift is 1, the last coordinate alone
+could allow that ordinary digit; this special case requires
+a separate test and is NOT eliminated by the even screen.
+Consequently the exact zero result below is a proof of
+nonregeneration for all even t, and for all odd t with
+t mod2 different from e0. The remaining special odd-axis
+shift is not silently discarded.
+
+5. Exact computation
+For even t=2w, there are 3828 valid w, because w projected
+onto the first 11 bits must avoid A-A. For every outside
+frequency type test its union mask and all active binary
+congruences. Maximum number of additional compatible types
+for axes j=0,...,11, over every valid w:
+  [0,0,0,0,0,0,0,0,0,0,0,0].
+Before the reserve-congruence test the respective counts
+of axis-compatible outside types (not necessarily mutually
+orthogonal) are
+  [4048,760,760,96,0,760,0,0,760,760,0,4048].
+Replay: experiments/empty_double_regeneration_screen.js.
+No floating point tests or necessary conditions omitted in
+the even-t calculation. This rules out the even-reserve
+extension while keeping this exact inherited spectrum T,
+not every possible second-stage spectrum or repair.
+Need change the donor spectrum or permit more general X,Y
+in place of a single translated duplicate, or investigate
+the remaining odd-axis case. This is a genuine next-stage
+screen, rather than a larger repetition of the first lift.
+
+Delta Lean lines: +0. No native CI and no closure signal.
