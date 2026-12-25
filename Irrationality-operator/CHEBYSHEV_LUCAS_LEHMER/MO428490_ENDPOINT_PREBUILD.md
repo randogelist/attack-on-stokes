@@ -344,3 +344,27 @@ For K=ZMod q, the intended route is:
 This route avoids trying to treat the whole algebraic closure as a finite
 field. The full algebraic closure is infinite, so applying a finite-field
 cardinality theorem directly to it would be invalid.
+
+
+### E21 — Frobenius root-pair and order bound (source candidate added)
+
+Source:
+  MO428490_Prelean_QuadraticUnit.lean
+
+Candidate declarations:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+
+The first two establish that the quadratic polynomial factors as
+(X-C t)(X-C t⁻¹), and every root is one of that reciprocal pair.
+The finite-field Frobenius algebra homomorphism fixes coefficients from
+the base field and sends x to x^(#K). Applying it to t's quadratic
+equation shows Frobenius(t) is one of t,t⁻¹. The order theorem then
+gives orderOf(t) | #K−1 or orderOf(t) | #K+1.
+
+This is the generic split/nonsplit alternative. The remaining E21 task
+is to identify which branch occurs from the Legendre symbol of D=c²−4,
+and E22 must specialize #K=q and encode q−χ exactly.
+All declarations are source candidates only; no native compilation.
