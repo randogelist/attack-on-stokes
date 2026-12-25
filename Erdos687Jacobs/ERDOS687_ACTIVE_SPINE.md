@@ -1126,3 +1126,30 @@ D125 is AX on paper for the unweighted uniform offset-subset average.
 The D112 optimizer and D90 moment weights depend on A through ν_q(A);
 their weighted average is not yet controlled. Summation over l and
 the nonzero prime-character part remain WX. No Lean source change.
+
+
+## 43. D126-D127: weighted zero modes and reduced-conductor prime sums
+
+D126 replaces the A-dependent D119 coefficient majorant by a uniform
+one. For r=|A|:
+  b_q(r)=q if q≤r, and q/(q-r) if q>r,
+gives |λ_d*(A)|≤∏_{q|d}b_q(r), hence
+  |α_l(A)|≤W_r(l)=∏_{q|l}(1+b_q(r))².
+The Rankin Euler product is bounded by
+  Σ_{l≤X}W_r(l)≪X exp(O(r))(log(2X))^9.
+Combining with D125 gives the D112-weighted exact zero-mode average
+  ≪ X exp(O(r))(log(2X))^9 log(2K^r),
+before the outer p-block and moment normalization.
+
+D127: on U_m, expand an additive character in multiplicative
+characters. Parseval gives Σχ|cχ|²=1. Cauchy and Dirichlet GRH then
+give
+  |Σ_{P<p≤2P}e_m(ap)|
+    ≪sqrt(P φ(m))log²(2mP)+ω(m)
+for (a,m)=1. For a nonzero frequency t mod l, reduce to
+m=l/gcd(t,l), so imprimitive frequencies use their true conductor.
+
+D127 is conditional on CX_DirichletGRH. It is a per-frequency bound,
+not the complete weighted D100 sum. The crude r^ω(l) assignment
+count remains too costly; use D110/D111 joint offset moments.
+D95/D100 remains WX. No Lean source delta or compile request.
