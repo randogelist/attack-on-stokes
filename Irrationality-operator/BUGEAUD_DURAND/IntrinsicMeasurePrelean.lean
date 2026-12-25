@@ -201,8 +201,8 @@ theorem BD_masked_grid (free : ℕ → Bool) (s : ℝ) (N : ℕ)
     _ ≤ ∑ a ∈ W, bitLaw (maskedCylinder free n a) := measure_biUnion_finset_le W _
     _ ≤ ∑ a ∈ W, ENNReal.ofReal (threshold s n) := Finset.sum_le_sum (fun a _ => hm a)
     _ = ENNReal.ofReal ((W.card : ℝ)*threshold s n) := by
-      simp [Finset.sum_const,nsmul_eq_mul,← ENNReal.ofReal_natCast W.card,
-        ← ENNReal.ofReal_mul (Nat.cast_nonneg W.card)]
+      rw [Finset.sum_const,nsmul_eq_mul,ENNReal.ofReal_mul (Nat.cast_nonneg W.card),
+        ENNReal.ofReal_natCast]
     _ ≤ _ := ENNReal.ofReal_le_ofReal
       (mul_le_mul_of_nonneg_right (BD_meetingWords_card n x y hxy)
         (inv_nonneg.mpr (BugeaudDurand.Contraction.BD_weight_pos 0 n s).le))
