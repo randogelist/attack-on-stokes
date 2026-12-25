@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.RingTheory.ZMod.Basic
+import Mathlib.Data.ZMod.Basic
 
 /-!
 MO-428490 Legendre/discriminant pre-Lean bridge.
