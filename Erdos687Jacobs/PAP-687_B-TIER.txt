@@ -1053,3 +1053,25 @@ subtraction p^(1-j); divisor sparsity alone is insufficient.
 
 Active primitive WX remains one: PAP-687 / (HM).
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D159 — Diagonal polynomial normalization
+
+The displayed D159 expression accidentally factored N^m out of
+terms whose correct N-power is N^(m-j+1). The correct diagonal
+contribution is
+  D_m(p,N)
+   =N Σ_{j=2}^m binom(m,j)(−N/p)^(m-j)(1-p^(1-j)).
+Writing λ=N/p and evaluating the two binomial tails gives
+  D_m(p,N)
+   =N[(1−λ)^m − p(1/p−λ)^m +(p−1)(−λ)^m].
+For m even the last term is (p−1)λ^m.
+
+Check at m=2:
+  D_2=N(1−1/p),
+which agrees with the exact diagonal contribution to the variance.
+The earlier N^m-factored display is withdrawn. The corrected formula
+is the one to use in all subsequent scale calculations.
+
+No other D157/D158 identities are changed. This correction does not
+promote the open high-moment estimate.
