@@ -783,3 +783,73 @@ Baseline 526 lines; net +742 Lean lines.
 Since the preceding 1261-line snapshot, +7 lines: one explicit import,
 four #check declarations, and two section/spacing lines. No proof-source
 lines were added in this batch.
+
+
+## Split-polynomial root descent donors and nonsplit Frobenius bridge — request #16
+
+NativeImports/MO428490.lean now explicitly imports
+  Mathlib.Algebra.Polynomial.Splits
+and checks:
+  Polynomial.splits_iff_card_roots
+  Polynomial.Splits.mem_range_of_isRoot
+  Polynomial.Splits.roots_map_of_injective
+  FiniteField.roots_X_pow_card_sub_X
+  FiniteField.X_pow_card_sub_X_natDegree_eq
+  FiniteField.X_pow_card_sub_X_ne_zero
+
+These are the key donors for the nonsplit branch. The native finite-field
+theorem says X^(#K)-X has exactly all base-field roots; splits_iff_card_roots
+upgrades that to a splitting certificate, and Splits.mem_range_of_isRoot
+then proves every root in the algebraic closure lies in the embedded base
+field. Thus a Frobenius-fixed element must lie in K.
+
+New proof-source candidate:
+  MO428490_Prelean_FrobeniusNonsplit.lean
+Candidate declarations:
+  frobenius_fixed_mem_range
+  tracePolynomial_root_not_in_range
+  frobenius_sends_traceUnit_to_inv_of_nonsquare
+  traceUnit_order_dvd_card_add_one_of_nonsquare
+
+The nonsquare discriminant excludes any base-field root of X²−cX+1:
+if x were a base-field root, (2x−c)²=c²−4 would make the discriminant
+square. Therefore Frobenius cannot fix traceUnit. Since it must send it
+to one of the two reciprocal roots, it sends it to traceUnit⁻¹.
+This yields the exact q+1 order bound.
+
+The split bridge was also extended with:
+  traceUnit_order_dvd_card_sub_one_of_isSquare
+so the two branches now give exact q−1 and q+1 bounds separately.
+
+Immutable request #16:
+  mo428490-native-precompile-e04-20261225-16
+  source commit 397a3446c7a36f7800fab98f8774fe157f9b4770
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-16.json
+  publication acknowledgement 34de9de07c6e137e9e4aaaef7783358563da39fd
+  request read-back SHA a9b4688006a8400b3964ee67fae3f42b5693c778
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; proof candidates are not imported by the donor target.
+
+Updated eleven-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 86
+  NativeImports 209
+  total 1569
+Baseline 526 lines; net +1043 Lean lines.
+Since the preceding 1455-line snapshot, +114 lines:
+  +19 split-Frobenius order-bound lines
+  +86 nonsplit-Frobenius proof-source lines
+  +9 native donor import/check lines.
