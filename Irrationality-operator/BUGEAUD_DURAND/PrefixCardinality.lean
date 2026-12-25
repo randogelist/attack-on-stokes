@@ -25,7 +25,6 @@ theorem BD_append_restrict {h m : ℕ} (hh : h ≤ m) (w : Word h)
   have hi : (Fin.castLE hh i).val < h := i.isLt
   rw [dif_pos hi]
   congr 1
-  exact Fin.ext rfl
 
 theorem BD_append_suffix {h m : ℕ} (hh : h ≤ m) (w : Word h)
     (s : Word (m-h)) :
