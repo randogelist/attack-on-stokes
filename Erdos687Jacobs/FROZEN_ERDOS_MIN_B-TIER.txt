@@ -46,14 +46,14 @@ and N_x(a)=|S_{x,a}|.
 
 The frozen endpoint is
   FROZEN_ERDOS_MIN:
-    ∀ sufficiently large x (with the selected B,z),
+    ∀ x≥2,
     ∀ residue assignments a on primes p≤x,
       Σ_{z(x)<p≤x, p prime} M_p(x,a) < N_x(a).
 
-If the adopted PAP freeze requires the statement for every x≥2,
-retain that stronger finite-range convention and discharge the
-bounded initial range separately. No finite-range relaxation is
-silently made in this B-Tier attachment.
+This preserves the every-x quantifier in ERDOS687_PAP_FROZEN.md.
+The asymptotic growth condition on B does not silently relax the
+finite-range theorem. Any bounded initial range must also satisfy
+the frozen statement under the selected B,z definitions.
 
 Equivalent centered form. Put
   H_x=Σ_{z(x)<p≤x, p prime}1/p,
