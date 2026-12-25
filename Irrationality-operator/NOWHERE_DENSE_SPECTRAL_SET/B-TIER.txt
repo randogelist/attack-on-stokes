@@ -2509,3 +2509,61 @@ Infinite all-depth hole persistence not achieved; cyclic reuse of
 the same base spectrum cannot solve that, due to full coset obstruction.
 Next: variable-radix lift with summable budgets and fixed mass, then
 genuinely nonperiodic spectrum transition to address the sole open B01.
+
+GROWING-RADIX ALL-DEPTH NON-HOLE FIELDS (10:17 CET) — NATIVE PASS
+GrowingRadixBudget.lean +198 Lean lines. Source
+e94f443c006aa8d864aa81dc1572df50dc954e84.
+https://github.com/randogelist/test/actions/runs/51761519499/job/160017693535
+4018 jobs, exit 0; seven standard-axiom-only audits. k_n=2^(n+1),
+q_(n+1)=k_n*q_n. NDS_growLift_spectral holds at ALL depths with
+recycled coarse states modulo 16. NDS_growLift_mass constant 2/27,
+NDS_growModulus_cofinal, NDS_growLoss_le, NDS_growBudget_finite,
+NDS_growLoss_finite and NDS_grow_edge close all non-hole fields.
+Bound b_n=(2/27)*16^(-(n+1)), geometric total 2/405 (paper exact
+value; native finiteness proved). Cycling permits reentry; the
+fixed lifted spectrum has periodic cosets. Cannot turn this
+particular infinite tower into B01 by pretending the hole field
+is known. Need genuinely changing spectra and persistent holes.
+
+FURTHER TERNARY MIXED-SLICE SCREEN (computational)
+Fix L0 original ternary spectrum and W=A0 union B for each of the
+110 disjoint common-spectrum carriers B. Enumerate 2048 signed
+splits per union up to sign symmetry, exact ternary residue sums.
+For each split not already individually spectral for L0, check
+all possible cross-compatible L1 vertices, not just translations.
+No candidate set of six disjoint L1 vertices occurred in this
+restricted family (225280 sign tests). This motivates other seeds.
+
+BINARY PALEY MIXED SLICES (10:22 CET) — NATIVE PASS
+BinaryMixedPaley.lean +150 Lean lines, source
+1c4865a4b3028d406d18e9b2a145f7b5f55f8d13.
+https://github.com/randogelist/test/actions/runs/51762090682/job/160019535219
+4019 jobs exit 0, six standard-axiom-only audits (some fewer).
+Reproducible search experiments/binary_paley_mixed_search.js.
+Paley order-12 Hadamard matrix from F_11 gives binary rank-10 seed,
+A=[0,453,907,790,557,91,183,366,732,440,881,738],
+L0=[0,1,2,4,8,16,32,64,128,256,512,1023] in Z_2^10.
+Use disjoint translate A+245 (binary XOR), W union. Sign labels
+[+,+,+,-,-,-,+,+,+,-,+,+] on pairs; L1 disjoint from L0:
+[88,152,200,208,216,217,218,220,248,472,728,807].
+Combined actual S, spectrum SL encoded in BinaryMixedPaley.lean.
+NDS_paley_mixed_spectral proves exact 24x24 Walsh orthogonality,
+NDS_paley_mixed_slice_sizes certifies slice sizes 16 and 8,
+NDS_paley_spectral_split certifies disjoint projected spectra,
+NDS_paley_no_affine_label and _affine_witness_mem show no affine
+Boolean graph label can give the six checked carrier points.
+Thus genuinely mixed, unlike the restricted ternary screens.
+Mass 24/2048=3/256; 24 does not divide 2048. Actual joint spectral
+pair, not numerical approximation. Still invariant under translation
+by 245. The finite mixed-slice move alone does not remove every
+periodic coset from subsequent stages.
+Additional computational screen: for this witness's cross rows,
+split signed pair into even/odd components x=(D(a)+D(a+t))/2 and
+y=(D(a)-D(a+t))/2. Exact ternary-vector MITM over 12 coordinates
+finds even supports only empty/full and odd support only empty.
+No pair with both supports nonempty. 60000 deterministic random
+mixed-sign trials on other disjoint translations of the same
+12-point base likewise found no cross-compatible outsider for L1.
+Restricted searches, not a proof of general impossibility.
+Next: change the two-slice support or spectra to break the remaining
+translation symmetry and design a recursive spectrum transition.
