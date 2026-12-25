@@ -1412,3 +1412,44 @@ The #09 donor expansion added 17 lines over the prior 147-line
 NativeImports version (+17 total and +17 delta).
 
 Remaining WX endpoints: 4
+
+
+43. PELL EUCLIDEAN QUOTIENT/REMAINDER PROOF PRE-LEAN
+Updated:
+  MO428490_Prelean_Pell.lean
+New candidate declarations:
+  pell_yn_dvd_multiple
+  pell_yn_coprime_xn_multiple
+  pell_yn_euclidean_decomposition
+
+Exact recurrence decomposition:
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m).
+
+Accompanying facts:
+  Y_m | Y_(m*(n/m))
+  Coprime(Y_m, X_(m*(n/m))).
+
+These are the key ingredients for the Euclidean step
+  gcd(Y_m,Y_n)=gcd(Y_m,Y_(n%m)).
+The final gcd reduction and Nat.gcd.induction theorem are not yet
+written. This is a more direct route to full c=4 strong divisibility
+than relying only on the one-way gcd divisibility lemma. No compile
+or axiom audit was performed.
+
+The donor-only native precompile #09 remains pinned to source commit
+38ff4ca162b2d16f3488ed3301f16baea9606758 and is unaffected by this
+proof-source-only extension.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 81
+  NativeImports 164
+  total 1052
+Baseline 526 lines; net +526 Lean lines.
+The latest proof-source extension adds 21 lines over the preceding
+1031-line snapshot (+21 delta).
+
+Remaining WX endpoints: 4
