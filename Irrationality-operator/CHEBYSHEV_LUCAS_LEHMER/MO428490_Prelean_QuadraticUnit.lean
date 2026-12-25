@@ -210,6 +210,39 @@ theorem traceUnit_order_dvd_card_sub_one_or_add_one [Fintype K] (c : K) :
         _ = 1 := inv_mul_cancel₀ ht
     exact Or.inr (orderOf_dvd_iff_pow_eq_one.mpr hpow)
 
+/-- Prime-local Lucas product criterion: a product vanishes iff the
+quadratic trace-unit order divides one of the two doubled indices. -/
+theorem local_lucas_product_zero_iff_order_alternative
+    (q : ℕ) [Fact q.Prime] (c : ZMod q) (hD : c^2 ≠ 4)
+    (A B : ℕ) :
+    lucasTraceU A (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c) *
+      lucasTraceU B (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c) = 0
+      ↔ orderOf (traceUnit (K := ZMod q) c) ∣ 2*A ∨
+        orderOf (traceUnit (K := ZMod q) c) ∣ 2*B := by
+  rw [mul_eq_zero]
+  have ht := traceUnit_ne_zero (K := ZMod q) c
+  have htrace := traceUnit_trace (K := ZMod q) c
+  have hdistinct := traceUnit_ne_inv (K := ZMod q) c hD
+  constructor
+  · rintro (hA | hB)
+    · exact Or.inl <|
+        (lucasTraceU_zero_iff_order_dvd A
+          (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c)
+          (traceUnit (K := ZMod q) c) ht htrace hdistinct).mp hA
+    · exact Or.inr <|
+        (lucasTraceU_zero_iff_order_dvd B
+          (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c)
+          (traceUnit (K := ZMod q) c) ht htrace hdistinct).mp hB
+  · rintro (hA | hB)
+    · exact Or.inl <|
+        (lucasTraceU_zero_iff_order_dvd A
+          (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c)
+          (traceUnit (K := ZMod q) c) ht htrace hdistinct).mpr hA
+    · exact Or.inr <|
+        (lucasTraceU_zero_iff_order_dvd B
+          (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c)
+          (traceUnit (K := ZMod q) c) ht htrace hdistinct).mpr hB
+
 theorem traceUnit_ne_inv (c : K)
     (hD : c^2 ≠ 4) :
     traceUnit c ≠ (traceUnit c)⁻¹ := by
