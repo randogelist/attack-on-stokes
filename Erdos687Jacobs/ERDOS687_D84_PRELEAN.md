@@ -115,3 +115,92 @@ Proposed future modules:
 3. No change to ConditionalClosure.lean until the multi-occupancy arithmetic input is closed.
 
 No sorry, axiom, or placeholder theorem should be introduced to represent D82. This is static preparation only: no local Lean/Lake/kernel execution, no CI submission, and no evidence promotion.
+
+
+## 7. Pinned finite-union API verified
+
+At pinned mathlib db584cd6d46c92f209a44c0f1c829460d327499d, the source Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean contains:
+
+- Finset.card_biUnion: cardinality of a pairwise-disjoint finite union equals the sum of the cardinalities.
+- Finset.card_biUnion_le: general union upper bound.
+- Finset.card_disjiUnion: cardinality formula for an explicitly disjoint union.
+
+Mathlib/Data/Finset/Powerset.lean contains Finset.card_powersetCard.
+
+This fixes the intended D84 Lean implementation path:
+1. hitPairs p := (residueClassHit S a p).powersetCard 2.
+2. Prove Set.PairwiseDisjoint for fun p => hitPairs p on the finite prime set P.
+3. Form P.biUnion hitPairs.
+4. Prove this union is a subset of S.powersetCard 2.
+5. Rewrite card_biUnion and card_powersetCard.
+
+No Sym2 API is needed. This is a smaller and more robust proof than the earlier product/filter plan.
+
+## 8. D87 — global difference-variance identity
+
+For S subset [1,y], let m=|S|, and define
+
+\[
+r_S(d)=|\{(n,n')\in S^2:n<n',\ n'-n=d\}|.
+\]
+
+For each prime p and residue a, let C_p(a)=|S intersect (a mod p)|, and put
+
+\[
+V_p=\sum_{a\bmod p}(C_p(a)-m/p)^2.
+\]
+
+Exact counting of ordered pairs by their difference gives
+
+\[
+V_p=m+2\sum_{1\le d<y,\ p\mid d}r_S(d)-m^2/p.
+\]
+
+Summing over the remaining primes P=(u,x] gives
+
+\[
+\sum_{p\in P}V_p
+=|P|m+
+2\sum_{d<y}r_S(d)\,\omega_P(d)
+-m^2\sum_{p\in P}1/p,
+\]
+
+where omega_P(d)=|{p in P:p divides d}|.
+
+Since u^2>y, every positive d<y has at most one prime divisor in P, so omega_P(d)<=1. Also sum_{d<y}r_S(d)=choose(m,2). Hence
+
+\[
+0\le\sum_{p\in P}V_p
+\le |P|m+m(m-1)-m^2\sum_{p\in P}1/p.
+\]
+
+For the matched cutoff u=sqrt(y)log(sqrt(y)), Mertens gives sum_{u<p<=x}1/p -> log 2 in the target range. Thus
+
+\[
+\sum_{p\in P}V_p
+\le (1-\log2+o(1))m^2+|P|m.
+\]
+
+This is an exact global L2 variance budget. It is not yet a bound for the adversarial maximum occupancies. Cauchy only yields
+
+\[
+\sum_{p\in P}\max_a(C_p(a)-m/p)_+
+\le \sqrt{|P|\sum_p V_p}
+\ll m\sqrt{|P|},
+\]
+
+which is too large. D87 therefore identifies a real aggregate energy structure but does not close D82.
+
+Classification: D87 AX identity and bound; the upgrade from global L2 variance to a sublinear total of adversarial maxima remains WX.
+
+## 9. Next analytic target
+
+The useful strengthening is not another unweighted pair count. It must exploit the specific difference multiplicities r_S(d) and the fact that the chosen residue a_p selects one fiber of the map n -> n mod p.
+
+Candidate target:
+- A weighted maximal-fiber inequality for the family of maps S -> Z/pZ, with the divisor support of differences d=n'-n retained.
+- Or a direct uncovered-set lower-bound sieve, using the exact CRT intersections and a positive majorant.
+
+A proof that merely bounds sum_p V_p and applies Cauchy over p cannot reach D82.
+
+Static pre-Lean only. No Lean source or package imports changed; no local execution or CI submission.
