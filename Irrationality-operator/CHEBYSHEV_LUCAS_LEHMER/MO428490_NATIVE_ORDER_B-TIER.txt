@@ -736,3 +736,82 @@ remain explicitly admitted. No WX closure promotion.
 
 Signal ! — prelean repair and admitted work-check only.
 Remaining WX endpoints: 4
+
+
+
+15. REQUEST #36 DIAGNOSTICS AND ISOLATED INTEGRATION TARGET #37
+
+Run #2925:
+  https://github.com/randogelist/test/actions/runs/51720945360
+  worker Leaner-05; job 159887327710
+  source checkout PASS; native build reached; final exit 1.
+Confirmed successful module:
+  CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure
+Confirmed successful native donor module:
+  NativeImports.MO428490
+The native #check surface exposed ten missing declaration names; those
+were removed before request #36 and the native donor module then built.
+
+Remaining compiler errors in the full candidate target:
+  MO428490_Prelean_Layer1:
+    recurrence-index rewrite and Chebyshev composition normalization.
+  MO428490_Prelean_Arithmetic:
+    one trailing tactic after the goal was already closed.
+  MO428490_Prelean_Fibonacci:
+    Nat.fib_add_two is a theorem, not a function; recurrence proof
+    must use its equality directly. The current omega step does not
+    bridge the nonlinear Fibonacci recurrence without a derived lemma.
+  MO428490_Prelean_Pell:
+    quotient/remainder normalization, gcd-add cancellation, and
+    induction-hypothesis shape.
+  MO428490_Prelean_Legendre:
+    wrong argument type to Legendre-symbol equivalences and coercion
+    normalization for the discriminant.
+  MO428490_Prelean_QuadraticFormula:
+    map_ne_zero resolves to a proposition equivalence in this context;
+    use injectivity of algebraMap to transport nonzero. Also normalize
+    algebraMap 4 via map_natCast before field arithmetic.
+  MO428490_Prelean_QuadraticUnit:
+    polynomial degree nonzero proof, factorization coefficient rewrite,
+    inverse-power commutation, div_eq_zero_iff argument order, square
+    extraction ambiguity, Frobenius image rewrite, and theorem order
+    (traceUnit_ne_inv is referenced before declaration).
+  MO428490_Prelean_PrimePowerAllocation:
+    escalation theorem argument order and power-divisibility step.
+
+Important dependency defects:
+  The upstream public module was vendored but not resolved by the full
+  target graph in #36. The separate target below tests the import graph
+  independently rather than mixing it with unfinished proof modules.
+  Missing source path Mathlib.RingTheory.ZMod.Basic was corrected to
+  Mathlib.Data.ZMod.Basic; #36 was bound to the earlier source commit,
+  so this correction still needs a fresh native confirmation.
+
+NEW ISOLATED INTEGRATION MODULE:
+  Irrationality-operator/MO428490AdmittedCheck.lean
+  19 Lean lines.
+  Imports exact public statement, explicit four-WX admitted closure,
+  and native donor surface; checks the theorem/admission/native names.
+  This is a compilation integration check, not a mathematical proof.
+
+Lake target:
+  +MO428490AdmittedCheck:leanArts
+
+Immutable request #37:
+  requests/mo428490-admitted-integration-e05-20261225-37.json
+  source commit fa427e9b3984c179e3f4ba9e9ef27dd15eefae21
+  package Irrationality-operator
+  target +MO428490AdmittedCheck:leanArts
+  worker leaner-e-05
+  publication commit ef647d8171298fb570158bc153ec877311506b65
+  request read-back SHA 2275137c699a00666eaadf74fe86dfa817ccf91d
+
+Publication and exact five-field read-back confirmed. No workflow run
+was visible at first read; state after submission UNKNOWN.
+
+Exact tracked Lean source: eighteen files, 2026 lines.
+Previous 17-file total 2007; latest source delta +19 lines.
+Baseline 526; cumulative delta +1500 Lean lines.
+Proof-source delta 0. No WX promoted.
+
+Remaining WX endpoints: 4
