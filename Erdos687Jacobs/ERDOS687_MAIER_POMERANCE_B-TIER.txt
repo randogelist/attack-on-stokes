@@ -1335,3 +1335,131 @@ TENTH CROSS-INFERENCE PASS: LINEAR COORDINATE CHANGE REDUCES TWO-DIMENSIONAL SIE
     D27/D32 remain consequences/alternative formulations, not extra
     independent obligations.
     No active WX closed in this pass.
+
+
+ELEVENTH CROSS-INFERENCE PASS: WEIGHTED GCD SPECTRUM AND RAMANUJAN-TYPE DIVISOR EXPANSION
+
+  D37 — ERDOS687_FOURIER_WEIGHT_GCD_IDENTITY
+    For squarefree Q=product_{q in P}q and f_Q=1_{r != a_q mod q},
+    D36 gives, for h mod Q,
+      |fhat_Q(h)|^2
+        = product_{q|Q} [1+(q^2-2q)*1_(q|h)].
+    Indeed the local factor is 1 if q∤h and (q-1)^2 if q|h.
+    Expanding the product:
+      |fhat_Q(h)|^2
+        = sum_{d|Q, d|h} A(d),
+      A(d)=product_{q|d}(q^2-2q).
+    All A(d)>=0 for odd q. This is an exact multiplicative gcd-spectrum
+    identity. Classification: AX.
+
+  D38 — ERDOS687_AUTOCORRELATION_DIVISOR_FORMULA
+    Fourier inversion and D37 give
+      C_Q(t)=(1/Q)sum_{h mod Q}|fhat_Q(h)|^2 e_Q(-ht)
+             =sum_{d|Q, d|t} A(d).
+    The last equality uses
+      (1/Q)sum_{h mod Q, d|h} e_Q(-ht)
+        = 1/d * sum_{k mod Q/d} e_{Q/d}(-kt)
+        = 1 if d|t, else 0.
+    This reproduces the local product
+      C_Q(t)=product_{q|Q}(q-2+1_(q|t)).
+    Classification: AX, exact finite identity.
+
+  D39 — ERDOS687_SHORT_SHIFT_DIVISOR_SUM
+    For p coprime to Q and an interval J of L consecutive integers,
+      sum_{d in J} C_Q(pd)
+        = sum_{e|Q} A(e) * #{d in J : e|d}
+        = L * sum_{e|Q} A(e)/e + Error,
+    with
+      |Error| <= sum_{e|Q,e>1} A(e)
+        = product_{q|Q}(1+q^2-2q)-1
+        = product_{q|Q}(q-1)^2 -1
+        = phi(Q)^2-1.
+    The main term is
+      L * product_q (1+(q^2-2q)/q)
+        = L * product_q(q-1)^2/q
+        = L * phi(Q)^2/Q
+        = L Q delta_P^2.
+    This is exact and uniform in the location of J.
+    It is not useful for short L because the elementary divisor-rounding
+    error phi(Q)^2 is enormous. This quantifies the discrepancy cost.
+
+  D40 — ERDOS687_NORMALIZED_SINGULAR_SERIES_DIVISOR_EXPANSION
+    Normalize by Q delta_P^2=phi(Q)^2/Q:
+      F_P(t)=C_Q(t)/(Q delta_P^2)
+            =sum_{e|Q} beta(e) 1_(e|t),
+      beta(e)= A(e)/(Q delta_P^2)
+             = product_{q|e} [q(q-2)/(q-1)^2]
+               * product_{q∤e} [q/(q-1)^2].
+    Equivalently use the positive local expansion from D25:
+      F_q(t)=b_q+c_q 1_(q|t),
+      b_q=1-1/(q-1)^2, c_q=q/(q-1)^2.
+    The coefficient l1 norm is
+      sum_{e|Q} beta(e)=1/delta_P - product_q b_q <=1/delta_P.
+    This is logarithmic in x for P all primes <=x, but it is still the
+    l1 mass of the normalized singular-series expansion, not a bound for
+    the n-interval discrepancy.
+
+  D41 — ERDOS687_INCOMPLETE_N_AUTOCORRELATION
+    For fixed d, g_d(n)=f_Q(n)f_Q(n+pd) is Q-periodic with mean
+      C_Q(pd)/Q.
+    Its interval sum over I of N consecutive integers has exact Fourier
+    form
+      sum_{n in I}g_d(n)
+        = (N/Q)C_Q(pd)
+          +(1/Q)sum_{h!=0} ghat_d(h) S_I(-h).
+    For each local q:
+      if q|d, ghat_q(0)=q-1 and |ghat_q(h)|=1 for h!=0;
+      if q∤d, ghat_q(0)=q-2 and
+        ghat_q(h)=-e_q(ha_q)-e_q(h(a_q-pd)),
+        so |ghat_q(h)|<=2 for h!=0.
+    CRT factors the global transform into these local factors.
+    Classification: AX, exact finite Fourier identity.
+    Limitation: the absolute l1 bound on nonzero modes is too large;
+    cancellation against S_I(-h) is the missing short-interval estimate.
+
+  D42 — ERDOS687_WEIGHTED_GCD_LARGE_SIEVE
+    Required estimate: bound the nonzero term in D41, averaged over
+    d in J, by o(N L delta_P^2), uniformly in a_q, p, and short
+    intervals I,J at the target scales.
+    D37 exposes the multiplicative weights by gcd(h,Q); D39 exposes
+    the short-shift divisor counts. A candidate proof splits frequencies
+    by g=gcd(h,Q), applies the exact geometric-sum bound to S_I(-h)
+    and S_J(ph), then sums the remaining primitive frequencies using
+    a large-sieve/spacing estimate.
+    This needs a new inequality for the CRT frequency set. Standard
+    Parseval controls the complete average but not an arbitrary short
+    interval. Status: WX.
+
+  SOURCE DONOR AUDIT
+    The KGRH arithmetic-identity source records finite additive-character
+    filters, Ramanujan sums, and CRT character orthogonality. These are
+    suitable formal donors for D37-D41's finite algebra, but their prime
+    phase estimates are not D42.
+    FrontierPrime/FiniteSquareSieve supplies the bilinear expansion
+    pattern; its divisibility row error is not the D41 residue row error.
+    Montgomery short-interval Fourier methodology supplies the geometric
+    sum decomposition, but its source theorem is for a different
+    arithmetic sequence and cannot be imported as D42.
+
+  UPDATED CLASSIFICATION
+    AX (complete on paper, not native-verified):
+      D10,D11,D14,D16,D17,D19,D20,D22,D23,D24,D25,D28,D29,D30,D31,
+      D33,D34,D36,D37,D38,D39,D40,D41.
+    WX:
+      D05 parent estimate.
+      D12 first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D35 short-shift autocorrelation discrepancy.
+      D42 weighted gcd large-sieve bound.
+    D35 is the rectangle/autocorrelation consequence of D42; D27/D32
+    are older two-dimensional formulations. D42 is the preferred
+    analytic core. D39's phi(Q)^2 error shows why plain divisor rounding
+    cannot close it.
+    D12/D21 follow from a sufficiently strong D42/D35.
+    D13 follows from D12+D16+Mertens.
+    D18 is a Fourier restatement of D21.
+    D08/D09 inactive alternatives; D06 optional stronger child.
+
+  ACTIVE WX COUNT: 6 (D05,D12,D15,D21,D35,D42).
+  No active WX closed in this pass.
