@@ -1091,3 +1091,14 @@ Status:
   Conditional theorem after revised CX import: awaiting Leaner-05 check.
 
 Remaining WX endpoints: 4
+
+Immutable conditional-prefix request #42:
+  requests/mo428490-cx-prefix-e05-20261225-42.json
+  source commit c7f44529548e0b5b585728671e423b9330b9808c
+  package Irrationality-operator
+  target +MO428490PreleanPrefix:leanArts
+  worker leaner-e-05
+  publication commit e7ec9be5e0931b2f7d3efebcf33941c6fa14329d
+  request read-back SHA bc33145097f5cad9cb4fb2d677a59628bfb8c370
+Publication and exact five-field read-back confirmed.
+No matching workflow run visible at first read; execution state UNKNOWN.
