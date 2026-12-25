@@ -9,7 +9,7 @@ This is a source candidate, not compiled by Leaner-04.
 
 namespace OMA.MO428490_Prelean_OrderByCharacter
 
-variable {q : ℕ} [Fact q.Prime]
+variable {q : ℕ} [Fact q.Prime] [NeZero (2 : ZMod q)]
 
 open OMA.MO428490_Prelean_QuadraticUnit
 open OMA.MO428490_Prelean_FrobeniusSplit
