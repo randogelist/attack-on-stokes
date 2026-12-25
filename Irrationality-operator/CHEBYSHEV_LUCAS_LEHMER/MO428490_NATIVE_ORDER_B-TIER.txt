@@ -842,3 +842,13 @@ Current tracked source count unchanged at 2026 lines; one existing
 source file edited in place. Lean line delta: +0. No proof promotion.
 
 Remaining WX endpoints: 4
+
+Request #38 publication:
+  requests/mo428490-prelean-repair-e05-20261225-38.json
+  source commit 1fef2865af6c0ed95d12d93b18d22e94d11e50bd
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit d5088387ef6418ab900c1804c07e0577f633ac4f
+  request read-back SHA 198a4a900f45bbde24e7a37178ccb0d4c9094544
+Publication and exact request read-back confirmed; workflow pickup not yet observed.
