@@ -631,3 +631,44 @@ Proof-source delta 0; one aggregator file added.
 Four WX admissions remain explicit; no mathematical closure promoted.
 
 Remaining WX endpoints: 4
+
+
+
+13. LAKE ROOT/GLOB DIAGNOSTIC — RETRY #35
+
+Request #34 on Leaner-05 successfully checked out the private source,
+but again failed before native build with:
+  error: unknown module `MO428490Prelean`
+  phase: cache-probe
+The source commit did contain Irrationality-operator/MO428490Prelean.lean
+and Lake roots=["MO428490Prelean"]. The remaining likely resolution
+defect was that the root module was not included explicitly in the
+library's globs. This is a Lake target-discovery diagnosis, not a
+compiler error in the imported theorem modules.
+
+Correction:
+  Added "MO428490Prelean" as the first entry in the MO428490Prelean
+  library globs, preserving roots and all existing module globs.
+
+Source commit:
+  e5ffde361651dcae9270374415ecda0bb366c137
+
+Fresh immutable request #35:
+  requests/mo428490-admitted-prelean-e05-20261225-35.json
+  source commit e5ffde361651dcae9270374415ecda0bb366c137
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 9cde0b2571004c0b53e93396ddb6fe261d344190
+  request read-back SHA d825ad173f820636cb39a149ebb5be70b51b5ce7
+
+Publication and exact five-field read-back confirmed. No matching
+workflow run was visible at first read; state after submission UNKNOWN.
+Do not claim root discovery fixed until request-bound native diagnostics
+show cache-probe/build progression.
+
+Lean source count unchanged: 1958 lines, fifteen files.
+Latest source delta: +0. Cumulative delta from 526: +1432.
+Four WX admissions remain explicit; none promoted.
+
+Remaining WX endpoints: 4
