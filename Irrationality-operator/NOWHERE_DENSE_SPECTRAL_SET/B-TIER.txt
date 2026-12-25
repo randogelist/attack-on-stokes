@@ -1962,3 +1962,18 @@ exposes exact natural modulus cast, uses forward sum_sigma.
 Source b05a459ffe097c017aac313bdb49a057c941d9c6; 273 current Lean lines.
 https://github.com/randogelist/test/actions/runs/51752456171
 R2 pending. No B01 existence assertion.
+
+FIBER SWITCHING R2 NATIVE PASS (09:07 CET)
+Source b05a459ffe097c017aac313bdb49a057c941d9c6.
+https://github.com/randogelist/test/actions/runs/51752456171/job/159988357758
+4008 jobs, actual compiler exit0; six printed endpoints have only
+propext, Classical.choice, Quot.sound. D02 native closed:
+ NDS_switch_digitSum_zero, NDS_switch_fullDigit_zero,
+ NDS_switch_phase, NDS_switchCarrier_card,
+ NDS_gridPair_fiberSwitch, NDS_gridCyclotomic_fiberSwitch.
+Exact finite spectral pair result (no extra bridge premises beyond
+supplied finite pairs and positive q,k). Each fiber can select its own
+carrier against the same L. Delta +273 Lean lines, total 3668
+NDS Lean lines plus prior four-line donor repair. No B01 existence
+or full literature-only closure. Next D03 exact loss and common core;
+then genuinely spectrum-changing (not fixed periodic cosets) moves.
