@@ -39,7 +39,7 @@ theorem WX4_base3_repunit
     test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime :=
   OMA.MO428490_CX.CX4_base3_repunit p hp hp3
 
-/-- Exact public theorem shape, conditional only on the four explicit WX admissions. -/
+/-- Exact public theorem shape, conditional only on CX1–CX4. -/
 theorem main :
     ∀ p : ℕ, p.Prime → 3 ≤ p →
       (test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime) ∧
