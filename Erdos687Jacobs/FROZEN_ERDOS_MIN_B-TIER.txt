@@ -578,3 +578,27 @@ This preserves the strict margin required by PAP-687. The source
 change is `d0c07a1621792295363cb83625c5bc97a1d260e2`. It remains an
 unproved provider hypothesis; no implication from Gram identities
 to this norm estimate is asserted.
+
+
+## 15. Native work-check submission — FROZEN_ERDOS_MIN adjoint module
+
+Immutable request published to the private scheduler repository:
+  repository: randogelist/test
+  branch: main
+  request: requests/pap687-frozen-erdos-min-adjoint-e03-20261225-01.json
+  scheduler publication commit: 5358e0e327841595311aa229b5693f650b9194cc
+
+Exact binding:
+  source repository: randogelist/attack-on-stokes
+  source commit: c054f0ccb227b77dc70e3171d1426b3741c84382
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs.Spine.FrozenErdosMinAdjoint:leanArts
+  worker: leaner-e-03
+
+The request file did not exist before publication. The GitHub create-file
+response confirms publication acknowledgement only: state SUBMITTED.
+No CI/GitHub polling was performed, in accordance with the project rule.
+QUEUED/RUNNING/FINISHED are UNKNOWN until an authorized native observation
+is supplied. No compiler result, Lean pass, kernel verification, or evidence
+promotion is claimed. This is a scoped module work-check, not the package-root
+build and not proof of the FROZEN_ERDOS_MIN arithmetic obligation.
