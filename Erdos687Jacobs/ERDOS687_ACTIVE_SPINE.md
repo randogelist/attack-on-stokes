@@ -365,3 +365,37 @@ error sum and a valid multi-residue pointwise majorant.
 The isolated harness root is updated to SieveCRT. SieveCRT and
 SieveEnergy are source candidates, not native PASS. No precompile
 has run; no ! or !! signal.
+
+
+## 18. D94–D98 pre-Lean update
+
+D94 gives an exact diagonalization for the variable local density
+g_q=nu_q(A)/q:
+  Q_A(w)=sum_{r in D} h(r)
+    (sum_{d:r|d} w_d*g(d/r))^2,
+  h(r)=product_{q|r}g_q(1-g_q).
+The optimal normalized main quadratic form is 1/G_A, where
+  G_A=sum_{r in D}product_{q|r}g_q/(1-g_q).
+This generalizes the native AttackOnCollatz one-dimensional energy
+diagonalization and has a structural analogue in FrontierPrime.SW
+SplitWeights Gram/Inversion.
+
+D96 correction: the |w_d|<=1 claim applies only to full Boolean support,
+not truncated level support. The valid truncated bound is
+product_{q|d}(1-g_q)^(-1).
+
+D97 replaces the crude CRT row error by exact initial-segment
+discrepancy:
+  |R∩[0,s)| - s|R|/l.
+D98 factors the Fourier transform of the CRT product set into local
+Fourier coefficients of the offset set A at nonzero frequencies.
+
+The remaining WX is now sharply expressed as a uniform aggregate
+product-Fourier discrepancy estimate (or an error-aware weight
+optimization) strong enough for D90. No such estimate has yet been
+proved.
+
+Precompile donor inventory:
+  AttackOnCollatz.SieveCRT/SieveEnergy/FiniteSquareSieve
+  FrontierPrime.SW.SplitWeights.Gram/Inversion
+No worker build or cache receipt exists. No ! or !! signal.
