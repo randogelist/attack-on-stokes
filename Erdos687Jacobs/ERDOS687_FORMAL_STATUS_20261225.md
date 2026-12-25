@@ -547,3 +547,36 @@ Lean source delta for PAP freeze:
   Erdos687Jacobs.lean: 30 -> 40 lines (+10).
   Total: +17 Lean lines.
   PAP markdown specification: +85 lines (not Lean).
+
+
+## Conditional closure readiness — dedicated PAP target
+
+A dedicated minimal Lean module has been added:
+  Erdos687Jacobs/Spine/PAPClosure.lean
+It imports D90Attempt and exports
+  Spine.PAP687_conditional_closure :
+    Spine.PAP687 → LeftToSolve.ERDOS687_MAIER_POMERANCE.
+
+This isolates the desired conditional chain from unrelated imports
+such as D111Attempt in the package umbrella root. The exact target is
+  +Erdos687Jacobs.Spine.PAPClosure:leanArts
+under package Erdos687Jacobs.
+
+Fresh immutable request:
+  erdos687-pap-conditional-closure-e01-20261225-02
+Source commit:
+  648cf84fcfb87af0e4d7d1787995587a4cee0aa3
+Scheduler publication:
+  1cff5d25493b8f52287bd1fa11d30060a1e85757
+Exact request was published. No matching workflow lifecycle was
+returned at first status lookup; native state is UNKNOWN.
+
+The downstream conditional theorem is now fully represented in source
+with no sorry in PAPClosure, D90Attempt, or ConditionalClosure.
+This is source readiness, not yet native build verification.
+PAP-687 remains the explicit unproved arithmetic hypothesis.
+
+Lean source delta since PAP freeze:
+  PAPClosure.lean: +15 lines.
+  Earlier PAP freeze: +17 lines total (D90Attempt +7, package root +10).
+  Current PAP-specific cumulative delta: +32 lines.
