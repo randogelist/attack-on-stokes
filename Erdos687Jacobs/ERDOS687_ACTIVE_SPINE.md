@@ -621,3 +621,33 @@ the discrepancy layer.
 No Lean source lines added (+0). No new precompile request this round.
 Prior Batch A/B requests remain publication-acknowledged only; lifecycle
 unknown and no cache receipt. D95/D100 remains the sole active WX.
+
+
+## 28. D90 admitted serious attempt submitted to Leaner-01
+
+New module: Spine/D90Attempt.lean (104 lines), imported by package root.
+
+It proves the finite union-bound receiver:
+  aggregate large-prime occupancy < initial survivor count
+  => an initial survivor avoids every remaining prime residue class.
+
+It separates the initial small-prime survivor data and growth estimate
+from the remaining D90 aggregate occupancy budget. Exactly one sorry
+remains, at d95_d100_large_prime_budget, the D95/D100 analytic endpoint.
+The conversion from this endpoint to D12Input is explicitly proved in
+the new source, subject to compilation verification.
+
+Immutable request:
+  erdos687-d90-serious-attempt-e01-20261225-04
+  source 94145838cc0250eabf43e95887d24d6562d0c492
+  package Erdos687Jacobs
+  target +Erdos687Jacobs:leanArts
+  worker leaner-e-01
+  scheduler publication 6a8fd0c2fad7dd6695980189e47d37278aa88928
+  exact request readback 3a41b7676d65d6ac28dffcdc673dd226df48ad68
+
+State SUBMITTED only. No RUNNING observation; do not emit !! yet.
+No polling per user workflow. This is a serious attempt submission,
+not a verified compilation or closure.
+
+Lean source delta: +104 module lines +1 root import = +105.
