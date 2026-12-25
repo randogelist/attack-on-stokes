@@ -4290,3 +4290,16 @@ Active primitive WX remains one: establish the PAP-specific
 uniform multilinear/finite-rank bound for the floor-endpoint
 kernel. The three prepared modules only formalize downstream
 finite algebra and do not close that obligation.
+
+
+## CORRECTION D207 — Factor-pair swap proof simplified
+
+The proof of factorPairSum_swap was simplified to use
+Finset.sum_comm directly after unfolding the definition. The
+previous extra congruence steps were redundant because the
+summation domains are identical and the summand is unchanged.
+
+Updated source blob:
+  86f3dabfbfc6e586c65d6cb57028e31964841d96
+This is a static source simplification only; no Lean compilation
+or kernel verification has been performed.
