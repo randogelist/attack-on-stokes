@@ -30,6 +30,9 @@ structure SemiprimeCRTData (p q : ℕ) where
   p_prime : Nat.Prime p
   q_prime : Nat.Prime q
   distinct : p ≠ q
+  coprime : Nat.Coprime p q
+  joint_dvd : ∀ t : ℤ,
+    ((p : ℤ) ∣ t ∧ (q : ℤ) ∣ t) ↔ ((p * q : ℤ) ∣ t)
   center : ℤ
   residueP : ZMod p
   residueQ : ZMod q
@@ -80,5 +83,31 @@ theorem semiprimeCRTGram_divisorExpansion
   simp_rw [semiprimeCRTKernel_divisorExpansion]
   simp [Finset.sum_sub_distrib, Finset.sum_add_distrib,
     Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+
+
+/-- The product of the two local divisibility indicators is the
+single pq-divisibility indicator, using the explicit coprime CRT
+certificate. -/
+theorem semiprimeIndicator_product
+    {p q : ℕ} (C : SemiprimeCRTData p q) (t : ℤ) :
+    intDivIndicator p t * intDivIndicator q t =
+      intDivIndicator (p * q) t := by
+  unfold intDivIndicator
+  by_cases hp : (p : ℤ) ∣ t <;>
+    by_cases hq : (q : ℤ) ∣ t <;>
+    simp [hp, hq, C.joint_dvd t]
+
+/-- D181 four-term expansion with the final joint term written
+as one congruence class modulo pq. -/
+theorem semiprimeCRTKernel_divisorExpansion_single
+    {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) :
+    semiprimeCRTKernel C n =
+      1
+        - (p : ℝ) * intDivIndicator p (n - C.center)
+        - (q : ℝ) * intDivIndicator q (n - C.center)
+        + (p : ℝ) * (q : ℝ) *
+            intDivIndicator (p * q) (n - C.center) := by
+  rw [semiprimeCRTKernel_divisorExpansion]
+  rw [← semiprimeIndicator_product C]
 
 end Erdos687Jacobs.Spine.PAP687
