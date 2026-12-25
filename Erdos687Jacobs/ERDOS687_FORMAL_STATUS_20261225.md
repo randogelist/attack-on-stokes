@@ -297,3 +297,25 @@ The required GRH prime-character estimate and its complete modulus-
 weighted summation have not been proved here. D95/D100 remains WX.
 No Lean source, root import, or worker request changed.
 Lean source delta: +0.
+
+
+## Pre-Lean round 50 — D116
+
+For squarefree l=∏q and offset set A of size r, define
+E_q(A)=Σ_{b mod q}|A∩(b+qZ)|².
+Using D114's CRT-coordinate resonance classification and counting
+frequencies h by the exact set S_h={q:q|h}, we obtain
+  Σ_{h mod l}R_h(A,l)
+    =∏_{q|l}((q-1)E_q(A)+r²).
+The h=0 term is r^(2ω(l)); hence
+  Σ_{1≤h<l}R_h(A,l)
+    =∏_{q|l}((q-1)E_q(A)+r²)-r^(2ω(l)).
+After normalization by l*r^(2ω(l)), the resonant proportion is
+  ∏_{q|l}[((q-1)/q)E_q(A)/r²+1/q]-1/l.
+For q>diam(A), E_q(A)=r and the local factor is (q+r-1)/(qr).
+
+D116 is an exact AX identity. It handles all exact zero modes across
+the Fourier-frequency range. It does not yet incorporate optimal
+Selberg coefficients or D97 Fourier weights, and does not estimate
+nonzero prime-character sums. D95/D100 remains WX.
+Lean source delta: +0. No Lean compilation or kernel check.
