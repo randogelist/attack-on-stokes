@@ -82,6 +82,83 @@ theorem tracePolynomial_root_eq_or_inv (c : K) {x : AlgebraicClosure K}
   · exact Or.inl (sub_eq_zero.mp h)
   · exact Or.inr (sub_eq_zero.mp h)
 
+/-- Second-kind Lucas recurrence in the algebraic closure. -/
+def lucasTraceU : ℕ → AlgebraicClosure K → AlgebraicClosure K
+  | 0, _ => 0
+  | 1, _ => 1
+  | n+2, c => c * lucasTraceU (n+1) c - lucasTraceU n c
+
+@[simp] theorem lucasTraceU_zero (c : AlgebraicClosure K) :
+    lucasTraceU 0 c = 0 := rfl
+
+@[simp] theorem lucasTraceU_one (c : AlgebraicClosure K) :
+    lucasTraceU 1 c = 1 := rfl
+
+theorem lucasTraceU_step (n : ℕ) (c : AlgebraicClosure K) :
+    lucasTraceU (n+2) c =
+      c * lucasTraceU (n+1) c - lucasTraceU n c := rfl
+
+/-- Binet formula for the Lucas recurrence from a reciprocal-root pair. -/
+theorem lucasTraceU_eq_binet (n : ℕ) (c t : AlgebraicClosure K)
+    (ht : t ≠ 0) (htrace : t + t⁻¹ = c)
+    (hdistinct : t ≠ t⁻¹) :
+    lucasTraceU n c =
+      (t^n - (t^n)⁻¹) / (t - t⁻¹) := by
+  have hden : t - t⁻¹ ≠ 0 := sub_ne_zero.mpr hdistinct
+  induction n using Nat.twoStepInduction with
+  | zero =>
+      simp [lucasTraceU]
+  | one =>
+      simp [lucasTraceU, hden]
+  | more n ih₁ ih₂ =>
+      rw [lucasTraceU_step, ih₁, ih₂]
+      have hpow₁ : t^(n+2) = t^n * t^2 := by rw [pow_add]
+      have hpow₂ : (t^(n+2))⁻¹ = (t^n)⁻¹ * (t^2)⁻¹ := by
+        rw [hpow₁]
+        simp
+      have hpow₃ : t^(n+1) = t^n * t := by rw [pow_succ]
+      have hpow₄ : (t^(n+1))⁻¹ = (t^n)⁻¹ * t⁻¹ := by
+        rw [hpow₃]
+        simp
+      rw [hpow₁, hpow₂, hpow₃, hpow₄, ← htrace]
+      field_simp [ht, hden]
+      ring
+
+/-- A Lucas term vanishes exactly when the corresponding doubled power is one. -/
+theorem lucasTraceU_zero_iff_pow_eq_one (n : ℕ) (c t : AlgebraicClosure K)
+    (ht : t ≠ 0) (htrace : t + t⁻¹ = c)
+    (hdistinct : t ≠ t⁻¹) :
+    lucasTraceU n c = 0 ↔ t^(2*n) = 1 := by
+  rw [lucasTraceU_eq_binet n c t ht htrace hdistinct]
+  have hden : t - t⁻¹ ≠ 0 := sub_ne_zero.mpr hdistinct
+  constructor
+  · intro h
+    have hnum : t^n - (t^n)⁻¹ = 0 := (div_eq_zero_iff hden).mp h
+    have heq : t^n = (t^n)⁻¹ := sub_eq_zero.mp hnum
+    have hmul : t^n * t^n = 1 := by
+      calc
+        t^n * t^n = t^n * (t^n)⁻¹ := by rw [heq]
+        _ = 1 := mul_inv_cancel₀ (pow_ne_zero n ht)
+    simpa [two_mul, pow_add] using hmul
+  · intro h
+    have hmul : t^n * t^n = 1 := by
+      have h' : t^(n*2) = 1 := by simpa [Nat.mul_comm] using h
+      simpa [pow_mul] using h'
+    have heq : t^n = (t^n)⁻¹ := by
+      apply mul_left_cancel₀ (pow_ne_zero n ht)
+      calc
+        t^n * t^n = 1 := hmul
+        _ = t^n * (t^n)⁻¹ := by simp [pow_ne_zero n ht]
+    simp [heq]
+
+/-- Multiplicative-order form of the local Lucas zero criterion. -/
+theorem lucasTraceU_zero_iff_order_dvd (n : ℕ) (c t : AlgebraicClosure K)
+    (ht : t ≠ 0) (htrace : t + t⁻¹ = c)
+    (hdistinct : t ≠ t⁻¹) :
+    lucasTraceU n c = 0 ↔ orderOf t ∣ 2*n := by
+  rw [lucasTraceU_zero_iff_pow_eq_one n c t ht htrace hdistinct]
+  exact orderOf_dvd_iff_pow_eq_one
+
 /-- Frobenius over a finite base field sends the trace unit to one
 of the two reciprocal roots. -/
 theorem frobenius_traceUnit_eq_or_inv [Fintype K] (c : K) :
