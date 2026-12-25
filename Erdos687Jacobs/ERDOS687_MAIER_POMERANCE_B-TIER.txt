@@ -5716,3 +5716,74 @@ PRELEAN ROUND 66: D132 EXACT SUBSET EXPANSION OF THE INCOMPLETE RAMANUJAN PREFIX
   Signal !!: exact principal-prefix expansion and explicit obstruction.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 67: D133 PRINCIPAL CHARACTER MEAN AS A REDUCED-RESIDUE PROGRESSION COUNT
+
+  This bypasses the incomplete Ramanujan-prefix absolute bound in
+  D131-D132. Instead of summing its Fourier expansion termwise, return
+  to the exact p-average for each CRT assignment tuple.
+
+  Let l be squarefree, g|l, L=l/g, gcd(g,L)=1. Fix a CRT offset
+  K mod l with gcd(K,l)=g, and a label a mod l. As p ranges uniformly
+  over U_l=(Z/lZ)^×, the reduction p mod L ranges uniformly over U_L,
+  each unit occurring φ(g) times. Write K=gK' with K'∈U_L.
+  Then x(p)=a-pK mod l ranges over the residues x∈[0,l) satisfying
+    x≡a (mod g),
+  with the quotient (a-x)/g running uniformly over U_L.
+
+  Let
+    t=#{0≤x<s:x≡a (mod g)}.
+  Then |t-s/g|<1. The number of these x for which (a-x)/g is a
+  unit mod L is a count of reduced residues in t consecutive
+  integers. By inclusion-exclusion,
+    #{0≤j<t:gcd(b+j,L)=1}
+      =t*φ(L)/L + O(2^ω(L)),
+  uniformly in the starting point b. This follows by expanding
+  1_{gcd(n,L)=1}=Σ_{d|L,d|n}μ(d); each divisor contributes
+  t/d+O(1).
+  Divide by φ(L), and compare t/L with s/l. Therefore
+    | (1/φ(l))Σ_{p∈U_l}1_{x(p)<s} - s/l |
+      <= (2^ω(L)+1)/φ(L)
+      <= 2*2^ω(L)/φ(L)
+      = 2∏_{q|L}2/(q-1).
+  The estimate is uniform in the label a and the prefix s.
+
+  Apply this to each tuple (k_q)_{q|l}∈∏_{q|l}(A mod q), where
+    K mod q = k_q.
+  Put ν_q=|A mod q| and m_q=1_{0∈A mod q}. The number of local
+  choices with q|K is m_q; the number with q∤K is ν_q-m_q.
+  Summing the tuplewise discrepancy bound gives the exact product
+  majorant
+    |PrincipalMean_l(A,a,s)|
+      <= 2∏_{q|l}
+          [m_q + (ν_q-m_q)*2/(q-1)].
+  This is the actual moving-CRT principal projection, not a fixed-set
+  approximation. No averaging over arbitrary labels is assumed.
+
+  LARGE-PRIME TAIL:
+    If q>K and A⊆[1,K], then m_q=0 and ν_q=r, so the local factor
+      2r/(q-1)
+  is <1 whenever q>2r+1. Thus every sufficiently large prime in l
+  contributes a genuine multiplicative saving. The only potentially
+  expanding coordinates are q≤2r and q≤K with q dividing some
+  selected offset.
+
+  D133 is an exact uniform finite bound for the principal projection.
+  It avoids the D132 pointwise subset-expansion loss ∏(1+q).
+  It does not yet include the D112 lcm coefficient α_l(A), the outer
+  average over A, or the sum over l. Those are addressed next.
+
+  CLASSIFICATION:
+    D133: AX exact reduced-residue progression estimate and tuple
+      factorization.
+    Summed D133 with D112 coefficients over A,l: WX until the
+      collision-weighted product is bounded.
+    Nonprincipal GRH error remains a separate WX contribution.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact principal term bounded uniformly in labels and prefix.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
