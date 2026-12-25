@@ -474,3 +474,15 @@ globs = [
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Arithmetic",
 ]
 
+
+# Isolated conditional closure using only the four explicit CX assumptions.
+[[lean_lib]]
+name = "MO428490Conditional"
+roots = ["MO428490Conditional"]
+globs = [
+  "MO428490Conditional",
+  "OMAStatements.S_mo_428490",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_CX",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure",
+]
+
