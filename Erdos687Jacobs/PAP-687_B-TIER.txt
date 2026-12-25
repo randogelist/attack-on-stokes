@@ -9522,3 +9522,98 @@ The lower-block collision exponential estimate would follow
 from R_j(L)≪1/j in D371. This does not yet address the
 separate actual roughness factors q|(r+p h_i) from D360.
 The full HM/PAP-687 endpoint remains the single primitive WX.
+
+
+
+## 307. CORRECTION — Distinct-offset conditioning and the one-edge threshold
+
+D370 must be interpreted using independent sampling with
+replacement and the convention
+  w(a,a)=0.
+For a≠b, retain
+  w(a,b)=Σ_{2j<q≤L,q prime}q^{-1}1_{q|a−b}.
+Then edge variables on a matching are independent.
+
+Let Dist be the event that h_1,…,h_j are pairwise distinct.
+Its probability is
+  P(Dist)=(L)_j/L^j
+          =exp(−O(j²/L)).
+Since L/j²→∞, P(Dist)^{-1}=exp(o(1)).
+For every nonnegative random variable Z,
+  E[Z|Dist]≤E[Z]/P(Dist).
+Thus an unconditional exponential bound for the with-replacement
+model transfers to the distinct-offset model at a factor
+exp(o(1)). The zero-difference case contributes w=0 and is
+not assigned the prime divisors of zero.
+
+There is also a threshold correction in D370-D371.
+The Hölder estimate is
+  E exp(CX)≤(E exp(CχW))^{binom(j,2)/χ}.
+Since χ≈j, it suffices that
+  log E exp(CjW)=O(1),
+equivalently E exp(CjW)≤exp(O(1)).
+The previously stated O(1/j) logarithmic bound is stronger
+than necessary and is withdrawn.
+
+With these corrections, D371's divisor expansion is over
+nonzero differences only, with the triangular law
+  P(h_1−h_2=d, h_1≠h_2)
+    =(L−|d|)/L², 0<|d|<L.
+For each squarefree m>1,
+  P(m|h_1−h_2, h_1≠h_2)
+    ≤1/m+1/L.
+The m=1 term remains exactly one.
+
+A sufficient remainder bound in D371 is therefore
+  R_j(L)=L^{-1}
+    Σ_{2≤m≤L, μ²(m)=1, P^−(m)>2j}a_j(m)
+      =O(1),
+not O(1/j). This is the correct one-edge threshold for an
+exp(O(j)) collision exponential moment.
+
+
+## 308. D373 — Corrected matching reduction, with distinct tuples
+
+Under the corrected convention w(a,a)=0, D370 gives
+  E exp(CX)≤exp(O(j))
+provided the one-edge divisor sum satisfies
+  E exp(CjW)≤exp(O(1)).
+The conditioning cost for pairwise distinct offsets is
+  (L)_j/L^j=exp(−O(j²/L))=1−o(1),
+so the same exp(O(j)) bound holds for the actual ordered
+distinct offset tuples.
+
+This is now the correct precise reduction:
+  lower-block collision exponential moment
+    ← one-edge triangular divisor-product bound
+       E exp(CjW)≤exp(O(1)).
+
+No independence is asserted after conditioning on distinctness;
+the unconditional matching estimate is performed first,
+then transferred by the nonnegative conditioning inequality.
+
+
+## 309. D374 — Current scalar divisor-sum target
+
+For j≈c log P/loglog P and L≈B/P, define
+  a_j(m)=∏_{q|m,q>2j}(exp(Cj/q)−1)
+for squarefree m with all prime factors >2j. The exact
+one-edge expansion and interval remainder reduce the target
+to
+  Σ_{m≤L, μ²(m)=1, P^−(m)>2j}
+      a_j(m) = O(L),
+uniformly in P∈[z,x].
+
+The main Euler-product contribution is already
+  ∏_{q>2j}[1+(exp(Cj/q)−1)/q]=exp(O(1/log j)).
+The finite-interval endpoint contribution is exactly the
+sum in D374 divided by L.
+
+This is a weighted squarefree-number estimate with a
+multiplicative weight whose prime parameter is j/q. It is
+the direct place to adapt D125's averaged exceptional-prime
+product argument. A proof must retain the cutoff m≤L and
+the restriction P^−(m)>2j; extending to the full Euler product
+and taking absolute values loses the needed endpoint saving.
+
+D374 is a sufficient scalar estimate, not yet proved.
