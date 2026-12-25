@@ -2301,3 +2301,100 @@ NINETEENTH CROSS-INFERENCE PASS: MOVING PRIME WINDOWS AS A LOCAL OCCUPANCY REDUC
     D63/D64 are AX; D66 is a candidate receiver for D12/D15.
     D47/D56 remain alternative providers.
     Active WX count remains 6. No active WX closed.
+
+
+EIGHTEENTH CROSS-INFERENCE CORRECTION: CHOOSE A LARGE LOGARITHMIC MODULUS IN THE MOVING WINDOW
+
+  CORRECTION TO D64 SCALE COMPARISON
+    D64 previously said the survivor/root ratio need not diverge for
+    polylogarithmic q. That was too pessimistic. The moving theorem allows
+    q=M^k up to (log X)^A, with threshold uniform before k is selected.
+    Choose fixed A>1 and k=floor(A loglog X/log M) (or the largest k
+    with M^k<=log(X)^A). Then q is of order log(X)^A up to a fixed factor.
+    The ratio of the cited arbitrary-residue survivor lower bound
+      S_I >> H (loglog H)^2/(log H)^2
+    to the moving-root count
+      R_I ~ H/(phi(q) log X)
+    is
+      S_I/R_I >> phi(q) (loglog X)^2/log X.
+    For A>1 this tends to infinity. Thus, conditional on the cited
+    survivor theorem applying to the small-prime prefix and on the
+    FRONTIER_WITNESS moving-prime theorem, every admissible moving cell
+    contains a small-prime survivor outside all selected root-prime
+    residue classes.
+    This is a genuine local result and improves the earlier D64 scale
+    conclusion. It does NOT handle the other primes outside the selected
+    progression class p=1 mod q.
+
+  D67 — ERDOS687_MOVING_ROOT_SURVIVOR_CELL
+    Fix A>1 and M divisible by 4. For large X choose q=M^k with
+      (log X)^A/M < q <= (log X)^A
+    (up to the harmless first-exponent boundary).
+    Let I=(y,y+H] with X<=y and y+H<=2X and
+      H>=X/(log X)^B,
+    where B is fixed. Let S_I be the integers in I surviving arbitrary
+    forbidden residue classes for all primes up to a small-prime cutoff z.
+    Assume the arbitrary-prime survivor theorem gives
+      |S_I| >= c H (loglog H)^2/(log H)^2
+    uniformly for the chosen z and all assignments.
+    FRONTIER_WITNESS gives
+      |R_I| <= C H/(phi(q)log X)
+    selected prime roots r in I with r=1 mod q.
+    Since phi(q) is comparable to q up to a fixed factor for q=M^k
+    (M fixed, k growing; phi(M^k)=M^k*phi(M)/M),
+      |S_I|/|R_I| >> phi(q)(loglog X)^2/log X
+        >> (log X)^(A-1)(loglog X)^2 -> infinity.
+    Each selected root prime r exceeds H for sufficiently large X
+    (since r>X and H<=X after choosing B>0), so its arbitrary
+    residue class modulo r removes at most one integer from I.
+    Therefore the union of all selected root-prime forbidden classes
+    removes at most |R_I| points. At least one member of S_I survives
+    all selected root-prime classes.
+    Classification: AX conditional on two explicit analytic inputs:
+      CX_SURVIVOR_ARBITRARY_PRIME_THEOREM (uniform survivor lower bound);
+      CX_FRONTIER_WITNESS_MOVING_ROOT_SUPPLY (moving root count).
+    The finite capacity/counting step is unconditional. This is not yet
+    a theorem about all primes up to X.
+
+  D68 — ERDOS687_COMPLEMENTARY_PRIME_CLASS_GAP
+    The selected roots in D67 lie in the single progression
+      r=1 mod q.
+    The Erdős cover is allowed to use every prime z< p <= x, including
+    all other reduced residue classes modulo q and primes not in the
+    moving root set. Applying D67 to one progression does not bound
+    those omitted classes. Summing D67 over all phi(q) reduced classes
+    removes the q-sparsity gain and returns the ordinary prime scale
+      H/log X,
+    which exceeds the cited survivor scale
+      H(loglog X)^2/(log X)^2
+    by a factor log X/(loglog X)^2.
+    Therefore the local moving-root survivor cell is not yet a full
+    Erdős 687 survivor. A new transfer is required from arbitrary prime
+    classes to the selected root family, or a separate budget for the
+    complementary classes.
+    No such transfer is present in primeRootEquiv: it decomposes primes
+    into root/depth chains for the map F, but supplies no congruence
+    relation between an arbitrary forbidden class modulo p and a class
+    modulo its root.
+    Classification: AX as a precise limitation audit.
+
+  REVISED MOVING-ARITHMETIC ROUTE
+    1. Use q=M^k with exponent A>1, not a fixed small q.
+    2. Obtain many special moving roots in each cell.
+    3. Use the arbitrary-prime survivor theorem to beat the selected
+       root-family capacity locally.
+    4. Prove a complementary-prime-class budget or a root/depth
+       congruence transfer.
+    Step 4 is the remaining hard bridge; do not claim the full cover
+    obstruction from steps 1-3.
+
+  UPDATED ACTIVE PRIMARY WX
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D67 is a CX-assisted local result, not a replacement for D12.
+    D68 identifies the missing complementary-prime transfer.
+    Active WX count remains 6. No active WX closed.
