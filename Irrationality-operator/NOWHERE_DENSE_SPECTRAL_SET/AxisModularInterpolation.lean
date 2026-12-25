@@ -38,8 +38,12 @@ theorem NDS_axis_scaled_lookup :
 def axisTranslateCode (x : Fin 2048) (i : Fin 24) : ℕ :=
   x.val ^^^ axisCarrierCode 0 i
 
-theorem NDS_axis_translate_bound :
-    ∀ x : Fin 2048, ∀ i : Fin 24, axisTranslateCode x i < 2048 := by decide
+private theorem axisCarrierCode_bound :
+    ∀ i : Fin 24, axisCarrierCode 0 i < 2048 := by decide
+
+theorem NDS_axis_translate_bound (x : Fin 2048) (i : Fin 24) :
+    axisTranslateCode x i < 2048 := by
+  exact Nat.xor_lt_two_pow (n := 11) x.isLt (axisCarrierCode_bound i)
 
 def axisInterpWeight (x : Fin 2048) (i : Fin 24) : ℤ :=
   axisWalshScaled (axisTranslateCode x i)
@@ -50,11 +54,68 @@ def axisInterpBit (x : Fin 2048) (i : Fin 24) (j : Fin 11) : ℤ :=
 theorem NDS_axis_scaled_sum :
     ∀ x : Fin 2048, (∑ i : Fin 24, axisInterpWeight x i) = 3 := by decide
 
-/-- All eleven coordinate-weighted sums are even. This is the
-compressed binary invariant replacing millions of pair checks. -/
-theorem NDS_axis_scaled_bit_even :
-    ∀ x : Fin 2048, ∀ j : Fin 11,
-      (∑ i : Fin 24, axisInterpWeight x i * axisInterpBit x i j) % 2 = 0 := by decide
+/-- A single XOR word records all eleven coordinate parities. -/
+def axisWeightedCode (x : Fin 2048) (i : Fin 24) : ℕ :=
+  if axisInterpWeight x i % 2 = 0 then 0 else axisTranslateCode x i
+
+def axisCodeXor : List ℕ → ℕ
+  | [] => 0
+  | z :: zs => z ^^^ axisCodeXor zs
+
+theorem NDS_axis_scaled_xor :
+    ∀ x : Fin 2048, axisCodeXor (List.ofFn (axisWeightedCode x)) = 0 := by decide
+
+private theorem axisCodeXor_bit (xs : List ℕ) (j : Fin 11) :
+    (binaryWord (d := 11) (axisCodeXor xs) j).val =
+      (xs.map (fun x => (binaryWord (d := 11) x j).val)).sum % 2 := by
+  induction xs with
+  | nil => simp [axisCodeXor,binaryWord]
+  | cons z zs ih =>
+    simp only [axisCodeXor,List.map_cons,List.sum_cons,NDS_binaryWord_xor,ih]
+    omega
+
+private theorem sum_int_mod2_eq {I : Type} (S : Finset I) (f g : I → ℤ)
+    (h : ∀ i ∈ S, f i % 2 = g i % 2) :
+    (∑ i ∈ S, f i) % 2 = (∑ i ∈ S, g i) % 2 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp
+  | @insert a S ha ih =>
+    rw [Finset.sum_insert ha,Finset.sum_insert ha]
+    have h₁ := h a (Finset.mem_insert_self _ _)
+    have h₂ := ih (fun i hi => h i (Finset.mem_insert_of_mem hi))
+    omega
+
+/-- All eleven weighted bit parities follow from one XOR check,
+with no elevenfold re-evaluation of the coefficient lookup. -/
+theorem NDS_axis_scaled_bit_even (x : Fin 2048) (j : Fin 11) :
+    (∑ i : Fin 24, axisInterpWeight x i * axisInterpBit x i j) % 2 = 0 := by
+  have hb := axisCodeXor_bit (List.ofFn (axisWeightedCode x)) j
+  rw [NDS_axis_scaled_xor x] at hb
+  simp only [List.map_ofFn,Function.comp_def,List.sum_ofFn] at hb
+  have hz : (binaryWord (d := 11) 0 j).val = 0 := by simp [binaryWord]
+  rw [hz] at hb
+  let G (i : Fin 24) : ℤ :=
+    ((binaryWord (d := 11) (axisWeightedCode x i) j).val : ℤ)
+  have he : (∑ i : Fin 24, G i) % 2 = 0 := by
+    have hc : (∑ i : Fin 24, G i) =
+        ((∑ i : Fin 24, (binaryWord (d := 11) (axisWeightedCode x i) j).val : ℕ) : ℤ) := by
+      simp [G,Nat.cast_sum]
+    rw [hc]
+    omega
+  have ht (i : Fin 24) :
+      (axisInterpWeight x i * axisInterpBit x i j) % 2 = G i % 2 := by
+    by_cases h : axisInterpWeight x i % 2 = 0
+    · have hg : G i = 0 := by simp [G,axisWeightedCode,h,binaryWord]
+      rw [Int.mul_emod,h,hg]
+      norm_num
+    · have h₁ : axisInterpWeight x i % 2 = 1 := by omega
+      have hg : G i = axisInterpBit x i j := by simp [G,axisWeightedCode,h,axisInterpBit]
+      rw [Int.mul_emod,h₁,hg]
+      simp
+  rw [sum_int_mod2_eq Finset.univ
+    (fun i => axisInterpWeight x i * axisInterpBit x i j) G (fun i _ => ht i)]
+  exact he
 
 private theorem sign_expand (v z : ℕ) :
     axisWordSign v z = 1 - 2 * axisWordDot v z +
@@ -149,6 +210,7 @@ theorem NDS_axis_no_negative_unit (x v : Fin 2048) :
   norm_num at hm
 
 #print axioms NDS_axis_scaled_lookup
+#print axioms NDS_axis_scaled_xor
 #print axioms NDS_axis_scaled_bit_even
 #print axioms NDS_axis_weighted_dot_even
 #print axioms NDS_axis_interpolation_mod32
