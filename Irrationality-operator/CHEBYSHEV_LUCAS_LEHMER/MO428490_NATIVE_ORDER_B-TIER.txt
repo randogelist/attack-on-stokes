@@ -1049,3 +1049,45 @@ Signal remains ! PRECOMPILE ONLY; no serious proof attempt is running.
 Lean line delta is unchanged by this CI inspection.
 
 Remaining WX endpoints: 4
+
+
+35. EXPANDED NATIVE OPERATOR PRECOMPILE — REQUEST #03 (2026-12-25)
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  94beb816c089eefe50a7adcfd254be19688bfa3d
+Newly attached native operators:
+  - Chebyshev C/S initial values, forward/backward recurrence,
+    C_mul_C and C_mul.
+  - LucasLehmer quadratic algebra X, multiplication coordinates,
+    cardinality, ω/ωb reciprocal units, exact powers and order bounds.
+  - FiniteField.Extension Frobenius iterates and extension degree/cardinality.
+  - Legendre Euler criterion, square/nonsquare and character identities.
+  - IntermediateField simple-extension power basis, finrank and minpoly degree.
+
+Exact #check names were matched statically to the pinned source declarations.
+This is not Lean elaboration or a native compile result.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-03
+  Test request file requests/mo428490-native-precompile-e04-20261225-03.json
+  publication acknowledgement f22cf71dcbc5e6d15b85d1bc33af6b12ee967b01
+  source commit 94beb816c089eefe50a7adcfd254be19688bfa3d
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verified. State SUBMITTED; QUEUED/RUNNING/FINISHED,
+native exit and cache receipt UNKNOWN. This remains PRECOMPILE_ONLY (!).
+
+Updated source line count (five Lean files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 82
+  total 889 lines
+Baseline 526 lines; net +363 Lean lines.
+The CI inspection added no Lean proof lines.
+
+Remaining WX endpoints: 4
