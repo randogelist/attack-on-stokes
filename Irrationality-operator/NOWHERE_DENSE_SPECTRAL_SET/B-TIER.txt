@@ -1952,3 +1952,13 @@ integer phase split, cardinal identities, and direct gridCyclotomicPair
 receiver. Submitted to leaner-e-01; verification pending.
 This constructs only a finite switch from supplied spectral fibers.
 B01 all-depth nonperiodic hole-preserving construction remains open.
+
+FIBER SWITCHING R1 diagnostic (09:06 CET)
+R1 compiler exit1, 4008 jobs. Scalar DFT cancellation, full-digit
+product zero and mixed-radix phase factorization each printed only
+propext, Classical.choice, Quot.sound. No full module pass.
+R2 repairs digit recovery by modular remainder and Nat cancellation,
+exposes exact natural modulus cast, uses forward sum_sigma.
+Source b05a459ffe097c017aac313bdb49a057c941d9c6; 273 current Lean lines.
+https://github.com/randogelist/test/actions/runs/51752456171
+R2 pending. No B01 existence assertion.
