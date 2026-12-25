@@ -3156,3 +3156,72 @@ TWENTY-FOURTH CROSS-INFERENCE PASS: SHARP INCIDENCE CONSEQUENCE OF LARGE-PRIME C
     remaining arithmetic obligation is only the initial survivor input.
     No evidence promotion in this pass.
     Remaining WX endpoints: 1.
+
+
+CORRECTION TO D85 AND EXACT THEOREM-1.2 CUTOFF MATCH
+
+  CRITICAL CORRECTION:
+    D84 proves
+      T <= K_+ + sqrt(K_+ * m * (m-1)).
+    Dividing by m gives
+      T/m <= K_+/m + sqrt(K_+)*sqrt((m-1)/m),
+    NOT K_+/m + sqrt(K_+/m).
+    The previous D85 scale conclusion T=o(m) was an algebraic error.
+    Pairwise uniqueness alone does NOT close D82, even when m>>K.
+    Withdraw the tentative D85 closure implication. D82 remains WX.
+
+  EXACT MATCH TO THE OPENAI THEOREM-1.2 SURVIVOR INPUT:
+    The LeftToSolve R2.H1.R1 source states the survivor theorem as:
+      L=log z0,
+      Y0=floor(z0^2/L^2),
+      w=L/(log L)^2,
+      B=L/log w,
+      V0=product_{p<=w}(1-1/p),
+      survivors in [1,Y0] after arbitrary one-class sieving for all
+      primes p<=z0 are >= c*Y0*V0/B^2.
+    Its derived survivors_lower gives a conservative bound
+      m >= c' Y0/(log Y0)^2
+    for all sufficiently large Y0, after using Mertens and weakening
+    the extra loglog factor.
+    It chooses
+      z0=sqrt(y)*log(sqrt(y)),
+      so Y0=floor(y*(log sqrt(y))^2/(log z0)^2).
+    Since log z0=log sqrt(y)+log(log sqrt(y)),
+      y/8 <= Y0 <= y for sufficiently large y.
+    Also z0^2=y*(log sqrt(y))^2>y.
+    Thus the theorem supplies m>=c'' y/(log y)^2 survivors inside
+    [1,y], after sieving every prime p<=z0, with z0^2>y.
+    This exactly matches the cutoff needed for the D84 pair-uniqueness
+    lemma; it is not the earlier weaker cutoff sqrt(y).
+
+  SCALE AFTER MATCHING:
+    At y=x(log x)^2(loglog x)^C,
+      m >= c'' x(loglog x)^C (up to fixed constants),
+      K=pi(x) << x/log x.
+    Therefore m>>K, which closes the singleton-assignment budget.
+    But D84 only gives
+      T <= K + m*sqrt(K),
+    and sqrt(K) grows. It does not show T<m.
+    The gap is a factor of order sqrt(x/log x) in this direct incidence
+    estimate. Thus the exact theorem-1.2 cutoff resolves the hypothesis
+    mismatch but does not close the large-prime union stage.
+
+  RESEARCH CONSEQUENCE:
+    The initial survivor input is now matched precisely to a cutoff
+    z0 with z0^2>y. This validates D83's pairwise intersection bound.
+    To close D82 we need a stronger incidence theorem for this special
+    sifted set than the generic linear-hypergraph C4-free estimate.
+    Possible extra structure to exploit:
+      (i) distribution of differences of survivors, not just pair uniqueness;
+      (ii) higher-order arithmetic constraints from the actual residue
+           sieve construction;
+      (iii) a direct lower-bound sieve for the complement of the union.
+    Do not claim D82 closed from m>>K.
+
+  STATUS:
+    D84: AX exact.
+    D85: corrected; no closure.
+    D86: exact survivor theorem/cutoff matched on paper as an explicit
+         CX input.
+    D82: still WX.
+    Remaining WX endpoints: 1.
