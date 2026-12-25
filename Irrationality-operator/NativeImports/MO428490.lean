@@ -9,6 +9,9 @@ import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.Data.Nat.Fib.Basic
 import Mathlib.NumberTheory.PellMatiyasevic
 import Mathlib.RingTheory.ZMod.Torsion
+import Mathlib.Data.Nat.Factorization.Basic
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.Data.Nat.Prime.Pow
 
 /-!
 # MO-428490 native operator precompile surface
@@ -99,6 +102,22 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.y_mul_dvd
 #check Pell.dvd_of_ysq_dvd
 #check Pell.yn_modEq_two
+
+
+/-! ## Prime-power allocation and exact valuations -/
+#check Nat.factorization_gcd
+#check Nat.factorization_mul
+#check Nat.factorization_pow
+#check Nat.factorization_prime_le_iff_dvd
+#check Nat.prod_factorization_pow_eq_self
+#check padicValNat_dvd_iff_le
+#check padicValNat.mul
+#check padicValNat.prime_pow
+#check padicValNat.div_pow
+#check Nat.Prime.dvd_of_dvd_pow
+#check Nat.minFac_prime
+#check Nat.minFac_dvd
+#check Nat.minFac_le_of_dvd
 
 /-! ## Prime-field roots of unity -/
 #check ZMod.rootsOfUnity_eq_top
