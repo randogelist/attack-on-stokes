@@ -62,8 +62,9 @@ theorem NDS_scalarSlice_continuous {d : ℕ} (E : Set (Fin d → ℝ))
   simp_rw [← he]
   apply continuous_iff_continuousAt.2
   intro t
-  have hlevel : MeasurableSet {x : Fin d → ℝ | x i = t} :=
-    (measurable_pi_apply i) (measurableSet_singleton t)
+  have hlevel : MeasurableSet {x : Fin d → ℝ | x i = t} := by
+    change MeasurableSet ((fun x : Fin d → ℝ => x i) ⁻¹' ({t} : Set ℝ))
+    exact (measurable_pi_apply i) (measurableSet_singleton t)
   have hz : μ {x : Fin d → ℝ | x i = t} = 0 := by
     rw [show μ = volume.restrict E from rfl, Measure.restrict_apply hlevel]
     exact measure_mono_null inter_subset_left (NDS_coordinate_level_null i t)
