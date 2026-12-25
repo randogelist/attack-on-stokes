@@ -40,19 +40,20 @@ theorem d90_exists_avoiding_large_primes
     exact hnone ⟨n, hnS, hAvoid⟩
   exact (not_le_of_gt hlt) (Finset.card_le_card hsub)
 
-/-- Initial-sieve data, separated from the remaining large-prime
-multi-occupancy estimate. The growth field is the already selected
-R1.H1 scale needed by the parent endpoint. -/
+/-- Exact initial small-prime sifted set. Unlike an arbitrary supplied
+survivor family, this set is determined solely by the interval and the
+forbidden classes for primes up to the cutoff. -/
+def d90InitialSurvivors (B z : ℕ → ℕ) (x : ℕ) (a : ℕ → ℕ) : Finset ℕ :=
+  (Finset.Icc 1 (B x)).filter (fun n =>
+    ∀ p ∈ Nat.primesLE (z x), n % p ≠ a p % p)
+
+/-- Initial-sieve parameters. The survivor set is fixed exactly as the
+small-prime sifted interval; it cannot encode avoidance of large primes.
+The growth field is the selected R1.H1 scale. -/
 structure D90InitialSurvivorData where
   bound : ℕ → ℕ
   cutoff : ℕ → ℕ
   cutoff_le : ∀ x, 2 ≤ x → cutoff x ≤ x
-  survivors : ∀ (x : ℕ), 2 ≤ x → (a : ℕ → ℕ) → Finset ℕ
-  survivors_in_range : ∀ (x : ℕ) (hx : 2 ≤ x) (a : ℕ → ℕ) (n : ℕ),
-    n ∈ survivors x hx a → 1 ≤ n ∧ n ≤ bound x
-  avoid_small : ∀ (x : ℕ) (hx : 2 ≤ x) (a : ℕ → ℕ) (n : ℕ),
-    n ∈ survivors x hx a →
-      ∀ p ∈ Nat.primesLE (cutoff x), n % p ≠ a p % p
   growthExponent : ℝ
   growthExponent_nonneg : 0 ≤ growthExponent
   growth : (fun x : ℕ => (bound x : ℝ)) =O[atTop]
@@ -65,8 +66,8 @@ prime classes is strictly smaller than the initial survivor count. -/
 def D90LargePrimeBudget (I : D90InitialSurvivorData) : Prop :=
   ∀ x (hx : 2 ≤ x) (a : ℕ → ℕ),
     (∑ p ∈ d90LargePrimes x (I.cutoff x),
-      (d90ResidueHits (I.survivors x hx a) a p).card) <
-        (I.survivors x hx a).card
+      (d90ResidueHits (d90InitialSurvivors I.bound I.cutoff x a) a p).card) <
+        (d90InitialSurvivors I.bound I.cutoff x a).card
 
 /-- Conditional D95/D100 attempt. This is the one deliberately admitted
 analytic endpoint: prove the aggregate large-prime occupancy estimate
@@ -78,7 +79,7 @@ theorem d95_d100_large_prime_budget
 
 /-- The finite union-bound receiver converts D90's aggregate occupancy
 budget into the exact uniform survivor certificate required by D12. -/
-theorem d12Input_of_d90
+def d12Input_of_d90
     (I : D90InitialSurvivorData) (hD90 : D90LargePrimeBudget I) :
     D12Input := by
   refine
@@ -88,25 +89,26 @@ theorem d12Input_of_d90
       growthExponent_nonneg := I.growthExponent_nonneg
       growth := I.growth }
   intro x hx a
-  let S := I.survivors x hx a
+  let S := d90InitialSurvivors I.bound I.cutoff x a
   let P := d90LargePrimes x (I.cutoff x)
   obtain ⟨n, hnS, hnLarge⟩ :=
     d90_exists_avoiding_large_primes S P a (hD90 x hx a)
-  have hnBounds := I.survivors_in_range x hx a n hnS
+  have hnS' := Finset.mem_filter.mp hnS
+  have hnBounds := Finset.mem_Icc.mp hnS'.1
   refine ⟨n, hnBounds.1, hnBounds.2, ?_⟩
   intro p hp
   rcases Nat.mem_primesLE.mp hp with ⟨hpx, hprime⟩
   by_cases hsmall : p ≤ I.cutoff x
   · have hpSmall : p ∈ Nat.primesLE (I.cutoff x) :=
       Nat.mem_primesLE.mpr ⟨hsmall, hprime⟩
-    exact I.avoid_small x hx a n hnS p hpSmall
+    exact hnS'.2 p hpSmall
   · have hpLarge : p ∈ P :=
       Finset.mem_filter.mpr ⟨hp, Nat.lt_of_not_ge hsmall⟩
     exact hnLarge p hpLarge
 
 /-- The serious D12 proof attempt, conditional only on the explicit
 initial-sieve source data and the single D95/D100 arithmetic endpoint. -/
-theorem d12_conditional_attempt
+def d12_conditional_attempt
     (I : D90InitialSurvivorData) : D12Input :=
   d12Input_of_d90 I (d95_d100_large_prime_budget I)
 
