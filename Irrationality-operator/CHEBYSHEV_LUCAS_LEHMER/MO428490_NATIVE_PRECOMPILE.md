@@ -413,3 +413,61 @@ Baseline 526 lines; net +488 Lean lines.
 Compared with the preceding 955-line snapshot, the Pell bridge adds
 60 lines and namespace cleanup removes one duplicate Pell check line:
 net +59 Lean lines.
+
+
+## Euclidean gcd / coprime cancellation donor expansion — request #09
+
+Expanded NativeImports/MO428490.lean with:
+  Nat.gcd.induction
+  Nat.gcd_rec
+  Nat.gcd_dvd_left
+  Nat.gcd_dvd_right
+  Nat.dvd_gcd
+  Nat.Coprime.coprime_dvd_left
+  Nat.Coprime.coprime_dvd_right
+  Nat.Coprime.dvd_of_dvd_mul_left
+  Nat.Coprime.dvd_of_dvd_mul_right
+  Nat.gcd_sub_self_left
+  Nat.gcd_self_sub_left
+  Pell.xn_add
+
+These are the missing structural donors for completing the c=4 strong
+divisibility theorem. The Euclidean gcd induction reduces the index pair
+(n,m) to (n % m,m). Pell.yn_add and Pell.xn_add express the recurrence
+at that Euclidean decomposition. Pell.y_mul_dvd and Pell.xy_coprime
+supply the coprime multiplier needed to cancel the X-coordinate. The
+Nat.Coprime divisibility lemmas convert that into exact equality of the
+two numerical gcds. This is a proof route, not a closed theorem yet.
+
+Native source inspection confirmed the named gcd/coprime declarations in
+Data/Nat/GCD/Basic and RingTheory/Coprime/Basic, and Pell.xn_add in
+PellMatiyasevic. Nat.gcd.induction is already used by native Mathlib
+code in Dynamics/PeriodicPts/Defs.
+
+Immutable precompile request:
+  mo428490-native-precompile-e04-20261225-09
+  source commit 38ff4ca162b2d16f3488ed3301f16baea9606758
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-09.json
+  publication acknowledgement 360bb925c01165c6fb713e4aee643d8b20f52e2d
+  request read-back SHA 35a26f48c137a252be5eaa0488cdd0339b5f64d5
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no candidate proof file is included.
+
+Updated line accounting (six tracked Lean source files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 164
+  total 1031
+Baseline 526 lines; net +505 Lean lines.
+The #09 donor expansion added 17 lines over the prior 147-line
+NativeImports version (+17 total and +17 delta).
+
+No serious proof attempt is running; classification remains !.
