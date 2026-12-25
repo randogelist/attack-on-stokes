@@ -10630,3 +10630,38 @@ short-interval distribution at the frozen length.
 
 This is a candidate route to the single PAP-687 WX, not
 a proof. D402-D404 are exact classification identities.
+
+
+
+## 344. CORRECTION — D402-D405 withdrawn as a global CRT prime-factor classification
+
+The D402-D405 argument incorrectly applied the bound B<z^3
+to the absolute values of globally translated coordinates
+m=n−R. The frozen original variable satisfies 1≤n≤B, but
+the CRT representative R modulo P(x) can be enormous, so
+|n−R| is not bounded by B.
+
+Only differences are controlled:
+  |(n_1−R)−(n_2−R)|=|n_1−n_2|≤B−1.
+Therefore D330 remains valid for prime divisors of nonzero
+differences, but it does not bound the number of large prime
+factors of an individual translated coordinate.
+
+Consequences:
+- D402's assertion Ω(|m|)≤2 is withdrawn.
+- D403's identification of the Ω=2 class with products pq
+  is withdrawn.
+- D404's classification of the Ω=0 class is withdrawn.
+- D405's semiprime-versus-prime density comparison is
+  withdrawn as a consequence of those classifications.
+
+The factorial incidence identities D398 and D399 remain
+valid: they concern divisibility p|m and exact quotient
+intervals, and do not require |m|≤B. D400's least-prime
+factor partition is also formally valid for each nonzero
+translated m, but no bound on its factor count follows
+from B.
+
+No conclusion about PAP-687 is inferred from D402-D405.
+The canonical spine remains D393/D396 plus the HM route,
+with uniformity in the global CRT translation R retained.
