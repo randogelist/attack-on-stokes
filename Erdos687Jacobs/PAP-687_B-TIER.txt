@@ -10860,3 +10860,140 @@ promising quantitative route remains the uniform translated
 rough mean estimate or the D145 high-moment estimate.
 
 The active primitive WX remains one: PAP-687.
+
+
+
+## 352. D413 — Exact average over all global CRT translations
+
+Let M=P(x)=∏_{p≤x}p and let R range uniformly over
+Z/MZ. For n∈[1,B], define
+  S_n(R)=∏_{q≤z}1_{q∤(n−R)},
+  W_n(R)=Σ_{z<p≤x}1_{p|(n−R)},
+  Y_n(R)=S_n(R)(W_n(R)−H),
+where H=Σ_{z<p≤x}1/p.
+
+Then
+  N_R=Σ_{n≤B}S_n(R),
+  F_R=Σ_{n≤B}S_n(R)W_n(R),
+  F_R−H N_R=Σ_{n≤B}Y_n(R).
+
+CRT makes the coordinates R mod p independent as R ranges
+uniformly modulo M. For every fixed n,
+  E_R S_n(R)=V(z):=∏_{q≤z}(1−1/q),
+and, for every p>z,
+  E_R[S_n(R)1_{p|(n−R)}]=V(z)/p.
+Therefore
+  E_R Y_n(R)=0,
+  E_R N_R=B V(z),
+  E_R F_R=B V(z)H,
+  E_R(F_R−H N_R)=0.
+
+These are exact finite identities over the complete CRT
+period, with no asymptotics and no assumptions on R.
+
+
+## 353. D414 — Exact covariance kernel over CRT translations
+
+For n,m∈[1,B], put
+  L_z(n,m)=∏_{q≤z}(1−ν_q(n,m)/q),
+where ν_q(n,m)=1 if n≡m (mod q), and 2 otherwise.
+For n=m this is V(z).
+
+For p>z define
+  C_p(n,m)=1_{p|(n−m)}/p−1/p².
+
+Because distinct prime CRT coordinates are independent and
+the centered p-coordinate has mean zero, cross-prime terms
+vanish. Direct expansion gives the exact covariance identity
+  E_R[Y_n(R)Y_m(R)]
+    = L_z(n,m) Σ_{z<p≤x} C_p(n,m).
+
+Consequently
+  Var_R(F_R−H N_R)
+   =Σ_{1≤n,m≤B}
+       L_z(n,m)
+       Σ_{z<p≤x}
+          (1_{p|(n−m)}/p−1/p²).
+
+For n=m, the inner sum is H−Σ_{p>z}p^{-2}.
+For n≠m, only primes dividing n−m contribute positively;
+the negative baseline is H−Σp^{-2}.
+
+This formula is exact. The product L_z(n,m) is the
+two-point small-prime roughness density, and the large-prime
+factor is the centered divisibility covariance.
+
+
+## 354. D415 — Pair-difference reduction of the CRT variance
+
+Group the off-diagonal terms in D414 by d=n−m. There are
+B−|d| pairs with difference d. Thus
+  Var_R(F_R−H N_R)
+   = B V(z)(H−Σ_{p>z}p^{-2})
+     +2 Σ_{1≤d<B}(B−d)L_z(d)
+          [Σ_{z<p≤x,p|d}1/p−H_2],
+where
+  L_z(d)=∏_{q≤z}
+       (1−1/q) if q|d,
+       (1−2/q) if q∤d,
+and
+  H_2=Σ_{z<p≤x}1/p².
+
+This is an exact one-dimensional weighted divisor-correlation
+formula. It connects PAP's global-translation variance to
+the project's singular-series/averaged divisor-product tools.
+
+Caution: L_z(d) can be zero when q=2 and q∤d, as expected
+for two integers that cannot both avoid one forbidden class
+modulo 2 when the two forbidden classes are distinct; here
+the original one-forbidden-class shift means the two values
+n,m each avoid the same residue, so for q=2 distinct residues
+are impossible. The local factor is exactly 1−ν_q/q.
+
+The variance is nonnegative by construction, although the
+displayed off-diagonal bracket can have either sign. No
+termwise positivity is claimed.
+
+
+## 355. D416 — What the translation variance can establish
+
+D414-D415 provide an exact average over all adversarial
+assignments R modulo P(x). If the weighted divisor-correlation
+sum in D415 can be bounded by
+  Var_R(F_R−H N_R) ≪ B V(z) · polylog(x),
+then Chebyshev gives a density estimate for translations
+where the centered occupancy exceeds a chosen threshold.
+
+However PAP-687 requires every R, not almost every R.
+A variance estimate alone cannot establish the uniform
+strict inequality. It can:
+- test the expected scale of the discrepancy;
+- identify exceptional translations;
+- provide input to a high-moment-in-R argument;
+- detect whether a proposed uniform bound is contradicted
+  by a large-variance family.
+
+The exact D415 kernel is therefore a useful diagnostic and
+possible input to a higher-moment proof, but is not a
+replacement for the uniform endpoint.
+
+A further useful distinction: the random variable here is
+the global CRT translation R, not a random residue assignment
+chosen independently for each prime after conditioning on S.
+CRT makes the prime coordinates independent before the
+roughness conditioning; the product L_z(d) records the
+resulting dependence between different integers.
+
+
+## 356. Canonical spine update — global-translation variance branch
+
+Add a diagnostic branch parallel to the deterministic HM route:
+  D393 global CRT translation
+    → D413 exact mean over R
+    → D414 exact covariance kernel
+    → D415 weighted difference correlation
+    → D416 variance/high-moment diagnostics.
+
+This branch is mathematically exact and may supply useful
+average-case estimates. It does not close the uniform PAP
+inequality, and the active primitive WX remains one.
