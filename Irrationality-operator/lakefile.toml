@@ -416,6 +416,14 @@ globs = [
 ]
 
 
+
+# Vendored exact public MathOverflow statement; its original main proof
+# remains explicitly admitted by the upstream sorry for work-check purposes.
+[[lean_lib]]
+name = "OMAStatements"
+roots = ["OMAStatements.S_mo_428490"]
+globs = ["OMAStatements.S_mo_428490"]
+
 # MO-428490 prelean work-check. This compiles the prepared proof layers
 # and native donor surface as one opt-in target; it is not the final theorem.
 [[lean_lib]]
