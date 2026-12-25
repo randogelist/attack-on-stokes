@@ -3799,3 +3799,40 @@ PRELEAN ROUND 35: FIX CI CACHE FOUNDATION AND RESUBMIT COMPATIBLE PRECOMPILE
     D95/D100 discrepancy transfer remains WX.
     D82/D90 remains the sole active arithmetic WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 36: CI STATIC RECOVERY AUDIT
+
+  CURRENT WORKFLOW:
+    Re-read randogelist/test/.github/workflows/unified-leaner.yml,
+    ci/plan_requests.py and ci/build_package.py.
+    Five-field immutable request push is the scheduler trigger.
+    Planner validates repository, full commit, package, Lake target
+    and worker label.
+    Native build job is assigned leaner-e-01 and invokes pinned Lake
+    build on the E worker after exact-source, package, toolchain,
+    manifest, dependency and Mathlib foundation checks.
+
+  HARNESS:
+    Corrected Batch A package now declares dependency name mathlib at
+    exact Erdos revision db584cd6d46c92f209a44c0f1c829460d327499d.
+    Full transitive Erdos lake-manifest graph copied; Lean 4.33.0.
+    Target +Erdos687SquareSieveCache:leanArts accepted by controller
+    target grammar.
+
+  RESULT:
+    No further scheduler/controller fix indicated by static inspection.
+    Earlier harness cache-key mismatch fixed.
+    Both immutable requests have publication acknowledgement only.
+    No polling; QUEUED/RUNNING/FINISHED remain UNKNOWN.
+    No inference of stuck worker from missing observation.
+
+  SIGNALS:
+    ! precompile-only request submitted (corrected request).
+    !! no serious D12/D90 attempt running.
+
+  DELTA:
+    Lean source lines +0.
+    CI code lines +0.
+    Register/spine documentation only.
+    Remaining WX endpoints: 1.
