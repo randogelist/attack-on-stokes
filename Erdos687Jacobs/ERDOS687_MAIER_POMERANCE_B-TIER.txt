@@ -2597,3 +2597,44 @@ LEAN SPINE BUILD — D16 SOURCE AND D12 CONDITIONAL CLOSURE
     The local occupancy-to-finite-certificate derivation remains open.
     A-Tierability is not ready.
     Remaining WX endpoints: 1.
+
+
+FINAL SPINE READBACK / CURRENT SOURCE HEAD
+  Latest source branch head observed before this register write:
+    6e0949f14980fc31e4c956323dbb3afbd30d88ca
+  Canonical spine:
+    Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md
+  Package README now identifies D12 conditional closure as primary target.
+  New source modules:
+    Erdos687Jacobs/Erdos687Jacobs/Spine/OccupancyRecurrence.lean
+    Erdos687Jacobs/Erdos687Jacobs/Spine/ConditionalClosure.lean
+  Package aggregator:
+    Erdos687Jacobs/Erdos687Jacobs.lean
+  Public conditional theorem:
+    Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE
+
+  STATIC READBACK:
+    All three source files and package imports were fetched after publication.
+    The D16 identity is structurally checked by inspection only.
+    The D12 closure is structurally checked by inspection only.
+    No Lean/Lake/kernel execution was performed locally.
+    No authorized native compiler request was submitted: the pinned
+    provider runtime is still specified as unimplemented/unverified and
+    the current admission register says no new compilation request.
+    Therefore compilation status for the new source is UNKNOWN.
+
+  NEXT AUTHORIZED STEP:
+    Obtain an explicit current native E compilation assignment/route for
+    package Erdos687Jacobs, target +Erdos687Jacobs:leanArts, worker
+    leaner-e-01. Do not substitute GitHub-hosted Lean, local Lean, or
+    the prior historical PASS. Once a matching native result exists,
+    inspect diagnostics and correct the source. Do not signal
+    conditional-formal-closure until kernel-checked exact theorem and
+    explicit D12 assumption are confirmed by the finished assigned worker.
+
+  MATHEMATICAL STATUS:
+    D16: source-formalized, native verification UNKNOWN.
+    D12 finite-witness wrapper: source-prepared, native verification UNKNOWN.
+    D12 local occupancy -> finite survivor certificate: WX.
+    Remaining WX endpoints: 1.
+    A-Tierability not ready.
