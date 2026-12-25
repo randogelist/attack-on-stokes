@@ -195,3 +195,31 @@ conditionally; multi-occupancy remains WX.
 
 No Lean source module was added in this pre-Lean pass. No local execution,
 CI submission, or evidence promotion occurred.
+
+
+## 12. D84/D87 pre-Lean extension
+
+The D84 implementation plan now uses only pinned Mathlib finite-set APIs:
+- Finset.card_biUnion
+- Finset.card_disjiUnion
+- Finset.card_powersetCard
+
+The preferred construction is pairwise-disjoint union of the 2-element subsets of each hit fiber, embedded into S.powersetCard 2. See ERDOS687_D84_PRELEAN.md.
+
+D87 adds an exact global difference-variance identity:
+  sum_p V_p
+    = |P|m + 2 sum_{d<y} r_S(d) omega_P(d)
+      - m^2 sum_{p in P}1/p.
+Since u^2>y, omega_P(d)<=1. Thus
+  sum_p V_p <= |P|m + m(m-1) - m^2 sum_p 1/p
+  = (1-log 2+o(1))m^2
+in the matched cutoff range.
+
+This is AX on paper. Applying Cauchy over primes still gives only
+O(m sqrt(|P|)) for the sum of adversarial maximal-fiber discrepancies,
+so it does not close D82. The next target must retain more information
+about the difference multiplicities r_S(d), or directly majorize the
+uncovered set.
+
+No Lean source or CI work was added in this pre-Lean pass.
+D82 remains the single active arithmetic WX.
