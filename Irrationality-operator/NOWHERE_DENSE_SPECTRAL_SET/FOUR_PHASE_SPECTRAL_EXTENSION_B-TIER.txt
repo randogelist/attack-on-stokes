@@ -176,3 +176,31 @@ Full slice existence is OPEN. Pursue the slice frame construction,
 not the already excluded triple-translate candidate.
 
 Delta Lean lines: +0 for this paper round.
+
+7. The slice Gram modular contradiction (eliminates the remaining 48)
+The small-slice receiver of section 6 also admits a new exact
+obstruction. Let X=C_ab be any nonempty slice and x in X.
+Use the row Gram identity from section 6 and the cross orthogonality:
+  A A^T A=48 A, A A^T B=0.
+Put c_y=W_U(x+y)/8 for y in X; these are integers by the
+native Walsh divisibility. For every u in U,
+   sum_(y in X) c_y (-1)^(u dot(x+y))=48/8=6,
+and for every v in V the same sum is zero.
+U contains zero (or dephase it first), so sum c_y=6.
+Reducing the first identity modulo 4 forces
+ XOR_(y with c_y odd)(x+y)=0,
+because U spans the ambient group. Then EVERY Walsh frequency
+has the weighted sum congruent 6=2 mod4, in contradiction to
+the zero for v in V. This is the same modular operator used
+at the seed level, now applied to the slice projector.
+Therefore no nonempty slice exists for ANY 96-site solution of
+the paired-translate 2+2 architecture. All 48 remaining
+candidate frequency configurations from trial 105 are eliminated
+on paper, independently of the heuristic clique search.
+The construction must use at least three genuinely distinct
+translation classes of 24-spectra (pattern 2+1+1 or 1+1+1+1)
+or abandon the translated-frequency family / full-refinement form.
+This does NOT eliminate the general four-phase architecture;
+the modular receiver still allows 96. Next screen must enforce
+this stronger diversity constraint before any carrier search.
+Delta Lean lines: +0. No native PASS or full-closure claim.
