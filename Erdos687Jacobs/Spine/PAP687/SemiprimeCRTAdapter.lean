@@ -1,0 +1,84 @@
+import Spine.PAP687.PrimePairRamanujanGram
+
+/-!
+PAP-687 prelean: semiprime CRT center and exact divisor
+expansion of the off-diagonal Ramanujan packet.
+
+The integer CRT lift is explicit data together with its two
+local residue conditions. This avoids silently choosing a
+representative of a CRT class.
+-/
+
+noncomputable section
+
+namespace Erdos687Jacobs.Spine.PAP687
+
+/-- Integer divisibility indicator, viewed in ℝ. -/
+def intDivIndicator (m : ℕ) (t : ℤ) : ℝ :=
+  if (m : ℤ) ∣ t then 1 else 0
+
+/-- Prime Ramanujan packet as p times the divisibility indicator minus one. -/
+theorem primeRamanujanPacket_eq_indicator
+    (p : ℕ) (t : ℤ) :
+    primeRamanujanPacket p t =
+      (p : ℝ) * intDivIndicator p t - 1 := by
+  unfold primeRamanujanPacket intDivIndicator
+  by_cases h : (p : ℤ) ∣ t <;> simp [h] <;> ring
+
+/-- Explicit CRT data for a pair of distinct prime moduli. -/
+structure SemiprimeCRTData (p q : ℕ) where
+  p_prime : Nat.Prime p
+  q_prime : Nat.Prime q
+  distinct : p ≠ q
+  center : ℤ
+  residueP : ZMod p
+  residueQ : ZMod q
+  center_mod_p : (center : ZMod p) = residueP
+  center_mod_q : (center : ZMod q) = residueQ
+
+/-- Off-diagonal semiprime Ramanujan packet at the CRT center. -/
+def semiprimeCRTKernel
+    {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) : ℝ :=
+  semiprimeCRTProduct p q C.center C.center n
+
+/-- Exact D181 four-term expansion, retaining the two local
+divisibility indicators. -/
+theorem semiprimeCRTKernel_divisorExpansion
+    {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) :
+    semiprimeCRTKernel C n =
+      1
+        - (p : ℝ) * intDivIndicator p (n - C.center)
+        - (q : ℝ) * intDivIndicator q (n - C.center)
+        + (p : ℝ) * (q : ℝ) *
+            intDivIndicator p (n - C.center) *
+            intDivIndicator q (n - C.center) := by
+  unfold semiprimeCRTKernel semiprimeCRTProduct
+  rw [primeRamanujanPacket_eq_indicator,
+    primeRamanujanPacket_eq_indicator]
+  unfold intDivIndicator
+  by_cases hp : (p : ℤ) ∣ n - C.center <;>
+    by_cases hq : (q : ℤ) ∣ n - C.center <;>
+      simp [hp, hq] <;> ring
+
+/-- The off-diagonal Gram can be written as the four finite
+occupancy terms from the semiprime divisor expansion. -/
+theorem semiprimeCRTGram_divisorExpansion
+    {p q : ℕ} (C : SemiprimeCRTData p q)
+    (S : Finset ℤ) :
+    (∑ n ∈ S, semiprimeCRTKernel C n) =
+      (S.card : ℝ)
+        - (p : ℝ) *
+            (∑ n ∈ S, intDivIndicator p (n - C.center))
+        - (q : ℝ) *
+            (∑ n ∈ S, intDivIndicator q (n - C.center))
+        + (p : ℝ) * (q : ℝ) *
+            (∑ n ∈ S,
+              intDivIndicator p (n - C.center) *
+              intDivIndicator q (n - C.center)) := by
+  classical
+  unfold semiprimeCRTKernel
+  simp_rw [semiprimeCRTKernel_divisorExpansion]
+  simp [Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+
+end Erdos687Jacobs.Spine.PAP687
