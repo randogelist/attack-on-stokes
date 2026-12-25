@@ -285,3 +285,51 @@ the strong-divisibility separation does not apply. This branch requires
 a separate square-factor/valuation analysis.
 Status: on-paper classical Lucas-sequence identity and residue checks;
 no new Lean declaration or native CI evidence yet.
+
+
+12. NATIVE POLYNOMIAL CHEBYSHEV DONOR INDEX (2026-12-25)
+Inspected:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/RingTheory/Polynomial/Chebyshev.lean
+Exact source blob:
+  3fbf87b5ac1d43fc3c1ca77f594cddc77fe5379f
+Actual theorem declarations and types (R is a commutative ring):
+  Polynomial.Chebyshev.T_add_two :
+    T R (n+2) = 2*X*T R (n+1)-T R n
+  Polynomial.Chebyshev.U_add_two :
+    U R (n+2) = 2*X*U R (n+1)-U R n
+  Polynomial.Chebyshev.C_add_two :
+    C R (n+2) = X*C R (n+1)-C R n
+  Polynomial.Chebyshev.T_mul_T (m k : ℤ) :
+    2*T R m*T R k = T R (m+k)+T R (m-k)
+  Polynomial.Chebyshev.C_mul_C (m k : ℤ) :
+    C R m*C R k = C R (m+k)+C R (m-k)
+  Polynomial.Chebyshev.T_mul (m n : ℤ) :
+    T R (m*n) = (T R m).comp (T R n)
+  Polynomial.Chebyshev.C_mul (m n : ℤ) :
+    C R (m*n) = (C R m).comp (C R n)
+The C family has exactly the recurrence of this project's V:
+  C 0 = 2, C 1 = X, C (n+2)=X*C(n+1)-C(n).
+Thus the project's V-composition theorem is a direct evaluation corollary
+of Polynomial.Chebyshev.C_mul, once the identification
+V n x = (C ℤ n).eval x is proved. This is a simpler native route than a
+separate induction for trace_composition. The C_mul_C product identity is
+also a native donor for the trace-add identity. The trace-difference/Lucas-U
+factorization still requires its own second-kind relation or recurrence
+argument. No theorem axiom transcript or native worker run was performed.
+
+13. FRESH UPSTREAM RECHECK AND COMPUTATION (2026-12-25)
+Exact public statement blob remains:
+  ed9657c3b2c95093a42514768a005bccc3b331f1
+Current main reduction blob:
+  ab15d49ef6ad57d1dc4d74c99062c7a75bb456c5
+Current small-exponent proof blob:
+  09b72340595736cb78b9d6634f4b5dcc29b1947f
+Both large-exponent reduction PRs remain open/unmerged:
+  #322268 head a096c3f869bfc688f35f66a4cdefcd5960ebadc7
+  #323056 head 178036d81b01068820b7657080c834661b1afb14
+No additional open solution PR appeared in the latest search.
+A fresh exact-modular recurrence screen was run for all four bases and
+all 195 odd primes p≤1200. No passing case with a detected factor ≤100000
+was found. This is a bounded screen only, not a primality proof and not a
+proof that every tested N is prime.
+No native Leaner CI or transitive axiom audit was performed.
