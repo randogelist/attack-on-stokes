@@ -60,3 +60,54 @@ audit #print axioms main; only standard three allowed.
 Status: paper route rigorous; Lean S10a not yet native checked;
 pointwise iterated convolution and reflection/sign transfer need Lean.
 R15 concurrently repairs existing smooth-scalar subring B2bB.
+
+
+UPDATE — native R1 receiver, 25 Dec:
+https://github.com/randogelist/test/actions/runs/51836310765/job/160256601562
+S07a_ProbabilityIntegralBound built with three clean standard-axiom audits.
+S07b_ProbabilityMollifier has one elaboration error at negation continuity.
+The proposed repair (not yet verified) is in commit
+4dc907443ed9ce166597f37756ad41a71ae0d921. Do not retry the old source pin.
+
+NEXT EXACT LEAN RECEIVERS:
+A. For compact V inside Ω, take δ>0 via
+   IsCompact.exists_cthickening_subset_open and K=Metric.cthickening δ V.
+   IsCompact.cthickening and mem_cthickening_of_dist_le give compactness
+   and V's buffer. For x∈V, rOut_n<δ, support of z↦ρ_n(x-z)
+   lies in closedBall x rOut_n by support_normed_eq and dist_eq_norm;
+   closure_minimal gives the topological support inclusion in K.
+   Mathlib 4.33: Mathlib/Topology/MetricSpace/Thickening.lean and
+   Mathlib/Analysis/Calculus/BumpFunction/Normed.lean.
+
+B. For tsupport ψ ⊆ K, prove pointwise
+      (K.indicator F z) * ψ z = F z * ψ z.
+   Outside K, ψ z=0. Propagate support through the ordered fold using
+   tsupport_fderiv_apply_subset (FDeriv/Const.lean).
+   Then use integral_congr_ae in the ORIGINAL weak test identity.
+   Do not assume indicator truncations have global weak derivatives.
+
+C. Prove single-generator convolution and reflection identities,
+   propagating smoothness and support separately.
+   hasFDerivAt_convolution_right, convolution_precompR_apply,
+   ContDiff.fderiv_right and linearity in the direction.
+   For an arbitrary list is, the reflection coefficient is
+      (-1)^((is.map α).sum).
+   Specialize to List.finRange d via List.sum_ofFn. The signs cancel.
+   Avoid B2bC/D and all mixed-partial commutation.
+
+D. S07b proves convergence of a raw probability integral, so complete
+   the actual convolution equality. Use
+   integral_withDensity_eq_integral_toReal_smul
+   (MeasureTheory/Integral/Bochner/ContinuousLinearMap.lean), bump
+   nonnegativity, integral_sub, integral_normed and the measure-preserving
+   involution t↦x-t. Local integrability and compact bounded kernel give
+   fiber integrability. This doesn't require an even kernel.
+   For arbitrary MemLp g, use its measurable a.e.-equal representative
+   only in this estimate, not in the original weak premise. Pull back
+   the a.e. equality under t↦x-t; integral_congr_ae gives pointwise
+   equality of convolutions, and eLpNorm_congr_ae transfers the limit.
+   Thus the finite-p probability estimate works also for p=1.
+
+E. Discharge LocalCompactApproximation, then use S10a diagonal.
+   Validate unchanged OMA.S_mo_152672.mainStatement with exact root
+   declaration and three-axiom audit. Do not report A-Tier before it.
