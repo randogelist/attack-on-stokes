@@ -6,6 +6,9 @@ nonzero Fourier coefficient at a pure old high-axis difference.
 Thus NO spectrum of this carrier contains a full old residue coset.
 No persistent-hole infinite sequence is asserted. -/
 set_option autoImplicit false
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+set_option linter.constructorNameAsVariable false
 noncomputable section
 
 namespace NowhereDenseSpectralNative
@@ -62,7 +65,7 @@ theorem NDS_unequal_digit_factor (ξ : X 11) (F : Fin 2 → ℂ) :
         (∑ t : SwitchDigit 10 2, exponentialCharacter
           (fun i => ξ i.succ) (fun i => (t i).val)) := by
   have hCons (e : Fin 2) (t : SwitchDigit 10 2) :
-      exponentialCharacter ξ (fun i => (Fin.cons e t i).val) =
+      exponentialCharacter ξ (fun i => ((Fin.cons e t : SwitchDigit 11 2) i).val) =
         Complex.exp (2*Real.pi*Complex.I * (ξ 0 * e.val : ℝ)) *
           exponentialCharacter (fun i => ξ i.succ) (fun i => (t i).val) := by
     unfold exponentialCharacter
@@ -103,7 +106,7 @@ theorem NDS_unequal_axis_phase (u v : SwitchDigit 11 2) (l l' : GridIndex 11)
     norm_num
   · rw [hu,hv]
     simp only [Fin.val_zero,Fin.val_one,Nat.cast_zero,Nat.cast_one,sub_zero,
-      Fin.one_ne_zero,if_false]
+      (show (1 : Fin 2) ≠ 0 from by decide),if_false]
     rw [show 2*(Real.pi : ℂ)*Complex.I*((1:ℝ)/2 : ℝ) =
       (Real.pi : ℂ)*Complex.I by push_cast; ring,Complex.exp_pi_mul_I]
   · rw [hu,hv]; simp
@@ -149,18 +152,22 @@ theorem NDS_unequal_lift_gridPair :
     change 2*p.2 i+(p.1 i).val < 4
     omega
   · intro a ha i
+    change a ∈ ((Finset.univ : Finset (SwitchDigit 11 2)).sigma (fun u => unequalSpectrum (u 0))).image (switchFreqCode 2) at ha
     obtain ⟨p,hp,rfl⟩ := Finset.mem_image.mp ha
     have hh := NDS_unequal_spectrum_bounds (p.1 0) p.2 (Finset.mem_sigma.mp hp).2 i
     have hd := (p.1 i).isLt
     change 2*(p.1 i).val+p.2 i < 4
     omega
   · intro x hx y hy hne
+    change x ∈ ((Finset.univ : Finset (SwitchDigit 11 2)).sigma (fun u => unequalSpectrum (u 0))).image (switchFreqCode 2) at hx
+    change y ∈ ((Finset.univ : Finset (SwitchDigit 11 2)).sigma (fun u => unequalSpectrum (u 0))).image (switchFreqCode 2) at hy
     obtain ⟨p,hp,rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨p',hp',rfl⟩ := Finset.mem_image.mp hy
     rcases p with ⟨u,l⟩
     rcases p' with ⟨v,l'⟩
     have hl : l ∈ unequalSpectrum (u 0) := (Finset.mem_sigma.mp hp).2
     have hl' : l' ∈ unequalSpectrum (v 0) := (Finset.mem_sigma.mp hp').2
+    change (∑ a ∈ unequalLiftCarrier, exponentialCharacter (fun i => ((switchFreqCode 2 ⟨u,l⟩ i : ℝ)-(switchFreqCode 2 ⟨v,l'⟩ i : ℝ))/4) (fun i => (a i : ℝ))) = 0
     rw [NDS_unequal_lift_fourier_factor u v l l']
     by_cases hbit : l 0 = l' 0
     · rw [NDS_unequal_axis_phase u v l l' hbit]
@@ -230,6 +237,7 @@ theorem NDS_unequal_no_old_pair (L : Finset (GridIndex 11))
     change 2*(u 0).val+l 0 = 2*(v 0).val+l 0 at hh
     exact h0 (Fin.ext (by omega))
   have hz := hL.2.2.2.2.2 _ hu _ hv hne
+  norm_num at hz
   rw [NDS_unequal_old_axis_nonzero u v l h0 htail] at hz
   norm_num at hz
 
