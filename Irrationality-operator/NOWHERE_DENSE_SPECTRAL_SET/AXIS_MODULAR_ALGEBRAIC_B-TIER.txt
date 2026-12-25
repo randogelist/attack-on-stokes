@@ -1,0 +1,71 @@
+AXIS MODULAR INTERPOLATION — ALGEBRAIC SUCCESSOR (B-Tier)
+2026-12-25. Native PASS pending; no new CI admission.
+
+Seed A = axisCarrierCode 0, U = axisSpectrumCode 0.
+chi_v(z)=(-1)^{v dot z}, W(z)=sum_{u in U} chi_u(z).
+The raw endpoint remains:
+  for all x,v, sum_{a in A} W(x XOR a) chi_v(x XOR a) = 24 mod 32.
+This rules out -24 but is not a construction of the open carrier B01.
+
+1. Doubly-even column code (no scaled Walsh table)
+For coordinate j let b_j be the binary column (u_j)_{u in U}.
+Every column has Hamming weight divisible by four; every two
+columns have even overlap (including the diagonal). These are
+11 and 121 exact small donor checks. For any partial set of
+coordinates S and any word x, the XOR of its selected columns
+has weight divisible by four. Indeed the identity w(p XOR q)
+= w(p)+w(q)-2<p,q> proves induction: all new columns are
+orthogonal modulo two to each preceding XOR. Hence the number
+of u with chi_u(z)=-1 is a multiple of four. Since |U|=24,
+W(z) is a multiple of eight for EVERY binary word. No cubic
+expansion or lookup is needed.
+
+2. Exact adjoint row identity
+A and U have an orthogonal sign matrix. Certify the 24 small
+24-bit row masks against the raw signs once (576 sign checks),
+then check their 576 inner products. Let z_a=x XOR a.
+For each u in U, character multiplication and orthogonality give
+  sum_{a in A} W(z_a) chi_u(z_a)
+    = sum_{w in U} chi_w(x) chi_u(x) sum_{a in A} chi_w(a) chi_u(a)
+    = 24.
+In particular u=0 gives sum W(z_a)=24. Let c_a=W(z_a)/8.
+Then sum c_a=3 and sum c_a chi_u(z_a)=3 for every u in U.
+
+3. Invertible 11-row donor basis
+Use the frequencies
+  1,2,5,8,17,33,65,129,256,512,1112
+at indices 1,2,3,4,5,6,7,8,9,10,12 of U. Let B be their
+binary matrix (rows indexed by the displayed order). B²=I
+modulo two, verified by 121 products of length eleven.
+For each basis u, chi_u(z)=1-2(u dot z) modulo 4. Thus
+  sum c_a (u dot z_a) = 0 modulo 2.
+Let T_j=sum c_a (z_a)_j. Then B T=0 modulo 2, hence T=0.
+For all v, v dot T=0 modulo 2 and
+  sum c_a chi_v(z_a)=3 modulo 4.
+Multiply by eight to obtain the exact raw endpoint.
+
+4. Lean and arithmetic preflight
+AxisModularAlgebraic.lean is a separate sibling with no import
+of AxisModularInterpolation. It uses standard tactics, symbolic
+finite-sum lemmas and only the small finite certificates above.
+The final statement is on raw words (all naturals), not a
+table-defined weight. A compatibility import can later identify
+the original endpoint definitionally after the old module passes.
+PreLean only: not compiled, no certified axiom audit yet.
+R3's immutable source also omitted the original definition of
+axisTranslateCode in its split-Walsh refactor. Restored that
+definition on the live branch; this does not repair the queued
+pinned R3 run or establish why previous runs failed.
+
+Lean line delta: new sibling 381 lines versus old R3 287
+(+94 lines); old source additionally restored 3 lines.
+Finite checks: 576 raw dot signs, 264 singleton and 2904 pair
+column terms, 1331 basis product terms, 24^3 small bit-mask
+inner product terms. No 2048-word weight table, no all-word
+scaled-sum scan or weighted XOR scan. This is a count of
+finite certificate operations, not a compilation-time prediction.
+An independent JS replay verifies these constants plus as
+diagnostics all 2048 Walsh divisibilities, sums, adjoint rows
+and coordinate moments; zero mismatches.
+Replay: experiments/axis_modular_algebraic.js.
+No new runner used while the R3 planner remains queued.
