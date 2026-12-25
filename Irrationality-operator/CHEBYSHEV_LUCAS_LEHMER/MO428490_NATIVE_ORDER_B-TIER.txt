@@ -509,3 +509,41 @@ Previous exact total 1877; this batch +16 Lean lines,
 all in NativeImports/MO428490.lean. Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+10. EXPLICIT ADMITTED PUBLIC-ENDPOINT WORK-CHECK #32
+
+Added: CHEBYSHEV_LUCAS_LEHMER/MO428490_AdmittedClosure.lean
+
+This module states four explicit axioms, WX1_mersenne, WX2_wagstaff,
+WX3_base3_wagstaff, WX4_base3_repunit, each with the exact public
+branch type for all p prime and 3≤p. It assembles the exact public
+main theorem shape from those four admissions.
+
+This is intentionally an ADMITTED compile harness, not a proof of
+the four branches. The admissions are visible and isolated by name.
+No opaque or blanket sorry was introduced. It is included in the
+opt-in MO428490Prelean Lake target.
+
+Immutable request #32:
+  requests/mo428490-admitted-prelean-e04-20261225-32.json
+  source commit 2a20adba25ad722ce2fa573d3b380eb5e36ee1a8
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-04
+  publication commit fca7d85b1870bdd7483d0b0486eeac8d9addf7de
+  request read-back SHA 35143663cf215b7b877c0226b558ad0ef52997f3
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+native execution and cache receipt UNKNOWN.
+
+Tracked MO-428490 Lean source now includes fifteen files:
+  previous 14-file total 1893
+  admitted closure module +50
+  current total 1943
+  baseline 526
+  cumulative delta +1417 Lean lines.
+Latest batch: +50 Lean lines; all in explicit admitted closure harness.
+Proof-source delta: 0. No WX endpoint is promoted by these admissions.
+
+Remaining WX endpoints: 4
