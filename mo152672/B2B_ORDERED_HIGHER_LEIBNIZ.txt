@@ -91,7 +91,7 @@ ordered-subset induction.
 7. For α=0 and α=e_i, simplify the formula and recover the original
    identity and S04k respectively.
 
-## Native anchors identified
+## Lean algebraic core added\n\nFile: `Mo152672/Spine/B2bA_OrderedWordLeibniz.lean`.\n\nThe abstract theorem `orderedWord_leibniz` proves the ordered-subset formula for any family of additive operators satisfying the first-order product rule. It recursively constructs all order-preserving splits of a word. It makes no commutation assumption. This is the algebraic core to instantiate with the original `partialDeriv`; compilation is pending.\n\nPackage root includes this module at source commit `8644d7f3beaca065aa4e10180f3cd85e19de7645`.\n\n## Native anchors identified
 
 - S04a: partialDeriv_mul, compiled.
 - S04b: partialIter_single, compiled.
@@ -105,7 +105,7 @@ ordered-subset induction.
 
 ## State
 
-B2b is WX. The ordered-subset derivation is the proposed proof route.
+B2b is WX. The ordered-subset derivation is the proposed proof route. The abstract algebraic induction is now authored in Lean, but is not yet compiler-verified or instantiated with the actual `partialDeriv`.
 The complete Lean induction, smooth commutation adapter, and distributional
 localization theorem remain open. No bridge closure or Lean verification
 is claimed.
