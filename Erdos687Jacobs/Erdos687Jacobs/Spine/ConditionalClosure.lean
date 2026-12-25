@@ -53,7 +53,10 @@ theorem Y_le_D12_bound (hD12 : D12Input) {x : ℕ} (hx : 2 ≤ x) :
   unfold Erdos687Jacobs.Problem687.Y
   apply csSup_le
   · refine ⟨0, ?_⟩
-    simp [Erdos687Jacobs.Problem687.IsCoveredByResidues]
+    refine ⟨fun _ => 0, ?_⟩
+    intro m hm
+    have hm' := Finset.mem_Icc.mp hm
+    omega
   · intro y hy
     change Erdos687Jacobs.Problem687.IsCoveredByResidues x y at hy
     by_contra hnot
