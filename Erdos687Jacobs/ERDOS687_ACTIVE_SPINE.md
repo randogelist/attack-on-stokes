@@ -1288,3 +1288,29 @@ This replaces D135's h-wise triangle inequality by one variance
 problem. A uniform interval-pair incidence bound for Var(G), followed
 by a mean-value large sieve over moduli, is now the preferred route.
 D95/D100 remains WX.
+
+
+## 48. D139: exact CRT-local pair-orbit kernel
+
+For two CRT offset tuples k,k' and label a, each q-coordinate of
+(a-uk,a-uk') as u ranges over F_q^× is
+(a_q-u_q x_q,a_q-u_q y_q), x_q=k mod q, y_q=k' mod q.
+Its exact local multiplicity J_q(v,w) is:
+- x=y=0: q−1 at (a_q,a_q), zero elsewhere;
+- x=0,y≠0: one on v=a_q,w≠a_q;
+- x≠0,y=0: one on w=a_q,v≠a_q;
+- x,y≠0: one on the affine line
+  w−a_q=(y/x)(v−a_q), excluding (a_q,a_q).
+
+Therefore
+  P_u(a-uk∈I_s,a-uk'∈I_s)
+   =φ(l)^(-1)Σ_{v,w∈I_s mod l}∏_{q|l}J_q(v,w).
+This is an exact CRT-local orbit formula. The global interval square
+is the only nonfactorized condition. The gcd stratum q|k−k' is the
+slope-one diagonal orbit when the common residue is nonzero; the
+zero/zero case has multiplicity q−1 and must be kept separate.
+
+D139 is AX exact. The remaining analytic task is a uniform count of
+points in I_s×I_s on these CRT products of affine lines, over all
+local slopes and labels. This is the concrete variance/large-sieve
+receiver for D137-D138.
