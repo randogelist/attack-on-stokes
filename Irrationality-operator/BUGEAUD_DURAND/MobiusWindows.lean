@@ -28,6 +28,7 @@ theorem BD_gcd_divisor_filter (p q : ℕ) (hq : 0 < q) :
   ext d
   simp only [Finset.mem_filter, Nat.mem_divisors, hg, hq.ne',
     and_true, Nat.dvd_gcd_iff]
+  tauto
 
 /-- At every positive denominator, reduced hits are exactly the
 Möbius-weighted count of raw hits at its divisor denominators. -/
@@ -85,8 +86,7 @@ theorem BD_reducedNumerator_mobius (M a q c : ℕ) (hq : 0 < q) :
       apply Finset.sum_congr rfl
       intro d hd
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, hcard d hd]
-      push_cast
-      ring
+      push_cast <;> ring
 
 /-- Exact unsmoothed Möbius formula in terms of two modular windows.
 This is the input for a subsequent finite Fourier decomposition. -/
@@ -104,8 +104,7 @@ theorem BD_reducedNumerator_modular (M a q c : ℕ)
   have hs' : 2*c*(q/d) < M :=
     lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.div_le_self q d)) hs
   rw [BD_rawNumerator_residue_count M a (q/d) c hM ha hs']
-  push_cast
-  split_ifs <;> rfl
+  push_cast <;> split_ifs <;> rfl
 
 #print axioms BD_gcd_divisor_filter
 #print axioms BD_reducedNumerator_mobius
