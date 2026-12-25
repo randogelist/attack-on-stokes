@@ -26,7 +26,7 @@ theorem split_indices_gcd_dvd_base_gcd
       (Nat.gcd_dvd_left s.A s.B)
       (Nat.gcd_dvd_right s.A s.B)
   · rw [← s.diff_eq]
-    exact Nat.dvd_sub
+    exact Nat.dvd_sub s.B_le_A
       (Nat.gcd_dvd_left s.A s.B)
       (Nat.gcd_dvd_right s.A s.B)
 
