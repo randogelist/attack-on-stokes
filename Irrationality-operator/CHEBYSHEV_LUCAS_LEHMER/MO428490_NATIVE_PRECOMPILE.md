@@ -964,3 +964,66 @@ Updated twelve-file Lean source count:
 Baseline 526 lines; net +1093 Lean lines.
 Since the preceding 1611-line snapshot, +8 lines, all native import
 donor checks and section separation; proof-source delta 0.
+
+
+## Fixed-point field / Galois action donors — request #18
+
+Added explicit import:
+  Mathlib.FieldTheory.Fixed
+
+Attached native declarations:
+  FixedPoints.subfield
+  FixedPoints.finrank_eq_card
+  FixedPoints.finrank_le_card
+  FixedPoints.toAlgAut_bijective
+  FixedPoints.toAlgAutMulEquiv
+  FixedPoints.toAlgAut_surjective
+  FixedPoints.minpoly_eq_minpoly
+  FixedPoints.minpoly.irreducible
+
+The pinned native source confirms the key theorem:
+  FixedPoints.finrank_eq_card :
+    [Fintype G] [FaithfulSMul G F] →
+    finrank (FixedPoints.subfield G F) F = Fintype.card G
+
+This gives a direct fixed-field dimension theorem for finite faithful
+automorphism groups. For the quadratic trace extension, the intended
+route is to restrict Frobenius to the degree-two field K(t), prove the
+restriction is faithful/nontrivial, and identify its fixed field with K.
+This offers a second, field-theoretic route to the nonsplit inversion
+result, alongside the polynomial X^q-X root-descent proof.
+
+Immutable request #18:
+  mo428490-native-precompile-e04-20261225-18
+  source commit 4605c0491940e3349ce36382539b12903d089a8d
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-18.json
+  publication acknowledgement 7beac4ad920a4a69351e3f2a9ed5544b91d9b843
+  request read-back SHA 8fe7d805c90ff98748329f948c836aec592966cb
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no serious proof attempt is running.
+
+Updated twelve-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 228
+  total 1630
+Baseline 526 lines; net +1104 Lean lines.
+Since the preceding 1619-line snapshot, +11 lines:
+  +1 explicit Mathlib.FieldTheory.Fixed import
+  +8 FixedPoints #check declarations
+  +2 section spacing.
+Proof-source delta 0.
