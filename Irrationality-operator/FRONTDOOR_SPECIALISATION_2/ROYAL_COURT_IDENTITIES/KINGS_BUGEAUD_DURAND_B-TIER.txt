@@ -1,0 +1,32 @@
+KING'S COURT -> BUGE AUD–DURAND (B-TIER)
+Public target: https://lefttosolve.com/p/bugeaud-durand-cantor-irrationality-exponents
+Exact Lean target: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/bugeaud-durand-cantor-irrationality-exponents.lean
+Donor audit: https://github.com/randogelist/test/actions/runs/51675587785/job/159738338190
+Screened 2026-12-25: exact proof path absent on upstream main; no exact open proof PR found. The proposal PR is not a solution.
+This new transfer is an on-paper derivation, not a native Lean PASS.
+
+C = ternary Cantor set, δ = log 2 / log 3, E_t = {x in C minus Q : μ(x) >= t}.
+Public target: dimH(E_t) = max(δ/t, δ+2/t-1) for every finite real t>=2.
+
+K01 (exact construction, on paper): fixed sparse ternary Cantor carrier.
+Use disjoint positions (2j)! and (2j+1)! for j>=2. Put digit 2 at every (2j)!, arbitrary digit 0 or 2 at (2j+1)!, and digit 0 everywhere else. The map from the binary product space is continuous and injective (leading digit discrepancy dominates the possible later tail), so its image L is a compact perfect Cantor set of continuum cardinality. Infinite forced twos and unbounded zero blocks ensure no eventual periodicity, hence all values are irrational. Truncation at (2j+1)! is a rational with denominator at most 3^((2j+1)!), while the error is at most 3^(1-(2j+2)!). For every real s>0 this is eventually < q^(-s); reduced approximants are infinitely many because the limit is irrational. Thus μ(x)=∞ for every x∈L. The number of variable digits up to N is o(N), giving dimH L=0 by cylinder covers.
+
+K02 (King's Court fusion / algebraic independence, on paper):
+For countable K⊂R enumerate every nonzero multivariable polynomial over K by arity. On each Cartesian product of nonempty relatively open subsets of L, its zero locus has empty relative interior: each factor is infinite; induction on variables uses that a nonzero one-variable polynomial has only finitely many roots. Consequently complement of every such zero locus is open dense. Construct a binary fusion tree of pairwise disjoint nonempty relative clopen cylinders; shrink at each finite stage to avoid the finitely many polynomial zero loci on every tuple of distinct current cylinders. Ensure diameters tend to zero. The resulting P is compact, perfect, homeomorphic to Cantor space, and each tuple of pairwise distinct points avoids every nonzero polynomial of its arity. In particular P is algebraically independent over K. P⊂L⊂E_t for every finite t≥2, dimH P=0, cardinality continuum. The certified native Royal Court fusion architecture is a candidate donor; direct theorem-type matching and new CI remain pending.
+
+K03 (known lower bound, reconstructible):
+For fixed t≥2 choose growing integers n_j with previous block lengths negligible relative to n_j, and force ternary zeros at n_j+1 through ceil(t n_j)+1, while leaving other digits free. The limiting lower density of free positions is 1/t; cylinder cover and uniform Bernoulli mass estimates give Hausdorff dimension δ/t. Irrational points in this set satisfy μ≥t by ternary truncation and reduction of rational denominators; removing the countable rational set does not decrease its positive dimension. This gives dimH(E_t)≥δ/t, already known in the cited literature; not a new solution.
+
+WX-A (arithmetic; sufficient near-rational count, unproved):
+For s>2 and dyadic Q, R(Q,s) counts reduced p/q with Q≤q<2Q and distance(p/q,C)≤Q^(-s). A bound
+  R(Q,s) = O_{s,ε}(Q^(max{δ,2-(1-δ)s}+ε))
+implies dimH(E_t)≤max{δ/t,δ+2/t-1} via Hausdorff–Cantelli covering, first for s<t and then s↑t. At t=2 use the elementary dimension upper bound dimH C=δ. The shell estimate is sufficient, not claimed equivalent or already proved.
+
+WX-B (analytic; unproved):
+Establish the non-intrinsic approximation lower bound dimH(E_t)≥δ+2/t-1 in the range where this exceeds δ/t. The exact crossover is t=(2-δ)/(1-δ); outside this range K03 suffices. May be approached through quantitative ubiquity/Fourier control; mere density, continuum cardinality, and perfect-set fusion cannot establish positive Hausdorff dimension. Recent literature proves portions near t=2 and additional bounds; cite and verify before any publication.
+Reference: Bugeaud–Durand, Metric Diophantine approximation on the middle-third Cantor set (2016).
+https://ems.press/content/serial-article-files/32119
+Chow–Varju–Yu, Counting rationals and diophantine approximation in missing-digit Cantor sets (2026).
+https://wrap.warwick.ac.uk/id/eprint/195877/
+
+A-TIER GATE: no signal for this public target until both remaining dimension bounds are derived and exact target is verified. K01–K02 do not constitute a solution of the public problem.
