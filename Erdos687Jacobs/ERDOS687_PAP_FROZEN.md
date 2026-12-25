@@ -82,3 +82,13 @@ program remains a candidate route to that inequality.
 Native compilation of the package root is required before calling the
 downstream Lean chain build-verified. A successful build is not final
 theorem certification or proof of PAP-687.
+
+
+## 5. Named B-Tier alias
+
+The frozen strict occupancy endpoint is also indexed as FROZEN_ERDOS_MIN, with no change to its mathematical statement.
+
+B-Tier attachment: Erdos687Jacobs/FROZEN_ERDOS_MIN_B-TIER.txt
+Parent register: Erdos687Jacobs/PAP-687_B-TIER.txt
+
+The alias file indexes the exact CRT, Fourier, occupancy, incidence, variance, and recurrence identities from the project, and records the known scope corrections. FROZEN_ERDOS_MIN and PAP-687 are one and the same active primitive WX obligation. This naming/indexing operation does not prove the occupancy inequality or promote any endpoint to BX.
