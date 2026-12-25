@@ -589,3 +589,35 @@ State is SUBMITTED by publication acknowledgement only. No lifecycle
 observation, polling, compiler result or cache receipt.
 Signal ! applies to Batch B precompile. No !!.
 Lean source delta: +0 lines.
+
+
+## 27. D105-D107 offset collision structure
+
+D105: the translated forbidden residue set
+  R_q(A)={a_q-kp mod q:k∈A}
+has cardinality exactly nu_q(A)=|A mod q|, since p is invertible
+mod q. The local Gram profile is independent of the arbitrary prior
+labels and p; only the offset collision pattern matters.
+
+D106: if c_q(A)=|A|-|A mod q|, then
+  sum_{q<=L prime} c_q(A)log q
+    <= binom(|A|,2)log L
+for L>=diam(A). The proof assigns each collision defect to a pair of
+offsets congruent mod q; every such q divides their nonzero difference.
+This gives a deterministic weighted budget for all exceptional local
+densities.
+
+D107: on full Boolean support the D94 normalizer factorizes as
+  product_{q<=u} q/(q-nu_q(A)).
+For q>diam(A), nu_q=|A|; the A-dependent correction is supported only
+on small prime divisors of pairwise differences. Actual truncated
+support still requires a separate comparison.
+
+The generic D94 formal interface is now smaller: finite prime index
+set, local cardinalities nu_q, and downward-closed squarefree support.
+The arbitrary labels are absent from the Gram theorem and enter only
+the discrepancy layer.
+
+No Lean source lines added (+0). No new precompile request this round.
+Prior Batch A/B requests remain publication-acknowledged only; lifecycle
+unknown and no cache receipt. D95/D100 remains the sole active WX.
