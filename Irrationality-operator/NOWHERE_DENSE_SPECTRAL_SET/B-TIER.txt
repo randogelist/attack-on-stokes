@@ -100,3 +100,78 @@ N02 actual Lp inner product + completeness, not just DFT.
 N03 literature receiver with explicit CX until theorem is verified.
 N04 overlap lower bound + weak tiling support + nowhere density.
 N05 gap is open. No A-Tier claim and no final submission.
+
+R2 — ESSENTIAL CLOSURE DEFECT AND SINGULAR CONTINUOUS MEASURE (paper)
+Let A be bounded positive-measure nowhere dense and let
+K = support(volume.restrict A) (essential closed support).
+Replace A by a Borel representative contained in K up to a null set;
+A and A intersect K agree a.e., and K is compact nowhere dense.
+Put D=K\A; let nu be a positive locally finite weak-tiling measure.
+Write f_E(x)=nu(x-E) = (1_E * nu)(x). The identities are understood
+a.e. for arbitrary measurable E, with the pointwise compact kernel for K.
+ 
+N06 — COMPACT ENVELOPE
+The function f_K is upper semicontinuous. Proof: for x_n -> x,
+all x_n-K and x-K lie in a fixed compact set C, and
+limsup 1_K(x_n-t) <= 1_K(x-t) pointwise (K closed).
+Reverse Fatou on finite measure nu restricted to C proves
+limsup f_K(x_n) <= f_K(x). For any x, choose x_n -> x
+in the open dense complement of K at points where f_A=1.
+Then f_K(x_n)>=f_A(x_n)=1. Hence f_K(x)>=1 for ALL x.
+Since f_A=0 a.e. on A and f_K=f_A+f_D pointwise for disjoint
+Borel A,D, it follows that f_D>=1 a.e. on A.
+This is a closure-defect inequality, not a spectrality-of-closure claim.
+In particular if |K\A|=0, Tonelli shows f_D=0 a.e.,
+contradiction. Thus no positive-measure compact nowhere-dense A
+(or A agreeing a.e. with a compact set) can be spectral.
+This deduction uses KLM Theorem 1.2 as an external literature input;
+it is not a new unconditional native Lean certification.
+No novelty assertion pending literature review.
+
+N07 — QUANTITATIVE CLOSURE DEFECT
+Let Q be a bounding box for K, with volume V and dimension d.
+M=|A|>0, D=K\A as above. Integrate f_D>=1 on A:
+ M <= integral_A f_D(x) dx
+   = integral |A intersect (D+t)| dnu(t)
+   <= |D| nu(Q-Q).
+For every t in Q-Q, A+t is contained in Q+Q-Q.
+The latter box has volume 3^d V and contains A.
+By Tonelli and weak tiling,
+ M nu(Q-Q) <= integral_{Q+Q-Q} f_A(x) dx = 3^d V - M.
+Consequently
+ |K\A| >= M^2/(3^d V-M) > 0.
+This excludes all zero-defect and sufficiently small-defect candidates.
+The bound is relative to the global bounding box. It does NOT show that
+the defect must vanish for a spectral set.
+
+N08 — ATOMIC/ABSOLUTELY CONTINUOUS EXCLUSION
+Decompose nu = nu_at + nu_ac + nu_sc (pure point, absolutely continuous,
+singular non-atomic). For any x in K, f_A,ac(x)=0: this contribution
+is continuous since 1_A is bounded with compact support and the density
+of nu_ac is locally integrable; it vanishes a.e. on A by positivity and
+weak tiling, hence on the essential support K.
+Fix x in K, epsilon>0. Choose a bounded neighborhood U of x on which
+f_A,ac<epsilon. All translation vectors relevant to U lie in a common
+compact window C. Local finiteness allows a finite set of atoms of nu_at
+in C whose omitted mass is <epsilon. The union of their translates of
+K and K itself is closed nowhere dense. Arbitrarily close to x choose
+a point y in U avoiding this finite union, where f_A(y)=1.
+Then f_A,at(y)<epsilon, f_A,ac(y)<epsilon,
+so f_K,sc(y)>=f_A,sc(y)>1-2epsilon.
+Let epsilon go to zero with y -> x. By N06 applied to nu_sc,
+ f_K,sc(x)>=1 for every x in K.
+On A, f_A,sc=0 a.e., hence f_D,sc>=1 a.e. on A.
+Therefore nu_sc cannot be zero. In fact repeating N07 for nu_sc gives
+ M <= |D| nu_sc(Q-Q) <= |D| (3^d V-M)/M.
+A weak tiling of any hypothetical target must have a nontrivial singular
+continuous measure and positive-measure essential-closure defect.
+The reasoning does not show that the spectral-derived weak-tiling
+measure has no such singular continuous part.
+
+OPEN N09
+For a true spectral set, derive a property of the associated
+Lev–Matolcsi measure ruling out the joint N06/N08 defect, or construct
+a genuine non-product example meeting these conditions.
+No silent compactification: |K\A|>0 is a necessary property, not
+something to dismiss by replacing A with its closure.
+No Lean compile in R2; Delta Lean lines +0.
