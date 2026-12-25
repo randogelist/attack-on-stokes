@@ -19,3 +19,7 @@ roots = ["Mo152672.Spine.S07a_ProbabilityIntegralBound", "Mo152672.Spine.S07b_Pr
 [[lean_lib]]
 name = "Mo152672DirectFold"
 roots = ["Mo152672.Spine.S09a_DirectFoldConvolution"]
+
+[[lean_lib]]
+name = "Mo152672RawMollifier"
+roots = ["Mo152672.Spine.S07c_RawMollifierConvergence"]
