@@ -35,7 +35,9 @@ theorem BD_prefix_profile {h m Q c : ℕ} (hh : h ≤ m) (w : Word h)
       ((extensions hh w).card:ℝ)*(shellZero ℂ Q c).re +
         (∑ a ∈ extensions hh w,
           shellRemainder (complexRootCharacter (3^m) (by positivity)) Q c a).re := by
-    simpa [Complex.mul_re] using he
+    have hpow : (3:ℂ)^m = (((3:ℝ)^m):ℂ) := by push_cast <;> rfl
+    have hre : ((3:ℂ)^m).re = (3:ℝ)^m := by rw [hpow,Complex.ofReal_re]
+    simpa [Complex.mul_re,hre] using he
   unfold prefixExpected prefixDiscrepancy
   rw [← add_div]
   exact (eq_div_iff (by positivity : ((3^m:ℕ):ℝ) ≠ 0)).mpr
