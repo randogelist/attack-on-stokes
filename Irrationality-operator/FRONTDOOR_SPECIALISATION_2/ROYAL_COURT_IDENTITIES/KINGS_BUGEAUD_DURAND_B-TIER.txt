@@ -780,3 +780,15 @@ Delta: +3 net Lean source lines; +234 newly compiled in R22.
 Source f1d217374653ec7856c5728ec53dc646fc3d3ae8;
 R23 request 443357fc35a12280e5131b0ff4c1ac5afbd45e8e,
 run 51711123206. Same exact two-WX capstone; pending native verification.
+
+R24 — Positive-left order equivalence API correction
+R23 run 51711123206/job 159855389600: native PASS for SeedRecurrencePrelean
+(182 lines), CollisionPrelean (73), WeightedFlowPrelean (114).
++369 newly compiled lines, standard axioms only on printed endpoints.
+Remaining errors narrowed to nonexistent mul_le_mul_left₀ in
+RealSupportPrelean and ContractionPrelean. Replaced with
+mul_le_mul_iff_of_pos_left, as used in the native Mathlib source.
+Delta: +0 net Lean lines (three same-line replacements).
+Source 1511821cd5e9eaf7d26d19f986f79aa34ce14c2f;
+R24 request 07a3c778fc7179137ae14fe40b19333d51e2e2aa,
+run 51711370909. Full conditional capstone not weakened.
