@@ -2691,3 +2691,34 @@ This directly breaks the stronger folded-occupancy obstruction
 for the finite transition, not just absence of one selected coset.
 Not yet native spectral lift; next certify this exact unequal
 transition and find recurrence preserving earlier holes.
+
+UNEQUAL CARRIER LIFT PRELEAN (10:56 CET)
+UnequalAxisCertificate.lean +167 and UnequalAxisLift.lean +256 lines.
+R1 source 6c8c0ca13d96af2a2c2acd503ad0c659bb273e1b,
+https://github.com/randogelist/test/actions/runs/51766385314
+Native audit pending. Data masks compress 1968 ordered tests to
+261 unique Walsh differences. NDS_unequal_lift_spectral targets
+actual 49152-site q=4 carrier and spectrum. NDS_unequal_old_axis_nonzero
+targets exact Fourier entry -16384 from the 16/32 imbalance.
+NDS_unequal_no_old_pair and NDS_unequal_no_full_old_coset target
+carrier-level exclusion for ANY spectrum, not just selected one.
+
+LOCALIZATION ROUTE (paper, next)
+The same unequal pair can be switched on one spatial paired-digit
+fiber while all other pairs use baseline A0,A0. Baseline A0 is
+axis-invariant, admits L and M (M=L XOR 97), so shares odd-axis
+zeros and within-pair sum zero; the cross difference is trivially
+zero. Thus spatial paired-digit choice can be localized in each
+tail, yet each pair retains total cardinal 48. At q=4, baseline
+A0 full refinement vs modified X/Y pair retains 24/48 sites
+(8 of X's 16 and 16 of Y's 32 from A0), loss 24 cells per changed
+pair on each side. Localized old pure high-axis Fourier residual
+is -16 (one pair), still excludes the difference from all possible
+spectra. General even radix k=2h: spatial first digit r paired
+with r+h; high first-digit parity chooses L/M. Difference of
+pair phases = (-1)^(u_0-v_0) for equal low first bits. With both
+mask options, within same high parity combined count is 48;
+cross parity difference zero. Full tail and h-point DFT then
+gives spectrality while exact loss per designated pair is
+24/(2k)^11. Need native arbitrary-even-radix version and recurrence
+that preserves earlier holes. Finite level, not full B01.
