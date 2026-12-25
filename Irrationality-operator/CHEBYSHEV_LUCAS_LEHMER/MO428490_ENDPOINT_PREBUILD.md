@@ -461,3 +461,29 @@ The quadratic-unit source now also contains:
 Given A+B=M, A−B=k, and B≤A, this converts the two doubled
 indices 2A and 2B into M+k and M−k. This is the exact requested
 prime-local alternative, still conditional on q prime and q∤D.
+
+
+## Native donor precompile target (precompile-only; no theorem attempt)
+
+An import-only module was added:
+  NativeImports/MO428490.lean
+
+It checks the exact native Chebyshev C/S, Lucas–Lehmer, Lucas-primality,
+finite-field Frobenius, multiplicative-order, Legendre-symbol, and
+intermediate-field degree declarations required by the later E00–E24
+attachments. It introduces no theorem declarations and imports none of
+the MO-428490 candidate proof files.
+
+Opt-in Lake library: NativeImports
+Named target: +NativeImports.MO428490:leanArts
+Package: Irrationality-operator
+Toolchain: Lean 4.33.0
+Source commit with the module and target registration:
+  77f584b93369fa606eb83c2adc2fb6d337da718d
+Assigned worker: leaner-e-04
+
+Classification is PRECOMPILE_ONLY. A successful build only establishes
+that these donor imports are available in the compatible native cache; it
+does not verify a MO-428490 endpoint, alter the four WX obligations, or
+authorize target submission. Native execution and cache receipt remain
+UNKNOWN until request-bound worker diagnostics are available.
