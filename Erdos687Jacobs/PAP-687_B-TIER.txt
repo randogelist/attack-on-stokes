@@ -526,3 +526,95 @@ One primitive WX remains: prove the uniform high-moment estimate
 candidate multidimensional sieve route but do not establish it.
 
 Lean source delta: +0. No precompile or serious worker request.
+
+
+## 15. D149 — Exact binomial/GCD expansion of the centered moment
+
+For any finite S⊂[1,B], N=|S|, prime p and integer m≥1,
+write M_p(b)=#{n∈S:n≡b mod p}. Then
+  μ_m(p)=Σ_{b mod p}(M_p(b)-N/p)^m
+        =Σ_{j=0}^m binom(m,j)(-N/p)^(m-j) T_j(p),
+where
+  T_0(p)=p,
+  T_j(p)=#{(n_1,…,n_j)∈S^j:
+                  n_1≡…≡n_j (mod p)}  (j≥1).
+Equivalently, for j≥1,
+  T_j(p)=Σ_{n_1,…,n_j∈S}
+          1_{p | gcd(n_2-n_1,…,n_j-n_1)}.
+The gcd is defined as 0 when j=1 or all differences vanish; every
+prime divides 0, as required by the congruence condition.
+
+This is an exact finite identity. Summing over p in a dyadic block
+and interchanging finite sums gives
+  Σ_{p∼P} μ_m(p)
+   =Σ_{j=0}^m binom(m,j)(-N)^(m-j)
+       Σ_{n_1,…,n_j∈S}
+       Σ_{p∼P, p|g(n_1,…,n_j)} p^{j-m},
+with the j=0 term interpreted as p*(N/p)^m per prime.
+The alternating j-sum is essential. Bounding its terms separately
+destroys centering and generally loses the desired N^k scale.
+
+For a tuple with at least two distinct coordinates, every prime
+dividing its difference gcd is at most B and the number of such
+prime divisors exceeding P is at most log B/log P. Thus the
+large-prime collision set for each fixed tuple is sparse. However,
+the weights p^{j-m} and the sum over all S-tuples still require
+uniform control of the gcd distribution of the adversarially
+sifted set. No sufficient bound follows merely from the divisor
+count.
+
+D149 is AX exact algebra. It gives a concrete route to prove (HM):
+estimate the centered alternating gcd sum directly, rather than
+bounding the raw partition counts. The required uniform gcd
+distribution estimate is still part of the single PAP-687 WX.
+
+## 16. D150 — What the trivial interval occupancy bound can and cannot do
+
+For every S⊂[1,B],
+  M_p(b)≤floor(B/p)+1,
+so
+  |M_p(b)-N/p|≤B/p+1+N/p≤2B/p+1.
+Consequently
+  μ_{2k}(p)≤p(2B/p+1)^(2k).
+Summing over p∼P gives
+  Σ_{p∼P}μ_{2k}(p)
+    ≪ (P²/log P)(2B/P+1)^(2k).
+
+Compare this with (HM):
+  C^k k^k N^k P^(2-k)/log P.
+When P≤B, the ratio of these bounds is controlled (up to absolute
+constants) by
+  [B²/(C k N P)]^k.
+Thus the trivial interval bound would prove (HM) only when
+  P ≳ B²/(kN).
+At the frozen scale B≈x log²x(loglog x)^C and N≈B/log z,
+  B²/N≈B log z≈x log³x(loglog x)^C.
+For k≈log x/loglog x this threshold exceeds x by logarithmic
+factors. Therefore the trivial interval bound does not cover even
+the top dyadic prime block at the chosen parameters.
+
+This rules out a tempting shortcut: merely using the fact that
+each p-residue class contains at most B/p+1 integers is not enough.
+A genuine saving from the small-prime sifted structure is required
+even for p near x.
+
+D150 is AX elementary bound plus exact scale audit; it does not
+introduce another WX endpoint.
+
+## 17. Updated active register
+
+- D145: high-moment sufficient criterion (HM).
+- D146: exact partition kernel.
+- D147: exact tuple local density.
+- D148: moment/sieve-dimension tradeoff.
+- D149: exact centered binomial/GCD expansion.
+- D150: trivial occupancy bound shown insufficient at all relevant
+  dyadic scales under the current parameters.
+
+The single active primitive WX remains: prove the uniform centered
+gcd/high-moment estimate (HM) for the adversarially sifted set.
+A proof must preserve the alternating centering in D149 and exploit
+the CRT sieve structure; raw tuple counts and pointwise occupancy
+are insufficient.
+
+Lean source delta: +0. No precompile or worker request this round.
