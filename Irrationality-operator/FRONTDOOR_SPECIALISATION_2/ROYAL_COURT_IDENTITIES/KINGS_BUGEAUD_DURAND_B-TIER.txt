@@ -978,3 +978,11 @@ finite identities, finite checks, or an endpoint accepting hypotheses.
 Source 7a8292e61c9c88c4b1cdb6f894f50fed7f7f8a3b;
 A01 isolated request 581dc9cb77a2c5b2a7b98575080a7fc11f1a2257,
 run 51713729574. No newly compiled arithmetic lines verified yet.
+
+A01 native result: run 51713729574/job 159863784406 FAILED.
+The first four declarations printed clean standard-axiom audits:
+BD_reduced_cross_injective, BD_hit_multiplicity_le_one,
+BD_terminal_local_collision, BD_hit_mobius_exact.
+Terminal occupancy necessary-condition proof has an unresolved implicit
+depth m in collisionAt and needs explicit elaboration. The module has
+not passed; no newly compiled module credit. No arithmetic WX closed.
