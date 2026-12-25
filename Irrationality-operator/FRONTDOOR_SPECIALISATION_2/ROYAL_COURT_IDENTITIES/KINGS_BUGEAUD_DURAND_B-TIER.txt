@@ -986,3 +986,22 @@ BD_terminal_local_collision, BD_hit_mobius_exact.
 Terminal occupancy necessary-condition proof has an unresolved implicit
 depth m in collisionAt and needs explicit elaboration. The module has
 not passed; no newly compiled module credit. No arithmetic WX closed.
+
+A02 — Unconditional finite coarse-scale packing (source prelean)
+Delta: +191 Lean source lines (+1 A01 implicit-depth correction,
++190 new CoarsePacking.lean). Source 6c6431f36e381b8301b55083bf1e673ab209ce23.
+No CI submitted while Leaner-01 actively builds other work and has
+queued requests. No native PASS or full arithmetic closure claimed.
+BD_hit_projects_coarse:
+  every fine reduced rational hit projects to its literal coarser
+  ancestor hit with residual constant c+1.
+BD_coarse_prefix_cap and BD_global_coarse_cap:
+  for 0<Q and h<=m with 8(c+1)Q^2<3^h:
+  H_w <= 2c+2 at each prefix depth h,
+  H_m <= (2c+2)2^h globally.
+This uses rational uniqueness at the coarse scale, and at most
+2c+2 fine anchors within distance c*3^(-m) of the common rational.
+With h near 2 log_3 Q, this yields the expected elementary
+Farey-packing baseline O(Q^{2 delta}), not the stronger WX-A2 exponent.
+The next task is to exploit residue cancellation and local occupancy
+at coarser-than-Farey scales. Unconditional RemoteEndpoint remains open.
