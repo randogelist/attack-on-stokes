@@ -104,8 +104,8 @@ theorem NDS_schedule_of_localExtension {d : ℕ}
       linarith
     linarith
   have hs : b 0 ≤ volume seed.A := by
-    change ENNReal.ofReal (m/2 + m/((0:ℝ)+2)) ≤ volume seed.A
-    rw [show m/2 + m/((0:ℝ)+2) = m by ring]
+    simp only [b, Nat.cast_zero, zero_add]
+    rw [show m/2 + m/2 = m by ring]
     exact (ENNReal.ofReal_toReal seed.finiteMass).le
   exact NDS_schedule_of_thresholds K hK hnd seed hsub c hc b hb hstrict hs E
 
