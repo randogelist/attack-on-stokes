@@ -53,3 +53,8 @@ globs = ["BTierLeanTreeMirror.MMSM.+", "BTierLeanTreeMirror.NativeImports.+"]
 [[lean_lib]]
 name = "PCDQOrderedConvergence"
 roots = ["Spine.PCDQOrderedConvergence", "Spine.PCDQResearchStatement", "Spine.PCDQBooleanResearchStatement", "Spine.PCDQAlgebraicityResidual"]
+
+# Isolated arithmetic/analytic Newton face; no physical model imports.
+[[lean_lib]]
+name = "PCDQNewtonFace"
+roots = ["Spine.PCDQNewtonFace"]
