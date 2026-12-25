@@ -26,7 +26,7 @@ theorem NDS_GL_kernel_plancherel {d : ℕ} (A : Set (X d))
   have hvol : volume S = volume A := by
     change volume (e.symm ⁻¹' A) = volume A
     rw [← hes.map_eq,Measure.map_apply e.symm.measurable hm]
-  have hfs : volume S ≠ ⊤ := hvol ▸ hf
+  have hfs : volume S ≠ ⊤ := by rw [hvol]; exact hf
   let w : Y d → ℂ := S.indicator (fun _ => 1)
   have hw : Integrable w volume :=
     (integrable_indicator_iff hms).mpr (integrableOn_const hfs)
@@ -65,7 +65,7 @@ theorem NDS_GL_kernel_plancherel {d : ℕ} (A : Set (X d))
     simp_rw [div_eq_mul_inv]
     rw [integral_mul_const,hraw]
     change volume.real A * ((volume.real A)^2)⁻¹ = (volume.real A)⁻¹
-    field_simp
+    field_simp [hM.ne']
 
 theorem NDS_GL_kernel_L1_native {d : ℕ}
     (A : ℕ → Set (X d)) (B : Set (X d))
