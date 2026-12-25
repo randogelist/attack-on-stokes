@@ -530,3 +530,97 @@ UPDATED STATUS
   D08/D09 are inactive alternatives, not active WX.
   D10/D11 are AX candidates only; they still need complete on-paper
   derivations and later native verification before AX promotion.
+
+
+FOURTH CROSS-INFERENCE PASS: PERIODIC SURVIVOR CONDITIONING
+
+  D10 — ERDOS687_FIRST_REMOVAL_LEDGER
+  Complete finite derivation:
+    Let S0 be a finite set and H_1,...,H_m arbitrary subsets.
+    Define S_i = S_(i-1) \ H_i and R_i = S_(i-1) ∩ H_i.
+    Then S_(i-1) is the disjoint union S_i ⊔ R_i.
+    Also R_i ∩ R_j=∅ for i<j, because R_j⊆S_(j-1)⊆S_i
+    while R_i is disjoint from S_i.
+    Induction on i gives
+      S0 = S_m ⊔ R_1 ⊔ ... ⊔ R_m,
+    hence
+      |S_m| + sum_i |R_i| = |S0|.
+  This is unconditional finite set algebra and is a complete on-paper
+  derivation. Classify D10 as AX (identity usable from the work).
+  Native Lean verification in Erdos687Jacobs has not yet been added.
+
+  D11 — ERDOS687_GENERAL_CRT_ROW_ERROR
+  Complete finite derivation:
+    For Q,L positive and coprime, choose residues a<Q, b<L.
+    Nat/Integer CRT gives a unique c in [0, QL) satisfying
+      c=a mod Q, c=b mod L.
+    The set {n in [1,N] : n=a mod Q, n=b mod L} is exactly
+      {n in [1,N] : n=c mod QL}.
+    Write N = u*QL + v, 0<=v<QL. Each complete block contributes
+    exactly one representative; the final incomplete block contributes
+    zero or one. Therefore the count is u or u+1, and
+      |count - N/(QL)| <= 1.
+  This is unconditional CRT plus division algorithm. Classify D11 as AX.
+  Native Lean verification in Erdos687Jacobs has not yet been added.
+
+  D14 — PERIODIC_SURVIVOR_CONDITIONED_CRT_ROW
+  Exact refinement of D11:
+    Let Q>0 and let R be a set of allowed residues modulo Q.
+    Let S_R={n in [1,N] : n mod Q ∈ R}. Let p be prime with p∤Q,
+    and fix a residue a mod p.
+    For each r∈R, CRT gives one class modulo Qp. D11 gives
+      |#{n≤N : n mod Q=r, n mod p=a} - N/(Qp)| <= 1.
+    Summing over r∈R gives
+      | |S_R ∩ {n≡a mod p}| - |R|N/(Qp) | <= |R|.
+    Applying the same interval count to each residue r modulo Q gives
+      ||S_R| - |R|N/Q| <= |R|.
+    Consequently
+      |S_R ∩ {n≡a mod p}|
+        <= |S_R|/p + |R|(1+1/p).
+    This is a genuine conditional row estimate for periodic survivor sets.
+    It is uniform in the residue assignment a and in R.
+    Classification: AX (on-paper identity derived).
+    It is not yet a useful D12 estimate once Q is large: the additive
+    error |R| is small relative to |S_R| only when Q/N is small.
+    In particular, if Q is the full primorial of all previously processed
+    primes, Q rapidly exceeds N. This estimate cannot simply be summed over
+    all later primes.
+
+  CONSEQUENCE / LIMITATION
+    The exact CRT row method gives a controlled first-removal estimate
+    while the accumulated period Q remains substantially below N:
+      |R_p| <= |S_(previous)|/p + O(|R_residues(Q)|).
+    The sum of additive errors over a long prime range is not controlled
+    by this lemma. The full survivor set after many primes is periodic
+    modulo Q but may have Q>N and may have a very large number of allowed
+    residue classes. The transition beyond Q≈N is precisely the missing
+    analytic issue; it cannot be hidden in the phrase "CRT equidistribution".
+
+  D15 — BLOCKED PERIODIC-TO-SHORT-INTERVAL TRANSITION
+    Desired result:
+      replace the O(|R_residues(Q)|) boundary error by a uniform
+      discrepancy bound adapted to the survivor set, after Q>N.
+    Candidate tools from native project:
+      FrontierPrime.Spine.Sieve pair_moment / error budget;
+      AttackOnCollatz.FiniteSquareSieve exact lcm row expansion;
+      FRONTIER_WITNESS three-charge supply.
+    None currently proves the required discrepancy for arbitrary a_p.
+    Status: WX.
+
+  ROUTE CONSEQUENCE
+    D10 and D11 are no longer merely candidates: they are AX by complete
+    finite derivations. D14 is also AX as an exact periodic conditioning
+    identity. They are not yet Lean-verified and are not BX.
+    The preferred route now has a precise early-stage theorem and a precise
+    transition obstruction. Do not claim D14 closes D12 globally.
+
+UPDATED ACTIVE OBLIGATIONS
+  WX: 4
+    D05: parent Maier-Pomerance estimate.
+    D12: survivor-conditioned first-removal estimate across all large primes.
+    D13: aggregate first-removal budget.
+    D15: periodic-to-short-interval discrepancy transition.
+  D08/D09 remain inactive alternative Bonferroni-Gram route.
+  D06 remains a stronger optional child.
+  AX: D10, D11, D14 (complete on-paper finite identities; Lean verification
+  still pending).
