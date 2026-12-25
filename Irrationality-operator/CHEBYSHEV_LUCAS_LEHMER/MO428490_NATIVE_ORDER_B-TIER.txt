@@ -1139,3 +1139,51 @@ The latest operator attachment adds 18 lines relative to the preceding
 82-line NativeImports version (+18 to total and +18 to delta).
 
 Remaining WX endpoints: 4
+
+
+37. PELL / c=4 LUCAS-U NATIVE OPERATOR PRECOMPILE #05
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  97b72fbd8e3229da7a4452a9a1c3a2983bbe3ce6
+Native source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/PellMatiyasevic.lean
+For Pell parameter a=2, the y-coordinate recurrence is:
+  yn(0)=0, yn(1)=1, yn(n+2)=4*yn(n+1)-yn(n),
+matching U_n(4).
+
+Attached operators:
+  Pell.pell, Pell.xn, Pell.yn,
+  Pell.yn_zero, Pell.yn_one, Pell.yn_succ,
+  Pell.yn_add, Pell.yz_sub, Pell.yn_succ_succ,
+  Pell.xy_coprime, Pell.y_dvd_iff, Pell.y_mul_dvd,
+  Pell.dvd_of_ysq_dvd, Pell.yn_modEq_two.
+
+These provide recurrence, addition/subtraction, coprimality, and
+index-divisibility inputs for c=4. y_dvd_iff alone is not the full
+strong-divisibility gcd theorem; that bridge remains a proof obligation.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-05
+  Test request file requests/mo428490-native-precompile-e04-20261225-05.json
+  publication acknowledgement ff90e1f34d7d3387e93391389987ddbcffdbdc81
+  source commit 97b72fbd8e3229da7a4452a9a1c3a2983bbe3ce6
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back and execution state are recorded in the precompile
+document. Classification remains ! PRECOMPILE ONLY.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 118
+  total 925
+Baseline 526 lines; net +399 Lean lines.
+The #05 native operator expansion added 18 lines over the prior
+100-line NativeImports version (+18 total and +18 delta).
+
+Remaining WX endpoints: 4
