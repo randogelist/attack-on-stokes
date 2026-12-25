@@ -1,0 +1,131 @@
+PCDQ NEWTON FACE AND LARGE-q INVERSE DEGREE — B-TIER
+2026-12-25
+Target: https://github.com/lefttosolve2/open-math-agents/pull/355779
+Native PC31 convergence and general ordered receiver: PCDQ_ALGEBRAICITY_RESIDUAL_B-TIER.txt.
+This is a rigorous paper-level restriction of possible algebraic relations.
+No algebraicity claim or native kernel PASS for the new lemmas.
+
+1. LITERATURE CXs, EXACT MATCH.
+Grimmett, The Random-Cluster Model, Theorem 7.34 (d>=3):
+https://www.statslab.cam.ac.uk/~grg1000/books/rcm1-1.pdf#page=192
+With t=q^(-1/d), c_d(q)=1-t+O(t^2). For d=2 use the exact square-lattice
+formula of Beffara-Duminil-Copin (https://arxiv.org/abs/1006.5073).
+Also Grimmett Prop. 5.11 (wired one-arm convergence, including the volume
+comparison used in its proof): https://www.statslab.cam.ac.uk/~grg1000/books/rcm1-1.pdf#page=110
+Thm. 5.5 and 5.10: critical comparison and continuity with correct wired measure.
+These identify the actual literature interfaces for OrderedBackend and
+CX_FKComparison. Native formal matching of the real-q backend is still pending.
+Define z(q)=1-c_d(q), so z(q)/t tends to 1, and w=1/z tends to infinity.
+
+2. NEWTON-FACE CANCELLATION.
+Suppose 0 != P(q,p) in Z[q,p] vanishes at p=c_d(q) for all q>=1.
+Put R(X,Z)=P(X,1-Z)=sum_(i,j) a_(i,j) X^i Z^j, support S nonempty.
+Let M=max_(S)(di-j). Along q=t^(-d), z=t*u(t), u(t)->1, normalize:
+  0=t^M R(t^(-d),t*u(t))
+   =sum_S a_(i,j) t^(M-di+j) u(t)^j.
+M may be negative but all exponents in the last sum are nonnegative.
+Passing to t=0 gives the exact integer equation
+   sum_{(i,j) in S: di-j=M} a_(i,j)=0.
+There must be at least two leading exponents, differing by multiples of d
+in the j coordinate. Thus degree_Y P = degree_Z R >= d.
+In particular no rational function of q represents the physical curve
+in any dimension >=2; in d=2 the known relation achieves degree 2.
+
+Furthermore face polynomial F(U)=sum_(di-j=M) a_(i,j) U^j
+equals U^r B(U^d), where r is its least exponent and B(1)=0.
+Hence U^d-1 divides F(U) over Z[U].
+If degree_Y P=d then there are exactly two face monomials at j=0,d,
+their i indices are consecutive, and their coefficients are opposites.
+All other monomials have lower weight. Writing
+ R(X,Z)=A(X) Z^d+sum_{j=1}^{d-1} B_j(X) Z^j+C(X),
+one obtains deg A=deg C+1, lc A=-lc C, deg B_j<=deg A-1.
+The normalized polynomial has a simple root U=1 at t=0, so a degree-d
+relation forces an actual analytic germ in t near 0 with rational Taylor
+coefficients (recursive implicit function theorem). This is only a
+necessary consequence of the existence of that relation.
+
+3. MINIMAL BIDEGREE (1,d) CLASSIFICATION.
+For deg_X P<=1 and deg_Y P<=d, Section 2 forces deg_Y=d, deg_X=1:
+ R(X,Z)=a X Z^d + sum_{j=0}^d b_j Z^j, a !=0, b_0=-a.
+Divide by a Z^d for Z=z>0. Every such relation is equivalent to
+    q=w^d + c_(d-1) w^(d-1)+...+c_0, c_j in Q.
+This converts a whole bivariate library search into a monic inverse
+polynomial search in d rational coefficients. If deg_X=1 but deg_Y>d,
+the analogous inverse is a rational function with polynomial growth w^d.
+The exact degree bound excludes all degree_Y<d candidates unconditionally
+at paper level, relative only to the established published asymptotic.
+
+4. CONSTRUCTIVE FINITE-VOLUME PRESSURE JETS.
+Potential stronger exclusion. No uniform error estimate is claimed yet.
+Use q=t^(-d), w=t^(-1)u, with u near 1, v=w-1.
+For a finite free box V, normalize Z_free by q^|V|. The FK term for
+an edge configuration A has weight q^(-rank(A)) v^|A|,
+rank(A)=|V|-k(A). For a nontrivial connected component with s vertices
+and e open edges its least t-power is d(s-1)-e.
+The edge boundary bound follows from projecting a finite S onto each
+coordinate hyperplane and applying Loomis-Whitney:
+ e <= d(s-s^((d-1)/d)).
+Thus s>=3 has least power >=d(s^((d-1)/d)-1)>d for d>=3.
+For s=2 there is one edge with least power d-1.
+Two disjoint one-edge components contribute order 2(d-1)>d.
+Consequently through order d in formal t, the free normalized log
+partition is exactly |E| (w-1)/q, with all other terms of order >d.
+This is a coefficient calculation for every fixed finite box.
+
+For ordered boundary spins fixed to color 1, normalize the Potts partition
+by w^(number of bonds including boundary bonds). Consider S, the set of
+vertices of non-1 color, decomposed into m connected monochromatic
+components and c distinct non-1 colors (c<=m). For a given partition pattern
+the color multiplicity is (q-1)(q-2)...(q-c), a polynomial in q.
+If b counts disagreeing bonds, sum of the component edge boundaries
+equals twice the number of boundaries between distinct non-1 components
+plus the boundary of S. Consequently
+ b=(|boundary S|+sum_components |boundary component|)/2
+   >=d |S|^((d-1)/d)+dm.
+Hence b-dc>=d |S|^((d-1)/d)>d for |S|>=2. A single spin defect has b=2d,
+c=1 and contributes (q-1) w^(-2d), of order t^d.
+Through order d the ordered normalized formal log partition is therefore
+exactly |V_interior| (q-1) w^(-2d).
+Color multiplicities are polynomial, so the coefficient argument is
+formally rational in q even though the spin counting is for integer q.
+The volume-normalized leading coefficients converge to d and 1
+respectively as boxes grow. A finite-volume Taylor coefficient result
+does NOT justify exchanging t->0 and the thermodynamic limit.
+
+5. THE PRECISE NEW PRESSURE-TAIL OBLIGATION (OPEN).
+Need a quantitative cluster/contour argument for the TWO phase pressures
+evaluated at coexistence, uniformly after thermodynamic limit, giving
+ f_free = log q + d(w-1)/q + o(q^-1)
+ f_wired = d log w + (q-1)w^(-2d) + o(q^-1).
+The formal coefficient donors in Section 4 identify the leading terms;
+they do not prove this uniform remainder. The published Pirogov-Sinai
+construction and convergent polymer representations are the candidates,
+e.g. Grimmett Theorems 7.33, 7.42 and Gheissari-Sinclair Sec. 5
+(https://arxiv.org/pdf/2207.11195). Must obtain a uniform estimate for
+the restricted phase pressures with the same physical critical point.
+No use of an uncontrolled metastable pressure or swapping limits.
+
+If this precise tail is proved, coexistence pressure equality implies
+ d log w - log q = d(w-1)/q - (q-1)w^(-2d)+o(q^-1).
+Exponentiate: since w~q^(1/d), q times the square of the RHS tends to zero
+for d>=3, and q(q-1)/w^(2d) tends to 1. Hence
+     q = w^d - d w + (d+1) + o(1).
+Under minimal bidegree (1,d), the exact inverse polynomial must therefore
+be q=w^d-dw+(d+1). For w>=1 this polynomial is >=2 (derivative nonnegative,
+value at w=1 is 2). It cannot satisfy q=1. Thus the tail would exclude
+the entire minimal bidegree (1,d), not merely one guessed formula.
+For a rational inverse q=N(w)/D(w), its polynomial part would be fixed:
+ q=w^d-dw+d+1+R(w)/D(w), deg R<deg D.
+A nonzero proper rational correction would be mandatory.
+This is a sharply targeted follow-next task, not a result of the existing
+first-order asymptotic alone.
+
+6. LEAN PRELEAN.
+Spine.PCDQNewtonFace: 88c7a3936f88c28b1bd9b118117166d9113fb1fe
+ PCDQ_NEWTON_NORMALIZED_LIMIT
+ PCDQ_NEWTON_NORMALIZED_ZERO
+ PCDQ_NEWTON_FACE_DEGREE_LOWER_BOUND
+The finite-sum donor operates on normalized monomials with nonnegative
+powers, avoiding negative real powers and symbolic Laurent manipulations.
+It has not been native compiled and is not the physical high-q theorem.
+The literature and polynomial substitution attachment are tracked separately.
