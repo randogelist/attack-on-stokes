@@ -63,3 +63,32 @@ compiler result is claimed. The conditional theorem must finish on the
 assigned native E worker before receiving a conditional-formal-closure
 signal. The stronger near-linear endpoint `Y(x) << x^(1+o(1))` is not
 claimed.
+
+
+## D12 conditional Maier–Pomerance closure
+
+The current primary spine is recorded in
+[ERDOS687_ACTIVE_SPINE.md](ERDOS687_ACTIVE_SPINE.md).
+
+The new Lean module
+[ConditionalClosure.lean](Erdos687/Spine/ConditionalClosure.lean)
+defines the explicit input structure `Spine.D12Input`. It contains:
+- a uniform finite survivor certificate for every prime cutoff and every
+  arbitrary forbidden-residue assignment;
+- a growth majorant of order
+  `x * log(x)^2 * log(log x)^C` for one fixed nonnegative C.
+
+From this input, the module is intended to prove:
+1. no interval of length at least the survivor bound is covered;
+2. the exact supremum function `Problem687.Y` is bounded by that majorant;
+3. the selected LeftToSolve parent endpoint `ERDOS687_R1_H1`;
+4. the all-epsilon Maier–Pomerance target via the existing verified
+   parent-to-target reduction.
+
+Package-root theorem:
+`Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE`.
+
+Evidence: source prepared and published; no native compilation result is
+claimed. The D12 structure is an explicit CX parameter, not an axiom.
+The wrapper does not prove the local occupancy estimate or its weighted
+error budget. Those remain the unresolved mathematical input.
