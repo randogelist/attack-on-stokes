@@ -398,3 +398,41 @@ The complete D100 decomposition is now:
 D127's pure bound is not used as evidence. D128 is the corrected
 conditional interface. D95/D100 remains WX.
 Lean source delta: +0. No precompile or serious worker request.
+
+
+## Pre-Lean rounds 67–70 — D133-D136
+
+D133 gives a uniform principal-character mean bound for the actual
+moving CRT tuple. For a tuple K mod l with gcd(K,l)=g and L=l/g,
+the p-average is a reduced-residue count in t consecutive integers
+modulo L. Inclusion-exclusion yields discrepancy at most
+2*2^ω(L)/φ(L). Summing over tuples gives
+  |PrincipalMean_l(A,a,s)|
+   ≤2∏_{q|l}[m_q+(ν_q-m_q)2/(q-1)].
+
+D134 averages the local product over uniform r-subsets A⊂[1,K].
+D125's divisibility assignment estimate gives an exp(O(r)) average.
+With D126's uniform optimizer coefficient majorant and Rankin:
+  E_A Σ_{l≤X}|α_l(A)|*|PrincipalMean_l|
+    ≤ C X exp(O(r))(log(2X))^9.
+This controls the weighted principal contribution before outer
+prime-block and moment normalization.
+
+D135 uses multiplicative-character Parseval on the combined CRT
+tuple function. Its exact coefficient L2 mass is
+  ∏_{q|l}V_q(h,A),
+where V_q=ν_q² for q|h and V_q=ν_q(q-ν_q)/(q-1) otherwise.
+Under CX_DirichletGRH, this yields a per-frequency nonprincipal
+bound with factor √(Pφ(l)) times the local square-root product.
+D136 Rankin-sums that product:
+  Σ_{l≤X}W_r(l)H_l(A)
+    ≪X exp(O(r))(log(2X))^(C√r).
+But the resulting complete bound after individual-modulus GRH and
+absolute l-summation is ≪√P X^(3/2) times logarithmic factors,
+which is not small at X≈P. A mean-value large sieve over moduli or
+a shorter-modulus decomposition is still needed.
+
+Classification: D133-D134 AX on paper for the principal mean;
+D135-D136 conditional AX estimates, insufficient scale. D95/D100
+remains WX. No Lean source change or worker submission.
+Lean source delta: +0.
