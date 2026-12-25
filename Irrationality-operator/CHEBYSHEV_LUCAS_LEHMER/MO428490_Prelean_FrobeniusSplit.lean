@@ -112,4 +112,23 @@ theorem frobenius_fixes_traceUnit_of_isSquare_discriminant
   rcases hD.exists_sq with ⟨s, hs⟩
   exact frobenius_fixes_traceUnit_of_discriminant_square c s hs.symm
 
+/-- In the square-discriminant branch, Frobenius fixes the
+selected trace unit, giving the q−1 order bound. -/
+theorem traceUnit_order_dvd_card_sub_one_of_isSquare
+    (c : K) (hD : IsSquare (c^2 - 4)) :
+    orderOf (traceUnit c) ∣ Fintype.card K - 1 := by
+  have hfix :=
+    frobenius_fixes_traceUnit_of_isSquare_discriminant (K := K) c hD
+  have hq : (traceUnit c) ^ Fintype.card K = traceUnit c := by
+    simpa only [FiniteField.coe_frobeniusAlgHom] using hfix
+  have ht := traceUnit_ne_zero (K := K) c
+  have hcard : 1 ≤ Fintype.card K := Fintype.card_pos
+  have hpow : (traceUnit c) ^ (Fintype.card K - 1) = 1 := by
+    have hmul :
+        (traceUnit c) ^ (Fintype.card K - 1) * traceUnit c =
+          1 * traceUnit c := by
+      rw [← pow_succ, Nat.sub_add_cancel hcard, hq]
+    exact mul_right_cancel₀ ht hmul
+  exact orderOf_dvd_iff_pow_eq_one.mpr hpow
+
 end OMA.MO428490_Prelean_FrobeniusSplit
