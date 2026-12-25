@@ -598,3 +598,15 @@ C_add_two, S_add_two, C_eq_S_sub_X_mul_S, S_add_one, and S_eq.
 The evaluated trace-add proof is oriented using the symmetry of C_mul_C.
 All are static candidates and remain uncompiled. No Leaner-04 request,
 worker diagnostics, or axiom audit is available in this session.
+
+
+16. PRE-LEAN NAMESPACE COLLISION AVOIDANCE (2026-12-25)
+Layer 1 is self-contained and therefore deliberately uses namespace:
+  OMA.MO428490_Prelean_Layer1
+This avoids duplicate declarations if Layer 0
+(OMA.MO428490_Prelean) and Layer 1 are both built in the same package.
+Latest Layer 1 source commit:
+  d550f3396475c3032bcf89c3bd8c10143b05f59f
+Latest candidate declaration names are qualified by
+OMA.MO428490_Prelean_Layer1.
+No compile or axiom audit was performed.
