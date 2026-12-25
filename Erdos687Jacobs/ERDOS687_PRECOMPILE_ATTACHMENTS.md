@@ -1612,3 +1612,56 @@ No new Leaner request submitted. The prior immutable request targets
 the earlier 63-line source snapshot. New source should be resubmitted
 only after the remaining finite reindexing proof is completed or the
 worker is explicitly asked for scoped diagnostics.
+
+
+## 57. D111 admission-free finite identity submitted to Leaner-02
+
+The D111 main theorem now has no sorry in source. Added the missing
+finite bridge lemmas:
+- d111_local_square_eq_signed_product: rewrites the product of local
+  squared Fourier sums as the signed Bool-indexed product.
+- d111_sum_over_extensions: sums a constant over all r-subsets
+  containing a fixed assignment image and obtains the binomial factor.
+- d111_exchange_filtered_sums: exchanges the finite offset and
+  assignment sums while preserving the image-containment predicate.
+
+Together with the existing:
+- d111_signed_product_expand via pinned Mathlib Finset.prod_univ_sum;
+- d111_mem_signed_assignments_iff via Fintype.mem_piFinset;
+- d111_count_extensions via Finset.card_filter_powersetCard_subset;
+
+the main proof now:
+1. rewrites each local square as the signed product;
+2. expands to assignments using prod_univ_sum;
+3. converts dependent-product membership to image containment;
+4. exchanges the finite sums;
+5. counts extensions of each image;
+6. handles the impossible image-cardinality branch by emptiness.
+
+Current source readback:
+  D111Attempt.lean: 177 lines.
+  sorry count: 0.
+  package root imports D111Attempt.
+
+Immutable Leaner-02 request:
+  request_id: erdos687-d111-complete-finite-identity-e02-20261225-09
+  source commit: 14fa68354f28358b8ddae13479574cbdc3cab2a1
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-02
+  scheduler publication commit: a35bdd9a4af539295ceff9e4ba97e47d782b57f8
+  exact request readback: ab94694267b734203a1ea6afacd3465da9954b2a
+
+State: SUBMITTED by publication acknowledgement and exact request readback.
+No QUEUED/RUNNING/FINISHED observation. No polling. The source is
+admission-free for D111, but compilation/kernel verification is pending.
+Therefore !! is not emitted yet.
+
+This closes the finite combinatorial D111 identity at source level;
+it does not close the separate D90 D95/D100 arithmetic endpoint.
+
+Lean source delta this round:
+  prior source: 98 lines;
+  current source: 177 lines;
+  delta: +79 lines.
+  no package-root import change.
