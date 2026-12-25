@@ -6513,3 +6513,90 @@ Next:
 3. Preserve ε_p ε_q in the signed double sum.
 4. The only active WX remains the normalized rough-number CRT
    Gram discrepancy operator estimate below (1−H)√N.
+
+
+## 213. D293 — Signed Ramanujan Gram split
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SignedRamanujanGram.lean
+Source blob:
+  e480e8507e1f2fd4c4d4c3d6401a835319208b47
+Static source length: 70 lines.
+
+Defines the full ordered signed prime-pair quadratic form,
+its diagonal part, and its ordered off-diagonal part. The
+identity
+  Q = Q_diag + Q_offdiag
+retains every ε_p ε_q term and makes no positivity or
+cancellation assumption. It is the assembly receiver for the
+D288 diagonal formula and D290 semiprime CRT off-diagonal
+formula.
+
+The prime index family and its map to moduli are explicit;
+distinct-prime and sign constraints must be supplied by the
+eventual arithmetic specialization.
+
+## 214. D294 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Source blob:
+  50d0918d9733756239d790d99405123f7872e640
+Static source length: 38 lines.
+
+Added:
+  Spine.PAP687.SignedRamanujanGram
+
+The direct prefix now collects the exact prime-pair identities,
+semiprime divisor expansion, full-box Gram normalization,
+restricted discrepancy, and signed diagonal/off-diagonal
+assembly.
+
+## 215. CORRECTION — Distinct local centers are essential
+
+The first draft of SemiprimeCRTData used the same integer center
+for both prime factors. That did not represent the adversarial
+pair (b_p,b_q). The current structure has separate centerP and
+centerQ and an explicit joint CRT class center. The joint
+divisibility equivalence is a supplied CRT certificate:
+  p | n−centerP ∧ q | n−centerQ
+    ↔ pq | n−center.
+The semiprime packet and four-term divisor expansion now use
+the two distinct local centers. This is the correct D180/R3
+interface. The CRT certificate has not been derived from
+center_mod_p/center_mod_q in Lean yet.
+
+## 216. Updated inventory
+
+New module:
+- SignedRamanujanGram.lean: 70 lines.
+Prefix extension:
+- PreleanPrefix.lean: +1 line.
+SemiprimeCRTAdapter source was corrected to separate local
+centers; its static source length is now 162 lines.
+
+Batch candidate Lean delta: +71 lines.
+Cumulative candidate Lean delta: +4,192 lines across 77
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The import prefix remains uncompiled.
+
+Next:
+1. Derive SemiprimeCRTData.joint_dvd_center from the actual
+   CRT center and coprimality, rather than accepting it as a
+   field.
+2. Instantiate the prime index as a finite set of distinct
+   primes and the selector b_p, ε_p.
+3. Rewrite the full signed Gram with D288's diagonal and
+   D290's off-diagonal occupancy formulas.
+4. Subtract the D184 full-box main term with the D185/D283
+   normalization fixed.
+5. Prove the resulting uniform discrepancy operator estimate
+   below (1−H)√N.
+
+Active primitive WX remains one: the normalized rough-number
+CRT Gram discrepancy operator estimate, uniformly over all
+adversarial centers and sparse signed selectors, below the
+D177 threshold.
