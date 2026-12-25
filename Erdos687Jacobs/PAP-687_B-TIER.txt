@@ -10127,3 +10127,98 @@ sieved population's local density.
 No such bound is proved here. D389 is exact and D390 is a
 sufficient criterion for HM. The active primitive WX remains
 PAP-687/HM.
+
+
+
+## 327. CORRECTION — D390's p/log p generating-function target is impossible
+
+Define
+  G_p(t)=e^{−(N/p)t}Σ_{b mod p}e^{tM_p(b)}.
+Then G_p(0)=p. By the maximum-modulus principle,
+  max_{|t|=ρ}|G_p(t)| ≥ |G_p(0)|=p
+for every ρ>0.
+
+Therefore D390's proposed bound O(p/log p) cannot hold.
+The logarithmic saving belongs to the prime summation in
+D145, not to the per-prime generating function.
+
+The correct sufficient bound is
+  max_{|t|=ρ}|G_p(t)|≤C p
+uniformly for ρ≈sqrt(kp/N), p∼P, and all admissible
+rough populations and translations.
+
+Then Cauchy's estimate gives
+  μ_{2k}(p)
+   ≤ (2k)! ρ^{-2k} C p
+   ≪ C_1^k k^k N^k p^{1−k}.
+Summing over p∼P and using π(P)≪P/logP yields exactly
+  Σ_{p∼P}μ_{2k}(p)
+   ≪ C_2^k k^k N^k P^{2−k}/logP,
+which is D145's HM target.
+
+Thus the corrected analytic endpoint is the uniform
+centered occupancy generating-function bound O(p), not
+O(p/log p). The bound is compatible with G_p(0)=p and
+has exactly the required scale.
+
+
+## 328. D391 — Normalized characteristic-function formulation
+
+Write λ=N/p and define the empirical occupancy distribution
+  ν_p(s)=#{b mod p:M_p(b)=s}, 0≤s≤N.
+Then
+  G_p(t)=Σ_{s=0}^N ν_p(s)e^{t(s−λ)}.
+
+At t=iτ, this is the characteristic function of the
+centered occupancy multiset, and the trivial bound is
+  |G_p(iτ)|≤p.
+The required Cauchy circle is complex, not purely imaginary.
+For t=u+iτ with |t|=ρ,
+  |G_p(t)|≤Σ_b e^{u(M_p(b)−λ)}.
+Thus it is enough to prove the one-sided real exponential
+moment bounds
+  Σ_{b mod p} exp(u(M_p(b)−λ))≤C p
+for both signs of u with |u|≤ρ.
+
+The negative-u side is automatic:
+  Σ_b e^{u(M_b−λ)}≤p e^{−uλ}
+                  ≤p e^{|u|λ}
+for u≤0 only gives a potentially large factor and is not
+uniformly O(p) unless |u|λ=O(1). A sharper convexity/Jensen
+argument is needed; no automatic bound is claimed.
+
+For u>0, the estimate is a genuine upper-tail exponential
+moment bound for rough-number occupancies. It is the same
+arithmetic difficulty as HM, but now in a compact generating
+function form.
+
+A useful exact normalization is
+  G_p(t)/p
+   = e^{−λt} (1/p)Σ_b e^{tM_b},
+with mean occupancy p^{-1}Σ_b M_b=N/p=λ.
+Jensen gives
+  (1/p)Σ_b e^{uM_b}≥e^{uλ},
+so G_p(u)/p≥1 for real u. The desired O(p) upper bound
+requires a uniform bound on the exponential excess over
+the mean at u≈sqrt(k/λ), not just control of the mean.
+
+
+## 329. D392 — Final analytic spine correction
+
+Replace D390 in the canonical spine by:
+  Uniform complex generating-function estimate
+    max_{|t|=ρ}|G_p(t)|≪p,
+  ρ≈sqrt(kp/N),
+  uniformly for p in each dyadic block and the full
+  adversarial rough-number population.
+
+Then Cauchy plus prime counting gives HM with the exact
+D145 logarithmic factor.
+
+This is equivalent in strength to the required high-moment
+bound for the purposes of PAP. It is a useful analytic
+formulation, not a proof. The actual roughness distribution
+still has to be used to establish the exponential excess bound.
+
+The previous p/log p target is withdrawn as impossible.
+Active primitive WX remains one: PAP-687/HM.
