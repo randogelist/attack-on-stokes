@@ -7,8 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 Totalized fderiv is not additive on arbitrary functions. Restricting
 the carrier to globally smooth functions makes the differentiability
-hypotheses available by construction. The ordered-word Leibniz theorem
-can then be instantiated without an invalid global additivity claim.
+hypotheses available by construction.
 -/
 
 namespace OMA.S_mo_152672.Spine
@@ -19,18 +18,19 @@ open scoped ContDiff
 variable {d : ℕ}
 abbrev SmoothEuc (d : ℕ) := EuclideanSpace ℝ (Fin d) → ℝ
 
-/-- Smooth scalar functions form a subring of all scalar functions. -/
 def smoothScalarSubring (d : ℕ) : Subring (SmoothEuc d) where
   carrier := {f | ContDiff ℝ ∞ f}
-  zero_mem' := contDiff_const
-  one_mem' := contDiff_const
+  zero_mem' := by
+    change ContDiff ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin d) => (0 : ℝ))
+    exact contDiff_const
+  one_mem' := by
+    change ContDiff ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin d) => (1 : ℝ))
+    exact contDiff_const
   add_mem' := fun hf hg => hf.add hg
   mul_mem' := fun hf hg => hf.mul hg
   neg_mem' := fun hf => hf.neg
 
-/-- The carrier on which all coordinate derivatives are legitimate
-derivations. -/
-abbrev SmoothScalar (d : ℕ) := smoothScalarSubring d
+abbrev SmoothScalar (d : ℕ) := ↥(smoothScalarSubring d)
 
 /-- Coordinate differentiation preserves the smooth scalar subring. -/
 noncomputable def smoothPartialDeriv (i : Fin d) :
@@ -66,7 +66,7 @@ private theorem smoothPartialDeriv_mul (i : Fin d)
   apply Subtype.ext
   exact congrFun (partialDeriv_mul f.2 g.2 i)
 
-private theorem smoothPartialDeriv_orderedWord_leibniz
+theorem smoothPartialDeriv_orderedWord_leibniz
     (w : List (Fin d)) (f g : SmoothScalar d) :
     orderedWordDeriv smoothPartialDeriv w (f * g) =
       ((orderedWordSplits w).map
