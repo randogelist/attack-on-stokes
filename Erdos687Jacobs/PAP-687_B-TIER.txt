@@ -6266,3 +6266,60 @@ Next:
 
 Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate below (1−H)√N.
+
+
+## 201. D285 — Squarefree prime-coordinate CRT attachment
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SquarefreeCRTAttachment.lean
+Source blob:
+  c6ff401fe2d3d45b5cdbe55d83ac29e15be889fe
+Static source length: 50 lines.
+
+Packages a finite family of distinct prime moduli, pairwise
+coprimality, and the native CRT equivalence certificate. It
+provides the injectivity of the global-to-local coordinate map
+and positivity of the product modulus. This makes the hypotheses
+behind D280's dependent CRT box explicit. The native CRT
+equivalence remains a supplied field, not proved by this module.
+
+## 202. D286 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  1e0cbff4b7130380d1c0206e8f07d59ad9aa80eb
+Static source length: 35 lines.
+
+Added:
+  Spine.PAP687.SquarefreeCRTAttachment
+
+The prefix now includes the explicit squarefree prime-coordinate
+CRT attachment after the normalized Gram adapter.
+
+## 203. Updated inventory
+
+New module:
+- SquarefreeCRTAttachment.lean: 50 lines.
+Prefix extension:
+- PreleanPrefix.lean: +1 line.
+
+Batch candidate Lean delta: +51 lines.
+Cumulative candidate Lean delta: +3,911 lines across 74
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The import prefix remains uncompiled.
+
+Critical path now has explicit:
+- D184 full-box tensor kernel;
+- D185 raw N/d normalization;
+- D180 normalized incidence N/d² normalization;
+- squarefree CRT coordinate assumptions;
+- D177 strict adjoint threshold.
+
+Remaining WX:
+prove the normalized rough-number CRT Gram discrepancy operator
+bound, uniformly over adversarial centers and sparse signed
+selectors, below (1−H)√N.
