@@ -49,7 +49,7 @@ theorem d111_signed_product_expand
     (A : Finset K) (z : Q → K → ℂ) :
     (∏ u : Q × Bool, ∑ k ∈ A, d111SignedFactor z u k)
       =
-    (∑ f ∈ Finset.piFinset (fun _ : Q × Bool => A),
+    (∑ f ∈ Fintype.piFinset (fun _ : Q × Bool => A),
       ∏ u : Q × Bool, d111SignedFactor z u (f u)) := by
   simpa using
     (Finset.prod_univ_sum
