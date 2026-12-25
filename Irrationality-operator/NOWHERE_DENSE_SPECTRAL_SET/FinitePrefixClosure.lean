@@ -93,8 +93,7 @@ theorem NDS_prefixMass_cast {d : ℕ} (q : ℕ) (A : Finset (GridIndex d)) :
     gridMass q A = ENNReal.ofReal (prefixMass q A : ℝ) := by
   rw [NDS_gridMass_ofReal]
   unfold prefixMass
-  push_cast
-  rfl
+  push_cast <;> rfl
 
 def PrefixStageGood {d : ℕ} (S : PrefixGridSchedule) (n : ℕ)
     (x : PrefixGridData d S n) : Prop :=
@@ -140,11 +139,23 @@ theorem NDS_prefixGrid_local {d : ℕ} (S : PrefixGridSchedule) (N : ℕ)
       exact h.2.2 i hi j hj
   exact ⟨aux x y he,aux y x (fun i hi => (he i hi).symm)⟩
 
+/-- Extend genuinely finite array data by empty carriers outside the prefix.
+The padding is not required to satisfy any spectral condition. -/
+def prefixBlank (d : ℕ) (S : PrefixGridSchedule) (n : ℕ) :
+    PrefixGridData d S n :=
+  (∅,∅,∅,fun _ _ => ⟨0,S.holePos n⟩)
+
+def prefixExtend {d : ℕ} (S : PrefixGridSchedule) (N : ℕ)
+    (u : ∀ i : Fin (N+1), PrefixGridData d S i.val)
+    (n : ℕ) : PrefixGridData d S n :=
+  if hn : n ≤ N then u ⟨n,Nat.lt_succ_of_le hn⟩ else prefixBlank d S n
+
 /-- Only one fixed schedule is needed, with arbitrary finite feasibility.
-This is the arithmetic endpoint to target by constructive search. -/
+Each existential quantifier is over an actual finite dependent product. -/
 def B01_finite_prefix : Prop :=
   ∃ d : ℕ, 2 ≤ d ∧ ∃ S : PrefixGridSchedule,
-    ∀ N, ∃ x : ∀ n, PrefixGridData d S n, PrefixGridFeasible S N x
+    ∀ N, ∃ u : ∀ i : Fin (N+1), PrefixGridData d S i.val,
+      PrefixGridFeasible S N (prefixExtend S N u)
 
 /-- Native finite-to-infinite bridge for the exact B01 receiver. -/
 theorem NDS_B01_of_finite_prefix (h : B01_finite_prefix) :
@@ -154,7 +165,9 @@ theorem NDS_B01_of_finite_prefix (h : B01_finite_prefix) :
       ∀ N, PrefixGridFeasible S N x := by
     apply NDS_finite_prefix_compact (PrefixGridFeasible S) (NDS_prefixGrid_local S)
     intro N
-    obtain ⟨x,hx⟩ := hfinite N
+    obtain ⟨u,hu⟩ := hfinite N
+    let x := prefixExtend S N u
+    have hx : PrefixGridFeasible S N x := hu
     refine ⟨x,?_⟩
     intro n hn
     exact ⟨fun i hi => hx.1 i (hi.trans hn),
