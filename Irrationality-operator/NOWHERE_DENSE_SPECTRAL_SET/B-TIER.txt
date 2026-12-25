@@ -175,3 +175,72 @@ a genuine non-product example meeting these conditions.
 No silent compactification: |K\A|>0 is a necessary property, not
 something to dismiss by replacing A with its closure.
 No Lean compile in R2; Delta Lean lines +0.
+
+R3 — SYMMETRIC DIFFRACTION CLOSURE DEFECT AND LATTICE OBSTRUCTION
+Source: Lev–Matolcsi, https://arxiv.org/html/1904.12262, Theorem 3.1,
+proof of Theorem 1.5, Example 3.4.
+N10 — SYMMETRIC RECEIVER
+For an actual spectrum Lambda, the finite normalized autocorrelations are
+ gamma_R = (1/#Lambda_R) delta_{Lambda_R} * delta_{-Lambda_R}.
+They are positive, even, and have nonnegative Fourier transforms.
+A vague limit gamma is positive and even; its positive Fourier measure
+is even too. LM prove
+  hat(gamma)=M(delta_0+nu),  1_A*nu=1_{A^c} a.e.,
+  nu(Delta(A))=0,
+where M=|A|. Thus this PARTICULAR weak-tiling measure nu is symmetric.
+Its atomic/ac/singular-continuous parts are also symmetric by uniqueness.
+Do NOT assume the diffraction is pure point: LM Example 3.4 provides
+an actual unit-cube spectrum whose weak tiling has singular continuous mass.
+This closes the symmetry supply on paper by the published construction,
+not by assuming all possible weak-tiling measures symmetric.
+
+N11 — HALF-MASS ESSENTIAL CLOSURE CEILING
+Use K=essential support, D=K\A and N06. Since nu is symmetric,
+  integral_A (1_D*nu)(x) dx
+   = integral_D (1_A*nu)(y) dy
+   = |D|.
+The first equality follows from Tonelli and reflection invariance:
+ integral nu(dt) integral 1_A(x)1_D(x-t) dx
+   = integral nu(dt) integral 1_D(y)1_A(y-t) dy.
+N06 shows the left side >=|A|. Therefore
+  |K\A| >= |A|,    2|A| <= |K|.
+This strictly strengthens N04 and N07 (and bounds every containing box).
+The same argument for the singular-continuous part, nu_sc, proves
+  |A| <= integral_D (1_A*nu_sc) <= |D|.
+As a result a weak-tiling measure derived from a hypothetical bounded
+nowhere-dense spectrum MUST transfer at least M units of cross-mass
+from the closure defect D through a singular-continuous component.
+A genuine spectral set with nonempty interior is not subject to N06;
+LM's cube example does not contradict this result.
+
+N12 — LATTICE DIFFERENCE OBSTRUCTION (independent of literature CX)
+For any full-rank lattice L in frequency space, let L* be its dual,
+v=covol(L*), and P(x)=sum_{t in L*}1_A(x+t), on its torus.
+Boundedness gives a finite uniform upper bound for P on a fundamental
+cell. Since A is nowhere dense and bounded, only finitely many relevant
+closed translates occur there: a positive-measure open torus region
+U has P=0. With normalized Haar probability on the torus, mean(P)=M/v
+and Fourier coefficient at ell in L is hat(1_A)(ell)/v.
+Parseval therefore gives
+  sum_{ell in L\{0}} |hat(1_A)(ell)|^2
+    = v^2 integral_torus |P-M/v|^2
+    >= M^2 Haar(U) > 0.
+Consequently Z(hat(1_A)) union {0} cannot contain any full-rank lattice.
+A spectrum Lambda satisfies Lambda-Lambda subset zero set union {0},
+so its difference set (even its closure) cannot contain any full-rank
+lattice. In particular NO periodic spectrum, NO full-rank lattice coset
+contained in an orthogonal frequency set, and NO arbitrarily large
+approximate grids with a fixed invertible limiting basis.
+For the approximate-grid version: if a_j+B_j k+e_{j,k} in Lambda for
+all k in [-j,j]^d intersect Z^d, B_j -> B invertible and max errors ->0,
+then Bk is a limit of nonzero spectral differences for each k !=0.
+Continuity forces zeros at every Bk, contradiction.
+This uses actual periodization and torus Parseval, not just finite DFT.
+Native DFT donor provides finite orthogonality analogue, pending bridge.
+
+NEXT OPEN
+Either obtain a genuine-spectrum theorem forcing |A|>|K|/2 for
+some essential support geometry (not known), or force a full-rank
+lattice in the closure of the difference set (not known), or exclude
+the singular-continuous cross-mass for all nonperiodic spectra.
+No full closure; +0 newly compiled Lean lines.
