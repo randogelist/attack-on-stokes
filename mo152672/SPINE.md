@@ -31,7 +31,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 |
 +-- B2: Ordered weak calculus
 |   +-- S03 partialIter fold convention
-|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [CORRECTED SOURCE; compile pending]\n|   +-- S04c first-order weak product theorem           [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [CORRECTED SOURCE; compile pending]\n|   +-- S04c first-order weak product theorem           [SOURCE; compile pending]\n|   +-- S04d cutoff-test support lemmas                 [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
 |   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
 |   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
 |
@@ -126,4 +126,4 @@ exhaustion containment and the local identity χ=1 near V.
 - OPEN: no proof is present.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
-No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a source: `652c98ba46501a4d302911ead129f37b6b4a5c31`. Request `mo152672-b2a-e07-20261225-r3` is published. S04a has PASS evidence; S04b/S04c remain pending.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a package source: `ff093f1c61453ed143fa5c8981a41db3d56c493b`. Request `mo152672-b2a-e07-20261225-r3` is published and was RUNNING at last observation. S04a has PASS evidence; S04b/S04c remain pending. S04d adds compact-support and support-containment lemmas but has not been submitted.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
