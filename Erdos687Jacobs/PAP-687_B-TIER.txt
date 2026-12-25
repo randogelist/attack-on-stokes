@@ -11772,3 +11772,28 @@ Project identities indexed in the alias file:
 Corrections preserved: D363 all-block pointwise claim withdrawn; D390 p/log p target withdrawn; D402-D405 translated-coordinate factor classification withdrawn; D428 diagonal variance coefficient corrected. The alias file records scope limits and excludes invalid inferences.
 
 Evidence: AX identities and conditional receivers only as individually classified in the alias file. One active primitive WX: the FROZEN_ERDOS_MIN/PAP-687 inequality. No new BX, Lean declaration, or native verification is claimed.
+
+
+## 382. FROZEN_ERDOS_MIN — native pre-Lean alias
+
+Prepared source module:
+  Erdos687Jacobs/Spine/FrozenErdosMin.lean
+  module Erdos687Jacobs.Spine.FrozenErdosMin
+
+The new name is an abbreviation of the existing PAP687 carrier:
+  abbrev FROZEN_ERDOS_MIN : Type := PAP687
+and exposes:
+  frozenErdosMin_iff_PAP687
+  frozenErdosMin_budget
+  frozenErdosMin_conditional_closure
+
+The module imports PAPClosure and reuses the existing conditional
+PAP687 → Maier–Pomerance receiver. Erdos687Jacobs.lean imports this
+module. No duplicate hypothesis, admitted proof, or new endpoint
+was introduced. Static readback found no sorry in the new module,
+package root, PAPClosure, or D90Attempt.
+
+Evidence boundary: this is pre-Lean source preparation and static
+inspection only. No local Lean execution and no CI/worker request.
+Native compilation is UNKNOWN. No BX promotion; the strict
+occupancy budget remains the sole primitive WX.
