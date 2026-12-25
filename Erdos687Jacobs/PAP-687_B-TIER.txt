@@ -4428,3 +4428,109 @@ attempted.
 Active primitive WX remains one: quantitative PAP-specific
 finite-rank / multilinear Type-II bound for the floor-endpoint
 kernel, uniformly in the adversarial CRT center.
+
+
+## 107. D210 — Downstream Lean prelean: packet Parseval energy receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PacketEnergy.lean
+Source blob:
+  accf62d5c40034ab9081125279ec3ef664a01dbf
+Static source length: 69 lines.
+Imports CharacterPacket.lean.
+
+Definitions:
+  PAP687.packetEnergyCoefficient
+  PAP687.ParsevalFiniteCharacterSystem
+  PAP687.weightedPacketEnergy
+
+The Parseval identity is an explicit field of the finite
+character-system structure. It is not proved here from native
+Dirichlet-character orthogonality. The weighted-energy theorem
+transfers a uniform frequency-weight bound to a coefficient
+energy bound.
+
+This is the receiver needed for Li_76/Li_78 after the actual
+unit-group character system and its normalization are attached.
+
+Evidence boundary:
+- Prepared source only; no local Lean/Lake/kernel execution.
+- No main import or worker request.
+- Parseval field remains a mathematical attachment obligation.
+
+## 108. D211 — Downstream Lean prelean: finite adjoint and Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/AdjointGram.lean
+Source blob:
+  7829ccbc019ec5494a5d8b160ae7f002f39bf596
+Static source length: 73 lines.
+
+Definitions:
+  PAP687.finiteInner
+  PAP687.finiteOperator
+  PAP687.finiteAdjoint
+  PAP687.finiteGram
+
+Candidate exact identities:
+  PAP687.finiteOperator_adjoint
+  PAP687.finiteAdjoint_gram
+
+This module isolates finite matrix adjunction and the associated
+Gram quadratic form. It contains no arithmetic estimate for the
+PAP incidence matrix. The complex-sum proof scripts remain
+uncompiled candidates.
+
+## 109. D212 — Downstream Lean prelean: quantitative Gram budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/GramBudget.lean
+Current source blob:
+  ac5c903bc5eddca9b99e035e113b20b1536717b9
+Static source length: 66 lines.
+Imports AdjointGram and FiniteRank.
+
+Definitions/interfaces:
+  PAP687.ResidualPairingBound
+  PAP687.kernelPairing_budget
+  PAP687.SurvivorMargin
+  PAP687.survivorMargin_of_adjointBound
+
+The main exact composition states that a finite-rank pairing
+bound plus a residual-kernel pairing bound yields the combined
+bilinear budget. The strict survivor-margin receiver is stated
+separately. No bound is supplied for the PAP finite-rank term or
+the residual kernel.
+
+## 110. Updated downstream prelean inventory
+
+Prepared isolated modules:
+1. FiniteRank.lean — 73 lines.
+2. IntervalFubini.lean — 60 lines.
+3. ResidualConvolution.lean — 58 lines.
+4. EndpointKernel.lean — 75 lines.
+5. CharacterPacket.lean — 67 lines.
+6. PacketEnergy.lean — 69 lines.
+7. AdjointGram.lean — 73 lines.
+8. GramBudget.lean — 66 lines.
+
+Total candidate Lean delta: +541 lines.
+Verified Lean delta: +0 lines.
+
+No source module has been imported into main.lean. No local
+Lean/Lake/kernel execution. No native worker request. No serious
+attempt running. These files are prelean candidates only.
+
+Next dependency:
+- define the PAP-specific unit-group character system and prove
+  its Parseval/orthogonality attachment from native Mathlib;
+- instantiate finiteOperator with the centered incidence matrix;
+- express the adversarial one-residue-per-prime selector as the
+  sparse dual vector;
+- feed the actual PAP kernel into kernelPairing_budget;
+- retain the quantitative D177 strict margin as an explicit
+  target, not a theorem.
+
+Active primitive WX remains one: prove the PAP-specific
+finite-rank/multilinear endpoint-kernel estimate uniformly in the
+adversarial CRT center, with error below the D177 adjoint budget.
