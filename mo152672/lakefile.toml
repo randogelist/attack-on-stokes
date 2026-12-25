@@ -9,7 +9,10 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "Mo152672Prefix"
-roots = ["Mo152672.Main"]
+roots = [
+  "Mo152672.Main",
+  "Mo152672.Spine.Prefix",
+]
 globs = [
   "Mo152672.Spine.S01_CompactExhaustion",
   "Mo152672.Spine.S02_SmoothPlateauCutoff",
