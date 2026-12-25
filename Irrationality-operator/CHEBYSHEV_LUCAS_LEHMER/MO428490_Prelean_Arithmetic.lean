@@ -234,24 +234,21 @@ theorem idx_neg_three_mod1 {m : ℕ} (hm : m % 4 = 1) :
 
 /-- Discriminant coprimality for the two c=3 families. -/
 theorem coprime_five_of_not_dvd {n : ℕ} (h : n % 5 ≠ 0) :
-    Nat.Coprime n 5 := by
-  apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 5)).2
-  omega
+    Nat.Coprime n 5 :=
+  (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 5)).mpr (by omega) |>.symm
 
 /-- Discriminant coprimality for the two c=4 families. -/
 theorem coprime_twelve_of_odd_not_three {n : ℕ}
     (h2 : n % 2 = 1) (h3 : n % 3 ≠ 0) :
     IsCoprime (n : ℤ) 12 := by
-  have hc2 : Nat.Coprime n 2 := by
-    apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 2)).2
-    omega
-  have hc3 : Nat.Coprime n 3 := by
-    apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 3)).2
-    omega
+  have hc2 : Nat.Coprime n 2 :=
+    ((Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 2)).mpr (by omega)).symm
+  have hc3 : Nat.Coprime n 3 :=
+    ((Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 3)).mpr (by omega)).symm
   have hc4 : Nat.Coprime n 4 := by
-    simpa [show (4 : ℕ) = 2^2 by norm_num] using hc2.pow_right 2
+    simpa [show (4 : ℕ) = 2 ^ 2 by norm_num] using hc2.pow_right 2
   have hc12 : Nat.Coprime n 12 := by
-    simpa [show (12 : ℕ) = 4*3 by norm_num] using hc4.mul_right hc3
+    simpa [show (12 : ℕ) = 4 * 3 by norm_num] using hc4.mul_right hc3
   exact hc12.isCoprime
 
 end OMA.MO428490_Prelean_Arithmetic
