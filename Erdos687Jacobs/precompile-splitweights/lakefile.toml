@@ -1,0 +1,17 @@
+name = "Erdos687SplitWeightsCache"
+version = "0.1.0"
+defaultTargets = ["Erdos687SplitWeightsCache"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "TheEndOfRH"
+path = "../../The_end_of_rh"
+
+[[lean_lib]]
+name = "Erdos687SplitWeightsCache"
+srcDir = "../../FRONTIER_PRIME"
+roots = ["FRONTIER_PRIME.SplitWeights.Gram"]
