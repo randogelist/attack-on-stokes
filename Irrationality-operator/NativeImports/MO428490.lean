@@ -143,6 +143,13 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.yn_modEq_two
 
 
+/-! ## Prime-power one-step allocation theorem -/
+#check Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+#check Nat.Prime.pow_dvd_iff_le_factorization
+#check Nat.factorization_mul
+#check Nat.factorization_mul_apply_of_coprime
+#check Nat.factorization_prime_le_iff_dvd
+
 /-! ## Prime-power allocation across coprime Lucas factors -/
 #check Nat.eq_iff_prime_padicValNat_eq
 #check Nat.prod_primeFactors_pow_factorization
