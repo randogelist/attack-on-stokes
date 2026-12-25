@@ -68,7 +68,7 @@ theorem NDS_gridHalfCell_disjoint {d : ℕ} (q : ℕ) (hq : 0 < q)
 
 theorem NDS_gridHalfCell_volume {d : ℕ} (q : ℕ) (a : GridIndex d) :
     volume (gridHalfCell q a) = (ENNReal.ofReal ((q : ℝ)⁻¹))^d := by
-  rw [gridHalfCell,MeasureTheory.volume_pi_Ico]
+  rw [gridHalfCell,Real.volume_pi_Ico]
   have hdiff : ∀ i, gridHi q a i-gridLo q a i = (q : ℝ)⁻¹ := by
     intro i
     unfold gridHi gridLo
@@ -77,8 +77,8 @@ theorem NDS_gridHalfCell_volume {d : ℕ} (q : ℕ) (a : GridIndex d) :
 
 theorem NDS_gridCell_ae {d : ℕ} (q : ℕ) (a : GridIndex d) :
     gridHalfCell q a =ᵐ[(volume : Measure (X d))] gridClosedCell q a := by
-  rw [gridHalfCell,gridClosedCell,← pi_univ_Icc]
-  exact Measure.univ_pi_Ico_ae_eq_Icc
+  exact Measure.univ_pi_Ico_ae_eq_Icc (μ := fun _ : Fin d => (volume : Measure ℝ))
+    (f := gridLo q a) (g := gridHi q a)
 
 theorem NDS_gridDomain_ae {d : ℕ} (q : ℕ) (A : Finset (GridIndex d)) :
     gridHalfDomain q A =ᵐ[(volume : Measure (X d))] gridClosedDomain q A := by
@@ -90,6 +90,7 @@ theorem NDS_gridDomain_ae {d : ℕ} (q : ℕ) (A : Finset (GridIndex d)) :
     exact (NDS_gridCell_ae q a).mono (fun x hx => Iff.of_eq hx)
   filter_upwards [h] with x hx
   apply propext
+  change x ∈ gridHalfDomain q A ↔ x ∈ gridClosedDomain q A
   simp only [gridHalfDomain,gridClosedDomain,Set.mem_iUnion,exists_prop]
   constructor
   · rintro ⟨a,ha,hm⟩
@@ -171,10 +172,10 @@ theorem NDS_gridTower_admissible {d : ℕ} (T : SpectralGridTower d) :
 /-- Native finite-grid reduction. The open input is the actual tower;
 the varying-domain literature extension remains explicit. -/
 theorem NDS_remote_from_gridTower {d : ℕ} (hd : 2 ≤ d)
-    (KM : CX_KM_gridLift) (GL : GL_antitoneSpectralLimit)
+    (KM : CX_KM_gridLift) (Glim : GL_antitoneSpectralLimit)
     (T : SpectralGridTower d) : RemoteEndpoint := by
   obtain ⟨hb,hm,hn,hp⟩ := NDS_gridTower_admissible T
-  have hs : isSpectral T.limit := GL d _ T.nested
+  have hs : isSpectral T.limit := Glim d _ T.nested
     (fun n => NDS_gridClosedDomain_compact _ _) hp
     (fun n => KM d (T.q n) (T.A n) (T.L n) (T.pair n))
   exact ⟨d,hd,T.limit,hb,hm,hn,hp,hs⟩
