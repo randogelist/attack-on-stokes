@@ -5432,3 +5432,62 @@ PRELEAN ROUND 62: D128 EXACT RAMANUJAN MAIN TERM + GRH ERROR
   CORRECTION emitted: D127's pure square-root estimate is withdrawn.
   No ! or !! worker signal: no precompile or serious attempt this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 63: D129 EXACT PRINCIPAL-CHARACTER MEAN OF PREFIX DISCREPANCY
+
+  D128's principal character contribution has a direct finite
+  interpretation, which should be retained before applying GRH.
+
+  Let l>1, U_l=(Z/lZ)^× represented by 1≤s<l, and
+    R⊆{0,...,l-1}, |R|=ρ.
+  Define the prefix discrepancy
+    Δ_R(s)=|R∩[0,s)| - sρ/l.
+  Put A_l(r)=#{s∈U_l:s≤r}. Then
+    Σ_{s∈U_l}|R∩[0,s)|
+      =Σ_{r∈R}#{s∈U_l:s>r}
+      =ρφ(l)-Σ_{r∈R}A_l(r).
+  Since l>2 implies Σ_{s∈U_l}s=lφ(l)/2 (and l=2 is checked
+  directly), the exact unit mean is
+    (1/φ(l))Σ_{s∈U_l}Δ_R(s)
+      =ρ/2 - (1/φ(l))Σ_{r∈R}A_l(r).
+  Equivalently,
+    = (1/φ(l))Σ_{r∈R}(φ(l)/2-A_l(r)).
+  Therefore its absolute value is at most ρ/2.
+
+  This unit mean is exactly the principal-character projection of
+  the additive Fourier expansion of Δ_R. Thus D128's main term,
+  when summed over primes p∤l in a long interval, is
+    Π_l(P,2P) * mean_{s∈U_l} Δ_R(s),
+  not an error of square-root size.
+
+  APPLICATION / CAVEAT:
+    In the actual D113 expression, R_l=R_l(A,p) moves with p through
+    the local sets {a_q-kp}. The Fourier expansion freezes the
+    p-dependence into assignment phases; D129 identifies the
+    principal projection of those phases. It is not valid to replace
+    this by the unit mean of one fixed R_l unless the p-dependent
+    translation/multiplication has first been accounted for.
+    The principal terms must be reassembled over the common offset
+    assignment and the arbitrary label phases.
+
+  The trivial bound ρ/2 is generally too large. A useful closure needs
+  either:
+    (i) an exact signed aggregate cancellation of the principal
+        projections over assignments and lcm coefficients; or
+    (ii) a structural bound on the centered rank sum
+          Σ_{r∈R_l}(φ(l)/2-A_l(r))
+        for these translated CRT product sets.
+  No such bound is asserted here.
+
+  CLASSIFICATION:
+    D129: AX exact finite identity for the principal projection.
+    Uniform/signed bound for the actual moving CRT product sets: WX.
+    D128 nonprincipal GRH error remains conditional and still needs
+    its complete weighted summation.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  No ! or !! worker signal.
+  Remaining WX endpoints: 1.
