@@ -1875,3 +1875,89 @@ the gcd divisors. No separate r-wise absolute bound is assumed.
 Active primitive WX count: 1 (signed factorial-collision excess
 bound for translated rough numbers).
 Lean source delta: +0. No precompile or worker request.
+
+
+## 53. D174 — Exact factorial generating function for the arithmetic excess
+
+D173's signed r-sum has a compact generating-function form.
+
+For z∈C define
+  H_p(z)=Σ_{b mod p}(1+z)^{M_p(b)}
+           −p(1+z/p)^N.
+Using
+  (1+z)^M=Σ_{r=0}^M (M)_r z^r/r!,
+we obtain exactly
+  H_p(z)=Σ_{r=2}^N E_r(p) z^r/r!,
+where
+  E_r(p)=U_r(p)−(N)_r/p^(r−1).
+The r=0 and r=1 terms cancel identically.
+
+Now put z=e^t−1. Then
+  e^(−λt)H_p(e^t−1)
+   =Σ_b e^{t(M_p(b)−λ)}
+      −p e^(−λt)(1+(e^t−1)/p)^N.
+The second term is exactly the centered moment-generating
+function of the uniform multinomial occupancy model, summed over
+its p bins. Therefore
+  μ_m(p)−μ_m^*(p)
+    =m![t^m] e^(−λt)H_p(e^t−1).
+This is an exact identity for every m, p, and finite S.
+
+The advantage is that the alternating coefficients C_{m,r}
+are no longer estimated separately. All factorial-collision
+excesses are packaged into one analytic function H_p.
+
+## 54. D175 — Cauchy criterion for the arithmetic excess
+
+For any radius ρ>0, Cauchy's coefficient estimate gives
+  |μ_m(p)−μ_m^*(p)|
+   ≤m! ρ^(−m)
+       max_{|t|=ρ}|e^(−λt)H_p(e^t−1)|.
+Thus a sufficient analytic input for (HM-A) is a uniform bound
+on the factorial generating excess on a small complex circle.
+
+A natural radius is
+  ρ≈sqrt(k/λ),
+which is the saddle scale for the centered binomial/multinomial
+baseline when λ=N/p≥k. At this radius,
+  m!ρ^(−m) exp(O(λρ²))
+has the correct C^k k^k λ^k scale after the standard Stirling
+estimate, provided the normalized excess
+  |H_p(e^t−1)|
+is bounded by the corresponding baseline factor.
+
+The exact required condition can be stated without asymptotic
+shorthand: for m=2k and a chosen ρ(P)>0, it suffices that
+  Σ_{p∼P} max_{|t|=ρ(P)}
+     |e^(−(N/p)t)H_p(e^t−1)|
+   ≤ C^k k^k N^k P^(2−k)/(m!ρ(P)^(−m))
+      * (log P)^(−1),
+with constants adjusted for the number of primes in the block.
+A sharper per-prime version is preferable.
+
+This converts the signed factorial-collision estimate into a
+uniform analytic generating-function estimate. It is not yet
+proved: H_p depends on the full occupancy histogram of the
+translated rough-number set, and the D169 singular-series bound
+controls only averaged distinct-tuple correlations, not the
+complex generating function on |z|≈ρ.
+
+D174 is AX exact generating-function identity. D175 is AX Cauchy
+reduction. The uniform complex bound for H_p remains WX.
+
+## 55. Current active register
+
+The high-moment target is now:
+  control H_p(z)=Σ_b(1+z)^{M_p(b)}−p(1+z/p)^N
+on the complex scale z=e^t−1, |t|≈sqrt(k/λ), uniformly enough
+to sum over p∼P.
+
+This is equivalent to controlling the entire signed factorial
+collision excess, rather than each E_r separately. D169 supplies
+averaged real singular-series control for fixed distinct tuples;
+a complex generating-function/cluster expansion with uniform
+remainder is still needed.
+
+Active primitive WX count: 1 (PAP-687 / uniform factorial
+generating-function excess).
+Lean source delta: +0. No precompile or worker request.
