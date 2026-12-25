@@ -1961,3 +1961,216 @@ remainder is still needed.
 Active primitive WX count: 1 (PAP-687 / uniform factorial
 generating-function excess).
 Lean source delta: +0. No precompile or worker request.
+
+
+## 56. D176 — Native endpoint audit for the PAP-687 factorial-moment route
+
+This audit rechecks actual source files and exact declarations.
+It distinguishes already-native Mathlib operators, a project module
+with a successful worker/cache receipt, and an extracted wrapper
+whose precompile currently fails.
+
+### Endpoint A — Native Selberg Λ² upper-sieve package
+
+Source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/SelbergSieve.lean
+Source blob:
+  1bdaf06eaeaaf191fffaea5270950390ad2a0c4e
+
+Exact declarations (actual source spellings):
+  BoundingSieve.siftedSum_le_sum_of_upperMoebius
+  BoundingSieve.siftedSum_le_mainSum_errSum_of_upperMoebius
+  BoundingSieve.upperMoebius_lambdaSquared
+  BoundingSieve.mainSum_lambdaSquared_eq_sum_sum_mul
+  BoundingSieve.mainSum_lambdaSquared_eq_sum_mul_sum_sq
+
+The last theorem is the exact diagonalization:
+  mainSum(lambdaSquared w)
+    = Σ_{l|P} (selbergTerms l)^(-1)
+        * (Σ_{d|P, l|d} nu(d)w(d))².
+
+Relevance to PAP:
+D153 converts all initial labels to the ordinary divisibility
+condition gcd(m,P(z))=1. For a fixed large p-fiber m=c_p+pt,
+the small-prime restrictions again become one forbidden residue
+per q≤z in t. A CRT translation in t converts these to q|t-R_p.
+The finite interval divisor counts are length/(d)+O(1), so this
+is exactly the BoundingSieve input shape for an upper bound.
+
+Limit:
+The theorem is upper-bound only. The lower survivor bound still
+needs a lower linear sieve. On the p-fiber, the usable divisor
+level D must satisfy pD≲B; hence this operator cannot pointwise
+handle p≈x at z=x^θ. Its proper role is the long-fiber range and
+the main-term/Gram optimization, not the top short-fiber blocks.
+
+### Endpoint B — Project-native split Gram / exact diagonal certificate
+
+Source:
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Arithmetic.lean
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Inversion.lean
+Source commit used in worker request:
+  60e450f6d4a56243c9664e1bc7a4b77c2c298162
+
+Exact declarations:
+  FrontierPrime.SW.split_gram_union
+  FrontierPrime.SW.splitDiagonal
+  FrontierPrime.SW.split_plan_form
+  FrontierPrime.SW.split_lift_total
+  FrontierPrime.SW.split_transform
+  FrontierPrime.SW.split_transform_sq
+  FrontierPrime.SW.split_bound
+
+Native evidence:
+  request erdos687-splitweights-gram-precompile-e05-20261225-01
+  run 51717278363, job 159875351488
+  target +FRONTIER_PRIME.SplitWeights.Gram:leanArts
+  finished exit_code=0; "All targets up-to-date (8732 jobs)".
+  This is a successful compatible worker/cache receipt for that
+  exact source commit and target.
+
+What it supplies:
+An exact inverse-totient Gram identity and diagonal form for the
+split local profile, plus explicit normalized Selberg coefficients
+and an L1 coefficient bound. It is the strongest already-compiled
+project-specific Gram donor.
+
+Transfer gap:
+Its local density is the split-prime profile
+  g_q=1/(q−1), h_q=g_q(1−g_q),
+with identity (q−2)g_q²=h_q. PAP's tuple/fiber profile is
+  g_q(A)=ν_q(A)/q
+or, after the rough-number normalization, a pattern-dependent
+forbidden-residue count ν_q(H)/q.
+The split identity does not hold for arbitrary ν_q. Reuse the
+abstract Gram/diagonal interface, but prove a new local factorization
+for the PAP profile before importing the specialized coefficients.
+
+### Endpoint C — Native Dirichlet-character orthogonality
+
+Source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean
+Exact theorem:
+  DirichletCharacter.sum_char_inv_mul_char_eq
+
+It states, for a unit a and any b in ZMod n:
+  Σ_{χ : DirichletCharacter R n} χ(a⁻¹)χ(b)
+    = if a=b then n.totient else 0,
+under the standard roots-of-unity/domain hypotheses.
+
+This is already in the project's NativeMathlib and is the primitive
+needed for D137's coherent character expansion. The custom wrapper
+Erdos687CharacterParseval.DIRICHLET_PACKET_PARSEVAL is NOT yet
+compiled: retry run 51720917185 failed at line 26 with
+"Unknown identifier χ" because a rewrite referred to the sum binder
+outside its scope. Do not treat the custom wrapper as a precompiled
+operator. The efficient correction is to put the rewrites inside
+Finset.sum_congr after intro χ hχ, or avoid the wrapper and use
+the native orthogonality theorem directly in the packet proof.
+
+Transfer gap:
+D137's reduced gcd strata must be represented as finite packets
+of distinct units modulo the reduced conductor. Repeated local
+residues must first be combined into their coefficient sums; the
+injectivity premise in the extracted packet wrapper is not automatic.
+
+### Endpoint D — Native Bell and Stirling combinatorics
+
+Sources:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Combinatorics/Enumerative/Bell.lean
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Combinatorics/Enumerative/Stirling.lean
+
+Exact declarations:
+  Nat.stirlingFirst
+  Nat.stirlingSecond
+  Nat.stirlingSecond_succ_succ
+  Nat.bell
+  Nat.bell_eq_sum_partition
+  Multiset.bell_mul_eq
+
+Relevance:
+D170-D172 use moment–cumulant expansions, set partitions,
+Stirling numbers, and cycle counts. These native definitions and
+recurrences can formalize the finite combinatorial identities and
+prevent repeating the Bell/Stirling development. In particular,
+Nat.stirlingSecond encodes set partitions into a prescribed
+number of nonempty residue classes, while Nat.stirlingFirst
+encodes cycle counts appearing in cumulant coefficients.
+
+Limit:
+These are combinatorial identities only. They do not prove the
+p-adic cumulant decay, the rough-number tuple estimate, or HM-A.
+The raw Bell number remains Bell-scale; importing Bell/Stirling
+does not make the partition sum small.
+
+### Endpoint E — Finite square-sieve energy donor (secondary)
+
+Source:
+  attack-on-collatz/AttackOnCollatz/FiniteSquareSieve.lean
+Exact declarations:
+  AttackOnCollatz.finiteSieveSquareSum_eq_rows
+  AttackOnCollatz.finiteSieveSquareSum_le_energy
+  AttackOnCollatz.largePrime_card_le_squareSum
+  AttackOnCollatz.oddSquarefreeWeight_l1_le
+
+Relevance:
+Its exact pair-row expansion and positive square majorant are
+useful templates for D143/D146 and a future residue-class energy.
+
+Transfer gap:
+The existing row hypothesis is
+  |rowCount(A,d,e)−Y/lcm(d,e)|≤1
+for divisibility rows d|n,e|n. In the PAP residue/CRT polynomial
+adapter, one modulus l can have
+  ρ(l)=∏_{q|l}ν_q(A)
+admissible residue classes, so the row error is generally ρ(l),
+not 1. The existing majorant theorem cannot be reused until a
+weighted row-error bound and its total coefficient cost are proved.
+The isolated precompile workspace is only prepared; no successful
+native receipt is recorded for this donor.
+
+## 57. Recommended attachment order
+
+Priority 1 — Selberg Λ²:
+Use the NativeMathlib BoundingSieve API for the long-fiber
+pD≲B range and to formalize the upper-sieve main/error split.
+It is the closest direct PAP input after CRT translation.
+
+Priority 2 — split Gram abstraction:
+Extract the abstract finite Gram/diagonal theorem from
+FrontierPrime.SW.splitDiagonal, then replace its special
+g_q=1/(q−1) local identity by the PAP pattern density ν_q/q.
+The source is cache-verified, but the PAP specialization is new WX.
+
+Priority 3 — Dirichlet orthogonality:
+Use the already-native sum_char_inv_mul_char_eq directly in D137.
+Repair the custom packet wrapper only if it saves enough repeated
+proof work. Its previous retry failed; no custom Parseval PASS.
+
+Priority 4 — Bell/Stirling:
+Import only when formalizing D170-D172. This is a cheap exact
+combinatorial donor, not an analytic estimate.
+
+Priority 5 — finite square-sieve:
+Defer until a PAP-compatible row-error theorem replaces the
+unit-error premise. Do not precompile the whole AttackOnCollatz
+package merely for its current divisibility-only operator.
+
+## 58. Evidence and active endpoint status
+
+- SelbergSieve: existing NativeMathlib source; no new precompile.
+- SplitWeights.Gram: worker/cache receipt PASS on commit
+  60e450f6d4a56243c9664e1bc7a4b77c2c298162, run 51717278363.
+- Dirichlet orthogonality: existing NativeMathlib theorem.
+  Custom 97-line packet wrapper: failed compile, run 51720917185,
+  error Unknown identifier χ at line 26.
+- Bell/Stirling: existing NativeMathlib combinatorial sources.
+- FiniteSquareSieve: exact source donor; no successful precompile
+  receipt for the isolated PAP harness.
+
+No PAP theorem is proved by these imports. They supply finite
+operators only. The active arithmetic WX remains the uniform
+factorial/cumulant excess estimate for translated z-rough numbers.
+
+Lean source delta: +0. No new submission this audit.
