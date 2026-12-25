@@ -21,11 +21,8 @@ private theorem switch_digit_unique {k a a' b b' : ℕ}
   have hd : b = b' := by
     simpa only [Nat.mul_add_mod_self_left, Nat.mod_eq_of_lt hb,
       Nat.mod_eq_of_lt hb'] using hm
-  have hdiv := congrArg (fun x : ℕ => x / k) h
-  have ha : a = a' := by
-    simpa only [Nat.mul_comm k a, Nat.mul_comm k a', Nat.mul_add_div hk,
-      Nat.div_eq_of_lt hb, Nat.div_eq_of_lt hb', add_zero] using hdiv
-  exact ⟨ha,hd⟩
+  have hprod : k*a+b' = k*a'+b' := by simpa only [hd] using h
+  exact ⟨Nat.eq_of_mul_eq_mul_left hk (Nat.add_right_cancel hprod),hd⟩
 
 def switchCarrierCode {d k : ℕ} (p : Σ _ : SwitchDigit d k, GridIndex d) :
     GridIndex d := fun i => k*p.2 i+(p.1 i).val
@@ -128,23 +125,23 @@ theorem NDS_switch_phase {d k q : ℕ} (hq : 0 < q) (hk : 0 < k)
     (a l l' : GridIndex d) (b u v : SwitchDigit d k) :
     exponentialCharacter
       (fun i => ((switchFreqCode q ⟨u,l⟩ i : ℝ)-
-        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/(k*q))
+        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/((k*q : ℕ) : ℝ))
       (fun i => (switchCarrierCode ⟨b,a⟩ i : ℝ)) =
     exponentialCharacter (fun i => ((l i : ℝ)-(l' i : ℝ))/q)
       (fun i => (a i : ℝ)) *
     exponentialCharacter
       (fun i => ((switchFreqCode q ⟨u,l⟩ i : ℝ)-
-        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/(k*q))
+        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/((k*q : ℕ) : ℝ))
       (fun i => (b i).val) := by
   have hqr : (q : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hq.ne'
   have hkr : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
   let z : ℤ := ∑ i, (((u i).val : ℤ)-((v i).val : ℤ))*(a i : ℤ)
   have H : (∑ i, ((switchFreqCode q ⟨u,l⟩ i : ℝ)-
-        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/(k*q) *
+        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/((k*q : ℕ) : ℝ) *
         (switchCarrierCode ⟨b,a⟩ i : ℝ)) =
       (∑ i, ((l i : ℝ)-(l' i : ℝ))/q*(a i : ℝ)) +
       (∑ i, ((switchFreqCode q ⟨u,l⟩ i : ℝ)-
-        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/(k*q)*(b i).val) + z := by
+        (switchFreqCode q ⟨v,l'⟩ i : ℝ))/((k*q : ℕ) : ℝ)*(b i).val) + z := by
     simp only [z, Int.cast_sum, ← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i _
@@ -220,10 +217,10 @@ theorem NDS_gridPair_fiberSwitch {d k q : ℕ} (hq : 0 < q) (hk : 0 < k)
     have hmem : l ∈ L := (Finset.mem_sigma.mp hp').2
     have hmem' : l' ∈ L := (Finset.mem_sigma.mp hp'').2
     let ξ : X d := fun i => ((switchFreqCode q ⟨u,l⟩ i : ℝ)-
-      (switchFreqCode q ⟨v,l'⟩ i : ℝ))/(k*q)
+      (switchFreqCode q ⟨v,l'⟩ i : ℝ))/((k*q : ℕ) : ℝ)
     change (∑ a ∈ switchCarrier A, exponentialCharacter ξ (fun i => (a i : ℝ))) = 0
     rw [switchCarrier,Finset.sum_image (NDS_switchCarrier_inj hk).injOn,
-      Finset.sum_sigma']
+      Finset.sum_sigma]
     have hsplit (b : SwitchDigit d k) :
         (∑ a ∈ A b, exponentialCharacter ξ
           (fun i => (switchCarrierCode ⟨b,a⟩ i : ℝ))) =
