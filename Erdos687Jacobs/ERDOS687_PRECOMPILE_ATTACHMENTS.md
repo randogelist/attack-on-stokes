@@ -2019,3 +2019,63 @@ Signal `!!` withheld until the exact D90 request is observed RUNNING.
 
 Lean source delta this pass: +0 lines (D90 field syntax corrected
 without changing line count; no new Lean declarations).
+
+
+## 45. Batch I — exact SplitWeights Gram donor submitted
+
+The actual project-native D94 optimizer is now submitted directly rather
+than through the earlier generic Gram adapter.
+
+Donor module:
+  FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+
+Native declarations include:
+- FrontierPrime.SW.split_gram_union
+- FrontierPrime.SW.splitDiagonal
+- FrontierPrime.SW.split_plan_form
+- FrontierPrime.SW.split_lift_total
+
+Its exact identity is the tensor/subset Gram factorization for the
+split-prime local-density model. This is a closer D94 attachment than
+the generic GramDiagonal interface because it contains the actual
+split-prime density kernel and its normalized optimizer.
+
+Exact package:
+  FRONTIER_PRIME
+
+Target:
+  +FRONTIER_PRIME.SplitWeights.Gram:leanArts
+
+Worker:
+  leaner-e-05
+
+Immutable request:
+  erdos687-splitweights-gram-precompile-e05-20261225-01
+
+Source commit:
+  60e450f6d4a56243c9664e1bc7a4b77c2c298162
+
+Scheduler publication:
+  b47de0de896ebb695ef784d90b4e78460cb584d7
+
+Exact request readback:
+  e37b2bedd68668c8ba6aa8e0f3c85ee3a4600b5c
+
+State: SUBMITTED by publication acknowledgement and exact request
+readback. No lifecycle observation or compiler result claimed.
+
+The package uses the project's exact FRONTIER_PRIME Lake graph and pinned
+Lean 4.33.0 foundation. This target may compile a larger native dependency
+closure; no substitute generic module is used.
+
+Mathematical limitation:
+The donor's split-prime family is not yet the arbitrary prior-residue
+incidence family. Its exact Gram identity supplies the intended operator
+architecture, but the D94 transfer to arbitrary residue sets and the
+D95/D100 aggregate Fourier discrepancy remain to be established.
+
+Signal: `!` — exact native D94 donor precompile submitted.
+Signal `!!` withheld: no serious D12/D95/D100 proof attempt is
+observed RUNNING.
+
+Lean source delta this pass: +0 lines. Request and register only.
