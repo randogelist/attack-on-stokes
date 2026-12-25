@@ -56,6 +56,18 @@ theorem d111_signed_product_expand
       (t := fun _ : Q × Bool => A)
       (f := fun u k => d111SignedFactor z u k))
 
+/-- An assignment belongs to the dependent product of A exactly when
+its image is contained in A. This is the reindexing predicate needed
+to exchange the offset-subset and assignment sums. -/
+theorem d111_mem_signed_assignments_iff
+    {Q K : Type*} [Fintype Q] [DecidableEq Q]
+    [Fintype K] [DecidableEq K]
+    (J : Finset K) (A : Finset {k // k ∈ J})
+    (f : (Q × Bool) → {k // k ∈ J}) :
+    f ∈ Fintype.piFinset (fun _ : Q × Bool => A) ↔
+      d111SignedImage J f ⊆ A := by
+  simp [d111SignedImage]
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
