@@ -267,3 +267,22 @@ does not expose the authenticated private compiler endpoint required
 by the user's compiler-route contract. GitHub CI scheduling is optional,
 not a substitute for that endpoint. No local Lean/Lake/kernel execution
 was performed. These edits are source candidates only.
+
+
+## r12 diagnosis and r13 correction
+
+Native run 51747780215 failed at
+`B2bA_OrderedWordLeibniz.lean:83:42`: `hsum` was referenced in the final
+calc but was not in scope. This was a source-assembly defect, not a
+mathematical counterexample.
+
+r13 factors the list-sum distribution identity into a separate private
+lemma `list_sum_map_add`, then uses it in the ordered-word induction.
+This avoids local tactic-scope ambiguity and keeps the induction's
+algebraic dependency explicit.
+
+r13 source commit: `7ddbadf242785351ef9daf57415b72f028def621`.
+Immutable request: `mo152672-b2a-b2b-hsum-repair-e07-20261225-r13`.
+Request commit: `914466e2cc472b218b64e057de4aeac4ac076fd7`.
+Target: `+Mo152672:leanArts`, worker `leaner-e-07`.
+State: SUBMITTED; no workflow status read performed after publication.
