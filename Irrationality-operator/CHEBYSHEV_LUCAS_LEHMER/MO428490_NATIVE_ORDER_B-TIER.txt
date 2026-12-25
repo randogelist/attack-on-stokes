@@ -540,3 +540,31 @@ from Polynomial.Chebyshev.C_mul.
 IMPORTANT: static pre-Lean candidate only. No compilation, no worker
 submission, and no axiom audit. If Leaner-04 reports errors, repair the
 candidate based on diagnostics before adding further layers.
+
+
+14. PRE-LEAN LAYER 1 EXTENSION (2026-12-25)
+Created/updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  939064cf6850bd81a545dd848cbae8d2eced4ca7
+Candidate declarations:
+  OMA.MO428490_Prelean.V_eq_C_eval
+  OMA.MO428490_Prelean.V_comp
+  OMA.MO428490_Prelean.lucasU
+  OMA.MO428490_Prelean.lucasU_zero
+  OMA.MO428490_Prelean.lucasU_one
+  OMA.MO428490_Prelean.lucasU_step
+  OMA.MO428490_Prelean.lucasU_eq_S_eval
+  OMA.MO428490_Prelean.V_trace_add
+  OMA.MO428490_Prelean.iteration_trace
+
+Layer 1 is self-contained against OMAStatements.S_mo_428490 and
+Mathlib.RingTheory.Polynomial.Chebyshev. V_trace_add uses C_mul_C
+with an explicit n≤m condition for the Nat subtraction index.
+lucasU_eq_S_eval identifies the recursive Lucas U with native rescaled
+Chebyshev S at index n-1.
+iteration_trace uses V_comp to derive the exact power iterate.
+IMPORTANT: these are uncompiled source candidates. No Leaner-04 build,
+no worker submission, and no axiom audit has occurred.
+Next pre-Lean target is E04 trace_difference; do not mark it closed
+until the factorization is proved and native-checked.
