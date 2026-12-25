@@ -311,3 +311,55 @@ No general impossibility or B01 closure follows. Eliminate
 these candidate spectra before further proof search; investigate
 a different non-full-refinement transition or other four-class
 frequency families. Delta Lean lines: +0. No new native PASS.
+
+
+11. Normalized indicator: independent mod-three obstruction
+Let D0=R XOR R, including 0, and let S consist of 0 together
+with all nonzero zeros of W_R. Translate a proposed 96-point
+carrier to contain 0. Row orthogonality forces C subset S.
+The indicator c:C in {0,1} therefore has c(0)=1 and
+  sum_(x in S) c(x) chi_d(x)=0 mod 3 for all d in D0.
+The zero frequency equation is included because 96=0 mod 3.
+Unlike the mod-five autocorrelation screen, this normalization
+gives a nonzero RHS at the prime 3, even though 3 divides 96.
+Eliminate c(0) and put RHS=-1 for every row.
+
+A standalone packed BigInt F3 replay in
+experiments/four_distinct_indicator_screen.js independently
+rejected all 193 earlier candidates and these three more:
+  U1, U2 XOR 463, U3 XOR 1169, U5 XOR 2016;
+  U1, U3 XOR 884, U4 XOR 1712, U5 XOR 1180;
+  U2, U3 XOR 323, U4 XOR 197, U5 XOR 672.
+Result: 196/196 inconsistent systems. Replay took 71.534 s
+in one JavaScript process (not a Lean compilation estimate).
+The script also verifies a two-mask contradiction certificate
+for the first new rejection by 719 signed Walsh coefficients
+on each of the 1091 sites of S, with 1485 possible differences.
+This is a fixed finite sample, not the entire candidate family.
+
+For any consistent system with affine dimension k, choose k
+free indicator coordinates. There are at most 2^k binary
+solutions, since the free-coordinate projection is injective.
+A full carrier gives 96/|H| distinct normalized translates,
+where H is its spatial translation stabilizer, an elementary
+2-group. For h in H nonzero, W_R(h)=0 by row orthogonality.
+Fourier inversion on H gives equally many spectrum frequencies
+in each restriction class. Each such class descends to an
+orthogonal spectrum for the quotient spatial carrier C/H.
+Since |H| divides 96, quotient sizes 3 and 6 are impossible
+by the sign Hadamard order condition. Size 12 is impossible
+here too: |H|=8 would leave ambient binary dimension 8,
+whereas the normalized binary core of a 12x12 Hadamard matrix
+has determinant of absolute value 12^6/2^11=2*3^6 and hence
+rank at least 10 over F2 (corank at most 1). Thus |H|<=4,
+and there must be at least 24 distinct normalized translates.
+Consequently k<5 rules out a full carrier.
+For a modest k>=5 one can enumerate 2^k binary assignments
+on free coordinates, solve for pivot coordinates, discard
+nonbinary solutions, then check exact cardinality 96 and
+integer Fourier zeros on D0 minus {0}. Any passing solution
+gives an actual carrier, with no need for a clique search.
+The replay currently performs the inconsistency screen;
+the binary enumeration is a proposed constructive next step.
+No survivor found in these 196 cases, no B01 closure.
+Delta Lean lines: +0. No native PASS.
