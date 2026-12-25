@@ -9980,3 +9980,150 @@ rough population and short interval before use.
 
 D382 and D384 are exact. D383 and D385 identify the
 quantitative gap. Active primitive WX remains one.
+
+
+
+## 322. D386 — Pair-prime CRT refinement of the common-GCD sum
+
+Fix a dyadic block Pset(P)⊂(z,x] and an ordered distinct
+j-tuple τ. By D330, g(τ) has at most two prime factors
+exceeding z. If it has two, call them p_1,p_2. Then
+  p_1p_2 | (t_i−t_1) for every i,
+so all j coordinates lie in one residue class modulo p_1p_2.
+
+For fixed distinct p_1,p_2>z, the number of ordered
+j-tuples in [1,B]^j satisfying this condition is at most
+  B (B/(p_1p_2)+1)^{j−1}.
+This follows by choosing t_1 and then each remaining
+coordinate in its prescribed residue class modulo p_1p_2.
+
+For tuples in S, the same bound holds because S⊂[1,B].
+Thus the total number of tuples whose common gcd has two
+large prime factors is at most
+  Σ_{p_1<p_2, p_i>z, p_1p_2≤B}
+      B (B/(p_1p_2)+1)^{j−1}.
+This is an exact elementary upper bound, but it is not yet
+at the HM scale for all dyadic P. It ignores the roughness
+density and may be too large when p_1p_2≤B.
+
+The pair-prime condition is stronger than either single-prime
+condition and supplies a natural second stratum in D382:
+  (i) gcd has exactly one prime factor >z;
+  (ii) gcd has two prime factors >z.
+The second stratum is now a CRT progression-counting problem
+modulo p_1p_2. No distribution estimate for S is assumed.
+
+
+## 323. D387 — Pair-prime coefficient sum is finite and explicit
+
+For a fixed tuple τ with exactly two prime factors p_1,p_2
+in the selected dyadic block, its contribution to D382 is
+  A_{m,j}(N/p_1)+A_{m,j}(N/p_2).
+
+If both primes lie in the same block P<p≤2P, then
+  N/(2P)≤N/p_i<N/P.
+The recurrence D384 can be used to bound the variation:
+  A_{m,j}(N/p_1)−A_{m,j}(N/p_2)
+is divisible, as a polynomial difference, by
+  N(1/p_1−1/p_2).
+More precisely, if
+  A_{m,j}(λ)=Σ_{r=0}^{m−j} a_r λ^r,
+then
+  A(λ_1)−A(λ_2)
+   =(λ_1−λ_2)
+      Σ_{r≥1}a_r Σ_{s=0}^{r−1}
+        λ_1^{r−1−s}λ_2^s.
+
+This exact factorization may be useful when the two prime
+divisors are close. No uniform closeness follows from
+p_1p_2|g(τ), so it cannot be used as a general replacement
+for bounding both coefficients separately.
+
+
+## 324. D388 — Single-large-prime stratum and the centering obstruction
+
+If g(τ) has exactly one prime divisor p>z, then its
+contribution to the tuple-first expansion is the single
+coefficient A_{m,j}(N/p).
+
+The number of such tuples for a fixed p is T_j(p), and
+D378 gives only the aggregate estimate
+  Σ_{p>z}T_j(p)≤2(N)_j.
+This estimate does not include the p-dependent signed
+coefficient. The trivial bound
+  Σ_p |A_{m,j}(N/p)|T_j(p)
+    ≤2(N)_j sup_{p∼P}|A_{m,j}(N/p)|
+is generally much too large.
+
+The single-prime stratum is therefore not closed by the
+common-GCD divisor count alone. The p-dependent Charlier
+coefficient must be summed against the distribution of
+g(τ)'s prime factors, or the full j-sum must be recombined
+before applying absolute values.
+
+This is the principal obstruction after D378.
+
+
+## 325. D389 — Exact generating-function recombination across j
+
+For fixed p and a fixed ordered tuple of distinct values,
+the coefficient family has generating function
+  Σ_{j=0}^m A_{m,j}(λ) T_j(p)
+  = m![t^m] e^{−λt}
+      Σ_{j=0}^m T_j(p)(e^t−1)^j/j!.
+
+Define the occupancy factorial polynomial
+  P_p(u)=Σ_{j=0}^N T_j(p)u^j/j!.
+Then
+  μ_m(p)=m![t^m]e^{−(N/p)t}P_p(e^t−1).
+
+This is an exact recombination of the signed Stirling sum.
+It makes clear that the target is a coefficient bound for the
+centered occupancy generating function, not separate bounds
+for its factorial moments.
+
+For each residue b,
+  Σ_{j≥0}(M_p(b))_j u^j/j!=(1+u)^{M_p(b)}.
+Hence
+  P_p(u)=Σ_{b mod p}(1+u)^{M_p(b)}.
+Therefore
+  μ_m(p)=m![t^m]e^{−(N/p)t}
+            Σ_{b mod p}e^{t M_p(b)}.
+
+This is the exact moment-generating identity. It is not a
+new estimate, but it avoids the impossible collision-free
+baseline and retains the complete cancellation automatically.
+
+The remaining analytic problem is to bound this centered
+occupancy generating function uniformly on a complex circle
+of radius comparable to sqrt(kp/N), or by another method
+that yields the D145 moment scale. The roughness of S must
+enter the estimate; no generic occupancy inequality suffices.
+
+
+## 326. D390 — Canonical next target after exact recombination
+
+For m=2k, Cauchy's estimate applied to D389 gives
+  μ_{2k}(p)
+   ≤ (2k)! ρ^{-2k}
+       max_{|t|=ρ}
+       |e^{−(N/p)t} Σ_{b mod p}e^{tM_p(b)}|.
+
+Choosing
+  ρ≈sqrt(kp/N)
+would yield the D145 scale if one could prove
+  max_{|t|=ρ}
+  |e^{−(N/p)t} Σ_{b mod p}e^{tM_p(b)}|
+    ≪ p/log p
+uniformly in p, the translated rough interval, and the
+adversarial shift.
+
+This is a clean analytic endpoint. It is equivalent to a
+uniform complex generating-function bound for the residue
+occupancy distribution. The expected Poisson main is of
+size p, while the required bound p/log p reflects the
+sieved population's local density.
+
+No such bound is proved here. D389 is exact and D390 is a
+sufficient criterion for HM. The active primitive WX remains
+PAP-687/HM.
