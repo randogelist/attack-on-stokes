@@ -18,7 +18,7 @@ variable {K : Type*} [Field K] [CharZero K]
 theorem derivative_eq_mul_only_zero {p q : Polynomial K}
     (hp : p ≠ 0) (h : p.derivative = q * p) : q = 0 := by
   by_contra hq
-  have hD : p.derivative ≠ 0 := h ▸ mul_ne_zero hq hp
+  have hD : p.derivative ≠ 0 := by rw [h]; exact mul_ne_zero hq hp
   have hlt := Polynomial.natDegree_derivative_lt ((Polynomial.derivative_ne_zero).mp hD)
   have hmul := Polynomial.natDegree_mul' (p := q) (q := p)
     (mul_ne_zero (Polynomial.leadingCoeff_ne_zero.mpr hq)
@@ -127,7 +127,8 @@ theorem dvd_expTangent_only_monomial {α : K} (hα : α ≠ 0)
       have hc : α * (n : K) = α * (j : K) := by
         simpa using congrArg (fun R : Polynomial K => R.coeff 0) hh
       have hcast : (n : K) = (j : K) := mul_left_cancel₀ hα hc
-      exact hj ((Nat.cast_injective hcast).symm)
+      have hnj : n = j := by exact_mod_cast hcast
+      exact hj hnj.symm
     rw [hz, Polynomial.coeff_monomial, if_neg (Ne.symm hj)]
 
 theorem not_dvd_of_two_frequencies {α : K} (hα : α ≠ 0)
