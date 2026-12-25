@@ -5859,3 +5859,99 @@ The sole WX is now the uniform operator bound for the rough-number
 CRT Gram discrepancy E_d^S relative to the explicit D184 tensor
 main Gram, with the D177 threshold normalization
   ||T* g||₂ < (1−H)√N.
+
+
+## 182. D273 — Exact sparse adjoint operator action
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SparseAdjointOperator.lean
+Source blob:
+  d27dd7dddc35ef4fcf4ffb7288bb3e7bd367438e
+Static source length: 57 lines.
+
+Defines the full finite adjoint action and its specialization to
+the one-residue-per-prime sparse dual vector. The selected formula
+is exactly
+  V(n)=Σ_p A(n,p,b_p) conjugate(ε_p).
+This is the direct finite operator interface to D177/D180.
+
+## 183. D274 — Sparse adjoint norm as prime-pair Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SparseAdjointGram.lean
+Source blob:
+  5a375f43eee63e1a4cea877652bd286292078823
+Static source length: 54 lines.
+
+Defines the selected column Gram and the signed prime-pair
+quadratic form. The candidate finite expansion is
+  Σ_n |V(n)|²
+    =Σ_{p,p'} conjugate(ε_p) ε_{p'} G(p,p'),
+where
+  G(p,p')=Σ_n conjugate(A(n,p,b_p)) A(n,p',b_{p'}).
+This is the Lean receiver for D180 (R2)-(R4). The finite-sum
+proof is source-prepared and awaits native compilation.
+
+## 184. D275 — Prime Ramanujan incidence identity
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrimeRamanujanIncidence.lean
+Source blob:
+  270a44fb2ba6f462b9b594a6fcaa7d9e1f4b161f
+Static source length: 37 lines.
+
+Defines the elementary two-value prime Ramanujan packet and
+states the exact centered incidence identity
+  1_{n≡b (mod p)}−1/p = c_p(n−b)/p.
+This is the direct D180 (R1) interface. The proof uses only the
+two divisibility cases and p>0; it is not yet compiled.
+
+## 185. CORRECTION — Critical spine is now the direct sparse Gram
+
+The previous custom character/additive-character pipeline is
+not required for the first PAP adjoint estimate. The direct
+sparse-adjoint route is shorter:
+  D275: centered prime incidence = c_p/p
+  → D273: exact sparse adjoint action
+  → D274: prime-pair Gram expansion
+  → D184: local full-box qI−J main Gram
+  → D271/D272: rough-set CRT discrepancy quadratic form
+  → D177: strict adjoint threshold.
+
+The D192-D270 character/fiber modules remain optional donors
+for estimating pieces of the discrepancy, but they should not
+be imported into the critical spine unless a concrete estimate
+requires them.
+
+This CORRECTION reduces the critical dependency chain while
+preserving the frozen PAP target and all assumptions. The
+remaining WX is exactly the operator norm of the rough-number
+CRT Gram discrepancy, uniformly over all adversarial centers
+and signed sparse selectors.
+
+## 186. Updated prelean inventory
+
+New modules:
+- SparseAdjointOperator.lean: 57 lines.
+- SparseAdjointGram.lean: 54 lines.
+- PrimeRamanujanIncidence.lean: 37 lines.
+
+Batch candidate Lean delta: +148 lines.
+Cumulative candidate Lean delta: +3,510 lines across 67
+isolated modules.
+Verified Lean delta: +0.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+
+Immediate next prelean:
+1. Attach the actual D180 Ramanujan column to D273.
+2. Instantiate D274's Gram entries using the exact diagonal and
+   CRT off-diagonal formulas D180 (R3)-(R4).
+3. Feed D184's tensor full-box main into D272.
+4. Isolate the rough-number CRT discrepancy operator and state
+   the D177 norm target with the corrected √N normalization.
+
+Active primitive WX remains one: prove the uniform operator bound
+for the rough-number CRT Gram discrepancy below the D177 threshold
+  ||T* g||₂ < (1−H)√N.
