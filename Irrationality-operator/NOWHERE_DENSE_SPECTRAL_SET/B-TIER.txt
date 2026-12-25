@@ -2462,9 +2462,11 @@ causal system's native integer inverse. NDS_repair_cyclotomic_pair,
 NDS_repair_keeps_hole, NDS_repair_overlap certify actual new
 six-point spectral carrier, forbidden site, and intersection size two.
 
-DELAYED-HOLE CHAIN (10:04 CET)
+DELAYED-HOLE CHAIN (10:04 CET) — NATIVE PASS
 DelayedHoleChain.lean +150 Lean lines, registered source
-9c2a98615b7bbe78dde1efcae584afb6c275ae36. R1 precompile pending.
+9c2a98615b7bbe78dde1efcae584afb6c275ae36. R1 native PASS 4016 jobs,
+exit 0; six standard-axiom-only audits.
+https://github.com/randogelist/test/actions/runs/51759879091/job/160012429037
 Finite computational search of the 162 common-spectrum carriers
 (seed 20261225, 4000 trials) found 16 states, 15 switches. Each state
 is spectral; every erased coarse site never reenters. All states
