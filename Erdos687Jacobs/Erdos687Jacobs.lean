@@ -3,6 +3,7 @@ import Erdos687Jacobs.Spine.OccupancyRecurrence
 import Erdos687Jacobs.Spine.ConditionalClosure
 import Erdos687Jacobs.Spine.D90Attempt
 import Erdos687Jacobs.Spine.FrozenErdosMin
+import Erdos687Jacobs.Spine.FrozenErdosMinMaximal
 import Erdos687Jacobs.Spine.D111Attempt
 import Erdos687Jacobs.LeftToSolve.Attach687
 
