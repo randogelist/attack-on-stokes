@@ -826,3 +826,19 @@ The shortest proof route is now:
 This removes the need to formalize partition-lattice Möbius inversion
 for D111. The dependent piFinset membership and sum reindexing remain
 to be written and checked. No Lean source changed; +0 lines.
+
+
+## 37. D111 latest source resubmitted to Leaner-02
+
+  request: erdos687-d111-cross-prime-moment-e02-20261225-08
+  source: 62770bb59dc250a21ae60222056556b234d8e388
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-02
+  scheduler publication: e308ea3e11d7f3fb1a7fc556d149ac6b374dd236
+  readback: 9ed5389aa371c3d1d2c9341e54d95addcbafecda
+
+The submitted D111Attempt remains 63 lines with one sorry. It includes
+the proved extension-count helper; the prod_univ_sum proof route is
+identified but not yet implemented. State SUBMITTED only; no lifecycle
+observation or polling. No compile PASS or !!.
+Lean source delta on resubmission: +0.
