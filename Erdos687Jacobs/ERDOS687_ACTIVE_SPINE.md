@@ -743,3 +743,28 @@ partition-sum estimate remains WX and is now the precise cross-prime
 receiver for D100.
 
 Lean source delta: +0. No new precompile request or cache receipt.
+
+
+## 33. D111 formalization submitted to Leaner-02
+
+New module Spine/D111Attempt.lean (49 lines), imported by package root.
+It states the exact finite cross-prime second-moment identity as a sum
+over signed assignments Q×Bool -> J, grouped by image with the binomial
+coefficient counting r-subsets containing that image. One explicit
+sorry remains at d111_cross_prime_moment_expand for the partition/
+assignment rearrangement proof.
+
+Immutable request:
+  erdos687-d111-cross-prime-moment-e02-20261225-06
+  source 3dc24628981f3150c71dd7ec6c1d04a8fc794607
+  target +Erdos687Jacobs:leanArts
+  worker leaner-e-02
+  scheduler publication 31638eeb7a1024e153d61ae4460af1a046b98a79
+  exact request readback 893e1d9e9f97f136019909b318fc283c06427e92
+
+State SUBMITTED only. No lifecycle observation and no polling;
+!! not yet warranted. This is the D111 formalization attempt, not
+evidence of D90 arithmetic closure. The package includes the existing
+separate D90 admission.
+
+Lean source delta: +49 D111 module lines +1 root import = +50.
