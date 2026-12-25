@@ -675,3 +675,29 @@ receipt. Do not emit !! until RUNNING is observed.
 
 Lean source delta: +10 lines (D90Attempt 104 -> 114); package root +0.
 Sorry count remains 1.
+
+
+## 30. D108-D109 collision-pair normalizer improvement
+
+D108 strengthens the collision budget. If P_q counts colliding
+unordered offset pairs, then
+  P_q >= r(r-nu_q)/(2nu_q),
+so
+  Σ_{q<=L}(c_q/nu_q)log q <= (r-1)log L.
+
+D109 compares the actual local Selberg factor
+  t_q=nu_q/(q-nu_q)
+to the universal r-profile t_q^0=r/(q-r). Their ratio is exactly
+  1/[(1+c_q/nu_q)(1+c_q/(q-r))].
+Summing logarithmic losses gives
+  E(r,L)=2r log(2r)+2(r-1)log L/log(2r).
+Consequently the actual truncated normalizer dominates the large-prime
+only universal normalizer by exp(-E), after discarding nonnegative
+small-prime terms. This is an AX paper comparison, not a full Euler
+product substitution.
+
+D109 improves the D95 main-term input, but it does not bound the
+weighted row discrepancy or D100 prime-remainder average.
+D95/D100 remains the sole active WX.
+
+Lean source delta: +0. No new cache receipt or worker lifecycle evidence.
