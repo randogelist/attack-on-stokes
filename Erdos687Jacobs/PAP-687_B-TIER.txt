@@ -10494,3 +10494,139 @@ valid as a sufficient route.
 
 Active primitive WX remains one: the uniform translated
 rough mean-incidence inequality, equivalently PAP-687.
+
+
+
+## 340. D402 — Exact two-factor classification at θ=2/5
+
+Fix θ=2/5 and z=x^{2/5}. For sufficiently large x,
+  B(x)<z^3.
+Let m be a nonzero integer with |m|≤B and gcd(m,P(z))=1.
+Every prime factor of |m| exceeds z. Counting prime factors
+with multiplicity, Ω(|m|)≤2, because three factors would
+give |m|>z^3>B.
+
+Therefore exactly one of the following holds:
+  (i) |m|=1;
+  (ii) |m| is a prime ℓ>z;
+  (iii) |m|=ℓ_1ℓ_2 for primes ℓ_1,ℓ_2>z,
+        allowing ℓ_1=ℓ_2.
+
+For Ω_{z,x}(m)=#{p prime:z<p≤x,p||m} (distinct
+prime divisors in the interval), its value is 0,1,or 2.
+The value 2 occurs exactly when
+  |m|=p q with distinct primes z<p<q≤x.
+There is no cofactor: a further prime factor would violate
+B<z^3. Repeated factor p² contributes only one distinct
+prime and hence Ω_{z,x}=1 if p≤x.
+
+Define N_r(R)=#{m∈I_R: gcd(m,P(z))=1,
+                         Ω_{z,x}(m)=r}, r=0,1,2.
+Then
+  N_R=N_0+N_1+N_2,
+  F_1(R)=N_1+2N_2.
+Hence the frozen PAP inequality is exactly
+  N_1+2N_2<N_0+N_1+N_2,
+or
+  **N_2(R)<N_0(R).**
+
+This is an exact equivalence for all sufficiently large x
+under B<z³. The finite set of smaller x can be handled
+separately by adjusting B or z if the frozen definition
+permits; no such adjustment is assumed here.
+
+Thus PAP-687 at θ=2/5 reduces to comparing:
+- z-rough integers in I_R with no prime factor in (z,x];
+- products of two distinct primes both in (z,x] lying in I_R.
+
+The N_1 class cancels completely.
+
+
+## 341. D403 — Exact semiprime expression for the two-incidence class
+
+For positive m≤B with gcd(m,P(z))=1 and Ω_{z,x}(m)=2,
+D402 forces
+  m=pq, z<p<q≤x, primes.
+Conversely every such product in I_R is z-rough and has
+exactly two distinct prime factors in (z,x].
+
+For negative m, apply the same statement to |m|. Split
+I_R into positive and negative absolute-value intervals
+J_R^+,J_R^-⊂[1,B]. Then
+  N_2(R)
+   =Σ_{σ∈{+,-}}
+      #{(p,q): z<p<q≤x, pq∈J_R^σ}.
+
+Equivalently, if
+  R_2(J)=#{(p,q): z<p<q≤x, pq∈J},
+then
+  N_2(R)=R_2(J_R^+)+R_2(J_R^-).
+
+This is an exact semiprime counting problem in two translated
+intervals. There is no cofactor sum or roughness condition
+left in N_2.
+
+
+## 342. D404 — Exact characterization of the zero-incidence class
+
+For positive m≤B with gcd(m,P(z))=1 and Ω_{z,x}(m)=0,
+all prime factors of m exceed x. Thus m is either 1 or
+x-rough with all prime factors >x. Since B<z^3<x^3,
+there can be at most two prime factors counted with
+multiplicity. Therefore
+  m=1, or m=ℓ, or m=ℓ_1ℓ_2
+with primes ℓ,ℓ_1,ℓ_2>x and ℓ_1≤ℓ_2.
+
+For negative m, apply the same classification to |m|.
+Hence N_0(R) is exactly the count in J_R^+∪J_R^- of
+  1 and primes ℓ>x and semiprimes ℓ_1ℓ_2 with x<ℓ_1≤ℓ_2.
+
+Therefore PAP-687 at θ=2/5 is equivalent to the uniform
+translated-interval inequality
+  R_2(J_R^+)+R_2(J_R^-)
+    <
+  R_{>x,≤2}(J_R^+)+R_{>x,≤2}(J_R^-),
+where R_2 counts products of two distinct primes in (z,x],
+and R_{>x,≤2} counts 1, primes >x, and products of two
+primes >x, with multiplicity convention ℓ_1≤ℓ_2.
+
+The right side is a sparse set of x-rough integers. The
+left side is a semiprime interval count. This formulation
+is exact and reveals the actual arithmetic comparison needed.
+
+
+## 343. D405 — Consequence and new analytic route
+
+The PAP inequality is now a comparison between two
+multiplicative sets in arbitrary translated intervals:
+  (z,x]-semiprimes with distinct factors
+versus
+  x-rough integers with at most two prime factors.
+
+The interval length is B≈x log²x(loglog x)^A, while
+z=x^{2/5}. The left side has expected density on the order
+of
+  (log log x)^2/(log x)^2
+within all integers (up to constants depending on θ),
+whereas the right side has density on the order of
+  1/log x
+from primes >x, plus a smaller semiprime contribution.
+This suggests a substantial average margin.
+
+However, these are heuristic density comparisons, not
+uniform translated-interval estimates. The interval J_R
+can be placed adversarially modulo the primorial P(x).
+A proof needs a short-interval upper bound for the
+(z,x]-semiprime count and a lower bound for the x-rough
+count, both uniform in the translation. Standard long
+interval prime number theorems do not provide this at
+length x log²x without additional structure.
+
+The key new simplification is that the roughness condition
+has disappeared from both sides: D403 and D404 reduce
+the target to ordinary prime/semiprime counts in two
+intervals. The remaining challenge is their uniform
+short-interval distribution at the frozen length.
+
+This is a candidate route to the single PAP-687 WX, not
+a proof. D402-D404 are exact classification identities.
