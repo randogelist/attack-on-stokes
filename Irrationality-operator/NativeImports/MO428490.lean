@@ -17,6 +17,7 @@ import Mathlib.RingTheory.ZMod.Torsion
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Data.Nat.Prime.Pow
+import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.RingTheory.Coprime.Basic
 
@@ -294,7 +295,6 @@ retain compatible compiled artifacts on the native E cache.
 
 
 /-! ## Prime-divisor and least-prime-factor composite witnesses -/
-import Mathlib.Data.Nat.Prime.Basic
 #check Nat.exists_dvd_of_not_prime2
 #check Nat.not_prime_iff_exists_dvd_lt
 #check Nat.coprime_of_lt_minFac
