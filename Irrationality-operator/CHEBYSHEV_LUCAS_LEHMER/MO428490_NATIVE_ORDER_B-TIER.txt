@@ -1295,3 +1295,66 @@ The #07 donor expansion added 11 lines over the prior 137-line
 NativeImports version (+11 total and +11 delta).
 
 Remaining WX endpoints: 4
+
+
+40. PELL c=4 LUCAS IDENTIFICATION / GCD DIVISIBILITY HALF
+Created:
+  MO428490_Prelean_Pell.lean
+Candidate declarations:
+  lucasU4
+  lucasU4_step
+  pell_yn_four_step
+  lucasU4_eq_pell_yn
+  pell_yn_gcd_dvd
+  lucasU4_gcd_dvd
+
+The source identifies the recurrence U₀=0, U₁=1,
+Uₙ₊₂=4Uₙ₊₁−Uₙ with Pell.yn at Pell parameter a=2.
+Using Pell.y_dvd_iff and gcd_dvd_left/right, it proves only:
+  U_gcd(m,n)(4) | gcd(U_m(4),U_n(4)).
+This is the easy divisibility direction. It does NOT prove the reverse
+divisibility and therefore does not yet establish strong divisibility.
+No native compile or axiom audit was performed.
+
+41. NATIVE PRECOMPILE #08 — CORRECTED LUCAS-LEHMER NAMESPACE
+NativeImports/MO428490.lean was corrected so the quadratic algebra
+operators use their actual namespace:
+  LucasLehmer.X.ω
+  LucasLehmer.X.ωb
+  LucasLehmer.X.ω_mul_ωb
+  LucasLehmer.X.ωb_mul_ω
+  LucasLehmer.X.ωUnit
+  LucasLehmer.X.ωUnit_coe
+  LucasLehmer.X.ω_pow_eq_neg_one
+  LucasLehmer.X.ω_pow_eq_one
+Duplicate Pell #checks were removed.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-08
+  Test request file requests/mo428490-native-precompile-e04-20261225-08.json
+  publication acknowledgement d613635c47f6f8ad17c3dff0cbfe3f0ff09041fd
+  request read-back SHA 1380f82dc9521bf41bd111d158e4aed42907a344
+  source commit 7acb30a6ce79f7976bf830641ac7428b3e6f26c0
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 147
+  total 1014
+Baseline 526 lines; net +488 Lean lines.
+The latest net addition is +59 lines relative to the preceding
+955-line snapshot (60-line Pell source minus one duplicate check line).
+The donor module itself is now 147 lines, down from 148 due to duplicate
+check removal.
+
+Remaining WX endpoints: 4
