@@ -492,7 +492,7 @@ roots = ["FINITE_RELATION_LATTICE.Core"]
 # Bugeaud–Durand exact finite identity prebuild; no default target change.
 [[lean_lib]]
 name = "BugeaudDurandNative"
-roots = ["BUGEAUD_DURAND.NativeCore", "BUGEAUD_DURAND.RemoteEndpoint", "BUGEAUD_DURAND.ApproxReceiver", "BUGEAUD_DURAND.PrefixPrelean", "BUGEAUD_DURAND.CoverPrelean", "BUGEAUD_DURAND.FlowPrelean", "BUGEAUD_DURAND.SeedPrelean"]
+roots = ["BUGEAUD_DURAND.NativeCore", "BUGEAUD_DURAND.RemoteEndpoint", "BUGEAUD_DURAND.ApproxReceiver", "BUGEAUD_DURAND.PrefixPrelean", "BUGEAUD_DURAND.CoverPrelean", "BUGEAUD_DURAND.FlowPrelean", "BUGEAUD_DURAND.SeedPrelean", "BUGEAUD_DURAND.HitSeedPrelean"]
 
 # Donor-only precompile, intentionally independent of speculative prelean receivers.
 [[lean_lib]]
