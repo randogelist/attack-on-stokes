@@ -1842,3 +1842,49 @@ is observed RUNNING.
 
 Lean source delta this pass: +0 lines (two existing proof lines edited;
 no new Lean declarations).
+
+
+## 41. Batch G native PASS and first-removal proof repair
+
+Batch D — D111 core:
+- Request: erdos687-d111-core-precompile-e02-20261225-01.
+- Run 51715821468; worker Leaner-02.
+- FINISHED, exit 0.
+- The narrowed local Fourier core is compiled; full D111 expansion
+  remains outside this result.
+
+Batch G — CRT row:
+- Corrected request: erdos687-crt-row-precompile-e03-20261225-02.
+- Run 51716267619; worker Leaner-03.
+- FINISHED, exit 0.
+- Target +CRTRow:leanArts.
+- The interval residue count and absolute error <=1 operators are compiled.
+- This remains an ambient interval estimate, not the D12 survivor-
+  conditioned row estimate.
+
+Batch F — first-removal ledger:
+- Previous correction failed because the induction proof did not use
+  the induction hypothesis in the arithmetic closure.
+- Replaced the terminal omega step with an explicit three-stage calc:
+  rearrange the successor removal/cardinality identity, rewrite by
+  card_sdiff_add_card_eq_card, then apply the induction hypothesis.
+- Updated source: b8b7e38fdfecd1df9c026a8b64396bd278a75519.
+- Fresh immutable request:
+  erdos687-first-removal-ledger-fix-e01-20261225-03.
+- Target +FirstRemovalLedger:leanArts; worker Leaner-01.
+- Request was read back. Latest request lifecycle is not yet observed.
+
+Confirmed precompile PASS inventory:
+  Batch C: FrontierPrime.Spine.Sieve.
+  Batch D: D111Core (narrowed local Fourier core).
+  Batch E: FRONTIER_WITNESS.Spine.Grid / DFT.
+  Batch G: CRTRow.
+
+Signal: `!` — precompile only, with new native PASS results for
+D111Core and CRTRow and a fresh first-removal ledger attempt.
+Signal `!!` remains withheld: no serious D12/D95/D100 proof attempt
+is observed RUNNING.
+
+Lean source delta this pass:
+  FirstRemovalLedger.lean: +8 lines (explicit induction calculation).
+  Main Erdős theorem spine: +0 lines.
