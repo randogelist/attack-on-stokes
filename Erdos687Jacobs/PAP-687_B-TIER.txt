@@ -4746,3 +4746,128 @@ Next dependency:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 120. D220 — Parseval-to-L2 packet bridge
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/ParsevalL2Bridge.lean
+Source blob:
+  f91458c7971e57c9df7dc24f350d21f02c5b1801
+Static source length: 46 lines.
+Imports PacketEnergy and PacketL2Budget.
+
+Definitions/theorems:
+  PAP687.parsevalPacket
+  PAP687.parsevalPacket_l2Bound
+  PAP687.parsevalPacketBound
+
+This turns the explicit Parseval field into the generic packet
+L2 bound consumed by D217. It does not prove Parseval for native
+Dirichlet characters; that remains the unit-group adapter.
+
+## 121. D221 — Exact centered CRT Gram entry
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTGram.lean
+Source blob:
+  abcc55ba428e25a77e415c26a877864368c3e2b6
+Static source length: 69 lines.
+
+Definitions/theorems:
+  PAP687.cIndicator
+  PAP687.centeredHit
+  PAP687.centeredGramEntry
+  PAP687.centeredHit_product_expand
+  PAP687.centeredGramEntry_expand
+
+This is the finite four-term expansion of the centered CRT Gram:
+joint count minus both marginal terms plus the independent-density
+term. The simultaneous CRT-class count remains the arithmetic
+entry to estimate.
+
+## 122. D222 — Prime-factor depth product receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrimeDepth.lean
+Source blob:
+  3d65888623b4fa5f13c75fa20d49416c7d9ed524
+Static source length: 37 lines.
+
+Definitions/theorems:
+  PAP687.LargePrimeFactorProductBound
+  PAP687.largePrimeFactorDepth_of_productBound
+
+The earlier unproved placeholder was removed. The product lower
+bound is now explicit rather than claimed from an unverified
+prime-factor cardinality argument.
+
+## 123. D223 — Local Ramanujan Gram diagonalization
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RamanujanLocalGram.lean
+Source blob:
+  8ec895f094349211bffb312539d1889400482384
+Static source length: 52 lines.
+
+Definitions/theorems:
+  PAP687.localRamanujanGram
+  PAP687.localRamanujanGramAction
+  PAP687.localRamanujanGram_eq
+  PAP687.localRamanujanGramAction_eq
+  PAP687.localRamanujanGramAction_meanZero
+
+The qI-J local kernel and its mean-zero eigenvalue q are
+represented explicitly. Its identification with the actual
+additive Ramanujan kernel and tensorization over CRT factors
+remain separate adapters.
+
+## 124. D224 — Unit-group character packet receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/UnitGroupPacket.lean
+Source blob:
+  6de0dd06e1a627eba6470c91e7de7dc724f527ab
+Static source length: 37 lines.
+
+This packages the abstract finite character system on (ZMod d)ˣ
+with DirichletCharacter ℂ d and exposes the reconstruction
+theorem. The orthogonality field is still an explicit structure
+input; the native theorem
+  DirichletCharacter.sum_char_inv_mul_char_eq
+has been source-inspected, but no Lean instantiation/compilation
+is claimed.
+
+## 125. D225 — Three-round prelean inventory
+
+New modules:
+- ParsevalL2Bridge.lean: 46 lines.
+- CRTGram.lean: 69 lines.
+- PrimeDepth.lean: 37 lines.
+- RamanujanLocalGram.lean: 52 lines.
+- UnitGroupPacket.lean: 37 lines.
+- DepthProduct.lean: 48 lines.
+
+New candidate Lean delta: +289 lines.
+Cumulative candidate Lean delta: +1,208 lines across 21 isolated
+modules.
+Verified Lean delta: +0.
+
+No modules imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+All proofs remain prepared candidates pending authorized worker
+compilation.
+
+Next static attachment:
+1. Instantiate UnitGroupPacket orthogonality from the native
+   Dirichlet character theorem with exact inverse/unit arguments.
+2. Connect its Parseval law to ParsevalL2Bridge.
+3. Identify the local qI-J kernel with additive Ramanujan sums,
+   then tensorize over squarefree CRT moduli.
+4. Instantiate CRTGram with the actual PAP residue incidence.
+5. Apply D218 depth aggregation and D219 strict margin only
+   after the D204 multilinear estimates are derived.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
