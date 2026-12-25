@@ -1062,3 +1062,33 @@ the nonzero prime-character sum, nor shown C(r) fits the survivor
 margin. D95/D100 remains WX.
 D119-D120 are AX finite inequalities / Rankin reduction on paper.
 No Lean source delta; no compilation request.
+
+
+## 41. D122-D123: first-moment zero modes have sparse low conductor
+
+D122 distinguishes the D100 first-moment Fourier expansion from the
+D114 second-moment expansion. For the CRT product residue set R_l,
+expanding its Fourier transform selects one distinct local residue
+per q|l. The p-frequency is zero exactly when q|h*k_q for every q.
+The local zero-residue factor is an indicator m_q(A)∈{0,1}, not a
+multiplicity ν_q; this uses the residue SET rather than a multiset.
+
+If A⊆{1,...,K}, every q>K has ν_q(A)=r and m_q(A)=0 unless the
+selected offset is 0 mod q (impossible for 1≤k≤K<q). Hence all
+zero-p-frequency tuples require Q|h, where
+Q=∏_{q|l,q>K}q. Writing l=QL, their reduced conductor divides L,
+supported only on primes q≤K.
+
+D123 bounds the normalized prefix coefficient sum over h=Qt:
+  Σ_{1≤t<L}|c_l(Qt,s)| ≤ C log(2L)/Q.
+Since the number of zero-frequency tuples is at most r^ω(l), their
+total absolute contribution is
+  ≤ C r^ω(l) log(2L)/Q.
+The refined expression retains the exact local factors ν_q(A) and
+the zero-residue indicators m_q(A).
+
+This is an AX finite bound. Its sum over l,A with D112 optimal
+coefficients still requires collision-sensitive control; nonzero
+p-frequencies still require the uniform prime-character estimate.
+D95/D100 remains WX.
+No Lean source delta; no precompile request.
