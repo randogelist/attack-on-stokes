@@ -166,3 +166,32 @@ survivor certificate plus its growth bound to the Maier–Pomerance target.
 It does NOT prove the D12 arithmetic certificate or the stagewise
 uniform survivor-occupancy estimate. Those remain the single primitive
 WX obligation. No unconditional Erdős 687 proof is claimed.
+
+
+## 11. D84 pre-Lean preparation
+
+Pre-Lean specification:
+[ERDOS687_D84_PRELEAN.md](ERDOS687_D84_PRELEAN.md)
+
+Pinned environment inspected:
+- Lean 4.33.0.
+- mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d.
+- Finset.powersetCard and Finset.card_powersetCard are available in the pinned Mathlib source.
+
+D84 target:
+  sum_p choose(card(H_p),2) <= choose(card(S),2),
+where H_p is S intersect one arbitrary residue class modulo p, and
+distinct remaining primes satisfy p*q>diam(S).
+
+The exact theorem-1.2 cutoff can be matched by u=sqrt(y)*log(sqrt(y)):
+the initial survivor theorem sieves all primes <=u, gives Y0 comparable
+to y, and u^2>y. This validates the pairwise intersection hypothesis
+for every remaining prime.
+
+Correction retained:
+  D84 implies total hit incidence <= K_+ + sqrt(K_+*m*(m-1)).
+It does not imply o(m) when m>>K_+. The singleton budget is closed
+conditionally; multi-occupancy remains WX.
+
+No Lean source module was added in this pre-Lean pass. No local execution,
+CI submission, or evidence promotion occurred.
