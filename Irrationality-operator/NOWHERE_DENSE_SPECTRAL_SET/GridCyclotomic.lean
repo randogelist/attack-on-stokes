@@ -67,6 +67,7 @@ theorem NDS_gridRoot_pow {d : ℕ} (q : ℕ) (hq : 0 < q)
         push_cast
         ring
   rw [hExp,Complex.exp_add,Complex.exp_nat_mul_two_pi_mul_I,mul_one]
+  push_cast <;> rfl
 
 theorem NDS_gridMask_aeval {d : ℕ} (q : ℕ) (hq : 0 < q)
     (A : Finset (GridIndex d)) (l l' : GridIndex d) (hl' : ∀ i, l' i < q) :
