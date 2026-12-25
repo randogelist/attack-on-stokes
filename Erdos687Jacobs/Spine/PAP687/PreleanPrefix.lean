@@ -9,6 +9,7 @@ or proof certificate.
 
 import Spine.PAP687.PrimeRamanujanIncidence
 import Spine.PAP687.PrimePairRamanujanGram
+import Spine.PAP687.SemiprimeCRTAdapter
 import Spine.PAP687.SparseAdjointOperator
 import Spine.PAP687.SparseAdjointGram
 import Spine.PAP687.RamanujanLocalGram
