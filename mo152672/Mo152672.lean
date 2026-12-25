@@ -12,6 +12,7 @@ import Mo152672.Spine.S04e_LocalizedIntegrability
 import Mo152672.Spine.S04f_BoundedSmoothCoefficient
 import Mo152672.Spine.S04g_CutoffDerivativeLp
 import Mo152672.Spine.S04h_InWkpLocIntegrability
+import Mo152672.Spine.S04i_AutomaticCutoffInputs
 import Mo152672.Spine.S05_GlobalMemLp
 import Mo152672.Spine.S06_TranslationContinuity
 import Mo152672.Spine.S07_StrongApproxIdentity
