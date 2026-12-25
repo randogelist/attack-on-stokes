@@ -870,3 +870,34 @@ from LegendreSym(D,q), nor any q^e lifting/global composite exclusion.
 Endpoint inventory updated:
   MO428490_ENDPOINT_PREBUILD.md
 No native compile or axiom audit was performed.
+
+
+28. E22 LEGENDRE BRANCH PREBUILD
+Native theorem donors inspected:
+  Mathlib.NumberTheory.LegendreSymbol.Basic:
+    legendreSym.eq_one_iff
+    legendreSym.eq_neg_one_iff
+    legendreSym.eq_zero_iff
+  Mathlib.FieldTheory.IntermediateField.Adjoin.Basic:
+    IntermediateField.adjoin.finrank
+    IntermediateField.finrank_adjoin_simple_eq_one_iff
+    minpoly.degree_dvd
+  Mathlib.FieldTheory.Finite.Basic:
+    FiniteField.frobeniusAlgEquivOfAlgebraic
+    FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
+Planned exact branch:
+  χ=1 iff D is a square in ZMod q, yielding split roots and
+  Frobenius(t)=t, hence orderOf(t)|q−1.
+  χ=−1 iff D is a nonsquare, yielding an irreducible quadratic and
+  degree-2 simple extension; Frobenius is the nontrivial conjugation
+  t↦t⁻¹, hence orderOf(t)|q+1.
+
+The formal bridge still needs the quadratic formula/irreducibility
+proof and identification of the Frobenius restriction to K⟮t⟯.
+Do not infer the character branch from the already proved disjunction.
+The endpoint inventory records this route in:
+  MO428490_ENDPOINT_PREBUILD.md
+Latest inventory commit:
+  ddd632bf3879a36656fe260784bf85f58c9a11a4
+No compile or axiom audit was performed.
