@@ -42,7 +42,7 @@ theorem BD_dirichlet_witnesses {x : ℝ} (hi : Irrational x) :
     simpa [Int.gcd,Nat.Coprime] using q.reduced
   · change |x-(q.num:ℝ)/((q.den:ℤ):ℝ)| < (((q.den:ℤ):ℝ))^(-(2:ℝ))
     rw [Int.cast_natCast, ← Rat.cast_def, Real.rpow_neg hqR.le, Real.rpow_two]
-    simpa only [one_div] using hq
+    simpa only [Set.mem_setOf_eq,one_div] using hq
 
 theorem BD_stratum_two_exact : exponentStratum 2 = cantorSet ∩ rationalRangeᶜ := by
   ext x
@@ -92,7 +92,7 @@ theorem BD_cantor_cover_cost (n : ℕ) (d : ℝ) (hd : 0 ≤ d) :
   have he (w : Word n) :
       Metric.ediam (cylinderInterval w)^d =
         ENNReal.ofReal (((3:ℝ)^(-d))^n) := by
-    rw [BD_cylinder_ediam,← ENNReal.ofReal_rpow_of_nonneg
+    rw [BD_cylinder_ediam,ENNReal.ofReal_rpow_of_nonneg
       (BD_cylinderRadius_pos n).le hd, BD_radius_power]
   simp_rw [he]
   have hc : Fintype.card (Word n) = 2^n := by
@@ -114,8 +114,8 @@ theorem BD_cantor_hausdorff_zero (d : ℝ) (hd : δ < d) :
   have hρ : ρ < 1 := by
     rw [← ENNReal.ofReal_one]
     exact (ENNReal.ofReal_lt_ofReal_iff zero_lt_one).mpr (BD_cantor_geometric_ratio d hd)
-  apply BD_geometric_tail_hausdorff_zero d cantorSet (fun n (w : Word n) => cylinderInterval w)
-    r hr hra _ _ 1 ρ one_ne_top hρ
+  refine BD_geometric_tail_hausdorff_zero d cantorSet (fun n (w : Word n) => cylinderInterval w)
+    r hr hra ?_ ?_ 1 ρ (by simp) hρ ?_
   · intro n w
     exact le_of_eq (BD_cylinder_ediam w)
   · intro N x hx
