@@ -77,8 +77,7 @@ theorem NDS_seed_mask_zero (l l' : GridIndex 4) (hl : l ∈ seedL)
     have he : seedA.filter (fun a => f a = r) =
         seedA.filter (fun a => gridExponent 3 a l l' % 3 = r.val) := by
       ext a
-      simp only [Finset.mem_filter]
-      rfl
+      simp [Finset.mem_filter,f,Fin.ext_iff]
     rw [he]
     exact NDS_seed_gridHist l l' hl hl' hne r
   change Polynomial.aeval z (gridMask 3 seedA l l') = 0
