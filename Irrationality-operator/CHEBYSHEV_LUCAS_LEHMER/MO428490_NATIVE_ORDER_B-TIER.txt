@@ -815,3 +815,30 @@ Baseline 526; cumulative delta +1500 Lean lines.
 Proof-source delta 0. No WX promoted.
 
 Remaining WX endpoints: 4
+
+
+
+16. FIBONACCI RECURRENCE REPAIR — SOURCE CHANGESET #38
+
+Updated MO428490_Prelean_Fibonacci.fib_four_step to use the implicit
+Nat.fib_add_two equality at indices n, n+1, n+2. The previous source
+incorrectly treated Nat.fib_add_two as an explicit function argument.
+This is a targeted source repair; it has not yet been natively checked.
+
+Source commit:
+  1fef2865af6c0ed95d12d93b18d22e94d11e50bd
+
+The remaining Fibonacci error at lucasU3_eq_fib_even (line 44 in the
+previous source) is not claimed fixed until the next worker diagnostic.
+
+Request #38:
+  source commit 1fef2865af6c0ed95d12d93b18d22e94d11e50bd
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication/read-back: pending at register update time.
+
+Current tracked source count unchanged at 2026 lines; one existing
+source file edited in place. Lean line delta: +0. No proof promotion.
+
+Remaining WX endpoints: 4
