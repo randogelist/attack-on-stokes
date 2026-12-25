@@ -51,7 +51,7 @@ theorem NDS_axis_L_bounds : ∀ s : Fin 6, ∀ i : Fin 24, axisSpectrumCode s i 
 theorem NDS_binaryWord_xor (x y : ℕ) {d : ℕ} (i : Fin d) :
     (binaryWord (d := d) (Nat.xor x y) i).val =
       ((binaryWord (d := d) x i).val + (binaryWord (d := d) y i).val) % 2 := by
-  change (Nat.xor x y / 2^i.val) % 2 =
+  change ((x ^^^ y) / 2^i.val) % 2 =
     ((x / 2^i.val) % 2 + (y / 2^i.val) % 2) % 2
   rw [Nat.xor_div_two_pow]
   have h := Nat.xor_mod_two_pow (a := x/2^i.val) (b := y/2^i.val) (n := 1)
