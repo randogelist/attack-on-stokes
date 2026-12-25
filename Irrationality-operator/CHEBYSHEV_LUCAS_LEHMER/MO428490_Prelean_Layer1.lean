@@ -7,7 +7,7 @@ Static source candidate only. Not compiled by Leaner-04.
 This file is self-contained with respect to the public statement module.
 -/
 
-namespace OMA.MO428490_Prelean
+namespace OMA.MO428490_Prelean_Layer1
 
 /-- Identify the public V recurrence with native Vieta–Lucas C evaluation. -/
 theorem V_eq_C_eval (n : ℕ) (c : ℤ) :
@@ -131,4 +131,4 @@ theorem V_trace_difference (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
   simpa [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
     Polynomial.eval_X, V_eq_C_eval, lucasU_eq_S_eval, hmn] using h
 
-end OMA.MO428490_Prelean
+end OMA.MO428490_Prelean_Layer1
