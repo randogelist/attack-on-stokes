@@ -11608,3 +11608,145 @@ support a sieve level reaching z.
 
 D430-D433 are a precise route decomposition, not a proof.
 The single active primitive WX remains PAP-687.
+
+
+
+## 377. D434 — Aggregate audit of the short-fiber upper-sieve bound
+
+For p∼P, let L_p≈B/P. Truncating the roughness sieve at
+y_p=L_p^α with fixed 0<α<1 gives the uniform one-dimensional
+upper bound
+  max_b M_p(b)≪L_p/log L_p,
+provided the finite Selberg remainder is controlled at a
+level D_p<L_p. This is a valid bound for the full rough set
+because it is a subset of the y_p-sifted set.
+
+Summing over primes in one dyadic block gives
+  Σ_{p∼P}max_b M_p(b)
+    ≪ (P/log P)(B/P)/log(B/P)
+    ≪ B/[log P·log(B/P)].
+
+Summing dyadic blocks from the short-fiber threshold
+P_*=B/z^{1/(1−ε)} to x gives
+  ≪ B Σ_{P dyadic, P≥P_*}
+          1/[log P·log(B/P)].
+
+Writing u=log P and Δu=log2, this is comparable to
+  B ∫_{log P_*}^{log x}
+      du/[u(log B−u)].
+Since log B=log x+O(loglog x), the integral is
+  ≍ (1/log x) log(log x/loglog x)
+  ≍ loglog x/log x.
+
+Hence the aggregate short-fiber contribution from this
+truncated upper sieve is at best
+  **O(B loglog x/log x)**.
+
+But the rough population has size
+  N≈B/log z≈B/log x.
+The bound loses a factor loglog x and therefore does not
+fit the PAP strict margin. This is a precise aggregate
+scale obstruction, not just a pointwise loss statement.
+
+The estimate is still useful for a subrange whose logarithmic
+width is bounded away from the top endpoint, but cannot close
+the entire short-fiber tail.
+
+
+## 378. D435 — Attach the D54 mean-one singular factor to the p-fiber pair energy
+
+Fix a large prime p>z and an interval I of B consecutive
+integers. For each residue b mod p let
+  M_b=#{n∈I : n∈S, n≡b (mod p)}.
+Then
+  Σ_b (M_b)_2
+    =2 Σ_{1≤d≤floor((B−1)/p)}
+         #{n∈I:n,n+pd∈S}.
+
+For a fixed shift d, the two roughness conditions impose
+one forbidden class modulo q when q|d and two distinct
+forbidden classes when q∤d (for q≠p). The complete-period
+local density is
+  V(z)^2 F_z(d),
+where F_z(d) is the positive singular factor from D22-D25.
+
+D54 gives the exact short-shift mean
+  Σ_{d≤L}F_z(d)=L+O(log L)
+for the periodic singular factor, uniformly in the residue
+labels. Thus the predicted main term for the factorial
+pair energy is
+  Σ_b(M_b)_2
+    ≈ 2 B V(z)^2 [L+O(log L)],
+  L≈B/p.
+
+This is the right second-moment scale
+  ≈ 2N²/p
+because N≈BV(z).
+
+However, D54 controls the complete-period singular factor,
+not the actual count in the finite n-interval I. The
+incomplete n-period Fourier remainder is exactly the D41
+nonzero-frequency term. It must be bounded uniformly in
+the short-shift average. Therefore the displayed pair-energy
+asymptotic is conditional on the D35/D42 short-interval
+discrepancy estimate; it is not established by D54 alone.
+
+This is a precise attachment:
+  D22-D25/D54 (mean-one positive singular factor)
+    + D41/D35 (incomplete n-interval Fourier discrepancy)
+    → D21 (survivor pair energy)
+    → D12 (first-removal occupancy).
+
+
+## 379. D436 — Variance scale from the pair-energy receiver
+
+Assume the missing D35/D42 estimate gives
+  Σ_b(M_b)_2
+    = N²/p + O(E_p),
+uniformly in p and the arbitrary prior residue assignment.
+Since Σ_b M_b=N, the exact identity
+  Σ_b(M_b−N/p)²
+    = N + Σ_b(M_b)_2 − N²/p
+shows
+  V_p=N+O(E_p).
+
+Thus a second-moment receiver gives
+  max_b(M_b−N/p)≤sqrt(V_p)
+    ≪ sqrt(N+|E_p|).
+
+For the PAP first-removal recurrence, summing this bound over
+p gives approximately
+  Σ_{p>z} sqrt(N)≈π(x)sqrt(N),
+which is much larger than the available error budget at
+N≈B/log z. Hence even an ideal pair-energy estimate with
+E_p=O(N) does not by itself close PAP through Cauchy-Schwarz.
+
+A successful use of D21 must either:
+- provide higher moments / tail control of the residue
+  occupancy distribution;
+- bound the maximum directly by a stronger sieve;
+- or use the signed first-removal sum without taking
+  sqrt(V_p) separately for each prime.
+
+This is an important receiver-strength audit. D54→D21 is
+not sufficient by itself for D12.
+
+
+## 380. Canonical spine update — short-fiber and pair-energy branches
+
+D434 quantifies the loglog loss in the naive short-fiber
+upper-sieve sum. D435 attaches the project's exact mean-one
+pair singular series to the p-fiber factorial energy, while
+preserving the D35/D42 incomplete-interval gap. D436 audits
+the strength needed from that energy to imply the maximal
+occupancy budget.
+
+The current viable proof options are:
+  (A) direct one-sided column maximum estimate with a summed
+      error fitting (1−H)N;
+  (B) higher-moment/tail estimate stronger than pair variance;
+  (C) a weighted rectangle-energy improvement D59 strong
+      enough to retain cancellation at near-sqrt interval level.
+
+No route is closed by D434-D436. Active primitive WX remains
+the uniform PAP-687 occupancy inequality.
