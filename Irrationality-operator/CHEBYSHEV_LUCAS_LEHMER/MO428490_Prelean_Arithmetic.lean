@@ -198,7 +198,6 @@ theorem idx_neg_two_mod3 {p : ℕ} (hp : p % 4 = 3) :
     refine ⟨p / 4 + 1, ?_⟩
     omega
   rw [hev.neg_one_pow]
-  decide
 
 /-- Base-3 Wagstaff index is determined by the modulus of its quotient. -/
 theorem idx_pos_three_mod1 {w : ℕ} (hw : w % 4 = 1) :
