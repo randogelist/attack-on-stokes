@@ -2330,3 +2330,14 @@ and makes the reusable native components explicit.
 Lean source delta: +0. No precompile or worker request.
 Active primitive WX remains one: restricted adjoint incidence norm
 / equivalently the centered CRT Gram quadratic-form bound.
+
+
+## CORRECTION D177 — Adjoint norm threshold
+
+The first displayed sufficient threshold in D177,
+  ||T*g||₂ < (1−H)N,
+has the wrong normalization and is withdrawn. Since ||f||₂=√N
+and Σ_p D_p=<Tf,g>=<f,T*g>, Cauchy requires exactly
+  ||T*g||₂ < (1−H)√N.
+The corrected threshold is already stated immediately below the
+withdrawn line in D177 and is the only valid version.
