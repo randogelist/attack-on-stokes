@@ -9,5 +9,5 @@ path = "../../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "Erdos687SquareSieveCache"
-srcDir = "../../attack-on-stokes/attack-on-collatz"
+srcDir = "../../attack-on-collatz"
 roots = ["AttackOnCollatz.FiniteSquareSieve"]
