@@ -41,6 +41,27 @@ theorem lucasU4_eq_pell_yn (n : ℕ) :
   | more n h₁ h₂ =>
       rw [lucasU4_step, h₁, h₂, pell_yn_four_step]
 
+/-- Pell y-index divisibility along multiples. -/
+theorem pell_yn_dvd_multiple (m k : ℕ) :
+    Pell.yn pellParam m ∣ Pell.yn pellParam (m * k) :=
+  Pell.y_mul_dvd pellParam m k
+
+/-- The Pell x-coordinate at a multiple index is coprime to the
+Pell y-coordinate at the original index. -/
+theorem pell_yn_coprime_xn_multiple (m k : ℕ) :
+    Nat.Coprime (Pell.yn pellParam m) (Pell.xn pellParam (m*k)) :=
+  Nat.Coprime.symm <|
+    (Pell.xy_coprime pellParam (m*k)).coprime_dvd_right
+      (pell_yn_dvd_multiple m k)
+
+/-- Euclidean quotient/remainder decomposition of the Pell y-sequence. -/
+theorem pell_yn_euclidean_decomposition (m n : ℕ) :
+    Pell.yn pellParam n =
+      Pell.xn pellParam (m*(n/m)) * Pell.yn pellParam (n%m) +
+        Pell.yn pellParam (m*(n/m)) * Pell.xn pellParam (n%m) := by
+  rw [← Nat.mod_add_div n m, Pell.yn_add]
+  ring
+
 /-- The Pell sequence at gcd-index divides both corresponding terms. -/
 theorem pell_yn_gcd_dvd (m n : ℕ) :
     Pell.yn pellParam (Nat.gcd m n) ∣
