@@ -568,3 +568,24 @@ Batch A SieveCRT request remains previously submitted; lifecycle has
 not been observed and no cache receipt is claimed.
 Lean source delta: +0 lines.
 D95/D100 remains the sole active WX.
+
+
+## 26. Batch B SplitWeights precompile submitted
+
+Immutable request:
+  erdos687-splitweights-gram-precompile-e01-20261225-03
+  source commit 12b4940c62e683ba25ff6b48b0e0cdad9fb73856
+  package Erdos687Jacobs/precompile-splitweights
+  target +Erdos687SplitWeightsCache:leanArts
+  worker leaner-e-01
+  scheduler publication commit d2d43090f04657dfabbb54063c81c9b946b0d7a7
+  request readback b9d2154fe341696c5c415e6aa8ed58e768ca0088
+
+Batch B uses its own NativeMathlib433 + TheEndOfRH graph. It is not
+claimed to reuse the upstream Mathlib cache used by Erdos687Jacobs.
+The isolated root is SplitWeights.Gram and excludes AttackOnPrimes.
+
+State is SUBMITTED by publication acknowledgement only. No lifecycle
+observation, polling, compiler result or cache receipt.
+Signal ! applies to Batch B precompile. No !!.
+Lean source delta: +0 lines.
