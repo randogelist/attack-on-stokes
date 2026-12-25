@@ -1474,3 +1474,28 @@ Lean source delta this round:
   D111Attempt.lean: 49 -> 63 lines = +14.
   Package-root imports: +0.
   Total: +14 Lean lines.
+
+
+## 53. D111 refined source resubmitted to Leaner-02
+
+The refined 63-line D111Attempt source, including the proved
+d111_count_extensions helper, has been submitted as a new immutable
+request. The earlier request remains unchanged and targets the original
+49-line source.
+
+New request:
+  request_id: erdos687-d111-cross-prime-moment-e02-20261225-07
+  source commit: 6e4d5722b8c0bed28f773328e5f3410720ab489e
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-02
+  scheduler publication commit: 07573395c760ab97297bf39810f44ac56ececaf1
+  exact request readback: 7ae79a9c97ae66ac6fc65c4eaf8f4ab7b7f97dc8
+
+State: SUBMITTED by publication acknowledgement and exact five-field
+readback. No QUEUED/RUNNING/FINISHED observation; no polling.
+The source still contains one explicit sorry in
+d111_cross_prime_moment_expand. No compilation or proof closure claimed.
+
+Lean source delta for this resubmission: +0 lines; it submits the
+already-recorded 63-line source snapshot.
