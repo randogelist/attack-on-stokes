@@ -6103,3 +6103,87 @@ Next:
 Active primitive WX remains one: the normalized rough-number CRT
 Gram discrepancy operator estimate, uniformly in adversarial
 centers and sparse selectors, below (1−H)√N.
+
+
+## 193. D280 — Explicit D184 full-CRT tensor main Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/FullCRTMainGram.lean
+Current source blob:
+  f76bb63d5c86d5d4361f2ffe6d27615b637169a4
+Static source length: 60 lines.
+
+Defines the full residue box as the dependent product of ZMod(p)
+coordinates and fixes the D184 local factor exactly:
+  K_p(x,y) = p·1_(x=y) − 1.
+The global main kernel is
+  K_d(x,y) = ∏_{p|d} K_p(x_p,y_p).
+It proves the diagonal product and the exact local off-diagonal
+factor. Pairwise-coprime modulus/CRT identification and the
+specific squarefree divisor indexing remain to be attached.
+
+CORRECTION:
+An earlier draft incorrectly claimed that a differing local
+coordinate makes the global tensor entry zero. This is false:
+the local qI−J off-diagonal entry is −1, so the global entry is
+the product of the local factors and is generally nonzero.
+The false theorem was removed. The current source states the
+correct product formula. No Lean compilation has been performed.
+
+## 194. D281 — Attach explicit D184 main term to rough Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RestrictedGramMainAdapter.lean
+Source blob:
+  5c98ce6854feb9f74aec942191a168050d7927ad
+Static source length: 43 lines.
+
+Defines the PAP full-box main term as |S| times the explicit
+D280 tensor kernel, and the rough discrepancy as actual
+restricted Gram minus that fixed main term. It proves the exact
+decomposition. This removes the arbitrary-K ambiguity in D271.
+It does not estimate the discrepancy.
+
+## 195. D282 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Source blob:
+  d54df8c08b76c5f321f6d79ebac71b431f6bdd29
+
+Added:
+  Spine.PAP687.FullCRTMainGram
+  Spine.PAP687.RestrictedGramMainAdapter
+
+The prefix now includes the explicit full-box main kernel and
+its restricted-Gram adapter. The prefix remains isolated from
+main.lean and has not been compiled.
+
+## 196. Updated prelean inventory
+
+New modules:
+- FullCRTMainGram.lean: 60 lines.
+- RestrictedGramMainAdapter.lean: 43 lines.
+- PreleanPrefix extension: +2 lines.
+
+Batch candidate Lean delta: +105 lines.
+Cumulative candidate Lean delta: +3,750 lines across 72
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running.
+
+Next:
+1. Replace the abstract prime-coordinate family by the actual
+   squarefree divisor support and prove the CRT equivalence.
+2. Check that the D184 local factor normalization matches the
+   actual D180 Ramanujan column normalization, including all
+   p^{-1} factors.
+3. Express D274's prime-pair Gram in this fixed full-box basis.
+4. Derive a uniform operator bound for the discrepancy defined
+   in D281 and compare it with D278/D177.
+
+Active primitive WX remains one: the normalized rough-number
+CRT Gram discrepancy operator estimate, uniformly over
+adversarial centers and sparse selectors, below the D177 margin.
