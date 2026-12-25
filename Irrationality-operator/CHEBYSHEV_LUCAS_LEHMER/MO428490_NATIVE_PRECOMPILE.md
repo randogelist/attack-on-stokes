@@ -144,3 +144,33 @@ State:
 No CI/GitHub polling or status read was performed. The repair fixes
 the source/target binding defect; it does not claim that the scheduler
 or native worker has completed the precompile.
+
+
+## One-shot static CI preflight — 2026-12-25
+
+Inspected the current Test main CI contract, unified-leaner workflow,
+request planner, and native build controller. Also read back the exact
+replacement request and its pinned source files.
+
+Checks:
+- Request has exactly the five required string fields.
+- Worker leaner-e-04 is accepted by the planner worker expression.
+- Package path Irrationality-operator is a valid source-relative package.
+- Target +NativeImports.MO428490:leanArts matches the named-target grammar.
+- The exact source commit contains the target registration in lakefile.toml.
+- The exact source commit contains NativeImports/MO428490.lean.
+- The package toolchain is Lean 4.33.0.
+- The package manifest pins the NativeMathlib433 path dependency.
+- Every #check identifier in the import-only module was located in the
+  pinned native source declarations inspected for this preflight.
+- Workflow push trigger and controller route are compatible with an
+  immutable request added to Test main.
+
+No further static CI defect found. No workflow/source mutation or
+additional request was necessary. No status/polling operation was made.
+No authenticated local diagnostic reader is exposed in this session, so
+whether the scheduler is queued, a worker is stuck, or the precompile
+has finished remains UNKNOWN. Do not restart, duplicate, or cancel.
+
+Classification remains PRECOMPILE_ONLY (!). Lean source line delta is
+unchanged by this CI inspection.
