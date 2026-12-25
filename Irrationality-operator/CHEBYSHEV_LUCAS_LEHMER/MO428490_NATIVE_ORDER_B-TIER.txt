@@ -806,3 +806,24 @@ and
   S_(n+1) = X*S_n-S_(n-1).
 This is a static mathematical correction, not a Lean diagnostic; native
 verification is still pending.
+
+
+25. QUADRATIC-UNIT FROBENIUS SOURCE UPDATE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  870f65eff81fc35b67514ad115099560dd87ce47
+The Frobenius image of the quadratic equation is now obtained by
+congrArg of the finite-field Frobenius algebra homomorphism, avoiding
+an unverified map_eq_zero rewrite. Candidate endpoints remain:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+The exact Legendre-character branch remains open.
+
+The E20/E21 endpoint inventory was updated at:
+  MO428490_ENDPOINT_PREBUILD.md
+Latest inventory commit:
+  eb203d1edcf8c0cd7bfda74cf62167a7b4d8359e
+No Leaner-04 compilation or axiom audit was performed.
