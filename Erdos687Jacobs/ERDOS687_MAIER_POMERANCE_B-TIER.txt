@@ -3421,3 +3421,69 @@ PRELEAN ROUND 26: PINNED D84 API AND D87 GLOBAL DIFFERENCE VARIANCE
     no CI submission, no evidence promotion.
     D82 remains the single active WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 27: EXACT TRANSPOSED FIBER MOMENTS
+
+  D88 — RESIDUE-PARAMETER TRANSPOSE
+    For fixed p>u and representative a∈[0,p), write n=a+kp.
+    For every q≤u, p is invertible mod q and
+      n != a_q (mod q) iff a != a_q-kp (mod q).
+    Thus a fixed k imposes one forbidden residue on the parameter a
+    modulo each q≤u. For a set A of r k-values, the forbidden residues
+    modulo q are {a_q-kp mod q:k∈A}; they are r distinct when q>|A|'s
+    diameter, in particular q>L_p if all k lie in an interval of
+    length L_p.
+    This transposes the fiber problem from n to the residue parameter a.
+    Classification: AX, exact modular transformation.
+
+  EXACT BLOCK WINDOW:
+    Write y+1=Kp+r0 with 0<=r0<p.
+    The common complete k-window is J_p={1,...,K-1}.
+    For every a∈[0,p), k∈J_p implies 1<=a+kp<=y.
+    All other valid terms occur only at k=0 or k=K, so
+      T_p^o(a) <= T_p(a) <= T_p^o(a)+2.
+    For A⊆J_p with |A|=r, define
+      G_{p,A}={a<p : a+kp∈S for every k∈A}.
+    Exact moment:
+      sum_{a<p} choose(T_p^o(a),r)
+        = sum_{A⊆J_p, |A|=r} |G_{p,A}|.
+    For each q≤u, G_{p,A} avoids the ν_q(A) distinct residues
+      a_q-kp mod q, k∈A.
+    If q>|J_p|, ν_q(A)=r.
+    The boundary correction from full fibers to complete-window fibers
+    is at most 2 per residue a.
+    Classification: AX.
+
+  D89 — HIGH-MOMENT SIEVE BARRIER
+    A uniform upper sieve for G_{p,A} would control max_a T_p(a)
+    through the exact D88 moment identity. The desired bound must hold
+    uniformly in the arbitrary prior labels a_q and in every A.
+    For fixed r, a dimension-r sieve suggests local density
+      product_{L_p<q<=u}(1-r/q)
+        approximately (log L_p/log u)^r.
+    But a fixed r moment leaves a factor p^(1/r) when converted to a
+    maximum over a. Letting r grow with p invalidates the available
+    fixed-dimension sieve constants/level: q≤u≈p^(1/2) polylog gives
+    only bounded fundamental-lemma level parameter relative to u.
+    No growing-dimension upper-sieve theorem with the required uniform
+    remainder has been established.
+    Status: WX provider candidate, no closure.
+
+  D90 — FIXED-WINDOW HIGH-MOMENT RECEIVER
+    For each p, the exact complete-block moment is
+      choose(max_a T_p^o(a),r)
+        <= sum_{A⊆J_p,|A|=r}|G_{p,A}|.
+    A proved uniform upper bound for the right side, strong enough to
+    control the selected fibers across all p, would close the
+    multi-occupancy stage. Add at most 2 per fiber for boundary blocks.
+    D90 is a receiver specification only; no such analytic estimate
+    is currently proved.
+
+  PRELEAN RESULT:
+    D88 exact transposition and fixed-window moment are now fully
+    specified. D90 is the next analytic provider. Do not write Lean
+    source or submit CI until a paper-level D90 bound is obtained.
+    No local execution, no compilation assignment, no evidence promotion.
+    D82 remains the single active WX.
+    Remaining WX endpoints: 1.
