@@ -90,15 +90,19 @@ theorem cutoffProduct_integrand_support
     change u x * (partialDeriv i χ x * φ x) ≠ 0 at hx
     have hzero : partialDeriv i χ x = 0 := by
       change fderiv ℝ χ x (EuclideanSpace.single i (1 : ℝ)) = 0
-      exact congrFun (fderiv_of_notMem_tsupport ℝ hxχ) _
+      exact congrArg
+        (fun L : EucS04i d →L[ℝ] ℝ =>
+          L (EuclideanSpace.single i (1 : ℝ)))
+        (fderiv_of_notMem_tsupport ℝ hxχ)
     simp [hzero] at hx
   constructor
   · intro x hx
     by_contra hxχ
     change u x * (χ x * partialDeriv i φ x) ≠ 0 at hx
-    have hgerm : χ =ᶠ[𝓝 x] 0 :=
-      notMem_tsupport_iff_eventuallyEq.mp hxχ
-    have hzero : χ x = 0 := hgerm.self_of_nhds
+    have hnot : x ∉ Function.support χ :=
+      fun hs => hxχ (subset_tsupport χ hs)
+    have hzero : χ x = 0 := by
+      simpa [Function.support] using hnot
     simp [hzero] at hx
   · intro x hx
     by_contra hxχ
