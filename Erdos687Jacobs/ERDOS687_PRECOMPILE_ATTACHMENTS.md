@@ -346,3 +346,44 @@ The weighted error remains E_rho=sum_{d,e}|w_d w_e|rho_A(lcm(d,e)).
 D93 remains the correct optimization target, now explicitly a multi-modulus Selberg/square-sieve operator rather than an integer-valued polynomial square sieve.
 
 This correction preserves the useful CRT row analysis but removes the invalid scalar reduction. No proof or evidence promotion is claimed.
+
+
+## 17. D94 — exact native CRT row operator for arbitrary residue families
+
+New donor discovery: AttackOnCollatz.SieveCRT is a better precompile root than FiniteSquareSieve alone.
+
+Reusable declarations:
+- intervalResidue
+- intervalResidue_card_bounds
+- intervalResidue_error_le_one
+- dyadic_coprime_lcm
+- dyadicSieveRow_error
+- native_dyadicClassCount_le_square_budget
+
+The key generic operator is intervalResidue_error_le_one(X,M,s): every single residue class modulo M in [1,X] has count X/M with absolute error at most 1.
+
+D90 requires a set R of rho distinct residues modulo M=lcm(d,e), not one residue. Define
+  intervalResidueFamily(X,M,R)
+    = {n in [1,X] : n mod M ∈ R}.
+The residue classes are pairwise disjoint, so summing the one-class estimate gives the exact bound
+  |card(intervalResidueFamily) - X*rho/M| <= rho.
+This is precisely the D92 row error. In the D88 transpose, CRT gives
+  rho = product_{q|M} nu_q(A),
+with nu_q(A) the number of distinct translated forbidden residues.
+
+Therefore the donor already supplies the hard interval-counting primitive. The remaining extension is finite disjoint-union bookkeeping over the CRT residue family, plus the weighted Selberg error sum. This is materially smaller than rebuilding the CRT row theorem from scratch.
+
+New precompile root:
+  AttackOnCollatz.SieveCRT
+Its import closure is:
+  SieveCRT -> SieveEnergy -> FiniteSquareSieve -> FiniteReindex
+  -> Inputs -> Definitions -> Mathlib.
+The isolated harness was updated to root SieveCRT. It remains scoped to
+that exact dependency closure and does not add the donor package to the
+Erdos687Jacobs Lake graph.
+
+Important source status: SieveCRT and SieveEnergy are source candidates,
+not yet recorded as native PASS. Precompile is valuable because it will
+check these source candidates and create reusable imports if successful.
+
+No precompile execution has occurred. No ! or !! signal yet.
