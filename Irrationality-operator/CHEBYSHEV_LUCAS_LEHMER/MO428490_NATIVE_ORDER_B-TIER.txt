@@ -672,3 +672,67 @@ Latest source delta: +0. Cumulative delta from 526: +1432.
 Four WX admissions remain explicit; none promoted.
 
 Remaining WX endpoints: 4
+
+
+
+14. NATIVE BUILD DIAGNOSTICS AND DEPENDENCY REPAIR — REQUEST #36
+
+Request #35 finally resolved the Lake root. The worker reached the
+native build phase on Leaner-05. The diagnostic exposed real source
+integration failures, not infrastructure errors:
+
+  A. Missing OMAStatements.S_mo_428490 module in package search path.
+     The exact upstream public statement file was vendored into:
+       Irrationality-operator/OMAStatements/S_mo_428490.lean
+     Upstream source blob:
+       ed9657c3b2c95093a42514768a005bccc3b331f1
+     Its original main proof remains explicitly admitted by sorry.
+     A Lake OMAStatements library and MO target glob entry were added.
+
+  B. Wrong import Mathlib.RingTheory.ZMod.Basic.
+     Corrected to Mathlib.Data.ZMod.Basic in
+       CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Legendre.lean
+
+  C. Ten unresolved #check names in NativeImports/MO428490.lean were
+     removed rather than masking them with admissions:
+       LucasLehmer.X.ωUnit / ωUnit_coe / ω_pow_eq_neg_one /
+       ω_pow_eq_one
+       Nat.dvd_mul_of_dvd_left / Nat.dvd_mul_of_dvd_right /
+       Nat.dvd_pow_self
+       ZMod.isCyclic_units_prime
+       Polynomial.Irreducible.separable
+       Fintype.card_units_lt
+     Correct native alternatives already present in the module include
+     LucasLehmer.X.ω, LucasLehmer.X.ωb, LucasLehmer.X.card_units_lt,
+     and LucasLehmer.order_ω.
+
+  D. Remaining actual Lean proof failures were reported in:
+       MO428490_Prelean_PrimePowerAllocation.lean
+       MO428490_Prelean_Fibonacci.lean
+       MO428490_Prelean_Pell.lean
+       MO428490_Prelean_QuadraticUnit.lean
+       MO428490_Prelean_QuadraticFormula.lean
+     These are now the next prelean repair queue. They were not papered
+     over by blanket sorry or silently promoted.
+
+Fresh immutable request #36:
+  requests/mo428490-admitted-prelean-e05-20261225-36.json
+  source commit 4edbfe6032bcdf701fdf6ccf26a1e525e41d9c96
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 9e92b577aba48dab2a7e58572995150635feaba6
+  request read-back SHA 11c0e3594a8b7bf394ccb33bf7fef2db02bc8870
+
+Publication and exact five-field read-back confirmed. Workflow pickup
+and native execution after publication: UNKNOWN.
+
+Exact current tracked MO-428490 Lean source: seventeen files, 2007 lines.
+Previous total 1958; net source delta this batch +49 lines
+(+59 vendored statement, −10 unresolved #check lines).
+Baseline 526; cumulative delta +1481 Lean lines.
+Proof-source delta: 0. The vendored upstream theorem and four WX branches
+remain explicitly admitted. No WX closure promotion.
+
+Signal ! — prelean repair and admitted work-check only.
+Remaining WX endpoints: 4
