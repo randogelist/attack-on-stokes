@@ -7774,3 +7774,152 @@ occur among rough tuples, and it does not prove the signed
 high-moment bound HM.
 
 The single active primitive WX remains PAP-687/HM.
+
+
+
+## 259. D333 — Tuple-independent baseline partition sum
+
+Fix a finite rough set S⊂I with |S|=N and an even moment
+m=2k. For an ordered tuple t∈S^m, let π_Z(t) be its exact
+integer-equality partition. For any set partition π of [m]
+with s=|π| blocks, the number of ordered tuples whose exact
+equality partition is π is exactly the falling factorial
+  (N)_s=N(N−1)…(N−s+1).
+
+The baseline local kernel κ_{p,m}(π) depends only on p and
+the block sizes of π, not on the values of S. Therefore
+  Σ_{t∈S^m} κ_{p,m}(π_Z(t))
+    = Σ_{π∈Part(m)} (N)_{|π|} κ_{p,m}(π).
+
+This is an exact identity. In particular, the baseline sum is
+independent of the location, roughness pattern, and translation
+of S; it depends only on N.
+
+Define
+  B_m(N;p)=Σ_{π∈Part(m)}(N)_{|π|}κ_{p,m}(π).
+Then the exact moment decomposition is
+  μ_m(p)=B_m(N;p)
+     + Σ_{t∈S^m}
+         1_{π_p(t)≠π_Z(t)}
+         [κ_{p,m}(π_p(t))−κ_{p,m}(π_Z(t))].
+
+This isolates all dependence on the arithmetic structure of S
+inside the collision correction. It is stronger than merely
+bounding the number of exceptional primes: the non-collision
+baseline has now been summed exactly over all tuples.
+
+
+## 260. D334 — Closed form for the baseline
+
+The partition sum in D333 can be evaluated without enumerating
+set partitions.
+
+Let u=1−1/p and v=−1/p. For an equality partition π with
+s blocks of sizes s_1,…,s_s,
+  κ_{p,m}(π)=Σ_j u^{s_j}v^{m−s_j}+(p−s)v^m.
+
+Summing over all ordered tuples by their equality blocks gives
+  B_m(N;p)
+   = Σ_{j=1}^m binom(m,j)(N)_j
+       u^j v^{m-j}
+       + (p−N)_m v^m
+     -? 
+The expression above is not accepted as a closed form until
+the contribution of the unoccupied residue classes and the
+block-counting multiplicities is reconciled. The safe exact
+formula remains the partition sum D333.
+
+A direct occupancy-polynomial derivation is the next task.
+Do not use the tentative displayed expression as an identity.
+
+
+## 261. D335 — Exact occupancy-polynomial baseline formula
+
+Let
+  (N)_s = N(N−1)…(N−s+1)
+and let S(m,s) be the Stirling number of the second kind.
+The sum of κ over all equality partitions can be separated
+into occupied-coordinate and unoccupied-residue contributions:
+  B_m(N;p)
+   = Σ_{π∈Part(m)}
+       (N)_{|π|}
+       [Σ_{C∈π}u^{|C|}v^{m−|C|}
+          +(p−|π|)v^m].
+
+For the first part, choose a distinguished block C of size j.
+There are binom(m,j) choices of its labels, and the remaining
+m−j labels can be partitioned into s−1 blocks in
+S(m−j,s−1) ways. Thus
+  Σ_{π}(N)_{|π|}Σ_{C∈π}u^{|C|}v^{m−|C|}
+   = Σ_{j=1}^m binom(m,j)u^jv^{m−j}
+       Σ_{s=1}^{m−j+1} S(m−j,s−1)(N)_s.
+
+For the unoccupied term,
+  Σ_{π}(N)_{|π|}(p−|π|)v^m
+   = v^m Σ_{s=1}^m S(m,s)(N)_s(p−s).
+
+Therefore the exact closed form is
+  B_m(N;p)
+   = Σ_{j=1}^m binom(m,j)u^jv^{m−j}
+       Σ_{s=1}^{m−j+1}S(m−j,s−1)(N)_s
+     + v^m Σ_{s=1}^m S(m,s)(N)_s(p−s).
+
+This is a finite identity for every N,p,m, with no assumption
+that N≤p. It is an explicit polynomial in N and p, divided
+by p^m through u,v.
+
+A simplification may be possible using the exponential
+generating function of the Stirling numbers, but no asymptotic
+bound is claimed here.
+
+
+## 262. D336 — Exact cancellation check at low moments
+
+For m=2, the partition formula gives
+  B_2(N;p)
+   = N κ({{1,2}}) + N(N−1)κ({{1},{2}}).
+The local kernels are
+  κ({{1,2}})=1−1/p,
+  κ({{1},{2}})=−1/p.
+Hence
+  B_2(N;p)=N(1−1/p)−N(N−1)/p
+          =N−N²/p.
+
+This equals the exact second centered moment for N distinct
+residue classes modulo p, and it is the correct universal
+baseline when no two distinct elements of S collide modulo p.
+
+For m=2, an exceptional prime p dividing a nonzero difference
+replaces the distinct-residue kernel by the merged kernel;
+the correction is exactly 1. This recovers
+  μ_2(p)=N−N²/p + #{ordered distinct pairs (a,b)∈S²:p|(a−b)}.
+
+The low-moment check validates the normalization and confirms
+that D333-D335 retain the correct diagonal contribution.
+
+
+## 263. D337 — Fixed-tuple exceptional-prime correction after baseline summation
+
+Combining D333 with D330, for θ=2/5 and sufficiently large x,
+  μ_m(p)=B_m(N;p)+C_m(p;S),
+where
+  Σ_{p∈(z,x]} C_m(p;S)
+   = Σ_{t∈S^m}
+       Σ_{p∈E(t)}
+        [κ_{p,m}(π_p(t))−κ_{p,m}(π_Z(t))],
+and
+  |E(t)|≤m(m−1).
+
+Thus the total high-moment sum over a dyadic block is
+  Σ_{p∈Pset(P)}μ_m(p)
+    =Σ_{p∈Pset(P)}B_m(N;p)
+      +Σ_{t∈S^m}Σ_{p∈E(t)}ΔK_{p,m}(t).
+
+The first term is now explicit and independent of the rough
+set's geometry. Only the second term needs a rough-tuple
+collision estimate.
+
+The remaining difficulty is to show that the signed aggregate
+collision correction is at most the HM scale. D330 controls
+its support per tuple but not its average magnitude over S^m.
+No HM estimate follows yet.
