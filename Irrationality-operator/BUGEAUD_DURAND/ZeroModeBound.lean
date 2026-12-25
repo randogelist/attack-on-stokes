@@ -10,6 +10,9 @@ open scoped BigOperators
 open BugeaudDurand.PrefixTrace BugeaudDurand.UpperShell BugeaudDurand.UpperCost
 open BugeaudDurand.Cover
 
+open OMA.S_bugeaud_durand_cantor_irrationality_exponents
+open BugeaudDurand.IntrinsicMeasure BugeaudDurand.Boundary
+
 noncomputable section
 
 theorem BD_shellZero_real_le (Q c : ℕ) :
