@@ -281,3 +281,126 @@ CORRECTION / SHARPENED INCIDENCE-GRAM RECEIVER
     Algebraic square expansion: available from FrontierPrime.Sieve.
     Uniform survivor-conditioned CRT moments: WX.
     Error-budget closure at target scale: WX.
+
+
+SECOND CROSS-INFERENCE PASS: EXACT CRT ROWS AND DISJOINT REMOVAL LEDGER
+
+  F. Exact interval residue count + CRT row transfer:
+     Source:
+       attack-on-collatz/AttackOnCollatz/SieveCRT.lean
+     Declarations:
+       intervalResidue_card_bounds
+       intervalResidue_error_le_one
+       dyadic_coprime_lcm
+       dyadicSieveRow_error
+       native_dyadicClassCount_le_square_budget
+     Mathematical identity:
+       For any M>0 and s<M,
+         X/M <= #{n in [1,X] : n mod M=s} <= X/M+1,
+       hence absolute density error <=1.
+       For q=2^t and odd-squarefree d,e, CRT combines
+         n = r (mod q), d|n, e|n
+       into one class modulo q*lcm(d,e), with error <=1.
+     Relevance:
+       Generalize from q=2^t to arbitrary coprime moduli Q,L and arbitrary
+       target residues s mod Q, t mod L:
+         #{n in [1,N] : n=s mod Q, n=t mod L}
+           = N/(Q*L) + O(1).
+       For pair events E_J,E_K, CRT combines their union constraints.
+     Limitation:
+       Current theorem concerns a dyadic progression and divisibility
+       tests. It does not handle the small-prime survivor filter S_z.
+       Its main-term/error lemma is exact for a single complete CRT class,
+       not for a CRT class intersected with S_z.
+
+  G. Disjoint first-removal ledger:
+     Source:
+       sieg-und-heil/MasterPackage/SieveLedgerEdges_uncompiled.lean
+     Declarations:
+       SIEVE_EQ_EARLIER_MINUS_LATE_UNION
+       SIEVE_SUCCESSOR_REMOVE
+       SIEVE_STEP_COUNT_CONSERVATION
+       SIEVE_LEDGER_CONSERVATION
+       FINAL_SIEVE_LEDGER
+     Exact conservation law:
+       sieveCount(A+1) + stepRemoval(A).card = sieveCount(A),
+       and summing over A gives
+         final survivors + sum(first-removal counts) = initial count.
+     Relevance:
+       Avoids double-counting an integer removed by several later primes:
+       each integer is charged exactly once, at its first removal.
+       For Erdős 687, define S_p as survivors after all selected classes
+       through prime p, and R_p = S_prev \ S_p. Then
+         |S_final| + sum_p |R_p| = |S_initial|.
+     Transfer candidate:
+       Prove a general finite set lemma for nested survivor sets
+         S_0 ⊇ S_1 ⊇ ... ⊇ S_n,
+       with R_i = S_(i-1) \ S_i, and exact disjoint decomposition.
+       This lemma is elementary and should be directly portable.
+     Limitation:
+       Current source is explicitly UNCOMPILED and concerns affine
+       prime-pattern wheels. It does not provide the Erdős 687 removal
+       budget. The hard estimate is bounding each first-removal count
+       uniformly in all earlier residue choices.
+
+  H. Late-prime form disjointness and quotient-block count:
+     Source:
+       sieg-und-heil/MasterPackage/CubicSieveLateFactorEdges_uncompiled.lean
+     Declarations:
+       LARGE_PRIME_FORM_REMOVALS_DISJOINT
+       LARGE_PRIME_REMOVAL_COUNT_EQ_FORM_SUM
+       FORM_REMOVAL_COUNT_LE_QUOTIENT_BLOCKS
+       LARGE_PRIME_REMOVAL_BLOCK_BOUND
+       LATE_PRIME_BLOCK_BUDGET_TO_PATTERN
+     Relevance:
+       Structural root uniqueness turns a late-prime removal set into a
+       sum over forms and then a quotient-block bound. For one residue
+       class modulo p, the analogous bound on an interval is floor(N/p)+1.
+     Limitation:
+       Specific to primitive affine forms and large-prime root uniqueness.
+       It gives no saving for arbitrary residue classes in S_z; the naive
+       quotient-block bound remains too large.
+
+REVISED SOURCE PRIORITY
+  1. SieveLedgerEdges: best structure to eliminate overlap exactly by
+     first removal. Port only the abstract nested-finset conservation
+     identity first.
+  2. SieveCRT: best exact row-count donor for combined congruence
+     constraints. Generalize from dyadic modulus to arbitrary coprime CRT
+     moduli.
+  3. FrontierPrime.Spine.Sieve: weighted pair-moment receiver after the
+     two finite identities above are available.
+  4. TripleWeights.Gram: subset-lattice diagonalization only after the
+     residue-incidence kernel and its density are identified.
+
+PROPOSED NEW BRIDGES
+  D10: ERDOS687_FIRST_REMOVAL_LEDGER
+       Exact finite conservation for successive prime residue deletions.
+       Expected status: AX after elementary finite-set derivation.
+  D11: ERDOS687_GENERAL_CRT_ROW_ERROR
+       Count one simultaneous class modulo coprime Q,L in [1,N] with
+       absolute error <=1.
+       Expected status: AX after elementary CRT + interval residue proof.
+  D12: ERDOS687_SURVIVOR_CONDITIONED_ROW_MOMENT
+       Estimate a large-prime CRT class inside the small-prime survivor
+       set. Status: WX; not supplied by D10 or D11.
+  D13: ERDOS687_FIRST_REMOVAL_BUDGET
+       Bound sum of first-removal counts below initial survivor mass at
+       N=x log^2 x (loglog x)^C. Status: WX.
+
+IMPORTANT LIMIT
+  D10 and D11 are exact combinatorial identities and can be made cheaply.
+  They do not prove D12: the small-prime survivor set is highly structured
+  and is not a full interval or a single progression. The density of a
+  large-prime class inside it is not automatically 1/p.
+  Do not claim that CRT ambient density or a generic Gram identity gives
+  the required conditional equidistribution.
+
+UPDATED ACTIVE OBLIGATIONS
+  WX: 4
+    D05: parent Maier-Pomerance estimate.
+    D08: survivor-conditioned subset pair moments.
+    D09: weighted lower-bound sieve / uncovered-set certificate.
+    D12/D13: survivor-conditioned row estimate and first-removal budget.
+  D06 remains a stronger optional child, not required.
+  D10/D11 are finite identity bridges to derive next; not counted WX.
