@@ -64,7 +64,8 @@ private theorem smoothPartialDeriv_mul (i : Fin d)
     smoothPartialDeriv i (f * g) =
       smoothPartialDeriv i f * g + f * smoothPartialDeriv i g := by
   apply Subtype.ext
-  exact congrFun (partialDeriv_mul f.2 g.2 i)
+  funext x
+  exact congrFun (partialDeriv_mul f.2 g.2 i) x
 
 theorem smoothPartialDeriv_orderedWord_leibniz
     (w : List (Fin d)) (f g : SmoothScalar d) :
