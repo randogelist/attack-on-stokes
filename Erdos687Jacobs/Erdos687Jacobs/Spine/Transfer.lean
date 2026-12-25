@@ -54,9 +54,9 @@ theorem quadraticCoveringTransfer (hJ : JacobsthalQuadratic) :
   have hres : ((p - a p % p) % p + a p % p) % p = 0 := by
     let r := a p % p
     have hr : r < p := Nat.mod_lt _ hp0
-    have hsub : p - r + r = p := Nat.sub_add_cancel (Nat.le_of_lt hr)
-    change (p - r + r) % p = 0
-    rw [hsub, Nat.mod_self]
+    have hsublt : p - r < p := Nat.sub_lt hp0 (Nat.pos_of_ne_zero (by omega))
+    rw [Nat.mod_eq_of_lt hsublt]
+    rw [Nat.sub_add_cancel (Nat.le_of_lt hr), Nat.mod_self]
   have hsum : (t + i) % p = 0 := by
     calc
       (t + i) % p = ((t % p) + (i % p)) % p := Nat.add_mod _ _ _
