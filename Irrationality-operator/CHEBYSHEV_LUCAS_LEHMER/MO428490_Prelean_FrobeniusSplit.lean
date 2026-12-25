@@ -1,4 +1,4 @@
-import MO428490_Prelean_QuadraticUnit
+import CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_QuadraticUnit
 import Mathlib.FieldTheory.Finite.Basic
 
 /-!
@@ -102,5 +102,14 @@ theorem frobenius_fixes_traceUnit_of_discriminant_square
     exact (frobenius_fixes_split_roots (K := K) c s).1
   · rw [hroot]
     exact (frobenius_fixes_split_roots (K := K) c s).2
+
+/-- A square discriminant in the base field is enough to force
+Frobenius to fix the selected trace unit. -/
+theorem frobenius_fixes_traceUnit_of_isSquare_discriminant
+    (c : K) (hD : IsSquare (c^2 - 4)) :
+    let φ := FiniteField.frobeniusAlgHom K (AlgebraicClosure K)
+    φ (traceUnit c) = traceUnit c := by
+  rcases hD.exists_sq with ⟨s, hs⟩
+  exact frobenius_fixes_traceUnit_of_discriminant_square c s hs.symm
 
 end OMA.MO428490_Prelean_FrobeniusSplit
