@@ -1888,3 +1888,55 @@ is observed RUNNING.
 Lean source delta this pass:
   FirstRemovalLedger.lean: +8 lines (explicit induction calculation).
   Main Erdős theorem spine: +0 lines.
+
+
+## 42. D94 generic Gram receiver and ledger induction correction
+
+Batch F — first-removal ledger:
+- The previous build exposed a missing argument to the induction
+  hypothesis: the shorter prefix must inherit nestedness by restriction.
+- Source now supplies
+  `fun i hi => hnested i (Nat.lt_succ_of_lt hi)`.
+- Source commit: bf6352a3c125a9c798f7aff5de7f9ed924cba578.
+- Fresh immutable request: erdos687-first-removal-ledger-fix-e01-20261225-04.
+- Worker Leaner-01; target +FirstRemovalLedger:leanArts.
+- Scheduler run 51716661279; validation PASS; compiler job QUEUED
+  at latest observation. No compilation result yet.
+
+Batch H — generic finite Gram diagonalization:
+- Extracted/generalized the exact operator architecture from
+  FRONTIER_PRIME/FRONTIER_PRIME/Spine/Diagonal.lean.
+- Source: precompile-gram/GramDiagonal.lean (85 lines).
+- Declarations:
+    Erdos687Gram.form
+    Erdos687Gram.Diagonal
+    Erdos687Gram.Diagonal.mass_pos
+    Erdos687Gram.Diagonal.expand
+    Erdos687Gram.Diagonal.form_eq
+- The generic theorem gives exact reciprocal mass from a finite weighted
+  Gram factorization and normalized feature transform.
+- This is the algebraic receiver architecture for D94 variable-density
+  quadratic forms. It does not show the Erdős residue-incidence kernel
+  satisfies the Gram hypotheses, and does not prove D12.
+- Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+- Request: erdos687-gram-diagonal-precompile-e04-20261225-01.
+- Source commit: 56f999046f2cf37cbbfb1c778824fc73aa924d6d.
+- Target +GramDiagonal:leanArts; worker Leaner-04.
+- Scheduler run 51716721778; validation was in progress at last read.
+  No compiler lifecycle state or result yet.
+
+Confirmed precompile PASS inventory remains:
+  Batch C: FrontierPrime.Spine.Sieve.
+  Batch D: D111Core narrowed local Fourier core.
+  Batch E: FRONTIER_WITNESS.Spine.Grid / DFT.
+  Batch G: CRTRow.
+
+Signal: `!` — Batch H submitted for precompilation; Batch F corrected
+and queued.
+Signal `!!` withheld: no serious D12/D95/D100 mathematical closure
+attempt is observed RUNNING.
+
+Lean source delta this turn:
+  GramDiagonal.lean: +85 lines.
+  FirstRemovalLedger.lean: +0 net lines (one proof line corrected).
+  Main Erdős theorem spine: +0 lines.
