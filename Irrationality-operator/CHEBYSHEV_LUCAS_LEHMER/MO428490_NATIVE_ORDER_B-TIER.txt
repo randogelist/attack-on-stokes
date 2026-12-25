@@ -1957,3 +1957,46 @@ Since the preceding 1455-line snapshot, +114 lines:
   +9 native donor import/check lines.
 
 Remaining WX endpoints: 4
+
+
+57. EXACT LEGENDRE-INDEXED q±1 ORDER ENDPOINT PRE-LEAN
+Created:
+  MO428490_Prelean_OrderByCharacter.lean
+Candidate declaration:
+  traceUnit_order_legendre_cases
+
+For q prime, a∈ℤ and D=(a:ZMod q)^2−4≠0, the candidate combines
+the exact Legendre square/nonsquare classification with the split and
+nonsplit Frobenius results:
+  χ(D,q)=+1 ⇒ orderOf(traceUnit)|q−1
+  χ(D,q)=−1 ⇒ orderOf(traceUnit)|q+1.
+This is the requested prime-local order bound indexed by the Legendre
+character. It is a source candidate, not compiled or audited.
+
+58. NONSPLIT ROOT-DESCENT CONTRADICTION CORRECTION
+In MO428490_Prelean_FrobeniusNonsplit.lean, the impossible fixed-root
+branch now explicitly uses False.elim after obtaining the contradiction
+between Frobenius-fixed descent to the base field and the nonsquare
+discriminant. This corrects the goal shape in the source proof. No
+compiler diagnostic is claimed.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 37
+  NativeImports 209
+  total 1607
+Baseline 526 lines; net +1081 Lean lines.
+Since the preceding 1569-line snapshot, +38 lines:
+  +37 exact Legendre-indexed order bridge
+  +1 explicit contradiction-elimination line in nonsplit branch.
+
+Remaining WX endpoints: 4
