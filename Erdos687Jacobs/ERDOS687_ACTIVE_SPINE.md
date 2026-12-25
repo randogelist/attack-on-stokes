@@ -701,3 +701,24 @@ weighted row discrepancy or D100 prime-remainder average.
 D95/D100 remains the sole active WX.
 
 Lean source delta: +0. No new cache receipt or worker lifecycle evidence.
+
+
+## 31. D110 local Fourier second moment
+
+For an N-element interval J, prime q, nonzero frequency ξ, and
+z_k=e_q(ξk), the exact subset-averaged second moment is
+  Σ_{A⊆J,|A|=r}|Σ_{k∈A}z_k|²
+   = binom(N-2,r-2)|Σ_{k∈J}z_k|²
+      + binom(N-2,r-1)N.
+The derivation counts diagonal indices and ordered off-diagonal pairs.
+The interval geometric sum gives an explicit bound for the remaining
+term. Translation by a_q and invertible dilation by p do not change
+absolute values, so it is uniform in the prior labels.
+
+This supplies a local second-moment input for D104/D98. It does not
+factor across primes because the same A is shared by every local
+factor. Cross-prime product control still needs high moments,
+decoupling, or collision-pattern decomposition.
+
+D110 is AX on paper. No Lean source or precompile changes.
+Lean source delta: +0. D95/D100 remains the sole active WX.
