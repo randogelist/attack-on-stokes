@@ -1297,3 +1297,100 @@ is running. PRECOMPILE ONLY.
 Exact source count: 1801 Lean lines across fourteen files.
 Baseline: 526; cumulative delta: +1275.
 This batch: +10 Lean lines, all native donor declarations.
+
+
+
+## Mersenne shortened-harness donor — precompile #24
+
+Existing project-native source inspected:
+  attack-on-primes/MersenneShortenedHarness.lean
+  source commit df4481712434cfe127dd1a955f3c13fce9ceceb5
+
+Relevant declarations:
+  MersenneShortenedHarness.local_order_restriction
+  MersenneShortenedHarness.signed_divisor_exclusion
+  MersenneShortenedHarness.shortened_sound
+
+The donor is specialized to x ↦ x^2−2. It supplies an order/divisor
+exclusion architecture relevant to WX1, but needs a proved adapter to
+the MO-428490 c=3 Lucas recurrence.
+
+Immutable request #24:
+  requests/mo428490-native-donor-mersenne-e04-20261225-24.json
+  package AttackOnPrimes
+  target +MersenneShortenedHarness:leanArts
+  worker leaner-e-04
+  source commit df4481712434cfe127dd1a955f3c13fce9ceceb5
+  publication commit 79c9565af22cc81048dfb991cb32efbd0b8e81d5
+  read-back SHA 6b86d301080789f24c64d281260d386a178adefa
+
+SUBMITTED only; native result and cache receipt UNKNOWN.
+
+
+## Least-prime-factor order forcing — precompile #25
+
+Added native checks:
+  Nat.eq_prime_pow_of_dvd_least_prime_pow
+  Nat.minFac_sq_le_self
+  Nat.minFac_dvd
+  Nat.minFac_prime
+  orderOf_le_card_univ
+  Fintype.card_units_lt
+  Units.coeHom
+  Units.ext
+  ZMod.neg_one_ne_one
+
+These are the key structural interfaces in Mathlib's Lucas-Lehmer
+minimum-factor argument: exact order is combined with a lower bound
+on the least prime divisor to exclude compositeness. The MO-specific
+trace-unit adapter remains unproved.
+
+Immutable request #25:
+  source commit 4774e273cbd0a3c81a2a9a19b594c2e42fa20f3b
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit 05fcd090ad93a1ed3f3cfa8d7758441d22d35c8c
+  read-back SHA f1b1263eb306a6d7aaa27087c043feb7225f85e5
+
+SUBMITTED only; native result and cache receipt UNKNOWN.
+
+
+## Prime-divisor and minimum-factor interfaces — precompile #26
+
+Added explicit import:
+  Mathlib.Data.Nat.Prime.Basic
+
+New native checks:
+  Nat.exists_dvd_of_not_prime2
+  Nat.not_prime_iff_exists_dvd_lt
+  Nat.coprime_of_lt_minFac
+  Nat.gcd_eq_one_of_lt_minFac
+  Nat.Prime.not_coprime_iff_dvd
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.Prime.mul_eq_prime_sq_iff
+  Nat.Prime.dvd_mul_of_dvd_ne
+
+These give a native interface for producing a nontrivial composite
+divisor, proving coprimality below the least prime factor, and
+handling prime-square factorization. The exceptional WX1 diagonal
+case may use the last family, but no proof is claimed.
+
+Immutable request #26:
+  source commit 5672a8712b147e2a8ed065fac62fe08bdb252983
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit b372d48cc86b5b45b69d374919c47178e1c53cb6
+  read-back SHA d8be4690f76bbd7350be5d6cf18b2033f4c90814
+
+Publication and exact request read-back confirmed. SUBMITTED only.
+No worker lifecycle, native exit or cache receipt observed.
+
+Current exact source count: fourteen Lean files, 1825 lines.
+Baseline: 526; cumulative delta: +1299.
+Latest batch: +12 Lean lines, all in NativeImports/MO428490.lean.
+Proof-source delta: 0.
+
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+Remaining WX endpoints: 4
