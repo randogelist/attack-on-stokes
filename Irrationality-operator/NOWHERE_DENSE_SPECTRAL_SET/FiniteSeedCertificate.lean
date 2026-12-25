@@ -1,5 +1,5 @@
 import NOWHERE_DENSE_SPECTRAL_SET.FinitePrefixClosure
-import Mathlib.Data.Matrix.Notation
+import Mathlib.Data.Fin.VecNotation
 
 /-! Exact ternary seed certificate and four coarse translations.
 The seed is Matolcsi's six-point spectral non-tile in Z_3^4.
