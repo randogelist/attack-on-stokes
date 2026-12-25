@@ -2853,3 +2853,169 @@ Active primitive WX remains one: uniform Möbius-weighted
 inverse-residue sawtooth correlation (equivalently the PAP
 restricted Ramanujan Gram remainder).
 Lean source delta: +0. No precompile or worker request.
+
+
+## 75. D188 — Audit of existing project PNT endpoints attachable to R_d
+
+The repository has three relevant PNT families. They are not
+interchangeable; only the first two currently attach directly to
+the outer prime normalization. None by itself estimates the
+Möbius/inverse-residue sum over e.
+
+### PNT-A — Ordinary Chebyshev PNT (strongest direct attachment)
+
+Source:
+  port-base/OddZeta/PNT/Main.lean
+Source blob:
+  951e904adcf16dd4baa89dad34ca8efb73060c80
+Native declarations:
+  OddZeta.PNT.WeakPNT''
+  OddZeta.PNT.chebyshev_asymptotic
+  OddZeta.tendsto_theta_div_atTop
+  OddZeta.tendsto_psi_div_atTop
+
+Statements:
+  ψ(x)~x, θ(x)~x,
+  equivalently θ(x)/x→1 and ψ(x)/x→1.
+
+PAP attachment:
+- normalize the number and log-weighted mass of outer primes p in
+  dyadic blocks;
+- replace sums of log p by log P times prime counts, with the
+  global PNT controlling the total log-weight loss;
+- justify H(z,x)=Σ_{z<p≤x}1/p→log(1/θ) by partial summation from
+  π(t)~t/log t (the exact reciprocal-prime Mertens consequence
+  still needs its short derivation/Lean adapter);
+- normalize any smooth weight in p multiplying R_d after the
+  arithmetic cancellation has already been proved.
+
+Does NOT attach to:
+  Σ_{e|P(z)} μ(e) ψ((U_e−e⁻¹b)/r).
+The e-variable ranges over squarefree small-prime divisors, not
+primes, and the inverse-residue phase is not a prime-counting
+weight. Ordinary PNT cannot create cancellation in μ(e).
+
+### PNT-B — Fixed-modulus arithmetic-progression PNT
+
+Source:
+  BKQRH_OZI/BKQRH_OZI/Spine/Density.lean
+Source blob:
+  dd797736620a04edfd87ed4154b6a20ea8cec742
+Native declarations:
+  progression_log_limit
+  all_prime_count_limit
+  fixedProgressionDensity
+Input theorem:
+  chebyshev_asymptotic_pnt from
+  KTHETA_6N_ZETA5/KTheta6N/Spine/PNTA_Consequences.lean
+
+For each fixed M and each reduced class a mod M, the log-weighted
+prime sum has density 1/φ(M), and the corresponding unweighted
+prime density follows by the global PNT normalization.
+
+PAP attachment:
+- if the Fourier/divisor decomposition is first truncated to
+  genuinely fixed moduli r, use this theorem to average prime
+  variables in fixed reduced classes;
+- handle finitely many low-conductor terms after separating the
+  growing-conductor tail;
+- obtain exact normalization for fixed CRT components.
+
+Does NOT attach directly to:
+  r=p, q, pq or r growing with x in D181/D187.
+The fixed-modulus theorem is not uniform in a modulus that grows
+with x. No Siegel–Walfisz or Bombieri–Vinogradov uniformity follows
+from fixedProgressionDensity.
+
+### PNT-C — Prime-window first and zeroth moments
+
+Source:
+  KTHETA_6N_ZETA5/KTheta6N/Spine/KThetaStage2High.lean
+  KTHETA_6N_ZETA5/KTheta6N/Spine/RatePrimeClose.lean
+Source blobs:
+  835a42f7fe57752a0cc7e735d7aca49c220e7f97
+  bbe0b163d70d52f5e2d76238117fb82835ecfb9c
+
+Native declarations:
+  KTheta.Stage2High.ThetaPNT
+  KTheta.Stage2High.wsum_eq
+  KTheta.Stage2High.wsum_tendsto
+  KTheta.RatePrimeClose.affineCellSum_eq
+  KTheta.RatePrimeClose.affineCellSum_tendsto
+
+Theorem wsum_tendsto is parameterized by
+  pnt : ThetaPNT := Chebyshev.theta ~[atTop] id.
+It gives
+  Σ_{K/d<p≤K/c} p log p / K²
+     → (1/c²−1/d²)/2.
+Together with the theta difference, affineCellSum_tendsto
+evaluates prime windows carrying affine weights A K+B p.
+
+PAP attachment:
+- after a successful bilinear decomposition of R_d, if its p- or
+  q-coefficients reduce to a fixed finite linear combination of
+  1 and p (or smooth affine functions of p) on inverse-ratio
+  windows, this endpoint evaluates those outer prime sums;
+- it can normalize dyadic prime blocks and first prime moments
+  without redoing Abel summation.
+
+Does NOT attach directly to:
+  the current sawtooth phase e⁻¹b mod r or arbitrary
+  ε_p-dependent coefficients. Those are not affine functions of p.
+The PNT window theorem evaluates a weight after its shape is
+proved; it does not prove that the PAP remainder has that shape.
+
+### PNT-D — Prime polynomial Weyl transfer (conditional input)
+
+Source:
+  BKQRH_OZI/BKQRH_OZI/Spine/VonMangoldt.lean
+Source blob:
+  78997bb54856993650011d919d77f9d9d790aa14
+Declarations:
+  BKQ.MangoldtPolynomialWeyl
+  BKQ.primePolynomialWeyl_of_mangoldt
+
+This transfers a supplied cancellation theorem for von Mangoldt
+weighted polynomial phases to prime averages, using the ordinary
+PNT to remove prime-power and log-weight errors. The cancellation
+hypothesis MangoldtPolynomialWeyl is explicit; it is not supplied
+by the PNT file.
+
+Potential PAP use:
+Only if the inverse-residue/sawtooth phase can be approximated by
+a bounded-complexity polynomial phase in the prime variable p,
+and the corresponding Mangoldt cancellation input is separately
+proved. The current phase contains modular inverses e⁻¹b mod r
+and floor/endpoint functions, so no such reduction is presently
+available. This is a distant conditional donor, not a current
+attachment.
+
+## 76. Attachment decision for R_d
+
+Best current PNT attachment:
+  PNT-A ordinary Chebyshev PNT + PNT-C prime-window moments
+for the outer p,q prime sums, but only AFTER the Möbius/sawtooth
+correlation has been transformed into smooth or affine prime
+weights.
+
+Secondary:
+  PNT-B fixed-modulus AP PNT for a bounded low-conductor part
+after an explicit conductor truncation.
+
+Not currently attachable:
+  PNT-D polynomial Weyl transfer; phase-shape and Mangoldt
+  cancellation hypotheses are missing.
+
+Crucial boundary:
+  No existing project PNT estimates the inner e-sum
+    Σ_{e|P(z)} μ(e) ψ((U_e−e⁻¹b)/r)
+  uniformly in b,r and interval translation. That is a divisor
+  Möbius correlation, not a prime number theorem. The required
+  inner estimate must come from a divisor/character large sieve,
+  a bilinear Möbius theorem, or a new arithmetic identity. PNT
+  can normalize the outer prime variables only after this step.
+
+D188 is an attachment audit, not an evidence promotion.
+Lean source delta: +0. No precompile or worker request.
+Active WX remains one: uniform Möbius/inverse-residue sawtooth
+correlation for PAP-687.
