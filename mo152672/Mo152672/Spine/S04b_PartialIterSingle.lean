@@ -65,7 +65,7 @@ theorem partialIter_single
       F j = id := by
     simp [F, hji]
   have hfold := foldr_eq_single_of_nodup
-    (List.finRange d) F f i (by simp) (by simp) hother
+    (List.finRange d) F f i (List.mem_finRange i) (List.nodup_finRange d) hother
   have hFi : F i f = partialDeriv i f := by
     simp [F]
   simpa [F, Pi.single_apply, hFi] using hfold
