@@ -238,3 +238,32 @@ Leibniz split. B2bD now follows the exact native
 
 These are source-level corrections only. Request r13 is published;
 no compiler result is claimed.
+
+
+## CI repair batch — source-only, not yet submitted
+
+The r10 native diagnostics showed:
+- B2bA: the cons case needed an explicit three-step calc connecting
+  the map of pointwise Leibniz sums, the sum of the two mapped lists,
+  and the recursive ordered split list.
+- S04j: the finite restricted measure proof should unfold μ explicitly
+  and use Measure.restrict_apply_univ.
+- B2bC: the repeated-coordinate word must use
+  Function.iterate_succ_apply' (outer derivative after the remaining
+  repeated word), matching the head-first orderedWordDeriv convention.
+- B2bD: the second-derivative symmetry proof was rewritten to mirror the
+  existing D1-TRANSFER/LocalizedDatum.commD proof exactly, replacing
+  the project basis with EuclideanSpace.single.
+
+Latest source modules:
+- B2bA: commit a189f11531e0d8fa0c64905d554b11bd60f03136
+- S04j: commit 5fbb9583df0073dab67500fa68a9fe10a169facf
+- B2bC: commit 089b8db7f1acdf32bd8cf1d315d48577133924a5
+- B2bD: commit 22a6241cf185502850cdf3cfb2c190bbd2242ac1
+
+The current package root already imports B2bA–D and S04j.
+No new Lean request has been submitted: the available tool inventory
+does not expose the authenticated private compiler endpoint required
+by the user's compiler-route contract. GitHub CI scheduling is optional,
+not a substitute for that endpoint. No local Lean/Lake/kernel execution
+was performed. These edits are source candidates only.
