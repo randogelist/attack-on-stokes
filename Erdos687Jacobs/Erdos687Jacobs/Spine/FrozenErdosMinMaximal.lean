@@ -1,4 +1,4 @@
-import Erdos687Jacobs.Spine.FrozenErdosMinCentered
+import Erdos687Jacobs.Spine.FrozenErdosMin
 
 /-!
 # FROZEN_ERDOS_MIN — maximal-deviation provider interface
