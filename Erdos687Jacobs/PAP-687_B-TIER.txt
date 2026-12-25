@@ -5489,3 +5489,126 @@ Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate, now with the
 collision-aware character Gram explicitly available as an AX
 finite identity candidate.
+
+
+## 161. D256 — Residue-fiber energy receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/ResidueFiberEnergy.lean
+Source blob:
+  bc837335bbb74a8703c9e522d7e4c6bf0ee84795
+Static source length: 42 lines.
+
+Defines the collision energy on original indices and the
+coefficient aggregated over each residue fiber. The identity
+between the collision double sum and the sum of squared fiber
+coefficients is kept as an explicit certificate. This is the
+exact finite bridge between D253 and residue-class aggregation.
+
+## 162. D257 — Additive-character Gram receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/AdditiveCharacterGram.lean
+Source blob:
+  74b5f9e36ed890b140920ef5ccb6a0b9945790b2
+Static source length: 43 lines.
+
+The additive orthogonality and Parseval laws are explicit fields
+of FiniteAdditiveCharacterSystem. No unproved placeholder remains.
+This is the receiver for the native additive-character orthogonality
+theorem; its Gram kernel is the residue-equality indicator that
+must be identified with the local Ramanujan qI−J form after
+removing the principal mode.
+
+## 163. D258 — CRT Gram tensor certificate
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTGramTensor.lean
+Source blob:
+  348a6567e000a65103a60bea6da46a5a09943636
+Static source length: 42 lines.
+
+Defines a dependent product of local residue coordinates, the
+product of local Gram kernels, and an explicit certificate that
+the global kernel factors as that product. This makes the CRT
+tensor identity a visible attachment rather than an implicit
+factorization assumption.
+
+## 164. D259 — Hilbert-Schmidt residual budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/HilbertSchmidtBudget.lean
+Source blob:
+  03bf0676be6388d530ff16bf95ff409f6a991b91
+Static source length: 47 lines.
+
+Defines the finite Hilbert-Schmidt mass of the residual kernel
+and explicit certificates for its coefficient and bilinear
+pairing estimates. It provides an ℓ²-oriented alternative to
+D236's entrywise ℓ¹ envelope. The HS Cauchy estimate is still
+explicit certificate data, not proved from Mathlib in this module.
+
+## 165. D260 — CRT equivalence receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTEquivalence.lean
+Source blob:
+  2133daf8fdaedb7725adf3e96e2056d20b6fd9f6
+Static source length: 42 lines.
+
+Defines the global product modulus and a ring-hom equivalence
+certificate between the global residue ring and the dependent
+product of local residue rings. The inverse laws imply
+bijectivity and uniqueness from local coordinates. Pairwise
+coprimality and the actual native CRT map remain to be supplied.
+
+## 166. D261 — Collision tensor budget receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CollisionTensorBudget.lean
+Source blob:
+  d12e7c4d8342ab41690ef800e998c406baa53477
+Static source length: 43 lines.
+
+Defines local nonnegative Gram budgets and their product, together
+with an explicit global-kernel certificate. This is a quantitative
+receiver only; it does not prove that the PAP collision Gram
+factorizes or that the product budget is below the target margin.
+
+## 167. Multi-round prelean inventory
+
+New modules:
+- ResidueFiberEnergy.lean: 42 lines.
+- AdditiveCharacterGram.lean: 43 lines.
+- CRTGramTensor.lean: 42 lines.
+- HilbertSchmidtBudget.lean: 47 lines.
+- CRTEquivalence.lean: 42 lines.
+- CollisionTensorBudget.lean: 43 lines.
+
+Batch candidate Lean delta: +259 lines.
+Cumulative candidate Lean delta: +2,885 lines across 53
+isolated modules.
+Verified Lean delta: +0.
+
+The AdditiveCharacterGram placeholder was replaced by explicit
+orthogonality/Parseval fields; no unproved placeholder is retained
+in that module. All six modules remain isolated from main.lean.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running.
+
+Next reduction:
+1. Prove the D256 fiber identity by finite partition/reindexing.
+2. Instantiate D257 with the native additive characters on ZMod q.
+3. Identify the nonprincipal additive Gram with qI−J and attach
+   D223/D239.
+4. Prove D258's product factorization from the native CRT ring
+   equivalence in D260.
+5. Derive the HS estimate in D259 from the actual PAP residual
+   kernel, not as a certificate.
+6. Compare the resulting product/HS budget with D219's strict
+   survivor margin.
+
+Active primitive WX remains one: prove the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
