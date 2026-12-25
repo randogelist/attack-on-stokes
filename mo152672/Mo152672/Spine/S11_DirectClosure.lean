@@ -24,7 +24,7 @@ theorem mo_compact_indicator_integrable {K : Set (Euc d)} {p : ℝ≥0∞}
 theorem MO152672_LOCAL_FROM_BUFFER
     {Ω : Set (Euc d)} {k : ℕ} {p : ℝ≥0∞}
     {u : Euc d → ℝ} {D : (Fin d → ℕ) → Euc d → ℝ}
-    (hΩ : IsOpen Ω) (hp : 1 ≤ p) (hpt : p ≠ ∞)
+    (hΩ : IsOpen Ω) (hp : 1 ≤ p) (hpt : p ≠ ⊤)
     (hSob : InWkpLoc Ω k p u D) :
     LocalCompactApproximation Ω k p D := by
   classical
