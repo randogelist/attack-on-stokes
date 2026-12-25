@@ -2455,3 +2455,44 @@ Lean lines, comprising 6 prime-power support #checks, the corrected
 index-subtraction proof, and the 57-line prime-power allocation source.
 
 Remaining WX endpoints: 4
+
+
+72. EXCEPTIONAL DIAGONAL BRANCH — NATIVE VALUATION/ORDER DONORS
+The remaining exceptional branch from the four-case reduction is
+a=-2, k=0, A=B=2^(p-1), with the square-factor condition
+  N | U_A(3)^2.
+The native donor module now explicitly attaches:
+  Nat.pow_dvd_iff_le_padicValNat
+  padicValNat.eq_zero_of_not_dvd
+  padicValNat_dvd_iff_le
+  orderOf_pow_dvd
+  orderOf_dvd_iff_pow_eq_one
+  orderOf_eq_card_of_forall_mem_zpowers
+These are project-native interfaces for converting square divisibility
+to exact prime-adic valuation bounds and transporting multiplicative
+orders under powers. Existing factorization and p-adic donors remain
+available in the same import-only module.
+
+Immutable precompile request #23:
+  requests/mo428490-native-precompile-e04-20261225-23.json
+  source commit b5f8f7c55af96b5b83f066ca97d25d4828ccdd1a
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit 38e153660a6f8a7f32a5ba9d0985f40c6e96ede2
+  request read-back SHA 9fb9bb1402a1542c78b1157d3b018bd087685563
+Publication and read-back confirmed. No matching worker lifecycle or native
+diagnostics have been observed; execution/cache result UNKNOWN. This remains
+PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Current exact source count across fourteen tracked Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 281.
+  total 1801 Lean lines.
+Baseline 526; net +1275 Lean lines.
+Previous recorded total 1791; this batch +10 Lean lines,
+all in NativeImports/MO428490.lean.
+
+Remaining WX endpoints: 4
