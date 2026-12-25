@@ -21,7 +21,7 @@ variable [Fintype G] [Fintype X] [DecidableEq G]
 structure FiniteCharacterSystem where
   eval : X → G → ℂ
   orthogonality : ∀ u v : G,
-    (∑ χ : X, eval χ u * star (eval χ v)) =
+    (∑ χ : X, star (eval χ u) * eval χ v) =
       if u = v then (Fintype.card G : ℂ) else 0
 
 /-- Fourier coefficient of a function at a finite character. -/
@@ -42,20 +42,13 @@ theorem packet_fourier_inversion
   rw [← Finset.sum_div]
   simp only [Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp_rw [← mul_assoc]
+  simp_rw [mul_assoc]
   rw [← Finset.sum_div]
   congr 1
   calc
     (∑ u : G, f u *
         (∑ χ : X, star (S.eval χ u) * S.eval χ g)) =
       ∑ u : G, f u *
-        (∑ χ : X, S.eval χ g * star (S.eval χ u)) := by
-          refine Finset.sum_congr rfl fun u hu => ?_
-          congr 2
-          apply Finset.sum_congr rfl
-          intro χ hχ
-          ring
-    _ = ∑ u : G, f u *
         (if u = g then (Fintype.card G : ℂ) else 0) := by
           refine Finset.sum_congr rfl fun u hu => ?_
           rw [S.orthogonality]
