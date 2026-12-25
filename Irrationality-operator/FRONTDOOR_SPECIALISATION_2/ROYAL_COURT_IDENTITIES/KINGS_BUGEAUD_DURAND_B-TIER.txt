@@ -1012,3 +1012,21 @@ request c87f79f166e020fe40afaa483ecd9e9d2e4da6fb, run 51714593560,
 target +BUGEAUD_DURAND.CoarsePacking:leanArts (includes repaired A01).
 Delta +0 additional source lines at resubmission; +191 in A02 prelean.
 This is isolated native arithmetic precompile, not a full closure attempt.
+
+A03 — Exact modular windows and divisor scaling (source prelean)
+Delta +203 Lean source lines; source 8fa690e508c191d37497835fabccbc6050560618.
+No new CI during the queued existing precompile.
+Let M=3^m, 0<=a<=M, 2*c*q<M, k=floor(q*a/M), r=(q*a) mod M.
+BD_residue_hit_iff: actual raw hit numerator is exactly k when r<=cq,
+or k+1 when M-r<=cq; no other candidates.
+BD_rawNumerator_residue_count: count is exactly the sum of those two
+disjoint integer indicators. No smoothing or cancellation assumption.
+BD_rescale_residual, BD_rescale_member, BD_divisible_raw_image:
+the numerators divisible by d in the raw denominator d*q are precisely
+the image under multiplication by d of raw numerators for q.
+BD_divisible_raw_count: exact equality of their cardinalities.
+Next arithmetic step: interchange finite Mobius divisor sum and
+denominator count using these exact reduced residue windows, then
+bound nonzero Fourier modes with native ternary digit product;
+local prefix-weighted counts must also be controlled.
+Neither WX-A2 nor WX-B3 is closed; A03 is uncompiled source.
