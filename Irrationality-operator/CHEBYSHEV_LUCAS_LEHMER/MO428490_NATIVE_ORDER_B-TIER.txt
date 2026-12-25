@@ -966,3 +966,23 @@ acknowledgement is not a native build result; only request-bound exit 0
 plus diagnostics/cache evidence can establish the precompile work pass.
 No CI polling is permitted. Until an actual worker result is observed,
 native build and cache receipt remain UNKNOWN.
+
+
+32. DONOR PRECOMPILE REQUEST PUBLISHED (2026-12-25)
+Immutable request:
+  randogelist/test/main/requests/mo428490-native-precompile-e04-20261225-01.json
+Publication acknowledgement:
+  e862b16f383754cb9a7305f0a9cfda00cbd652d4
+Exact binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 77f584b93369fa606eb83c2adc2fb6d337da718d
+  package = Irrationality-operator
+  target = +NativeImports.MO428490:leanArts
+  worker = leaner-e-04
+
+This is PRECOMPILE_ONLY. It compiles the import-only NativeImports.MO428490
+surface, not the MO-428490 candidate proof files and not the public theorem.
+Only SUBMITTED is evidenced by request publication. QUEUED/RUNNING/FINISHED,
+native exit code and retained cache receipt are UNKNOWN. No CI/GitHub polling
+or status read was performed. Do not issue !!; no serious proof attempt is
+running. The precompile-only signal is !.
