@@ -2638,3 +2638,52 @@ FINAL SPINE READBACK / CURRENT SOURCE HEAD
     D12 local occupancy -> finite survivor certificate: WX.
     Remaining WX endpoints: 1.
     A-Tierability not ready.
+
+
+NATIVE LEANER-01 RESULT — CONDITIONAL FORMAL CLOSURE
+
+  Request:
+    erdos687-d12-conditional-e01-20261225-03
+  Scheduler commit:
+    e7b8555af02452690fffcc0172018d1d5ec0eb2e
+  Source commit:
+    b843296119a4ebdb1e4853d49c854801de0f5397
+  Worker:
+    leaner-e-01 / Leaner-01
+  Toolchain:
+    leanprover/lean4:v4.33.0
+  Target:
+    +Erdos687Jacobs:leanArts
+  Run:
+    https://github.com/randogelist/test/actions/runs/51702680479
+  Result:
+    scheduler validation PASS;
+    worker assignment PASS;
+    native build PASS;
+    8,713 jobs;
+    compiler exit code 0.
+  Explicit module results:
+    Erdos687Jacobs.Spine.OccupancyRecurrence — built;
+    Erdos687Jacobs.Spine.ConditionalClosure — built;
+    Erdos687Jacobs — built.
+
+  KERNEL-CHECKED PUBLIC THEOREM:
+    Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE
+  Explicit hypothesis:
+    Erdos687Jacobs.Spine.D12Input
+
+  SIGNAL:
+    conditional-formal-closure
+
+  SCOPE:
+    The kernel-checked theorem proves the formal conditional implication
+    from D12Input (uniform finite survivor certificate + growth bound)
+    to the Maier-Pomerance target, reusing the existing parent transfer.
+    It does not prove D12Input's arithmetic content, the local
+    occupancy estimate, or the weighted e_p budget. Those remain open.
+    Therefore this is not unconditional closure and does not promote
+    D12 WX to BX.
+
+  CANONICAL SPINE:
+    Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md updated with run evidence.
+  Remaining WX endpoints: 1.
