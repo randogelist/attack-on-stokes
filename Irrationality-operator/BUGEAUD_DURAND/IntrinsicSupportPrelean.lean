@@ -97,7 +97,7 @@ def truncWitness (z : Bits) (j : ℕ) : ℤ × ℤ :=
 theorem BD_truncWitness_good (z : Bits) (t : ℝ) (ht : 0 < t) (hTt : t < T) (j : ℕ) :
     truncWitness B z j ∈ rationalWitnesses (maskedValue (freeMask B) z) t := by
   let q := truncRat B z j
-  have hqN := q.den_pos
+  have hqN := q.pos
   have hqR : (0:ℝ) < (q.den:ℝ) := by exact_mod_cast hqN
   have hqle : (q.den:ℝ) ≤ (3:ℝ)^(start B j) := by
     exact_mod_cast BD_truncRat_den_le B z j
@@ -140,7 +140,7 @@ theorem BD_truncation_infinite (z : Bits) (t : ℝ) (ht : 0 < t) (hTt : t < T)
   let x := maskedValue (freeMask B) z
   let F := (fun pq : ℤ × ℤ => (pq.1:ℝ)/(pq.2:ℝ)) '' rationalWitnesses x t
   by_contra hn
-  have hf : (rationalWitnesses x t).Finite := Set.not_infinite.mp hn
+  have hf : (rationalWitnesses x t).Finite := by simpa [Set.Infinite] using hn
   have hF : F.Finite := hf.image _
   have hx : x ∈ F := hF.isClosed.mem_of_tendsto (BD_truncRat_tendsto B z)
     (Filter.Eventually.of_forall fun j => by
