@@ -1448,3 +1448,14 @@ as the existing prime-pair Gram. The operator norm estimate and
 constant-vector pairing bound remain unproved analytic interfaces.
 The package root imports the module. Source-only; no worker request,
 compilation, or evidence promotion.
+
+
+## 15. Finite constant-vector Cauchy receiver
+
+Prepared module `Erdos687Jacobs.Spine.FrozenErdosMinCauchy` proves the
+finite Cauchy–Schwarz estimate for the constant-vector pairing and
+adjoint counting-measure L2 energy. The arithmetic real-part identity
+and strict adjoint-energy estimate remain open provider interfaces.
+The package root imports the module. This module postdates the prior
+Leaner-03 frozen source request and has not been submitted for native
+compilation.
