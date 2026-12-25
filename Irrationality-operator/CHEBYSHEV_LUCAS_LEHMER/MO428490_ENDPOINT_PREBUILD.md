@@ -596,3 +596,26 @@ Frobenius branch. Source is uncompiled and not BX.
 The required native Vieta operator was already attached in
 NativeImports.MO428490 and precompile request #15; no new precompile
 request was needed.
+
+
+## Split-discriminant Frobenius fixed-root bridge
+
+Created:
+  MO428490_Prelean_FrobeniusSplit.lean
+
+Candidate endpoints:
+  tracePolynomial_factor_of_discriminant_square
+  traceUnit_eq_splitRoot_or
+  frobenius_fixes_split_roots
+  frobenius_fixes_traceUnit_of_discriminant_square
+  frobenius_fixes_traceUnit_of_isSquare_discriminant
+
+For s²=c²−4, the roots (c±s)/2 are explicitly constructed, shown
+reciprocal, and used to factor X²−cX+1. The selected traceUnit is
+shown to equal one of them. Frobenius fixes both because each is in
+the embedded base field. This closes the split branch's selected-root
+identification as a source candidate, conditional on IsSquare(D).
+
+This does not address the nonsplit branch. No Lean compilation or axiom
+audit has occurred; the candidate is not BX. It uses existing donor
+imports, so no additional precompile request was needed.
