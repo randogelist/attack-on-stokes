@@ -522,4 +522,4 @@ roots = ["BUGEAUD_DURAND.LiteratureRawBridge", "BUGEAUD_DURAND.LiteratureNearCri
 # KLM Problem 7.1: exact declaration receiver, no default target change.
 [[lean_lib]]
 name = "NowhereDenseSpectral"
-roots = ["NOWHERE_DENSE_SPECTRAL_SET.RemoteEndpoint", "NOWHERE_DENSE_SPECTRAL_SET.NativePreassembly", "NOWHERE_DENSE_SPECTRAL_SET.FourierLimit"]
+roots = ["NOWHERE_DENSE_SPECTRAL_SET.RemoteEndpoint", "NOWHERE_DENSE_SPECTRAL_SET.NativePreassembly", "NOWHERE_DENSE_SPECTRAL_SET.FourierLimit", "NOWHERE_DENSE_SPECTRAL_SET.ConstructiveReceiver"]
