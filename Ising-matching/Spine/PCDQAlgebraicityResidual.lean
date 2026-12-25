@@ -99,6 +99,82 @@ theorem PCDQ_RATIONAL_RESIDUAL_CLOSURE (B : OrderedBackend theta W)
   have hdq : Admissible d (q : ℝ) := ⟨hd,hq⟩
   exact tendsto_nhds_unique (PCDQ_OUTER_RESIDUAL_LIMIT B hV d q hdq P) (hResidual q hq)
 
+/-- Threshold-level form of the standard FK comparison inequalities.
+This is a literature interface, not a native construction of the measure. -/
+def CX_FKComparison (c : ℝ → ℝ) : Prop :=
+  ∀ q r : ℝ, 1 ≤ q → q ≤ r →
+    c q ≤ c r ∧ c r ≤ r*c q / (q+(r-q)*c q)
+
+theorem PCDQ_THRESHOLD_RANGE (B : OrderedBackend theta W)
+    (d : ℕ) (q : ℝ) (hdq : Admissible d q) :
+    p_c theta d q ∈ Icc 0 1 := by
+  rw [← ORDERED_ROOT_IDENTIFICATION B d q hdq]
+  unfold OrderedSolution
+  have hb : BddBelow (range (volumeRoot W d q)) := by
+    refine ⟨0, ?_⟩
+    rintro _ ⟨j,rfl⟩
+    exact (volumeRoot_mem B d q hdq j).1
+  exact ⟨le_ciInf (fun j => (volumeRoot_mem B d q hdq j).1),
+    (ciInf_le hb 0).trans (volumeRoot_mem B d q hdq 0).2⟩
+
+theorem PCDQ_COMPARISON_FORWARD (c : ℝ → ℝ)
+    (hRange : ∀ q : ℝ, 1 ≤ q → c q ∈ Icc 0 1)
+    (hCX : CX_FKComparison c) (q r : ℝ) (hq : 1 ≤ q) (hqr : q ≤ r) :
+    0 ≤ c r - c q ∧ c r - c q ≤ (r-q)/4 := by
+  have hr := hCX q r hq hqr
+  have ha := hRange q hq
+  have he : 0 ≤ r-q := sub_nonneg.mpr hqr
+  have hbase : 1 ≤ q+(r-q)*c q := by
+    linarith [mul_nonneg he ha.1]
+  have hpos : 0 < q+(r-q)*c q := lt_of_lt_of_le zero_lt_one hbase
+  have hsquare : 0 ≤ 1/4 - c q*(1-c q) := by
+    nlinarith [sq_nonneg (c q - 1/2)]
+  have hmul := mul_nonneg he hsquare
+  have hprod := mul_nonneg (show 0 ≤ (r-q)/4 by linarith)
+    (show 0 ≤ q+(r-q)*c q-1 by linarith)
+  have he' : r*c q / (q+(r-q)*c q) ≤ c q+(r-q)/4 := by
+    apply (div_le_iff₀ hpos).mpr
+    nlinarith
+  exact ⟨sub_nonneg.mpr hr.1, by linarith [hr.2.trans he']⟩
+
+theorem PCDQ_COMPARISON_LIPSCHITZ (c : ℝ → ℝ)
+    (hRange : ∀ q : ℝ, 1 ≤ q → c q ∈ Icc 0 1)
+    (hCX : CX_FKComparison c) (q r : ℝ) (hq : 1 ≤ q) (hr : 1 ≤ r) :
+    |c q-c r| ≤ |q-r|/4 := by
+  rcases le_total q r with h|h
+  · have hh := PCDQ_COMPARISON_FORWARD c hRange hCX q r hq h
+    rw [abs_of_nonpos (by linarith [hh.1] : c q-c r ≤ 0),
+      abs_of_nonpos (sub_nonpos.mpr h)]
+    linarith [hh.2]
+  · have hh := PCDQ_COMPARISON_FORWARD c hRange hCX r q hr h
+    rw [abs_of_nonneg hh.1, abs_of_nonneg (sub_nonneg.mpr h)]
+    exact hh.2
+
+theorem PCDQ_COMPARISON_CONTINUOUS (c : ℝ → ℝ)
+    (hRange : ∀ q : ℝ, 1 ≤ q → c q ∈ Icc 0 1)
+    (hCX : CX_FKComparison c) : ContinuousOn c (Ici 1) := by
+  rw [Metric.continuousOn_iff]
+  intro q hq ε hε
+  refine ⟨ε,hε,?_⟩
+  intro r hr hd
+  rw [Real.dist_eq] at hd ⊢
+  have h := PCDQ_COMPARISON_LIPSCHITZ c hRange hCX r q hr hq
+  linarith
+
+theorem PCDQ_RATIONAL_RESIDUAL_CX_CLOSURE (B : OrderedBackend theta W)
+    (hV : VolumeAntitone W) (d : ℕ) (hd : 2 ≤ d)
+    (hCX : CX_FKComparison (fun q => p_c theta d q))
+    (P : CurvePolynomial) (hP : CurveNondegenerate P)
+    (hResidual : ∀ q : ℚ, 1 ≤ (q : ℝ) →
+      Tendsto (fun j => curveEval P q (volumeRoot W d q j)) atTop (𝓝 (0 : ℝ))) :
+    AlgebraicCriticalCurve theta d := by
+  have hc := PCDQ_COMPARISON_CONTINUOUS (fun q => p_c theta d q)
+    (fun q hq => PCDQ_THRESHOLD_RANGE B d q ⟨hd,hq⟩) hCX
+  exact PCDQ_RATIONAL_RESIDUAL_CLOSURE B hV d hd hc P hP hResidual
+
+#print axioms PCDQ_COMPARISON_LIPSCHITZ
+#print axioms PCDQ_RATIONAL_RESIDUAL_CX_CLOSURE
+
 #print axioms PCDQ_CURVE_EVAL_CONTINUOUS
 #print axioms PCDQ_RATIONAL_ZERO_EXTENSION
 #print axioms PCDQ_INNER_RESIDUAL_LIMIT
