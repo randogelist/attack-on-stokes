@@ -26,7 +26,7 @@ theorem BD_shell_fine_scale (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5 ≤ j) :
     2*2*(2*shellQ j) < 3^shellDepth t j := by
   let Q : ℝ := (shellQ j:ℝ)
   let m := shellDepth t j
-  have hQ : 24 < Q := by exact_mod_cast BD_shell_large_five j hj
+  have hQ : 24 < Q := by dsimp [Q]; exact_mod_cast BD_shell_large_five j hj
   have hQp : 0 < Q := by linarith
   have hm : 0 < (3:ℝ)^m := by positivity
   have hrad := (BD_shell_radius t (by linarith) j).2
@@ -43,7 +43,9 @@ theorem BD_shell_fine_scale (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5 ≤ j) :
   have hb := (div_le_div_iff₀ hm (by positivity : 0 < Q^2)).mp he'
   have hg := mul_lt_mul_of_pos_right hQ hQp
   have hs : (8:ℝ)*Q < (3:ℝ)^m := by nlinarith only [hb,hg]
-  have hsN : 8*shellQ j < 3^shellDepth t j := by exact_mod_cast hs
+  have hsN : 8*shellQ j < 3^shellDepth t j := by
+    dsimp [Q,m] at hs
+    exact_mod_cast hs
   omega
 
 theorem BD_shellZero_real_part (Q c : ℕ) :
@@ -76,9 +78,11 @@ theorem BD_global_count_decomposition (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5
         (∑ a : Word (shellDepth t j),
           shellRemainder (complexRootCharacter (3^shellDepth t j) (by positivity))
             (shellQ j) 2 a).re := by
-    have hpow : (3:ℂ)^shellDepth t j = (((3:ℝ)^shellDepth t j):ℂ) := by push_cast <;> rfl
+    have hpow : Complex.ofReal ((3:ℝ)^shellDepth t j) = (3:ℂ)^shellDepth t j := by
+      rw [Complex.ofReal_pow]
+      norm_num
     have hre : ((3:ℂ)^shellDepth t j).re = (3:ℝ)^shellDepth t j :=
-      (congrArg Complex.re hpow).trans (Complex.ofReal_re _)
+      (congrArg Complex.re hpow).symm.trans (Complex.ofReal_re _)
     simpa [Complex.mul_re,BD_shellZero_real_part,hre] using he
   have hM : ((3^shellDepth t j:ℕ):ℝ) ≠ 0 := by positivity
   have hn := (eq_div_iff hM).mpr (by simpa only [mul_comm] using he')
