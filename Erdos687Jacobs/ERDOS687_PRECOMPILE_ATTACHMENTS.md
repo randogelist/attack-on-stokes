@@ -1439,3 +1439,38 @@ Lean source delta:
   D111Attempt.lean: +49 lines.
   Erdos687Jacobs.lean: +1 import line.
   Total: +50 Lean source lines.
+
+
+## 52. D111 formalization refinement — extension-count lemma closed
+
+Pinned Mathlib source Mathlib/Data/Finset/Powerset.lean at
+db584cd6d46c92f209a44c0f1c829460d327499d provides the exact API:
+  Finset.card_filter_powersetCard_subset.
+
+Added to D111Attempt.lean:
+  d111_count_extensions
+This theorem proves that, for a fixed image I contained in the attached
+offset window, the number of r-element offset sets containing I is
+  choose(|J|-|I|, r-|I|).
+The proof is a direct specialization of the pinned Mathlib theorem;
+the required subset inclusion follows from Finset.mem_attach.
+
+The remaining D111 theorem can now be organized as:
+1. Expand each local product into a sum over signed assignments.
+2. Sum over offset subsets A and assignments f with image(f)⊆A.
+3. Swap the finite sums.
+4. Apply d111_count_extensions to count the A extending image(f).
+
+This removes the binomial coefficient/counting step from the admitted
+core. The remaining proof is the finite product-to-assignment expansion
+and sum reindexing.
+
+Current D111Attempt source readback:
+  63 lines, exactly one sorry.
+Previous submitted D111 commit remains immutable; this refinement is
+not yet submitted. No compilation or worker result claimed.
+
+Lean source delta this round:
+  D111Attempt.lean: 49 -> 63 lines = +14.
+  Package-root imports: +0.
+  Total: +14 Lean lines.
