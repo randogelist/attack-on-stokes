@@ -1,0 +1,62 @@
+MO-152672 — DIRECT BUFFERED MOLLIFICATION (B-TIER)
+Exact target: OMA.S_mo_152672.mainStatement; no alteration to statement.
+https://lefttosolve.com/p/mo-152672
+
+Existing S04 and B2b modules pursue full higher-order global weak product
+localization. This is valid but not necessary for the density theorem.
+Use the following shorter route independently of higher-order Leibniz
+or mixed-partial commutation. The original ordered fold is retained.
+
+1. For a compact V ⊆ Ω choose ε0>0 and compact K ⊆ Ω satisfying
+V + closedBall(0, ε0) ⊆ K (compact thickening inside the open set).
+Use smooth kernels ρ_n = (sobolevBump n).normed volume with n large
+enough that rOut_n<ε0. Put f=K.indicator u, g_α=K.indicator (D α).
+All are global MemLp (indicator/restrict identity), and integrable
+because K compact finite measure and p≥1.
+
+2. Define b_n = f ⋆ ρ_n. S08 gives global ContDiff ∞ b_n using
+local integrability of f. For any globally smooth compact kernel ρ,
+differentiation under convolution gives
+ partialDeriv_i(f⋆ρ) = f⋆partialDeriv_i ρ.
+Mathlib.HasCompactSupport.hasFDerivAt_convolution_right together with
+convolution_precompR_apply gives this pointwise. HasCompactSupport.
+fderiv_apply and ContDiff.fderiv_right preserve compactness/smoothness.
+Iterate using original partialFold S03, requiring no commutation.
+Then partialIter_α b_n = ∫ f(z) (partialIter_α ρ_n)(x-z) dz.
+
+3. For each x∈V test the ORIGINAL weak identity with
+φ_x(z)=ρ_n(x-z). Its closed support lies in K⊆Ω.
+The chain rule gives partialDeriv_i φ_x(z) =
+−(partialDeriv_i ρ_n)(x-z). Iterating in exact fold order yields
+partialIter_α φ_x(z)=(-1)^|α| (partialIter_α ρ_n)(x-z).
+All kernel derivatives have support contained in original closed support.
+Thus in both integrals replace u,D α by their K-indicators, as they
+coincide on the support. The two signs cancel. This proves on V:
+ partialIter_α b_n=(g_α⋆ρ_n).
+No claim is made that the indicator truncation has global weak derivatives.
+
+4. One genuine analytic donor remains:
+ for all 1≤p<∞ and global MemLp g p volume,
+ eLpNorm(g⋆ρ_n-g) p volume -> 0.
+S06 gives strong continuity of translations on actual Lp. A direct
+proof uses Jensen/Hölder against the probability measure ρ_n(t)dt,
+Fubini, and the bound of the translation error by its supremum on the
+shrinking kernel support. Handle p=1 directly; p>1 by Hölder or Jensen.
+Native donors: O5_TranslationRegularisation (Banach-space bumpAverage
+strong convergence) and Euler/LpParameterIntegral (raw Fubini estimate
+at p=2, needs general-p upgrade). If using the Bochner Lp integral route,
+prove equality of its representative to pointwise convolution, e.g.
+via set-integral functionals and Fubini. Do not silently assume it.
+
+5. Restricted eLpNorm on V is bounded by the global eLpNorm of the
+convolution error of g_α because both truncated derivatives agree on V.
+All finitely many α with |α|≤k admit one common large n.
+S10a_ConcreteDiagonal constructs a compact exhaustion and proves
+MO152672_DIAGONAL_FROM_LOCAL. A direct proof must discharge
+LocalCompactApproximation; no hypotheses may be left in final endpoint.
+Once proved, assemble main : mainStatement in exact namespace and
+audit #print axioms main; only standard three allowed.
+
+Status: paper route rigorous; Lean S10a not yet native checked;
+pointwise iterated convolution and reflection/sign transfer need Lean.
+R15 concurrently repairs existing smooth-scalar subring B2bB.
