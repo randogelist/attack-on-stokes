@@ -4223,3 +4223,70 @@ Prelean status:
   No serious attempt running.
   The D204 finite-rank/Type-II arithmetic factorization remains
   the single active primitive WX.
+
+
+## 101. D207 — Downstream Lean prelean: finite residual-prefix algebra
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/ResidualConvolution.lean
+Source blob:
+  d96b2565e9a39c6eef59641f8b8cea0101b68323
+Static source length: 58 lines.
+Not imported by main.lean and not compiled.
+
+Definitions:
+  PAP687.factorPairSum
+  PAP687.residualPrefix
+
+Candidate exact finite identities:
+  PAP687.factorPairSum_swap
+  PAP687.factorPairSum_eq_outerPrefixes
+
+This is deliberately the finite factor-pair layer only. It
+rearranges a product-cutoff sum into outer coefficients times
+truncated residual prefixes. It does NOT yet prove the
+arithmetic-function identity
+  (μχ * g_Q)(n)=μ(n)χ(n)1_(n,Q)=1
+or the Li_66 fixed-character Mertens estimate. Those require
+separate multiplicativity and coefficient lemmas and must be
+introduced as explicit hypotheses or imported theorems.
+
+Evidence boundary:
+- Prepared source only; no local Lean/Lake/kernel execution.
+- Not imported by main.lean.
+- No worker request submitted.
+- The two simp-based proofs are static candidates and may need
+  adjustment against the pinned Mathlib API.
+- No analytic estimate is claimed.
+
+Delta:
+  ResidualConvolution: +58 candidate Lean lines.
+  IntervalFubini: +60 candidate Lean lines.
+  FiniteRank: +73 candidate Lean lines.
+  Total candidate Lean delta: +191.
+  Verified Lean delta: +0.
+
+## 102. Downstream prelean register
+
+Prepared isolated modules:
+1. PAP687/FiniteRank.lean — finite-rank bilinear receiver.
+2. PAP687/IntervalFubini.lean — finite interval Fubini adapter.
+3. PAP687/ResidualConvolution.lean — finite factor-pair/prefix algebra.
+
+No module has been imported into the package root. No compilation
+assignment or native worker request has been submitted. No local
+Lean/Lake/kernel execution is permitted.
+
+Next static preparation:
+- define the exact PAP endpoint weight W(m,Q;d,h,b) with integer
+  interval endpoints;
+- define the character coefficient packet α(d,b,h,χ);
+- connect the finite factor-pair receiver to the D204 dyadic
+  prime-product form;
+- state the analytic finite-rank/error budget as an explicit
+  hypothesis, not as a proved theorem.
+
+Active primitive WX remains one: establish the PAP-specific
+uniform multilinear/finite-rank bound for the floor-endpoint
+kernel. The three prepared modules only formalize downstream
+finite algebra and do not close that obligation.
