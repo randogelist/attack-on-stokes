@@ -1091,3 +1091,51 @@ Baseline 526 lines; net +363 Lean lines.
 The CI inspection added no Lean proof lines.
 
 Remaining WX endpoints: 4
+
+
+36. FIBONACCI STRONG-DIVISIBILITY / PRIME-FIELD TORSION PRECOMPILE #04
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  a4b4e9bdded7fe611117cd3f4fd8ae02f0aad5b7
+Additional native donors:
+  Nat.fib_gcd
+  Nat.isStrongDvdSequence_fib
+  Nat.isDvdSequence_fib
+  Nat.fib_two_mul
+  Nat.fib_two_mul_add_one
+  Nat.fib_two_mul_add_two
+  Nat.fib_coprime_fib_succ
+  ZMod.rootsOfUnity_eq_top
+
+These are directly relevant because U_n(3)=Nat.fib(2*n), so Fibonacci
+strong divisibility can supply the c=3 cross-factor gcd structure and
+doubling identities can normalize the even Fibonacci indices. The
+prime-field roots-of-unity theorem supplies the full q−1 roots subgroup.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-04.json
+  publication acknowledgement 9ff69e3909b1ad9b62de5df4b23970b830240816
+  request read-back SHA e1efbd681c3acdda79766dfa77b4094319256aab
+  source commit a4b4e9bdded7fe611117cd3f4fd8ae02f0aad5b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt remain UNKNOWN.
+No serious proof attempt is running; classification ! PRECOMPILE ONLY.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 100
+  total 907 lines
+Baseline 526 lines; net +381 Lean lines.
+The latest operator attachment adds 18 lines relative to the preceding
+82-line NativeImports version (+18 to total and +18 to delta).
+
+Remaining WX endpoints: 4
