@@ -12,7 +12,7 @@ namespace OMA.S_mo_152672.Spine
 
 open MeasureTheory
 open ContinuousLinearMap
-open scoped Convolution
+open scoped Convolution ContDiff
 
 variable {d : ℕ}
 abbrev Euc'' (d : ℕ) := EuclideanSpace ℝ (Fin d)
