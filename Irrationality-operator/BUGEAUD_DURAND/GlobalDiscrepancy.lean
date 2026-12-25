@@ -82,12 +82,23 @@ theorem BD_global_count_decomposition (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5
       rw [Complex.ofReal_pow] <;> norm_num
     have hre : ((3:ℂ)^shellDepth t j).re = (3:ℝ)^shellDepth t j :=
       (congrArg Complex.re hpow).symm.trans (Complex.ofReal_re _)
-    simpa [Complex.mul_re,BD_shellZero_real_part,hre] using he
+    have hpow2 : Complex.ofReal ((2:ℝ)^shellDepth t j) = (2:ℂ)^shellDepth t j := by
+      rw [Complex.ofReal_pow] <;> norm_num
+    have hre2 : ((2:ℂ)^shellDepth t j).re = (2:ℝ)^shellDepth t j :=
+      (congrArg Complex.re hpow2).symm.trans (Complex.ofReal_re _)
+    have him2 : ((2:ℂ)^shellDepth t j).im = 0 :=
+      (congrArg Complex.im hpow2).symm.trans (Complex.ofReal_im _)
+    simpa [Complex.mul_re,BD_shellZero_real_part,hre,hre2,him2] using he
   have hM : ((3^shellDepth t j:ℕ):ℝ) ≠ 0 := by positivity
-  have hn := (eq_div_iff hM).mpr (by simpa only [mul_comm] using he')
+  have hn : (totalHits t j:ℝ) =
+      (((2^shellDepth t j:ℕ):ℝ)*shellZero ℝ (shellQ j) 2 +
+        (∑ a : Word (shellDepth t j),
+          shellRemainder (complexRootCharacter (3^shellDepth t j) (by positivity))
+            (shellQ j) 2 a).re) / ((3^shellDepth t j:ℕ):ℝ) :=
+    (eq_div_iff hM).mpr (by rw [mul_comm (totalHits t j:ℝ)]; exact he')
   unfold globalZeroMode globalRemainder cylinderRadius
   push_cast at hn
-  rw [hn,add_div,div_eq_mul_inv,div_eq_mul_inv]
+  rw [hn,add_div]
   ring
 
 #print axioms BD_shell_fine_scale
