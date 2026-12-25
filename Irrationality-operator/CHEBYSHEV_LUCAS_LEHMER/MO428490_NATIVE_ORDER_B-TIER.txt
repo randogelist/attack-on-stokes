@@ -754,3 +754,11 @@ E21/E22 remain open: show Frobenius sends t to t or t⁻¹ according
 to the quadratic character, then derive orderOf(t)|q−1 or q+1.
 No native compile, worker submission, or axiom audit was performed.
 The endpoint inventory records this distinction.
+
+
+22. E20 STATIC TYPE CLEANUP
+Quadratic-unit source now uses AlgebraicClosure K explicitly throughout,
+removing a shorthand alias that obscured implicit parameters.
+Latest source commit:
+  f0fdc13218c7116c3a711800eb28d2b50cd27c32
+Still static only; no Lean compile.
