@@ -947,3 +947,46 @@ Baseline 526; cumulative delta +1527 Lean lines.
 No WX promotion. Four explicit admissions remain.
 
 Remaining WX endpoints: 4
+
+
+
+19. PRIME-POWER ALLOCATION REPAIR — SOURCE BATCH #41
+
+The #2931 diagnostic showed that the native escalation theorem was
+being applied with the wrong implicit exponent configuration.
+Rewrote prime_pow_dvd_mul_of_coprime to instantiate:
+  k=e, l=0 in the left branch;
+  k=0, l=e in the right branch;
+and to normalize the supplied p^(e+1) divisibility explicitly.
+The coprime contradiction is now used only after e>0; e=0 is handled
+directly by the one-step theorem's p^1 alternative.
+
+Changed:
+  CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_PrimePowerAllocation.lean
+Source commit:
+  ef0706988180ce959592a49d4177c20f5d3de13e
+
+Immutable request #41:
+  requests/mo428490-prelean-allocation-e05-20261225-41.json
+  source commit ef0706988180ce959592a49d4177c20f5d3de13e
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 8a7a64ad06a35a102fa073a0b5085049f8a80b76
+  request read-back SHA 2d5df14adbc6f6a3e9253dcef6a92fee11d28158
+
+Publication and exact five-field read-back confirmed; workflow pickup
+not yet visible. The rewrite is pending native verification.
+
+Prefix #40 is independently verified:
+  CI run #2934, run ID 51722895830, target
+  +MO428490PreleanPrefix:leanArts, worker Leaner-05, exit 0.
+Full candidate build #39 failed; its remaining modules are not included
+in the verified prefix.
+
+Tracked source now nineteen Lean files, 2057 lines.
+Previous total 2053; this batch +4 Lean lines.
+Baseline 526; cumulative delta +1531 Lean lines.
+No WX promotion; four admissions remain explicit.
+
+Remaining WX endpoints: 4
