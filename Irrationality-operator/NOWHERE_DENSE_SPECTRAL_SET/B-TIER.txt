@@ -2568,11 +2568,11 @@ Restricted searches, not a proof of general impossibility.
 Next: change the two-slice support or spectra to break the remaining
 translation symmetry and design a recursive spectrum transition.
 
-PALEY CARRIER/SPECTRUM TRADE RECTANGLE (10:28 CET)
+PALEY CARRIER/SPECTRUM TRADE RECTANGLE (10:28 CET) — NATIVE PASS
 PaleyTradeRectangle.lean +156 Lean lines, registered source
 b087a2c5d04723893a1b2da615f9cf26b243f089.
 https://github.com/randogelist/test/actions/runs/51762946655
-R1 precompile pending native audit.
+R1 native PASS 4020 jobs, exit 0; seven audits only the standard axioms.
 Relative to the exact BinaryMixedPaley arrays, replace A minus
 [0,453,1814,1581,1115,183] plus [73,575,772,1042,1189,1495].
 Replace L minus [0,8,256,512,1023,1176] plus
