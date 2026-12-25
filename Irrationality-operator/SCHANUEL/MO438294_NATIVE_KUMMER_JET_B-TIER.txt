@@ -371,3 +371,30 @@ Alternative J02: Kummer cyclic Gram and actual arithmetic mean bound.
 N05: prove NATIVE_EXPONENTIAL_TANGENT_ADMISSION (OPEN).
 Do not submit an unconditional capstone while N05 is unproved.
 R2 is on-paper B-Tier; existing A01/A02 CI certificates are unchanged.
+
+12. NATIVE LEAN CERTIFICATE: TANGENT POLYNOMIAL CORE R1
+------------------------------------------------------
+Source: SCHANUEL/MO438294Tangent.lean
+Pinned source: 7703d33d68dcb1b5c557df7959a7992d47b0cbe1
+CI: https://github.com/randogelist/test/actions/runs/51695979176/job/159805716304
+Native PASS, 2993 jobs, exit code 0.
+All 7 printed audits: propext, Classical.choice, Quot.sound only.
+
+Promoted N01 and algebraic core of N02:
+  derivative_eq_mul_only_zero
+  scalar_step_nonzero
+  coeff_expTangent
+  expTangent_natDegree_le
+  eigen_coefficient
+  dvd_expTangent_only_monomial
+  not_dvd_of_two_frequencies
+
+Exact strength: for ANY field K of characteristic zero and α!=0,
+if P in K[X][Y] is nonzero and divides E_alpha(P), then P is
+a monomial in Y with constant coefficient in K.
+If two distinct Y-coefficients are nonzero, P does not divide E_alpha(P).
+
+No conjectural inputs in these declarations. N02 still needs the
+fraction-field coprimality adapter; N03 resultant/evaluation and N04
+numerical tangent receiver remain to implement. N05 actual arithmetic
+tangent admission remains open.
