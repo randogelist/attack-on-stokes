@@ -509,3 +509,17 @@ No conditional-closure signal until a matching kernel-checked worker
 result and explicit assumptions are present.
 
 Remaining WX endpoints: 4
+
+
+12. NATIVE LEAN ENDPOINT PREBUILD
+Prepared a separate endpoint inventory:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_ENDPOINT_PREBUILD.md
+It assigns proposed declarations E00-E05 (polynomial/trace algebra),
+E10-E13 (exact arithmetic and test equivalence), E20-E24 (quadratic
+unit/Frobenius/order), E30-E32 (reverse implication), E40-E43
+(strong divisibility and factor allocation), WX1-WX4 (global composite
+exclusion), E49 (large-exponent assembly), and E50-E52 (worker build,
+axiom audit, upstream recheck).
+These are planned endpoint names and signatures, not existing compiled
+theorems. The prebuild also records exact native donor paths and limits.
+No Lean source was compiled and no worker request was submitted.
