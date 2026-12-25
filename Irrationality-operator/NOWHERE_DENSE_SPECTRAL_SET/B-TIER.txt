@@ -848,3 +848,38 @@ independent ways to cure a vanishing tail Fourier coefficient.
 Next possible native lemma: prove this Rayleigh-floor equivalence
 from actual finite prefix unitarity; preserve the separate Q/residual
 fusion route and prioritize viable carrier geometry first.
+
+DL UNIFORMITY LITERATURE RECEIVER R1 NATIVE PASS (2026-12-25 07:25 CET)
+Source 5d401cb4891985ddbb6f7365ba12def4a33e15b6, +99 Lean lines.
+https://github.com/randogelist/test/actions/runs/51739241736/job/159946111891
+3861 jobs, actual compiler exit 0; five clean axioms audits.
+Dutkay--Lai, Uniformity of measures with Fourier frames, Corollary 2.6
+https://arxiv.org/pdf/1202.6028, probability-spectral special case:
+an absolutely continuous spectral probability is constant density
+on a measurable carrier; normalization forces density 1/volume(carrier).
+CX_DL_uniformity is the explicit published theorem declaration.
+NDS_uniform_carrier_inter proves restriction to any full-mass measurable
+K retains the normalized law and positive carrier volume.
+NDS_remote_of_DL_AC takes CX_DL_uniformity and an actual AC spectral
+probability concentrated on a compact nowhere-dense K (d>=2) and proves
+the exact RemoteEndpoint using certified normalized L² transport.
+NDS_remote_from_DL_p_AC and NDS_remote_from_DL_t_AC combine uniformity
+with the two DL spectrality statements; their DL_AC_carrier requires
+weak convolution tails, no-overlap, compact support, AC, and concentration
+on a compact nowhere-dense set. Neither exact Lebesgue-density
+identification nor separate L² transport is an unproved hypothesis.
+One actual frame/tail floor still required. 1285 NDS Lean lines plus
+four-line donor repair.
+
+LITERATURE-ONLY CLOSURE SCREEN (2026-12-25)
+Target remains KLM 7.1, https://arxiv.org/html/2209.04540v3#S7.SS1.
+Targeted literature searches found no published bounded ND positive-volume
+spectral witness in d>=2. KLM's unbounded example, and all one-dimensional
+results, fail the exact public target; proper tiling and products with
+symmetric fat Cantor factors are ruled out by the paper.
+Dutkay--Haussermann--Lai stationary spectral measures and Li--Miao--Wang
+nonstationary singular examples do not provide the required AC + compact
+nowhere-dense carrier simultaneously. DL uniformity removes density
+normalization but not existence or spectrality. Do not label full
+literature-only closure without an actual published theorem combination
+that establishes the complete witness, or an independently proved one.
