@@ -420,7 +420,7 @@ globs = [
 # and native donor surface as one opt-in target; it is not the final theorem.
 [[lean_lib]]
 name = "MO428490Prelean"
-roots = []
+roots = ["MO428490Prelean"]
 globs = [
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Layer1",
