@@ -333,3 +333,38 @@ Immutable request:
 Request read-back verifies all five fields. State SUBMITTED only.
 QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
 PRECOMPILE_ONLY; no candidate proof file is included.
+
+
+## Coprime factorization / Pell subtraction donor expansion — request #07
+
+Added native #checks for:
+  Pell.yz_succ_succ
+  Pell.yz_sub
+  Pell.y_mul_dvd
+  Nat.factorization_lcm
+  Nat.factorization_div
+  Nat.factorization_mul_apply_of_coprime
+  Nat.factorization_eq_of_coprime_left
+  Nat.factorization_eq_of_coprime_right
+  Nat.Prime.pow_dvd_iff_le_factorization
+  padicValNat_mul_pow_left
+  padicValNat_mul_pow_right
+
+The Pell subtraction identity gives the c=4 recurrence's index-difference
+control. The factorization APIs give exact prime-exponent decomposition
+for coprime Lucas factors. The p-adic multiplication theorems make the
+prime-power split explicit. This is donor preparation, not a proof of
+coprimality or composite exclusion.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-07
+  source commit 16e8d0a7135995f78ff398dda806066ae52e92c4
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication acknowledgement 775ea7e87baf51916ca1f1621df7e5e04030e123
+  request read-back SHA 45c8d8131f7bb565b9f0e545444fd56da4d4ce37
+
+Read-back verifies all five request fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no proof candidate is imported.
