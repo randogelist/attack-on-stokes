@@ -106,8 +106,7 @@ ordered-subset induction.
 ## State
 
 B2b is WX. The ordered-subset derivation is the proposed proof route. The abstract algebraic induction is now authored in Lean, but is not yet compiler-verified or instantiated with the actual `partialDeriv`.
-The complete Lean induction, smooth commutation adapter, and distributional
-localization theorem remain open. No bridge closure or Lean verification
+The first Lean induction attempt in `B2bA_OrderedWordLeibniz.lean` failed in the cons case because the sum-of-derivatives rewrite did not split each Leibniz term. The source now has an explicit pointwise `hterm` split lemma and a list-sum congruence step; this correction is submitted in request r9, compiler result pending. The smooth-subtype instantiation, mixed-partial commutation adapter, and distributional localization theorem remain open. No bridge closure or Lean verification
 is claimed.
 
 
