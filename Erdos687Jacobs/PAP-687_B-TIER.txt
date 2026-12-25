@@ -11797,3 +11797,27 @@ Evidence boundary: this is pre-Lean source preparation and static
 inspection only. No local Lean execution and no CI/worker request.
 Native compilation is UNKNOWN. No BX promotion; the strict
 occupancy budget remains the sole primitive WX.
+
+
+## 383. FROZEN_ERDOS_MIN — centered discrepancy pre-Lean interface
+
+The named endpoint now has a second source module:
+  Erdos687Jacobs/Spine/FrozenErdosMinCentered.lean
+
+It defines the exact harmonic main term H_x, survivor population N_x,
+selected occupancy M_p, individual deviation δ_p=M_p−N_x/p, and
+centered discrepancy. Prepared identities establish the finite
+normalization
+  Σ_p M_p<N_x
+    ↔ Σ_p δ_p<(1−H_x)N_x,
+and the uniform version over all x and assignments. A constructor
+`pap687_of_centeredBudget` maps any future proof of the centered
+inequality into the existing PAP687 carrier.
+
+The named alias module imports this source and exposes the centered
+form and constructor. This is an interface normalization, not an
+analytic bound. The strict centered estimate remains the same single
+primitive WX endpoint.
+
+Source scripts are static-prepared only; no Lean execution or worker
+request. Native compilation UNKNOWN. No BX promotion.
