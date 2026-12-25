@@ -849,3 +849,24 @@ provided t≠0 and t≠t⁻¹. This is the exact local criterion required
 for each prime q|N. It is not a prime-power lifting theorem.
 The E23 inventory was updated in MO428490_ENDPOINT_PREBUILD.md.
 No native compile or axiom audit was performed.
+
+
+27. PRE-LEAN E24 — PRIME-LOCAL LUCAS PRODUCT / ORDER ALTERNATIVE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  0f92a951bace81057fd030c46bdd2d68739439e0
+Candidate declaration:
+  local_lucas_product_zero_iff_order_alternative
+
+For prime q and c∈ZMod q with c²≠4:
+  U_A(c)*U_B(c)=0 in AlgebraicClosure(ZMod q)
+    iff orderOf(t)|2A OR orderOf(t)|2B.
+Together with A+B=M and A−B=k this is exactly:
+  orderOf(t)|M+k OR orderOf(t)|M−k.
+This completes the prime-local zero/product/order translation on paper
+and in a source candidate. It does not prove which q±1 branch applies
+from LegendreSym(D,q), nor any q^e lifting/global composite exclusion.
+Endpoint inventory updated:
+  MO428490_ENDPOINT_PREBUILD.md
+No native compile or axiom audit was performed.
