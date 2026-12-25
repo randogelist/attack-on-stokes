@@ -1296,3 +1296,116 @@ box is too short for direct CRT averaging.
 Active primitive WX count: 1 (PAP-687 / growing-order short-box
 singular-series moment bound).
 Lean source delta: +0. No precompile or worker request.
+
+
+## 38. D165 — Pointwise exceptional-prime singular-series bound
+
+D163 reduces singular-series inflation to q≤ρ(H), where
+H is a set of t distinct integer offsets in an interval of diameter
+L. Put c_q=t−ν_q(H). The local factor is
+  F_q=(1−ν_q(H)/q)/(1−1/q)^t.
+
+For every q with F_q>1, one has the uniform inequality
+  log F_q ≤ C c_q/q                                  (1)
+with an absolute C.
+
+Proof by ranges:
+- q>2t: write
+    F_q=[(1−t/q)/(1−1/q)^t]*(1+c_q/(q−t)).
+  The bracket is ≤1 by Bernoulli, so logF_q≤c_q/(q−t)≤2c_q/q.
+- q≤2t: F_q≤(1−1/q)^(1−t)≤exp(2t/q).
+  If F_q>1, then c_q≥t/32. For q≤t/2 this follows from
+  c_q≥t−q. For t/2<q≤t use
+  (1−1/q)^t≥(1−1/q)^(2q)≥1/16.
+  For t<q≤2t, Taylor's integral remainder gives
+  (1−1/q)^t−(1−t/q)≥t²/(16q²), hence F_q>1 forces
+  c_q>t²/(16q)≥t/32.
+  Thus logF_q≤64c_q/q.
+Small t and q=2 are absorbed by enlarging C.
+
+For each q, partition the t offsets into their ν_q residue
+classes modulo q. Choose a spanning forest in each class. It has
+exactly t−ν_q=c_q edges, each edge joining two distinct integer
+offsets whose difference is divisible by q. Assign q to every
+edge in this forest.
+
+For a fixed edge e=(i,j), the product d_e of all distinct primes
+assigned to e divides |h_i−h_j|≤L. The elementary reciprocal
+prime-divisor bound is
+  Σ_{q|d, q prime}1/q
+    ≪ 1+logloglog(3L),   1≤d≤L.
+Indeed split at y=max(2,log(3L)); primes q≤y contribute
+O(loglog(3y)), and primes q>y contribute at most
+(log L)/(y log y)=O(1).
+
+Summing (1) over q and then over forest edges gives
+  log S_z(H)
+    ≤ C(t−1)(1+logloglog(3L)).
+Therefore
+  S_z(H) ≤ exp(Ct(1+logloglog(3L))).                (D165)
+
+This is a pointwise bound, not an average singular-series theorem.
+For the top dyadic block P≈x, L≈B/P≈(log x)^2(loglog x)^C,
+and t≤2k≈2c log P/loglog P. Hence
+  log S_z(H)=O(k loglogloglog P)=o(k log k).
+So the singular-series loss is sub-k^k at the chosen moment order.
+This is potentially absorbable in the relaxed moment budget below.
+
+D165 is AX provided the elementary estimates above are written
+with their constants; no prime-distribution hypothesis is used.
+
+## 39. D166 — Relaxed high-moment criterion (logarithmic slack)
+
+D145's HM target with exactly C^k k^k is stronger than needed.
+Let A(P)≥1 and suppose
+  Σ_{p∼P} μ_{2k}(p)
+    ≤ C^k k^k A(P)^k N^k P^(2−k)/log P.             (HM-A)
+The same Hölder calculation gives
+  Σ_{p∼P}D_p
+    ≪ √(NP/log P) * P^(1/(2k))*√A(P)*√k? 
+More precisely the √k factor is already supplied by k^k:
+  Σ_{p∼P}D_p
+    ≤ C^(1/2)√k √(NP) P^(1/(2k))
+       A(P)^(1/2)/log P.
+For k=⌈c logP/loglogP⌉ with c>1,
+  P^(1/(2k))=(logP)^(1/(2c)+o(1)).
+Thus
+  Σ_{p∼P}D_p
+    ≪ √(NP) *
+       A(P)^(1/2)
+       (logP)^(−1/2+1/(2c)+o(1))
+       /√(loglogP).
+At P≈x and N≫x log x(loglogx)^C, this is o(N)
+whenever A(P) is at most a fixed power of log P (indeed a
+smaller range suffices).
+
+Therefore a factor such as
+  A(P)=exp(O(loglogloglog P))
+or any fixed power of logloglog P is harmless. D165's
+pointwise singular-series loss is within this allowance.
+
+This relaxes the required moment theorem: we need not prove the
+sharp Gaussian constant C^k k^k; a subpolynomial-in-logarithms
+factor A(P)^k is admissible. It does NOT remove the need for
+a uniform short-interval sieve remainder in D162.
+
+## 40. Updated active register
+
+- D162: exact tuple-difference parametrization.
+- D163: singular-series factorization; tail q>diameter ≤1.
+- D164: exact mean-one identity over a complete CRT residue box.
+- D165: pointwise exceptional-prime product bound
+  exp(O(t logloglog(3L))).
+- D166: relaxed HM-A criterion; D165's loss is within the
+  available logarithmic slack.
+
+The remaining analytic gap is now concentrated in D162:
+uniformly estimate the number of base points u in I_H avoiding
+the ν_q(H) forbidden residues for all q≤z, with a remainder
+that remains summable over H and p. For long I_H this is a
+growing-dimension Selberg upper sieve; for short I_H a separate
+averaged treatment is still needed. The centered-kernel signs
+must be retained when recombining the j-moments.
+
+Active primitive WX count: 1 (PAP-687 / summed tuple-sieve remainder).
+Lean source delta: +0. No precompile or worker request.
