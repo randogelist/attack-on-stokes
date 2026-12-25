@@ -1,4 +1,4 @@
-import NOWHERE_DENSE_SPECTRAL_SET.RemoteEndpoint
+import NOWHERE_DENSE_SPECTRAL_SET.FourierLimit
 import BUGEAUD_DURAND.PrimeDFT
 import BUGEAUD_DURAND.DonorPrecompile
 import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
