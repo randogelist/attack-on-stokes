@@ -870,3 +870,135 @@ SIXTH CROSS-INFERENCE PASS: SHIFT-CORRELATION FORM OF THE SURVIVOR FOURIER ENERG
     Active WX endpoints: 4 (D05, D12, D15, D21).
     No active WX closed in this pass.
     D19 and D20 are AX on paper only; no Lean verification is claimed.
+
+
+SEVENTH CROSS-INFERENCE PASS: PAIR SINGULAR SERIES HAS EXACT MEAN ONE
+
+  D22 — ERDOS687_LOCAL_PAIR_SINGULAR_FACTOR
+    For an odd prime q and shift d, the two survivor constraints are
+      n != a_q (mod q),
+      n != a_q-dp (mod q).
+    If q|d (with q!=p), these are the same forbidden residue; otherwise
+    they are distinct. The allowed local density is
+      rho_q(d) = 1-1/q          if q|d,
+                 1-2/q          if q does not divide d.
+    Relative to the square of the one-point density (1-1/q)^2, define
+      F_q(d) = q/(q-1)                    if q|d,
+               q(q-2)/(q-1)^2            if q does not divide d.
+    This is nonnegative for odd q. The exact mean over d mod q is
+      (1/q)*q/(q-1)
+        + ((q-1)/q)*q(q-2)/(q-1)^2
+      = 1/(q-1)+(q-2)/(q-1)=1.
+    Classification: AX, complete local calculation.
+
+  D23 — ERDOS687_TRUNCATED_PAIR_SINGULAR_SERIES_MEAN
+    Let P be any finite set of odd primes, Q=product P, and
+      F_P(d)=product_{q in P} F_q(d).
+    By CRT, d mod Q is uniformly identified with the tuple (d mod q).
+    The local mean-one identity therefore gives
+      (1/Q) sum_{d mod Q} F_P(d)=product_q (1/q sum_{d mod q}F_q(d))=1.
+    This is an exact finite identity, AX.
+    Also 0<=F_P(d)<=product_q q/(q-1)=:1/delta_P.
+    For any interval I of L consecutive integers, partition into full
+    Q-blocks plus one remainder. Since F_P is Q-periodic and nonnegative,
+      sum_{d in I} F_P(d) <= L + Q/delta_P.
+    This is a rigorous short-interval upper bound; it is useful only when
+    Q/delta_P is controlled relative to L. AX.
+
+  D24 — ERDOS687_TWO-POINT_CRT_SIEVE_ROW_BOUND
+    Fix an initial finite set P of odd primes, Q=product P, and arbitrary
+    one forbidden residue a_q per q. Let
+      T_d={n in [1,N] : n avoids a_q and n+dp avoids a_q mod q
+                       for every q in P}.
+    For q|d there are q-1 allowed residues; for q∤d there are q-2.
+    CRT gives exactly R_d=product_{q in P}(q-nu_q(d)) allowed classes
+    modulo Q, with nu=1 or 2 as above.
+    Each class has at most N/Q+1 representatives in [1,N].
+    Hence
+      |T_d| <= (N/Q+1) R_d
+             = N delta_P^2 F_P(d) * (1+Q/N),
+      where delta_P=product_{q in P}(1-1/q).
+    This is a complete finite derivation from CRT and the interval row
+    count. AX.
+    Summing over L consecutive shifts:
+      sum_{d in I}|T_d|
+        <= N delta_P^2 (1+Q/N) (L+Q/delta_P).
+    This exact estimate handles arbitrary residue assignments on P.
+    It is not yet a bound for all previous primes unless P includes all
+    of them; taking P only up to a manageable cutoff w gives a valid
+    upper bound but may be too weak compared with the true one-point
+    survivor density at p.
+
+  D25 — ERDOS687_SHORT_SHIFT_SINGULAR_SERIES_DISCREPANCY
+    Desired extension:
+      For P={q : w<q<p}, or for a suitable split of earlier primes,
+      prove an average bound for the corresponding singular product
+      F_P(d) on the short shift interval 1<=d<=N/p, with errors small
+      enough to match the square of the actual survivor density.
+    The exact mean-one identity D23 applies on a full period Q.
+    For p near x, L=N/p is only polylogarithmic, while Q for all earlier
+    primes is enormous. The crude incomplete-period term Q/delta_P is
+    useless. This is precisely a short-shift singular-series problem.
+    Status: WX.
+
+  D26 — ERDOS687_SURVIVOR_PAIR_VARIANCE_FROM_SINGULAR_SERIES
+    If the all-prime pair count satisfies the asymptotic
+      sum_{1<=d<=N/p} |S_(i-1) intersect (S_(i-1)-dp)|
+        = (1+o(1)) |S_(i-1)|^2/p
+        + O(|S_(i-1)|),
+    uniformly in the chosen residue classes and relevant p, then D19
+    gives variance o(|S|^2/p) plus diagonal scale. A stronger maximum
+    occupancy consequence may follow from Fourier L1/large-sieve control.
+    This would supply D12 with a useful error.
+    Status: WX; this asymptotic is not proved and may be too strong in
+    full uniformity. Keep it as a target, not a result.
+
+  SOURCE CROSS-INFERENCE:
+    FiniteSquareSieve supplies the exact algebraic pair expansion and
+    lcm-density error budget, but its divisibility rows are not these
+    translated residue rows.
+    SieveCRT supplies the exact one-class interval error <=1; D24 is the
+    finite CRT adaptation for simultaneous two-point constraints.
+    GAB BX-61/62 supplies a Fourier short-window method in a different
+    arithmetic model. Its method suggests D25, but does not prove D25.
+    FRONTIER_WITNESS supplies a three-charge architecture, not the
+    singular-series short-shift estimate.
+
+  IMPORTANT SCALE AUDIT:
+    If only primes q<=w are used in D24, then
+      delta_P ~ 1/log w,
+    whereas the full one-point survivor density at p is ~1/log p.
+    The resulting pair upper bound is too large by roughly
+      (log p/log w)^2
+    when w is much smaller than p.
+    Thus the manageable-modulus truncation alone does not close the
+    variance. The missing work is to incorporate the large earlier primes
+    without paying the full period Q. This is the exact role of D25.
+
+  UPDATED ACTIVE DEPENDENCIES
+    AX (complete on paper, not yet native-verified):
+      D10 first-removal ledger.
+      D11 general CRT interval row error.
+      D14 periodic conditioned CRT row identity.
+      D16 multiplicative first-removal recurrence.
+      D17 finite Fourier discrepancy / Parseval variance.
+      D19 shift-correlation identity.
+      D20 two-residue shifted-sieve translation.
+      D22 local pair singular factor.
+      D23 complete-period mean-one singular series.
+      D24 finite two-point CRT sieve row bound.
+    WX:
+      D05 parent estimate.
+      D12 uniform survivor-conditioned first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D25 short-shift singular-series discrepancy.
+    D26 is a possible sufficient target for D21/D12, not an additional
+    independent primitive WX. D18 is the Fourier restatement of D21.
+    D13 follows from D12+D16+Mertens.
+    D08/D09 inactive alternatives; D06 optional stronger child.
+
+  STATUS
+    Active WX count remains 4: D05, D12, D15, D25.
+    No active WX closed in this pass.
+    D22-D24 are AX on paper only; no native Lean verification is claimed.
