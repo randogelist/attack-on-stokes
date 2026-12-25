@@ -4486,3 +4486,58 @@ PRELEAN ROUND 49: D113-D114 CRT-COORDINATE RESONANCE REDUCTION
     changed.
     No worker submission: pre-Lean only.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 50: D116 EXACT AGGREGATE CRT RESONANCE MASS
+
+  Let l=∏_{q∈Q}q be squarefree, A a finite offset set of size r,
+  and
+    E_q(A)=Σ_{b mod q}|A∩(b+qZ)|².
+  For h mod l, put S_h={q∈Q:q|h}. The exact zero-frequency
+  assignment count from D114 is
+    R_h(A,l)=∏_{q∉S_h}E_q(A) * ∏_{q∈S_h}r².
+
+  For a fixed S⊆Q, the number of h mod l with S_h=S is
+    φ(l/∏_{q∈S}q).
+  Summing by S and factoring the subset sum gives the exact identity
+    Σ_{h mod l}R_h(A,l)
+      =∏_{q|l}((q-1)E_q(A)+r²).
+  Since R_0(A,l)=r^(2ω(l)), the nonzero-frequency aggregate is
+    Σ_{1≤h<l}R_h(A,l)
+      =∏_{q|l}((q-1)E_q(A)+r²)-r^(2ω(l)).
+
+  NORMALIZED FORM:
+    Divide by l*r^(2ω(l)). The aggregate resonant proportion is
+      ∏_{q|l} [ ((q-1)/q)*(E_q(A)/r²) + 1/q ]
+       - 1/l.
+    Each local factor is at most 1 because E_q(A)≤r².
+    If q>diam(A), then E_q(A)=r, and its factor is
+      (q+r-1)/(q*r) = 1/r + (r-1)/(q*r).
+    Thus all large-prime coordinates have an explicit small
+    resonant proportion; only q dividing offset differences can
+    have a large collision factor.
+
+  This is an exact aggregate over all Fourier frequencies, including
+  frequencies divisible by exceptional primes. It avoids estimating
+  those frequencies one at a time and makes no independence assumption:
+  the product follows from the exact CRT-coordinate classification.
+
+  LIMITATION:
+    This counts exact zero-frequency assignments in the unweighted
+    second-moment expansion. The D113 optimized Selberg coefficients
+    and D97 Fourier weights are not constant across l,h. To close D100
+    we must insert those actual weights and prove the corresponding
+    weighted divisor sum is small. Nonzero frequencies still require
+    the uniform prime-character estimate and complete modulus/error
+    summation. D116 alone does not close D95/D100.
+
+  CLASSIFICATION:
+    D116: AX exact finite identity and normalized resonance formula.
+    Weighted D116 with optimal coefficients: WX subproblem of D100.
+    Nonzero prime-character sum: WX subproblem of D100.
+
+  Lean source delta: +0.
+  No Lean module or package root changed; no worker request submitted.
+  Signal !!: exact structural arithmetic identity.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
