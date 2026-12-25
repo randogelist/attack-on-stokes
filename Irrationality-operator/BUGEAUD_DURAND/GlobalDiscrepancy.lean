@@ -77,7 +77,8 @@ theorem BD_global_count_decomposition (t : ℝ) (ht : 2 ≤ t) (j : ℕ) (hj : 5
           shellRemainder (complexRootCharacter (3^shellDepth t j) (by positivity))
             (shellQ j) 2 a).re := by
     have hpow : (3:ℂ)^shellDepth t j = (((3:ℝ)^shellDepth t j):ℂ) := by push_cast <;> rfl
-    have hre : ((3:ℂ)^shellDepth t j).re = (3:ℝ)^shellDepth t j := by rw [hpow,Complex.ofReal_re]
+    have hre : ((3:ℂ)^shellDepth t j).re = (3:ℝ)^shellDepth t j :=
+      (congrArg Complex.re hpow).trans (Complex.ofReal_re _)
     simpa [Complex.mul_re,BD_shellZero_real_part,hre] using he
   have hM : ((3^shellDepth t j:ℕ):ℝ) ≠ 0 := by positivity
   have hn := (eq_div_iff hM).mpr (by simpa only [mul_comm] using he')
