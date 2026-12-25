@@ -1,6 +1,6 @@
 name = "Mo152672"
 version = "0.1.0"
-defaultTargets = ["Mo152672Prefix"]
+defaultTargets = ["Mo152672"]
 fixedToolchain = true
 
 [[require]]
@@ -8,13 +8,5 @@ name = "NativeMathlib433"
 path = "../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
-name = "Mo152672Prefix"
-roots = [
-  "Mo152672.Main",
-  "Mo152672.Spine.Prefix",
-]
-globs = [
-  "Mo152672.Spine.S01_CompactExhaustion",
-  "Mo152672.Spine.S02_SmoothPlateauCutoff",
-  "Mo152672.Spine.S03_PartialIterFold",
-]
+name = "Mo152672"
+roots = ["Mo152672"]
