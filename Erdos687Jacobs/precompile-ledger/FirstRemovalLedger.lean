@@ -42,6 +42,6 @@ theorem ledger_conservation (S : ℕ → Finset α) (N : ℕ)
                 ∑ i ∈ Finset.range N, (removal S i).card := by omega
         _ = (S N).card + ∑ i ∈ Finset.range N, (removal S i).card := by
           rw [hstep]
-        _ = (S 0).card := ih
+        _ = (S 0).card := ih (fun i hi => hnested i (Nat.lt_succ_of_lt hi))
 
 end Erdos687FirstRemoval
