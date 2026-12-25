@@ -1633,3 +1633,27 @@ NDS_GL_smooth_tests_unique: actual C-infinity test uniqueness for
 locally integrable real tiling functions.
 A03-A06 donor interfaces are therefore precompiled, but their final
 GL-specific applications remain open. No red signal.
+
+SPECTRUM SLOT ATTACHMENT R2 PASS (08:36 CET)
+source fb406292bb607c6381f100deff06c6c362a73405.
+https://github.com/randogelist/test/actions/runs/51748375415/job/159975386484
+R1 https://github.com/randogelist/test/actions/runs/51748179615/job/159974759508
+ failed only at final separation linear contradiction; R2 substitutes
+ the same F(0)=M expression in both inequalities.
++167 Lean lines (2859 NDS total plus 4-line donor repair).
+NDS_GL_raw_fourier_continuous: actual raw transform continuous.
+NDS_GL_late_separation_of_change:
+  measurable carriers, finite union volumes, positive limit mass,
+  measure symmetric differences ->0, stage spectralPair
+  => exists δ>0,N∀n≥N, GL_separated δ (Λ n).
+No independent separation hypothesis or fixed phase constant.
+NDS_GL_slotIndex_mem: actual integer floor grid assignment.
+NDS_GL_slotClosed_dist_le: sup-norm diameter <= side length.
+NDS_GL_slotCell_unique: <δ mesh gives at most one separated point.
+NDS_GL_frequency_slot_subsequence: actual common strictly increasing
+subsequence with compact slot convergence at every integer grid cell.
+A03 separation native-closed. Frequency-origin translation unnecessary
+for compact-slot extraction; nonemptiness of limit follows from
+spectral test equality at the end. A04 extraction native, remaining
+finite active cells and slot convergence to GL_weak. A05-A06 actual
+test transport and B01 existence open. No red signal.
