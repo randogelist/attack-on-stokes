@@ -1437,3 +1437,45 @@ Proof-source delta: 0.
 
 Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
 Remaining WX endpoints: 4
+
+
+
+## Fibonacci addition, gcd transport and determinant identities — precompile #28
+
+Added explicit import:
+  Mathlib.Data.Int.Fib.Lemmas
+
+Native declarations:
+  Nat.fib_add
+  Nat.fib_two_mul
+  Nat.fib_two_mul_add_one
+  Nat.fib_two_mul_add_two
+  Nat.gcd_fib_add_self
+  Nat.gcd_fib_add_mul_self
+  Nat.fastFibAux_eq
+  Nat.fastFib_eq
+  Int.fib_succ_mul_fib_pred_sub_fib_sq
+  Int.fib_add_sq_sub_fib_mul_fib_add_two_mul
+
+These are useful because the c=3 Lucas-U sequence is the even-index
+Fibonacci sequence. The identities expose addition/doubling, gcd
+transport, Cassini and Catalan determinant relations. They strengthen
+the arithmetic toolkit for WX1/WX2 without claiming a new proof.
+
+Immutable request #28:
+  source commit 5b787071acd4ff9c7097c9f3b0ba72decd38296c
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit e7d013e2abf485c944ec714e3b2f05093c60cc0b
+  read-back SHA e01ac78b11f4ab427c4556824f93feaf9010f609
+
+SUBMITTED only; no worker lifecycle or native/cache receipt observed.
+
+Exact source count: fourteen Lean files, 1856 lines.
+Baseline: 526; net +1330 Lean lines.
+Latest batch: +16 Lean lines, all native import/#check additions.
+Proof-source delta: 0.
+
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+Remaining WX endpoints: 4
