@@ -51,7 +51,7 @@ theorem BD_digit_prefix_sum (d : ℕ → Fin 3) (hd : ∀ i, d i ≠ 1) (m : ℕ
   by_cases htwo : (d i.val).val = 2
   · simp only [Real.ofDigitsTerm, wordOfDigits, htwo, decide_true, if_true]
     rw [← hp]
-    field_simp
+    field_simp <;> norm_num <;> ring
   · have hzero : (d i.val).val = 0 := by
       have hlt := (d i.val).isLt
       omega
@@ -171,7 +171,7 @@ theorem BD_geometric_tail_hausdorff_zero
 /-- The upper dimension receiver derived from a zero-cost tail cover. -/
 theorem BD_dimH_le_from_null (S : Set ℝ) (d : NNReal)
     (h : Measure.hausdorffMeasure (d : ℝ) S = 0) : dimH S ≤ d := by
-  exact dimH_le_of_hausdorffMeasure_ne_top (by rw [h]; exact zero_ne_top)
+  exact dimH_le_of_hausdorffMeasure_ne_top (by rw [h]; simp)
 
 end
 end BugeaudDurand.Cover
