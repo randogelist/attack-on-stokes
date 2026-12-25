@@ -14,6 +14,7 @@ import Spine.PAP687.RamanujanLocalGram
 import Spine.PAP687.RestrictedRamanujanGram
 import Spine.PAP687.FullCRTMainGram
 import Spine.PAP687.RestrictedGramMainAdapter
+import Spine.PAP687.NormalizedIncidenceGram
 import Spine.PAP687.RestrictedGramQuadratic
 import Spine.PAP687.RoughGramOperator
 import Spine.PAP687.SparseSelectorThreshold
