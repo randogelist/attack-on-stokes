@@ -1701,3 +1701,84 @@ No absolute Bell-number bound is admissible.
 Active primitive WX remains one: prove this weighted cumulant/
 collision sum with the D169 singular-series and finite-box sieve
 bounds. Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D171 — Cumulant bound threshold and Stirling estimate
+
+The exact cumulant formula in D171 is correct, but the stated
+intermediate estimate
+  {s \brace 1+j}≤binom(s,2)^j
+is false for small j (for example {10 \brace 2}=511>45).
+The threshold p≥4s³ was therefore not justified by that argument.
+
+Use instead the elementary bound
+  {s \brace 1+j}≤(1+j)^s≤2^{sj}
+for j≥1, while {s \brace 1}=1. Put J=Σj_i and m=|J|.
+Then
+  ∏_i {s_i \brace 1+j_i}≤2^{mJ}.
+Also
+  (v+J−1)!/(v−1)!≤m^J,
+and the number of nonnegative j-vectors with total J is
+  binom(J+v−1,v−1)≤2^{J+v}.
+Relative to the leading term (v−1)!p^(−v), the total absolute
+contribution is therefore bounded by
+  2^v Σ_{J≥0}(2m 2^m/p)^J.
+If p≥4m2^m, this is at most 2^(v+1). Hence the corrected
+uniform bound is
+  |κ_J|≤2^(v+1)(v−1)!p^(−v)
+provided p≥4m2^m.
+
+For the PAP regime m≤C log P/loglog P and p≥P, one has
+  m2^m=P^{o(1)}=o(P),
+so p≥4m2^m for all sufficiently large P. The earlier polynomial
+threshold 4m³ is withdrawn.
+
+This correction preserves D171's exact cumulant formula and its
+useful p^(−v) dependence.
+
+## 49. D172 — Cumulant block weights as a cycle-partition sum
+
+The cumulant expansion can now be read combinatorially. For a
+block C of size s whose residue pattern has v_C distinct classes,
+D171 contributes at most
+  2^(v_C+1)(v_C−1)!p^(−v_C).
+The factor (v_C−1)! is the number of cyclic orders on v_C
+objects. Thus each cumulant block carries a cycle weight on its
+distinct residue classes, while the outer moment–cumulant
+partition has no singleton coordinate blocks.
+
+This suggests a two-level organization:
+1. partition the m coordinate indices into blocks C of size ≥2;
+2. inside each C, partition indices by equal residues modulo p,
+   then weight the v_C residue classes by a cycle.
+
+The total p-exponent is p^(1−Σ_C v_C). If all m coordinates
+have distinct residues, then v_C=|C| for every C, and the total
+exponent is p^(1−m), independent of the outer partition. If
+collisions occur, Σ_C v_C decreases, but the corresponding
+tuple counts are exactly the collision strata already encoded by
+D162-D169.
+
+The remaining sum is therefore a weighted cycle-partition
+enumeration coupled to rough-number collision counts. The
+combinatorial coefficient must be summed together with p-powers
+and singular-series factors; neither the Bell count nor the
+cycle count alone is an admissible estimate.
+
+D172 is an exact interpretation of D170-D171, not a completed
+bound. The summed weighted cycle-partition estimate remains WX.
+
+## 50. Current active register
+
+- D169: candidate averaged singular-series bound for distinct
+  offsets, with endpoint conditioning correction.
+- D170: exact moment–cumulant expansion; raw no-singleton count
+  corrected to Bell scale.
+- D171: exact residue-pattern cumulant formula; corrected
+  sufficient range p≥4m2^m, satisfied asymptotically.
+- D172: cycle-partition interpretation of the remaining weighted
+  sum.
+- Active primitive WX: establish the weighted cycle-partition /
+  rough-number collision sum at the HM-A scale.
+
+Lean source delta: +0. No precompile or worker request.
