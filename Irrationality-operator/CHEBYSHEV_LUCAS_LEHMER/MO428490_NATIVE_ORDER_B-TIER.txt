@@ -1200,3 +1200,60 @@ Four CX assumptions explicit; four unconditional WX remain active.
 No WX-to-BX promotion.
 
 Remaining WX endpoints: 4
+
+
+
+23. CONDITIONAL BUILD #44 — ROOT THEOREM SIGNATURE FIX AND RETRY #45
+
+CI:
+  run #2943
+  https://github.com/randogelist/test/actions/runs/51725383357
+  run ID 51725383357
+  worker Leaner-05
+  job 159901757424
+  request #44
+  source checkout PASS; native build reached.
+
+Two independent source issues were exposed:
+  1. MO428490_CX compiled successfully after the nested-comment repair.
+  2. MO428490_AdmittedClosure compiled successfully.
+  3. MO428490Conditional.lean failed at line 17:
+       unexpected token ':='; expected ':'
+     Cause: theorem main was declared without an explicit type.
+     The following #print axioms output ("does not depend on any axioms")
+     was not a valid audit of the intended theorem because that declaration
+     had failed to parse.
+
+Correction:
+  Gave OMA.MO428490Conditional.main the complete explicit public theorem
+  type, with all four exact signed-base test implications, and set its
+  body to OMA.MO428490_AdmittedClosure.main.
+  Retained #print axioms main after the declaration.
+
+Corrected source commit:
+  7ccf55c14e49452da71930ce0dc8660f3517550b
+
+Fresh immutable request #45:
+  requests/mo428490-conditional-cx-e05-20261225-45.json
+  source commit 7ccf55c14e49452da71930ce0dc8660f3517550b
+  package Irrationality-operator
+  target +MO428490Conditional:leanArts
+  worker leaner-e-05
+  publication commit 3f47f23b243c6fdb3525e5188d438af9480b3ee2
+  request read-back SHA 43c48121ea239cc7f79f9ef9aff0d75cd2eab608
+
+Publication and exact five-field read-back confirmed. No matching workflow
+run visible at first read; state UNKNOWN.
+
+Expected axiom audit must show the four explicit CX axioms transitively.
+The original upstream OMA.S_mo_428490.main contains sorry, but this
+conditional root deliberately states the same proposition independently
+and proves it from the CX wrappers; it does not use the upstream sorry
+theorem as a proof dependency.
+
+Source line count unchanged at 2141; latest delta +0; cumulative +1615.
+Four CX assumptions explicit; four unconditional WX remain active.
+No conditional-formal-closure signal until request #45 kernel check and
+axiom output are both observed.
+
+Remaining WX endpoints: 4
