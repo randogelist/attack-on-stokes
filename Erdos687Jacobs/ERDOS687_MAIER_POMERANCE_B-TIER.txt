@@ -5787,3 +5787,88 @@ PRELEAN ROUND 67: D133 PRINCIPAL CHARACTER MEAN AS A REDUCED-RESIDUE PROGRESSION
   Signal !!: exact principal term bounded uniformly in labels and prefix.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 68: D134 AVERAGED D133 PRINCIPAL BOUND WITH THE ACTUAL TRUNCATED OPTIMIZER
+
+  D133 gives for every A⊆[1,K], |A|=r, every label system and
+  prefix s, and squarefree l:
+    |PrincipalMean_l(A,a,s)|
+      <=2∏_{q|l}F_q(A),
+    F_q(A)=m_q+(ν_q(A)-m_q)*2/(q-1),
+    m_q=1_{0∈A mod q}.
+
+  D126 supplies the A-independent coefficient majorant
+    |α_l(A)|<=W_r(l)=∏_{q|l}(1+b_q(r))²,
+    b_q(r)=q for q≤r and q/(q-r) for q>r.
+  Therefore it remains only to average ∏F_q(A).
+
+  SMALL PRIME FACTOR q≤2r:
+    Since ν_q≤r and m_q≤1,
+      F_q(A)≤1+2r/(q-1).
+    Hence uniformly in A,
+      ∏_{q≤2r}F_q(A)
+       <= exp(Σ_{q≤2r}log(1+2r/(q-1)))
+       <= exp(Cr),
+    using π(2r)≪r/log(2r).
+
+  LARGE PRIME FACTOR q>2r:
+    If m_q=0, then F_q=2ν_q/(q-1)≤2r/(q-1)≤1.
+    If m_q=1, then q divides at least one selected offset and
+      F_q=1+2(ν_q-1)/(q-1)
+          <=1+2r/(q-1).
+    Let E_A={q≤K prime:q|k for some k∈A}. Thus
+      ∏_{2r<q≤K}F_q(A)
+       <=∏_{2r<q≤K}(1+2r/(q-1)*1_{q∈E_A}).
+
+  Average over uniform r-subsets A⊂[1,K], K≥2r².
+  For squarefree S with all q|S>2r, the assignment argument from
+  D125 gives
+    P(S⊆E_A)≤2r^ω(S)/S.
+  Expanding the product and using q-1≥q/2:
+    E_A∏_{2r<q≤K}F_q(A)
+      <=1+2Σ_S ∏_{q|S} (2r/(q-1))*r/S
+      <=1+2∏_{q>2r}(1+4r²/q²)
+      <=exp(Cr),
+  since Σ_{n>2r}n^(-2)≤1/(2r).
+
+  Combining:
+    E_A∏_{q|l}F_q(A) <= exp(Cr),
+  uniformly in squarefree l, all arbitrary labels, and all prefixes s.
+  Therefore
+    E_A[|α_l(A)|*|PrincipalMean_l(A,a,s)|]
+      <=2 exp(Cr) W_r(l).
+
+  Sum over the actual truncated support l≤X=Z² and apply D126's
+  Rankin estimate:
+    E_A Σ_{l≤X}|α_l(A)|*|PrincipalMean_l(A,a,s)|
+      <= C X exp(Cr)(log(2X))^9.
+  This is the complete offset-subset average for the principal
+  character part, with the actual A-dependent optimizer dominated
+  by an A-independent multiplicative majorant. It is uniform in
+  arbitrary residue labels and prefix s.
+
+  INTERPRETATION:
+    D134 removes the weighted-average obstruction left in D126/D133.
+    The principal Ramanujan contribution is now bounded by an explicit
+    truncated-modulus Euler/Rankin factor, before outer prime-count
+    and moment normalizations.
+
+  LIMITATION:
+    The final D95 comparison still requires inserting the exact
+    outer p-block normalization and the D90 high-moment factor, then
+    showing C X exp(Cr)(log X)^9 is below the available survivor
+    margin. The nonprincipal GRH error must also be summed against
+    the same D112 coefficients and D111 joint offset moment.
+    No final scale comparison is asserted.
+
+  CLASSIFICATION:
+    D134: AX on paper, averaged principal-term majorant.
+    Outer scale comparison and nonprincipal GRH weighted sum: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: substantial principal-character aggregate bound derived.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
