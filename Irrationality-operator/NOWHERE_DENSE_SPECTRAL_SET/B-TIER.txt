@@ -883,3 +883,70 @@ nowhere-dense carrier simultaneously. DL uniformity removes density
 normalization but not existence or spectrality. Do not label full
 literature-only closure without an actual published theorem combination
 that establishes the complete witness, or an independently proved one.
+
+DL CANONICAL SPECTRUM NO-GO (B-Tier paper proof, 07:30 CET)
+This strengthens the bounded-rescaled-tail screen. It excludes the
+canonical integral DL tower as a constructive route even when rescaled
+tail volumes are unbounded; it does not resolve KLM 7.1 for general sets.
+
+1. For M_n=product N_i and P_n=R_n...R_1, all canonical frequencies
+ Lambda=union Lambda_k lie in at most M_n cosets of G_n=P_n^T Z^d.
+For k>=n, the tail digits in Lambda_k-Lambda_n are multiples of
+P_n^T because P_k=P_{k,n} P_n and the frequency digits are integral.
+For k<n, zero-padding puts Lambda_k subset Lambda_n.
+The residue-count bound is independent of the sizes of the digits.
+
+2. Suppose Lambda is a spectrum of the normalized Lebesgue law
+ mu=1_A dx/M, M=volume A>0. JP Parseval criterion gives
+ sum_{lambda in Lambda}|hat(mu)(t-lambda)|^2=1 for all t.
+Plancherel gives integral_{R^d}|hat(mu)(t)|^2 dt=1/M.
+If Q_n is a half-open fundamental cell of G_n, integrate the identity
+over Q_n and enlarge the sum to all M_n cosets. Tonelli and tiling of
+frequency space by Q_n-G_n give
+ |det P_n| <= M_n/M.
+Hence M <= product (N_i/|det R_i|). This is also a consequence of
+Landau's sampling density bound for a spectral set. By the finite
+Hadamard half-density deduction, infinitely many deficient stages
+force M=0, contrary to AC spectral probability. For AC but not
+initially constant density, apply literature uniformity first.
+
+3. Suppose instead all stages after N are full. From actual nonnegative
+finite convolution laws, mu=mu_N*mu_{>N}. The finite prefix law has
+a positive atom at zero by the zero-digit assumption. Thus
+ mu >= w mu_{>N} for w>0; the tail is AC and is concentrated on the
+same compact nowhere-dense K if mu is. Rebase by P_N. Write
+ Q_j=P_{N+j}P_N^{-1}=R_{N+j}...R_{N+1}.
+Modulo Z^d, the finite rebased tail through j is exactly uniform on
+ the finite group H_j=Q_j^{-1}Z^d/Z^d (successive full-residue choices).
+H_j are increasing subgroups, not requiring a mesh contraction.
+For every integer k, its Fourier moment on H_j is 1 if k annihilates
+H_j and 0 otherwise. Weak convergence makes the limiting moments
+1 on the common annihilator and 0 elsewhere. The limiting rebased
+tail is AC on R^d and hence its lattice-periodization is AC on the
+torus (countable partition by unit cells). Any nonzero common
+annihilator would give Fourier coefficients 1 at all its nonzero
+integer multiples, contradicting Riemann-Lebesgue. Thus all nontrivial
+moments vanish and Fourier uniqueness identifies Haar probability.
+The compact rebased carrier maps onto the entire torus: its image is
+closed and contains the full support of Haar probability. Its integer
+translates cover R^d, so Baire forces it to have nonempty interior,
+contradicting nowhere-denseness preserved by the invertible rebase.
+
+CONCLUSION: No compactly supported AC spectral probability concentrated
+on a compact nowhere-dense set can have the canonical spectrum from
+the integral DL construction (1.2)-(1.3). Neither CX_DL_p nor CX_DL_t
+can produce the desired witness through that prescribed construction.
+This proof uses actual convolution-law factorization, JP/Plancherel
+and/or Landau, and ordinary torus Fourier analysis. It is not a native
+Lean PASS yet and says nothing about alternative spectra of arbitrary
+measures. Preserve the verified literature receivers as mathematical
+infrastructure, but redirect constructive work to the more general
+CX_JP criterion with genuinely noncanonical frequency sets and
+non-product fusion. No literature-only closure signal.
+
+Primary sources for the scope of the statements:
+Dutkay--Lai, https://arxiv.org/html/1509.04511, equations (1.2)-(1.3).
+Dutkay--Lai, https://arxiv.org/pdf/1202.6028, Corollary 2.6 and
+Proposition 6.1 (general compact probability JP criterion).
+Landau, Necessary density conditions for sampling and interpolation
+of certain entire functions, Acta Mathematica 117 (1967), 37--52.
