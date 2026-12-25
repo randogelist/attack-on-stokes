@@ -1568,3 +1568,47 @@ readback. No QUEUED/RUNNING/FINISHED observation; no polling.
 
 Lean source delta for resubmission: +0 lines; submitted current
 63-line snapshot.
+
+
+## 56. D111 assignment layer implemented in Lean source
+
+The current D111Attempt.lean now includes two concrete finite-algebra
+helpers in addition to the earlier extension-count theorem.
+
+1. d111_signed_product_expand formalizes the product-of-local-sums
+   expansion using the exact pinned Mathlib theorem
+   Finset.prod_univ_sum. The dependent product namespace is
+   Fintype.piFinset (corrected from the initially written Finset
+   namespace after inspecting Mathlib/Data/Fintype/Pi.lean).
+2. d111_mem_signed_assignments_iff states that an assignment belongs
+   to the dependent product of A exactly when its image is contained
+   in A. The proof is simp using Fintype.mem_piFinset and the
+   definition of d111SignedImage.
+
+Together with d111_count_extensions, the source now contains the
+three structural steps required for the D111 reindexing:
+  product expansion;
+  image-containment characterization;
+  extension count/binomial multiplicity.
+
+The main d111_cross_prime_moment_expand still has exactly one sorry.
+The remaining work is the finite sum exchange and grouping by image,
+including the bridge between the original product of squared local
+sums and the signed Bool-indexed product. No theorem is claimed
+kernel-verified in this environment.
+
+Current source readback:
+  D111Attempt.lean = 98 lines.
+  sorry count = 1.
+  package root already imports D111Attempt.
+
+Lean source delta this round:
+  prior source = 63 lines;
+  current source = 98 lines;
+  delta = +35 lines.
+  The namespace correction changes no line count.
+
+No new Leaner request submitted. The prior immutable request targets
+the earlier 63-line source snapshot. New source should be resubmitted
+only after the remaining finite reindexing proof is completed or the
+worker is explicitly asked for scoped diagnostics.
