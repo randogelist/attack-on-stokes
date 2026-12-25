@@ -5198,3 +5198,94 @@ PRELEAN ROUND 59: D125 AVERAGED EXCEPTIONAL-PRIME PRODUCT OVER OFFSET SUBSETS
   Signal !!: substantial averaged collision-product improvement.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 60: D126 UNIFORM TRUNCATED-OPTIMIZER MAJORANT AND WEIGHTED ZERO-MODE SUM
+
+  D125 averaged the collision product over A, but the D112 optimizer
+  also depends on A. Remove this dependence with a uniform coefficient
+  majorant.
+
+  For nondegenerate local density g_q=ν_q(A)/q, D96 gives
+    |λ_d*(A)| <= ∏_{q|d} q/(q-ν_q(A)).
+  Since ν_q(A)≤min(r,q-1):
+    b_q(r)=q                         if q≤r,
+            q/(q-r)                 if q>r,
+  satisfies q/(q-ν_q(A))≤b_q(r).
+  If ν_q(A)=q, the local fiber is empty and that A-branch contributes
+  zero; separate it before applying the optimizer.
+
+  Thus uniformly in A,
+    |λ_d*(A)|≤∏_{q|d}b_q(r).
+  For α_l(A)=Σ_{lcm(d,e)=l}λ_d*(A)λ_e*(A), use d,e|l:
+    |α_l(A)|
+      <=(Σ_{d|l}∏_{q|d}b_q(r))²
+      =∏_{q|l}(1+b_q(r))²
+      =:W_r(l).
+  This is an exact multiplicative majorant independent of A.
+
+  LOCAL EULER PRODUCT COST:
+    Put w_q(r)=(1+b_q(r))².
+    For q≤r, w_q/q^σ≤(1+q)²/q, and
+      Σ_{q≤r}log(1+w_q/q^σ)=O(θ(r)+π(r))=O(r).
+    For r<q≤2r, write j=q-r. Then
+      w_q/q^σ <= w_q/q
+        =1/q+2/j+q/j²
+        <=1/q+2/j+2r/j².
+    Summing over all integers 1≤j≤r gives O(r), so this
+    transition range also contributes exp(O(r)).
+    For q>2r, b_q(r)<2 and w_q(r)<9. Mertens' reciprocal-prime
+    estimate with σ=1+1/log X gives
+      ∏_{2r<q≤X}(1+w_q/q^σ) <= (log(2X))^9 * O(1).
+    Hence, for X≥3 and σ=1+1/log X,
+      Σ_{l≤X,squarefree}W_r(l)
+       <=X^σ∏_{q≤X}(1+w_q/q^σ)
+       <= C X exp(Cr)(log(2X))^9.
+
+  INSERT D125:
+    The D124 zero-mode prefix sum has, for each A,l, the collision
+    factor
+      C_A(L)=∏_{q∈E_A∩L}(1+r/q)
+              ∏_{q∈L\E_A}(r/q),
+    times r^ω(Q)/Q * log(2K^r).
+    D125 gives E_A[C_A(L)]≤exp(Cr), uniformly in l.
+    Since |α_l(A)|≤W_r(l) independently of A, the actual
+    D112-weighted average is now controlled:
+      E_A[ |α_l(A)| *
+        Σ_t R_{Qt}^{(1)}|c_l(Qt,s)| ]
+       <= W_r(l) * exp(Cr) * log(2K^r).
+    Summing over the actual lcm support l≤X=Z² and applying the
+    Rankin bound yields
+      E_A[Σ_{l≤X}|α_l(A)|*zeroMode_l(A)]
+       <= C X exp(Cr) (log(2X))^9 log(2K^r).
+  All constants are absolute in the displayed inequalities; the
+  estimate is uniform in arbitrary residue labels and in s.
+
+  This resolves the A-dependence obstruction for the exact
+  zero-p-frequency part of the D113 first-moment remainder, at the
+  cost exp(Cr) and the displayed X/log factors. It is not yet shown
+  that this cost fits the available survivor margin after the outer
+  prime p and moment normalization are inserted.
+
+  REMAINING:
+    (i) nonzero p-frequency prime-character sum, uniformly for the
+        reduced conductor and with imprimitive characters handled;
+    (ii) complete p-block / offset-moment normalization and comparison
+         of C X exp(Cr)(log X)^9 log(2K^r) with the survivor margin;
+    (iii) degenerate ν_q=q branches integrated with the empty-fiber
+          convention across the full support.
+  D126 therefore does not close D95/D100 yet, but it removes the
+  A-dependent coefficient majorant as a separate obstruction.
+
+  CLASSIFICATION:
+    D126 uniform coefficient majorant: AX.
+    D126 Rankin product estimate: AX using Mertens/Chebyshev.
+    D126 weighted exact-zero-mode average: AX on paper.
+    Nonzero prime-character sum and final scale comparison: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: substantial weighted zero-mode closure on paper.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
