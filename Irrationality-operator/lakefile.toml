@@ -456,6 +456,7 @@ globs = [
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_OrderByCharacter",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_FactorAllocation",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_PrimePowerAllocation",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_CX",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure",
   "NativeImports.MO428490",
 ]
