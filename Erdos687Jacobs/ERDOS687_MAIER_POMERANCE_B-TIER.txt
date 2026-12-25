@@ -5872,3 +5872,99 @@ PRELEAN ROUND 68: D134 AVERAGED D133 PRINCIPAL BOUND WITH THE ACTUAL TRUNCATED O
   Signal !!: substantial principal-character aggregate bound derived.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 69: D135 EXACT MULTIPLICATIVE-CHARACTER L2 ENERGY OF THE CRT TUPLE FACTOR
+
+  This replaces the crude count of CRT assignments in the nonprincipal
+  GRH term by the exact L2 norm of the combined tuple function.
+
+  Fix squarefree l, offset set A, and h mod l. Let B_q=A mod q be
+  the distinct residue set, ν_q=|B_q|. On U_l define
+    F_h(u)=∏_{q|l} Σ_{b∈B_q} e_q(-h u_q b),
+  where u_q is the q-coordinate of u under CRT. Fixed label phases
+  have modulus one and do not affect the L2 norm.
+
+  Expand in multiplicative characters:
+    F_h(u)=Σ_{χ mod l} c_{h,χ}χ(u).
+  Character Parseval gives
+    Σ_χ |c_{h,χ}|²
+      =(1/φ(l))Σ_{u∈U_l}|F_h(u)|²
+      =∏_{q|l} V_q(h,A),
+  with the exact local factors
+    V_q(h,A)=ν_q²                         if q|h,
+             ν_q(q-ν_q)/(q-1)             if q∤h.
+  Proof for q∤h: expand the square. The diagonal pairs contribute
+  ν_q(q-1); the ν_q(ν_q-1) off-diagonal pairs each contribute -1
+  by the nontrivial additive character sum over u∈F_q^×. Divide
+  by q-1. For q|h every local phase is 1.
+
+  Under CX_DirichletGRH, every nonprincipal character modulo l has
+    |Σ_{P<p≤2P}χ(p)|<=C√P log²(2lP),
+  with imprimitive characters treated by their primitive conductor.
+  Cauchy and the exact Parseval identity therefore give
+    |Σ_{χ≠χ0}c_{h,χ}Σ_pχ(p)|
+      <= C√(P φ(l)) log²(2lP)
+           * ∏_{q|l}sqrt(V_q(h,A)).
+  Primes p|l contribute a separate O(ω(l)∏ν_q) term.
+  This is the nonprincipal GRH error for one frequency h, with the
+  full tuple sum already combined before Cauchy. It is sharper than
+  multiplying a per-tuple GRH bound by ∏ν_q.
+
+  SUM OVER PREFIX FREQUENCIES:
+    For h=g t, g=gcd(h,l), L=l/g, (t,L)=1, the prefix coefficient
+      c_l(h,s)=l^(-1)Σ_{n<s}e_l(hn)
+    satisfies
+      Σ_{t∈U_L}|c_l(gt,s)| <= C log(2L)/g.
+    This follows from the geometric-series bound
+      |c_l(gt,s)|<=min(s/l,1/(2g*min(t,L-t)))
+    and the harmonic sum over t.
+  Since
+    ∏_q sqrt(V_q(h,A))
+      =∏_{q|g}ν_q *
+       ∏_{q|L}sqrt(ν_q(q-ν_q)/(q-1)),
+  the complete absolute h-sum is bounded by
+    C log(2l) Σ_{g|l,g<l} (1/g)
+       ∏_{q|g}ν_q *
+       ∏_{q|l/g}sqrt(ν_q(q-ν_q)/(q-1)).
+  This divisor sum factors exactly:
+    C log(2l) *
+      [ ∏_{q|l}
+        (ν_q/q + sqrt(ν_q(q-ν_q)/(q-1))) - 1/l? ]
+  The h=0 stratum is excluded; the exact subtraction is the
+  g=l term ∏ν_q/l, so the precise expression is
+    C log(2l) *
+      ( ∏_{q|l}[ν_q/q + sqrt(ν_q(q-ν_q)/(q-1))]
+        - ∏_{q|l}ν_q/q ).
+  This gives a fully local Euler factor for the nonprincipal
+  prefix-weighted GRH error before the outer l-sum.
+
+  LARGE-PRIME PROFILE:
+    For q>K, ν_q=r, so the local factor is
+      r/q + sqrt(r(q-r)/(q-1))
+        <= r/q + sqrt(r).
+    Thus the nonprincipal error grows like √r per large-prime
+    coordinate, rather than r per coordinate. This is the exact
+    L2 gain from combining all offset assignments before applying
+    GRH.
+
+  LIMITATION:
+    Multiply by the D126 coefficient majorant W_r(l) and sum over
+    l≤Z² using Rankin. The resulting local Euler factor is
+      (1+b_q(r))² *
+      (r/q + sqrt(r(q-r)/(q-1))).
+    Its mean-value exponent and the outer P-block normalization must
+    be compared with the survivor margin. No such final comparison
+    is asserted. The principal term is handled separately by D133-D134.
+
+  CLASSIFICATION:
+    D135: AX exact character-coefficient L2 identity and conditional
+      per-frequency/aggregate-h GRH bound.
+    Full l,A,p weighted sum and scale comparison: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: substantial exact L2 reduction of nonprincipal assignment sum.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
