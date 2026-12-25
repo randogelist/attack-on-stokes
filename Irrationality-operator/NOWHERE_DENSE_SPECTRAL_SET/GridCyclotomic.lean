@@ -3,7 +3,6 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Omega
 
 /-! Exact rational-polynomial criterion for the finite Fourier equations.
 No complex numerical zero tests, no conjectural number-theoretic input. -/
@@ -34,7 +33,7 @@ theorem NDS_gridExponent_cast {d : ℕ} (q : ℕ) (a l l' : GridIndex d)
   rw [Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro i _
-  have hle : l' i ≤ l i+q := by have := hl' i; omega
+  have hle : l' i ≤ l i+q := (le_of_lt (hl' i)).trans (Nat.le_add_left _ _)
   rw [Nat.cast_mul,Nat.cast_sub hle,Nat.cast_add]
 
 theorem NDS_gridRoot_pow {d : ℕ} (q : ℕ) (hq : 0 < q)
