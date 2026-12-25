@@ -3531,3 +3531,84 @@ PRECOMPILE ATTACHMENT REGISTER — ROUND 28
   Next: establish minimal module-scoped precompile for FiniteSquareSieve
   and reconcile cache identity.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 31: VARIABLE-DENSITY SELBERG GRAM AND CRT FOURIER DISCREPANCY
+
+  D94 — EXACT LOCAL KERNEL DIAGONALIZATION
+    For squarefree d,e in downward-closed support D, define
+      g_q=nu_q(A)/q, g(d)=product_{q|d}g_q,
+      h(d)=product_{q|d}g_q(1-g_q),
+      K_A(d,e)=g(lcm(d,e)).
+    In the nondegenerate case 1<=nu_q(A)<q, each local kernel
+      [[1,g_q],[g_q,g_q]]
+    factors as
+      [[1,0],[g_q,1]] diag(1,g_q(1-g_q)) [[1,g_q],[0,1]].
+    Tensoring over primes gives
+      K_A(d,e)=sum_{r|d,r|e} h(r)g(d/r)g(e/r).
+    Hence
+      Q_A(w)=sum_{r in D}h(r)
+        (sum_{d in D,r|d}w_d*g(d/r))^2.
+    Let x_r be the inner coordinate. Möbius inversion gives
+      w_d=sum_{k:dk in D}mu(k)g(k)x_(dk),
+    and w_1=1 iff sum_r mu(r)g(r)x_r=1.
+    Cauchy yields the exact optimum
+      Q_A(w)>=1/G_A,
+      G_A=sum_{r in D}mu(r)^2*g(r)^2/h(r)
+          =sum_{r in D}product_{q|r}g_q/(1-g_q).
+    Equality at x_r=mu(r)g(r)/(h(r)G_A).
+    This is the variable-multiplicity analogue of
+    AttackOnCollatz.SieveEnergy.oddSquarefree_energy_diagonal.
+    Degenerate nu_q=q means the offset intersection is empty and is
+    handled separately.
+
+  D96 — COEFFICIENT BOUND CORRECTION
+    The first proposed |w_d*|<=1 used full Boolean support and is not
+    valid for the truncated level support. Correct formula:
+      |w_d*| =
+       [sum_{k:dk in D,(k,d)=1} product_{q|k}g_q/(1-g_q)]
+       /[G_A*product_{q|d}(1-g_q)].
+    Downward closure gives only the valid general bound
+      |w_d*|<=product_{q|d}(1-g_q)^(-1).
+    If D is the full Boolean support, then w_d*=mu(d), but that is not
+    the intended truncated divisor level. Do not claim |w_d*|<=1 there.
+
+  D97 — EXACT INTERVAL ROW DISCREPANCY
+    For l and R subset [0,l) of size rho, write p=kl+s, 0<=s<l.
+      count_{a<p}(a mod l in R)-p*rho/l
+        = |R intersect [0,s)|-s*rho/l.
+    This replaces the crude error rho by an exact initial-segment
+    discrepancy. It is AX.
+
+  D98 — CRT PRODUCT-SET FOURIER FACTORIZATION
+    If R_l is the CRT product of local R_q, then
+      sum_{r in R_l}e_l(hr)
+        = product_{q|l} sum_{b in R_q} e_q(h*c_q*b),
+    with c_q the CRT inverse factor. The discrepancy D97 equals
+      (1/l)sum_{h=1}^{l-1}
+        (sum_{r in R_l}e_l(-hr))
+        (sum_{a=0}^{s-1}e_l(ha)).
+    For R_q={a_q-kp:k in A}, each local factor is a phase times
+      sum_{k in A}e_q(-h*c_q*p*k).
+    Since p is invertible mod q, these are nonzero frequencies of A.
+    Uniform arbitrary labels only alter phases. The missing saving is
+    an aggregate bound for products of these Fourier coefficients,
+    uniform in A and p. D98 is AX identity; its needed estimate is WX.
+
+  NATIVE OPERATOR DONORS
+    AttackOnCollatz.SieveEnergy:
+      oddSquarefree_energy_diagonal, sieve_dual_readout,
+      native_oddSquarefree_energy.
+    FrontierPrime.SW.SplitWeights:
+      split_gram_union, splitDiagonal, split_plan_form,
+      split_transform, split_transform_sq, split_unit, split_bound.
+    These are proof-architecture donors, not already-proved D94
+    parameter instances. D94 generalizes the local Gram factorization;
+    D97/D98 specify the new row-error receiver.
+
+  CURRENT DECISIVE GAP
+    D95: evaluate the optimal-weight absolute/structured row error.
+    D98: obtain a nontrivial uniform product-Fourier discrepancy bound.
+    D82/D90 remain the same single primitive arithmetic WX.
+    No precompile cache receipt and no native build occurred.
+    Remaining WX endpoints: 1.
