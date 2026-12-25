@@ -34,7 +34,7 @@ theorem traceUnit_isRoot (c : K) :
 
 theorem traceUnit_sq (c : K) :
     traceUnit c ^ 2 -
-      algebraMap K (Kbar) c * traceUnit c + 1 = 0 := by
+      algebraMap K (AlgebraicClosure K) c * traceUnit c + 1 = 0 := by
   simpa [Polynomial.IsRoot, tracePolynomial] using
     traceUnit_isRoot (K := K) c
 
@@ -45,19 +45,19 @@ theorem traceUnit_ne_zero (c : K) : traceUnit c ≠ 0 := by
   norm_num at hroot
 
 theorem traceUnit_trace (c : K) :
-    traceUnit c + (traceUnit c)⁻¹ = algebraMap K (Kbar) c := by
+    traceUnit c + (traceUnit c)⁻¹ = algebraMap K (AlgebraicClosure K) c := by
   have ht := traceUnit_ne_zero (K := K) c
   have hroot := traceUnit_sq (K := K) c
   have hmul :
       traceUnit c ^ 2 + 1 =
-        algebraMap K (Kbar) c * traceUnit c := by
+        algebraMap K (AlgebraicClosure K) c * traceUnit c := by
     linear_combination hroot
   calc
     traceUnit c + (traceUnit c)⁻¹ =
         (traceUnit c ^ 2 + 1) / traceUnit c := by
           field_simp [ht]
           ring
-    _ = algebraMap K (Kbar) c :=
+    _ = algebraMap K (AlgebraicClosure K) c :=
       (div_eq_iff ht).2 hmul
 
 /-- Nondegeneracy: the two reciprocal roots are distinct when c²≠4. -/
@@ -72,17 +72,17 @@ theorem traceUnit_ne_inv (c : K)
       _ = traceUnit c * (traceUnit c)⁻¹ := congrArg (fun z => traceUnit c * z) h
       _ = 1 := mul_inv_cancel₀ ht
   have htrace := traceUnit_trace (K := K) c
-  have hc : algebraMap K (Kbar) c = 2 * traceUnit c := by
+  have hc : algebraMap K (AlgebraicClosure K) c = 2 * traceUnit c := by
     calc
-      algebraMap K (Kbar) c = traceUnit c + (traceUnit c)⁻¹ := htrace.symm
+      algebraMap K (AlgebraicClosure K) c = traceUnit c + (traceUnit c)⁻¹ := htrace.symm
       _ = 2 * traceUnit c := by rw [h]; ring
   apply hD
-  have hinj := (algebraMap K (Kbar)).injective
+  have hinj := (algebraMap K (AlgebraicClosure K)).injective
   apply hinj
   calc
-    algebraMap K (Kbar) (c^2) =
-        (algebraMap K (Kbar) c)^2 := by simp
+    algebraMap K (AlgebraicClosure K) (c^2) =
+        (algebraMap K (AlgebraicClosure K) c)^2 := by simp
     _ = (2 * traceUnit c)^2 := by rw [hc]
-    _ = algebraMap K (Kbar) 4 := by rw [ht2]; norm_num
+    _ = algebraMap K (AlgebraicClosure K) 4 := by rw [ht2]; norm_num
 
 end OMA.MO428490_Prelean_QuadraticUnit
