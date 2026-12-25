@@ -2628,3 +2628,59 @@ Previous exact total 1813; this batch +12 Lean lines,
 all in NativeImports/MO428490.lean. Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+
+76. LUCAS-LEHMER QUADRATIC-UNIT TRANSFER DONORS — PRECOMPILE #27
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+New native declarations attached:
+  LucasLehmer.X.closed_form
+  LucasLehmer.X.card_units_lt
+  LucasLehmer.mersenne_coe_X
+  LucasLehmer.ω_pow_formula
+  LucasLehmer.ω_pow_eq_neg_one
+  LucasLehmer.ω_pow_eq_one
+  LucasLehmer.two_lt_q
+  LucasLehmer.sZMod_eq_s
+  LucasLehmer.residue_eq_zero_iff_sMod_eq_zero
+  LucasLehmer.lucasLehmerResidue
+  LucasLehmer.order_ω
+  LucasLehmer.order_ineq
+
+These are the actual internal bridge declarations used by Mathlib's
+Lucas-Lehmer proof: closed form in its quadratic algebra, identification
+of the least prime factor quotient, conversion of the recurrence
+residue to divisibility, and exact order/cardinality bounds.
+
+The target-specific opportunity is now precise: construct an isomorphism
+or recurrence-compatible map from the MO-428490 trace unit to the
+LucasLehmer.X quadratic unit, then transport the order and minimum-factor
+argument. The two units have different defining quadratic relations
+and recurrences, so no direct identification is assumed. This remains
+a donor inventory, not a proof adapter or WX closure.
+
+Immutable request #27:
+  requests/mo428490-native-precompile-e04-20261225-27.json
+  publication commit c9dfe2edb110985f022b4f8d3bd40dfbfd01af4f
+  request read-back SHA aed5b2b54c9f03998aec8615262ba5b21d1be752
+  source commit 42ce6f4fb6caab81d626ddba749c61b341da3618
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across the fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 320.
+  total 1840 Lean lines.
+Baseline 526; net +1314 Lean lines.
+Previous exact total 1825; this batch +15 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
