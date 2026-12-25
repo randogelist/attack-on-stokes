@@ -123,3 +123,50 @@ low-degree relation or unreliable numerical integer-relation output.
 Next: exploit uniform integer-coefficient residual bounds from a geometric
 recurrence or a genuinely fixed-degree elimination identity for the infinite
 critical observable. Neither such a recurrence nor A_d has been proved.
+
+
+ADDITIONAL PAPER-LEVEL ARITHMETIC LEAF — 25 Dec 2026
+PC31_RECIPROCAL_EISENSTEIN_DIAGONAL (not Lean verified).
+
+Let R=n+1, W_R be the integer Bernoulli polynomial for the origin-to-
+radius-R boundary event, with m_R=O(R^3) unoriented lattice bonds
+(or their fixed finite encoding), and D_R=deg W_R. Then W_R(0)=0,
+W_R(1)=1 and X^R divides W_R since reaching the radius-R boundary
+requires at least R open bonds. Hence D_R>=R. The coefficient l1
+norm is <=3^m_R: each summand for A contributes at most 2^(m_R-|A|),
+and the sum over all subsets is 3^m_R. Thus the nonzero leading
+coefficient a_R has O(R^3) distinct prime divisors.
+
+For prime ell not dividing a_R, the reciprocal polynomial
+   Y^D_R (ell W_R(1/Y)-1)
+has leading coefficient -1, all remaining coefficients divisible by
+ell, and constant ell*a_R not divisible by ell^2. By Eisenstein it
+is irreducible over Q; its nonzero reciprocal root has the same
+field degree. Therefore the unique p_R,ell in (0,1) solving
+   W_R(p_R,ell)=1/ell
+has [Q(p_R,ell):Q]=D_R. This refines, not replaces, the existing
+level j=ell-2.
+
+For any 0<s<pc(3,1)<t<1, subcritical sharpness gives
+   W_R(s) <= C exp(-cR),
+while W_R(t) >= theta(t)>0. PNT gives exponentially many primes in
+[exp(cR/2),2 exp(cR/2)] for large R, exceeding the O(R^3) excluded
+ones. Choose an allowed ell in the interval. Then
+   W_R(s) < 1/ell < W_R(t),
+hence s < p_R,ell < t. Exhaust neighborhoods and choose increasing
+R to obtain a diagonal p_R,ell -> pc(3,1) of algebraic roots with
+their exact degrees D_R -> infinity. This is a literature-dependent
+paper proof, not a Lean theorem and not a bound on the degree of the
+limit. Even 2^(-1/n) -> 1 has diverging degrees along n.
+
+Literature sharpness: Duminil-Copin and Tassion,
+https://ems.press/journals/lem/articles/14583 .
+Additional Lean inputs needed: actual bond boundary event and minimum
+open-bond count, integer coefficient norm bound, reverse/Eisenstein,
+qualitative prime supply and subcritical exponential tail. Do not
+replace the independent arithmetic residual with this diagonal.
+
+CI isolation: PC31 residual and Newton face modules already PASS.
+PrimeLevelObstruction R1 proof edits are prepared at f6035215b3a88b846197e7a970d00e8747e5f695.
+The general curve receiver no longer imports that independent leaf
+(958fe0154f1c986ca6874d9e907e5dac188183e4). Both await new native checks.
