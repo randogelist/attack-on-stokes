@@ -515,3 +515,39 @@ remove rational points; then the lower receiver is assembled. Upper
 unbounded witness -> dyadic shell and geometric arithmetic bound, and
 intrinsic/t=2 construction still remain. No separate unproved mathematical
 analytic premise is introduced in the intended capstone.
+
+ROUND 13 — GOOD-TAIL RESTRICTION / TERNARY GRID / FROSTMAN PRELEAN
+Combined registration commit 846f3588ab007038a4f770a79041429bd01544ea.
+Lean source LOC delta +502 (GoodTailPrelean 146, GridPrelean 172,
+FrostmanPrelean 184). No CI, no !! or ! signal this round.
+
+GoodTailPrelean:
+ BD_actual_bad_bound — actual seed bad-cylinder measure bounded by prefix
+ collision majorant.
+ BD_goodTail_union, BD_exists_goodTail_positive — Borel-Cantelli yields a
+ positive-mass subset on which all sufficiently fine cylinder masses are small.
+ BD_restricted_cylinder_bound — good-tail restriction excludes a bad
+ cylinder entirely and retains the power bound for the others.
+
+GridPrelean:
+ BD_zeroExtended_value, BD_ternaryNumerator_injective — exact Mathlib
+ ternary digit uniqueness induces finite integer numerator injection.
+ BD_meetingWords_card — at most (y-x)3^n+2 words whose cylinders meet the
+ interval, using actual FRONTDOOR nat_finset_card_le_real_span.
+ BD_real_mem_codeCylinder, BD_restricted_real_interval_grid —
+ pushed-forward restricted real law obeys the actual ternary grid estimate.
+
+FrostmanPrelean:
+ BD_threshold_radius, BD_radius_tends_zero, BD_threshold_tends_zero —
+ exact scale identities/limits.
+ BD_restricted_real_singleton_zero — atomlessness of the restricted real law.
+ BD_restricted_interval_power — adjacent ternary scales give interval mass
+ bound 9*length^s for 0<s<=1.
+ BD_restricted_frostman — arbitrary small-set bound 18*ediam^s.
+ BD_hausdorff_positive_from_mass — positive mass of a set implies positive
+ s-Hausdorff measure by the native Measure.le_hausdorffMeasure comparison.
+All new receivers are source-only. Their full composition needs schedule
+construction under arithmetic WX-B3, measurability/support of the actual
+approximation set and removal of countable rational points. Upper shell
+arithmetic and intrinsic/t=2 branches are still to assemble. No new
+unproved analytical hypothesis added to the intended capstone.
