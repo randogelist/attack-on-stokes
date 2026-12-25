@@ -11750,3 +11750,25 @@ The current viable proof options are:
 
 No route is closed by D434-D436. Active primitive WX remains
 the uniform PAP-687 occupancy inequality.
+
+
+## 381. FROZEN_ERDOS_MIN — named B-Tier attachment
+
+Canonical alias file:
+  Erdos687Jacobs/FROZEN_ERDOS_MIN_B-TIER.txt
+
+Identity: FROZEN_ERDOS_MIN ≡ frozen PAP-687 strict occupancy inequality. No quantifier, interval, residue-assignment, cutoff, strictness, or growth-bound change is introduced.
+
+Project identities indexed in the alias file:
+  D140/D393: coupled p-fiber and global CRT translations;
+  D141/D145: maximal discrepancy and high-moment receivers;
+  D10/D11/D14/D16: finite removal, CRT row, and multiplicative survival recurrence;
+  D17/D19/D20/D22-D25/D34-D42: Fourier, shift, and singular-series identities/providers;
+  D43-D46/D49-D62: truncated CRT, pair-moment, and sifted-sequence provider audits;
+  D406-D412: original-coordinate incidence geometry;
+  D413-D425: global CRT mean, covariance, divisor expansion, triangular-kernel sign, and Fourier window;
+  D426-D436: conditional product-space, fiber-sieve, and pair-energy audits.
+
+Corrections preserved: D363 all-block pointwise claim withdrawn; D390 p/log p target withdrawn; D402-D405 translated-coordinate factor classification withdrawn; D428 diagonal variance coefficient corrected. The alias file records scope limits and excludes invalid inferences.
+
+Evidence: AX identities and conditional receivers only as individually classified in the alias file. One active primitive WX: the FROZEN_ERDOS_MIN/PAP-687 inequality. No new BX, Lean declaration, or native verification is claimed.
