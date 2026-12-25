@@ -1349,3 +1349,35 @@ uniform coupled short-interval inequality.
 D140 is AX exact reindexing plus scale compatibility. The coupled
 short-interval sieve estimate is still PAP-687/WX.
 No Lean source delta; no precompile request.
+
+
+## 50. D141: PAP as maximal residue discrepancy on the initial sifted set
+
+For S=S_{x,a}, N=|S|, define
+  M_p(b)=#{n∈S:n≡b mod p},
+  D_p=max_b|M_p(b)-N/p|,
+  H=Σ_{z<p≤x}1/p.
+Then
+  Σ_{z<p≤x}M_p(a(p))≤HN+Σ_pD_p.
+So PAP follows from Σ_pD_p<(1-H)N.
+
+With F(α)=Σ_{n∈S}e(αn), exact orthogonality and Cauchy give
+  D_p≤p^(−1/2)(Σ_{1≤h<p}|F(h/p)|²)^(1/2),
+and hence
+  Σ_pD_p≤√H(Σ_pΣ_{h=1}^{p−1}|F(h/p)|²)^(1/2).
+The fractions h/p are distinct and x^(−2)-separated. The generic
+additive large sieve gives
+  Σ_pΣ_h|F(h/p)|²≤(B+x²)N.
+Thus the sufficient criterion is
+  H(B+x²)<(1-H)²N.
+
+At z=x^θ, H→log(1/θ). The main-term margin is positive for
+θ>e^(−1), consistent with D141's D140 scale window. But for
+B≈x log²x and N≈x log x, the generic large-sieve error is
+≈x√N, too large by about √(x/log x). It does not prove PAP.
+
+The missing improvement must exploit that S is itself sifted by
+adversarial small-prime residue classes. A sifted-set large sieve
+uniform in those labels is the exact remaining WX. D141 adds no
+new endpoint.
+Lean source delta: +0. No precompile request.
