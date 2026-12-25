@@ -63,9 +63,11 @@ theorem BD_partB_near_critical (ε : ℝ) (A : HeLiaoNearCritical ε)
     (t : ℝ) (ht : 2 < t) (hnear : t < 2+ε) :
     predictedDim t ≤ dimH (approximationSet t) := by
   unfold predictedDim
-  apply max_le
-  · exact BD_intrinsic_dim_lower t (by linarith)
-  · exact (A t ht hnear).trans (BD_raw_dim_le_reduced t (by linarith))
+  by_cases h : δ/t ≤ δ+2/t-1
+  · rw [max_eq_right h]
+    exact (A t ht hnear).trans (BD_raw_dim_le_reduced t (by linarith))
+  · rw [max_eq_left (le_of_not_ge h)]
+    exact BD_intrinsic_dim_lower t (by linarith)
 
 /-- The original arithmetic obligation, now only on the remaining
 closed/open middle interval. No bound is postulated outside it. -/
