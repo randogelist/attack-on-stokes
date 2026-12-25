@@ -142,7 +142,7 @@ theorem BD_uniform_grid_hausdorff_positive (ν : Measure ℝ) (s : ℝ)
         norm_num
   have hp : 0 < μ A := by
     rw [show μ A = ENNReal.ofReal ((18:ℝ)⁻¹)*ν A by simp [μ,Measure.smul_apply,smul_eq_mul]]
-    exact mul_pos (ENNReal.ofReal_pos.mpr (by norm_num)) hMass
+    exact ENNReal.mul_pos (ne_of_gt (ENNReal.ofReal_pos.mpr (by norm_num))) (ne_of_gt hMass)
   exact hp.trans_le (Measure.le_iff'.1 hcmp A)
 
 #print axioms BD_uniform_grid_singleton_zero
