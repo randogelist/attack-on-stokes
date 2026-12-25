@@ -39,7 +39,9 @@ theorem NDS_JP_orthogonal_of_Q {d : ℕ} (μ : Measure (X d)) (Λ : Set (X d))
   have hvi : v i = 1 := by
     simp [v,i,NDS_literatureFourier_zero μ hμ]
   have hbound := hsum.sum_le_tsum {i,j} (fun x _ => sq_nonneg (‖literatureFourier μ (a-x.1)‖))
-  rw [hv,Finset.sum_pair hij,hvi] at hbound
+  rw [hv,Finset.sum_pair hij] at hbound
+  change v i + v j ≤ 1 at hbound
+  rw [hvi] at hbound
   have hzero : v j = 0 := by
     have hnon : 0 ≤ v j := sq_nonneg _
     linarith
