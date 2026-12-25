@@ -4244,3 +4244,36 @@ PRELEAN ROUND 46: D111 PRODUCT-OF-SUMS OPERATOR
     D111Attempt remains 63 lines with one sorry.
     Prior Leaner-02 request targets the same 63-line source snapshot.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 47: D111 FINITE ASSIGNMENT HELPERS ADDED
+
+  SOURCE HELPERS:
+    d111_signed_product_expand:
+      expands product of finite signed local sums by pinned
+      Finset.prod_univ_sum, with assignment space Fintype.piFinset.
+    d111_mem_signed_assignments_iff:
+      assignment membership iff image subset A, using
+      Fintype.mem_piFinset.
+    d111_count_extensions:
+      already proves the binomial number of r-subsets extending a
+      fixed image using card_filter_powersetCard_subset.
+
+  NAMESPACE CORRECTION:
+    piFinset belongs to namespace Fintype, not Finset.
+    D111 source was corrected to Fintype.piFinset.
+
+  CURRENT D111 SOURCE:
+    98 lines, one sorry in the main identity.
+    Remaining:
+      (i) bridge original product of squared local sums to Bool product;
+      (ii) exchange finite sums and group assignments by image;
+      (iii) apply extension-count helper.
+    No kernel check or compilation claimed.
+
+  DELTA:
+    Previous source 63 lines; current 98 lines; +35 Lean lines.
+    No package-root delta.
+    Prior Leaner-02 request binds the older 63-line snapshot.
+    No new request submitted.
+    Remaining WX endpoints: 1.
