@@ -47,7 +47,7 @@ theorem firstOrderWeakProduct_integrability_of_InWkpLoc
     (hcoeffB : MemLp (fun x => χ x * partialDeriv i φ x) ∞
       ((volume : Measure (EucS04h d)).restrict K))
     (hcoeffC : MemLp (fun x => χ x * φ x) ∞
-      ((volume : Measure (EucS04h h d)).restrict K))
+      ((volume : Measure (EucS04h d)).restrict K))
     (hsuppA : Function.support
       (fun x => u x * (partialDeriv i χ x * φ x)) ⊆ K)
     (hsuppB : Function.support
@@ -61,11 +61,10 @@ theorem firstOrderWeakProduct_integrability_of_InWkpLoc
     Integrable (fun x => D (Pi.single i 1) x * (χ x * φ x))
         (volume : Measure (EucS04h d)) := by
   have hU : MemLp u p ((volume : Measure (EucS04h d)).restrict K) := by
-    have h0 := hSob.2 0 (by simp) K hKcompact hKinside
-    simpa [hSob.1] using h0
+    exact (hSob.2 0 (by simp) |>.2 K hKcompact hKinside).trans (by rw [hSob.1])
   have hG : MemLp (D (Pi.single i 1)) p
       ((volume : Measure (EucS04h d)).restrict K) := by
-    exact (hSob.2 (Pi.single i 1) (by simp [hk]) K hKcompact hKinside).2
+    exact (hSob.2 (Pi.single i 1) (by simp [hk])).2 K hKcompact hKinside
   have hAon : IntegrableOn
       (fun x => u x * (partialDeriv i χ x * φ x)) K
       (volume : Measure (EucS04h d)) := by
