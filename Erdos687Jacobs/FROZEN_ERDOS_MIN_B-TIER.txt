@@ -645,3 +645,54 @@ Source commit:
   readback package root blob: ced326017b966e2f33de10b6db11924f2d3b2805
 
 Remaining WX endpoints: 1
+
+
+## 17. Pre-Lean VI — real-part occupancy pairing and strict receiver
+
+New source module:
+  Erdos687Jacobs/Spine/FrozenErdosMinRealPairing.lean
+Module:
+  Erdos687Jacobs.Spine.FrozenErdosMinRealPairing
+
+Prepared finite identities:
+  frozenErdosMinRealPrimeDeviation
+  frozenErdosMin_real_selectedDiscrepancy
+  frozenErdosMin_real_totalSelectedDiscrepancy
+  frozenErdosMin_realDeviation_eq_adjoint_realPart
+  frozenErdosMin_realDeviation_abs_le_adjoint_norm
+
+Prepared strict receiver:
+  frozenErdosMin_realDeviation_lt_margin_of_adjointProvider
+
+With selector coefficients fixed to 1, the real part of the sparse
+adjoint pairing is exactly the sum of the real selected-prime deviations.
+The real-part norm inequality and the generic finite Cauchy theorem then
+show that the strict adjoint-energy provider
+  sqrt(E(T*1)) < (1−H) sqrt(N)
+with N=card(S)>0 implies
+  |Σ_p δ_p| < (1−H)N.
+This preserves strictness and avoids confusing a complex Gram energy
+with the real occupancy discrepancy.
+
+Scope: this is the generic finite incidence model. The arithmetic
+specialization must instantiate `hit` as membership in the selected
+residue class and `density p=1/p`, and identify its finite indicator
+sum with the previously defined PAP cardinality-based δ_p. That
+specialization remains to be attached. The strict adjoint-energy
+estimate remains an explicit analytic provider; no Gram identity
+proves it by itself.
+
+The package root imports this module. Source readback: 100+ lines,
+no `sorry` in the module; package-root import confirmed. Static only;
+no Lean execution, no worker request, no compilation evidence.
+This module postdates the previous Leaner-03 request.
+
+Source commits:
+  real pairing module initial: 0af7a2eeceda746f057703f70ef782e087983a16
+  simp proof cleanup: e8eed83e1c89f85a18627736abb1b57347ed7214
+  root import: 3321b25606ba50ade39dcb7e0368b4c7675f5f88
+  strict receiver initial: 972de72ef098e8763b586674ec9c76a5f1e559fd
+  redundant premise removal: 2bbb814ee0c37b0a806088f1c6546e85e54497d4
+  readback module blob: f4ff5b80d5008fdda2a9dfa337d85c5ea62d5232
+
+Remaining WX endpoints: 1
