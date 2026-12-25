@@ -1976,3 +1976,46 @@ Signal `!!` withheld: Batch F is an operator precompile, not a serious
 D12/D95/D100 mathematical closure attempt.
 
 Lean source delta this pass: +0 lines.
+
+
+## 44. First-removal PASS, D90 syntax repair, and serious resubmission
+
+Batch F — first-removal ledger:
+- Corrected request: erdos687-first-removal-ledger-fix-e01-20261225-04.
+- Run 51716661279; worker Leaner-01.
+- Native build job FINISHED, exit 0.
+- The generic nested-survivor conservation identity is now compiled.
+- The run's subsequent cache-inventory job was still in progress at
+  the latest observation; this does not change the compiler PASS.
+
+Batch H — generic Gram:
+- Reassigned request: erdos687-gram-diagonal-precompile-e02-20261225-02.
+- Run 51716877769; worker Leaner-02.
+- Scheduler validation PASS; native build job IN_PROGRESS at latest
+  observation. No compiler result yet.
+- The prior E-04 attempt failed during source checkout before compilation;
+  the E-02 retry has passed source validation.
+
+D90 serious attempt source correction:
+- Prior serious request 05 failed compilation due malformed dependent
+  function field syntax in D90InitialSurvivorData:
+  `(a : ℕ → ℕ), Finset ℕ` was not a function arrow.
+- Corrected the fields to explicit arrows and explicit argument types:
+  survivors : ∀ x, 2 ≤ x → (ℕ → ℕ) → Finset ℕ,
+  with the range and small-prime avoidance fields typed explicitly.
+- The D90 source remains 114 lines with exactly one `sorry`, at
+  d95_d100_large_prime_budget. The finite union-bound receiver and
+  D90-to-D12 transfer are fully written.
+- Corrected source commit: 4a335bd5a4b1869bc1aea0304f1fd4e6dfc8db05.
+- Fresh serious request: erdos687-d90-serious-attempt-e01-20261225-06.
+- Package Erdos687Jacobs; target +Erdos687Jacobs:leanArts; worker E-01.
+- Scheduler publication: 5f92f9315955152836b150ce15a6e6f7eeceb5ad.
+- Run 51717031105; request validation job QUEUED at latest observation.
+  This is a serious attempt submission, but it is NOT yet observed RUNNING.
+
+Signal: `!` — Batch F native precompile PASS; Batch H precompile
+running; D90 serious attempt corrected and queued.
+Signal `!!` withheld until the exact D90 request is observed RUNNING.
+
+Lean source delta this pass: +0 lines (D90 field syntax corrected
+without changing line count; no new Lean declarations).
