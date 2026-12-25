@@ -1798,3 +1798,42 @@ Since the preceding 1268-line snapshot, +2 Lean lines in the corrected
 Legendre proof source; native donor delta 0.
 
 Remaining WX endpoints: 4
+
+
+53. QUADRATIC-FORMULA / VIETA PRE-LEAN BRIDGE
+Created:
+  MO428490_Prelean_QuadraticFormula.lean
+Candidate declarations:
+  reciprocal_quadratic_aroots_of_discriminant
+  reciprocal_quadratic_root_product
+
+For fields K⊂L with 2≠0 and s²=c²−4, the candidate applies
+Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero to identify the
+roots of X²−cX+1 in L as:
+  (c+s)/2 and (c−s)/2,
+after mapping c,s into L. The sum is c and the product is 1, so the
+two roots are reciprocal. This is the exact split-branch root-pair
+construction needed to connect the Legendre square case to the
+quadratic trace polynomial.
+
+The candidate uses only the native Vieta theorem already attached by
+precompile #15. No new donor request was necessary. The source remains
+uncompiled and unaudited; this is not an E22 closure or a running
+serious proof attempt.
+
+Current tracked Lean source line count (nine files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  NativeImports 200
+  total 1340
+Baseline 526 lines; net +814 Lean lines.
+Since the preceding 1270-line snapshot, +70 Lean lines, all in the
+quadratic-formula proof-source bridge; native donor delta 0.
+
+Remaining WX endpoints: 4
