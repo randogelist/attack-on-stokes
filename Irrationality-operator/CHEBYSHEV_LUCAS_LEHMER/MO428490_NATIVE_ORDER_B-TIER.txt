@@ -789,3 +789,20 @@ subtask is to identify the branch by the quadratic character of D=c²−4,
 and E22 must specialize #K=q and prove the exact q−χ form.
 The proof source is static and uncompiled; no worker result or axiom
 audit is available.
+
+
+24. CORRECTION — TRACE-DIFFERENCE INDUCTION COMBINATION
+Static recurrence inspection found that the first pre-Lean draft used
+  X * ih₁ - ih₂
+where the recurrence requires
+  X * ih₂ - ih₁,
+because ih₁ is the n-index identity and ih₂ is the (n+1)-index identity
+under Nat.twoStepInduction. The source was corrected:
+  MO428490_Prelean_Layer1.lean
+  commit 12bd988487b492de8f5e60fa0896a48358267ff6
+The corrected linear combination matches:
+  D_(n+2) = X*D_(n+1)-D_n
+and
+  S_(n+1) = X*S_n-S_(n-1).
+This is a static mathematical correction, not a Lean diagnostic; native
+verification is still pending.
