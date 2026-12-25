@@ -207,13 +207,9 @@ noncomputable def selectedFiberEquiv (j : ℕ) (w : Word (S.depth j))
     have hh : (⟨⟨v, (chosenHit S j w i.val).1.2⟩, hm⟩ :
         ↥(hits S j w)) = chosenHit S j w i.val := by
       apply Subtype.ext
-      cases h : (chosenHit S j w i.val).1 with
-      | mk a qp =>
-        simp only [h] at he ⊢
-        subst a
-        rfl
-    rw [hh]
-    exact Equiv.apply_symm_apply _ _
+      exact Sigma.ext he.symm (HEq.rfl)
+    exact (congrArg (hitEquiv (stepLE S j) (S.shell j) S.c w) hh).trans
+      (Equiv.apply_symm_apply _ _)
   right_inv := by
     intro qp
     apply Subtype.ext
