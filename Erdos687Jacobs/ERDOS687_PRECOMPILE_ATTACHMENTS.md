@@ -1499,3 +1499,43 @@ d111_cross_prime_moment_expand. No compilation or proof closure claimed.
 
 Lean source delta for this resubmission: +0 lines; it submits the
 already-recorded 63-line source snapshot.
+
+
+## 54. D111 — exact pinned Mathlib expansion API identified
+
+Pinned Mathlib revision:
+  db584cd6d46c92f209a44c0f1c829460d327499d
+
+Source:
+  Mathlib/Algebra/BigOperators/Ring/Finset.lean
+
+Exact declaration:
+  Finset.prod_univ_sum
+
+Its statement expands a product of finite sums over a dependent family into a sum over Finset.piFinset:
+  ∏ i, ∑ j ∈ t i, f i j
+    = ∑ x ∈ piFinset t, ∏ i, f i (x i).
+
+This is the exact distributivity operator needed for D111. Apply it with
+the index type Q×Bool and the common finite set A of attached offsets.
+The Boolean coordinate chooses z(q,k) or star(z(q,k)); Fintype.prod_sum_type
+then recombines the two Boolean fibers into each local squared Fourier sum.
+
+The remaining finite reindexing has a precise route:
+1. Replace each product of local sums by Finset.prod_univ_sum.
+2. Interpret membership in piFinset (fun _ => A) as range(f) subset A.
+3. Exchange the finite sums over A and f.
+4. Group each assignment by d111SignedImage J f.
+5. Count A containing that image using the already proved
+   d111_count_extensions, i.e. card_filter_powersetCard_subset.
+
+Thus D111's remaining proof is not an analytic problem and does not
+require partition-lattice Möbius inversion in Lean. The assignment/image
+counting approach is shorter and uses pinned native Mathlib APIs.
+
+Caution: the exact prod_univ_sum source was inspected at the pinned
+Mathlib revision; the dependent piFinset membership/reindexing steps
+still need explicit Lean proofs. Do not remove the remaining sorry until
+those steps are kernel-checked by the authorized worker.
+
+No Lean source lines changed in this pre-Lean pass. No request submitted.
