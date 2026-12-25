@@ -414,3 +414,26 @@ globs = [
   "PAdmissionOZIConditional.AdmissionCheck",
   "PAdmissionOZIConditional.Spine.+",
 ]
+
+
+# MO-428490 prelean work-check. This compiles the prepared proof layers
+# and native donor surface as one opt-in target; it is not the final theorem.
+[[lean_lib]]
+name = "MO428490Prelean"
+roots = []
+globs = [
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Layer1",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Arithmetic",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_QuadraticUnit",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Pell",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Fibonacci",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Legendre",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_QuadraticFormula",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_FrobeniusSplit",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_FrobeniusNonsplit",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_OrderByCharacter",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_FactorAllocation",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_PrimePowerAllocation",
+  "NativeImports.MO428490",
+]
