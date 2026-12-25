@@ -2395,3 +2395,63 @@ Since the preceding 1726-line snapshot, +57 lines, all in the
 prime-power allocation proof-source candidate. Native donor delta 0.
 
 Remaining WX endpoints: 4
+
+
+69. PRIME-POWER ALLOCATION PROOF SUPPORT AND NATIVE DONORS — PRECOMPILE #22
+Corrected the index subtraction proof in
+  MO428490_Prelean_FactorAllocation.lean
+to pass the required B_le_A witness explicitly to Nat.dvd_sub.
+
+Expanded NativeImports/MO428490.lean with:
+  Nat.dvd_sub
+  Nat.dvd_pow_self
+  Nat.eq_one_of_dvd_coprimes
+  Nat.Prime.ne_one
+  Nat.mul_dvd_of_dvd_div
+  Nat.Prime.dvd_mul
+
+These are the exact support lemmas used by the source candidate
+prime_pow_dvd_mul_of_coprime: induction on e; use the native
+one-step escalation theorem; if the next p-factor is assigned to
+the opposite factor, derive p|x and p|y, contradict Coprime(x,y)
+and p≠1.
+
+Immutable request #22:
+  mo428490-native-precompile-e04-20261225-22
+  Test request file requests/mo428490-native-precompile-e04-20261225-22.json
+  request read-back SHA 5d651d37af088856a38666eca4fa566db8330cc7
+  request content:
+  {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "92d343f174211240a1c9b3cb98561b0b98b67814",
+    "package": "Irrationality-operator",
+    "target": "+NativeImports.MO428490:leanArts",
+    "worker": "leaner-e-04"
+  }
+
+Request is published and read back. Worker lifecycle, native exit and
+cache receipt remain UNKNOWN. PRECOMPILE_ONLY; no serious proof attempt
+is running.
+
+Current exact tracked Lean source line count (14 files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell 157
+  Fibonacci 64
+  Legendre 42
+  QuadraticFormula 70
+  FrobeniusSplit 134
+  FrobeniusNonsplit 87
+  OrderByCharacter 41
+  FactorAllocation 61
+  PrimePowerAllocation 57
+  NativeImports 271
+  total 1791
+Baseline 526 lines; net +1265 Lean lines.
+Previous verified snapshot: 1783 lines. Current batch delta +8
+Lean lines, comprising 6 prime-power support #checks, the corrected
+index-subtraction proof, and the 57-line prime-power allocation source.
+
+Remaining WX endpoints: 4
