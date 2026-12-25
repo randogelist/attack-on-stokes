@@ -2524,3 +2524,76 @@ CONDITIONAL FORMAL CLOSURE PREPARED — D12 FINITE CERTIFICATE
     No on-paper derivation of D12's survivor certificate is complete.
     A-Tierability is not ready.
     Remaining WX endpoints: 1.
+
+
+LEAN SPINE BUILD — D16 SOURCE AND D12 CONDITIONAL CLOSURE
+
+  New module:
+    Erdos687Jacobs/Erdos687Jacobs/Spine/OccupancyRecurrence.lean
+  Declarations:
+    occupancyFactor
+    occupancyError
+    occupancyRun
+    occupancyRun_eq
+    occupancyRun_nonneg_of_budget
+  Mathematical content:
+    exact identity
+      occupancyRun(s, stages)
+        = s * product_i(1-alpha_i)
+          - sum_i e_i * product_{j>i}(1-alpha_j).
+    The final nonnegative-mass criterion follows directly from the
+    weighted error budget. This is a source-level formal proof of D16;
+    native compilation has not been run/observed.
+
+  New conditional module:
+    Erdos687Jacobs/Erdos687Jacobs/Spine/ConditionalClosure.lean
+  Explicit CX structure:
+    Spine.D12Input
+      bound : Nat -> Nat
+      survivors : UniformSurvivorCertificate bound
+      growthExponent : Real
+      growthExponent_nonneg : 0 <= growthExponent
+      growth : bound =O x*log(x)^2*log(log x)^growthExponent
+  Finite certificate:
+    for every x>=2 and every assignment a of forbidden residues at all
+    primes p<=x, there exists 1<=i<=bound(x) avoiding every assigned
+    residue.
+  Proved source-level bridge:
+    D12Input -> notCovered_of_survivor -> Y_le_D12_bound
+      -> conditional_parent_of_D12
+      -> conditional_maier_pomerance_of_D12.
+  Package-root public theorem:
+    Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE
+  Root aggregator now imports OccupancyRecurrence and ConditionalClosure.
+
+  IMPORTANT EVIDENCE BOUNDARY:
+    The D12Input is an explicit theorem parameter, not an axiom.
+    This is the finite-witness endpoint of D12. It does not prove the
+    stagewise occupancy estimate or derive the finite survivor
+    certificate from the weighted e_p budget. That is still the open
+    arithmetic obligation. Do not describe the wrapper as solving D12.
+    The previous Leaner-01 PASS 51697427400 verifies only the old
+    parent-to-target reduction, not these new source modules.
+    No local Lean/Lake/kernel execution was performed.
+    No native compile request/result for the new commit has been
+    submitted/observed. Compilation evidence is UNKNOWN.
+
+  Canonical spine updated:
+    Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md
+  README updated:
+    Erdos687Jacobs/README.md
+  Recent source commits:
+    D16 module creation: a89d8799a233a15975ff60218bee5ce218c0ce2f
+    root aggregator import: bece6f3128b8572f6c8956ce76693f8cde004bbb
+    conditional closure source correction: 08db8561889e467dd60bd8549885bdb4ec6d18eb
+    canonical spine update: 104af618b96ae70861e4705378d915d7141a39ff
+    B-Tier register current update follows.
+
+  ACTIVE MATHEMATICAL STATUS:
+    D12 remains the single primitive WX endpoint.
+    D16 is now source-formalized, pending native compilation.
+    D12 finite-witness conditional wrapper is source-prepared, pending
+    native compilation.
+    The local occupancy-to-finite-certificate derivation remains open.
+    A-Tierability is not ready.
+    Remaining WX endpoints: 1.
