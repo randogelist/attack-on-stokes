@@ -81,10 +81,6 @@ theorem NDS_axis_digit_zero {k : ℕ} [NeZero k]
     rw [← Complex.exp_sum]
     congr 1
     rw [Complex.ofReal_sum,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    push_cast
-    ring
   change (∑ b : SwitchDigit 11 k, exponentialCharacter ξ (fun i => (b i).val)) = 0
   simp_rw [hfac]
   rw [← Fintype.prod_sum]
@@ -97,14 +93,14 @@ theorem NDS_axis_digit_zero {k : ℕ} [NeZero k]
   apply Finset.prod_eq_zero (Finset.mem_univ (0 : Fin 11))
   have he (b : Fin k) :
       f 0 b = Complex.exp (2*Real.pi*Complex.I *
-        ((((u 0).val : ℝ)-(v 0).val)/k)*(b.val : ℝ)) := by
+        (((((u 0).val : ℝ)-(v 0).val)/k)*(b.val : ℝ) : ℝ)) := by
     unfold f
     rw [hξ]
     congr 1
     push_cast
     ring
   simp_rw [he]
-  simpa only [Complex.ofReal_mul] using NDS_switch_digitSum_zero k (u 0) (v 0) huv
+  exact NDS_switch_digitSum_zero k (u 0) (v 0) huv
 
 /-- This is not a fixed common-spectrum lift: chooseL can change
 with the first high digit, while chooseA can vary over ALL digits.
