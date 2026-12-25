@@ -11120,3 +11120,112 @@ The exact diagnostic branch is now:
 D417-D418 are exact. D419's O(B) bracket estimate is a
 crude bound; its resulting variance is not strong enough for
 uniform PAP. No closure is inferred.
+
+
+
+## 361. D420 — Monotone triangular-kernel inequality
+
+For integers B,m≥1 define
+  T_B(m)=Σ_{k≥1}(B−mk)_+,
+where u_+=max(u,0). This equals the D418 triangular
+multiple-counting function.
+
+For every integer p≥1,
+  **T_B(pm)≤T_B(m)/p.**
+
+Proof: the sequence f(k)=(B−mk)_+ is nonnegative and
+nonincreasing. Partition its indices into blocks
+  {(r−1)p+1,…,rp}, r≥1.
+Every term in the r-th block is at least f(rp), so
+  Σ_{k=(r−1)p+1}^{rp} f(k) ≥ p f(rp).
+Summing over r gives
+  T_B(m)≥p Σ_{r≥1}f(rp)=p T_B(pm).
+
+This is an exact deterministic inequality, with no asymptotic
+error. Equality can occur in degenerate cases; no strictness
+is required.
+
+
+## 362. D421 — Sign of every divisor-expanded covariance bracket
+
+The D418 bracket is
+  B_e=Σ_{z<p≤x} T_B(2ep)/p − H_2 T_B(2e),
+where H_2=Σ_{z<p≤x}p^{-2}.
+
+Rewrite it exactly as
+  B_e=Σ_{z<p≤x}
+       [T_B(2ep)/p − T_B(2e)/p²]
+      =Σ_{z<p≤x}
+         (1/p)[T_B(p·2e)−T_B(2e)/p].
+
+By D420 every summand is nonpositive. Hence
+  **B_e≤0 for every e.**
+
+Substituting into D418 gives the exact upper bound
+  Var_R(F_R−H N_R)
+    ≤ B V(z)(H−H_2)
+    ≤ B V(z) H.
+
+Since V(z)≍1/log z and H→log(5/2), this is
+  Var_R(F_R−H N_R)≪B/log z.
+
+The variance is nonnegative by definition; the negative
+divisor-expanded correction cancels enough of the diagonal
+term to leave this sharp upper bound. This is a genuine
+improvement over D419's crude O(B²/log²z) estimate.
+
+No termwise positivity of the original off-diagonal covariance
+is claimed. The sign appears only after the exact positive
+divisor expansion D417 and the triangular monotonicity D420.
+
+
+## 363. D422 — Average-case concentration of the PAP budget
+
+Let μ=E_R N_R=B V(z), and define
+  Z_R=F_R−H N_R.
+D413 gives E_R Z_R=0, and D421 gives
+  E_R Z_R²≪B/log z≍μ.
+
+For any fixed ε>0, Chebyshev therefore yields
+  P_R(|Z_R|≥ε μ)≪_ε 1/μ
+             ≪_ε log z/B.
+
+Also the standard variance identity for N_R itself can be
+computed by the same two-point kernel with no large-prime
+factor:
+  Var_R(N_R)
+    =Σ_{n,m≤B}[L_z(n,m)−V(z)^2].
+A corresponding divisor expansion gives an average
+population concentration estimate; it is not needed for
+the displayed Z_R bound.
+
+Thus for all but O(P(x) log z/B) translations R modulo
+P(x), the centered occupancy error is smaller than a fixed
+positive fraction of the expected rough population. This is
+a strong average-case statement.
+
+However PAP requires every R. Since P(x) is exponentially
+large in x, the exceptional-translation bound need not be
+zero. D422 does not prove uniform PAP-687.
+
+
+## 364. D423 — Canonical spine update after the sign cancellation
+
+The CRT-variance branch is now:
+  D413 exact mean;
+  D414 exact covariance;
+  D415 difference grouping;
+  D417 positive divisor expansion;
+  D418 triangular kernel;
+  D420 monotone triangular inequality;
+  D421 nonpositive off-diagonal divisor bracket;
+  D422 variance O(B/log z) and average-case concentration.
+
+D419's crude variance estimate O(B²/log²z) is superseded
+by D421's sharper bound O(B/log z).
+
+This closes the average-case variance branch on paper.
+The original uniform PAP-687 obligation remains WX because
+Chebyshev cannot exclude all exceptional CRT translations.
+
+No A-Tier promotion is justified.
