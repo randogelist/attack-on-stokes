@@ -852,3 +852,51 @@ Request #38 publication:
   publication commit d5088387ef6418ab900c1804c07e0577f633ac4f
   request read-back SHA 198a4a900f45bbde24e7a37178ccb0d4c9094544
 Publication and exact request read-back confirmed; workflow pickup not yet observed.
+
+
+
+17. PRELEAN REPAIR BATCH #39
+
+Changes:
+  MO428490_Prelean_Fibonacci.lean:
+    - Nat.fib_add_two is now used as an implicit-index theorem rather
+      than incorrectly applied as an explicit function.
+    - Four-step recurrence is stated additively:
+        fib(n+4)+fib(n)=3*fib(n+2)
+      to avoid relying on truncated Nat subtraction in the induction
+      transfer to the even-index Fibonacci sequence.
+  MO428490_Prelean_Arithmetic.lean:
+    - Removed redundant decide after the preceding rewrite already
+      closed idx_neg_two_mod3.
+  MO428490_Prelean_Pell.lean:
+    - Corrected positivity use in gcd induction: hm itself has type
+      0<m; Nat.pos_of_ne_zero was inapplicable.
+
+These are targeted repairs inferred from #2925 diagnostics. They are
+not yet Lean-verified. Other Pell, Legendre, QuadraticFormula,
+QuadraticUnit, Layer1 and PrimePowerAllocation errors remain open.
+
+Immutable request #39:
+  requests/mo428490-prelean-repair-e05-20261225-39.json
+  source commit 28cd68349a9eca0a7d6772c34df72cf161691ff1
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 6eff97ef0bf7afd9cb214cc260a2b2da21826d05
+  request read-back SHA a6f7672dbd807a3f576daeadd61ea5beb88d4daf
+
+Publication and exact five-field read-back confirmed. Workflow pickup
+not yet observed.
+
+CI #2926 / run 51721420296:
+  +MO428490AdmittedCheck:leanArts completed successfully.
+  Exact public statement + four named admissions + native donor import
+  integration is verified on Leaner-05. No WX mathematical proof follows.
+
+Exact tracked Lean source: eighteen files, 2029 lines.
+Previous count 2026; source delta +3 lines (Fibonacci file formatting/
+proof statement expansion; arithmetic and Pell edits are line-neutral).
+Baseline 526; cumulative delta +1503 Lean lines.
+No WX promotion.
+
+Remaining WX endpoints: 4
