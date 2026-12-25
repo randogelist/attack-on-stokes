@@ -2125,3 +2125,20 @@ would be both mass(w) and <=mass(w)/2. Some nonzero frequency v
 must be absent from L-L, and for q>max|v_i| every unit multiple
 of v is also absent by cyclotomic conjugacy. Apply to a finite
 folded-hole certificate, as rejection test not sufficiency.
+
+FINITE SEED CERTIFICATE R2 NATIVE PASS (09:27 CET)
+Source c45dfab85e016dfc9249a9fcd277e075d6c65683.
+https://github.com/randogelist/test/actions/runs/51755110085/job/159996973179
+4011 build jobs, actual compiler exit0; six clean standard-axiom audits.
++137 Lean lines, 4216 NDS source plus four-line donor repair.
+NDS_seedA_card, NDS_seedL_card, NDS_seed_histogram, NDS_seed_mask_zero,
+NDS_seed_cyclotomic_pair, NDS_seed_four_move_safety.
+Kernel decide (no native_decide) certified exact 30 off-diagonal
+ternary residue histograms and every nonempty subset sum of the four
+coarse moves (two copies of each). Actual seed spectrality via prior
+cyclotomic receiver; finite move safety is native. The full finite
+prefix assembly of depth 4 is still the exact computational witness
+from the script, not a separately compiled PrefixGridFeasible term.
+All-depth feasibility remains unproved. Next target product Fourier
+slice realization and the resulting genuinely changed spectrum used
+for a subsequent carrier switch. No red signal.
