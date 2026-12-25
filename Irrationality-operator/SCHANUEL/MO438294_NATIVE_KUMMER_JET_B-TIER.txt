@@ -330,7 +330,7 @@ The actual exponential tangent at (theta,w) is
   V_d=(1,alpha*w).
 The polynomial directional derivative along V_d is E_alpha.
 
-NEW SINGLE OPEN ENDPOINT: NATIVE_PC_EXPONENTIAL_TANGENT_ADMISSION
+NEW SINGLE OPEN ENDPOINT: NATIVE_EXPONENTIAL_TANGENT_ADMISSION
   For all squarefree d>=2 and all P in I_d,
   (E_alpha P)(theta,w)=0.
 Equivalently V_d lies in the arithmetic Zariski tangent of I_d.
@@ -368,6 +368,6 @@ N03: Bezout identity over k(X), clear denominators, evaluate at theta.
 N04: exact numerical tangent receiver (no GS, no external Schanuel).
 Alternative J01: shift invariance of Wronskian, finite jet rank.
 Alternative J02: Kummer cyclic Gram and actual arithmetic mean bound.
-N05: prove NATIVE_PC_EXPONENTIAL_TANGENT_ADMISSION (OPEN).
+N05: prove NATIVE_EXPONENTIAL_TANGENT_ADMISSION (OPEN).
 Do not submit an unconditional capstone while N05 is unproved.
 R2 is on-paper B-Tier; existing A01/A02 CI certificates are unchanged.
