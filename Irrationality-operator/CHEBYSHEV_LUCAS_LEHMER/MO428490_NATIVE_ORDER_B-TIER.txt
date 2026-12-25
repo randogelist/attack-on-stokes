@@ -1257,3 +1257,52 @@ No conditional-formal-closure signal until request #45 kernel check and
 axiom output are both observed.
 
 Remaining WX endpoints: 4
+
+
+
+24. CONDITIONAL FORMAL CLOSURE — KERNEL-CHECKED ON LEANER-05
+
+Request #45 finished successfully.
+
+CI:
+  run #2944
+  https://github.com/randogelist/test/actions/runs/51725654054
+  run ID 51725654054
+  job 159902624868
+  worker Leaner-05
+  target +MO428490Conditional:leanArts
+  source commit 7ccf55c14e49452da71930ce0dc8660f3517550b
+  compiler exit 0
+  build completed successfully (8696 jobs)
+
+The exact root OMA.MO428490Conditional.main compiled. Its #print axioms
+output was:
+  propext
+  MO428490_CX.CX1_mersenne
+  MO428490_CX.CX2_wagstaff
+  MO428490_CX.CX3_base3_wagstaff
+  MO428490_CX.CX4_base3_repunit
+
+No upstream OMA.S_mo_428490.main sorry dependency appears in this
+transitive axiom report. No unfinished Fibonacci, Pell, quadratic-unit,
+Frobenius or factor-allocation candidate modules are imported by the
+isolated conditional root.
+
+Classification:
+  CONDITIONAL-FORMAL-CLOSURE achieved for the exact public theorem
+  under precisely the four explicit CX assumptions and Lean's propext.
+  This is not unconditional closure and does not discharge the four
+  mathematical WX research obligations.
+  The four CX assumptions remain conjectural; the cited literature
+  supplies context and partial machinery, not proofs of these exact
+  implications.
+
+Signal: conditional-formal-closure
+
+No WX→BX promotion. Active WX endpoints remain 4.
+A-Tierability is not ready.
+
+Tracked Lean source remains 21 files, 2141 lines.
+Latest delta +0; cumulative delta +1615 from baseline 526.
+
+Remaining WX endpoints: 4
