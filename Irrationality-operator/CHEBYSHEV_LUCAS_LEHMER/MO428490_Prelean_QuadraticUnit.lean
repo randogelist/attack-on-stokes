@@ -16,14 +16,12 @@ namespace OMA.MO428490_Prelean_QuadraticUnit
 
 variable {K : Type*} [Field K]
 
-abbrev Kbar := AlgebraicClosure K
-
 /-- The reciprocal-root polynomial attached to trace c. -/
-def tracePolynomial (c : K) : Polynomial (Kbar (K := K)) :=
-  X^2 - C (algebraMap K (Kbar) c) * X + 1
+def tracePolynomial (c : K) : Polynomial (AlgebraicClosure K) :=
+  X^2 - C (algebraMap K (AlgebraicClosure K) c) * X + 1
 
 /-- A root t of X²-cX+1 in the algebraic closure. -/
-noncomputable def traceUnit (c : K) : Kbar (K := K) :=
+noncomputable def traceUnit (c : K) : AlgebraicClosure K :=
   Classical.choose
     (IsAlgClosed.exists_root (tracePolynomial (K := K) c) (by
       simp [tracePolynomial]))
