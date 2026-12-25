@@ -122,7 +122,7 @@ theorem C_trace_difference (m : ℤ) (n : ℕ) :
             Polynomial.Chebyshev.S ℤ (m - 1) * hS
 
 /-- Evaluation gives the exact Lucas-factor identity with Uₙ=Sₙ₋₁. -/
-theorem V_trace_difference (m n : ℕ) (c : ℤ) :
+theorem V_trace_difference (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
     OMA.S_mo_428490.V (m+n) c - OMA.S_mo_428490.V (m-n) c =
       (c^2-4) * lucasU m c * lucasU n c := by
   have h := congrArg (fun P : Polynomial ℤ => P.eval c)
