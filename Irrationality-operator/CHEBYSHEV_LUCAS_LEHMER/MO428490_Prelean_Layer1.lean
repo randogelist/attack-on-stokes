@@ -70,7 +70,7 @@ theorem V_trace_add (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
     (Polynomial.Chebyshev.C_mul_C ℤ (m : ℤ) (n : ℤ))
   have hmn : (m : ℤ) - (n : ℤ) = ((m-n : ℕ) : ℤ) := by omega
   simpa [Polynomial.eval_add, Polynomial.eval_mul,
-    V_eq_C_eval, hmn] using h
+    V_eq_C_eval, hmn] using h.symm
 
 /-- Iterating the public S recurrence from V(b,c) computes V(b^(i+1),c). -/
 theorem iteration_trace (a s0 c : ℤ) (i : ℕ)
