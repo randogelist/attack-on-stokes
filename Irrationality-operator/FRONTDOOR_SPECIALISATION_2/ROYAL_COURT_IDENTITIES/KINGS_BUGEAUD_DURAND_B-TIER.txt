@@ -654,3 +654,35 @@ Next: merge both lower exponents by passage to the supremum; boundary
 t=2 via Dirichlet and full Cantor upper cover; dyadic shell count and
 geometric upper receiver, exact conditional remote capstone. The above
 source proof is uncompiled; no Lean closure claim.
+
+R17 — Lower branch merge and unconditional Dirichlet/Cantor boundary
+Source registration: 3bbcc0fed2456380240586975c94b5141377a0bd
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +252 Lean source lines (97 LowerMergePrelean, 155 BoundaryPrelean).
+Also same-line corrections to rational positivity / finite-set API.
+Newly compiled: 0.
+
+LowerMergePrelean:
+  BD_ofReal_le_of_intermediate and BD_le_ofReal_of_intermediate:
+  order limits from all strict lower/upper exponents.
+  BD_intrinsic_dim_lower: delta/t <= dimH A_t, without WX.
+  ExternalOccupancyArithmetic: WX-B3 only in the strict external-branch
+  dominance region, 2<t and delta/t<delta+2/t-1, for u below that branch.
+  BD_predicted_lower_from_occupancy:
+  ofReal(max(delta/t,delta+2/t-1)) <= dimH A_t for t>2.
+  The external input is exclusively cofinal finite occupancy, not a
+  dimension theorem or separately postulated measure law.
+
+BoundaryPrelean:
+  BD_dirichlet_witnesses uses Mathlib's native
+  Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational and
+  injective canonical rational-pair encoding.
+  BD_stratum_two_exact: E_2=C minus Q.
+  BD_cantor_cover_cost: literal all-word cover cost (2*3^(-d))^n.
+  BD_cantor_hausdorff_zero: d>delta implies zero Hausdorff d-measure.
+  BD_at_two: dimH(E_2)=predictedDim(2), no research hypotheses.
+
+Remaining formal source assembly: upper dyadic shell route from the
+finite arithmetic WX-A2 hit-count estimate to geometric cover cost;
+remote capstone joining BD_at_two, lower merge, and strict upper.
+No full CI submission until the exact capstone is assembled.
