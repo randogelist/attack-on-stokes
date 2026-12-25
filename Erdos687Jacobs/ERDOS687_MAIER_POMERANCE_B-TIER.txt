@@ -4967,3 +4967,71 @@ PRELEAN ROUND 56: D122 FIRST-MOMENT CRT ZERO-FREQUENCY SUPPORT
   Signal !!: exact first-moment resonance support reduction.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 57: D123 SPARSE LOW-CONDUCTOR FIRST-MOMENT BOUND
+
+  Continue with D122. Write
+    l=Q L,
+    Q=∏_{q|l,q>K}q,
+    L=∏_{q|l,q≤K}q,
+  so gcd(Q,L)=1. Every zero-p-frequency tuple requires Q|h.
+  Write h=Qt, 1≤t<L. Then h/l=t/L and the reduced conductor
+  divides L.
+
+  The exact number of zero-p-frequency tuples satisfies
+    R_{Qt}^{(1)}(A,l)
+      =∏_{q|L,q∤t}m_q(A) *
+       ∏_{q|L,q|t}ν_q(A) * r^ω(Q),
+  where m_q(A)∈{0,1} is the indicator that the zero offset residue
+  occurs in R_q, equivalently 0∈A mod q. Since ν_q(A)≤r,
+    R_{Qt}^{(1)}(A,l)≤r^ω(Q)∏_{q|L,q|t}ν_q(A)
+                    ≤r^ω(l).
+
+  The normalized prefix Fourier coefficient is
+    c_l(h,s)=l^(-1)Σ_{a=0}^{s-1}e_l(ha).
+  For 1≤t<L,
+    |c_l(Qt,s)|
+      ≤(1/l)min(s, 1/(2||t/L||))
+      ≤(1/l)min(s, L/(2 min(t,L-t))).
+  Summing the harmonic envelope gives
+    Σ_{t=1}^{L-1}|c_l(Qt,s)|
+      ≤ C*(log(2L))/Q
+  for an absolute C, uniformly in s. (For L=1 the sum is empty.)
+
+  Therefore the total absolute contribution of exact zero-p-frequency
+  tuples to the first-moment prefix discrepancy at modulus l is at most
+    C*r^ω(l)*log(2L)/Q.
+  A sharper bound retains the exact product
+    r^ω(Q)∏_{q|L,q|t}ν_q(A)
+  inside the t-sum, and can exploit the fact that m_q(A)=0 kills
+  many frequencies entirely.
+
+  INTERPRETATION:
+    Large-prime factors q>K contribute the suppression
+      r^ω(Q)/Q=∏_{q|Q}(r/q),
+    while the remaining reduced conductor is supported only on
+    q≤K. This is a genuine low-conductor reduction for the exact
+    zero-p-frequency part of D100. It is distinct from D121's
+    inverse-sine-weighted second moment.
+
+  LIMITATION:
+    The bound still carries r^ω(L), and must be summed over the
+    truncated lcm support and over offset subsets A with the actual
+    D112 optimal coefficients. The product over exceptional small q
+    must be combined with D106/D108, not bounded by r^ω(L) blindly.
+    Nonzero p-frequencies still require the uniform prime-character
+    estimate. Thus D123 does not close D95/D100.
+
+  CLASSIFICATION:
+    D123: AX finite coefficient bound on the exact zero-frequency
+    contribution, with explicit uniform constant.
+    Summed D123 bound over l,A,p: WX.
+    Nonzero-frequency prime sum: WX.
+    D95/D100 remains the sole primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact low-conductor suppression derived.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
