@@ -580,3 +580,15 @@ uses actual Lebesgue measure and a supplied uniform positive mass bound.
 No claim that zero-dimensional coding measure is positive Lebesgue mass.
 Preassembly native result pending. R7 small-deletion repair and L2
 completeness not claimed as native theorems.
+
+NATIVE PREASSEMBLY R3 PASS
+Source c2e8b715e69ecad8e040b4864c95f6f23f77b2d7
+https://github.com/randogelist/test/actions/runs/51734384019/job/159930604637
+3855 jobs build successful exit 0. Fourteen native checks all standard axioms.
+NDS_grid_gram, NDS_grid_column_gram, NDS_fusion_iInter_mass,
+NDS_fusion_admissible, NDS_Lp_gram, NDS_gram_tendsto,
+NDS_gram_zero_of_eventually_zero, NDS_orthogonalPair_limit.
+R7 now has a proved actual L2 antitone limit receiver, with stage Gram
+zeros and positive mass explicit. Does not construct the sequence.
+Native project source: 101 declaration + 81 preassembly + 85 Fourier
+limit lines = 267 lines (+4 donor repair lines in MeasureFoundation).
