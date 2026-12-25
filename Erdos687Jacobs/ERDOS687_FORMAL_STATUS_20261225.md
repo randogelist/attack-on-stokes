@@ -489,3 +489,61 @@ IN_PROGRESS. No compile PASS yet.
 Lean source delta this round: +0 lines in this round (the +98-line
 Parseval source was created in the previous round). D139 is paper only.
 D95/D100 remains WX.
+
+
+## PAP-687 freeze and downstream Lean chain (2026-12-25)
+
+PAP-687 is frozen in its directly sufficient occupancy form:
+for every x≥2 and arbitrary assignment of one forbidden residue
+a(p) modulo each prime p≤x, define the exact small-prime sifted set
+S_{x,a}⊂[1,B(x)] using p≤z(x). Require
+  Σ_{z(x)<p≤x} |{n∈S_{x,a}:n≡a(p) mod p}| < |S_{x,a}|,
+uniformly in x and a, with z(x)≤x and
+B(x)=O(x log²x (loglog x)^C), C≥0.
+
+Important precision: the earlier variance formulation for
+G_{l,A,a,s} is a candidate route toward PAP-687, not the frozen
+definition itself. No variance-to-occupancy implication is assumed
+without a separate proof.
+
+Lean source changes:
+- D90Attempt.lean now defines structure Spine.PAP687 containing
+  D90UnionBoundInput and the explicit D90UnionBoundBudget.
+- The previous admitted theorem d90_unionBound_budget (sorry) was
+  removed. D90Attempt now has zero sorry occurrences.
+- d12Input_of_unionBoundBudget constructs D12Input by the finite
+  union-bound argument.
+- d12Input_of_PAP687 and conditional_maier_pomerance_of_PAP687
+  provide the frozen interface receiver.
+- Package root theorem:
+  Erdos687Jacobs.ERDOS687_PAP687_CONDITIONAL_CLOSURE.
+
+Formal chain:
+  PAP687
+    -> D12Input
+    -> LeftToSolve.ERDOS687_R1_H1
+    -> LeftToSolve.ERDOS687_MAIER_POMERANCE.
+
+This is conditional on PAP-687. PAP itself is not an axiom, not
+proved, and not hidden in a sorry.
+
+Frozen specification:
+  Erdos687Jacobs/ERDOS687_PAP_FROZEN.md
+Source commit containing the frozen spec and Lean root:
+  d406d13ee818feebae38580e21d7377933ffb484
+
+Native build request:
+  erdos687-pap-chain-lean-e01-20261225-01
+  package Erdos687Jacobs
+  target +Erdos687Jacobs:leanArts
+  worker leaner-e-01
+  scheduler publication c05a05ea7c8260ebf917c6af71dc59f671c9915a
+  exact request readback succeeded.
+  No matching workflow lifecycle/worker receipt was returned at
+  the time of this status update; build state remains UNKNOWN.
+
+Lean source delta for PAP freeze:
+  D90Attempt.lean: 115 -> 122 lines (+7 net; removed one sorry theorem).
+  Erdos687Jacobs.lean: 30 -> 40 lines (+10).
+  Total: +17 Lean lines.
+  PAP markdown specification: +85 lines (not Lean).
