@@ -41,8 +41,9 @@ theorem firstOrderWeakProduct_integrability_auto
         (volume : Measure (EucS04j d)) := by
   let μ : Measure (EucS04j d) := volume.restrict K
   have hμfinite : μ Set.univ < (⊤ : ℝ≥0∞) := by
-    change volume (Set.univ ∩ K) < (⊤ : ℝ≥0∞)
-    simpa using hKcompact.measure_lt_top
+    rw [show μ = (volume : Measure (EucS04j d)).restrict K by rfl,
+      Measure.restrict_apply_univ]
+    exact hKcompact.measure_lt_top
   letI : IsFiniteMeasure μ := ⟨by simpa using hμfinite⟩
   have hcoeffA : MemLp (fun x => partialDeriv i χ x * φ x) ∞ μ :=
     cutoffDerivative_test_memLp_top (μ := μ) hχ hχsmooth hφ i
