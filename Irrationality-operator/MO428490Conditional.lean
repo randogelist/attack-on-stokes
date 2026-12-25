@@ -14,7 +14,17 @@ candidate module is imported into this isolated target.
 namespace OMA.MO428490Conditional
 
 /-- Exact public statement, conditional on the four named CX assumptions. -/
-theorem main := OMA.MO428490_AdmittedClosure.main
+theorem main :
+    ∀ p : ℕ, p.Prime → 3 ≤ p →
+      (OMA.S_mo_428490.test 2 7 3 (p : ℤ) p →
+        (OMA.S_mo_428490.N 2 p).natAbs.Prime) ∧
+      (OMA.S_mo_428490.test (-2) 7 3 (p : ℤ) p →
+        (OMA.S_mo_428490.N (-2) p).natAbs.Prime) ∧
+      (OMA.S_mo_428490.test 3 52 4 (OMA.S_mo_428490.N 3 p) p →
+        (OMA.S_mo_428490.N 3 p).natAbs.Prime) ∧
+      (OMA.S_mo_428490.test (-3) 52 4 (OMA.S_mo_428490.N (-3) p) p →
+        (OMA.S_mo_428490.N (-3) p).natAbs.Prime) :=
+  OMA.MO428490_AdmittedClosure.main
 
 #print axioms main
 
