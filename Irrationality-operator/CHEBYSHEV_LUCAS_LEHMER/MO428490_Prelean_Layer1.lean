@@ -169,4 +169,56 @@ theorem public_test_iff_lucas_product
       dvd_mul_of_dvd_right h (c^2 - 4)
     simpa [htrace, mul_assoc] using h'
 
+
+/-- Canonical half-sum and half-difference indices for a trace split. -/
+def splitA (M k : ℕ) : ℕ := (M+k)/2
+def splitB (M k : ℕ) : ℕ := (M-k)/2
+
+theorem splitA_add_splitB (M k : ℕ) (hk : k ≤ M)
+    (hparity : M % 2 = k % 2) :
+    splitA M k + splitB M k = M := by
+  simp [splitA, splitB]
+  omega
+
+theorem splitA_sub_splitB (M k : ℕ) (hk : k ≤ M)
+    (hparity : M % 2 = k % 2) :
+    splitA M k - splitB M k = k := by
+  simp [splitA, splitB]
+  omega
+
+theorem splitB_le_splitA (M k : ℕ) (hk : k ≤ M)
+    (hparity : M % 2 = k % 2) :
+    splitB M k ≤ splitA M k := by
+  simp [splitA, splitB]
+  omega
+
+/-- Pack exact split arithmetic to prevent swapping or losing side conditions. -/
+structure LucasTraceSplit (M k : ℕ) where
+  A : ℕ
+  B : ℕ
+  sum_eq : A + B = M
+  diff_eq : A - B = k
+  B_le_A : B ≤ A
+
+def canonicalSplit (M k : ℕ) (hk : k ≤ M)
+    (hparity : M % 2 = k % 2) : LucasTraceSplit M k :=
+  ⟨splitA M k, splitB M k,
+    splitA_add_splitB M k hk hparity,
+    splitA_sub_splitB M k hk hparity,
+    splitB_le_splitA M k hk hparity⟩
+
+/-- E13 interface using a packaged arithmetic split. -/
+theorem public_test_iff_lucas_product_of_split
+    (a s0 c m : ℤ) (p M k n : ℕ)
+    (hseed : s0 = OMA.S_mo_428490.V a.natAbs c)
+    (hpower : a.natAbs ^ (p - 1 + 1) = M)
+    (hidx : OMA.S_mo_428490.idx a m = k)
+    (hN : OMA.S_mo_428490.N a p = (n : ℤ))
+    (hcop : IsCoprime (n : ℤ) (c^2 - 4))
+    (split : LucasTraceSplit M k) :
+    OMA.S_mo_428490.test a s0 c m p ↔
+      (n : ℤ) ∣ lucasU split.A c * lucasU split.B c := by
+  exact public_test_iff_lucas_product a s0 c m p M k split.A split.B n
+    hseed hpower hidx split.sum_eq split.diff_eq split.B_le_A hN hcop
+
 end OMA.MO428490_Prelean_Layer1
