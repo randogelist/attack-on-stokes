@@ -602,3 +602,46 @@ QUEUED/RUNNING/FINISHED are UNKNOWN until an authorized native observation
 is supplied. No compiler result, Lean pass, kernel verification, or evidence
 promotion is claimed. This is a scoped module work-check, not the package-root
 build and not proof of the FROZEN_ERDOS_MIN arithmetic obligation.
+
+
+## 16. Pre-Lean V — finite constant-vector Cauchy bridge
+
+New source module:
+  Erdos687Jacobs/Spine/FrozenErdosMinCauchy.lean
+Module:
+  Erdos687Jacobs.Spine.FrozenErdosMinCauchy
+
+Prepared definitions/theorems:
+  frozenErdosMinConstantEnergy
+  frozenErdosMin_adjoint_sum_cauchy
+  frozenErdosMin_adjoint_sum_cauchy_of_card
+
+The proved-on-paper finite inequality is
+  ‖Σ_{n∈S}V(n)‖ ≤ sqrt(|S|) * sqrt(Σ_{n∈S}‖V(n)‖²).
+The Lean source uses `norm_sum_le` followed by the finite real
+Cauchy–Schwarz lemma `Real.sum_mul_le_sqrt_mul_sqrt`. The cardinality
+normalization is exposed separately so that the arithmetic population
+size must be explicitly identified with `Fintype.card S`.
+
+This closes the constant-vector Cauchy step at the generic finite
+vector level. It does NOT by itself identify the real occupancy
+centered discrepancy with the real part of the selected adjoint
+pairing in the PAP arithmetic specialization, nor does it prove the
+strict adjoint-energy estimate. The next attachment must establish
+that exact real-part identification with all selector coefficients
+fixed to 1, then connect the Gram quadratic form to a strict energy
+bound. The analytic estimate remains the single primitive WX.
+
+The package root `Erdos687Jacobs.lean` imports the module.
+Static readback: 51 lines, no `sorry`; root import confirmed.
+No Lean execution, no CI request, no worker assignment, no compilation
+claim. This module was added after the prior Leaner-03 request and is
+not covered by that request's frozen source commit.
+
+Source commit:
+  module: 779d2a0f1ea7ce69dbf7b4f16a048f387a5fb990
+  package root import: bd7d5cdbd6d25a30949453d839323d7f6592a090
+  readback module blob: 534026629834b2f057994298f80ea8584893f6a8
+  readback package root blob: ced326017b966e2f33de10b6db11924f2d3b2805
+
+Remaining WX endpoints: 1
