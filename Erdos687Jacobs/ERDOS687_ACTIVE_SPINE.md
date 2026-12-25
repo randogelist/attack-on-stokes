@@ -1459,3 +1459,15 @@ and strict adjoint-energy estimate remain open provider interfaces.
 The package root imports the module. This module postdates the prior
 Leaner-03 frozen source request and has not been submitted for native
 compilation.
+
+
+## 16. Real-part occupancy pairing and strict Cauchy receiver
+
+Prepared module `Erdos687Jacobs.Spine.FrozenErdosMinRealPairing` fixes the
+selector coefficients to one and identifies the real part of the sparse
+adjoint pairing with the sum of real prime deviations. The finite Cauchy
+bridge then converts a strict L2 adjoint-energy estimate into the exact
+strict centered margin, provided N is the finite population cardinality.
+The remaining attachments are the arithmetic indicator/cardinality
+specialization and the strict Gram-energy estimate. Source-only; not
+included in the previous Leaner-03 request.
