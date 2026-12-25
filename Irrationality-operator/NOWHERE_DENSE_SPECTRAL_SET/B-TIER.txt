@@ -2384,3 +2384,28 @@ integer block elimination M02 for D06; separately precompile torus
 Fourier completeness M03 to discharge KM. Use M04 only as finite
 rejection test. All B01 existence obligations unchanged.
 Delta Lean lines +0, no fresh CI in this index round.
+
+DUAL MASK BUDGET / TERNARY OVERLAP (09:54 CET)
+DualMaskBudget.lean (+122 source lines), source registered at
+650f17a603d4e9f73d04273e9c0026bfb54b69bd.
+CI R1 https://github.com/randogelist/test/actions/runs/51758574037
+NDS_dual_mask_pairing exact finite transpose pairing;
+NDS_dualMask_lower rational arbitrary-dual squared correction bound;
+NDS_boolean_delta_energy exact changed-site cost;
+NDS_boolean_dual_obstruction and NDS_boolean_budget_of_rows
+specialize to actual indicator changes and specified target rows.
+ternaryMaskRow provides explicit residue 0/1 minus residue 2 rows.
+This is PRELEAN until native CI/audit completes, not a B01 proof.
+
+Exact reproducible computation experiments/ternary_overlap_screen.js:
+123 anchored DFS nodes, 12 anchored cliques, 162 translated carriers.
+All forward off-diagonal histograms verified. Number of carriers at
+deletion distance k=0,4,5,6 from the original A: 1,15,36,110.
+No distance 1,2,3. Minimum nontrivial symmetric difference is 8.
+A minimizing carrier is
+[(0,0,0,0),(1,0,0,0),(1,2,0,0),(1,0,2,0),(2,1,1,1),(1,0,0,2)].
+For a switch in one binary digit fiber, loss is 4/6 times the earlier
+total deletion bound: 4/6 * 1/216 = 1/324 per side. This lowers the
+local cost but is not persistent-hole continuation; future moves must
+respect every previous exclusion. No proof of a uniform infinite
+arithmetic carrier. GGH next: seek integral triangular pivot blocks.
