@@ -2476,3 +2476,136 @@ threshold ||A*g||₂<(1−H)√N.
 Active primitive WX remains one: prove this restricted Ramanujan
 quadratic-form bound on translated z-rough numbers.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 66. D182 — Exact cancellation of the rough-number main term against every nontrivial Ramanujan packet
+
+This is the direct Selberg/RR bridge.
+
+Let d>1 be squarefree with all prime factors >z, and let b_d
+be an arbitrary CRT residue modulo d. Recall
+  c_d(n−b_d)=Σ_{f|d} f μ(d/f) 1_{n≡b_d (mod f)}.
+Also, for the translated rough set
+  S_R={n∈I_R:gcd(n,P(z))=1},
+  1_{S_R}(n)=Σ_{e|P(z)}μ(e)1_{e|n}.
+Since (d,P(z))=1, CRT gives one residue class modulo ef for
+the simultaneous conditions e|n and n≡b_d (mod f).
+For an interval I_R of B consecutive integers,
+  #{n∈I_R:e|n, n≡b_d (mod f)}
+    = B/(ef)+ε_{e,f},   |ε_{e,f}|≤1.
+Therefore the exact finite expansion is
+  Σ_{n∈S_R}c_d(n−b_d)
+   =Σ_{f|d} f μ(d/f) Σ_{e|P(z)}μ(e)
+        [B/(ef)+ε_{e,f}].
+
+The complete density main term vanishes identically:
+  B Σ_{f|d}μ(d/f) Σ_{e|P(z)}μ(e)/e
+   =B V(z) Σ_{f|d}μ(d/f)=0,       d>1.
+Thus
+  Σ_{n∈S_R}c_d(n−b_d)
+    =Σ_{f|d} f μ(d/f)
+       Σ_{e|P(z)}μ(e)ε_{e,f}.                    (R6)
+No approximation or prime-distribution theorem is used.
+
+For d=pq this is exactly the off-diagonal Gram entry numerator
+  pq G_{p,q}=Σ_{n∈S_R}c_{pq}(n−b_{p,q}).
+For d=p it gives the centered one-prime discrepancy
+  pM_p(b_p)−N_R=Σ_{n∈S_R}c_p(n−b_p).
+
+This proves that every nontrivial squarefree Ramanujan packet has
+zero independent-density main term on the rough set. The entire
+adjoint Gram is a pure finite-interval remainder. This is the
+precise place to attach Selberg Λ² weights: replace the full
+Möbius sum over e by an optimized upper/lower sieve majorant, while
+preserving the f|d Ramanujan coefficients.
+
+LIMITATION:
+The raw error in (R6) is bounded trivially by
+  Σ_{f|d} f * 2^π(z) = σ(d)2^π(z),
+which is useless. A useful estimate must exploit cancellation in
+the e-Möbius sum uniformly in the CRT residue class modulo f,
+and then sum over f|d with the Ramanujan coefficients. The native
+Selberg upper-sieve theorem controls positive sifted counts, not
+this signed centered remainder automatically. A two-sided or
+quadratic Selberg majorant for the residue-class error is needed.
+
+D182 is AX exact cancellation identity. The uniform signed
+remainder bound remains the single PAP-687 WX.
+
+## 67. D183 — Exact divisor-poset Gram kernel after CRT translation
+
+For any finite coefficients u_d indexed by squarefree d supported
+on primes >z and CRT centers b_d compatible under reduction,
+define
+  W(n)=Σ_d u_d c_d(n−b_d).
+Then
+  Σ_{n∈S_R}|W(n)|²
+   =Σ_{d,e}u_d u_e
+      Σ_{n∈S_R}c_d(n−b_d)c_e(n−b_e).
+For squarefree d,e with compatible CRT centers, multiplicativity
+gives
+  c_d(n−b_d)c_e(n−b_e)
+   =c_[d,e](n−b_[d,e]) c_(d,e)(n−b_(d,e))? 
+This product is not generally a single Ramanujan sum when d,e
+share prime factors; at a shared prime the local factor is c_q(t)^2,
+which equals (q−1)+(q−2)c_q(t). Therefore the correct local
+Gram factor is:
+  q∤de: 1;
+  q|d xor q|e: c_q(n−b_q);
+  q|d and q|e: (q−1)+(q−2)c_q(n−b_q),
+provided the two centers agree modulo q.
+If centers disagree at a shared q, the local product is
+  c_q(n−b_q)c_q(n−b'_q),
+which is evaluated by the four residue cases and must not be
+replaced by the square identity.
+
+Thus the Gram kernel is multiplicative over prime coordinates
+only after the center-compatibility pattern is included. This is
+exactly the PAP-specific local factor missing from the
+SplitWeights split-density specialization.
+
+D183 supplies the correct local algebraic target for a native
+Gram adapter:
+- index coefficients by squarefree moduli d;
+- retain one local center b_q(d) for every q|d;
+- at a shared q, use the two-center local product;
+- apply the exact rough-set average from D182 to each resulting
+  squarefree Ramanujan packet.
+
+The resulting divisor-poset Gram matrix is positive semidefinite
+because it is literally WᵀW on the finite set S_R. The analytic
+problem is to diagonalize or upper-bound it with a loss compatible
+with the D177 threshold.
+
+D183 is AX local product identity/PSD observation. No bound for
+the largest eigenvalue is established. The restricted Gram spectral
+bound remains WX.
+
+## 68. Updated RR/native attachment decision
+
+D180-D182 show that the RR connection is exact:
+  centered prime indicator = c_p(n−b_p)/p;
+  off-diagonal prime pair = c_pq(n−b_pq)/(pq);
+  every d>1 squarefree packet has zero independent-density main
+  term on the translated rough set.
+
+This makes the Selberg donor more directly relevant: its role is
+to bound the finite-interval Möbius remainder in (R6), not merely
+to estimate the uncentered count. The SplitWeights Gram donor
+should be attached through D183's PAP-specific two-center local
+kernel, not through its existing split-prime identity unchanged.
+
+Next derivation:
+1. Compute the exact local Gram matrix for the four possibilities
+   of two centers at a shared prime q.
+2. Diagonalize that q×q matrix into constant and mean-zero
+   subspaces (Ramanujan direction).
+3. Tensor the local diagonalizations over q|[d,e].
+4. Insert D182's rough-set remainder and bound the resulting
+   divisor-poset quadratic form for the sparse one-prime-per-p
+   coefficient vector.
+
+This is the cleanest adjoint RR bridge currently available.
+Active primitive WX remains one: bound the largest eigenvalue /
+signed finite-interval remainder of the PAP Ramanujan divisor Gram.
+Lean source delta: +0. No precompile or worker request.
