@@ -1133,3 +1133,83 @@ convergence, separated spectra subsequence extraction, stage tiling
 to normalized tests by Tonelli/translation, and test identities back
 to a.e. tiling. The actual all-level arithmetic tower is still open.
 CX_GL is not a relabeling of the broader derived statement. No red.
+
+DONOR CROSS-INFERENCE AND NECESSARY ARCHITECTURE CORRECTION (08:09 CET)
+Earlier N06 is decisive for the current *compact* constructive branch.
+By KLM 1.2 / Lev–Matolcsi weak tiling, any bounded positive-volume
+compact nowhere-dense spectral A would have a locally finite positive
+measure nu with 1_A*nu=1_A^c a.e. The function nu(x-A) is upper
+semicontinuous (closed compact A, locally finite measure, reverse
+Fatou on a common compact window). Approaching every x through the
+dense open complement where the convolution equals one gives
+nu(x-A)>=1 everywhere, contradicting its a.e. zero on A.
+Thus strict nested compact tower is NOT a viable constructive final
+witness; its receiver remains a correct conditional reduction, but
+its antecedent is mathematically obstructed together with spectral
+limit stability. Do not spend further search on assembling such a
+tower. This is a paper consequence, not a native disproof of the
+actual general measurable KLM target. The positive essential-closure
+defect in N06 is necessary; N11 provides a stronger bound if its
+symmetric weak-tiling argument is used. Retain the general AC JP
+receiver: the full-mass compact K need not equal the carrier A.
+Reference https://arxiv.org/html/2209.04540v3#S1.SS2 (Theorem 1.2).
+
+A1 FOURIER L1 ENERGY DONORS:
+- Mathlib.MeasureTheory.Lp.fourierTransformₗᵢ,
+  norm_fourier_eq, inner_fourier_eq, fourier_toTemperedDistribution_eq.
+  Native Mathlib Fourier L2 isometry already indexed as ML_FOURIER_RN.
+- Project source D1Transfer.fieldMoment_zero_eq_energy and
+  D1Transfer.fieldMoment_eq_standard_fourier in
+  Spine/lateral/D1-TRANSFER/FourierMomentBounds.lean.
+  Exact scalar Fourier L2 isometry applies to normalized indicators
+  via EuclideanSpace vs Fin d -> Real measure/phase adapter, NOT by
+  reusing a vector velocity result as an indicator theorem.
+- Native NDS_gram_tendsto supplies fixed-kernel dominated convergence;
+  use Measureman continuity from above/below to control finite-volume
+  changes; need genuinely L1 convergence of energy density.
+  For arbitrary A_n and A: ||1_{A_n}-1_A||_2^2=volume(A_n triangle A).
+  Normalization plus Plancherel and Cauchy–Schwarz gives
+  || |hat(1_A_n)/M_n|²-|hat(1_A)/M|² ||_1 -> 0.
+
+A2 COMPACTNESS DONORS:
+- D1Transfer.PlanarLimit.expanding_square_test_subsequence
+  (Spine/lateral/D1-TRANSFER/PlanarWeakLimit.lean) uses Arzelà–Ascoli,
+  compact countable-product subsequences and convergence of tests.
+- AttackOnStokes.QFAEquivalence3.BoxWitness.weak_subsequence_at_times
+  (PriorityBase/CanonicalIdentities/XRegular/QNSEDCompactness.lean)
+  uses CompactSpace.tendsto_subseq on bounded weak-dual balls.
+  These are source-inspected donor proof patterns, not yet certified
+  direct GL weak-spectrum declarations. Apply first to distance
+  functions dist(x,Lambda_n) after translating a point to 0; these are
+  1-Lipschitz and uniformly bounded on each compact window.
+  Diagonal compactness produces locally uniform limit distance function;
+  uniform separation identifies its zero set and GL_weak.
+
+A3 TONELLI / TEST TRANSPORT DONORS:
+- D1Transfer.Localization.stressPairing_eq_adjoint_heat
+  (Spine/lateral/D1-TRANSFER/NonlinearComparison.lean) has actual
+  Lebesgue integral translation + Fubini transport.
+- KTheta.Stage3.Arch.ZeroMass.intervalIntegral_swap_of_continuous
+  (KTHETA_6N_ZETA5/KTheta6N/Spine/KTArchGaussian.lean) is finite-box
+  Fubini; the infinite positive sum still needs Tonelli, not just
+  finite-interval swapping.
+- NDS_GL_pairing_error, NDS_GL_moving_pairing,
+  NDS_GL_test_identity_of_moving are already native-pass.
+  Use translation invariance and nonnegative Tonelli to rewrite
+  integral phi(x) sum_lambda f(x-lambda) = integral f(x) sum_lambda
+  phi(x+lambda), then smooth test uniqueness for a.e. tiling.
+
+B REVISED CONSTRUCTIVE TARGET (NON-COMPACT CARRIER):
+Use a sequence of bounded measurable spectral grid sets A_n in a common
+box, **not antitone closed sets**, with summable symmetric-difference
+volumes and positive limit volume. Its a.e. limit A agrees with
+liminf A_n up to null sets; use Measureman null-union and finite-budget
+approaches to derive convergence. For a countable open basis, require
+eventual omitted positive-radius open subballs in every basic open
+set (up to null sets); remove countable union of those holes from A
+without changing measure. Need essential closure K nowhere dense and
+volume(K\A)>0, not A=K. The GL moving-domain proof extends to this
+L1 situation and remains analytically useful. Existence of spectral
+stages with these constraints is genuinely open. No red signal.
+All donor file paths above inspected at 2edbe0580e48ea2ee59a147e013709060375a31f.
+No fresh Lean declarations in this source-inference round.
