@@ -722,3 +722,24 @@ decoupling, or collision-pattern decomposition.
 
 D110 is AX on paper. No Lean source or precompile changes.
 Lean source delta: +0. D95/D100 remains the sole active WX.
+
+
+## 32. D111 cross-prime product second moment
+
+D111 derives the exact joint moment
+  Σ_{A⊆J,|A|=r} Π_{q∈Q}|Σ_{k∈A}e(θ_q k)|²
+by expanding over U=Q×{+,-}, grouping maps by their exact kernel
+partition, and applying partition-lattice Möbius inversion to the
+injective block-label sums.
+
+Each term factors into interval geometric sums at aggregate block
+frequencies. Individual local frequencies are nonzero, but aggregate
+frequencies can resonate across distinct primes; these resonant
+partitions must be counted separately. No independent-prime
+factorization is assumed.
+
+D111 is an exact AX identity. The uniform weighted resonant
+partition-sum estimate remains WX and is now the precise cross-prime
+receiver for D100.
+
+Lean source delta: +0. No new precompile request or cache receipt.
