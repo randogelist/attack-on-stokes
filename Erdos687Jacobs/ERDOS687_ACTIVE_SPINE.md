@@ -484,3 +484,23 @@ The original request remains immutable at its old source commit. Both are SUBMIT
 CI workflow/controller static checks found no further scheduler defect. The dependency alias mismatch was fixed in the harness.
 Signal ! applies to the corrected precompile-only submission. No !!.
 Lean source delta this round: +0 lines.
+
+
+## 23. CI static recovery audit
+
+Current private unified-leaner workflow, planner and native build
+controller were re-read. The route is valid:
+- immutable five-field request push triggers planning;
+- request fields and target grammar are accepted;
+- exact source commit and package directory are checked;
+- assigned leaner-e-01 native E worker invokes the pinned Lake target;
+- dependency and Mathlib foundation are checked before compilation.
+
+The harness cache alias defect has been corrected to exact upstream
+mathlib revision and transitive manifest. No further CI fix is indicated.
+The two precompile requests remain publication-acknowledged SUBMITTED;
+no polling was performed, so QUEUED/RUNNING/FINISHED are UNKNOWN.
+
+Signal ! applies to the corrected precompile-only submission.
+No !!: D12/D90 serious attempt is not running.
+Lean source delta: +0 lines.
