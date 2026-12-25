@@ -611,3 +611,82 @@ D94 is the generic local-kernel diagonalization that the new receiver must imple
 The precompile target remains the isolated SieveCRT root. The SplitWeights donor is a second possible cache batch, but its dependency closure has not yet been reduced. No new import should be added to Erdos687Jacobs until cache identity is resolved.
 
 No native worker compilation, cache receipt, or serious proof attempt exists in this pass.
+
+
+## 27. D99 — exact mean-square prefix-discrepancy identity
+
+Fix a modulus l and a set R⊆Z/lZ of size rho. Define
+  f(a)=1_R(a)-rho/l,   a∈Z/lZ,
+and the cyclic prefix discrepancy
+  Δ(s)=sum_{0≤a<s} f(a),   0≤s<l.
+Since sum_a f(a)=0, Δ(l)=Δ(0)=0 and
+  Δ(s+1)-Δ(s)=f(s).
+
+Use the unnormalized DFT
+  fhat(h)=sum_{a mod l} f(a)e_l(-ha).
+For h≠0, fhat(h)=Rhat(h), where
+  Rhat(h)=sum_{a∈R}e_l(-ha).
+Taking the DFT of the difference equation gives
+  (e_l(h)-1) Δhat(h)=Rhat(h),
+so
+  Δhat(h)=Rhat(h)/(e_l(h)-1).
+At h=0, Δhat(0)=sum_s Δ(s) is not forced to vanish, but the cyclic
+difference equation only determines nonzero frequencies. Therefore the
+exact Parseval identity is
+  sum_{s mod l}|Δ(s)-mean(Δ)|^2
+    = (1/l)sum_{h=1}^{l-1}
+        |Rhat(h)|^2 / (4 sin^2(pi*h/l)).
+This is the correct centered mean-square formula; omitting the centering
+term would be an error.
+
+The prime interval row error in D97 is Δ(s) at s=p mod l. Hence a
+mean-square saving can be transferred to prime moduli only if the
+remainders p mod l are sufficiently equidistributed over the relevant
+prime family. This is where the RR progression input could re-enter:
+for each fixed l, prime distribution among the l residue classes can
+average |Δ(s)| or Δ(s)^2. But the modulus l=lcm(d,e) varies through
+the Selberg support and may be as large as D^2. The current RR/M40
+statement is a smoothed fixed-modulus estimate with modulus-dependent
+error; no uniform summation over this l-range has been established.
+
+Thus D99 gives an exact second-moment receiver and a precise RR interface:
+  sum_{p in P} weight(p) * Δ_{l,d,e}(p mod l)^2
+must be bounded after summing over the divisor pairs (d,e), with
+explicit RR errors uniform for l≤D^2.
+No such bound is currently proved.
+
+Classification: D99 AX identity; prime-remainder averaging is WX provider.
+
+## 28. D100 — prime-remainder averaging interface
+
+For each squarefree l in the lcm support, define the residue statistic
+  A_l(s)=sum_{(d,e):lcm(d,e)=l} c_{d,e} Δ_{l,d,e}(s),
+where c_{d,e} are the optimized Selberg pair coefficients.
+The total D90 error over p is
+  sum_{p∈P} A_l(p mod l), summed over l.
+Expand A_l in additive characters modulo l:
+  A_l(s)=sum_{h mod l} alpha_l(h)e_l(hs).
+Then a prime progression estimate for p mod l controls
+  sum_{p∈P} A_l(p mod l)
+through the character sums
+  sum_{p∈P}e_l(hp).
+The RR/M40 integrated estimate is not yet this unsmoothed prime character sum. A partial summation/differencing step and a uniform error summation over all l≤D² and h≠0 are required.
+
+A viable transfer theorem would have to prove
+  sum_{l≤D²} sum_{h≠0}
+    |alpha_l(h)| * |sum_{p∈P}e_l(hp)|
+  <= E_budget,
+with all weights and ranges explicit. If the bound only holds for each fixed l with an error depending on log l, summing over the full Selberg support may lose the gain.
+
+D100 is an exact Fourier interface plus a stated analytic receiver. It does not assert that RR/GRH already supplies the required estimate.
+
+## 29. Precompile operator mapping update
+
+The native modules to cache remain:
+- AttackOnCollatz.SieveCRT: exact interval residue count and one-class CRT row error.
+- AttackOnCollatz.SieveEnergy: lcm kernel, Möbius inversion, explicit Selberg diagonalization.
+- FrontierPrime.SW.SplitWeights.Inversion and .Gram: a project-native finite-dimensional Gram/dual transform for nontrivial local densities.
+
+D94 is the generic local-density Gram identity; D99 is the exact discrepancy second moment; D100 is the RR prime-remainder receiver. The native donor packages provide the algebraic proof patterns, not the missing D100 prime-character estimate.
+
+Precompile state: source workspace prepared, but no authenticated native E-worker build or cache receipt. No ! or !! signal.
