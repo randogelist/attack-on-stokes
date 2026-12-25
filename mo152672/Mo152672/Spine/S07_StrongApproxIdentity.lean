@@ -13,20 +13,21 @@ lemma based on S06 and the integral norm estimate.
 namespace OMA.S_mo_152672.Spine
 
 open MeasureTheory
+open ContinuousLinearMap
 open scoped Convolution
 
 variable {d : ℕ}
 abbrev Euc' (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
 /-- A symmetric-scale bump with support shrinking to the origin. -/
-def sobolevBump (n : ℕ) : ContDiffBump (0 : Euc' d) where
+noncomputable def sobolevBump (n : ℕ) : ContDiffBump (0 : Euc' d) where
   rIn := 1 / (2 * ((n : ℝ) + 1))
   rOut := 1 / ((n : ℝ) + 1)
   rIn_pos := by positivity
   rIn_lt_rOut := by
     have hn : 0 < (n : ℝ) + 1 := by positivity
     apply (div_lt_div_iff₀ (by positivity : 0 < 2 * ((n : ℝ) + 1)) hn).2
-    norm_num
+    nlinarith
 
 /-- The outer support radius tends to zero. -/
 theorem sobolevBump_radius_tendsto :
