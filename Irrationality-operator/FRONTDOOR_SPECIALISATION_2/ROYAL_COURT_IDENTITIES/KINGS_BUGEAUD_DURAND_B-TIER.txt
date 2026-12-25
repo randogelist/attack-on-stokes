@@ -686,3 +686,37 @@ Remaining formal source assembly: upper dyadic shell route from the
 finite arithmetic WX-A2 hit-count estimate to geometric cover cost;
 remote capstone joining BD_at_two, lower merge, and strict upper.
 No full CI submission until the exact capstone is assembled.
+
+R18 — Exact upper dyadic shell route and assembled conditional capstone
+Source registration: b1979564c47631d33d3090d998be4b59f09f2cf0
+Delta: +444 Lean source lines (270 UpperShellPrelean, 174 UpperCostPrelean).
+Dependency source inventory: 27 BD modules, 4598 source lines.
+Text scan: no explicit sorry/admit/axiom declarations in these modules
+outside comments; this is NOT a kernel audit.
+
+UpperShellPrelean:
+  shellQ(j)=2^j, shellDepth(t,j)=floor(t*j*delta).
+  BD_shell_radius: Q^-t <= 3^-m <= 3*Q^-t.
+  BD_witness_num_bounds and BD_witness_unbounded: all actual strict
+  approximation witnesses lie in the native p/q alphabet, with
+  arbitrarily large denominators.
+  BD_witness_to_hit: integer residual <= 2*q at the actual cylinder.
+  BD_upper_tail_cover: every point lies in retained hit cylinders beyond
+  every shell cutoff. BD_hitWords_card_le: cover cardinality <= totalHits.
+
+UpperCostPrelean:
+  UpperCountArithmetic = WX-A2 in sufficient finite count form:
+  for t>2 and epsilon>0, H_j <= C*2^((max(delta,2-(1-delta)t)+epsilon)*j).
+  BD_shell_cost_bound: geometric cover cost with exponent beta+epsilon-td.
+  BD_predicted_upper_from_counts: full upper approximation dimension.
+  BD_REMOTE_CONDITIONAL (A : UpperCountArithmetic)
+    (B : ExternalOccupancyArithmetic) : RemoteEndpoint.
+  This is the exact remote declaration, conditional solely on the two
+  explicit finite arithmetic estimates, not an unconditional solution.
+
+Full conditional capstone first serious Leaner-01 request:
+  test commit 8934f830b373777728a1623556a860ee52238b1f
+  requests/bugueaud-durand-conditional-full-r18-b197956-e01.json
+  target +BUGEAUD_DURAND.UpperCostPrelean:leanArts
+  Build status pending; no new native PASS claimed.
+Arithmetic WX remain open; no Left To Solve solution submission.
