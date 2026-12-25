@@ -12,6 +12,7 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.Data.Int.Fib.Lemmas
 import Mathlib.NumberTheory.PellMatiyasevic
 import Mathlib.RingTheory.ZMod.Torsion
 import Mathlib.Data.Nat.Factorization.Basic
@@ -318,3 +319,18 @@ retain compatible compiled artifacts on the native E cache.
 #check LucasLehmer.lucasLehmerResidue
 #check LucasLehmer.order_ω
 #check LucasLehmer.order_ineq
+
+
+/-! ## Fibonacci addition, fast-doubling and gcd transport -/
+#check Nat.fib_add
+#check Nat.fib_two_mul
+#check Nat.fib_two_mul_add_one
+#check Nat.fib_two_mul_add_two
+#check Nat.gcd_fib_add_self
+#check Nat.gcd_fib_add_mul_self
+#check Nat.fastFibAux_eq
+#check Nat.fastFib_eq
+
+/-! ## Integer Fibonacci Cassini and Catalan identities -/
+#check Int.fib_succ_mul_fib_pred_sub_fib_sq
+#check Int.fib_add_sq_sub_fib_mul_fib_add_two_mul
