@@ -368,3 +368,48 @@ Immutable request:
 Read-back verifies all five request fields. State SUBMITTED only.
 QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
 PRECOMPILE_ONLY; no proof candidate is imported.
+
+
+## Namespace correction and Pell/Lucas pre-Lean bridge — request #08
+
+Static source inspection found the Lucas–Lehmer quadratic algebra
+identifiers ω, ωb, ω_mul_ωb, ωb_mul_ω, ωUnit, ωUnit_coe,
+ω_pow_eq_neg_one and ω_pow_eq_one are declared inside namespace
+LucasLehmer.X, not directly inside LucasLehmer. NativeImports/MO428490.lean
+was corrected to use the exact namespace. Duplicate Pell #checks were
+removed.
+
+Replacement request:
+  mo428490-native-precompile-e04-20261225-08
+  source commit 7acb30a6ce79f7976bf830641ac7428b3e6f26c0
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication acknowledgement d613635c47f6f8ad17c3dff0cbfe3f0ff09041fd
+  request read-back SHA 1380f82dc9521bf41bd111d158e4aed42907a344
+
+Read-back verifies all five fields. State SUBMITTED only; worker lifecycle,
+native exit and cache receipt UNKNOWN.
+
+A separate proof-source candidate was prepared:
+  CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Pell.lean
+It identifies the c=4 Lucas-U recurrence with Pell.yn at parameter a=2
+and proves:
+  U4(gcd(m,n)) | gcd(U4(m),U4(n)).
+This is only the easy divisibility direction. The reverse divisibility,
+needed for a full strong-divisibility identity, remains open. The source
+is not imported into the donor-only precompile module and has not been
+compiled.
+
+Line accounting (six tracked Lean source files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 147
+  total 1014
+Baseline 526 lines; net +488 Lean lines.
+Compared with the preceding 955-line snapshot, the Pell bridge adds
+60 lines and namespace cleanup removes one duplicate Pell check line:
+net +59 Lean lines.
