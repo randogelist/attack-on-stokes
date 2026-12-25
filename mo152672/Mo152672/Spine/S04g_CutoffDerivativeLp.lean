@@ -36,7 +36,7 @@ theorem partialDeriv_cutoff_memLp_top
     (i : Fin d) :
     MemLp (partialDeriv i χ) ∞ μ := by
   have hcont : Continuous (partialDeriv i χ) :=
-    ((hχsmooth.fderiv_right (by simp)).clm_apply contDiff_const).continuous
+    ((hχsmooth.continuous_fderiv (by simp)).clm_apply continuous_const)
   have hcompact := partialDeriv_cutoff_hasCompactSupport hχ hχsmooth i
   obtain ⟨C, hC⟩ := hcompact.exists_bound_of_continuous hcont
   exact continuous_memLp_top_of_bound hcont (max C 0)
