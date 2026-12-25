@@ -33,8 +33,8 @@ private theorem orderedWordDeriv_replicate
   induction n with
   | zero => rfl
   | succ n ih =>
-      rw [List.replicate_succ, orderedWordDeriv_append]
-      simp [orderedWordDeriv, ih, Function.iterate_succ_apply']
+      rw [List.replicate_succ]
+      simp [orderedWordDeriv, ih, Function.iterate_succ_apply]
 
 private theorem orderedWordDeriv_flatMap
     {ι A : Type*} (D : ι → A → A) (l : List ι)
@@ -53,7 +53,7 @@ theorem orderedWordDeriv_eq_partialIter
     (α : Fin d → ℕ) (f : SmoothScalar d) :
     ((orderedWordDeriv smoothPartialDeriv (partialIterWord α) f :
       SmoothScalar d) : SmoothEuc d) = partialIter α f.1 := by
-  rw [partialIterWord, orderedWordDeriv_flatMap]
-  rfl
+  simp [partialIterWord, orderedWordDeriv_flatMap,
+    orderedWordDeriv_replicate, partialIter]
 
 end OMA.S_mo_152672.Spine
