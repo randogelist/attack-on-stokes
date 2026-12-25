@@ -1002,3 +1002,98 @@ SEVENTH CROSS-INFERENCE PASS: PAIR SINGULAR SERIES HAS EXACT MEAN ONE
     Active WX count remains 4: D05, D12, D15, D25.
     No active WX closed in this pass.
     D22-D24 are AX on paper only; no native Lean verification is claimed.
+
+
+EIGHTH CROSS-INFERENCE PASS: DIVISIBILITY EXPANSION SHARPENS SHORT-SHIFT SINGULAR SERIES
+
+  D25 REFINEMENT — ERDOS687_SHORT_SHIFT_SINGULAR_SERIES_DISCREPANCY
+    For each odd prime q define
+      b_q = 1 - 1/(q-1)^2,
+      c_q = q/(q-1)^2.
+    Then the local factor has the exact expansion
+      F_q(d) = b_q + c_q * 1_(q|d).
+    Both coefficients are nonnegative and
+      b_q+c_q = q/(q-1).
+
+    For finite P, Q=product_{q in P}q, expand
+      F_P(d)=product_q F_q(d)
+            =sum_{D|Q} c_D * 1_(D|d),
+    where
+      c_D = product_{q|D} c_q * product_{q∤D} b_q >=0.
+    For any interval I of L consecutive integers, the division
+    algorithm gives
+      # {d in I : D|d} = L/D + epsilon_D,
+      |epsilon_D|<=1.
+    Therefore
+      sum_{d in I} F_P(d)
+       = L * sum_{D|Q} c_D/D + sum_D c_D epsilon_D.
+    The main coefficient is exactly one, since it is the product
+    of the local mean-one factors:
+      sum_D c_D/D = product_q (b_q+c_q/q)=1.
+    The D=1 term has epsilon_1=0. Thus
+      |sum_{d in I}F_P(d)-L|
+        <= sum_{D>1}c_D
+        = product_q(b_q+c_q)-product_q b_q
+        = 1/delta_P - product_q b_q
+        <= 1/delta_P.
+    This is a complete finite derivation, uniform in the location of I.
+    It removes the previous crude incomplete-period bound Q/delta_P.
+    Classification: AX, complete on paper.
+    Note: this bounds the singular-series factor only, not the actual
+    survivor pair count.
+
+  CRITICAL LIMITATION — THE TWO-DIMENSIONAL INTERVAL ERROR REMAINS
+    For fixed d, let T_d count n in [1,N] satisfying both shifted
+    survivor constraints for all q in P. CRT gives R_d=Q delta_P^2 F_P(d)
+    allowed classes modulo Q. The elementary interval estimate gives
+      T_d <= (N/Q+1) R_d
+           = N delta_P^2 F_P(d) + Q delta_P^2 F_P(d).
+    Summing over L shifts, the second term contains Q and remains
+    useless when Q>N. D25's improved mean estimate does not remove it.
+    Thus do not infer a survivor pair estimate from the singular-series
+    mean alone.
+
+  D27 — ERDOS687_TWO_DIMENSIONAL_SURVIVOR_RECTANGLE_DISCREPANCY
+    Required replacement:
+      sum_{d in I} T_d
+        <= N delta_P^2 * (L + O(1/delta_P)) + E(N,L,P),
+    with E small enough relative to the pair-variance budget, uniformly
+    in arbitrary residue assignments.
+    This is a count of allowed points in a rectangle [1,N] x I modulo
+    the local two-residue conditions, not a one-dimensional complete
+    residue count.
+    The accumulated modulus Q may be much larger than both side lengths.
+    A proof must exploit the product structure across q without paying
+    one full +1 error per CRT class.
+    Status: WX. This is the sharpened central obstacle.
+
+  POSSIBLE ROUTE FOR D27
+    Expand the two-dimensional indicator using finite Selberg weights
+    in the n and n+dp variables. The pair correlation then becomes a
+    bilinear form with local factors depending on q|d.
+    Average over d only after the expansion; the D25 identity controls
+    the singular-series main term. Bound the total remainder through
+    the existing lcm-row energy identity, keeping the moduli of the
+    two weight divisors at or below a level D<=min(N,L) where interval
+    row errors are summable.
+    The tail of omitted primes/divisors must be bounded uniformly in
+    the arbitrary forbidden residues. This tail estimate is a new
+    arithmetic obligation, not a consequence of the exact expansion.
+
+  UPDATED CLASSIFICATION
+    AX (complete on paper, not yet native-verified):
+      D10, D11, D14, D16, D17, D19, D20, D22, D23, D24, D25.
+    WX:
+      D05 parent estimate.
+      D12 uniform survivor-conditioned first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D27 two-dimensional survivor rectangle discrepancy.
+    Dependency correction:
+      D25 is no longer an active WX; it is AX.
+      D27 refines the actual missing analytic content behind D15/D21.
+      D12 follows if D27 gives a sufficiently strong maximum-occupancy
+      or variance estimate.
+    Active WX count: 5 (D05, D12, D15, D21, D27).
+    No active WX has been closed in this pass.
+    D25 has not been native Lean-verified and is not BX.
