@@ -5,22 +5,24 @@ import Mo152672.Spine.S09_WeakDerivativeTransport
 
 For each compact exhaustion stage there are finitely many derivative
 multi-indices of order at most k. We construct a finite superset by
-bounding every coordinate by k, then filter by total order. The common-scale
-step intersects the finitely many individual convergence tails.
+mapping the finite function space Fin d → Fin (k+1) into natural-valued
+multi-indices, then filter by total order.
 -/
 
 namespace OMA.S_mo_152672.Spine
 
 open MeasureTheory
 open OMA.S_mo_152672
+open scoped ENNReal
 
 variable {d k : ℕ}
 abbrev EucS10 (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
 /-- A finite set containing every multi-index of total order at most k. -/
 def DerivativeIndices (d k : ℕ) : Finset (Fin d → ℕ) :=
-  (Finset.pi Finset.univ (fun _ : Fin d => Finset.range (k + 1))).filter
-    fun α => (∑ i : Fin d, α i) ≤ k
+  (Finset.univ.image fun f : Fin d → Fin (k + 1) =>
+    fun i => (f i).val).filter
+      fun α => (∑ i : Fin d, α i) ≤ k
 
 /-- Common-scale selection contract for one localization stage. -/
 def CommonScaleGoal
