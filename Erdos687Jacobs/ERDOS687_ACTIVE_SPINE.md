@@ -1032,3 +1032,33 @@ decomposition. Naive multiplication of block bounds is not valid.
 
 D118 is AX exact algebra. Block transfer and D100 weighted prime sums
 remain WX. No Lean source delta; no compilation request.
+
+
+## 40. D119-D120: truncated coefficient majorant and Rankin cutoff
+
+D96's valid truncated optimizer bound gives
+  |λ_d*|≤∏_{q|d}(1-g_q)^(-1).
+For α_l=Σ_{lcm(d,e)=l}λ_d*λ_e*, this yields the exact multiplicative
+majorant
+  |α_l|≤W_A(l)=∏_{q|l}(1+(1-g_q)^(-1))².
+Since d,e≤Z, lcm(d,e)≤Z².
+
+With D116's normalized local resonance factor F_q(A), put
+f_q=w_qF_q. For q>2r, g_q≤r/q<1/2, so w_q≤9 and f_q≤9.
+For q>max(2r,diam(A)), E_q(A)=r and f_q≤27/(2r).
+For q≤2r, the crude finite bound w_q≤(q+1)² holds.
+
+D120 applies Rankin with X=Z² and σ=1+1/log X:
+  Σ_{l≤X}∏_{q|l}f_q
+   ≤ X^σ∏_{q≤X}(1+f_q/q^σ)
+   ≪ X C(r)(log X)^9,
+where C(r)=∏_{q≤2r}(1+(q+1)²/q^σ)≤exp(O(r log r)).
+This retains the truncated modulus range; it does not extend the
+unweighted full Boolean Euler product beyond its useful conductor.
+
+Limitation: D120 controls exact zero-frequency assignment mass only.
+It has not incorporated the D97 inverse-sine Fourier multiplier or
+the nonzero prime-character sum, nor shown C(r) fits the survivor
+margin. D95/D100 remains WX.
+D119-D120 are AX finite inequalities / Rankin reduction on paper.
+No Lean source delta; no compilation request.
