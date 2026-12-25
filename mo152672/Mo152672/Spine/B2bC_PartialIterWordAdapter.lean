@@ -53,7 +53,8 @@ theorem orderedWordDeriv_eq_partialIter
     (α : Fin d → ℕ) (f : SmoothScalar d) :
     ((orderedWordDeriv smoothPartialDeriv (partialIterWord α) f :
       SmoothScalar d) : SmoothEuc d) = partialIter α f.1 := by
+  rw [partialIter_eq_partialFold]
   simp [partialIterWord, orderedWordDeriv_flatMap,
-    orderedWordDeriv_replicate, partialIter]
+    orderedWordDeriv_replicate, partialFold]
 
 end OMA.S_mo_152672.Spine
