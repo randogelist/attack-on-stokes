@@ -279,3 +279,15 @@ retain compatible compiled artifacts on the native E cache.
 #check Polynomial.Irreducible.natDegree_dvd_finrank
 #check IntermediateField.finrank_adjoin_simple_eq_one_iff
 #check minpoly.degree_dvd
+
+
+/-! ## Least-prime-factor order forcing (Lucas-Lehmer WX1 donor) -/
+#check Nat.eq_prime_pow_of_dvd_least_prime_pow
+#check Nat.minFac_sq_le_self
+#check Nat.minFac_dvd
+#check Nat.minFac_prime
+#check orderOf_le_card_univ
+#check Fintype.card_units_lt
+#check Units.coeHom
+#check Units.ext
+#check ZMod.neg_one_ne_one
