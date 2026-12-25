@@ -2488,3 +2488,24 @@ outside tested prefix. This is a paper compressed hole schedule;
 native certificate targets finite base states and spectral lifting,
 not yet the full PrefixGridFeasible data. The all-depth condition,
 uniform positive mass floor and summable infinite loss remain open.
+
+NATIVE DELAYED-HOLE GEOMETRY (10:09 CET) — PASS
+DelayedHoleGeometry.lean +230 Lean lines. Source
+a8c7f022aed5436371140d4836ec6e12cb22ae3a.
+https://github.com/randogelist/test/actions/runs/51760457750/job/160014287927
+4017 jobs, exit 0. Six explicit audits use only the standard axioms
+(or a subset). NDS_delayLift_member_succ and ancestor_iff prove exact
+mixed-radix carrier membership after quotienting m binary digits,
+tracking all-zero vector digit count. NDS_delayLift_shift_disjoint
+proves disjointness for offsets >=4 within the 16-state chain.
+NDS_delayLift_descendant_excluded and NDS_delayLift_spatial_hole:
+if a in delayLift n s, the subcell binaryZeroDesc 4 a refines a
+at modulus q_(n+4); every actual carrier cell c at stage n+4+m
+is gridApart from this subcell whenever s+n+4+m<=15.
+Thus the actual spatial persistent-hole property through depth 15
+is now native, not just coarse-state arithmetic. Remaining finite
+prefix assembly: exact mass and common-core budget + dependent arrays.
+Infinite all-depth hole persistence not achieved; cyclic reuse of
+the same base spectrum cannot solve that, due to full coset obstruction.
+Next: variable-radix lift with summable budgets and fixed mass, then
+genuinely nonperiodic spectrum transition to address the sole open B01.
