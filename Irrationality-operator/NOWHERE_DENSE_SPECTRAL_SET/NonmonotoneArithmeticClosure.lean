@@ -226,7 +226,7 @@ theorem NDS_REMOTE_FROM_FIVE_CXs_AND_B01
     ne_top_of_le_ne_top hQ.measure_lt_top.ne (measure_mono (union_subset (hsub n) hbsub))
   have hEN := NDS_GL_change_limit_tendsto T.stage e hcost he
   have hD : Tendsto (fun n => volume.real (GL_change (T.stage n) B)) atTop (𝓝 0) := by
-    simpa [B,measureReal_def] using (ENNReal.continuousAt_toReal ENNReal.zero_ne_top).tendsto.comp hEN
+    simpa [B,measureReal_def,Function.comp_def] using (ENNReal.continuousAt_toReal ENNReal.zero_ne_top).tendsto.comp hEN
   have hSpec n : isSpectral (T.stage n) :=
     KM d _ _ _ ((NDS_gridPair_iff_cyclotomic _ _ _).mpr (T.pair n))
   have hs := NDS_GL_spectral_limit_from_CXs K D C S T.stage B
