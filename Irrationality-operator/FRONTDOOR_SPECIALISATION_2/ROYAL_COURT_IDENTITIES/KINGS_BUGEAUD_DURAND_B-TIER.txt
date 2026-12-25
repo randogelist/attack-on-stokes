@@ -139,3 +139,114 @@ No A-Tierability for the full public target. AR01–AR04 and AN01 are on paper.
 NEW NATIVE SPINE: digit words → coprime Möbius count → cyclic Fourier
 orthogonality → product character → totient main term → arithmetic remainder /
 local occupancy → Hausdorff–Cantelli + quantitative King's Court fusion.
+
+ROUND 3 — ANALYTICAL CLOSURE CONDITIONAL ON TWO FINITE ARITHMETIC ESTIMATES
+STATUS: analytical receiver is fully derived on paper under the named arithmetic
+inputs. No new Lean certification yet; neither arithmetic input has been proved.
+This is NOT a proof of Bugeaud–Durand, nor an A-Tier sign.
+
+01. Replace pointwise WX-B2 by a weaker quadratic prefix-count input.
+For fixed 2<t<t_c, b(t)=δ+2/t-1, 0<u<b(t), take c=2 and
+m=ceil(t log_3(2Q))+2. Each hit word is entirely approximable within q^-t
+by its reduced fraction p/q: distance to its left endpoint <=c/3^m
+and cylinder width 1/3^m, with (c+1)3^-m < (2Q)^-t.
+For sufficiently large Q this word has at most one hit fraction by rational
+separation. Let H_w=H_(m,w)(Q;c), as in AR01-03.
+For any h<=ℓ<=m let
+   S_ℓ(w)=sum_{v of length ℓ extending w} H_v^2.
+This integer is the number of ordered pairs of hit words with common
+prefix of length ℓ and prefix w. In particular S_h(w)=H_w²,
+and S_m(w)=H_w because the depth-m counts are 0 or 1.
+
+WX-B3 (purely finite arithmetic, sufficient, not proved):
+For each t and u as above there exists a constant K(t,u), independent of
+parent word w and depth h, such that for every h and every sufficiently
+large Q (threshold may depend on h), H_w>0 for all admissible w of depth h,
+and
+   sum_{ℓ=h}^m 3^(u(ℓ-h)) S_ℓ(w) <= K(t,u) H_w².
+Equivalent formulation: weighted collision count of pairs of coprime
+ternary hits is at most K times square of the parent hit count.
+A weaker simultaneous cofinal Q condition for finitely many parents also
+suffices. This input is not the Hausdorff dimension statement: it refers
+only to explicit finite sums of integer residue-counts. Insert AR01-03
+for each H_v to express it entirely in digit/Möbius/Fourier arithmetic.
+Pointwise WX-B2 at any exponent >u implies this energy condition by a
+geometric series, since sum of prefix probabilities is one.
+
+02. Quantitative King's Court energy fusion (complete proof conditional on WX-B3).
+Fix u and any 0<s<u. Start with the empty prefix, h_0=0.
+Choose common increasing Q_j with disjoint denominator shells,
+and h_j=m(Q_j)>=j², using WX-B3 for all retained parents of depth h_(j-1).
+Keep every good child word. Assign equal conditional mass to all H_w
+children of each parent w. This defines a consistent cylinder probability
+measure ν on the infinite ternary tree, pushed forward to C.
+Let P_ℓ=sum_{v depth ℓ}ν([v])² be the collision probability of two
+independent paths through level ℓ. For h_(j-1)<=ℓ<=h_j,
+   P_ℓ=sum_{w retained at depth h_(j-1)} ν([w])² S_ℓ(w)/H_w².
+Therefore by WX-B3,
+   sum_{ℓ=h_(j-1)}^{h_j} 3^(u(ℓ-h_(j-1))) P_ℓ <= K P_(h_(j-1)).
+In particular P_(h_j) <= K 3^(-u(h_j-h_(j-1))) P_(h_(j-1)).
+Induction yields P_(h_j) <= K^j 3^(-u h_j).
+For s<u, block sums satisfy
+   sum_{ℓ=h_(j-1)}^{h_j} 3^(sℓ) P_ℓ
+   <= K 3^(s h_(j-1)) P_(h_(j-1))
+   <= K^j 3^(-(u-s)h_(j-1)).
+The sum over j converges since h_(j-1)>=(j-1)². Hence
+   sum_{ℓ>=0} 3^(sℓ) P_ℓ < ∞.
+No atoms: P_(h_j)→0. If two distinct Cantor paths have common prefix of
+length L, the first discrepancy gives |x-y| >= 3^(-L-1).
+Then |x-y|^(-s) <= 3^s 3^(sL) <= 3^s sum_{ℓ=0}^L 3^(sℓ).
+Integrate and use the exact collision identity:
+   I_s(ν)=∫∫ |x-y|^(-s) dν(x)dν(y) <= 3^s sum 3^(sℓ)P_ℓ < ∞.
+Every support path lies in infinitely many hit cylinders for increasing
+shells, hence has irrationality exponent >=t if irrational.
+Rationals have ν-measure zero by non-atomicity.
+For completeness, finite energy implies dimension >=s: the potential
+U_s(x)=∫|x-y|^-s dν(y) is finite ν-a.e.; take a positive-mass subset
+where U_s<=L. For x in that subset, ν(B(x,r))<=Lr^s.
+Restrict ν to that subset, using doubled radii for balls centered outside,
+and apply the definition of Hausdorff s-measure. The subset has positive
+s-Hausdorff measure. Thus dimH(E_t)>=s. Let s↑u and u↑b(t).
+No external dimension conjecture or unproved analytic bridge is used.
+
+03. Intrinsic lower branch (complete on paper, standard construction).
+Choose n_j with sum of preceding forced-block lengths=o(n_j), and force
+ternary digits zero from n_j+1 through ceil(t n_j)+1. Every other digit
+is independent free 0 or 2. Let f(k) count free digit positions <=k.
+At block endpoints f(k)/k→1/t, and within forced blocks ratio decreases;
+between blocks it increases. Thus liminf f(k)/k=1/t.
+The fair-digit measure assigns each occupied level-k cylinder mass 2^-f(k).
+For any s<δ/t, eventually 2^-f(k)<=3^-sk. Bounded cylinder/ball
+intersection multiplicity gives a Frostman s bound. The measure is
+non-atomic and rationals are null. Ternary truncations yield infinitely
+many reduced q^-t approximants for every irrational point (extra zero digit
+ensures strict inequality). Hence dimH(E_t)>=δ/t.
+t=2 is immediate from the same Dirichlet theorem/known Cantor dimension.
+
+04. Upper branch (complete on paper conditional on WX-A2).
+For t>2 and 2<s<t, every x in E_t has infinitely many reduced
+approximants at exponent s. Each dyadic shell can be covered by
+O(H_m(Q;2)) balls of diameter O(Q^-s), m=floor(s log_3 Q).
+AR03 and WX-A2 give H_m≪Q^(max{δ,2-(1-δ)s}+ε).
+Summing dyadically proves dimH E_t<=max{δ/s,δ+2/s-1} by Hausdorff-Cantelli.
+Let s↑t to get the upper target. At t=2, E_2⊂C gives δ upper bound.
+Both branches continuous at crossover t_c.
+
+05. Final formal conditional closure (on paper)
+  [WX-A2 ∧ WX-B3] -> ∀ t≥2,
+      dimH E_t = max(δ/t,δ+2/t-1).
+For t≥t_c, WX-A2 and the intrinsic lower branch suffice.
+For 2<t<t_c, add WX-B3 and the energy fusion receiver.
+No remaining separate analytical hypothesis: only precise arithmetic
+inequalities on explicit finite integer counts remain. The suffix field
+independence from King's Court is NOT used to claim numerical dimension.
+The finite collision criterion is a candidate GP/StrongMeasureman
+attachment (actual declaration compatibility requires verification).
+Sign RED = analytical chain closed conditional on WX-A2 and WX-B3 only;
+not unconditional full theorem, not native Lean PASS, not A-Tierable.
+
+LEAN RECEIVERS TO PREPARE (no sorry/admit):
+BD_COPRIME_HIT_MOBIUS; BD_DIGIT_CHARACTER_PRODUCT;
+BD_TOTIENT_MAIN_TERM; BD_PREFIX_PAIR_COUNT;
+BD_QUADRATIC_COLLISION_FUSION; BD_CANTOR_ENERGY_BOUND;
+BD_INTRINSIC_DIMENSION_LOWER; BD_CONDITIONAL_FULL_DIMENSION.
