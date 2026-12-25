@@ -619,3 +619,40 @@ identification as a source candidate, conditional on IsSquare(D).
 This does not address the nonsplit branch. No Lean compilation or axiom
 audit has occurred; the candidate is not BX. It uses existing donor
 imports, so no additional precompile request was needed.
+
+
+## Nonsplit Frobenius inversion and exact q+1 branch
+
+Created:
+  MO428490_Prelean_FrobeniusNonsplit.lean
+
+Candidate endpoints:
+  frobenius_fixed_mem_range
+  tracePolynomial_root_not_in_range
+  frobenius_sends_traceUnit_to_inv_of_nonsquare
+  traceUnit_order_dvd_card_add_one_of_nonsquare
+
+The key finite-field descent uses X^(#K)-X: its roots over K are
+exactly K, it splits over K, and Splits.mem_range_of_isRoot places
+every root in the algebraic closure inside the base-field image.
+A nonsquare discriminant excludes base-field roots of X²−cX+1.
+Therefore Frobenius cannot fix traceUnit; as it permutes the reciprocal
+root pair, it must send traceUnit to traceUnit⁻¹. This gives ord(t)|q+1.
+
+The split bridge also now includes
+traceUnit_order_dvd_card_sub_one_of_isSquare, giving ord(t)|q−1.
+
+## Exact Legendre-indexed local order theorem
+
+Created:
+  MO428490_Prelean_OrderByCharacter.lean
+
+Candidate:
+  traceUnit_order_legendre_cases
+
+For q prime and D=(a:ZMod q)²−4≠0, it combines the Legendre branch
+classification with the split/nonsplit Frobenius results:
+  (D/q)=+1 ⇒ ord(t)|q−1
+  (D/q)=−1 ⇒ ord(t)|q+1.
+This is the requested q−Legendre(D,q) local order result in its
+two-case form. Source remains uncompiled and unaudited.
