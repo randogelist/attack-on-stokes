@@ -1,0 +1,125 @@
+PCDQ ALGEBRAICITY RESIDUAL — B-TIER
+2026-12-25
+Target: https://github.com/lefttosolve2/open-math-agents/pull/355779
+This is a reduction, not a proof of algebraicity or a submitted solution.
+
+1. NATIVE ANALYTICAL ATTACHMENT (cubic q=1).
+Spine.PCDPhysical.AnalyticConvergence:
+  PC31_VOLUME_TENDSTO
+  PC31_ORDERED_TENDSTO_PHYSICAL
+  PC31_ADAPTIVE_ANALYTIC_TENDSTO
+  PC31_ADAPTIVE_ANALYTIC_POLYNOMIAL_ROOT
+Source: https://github.com/randogelist/attack-on-stokes/blob/d44ec06f2babd34985b52861b123880415476d87/Ising-matching/Spine/PCDPhysical/AnalyticConvergence.lean
+Native convergence receipt: https://github.com/randogelist/test/actions/runs/51660267449
+r_j = pc31AnalyticRoot j converges to c = physicalPC31.
+At any n,j use a_(n,j) = pcdBoxRoot pcdBondBoxes n j.
+PCD_BOND_ALL_LEVELS gives W_n(a_(n,j)) = 1/(j+2), independently of
+the noncomputable choice of adaptive volume.
+
+2. PRIME-LEVEL HEIGHT ESCAPE (new exact paper proof).
+The probability-coordinate polynomial is integral:
+ W_n(Y) = sum_{A connecting boundary} Y^|A| (1-Y)^(|E|-|A|) in Z[Y].
+This is exactly bondW (n+1), not the activity-coordinate rational quotient.
+F_(n,j)(Y)=(j+2)W_n(Y)-1 is nonzero and annihilates a_(n,j);
+F_(n,j)(0)=-1. Source: Spine.BondConcreteFK, Spine.PCDBondOrderedAttachment.
+Let ell be any prime divisor of j+2. Then F_(n,j) reduces to -1 in F_ell[Y].
+Let g be the primitive irreducible integer minimal polynomial of a_(n,j).
+By Gauss's lemma, g divides F_(n,j) in Z[Y]. Reduction modulo ell shows
+both factors are nonzero constants, since their product is the unit -1.
+Consequently ell divides every nonconstant coefficient of g and does not
+divide g(0). For every nonzero integer annihilator P of a_(n,j), g divides P,
+so ell divides lc(P).
+Thus H(g) >= rad(j+2), where H is the maximum absolute coefficient.
+In particular along j=ell-2, H(g)>=ell, uniformly in the chosen volume.
+No fixed nonzero integer polynomial can annihilate the prime-level sequence
+at infinitely many primes. Neither bounded degree nor algebraicity of the
+limit is excluded: only a bounded-height exact-annihilator approach fails.
+This is why the endpoint must use residuals, not exact factor stabilization.
+
+3. EXACT SLICE RESIDUAL RECEIVER.
+By continuity of any P in Q[Y],
+ lim_j P(r_j)=P(c).
+Hence c algebraic iff some nonzero P with rational coefficients satisfies
+ lim_j P(r_j)=0.
+An equivalent repair allows a finite family S of nonzero polynomials and
+ lim_j min_{P in S}|P(r_j)|=0.
+The min is continuous (finite nonempty S); its value at c is zero iff
+one P vanishes there. Equivalently, use the product polynomial prod S.
+PreLean receiver: Spine.PCDPhysical.AlgebraicityResidual, at commit
+75b0503bc680a3e9ed9d1fc54b942775a06c2ca4.
+Three new declarations:
+ PC31_POLYNOMIAL_RESIDUAL_LIMIT
+ PC31_ALGEBRAIC_IFF_RESIDUAL
+ PC31_FINITE_PRODUCT_RESIDUAL
+No kernel receipt yet; these are source-ready only.
+
+4. CX_FK_COMPARISON: rational-to-real curve attachment.
+Literature: Geoffrey Grimmett, The stochastic random-cluster process,
+Theorem 2.2 (2.4)-(2.5):
+https://www.statslab.cam.ac.uk/~grg1000/papers/USrcproc.pdf#page=6
+For q' >= q >=1, finite wired laws are ordered at the same p;
+increasing p to T_(q'/q)(p)=r p/(1-p+r p) with r=q'/q reverses the comparison.
+The inequalities pass to infinite-volume wired laws and one-arm events,
+then to thresholds. Taking infima of percolating parameters gives
+ c_d(q) <= c_d(q') <= T_(q'/q)(c_d(q)).
+For all a in [0,1], the derivative of T_exp(t)(a) in t is at most 1/4
+(including constant endpoint cases). Therefore
+ |c_d(q')-c_d(q)| <= |log(q'/q)|/4.
+This is a literature-based continuity bridge, not an already Lean-proved
+physical real-q backend.
+
+5. ONE ARITHMETIC TARGET PER DIMENSION.
+S_(D,H) = nonzero P in Z[X,Y] with degree_X, degree_Y <= D and
+all |coefficients| <= H, D,H positive integers. Finite, nonempty.
+M_(D,H)(q,y)=min_{P in S_(D,H)} |P(q,y)|.
+
+For rational q>=1, form finite wired FK probability polynomials N_n(X,Y)
+and Z_n(X,Y) by summing X^k_w(A) Y^|A| (1-Y)^(|E|-|A|) over connecting
+and all configurations respectively. The exact ordered root a_(n,j)(q)
+solves (j+2) N_n(q,Y)-Z_n(q,Y)=0 in [0,1] with crossing level 1/(j+2).
+At rational q, denominators clear; polynomial signs at rational Y are
+exact arithmetic. With strict monotonicity and endpoint values, rational
+bisection approximates finite roots to arbitrary prescribed precision.
+For the general native receiver PC_DQ_ORDERED_CONVERGENCE, actual wired-FK
+backend and volume antitonicity are still explicit Lean premises.
+Their on-paper physical interpretation must not be hidden.
+
+Define A_d(D,H):
+ For every q in Q >=1, every integer k>=1, there exists J such that
+ for all j>=J there exists N such that for all n>=N,
+ M_(D,H)(q,a_(n,j)(q)) < 1/k.
+This is a fixed finite-library arithmetic target, not a claim that the
+finite roots themselves obey bounded-height annihilators.
+The two ordered limits are essential. Scalar residual tests may be
+approximated by rational bisection with arbitrary strict margin.
+No effective convergence rate or decisive finite stopping test is claimed.
+
+THEOREM (on paper, relative to physical ordered convergence):
+  exists D,H, A_d(D,H)
+  iff d-dimensional algebraic critical-curve proposal holds.
+
+Proof: For each rational q, continuity of M and the two ordered limits
+give lim_j lim_n M(q,a_(n,j)(q))=M(q,c_d(q)). Condition A is exactly
+that this limit is 0. Thus at each rational q at least one member of the
+same finite library vanishes. The selected polynomial may vary with q!
+Let Q(X,Y)=prod_{P in S} P(X,Y). It is nonzero over Z and vanishes on all
+rational graph points. The CX_FK_COMPARISON continuity extends this to all
+real q>=1. Divide the coefficients of Q as a polynomial in Y by their
+gcd in Q[X], obtaining primitive-in-X R. Clear rational denominators.
+For q not a zero of the removed content, R(q,c_d(q))=0; at the finitely
+many exceptional q use continuity. Gcd 1 gives Bezout over Q[X], so
+R(q,Y) is not the zero polynomial at any real q. This gives exactly the
+nondegenerate integer polynomial required in the proposal.
+Conversely a true relation P is contained in some S_(D,H), and the ordered
+limits yield A_d(D,H).
+
+For d=3, q=1 use the native physical convergence already verified instead
+of the general physical backend. For full d>=2, the arithmetic obligation
+is forall d>=2, exists D,H, A_d(D,H); in Lean the general physical bridge
+must be discharged or cited faithfully as literature separate from it.
+The reduction quantifies over finite libraries, not over a guessed
+low-degree relation or unreliable numerical integer-relation output.
+
+Next: exploit uniform integer-coefficient residual bounds from a geometric
+recurrence or a genuinely fixed-degree elimination identity for the infinite
+critical observable. Neither such a recurrence nor A_d has been proved.
