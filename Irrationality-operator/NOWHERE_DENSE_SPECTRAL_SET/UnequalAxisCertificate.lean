@@ -103,8 +103,10 @@ theorem NDS_unequal_fourier_count (u s t : Fin 2) (i j : Fin 24) :
       (unequalWalshCount u (Nat.xor (unequalSpectrumCode s i) (unequalSpectrumCode t j)) : ℂ) := by
   have hh (k : Fin 11) : unequalLrow t j k < 2 :=
     (binaryWord (d := 11) (unequalSpectrumCode t j) k).isLt
+  have he := NDS_gridMask_aeval 2 (by decide) (unequalCarrier u) (unequalLrow s i) (unequalLrow t j) hh
+  norm_num at he
   unfold unequalFourier
-  rw [← NDS_gridMask_aeval 2 (by decide) _ _ _ hh,NDS_binary_mask_eval_hist,
+  rw [← he,NDS_binary_mask_eval_hist,
     Fin.sum_univ_two,NDS_binary_root_two]
   simp only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one,mul_neg_one]
   unfold unequalWalshCount unequalHist
