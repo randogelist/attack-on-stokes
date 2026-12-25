@@ -109,3 +109,41 @@ B2b is WX. The ordered-subset derivation is the proposed proof route. The abstra
 The complete Lean induction, smooth commutation adapter, and distributional
 localization theorem remain open. No bridge closure or Lean verification
 is claimed.
+
+
+## Instantiation audit — important correction
+
+The first abstract Lean module currently states additivity and the product
+rule for every function X → R. That is stronger than the actual
+coordinate derivative operator supports: Mathlib's totalized fderiv is
+not additive on arbitrary non-differentiable functions (cancellation can
+make f+g differentiable when neither summand is).
+
+Therefore the abstract theorem must NOT be claimed as directly
+instantiable with partialDeriv on the full function space.
+
+Correct formulation: restrict the operator algebra to the smooth
+subalgebra. There are two sound implementation routes:
+
+A. Define SmoothScalar d := {f : Euc d → ℝ // ContDiff ℝ ∞ f}, with
+pointwise zero/add/mul. Define coordinate differentiation as a map
+SmoothScalar d → SmoothScalar d, using smoothness of fderiv evaluation.
+Prove:
+- D_i 0 = 0;
+- D_i(f+g) = D_i f + D_i g, by fderiv_add;
+- D_i(fg) = D_i f*g + f*D_i g, by S04a;
+- D_i preserves SmoothScalar.
+
+Then instantiate orderedWord_leibniz on this subtype algebra.
+
+B. Generalize orderedWord_leibniz with a Good predicate closed under
+zero, addition, multiplication and each D_i; require additivity and
+Leibniz only for Good inputs. Prove by induction that every ordered
+subword derivative of a Good function remains Good.
+
+Route A is easier to audit because the subtype carries the smoothness
+invariant in its type. Route B is more reusable but has more dependent
+induction bookkeeping.
+
+Until this restriction is implemented, B2bA is an abstract algebraic
+candidate only, not a proved bridge to the frozen partialIter operator.
