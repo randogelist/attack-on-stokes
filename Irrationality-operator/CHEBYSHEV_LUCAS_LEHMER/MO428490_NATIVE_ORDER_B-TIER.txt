@@ -1244,3 +1244,54 @@ The #06 expansion added 19 lines over the prior 118-line NativeImports
 version (+19 total and +19 delta).
 
 Remaining WX endpoints: 4
+
+
+39. COPRIME FACTORIZATION / PELL SUBTRACTION PRECOMPILE #07
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  16e8d0a7135995f78ff398dda806066ae52e92c4
+Additional native donors:
+  Pell.yz_succ_succ
+  Pell.yz_sub
+  Pell.y_mul_dvd
+  Nat.factorization_lcm
+  Nat.factorization_div
+  Nat.factorization_mul_apply_of_coprime
+  Nat.factorization_eq_of_coprime_left
+  Nat.factorization_eq_of_coprime_right
+  Nat.Prime.pow_dvd_iff_le_factorization
+  padicValNat_mul_pow_left
+  padicValNat_mul_pow_right
+
+Use: index subtraction for the c=4 Pell/Lucas sequence; exact
+factorization decomposition for coprime factors; and explicit p-adic
+exponents in the q^e allocation. These are native donors only and do not
+prove the required factor coprimality or exclude composite N.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-07
+  Test request file requests/mo428490-native-precompile-e04-20261225-07.json
+  publication acknowledgement 775ea7e87baf51916ca1f1621df7e5e04030e123
+  request read-back SHA 45c8d8131f7bb565b9f0e545444fd56da4d4ce37
+  source commit 16e8d0a7135995f78ff398dda806066ae52e92c4
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 148
+  total 955
+Baseline 526 lines; net +429 Lean lines.
+The #07 donor expansion added 11 lines over the prior 137-line
+NativeImports version (+11 total and +11 delta).
+
+Remaining WX endpoints: 4
