@@ -11482,3 +11482,129 @@ Thus the complete corrected identity is
 This correction changes the scale of the conditional variance
 and must be used in any subsequent estimate. D426-D427 remain
 valid; D428's prior diagonal term is withdrawn.
+
+
+
+## 373. D430 — Dyadic fiber-length split for the deterministic column maxima
+
+Fix the small-prime survivor set
+  S={n≤B:n≠a(q) (mod q) for all q≤z}, N=|S|.
+For p>z and a residue b mod p, write n=b+ph. The admissible
+h lie in a consecutive interval J_{p,b} of length
+  L_p≤B/p+1,
+and the small-prime conditions become one forbidden residue
+class modulo each q≤z:
+  h≠(a(q)−b)p^{-1} (mod q).
+
+Thus every column maximum in D429 is a dimension-one sifted
+count on an interval of length L_p, with arbitrary forbidden
+classes modulo q≤z.
+
+Choose a fixed ε∈(0,1). A classical dimension-one upper
+linear sieve with level D_p=L_p^{1−ε} has sieve parameter
+  s_p=log D_p/log z
+      =(1−ε)log L_p/log z.
+It is nontrivial when s_p>1, equivalently
+  L_p>z^{1/(1−ε)}.
+Ignoring endpoint constants, this covers dyadic blocks
+  P < B/z^{1/(1−ε)}.
+
+In those blocks, the candidate uniform column bound is
+  max_b M_p(b)
+    ≤ L_p V(z) F_1(s_p)+Err_p,
+where F_1 is the dimension-one upper-sieve function and
+Err_p is the finite Selberg remainder. The exact remainder
+must be summed over p and cannot be omitted.
+
+Summing the main terms over a dyadic block gives
+  Σ_{p∼P} max_b M_p(b)
+    ≲ [B V(z)/log P] F_1(s_P)
+      + Σ_{p∼P}Err_p,
+because π(P)≈P/logP and L_p≈B/P.
+
+This identifies a rigorous route for the lower/middle
+dyadic blocks, conditional on a uniform finite-level sieve
+remainder and on the total main-term constant fitting inside
+the PAP margin (1−H)N.
+
+
+## 374. D431 — The short-fiber obstruction begins at P≈B/z
+
+As P approaches B/z, L_p approaches z and s_p approaches
+1−ε. Beyond this point the level D_p=L_p^{1−ε} cannot
+exceed z, so the standard upper-sieve fundamental lemma
+does not reach all forbidden primes q≤z.
+
+For P>B/z, one has L_p<z. The direct upper-sieve estimate
+then only controls the truncated roughness condition q≤D_p,
+not the full condition q≤z. Its natural density is about
+1/log D_p rather than 1/log z, a loss of order
+log z/log L_p.
+
+The trivial column bound is
+  M_p(b)≤L_p,
+which after summing p∼P costs O(B/logP) per dyadic block.
+There are O(log x) such blocks and this is too large
+relative to N≈B/log z.
+
+Thus the deterministic column-maxima strategy naturally
+splits into:
+  (I) P≤B/z^{1/(1−ε)}: dimension-one upper sieve may apply;
+  (II) P>B/z^{1/(1−ε)}: short-fiber regime, requiring
+       a genuinely averaged or structured estimate for
+       rough numbers in short arithmetic progressions.
+
+This is the same transition seen in D356, now expressed
+directly at the column-maxima level. It is not resolved by
+the conditional variance D426.
+
+
+## 375. D432 — Main-term budget audit for the sieve-accessible blocks
+
+Assume provisionally the D430 bound with negligible total
+remainder. Since N≈B V(z) and
+  H=Σ_{z<p≤x}1/p→log(1/θ),
+the expected main contribution from the sieve-accessible
+blocks is
+  B V(z) Σ_{p in accessible} F_1(s_p)/p.
+
+To fit the total PAP budget, one needs the combined
+accessible and short-fiber estimates to satisfy
+  Σ_{p in accessible}F_1(s_p)/p
+   + (short-fiber normalized contribution)
+    < (1+o(1)) (N/(B V(z))).
+The target right side is approximately one, while the
+unweighted full prime harmonic mass is H≈0.916.
+
+Since F_1(s)≥1 in the usual upper-sieve normalization,
+the sieve main term alone may consume more than the
+available budget unless its level is large enough that
+F_1(s_p) is sufficiently close to one, or a sharper
+Selberg weight is used. Therefore D430 is only a route
+for a portion of the prime range; its constants must be
+audited before treating it as a closure.
+
+No numerical F_1 value or finite remainder is assumed here.
+
+
+## 376. D433 — Updated critical split
+
+The deterministic column-maxima problem is now split at
+  P_*≈B/z^{1/(1−ε)}.
+
+Below P_*:
+  use the dimension-one upper sieve in each p-fiber,
+  with explicit finite-level remainders and a summed
+  strict-margin audit.
+
+Above P_*:
+  use a short-fiber estimate that retains the full
+  q≤z roughness condition and averages over p and/or b.
+  Generic truncated sieve and trivial L_p bounds are too weak.
+
+The upper branch remains the principal obstruction because
+it includes primes with B/p<z, where the short fiber cannot
+support a sieve level reaching z.
+
+D430-D433 are a precise route decomposition, not a proof.
+The single active primitive WX remains PAP-687.
