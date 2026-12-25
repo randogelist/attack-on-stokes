@@ -75,6 +75,7 @@ theorem NDS_GL_late_separation_of_change {d : ℕ}
       _ ≤ _ := norm_sub_le _ _
   have hzero : F 0 = (volume.real B : ℂ) := NDS_GL_fourier_zero_mass B
   rw [hzero,Complex.norm_real,Real.norm_eq_abs,abs_of_pos hM] at ht
+  rw [hzero] at hnear'
   linarith [hN n hn]
 
 def GL_slotLo {d : ℕ} (r : ℝ) (z : Fin d → ℤ) : X d :=
