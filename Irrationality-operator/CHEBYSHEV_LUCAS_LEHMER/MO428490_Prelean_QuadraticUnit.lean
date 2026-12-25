@@ -248,6 +248,19 @@ theorem local_lucas_product_zero_iff_order_alternative
           (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c)
           (traceUnit (K := ZMod q) c) ht htrace hdistinct).mpr hB
 
+/-- Exact M±k form of the prime-local Lucas product criterion. -/
+theorem local_lucas_product_zero_iff_order_Mk
+    (q : ℕ) [Fact q.Prime] (c : ZMod q) (hD : c^2 ≠ 4)
+    (M k A B : ℕ) (hsum : A+B=M) (hdiff : A-B=k) (hBA : B≤A) :
+    lucasTraceU A (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c) *
+      lucasTraceU B (algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c) = 0
+      ↔ orderOf (traceUnit (K := ZMod q) c) ∣ M+k ∨
+        orderOf (traceUnit (K := ZMod q) c) ∣ M-k := by
+  have hA : 2*A = M+k := by omega
+  have hB : 2*B = M-k := by omega
+  simpa [hA, hB] using
+    local_lucas_product_zero_iff_order_alternative q c hD A B
+
 theorem traceUnit_ne_inv (c : K)
     (hD : c^2 ≠ 4) :
     traceUnit c ≠ (traceUnit c)⁻¹ := by
