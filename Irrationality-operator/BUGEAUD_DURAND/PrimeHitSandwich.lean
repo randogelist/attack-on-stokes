@@ -91,8 +91,9 @@ theorem BD_prime_interior_raw {M a p b : ℕ} (hp : p.Prime)
     have he : b=p := by omega
     subst b
     have hh := (abs_le.mp hres).1
+    push_cast at hh
     have hm := mul_lt_mul_of_pos_left ha1Z hpZ
-    linarith only [hh,hm]
+    nlinarith only [hh,hm]
   exact (Nat.coprime_of_lt_prime hb0 hbp hp).symm
 
 /-- The conservative frozen window yields an actual reduced prime
