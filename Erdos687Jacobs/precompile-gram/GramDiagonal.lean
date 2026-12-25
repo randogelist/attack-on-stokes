@@ -60,9 +60,6 @@ theorem Diagonal.expand {D : Finset ℕ} {w : ℕ → ℝ}
       intro l hl
       rw [pow_two, Finset.sum_mul]
       simp only [Finset.mul_sum]
-      refine Finset.sum_congr rfl ?_
-      intro d hd
-      ring
 
 /-- The project-native normalized Gram certificate has exact reciprocal
 mass. This is the finite algebraic receiver for D94 variable-density forms. -/
