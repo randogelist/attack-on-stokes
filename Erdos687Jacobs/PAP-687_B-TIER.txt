@@ -10222,3 +10222,134 @@ still has to be used to establish the exponential excess bound.
 
 The previous p/log p target is withdrawn as impossible.
 Active primitive WX remains one: PAP-687/HM.
+
+
+
+## 330. D393 — Global CRT translation of the frozen PAP endpoint
+
+Let P(x)=∏_{p≤x}p and choose R modulo P(x) by CRT:
+  R≡a(p) (mod p) for every prime p≤x.
+Put I_R=[1−R,B−R]∩Z and m=n−R.
+
+Then the frozen small-prime set is exactly
+  S_R={m∈I_R : gcd(m,P(z))=1}.
+For every p∈(z,x],
+  n≡a(p) (mod p) iff p|m.
+
+Therefore the PAP occupancy sum has the exact translated-rough
+integer representation
+  Σ_{z<p≤x} #{m∈I_R :
+       gcd(m,P(z))=1, p|m}
+    = Σ_{m∈I_R, gcd(m,P(z))=1} ω_{(z,x]}(|m|),
+where
+  ω_{(z,x]}(u)=#{p prime:z<p≤x, p|u}.
+The convention ω(0)=π(x) applies if m=0; that value is
+not rough because gcd(0,P(z))=P(z)>1 for z≥2.
+
+Thus PAP-687 is exactly the uniform translated-interval
+inequality
+  Σ_{m∈I_R, gcd(m,P(z))=1} ω_{(z,x]}(|m|)
+    < #{m∈I_R:gcd(m,P(z))=1},
+for every CRT residue R modulo P(x).
+
+This is an exact equivalence of formulations, not a proof.
+It makes the target a first moment of the number of medium
+prime factors of translated z-rough integers.
+
+
+## 331. D394 — Relation to the Jacobsthal gap problem; strict strength distinction
+
+The survivor conclusion D12 is equivalent to:
+  every interval I_R of B consecutive integers contains
+  at least one integer coprime to P(x).
+
+This is the assertion that the Jacobsthal gap of the primorial
+P(x) is at most B (up to the conventional endpoint offset).
+
+PAP-687 is stronger: it asserts that the total number of
+prime divisibility incidences p∈(z,x] among the z-rough
+integers in I_R is strictly smaller than the number of such
+rough integers. The finite union bound then gives the
+Jacobsthal survivor.
+
+The converse is not valid: existence of one survivor does
+not imply the occupancy sum inequality. Do not identify
+PAP-687 with the Jacobsthal gap statement.
+
+This relation is a valuable literature interface:
+- Jacobsthal bounds may prove the downstream survivor D12
+  directly, bypassing PAP's stronger occupancy budget;
+- they do not close the frozen PAP-687 endpoint unless a
+  separate argument upgrades survivor existence to the
+  average prime-incidence inequality.
+
+The project goal and frozen PAP interface are unchanged.
+
+
+## 332. D395 — Prime-factor multiplicity interpretation
+
+For each nonzero m∈I_R with gcd(m,P(z))=1,
+  ω_{(z,x]}(|m|)
+is the number of distinct prime factors of |m| in (z,x].
+PAP-687 asks that its average over the translated z-rough
+population be strictly less than one:
+  (1/N_R) Σ_{m∈I_R, gcd(m,P(z))=1}
+       ω_{(z,x]}(|m|) < 1.
+
+This is exact. It is not a bound on Ω(m), the prime factors
+counted with multiplicity, and it does not count prime
+factors larger than x.
+
+The formulation may admit a Buchstab decomposition by the
+least prime factor in (z,x], followed by a cofactor count.
+However, the translated interval I_R can be located anywhere
+modulo P(x), so the cofactor ranges inherit an arbitrary
+large translation. Uniform short-interval estimates are
+still required.
+
+
+## 333. D396 — Prime-first decomposition of the translated rough moment
+
+Interchanging the prime and integer sums in D393 gives
+  Σ_{z<p≤x} Σ_{m∈I_R,p|m,gcd(m,P(z))=1}1
+  =Σ_{z<p≤x}
+      #{k∈Z: pk∈I_R, gcd(k,P(z))=1}.
+
+Since p>z, p is coprime to P(z), so
+  gcd(pk,P(z))=1 iff gcd(k,P(z))=1.
+Hence the p-fiber is exactly the number of z-rough integers
+in the interval I_R/p={k:pk∈I_R}.
+
+This recovers D140 in the global CRT coordinates and shows
+that the prime-fiber short intervals are all dilates of one
+common translated interval, not independent shifts.
+
+For p≈x their lengths are ≈B/x≈log²x(loglog x)^A;
+for p≈z their lengths are ≈B/z≈x^{3/5}polylog(x).
+The locations are tied to the same R and the same interval I_R.
+
+This is the exact arithmetic coupling that any Buchstab,
+dispersion, or large-sieve argument must preserve.
+
+
+## 334. D397 — Canonical spine update: translated rough first moment
+
+Insert after S2:
+  D393: global CRT translation of PAP to translated rough
+        integer prime-factor incidence;
+  D394: PAP strictly stronger than Jacobsthal survivor;
+  D395: exact mean number of distinct medium prime factors;
+  D396: prime-first cofactor interval decomposition.
+
+The preferred analytic target can now be stated in two
+equivalent ways:
+  (i) occupancy: Σ_{p} M_p(a(p))<N;
+  (ii) translated rough mean:
+       Σ_{m∈I_R, P^-(|m|)>z} ω_{(z,x]}(|m|)<N_R.
+
+The second form is better for connecting to Buchstab
+identities and rough-number factorization. It does not remove
+the uniformity in R.
+
+Active primitive WX remains one: prove the translated
+rough mean-incidence inequality uniformly in R.
