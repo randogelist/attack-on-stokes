@@ -38,6 +38,15 @@ private theorem orderedWordDeriv_list_sum
   | nil => simp [hzero]
   | cons a l ih => simp [hadd, ih]
 
+private theorem list_sum_map_add
+    (l : List (List ι × List ι))
+    (F G : (List ι × List ι) → A) :
+    (l.map (fun p => F p + G p)).sum =
+      (l.map F).sum + (l.map G).sum := by
+  induction l with
+  | nil => simp
+  | cons p l ih => simp [ih, add_assoc]
+
 theorem orderedWord_leibniz
     (D : ι → A → A)
     (hadd : ∀ i a b, D i (a + b) = D i a + D i b)
@@ -51,7 +60,7 @@ theorem orderedWord_leibniz
   | cons i w ih =>
       change D i (orderedWordDeriv D w (a * b)) =
         ((orderedWordSplits (i :: w)).map (orderedWordTerm D a b)).sum
-      rw [ih, orderedWordDeriv_list_sum D hadd hzero i]
+      rw [ih, orderedWordDeriv_list_sum D hadd hzero i, List.map_map]
       have hterm (p : List ι × List ι) :
           D i (orderedWordTerm D a b p) =
             orderedWordTerm D a b (i :: p.1, p.2) +
@@ -59,24 +68,28 @@ theorem orderedWord_leibniz
         simpa [orderedWordTerm, orderedWordDeriv] using
           hmul i (orderedWordDeriv D p.1 a) (orderedWordDeriv D p.2 b)
       have hmap :
-          List.map (D i) ((orderedWordSplits w).map (orderedWordTerm D a b)) =
+          List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w) =
           List.map
             (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
               orderedWordTerm D a b (p.1, i :: p.2))
             (orderedWordSplits w) := by
-        calc
-        ((List.map (D i ∘ orderedWordTerm D a b) (orderedWordSplits w)).sum)
+        apply List.map_congr_left
+        intro p hp
+        exact hterm p
+      rw [hmap]
+      calc
+        (List.map
+          (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
+            orderedWordTerm D a b (p.1, i :: p.2))
+          (orderedWordSplits w)).sum
             =
-          (List.map
-            (fun p => orderedWordTerm D a b (i :: p.1, p.2) +
-              orderedWordTerm D a b (p.1, i :: p.2))
-            (orderedWordSplits w)).sum := by
-              exact congrArg List.sum hmap
-        _ =
           (List.map (fun p => orderedWordTerm D a b (i :: p.1, p.2))
             (orderedWordSplits w)).sum +
           (List.map (fun p => orderedWordTerm D a b (p.1, i :: p.2))
-            (orderedWordSplits w)).sum := hsum (orderedWordSplits w)
+            (orderedWordSplits w)).sum := by
+              exact list_sum_map_add (orderedWordSplits w)
+                (fun p => orderedWordTerm D a b (i :: p.1, p.2))
+                (fun p => orderedWordTerm D a b (p.1, i :: p.2))
         _ =
           ((orderedWordSplits (i :: w)).map (orderedWordTerm D a b)).sum := by
               simp [orderedWordSplits, List.map_append, List.sum_append,
