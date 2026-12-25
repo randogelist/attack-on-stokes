@@ -624,3 +624,138 @@ UPDATED ACTIVE OBLIGATIONS
   D06 remains a stronger optional child.
   AX: D10, D11, D14 (complete on-paper finite identities; Lean verification
   still pending).
+
+
+FIFTH CROSS-INFERENCE PASS: MULTIPLICATIVE SURVIVAL RECURRENCE AND FOURIER DISCREPANCY
+
+  CORRECTION to the aggregate budget:
+    It is not enough to prove sum_p |R_p| < |S_0| by a coarse bound.
+    The target survivor scale is about N/log x, whereas |S_0| is about
+    N/log z. The large-prime stages are expected to remove almost all of
+    S_0, leaving the multiplicative Mertens factor log z/log x.
+    Therefore the right budget must preserve the product of stage
+    survival factors.
+
+  D16 — ERDOS687_MULTIPLICATIVE_FIRST_REMOVAL_RECURRENCE
+    Let S_0 be finite, and at stage i let R_i subset S_(i-1),
+    S_i = S_(i-1) \ R_i.
+    Suppose for 1<=i<=m:
+      |R_i| <= alpha_i |S_(i-1)| + e_i,
+      0<=alpha_i<=1, e_i>=0.
+    Then:
+      |S_i| >= (1-alpha_i)|S_(i-1)| - e_i.
+    Iterating gives the exact lower bound
+      |S_m| >= |S_0| prod_{i=1}^m(1-alpha_i)
+        - sum_{i=1}^m e_i prod_{j=i+1}^m(1-alpha_j).
+    Proof: induction on m; multiply the previous lower bound by
+    (1-alpha_m)>=0 and subtract e_m. This is a complete on-paper
+    derivation. Classify D16 as AX.
+    It sharpens D13: the required error budget is
+      sum_i e_i prod_{j>i}(1-alpha_j)
+        < |S_0| prod_i(1-alpha_i),
+    not merely sum_i e_i < |S_0|.
+
+  PRIME SPECIALIZATION:
+    Order primes z<p_1<...<p_m<=x.
+    If one could prove uniformly in all previous residue assignments:
+      |R_i| <= |S_(i-1)|/p_i + e_i,
+    then
+      |S_m| >= |S_0| prod_{z<p<=x}(1-1/p)
+        - sum_i e_i prod_{p_j>p_i}(1-1/p_j).
+    Mertens' product gives
+      prod_{z<p<=x}(1-1/p) asymp log z/log x.
+    If the small-prime survivor input gives
+      |S_0| >= c N/log z
+    and the weighted error is o(N/log x), then
+      |S_m| >= (c' + o(1)) N/log x > 0.
+    At N=x(log x)^2(loglog x)^C this is of order
+      x log x (loglog x)^C.
+    This is the correct quantitative endpoint for the first-removal route.
+    The conditional estimate with e_i is NOT proved; it is D12.
+
+  D17 — ERDOS687_STAGE_RESIDUE_DISCREPANCY
+    For any finite S subset [1,N], prime p, and residue a mod p, write
+      c_r = #{n in S : n=r mod p}, r in Z/pZ.
+    Fourier inversion gives
+      c_a - |S|/p
+        = (1/p) sum_{h=1}^{p-1} S_hat(h) e_p(-ha),
+      where S_hat(h)=sum_{n in S} e_p(hn).
+    Therefore uniformly in a:
+      |c_a-|S|/p| <= (1/p) sum_{h!=0}|S_hat(h)|.
+    Parseval gives the exact variance identity
+      sum_a (c_a-|S|/p)^2
+        = sum_r c_r^2 - |S|^2/p
+        = (1/p)sum_{h!=0}|S_hat(h)|^2.
+    Also max_a deviation is bounded by the square root of this variance.
+    These are complete finite Fourier derivations. Classify D17 as AX.
+    The missing input is a sufficiently strong uniform bound for the
+    nonzero Fourier coefficients (or residue occupancy variance) of the
+    actual successive survivor sets S_(i-1). No such bound is currently
+    established by the project.
+
+  CROSS-INFERENCE TO GROSS ARITHMETIC BREAKTHROUGH
+    Source:
+      attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+      GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v35_20261211.txt
+    Relevant identities:
+      BX-61: energy Fourier autocorrelation identity.
+      BX-62: short-interval Fourier discrepancy inequality.
+      BX-63: synchronized target-window Markov selection.
+      BX-66: global trace boundedness -> weak-* precompactness.
+    Reusable mathematical core:
+      A finite nonnegative function/energy on a cyclic group has a
+      Fourier expansion; averaging over an interval isolates the zero
+      mode plus nonzero modes weighted by normalized geometric sums.
+      The sum of the geometric weights is O((N/M) log(2N)).
+      Thus short-interval discrepancy is bounded by
+        O((N log N/M) max_{h!=0}|FourierCoefficient(h)|).
+    Erdős 687 adapter:
+      Apply Fourier inversion to the residue occupancy function c_a
+      of S_(i-1) modulo p. This gives D17's exact discrepancy formula.
+      To make it useful, one needs cancellation of the nonzero modes
+      uniformly over all prior residue assignments and all primes p.
+    Evidence boundary:
+      GAB BX-61/62 concern a different Gross/Dirichlet energy family.
+      Their formal statements do not directly prove a bound for
+      Erdős survivor indicators. Only the finite Fourier/geometric-sum
+      method transfers without a new arithmetic adapter.
+    Candidate provider:
+      ERDOS687_UNIFORM_SURVIVOR_FOURIER_DECAY.
+      Status: WX, not proved.
+
+  IMPORTANT OBSTRUCTION / NO FALSE TRANSFER:
+    For an arbitrary finite S, no nontrivial uniform residue-distribution
+    estimate follows from |S| alone. S may itself be contained in one
+    residue class modulo p, giving c_a=|S|.
+    The previous forbidden classes define a special S, but proving that
+    this structure prevents concentration is precisely the missing
+    arithmetic theorem.
+    A generic positive Gram identity or global trace bound does not
+    imply max_a discrepancy control. The GAB source itself explicitly
+    distinguishes global averaging from local short-window control;
+    the same distinction applies here.
+
+  REVISED ACTIVE DEPENDENCIES
+    AX (complete on paper, not yet native-verified):
+      D10 first-removal ledger.
+      D11 general CRT interval row error.
+      D14 periodic survivor-conditioned CRT row identity.
+      D16 multiplicative first-removal recurrence.
+      D17 finite Fourier discrepancy / Parseval variance.
+    WX:
+      D05 parent estimate Y(x)=O(x log^2 x (loglog x)^C).
+      D12 uniform survivor-conditioned first-removal estimate
+          |R_p| <= |S_prev|/p + e_p, with an aggregate weighted error.
+      D15 periodic-to-short-interval transition after accumulated modulus
+          exceeds the interval length.
+      D18 uniform nonzero Fourier/occupancy-energy bound for the
+          successive survivor sets, sufficient to supply D12.
+    D13 is now a consequence of D12 plus D16 and the Mertens product
+    estimate; it is not an independent primitive obligation.
+    D08/D09 remain inactive alternatives.
+    D06 remains a stronger optional child.
+
+  STATUS
+    Active WX count: 4 (D05, D12, D15, D18).
+    No active WX has been closed by this cross-inference pass.
+    D16/D17 are AX on paper only; no Lean verification is claimed.
