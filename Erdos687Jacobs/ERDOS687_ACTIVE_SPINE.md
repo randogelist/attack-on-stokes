@@ -1254,3 +1254,37 @@ Conclusion: the principal character aggregate is controlled before
 outer normalization. The nonprincipal part needs a mean-value
 large sieve over moduli/frequencies or a short-modulus/large-prime
 decomposition. D95/D100 remains WX.
+
+
+## 47. D137-D138: coherent multiplicative-character recombination
+
+Instead of applying character expansion separately for each additive
+frequency h and summing absolute values, define the single moving
+fiber-count function
+  G(u)=#{k∈K_l(A): a-u*k mod l ∈ [0,s)}
+on U_l, where K_l(A) is the CRT product of the distinct local
+offset-residue sets.
+
+Fourier inversion gives
+  G(u)=Σ_h c_l(h,s)e_l(-ha)Σ_{k∈K_l(A)}e_l(huk).
+Expand G once in multiplicative characters:
+  G(u)=Σχ Cχχ(u).
+Then C_{χ0}=E_u G(u), which is the D133-D134 principal mean, and
+  Σ_{χ≠χ0}|Cχ|²=Var_{u∈U_l}(G(u)).
+This retains all h-cancellation before the GRH estimate.
+
+D138 expands the variance exactly into pair incidences:
+  E_u G(u)²
+   =Σ_{k,k'∈K_l(A)}
+      P_u(a-uk∈[0,s), a-uk'∈[0,s)).
+The pair pattern is stratified by g=gcd(k-k',l), with exact
+multiplicity
+  ∏_{q|g}ν_q(A) * ∏_{q|l/g}ν_q(A)(ν_q(A)-1).
+The difference coordinate u(k-k') is uniform on its reduced-residue
+orbit, but the common absolute-position condition remains global.
+No local independence is asserted.
+
+This replaces D135's h-wise triangle inequality by one variance
+problem. A uniform interval-pair incidence bound for Var(G), followed
+by a mean-value large sieve over moduli, is now the preferred route.
+D95/D100 remains WX.
