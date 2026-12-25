@@ -1075,3 +1075,86 @@ is the one to use in all subsequent scale calculations.
 
 No other D157/D158 identities are changed. This correction does not
 promote the open high-moment estimate.
+
+
+## 31. D160 — Large-prime labels as Beatty indices in the global CRT period
+
+Continue from D153. Let P=P(z), choose the CRT shift R, and
+write the large-prime residue c_p∈{0,…,p−1} for m=n−R.
+
+Because gcd(p,P)=1, every c_p has a unique representation
+  c_p ≡ k_p P (mod p),  0≤k_p<p.
+Define
+  b_p=floor(k_p P/p),
+so
+  k_p P = c_p + p b_p.
+The map k_p↦c_p is a bijection modulo p. Thus arbitrary large-prime
+labels are equivalently arbitrary indices k_p∈{0,…,p−1}.
+
+Every hit m≡c_p mod p is uniquely m=c_p+pt. Put u=t+b_p.
+Then
+  m=k_p P+p u.
+Since gcd(p,P)=1,
+  gcd(m,P)=1 iff gcd(u,P)=1.
+The original interval condition 1≤m+R≤B becomes
+  (1−R−k_pP)/p ≤ u ≤ (B−R−k_pP)/p,
+with the exact integer endpoints given by ceiling/floor.
+Therefore
+  T_p(R,c_p)
+   =#{u in J_{p,R,k_p}:gcd(u,P)=1},
+where J_{p,R,k} is a consecutive interval of length B/p+O(1)
+whose location is
+  J_{p,R,k}≈[(-R-kP)/p,(B-R-kP)/p].
+
+This is an exact reindexing. It exposes the large-prime labels as
+sampling the P-periodic rough-number indicator on p short intervals
+whose locations advance by P/p as k increases. The short intervals
+are distributed across one full CRT period, but their total length
+over all k is only B, not P.
+
+D160 does not itself bound the maximum over k. It gives a new
+geometric interpretation: PAP asks for a uniform bound on the
+largest rough-number count among these p equally spaced short
+windows, summed over p.
+
+## 32. D161 — Exact average over all large-prime labels
+
+For fixed p and fixed initial set S, the map k↦c=kP mod p is a
+bijection of Z/pZ. Therefore
+  (1/p)Σ_{k=0}^{p-1}T_p(R,k)
+    =(1/p)Σ_{c mod p}#{m∈T_R:m≡c mod p}
+    =N_R/p.
+This is exact and independent of R.
+
+Hence
+  max_k T_p(R,k)=N_R/p+D_p(R),
+where D_p(R) is the maximal positive residue discrepancy. The
+adversarial PAP sum is bounded by
+  HN_R+Σ_pD_p(R).
+This recovers D141, now interpreted as the total excess of the
+largest sampled rough-number window over the average window.
+
+The D160 Beatty-window picture suggests a possible route: bound
+the maximum window count by a mean plus a local maximal inequality
+for the P-periodic rough-number indicator along the p-spaced
+window centers. Such an inequality must exploit the arithmetic
+structure of P and the fact that p>z; a generic maximal inequality
+over arbitrary periodic sets is false at the needed scale.
+
+D160-D161 are AX exact reindexing/averaging identities. They do
+not prove a new discrepancy estimate and do not add another WX.
+
+## 33. Current next step
+
+The most concrete next target is now a maximal short-window theorem
+for the P(z)-rough indicator along the Beatty family
+  J_{p,R,k}, 0≤k<p,
+uniformly in R and p>z. A useful theorem must give
+  Σ_{z<p≤x} max_k
+    #{u∈J_{p,R,k}:gcd(u,P(z))=1}
+  < N_R.
+The mean contribution is exactly HN_R by D161; the excess must
+be o(N_R) or at least below (1−H)N_R.
+
+This is the same PAP-687/WX in a more geometric coordinate system.
+Lean source delta: +0. No precompile or worker request.
