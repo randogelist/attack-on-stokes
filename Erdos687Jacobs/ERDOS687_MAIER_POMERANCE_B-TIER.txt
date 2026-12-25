@@ -1463,3 +1463,114 @@ ELEVENTH CROSS-INFERENCE PASS: WEIGHTED GCD SPECTRUM AND RAMANUJAN-TYPE DIVISOR 
 
   ACTIVE WX COUNT: 6 (D05,D12,D15,D21,D35,D42).
   No active WX closed in this pass.
+
+
+TWELFTH CROSS-INFERENCE PASS: EXACT CRT INCLUSION-EXCLUSION AND INTERVAL DISCREPANCY
+
+  D43 — ERDOS687_SURVIVOR_DIVISOR_EXPANSION
+    Let Q be squarefree with prime factors P and choose one forbidden
+    residue a_q mod q for each q|Q. Let f_Q(n)=1 iff n avoids every
+    forbidden residue. For each d|Q, CRT gives a unique residue a_d
+    modulo d satisfying all a_q for q|d. Then exactly
+      f_Q(n)=product_{q|Q}(1-1_(n=a_q mod q))
+            =sum_{d|Q} mu(d) 1_(n=a_d mod d).
+    Here mu(d)=(-1)^omega(d), since Q is squarefree.
+    Proof: finite product expansion; the simultaneous congruence
+    indicator is the CRT class modulo d. Classification: AX.
+
+  D44 — ERDOS687_INTERVAL_SURVIVOR_COUNT
+    For any interval I of N consecutive integers, each CRT class
+    modulo d has count N/d+epsilon_d, |epsilon_d|<=1. Therefore
+      |sum_{n in I} f_Q(n) - N*phi(Q)/Q|
+        <= sum_{d|Q,d>1}1
+        = 2^omega(Q)-1.
+    This is exact inclusion-exclusion plus interval row counting.
+    Classification: AX.
+    It is uniform in the forbidden residues and interval location.
+    For Q=P(x), 2^omega(Q)=2^{pi(x)}, far too large at the target scale.
+    It is useful for a truncated modulus Q with 2^omega(Q) below the
+    desired error budget, but then the survivor density only includes
+    primes in that truncated set.
+
+  D45 — ERDOS687_TWO_POINT_INTERVAL_EXPANSION
+    For the pair indicator g_d(n)=f_Q(n)f_Q(n+pd), expand both finite
+    products:
+      g_d(n)=sum_{r,s|Q} mu(r)mu(s)
+        1_(n=a_r mod r) 1_(n+pd=a_s mod s).
+    Compatibility is a single CRT class modulo lcm(r,s) when the
+    congruences are compatible, and empty otherwise. Since r,s|Q
+    are squarefree, compatibility is local at each q:
+      if q|r and q|s, require a_r=a_s-pd mod q;
+      if q divides exactly one of r,s, one condition is imposed.
+    Thus the n-interval count is
+      N * mainDensity_Q(d) + error,
+    with absolute error bounded naively by
+      sum_{r,s|Q} 1 = 4^omega(Q).
+    The main density is exactly delta_P^2 F_P(d).
+    Classification: AX.
+    The 4^omega(Q) error is worse than D44; it does not solve D27.
+
+  D46 — ERDOS687_TRUNCATED_CRT_INCLUSION_EXCLUSION
+    For a cutoff w and Q_w=product_{q<=w}q, D44 gives
+      |S_w(I)|=N*delta(w)+O(2^{pi(w)}).
+    To make this error o(N*delta(w)), it suffices that
+      2^{pi(w)}=o(N/log w).
+    By PNT, pi(w)~w/log w, so a safe choice is
+      w <= c log N log log N
+    for a sufficiently small absolute c (with a strict margin).
+    This is a rigorously effective initial sieve range.
+    It does not include primes up to x; the remaining primes still
+    need the survivor-conditioned transition.
+    Classification: AX for the sufficient cutoff criterion, using PNT.
+
+  D47 — ERDOS687_BLOCKWISE_CRT_TRANSFER
+    Candidate construction: partition the primes (w,x] into blocks
+    B_j with product Q_j<=N^theta, apply exact CRT row estimates
+    inside each block, and propagate the survivor density.
+    The difficulty is that after processing block j the survivor set
+    is periodic modulo Q_w*Q_1*...*Q_j, not merely Q_j. Resetting the
+    modulus between blocks requires a discrepancy estimate on the
+    current interval; no exact reset identity exists.
+    Thus blockwise CRT alone does not bypass the accumulated modulus.
+    Status: WX as a possible provider for D15; no closure claimed.
+
+  SOURCE CROSS-INFERENCE:
+    D43/D44 are the exact finite inclusion-exclusion counterpart of
+    SieveCRT.intervalResidue_error_le_one and the CRT residue translation.
+    They can be formalized using Finset.prod/Finset.sum and the existing
+    CRT row-count lemma.
+    D45 is a two-variable adapter to the finite pair expansion in
+    AttackOnCollatz.FiniteSquareSieve; its 4^omega(Q) error is the
+    exact reason the untruncated expansion is unusable.
+    Selberg weights can reduce the l1 coefficient mass from the
+    full inclusion-exclusion value, but only if a suitable residue-row
+    error estimate is proved for the truncated divisor support.
+
+  ROUTE CORRECTION:
+    D43-D46 provide a rigorously controlled small-prime prefix up to
+    w ~ c log N loglog N. They do not prove the full Maier-Pomerance
+    estimate. The main research problem is now the transfer from this
+    short explicit CRT prefix to all primes through x without accumulating
+    a modulus or an exponential inclusion-exclusion error.
+
+  UPDATED ACTIVE DEPENDENCIES
+    AX (complete on paper, not native-verified):
+      D10,D11,D14,D16,D17,D19,D20,D22,D23,D24,D25,D28,D29,D30,D31,
+      D33,D34,D36,D37,D38,D39,D40,D41,D43,D44,D45,D46.
+    WX:
+      D05 parent estimate.
+      D12 uniform survivor-conditioned first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D35 short-shift autocorrelation discrepancy.
+      D42 weighted gcd large-sieve bound.
+      D47 blockwise CRT transfer (candidate provider for D15).
+    D35 is a consequence target of D42; D27/D32 older two-dimensional
+    formulations. D47 is a possible alternative route to D15.
+    D12/D21 follow from a sufficiently strong D35/D42.
+    D13 follows from D12+D16+Mertens.
+    D18 is a Fourier restatement of D21.
+    D08/D09 inactive alternatives; D06 optional stronger child.
+
+  ACTIVE WX COUNT: 7 (D05,D12,D15,D21,D35,D42,D47).
+  No active WX closed in this pass.
