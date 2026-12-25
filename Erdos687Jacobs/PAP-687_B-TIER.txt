@@ -3883,3 +3883,150 @@ Active primitive WX remains one: prove the bounded-depth
 multilinear smooth-Möbius packet estimate from D200-D201 with
 the coefficient norm required by the PAP adjoint Gram budget.
 Lean source delta: +0. No precompile or worker request.
+
+
+## 92. D202 — Uniform Mertens estimate after removing finitely many large-prime coprimality constraints
+
+This is a quantitative improvement for the residual factor in
+D200. It uses only a fixed-character Mertens input and the fact
+that every explicit prime q_i in Q exceeds z.
+
+Let Q be squarefree with at most K distinct prime factors, all
+q|Q satisfying q>z. Define
+  F_{χ,Q}(X)=Σ_{n≤X,(n,Q)=1} μ(n)χ(n).
+The exact Dirichlet-series identity is
+  Σ_{n≥1} μ(n)χ(n)1_(n,Q)=1 n^(−s)
+    = (1/L(s,χ)) ∏_{q|Q}(1−χ(q)q^(−s))^(−1).
+Equivalently, if g_Q(a)=χ(a) when every prime factor of a
+divides Q and g_Q(a)=0 otherwise, then
+  μ(n)χ(n)1_(n,Q)=1 = (μχ * g_Q)(n),
+and hence
+  F_{χ,Q}(X)
+    =Σ_{a Q-smooth}χ(a) M_χ(X/a),
+  M_χ(Y)=Σ_{b≤Y}μ(b)χ(b).
+All sums are finite after a≤X. This identity is exact.
+
+Use the unconditional fixed-character strong Mertens input
+from Li_66:
+  M_χ(Y)≪_χ Y exp(−cχ√log(2Y)).
+Split the Q-smooth a-sum at a=√X.
+
+For a≤√X:
+  log(X/a)≥(1/2)log X, so
+  Σ_{a≤√X,Q-smooth}|Mχ(X/a)|
+   ≪χ X exp(−cχ/√2 √log X)
+       Σ_{a Q-smooth}1/a
+   ≤χ X exp(−cχ'√log X)
+       ∏_{q|Q}(1−1/q)^(−1).
+For a>√X use |Mχ(X/a)|≤X/a and
+  Σ_{a>√X,Q-smooth}1/a
+   ≤X^(−1/4)Σ_{a Q-smooth}a^(−1/2)
+   =X^(−1/4)∏_{q|Q}(1−q^(−1/2))^(−1).
+Since q>z and ω(Q)≤K,
+  ∏_{q|Q}(1−1/q)^(−1)≤exp(O(K/z)),
+  ∏_{q|Q}(1−q^(−1/2))^(−1)≤exp(O(K/√z)).
+Therefore, uniformly in Q,
+  F_{χ,Q}(X)
+    ≪χ,K X exp(−cχ'√log X)+X^(3/4).             (R13)
+The same estimate holds for every interval I⊂[1,X]:
+  Σ_{n∈I,(n,Q)=1}μ(n)χ(n)
+    ≪χ,K X exp(−cχ'√log X)+X^(3/4),
+by subtracting two prefix sums. The constants are uniform in
+the location of I, Q, and its at-most-K prime factors, once z
+is sufficiently large.
+
+This is an AX exact convolution identity plus an application of
+the classical fixed-character strong Mertens estimate (Li_66).
+It does not require CX-01. It is uniform in the finite set Q
+because all its prime factors exceed z and K is bounded.
+
+PAP application:
+In D200, for each selected large-prime product
+  Q=q_1…q_k, k≤K=floor(log Y/log z),
+the residual m-sum has exactly the coprimality condition (m,Q)=1.
+D202 therefore gives a uniform cancellation estimate for the
+residual squarefree Möbius-character interval sum, before the
+outer Q-sum and the D201 geometric weight are applied.
+
+CRITICAL LIMITATION:
+D202 does NOT bound the full D200 sum after summing over Q.
+There can be many Q, and multiplying (R13) by their count can
+erase the saving. The weight G_{mQ,d}(h) also depends on Q.
+The remaining Type-II object is now explicitly the outer
+multilinear prime-factor sum over Q, with coefficients
+  χ(Q) * (interval/Fourier weight at mQ),
+and the total ℓ¹ norm is not acceptable. It must be bounded in
+ℓ² using Li_78's multiplicative large sieve or the Vaughan
+Type-II Gram, after a valid separation of the product weight.
+
+A zero-sensitive alternative follows from Li_64:
+if Mχ(Y)≪χ,ε Y^(βχ+ε), the same convolution gives
+  F_{χ,Q}(X)≪χ,ε,K X^(βχ+ε)
+      ∏_{q|Q}(1−q^(−βχ−ε))^(−1)
+  ≪χ,ε,K X^(βχ+ε),
+for βχ+ε>0 and z sufficiently large. This is a conditional
+abscissa-sensitive estimate, not needed for the unconditional
+R13.
+
+## 93. D203 — Reduced PAP remainder after D202
+
+Combining D192, D200, D201 and D202, the PAP character packet
+has the schematic exact structure
+  R_d
+   =Σ_{h,χ} α_{d,b,h}(χ)
+      Σ_{0≤k≤K} 1/k!
+       Σ_{\substack{q_1,…,q_k>z\ distinct\\Q=∏q_i≤Y}}
+        χ(Q)
+        Σ_m e_d(hm)
+          Σ_{\substack{t\in I(m,Q)\\(t,Q)=1}}
+              μ(t)χ(t),
+with the appropriate inclusion-exclusion sign already absorbed
+as in D200, and with I(m,Q) the exact interval induced by
+A≤mQt<A+B and the cutoff tQ≤Y. This is an exact finite
+reindexing; endpoint conventions are inherited from D201.
+
+For each fixed Q and m, D202 bounds the innermost t-interval
+uniformly by
+  Oχ,K(Y_Q exp(−c√log Y_Q)+Y_Q^(3/4)),
+where Y_Q is its upper endpoint. The only remaining large
+sum is over Q and the outer Fourier index m, with coefficients
+α_{d,b,h}(χ)χ(Q)e_d(hm).
+
+The next sufficient estimate is a bilinear/Type-II bound of the
+form
+  Σ_{Q in dyadic block} c_Q
+       Σ_m w_{Q,m} e_d(hm)
+   ≪ (PAP packet budget),
+where c_Q includes χ(Q) and the bounded-depth prime-factor
+multiplicity, and w_{Q,m} is the interval/Fourier weight.
+The bound must be ℓ² in Q and uniform in the adversarial center b.
+The pointwise D202 saving handles the residual t-variable; Li_78
+or a strengthened Vaughan Gram must handle Q. No absolute sum
+over Q is allowed.
+
+D203 is an exact structural reduction and a sufficient target
+for the remaining outer bilinear estimate. It is not a proof of
+that estimate.
+
+## 94. Current active register
+
+The remaining arithmetic work is now separated into:
+- residual variable t: D202 supplies a uniform fixed-character
+  cancellation estimate after excluding the at-most-K primes of Q;
+- outer large-prime product Q and Fourier variable m: requires
+  a coefficient-aware ℓ² Type-II/large-sieve estimate;
+- character/Fourier coefficient aggregation: requires the
+  α_{d,b,h}(χ) norm bound from D192.
+
+Thus the single primitive WX is sharpened to the outer
+bounded-depth multilinear prime-factor Gram estimate, uniformly
+in b, after inserting D202's residual saving.
+
+Classification:
+- D202 convolution and finite-product estimates: AX exact.
+- Li_66 fixed-character strong Mertens: classical unconditional
+  input, constants fixed-character.
+- D202 residual interval bound: AX conditional only on that
+  classical fixed-character input; not a new Lean theorem.
+- D203 outer Type-II/ℓ² estimate: WX.
+Lean source delta: +0. No precompile or worker request.
