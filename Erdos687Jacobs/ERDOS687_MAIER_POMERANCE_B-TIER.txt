@@ -3968,3 +3968,55 @@ PRELEAN ROUND 39: BATCH B SPLITWEIGHTS PRECOMPILE SUBMITTED
     Lean source lines +0.
     This round added request/register records only.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 40: D105-D107 OFFSET COLLISION STRUCTURE
+
+  D105 — EXACT LOCAL MULTIPLICITY
+    For fixed p and A⊆J_p,
+      R_q(A)={a_q-kp mod q:k∈A}.
+    Since p is invertible mod q, k↦a_q-kp is a bijection on Z/qZ.
+    Thus
+      nu_q(A)=|R_q(A)|=|A mod q|.
+    The local density profile is independent of the arbitrary labels
+    a_q and of p. It depends only on the offset collision pattern.
+    For q>diam(A), nu_q(A)=r=|A|.
+    Classification: AX.
+
+  D106 — WEIGHTED COLLISION-DEFECT BUDGET
+    Let c_q(A)=r-nu_q(A). If residue classes mod q have sizes n_j,
+      c_q=sum_j(n_j-1) <= sum_j binom(n_j,2)
+        = #{unordered pairs k<k' in A:q|(k-k')}.
+    Therefore, for L>=diam(A),
+      sum_{q<=L prime} c_q(A)log q
+        <= sum_{k<k' in A} sum_{q|k-k'}log q
+        <= sum_{k<k'}log|k-k'|
+        <= binom(r,2)log L.
+    This is exact and uniform in A. All exceptional q with nu_q<r
+    divide at least one pairwise offset difference.
+    Classification: AX.
+
+  D107 — FULL-BOOLEAN NORMALIZER FACTORIZATION
+    On full squarefree Boolean support, the D94 normalizer is
+      G_A(full)=product_{q<=u} q/(q-nu_q(A)),
+    provided nu_q(A)<q; a full residue set gives an empty fiber.
+    Writing nu_q=r-c_q isolates the universal tail q>diam(A), where
+    c_q=0, from the collision-supported small-prime correction.
+    The actual Selberg support is truncated, so this product identity
+    is diagnostic only; truncated G_A is a partial sum and needs a
+    separate tail comparison.
+    Classification: AX identity; truncation comparison remains open.
+
+  D90 INTERFACE REDUCTION:
+    Generic finite Gram theorem needs only a finite prime index set,
+    local cardinalities 1<=nu_q<q, and downward-closed squarefree
+    support. It need not carry p or arbitrary labels. D105 supplies
+    nu_q=|A mod q|; D106 supplies the collision budget.
+    Analytic discrepancy D95/D100 remains the only WX.
+
+  DELTA:
+    Lean source lines +0.
+    B-Tier/precompile register only.
+    No precompile request submitted in this round; prior Batch A/B
+    requests remain publication-acknowledged, with lifecycle unknown.
+    Remaining WX endpoints: 1.
