@@ -31,7 +31,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 |
 +-- B2: Ordered weak calculus
 |   +-- S03 partialIter fold convention
-|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [COMPILED]\n|   +-- S04c first-order weak product theorem           [COMPILED; explicit hypotheses]\n|   +-- S04d cutoff-test support lemmas                 [SOURCE; compile pending]\n|   +-- S04e localized product integrability            [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [COMPILED]\n|   +-- S04c first-order weak product theorem           [COMPILED; explicit hypotheses]\n|   +-- S04d cutoff-test support lemmas                 [SOURCE; compile pending]\n|   +-- S04e localized product integrability            [CORRECTED SOURCE; compile pending]\n|   +-- S04f bounded smooth coefficient MemLp           [SOURCE; not yet in build]\n|   +-- B2a First-order weak product rule             [OPEN]
 |   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
 |   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
 |
@@ -126,4 +126,4 @@ exhaustion containment and the local identity χ=1 near V.
 - OPEN: no proof is present.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
-No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest first-order proof source: `652c98ba46501a4d302911ead129f37b6b4a5c31` (S04a–S04c compiled). Latest support/integrability source: `c603266e44fa314a8b98a170bcee46bbd0399eca`; request `mo152672-b2a-integrability-e07-20261225-r1` is published, compilation pending.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest first-order proof source: `652c98ba46501a4d302911ead129f37b6b4a5c31` (S04a–S04c compiled). First S04d/S04e request failed only in S04e's finite-sum family binder; S04d compiled. Corrected S04e source is at `862fc974897a38017a0f5f606c56cc0364ffa4b6`, with request r2 currently RUNNING on run `51744052156`. S04f is prepared separately at `4d4c9f273305bed53c1d1280727ae5f7208b2651` but is not yet included in the active build.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
