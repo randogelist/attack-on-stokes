@@ -9383,3 +9383,142 @@ The lower-block exponential collision estimate remains WX.
 The actual roughness-weight transfer D355-D361 remains WX.
 The canonical primitive endpoint is still the full HM/PAP-687
 estimate; no additional primitive endpoint is counted.
+
+
+
+## 303. D370 — Edge-colouring reduction of the collision exponential moment
+
+Let H=(h_1,…,h_j) be independent uniform samples from an
+interval J of length L, and put
+  w(a,b)=Σ_{2j<q≤L, q prime} q^{-1}1_{q|a−b},
+  X(H)=Σ_{a<b}w(h_a,h_b).
+
+The complete graph K_j admits a proper edge-colouring with
+χ≤j (indeed χ=j−1 for even j and χ=j for odd j). Let
+  E(K_j)=M_1 ⊔ … ⊔ M_χ
+be its matching decomposition and
+  X_s=Σ_{e∈M_s}w(e).
+Within each matching, the edge variables depend on disjoint
+sets of independent offsets, so they are mutually independent.
+
+By generalized Hölder,
+  E exp(CX)
+   =E ∏_{s=1}^χ exp(CX_s)
+   ≤∏_{s=1}^χ [E exp(Cχ X_s)]^{1/χ}.
+
+If all edge variables have the same marginal law as
+W=w(h_1,h_2), then independence within each matching gives
+  E exp(Cχ X_s)
+    =(E exp(Cχ W))^{|M_s|}.
+Since Σ_s |M_s|=binom(j,2),
+  E exp(CX)
+    ≤ (E exp(Cχ W))^{binom(j,2)/χ}
+    ≤ (E exp(Cj W))^{j/2}.
+
+Therefore the desired collision exponential estimate
+  E exp(CX)≤exp(C'j)
+would follow from the one-edge exponential estimate
+  E exp(Cj W)≤exp(C' / j)
+or, more generally, log E exp(CjW)≤C'/j.
+
+The latter scale is natural because E W≪1/(j log j)
+by D367, but it is a genuinely stronger tail estimate.
+This reduction is exact and avoids summing general collision
+graphs: all graph dependence is absorbed by edge-colouring
+and Hölder.
+
+
+## 304. D371 — Exact divisor-product expansion for the one-edge moment
+
+For W=w(h_1,h_2), the prime divisors of d=h_1−h_2
+satisfy
+  exp(CjW)
+    = ∏_{2j<q≤L, q|d} exp(Cj/q)
+    = ∏_{2j<q≤L}
+        [1+(exp(Cj/q)−1)1_{q|d}].
+
+Expanding the finite product gives the exact identity
+  E exp(CjW)
+   = Σ_{m squarefree, P^−(m)>2j, P^+(m)≤L}
+       a_j(m) P(m | h_1−h_2),
+where
+  a_j(m)=∏_{q|m}(exp(Cj/q)−1),
+and the m=1 term is one.
+
+For every m≤L, the interval difference count gives
+  P(m|h_1−h_2)≤1/m+1/L.
+Thus
+  E exp(CjW)
+   ≤ ∏_{2j<q≤L}
+        [1+(exp(Cj/q)−1)/q]
+     + L^{-1}
+       Σ_{m≤L, squarefree, P^−(m)>2j} a_j(m).
+
+For q>2j, exp(Cj/q)−1≤C_C j/q, so the Euler-product term
+is bounded by
+  exp(C_C j Σ_{q>2j}q^{-2})
+    = exp(O_C(1/log j)).
+
+The finite-interval remainder
+  R_j(L)=L^{-1}Σ_{m≤L, squarefree, P^−(m)>2j}a_j(m)
+is the only remaining term in this one-edge estimate.
+
+A sufficient bound is
+  R_j(L)≪1/j,
+which together with the Euler-product term yields
+  E exp(CjW)≤1+O_C(1/j)
+and hence D370 gives E exp(CX)≤exp(O_C(j)).
+
+No such remainder bound is asserted. The crude estimate
+a_j(m)≤(C_C j)^{ω(m)} does not immediately give R_j(L)≪1/j.
+This is now a sharply isolated one-dimensional divisor-sum
+problem, suitable for comparison with the project's D125
+averaged exceptional-prime product estimate.
+
+
+## 305. D372 — D125 attachment at the one-edge level
+
+D125 controls averaged products over prime divisors of a
+random offset subset. D371 requires the average of
+  ∏_{q|d, q>2j}(1+O_C(j/q))
+for a single difference d=h_1−h_2 of two independent
+uniform interval points.
+
+The single-difference law is explicit:
+  P(h_1−h_2=d)=(L−|d|)/L²
+for |d|<L.
+Therefore
+  E exp(CjW)
+   =Σ_{|d|<L}(L−|d|)/L²
+       ∏_{q|d,q>2j}exp(Cj/q).
+
+This triangular difference weight is a smooth nonnegative
+weight on d, rather than uniform sampling of a subset.
+A direct weighted divisor-product estimate for this law is
+sufficient; no rough-tuple measure comparison is needed at
+this stage.
+
+The D125 proof's prime-assignment argument may transfer after
+replacing its uniform-subset counting measure by the explicit
+triangular weight (L−|d|)/L². The transfer requires checking
+the endpoint error in the squarefree divisor expansion, which
+is exactly R_j(L) in D371.
+
+Thus D370-D372 reduce the lower-block collision exponential
+moment to one scalar weighted divisor sum. This is a genuine
+simplification of the graph problem, but the divisor-sum
+remainder is still unproved.
+
+
+## 306. Updated status after edge-colouring
+
+D367: second moment of X.
+D368: all-order graph expansion.
+D370: exact edge-colouring/Hölder reduction.
+D371: exact one-edge divisor-product expansion.
+D372: triangular-weight D125 attachment.
+
+The lower-block collision exponential estimate would follow
+from R_j(L)≪1/j in D371. This does not yet address the
+separate actual roughness factors q|(r+p h_i) from D360.
+The full HM/PAP-687 endpoint remains the single primitive WX.
