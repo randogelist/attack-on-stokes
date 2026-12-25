@@ -57,10 +57,6 @@ retain compatible compiled artifacts on the native E cache.
 #check LucasLehmer.X.ωb
 #check LucasLehmer.X.ω_mul_ωb
 #check LucasLehmer.X.ωb_mul_ω
-#check LucasLehmer.X.ωUnit
-#check LucasLehmer.X.ωUnit_coe
-#check LucasLehmer.X.ω_pow_eq_neg_one
-#check LucasLehmer.X.ω_pow_eq_one
 #check lucas_lehmer_sufficiency
 #check lucas_lehmer_necessity
 #check LucasLehmer.order_ω
@@ -107,8 +103,6 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.dvd_antisymm
 #check Nat.dvd_add_iff_left
 #check Nat.Coprime.dvd_mul_right
-#check Nat.dvd_mul_of_dvd_left
-#check Nat.dvd_mul_of_dvd_right
 #check Nat.gcd_greatest
 
 /-! ## Euclidean gcd induction and coprime cancellation -/
@@ -154,7 +148,6 @@ retain compatible compiled artifacts on the native E cache.
 
 /-! ## Prime-power allocation proof support -/
 #check Nat.dvd_sub
-#check Nat.dvd_pow_self
 #check Nat.eq_one_of_dvd_coprimes
 #check Nat.Prime.ne_one
 #check Nat.mul_dvd_of_dvd_div
@@ -216,7 +209,6 @@ retain compatible compiled artifacts on the native E cache.
 #check lucas_primality_iff
 #check orderOf_eq_of_pow_and_pow_div_prime
 #check Nat.card_units_zmod_lt_sub_one
-#check ZMod.isCyclic_units_prime
 #check IsCyclic.exists_generator
 #check orderOf_eq_card_of_forall_mem_zpowers
 #check orderOf_dvd_iff_pow_eq_one
@@ -260,7 +252,6 @@ retain compatible compiled artifacts on the native E cache.
 #check FiniteField.unit_isSquare_iff
 #check FiniteField.isSquare_iff
 #check Polynomial.separable_iff_derivative_ne_zero
-#check Polynomial.Irreducible.separable
 #check Polynomial.mem_roots
 #check Polynomial.mem_roots'
 #check Polynomial.card_roots_le_one_of_irreducible
@@ -289,7 +280,6 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.minFac_dvd
 #check Nat.minFac_prime
 #check orderOf_le_card_univ
-#check Fintype.card_units_lt
 #check Units.coeHom
 #check Units.ext
 #check ZMod.neg_one_ne_one
