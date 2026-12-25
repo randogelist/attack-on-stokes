@@ -40,25 +40,23 @@ theorem firstOrderWeakProduct_integrability_auto
     Integrable (fun x => D (Pi.single i 1) x * (χ x * φ x))
         (volume : Measure (EucS04j d)) := by
   let μ : Measure (EucS04j d) := volume.restrict K
-  have hμfinite : μ univ < ∞ := by
-    change volume (univ ∩ K) < ∞
+  have hμfinite : μ Set.univ < (⊤ : ℝ≥0∞) := by
+    change volume (Set.univ ∩ K) < (⊤ : ℝ≥0∞)
     simpa using hKcompact.measure_lt_top
   letI : IsFiniteMeasure μ := ⟨by simpa using hμfinite⟩
   have hcoeffA : MemLp (fun x => partialDeriv i χ x * φ x) ∞ μ :=
-    cutoffDerivative_test_memLp_top hχ hχsmooth hφ i
+    cutoffDerivative_test_memLp_top (μ := μ) hχ hχsmooth hφ i
   have hcoeffB : MemLp (fun x => χ x * partialDeriv i φ x) ∞ μ :=
-    cutoff_testDerivative_memLp_top hχ hχsmooth hφ i
+    cutoff_testDerivative_memLp_top (μ := μ) hχ hχsmooth hφ i
   have hcoeffC : MemLp (fun x => χ x * φ x) ∞ μ :=
-    cutoff_test_memLp_top hχ hχsmooth hφ
+    cutoff_test_memLp_top (μ := μ) hχ hχsmooth hφ
   have hsupp := cutoffProduct_integrand_support
     (χ := χ) (φ := φ) (u := u) (g := D (Pi.single i 1)) i
-  have hχsupport : Function.support χ ⊆ K :=
-    (subset_tsupport χ).trans hχK
   have hresult := firstOrderWeakProduct_integrability_of_InWkpLoc
     hSob hk hp hKcompact hKinside i hcoeffA hcoeffB hcoeffC
-    (hsupp.1.trans hχsupport)
-    (hsupp.2.1.trans hχsupport)
-    (hsupp.2.2.trans hχsupport)
+    (hsupp.1.trans hχK)
+    (hsupp.2.1.trans hχK)
+    (hsupp.2.2.trans hχK)
   simpa [μ] using hresult
 
 end OMA.S_mo_152672.Spine
