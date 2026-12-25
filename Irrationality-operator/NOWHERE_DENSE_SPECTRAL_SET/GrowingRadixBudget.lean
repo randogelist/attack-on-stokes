@@ -143,7 +143,7 @@ theorem NDS_growLoss_le (n s : ℕ) : growLoss n s ≤ growBudget n := by
   calc
     _ ≤ ((growLift n s).card : ℝ≥0∞) *
         (ENNReal.ofReal (((growRadix n * growModulus n : ℕ) : ℝ)⁻¹))^4 :=
-      mul_le_mul_right' hcast _
+      by gcongr
     _ = gridMass (growModulus n) (growLift n s) *
         (ENNReal.ofReal ((growRadix n : ℝ)⁻¹))^4 := by
       push_cast
@@ -184,8 +184,8 @@ theorem NDS_grow_edge (n s : ℕ) :
   refine ⟨?_,?_,?_,?_⟩
   · exact NDS_switchCommon_left (growLift n s) (growFibres n s)
   · exact NDS_switchCommon_right (growLift n s) (growFibres n s)
-  · exact hcost.1.trans (add_le_add_left (NDS_growLoss_le n s) _)
-  · exact hcost.2.trans (add_le_add_left (NDS_growLoss_le n s) _)
+  · exact hcost.1.trans (add_le_add_right (NDS_growLoss_le n s) _)
+  · exact hcost.2.trans (add_le_add_right (NDS_growLoss_le n s) _)
 
 #print axioms NDS_growModulus_cofinal
 #print axioms NDS_growLift_spectral
