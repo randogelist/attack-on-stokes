@@ -141,4 +141,117 @@ theorem N_neg_three_eq {p : ℕ} (hp_odd : p % 2 = 1) :
   have hden : -(-3 : ℤ) - 1 = 2 := by norm_num
   rw [hnum, hden, Int.mul_ediv_cancel_left _ (by norm_num)]
 
+
+private theorem pow_two_mod_five_1' (q : ℕ) : 2 ^ (4*q+1) % 5 = 2 := by
+  induction q with
+  | zero => decide
+  | succ q ih =>
+      have hpow : 2^(4*(q+1)+1) = 16*2^(4*q+1) := by ring
+      rw [hpow]
+      omega
+
+private theorem pow_two_mod_five_3' (q : ℕ) : 2 ^ (4*q+3) % 5 = 3 := by
+  induction q with
+  | zero => decide
+  | succ q ih =>
+      have hpow : 2^(4*(q+1)+3) = 16*2^(4*q+3) := by ring
+      rw [hpow]
+      omega
+
+/-- The two Wagstaff indices for a=2. -/
+theorem idx_pos_two_mod1 {p : ℕ} (hp : p % 4 = 1) :
+    idx 2 (p : ℤ) = 2 := by
+  unfold idx
+  norm_num
+  have hev : Even (((p : ℤ) - 1) / 2).toNat := by
+    refine ⟨p / 4, ?_⟩
+    omega
+  rw [hev.neg_one_pow]
+  decide
+
+theorem idx_pos_two_mod3 {p : ℕ} (hp : p % 4 = 3) :
+    idx 2 (p : ℤ) = 4 := by
+  unfold idx
+  norm_num
+  have hodd : Odd (((p : ℤ) - 1) / 2).toNat := by
+    refine ⟨p / 4, ?_⟩
+    omega
+  rw [hodd.neg_one_pow]
+  decide
+
+/-- The two Mersenne indices for a=-2. -/
+theorem idx_neg_two_mod1 {p : ℕ} (hp : p % 4 = 1) :
+    idx (-2) (p : ℤ) = 2 := by
+  unfold idx
+  norm_num
+  have hodd : Odd (((p : ℤ) + 1) / 2).toNat := by
+    refine ⟨p / 4, ?_⟩
+    omega
+  rw [hodd.neg_one_pow]
+  decide
+
+theorem idx_neg_two_mod3 {p : ℕ} (hp : p % 4 = 3) :
+    idx (-2) (p : ℤ) = 0 := by
+  unfold idx
+  norm_num
+  have hev : Even (((p : ℤ) + 1) / 2).toNat := by
+    refine ⟨p / 4 + 1, ?_⟩
+    omega
+  rw [hev.neg_one_pow]
+  decide
+
+/-- Base-3 Wagstaff index is determined by the modulus of its quotient. -/
+theorem idx_pos_three_mod1 {w : ℕ} (hw : w % 4 = 1) :
+    idx 3 (w : ℤ) = 3 := by
+  unfold idx
+  norm_num
+  have hev : Even (((w : ℤ) - 1) / 2).toNat := by
+    refine ⟨w / 4, ?_⟩
+    omega
+  rw [hev.neg_one_pow]
+  decide
+
+theorem idx_pos_three_mod3 {w : ℕ} (hw : w % 4 = 3) :
+    idx 3 (w : ℤ) = 5 := by
+  unfold idx
+  norm_num
+  have hodd : Odd (((w : ℤ) - 1) / 2).toNat := by
+    refine ⟨w / 4, ?_⟩
+    omega
+  rw [hodd.neg_one_pow]
+  decide
+
+/-- Base-3 repunit index collapses to 3 when the quotient is 1 mod 4. -/
+theorem idx_neg_three_mod1 {m : ℕ} (hm : m % 4 = 1) :
+    idx (-3) (m : ℤ) = 3 := by
+  unfold idx
+  norm_num
+  have hodd : Odd (((m : ℤ) + 1) / 2).toNat := by
+    refine ⟨m / 4, ?_⟩
+    omega
+  rw [hodd.neg_one_pow]
+  decide
+
+/-- Discriminant coprimality for the two c=3 families. -/
+theorem coprime_five_of_not_dvd {n : ℕ} (h : n % 5 ≠ 0) :
+    Nat.Coprime n 5 := by
+  apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 5)).2
+  omega
+
+/-- Discriminant coprimality for the two c=4 families. -/
+theorem coprime_twelve_of_odd_not_three {n : ℕ}
+    (h2 : n % 2 = 1) (h3 : n % 3 ≠ 0) :
+    IsCoprime (n : ℤ) 12 := by
+  have hc2 : Nat.Coprime n 2 := by
+    apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 2)).2
+    omega
+  have hc3 : Nat.Coprime n 3 := by
+    apply (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 3)).2
+    omega
+  have hc4 : Nat.Coprime n 4 := by
+    simpa [show (4 : ℕ) = 2^2 by norm_num] using hc2.pow_right 2
+  have hc12 : Nat.Coprime n 12 := by
+    simpa [show (12 : ℕ) = 4*3 by norm_num] using hc4.mul_right hc3
+  exact hc12.isCoprime
+
 end OMA.MO428490_Prelean_Arithmetic
