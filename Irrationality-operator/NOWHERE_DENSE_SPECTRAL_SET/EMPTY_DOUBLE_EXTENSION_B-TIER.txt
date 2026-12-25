@@ -1,0 +1,182 @@
+EMPTY–DOUBLE ARITHMETIC EXTENSION — B-TIER
+2026-12-25 11:20 CET
+Target: B01_finite_prefix / NowhereDenseSpectralSet
+Status: exact paper construction and finite computational seed.
+No claim of an arbitrary-depth carrier or a new native PASS.
+
+1. State and exact arithmetic data
+
+Fix d>=2 and even q>=2. Work in G=(Z/qZ)^d, with representatives
+0,...,q-1 in each coordinate. A is the occupied coarse carrier,
+F is the union of all previously forbidden coarse sites, A∩F=empty.
+Two spectra L0,L1 have the same size m=|A|; (A,L0),(A,L1) spectral.
+Write W_A(v)=sum_{a in A} exp(2*pi*i <a,v>/q). In the actual
+Lean arithmetic receiver, W_A(v)=0 is the divisibility of the
+integer mask by Phi_q. No floating approximations are needed.
+
+Let X,Y be two possible paired coarse carriers, |X|+|Y|=2m.
+Assume:
+ H_odd: for l in L_s, l' in L_t with l_0!=l'_0,
+        W_A(l-l')=W_X(l-l')=W_Y(l-l')=0;
+ H_sum: for distinct l,l' in the same L_s with l_0=l'_0,
+        W_X(l-l')+W_Y(l-l')=0;
+ H_diff: for l in L_0,l' in L_1 with l_0=l'_0,
+        W_X(l-l')-W_Y(l-l')=0.
+
+These are precisely coefficient conditions, not hypotheses about
+an infinite spectral set. They can be checked by cyclotomic residue
+linear equations in integer mask variables.
+
+2. Exact arbitrary even-radix localized lifting (paper theorem)
+
+Take any even k=2h and Q=kq. Let b in {0,...,k-1}^d be a
+fine spatial digit; write b_0=r+e*h with 0<=r<h, e=0 or 1,
+and tail t=(b_1,...,b_{d-1}). Select an arbitrary subset J
+of paired digits (r,t). For pair (r,t) outside J, use A in
+both spatial fibers. Inside J, use X for e=0 and Y for e=1.
+Denote these coarse sets C_b. Construct
+  A^+ = {k*a+b : a in C_b, b in [k]^d}.
+Select high frequency digits u in [k]^d, and set
+  L^+ = {q*u+l : l in L_(u_0 mod 2)}.
+
+Claim: (A^+,L^+) is a spectral pair modulo Q, with cardinal
+m*k^d and mass m/q^d, for every J.
+
+Proof. For frequency difference v=q(u-u')+(l-l'), summing the
+fine carrier factors as sum_b exp(2*pi*i <v,b>/Q) W_Cb(l-l').
+This is the mixed-radix phase factorization already native in
+NDS_switch_phase. The two spatial digits of a pair differ by
+h*e_0. If low first coordinates differ, all inner coefficients
+vanish by H_odd, including unmodified fibers. Otherwise the paired
+phase ratio is exactly (-1)^(u_0-u'_0).
+If high first parities are opposite, the cross coefficient is
+W_X-W_Y (or W_A-W_A), hence zero.
+If parities are equal and l!=l', it is W_X+W_Y (or 2W_A), zero.
+If l=l', parity must be equal for this case; every pair sum=2m,
+and phase equal on both digits. Thus the whole sum is m times
+the ordinary full digit Fourier sum, zero whenever u!=u'.
+The spectral cardinalities agree by injective mixed-radix encoding.
+As usual l!=l' with opposite high parity is handled by H_diff,
+so even overlapping L0,L1 do not break the argument.
+
+3. Exact loss and carrier-level Fourier defect
+
+Let s=|J| and
+  D = 2m - |A∩X| - |A∩Y|.
+Each pair has equal total cardinal 2m, hence both left and right
+common-core losses count exactly D sites per selected pair. In
+physical grid measure each equals D*s/Q^d. For X empty and
+Y=A disjoint-union (A+t_reserve), D=m. If s=1, loss m/(kq)^d,
+or 1/k^d of the initial mass. Choosing larger even k controls loss.
+
+Pure inherited difference q*e_0: unmodified baseline has Fourier
+sum zero. Each selected pair contributes
+  (|X|-|Y|)*exp(2*pi*i*r/k).
+If all edited pairs use the same r and imbalance !=0, the
+coefficient is nonzero. For X empty and Y of size 2m, it is
+-2m*s*exp(2*pi*i*r/k). Orthogonality therefore forbids ANY
+spectrum of the NEW carrier from having that pure difference.
+This is stronger than selected-spectrum coset omission, but
+not a proof of nowhere density in the limit.
+
+4. Empty/double template = exact arithmetic congruence + avoidance
+
+The strongest particular hole template is X=empty,
+Y=A disjoint-union (A+t_reserve). Let D_cross be the set of
+cross differences l-l' with l in L0,l' in L1 for which W_A != 0.
+Require first-coordinate-unequal cross differences already zero,
+so D_cross consists of equal-axis-coordinate differences.
+Since
+  W_Y(v)=W_A(v)*(1+exp(2*pi*i <v,t_reserve>/q)),
+the cross-difference requirement is precisely:
+  <v,t_reserve> = q/2 mod q for every v in D_cross.
+The within-class sum zeros follow from A spectral for L0,L1;
+H_odd follows from the axis conditions on A. The empty/double
+template exists for this particular spectrum pair exactly when:
+  t_reserve in {z : M*z=(q/2)*1 mod q}
+                  minus ((A-A) union (F-A)),
+where M consists of the active difference rows v. Here all
+differences are taken in G. The A-A exclusion makes the copy
+disjoint; F-A excludes every previously forbidden coarse site.
+For q=2 the linear system is over GF(2); for general even q
+use exact modular row reduction / Smith normal form, then test
+the residual affine coset against the finite forbidden sets.
+This is a nontrivial local arithmetic target, not a purported
+equivalence to the whole spectral set conjecture.
+
+5. Permanent-hole register
+
+Choose exactly one paired digit (r,tail) in J and designate its
+e=0 subcell b_* as empty. For every occupied a in A:
+   H_a := k*a+b_* is a fine cell wholly contained in old cell a,
+   H_a is absent from A^+ (injective digit code and X=empty).
+Update the forbidden register:
+  F^+ = {k*f+b : f in F,b in [k]^d}
+          union {k*a+b_* : a in A}.
+Because every coarse fiber is subset of A union (A+t_reserve),
+both sets avoid all old F, and the designated empty fiber
+avoids every new H_a. Thus A^+∩F^+=empty.
+All registered holes survive inductively if the next local
+extendability test continues to use F^+.
+
+6. Uniform infinite reduction (conditional)
+
+If one fixed dimension d and positive seed mass c admits the
+above extendability condition along an infinite sequence of
+reachable states (q_n,A_n,L_n,F_n), choose k_n even and large
+enough that c/k_n^d <= 2^(-n-1). Then:
+- q_(n+1)=k_n*q_n cofinal;
+- exact finite spectrality by section 2;
+- positive uniform mass c by constant cardinal density;
+- common-core losses summable by section 3;
+- hole deadlines n+1, permanent by section 5.
+This supplies the arithmetic carrier in NonmonotoneArithmeticGrid,
+and fixed schedules/finite arrays in B01_finite_prefix. The five
+literature-CX analytic capstone then yields the target.
+The actual research obligation is local TEMPLATE REGENERATION
+after each repair, with the full forbidden register enforced.
+An initial usable reserve translate or arbitrarily large finite
+radix by itself does NOT prove regeneration.
+
+7. Concrete seed and exact negative screens
+
+Initial finite example in FIXED dimension 12, q=2:
+A = the native axisCarrier(0) embedded with last bit 0; m=24.
+L0 = its first common spectrum embedded with last bit 0;
+L1=L0+e_11; reserve t=e_11; F=empty.
+The base carrier is invariant under XOR e_0 in dimension 11.
+Thus if low axis differs, W_A=0; for every cross difference
+with nonzero coefficient its last bit is 1, so t·v=1 mod2.
+Y has 48 sites, X empty; L0,L1 disjoint. 1968 ordered integer
+Walsh conditions checked, zero failures.
+For k=2 single edit: 98304 occupied sites, mass 3/512,
+24 sites removed and 24 added, old pure-axis Fourier defect -48,
+one completely empty folded digit fiber creates a subcell hole
+in EVERY old coarse carrier cell. Cost 24/4^12.
+This is an exact finite construction on paper; no native
+empty/double lift certificate yet. The initial reserve bit is
+consumed in the edited pair, so this simple embedding alone
+cannot be repeated without a fresh reserve mechanism.
+
+In dimension 11, for the current six common spectra and 36
+disjoint shift spectra, neither of the two carriers had a
+reserve translation satisfying all active cross congruences
+and disjointness (72 tested pairs). A stronger screen with
+axisCarrier(0), all six L0 choices, every even disjoint t
+(6*957=5742 trials), found no candidate list of >=24 frequencies
+L1 satisfying the required cross-zero conditions on A union (A+t)
+and disjointness from L0. This rules out this RESTRICTED template
+family, not other 11-dimensional carriers or other template types.
+The dimension-12 seed avoids that obstruction at one stage.
+
+8. Recommended next native modules
+
+T1: EmptyDoubleData — finite Walsh constraints of section 7.
+T2: PairedEvenRadix — abstract proof of section 2 with arbitrary q,k.
+T3: EmptyDoubleSpatialRegister — exact gridRefines, gridApart and
+    common-core losses, permanent forbidden register.
+T4: ReserveCongruence — exact iff in section 4, local Smith/GGH
+    congruence resolver and candidate avoidance.
+T5 (OPEN): regeneration of T4 on reachable states for one fixed d,
+    not merely more finite examples.
+Delta Lean lines this B-tier round: +0. No red/full-closure signal.
