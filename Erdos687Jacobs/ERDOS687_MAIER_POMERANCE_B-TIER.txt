@@ -2193,3 +2193,111 @@ EIGHTEENTH CROSS-INFERENCE PASS: CAN THE REMAINING GAP BE REDUCED TO PNT?
     additional independent WX.
     D47/D56 remain alternative providers.
     Active WX count: 6. No active WX closed in this pass.
+
+
+NINETEENTH CROSS-INFERENCE PASS: MOVING PRIME WINDOWS AS A LOCAL OCCUPANCY REDUCTION
+
+  NATIVE MOVING-PRIME SOURCE
+    FRONTIER_WITNESS/Spine/Moving.lean and SupplySW/SupplyPairs.
+    Paper theorem:
+      For X large, fixed M divisible by 4 and q=M^k<=log(X)^A,
+      prime roots r in each interval (y,y+h] with
+        X<=y<=2X, h>=X/log(X)^B,
+        r=1 mod q,
+        F(r)>r*sqrt(log r),
+      have count
+        h/(phi(q) log X) * (1+O(log(X)^(-1/2))).
+    Its inputs are explicit:
+      UniformThetaSaving (Siegel-Walfisz for primes in progressions);
+      TwoFormSieve (translated upper sieve for the two affine forms).
+    The finite matrix/grid identities are separate; the moving arithmetic
+    source is paper-derived, not yet native verified in the inspected
+    FRONTIER_WITNESS README. Do not treat its prime-root predicate as a
+    generic prime-distribution theorem.
+
+  D63 — ERDOS687_MOVING_WINDOW_SINGLE_CLASS_CAPACITY
+    Let I be an interval of H consecutive integers and p>H prime.
+    For any residue a mod p,
+      #{n in I : n=a mod p} <= 1.
+    Hence for any finite selected moving prime set P_X with p>H,
+      #{n in I hit by at least one selected class a_p mod p}
+        <= |P_X|.
+    Therefore if a candidate set S_I subset I satisfies
+      |S_I|>|P_X|,
+    at least one candidate avoids every selected moving-prime class.
+    This is exact and uniform in all residue assignments. Classification:
+    AX.
+    It is only a local subset statement; it does not handle primes outside
+    P_X or show the full small-prime survivor set has that many elements.
+
+  D64 — ERDOS687_MOVING_PRIME_WINDOW_COUNT
+    For the FRONTIER_WITNESS progression window P_X(q;y,h), the supplied
+    moving-prime theorem gives
+      |P_X(q;y,h)| ~ h/(phi(q) log X)
+    in intervals h>=X/log(X)^B.
+    Combining with D63, a sufficient local condition is
+      |S_I| > (1+o(1))h/(phi(q)log X).
+    If one had a uniform small-prime survivor lower bound
+      |S_I| >= c h loglog h/(log h)^2,
+    then the ratio of survivors to selected moving primes would be
+      >> phi(q) log X loglog h/(log h)^2.
+    For h~X/log(X)^B this is
+      >> phi(q) loglog X/log X,
+    which need not diverge for polylog q. Thus the current survivor
+    lower bound does not beat even this sparse moving-prime window at
+    the shortest admissible intervals.
+    Classification: AX scale comparison conditional on the two stated
+    inputs; it is an obstruction, not a closure.
+
+  D65 — ERDOS687_MOVING_WINDOW_ALL_PRIMES_OBSTRUCTION
+    Replacing P_X by all primes in (H,x] gives |P_X|~x/log x.
+    At target H~x log^(2+epsilon)x, the initial survivor lower bound
+      H loglog H/(log H)^2
+    is about x log^epsilon x loglog x.
+    This beats pi(x) for fixed epsilon>0. This recovers the R2.H1
+    singleton budget, but not the multi-occupancy/packing obstruction:
+    primes p<=H have many representatives in I, and even for p>H
+    the local bound only applies to one interval and does not control
+    the assignment of many survivors across all windows.
+    The large-prime range p>sqrt(y) is not all p>H, since the useful
+    interval H is generally shorter than sqrt(y). No direct all-prime
+    closure follows.
+    Classification: AX as a scale comparison and limitation.
+
+  D66 — ERDOS687_MOVING_SIFTED_PRIME_PNT
+    Desired moving arithmetic receiver:
+      for every moving interval I=(u,u+H], every prime block
+      P_X in a prescribed progression window, and every prior arbitrary
+      residue assignment, obtain a uniform one-sided estimate for
+        #{n in S_I : n=a_p mod p}
+      or a collective bound for the union over p in P_X,
+      with total error fitting the D16 multiplicative survival budget.
+    FRONTIER_WITNESS's Siegel-Walfisz and TwoFormSieve count ordinary
+    primes/root-primes in intervals. They do not count arbitrary integers
+    in the adversarially sifted set S_I. An adapter connecting the two
+    would be a new theorem.
+    Status: WX provider candidate, not an independent primitive beyond
+    D12/D15/D21.
+
+  ROUTE DECISION
+    Moving-prime arithmetic gives a real local capacity tool (D63) and
+    a supply of primes in short progressions (D64). It does not by itself
+    control all residue classes or the evolving survivor set.
+    The strongest justified use is to select a moving sparse prime
+    subfamily and apply a three-charge partition, provided the remaining
+    prime classes can be charged separately. No such complete partition
+    or budget has been proved.
+    Do not identify FRONTIER_WITNESS prime roots with all primes or
+    assume their special predecessor condition is relevant to arbitrary
+    Erdős residue assignments.
+
+  UPDATED PRIMARY WX
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D63/D64 are AX; D66 is a candidate receiver for D12/D15.
+    D47/D56 remain alternative providers.
+    Active WX count remains 6. No active WX closed.
