@@ -562,3 +562,63 @@ Updated six-file Lean source count:
 Baseline 526 lines; net +610 Lean lines.
 Since the preceding 1052-line snapshot, the Pell proof source adds
 76 lines and the native donor module adds 8 lines: net +84 lines.
+
+
+## c=3 Fibonacci-even Lucas bridge and gcd-scaling donor — request #11
+
+Created:
+  CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Fibonacci.lean
+
+Candidate declarations:
+  lucasU3
+  fib_four_step
+  lucasU3_eq_fib_even
+  gcd_even_indices
+  fib_even_strong_divisibility
+  lucasU3_strong_divisibility
+
+The identity is:
+  U_n(3)=F_(2n).
+It is proved from the four-step Fibonacci recurrence
+  F_(n+4)=3F_(n+2)-F_n.
+Native Nat.fib_gcd and the common-factor gcd scaling identity
+Nat.gcd_mul_left then transfer Fibonacci strong divisibility to
+the even-index subsequence and hence to U_n(3).
+
+The donor module adds:
+  Nat.gcd_mul_left
+
+Immutable request #11:
+  mo428490-native-precompile-e04-20261225-11
+  source commit ec41de67d044ba4ad2bc28413e00a5a00000f3bc
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-11.json
+  publication acknowledgement 0cc4e90dd41e3a3ac0f888f926acc35372dcb318
+  request read-back SHA de2c20b9d56e755ea17a37b843a0e509459f459b
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no proof candidate is imported into the donor module.
+
+The c=3 and c=4 strong-divisibility candidates are now both present
+in separate proof-source files:
+  MO428490_Prelean_Fibonacci.lean
+  MO428490_Prelean_Pell.lean
+Both remain uncompiled and must not be promoted to BX until native
+compilation and axiom checks.
+
+Updated seven-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 173
+  total 1201
+Baseline 526 lines; net +675 Lean lines.
+Since the preceding 1136-line snapshot, +65 lines:
+  +64 Fibonacci proof-source lines
+  +1 native gcd-scaling #check line.
