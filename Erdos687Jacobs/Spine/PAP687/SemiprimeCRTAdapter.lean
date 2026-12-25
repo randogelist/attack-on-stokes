@@ -34,15 +34,19 @@ structure SemiprimeCRTData (p q : ℕ) where
   joint_dvd : ∀ t : ℤ,
     ((p : ℤ) ∣ t ∧ (q : ℤ) ∣ t) ↔ ((p * q : ℤ) ∣ t)
   center : ℤ
+  centerP : ℤ
+  centerQ : ℤ
   residueP : ZMod p
   residueQ : ZMod q
   center_mod_p : (center : ZMod p) = residueP
   center_mod_q : (center : ZMod q) = residueQ
+  centerP_mod_p : (centerP : ZMod p) = residueP
+  centerQ_mod_q : (centerQ : ZMod q) = residueQ
 
 /-- Off-diagonal semiprime Ramanujan packet at the CRT center. -/
 def semiprimeCRTKernel
     {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) : ℝ :=
-  semiprimeCRTProduct p q C.center C.center n
+  semiprimeCRTProduct p q C.centerP C.centerQ n
 
 /-- Exact D181 four-term expansion, retaining the two local
 divisibility indicators. -/
