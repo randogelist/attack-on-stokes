@@ -24,7 +24,10 @@ theorem PC31_PROBABILITY_POLYNOMIAL_EVAL (n : ℕ) (p : ℝ) :
   rw [Polynomial.eval₂_finset_sum]
   apply Finset.sum_congr rfl
   intro A hA
-  by_cases h : boundaryConnected (n+1) A <;> simp [h]
+  by_cases h : boundaryConnected (n+1) A
+  · simp only [h, if_true, Polynomial.eval₂_mul, Polynomial.eval₂_pow,
+      Polynomial.eval₂_X, Polynomial.eval₂_sub, Polynomial.eval₂_one]
+  · simp [h]
 
 noncomputable def probabilityLevelPolynomial (n j : ℕ) : Polynomial ℤ :=
   C ((j : ℤ)+2) * probabilityPolynomial n - 1
@@ -37,8 +40,11 @@ theorem PC31_INTEGER_POLYNOMIAL_ROOT (n j : ℕ) :
   simp only [probabilityLevelPolynomial, Polynomial.eval₂_sub,
     Polynomial.eval₂_mul, Polynomial.eval₂_C, Polynomial.eval₂_one,
     PC31_PROBABILITY_POLYNOMIAL_EVAL, hw]
-  push_cast
-  field_simp
+  have hc : (algebraMap ℤ ℝ) ((j : ℤ)+2) = (j : ℝ)+2 := by
+    push_cast
+    norm_num
+  rw [hc]
+  field_simp <;> ring
 
 theorem PC31_PRIME_LEVEL_FACTOR_REDUCTION {ell : ℕ} [Fact ell.Prime]
     (n j : ℕ) (hdiv : (ell : ℤ) ∣ ((j : ℤ)+2))
@@ -50,7 +56,9 @@ theorem PC31_PRIME_LEVEL_FACTOR_REDUCTION {ell : ℕ} [Fact ell.Prime]
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ ell).mpr hdiv
   have hred : (probabilityLevelPolynomial n j).map f =
       (-1 : Polynomial (ZMod ell)) := by
-    simp [probabilityLevelPolynomial, hz]
+    rw [probabilityLevelPolynomial, Polynomial.map_sub, Polynomial.map_mul,
+      Polynomial.map_C, Polynomial.map_one, hz]
+    simp
   obtain ⟨H, hH⟩ := hG
   have hprod : G.map f * H.map f = -1 := by
     rw [← Polynomial.map_mul, ← hH]
@@ -62,7 +70,9 @@ theorem PC31_PRIME_LEVEL_FACTOR_REDUCTION {ell : ℕ} [Fact ell.Prime]
   rw [Polynomial.natDegree_mul hneG hneH] at hd
   have hn : (-1 : Polynomial (ZMod ell)).natDegree = 0 := by simp
   rw [hn] at hd
-  exact ⟨by omega, hneG⟩
+  refine ⟨?_, hneG⟩
+  change (G.map f).natDegree = 0
+  omega
 
 theorem PC31_PRIME_LEVEL_FACTOR_COEFF {ell : ℕ} [Fact ell.Prime]
     (n j k : ℕ) (hk : 0 < k) (hdiv : (ell : ℤ) ∣ ((j : ℤ)+2))
