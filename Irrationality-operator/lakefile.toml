@@ -508,3 +508,8 @@ roots = ["BUGEAUD_DURAND.ArithmeticReduction", "BUGEAUD_DURAND.CoarsePacking", "
 [[lean_lib]]
 name = "BugeaudDurandPrimeDFT"
 roots = ["BUGEAUD_DURAND.PrimeDFT", "BUGEAUD_DURAND.PrimeSpectrum", "BUGEAUD_DURAND.PrimeFrozenTrace", "BUGEAUD_DURAND.PrimeHitSandwich", "BUGEAUD_DURAND.PrimeCollision", "BUGEAUD_DURAND.PrimeHitSeed", "BUGEAUD_DURAND.PrimeRealSupport"]
+
+# Prime-only Part B donor transport; arithmetic window property stays open.
+[[lean_lib]]
+name = "BugeaudDurandPrimeLower"
+roots = ["BUGEAUD_DURAND.PrimeSeedRecurrence", "BUGEAUD_DURAND.PrimePrefixLaw", "BUGEAUD_DURAND.PrimeGoodTail", "BUGEAUD_DURAND.PrimeGrid", "BUGEAUD_DURAND.PrimeFrostman", "BUGEAUD_DURAND.PrimeLowerSupport", "BUGEAUD_DURAND.PrimeArithmeticSchedule", "BUGEAUD_DURAND.PrimeWindowStage", "BUGEAUD_DURAND.PrimeLowerMerge"]
