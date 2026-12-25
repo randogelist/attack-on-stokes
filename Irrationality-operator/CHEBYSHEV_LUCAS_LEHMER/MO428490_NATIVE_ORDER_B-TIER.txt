@@ -1837,3 +1837,51 @@ Since the preceding 1270-line snapshot, +70 Lean lines, all in the
 quadratic-formula proof-source bridge; native donor delta 0.
 
 Remaining WX endpoints: 4
+
+
+54. SPLIT-DISCRIMINANT FROBENIUS FIXED-ROOT PRE-LEAN
+Created:
+  MO428490_Prelean_FrobeniusSplit.lean
+Candidate declarations:
+  splitRootPlus
+  splitRootMinus
+  splitRoot_sum
+  splitRoot_product
+  tracePolynomial_factor_of_discriminant_square
+  traceUnit_eq_splitRoot_or
+  frobenius_fixes_split_roots
+  frobenius_fixes_traceUnit_of_discriminant_square
+  frobenius_fixes_traceUnit_of_isSquare_discriminant
+
+Mathematical chain:
+  s²=c²−4
+  ⇒ r±=(c±s)/2 are roots of X²−cX+1 with r+r−=1
+  ⇒ traceUnit is r+ or r−
+  ⇒ Frobenius fixes both because they are in the base-field image
+  ⇒ Frobenius fixes the selected traceUnit.
+
+This closes the split-case selected-root identification at source level,
+conditional on the square-discriminant witness. It uses the previously
+attached Vieta/finite-field Frobenius donors. It does not prove the
+nonsplit case, exact q−1/q+1 dichotomy, or the full public endpoint.
+Source remains uncompiled and unaudited; not BX.
+
+Current tracked Lean source line count (ten files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 115
+  NativeImports 200
+  total 1455
+Baseline 526 lines; net +929 Lean lines.
+Since the preceding 1340-line snapshot, +115 Lean lines, all in the
+split-Frobenius proof-source bridge; native donor delta 0.
+No worker request was submitted for this proof-source file, and no
+serious proof attempt is running.
+
+Remaining WX endpoints: 4
