@@ -4132,3 +4132,37 @@ PRELEAN ROUND 42: D108-D109 COLLISION-PAIR NORMALIZER CONTROL
     No precompile build/cache receipt or new worker lifecycle evidence.
     D95/D100 remains the single active WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 43: D110 LOCAL FOURIER SECOND MOMENT
+
+  D110 — EXACT SUBSET-AVERAGED LOCAL FOURIER ENERGY
+    Let J be an N-element interval, q prime, ξ≠0 mod q, z_k=e_q(ξk).
+    For 2<=r<=N:
+      Σ_{A⊆J,|A|=r}|Σ_{k∈A}z_k|²
+       = binom(N-2,r-2)|Σ_{k∈J}z_k|²
+          + binom(N-2,r-1)N.
+    Derivation: diagonal terms occur in binom(N-1,r-1) subsets;
+    ordered off-diagonal pairs occur in binom(N-2,r-2) subsets.
+    Rewrite using |Σ z|²-N. For r=1 the sum is N.
+    Since J is an interval, the geometric sum is bounded by
+      |Σ_{k∈J}e_q(ξk)| <= min(N, 1/(2||ξ/q||))
+    up to an absolute convention constant.
+    For R_q(A)={a_q-kp mod q}, arbitrary label and invertible p only
+    add a phase and permute the nonzero frequency, so the estimate is
+    uniform in those parameters.
+    Classification: AX exact identity and local estimate.
+
+  LIMITATION:
+    D110 controls the second moment over A of each local Fourier factor.
+    It does not bound the product over many q for one common A.
+    Multiplying local second moments as independent factors is invalid.
+    Need high moments/Hölder with explicit exponents, decoupling, or
+    collision-pattern decomposition. D100 remains WX.
+
+  STATUS:
+    D110 AX.
+    Lean source delta: +0.
+    No Lake/source changes, no precompile request, no lifecycle evidence.
+    D95/D100 remains the sole active WX.
+    Remaining WX endpoints: 1.
