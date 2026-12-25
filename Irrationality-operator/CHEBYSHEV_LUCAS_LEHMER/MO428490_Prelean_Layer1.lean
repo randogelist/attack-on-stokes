@@ -1,13 +1,35 @@
-import IrrationalityOperator.CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean
+import OMAStatements.S_mo_428490
+import Mathlib.RingTheory.Polynomial.Chebyshev
 
 /-!
 MO-428490 pre-Lean Layer 1.
 Static source candidate only. Not compiled by Leaner-04.
-This layer adds the second-kind Lucas recurrence, trace addition,
-and iteration-to-power bridge on top of the Layer 0 polynomial bridge.
+This file is self-contained with respect to the public statement module.
 -/
 
 namespace OMA.MO428490_Prelean
+
+/-- Identify the public V recurrence with native Vieta–Lucas C evaluation. -/
+theorem V_eq_C_eval (n : ℕ) (c : ℤ) :
+    OMA.S_mo_428490.V n c =
+      (Polynomial.Chebyshev.C ℤ (n : ℤ)).eval c := by
+  induction n using Nat.twoStepInduction with
+  | zero =>
+      simp [OMA.S_mo_428490.V, Polynomial.Chebyshev.C_zero]
+  | one =>
+      simp [OMA.S_mo_428490.V, Polynomial.Chebyshev.C_one]
+  | more n h₁ h₂ =>
+      simp [OMA.S_mo_428490.V, h₁, h₂,
+        Polynomial.Chebyshev.C_add_two]
+
+/-- Chebyshev composition for the exact public recurrence V. -/
+theorem V_comp (i j : ℕ) (c : ℤ) :
+    OMA.S_mo_428490.V j (OMA.S_mo_428490.V i c) =
+      OMA.S_mo_428490.V (i * j) c := by
+  rw [V_eq_C_eval, V_eq_C_eval, V_eq_C_eval]
+  have h := congrArg (fun P : Polynomial ℤ => P.eval c)
+    (Polynomial.Chebyshev.C_mul ℤ (j : ℤ) (i : ℤ))
+  simpa [Polynomial.eval_comp, Int.mul_comm] using h.symm
 
 /-- Lucas sequence U(P=c,Q=1), with U₀=0 and U₁=1. -/
 def lucasU : ℕ → ℤ → ℤ
@@ -22,13 +44,14 @@ theorem lucasU_step (n : ℕ) (c : ℤ) :
     lucasU (n + 2) c = c * lucasU (n + 1) c - lucasU n c := rfl
 
 /-- Native Chebyshev C product identity, evaluated at c. -/
-theorem V_trace_add (m n : ℕ) (c : ℤ) :
+theorem V_trace_add (m n : ℕ) (c : ℤ) (hn : n ≤ m) :
     OMA.S_mo_428490.V (m+n) c + OMA.S_mo_428490.V (m-n) c =
       OMA.S_mo_428490.V m c * OMA.S_mo_428490.V n c := by
   have h := congrArg (fun P : Polynomial ℤ => P.eval c)
     (Polynomial.Chebyshev.C_mul_C ℤ (m : ℤ) (n : ℤ))
+  have hmn : (m : ℤ) - (n : ℤ) = ((m-n : ℕ) : ℤ) := by omega
   simpa [Polynomial.eval_add, Polynomial.eval_mul,
-    V_eq_C_eval, Int.natCast_sub] using h
+    V_eq_C_eval, hmn] using h
 
 /-- Iterating the public S recurrence from V(b,c) computes V(b^(i+1),c). -/
 theorem iteration_trace (a s0 c : ℤ) (i : ℕ)
@@ -39,10 +62,14 @@ theorem iteration_trace (a s0 c : ℤ) (i : ℕ)
   | zero =>
       simp [OMA.S_mo_428490.S, hseed]
   | succ i ih =>
-      rw [OMA.S_mo_428490.S]
-      rw [ih]
-      rw [V_comp]
-      congr 1
-      omega
+      calc
+        OMA.S_mo_428490.S a s0 (i+1)
+            = OMA.S_mo_428490.V a.natAbs
+                (OMA.S_mo_428490.V (a.natAbs ^ (i+1)) c) := by
+                  simp [OMA.S_mo_428490.S, ih]
+        _ = OMA.S_mo_428490.V (a.natAbs ^ (i+1) * a.natAbs) c :=
+              V_comp (a.natAbs ^ (i+1)) a.natAbs c
+        _ = OMA.S_mo_428490.V (a.natAbs ^ (i+2)) c := by
+              rw [pow_succ]
 
 end OMA.MO428490_Prelean
