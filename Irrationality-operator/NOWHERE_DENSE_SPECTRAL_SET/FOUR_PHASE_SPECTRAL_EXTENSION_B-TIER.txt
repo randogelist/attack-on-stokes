@@ -204,3 +204,63 @@ This does NOT eliminate the general four-phase architecture;
 the modular receiver still allows 96. Next screen must enforce
 this stronger diversity constraint before any carrier search.
 Delta Lean lines: +0. No native PASS or full-closure claim.
+
+8. Eliminate even one repeated translation class at size 96
+Suppose a 96-column spectrum contains U and U+g and any v outside
+their union. Divide C into the two g·x=0,1 slices. Cross-frequency
+orthogonality at g gives each size 48. Adding/subtracting the
+U/U+g equations shows U remains an orthogonal family on each
+slice. Orthogonality of v against BOTH U and U+g similarly shows
+v is orthogonal to U on every slice. Project U to that slice's
+dual (translation of the affine slice does not affect zeros).
+Projected U spans and its Fourier coefficients remain divisible
+by 8, since these are just W_U restricted to g-annihilator.
+The extension divisibility theorem does not require the extended
+orthogonal family to be a complete basis; even one additional
+orthogonal character is enough. Thus 32 must divide 48,
+contradiction. Consequently at size 96 all FOUR U_i must be
+genuinely inequivalent under translation.
+The broader random quadratic search found 384 configurations
+with three classes at iteration 14674; all are eliminated by
+this simpler proof. It subsumes both triple and 2+2 exclusions.
+
+9. A completely distinct four-spectrum family and autocorrelation test
+Conditioning the random quadratic search on U0=0 and one
+translated native spectrum=1 produced the first four-distinct
+candidate at trial 4854:
+ U0, U2 XOR 1228, U3 XOR 172, U5 XOR 456.
+Every pair is genuinely inequivalent under translation; all
+four quadratic tests pass. Expanding that same quadratic form
+gives 192 four-distinct candidate configurations (three shifted
+types U2,U3,U5; eight available shifts each, disjointness and
+quadratic requirements retained). The candidate spectrum has
+1340 nonzero differences. A two-minute binary MILP attempt did
+not produce a feasible solution; alternating Fourier projection
+also did not produce zero residual. Neither fact is a proof.
+
+Exact integer autocorrelation provides a stronger constructive
+screen applicable BEFORE any expensive carrier search:
+ for any genuine 96-point C let f(z)=#{(x,y) in C^2:x+y=z}.
+ Then f(0)=96, sum_z f(z)=96^2,
+ f(z)=0 for z!=0 if W_R(z)!=0,
+ and W_f(d)=|W_C(d)|^2=0 for every nonzero d in R-R.
+ Eliminate f(0), retaining the integer variables f(z) only at
+ nonzero zeros of W_R. All remaining equations have coefficients
+ +/-1. Reduce modulo 5 and perform exact Gaussian elimination.
+ An inconsistent residual row is a mathematically sufficient
+ obstruction to an INTEGER autocorrelation and hence any actual C.
+ No assumption of positivity or integrality in the numerical solver
+ is needed; here every arithmetic operation is exact modulo 5.
+
+For the first four-distinct candidate, 1180 variables, 1341
+equations and rank 1081 over F5 give inconsistency.
+The batch of all 192 disjoint, four-distinct, quadratic-compatible
+configurations from this separator likewise gives 192/192
+inconsistent systems; wall time 37.7 seconds on six cloud processes.
+Replay experiments/four_distinct_autocorrelation_screen.py.
+This excludes precisely that finite family, not all other separators,
+all native spectra, or all possible 96-frequency sets.
+The next search should place this mod-5 autocorrelation screen
+immediately after the cheaper disjointness and quadratic checks,
+or explore a truly different non-full-refinement transition.
+No full B01 closure. Delta Lean lines: +0 for this paper round.
