@@ -31,6 +31,22 @@ def fullCRTMainGram
     (x y : FullCRTBox primeModulus) : ℝ :=
   ∏ p : P, fullCRTLocalFactor primeModulus p (x p) (y p)
 
+
+/-- D184 normalized full-residue average: divide the complete
+residue sum by the modulus d. -/
+def fullCRTNormalizedGram
+    (x y : FullCRTBox primeModulus) : ℝ :=
+  (∏ p : P, (primeModulus p : ℝ))⁻¹ *
+    fullCRTMainGram primeModulus x y
+
+/-- The normalized D184 kernel is the unnormalized tensor Gram
+divided by the product modulus. -/
+theorem fullCRTNormalizedGram_eq
+    (x y : FullCRTBox primeModulus) :
+    fullCRTNormalizedGram primeModulus x y =
+      (∏ p : P, (primeModulus p : ℝ))⁻¹ *
+        fullCRTMainGram primeModulus x y := rfl
+
 /-- Each local factor is exactly pI-J. -/
 theorem fullCRTLocalFactor_eq
     (p : P) (x y : ZMod (primeModulus p)) :
