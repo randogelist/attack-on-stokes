@@ -106,7 +106,7 @@ theorem BD_lift_collision_fiber {h k m : ℕ} (hh : h ≤ k) (hk : k ≤ m)
           (prefixMass (hh.trans hk) W w : ℝ)^2 := by
       apply Finset.sum_congr rfl
       intro v hv
-      rw [BD_lift_intermediate, (BD_mem_extensions hh w v).mp hv, div_pow, mul_pow]
+      rw [BD_lift_intermediate hh hk W P v, (BD_mem_extensions hh w v).mp hv, div_pow, mul_pow]
     _ = _ := by
       rw [← Finset.sum_div, ← Finset.mul_sum]
       simp [collisionCount]
