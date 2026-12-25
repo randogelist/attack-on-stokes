@@ -4657,3 +4657,92 @@ PRELEAN ROUND 52: D118 FULL-BOOLEAN OPTIMIZER HAS EXACT MULTIPLICATIVE LCM COEFF
   Signal !!: exact coefficient simplification on paper.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 53: D119 TRUNCATED-OPTIMIZER MULTIPLICATIVE MAJORANT
+
+  This removes the full-Boolean/modulus-range tradeoff identified in
+  D118, at the level of an explicit coefficient majorant.
+
+  Let D be the truncated downward-closed squarefree support, with
+  every d∈D satisfying d≤Z. Let g_q=ν_q(A)/q in the nondegenerate
+  case 1≤ν_q(A)<q. D96 gives the valid truncated optimizer bound
+    |λ_d*| <= ∏_{q|d}(1-g_q)^(-1).
+  For l squarefree define
+    α_l=Σ_{d,e∈D, lcm(d,e)=l}λ_d*λ_e*.
+  Since d,e|l,
+    |α_l|
+      <= (Σ_{d|l} |λ_d*|)^2
+      <= [∏_{q|l}(1+(1-g_q)^(-1))]^2.
+  Thus the exact multiplicative majorant is
+    W_A(l)=∏_{q|l} w_q(A),
+    w_q(A)=(1+(1-g_q)^(-1))².
+  This applies to the actual truncated optimizer; no full-Boolean
+  coefficient identity is needed.
+
+  Combine with D116:
+    F_q(A)=((q-1)E_q(A)+r²)/(q*r²),
+    Z(l,A)=∏_{q|l}F_q(A)-1/l >=0.
+  Then
+    |α_l| Z(l,A) <= W_A(l) Z(l,A),
+  and D117 factors the complete majorant sum over all squarefree
+  l supported on a chosen finite prime set.
+
+  SUPPORT / MODULUS CONTROL:
+    If d,e≤Z, then lcm(d,e)≤de≤Z². Hence the actual D113
+    coefficient support automatically has l≤Z². This is compatible
+    with a GRH prime-character estimate with conductor l provided
+    the sieve level is chosen Z²≤P^(1-δ).
+  Unlike D118 full Boolean support over all q≤u, this does not
+  introduce exponentially large moduli.
+
+  LOCAL FACTOR BOUNDS:
+    Since E_q(A)≤r², 0≤F_q(A)≤1.
+    For q>2r, g_q≤r/q<1/2, so w_q(A)≤9 and
+      w_q(A)F_q(A)≤9.
+    If additionally q>diam(A), then E_q(A)=r and
+      F_q(A)=(q+r-1)/(qr)≤3/(2r),
+    whence
+      w_q(A)F_q(A)≤27/(2r).
+    Thus for r>=14 the noncollision tail local factor is <1.
+    Primes q≤2r contribute an explicit finite exceptional product
+      ∏_{q≤2r}(1+(q+1)²/q)
+    as a crude bound, since (1-g_q)^(-1)≤q when ν_q<q.
+    Collision primes 2r<q≤diam(A) have w_qF_q≤9; D106/D108
+    constrain their weighted support through offset differences.
+
+  RANKIN MEAN-VALUE REDUCTION:
+    Put f_A(l)=∏_{q|l}w_q(A)F_q(A), squarefree multiplicative.
+    For X=Z² and σ=1+1/log X,
+      Σ_{l≤X, squarefree} f_A(l)
+       <= X^σ ∏_{q≤X}(1+f_A(q)/q^σ).
+    Since f_A(q)≤9 for q>2r, the generic bound is
+      ≪ X (log X)^9 * C(r),
+    where C(r) is an explicit finite factor from q≤2r.
+    Sharpening C(r) with D106/D108 and using the <1 noncollision
+    tail may improve this substantially. This is a concrete
+    quantitative target, not yet compared successfully with the
+    D95 error allowance.
+
+  LIMITATION:
+    D119 supplies a multiplicative majorant and keeps l≤Z².
+    It does not by itself control the D97 Fourier weight
+      1/(4 sin²(πh/l)),
+    nor prove that the Rankin bound times the GRH prime-character
+    saving is below the available survivor margin. The sum over h,
+    d,e and p must retain all normalizing factors and be completed.
+    Imprimitive characters and the h frequencies with gcd(h,l)>1
+    must be handled with their exact reduced conductor.
+    Therefore D95/D100 remains WX.
+
+  CLASSIFICATION:
+    D119 coefficient majorant: AX exact finite inequality.
+    D119 support bound l≤Z²: AX.
+    Rankin reduction: AX conditional on the displayed local bounds.
+    Final weighted Fourier/GRH sum: WX.
+
+  Lean source delta: +0. No Lean source or Lake changes.
+  No worker request submitted.
+  Signal !!: substantial removal of the full-support coefficient issue.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
