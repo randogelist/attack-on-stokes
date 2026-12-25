@@ -70,4 +70,41 @@ theorem frozenErdosMin_realDeviation_abs_le_adjoint_norm
   rw [frozenErdosMin_realDeviation_eq_adjoint_realPart]
   exact Complex.abs_re_le_norm _
 
+/-- Strict aggregate real-deviation bound from a strict adjoint-energy
+provider, after identifying the population size with the finite type. -/
+theorem frozenErdosMin_realDeviation_lt_margin_of_adjointProvider
+    (hit : P → B → S → Prop) (density : P → ℝ)
+    (b : P → B) (N H : ℝ)
+    (hN : N = Fintype.card S)
+    (hNpos : 0 < N)
+    (hmargin : 0 ≤ 1 - H)
+    (hEnergy : frozenErdosMinAdjointProvider
+      hit density b (fun _ => (1 : ℂ)) N H) :
+    |∑ p : P, frozenErdosMinRealPrimeDeviation hit density p (b p)| <
+      (1 - H) * N := by
+  let V : S → ℂ :=
+    frozenErdosMinAdjointVector hit density b (fun _ => (1 : ℂ))
+  have hCauchy :
+      ‖∑ n : S, V n‖ ≤
+        Real.sqrt N * Real.sqrt (frozenErdosMinAdjointEnergy V) :=
+    frozenErdosMin_adjoint_sum_cauchy_of_card V N hN
+  have hmul :
+      Real.sqrt N * Real.sqrt (frozenErdosMinAdjointEnergy V) <
+        Real.sqrt N * ((1 - H) * Real.sqrt N) :=
+    mul_lt_mul_of_pos_left hEnergy (Real.sqrt_pos.2 hNpos)
+  have hsquare : (Real.sqrt N) ^ 2 = N :=
+    Real.sq_sqrt (le_of_lt hNpos)
+  calc
+    |∑ p : P, frozenErdosMinRealPrimeDeviation hit density p (b p)|
+        ≤ ‖∑ n : S, V n‖ := by
+          simpa [V] using
+            frozenErdosMin_realDeviation_abs_le_adjoint_norm hit density b
+    _ ≤ Real.sqrt N * Real.sqrt (frozenErdosMinAdjointEnergy V) :=
+      hCauchy
+    _ < (1 - H) * N := by
+      calc
+        Real.sqrt N * Real.sqrt (frozenErdosMinAdjointEnergy V)
+            < Real.sqrt N * ((1 - H) * Real.sqrt N) := hmul
+        _ = (1 - H) * N := by nlinarith [hsquare]
+
 end Erdos687Jacobs.Spine
