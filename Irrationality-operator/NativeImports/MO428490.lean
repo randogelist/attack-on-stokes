@@ -76,7 +76,7 @@ retain compatible compiled artifacts on the native E cache.
 #check legendreSym.eq_zero_iff
 #check IntermediateField.adjoin.finrank
 #check IntermediateField.adjoin.finiteDimensional
-#check IntermediateField.adjoin.isAlgebraic_adjoin_simple
+#check IntermediateField.isAlgebraic_adjoin_simple
 #check IntermediateField.adjoin.powerBasis
 #check IntermediateField.finrank_adjoin_simple_eq_one_iff
 #check minpoly.degree_dvd
