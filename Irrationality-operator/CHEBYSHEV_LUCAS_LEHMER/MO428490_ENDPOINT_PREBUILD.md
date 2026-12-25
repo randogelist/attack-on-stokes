@@ -665,3 +665,24 @@ cardinality through ZMod.card so the final divisibility is stated with q,
 not Fintype.card (ZMod q). It also explicitly assumes
 NeZero (2 : ZMod q), matching the odd-prime local factors required by
 the public arithmetic setting. Source remains uncompiled.
+
+
+## Index-gcd and prime-power allocation
+
+Created:
+  MO428490_Prelean_FactorAllocation.lean
+  MO428490_Prelean_PrimePowerAllocation.lean
+
+The split indices satisfy gcd(A,B)|gcd(M,k). For c=3 and c=4,
+the existing strong-divisibility candidates identify the common
+Lucas-factor gcd as U_gcd(A,B)(c). This isolates the remaining
+coprimality obligation to a Lucas term at an index dividing gcd(M,k).
+
+The prime-power allocation candidate proves:
+  Coprime(x,y) → p^e|(x*y) → p^e|x ∨ p^e|y
+by induction on e using native
+Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul.
+
+Both new files remain uncompiled and unaudited. No WX endpoint is
+promoted. The native donor theorem was submitted separately under
+precompile request #21.
