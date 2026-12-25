@@ -4362,3 +4362,69 @@ finally to KernelDecomposition with a quantitative error norm.
 
 The analytic existence of the decomposition remains the active
 primitive WX. No precompile or worker request has been submitted.
+
+
+## 105. D209 — Downstream Lean prelean: finite character packet inversion
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CharacterPacket.lean
+Current source blob:
+  04be09e88499b91bc3fa413d529ac2b4a53f8da1
+Static source length: 67 lines.
+Not imported by main.lean and not compiled.
+
+Definitions:
+  PAP687.FiniteCharacterSystem
+  PAP687.packetCoefficient
+
+Candidate theorem:
+  PAP687.packet_fourier_inversion
+
+The finite character system carries the orthogonality identity
+  Σ_χ conj(eval χ u) eval χ v
+    = card(G) if u=v, else 0.
+Under this explicit finite orthogonality premise, the packet
+coefficient reconstructs every function f:G→ℂ exactly.
+
+This abstracts the D192 finite Fourier expansion. A later adapter
+must instantiate G=(Z/dZ)^×, X with the relevant character family,
+and prove the exact normalization/cardinality correspondence to
+the native DirichletCharacter orthogonality theorem. No such
+instantiation is asserted here.
+
+Static correction: the orthogonality orientation was aligned with
+the conjugated coefficient in packetCoefficient.
+
+Evidence boundary:
+- Prepared source only; no local Lean/Lake/kernel execution.
+- No main import.
+- No worker request submitted.
+- The proof script is a static candidate and requires native
+  worker compilation before any BX promotion.
+- The analytic character coefficient norm is not proved.
+
+Delta:
+  CharacterPacket: +67 candidate Lean lines.
+  Previous modules: +266 candidate Lean lines.
+  Total candidate Lean delta: +333.
+  Verified Lean delta: +0.
+
+## 106. Prelean inventory and next dependency
+
+Four modules from D205-D208 plus D209 are now prepared:
+1. FiniteRank.lean — finite-rank bilinear receiver.
+2. IntervalFubini.lean — exact finite interval sum interchange.
+3. ResidualConvolution.lean — finite factor-pair/prefix algebra.
+4. EndpointKernel.lean — concrete interval/Fourier kernel.
+5. CharacterPacket.lean — abstract finite character inversion.
+
+Next static module should prove a finite Parseval identity for
+the packet coefficients (sum of squared coefficient norms equals
+the normalized function norm) under the same orthogonality law.
+That is the exact bridge to Li_76/Li_78 coefficient ℓ² bounds.
+Only after that should the PAP-specific unit-group adapter be
+attempted.
+
+Active primitive WX remains one: quantitative PAP-specific
+finite-rank / multilinear Type-II bound for the floor-endpoint
+kernel, uniformly in the adversarial CRT center.
