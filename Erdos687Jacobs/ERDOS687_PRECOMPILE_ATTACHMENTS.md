@@ -781,3 +781,45 @@ CI static audit:
 Lean line delta:
   +0 Lean source lines. Changes were Lake manifest, harness README,
   and immutable scheduler request only.
+
+
+## 33. CI correction — align the precompile foundation with Erdős
+
+Static inspection of the consumer CI controller found a cache-key mismatch in the first harness:
+- Erdos687Jacobs pins upstream package mathlib at db584cd6d46c92f209a44c0f1c829460d327499d.
+- The first harness used a path dependency named NativeMathlib433.
+- The controller derives the Mathlib cache foundation from a dependency named mathlib; with the alias NativeMathlib433, it would classify the package as lean-only and not select the target's compatible Mathlib cache.
+- This is not a scheduler defect. It is a harness foundation mismatch.
+
+Correction committed:
+- The harness now requires upstream mathlib4 at the exact Erdos revision db584cd6d46c92f209a44c0f1c829460d327499d.
+- Its lake-manifest copies the exact Erdos transitive dependency graph and changes only the root package name.
+- Lean remains v4.33.0.
+- The external source root remains AttackOnCollatz.SieveCRT.
+- README now explicitly states that donor source compatibility against upstream Mathlib is what the build will test.
+
+The original request remains immutable and bound to source commit e93359c795ed25f550176565fe2bbba5b2fb3af2. It may still build the NativeMathlib433 variant; its result must not be treated as compatible with Erdos' upstream Mathlib cache.
+
+Corrected request submitted:
+  request_id: erdos687-sievecrt-upstream-cache-e01-20261225-02
+  source commit: 94beb816c089eefe50a7adcfd254be19688bfa3d
+  package: Erdos687Jacobs/precompile-square-sieve
+  target: +Erdos687SquareSieveCache:leanArts
+  worker: leaner-e-01
+  scheduler commit: 5915c1533abb30fcb31434c75cad8815e28670d1
+  request readback: 9431e2fe2537514b813a9b9874f9953f0f11dd7e
+
+Both requests are publication-acknowledged only. No QUEUED/RUNNING/FINISHED observations were made. No polling was performed. No compiler/cache receipt is claimed. The two requests are immutable and may execute serially on the assigned worker.
+
+CI inspection:
+- Consumer CI_WORKFLOW, ci/workflow.json, private unified-leaner.yml, plan_requests.py and build_package.py were read.
+- Request schema, target syntax, package path, worker assignment and scheduler route are consistent.
+- The actual defect found was the first harness's incompatible Mathlib dependency alias/cache foundation; it is corrected in the second request.
+- No further scheduler/controller fix is indicated by static inspection.
+
+Signal:
+  ! = corrected precompile-only request submitted.
+  !! = not emitted; no D12/D90 serious attempt running.
+
+Lean source delta this round: +0 lines.
+Lake/config changes only; no Lean declarations or source modules added.
