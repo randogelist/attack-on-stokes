@@ -14,14 +14,6 @@ noncomputable section
 
 namespace Erdos687Jacobs.Spine.PAP687
 
-/-- Sparse real Ramanujan adjoint vector. -/
-def sparseRamanujanAdjoint
-    (P : Type*) [Fintype P]
-    (b : P → ℤ) (eps : P → ℝ) (n : ℤ) : ℝ :=
-  ∑ p : P, eps p * normalizedPrimeColumn (primeIndex p) (b p) n
-where
-  primeIndex : P → ℕ := fun _ => 0
-
 /-- Prime-pair Gram entry for normalized Ramanujan columns. -/
 def normalizedRamanujanGramEntry
     (p q : ℕ) (bp bq : ℤ) (S : Finset ℤ) : ℝ :=
@@ -30,7 +22,7 @@ def normalizedRamanujanGramEntry
 
 /-- Full signed quadratic form, retaining every ordered prime pair. -/
 def signedRamanujanGram
-    {P : Type*} (primes : P → ℕ) (S : Finset ℤ)
+    {P : Type*} [Fintype P] (primes : P → ℕ) (S : Finset ℤ)
     (b : P → ℤ) (eps : P → ℝ) : ℝ :=
   ∑ p : P, ∑ q : P,
     eps p * eps q *
