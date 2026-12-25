@@ -116,3 +116,48 @@ The exact R2 packing identity rewrites the obstruction as a linear excess-occupa
 ## 8. Promotion rule
 
 D12 moves WX→BX only after a complete on-paper derivation of the uniform occupancy estimate with the weighted error budget. The project becomes A-Tierable only when no active WX remains. A-Tierability is not Lean verification. The first conditional-formal-closure signal requires a kernel-checked Lean theorem with explicit CX assumptions and a finished authorized worker result.
+
+
+## 9. Conditional Lean closure prepared
+
+New module:
+  Erdos687Jacobs/Spine/ConditionalClosure.lean
+Package-root theorem:
+  Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE
+
+The explicit input structure is:
+  Spine.D12Input
+with fields:
+  bound : Nat -> Nat
+  survivors : UniformSurvivorCertificate bound
+  growthExponent : Real
+  growthExponent_nonneg : 0 <= growthExponent
+  growth : (bound : Real) =O[x -> x log(x)^2 log(log x)^C]
+
+The finite certificate states, for every x>=2 and every assignment a of
+one forbidden residue at each prime p<=x, there exists i with
+  1 <= i <= bound(x)
+and
+  i % p != a(p) % p
+for every p<=x.
+
+The Lean source proves the formal chain:
+  D12 finite survivor certificate
+    -> no interval of length >= bound(x) is covered
+    -> Problem687.Y(x) <= bound(x)
+    -> LeftToSolve.ERDOS687_R1_H1
+    -> LeftToSolve.ERDOS687_MAIER_POMERANCE.
+
+The last implication reuses the already existing
+erdos687_maier_pomerance_of_parent theorem. The new source contains no
+axiom, sorry, or hidden assumption; D12 is a theorem parameter through
+the structure, i.e. an explicit CX input.
+
+Important evidence boundary:
+  This is a prepared conditional closure, not a native Lean PASS.
+  It formalizes the finite-witness endpoint of D12. It does not prove
+  the per-stage occupancy inequality or derive the finite certificate
+  from the local e_p budget inside Lean yet. That analytic derivation
+  remains the mathematical content of D12 and must not be described
+  as solved by the wrapper theorem.
+  Native Leaner-01 compilation has not been submitted or observed.
