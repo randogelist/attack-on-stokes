@@ -66,7 +66,13 @@ retain compatible compiled artifacts on the native E cache.
 #check FiniteField.frobeniusAlgHom
 #check FiniteField.coe_frobeniusAlgHom
 #check FiniteField.frobeniusAlgEquivOfAlgebraic
+#check FiniteField.orderOf_frobeniusAlgHom
 #check FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+#check FiniteField.roots_X_pow_card_sub_X
+#check ZMod.frobenius_zmod
+#check ZMod.orderOf_units_dvd_card_sub_one
+#check ZMod.orderOf_dvd_card_sub_one
+
 #check FiniteField.Extension.frob
 #check FiniteField.Extension.frob_apply
 #check FiniteField.Extension.frob_iterate_apply
@@ -169,5 +175,7 @@ retain compatible compiled artifacts on the native E cache.
 #check IntermediateField.adjoin.finiteDimensional
 #check IntermediateField.isAlgebraic_adjoin_simple
 #check IntermediateField.adjoin.powerBasis
+#check IntermediateField.adjoin.finrank
+#check Polynomial.Irreducible.natDegree_dvd_finrank
 #check IntermediateField.finrank_adjoin_simple_eq_one_iff
 #check minpoly.degree_dvd
