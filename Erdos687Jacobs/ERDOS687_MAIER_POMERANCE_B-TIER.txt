@@ -1,0 +1,142 @@
+TARGET: ERDOS687_MAIER_POMERANCE
+MODE: B-TIER
+AS_OF: 2026-12-25
+BRANCH: main
+
+GOAL
+  FormalConjectures / Erdős 687:
+    For every epsilon > 0,
+      Y(x) = O(x * log(x)^(2 + epsilon)).
+  Equivalent selected LeftToSolve parent:
+      exists C >= 0,
+        Y(x) = O(x * log(x)^2 * (log log x)^C).
+  The stronger child R1.H1.R1.H1 is:
+      Y(x) = O(x * log(x)^2).
+  Do not confuse the stronger child with the parent target.
+
+DEFINITIONS
+  IsCoveredByResidues(x,y) :=
+    exists a : Nat -> Nat,
+      forall m in [1,y], exists p <= x, Prime p and m = a(p) [MOD p].
+  Y(x) := sSup {y | IsCoveredByResidues(x,y)}.
+  Exact local Lean translation:
+    Erdos687Jacobs/Problem687.lean
+  Upstream source:
+    google-deepmind/formal-conjectures,
+    FormalConjectures/ErdosProblems/687.lean,
+    commit 5f2098d5aa4410777edbbc2d49b5b8671eec7835.
+
+LOCAL LEAN ENDPOINTS
+  AX/BX candidate:
+    Spine.crtShift
+      Simultaneous CRT shift for one forbidden class per prime.
+    Spine.quadraticCoveringTransfer
+      Conditional finite covering survivor from JacobsthalQuadratic.
+    Problem687.Y
+      Exact local definition of Y.
+    LeftToSolve.R1_H1_R1
+      Lean 4.33 translation of selected reduction.
+    LeftToSolve.erdos687_transfer
+      Child O(x log^2 x) -> parent loglog^C estimate.
+    LeftToSolve.erdos687_maier_pomerance_of_parent
+      Parent loglog^C estimate -> all epsilon Maier-Pomerance target.
+  Native evidence:
+    Quadratic transfer and exact LeftToSolve attachment compiled on Leaner-01.
+    Last successful exact attachment run:
+      https://github.com/randogelist/test/actions/runs/51697076549
+    Direct parent-reduction request submitted:
+      erdos687-maier-pomerance-parent-direct-e01-20261225-01
+      source commit 1c0277c023c5959bd494dba7ba15f14c831805e8
+    Its latest worker state was in progress; compiler result not confirmed.
+
+KNOWN EXTERNAL RESULTS (NOT NEW PROOFS BY THIS PROJECT)
+  1. OpenAI Jacobsthal quadratic/loglog result:
+       h(k) << k^2 / (log log(3k))^2.
+     Via Y(x) = j(P(x))-1 and pi(x) << x/log x:
+       Y(x) << x^2 / ((log x)^2 (log log x)^2).
+     This gives Y=o(x^2), not the Maier-Pomerance target.
+
+  2. Banthia, 2026-12-04, "A logarithmic gain for unrestricted prime coverings":
+       Y(x) << x^2 / (log x)^(2+1/8),
+       h(k) << k^2 / (log k)^(1/8).
+     The argument extends a sieve cutoff z to z(log z)^(1/16), bounding losses from each added prime by a progression estimate.
+     Lean proof is published for Lean 4.34.1 / 4.35.0-rc2 ports.
+     Source:
+       anotb/erdos-687-log-gain,
+       commit d0c4bd3162ce3b8aa5e4d824d7d0b727bc404bfd.
+
+  3. Yoon, 2026-12-19, "Arbitrary logarithmic savings for prime coverings and Jacobsthal's function":
+       For every fixed A>0:
+         Y(x) <<_A x^2/(log x)^A,
+         h(k) <<_A k^2/(log k)^A.
+       Also a uniform survivor-count theorem for fixed A>=2.
+     Lean source:
+       hoonseokyoon/prime-coverings,
+       commit 64ffca6ec48c1d1fcd868c5b9e7824c9844cb5e7.
+       Statements:
+         AllLogPowers.logarithmic_powers
+         AllLogPowers.many_survivors
+       This repository uses Lean 4.35.0-rc2 and Mathlib 065356...; it is not directly import-compatible with our Lean 4.33.0 package.
+
+  4. Banthia, 2026-12-21, "Prime coverings and the number of survivors", v0.3.0:
+       Uniformly for arbitrary sets of at most k primes, the survivor count is
+         W_m >> m (log log m)^2/(log m)^2
+       when
+         m >= k^2 exp(-c(log log k)^2).
+       Consequence recorded in research notes:
+         Y(x), h(k) << x^2 exp(-b(log log x)^2)
+       (with the corresponding k-version).
+     This is x^(2-o(1)) scale, not x(log x)^2.
+     Source:
+       anotb/erdos-687-log-gain README at v0.3.0;
+       anotb/discovery-notes mathematics-and-sat/erdos-687.md.
+
+DEPENDENCIES / DERIVATIONS
+  D01: Y(x) = j(P(x))-1.
+       Status: classical CRT identity; Lean source exists upstream and local CRT bridge exists.
+  D02: Jacobsthal h(k) -> Y(x) via k=pi(x).
+       Status: standard; local conditional transfer compiled.
+  D03: all fixed logarithmic savings for Y.
+       Status: external Lean theorem available; not enough for selected goal.
+  D04: arbitrary-prime survivor count -> x^(2-o(1)) covering upper bound.
+       Status: external theorem/result; not enough for selected goal.
+  D05: selected LeftToSolve parent:
+       Y(x) = O(x log^2 x (log log x)^C).
+       Status: WX / OPEN.
+  D06: stronger child:
+       Y(x) = O(x log^2 x).
+       Status: WX / OPEN; do not make this the primary target.
+  D07: parent -> Maier-Pomerance all epsilon:
+       Status: formalized in local Lean 4.33 source; pending latest direct-parent CI.
+
+GAP ANALYSIS
+  For every fixed A, x^2/(log x)^A divided by x(log x)^2(loglog x)^C
+  equals x/(log x)^(A+2)/(loglog x)^C, which tends to infinity.
+  Likewise x^2 exp(-b(loglog x)^2) divided by x(log x)^2(loglog x)^C
+  tends to infinity because log x dominates (loglog x)^2.
+  Therefore none of the known bounds above implies the selected parent.
+  Increasing A as a function of x is invalid: the constants and thresholds
+  in the all-logarithmic-powers theorem depend on fixed A.
+
+  The missing ingredient is a new scale transition from a quadratic or
+  x^(2-o(1)) bound to a near-linear bound. A CRT/Jacobsthal reformulation
+  alone cannot supply that improvement.
+
+RESEARCH ROUTE
+  R01: Audit the Yoon all-log-powers survivor theorem and Banthia v0.3
+       arbitrary-prime survivor theorem for an unexploited uniformity
+       in the number/range of added primes.
+  R02: Quantify the large-prime loss when the initial sieve cutoff is
+       z ~ sqrt(y/log^A y); current reciprocal-progression loss dominates
+       the survivor count when trying y ~ x(log x)^2.
+  R03: Seek a genuinely stronger estimate for the total removed survivors,
+       not another Jacobsthal max-gap estimate.
+  R04: Only promote to BX after a complete derivation of the new loss bound.
+  R05: Formalize in Lean 4.33 only after B-Tier closure; compile on authorized
+       native Leaner-01 worker.
+
+STATUS
+  Active open mathematical obligations:
+    WX: 1 (selected parent D05)
+    Stronger optional child D06: 1 (not required if D05 closed)
+  No proof of D05 is currently established.
