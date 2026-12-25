@@ -27,7 +27,7 @@ theorem NDS_character_add {d : ℕ} (a b x : X d) :
   unfold exponentialCharacter
   rw [← Complex.exp_add]
   congr 1
-  simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]
+  simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib, Complex.ofReal_add]
   ring
 
 theorem NDS_character_conj {d : ℕ} (a x : X d) :
@@ -35,8 +35,7 @@ theorem NDS_character_conj {d : ℕ} (a x : X d) :
   unfold exponentialCharacter
   rw [← Complex.exp_conj]
   congr 1
-  simp [Pi.neg_apply, neg_mul, Finset.sum_neg_distrib]
-  ring
+  simp [Pi.neg_apply, neg_mul, Finset.sum_neg_distrib, map_ofNat] <;> ring
 
 theorem NDS_character_inner {d : ℕ} (a x : X d) (z : ℂ) :
     ⟪exponentialCharacter a x,z⟫_ℂ = exponentialCharacter (-a) x * z := by
@@ -118,8 +117,9 @@ theorem NDS_spectralPair_of_probability {d : ℕ} {Ω Λ : Set (X d)}
         _ = 0 := by rw [hcf,smul_zero]
     have hfg : f =ᵐ[c • μ] (0 : X d → ℂ) :=
       hmem.coeFn_toLp.symm.trans (Lp.eq_zero_iff_ae_eq_zero.mp hg)
-    rw [Measure.ae_smul_measure_eq hc0] at hfg
-    exact Lp.eq_zero_iff_ae_eq_zero.mpr hfg
+    have hfg' := Measure.ae_smul_measure hfg c⁻¹
+    rw [smul_smul, ENNReal.inv_mul_cancel hc0 hcT, one_smul] at hfg'
+    exact Lp.eq_zero_iff_ae_eq_zero.mpr hfg'
   have htop : K = ⊤ := by
     apply top_unique
     intro f _
