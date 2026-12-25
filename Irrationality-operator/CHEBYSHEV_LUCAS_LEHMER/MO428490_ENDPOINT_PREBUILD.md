@@ -282,3 +282,33 @@ does not alter the public definition.
 
 Status: source candidate only; no native compilation or axiom audit.
 The four signed-base instantiations still need explicit witness proofs.
+
+
+## E20 — Algebraic-closure quadratic trace unit (source candidate added)
+
+Source:
+  MO428490_Prelean_QuadraticUnit.lean
+
+Candidate declarations:
+  tracePolynomial
+  traceUnit
+  traceUnit_isRoot
+  traceUnit_sq
+  traceUnit_ne_zero
+  traceUnit_trace
+  traceUnit_ne_inv
+
+Native dependencies inspected:
+  Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+  Mathlib.FieldTheory.IsAlgClosed.Basic
+  IsAlgClosed.exists_root
+  AlgebraicClosure.instField
+  AlgebraicClosure.isAlgClosed
+
+The construction chooses a root of X²-cX+1 in the algebraic closure,
+proves t≠0, derives t+t⁻¹=c, and proves t≠t⁻¹ when c²≠4.
+This is generic for a field K; specialize K=ZMod q.
+
+This only constructs the local quadratic trace unit. It does NOT yet
+prove the Frobenius dichotomy or order bound q−χ. Those are E21/E22.
+Source candidate only; no native compilation or axiom audit.
