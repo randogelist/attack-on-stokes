@@ -768,3 +768,23 @@ evidence of D90 arithmetic closure. The package includes the existing
 separate D90 admission.
 
 Lean source delta: +49 D111 module lines +1 root import = +50.
+
+
+## 34. D111 extension-count helper pre-Lean refinement
+
+Pinned Mathlib Powerset source provides
+Finset.card_filter_powersetCard_subset. Added a proved helper
+d111_count_extensions to D111Attempt.lean, counting the r-element
+offset subsets containing a fixed image by
+  choose(|J|-|I|, r-|I|).
+
+The main D111 proof now has a precise four-step route:
+expand products into signed assignments, swap the finite sums, count
+extensions using the helper, and simplify the binomial coefficient.
+The helper removes the combinatorial counting subgoal from the
+remaining admitted theorem.
+
+Current source: 63 lines, one sorry. The earlier Leaner-02 request
+is immutable and targets the previous 49-line source commit; this
+14-line refinement is not yet submitted or compiled.
+Lean source delta this round: +14.
