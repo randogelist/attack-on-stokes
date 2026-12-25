@@ -130,7 +130,7 @@ theorem NDS_GL_eventualCarrier_nowhereDense {d : ℕ} (A : ℕ → Set (X d))
     interior_subset (hsub hy)
   have := mem_closure_iff_nhds.mp hycl V (hVo.mem_nhds hy)
   obtain ⟨z,hzA,hzV⟩ := this
-  exact (disjoint_left.mp hDis) hzV hzA
+  exact (disjoint_left.mp hDis) hzA hzV
 
 #print axioms NDS_GL_eventualCarrier_measurable
 #print axioms NDS_GL_change_limit_subset_tail
