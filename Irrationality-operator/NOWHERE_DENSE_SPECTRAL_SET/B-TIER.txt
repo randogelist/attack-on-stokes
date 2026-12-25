@@ -592,3 +592,15 @@ R7 now has a proved actual L2 antitone limit receiver, with stage Gram
 zeros and positive mass explicit. Does not construct the sequence.
 Native project source: 101 declaration + 81 preassembly + 85 Fourier
 limit lines = 267 lines (+4 donor repair lines in MeasureFoundation).
+
+CONSTRUCTIVE RECEIVER PASS
+Source 413cdab787b987ff01cc8b4856d4fe8bf74fa344, +140 lines.
+https://github.com/randogelist/test/actions/runs/51734866532/job/159932150471
+3856 jobs, exit0, seven standard-axiom audits.
+NDS_infiniteOrthogonality_of_schedule (hd) (S : FusionSchedule d)
+  : InfiniteOrthogonalityEndpoint.
+NDS_remote_of_denseTest_schedule (hd) (S) (test) (hDense) (hApprox)
+  : RemoteEndpoint.
+The real L2 dense linear span is derived by finite coefficient vector
+approximation; the actual schedule and dense test approximations are open.
+407 NDS Lean lines plus 4 donor repair lines. No full solution claimed.
