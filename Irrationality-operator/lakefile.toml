@@ -457,3 +457,14 @@ roots = ["SCHANUEL.NativeFront"]
 [[lean_lib]]
 name = "MO438294"
 roots = ["SCHANUEL.MO438294"]
+
+# Native relative discrepancy receiver: use the credited π-transcendence donor.
+[[lean_lib]]
+name = "MO438294PiDonor"
+srcDir = "../shakatol"
+roots = []
+globs = ["LeanPaper.ExternalPi.+"]
+
+[[lean_lib]]
+name = "MO438294Native"
+roots = ["SCHANUEL.MO438294Native"]
