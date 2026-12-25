@@ -8404,3 +8404,147 @@ unavailable.
 D348 closes the large-q factor for the top block only.
 D349-D350 isolate, rather than close, the small-q average.
 The single active WX remains unchanged.
+
+
+
+## 279. D351 — Exact CRT dualization of the small-prime singular factor
+
+Put y=2j and Q_y=∏_{q≤y}q. For an offset tuple
+H=(h_1,…,h_j), define
+  α_q(H)=1−ν_q(H)/q,
+  V(y)=∏_{q≤y}(1−1/q),
+  S_y(H)=∏_{q≤y} α_q(H)/(1−1/q)^j.
+
+For each q, if r_q is uniform modulo q, then
+  E_{r_q} ∏_{i=1}^j 1_{h_i≠r_q (mod q)}
+    =1−ν_q(H)/q=α_q(H).
+By CRT, a uniform R modulo Q_y is equivalent to independent
+uniform residues r_q modulo all q≤y. Therefore the exact identity is
+  S_y(H)
+   = E_{R mod Q_y}
+       [ ∏_{i=1}^j 1_{gcd(h_i−R,Q_y)=1} ] / V(y)^j.
+
+Now let J be any interval of L consecutive integers and sample
+h_1,…,h_j independently and uniformly from J (with replacement).
+Define
+  A_R(J)=#{h∈J:gcd(h−R,Q_y)=1}.
+Averaging the exact identity and interchanging finite sums gives
+  E_H S_y(H)
+    = E_{R mod Q_y} [ A_R(J)/(L V(y)) ]^j.
+
+For ordered distinct offsets, nonnegativity gives
+  (1/(L)_j) Σ_{H distinct} S_y(H)
+    ≤ (L^j/(L)_j)
+       E_{R mod Q_y}[A_R(J)/(L V(y))]^j.
+
+Since L/j²→∞ in D347,
+  L^j/(L)_j = exp(O(j²/L))=exp(o(j)).
+
+This is an exact and useful dualization: the averaged j-tuple
+singular factor is controlled by a j-th moment of the ordinary
+one-dimensional sifted count A_R(J), uniformly over translations
+R modulo the huge primorial Q_y. It does not assume CRT
+equidistribution of J modulo Q_y.
+
+
+## 280. D352 — Short-interval upper-sieve criterion for D351
+
+A sufficient condition for the desired averaged small-prime
+singular bound is the pointwise translated upper-sieve estimate
+  sup_{R mod Q_y} A_R(J) ≤ C L V(y),
+uniformly for y=2j and L/j²→∞.
+
+Indeed, D351 then gives
+  E_{H distinct} S_y(H)
+    ≤ exp(O(j²/L)) C^j
+    = exp(O(j)).
+
+The set counted by A_R(J) is an interval of length L with
+one forbidden residue class modulo each prime q≤y. This is
+exactly a dimension-one upper-bound sieve problem, not a
+growing-dimension j sieve.
+
+The scale is favorable:
+  y=2j≈2c log x/loglog x,
+  L≈(log x)^2(loglog x)^A,
+so L/y²≈(loglog x)^{A+2}/(4c²)→∞.
+A standard dimension-one Selberg upper sieve should be
+applicable with a level D satisfying y<D<L and a controlled
+remainder. The exact level and remainder must be checked
+against the native Selberg source; no black-box theorem is
+assumed here.
+
+If the uniform upper-sieve bound is proved with an absolute
+C, the small-prime singular-series average in D349 is closed
+at exp(O(j)) for uniformly sampled distinct offsets.
+
+Transfer caveat: D351 averages the unweighted offset tuple
+law. D344's actual factorial occupancy has a base-point
+multiplicity weight depending on H and on the overlap interval
+of t_0. To use D352 in HM, one must either:
+  (a) prove the base-point multiplicity is bounded by a
+      uniform constant times its local-density prediction
+      in the averaged sum; or
+  (b) repeat the D351 dualization with the exact base-point
+      weight retained.
+Neither transfer is established yet.
+
+
+## 281. D353 — Reuse of the native dimension-one sieve
+
+The D352 count A_R(J) has the standard one-forbidden-class
+sieve structure:
+  A_R(J)=#{h∈J: q∤(h−R) for every prime q≤y}.
+
+For squarefree d supported on primes q≤y,
+  #{h∈J:d|(h−R)} = L/d + O(1),
+uniformly in R and d. The remainder is absolute and independent
+of the residue labels.
+
+Thus the local density is multiplicative with
+  g(d)=1/d,
+and the sieve dimension is exactly one. The existing native
+Selberg upper-bound machinery can supply the quadratic
+majorant once its level D and remainder sum are fixed.
+
+The required quantitative output is
+  A_R(J) ≤ L V(y) F_1(s) + Err(L,D,y),
+where s=log D/log y and F_1(s) is the dimension-one upper
+sieve function. Choose D so that s>1 and
+  Err(L,D,y)=o(L/log y).
+Since V(y)≍1/log y, this implies D352 with a fixed C.
+
+This is a concrete project-native attachment point:
+  SelbergSieve.lean
+    → one-dimensional translated sifted interval
+    → D352
+    → D351 small-prime singular average.
+
+No claim is made that the existing Mathlib/Selberg source
+already supplies this exact specialized numerical bound; the
+weights and error sum must be instantiated and checked.
+
+
+## 282. D354 — Updated bottleneck after CRT dualization
+
+D351 converts the small-prime singular-series average into
+a one-dimensional upper-sieve moment. D352 reduces that
+average to a standard dimension-one translated sieve estimate.
+D353 identifies the native Selberg implementation route.
+
+This removes the need for a growing-dimensional sieve merely
+to bound the unweighted small-prime singular factor.
+
+The remaining PAP transfer is now sharply divided:
+1. Prove the uniform dimension-one upper-sieve estimate
+   A_R(J)≪L V(2j), with its finite remainder.
+2. Transfer that estimate to the actual base-point-weighted
+   offset law in D344.
+3. Control lower dyadic prime blocks, where L=B/P is much
+   larger and the large-q factor is not pointwise O(j) by
+   D348's top-block argument.
+4. Insert the complete factorial-moment estimate into D145.
+
+D351 is exact. D352-D353 are sufficient criteria and
+implementation plans. The single active WX remains PAP-687/HM;
+no closure is claimed.
