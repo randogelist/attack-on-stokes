@@ -2398,3 +2398,61 @@ EIGHTEENTH CROSS-INFERENCE CORRECTION: CHOOSE A LARGE LOGARITHMIC MODULUS IN THE
     D67 is a CX-assisted local result, not a replacement for D12.
     D68 identifies the missing complementary-prime transfer.
     Active WX count remains 6. No active WX closed.
+
+
+SPINE REORGANIZATION — SINGLE PRIMITIVE OCCUPANCY OBLIGATION
+  Supersedes earlier bookkeeping that counted D05,D12,D15,D21,D35,D42
+  as six independent active WX endpoints. They are not independent:
+    D05 is the terminal parent goal.
+    D12 is the single sufficient primitive estimate.
+    D15, D21, D35, D42 are alternative providers/reformulations of D12.
+    D47 is an alternative blockwise provider, not selected.
+    D60/D62 are restatements of D12.
+  New canonical spine file:
+    Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md
+
+  TERMINAL GOAL:
+    exists C>=0, Y(x)=O(x log^2(x)(loglog x)^C).
+    Existing native Leaner-01 parent-to-target reduction:
+      erdos687_maier_pomerance_of_parent
+      run 51697427400 PASS.
+
+  SINGLE ACTIVE PRIMITIVE WX:
+    D12 — ERDOS687_UNIFORM_SURVIVOR_OCCUPANCY / FIRST_REMOVAL.
+    For each prime p after the previous arbitrary forbidden classes,
+      |R_p| <= |S_(p-1)|/p + e_p,
+    uniformly in prior residue assignments, with
+      sum_p e_p * product_{r>p}(1-1/r)
+        < c |S_0| product_p(1-1/p), for some c<1.
+    Combined with the explicit initial survivor lower bound, PNT/Mertens,
+    and the exact D16 recurrence, this yields a positive final survivor
+    at N=x log²x(loglog x)^C and hence D05.
+    Classical PNT/Mertens alone do not prove D12.
+
+  PROVIDER SHELF (not counted as independent WX):
+    D15 periodic-to-short-interval CRT transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D47 blockwise CRT alternative.
+    D60/D62 sifted-sequence PNT formulation.
+    D67 moving-root survivor cell (conditional side result).
+    D68 complementary-prime-class limitation.
+    D55 rectangle CRT, D57/D58 error audit, D63 capacity, and D65
+    all-prime scale audit are finite AX derivations/limitations.
+  D67 does not replace D12 because it handles only a selected special
+  root family in one progression. The remaining prime classes are
+  uncontrolled.
+
+  EVIDENCE:
+    D12 remains WX. No on-paper proof closes it.
+    AX labels elsewhere are paper-level identities, not native Lean PASS.
+    The moving-prime FRONTIER_WITNESS source explicitly assumes its
+    ordinary-prime Siegel-Walfisz and translated two-form-sieve inputs;
+    its combined moving target is not recorded as native PASS.
+    The parent reduction alone is native PASS, not the parent estimate.
+
+  UPDATED ACTIVE COUNT:
+    Remaining WX endpoints: 1.
+    A-Tierability is NOT ready.
+    D12 WX→BX only after complete on-paper proof of the uniform estimate.
