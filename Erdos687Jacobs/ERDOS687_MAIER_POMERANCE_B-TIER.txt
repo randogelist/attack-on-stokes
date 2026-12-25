@@ -3612,3 +3612,45 @@ PRELEAN ROUND 31: VARIABLE-DENSITY SELBERG GRAM AND CRT FOURIER DISCREPANCY
     D82/D90 remain the same single primitive arithmetic WX.
     No precompile cache receipt and no native build occurred.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 32: D99 PREFIX-DISCREPANCY SECOND MOMENT AND D100 RR INTERFACE
+
+  D99 — EXACT CYCLIC PREFIX-DISCREPANCY PARSEVAL
+    For R subset Z/lZ, |R|=rho, put
+      f(a)=1_R(a)-rho/l,
+      Delta(s)=sum_{0<=a<s}f(a), 0<=s<l.
+    Then Delta(s+1)-Delta(s)=f(s), cyclically.
+    With unnormalized DFT,
+      DeltaHat(h)=RHat(h)/(e_l(h)-1), h!=0.
+    Therefore the exact centered identity is
+      sum_{s mod l}|Delta(s)-mean(Delta)|^2
+       = (1/l)sum_{h=1}^{l-1}
+           |RHat(h)|^2/(4 sin^2(pi*h/l)).
+    The centering term is essential because DeltaHat(0) is not fixed
+    by the cyclic difference equation. This is AX.
+
+  D100 — PRIME-REMAINDER AVERAGING RECEIVER
+    The D97 row error for prime p is Delta(p mod l), where l=lcm(d,e).
+    Averaging this discrepancy over p requires control of the
+    distribution of p mod l. Expanding the weighted discrepancy
+    A_l(s) into additive characters reduces the problem to
+      sum_{p in P} e_l(hp), h!=0,
+    summed over l up to the square of the Selberg level and weighted
+    by the Fourier coefficients alpha_l(h).
+    The RR/M40 input is an integrated smoothed progression estimate,
+    not this unsmoothed prime additive-character sum. A partial
+    summation/differencing conversion and uniform summation of its
+    modulus-dependent errors over l,h are still required.
+    D100 is the exact analytic interface, not a proved bound.
+
+  PRECOMPILE MAPPING
+    SieveCRT supplies the single-class interval row primitive.
+    SieveEnergy supplies the LCM/Mobius/Gram diagonalization pattern.
+    SplitWeights Gram/Inversion supplies a variable local-density
+    finite-dimensional transform.
+    None supplies the D100 prime-remainder character estimate.
+    No precompile cache receipt or native worker build exists.
+    No ! or !! signal.
+    D82/D90 remain the one active arithmetic WX.
+    Remaining WX endpoints: 1.
