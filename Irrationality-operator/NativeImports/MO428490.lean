@@ -303,3 +303,18 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.Prime.dvd_of_dvd_pow
 #check Nat.Prime.mul_eq_prime_sq_iff
 #check Nat.Prime.dvd_mul_of_dvd_ne
+
+
+/-! ## Lucas-Lehmer quadratic-unit transfer interfaces -/
+#check LucasLehmer.X.closed_form
+#check LucasLehmer.X.card_units_lt
+#check LucasLehmer.mersenne_coe_X
+#check LucasLehmer.ω_pow_formula
+#check LucasLehmer.ω_pow_eq_neg_one
+#check LucasLehmer.ω_pow_eq_one
+#check LucasLehmer.two_lt_q
+#check LucasLehmer.sZMod_eq_s
+#check LucasLehmer.residue_eq_zero_iff_sMod_eq_zero
+#check LucasLehmer.lucasLehmerResidue
+#check LucasLehmer.order_ω
+#check LucasLehmer.order_ineq
