@@ -2448,3 +2448,41 @@ mass unchanged, fixed hole, and per-side local deletion cost 1/324.
 This is one fully constructive finite repair, not arbitrary-depth
 B_finite_prefix. Next: native certify the row reduction and use the
 same arithmetic solver on multiple persistent holes.
+
+NATIVE TERNARY REPAIR CERTIFICATE (10:01 CET)
+TernaryRepairCertificate.lean +202 Lean lines.
+Source ef3e3f40b84eded1420c69c9717b4f53b5f4f058,
+https://github.com/randogelist/test/actions/runs/51759463929/job/160011112117.
+4015 jobs exit 0; six standard-axiom-only audits. NDS_repair_unique
+proves all 31 affine equations have exactly one INTEGER solution
+(0,0,0,1,1,1,1), even without Boolean hypotheses. Six independent
+spectral rows and mass suffice for uniqueness; all rows checked
+on the solution. NDS_repair_ggh verifies the reversed normalized
+causal system's native integer inverse. NDS_repair_cyclotomic_pair,
+NDS_repair_keeps_hole, NDS_repair_overlap certify actual new
+six-point spectral carrier, forbidden site, and intersection size two.
+
+DELAYED-HOLE CHAIN (10:04 CET)
+DelayedHoleChain.lean +150 Lean lines, registered source
+9c2a98615b7bbe78dde1efcae584afb6c275ae36. R1 precompile pending.
+Finite computational search of the 162 common-spectrum carriers
+(seed 20261225, 4000 trials) found 16 states, 15 switches. Each state
+is spectral; every erased coarse site never reenters. All states
+at distance >=4 are disjoint. Transition deletions:
+[4,4,4,4,4,4,4,5,4,4,4,4,5,4,4].
+68 sites ever occupied, 62 permanently erased by state 15.
+Only 6 of 81 occupied at each stage. Max coarse retention length 4.
+Compressed digit schedule: q_n=3*2^n; count all-zero binary-vector
+digits along a cell history. Use state A_s at count s. Each state
+shares L; recursion via NDS_gridCyclotomic_fiberSwitch gives actual
+spectrality for n+s<=15. q_15=98304, cardinal 6*16^15 =
+6917529027641081856. Mass = 2/27. Per-edge deletion cost <=5/1296
+(one selected binary fiber, at most 5 deleted coarse sites).
+Delayed hole: choose the subcell after four additional all-zero
+digit vectors. Its coarse state has increased by four and the
+original coarse point is absent, remains absent forever within the
+chain by disjointness for distances >=4. For n+4>15, deadlines lie
+outside tested prefix. This is a paper compressed hole schedule;
+native certificate targets finite base states and spectral lifting,
+not yet the full PrefixGridFeasible data. The all-depth condition,
+uniform positive mass floor and summable infinite loss remain open.
