@@ -1,4 +1,5 @@
 import Erdos687Jacobs.Spine.Transfer
+import Erdos687Jacobs.Spine.ConditionalClosure
 import Erdos687Jacobs.LeftToSolve.Attach687
 
 namespace Erdos687Jacobs
@@ -14,5 +15,12 @@ theorem ERDOS687_JACOBSTHAL_PRIMORIAL_TRANSFER
             ∃ i : ℕ, i < m ∧
               ∀ p ∈ Nat.primesLE x, i % p ≠ a p % p :=
   Spine.quadraticCoveringTransfer hJ
+
+/-- Conditional Maier-Pomerance closure from the explicit D12 survivor
+certificate; no arithmetic content is inserted as an axiom. -/
+theorem ERDOS687_D12_CONDITIONAL_CLOSURE
+    (hD12 : Spine.D12Input) :
+    LeftToSolve.ERDOS687_MAIER_POMERANCE :=
+  Spine.conditional_maier_pomerance_of_D12 hD12
 
 end Erdos687Jacobs
