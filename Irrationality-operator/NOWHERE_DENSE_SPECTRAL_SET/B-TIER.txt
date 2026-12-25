@@ -1567,3 +1567,51 @@ PRIORITY: A03 phase bound (short), A04 Boolean-window compactness
 sum, A06 uniqueness. A01-A02 already native PASS. These donor
 attachments are not yet a full literature-only endpoint.
 Delta Lean lines +0 for this source-inference round.
+
+TWO SHORTCUTS AND A B01 NECESSARY SCREEN (08:27 CET)
+A03 alternative: NDS_GL_fourier_change_bound also gives uniform raw
+Fourier convergence in frequency since its bound does not depend on t.
+Together with native mass convergence, normalized F_n converge
+uniformly to F and F(0)=1. Continuity of F at zero gives a fixed
+zero-free ball for all late stages; discard a finite prefix. This
+avoids an explicit dimension-dependent FDSN phase constant if using
+the already assembled measure-limit hypotheses. Keep the phase
+estimate as a useful unconditional uniform-bound variant.
+A04 refinement: once delta-separated, choose a fixed half-open
+coordinate grid with cube diameter <delta. Each cell has at most one
+frequency. Encode the entire position, not merely occupancy, in
+Option(closed cube); empty is an isolated compact summand. The
+countable compact product extraction produces a subsequence and
+one limiting slot value for each cube; eventually all occupied slots
+are occupied and their points converge, and all empty slots become
+empty. Separation prevents distinct occupied limit slots from colliding
+even at boundaries. Every bounded ball meets only finitely many
+slot closures. Thus GL_weak follows immediately; compact test sums
+are finite sums on these windows and converge pointwise. Uniform
+bounds on the number of cells meeting a translated compact test
+support give dominated convergence against a fixed L1 kernel and,
+if desired, a native proof of the GL_duality specialization. This
+is a stronger preferred occupancy-slot form of the preceding
+Boolean-window construction.
+
+B01 additional necessary filter (paper):
+If infinitely many candidate measurable approximants A_n properly tile
+by translations, pass to that subsequence. Their overlap kernels
+c_n(t)=|A_n∩(A_n+t)| and c(t)=|A∩(A+t)| satisfy
+  sup_t |c_n(t)-c(t)| <= 2|A_n triangle A|.
+The overlap c is continuous, c(0)=|A|>0, so tiling-complement
+translations have a uniform separation at late stages. Translate a
+tiling complement to contain 0 (translation preserves full tiling).
+Apply A04 extraction and A05-A06 moving pairing to indicator kernels
+1_A_n rather than Fourier energies. They converge in L1. The limit
+has sum of indicator translates one a.e., hence A properly tiles.
+But bounded nowhere-dense positive-volume A cannot properly tile
+(KLM §1.6). Therefore a tower producing the target eventually must
+have only spectral **non-tiling** stages. A finite torus tiling lifts
+to a proper Euclidean tiling of its cubical realization, so reject
+all finite tiling pairs. In d=2 no infinite sequence of prime moduli
+can survive: Iosevich--Mayeli--Pakianathan, The Fuglede conjecture
+holds in Z_p × Z_p, https://arxiv.org/abs/1505.00883, proves all
+such spectral sets are tiles. Use known d>=4 finite non-tile
+motifs (or other genuine non-tiles), not a planar prime grid.
+No statement about full KLM closure; paper screen only.
