@@ -1268,3 +1268,32 @@ Execution and cache receipt remain UNKNOWN.
 Current tracked Lean source: 14 files, 1791 lines.
 Baseline 526; net +1265 Lean lines.
 Latest batch: +8 lines (native donor checks); proof-source delta 0.
+
+
+## Exceptional diagonal branch — native donor precompile #23
+
+The remaining diagonal branch is a=-2, k=0, A=B=2^(p-1), and
+requires controlling N | U_A(3)^2.
+
+Added six native checks in NativeImports/MO428490.lean:
+- Nat.pow_dvd_iff_le_padicValNat
+- padicValNat.eq_zero_of_not_dvd
+- padicValNat_dvd_iff_le
+- orderOf_pow_dvd
+- orderOf_dvd_iff_pow_eq_one
+- orderOf_eq_card_of_forall_mem_zpowers
+
+Immutable request #23:
+- request: requests/mo428490-native-precompile-e04-20261225-23.json
+- source commit: b5f8f7c55af96b5b83f066ca97d25d4828ccdd1a
+- package: Irrationality-operator
+- target: +NativeImports.MO428490:leanArts
+- worker: leaner-e-04
+- publication and exact request read-back verified.
+
+Worker lifecycle and native result are UNKNOWN. No serious theorem attempt
+is running. PRECOMPILE ONLY.
+
+Exact source count: 1801 Lean lines across fourteen files.
+Baseline: 526; cumulative delta: +1275.
+This batch: +10 Lean lines, all native donor declarations.
