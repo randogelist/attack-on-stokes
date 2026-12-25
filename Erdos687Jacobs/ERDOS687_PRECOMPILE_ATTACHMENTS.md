@@ -139,3 +139,53 @@ The existing finiteSieveSquareSum_eq_rows is the algebraic template. The transla
 - No CI precompile request submitted yet: package/cache compatibility must be resolved first.
 - Do not signal conditional-formal-closure again; it is already recorded for the explicit D12 wrapper.
 - Do not promote D82/D90 until a complete on-paper arithmetic estimate is derived.
+
+
+## 9. Isolated square-sieve precompile harness prepared
+
+New workspace:
+  Erdos687Jacobs/precompile-square-sieve/
+
+Files:
+  lakefile.toml
+  lean-toolchain
+  README.md
+
+Lake root:
+  AttackOnCollatz.FiniteSquareSieve
+Source directory:
+  ../../attack-on-collatz
+Dependency:
+  NativeMathlib433 at ../../LeanCutout/NativeMathlib/Mathlib433
+Toolchain:
+  Lean 4.33.0
+Intended target:
+  +Erdos687SquareSieveCache:leanArts
+
+This isolates the exact donor import closure:
+  FiniteSquareSieve -> FiniteReindex -> Inputs -> Definitions -> Mathlib
+without adding AttackOnCollatz or its unrelated package dependencies to
+the Erdős target. The target root and path were read back from main.
+
+Execution status:
+  PRECOMPILE WORKSPACE PREPARED.
+  No native compilation executed.
+  No precompile request submitted.
+  No .olean cache artifact or worker receipt exists.
+
+Provider obstruction at the currently adopted/read pin
+workflows-paradise 286f544daf68c3dbb0aba5f3493f105d92157d78:
+  CURRENT_STATE says PENDING_WSL_IMPLEMENTATION and
+  NOT_VERIFIED; GPT spec says production runtime unimplemented and
+  Lean/Lake/kernel audits blocked pending separately authorized,
+  independently verified native E integration.
+  GitHub Actions is scheduling/status only, not a Lean compiler.
+  No authenticated native compiler endpoint is available through the
+  current tool session. Therefore no honest ! precompile or !!
+  running-attempt signal can be emitted.
+
+Next prerequisite:
+  obtain the registered native E worker integration/authorization or
+  the exact authenticated endpoint and assignment schema. Then submit
+  this isolated workspace to Leaner-01 and retain the result on E.
+  Do not dispatch a normal GitHub-hosted Lean job or claim precompile.
