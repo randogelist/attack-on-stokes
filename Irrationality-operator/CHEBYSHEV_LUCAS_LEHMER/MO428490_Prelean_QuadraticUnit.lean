@@ -139,10 +139,15 @@ theorem lucasTraceU_zero_iff_pow_eq_one (n : ℕ) (c t : AlgebraicClosure K)
       calc
         t^n * t^n = t^n * (t^n)⁻¹ := by rw [heq]
         _ = 1 := mul_inv_cancel₀ (pow_ne_zero n ht)
-    simpa [two_mul, pow_add] using hmul
+    have hpow : t^(2*n) = 1 := by
+      rw [show 2*n = n+n by omega, pow_add]
+      exact hmul
+    exact hpow
   · intro h
     have hmul : t^n * t^n = 1 := by
-      have h' : t^(n*2) = 1 := by simpa [Nat.mul_comm] using h
+      have h' : t^(n*2) = 1 := by
+        rw [show n*2 = 2*n by omega]
+        exact h
       simpa [pow_mul] using h'
     have heq : t^n = (t^n)⁻¹ := by
       apply mul_left_cancel₀ (pow_ne_zero n ht)
