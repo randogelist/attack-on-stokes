@@ -6139,3 +6139,64 @@ PRELEAN ROUND 72: D138 EXACT PAIR-INCIDENCE FORMULA FOR THE COHERENT VARIANCE
     triangle-inequality loss.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 73: BATCH J — NATIVE DIRICHLET-PACKET PARSEVAL PRECOMPILE
+
+  PROJECT-NATIVE DONOR:
+    sieg-und-heil/MasterPackage/ConditionalDirichletEnergy_uncompiled.lean
+  Exact declarations extracted:
+    MasterPackage.ConditionalDirichletEnergy.packet
+    characterGram
+    DIRICHLET_PACKET_PARSEVAL_COMPLEX
+    DIRICHLET_PACKET_PARSEVAL
+
+  The operator states exact finite Parseval for a packet supported on
+  distinct unit residues modulo q:
+    Σ_{χ mod q}|Σ_{i∈S}u_iχ(e_i)|²
+       =φ(q)Σ_{i∈S}|u_i|².
+  The complex identity is proved directly from
+  DirichletCharacter.sum_char_inv_mul_char_eq; the real norm form
+  follows by Complex.ofReal_injective.
+
+  This is the exact native orthogonality primitive required by D137's
+  coherent multiplicative-character recombination. D137 still needs
+  a gcd-stratification to express each CRT fiber as packets on unit
+  residues modulo its reduced conductor. This precompile does not
+  prove the variance bound or any large-sieve/GRH estimate.
+
+  ISOLATED HARNESS:
+    Erdos687Jacobs/precompile-character-parseval/
+    Lean 4.33.0
+    NativeMathlib433 exact path dependency:
+      ../../LeanCutout/NativeMathlib/Mathlib433
+    Library: Erdos687CharacterParseval
+    Target: +Erdos687CharacterParseval:leanArts
+    Source: Erdos687CharacterParseval/CharacterParseval.lean (97 lines)
+    Root: Erdos687CharacterParseval.lean (1 line)
+    No unrelated Langlands, Goldbach, AttackOnTPC or Hardy-Littlewood
+    dependencies imported.
+
+  IMMUTABLE REQUEST:
+    request_id:
+      erdos687-character-parseval-precompile-e01-20261225-01
+    source commit:
+      9e73d78a7e555eebeaccfb1ca5da88d36d3cbb36
+    package:
+      Erdos687Jacobs/precompile-character-parseval
+    target:
+      +Erdos687CharacterParseval:leanArts
+    worker:
+      leaner-e-01
+    scheduler publication:
+      cd1ccf25e447849605649b05d162a3ce6033eea6
+    Publication acknowledged. No QUEUED/RUNNING/FINISHED observation
+    or compiler/cache receipt claimed.
+
+  DELTA:
+    Lean source added: +98 lines (97-line native operator + 1 root).
+    Duplicate staging copy removed; not counted in net delta.
+    Main Erdős theorem spine: +0 lines.
+  Signal !: exact project-native character Parseval operator submitted.
+  Signal !!: no serious D95/D100 proof attempt running.
+  Remaining WX endpoints: 1.
