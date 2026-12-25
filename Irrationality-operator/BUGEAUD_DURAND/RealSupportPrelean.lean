@@ -56,9 +56,10 @@ theorem BD_selectedPair_bounds (u : SeedSpace (hitPlan S)) (j : ℕ) :
       (3 : ℤ)^(S.depth (j+1))*((selectedPair S u j).2 : ℤ)| ≤
         (S.c : ℤ)*((selectedPair S u j).1 : ℤ) := by
   have h := BD_selectedPair_mem S u j
-  simp only [hitPairs, Finset.mem_filter, Finset.mem_product, Finset.mem_Ico,
-    Finset.mem_range] at h
-  exact ⟨h.1.1.1,h.1.1.2,h.2.1,h.2.2.1,h.2.2.2⟩
+  unfold hitPairs at h
+  obtain ⟨hprod,hb⟩ := Finset.mem_filter.mp h
+  have hi := Finset.mem_Ico.mp (Finset.mem_product.mp hprod).1
+  exact ⟨hi.1,hi.2,hb.1,hb.2.1,hb.2.2⟩
 
 /-- Turn the exact integer residual into the real endpoint-radius budget. -/
 theorem BD_selectedPair_approx (u : SeedSpace (hitPlan S)) (j : ℕ)
@@ -82,7 +83,7 @@ theorem BD_selectedPair_approx (u : SeedSpace (hitPlan S)) (j : ℕ)
   have hnear :
       |cylinderAnchor a - (p : ℝ)/(q : ℝ)| ≤ (S.c : ℝ)*cylinderRadius (S.depth (j+1)) := by
     unfold cylinderAnchor cylinderRadius
-    apply (mul_le_mul_left (mul_pos hq hM)).mp
+    apply (mul_le_mul_left₀ (mul_pos hq hM)).mp
     calc
       _ ≤ (S.c : ℝ)*(q : ℝ) := hres
       _ = _ := by field_simp <;> ring
@@ -105,7 +106,7 @@ theorem BD_selectedWitness_good (u : SeedSpace (hitPlan S)) (t : ℝ) (ht : 0 < 
     exact_mod_cast hb.2.1.le
   have hpow := Real.rpow_le_rpow_of_nonpos hqR hqU (neg_nonpos.mpr ht.le)
   refine ⟨?_, ?_, ?_⟩
-  · unfold selectedWitness
+  · change (0 : ℤ) < ((selectedPair S u j).1 : ℤ)
     exact_mod_cast hqN
   · unfold selectedWitness
     rw [Int.gcd_natCast_natCast]
@@ -126,7 +127,8 @@ theorem BD_selectedWitness_injective (u : SeedSpace (hitPlan S))
   intro j k he
   apply hq.injective
   have hd := congrArg Prod.snd he
-  unfold selectedWitness at hd
+  change ((selectedPair S u j).1 : ℤ) = ((selectedPair S u k).1 : ℤ) at hd
+  change (selectedPair S u j).1 = (selectedPair S u k).1
   exact_mod_cast hd
 
 /-- All irrational points produced by the actual hit-seed tree belong to
