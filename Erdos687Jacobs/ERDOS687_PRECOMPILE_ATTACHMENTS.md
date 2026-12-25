@@ -189,3 +189,52 @@ Next prerequisite:
   the exact authenticated endpoint and assignment schema. Then submit
   this isolated workspace to Leaner-01 and retain the result on E.
   Do not dispatch a normal GitHub-hosted Lean job or claim precompile.
+
+
+## 10. Exact D90 transfer analysis for the square-sieve donor
+
+The donor operator is structurally relevant, but the transfer is not a direct import-and-relabel.
+
+For a fixed p and fixed r-set A of k-offsets in D88, define the forbidden residue set in the transposed variable a:
+  R_q(A) = {a_q - k*p mod q : k in A}.
+Its cardinality is nu_q(A) <= r, and equals r when q exceeds the diameter of A.
+
+Define the integer-valued polynomial product
+  F_{p,A}(a) = product_{q<=u prime} product_{b in R_q(A)} (a-b),
+using integer representatives b. Then:
+  q | F_{p,A}(a) iff a mod q lies in R_q(A).
+Thus an admissible a (one for which all a+kp survive the q-sieve for k in A) satisfies
+  q does not divide F_{p,A}(a) for every q<=u.
+For squarefree d supported on q<=u, admissibility implies d does not divide F_{p,A}(a) unless d=1. This is the exact large-prime square-sieve analogue of the donor's largePrime_card_le_squareSum.
+
+However, the pair-row operator changes:
+  RCount(A0,d,e) =
+    #{a in A0 : d | F_{p,A}(a) and e | F_{p,A}(a)}.
+Equivalently lcm(d,e) | F_{p,A}(a). For each q dividing lcm(d,e), the allowed a-residues are R_q(A), with nu_q(A) choices. CRT gives
+  rho_{p,A}(l) = product_{q|l} nu_q(A)
+  residue classes modulo l=lcm(d,e).
+Therefore the interval row estimate is
+  |RCount - |A0|*rho(l)/l| <= rho(l),
+not <=1 in general. For fixed A with r offsets, rho(l) can be as large as r^omega(l).
+
+This is the precise transfer obstruction: the existing finiteSieveSquareSum_le_energy assumes row error <=1. It cannot be reused unchanged for the D88 high-moment receiver. A valid attachment needs either:
+1. a weighted row-error theorem with error rho(l), plus a proof that the resulting weighted double sum is below the survivor budget; or
+2. a modified Selberg weight supported on a level D for which the r^omega(l) error sum is controlled; or
+3. a direct multi-residue square-sieve operator whose coefficients absorb rho(l).
+
+The donor's exact pair expansion finiteSieveSquareSum_eq_rows is reusable verbatim after replacing the row predicate by lcm(d,e) | F_{p,A}(a). The majorant lemma is reusable only after the row-error upgrade is proved.
+
+## 11. Precompile decision refined
+
+Precompile only the existing donor modules:
+  AttackOnCollatz.FiniteReindex
+  AttackOnCollatz.FiniteSquareSieve
+and their Mathlib import closure.
+
+Do not precompile a speculative translated-residue module before its row-error theorem exists. Do not import the full AttackOnCollatz package into Erdos687Jacobs.
+
+The isolated harness remains:
+  Erdos687Jacobs/precompile-square-sieve/
+  target +Erdos687SquareSieveCache:leanArts
+
+This is still a cache-producer candidate, not an executed build. The provider pin's runtime remains specified as unimplemented/unverified, so no ! signal and no !! signal are warranted.
