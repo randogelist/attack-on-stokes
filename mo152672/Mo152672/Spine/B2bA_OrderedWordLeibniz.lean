@@ -3,10 +3,10 @@ import Mo152672.Spine.S04a_SmoothProductRule
 /-!
 # B2b-A — ordered-word Leibniz expansion on an algebra
 
-This formulation is intentionally abstract in the carrier A. It can be
-instantiated on the subtype of smooth scalar functions, where coordinate
-derivatives preserve smoothness and the first-order identities hold.
-No commutation of derivation operators is assumed.
+The carrier is an algebra A, not the unrestricted function space. This
+allows instantiation on the smooth scalar subring, where totalized
+Fréchet derivatives satisfy additivity and the product rule because
+differentiability is built into the carrier.
 -/
 
 namespace OMA.S_mo_152672.Spine
@@ -14,19 +14,16 @@ namespace OMA.S_mo_152672.Spine
 variable {ι A : Type*}
 variable [AddCommMonoid A] [Mul A]
 
-/-- Apply an ordered list of derivation operators, preserving foldr order. -/
 def orderedWordDeriv (D : ι → A → A) : List ι → A → A
   | [], a => a
   | i :: w, a => D i (orderedWordDeriv D w a)
 
-/-- All order-preserving splits of a word between two factors. -/
 def orderedWordSplits : List ι → List (List ι × List ι)
   | [] => [([], [])]
   | i :: w =>
       (orderedWordSplits w).map (fun p => (i :: p.1, p.2)) ++
       (orderedWordSplits w).map (fun p => (p.1, i :: p.2))
 
-/-- The product term belonging to an ordered split. -/
 def orderedWordTerm (D : ι → A → A) (a b : A)
     (p : List ι × List ι) : A :=
   orderedWordDeriv D p.1 a * orderedWordDeriv D p.2 b
@@ -41,8 +38,6 @@ private theorem orderedWordDeriv_list_sum
   | nil => simp [hzero]
   | cons a l ih => simp [hadd, ih]
 
-/-- Exact ordered-subset Leibniz identity for additive derivations on an
-algebra. Each split preserves the original relative order of operators. -/
 theorem orderedWord_leibniz
     (D : ι → A → A)
     (hadd : ∀ i a b, D i (a + b) = D i a + D i b)
@@ -55,9 +50,9 @@ theorem orderedWord_leibniz
   | nil => simp [orderedWordDeriv, orderedWordSplits, orderedWordTerm]
   | cons i w ih =>
       change D i (orderedWordDeriv D w (a * b)) =
-        ((orderedWordSplits (i :: w)).map
-          (orderedWordTerm D a b)).sum
+        ((orderedWordSplits (i :: w)).map (orderedWordTerm D a b)).sum
       rw [ih, orderedWordDeriv_list_sum D hadd hzero i]
+      rw [List.map_map]
       have hterm (p : List ι × List ι) :
           D i (orderedWordTerm D a b p) =
             orderedWordTerm D a b (i :: p.1, p.2) +
