@@ -51,12 +51,14 @@ theorem notCovered_of_survivor
 theorem Y_le_D12_bound (hD12 : D12Input) {x : ℕ} (hx : 2 ≤ x) :
     Erdos687Jacobs.Problem687.Y x ≤ hD12.bound x := by
   unfold Erdos687Jacobs.Problem687.Y
-  apply sSup_le
-  intro y hy
-  change Erdos687Jacobs.Problem687.IsCoveredByResidues x y at hy
-  by_contra hnot
-  have hlt : hD12.bound x < y := Nat.lt_of_not_ge hnot
-  exact (notCovered_of_survivor hD12 hx (Nat.le_of_lt hlt)) hy
+  apply csSup_le
+  · refine ⟨0, ?_⟩
+    simp [Erdos687Jacobs.Problem687.IsCoveredByResidues]
+  · intro y hy
+    change Erdos687Jacobs.Problem687.IsCoveredByResidues x y at hy
+    by_contra hnot
+    have hlt : hD12.bound x < y := Nat.lt_of_not_ge hnot
+    exact (notCovered_of_survivor hD12 hx (Nat.le_of_lt hlt)) hy
 
 /-- D12 implies the exact selected LeftToSolve parent endpoint.
 No estimate is hidden: the finite survivor certificate and its growth
