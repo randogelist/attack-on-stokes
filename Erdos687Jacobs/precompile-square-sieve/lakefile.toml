@@ -10,5 +10,3 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
 [[lean_lib]]
 name = "Erdos687SquareSieveCache"
-srcDir = "../../attack-on-collatz"
-roots = ["AttackOnCollatz.SieveCRT"]
