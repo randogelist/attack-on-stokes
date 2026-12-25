@@ -676,3 +676,57 @@ Updated seven-file Lean source count:
 Baseline 526 lines; net +683 Lean lines.
 Since the preceding 1201-line snapshot, +8 lines, all native #check
 attachments. No mathematical proof source lines were added in this batch.
+
+
+## Quadratic discriminant / polynomial-root donor expansion — request #14
+
+Expanded the donor module with eight exact native declarations:
+  FiniteField.unit_isSquare_iff
+  FiniteField.isSquare_iff
+  Polynomial.separable_iff_derivative_ne_zero
+  Polynomial.Irreducible.separable
+  Polynomial.mem_roots
+  Polynomial.mem_roots'
+  Polynomial.card_roots_le_one_of_irreducible
+  Polynomial.roots_eq_zero_of_irreducible_of_natDegree_ne_one
+
+Added explicit imports:
+  Mathlib.FieldTheory.Separable
+  Mathlib.Algebra.Polynomial.Roots
+
+Static source inspection matched all eight declarations to their native
+source files. These supply the square/nonsquare and polynomial-root
+infrastructure for the discriminant D=c²−4. The intended bridge is:
+  χ(D,q)=1 ↔ D is square ↔ X²-cX+1 splits over ZMod q;
+  χ(D,q)=−1 ↔ D nonsquare ↔ X²-cX+1 has no base-field root,
+with irreducibility then giving degree two for the simple extension.
+The explicit quadratic-formula proof and Frobenius action on the chosen
+trace root remain to be formalized. This is donor preparation, not E22
+closure or a serious target proof attempt.
+
+Immutable request #14:
+  mo428490-native-precompile-e04-20261225-14
+  source commit c93b05307b0aee184f31dfc5e73eee13b4dfa880
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-14.json
+  publication acknowledgement b73509c6a2e2b7ae40a98bf4ba2746fa7d441325
+  request read-back SHA 879d8f5f022f37c704d9a47a3b32c594ed4ae4d9
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; proof candidates are not imported.
+
+Updated seven-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 193
+  total 1221
+Baseline 526 lines; net +695 Lean lines.
+Since the preceding 1209-line snapshot, +12 lines: eight #check
+declarations and four explicit import lines. Proof-source delta is 0.
