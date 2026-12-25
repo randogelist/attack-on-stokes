@@ -190,3 +190,82 @@ passed. The `!!` running signal is no longer active.
 Lean source delta: +0 lines.
 This file is a status document; it changes no theorem source, proof,
 worker request, branch goal, or evidence classification.
+
+
+## Update — D112 and D90 source correction (2026-12-25)
+
+### Generic D94 identity
+
+The B-Tier dossier now contains D112, an exact generic variable-density
+Gram factorization on a finite downward-closed squarefree support:
+[
+K(d,e)=prod_{qin dcup e}g_q
+=sum_{rsubseteq dcap e}
+left(prod_{qin r}g_q(1-g_q)ight)
+left(prod_{qin(dcup e)\setminus r}g_qight).
+]
+It yields the quadratic sum-of-squares representation and, by Möbius
+inversion plus Cauchy, the exact finite-dimensional optimizer
+[
+Q(w)geqleft(sum_{rin D}prod_{qmid r}
+rac{g_q}{1-g_q}ight)^{-1}.
+]
+This is AX on paper, not yet a new Lean theorem. The exact
+SplitWeights specialization has native PASS evidence already recorded.
+
+### D90 nomenclature correction
+
+The previous Lean D90Attempt was a finite first-moment union-bound
+receiver, not the B-Tier D90 fixed-window high-moment receiver.
+Its declarations have been renamed D90UnionBound* to prevent the
+two proof routes from being conflated.
+
+The initial survivor family is now fixed exactly as
+[
+S_{x,a}={1leq nleq B(x):
+ n
+otequiv a_ppmod p	ext{ for every }pleq z(x)}.
+]
+It is no longer an arbitrary input family that could encode avoidance
+of the remaining large primes. The two declarations returning the
+type-valued D12Input have been changed from theorem to def.
+
+Updated source:
+- Erdos687Jacobs/Spine/D90Attempt.lean
+- source commit 8cbfd4f5004430367484c019cbe082fdab48ddb7
+- 115 lines; one sorry remains.
+- no compilation submitted or observed for this revision.
+
+The D90UnionBoundBudget remains an unproved candidate sufficient
+first-moment estimate and is not identified with the B-Tier D90
+fixed-window high-moment endpoint. The actual B-Tier D90 route still
+requires a uniform upper bound for
+[
+sum_{Ain {J_pchoose r}}|G_{p,A}|
+]
+strong enough to control the maximal complete-window fiber, uniformly
+in p, A and all prior residue labels.
+
+### Current evidence after this update
+
+- Exact compiled donor operators remain six: FrontierPrime Selberg,
+  D111Core, FrontierWitness DFT, FirstRemovalLedger, CRTRow,
+  SplitWeights Gram.
+- Generic GramDiagonal retry had a source-level No goals to be solved
+  failure; a corrected E-02 request was published. No result is asserted
+  here.
+- The previous serious D90 attempt failed compilation. The corrected
+  D90 source revision above has not been submitted.
+- D112 is paper-level AX; it does not close D97/D98/D100 row discrepancy.
+
+### Status
+
+- Active primitive arithmetic WX: D82/D95-D100 aggregate optimized
+  row-discrepancy / prime-remainder bound.
+- D88 fixed-window transposition: AX.
+- D90 high-moment receiver: specified; quantitative provider open.
+- D112 generic Gram optimizer: AX on paper.
+- Unconditional Erdős #687: not proved.
+- A-Tierability: NO.
+- Lean source delta in this update: +1 line in D90Attempt; no other
+  theorem source changed.
