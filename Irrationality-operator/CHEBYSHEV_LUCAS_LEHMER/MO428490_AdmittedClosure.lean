@@ -16,22 +16,22 @@ open OMA.S_mo_428490
 
 /-- WX1 admission: Mersenne branch, a = -2. -/
 axiom WX1_mersenne
-    (p : ℕ) (hp : p.Prime) (hp31 : 31 < p) :
+    (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     test (-2) 7 3 (p : ℤ) p → (N (-2) p).natAbs.Prime
 
 /-- WX2 admission: Wagstaff branch, a = +2. -/
 axiom WX2_wagstaff
-    (p : ℕ) (hp : p.Prime) (hp31 : 31 < p) :
+    (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime
 
 /-- WX3 admission: base-three Wagstaff branch, a = +3. -/
 axiom WX3_base3_wagstaff
-    (p : ℕ) (hp : p.Prime) (hp31 : 31 < p) :
+    (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime
 
 /-- WX4 admission: base-three repunit branch, a = -3. -/
 axiom WX4_base3_repunit
-    (p : ℕ) (hp : p.Prime) (hp31 : 31 < p) :
+    (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime
 
 /-- Exact public theorem shape, conditional only on the four explicit WX admissions. -/
@@ -42,13 +42,9 @@ theorem main :
       (test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime) ∧
       (test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime) := by
   intro p hp hp3
-  have hp31 : 31 < p := by
-    by_contra h
-    have hle : p ≤ 31 := Nat.le_of_not_gt h
-    exact (by omega : False)
-  exact ⟨WX2_wagstaff p hp hp31,
-    WX1_mersenne p hp hp31,
-    WX3_base3_wagstaff p hp hp31,
-    WX4_base3_repunit p hp hp31⟩
+  exact ⟨WX2_wagstaff p hp hp3,
+    WX1_mersenne p hp hp3,
+    WX3_base3_wagstaff p hp hp3,
+    WX4_base3_repunit p hp hp3⟩
 
 end OMA.MO428490_AdmittedClosure
