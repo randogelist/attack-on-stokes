@@ -2567,3 +2567,36 @@ mixed-sign trials on other disjoint translations of the same
 Restricted searches, not a proof of general impossibility.
 Next: change the two-slice support or spectra to break the remaining
 translation symmetry and design a recursive spectrum transition.
+
+PALEY CARRIER/SPECTRUM TRADE RECTANGLE (10:28 CET)
+PaleyTradeRectangle.lean +156 Lean lines, registered source
+b087a2c5d04723893a1b2da615f9cf26b243f089.
+https://github.com/randogelist/test/actions/runs/51762946655
+R1 precompile pending native audit.
+Relative to the exact BinaryMixedPaley arrays, replace A minus
+[0,453,1814,1581,1115,183] plus [73,575,772,1042,1189,1495].
+Replace L minus [0,8,256,512,1023,1176] plus
+[247,1127,1135,1391,1647,1936].
+Exact 576 entries per pair verified for all four pairs A/L,
+A'/L, A/L', A'/L'. Both new finite XOR stabilizers {0}.
+Each retains 18/24, and XOR-zero distinct quadruples drop 66→30
+on both sides (affine-invariant). NDS_rectangle_fiber_switch
+targets independent carrier-map choice and common spectrum choice.
+Exact common-core cardinal loss 6 times changed-fiber count.
+Not a proof that a cubical lift lacks full 2Z^11 cosets.
+
+Exact computational donor replay experiments/paley_rectangle_global_trade.js:
+defect masks across 2048 words per side: 24 of size 1 (old words),
+1584 of size 6, 440 of size 9. 264 six-site single-side trades in
+each direction, 23760 compatible rectangles. Group by deleted mask
+then exact clique orthogonality on additions. 100-step local chain
+found computationally using repeated six-site trades and adjacent
+four-way compatibility, 600 permanently erased sites. This is NOT a
+valid all-stage common-spectrum schedule: from step 4 onward its
+current spectrum need not work with all prior carriers.
+Stricter global search (same script, deterministic 20 trials) finds
+6 changes with permanent deletions on both sides and where each
+stage spectrum works with EVERY prior carrier. 36 previous sites
+removed without reentry. This latter search is the relevant condition
+for compressed variable carrier fibers; still only finite, and
+must verify actual hole deadlines and geometry. No B01 closure.
