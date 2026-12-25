@@ -38,8 +38,8 @@ A02 (native PASS): SCHANUEL/MO438294Trace.lean
 
 1. B01: REDUCTIO TO AN ALGEBRAIC FUNCTION FIELD
 -----------------------------------------------
-Assume D(T_d)=0? We do not require the converse Kaehler theorem in Lean.
-Instead assume the desired two-coordinate algebraic independence fails.
+We do not require the converse Kaehler theorem in Lean.
+Assume the desired two-coordinate algebraic independence fails.
 Since pi is transcendental, w is algebraic over Q(pi).
 Set k = algebraic closure of Q inside C.
 Then F=k(theta,w) is a finite extension of k(theta), theta transcendental.
@@ -206,3 +206,168 @@ SPINE:
  with B03 giving exact arithmetic Kummer structure for the upper-bound
  research. All new B-nodes are on paper; one new mathematical estimate
  remains, plus Lean implementation of standard supporting facts.
+
+8. R2: EXACT NATIVE JET SPECTRUM / GP WRONSKIAN
+------------------------------------------------
+Direct attachment to the project's analytic Wronskian pattern:
+  DAI/OZDI_pos_Uniformity.md, section 8.1
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v37_GP_FUNCTIONAL_WRONSKIAN_20261211.txt
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v38_GP_PLUCKER_STATE_WRONSKIAN_20261211.txt
+These are source-level B-Tier donors, not fresh Lean certificates.
+Reference ref: 51bcd00638b371586ba172125c50bc9d6cf3ad4b.
+The monomial Wronskian method applies exactly here, with new
+translation invariance that eliminates the logarithm from its determinant.
+
+Assume B01-B02 and put c(t)=alpha*t-log y(t).
+Write delta_t for the unique extension of d/dt on k(t) to F.
+Thus c'=u=alpha-delta_t(y)/y in F. Extend delta_t to F[B] by
+  delta_t(B)=u.
+Use columns indexed by i+j<=L and rows r=0,...,N_L-1:
+  M_L(r,(i,j))=delta_t^r(t^i B^j).
+  W_L(B)=det M_L in F[B].
+Translation B->B+lambda, lambda in k, commutes with delta_t.
+With columns ordered by increasing B-degree the induced column
+transformation is triangular with diagonal entries 1:
+  t^i(B+lambda)^j = sum_{h=0}^j binom(j,h)*lambda^(j-h)*t^i B^h.
+Therefore W_L(B+lambda)=W_L(B) for every lambda in k.
+Characteristic zero forces W_L to be independent of B (compare the
+coefficient of B^(degree-1) after translation by 1).
+Hence W_L is in F, not a transcendental logarithmic expression.
+
+After B=c(t), the analytic monomials t^i c(t)^j are linearly independent
+by B02. Their analytic Wronskian is not identically zero:
+choose an adapted analytic-germ basis with distinct leading orders;
+its Wronskian has nonzero first coefficient by the Vandermonde
+determinant of the leading orders in falling-factorial basis.
+So W_L is a nonzero element of F.
+
+At the hypothetical point (theta,w), evaluation of F=k(theta,w)
+on the smooth branch is injective: the curve point is generic over k,
+as theta is transcendental over k. More concretely, a nonzero rational
+function over k on the projective curve has only finitely many zeros
+and poles, all with algebraic base coordinate t (or infinity).
+Thus W_L(theta) is finite and NONZERO.
+
+The normalized coordinates (a,b) differ from (t,c) by invertible
+constant scalings. Taylor coefficient rows differ from derivative rows
+by multiplication by nonzero (r!)^(-1). Therefore:
+  rank J_r = min(r,N_L)
+  dim F_L^r = max(N_L-r,0)
+  h_L = N_L(N_L-1)/2
+  mu_L = (L^2+3L)/4 EXACTLY.
+This strengthens B04, which only gave a lower bound.
+
+Define the actual (square) jet Gram H_L = J_N^* J_N using the
+monomial coefficients as the Euclidean coordinate basis.
+  det H_L = |det J_N|^2 > 0.
+  rank H_L = N_L.
+This is the GP-style determinant at the actual hypothetical point.
+It is NOT the earlier GIGA_GP scalar or GAB arithmetic row state.
+No positivity-to-rank-loss implication is asserted.
+
+9. R2: PURE POLYNOMIAL TRANSVERSALITY (SHORTER SPINE)
+----------------------------------------------------
+We can remove curves, GS, Kummer and mean-jet infrastructure entirely
+from a second RECEIVER, though they remain useful for seeking its proof.
+
+Let k=algebraic numbers, theta=2*pi*i, alpha=sqrt(d)/2 !=0, w=e^(alpha theta).
+k[X,Y] has the derivation
+  E_alpha = partial_X + alpha*Y*partial_Y.
+This is precisely the polynomial-exponential differentiation pattern of
+PARTIAL_PARTIAL_SCHANUEL/ExpPolynomialAlgebra.lean:
+  expFrequencyStep, expFrequencyStep_top, deriv_expFrequency_base,
+  deriv_expFrequency.
+Also ExpPolynomialFiniteSum.lean:
+  deriv_sub_frequency_expPolynomialSum.
+These source files are indexed for reuse, not claimed freshly audited.
+Their coefficient degree argument needs care for constant polynomials.
+
+B06 (derived on paper): for any irreducible P in k[X,Y] with
+deg_Y P>0 and P not associate to Y,
+  gcd_{k(X)[Y]}(P,E_alpha P)=1.
+
+Proof:
+If P divides E_alpha P in k(X)[Y], Gauss's lemma implies divisibility
+in k[X,Y] since P is primitive in Y. Since E does not increase either
+individual X or Y degree, the quotient is constant c in k (or zero).
+Write P=sum_j p_j(X)Y^j. For every j with p_j!=0,
+  p_j'+(alpha*j-c)p_j=0.
+Unless c=alpha*j, the leading term of (alpha*j-c)p_j cannot cancel
+the strictly lower degree derivative (including the constant case).
+Thus c=alpha*j and p_j'=0. All nonzero p_j are constant, and only
+one j can occur since alpha!=0. Consequently P is a constant multiple
+of a pure power of Y, contradicting irreducibility and P not ~Y.
+This argument is independent of Gelfond-Schneider and full Schanuel.
+
+Therefore the resultant in Y
+  R_P(X)=Res_Y(P,E_alpha P) is a NONZERO member of k[X].
+In fact deg_X R_P <= 2 deg_X(P) deg_Y(P) by the Sylvester construction.
+Bezout / adjugate identity supplies A,B in k[X,Y] with
+  A P + B E_alpha P = R_P(X)
+(up to a harmless nonzero scalar, with the usual resultant convention).
+At theta we have R_P(theta)!=0 by the certified pi transcendence plus
+standard algebraic tower descent. Under P(theta,w)=0 we conclude
+  B(theta,w) E_alpha P(theta,w) = R_P(theta)!=0,
+  E_alpha P(theta,w)!=0.
+So EVERY hypothetical minimal irreducible relation is a simple zero
+of f_P(t)=P(t,exp(alpha*t)):
+  f_P(theta)=0, f_P'(theta)!=0.
+It makes no sense to infer simplicity for arbitrary P^2, which is not
+irreducible. Fix the reduced minimal relation.
+
+10. R2: THE NATIVE P-ADMISSION TARGET (ONE OPEN OBLIGATION)
+---------------------------------------------------------
+Existing source pattern:
+  DAI/P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md, sections 1-3 and 7.
+  Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/
+    P_ADMISSION_STRATEGIC_ANCHOR.md.
+That spine distinguishes admissible analytic tangents from arithmetic
+tangents. Use the same distinction here; do NOT assume its zeta input.
+
+Define I_d=ker(ev_{theta,w}: k[X,Y] -> C).
+The actual exponential tangent at (theta,w) is
+  V_d=(1,alpha*w).
+The polynomial directional derivative along V_d is E_alpha.
+
+NEW SINGLE OPEN ENDPOINT: NATIVE_PC_EXPONENTIAL_TANGENT_ADMISSION
+  For all squarefree d>=2 and all P in I_d,
+  (E_alpha P)(theta,w)=0.
+Equivalently V_d lies in the arithmetic Zariski tangent of I_d.
+
+If I_d !=0, theta transcendental implies the irreducible minimal
+relation P has positive Y degree and is primitive, not Y because w!=0.
+B06 proves (E_alpha P)(theta,w)!=0, contradicting admission.
+Thus I_d=0; Q-subfield algebraic independence follows and A01/A02
+receive the corresponding relative discrepancy/trace result after
+formalizing the standard Kaehler converse if desired.
+
+This is an exact equivalence with the numerical target (the converse
+admission is vacuous if I_d=0). It is not a proof of admission.
+It is a materially shorter proof architecture if a native provider
+for arithmetic tangent membership can be found. No classical GS result
+is needed for B06->closure. B05 (linear jet-growth bound) is an
+ALTERNATIVE target, not a second obligation for this shortest route.
+
+Warning: generic "exponential tangent admission" is false even at the
+same theta for rational alpha. Example alpha=1/2, w=-1, P=Y+1:
+  P(theta,w)=0 but E_alpha P(theta,w)=-1/2.
+Hence the missing theorem must genuinely exploit the irrational
+algebraic angle, not just analyticity, the period exp(theta)=1,
+or P(theta,w)=0. No result merely about functional independence
+proves this particular arithmetic tangent condition.
+
+11. NEXT FORMALIZATION ORDER (R2)
+---------------------------------
+N01: pure polynomial eigenfunction lemma over a characteristic-zero
+field: p' + c*p=0, c!=0 implies p=0; leading coefficient proof covers
+degree zero. Source motivation ExpPolynomialAlgebra and
+ExpPolynomialCoefficients, with the latter constant-case bug avoided.
+N02: irreducibility + bidegree quotient -> coprime E_alpha.
+N03: Bezout identity over k(X), clear denominators, evaluate at theta.
+N04: exact numerical tangent receiver (no GS, no external Schanuel).
+Alternative J01: shift invariance of Wronskian, finite jet rank.
+Alternative J02: Kummer cyclic Gram and actual arithmetic mean bound.
+N05: prove NATIVE_PC_EXPONENTIAL_TANGENT_ADMISSION (OPEN).
+Do not submit an unconditional capstone while N05 is unproved.
+R2 is on-paper B-Tier; existing A01/A02 CI certificates are unchanged.
