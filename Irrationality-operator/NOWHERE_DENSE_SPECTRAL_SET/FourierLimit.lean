@@ -69,6 +69,9 @@ theorem NDS_orthogonalPair_limit {d : ℕ} (A : ℕ → Set (Fin d → ℝ))
   have hfin : volume (⋂ n, A n) ≠ ⊤ :=
     ne_top_of_le_ne_top hf (measure_mono (iInter_subset A 0))
   refine ⟨(MeasurableSet.iInter hm).nullMeasurableSet, hp, hfin, ?_⟩
+  change ∀ ξ ∈ Λ, ∀ η ∈ Λ, ξ ≠ η →
+    ⟪(exponentialCharacter_memLp hfin ξ).toLp (exponentialCharacter ξ),
+      (exponentialCharacter_memLp hfin η).toLp (exponentialCharacter η)⟫_ℂ = 0
   intro ξ hξ η hη hne
   rw [NDS_Lp_gram hfin]
   exact NDS_gram_zero_of_eventually_zero A hA hm hf ξ η
