@@ -4871,3 +4871,129 @@ Next static attachment:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 126. D226 — Parseval to packet-L2 bridge
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/ParsevalL2Bridge.lean
+Source blob:
+  f91458c7971e57c9df7dc24f350d21f02c5b1801
+Static source length: 46 lines.
+This converts the explicit Parseval structure field into the
+generic PacketL2Bound consumed by D217. No native character
+instantiation is included.
+
+## 127. D227 — Centered CRT Gram expansion
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTGram.lean
+Source blob:
+  abcc55ba428e25a77e415c26a877864368c3e2b6
+Static source length: 69 lines.
+The exact four-term expansion separates joint hit count,
+two marginal counts, and the independent-density term. The
+actual CRT progression estimate remains arithmetic input.
+
+## 128. D228 — Prime-depth product receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PrimeDepth.lean
+Source blob:
+  3d65888623b4fa5f13c75fa20d49416c7d9ed524
+Static source length: 37 lines.
+The earlier unsupported proof placeholder was removed. The
+prime-factor product lower bound is an explicit premise rather
+than an unverified consequence of a filtered prime-factor count.
+
+## 129. D229 — Local Ramanujan Gram
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RamanujanLocalGram.lean
+Source blob:
+  8ec895f094349211bffb312539d1889400482384
+Static source length: 52 lines.
+The local qI−J matrix and mean-zero eigenvalue q are represented.
+The additive Ramanujan identification and CRT tensorization
+remain separate.
+
+## 130. D230 — Unit-group character packet receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/UnitGroupPacket.lean
+Source blob:
+  6de0dd06e1a627eba6470c91e7de7dc724f527ab
+Static source length: 37 lines.
+This packages the abstract finite character system on (ZMod d)ˣ
+and Dirichlet characters. Orthogonality is still a structure field.
+
+## 131. D231 — Exact bounded-depth product receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/DepthProduct.lean
+Source blob:
+  c693dce02e8119743d5dd9db5e7923ebd8ba6b4f
+Static source length: 48 lines.
+Contains the finite product lower-bound candidate for distinct
+large factors. No PNT or PAP weight estimate is involved.
+
+## 132. D232 — Native Dirichlet orthogonality adapter
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NativeDirichletPacket.lean
+Source blob:
+  3d678b7ea0afb29e9ddccdf83ac95f4f2af4ae46
+Static source length: 63 lines.
+Calls the actual native theorem
+  DirichletCharacter.sum_char_inv_mul_char_eq.
+The conversion to the conjugated packet convention still takes
+CharacterStarCompatible as an explicit hypothesis. This is
+therefore a near-native adapter, not yet a completed instantiation
+of UnitGroupPacket.
+
+## 133. D233 — Sparse dual norm normalization
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SparseDualNorm.lean
+Source blob:
+  0dc33e15c36d93f8cb991fc2dcc9d8d00c5b43aa
+Static source length: 40 lines.
+The candidate identity reduces the residue-coordinate norm of
+the sparse one-residue-per-prime selector to Σ_p ‖ε_p‖²; for
+unit signs this is the number of prime indices.
+
+## 134. Multi-round prelean inventory
+
+This batch prepared eight modules:
+- ParsevalL2Bridge: 46 lines.
+- CRTGram: 69 lines.
+- PrimeDepth: 37 lines.
+- RamanujanLocalGram: 52 lines.
+- UnitGroupPacket: 37 lines.
+- DepthProduct: 48 lines.
+- NativeDirichletPacket: 63 lines.
+- SparseDualNorm: 40 lines.
+
+Batch candidate delta: +392 lines.
+Cumulative candidate Lean delta: +1,600 lines across 29
+isolated modules.
+Verified Lean delta: +0.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+All candidate proofs await authorized worker compilation.
+
+Next prelean dependency:
+- remove CharacterStarCompatible by proving conjugation/inversion
+  for complex Dirichlet-character values on units;
+- instantiate the Parseval system with exact totient/cardinality
+  normalization;
+- prove the qI−J Ramanujan local kernel identification and tensor
+  product rule;
+- replace the D216 coefficient ℓ¹ mass by the D217 packet ℓ²
+  estimate;
+- connect the resulting actual PAP Gram to D219's strict margin.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
