@@ -175,6 +175,16 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.Coprime.pow_left
 #check Nat.Coprime.pow_right
 
+/-! ## Exceptional diagonal branch: exact p-adic square valuations -/
+#check Nat.pow_dvd_iff_le_padicValNat
+#check padicValNat.eq_zero_of_not_dvd
+#check padicValNat_dvd_iff_le
+
+/-! ## Multiplicative-order descent for the diagonal branch -/
+#check orderOf_pow_dvd
+#check orderOf_dvd_iff_pow_eq_one
+#check orderOf_eq_card_of_forall_mem_zpowers
+
 /-! ## Prime-power allocation and exact valuations -/
 #check Nat.factorization_gcd
 #check Nat.factorization_lcm
