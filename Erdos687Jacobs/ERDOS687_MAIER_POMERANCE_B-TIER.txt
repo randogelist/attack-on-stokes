@@ -3340,3 +3340,17 @@ PRELEAN ROUND 25: D84 FINITE INCIDENCE LEMMA — NATIVE RECEIVER SPECIFICATION
     D82 aggregate occupancy: WX; D84 does not close it.
     No analytical/arithmetic evidence promotion.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ARTIFACT PUBLISHED
+  ERDOS687Jacobs/ERDOS687_D84_PRELEAN.md
+  Commit: 08c6fdd98d2e7663109da5ea752d560908d8d82e
+  Canonical spine update: f8b0903f53bad102a31e542d566b1c5d250f64a6
+  Pinned Mathlib inspected: db584cd6d46c92f209a44c0f1c829460d327499d.
+  Prelean confirms card_powersetCard and specifies a powersetCard-2
+  implementation of D84. No Lean source was added and no compile was run.
+  D84 is still an AX paper identity, not native verified.
+  The exact Theorem 1.2 cutoff match conditionally closes the singleton
+  budget. D84's Cauchy consequence does not close multi-occupancy.
+  D82 remains the sole active WX.
+  Remaining WX endpoints: 1.
