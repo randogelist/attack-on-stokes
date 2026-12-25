@@ -488,3 +488,8 @@ roots = ["SCHANUEL.MO438294Numeric"]
 [[lean_lib]]
 name = "FiniteRelationLattice"
 roots = ["FINITE_RELATION_LATTICE.Core"]
+
+# Bugeaud–Durand exact finite identity prebuild; no default target change.
+[[lean_lib]]
+name = "BugeaudDurandNative"
+roots = ["BUGEAUD_DURAND.NativeCore"]
