@@ -77,7 +77,6 @@ theorem frozenErdosMin_realDeviation_lt_margin_of_adjointProvider
     (b : P → B) (N H : ℝ)
     (hN : N = Fintype.card S)
     (hNpos : 0 < N)
-    (hmargin : 0 ≤ 1 - H)
     (hEnergy : frozenErdosMinAdjointProvider
       hit density b (fun _ => (1 : ℂ)) N H) :
     |∑ p : P, frozenErdosMinRealPrimeDeviation hit density p (b p)| <
