@@ -1,0 +1,2803 @@
+MO-428490 — NATIVE CHEBYSHEV–LUCAS–LEHMER PRIMALITY
+B-TIER MASTER SPINE — REORGANIZED 2026-12-25
+Branch: attack-on-stokes/main
+Original spine reference: 739ae26a549dac15454885937ffea229c6e6e7e4
+Latest revision before reorganization: 1dcfd1f333b761c75ea15a800b8163bf4a34f871
+Status: four active WX endpoints; no full closure; not A-Tierable.
+
+======================================================================
+0. AUTHORITATIVE TARGET — PRESERVE EXACTLY
+======================================================================
+
+Public Lean source:
+https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-428490.lean
+Current blob: ed9657c3b2c95093a42514768a005bccc3b331f1
+
+Namespace: OMA.S_mo_428490
+
+Definitions:
+  V : ℕ → ℤ → ℤ
+    | 0, _ => 2
+    | 1, x => x
+    | (k + 2), x => x * V (k + 1) x - V k x
+
+  N (a : ℤ) (p : ℕ) := (-(a ^ p) - 1) / (-a - 1)
+
+  S (a s0 : ℤ) : ℕ → ℤ
+    | 0 => s0
+    | (i + 1) => V a.natAbs (S a s0 i)
+
+  idx (a m : ℤ) : ℕ :=
+    (|a| - (-|a| / a) - (-1) ^ ((m - |a| / a) / 2).toNat).toNat
+
+  test (a s0 c m : ℤ) (p : ℕ) : Prop :=
+    S a s0 (p - 1) ≡ V (idx a m) c [ZMOD N a p]
+
+Exact public theorem:
+  theorem main :
+      ∀ p : ℕ, p.Prime → 3 ≤ p →
+        (test 2 7 3 (p : ℤ) p → (N 2 p).natAbs.Prime) ∧
+        (test (-2) 7 3 (p : ℤ) p → (N (-2) p).natAbs.Prime) ∧
+        (test 3 52 4 (N 3 p) p → (N 3 p).natAbs.Prime) ∧
+        (test (-3) 52 4 (N (-3) p) p → (N (-3) p).natAbs.Prime)
+
+No changes to quantifiers, definitions, signed bases, seeds, or idx arguments.
+
+======================================================================
+1. UPSTREAM REDUCTION — WHAT IS ALREADY CLOSED
+======================================================================
+
+Main contains:
+  reductions/mo-428490.R1.lean
+  proofs/mo-428490.R1.H1.lean
+
+Exact declarations:
+  OMA.R_mo_428490_R1.H1
+  OMA.R_mo_428490_R1.H2
+  OMA.R_mo_428490_R1.small_exponents
+  OMA.R_mo_428490_R1.main
+
+H1 covers prime 3 ≤ p ≤ 31 and is proved by finite checking.
+H2 covers prime p > 31.
+The public theorem follows from H1 and H2.
+
+Thus:
+  finite branch p ≤ 31: CLOSED upstream
+  infinite branch p > 31: OPEN
+
+Pending PRs rechecked:
+  #322268 — open, unmerged; head a096c3f869bfc688f35f66a4cdefcd5960ebadc7
+  #323056 — open, unmerged; head 178036d81b01068820b7657080c834661b1afb14
+
+Both propose reductions/mo-428490.R1.H2.R1.lean.
+#322268 contains the substantive 670-line trace/Lucas algebra reduction.
+#323056 splits p=37 from p≠37 and does not establish either case.
+Neither PR is merged evidence. Avoid duplicate competing submissions.
+No additional open solution PR appeared in the latest upstream search.
+
+======================================================================
+2. NORMALIZED ARITHMETIC PARAMETERS
+======================================================================
+
+Let b=|a| ∈ {2,3}, σ=+1 for a=+b and σ=-1 for a=-b.
+For odd prime p, the exact integer forms are:
+
+  N(+2,p) = (2^p + 1)/3
+  N(-2,p) = 2^p - 1
+  N(+3,p) = (3^p + 1)/4
+  N(-3,p) = (3^p - 1)/2
+
+Equivalently:
+  b^p = (b+σ)N - σ.
+
+The recurrence seed and trace parameter are:
+  b=2: s0=7, c=3, discriminant D=c²-4=5
+  b=3: s0=52, c=4, discriminant D=c²-4=12
+
+The proposed PR #322268 proves these N formulas under its odd-p hypotheses:
+  N_neg_two_eq
+  N_pos_two_eq
+  N_pos_three_eq
+  N_neg_three_eq
+
+It also derives idx residue reductions:
+  idx_pos_two_mod1, idx_pos_two_mod3
+  idx_neg_two_mod1, idx_neg_two_mod3
+  idx_pos_three_mod1, idx_pos_three_mod3
+  idx_neg_three_mod1
+
+These declarations are in an unmerged PR patch, not current main.
+
+======================================================================
+3. ALGEBRAIC TRACE SPINE
+======================================================================
+
+3.1 Native Chebyshev composition donor
+
+Inspected native source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/RingTheory/Polynomial/Chebyshev.lean
+Blob: 3fbf87b5ac1d43fc3c1ca77f594cddc77fe5379f
+
+Actual Mathlib declarations:
+  Polynomial.Chebyshev.C_add_two :
+    C R (n+2) = X*C R (n+1)-C R n
+
+  Polynomial.Chebyshev.C_mul_C (m k : ℤ) :
+    C R m*C R k = C R (m+k)+C R (m-k)
+
+  Polynomial.Chebyshev.C_mul (m n : ℤ) :
+    C R (m*n) = (C R m).comp (C R n)
+
+  Polynomial.Chebyshev.U_add_two :
+    U R (n+2) = 2*X*U R (n+1)-U R n
+
+Because C has the same initial values and recurrence as V, prove:
+  V n c = (Polynomial.Chebyshev.C ℤ n).eval c
+
+Then C_mul immediately gives:
+  V_j(V_i(c)) = V_(i*j)(c).
+
+C_mul_C supplies the trace-add identity.
+This is preferred over a fresh induction on the recurrence.
+
+No axiom transcript or native worker compile has yet been obtained for
+the intended project declarations.
+
+3.2 Trace-difference / Lucas factorization
+
+The unmerged #322268 patch contains:
+  U
+  V_step
+  U_step
+  trace_gap
+  trace_difference
+  trace_add
+  trace_composition
+  iteration_trace
+
+Its key proposed theorem:
+  trace_difference (c : ℤ) (n m : ℕ) (hn : n ≤ m) :
+    V (m+n) c - V (m-n) c =
+      (c^2-4) * U m c * U n c
+
+For M=b^p and parity-compatible k, put:
+  A=(M+k)/2
+  B=(M-k)/2
+
+Then A+B=M, A-B=k, and:
+  V_M(c)-V_k(c) = D * U_A(c) * U_B(c).
+
+The patch also identifies:
+  U n 3 = (Nat.fib (2*n) : ℤ)
+  U n 4 = (Polynomial.Chebyshev.U ℤ ((n:ℤ)-1)).eval 2
+
+Exact proposed declarations:
+  U_three_eq_fib
+  U_four_eq_chebyshev
+
+3.3 Exact public-test reduction
+
+Use:
+  iteration_trace
+  S_two_eq
+  S_three_eq
+  trace_difference
+  gcd(N,D)=1
+
+The public congruence is equivalent to:
+  N | U_A(c) * U_B(c)
+
+for the four parameter families, once all integer casts, parity
+conditions, and the exact idx-to-k arithmetic are discharged.
+
+Discriminant coprimality:
+  gcd(N,5)=1 for b=2
+  gcd(N,12)=1 for b=3
+
+The proposed patch contains:
+  coprime_five_of_not_dvd
+  coprime_twelve_of_odd_not_three
+  modEq_imp_dvd_sub
+
+The reduction is algebraically explicit in the PR patch, but is not yet
+merged, native-worker verified, or audited.
+
+======================================================================
+4. FINITE-FIELD / QUADRATIC-UNIT SPINE
+======================================================================
+
+For any prime q|N, q∤D. In F_(q²), choose a root t of:
+  X² - cX + 1 = 0
+
+Then:
+  t*t⁻¹=1
+  t+t⁻¹=c
+
+Let χ=(D/q) ∈ {+1,-1}. Frobenius gives:
+  t^q=t       if χ=+1
+  t^q=t⁻¹     if χ=-1
+
+Hence:
+  ord(t) | q-χ.
+
+Lucas identity:
+  U_n(c) = (t^n-t^(-n))/(t-t^(-1))
+
+Since q∤D, denominator is nonzero. Therefore:
+  q | U_A(c) iff t^(2A)=1 iff ord(t)|2A
+  q | U_B(c) iff t^(2B)=1 iff ord(t)|2B
+
+Correct local test:
+  ord(t)|M+k OR ord(t)|M-k
+
+Do NOT add ord(t)∤A or ord(t)∤B. Those exclusions are false:
+t^A=1 and t^B=1 are possible.
+
+The finite-field root construction, Frobenius action, and generic
+order theorem remain on-paper derivations. No corresponding MO-428490
+Lean declarations or axiom audits have been completed.
+
+Native structural donor:
+  attack-on-primes/MersenneShortenedHarness.lean
+Actual declarations:
+  traceIter_pair
+  local_order_restriction
+  signed_divisor_exclusion
+  shortened_sound
+
+In particular:
+  local_order_restriction {q k : ℕ} (hq : q.Prime)
+      (hq_gt : 2 < q) (c : ZMod q)
+      (hc : traceIter c k = 0) :
+      2^(k+2) ∣ q-1 OR 2^(k+2) ∣ q+1
+
+This is a valuable architecture donor, but it is specialized to
+traceIter(x,k+1)=traceIter(x,k)^2-2. It is not automatically the
+generic c=3 or c=4 order theorem.
+
+======================================================================
+5. REVERSE IMPLICATION — BX-R, ON-PAPER CLOSED
+======================================================================
+
+Separate from the public target:
+  Prime(N) -> Test
+
+Let u,v be the roots of X²-(b+1)X+1 in F_(N²).
+Then uv=1, u+v=b+1. For χ=(D/N), Frobenius gives u^N=u^χ.
+Using b^p=(b+σ)N-σ:
+  u^(b^p) = u^((b+σ)χ-σ).
+
+Taking reciprocal-pair traces gives:
+  V_(b^p)(b+1)
+    = V_|(b+σ)χ-σ|(b+1) mod N.
+
+The character evaluations are:
+  a=+2: χ=(5/N)=(-1)^((p-1)/2)
+  a=-2: χ=(5/N)=(-1)^((p-1)/2)
+  a=+3: χ=(12/N)=(-1)^((N-1)/2)
+  a=-3: χ=(12/N)=1
+
+The resulting small indices agree with public idx:
+  +2: 2 or 4
+  -2: 2 or 0
+  +3: 3 or 5
+  -3: 3
+
+Classification:
+  BX-R = on-paper closed.
+  Lean formalization = pending.
+  Native CI / axiom audit = pending.
+
+This reverse implication is not the public Test -> Prime target.
+
+======================================================================
+6. LUCAS STRONG-DIVISIBILITY / FACTOR ALLOCATION
+======================================================================
+
+For c∈{3,4}, U_n(c) is the Lucas sequence U(P=c,Q=1).
+It is a strong divisibility sequence:
+  gcd(U_A(c),U_B(c)) = U_g(c), g=gcd(A,B).
+
+Since A-B=k, g|k and U_g|U_k.
+
+Relevant small values:
+  c=3: U_2=3, U_4=21=3*7
+  c=4: U_3=15=3*5, U_5=209=11*19
+
+For p>31 prime, the required residue checks give:
+  gcd(N,U_k(c))=1 in every k>0 family.
+
+The checks use:
+  b=2: N avoids 3 and 7 for the listed c=3 indices; gcd(N,5)=1 is
+       separately required to cancel the trace discriminant.
+  b=3: N avoids 3,5,11,19 for the listed c=4 indices.
+The p>31 prime restriction is essential in excluding the relevant
+small multiplicative-order exponents.
+
+Consequently:
+  gcd(N, gcd(U_A,U_B))=1.
+
+If N|U_A*U_B, every full prime power q^e||N is assigned to at most
+one of U_A or U_B. Thus there are coprime N_A,N_B with:
+  N_A*N_B=N
+  N_A|U_A
+  N_B|U_B
+
+This does not prove N prime. Nontrivial allocation remains possible.
+
+Exceptional k=0:
+  a=-2, p≡3 mod4
+  A=B=M/2
+  N|U_A²
+
+The coprime two-factor decomposition does not apply. This branch needs
+its own valuation/square-divisor argument.
+
+The strong-divisibility theorem and small-index gcd computations are
+on-paper only; no new native Lean declaration or CI result.
+
+======================================================================
+7. FOUR ACTIVE WX ENDPOINTS
+======================================================================
+
+WX1 — Mersenne, a=-2:
+  p prime, p>31
+  p%4=3: (2^p-1) | fib(2^p)^2 -> Prime(2^p-1)
+  p%4=1: (2^p-1) | fib(2^p+2)*fib(2^p-2)
+           -> Prime(2^p-1)
+
+WX2 — Wagstaff, a=+2:
+  p prime, p>31
+  p%4=1: ((2^p+1)/3) | fib(2^p+2)*fib(2^p-2)
+           -> Prime((2^p+1)/3)
+  p%4=3: ((2^p+1)/3) | fib(2^p+4)*fib(2^p-4)
+           -> Prime((2^p+1)/3)
+
+WX3 — Base-3 Wagstaff, a=+3:
+  p prime, p>31
+  two p mod 4 cases from the exact Chebyshev-U products in proposed H3
+  imply Prime((3^p+1)/4).
+
+WX4 — Base-3 repunit, a=-3:
+  p prime, p>31
+  ((3^p-1)/2) | U_(m+1)(2)*U_(m-2)(2)
+    -> Prime((3^p-1)/2)
+  m=(3^p-1)/2, U_n(2)=(Polynomial.Chebyshev.U ℤ (n-1)).eval 2.
+
+These are the only active WX endpoints in this target register.
+
+======================================================================
+8. NATIVE DONOR CLASSIFICATION
+======================================================================
+
+A. Polynomial Chebyshev:
+  Polynomial.Chebyshev.C_mul
+  Polynomial.Chebyshev.C_mul_C
+  Polynomial.Chebyshev.C_add_two
+  Polynomial.Chebyshev.U_add_two
+Types inspected in §3. These are native library declarations.
+
+B. Lucas-Lehmer:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LucasLehmer.lean
+  LucasLehmer.lucas_lehmer_sufficiency
+  LucasLehmer.lucas_lehmer_necessity
+  LucasLehmer.order_ω
+  LucasLehmer.order_ineq
+  LucasLehmerTest
+The sufficiency theorem turns the classical Lucas-Lehmer residue into
+Mersenne primality via a quadratic algebra and a minimum-prime-factor
+order bound. It is a structural donor for WX1, not an exact match.
+
+C. Lucas primality:
+  Mathlib.NumberTheory.LucasPrimality
+  lucas_primality
+  reverse_lucas_primality
+  lucas_primality_iff
+These require a primitive-order witness in ZMod N. The MO test does not
+directly provide such a witness.
+
+D. Mersenne shortened harness:
+  traceIter_pair
+  local_order_restriction
+  signed_divisor_exclusion
+  shortened_sound
+Actual source inspected; it has a useful exact order/divisor exclusion
+architecture for a dyadic trace recurrence, but not a direct import-level
+solution for the present four families.
+
+E. Universal Prime Monster:
+  UniversalPrimeMonster.UNIVERSAL_PRIME_MONSTER_THEOREM_of_subaxioms
+  MonsterPackage
+This source proves polynomial-image/circuit complexity bounds over
+finite fields. It contains no matching Lucas sequence, quadratic-unit
+order, or composite exclusion result. It is not a suitable direct donor.
+
+AXIOM AUDIT STATUS:
+No #print axioms transcript was collected for the above source theorems
+in this MO task. Their source theorem types were inspected, but the
+requested transitive axiom audit remains pending. Do not claim that the
+target dependency closure has only propext, Classical.choice, Quot.sound.
+
+======================================================================
+9. COUNTEREXAMPLE SEARCH
+======================================================================
+
+Latest exact-modular screen:
+  all four signed bases
+  all 195 odd prime exponents p≤1200
+  small-factor detection through 100000
+
+No passing case with a detected composite factor was found.
+Earlier screen covered p≤1200 with factor cap 200000.
+A separate small-exponent direct comparison found no disagreement
+between primality and test for p≤19.
+
+All are bounded searches only. They neither prove primality of all
+tested N nor exclude a counterexample with a larger least factor.
+No explicit counterexample is currently known from these searches.
+
+======================================================================
+10. FORMALIZATION / EXECUTION STATUS
+======================================================================
+
+Main upstream:
+  exact public statement: current and unchanged
+  finite branch p≤31: merged and proved
+  large branch p>31: open
+
+Unmerged PR #322268:
+  substantive proposed declarations:
+    U, V_step, U_step, trace_gap, trace_difference, trace_add,
+    trace_composition, iteration_trace, fib_even_step,
+    U_three_eq_fib, U_four_eq_chebyshev,
+    N_neg_two_eq, N_pos_two_eq, N_pos_three_eq, N_neg_three_eq,
+    coprime_five_of_not_dvd, coprime_twelve_of_odd_not_three,
+    idx_pos_two_mod1, idx_pos_two_mod3,
+    idx_neg_two_mod1, idx_neg_two_mod3,
+    idx_pos_three_mod1, idx_pos_three_mod3, idx_neg_three_mod1,
+    S_two_eq, S_three_eq, modEq_imp_dvd_sub,
+    H1, H2, H3, H4, main
+  These are PR patch declarations, not merged main declarations.
+
+Native worker status:
+  no MO-428490 Leaner worker request submitted in this pass
+  no remote compile result
+  no kernel axiom audit
+  no final certification
+
+No local Lean/Lake/kernel execution was performed or is authorized.
+
+======================================================================
+11. REVISED EXECUTION ORDER
+======================================================================
+
+Phase A — Stabilize algebra (low risk):
+  A1. Prove V n c = eval (C ℤ n) c.
+  A2. Replace proposed trace_composition by C_mul.
+  A3. Derive trace_add from C_mul_C.
+  A4. Complete trace_difference via U recurrence.
+  A5. Prove exact public-test iff N|U_A*U_B for all four cases.
+  A6. Port only after PR #322268 duplicate-path status is resolved.
+
+Phase B — Generic local arithmetic:
+  B1. Construct t in F_(q²) for q|N, q∤D.
+  B2. Prove t+t⁻¹=c and ord(t)|q-χ.
+  B3. Prove U_n(c)=0 iff ord(t)|2n.
+  B4. Derive the exact local alternative.
+  B5. Formalize Prime(N)->Test, keeping it separate from public target.
+
+Phase C — Composite exclusion:
+  C1. Prove strong divisibility and exact gcd(N,U_k)=1.
+  C2. Formalize coprime allocation of prime powers for k>0.
+  C3. Attack WX1 first using Lucas-Lehmer's q²/minimal-factor architecture.
+  C4. Treat k=0 Mersenne branch separately.
+  C5. Attack WX2, WX3, WX4 with exact local order/valuation constraints.
+  C6. Search for counterexamples in parallel; any candidate must be
+      explicitly checked against the exact upstream definitions.
+
+Phase D — Acceptance:
+  D1. Native Leaner worker compile on authorized native E worker.
+  D2. Inspect complete worker result and diagnostics.
+  D3. Transitive #print axioms audit.
+  D4. Require only propext, Classical.choice, Quot.sound.
+  D5. Recheck upstream main and pending solution PRs.
+  D6. Submit only after the exact endpoint is proved or a valid
+      counterexample is rigorously certified.
+
+No A-Tierability signal until all four WX endpoints are closed on paper.
+No conditional-closure signal until a matching kernel-checked worker
+result and explicit assumptions are present.
+
+Remaining WX endpoints: 4
+
+
+12. NATIVE LEAN ENDPOINT PREBUILD
+Prepared a separate endpoint inventory:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_ENDPOINT_PREBUILD.md
+It assigns proposed declarations E00-E05 (polynomial/trace algebra),
+E10-E13 (exact arithmetic and test equivalence), E20-E24 (quadratic
+unit/Frobenius/order), E30-E32 (reverse implication), E40-E43
+(strong divisibility and factor allocation), WX1-WX4 (global composite
+exclusion), E49 (large-exponent assembly), and E50-E52 (worker build,
+axiom audit, upstream recheck).
+These are planned endpoint names and signatures, not existing compiled
+theorems. The prebuild also records exact native donor paths and limits.
+No Lean source was compiled and no worker request was submitted.
+
+
+13. PRE-LEAN SOURCE CANDIDATE (2026-12-25)
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean.lean
+Commit:
+  608f364573e9f8b6cf5bba11142dd5f221a71685
+Contains candidate declarations:
+  OMA.MO428490_Prelean.V_eq_C_eval
+  OMA.MO428490_Prelean.V_comp
+The source imports the exact public statement module and native
+Mathlib Chebyshev polynomial module. V_eq_C_eval identifies public V
+with Polynomial.Chebyshev.C evaluation; V_comp derives composition
+from Polynomial.Chebyshev.C_mul.
+IMPORTANT: static pre-Lean candidate only. No compilation, no worker
+submission, and no axiom audit. If Leaner-04 reports errors, repair the
+candidate based on diagnostics before adding further layers.
+
+
+14. PRE-LEAN LAYER 1 EXTENSION (2026-12-25)
+Created/updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  939064cf6850bd81a545dd848cbae8d2eced4ca7
+Candidate declarations:
+  OMA.MO428490_Prelean.V_eq_C_eval
+  OMA.MO428490_Prelean.V_comp
+  OMA.MO428490_Prelean.lucasU
+  OMA.MO428490_Prelean.lucasU_zero
+  OMA.MO428490_Prelean.lucasU_one
+  OMA.MO428490_Prelean.lucasU_step
+  OMA.MO428490_Prelean.lucasU_eq_S_eval
+  OMA.MO428490_Prelean.V_trace_add
+  OMA.MO428490_Prelean.iteration_trace
+
+Layer 1 is self-contained against OMAStatements.S_mo_428490 and
+Mathlib.RingTheory.Polynomial.Chebyshev. V_trace_add uses C_mul_C
+with an explicit n≤m condition for the Nat subtraction index.
+lucasU_eq_S_eval identifies the recursive Lucas U with native rescaled
+Chebyshev S at index n-1.
+iteration_trace uses V_comp to derive the exact power iterate.
+IMPORTANT: these are uncompiled source candidates. No Leaner-04 build,
+no worker submission, and no axiom audit has occurred.
+Next pre-Lean target is E04 trace_difference; do not mark it closed
+until the factorization is proved and native-checked.
+
+
+15. PRE-LEAN TRACE-FACTOR LAYER (2026-12-25)
+Updated source:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  1c1f4920e76d822ecc13a7b579b9a19678fd3ad2
+Candidate declarations now include:
+  V_eq_C_eval
+  V_comp
+  lucasU
+  lucasU_zero
+  lucasU_one
+  lucasU_step
+  lucasU_eq_S_eval
+  V_trace_add
+  iteration_trace
+  C_trace_difference
+  V_trace_difference
+
+C_trace_difference is a polynomial-level identity:
+  C_(m+n)-C_(m-n)
+    = (X^2-4) * S_(m-1) * S_(n-1)
+with m:ℤ, n:ℕ. V_trace_difference evaluates it at c and uses
+lucasU_n(c)=eval(S_(n-1),c); its Nat subtraction explicitly requires n≤m.
+The recurrence proof is prepared by two-step induction, using native
+C_add_two, S_add_two, C_eq_S_sub_X_mul_S, S_add_one, and S_eq.
+The evaluated trace-add proof is oriented using the symmetry of C_mul_C.
+All are static candidates and remain uncompiled. No Leaner-04 request,
+worker diagnostics, or axiom audit is available in this session.
+
+
+16. PRE-LEAN NAMESPACE COLLISION AVOIDANCE (2026-12-25)
+Layer 1 is self-contained and therefore deliberately uses namespace:
+  OMA.MO428490_Prelean_Layer1
+This avoids duplicate declarations if Layer 0
+(OMA.MO428490_Prelean) and Layer 1 are both built in the same package.
+Latest Layer 1 source commit:
+  d550f3396475c3032bcf89c3bd8c10143b05f59f
+Latest candidate declaration names are qualified by
+OMA.MO428490_Prelean_Layer1.
+No compile or axiom audit was performed.
+
+
+17. PRE-LEAN ARITHMETIC LAYER (2026-12-25)
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Arithmetic.lean
+Latest commit:
+  a193f15ea8d5a2e0393827d5fbd1be50005171cc
+Candidate declarations:
+  pow_two_odd_mod_three
+  pow_two_mod_five_1
+  pow_two_mod_five_3
+  pow_three_odd_mod_eight
+  pow_three_mod_sixteen_1
+  pow_three_mod_sixteen_3
+  N_neg_two_eq
+  N_pos_two_eq
+  N_pos_three_eq
+  N_neg_three_eq
+  idx_pos_two_mod1
+  idx_pos_two_mod3
+  idx_neg_two_mod1
+  idx_neg_two_mod3
+  idx_pos_three_mod1
+  idx_pos_three_mod3
+  idx_neg_three_mod1
+  coprime_five_of_not_dvd
+  coprime_twelve_of_odd_not_three
+
+This layer ports the exact quotient and idx reductions from the unmerged
+upstream #322268 algebra proposal, retaining the public definitions.
+The coprimality lemmas distinguish D=5 from D=12. These declarations
+are source candidates only; no native compile or axiom audit was run.
+The next interface E13 still needs the exact four-case equivalence
+between the public test and Lucas-product divisibility. Do not mark E13
+closed from these helper declarations alone.
+
+
+18. PRE-LEAN E13 — EXACT PUBLIC-TEST / LUCAS-PRODUCT EQUIVALENCE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  053e2a6af26392dbc4b0157e155e62ca5d51b10b
+New candidate declaration:
+  OMA.MO428490_Prelean_Layer1.public_test_iff_lucas_product
+
+Its inputs explicitly retain:
+  hseed  : s0 = V |a| c
+  hpower : |a|^(p-1+1) = M
+  hidx   : idx a m = k
+  hsum   : A+B=M
+  hdiff  : A-B=k
+  hBA    : B≤A
+  hN     : N a p = (n:ℤ)
+  hcop   : IsCoprime (n:ℤ) (c²-4)
+
+Its conclusion is the exact equivalence:
+  test a s0 c m p ↔ (n:ℤ) ∣ lucasU A c * lucasU B c.
+
+Proof path:
+  iteration_trace rewrites the recursive public S value to V_M;
+  hidx rewrites the public right-hand index to k;
+  Int.ModEq is converted to integer divisibility of V_M - V_k;
+  V_trace_difference rewrites the trace difference to
+    (c²-4)*U_A*U_B;
+  hcop cancels the discriminant in the forward direction, and
+  multiplication gives the converse.
+
+This is generic in the signed base and avoids repeating the trace
+factorization in four case proofs. It is the E13 interface, conditional
+on the exact per-case arithmetic witnesses listed above.
+Source candidate only; no native compilation, worker request, or axiom
+audit has been performed. E13 is NOT Lean-verified.
+
+Remaining arithmetic inputs to instantiate E13 for the four cases:
+  +2: seed 7=V_2(3), M=2^p, idx k=2/4, N=(2^p+1)/3, D=5.
+  -2: seed 7=V_2(3), M=2^p, idx k=2/0, N=2^p-1, D=5.
+  +3: seed 52=V_3(4), M=3^p, idx k=3/5, N=(3^p+1)/4, D=12.
+  -3: seed 52=V_3(4), M=3^p, idx k=3, N=(3^p-1)/2, D=12.
+For each branch define A=(M+k)/2 and B=(M-k)/2 and prove
+the natural exactness/parity witnesses, including B≤A.
+
+
+19. E13 INVENTORY LINK / READ-BACK (2026-12-25)
+The endpoint prebuild inventory now records the generic exact
+public-test/Lucas-product equivalence:
+  OMA.MO428490_Prelean_Layer1.public_test_iff_lucas_product
+at:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_ENDPOINT_PREBUILD.md
+The four signed-base arithmetic witness instantiations remain to be
+proved. E13 source remains uncompiled and unverified.
+
+
+20. CANONICAL LUCAS SPLIT PRE-LEAN (2026-12-25)
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  b9584ab88d0b92eafd7ddf14445f9cc7c97c92a1
+New candidate endpoints:
+  splitA
+  splitB
+  splitA_add_splitB
+  splitA_sub_splitB
+  splitB_le_splitA
+  LucasTraceSplit
+  canonicalSplit
+  public_test_iff_lucas_product_of_split
+
+The canonical split uses A=(M+k)/2 and B=(M-k)/2 and packages
+A+B=M, A-B=k, B≤A under k≤M and parity equality. The E13 wrapper
+then consumes the package without duplicating split arithmetic.
+The four signed-base wrappers still need to provide k≤M, parity, seed,
+power, idx, quotient, and discriminant-coprimality witnesses.
+Static source only; no compile or axiom audit.
+
+
+21. PRE-LEAN E20 — GENERIC QUADRATIC TRACE UNIT
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  fac69e603a91a114a3364fb200161a53c230f459
+Candidate declarations:
+  OMA.MO428490_Prelean_QuadraticUnit.tracePolynomial
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_isRoot
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_sq
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_ne_zero
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_trace
+  OMA.MO428490_Prelean_QuadraticUnit.traceUnit_ne_inv
+
+Native dependencies inspected:
+  Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+  Mathlib.FieldTheory.IsAlgClosed.Basic
+  IsAlgClosed.exists_root
+  AlgebraicClosure.instField
+  AlgebraicClosure.isAlgClosed
+
+For arbitrary field K and c∈K, the source chooses t in AlgebraicClosure K
+with t²-c*t+1=0, proves t≠0 and t+t⁻¹=c; if c²≠4 it proves
+t≠t⁻¹. This supplies the generic root/unit construction for K=ZMod q.
+
+E21/E22 remain open: show Frobenius sends t to t or t⁻¹ according
+to the quadratic character, then derive orderOf(t)|q−1 or q+1.
+No native compile, worker submission, or axiom audit was performed.
+The endpoint inventory records this distinction.
+
+
+22. E20 STATIC TYPE CLEANUP
+Quadratic-unit source now uses AlgebraicClosure K explicitly throughout,
+removing a shorthand alias that obscured implicit parameters.
+Latest source commit:
+  f0fdc13218c7116c3a711800eb28d2b50cd27c32
+Still static only; no Lean compile.
+
+
+23. PRE-LEAN E20/E21 EXTENSION — FROBENIUS ROOT PAIR AND ORDER ALTERNATIVE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  2c38e7993b4abb10a1be9ec05535d7b1a07cece0
+Candidate declarations now include:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+
+The construction uses:
+  FiniteField.frobeniusAlgHom
+  FiniteField.coe_frobeniusAlgHom
+  orderOf_dvd_iff_pow_eq_one
+
+Mathematical result prepared:
+  orderOf(t) | #K-1 OR orderOf(t) | #K+1
+for K finite and t a root of X²-cX+1 in AlgebraicClosure K.
+
+This is the generic split/nonsplit alternative. The remaining E21
+subtask is to identify the branch by the quadratic character of D=c²−4,
+and E22 must specialize #K=q and prove the exact q−χ form.
+The proof source is static and uncompiled; no worker result or axiom
+audit is available.
+
+
+24. CORRECTION — TRACE-DIFFERENCE INDUCTION COMBINATION
+Static recurrence inspection found that the first pre-Lean draft used
+  X * ih₁ - ih₂
+where the recurrence requires
+  X * ih₂ - ih₁,
+because ih₁ is the n-index identity and ih₂ is the (n+1)-index identity
+under Nat.twoStepInduction. The source was corrected:
+  MO428490_Prelean_Layer1.lean
+  commit 12bd988487b492de8f5e60fa0896a48358267ff6
+The corrected linear combination matches:
+  D_(n+2) = X*D_(n+1)-D_n
+and
+  S_(n+1) = X*S_n-S_(n-1).
+This is a static mathematical correction, not a Lean diagnostic; native
+verification is still pending.
+
+
+25. QUADRATIC-UNIT FROBENIUS SOURCE UPDATE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  870f65eff81fc35b67514ad115099560dd87ce47
+The Frobenius image of the quadratic equation is now obtained by
+congrArg of the finite-field Frobenius algebra homomorphism, avoiding
+an unverified map_eq_zero rewrite. Candidate endpoints remain:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+The exact Legendre-character branch remains open.
+
+The E20/E21 endpoint inventory was updated at:
+  MO428490_ENDPOINT_PREBUILD.md
+Latest inventory commit:
+  eb203d1edcf8c0cd7bfda74cf62167a7b4d8359e
+No Leaner-04 compilation or axiom audit was performed.
+
+
+26. PRE-LEAN E23 — LUCAS ZERO / ORDER EQUIVALENCE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  cc409d2436485f25b90ace258ef16f70a9999380
+Candidate declarations:
+  lucasTraceU
+  lucasTraceU_zero
+  lucasTraceU_one
+  lucasTraceU_step
+  lucasTraceU_eq_binet
+  lucasTraceU_zero_iff_pow_eq_one
+  lucasTraceU_zero_iff_order_dvd
+
+The Binet identity in the algebraic closure yields:
+  U_n(c)=0 iff t^(2*n)=1 iff orderOf(t)|2*n,
+provided t≠0 and t≠t⁻¹. This is the exact local criterion required
+for each prime q|N. It is not a prime-power lifting theorem.
+The E23 inventory was updated in MO428490_ENDPOINT_PREBUILD.md.
+No native compile or axiom audit was performed.
+
+
+27. PRE-LEAN E24 — PRIME-LOCAL LUCAS PRODUCT / ORDER ALTERNATIVE
+Updated:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  0f92a951bace81057fd030c46bdd2d68739439e0
+Candidate declaration:
+  local_lucas_product_zero_iff_order_alternative
+
+For prime q and c∈ZMod q with c²≠4:
+  U_A(c)*U_B(c)=0 in AlgebraicClosure(ZMod q)
+    iff orderOf(t)|2A OR orderOf(t)|2B.
+Together with A+B=M and A−B=k this is exactly:
+  orderOf(t)|M+k OR orderOf(t)|M−k.
+This completes the prime-local zero/product/order translation on paper
+and in a source candidate. It does not prove which q±1 branch applies
+from LegendreSym(D,q), nor any q^e lifting/global composite exclusion.
+Endpoint inventory updated:
+  MO428490_ENDPOINT_PREBUILD.md
+No native compile or axiom audit was performed.
+
+
+28. E22 LEGENDRE BRANCH PREBUILD
+Native theorem donors inspected:
+  Mathlib.NumberTheory.LegendreSymbol.Basic:
+    legendreSym.eq_one_iff
+    legendreSym.eq_neg_one_iff
+    legendreSym.eq_zero_iff
+  Mathlib.FieldTheory.IntermediateField.Adjoin.Basic:
+    IntermediateField.adjoin.finrank
+    IntermediateField.finrank_adjoin_simple_eq_one_iff
+    minpoly.degree_dvd
+  Mathlib.FieldTheory.Finite.Basic:
+    FiniteField.frobeniusAlgEquivOfAlgebraic
+    FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
+Planned exact branch:
+  χ=1 iff D is a square in ZMod q, yielding split roots and
+  Frobenius(t)=t, hence orderOf(t)|q−1.
+  χ=−1 iff D is a nonsquare, yielding an irreducible quadratic and
+  degree-2 simple extension; Frobenius is the nontrivial conjugation
+  t↦t⁻¹, hence orderOf(t)|q+1.
+
+The formal bridge still needs the quadratic formula/irreducibility
+proof and identification of the Frobenius restriction to K⟮t⟯.
+Do not infer the character branch from the already proved disjunction.
+The endpoint inventory records this route in:
+  MO428490_ENDPOINT_PREBUILD.md
+Latest inventory commit:
+  ddd632bf3879a36656fe260784bf85f58c9a11a4
+No compile or axiom audit was performed.
+
+
+29. E23 STATIC EXPONENT NORMALIZATION
+Updated quadratic-unit source:
+  MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  8395823d4891255e99274d2a7ab5f0b4d7548ee2
+The two directions of U_n=0 ↔ t^(2n)=1 now use explicit natural
+exponent equalities (2*n=n+n and n*2=2*n) rather than relying on
+commutativity simp. This is a static source cleanup only.
+
+
+30. E24 EXACT M±k ORDER FORM
+Quadratic-unit source extended:
+  MO428490_Prelean_QuadraticUnit.lean
+Latest commit:
+  52a03f86961def7637702fbd0f680538835d7c2c
+New candidate declaration:
+  local_lucas_product_zero_iff_order_Mk
+
+Given A+B=M, A−B=k, and B≤A, this packages:
+  U_A(c)U_B(c)=0 mod q
+    iff orderOf(t)|M+k OR orderOf(t)|M−k.
+This is the requested exact local order alternative. It remains a
+prime-local statement; it does not prove q^e divisibility or global
+composite exclusion. Endpoint prebuild updated at commit:
+  4256c64b54e81335e987c653652951787a4a790a
+No native compilation or axiom audit was performed.
+
+
+31. DONOR-ONLY NATIVE PRECOMPILE SURFACE (2026-12-25)
+Created:
+  Irrationality-operator/NativeImports/MO428490.lean
+  Irrationality-operator/MO428490_NATIVE_PRECOMPILE.md
+Registered opt-in target in:
+  Irrationality-operator/lakefile.toml
+Exact source commit containing the module and target registration:
+  77f584b93369fa606eb83c2adc2fb6d337da718d
+Package:
+  Irrationality-operator
+Toolchain:
+  Lean 4.33.0
+Named Lake target:
+  +NativeImports.MO428490:leanArts
+Authorized worker assignment:
+  leaner-e-04
+
+This import-only module attaches the native Chebyshev C/S recurrence,
+composition, trace-product identities; Lucas–Lehmer and Lucas-primality
+theorems; finite-field Frobenius maps; multiplicative-order divisibility;
+Legendre-symbol square criteria; and simple-extension degree interfaces.
+It contains only imports and #check commands. It imports no MO-428490
+candidate proof module and cannot close any target endpoint.
+
+Classification:
+  PRECOMPILE_ONLY
+  no theorem submission
+  no E endpoint promotion
+  no WX reduction
+The source request is intended to build the named module and retain
+compatible compiled imports on the native E cache. A precompile request
+acknowledgement is not a native build result; only request-bound exit 0
+plus diagnostics/cache evidence can establish the precompile work pass.
+No CI polling is permitted. Until an actual worker result is observed,
+native build and cache receipt remain UNKNOWN.
+
+
+32. DONOR PRECOMPILE REQUEST PUBLISHED (2026-12-25)
+Immutable request:
+  randogelist/test/main/requests/mo428490-native-precompile-e04-20261225-01.json
+Publication acknowledgement:
+  e862b16f383754cb9a7305f0a9cfda00cbd652d4
+Exact binding:
+  repository = randogelist/attack-on-stokes
+  source commit = 77f584b93369fa606eb83c2adc2fb6d337da718d
+  package = Irrationality-operator
+  target = +NativeImports.MO428490:leanArts
+  worker = leaner-e-04
+
+This is PRECOMPILE_ONLY. It compiles the import-only NativeImports.MO428490
+surface, not the MO-428490 candidate proof files and not the public theorem.
+Only SUBMITTED is evidenced by request publication. QUEUED/RUNNING/FINISHED,
+native exit code and retained cache receipt are UNKNOWN. No CI/GitHub polling
+or status read was performed. Do not issue !!; no serious proof attempt is
+running. The precompile-only signal is !.
+
+
+33. PRECOMPILE SOURCE-BINDING REPAIR (2026-12-25)
+Static CI-contract inspection found the first request
+  mo428490-native-precompile-e04-20261225-01
+was pinned to source commit 77f584b93369fa606eb83c2adc2fb6d337da718d,
+before the Lake target registration was committed. Since requests are
+immutable, it was superseded rather than edited.
+
+Corrected exact source commit:
+  80de6483ea185d4c2becc7d1d04912aa0a74aa95
+At that revision, read-back confirmed:
+  - lakefile.toml registers NativeImports.MO428490 in the NativeImports library;
+  - NativeImports/MO428490.lean exists;
+  - lean-toolchain is Lean 4.33.0;
+  - lake-manifest.json records the NativeMathlib433 path dependency.
+
+Replacement request:
+  requests/mo428490-native-precompile-e04-20261225-02.json
+  request ID mo428490-native-precompile-e04-20261225-02
+  scheduler publication commit 047295cd5666a071a5c6ddec4c75f8f4e34963f7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+The request was read back from Test main with exact bindings.
+Classification remains ! PRECOMPILE ONLY.
+Request state SUBMITTED; QUEUED/RUNNING/FINISHED, native exit and
+cache receipt UNKNOWN. No CI polling/status read was performed.
+The static binding defect is repaired; successful CI/native execution
+is not yet established.
+
+Remaining WX endpoints: 4
+
+
+34. ONE-SHOT CI STATIC PREFLIGHT (2026-12-25)
+Inspected current:
+  randogelist/test/main/CI_WORKFLOW.md
+  randogelist/test/main/ci/plan_requests.py
+  randogelist/test/main/ci/build_package.py
+  randogelist/test/main/.github/workflows/unified-leaner.yml
+and read back the immutable replacement request #02.
+
+Static checks passed:
+  - exact five-field request schema;
+  - worker leaner-e-04 accepted by planner;
+  - package Irrationality-operator accepted;
+  - target +NativeImports.MO428490:leanArts accepted by target grammar;
+  - exact pinned source commit contains NativeImports target registration;
+  - exact pinned source contains the import-only MO428490 module;
+  - Lean 4.33.0 and NativeMathlib433 path lock present;
+  - every #check name was found in the pinned native source declarations;
+  - workflow push trigger and assigned-worker controller route match request.
+
+No remaining static CI defect found; no source or workflow repair was needed.
+No CI/GitHub polling, workflow status read, restart, duplicate submission,
+or cancellation was performed. The authenticated local diagnostic reader
+is not exposed in this session. Thus QUEUED/RUNNING/FINISHED, worker-stuck
+condition, native exit and cache receipt remain UNKNOWN.
+Signal remains ! PRECOMPILE ONLY; no serious proof attempt is running.
+Lean line delta is unchanged by this CI inspection.
+
+Remaining WX endpoints: 4
+
+
+35. EXPANDED NATIVE OPERATOR PRECOMPILE — REQUEST #03 (2026-12-25)
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  94beb816c089eefe50a7adcfd254be19688bfa3d
+Newly attached native operators:
+  - Chebyshev C/S initial values, forward/backward recurrence,
+    C_mul_C and C_mul.
+  - LucasLehmer quadratic algebra X, multiplication coordinates,
+    cardinality, ω/ωb reciprocal units, exact powers and order bounds.
+  - FiniteField.Extension Frobenius iterates and extension degree/cardinality.
+  - Legendre Euler criterion, square/nonsquare and character identities.
+  - IntermediateField simple-extension power basis, finrank and minpoly degree.
+
+Exact #check names were matched statically to the pinned source declarations.
+This is not Lean elaboration or a native compile result.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-03
+  Test request file requests/mo428490-native-precompile-e04-20261225-03.json
+  publication acknowledgement f22cf71dcbc5e6d15b85d1bc33af6b12ee967b01
+  source commit 94beb816c089eefe50a7adcfd254be19688bfa3d
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verified. State SUBMITTED; QUEUED/RUNNING/FINISHED,
+native exit and cache receipt UNKNOWN. This remains PRECOMPILE_ONLY (!).
+
+Updated source line count (five Lean files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 82
+  total 889 lines
+Baseline 526 lines; net +363 Lean lines.
+The CI inspection added no Lean proof lines.
+
+Remaining WX endpoints: 4
+
+
+36. FIBONACCI STRONG-DIVISIBILITY / PRIME-FIELD TORSION PRECOMPILE #04
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  a4b4e9bdded7fe611117cd3f4fd8ae02f0aad5b7
+Additional native donors:
+  Nat.fib_gcd
+  Nat.isStrongDvdSequence_fib
+  Nat.isDvdSequence_fib
+  Nat.fib_two_mul
+  Nat.fib_two_mul_add_one
+  Nat.fib_two_mul_add_two
+  Nat.fib_coprime_fib_succ
+  ZMod.rootsOfUnity_eq_top
+
+These are directly relevant because U_n(3)=Nat.fib(2*n), so Fibonacci
+strong divisibility can supply the c=3 cross-factor gcd structure and
+doubling identities can normalize the even Fibonacci indices. The
+prime-field roots-of-unity theorem supplies the full q−1 roots subgroup.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-04.json
+  publication acknowledgement 9ff69e3909b1ad9b62de5df4b23970b830240816
+  request read-back SHA e1efbd681c3acdda79766dfa77b4094319256aab
+  source commit a4b4e9bdded7fe611117cd3f4fd8ae02f0aad5b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt remain UNKNOWN.
+No serious proof attempt is running; classification ! PRECOMPILE ONLY.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 100
+  total 907 lines
+Baseline 526 lines; net +381 Lean lines.
+The latest operator attachment adds 18 lines relative to the preceding
+82-line NativeImports version (+18 to total and +18 to delta).
+
+Remaining WX endpoints: 4
+
+
+37. PELL / c=4 LUCAS-U NATIVE OPERATOR PRECOMPILE #05
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  97b72fbd8e3229da7a4452a9a1c3a2983bbe3ce6
+Native source:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/PellMatiyasevic.lean
+For Pell parameter a=2, the y-coordinate recurrence is:
+  yn(0)=0, yn(1)=1, yn(n+2)=4*yn(n+1)-yn(n),
+matching U_n(4).
+
+Attached operators:
+  Pell.pell, Pell.xn, Pell.yn,
+  Pell.yn_zero, Pell.yn_one, Pell.yn_succ,
+  Pell.yn_add, Pell.yz_sub, Pell.yn_succ_succ,
+  Pell.xy_coprime, Pell.y_dvd_iff, Pell.y_mul_dvd,
+  Pell.dvd_of_ysq_dvd, Pell.yn_modEq_two.
+
+These provide recurrence, addition/subtraction, coprimality, and
+index-divisibility inputs for c=4. y_dvd_iff alone is not the full
+strong-divisibility gcd theorem; that bridge remains a proof obligation.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-05
+  Test request file requests/mo428490-native-precompile-e04-20261225-05.json
+  publication acknowledgement ff90e1f34d7d3387e93391389987ddbcffdbdc81
+  source commit 97b72fbd8e3229da7a4452a9a1c3a2983bbe3ce6
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back and execution state are recorded in the precompile
+document. Classification remains ! PRECOMPILE ONLY.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 118
+  total 925
+Baseline 526 lines; net +399 Lean lines.
+The #05 native operator expansion added 18 lines over the prior
+100-line NativeImports version (+18 total and +18 delta).
+
+Remaining WX endpoints: 4
+
+
+38. PRIME-POWER / VALUATION NATIVE OPERATOR PRECOMPILE #06
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  8a3e2f7d442ec013f40455817a89de209a37063f
+New native donors:
+  Nat.factorization_gcd
+  Nat.factorization_mul
+  Nat.factorization_pow
+  Nat.factorization_prime_le_iff_dvd
+  Nat.prod_factorization_pow_eq_self
+  padicValNat_dvd_iff_le
+  padicValNat.mul
+  padicValNat.prime_pow
+  padicValNat.div_pow
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.minFac_prime
+  Nat.minFac_dvd
+  Nat.minFac_le_of_dvd
+
+Use: prime-by-prime exact exponents for q^e||N, valuation additivity
+across Lucas factors, and least-prime-factor exclusion. These operators
+support but do not solve the q^e allocation or global composite exclusion.
+
+Static source correction:
+  lucas_lehmer_sufficiency and lucas_lehmer_necessity are top-level
+  declarations, not members of namespace LucasLehmer. Native import
+  #checks were corrected before this request's source commit.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-06
+  Test request file requests/mo428490-native-precompile-e04-20261225-06.json
+  publication acknowledgement 98226e6f1f0f2475fda2510ad750072e5b467d29
+  read-back SHA f5e10222ed270ceb35e63f0142797ffbcc89f15e
+  source commit 8a3e2f7d442ec013f40455817a89de209a37063f
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 137
+  total 944
+Baseline 526 lines; net +418 Lean lines.
+The #06 expansion added 19 lines over the prior 118-line NativeImports
+version (+19 total and +19 delta).
+
+Remaining WX endpoints: 4
+
+
+39. COPRIME FACTORIZATION / PELL SUBTRACTION PRECOMPILE #07
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  16e8d0a7135995f78ff398dda806066ae52e92c4
+Additional native donors:
+  Pell.yz_succ_succ
+  Pell.yz_sub
+  Pell.y_mul_dvd
+  Nat.factorization_lcm
+  Nat.factorization_div
+  Nat.factorization_mul_apply_of_coprime
+  Nat.factorization_eq_of_coprime_left
+  Nat.factorization_eq_of_coprime_right
+  Nat.Prime.pow_dvd_iff_le_factorization
+  padicValNat_mul_pow_left
+  padicValNat_mul_pow_right
+
+Use: index subtraction for the c=4 Pell/Lucas sequence; exact
+factorization decomposition for coprime factors; and explicit p-adic
+exponents in the q^e allocation. These are native donors only and do not
+prove the required factor coprimality or exclude composite N.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-07
+  Test request file requests/mo428490-native-precompile-e04-20261225-07.json
+  publication acknowledgement 775ea7e87baf51916ca1f1621df7e5e04030e123
+  request read-back SHA 45c8d8131f7bb565b9f0e545444fd56da4d4ce37
+  source commit 16e8d0a7135995f78ff398dda806066ae52e92c4
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (five files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  NativeImports 148
+  total 955
+Baseline 526 lines; net +429 Lean lines.
+The #07 donor expansion added 11 lines over the prior 137-line
+NativeImports version (+11 total and +11 delta).
+
+Remaining WX endpoints: 4
+
+
+40. PELL c=4 LUCAS IDENTIFICATION / GCD DIVISIBILITY HALF
+Created:
+  MO428490_Prelean_Pell.lean
+Candidate declarations:
+  lucasU4
+  lucasU4_step
+  pell_yn_four_step
+  lucasU4_eq_pell_yn
+  pell_yn_gcd_dvd
+  lucasU4_gcd_dvd
+
+The source identifies the recurrence U₀=0, U₁=1,
+Uₙ₊₂=4Uₙ₊₁−Uₙ with Pell.yn at Pell parameter a=2.
+Using Pell.y_dvd_iff and gcd_dvd_left/right, it proves only:
+  U_gcd(m,n)(4) | gcd(U_m(4),U_n(4)).
+This is the easy divisibility direction. It does NOT prove the reverse
+divisibility and therefore does not yet establish strong divisibility.
+No native compile or axiom audit was performed.
+
+41. NATIVE PRECOMPILE #08 — CORRECTED LUCAS-LEHMER NAMESPACE
+NativeImports/MO428490.lean was corrected so the quadratic algebra
+operators use their actual namespace:
+  LucasLehmer.X.ω
+  LucasLehmer.X.ωb
+  LucasLehmer.X.ω_mul_ωb
+  LucasLehmer.X.ωb_mul_ω
+  LucasLehmer.X.ωUnit
+  LucasLehmer.X.ωUnit_coe
+  LucasLehmer.X.ω_pow_eq_neg_one
+  LucasLehmer.X.ω_pow_eq_one
+Duplicate Pell #checks were removed.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-08
+  Test request file requests/mo428490-native-precompile-e04-20261225-08.json
+  publication acknowledgement d613635c47f6f8ad17c3dff0cbfe3f0ff09041fd
+  request read-back SHA 1380f82dc9521bf41bd111d158e4aed42907a344
+  source commit 7acb30a6ce79f7976bf830641ac7428b3e6f26c0
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 147
+  total 1014
+Baseline 526 lines; net +488 Lean lines.
+The latest net addition is +59 lines relative to the preceding
+955-line snapshot (60-line Pell source minus one duplicate check line).
+The donor module itself is now 147 lines, down from 148 due to duplicate
+check removal.
+
+Remaining WX endpoints: 4
+
+
+42. EUCLIDEAN GCD / COPRIME CANCELLATION NATIVE DONORS — PRECOMPILE #09
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  38ff4ca162b2d16f3488ed3301f16baea9606758
+Attached:
+  Nat.gcd.induction
+  Nat.gcd_rec
+  Nat.gcd_dvd_left
+  Nat.gcd_dvd_right
+  Nat.dvd_gcd
+  Nat.Coprime.coprime_dvd_left
+  Nat.Coprime.coprime_dvd_right
+  Nat.Coprime.dvd_of_dvd_mul_left
+  Nat.Coprime.dvd_of_dvd_mul_right
+  Nat.gcd_sub_self_left
+  Nat.gcd_self_sub_left
+  Pell.xn_add
+
+Mathematical use: complete the missing reverse divisibility in the
+c=4 Pell/Lucas gcd identity. Euclidean gcd induction reduces n,m to
+n%m,m. Pell x/y addition, y_mul_dvd, and xy_coprime are the inputs for
+the modular recurrence and coprime cancellation. This is a credible
+route but not yet a completed derivation or theorem.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-09
+  Test request file requests/mo428490-native-precompile-e04-20261225-09.json
+  publication acknowledgement 360bb925c01165c6fb713e4aee643d8b20f52e2d
+  request read-back SHA 35a26f48c137a252be5eaa0488cdd0339b5f64d5
+  source commit 38ff4ca162b2d16f3488ed3301f16baea9606758
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 60
+  NativeImports 164
+  total 1031
+Baseline 526 lines; net +505 Lean lines.
+The #09 donor expansion added 17 lines over the prior 147-line
+NativeImports version (+17 total and +17 delta).
+
+Remaining WX endpoints: 4
+
+
+43. PELL EUCLIDEAN QUOTIENT/REMAINDER PROOF PRE-LEAN
+Updated:
+  MO428490_Prelean_Pell.lean
+New candidate declarations:
+  pell_yn_dvd_multiple
+  pell_yn_coprime_xn_multiple
+  pell_yn_euclidean_decomposition
+
+Exact recurrence decomposition:
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m).
+
+Accompanying facts:
+  Y_m | Y_(m*(n/m))
+  Coprime(Y_m, X_(m*(n/m))).
+
+These are the key ingredients for the Euclidean step
+  gcd(Y_m,Y_n)=gcd(Y_m,Y_(n%m)).
+The final gcd reduction and Nat.gcd.induction theorem are not yet
+written. This is a more direct route to full c=4 strong divisibility
+than relying only on the one-way gcd divisibility lemma. No compile
+or axiom audit was performed.
+
+The donor-only native precompile #09 remains pinned to source commit
+38ff4ca162b2d16f3488ed3301f16baea9606758 and is unaffected by this
+proof-source-only extension.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 81
+  NativeImports 164
+  total 1052
+Baseline 526 lines; net +526 Lean lines.
+The latest proof-source extension adds 21 lines over the preceding
+1031-line snapshot (+21 delta).
+
+Remaining WX endpoints: 4
+
+
+44. PELL c=4 FULL STRONG-DIVISIBILITY CLOSURE CANDIDATE
+Updated:
+  MO428490_Prelean_Pell.lean
+Candidate declarations:
+  gcd_add_of_dvd_right
+  gcd_mul_left_cancel_of_coprime
+  pell_yn_gcd_euclidean
+  pell_yn_strong_divisibility
+  lucasU4_strong_divisibility
+
+The Euclidean reduction uses:
+  Y_n = X_(m*(n/m))*Y_(n%m) + Y_(m*(n/m))*X_(n%m),
+  Y_m | Y_(m*(n/m)),
+  Coprime(Y_m, X_(m*(n/m))).
+The two generic gcd transport lemmas cancel the additive multiple
+and coprime multiplicative factor. Nat.gcd.induction then proves:
+  gcd(Y_m,Y_n)=Y_gcd(m,n).
+The recurrence identification transfers this to U_n(4).
+
+This is now a complete source-level proof candidate for the c=4
+strong-divisibility endpoint. It is not Lean-verified and is not BX:
+native compilation, exact theorem elaboration, and axiom inspection
+remain outstanding.
+
+45. NATIVE GCD-TRANSPORT DONOR PRECOMPILE #10
+Expanded NativeImports/MO428490.lean with:
+  Nat.dvd_antisymm
+  Nat.dvd_add_iff_left
+  Nat.Coprime.dvd_mul_right
+  Nat.dvd_mul_of_dvd_left
+  Nat.dvd_mul_of_dvd_right
+  Nat.gcd_greatest
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-10
+  Test request file requests/mo428490-native-precompile-e04-20261225-10.json
+  publication acknowledgement 1441e22762b0efdf2bcf9a87336f85f5d4933470
+  request read-back SHA 0e907ffa9dcbd70622be04b38fb3a49e4c1467b4
+  source commit 92db21d761eec997cc29e833d82493673ca05e5e
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (six files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  NativeImports 172
+  total 1136
+Baseline 526 lines; net +610 Lean lines.
+Since the preceding 1052-line snapshot, +84 Lean lines:
+  +76 Pell proof-source lines
+  +8 native donor #check lines.
+
+Remaining WX endpoints: 4
+
+
+46. c=3 EVEN-FIBONACCI STRONG-DIVISIBILITY PRE-LEAN
+Created:
+  MO428490_Prelean_Fibonacci.lean
+Candidate declarations:
+  lucasU3
+  fib_four_step
+  lucasU3_eq_fib_even
+  gcd_even_indices
+  fib_even_strong_divisibility
+  lucasU3_strong_divisibility
+
+Core identity:
+  U_n(3)=F_(2n)
+via F_(n+4)=3F_(n+2)-F_n.
+Then Nat.fib_gcd and Nat.gcd_mul_left give:
+  gcd(F_(2m),F_(2n))=F_(2*gcd(m,n)),
+hence:
+  gcd(U_m(3),U_n(3))=U_gcd(m,n)(3).
+
+This is a full source-level strong-divisibility candidate for c=3,
+but it remains uncompiled and unaudited; not BX.
+
+47. NATIVE GCD-SCALING PRECOMPILE #11
+NativeImports/MO428490.lean now also checks:
+  Nat.gcd_mul_left
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-11
+  Test request file requests/mo428490-native-precompile-e04-20261225-11.json
+  publication acknowledgement 0cc4e90dd41e3a3ac0f888f926acc35372dcb318
+  request read-back SHA de2c20b9d56e755ea17a37b843a0e509459f459b
+  source commit ec41de67d044ba4ad2bc28413e00a5a00000f3bc
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 173
+  total 1201
+Baseline 526 lines; net +675 Lean lines.
+Since the preceding 1136-line snapshot, +65 lines:
+  +64 Fibonacci proof-source lines
+  +1 native gcd-scaling #check line.
+
+Remaining WX endpoints: 4
+
+
+48. EXACT FROBENIUS / QUADRATIC-CHARACTER NATIVE DONORS — PRECOMPILE #12
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Source commit:
+  5ce9738e8e7374903cf72c134e279c0a6df039c5
+New declarations attached:
+  FiniteField.orderOf_frobeniusAlgHom
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+  FiniteField.roots_X_pow_card_sub_X
+  ZMod.frobenius_zmod
+  ZMod.orderOf_units_dvd_card_sub_one
+  ZMod.orderOf_dvd_card_sub_one
+  IntermediateField.adjoin.finrank
+  Polynomial.Irreducible.natDegree_dvd_finrank
+
+These are the native donors for the exact q−1/q+1 branch. The split
+case uses LegendreSym.eq_one_iff and prime-field order divisibility.
+The nonsplit case uses eq_neg_one_iff, irreducibility, degree-two
+simple extension, and order-two Frobenius. The bridge connecting the
+quadratic formula, extension restriction, and selected trace root
+remains proof work. Native #checks do not close E22.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-12
+  Test request file requests/mo428490-native-precompile-e04-20261225-12.json
+  publication acknowledgement 078830dfb2a36acd9dd37674c5c993101d2ed012
+  request read-back SHA 12954d4ed267e1cbf21b3e4204c3660419aaa152
+  source commit 5ce9738e8e7374903cf72c134e279c0a6df039c5
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 181
+  total 1209
+Baseline 526 lines; net +683 Lean lines.
+Since the preceding 1201-line snapshot, +8 lines, all native #check
+attachments; proof-source delta this batch is 0.
+
+Remaining WX endpoints: 4
+
+
+49. QUADRATIC DISCRIMINANT / POLYNOMIAL ROOT NATIVE DONORS — PRECOMPILE #14
+Expanded NativeImports/MO428490.lean with:
+  FiniteField.unit_isSquare_iff
+  FiniteField.isSquare_iff
+  Polynomial.separable_iff_derivative_ne_zero
+  Polynomial.Irreducible.separable
+  Polynomial.mem_roots
+  Polynomial.mem_roots'
+  Polynomial.card_roots_le_one_of_irreducible
+  Polynomial.roots_eq_zero_of_irreducible_of_natDegree_ne_one
+
+Explicit imports added:
+  Mathlib.FieldTheory.Separable
+  Mathlib.Algebra.Polynomial.Roots
+
+Use: discriminate the split/nonsplit quadratic trace polynomial using
+D=c²−4; connect Legendre character to square/nonsquare status; use
+irreducibility and root bounds to identify degree two. The quadratic
+formula and Frobenius action bridge remain open.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-14
+  Test request file requests/mo428490-native-precompile-e04-20261225-14.json
+  publication acknowledgement b73509c6a2e2b7ae40a98bf4ba2746fa7d441325
+  request read-back SHA 879d8f5f022f37c704d9a47a3b32c594ed4ae4d9
+  source commit c93b05307b0aee184f31dfc5e73eee13b4dfa880
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (seven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  NativeImports 193
+  total 1221
+Baseline 526 lines; net +695 Lean lines.
+Since the preceding 1209-line snapshot, +12 lines: eight #checks and
+four explicit imports; proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+50. EXACT LEGENDRE/DISCRIMINANT BRANCH PRE-LEAN
+Created:
+  MO428490_Prelean_Legendre.lean
+Candidate declarations:
+  discriminant_legendre_eq_one_iff_isSquare
+  discriminant_legendre_eq_neg_one_iff_not_isSquare
+  discriminant_legendre_cases
+
+For q prime, a∈ℤ and D=(a:ZMod q)^2−4:
+  legendreSym q (a²−4)=1 ↔ IsSquare D (D≠0);
+  legendreSym q (a²−4)=−1 ↔ ¬IsSquare D;
+  D≠0 implies the exact +1/−1 dichotomy.
+
+This wraps native legendreSym.eq_one_iff, eq_neg_one_iff and
+eq_one_or_neg_one. Those operators were already attached to the
+import-only precompile module, so no additional precompile request was
+needed. The quadratic formula, polynomial splitting/irreducibility,
+and Frobenius action on the chosen trace root remain open. No WX
+endpoint is discharged by this wrapper.
+
+Source is static, uncompiled and unaudited.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 40
+  NativeImports 193
+  total 1261
+Baseline 526 lines; net +735 Lean lines.
+Since the preceding 1221-line snapshot, +40 Lean lines, all in the
+Legendre proof-source bridge; native donor line delta 0.
+
+Remaining WX endpoints: 4
+
+
+51. QUADRATIC VIETA ROOT-PAIR NATIVE DONORS — PRECOMPILE #15
+Expanded NativeImports/MO428490.lean with:
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+Explicit import:
+  Mathlib.RingTheory.Polynomial.SmallDegreeVieta
+
+Use: certify the split quadratic trace polynomial roots directly from
+the sum/product of (c+s)/2 and (c−s)/2, where s²=c²−4. The aroots
+version connects roots over the base field to roots in the algebraic
+closure. This is the intended split-branch route; Frobenius action on
+the selected traceUnit remains to be formalized.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-15
+  Test request file requests/mo428490-native-precompile-e04-20261225-15.json
+  publication acknowledgement 9dd02374e15e77ec8489d59328e8e5aae3a1f29b
+  request read-back SHA bf231c421dce33dea284e658a45c0bda09aa5437
+  source commit 4cc3c38faab644512c791eb3b78bc1fceccdb4ac
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 40
+  NativeImports 200
+  total 1268
+Baseline 526 lines; net +742 Lean lines.
+Since the preceding 1261-line snapshot, +7 lines; native donor delta +7,
+proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+52. LEGENDRE SQUARE-BRANCH PRE-LEAN CORRECTION
+Updated:
+  MO428490_Prelean_Legendre.lean
+The native signature of legendreSym.eq_one_iff requires an explicit
+nonzero residue hypothesis. The earlier wrapper did not provide that
+argument. It now constructs:
+  hD' : (a^2 - 4 : ZMod q) ≠ 0
+from the stated discriminant nonzero hypothesis, and passes hD' to
+legendreSym.eq_one_iff before simplifying the cast.
+This is a source-level signature correction, not a Lean diagnostic.
+The file remains uncompiled and unaudited.
+
+The quadratic Vieta donor family remains attached in NativeImports:
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+  Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+  Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
+Its precompile request #15 remains pinned to source commit
+4cc3c38faab644512c791eb3b78bc1fceccdb4ac. The Legendre proof-source
+correction does not alter that donor source or require a new precompile.
+
+Current tracked Lean source line count (eight files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  NativeImports 200
+  total 1270
+Baseline 526 lines; net +744 Lean lines.
+Since the preceding 1268-line snapshot, +2 Lean lines in the corrected
+Legendre proof source; native donor delta 0.
+
+Remaining WX endpoints: 4
+
+
+53. QUADRATIC-FORMULA / VIETA PRE-LEAN BRIDGE
+Created:
+  MO428490_Prelean_QuadraticFormula.lean
+Candidate declarations:
+  reciprocal_quadratic_aroots_of_discriminant
+  reciprocal_quadratic_root_product
+
+For fields K⊂L with 2≠0 and s²=c²−4, the candidate applies
+Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero to identify the
+roots of X²−cX+1 in L as:
+  (c+s)/2 and (c−s)/2,
+after mapping c,s into L. The sum is c and the product is 1, so the
+two roots are reciprocal. This is the exact split-branch root-pair
+construction needed to connect the Legendre square case to the
+quadratic trace polynomial.
+
+The candidate uses only the native Vieta theorem already attached by
+precompile #15. No new donor request was necessary. The source remains
+uncompiled and unaudited; this is not an E22 closure or a running
+serious proof attempt.
+
+Current tracked Lean source line count (nine files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  NativeImports 200
+  total 1340
+Baseline 526 lines; net +814 Lean lines.
+Since the preceding 1270-line snapshot, +70 Lean lines, all in the
+quadratic-formula proof-source bridge; native donor delta 0.
+
+Remaining WX endpoints: 4
+
+
+54. SPLIT-DISCRIMINANT FROBENIUS FIXED-ROOT PRE-LEAN
+Created:
+  MO428490_Prelean_FrobeniusSplit.lean
+Candidate declarations:
+  splitRootPlus
+  splitRootMinus
+  splitRoot_sum
+  splitRoot_product
+  tracePolynomial_factor_of_discriminant_square
+  traceUnit_eq_splitRoot_or
+  frobenius_fixes_split_roots
+  frobenius_fixes_traceUnit_of_discriminant_square
+  frobenius_fixes_traceUnit_of_isSquare_discriminant
+
+Mathematical chain:
+  s²=c²−4
+  ⇒ r±=(c±s)/2 are roots of X²−cX+1 with r+r−=1
+  ⇒ traceUnit is r+ or r−
+  ⇒ Frobenius fixes both because they are in the base-field image
+  ⇒ Frobenius fixes the selected traceUnit.
+
+This closes the split-case selected-root identification at source level,
+conditional on the square-discriminant witness. It uses the previously
+attached Vieta/finite-field Frobenius donors. It does not prove the
+nonsplit case, exact q−1/q+1 dichotomy, or the full public endpoint.
+Source remains uncompiled and unaudited; not BX.
+
+Current tracked Lean source line count (ten files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 115
+  NativeImports 200
+  total 1455
+Baseline 526 lines; net +929 Lean lines.
+Since the preceding 1340-line snapshot, +115 Lean lines, all in the
+split-Frobenius proof-source bridge; native donor delta 0.
+No worker request was submitted for this proof-source file, and no
+serious proof attempt is running.
+
+Remaining WX endpoints: 4
+
+
+55. NONSPLIT FROBENIUS ROOT-DESCENT PRE-LEAN
+Created:
+  MO428490_Prelean_FrobeniusNonsplit.lean
+Candidate declarations:
+  frobenius_fixed_mem_range
+  tracePolynomial_root_not_in_range
+  frobenius_sends_traceUnit_to_inv_of_nonsquare
+  traceUnit_order_dvd_card_add_one_of_nonsquare
+
+Core route:
+  Frobenius fixes x ⇒ x^(#K)=x
+  ⇒ x is a root of X^(#K)-X in the algebraic closure.
+Native FiniteField.roots_X_pow_card_sub_X says the polynomial has all
+q base-field elements as roots; Polynomial.splits_iff_card_roots gives
+the splitting certificate; Polynomial.Splits.mem_range_of_isRoot then
+places every algebraic-closure root in the base-field image.
+A base-field root of X²−cX+1 would make c²−4 square via (2x−c)²=c²−4.
+Therefore a nonsquare discriminant excludes Frobenius fixing traceUnit.
+Since Frobenius sends traceUnit to one of the reciprocal roots, it must
+send it to traceUnit⁻¹. This yields ord(t)|(q+1).
+
+The split bridge now also includes:
+  traceUnit_order_dvd_card_sub_one_of_isSquare
+Thus the square/nonsquare cases yield exact q−1 and q+1 order bounds.
+Both are source candidates only, not compiled or audited.
+
+56. ROOT-DESCENT NATIVE DONOR PRECOMPILE #16
+Expanded NativeImports/MO428490.lean with:
+  import Mathlib.Algebra.Polynomial.Splits
+  Polynomial.splits_iff_card_roots
+  Polynomial.Splits.mem_range_of_isRoot
+  Polynomial.Splits.roots_map_of_injective
+  FiniteField.roots_X_pow_card_sub_X
+  FiniteField.X_pow_card_sub_X_natDegree_eq
+  FiniteField.X_pow_card_sub_X_ne_zero
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-16
+  Test request file requests/mo428490-native-precompile-e04-20261225-16.json
+  publication acknowledgement 34de9de07c6e137e9e4aaaef7783358563da39fd
+  request read-back SHA a9b4688006a8400b3964ee67fae3f42b5693c778
+  source commit 397a3446c7a36f7800fab98f8774fe157f9b4770
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (eleven files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 86
+  NativeImports 209
+  total 1569
+Baseline 526 lines; net +1043 Lean lines.
+Since the preceding 1455-line snapshot, +114 lines:
+  +19 split-Frobenius order-bound lines
+  +86 nonsplit-Frobenius proof-source lines
+  +9 native donor import/check lines.
+
+Remaining WX endpoints: 4
+
+
+57. EXACT LEGENDRE-INDEXED q±1 ORDER ENDPOINT PRE-LEAN
+Created:
+  MO428490_Prelean_OrderByCharacter.lean
+Candidate declaration:
+  traceUnit_order_legendre_cases
+
+For q prime, a∈ℤ and D=(a:ZMod q)^2−4≠0, the candidate combines
+the exact Legendre square/nonsquare classification with the split and
+nonsplit Frobenius results:
+  χ(D,q)=+1 ⇒ orderOf(traceUnit)|q−1
+  χ(D,q)=−1 ⇒ orderOf(traceUnit)|q+1.
+This is the requested prime-local order bound indexed by the Legendre
+character. It is a source candidate, not compiled or audited.
+
+58. NONSPLIT ROOT-DESCENT CONTRADICTION CORRECTION
+In MO428490_Prelean_FrobeniusNonsplit.lean, the impossible fixed-root
+branch now explicitly uses False.elim after obtaining the contradiction
+between Frobenius-fixed descent to the base field and the nonsquare
+discriminant. This corrects the goal shape in the source proof. No
+compiler diagnostic is claimed.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 37
+  NativeImports 209
+  total 1607
+Baseline 526 lines; net +1081 Lean lines.
+Since the preceding 1569-line snapshot, +38 lines:
+  +37 exact Legendre-indexed order bridge
+  +1 explicit contradiction-elimination line in nonsplit branch.
+
+Remaining WX endpoints: 4
+
+
+59. LEGENDRE ORDER BRIDGE CARDINALITY AND CHARACTERISTIC GUARD
+Updated:
+  MO428490_Prelean_OrderByCharacter.lean
+The two local bounds use Fintype.card (ZMod q), while the public local
+statement is written with q. The source now explicitly rewrites using
+ZMod.card. It also makes odd characteristic explicit through
+[NeZero (2 : ZMod q)], which is required by the quadratic-formula
+split bridge and is appropriate for the odd prime factors in the task.
+This is source-level normalization; still uncompiled.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 209
+  total 1611
+Baseline 526 lines; net +1085 Lean lines.
+Since the preceding 1607-line snapshot, +4 Lean lines in the exact
+Legendre-indexed order wrapper (cardinality normalization and odd
+characteristic guard).
+
+Remaining WX endpoints: 4
+
+
+60. FIXED-FIELD / QUADRATIC-EXTENSION NATIVE DONORS — PRECOMPILE #17
+Expanded NativeImports/MO428490.lean with:
+  IntermediateField.isSimpleOrder_of_finrank_prime
+  Subalgebra.isSimpleOrder_of_finrank_prime
+  AlgHom.mem_equalizer
+  Algebra.IsAlgebraic.algEquivEquivAlgHom
+  FiniteField.frobeniusAlgEquivOfAlgebraic
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
+Pinned native source signatures inspected:
+  IntermediateField.isSimpleOrder_of_finrank_prime :
+    Nat.Prime (Module.finrank F E) →
+    IsSimpleOrder (IntermediateField F E)
+  Subalgebra.isSimpleOrder_of_finrank_prime :
+    (finrank F A).Prime →
+    IsSimpleOrder (Subalgebra F A)
+  frobeniusAlgEquivOfAlgebraic :
+    algebraic-extension Frobenius automorphism
+  orderOf_frobeniusAlgEquivOfAlgebraic :
+    orderOf(Frobenius) = Module.finrank K L
+  AlgHom.mem_equalizer :
+    elementwise fixed-point/equalizer criterion
+
+Alternative nonsplit proof route: show the quadratic trace extension
+has degree 2; Frobenius has order two by the native order theorem;
+therefore it is the nonidentity automorphism. The degree-two
+intermediate-field simplicity theorem then gives the fixed-field
+dichotomy and forces Frobenius to exchange the two reciprocal roots.
+This may replace or shorten the current polynomial root-descent proof.
+The route is only indexed; no proof endpoint is added or promoted.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-17
+  Test request file requests/mo428490-native-precompile-e04-20261225-17.json
+  publication acknowledgement d59754abc798f9d2b71277bc2ad6e85d808faa13
+  request read-back SHA c26ec099aa9ad93e1ca0b31e2f1ba783a83d3941
+  source commit c8058b78e053f2cdf454c772a1f5512cd4630722
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 217
+  total 1619
+Baseline 526 lines; net +1093 Lean lines.
+Since the preceding 1611-line snapshot, +8 lines, all native #check
+donor attachments; proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+61. FIXED-POINT FIELD / GALOIS ACTION DONORS — PRECOMPILE #18
+Expanded NativeImports/MO428490.lean with explicit import:
+  Mathlib.FieldTheory.Fixed
+and declarations:
+  FixedPoints.subfield
+  FixedPoints.finrank_eq_card
+  FixedPoints.finrank_le_card
+  FixedPoints.toAlgAut_bijective
+  FixedPoints.toAlgAutMulEquiv
+  FixedPoints.toAlgAut_surjective
+  FixedPoints.minpoly_eq_minpoly
+  FixedPoints.minpoly.irreducible
+
+Pinned native theorem type:
+  FixedPoints.finrank_eq_card :
+    [Fintype G] [FaithfulSMul G F] →
+    finrank (FixedPoints.subfield G F) F = Fintype.card G
+
+This is an alternate route to the nonsplit branch. Restrict Frobenius
+to the degree-two trace extension K(t); show the action is faithful
+and nontrivial; use the fixed-point field dimension theorem to identify
+the fixed field with K. Then the nonidentity automorphism swaps the
+two reciprocal roots. This may shorten the polynomial root-descent
+proof, but is only a prepared route and is not yet a derivation.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-18
+  Test request file requests/mo428490-native-precompile-e04-20261225-18.json
+  publication acknowledgement 7beac4ad920a4a69351e3f2a9ed5544b91d9b843
+  request read-back SHA 8fe7d805c90ff98748329f948c836aec592966cb
+  source commit 4605c0491940e3349ce36382539b12903d089a8d
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 228
+  total 1630
+Baseline 526 lines; net +1104 Lean lines.
+Since the preceding 1619-line snapshot, +11 lines:
+  +1 Fixed import
+  +8 FixedPoints #check declarations
+  +2 section spacing.
+Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+62. NATIVE LUCAS PRIMALITY / PRIMITIVE-ORDER DONORS — PRECOMPILE #19
+Expanded NativeImports/MO428490.lean with:
+  lucas_primality
+  reverse_lucas_primality
+  lucas_primality_iff
+  orderOf_eq_of_pow_and_pow_div_prime
+  Nat.card_units_zmod_lt_sub_one
+  ZMod.isCyclic_units_prime
+  IsCyclic.exists_generator
+  orderOf_eq_card_of_forall_mem_zpowers
+  orderOf_dvd_iff_pow_eq_one
+
+Pinned LucasPrimality signatures inspected. The native criterion is:
+  a^(p−1)=1 and
+  ∀ prime q|p−1, a^((p−1)/q)≠1
+  ⇒ p.Prime.
+The reverse theorem constructs such a primitive-root witness for
+prime p. This is not yet equivalent to the MO-428490 Chebyshev test:
+we would still need to prove the trace unit has full order modulo N.
+The exact-order theorem is useful for converting prime-factor
+noncollapse into order equality.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-19
+  Test request file requests/mo428490-native-precompile-e04-20261225-19.json
+  publication acknowledgement d5844ca69068f732db38776635531548a9e4c78a
+  request read-back SHA 25d1283e51d4c51974d6aad9655e8c5c3b7dbfd9
+  source commit 34111534be943c6593c5a275d9816167b298bebe
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+63. LINE-COUNT CORRECTION AFTER #19
+The previous precompile-document draft overcounted the delta as +22.
+Exact refetch of all twelve tracked Lean files gives:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell 157
+  Fibonacci 64
+  Legendre 42
+  QuadraticFormula 70
+  FrobeniusSplit 134
+  FrobeniusNonsplit 87
+  OrderByCharacter 41
+  NativeImports 239
+  total 1641
+Baseline 526 lines; net +1115 Lean lines.
+Correct batch delta from the preceding 1630-line snapshot is +11 lines
+(9 #check declarations plus 2 structural/blank lines), not +22.
+Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+64. PRIME-POWER ALLOCATION / COPRIME LUCAS-FACTOR DONORS — PRECOMPILE #20
+Expanded NativeImports/MO428490.lean with:
+  Nat.eq_iff_prime_padicValNat_eq
+  Nat.prod_primeFactors_pow_factorization
+  Nat.pairwise_coprime_pow_primeFactors_factorization
+  Nat.dvd_iff_prime_pow_dvd_dvd
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+  Nat.Coprime.pow
+  Nat.Coprime.pow_left
+  Nat.Coprime.pow_right
+
+Native signatures inspected in pinned sources:
+- Every nonzero N is the product over prime factors q of q^(N.factorization q).
+- These prime-power components are pairwise coprime.
+- Equality of nonzero naturals is equivalent to equality of all prime p-adic valuations.
+- Coprime.dvd_mul_left/right provide exact prime-power cancellation.
+
+Use in MO-428490: once gcd(U_A,U_B) is shown coprime to N, every
+prime-power q^e dividing N must be allocated wholly to exactly one
+Lucas factor. This yields a coprime split N=N_A*N_B with N_A|U_A and
+N_B|U_B. The allocation/decomposition theorem is not yet written.
+This is precompile infrastructure only; no WX closure is claimed.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-20
+  Test request file requests/mo428490-native-precompile-e04-20261225-20.json
+  publication acknowledgement e18fa878097088bce11c822ebc2bcf1a2c4d8cd5
+  request read-back SHA 8c6736d2d5e15c6b1bb10ae599bf3e000364532a
+  source commit d5a955e21c0c6a669dbe2976e7db7482c7fe02b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Request read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 250
+  total 1652
+Baseline 526 lines; net +1126 Lean lines.
+Since the preceding 1641-line snapshot, +11 lines, all native #check
+donor attachments; proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+65. INDEX-GCD / LUCAS-FACTOR COMMON-DIVISOR PRE-LEAN
+Created:
+  MO428490_Prelean_FactorAllocation.lean
+Candidate declarations:
+  split_indices_gcd_dvd_base_gcd
+  lucasU3_factor_gcd
+  lucasU4_factor_gcd
+  lucasU3_common_factor_index
+  lucasU4_common_factor_index
+
+For A+B=M and A−B=k:
+  gcd(A,B)|gcd(M,k).
+This is an exact consequence of Nat.dvd_add and Nat.dvd_sub.
+For c=3 and c=4, the prepared strong-divisibility identities give:
+  gcd(U_A(c),U_B(c))=U_gcd(A,B)(c).
+Thus the common factor is controlled by an index divisor of gcd(M,k).
+Next obligation: prove the resulting Lucas term is coprime to N in
+each signed-base case. Source remains uncompiled and unaudited.
+
+66. PRIME-POWER ONE-STEP ESCALATION DONOR — PRECOMPILE #21
+Expanded NativeImports/MO428490.lean with:
+  Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+  Nat.Prime.dvd_mul
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+
+Inspected exact native theorem:
+  p^k|m → p^l|n → p^(k+l+1)|m*n
+  → p^(k+1)|m ∨ p^(l+1)|n.
+This gives a direct induction tool for allocating each prime-power
+component of N wholly to one coprime Lucas factor.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-21
+  Test request file requests/mo428490-native-precompile-e04-20261225-21.json
+  publication acknowledgement 12fbba3aaf1b6ab235fe50c5b15fccda8da6b416
+  request read-back SHA c10f0e98968595705140533a691ef9d6ea11caad
+  source commit 2243e5a8e0ab14160b2e38580889257c78d52751
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Read-back verifies all fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious proof attempt running.
+
+Current tracked Lean source line count (thirteen files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  FactorAllocation bridge 61
+  NativeImports 263
+  total 1726
+Baseline 526 lines; net +1200 Lean lines.
+Since the preceding 1652-line snapshot, +74 lines:
+  +61 factor-allocation proof-source lines
+  +13 native donor/import lines.
+
+Remaining WX endpoints: 4
+
+
+67. PRIME-POWER ALLOCATION THEOREM — SOURCE CANDIDATE
+Created:
+  MO428490_Prelean_PrimePowerAllocation.lean
+Candidate declaration:
+  prime_pow_dvd_mul_of_coprime
+
+Statement:
+  Prime p → Coprime x y → p^e ∣ x*y
+  → p^e ∣ x ∨ p^e ∣ y.
+
+Proof strategy: induction on e. The base case is trivial. For the
+successor step, first allocate p^e by induction, then apply the native
+one-step escalation theorem
+Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+with the other exponent zero. If the next p-factor is forced onto the
+opposite side, the already allocated p^e on the first side gives p
+dividing both x and y; coprimality then forces p=1, contradicting
+primality. This is the exact prime-power indivisibility lemma needed
+for coprime Lucas-factor allocation.
+
+Source is static, uncompiled and unaudited. It is not BX.
+
+68. CURRENT SOURCE LINE COUNT — POST ALLOCATION PRE-LEAN
+Exact refetch of fourteen tracked Lean files:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  FactorAllocation bridge 61
+  PrimePowerAllocation bridge 57
+  NativeImports 263
+  total 1783
+Baseline 526 lines; net +1257 Lean lines.
+Since the preceding 1726-line snapshot, +57 lines, all in the
+prime-power allocation proof-source candidate. Native donor delta 0.
+
+Remaining WX endpoints: 4
+
+
+69. PRIME-POWER ALLOCATION PROOF SUPPORT AND NATIVE DONORS — PRECOMPILE #22
+Corrected the index subtraction proof in
+  MO428490_Prelean_FactorAllocation.lean
+to pass the required B_le_A witness explicitly to Nat.dvd_sub.
+
+Expanded NativeImports/MO428490.lean with:
+  Nat.dvd_sub
+  Nat.dvd_pow_self
+  Nat.eq_one_of_dvd_coprimes
+  Nat.Prime.ne_one
+  Nat.mul_dvd_of_dvd_div
+  Nat.Prime.dvd_mul
+
+These are the exact support lemmas used by the source candidate
+prime_pow_dvd_mul_of_coprime: induction on e; use the native
+one-step escalation theorem; if the next p-factor is assigned to
+the opposite factor, derive p|x and p|y, contradict Coprime(x,y)
+and p≠1.
+
+Immutable request #22:
+  mo428490-native-precompile-e04-20261225-22
+  Test request file requests/mo428490-native-precompile-e04-20261225-22.json
+  request read-back SHA 5d651d37af088856a38666eca4fa566db8330cc7
+  request content:
+  {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "92d343f174211240a1c9b3cb98561b0b98b67814",
+    "package": "Irrationality-operator",
+    "target": "+NativeImports.MO428490:leanArts",
+    "worker": "leaner-e-04"
+  }
+
+Request is published and read back. Worker lifecycle, native exit and
+cache receipt remain UNKNOWN. PRECOMPILE_ONLY; no serious proof attempt
+is running.
+
+Current exact tracked Lean source line count (14 files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell 157
+  Fibonacci 64
+  Legendre 42
+  QuadraticFormula 70
+  FrobeniusSplit 134
+  FrobeniusNonsplit 87
+  OrderByCharacter 41
+  FactorAllocation 61
+  PrimePowerAllocation 57
+  NativeImports 271
+  total 1791
+Baseline 526 lines; net +1265 Lean lines.
+Previous verified snapshot: 1783 lines. Current batch delta +8
+Lean lines, comprising 6 prime-power support #checks, the corrected
+index-subtraction proof, and the 57-line prime-power allocation source.
+
+Remaining WX endpoints: 4
+
+
+72. EXCEPTIONAL DIAGONAL BRANCH — NATIVE VALUATION/ORDER DONORS
+The remaining exceptional branch from the four-case reduction is
+a=-2, k=0, A=B=2^(p-1), with the square-factor condition
+  N | U_A(3)^2.
+The native donor module now explicitly attaches:
+  Nat.pow_dvd_iff_le_padicValNat
+  padicValNat.eq_zero_of_not_dvd
+  padicValNat_dvd_iff_le
+  orderOf_pow_dvd
+  orderOf_dvd_iff_pow_eq_one
+  orderOf_eq_card_of_forall_mem_zpowers
+These are project-native interfaces for converting square divisibility
+to exact prime-adic valuation bounds and transporting multiplicative
+orders under powers. Existing factorization and p-adic donors remain
+available in the same import-only module.
+
+Immutable precompile request #23:
+  requests/mo428490-native-precompile-e04-20261225-23.json
+  source commit b5f8f7c55af96b5b83f066ca97d25d4828ccdd1a
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit 38e153660a6f8a7f32a5ba9d0985f40c6e96ede2
+  request read-back SHA 9fb9bb1402a1542c78b1157d3b018bd087685563
+Publication and read-back confirmed. No matching worker lifecycle or native
+diagnostics have been observed; execution/cache result UNKNOWN. This remains
+PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Current exact source count across fourteen tracked Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 281.
+  total 1801 Lean lines.
+Baseline 526; net +1275 Lean lines.
+Previous recorded total 1791; this batch +10 Lean lines,
+all in NativeImports/MO428490.lean.
+
+Remaining WX endpoints: 4
+
+
+
+73. MERSENNE SHORTENED-HARNESS DONOR PRECOMPILE #24
+Existing native project module inspected:
+  attack-on-primes/MersenneShortenedHarness.lean
+Source commit:
+  df4481712434cfe127dd1a955f3c13fce9ceceb5
+Relevant declarations:
+  MersenneShortenedHarness.local_order_restriction
+  MersenneShortenedHarness.signed_divisor_exclusion
+  MersenneShortenedHarness.shortened_sound
+
+The donor gives a prime-local order restriction to q-1 or q+1 and a
+complementary-divisor exclusion architecture for the dyadic trace map
+x -> x^2-2. It is structurally relevant to WX1, but is not a direct
+proof of the c=3 Lucas recurrence and must not be substituted without
+a proved recurrence/order adapter.
+
+Immutable request #24:
+  randogelist/test/main/requests/mo428490-native-donor-mersenne-e04-20261225-24.json
+  publication commit 79c9565af22cc81048dfb991cb32efbd0b8e81d5
+  request read-back SHA 6b86d301080789f24c64d281260d386a178adefa
+  package AttackOnPrimes
+  target +MersenneShortenedHarness:leanArts
+  worker leaner-e-04
+
+Publication/read-back confirms SUBMITTED only. No QUEUED/RUNNING/
+FINISHED observation, native exit or cache receipt is available.
+Signal ! PRECOMPILE ONLY; no MO-428490 theorem attempt is running.
+
+
+74. LEAST-PRIME-FACTOR ORDER-FORCING DONORS — PRECOMPILE #25
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Native declarations newly attached:
+  Nat.eq_prime_pow_of_dvd_least_prime_pow
+  Nat.minFac_sq_le_self
+  Nat.minFac_dvd
+  Nat.minFac_prime
+  orderOf_le_card_univ
+  Fintype.card_units_lt
+  Units.coeHom
+  Units.ext
+  ZMod.neg_one_ne_one
+
+The key donor is Nat.eq_prime_pow_of_dvd_least_prime_pow. In the
+Mathlib Lucas-Lehmer proof, it upgrades an order-divisibility result
+plus noncollapse for every prime divisor of the order into exact
+prime-power order. The surrounding minimum-factor square bound then
+forces a contradiction for a composite Mersenne candidate. This is a
+strong WX1 architecture donor, but the current MO test still needs an
+adapter identifying its trace unit/order with the Lucas-Lehmer unit.
+It does not close WX1 or any other WX endpoint by itself.
+
+Immutable request #25:
+  requests/mo428490-native-precompile-e04-20261225-25.json
+  publication commit 05fcd090ad93a1ed3f3cfa8d7758441d22d35c8c
+  request read-back SHA f1b1263eb306a6d7aaa27087c043feb7225f85e5
+  source commit 4774e273cbd0a3c81a2a9a19b594c2e42fa20f3b
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Current recorded source count across the fourteen MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 293.
+  total 1813 Lean lines.
+Baseline 526; net +1287 Lean lines.
+Previous recorded total 1801; this batch +12 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+
+75. PRIME-DIVISOR / MINIMUM-FACTOR COMPOSITE INTERFACES — PRECOMPILE #26
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Added explicit native import:
+  Mathlib.Data.Nat.Prime.Basic
+New native declarations attached:
+  Nat.exists_dvd_of_not_prime2
+  Nat.not_prime_iff_exists_dvd_lt
+  Nat.coprime_of_lt_minFac
+  Nat.gcd_eq_one_of_lt_minFac
+  Nat.Prime.not_coprime_iff_dvd
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.Prime.mul_eq_prime_sq_iff
+  Nat.Prime.dvd_mul_of_dvd_ne
+
+These operators expose the exact composite-witness interface:
+a composite n≥2 has a nontrivial divisor d with 2≤d<n;
+a factor below minFac(n) is coprime to n; and a prime common
+divisor is equivalent to failure of coprimality. The prime-square
+factorization lemma is a possible support tool for the exceptional
+diagonal/square branch, but no direct WX proof is inferred from it.
+
+The import is placed in the file header (not after declarations).
+Static source signatures were inspected in the pinned NativeMathlib
+source. No Lean elaboration, native build or axiom audit is claimed.
+
+Immutable request #26:
+  requests/mo428490-native-precompile-e04-20261225-26.json
+  publication commit b372d48cc86b5b45b69d374919c47178e1c53cb6
+  request read-back SHA d8be4690f76bbd7350be5d6cf18b2033f4c90814
+  source commit 5672a8712b147e2a8ed065fac62fe08bdb252983
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across the fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 305.
+  total 1825 Lean lines.
+Baseline 526; net +1299 Lean lines.
+Previous exact total 1813; this batch +12 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+
+76. LUCAS-LEHMER QUADRATIC-UNIT TRANSFER DONORS — PRECOMPILE #27
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+New native declarations attached:
+  LucasLehmer.X.closed_form
+  LucasLehmer.X.card_units_lt
+  LucasLehmer.mersenne_coe_X
+  LucasLehmer.ω_pow_formula
+  LucasLehmer.ω_pow_eq_neg_one
+  LucasLehmer.ω_pow_eq_one
+  LucasLehmer.two_lt_q
+  LucasLehmer.sZMod_eq_s
+  LucasLehmer.residue_eq_zero_iff_sMod_eq_zero
+  LucasLehmer.lucasLehmerResidue
+  LucasLehmer.order_ω
+  LucasLehmer.order_ineq
+
+These are the actual internal bridge declarations used by Mathlib's
+Lucas-Lehmer proof: closed form in its quadratic algebra, identification
+of the least prime factor quotient, conversion of the recurrence
+residue to divisibility, and exact order/cardinality bounds.
+
+The target-specific opportunity is now precise: construct an isomorphism
+or recurrence-compatible map from the MO-428490 trace unit to the
+LucasLehmer.X quadratic unit, then transport the order and minimum-factor
+argument. The two units have different defining quadratic relations
+and recurrences, so no direct identification is assumed. This remains
+a donor inventory, not a proof adapter or WX closure.
+
+Immutable request #27:
+  requests/mo428490-native-precompile-e04-20261225-27.json
+  publication commit c9dfe2edb110985f022b4f8d3bd40dfbfd01af4f
+  request read-back SHA aed5b2b54c9f03998aec8615262ba5b21d1be752
+  source commit 42ce6f4fb6caab81d626ddba749c61b341da3618
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across the fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 320.
+  total 1840 Lean lines.
+Baseline 526; net +1314 Lean lines.
+Previous exact total 1825; this batch +15 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+
+77. FIBONACCI ADDITION / CASSINI / CATALAN DONORS — PRECOMPILE #28
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Added explicit import:
+  Mathlib.Data.Int.Fib.Lemmas
+New native declarations attached:
+  Nat.fib_add
+  Nat.fib_two_mul
+  Nat.fib_two_mul_add_one
+  Nat.fib_two_mul_add_two
+  Nat.gcd_fib_add_self
+  Nat.gcd_fib_add_mul_self
+  Nat.fastFibAux_eq
+  Nat.fastFib_eq
+  Int.fib_succ_mul_fib_pred_sub_fib_sq
+  Int.fib_add_sq_sub_fib_mul_fib_add_two_mul
+
+These support the c=3 specialization U_n(3)=F_(2n):
+- Fibonacci addition/doubling gives direct index-splitting identities.
+- gcd transport supports strong-divisibility and cross-factor analysis.
+- Cassini and Catalan identities provide exact determinant/product
+  relations for neighboring and spaced Fibonacci terms.
+- fastFib equalities provide a binary-recursive representation if
+  finite index normalization is later needed.
+
+This strengthens the Fibonacci/Lucas arithmetic surface for WX1/WX2.
+It does not itself prove the required MO index-to-factor divisibility
+or any global composite exclusion.
+
+Immutable request #28:
+  requests/mo428490-native-precompile-e04-20261225-28.json
+  publication commit e7d013e2abf485c944ec714e3b2f05093c60cc0b
+  request read-back SHA e01ac78b11f4ab427c4556824f93feaf9010f609
+  source commit 5b787071acd4ff9c7097c9f3b0ba72decd38296c
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 336.
+  total 1856 Lean lines.
+Baseline 526; net +1330 Lean lines.
+Previous exact total 1840; this batch +16 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
+
+
+
+78. PELL ADDITION / DIVISIBILITY / PRIME-POWER DONORS — PRECOMPILE #29
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+New native declarations attached:
+  Pell.pellZd_add
+  Pell.xn_add
+  Pell.yn_add
+  Pell.pellZd_sub
+  Pell.xz_sub
+  Pell.yz_sub
+  Pell.xy_coprime
+  Pell.y_mul_dvd
+  Pell.y_dvd_iff
+  Pell.xy_modEq_yn
+  Pell.ysq_dvd_yy
+  Pell.dvd_of_ysq_dvd
+  Pell.yn_modEq_a_sub_one
+  Pell.yn_modEq_two
+  Pell.xn_modEq_x2n_add
+  Pell.xn_modEq_x2n_sub
+  Pell.xn_modEq_x4n_add
+  Pell.xn_modEq_x4n_sub
+
+These expose the exact native c=4/Pell recurrence algebra:
+addition and subtraction in the quadratic integer ring, coprimality
+of Pell coordinates, strong divisibility of the y-sequence, square
+divisibility descent, and congruences at indices 2n and 4n.
+
+This is directly relevant to WX3/WX4 and the c=4 factor-allocation
+route. In particular, Pell.y_dvd_iff and Pell.dvd_of_ysq_dvd provide
+a strong divisibility/descent interface that may shorten the custom
+c=4 proof. The adapter from the MO sequence U_n(4) to Pell.yn and
+the global prime-exclusion argument remain mathematical obligations.
+
+Immutable request #29:
+  requests/mo428490-native-precompile-e04-20261225-29.json
+  publication commit 0f71c78ca765c75cf460a1974b8e5cf2a0651f25
+  request read-back SHA 28b268c6e2059148266b10f4595b050fd1e60067
+  source commit 3c5031ef294f396ed18fdcffb792653d75645f93
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 357.
+  total 1877 Lean lines.
+Baseline 526; net +1351 Lean lines.
+Previous exact total 1856; this batch +21 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
