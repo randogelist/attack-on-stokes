@@ -6005,3 +6005,101 @@ Next:
 
 Active primitive WX remains one: the rough-number CRT Gram
 discrepancy operator norm at the corrected D177 threshold.
+
+
+## 188. D277 — Rough CRT discrepancy operator receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RoughGramOperator.lean
+Source blob:
+  fd4b437d8ef500dc2dee0f157ed83d74eebf937a
+Static source length: 57 lines.
+
+Defines the action of the rough-number Gram discrepancy
+E^S = K^S − N K on a finite coefficient vector and an explicit
+operator-energy certificate:
+  Σ_b |(E^S v)_b|² ≤ C² Σ_b |v_b|².
+This is the exact operator receiver needed for D271-D272.
+The constant C and its estimate are explicit analytic input;
+no discrepancy bound is proved.
+
+## 189. D278 — Sparse selector normalization and D177 threshold
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/SparseSelectorThreshold.lean
+Source blob:
+  f440410ed722e6b6ed3fb35cfa66a38a9bf08e4c
+Static source length: 47 lines.
+
+Defines the selector ℓ² energy, proves unit-modulus selectors
+have energy equal to the number of prime indices, and packages
+the corrected strict threshold
+  adjointNorm < (1−H)√N
+with N≥0 and H<1 explicit.
+
+This is a numerical receiver, not the adjoint estimate itself.
+
+## 190. D279 — Extend the direct prelean prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Source blob:
+  f3f3e4e2472f7029c5b089bc4702c610a63ad5b5
+Static source length: 31 lines.
+
+Added imports:
+  Spine.PAP687.RoughGramOperator
+  Spine.PAP687.SparseSelectorThreshold
+
+The prefix now includes the direct Ramanujan incidence, sparse
+adjoint/Gram, full local Gram, restricted Gram split, discrepancy
+operator receiver, sparse threshold, and final budget receivers.
+It remains an isolated prefix, not main.lean.
+
+## 191. CORRECTION — Distinguish discrepancy definition from its estimate
+
+D271 defines E^S := K^S − N K, so the decomposition
+K^S = N K + E^S is tautological for any chosen K. It does not
+identify K with the D184 full-residue tensor Gram. The genuine
+arithmetic task is twofold:
+1. instantiate K by the explicit D184 local qI−J tensor kernel
+   with the correct normalization;
+2. prove the resulting E^S has operator norm below the D177
+   threshold, uniformly over centers and sparse selectors.
+
+D277 now gives the receiver for item 2, but item 1 remains an
+exact normalization/identification adapter. Do not describe D271
+alone as a proved comparison with the D184 main term.
+
+This correction preserves the target and evidence status while
+making the missing bridge explicit.
+
+## 192. Updated prelean prefix inventory
+
+New modules:
+- RoughGramOperator.lean: 57 lines.
+- SparseSelectorThreshold.lean: 47 lines.
+Prefix extension: +2 lines.
+
+Batch candidate Lean delta: +106 lines.
+Cumulative candidate Lean delta: +3,645 lines across 70
+isolated modules (including the prefix).
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The import prefix has only been
+read back; import compatibility is not verified.
+
+Next:
+1. Define the D184 tensor main kernel with exact local moduli,
+   weights, and normalization.
+2. Prove its equality with the full-residue Gram used by D271.
+3. Instantiate D277's operator certificate from the rough-set
+   CRT discrepancy estimate.
+4. Apply D278 and the frozen D177 margin.
+5. Submit the direct prefix for authorized native import checking
+   only after its dependency graph is complete.
+
+Active primitive WX remains one: the normalized rough-number CRT
+Gram discrepancy operator estimate, uniformly in adversarial
+centers and sparse selectors, below (1−H)√N.
