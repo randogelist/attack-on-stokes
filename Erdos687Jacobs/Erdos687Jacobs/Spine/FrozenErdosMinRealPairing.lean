@@ -45,8 +45,7 @@ theorem frozenErdosMin_real_totalSelectedDiscrepancy
   simp [PAP687.totalSelectedDiscrepancy,
     frozenErdosMinRealPrimeDeviation,
     PAP687.selectedDiscrepancy,
-    PAP687.centeredIncidenceEntry,
-    Complex.re_sum]
+    PAP687.centeredIncidenceEntry]
 
 /-- The real selected-deviation sum is the real part of the
 constant-selector sparse-adjoint sum. -/
