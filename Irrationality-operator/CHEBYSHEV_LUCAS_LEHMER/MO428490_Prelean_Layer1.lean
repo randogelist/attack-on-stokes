@@ -117,7 +117,7 @@ theorem C_trace_difference (m : ℤ) (n : ℕ) :
       have hS₂ : ((n : ℤ) - 1) + 1 = (n : ℤ) := by ring
       rw [hS₁, hS₂] at hS
       linear_combination (norm := ring_nf)
-        (Polynomial.X : Polynomial ℤ) * ih₁ - ih₂ - hC₁ + hC₂ -
+        (Polynomial.X : Polynomial ℤ) * ih₁ - ih₂ + hC₁ - hC₂ -
           ((Polynomial.X : Polynomial ℤ)^2 - 4) *
             Polynomial.Chebyshev.S ℤ (m - 1) * hS
 
