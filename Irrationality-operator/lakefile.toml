@@ -452,3 +452,8 @@ globs = [
 [[lean_lib]]
 name = "NativeFront"
 roots = ["SCHANUEL.NativeFront"]
+
+# MO-438294: exact Schanuel specialization receiver, isolated work check.
+[[lean_lib]]
+name = "MO438294"
+roots = ["SCHANUEL.MO438294"]
