@@ -207,3 +207,41 @@ Request read-back confirmed all five fields. State is SUBMITTED only.
 QUEUED/RUNNING/FINISHED, native exit and cache receipt are UNKNOWN.
 Request #03 expands the donor precompile only; it imports no proof
 candidate and does not change any WX status.
+
+
+## Fibonacci / prime-field torsion donor expansion — request #04
+
+Expanded NativeImports/MO428490.lean with:
+  Nat.fib_zero
+  Nat.fib_one
+  Nat.fib_add_two
+  Nat.fib_two_mul
+  Nat.fib_two_mul_add_one
+  Nat.fib_two_mul_add_two
+  Nat.fib_gcd
+  Nat.isStrongDvdSequence_fib
+  Nat.isDvdSequence_fib
+  Nat.fib_coprime_fib_succ
+  ZMod.rootsOfUnity_eq_top
+
+Mathematical attachment:
+- c=3 Lucas-U terms are Nat.fib (2*n), so fib_gcd and
+  isStrongDvdSequence_fib are direct donors for WX1/WX2 factor gcd work.
+- Fibonacci doubling identities support exact index/factor transformations.
+- rootsOfUnity_eq_top supplies the full q−1 root-of-unity subgroup in
+  prime fields for the split-order branch.
+
+Static source validation found every new #check declaration in the pinned
+native source files. This is not a Lean compile result.
+
+New immutable request:
+  mo428490-native-precompile-e04-20261225-04
+  source commit a4b4e9bdded7fe611117cd3f4fd8ae02f0aad5b7
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  scheduler publication acknowledgement 9ff69e3909b1ad9b62de5df4b23970b830240816
+
+Read-back verification of request fields is pending this document update.
+State is SUBMITTED after publication only; worker lifecycle and cache receipt
+remain UNKNOWN. This remains PRECOMPILE_ONLY.
