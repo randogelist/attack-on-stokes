@@ -47,10 +47,10 @@ structure D90InitialSurvivorData where
   bound : ℕ → ℕ
   cutoff : ℕ → ℕ
   cutoff_le : ∀ x, 2 ≤ x → cutoff x ≤ x
-  survivors : ∀ x, 2 ≤ x → (a : ℕ → ℕ), Finset ℕ
-  survivors_in_range : ∀ x (hx : 2 ≤ x) (a n),
+  survivors : ∀ (x : ℕ), 2 ≤ x → (a : ℕ → ℕ) → Finset ℕ
+  survivors_in_range : ∀ (x : ℕ) (hx : 2 ≤ x) (a : ℕ → ℕ) (n : ℕ),
     n ∈ survivors x hx a → 1 ≤ n ∧ n ≤ bound x
-  avoid_small : ∀ x (hx : 2 ≤ x) (a n),
+  avoid_small : ∀ (x : ℕ) (hx : 2 ≤ x) (a : ℕ → ℕ) (n : ℕ),
     n ∈ survivors x hx a →
       ∀ p ∈ Nat.primesLE (cutoff x), n % p ≠ a p % p
   growthExponent : ℝ
