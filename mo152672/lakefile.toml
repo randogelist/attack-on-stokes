@@ -23,3 +23,7 @@ roots = ["Mo152672.Spine.S09a_DirectFoldConvolution"]
 [[lean_lib]]
 name = "Mo152672RawMollifier"
 roots = ["Mo152672.Spine.S07c_RawMollifierConvergence"]
+
+[[lean_lib]]
+name = "Mo152672ReflectedKernel"
+roots = ["Mo152672.Spine.S09b_ReflectedKernel"]
