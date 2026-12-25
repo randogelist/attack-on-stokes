@@ -53,9 +53,11 @@ theorem pack_surjective (K : Type*) [Field K] : Function.Surjective (pack K) := 
 
 @[simp] theorem pack_X1 (K : Type*) [Field K] :
     pack K (MvPolynomial.X (1 : Fin 2)) = Polynomial.C Polynomial.X := by
-  change pack K (MvPolynomial.X (Fin.succ (0 : Fin 1))) = _
-  simp [pack, MvPolynomial.finSuccEquiv_X_succ, Polynomial.coe_mapAlgHom,
-    MvPolynomial.uniqueAlgEquiv_apply]
+  change ((MvPolynomial.finSuccEquiv K 1)
+    (MvPolynomial.X (Fin.succ (0 : Fin 1)))).map
+      (MvPolynomial.uniqueAlgEquiv K (Fin 1)).toRingHom = _
+  rw [MvPolynomial.finSuccEquiv_X_succ, Polynomial.map_C]
+  simp [MvPolynomial.uniqueAlgEquiv_apply]
 
 /-- Equality of the actual two polynomial evaluation maps. -/
 theorem nested_eval_comp_pack {K L : Type*} [Field K] [Field L]
@@ -84,9 +86,13 @@ theorem nested_injective_iff_independent {K L : Type*} [Field K] [Field L]
     obtain ⟨q,rfl⟩ := pack_surjective K Q
     have he : (MvPolynomial.aeval (R := K) ![y,x]) p =
         (MvPolynomial.aeval (R := K) ![y,x]) q := by
-      change ((MvPolynomial.aeval (R := K) ![y,x]).toRingHom) p = _
-      rw [← hc]
-      exact hpq
+      calc
+        (MvPolynomial.aeval (R := K) ![y,x]) p =
+            (Polynomial.eval₂RingHom (Polynomial.aeval (R := K) x).toRingHom y)
+              (pack K p) := (RingHom.congr_fun hc p).symm
+        _ = (Polynomial.eval₂RingHom (Polynomial.aeval (R := K) x).toRingHom y)
+              (pack K q) := hpq
+        _ = (MvPolynomial.aeval (R := K) ![y,x]) q := RingHom.congr_fun hc q
     exact congrArg (pack K) (h he)
 
 theorem swap_independent {K L : Type*} [Field K] [Field L] [Algebra K L]
