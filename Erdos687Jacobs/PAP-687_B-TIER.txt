@@ -7554,3 +7554,99 @@ difference offsets and their large-prime divisors.
 D325-D327 thus give a deterministic graph representation and
 identify the exact averaging transfer needed to exploit D125.
 The uniform HM estimate remains open.
+
+
+
+## 252. CORRECTION — D325 merge-edge count uses distinct-value blocks
+
+D325's statement that the canonical star forest has exactly
+c=m−r merge edges is not literally correct when the tuple has
+repeated integer coordinates. Here r is the number of final
+residue classes modulo p, whereas the star forest vertices are
+the distinct integer-value blocks.
+
+Use separate notation:
+  s = number of distinct integer values in the tuple;
+  r = number of residue classes modulo p;
+  M_C = total coordinate multiplicity in residue component C;
+  s_C = number of distinct integer values in C.
+
+The canonical star forest has exactly
+  e = Σ_C(s_C−1)=s−r
+edges. Since s≤m, e≤m−r=c.
+
+For each component, M_C≤c+1: indeed
+  M_C−1 ≤ Σ_C'(M_C'−1)=m−r=c,
+because there are r components and their total multiplicity is m.
+Thus m−M_C≥r−1.
+
+D323 bounds each merge increment by
+  |Δ_e|≤(1+1/p)^2 p^{−(m−M_C)}.
+Summing the e≤c edges gives the valid corrected bound
+  |K_{p,m}(π_p)−K_{p,m}(π_Z)|
+    ≤ (1+1/p)^2 (s−r) p^{−(r−1)}
+    ≤ (1+1/p)^2 c p^{−(r−1)}.
+
+So the numerical inequality in D325 remains valid, but its
+edge-count explanation must use s−r, not assert exactly c edges.
+This correction matters for repeated-coordinate tuples, which
+are present in the ordered moment expansion.
+
+
+## 253. D328 — Edge-labelled difference divisor sum
+
+With the corrected notation, every canonical star edge is
+labelled by a pair of distinct integer values (v,w) in one
+residue component. Its prime p satisfies p|(w−v).
+
+For a fixed tuple, define its distinct-value difference multiset
+  D(t)={w−v : v<w are distinct values among t_1,…,t_m}.
+Then |D(t)|=binom(s,2)≤binom(m,2), and every exceptional p
+belongs to
+  ⋃_{d∈D(t)} {p∈(P,2P] : p|d}.
+
+The merge correction is bounded by the sum of the D323 edge
+weights over a canonical subset of these divisors. A safe
+overcount is to sum over all d∈D(t), retaining the bound
+  Σ_{d∈D(t)} 1_{p|d} w_{p,m}(t,d),
+where w is the exact merge increment associated with the
+current component multiplicities.
+
+This is an exact support inclusion and a finite majorant only
+after the weights are replaced by their nonnegative upper
+bounds. It does not control the aggregate tuple sum. The
+weights depend on the component multiplicities and on p, so
+the D125 product estimate cannot yet be applied as a scalar
+unweighted divisor product.
+
+
+## 254. D329 — Group first by the integer-difference graph
+
+For each ordered tuple t, let Γ(t) be the labelled graph on
+its s distinct integer values, with an edge between every pair
+of distinct values. The edge labels are their nonzero differences.
+
+For a prime p, the residue partition π_p(t) is obtained by
+contracting precisely those graph edges whose labels are
+divisible by p, then taking connected components. Equivalently,
+two values lie in the same residue class iff their difference
+is divisible by p; the contracted graph components are exactly
+the residue classes.
+
+Thus the collision correction can be grouped by the pair
+(Γ(t), p) before summing over tuples. This separates:
+- the integer geometry, encoded by Γ(t);
+- the prime divisor incidence, encoded by p|d_e;
+- the roughness weight, encoded by ∏_i 1_{gcd(t_i,Q)=1};
+- the centered kernel weight, encoded by the component
+  multiplicities.
+
+This is the right finite combinatorial object for a D125-style
+averaging transfer. However, the graph itself varies with the
+tuple and has up to binom(m,2) edges. A successful estimate
+must exploit the roughness weight and sum over graph classes
+without replacing the signed centered kernel by its absolute
+value.
+
+No uniform graph-class count or weighted divisor-product bound
+has yet been proved. Active HM/PAP-687 WX is unchanged.
