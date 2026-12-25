@@ -19,6 +19,21 @@ def RawCofinal (x t : ℝ) : Prop :=
 def rawCantorApproximation (t : ℝ) : Set ℝ :=
   {x | x ∈ cantorSet ∧ RawCofinal x t}
 
+/-- He–Liao's raw form |qx-p|<q^{-tau}, with t=1+tau. -/
+theorem BD_raw_inequality_iff (x t : ℝ) (p q : ℤ) (hq : 0 < q) :
+    |(q:ℝ)*x-(p:ℝ)| < (q:ℝ)^(1-t) ↔
+      |x-(p:ℝ)/(q:ℝ)| < (q:ℝ)^(-t) := by
+  have hqR : (0:ℝ) < q := by exact_mod_cast hq
+  have he : |(q:ℝ)*x-(p:ℝ)| = (q:ℝ)*|x-(p:ℝ)/(q:ℝ)| := by
+    calc
+      _ = |(q:ℝ)*(x-(p:ℝ)/(q:ℝ))| := by
+        congr 1
+        field_simp [hqR.ne'] <;> ring
+      _ = _ := by rw [abs_mul,abs_of_pos hqR]
+  have hp : (q:ℝ)^(1-t) = (q:ℝ)*(q:ℝ)^(-t) := by
+    rw [sub_eq_add_neg,Real.rpow_add hqR,Real.rpow_one]
+  rw [he,hp,mul_lt_mul_iff_of_pos_left hqR]
+
 def reducePair (p q : ℤ) : ℤ × ℤ :=
   ((p /. q).num,(p /. q).den)
 
@@ -102,6 +117,7 @@ theorem BD_raw_dim_le_reduced (t : ℝ) (ht : 1 ≤ t) :
     _ ≤ dimH (approximationSet t ∪ R) := dimH_mono hs
     _ = _ := by rw [dimH_union,dimH_countable hR,max_eq_left zero_le]
 
+#print axioms BD_raw_inequality_iff
 #print axioms BD_reducePair_value
 #print axioms BD_reducePair_witness
 #print axioms BD_rawCofinal_infinite_reduced
