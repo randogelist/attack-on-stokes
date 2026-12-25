@@ -905,3 +905,62 @@ instance NeZero (2 : ZMod q), as required by the quadratic formula branch.
 Final tracked source count after this source normalization:
   12 Lean files, 1611 lines total
   baseline 526 lines; net +1085 Lean lines.
+
+
+## Fixed-field / quadratic-extension donor expansion — request #17
+
+Added exact native declarations to NativeImports/MO428490.lean:
+  IntermediateField.isSimpleOrder_of_finrank_prime
+  Subalgebra.isSimpleOrder_of_finrank_prime
+  AlgHom.mem_equalizer
+  Algebra.IsAlgebraic.algEquivEquivAlgHom
+  FiniteField.frobeniusAlgEquivOfAlgebraic
+  FiniteField.orderOf_frobeniusAlgEquivOfAlgebraic
+
+Static inspection of the pinned project-native source confirms:
+- IntermediateField.isSimpleOrder_of_finrank_prime : Nat.Prime (finrank F E) →
+  IsSimpleOrder (IntermediateField F E).
+- Subalgebra.isSimpleOrder_of_finrank_prime : (finrank F A).Prime →
+  IsSimpleOrder (Subalgebra F A).
+- frobeniusAlgEquivOfAlgebraic is the algebraic-closure Frobenius
+  automorphism; its order is exactly the extension degree.
+- AlgHom.mem_equalizer gives the elementwise fixed-point criterion.
+
+These operators support an alternate, field-theoretic proof of the
+nonsplit branch: establish the quadratic trace extension has degree 2,
+show Frobenius is the nonidentity automorphism, and use the degree-two
+fixed-field dichotomy to conclude it swaps the two roots. This can
+simplify the existing polynomial-root descent proof. No new proof
+declaration is asserted from these imports.
+
+Immutable request #17:
+  mo428490-native-precompile-e04-20261225-17
+  source commit c8058b78e053f2cdf454c772a1f5512cd4630722
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-17.json
+  publication acknowledgement d59754abc798f9d2b71277bc2ad6e85d808faa13
+  request read-back SHA c26ec099aa9ad93e1ca0b31e2f1ba783a83d3941
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no serious proof attempt is running.
+
+Updated twelve-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 217
+  total 1619
+Baseline 526 lines; net +1093 Lean lines.
+Since the preceding 1611-line snapshot, +8 lines, all native import
+donor checks and section separation; proof-source delta 0.
