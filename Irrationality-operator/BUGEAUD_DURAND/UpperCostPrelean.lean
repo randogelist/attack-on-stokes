@@ -60,7 +60,7 @@ theorem BD_shell_radius_power (t d : ℝ) (ht : 0 < t) (hd : 0 ≤ d) (j : ℕ) 
         (((2:ℝ)^(-t))^j)^d =
           (2:ℝ)^((-t)*(j:ℝ)*d) := by
             rw [Real.rpow_mul (by norm_num : (0:ℝ)≤2),
-              Real.rpow_mul (Real.rpow_nonneg (by norm_num) _),Real.rpow_natCast]
+              Real.rpow_mul (by norm_num : (0:ℝ)≤2),Real.rpow_natCast]
         _ = (2:ℝ)^((-t*d)*(j:ℝ)) := by congr 1; ring
         _ = _ := by rw [Real.rpow_mul (by norm_num : (0:ℝ)≤2),Real.rpow_natCast]
 
