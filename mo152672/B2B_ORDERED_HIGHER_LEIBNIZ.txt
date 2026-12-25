@@ -286,3 +286,19 @@ Immutable request: `mo152672-b2a-b2b-hsum-repair-e07-20261225-r13`.
 Request commit: `914466e2cc472b218b64e057de4aeac4ac076fd7`.
 Target: `+Mo152672:leanArts`, worker `leaner-e-07`.
 State: SUBMITTED; no workflow status read performed after publication.
+
+
+## Static source review after r13 publication
+
+The immutable r13 request is bound to source
+`7ddbadf242785351ef9daf57415b72f028def621`; it cannot include later
+branch edits. A read-only static review found one further likely elaboration
+issue in B2bB: the product-rule proof closed a function equality with a
+pointwise equality. The branch source is corrected by adding `funext x`
+and applying the compiled S04a identity at x.
+
+Correction commit: `1b3a7ac8d002582f23545b628f05b909653818fc`.
+This correction is retained on `mo152672-prelean` for the next authorized
+submission. It is not compiled and is not included in r13.
+
+No assistant-local Lean/Lake/kernel execution was performed.
