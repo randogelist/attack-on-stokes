@@ -27,17 +27,17 @@ theorem quadraticCoveringTransfer (hJ : JacobsthalQuadratic) :
     ∃ C : ℝ, 0 < C ∧
       ∀ x : ℕ, 2 ≤ x →
         ∀ a : ℕ → ℕ,
-          ∃ m : ℕ, (m : ℝ) ≤ C * (π x : ℝ) ^ 2 ∧
+          ∃ m : ℕ, (m : ℝ) ≤ C * (Nat.primeCounting x : ℝ) ^ 2 ∧
             ∃ i : ℕ, i < m ∧
               ∀ p ∈ primesLE x, i % p ≠ a p % p := by
   rcases hJ with ⟨C, hCpos, hC⟩
   refine ⟨C, hCpos, ?_⟩
   intro x hx a
-  have hk : 0 < π x := by
+  have hk : 0 < Nat.primeCounting x := by
     rw [← primesLE_card_eq_primeCounting]
     exact Finset.card_pos.mpr ⟨2, mem_primesLE.mpr ⟨hx, prime_two⟩⟩
-  rcases hC (π x) hk with ⟨m, hm, hmbound⟩
-  have hω : (primorial x).primeFactors.card ≤ π x := by
+  rcases hC (Nat.primeCounting x) hk with ⟨m, hm, hmbound⟩
+  have hω : (primorial x).primeFactors.card ≤ Nat.primeCounting x := by
     rw [primeFactors_primorial, primesLE_card_eq_primeCounting]
   obtain ⟨t, ht⟩ := crtShift x a
   obtain ⟨i, hi, hcop⟩ :=
