@@ -19,11 +19,11 @@ variable {K : Type*} [Field K]
 abbrev Kbar := AlgebraicClosure K
 
 /-- The reciprocal-root polynomial attached to trace c. -/
-def tracePolynomial (c : K) : (Kbar : Type _) [X] :=
+def tracePolynomial (c : K) : Polynomial (Kbar (K := K)) :=
   X^2 - C (algebraMap K (Kbar) c) * X + 1
 
 /-- A root t of X²-cX+1 in the algebraic closure. -/
-noncomputable def traceUnit (c : K) : Kbar :=
+noncomputable def traceUnit (c : K) : Kbar (K := K) :=
   Classical.choose
     (IsAlgClosed.exists_root (tracePolynomial (K := K) c) (by
       simp [tracePolynomial]))
@@ -42,8 +42,9 @@ theorem traceUnit_sq (c : K) :
 
 theorem traceUnit_ne_zero (c : K) : traceUnit c ≠ 0 := by
   intro h
-  rw [h] at traceUnit_sq
-  norm_num at traceUnit_sq
+  have hroot := traceUnit_sq (K := K) c
+  rw [h] at hroot
+  norm_num at hroot
 
 theorem traceUnit_trace (c : K) :
     traceUnit c + (traceUnit c)⁻¹ = algebraMap K (Kbar) c := by
@@ -70,7 +71,7 @@ theorem traceUnit_ne_inv (c : K)
   have ht2 : traceUnit c ^ 2 = 1 := by
     calc
       traceUnit c ^ 2 = traceUnit c * traceUnit c := by ring
-      _ = traceUnit c * (traceUnit c)⁻¹ := by rw [h]
+      _ = traceUnit c * (traceUnit c)⁻¹ := congrArg (fun z => traceUnit c * z) h
       _ = 1 := mul_inv_cancel₀ ht
   have htrace := traceUnit_trace (K := K) c
   have hc : algebraMap K (Kbar) c = 2 * traceUnit c := by
