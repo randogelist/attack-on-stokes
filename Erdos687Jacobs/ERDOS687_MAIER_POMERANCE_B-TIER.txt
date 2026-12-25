@@ -6527,3 +6527,118 @@ PRELEAN ROUND 76: D141 PAP-687 REDUCED TO A MAXIMAL RESIDUE-CLASS DISCREPANCY
     with quantified failure of the generic large sieve.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 77: D142 THREE PRIME-SIEVE / LARGE-SIEVE DONORS FOR PAP-687
+
+  DONOR 1 — DIMENSION-ONE LINEAR SIEVE / FUNDAMENTAL LEMMA
+  Use: lower bound the initial survivor population N=|S_{x,a}|.
+  CRT translation: let R be the CRT solution R≡a(q) mod q for
+  every q≤z. Then m=n-R has q|m exactly when n≡a(q) mod q.
+  The original interval [1,B] becomes a translated interval modulo
+  P(z)=∏_{q≤z}q, represented by at most two ordinary intervals.
+  Thus S is an ordinary dimension-one sifted set with local density
+  1/q and divisor-count remainders O(1) for d≤D.
+  Choose D=z^(2+δ) with 0<δ and 2θ(1+δ/2)<1, so D<B.
+  The linear-sieve parameter s=log D/log z=2+δ lies above 2,
+  giving a positive lower sieve function f(s). The total remainder
+  is bounded by Σ_{d≤D} μ²(d)4^ω(d)O(1), which is
+  O(D(log D)^3); for θ<1/2 with a fixed margin this is
+  o(B/log z). This is the candidate lower bound
+    |S| ≫ B/log z
+  uniformly in the CRT residue R.
+  Status: classical theorem port / paper derivation needed. The
+  current Mathlib SelbergSieve module is an upper-bound sieve, not
+  this lower-bound linear sieve. The D140 scale window allows
+  e^(−1)<θ<1/2; choose δ small enough that D<B.
+
+  DONOR 2 — SELBERG Λ² UPPER-BOUND SIEVE + NATIVE GRAM DIAGONALIZATION
+  Sources:
+    LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/SelbergSieve.lean
+    FRONTIER_PRIME/FRONTIER_PRIME/SplitWeights/Gram.lean
+  Native declarations:
+    siftedSum_le_mainSum_errSum_of_UpperBoundSieve
+    upperMoebius_of_lambda_sq
+    lambdaSquared_mainSum_eq_diag_quad_form
+    FrontierPrime.SW.split_gram_union
+    FrontierPrime.SW.splitDiagonal
+    FrontierPrime.SW.split_plan_form
+  Use: upper-bound each p-fiber S_z(I_p,b^(p)) after D140's
+  progression substitution m=(n-r_p)/p. For every squarefree d,
+  simultaneous forbidden conditions q|d specify one CRT class
+  modulo d, so interval counts have main term |I_p|/d and
+  remainder O(1). The Selberg Λ² theorem converts this into
+  main term + weighted divisor remainder; the Gram identity
+  diagonalizes the main quadratic form and gives the optimal
+  finite weights.
+  Critical limitation: when p≈x, |I_p|≈B/p≈log²x, so a
+  pointwise sieve level reaching z=x^θ is impossible. The
+  p-fiber remainders must be averaged over p or combined with
+  Donor 3. The compiled SplitWeights donor is the exact
+  split-prime density specialization, not yet the arbitrary
+  ν_q(A)/q incidence profile. D112 is the paper-level generic
+  variable-density extension.
+
+  DONOR 3 — BOMBIERI-DAVENPORT MULTIPLICATIVE LARGE SIEVE
+  Project source:
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      URH_LOCAL_PRIME_WINDOW.md, Li_41
+  Also:
+    URH_DIRECT_MERTENS_ENERGY.md, Li_78.
+  Classical inequality in the project's source:
+    Σ_{q≤Q} q/φ(q) Σ_{χ mod q}^*
+       |Σ_{n≤N}a_nχ(n)|²
+       ≤ (Q²+N) Σ_{n≤N}|a_n|².
+  Use: D137 recombines all additive frequencies into one function
+  G_l(u) on U_l, with multiplicative-character coefficients C_{l,χ}.
+  Its nonprincipal coefficient energy is exactly
+    Σ_{χ≠χ0}|C_{l,χ}|²=Var_{U_l}(G_l).
+  The dual multiplicative large sieve is the natural theorem to
+  combine these coefficient packets across moduli l, replacing
+  D136's separate GRH estimate for every l and the costly
+  √φ(l) factor. Take a_n supported on primes in a dyadic block.
+  This is unconditional and does not require GRH.
+  Critical limitation: the standard large sieve has a Q²+N
+  barrier. The current lcm support has l≤Z²; with Z=x^θ,
+  Q=Z²=x^(2θ), so Q²=x^(4θ), larger than N≈x throughout
+  θ>e^(−1). The theorem is therefore not a drop-in closure.
+  We need exploit sparse squarefree moduli, the D138 variance
+  profile, or split the modulus range before applying the dual
+  inequality. The principal character is excluded and remains
+  controlled separately by D133-D134.
+
+  WORKING COMBINATION:
+    (1) linear sieve lower bound: N ≫ B/log z;
+    (2) Selberg Λ² upper bound: exact p-fiber main term plus
+        remainder, with native Gram optimizer;
+    (3) multiplicative large sieve: average nonprincipal
+        character contribution across l, after D137/D138 coherent
+        recombination.
+  This is the most direct three-donor chain toward PAP-687.
+
+  CORRECTION / NON-TRANSFER:
+    Bombieri-Vinogradov and Brun-Titchmarsh concern primes in
+    arithmetic progressions. They do not directly bound the number
+    of integers in the adversarially sifted set S hitting a(p).
+    They may enter through a character/large-sieve reduction, but
+    no direct substitution is valid.
+    The Mathlib SelbergSieve source supplies upper-bound machinery,
+    not a complete lower-bound fundamental lemma.
+    The SplitWeights Gram module is compiled for its exact project
+    density, not the general PAP local profile.
+
+  CLASSIFICATION:
+    Donor 1 lower linear sieve: classical theorem candidate; formal port WX.
+    Donor 2 Selberg Λ² and Gram: native upper-bound identities available;
+      arbitrary PAP specialization/averaged errors WX.
+    Donor 3 Bombieri-Davenport: classical unconditional large sieve,
+      project-native source derivation available; PAP dual application WX.
+    D142 introduces no new primitive endpoint: all three are candidate
+      providers for the single PAP-687 WX.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: three concrete theorem/operator donors identified and
+    their precise interfaces/limitations mapped.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
