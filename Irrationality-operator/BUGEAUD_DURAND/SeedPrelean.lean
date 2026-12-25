@@ -22,7 +22,7 @@ structure Plan (depth : ℕ → ℕ) where
   choices : ∀ j, Word (depth j) → ℕ
   positive : ∀ j w, 0 < choices j w
   select : ∀ j (w : Word (depth j)), Fin (choices j w) → Word (depth (j+1))
-  extends : ∀ j w r,
+  extendsParent : ∀ j w r,
     restrictWord (mono (Nat.le_succ j)) (select j w r) = w
 
 variable {depth : ℕ → ℕ} (T : Plan depth)
@@ -51,7 +51,7 @@ theorem BD_path_restrict (u : SeedSpace T) {i j : ℕ} (h : i ≤ j) :
       exact BD_restrict_self _
     · have h' : i ≤ j := by omega
       rw [← BD_restrict_comp (T.mono h') (T.mono (Nat.le_succ j)),
-        path_succ, T.extends]
+        path_succ, T.extendsParent]
       exact ih h'
 
 /-- The selected seed for the parent at step i of a prescribed finite path. -/
@@ -88,7 +88,10 @@ theorem BD_path_event_iff (u : SeedSpace T) {k : ℕ} (w : Word (depth k)) :
     · intro i
       have h₁ := BD_path_restrict T u i.isLt.le
       have h₂ := BD_path_restrict T u (Nat.succ_le_of_lt i.isLt)
-      simp only [selectionPredicate, prescribedIndex, dif_pos i.isLt, Set.mem_setOf_eq]
+      simp [selectionPredicate, prescribedIndex, i.isLt]
+      change T.select i.val (restrictWord (T.mono i.isLt.le) (path T u k))
+        (u ⟨i.val, restrictWord (T.mono i.isLt.le) (path T u k)⟩) =
+          restrictWord (T.mono (Nat.succ_le_of_lt i.isLt)) (path T u k)
       rw [h₁, h₂]
       rfl
   · rintro ⟨hroot, hsel⟩
@@ -102,7 +105,7 @@ theorem BD_path_event_iff (u : SeedSpace T) {k : ℕ} (w : Word (depth k)) :
         intro hi
         have hlt : i < k := by omega
         have hs := hsel ⟨i,hlt⟩
-        simp only [selectionPredicate, prescribedIndex, dif_pos hlt, Set.mem_setOf_eq] at hs
+        simp [selectionPredicate, prescribedIndex, hlt] at hs
         rw [path_succ, ih hlt.le]
         exact hs
     simpa only [BD_restrict_self] using (hall k le_rfl)
@@ -157,8 +160,11 @@ theorem BD_seed_factor_mass {k : ℕ} (w : Word (depth k)) (i : SeedIndex depth)
   classical
   letI : Nonempty (Fin (T.choices i.1 i.2)) := ⟨⟨0,T.positive i.1 i.2⟩⟩
   unfold seedLaw
-  rw [PMF.toMeasure_uniformOfFintype_apply ((Set.toFinite _).measurableSet)]
-  simp [selectionCount, Fintype.card_subtype]
+  first
+  | rw [PMF.toMeasure_uniformOfFintype_apply (selectionPredicate T w i)
+      ((Set.toFinite _).measurableSet)]
+  | rw [PMF.toMeasure_uniformOfFintype_apply (selectionPredicate T w i)]
+  all_goals first | simp [selectionCount, Fintype.card_subtype] | exact (Set.toFinite _).measurableSet
 
 /-- Every path probability is an explicit product of normalized selection
 counts. This is precisely the finite flow law once the plan is instantiated
