@@ -1232,3 +1232,39 @@ Baseline 526 lines; net +1200 Lean lines.
 Since the preceding 1652-line snapshot, +74 lines:
   +61 factor-allocation proof-source lines
   +13 native donor/import lines.
+
+
+## Prime-power allocation support — request #22
+
+Attached native support:
+  Nat.dvd_sub
+  Nat.dvd_pow_self
+  Nat.eq_one_of_dvd_coprimes
+  Nat.Prime.ne_one
+  Nat.mul_dvd_of_dvd_div
+  Nat.Prime.dvd_mul
+
+The prime-power proof candidate now has its exact support surface
+attached. The split-index gcd source was also corrected to pass the
+B≤A witness required by natural subtraction.
+
+Four-case arithmetic inspection yields:
+  k(2)∈{2,4}
+  k(−2)∈{0,2}
+  k(3)∈{3,5}
+  k(−3)∈{1,3}.
+Together with gcd(A,B)|gcd(M,k) and the c=3/c=4 strong-divisibility
+candidates, the common Lucas-factor gcd is coprime to N in every
+branch except a=−2,k=0. In that exceptional branch A=B=2^(p−1),
+so the test gives N|U_A(3)^2 and requires a separate valuation argument.
+
+Immutable request #22:
+  mo428490-native-precompile-e04-20261225-22
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication/read-back verified.
+Execution and cache receipt remain UNKNOWN.
+
+Current tracked Lean source: 14 files, 1791 lines.
+Baseline 526; net +1265 Lean lines.
+Latest batch: +8 lines (native donor checks); proof-source delta 0.
