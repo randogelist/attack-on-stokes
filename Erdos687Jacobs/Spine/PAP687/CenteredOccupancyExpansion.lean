@@ -46,9 +46,7 @@ pq times the centered joint discrepancy, minus the two marginal
 discrepancies with their respective factors. -/
 theorem offDiagonalOccupancyTerm_centered
     (p q : ℕ) (hp : 0 < p) (hq : 0 < q)
-    (S : Finset ℤ) (bp bq bpq : ℤ) (epsP epsQ : ℝ)
-    (hcrtOccupancy : primeOccupancy (p * q) S bpq =
-      primeOccupancy (p * q) S bpq) :
+    (S : Finset ℤ) (bp bq bpq : ℤ) (epsP epsQ : ℝ) :
     epsP * epsQ / ((p : ℝ) * (q : ℝ)) *
       ((S.card : ℝ)
         - (p : ℝ) * (primeOccupancy p S bp : ℝ)
@@ -99,5 +97,35 @@ def sparseGramFullBoxMain
     (primes : P → ℕ) (S : Finset ℤ)
     (eps : P → ℝ) : ℝ :=
   ∑ p : P, primeDiagonalFullBoxMain (primes p) S (eps p)
+
+
+/-- The signed occupancy expansion is exactly its diagonal
+full-box main plus the centered one-prime/semiprime remainder. -/
+theorem signedGramOccupancyExpansion_eq_main_add_centered
+    {P : Type*} [Fintype P] [DecidableEq P]
+    (primes : P → ℕ) (hprime : ∀ p, 0 < primes p)
+    (S : Finset ℤ) (centers : P → ℤ) (eps : P → ℝ)
+    (crtCenter : P → P → ℤ) :
+    signedGramOccupancyExpansion primes S centers eps crtCenter =
+      sparseGramFullBoxMain primes S eps +
+        centeredSparseGramRemainder primes S centers eps crtCenter := by
+  classical
+  unfold signedGramOccupancyExpansion sparseGramFullBoxMain
+    centeredSparseGramRemainder primeDiagonalFullBoxMain
+  congr 1
+  · apply Finset.sum_congr rfl
+    intro p hp
+    rw [diagonalOccupancyTerm_centered (primes p) (hprime p)
+      S (centers p) (eps p)]
+  · apply Finset.sum_congr rfl
+    intro p hp
+    apply Finset.sum_congr rfl
+    intro q hq
+    have hpq : p ≠ q := (Finset.mem_erase.mp hq).1
+    rw [offDiagonalOccupancyTerm_centered
+      (primes p) (primes q) (hprime p) (hprime q)
+      S (centers p) (centers q) (crtCenter p q)
+      (eps p) (eps q)]
+
 
 end Erdos687Jacobs.Spine.PAP687
