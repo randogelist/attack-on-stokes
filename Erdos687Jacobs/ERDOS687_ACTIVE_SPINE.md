@@ -293,3 +293,29 @@ No precompile CI request has been submitted. The next step is to resolve
 the package/cache identity and obtain a module-scoped or minimal
 precompile target for the square-sieve donor. D82/D90 remains the sole
 active WX.
+
+
+## 15. Square-sieve donor transfer obstruction resolved at the interface level
+
+The exact D90 transposition is now recorded in
+ERDOS687_PRECOMPILE_ATTACHMENTS.md.
+
+For fixed p and fixed offset set A, define the forbidden residue set
+R_q(A)={a_q-kp mod q:k in A} and
+F_{p,A}(a)=product_{q<=u prime} product_{b in R_q(A)}(a-b).
+Then q|F_{p,A}(a) iff a lies in one of the translated forbidden
+classes. Admissible a therefore has no small-prime divisor in this
+product, giving the same logical shape as the donor's
+largePrime_card_le_squareSum.
+
+The exact row density for l=lcm(d,e) is rho(l)/l, where
+rho(l)=product_{q|l} nu_q(A), nu_q(A)=|R_q(A)|.
+The interval row error is at most rho(l), not 1. Thus the donor's
+finite pair expansion is reusable, but its current row-error theorem
+is not. The required weighted rho(l) error budget is still open.
+
+Precompile plan remains restricted to existing native modules
+FiniteReindex + FiniteSquareSieve and their dependency closure.
+No precompile build has run, and the pinned provider's runtime is still
+unimplemented/unverified. No ! or !! signal.
+D82/D90 remains the sole active WX.
