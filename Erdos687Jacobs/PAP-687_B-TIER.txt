@@ -9164,3 +9164,83 @@ parameter-compatible across all dyadic blocks.
 Still open: transfer from unweighted H to the actual
 base-point-weighted rough factorial moment, including
 q>2j divisibility of r+p h_i. HM/PAP-687 remains WX.
+
+
+
+## 296. CORRECTION — D363's claimed all-block O(j) bound is not established
+
+The estimate in D363 was simplified incorrectly. For one
+difference d with |d|<L, the valid elementary bound is
+  Σ_{q>2j,q|d}1/q
+    ≤ log L/[2j log(2j)].
+Summing over binom(j,2) pairs gives
+  X_{>2j}(H)
+    ≪ j log L/log(2j),
+not O(j) uniformly for all dyadic blocks.
+
+For the top block P≈x, log L≈O(loglog x) and
+log(2j)≈loglog x, so this is O(j), recovering D348.
+
+For lower blocks such as P≈z=x^{2/5}, one has
+  L≈B/P≈x^{3/5} polylog(x),
+  log L≈(3/5)log x,
+while log(2j)≈loglog x. The displayed bound is then
+  O(j log x/loglog x),
+which is much larger than O(j).
+
+The observation q>L ⇒ ν_q(H)=j and F_q(H)≤1 remains valid.
+The q∈(2j,L] contribution is not closed for lower blocks.
+
+Accordingly D363 is reclassified:
+- valid deterministic bound: X_{>2j}(H)≪j log L/log(2j);
+- top-block specialization: O(j);
+- uniform all-block exp(O(j)) claim: withdrawn.
+
+D365's parameter compatibility for the small-q sieve level
+(2j)^{1+δ}<L remains valid, but it does not repair the
+large-q collision tail on lower blocks.
+
+The canonical spine S4 must continue to mark D348 as
+top-block-only and D363 as a weaker all-block bound. Active
+WX remains one.
+
+
+## 297. D366 — Exact lower-block residual target
+
+For P∈[z,x] and j≈c log P/loglog P, define
+  X_{>2j,≤L}(H)
+    =Σ_{2j<q≤L} c_q(H)/q.
+
+The sufficient pointwise condition
+  X_{>2j,≤L}(H)≤Cj
+is automatic in the top block by D348, but not from the
+elementary divisor-count argument for lower blocks.
+
+A more accurate lower-block target is an averaged exponential
+bound
+  E_H exp(C X_{>2j,≤L}(H))≤exp(C'j),
+under the actual offset/base-point distribution. The pairwise
+congruence probability gives
+  E X_{>2j,≤L}
+    ≪ j² Σ_{2j<q≤L}(1/q²+1/(Lq))
+    ≪ j/log j + j² loglog L/L
+up to absolute constants, which is O(j) when L≫j².
+But this first moment alone does not imply the exponential
+bound. A forest/cluster expansion or a suitable concentration
+argument is still needed for lower blocks.
+
+For q>L the normalized local factor is ≤1, as already proved.
+Thus the remaining large-q collision problem is precisely the
+exponential tail over 2j<q≤L on lower blocks.
+
+
+## 298. Canonical spine correction
+
+Replace the D363 entry in S4 by:
+  D348: top-block pointwise large-q collision bound;
+  D366: lower-block averaged exponential collision target;
+  D351-D353: small-q unweighted singular average;
+  D355-D361: actual roughness-weight transfer.
+
+No all-block large-q closure is claimed. The single active WX
+remains the full HM/PAP-687 estimate.
