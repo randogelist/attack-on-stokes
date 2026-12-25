@@ -1,0 +1,365 @@
+# FROZEN_ERDOS_MIN_B-TIER.txt
+
+Branch: main
+Target: FROZEN_ERDOS_MIN
+Parent/interface: PAP-687
+Mode: B-Tier
+Status: one active primitive WX endpoint; identical arithmetic obligation to PAP-687.
+Canonical source: Erdos687Jacobs/ERDOS687_PAP_FROZEN.md
+Parent research register: Erdos687Jacobs/PAP-687_B-TIER.txt
+Project spine: Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md
+
+## 0. Attachment declaration
+
+FROZEN_ERDOS_MIN is attached to PAP-687 as a named frozen endpoint,
+not as a new theorem, a strengthened variant, or an additional
+independent obligation.
+
+Identity:
+  FROZEN_ERDOS_MIN ≡ PAP-687 occupancy inequality.
+
+The attachment preserves:
+- the original interval [1,B(x)];
+- one arbitrary forbidden residue a(p) modulo every prime p≤x;
+- the small-prime survivor set;
+- the strict inequality (not a non-strict estimate);
+- the selected parent growth bound for B;
+- uniformity over every x and every residue assignment.
+
+No parameter, quantifier, or evidence status is changed by this alias.
+
+## 1. Frozen endpoint statement
+
+Choose functions B: integers x≥2 → positive integers and z: integers
+x≥2 → positive reals, with z(x)≤x, and one fixed C≥0 such that
+  B(x)=O(x (log x)^2 (loglog x)^C).
+
+For every x≥2, assign an arbitrary residue class a(p) modulo each
+prime p≤x. Define
+  S_{x,a} =
+    { n∈Z : 1≤n≤B(x), and
+      n ≠ a(q) (mod q) for every prime q≤z(x) }.
+
+For each prime p with z(x)<p≤x, define
+  M_p(x,a)=#{n∈S_{x,a}: n≡a(p) (mod p)},
+and N_x(a)=|S_{x,a}|.
+
+The frozen endpoint is
+  FROZEN_ERDOS_MIN:
+    ∀ sufficiently large x (with the selected B,z),
+    ∀ residue assignments a on primes p≤x,
+      Σ_{z(x)<p≤x, p prime} M_p(x,a) < N_x(a).
+
+If the adopted PAP freeze requires the statement for every x≥2,
+retain that stronger finite-range convention and discharge the
+bounded initial range separately. No finite-range relaxation is
+silently made in this B-Tier attachment.
+
+Equivalent centered form. Put
+  H_x=Σ_{z(x)<p≤x, p prime}1/p,
+  δ_p=M_p−N_x/p.
+Then
+  Σ_p M_p < N_x
+iff
+  Σ_p δ_p < (1−H_x)N_x.
+For the standard specialization z=x^(2/5),
+  H_x→log(5/2),
+and the asymptotic normalized margin is
+  1−log(5/2)>0.
+This specialization is a useful candidate scale, not a change to
+the general frozen quantifiers unless explicitly adopted by the
+project owner.
+
+## 2. Exact finite receiver identities
+
+### FMIN-AX01 — Finite union-bound survivor
+
+Let A_p={n∈S:n≡a(p) mod p}. Then
+  |⋃_{z<p≤x} A_p|≤Σ_p|A_p|.
+If Σ_p|A_p|<|S|, at least one element of S lies outside every A_p.
+It already avoids all q≤z by definition. Thus it avoids every
+assigned class for p≤x.
+
+This is the exact PAP-687 → D12 receiver. It does not prove the
+occupancy inequality.
+
+### FMIN-AX02 — Centered discrepancy receiver (PAP D141)
+
+For N=|S|, let
+  D_p=max_{b mod p}|M_p(b)−N/p|,
+  H=Σ_{z<p≤x}1/p.
+Then
+  Σ_p M_p(a(p))≤HN+Σ_pD_p.
+Therefore the sufficient condition
+  Σ_pD_p<(1−H)N
+implies FROZEN_ERDOS_MIN.
+
+This is a sufficient provider interface, not an equivalent reformulation:
+the actual selected-residue discrepancies may be smaller than D_p.
+
+### FMIN-AX03 — Multiplicative first-removal recurrence (project D16)
+
+For finite survivor stages S_i=S_{i−1}\R_i, suppose
+  |R_i|≤α_i|S_{i−1}|+e_i,
+with 0≤α_i≤1 and e_i≥0. Then
+  |S_m|≥|S_0|∏_i(1−α_i)
+       −Σ_i e_i∏_{j>i}(1−α_j).
+This is exact finite induction. If the weighted error is strictly
+smaller than the product main term, a survivor remains.
+
+The arithmetic estimate needed to instantiate the stages uniformly
+is still open. The recurrence itself is not that estimate.
+
+### FMIN-AX04 — CRT interval row count (project D11)
+
+For coprime moduli Q,L and one compatible CRT class modulo QL,
+the number of representatives in an interval of length B is
+  B/(QL)+ε, |ε|≤1.
+Summing over a set of allowed Q-residues gives the corresponding
+periodic survivor row estimate with its explicit residue-count error.
+This is useful while the accumulated period is manageable; it does
+not justify equidistribution after the product modulus exceeds B.
+
+## 3. Exact arithmetic coordinate systems
+
+### FMIN-AX05 — Coupled p-fiber reindexing (PAP D140)
+
+For each z<p≤x, represent a(p) by r_p modulo p and write
+  n=r_p+ph.
+The hit count M_p is exactly a sifted count on the consecutive
+h-interval I_p, with transformed forbidden residues
+  b_q^(p)=(a(q)−r_p)p^{-1} mod q, q≤z.
+Thus
+  M_p=S_z(I_p,b^(p)).
+The transformed residue systems are coupled through the original
+assignment a; they cannot be randomized independently.
+
+### FMIN-AX06 — Global CRT translation (PAP D393)
+
+Let P(x)=∏_{p≤x}p and choose R by
+  R≡a(p) mod p for every p≤x.
+With m=n−R and I_R=[1−R,B−R]∩Z,
+  S_{x,a} ↔ {m∈I_R:gcd(m,P(z))=1},
+and p-hit membership is p|m.
+Consequently
+  Σ_p M_p
+   =Σ_{m∈I_R, gcd(m,P(z))=1}ω_{(z,x]}(|m|).
+This is exact for the translated interval.
+
+Important scope rule: |n−R| is not bounded by B. Only differences
+between translated coordinates are bounded by B−1. Never infer that
+a translated coordinate has at most two prime factors >z from B<z^3.
+
+### FMIN-AX07 — Original-coordinate pairwise overlap (PAP D406)
+
+For n≠n' in [1,B], every prime p whose selected class contains both
+n and n' divides n−n'. If B<z^3, at most two primes p>z divide
+that nonzero difference. Hence the hit-prime sets P_n satisfy
+  |P_n∩P_{n'}|≤2.
+This is an exact pairwise-overlap fact. It does not alone bound the
+total incidence count below N.
+
+## 4. Fourier, singular-series, and variance identities
+
+### FMIN-AX08 — Finite Fourier residue discrepancy (project D17)
+
+For c_b=#{n∈S:n≡b mod p},
+  c_a−N/p=(1/p)Σ_{h=1}^{p−1} Ŝ(h)e_p(−ha),
+and
+  Σ_b(c_b−N/p)^2=Σ_b c_b^2−N²/p
+                 =(1/p)Σ_{h≠0}|Ŝ(h)|².
+These are exact finite identities. They do not give a sufficiently
+small maximum without an additional arithmetic estimate.
+
+### FMIN-AX09 — Two-point local singular factor (project D22–D25)
+
+For the pair conditions n,n+pd both avoiding the same forbidden
+class modulo q≠p, the number of forbidden classes is one if q|d
+and two otherwise. The normalized local factor has exact mean one
+when averaged over d modulo q. CRT gives the corresponding exact
+mean-one identity over a complete period.
+
+### FMIN-AX10 — Short-shift singular-factor mean (project D54)
+
+The positive local expansion yields, for the periodic singular
+factor over 1≤d≤L,
+  Σ_{d≤L}F(d)=L+O(log L),
+with the explicit finite divisor-rounding correction recorded in
+the parent register. This controls the complete-period singular
+factor only. It does not control the incomplete n-interval Fourier
+remainder.
+
+### FMIN-AX11 — Exact global CRT mean and covariance (PAP D413–D415)
+
+For R uniform modulo P(x), the global CRT coordinates are independent.
+For each n, the small-prime survival indicator has mean V(z), and
+the large-prime hit sum has conditional mean H. Thus
+  E_R N_R=B V(z),
+  E_R F_R=B V(z)H,
+  E_R(F_R−HN_R)=0.
+
+For n,m, the exact covariance kernel is
+  E_R[Y_nY_m]
+   =L_z(n,m)Σ_{z<p≤x}(1_{p|n−m}/p−1/p²),
+where L_z(n,m) is the two-point small-prime survival density.
+Grouping by d=n−m gives the triangular divisor-correlation formula.
+
+### FMIN-AX12 — Positive divisor expansion and triangular sign (PAP D417–D421)
+
+The two-point roughness kernel has the exact positive divisor expansion
+  L_z(d)=c_z 1_{2|d} Σ_{e|d, e odd squarefree, P⁺(e)≤z}
+                 ∏_{q|e}(q−2)^{-1}.
+For T_B(m)=Σ_{k≥1}(B−mk)_+, the exact triangular monotonicity is
+  T_B(pm)≤T_B(m)/p.
+It makes each divisor-expanded covariance bracket nonpositive and
+yields the paper-level variance upper bound
+  Var_R(F_R−HN_R)≤B V(z)(H−H₂)≪B/log z.
+This is an average over all CRT translations, not a uniform bound.
+
+### FMIN-AX13 — Sliding-window and cyclic Fourier identities (PAP D424–D425)
+
+The discrepancy is a moving sum
+  Z_R=Σ_{n=1}^B f(n−R),
+so
+  Z_{R+1}−Z_R=f(−R)−f(B−R).
+The cyclic Fourier transform factors into the transform of f and
+the interval window. Parseval recovers the variance, but a maximum
+bound needs additional frequency cancellation.
+
+## 5. Candidate analytic providers (not closed)
+
+### FMIN-WX01 — Uniform survivor-conditioned occupancy
+
+For each successive prime p and every prior residue assignment,
+prove a one-sided estimate
+  M_p(a(p))≤|S_{p−}|/p+e_p,
+with the weighted errors satisfying the D16 multiplicative budget.
+This is the clean first-removal provider for D12.
+
+### FMIN-WX02 — Short-interval transition / weighted gcd large sieve
+
+Prove the incomplete-period Fourier remainder or weighted gcd
+large-sieve estimate uniformly for the actual survivor set. This
+is the D15/D35/D42 provider. Generic additive large sieve has an
+x² conductor barrier at the selected interval length and cannot
+be substituted without exploiting the special sifted spectrum.
+
+### FMIN-WX03 — Higher-moment / maximal occupancy provider
+
+D145's dyadic high-moment estimate is a sufficient route to a
+summable bound for maximal residue discrepancies. Pair variance
+alone is insufficient: taking a square root and summing over p
+loses too much.
+
+### FMIN-WX04 — Weighted rectangle-energy provider
+
+D55 is an exact two-variable CRT row count. D57–D59 quantify
+the cost of the current coarse Selberg-square error and the
+required averaged lcm-weight improvement. The current native
+finite-square-sieve donor does not yet supply that improvement
+for arbitrary translated residue classes.
+
+### FMIN-WX05 — Direct short-fiber maximum provider
+
+D430–D436 split the p-fibers into long and short regimes.
+The truncated upper sieve in the short regime loses a loglog x
+factor after summing dyadic blocks. A stronger estimate must
+retain the complete q≤z roughness condition.
+
+All five WX entries are alternative providers for one endpoint,
+not five independent primitive obligations.
+
+## 6. Corrections and excluded inferences
+
+1. D363's claimed all-block pointwise O(j) collision bound was
+   withdrawn; D366 records the valid weaker/averaged target.
+2. D390's proposed O(p/log p) complex generating-function bound
+   was impossible because G_p(0)=p; D391–D392 correct it to O(p).
+3. D402–D405's translated-coordinate prime-factor classification
+   was withdrawn because |n−R| need not be ≤B.
+4. D428's conditional variance diagonal coefficient was corrected
+   in D372.
+5. D54 controls a periodic singular factor, not the actual
+   incomplete-interval count.
+6. D406 pairwise overlap, D421 average variance, and D422
+   average-case concentration do not prove a supremum over all
+   residue assignments.
+7. No ordinary PNT, Bombieri–Vinogradov, or Siegel–Walfisz theorem
+   directly bounds arbitrary survivor-set residue occupancy.
+
+## 7. Canonical dependency spine
+
+  FROZEN_ERDOS_MIN
+    ≡ PAP-687
+      ↓ finite union bound
+    D12 uniform survivor certificate
+      ↓ D16 multiplicative recurrence / explicit survivor input
+    selected Maier–Pomerance parent bound
+      ↓ existing native Lean conditional receiver
+    Erdős 687 target.
+
+Analytic provider shelf:
+  D140 coupled p-fibers
+  D141 maximal discrepancy
+  D145 high moments
+  D17/D19/D20 Fourier and shift correlations
+  D22–D25/D54 singular-series identities
+  D35/D42 short-shift discrepancy
+  D55–D59 weighted rectangle energy
+  D413–D425 global CRT variance
+  D426–D436 conditional product-space and dyadic-fiber analysis.
+
+These are supporting identities, sufficient criteria, or candidate
+providers. They are not separate terminal theorems and do not close
+the uniform occupancy inequality.
+
+## 8. Lean attachment boundary
+
+Existing project Lean carrier named in the frozen specification:
+  Erdos687Jacobs.Spine.PAP687
+Conditional downstream theorem named in the frozen specification:
+  Erdos687Jacobs.ERDOS687_PAP687_CONDITIONAL_CLOSURE.
+
+The package has a PAP687 root and a pre-Lean prefix under
+Erdos687Jacobs/Spine/PAP687. This B-Tier attachment makes no source
+edit, no new Lean declaration, and no claim that the historical
+Leaner-03 precompile request completed. Native build evidence for
+the downstream conditional chain is distinct from a proof of
+FROZEN_ERDOS_MIN.
+
+## 9. Evidence classification
+
+AX:
+- finite union bound;
+- centered discrepancy inequality;
+- first-removal recurrence;
+- CRT interval row count;
+- D140/D393 reindexings;
+- D406 pairwise overlap;
+- finite Fourier/Parseval identities;
+- local singular-series identities;
+- exact CRT mean/covariance and triangular-kernel identities,
+  subject to their stated scopes.
+
+WX:
+- the uniform strict occupancy inequality itself;
+- equivalently, the uniform survivor-conditioned first-removal
+  estimate with its multiplicative error budget.
+
+BX: none newly declared.
+Lean verification: no new claim.
+A-Tierability: not ready.
+
+## 10. Active obligation
+
+Prove, uniformly for every allowed x and every assignment a(p),
+  Σ_{z(x)<p≤x} #{n∈S_{x,a}:n≡a(p) (mod p)}
+    < |S_{x,a}|,
+with B(x)=O(x log²x(loglog x)^C) for one fixed C and the exact
+frozen z(x) convention.
+
+This is one primitive WX endpoint. The analytic providers above
+are not additional active obligations unless a route is explicitly
+selected and its independent necessity established.
+
+Remaining WX endpoints: 1
