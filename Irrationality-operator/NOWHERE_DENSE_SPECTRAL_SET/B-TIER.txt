@@ -2640,15 +2640,18 @@ Actual carrier may still admit old periodic spectra; no claim
 of persistent holes or B01. Need use new spectrum for fresh
 carrier modifications not restricted to old full-digit fibers.
 
-HIGH-DIGIT LIFT PRELEAN (10:47 CET)
+HIGH-DIGIT LIFT (10:47 CET) — NATIVE PASS
 AxisCrossEquality.lean +124 and AxisHighDigitLift.lean +238 lines.
 R1 source e7103eb64a250d1645e063507b8cd46c4b82e3b0, failed only
 locally reducing z=gridRoot 2 in the histogram evaluation lemma.
-R2 source 16c28ed5eb9423c17f280c8862cfe4b2cba57ee3 running:
-https://github.com/randogelist/test/actions/runs/51765585480.
-NDS_axis_highdigit_spectral intended actual spectrality with free
+R2 source 16c28ed5eb9423c17f280c8862cfe4b2cba57ee3 passed AxisCrossEquality
+with three clean audits, failed two phase tactics in AxisHighDigitLift.
+R3 source 589fc09fd8acb2440f60f829f13d437fcefc9950 native PASS,
+4023 jobs exit 0; four lift audits standard-axiom-only.
+https://github.com/randogelist/test/actions/runs/51765837104/job/160031522689
+NDS_axis_highdigit_spectral proves actual spectrality with free
 choices of the two carriers on all fine digits and six spectra
-based on the first high digit. NDS_axis_lift_omit_residue intended
+based on the first high digit. NDS_axis_lift_omit_residue proves
 absence of every complete old low-residue class in selected lift.
 
 STRONGER OBSTRUCTION / UNEQUAL FIBERS (10:49 CET, paper + computation)
