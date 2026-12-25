@@ -4020,3 +4020,57 @@ PRELEAN ROUND 40: D105-D107 OFFSET COLLISION STRUCTURE
     No precompile request submitted in this round; prior Batch A/B
     requests remain publication-acknowledged, with lifecycle unknown.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 41: D90 SERIOUS ATTEMPT ADMITTED AND SUBMITTED
+
+  NEW LEAN SOURCE:
+    Erdos687Jacobs/Spine/D90Attempt.lean
+    104 source lines, exactly one sorry.
+    Package root imports the new module (+1 line).
+
+  PROVED RECEIVER:
+    d90_exists_avoiding_large_primes:
+      if sum_p |S ∩ assignedClass(p)| < |S|,
+      then some n∈S avoids every assigned large-prime class.
+    The proof uses Finset.card_biUnion_le and cardinality monotonicity.
+
+  EXPLICIT DATA INTERFACE:
+    D90InitialSurvivorData:
+      initial small-prime survivors, interval bound, and R1.H1 growth.
+    D90LargePrimeBudget:
+      exact remaining aggregate multi-occupancy estimate.
+    d12Input_of_d90:
+      proved conversion from these data to existing D12Input.
+    d95_d100_large_prime_budget:
+      sole admitted analytic endpoint (sorry).
+    d12_conditional_attempt:
+      assembled serious conditional attempt.
+
+  IMMUTABLE LEANER-01 REQUEST:
+    request_id:
+      erdos687-d90-serious-attempt-e01-20261225-04
+    source commit:
+      94145838cc0250eabf43e95887d24d6562d0c492
+    package:
+      Erdos687Jacobs
+    target:
+      +Erdos687Jacobs:leanArts
+    worker:
+      leaner-e-01
+    scheduler publication:
+      6a8fd0c2fad7dd6695980189e47d37278aa88928
+    request readback:
+      3a41b7676d65d6ac28dffcdc673dd226df48ad68
+
+  STATE:
+    SUBMITTED only. No QUEUED/RUNNING/FINISHED observation.
+    No polling per workflow. Therefore !! not yet emitted.
+    Compilation, diagnostics and closure remain unverified.
+
+  DELTA:
+    D90Attempt.lean: +104 lines.
+    Erdos687Jacobs.lean: +1 import line.
+    Total Lean source delta: +105 lines.
+    Remaining WX endpoint: D95/D100 aggregate occupancy estimate.
+    Remaining WX endpoints: 1.
