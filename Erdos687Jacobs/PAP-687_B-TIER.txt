@@ -3479,3 +3479,18 @@ Active primitive WX remains one: uniform z-smooth
 Möbius-character endpoint-sawtooth packet estimate, with the
 coefficient norm needed for the final PAP Gram budget.
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D195 — Dirichlet-polynomial notation
+
+In D195 the first display
+  E_{χ,z}(s)=Σ_{e|P(z)} μ(e)χ(e)e^(−s)
+is ambiguous and is not the intended expression. The correct
+Dirichlet polynomial is
+  E_{χ,z}(s)=Σ_{e|P(z)} μ(e)χ(e) exp(−s log e)
+            =Σ_{e|P(z)} μ(e)χ(e)e^{-s}_{\mathrm{Dir}}
+            =∏_{q≤z}(1−χ(q)q^(−s)),
+where e^{-s}_{Dir} means the integer e raised to the complex
+power −s, not the exponential constant. The subsequent Mellin
+formula (R10) already uses the correct factor exp(−s log e).
+No other part of D195 is changed.
