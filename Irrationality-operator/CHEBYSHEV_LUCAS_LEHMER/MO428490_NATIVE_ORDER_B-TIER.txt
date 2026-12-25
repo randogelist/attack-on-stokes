@@ -219,9 +219,10 @@ A final audit must show only propext, Classical.choice, Quot.sound.
    upstream public definitions.
 2. Build the quadratic-extension unit for each q|N in a single generic
    theorem parameterized by c and D, then specialize c=3,4.
-3. Derive a rank-of-apparition / order lower bound from q|U_A or q|U_B.
-   Do not assume ord(t) is A or B: U_A=0 only gives t^(2A)=1 and
-   t^A≠1, so ord(t)|2A but ord(t)∤A; the odd part can be a proper divisor.
+3. Derive a rank-of-apparition / order bound from q|U_A or q|U_B.
+   Correct implication: U_A=0 gives t^(2A)=1, hence ord(t)|2A.
+   Do not infer t^A≠1: t^A=1 is possible. Likewise U_B=0 gives
+   ord(t)|2B. The exact local alternative is ord(t)|M+k or ord(t)|M-k.
 4. Handle the product divisibility across distinct factors and prime powers;
    in particular do not replace N|xy by a claim that one factor is divisible
    by N.
