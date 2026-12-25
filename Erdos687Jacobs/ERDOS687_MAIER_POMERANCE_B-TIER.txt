@@ -1689,3 +1689,107 @@ THIRTEENTH CROSS-INFERENCE PASS: AUDIT THE ACTUAL LEFTTOSOLVE ROUTE TREE
     For the primary R1 target, retain active WX count 6 as previously
     registered (D05,D12,D15,D21,D35,D42). D47 is an alternative provider
     and is not counted as a separate primitive obligation.
+
+
+FOURTEENTH CROSS-INFERENCE PASS: R2 PACKING IS THE SAME OCCUPANCY OBSTRUCTION AS R1
+
+  AUDIT OF UPSTREAM R2 SOURCE
+    Exact source:
+      lefttosolve2/open-math-agents/
+      reductions/Erdos687.erdos_687.variants.maier_pomerance.R2.lean
+      commit e7f3012bac1c63db278975046092823cdf4decc9.
+    Its theorem cover_iff_packing_budget is a finite combinatorial
+    equivalence. Given initial small-prime survivors S and remaining
+    primes P, it says a cover exists iff either:
+      (i) |S|<=|P| (all survivors can be assigned singleton primes), or
+      (ii) there is a nonempty partial assignment U to used primes, each
+           used fiber having at least two elements, with
+           |U| + |P minus used primes| >= |S|.
+    The reduction prime_label_unique proves that two distinct positions
+    cannot be congruent modulo two distinct primes >sqrt(y), because
+    their difference is <y<pq.
+
+  D49 — ERDOS687_LARGE_PRIME_CLASS_EXCESS_BUDGET
+    Let S be the initial survivor set, P the remaining large primes,
+    and for each used prime p let G_p be the assigned fiber with
+    g_p=|G_p|>=2. Fibers are disjoint because the assignment is a function.
+    Let k be the number of used primes and m=|P|.
+    Then the R2 packing inequality is exactly equivalent to
+      |S minus U| > m-k,
+    or
+      sum_{used p}(g_p-1) < |S|-m.
+    Proof:
+      |U|+m-k<|S|
+      iff |S|-sum g_p > m-k
+      iff |S|-m > sum(g_p-1).
+    This is exact finite algebra. Classification: AX.
+
+  D50 — ERDOS687_R2_PAIR_UNIQUENESS_NONCONTRIBUTION
+    The condition prime_label_unique does not by itself improve D49.
+    Since U is already partitioned into disjoint fibers G_p, no pair of
+    positions can lie in two different fibers. Pair uniqueness is
+    therefore automatic at the assignment level and supplies no additional
+    upper bound for sum(g_p-1).
+    Even if one records sum_p binom(g_p,2)<=binom(|S|,2), this only yields
+    a quadratic bound and is far too weak for the required linear excess
+    budget.
+    Classification: AX, exact logical audit.
+
+  D51 — ERDOS687_CAPACITY_BOUND_AND_GAP
+    For any p>sqrt(y), a single residue class in [1,y] has at most
+      floor((y-1)/p)+1 <= y/p+1
+    elements. Thus
+      sum_p(g_p-1) <= y * sum_{sqrt(y)<p<=x} 1/p
+    (up to an endpoint O(pi(x)) term).
+    Mertens gives sum_{sqrt(y)<p<=x}1/p = log 2 + o(1)
+    when x/sqrt(y)->infinity, as in y=x log^(2+epsilon)x.
+    Hence the elementary capacity bound is O(y), whereas the required
+    D49 budget is |S|-pi(x) of scale about
+      x log^epsilon(x) loglog(x)
+    under the cited OpenAI survivor input.
+    Since y~x log^(2+epsilon)x, the capacity estimate loses about log²x.
+    It cannot close R2.H2.
+    Classification: AX, complete elementary bound; no closure.
+
+  ROUTE EQUIVALENCE
+    D49 is the global packing form of the same residue-occupancy problem
+    as R1 D12:
+      R1: control each successive class occupancy |R_p| in the evolving
+          survivor set and preserve the Mertens product.
+      R2: control total excess occupancy sum_p(g_p-1) over disjoint
+          assigned large-prime classes.
+    A sufficiently strong uniform occupancy/discrepancy estimate for R1
+    supplies the R2 packing budget; a suitable averaged D49 bound can
+    conversely feed the first-removal budget.
+    Thus R2 does not bypass the core arithmetic obstruction. Its H1
+    initial survivor budget is a useful CX-assisted input, but H2 is
+    essentially the same large-prime concentration problem in packing form.
+
+  CORRECTION TO D48 STATUS
+    R2.H1 is derived conditional on the cited OpenAI Theorem 1.2 and
+    Mertens/PNT. The R2.H1.R1 source itself splits Theorem 1.2 into
+    reference-tree margin and stopped-tree comparison hypotheses, with
+    further open leaves beneath them. Therefore D48 is CX-assisted only
+    if Theorem 1.2 is accepted wholesale as an external input. If our
+    project intends to prove that theorem rather than assume it, its
+    own open proof tree must be imported and closed. No unconditional
+    project closure is claimed.
+
+  UPDATED PRIMARY ROUTE
+    Keep R1 parent as primary.
+    Use R2.H1 as an explicit optional CX survivor supplier.
+    Treat R2.H2/D49 as an alternative formulation of D12, not an
+    independent easier route.
+    The main arithmetic target remains a uniform or suitably averaged
+    upper bound on large-prime residue occupancy among the initial
+    survivors.
+
+  ACTIVE WX COUNT UNCHANGED: 6
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D47 remains an alternative provider, not primitive.
+    D49/D50 are AX; D51 is AX as a weak bound, not a closure.
