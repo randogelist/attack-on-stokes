@@ -90,7 +90,7 @@ theorem NDS_binary_mask_eval_hist {d : ℕ} (A : Finset (GridIndex d)) (l l' : G
         apply Finset.sum_congr rfl
         intro a ha
         rw [(Finset.mem_filter.mp ha).2]
-      _ = _ := by simp [hfiber r,nsmul_eq_mul]
+      _ = _ := by simp [hfiber r,nsmul_eq_mul,z]
 
 /-- Same first bit and different selected spectra: the inner Fourier
 coefficient is exactly the same for either finite carrier. -/
