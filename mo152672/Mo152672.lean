@@ -5,12 +5,15 @@ import Mo152672.Spine.S02_SmoothPlateauCutoff
 import Mo152672.Spine.S03_PartialIterFold
 import Mo152672.Spine.S04_WeakLocalization
 import Mo152672.Spine.S05_GlobalMemLp
+import Mo152672.Spine.S06_TranslationContinuity
+import Mo152672.Spine.S07_StrongApproxIdentity
+import Mo152672.Spine.S08_ConvolutionSmoothness
 
 /-!
 # mo-152672 package root
 
-Declaration and analytic-anchor precompile target. This target compiles the
-frozen endpoint definitions, compact/cutoff/fold interfaces, the weak
-localization contract, and the bounded-coefficient Lp lemma. It is not a
-proof of the root theorem.
+Precompile target for the frozen endpoint, native Mathlib anchors,
+localization interfaces, finite-Lp translation continuity, shrinking bump
+approximation, and smooth convolution adapter. This is not a proof of the
+root theorem.
 -/
