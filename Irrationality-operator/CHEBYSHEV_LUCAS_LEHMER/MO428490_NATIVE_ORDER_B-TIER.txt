@@ -2575,3 +2575,56 @@ Previous recorded total 1801; this batch +12 Lean lines,
 all in NativeImports/MO428490.lean. Proof-source delta 0.
 
 Remaining WX endpoints: 4
+
+
+
+75. PRIME-DIVISOR / MINIMUM-FACTOR COMPOSITE INTERFACES — PRECOMPILE #26
+Expanded:
+  Irrationality-operator/NativeImports/MO428490.lean
+Added explicit native import:
+  Mathlib.Data.Nat.Prime.Basic
+New native declarations attached:
+  Nat.exists_dvd_of_not_prime2
+  Nat.not_prime_iff_exists_dvd_lt
+  Nat.coprime_of_lt_minFac
+  Nat.gcd_eq_one_of_lt_minFac
+  Nat.Prime.not_coprime_iff_dvd
+  Nat.Prime.dvd_of_dvd_pow
+  Nat.Prime.mul_eq_prime_sq_iff
+  Nat.Prime.dvd_mul_of_dvd_ne
+
+These operators expose the exact composite-witness interface:
+a composite n≥2 has a nontrivial divisor d with 2≤d<n;
+a factor below minFac(n) is coprime to n; and a prime common
+divisor is equivalent to failure of coprimality. The prime-square
+factorization lemma is a possible support tool for the exceptional
+diagonal/square branch, but no direct WX proof is inferred from it.
+
+The import is placed in the file header (not after declarations).
+Static source signatures were inspected in the pinned NativeMathlib
+source. No Lean elaboration, native build or axiom audit is claimed.
+
+Immutable request #26:
+  requests/mo428490-native-precompile-e04-20261225-26.json
+  publication commit b372d48cc86b5b45b69d374919c47178e1c53cb6
+  request read-back SHA d8be4690f76bbd7350be5d6cf18b2033f4c90814
+  source commit 5672a8712b147e2a8ed065fac62fe08bdb252983
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+
+Publication and exact five-field read-back confirmed. State SUBMITTED;
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+
+Exact current count across the fourteen tracked MO-428490 Lean files:
+  Layer0 39; Layer1 226; Arithmetic 254; QuadraticUnit 288;
+  Pell 157; Fibonacci 64; Legendre 42; QuadraticFormula 70;
+  FrobeniusSplit 134; FrobeniusNonsplit 87; OrderByCharacter 41;
+  FactorAllocation 61; PrimePowerAllocation 57; NativeImports 305.
+  total 1825 Lean lines.
+Baseline 526; net +1299 Lean lines.
+Previous exact total 1813; this batch +12 Lean lines,
+all in NativeImports/MO428490.lean. Proof-source delta 0.
+
+Remaining WX endpoints: 4
