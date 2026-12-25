@@ -102,6 +102,7 @@ theorem PCDQ_NEWTON_FACE_OF_RELATION
       rw [Finset.mul_sum, Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro x hx
+      have hle := hm x hx
       have hsplit : m + (newtonWeight d L x-m)=newtonWeight d L x := by
         omega
       have hpow : (t n)^m*(t n)^(newtonWeight d L x-m) =
@@ -127,12 +128,14 @@ theorem PCDQ_NEWTON_FACE_OF_RELATION
   have hface := PCDQ_NEWTON_NORMALIZED_ZERO S a
     (fun x => newtonWeight d L x-m) Prod.snd t u ht hu hnorm
   have heq : (∑ x ∈ S, if newtonWeight d L x=m then a x else 0)=0 := by
-    rw [← hface]
-    apply Finset.sum_congr rfl
-    intro x hx
-    have h := hm x hx
-    have he : newtonWeight d L x-m=0 ↔ newtonWeight d L x=m := by omega
-    simp [he]
+    calc
+      _ = ∑ x ∈ S, if newtonWeight d L x-m=0 then a x else 0 := by
+        apply Finset.sum_congr rfl
+        intro x hx
+        have h := hm x hx
+        have he : newtonWeight d L x-m=0 ↔ newtonWeight d L x=m := by omega
+        simp [he]
+      _ = 0 := hface
   exact PCDQ_NEWTON_FACE_DEGREE_LOWER_BOUND S a d L m hL ha ⟨y,hy,rfl⟩ heq
 
 #print axioms PCDQ_NEWTON_FACE_OF_RELATION
