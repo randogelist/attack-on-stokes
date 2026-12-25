@@ -12,6 +12,8 @@ import Mathlib.RingTheory.ZMod.Torsion
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Data.Nat.Prime.Pow
+import Mathlib.Data.Nat.GCD.Basic
+import Mathlib.RingTheory.Coprime.Basic
 
 /-!
 # MO-428490 native operator precompile surface
@@ -87,6 +89,20 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.fib_coprime_fib_succ
 
 
+
+/-! ## Euclidean gcd induction and coprime cancellation -/
+#check Nat.gcd.induction
+#check Nat.gcd_rec
+#check Nat.gcd_dvd_left
+#check Nat.gcd_dvd_right
+#check Nat.dvd_gcd
+#check Nat.Coprime.coprime_dvd_left
+#check Nat.Coprime.coprime_dvd_right
+#check Nat.Coprime.dvd_of_dvd_mul_left
+#check Nat.Coprime.dvd_of_dvd_mul_right
+#check Nat.gcd_sub_self_left
+#check Nat.gcd_self_sub_left
+
 /-! ## Pell recurrence (the c=4 Lucas-U specialization) -/
 #check Pell.pell
 #check Pell.xn
@@ -94,6 +110,7 @@ retain compatible compiled artifacts on the native E cache.
 #check Pell.yn_zero
 #check Pell.yn_one
 #check Pell.yn_succ
+#check Pell.xn_add
 #check Pell.yn_add
 #check Pell.yz_sub
 #check Pell.yn_succ_succ
