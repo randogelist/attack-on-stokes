@@ -10997,3 +10997,126 @@ Add a diagnostic branch parallel to the deterministic HM route:
 This branch is mathematically exact and may supply useful
 average-case estimates. It does not close the uniform PAP
 inequality, and the active primitive WX remains one.
+
+
+
+## 357. D417 — Exact divisor expansion of the two-point roughness kernel
+
+For d≥1 define
+  L_z(d)=∏_{q≤z}
+       (1−1/q) if q|d,
+       (1−2/q) if q∤d.
+Since the q=2 factor vanishes when d is odd,
+  L_z(d)=0 for odd d.
+
+For q≥3,
+  (1−1/q)/(1−2/q)=1+1/(q−2).
+Let
+  c_z=(1/2)∏_{3≤q≤z}(1−2/q),
+and for odd squarefree e supported on primes q≤z put
+  a(e)=∏_{q|e}1/(q−2), a(1)=1.
+Then the exact finite divisor expansion is
+  **L_z(d)=c_z 1_{2|d}
+       Σ_{e|d, e|∏_{3≤q≤z}q} a(e).**
+
+This converts the D415 two-point singular kernel into a
+positive divisor sum. Also c_z≍1/(log z)^2 by Mertens'
+product estimate for the dimension-two local product.
+
+
+## 358. D418 — Exact triangular multiple-counting function
+
+For an integer m≥1 define
+  T_B(m)=Σ_{1≤d<B, m|d}(B−d).
+Let K_m=floor((B−1)/m). Then
+  T_B(m)=K_m B−m K_m(K_m+1)/2.
+
+Using D417 in the D415 variance identity and interchanging
+finite sums gives the exact formula
+  Var_R(F_R−H N_R)
+   =B V(z)(H−H_2)
+     +2c_z Σ_{e≤B, e odd squarefree, P^+(e)≤z}
+        a(e) [
+          Σ_{z<p≤x} T_B(2ep)/p
+            − H_2 T_B(2e)
+        ],
+where
+  H=Σ_{z<p≤x}1/p,
+  H_2=Σ_{z<p≤x}1/p².
+
+The identity uses gcd(p,2e)=1, so 2e|d and p|d
+are equivalent to 2ep|d. No asymptotic or error term occurs.
+
+This is a positive-divisor expansion of the exact covariance
+variance. The bracket may have either sign; the total is
+nonnegative by its original variance representation.
+
+
+## 359. D419 — Main-term cancellation in the triangular kernel
+
+For every m≥1, with K=floor((B−1)/m),
+  T_B(m)=K B−mK(K+1)/2.
+Writing B=Km+r with 1≤r≤m gives
+  T_B(m)=mK(K−1)/2+Kr.
+
+In particular,
+  T_B(m)=B²/(2m)+O(B+m)
+uniformly in m, with an absolute implied constant.
+
+Since p∤2e,
+  B²/(2·2ep·p) = B²/(4e p²)
+and
+  H_2·B²/(2·2e)=B²H_2/(4e).
+Thus the leading continuous terms cancel exactly in
+  Σ_p T_B(2ep)/p − H_2 T_B(2e).
+
+The remaining bracket is bounded crudely by
+  O(B Σ_{z<p≤x}1/p + B H_2 + Σ_p ep/p + eH_2),
+with the final terms retained only when 2ep≤B.
+Since H=O(1) and H_2≪1/(z log z), this is at most
+  O(B + e x²?),
+and the trivial uniform estimate must be stated more carefully
+when 2ep>B (then T_B(2ep)=0).
+
+A safe bound from |T_B(m)−B²/(2m)|≪B+m is
+  |bracket|
+   ≪ B H + Σ_{p:2ep≤B} e p/p
+      + H_2(B+e)
+   ≪ B + e·π(B/(2e)) + H_2(B+e).
+The prime-count term is at most B/(2e), so this is O(B)
+uniformly in e≤B.
+
+Therefore D418 implies the crude variance bound
+  Var_R(F_R−H N_R)
+    ≪ B V(z) + c_z B Σ_{e≤B}a(e).
+
+Rankin's bound gives
+  Σ_{e≤B}a(e)
+   ≤ B ∏_{3≤q≤z}(1+a(q)/q)
+   ≤ C B,
+because a(q)/q=1/[q(q−2)] and the product converges.
+Hence
+  Var_R(F_R−H N_R)
+    ≪ B/log z + B²/(log z)^2.
+
+This does not yield the uniform PAP bound, but it gives a
+fully explicit second-moment scale over global CRT translations.
+The B²/log² z term is of the same order as (E N_R)^2, so
+Chebyshev does not force the exceptional translation set
+to be empty. A stronger cancellation estimate in the
+triangular bracket is required.
+
+
+## 360. Canonical spine update — divisor-expanded CRT variance
+
+The exact diagnostic branch is now:
+  D413: exact CRT mean;
+  D414: exact covariance;
+  D415: difference grouping;
+  D417: positive divisor expansion of L_z(d);
+  D418: exact triangular multiple sum;
+  D419: cancellation of continuous main terms and variance scale.
+
+D417-D418 are exact. D419's O(B) bracket estimate is a
+crude bound; its resulting variance is not strong enough for
+uniform PAP. No closure is inferred.
