@@ -2687,3 +2687,100 @@ NATIVE LEANER-01 RESULT — CONDITIONAL FORMAL CLOSURE
   CANONICAL SPINE:
     Erdos687Jacobs/ERDOS687_ACTIVE_SPINE.md updated with run evidence.
   Remaining WX endpoints: 1.
+
+
+TWENTIETH CROSS-INFERENCE PASS: RR-GRH PROGRESSION ESTIMATES AND THE D12 TRANSFER TEST
+
+  RR INPUT AUDIT
+    Source:
+      rh-red/m40/GRH-RR-M40-B-Tier.md
+    Under Dirichlet GRH, for each modulus q>=2 the paper derives
+      P_q(y)+Q_q(y)
+        = y^2/(2 phi(q))
+          + O(y^(3/2) (Z_q+E_q(y))),
+    where
+      P_q(y)=sum_{p=1 mod q}(y-p)_+ log p,
+      Q_q(y)=sum_{p^k=1 mod q,k>=2}(y-p^k)_+ log p,
+      E_q(y)=
+        [7+3log q+(1+log q/log 2)log y]/sqrt(y)
+        +(26+log q)/y.
+    This is an integrated, smoothed prime-progression estimate, conditional
+    on Dirichlet GRH. It is not itself an unsmoothed short-interval
+    asymptotic for pi(y+h;q,1)-pi(y;q,1). Extracting such a statement
+    requires a differencing/monotonicity argument and an admissible h-range.
+    The moving-prime FRONTIER_WITNESS theorem has its own Siegel-Walfisz
+    and translated two-form-sieve proof; do not silently identify the
+    two estimates or transfer its uniformity to the RR formula.
+
+  D69 — ERDOS687_RR_SMOOTHED_PROGRESSION_SUPPLY
+    For fixed q, the RR-GRH paper gives the above Riesz-mean estimate
+    with explicit modulus-dependent error. Its main term is
+      y^2/(2 phi(q)).
+    Thus the weighted prime supply in a single reduced residue class
+    has the expected density 1/phi(q) at the integrated level.
+    Classification: CX_DirichletGRH + paper-level analytic input.
+    Existing M40 derivation supplies the paper argument and related
+    Lean components, but the complete theorem is not a D12 occupancy
+    estimate and its exact native scope must be read from its matching
+    RR/M40 worker receipts.
+
+  D70 — ERDOS687_AP_SUMMATION_LOSES_SPARSE_CLASS_GAIN
+    If one partitions primes among all phi(q) reduced residue classes
+    modulo q and sums the corresponding main terms, then
+      phi(q) * (y^2/(2 phi(q))) = y^2/2.
+    Thus the 1/phi(q) gain of one progression is exactly cancelled when
+    all classes are restored. An adversarial assignment a_p is not
+    restricted to a selected residue class of p modulo q.
+    Therefore RR progression supply alone cannot bound the D12 hit count
+      C_p(a_p)=#{n in S_(p-1): n=a_p mod p}.
+    Classification: AX, exact scope and normalization audit.
+
+  D71 — ERDOS687_RR_TO_SURVIVOR_INCIDENCE_ADAPTER
+    Required bridge if RR is to prove D12:
+      Given the actual sifted set
+        S_z={n<=N: n!=a_r (mod r) for every r<=z},
+      establish a uniform estimate for
+        sum_{p in P(q,b;X)} #{n in S_z: n=a_p (mod p)}
+      for arbitrary residue labels a_p, with the error small enough for
+      the D16 weighted budget.
+    RR controls the prime variable p in progressions. The incidence
+    expression also depends on the arbitrary labels a_p and the
+    nonperiod-complete sifted set S_z. A valid adapter must connect
+    those two different variables, e.g. by a bilinear/dispersion
+    identity in which the p-progression weights act on the residue-hit
+    indicators. No such identity with a proved error bound has yet been
+    derived from the RR source.
+    Status: WX provider candidate / transfer gap; not an additional
+    independent primitive beyond D12.
+
+  D72 — ERDOS687_FIXED_MODULUS_VS_MOVING_MODULUS_AUDIT
+    The RR formula's error contains Z_q and E_q(y), with explicit
+    log(q)-dependence. A moving choice q=q(X) is legitimate only after
+    proving the constants and all thresholds uniformly over that range.
+    The M40 paper's fixed-q derivation cannot alone justify arbitrary
+    q(X). FRONTIER_WITNESS separately states a uniform moving range
+    q=M^k<=log(X)^A and a short-window count, with its own inputs.
+    Therefore use the moving theorem for moving q unless a uniform
+    RR specialization is separately proved.
+    Classification: AX, scope audit.
+
+  RESEARCH CONSEQUENCE
+    RR-GRH can supply a stronger prime progression main term and
+    potentially sharper errors for a selected family. It does not by
+    itself control arbitrary survivor incidences. Summing all residue
+    classes removes the sparsity gain. The only viable D12 use is a
+    proved dispersion/transfer adapter that retains the arbitrary
+    a_p labels and the actual S_z structure.
+    The prime-root density theorem is a separate branch: it concerns
+    roots of p -> minFac(2^p-1), and its density input is a two-prime
+    sieve. It does not give a congruence law for the arbitrary a_p in
+    Erdős 687.
+
+  UPDATED SPINE
+    Primary arithmetic obligation remains D12.
+    D69: CX_DirichletGRH progression supply, side input.
+    D70: AX, proves no direct summation shortcut.
+    D71: transfer adapter needed, candidate provider.
+    D72: AX, moving-modulus uniformity warning.
+    None of D69-D72 closes D12 or changes its WX status.
+    Remaining WX endpoints: 1.
