@@ -114,13 +114,13 @@ theorem BD_schedule_shell_positive (j : ℕ) :
 
 theorem BD_schedule_shell_gap (j : ℕ) :
     2*(schedule A r).shell j ≤ (schedule A r).shell (j+1) := by
-  have h := (chosenStage A r (j+1)).shellMin
-  rwa [BD_state_next] at h
+  change 2*(chosenStage A r j).q ≤ (chosenStage A r (j+1)).q
+  exact (chosenStage A r (j+1)).shellMin
 
 theorem BD_schedule_scale (j : ℕ) :
     (((schedule A r).c : ℝ)+1)*cylinderRadius ((schedule A r).depth (j+1)) <
       (2*((schedule A r).shell j : ℝ))^(-t) := by
-  simpa [schedule,BD_state_next] using (chosenStage A r j).scale
+  simpa [schedule,BD_state_next,show (2:ℝ)+1 = 3 by norm_num] using (chosenStage A r j).scale
 
 theorem BD_schedule_local (j : ℕ) (w : Word ((schedule A r).depth j)) :
     LocalCollisionEstimate (stepLE (schedule A r) j)
@@ -135,7 +135,7 @@ theorem BD_schedule_depth_slack (v : ℝ)
 /-- The finite occupancy estimate alone gives the lower branch at every
 positive s strictly below its controlled exponent u (s ≤ 1).
 No lower-dimensional inequality is assumed. -/
-theorem BD_lower_from_cofinal_occupancy
+theorem BD_lower_from_cofinal_occupancy (A : CofinalOccupancy t u K)
     (s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) (hsu : s < u) (ht : 0 < t)
     (hK : 0 ≤ K) :
     ENNReal.ofReal s ≤ dimH (approximationSet t) := by
