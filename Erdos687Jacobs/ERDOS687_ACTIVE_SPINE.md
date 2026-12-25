@@ -1008,3 +1008,27 @@ budget. D117 handles exact zero modes only; nonzero prime sums remain.
 
 D117 is AX exact algebra. Weighted-majorant compatibility and D100
 prime-character summation remain WX. No Lean source delta; no build.
+
+
+## 39. D118 full-Boolean optimizer and lcm coefficient identity
+
+On full squarefree Boolean support, D96 gives λ_d*=μ(d).
+For α_l=Σ_{lcm(d,e)=l}λ_d*λ_e*, each q|l contributes the
+three membership patterns with signed sum -1. Thus
+  α_l=μ(l), and |α_l|=1.
+The D117 absolute majorant is exactly W(l)=1, so the complete
+zero-resonance sum factors into
+  ∏_{q∈P}(1+F_q(A))-∏_{q∈P}(1+1/q).
+
+This removes coefficient growth on full Boolean support. It does not
+solve the modulus-range problem: if P contains all primes through u,
+the largest modulus is ∏_{q≤u}q=exp(θ(u)), too large for the intended
+uniform prime-character estimate. Truncated support controls modulus
+size but loses the exact Möbius lcm coefficients.
+
+Candidate next step: full Boolean support on blocks B with
+∏_{q∈B}q≤P^(1-δ), plus a rigorously controlled cross-block/tail
+decomposition. Naive multiplication of block bounds is not valid.
+
+D118 is AX exact algebra. Block transfer and D100 weighted prime sums
+remain WX. No Lean source delta; no compilation request.
