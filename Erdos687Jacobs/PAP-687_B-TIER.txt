@@ -7347,3 +7347,109 @@ is itself part of the quantitative HM proof and is not established.
 
 Status: D319-D320 exact identities/bounds; D321 donor attachment
 map with explicit transfer gap. Active WX unchanged.
+
+
+
+## 246. D322 — Collision-rank stratification of the local moment kernel
+
+Let a tuple modulo p induce a partition π={B_1,…,B_r} of
+{1,…,m}, with block sizes s_j and collision rank c=m−r.
+The exact local centered kernel is
+  K_{p,m}(π)
+   = Σ_{j=1}^r (1−1/p)^{s_j}(−1/p)^{m−s_j}
+       +(p−r)(−1/p)^m.
+
+Since max_j s_j≤c+1, each occupied-block term has absolute
+value at most p^{−(r−1)}. Hence
+  |K_{p,m}(π)| ≤ r p^{−(r−1)} + p^{1−m}.
+
+This bound distinguishes low-rank and high-rank collision
+patterns. For c small, r=m−c is large and the kernel has strong
+prime-power decay. For c large, the kernel decay weakens, but
+the congruence constraints are more numerous.
+
+For a fixed partition with r blocks, the number of tuples in
+an interval of length B satisfying all within-block congruences
+modulo p is at most
+  B^r (B/p+1)^{m−r},
+by choosing one representative coordinate per block and then
+counting each remaining coordinate in its prescribed residue
+class. This is an upper bound; it ignores exact inequalities
+between distinct blocks and the roughness restriction.
+
+Combining the two gives a finite rank-stratified majorant.
+However, the resulting bound is too crude at the D145/D148
+moment scale and does not preserve the alternating partition
+kernel. It is not a proof of HM.
+
+
+## 247. D323 — Exact one-merge kernel difference
+
+Suppose π has r blocks and π' is obtained by merging two
+blocks of sizes a and b into one block of size a+b, with
+a+b≤m. All other block sizes are unchanged.
+
+The exact difference of local kernels is
+  K_{p,m}(π')−K_{p,m}(π)
+   = (1−1/p)^{a+b}(−1/p)^{m−a−b}
+     −(1−1/p)^a(−1/p)^{m−a}
+     −(1−1/p)^b(−1/p)^{m−b}
+     +(−1/p)^m.
+
+This follows because the merged partition replaces two occupied
+residue classes by one, while the number of unoccupied residue
+classes increases by one. It is an exact identity.
+
+Factorizing with u=1−1/p and v=−1/p gives
+  Δ_{a,b}
+    = u^{a+b}v^{m-a-b}
+      −u^a v^{m-a}
+      −u^b v^{m-b}
+      +v^m.
+
+Equivalently,
+  Δ_{a,b}
+    = (u^a−v^a)(u^b−v^b)v^{m-a-b}.
+
+Thus
+  |Δ_{a,b}| ≤ 1
+and, more usefully,
+  |Δ_{a,b}| ≤ (1+1/p)^2 p^{−(m-a-b)}
+for p≥2, since |u^a−v^a|≤u^a+|v|^a≤1+1/p.
+
+This identifies the local weight of a single merge. Repeated
+merges can be telescoped along any spanning forest of the
+collision partition. The resulting bound depends on the
+merge sizes and tree order, not merely on the number of
+exceptional primes.
+
+No estimate for the sum over tuples is inferred.
+
+
+## 248. D324 — Merge-tree expansion and its limitation
+
+For each tuple and exceptional prime p, choose a spanning forest
+on the integer-equality blocks that are merged modulo p. Telescoping
+the one-merge identity D323 along its edges gives
+  K_{p,m}(π_p)−K_{p,m}(π_Z)
+    = Σ_{e in a chosen merge forest} Δ_e(π_e,p),
+where π_e is the intermediate partition immediately before
+the merge e.
+
+The number of merge edges is at most m−1. Every edge joins two
+distinct integer values whose difference is divisible by p.
+Therefore every edge prime is attached to a nonzero tuple
+difference, as in D320.
+
+This representation is exact once a deterministic merge order
+is fixed. It replaces a whole-partition jump by elementary
+two-block merge weights.
+
+Limitation: the chosen merge forest/order depends on the tuple
+and p. Summing absolute values over edges loses cancellation
+between different merge orders and between the baseline and
+collision terms. A useful estimate must group tuples by their
+difference graph before taking absolute values.
+
+D322-D324 are exact local algebra and combinatorial reductions.
+The uniform weighted graph sum remains the same active PAP-687 WX.
