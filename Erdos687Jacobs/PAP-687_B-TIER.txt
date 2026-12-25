@@ -11837,3 +11837,15 @@ strict margin. The package root imports the module.
 
 This remains source-only pre-Lean preparation. No native build,
 worker request, or evidence promotion. One primitive WX remains.
+
+
+## 385. FROZEN_ERDOS_MIN — incidence-to-adjoint Gram interface
+
+Prepared module `Erdos687Jacobs.Spine.FrozenErdosMinAdjoint` instantiates
+the existing finite centered-incidence and sparse-adjoint operators.
+It gives exact finite identities from the selected discrepancy pairing
+to the constant-vector sum of the sparse adjoint, and from its L2
+energy to the selected prime-pair Gram. The analytic operator norm
+estimate and the constant-vector Cauchy step remain explicit; neither
+is claimed from the Gram identity alone. The module is imported by
+the package root. Source-only pre-Lean; no native build or BX promotion.
