@@ -1942,3 +1942,13 @@ PROPOSED CACHE/LEANER-01 ORDER (not yet submitted)
  D06 is the real remaining construction; even one successful finite
  switch (or arbitrarily many unrelated examples) does not discharge it.
  No red signal. Delta Lean lines +0 (source indexing only).
+
+FIBER SWITCHING PRECOMPILE R1 (09:04 CET)
+FiberSwitching.lean +276 Lean lines, source a5ab3bee7dfbf8b46fdbbd36c3892d8de3ede9aa.
+https://github.com/randogelist/test/actions/runs/51752201341
+Actual mixed-radix carrier/spectrum encodings, cancellation using the
+native FRONTIER_WITNESS DFT Gram, full product digit orthogonality,
+integer phase split, cardinal identities, and direct gridCyclotomicPair
+receiver. Submitted to leaner-e-01; verification pending.
+This constructs only a finite switch from supplied spectral fibers.
+B01 all-depth nonperiodic hole-preserving construction remains open.
