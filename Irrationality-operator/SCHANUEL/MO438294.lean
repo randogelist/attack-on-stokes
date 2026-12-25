@@ -16,6 +16,7 @@ independent verification https://math.mit.edu/~drew/schanuel/
 noncomputable section
 namespace MO438294
 open IntermediateField
+open scoped IntermediateField.algebraAdjoinAdjoin
 
 def SchanuelInput : Prop :=
   ∀ (n : ℕ) (z : Fin n → ℂ), LinearIndependent ℚ z →
@@ -98,7 +99,11 @@ theorem independent_of_adjoin_trdeg (v : Fin 2 → ℂ)
       exact ⟨w i, ⟨i, rfl⟩, rfl⟩
   have hmap : L.map K.val = K := by
     change (adjoin ℚ (Set.range w)).map K.val = K
-    rw [IntermediateField.adjoin_map, himg]
+    calc
+      (adjoin ℚ (Set.range w)).map K.val =
+          adjoin ℚ (K.val '' Set.range w) :=
+        IntermediateField.adjoin_map ℚ (Set.range w) K.val
+      _ = K := congrArg (adjoin ℚ) himg
   have htop : L = ⊤ := by
     apply top_unique
     intro x _
@@ -120,7 +125,9 @@ theorem independent_of_adjoin_trdeg (v : Fin 2 → ℂ)
     simpa [K] using hv
   have hw := (Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite ℚ w hcard)
   have hi := (isTranscendenceBasis_iff_algebraicIndependent_isAlgebraic.mp hw).1
-  simpa [w, Function.comp_def] using hi.map' (f := K.val) K.val.injective
+  have hm := hi.map' (f := K.val) K.val.injective
+  change AlgebraicIndependent ℚ v at hm
+  exact hm
 
 /-- Exact reduction to the rank-two input, with no numerical approximation. -/
 theorem MO_438294_from_schanuel (hS : SchanuelInput) : endpoint := by
