@@ -14,7 +14,7 @@ noncomputable section
 namespace NowhereDenseSpectralNative
 
 open MeasureTheory Set Filter Real VectorFourier
-open scoped ENNReal Topology ContDiff FourierTransform SchwartzMap ComplexInnerProductSpace
+open scoped ENNReal BigOperators Topology ContDiff FourierTransform SchwartzMap ComplexInnerProductSpace
 
 abbrev Y (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
@@ -82,7 +82,9 @@ theorem NDS_GL_euclidean_indicator_energy {d : ℕ} (S : Set (Y d))
       ((𝓕 w : Lp ℂ 2 (volume : Measure (Y d))) : Y d → ℂ) := by
     filter_upwards [NDS_GL_forward_ae_eq_L2_of_integrable w hwint] with t ht
     exact (fourier_congr_ae hw.symm t).trans ht
-  have hsq := hfour.mono (fun x hx => congrArg (fun z : ℂ => ‖z‖^2) hx)
+  have hsq : (fun t => ‖𝓕 (S.indicator (fun _ => (1 : ℂ))) t‖^2) =ᵐ[volume]
+      (fun t => ‖(𝓕 w : Lp ℂ 2 (volume : Measure (Y d))) t‖^2) :=
+    hfour.mono (fun x hx => congrArg (fun z : ℂ => ‖z‖^2) hx)
   obtain ⟨hif,hEf⟩ := NDS_GL_real_energy_of_L2 (𝓕 w)
   have hEw : ‖w‖^2 = volume.real S := by
     rw [← (NDS_GL_real_energy_of_L2 w).2,← integral_indicator_one hm]
@@ -93,8 +95,59 @@ theorem NDS_GL_euclidean_indicator_energy {d : ℕ} (S : Set (Y d))
   refine ⟨hif.congr hsq.symm,?_⟩
   rw [integral_congr_ae hsq,hEf,Lp.norm_fourier_eq,hEw]
 
+/-- Actual measure-preserving coordinate equivalence. -/
+def GL_euclideanEquiv (d : ℕ) : X d ≃ᵐ Y d :=
+  MeasurableEquiv.toLp 2 (Fin d → ℝ)
+
+theorem NDS_GL_euclidean_volume_preserving (d : ℕ) :
+    MeasurePreserving (GL_euclideanEquiv d) volume volume :=
+  (EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp (Fin d)).symm
+
+theorem NDS_GL_euclidean_phase {d : ℕ} (x t : X d) :
+    Complex.exp ((↑(-2 * Real.pi * inner ℝ (GL_euclideanEquiv d x)
+      (GL_euclideanEquiv d t)) : ℂ) * Complex.I) = exponentialCharacter (-t) x := by
+  have hd : inner ℝ (GL_euclideanEquiv d x) (GL_euclideanEquiv d t) =
+      ∑ i, t i*x i := by
+    change inner ℝ (WithLp.toLp 2 x : Y d) (WithLp.toLp 2 t : Y d) = _
+    rw [EuclideanSpace.inner_toLp_toLp]
+    simp [dotProduct]
+  have hs : (∑ i, (-t) i*x i) = -(∑ i, t i*x i) := by
+    simp [Pi.neg_apply,neg_mul,Finset.sum_neg_distrib]
+  rw [hd,exponentialCharacter,hs]
+  congr 1
+  push_cast
+  ring
+
+/-- Scalar Fourier transform of the actual transported Lebesgue indicator. -/
+theorem NDS_GL_fourier_coordinate {d : ℕ} (A : Set (X d))
+    (hA : MeasurableSet A) (t : X d) :
+    𝓕 (((GL_euclideanEquiv d).symm ⁻¹' A).indicator (fun _ => (1 : ℂ)))
+      (GL_euclideanEquiv d t) = literatureFourier (volume.restrict A) t := by
+  let e := GL_euclideanEquiv d
+  let S := e.symm ⁻¹' A
+  change 𝓕 (S.indicator (fun _ => (1 : ℂ))) (e t) = _
+  rw [fourier_eq',literatureFourier,← integral_indicator hA]
+  rw [← (NDS_GL_euclidean_volume_preserving d).integral_comp'
+    (fun y : Y d => Complex.exp ((↑(-2 * Real.pi * inner ℝ y (e t)) : ℂ) *
+      Complex.I) • S.indicator (fun _ => (1 : ℂ)) y)]
+  apply integral_congr_ae
+  filter_upwards [] with x
+  change Complex.exp ((↑(-2 * Real.pi * inner ℝ (e x) (e t)) : ℂ) *
+    Complex.I) • S.indicator (fun _ => (1 : ℂ)) (e x) =
+    A.indicator (exponentialCharacter (-t)) x
+  rw [NDS_GL_euclidean_phase x t]
+  have hm : e x ∈ S ↔ x ∈ A := by simp [S]
+  by_cases hx : x ∈ A
+  · rw [indicator_of_mem (hm.mpr hx),indicator_of_mem hx]
+    simp
+  · rw [indicator_of_notMem (fun hy => hx (hm.mp hy)),indicator_of_notMem hx]
+    simp
+
 #print axioms NDS_GL_forward_ae_eq_L2_of_integrable
 #print axioms NDS_GL_real_energy_of_L2
 #print axioms NDS_GL_euclidean_indicator_energy
+#print axioms NDS_GL_euclidean_volume_preserving
+#print axioms NDS_GL_euclidean_phase
+#print axioms NDS_GL_fourier_coordinate
 
 end NowhereDenseSpectralNative
