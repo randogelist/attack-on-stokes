@@ -288,3 +288,116 @@ The k-range for \(a+kp\in[1,y]\) depends on the representative a∈[0,p). Theref
 Do not write or import D84 Lean source yet. The finite D84 theorem is straightforward once the exact two-point CRT lemma is formalized, but it does not advance the open multi-occupancy estimate. The next meaningful source-level Lean module should wait until D89 has a paper-level upper bound with a stated range and error.
 
 Static preparation only: no Lean/Lake/kernel execution, no CI submission, no evidence promotion.
+
+
+## 14. D88 endpoint correction — exact complete-block decomposition
+
+Fix a prime p≤y and write
+
+\[
+y+1=Kp+r,\qquad 0\le r<p.
+\]
+
+For each residue representative a∈{0,...,p-1}, the integers in [1,y] congruent to a modulo p are exactly a+kp with admissible k.
+
+The common complete k-window is
+
+\[
+J_p=\{1,\ldots,K-1\}.
+\]
+
+Indeed, for every a∈[0,p-1] and k∈J_p,
+
+\[
+1\le kp\le a+kp\le (k+1)p-1\le Kp-1\le y.
+\]
+
+All remaining valid points occur in at most two boundary positions:
+- k=0, possible only for a≥1;
+- k=K, possible only for a≤r-1.
+
+Therefore, if T_p(a) is the full fiber size and T_p^∘(a) counts only k∈J_p, then
+
+\[
+T_p^\circ(a)\le T_p(a)\le T_p^\circ(a)+2.
+\]
+
+This is an exact decomposition, not an asymptotic boundary estimate.
+
+For each r-element subset \(A\subseteq J_p\), define
+
+\[
+G_{p,A}=\{a\in\{0,\ldots,p-1\}:
+a+kp\in S\text{ for every }k\in A\}.
+\]
+
+Then the fixed-window moment identity is exactly
+
+\[
+\boxed{
+\sum_{a=0}^{p-1}\binom{T_p^\circ(a)}r
+=
+\sum_{\substack{A\subseteq J_p\\|A|=r}}|G_{p,A}|.
+}
+\]
+
+For every prime q≤u, the condition \(a+kp\in S\) forbids the residue
+
+\[
+a\equiv a_q-kp\pmod q.
+\]
+
+Let \(\nu_q(A)\) be the number of distinct residues among these values as k ranges over A. Then
+
+\[
+|G_{p,A}|
+\le
+\#\{0\le a<p:
+a\text{ avoids }\nu_q(A)\text{ forbidden classes mod every }q\le u\}.
+\]
+
+If q>|J_p|, the k values are distinct modulo q, and p is invertible modulo q, so \(\nu_q(A)=r\). In particular this holds for all q>L_p where \(L_p=|J_p|\).
+
+This is the canonical finite high-moment formulation. It removes the previous ambiguity about the k-window and makes the boundary cost exactly 2.
+
+## 15. D90 — fixed-window high-moment receiver
+
+A sufficient theorem for the D12 large-prime stage would be a uniform estimate for all p∈(u,x], all r-element A⊆J_p, and all prior residue assignments:
+
+\[
+|G_{p,A}|
+\le
+\mathcal U(p,r,L_p,u),
+\]
+
+where \(\mathcal U\) exploits the r distinct forbidden classes for every q>L_p and is strong enough that the resulting moment bound implies
+
+\[
+\max_{a\bmod p}T_p(a)
+\le
+\frac{y}{p(\log y)^2}\,\operatorname{polyloglog}(x)
+\]
+
+or, more directly, that the sum of the selected adversarial fibers over p is below the available survivor margin.
+
+The exact moment inequality gives
+
+\[
+\binom{\max_a T_p^\circ(a)}r
+\le
+\sum_{a\bmod p}\binom{T_p^\circ(a)}r
+=
+\sum_{|A|=r}|G_{p,A}|.
+\]
+
+Thus any valid upper bound on the right controls the maximum fiber. Add 2 for the two boundary blocks.
+
+The missing input is a uniform upper-bound sieve for the parameter a in an interval of length p with r forbidden residues modulo each q in a range extending past L_p. Fixed-dimensional sieve estimates do not immediately allow r to grow with p, and fixed r leaves a factor p^(1/r) after taking the r-th root.
+
+D90 is a receiver specification, not a proved theorem.
+
+## 16. PRELEAN decision
+
+The exact fixed-window identity is now ready for a future Lean module, but formalizing it does not advance arithmetic closure by itself. Do not write the module until D90 has a proved analytic bound with explicit parameter range, level, and remainder.
+
+No local Lean/Lake/kernel execution. No CI submission. No evidence promotion.
