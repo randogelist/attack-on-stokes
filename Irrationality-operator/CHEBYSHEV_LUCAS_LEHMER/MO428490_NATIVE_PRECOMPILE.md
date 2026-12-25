@@ -245,3 +245,48 @@ New immutable request:
 Read-back verification of request fields is pending this document update.
 State is SUBMITTED after publication only; worker lifecycle and cache receipt
 remain UNKNOWN. This remains PRECOMPILE_ONLY.
+
+
+## Pell / c=4 Lucas-U donor expansion — request #05
+
+Expanded NativeImports/MO428490.lean with the native Pell recurrence
+for parameter a=2. Its y-coordinate sequence has:
+  yn(0)=0
+  yn(1)=1
+  yn(n+2)=4*yn(n+1)-yn(n)
+which matches the c=4 Lucas-U recurrence U_n(4).
+
+Attached declarations:
+  Pell.pell
+  Pell.xn
+  Pell.yn
+  Pell.yn_zero
+  Pell.yn_one
+  Pell.yn_succ
+  Pell.yn_add
+  Pell.yz_sub
+  Pell.yn_succ_succ
+  Pell.xy_coprime
+  Pell.y_dvd_iff
+  Pell.y_mul_dvd
+  Pell.dvd_of_ysq_dvd
+  Pell.yn_modEq_two
+
+In particular, y_dvd_iff gives exact divisibility detection by indices,
+and yn_add / yz_sub give addition and subtraction identities. These
+are strong inputs for deriving the c=4 gcd/valuation structure. Do not
+mislabel y_dvd_iff alone as the full strong-divisibility gcd theorem.
+
+Static source check: every added #check name was found in the pinned
+PellMatiyasevic source.
+
+Immutable request:
+  mo428490-native-precompile-e04-20261225-05
+  source commit 97b72fbd8e3229da7a4452a9a1c3a2983bbe3ce6
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  scheduler publication acknowledgement ff90e1f34d7d3387e93391389987ddbcffdbdc81
+
+Request read-back and execution state are recorded separately. This
+remains PRECOMPILE_ONLY; it does not compile candidate proof files.
