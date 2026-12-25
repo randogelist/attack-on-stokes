@@ -1,0 +1,129 @@
+# mo-152672 proof spine
+
+## Frozen root
+
+The public endpoint remains `OMA.S_mo_152672.mainStatement` in
+`Mo152672/Main.lean`. Its proposition is unchanged. The package root
+`Mo152672.lean` is an import aggregation target, not a proof of the root.
+
+## Verified baseline
+
+- Source revision: `7b7aaee17a50cc998964c20089dce0933467c924`
+- Leaner-07 run: `51741918980`
+- Request: `mo152672-transport-diagonal-e07-20261225-r13`
+- Target: `+Mo152672:leanArts`
+- Toolchain: Lean 4.33.0
+- Result: native package build PASS, exit code 0.
+
+This certifies compilation of the source modules at that exact revision.
+It does not certify the Sobolev approximation theorem. S04, S09 and S10
+contain goal/contract definitions; compilation of those definitions is
+not proof of the goals they describe.
+
+## Revised dependency spine
+
+```text
+Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
+|
++-- B1: Compact localization
+|   +-- S01 CompactExhaustion
+|   +-- S02 SmoothPlateauCutoff
+|
++-- B2: Ordered weak calculus
+|   +-- S03 partialIter fold convention
+|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
+|   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
+|
++-- B3: Global integrability and regularization
+|   +-- S05 bounded L-infinity multiplier on Lp       [COMPILED LEMMA]
+|   +-- S06 translation continuity in finite Lp       [COMPILED LEMMAS]
+|   +-- S07 normalized bump / pointwise anchor        [COMPILED; not Lp convergence]
+|   +-- S07b strong Lp approximate identity           [OPEN]
+|   +-- S08 smooth convolution adapter                 [COMPILED LEMMA]
+|   +-- B3a weak derivative transport                 [OPEN; S09 is only its goal]
+|
++-- B4: Diagonal assembly
+|   +-- S10 finite derivative-index family             [COMPILED CONTRACT]
+|   +-- B4a common scale from finitely many Lp limits  [OPEN]
+|   +-- B4b exhaustion diagonal                        [OPEN]
+|
++-- Root: construct u_n and prove the exact mainStatement [OPEN]
+```
+
+## Corrections to the previous spine
+
+1. S07 is not a strong-Lp approximate identity theorem. It proves the
+   shrinking-radius fact and a pointwise convolution convergence anchor
+   for continuous functions. The general finite-p Lp convergence is a
+   separate open endpoint, S07b, to be proved from S06 and the integral
+   translation-average estimate.
+2. S04's `GlobalWeakLocalizationGoal` is a proposition describing the
+   desired result. It is not a theorem deriving that result from
+   `HasWeakPartial`. Split its proof into first-order product, ordered
+   induction, and the final cutoff-supported global test argument.
+3. S09's `WeakConvolutionTransportGoal` is also only a proposition.
+   The proof must establish differentiability under the integral with
+   explicit integrability/dominating hypotheses, then invoke global weak
+   integration by parts on the translated reflected kernel. Do not infer
+   transport from the goal definition.
+4. S10's finite index set is a compiled finite container. It does not yet
+   prove common-scale selection or exhaustion diagonal cofinality.
+
+## Next implementation order
+
+### Batch A — first-order weak product bridge
+
+For a coordinate i and test function φ, use χφ in the original weak
+identity. Establish:
+
+`∫ ((∂ᵢχ)u + χDᵢu) φ = -∫ χu (∂ᵢφ)`
+
+under explicit hypotheses:
+- χ is smooth with compact support contained in Ω;
+- φ is smooth and compactly supported;
+- the relevant local Lp representatives are locally integrable;
+- all integrals are justified on a compact subset of Ω containing
+  `tsupport χ ∩ tsupport φ`.
+
+Do not assume the derivative family has commuting mixed derivatives.
+Only permute derivatives of χ and φ, where smoothness justifies it.
+
+### Batch B — ordered higher derivatives
+
+Induct over the exact `List.finRange d` fold and the repeated coordinate
+iteration in `partialIter`. Keep the derivative order fixed. Prove the
+coordinatewise binomial recurrence before rewriting it as the product
+multi-index sum used by `localizedDerivative`.
+
+### Batch C — strong Lp approximate identity
+
+Use the compiled translation continuity S06 and prove the Bochner/integral
+norm estimate for the normalized bump:
+`‖ρₙ * f - f‖ₚ ≤ ∫ ρₙ(y) ‖T_y f - f‖ₚ dy`.
+Then use support shrinking and continuity at zero. Pointwise convergence
+for continuous functions is not a substitute.
+
+### Batch D — weak convolution transport
+
+For each α, prove the exact ordered derivative transport from global weak
+localization. State all integrability and kernel smoothness assumptions
+explicitly. Avoid applying the weak identity to a test function until its
+compact support and smoothness have been established.
+
+### Batch E — root assembly
+
+For each exhaustion stage choose a cutoff, mollify, and choose one radius
+for the finite set of α with |α|≤k. Diagonalize over stages and tolerances.
+Finally prove convergence on an arbitrary compact V⊂Ω by eventual
+exhaustion containment and the local identity χ=1 near V.
+
+## Evidence vocabulary
+
+- COMPILED: the exact source revision passed the native Lean build.
+- PROVED: a Lean theorem declaration with a kernel-checked proof exists.
+- GOAL/CONTRACT: a proposition or structure describing a future proof.
+- OPEN: no proof is present.
+- ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
+
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.
