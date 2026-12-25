@@ -484,3 +484,7 @@ roots = ["SCHANUEL.MO438294Bezout"]
 [[lean_lib]]
 name = "MO438294Numeric"
 roots = ["SCHANUEL.MO438294Numeric"]
+
+[[lean_lib]]
+name = "FiniteRelationLattice"
+roots = ["FINITE_RELATION_LATTICE.Core"]
