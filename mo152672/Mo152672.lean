@@ -8,6 +8,7 @@ import Mo152672.Spine.S04a_SmoothProductRule
 import Mo152672.Spine.S04b_PartialIterSingle
 import Mo152672.Spine.S04c_FirstOrderWeakProduct
 import Mo152672.Spine.S04d_CutoffTestSupport
+import Mo152672.Spine.S04e_LocalizedIntegrability
 import Mo152672.Spine.S05_GlobalMemLp
 import Mo152672.Spine.S06_TranslationContinuity
 import Mo152672.Spine.S07_StrongApproxIdentity
