@@ -1027,3 +1027,66 @@ Since the preceding 1619-line snapshot, +11 lines:
   +8 FixedPoints #check declarations
   +2 section spacing.
 Proof-source delta 0.
+
+
+## Native Lucas primality / primitive-order theorem donors — request #19
+
+Expanded NativeImports/MO428490.lean with:
+  lucas_primality
+  reverse_lucas_primality
+  lucas_primality_iff
+  orderOf_eq_of_pow_and_pow_div_prime
+  Nat.card_units_zmod_lt_sub_one
+  ZMod.isCyclic_units_prime
+  IsCyclic.exists_generator
+  orderOf_eq_card_of_forall_mem_zpowers
+  orderOf_dvd_iff_pow_eq_one
+
+The pinned native LucasPrimality source signatures were inspected.
+lucas_primality proves primality from a primitive-order certificate:
+  a^(p−1)=1
+  ∀ prime q|p−1, a^((p−1)/q)≠1.
+reverse_lucas_primality constructs such a witness from primality,
+and lucas_primality_iff packages the equivalence. This is not the
+same criterion as MO-428490's Chebyshev congruence, but it provides a
+native target interface if the Chebyshev/Lucas trace unit can be shown
+to generate the full unit group modulo N.
+
+orderOf_eq_of_pow_and_pow_div_prime is especially relevant: it turns
+a complete set of prime-divisor noncollapse checks into an exact
+multiplicative order. ZMod.isCyclic_units_prime and the generator
+theorems provide the reverse direction and primitive-root construction.
+
+Immutable request #19:
+  mo428490-native-precompile-e04-20261225-19
+  source commit 34111534be943c6593c5a275d9816167b298bebe
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-19.json
+  publication acknowledgement d5844ca69068f732db38776635531548a9e4c78a
+  request read-back SHA 25d1283e51d4c51974d6aad9655e8c5c3b7dbfd9
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no serious proof attempt is running.
+
+Updated twelve-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 239
+  total 1652
+Baseline 526 lines; net +1126 Lean lines.
+Since the preceding 1630-line snapshot, +22 lines:
+  +9 native Lucas/primitive-order #checks
+  +13 blank lines/section spacing in the donor module.
+Proof-source delta 0.
