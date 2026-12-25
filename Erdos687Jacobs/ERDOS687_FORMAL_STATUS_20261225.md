@@ -1,0 +1,192 @@
+# Erdős #687 — Formal status snapshot
+
+Date: 2026-12-25
+Branch: main
+Target: Maier–Pomerance covering-function bound
+Status class: conditional formal architecture; unconditional arithmetic proof open.
+
+## 1. Exact target
+
+Let
+`Y(x) = sSup {y | Green46.IsCoveredByResidues x y}`.
+
+Target:
+`Y(x) = O_ε(x * log(x)^(2+ε))` for every ε > 0.
+
+The selected upstream parent endpoint is R1.H1:
+there exist C >= 0 and a constant bound
+`Y(x) = O(x * log(x)^2 * (log(log(x)))^C)`.
+The existing parent-to-conjecture implication is the formal bridge from
+that parent endpoint to the requested target.
+
+## 2. Formal chain currently present
+
+### D12 input
+
+`UniformSurvivorCertificate B` is:
+for every x >= 2 and every assignment a of one forbidden residue
+to each prime p <= x, there exists 1 <= n <= B(x) such that
+`n % p != a(p) % p` for every p <= x.
+
+`D12Input` additionally carries a growth exponent C >= 0 and the
+R1.H1 bound `B(x) = O(x log(x)^2 (log(log(x)))^C)`.
+
+### Conditional receiver
+
+In `Erdos687Jacobs/Spine/ConditionalClosure.lean`:
+- `notCovered_of_survivor`: D12 survivor excludes every covering
+  interval of length at least B(x).
+- `Y_le_D12_bound`: D12 bounds the exact supremum Y.
+- `conditional_parent_of_D12`: D12 implies R1.H1.
+- `conditional_maier_pomerance_of_D12`: R1.H1 implies the target.
+
+These are explicit formal receiver declarations in source. Their exact
+native build evidence must be tied to the relevant package/run before
+claiming a current package PASS.
+
+### D90 finite-union receiver
+
+`D90Attempt.lean` contains:
+- `d90_exists_avoiding_large_primes`: if the sum of large-prime
+  residue-hit cardinalities is less than the initial survivor count,
+  some initial survivor avoids every remaining assigned class.
+- `D90LargePrimeBudget`: the aggregate occupancy inequality.
+- `d12Input_of_d90`: intended conversion from initial survivor data
+  plus that budget to D12Input.
+
+Important qualification: `d12Input_of_d90` takes
+`I : D90InitialSurvivorData`. This structure itself assumes the
+initial survivors, range bound, small-prime avoidance and growth
+estimate. No construction/proof of such an I is provided by this
+module. Therefore the source does NOT reduce the whole conjecture to
+one proved arithmetic estimate. It is a conditional receiver with
+initial-sieve data still to construct and an aggregate budget still
+to prove.
+
+The D90 source also currently has a compile error: declarations
+`d12Input_of_d90` and `d12_conditional_attempt` are written as
+`theorem` but return `D12Input : Type`, not a proposition. They must
+be ordinary definitions (or the carrier must be changed to Prop with
+a suitable encoding) before a successful build can be claimed.
+
+The sole explicit `sorry` in D90Attempt is
+`d95_d100_large_prime_budget`. This count does not count the
+unconstructed fields of `D90InitialSurvivorData` as solved.
+
+## 3. Arithmetic endpoint register
+
+The latest full B-Tier dossier's last explicit active WX register is
+PRELEAN ROUND 13:
+- D05 parent estimate.
+- D12 uniform survivor-conditioned first-removal estimate.
+- D15 periodic-to-short-interval transition.
+- D21 shifted survivor energy/variance bound.
+- D35 short-shift autocorrelation discrepancy.
+- D42 weighted gcd large-sieve bound.
+- D47 blockwise CRT transfer (candidate provider for D15).
+
+The later rounds develop D43-D46, D102, D104-D111 and collision/Gram
+identities. They do not update the dossier's final explicit active-WX
+count beyond seven. The active-spine's shorthand “D95/D100 is the
+sole WX” is the bottleneck of the newer D90 receiver, not a reconciled
+replacement for the full seven-entry B-Tier register.
+
+The intended strongest analytic core is D42/D35/D100: a uniform
+weighted gcd / short-shift autocorrelation / resonant-partition
+discrepancy estimate. D12 and D21 are intended consequences of a
+sufficiently strong version. D05 and D15/D47 remain distinct parent
+and transfer obligations unless explicitly derived from that core.
+
+## 4. Mathematical identities developed on paper
+
+- D43: exact finite CRT inclusion–exclusion expansion.
+- D44: interval survivor count with error at most 2^ω(Q)-1.
+- D45: two-point expansion with naive 4^ω(Q) error.
+- D46: safe truncated CRT prefix criterion.
+- D105-D109: local offset multiplicity, collision-pair budget and
+  truncated normalizer comparison.
+- D110: exact subset-averaged local Fourier second moment.
+- D111: exact cross-prime product second-moment / assignment expansion.
+
+These are paper-level identities/estimates in the dossier, not all
+native Lean-verified. In particular, D111Core's isolated precompile
+does not compile the full D111 cross-prime expansion or its resonant
+partition bound.
+
+## 5. Native precompile evidence
+
+Confirmed successful exact targets:
+- Batch C: `FrontierPrime.Spine.Sieve`, run 51713741326, exit 0.
+- Batch D narrowed core: `D111Core`, run 51715821468, exit 0.
+- Batch E: `FRONTIER_WITNESS.Spine.Grid/DFT`, run 51715049392, exit 0.
+- Batch F: `FirstRemovalLedger`, run 51716661279, exit 0.
+- Batch G: `CRTRow`, run 51716267619, exit 0.
+- Batch I: `FRONTIER_PRIME.SplitWeights.Gram`, run 51717278363, exit 0.
+
+These are donor/operator module work passes, not proof of D12 or the
+Maier–Pomerance theorem. SplitWeights is the exact split-prime
+specialization; transfer to arbitrary residue-incidence data remains
+open. CRTRow is an ambient interval count, not the survivor-conditioned
+row bound. FirstRemovalLedger proves exact conservation, not a quantitative
+removal estimate.
+
+Generic Gram Batch H:
+- E-02 run 51716877769 failed at a redundant tactic after simp closed
+  the goal.
+- Corrected source commit 57327682de4a7ab61edb4a8aa6419f8780edd330.
+- Fresh E-02 request run 51717499876 has passed validation and its
+  native build is IN_PROGRESS at this snapshot. No result claimed.
+
+## 6. Serious D90 attempt status
+
+Request:
+`erdos687-d90-serious-attempt-e01-20261225-06`
+Source commit: `4a335bd5a4b1869bc1aea0304f1fd4e6dfc8db05`
+Run: `51717031105`, worker Leaner-01.
+
+It was observed RUNNING, then FINISHED with exit code 1.
+Compiler diagnostics:
+- `D90Attempt.lean:79`: theorem `d12Input_of_d90` has a non-Prop
+  result type.
+- `D90Attempt.lean:107`: theorem `d12_conditional_attempt` has a
+  non-Prop result type.
+
+The earlier source syntax errors in the survivor function fields were
+fixed; the remaining two errors are declaration-kind errors.
+Therefore the serious attempt is NOT currently RUNNING and has NOT
+passed. The `!!` running signal is no longer active.
+
+## 7. Exact current status
+
+- Conditional D12-to-Maier–Pomerance receiver: source present.
+- D90 finite union-bound receiver: source present; native build failed
+  on two theorem/definition declaration errors.
+- D90 initial survivor data: assumed as a structure, not constructed.
+- D95/D100 large-prime aggregate budget: one explicit sorry; unproved.
+- Full B-Tier active WX register: seven entries in the latest dossier
+  update (D05,D12,D15,D21,D35,D42,D47).
+- Native donor modules: six exact targets have successful build receipts.
+- Generic Gram retry: RUNNING at snapshot; not yet compiled.
+- Unconditional theorem: NOT PROVED.
+- A-Tierability: NO.
+- A-Tier / kernel verification of the full theorem: NO.
+
+## 8. Next formal steps
+
+1. Correct D90's two `theorem` declarations to `def` (or otherwise
+   give proposition-valued statements), then rebuild the exact serious
+   source.
+2. Construct `D90InitialSurvivorData` from the D43-D46 truncated CRT
+   prefix and prove its R1.H1 growth and small-prime avoidance fields.
+3. Prove the D95/D100 aggregate occupancy estimate from the exact
+   SplitWeights Gram, Fourier moment, CRT and first-removal operators.
+4. Reconcile D05/D12/D15/D21/D35/D42/D47 in the B-Tier register by
+   complete derivations; do not silently relabel seven WX as one.
+5. Submit a serious attempt only when its source contains all required
+   constructions and the remaining estimate without placeholder admissions.
+
+## 9. Lean source delta for this status record
+
+Lean source delta: +0 lines.
+This file is a status document; it changes no theorem source, proof,
+worker request, branch goal, or evidence classification.
