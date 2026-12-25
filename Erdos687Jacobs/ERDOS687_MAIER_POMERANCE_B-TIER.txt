@@ -1210,3 +1210,126 @@ NINTH CROSS-INFERENCE PASS: TWO-DIMENSIONAL LOCAL DENSITY AND FOURIER FACTORIZAT
 
   ACTIVE WX COUNT: 6 (D05, D12, D15, D21, D27, D32).
   No active WX closed in this pass.
+
+
+TENTH CROSS-INFERENCE PASS: LINEAR COORDINATE CHANGE REDUCES TWO-DIMENSIONAL SIEVE TO AUTOCORRELATION
+
+  D33 — ERDOS687_TWO_POINT_CRT_COORDINATE_FACTORISATION
+    Fix finite P of odd primes q != p and Q=product P. For each q
+    choose forbidden residue a_q. Define the one-variable allowed
+    residue set
+      R_Q={r mod Q : for every q|Q, r != a_q mod q}.
+    Under CRT, |R_Q|=product(q-1)=phi(Q).
+    The map
+      Phi_p : (n,d) mod Q -> (n,m=n+p*d) mod Q
+    is a bijection because p is coprime to Q; inverse is
+      (n,m) -> (n,p^{-1}(m-n)).
+    The two-point survivor condition
+      n != a_q and n+p*d != a_q (mod q), all q|Q,
+    is therefore exactly
+      (n,m) in R_Q x R_Q.
+    Thus the two-dimensional allowed set is not an arbitrary subset:
+    it is the Cartesian square of the one-point allowed residue set
+    after a linear shear. This recovers density delta_P^2 immediately.
+    Classification: AX, complete CRT/group calculation.
+
+  D34 — ERDOS687_SHIFT_AUTOCORRELATION_IDENTITY
+    Let f_Q be the Q-periodic indicator of R_Q. For each integer shift t,
+      C_Q(t)=sum_{n mod Q} f_Q(n) f_Q(n+t).
+    The two-point count over n in an interval I and d in J is
+      sum_{d in J} sum_{n in I} f_Q(n) f_Q(n+pd),
+    up to the exact choice of representatives / boundary truncation.
+    For complete n-residue periods, finite Fourier inversion gives
+      C_Q(t)=(1/Q)sum_{h mod Q}|fhat_Q(h)|^2 e_Q(-ht).
+    Hence the d-average is
+      (1/Q)sum_h |fhat_Q(h)|^2
+        * sum_{d in J} e_Q(-h p d).
+    The h=0 term is |J|*phi(Q)^2/Q.
+    All nonzero terms are weighted by geometric sums in d.
+    This is an exact one-dimensional autocorrelation formula; it
+    replaces the full two-dimensional Fourier transform D31.
+    Classification: AX, complete finite Fourier derivation.
+
+  D35 — ERDOS687_SHORT_SHIFT_AUTOCORRELATION_DISCREPANCY
+    Desired bound for arbitrary residue assignments:
+      sum_{d in J} sum_{n in I} f_Q(n)f_Q(n+pd)
+        = |I||J| delta_P^2 + Error,
+    with Error=o(|I||J|delta_P^2) at the Erdős 687 scales, uniformly
+    in the selected intervals and p.
+    D34 shows this is equivalent to controlling the nonzero Fourier
+    energy
+      sum_{h!=0}|fhat_Q(h)|^2 * geometricSum_J(hp),
+    plus incomplete n-period boundary terms.
+    Since f_Q is a product of local punctured residue sets, its
+    Fourier transform factors under CRT. For h represented by local
+    frequencies h_q:
+      fhat_Q(h)=product_q fhat_q(h_q),
+    where fhat_q(0)=q-1 and |fhat_q(h_q)|=1 for h_q!=0.
+    Therefore
+      |fhat_Q(h)|^2 = product_q (q-1)^2
+                        * product_{q|gcd(h,Q),?}
+    More precisely, if h_q=0 then factor (q-1)^2; if h_q!=0
+    then factor 1. This exact formula yields a highly structured
+    multiplicative spectrum.
+    Status: WX. The sum over nonzero CRT frequencies against the
+    short geometric progression is not yet bounded sufficiently.
+
+  D36 — ERDOS687_LOCAL_FOURIER_SPECTRUM
+    For f_q=1_{F_q\{a_q}} on Z/qZ:
+      fhat_q(0)=q-1;
+      fhat_q(h)=-e_q(h a_q) for h!=0.
+    Hence every nonzero local Fourier coefficient has magnitude 1.
+    By CRT, the global Fourier transform is the product of these
+    local factors. The magnitude is independent of the actual
+    forbidden residues.
+    Classification: AX, exact finite Fourier computation.
+    This is stronger structural information than the generic
+    local two-dimensional bound |Ahat_q|<=2q+1.
+
+  SCALE / LIMITATION
+    For a complete n-period and a shift interval J of length L, D34
+    reduces the discrepancy to a weighted sum of geometric progressions.
+    But when L=N/p is short and Q is huge, the low frequencies with
+    ||hp/Q|| small have large geometric sums. Their weights are controlled
+    by the multiplicative spectrum D36, but the crude absolute sum may
+    still be too large. A genuine large-sieve/spacing estimate for the
+    CRT frequencies is required.
+    For an incomplete n interval I, splitting into full Q-blocks gives
+    a remainder of length <Q. Since N may be much smaller than Q,
+    that remainder is not negligible. The exact finite interval problem
+    therefore requires simultaneous control in n and d, or a short
+    interval Fourier estimate for f_Q on the particular interval I.
+
+  CORRECTION: ROUTE SIMPLIFICATION
+    D27/D32's two-dimensional Fourier transform is algebraically
+    redundant. D33-D36 reduce it to a one-dimensional multiplicative
+    Fourier spectrum and shift autocorrelation. Keep D27 as a consequence
+    target, but use D35 as the preferred analytic receiver.
+    The local spectrum has exactly flat nonzero coefficients; all
+    arithmetic difficulty is now in their global CRT frequency spacing
+    and short-interval geometric sums.
+
+  UPDATED DEPENDENCIES
+    AX (complete on paper, not native-verified):
+      D10, D11, D14, D16, D17, D19, D20, D22, D23, D24, D25,
+      D28, D29, D30, D31, D33, D34, D36.
+    WX:
+      D05 parent estimate.
+      D12 first-removal estimate.
+      D15 periodic-to-short-interval transition.
+      D21 shifted survivor energy/variance bound.
+      D27 two-dimensional rectangle discrepancy (consequence).
+      D32 two-dimensional Fourier large-sieve bound (superseded by D35).
+      D35 short-shift autocorrelation discrepancy (preferred).
+    D35 is the active analytic core; D27/D32 are redundant formulations
+    and should not be counted as independent primitive obligations.
+    D12/D21 follow from a sufficiently strong D35.
+    D13 follows from D12+D16+Mertens.
+    D18 is a Fourier restatement of D21.
+    D08/D09 inactive alternatives; D06 optional stronger child.
+
+  REVISED ACTIVE WX COUNT: 5
+    D05, D12, D15, D21, D35.
+    D27/D32 remain consequences/alternative formulations, not extra
+    independent obligations.
+    No active WX closed in this pass.
