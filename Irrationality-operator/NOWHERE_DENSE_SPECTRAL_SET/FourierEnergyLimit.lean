@@ -53,8 +53,9 @@ theorem NDS_nonnegative_L1_of_pointwise_and_mass
           · rw [min_eq_right h,abs_of_nonneg (sub_nonneg.mpr h)]
             ring
       _ = _ := by
-        rw [integral_sub ((hf n).add hg) ((hi n).const_mul 2),
-          integral_add (hf n) hg, integral_const_mul]
+        have hplus : Integrable (fun x => f n x+g x) μ := (hf n).add hg
+        have hprod : Integrable (fun x => 2*m n x) μ := (hi n).const_mul 2
+        rw [integral_sub hplus hprod, integral_add (hf n) hg, integral_const_mul]
   have hsum := hmass.add (tendsto_const_nhds : Tendsto
     (fun _ : ℕ => ∫ x, g x ∂μ) atTop (𝓝 (∫ x, g x ∂μ)))
   have htwo := (tendsto_const_nhds : Tendsto
@@ -110,6 +111,33 @@ theorem NDS_GL_fourier_tendsto_of_change {d : ℕ}
       (fun _ : ℕ => literatureFourier (volume.restrict B) t) atTop
       (𝓝 (literatureFourier (volume.restrict B) t)))
 
+theorem NDS_GL_fourier_zero_mass {d : ℕ} (A : Set (X d)) :
+    literatureFourier (volume.restrict A) 0 = (volume.real A : ℂ) := by
+  simp [literatureFourier,exponentialCharacter,measureReal_def]
+
+theorem NDS_GL_mass_tendsto_of_change {d : ℕ}
+    (A : ℕ → Set (X d)) (B : Set (X d))
+    (hm : ∀ n, MeasurableSet (A n)) (hB : MeasurableSet B)
+    (hf : ∀ n, volume (A n ∪ B) ≠ ⊤)
+    (hD : Tendsto (fun n => volume.real (GL_change (A n) B)) atTop (𝓝 0)) :
+    Tendsto (fun n => volume.real (A n)) atTop (𝓝 (volume.real B)) := by
+  have h := NDS_GL_fourier_tendsto_of_change A B hm hB hf hD 0
+  simp_rw [NDS_GL_fourier_zero_mass] at h
+  have hr := Complex.continuous_re.continuousAt.tendsto.comp h
+  simpa only [Function.comp_def,Complex.ofReal_re] using hr
+
+theorem NDS_GL_kernel_tendsto_of_change {d : ℕ}
+    (A : ℕ → Set (X d)) (B : Set (X d))
+    (hm : ∀ n, MeasurableSet (A n)) (hB : MeasurableSet B)
+    (hf : ∀ n, volume (A n ∪ B) ≠ ⊤)
+    (hD : Tendsto (fun n => volume.real (GL_change (A n) B)) atTop (𝓝 0))
+    (hp : 0 < volume.real B) (t : X d) :
+    Tendsto (fun n => GL_kernel (A n) t) atTop (𝓝 (GL_kernel B t)) := by
+  have hfou := NDS_GL_fourier_tendsto_of_change A B hm hB hf hD t
+  have hmass := NDS_GL_mass_tendsto_of_change A B hm hB hf hD
+  have hh := (hfou.norm.pow 2).div (hmass.pow 2) (pow_ne_zero 2 hp.ne')
+  simpa only [GL_kernel,measureReal_def] using hh
+
 theorem NDS_GL_kernel_L1_of_energy {d : ℕ}
     (A : ℕ → Set (X d)) (B : Set (X d))
     (hi : ∀ n, Integrable (GL_kernel (A n)) volume)
@@ -129,6 +157,9 @@ theorem NDS_GL_kernel_L1_of_energy {d : ℕ}
 #print axioms NDS_nonnegative_L1_of_pointwise_and_mass
 #print axioms NDS_GL_fourier_change_bound
 #print axioms NDS_GL_fourier_tendsto_of_change
+#print axioms NDS_GL_fourier_zero_mass
+#print axioms NDS_GL_mass_tendsto_of_change
+#print axioms NDS_GL_kernel_tendsto_of_change
 #print axioms NDS_GL_kernel_L1_of_energy
 
 end NowhereDenseSpectralNative
