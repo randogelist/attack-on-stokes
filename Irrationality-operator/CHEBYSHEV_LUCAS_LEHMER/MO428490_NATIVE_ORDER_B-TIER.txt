@@ -1019,3 +1019,33 @@ The static binding defect is repaired; successful CI/native execution
 is not yet established.
 
 Remaining WX endpoints: 4
+
+
+34. ONE-SHOT CI STATIC PREFLIGHT (2026-12-25)
+Inspected current:
+  randogelist/test/main/CI_WORKFLOW.md
+  randogelist/test/main/ci/plan_requests.py
+  randogelist/test/main/ci/build_package.py
+  randogelist/test/main/.github/workflows/unified-leaner.yml
+and read back the immutable replacement request #02.
+
+Static checks passed:
+  - exact five-field request schema;
+  - worker leaner-e-04 accepted by planner;
+  - package Irrationality-operator accepted;
+  - target +NativeImports.MO428490:leanArts accepted by target grammar;
+  - exact pinned source commit contains NativeImports target registration;
+  - exact pinned source contains the import-only MO428490 module;
+  - Lean 4.33.0 and NativeMathlib433 path lock present;
+  - every #check name was found in the pinned native source declarations;
+  - workflow push trigger and assigned-worker controller route match request.
+
+No remaining static CI defect found; no source or workflow repair was needed.
+No CI/GitHub polling, workflow status read, restart, duplicate submission,
+or cancellation was performed. The authenticated local diagnostic reader
+is not exposed in this session. Thus QUEUED/RUNNING/FINISHED, worker-stuck
+condition, native exit and cache receipt remain UNKNOWN.
+Signal remains ! PRECOMPILE ONLY; no serious proof attempt is running.
+Lean line delta is unchanged by this CI inspection.
+
+Remaining WX endpoints: 4
