@@ -42,7 +42,7 @@ theorem intervalResidue_card_bounds (X M s : ℕ) (hM : 0 < M) (hs : s < M) :
         change (M*k+a)%M=a%M at h
         exact h.trans haMod
       exact Finset.mem_filter.mpr
-        ⟨Finset.mem_Icc.mpr ⟨by omega,hle⟩,hmod⟩
+        ⟨Finset.mem_Icc.mpr ⟨by exact le_trans ha0.le (Nat.le_add_left _ _),hle⟩,hmod⟩
     · intro k hk j hj he
       have he' : M*k+a=M*j+a := he
       exact Nat.eq_of_mul_eq_mul_left hM (Nat.add_right_cancel he')
@@ -52,7 +52,7 @@ theorem intervalResidue_card_bounds (X M s : ℕ) (hM : 0 < M) (hs : s < M) :
       have hn' := Finset.mem_filter.mp (show n∈A from hn)
       have hnX := (Finset.mem_Icc.mp hn'.1).2
       have hdiv : n/M≤X/M := Nat.div_le_div_right hnX
-      exact Finset.mem_range.mpr (by omega)
+      exact Finset.mem_range.mpr (Nat.lt_succ_of_le hdiv)
     · intro n hn m hm he
       have hn' := (Finset.mem_filter.mp (show n∈A from hn)).2
       have hm' := (Finset.mem_filter.mp (show m∈A from hm)).2
