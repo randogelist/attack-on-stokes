@@ -82,7 +82,7 @@ theorem BD_root_compatible {k : ℕ} (w : Word (S.depth k)) :
     restrictWord ((hitPlan S).mono (Nat.zero_le k)) w = (hitPlan S).root := by
   funext i
   have h := i.isLt
-  rw [S.depth_zero] at h
+  have h0 := S.depth_zero
   omega
 
 theorem BD_depth_ge (j : ℕ) : j ≤ S.depth j := by
@@ -198,9 +198,13 @@ noncomputable def selectedFiberEquiv (j : ℕ) (w : Word (S.depth j))
     intro i
     apply Subtype.ext
     have he : (chosenHit S j w i.val).1.1 = v := i.property
+    have hhit := (Finset.mem_sigma.mp (chosenHit S j w i.val).2).2
+    rw [he] at hhit
+    have hm : (⟨v, (chosenHit S j w i.val).1.2⟩ : Σ _ : Word (S.depth (j+1)), ℕ × ℕ) ∈
+        hits S j w := Finset.mem_sigma.mpr ⟨hv,hhit⟩
     change hitEquiv (stepLE S j) (S.shell j) S.c w
-      ⟨⟨v, (chosenHit S j w i.val).1.2⟩, _⟩ = i.val
-    have hh : (⟨⟨v, (chosenHit S j w i.val).1.2⟩, _⟩ :
+      ⟨⟨v, (chosenHit S j w i.val).1.2⟩, hm⟩ = i.val
+    have hh : (⟨⟨v, (chosenHit S j w i.val).1.2⟩, hm⟩ :
         ↥(hits S j w)) = chosenHit S j w i.val := by
       apply Subtype.ext
       cases h : (chosenHit S j w i.val).1 with
