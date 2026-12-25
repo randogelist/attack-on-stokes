@@ -4166,3 +4166,49 @@ PRELEAN ROUND 43: D110 LOCAL FOURIER SECOND MOMENT
     No Lake/source changes, no precompile request, no lifecycle evidence.
     D95/D100 remains the sole active WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 44: D111 EXACT CROSS-PRIME PRODUCT SECOND MOMENT
+
+  D111 — PARTITION-LATTICE EXPANSION
+    Let Q be a finite CRT-prime index set, J an N-element interval,
+    and θ_q∈R/Z. Put L_q(A)=Σ_{k∈A}e(θ_q k), |A|=r.
+    The joint moment is
+      M_Q(r)=Σ_{A⊆J,|A|=r} Π_{q∈Q}|L_q(A)|².
+    Let U=Q×{+,-}, λ_(q,+)=θ_q, λ_(q,-)=-θ_q.
+    Expanding the squares:
+      M_Q(r)=Σ_{f:U→J, |im f|<=r}
+        binom(N-|im f|,r-|im f|) e(Σ_u λ_u f(u)).
+    Group f by its exact kernel partition π of U. For each block B
+    set Θ_B=Σ_{u∈B}λ_u. Then
+      M_Q(r)=Σ_{π∈Part(U), |π|<=r}
+        binom(N-|π|,r-|π|) Inj_J((Θ_B)_{B∈π}),
+    where Inj_J is the exponential sum over injective block labels.
+    Partition-lattice Möbius inversion gives
+      Inj_J((Θ_B))
+       =Σ_{σ coarsens π} μ(π,σ)
+          Π_{C∈σ} S_J(Σ_{B⊆C}Θ_B),
+      μ(π,σ)=Π_{C∈σ}(-1)^(m_C-1)(m_C-1)!,
+      m_C=#{B∈π:B⊆C},
+      S_J(α)=Σ_{k∈J}e(αk).
+    For interval J,
+      |S_J(α)|<=min(N,1/(2||α||))
+    for nonintegral α, with trivial bound N at resonance.
+    This is exact and makes no independence assumption across primes.
+    Classification: AX finite identity.
+
+  RESONANCE WARNING:
+    Individual θ_q are nonzero, but aggregate block frequencies
+    Σ_{u∈B}λ_u may vanish or nearly resonate across distinct q.
+    The local geometric-sum saving cannot be applied blindly to each
+    aggregate block. A uniform weighted count of resonant partitions
+    is the remaining D100 analytic task.
+
+  STATUS:
+    D111 exact cross-prime joint second moment: AX.
+    Uniform resonant partition-sum estimate: WX.
+    No Lean source or Lake changes: +0 lines.
+    No new precompile request or cache evidence.
+    Prior Batch A/B and serious-attempt submissions retain their last
+    publication-only status; no lifecycle polling.
+    Remaining WX endpoints: 1.
