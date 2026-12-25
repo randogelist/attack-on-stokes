@@ -1090,3 +1090,11 @@ Since the preceding 1630-line snapshot, +22 lines:
   +9 native Lucas/primitive-order #checks
   +13 blank lines/section spacing in the donor module.
 Proof-source delta 0.
+
+
+## Line-count correction for #19
+
+Exact refetch of all twelve tracked Lean files gives 1,641 total lines,
+not 1,652. The native-import module is 239 lines (previously 228),
+so the actual batch delta is +11 lines, not +22. Baseline remains 526;
+cumulative net delta is +1,115 lines. The proof-source delta remains 0.
