@@ -42,7 +42,8 @@ theorem eval₂_ne_zero_of_fraction_coprime
   intro hQ
   let g : CoeffFrac K →+* L := IsFractionRing.lift hf
   have hg : g.comp (algebraMap (Polynomial K) (CoeffFrac K)) = f := by
-    ext x
+    apply RingHom.ext
+    intro x
     exact IsFractionRing.lift_algebraMap hf x
   obtain ⟨A,B,hAB⟩ := hcop
   have he := congrArg (Polynomial.eval₂RingHom g y) hAB
