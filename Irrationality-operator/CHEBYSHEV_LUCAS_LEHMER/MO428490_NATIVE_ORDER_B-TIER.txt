@@ -610,3 +610,38 @@ Latest Layer 1 source commit:
 Latest candidate declaration names are qualified by
 OMA.MO428490_Prelean_Layer1.
 No compile or axiom audit was performed.
+
+
+17. PRE-LEAN ARITHMETIC LAYER (2026-12-25)
+Created:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Arithmetic.lean
+Latest commit:
+  a193f15ea8d5a2e0393827d5fbd1be50005171cc
+Candidate declarations:
+  pow_two_odd_mod_three
+  pow_two_mod_five_1
+  pow_two_mod_five_3
+  pow_three_odd_mod_eight
+  pow_three_mod_sixteen_1
+  pow_three_mod_sixteen_3
+  N_neg_two_eq
+  N_pos_two_eq
+  N_pos_three_eq
+  N_neg_three_eq
+  idx_pos_two_mod1
+  idx_pos_two_mod3
+  idx_neg_two_mod1
+  idx_neg_two_mod3
+  idx_pos_three_mod1
+  idx_pos_three_mod3
+  idx_neg_three_mod1
+  coprime_five_of_not_dvd
+  coprime_twelve_of_odd_not_three
+
+This layer ports the exact quotient and idx reductions from the unmerged
+upstream #322268 algebra proposal, retaining the public definitions.
+The coprimality lemmas distinguish D=5 from D=12. These declarations
+are source candidates only; no native compile or axiom audit was run.
+The next interface E13 still needs the exact four-case equivalence
+between the public test and Lucas-product divisibility. Do not mark E13
+closed from these helper declarations alone.
