@@ -6802,3 +6802,121 @@ Active primitive WX remains one: the normalized rough-number
 CRT Gram discrepancy operator estimate, uniformly over all
 adversarial centers and sparse signed selectors, below the
 D177 threshold.
+
+
+## 227. D301 — Exact centered occupancy decomposition
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CenteredOccupancyExpansion.lean
+Source blob:
+  763e406c29b281a007ebe8a9832ab90d8fd2dd50
+Static source length: 132 lines.
+
+Defines one-prime and semiprime occupancy deviations:
+  δ_p(b) = M_p(b) − N/p
+  δ_pq(b_pq) = M_pq(b_pq) − N/(pq).
+
+The exact diagonal decomposition is
+  G_pp ε_p²
+    = ε_p² [ N(p−1)/p² + δ_p(b_p)(1−2/p) ].
+
+The exact off-diagonal decomposition is
+  G_pq ε_p ε_q
+    = ε_p ε_q [
+        δ_pq(b_pq) − δ_p(b_p)/q − δ_q(b_q)/p
+      ].
+
+The new theorem signedGramOccupancyExpansion_eq_main_add_centered
+assembles these identities into
+  Q = Q_full-box + R_centered,
+where the full-box main is diagonal:
+  Q_full-box = N Σ_p ε_p² (p−1)/p².
+All ordered off-diagonal terms remain in the centered remainder.
+The source proof is a candidate and has not been compiled.
+
+This is a sharper reduction than the previous raw occupancy
+formula: the uniform main density cancels exactly in every
+off-diagonal pair. The sole arithmetic content now sits in the
+centered one-prime and semiprime occupancy errors.
+
+## 228. D302 — Absolute centered-occupancy budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CenteredOccupancyBudget.lean
+Source blob:
+  b8fbe55e6528a6cde11ca84184a94aab14a34a2a
+Static source length: 100 lines.
+
+Defines an explicit absolute budget for the centered remainder:
+  Σ_p |ε_p² δ_p(b_p)(1−2/p)|
+  + Σ_p Σ_{q≠p} |ε_p ε_q|
+      |δ_pq(b_pq)−δ_p(b_p)/q−δ_q(b_q)/p|.
+
+Candidate theorem centeredSparseGramRemainder_abs_le applies
+the triangle inequality without assuming cancellation or
+positivity. It is the first quantitative receiver after D301.
+The finite absolute-sum proof awaits native checking.
+
+## 229. D303 — Extend direct critical-spine prefix
+
+Updated source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Current source blob:
+  356dff8dc14623a00ff13c733daacfc83b5efa4a
+Static source length: 44 lines.
+
+Added:
+  Spine.PAP687.CenteredOccupancyExpansion
+  Spine.PAP687.CenteredOccupancyBudget
+
+The direct prefix now reaches the exact centered remainder and
+its absolute budget.
+
+## 230. CORRECTION — Main term is diagonal after averaging
+
+The D184 full-box average of distinct normalized prime columns
+has zero off-diagonal entries. The exact centered expansion
+therefore gives
+  Q_full-box = N Σ_p ε_p² (p−1)/p²,
+not a generic non-diagonal prime-pair tensor main at the
+sparse-selector level. The local qI−J tensor remains the
+underlying residue-space representation; after selecting one
+column from each distinct prime coordinate, its prime-pair
+average is diagonal.
+
+This correction narrows the WX to the centered occupancy
+correlations, rather than a generic full-matrix discrepancy.
+
+## 231. Updated inventory
+
+New modules:
+- CenteredOccupancyExpansion.lean: 132 lines.
+- CenteredOccupancyBudget.lean: 100 lines.
+Prefix extension:
+- PreleanPrefix.lean: +2 lines.
+
+Batch candidate Lean delta: +234 lines.
+Cumulative candidate Lean delta: +4,777 lines across 83
+isolated modules.
+Verified Lean delta: +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running. The direct prefix remains uncompiled.
+
+Next:
+1. Replace the triangle budget by a genuinely quadratic
+   operator/Gram estimate if available; the absolute budget may
+   lose cancellation.
+2. Bound δ_p and δ_pq uniformly for the actual rough population
+   and adversarial centers, not a full interval.
+3. Exploit the structured relation
+   δ_pq − δ_p/q − δ_q/p
+   rather than bounding the three errors separately.
+4. Compare the resulting centered remainder with the frozen
+   D177 margin after the exact selector normalization.
+
+Active primitive WX remains one: prove a uniform bound for the
+centered rough-number occupancy Gram remainder R_centered,
+strong enough to put the full adjoint norm below
+  (1−H)√N
+for every adversarial center and sparse signed selector.
