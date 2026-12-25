@@ -1657,3 +1657,45 @@ for compact-slot extraction; nonemptiness of limit follows from
 spectral test equality at the end. A04 extraction native, remaining
 finite active cells and slot convergence to GL_weak. A05-A06 actual
 test transport and B01 existence open. No red signal.
+
+EXACT LITERATURE CX ISOLATION (08:41 CET)
+A04: Greenfeld--Lev 2017, Fuglede's spectral set conjecture for convex
+polytopes, section 2C, p.1501:
+https://msp.org/apde/2017/10-6/apde-v10-n6-p07-p.pdf
+Explicitly asserts weak subsequence compactness for uniformly discrete
+sets in arbitrary R^d with common positive separation; weak limit
+possibly empty and uniformly discrete. Actual GL_weak uses an
+equivalent finite-dimensional norm; the harmless choice of weak limit
+separation constant is preserved. Name CX_GL_compactness (separate
+from earlier fixed-kernel CX_GL).
+A05: Lev--Matolcsi, Acta Math 228 (2022), Lemma 2.2 proof,
+https://archive.intlpress.com/site/pub/files/_fulltext/journals/acta/2022/0228/0002/ACTA-2022-0228-0002-a003.pdf
+For uniformly translation-bounded vaguely converging measures,
+convolutions with compact continuous tests bounded uniformly and
+converging pointwise, so all fixed L1 pairings converge. Combine
+with GL16 weak-set-to-translated-test convergence, (3.2)-(3.3).
+CX_LM_test_duality is the separated counting-measure specialization
+with all signed continuous compact tests, not moving-kernel tiling.
+A06: Kolountzakis--Lev--Matolcsi, Geometric implications of weak tiling,
+Analysis Mathematica 51 (2025), 1375-1393, section 2.3:
+https://doi.org/10.1007/s10476-025-00121-5
+https://arxiv.org/abs/2506.23631
+Convolution of an L1 function with a translation-bounded measure
+is locally integrable and characterized by convolution associativity
+with compact tests. CX_KLM_convolution_test: specialize to
+nonnegative kernels and separated counting measures; Tonelli
+identifies the a.e. summable series with the convolution; testing
+at zero with reflected test gives integral(phi*T)=integral(f*Phi).
+This is a faithful counting-measure consequence of the published
+general convolution assertion, not a quoted moving-kernel theorem.
+NDS_GL_moving_tiling_of_literature:
+  use the two fixed-testing CXs, native moving pairing and native
+  smooth-test uniqueness; prove varying-kernel tiling.
+NDS_GL_spectral_limit_from_CXs:
+  GL compactness, LM test duality, KLM convolution test, GL spectral
+  criterion; combine actual native Plancherel + measure convergence
+  + uniform late separation. No explicit analytic limit hypothesis.
+LiteratureLimitCX.lean +154 lines, source
+ 177f774890348ca2ad55ce564ffeec89dc4bb810.
+R1 https://github.com/randogelist/test/actions/runs/51749318757
+ submitted; verification pending. No red signal.
