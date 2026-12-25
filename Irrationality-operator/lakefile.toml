@@ -507,4 +507,4 @@ roots = ["BUGEAUD_DURAND.ArithmeticReduction", "BUGEAUD_DURAND.CoarsePacking", "
 # Native FRONTIER_WITNESS DFT donor, prime support and frozen-window bridge.
 [[lean_lib]]
 name = "BugeaudDurandPrimeDFT"
-roots = ["BUGEAUD_DURAND.PrimeDFT", "BUGEAUD_DURAND.PrimeSpectrum", "BUGEAUD_DURAND.PrimeFrozenTrace"]
+roots = ["BUGEAUD_DURAND.PrimeDFT", "BUGEAUD_DURAND.PrimeSpectrum", "BUGEAUD_DURAND.PrimeFrozenTrace", "BUGEAUD_DURAND.PrimeHitSandwich", "BUGEAUD_DURAND.PrimeCollision"]
