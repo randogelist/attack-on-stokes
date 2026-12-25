@@ -7020,3 +7020,101 @@ the covariance constraints and the dependence among the
 small-prime sift conditions defining S.
 
 No estimate is inferred from D310-D311. The endpoint remains WX.
+
+
+
+## 235. CORRECTION — PAP-687 is a first-moment endpoint
+
+The frozen PAP inequality is
+  Σ_{z<p≤x} M_p(a(p)) < N,
+where
+  N=|S_{x,a}|,
+  M_p(a(p))=#{n∈S_{x,a}: n≡a(p) (mod p)}.
+
+Define the one-prime discrepancy
+  δ_p = M_p(a(p)) - N/p
+and the exact prime harmonic main
+  H_x = Σ_{z<p≤x} 1/p.
+
+Then, identically,
+  Σ_{z<p≤x} M_p(a(p))
+    = H_x N + Σ_{z<p≤x} δ_p.
+
+Therefore PAP-687 is equivalent to the scalar aggregate estimate
+  Σ_{z<p≤x} δ_p < (1-H_x)N
+uniformly in x and all adversarial residue assignments.
+
+For z=x^θ with θ>e^{-1}, the asymptotic main margin is
+  1-log(1/θ)>0.
+
+This is strictly more targeted than the previous D177 full
+sparse-adjoint operator norm obligation. PAP does not ask for
+all quadratic selectors or all pair correlations; it asks for
+one fixed sum of one-prime occupancies. A proof by a second
+moment may still use D301-D311, but those are not logically
+necessary endpoints.
+
+The exact reduction uses no asymptotics. The asymptotic
+harmonic evaluation is only for selecting a positive margin.
+
+
+## 236. D314 — Scalar centered-incidence formulation
+
+For n∈[1,B], define
+  f_a(n)=Σ_{z<p≤x}(1_{n≡a(p) (mod p)} - 1/p),
+and let 1_S be the indicator of the small-prime sifted set.
+
+Then
+  Σ_{z<p≤x}δ_p
+    = Σ_{n≤B} 1_S(n) f_a(n).
+
+Thus the exact PAP target is
+  Σ_{n≤B}1_S(n)f_a(n) < (1-H_x)N.
+
+Equivalently, writing μ_S=N/B,
+  (1/B)Σ_{n≤B}1_S(n)f_a(n)
+    < (1-H_x) μ_S.
+
+This is a single correlation between the small-prime sift indicator
+and the centered large-prime incidence sum. It is not a request
+for a uniform pointwise bound on f_a(n), which would generally
+be too strong.
+
+A direct Fourier route should expand 1_S using its small-prime
+residue restrictions and estimate its correlation with f_a
+coherently, retaining the shared original labels a(q), a(p).
+The D140 reindexing is an alternative exact representation of
+the same correlation.
+
+Status: exact algebraic reformulation. No uniform correlation
+bound has been established.
+
+
+## 237. D315 — Revised critical dependency graph
+
+The critical PAP route is now:
+
+  D140: exact shifted-sifted-interval identity
+    OR
+  D314: exact scalar centered-incidence correlation
+        ↓
+  Uniform aggregate one-prime discrepancy:
+    Σ_{z<p≤x} δ_p < (1-H_x)N
+        ↓
+  PAP-687
+        ↓
+  D12 survivor
+        ↓
+  existing conditional Maier-Pomerance receiver.
+
+D301-D312 remain a valid optional second-moment/operator route,
+but are no longer mandatory for the direct first-moment route.
+
+CORRECTION: Do not spend further effort closing the full
+semiprime covariance operator unless the scalar correlation
+route demonstrably requires it. This preserves the frozen target
+and reduces the required estimate.
+
+Active primitive WX is re-expressed as the uniform scalar
+aggregate one-prime discrepancy bound above. This is a
+reformulation of the same PAP-687 obligation, not a closure.
