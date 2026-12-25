@@ -110,9 +110,8 @@ theorem NDS_unequal_fourier_count (u s t : Fin 2) (i j : Fin 24) :
     Fin.sum_univ_two,NDS_binary_root_two]
   simp only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one,mul_neg_one]
   unfold unequalWalshCount unequalHist
-  simp only [unequalLrow,NDS_binary_gridExponent_xor]
-  push_cast
-  ring
+  simp only [unequalLrow,NDS_binary_gridExponent_xor,Fin.val_zero,Fin.val_one]
+  push_cast <;> ring
 
 theorem NDS_unequal_cross_axis_zero (u s t : Fin 2)
     (l l' : GridIndex 11) (hl : l ∈ unequalSpectrum s) (hl' : l' ∈ unequalSpectrum t)
