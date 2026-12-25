@@ -568,3 +568,33 @@ IMPORTANT: these are uncompiled source candidates. No Leaner-04 build,
 no worker submission, and no axiom audit has occurred.
 Next pre-Lean target is E04 trace_difference; do not mark it closed
 until the factorization is proved and native-checked.
+
+
+15. PRE-LEAN TRACE-FACTOR LAYER (2026-12-25)
+Updated source:
+  Irrationality-operator/CHEBYSHEV_LUCAS_LEHMER/MO428490_Prelean_Layer1.lean
+Latest commit:
+  1c1f4920e76d822ecc13a7b579b9a19678fd3ad2
+Candidate declarations now include:
+  V_eq_C_eval
+  V_comp
+  lucasU
+  lucasU_zero
+  lucasU_one
+  lucasU_step
+  lucasU_eq_S_eval
+  V_trace_add
+  iteration_trace
+  C_trace_difference
+  V_trace_difference
+
+C_trace_difference is a polynomial-level identity:
+  C_(m+n)-C_(m-n)
+    = (X^2-4) * S_(m-1) * S_(n-1)
+with m:ℤ, n:ℕ. V_trace_difference evaluates it at c and uses
+lucasU_n(c)=eval(S_(n-1),c); its Nat subtraction explicitly requires n≤m.
+The recurrence proof is prepared by two-step induction, using native
+C_add_two, S_add_two, C_eq_S_sub_X_mul_S, S_add_one, and S_eq.
+The evaluated trace-add proof is oriented using the symmetry of C_mul_C.
+All are static candidates and remain uncompiled. No Leaner-04 request,
+worker diagnostics, or axiom audit is available in this session.
