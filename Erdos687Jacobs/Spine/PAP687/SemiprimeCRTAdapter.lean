@@ -148,10 +148,14 @@ theorem primePairGram_offdiag_occupancy
               (∑ n ∈ S,
                 intDivIndicator (p * q) (n - C.center))) := by
   rw [primePairGram_offdiag_CRT, semiprimeCRTGram_divisorExpansion]
-  rw [← Finset.mul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro n hn
-  rw [semiprimeCRTKernel_divisorExpansion_single]
+  have hjoint :
+      (∑ n ∈ S,
+        intDivIndicator p (n - C.centerP) *
+          intDivIndicator q (n - C.centerQ)) =
+      ∑ n ∈ S, intDivIndicator (p * q) (n - C.center) := by
+    apply Finset.sum_congr rfl
+    intro n hn
+    exact semiprimeIndicator_product C n
+  rw [hjoint]
 
 end Erdos687Jacobs.Spine.PAP687
