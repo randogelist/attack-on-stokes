@@ -68,15 +68,15 @@ theorem firstOrderWeakProduct_integrability_of_InWkpLoc
   have hAon : IntegrableOn
       (fun x => u x * (partialDeriv i χ x * φ x)) K
       (volume : Measure (EucS04h d)) := by
-    exact localizedTerm_integrable hp hU hcoeffA
+    simpa [mul_comm] using localizedTerm_integrable hp hU hcoeffA
   have hBon : IntegrableOn
       (fun x => u x * (χ x * partialDeriv i φ x)) K
       (volume : Measure (EucS04h d)) := by
-    exact localizedTerm_integrable hp hU hcoeffB
+    simpa [mul_comm] using localizedTerm_integrable hp hU hcoeffB
   have hCon : IntegrableOn
       (fun x => D (Pi.single i 1) x * (χ x * φ x)) K
       (volume : Measure (EucS04h d)) := by
-    exact localizedTerm_integrable hp hG hcoeffC
+    simpa [mul_comm] using localizedTerm_integrable hp hG hcoeffC
   exact ⟨integrable_of_integrableOn_support_subset hAon hsuppA,
     integrable_of_integrableOn_support_subset hBon hsuppB,
     integrable_of_integrableOn_support_subset hCon hsuppC⟩
