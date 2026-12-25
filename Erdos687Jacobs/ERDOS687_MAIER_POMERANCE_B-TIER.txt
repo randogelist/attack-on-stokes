@@ -2784,3 +2784,76 @@ TWENTIETH CROSS-INFERENCE PASS: RR-GRH PROGRESSION ESTIMATES AND THE D12 TRANSFE
     D72: AX, moving-modulus uniformity warning.
     None of D69-D72 closes D12 or changes its WX status.
     Remaining WX endpoints: 1.
+
+
+TWENTY-FIRST CROSS-INFERENCE PASS: EXACT FOURIER EXPRESSION FOR RR-WEIGHTED RESIDUE HITS
+
+  D73 — ERDOS687_RESIDUE_HIT_FOURIER_IDENTITY
+    Let S be any finite subset of [1,N], let p be prime, and let a_p
+    be an arbitrary residue modulo p. Put e_p(t)=exp(2*pi*i*t/p) and
+      S_hat_p(h)=sum_{n in S} e_p(h*n/p).
+    Orthogonality gives the exact identity
+      #{n in S : n=a_p (mod p)}
+        = (1/p) sum_{h mod p} e_p(-h*a_p/p) S_hat_p(h).
+    The h=0 term is |S|/p. Thus
+      C_p(a_p)-|S|/p
+        = (1/p) sum_{h=1}^{p-1}
+            e_p(-h*a_p/p) S_hat_p(h).
+    This is exact for every S and every arbitrary residue assignment.
+    Classification: AX, finite character orthogonality.
+
+  D74 — ERDOS687_RR_WEIGHTED_HIT_DISPERSION_FORM
+    For any selected prime family P and arbitrary labels a_p, summing
+    D73 gives
+      sum_{p in P}(C_p(a_p)-|S|/p)
+        = sum_{p in P}(1/p)sum_{h=1}^{p-1}
+            e_p(-h*a_p/p) S_hat_p(h).
+    The RR progression theorem can control the prime weights in P
+    after the labels and frequencies have been reorganized into
+    arithmetic progressions/characters. But the phases
+      e_p(-h*a_p/p)
+    depend on arbitrary independent labels a_p. There is no common
+    Dirichlet character modulo a fixed q that absorbs them in general.
+    Taking absolute values loses all cancellation and leaves
+      <= sum_{p in P}(1/p)sum_{h=1}^{p-1}|S_hat_p(h)|,
+    which is not bounded at the D12 scale by the RR prime-counting
+    theorem alone.
+    Classification: AX as an exact reformulation and scope audit;
+    the required dispersion bound remains WX.
+
+  D75 — ERDOS687_SURVIVOR_FOURIER_TRANSFER_TARGET
+    S is not an arbitrary finite set in the application: it is the
+    sifted set S_z with an exact CRT/inclusion-exclusion expansion.
+    Substitute
+      1_(n in S_z)=sum_{d|P(z)} mu(d) 1_(n=a_d mod d)
+    into S_hat_p(h). This yields a finite sum of geometric progressions
+    with rational frequencies h/p+d^{-1}k/d (after CRT residue
+    parametrization). A viable D12 proof would need to show cancellation
+    or a positive weighted bound after summing over p in a moving family,
+    uniformly in a_p and a_d, with the D16 weighted error budget.
+    For d-products exceeding N, incomplete geometric sums can be as
+    large as their interval length; naive absolute summation recreates
+    the exponential 2^omega(P(z)) error. The needed gain must come from
+    averaged lcm structure, a Selberg majorant, or a genuine large-sieve
+    spacing theorem for this constrained rational-frequency family.
+    Status: WX provider candidate, not an independent primitive.
+
+  D76 — ERDOS687_RR_PROGRESSIONS_DO_NOT_ABSORB_ADVERSARIAL_LABELS
+    The exact D73 phase shows why merely applying GRH to p in residue
+    classes modulo q is insufficient: p mod q is the prime variable,
+    while a_p mod p is an independently chosen label. The two modular
+    structures have different moduli and no automatic compatibility.
+    A transfer theorem must retain both. This is the clean algebraic
+    interface between RR-GRH and the D12 survivor problem.
+    Classification: AX, scope audit.
+
+  REVISED RR BRIDGE
+    D69: RR-GRH integrated progression supply (CX_DirichletGRH).
+    D70: summing all classes cancels the 1/phi(q) gain (AX).
+    D71: survivor-incidence transfer adapter (WX provider).
+    D72: moving modulus uniformity warning (AX).
+    D73: exact residue-hit Fourier identity (AX).
+    D74: exact family dispersion formula (AX).
+    D75: CRT-expanded survivor Fourier transfer (WX provider).
+    D76: modular mismatch / no automatic RR absorption (AX).
+    No active D12 obligation is closed. Remaining WX endpoints: 1.
