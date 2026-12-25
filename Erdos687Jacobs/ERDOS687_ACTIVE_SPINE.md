@@ -986,3 +986,25 @@ does not bound the nonzero prime-character sums. Those weighted sums
 remain the D100 WX.
 No Lean source change, no compile request, no evidence promotion.
 Lean source delta: +0.
+
+
+## 38. D117 multiplicative weighted resonance factorization
+
+For D116's normalized local resonance factor
+  F_q(A)=((q-1)E_q(A)+r²)/(q r²),
+and nonnegative multiplicative squarefree weights W(l)=∏_{q|l}w_q,
+the weighted divisor sum factors exactly:
+  Σ_{l|∏P} W(l)(∏_{q|l}F_q(A)-1/l)
+    =∏_{q∈P}(1+w_qF_q(A))-∏_{q∈P}(1+w_q/q).
+
+For q>diam(A), F_q(A)=(q+r-1)/(qr), so
+F_q(A)-1/q=(r-1)/(qr).
+
+Limitation: D113's actual lcm coefficient
+α_l=Σ_{d,e:lcm(d,e)=l}λ_dλ_e for the truncated D112 optimizer
+is not known to be multiplicative. A multiplicative majorant for
+|α_l| on the exact support must be proved and charged to the error
+budget. D117 handles exact zero modes only; nonzero prime sums remain.
+
+D117 is AX exact algebra. Weighted-majorant compatibility and D100
+prime-character summation remain WX. No Lean source delta; no build.
