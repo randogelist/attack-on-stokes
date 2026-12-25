@@ -660,3 +660,19 @@ splitting, finite partition and finite-dimensional linear algebra
 instead of external Lyapunov convexity.
 Actual scalar split and approximate-purification Lean modules are next;
 frequency batch energy gains for full completeness remain open.
+
+STAGE EXTENSION R2 NATIVE PASS
+Source 697cffb4606bc167a38449e0b3d79073ed3d8ec6, +136 lines.
+https://github.com/randogelist/test/actions/runs/51735443755/job/159933989866
+3857 jobs, exit0, three standard-axiom audits. NDS_infinite_of_localExtension
+now derives R7 from a seed and ThresholdExtension, not an infinite schedule.
+SCALAR SPLIT R2 NATIVE PASS
+Source 093bb3812e301b25b647bbf2e6ef8a5b85d22dbb, +130 lines.
+https://github.com/randogelist/test/actions/runs/51736164349/job/159936274651
+2865 jobs, exit0, three standard-axiom audits.
+NDS_coordinate_level_null, NDS_scalarSlice_continuous, NDS_scalarSplit.
+For arbitrary bounded finite-mass measurable E in positive dimension,
+any 0<=a<=volume.real E admits a measurable B subset E of exact mass a.
+No external Lyapunov theorem required for this scalar foundation.
+673 NDS Lean lines plus 4 donor repair lines. Next C10 finite partition,
+C11 geometric correction and C07 high-frequency Gram extension.
