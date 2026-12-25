@@ -1,4 +1,5 @@
 import Erdos687Jacobs.Spine.PAPClosure
+import Erdos687Jacobs.Spine.FrozenErdosMinCentered
 
 /-!
 # FROZEN_ERDOS_MIN — named Lean interface for PAP-687
@@ -26,6 +27,17 @@ theorem frozenErdosMin_budget
     (h : FROZEN_ERDOS_MIN) :
     D90UnionBoundBudget h.initial :=
   h.primeResidueBudget
+
+/-- The strict occupancy hypothesis can be read in its exact
+centered-discrepancy form for every cutoff and residue assignment. -/
+theorem frozenErdosMin_centered_form
+    (h : FROZEN_ERDOS_MIN) :
+    ∀ x (hx : 2 ≤ x) (a : ℕ → ℕ),
+      frozenErdosMinCenteredDiscrepancy x h.initial a <
+        (1 - frozenErdosMinHarmonicMass x h.initial) *
+          frozenErdosMinPopulation x h.initial a :=
+  (frozenErdosMin_uniformCenteredBudget_iff h.initial).1
+    h.primeResidueBudget
 
 /-- Reuse the already prepared conditional downstream receiver.
 This theorem is conditional on the arithmetic endpoint itself. -/
