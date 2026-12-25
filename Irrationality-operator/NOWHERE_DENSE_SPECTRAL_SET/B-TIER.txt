@@ -2692,15 +2692,19 @@ for the finite transition, not just absence of one selected coset.
 Not yet native spectral lift; next certify this exact unequal
 transition and find recurrence preserving earlier holes.
 
-UNEQUAL CARRIER LIFT PRELEAN (10:56 CET)
-UnequalAxisCertificate.lean +167 and UnequalAxisLift.lean +256 lines.
+UNEQUAL CARRIER LIFT (10:56 CET) — NATIVE PASS
+UnequalAxisCertificate.lean +168 and UnequalAxisLift.lean +266 lines.
 R1 source 6c8c0ca13d96af2a2c2acd503ad0c659bb273e1b,
 https://github.com/randogelist/test/actions/runs/51766385314
-Native audit pending. Data masks compress 1968 ordered tests to
-261 unique Walsh differences. NDS_unequal_lift_spectral targets
+R3 data module PASS (six standard axiom audits); R5 source
+a78ec95b5523261daca85ef5ab7aad27b46fd609 native PASS, 4025 jobs,
+exit 0; six lift audits standard-axiom-only.
+https://github.com/randogelist/test/actions/runs/51767379307/job/160036515266
+Data masks compress 1968 ordered tests to
+261 unique Walsh differences. NDS_unequal_lift_spectral proves
 actual 49152-site q=4 carrier and spectrum. NDS_unequal_old_axis_nonzero
-targets exact Fourier entry -16384 from the 16/32 imbalance.
-NDS_unequal_no_old_pair and NDS_unequal_no_full_old_coset target
+proves exact Fourier entry -16384 from the 16/32 imbalance.
+NDS_unequal_no_old_pair and NDS_unequal_no_full_old_coset prove
 carrier-level exclusion for ANY spectrum, not just selected one.
 
 LOCALIZATION ROUTE (paper, next)
