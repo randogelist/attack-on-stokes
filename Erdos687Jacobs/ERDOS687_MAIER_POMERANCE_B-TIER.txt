@@ -4746,3 +4746,66 @@ PRELEAN ROUND 53: D119 TRUNCATED-OPTIMIZER MULTIPLICATIVE MAJORANT
   Signal !!: substantial removal of the full-support coefficient issue.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 54: D120 RANKIN-WEIGHTED EULER PRODUCT FOR TRUNCATED RESONANCE MASS
+
+  Let X=Z² and f_A(l)=∏_{q|l} f_q(A), where
+    f_q(A)=w_q(A)F_q(A),
+    w_q(A)=(1+(1-g_q)^(-1))²,
+    F_q(A)=((q-1)E_q(A)+r²)/(q r²).
+  D119 gives |α_l|Z(l,A)≤∏_{q|l}f_q(A), with actual l≤X.
+
+  For σ>1, Rankin's inequality gives
+    Σ_{l≤X, squarefree} f_A(l)
+      ≤ X^σ Σ_{l squarefree} f_A(l)/l^σ
+      = X^σ ∏_{q≤X}(1+f_q(A)/q^σ).
+  This is an exact Euler product for the Dirichlet-weighted
+  multiplicative majorant. It retains the l≤X cutoff through Rankin
+  and avoids the unbounded full Boolean product in D117.
+
+  Choose σ=1+1/log X (X≥3). Then X^σ≤eX.
+  For q>2r, f_q≤9. For q≤2r, use
+    f_q≤w_q≤(q+1)².
+  Hence
+    Σ_{l≤X}f_A(l)
+      ≤ eX * C(r) * ∏_{2r<q≤X}(1+9/q^σ)
+      ≪ X*C(r)*(log X)^9,
+  with the explicit finite factor
+    C(r)=∏_{q≤2r}(1+(q+1)²/q^σ).
+  A coarser uniform bound is C(r)≤∏_{n≤2r}(1+(n+1)²/n),
+  which is exp(O(r log r)).
+  For q>max(2r,diam(A)), the stronger local estimate
+    f_q≤27/(2r)
+  is available and can reduce the logarithmic exponent on the
+  noncollision tail.
+
+  D120 therefore supplies a concrete truncated-support aggregate
+  resonance-mass bound without assuming multiplicative exactness of
+  α_l. It combines:
+    - D96 truncated optimizer coefficient bound;
+    - D116 exact local resonance factors;
+    - D119 multiplicative majorant;
+    - Rankin to retain the l≤Z² modulus cutoff.
+
+  LIMITATION:
+    This bounds the arithmetic majorant for exact zero-frequency
+    assignments only. The D97 Fourier multiplier
+      1/(4 sin²(πh/l))
+    and nonzero prime-character sums have not yet been incorporated.
+    The actual D113 remainder also sums over d,e and p, and must
+    preserve the normalization by l and the offset-subset moment.
+    The factor C(r)=exp(O(r log r)) may be too costly for the chosen
+    high moment r; optimize the small-prime collision factor using
+    D106/D108 before claiming the bound fits the survivor margin.
+
+  CLASSIFICATION:
+    D120 Rankin-weighted resonance majorant: AX.
+    Compatibility with complete D97/D100 weighted remainder: WX.
+    D95/D100 remains the sole active primitive arithmetic WX.
+
+  Lean source delta: +0. No Lean compilation or kernel check.
+  No worker request submitted.
+  Signal !!: exact truncated-modulus aggregate bound derived.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
