@@ -8802,3 +8802,232 @@ A_r(J_r) and its full roughness range extends to z.
 No quantitative bound has been proved. The single active WX
 remains the uniform factorial-moment estimate HM, equivalently
 PAP-687.
+
+
+
+## 291. CANONICAL PAP-687 SPINE — frozen mathematical dependency map
+
+This section is the canonical research spine. It supersedes the
+chronological D-round order as the navigation/indexing layer.
+It does not delete prior derivations or promote any evidence.
+
+### S0. Frozen target and receiver
+
+PAP-687:
+  For every x≥2 and every adversarial residue assignment a(p),
+  with S={1≤n≤B : n≠a(q) (mod q) for all q≤z},
+  prove
+    Σ_{z<p≤x} M_p(a(p)) < N,
+  where N=|S|, B=O(x log²x(loglog x)^C).
+
+Finite union bound:
+  PAP-687 ⇒ a survivor avoiding all assigned classes p≤x
+           ⇒ D12.
+
+Existing conditional receiver:
+  D12 ⇒ selected parent growth endpoint
+      ⇒ conditional Maier–Pomerance conclusion.
+
+Evidence: frozen target and finite union-bound receiver are
+source-formalized. The downstream conditional theorem is not
+a proof of PAP-687. PAP itself remains the sole primitive WX.
+
+
+### S1. Parameter and lower-population foundation
+
+Fix
+  θ=2/5, z=x^(2/5),
+  B≈x(log x)^2(loglog x)^A.
+
+Scale checks:
+  H(z,x)=Σ_{z<p≤x}1/p → log(5/2)<1;
+  lower-sieve parameter 1/θ=5/2>2;
+  B/z^3→0.
+
+The dimension-one lower linear sieve is the candidate source
+for
+  N=|S| ≫ B/log z.
+Its proof must be uniform in the translated interval and
+the arbitrary CRT shift. The native Mathlib Selberg source is
+an upper sieve; it does not by itself prove this lower bound.
+
+Use D330 for B<z³ and the at-most-two-large-prime-divisors
+consequence for nonzero differences. Do not confuse this
+difference-divisor fact with roughness of individual values.
+
+
+### S2. Exact arithmetic normal forms
+
+D140: large-prime hits become coupled short sifted intervals:
+  n=r_p+pm,
+  m avoids b_q^(p)=(a(q)−r_p)p⁻¹ (mod q).
+
+D316: one CRT translation R collapses all small-prime labels:
+  S ↔ {t∈I : gcd(t,P(z))=1},
+  c_p≡a(p)−R (mod p).
+
+D359: within a p-residue class:
+  t=r+ph, h∈J_r,
+  T_j(p)=Σ_r Σ_{distinct h_1,…,h_j∈J_r}
+            ∏_i 1_{gcd(r+ph_i,P(z))=1}.
+
+These are exact identities. They are the preferred arithmetic
+coordinates for the proof; use D140 for survivor/short-interval
+geometry, D316 for the common rough-number model, and D359
+for factorial occupancy.
+
+
+### S3. Exact moment and collision algebra
+
+D145: sufficient dyadic high-moment criterion (HM):
+  Σ_{p∼P} μ_{2k}(p)
+    ≤ C^k k^k N^k P^(2−k)/log P,
+  uniformly in adversarial small-prime labels and dyadic P.
+
+D146: exact partition kernel for μ_{2k}(p).
+
+D149: exact binomial/GCD expansion.
+
+D319-D324: equality-partition baseline, exceptional-prime
+collision correction, exact one-merge identity and merge-tree
+decomposition.
+
+D330-D332: at θ=2/5, every nonzero difference <B<z³ has
+at most two prime factors >z; each tuple has at most m(m−1)
+exceptional-prime incidences.
+
+D340: exact Stirling transform to factorial occupancies:
+  μ_m(p)=Σ_{j=0}^m A_{m,j}(N/p)T_j(p).
+
+D344/D359: exact common-base and residue-offset forms of T_j.
+
+All items in S3 are exact finite identities or sufficient
+reductions. None proves HM. The formal baseline D338 must
+always be kept together with its signed collision correction;
+for N>p it is not a realizable collision-free occupancy model.
+
+
+### S4. Candidate analytic estimate chain
+
+The desired quantitative theorem is HM. The most direct
+candidate route is:
+
+  (a) D344/D359: express factorial moments as rough-base
+      correlations over common offsets or residue classes;
+  (b) D345/D348: control large-q collision factors, with D348
+      currently only covering the top dyadic block;
+  (c) D351: exact CRT dualization of the unweighted small-q
+      singular-series average;
+  (d) D352/D353: reduce that unweighted average to a
+      dimension-one finite-interval upper sieve;
+  (e) D355/D356: retain the actual base-point weight and
+      identify the additional forbidden classes;
+  (f) D357/D360/D361: treat q>2j roughness of the actual
+      linear forms r+ph_i, not merely q-divisibility of
+      offset differences;
+  (g) prove the resulting weighted averaged factorial
+      estimate uniformly in r,p and the original shift.
+
+Critical non-transfer warnings:
+- D351 is an unweighted offset average; it is not the actual
+  base-point-weighted factorial count.
+- D348 controls q|(h_i−h_j), not q|(r+ph_i).
+- D352's one-dimensional upper sieve up to 2j does not sieve
+  all primes up to z on a polylogarithmic interval.
+- D125's uniform-subset collision product cannot be applied
+  directly to the rough tuple law without a proved measure
+  comparison preserving the signed kernel.
+- The generic additive/multiplicative large sieve has a
+  modulus barrier and is not a drop-in replacement.
+
+
+### S5. Moment-to-survivor closure
+
+Once HM is proved with an absolute constant and the stated
+uniformity:
+
+  D145 + prime counting on dyadic blocks
+      ⇒ Σ_{z<p≤x} D_p = o(N);
+
+  D141:
+      Σ_{z<p≤x} M_p(a(p))
+        ≤ HN + Σ_p D_p
+        < N, since H→log(5/2)<1;
+
+  hence PAP-687, then D12 and the existing conditional
+  Maier–Pomerance receiver.
+
+This implication chain is the intended proof spine. The
+D145 summation constants and lower-sieve lower bound must
+be stated uniformly and checked together before declaring
+the final strict inequality.
+
+
+### S6. Lean formalization spine and evidence boundary
+
+Existing PAP-specific source prefix:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+
+Its current imports are the sparse-Ramanujan/CRT/Gram branch:
+  PrimeRamanujanIncidence
+  PrimePairRamanujanGram
+  PrimeOccupancyAdapter
+  SemiprimeCRTAdapter
+  SemiprimeCRTNative
+  NativeSemiprimeGram
+  SparseAdjointOperator
+  SparseAdjointGram
+  SignedRamanujanGram
+  SignedGramOccupancy
+  CenteredOccupancyExpansion
+  CenteredOccupancyBudget
+  RamanujanLocalGram
+  RestrictedRamanujanGram
+  FullCRTMainGram
+  RestrictedGramMainAdapter
+  NormalizedIncidenceGram
+  SquarefreeCRTAttachment
+  RestrictedGramQuadratic
+  RoughGramOperator
+  SparseSelectorThreshold
+  GramBudget
+  FinalMargin
+  DepthMarginBridge.
+
+These are useful exact finite algebra/receiver modules for
+the optional second-moment route. They are not the current
+minimal mathematical spine: the current preferred proof
+route is D140/D316/D359 → D340/D344 → HM → D145 → PAP.
+
+The package has an explicit PAP687 Lake root and root module.
+The Leaner-03 request publication is recorded separately.
+No native execution receipt for that request is established
+by this B-Tier spine. Source existence, direct import presence,
+or request publication is not compilation.
+
+### Canonical status table
+
+| Spine node | Status |
+|---|---|
+| Frozen PAP statement | Fixed |
+| D12 finite union-bound receiver | Source-formalized |
+| D140/D316/D359 exact reindexings | AX |
+| D145 moment-to-survivor reduction | AX sufficient criterion |
+| D146/D149/D319/D340 moment algebra | AX exact identities |
+| D330/D331 large-prime difference sparsity | AX |
+| D351 CRT dualization | AX exact identity |
+| D352/D353 unweighted short sieve | Sufficient criterion; finite instantiation open |
+| D355/D359 actual roughness weighting | Exact representation |
+| Weighted rough factorial-moment estimate HM | WX |
+| PAP-687 unconditional theorem | WX |
+| Leaner-03 PAP prefix build | UNKNOWN; no receipt recorded here |
+
+### Single active primitive obligation
+
+Prove the uniform rough-number factorial-moment estimate HM
+at the frozen scale, retaining the actual common-base roughness
+weight and the signed centered moment. This implies PAP-687
+through D145/D141. All other listed items are interfaces,
+identities, candidate donors, or downstream receivers.
+
+Remaining WX endpoints: 1
