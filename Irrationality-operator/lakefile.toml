@@ -139,6 +139,7 @@ globs = [
   "NativeImports",
   "NativeImports.Frontdoor",
   "NativeImports.WorkCheck",
+  "NativeImports.MO428490",
 ]
 
 # FRONTDOOR_SPECIALISATION_1: conditional prime-local resolvent algebraic independence.
