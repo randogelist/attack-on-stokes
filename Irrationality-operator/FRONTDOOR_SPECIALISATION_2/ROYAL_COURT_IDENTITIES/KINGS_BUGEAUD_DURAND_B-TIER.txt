@@ -872,3 +872,19 @@ R30 request e4a115d64f612780ad76e2799b609fc19005a19b,
 run 51712588468. Five source modules remain before the exact conditional
 capstone can be certified: IntrinsicSupport, LowerMerge, Boundary,
 UpperShell, UpperCost. WX-A2 and WX-B3 remain open.
+
+R31 — Native lower branches, boundary and upper cover
+R30 run 51712588468/job 159860098222: IntrinsicSupportPrelean (250)
+and LowerMergePrelean (97) PASS, standard axioms only.
++347 newly compiled lines. Intrinsic lower branch unconditional,
+full predicted lower bound conditional precisely on WX-B3.
+Next BoundaryPrelean blockers: set membership coercion in Dirichlet,
+wrong direction of ENNReal real-power cast, one_ne_top naming and
+geometric-cover receiver metavariable order. Corrected using explicit
+set membership simplification, forward cast lemma, explicit holes
+and by simp. Same cover receiver and power cast repair in UpperCost.
+Delta: +0 net Lean lines.
+Source 33b9ca0a37e94a34e3b32db753efe7522e5d66b2;
+R31 request 06506aab6d3d0be6c5e5c61f61ad307be19de2d1,
+run 51712788921/job 159860738143. Three modules remain:
+Boundary, UpperShell, UpperCost. WX-A2 and WX-B3 open.
