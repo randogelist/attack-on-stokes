@@ -417,3 +417,67 @@ Lean source delta:
 No other theorem source changed.
 
 Remaining WX endpoints: 1
+
+
+## 12. Pre-Lean II — centered discrepancy normal form
+
+New source module:
+  Erdos687Jacobs/Spine/FrozenErdosMinCentered.lean
+Module:
+  Erdos687Jacobs.Spine.FrozenErdosMinCentered
+
+Prepared finite definitions:
+  frozenErdosMinHarmonicMass
+  frozenErdosMinPopulation
+  frozenErdosMinOccupancy
+  frozenErdosMinPrimeDeviation
+  frozenErdosMinCenteredDiscrepancy
+
+Prepared exact identities/receivers:
+  frozenErdosMinCentered_eq_sum_primeDeviation
+  frozenErdosMin_centeredBudget_iff
+  frozenErdosMin_uniformCenteredBudget_iff
+  pap687_of_centeredBudget
+
+The central target is now expressed exactly as
+  Σ_{z<p≤x} δ_p < (1−H_x)N_x,
+where δ_p=M_p(a(p))−N_x/p and H_x=Σ_{z<p≤x}1/p.
+The equivalence is finite algebra, not an analytic estimate. It is
+uniform in x and all residue assignments because the parent PAP
+carrier is unchanged.
+
+The constructor pap687_of_centeredBudget allows a future analytic
+provider to discharge the one exact centered inequality and then
+constructs the existing PAP687 carrier. No arithmetic estimate is
+provided by this constructor.
+
+The alias module FrozenErdosMin.lean imports this centered module and
+exposes frozenErdosMin_centered_form and
+frozenErdosMin_of_centeredBudget. The package root already imports
+FrozenErdosMin.lean.
+
+Source readback:
+  FrozenErdosMinCentered.lean: 120 lines, zero occurrences of sorry;
+  FrozenErdosMin.lean: 60 lines, zero occurrences of sorry;
+  Erdos687Jacobs.lean: package-root import present, zero occurrences
+  of sorry in the inspected source.
+
+Static inspection only. No local Lean execution, no CI request,
+no worker assignment, no compiler or kernel receipt. Build status
+remains UNKNOWN. The algebraic proof scripts are prepared but not
+compiler-checked. No BX promotion.
+
+Source commits:
+  centered module initial: 93ce022993109a3c230f27558f0a4c51da053775
+  centered proof cleanup: b0b240d4f7ec09bd5236125b36daf38eaf45d536
+  PAP carrier constructor: 800965c35d256cb0de2a133a4f27f72c0327f1e7
+  alias centered attachment: 868d910fc593efb4d9ca0b0a0d386dbfc9e73664
+  exact prime-deviation identity: c94de6e068967b54303775965eadb1b8e899676b
+
+Lean source delta in this pre-Lean extension:
+  FrozenErdosMinCentered.lean: 120 lines;
+  FrozenErdosMin.lean: 60 lines total (previously 29 lines; +31);
+  package root import: +1 line from previous round.
+No existing PAP theorem or proof was modified.
+
+Remaining WX endpoints: 1
