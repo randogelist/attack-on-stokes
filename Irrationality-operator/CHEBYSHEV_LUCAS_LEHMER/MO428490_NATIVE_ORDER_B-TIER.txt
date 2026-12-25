@@ -334,3 +334,51 @@ all 195 odd primes p≤1200. No passing case with a detected factor ≤100000
 was found. This is a bounded screen only, not a primality proof and not a
 proof that every tested N is prime.
 No native Leaner CI or transitive axiom audit was performed.
+
+
+14. PRIME(N) -> TEST: QUADRATIC FROBENIUS DERIVATION (ON PAPER)
+This is the reverse direction requested for completeness, not the public
+primality implication. It has a clean uniform derivation.
+
+Write b=|a| in {2,3}, σ=+1 for a=+b and σ=-1 for a=-b.
+For odd p:
+  N = (b^p + σ)/(b + σ),
+so
+  b^p = (b+σ)N - σ.
+
+Let N be prime, D=(b+1)^2-4=(b-1)(b+3), and let u,v be the roots
+of X^2-(b+1)X+1 in F_(N^2). Then uv=1 and u+v=b+1.
+For χ=(D/N) in {+1,-1}, Frobenius acts by
+  u^N = u^χ,
+where exponent χ=-1 means u^{-1}. Therefore
+  u^(b^p) = u^((b+σ)N-σ)
+           = u^((b+σ)χ-σ).
+Taking the reciprocal-pair trace yields
+  V_(b^p)(b+1) = V_|(b+σ)χ-σ|(b+1) mod N.
+Thus the public test follows if the idx value is shown equal to this
+small absolute exponent.
+
+The four character evaluations required are:
+  a=+2: χ=(5/N)=(-1)^((p-1)/2).
+  a=-2: χ=(5/N)=(-1)^((p+1)/2 + 1) = -(-1)^((p+1)/2).
+  a=+3: χ=(12/N)=(3/N)=(-1)^((N-1)/2), since N≡1 mod 3.
+  a=-3: N≡1 mod 12, hence χ=(12/N)=1.
+Substitution gives exactly the four public idx values:
+  +2: 3 - (-1)^((p-1)/2) = 2 or 4.
+  -2: 1 - (-1)^((p+1)/2) = 2 or 0.
+  +3: 4 - (-1)^((N-1)/2) = 3 or 5.
+  -3: 2 - (-1)^((N+1)/2) = 3 (because N≡1 mod 4).
+This establishes Prime(N) -> Test on paper, conditional only on N>2
+and the stated exact integer residue/Legendre evaluations. It is not
+the target Test -> Prime.
+
+Potential native implementation:
+  - reuse the root-pair/Frobenius splitting pattern in
+    attack-on-primes/MersenneShortenedHarness.lean
+    theorem local_order_restriction;
+  - prove the Legendre evaluations using Mathlib ZMod.legendreSym and
+    quadratic reciprocity;
+  - derive the trace equality using the existing C/C_mul polynomial
+    evaluation identity.
+No Lean declarations or worker verification for this reverse direction
+were added in this pass.
