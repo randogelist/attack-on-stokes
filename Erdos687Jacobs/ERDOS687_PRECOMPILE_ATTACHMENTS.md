@@ -1134,3 +1134,52 @@ This makes the eventual Lean interface smaller and separates the concerns:
 - D95/D100: analytic discrepancy and prime averaging.
 
 No Lean source lines added. No precompile request or worker lifecycle action in this section.
+
+
+## 44. D90 serious Lean attempt submitted — one explicit admitted arithmetic endpoint
+
+The user authorized the previously designated Leaner-01 worker. A serious package-level attempt was prepared and submitted.
+
+New source:
+  Erdos687Jacobs/Spine/D90Attempt.lean
+  104 lines
+  exactly one sorry, at d95_d100_large_prime_budget.
+
+The module contains:
+1. d90LargePrimes and d90ResidueHits, defining the exact terminal
+   prime family and residue occupancy sets.
+2. d90_exists_avoiding_large_primes, a proved finite union-bound
+   receiver: aggregate occupancy below the initial survivor count
+   produces a survivor avoiding every large-prime class.
+3. D90InitialSurvivorData, isolating the initial small-prime survivor
+   theorem and the selected R1.H1 growth majorant as explicit fields.
+4. D90LargePrimeBudget, the exact remaining aggregate multi-occupancy
+   inequality.
+5. d95_d100_large_prime_budget, the sole admitted analytic endpoint.
+6. d12Input_of_d90, the explicit conversion from initial survivors
+   plus the aggregate large-prime budget to the existing D12Input.
+7. d12_conditional_attempt, the resulting serious conditional attempt.
+
+The package root Erdos687Jacobs.lean now imports
+Erdos687Jacobs.Spine.D90Attempt.
+
+Immutable request:
+  request_id: erdos687-d90-serious-attempt-e01-20261225-04
+  source commit: 94145838cc0250eabf43e95887d24d6562d0c492
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-01
+  scheduler publication commit: 6a8fd0c2fad7dd6695980189e47d37278aa88928
+  exact request readback: 3a41b7676d65d6ac28dffcdc673dd226df48ad68
+
+State: SUBMITTED by publication acknowledgement and exact readback.
+No QUEUED/RUNNING/FINISHED observation was made. Per project rule,
+do not poll CI/GitHub state. Therefore the !! running signal is not yet
+authorized; it will be emitted only after a genuine RUNNING observation.
+
+The attempt is not a closure proof: the one sorry explicitly marks
+D95/D100. Compilation and diagnostics are still outstanding.
+
+Lean source delta this round: +104 lines in D90Attempt.lean.
+Additional package-root delta: +1 import line.
+Total Lean source delta: +105 lines.
