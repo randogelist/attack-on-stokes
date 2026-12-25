@@ -5230,3 +5230,119 @@ Next prelean attachment:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate with adversarial
 center and coefficient ℓ² control.
+
+
+## 148. D245 — Native Dirichlet packet Gram and Parseval
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NativePacketParseval.lean
+Source blob:
+  8c1f1a1f6f145131f72d03a03631d644418f9c4c
+Static source length: 108 lines.
+
+This adapts the already-existing project donor:
+  Erdos687Jacobs/precompile-character-parseval/
+    Erdos687CharacterParseval/CharacterParseval.lean
+That donor contains the same exact characterGram and
+DIRICHLET_PACKET_PARSEVAL_COMPLEX / DIRICHLET_PACKET_PARSEVAL
+proof pattern. The PAP module specializes the names and keeps
+the essential hypotheses explicit:
+- every selected residue e(i) is a unit modulo q;
+- e is injective on the selected finite index set.
+
+The Parseval normalization is
+  Σ_{χ mod q} |Σ_{i∈S}u_i χ(e_i)|²
+    = φ(q) Σ_{i∈S}|u_i|².
+This is the actual finite packet ℓ² attachment, not the abstract
+Parseval field from D210. It applies only to distinct unit
+residues; if PAP's selected residues collide, the Gram groups
+must first be aggregated by residue class.
+
+Evidence boundary: copied/adapted from the existing project
+precompile donor; current PAP file has not been compiled or
+kernel-checked. No claim of BX.
+
+## 149. D246 — Native packet L2 normalization
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/NativePacketL2.lean
+Source blob:
+  984eb7e5b0643291b9b93c714fe45aa1b2737c0d
+Static source length: 42 lines.
+
+This exposes the native packet Parseval result as an exact
+energy identity and a normalized form after division by φ(q).
+It is the direct coefficient-energy receiver for D217/D220.
+
+The positivity and field_simp proof of the normalized version
+remain static candidates pending native compilation.
+
+## 150. D247 — CRT local-center compatibility
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/CRTCompatibility.lean
+Source blob:
+  5e0d43bc8eef21552987a15561add5a3bf4766c7
+Static source length: 42 lines.
+
+Defines the dependent local residue family p↦ZMod(q(p)) and
+proves extensionality of the resulting CRT residue vector.
+This is only the coordinate-level compatibility layer; the
+Chinese remainder equivalence for pairwise-coprime prime moduli
+is a separate native adapter.
+
+## 151. D248 — Finite-rank truncation and exact error
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/RankTruncation.lean
+Source blob:
+  228eb66616bc68d02200adf89a935804de7fdf4d
+Static source length: 48 lines.
+
+Defines a finite separated kernel truncation and exact residual
+  E = W − Σ_{j∈J} A_j⊗B_j.
+The pointwise error certificate is stated explicitly. This is
+the direct source interface for the D204 floor-endpoint kernel:
+the missing mathematical work is to construct the separated
+terms and prove a uniform error estimate with a norm affordable
+under the PAP survivor margin.
+
+## 152. Three-round prelean inventory
+
+New modules:
+- NativePacketParseval.lean: 108 lines.
+- NativePacketL2.lean: 42 lines.
+- CRTCompatibility.lean: 42 lines.
+- RankTruncation.lean: 48 lines.
+
+Batch candidate delta: +240 Lean lines.
+Cumulative candidate Lean delta: +2,338 lines across 41
+isolated modules.
+Verified Lean delta: +0.
+
+CORRECTION:
+The project already contains a precompile-character-parseval
+donor with the exact native character Gram and Parseval proof.
+The new PAP file is an adaptation, not a newly discovered
+theorem. The best future route is to import/reuse that donor
+package if its Lake dependency is available, rather than maintain
+two divergent copies. No Lake configuration or imports have
+been changed in this prelean batch.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+
+Next reduction:
+1. Determine the actual PAP selected residue map e(i) and whether
+   it is injective on each packet; if not, aggregate coefficients
+   by residue before Parseval.
+2. Use D245/D246 only for those injective unit-residue packets.
+3. Derive the CRT equivalence for the local center family.
+4. Construct the rank truncation terms for the actual D204
+   endpoint weight and prove its error budget.
+5. Apply D244/D219 only after the depthwise operator estimates
+   are quantitative.
+
+Active primitive WX remains one: prove the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate, with residue
+collisions handled and the adversarial-center supremum preserved.
