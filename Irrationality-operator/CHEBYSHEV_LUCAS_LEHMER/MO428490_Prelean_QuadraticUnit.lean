@@ -37,7 +37,7 @@ theorem traceUnit_isRoot (c : K) :
 theorem traceUnit_sq (c : K) :
     traceUnit c ^ 2 -
       algebraMap K (Kbar) c * traceUnit c + 1 = 0 := by
-  simpa [Polynomial.IsRoot, tracePolynomial, eval₂_at_apply] using
+  simpa [Polynomial.IsRoot, tracePolynomial] using
     traceUnit_isRoot (K := K) c
 
 theorem traceUnit_ne_zero (c : K) : traceUnit c ≠ 0 := by
@@ -85,6 +85,6 @@ theorem traceUnit_ne_inv (c : K)
     algebraMap K (Kbar) (c^2) =
         (algebraMap K (Kbar) c)^2 := by simp
     _ = (2 * traceUnit c)^2 := by rw [hc]
-    _ = 4 := by rw [ht2]; norm_num
+    _ = algebraMap K (Kbar) 4 := by rw [ht2]; norm_num
 
 end OMA.MO428490_Prelean_QuadraticUnit
