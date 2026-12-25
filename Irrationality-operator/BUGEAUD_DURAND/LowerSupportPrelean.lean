@@ -47,7 +47,7 @@ theorem BD_infinite_witness_event (t : ℝ) :
     exact ⟨pq,by simp [hn,hpq]⟩
   · intro hx
     by_contra h
-    have hf : (rationalWitnesses x t).Finite := Set.not_infinite.mp h
+    have hf : (rationalWitnesses x t).Finite := by simpa [Set.Infinite] using h
     obtain ⟨pq,hpq⟩ := hx hf.toFinset
     by_cases hm : pq ∈ hf.toFinset
     · simp [hm] at hpq
