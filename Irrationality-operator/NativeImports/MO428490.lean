@@ -5,6 +5,7 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
@@ -165,6 +166,12 @@ retain compatible compiled artifacts on the native E cache.
 
 /-! ## Prime-field roots of unity -/
 #check ZMod.rootsOfUnity_eq_top
+
+/-! ## Exact quadratic root reconstruction (Vieta) -/
+#check Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero
+#check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
+#check Polynomial.roots_quadratic_eq_pair_iff_of_ne_zero'
+#check Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero'
 
 /-! ## Quadratic discriminant and separability interfaces -/
 #check FiniteField.unit_isSquare_iff
