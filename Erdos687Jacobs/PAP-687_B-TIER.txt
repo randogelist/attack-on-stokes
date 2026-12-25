@@ -416,3 +416,113 @@ sufficient at the frozen scale. D146 gives its exact finite
 combinatorial expansion and the collision patterns to estimate.
 
 No Lean source changed. No worker request submitted.
+
+
+## 11. D147 — Exact local density for the high-moment tuple sieve
+
+Fix m=2k and a partition π of {1,…,m} into r blocks.
+Consider tuples (n_1,…,n_m)∈[1,B]^m satisfying:
+1. n_i≠a(q) mod q for every q≤z and every coordinate i;
+2. n_i≡n_j mod p whenever i,j lie in the same block of π.
+
+For q≤z, there are exactly (q−1)^m admissible coordinate
+residue vectors modulo q, so the local density is (1−1/q)^m.
+Since p>z, p is coprime to every q≤z. At p, equality within
+each of the r blocks leaves exactly p^r residue vectors modulo p,
+out of p^m, giving density p^{r-m}.
+
+By CRT, the exact local density modulo pP(z) is
+  δ_{p,π}(z)=p^{r-m} ∏_{q≤z}(1−1/q)^m.
+This is uniform in all forbidden labels a(q) and all labels a(p).
+
+Consequently the expected main term for the tuple count is
+  B^m p^{r-m} V(z)^m,
+  V(z)=∏_{q≤z}(1−1/q).
+
+This is the correct multidimensional sieve object behind D146:
+the high-moment partition kernel is a signed linear combination
+of these partition-constrained tuple counts.
+
+Important limitation: the modulus pP(z) is much larger than B.
+The local density alone does not approximate the finite box count.
+A multidimensional upper-bound sieve/fundamental lemma with
+uniform remainder is required. Its dimension is m, which must grow
+with log P for D145. Standard fixed-dimension sieve constants
+cannot simply be used with growing m.
+
+## 12. D148 — Moment-order versus growing-dimension sieve tradeoff
+
+D145 needs k increasing with P. It is not necessary to take
+k≈log P exactly. Let
+  k(P)=⌈c log P/loglog P⌉,
+so
+  P^(1/(2k))≈(log P)^(1/(2c)).
+The D145 block bound becomes
+  Σ_{p∼P}D_p
+    ≪ √(NP) *
+       (log P)^(−1/2+1/(2c)) / √(loglog P),
+up to the constant in (HM). For every fixed c>0 this still
+saves a positive logarithmic power; choosing c>1 gives a
+particularly clear saving.
+
+Thus the required moment dimension m=2k is only
+  m≈2c log P/loglog P,
+rather than order log P.
+
+D147's multidimensional sieve now has a slowly growing dimension.
+A viable theorem port would need a remainder/constant of the form
+  exp(O(m)) * (log P)^{O(1)}
+(or another bound whose 1/m-th root is P^{o(1)} and does not
+consume the D145 logarithmic saving).
+A generic exp(O(m log m)) loss becomes
+  exp(O(log P))=P^{O(1)}
+and may destroy the estimate. The exact admissible growth rate
+must be computed from the final sieve level and remainder.
+
+This is a genuine parameter optimization: lower moment order
+reduces the sieve dimension but weakens the maximum-from-moment
+saving; higher moment order improves the latter but worsens
+the growing-dimension sieve constants.
+
+D148 does not assert that the needed growing-dimension sieve
+theorem exists with the required constants. It isolates the
+quantitative uniformity that Donor 1/2 must provide.
+
+## 13. Refined work plan
+
+A. Prove a growing-dimension tuple-sieve estimate for every
+partition π with m≈2c log P/loglog P, using D147's exact local
+density and a remainder uniform in the residue labels.
+
+B. Insert these tuple counts into D146's exact partition kernel,
+retaining its signed cancellation rather than bounding each
+partition term independently.
+
+C. Establish (HM) on each dyadic block.
+
+D. Apply D145 to obtain
+  Σ_{z<p≤x}D_p=o(N),
+then use H→log(1/θ)<1 to prove PAP-687.
+
+The hard point is B: the partition kernel has alternating signs.
+An upper bound for each unsigned partition count does not
+automatically bound their signed combination sharply enough.
+A positive majorant or a direct centered-tuple sieve inequality
+is required.
+
+## 14. Current active register
+
+| Endpoint | Status |
+|---|---|
+| PAP-687 | WX |
+| D140–D144 | AX exact reductions |
+| D145 | AX sufficient dyadic high-moment criterion; (HM) open |
+| D146 | AX exact partition kernel |
+| D147 | AX exact CRT local density; finite-box sieve estimate open |
+| D148 | AX parameter tradeoff; required growing-dimension constants open |
+
+One primitive WX remains: prove the uniform high-moment estimate
+(HM) for the adversarially sifted set. D147-D148 describe a
+candidate multidimensional sieve route but do not establish it.
+
+Lean source delta: +0. No precompile or serious worker request.
