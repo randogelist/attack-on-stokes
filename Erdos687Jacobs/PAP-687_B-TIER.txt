@@ -11866,3 +11866,20 @@ coefficients fixed to 1), and the strict Gram/adjoint-energy estimate.
 The module is imported by the package root. Source-only preparation;
 not included in the earlier frozen Leaner-03 request. No compilation
 or evidence promotion.
+
+
+## 387. FROZEN_ERDOS_MIN — real-part incidence pairing and strict Cauchy receiver
+
+Prepared module `Erdos687Jacobs.Spine.FrozenErdosMinRealPairing` fixes the
+sparse selector coefficients to 1 and identifies the real part of its
+adjoint pairing with the sum of the real selected-prime incidence deviations.
+Together with `FrozenErdosMinCauchy`, it proves the generic finite receiver:
+if the adjoint L2 energy satisfies the strict bound
+  sqrt(E(T*1)) < (1−H) sqrt(N),
+with N=card(S)>0, then
+  |Σ_p δ_p| < (1−H)N.
+This is the exact strict margin bridge from the generic adjoint provider
+to the real centered discrepancy. The arithmetic specialization from the
+finite indicator sum to PAP's cardinality-defined M_p−N/p remains to be
+attached, and the strict energy estimate remains WX. Package root imports
+the module. Static source preparation only; no compilation evidence.
