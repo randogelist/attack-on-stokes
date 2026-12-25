@@ -5955,3 +5955,53 @@ Immediate next prelean:
 Active primitive WX remains one: prove the uniform operator bound
 for the rough-number CRT Gram discrepancy below the D177 threshold
   ||T* g||₂ < (1−H)√N.
+
+
+## 187. D276 — Direct critical-spine prelean prefix
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PreleanPrefix.lean
+Source blob:
+  824b630df3b08816073de78a561ea6c72620ba41
+Static source length: 29 lines.
+
+The prefix imports the direct sparse-Ramanujan route in dependency
+order:
+  PrimeRamanujanIncidence
+  SparseAdjointOperator
+  SparseAdjointGram
+  RamanujanLocalGram
+  RestrictedRamanujanGram
+  RestrictedGramQuadratic
+  GramBudget
+  FinalMargin
+  DepthMarginBridge
+
+Optional custom character/fiber modules are deliberately excluded.
+The prefix is not imported by main.lean and is not compiled. It
+does not assert that the imported receiver interfaces already
+compose without namespace/API adjustments.
+
+This is the requested prelean prefix artifact. It is a dependency
+aggregation for the direct critical spine, not a worker submission.
+
+Lean delta:
+  +29 candidate Lean lines.
+  +0 verified Lean lines.
+
+Cumulative candidate Lean delta: +3,539 lines across 68 isolated
+modules, counting the prefix. Verified Lean delta remains +0.
+
+No local Lean/Lake/kernel execution. No native worker request.
+No serious attempt running.
+
+Next:
+1. Inspect/import-check the prefix on the authorized native worker.
+2. Resolve any dependency/API errors without widening imports.
+3. Attach D274's actual prime-pair Gram to D180's diagonal and
+   CRT off-diagonal formulas.
+4. Prove the D271/D272 discrepancy operator bound below
+   (1−H)√N uniformly in centers and signs.
+
+Active primitive WX remains one: the rough-number CRT Gram
+discrepancy operator norm at the corrected D177 threshold.
