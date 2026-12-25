@@ -829,3 +829,14 @@ Delta: +2 net Lean source lines; +195 newly compiled lines.
 Source bc03d1e40c405c248fb9f9b638a79376a9506ec2;
 R27 request 4f72011060cb756b36ebefdcbae1261e4fc9dfe7,
 run 51712018149. Same full two-WX capstone; pending native result.
+
+R28 — Native Frostman closure and witness measurability repair
+R27 run 51712018149/job 159858262968: FrostmanPrelean (186 lines)
+and UniformGridPrelean (153) PASS; +339 newly compiled lines, printed
+axioms only propext, Classical.choice, Quot.sound. Next failure:
+recursive simp in LowerSupportPrelean on negated infinitude.
+Use explicit Classical.byContradiction for finite witness set; identical
+correction in IntrinsicSupportPrelean. Delta: +0 net Lean lines.
+Source d16ee31a3858dcf62bec401f3b8c4074287c2e7b;
+R28 request 0ca9ad20b7d03b4001f0e3e9781825e8eb435794,
+run 51712194756. Exact full conditional capstone not weakened.
