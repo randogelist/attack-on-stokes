@@ -410,3 +410,20 @@ The final specialization maps c∈ZMod q into AlgebraicClosure (ZMod q).
 This is a local prime-field criterion; it says nothing about lifting
 divisibility from q to q^e.
 Source candidate only; no native compilation.
+
+
+## E24 — Prime-local Lucas-product/order alternative (source candidate added)
+
+Candidate declaration:
+  local_lucas_product_zero_iff_order_alternative
+
+For q prime, c∈ZMod q, and c²≠4, it states:
+  U_A(c) * U_B(c) = 0 in AlgebraicClosure(ZMod q)
+    ↔ orderOf(t) | 2A OR orderOf(t) | 2B.
+
+The proof is the field zero-product dichotomy plus E23 for each factor.
+Combined with A+B=M and A−B=k, this is the exact local order
+alternative:
+  orderOf(t) | M+k OR orderOf(t) | M−k.
+This is prime-local only and does not lift q-divisibility to q^e.
+Source candidate only; no native compilation.
