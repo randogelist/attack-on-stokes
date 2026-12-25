@@ -1896,3 +1896,102 @@ CORRECTION TO D54 ERROR BOOKKEEPING
   1/((L-1)delta(L)) term. It is still O(log L) by Mertens, so
   the asymptotic conclusion O(log L) remains valid, but use this
   corrected explicit inequality in any future formalization.
+
+
+SIXTEENTH CROSS-INFERENCE PASS: RECTANGULAR CRT ROWS AND THE DIMENSION-TWO SIEVE TEST
+
+  D55 — ERDOS687_TWO_VARIABLE_CRT_ROW_ERROR
+    Let d be squarefree and coprime to p. For each q|d impose
+      n != a_q (mod q), n+p j != a_q (mod q).
+    By CRT the allowed residue-pair set A_d in (Z/dZ)^2 has
+      rho(d)=product_{q|d}(q-1)^2
+    elements (D28/D30).
+    For intervals I,J of lengths N,L, each residue class modulo d
+    occurs N/d+epsilon_r times in I and L/d+eta_s times in J,
+    with |epsilon_r|,|eta_s|<=1. Therefore
+      Count_d(I,J)
+       = N L rho(d)/d^2 + E_d,
+      |E_d| <= rho(d)*(N/d+L/d+1)
+             <= d*(N+L)+d^2.
+    This is a complete finite rectangle count, uniform in all residue
+    assignments and interval locations. Classification: AX.
+    It is the exact row-error input needed by a two-variable finite
+    Selberg expansion. It does not by itself give a useful summed
+    error for a large sieve level.
+
+  D56 — ERDOS687_DIMENSION_TWO_UPPER_SIEVE_CANDIDATE
+    Fix a shift j and sieve n by primes q<=z0, q!=p, imposing the
+    two forbidden classes n=a_q and n=a_q-pj. The number of forbidden
+    classes is nu_q(j)=1 if q|j, and 2 otherwise (for odd q).
+    The local surviving density is
+      g_q(j)=1-nu_q(j)/q.
+    Its product is
+      product_{q<=z0}g_q(j)
+        = (product_{q<=z0}(1-1/q))^2 * F_{z0}(j),
+    with F as in D25.
+    A dimension-two Selberg upper-bound sieve at level D with
+      z0=N^(1/(2+delta)), D=N^(1-eta),
+      (1-eta)(2+delta)>2,
+    would give, for fixed delta,eta>0, a uniform bound of the shape
+      T_j <= C_{delta,eta} N * product_{q<=z0}g_q(j),
+    provided the required level-of-distribution/remainder estimates
+    are proved. Summing j<=L and using D54 would then yield
+      sum_{j<=L}T_j << N L/(log N)^2.
+    This is a legitimate candidate application of a dimension-two
+    upper-bound sieve; no such theorem has yet been derived for this
+    arbitrary-residue sequence in the current project. Status: WX
+    provider candidate, not a closed endpoint.
+
+  SCALE TEST / WHY D56 ALONE IS INSUFFICIENT
+    The available initial survivor theorem gives only
+      |S| >= c N loglog N/(log N)^2.
+    To turn pair counts into the sharp residue-occupancy variance
+    needed by D12, the natural random-set scale is
+      |S|^2/N >= c^2 N (loglog N)^2/(log N)^4.
+    D56's generic dimension-two upper bound is
+      N/(log N)^2,
+    larger by a factor about (log N)^2/(loglog N)^2.
+    Therefore D56 is not enough by itself to establish the required
+    near-random pair energy at the sparse survivor scale. It can supply
+    a coarse pair upper bound, but a further conditioning/energy
+    estimate tied to the actual survivor cardinality is needed.
+    This confirms D21 remains open.
+
+  NATIVE RECEIVER MATCH
+    AttackOnCollatz.FiniteSquareSieve provides:
+      finiteSieveSquareSum_eq_rows
+      finiteSieveSquareSum_le_energy
+      oddSquarefreeWeight_l1_le
+    D55 is the correct two-variable row-count generalization:
+      replace d|n by allowed residue-pair tests modulo d;
+      replace lcm(d,e) density by the local pair density for the
+      combined divisor support;
+      carry the explicit error d(N+L)+d^2 through the weighted sum.
+    The existing one-dimensional theorem assumes row error <=1.
+    D55 does not satisfy that premise; a separate two-variable
+    finiteSieveRectangleEnergy receiver is required.
+    FRONTIER_PRIME.Spine.Sieve remains a candidate for the algebraic
+    square expansion, but neither source supplies the required
+    survivor-conditioned row remainder.
+
+  ROUTE CONSEQUENCE
+    D55 is AX on paper and gives a native-source-compatible finite
+    receiver. D56 is a candidate analytic provider only.
+    Do not promote D56's generic upper-sieve estimate to the sharp
+    D21 variance claim.
+    Preferred unresolved arithmetic core remains D42/D21:
+      a weighted gcd/Fourier or sieve-energy estimate that is sensitive
+      to the actual sparse survivor set, not just ambient density.
+
+  UPDATED ACTIVE PRIMARY WX
+    D05 parent estimate.
+    D12 survivor-conditioned first-removal/occupancy.
+    D15 periodic-to-short-interval transition.
+    D21 shifted survivor energy/variance at the actual survivor scale.
+    D35 short-shift autocorrelation discrepancy.
+    D42 weighted gcd large-sieve.
+    D47 alternative blockwise provider, not an independent primitive.
+    D56 candidate dimension-two upper-sieve provider, not independently
+    counted because it does not yet meet the sharp D21 scale.
+    D55 is AX, not WX.
+    Active WX count: 6. No active WX closed in this pass.
