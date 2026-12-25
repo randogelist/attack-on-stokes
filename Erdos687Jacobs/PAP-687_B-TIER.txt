@@ -4102,3 +4102,64 @@ The single primitive WX is now:
   D202's residual saving and D192's character coefficient norm.
 
 Lean source delta: +0. No precompile or worker request.
+
+
+## 97. D205 — Downstream Lean prelean: finite-rank bilinear receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/FiniteRank.lean
+Source blob:
+  a8150bc97fbfa5a96fa68d9564099fd61909e372
+Static source length: 73 lines.
+Not imported by main.lean and not compiled.
+
+The module defines:
+  PAP687.bilinearPairing
+  PAP687.finiteRankKernel
+  PAP687.KernelDecomposition
+
+Candidate finite identities:
+  bilinearPairing_rankOne
+  bilinearPairing_finiteRank
+  bilinearPairing_decomposition
+
+Purpose:
+If the D204 PAP endpoint weight W(m,Q) admits a rank-J0
+decomposition
+  W(m,Q)=Σ_{j<J0} A_j(m)B_j(Q)+E(m,Q),
+then the exact bilinear form separates into J0 products of
+one-variable coefficient sums plus the explicit error pairing.
+This is the downstream algebraic receiver needed before a
+Vaughan/Type-II estimate can be attached.
+
+Evidence boundary:
+- This is prepared Lean source, not a compiled theorem.
+- No local Lean/Lake/kernel execution was performed.
+- No import was added to the package root.
+- No worker request was submitted.
+- The PAP-specific finite-rank decomposition of the floor-endpoint
+  kernel is still unproved.
+- The source's simp proofs require native worker compilation and
+  may need syntax/API adjustment; they are not labelled BX.
+
+Delta:
+  +73 candidate Lean lines.
+  +0 verified Lean lines.
+
+## 98. Next prelean dependencies
+
+1. Add a PAP-specific kernel definition whose variables are the
+   dyadic prime-factor tuple Q, Fourier index m, character χ,
+   and adversarial CRT center b.
+2. Prove the exact D201 finite-Fubini identity in Lean with
+   explicit integer interval endpoints.
+3. State a KernelDecomposition receiver with a quantitative
+   rank/error budget compatible with D177.
+4. Only after a paper derivation supplies A_j, B_j and the error
+   bound should the Vaughan Type-II donor be attached.
+5. Keep Li_78 for the character/modulus coefficient packet norm;
+   do not use it as a bound for the outer prime-product Q sum.
+
+Active primitive WX remains one: prove a uniform finite-rank
+approximation or direct multilinear Type-II bound for the
+PAP floor-endpoint kernel, with error below the D177 adjoint budget.
