@@ -7923,3 +7923,96 @@ The remaining difficulty is to show that the signed aggregate
 collision correction is at most the HM scale. D330 controls
 its support per tuple but not its average magnitude over S^m.
 No HM estimate follows yet.
+
+
+
+## 264. D338 — Closed form of the universal baseline
+
+There is a much simpler expression for D333-D335.
+
+Interpret the N elements of S as N distinct formal labels.
+For each formal residue class b among these labels,
+  Σ_{a∈S}(1_{a=b}−1/p)=1−N/p.
+For each of the remaining p−N formal residue classes, the
+corresponding sum is −N/p. Expanding the m-th power and
+summing over the p residue labels gives the polynomial identity
+  B_m(N;p)
+    = N(1−N/p)^m +(p−N)(−N/p)^m.
+
+This identity is algebraic and remains valid for N>p, even
+though the formal interpretation as N distinct residue classes
+is then impossible. It agrees with the Stirling/partition
+formula D335.
+
+For even m=2k,
+  B_{2k}(N;p)
+    = N(1−N/p)^{2k} +(p−N)(N/p)^{2k}.
+
+Low-moment check:
+  B_2(N;p)=N−N²/p,
+as in D336.
+
+
+## 265. CORRECTION — The baseline is not a small perturbation when N>p
+
+At the frozen scale, the lower sieve gives
+  N ≫ B/log z
+    ≍ x log x (loglog x)^A
+for z=x^{2/5}, while p≤x. Thus N/p tends to infinity
+uniformly on the top large-prime blocks.
+
+Consequently the formal baseline B_{2k}(N;p) in D338 can
+be large in magnitude and need not be nonnegative. It is not
+the moment of an actual residue assignment when N>p, because
+N distinct elements cannot occupy distinct classes modulo p.
+
+The collision correction in D333 is therefore not a small
+error around a physically realizable collision-free model.
+It must cancel the large formal baseline to produce the
+nonnegative actual moment μ_{2k}(p).
+
+D330's statement that each fixed tuple has only O(m²)
+exceptional primes remains true, but this pointwise sparsity
+does not imply that the aggregate correction is small after
+summing over N^m tuples. This is a key obstruction to the
+naive baseline-plus-small-error strategy.
+
+Do not apply D125 merely to bound the number of exceptional
+primes per tuple. A useful transfer must evaluate the signed
+baseline-plus-collision sum together, or reorganize it into a
+nonnegative quantity before estimating.
+
+
+## 266. D339 — Exact nonnegative reorganization is still required
+
+The actual centered moment is
+  μ_{2k}(p)=Σ_{b mod p}(M_p(b)−N/p)^{2k}≥0.
+
+The baseline identity gives
+  μ_{2k}(p)
+   = N(1−N/p)^{2k} +(p−N)(N/p)^{2k}
+     + C_{2k}(p;S),
+where C_{2k} is the complete signed collision correction.
+
+Since N>p in the target range, the first two terms can have
+large cancellation. Bounding |C_{2k}| independently cannot
+recover the target scale C^k k^k N^k p^{2−k}/log p.
+
+The next legitimate step is to reorganize the entire expression
+as a sum over residue occupancy multiplicities, or as a
+nonnegative factorial/cumulant expansion, before applying
+D330's bounded large-prime divisor support.
+
+Candidate identity to exploit:
+  μ_{2k}(p)
+   = Σ_{b mod p} Σ_{j=0}^{2k}
+       binom(2k,j)(−N/p)^{2k−j} M_p(b)^j.
+The j-th occupancy power can be expressed by set partitions
+and falling factorials of M_p(b). The small-prime roughness
+then enters through counts of distinct rough integers in a
+single residue class modulo p. This avoids assigning a
+collision-free baseline that is impossible when N>p.
+
+This is a route specification, not a closed estimate. The
+uniform rough residue-class factorial-moment bound remains
+the quantitative content of HM and the single PAP-687 WX.
