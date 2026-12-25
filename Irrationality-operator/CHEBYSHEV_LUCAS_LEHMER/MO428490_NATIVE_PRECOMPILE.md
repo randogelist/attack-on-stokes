@@ -505,3 +505,60 @@ Updated six-file line count:
 Baseline 526 lines; net +526 Lean lines.
 The Pell proof-source extension adds 21 lines since the preceding
 six-file snapshot (1031 lines).
+
+
+## Pell strong-divisibility proof pre-Lean and gcd-transport donor #10
+
+The Pell proof source now contains the complete Euclidean closure candidate:
+  gcd_add_of_dvd_right
+  gcd_mul_left_cancel_of_coprime
+  pell_yn_gcd_euclidean
+  pell_yn_strong_divisibility
+  lucasU4_strong_divisibility
+
+Proof structure:
+1. If a|c, then gcd(a,b+c)=gcd(a,b), proved by divisibility universal properties.
+2. If Coprime(a,x), then gcd(a,x*y)=gcd(a,y), by Euclid cancellation.
+3. Pell quotient/remainder identity and Y_m|Y_(m*(n/m)) reduce
+   gcd(Y_m,Y_n) to gcd(Y_m,Y_(n%m)).
+4. Nat.gcd.induction closes the two-index recursion.
+5. The recurrence identification transfers the result to U_n(4).
+
+This is a full strong-divisibility proof candidate on paper/source, but
+not B-Tier-closed until native compilation and static axiom inspection
+confirm the declarations. It remains separate from the import-only
+precompile module.
+
+The donor module adds the exact gcd transport APIs:
+  Nat.dvd_antisymm
+  Nat.dvd_add_iff_left
+  Nat.Coprime.dvd_mul_right
+  Nat.dvd_mul_of_dvd_left
+  Nat.dvd_mul_of_dvd_right
+  Nat.gcd_greatest
+
+Immutable precompile request #10:
+  mo428490-native-precompile-e04-20261225-10
+  source commit 92db21d761eec997cc29e833d82493673ca05e5e
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-10.json
+  publication acknowledgement 1441e22762b0efdf2bcf9a87336f85f5d4933470
+  read-back SHA 0e907ffa9dcbd70622be04b38fb3a49e4c1467b4
+
+Request read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+No serious proof attempt is running; classification remains ! PRECOMPILE.
+
+Updated six-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  NativeImports 172
+  total 1136
+Baseline 526 lines; net +610 Lean lines.
+Since the preceding 1052-line snapshot, the Pell proof source adds
+76 lines and the native donor module adds 8 lines: net +84 lines.
