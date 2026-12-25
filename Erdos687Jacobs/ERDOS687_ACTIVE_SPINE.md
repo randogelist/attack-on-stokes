@@ -1381,3 +1381,14 @@ adversarial small-prime residue classes. A sifted-set large sieve
 uniform in those labels is the exact remaining WX. D141 adds no
 new endpoint.
 Lean source delta: +0. No precompile request.
+
+
+## 10. Named frozen alias — FROZEN_ERDOS_MIN
+
+B-Tier attachment: Erdos687Jacobs/FROZEN_ERDOS_MIN_B-TIER.txt
+
+FROZEN_ERDOS_MIN is an exact named alias of the frozen PAP-687 strict occupancy inequality. It is not a new or stronger theorem and does not change the quantifiers, interval, residue assignments, cutoff convention, or selected parent growth bound.
+
+The alias register indexes the project's exact identities and candidate providers: D140/D141/D145, D10/D11/D14/D16, D17/D19/D20/D22-D25/D34-D42, D43-D62, D406-D412, and D413-D436. It also records the withdrawn/corrected claims so they cannot be reused as proof steps.
+
+Active primitive WX count remains 1: the uniform strict occupancy inequality. No BX or Lean evidence promotion occurred.
