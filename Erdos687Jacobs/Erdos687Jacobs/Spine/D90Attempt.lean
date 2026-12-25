@@ -69,12 +69,24 @@ def D90UnionBoundBudget (I : D90UnionBoundInput) : Prop :=
       (d90UnionBoundResidueHits (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card) <
         (d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card
 
-/-- Conditional first-moment union-bound estimate. This is a candidate
-sufficient budget, not the D90 fixed-window high-moment endpoint in the
-B-Tier dossier and not a proved form of D95/D100. -/
-theorem d90_unionBound_budget
-    (I : D90UnionBoundInput) : D90UnionBoundBudget I := by
-  sorry
+/-- Frozen prime-arithmetic property PAP-687. It states directly
+that, after the initial small-prime sieve, the total number of hits by
+all remaining assigned prime residue classes is smaller than the
+initial survivor population, uniformly in the cutoff and all labels. -/
+structure PAP687 where
+  initial : D90UnionBoundInput
+  primeResidueBudget : D90UnionBoundBudget initial
+
+/-- PAP-687 supplies the exact D12 finite survivor input. -/
+def d12Input_of_PAP687 (P : PAP687) : D12Input :=
+  d12Input_of_unionBoundBudget P.initial P.primeResidueBudget
+
+/-- The frozen prime-arithmetic property implies the selected
+Maier-Pomerance theorem through the already formal D12 receiver. -/
+theorem conditional_maier_pomerance_of_PAP687
+    (P : PAP687) :
+    Erdos687Jacobs.LeftToSolve.ERDOS687_MAIER_POMERANCE :=
+  conditional_maier_pomerance_of_D12 (d12Input_of_PAP687 P)
 
 /-- The finite union-bound receiver converts D90's aggregate occupancy
 budget into the exact uniform survivor certificate required by D12. -/
@@ -104,11 +116,5 @@ def d12Input_of_unionBoundBudget
   · have hpLarge : p ∈ P :=
       Finset.mem_filter.mpr ⟨hp, Nat.lt_of_not_ge hsmall⟩
     exact hnLarge p hpLarge
-
-/-- The conditional D12 union-bound receiver, given explicit initial-sieve
-parameters and the candidate first-moment occupancy budget. -/
-def d12_unionBound_conditional_attempt
-    (I : D90UnionBoundInput) : D12Input :=
-  d12Input_of_unionBoundBudget I (d90_unionBound_budget I)
 
 end Erdos687Jacobs.Spine
