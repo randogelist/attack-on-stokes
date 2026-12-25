@@ -2208,3 +2208,95 @@ Mass 2/27, loss <=1/216 per edge. Depth 10 q=3072, retained
 Fixed schedule uses budget 1/216 for first ten steps then summable tail.
 Improves four levels but NOT all-depth existence. Finite script and
 paper construction; no Lean verification of the full packing yet.
+
+B01 ARITHMETICAL STRENGTHENING: PAIRED SLICE TRANSPORT (09:44 CET)
+Paper derivation, exact finite screen below. Fix Q=2r, two disjoint
+base frequency sets L0,L1 in (Z/QZ)^d, |L0|=|L1|=m>0. Define
+  Lambda = union_{y even} (L0 x {y}) union_{y odd} (L1 x {y}),
+  E = union_{t=0}^{Q-1} (A_t x {t}) on the finite (d+1)-grid.
+Let F_t(v)=sum_{a in A_t} exp(2pi i a dot v/Q).
+Use F_W = F_t+F_(t+r), F_D = F_t-F_(t+r).
+Then the exact spectral orthogonality and cardinal balance of (E,Lambda)
+are EQUIVALENT to independent paired-slice constraints for each t<r:
+  (i) |A_t|+|A_(t+r)|=2m;
+  (ii) F_W(v)=0 for nonzero v in (L0-L0) union (L1-L1);
+  (iii) F_D(v)=0 for v in L0-L1 (and conjugate reverse differences).
+Derivation: the extra character at y-y' equals +1 on translation
+by r when y,y' have the same parity, and -1 for opposite parity.
+For same parity, y-y' runs over all even residues, so the r-point
+DFT of the sums vanishes at every frequency for l!=l'. For l=l',
+nonzero even moments vanish and cardinal total Qm forces every
+sum of counts 2m. Opposite parity gives a twisted r-point DFT of the
+differences; all odd moments vanish iff each paired difference does.
+The converse reassembles the same sums. This uses full finite DFT
+inversion and the actual arithmetic character masks. No positive
+continuous measure or analytic conjecture is invoked.
+Because L0 and L1 are disjoint, if r is odd then no frequency has its
+extra-coordinate +r partner: no full r(Z/QZ)^(d+1) coset in Lambda.
+At Q=6, use ternary base sets and their full two-digit refinements.
+The within/cross equations descend exactly to ternary masks: every
+base difference has some mixed-radix representative where the full
+binary digit factor is nonzero, and the factorization is exact.
+Unlike single-base same-spectrum switching, this allows in principle
+A_t and A_(t+r) to be nonspectral individually, with joint cancellations.
+Thus the concrete extension search should target pair sums beyond a
+sum of two individually common-spectral masks.
+
+EXACT BINARY CODE PRUNING (P-functional + BKQR difference structure)
+At q=3, encode weights W=1_A+1_B and D=1_A-1_B. Necessarily
+W mod 2 = D mod 2 = 1_S, S=A triangle B. T=A intersect B disjoint S,
+W=1_S+2*1_T. With total mass 12, |S|+2|T|=12.
+For every difference v in the union of within and cross differences,
+cyclotomic annihilation mod 2 forces counts of the three dot-product
+residues of S to agree mod 2 (two binary linear equations per v).
+Also |S| even. Thus S lies in a finite binary linear code on 81 sites.
+Compute a GF(2) kernel basis. Enumerate only nonzero codewords of
+weight <=12, rather than all pairs of subsets of 81 sites. For each S,
+ solve F_T(v)=-F_S(v)/2 at within differences (choose |T|=(12-|S|)/2);
+ solve signed mask on S at cross differences, via meet-in-middle.
+This exactly reconstructs all nonidentical paired slices for that
+coarse model. Integer representation of a ternary Fourier moment
+is (c0-c2,c1-c2); no floating-point evaluation.
+
+Verified script: experiments/paired_slice_code_screen.js, source
+025c4ba3a2afcb42bf94d3cb810cd884f9c024c7. Both screens rerun:
+  L1=L0+(1,0,0,0): dimension 24 binary code, all 2^24 codewords
+  examined via split enumerator; 81 weight-eight, 162 weight-twelve,
+  no other nonzero <=12. 243 sign-pass, 81 common-set matches,
+  162 ordered distinct slice pairs. All slices individually spectral;
+  none genuinely mixed/non-spectral. This entire specific paired
+  slice model therefore offers no such spectral-type break.
+  L1=[(0,1,1,0),(1,0,0,0),(0,0,2,1),(2,2,0,1),(1,2,1,2),(2,1,2,2)]
+  (a nontranslated alternative of the seed): dimension 24, 108
+  weight-twelve only, all sign-pass, zero same-spectrum sum matches.
+  Hence no nonidentical slice pairs for this specific alternative.
+  S=0 is identical slices and retains a common spectral structure.
+Additional screen in code-mode: for all 50 disjoint translations of
+L0, dimensions 12 (20 shifts) or 24 (30). For the 20 dimension-12
+codes, each has 27 weight-12 codewords and no lower positive weight;
+none passes actual same-sum mask. For all 162 common-spectrum carriers,
+50 disjoint shifted spectra, grouped Fourier parity signatures yield
+2430 pairs of distinct masks to repartition at combined size 12.
+All 4860 ordered splits are the original separately spectral slices.
+These are exact finite results scoped to the tested ternary model;
+no generalized impossibility or B01 claim. The translated example
+has genuine unequal slices, but the common underlying periodic
+spectrum survives. Need other q, other spectral seed, or different
+frequency splitting to generate a truly mixed slice pair.
+
+PACKING AMPLIFICATION / QUANTIFIER FIREWALL (paper)
+The size-11 common-spectrum carrier packing can be tensorized: in
+R^(4h), 11^h disjoint carriers A_{i1} x ... x A_{ih} share L^h,
+mass (2/27)^h. The count-state switching scheme gives finite depth
+11^h-1 (e.g. h=2: depth 120). A radix product can similarly amplify
+at fixed d=4, using restricted digit spectral pairs and complementary
+mixed-radix frequencies, with decreasing mass (2/27)^h. Neither is
+B_finite_prefix: dimension, seed modulus or positive mass floor
+must be uniform across depths. At fixed mass c>0 no more than 1/c
+pairwise disjoint carrier states fit in [0,1]^d. This shows why merely
+increasing packing depth cannot resolve arbitrary-depth feasibility.
+Next substantive target: genuinely mixed paired-slice solution of
+the exact rational W/D equations with within-class sums zero but
+individual masks not both spectral. Such a finite move is not itself
+an all-depth proof; then seek a persistent-hole extension invariant.
+Delta Lean lines +0 for this B-Tier strengthening round. No red signal.
