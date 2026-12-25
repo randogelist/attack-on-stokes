@@ -302,3 +302,17 @@ This correction is retained on `mo152672-prelean` for the next authorized
 submission. It is not compiled and is not included in r13.
 
 No assistant-local Lean/Lake/kernel execution was performed.
+
+
+## Static follow-up after r13 publication
+
+The current branch source has one additional algebraic robustness correction
+in `list_sum_map_add`. The cons case now reduces list-map/list-sum
+definitions and closes the remaining additive rearrangement with `abel`,
+rather than relying on associativity-only simplification. This is necessary
+because the two summands from the pointwise Leibniz split must be regrouped
+across a commutative additive sum.
+
+Correction commit: `3f09d8cd53d7bd5acd237dcc46d0ab962322a74e`.
+It is newer than immutable request r13 and therefore is not covered by r13.
+No new request has been submitted while r13 remains queued.
