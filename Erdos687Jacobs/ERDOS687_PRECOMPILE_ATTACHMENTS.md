@@ -2079,3 +2079,66 @@ Signal `!!` withheld: no serious D12/D95/D100 proof attempt is
 observed RUNNING.
 
 Lean source delta this pass: +0 lines. Request and register only.
+
+
+## 46. Exact SplitWeights PASS; D90 serious attempt RUNNING; Gram tactic fix
+
+Batch I — exact project-native SplitWeights Gram:
+- Request: erdos687-splitweights-gram-precompile-e05-20261225-01.
+- Run 51717278363; worker Leaner-05.
+- Native build FINISHED, exit 0.
+- Exact target: +FRONTIER_PRIME.SplitWeights.Gram:leanArts.
+- This compiles split_gram_union, splitDiagonal, split_plan_form and
+  split_lift_total with their native project dependency closure.
+- It is the actual split-prime D94 optimizer donor, not the generic
+  abstract Gram adapter. Transfer to arbitrary residue-incidence data
+  remains unproved.
+
+Batch H — generic Gram:
+- E-02 retry run 51716877769 failed at GramDiagonal.lean:63 with
+  `No goals to be solved`. The preceding `simp only [Finset.mul_sum]`
+  had already closed the goal; the following redundant refine/intro/ring
+  block caused the failure.
+- Removed those three redundant tactic lines.
+- Corrected source commit: 57327682de4a7ab61edb4a8aa6419f8780edd330
+  (82 lines; previous 85).
+- Fresh request: erdos687-gram-diagonal-precompile-e02-20261225-03.
+- Target +GramDiagonal:leanArts; worker Leaner-02.
+- Scheduler publication: 5d34be727ffa0e8bd24aef354ba3f2c3d0cfa35c.
+- Publication acknowledged. No new compiler lifecycle state yet.
+
+Batch F — first-removal ledger:
+- Request 04, run 51716661279, FINISHED native build exit 0.
+- Cache inventory notification also completed successfully.
+
+D90 — serious mathematical attempt:
+- Request: erdos687-d90-serious-attempt-e01-20261225-06.
+- Run 51717031105; assigned worker Leaner-01.
+- Request validation PASS.
+- Exact native compiler job 159874554738 is OBSERVED IN_PROGRESS.
+- Therefore this is the first confirmed RUNNING serious D90 attempt in
+  the current sequence. The source has one explicit `sorry`, solely at
+  d95_d100_large_prime_budget. This is a genuine serious attempt toward
+  closure, not a proof pass and not a final theorem verification.
+- Current log artifact was not available through the GitHub log reader;
+  detailed diagnostics remain UNKNOWN until a matching receipt is available.
+
+Confirmed exact donor precompile PASS inventory:
+  Batch C: FrontierPrime.Spine.Sieve.
+  Batch D: D111Core narrowed local Fourier core.
+  Batch E: FRONTIER_WITNESS.Spine.Grid / DFT.
+  Batch F: FirstRemovalLedger.
+  Batch G: CRTRow.
+  Batch I: FRONTIER_PRIME.SplitWeights.Gram.
+
+Signals:
+- `!!` — serious D90 mathematical attempt observed RUNNING on Leaner-01.
+  The attempt isolates one remaining D95/D100 budget obligation; it is
+  not a closure or kernel PASS.
+- `!` — Gram precompile correction submitted; all listed PASSes remain
+  scoped to their exact native modules.
+
+Lean source delta this pass:
+- GramDiagonal.lean: 85 -> 82 lines, delta -3.
+- New Lean declarations: +0.
+- Main D90 theorem spine: +0.
