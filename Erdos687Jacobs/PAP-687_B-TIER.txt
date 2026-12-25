@@ -1611,3 +1611,93 @@ its summed rough-number application remain WX.
   tuple estimates to establish HM.
 
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D170 — No-singleton partition count
+
+The claimed upper bound (Cm)^(m/2) for the number of set
+partitions with no singleton blocks is false. Excluding singleton
+blocks does not reduce Bell-number growth to pairing growth:
+partitions with many blocks of size at least two still contribute
+at Bell scale. The displayed EGF exp(e^z−z−1) confirms this.
+The no-singleton restriction is exact and useful, but its raw
+count is not of order (Ck)^k. Any use of D170 must retain the
+cumulant coefficients, not merely count the partitions.
+
+## 47. D171 — Exact cumulant formula from the residue equality partition
+
+This gives the residue-pattern dependence of each cumulant
+explicitly.
+
+Fix J with |J|=s, and partition J into v nonempty residue classes
+C_1,…,C_v according to equality of the residues a_i mod p.
+Let s_j=|C_j|. For X_i=1_{B=a_i}−1/p with B uniform mod p,
+centering does not change cumulants of order s≥2. The joint
+moment-generating function of the uncentered indicators is
+  E exp(Σ_{i∈J} t_i 1_{B=a_i})
+    =1+p⁻¹ Σ_{j=1}^v (exp(Σ_{i∈C_j}t_i)−1).
+Taking its logarithm and extracting the coefficient of
+∏_{i∈J}t_i gives the exact formula
+  κ_J
+   =Σ_{r_1=1}^{s_1}…Σ_{r_v=1}^{s_v}
+       (−1)^(R−1)(R−1)! p^(−R)
+       ∏_{j=1}^v {s_j \brace r_j},
+  R=r_1+…+r_v,
+where {s \brace r} is a Stirling number of the second kind.
+
+Checks:
+- If all s residues are distinct, v=s and κ_J
+    =(−1)^(s−1)(s−1)!p^(−s).
+- If all residues coincide, v=1 and
+    κ_J=Σ_{r=1}^s(−1)^(r−1)(r−1)!{s \brace r}p^(−r),
+  the ordinary Bernoulli(1/p) cumulant.
+- For a pattern with class sizes (2,1), the formula gives
+    κ_J=−p⁻²+2p⁻³.
+
+A uniform bound follows when p≥4s³. Put j_i=r_i−1 and
+J_0=Σj_i. Use
+  {s_i \brace 1+j_i}≤binom(s_i,2)^(j_i)≤s_i^(2j_i),
+  (v+J_0−1)!/(v−1)!≤s^J_0,
+and the number of vectors (j_1,…,j_v) with total J_0 is
+  binom(J_0+v−1,v−1)≤2^(J_0+v).
+Summing the resulting geometric series gives
+  |κ_J|≤2^(v+1)(v−1)!p^(−v)
+for p≥4s³ (enlarging the absolute constant if needed).
+The exact exponent p^(-v) records the number of distinct residue
+classes inside J. This is much sharper than a residue-pattern-blind
+O(s! /p) bound.
+
+For the PAP application p>z=x^θ and s≤m≈log x/loglog x, so
+p≥4s³ holds for all sufficiently large x.
+
+D171 is AX exact cumulant formula plus a uniform local bound.
+It is the appropriate input for the cumulant expansion in D170.
+
+## 48. What remains after D171
+
+Insert D171 into
+  K_{p,m}=p Σ_{π no-singletons}∏_{C∈π}κ_C.
+For each block C, its exponent p^(−v_C) is determined by the
+number of distinct residues among the corresponding n_i mod p.
+Thus the total p-power is
+  p^(1−Σ_{C∈π}v_C).
+The strongest saving occurs when each block sees many distinct
+residues; large collision clusters reduce that saving but are
+counted by the rough-number tuple estimates D162-D169.
+
+The remaining task is now a weighted partition sum:
+  Σ_{π no-singletons}
+    2^{Σ_C v_C} ∏_{C∈π}(v_C−1)!
+    p^(1−Σ_C v_C)
+    * Count_{π,(v_C)}(S,p),
+where Count records the simultaneous within-block congruences
+and the specified number of residue classes. It must be bounded
+after summing over p∼P by the D145/HM-A budget.
+
+The Bell-scale number of partitions is not itself fatal if the
+p^{-Σv_C} factors and collision-count savings are retained.
+No absolute Bell-number bound is admissible.
+
+Active primitive WX remains one: prove this weighted cumulant/
+collision sum with the D169 singular-series and finite-box sieve
+bounds. Lean source delta: +0. No precompile or worker request.
