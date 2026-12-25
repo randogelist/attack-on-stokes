@@ -1161,3 +1161,74 @@ Updated twelve-file Lean source count:
 Baseline 526 lines; net +1126 Lean lines.
 Since the preceding 1641-line snapshot, +11 lines, all native donor
 #checks; proof-source delta 0.
+
+
+## Index-gcd and prime-power escalation donors — request #21
+
+New source bridge:
+  MO428490_Prelean_FactorAllocation.lean
+
+Candidate declarations:
+  split_indices_gcd_dvd_base_gcd
+  lucasU3_factor_gcd
+  lucasU4_factor_gcd
+  lucasU3_common_factor_index
+  lucasU4_common_factor_index
+
+For a packaged split A+B=M and A−B=k:
+  gcd(A,B) | gcd(M,k).
+This is proved directly by transporting divisibility through the sum
+and difference identities. Existing c=3 Fibonacci-even and c=4 Pell
+strong-divisibility candidates then identify:
+  gcd(U_A(3),U_B(3)) = U_gcd(A,B)(3)
+  gcd(U_A(4),U_B(4)) = U_gcd(A,B)(4).
+The remaining arithmetic is to exploit gcd(A,B)|gcd(M,k) to show this
+common Lucas factor is coprime to N in each of the four cases.
+
+Added native donor checks:
+  Nat.succ_dvd_or_succ_dvd_of_succ_sum_dvd_mul
+  Nat.Prime.dvd_mul
+  Nat.Coprime.dvd_mul_left
+  Nat.Coprime.dvd_mul_right
+
+The inspected native theorem has exact signature:
+  p^k|m → p^l|n → p^(k+l+1)|m*n
+  → p^(k+1)|m ∨ p^(l+1)|n.
+This is the one-step prime-power escalation needed to prove that a
+prime-power dividing a product of coprime Lucas factors must be
+allocated wholly to one side. It is stronger and more targeted than
+merely using generic factorization decomposition.
+
+Immutable request #21:
+  mo428490-native-precompile-e04-20261225-21
+  source commit 2243e5a8e0ab14160b2e38580889257c78d52751
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  Test request file requests/mo428490-native-precompile-e04-20261225-21.json
+  publication acknowledgement 12fbba3aaf1b6ab235fe50c5b15fccda8da6b416
+  request read-back SHA c10f0e98968595705140533a691ef9d6ea11caad
+
+Read-back verifies all five fields. State SUBMITTED only.
+QUEUED/RUNNING/FINISHED, native exit and cache receipt UNKNOWN.
+PRECOMPILE_ONLY; no serious proof attempt is running.
+
+Updated thirteen-file Lean source count:
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  FactorAllocation bridge 61
+  NativeImports 263
+  total 1726
+Baseline 526 lines; net +1200 Lean lines.
+Since the preceding 1652-line snapshot, +74 lines:
+  +61 factor-allocation proof-source lines
+  +13 native donor/import lines.
