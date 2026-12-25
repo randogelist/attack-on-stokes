@@ -8548,3 +8548,135 @@ The remaining PAP transfer is now sharply divided:
 D351 is exact. D352-D353 are sufficient criteria and
 implementation plans. The single active WX remains PAP-687/HM;
 no closure is claimed.
+
+
+
+## 283. D355 — Exact base-point-weighted dualization
+
+Return to the actual factorial occupancy count in D344. For
+fixed p>z, write the ordered distinct p-class tuple as
+  t_i=t_0+p h_i, h_1=0,
+and let J(t_0) be the common interval of admissible offsets
+for which t_0+ph∈I.
+
+For each q≤z, roughness of t_0+ph is the condition
+  h ≠ r_q(t_0,p) (mod q),
+where r_q(t_0,p)=−t_0 p^{-1} mod q.
+
+If the D351 dual variable R is used only for q≤y=2j,
+then the product of the singular-series factors is represented
+by a second condition
+  h ≠ R (mod q), q≤y.
+For fixed t_0,R and q≤y, the offset h must therefore avoid
+the union of at most two residue classes modulo q:
+  h mod q ∉ {r_q(t_0,p),R}.
+For y<q≤z it must still avoid r_q(t_0,p).
+
+This is an exact weighted dualization of the D344 base-point
+multiplicity. It shows that the relevant one-dimensional
+short-interval sieve has:
+- up to two forbidden classes for q≤y;
+- one forbidden class for y<q≤z.
+
+The number of allowed classes is exact: it is q−ν_q with
+ν_q∈{1,2}, with ν_q=1 when the two classes coincide.
+
+The resulting local density is
+  ∏_{q≤y}(1−ν_q/q)
+  ∏_{y<q≤z}(1−1/q).
+
+This is a mixed-dimension sieve profile, with dimension at
+most two on the small segment and dimension one thereafter.
+No finite-interval asymptotic is inferred.
+
+
+## 284. D356 — The actual base-point weight cannot be discarded
+
+For fixed t_0,R, let
+  A_{t_0,R}(J)=#{h∈J:
+      h≠r_q(t_0,p) (mod q) for all q≤z,
+      h≠R (mod q) for all q≤y}.
+
+The weighted offset sum from D355 is bounded by powers of
+A_{t_0,R}(J(t_0)), after the distinct-coordinate restriction
+is removed using nonnegativity.
+
+A sufficient pointwise bound at the top block would be
+  A_{t_0,R}(J(t_0))
+    ≪ L V(z) exp(O(j)),
+uniformly in t_0,R,p, where L≈B/p and
+V(z)=∏_{q≤z}(1−1/q).
+
+But this is a short-interval sieve with forbidden primes
+up to z=x^{2/5}, while L is only polylogarithmic in x.
+The usual dimension-one Selberg upper sieve with level D<L
+cannot reach the full product range q≤z: its fundamental
+lemma parameter log D/log z tends to zero.
+
+If one truncates at q≤L^α, the resulting upper bound is
+only of order L/log L, whereas the required rough density
+is L/log z≈L/log x. This loses a factor of order
+log x/loglog x.
+
+Therefore D352's one-dimensional upper-sieve bound for
+q≤2j does not by itself control the actual base-point weight
+from all q≤z. The omitted large-q roughness is not a harmless
+remainder.
+
+This is the precise transfer obstruction between the
+unweighted singular-series average D351 and the actual
+factorial occupancy in D344.
+
+
+## 285. D357 — Split at the interval length and exact large-prime divisor budget
+
+Let y0=L^α with fixed 0<α<1. Split the roughness condition:
+  gcd(t_0+ph, P(y0))=1
+and
+  q∤(t_0+ph) for every prime y0<q≤z.
+
+The first condition is accessible to a dimension-one upper
+sieve on the h-interval, with level D< L and
+  log D/log y0
+bounded away from zero.
+
+For the second condition, every integer u=t_0+ph in I has
+at most
+  log B/log y0
+distinct prime factors exceeding y0. This is
+  O(log x/loglog x)
+when L is polylogarithmic and y0=L^α.
+
+This gives only a divisor-count budget per surviving h, not
+a bound for how many h are removed by the large-q classes.
+Summing the large-q incidences over h returns the original
+roughness condition and does not give a saving.
+
+A successful Buchstab/large-prime decomposition would need
+to exploit the fact that q divides the actual linear form
+t_0+ph, not an arbitrary residue class. No such estimate is
+derived here.
+
+
+## 286. D358 — Revised status of the small-prime singular-series route
+
+D351-D353 correctly control the unweighted offset singular
+factor when its local sieve range is y=2j. D355 gives the
+exact base-point-weighted version. D356 shows why the
+full roughness condition up to z cannot be replaced by that
+small-prime average: the omitted q>2j conditions carry
+essential density.
+
+D357 identifies a possible Buchstab split but does not close
+the large-prime incidence sum.
+
+Consequently:
+- unweighted small-q singular average: sufficient criterion
+  D352, pending its native finite-level proof;
+- actual rough base-point transfer: still open;
+- full roughness up to z in polylogarithmic intervals:
+  unresolved;
+- HM/PAP-687: unchanged single WX.
+
+Do not promote D351-D353 to a PAP proof or a complete
+factorial-moment estimate.
