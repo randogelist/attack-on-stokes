@@ -33,6 +33,29 @@ theorem d111_count_extensions
   simpa using
     (Finset.card_filter_powersetCard_subset I J.attach r hIJ hIr)
 
+/-- A signed local factor: the Boolean coordinate selects the Fourier
+factor or its complex conjugate. -/
+def d111SignedFactor
+    {Q K : Type*}
+    (z : Q → K → ℂ) (u : Q × Bool) (k : K) : ℂ :=
+  if u.2 then z u.1 k else star (z u.1 k)
+
+/-- The product of the signed local sums expands exactly over the finite
+dependent product of their common offset set. This uses the pinned
+Mathlib Finset.prod_univ_sum operator. -/
+theorem d111_signed_product_expand
+    {Q K : Type*} [Fintype (Q × Bool)] [DecidableEq (Q × Bool)]
+    [Fintype K] [DecidableEq K]
+    (A : Finset K) (z : Q → K → ℂ) :
+    (∏ u : Q × Bool, ∑ k ∈ A, d111SignedFactor z u k)
+      =
+    (∑ f ∈ Finset.piFinset (fun _ : Q × Bool => A),
+      ∏ u : Q × Bool, d111SignedFactor z u (f u)) := by
+  simpa using
+    (Finset.prod_univ_sum
+      (t := fun _ : Q × Bool => A)
+      (f := fun u k => d111SignedFactor z u k))
+
 /-- Exact cross-prime second-moment expansion. The left side averages the
 product of local squared Fourier sums over all r-element offset subsets.
 The right side expands into signed assignments, grouped by their image;
