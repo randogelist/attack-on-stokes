@@ -1,4 +1,5 @@
 import Erdos687Jacobs.Spine.CRT
+import Mathlib.Data.Real.Basic
 import Mathlib.NumberTheory.Primorial
 import Mathlib.NumberTheory.PrimeCounting
 
@@ -43,7 +44,9 @@ theorem quadraticCoveringTransfer (hJ : JacobsthalQuadratic) :
   obtain ⟨i, hi, hcop⟩ :=
     hm (primorial x) (primorial_pos x) hω (t : ℤ)
   have hcop' : Coprime (t + i) (primorial x) := by
-    simpa using hcop
+    have hnat := hcop
+    rw [Int.natAbs_add_of_nonneg (by positivity) (by positivity)] at hnat
+    simpa using hnat
   refine ⟨m, hmbound, i, hi, ?_⟩
   intro p hp hbad
   let hpP := prime_of_mem_primesLE hp
@@ -51,13 +54,9 @@ theorem quadraticCoveringTransfer (hJ : JacobsthalQuadratic) :
   have hsum : (t + i) % p = 0 := by
     calc
       (t + i) % p = ((t % p) + (i % p)) % p := Nat.add_mod _ _ _
-      _ = ((p - a p % p) % p + (a p % p) % p) % p := by
+      _ = 0 := by
         rw [ht p hp, hbad]
-      _ = ((p - a p % p) + (a p % p)) % p := by
-        rw [← Nat.add_mod]
-      _ = p % p := by
-        rw [Nat.sub_add_cancel (Nat.le_of_lt (Nat.mod_lt _ hp0))]
-      _ = 0 := Nat.mod_self p
+        omega
   have hdiv : p ∣ t + i := Nat.dvd_iff_mod_eq_zero.mpr hsum
   have hpdiv : p ∣ primorial x :=
     hpP.dvd_primorial_iff.mpr (le_of_mem_primesLE hp)
