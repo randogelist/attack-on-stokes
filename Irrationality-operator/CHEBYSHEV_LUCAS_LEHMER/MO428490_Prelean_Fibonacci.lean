@@ -23,7 +23,7 @@ theorem lucasU3_step (n : ℕ) :
 
 /-- Four-step recurrence for Fibonacci numbers. -/
 theorem fib_four_step (n : ℕ) :
-    Nat.fib (n + 4) = 3 * Nat.fib (n + 2) - Nat.fib n := by
+    Nat.fib (n + 4) + Nat.fib n = 3 * Nat.fib (n + 2) := by
   have h0 : Nat.fib (n+2) = Nat.fib n + Nat.fib (n+1) := by
     simpa using (Nat.fib_add_two (n := n))
   have h1 : Nat.fib (n+3) = Nat.fib (n+1) + Nat.fib (n+2) := by
