@@ -373,3 +373,28 @@ yet handle the A-dependent D112 optimal coefficients/D90 moment
 weights, the full l-sum, or nonzero prime-character sums. D95/D100
 remains WX. No Lean source or compilation changed.
 Lean source delta: +0.
+
+
+## Correction and update — D127/D128
+
+The earlier D127 pure square-root bound for additive prime sums omitted
+the principal multiplicative character and is withdrawn.
+
+For squarefree m and (a,m)=1, the principal coefficient in the
+character expansion of e_m(au) on (Z/mZ)^× is μ(m)/φ(m). Thus
+  Σ_{P<p≤2P}e_m(ap)
+   = μ(m)/φ(m) * #{P<p≤2P:p∤m}
+     + O(√(Pφ(m))log²(2mP)+ω(m)),
+conditional on Dirichlet GRH for nonprincipal characters.
+For a nonzero frequency t modulo squarefree l, reduce to
+m=l/gcd(t,l), a=t/gcd(t,l).
+
+The complete D100 decomposition is now:
+- exact zero additive p-frequency: D122-D126;
+- Ramanujan principal main term: weighted signed aggregate still open;
+- nonprincipal GRH error: per-frequency estimate available
+  conditionally, complete weighted summation still open.
+
+D127's pure bound is not used as evidence. D128 is the corrected
+conditional interface. D95/D100 remains WX.
+Lean source delta: +0. No precompile or serious worker request.
