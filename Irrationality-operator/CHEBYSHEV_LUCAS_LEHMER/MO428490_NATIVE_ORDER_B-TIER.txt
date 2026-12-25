@@ -1,0 +1,80 @@
+MO-428490 — NATIVE CHEBYSHEV / LUCAS–LEHMER ORDER SPINE (B-TIER)
+2026-12-25
+Public target: https://lefttosolve.com/p/mo-428490
+Exact statement: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-428490.lean
+Status: on-paper derivations below, not yet new native Lean CI certification.
+Target is test(a,p) -> Prime(N), for a in {2,-2,3,-3}, odd prime p>=3.
+The reverse implication is proved below but is NOT the target's difficult direction.
+No assertion of full closure or A-Tierability.
+
+01 PARAMETERS
+b=abs(a), s=sign(a), N=(b^p+s)/(b+s), c=b+1, M=b^p.
+Let k=idx(a,p) in b=2 cases, idx(a,N) in b=3 cases (upstream definitions).
+V_0=2, V_1=c, V_(n+2)=c V_(n+1)-V_n.
+U_0=0, U_1=1, U_(n+2)=c U_(n+1)-U_n.
+D=c^2-4 (5 or 12).
+For b=2: k=2,4 if a=2; k=2,0 if a=-2, according as p=1,3 mod 4.
+For b=3: k=3,5 if a=3; k=3,1 if a=-3, according as N=1,3 mod 4.
+N positive odd; gcd(N,D)=1 by reduction mod 5 (b=2) or mod 3 and 2 (b=3).
+M>=k and M,k have same parity. S_0=V_b(c).
+
+02 TRACE / COMPOSITION (derived on paper)
+Let t satisfy t^2-c t+1=0 in a quadratic algebra; t is a unit.
+V_n(c)=t^n+t^(-n).
+V_j(V_i(c))=V_(ij)(c), by induction.
+S_(p-1)=V_M(c).
+Test(a,p) iff N divides V_M(c)-V_k(c).
+These are the first PreLean receiver lemmas; no conjectural input.
+
+03 EXACT INTEGRAL FACTORIZATION (derived on paper)
+For A=(M+k)/2, B=(M-k)/2,
+V_M(c)-V_k(c)=D U_A(c) U_B(c).
+Proof: (t^A-t^-A)(t^B-t^-B), with t^n-t^-n=(t-t^-1)U_n(c).
+Thus test(a,p) iff N | U_A(c) U_B(c).
+In k=0 case this is precisely N | U_(M/2)(c)^2, not N | U_(M/2)(c) without a squarefreeness argument.
+For k>0, a common prime divisor q of both U_A and U_B must divide V_k(c)^2-4: because q|N implies D nonzero mod q and t^(2A)=t^(2B)=1 gives t^(2k)=1. Only a finite candidate list of such q needs to be excluded.
+
+04 FINITE FIELD ORDERS (derived on paper)
+For every prime q|N, choose t in F_(q^2) satisfying t^2-c t+1=0.
+Let d_q=ord(t), chi_q=(D/q). By Frobenius, t^q=t if split, t^-1 if nonsplit.
+d_q | q-chi_q.
+V_M(c)=V_k(c) mod q iff t^(M-k)=1 or t^(M+k)=1,
+by (t^M-t^k)(t^M-t^-k)=0 in the field.
+Equivalently d_q | M-k or d_q | M+k.
+For p>=5 and each q|N, ord_q(b)=p (a<0) or 2p (a>0):
+ord divides p or 2p, and order 1 or 2 would force q|b-signed denominator.
+Odd q cannot divide b-1 or b+1 here except q=3 for b=2,a=2;
+LTE excludes q=3 when p>=5, since v_3(2^p+1)=1.
+Consequently 2p | q-1. This is necessary, not sufficient for N prime.
+The prime-factor test is exact for squarefree N after CRT, only necessary otherwise.
+
+05 REVERSE IMPLICATION (derived on paper; genuine theorem but not full public solution)
+Assume N prime. chi_N=(D/N), so d_N|N-chi_N, and
+M=(b+s)N-s ≡ (b+s)chi_N-s mod d_N.
+For b=2, quadratic reciprocity (5/N) and p mod 4 give chi_N=+1 for p=1 mod4, -1 for p=3 mod4.
+Indeed both signed N residues are quadratic residues modulo 5 for p=1 mod4, and nonresidues for p=3 mod4.
+For b=3, N=1 mod3 and quadratic reciprocity (3/N) gives chi_N=+1 for N=1 mod4, -1 for N=3 mod4.
+The stated k equals abs((b+s)chi_N-s) in every case.
+Thus d_N|M-k or d_N|M+k, hence the test holds mod N.
+This establishes all four necessity (prime -> test) directions.
+
+06 EXACT REMAINING OBLIGATION (WX)
+For all allowed signed bases and odd prime p,
+N | U_A(c) U_B(c) -> N.Prime.
+Equivalently rule out every composite N satisfying the exact integer divisibility.
+For squarefree N this means rule out a simultaneous order alignment of every prime factor.
+For non-squarefree N the integral product condition retains all prime-power information.
+A local bound ord(t)|q +/- 1 alone cannot close WX.
+Counterexample to trying to reject every proper divisor locally:
+a=-2,p=23,N=8388607=47*178481,k=0. q=47 divides N.
+V_4(3)=47, so t^4+t^-4=0 mod 47, t^8=-1, d_47=16.
+Thus d_47 divides M=2^23, so the test holds modulo the proper factor 47.
+This is not a counterexample to the public test; it is an obstruction to a naive local proof.
+
+07 NATIVE DOCKING
+Use Universal Prime Monster / Lucas–Lehmer finite-field order and trace architecture
+as a candidate donor (previous native audit run https://github.com/randogelist/test/actions/runs/48172730363/job/147854791283).
+No assertion yet of identical declaration types or direct imports.
+Next actual Lean step: isolate exact V composition, U product, Frobenius and order lemmas;
+prove prime -> test separately, and do not call it closure of the converse.
+Remaining endpoint WX is not an axiom nor to be admitted. No A-Tier sign.
