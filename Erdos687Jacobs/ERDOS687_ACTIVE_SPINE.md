@@ -865,3 +865,24 @@ by image; (3) apply d111_count_extensions.
 No Lean compilation or kernel verification. The previous Leaner-02
 request binds the earlier 63-line snapshot; no new request submitted.
 Lean source delta this round: +35 lines.
+
+
+## 39. D111 admission-free finite identity submitted
+
+D111Attempt.lean is now 177 lines with zero sorry. The main proof is
+assembled from the signed-product bridge, pinned Mathlib prod_univ_sum,
+piFinset image-membership equivalence, finite sum exchange, and the
+binomial extension-count lemma.
+
+Submitted to Leaner-02:
+  request erdos687-d111-complete-finite-identity-e02-20261225-09
+  source 14fa68354f28358b8ddae13479574cbdc3cab2a1
+  target +Erdos687Jacobs:leanArts
+  publication a35bdd9a4af539295ceff9e4ba97e47d782b57f8
+  readback ab94694267b734203a1ea6afacd3465da9954b2a
+
+State SUBMITTED only. No lifecycle observation/polling and no kernel
+verification. D111 is admission-free at source level, not yet Lean PASS.
+This does not close the separate D90 D95/D100 arithmetic endpoint.
+
+Lean source delta: +79 lines (98 -> 177).
