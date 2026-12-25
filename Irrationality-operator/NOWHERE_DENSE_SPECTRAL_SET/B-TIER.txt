@@ -1615,3 +1615,21 @@ holds in Z_p × Z_p, https://arxiv.org/abs/1505.00883, proves all
 such spectral sets are tiles. Use known d>=4 finite non-tile
 motifs (or other genuine non-tiles), not a planar prime grid.
 No statement about full KLM closure; paper screen only.
+
+REMAINING BRIDGE DONORS R1 NATIVE PASS (08:31 CET)
+source 704ba59d4ddd3a725afdec736e89a4cfb73617da.
+https://github.com/randogelist/test/actions/runs/51747663621/job/159973140224
+RemainingBridgeDonors.lean +119 lines (2692 NDS total plus 4-line
+donor repair). Seven clean standard-axiom audits.
+NDS_GL_phase_chord: FDSN phase bound on actual exponentialCharacter.
+NDS_GL_gram_fourier: actual Gram integral equals raw Fourier difference.
+NDS_GL_spectral_fourier_zero: actual spectralPair implies every
+distinct frequency difference is a Fourier zero.
+NDS_GL_countable_compact_family_subsequence and NDS_GL_compact_slots:
+actual countable compact-product extraction along one strict subsequence.
+NDS_GL_translated_lintegral: exact nonnegative Tonelli/translation
+identity for arbitrary countable frequencies; no lattice assumption.
+NDS_GL_smooth_tests_unique: actual C-infinity test uniqueness for
+locally integrable real tiling functions.
+A03-A06 donor interfaces are therefore precompiled, but their final
+GL-specific applications remain open. No red signal.
