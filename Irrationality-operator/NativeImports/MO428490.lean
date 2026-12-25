@@ -334,3 +334,24 @@ retain compatible compiled artifacts on the native E cache.
 /-! ## Integer Fibonacci Cassini and Catalan identities -/
 #check Int.fib_succ_mul_fib_pred_sub_fib_sq
 #check Int.fib_add_sq_sub_fib_mul_fib_add_two_mul
+
+
+/-! ## Pell quadratic-unit addition, subtraction and divisibility -/
+#check Pell.pellZd_add
+#check Pell.xn_add
+#check Pell.yn_add
+#check Pell.pellZd_sub
+#check Pell.xz_sub
+#check Pell.yz_sub
+#check Pell.xy_coprime
+#check Pell.y_mul_dvd
+#check Pell.y_dvd_iff
+#check Pell.xy_modEq_yn
+#check Pell.ysq_dvd_yy
+#check Pell.dvd_of_ysq_dvd
+#check Pell.yn_modEq_a_sub_one
+#check Pell.yn_modEq_two
+#check Pell.xn_modEq_x2n_add
+#check Pell.xn_modEq_x2n_sub
+#check Pell.xn_modEq_x4n_add
+#check Pell.xn_modEq_x4n_sub
