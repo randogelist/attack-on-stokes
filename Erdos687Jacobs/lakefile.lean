@@ -9,4 +9,4 @@ require mathlib from git
 
 @[default_target]
 lean_lib Erdos687Jacobs where
-  roots := #[`main]
+  roots := #[`Erdos687Jacobs]
