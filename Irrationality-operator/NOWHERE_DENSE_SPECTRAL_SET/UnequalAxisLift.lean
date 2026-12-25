@@ -189,7 +189,9 @@ theorem NDS_unequal_lift_gridPair :
             simp only [switchFreqCode,Fin.tail]
             push_cast
             ring
-          rw [htail,NDS_switch_fullDigit_zero (Fin.tail u) (Fin.tail v) huvt,mul_zero]
+          have hz := NDS_switch_fullDigit_zero (Fin.tail u) (Fin.tail v) huvt
+          norm_num at hz
+          rw [htail,hz,mul_zero]
         · rw [NDS_unequal_within_sum_zero (u 0) l l' hl (by rwa [huv]) hll hbit,zero_mul]
       · rw [if_neg huv]
         have he := NDS_unequal_cross_equal (u 0) (v 0) huv l l' hl hl' hbit
