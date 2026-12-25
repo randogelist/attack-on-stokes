@@ -3887,3 +3887,48 @@ PRELEAN ROUND 37: D102 EXACT SPLITWEIGHTS COEFFICIENT BRIDGE
     Batch B: not submitted.
     Lean source delta: +0 lines.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 38: D104 AGGREGATE OFFSET-SUBSET FOURIER REORDERING
+
+  D104 — EXACT MAP-SUM IDENTITY
+    For fixed finite CRT prime set Q, offset window J, and local
+    frequencies theta_q, define
+      L_q(A)=sum_{k in A} exp(2*pi*i*theta_q*k).
+    Then
+      sum_{A⊆J, |A|=r} product_{q∈Q} L_q(A)
+       =
+      sum_{f:Q→J, |im f|<=r}
+        binom(|J|-|im f|, r-|im f|)
+        product_{q∈Q} exp(2*pi*i*theta_q*f(q)).
+    Proof: expand each product by selecting f(q)∈A; for each f,
+    count r-subsets containing its image. Exact finite rearrangement.
+    This aggregates over A before taking absolute values and exposes
+    the common offset window, unlike the per-A rho(l) estimate.
+    Limitation: D90's optimized weights depend on A through nu_q(A),
+    the support and local normalizer. A controlled expansion of those
+    weights into collision/image statistics is still required.
+    Classification: AX identity; weighted map-sum estimate remains WX.
+
+  BATCH B PRECOMPILE WORKSPACE:
+    Erdos687Jacobs/precompile-splitweights/
+    root FRONTIER_PRIME.SplitWeights.Gram
+    Lean 4.33.0
+    dependency closure NativeMathlib433 + TheEndOfRH, excluding
+    AttackOnPrimes and unrelated FRONTIER_PRIME roots.
+    Transitive modules: SplitWeights Arithmetic/Inversion, TripleWeights
+    Gram/Support/Roots/Inversion, Spine ThreeForms/Diagonal/Sift/
+    Aggregate/Kummer, DedekindRH.Statement.
+    Cache blocker: NativeMathlib433 is not named mathlib, so the current
+    controller selects lean-only rather than the Erdos upstream cache.
+    Do not force a second Mathlib root. Batch B remains prepared, not
+    submitted, pending exact native cache foundation confirmation.
+
+  STATUS:
+    D104 AX.
+    D95/D100 weighted discrepancy remains the single WX.
+    Batch A corrected SieveCRT request remains previously submitted;
+    no lifecycle observation or cache receipt claimed.
+    Batch B prepared only.
+    Lean source delta: +0 lines.
+    Remaining WX endpoints: 1.
