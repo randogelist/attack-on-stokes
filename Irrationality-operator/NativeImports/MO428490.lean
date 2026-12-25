@@ -7,6 +7,7 @@ import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.NumberTheory.PellMatiyasevic
 import Mathlib.RingTheory.ZMod.Torsion
 
 /-!
@@ -81,6 +82,23 @@ retain compatible compiled artifacts on the native E cache.
 #check Nat.isStrongDvdSequence_fib
 #check Nat.isDvdSequence_fib
 #check Nat.fib_coprime_fib_succ
+
+
+/-! ## Pell recurrence (the c=4 Lucas-U specialization) -/
+#check Pell.pell
+#check Pell.xn
+#check Pell.yn
+#check Pell.yn_zero
+#check Pell.yn_one
+#check Pell.yn_succ
+#check Pell.yn_add
+#check Pell.yz_sub
+#check Pell.yn_succ_succ
+#check Pell.xy_coprime
+#check Pell.y_dvd_iff
+#check Pell.y_mul_dvd
+#check Pell.dvd_of_ysq_dvd
+#check Pell.yn_modEq_two
 
 /-! ## Prime-field roots of unity -/
 #check ZMod.rootsOfUnity_eq_top
