@@ -4654,3 +4654,95 @@ Next downstream attachment:
 Active primitive WX remains one: the PAP-specific uniform
 multilinear/finite-rank endpoint-kernel estimate, with the
 adversarial-center supremum and coefficient norm under control.
+
+
+## 116. D217 — Coefficient-aware packet L2 receiver
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/PacketL2Budget.lean
+Source blob:
+  6179b9089734e01b1b4bcca517c13342bcf88700
+Static source length: 49 lines.
+
+Definitions:
+  PAP687.packetL2Squared
+  PAP687.PacketL2Bound
+  PAP687.PacketOperatorBound
+
+Candidate theorem:
+  PAP687.packet_pairing_bound
+
+This composes an explicit packet ℓ² estimate with an operator
+norm estimate. It is designed to avoid the ℓ¹ loss in D216.
+The packet and operator bounds are explicit hypotheses; no
+large-sieve or Gram estimate is proved.
+
+## 117. D218 — Bounded-depth prime-factor budget
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/DepthBudget.lean
+Source blob:
+  e5d4a4aaa3eee39793e176a63d4f774a69843321
+Static source length: 51 lines.
+
+Definitions:
+  PAP687.depthBudget
+
+Candidate inequalities:
+  PAP687.depthSum_norm_le
+  PAP687.depthSum_budget
+  PAP687.depthSum_uniform
+
+This makes the D200 inclusion-exclusion depth loss explicit:
+the total is the sum of the k=0,…,K contributions. In
+particular, a uniform per-depth estimate costs the factor K+1.
+No estimate for any individual depth contribution is supplied.
+
+## 118. D219 — Final PAP margin composition
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/FinalMargin.lean
+Source blob:
+  e67ad852b08ac98a0c0f533a11f34fb04df75e8c
+Static source length: 45 lines.
+
+Definitions:
+  PAP687.totalPAPBudget
+
+Candidate theorems:
+  PAP687.totalPAPBudget_nonneg
+  PAP687.totalPAPBudget_below_margin
+  PAP687.totalPAPBudget_mono
+
+This composes finite-rank, residual, and bounded-depth
+contributions and compares their sum with the strict survivor
+margin. It is a numerical receiver only; it does not prove the
+D177 adjoint estimate or the frozen occupancy inequality.
+
+## 119. Prelean inventory after this batch
+
+New modules:
+- PacketL2Budget.lean: 49 lines.
+- DepthBudget.lean: 51 lines.
+- FinalMargin.lean: 45 lines.
+
+New candidate Lean delta: +145 lines.
+Cumulative candidate Lean delta: +919 lines across 15 isolated
+modules.
+Verified Lean delta: +0.
+
+No module imported into main.lean. No local Lean/Lake/kernel
+execution. No native worker request. No serious attempt running.
+All three files are static prelean candidates only.
+
+Next dependency:
+- replace PacketL2Bound's abstract estimate with the native
+  character/Gram attachment after the (ZMod d)ˣ instantiation;
+- feed the actual D204 outer multilinear operator into
+  PacketOperatorBound;
+- derive each depth-k estimate and sum using DepthBudget;
+- prove the combined budget is strictly below SurvivorMargin.
+
+Active primitive WX remains one: the PAP-specific uniform
+multilinear/finite-rank endpoint-kernel estimate with adversarial
+center and coefficient ℓ² control.
