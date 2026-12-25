@@ -25,21 +25,22 @@ theorem reciprocal_quadratic_aroots_of_discriminant
        (algebraMap K L c - algebraMap K L s) / 2} := by
   have h2 : (2 : K) ≠ 0 := NeZero.ne _
   have h2L : (2 : L) ≠ 0 := by
-    exact_mod_cast h2
+    simpa using (map_ne_zero (algebraMap K L) h2)
   have hD' :
       (algebraMap K L s)^2 =
         (algebraMap K L c)^2 - 4 := by
-    exact_mod_cast hD
+    have h := congrArg (algebraMap K L) hD
+    simpa [map_sub, map_pow] using h
   have hsum :
       (algebraMap K L c + algebraMap K L s) / 2 +
         (algebraMap K L c - algebraMap K L s) / 2 =
           algebraMap K L c := by
-    field_simp
+    field_simp [h2L]
     ring
   have hprod :
       ((algebraMap K L c + algebraMap K L s) / 2) *
         ((algebraMap K L c - algebraMap K L s) / 2) = 1 := by
-    field_simp
+    field_simp [h2L]
     nlinarith [hD']
   apply (Polynomial.aroots_quadratic_eq_pair_iff_of_ne_zero
     (T := K) (S := L) (a := 1) (b := -c) (c := 1)
@@ -56,11 +57,14 @@ theorem reciprocal_quadratic_root_product
     ((algebraMap K L c + algebraMap K L s) / 2) *
       ((algebraMap K L c - algebraMap K L s) / 2) = 1 := by
   have h2 : (2 : K) ≠ 0 := NeZero.ne _
-  have h2L : (2 : L) ≠ 0 := by exact_mod_cast h2
+  have h2L : (2 : L) ≠ 0 := by
+    simpa using (map_ne_zero (algebraMap K L) h2)
   have hD' :
       (algebraMap K L s)^2 =
-        (algebraMap K L c)^2 - 4 := by exact_mod_cast hD
-  field_simp
+        (algebraMap K L c)^2 - 4 := by
+    have h := congrArg (algebraMap K L) hD
+    simpa [map_sub, map_pow] using h
+  field_simp [h2L]
   nlinarith [hD']
 
 end OMA.MO428490_Prelean_QuadraticFormula
