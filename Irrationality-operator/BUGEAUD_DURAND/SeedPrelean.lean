@@ -164,7 +164,7 @@ theorem BD_seed_factor_mass {k : ℕ} (w : Word (depth k)) (i : SeedIndex depth)
   | rw [PMF.toMeasure_uniformOfFintype_apply (selectionPredicate T w i)
       ((Set.toFinite _).measurableSet)]
   | rw [PMF.toMeasure_uniformOfFintype_apply (selectionPredicate T w i)]
-  all_goals first | simp [selectionCount, Fintype.card_subtype] | exact (Set.toFinite _).measurableSet
+  all_goals simp [selectionCount, Fintype.card_subtype] <;> try exact (Set.toFinite _).measurableSet
 
 /-- Every path probability is an explicit product of normalized selection
 counts. This is precisely the finite flow law once the plan is instantiated
