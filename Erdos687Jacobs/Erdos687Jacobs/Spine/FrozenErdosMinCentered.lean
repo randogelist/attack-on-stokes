@@ -1,0 +1,89 @@
+import Erdos687Jacobs.Spine.D90Attempt
+
+/-!
+# FROZEN_ERDOS_MIN — exact centered-budget interface
+
+This module is a finite algebraic normalization of the existing
+PAP-687 occupancy budget.  It does not estimate the discrepancy.
+-/ 
+
+namespace Erdos687Jacobs.Spine
+
+/-- The selected large-prime harmonic mass for a fixed cutoff. -/
+def frozenErdosMinHarmonicMass (x : ℕ) (I : D90UnionBoundInput) : ℝ :=
+  ∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x), (1 : ℝ) / (p : ℝ)
+
+/-- The initial small-prime survivor population, viewed in ℝ. -/
+def frozenErdosMinPopulation
+    (x : ℕ) (I : D90UnionBoundInput) (a : ℕ → ℕ) : ℝ :=
+  ((d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card : ℝ)
+
+/-- The total selected large-prime occupancy, viewed in ℝ. -/
+def frozenErdosMinOccupancy
+    (x : ℕ) (I : D90UnionBoundInput) (a : ℕ → ℕ) : ℝ :=
+  ∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+    ((d90UnionBoundResidueHits
+      (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ)
+
+/-- The exact centered discrepancy: occupancy minus its harmonic
+uniform-density main term. -/
+def frozenErdosMinCenteredDiscrepancy
+    (x : ℕ) (I : D90UnionBoundInput) (a : ℕ → ℕ) : ℝ :=
+  frozenErdosMinOccupancy x I a -
+    frozenErdosMinPopulation x I a * frozenErdosMinHarmonicMass x I
+
+/-- Exact algebraic equivalence between the strict occupancy budget
+and the centered discrepancy budget.  No estimate for the discrepancy
+or for the survivor population is assumed. -/
+theorem frozenErdosMin_centeredBudget_iff
+    (x : ℕ) (hx : 2 ≤ x) (I : D90UnionBoundInput) (a : ℕ → ℕ) :
+    (∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+      (d90UnionBoundResidueHits
+        (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card) <
+        (d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card
+      ↔
+    frozenErdosMinCenteredDiscrepancy x I a <
+      (1 - frozenErdosMinHarmonicMass x I) *
+        frozenErdosMinPopulation x I a := by
+  have hcast :
+      (∑ p ∈ d90UnionBoundLargePrimes x (I.cutoff x),
+        (d90UnionBoundResidueHits
+          (d90UnionBoundInitialSurvivors I.bound I.cutoff x a) a p).card : ℝ)
+      =
+      frozenErdosMinOccupancy x I a := by
+    simp [frozenErdosMinOccupancy]
+  have hpop :
+      ((d90UnionBoundInitialSurvivors I.bound I.cutoff x a).card : ℝ)
+      = frozenErdosMinPopulation x I a := by
+    rfl
+  constructor
+  · intro h
+    have h' : frozenErdosMinOccupancy x I a <
+        frozenErdosMinPopulation x I a := by
+      exact_mod_cast h
+    rw [frozenErdosMinCenteredDiscrepancy]
+    linarith
+  · intro h
+    have h' :
+        frozenErdosMinOccupancy x I a <
+          frozenErdosMinPopulation x I a := by
+      rw [← frozenErdosMinCenteredDiscrepancy]
+      linarith
+    exact_mod_cast h'
+
+/-- The centered budget is available uniformly exactly when the
+original PAP-687 budget is available uniformly. -/
+theorem frozenErdosMin_uniformCenteredBudget_iff
+    (I : D90UnionBoundInput) :
+    D90UnionBoundBudget I ↔
+      ∀ x (hx : 2 ≤ x) (a : ℕ → ℕ),
+        frozenErdosMinCenteredDiscrepancy x I a <
+          (1 - frozenErdosMinHarmonicMass x I) *
+            frozenErdosMinPopulation x I a := by
+  constructor
+  · intro h x hx a
+    exact (frozenErdosMin_centeredBudget_iff x hx I a).1 (h x hx a)
+  · intro h x hx a
+    exact (frozenErdosMin_centeredBudget_iff x hx I a).2 (h x hx a)
+
+end Erdos687Jacobs.Spine
