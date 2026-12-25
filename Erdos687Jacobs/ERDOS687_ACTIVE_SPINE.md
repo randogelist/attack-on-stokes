@@ -1408,3 +1408,21 @@ introduced.
 Static inspection only; no Lean execution or worker request. Native
 compilation remains UNKNOWN. The primitive strict occupancy budget
 remains WX; no BX or A-Tierability promotion.
+
+
+## 12. Centered-discrepancy pre-Lean interface
+
+Prepared modules:
+- `Erdos687Jacobs.Spine.FrozenErdosMinCentered`
+- `Erdos687Jacobs.Spine.FrozenErdosMin`
+
+The first defines H_x, N_x, M_p, δ_p=M_p−N_x/p and the exact
+centered discrepancy. It prepares the finite equivalence
+  Σ_p M_p<N_x iff Σ_p δ_p<(1−H_x)N_x,
+plus a constructor from a proved uniform centered estimate to the
+existing PAP687 carrier. The second exposes these under the named
+FROZEN_ERDOS_MIN interface. The package root imports the alias.
+
+This is exact algebraic pre-Lean preparation only. The centered
+inequality is not estimated; compilation is UNKNOWN; no worker
+request or evidence promotion. The primitive WX remains one.
