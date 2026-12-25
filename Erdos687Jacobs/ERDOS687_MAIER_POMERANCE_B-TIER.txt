@@ -5124,3 +5124,77 @@ PRELEAN ROUND 58: D124 COLLISION-SUPPORT REFINEMENT OF THE SPARSE ZERO-MODE BOUN
   Signal !!: substantial collision-sensitive improvement of D123.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 59: D125 AVERAGED EXCEPTIONAL-PRIME PRODUCT OVER OFFSET SUBSETS
+
+  D124's uniform bound contains
+    C_A=∏_{q∈E_A}(1+r/q),
+  where E_A={q≤K prime:q divides at least one k∈A}.
+  The pointwise estimate gives only exp(O(r loglog K)). The D90
+  receiver sums over all r-subsets A, so average C_A instead.
+
+  Let A be uniformly distributed among r-element subsets of [1,K],
+  and assume K≥2r². Split primes at r.
+
+  SMALL PRIMES q≤r:
+    Deterministically,
+      ∏_{q≤r}(1+r/q)
+       <= exp(Σ_{q≤r}log(1+r/q))
+       <= exp(π(r)log(1+r/2))
+       <= exp(Cr),
+    using Chebyshev π(r)≪r/log(2r).
+
+  LARGE PRIMES q>r:
+    Expand
+      ∏_{r<q≤K}(1+(r/q)1_{q∈E_A})
+       =Σ_{S⊆{q:r<q≤K}} r^ω(S)/S * 1_{S⊆E_A}.
+    For squarefree S with prime factors >r, the event S⊆E_A means
+    every q|S divides at least one selected offset k∈A.
+    Assign each q|S to one of the r selected positions. There are at
+    most r^ω(S) assignments. For a fixed assignment, if d_i is the
+    product of primes assigned to position i, then ∏d_i=S and the
+    number of ordered distinct offset tuples satisfying d_i|k_i is
+    at most K^r/S. Since (K)_r≥K^r/2 for K≥2r²,
+      P(S⊆E_A) <= 2 r^ω(S)/S.
+    Therefore
+      E_A[large-prime product]
+       <= 1+2Σ_{S squarefree, q|S>r} r^(2ω(S))/S²
+       <= 2∏_{r<q≤K}(1+r²/q²)
+       <= 2 exp(r² Σ_{n>r}n^(-2))
+       <= exp(Cr).
+  Combining:
+      E_A[C_A] <= exp(Cr).
+  This is a genuine average improvement from exp(O(r loglog K))
+  to exp(O(r)), uniform for K≥2r².
+
+  D125 INSERTED INTO D124:
+    The other D124 factor obeys
+      ∏_{q∈L\E_A}(r/q) <= ∏_{q≤r}(r/q) <= exp(Cr),
+    because q>r contributes at most 1 and Chebyshev gives
+      π(r)log r - θ(r)=O(r).
+    Also r^ω(Q)/Q≤1 since q|Q implies q>K≥r.
+    Thus averaging over A gives
+      E_A[ Σ_t R_{Qt}^{(1)}|c_l(Qt,s)| ]
+        <= exp(Cr)*log(2K^r),
+    with an absolute C, uniformly in l and s.
+    Retaining r^ω(Q)/Q gives the sharper bound when Q is nontrivial.
+
+  This is the first offset-subset averaged bound for the exact
+  first-moment zero modes. It removes the loglog K loss in D124.
+  It is not yet the full D90 sum: the average is unweighted over A.
+  The actual D112 optimizer and D90 moment weights depend on A through
+  ν_q(A), so a weighted version of the probability estimate is still
+  required. The total sum over l and the nonzero prime frequencies
+  are also open.
+
+  CLASSIFICATION:
+    D125: AX finite combinatorial/probability estimate under K≥2r².
+    Weighted-by-D112 optimizer version: WX.
+    Complete D95/D100 sum: WX.
+
+  Lean source delta: +0. No source or package imports changed.
+  No worker request submitted.
+  Signal !!: substantial averaged collision-product improvement.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
