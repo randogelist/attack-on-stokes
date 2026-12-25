@@ -1479,3 +1479,51 @@ Proof-source delta: 0.
 
 Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
 Remaining WX endpoints: 4
+
+
+
+## Pell addition, subtraction and divisibility interfaces — precompile #29
+
+New native checks:
+  Pell.pellZd_add
+  Pell.xn_add
+  Pell.yn_add
+  Pell.pellZd_sub
+  Pell.xz_sub
+  Pell.yz_sub
+  Pell.xy_coprime
+  Pell.y_mul_dvd
+  Pell.y_dvd_iff
+  Pell.xy_modEq_yn
+  Pell.ysq_dvd_yy
+  Pell.dvd_of_ysq_dvd
+  Pell.yn_modEq_a_sub_one
+  Pell.yn_modEq_two
+  Pell.xn_modEq_x2n_add
+  Pell.xn_modEq_x2n_sub
+  Pell.xn_modEq_x4n_add
+  Pell.xn_modEq_x4n_sub
+
+These native results expose quadratic-ring addition/subtraction,
+coordinate coprimality, strong divisibility, square-divisor descent,
+and index congruences. They are relevant to the c=4 Pell realization
+of MO's Lucas-U sequence and may replace portions of the custom gcd
+proof. The U4-to-Pell adapter and global composite exclusion remain open.
+
+Immutable request #29:
+  source commit 3c5031ef294f396ed18fdcffb792653d75645f93
+  package Irrationality-operator
+  target +NativeImports.MO428490:leanArts
+  worker leaner-e-04
+  publication commit 0f71c78ca765c75cf460a1974b8e5cf2a0651f25
+  read-back SHA 28b268c6e2059148266b10f4595b050fd1e60067
+
+SUBMITTED only; no worker lifecycle or native/cache receipt observed.
+
+Exact source count: fourteen Lean files, 1877 lines.
+Baseline: 526; net +1351 Lean lines.
+Latest batch: +21 Lean lines, all native #check additions.
+Proof-source delta: 0.
+
+Signal ! PRECOMPILE ONLY; no serious theorem attempt is running.
+Remaining WX endpoints: 4
