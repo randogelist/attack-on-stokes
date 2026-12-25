@@ -468,3 +468,7 @@ globs = ["LeanPaper.ExternalPi.+"]
 [[lean_lib]]
 name = "MO438294Native"
 roots = ["SCHANUEL.MO438294Native"]
+
+[[lean_lib]]
+name = "MO438294Trace"
+roots = ["SCHANUEL.MO438294Trace"]
