@@ -11,7 +11,7 @@ Erdős 687 covering function Y rather than an arbitrary function. -/
 abbrev ERDOS687_R1_H1_R1_H1 : Prop :=
   R1_H1_R1_H1 Erdos687Jacobs.Problem687.Y
 
-/-- Exact parent endpoint after attaching the original Erdős 687 Y. -/
+/-- Parent endpoint after attaching the original Erdős 687 Y. -/
 abbrev ERDOS687_R1_H1 : Prop :=
   R1_H1 Erdos687Jacobs.Problem687.Y
 
@@ -27,5 +27,20 @@ theorem erdos687_selected_leaf_statement :
     ERDOS687_R1_H1_R1_H1 =
       (fun x : ℕ ↦ (Erdos687Jacobs.Problem687.Y x : ℝ)) =O[atTop]
         (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 : ℝ)) := rfl
+
+/-- Exact Maier-Pomerance target in the FormalConjectures convention:
+for every positive epsilon, Y(x) = O(x log(x)^(2+epsilon)). -/
+def ERDOS687_MAIER_POMERANCE : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    (fun x : ℕ ↦ (Erdos687Jacobs.Problem687.Y x : ℝ)) =O[atTop]
+      (fun x : ℕ ↦ (x : ℝ) * Real.log x ^ (2 + ε))
+
+/-- The parent estimate R1.H1 is sufficient for the actual
+Maier-Pomerance target. This bypasses the unnecessarily strong
+R1.H1.R1.H1 child estimate O(x log² x). -/
+theorem erdos687_maier_pomerance_of_parent :
+    ERDOS687_R1_H1 → ERDOS687_MAIER_POMERANCE := by
+  rintro ⟨C, hC, hY⟩ ε hε
+  exact hY.trans (analytic_H2 C ε hε)
 
 end Erdos687Jacobs.LeftToSolve
