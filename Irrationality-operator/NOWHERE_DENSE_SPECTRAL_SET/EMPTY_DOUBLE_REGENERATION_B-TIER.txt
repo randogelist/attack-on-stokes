@@ -187,3 +187,82 @@ The concrete next target is therefore a genuinely different
 rank-10 spectral carrier for U, or a more general Y not coming
 from the full refinement. This is not a no-go for all Y.
 Delta Lean lines: +0. B-Tier only.
+
+8. Rank rigidity closes the proposed hyperplane route negatively
+For ANY normalized real Hadamard matrix H of order n, let B
+be the binary (n-1)x(n-1) core, with 1 representing a negative
+sign. Then:
+  B B^T=(n/4)(I+J), |det B|=n^(n/2)/2^(n-1),
+  B^-1=(4/n)B^T-(2/n)J.
+For n=24, det B has 2-adic valuation 13, and each inverse
+entry is +/-1/12, so every cofactor has valuation 11.
+If rank_F2 B=r, every integer 22-minor is divisible by
+2^(22-r), by elimination modulo 2. Hence r>=11.
+Since B B^T is even, its row space is self-orthogonal in
+F2^23 with its nondegenerate standard dot product, so r<=11.
+Consequently rank_F2 B=11. This proves that NO 24-point
+Walsh spectral pair fits in an affine hyperplane of F2^11;
+the earlier sufficient rank-10 target in section 6 is impossible.
+More generally if n is 8 modulo 16, exactly the same
+cofactor argument and self-orthogonality give rank_F2 B=n/2-1;
+if n is 4 modulo 8, the determinant has valuation 1 and
+rank_F2 B=n-2. These are paper proofs, not native Lean audits.
+A 48-point spectrum R=U union (U+g) in F2^11 is therefore
+impossible for ANY carrier C: orthogonality at g splits C evenly
+into two 24-point g-hyperplane slices, and adding/subtracting
+the within-U and cross-shift orthogonality equations shows
+that each slice has spectrum U. Contradiction.
+
+9. Stronger native-seed extension obstruction by exact interpolation
+For v outside U define the integer Walsh interpolation sum
+  S_v(x)=sum_(u in U) W_A(v+u) (-1)^((v+u) dot x).
+For x in A, S_v(x)=24 (expansion of v in the orthogonal basis).
+Suppose C=A disjoint-union D, |D|=24, and C has a spectrum
+containing U and even one additional v. Then D itself is
+spectral for U (subtract A's orthogonality), and
+W_D(v+u)=-W_A(v+u) for every u in U. Expansion of v on D
+therefore implies S_v(x)=-24 for every x in D.
+
+This is impossible for the actual seed. In fact exact integer
+computation for all 2048 x verifies the following compact
+modular identity:
+  W_U(z) divisible by 8 for every z;
+  sum_(a in A) W_U(x+a)/8=3;
+  XOR_(a in A with W_U(x+a)/8 odd) (x+a)=0.
+By expansion S_v(x)=sum_a W_U(x+a)(-1)^(v dot(x+a)).
+Since (-1)^b=1-2b mod4, these three properties imply
+  S_v(x) congruent 24 mod32   for every v,x.
+But -24 is 8 mod32. Thus no negative-unit interpolation level
+exists anywhere. The compact modular certificate requires
+2048 finite tests instead of a separate spectrum search for
+each of 2024 remaining v. Independent full exact Walsh screen:
+1584 v have values {-40,-8,24,56}; 440 v add -72 to that set.
+No v has -24. This eliminates EVERY 48-point carrier containing
+the actual A with extended spectrum U, not just translated
+or nearby trade variants.
+Replay experiments/empty_double_dual_level_screen.js.
+The auxiliary six-trade sign consistency search on 265 donor
+carriers found 181544 absolute-value matches but no consistent
+binary sign system, independent confirmation in a restricted
+neighborhood; now subsumed by the stronger negative-unit proof.
+
+10. Corrected constructive target
+Keep the first repaired modulus-four carrier (fixed dimension).
+For a second empty/double edit using full refinement as Y and
+the existing spectrum as one donor, seek a completely new
+48-point binary spectral pair (C,R) with U subset R.
+R must have no translate-pair decomposition U union(U+g),
+and C must not contain A. If C lies in F2^11, embed it in
+last coarse bit 1 so the old hole is protected. Any such R
+has 24 added projected frequencies, and the next high-head
+parity determines the last low bit as for the native spectrum.
+Across different high head parities, the B factor kills
+v0=2 with last-bit difference, while v0 odd is killed by
+the axis invariance of A. Thus H_odd holds, and Y (full
+refinement of C with last bit 1) has the doubled spectrum
+by the same digit DFT argument. This is a reduced sufficient
+target, still open. One may alternatively vary the entire
+spectrum of B or move beyond the full-refinement form of Y.
+Neither impossibility result proves the original conjecture false.
+
+Delta Lean lines: +0. No native CI or full-closure claim.
