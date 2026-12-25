@@ -1539,3 +1539,32 @@ still need explicit Lean proofs. Do not remove the remaining sorry until
 those steps are kernel-checked by the authorized worker.
 
 No Lean source lines changed in this pre-Lean pass. No request submitted.
+
+
+## 55. D111 resubmitted to Leaner-02 — latest source snapshot
+
+New immutable request:
+  request_id: erdos687-d111-cross-prime-moment-e02-20261225-08
+  source commit: 62770bb59dc250a21ae60222056556b234d8e388
+  package: Erdos687Jacobs
+  target: +Erdos687Jacobs:leanArts
+  worker: leaner-e-02
+  scheduler publication commit: e308ea3e11d7f3fb1a7fc556d149ac6b374dd236
+  exact request readback: 9ed5389aa371c3d1d2c9341e54d95addcbafecda
+
+The submitted source is the current 63-line D111Attempt.lean and the
+package root imports it. It includes the proved d111_count_extensions
+helper. The main d111_cross_prime_moment_expand theorem still has one
+explicit sorry; this submission asks the worker to compile the current
+attempt and provide diagnostics, not to certify the identity.
+
+The pinned Mathlib prod_univ_sum route is recorded as the intended
+short proof plan, but has not yet been implemented in source. No claim
+that the remaining admission was removed.
+
+State: SUBMITTED by publication acknowledgement and exact request
+readback. No QUEUED/RUNNING/FINISHED observation; no polling.
+!! not emitted.
+
+Lean source delta for resubmission: +0 lines; submitted current
+63-line snapshot.
