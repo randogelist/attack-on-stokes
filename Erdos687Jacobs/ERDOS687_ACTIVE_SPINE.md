@@ -1177,3 +1177,26 @@ Thus D100 has three pieces:
 
 The principal contribution cannot be discarded or absorbed into the
 GRH error. D95/D100 remains WX. No Lean source delta or compilation.
+
+
+## 45. D129: exact unit mean of the Ramanujan principal projection
+
+For R⊂{0,…,l−1}, |R|=ρ, and U_l the reduced residues,
+define Δ_R(s)=|R∩[0,s)|−sρ/l and
+A_l(r)=#{s∈U_l:s≤r}. Then
+  (1/φ(l))Σ_{s∈U_l}Δ_R(s)
+   =ρ/2−(1/φ(l))Σ_{r∈R}A_l(r)
+   =(1/φ(l))Σ_{r∈R}(φ(l)/2−A_l(r)).
+This is exactly the principal multiplicative-character projection
+of the additive Fourier expansion. Its absolute value is at most ρ/2,
+which is generally too large.
+
+In the actual D113 receiver, R_l depends on p through the translated
+local sets {a_q−kp}; therefore the fixed-set unit-mean formula cannot
+be applied until the p-dependent phases/assignments are reassembled.
+A signed aggregate cancellation or structural rank-discrepancy bound
+for these moving CRT product sets is still required.
+
+D129 is AX exact finite identity. The principal projection's useful
+uniform bound remains WX; nonprincipal GRH error still needs complete
+weighted summation. No Lean source delta or compile request.
