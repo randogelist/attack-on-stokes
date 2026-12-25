@@ -933,3 +933,31 @@ it is not currently running and has no proof-pass status.
 
 Lean source delta: +1 line (114→115).
 No package-root import change.
+
+
+## 36. D113-D114: CRT-idempotent resonance reduction
+
+D113 fixes the exact Selberg receiver for the transposed fiber:
+  |G_{p,A}| <= p Q_A(λ) + E_{p,A}(λ),
+where Q_A is the finite local-density Gram form and E is the exact
+weighted D97 prefix-discrepancy sum. D112 supplies the optimizer
+Q_A=1/G_A.
+
+D114 uses the CRT idempotents c_q=(l/q)*(l/q)^(-1 mod q) to show that
+the prime-frequency coordinate modulo q is independent of every other
+prime coordinate. For a second moment, the exact zero-frequency count is
+  R_h(A,l)=∏_{q|l,q∤h} E_q(A) * ∏_{q|l,q|h}|A|²,
+where E_q(A)=Σ_{b mod q}|A∩(b+qZ)|².
+For q>diam(A), E_q(A)=|A|, so only diagonal assignments resonate
+in that coordinate. There is no cross-prime cancellation producing
+additional exact zero modes.
+
+This narrows the old D111 resonance warning. Remaining work:
+1. bound the exceptional small-q collision product;
+2. prove the uniform nonzero additive prime-character estimate under
+   the selected CX_DirichletGRH interface;
+3. sum its errors over d,e,h,A with the D112 optimal coefficients.
+
+Classification: D113/D114 AX on paper. D95/D100 remains WX.
+No Lean source change, no compile request, no evidence promotion.
+Lean source delta: +0.
