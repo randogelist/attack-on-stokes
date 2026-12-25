@@ -432,6 +432,7 @@ globs = ["OMAStatements.S_mo_428490"]
 name = "MO428490AdmittedCheck"
 roots = ["MO428490AdmittedCheck"]
 globs = ["MO428490AdmittedCheck", "OMAStatements.S_mo_428490",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_CX",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure", "NativeImports.MO428490"]
 
 # MO-428490 prelean work-check. This compiles the prepared proof layers
@@ -467,6 +468,7 @@ globs = [
   "MO428490PreleanPrefix",
   "OMAStatements.S_mo_428490",
   "NativeImports.MO428490",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_CX",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure",
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Arithmetic",
 ]
