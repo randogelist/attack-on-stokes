@@ -59,9 +59,6 @@ structure PairOccupancyAttachment
     NativeSemiprimeCRTData (primes p) (primes q)
   centerP : ∀ p q h, (crt p q h).centerP = centers p
   centerQ : ∀ p q h, (crt p q h).centerQ = centers q
-  centerPQ : ∀ p q h,
-    nativeCRTIntegerCenter (crt p q h) =
-      (crt p q h).center
 
 /-- The complete signed Ramanujan Gram is exactly the finite
 occupancy expansion, assuming the pairwise native CRT attachments. -/
@@ -70,8 +67,8 @@ theorem signedRamanujanGram_eq_occupancyExpansion
     (centers : P → ℤ) (eps : P → ℝ)
     (A : PairOccupancyAttachment primes centers)
     (crtCenter : P → P → ℤ)
-    (hcrt : ∀ p q, p ≠ q,
-      crtCenter p q = nativeCRTIntegerCenter (A.crt p q ‹p ≠ q›)) :
+    (hcrt : ∀ p q (hpq : p ≠ q),
+      crtCenter p q = nativeCRTIntegerCenter (A.crt p q hpq)) :
     signedRamanujanGram primes S centers eps =
       signedGramOccupancyExpansion primes S centers eps crtCenter := by
   classical
@@ -79,7 +76,7 @@ theorem signedRamanujanGram_eq_occupancyExpansion
   unfold signedRamanujanDiagonal signedRamanujanOffDiagonal
     signedGramOccupancyExpansion diagonalOccupancyTerm
     offDiagonalOccupancyTerm normalizedRamanujanGramEntry
-  constructor
+  congr 1
   · apply Finset.sum_congr rfl
     intro p hp
     rw [primePairGram_diag_eq_occupancy (primes p)
