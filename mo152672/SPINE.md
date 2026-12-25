@@ -31,7 +31,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 |
 +-- B2: Ordered weak calculus
 |   +-- S03 partialIter fold convention
-|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
 |   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
 |   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
 |
@@ -72,7 +72,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 
 ## Next implementation order
 
-### Batch A — first-order weak product bridge
+### Batch A — first-order weak product bridge\n\nSee `B2A_FIRST_ORDER_WEAK_LOCALIZATION.txt` for the derivation and source anchors. S04a isolates the smooth pointwise product rule; the distributional proof still requires the single-coordinate `partialIter` adapter and integral/support justifications.
 
 For a coordinate i and test function φ, use χφ in the original weak
 identity. Establish:
@@ -126,4 +126,4 @@ exhaustion containment and the local identity χ=1 near V.
 - OPEN: no proof is present.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
-No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
