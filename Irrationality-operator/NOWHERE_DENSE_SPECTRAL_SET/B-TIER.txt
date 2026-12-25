@@ -2047,3 +2047,81 @@ Single new open target B01_finite_prefix:
   chosen finite arrays is assumed; compact extraction proves it.
 This is a sufficient arithmetic reformulation, not an equivalence or
 proof of unbounded feasible depth. No literature-only closure yet.
+
+ACTUAL B_FINITE_PREFIX FINITE CONSTRUCTION (09:26 CET)
+Reproducible exact script experiments/finite_prefix_coarse_screen.js,
+source 0ee69a39599d61deca5a8d05058a8dd546b261f1, executed and verified.
+Start Matolcsi seed A0 in Z_3^4 of size 6. Refine by k=2, with one
+special digit b=0^4. At stage n, choose coarse translation t_n in
+Z_3^4; translate A_n by 2^n t_n modulo q_n=3*2^n only in that
+special digit. Other 15 digits keep A_n. Native fiber switching and
+translation character phase identities justify spectrality.
+Persistent forbidden set: refine all prior forbidden cells in all 16
+digits, and add b=0 descendants of each current carrier site.
+The script verified exact disjointness with all forbidden cells:
+ n q_n  |A_n|    |F_n|
+ 0 3    6         0
+ 1 6    96        6
+ 2 12   1536      192
+ 3 24   24576     4608
+ 4 48   393216    98304
+Mass = 6/81 = 2/27 at every depth. B01 cost each step = at most
+(2/27)/16 = 1/216. All 4 earlier stages have a persistent omitted
+child for every occupied cell. For an explicit fixed schedule set
+q_n=3*2^n, r_n=holeMod_n=q_(n+1), deadline_n=n+1,
+floor=2/27, budget_n=1/216 for n<4 and a positive summable tail.
+The finite witness through N=4 uses final-stage holes with deadline 5
+(not tested past N=4). Any final-stage subcell can be recorded there.
+No claim of all-depth feasibility.
+
+EXHAUSTIVE OBSTRUCTION FOR THIS RESTRICTED MOVE FAMILY
+For each digit history, current coarse fiber = A0 + sum of selected
+moves; old forbidden fibers are its earlier translates before each
+switch. Persistence for all histories is equivalent to all nonempty
+subset sums of moves avoiding A0-A0. Compressed DFS over sorted
+multisets is exhaustive by commutativity; 50 allowed moves, 5831
+nodes, depths 0..4 counts 1,50,800,3480,1500; no depth 5.
+One optimal sequence: (1,1,0,0) twice; (1,0,2,1) twice.
+Thus this exact one-digit coarse-translation rule cannot prove B01.
+FiniteSeedCertificate.lean +137 lines, R1 bad import (no Lean run),
+R2 source c45dfab85e016dfc9249a9fcd277e075d6c65683.
+https://github.com/randogelist/test/actions/runs/51755110085
+Kernel decide seed cardinality, exact residue counts, mask zero,
+and finite four-move safety; R2 pending. Separate from finite script.
+
+NEW GENUINE FINITE COSSET-BREAKING SPECTRUM MOVE (P)
+Ordinary affine torus moves preserve the subgroup q0(Z/qZ)^d, so
+spectrum changes via shears/translates alone do not eliminate full
+seed cosets. If infinitely many stages retain any full such coset,
+periodization at q0 gives a positive constant, incompatible with
+all persistent holes. Given a fixed schedule, a finite deadline
+witness is found by taking a simultaneous open patch in the folded
+base cell whose finitely many coarse translates lie in prescribed
+holes, and maximizing those deadlines. This is paper pruning.
+Instead, let A6 be a 96-point spectral refinement in Z_6^4, and
+L6 its 96-frequency spectrum, L6'=L6+(1,0,0,0) mod 6.
+L6 and L6' are disjoint (verified exact finite calculation).
+Form d=5 carrier A6 x Z_6, and choose at each extra frequency y:
+   L_y=L6 for y=0,1,2; L_y=L6' for y=3,4,5.
+   Lambda = union_y L_y x {y}.
+Spectrality: same-y differences vanish by the base pair; different-y
+differences vanish by the full last-coordinate DFT sum. Both carrier
+and spectrum have 576 sites. The script confirms that NO chosen
+frequency has its +3 extra-axis partner in Lambda. Hence Lambda
+contains no full coset of 3(Z/6Z)^5. This is a true finite change
+of spectral coset type, unlike modular affine changes. The carrier
+still admits its old periodic spectrum: only the SELECTED spectrum
+has changed, not a proof of persistent holes. Next exploit this
+nonperiodic choice to switch carriers, then find iterated extensions.
+
+OPTIONAL LOW-FREQUENCY PRUNING (paper)
+If a rational torus box of sup-radius r>0 is omitted by folded
+occupancy w, normalized binomial bump
+ P_M=b_M^(-d)*prod_i cos(pi(x_i-c_i))^(2M),
+ b_M=4^(-M)*choose(2M,M), has unit mean and bounded Fourier support.
+Choose integer M such that (2M+1)^d*(1-4r^2)^M<1/2; all-nonzero
+Fourier moments in that box cannot vanish, since integral w P_M
+would be both mass(w) and <=mass(w)/2. Some nonzero frequency v
+must be absent from L-L, and for q>max|v_i| every unit multiple
+of v is also absent by cyclotomic conjugacy. Apply to a finite
+folded-hole certificate, as rejection test not sufficiency.
