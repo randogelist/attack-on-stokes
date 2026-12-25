@@ -4303,3 +4303,62 @@ Updated source blob:
   86f3dabfbfc6e586c65d6cb57028e31964841d96
 This is a static source simplification only; no Lean compilation
 or kernel verification has been performed.
+
+
+## 103. D208 — Downstream Lean prelean: concrete PAP endpoint kernel
+
+Prepared source:
+  Erdos687Jacobs/Spine/PAP687/EndpointKernel.lean
+Source blob:
+  e36a03ef9f45004821b1cb441659644d319683e3
+Static source length: 75 lines.
+Imports the two isolated candidate modules:
+  Spine.PAP687.IntervalFubini
+  Spine.PAP687.FiniteRank
+Not imported by main.lean and not compiled.
+
+Definitions:
+  PAP687.endpointAdmissible
+  PAP687.geometricEndpointWeight
+  PAP687.endpointKernel
+  PAP687.endpointKernelPairing
+
+Candidate exact identities/interfaces:
+  PAP687.endpointKernelPairing_swap
+  PAP687.endpointKernel_has_decomposition
+
+The kernel keeps the interval constraint A≤e*m<A+B,
+the divisor coefficient w(e), and the additive Fourier phase
+phase(m) as separate inputs. Its pairing is exactly rearranged
+into the phase-weighted intervalCoefficient from D206.
+The decomposition theorem exposes the existing generic
+KernelDecomposition receiver without asserting that such a
+decomposition exists for the actual PAP floor-endpoint weight.
+
+Evidence boundary:
+- Prepared source only; no local Lean/Lake/kernel execution.
+- Imports are source-level references only; dependency compilation
+  has not been checked.
+- Not imported by main.lean.
+- No native worker request submitted.
+- The finite support interval used by geometricEndpointWeight
+  is only a bounded illustrative receiver; the exact J_e endpoint
+  adapter remains to be proved for the full PAP range.
+- No analytic estimate or finite-rank approximation is asserted.
+
+Delta:
+  EndpointKernel: +75 candidate Lean lines.
+  Previous modules: +191 candidate Lean lines.
+  Total candidate Lean delta: +266.
+  Verified Lean delta: +0.
+
+## 104. Next prelean task
+
+Define the actual character/Fourier packet kernel with indices
+(d,h,χ,b), and state the exact finite character expansion
+coefficients α_{d,b,h}(χ) in the Lean finite unit-group model.
+Then connect its weighted divisor sum to endpointKernel and
+finally to KernelDecomposition with a quantitative error norm.
+
+The analytic existence of the decomposition remains the active
+primitive WX. No precompile or worker request has been submitted.
