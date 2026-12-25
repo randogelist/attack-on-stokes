@@ -2000,3 +2000,35 @@ Since the preceding 1569-line snapshot, +38 lines:
   +1 explicit contradiction-elimination line in nonsplit branch.
 
 Remaining WX endpoints: 4
+
+
+59. LEGENDRE ORDER BRIDGE CARDINALITY AND CHARACTERISTIC GUARD
+Updated:
+  MO428490_Prelean_OrderByCharacter.lean
+The two local bounds use Fintype.card (ZMod q), while the public local
+statement is written with q. The source now explicitly rewrites using
+ZMod.card. It also makes odd characteristic explicit through
+[NeZero (2 : ZMod q)], which is required by the quadratic-formula
+split bridge and is appropriate for the odd prime factors in the task.
+This is source-level normalization; still uncompiled.
+
+Current tracked Lean source line count (twelve files):
+  Layer0 39
+  Layer1 226
+  Arithmetic 254
+  QuadraticUnit 288
+  Pell bridge 157
+  Fibonacci bridge 64
+  Legendre bridge 42
+  QuadraticFormula bridge 70
+  FrobeniusSplit bridge 134
+  FrobeniusNonsplit bridge 87
+  OrderByCharacter bridge 41
+  NativeImports 209
+  total 1611
+Baseline 526 lines; net +1085 Lean lines.
+Since the preceding 1607-line snapshot, +4 Lean lines in the exact
+Legendre-indexed order wrapper (cardinality normalization and odd
+characteristic guard).
+
+Remaining WX endpoints: 4
