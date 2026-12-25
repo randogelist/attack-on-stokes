@@ -6438,3 +6438,92 @@ PRELEAN ROUND 75: D140 EXACT REINDEXING OF EACH LARGE-PRIME HIT AS A SHORT SIFTE
   Signal !!: exact reduction to coupled short-interval sieve counts.
   Signal !: no precompile request this round.
   Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 76: D141 PAP-687 REDUCED TO A MAXIMAL RESIDUE-CLASS DISCREPANCY
+
+  This removes the short-interval parametrization from D140 and gives
+  a single finite inequality on the initial sifted set S.
+
+  Let N=|S| and for each prime z<p≤x define
+    M_p(b)=#{n∈S:n≡b mod p}.
+  The adversarial label a(p) satisfies
+    M_p(a(p)) <= N/p + D_p,
+  where
+    D_p=max_{b mod p}|M_p(b)-N/p|.
+  Therefore
+    Σ_{z<p≤x}M_p(a(p))
+      <= N H(z,x)+Σ_{z<p≤x}D_p,
+    H(z,x)=Σ_{z<p≤x}1/p.
+  Hence the following is a sufficient and label-uniform PAP criterion:
+    Σ_{z<p≤x}D_p < (1-H(z,x))N.                 (D141)
+
+  Fourier representation:
+    F(α)=Σ_{n∈S}e(αn).
+  Orthogonality gives exactly
+    M_p(b)-N/p
+      =(1/p)Σ_{1≤h<p}e_p(-bh)F(h/p).
+  Cauchy gives
+    D_p <= p^(-1/2)
+             (Σ_{1≤h<p}|F(h/p)|²)^(1/2).
+  Summing over p and applying Cauchy once more:
+    Σ_{z<p≤x}D_p
+      <= H(z,x)^(1/2)
+         (Σ_{z<p≤x}Σ_{1≤h<p}|F(h/p)|²)^(1/2).
+
+  The fractions h/p (1≤h<p) are distinct reduced fractions. Their
+  circular spacing is at least x^(-2), since for distinct h/p,k/q
+    |h/p-k/q| mod 1 >=1/(pq)>=1/x².
+  The additive large sieve therefore gives
+    Σ_{z<p≤x}Σ_{1≤h<p}|F(h/p)|²
+       <= (B+x²)N
+  (up to the harmless endpoint convention in the large-sieve
+  constant). Consequently
+    Σ_p D_p <= sqrt(H(z,x)(B+x²)N).              (D141-LS)
+
+  Thus a sufficient explicit criterion is
+    H(z,x)(B+x²) < (1-H(z,x))² N.               (D141-LS-criterion)
+
+  SCALE AUDIT:
+    For z=x^θ, H(z,x)→log(1/θ). The desired main-term margin
+    1-H is positive for θ>e^(-1).
+    But B≈x log²x(loglog x)^C and a dimension-one sifted set has
+    N on the scale B/log z≈x log x(loglog x)^C.
+    The generic large-sieve term is dominated by x²N, so
+      sqrt(H(B+x²)N)≈x*sqrt(HN),
+    which is larger than N by a factor about
+      sqrt(x/(log x(loglog x)^C)).
+    Hence D141-LS does NOT prove PAP-687 at the frozen scale.
+    It is a rigorous reduction but quantitatively insufficient.
+
+  WHAT THE SIEVE STRUCTURE MUST IMPROVE:
+    D141 used only |1_S(n)|²=1_S(n), discarding that S is sifted
+    by one adversarial residue class modulo every q≤z.
+    The needed improvement is a sifted-set large sieve:
+      Σ_{z<p≤x}Σ_{h mod p,h≠0}
+        |Σ_{n≤B}1_S(n)e(hn/p)|²
+        <= (1-H)^2 N²/H,
+    or any bound implying the same D141 criterion.
+    It must be uniform in the small-prime residue labels defining S.
+    A generic additive large sieve cannot supply this at B≈x log²x.
+
+  RELATION TO D140:
+    D140's shifted short-interval inequality and D141's maximal
+    residue discrepancy are equivalent sufficient formulations
+    of the same occupancy problem after fixing S. D141 makes the
+    exact needed saving explicit and exposes why a black-box
+    large sieve is too weak.
+
+  CLASSIFICATION:
+    D141 Fourier/max-discrepancy reduction: AX exact.
+    D141 generic additive large-sieve inequality: AX standard bound.
+    Sifted-set improvement sufficient at frozen scale: WX, the
+      remaining PAP-687 obligation.
+    No extra WX endpoint is introduced.
+
+  Lean source delta: +0. No Lean source or package imports changed.
+  No worker request submitted.
+  Signal !!: exact reduction of PAP to a sifted-set Fourier energy target,
+    with quantified failure of the generic large sieve.
+  Signal !: no precompile request this round.
+  Remaining WX endpoints: 1.
