@@ -45,7 +45,9 @@ private theorem list_sum_map_add
       (l.map F).sum + (l.map G).sum := by
   induction l with
   | nil => simp
-  | cons p l ih => simp [ih, add_assoc]
+  | cons p l ih =>
+      simp only [List.map_cons, List.sum_cons, ih]
+      abel
 
 theorem orderedWord_leibniz
     (D : ι → A → A)
