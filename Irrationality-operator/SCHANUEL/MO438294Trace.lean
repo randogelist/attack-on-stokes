@@ -67,7 +67,7 @@ theorem power_log_differential (d : ℕ) (n : ℕ) (hn : 0 < n) :
   simp only [smul_smul]
   have hpow : value d ^ n = value d ^ (n - 1) * value d := by
     conv_lhs => rw [show n = n - 1 + 1 by omega, pow_succ]
-  rw [hpow, mul_inv_rev₀]
+  rw [hpow]
   congr 1
   field_simp [hw, pow_ne_zero _ hw] <;> ring
 
