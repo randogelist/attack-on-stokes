@@ -74,9 +74,9 @@ theorem BD_character_delta {K : Type*} [Field K] {M : ℕ}
   rw [BD_character_orthogonal Z (phase M r s) hphase]
   by_cases he : r=s
   · have hz := (BD_phase_zero hM hr hs).mpr he
-    simp [he,hz]
+    rw [if_pos hz,if_pos he]
   · have hz : phase M r s ≠ 0 := fun h => he ((BD_phase_zero hM hr hs).mp h)
-    simp [he,hz]
+    rw [if_neg hz,if_neg he]
 
 /-- Window reconstruction without division: M times the exact
 indicator equals the cyclic double character sum. -/
