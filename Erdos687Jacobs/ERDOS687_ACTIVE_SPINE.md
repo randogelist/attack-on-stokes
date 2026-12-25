@@ -542,3 +542,29 @@ NativeMathlib433 graph. No Batch B request submitted.
 Batch A precompile lifecycle remains unobserved since publication;
 no polling. No cache receipt claimed.
 Lean source delta this round: +0 lines.
+
+
+## 25. D104 aggregate Fourier identity and Batch B preparation
+
+D104 exactly reorders the D98 Fourier product after summing over all
+r-element offset subsets A:
+  Σ_{A⊆J,|A|=r} Π_{q∈Q} Σ_{k∈A} exp(2πi θ_q k)
+  =
+  Σ_{f:Q→J, |im f|≤r}
+    binom(|J|-|im f|, r-|im f|)
+    Π_{q∈Q} exp(2πi θ_q f(q)).
+This is AX finite combinatorics. It may expose cancellation before
+absolute values, but D90's A-dependent optimal weights still need a
+controlled expansion in collision/image statistics. No saving claimed.
+
+Batch B harness precompile-splitweights/ is prepared with root
+FRONTIER_PRIME.SplitWeights.Gram and its exact TheEndOfRH/NativeMathlib433
+closure, excluding unrelated AttackOnPrimes roots. It is not submitted:
+the controller sees NativeMathlib433 as lean-only and cannot select
+the Erdos upstream Mathlib cache. Need a verified native cache foundation
+or original package route before submission.
+
+Batch A SieveCRT request remains previously submitted; lifecycle has
+not been observed and no cache receipt is claimed.
+Lean source delta: +0 lines.
+D95/D100 remains the sole active WX.
