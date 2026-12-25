@@ -7118,3 +7118,131 @@ and reduces the required estimate.
 Active primitive WX is re-expressed as the uniform scalar
 aggregate one-prime discrepancy bound above. This is a
 reformulation of the same PAP-687 obligation, not a closure.
+
+
+
+## 238. D316 — One-translation reduction to rough integers
+
+Let Q=P(z)=∏_{q≤z}q. By CRT choose R such that
+  R≡a(q) (mod q) for every prime q≤z.
+Let I=[1−R,B−R]∩Z and put t=n−R.
+
+Then the original small-prime admissibility condition is
+  n∈S_{x,a}  iff  t∈I and gcd(t,Q)=1.
+
+For every p>z, put c_p≡a(p)−R (mod p). Then
+  n≡a(p) (mod p) iff t≡c_p (mod p).
+
+Hence PAP-687 is exactly
+  Σ_{z<p≤x} #{t∈I : gcd(t,Q)=1, t≡c_p (mod p)}
+    < #{t∈I : gcd(t,Q)=1}.
+
+This is uniform in all original labels. For fixed R, the c_p
+range independently over all residue classes modulo p as a(p)
+varies. No randomization or independence assumption is used.
+
+The problem is therefore an aggregate large-prime occupancy
+inequality for the z-rough integers in one translated interval.
+
+
+## 239. D317 — Rough-number high-moment formulation
+
+Fix I=[A+1,A+B]∩Z and Q=P(z). Define
+  S_I={t∈I : gcd(t,Q)=1}, N=|S_I|,
+  M_p(c)=#{t∈S_I : t≡c (mod p)}.
+
+For p>z define
+  D_p=max_{c mod p}|M_p(c)−N/p|,
+  μ_{2k}(p)=Σ_{c mod p}|M_p(c)−N/p|^{2k}.
+
+The exact D145 inequalities remain valid with this translated
+rough-number S_I. In particular it is sufficient to prove
+  Σ_{P<p≤2P} μ_{2k}(p)
+    ≤ C^k k^k N^k P^{2−k}/log P
+uniformly in:
+  A∈Z, B in the frozen range, z<p≤x,
+  and all dyadic P∈[z,x],
+for 2≤k≤c log P.
+
+The translation A is now the only remnant of all small-prime
+adversarial labels. This is a useful uniformity compression.
+
+This is not a new estimate: it is the existing HM obligation
+rewritten on the exact rough-number model.
+
+
+## 240. D318 — Exact rough-tuple Euler-factor identity
+
+For m=2k and a tuple t_1,…,t_m∈I, define its small-prime
+admissibility indicator
+  W_Q(t_1,…,t_m)=∏_{i=1}^m 1_{gcd(t_i,Q)=1}.
+
+For each q≤z, the local factor is
+  ∏_{i=1}^m (1−1_{q|t_i}).
+
+Expanding the product over q gives the exact finite identity
+  W_Q(t_1,…,t_m)
+    = Σ_{d_1|Q,…,d_m|Q}
+        μ(d_1)…μ(d_m)
+        1_{d_i|t_i for every i}.
+
+Thus every centered moment in D317 can be expressed as a
+finite signed sum of simultaneous divisibility counts for
+translated interval tuples, together with the p-congruence
+partition kernel D146.
+
+For a fixed divisor vector (d_1,…,d_m), the coordinate
+constraints d_i|t_i are separate, while the p-partition
+constraints t_i≡t_j (mod p) couple coordinates. Since p>z,
+p is coprime to every d_i. The joint congruence system is
+therefore governed by explicit CRT moduli.
+
+This gives a concrete finite arithmetic representation for HM.
+It does not by itself bound the signed divisor sum: taking
+absolute values over d_i can cost the full 2^{mπ(z)} expansion
+and destroys the required moment scale.
+
+The next useful operation is to group the divisor vector by
+the common residue partition at p before estimating its
+CRT contribution. The centering in D146 must remain intact.
+
+
+## 241. CORRECTION — D313 is an identity, not an independent closure route
+
+D313 rewrites PAP-687 as its exact scalar discrepancy inequality.
+This is correct but does not, by itself, reduce the analytic
+difficulty: the scalar aggregate discrepancy is simply the
+original PAP excess after subtracting its expected main term.
+
+The genuinely stronger sufficient route remains D141/D145:
+  Σ_p D_p < (1−H)N,
+with D145 reducing this to the high-moment estimate HM.
+
+D316-D318 improve the arithmetic representation of that
+high-moment problem by converting all small-prime labels into
+one translation and exposing the rough-number Euler factors.
+
+No proof of HM or PAP-687 is inferred.
+
+
+## 242. Updated critical chain
+
+  CRT translation R
+    ↓
+  translated z-rough interval S_I
+    ↓
+  D317 uniform high moments
+    ↓
+  D145 dyadic maximal-discrepancy bound
+    ↓
+  D141 strict occupancy margin
+    ↓
+  PAP-687
+    ↓
+  D12 and existing conditional Maier–Pomerance receiver.
+
+The active WX remains the uniform high-moment estimate HM for
+translated rough integers, equivalently the frozen PAP-687
+inequality. D318 supplies an exact divisor/CRT expansion,
+not a quantitative closure.
+
