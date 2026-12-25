@@ -13,6 +13,8 @@ import Spine.PAP687.SparseAdjointGram
 import Spine.PAP687.RamanujanLocalGram
 import Spine.PAP687.RestrictedRamanujanGram
 import Spine.PAP687.RestrictedGramQuadratic
+import Spine.PAP687.RoughGramOperator
+import Spine.PAP687.SparseSelectorThreshold
 import Spine.PAP687.GramBudget
 import Spine.PAP687.FinalMargin
 import Spine.PAP687.DepthMarginBridge
