@@ -70,6 +70,17 @@ theorem tracePolynomial_factor (c : K) :
   rw [← C_mul, mul_inv_cancel₀ ht]
   ring
 
+/-- Every root of the quadratic trace polynomial is t or t⁻¹. -/
+theorem tracePolynomial_root_eq_or_inv (c : K) {x : AlgebraicClosure K}
+    (hx : (tracePolynomial (K := K) c).IsRoot x) :
+    x = traceUnit c ∨ x = (traceUnit c)⁻¹ := by
+  rw [tracePolynomial_factor (K := K) c] at hx
+  have hprod : (x - traceUnit c) * (x - (traceUnit c)⁻¹) = 0 := by
+    simpa [Polynomial.IsRoot] using hx
+  rcases mul_eq_zero.mp hprod with h | h
+  · exact Or.inl (sub_eq_zero.mp h)
+  · exact Or.inr (sub_eq_zero.mp h)
+
 theorem traceUnit_ne_inv (c : K)
     (hD : c^2 ≠ 4) :
     traceUnit c ≠ (traceUnit c)⁻¹ := by
