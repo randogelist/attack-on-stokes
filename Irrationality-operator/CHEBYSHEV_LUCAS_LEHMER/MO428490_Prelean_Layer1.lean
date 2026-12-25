@@ -91,4 +91,44 @@ theorem iteration_trace (a s0 c : ℤ) (i : ℕ)
         _ = OMA.S_mo_428490.V (a.natAbs ^ (i+2)) c := by
               rw [pow_succ]
 
+
+/-- Polynomial trace-difference factorization in native C/S coordinates. -/
+theorem C_trace_difference (m : ℤ) (n : ℕ) :
+    Polynomial.Chebyshev.C ℤ (m + (n : ℤ)) -
+      Polynomial.Chebyshev.C ℤ (m - (n : ℤ)) =
+    ((Polynomial.X : Polynomial ℤ) ^ 2 - 4) *
+      Polynomial.Chebyshev.S ℤ (m - 1) *
+      Polynomial.Chebyshev.S ℤ ((n : ℤ) - 1) := by
+  induction n using Nat.twoStepInduction with
+  | zero =>
+      simp [Polynomial.Chebyshev.S_neg_one]
+  | one =>
+      have h₁ := Polynomial.Chebyshev.C_eq_S_sub_X_mul_S ℤ (m + 1)
+      have h₂ := Polynomial.Chebyshev.C_eq_S_sub_X_mul_S ℤ (m - 1)
+      rw [h₁, h₂, Polynomial.Chebyshev.S_add_one,
+        Polynomial.Chebyshev.S_eq]
+      simp only [Polynomial.Chebyshev.S_zero, mul_one]
+      ring
+  | more n ih₁ ih₂ =>
+      have hC₁ := Polynomial.Chebyshev.C_add_two ℤ (m + (n : ℤ))
+      have hC₂ := Polynomial.Chebyshev.C_add_two ℤ (m - (n : ℤ) - 2)
+      have hS := Polynomial.Chebyshev.S_add_two ℤ ((n : ℤ) - 1)
+      have hS₁ : ((n : ℤ) - 1) + 2 = (n : ℤ) + 1 := by ring
+      have hS₂ : ((n : ℤ) - 1) + 1 = (n : ℤ) := by ring
+      rw [hS₁, hS₂] at hS
+      linear_combination (norm := ring_nf)
+        (Polynomial.X : Polynomial ℤ) * ih₁ - ih₂ - hC₁ + hC₂ -
+          ((Polynomial.X : Polynomial ℤ)^2 - 4) *
+            Polynomial.Chebyshev.S ℤ (m - 1) * hS
+
+/-- Evaluation gives the exact Lucas-factor identity with Uₙ=Sₙ₋₁. -/
+theorem V_trace_difference (m n : ℕ) (c : ℤ) :
+    OMA.S_mo_428490.V (m+n) c - OMA.S_mo_428490.V (m-n) c =
+      (c^2-4) * lucasU m c * lucasU n c := by
+  have h := congrArg (fun P : Polynomial ℤ => P.eval c)
+    (C_trace_difference (m : ℤ) n)
+  have hmn : (m : ℤ) - (n : ℤ) = ((m-n : ℕ) : ℤ) := by omega
+  simpa [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_X, V_eq_C_eval, lucasU_eq_S_eval, hmn] using h
+
 end OMA.MO428490_Prelean
