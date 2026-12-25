@@ -66,7 +66,7 @@
       "url": "https://github.com/leanprover-community/aesop",
       "type": "git",
       "subDir": null,
-      "scope": "aesop",
+      "scope": "leanprover-community",
       "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
       "name": "aesop",
       "manifestFile": "lake-manifest.json",
