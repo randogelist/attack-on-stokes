@@ -1053,3 +1053,84 @@ Signal:
 Lean source delta: +0 lines.
 Lake/config source delta: Batch B harness was prepared in earlier rounds;
 this round adds only the immutable request and register entries.
+
+
+## 40. D105 — local multiplicity is exactly the offset residue cardinality
+
+For fixed p and offset set A⊆J_p, the translated forbidden set is
+  R_q(A)={a_q-kp mod q : k∈A}.
+Since p is invertible modulo every q≤u, the affine map
+  k ↦ a_q-kp (mod q)
+is a bijection from the residue set A mod q onto R_q(A). Hence the exact identity
+  nu_q(A)=|R_q(A)|=|A mod q|.
+In particular:
+- nu_q(A) is independent of the arbitrary prior label a_q;
+- nu_q(A) is independent of p, apart from the invertibility condition;
+- nu_q(A)=r whenever q>diam(A), hence for all q>|J_p|;
+- the D94 local profile is determined solely by the collision pattern of A modulo the small primes.
+
+This removes the adversarial labels from the Gram optimization itself. They remain only as translations of the CRT product set in the interval-discrepancy term.
+
+Classification: AX, exact affine-bijection identity.
+
+## 41. D106 — weighted collision-defect budget
+
+Let r=|A| and nu_q=|A mod q|. Define the collision defect
+  c_q(A)=r-nu_q(A).
+Let A's residue classes modulo q have sizes n_1,...,n_nu. Then
+  c_q(A)=sum_j(n_j-1)
+         <= sum_j binom(n_j,2)
+         = #{unordered pairs {k,k'}⊆A : k≠k', k≡k' mod q}.
+Therefore, for any L≥diam(A),
+  sum_{q≤L prime} c_q(A) log q
+    <= sum_{k<k' in A} sum_{q|k-k', q prime} log q
+    <= sum_{k<k' in A} log|k-k'|
+    <= binom(r,2) log L.
+The inequality is exact and uniform in the offset set. It uses only that
+the product of distinct prime divisors of a nonzero difference divides
+that difference.
+
+Consequences:
+- For q>L, c_q(A)=0.
+- The total logarithmic weight of all primes where nu_q(A) differs from r is at most binom(r,2)log L.
+- Any D95/D100 estimate may split into a universal r-dimensional large-prime profile and a sparse, collision-controlled small-prime correction.
+- The correction is supported only on prime divisors of pairwise differences in A.
+
+This is the first quantitative control of the A-dependent local-density profile. It does not yet bound the CRT interval discrepancy or the weighted Selberg row error, but it supplies a deterministic structural budget for them.
+
+Classification: AX, exact collision accounting.
+
+## 42. D107 — canonical factorization of the D90 local normalizer
+
+For the full Boolean divisor support (before imposing a level cutoff), the D94 normalizer factorizes:
+  G_A(full)=product_{q≤u} (1 + nu_q(A)/(q-nu_q(A)))
+           =product_{q≤u} q/(q-nu_q(A)),
+provided nu_q(A)<q for all q. If nu_q(A)=q, the corresponding offset fiber is empty and is split off.
+
+Using D105–D106, write nu_q(A)=r-c_q(A). Then
+  log G_A(full)
+   = sum_{q≤u} log(q/(q-r+c_q)).
+For q>diam(A), c_q=0, so this tail is the universal factor
+  product_{diam(A)<q≤u} q/(q-r).
+The exceptional small-prime correction is supported on q dividing some nonzero difference k-k' and has weighted collision budget
+  sum_q c_q(A)log q <= binom(r,2)log L.
+This isolates exactly where A-dependence enters the main-term optimizer.
+
+Caution: the full Boolean product is a diagnostic identity. The actual Selberg support is truncated by d≤D, so its normalizer is a partial sum and does not factor completely. Do not substitute the full-product formula for the truncated G_A without a tail estimate.
+
+Classification: AX identity for full support; truncated normalizer comparison remains to be quantified.
+
+## 43. Precompile consequence
+
+The generic D94 Lean theorem need not take arbitrary residue labels or p as parameters. It can take only:
+  (i) a finite prime index type Q;
+  (ii) local cardinalities nu_q with 1≤nu_q<q;
+  (iii) a finite downward-closed squarefree support D.
+D105 proves that the D90 instance supplies nu_q=|A mod q|. D106 supplies the deterministic collision budget used in later analytic estimates.
+
+This makes the eventual Lean interface smaller and separates the concerns:
+- generic finite Gram/weight theorem: purely algebraic, no p or labels;
+- D105/D106: finite modular combinatorics;
+- D95/D100: analytic discrepancy and prime averaging.
+
+No Lean source lines added. No precompile request or worker lifecycle action in this section.
