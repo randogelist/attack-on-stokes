@@ -1,36 +1,28 @@
 # Erdős 687 square-sieve precompile harness
 
-Purpose: compile the existing project-native module
-`AttackOnCollatz.SieveCRT` and its transitive Lean imports on the
-authorized native Leaner-01 worker, without importing the full AttackOnCollatz
-package into the Erdős target.
+Purpose: compile the exact project-native source closure rooted at
+`AttackOnCollatz.SieveCRT` on the authorized native Leaner-01 worker.
 
-This is a cache-producer workspace only. It does not change
-`Erdos687Jacobs/lakefile.lean`, package imports, or the theorem target.
+The six source files under `AttackOnCollatz/` are copied byte-for-byte
+from the project donor:
+- Definitions
+- Inputs
+- FiniteReindex
+- FiniteSquareSieve
+- SieveEnergy
+- SieveCRT
 
-## Minimal source closure
+The explicit root module `Erdos687SquareSieveCache.lean` imports
+`AttackOnCollatz.SieveCRT`. The library root now matches the Lake library
+name. This corrects the previous `unknown module Erdos687SquareSieveCache`
+cache-probe failure.
 
-`SieveCRT` imports `SieveEnergy`, which imports `FiniteSquareSieve`; that
-imports `FiniteReindex`, then `Inputs`, then `Definitions`, then Mathlib.
-Lake's explicit root selection builds this chain and its actual import
-closure only.
+The harness uses Lean 4.33.0 and the exact upstream Mathlib revision
+db584cd6d46c92f209a44c0f1c829460d327499d. The source modules retain their
+original module names and declarations. A successful native build is
+required before claiming reusable compiled imports.
 
-## Dependency identity
-
-This harness now uses the exact upstream Mathlib Git revision and transitive
-manifest from Erdos687Jacobs: db584cd6d46c92f209a44c0f1c829460d327499d.
-This deliberately aligns the precompile cache key with the target package.
-The donor source was originally developed against NativeMathlib433, so this
-build will also test whether its imports are source-compatible with the
-upstream pinned Mathlib tree. A successful build is still required before
-claiming reusable imports.
-
-## Execution
-
-No local Lean/Lake/kernel execution is permitted. The consumer's pinned
-CI_WORKFLOW authorizes immutable five-field requests through the private
-randogelist/test scheduler to the assigned native E worker. This is a
-native work-check/precompile only, not the unimplemented production API,
-final certification, or proof admission. The user has assigned Leaner-01.
-
-Expected eventual build target: `+Erdos687SquareSieveCache:leanArts`.
+This is a cache-producer workspace only. It does not change the
+Erdos687Jacobs package graph or the mathematical theorem target.
+No local Lean/Lake/kernel execution was performed. A fresh immutable
+request is required for this source revision.
