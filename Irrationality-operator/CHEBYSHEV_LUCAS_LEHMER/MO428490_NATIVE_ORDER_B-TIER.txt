@@ -585,3 +585,49 @@ Latest source delta: +0 for this retry.
 Cumulative delta from 526-line baseline: +1417.
 
 Remaining WX endpoints: 4
+
+
+
+12. LEANER-05 DIAGNOSTIC AND ROOT-TARGET CORRECTION — REQUEST #34
+
+Request #33 reached Leaner-05 and successfully checked out the exact
+private source commit. The previous #32 source-checkout failure did not
+recur. The native controller then failed at its cache-probe phase with:
+  error: unknown module `MO428490Prelean`
+  compiler_exit_code: 1
+The native build step was therefore not reached. This is a Lake target
+root/module configuration issue, not a theorem proof diagnostic.
+
+Correction:
+  Added Irrationality-operator/MO428490Prelean.lean as an explicit
+  root aggregator importing all fourteen prelean/native modules,
+  including MO428490_AdmittedClosure and NativeImports.MO428490.
+  Updated the MO428490Prelean Lake library from roots=[] to:
+    roots=["MO428490Prelean"]
+  while preserving its existing globs and the defaultTargets.
+
+Source commits:
+  aggregator: 644bb618237657955ec5df1d5e7467537386ae02
+  Lake root correction: ae8f622674fe8b492544514fb7ed94197b93a8d1
+
+Fresh immutable request #34:
+  requests/mo428490-admitted-prelean-e05-20261225-34.json
+  source commit ae8f622674fe8b492544514fb7ed94197b93a8d1
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 73d568ed59d4438287580ec3b9bb4a84e1989f1c
+  request read-back SHA 61d0e6c1ee1d1995382db45cbda884decafc084f
+
+Request #34 publication and exact read-back confirmed. No workflow run
+was visible at the first read; scheduling/pickup remains UNKNOWN.
+Do not infer the Lake root correction has compiled until a matching
+request-bound native result is observed.
+
+Current tracked MO-428490 Lean source: fifteen files, 1958 lines.
+Previous total 1943; this batch +15 Lean lines in root aggregator.
+Baseline 526; cumulative delta +1432 Lean lines.
+Proof-source delta 0; one aggregator file added.
+Four WX admissions remain explicit; no mathematical closure promoted.
+
+Remaining WX endpoints: 4
