@@ -888,3 +888,16 @@ Source 33b9ca0a37e94a34e3b32db753efe7522e5d66b2;
 R31 request 06506aab6d3d0be6c5e5c61f61ad307be19de2d1,
 run 51712788921/job 159860738143. Three modules remain:
 Boundary, UpperShell, UpperCost. WX-A2 and WX-B3 open.
+
+R32 — Native t=2 boundary; exact dyadic hit repair
+R31 run 51712788921/job 159860738143: BoundaryPrelean PASS (155 lines),
+standard axioms only including BD_at_two. Thus dimH(E_2)=delta is
+formally verified. UpperShell errors: Nat 0<q vs 1<=q and exact finite
+product membership constructor hidden beneath simp.
+Replaced with explicit Nat.succ_le_of_lt, Finset.mem_filter,
+Finset.mem_product, Finset.mem_Ico and Finset.mem_range.
+Delta: +2 net Lean source lines; +155 newly compiled lines.
+Source f73a7aaec6bef55f40767539375807118e29c131;
+R32 request 06e3ac56f209c64b74e4b8ea294d1f04180e4d03,
+run 51712953429/job 159861265154. Only UpperShell and UpperCost
+remain for exact conditional capstone; WX-A2 and WX-B3 remain open.
