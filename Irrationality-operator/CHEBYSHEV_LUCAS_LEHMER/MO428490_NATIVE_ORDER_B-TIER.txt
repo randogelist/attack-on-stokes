@@ -900,3 +900,50 @@ Baseline 526; cumulative delta +1503 Lean lines.
 No WX promotion.
 
 Remaining WX endpoints: 4
+
+
+
+18. VERIFIED PRELEAN PREFIX TARGET — SUBMISSION #40
+
+CI #2931 / run 51722536515, request #39:
+  confirmed Arithmetic module BUILT successfully;
+  Fibonacci failed at the natural-number recurrence induction;
+  PrimePowerAllocation failed at escalation theorem argument order;
+  Layer1 failed at Chebyshev index normalization.
+The previously recorded #2926 / run 51721420296 successfully built
+the isolated public-statement + four-admission + native-import target.
+
+To preserve this successful compilation frontier without conflating
+it with failing candidate modules, added:
+  Irrationality-operator/MO428490PreleanPrefix.lean
+  Lake target +MO428490PreleanPrefix:leanArts
+
+Prefix imports only:
+  OMAStatements.S_mo_428490
+  NativeImports.MO428490
+  CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure
+  CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Arithmetic
+
+It explicitly excludes the currently failing Fibonacci, Pell,
+Legendre, QuadraticFormula, QuadraticUnit, Layer1, and allocation
+candidate modules. This is a compilation-prefix target, not a proof
+of the admitted WX branches.
+
+Immutable request #40:
+  requests/mo428490-verified-prefix-e05-20261225-40.json
+  source commit 969717ad03fec4b32e054aa48b16e44ef6551f46
+  package Irrationality-operator
+  target +MO428490PreleanPrefix:leanArts
+  worker leaner-e-05
+  publication commit 7314f1fab11ceef45ee025c7ce7ff00d820484f1
+  request read-back SHA f789f7be0398cdb08a6cdc94d27f951fbe99c46
+
+Publication and exact five-field read-back confirmed. Workflow pickup
+not yet visible at first read.
+
+Tracked source now nineteen Lean files, 2053 lines.
+Previous 18-file total 2029; delta +24 Lean lines.
+Baseline 526; cumulative delta +1527 Lean lines.
+No WX promotion. Four explicit admissions remain.
+
+Remaining WX endpoints: 4
