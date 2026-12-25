@@ -3654,3 +3654,47 @@ PRELEAN ROUND 32: D99 PREFIX-DISCREPANCY SECOND MOMENT AND D100 RR INTERFACE
     No ! or !! signal.
     D82/D90 remain the one active arithmetic WX.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 33: EXACT FRONTIERPRIME SPLITWEIGHTS TEST FIXTURE FOR D94
+
+  D101 — EXACT NATIVE SPECIALIZATION
+    The existing FrontierPrime.SW.SplitWeights donor is an exact
+    specialization of the variable-density D94 kernel at
+      g_q=1/(q-1), q>3, q not dividing m.
+    Its local functions satisfy
+      splitG(s)=product_{q in s}g_q,
+      splitBeta(s)^(-1)=product_{q in s}(q-2),
+      (q-2)g_q^2 = g_q(1-g_q)=h_q.
+    Thus split_gram_union is precisely
+      K(d,e)=sum_{r|d,r|e}h(r)g(d/r)g(e/r)
+    on its finite downward-closed support.
+    splitDiagonal and split_plan_form provide the associated Gram and
+    normalized plan.
+    This is an exact native donor specialization, not just analogy.
+
+  GENERIC D94 CONSEQUENCE
+    Parameterize the local Gram theorem by a finite prime index set and
+    arbitrary local densities 0<g_q<1. Then:
+      - D94 is the generic theorem;
+      - FrontierPrime.SW.SplitWeights is a specialization at 1/(q-1);
+      - Erdős 687 uses g_q=nu_q(A)/q.
+    Degenerate nu_q(A)=q is handled by the empty-fiber branch.
+
+  PRECOMPILE PRIORITIES
+    Batch A: isolated Erdos687SquareSieveCache target
+      AttackOnCollatz.SieveCRT -> SieveEnergy -> FiniteSquareSieve
+      -> FiniteReindex -> Inputs -> Definitions -> Mathlib.
+    Batch B: existing FRONTIER_PRIME package on its own Leaner cache,
+      target its existing package build; modules:
+      SplitWeights.Inversion, SplitWeights.Gram and exact import closure.
+      Do not import its full graph into Erdos687Jacobs.
+    Batch C: RR/M40 deferred pending D100 receiver.
+
+  EXECUTION:
+    No Lean source lines added in this round: +0 Lean lines.
+    Source inspection and B-Tier update only.
+    No precompile worker build or cache receipt.
+    No ! precompile signal and no !! serious-attempt signal.
+    D82/D90 remains the sole active arithmetic WX.
+    Remaining WX endpoints: 1.
