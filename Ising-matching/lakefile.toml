@@ -23,7 +23,7 @@ roots = ["Spine.PCDBondOrderedAttachment"]
 # Opt-in PCD31 physical attachment and conditional formal admission.
 [[lean_lib]]
 name = "PCDPhysicalSpine"
-roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission", "Spine.PCDPhysical.AtomBoundary", "Spine.PCDPhysical.RadiusBudget", "Spine.PCDPhysical.NSET3Bridge", "Spine.NSET3PrefixCore", "Spine.PC31CriticalInvariant", "Spine.PCDPhysical.BooleanInvariant", "Spine.PCDPhysical.AnalyticConvergence", "Spine.PCDPhysical.BooleanConvergence", "Spine.PCDPhysical.AlgebraicityResidual"]
+roots = ["Spine.PCDPhysical.SetLaw", "Spine.PCDPhysical.RestrictionLaw", "Spine.PCDPhysical.LatticeTransport", "Spine.PCDPhysical.BoundaryMass", "Spine.PCDPhysical.InfiniteEvent", "Spine.PCDPhysical.CriticalIdentity", "Spine.PCDPhysical.ConditionalAdmission", "Spine.PCDPhysical.AtomBoundary", "Spine.PCDPhysical.RadiusBudget", "Spine.PCDPhysical.NSET3Bridge", "Spine.NSET3PrefixCore", "Spine.PC31CriticalInvariant", "Spine.PCDPhysical.BooleanInvariant", "Spine.PCDPhysical.AnalyticConvergence", "Spine.PCDPhysical.BooleanConvergence", "Spine.PCDPhysical.AlgebraicityResidual", "Spine.PCDPhysical.PrimeLevelObstruction"]
 
 [[lean_lib]]
 name = "PC31SuperScalar"
@@ -52,4 +52,4 @@ globs = ["BTierLeanTreeMirror.MMSM.+", "BTierLeanTreeMirror.NativeImports.+"]
 # Optional general d,q convergence receiver; no concrete FK axioms are added.
 [[lean_lib]]
 name = "PCDQOrderedConvergence"
-roots = ["Spine.PCDQOrderedConvergence", "Spine.PCDQResearchStatement", "Spine.PCDQBooleanResearchStatement"]
+roots = ["Spine.PCDQOrderedConvergence", "Spine.PCDQResearchStatement", "Spine.PCDQBooleanResearchStatement", "Spine.PCDQAlgebraicityResidual"]
