@@ -164,6 +164,16 @@ retain compatible compiled artifacts on the native E cache.
 /-! ## Prime-field roots of unity -/
 #check ZMod.rootsOfUnity_eq_top
 
+/-! ## Quadratic discriminant and separability interfaces -/
+#check FiniteField.unit_isSquare_iff
+#check FiniteField.isSquare_iff
+#check Polynomial.separable_iff_derivative_ne_zero
+#check Polynomial.Irreducible.separable
+#check Polynomial.mem_roots
+#check Polynomial.mem_roots'
+#check Polynomial.card_roots_le_one_of_irreducible
+#check Polynomial.roots_eq_zero_of_irreducible_of_natDegree_ne_one
+
 /-! ## Quadratic-character and simple-extension degree interfaces -/
 #check legendreSym.eq_pow
 #check legendreSym.eq_one_or_neg_one
