@@ -8016,3 +8016,122 @@ collision-free baseline that is impossible when N>p.
 This is a route specification, not a closed estimate. The
 uniform rough residue-class factorial-moment bound remains
 the quantitative content of HM and the single PAP-687 WX.
+
+
+
+## 267. D340 — Exact Stirling transform to rough factorial moments
+
+Fix p>z, the translated rough set S_I⊂I, N=|S_I|,
+and λ=N/p. For each residue b mod p write
+  M_b=#{t∈S_I:t≡b (mod p)}
+and define factorial occupancy moments
+  T_j(p)=Σ_{b mod p}(M_b)_j,
+where (M)_j=M(M−1)…(M−j+1), with T_0(p)=p.
+
+The identity
+  M^r=Σ_{j=0}^r {r race j}(M)_j
+gives the exact centered moment formula
+  μ_m(p)=Σ_{j=0}^m A_{m,j}(λ) T_j(p),
+where
+  A_{m,j}(λ)
+    =Σ_{r=j}^m binom(m,r)(−λ)^{m−r}{r race j}.
+In particular,
+  A_{m,0}(λ)=(−λ)^m,
+  A_{m,1}(λ)=(1−λ)^m−(−λ)^m,
+  T_1(p)=N.
+
+For j≥2, T_j(p) counts ordered j-tuples of pairwise distinct
+rough integers in I that all lie in one residue class modulo p.
+This is the exact nonnegative factorial-moment representation
+requested by D339. It avoids the impossible collision-free
+N-residue baseline.
+
+The coefficients A_{m,j} alternate in general. Therefore an
+upper bound on each T_j separately cannot be substituted without
+checking the signed coefficient sum; the full centered expression
+must be retained.
+
+
+## 268. D341 — Elementary interval bound for factorial moments
+
+Let I be an interval of B consecutive integers. For each
+t_1∈S_I, there are at most
+  L_p=floor((B−1)/p)
+other integers in I congruent to t_1 modulo p.
+Therefore, for every j≥1,
+  T_j(p)≤N (L_p)_{j−1}≤N L_p^{j−1}.
+
+This bound is exact as a uniform combinatorial majorant and
+uses no sieve assumption beyond S_I⊂I.
+
+At the frozen scale B≈x log²x(loglog x)^A and p≈x,
+  L_p≈log²x(loglog x)^A,
+whereas the mean occupancy is
+  λ=N/p≈log x(loglog x)^A
+under the dimension-one lower-sieve scale N≈B/log z.
+
+Thus the elementary factorial-moment bound loses a factor
+roughly log x per additional coordinate compared with a
+Poisson-scale estimate T_j≈p λ^j. It is not sufficient for
+the D145 high-moment target when j grows with log p/loglog p.
+
+This identifies the precise strengthening needed:
+  T_j(p) must be bounded at approximately the Poisson scale
+  p(Cλ)^j times the appropriate j-dependent factorial/moment
+  factor, uniformly in the translated rough interval and
+  adversarial CRT shift, with enough control of the signed
+  Stirling combination A_{m,j}.
+
+No such bound follows from interval length alone.
+
+
+## 269. D342 — Exact short-interval representation of T_j
+
+Fix a residue class c mod p and write its elements in I as
+  t=t_0+p h, h∈J,
+where J is a consecutive interval of length at most L_p+1.
+Since p>z, p is invertible modulo every q≤z. The roughness
+condition becomes
+  h≠b_q(t_0,p) (mod q),
+  b_q(t_0,p)≡−t_0 p^{-1} (mod q)
+for each q≤z (with the sign determined by the chosen
+representative t=t_0+ph).
+
+Thus the occupancy in one p-class is exactly a shifted
+dimension-one sifted count on a short interval J. Its j-th
+factorial moment counts ordered distinct j-tuples
+  (h_1,…,h_j)∈J^j
+such that every coordinate avoids the same forbidden residue
+b_q(t_0,p) modulo every q≤z.
+
+This is the precise local object whose averaged factorial
+moments would prove HM. It is not an ordinary long-interval
+sieve problem: |J|≈B/p is only polylogarithmic for p≈x,
+while z=x^{2/5}. Uniform pointwise upper bounds of Poisson
+size cannot be assumed for arbitrary shifts.
+
+The original PAP coupling remains essential when summing over
+the base points t_0, the prime classes p, and their shifts.
+D342 is an exact reindexing, not a bound.
+
+
+## 270. D343 — Updated single quantitative obstruction
+
+D340-D342 reduce the HM input to a uniform factorial-moment
+estimate for the short shifted sifted intervals arising inside
+large-prime residue classes, averaged with the original rough
+base-point distribution.
+
+A sufficient form is a bound for the complete signed Stirling
+combination
+  Σ_{j=0}^{2k} A_{2k,j}(N/p) T_j(p)
+at the D145 scale, summed over p in each dyadic block.
+
+The elementary estimate D341 is too weak by a logarithmic
+factor per factorial order. D125's uniform-subset collision
+product does not directly apply because these short-interval
+survivors are selected by a common adversarial residue system.
+
+The exact missing analytic estimate is now sharply specified.
+The active primitive WX remains one: establish the required
+uniform averaged factorial-moment bound, equivalently HM/PAP-687.
