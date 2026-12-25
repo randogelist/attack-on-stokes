@@ -2703,3 +2703,18 @@ local arithmetic weights must not be substituted for qI−J.
 Active primitive WX remains one: bound the rough-number CRT Gram
 remainder in operator norm strongly enough for the D177 threshold.
 Lean source delta: +0. No precompile or worker request.
+
+
+## CORRECTION D185 — Normalization of the full-box Gram main term
+
+D184 defines K_d as the normalized full-residue average
+  K_d(b,b')=(1/d)Σ_{n mod d}c_d(n−b)c_d(n−b').
+For a set S_R of N integers with uniform residue distribution
+modulo d, the predicted sum is therefore
+  K_d^S(b,b')≈N K_d(b,b'),
+not (N/d)K_d(b,b'). The latter would be correct only if K_d
+denoted the unnormalized complete residue sum. All subsequent
+operator comparisons must use the normalized convention
+  K_d^S = N K_d + E_d^S.
+This corrects the normalization in D185; the tensor eigenvalues
+in D184 are unchanged.
