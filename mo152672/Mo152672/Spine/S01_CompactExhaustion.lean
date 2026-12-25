@@ -27,15 +27,16 @@ structure CompactExhaustion (Ω : Set (E d)) where
 /-- A compact exhaustion also covers Ω, by testing singleton compact sets. -/
 theorem CompactExhaustion.covers
     {Ω : Set (E d)} (K : CompactExhaustion Ω) :
-    (⋃ n, K.carrier n) = Ω := by
+    (⋃ n : ℕ, K.carrier n) = Ω := by
   apply Set.ext
   intro x
   constructor
-  · rintro ⟨n, hx⟩
-    exact K.inside n hx
+  · intro hx
+    rcases Set.mem_iUnion.mp hx with ⟨n, hn⟩
+    exact K.inside n hn
   · intro hx
     have hV : IsCompact ({x} : Set (E d)) := isCompact_singleton
     obtain ⟨n, hn⟩ := K.cofinal {x} hV (by simpa using hx)
-    exact Set.mem_iUnion.2 ⟨n, hn (by simp)⟩
+    exact Set.mem_iUnion.mpr ⟨n, hn (by simp)⟩
 
 end OMA.S_mo_152672.Spine
