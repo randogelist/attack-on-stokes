@@ -939,3 +939,73 @@ FRONTIER_PRIME package build target is sufficiently scoped. Do not
 submit a whole-package build under the guise of a module-only precompile.
 
 No Lean source or Lake changes made in this section.
+
+
+## 37. D104 — aggregate offset-subset Fourier identity
+
+The D98 local Fourier factor for a fixed offset set A is
+  L_q(A;h,p)=sum_{k in A} exp(-2*pi*i*h*c_q*p*k/q).
+For a fixed finite set Q of prime factors of the CRT modulus and a fixed
+offset window J, consider the aggregate over every r-element offset set:
+  T_r = sum_{A⊆J, |A|=r} product_{q∈Q} L_q(A;h_q,p).
+
+Expanding the product first gives the exact identity
+  T_r =
+    sum_{f:Q→J, |im(f)|≤r}
+      binom(|J|-|im(f)|, r-|im(f)|)
+      product_{q∈Q} exp(-2*pi*i*h_q*c_q*p*f(q)/q).
+
+Proof: choose one offset f(q)∈A from each local factor. For a fixed
+function f, the number of r-subsets A containing im(f) is exactly
+binom(|J|-|im(f)|,r-|im(f)|). Summing over f proves the identity.
+
+This is an exact reordering of the D98 Fourier sum after summing over
+all offset subsets A. It avoids taking absolute values separately for
+each A and exposes the common offset window J. The resulting inner
+sum is a weighted exponential sum over maps from the CRT prime set Q
+to J. It may be attacked by grouping maps according to their image
+partition and using the product structure in q.
+
+Limitation: D90 uses moment weights depending on A through nu_q(A),
+the optimal coefficients and the lcm support. Unless those coefficients
+are constant on the relevant A classes or can be expanded into a
+controlled combination of cardinality/collision statistics, D104 does
+not directly sum the fully weighted D90 error. The identity identifies
+the cancellation interface but does not prove a saving.
+
+Classification: D104 AX identity; a weighted map-sum estimate uniform
+in p and the CRT frequencies remains WX provider.
+
+## 38. Batch B isolated SplitWeights harness
+
+Prepared:
+  Erdos687Jacobs/precompile-splitweights/
+  root FRONTIER_PRIME.SplitWeights.Gram
+  toolchain Lean 4.33.0
+  dependencies NativeMathlib433 + TheEndOfRH
+  excludes AttackOnPrimes and unrelated FRONTIER_PRIME roots.
+
+The exact dependency closure is:
+  SplitWeights.Gram
+    -> SplitWeights.Arithmetic / SplitWeights.Inversion /
+       TripleWeights.Gram
+    -> TripleWeights.Support / Roots / Inversion
+    -> Spine.ThreeForms / Diagonal / Sift / Aggregate / Kummer
+    -> DedekindRH.Statement (TheEndOfRH).
+
+Cache obstruction:
+  The harness uses NativeMathlib433, not a dependency named mathlib.
+  The current CI controller therefore classifies this as lean-only and
+  cannot select the Erdős upstream Mathlib cache. Do not add a second
+  Mathlib root merely to force a cache hit. The existing FRONTIER_PRIME
+  package may have a warm NativeMathlib433 cache on E, but this has not
+  been established by an allowed cache receipt/readback.
+
+Decision:
+  Batch B harness prepared but not submitted. First resolve whether the
+  registered E-worker cache already contains the exact NativeMathlib433
+  foundation, or whether the donor should be built through its original
+  FRONTIER_PRIME package graph. Do not mislabel a full package build as
+  a module-only precompile.
+
+No Lean source lines added in this section.
