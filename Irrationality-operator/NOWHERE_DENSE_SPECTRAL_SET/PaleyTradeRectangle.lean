@@ -128,7 +128,7 @@ theorem NDS_rectangle_common_card (k : ℕ) (hk : 0 < k)
       (rectangleCarrier 0 ∩ rectangleCarrier (chooseA b)).card +
       (if chooseA b = 1 then 6 else 0) = 24 := by
     have hc : chooseA b = 0 ∨ chooseA b = 1 := by
-      fin_cases h' : chooseA b <;> simp
+      exact (show ∀ t : Fin 2, t = 0 ∨ t = 1 from by decide) (chooseA b)
     rcases hc with he | he
     · simp [he,(NDS_rectangle_cards 0).1]
     · simp [he,NDS_rectangle_overlap.1]
