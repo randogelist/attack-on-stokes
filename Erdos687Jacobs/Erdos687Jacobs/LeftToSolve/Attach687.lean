@@ -1,6 +1,9 @@
 import Erdos687Jacobs.Problem687
 import Erdos687Jacobs.LeftToSolve.R1_H1_R1
 
+open Filter
+open scoped Asymptotics
+
 namespace Erdos687Jacobs.LeftToSolve
 
 /-- Exact selected LeftToSolve leaf, now instantiated at the original
