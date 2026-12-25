@@ -33,9 +33,10 @@ theorem meanZeroProjection_sum
 
 /-- The local qI-J Gram annihilates the constant vector. -/
 theorem localGram_constant_zero
-    (q : ℝ) (b : B) :
+    (q : ℝ) (b : B)
+    (hcard : (Fintype.card B : ℝ) = q) :
     localRamanujanGramAction q (fun _ => 1) b = 0 := by
   rw [localRamanujanGramAction_eq]
-  simp [Fintype.card]
+  simp [hcard]
   
 end Erdos687Jacobs.Spine.PAP687
