@@ -53,7 +53,7 @@ theorem firstOrderWeakProduct_integrability_auto
   have hsupp := cutoffProduct_integrand_support
     (χ := χ) (φ := φ) (u := u) (g := D (Pi.single i 1)) i
   have hχsupport : Function.support χ ⊆ K :=
-    Function.support_subset_tsupport.trans hχK
+    (subset_tsupport χ).trans hχK
   have hresult := firstOrderWeakProduct_integrability_of_InWkpLoc
     hSob hk hp hKcompact hKinside i hcoeffA hcoeffB hcoeffC
     (hsupp.1.trans hχsupport)
