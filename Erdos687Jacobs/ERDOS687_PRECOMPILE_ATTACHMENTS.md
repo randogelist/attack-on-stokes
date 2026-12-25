@@ -387,3 +387,94 @@ not yet recorded as native PASS. Precompile is valuable because it will
 check these source candidates and create reusable imports if successful.
 
 No precompile execution has occurred. No ! or !! signal yet.
+
+
+## 18. D94 — exact multiplicity-adapted Selberg diagonalization
+
+This is a new paper derivation, not yet a Lean declaration.
+
+Let D be a finite downward-closed set of squarefree products of primes q≤u. For a fixed offset set A, put
+  nu_q = |R_q(A)|,  g_q = nu_q/q,
+  g(d)=product_{q|d}g_q,
+  h(d)=product_{q|d}g_q(1-g_q).
+Assume 1≤nu_q<q for every q in the prime support. Define the local CRT kernel
+  K_A(d,e)=g(lcm(d,e))=rho_A(lcm(d,e))/lcm(d,e).
+
+For each prime q the local 2×2 matrix, indexed by absence/presence of q in d and e, is
+  [[1,g_q],[g_q,g_q]]
+and has the exact factorization
+  [[1,g],[g,g]]
+   = [[1,0],[g,1]] * diag(1,g(1-g)) * [[1,g],[0,1]].
+Equivalently, tensoring these local factorizations over q gives
+  K_A(d,e)
+    = sum_{r|d, r|e} h(r) g(d/r) g(e/r).
+Therefore the quadratic form has the exact diagonalization
+  Q_A(w)
+    = sum_{d,e in D} w_d w_e K_A(d,e)
+    = sum_{r in D} h(r)
+        (sum_{d in D, r|d} w_d g(d/r))^2.
+This is the variable-local-density analogue of the native
+oddSquarefree_energy_diagonal theorem in AttackOnCollatz.SieveEnergy.
+
+Set x_r = sum_{d:r|d} w_d g(d/r). Divisor Möbius inversion gives
+  w_d = sum_{k:dk in D} mu(k) g(k) x_{dk}.
+In particular the normalization w_1=1 is exactly
+  sum_{r in D} mu(r)g(r)x_r = 1.
+Cauchy in the diagonal coordinates yields
+  Q_A(w) >= 1/G_A,
+  G_A = sum_{r in D} mu(r)^2 g(r)^2/h(r)
+      = sum_{r in D} product_{q|r} g_q/(1-g_q).
+Equality is attained by
+  x_r = mu(r)g(r)/(h(r)G_A)
+      = mu(r)/(G_A * product_{q|r}(1-g_q)),
+and the corresponding w_d is obtained by the displayed Möbius inversion.
+Thus the exact optimal main quadratic energy is 1/G_A.
+
+Degenerate case: if nu_q=q for some q, then every a modulo q is forbidden, so G_{p,A} is empty and that offset set contributes zero. It should be split off before applying the positive-kernel formula. For nonempty A, nu_q>=1. The nondegenerate case has 0<g_q<1.
+
+This solves the main-term optimization for the D90 local density kernel. It does NOT control the absolute row error
+  E_A(w)=sum_{d,e}|w_d w_e| rho_A(lcm(d,e)).
+That error remains the decisive obstruction. The optimal main-term weights need not minimize E_A, and no estimate yet shows E_A fits the survivor budget.
+
+## 19. D95 — error-aware optimization target
+
+The correct weight-selection problem is now explicit:
+  minimize Q_A(w) subject to w_1=1,
+  while also proving E_A(w) <= E_budget(p,r)
+  and keeping the pointwise large-prime majorant valid.
+
+D94 gives the exact unconstrained minimum of Q_A. The next step is to evaluate the weighted error for its minimizer:
+  E_A(w*) = sum_{d,e in D}|w*_d w*_e| rho_A(lcm(d,e)).
+If this is too large, solve a constrained/regularized optimization with objective
+  Q_A(w)+lambda E_A(w)
+or impose a direct weighted-L1 constraint
+  sum_d |w_d| sqrt(rho_A(d)) <= L_A.
+No numeric or asymptotic bound for these quantities has been established in this pass.
+
+## 20. Native donor mapping refined
+
+The closest native mathematical donor is now twofold:
+
+1. AttackOnCollatz.SieveEnergy
+   - oddSquarefree_energy_diagonal
+   - sieve_dual_readout
+   - native_oddSquarefree_energy
+   This is the exact single-density special case g_q=1/q of D94.
+
+2. FrontierPrime.SW.SplitWeights.Gram
+   - split_gram_union
+   - splitDiagonal
+   - split_plan_form
+   with SplitWeights.Inversion:
+   - split_transform
+   - split_transform_sq
+   - split_unit
+   - split_bound
+   This supplies a project-native exact Gram/dual-transform architecture for a nontrivial local density profile. Its local factors are based on (p-1)^-1 and (p-2)^-1, so it is structurally analogous but not identical to nu_q/q. The reusable part is the Gram-factorization and Möbius-inversion proof pattern, not a theorem that already has the D90 parameters.
+
+Precompile priority remains:
+  Batch A: SieveCRT -> SieveEnergy -> FiniteSquareSieve.
+  Batch B: SplitWeights.Inversion + SplitWeights.Gram only if its dependency closure can be isolated without importing the full FRONTIER_PRIME graph.
+  Batch C: RR/M40 deferred.
+
+No native build/cache artifact exists. No ! or !! signal.
