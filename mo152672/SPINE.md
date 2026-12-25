@@ -127,3 +127,26 @@ exhaustion containment and the local identity χ=1 near V.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
 No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest first-order proof source: `652c98ba46501a4d302911ead129f37b6b4a5c31` (S04a–S04c compiled). First S04d/S04e request failed only in S04e's finite-sum family binder; S04d compiled. Corrected S04e source is at `862fc974897a38017a0f5f606c56cc0364ffa4b6`, with request r2 running on `51744052156` at last observation. S04f/S04g add bounded coefficient and cutoff-derivative L-infinity bridges. Run `51744398728` confirmed S04f PASS but S04g failed on the continuity proof; corrected using the project's native `continuous_fderiv` pattern. Run `51744632513` confirmed the initial S04h failed because its product order did not match S04e's `a*f` convention. S04h now uses commutativity. S04i derives all three coefficient L-infinity inputs and support containment; S04j combines them into an automatic first-order integrability theorem. Latest first-order repair request r5 is running: `mo152672-b2a-localization-repair-e07-20261225-r5`, run `51745381845` failed on the support and IntegrableOn details; r6 source `46ba236f560e02f6cb317857179f894ff6629a5c` is queued as run `51745628247`. r3/r4/r5/r6 exposed support and integrability coercion issues. Run `51746006173` established S04h PASS but S04i failed: the derivative-zero equality needed `congrArg` on the continuous linear map, and two support proofs referenced topology notation without importing it. S04i is corrected using `congrArg` and `subset_tsupport`. r8 now includes this correction and the abstract B2b theorem; run `51746646417` queued. B2b dossier: `B2B_ORDERED_HIGHER_LEIBNIZ.txt` (WX, not closed).\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
+
+
+## CI repair batch r13 (2026-12-25)
+
+Static review of the r12 source found two precise Lean API/proof-shape
+risks and corrected them:
+- B2bA: the induction goal after applying additivity is
+  `List.map D (List.map term splits)`; the previous hmap/calc began at
+  `List.map (D ∘ term) splits`. The new proof explicitly rewrites
+  `List.map_map` inside hmap and keeps the calc left-hand side aligned
+  with the actual goal.
+- B2bD: the native project precedent uses
+  `(isSymmSndFDerivAt ...).eq _ _`; the module now follows that exact
+  API shape.
+
+Source commit: `089a76ca534439c7e47fe5728bbcbed98641df83`.
+Request: `mo152672-ci-repair-e07-20261225-r13`, published in
+`randogelist/test` at `69b993e1e6f38b893125402cbf85c4b388aa9295`.
+Worker/target: Leaner-07 / `+Mo152672:leanArts`.
+
+No CI status was polled after publication, per the no-polling constraint.
+Compilation state for r13 is therefore UNKNOWN until a separately supplied
+result is available.
