@@ -547,3 +547,41 @@ Latest batch: +50 Lean lines; all in explicit admitted closure harness.
 Proof-source delta: 0. No WX endpoint is promoted by these admissions.
 
 Remaining WX endpoints: 4
+
+
+
+11. LEANER-05 RETRY — ADMITTED WORK-CHECK #33
+
+User-directed worker correction: use leaner-e-05 for this target.
+Request #32 on leaner-e-04 failed before compilation during private
+source checkout. The diagnostic was:
+  remote: Repository not found.
+  fatal: repository https://github.com/randogelist/attack-on-stokes/ not found
+This is a source-repository checkout/authentication failure, not a Lean
+diagnostic. No Lean compilation step was reached.
+
+Fresh immutable request #33:
+  requests/mo428490-admitted-prelean-e05-20261225-33.json
+  source commit 2a20adba25ad722ce2fa573d3b380eb5e36ee1a8
+  package Irrationality-operator
+  target +MO428490Prelean:leanArts
+  worker leaner-e-05
+  publication commit 55b7033c80bb27f04616422db740c932f25b5428
+  request read-back SHA eb06bade9510ddd09faefebed91c1e7cd83cda07
+
+Workflow run:
+  51720390743
+  run number 2919
+  first observed state QUEUED
+  no job pickup or source checkout result yet.
+
+The retry preserves the explicit four admissions. It is not a proof of
+WX1-WX4. Request #32 remains immutable historical failure; #33 is a new
+request bound to Leaner-05. Do not infer the credential issue is fixed
+until source checkout succeeds.
+
+Lean source count remains fifteen files, 1943 lines.
+Latest source delta: +0 for this retry.
+Cumulative delta from 526-line baseline: +1417.
+
+Remaining WX endpoints: 4
