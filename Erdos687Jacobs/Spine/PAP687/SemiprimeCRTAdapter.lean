@@ -31,8 +31,9 @@ structure SemiprimeCRTData (p q : ℕ) where
   q_prime : Nat.Prime q
   distinct : p ≠ q
   coprime : Nat.Coprime p q
-  joint_dvd : ∀ t : ℤ,
-    ((p : ℤ) ∣ t ∧ (q : ℤ) ∣ t) ↔ ((p * q : ℤ) ∣ t)
+  joint_dvd_center : ∀ n : ℤ,
+    ((p : ℤ) ∣ n - centerP ∧ (q : ℤ) ∣ n - centerQ) ↔
+      ((p * q : ℤ) ∣ n - center)
   center : ℤ
   centerP : ℤ
   centerQ : ℤ
@@ -63,8 +64,8 @@ theorem semiprimeCRTKernel_divisorExpansion
   rw [primeRamanujanPacket_eq_indicator,
     primeRamanujanPacket_eq_indicator]
   unfold intDivIndicator
-  by_cases hp : (p : ℤ) ∣ n - C.center <;>
-    by_cases hq : (q : ℤ) ∣ n - C.center <;>
+  by_cases hp : (p : ℤ) ∣ n - C.centerP <;>
+    by_cases hq : (q : ℤ) ∣ n - C.centerQ <;>
       simp [hp, hq] <;> ring
 
 /-- The off-diagonal Gram can be written as the four finite
@@ -75,13 +76,13 @@ theorem semiprimeCRTGram_divisorExpansion
     (∑ n ∈ S, semiprimeCRTKernel C n) =
       (S.card : ℝ)
         - (p : ℝ) *
-            (∑ n ∈ S, intDivIndicator p (n - C.center))
+            (∑ n ∈ S, intDivIndicator p (n - C.centerP))
         - (q : ℝ) *
-            (∑ n ∈ S, intDivIndicator q (n - C.center))
+            (∑ n ∈ S, intDivIndicator q (n - C.centerQ))
         + (p : ℝ) * (q : ℝ) *
             (∑ n ∈ S,
-              intDivIndicator p (n - C.center) *
-              intDivIndicator q (n - C.center)) := by
+              intDivIndicator p (n - C.centerP) *
+              intDivIndicator q (n - C.centerQ)) := by
   classical
   unfold semiprimeCRTKernel
   simp_rw [semiprimeCRTKernel_divisorExpansion]
@@ -89,26 +90,26 @@ theorem semiprimeCRTGram_divisorExpansion
     Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
 
 
-/-- The product of the two local divisibility indicators is the
-single pq-divisibility indicator, using the explicit coprime CRT
-certificate. -/
+/-- The two local divisibility indicators at the distinct
+adversarial centers combine into the single CRT class modulo pq. -/
 theorem semiprimeIndicator_product
-    {p q : ℕ} (C : SemiprimeCRTData p q) (t : ℤ) :
-    intDivIndicator p t * intDivIndicator q t =
-      intDivIndicator (p * q) t := by
+    {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) :
+    intDivIndicator p (n - C.centerP) *
+      intDivIndicator q (n - C.centerQ) =
+      intDivIndicator (p * q) (n - C.center) := by
   unfold intDivIndicator
-  by_cases hp : (p : ℤ) ∣ t <;>
-    by_cases hq : (q : ℤ) ∣ t <;>
-    simp [hp, hq, C.joint_dvd t]
+  by_cases hp : (p : ℤ) ∣ n - C.centerP <;>
+    by_cases hq : (q : ℤ) ∣ n - C.centerQ <;>
+    simp [hp, hq, C.joint_dvd_center n]
 
-/-- D181 four-term expansion with the final joint term written
-as one congruence class modulo pq. -/
+/-- D181 four-term expansion with the joint term written as
+one congruence class modulo pq at the CRT center. -/
 theorem semiprimeCRTKernel_divisorExpansion_single
     {p q : ℕ} (C : SemiprimeCRTData p q) (n : ℤ) :
     semiprimeCRTKernel C n =
       1
-        - (p : ℝ) * intDivIndicator p (n - C.center)
-        - (q : ℝ) * intDivIndicator q (n - C.center)
+        - (p : ℝ) * intDivIndicator p (n - C.centerP)
+        - (q : ℝ) * intDivIndicator q (n - C.centerQ)
         + (p : ℝ) * (q : ℝ) *
             intDivIndicator (p * q) (n - C.center) := by
   rw [semiprimeCRTKernel_divisorExpansion]
