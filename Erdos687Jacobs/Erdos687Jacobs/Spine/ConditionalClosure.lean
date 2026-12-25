@@ -67,12 +67,16 @@ theorem conditional_parent_of_D12
     (hD12 : D12Input) :
     Erdos687Jacobs.LeftToSolve.ERDOS687_R1_H1 := by
   refine ⟨hD12.growthExponent, hD12.growthExponent_nonneg, ?_⟩
-  apply IsBigO.of_norm_eventuallyLE
-  filter_upwards [eventually_ge_atTop (2 : ℕ)] with x hx
-  have hY := Y_le_D12_bound hD12 hx
-  rw [Real.norm_of_nonneg (Nat.cast_nonneg _),
-      Real.norm_of_nonneg (Nat.cast_nonneg _)]
-  exact_mod_cast hY
+  have hdom :
+      ∀ᶠ x : ℕ in atTop,
+        ‖(Erdos687Jacobs.Problem687.Y x : ℝ)‖ ≤
+          ‖(hD12.bound x : ℝ)‖ := by
+    filter_upwards [eventually_ge_atTop (2 : ℕ)] with x hx
+    have hY := Y_le_D12_bound hD12 hx
+    rw [Real.norm_of_nonneg (Nat.cast_nonneg _),
+        Real.norm_of_nonneg (Nat.cast_nonneg _)]
+    exact_mod_cast hY
+  exact hdom.trans_isBigO hD12.growth
 
 /-- Conditional formal closure of Erdős 687 from the single explicit
 D12 input.  The parent-to-conjecture implication is the existing
