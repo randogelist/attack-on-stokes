@@ -458,3 +458,16 @@ globs = [
   "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure",
   "NativeImports.MO428490",
 ]
+
+# MO-428490 verified prefix: only previously successful modules.
+[[lean_lib]]
+name = "MO428490PreleanPrefix"
+roots = ["MO428490PreleanPrefix"]
+globs = [
+  "MO428490PreleanPrefix",
+  "OMAStatements.S_mo_428490",
+  "NativeImports.MO428490",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_AdmittedClosure",
+  "CHEBYSHEV_LUCAS_LEHMER.MO428490_Prelean_Arithmetic",
+]
+
