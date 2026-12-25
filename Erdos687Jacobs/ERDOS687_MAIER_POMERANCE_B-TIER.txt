@@ -3932,3 +3932,39 @@ PRELEAN ROUND 38: D104 AGGREGATE OFFSET-SUBSET FOURIER REORDERING
     Batch B prepared only.
     Lean source delta: +0 lines.
     Remaining WX endpoints: 1.
+
+
+PRELEAN ROUND 39: BATCH B SPLITWEIGHTS PRECOMPILE SUBMITTED
+
+  BATCH B REQUEST:
+    request_id:
+      erdos687-splitweights-gram-precompile-e01-20261225-03
+    source commit:
+      12b4940c62e683ba25ff6b48b0e0cdad9fb73856
+    package:
+      Erdos687Jacobs/precompile-splitweights
+    target:
+      +Erdos687SplitWeightsCache:leanArts
+    worker:
+      leaner-e-01
+    scheduler commit:
+      d2d43090f04657dfabbb54063c81c9b946b0d7a7
+    request readback:
+      b9d2154fe341696c5c415e6aa8ed58e768ca0088
+
+  CACHE FOUNDATION:
+    NativeMathlib433 + TheEndOfRH, isolated from the upstream-Mathlib
+    Batch A harness. No claim of sharing the Erdős upstream Mathlib cache.
+    Root FRONTIER_PRIME.SplitWeights.Gram; no AttackOnPrimes root.
+
+  STATE:
+    Publication acknowledgement and exact request readback only.
+    QUEUED/RUNNING/FINISHED not observed; no polling.
+    No compiler/cache receipt.
+    Signal ! = Batch B precompile submitted.
+    No !!; no serious D12/D90 attempt running.
+
+  DELTA:
+    Lean source lines +0.
+    This round added request/register records only.
+    Remaining WX endpoints: 1.
