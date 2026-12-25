@@ -2456,3 +2456,71 @@ SPINE REORGANIZATION — SINGLE PRIMITIVE OCCUPANCY OBLIGATION
     Remaining WX endpoints: 1.
     A-Tierability is NOT ready.
     D12 WX→BX only after complete on-paper proof of the uniform estimate.
+
+
+CONDITIONAL FORMAL CLOSURE PREPARED — D12 FINITE CERTIFICATE
+
+  New Lean source:
+    Erdos687Jacobs/Erdos687Jacobs/Spine/ConditionalClosure.lean
+  Package root aggregator:
+    Erdos687Jacobs/Erdos687Jacobs.lean
+  Public theorem:
+    Erdos687Jacobs.ERDOS687_D12_CONDITIONAL_CLOSURE
+  Explicit input:
+    Erdos687Jacobs.Spine.D12Input
+
+  D12Input fields:
+    bound : Nat -> Nat
+    survivors : UniformSurvivorCertificate bound
+    growthExponent : Real
+    growthExponent_nonneg : 0 <= growthExponent
+    growth : (bound : Real) =O[atTop]
+      (x -> x * log(x)^2 * log(log x)^growthExponent)
+
+  UniformSurvivorCertificate:
+    for every x>=2 and every assignment a : Nat -> Nat, there exists
+    1<=i<=bound(x) such that i % p != a(p) % p for every p prime <=x.
+
+  Proved source-level chain:
+    D12Input.survivors
+      -> notCovered_of_survivor
+      -> Y_le_D12_bound
+      -> conditional_parent_of_D12
+      -> conditional_maier_pomerance_of_D12
+      -> public package-root theorem ERDOS687_D12_CONDITIONAL_CLOSURE.
+
+  This is an explicit theorem parameter, not an axiom/admit/sorry.
+  It is the finite-witness endpoint of the D12 spine. It does NOT prove
+  the stagewise occupancy estimate or derive the finite survivor
+  certificate from the weighted e_p budget. That derivation remains
+  the open mathematical content of D12.
+  It also does not replace the exact local survivor theorem by classical
+  PNT; the CX survivor supplier and D12 remain explicit.
+
+  Existing parent-to-target theorem reused:
+    LeftToSolve.erdos687_maier_pomerance_of_parent
+  Prior native result for that reduction:
+    run 51697427400 PASS.
+  This old result is not a build result for the new ConditionalClosure
+  module or package-root import change.
+
+  EVIDENCE:
+    Source published and read back.
+    No local Lean/Lake/kernel execution.
+    No authorized native compile request submitted or observed.
+    New conditional closure is PREPARED / COMPILATION UNKNOWN, not PASS.
+    The package-root import path and theorem must be checked on the
+    assigned native Leaner worker before conditional-formal-closure signal.
+
+  NEW SOURCE COMMITS:
+    Conditional module: 762f16f115d2b2f7d35497cd34? (see Git history)
+    Package aggregator: 341d3d0242ee364286db10c9d3ee3e08f3a9850c
+    Conditional module supremum correction: 08db8561889e467dd60bd8549885bdb4ec6d18eb
+    README correction: d206e0bef48c0969d4e39d6842169ce911ee3458
+
+  ACTIVE B-TIER STATUS:
+    D12 remains the single primitive WX endpoint.
+    The finite-witness conditional wrapper is prepared.
+    No on-paper derivation of D12's survivor certificate is complete.
+    A-Tierability is not ready.
+    Remaining WX endpoints: 1.
