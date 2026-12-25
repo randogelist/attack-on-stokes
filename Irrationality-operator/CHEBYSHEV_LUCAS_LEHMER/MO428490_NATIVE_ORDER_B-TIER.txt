@@ -382,3 +382,33 @@ Potential native implementation:
     evaluation identity.
 No Lean declarations or worker verification for this reverse direction
 were added in this pass.
+
+
+15. REVERSE IMPLICATION DETAILS / B-TIER CLOSURE (2026-12-25)
+The Prime(N) -> Test argument in §14 is now fully expanded on paper.
+The necessary discriminant coprimality is:
+  gcd(N,5)=1 for b=2;
+  gcd(N,12)=1 for b=3.
+For b=2 these follow from the exact residues:
+  (2^p+1)/3 mod 5 = 1 if p=1 mod 4, =3 if p=3 mod 4;
+  (2^p-1) mod 5 = 1 if p=1 mod 4, =2 if p=3 mod 4.
+Quadratic reciprocity (5/N)=(N/5) gives respectively
+  χ(+2)=(-1)^((p-1)/2),
+  χ(-2)=-(-1)^((p+1)/2).
+For b=3:
+  (3^p+1)/4 ≡ 1 mod 3;
+  (3^p-1)/2 ≡ 1 mod 12 for odd p.
+Quadratic reciprocity gives
+  χ(+3)=(-1)^((N-1)/2),
+  χ(-3)=1.
+For the quadratic X²-(b+1)X+1, the roots u,v satisfy uv=1.
+In F_(N²), Frobenius fixes both roots when χ=1 and exchanges them
+when χ=-1. Thus u^N=u^χ. Substituting b^p=(b+σ)N-σ gives the
+small exponent e=(b+σ)χ-σ, whose absolute value is exactly idx.
+This proves Prime(N) -> Test for all four signed bases, on paper,
+without assuming the public target.
+Register classification:
+  BX-R (reverse implication): B-Tier closed on paper.
+  WX1-WX4 (Test -> Prime): remain open.
+This is not a Lean PASS or axiom audit; no native theorem declaration
+was compiled or audited in this pass.
