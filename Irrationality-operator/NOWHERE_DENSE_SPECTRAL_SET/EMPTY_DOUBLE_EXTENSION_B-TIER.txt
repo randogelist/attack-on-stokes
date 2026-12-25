@@ -163,9 +163,10 @@ disjoint shift spectra, neither of the two carriers had a
 reserve translation satisfying all active cross congruences
 and disjointness (72 tested pairs). A stronger screen with
 axisCarrier(0), all six L0 choices, every even disjoint t
-(6*957=5742 trials), found no candidate list of >=24 frequencies
-L1 satisfying the required cross-zero conditions on A union (A+t)
-and disjointness from L0. This rules out this RESTRICTED template
+(6*957=5742 trials), found not even one additional candidate frequency
+satisfying the required cross-zero conditions on A union (A+t)
+and disjointness from L0. Replay experiments/empty_double_extension_certificate.js, 5742 trials,
+maximum additional compatible frequency count 0. This rules out this RESTRICTED template
 family, not other 11-dimensional carriers or other template types.
 The dimension-12 seed avoids that obstruction at one stage.
 
