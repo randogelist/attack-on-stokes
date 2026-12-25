@@ -26,9 +26,12 @@ theorem BD_gcd_divisor_filter (p q : ℕ) (hq : 0 < q) :
     rw [hz] at hd
     exact hq.ne' (Nat.zero_dvd.mp hd)
   ext d
-  simp only [Finset.mem_filter, Nat.mem_divisors, hg, hq.ne',
-    and_true, Nat.dvd_gcd_iff]
-  tauto
+  simp only [Finset.mem_filter, Nat.mem_divisors, Nat.dvd_gcd_iff]
+  constructor
+  · rintro ⟨⟨hp,hqd⟩,_⟩
+    exact ⟨⟨hqd,hq.ne'⟩,hp⟩
+  · rintro ⟨⟨hqd,_⟩,hp⟩
+    exact ⟨⟨hp,hqd⟩,hg⟩
 
 /-- At every positive denominator, reduced hits are exactly the
 Möbius-weighted count of raw hits at its divisor denominators. -/
