@@ -901,3 +901,15 @@ Source f73a7aaec6bef55f40767539375807118e29c131;
 R32 request 06e3ac56f209c64b74e4b8ea294d1f04180e4d03,
 run 51712953429/job 159861265154. Only UpperShell and UpperCost
 remain for exact conditional capstone; WX-A2 and WX-B3 remain open.
+
+R33 — Exact upper shell native; final real-power normalization
+R32 run 51712953429/job 159861265154: UpperShellPrelean PASS (272 source
+lines), standard axioms only including exact scale, integer hit routing
+and countable-tail cover. One remaining reported compiler error:
+UpperCostPrelean:63, the inner base of Real.rpow_mul was selected as
+2^(-t), but the desired rewrite is at base 2. Corrected to explicit
+nonnegative base 2. Delta: +0 net Lean lines (one same-line correction).
+Source 8cff04c9a027100074916c0574256936be12d00d;
+R33 request a6f3d93556fd6b14c972352dfb17e6537661e09c,
+run 51713124035. Only UpperCost verification remains. Conditional
+capstone not yet audited cleanly; both arithmetic WX still open.
