@@ -17,11 +17,14 @@ theorem mo_partialDeriv_reflect_scaled (i : Fin d) (c : ℝ)
   have hsub : HasFDerivAt (fun t : Euc d => x-t)
       (-(ContinuousLinearMap.id ℝ (Euc d))) z :=
     (hasFDerivAt_id (𝕜 := ℝ) z).const_sub x
-  have hd := ((hs.differentiable (by simp) (x-z)).hasFDerivAt.comp z hsub).const_mul c
-  simp only [partialDeriv, hd.fderiv, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.neg_apply,
-    ContinuousLinearMap.id_apply, map_neg, smul_eq_mul]
-  ring
+  have hd : HasFDerivAt (fun y : Euc d => c * ρ (x-y))
+      (c • (fderiv ℝ ρ (x-z)).comp (-(ContinuousLinearMap.id ℝ (Euc d)))) z :=
+    ((hs.differentiable (by simp) (x-z)).hasFDerivAt.comp z hsub).const_mul c
+  unfold partialDeriv
+  rw [hd.fderiv]
+  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.neg_apply, ContinuousLinearMap.id_apply, map_neg, smul_eq_mul]
+  <;> ring
 
 theorem mo_iterate_reflect_scaled (i : Fin d) (m : ℕ) (c : ℝ)
     (ρ : Euc d → ℝ) (hs : ContDiff ℝ ∞ ρ) (x : Euc d) :
