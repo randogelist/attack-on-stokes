@@ -2513,7 +2513,7 @@ CONDITIONAL FORMAL CLOSURE PREPARED — D12 FINITE CERTIFICATE
     assigned native Leaner worker before conditional-formal-closure signal.
 
   NEW SOURCE COMMITS:
-    Conditional module: 762f16f115d2b2f7d35497cd34? (see Git history)
+    Conditional module: source creation is in Git history; latest module correction below.
     Package aggregator: 341d3d0242ee364286db10c9d3ee3e08f3a9850c
     Conditional module supremum correction: 08db8561889e467dd60bd8549885bdb4ec6d18eb
     README correction: d206e0bef48c0969d4e39d6842169ce911ee3458
