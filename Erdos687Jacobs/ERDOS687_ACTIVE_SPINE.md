@@ -1437,3 +1437,14 @@ aggregate envelope margin to the existing PAP687 carrier. This is
 the exact finite receiver for a D141-style provider. It does not
 supply the arithmetic pointwise or aggregate estimates. Package root
 imports the module. Source-only; no compilation or worker request.
+
+
+## 14. Incidence-to-adjoint Gram pre-Lean attachment
+
+Prepared module: `Erdos687Jacobs.Spine.FrozenErdosMinAdjoint`.
+It identifies the selected centered-discrepancy pairing with the sum
+of the sparse adjoint vector and rewrites its counting-measure L2 energy
+as the existing prime-pair Gram. The operator norm estimate and
+constant-vector pairing bound remain unproved analytic interfaces.
+The package root imports the module. Source-only; no worker request,
+compilation, or evidence promotion.
