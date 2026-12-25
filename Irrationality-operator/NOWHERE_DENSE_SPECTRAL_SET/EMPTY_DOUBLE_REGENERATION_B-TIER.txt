@@ -111,3 +111,79 @@ duplicate. This is a genuine next-stage screen, rather than a
 larger repetition of the first lift.
 
 Delta Lean lines: +0. No native CI and no closure signal.
+
+6. Constructive replacement for the failed single-translate reserve
+The next Y need not contain the old carrier B, provided |Y|=2|B|
+and it supplies a doubled spectrum. The loss of the next edit can
+be made tiny by choosing the next even radix large, even if Y
+and B are disjoint.
+
+Let U be the 24 low frequencies L0 projected onto F2^11, and
+choose an even-head word g outside U-U. There are 957 such words
+in the exact seed screen. The shifted modulus-four spectrum
+T'=T+g (mod4, g embedded as binary coordinates) is disjoint from T.
+Because g0=0 and g11=0, for every cross difference with disparate
+high head parity the low last bit differs, so W_B=0 as seen
+in section 3; within equal high head parity the old Fourier
+factor blocks differences with nonzero first coordinate.
+Thus the necessary odd-axis zero on B holds for axis 0.
+The exact screen over all 8192 possible shift types finds
+1914 compatible types for axis 0 and axis 11, and none for the
+other axes. These are precisely the 957 low shifts above and
+their versions with last low bit toggled and high head toggled.
+
+A sufficient new arithmetic target is:
+  find D subset F2^11, |D|=24, (D,U) spectral,
+  D subset {x : g·x=0}, g!=0 even-head and g outside U-U.
+For any r with g·r=1, put C=D disjoint-union (D+r).
+Then R=U disjoint-union (U+g) is a spectrum of C:
+W_C(v)=W_D(v)(1+(-1)^(r·v)); for within-spectrum differences
+W_D=0, and cross differences reduce using g·D=0 to the
+same W_D, except v=g itself, killed by the second factor.
+Embed C in the LAST coarse bit 1, and take Y to be its full
+binary refinement at modulus 4. Thus Y is disjoint from the
+old forbidden register at digit 0 (which lies in last coarse
+bit 0). Y has 48*4096=196608 sites. T union T' is spectral
+for Y: each high-head parity sees R in the first 11 bits
+with its own last low bit; differences with distinct low
+projections vanish by C's Walsh orthogonality; equal
+projections and distinct high digits vanish by the full
+digit DFT (opposite high heads give v0=2).
+This gives X=empty,Y without the previous single-translate
+restriction. All three next paired-template Fourier conditions
+hold because Y itself has the doubled spectrum and B has
+the odd-axis zero proved above. A second edit would then
+protect the first hole and create a new hole in every B cell.
+This is a sufficient constructive route, not a proof of D.
+
+7. Rank reduction and exact trade screening
+A solution D in g-hyperplane must have affine rank <=10.
+In fact rank must be exactly 10: normalize its 24x24 sign
+Hadamard matrix against the first row and column; the 23x23
+binary core has determinant of absolute value 24^12/2^23
+=2^13*3^12. Its mod-2 rank is at least 23-13=10,
+since each mod-2 rank deficiency contributes a factor of 2
+to its determinant. That binary rank is bounded by the
+affine rank of D. The 24x24 sign matrix is exact, not a
+numerical near-orthogonality check.
+
+If D were invariant under e0, fixing g even-head forces its
+12-point paired quotient into a 9-dimensional affine space.
+Within the even first-frequency part of U it would give a
+12x12 Walsh Hadamard matrix. Its normalized 11x11 binary core
+has determinant magnitude 12^6/2^11=2*3^6, so mod-2 rank
+at least 10, contradiction. A new D must break that old
+carrier symmetry.
+
+From the exact same 24-site A, all 264 six-site defect-bucket
+trades are spectral and have affine rank 11. For each of 440
+nine-defect masks, solve for nine pairwise orthogonal
+replacements with defects contained in that mask; 14080
+accepted nine-site candidates (with repetitions across mask
+enumeration allowed) also all have affine rank 11. Neither
+restricted local neighborhood reaches rank 10.
+Replay experiments/empty_double_hyperplane_trade_screen.js.
+The concrete next target is therefore a genuinely different
+rank-10 spectral carrier for U, or a more general Y not coming
+from the full refinement. This is not a no-go for all Y.
+Delta Lean lines: +0. B-Tier only.
