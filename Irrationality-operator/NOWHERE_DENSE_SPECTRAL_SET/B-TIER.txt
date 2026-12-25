@@ -1716,3 +1716,44 @@ transport are actual native proofs. The general nonmonotone
 arithmetic-tower geometry and existence still need attachment.
 No red signal until exact RemoteEndpoint is obtained without
 open arithmetic or bridge inputs.
+
+NONMONOTONE MEASUREMAN B02 R2 NATIVE PASS (08:48 CET)
+source 752bcd677c62d64098e5cfa6069cdbdb68297a28;
+https://github.com/randogelist/test/actions/runs/51750073307/job/159980787256
+ 3879 jobs, exit0, five clean audits.
+GL_eventualCarrier=union_N intersection_j A_(N+j).
+GL_changeTail=union_j (A_(n+j) triangle A_(n+j+1)).
+NDS_GL_change_limit_subset_tail proves actual containment by stable
+binary membership outside future changes; NDS_GL_change_limit_tendsto
+proves measure convergence from finite ENNReal loss sum.
+NDS_GL_eventualCarrier_pos: uniform positive mass survives, native.
+NDS_GL_eventualCarrier_nowhereDense: persistent open holes yield
+nowhere density, no closed-limit assumption. R1 fixed only swapped
+intersection membership; R2 clean.
++141 Lean lines.
+
+B01 NONMONOTONE ARITHMETIC CLOSURE (08:50 CET)
+NonmonotoneArithmeticGrid d: cyclotomic finite pairs, positive
+cofinal q, common retained fine cells C_n using integer
+gridRefines inequalities into BOTH consecutive stages, and actual
+finite cardinal mass bound on both stage masses within loss_n of
+common mass. Positive uniform lower mass and finite sum of loss
+budgets. For every retained coarse cell, an eventually omitted
+subcell is given by integer refinement and gridApart predicates.
+The shared fine cells are a witness of a symmetric-difference bound,
+without requiring an exact common-grid subdivision equality.
+NDS_GL_cost_bound: actual symmetric difference volume <= 2*loss_n.
+NDS_GL_gridCarrier_hole: open holes from integer inequalities and
+cofinal mesh, obtaining nowhere-dense eventual carrier.
+B01_nonmonotone_arithmetic := exists d>=2, Nonempty NonmonotoneArithmeticGrid d.
+NDS_REMOTE_FROM_FIVE_CXs_AND_B01:
+  CX_KM_gridLift -> CX_GL_compactness -> CX_LM_test_duality ->
+  CX_KLM_convolution_test -> CX_GL_spectral ->
+  B01_nonmonotone_arithmetic -> RemoteEndpoint.
+R1 source 68b391a1fe120cc423c68b6d9832debb056e73f7,
+ https://github.com/randogelist/test/actions/runs/51750263292/job/159981401786
+ grouped structure field parsing failed.
+R2 source a3ea1765ac5dec1bf0be16053cb71a9e5803de10, split A,L fields,
+ submitted. +241 lines module, total 3395 source lines plus 4-line
+ donor repair. No red signal. B01 existence remains open, even if
+ conditional closure compiles.
