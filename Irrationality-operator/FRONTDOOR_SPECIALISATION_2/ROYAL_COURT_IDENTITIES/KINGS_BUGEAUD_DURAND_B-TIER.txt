@@ -720,3 +720,16 @@ Full conditional capstone first serious Leaner-01 request:
   target +BUGEAUD_DURAND.UpperCostPrelean:leanArts
   Build status pending; no new native PASS claimed.
 Arithmetic WX remain open; no Left To Solve solution submission.
+
+R19 — First full conditional CI diagnostics and repairs
+R18 run 51710000610/job 159851726074: failed at FlowPrelean and CoverPrelean.
+Actual native progress: ApproxReceiver PASS (all ten printed audits use
+propext, Classical.choice, Quot.sound); PrefixPrelean PASS.
+Failures repaired: explicit prefix inequality argument in BD_lift_collision_fiber;
+ternary numerator cast normalization; ENNReal zero-ne-top proof.
+Delta: +0 net Lean lines (3 same-line replacements); newly compiled
+314 source lines in ApproxReceiver and PrefixPrelean during R18.
+Source 9c62e7d953600548d02116db3e8d8621d5fa729a; full conditional
+R19 request commit fd9ce39653f2bbf9bf7d9bd9dd8cf4b960e4a78c.
+Same target +BUGEAUD_DURAND.UpperCostPrelean:leanArts; no weakening of
+the capstone or replacement by a partial build. WX-A2 and WX-B3 remain open.
