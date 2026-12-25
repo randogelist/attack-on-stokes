@@ -502,4 +502,4 @@ roots = ["BUGEAUD_DURAND.DonorPrecompile"]
 # Bugeaud–Durand arithmetic reduction, independent of the final conjecture.
 [[lean_lib]]
 name = "BugeaudDurandArithmeticReduction"
-roots = ["BUGEAUD_DURAND.ArithmeticReduction"]
+roots = ["BUGEAUD_DURAND.ArithmeticReduction", "BUGEAUD_DURAND.CoarsePacking"]
