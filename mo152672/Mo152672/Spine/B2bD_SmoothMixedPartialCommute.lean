@@ -37,7 +37,7 @@ theorem smoothPartialDeriv_comm
       A (e k)) hc.fderiv
     exact h
   rw [he i j, he j i]
-  exact (f.2.contDiffAt (x := x)).isSymmSndFDerivAt
-    (by rw [minSmoothness_of_isRCLikeNormedField]; decide) _ _
+  exact ((f.2.contDiffAt (x := x)).isSymmSndFDerivAt
+    (by rw [minSmoothness_of_isRCLikeNormedField]; decide)).eq _ _
 
 end OMA.S_mo_152672.Spine
