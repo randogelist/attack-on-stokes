@@ -234,3 +234,50 @@ STATUS
     WX: 3 (D05 parent estimate; D08 pair moments; D09 lower-bound certificate).
   D06 is a stronger optional child and is not required if D05 closes.
   No proof of D05 is currently established.
+
+
+CORRECTION / SHARPENED INCIDENCE-GRAM RECEIVER
+  Do not use a raw first/second-moment bound on the number of hits as if it
+  bounded the union. A precise finite certificate is available:
+
+  Let H_p = {n in S_z : n = a_p (mod p)} and
+      B = union_{z<p<=x} H_p.
+  For a fixed odd truncation 2r-1 define the Bonferroni polynomial
+      F_r(n) = sum_{j=1}^{2r-1} (-1)^(j+1)
+                 * sum_{J subset primes(z,x), |J|=j} 1_(E_J)(n),
+      where E_J = intersection_{p in J} H_p.
+  If n has t hits, F_r(n) is the odd Bonferroni partial sum and
+      F_r(n) >= 1_(B)(n), with F_r(n) >= 1 on B and F_r(n)=0 off B.
+  Therefore
+      |B| <= sum_{n in S_z} F_r(n)^2.
+  Expanding the square gives
+      sum_{J,K} c_J c_K |E_(J union K)|.
+  Thus only survivor-conditioned intersection counts up to order 4r-2
+  are needed for a fixed truncation. If this upper bound is < |S_z|,
+  at least one survivor remains after all large-prime classes.
+
+  Native attachment:
+    FrontierPrime.sieveWeight_sq / sieve_square_sum perform exactly the
+    finite square expansion once the tests are E_J and coefficients are c_J.
+    Add a small generalization of sieve_hits_le:
+      if 1 <= sieveWeight on every n in B, then
+        B.card <= sum_{n in S_z} sieveWeight(n)^2.
+    The existing exact-unit lemma is a special case.
+    Pair moments collapse by the event identity E_J intersect E_K=E_(J union K).
+
+  Remaining arithmetic input is still nontrivial:
+    |E_L| must be estimated uniformly for every L with |L|<=4r-2,
+    over arbitrary residue assignments, inside the non-period-complete
+    interval S_z. CRT gives the exact density 1/product(L) on complete
+    residue systems, but does not by itself control this finite interval.
+    The product of large primes can exceed N; the resulting boundary and
+    survivor-conditioning errors must be bounded after the weighted sum.
+  This is the cleanest source-native route identified so far. It is a
+  reduction of the missing estimate to a finite family of explicit
+  survivor-conditioned CRT moments, not a proof of those moments.
+
+  Revised D09:
+    Finite Bonferroni/Gram majorant for the covered subset B.
+    Algebraic square expansion: available from FrontierPrime.Sieve.
+    Uniform survivor-conditioned CRT moments: WX.
+    Error-budget closure at target scale: WX.
