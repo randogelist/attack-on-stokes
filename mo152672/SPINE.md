@@ -31,7 +31,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 |
 +-- B2: Ordered weak calculus
 |   +-- S03 partialIter fold convention
-|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
+|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04a Smooth pointwise product rule             [SOURCE; compile pending]\n|   +-- S04b partialIter single-coordinate adapter    [CORRECTED SOURCE; compile pending]\n|   +-- S04c first-order weak product theorem           [SOURCE; compile pending]\n|   +-- B2a First-order weak product rule             [OPEN]
 |   +-- B2b Ordered higher-order Leibniz induction    [OPEN]
 |   +-- B2c Global weak localization                  [OPEN; S04 is only its goal]
 |
@@ -72,7 +72,7 @@ Frozen endpoint: InWkpLoc -> existence of globally smooth local approximants
 
 ## Next implementation order
 
-### Batch A — first-order weak product bridge\n\nSee `B2A_FIRST_ORDER_WEAK_LOCALIZATION.txt` for the derivation and source anchors. S04a isolates the smooth pointwise product rule; S04b attempts the exact single-coordinate `partialIter` adapter. Both are included in the latest Leaner-07 package request. The distributional proof still requires integral/support justifications.
+### Batch A — first-order weak product bridge\n\nSee `B2A_FIRST_ORDER_WEAK_LOCALIZATION.txt` for the derivation and source anchors. S04a isolates the smooth pointwise product rule; S04b attempts the exact single-coordinate `partialIter` adapter. S04a is COMPILED (run `51742540198`). S04b was corrected after the r2 failure; S04c now contains an explicit-integrability first-order weak product theorem. Both are included in r3. The distributional proof still requires integral/support justifications.
 
 For a coordinate i and test function φ, use χφ in the original weak
 identity. Establish:
@@ -126,4 +126,4 @@ exhaustion containment and the local identity χ=1 near V.
 - OPEN: no proof is present.
 - ROOT PASS: only after the actual `main : mainStatement` theorem compiles.
 
-No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a source: `a341b5fead66430e0d8e4a85eebe19fead0748cc`. Request `mo152672-b2a-e07-20261225-r2` is published. The prior S04a-only request `mo152672-b2a-e07-20261225-r1` remains RUNNING at last observation.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
+No `sorry`, new axiom, or replacement of the frozen endpoint is permitted.\n\nLatest B2a source: `652c98ba46501a4d302911ead129f37b6b4a5c31`. Request `mo152672-b2a-e07-20261225-r3` is published. S04a has PASS evidence; S04b/S04c remain pending.\n\nLatest B2a source: `1dad962daf52e2984c7124ae556e4946ce842175`. Request `mo152672-b2a-e07-20261225-r1` is published; its worker run is not yet observable.
