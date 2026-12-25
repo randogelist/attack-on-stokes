@@ -12,8 +12,7 @@ namespace OMA.S_mo_152672.Spine
 open MeasureTheory
 open scoped ENNReal
 
-variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X]
-  [MeasurableSpace X] [BorelSpace X]
+variable {X : Type*} [MeasurableSpace X] [TopologicalSpace X] [BorelSpace X]
 variable {μ : Measure X} [IsFiniteMeasure μ]
 
 /-- A continuous globally bounded scalar coefficient is in every Lp
