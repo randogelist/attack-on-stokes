@@ -63,7 +63,7 @@ theorem BD_global_zero_mode_bound (t : ℝ) (ht : 0 < t) (j c : ℕ) :
         ((shellQ j:ℕ):ℝ)^(2-(1-δ)*t) := by
   let Q : ℝ := (shellQ j:ℝ)
   let m := shellDepth t j
-  have hQ : 0 < Q := by exact_mod_cast BD_shellQ_pos j
+  have hQ : 0 < Q := by dsimp [Q]; exact_mod_cast BD_shellQ_pos j
   have hδ : 0 ≤ 1-δ := by linarith [BD_delta_pos_lt_one.2]
   have hrad := (BD_shell_radius t ht j).2
   rw [← BD_shellQ_power t j] at hrad
