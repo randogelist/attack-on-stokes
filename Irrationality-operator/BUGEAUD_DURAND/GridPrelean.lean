@@ -81,7 +81,30 @@ theorem BD_meeting_anchor_bounds (n : ℕ) (x y : ℝ) (a : Word n)
     linarith [hz.2,hxy.1]
   have ha1 : (ternaryNumerator a : ℝ)/(3 : ℝ)^n ≤ y := by
     exact hz.1.trans hxy.2
-  exact ⟨by linarith [(le_div_iff₀ hM).mp ha0],(div_le_iff₀ hM).mp ha1⟩
+  exact ⟨by linarith [(le_div_iff₀ hM).mp ha0],by simpa only [mul_comm] using (div_le_iff₀ hM).mp ha1⟩
+
+/-- Native finite integer-span argument from Frontdoor.PrefixGridEdge
+(the original lemma is private there, so reproduce its proof locally). -/
+private theorem BD_nat_finset_card_le_real_span (A : Finset ℕ) (hA : A.Nonempty)
+    (L U : ℝ) (hlo : ∀ p ∈ A, L ≤ (p : ℝ)) (hhi : ∀ p ∈ A, (p : ℝ) ≤ U) :
+    (A.card : ℝ) ≤ U - L + 1 := by
+  let lo : ℕ := A.min' hA
+  let hi : ℕ := A.max' hA
+  have hlo_mem : lo ∈ A := A.min'_mem hA
+  have hhi_mem : hi ∈ A := A.max'_mem hA
+  have horder : lo ≤ hi := A.min'_le_max' hA
+  have hsubset : A ⊆ Finset.Icc lo hi := by
+    intro p hp
+    exact Finset.mem_Icc.2 ⟨A.min'_le p hp, A.le_max' p hp⟩
+  have hcardN : A.card ≤ hi + 1 - lo := by
+    simpa only [Nat.card_Icc] using Finset.card_le_card hsubset
+  have hsub : lo ≤ hi + 1 := horder.trans (Nat.le_succ hi)
+  have hcardR : (A.card : ℝ) ≤ ((hi + 1 - lo : ℕ) : ℝ) := by
+    exact_mod_cast hcardN
+  rw [Nat.cast_sub hsub, Nat.cast_add, Nat.cast_one] at hcardR
+  have hlow := hlo lo hlo_mem
+  have hhigh := hhi hi hhi_mem
+  linarith only [hcardR, hlow, hhigh]
 
 /-- At scale n at most length*3^n+2 words meet the interval. This is the
 actual ternary analogue of the native FRONTDOOR grid estimate. -/
@@ -107,7 +130,7 @@ theorem BD_meetingWords_card (n : ℕ) (x y : ℝ) (hxy : x ≤ y) :
       intro a ha
       obtain ⟨w,hw,rfl⟩ := Finset.mem_image.mp ha
       exact (BD_meeting_anchor_bounds n x y w hw).2
-    have hcount := NumberTheory.Frontdoor.nat_finset_card_le_real_span A hA
+    have hcount := BD_nat_finset_card_le_real_span A hA
       ((3 : ℝ)^n*(x-cylinderRadius n)) ((3 : ℝ)^n*y) hlo hhi
     rw [hc] at hcount
     change (W.card : ℝ) ≤ _
@@ -158,10 +181,10 @@ theorem BD_restricted_real_interval_grid (S : HitSchedule) (s : ℝ)
     _ ≤ ∑ a ∈ W, ENNReal.ofReal (threshold s n) :=
       Finset.sum_le_sum (fun a _ => BD_restricted_cylinder_bound S s hn a)
     _ = ENNReal.ofReal ((W.card : ℝ)*threshold s n) := by
-      simp [Finset.sum_const,nsmul_eq_mul,← ENNReal.ofReal_natCast W.card,
-        ← ENNReal.ofReal_mul (Nat.cast_nonneg W.card)]
+      rw [Finset.sum_const,nsmul_eq_mul,ENNReal.ofReal_mul (Nat.cast_nonneg W.card),
+        ENNReal.ofReal_natCast]
     _ ≤ _ := ENNReal.ofReal_le_ofReal
-      (mul_le_mul_of_nonneg_right (BD_meetingWords_card n x y hxy) (inv_nonneg.mpr (BD_weight_pos 0 n s).le))
+      (mul_le_mul_of_nonneg_right (BD_meetingWords_card n x y hxy) (inv_nonneg.mpr (BugeaudDurand.Contraction.BD_weight_pos 0 n s).le))
 
 #print axioms BD_ternaryNumerator_injective
 #print axioms BD_meetingWords_card
