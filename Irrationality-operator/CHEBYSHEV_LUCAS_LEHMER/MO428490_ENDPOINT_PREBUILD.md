@@ -368,3 +368,21 @@ This is the generic split/nonsplit alternative. The remaining E21 task
 is to identify which branch occurs from the Legendre symbol of D=c²−4,
 and E22 must specialize #K=q and encode q−χ exactly.
 All declarations are source candidates only; no native compilation.
+
+
+### E20/E21 source expansion
+
+Updated source:
+  MO428490_Prelean_QuadraticUnit.lean
+
+Additional candidate declarations:
+  tracePolynomial_factor
+  tracePolynomial_root_eq_or_inv
+  frobenius_traceUnit_eq_or_inv
+  traceUnit_order_dvd_card_sub_one_or_add_one
+
+The first pair identifies both roots as t and t⁻¹. The Frobenius
+algebra homomorphism over a finite base field preserves the quadratic
+equation and hence permutes this root pair. Its action yields the
+generic q−1/q+1 order alternative. The remaining character step must
+identify split versus nonsplit from LegendreSym(D,q).
