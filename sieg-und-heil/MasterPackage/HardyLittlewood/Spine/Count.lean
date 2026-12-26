@@ -20,9 +20,18 @@ theorem primeTupleCount_eq (H : ShiftPattern) (X : ℕ) :
   classical
   unfold primeTupleCount supportCount
   apply congrArg Finset.card
-  ext n
-  simp only [Finset.mem_filter, FiniteAffineSystem.PrimePatternAt,
-    ShiftPattern.toAffineSystem, Finset.forall_mem_image, AffineForm.eval, one_mul]
+  apply Finset.filter_congr
+  intro n _
+  constructor
+  · intro hp L hL
+    change L ∈ H.shifts.image (fun h => (⟨1, h⟩ : AffineForm)) at hL
+    obtain ⟨h, hh, rfl⟩ := Finset.mem_image.mp hL
+    simpa only [AffineForm.eval, one_mul] using hp h hh
+  · intro hp h hh
+    have hL : (⟨1, h⟩ : AffineForm) ∈ H.toAffineSystem.forms := by
+      change (⟨1, h⟩ : AffineForm) ∈ H.shifts.image (fun t => (⟨1, t⟩ : AffineForm))
+      exact Finset.mem_image.mpr ⟨h, hh, rfl⟩
+    simpa only [AffineForm.eval, one_mul] using hp ⟨1, h⟩ hL
 
 theorem forms_card (H : ShiftPattern) :
     H.toAffineSystem.forms.card = H.shifts.card := by
