@@ -78,7 +78,8 @@ private theorem kernel_sine_deriv (N : ℕ) (s : ℝ) :
     HasDerivAt (scaleKernel N) (-scaleSine N s) s := by
   induction N with
   | zero =>
-    simpa [scaleKernel, scaleSine] using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
+    rw [show scaleKernel 0 = fun _ => 0 by funext x; simp [scaleKernel]]
+    simpa [scaleSine] using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
   | succ N ih =>
     have hn : ((2 * N + 1 : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
     have he : -(Real.sin s * Real.cos s ^ (2 * N)) =
@@ -98,7 +99,8 @@ private theorem scaleCosine_deriv (N k : ℕ) (s : ℝ) :
       (-(∑ i ∈ Finset.range k, 2 * scaleCoeff N i * oddSine s i)) s := by
   induction k with
   | zero =>
-    simpa [scaleCosine] using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
+    rw [show scaleCosine N 0 = fun _ => 0 by funext x; simp [scaleCosine]]
+    simpa using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
   | succ k ih =>
     let m := ((2 * k + 1 : ℕ) : ℝ)
     have hm : m ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
@@ -151,7 +153,7 @@ theorem scaleKernel_expansion (N : ℕ) (s : ℝ) :
     unfold scaleKernel
     exact Finset.sum_eq_zero fun j _ => by
       rw [Real.cos_pi_div_two, zero_pow (Nat.succ_ne_zero _), zero_div]
-  have h₂ : scaleCosine N N (Real.pi / 2) = 0 := by simp [scaleCosine, hz]
+  have h₂ : scaleCosine N N (Real.pi / 2) = 0 := by simp only [scaleCosine, hz, mul_zero, Finset.sum_const_zero]
   have h := constant_of_zero_deriv hd s (Real.pi / 2)
   change scaleKernel N s - scaleCosine N N s =
     scaleKernel N (Real.pi / 2) - scaleCosine N N (Real.pi / 2) at h

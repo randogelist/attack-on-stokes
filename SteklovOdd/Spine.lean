@@ -57,6 +57,7 @@ import Spine.GrowingGrid
 import Spine.HeadSquare
 import Spine.HeadTrace
 import Spine.InteriorConcavity
+import Spine.InteriorEndpoint
 import Spine.Inventory
 import Spine.LastTriple
 import Spine.Lower
@@ -82,10 +83,12 @@ import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
+import Spine.ScaleEnergy
 import Spine.ScaleExpansion
 import Spine.ScaleFeature
 import Spine.ScaleGap
 import Spine.ScaleKernel
+import Spine.ScaleLimit
 import Spine.ScaleMass
 import Spine.ScaleProfile
 import Spine.ScaleSlope

@@ -67,7 +67,7 @@ private theorem nonzero_of_moment_pos {h : C(ℝ, ℝ)} (hp : 0 < moment h h) :
         have hx₀ : h x = 0 := by
           by_contra hn
           exact hzero ⟨x, hx, hn⟩
-        rw [hx₀, zero_mul]
+        exact mul_eq_zero_of_left hx₀ _
       _ = 0 := by simp
   exact hp.ne' he
 
