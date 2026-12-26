@@ -79,6 +79,7 @@ import Spine.HeadSquare
 import Spine.HeadTrace
 import Spine.InteriorConcavity
 import Spine.InteriorEndpoint
+import Spine.IntervalTrace
 import Spine.Inventory
 import Spine.LastTriple
 import Spine.Lower
@@ -134,6 +135,8 @@ import Spine.SixthPair
 import Spine.SmallGrids
 import Spine.Statement
 import Spine.SymVolume
+import Spine.TailBound
+import Spine.TailParity
 import Spine.TailThreshold
 import Spine.ThreeMode
 import Spine.TrialTools

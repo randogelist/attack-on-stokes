@@ -20,15 +20,18 @@ noncomputable def seriesPoly (v : ℕ → ℝ) (N : ℕ) (c : ℝ) : TrigPoly :=
 private theorem seriesPoly_sum (v : ℕ → ℝ) (N : ℕ) (c : ℝ) (g : ℕ → ℝ → ℝ)
     (hg : ∀ i, g i 0 = 0) :
     (seriesPoly v N c).1.sum g = g 0 c + ∑ i ∈ Finset.range N, g (i+1) (v i) := by
-  have hs : (seriesPoly v N c).1.support ⊆ Finset.range (N+1) :=
-    Finsupp.support_onFinset_subset
+  have hs : (seriesPoly v N c).1.support ⊆ Finset.range (N+1) := by
+    intro i hi
+    by_contra hn
+    rw [Finset.mem_range] at hn
+    apply Finsupp.mem_support_iff.mp hi
+    simp [seriesPoly, show i ≠ 0 by omega, show ¬i ≤ N by omega]
   rw [Finsupp.sum_of_support_subset _ hs g (fun i _ => hg i), Finset.sum_range_succ', add_comm]
-  simp only [seriesPoly, Finsupp.onFinset_apply, if_true, Nat.succ_ne_zero,
-    if_false, Nat.add_sub_cancel]
-  congr 1
-  refine Finset.sum_congr rfl ?_
-  intro i hi
-  rw [if_pos (Nat.succ_le_of_lt (Finset.mem_range.mp hi))]
+  refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl ?_)
+  · simp [seriesPoly]
+  · intro i hi
+    have h : i < N := Finset.mem_range.mp hi
+    simp [seriesPoly, h, Nat.succ_le_of_lt h]
 
 theorem seriesPoly_eval (v : ℕ → ℝ) (N : ℕ) (c x : ℝ) :
     trigEval (seriesPoly v N c) x = c + halfSeries v N x := by
@@ -39,8 +42,7 @@ theorem seriesPoly_energy (v : ℕ → ℝ) (N : ℕ) (c : ℝ) :
     dirichletEnergy (seriesPoly v N c) = 2 * halfCost v N := by
   rw [dirichletEnergy, seriesPoly_sum v N c (fun n a => (n : ℝ) * a ^ 2) (by simp)]
   simp [seriesPoly, halfCost]
-  <;> ring
-
+  ring
 
 theorem seriesPoly_half (v : ℕ → ℝ) (N : ℕ) (c : ℝ) :
     (∫ x in (0 : ℝ)..Real.pi, angularEnergy (seriesPoly v N c) x) = halfCost v N := by

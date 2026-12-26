@@ -54,8 +54,6 @@ theorem halfSeries_split (v : ℕ → ℝ) (N : ℕ) (x : ℝ) :
   unfold oddWave halfSeries
   refine congrArg₂ (· + ·) rfl (Finset.sum_congr rfl ?_)
   intro i _
-  change evenPart v N i * Real.cos (((2 * i + 1 + 1 : ℕ) : ℝ) * x) =
-    evenPart v N i * Real.cos (((i + 1 : ℕ) : ℝ) * (2 * x))
   rw [even_frequency_cast, mul_comm 2 (((i + 1 : ℕ) : ℝ)), mul_assoc]
 
 theorem halfCost_split (v : ℕ → ℝ) (N : ℕ) :
