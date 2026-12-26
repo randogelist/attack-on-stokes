@@ -1,6 +1,6 @@
 name = "Mo152672"
 version = "0.1.0"
-defaultTargets = ["Mo152672Prefix"]
+defaultTargets = ["Mo152672Prefix", "Mo152672NativeSolution"]
 fixedToolchain = true
 
 [[require]]
@@ -9,4 +9,9 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "Mo152672Prefix"
-roots = ["Mo152672.Main"]
+roots = ["Mo152672.Main", "Mo152672.Spine.Prefix"]
+
+# Standalone Mathlib proof and its exact MO-152672 statement check.
+[[lean_lib]]
+name = "Mo152672NativeSolution"
+roots = ["Mo152672.NativeSolution.Spine.Sobolev", "Mo152672.NativeSolution.main"]
