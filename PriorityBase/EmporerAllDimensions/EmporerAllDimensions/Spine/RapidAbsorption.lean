@@ -52,19 +52,22 @@ private def nextRow (P : rapidSpace →L[ℝ] rapidSpace) :=
 private def previous (P : rapidSpace →L[ℝ] rapidSpace) :=
   build _ (shift_control P (fun i => i-1) (by intro i; omega) 1)
 
+private theorem put_control :
+    Controlled (fun i => if i = 0 then ContinuousLinearMap.id ℝ rapidSpace else 0) := by
+  intro m k
+  refine ⟨k,1,fun x i => ?_⟩
+  by_cases hi : i = 0
+  · subst i
+    simp [rapidWeight]
+  · simpa [hi, mass_zero] using mass_nn k x
+
 private def put : rapidSpace →L[ℝ] rapidSpace :=
-  build (fun i => if i = 0 then ContinuousLinearMap.id ℝ rapidSpace else 0) (by
-    intro m k
-    refine ⟨k,1,fun x i => ?_⟩
-    by_cases hi : i = 0
-    · subst i
-      simp [rapidWeight]
-    · simpa [hi, mass_zero] using mass_nn k x)
+  build _ put_control
 
 private theorem row_put (x : rapidSpace) (i : ℕ) :
     row i (put x) = if i = 0 then x else 0 := by
   unfold put
-  rw [row_build]
+  refine (row_build _ put_control x i).trans ?_
   by_cases hi : i = 0 <;> simp [hi]
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
