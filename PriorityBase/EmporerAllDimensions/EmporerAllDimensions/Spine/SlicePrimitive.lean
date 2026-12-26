@@ -282,8 +282,8 @@ def primitive (j : Fin d) (P : Scalar d →L[ℝ] Scalar d)
     obtain ⟨s,C,hC,h⟩ := primitive_bound j k n
     let p := schwartzSeminormFamily ℝ (V d) ℝ
     have hp := schwartz_withSeminorms ℝ (V d) ℝ
-    have hs : Continuous (s.sup p) :=
-      Seminorm.continuous_finsetSup fun i _ => hp.continuous_seminorm i
+    have hs := Seminorm.continuous_finsetSup (s := s) (p := p)
+      (fun i _ => hp.continuous_seminorm i)
     obtain ⟨r,B,_,hb⟩ := Seminorm.bound_of_continuous hp ((s.sup p).comp P.toLinearMap)
       (hs.comp P.continuous)
     refine ⟨r, C * (B : ℝ), mul_nonneg hC B.coe_nonneg, ?_⟩
@@ -320,7 +320,7 @@ def of_average (avg : Scalar (d+1) →L[ℝ] Scalar d)
   intro f
   rw [direction_primitive]
   change ext (avg f) + (f - ext (avg f)) = f
-  rw [add_comm, sub_add_cancel]
+  exact (add_comm (ext (avg f)) (f - ext (avg f))).trans (sub_add_cancel _ _)
 
 end Primitive
 end EmporerAllDimensions.SlicePrimitive

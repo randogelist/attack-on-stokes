@@ -176,40 +176,60 @@ private theorem summable_decay : Summable decay := by
 
 def flatten (u : ℕ → rapidSpace) (n : ℕ) : ℝ := (u n.unpair.1).val n.unpair.2
 
+private def envelope (u : ℕ → rapidSpace) (m : ℕ) (p : ℕ × ℕ) : ℝ :=
+  rapidWeight (2*m) p.1 * (rapidWeight (2*m) p.2 * ‖(u p.1).val p.2‖)
+
+private theorem envelope_nonneg (u : ℕ → rapidSpace) (m : ℕ) (p : ℕ × ℕ) :
+    0 ≤ envelope u m p := by
+  unfold envelope rapidWeight
+  positivity
+
+private theorem envelope_row (u : ℕ → rapidSpace) (m i : ℕ) (C : ℝ)
+    (hi : rapidWeight (2*m+2) i * mass (2*m) (u i) ≤ C) :
+    (∑' j, envelope u m (i,j)) ≤ decay i * C := by
+  change (∑' j, rapidWeight (2*m) i * (rapidWeight (2*m) j * ‖(u i).val j‖)) ≤ _
+  rw [tsum_mul_left]
+  change rapidWeight (2*m) i * mass (2*m) (u i) ≤ decay i * C
+  unfold rapidWeight at hi
+  rw [pow_add, mul_right_comm] at hi
+  unfold rapidWeight decay
+  rw [one_div, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
+  exact hi
+
+set_option maxHeartbeats 600000 in
+private theorem envelope_bound (u : ℕ → rapidSpace) (m : ℕ) (C : ℝ)
+    (h : ∀ i, rapidWeight (2*m+2) i * mass (2*m) (u i) ≤ C) :
+    Summable (envelope u m) ∧ (∑' p, envelope u m p) ≤ (∑' i, decay i) * C := by
+  have hs (i : ℕ) : Summable (fun j => envelope u m (i,j)) :=
+    (show Summable (fun j => rapidWeight (2*m) j * ‖(u i).val j‖) from
+      (u i).property (2*m)).mul_left (rapidWeight (2*m) i)
+  have hb (i : ℕ) := envelope_row u m i C (h i)
+  have hd := summable_decay.mul_right C
+  have hc : Summable (fun i => ∑' j, envelope u m (i,j)) :=
+    Summable.of_nonneg_of_le (fun i => tsum_nonneg fun j => envelope_nonneg u m (i,j)) hb hd
+  have hG := (summable_prod_of_nonneg (f := envelope u m) (envelope_nonneg u m)).mpr ⟨hs,hc⟩
+  refine ⟨hG, ?_⟩
+  rw [hG.tsum_prod, ← tsum_mul_right]
+  exact hc.tsum_le_tsum hb hd
+
+private theorem flatten_term_le (u : ℕ → rapidSpace) (m n : ℕ) :
+    rapidWeight m n * ‖flatten u n‖ ≤ envelope u m (Nat.pairEquiv.symm n) := by
+  change rapidWeight m n * ‖(u n.unpair.1).val n.unpair.2‖ ≤
+    rapidWeight (2*m) n.unpair.1 * (rapidWeight (2*m) n.unpair.2 * ‖(u n.unpair.1).val n.unpair.2‖)
+  have hw := pair_weight n.unpair.1 n.unpair.2 m
+  rw [Nat.pair_unpair] at hw
+  rw [← mul_assoc]
+  exact mul_le_mul_of_nonneg_right hw (norm_nonneg _)
+
+set_option maxHeartbeats 600000 in
 theorem flatten_bound (u : ℕ → rapidSpace) (m : ℕ) (C : ℝ)
     (h : ∀ i, rapidWeight (2*m+2) i * mass (2*m) (u i) ≤ C) :
     Summable (fun n => rapidWeight m n * ‖flatten u n‖) ∧
     rapidMass m (flatten u) ≤ (∑' i, decay i) * C := by
-  let G := fun p : ℕ × ℕ => rapidWeight (2*m) p.1 *
-    (rapidWeight (2*m) p.2 * ‖(u p.1).val p.2‖)
-  have hn (p) : 0 ≤ G p := by unfold G rapidWeight; positivity
-  have hs (i : ℕ) : Summable (fun j => G (i,j)) :=
-    (show Summable (fun j => rapidWeight (2*m) j * ‖(u i).val j‖) from
-      (u i).property (2*m)).mul_left _
-  have hb (i : ℕ) : (∑' j, G (i,j)) ≤ decay i * C := by
-    unfold G
-    rw [tsum_mul_left]
-    have hi := h i
-    unfold rapidWeight at hi
-    rw [pow_add, mul_right_comm] at hi
-    unfold rapidWeight decay
-    rw [one_div, ← div_eq_inv_mul, le_div_iff₀ (by positivity)]
-    exact hi
-  have hd := summable_decay.mul_right C
-  have hc := Summable.of_nonneg_of_le (fun i => tsum_nonneg fun j => hn (i,j)) hb hd
-  have hG := (summable_prod_of_nonneg (f := G) hn).mpr ⟨hs,hc⟩
-  have he : (∑' p, G p) ≤ (∑' i, decay i) * C := by
-    rw [hG.tsum_prod, ← tsum_mul_right]
-    exact hc.tsum_le_tsum hb hd
-  have hle (n) : rapidWeight m n * ‖flatten u n‖ ≤ G (Nat.pairEquiv.symm n) := by
-    obtain ⟨⟨i,j⟩,rfl⟩ := Nat.pairEquiv.surjective n
-    rw [Equiv.symm_apply_apply]
-    change rapidWeight m (Nat.pair i j) * ‖flatten u (Nat.pair i j)‖ ≤ G (i,j)
-    simp only [flatten, Nat.unpair_pair, G, ← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (pair_weight i j m) (norm_nonneg _)
+  obtain ⟨hG,he⟩ := envelope_bound u m C h
   obtain ⟨h1,h2⟩ := subseries (f := fun n => rapidWeight m n * ‖flatten u n‖)
-    Nat.pairEquiv.symm Nat.pairEquiv.symm.injective
-    (fun _ => by unfold rapidWeight; positivity) hn hle hG
+    (g := envelope u m) Nat.pairEquiv.symm Nat.pairEquiv.symm.injective
+    (fun _ => by unfold rapidWeight; positivity) (envelope_nonneg u m) (flatten_term_le u m) hG
   exact ⟨h1,h2.trans he⟩
 
 /-- Sufficient uniform row bound for assembling a continuous map into s. -/

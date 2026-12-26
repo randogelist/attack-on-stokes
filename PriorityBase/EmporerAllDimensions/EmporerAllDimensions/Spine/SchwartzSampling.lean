@@ -159,7 +159,9 @@ private theorem away (c : rapidSpace) {x : V d}
 theorem interpolate_site (d : ℕ) [NeZero d] (c : rapidSpace) (n : ℕ) :
     interpolate d c (site d n) = c.val n := by
   have hx : dist (site d n) (site d n) < 1/3 := by rw [dist_self]; norm_num
-  rw [(nearby c hx).self_of_nhds, translate_site, smul_eq_mul, mul_one]
+  rw [(nearby c hx).self_of_nhds]
+  change c.val n • translate d n (site d n) = c.val n
+  rw [translate_site, smul_eq_mul, mul_one]
 
 private theorem interpolate_smooth (d : ℕ) [NeZero d] (c : rapidSpace) :
     ContDiff ℝ ∞ (interpolate d c) := by
@@ -168,7 +170,7 @@ private theorem interpolate_smooth (d : ℕ) [NeZero d] (c : rapidSpace) :
   by_cases h : ∃ n, dist x (site d n) < 1/3
   · obtain ⟨n, hn⟩ := h
     have ht : ContDiff ℝ ∞ (fun y => c.val n • translate d n y) :=
-      contDiff_const.smul (translate d n).smooth'
+      (translate d n).smooth'.const_smul (c.val n)
     exact ht.contDiffAt.congr_of_eventuallyEq (nearby c hn)
   · have hz : ContDiff ℝ ∞ (0 : V d → ℝ) := contDiff_const
     exact hz.contDiffAt.congr_of_eventuallyEq (away c h)
@@ -237,7 +239,7 @@ def sectionLinear (d : ℕ) [NeZero d] : rapidSpace →ₗ[ℝ] Scalar d where
     split
     · rename_i h
       exact mul_smul t (c.val h.choose) _
-    · exact (smul_zero t ℝ).symm
+    · rw [smul_zero]
 
 theorem section_bound (d : ℕ) [NeZero d] (c : rapidSpace) (k j : ℕ) :
     SchwartzMap.seminorm ℝ k j (sectionLinear d c) ≤
