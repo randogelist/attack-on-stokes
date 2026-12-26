@@ -1,0 +1,105 @@
+HITMAN #02 — B-Tier strong-candidate audit and paired-sign subclass
+26 Dec 2026 16:28 CET. Public root:
+https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality
+Exact statement OMA.S_minc_lih_wang_permanent_convexity_inequality.main.
+Root open; exact-ID GitHub PR search empty and root proof/disproof absent.
+Paper-level only. Separate Leaner-06 r4 sparse proof pass:
+https://github.com/randogelist/test/actions/runs/51955654353/job/160637355254
+It does not certify the full unrestricted chord.
+
+R6-A01: arbitrary signable opposite-pair cores, full chord.
+Let X=n(A-J), P(t)=per(J+t(A-J))/per(J).
+Assume rows and columns each split into opposite pairs, with any
+unpaired rows/columns zero. Representative core D can be rectangular.
+If D can be made entrywise nonnegative by negating whole rows/columns
+(equivalent to swapping representatives), all even coefficients of
+P(t) are nonnegative, all odd vanish. In fact P is convex on R;
+P(t)≤(1-t)+t P(1) for every 0≤t≤1.
+Proof: multilinearity gives
+ g_k=(n-k)!/n! sum_{|I|=|J'|=k} per(X[I,J']).
+Any zero row/col kills the term. In index subsets with an incomplete
+opposite row pair, switch the first incomplete pair's selected row to
+the other member. Fixed-point-free involution reverses sign of permanent
+(the induced reordering does not change it). All such terms cancel.
+Repeat for columns; full row pairs are preserved. Therefore odd k vanish
+and for k=2l only l complete row pairs and l complete column pairs remain.
+Each resulting permanent equals that of the corresponding D minor with
+each row and column repeated twice: the l negative row and l negative
+column signs cancel. If D signable, swapping representatives makes
+entries nonnegative without changing any doubled minor. Its permanent
+is nonnegative. P even with nonnegative even coefficients, so convex
+globally. Exact count and involutions are finite; no prime or asymptotic
+input. Can attach to existing Expansion.coeff on a future assigned worker.
+E.g. n=4k, u=(1,-1,1/2,-1/2) repeated k, v=(1,-1,1/3,-1/3) repeated k,
+X=3uv^T/4; A positive and doubly stochastic, all rows/columns modified,
+V=||A-J||_F²=(9/16)*(5/8)*(5/9)=25/128. Minimum A_ij≥1/(4n).
+This covers dense examples inside the intermediate V range, not just
+sparse rows or block diagonal matrices. Arbitrary dense signable D works.
+For D=[[1,1],[1,-1]] and n=4 the normalized coefficient numerator vector
+is [24,0,16,0,-8]/24. Thus dropping signability does not preserve
+coefficient positivity; this is NOT a chord counterexample. Proof via
+coefficient involution remains valid for any signed D.
+
+R6-A02: exact finite all-order WX, no prime or M149 hypothesis.
+Adapt the current project manuscript §20.1–3, §23, by removing even
+the prime/congruence requirement in the counting route. For n≥4 define
+ E=all-ones, u=2t in [0,1], d_n=n!/n^n,
+ Delta(t)=(1-t)+t per(A)/d_n-per(J+t(A-J))/d_n.
+ F(A,u)=2^(n-1)[(2-u)n!+u n^n per A]-per((2-u)E+nuA)
+       =2^n n^n d_n Delta(u/2).
+Set D0=2n, m=n², h=(4n⁴)^n, K=m(D0-1)+D0,
+ H=(1+h(D0 h)^K)^(D0^m).
+If F has a negative minimum mu over the compact doubly stochastic
+polytope times [0,1], then mu≤-1/H. Here is the full height argument:
+Birkhoff and Caratheodory express a minimizer on a simplex of at most
+(n-1)²+1 permutation vertices, take the least-dimensional product face
+of simplex and interval still attaining mu. In free barycentric
+coordinates (one eliminated) and u either fixed or free, the restricted
+integer polynomial G has a≤m variables, degree≤D0 and coefficient
+one-norm≤h. Each substituted A entry is affine with coefficient norm≤n²,
+so permanent expansion bounds norm by
+ n![2^(n-1)(3+n^(3n))+(3+n³)^n] ≤ h (n≥4).
+If a=0, mu negative integer. Otherwise boundary min strictly >mu.
+Minimize G(y)+epsilon sum_i y_i^(D0+1); for all sufficiently small
+epsilon>0 minimizer interior, G(y_epsilon)→mu. There
+ y_i^D0=-v partial_i G with v=1/((D0+1)epsilon).
+For every y^alpha, alpha_i<D0, reduce G*y^alpha by these substitutions
+until all exponents<D0, always reducing the first offending coordinate.
+Each replacement lowers total degree at least one, at most K steps
+per branch. The resulting D0^a square coefficient matrix T(v) over Z[v]
+has row coefficient one-norm≤h(D0 h)^K. Evaluation vector of monomials
+at y_epsilon, which contains 1, has eigenvalue G(y_epsilon).
+det(ZI-T(v)) is monic in Z and has coefficient norm≤H by row product
+bound. Choose its highest nonzero coefficient polynomial in v, Q(Z).
+Divide the determinant identity by that power of v, let v→infinity:
+Q(mu)=0. Strip any Z factors (mu≠0); constant term integer nonzero.
+If |mu|≤1, then 1≤H|mu|. This proves separation. F on the unit cube
+has max-norm Lipschitz constant D0 h by norm/degree.
+
+Choose deterministic even integer p>4D0 h H(1+m), with NO primality or
+congruence condition. For every doubly stochastic A, Caratheodory rounding
+of at most (n-1)²+1 convex weights to multiples of 1/p, rounding all
+except the first down and assigning remaining weight to first, constructs
+a nonnegative integer M with each row/col sum p, with ||M/p-A||∞≤m/p.
+Choose integer r in [0,p/2] nearest to p u/2, so |2r/p-u|≤1/p.
+Any negative minimum yields a sample whose F is negative, by gap≥1/H,
+Lipschitz and the chosen p. Conversely each sample is admissible.
+Hence exact fixed-n chord iff the following finite integer test holds
+for EVERY p-regular bipartite multigraph M, EVERY integer 0≤r≤p/2.
+Write x=p(p-r), y=nr, m_k(M) number of k-matchings with parallel edges
+distinguished. Expand per(x E+y M), and scale by (np²)^n. The test is
+
+ sum_{k=0}^n (n-k)! m_k(M) x^(n-k)y^k
+     ≤ n!(p-r)p^(2n-1)+r p^(n-1)n^n m_n(M).                 (WX02)
+
+Require this for every n≥4, together with the known order≤3 conclusion.
+This is one fully specified, finite-at-each-order integer inequality,
+not a new claim it holds. It is equivalent to the full root; no
+M149, prime distribution, RH, continuous equality ambiguity or another
+unproved bridge enters this counting version. Existing proved subclasses
+may be removed from test after confirming their precise proof scopes.
+The finite grid is huge; this does not yield practical enumeration for
+all orders. The sole mathematical WX is the universal signed matching
+comparison above. Native Lean transport remains separate; no A-Tier,
+no StrongStrong. This is a genuine paper-level Strong candidate with
+an explicit nontrivial finite reduction, not a likelihood guarantee.
