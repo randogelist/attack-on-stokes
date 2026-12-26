@@ -62,4 +62,40 @@ theorem comparison_of_moving_trials {k : ℕ} (hk : Odd k) {Γ : Set ℝ} {α : 
     steklovEig_upper_of_trials htrials
   exact ⟨hu.trans hl, fun heq => le_antisymm (heq.le.trans hu) hl⟩
 
+/-- Upper approximants already supply the nonempty lower trial family.
+A tangent to F and the reflected first-mode estimate produce the required
+matrix and sector bounds. Equality determines the value, leaving geometric
+rigidity as a separate task. -/
+theorem comparison_of_reflected_trials {k : ℕ} (hk : Odd k) (hk' : 0 < k)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    {F : ℝ → ℝ} {s q : ℝ} (hF : ContinuousOn F (Set.Icc 0 1))
+    (hdd : ∀ t ∈ Set.Ioo (0 : ℝ) 1, deriv (deriv F) t < 0) (hzero : F 0 = 0)
+    (hs : HasDerivAt F s α) (hpos : 0 ≤ s)
+    (hQ : ((k : ℝ) + 1) * q = 2 * Real.pi * F α)
+    (hr : ∀ p : TrigPoly, ReflectedBound (diskDensity Γ) F p)
+    (htrials : ∀ ε : ℝ, 0 < ε → ∃ u : Fin (k + 1) → TrigPoly,
+      TrialInjective (symArcs α (k + 1)) u ∧
+        ∀ c : Fin (k + 1) → ℝ, c ≠ 0 →
+          trialQuot (symArcs α (k + 1)) u c ≤ Real.pi / q + ε) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = Real.pi / q) := by
+  obtain ⟨hd, hsupport⟩ := reciprocal_support_data hF hdd hzero ha hs
+  have hf : 0 < F α := lt_of_le_of_lt (mul_nonneg ha.1.le hpos) (sub_pos.mp hd)
+  have hq : 0 < q := by
+    have hprod : 0 < ((k : ℝ) + 1) * q := by
+      rw [hQ]
+      exact mul_pos Real.two_pi_pos hf
+    exact pos_of_mul_pos_right hprod (add_nonneg (Nat.cast_nonneg k) zero_le_one)
+  have he : ((k : ℝ) + 1) * q = 2 * Real.pi * (F α - α * s + s * α) := by
+    rw [mul_comm s α, sub_add_cancel, hQ]
+  have hvol : 0 < volume Γ := by
+    rw [had.2.2]
+    exact ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ha.1)
+  obtain ⟨v, hv, _⟩ := htrials 1 one_pos
+  exact comparison_of_moving_trials (α := α) (F := F) hk hq
+    ⟨v, hv.transfer had.1 hvol⟩ (continuousOn_trialQuot had.1)
+    (fun u _ => moving_of_reflected hk' ha.1 had.1 had.2.1 had.2.2 hd hpos hq he
+      (fun t ht => (hsupport t ht).1) hr u) htrials
+
 end SteklovOdd

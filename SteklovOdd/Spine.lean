@@ -5,6 +5,7 @@ import Spine.Lower
 import Spine.MinMax
 import Spine.Modulation
 import Spine.Moments
+import Spine.ReflectedTrials
 import Spine.Resolvent
 import Spine.Sector
 import Spine.Statement
