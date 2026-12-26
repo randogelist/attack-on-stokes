@@ -119,9 +119,8 @@ def balancedMomentCompletenessOfRadialCompleteness
     (F : LanglandsFamily) {V : Type} (S : V → SatakeDatum)
     (C : SatakeRadialCompleteness F S) :
     SatakeBalancedMomentCompleteness F S :=
-  SoftATierExactPLSIBalancedMomentCompleteness.
-    balancedMomentCompletenessOfRadialCompleteness
-      F S C (radialToBalancedMomentAmplification S)
+  SoftATierExactPLSIBalancedMomentCompleteness.balancedMomentCompletenessOfRadialCompleteness
+    F S C (radialToBalancedMomentAmplification S)
 
 /-- The radial frontier therefore factors unconditionally through the positive
 balanced-moment frontier. -/
