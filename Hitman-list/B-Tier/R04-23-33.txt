@@ -1,0 +1,653 @@
+HITMAN B-TIER | ROUND 4 BATCH #23–33 (skip foundational hold #28)
+26 December 2026 11:45 CET cycle. All ten root pages open/no verified solution; exact-ID title PR searches empty, direct root proof/disproof 404 on upstream main. #26 one active competing agent, #23 recent work signal (direct snapshot no active agent); internal paper development only, no lease or external submission. Prior scoped finite checks preserved. Mathematical derivations, exact symbolic computation, scoped primary literature; no Lean compilation, new axioms or project goal change. No full root closure or priority claim.
+
+
+============================================================================
+
+# 23 brenti-poset-eulerian-log-concavity
+Page: https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity
+R4-A04 — exact symbolic proof-level finite receiver for
+ALL posets of excess≤3 (including ungraded, arbitrary n).
+Previous R3 graded excess≤7 replay and finite inflation
+templates preserved. Here proof independent of graded
+structure. Suppose a chain C of H vertices leaves exactly
+three outsider vertices. (≤2 already closed R2.)
+For outsider i let l_i count chain elements below it and
+u_i be the largest gap before all chain elements above it
+(i.e. H minus their count). In a linear extension its
+gap k lies [l_i,u_i]. Relabel naturally by inserting
+outsiders immediately after l_i chain vertices, ordering
+ties by a linear extension of outsider poset; this is
+natural and W independent of natural labeling (R3 order
+polynomial identity). Index i=0,1,2 in this label order
+so l_0≤l_1≤l_2. Outsider relations only i<j; if i<j
+in poset then u_i≤u_j. Conversely u_i<l_j forces
+i<j via chain. Include transitivity of these relations.
+
+Mark all distinct gaps among 0,H,l_i,u_i; compressed
+indices 0,...,h with 1≤h≤7 (≤8 marks).
+Let g_j≥0 be #unmarked gaps between successive marks.
+Each actual chain/poset gives a finite template:
+choose h 1..7, compressed l_i≤u_i, l sorted and union
+of marks exactly {0,...,h}; choose one of eight possible
+relations on three outsiders consistent with above.
+May include redundant templates, coverage all needed.
+Every linear extension = permutation of outsiders
+respecting their relations, partition of that permutation
+into contiguous runs of outsiders at same gap, then
+assign runs to strictly increasing actual gaps.
+Encode categories by even numbers2j (marked gaps) and
+odd2j+1 (interior gap family). For each run choose category
+within intersection [2l_i,2u_i] over its members,
+nondecreasing across runs, strict when category is even
+(marked gap cannot hold distinct runs). If r_j runs in
+interior family j, exactly binom(g_j,r_j) possible ordered
+distinct actual gaps realizing these assignments.
+Descent count: for first outsider i of each run, preceding
+chain vertex gives a descent iff actual gap>l_i, i.e.
+category>2l_i (no predecessor at gap0 is correctly zero).
+Every internal descent of run is ordinary outsider label
+decrease. Outgoing transition to next chain vertex is
+ascent because outsider label after l_i≤current gap.
+No other descents. Thus W has degree≤3 and EXACT
+symbolic formula
+ a_k(g)=Σ_{(permutation,run partition,category assignment):
+                  descents=k} ∏_j binom(g_j,r_j).
+No need to bound actual chain inflation lengths.
+a0=1; R2 proves k1 LC, so only a2²≥a1 a3.
+Multiply polynomials in multivariate binomial basis using
+ binom(x,a)binom(x,b)=Σ_{c=max(a,b)}^{a+b}
+   binom(c,a)binom(a,a+b−c) binom(x,c).
+For every finite template check coefficients of
+ a2²−a1a3 in that basis. EXACT executed JS:
+2521 templates, 74951 coefficient entries checked, zero
+negative, all a0=1. Independent topological-order
+enumeration with alternating g_j=0,1 validated each
+template's formula, no mismatches. Integer arithmetic:
+≤6·4·15³ placements, term multiplication per coefficient
+≤2^(sum(c)+sum(a))≤2⁹, absolute sum of both products
+≤2·81000²·512<2^53. Packing exponent vectors base7
+exact since total degree≤6; no rounding.
+Exact checker and expected output:
+https://github.com/randogelist/attack-on-stokes/blob/875685fe28d911475e2688ea13c414c50fbdfce9/Hitman-list/B-Tier/R04-23-excess3-replay.txt
+Nonnegative binomial coefficients imply inequality for
+ALL nonnegative integer chain expansion lengths. This
+closes unrestricted (ungraded included) excess3 via
+finite symbolic verification, not just finitely many
+poset sizes. No claim d≥4 or actual Lean proof.
+Primary prior width2 proof Alexandersson–Jal
+https://arxiv.org/abs/2410.00127. Root page still open;
+search surfaced recent work-in-progress signals, no
+external action and no solved proposal found.
+REMAINING OBLIGATION: ungraded excess≥4 and graded
+excess≥8 outside known composition classes.
+NEXT MOVE: generalize binomial-basis symbolic checker
+to d4 (template growth), seek universal coefficient
+nonnegativity or identify why this certificate fails.
+
+============================================================================
+
+# 24 DeterminantalConjecture.determinantal_conjecture
+Page: https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture
+R4-A04 — quantitative open-neighborhood receiver around
+already certified spectral hull points, genuinely beyond
+one-spectrum-circle/line subclasses.
+Suppose determinant z0=Σ_σ w_σ z_σ with permutation
+vertices z_σ=∏ (a_i+b_{σi}) and at least three noncollinear
+vertices z1,z2,z3 have weights≥w>0. Let h=min altitude
+of their triangle=2Area/max edge>0. For every unit complex
+support direction s, maxσ Re(s̄zσ)−Re(s̄z0)
+≥w h since projection width of triangle≥minimum altitude,
+and positive weights other vertices cannot hurt.
+Perturb both spectra by total sup-norm
+δ=max|Δa|+max|Δb|, keep U fixed. Let M=max|a|+max|b|.
+Operator norm perturbation≤δ; column-by-column telescoping
+determinant multilinearity + Hadamard gives
+ |det'−det|≤nδ(M+δ)^(n−1).
+Same bound for each permutation product (diagonal case).
+Thus if 2nδ(M+δ)^(n−1)<w h, every supporting direction
+still valid with positive margin. Interior hull persists,
+including both genuinely complex spectra, not just
+a circle/line or two-point restricted stratum.
+
+Explicit n4: a=(1,i,2,3), b=(1,0,0,0),
+U first column uniform modulus1/2. Rank-one projection
+det formula (R2) weights1/4 at four distinct values
+12i,6+6i,9i,8i; first three triangle altitude min3/√2,
+margin≥3/(4√2). M=4, δ≤1/2000 satisfies inequality.
+Perturb b'=(1,ε,2ε,iε), ε=1/4000, total δ=1/2000:
+each spectrum contains three distinct collinear real
+points and one off-axis point, so neither collinear nor
+concyclic. Strict margin also gives open neighborhood
+in both spectra and U by continuity. This proves an
+open two-complex-spectrum class of positive examples,
+not merely isolated cases. Scope complementary to
+R3 forest/unicyclic factor coupling and general negative
+universal minor-coupling Walsh obstruction.
+Recent Huang preprint https://arxiv.org/abs/2612.30246
+restricted circle/line theorem, not used here.
+REMAINING OBLIGATION: universal spectrum-dependent
+hull support inequality for all unitary interference.
+NEXT MOVE: quantify interior margin across factorizations
+and identify unavoidable boundary degeneracy.
+
+============================================================================
+
+# 25 WrittenOnTheWallII.GraphConjecture133.conjecture133
+Page: https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133
+R4-A04 — exact structural restrictions for C4-free diameter2.
+Write A adjacency, D diag degrees d_v, T adjacency of
+edges belonging to triangles. Every nonadjacent pair has
+exactly one common neighbor, adjacent pair 0 or1 (C4-free).
+So A²+A=J+D−I+T. Commute with A to get for nonadjacent
+u,v: d_v−d_u=(AT−TA)_{uv}; each entry AT,TA is 0 or1
+using unique common neighbor. Thus |d_v−d_u|≤1.
+Adjacent u,v without universal vertex must have common
+nonneighbor: otherwise N[u]∪N[v]=V. If both exclusive
+neighbor sets nonempty take x exclusive to u, y to v.
+They cannot be adjacent (C4 through u,v) nor share z,
+since z is neighbor of u or v under domination and
+then creates C4 using y or x and edge uv. Contradiction
+diam2. If one exclusive set empty, other endpoint
+universal. So every nonuniversal diam2 has degree spread≤2
+(by using common nonneighbor for adjacent pairs). If
+spread2, all min-max pairs adjacent, hence at least one
+extreme degree class singleton by C4-free.
+Exact local walk count:
+ Σ_{u∈N(v)} d_u = n−1+2t_v
+where t_v=#triangles incident to v (each adjacent triangle
+edge adds one extra 2-walk), l_v=d_v−t_v (R3).
+Thus regular diam2 has constant t and l, closed via
+R3 constant-local radius≤2. For triangle-free diam2,
+T=0 ⇒ nonadjacent pairs equal degree; complement connected
+unless original graph a join, triangle-free then complete
+bipartite, C4-free forces star (universal). Else regular.
+Hence entire triangle-free diameter2 subclass closes.
+For longest induced path with k≥3 vertices, endpoint
+neighbor outside path must chord to another path vertex
+or extend. Cannot chord second successor (C4), at most
+one triangle extra at predecessor and at most one extra
+per path vertex index≥3 (two give C4). Hence d(endpoint)≤k−1.
+So k≥δ+1; diam2 roots with avg l≤δ−1 close.
+For nonuniversal diam2 degree spread≤2, avg triangle
+incidence≥3 implies avg l≤δ−1. This covers new irregular
+high-triangle subcase, using real avg not floor.
+
+R4-A05 — balanced degree-spread-one large degree.
+For nonadjacent d_v=d_u+1, unique common w has high
+edge w-v triangular and low edge u-w bare by commutator
+sign above. Let H,L counts of high/low degree vertices,
+Δ=δ+1. For fixed high v, at most Δ adjacent lows and
+≤2t_v(Δ−2) nonadjacent lows (each of its triangular
+neighbors w has ≥2 incident triangle edges, so at most
+Δ−2 bare edges from w). Thus
+ HL≤HΔ+2(Δ−2)Σ_high t_v.
+With α=H/n, avg t≥[α(1−α)n−αΔ]/[2(Δ−2)]
+for Δ>2. If bound≥1+α then avg l=δ+α−avg t≤δ−1,
+so above induced path estimate yields root. Also
+n−1=δ²+#high neighbors−2t_u≥δ(δ−1) at min-degree u.
+For fixed ε≤α≤1−ε and sufficiently large δ, bound
+grows linearly in δ, so criterion holds. New closure
+balanced irregular degree-spread-one at large degree.
+Remaining imbalanced/low-degree and spread2 configurations.
+Earlier exact theorem and relevant source
+https://www.uhd.edu/documents/academics/sciences/ind-radius-hamiltonian-pathsdec.pdf
+preserved, no full solution or Lean check.
+REMAINING OBLIGATION: irregular low-triangle/imbalanced
+short-diameter residual and general radius/degree spread.
+NEXT MOVE: refine commutator bare-edge incidence
+inequalities and path extension around unique high/low
+extreme vertex.
+
+============================================================================
+
+# 26 Erdos128.erdos_128
+Page: https://lefttosolve.com/p/Erdos128.erdos_128
+Another active agent listed; internal paper development only.
+R4-A04 — exact boundary LP obstruction building on
+Bispo–Mendonça–Mota https://arxiv.org/html/2612.17292v1
+Theorem1.1 recent primary preprint: triangle-free
+minimum degree >n/3 gives sparse half (strict threshold
+only; not whole conjecture). Let G triangle-free δ≥n/3,
+C={v:degree v=n/3}. Seek z∈R^V with Σz=0,
+(Az)_v>0 for all v∈C. If feasible, perturb uniform
+weights w_v=1/n+ε z_v, all weighted degrees >1/3 for
+small ε. Rational approximation then even blowups
+preserve strict degree and triangle-freeness; use donor.
+As ε→0 limiting fractional half x_v∈[0,1] with
+Σx_v=n/2, Σ_{uv∈E}x_u x_v≤n²/50 after rescaling.
+Round exactly by varying two fractional coordinates ±t;
+cost concave if uv adjacent, linear otherwise, choose
+one endpoint of interval with nonincreasing cost.
+Iterate until at most one fractional left; none if even n,
+drop last fractional if odd (all edge terms nonnegative),
+gives floor(n/2) vertices, precisely LTS 2|V'|+1≥n.
+By Gordan/Farkas exact alternative infeasible iff
+∃ λ probability supported C with Aλ=c1. Summing
+(Aλ)_v=Σ_v λ_v deg(v)=n/3 implies c=1/3.
+Thus any boundary counterexample requires probability
+distribution on min-degree vertices giving EVERY vertex
+neighborhood mass exactly1/3. Impossible if C has
+isolated vertex, independent set, or max degree≤1:
+matching components force both endpoint λ weights1/3,
+total2j/3≠1. Also ≥2 connected bipartite components
+of C impossible: each contributes ≥2/3 (choose vertex
+from each side, opposite side must receive≥1/3).
+This is an exact LP classification of new boundary
+subcases, conditional on strict donor, not all δ=n/3.
+
+R4-A05 — strengthen via triangle-free one-vertex extensions.
+For each independent set I with |I|>n/3, add a new
+independent class v_I adjacent exactly to original I,
+no edges among added classes. Triangle-free automatically.
+Use original weights (1−εY)/n+ε z_v, Σz=0, new
+ε y_I≥0, Y=Σ y_I. At critical v need
+ (Az)_v+Σ_I y_I(1_{v∈I}−1/3)>0.
+New type initial weighted neighborhood |I|/n>1/3,
+so all strict for small ε if feasible. Rational blowup
+and compact limit (new masses vanish) again yield original
+sparse half. Farkas dual now: boundary counterexample
+must admit λ probability supported C with Aλ≡1/3
+AND λ(I)≤1/3 for EVERY independent I of ordinary
+cardinality>n/3. Stronger than first critical dual.
+Also λ gives fractional 3-coloring exactly by independent
+N(v) size n/3 sampled with law λ, each original vertex
+included with probability1/3. If each original dual
+has a violating large independent set, extension LP
+closes. No claim unrestricted δ=n/3 or smaller.
+REMAINING OBLIGATION: exclude strengthened dual or
+handle residual boundary, and arbitrary δ<n/3.
+NEXT MOVE: exact fractional-coloring/container analysis
+with large independent-set extensions, not external
+submission while another agent listed.
+
+============================================================================
+
+# 27 Erdos568.erdos_568
+Page: https://lefttosolve.com/p/Erdos568.erdos_568
+R4-A04 — sharp improved complement embedding via degree
+ordering and triangle linear count. For red graph Γ on
+N vertices with e>0, average red degree d and triangles
+T≤λ e, totally order vertices by (red degree,tie index).
+Orient edges high→low. For x put a_x=outdegree,
+b_x=#edges within outneighbors, D_x=max(deg x,2d).
+Exactly Σa=e, Σb=T (each triangle one highest vertex);
+ΣD≤Σ(deg+2d)=6e. Let
+ R=max_{a_x>0} a_x²/[D_x(a_x+2b_x)].
+Cauchy gives e≤√R Σ√[D_x(a_x+2b_x)]
+ ≤√[R·6e·(e+2T)], hence R≥1/[6(1+2λ)].
+At optimizing x, Caro–Wei α(Γ[outN(x)])≥
+a_x²/(a_x+2b_x), so choose independent set I, k≥1,
+D_x≤6(1+2λ)k, and all its red degrees≤deg x.
+Let H any m-edge graph no isolates. If k≥|V(H)|,
+embed H blue in I. Else map k highest-degree vertices
+to I arbitrarily (blue clique); remaining target degrees
+≤2m/(k+1). Greedy embed into host vertices of red
+degree≤2d (≥N/2); every already mapped vertex, including
+I, has degree≤D_x. Each step excludes ≤(2m/(k+1))D_x+
+|V(H)|−1 < N/2 when N≥(48λ+28)m. Thus any red graph
+T≤λ e has complement containing EVERY such H with
+N≥(48λ+28)m. e=0 trivial. Threshold proof handles
+arbitrary m, no maximum degree assumption on H.
+Optional optimized candidate host threshold t d,
+t>1, Σ D≤2(t+1)e and candidate fraction≥1−1/t:
+sufficient N≥[(4(t+1)(1+2λ)+2)/(1−1/t)]m.
+At t=1+√2, coefficient (24+16√2)λ+14+9√2;
+integer 48λ+28 simpler.
+
+For fixed 2-tree G on h≥3, G-free red Γ obeys
+T≤(h−3)e: repeatedly remove triangles of an edge
+lying in ≤h−3 live triangles. If nonempty core,
+every edge of a remaining triangle has ≥h−2 live
+third vertices, allowing greedy extension of one
+triangle into G's 2-tree construction: at most h−3
+already used third vertices at each step. Contradiction.
+Every edge retired once, removes ≤h−3 triangles.
+Hence R(G,H)≤(48h−116)m. Arbitrary graph of
+treewidth≤2 lies in spanning 2-tree on h=max(3,|G|),
+so same bound; contains prior DRC subclass only
+where applicable, not arbitrary 2-connected sparse.
+Primary Sep28 Barría preprint
+https://www.preprints.org/manuscript/202609.2254
+Thm1.2 establishes size-linear for K4-minor-free/2-trees
+with reported (624h−1816)m; above independent Cauchy
+receiver gives much smaller explicit constant, not
+claim priority or material beyond paper proof.
+General R3 residual must contain K4 minor, 2-connected,
+hereditary (2,3) sparse with quadratic clique Ramsey,
+not implied size-linear from treewidth result.
+REMAINING OBLIGATION: K4-minor-containing sparse
+forbidden graphs satisfying quadratic clique hypothesis.
+NEXT MOVE: look for bounded local subgraph density
+generalizing triangle bound, or stronger red core
+ordering with clique Ramsey constraints.
+
+============================================================================
+
+# 29 wilson-countably-categorical-locally-nilpotent-groups
+Page: https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups
+R4-A04 — rigidity of hypothetical perfect centerless
+characteristic p-factor Q (R3 reduction), a locally finite
+p-group of bounded exponent. In centerless Q, C_Q(F)
+infinite for every finite F: if finite choose for each
+nonidentity x of C_Q(F) an element y_x not commuting
+with it. Enlarged finite set then centralizer1, impossible
+since finite generated subgroup is finite p-group with
+nontrivial center (add one nontrivial element if needed).
+Recursively adjoining outside any already generated
+finite subgroup in its infinite centralizer constructs
+infinite abelian subgroup of C_Q(F). Bounded exponent
+implies infinite elementary abelian p-subgroup (e.g.
+by structure theorem for bounded torsion abelian groups);
+can take infinite-rank complement disjoint from any
+prescribed finite subgroup. Since Q perfect, no proper
+finite-index subgroup: coset permutation action has
+finite p-group image (locally finite p), necessarily
+perfect image trivial, hence stabilizer whole Q.
+In particular nonidentity centralizers infinite index
+and nontrivial conjugacy classes infinite.
+
+Build pairwise commuting c_i distinct nontrivial
+recursively centralizing all earlier c_j,x_j; choose
+x_i outside all C_Q(c_j), j≤i. Finite union of these
+infinite-index centralizers cannot exhaust Q: choose
+>i+1 coset reps for each and generate finite H containing
+these reps and c_j, then each relative centralizer in H
+size<|H|/(i+1), union <H. Thus [c_i,x_j]=1 iff i>j.
+This commutation half-graph proves order property
+(instability) and arbitrarily long strict centralizer
+chains. It does NOT prove IP or infinite burden alone.
+Finite centralizer dimension already excludes Q.
+R4-LIT — actual stronger model-theoretic tame case:
+Dobrowolski–Wagner 2020 Thm8.9
+https://eprints.whiterose.ac.uk/id/eprint/150463/1/wcat-finbdn11.pdf
+ω-categorical finite-burden group virtually finite-by-abelian.
+This property passes to interpretable characteristic factors,
+or apply theorem to Q directly via finite burden preserved
+under interpretation. No proper finite-index subgroup
+means Q finite-by-abelian; perfect forces abelian quotient
+trivial, hence Q finite, contradiction. Thus finite-burden
+case of locally nilpotent root closes relative to established
+theorem and R3 reduction/soluble Wilson theorem. But general
+ω-cat can have infinite burden; dividing out arbitrary
+characteristic subgroups requires actual definability as in R3.
+No unconditional all-groups result or Lean verification.
+REMAINING OBLIGATION: exclude perfect centreless
+characteristically simple p-factor with infinite conjugacy,
+infinite elementary centralizers, unbounded centralizer
+dimension and infinite burden.
+NEXT MOVE: exploit exact commutation half-graph and
+ω-cat finiteness of finite tuple types without assuming
+generic model-theoretic tameness.
+
+============================================================================
+
+# 30 CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+Page: https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+R4-A04 — exact split-prime quotient moment receiver
+from actual primary preprint Bhargava
+https://hexagonmath.org/pdf/2612.02815v1 Cor29(ii) pp55–56
+(read full PDF by research worker). For imaginary
+discriminants in fixed positive-density congruence family
+where rational prime ℓ split, let T=|Cl(K)[3]|,
+Q=|(Cl/⟨[𝔩]⟩)[3]|. Reported limits
+ E T=2,E T²=6,E Q=4/3,E Q²=22/9,E TQ=10/3.
+Let I=1 iff split ideal class is noncube (rank drops1),
+so Q=T(1−2I/3). Then E(TI)=1,E(T²I)=4.
+On I=1, S=T/3∈{1,3,9,...}, E(SI)=1/3,E(S²I)=4/9.
+Hence E[(S²−S)I]=1/9. As S−1≤(S²−S)/3,
+8/27≤liminf Pr(I=1)≤limsup≤1/3.
+On S≥3, S(S−1)≥2S and ≥6:
+ Pr(rank=1 and split class generates mod cubes)
+    liminf≥1/3−1/18=5/18;
+ Pr(rank≥2 and rank drop) limsup≤1/54.
+These concern rank mod cubes, NOT actual cyclic exponent.
+Same numbers in Cor30 for a different reflection event;
+no novelty claim for source. R3 rank moments retained.
+
+R4-A05 — fixed multi-split generation receiver.
+For s specified distinct split rational primes ℓ_i,
+Q=| (Cl/⟨[𝔩_i]⟩_{i=1}^s)[3]|. The cubic-field count
+in Cor29 proof imposes local type111 at each specified
+prime; independent local factors each multiply by1/3
+in count of eligible cubic characters, via congruence
+Davenport–Heilbronn (Bhargava–Varma
+https://arxiv.org/abs/1401.5875 and Taniguchi–Thorne
+https://arxiv.org/abs/2107.12819).
+Thus E(Q−1)=3^(−s) in fixed positive-density splitting
+family. Since Q−1≥2 whenever quotient rank positive,
+limsup Pr(specified classes fail to generate Cl/3Cl)
+≤1/(2·3^s). Weighted multi-split version of same reported
+Cor29(ii) pair-count proof, applying its product-local
+density for first (restricted) cubic, second unrestricted,
+gives E[(Q−1)(T−1)]=3·3^(−s).
+Subtract twice E(Q−1): E[(Q−1)(T−3)]=3^(−s).
+On rank≥2, T≥9, so
+ E[(Q−1)1_(rank≥2)]≤3^(−s)/6,
+ limsup Pr(rank≥2 and quotient rank≥1)≤3^(−s)/12.
+For rank1, Q−1 either0 or2:
+ (5/12)3^(−s)≤liminf Pr(rank1, all s classes cubes)
+ ≤limsup≤(1/2)3^(−s).
+This extension relies on exact product-local count scope
+of contemporary Bhargava report, not conjectural rank
+independence and not independently audited/Lean-replayed.
+Take discriminant X→∞ FIRST, s fixed, in fixed local
+splitting family. No inference to unrestricted empirical
+class group distribution or higher powers.
+
+REMAINING OBLIGATION: all higher cyclic and mixed moments
+of p-Sylow for arbitrary odd p, exact independence in
+ordinary fundamental-discriminant family (not splitting
+restriction only), and tightness/uniqueness of full law.
+NEXT MOVE: identify higher moment donors for multiple
+restricted class characters and actual cyclic exponents.
+
+============================================================================
+
+# 31 Erdos323.erdos_323.parts.i
+Page: https://lefttosolve.com/p/Erdos323.erdos_323.parts.i
+R4-A04 — cubic equal-sum collisions with fixed displacement
+controlled by imaginary quadratic norms, complementary
+to R3 near-mean. Let x,y∈[1,M]^3 ordered positive triples,
+Σx_i³=Σy_i³. h_i=y_i−x_i, X_i=x_i+y_i.
+Exact algebra gives 3Σ h_i X_i²=−Σ h_i³.
+For disjoint-multiset collisions all h_i nonzero and
+mixed signs; after exchanging x,y and permuting choose
+h₁,h₂>0,h₃<0. Fix h and X₃≤2M:
+ a X₁²+b X₂²=c>0
+with a=h₁,b=h₂,c=−h₃ X₃²−Σ h_i³/3 integral if a solution.
+Number positive integer solutions uniformly ≤6τ(ac):
+multiply by a; aX₁+X₂ sqrt(−ab) is algebraic integer
+in imaginary quadratic K=Q(sqrt(−ab)), norm ac.
+Its principal ideal has norm ac; #ideals of norm ac≤τ(ac)
+(prime splitting choices e+1 for split, ≤1 inert/ramified),
+each ideal has ≤6 unit multiples. Distinct (X₁,X₂)
+distinct algebraic integer, hence bound independent of
+quadratic discriminant. Since ac=O(M⁴), M^{o(1)} uniform.
+Thus each fixed h has O_ε(M^(1+ε)) collisions (parity omitted).
+Summing |h_i|≤H costs O(H³) vectors:
+ O_ε(H³ M^(1+ε)).
+For any pairing of disjoint triples with H≤M^(2/3),
+all such near-coordinate collisions at conjectural
+energy M^(3+ε) scale, independently of near-mean.
+R4-A05 — coarse rational directions. Write h=g v,
+g=gcd(|h_i|), v primitive. If max|v_i|≤D, #vectors
+h in box≤Σ_{r≤D} O(r²) floor(M/r)=O(MD²).
+Multiply fixed-h bound: O_ε(M^(2+ε) D²).
+So all primitive directions height≤M^(1/2), including
+gcd(h)≥M^(1/2) even for large displacement, controlled.
+Remaining sufficient cubic energy target only disjoint
+multisets, far mean (R3), each pairing some gap>M^(2/3)
+and primitive direction height>M^(1/2).
+Primary Wooley https://arxiv.org/pdf/1502.01944
+and Maynard 2026 survey https://doi.org/10.1112/jlms.70554,
+Mahler pointwise multiplicity obstruction; not full proof.
+ 
+R4-A06 — primitive tuple normalization for all k≥2.
+Let F(M)=#attained sums of positive box [1,M]^k,
+P(M)=#attained values with some positive primitive tuple
+gcd of all summands1. Every F value equals d^k times
+a primitive value; hence
+ F(M)≤Σ_{d≤M} P(floor(M/d))
+ ≤ D P(M)+ M^k Σ_{d>D} d^(−k)
+ ≪ D P(M)+M^k D^(1−k),
+with fixed k factor bound using ≤M^k tuple count or
+≤k(M/d)^k attained integers (constant harmless).
+If F(M)≥c_ε M^(k−ε) all large M, set
+D=ceil(M^(2ε/(k−1))) for small ε; tail negligible.
+Then P(M)≥c'_ε M^(k−ε−2ε/(k−1)).
+As ε arbitrarily small, P has near-full exponent iff F
+does. Allowing zero entries adds only O(M^(k−1)) values,
+so exact root equivalent to primitive positive focus
+(k1 elementary). Not pairwise coprimality. This is
+precise arithmetic reduction but no unstructured bound.
+REMAINING OBLIGATION: unstructured far cubic collisions,
+higher-k arbitrary primitive tuple image lower.
+NEXT MOVE: exploit large primitive displacement direction
+and mixed-sign norm pencils rather than rely solely
+on individual representation multiplicity.
+
+============================================================================
+
+# 32 Erdos483.erdos_483
+Page: https://lefttosolve.com/p/Erdos483.erdos_483
+R4-A04 — Fourier-energy sufficient criterion for
+structural Bohr exclusion (R3 symmetric modular coloring).
+Partition F_p* into nonempty symmetric sum-free A_i
+(or more generally COVER by symmetric sum-free sets B_i).
+For any one such B with α=|B|/p>0, normalized Fourier,
+ R(t)=p^−1 # {(x,y)∈B²:x−y=t}
+     =Σ_ξ |hat 1_B(ξ)|² cos(2π ξt/p).
+Parseval total energy α. For t∈B, R(t)=0 by sum-free
+(x=y+t with y,t in B). Seek common frequency carrier
+Λ⊂F_p* of size d, energy captured T_i and tail E_i
+outside {0}∪Λ, so T_i+E_i=α_i−α_i².
+If E_i<(α_i+α_i²)/3 (e.g. E_i≤α_i/3), and p>6^d,
+pigeonhole points t↦(ξt/p mod1)_ξ into 6^d cubes
+side1/6. Difference of distinct points gives nonzero
+t with all distances<1/6, cos≥1/2 on Λ.
+Hence each R_i(t)≥α_i²+T_i/2−E_i
+=(α_i+α_i²)/2−3E_i/2>0,
+impossible because t in SOME covering B_i.
+Thus p≤6^d. More general radius ρ with c=cos(2πρ)>0,
+condition α_i²+c T_i>E_i yields p≤ceil(1/ρ)^d.
+If Λ lies in bounded ℓ¹ integer combinations of d
+frequency generators (max ℓ¹ L), approximate generators
+to ρ/L, getting p≤ceil(L/ρ)^d.
+Consequently desired exponential bound would follow
+from every symmetric modular Schur-free partition having
+a cover by sum-free symmetric containers, each with
+sufficient spectral concentration on one shared low-rank
+bounded coefficient carrier, with d log(6L)=O(k).
+Container formulation avoids arbitrary random thinning
+of colors that destroys original Fourier concentration.
+Optimization small ρ reduces required captured fraction
+to roughly1/2. This is exact structural necessary
+high-dimensionality of isolated low-rank coverings, not
+evidence arbitrary partitions admit them.
+Primary Heule Schur Number Five
+https://cdn.aaai.org/ojs/12209/12209-13-15737-1-2-20201228.pdf
+standard Schur/modular setting; author-recorded external
+https://erdosproblems.ai/wiki/research/schur_number_growth/proof_sketch
+has general Bohr-avoidance pigeonhole bound and scoped arc
+classes, so no novelty of Bohr step; also notes failure
+of arbitrary Bohr-cell color-elimination. Contribution
+relative prior dossier: explicit Fourier-energy condition
+and rank/ℓ1/container receiver. No uniform low-rank result.
+REMAINING OBLIGATION: construct low-rank concentrated
+sum-free covering containers uniformly for arbitrary
+coloring, or independent exponential estimate.
+NEXT MOVE: control common carrier dimension using
+structured densities not just large spectrum Parseval.
+
+============================================================================
+
+# 33 gillibert-ggraph-lovasz
+Page: https://lefttosolve.com/p/gillibert-ggraph-lovasz
+R4-A04 — common cyclic quotient solves full abelian
+tag family without vertex-transitivity premise.
+Let G finite abelian generated by nontrivial cyclic
+subgroups H_s, each of order d≥2, and suppose there
+is a homomorphism φ:G→C_d whose restriction to every
+H_s is an isomorphism. Normalize generator t_s∈H_s
+by φ(t_s)=1. Let K=kerφ and W=φ^−1({0,1}).
+Each tagged coset intersects both K and t_0+K in
+exactly one element, yielding one labelled edge between
+these points. This auxiliary graph is bi-Cayley/Haar over
+K: identify layer1 with K via subtracting t_0, edges
+ x_0→(x+a_s)_1, a_s=t_s−t_0, including a_0=0.
+Differences generate K: express any k∈K as Σ c_s t_s;
+Σc_s≡0 mod d, so k=Σ c_s(t_s−t_0)
+because d t_0=0. Thus no hidden connectedness.
+Every directed Cayley graph on finite abelian K has
+Hamilton PATH for generating set of increments a_s:
+induct on adjoining generators. Directed path P in
+subgroup H starts0, ends z; upon adjoining a, quotient
+cyclic of order m, take P then step +a then translated P
+in next coset (start endpoint+a), repeat across m
+distinct cosets (commuting ensures translations preserve
+edges). Base trivial group, so all elements once and
+only positive listed increments, no inverse assumption.
+For directed path x_0,...,x_(|K|−1), form in auxiliary
+graph zigzag
+ x_0^1, x_0^0, x_1^1, x_1^0,...,x_last^1,x_last^0.
+The transition x_i^0→x_(i+1)^1 uses a_s increment,
+and layer1→same layer0 uses a_0=0. Visits every point
+of W exactly once. Every path edge corresponds to a
+different tagged coset; remaining unused tags have
+one representative in W0, select a loop there.
+Now R3 tagged-Euler equivalence: path plus loops connected
+with exactly two odd vertices, Euler trail lists ALL
+tags exactly once and adjacent tags intersect. Therefore
+original G-graph has Hamilton path. Works for d=2 as well
+when common quotient exists; duplicate tags can choose
+one path edge and handle duplicates by loops.
+In particular G=C_d^r with coordinate cyclic factors,
+φ sum of coordinates, full direct-product equal-order
+G-graph (Hamming-axis lines) solved. Elementary abelian
+G=F_p^r with ≤p nonzero generating tags: existence of
+nonzero functional not vanishing on any tag, since
+union of ≤p proper annihilator hyperplanes has at most
+1+p(p^(r−1)−1)<p^r elements (for r≥1, use actual tag
+count≤p). Normalize generators as above. More generally
+any number of tags avoiding a common hyperplane qualifies.
+If all H_s contain common subgroup T and quotient by T
+meets the common cyclic quotient condition, tagged cosets
+biject and preserve adjacency, so same theorem lifts.
+This is a nontrivial new structural subfamily, not full
+arbitrary abelian G-graph (functional may not exist and
+orders may differ), not Lean verified. Generalized
+dihedral/Haar path literature e.g.
+https://arxiv.org/abs/2204.05484 discusses known finite
+generalized dihedral paths; direct proof here handles
+the particular edge-labelled construction.
+
+R4-A05 — weighted hyperedge min-cut receiver general G.
+For each subgroup tag s of size h_s, let weighted cut
+λ_w=min_A Σ_{tags C meeting A and complement} 1/h_s.
+Positive weighted hyperedge cut is symmetric submodular;
+R3 atom argument: minimum smallest cut side ≤|G|/2,
+translate right to contain1; overlapping distinct
+right translates have smaller nonempty intersection
+and proper union; submodularity contradicts minimality.
+Hence translates disjoint/equal, atom is subgroup A.
+Exact formula
+ λ_w=min_{proper subgroup A<G}
+          Σ_{s:H_s not contained A} [A:A∩H_s]/h_s.
+For any partition into r≥2 parts, sum weighted cuts
+≥r λ_w, each crossing tag contributes (#parts met)/h_s≤1.
+Thus λ_w≥2 implies ≥2r≥2(r−1) crossing tags; R3 matroid
+union/intersection yields two tag-disjoint spanning
+trees, even connected subgraph, loops for unused tags,
+Hamilton cycle (≥3 tags). This can be sharper than
+R3 unweighted λ≥2 max h_s when subgroup orders vary.
+Also valid if some subset of tags already supplies
+spanning tree receiver, since additional tags can be
+assigned loops at any support group element. No universal
+λ_w bound (e.g. few large cyclic tags), so root remains.
+REMAINING OBLIGATION: arbitrary noncommuting tags,
+abelian groups lacking common injective cyclic quotient,
+cubic residual and weighted low-cut cases.
+NEXT MOVE: extract compatible common quotient or partial
+spanning support W with tag-disjoint edges, refine low-cut
+subgroup formula.
