@@ -14,6 +14,8 @@ import Spine.BandProfile
 import Spine.BandSplit
 import Spine.BandVariation
 import Spine.Concavity
+import Spine.ConeDefs
+import Spine.ConeIteration
 import Spine.CoreGrid
 import Spine.CosineBound
 import Spine.CosineChord
