@@ -41,6 +41,7 @@ theorem SATAKE_BALANCED_POWER_MASS_OF_RAMANUJAN
     (S : SatakeDatum) (h : SatakeRamanujan S) (k : ℕ) :
     satakeBalancedPowerMass S k = 2 * (S.rank : ℝ) := by
   classical
+  unfold SatakeRamanujan at h
   simp [satakeBalancedPowerMass, h, mul_comm]
 
 /-- Every off-critical global zero forces strict excess of one selected local

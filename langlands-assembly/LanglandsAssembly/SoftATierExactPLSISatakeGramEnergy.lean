@@ -115,6 +115,7 @@ theorem SATAKE_BALANCED_ENERGY_EQ_ZERO_IFF_RAMANUJAN
         _ = 1 := inv_mul_cancel₀ hrne
     nlinarith
   · intro hRamanujan
+    unfold SatakeRamanujan at hRamanujan
     simp [satakeBalancedEnergy, hRamanujan]
 
 /-- Power one is at the Ramanujan baseline exactly when Ramanujan holds. -/
