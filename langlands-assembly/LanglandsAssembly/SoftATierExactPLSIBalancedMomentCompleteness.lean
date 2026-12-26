@@ -43,6 +43,7 @@ theorem SATAKE_BALANCED_POWER_MASS_OF_RAMANUJAN
   classical
   unfold SatakeRamanujan at h
   simp [satakeBalancedPowerMass, h, mul_comm]
+  ring
 
 /-- Every off-critical global zero forces strict excess of one selected local
 balanced power mass over its Ramanujan baseline. -/
