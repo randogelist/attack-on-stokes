@@ -1,0 +1,143 @@
+HITMAN-LIST | B-TIER PREINDEX 81–90
+26 December 2026 | all ten screened active root IDs from Hitman-list/README.md
+Status: PAPER PRE-DERIVATION + SOURCE INDEX. No target proof, native build, compiler submission,
+literature-core axiom admission, A-Tierability, or external solve claim. Candidate donors require exact
+carrier matching and local hypothesis audit; source presence is not a native PASS. The project goal
+MMSM_ALL_DIMENSIONS_BOTH_DOMAINS is unchanged. Before starting any exact proof, recheck both public
+submission channels per register and compare the statement with original literature. No proof-body admits
+are used as mathematical evidence.
+
+Reusable source index:
+https://github.com/randogelist/attack-on-stokes/blob/main/A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md
+https://github.com/randogelist/attack-on-stokes/blob/main/A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md
+https://github.com/randogelist/attack-on-stokes/blob/main/A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md
+These are source maps with evidence boundaries (several prepared only). First-hit and prime-order
+historical evidence is scoped to its exact source pin; none of the new B81–B90 identities is built.
+
+================================================================
+#81 | refined-entrywise-closure-q-polynomial-graphs
+LTS: https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs
+Exact root: OMA.S_refined_entrywise_closure_q_polynomial_graphs.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/refined-entrywise-closure-q-polynomial-graphs.lean (read blob 070259b476a48f40bcfb02a5df227c95f276deda)
+Target in words: given a connected regular Q-polynomial finite graph with non-Hadamard-closed adjacency algebra W, find two equitable partitions forming a rectangular coordinate system (each pair of cells intersects in exactly one vertex).
+Paper source: https://arxiv.org/abs/2611.35480 (abstract confirms abelian-Cayley case only). Current Lean file was read. Older agent notes flag a potential translation problem; recheck source's degree-by-degree definition before proving. Do not treat a vacuous mistranslation as a solution.
+PRE-01 [paper identity]: For distinct eigenspaces let E_0,...,E_D be their projections; the adjacency algebra is their direct linear span of dimension D+1. Let z=E_1 and S be the finite set of distinct entries z_(u,v). Assume D>=1 and the exact displayed Q-polynomial span condition. All E_i lie in span of the D+1 Hadamard powers J,z,...,z^D. Equality of dimensions makes this span W. Polynomial evaluation on S has rank min(D+1,|S|) by Vandermonde interpolation. Thus |S|>=D+1, and W is Hadamard closed iff |S|=D+1: if closed, all higher powers belong to W, whose span then contains the |S|-dimensional full function algebra on S. If equality holds the truncated span is already that full algebra. D=0 is separate: W=span J in the connected nonempty case and is closed.
+PRE-02 [exact finite bridge]: For row and column partition-indicator matrices F:V×r and H:V×s, the desired conclusion is equivalent to A F=F B and A H=H C for integer quotient matrices B,C, plus F^T H=J_(r,s), with r,s>=2 and each row of F,H one-hot. The latter identity makes V bijective to Fin r × Fin s and forces |V|=rs. Conversely these equations are exactly equitable counts and singleton intersections.
+OPEN B81: Given |S|>D+1 and the spectral hypotheses, produce the one-hot matrices satisfying both quotient equations and cross Gram J, or a genuine counterexample. No assumption of an adjacency Cartesian-product factorization.
+DONOR CANDIDATE: exact finite GP/Gram machinery and finite matrix rank / projector identities; check source signatures (FRONTIER_WITNESS DFT and DualGP packetScore_completion / normalEquation_mass from prior NDS work); these are candidate tools only, no graph partition theorem imported. First Lean subgoals: Vandermonde rank over complex scalars, E_i basis, adjacency-invariant partition carrier.
+
+================================================================
+#82 | ban-linial-internal-partitions-eight-regular
+LTS: https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular
+Exact root: OMA.S_ban_linial_internal_partitions_eight_regular.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/ban-linial-internal-partitions-eight-regular.lean (read blob 45b5f01bfc92c04d64627da36a3bfd6ffe4c7bdf)
+Target in words: every finite 8-regular graph with at least 16 vertices admits a Boolean partition into two nonempty classes with at least four same-class neighbors per vertex.
+Primary external sources: https://arxiv.org/abs/2612.27709 establishes n=16; https://arxiv.org/abs/2610.19014 establishes all n>=10^7. These are literature results, not native certificates. LTS mentions a sharper preprint cutoff 500000; verify separately before using.
+PRE-01 [paper exact equivalence]: an internal partition exists iff there are two disjoint nonempty sets A0,B0 whose induced subgraphs each have minimum degree >=4. Forward direction takes the two parts themselves. Reverse: among all bipartitions (A,B) extending A0⊆A,B0⊆B, minimize the finite number of crossing edges. Each core vertex has >=4 own neighbors. If v is not in either core, flipping v preserves constraints and changes crossing count by deg_own(v)-deg_cross(v). Minimality implies own>=cross, so v is stable. This proof includes disconnected graphs.
+PRE-02 [finite certificate]: with x_v∈{-1,1}, crossing edges = (|E| - sum_{uv∈E} x_u x_v)/2; one-site stability precisely x_v(Ax)_v>=0. A pair of disjoint 4-cores is a simple verifiable seed, never a proof for arbitrary order.
+OPEN B82: for every 8-regular G with n>=16 construct two disjoint nonempty induced min-degree-four cores. Alternatively prove complete finite range after a faithfully formalized literature cutoff. Existing cutoff alone is not a finite certificate for the middle range.
+DONOR CANDIDATE: GGH finite certificate architecture and DualGP finite quadratic score identities; only algebraic finite objective infrastructure, not existence of two cores. First Lean subgoals: finite constrained cut minimizer, crossing-edge flip identity, core invariance.
+
+================================================================
+#83 | gillibert-arc-transitive-brooks
+LTS: https://lefttosolve.com/p/gillibert-arc-transitive-brooks
+Exact root: OMA.S_gillibert_arc_transitive_brooks.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/gillibert-arc-transitive-brooks.lean (read blob 5a3aea468235fd046761b18b8f619259482c004e)
+Target: connected finite arc-transitive graph degree d>=4, excluding exactly K_(d+1), Petersen line graph, C13(1,5), has chromatic number <=d-1.
+Primary problem note: https://github.com/Gillibert/ConjecturesGillibert/blob/main/arc_transitive_brooks_conjecture.tex. LTS reports d>=13 follows from known clique estimates plus vertex-transitive colouring theorem; do not omit that range from Lean target without a verified literature bridge.
+PRE-01 [paper identity]: For q=d-1 and finite graph G=(V,E), the count of proper q-colourings is
+    P_G(q)=sum_{F⊆E} (-1)^|F| q^{c(V,F)},
+where c(V,F) counts connected components, isolated vertices included. Derive by multiplying (1-1_{colour(u)=colour(v)}) over edges, expanding and summing over all maps V→Fin q: each selected F imposes equality on its components. Thus strict positivity is equivalent to the target colourability.
+PRE-02 [symmetry]: Aut(G) permutes edge subsets and preserves |F| and c(V,F); each term can be weighted by orbit size rather than enumerating all subsets. This is a finite exact orbit certificate. It can handle concrete candidate counterexamples by showing P_G(d-1)=0 with adjacency and automorphism witnesses and excluding the three explicit graphs. A structural alternative is one independent set S such that G-S is (d-3)-degenerate; reverse degeneracy ordering gives d-2 colours on the remainder and the last colour on S. This alternative is sufficient, not necessary.
+OPEN B83: establish positivity for arbitrary eligible G (or find certified P_G(d-1)=0 outside exceptions), not just finitely many tested orders or Cayley graphs. The d<=12 slice is bounded degree, not bounded vertex count.
+DONOR CANDIDATE: finite rank/indicator sums from GGH and exact finite group action/DFT orbit machinery; no native arc-transitive colouring interface identified. First Lean subgoals: product-to-subset expansion and quotient component map count.
+
+================================================================
+#84 | Erdos693.erdos_693
+LTS: https://lefttosolve.com/p/Erdos693.erdos_693
+Exact root: Erdos693.erdos_693
+Formal source: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/693.lean
+Target: there exists one natural exponent C, independent of fixed k>=2, such that eventually in n consecutive elements of A_n,k={x∈[n,n^k]: exists divisor d∈(n,2n) of x} are separated by at most (log n)^C. No demand on gaps before min A or after max A.
+PRE-01 [paper exact identity]: for integer interval (x,x+H] contained in [n,n^k] set I_d(t)=1_{d|t}, D(t)=sum_{n<d<2n}I_d(t). The arithmetic count
+  T(x,H)=sum_{n<d<2n}(floor((x+H)/d)-floor(x/d))
+counts incidences. Number of actual hits = sum_t 1_{D(t)>0}. Its second moment
+  U(x,H)=sum_{d,e}(floor((x+H)/lcm(d,e))-floor(x/lcm(d,e)))
+equals sum_t D(t)^2. Cauchy yields #hits >=T^2/U if T>0.
+PRE-02: exact union hit count by inclusion-exclusion over all nonempty subsets J of divisor window, replacing d by lcm(J) and weighting (-1)^(|J|+1). The individual bound T=H sum_d 1/d + O(n) has an error swamping a polylogarithmic H. This explicitly identifies the failure of bare averaged density.
+OPEN B84: for some fixed C and every fixed k>=2, prove T(x,floor((log n)^C))>0 uniformly for x∈A_n,k with x+floor((log n)^C)≤max A_n,k; if the full interval does not fit, the remaining gap to max A_n,k is already smaller. Sufficient stronger route uses every internal interval between min A and max A. Need a genuine uniform in x short divisor-window estimate, not the global mean. 
+DONOR (source inspected, no current native pass inferred): attack-on-primes/DivisorComplement.lean, FactorExtrema.DivisorComplement.divisor_mul_complement and complement_dvd_iff; can reindex products t=d e. Candidate AHVRPNT/BKQRH moving-window estimates do not supply joint divisor hits without a new bridge. First Lean subgoals: floor counting, lcm intersection, finite second moment.
+
+================================================================
+#85 | Erdos544.erdos_544.parts.i
+LTS: https://lefttosolve.com/p/Erdos544.erdos_544.parts.i
+Exact root: Erdos544.erdos_544.parts.i
+Formal source: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/544.lean
+Target: R(3,k+1)-R(3,k) tends to positive infinity as k→∞.
+PRE-01 [paper bound]: write N_k=R(3,k)-1, the largest order of a triangle-free graph with independence number <=k-1. Disjoint union of extremal graphs gives N_(k+l-1)>=N_k+N_l, hence R(3,k+l-1)>=R(3,k)+R(3,l)-1. With l=2 this gives consecutive increments >=2, which does not imply divergence.
+PRE-02 [new explicit sufficient extension receiver]: Let G_k be an extremal graph of order N_k. Choose independent neighborhoods J_1,...,J_M⊆V(G_k). Add M mutually nonadjacent vertices v_i with neighborhood J_i. No triangle arises, because each J_i independent. Every independent S⊆V(G_k) extends by at most #{i : J_i∩S=∅}, and this many new vertices are simultaneously addable. Thus exact independence number of extension is max over independent S of (|S|+#{i:J_i∩S=∅}). If this is <=k, then N_(k+1)>=N_k+M.
+OPEN B85: construct such neighborhood families with M=M_k→∞ eventually for all k, or another extension achieving same growth. In particular every maximum independent S of size k-1 may miss at most one J_i. A family working only for an infinite subsequence does not prove Tendsto.
+DONOR CANDIDATE: exact finite incidence/counting and GGH certificate architecture; no imported extremal Ramsey bound. First Lean subgoals: disjoint graph sum and alpha decomposition; extension's triangle-free and independent-set exact maximum.
+
+================================================================
+#86 | Erdos761.erdos_761.parts.i
+LTS: https://lefttosolve.com/p/Erdos761.erdos_761.parts.i
+Exact root: Erdos761.erdos_761.parts.i
+Formal source: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/761.lean
+Target: for every k exists m such that finite graph χ>=m admits an orientation whose every (k-1)-colouring has a monochromatic directed cycle (k>=2; k=0,1 separate). Original source defines Dicolorable universally over orientations then existentially over colourings. Do not invert these quantifiers.
+PRE-01 [paper sufficient bound]: choose each edge orientation independently and uniformly. In a fixed vertex subset S inducing e(S) edges, each acyclic orientation admits a total topological order; at most |S|! distinct acyclic orientations. Hence P(S acyclic)<=min(1, |S|! / 2^e(S)).
+For a map c:V→Fin(k-1), classes S_i have disjoint internal edge sets, so probabilities multiply. A union bound shows existence of an orientation defeating all (k-1)-colourings whenever
+  sum_{c:V→Fin(k-1)} product_i min(1, |S_i|!/2^{e(S_i)}) <1.
+PRE-02: can sharply replace |S_i|! by the exact number a(G[S_i]) of acyclic orientations, and obtain a weighted counting criterion. For any one fixed c, exact bad orientation count is 2^{e_cross(c)} * product_i a(G[S_i]); divide by 2^{|E|}.
+OPEN B86: show sufficiently large χ forces such a criterion on G or on a subgraph (then extend orientation; any acyclic colouring of G would restrict to one of subgraph), or find another orientation theorem. High χ alone has not yet been translated into this bound; sparse high-χ graphs need particular care.
+DONOR CANDIDATE: Measureman finite union/countable conjunction machinery and finite probability; source register BTierLeanTreeMirror.MMSM has generic restriction and mass-exhaustion tools, not this finite orientation estimate. First Lean subgoals: topological order of acyclic finite digraph; finite orientation counts; union bound.
+
+================================================================
+#87 | Kourovka.1.40.kourovka_1_40
+LTS: https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40
+Exact root: Kourovka.«1.40».kourovka_1_40
+Formal source: https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Kourovka/1_40.lean
+Target: product of two normal Engel subgroups H,K is Engel in an arbitrary group G (H⊔K=⊤).
+PRE-01 [paper exact quotient]: A=H∩K normal, [H,K]⊆A; G/A≅(H/A)×(K/A) is Engel (quotients of Engel groups are Engel and the direct product of two Engel groups is Engel, taking max of two killing lengths). Hence for each x,y some iterated [x,_n y] lies in A. The remaining requirement is local Engel action of any y∈G on elements of A.
+PRE-02 [unconditional paper subcase]: if A is abelian, write A additively and y=hk. Conjugation actions T_h,T_k commute on A because [h,k]∈A acts trivially there. For each a∈A, (T_h-I)^r a=0, (T_k-I)^s a=0 for some r,s by Engel in H and K. The identity
+  T_h T_k-I = (T_h-I)+(T_k-I)+(T_h-I)(T_k-I)
+shows (T_h T_k-I)^{r+s-1}a=0 (each commuting monomial has total degree at least r+s-1, so at least r powers of the first factor or s of the second). This kills all commutators after PRE-01.
+PRE-03 [extension]: the same argument works if A is nilpotent of finite class, descending its lower central series. On each A_i/A_(i+1), the factors' actions commute since [A,A_i]⊆A_(i+1); the local Engel vanishing comes from H,K and passes to quotient. Concatenate finitely many depths to reach 1.
+OPEN B87: handle arbitrary possibly nonnilpotent common Engel intersection, i.e. prove local Engel action of hk on A without a finite central series. This does not follow from the quotient alone. In particular no uniform bound on commutator lengths is assumed for H or K.
+DONOR CANDIDATE: abstract finite-iterate first-return/certificate identities in attack-on-collatz/AttackOnCollatz/Constructive27.lean only as proof-architecture analogue; no native commutator-action donor located. Use Mathlib normal product, quotient, lower central series, and commuting endomorphism/binomial tools. First Lean subgoals: local nilpotence under sum/product of commuting operators and abelian-intersection theorem.
+
+================================================================
+#88 | wp-are-there-infinitely-many-cullen-primes
+LTS: https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_cullen_primes.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-are-there-infinitely-many-cullen-primes.lean (read blob d59fb2e325c6a745b0a5f91ccece64e8ca12ee7a)
+Target: infinitely many n with C_n=n·2^n+1 prime; n=0 is harmless (C_0=1).
+PRE-01 [paper exact residue sieve]: for odd prime q let d=ord_q(2), d|q-1. For each r=0,...,d-1, q|C_n iff
+  n≡r (mod d) and n≡-2^{-r} (mod q).
+Since gcd(q,d)=1, each r corresponds to one residue modulo qd by CRT; total exactly d bad residues and density 1/q. For q=2 no C_n divisible. For a finite prime set Q, take L=lcm_{q∈Q}(q ord_q(2)); compute the union of forbidden residue classes in Z/L and hence the exact finite survivor density. No unjustified product law across the periods.
+PRE-02: for n>=1, C_(n+1)>C_n and odd; primality iff minFac C_n=C_n (or no q≤sqrt(C_n) divides it). Finite survivor n does not prove primality unless the tested prime bound reaches sqrt(C_n).
+OPEN B88: unboundedly many n surviving the moving prime bound up to sqrt(C_n), or a stronger primality witness. Finite fixed-period sieving does not imply this growing-bound survival and no ordinary PNT implies it.
+DONORS (source checked, candidate attachments): attack-on-primes/FactorExtrema.lean, FactorExtrema.maxProperFactor_eq_one_iff_prime; attack-on-primes/PrimeRootDecomposition.lean, primeStep_injective_on_primes uses multiplicative orders, but the Mersenne-specific fact is not a Cullen theorem. First Lean subgoals: periodicity via order, CRT restriction and exact residue cardinality; cofinal minFac criterion.
+
+================================================================
+#89 | wp-are-there-infinitely-many-kummer-primes
+LTS: https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_kummer_primes.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-are-there-infinitely-many-kummer-primes.lean (read blob 7bbf880f2bd53d3474e9bfa8b938c8cdaabb3ae9)
+Target: infinitely many n with K_n=P_n-1 prime, where P_n=∏_{i=0}^{n-1} Nat.nth Nat.Prime i (the index is a count of primes, not an upper cutoff). n=0 gives 0, n=1 gives 1; start n>=2.
+PRE-01 [paper exact identity]: K_(n+1)=p_(n+1) K_n+p_(n+1)-1, using one-based prime indexing p_1=2. For every prime q<=p_n, K_n≡-1 mod q. Thus every prime factor of K_n is >=p_(n+1) and if K_n composite then K_n>=p_(n+1)^2; K_n is strictly increasing for n>=1. Every fixed finite set of primes eventually cannot obstruct K_n.
+PRE-02: Define T_n(B)=#{q prime:p_n<q<=B and q|K_n}. Then for n>=2 K_n prime iff T_n(floor sqrt K_n)=0, exact since any composite has a prime factor at most sqrt. Also K_n mod q can be computed as finite product residue, so the no-hit check avoids expanding the full integer if a selected q is tested.
+OPEN B89: prove for arbitrarily large n the entire moving gap (p_n,sqrt K_n] has zero divisibility hits. The automatic unbounded least-factor lower bound holds for every K_n, including composites; it gives no cofinal primality.
+DONORS (source checked, not native attachment): attack-on-primes/FactorExtrema.lean, FactorExtrema.maxProperFactor_eq_one_iff_prime; attack-on-primes/MinFacGP.lean, MinFacGP.Analytic.ANALYTIC_MINFAC_ENCODING and MinFacGP.MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE. The finite divisor Laplace identity retrieves minFac, not a prime-count witness. First Lean subgoals: prime enumeration order, recurrence, coprimality with primorial, square-root composite bound.
+
+================================================================
+#90 | wp-are-there-infinitely-many-newman-shanks-williams-primes
+LTS: https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_newman_shanks_williams_primes.main
+Formal source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-are-there-infinitely-many-newman-shanks-williams-primes.lean (read blob 882295fee3e1885a1492be65b1187887d4312e9e)
+Target: infinitely many primes of form S_(2m+1), with S_0=S_1=1 and S_(n+2)=2S_(n+1)+S_n.
+PRE-01 [paper exact identity]: Let α=1+√2, β=1-√2. Then S_n=(α^n+β^n)/2, by the recurrence and initial values. For odd positive r and j positive,
+  α^(jr)+β^(jr)=(α^j+β^j) * sum_{t=0}^{r-1} (-1)^t α^{j(r-1-t)} β^{jt}.
+The quotient is an integral symmetric polynomial in X=α^j,Y=β^j, hence an integer since X+Y=2S_j and XY=(-1)^j. Thus S_j divides S_(jr). S_n strictly increases for n>=1, and S_1=1. If an odd index n>1 is composite, write n=jr with j,r odd >1; then S_j is a proper divisor >1. Every NSW prime therefore has odd prime index. No restriction is placed on primes at even indices, which are outside the target.
+PRE-02: matrix M=[[2,1],[1,0]] gives tr(M^n)=2S_n, det(M)=-1. This yields an integer-only recurrence checker and modular period certificate. Strict monotonicity on n>=1 identifies infinitude of prime values with cofinal odd prime index survival.
+OPEN B90: prove arbitrarily large odd prime l with minFac S_l=S_l, or disprove. Prime index is necessary, not sufficient, and primitive prime divisors do not imply whole-term primality.
+DONOR CANDIDATES: MO428490_NATIVE_ORDER_B-TIER.txt finite Lucas trace architecture (candidate only, not verified here); attack-on-primes/FactorExtrema.lean, FactorExtrema.maxProperFactor_eq_one_iff_prime (source verified, no new compile). First Lean subgoals: integer matrix recurrence, symmetric quotient polynomial via odd-power factorization, strict growth and cofinal prime-index reduction.
