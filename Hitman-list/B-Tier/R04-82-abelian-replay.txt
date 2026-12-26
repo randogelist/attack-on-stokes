@@ -1,0 +1,393 @@
+HITMAN B-TIER | R04 #82 | ALL ABELIAN CAYLEY GRAPHS
+Paper/computational partial theorem: every simple 8-regular abelian Cayley graph of order >=16 has an internal partition. Disconnected graphs allowed. General root remains open. No Lean/CI/submission.
+
+Prior R3: all circulants n=16..256 (23,802,159 verified representative sets, exact direct masks or quarter-character certificates) and all abelian Cayley n>256 via quarter-box characters. See R03-82-circulant-replay.txt and R03-74-83.txt, commit 90ae65a07a9c43f05be0b027a9e35e6b6a8bf839.
+For cyclic-image partition, choose consecutive arcs floor(d/2),ceil(d/2) in Z/d. An inverse pair with circular step <=floor(d/4) provides at least one neighbor on same side at every point; a killed pair provides two. Killed involution provides one. The quotient neighbor multiset from every lift is the same; multiplicity must be counted even when steps project to zero or coincide.
+
+New group coverage: let r=dim(G/2G), i=#connection involutions, i even. A nonzero binary character works whenever <=4 of the eight connection elements map to 1. If r>=3, average among nonzero functionals <=8·2^(r−1)/(2^r−1)<5. If r=2 and none works, three counts all >=5, sum twice #elements of nonzero image <=16. Thus all eight have nonzero image, image class multiplicities (2,3,3). Each odd class contains an involution, and these two independent involution images force 2-Sylow C2² (higher cyclic 2-power factors contribute no involution image). There are exactly two connection involutions, one in each odd class, and one inverse pair in each class. Normalize involutions to basis; pairs have nonzero steps in odd factor K. For |K|>16 quarter-box proof on phases of any TWO pairs finds nontrivial character on K; two killed involutions and at least one internal neighbor from each chosen pair suffice. For |K|<=16, K sizes 5,7,9,11,13,15 from n>=16. Noncyclic K=C3²: nonzero functional kills one pair and the involutions. Cyclic K: finite verifier tries all three pair-step reps modulo sign, and exact chars on C2²×C_|K|, all 783 pass.
+
+Remaining r<=1: noncyclic abelian group has odd-prime quotient F_p^s with s>=2. All involutions killed. If i>=2 kill one pair with nonzero functional (i>=4 no further pair). If i=0 and s>=3 kill two pairs. For s=2 i=0, if any pair maps zero or two projected pairs parallel kill two. Else four projected pair directions distinct. For p>=5 normalize any two independent representatives to e1,e2; at |G|<=256 possible p=5,7,11,13. Enumerate other two inverse pairs; 5250/5250 exact quotient character witnesses.
+Remaining p=3 rank2 all directions distinct; other Sylows cyclic and 3-Sylow exactly two cyclic factors. Up to order256 graph groups C3×C_(3m), 2<=m<=28, or C9×C_(9m),1<=m<=3 (both 3-exponents>=3 impossible). For each inverse pair choose unique sign mapping to one of (1,0),(0,1),(1,1),(1,2). Choice from each fiber enumerates all S. 4,399,695 candidates: 4,398,346 quarter-step masks, 1348 additional exact cyclic-image degree checks, ONE directly checked non-quotient mask: C3×C6 pair reps (1,3),(0,1),(1,1),(1,5), mask1277 index x+3y, degrees [4,5,4,4,4,4,4,4,4,5,4,5,5,5,5,5,5,4], both sides nonempty.
+Together 4,405,728 new exact cases zero failures. Independently replayed twice, 26 Dec (latest 1.312s V8); no unbounded enumeration asserted. Root mathematical scope excludes abelian Cayley counterexamples but still includes nonabelian and non-Cayley graphs. Related large-n partials https://arxiv.org/abs/2610.19014 and https://arxiv.org/abs/2612.27709, public statement PR #345176 only.
+
+STANDALONE JS
+// Exact small-group verifier supporting the 2026-12-26 10:23 UTC heartbeat.
+// This complements the existing cyclic replay and paper group-type coverage.
+function verifyBanLinialAbelian() {
+ function gcd(a,b){while(b)[a,b]=[b,a%b];return a}
+ function cut(d,values){const h=d>>1;for(let u=0;u<d;u++){const left=u<h;let s=0;for(const z of values)s+=+(((u+z)%d<h)===left);if(s<4)return false}return true}
+ const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+ function product(A,B){
+  const n=A*B,h=B/A,chars=[];for(let a=0;a<A;a++)for(let b=0;b<B;b++)if(a||b){
+   const f=gcd(gcd(a*h,b),B);chars.push([a*h,b,f,B/f])
+  }
+  const phi=(a,b,[x,y])=>(a*x+b*y)%B;
+  const mask=([x,y])=>{let v=0n;chars.forEach(([a,b],i)=>{const u=phi(a,b,[x,y]);if(4*Math.min(u,B-u)<=B)v|=1n<<BigInt(i)});return v};
+  function works([a,b,f,d],S){const z=S.flatMap(v=>{const u=phi(a,b,v)/f;return [u,(d-u)%d]});return cut(d,z)}
+  function rawWitness(S){
+   if(A!==3||B!==6||JSON.stringify(S)!=="[[1,3],[0,1],[1,1],[1,5]]")return false;
+   const bit=x=>(1277>>x)&1;const deg=[];
+   for(let i=0;i<n;i++){let c=0;for(const [x,y] of S)for(const e of [1,-1]){
+    const j=(i%A+A+e*x)%A+A*((Math.floor(i/A)+B+e*y)%B);
+    c+=+(bit(i)===bit(j))
+   } deg.push(c);}
+   return bit(0)!==bit(1)&&deg.every(c=>c>=4)
+  }
+  return {chars,mask,works,rawWitness}
+ }
+ const field=[],tri=[],even=[];
+ for(const p of [5,7,11,13]){
+  const coords=[];for(let x=0;x<p;x++)for(let y=0;y<p;y++){
+   if(x===0&&y===0)continue;
+   if(x*p+y>=((p-x)%p)*p+((p-y)%p))continue;
+   if((x===1&&y===0)||(x===0&&y===1))continue;
+   coords.push([x,y])
+  }
+  const o=product(p,p);let total=0,passed=0;
+  for(let i=0;i<coords.length;i++)for(let j=i+1;j<coords.length;j++){
+    total++;const S=[[1,0],[0,1],coords[i],coords[j]];
+    if(o.chars.some(c=>o.works(c,S)))passed++;
+  }
+  if(passed!==total)throw Error("F_p^2 check failed");
+  field.push([p,total,passed])
+ }
+ for(const [A,max] of [[3,28],[9,3]])for(let m=(A===3?2:1);m<=max;m++){
+  const B=A*m,o=product(A,B),dirs=[[1,0],[0,1],[1,1],[1,2]];
+  const buckets=dirs.map(([x0,y0])=>{const v=[];for(let x=x0;x<A;x+=3)for(let y=y0;y<B;y+=3){
+    const s=[x,y];v.push([s,o.mask(s)])
+  }return v});
+  let total=0,basic=0,exact=0,raw=0;
+  for(const [a,ma] of buckets[0])for(const [b,mb] of buckets[1])for(const [c,mc] of buckets[2])for(const [d,md] of buckets[3]){
+   total++;if((ma&mb&mc&md)!==0n){basic++;continue;}
+   const S=[a,b,c,d];
+   if(o.chars.some(ch=>o.works(ch,S))){exact++;continue;}
+   if(o.rawWitness(S)){raw++;continue;}
+   throw Error("No proved partition on "+JSON.stringify([A,B,S]));
+  }
+  tri.push([A,B,total,basic,exact,raw])
+ }
+ for(const m of [5,7,9,11,13,15]){
+  let total=0,passed=0;
+  for(let x=1;x<=(m>>1);x++)for(let y=1;y<=(m>>1);y++)for(let z=1;z<=(m>>1);z++){
+   total++;let ok=false;
+   for(let p=0;p<2&&!ok;p++)for(let q=0;q<2&&!ok;q++)for(let r=0;r<m&&!ok;r++)if(p||q||r){
+     const f=gcd(gcd(gcd(p*m,q*m),2*r),2*m),d=2*m/f;
+     const s=[p*m,q*m,p*m+2*r*x,q*m+2*r*y,(p+q)*m+2*r*z].map(t=>t%(2*m)/f);
+     ok=cut(d,s.concat(s.slice(2).map(u=>(d-u)%d)));
+   }
+   if(!ok)throw Error("Exceptional two-rank check failed");
+   passed++;
+  }
+  even.push([m,total,passed]);
+ }
+ return {field,tri,even, totals:{field:sum(field,1),three:sum(tri,2),quarter:sum(tri,3),exact:sum(tri,4),raw:sum(tri,5),even:sum(even,1)}};
+}
+console.log(JSON.stringify(verifyBanLinialAbelian(), null, 2));
+
+REPLAY OUTPUT
+{
+  "field": [
+    [
+      5,
+      45,
+      45
+    ],
+    [
+      7,
+      231,
+      231
+    ],
+    [
+      11,
+      1653,
+      1653
+    ],
+    [
+      13,
+      3321,
+      3321
+    ]
+  ],
+  "tri": [
+    [
+      3,
+      6,
+      16,
+      5,
+      10,
+      1
+    ],
+    [
+      3,
+      9,
+      81,
+      63,
+      18,
+      0
+    ],
+    [
+      3,
+      12,
+      256,
+      208,
+      48,
+      0
+    ],
+    [
+      3,
+      15,
+      625,
+      433,
+      192,
+      0
+    ],
+    [
+      3,
+      18,
+      1296,
+      1242,
+      54,
+      0
+    ],
+    [
+      3,
+      21,
+      2401,
+      2257,
+      144,
+      0
+    ],
+    [
+      3,
+      24,
+      4096,
+      4096,
+      0,
+      0
+    ],
+    [
+      3,
+      27,
+      6561,
+      6399,
+      162,
+      0
+    ],
+    [
+      3,
+      30,
+      10000,
+      9904,
+      96,
+      0
+    ],
+    [
+      3,
+      33,
+      14641,
+      14401,
+      240,
+      0
+    ],
+    [
+      3,
+      36,
+      20736,
+      20736,
+      0,
+      0
+    ],
+    [
+      3,
+      39,
+      28561,
+      28273,
+      288,
+      0
+    ],
+    [
+      3,
+      42,
+      38416,
+      38416,
+      0,
+      0
+    ],
+    [
+      3,
+      45,
+      50625,
+      50625,
+      0,
+      0
+    ],
+    [
+      3,
+      48,
+      65536,
+      65536,
+      0,
+      0
+    ],
+    [
+      3,
+      51,
+      83521,
+      83425,
+      96,
+      0
+    ],
+    [
+      3,
+      54,
+      104976,
+      104976,
+      0,
+      0
+    ],
+    [
+      3,
+      57,
+      130321,
+      130321,
+      0,
+      0
+    ],
+    [
+      3,
+      60,
+      160000,
+      160000,
+      0,
+      0
+    ],
+    [
+      3,
+      63,
+      194481,
+      194481,
+      0,
+      0
+    ],
+    [
+      3,
+      66,
+      234256,
+      234256,
+      0,
+      0
+    ],
+    [
+      3,
+      69,
+      279841,
+      279841,
+      0,
+      0
+    ],
+    [
+      3,
+      72,
+      331776,
+      331776,
+      0,
+      0
+    ],
+    [
+      3,
+      75,
+      390625,
+      390625,
+      0,
+      0
+    ],
+    [
+      3,
+      78,
+      456976,
+      456976,
+      0,
+      0
+    ],
+    [
+      3,
+      81,
+      531441,
+      531441,
+      0,
+      0
+    ],
+    [
+      3,
+      84,
+      614656,
+      614656,
+      0,
+      0
+    ],
+    [
+      9,
+      9,
+      6561,
+      6561,
+      0,
+      0
+    ],
+    [
+      9,
+      18,
+      104976,
+      104976,
+      0,
+      0
+    ],
+    [
+      9,
+      27,
+      531441,
+      531441,
+      0,
+      0
+    ]
+  ],
+  "even": [
+    [
+      5,
+      8,
+      8
+    ],
+    [
+      7,
+      27,
+      27
+    ],
+    [
+      9,
+      64,
+      64
+    ],
+    [
+      11,
+      125,
+      125
+    ],
+    [
+      13,
+      216,
+      216
+    ],
+    [
+      15,
+      343,
+      343
+    ]
+  ],
+  "totals": {
+    "field": 5250,
+    "three": 4399695,
+    "quarter": 4398346,
+    "exact": 1348,
+    "raw": 1,
+    "even": 783
+  }
+}
