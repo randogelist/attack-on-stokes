@@ -36,9 +36,11 @@ import Spine.EighthSine
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.EndpointFlat
+import Spine.FeatureDominance
 import Spine.FeatureMap
 import Spine.FeatureMax
 import Spine.FeatureNormalize
+import Spine.FeatureProfile
 import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
@@ -80,8 +82,12 @@ import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
+import Spine.ScaleExpansion
+import Spine.ScaleFeature
 import Spine.ScaleGap
 import Spine.ScaleKernel
+import Spine.ScaleMass
+import Spine.ScaleProfile
 import Spine.ScaleSlope
 import Spine.ScaleWeights
 import Spine.SecantSupport

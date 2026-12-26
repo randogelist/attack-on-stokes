@@ -72,7 +72,7 @@ noncomputable def featureT (X : C(ℝ, E)) : C(ℝ, ℝ) →ₗ[ℝ] E where
     apply ext_inner_left ℝ
     intro c
     rw [real_inner_smul_right, inner_feature_integral, inner_feature_integral,
-      map_smul, smul_eq_mul]
+      map_smul, smul_eq_mul, RingHom.id_apply]
 
 theorem featureT_apply (X : C(ℝ, E)) (w : C(ℝ, ℝ)) :
     featureT X w = ∫ y in (0 : ℝ)..1, w y • X y := rfl
