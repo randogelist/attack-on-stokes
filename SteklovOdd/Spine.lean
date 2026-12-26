@@ -3,6 +3,7 @@ import Spine.AngularPositive
 import Spine.AngularTotal
 import Spine.AngularTransport
 import Spine.Concavity
+import Spine.CosineBound
 import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.EmptySector
@@ -10,6 +11,7 @@ import Spine.FullCosine
 import Spine.Inventory
 import Spine.Lower
 import Spine.MinMax
+import Spine.MirrorBound
 import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments

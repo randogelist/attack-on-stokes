@@ -153,57 +153,51 @@ theorem profile_cut_value {k r : ℕ} (hk : k + 1 = 2 * r)
     (div_eq_iff Real.two_pi_pos.ne').mpr (by ring)
   rw [h]
 
+/-- Allow a vanishing supporting intercept in the sharp lower bound. -/
+theorem profile_lower {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    (r : ℝ) * oddCosInf α ≤ steklovEig k Γ := by
+  obtain ⟨d, s, hd, hs, he, hsup⟩ := affine_support_of_concave hc oddCosRecip_zero ha
+    (oddCosRecip_monotone ⟨ha.1.le, ha.2.le⟩ ⟨zero_le_one, le_rfl⟩ ha.2.le)
+  rw [← profile_cut_value hk ha]
+  exact steklovEig_lower_of_support ho hk ha had.1 had.2.1 had.2.2 hd hs he hsup
+    (href α ha Γ had)
+
 /-- Every odd eigenvalue on the symmetric arcs admits the explicit
 upper family. Only the supporting line and reflection enter the lower
 comparison. No attainment or differentiability of the profile is used. -/
-theorem profile_comparison {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+theorem profile_comparison_of_concave {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
     {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
-    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
     steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
       (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
         steklovEig k Γ = (r : ℝ) * oddCosInf α) := by
-  have hr : 0 < r := by omega
-  have hk' : 0 < k := by omega
-  obtain ⟨d, s, hd, hs, he, hsup⟩ := oddCosRecip_support ha hc
-  let q := cutStep k oddCosRecip α
-  have hkp : 0 < (k : ℝ) + 1 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos
-  have hq : 0 < q := div_pos (mul_pos Real.two_pi_pos (oddCosRecip_bounds ha).1) hkp
-  have hQ : ((k : ℝ) + 1) * q = 2 * Real.pi * (d + s * α) := by
-    rw [he]
-    exact mul_div_cancel₀ _ hkp.ne'
-  have hv : Real.pi / q = (r : ℝ) * oddCosInf α := profile_cut_value hk ha
-  have htrials := symmetric_upper_trials (orthogonalTrials_of_oddCosInf ha hr hk hv.ge)
-  obtain ⟨v, hvi, _⟩ := htrials 1 one_pos
-  have hvol : 0 < volume Γ := by
-    rw [had.2.2]
-    exact ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ha.1)
-  have h := comparison_of_moving_trials (α := α) (F := oddCosRecip) ho hq
-    ⟨v, hvi.transfer had.1 hvol⟩ (continuousOn_trialQuot had.1)
-    (fun u _ => moving_of_reflected hk' ha.1 had.1 had.2.1 had.2.2 hd hs hq hQ
-      hsup (href α ha Γ had) u) htrials
-  exact ⟨h.1, fun hEq => (h.2 hEq).trans hv⟩
+  have hl := profile_lower ho hk ha had hc href
+  have hu := steklovEig_upper_oddCosInf ha (by omega) hk
+  exact ⟨hu.trans hl, fun h => le_antisymm (h.le.trans hu) hl⟩
 
 /-- Apply the comparison to its own admissible symmetric competitor. -/
-theorem profile_symmetric_value {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+theorem profile_symmetric_value_of_concave {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
     {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1)
-    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
     steklovEig k (symArcs α (k + 1)) = (r : ℝ) * oddCosInf α :=
-  (profile_comparison ho hk ha (admissible_symArcs ha (Nat.succ_pos k)) hc href).2 rfl
+  (profile_comparison_of_concave ho hk ha (admissible_symArcs ha (Nat.succ_pos k)) hc href).2 rfl
 
 /-- Conditional sharp factor for every odd index, including the first. -/
-theorem profile_symmetric_scaling {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+theorem profile_symmetric_scaling_of_concave {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
     {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1)
-    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
     steklovEig k (symArcs α (k + 1)) = (r : ℝ) * steklovEig 1 (symArcs α 2) := by
   have h₁ : steklovEig 1 (symArcs α 2) = oddCosInf α := by
     simpa only [Nat.cast_one, one_mul] using
-      profile_symmetric_value (k := 1) (r := 1) odd_one rfl ha hc href
-  rw [h₁, profile_symmetric_value ho hk ha hc href]
+      profile_symmetric_value_of_concave (k := 1) (r := 1) odd_one rfl ha hc href
+  rw [h₁, profile_symmetric_value_of_concave ho hk ha hc href]
 
 /-- For the fixed profile the upper construction is internal. The only
-inputs are strict concavity, reflection and rigidity at the sharp value. -/
-theorem target_of_oddCosProfile
-    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection)
+inputs are concavity, reflection and rigidity at the sharp value. -/
+theorem target_of_concaveProfile
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection)
     (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
       ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
       steklovEig k Γ = (r : ℝ) * oddCosInf α →
@@ -214,7 +208,56 @@ theorem target_of_oddCosProfile
   have had : Admissible α Γ := ⟨hsub, hm, hv⟩
   obtain ⟨r, hr⟩ := ho.add_one
   rw [← two_mul] at hr
-  obtain ⟨hle, heq⟩ := profile_comparison ho hr ha had hc href
+  obtain ⟨hle, heq⟩ := profile_comparison_of_concave ho hr ha had hc href
   exact ⟨hle, fun h => hrigid k r hk ho hr α ha Γ had (heq h)⟩
+
+/-- Fixed-density reflection follows from its positive-fraction estimate. -/
+theorem profileReflection_of_mirror
+    (hmirror : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ → MirrorInequality Γ) :
+    ProfileReflection :=
+  fun α ha Γ had => reflectedBound_of_mirror had.2.1 (hmirror α ha Γ had)
+
+/-- All energy normalization, reflection transport, empty sectors and the
+regularization of the supporting line are internal to this implication. -/
+theorem target_of_mirror
+    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip)
+    (hmirror : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ → MirrorInequality Γ)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_concaveProfile hc (profileReflection_of_mirror hmirror) hrigid
+
+/- The original strictly concave entry points remain available. -/
+
+theorem profile_comparison {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α) :=
+  profile_comparison_of_concave ho hk ha had hc.concaveOn href
+
+theorem profile_symmetric_value {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1)
+    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    steklovEig k (symArcs α (k + 1)) = (r : ℝ) * oddCosInf α :=
+  profile_symmetric_value_of_concave ho hk ha hc.concaveOn href
+
+theorem profile_symmetric_scaling {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1)
+    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection) :
+    steklovEig k (symArcs α (k + 1)) = (r : ℝ) * steklovEig 1 (symArcs α 2) :=
+  profile_symmetric_scaling_of_concave ho hk ha hc.concaveOn href
+
+theorem target_of_oddCosProfile
+    (hc : StrictConcaveOn ℝ (Set.Icc 0 1) oddCosRecip) (href : ProfileReflection)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_concaveProfile hc.concaveOn href hrigid
 
 end SteklovOdd
