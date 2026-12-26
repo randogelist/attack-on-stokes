@@ -1,0 +1,135 @@
+HITMAN-LIST | B-TIER | ROUND 2 BATCH 4: #33–42
+26 December 2026, 07:15 CET cycle | 10 active targets
+Live root screens: all ten show no verified solution, exact-ID all-state upstream title PR search empty, proofs/<ID>.lean and disproofs/<ID>.lean absent (404), no active agents listed on root pages at check. #41 has an active descendant H1, not a root solution. Public site may omit pending/refused submissions. No removals. All results are paper-level; no CI, Lean certification, public submission, or project goal change. Literature receivers require faithful formal transport; no novel research theorem claimed merely because a reduction holds.
+
+===============================================================================
+#33 gillibert-ggraph-lovasz
+Root: https://lefttosolve.com/p/gillibert-ggraph-lovasz
+B33.1 Two-tag normal form. Put H=<s>, K=<t>. Connectivity gives <H,K>=G. L=H intersect K is central (commutes with both generating subgroups). Quotient by L induces a bijection of tagged cosets preserving intersections, so assume H intersect K=1. Each edge has one group element as its intersection label; right translations act regularly on edges. Each cyclic vertex stabilizer acts freely and transitively on neighbors in the opposite tag. Vertex-transitivity forces the common local degree d=|H|=|K|. For d=1 the graph is K2, for d=2 it is a connected cycle.
+
+B33.2 Exact Hamilton cycle receiver (d>=2). A perfect matching is precisely a simultaneous transversal of right H- and K-cosets. Hall follows from regular bipartite edge-counting, and removal leaves a regular d-1 graph, giving a second disjoint matching. Two such transversals T1,T2 yield a Hamilton cycle iff their alternating permutation of H-cosets is a single cycle. If a 4-cycle has two opposite T1 edges in distinct alternating components and the other edges are outside T2, exchanging those T1 edges merges the components, preserves both matchings and reduces component count by one. Need an actual merge or a different construction; regularity alone does not ensure the required switch.
+
+B33.3 Multi-tag solved subcase. If a tag H_s has H_s H_t=G for every other tag, its independent layer U meets all other vertices by the coset criterion H_s x intersect H_t y nonempty iff xy^-1 belongs to H_s H_t. Writing a=|U|, b=|V\U|, vertex-transitivity gives common degree b and b>=a from opposite vertices. Hence degree>=|V|/2, so Dirac's theorem gives a Hamilton cycle for |V|>=3. Trivial small graphs handled separately. In particular with two tags and a normal factor, HK=G. Also nested proper cyclic subgroups cannot appear in a vertex-transitive G-graph: deg(s)=sum_{u != s}[H_s:H_s intersect H_u]. If H_s is a proper subgroup of H_t, common-index terms are nondecreasing by injecting cosets; mutual terms are 1 versus [H_t:H_s]>1. Thus remaining graphs have no proper nested distinct tag subgroups or universal layer. B33.4 Duplicate-generator elimination. Distinct true twins (equal closed neighborhoods) must be adjacent, hence in different tag layers. If v=(s,H_s x), w=(t,H_t y) are true twins, comparing closed neighborhoods in layer s gives [H_t:H_t intersect H_s]=1, so H_t subset H_s; the t-layer forces the reverse. Adjacency now implies same coset. Conversely the same subgroup and coset give equal closed neighborhoods. Each twin class is a clique, and automorphisms preserve class sizes, so vertex-transitivity forces equal tag multiplicities. Quotient by true twins is precisely the G-graph with one generator per distinct cyclic subgroup, still connected and vertex-transitive. A quotient Hamilton path lifts by visiting each clique in turn since the edges between consecutive twin cliques are complete. Thus assume distinct pairwise inclusion-incomparable subgroups without loss. Dirac step above also has a short direct proof: on a longest path v1,...,vm all endpoint neighbors belong to path; the two chord-index sets {i:v1~v_(i+1)}, {i:vi~vm} in {1,...,m-1} intersect because their total size>=|V|>=m. Chords close a cycle on the path (degree bound ensures length>=3). If m<|V|, connectivity creates a longer path by entering that cycle from outside. This closes the universal-layer subcase without needing an external Dirac attachment. These identities refine the original incidence Gram receiver but do not prove all G-graphs Hamiltonian.
+
+RESULT: Two-tag central-intersection quotient, cyclic edge-regular model; universal coset layer and d<=2 cases close on paper.
+OPEN: Construct a connected alternating matching cover (sufficient), or Hamilton path in residual antichain G-graphs.
+NEXT: Audit transversal cycle-fusion switches and normal-form subgroup cases.
+
+===============================================================================
+#34 LonelyRunnerConjecture.lonely_runner_conjecture
+Root: https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture
+B34.1 Exact H4 receiver. Public R1 source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/LonelyRunnerConjecture.lonely_runner_conjecture.R1.lean has verified H1,H2,H3 and bounded primitive H4 open. For positive integral speeds w_1<...<w_k, define f(t)=min_i ||w_i t|| on [0,1]. It is continuous, piecewise affine and has positive maximum (small t). At an interior maximizing point either an active tent is at its peak, or active affine slopes of both signs coexist. Otherwise the common slope sign would allow a local increase, since inactive tents are strictly above. A peak has t=a/(2w_i); opposite slopes give (w_i+w_j)t integer. Thus a maximizing time lies at a/d, d=w_i+w_j, allowing i=j and 0<=a<d. Feasibility is EXACTLY the finite integer test
+   for every l, (k+1)*min(a*w_l mod d, d-(a*w_l mod d)) >= d.
+This eliminates arbitrary real t from H4 without shrinking the admissible speed family.
+
+B34.2 Denominator sieve. For any M with q_i=M/gcd(M,w_i)>1, as a ranges over units modulo M the reduced residue a*w_i/gcd(M,w_i) is uniform modulo q_i (surjectivity of unit reduction). Let b(q)=#{u unit mod q : (k+1)*min(u,q-u)<q}. The bad fraction for speed i equals b(q_i)/phi(q_i). If the sum of fractions is <1, union bound supplies a witness. In the window k+1<M<=2(k+1), with M dividing no speed, nonunit w_i have q_i<=k+1 and never obstruct unit a. Unit w_i exclude exactly the pair ±w_i^{-1}. If the number of distinct ±w_i classes among unit speeds is <phi(M)/2, at least one unit numerator survives. Any H4 counterexample must defeat every such modular denominator and every pair-sum maximizer; the full finite-family uniform conclusion is still open.
+
+RESULT: Exact maximum at pair-sum denominator; modular unit-numerator exclusion sieve.
+OPEN: All bounded primitive H4 tuples for k>=8 must have a successful rational numerator; outside sieve remains open.
+NEXT: Convert modular failures into constraints on primitive residue classes, then test paired-slope candidates.
+
+===============================================================================
+#35 wp-supersingular-primes
+Root: https://lefttosolve.com/p/wp-supersingular-primes
+B35.1 Pick an odd prime ell with full ell-adic image for the non-CM elliptic curve, using Serre's open-image theorem as literature (e.g. https://arxiv.org/abs/2501.00202). Trace-zero matrices in GL_2(F_ell) have form [[a,b],[c,-a]]. Singular ones solve a²+bc=0: ell(ell-1) cases b!=0 and ell cases b=0. Thus there are ell³-ell² invertible trace-zero matrices, and the density is delta_ell=ell/(ell²-1). In GL_2(Z/ell^k), each lift step has ell^4 total and ell^3 trace-zero choices, invertibility controlled modulo ell. Hence delta_(ell^k)=ell^(2-k)/(ell²-1). With fixed determinant d!=0 the trace-zero matrix count at level 1 is ell(ell+chi_ell(-d)): sum over a with bc=-(a²+d), the zero values contribute 2ell-1 pairs and nonzero ell-1. Divide by |SL_2(F_ell)| to obtain 1/(ell-chi_ell(-d)). Fixed trace and determinant lift impose two independent linear constraints because invertible trace-zero matrices at odd ell are not scalar: ell² lifts each step.
+
+B35.2 Fixed-level Chebotarev gives precisely those residue proportions outside finite bad primes. Taking first X→infinity then k→infinity gives natural density zero for trace-zero primes. Infinitude is known by Elkies https://www.numdam.org/item/CM_1989__72_2_165_0.pdf but no sharp growth conclusion follows. For large X choose k(X) least k with ell^k>2 sqrt(X). Hasse forces trace ≡0 mod ell^k iff trace=0 for good p<=X. The main term delta_(ell^k) Li(X) is of order sqrt(X)/log X, constants depending on ell. It suffices to prove absolute error <= (1/2)*delta_(ell^k) Li(X) for these growing moduli, absorbing finitely many bad reductions. This is a relative-error arithmetic issue, not ordinary fixed-level Chebotarev. No GRH-only claim.
+
+RESULT: Exact trace-zero density at every prime-power modulus, determinant-refined lift count.
+OPEN: Growing-depth Chebotarev relative error at modulus just above 2 sqrt(X).
+NEXT: Use determinant-conditioned trace kernel and quantify uniform arithmetic discrepancy; fixed conductor insufficient.
+
+===============================================================================
+#36 wp-de-polignac-s-conjecture
+Root: https://lefttosolve.com/p/wp-de-polignac-s-conjecture
+B36.1 Exact root requires consecutive gap 2h, h>=1. Public R1-H2 source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-de-polignac-s-conjecture.R1.lean. Choose distinct primes r_j>2h for 1<=j<h and Q=2*product_j r_j. By CRT choose odd a mod Q satisfying a=-2j mod r_j. Then a and a+2h are units modulo Q. For t sufficiently large, p=Qt+a and p+2h are the desired primes if both prime: every interior odd offset is even >2; at each interior even offset 2j the integer p+2j is a multiple of r_j and exceeds it. Thus the exact consecutive requirement is built in, rather than subtracted by triple-sieve estimates.
+
+B36.2 Admissibility of L0(t)=Qt+a,L1(t)=Qt+a+2h. For primes dividing Q, local forbidden roots zero; for primes ell not dividing Q local count is one if ell divides 2h, two otherwise. Since ell>=3, no modulus obstructs. The singular product is positive (tail factors 1-1/(ell-1)^2); relative to ordinary shift pair it is multiplied by 2*product_j r_j/(r_j-2). Sufficient WX36-CRT(h): simultaneous primes of this specific pair cofinally often. This is a restricted Dickson provider, without triple correlations or asymptotic. Project A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md prime-root density receiver and README selected twin-pair AHVR still do not supply this arithmetic or the AP attachment.
+
+RESULT: CRT reduction to two explicit admissible affine prime forms; no triple correlations needed.
+OPEN: Cofinal simultaneous prime values for every constructed pair of forms.
+NEXT: Attach genuine fixed AP two-prime correlation or construct alternate cofinal certificates.
+
+===============================================================================
+#37 ReconstructionConjecture.reconstruction_conjecture
+Root: https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture
+B37.1 Let G,H have same n>=3 and hypomorphic deck, common edge count m, degree histogram N_d. For card C=G-v corresponding to H-w, deleted degree d(v)=m-|E(C)|=d(w). Write c_d=#card vertices of degree d and x_j=#neighbors of v with original degree j. Then
+   c_d=N_d-1_{d=d(v)}-x_d+x_{d+1},
+   x_j=sum_{d>=j}(N_d-1_{d=d(v)}-c_d)
+using x_n=0. The unknown adjacency mask S in C has exactly x_(d+1) entries in each degree-d class C_d. Conversely any such mask restores the correct degree histogram. Number of possibilities before deck constraints is product_d binom(c_d,x_(d+1)).
+
+B37.2 If for one card every x_(d+1) lies in {0,c_d}, the mask is unique and G,H are isomorphic. More generally transitivity of Aut(C) on that mask family suffices. All regular graphs and graphs with no consecutive occupied degree values satisfy the first criterion: neighbor degrees are translated by -1, disjoint from non-neighbor occupied degrees. A counterexample must have ambiguity at every card and at least two orbits of masks for each card. For each proper induced pattern F, the known count containing v is #F(G)-#F(C). It is exactly sum over T subset V(C), |T|=|F|-1, of the indicator that C[T] with v joined to mask intersect T is isomorphic to F. This yields simultaneous finite constraints; all size n-1 counts are exactly the deck criterion. Need prove survivors form one isomorphism class, not merely that the degree histogram agrees. Finite masks/polynomial sums are potential native donor architecture, no graph reconstruction attachment certified.
+
+RESULT: Exact degree-class masks and orbit criterion; nonconsecutive degree support and regular cases close.
+OPEN: Unique isomorphism class among admissible masks satisfying complete deck constraints.
+NEXT: Use card automorphism orbits and exact proper-pattern equations to eliminate ambiguous masks.
+
+===============================================================================
+#38 wp-apex-graph
+Root: https://lefttosolve.com/p/wp-apex-graph
+B38.1 Literature: Kawarabayashi–Simon, Nov 2026 preprint Theorem 24, https://arxiv.org/html/2611.12172v1 proves every nonplanar 5-connected graph has K6-minus-edge minor (also follows from Lo). Derive: if a 6-connected K6-minor-free G has v with at most one nonneighbor, G-v is 5-connected. If nonplanar, choose six nonempty branch sets realizing K6-minus-edge. Add singleton v; v misses adjacency to at most one branch set, which must be the singleton sole nonneighbor. The resulting seven-vertex minor contains K7 minus at most two edges. If missing edges meet, delete their shared endpoint; if disjoint, contract an edge between one endpoint of each; if at most one missing delete an endpoint. Each yields K6, contradiction. Thus G-v is planar, proving apex in this subcase. Any counterexample has max degree<=n-3.
+
+B38.2 Odeneal–Pavelescu https://arxiv.org/abs/1910.11891 proves order 12 minimum degree 6 implies K6 minor, and cites prior <=11 bound. Hence n>=13. Mader bound e<=4n-10 for K6-minor-free and Jorgensen equality classification cited in https://msp.org/involve/2020/13-5/involve-v13-n5-p08-s.pdf: equality graphs are MP1-cockades including K5, a cone over 4-connected maximal planar graph, and iterated K4 clique sums. Nontrivial K4 clique-sum has a four-cut, impossible in 6-connected G. Thus equality is apex, so residual bound 3n<=e<=4n-11. For an edge uv let t=|N(u) intersect N(v)| and defect s=4n-10-e. Contraction deletes exactly 1+t edges and one vertex, so s(G/uv)=s+t-3>=0 when the minor has >=5 vertices. Along any sequence of contractions the total defect must stay nonnegative. This additional exact pruning and prior sufficiently-large theorem https://arxiv.org/abs/1203.2192 narrow the residual range. No effective threshold supplied or full proof claimed. Need formal match of the remote graph definitions and literature assumptions. Type A of the four-root frame theorem supplies K6 with K4 roots; types B-E are not yet a general upgrade.
+
+RESULT: K6-minus-edge theorem closes near-universal vertex subcase; n>=13 and sparse edge budget for counterexamples.
+OPEN: Remaining graphs with n>=13, max degree<=n-3, 3n<=edges<=4n-11 below large-order threshold.
+NEXT: Faithful connectivity/minor transport and rooted frame B–E upgrade or resolve finite residual orders.
+
+===============================================================================
+#39 wp-margulis
+Root: https://lefttosolve.com/p/wp-margulis
+B39.1 For A=positive diagonal determinant-one subgroup pick a*=diag exp(i-(k-1)/2), i=0,...,k-1. Every root has nonzero exponent. Einsiedler–Katok–Lindenstrauss Prop 3.1 entropy contribution formula h_mu(a)=sum_{t_i>t_j}(t_i-t_j)s_ij with nonnegative s_ij, trivial root leafwise conditionals equivalent to zero contribution. Entropy is invariant under inverse, so h_mu(a*)=0 iff all root contributions vanish iff all A elements have zero entropy. Positive entropy branch covered by EKL Theorem 1.3, same quotient (full A). Sources https://annals.math.princeton.edu/2006/164-2/p04 and https://akatok.s3.amazonaws.com/pub/EKL.pdf. Exact theorem translation into https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-margulis.lean remains formal work.
+
+B39.2 Sufficient zero-entropy receiver: a single orbit Ax with mu(Ax)>0, no closedness precondition. The orbit is Borel (continuous image of sigma-compact A in the locally compact Hausdorff lattice space). Ergodicity gives mass 1. Stabilizer A_x is discrete, as intersection with a conjugate of SL(k,Z). The continuous injective orbit map A/A_x→Ax is a Borel isomorphism (standard Borel spaces); pullback is finite invariant probability. Haar uniqueness and A≅R^(k-1) imply A_x full lattice rank; otherwise quotient has noncompact vector factor and infinite Haar mass. Hence Ax compact, closed, and A itself witnesses homogeneous orbit. In a countable local A flowbox an atom of a transverse marginal yields positive mass on a plaque, sufficient for this receiver. Zero entropy alone only trivializes root conditionals, not transverse atoms; no claim that such an atom exists. This is a sufficient route, not a necessity for any larger homogeneous stabilizer.
+
+RESULT: One regular diagonal entropy selector; positive mass on one A-orbit suffices for compact orbit classification.
+OPEN: In zero entropy case, establish positive transverse plaque mass (sufficient), or closed homogeneous orbit by another argument.
+NEXT: Develop leafwise triviality to flowbox marginal atom or identify rigorous obstruction.
+
+===============================================================================
+#40 wp-parshin-s-conjecture
+Root: https://lefttosolve.com/p/wp-parshin-s-conjecture
+B40.1 The actual source https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-parshin-s-conjecture.lean uses rational AlgebraicCycle on algebraic simplices, face intersection and stalk length. Smooth projective X over finite K is regular noetherian, disjoint integral connected components X_j of dimensions d_j. Face maps preserve components. If r>d_j, no admissible dimension r+m; if r=d_j, each simplex X_j x A^m has unique admissible top-dimensional generic point v_(j,m). Its reduced closure is the entire component, and every codimension-one face intersection is the corresponding component in dimension m-1. Generic-point stalk is a field, length 1; other points fail dimension r+m-1. Hence differential on the generator is multiplication by sum_{i=0}^m (-1)^i: identity for even m, zero for odd m. Take H_m(v_(j,m))=v_(j,m+1) for odd m and 0 for even m. Then ∂H+H∂=id for every m>=1. A top-dimensional cycle lifts identical coefficients in odd m, or is zero in even m. This gives paper-level exact contraction for r>=d_j and hence r>=dim X. Negative r+m has no allowable dimension either.
+
+B40.2 Literature weight one for pure dimension d,r=d-1: CH^1(X,m)=H^(2-m,1)(X,Z) is global units for m=1, zero for m>=2 (Mazza–Voevodsky–Weibel Cor 4.2 and Thm 19.1, https://sites.math.rutgers.edu/~weibel/MVWnotes/prova-hyperlink.pdf). Proper finite-field scheme has finite-dimensional global functions and finite units; rationalization kills them. Exact supported-in cycle comparison remains required.
+
+B40.3 Finite field extension K'/K of degree e: if flat pullback and finite pushforward commute with boundaries and p_*p^*=e id on the actual cycle carrier, then p^*a=∂b' implies a=∂(p_*b'/e). This descent is exact rational algebra; geometric lengths/base-change and supports must still be proven. Quillen finite-field K groups https://annals.math.princeton.edu/1972/96-3/p07 and projective bundle/cellular localization supply literature routes for zero-dimensional and geometrically cellular cases, not arbitrary higher weight. No invented Frobenius contraction or assumed acyclicity.
+
+RESULT: Explicit alternating chain contraction in top weight, literature weight-one and finite extension descent.
+OPEN: Connected d components with r<=d-2 and r+m>=0, m>=1; rational higher Chow vanishing and concrete transport.
+NEXT: Formal face-length and cycle support proof for top weight, then exact Bloch comparison and finite extension transport.
+
+===============================================================================
+#41 AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+Root: https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+B41.1 Exact predicate is 1+sigma(n)=2n, not truncated subtraction at n=0 (source https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/AlmostPerfectNumbers.lean; zero impossible). Write n=2^a m, m odd, D=2^(a+1)-1. R1 gives D*(sigma(m)-m)=m-1. Odd sigma(m) forces every odd-prime exponent even, m=prod_{i=1}^k p_i^(2e_i). For m>1, sigma(m)-m>=m/p_min, so p_min>D (also >=D+2, both odd). If k=1, sigma(m)-m=(m-1)/(p-1), whence D=p-1, impossible by parity. Thus k>=2 and gcd(m,sigma(m))=1: D divides m-1, and D*sigma(m)=(D+1)m-1.
+
+B41.2 NEW finiteness at fixed a,k. Suppose infinitely many distinct m satisfy R1 with fixed D,k. Sort their primes. On a subsequence each of the k prime coordinates stabilizes to a finite prime or diverges; for each stabilized prime its exponent either stabilizes or diverges. Since m→infinity, abundancy I(m)=sigma(m)/m tends to T=(D+1)/D. Limit of its factor product is the product of:
+ * 1 for diverging prime;
+ * sigma(p^(2e))/p^(2e) for fixed finite exponent;
+ * p/(p-1) for diverging exponent at a fixed prime.
+Uniform bound 1<=I(p^(2e))<=p/(p-1) justifies diverging-prime limit. All factor numerators are odd. After reduction the product either has odd numerator and odd denominator (no infinite exponent), or odd numerator and even denominator (at least one infinite exponent). It cannot equal T with even numerator and odd denominator. Contradiction. Thus fixed valuation a and fixed k admit only finitely many almost-perfect candidates.
+
+B41.3 EFFECTIVE terminating search without a known global bound. For N>=3 enumerate truncated k-factor patterns: each p<=N explicitly or marked >N; each e<=N explicitly or marked >N. For p>N group the ratio interval [1,1+1/N]; for p<=N,e>N use [p/(p-1)*(1-p^(-2N-3)),p/(p-1)]; finite p,e give exact ratio. For any incomplete pattern m>=N+1, so feasible I lies in [T-1/(D(N+1)),T]. Remove patterns with disjoint product interval; test complete patterns exactly. Increase N until all incomplete patterns eliminated. This terminates: otherwise a sequence of surviving incomplete patterns as N→infinity has a subsequence with the same coordinate-wise limiting finite/divergent cases as above; their bounding intervals converge to a rational product of odd numerators, contradicting intersection with the shrinking interval around T. This establishes finite exhaustive search for every a,k, not all a,k and not a practical complexity bound. Exact divisor-sum sieve for all n<=1,000,000 below found only powers 2^0 through 2^19.
+
+RESULT: Odd part square, min prime>D, >=2 odd primes; fixed 2-adic valuation and support size give terminating exhaustive search.
+OPEN: Find a witness outside powers of 2 or exclude every valuation/support size (unbounded).
+NEXT: Implement exact rational interval pruning for fixed a,k and exploit p-adic divisibility to prune branches.
+
+===============================================================================
+#42 BetrothedNumbers.infinitely_many_betrothed
+Root: https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed
+B42.1 Strengthen R1 two-prime receiver. Let m=A p, n=B q, primes p∤A,q∤B, a=sigma(A), b=sigma(B), alpha=a-A>=0,beta=b-B>=0. Equations alpha p-Bq=1-a and -Ap+beta q=1-b. Thus alpha p<=Bq and beta q<=Ap with at least one strict (if a=b=1 then A=B=1 and equations impossible). So Delta=AB-alpha beta>0. Necessarily
+   Delta*p=(a-1)*beta + B*(b-1),
+   Delta*q=alpha*(b-1)+A*(a-1).
+This excludes degenerate determinant branch entirely for positive pairs. Fixed A,B give at most one possible pair; valid cofinal family needs unbounded cofactors. Prime/integrality tests remain real arithmetic.
+
+B42.2 Common multiplier decomposition: m=d u,n=d v, gcd(d,uv)=1. Need sigma(u)=sigma(v)=s and sigma(d)*s=d*T+1, T=u+v. For d>1, since sigma(d)>d and s>1, T>s. If d=p^e,p∤uv, exact eliminant
+   p^e * (T-(T-s)p)=s+p-1.
+Coefficient positive, giving p<T/(T-s), p^e<=s+p-1, and p divides s-1. Thus finite prime-power common multipliers of any fixed coprime core u<v (even if no such base pair exists). More generally multiplying an already betrothed pair by c>1 coprime to both numbers cannot preserve the property: sigma(cm)=sigma(c)(m+n+1)>c(m+n)+1. Shared prime of m,n cannot divide their common divisor sum m+n+1. If same parity, that sum odd, hence each number is a square or twice a square (odd exponents on odd primes forbidden). This is a necessary restriction, not a proof of opposite parity.
+
+B42.3 Exact finite replay shared with #41: initialize integer array S[0..N]=0; for d=1..N add d to S[j] for positive multiples j<=N. For m=1..N set n=S[m]-m-1 and accept m<n<=N iff S[n]=S[m]. N=1,000,000: exactly 16 ordered pairs m<n, seven coprime and nine sharing a factor, all opposite parity. Pairs: (48,75), (140,195), (1050,1925), (1575,1648), (2024,2295), (5775,6128), (8892,16587), (9504,20735), (62744,75495), (186615,206504), (196664,219975), (199760,309135), (266000,507759), (312620,549219), (526575,544784), (573560,817479). Completeness only within this finite range, no infinitude assertion. Source literal predicate: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/BetrothedNumbers.lean.
+
+RESULT: Nonsingular two-prime parameterization and finite prime-power common-core scaling; 16 exact finite pairs through 10^6.
+OPEN: Cofinal distinct pairs; no fixed-core infinite scaling or prime existence supplied.
+NEXT: Generate growing coprime cores and apply exact integrality/prime tests; study sharing constraints.
