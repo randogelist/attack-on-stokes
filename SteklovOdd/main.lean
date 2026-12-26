@@ -230,6 +230,25 @@ theorem target_of_mirror
   target_of_concaveProfile (oddCosRecip_concaveOn_closed hc)
     (profileReflection_of_mirror hmirror) hrigid
 
+/-- Interior concavity now supplies the supporting line for every admissible fraction. -/
+theorem profile_comparison_of_reflection {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (href : ProfileReflection) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α) :=
+  profile_comparison_of_concave ho hk ha had oddCosRecip_concave_closed href
+
+/-- Only the mirror inequality and the rotation equality case remain as inputs. -/
+theorem target_of_mirror_and_rigidity
+    (hmirror : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ → MirrorInequality Γ)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_mirror oddCosRecip_concave_interior hmirror hrigid
+
 /-- A finite-vector alternative to the interior concavity assumption.
 The grids may be chosen on any unbounded sequence of scales. -/
 theorem target_of_cofinal_grids
