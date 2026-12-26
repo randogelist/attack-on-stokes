@@ -255,12 +255,51 @@ bound over all larger denominators removes that perturbation.
 | `profile_symmetric_scaling_of_concave` | Same two inputs | $σ_k(I_α^{2r})=r σ_1(I_α^2)$ including $r=1$. |
 | `profile_comparison_of_reflection` | `ProfileReflection` | Symmetric arcs minimize the odd eigenvalue. Equality fixes its value. |
 | `target_of_mirror_and_rigidity` | The two obligations below | The original comparison and rigidity up to both null differences. |
+| `profile_comparison_of_rational_excess` | `RationalExcessBound` | Comparison for all admissible sets at real fractions. |
+| `target_of_rational_excess_and_rigidity` | `RationalExcessBound` and equality rigidity | The exact original target. |
 | `target_of_inner_grids` | The reduced finite-vector test on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
 
 Two proof obligations remain on this route.
 
-1. Prove [`MirrorInequality`](Spine/MirrorBound.lean) for each admissible set. For the even pullback of a zero-mean trace on a sector with $0<t≤1$, its weighted squared mass must be at most $2F(t)$ times the original sector energy. The full fraction is included. Empty sectors are handled in [EmptySector](Spine/EmptySector.lean).
+1. Prove [`MirrorInequality`](Spine/MirrorBound.lean) for each admissible set. For the even pullback of a zero-mean trace on a sector with $0<t≤1$, its weighted squared mass must be at most $2F(t)$ times the original sector energy. [Full sectors](Spine/HalfSector.lean) and [empty sectors](Spine/EmptySector.lean) are proved. Only positive fractions below one remain.
 2. Prove that attaining $r C(α)$ forces a rotation of the symmetric set up to null sets.
+
+### Finite cosine reduction of the mirror inequality
+
+For a sector $(a,b)$ put $l=(b-a)/π$. The rescaled boundary trace
+$f(x)=p(a+lx)$ has cosine coefficients $c_n=(2/π)∫_0^π f(x)\cos(nx)\,dx$
+for $n≥1$. The [projection bound](Spine/HalfTrace.lean) is unconditional.
+
+$\frac{π}{2}\sum_{n=1}^N n c_n^2 ≤ \int_a^b \operatorname{angularEnergy}(p,y)\,dy.$
+
+The [radial derivative and angular integration by parts](Spine/HalfHarmonic.lean)
+give a [flux inequality](Spine/HalfFlux.lean) by a square completion and the
+two [Bessel bounds](Spine/HalfBessel.lean). [Changing the order of integration](Spine/HalfRays.lean)
+recovers the exact sector energy. The argument permits arbitrary cuts.
+[Uniform approximation](Spine/HalfDensity.lean) and [least squares](Spine/HalfProjection.lean)
+give arbitrarily small projection error. A [weighted mean correction](Spine/HalfWeight.lean)
+then [transfers finite estimates](Spine/HalfTransfer.lean) to the original trace.
+In particular, [`mirror_full`](Spine/HalfSector.lean) handles $t=1$.
+
+**Sufficient open test.** Let $r$ be rational with $0<r<1$, $N≥2$,
+$g(x)=\sum_{n=1}^N v_n\cos(nx)$, and $E=(π/2)\sum_{n=1}^N n v_n^2$.
+The coefficients are real. Seek $d∈\mathbb R$ and $q≥0$ such that
+
+$πrq+\int_0^π\max\{(g(x)-d)^2-q,0\}\,dx≤F(r) E.$
+
+[`RationalExcessBound`](Spine/HalfRational.lean) asks for this only when
+$F(r)E$ is strictly less than both $(π/2)\sum v_n^2$ and $πr(\sum|v_n|)^2$.
+The [two thresholds](Spine/HalfScreen.lean) cover the other cases.
+The [first cosine](Spine/HalfFirst.lean), [single higher modes and high-frequency tails](Spine/HalfHigh.lean)
+have direct weighted estimates.
+
+For any density $0≤w≤1$ of mass $πt$ with $t≤r$, the excess expression
+bounds its weighted variance. Use the [weighted mean](Spine/HalfMean.lean)
+as a fixed optimal center and approach $t$ by rationals from above.
+Continuity of $F$ then gives the sharp real-fraction bound.
+The [implication](Spine/HalfReduction.lean) to `MirrorInequality` is proved.
+The general mixed-mode inequality remains open. The reverse implication
+is not needed for this route.
 
 ## Profile and reflection modules
 
@@ -304,6 +343,17 @@ The 27 signature checks in [Inventory](Spine/Inventory.lean) and
 does not certify the conjecture.
 
 ## Native work records
+
+The [round 9 aggregate](https://github.com/randogelist/test/actions/runs/51899639911/job/160459917677)
+finished with exit 0 and zero warnings at [02445044](https://github.com/randogelist/attack-on-stokes/tree/024450445b1decd1c35af57dc4620d893ff09f8f/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/5550c6d7c44d23539866fdc289cf7bb9760534ce/requests/steklov-mirror-e01-02445044-r3.json)
+selected `+main:leanArts` on `leaner-e-01`. The aggregate completed 3,213 build
+jobs using compatible cached dependencies. Lean reported only `propext`,
+`Classical.choice` and `Quot.sound` for `mirror_full`, `mirrorInequality_of_rational`
+and `target_of_rational_excess_and_rigidity`. The latter two declarations have
+explicit hypotheses. All 165 files are reachable from `main`. The source has
+11,937 Lean lines, 584 public theorems, 127 private lemmas and 27 signature
+checks. Round 9 adds 21 modules, 1,412 lines and 68 public theorems.
 
 The [interior endpoint check](https://github.com/randogelist/test/actions/runs/51897513055/job/160453092654)
 finished with exit 0 and zero warnings at [fc0522b1](https://github.com/randogelist/attack-on-stokes/blob/fc0522b1e14accba5ea75898ba149c02e11ca1e9/SteklovOdd/Spine/InteriorEndpoint.lean).
