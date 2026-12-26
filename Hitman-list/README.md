@@ -41,7 +41,7 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 07 | [Erdős Problem 890 Variant: a](https://lefttosolve.com/p/Erdos890.erdos_890.parts.a)<br>`Erdos890.erdos_890.parts.a` | 93/100 | 59 | `Erdos890.erdos_890.parts.a` | Yes | Prime-root sieve |
 | 08 | [Erdős Problem 1184](https://lefttosolve.com/p/Erdos1184.erdos_1184)<br>`Erdos1184.erdos_1184` | 91/100 | 57 | `Erdos1184.erdos_1184` | Yes | PNT / Dickman limits |
 | 09 | [Erdős Problem 686](https://lefttosolve.com/p/Erdos686.erdos_686)<br>`Erdos686.erdos_686` | 94/100 | 62 | `Erdos686.erdos_686` | Yes | Exact factorial and valuation identities |
-| 10 | [Can t^3+a^3, (t-1)^3+b^3 and (t-2)^3+c^3 all be equal for positive integers?](https://lefttosolve.com/p/three-equal-sums-of-cubes)<br>`three-equal-sums-of-cubes` | 92/100 | 56 | `OMA.S_three_equal_sums_of_cubes.main` | None listed | Modular and Diophantine obstructions |
+| 10 | [Can t^3+a^3, (t-1)^3+b^3 and (t-2)^3+c^3 all be equal for positive integers?](https://lefttosolve.com/p/three-equal-sums-of-cubes)<br>`three-equal-sums-of-cubes` | 92/100 | 56 | `OMA.S_three_equal_sums_of_cubes.main` | None listed | Modular and Diophantine obstructions<br>[Gap bounds and open cases](B-Tier/R03-10-supplement.txt) · [Lean draft, unchecked](B-Tier/THREE_EQUAL_SUMS_OF_CUBES_PREINDEX.lean) |
 
 ### Batch 02
 
