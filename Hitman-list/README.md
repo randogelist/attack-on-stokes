@@ -6,6 +6,8 @@ This is a research opportunity register, not a proof package. The repository-wid
 
 **Latest re-audit (26 December, 06:13 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Completed website and GitHub screening for all 100 original targets. #5 and #64 removed for reported external solutions. Of 98 active entries, 97 have no listed active agent; #26 has one active agent, no visible full root submission. All 98 have no matching public proof proposal found in the completed audit.
 
+**B-Tier round 1:** [mathematical prederivation and native-source preindex](B-Tier/README.md) for all 98 active targets at the 06:13 CET snapshot. Exact root IDs, concrete reductions, open obligations and candidate donors; paper level only, no CI or external solution submissions. The live register remains authoritative for later removals.
+
 ## Selection protocol
 
 1. Require the current Left To Solve difficulty to be strictly greater than 90 (91–100).
