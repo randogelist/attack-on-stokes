@@ -1,0 +1,23 @@
+ARCHIVED #81 — statement-fidelity regression, 26 Dec 2026.
+Do not reactivate archived literal endpoint or count it as a solve.
+Merged PR https://github.com/lefttosolve2/open-math-agents/pull/377073
+proves literal premise forces entrywise closure; source
+https://arxiv.org/html/2611.35480v1#S2.SS4 Definition 2.2 uses VECTOR
+eigenspace prefix equality, not scalar spans of projector matrices.
+Proposed faithful paper replacement: U_i=range E_i; recursively P_0=span(ones),
+P_(j+1)=span{u∘v:u∈U_1,v∈P_j}; require Σ_(j≤i)U_j=Σ_(j≤i)P_j.
+Equivalent column-space comparison: range(E_0+...+E_i)=
+range(J+E_1+E_1^∘2+...+E_1^∘i). E_1=TT* with orthonormal columns;
+E_1^∘j=B_j B_j* where columns B_j are all j-fold pointwise products.
+Range Gram equals column range; positive semidefinite sums have range
+sum by orthogonal complement of kernel. This is not a scalar matrix
+span identity. Retain all other graph/conclusion fields unchanged.
+Exact regression K3 Cartesian K3,3 (Liu §3):
+adjacency eigenvalue order 5,2,−1,−4, 18 vertices, B=18E_1.
+Replay ARCHIVE-81-fidelity-regression.js, commit b26e6c9cb791c8d07d17d6809378a60f100fcdac,
+independent parent execution confirms prefix rank bounds 1,7,16,18,
+integer functional L=-M(0,1)-3M(0,3)+3M(0,6)+M(0,7) vanishes on
+I,A,A²,A³ but L(B∘B)=24. Thus corrected premise nonvacuous and
+adjacency algebra not Hadamard-closed; the coordinate partitions
+satisfy conclusion. Not a counterexample, native Lean verification,
+or general proof. Archive only; no upstream statement edit or PR.
