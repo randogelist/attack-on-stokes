@@ -14,16 +14,16 @@ noncomputable def headCost (a : ℕ →₀ ℝ) : ℝ :=
   Real.pi * (4 / 5 * (a 0) ^ 2 + 6 / 5 * (a 1) ^ 2)
 
 theorem weightedHead_zero (a : ℕ →₀ ℝ) : weightedHead a 0 = 4 / 5 * a 0 := by
-  simp [weightedHead, Finsupp.single_apply]
+  simp [weightedHead]
 
 theorem weightedHead_one (a : ℕ →₀ ℝ) : weightedHead a 1 = 2 / 5 * a 1 := by
-  simp [weightedHead, Finsupp.single_apply]
+  simp [weightedHead]
 
 theorem weightedHead_vanish (a : ℕ →₀ ℝ) {i : ℕ} (hi : 2 ≤ i) :
     weightedHead a i = 0 := by
   have h₀ : 0 ≠ i := by omega
   have h₁ : 1 ≠ i := by omega
-  simp [weightedHead, Finsupp.single_apply, h₀, h₁]
+  simp [weightedHead, h₀, h₁]
 
 theorem weightedHead_support (a : ℕ →₀ ℝ) :
     (weightedHead a).support ⊆ Finset.range 2 := by
@@ -70,12 +70,14 @@ theorem weightedHead_energy (a : ℕ →₀ ℝ) :
   by_cases h₀ : i = 0
   · subst i
     rw [weightedHead_zero, show modeFreq 1 0 = 1 from rfl, Nat.cast_one]
-    rw [g, if_pos rfl, if_neg (by decide : (0 : ℕ) ≠ 1), add_zero]
+    unfold g
+    rw [if_pos rfl, if_neg (by decide : (0 : ℕ) ≠ 1), add_zero]
     exact le_of_eq (by ring)
   by_cases h₁ : i = 1
   · subst i
     rw [weightedHead_one, show modeFreq 1 1 = 3 from rfl, Nat.cast_ofNat]
-    rw [g, if_neg (by decide : (1 : ℕ) ≠ 0), if_pos rfl, zero_add]
+    unfold g
+    rw [if_neg (by decide : (1 : ℕ) ≠ 0), if_pos rfl, zero_add]
     exact le_of_eq (by ring)
   have hi : 2 ≤ i := by omega
   have hn : 5 ≤ modeFreq 1 i := by

@@ -19,12 +19,14 @@ import Spine.CosineConcave
 import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.DiscreteSecant
+import Spine.EdgeUpper
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FullCosine
 import Spine.GridSecants
+import Spine.HeadTrace
 import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.LastTriple
@@ -36,9 +38,11 @@ import Spine.MeshLimit
 import Spine.MidpointRegion
 import Spine.MinMax
 import Spine.MirrorBound
+import Spine.MixedCosine
 import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
+import Spine.PenultimateCubic
 import Spine.ProfileBounds
 import Spine.ProfileGap
 import Spine.ProfileOrder
@@ -49,7 +53,9 @@ import Spine.SecantSupport
 import Spine.Sector
 import Spine.SharpDefect
 import Spine.SharpProfile
+import Spine.SineCubic
 import Spine.SineScaling
+import Spine.SixthPair
 import Spine.Statement
 import Spine.SymVolume
 import Spine.TrialTools
