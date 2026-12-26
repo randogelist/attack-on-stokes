@@ -260,3 +260,7 @@ import Spine.SunDualTrial
 import Spine.SunDualAbel
 import Spine.SunDualLimit
 import Spine.SunPolarSwap
+import Spine.SunAxisMeasure
+import Spine.SunAxisPrimitive
+import Spine.SunAxisFubini
+import Spine.SunPolarSort

@@ -24,7 +24,8 @@ theorem sun_dual_trial {E : Set ℝ} {g : ℝ → ℝ} {L : ℝ}
   have hEq : (∫ x in E, g x * f x) = ∫ x in E, g x * trigEval p x := by
     unfold f
     simp_rw [mul_sub]
-    rw [integral_sub (hg'.integrable_mul (hLp hc)) (hi.mul_const _),
+    have hj : IntegrableOn (fun x => g x * trigEval p x) E := hg'.integrable_mul (hLp hc)
+    rw [integral_sub hj (hi.mul_const (sunMean E p)),
       integral_mul_const, hm, zero_mul, sub_zero]
   have hf : Continuous f := hc.sub continuous_const
   have ha := sun_moment_pair_le hg' (hLp hf) (Subset.rfl : E ⊆ E)

@@ -80,7 +80,7 @@ theorem SunTraceLimit.centered {E : Set ℝ} {m : ℝ} {f : ℝ → ℝ}
       unfold P
       apply integral_congr_ae
       refine Eventually.of_forall fun y => ?_
-      simp only [show x+2*Real.pi-y = x-y+2*Real.pi by ring, sunK_periodic]
+      simp only [show x+2*Real.pi-y = x-y+2*Real.pi by ring, sunK_periodic (x-y)]
     unfold g
     rw [hh]
   · intro x
