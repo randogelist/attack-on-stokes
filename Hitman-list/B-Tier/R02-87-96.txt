@@ -1,0 +1,449 @@
+HITMAN B-TIER — ROUND 2 TARGETS 87–96 — 26 Dec 2026, 08:30 CET cycle
+Rechecked all ten public roots, none with verified solution shown, exact
+title PR search empty and root proof/disproof files not found in upstream
+main. Indexed primary existing partials and explicit new paper reductions.
+Two exact integer JS modular regressions; no Lean compilation, new axioms,
+CI or external submission. No project goal change or A-Tierability signal.
+Historical R1 81-90 / 91-100 unchanged. Exact root declarations linked.
+
+# 87 Kourovka.1.40.kourovka_1_40
+Page: https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40
+R2-A03 — exact counterexample reduction. Let A=H∩K. For h∈H,
+any x∈G has [x,h]∈H by normality, then Engel in H kills the
+iteration, so h is an Engel element of G; likewise K. R1 G/A is
+Engel (direct product of Engel quotients). If x,y witness
+non-Engel, choose m with a=[x,_m y]∈A, write y=hk. Set
+ L=<a,h,k>, H0=L∩H, K0=L∩K.
+Each H0,K0 normal Engel, L=H0K0 as generators belong to union.
+Their quotients L/H0,L/K0 cyclic; L/(H0∩K0) abelian. Further a
+witnesses every [a,_n hk]≠1. Conversely such L is itself a
+counterexample. Thus exact unrestricted question reduces to
+three-generator Engel-element generated L with cyclic quotients.
+Primary Bastos–Shumyatsky–Tortora–Tota https://arxiv.org/pdf/1208.5623
+Lemma 2.4 (m=1) gives L' finitely generated. L'⊆H0∩K0;
+all quotients H0/L',K0/L',(H0∩K0)/L' subgroups of fg abelian
+L/L', hence fg. Therefore H0,K0 and their intersection are fg
+Engel groups. Union H0∪K0 normal commutator-closed; Cor. 2.5
+gives each derived term of L finitely generated.
+
+R2-A04 — genuine stronger subcase. If A has an ascending G-normal
+series with locally soluble factors, L inherits it by intersections
+and adds abelian quotient. Proposition 2.7 in same primary paper
+identifies Engel elements with Hirsch–Plotkin radical in precisely
+this class. Thus a,h,k generate L inside locally nilpotent radical,
+L finitely generated nilpotent and kills [a,_n hk]. This proves
+locally soluble A subcase without finite nilpotence/derived-length
+assumption. If A locally finite then L' fg inside A, hence finite
+Engel (Zorn ⇒ nilpotent), so soluble L and same conclusion.
+Counterexample needs a non-soluble fg Engel intersection in this
+3-generator reduction. General Engel groups not assumed locally
+nilpotent; no full root proposal found. Native commutator and group
+algebra candidate only; literature lemma not formalized here.
+REMAINING OBLIGATION: Handle non-soluble finitely generated Engel intersection of three-generator mixed product.
+NEXT MOVE: Use Engel-element finite generation and quotient structure; avoid unjustified radical equality.
+
+==========================================================================
+
+# 88 wp-are-there-infinitely-many-cullen-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes
+R2-A03 — exact p-adic lifting. For odd prime p, d=ord_p(2)|p−1,
+fix n≡r mod d and let n=r+dk. Then
+ F_r(k)=(r+dk)2^r(2^d)^k+1.
+At k+p^j t (j≥1), (2^d)^(p^j t)≡1 mod p^(j+1), giving
+ F_r(k+p^j t)≡F_r(k)+d·2^n·p^j t mod p^(j+1).
+Unique root mod p and coefficient unit ⇒ unique root mod p^j
+in k for every r. Thus exactly d residue classes mod dp^j
+yield p^j|C_n. (Periodic nonnegative representatives suffice.)
+
+R2-A04 — R1 shared-period caveat resolved by triangular CRT.
+For finite odd prime set S, exponents j_p≥1, common L=lcm(d_p p^{j_p}).
+Read CRT components in increasing prime order. d_p divides p−1,
+so determined by smaller prime components. Given all these residues,
+p^j|C_n selects one class among p^j possibilities in the p-component
+(other higher digits unconstrained). Earlier tests do not depend
+on p, later prime components remain independent uniform. Thus all
+finite prime-power hit masks have EXACT product probabilities,
+including complements and exact valuations by subtraction:
+ Pr(∀p∈S p^{j_p}|C_n)=∏ p^(−j_p).
+Regression executed in integer JS: moduli 3,5,7,11, L=4620,
+all 16 hit masks matched; all avoid=1920, all hit=4.
+For 9,25,7, L=6300 all eight masks matched; avoid=4608, hit=4.
+No Lean test. This gives fixed-prime avoidance but not moving sieve.
+
+R2-A05 — exact quadratic upper-count receiver, cross #12.
+For odd squarefree m, simultaneous period L_m≤∏_{p|m}p(p−1)≤m²
+has exactly L_m/m residue hits. Thus A_m(X)=#{1≤n≤X:m|C_n}
+=X/m+O(m) (remainder count of hit classes). On odd sf d≤D,
+choose Selberg weights λ_1=1 via
+ G=Σ_{odd sf r≤D}1/φ(r), y_r=μ(r)/(φ(r)G),
+ λ_d=d Σ_{k≤D/d} μ(k)y_{dk}, y zero off support.
+Möbius inversion Σ_{d:r|d} λ_d/d=y_r and direct λ1=1.
+By gcd identity, main quadratic exactly
+ Σ_{d,e} λ_d λ_e/[d,e]=Σ_r φ(r)y_r²=1/G.
+Also |λ_d|≤d/φ(d)≤d by restricted coprime summation.
+For prime C_n>D, (Σ_{d|C_n}λ_d)^2=1. Summing ≥0 over n and
+expanding gives count ≤X/G+O(D^6+log D) since
+error bounded by (Σ_{d≤D}d|λ_d|)^2 and C_n≤D only O(log D).
+G≫log D: odd squarefree integers have positive lower density
+by subtracting odd prime square multiples from odds, and φ(r)≤r.
+D=floor X^(1/12) ⇒ O(X/log X) prime indices. This matches known
+Heppner upper order noted in primary https://www.impan.pl/shop/publication/transaction/download/product/87944;
+Hooley composite density in https://faculty.nps.edu/pstanica/research/cullen.pdf.
+No literature novelty or primality lower claim. Exact joint lifting
+and rational Selberg Gram are useful native candidates; no compile.
+REMAINING OBLIGATION: Cofinal Cullen prime terms despite vanishing density; moving prime bound as high as sqrt(C_n).
+NEXT MOVE: Build exact modular lift receiver and Selberg Gram weights; do not infer lower bound.
+
+==========================================================================
+
+# 89 wp-are-there-infinitely-many-kummer-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes
+R2-A03 — exact N+1 scalar order certificate. For n≥2 put
+P=∏_{i≤n}p_i, N=P−1, N≡5 mod12 and P squarefree. Chebyshev
+T_0(a)=1,T_1(a)=a,T_(j+1)=2a T_j−T_(j−1).
+Count residues B_n={a mod N : T_P(a)≡1 mod N, and
+ gcd(N,T_(P/p_i)(a)−1)=1 for every p_i}. Then
+ |B_n|=(φ(P)/2)·1_{N prime}.
+Proof: for each prime r|N choose z=a+sqrt(a²−1) in F_{r²},
+z^−1=a−sqrt(a²−1), T_j(a)=(z^j+z^−j)/2. Since r odd,
+T_j=1 iff (z^j−1)²=0 iff z^j=1. Frobenius sends z to
+z or inverse, so order≤r+1. Test forces exact order P mod every r
+(P squarefree, all prime factors tested). Thus r+1≥P=N+1
+for every divisor r, forcing N prime. Conversely prime N has cyclic
+norm-one group F_{N²}^× of order N+1=P. Its φ(P) primitive elements
+have half-traces a in F_N; two generators per trace (inverse pair,
+distinct because P≥6). Exactly these pass, since split group cannot
+have order P. Exact finite count, no factoring of N needed.
+Recurrence doubles with T_(2j)=2T_j²−1,
+T_(2j+1)=2T_j T_(j+1)−a, cost O(n log P) modular operations per
+candidate, not whole-search guarantee. Classical Williams
+https://doi.org/10.4153/CMB-1972-101-7 and Brillhart–Lehmer–Selfridge
+N+1 primality tests (not new primality theory).
+
+R2-A04 — equivalent norm-one Cayley family. In R=(Z/N)[s]/(s²−3),
+with gcd(t²−3,N)=1, u=(t+s)/(t−s). Norm1; check u^P=1 and
+gcd(N, scalar(u^(P/p_i))−1)=1 for each i. Same finite-field proof.
+For prime N≡5 mod12, (3/N)=−1, Cayley t parametrizes all norm-one
+elements except identity, exactly φ(P) pass. This is cross-dock to GP
+trace architecture as in R1; no native theorem identified for N+1 rail.
+
+R2-A05 — exact integer JS modular trace regression over ALL a:
+ n=2 N=5, T_P=1 count 4, pass1, φ(P)/2=1;
+ n=3 N=29 counts16/4/4; n=4 N=209 counts64/0/24;
+ n=5 N=2309 counts1156/240/240; n=6 N=30029 counts15016/2880/2880;
+ n=7 N=510509 counts256/0/46080.
+Doubling intermediate values <2N²<2^53, exact modular arithmetic.
+Also gcd(K_n,K_m)=gcd(K_n,∏_{n<i≤m}p_i−1), hence consecutive
+terms coprime (all common prime factors must exceed p_m but
+right-hand integer p_m−1). Neither disjoint consecutive support
+nor efficient primality check proves infinitely many primes.
+No full root located, no Lean pass.
+REMAINING OBLIGATION: Find cofinally positive trace count (equiv. prime primorial-minus-one).
+NEXT MOVE: Reuse finite Lucas trace doubling and factored P; do not infer cofinality from inexpensive verification.
+
+==========================================================================
+
+# 90 wp-are-there-infinitely-many-newman-shanks-williams-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes
+R2-A03 — in O_K=Z[sqrt2], α=1+sqrt2, β=1−sqrt2=−α^−1,
+write α^q=S_q+P_q sqrt2, q odd prime≥3. Pell norm gives
+ S_q²−2P_q²=−1, S_q odd.
+Every prime r|S_q has 2P_q²≡1 mod r, hence (2/r)=+1 and
+r≡±1 mod8. In F_r, S_q=0 gives α^(2q)=1 and α≠±1,
+so ord(α)∈{q,2q}, r≡1 mod2q. Distinct odd q have disjoint
+prime supports. For either chosen square root of 2 exactly one
+of α,β has order q (because q odd and β=−1/α). Thus exactly
+one prime ideal above r divides Φ_q(α), and
+ N(α^q−1)=−2S_q, N(α−1)=−2 ⇒ N Φ_q(α)=S_q.
+Since all rational prime divisors split, S_q prime iff
+principal ideal (Φ_q(α)) in O_K is prime.
+At that chosen split prime ℘ over r,
+ v_r(S_q)=v_℘(α^q−1)=v_℘(α^(r−1)−1)
+because α−1 unit at ℘ and geometric quotient evaluated mod ℘
+equals (r−1)/q, nonzero. Hence square factors correspond to
+split Pell-Wieferich lifts at exact odd prime rank q. No proof
+that such lifts absent or that a term has only one prime factor.
+R1 composite odd indices excluded by symmetric odd-power quotient.
+Primary sequence source Newman–Shanks–Williams
+https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/38/2/102667/simple-groups-of-square-order-and-interesting-sequence-of-primes
+Cross #78 cyclotomic norm and candidate prime-root order, plus
+#71 valuation criterion; no native attachment. Full infinitude open.
+REMAINING OBLIGATION: Cofinal prime cyclotomic norms at odd prime indices or evidence of counterexample.
+NEXT MOVE: Use finite field order and valuation receiver from #78/#71 without prime-term inference.
+
+==========================================================================
+
+# 91 Green66.green_66
+Page: https://lefttosolve.com/p/Green66.green_66
+R2-A03 — genuine uniform-on-annuli density theorem. Let A integer→∞,
+X=A²+2At with t∈[0,1+1/(2A)), fixed j≥1.
+ R_j=X−(A−j)²=2A(t+j)−j², b_j=floor sqrt(R_j),
+ 0≤X−((A−j)²+b_j²)≤2sqrt(R_j)·{sqrt(R_j)}.
+For fixed J, phases (sqrt R_1,...,sqrt R_J) mod1 jointly
+equidistribute as t uniform [0,1]. Proof Weyl: nonzero integer frequency
+combination =sqrt(2A) f(t)+O_J,m(A^−1/2), f(t)=Σ_{j≤J}m_j sqrt(t+j).
+f' not identically zero by expanding at ∞ and Vandermonde on distinct j;
+analytic on neighborhood of [0,1], finitely many zeros of f'.
+Remove arbitrarily small neighborhoods of them; integrate by parts
+on finitely many remaining intervals (derivative bounded from zero,
+second derivative bounded), get integral→0, then shrink excluded
+neighborhoods. Haar limit for fixed J; extra annular piece length O(1/A)
+irrelevant. For fixed 0<c≤1 put δ_j=c/(4 sqrt(2(j+2))). For large A,
+{sqrt R_j}<δ_j suffices for gap≤c sqrt A≤c X^(1/4).
+No-hit fraction among j≤J tends to ∏_{j≤J}(1−δ_j)≤exp(−Σδ_j).
+Let J→∞ AFTER A→∞; divergent sum gives relative failure measure→0
+in EVERY annulus [A²,(A+1)²). Same for integer points: mesh 1/(2A)
+Riemann sums of fixed-frequency integrals differ by O_J,m(A^−1/2)
+via Lipschitz bound O(sqrt A). Thus density-one holds for any c>0
+(including c=0.1), not uniform all X. Green primary list
+https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf #66
+asks eventual bound at EVERY X, known O(X^(1/4)) larger constant.
+No full solution found. Candidate finite phases/DFT and floor
+inequality; no native equidistribution or uniform hitting theorem.
+REMAINING OBLIGATION: Exclude every exceptional position for the precise 0.1 X^(1/4) gap, not just almost all.
+NEXT MOVE: Use finite phase floor construction and simultaneous oscillatory cancellation; target uniform t.
+
+==========================================================================
+
+# 92 Green61.green_61
+Page: https://lefttosolve.com/p/Green61.green_61
+R2-A03 — sharpen R1 codegree count by avoiding repeated A-differences.
+Trim A to [0,n²], m=|A|; no needed representation uses bigger term.
+Choose one oriented bipartite edge per square label, n edges.
+S={1²,...,n²}, Δ=(A−A)\{0}, r_S(d)=#{(s,t)∈S²:s−t=d}.
+Ordered pairs of distinct chosen edges sharing a left OR right vertex
+inject into ordered label pairs because labels globally distinct;
+distinct edges cannot share both endpoints. Their differences lie
+in Δ. Therefore by Cauchy on both degree sequences,
+ 2(n²/m−n)≤Σ_{d∈Δ} r_S(d)≤τ_max(n²)|Δ|.
+Each r_S(d) bounded by divisor count of |d| since (u−v)(u+v)=d
+and factor pair determines positive roots uniquely. Unlike R1, do
+not multiply by number of occurrences of each difference in A.
+Exact receiver n²≤nm+(m/2)Σ_{d∈Δ}r_S(d).
+If |A−A|≤m^(2−η) for fixed 0<η≤1, then either m≥n/2
+or n²/m−n≥n²/(2m); combined divisor bound n^o(1) yields
+ m≥n^(2/(3−η)−o(1)).
+In particular |A−A|≤m^(1+o(1)) gives desired near-linear exponent
+on this structured family. General A may have almost quadratic
+difference support; no unrestricted improvement asserted.
+Full paths: any simple even alternating path of length 2r
+injects into ordered distinct square-label tuple (edge labels globally
+unique); alternating sum of consecutive labels is difference of
+endpoints, in A−A. Odd paths sum with alternating signs is in A+A.
+Additional joint partial-sum consistency required; no uniform
+long-path bound derived. Primary Erdős–Newman
+https://www.maths.tcd.ie/EMIS/classics/Erdos/cit/pdf/35910045.pdf
+and Green https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf
+confirm n^(2/3−o(1)) general baseline. Open Proof Network root
+https://openproofnetwork.org/nodes/green-61/green-61/ explicitly open,
+0 attempts, no proof merged. No full proposal found. R1
+DivisorComplement and Gram-walk candidate, no Lean pass.
+REMAINING OBLIGATION: Control square-labelled graphs when |A−A| nearly quadratic, including long path constraints.
+NEXT MOVE: Exploit joint alternating-square partial sums, not only pairwise divisor control.
+
+==========================================================================
+
+# 93 Green86.green_86
+Page: https://lefttosolve.com/p/Green86.green_86
+R2-A03 — exact finite Fourier moment criterion. n=|A|≥8, H=floor(n/4),
+K_H(x)=H⁻¹|Σ_{j=0}^{H−1}e(jx)|², f=(π²/(4H))K_H.
+On ||x||≤1/n, sin bound gives K_H/H≥4/π², so f≥1;
+f bounded O(1), Fourier coefficients nonnegative ≤C/H.
+Let S(θ,t)=Σ_{a∈A}f(aθ−t). If a half-open arc length1/n
+contains r points, centers t within 1/(2n) of midpoint give S≥r.
+Hence ∫ S^qdt≥r^q/n, and choosing θ with ∫S^qdt≤M_q gives
+ r_max≤(n M_q)^(1/q),
+ M_q=∫∫S^q=Σ_{a_1..a_q,k_i: |k_i|<H, Σk_i=0, Σa_i k_i=0}
+              ∏_i hat f(k_i).
+Exact moment includes additive resonances, no independence assumed.
+Subcase no nonzero affine integer relation Σm_a=Σm_a a=0 with
+Σ|m_a|≤q(H−1): then all surviving coefficient sums cancel separately
+at each repeated a; M_q equals independent uniform moment.
+∫f^j≤C^j/H, group q-tuples by repeated indices; M_q=O_q(1).
+Thus r_max≤O_q(n^(1/q)) for arbitrary fixed integer q. Holds for
+positive A with consecutive ratios>qH+1 (largest term dominates).
+With partition into K such subsets, same H, Jensen gives
+M_q≤C_q K^(q−1)Σ_i|A_i|/n=C_q K^(q−1).
+Therefore K=n^o(1) sufficient for all c>0.
+
+R2-A04 — complementary difference-packing route. Let D union of
+nonzero absolute differences within a partition A=A_1⊔...⊔A_K,
+m=|D|>0. For δ=1/(4m), each bad event ||dθ||≤δ has measure 2δ;
+union≤1/2. For θ outside union projections in each block δ-separated,
+so any half-open 1/n arc contains at most 1+4m/n from each block.
+Hence r_max≤K(1+4m/n). For m=0 singleton blocks separate trivial.
+In particular |A−A|=n^(1+o(1)) gives all c>0, also K=n^o(1) with
+within-block difference complexity n^(1+o(1)). Few-affine-relation
+and small-difference branches complementary, but not known to
+decompose every arbitrary integer set. Combine via bad-angle
+union and Markov if mixed partition with constants.
+Primary Konyagin–Ruzsa–Schlag https://doi.org/10.1006/jnth.1999.2420
+known general concentration O(n^(1/3+ε)); not superseded by these
+restricted subfamilies. R1 Fourier phase donor candidates finite
+orthogonality only, no verified attachment.
+REMAINING OBLIGATION: General arbitrary A requires partition/structure or restricted phase estimates yielding subpower occupancy.
+NEXT MOVE: Combine bad-angle measure estimates for structured and sparse-relation pieces; no global decomposition assumed.
+
+==========================================================================
+
+# 94 Erdos644.erdos_644.parts.i
+Page: https://lefttosolve.com/p/Erdos644.erdos_644.parts.i
+R2-A03 — close lower half at correct constant. Let complete k-family on
+N=ceil(7k/4)−1 vertices. Its transversal number N−k+1=ceil(3k/4).
+For any seven edges A_i (repeat if fewer), define missing signature
+M(x)={i:x∉A_i}. If no two-point transversal, every two signatures
+intersect, including identical signature nonempty. Coordinate loads
+Pr_x(i∈M(x))=(N−k)/N<3/7. If any |M(x)|≤2 then every M(y) meets
+it, forcing sum of at most two loads≥1, contradiction. Otherwise
+Σ_i load_i≥3, contradiction since all seven <3/7. Therefore P7
+and f(k,7)≥ceil(3k/4) for all k≥1. This is known complete-family
+constant and strengthens R1 numerical lower estimate; not novelty.
+For k=4m and N=7m, blow up each Fano point m times, take seven
+complements of lines, sizes4m. Any two points in some line ⇒
+pair misses its complement; same base point lies in a line too.
+Thus complete family fails P7 exactly at that threshold.
+
+R2-A04 — near-boundary signatures. Suppose no 2-transversal, N<2k.
+Then missing signatures must have ≥3 coordinates (same small-support
+argument because d/N<1/2). Excess total =Σ_x(|M(x)|−3)=7(N−k)−3N
+=4N−7k. At N=7k/4+O(1) only O(1) nontriple signatures. Exactly
+at N=7k/4 all signatures triples, equal loads 3/7. Let p_A be
+frequencies of missing triples. For any present triple A,
+ Σ_B p_B |A∩B|=9/7; every intersection≥1, so p_A≤1/7.
+Thus at least seven support triples, and with exactly seven
+all weights 1/7, all distinct triple pairs intersect once
+(by equality of the display), giving Fano incidence design.
+More than seven support triples not excluded by this simple bound.
+This exact slack receiver can guide parity/hypergraph extensions,
+but not arbitrary-family upper bound.
+
+R2-CX literature indexed faithfully. Fon-Der-Flaass–Kostochka–
+Woodall 1999 primary https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf
+proves stronger finite parity family f(4m,7)≥3m+1 for m≥10
+and upper ceil(7k/8) for large k. Recent Chucheng Xiang
+https://aixiv.online/html/2612.03865v1 Thm1.1 reports standalone Lean
+upper f(k,7)≤floor(173k/200)+10 with standard three axioms,
+asymptotic upper 0.865. External certification report not independently
+replayed or matched to actual upstream type; no full root solution.
+Therefore lower asymptotic 0.75 closed, upper needed at 0.75;
+literature gap at most 0.115 in leading coefficient if reported upper
+verified. Keep native finite signature/Gram candidate; no new CI.
+REMAINING OBLIGATION: Uniform upper coefficient 3/4 for arbitrary property-P7 family (or counterfamily).
+NEXT MOVE: Use near-critical support signatures and intersection-spectrum certificates; inspect external Lean upper donor.
+
+==========================================================================
+
+# 95 Erdos644.erdos_644.parts.ii
+Page: https://lefttosolve.com/p/Erdos644.erdos_644.parts.ii
+R2-A03 — complete-family asymptotic exactly determined by finite LP.
+Fix r≥3. Define λ_r as min over probability distributions supported
+on pairwise intersecting nonempty subsets of [r] of maximum
+coordinate inclusion probability. Finite support choices, compact
+rational LP on each, minimum attained rational. Equivalently
+ λ_r=1/(max fractional matching number of an intersecting set family
+on [r]): divide probability weights by max load, and conversely
+normalize matching weights. For N vertices and k-edges, any failed
+r-edge subfamily corresponds exactly to missing-signature weights
+with every coordinate load d/N=(N−k)/N. Hence if d/N<λ_r complete
+family satisfies P_r. Conversely take rational LP optimizer, allocate
+N vertices to its signatures by integer rounding with O_r(1) error
+per coordinate. If d≥Nλ_r+O_r(1), all coordinate counts ≤d. Enlarge
+signatures in each coordinate as necessary to reach EXACT d (this
+preserves intersecting property), then complements define r
+k-sets with no 2-transversal; if repeated edges, discard duplicates
+since "at most r". Thus largest complete-family transversal
+number is (λ_r/(1−λ_r))k+O_r(1) for every fixed r. Here λ_r<1
+(e.g. supports all complements of singleton, pairwise intersect for r≥3).
+This proves existence of a rational limiting coefficient for
+COMPLETE families, not general f(k,r). For any support of size s,
+all other sets meet it so max load≥1/s; average support size≥min s,
+so max load≥s/r for minimal s. Consequently
+ λ_r≥min_{1≤s≤r} max(1/s,s/r).
+For r=q²+q+1, q prime power, put a=q+1. If s≤q then
+1/s≥1/q>a/r, else s/r≥a/r. Uniform distribution on projective plane
+lines achieves a/r, so λ_r=(q+1)/(q²+q+1) and the exact complete
+limiting coefficient is (q+1)/q². Examples r=7 gives 3/4,
+r=13 gives 4/9, r=21 gives 5/16. Plane incidence construction:
+1- and 2-dimensional subspaces of F_q³; each line meets every other;
+each point in q+1 lines. Cf. https://www.math.uwaterloo.ca/~cgodsil/CO434-634/bigGeom2.pdf .
+This improves R1 counting lower in these cases. No assertion
+that complete hypergraphs asymptotically extremize all r.
+
+R2-A04 — exact finite reduction even for arbitrary infinite H.
+If no transversal of size ≤t−1 exists, choose for each partial
+S of size <t an edge disjoint from S. Starting empty, create tree:
+at each node S label with such edge, branch by adding one of its
+k vertices. Depth t gives at most Σ_{i=0}^{t−1} k^i edge labels.
+These labels themselves admit no transversal Q of ≤t−1:
+if Q hits every label, follow a path using a vertex of Q from
+each selected edge, each new (edge disjoint from accumulated S);
+after |Q| steps no element of Q remains to hit next label.
+Thus finite witness ≤k Σ k^i vertices. P_r inherited. Together
+with upstream proved f(k,r)≤2k, r≥3, exact f finite computable by
+bounded exhaustive hypergraph search for each k,r, not feasible
+all k and not convergence. Padding each edge to bigger uniformity
+with private fresh vertices preserves P_r and τ (replace any chosen
+private vertex by original point in corresponding edge); f(k,r)
+nondecreasing in k. This alone insufficient to stabilize f/k.
+Literature 1992 https://emis.muni.cz/classics/Erdos/cit/84805049.htm
+determines r=3,4,5,6 exactly; subsequent fixed r≥7 open.
+Xiang https://aixiv.online/html/2612.03865v1 reports all-k bounds
+f(k,7)≤floor(173k/200)+10 and f(k,8)≤floor(21k/25)+2.
+No full limit or upper complete-family matching result established.
+Native incidence and finite witness candidate only.
+REMAINING OBLIGATION: Prove arbitrary-family ratio convergence for all r≥7; no known extremal complete-family equivalence.
+NEXT MOVE: Use fractional intersection profiles and avoidability witnesses; search genuine scaling stability.
+
+==========================================================================
+
+# 96 wp-algebraically-closed
+Page: https://lefttosolve.com/p/wp-algebraically-closed
+R2-A03 — stronger elementary algebraic consequence of minimality.
+R1 multiplicative power surjectivity (infinite definable subgroup
+cofinite ⇒ all K×). μ2⊆K. Suppose μ_q⊆K for prime q and q-power
+surjective. Any cyclic degree-q extension E/K impossible:
+generator σ diagonalizable over K since X^q−1 split distinct;
+nontrivial eigenvector v has σ(v)=ζv with ζ≠1, v^q∈K.
+Choose c∈K with c^q=v^q, then v/c∈μ_q⊆K ⇒ v∈K contradiction.
+Induct primes p: K(μ_p)/K finite abelian Galois order dividing p−1,
+if nontrivial has cyclic prime quotient q<p, already impossible.
+Hence μ_p⊆K and no cyclic p-extension for every p. All p-power roots
+of unity follow by power-root surjectivity (lift primitive root
+and its pth power); products give μ_d⊆K all d. Every finite Galois
+group over K must be PERFECT (nontrivial abelianization yields
+cyclic prime quotient). Thus no nontrivial soluble Galois extensions.
+All irreducible polynomials degree≤4 linear, since splitting groups
+subgroups of soluble S4. Any actual nonsplit polynomial has
+degree≥5 and perfect nonsoluble splitting group. This is not
+radical-closed ⇒ algebraically closed.
+
+R2-CX — fresh literature exact residual. Conant–Freitag–Terry–Ye
+https://arxiv.org/html/2611.31356v2 §5.2 Theorem 5.5 and Cor.5.6
+prove every infinite BOUNDED minimal field algebraically closed.
+Bounded means finitely many separable extensions of each degree.
+For minimal char-zero F and proper finite K=F(α) degree d, map
+ t↦(t−α)(K×)^d
+has finite fibers, so [K×:(K×)^d]=|F| and some prime ℓ|d yields
+|F| distinct cyclic ℓ-extensions of K. Hence F unbounded.
+Core paper argument indexed: for a∈F define
+ D_a={t:(t−α)/(a−α)∈(K×)^d}, definable interpreting K in F.
+If infinite then cofinite. Norm of chosen dth root z independent
+of choice (μ_d⊆F and norm(ζ)=ζ^d=1). Gives definable h(t)
+with h(t)^d=m(t)/m(a), m monic irreducible minimal polynomial.
+Choose c with c^d=m(a) ⇒ definable g=ch selects dth root of m(t)
+on infinite domain. Lemma5.4 forbids this: d disjoint graphs
+(t,ζg(t)) map via π(x,y)=x−y; fibers of π on y^d=m(x)
+have ≤d−1 points (m(X)−(X−u)^d degree≤d−1 nonzero).
+Each image infinite definable, hence cofinite; common intersection
+forces a fiber with ≥d points. Contradiction. Thus D_a finite.
+Kummer theory yields stated cyclic extensions of K.
+This is primary preprint theorem with actual proof, not a local
+Lean theorem and not full general closure. Older primary
+https://arxiv.org/abs/1201.5709 reduces general conjecture to
+definably well-partially-ordered minimal fields with infinite chain.
+Precise residual: any counterexample F unbounded, perfect finite
+Galois groups, no nontrivial soluble Galois extensions.
+No reliable complete root found. R1 algebraic field candidate;
+definability and boundedness bridge not formalized.
+REMAINING OBLIGATION: Exclude unbounded characteristic-zero minimal fields with nontrivial perfect Galois quotients.
+NEXT MOVE: Target norm-power coset fibers and boundedness, not algebraic radical closure alone.
