@@ -10,8 +10,10 @@ namespace SteklovOdd
 theorem hasDerivAt_cosineFraction (x : ℝ) :
     HasDerivAt cosineFraction (1 + Real.cos (Real.pi * x)) x := by
   unfold cosineFraction
-  simpa only [mul_one, mul_div_cancel_right₀ _ Real.pi_pos.ne'] using
-    (hasDerivAt_id' x).add (((hasDerivAt_id' x).const_mul Real.pi).sin.div_const Real.pi)
+  have he : 1 + Real.cos (Real.pi * x) * (Real.pi * 1) / Real.pi = 1 + Real.cos (Real.pi * x) := by
+    rw [mul_one, mul_div_cancel_right₀ _ Real.pi_pos.ne']
+  rw [← he]
+  exact (hasDerivAt_id' x).add (((hasDerivAt_id' x).const_mul Real.pi).sin.div_const Real.pi)
 
 theorem cosineFraction_deriv2 (x : ℝ) :
     deriv (deriv cosineFraction) x = -Real.sin (Real.pi * x) * Real.pi := by

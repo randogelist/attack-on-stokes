@@ -45,12 +45,14 @@ theorem correctedMesh_difference (f : ℝ → ℝ) (n i : ℕ) :
 /-- Only adjacent triples strictly inside the interval are used.
 The quadratic correction vanishes as the grid is refined. -/
 theorem concaveOn_of_mesh_error {f : ℝ → ℝ} (hc : ContinuousOn f (Ioo (0 : ℝ) 1))
-    (h : ∀ᶠ n : ℕ in atTop, ∀ i : ℕ, 0 < i → i + 2 < n →
+    (h : ∀ M : ℕ, ∃ n ≥ M, ∀ i : ℕ, 0 < i → i + 2 < n →
       f (meshPoint n i) + f (meshPoint n (i + 2)) ≤
         2 * f (meshPoint n (i + 1)) + 2 / (n : ℝ) ^ 3) :
     ConcaveOn ℝ (Ioo 0 1) f := by
   apply concaveOn_of_mesh_secants hc
-  filter_upwards [h] with n hn
+  intro M
+  obtain ⟨n, hMn, hn⟩ := h M
+  refine ⟨n, hMn, ?_⟩
   have hmid (i : ℕ) (hi : 0 < i) (hin : i + 2 < n) :
       correctedMesh f n i + correctedMesh f n (i + 2) ≤ 2 * correctedMesh f n (i + 1) := by
     apply sub_nonpos.mp

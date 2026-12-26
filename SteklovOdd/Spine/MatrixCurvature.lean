@@ -89,6 +89,18 @@ theorem GridPass.midpoint {n : ℕ} (h : GridPass n) {i : ℕ} (hi : 0 < i) (hin
   rw [Nat.cast_pow] at hm
   exact hm
 
+/-- Arbitrarily large passing grids suffice. A bad chord would survive
+at every sufficiently fine scale, even after the quadratic correction. -/
+theorem oddCosRecip_concave_iff_cofinal_grid :
+    ConcaveOn ℝ (Ioo 0 1) oddCosRecip ↔ ∀ M : ℕ, ∃ n ≥ M, GridPass n := by
+  constructor
+  · exact fun hc M => ⟨M, le_rfl, (uniformGridPass_of_concave hc M).gridPass⟩
+  · intro h
+    apply concaveOn_of_mesh_error oddCosRecip_continuousOn_interior
+    intro M
+    obtain ⟨n, hMn, hn⟩ := h M
+    exact ⟨n, hMn, fun _ hi hin => hn.midpoint hi hin⟩
+
 /-- It is enough to solve the vector tests for all sufficiently large n.
 No endpoints, derivatives, limits of eigenvectors or maximizers appear
 in the finite tests. -/
@@ -98,8 +110,10 @@ theorem oddCosRecip_concave_iff_eventual_grid :
   · intro hc
     exact Eventually.of_forall (fun n => (uniformGridPass_of_concave hc n).gridPass)
   · intro h
-    apply concaveOn_of_mesh_error oddCosRecip_continuousOn_interior
-    exact h.mono (fun _ hn _ hi hin => hn.midpoint hi hin)
+    apply oddCosRecip_concave_iff_cofinal_grid.mpr
+    intro M
+    obtain ⟨n, hn, hp⟩ := ((eventually_ge_atTop M).and h).exists
+    exact ⟨n, hn, hp⟩
 
 theorem oddCosRecip_concave_iff_grid :
     ConcaveOn ℝ (Ioo 0 1) oddCosRecip ↔ ∀ n : ℕ, GridPass n :=
@@ -110,5 +124,25 @@ theorem oddCosRecip_concave_iff_uniform_grid :
     ConcaveOn ℝ (Ioo 0 1) oddCosRecip ↔ ∀ n : ℕ, UniformGridPass n :=
   ⟨uniformGridPass_of_concave, fun h =>
     oddCosRecip_concave_iff_grid.mpr (fun n => (h n).gridPass)⟩
+
+/-- A failure of concavity would have a finite-dimensional obstruction
+on every large enough mesh. The two exterior vectors defeat every
+middle vector at the specified tolerance. -/
+theorem grid_obstructions_of_not_concave (h : ¬ ConcaveOn ℝ (Ioo 0 1) oddCosRecip) :
+    ∃ M : ℕ, ∀ n ≥ M, ∃ i : ℕ, 0 < i ∧ i + 2 < n ∧
+      ∃ v w : Fin (n ^ 3) → ℝ, ∀ u : Fin (n ^ 3) → ℝ,
+        2 * matrixRatio (meshPoint n (i + 1)) u + 1 / (n : ℝ) ^ 3 ≤
+          matrixRatio (meshPoint n i) v + matrixRatio (meshPoint n (i + 2)) w := by
+  have hf := mt oddCosRecip_concave_iff_cofinal_grid.mpr h
+  obtain ⟨M, hM⟩ := not_forall.mp hf
+  refine ⟨M, ?_⟩
+  intro n hn
+  have hfail : ¬ GridPass n := fun hp => hM ⟨n, hn, hp⟩
+  obtain ⟨i, hi⟩ := not_forall.mp hfail
+  obtain ⟨hi₀, hi⟩ := not_imp.mp hi
+  obtain ⟨hin, hbad⟩ := not_imp.mp hi
+  obtain ⟨v, hv⟩ := not_forall.mp hbad
+  obtain ⟨w, hw⟩ := not_forall.mp hv
+  exact ⟨i, hi₀, hin, v, w, fun u => le_of_not_gt (fun hu => hw ⟨u, hu⟩)⟩
 
 end SteklovOdd

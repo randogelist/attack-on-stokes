@@ -26,7 +26,7 @@ theorem tendsto_correctedMesh {f : ℝ → ℝ} (hc : ContinuousOn f (Set.Ioo (0
 
 theorem concaveOn_of_mesh_secants {f : ℝ → ℝ}
     (hc : ContinuousOn f (Set.Ioo (0 : ℝ) 1))
-    (h : ∀ᶠ n : ℕ in atTop, ∀ i j k : ℕ, 0 < i → i < j → j < k → k < n →
+    (h : ∀ M : ℕ, ∃ n ≥ M, ∀ i j k : ℕ, 0 < i → i < j → j < k → k < n →
       (meshPoint n j - meshPoint n i) * (correctedMesh f n k - correctedMesh f n j) ≤
       (meshPoint n k - meshPoint n j) * (correctedMesh f n j - correctedMesh f n i)) :
     ConcaveOn ℝ (Set.Ioo 0 1) f := by
@@ -41,9 +41,13 @@ theorem concaveOn_of_mesh_secants {f : ℝ → ℝ}
   have fz := tendsto_correctedMesh hc hz
   rw [div_le_div_iff₀ (sub_pos.mpr hyz) (sub_pos.mpr hxy),
     mul_comm (f z - f y), mul_comm (f y - f x)]
-  refine le_of_tendsto_of_tendsto ((ty.sub tx).mul (fz.sub fy))
-    ((tz.sub ty).mul (fy.sub fx)) ?_
-  filter_upwards [h, eventually_mesh_order hx.1 hxy hyz hz.2] with n hn ho
-  exact hn (meshIndex x n) (meshIndex y n) (meshIndex z n) ho.1 ho.2.1 ho.2.2.1 ho.2.2.2
+  apply le_of_not_gt
+  intro hgt
+  have hbad := ((tz.sub ty).mul (fy.sub fx)).eventually_lt ((ty.sub tx).mul (fz.sub fy)) hgt
+  obtain ⟨M, hM⟩ := eventually_atTop.1 ((eventually_mesh_order hx.1 hxy hyz hz.2).and hbad)
+  obtain ⟨n, hn, hsec⟩ := h M
+  obtain ⟨ho, hlt⟩ := hM n hn
+  exact (not_lt_of_ge (hsec (meshIndex x n) (meshIndex y n) (meshIndex z n)
+    ho.1 ho.2.1 ho.2.2.1 ho.2.2.2)) hlt
 
 end SteklovOdd
