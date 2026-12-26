@@ -241,7 +241,8 @@ theorem fourierSaturation_iff {Γ : Set ℝ} {α : ℝ} {m : ℕ}
   have hΓ := hs.trans Set.Ico_subset_Icc_self
   have hc : Continuous (fun x => Real.cos ((m : ℝ) * (x - ϕ))) :=
     Real.continuous_cos.comp (continuous_const.mul (continuous_id.sub continuous_const))
-  have hi := hc.integrableOn_Icc.mono_set hΓ
+  have hi : IntegrableOn (fun x => Real.cos ((m : ℝ) * (x - ϕ))) Γ volume :=
+    hc.integrableOn_Icc.mono_set hΓ
   have hj : IntegrableOn (fun _ : ℝ => Real.cos (Real.pi * α)) Γ volume :=
     continuous_const.integrableOn_Icc.mono_set hΓ
   rw [integral_phaseScore_pos ha hm]

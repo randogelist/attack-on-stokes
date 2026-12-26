@@ -516,7 +516,6 @@ theorem target_of_sun_and_moment (hsun : CX_SUN_1) (hmoment : CX_ODD_MOMENT) :
 #print axioms sun_iff_all_odd
 #print axioms target_of_sun_and_moment
 
-
 /-- The extra moment input is precisely the remaining equality problem
 once first-index minimization is available. -/
 theorem target_iff_moment_of_sun (hsun : CX_SUN_1) :
@@ -531,6 +530,17 @@ theorem target_iff_moment_of_sun (hsun : CX_SUN_1) :
   exact fourierSaturation_of_rotation had.1 had.2.1 ha (Nat.succ_pos k) h₁ h₂
 
 #print axioms target_iff_moment_of_sun
+
+/-- For odd k the minimum is exactly (k+1)/2 times the first minimum. -/
+theorem sharp_scaling_of_sun (hsun : CX_SUN_1) {k r : ℕ}
+    (ho : Odd k) (hr : k + 1 = 2 * r) {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) :
+    steklovEig k (symArcs α (k + 1)) = (r : ℝ) * steklovEig 1 (symArcs α 2) ∧
+    ∀ Γ, Admissible α Γ → (r : ℝ) * steklovEig 1 (symArcs α 2) ≤ steklovEig k Γ := by
+  have he := profile_symmetric_scaling_of_concave ho hr ha oddCosRecip_concave_closed
+    (profileReflection_of_sun hsun)
+  exact ⟨he, fun _ had => he.ge.trans (odd_comparison_of_sun hsun ho ha had)⟩
+
+#print axioms sharp_scaling_of_sun
 
 
 end SteklovOdd
