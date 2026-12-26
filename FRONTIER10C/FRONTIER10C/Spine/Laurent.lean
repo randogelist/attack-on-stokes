@@ -107,6 +107,7 @@ theorem absorb_prod (h : E03) {t : ℝ} (ht : 0 < t) (hu : t < 1)
     rw [mul_zero] at hh
     refine hh.congr' (Eventually.of_forall ?_)
     intro n
+    change _ = (tail t (w,0) n) ^ r * ∏ v ∈ insert u s, (tail t (v,0) n) ^ (c v)
     rw [Finset.prod_insert hu', mul_mul_mul_comm,
       ← Real.rpow_add (tail_positive ht hu w n), add_halves]
 
@@ -133,6 +134,7 @@ theorem decay (h : E03) {t : ℝ} (ht : 0 < t) (hu : t < 1)
   have hh := absorb_prod h ht hu w c _ hs (c w : ℝ) (by exact_mod_cast hp)
   refine hh.congr' (Eventually.of_forall ?_)
   intro n
+  change _ = mon t a n / mon t b n
   rw [mon_div ht hu, Real.rpow_intCast]
   change _ = ∏ u ∈ c.support, (tail t (u,0) n) ^ (c u)
   exact Finset.mul_prod_erase _ (fun u => (tail t (u,0) n) ^ (c u)) hm
@@ -234,6 +236,7 @@ theorem normalized (h : E05) {t : ℝ} (ht : 0 < t) (hu : t < 1)
       rw [if_pos rfl]
       refine tendsto_const_nhds.congr' (Eventually.of_forall ?_)
       intro n
+      change f a = f a * mon t a n / mon t a n
       rw [mul_div_assoc, div_self (mon_positive ht hu a n).ne', mul_one]
     · rw [if_neg he]
       have hh := (h t ht hu b a).mpr (ha.2 b (Finsupp.mem_support_iff.mp hb) he)
@@ -282,7 +285,8 @@ theorem laurent_e06 (h : E05) : E06 := by
   have lim := (normalized h ht hu ha).div (normalized h ht hu hb) hb.1
   refine lim.congr' (Eventually.of_forall ?_)
   intro n
-  change (laur t f n / mon t a n) / (laur t g n / mon t b n) = _
+  change (laur t f n / mon t a n) / (laur t g n / mon t b n) =
+    (laur t f n / laur t g n) / mon t (a-b) n
   rw [← mon_div ht hu, div_div_div_comm]
 
 end

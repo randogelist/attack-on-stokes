@@ -27,6 +27,7 @@ theorem transfer {x y : Label}
   rw [mul_zero] at hlim
   apply hlim.congr'
   filter_upwards with n
+  change ((R y n / A y n) / (R x n / A x n)) * (A y n / A x n) = R y n / R x n
   have h₁ := (apos x n).ne'
   have h₂ := (apos y n).ne'
   have h₃ := (pos x n).ne'

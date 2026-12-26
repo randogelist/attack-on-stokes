@@ -19,7 +19,7 @@ theorem mul {A B : Series} {a b : ℕ} (ha : Bound A a) (hb : Bound B b) :
   rw [PowerSeries.coeff_mul]
   apply Finset.sum_eq_zero
   intro p hp
-  have he : p.1 + p.2 = m := Finset.mem_antidiagonal.mp hp
+  have he : p.1 + p.2 = m := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
   by_cases h : a < p.1
   · rw [ha p.1 h, zero_mul]
   · rw [hb p.2 (by omega), mul_zero]
@@ -71,7 +71,7 @@ theorem coeff_congr {ι : Type} (f g : ι → Series) (M : ℕ)
     simp only [map_mul, MvPolynomial.aeval_X, PowerSeries.coeff_mul]
     apply Finset.sum_congr rfl
     intro a ha
-    have he : a.1 + a.2 = m := Finset.mem_antidiagonal.mp ha
+    have he : a.1 + a.2 = m := Finset.HasAntidiagonal.mem_antidiagonal.mp ha
     rw [hp a.1 (by omega), hf i a.2 (by omega)]
 
 theorem low_jet_bound (n : ℕ) (i : Coord) :

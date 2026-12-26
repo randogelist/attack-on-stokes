@@ -127,7 +127,7 @@ theorem derivative_relation (hb : PrefixLowerBound) (u : Fin s → Label)
       have hdiff : x j - y n j = R (u j) n := by
         change x j - (if j ∈ P.vars then b n j else x j) = _
         rw [if_pos hj, ← hsum, add_sub_cancel_left]
-      rw [hdiff]
+      exact congrArg (fun z : ℝ => z / R (u i) n) hdiff.symm
     · have hji : j ≠ i := fun e => hj (e.symm ▸ hi)
       simp only [y, if_neg hj, if_neg hji, sub_self, zero_div]
       exact tendsto_const_nhds
@@ -138,6 +138,7 @@ theorem derivative_relation (hb : PrefixLowerBound) (u : Fin s → Label)
   refine ⟨i, hi, tendsto_nhds_unique hlim ?_⟩
   apply (show Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 0) from tendsto_const_nhds).congr'
   filter_upwards [hg] with n h
+  change (0 : ℝ) = (aeval x P - aeval (y n) P) / R (u i) n
   rw [hx, he n, h, sub_self, zero_div]
 
 theorem finite_independence (hb : PrefixLowerBound) (u : Fin s → Label)

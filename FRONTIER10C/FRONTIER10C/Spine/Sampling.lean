@@ -153,7 +153,8 @@ theorem sampleBlock_unit (J : ℕ) (u : Path) (n : ℕ) :
   unfold sampleBlock
   apply Matrix.det_vandermonde_ne_zero_iff.mpr
   intro a b hab
-  have he : marker u (n + a.val) = marker u (n + b.val) := by exact_mod_cast hab
+  change (marker u (n + a.val) : ℚ) = (marker u (n + b.val) : ℚ) at hab
+  have he : marker u (n + a.val) = marker u (n + b.val) := Nat.cast_injective hab
   exact Fin.ext (Nat.add_left_cancel ((marker_strict u).injective he))
 
 def inverseRow (w : Fin s → Path) (n : ℕ) (h : Slot s J) :
@@ -197,7 +198,8 @@ theorem row_totalDegree_le (w : Fin s → Path) (n : ℕ) (u : Slot s J) :
   unfold row
   apply totalDegree_finsetSum_le
   intro b _
-  exact (totalDegree_mul _ _).trans (by simp [totalDegree_C, totalDegree_X])
+  refine (totalDegree_mul _ _).trans ?_
+  simp only [totalDegree_C, totalDegree_X, zero_add, le_refl]
 
 private theorem sampling_degree_bound {ι : Type} (L : Slot s J → MvPolynomial ι ℚ)
     (hL : ∀ i, (L i).totalDegree ≤ 1)
@@ -283,7 +285,8 @@ theorem window_degree (w : Fin s → Path) (r : ℕ)
   unfold windowRow
   apply totalDegree_finsetSum_le
   intro d _
-  exact (totalDegree_mul _ _).trans (by simp [totalDegree_C, totalDegree_X])
+  refine (totalDegree_mul _ _).trans ?_
+  simp only [totalDegree_C, totalDegree_X, zero_add, le_refl]
 
 /-- First input. Truncate each jet after depth r and collect equal powers.
 No selected window, separation or degree hypothesis occurs here. -/

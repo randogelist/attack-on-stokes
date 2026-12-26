@@ -123,7 +123,7 @@ theorem weighted_error (C : ℝ) (t : Point) (i : Coord) :
   filter_upwards [eventually_ge_atTop 1] with n hn
   have he : value t.val i - prefixValue n t.val i = tail t.val i n := by
     rw [← prefix_add_tail t i hn, add_sub_cancel_left]
-  rw [he]
+  exact congrArg (fun z : ℝ => weight C n * z) he.symm
 
 /-- At each multiplication, put the weight on the difference factor only. -/
 theorem weighted_polynomial (C : ℝ) (s : ℕ) (P : MvPolynomial (Fin s) ℚ)
