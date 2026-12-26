@@ -1,10 +1,10 @@
 # Lih–Wang #02 | Native precompile and cross-index
 
-The work-check target is `+LihWang.CrossIndex:leanArts`. It imports
-[main.lean](LihWang/main.lean) and all nine [proof modules](LihWang/Spine).
-The declarations in [CrossIndex.lean](LihWang/CrossIndex.lean) are requested
-by name so that the native compiler reports their types. This is a source
-index. The build status belongs to the individual scheduler receipt.
+The new work-check target is `+LihWang.Unconditional:leanArts`.
+[Unconditional.lean](LihWang/Unconditional.lean) imports the original
+[cross-index](LihWang/CrossIndex.lean) and constructs the three coefficient
+inputs in [Centered.lean](LihWang/Spine/Centered.lean). These are proof
+candidates. Build status belongs to the individual scheduler receipt.
 
 ## Exact scope
 
@@ -20,14 +20,14 @@ entrywise squares. The support concerns rows or columns of A − J, not rank.
 
 | Paper result | Native declaration in LihWang | Scope |
 |---|---|---|
-| 128r² | `chord128`, `curvature128` | Full chord with coefficient 3/10 and formal curvature bound 3/5 |
-| 32r² | `chord32` | Full chord with coefficient 1/12 |
-| 16r² | `chord16`, `lih_wang_of_cycles` | Half chord with coefficient 1/20 and the original weak inequality under the sparse and coefficient hypotheses |
-| Both orientations | `main`, `Cutoffs` | Transfers through transposition. The case r ≤ 1 follows separately via `one_row_cutoffs` |
+| 128r² | `sparse_chord128` | Full chord with coefficient 3/10 |
+| 32r² | `sparse_chord32` | Full chord with coefficient 1/12 |
+| 16r² | `sparse_chord16`, `lih_wang_sparse` | Half chord with coefficient 1/20 and the weak inequality |
+| Both orientations | `sparse_cutoffs`, `Cutoffs` | Transfers through transposition. The case r ≤ 1 follows separately via `one_row_cutoffs` |
 
 The manuscript is indexed by the labels BX02g through BX02k in
 `LIH_WANG_B-TIER.txt`. [The earlier R4-A05 and R4-A06 estimates](../B-Tier/R04-01-11.txt#L63-L114)
-provide the baseline. A conditional transfer leaves the unrestricted conjecture open.
+provide the baseline. The unrestricted conjecture remains open here.
 
 ## Dependency map
 
@@ -43,20 +43,41 @@ provide the baseline. A conditional transfer leaves the unrestricted conjecture 
 | BX02j–k | [Transfer](LihWang/Spine/Transfer.lean) | `bracket_full`, `bracket_half`, `curvature_bound` give the algebraic estimates |
 | BX02j–k | [Cutoffs](LihWang/Spine/Cutoffs.lean) | Applies all three numerical bounds to the coefficients of the actual matrix |
 
-## Remaining formal obligations
+## Construction of CycleInput
 
-All three fields of [CycleInput](LihWang/Spine/Bridge.lean) are hypotheses.
-Each is about the specific coefficient function from Expansion.
+The original [transfer](LihWang/main.lean) still accepts explicit inputs.
+The new source derives them from double stochasticity and row support
+for 3 ≤ n and r ≤ n. The transfer needs them only for 2 ≤ r and 16r² ≤ n.
 
-1. `quadratic` requires the exact distinct-index second moment, with
-   2(n−1) coeff(A,2) = n scale(A).
-2. `cubic` requires the corresponding third moment. Its sign estimate
-   follows from the entrywise lower bound once the identity is supplied.
-3. `weighted` requires the double distinctness cancellation, the
-   interpretation of the recurrence as a sum over derangements, the
-   distinguished column cycle estimate and the falling-factorial lower
-   bound. The inequality has been cleared of denominators using the
-   quadratic identity. The range is only 3 ≤ k ≤ r.
+| Field | Declaration | Derivation |
+|---|---|---|
+| quadratic | [cycle_quadratic](LihWang/Spine/Normalise.lean) | The ordered sum in degree two is the sum of squares of X. |
+| cubic | [cycle_cubic](LihWang/Spine/Normalise.lean) | Each centered axis contributes a factor of two, giving four times the sum of cubes of X. |
+| weighted | [cycle_weighted](LihWang/Spine/Centered.lean) | Contract singleton labels on each axis, retain one repeated pair and bound the remaining factors. |
+
+[Counting](LihWang/Spine/Counting.lean) double-counts permutations to get
+coeff(A,k) k! (n)ₖ = per(J) ordered(A,k), with (n)ₖ the falling factorial.
+[Moments](LihWang/Spine/Moments.lean) evaluates degrees two and three
+by removing the diagonals. Neither calculation divides by per(J).
+
+For the third field [Scaling](LihWang/Spine/Scaling.lean) takes
+U = X/(r−1) and z = 2n/r. Then |Uᵢⱼ| ≤ 1 and each absolute row sum is
+at most z. [Labels](LihWang/Spine/Labels.lean) uses centering to replace
+the sum over unused labels of a singleton by minus the sum over occupied
+labels. [Patterns](LihWang/Spine/Patterns.lean) stops once no singletons
+remain. For s singletons and b repeated labels, the scalar cost satisfies
+
+    C(0,b) = zᵇ
+    C(s+1,b) = s C(s−1,b+1) + b C(s,b).
+
+The first term vanishes at s = 0. [CollisionCost](LihWang/Spine/CollisionCost.lean)
+compares C(k,0) directly with the existing derangement recurrence.
+[Energy](LihWang/Spine/Energy.lean) retains two entries in one repeated
+column, uses 2|uv| ≤ u² + v² and sums the other columns by the absolute
+row bound. For R row labels and S column labels this gives
+rᴿ zˢ (∑ᵢⱼ Uᵢⱼ²)/(rz). Applying the recurrence on both axes gives the
+two weights at r and z. Finally rz = 2n and
+(n)ₖ ≥ n(n−1)(n−r+1)ᵏ⁻² for 3 ≤ k ≤ r.
 
 The curvature declaration bounds the explicit twice-differentiated
 coefficient sum. Identifying that sum with an iterated analytic derivative
