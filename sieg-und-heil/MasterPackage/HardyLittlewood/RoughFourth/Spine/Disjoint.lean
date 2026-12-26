@@ -60,7 +60,7 @@ private theorem within_disjoint {h j X n : ℕ} (hh : 0 < h) (hhX : h^j ≤ X)
   intro p h₁ h₂
   have hd : p ∣ n := (Nat.mem_primeFactors.mp h₁).2.1
   have ht : p ∣ n + h := (Nat.mem_primeFactors.mp h₂).2.1
-  have hp : p ∣ h := (Nat.dvd_add_iff_right hd).mp ht
+  have hp : p ∣ h := (Nat.dvd_add_iff_right hd).mpr ht
   have hb := (Nat.pow_le_pow_left (Nat.le_of_dvd hh hp) j).trans hhX
   exact (hk.rough p h₁).not_ge hb
 
