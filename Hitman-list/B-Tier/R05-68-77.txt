@@ -1,0 +1,133 @@
+HITMAN B-TIER | ROUND 5 | BATCH #68–77
+26 December 2026, 15:18–15:23 CET screening and development. Ten open roots, zero listed active agents; exact-ID GitHub PR title searches empty, upstream proof/disproof root files 404. Paper derivations and independently replayed #73 finite count only. Literature CX explicitly delimited; no Lean compilation, native certification, external submission, or project goal change.
+
+#68 — AlgebraicNormality.irrational_algebraic_absolutely_normal
+Delta: Variable multiplier S-free-part separation
+Public root: https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal
+
+Fix algebraic real α_i, finite prime set S, Q_S(u)=u∏_{p∈S}|u|_p (prime-to-S integer part), H=max positive integers u_i. For every ε>0 all sufficiently large H satisfy, if L=Σα_i u_i∉Z, then ||L||·∏Q_S(u_i)≥H^-ε. Proof by induction number of terms: assume infinite violations, m nearest integer. Real forms L−m,X_i, S-adic coordinates on (u_i,m), product ≤||L||∏Q_S(u_i), norm≍H. Subspace theorem ⇒ fixed rational relation Σ A_i u_i+B m=0. If B=0 eliminate a nonzero pivot term; else apply again on u with real forms L'=Σ(α_i+A_i/B)u_i and coordinates except a nonzero pivot, product = |L'|∏Q_S(u_i)/u_j, also <H^-ε. If L' nonzero (L∉Z), choose nonzero pivot coefficient for independence of forms. Obtain rational relation and eliminate term preserving L exactly. Remaining H' comparable H by relation, Q-product only decreases; absorb fixed norm factor with ε/2 for induction contradiction. r=1 second relation impossible as u>0. Thus bounded S-free multipliers a_i≤H^δ and u_i=a_i b_i^n_i give ||Σα_i u_i||≥H^(-rδ−ε). Arbitrary mixed-base frequencies with polylog multipliers retain H^-o(1) separation, beyond R4 fixed coefficients. Primary https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf . No normality implication.
+
+OPEN: Fixed-base Weyl cancellation and absolute normality.
+Next: Preindex two-stage S-adic theorem with variable smoothness defect.
+
+===========================================================================
+
+#69 — BabaiSeressConjectures.babai_seress_conjecture
+Delta: Polyword commutator descent from linear support <(1/3−ε)n
+Public root: https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture
+
+Fix ε>0 generating S of A_n, suppose poly(n)-length nonidentity x has support U size s≤(1/3−ε)n. For s>√n/2 choose p∈U,xp≠p, a∈U,b∉U. Uniform g conditioned g(a)=p,g(b)=xp has V=gU with p∈V,xp∉V, so x and y=gxg^-1 cannot commute (x would preserve V). Conditional E[Z=|U∩V|]=1+(s−1)(s−2)/(n−2) by 3-transitivity (n≥5). Same attainable with polyword g and additive error n^-2: reduce S to ≤log₂|A_n| generators, lazy symmetric walk on ordered triple Schreier graph at most n³ vertices (gap≥1/(2dN²) by canonical paths), mix per-entry error n^-10. Event probability≍n^-2 and weighted E[Z1_E] uses ≤s² triple-entry probabilities; conditional ratio error O(n^-6). Choose g in event with Z≤conditional mean plus error. For any permutations x,y, disagreements xy vs yx confined I=U∩V, x^-1 I,y^-1 I: outside U∪V equality, in U\V disagreement only when xz∈I, analog other side. Thus support commutator ≤3Z, nonzero, ≤(1−ε)s for s≤(1/3−ε)n, s>√n/2, n sufficiently large. Iterate O_ε(log n), word recurrence L'≤4L+4poly(n), still polynomial exponent depending ε; R4 small-support seed yields 3-cycle. This elementary receiver consistent with stronger known Babai–Beals–Seress small-support result, no novelty claim. Literature https://arxiv.org/abs/1109.3550 and https://link.springer.com/article/10.1007/s00222-021-01065-x.
+
+OPEN: Extract small-support seed for arbitrary generating sets and all finite simple groups.
+Next: Preindex triple Schreier mixing and support commutator bound.
+
+===========================================================================
+
+#70 — wp-chern-s-conjecture-affine-geometry
+Delta: Euler vanishing without tensor-factor lifts; adjoint weight-zero obstruction
+Public root: https://lefttosolve.com/p/wp-chern-s-conjecture-affine-geometry
+
+If flat invariant subquotient E rank ab, a,b≥2, holonomy lies in image H of GL_a(R)×GL_b(R) under tensor (Segre rank-one cone preservation up to factor swaps; pass finite-index to connected positive-det image H+), e(E)=0 EVEN if projective factors do not lift. H+ finite central quotient of R_{>0}×SL_a×SL_b by normalization; finite kernel induces H*(BH+;R)≅H*(Bcover;R) by fibration Bker. Factor Pontryagin polys tr(X_a^(2j)), tr(X_b^(2j)) descend through Lie algebra iso. On maximal compact cover SO_a×SO_b, tensor Euler polynomial ±∏(x_i²−y_j²) (times Euler of even factor if one odd; odd-odd rank odd) has every term containing positive factor Pontryagin class. Thus same on BH+ and flat curvature kills it; Whitney kills TM. General associated reps of finite central quotient R+^t×∏SL_{d_i} with rank N>Σ_even d_i similarly vanish by R4 degree argument. Bucher–Gelander https://people.kth.se/~mickar/BucherGelander.pdf ; Dupont https://webhomes.maths.ed.ac.uk/~v1ranick/papers/dupont2.pdf Ch9.
+
+Any real rep of a connected complex reductive Lie group G, not necessarily complex linear, also flat Euler zero: deformation retract to maximal compact K, Lie algebra g=k⊗C; every invariant real polynomial on k complexifies to Ad(G)-invariant holomorphic poly by connectedness/differentiation, real part extends to real Lie alg g. Chern–Weil surjects H*(BK;R) from these invariant polys, all positive classes vanish on flat bundle. Positive scalar extension or finite central quotient same. More generally CW restriction surjective in degree rank suffices.
+
+Third obstruction: real algebraic rep of connected semisimple real adjoint algebraic G (complexification adjoint), or scalar times G, has e(E)=0 for ANY principal bundle even without flatness. Complexified irreducible highest weight lies in root lattice, dominant gives nonnegative integral sum of simple roots, saturated-weight theorem ⇒ weight zero occurs (Humphreys §13). Torus of maximal compact complexifies inside complex maximal torus; zero-weight gives nonzero real torus-fixed summand. e|BT=0; H*(BK;R)→H*(BT;R) injective (pass finite component cover/transfer if needed). Applies if any irreducible constituent has root-lattice highest weight, not arbitrary continuous reps of real adjoint points. No general Chern proof.
+
+OPEN: General affine holonomy outside characteristic-class vanishing subclasses.
+Next: Preindex finite central quotient Chern–Weil and maximal compact torus restriction.
+
+===========================================================================
+
+#71 — wp-are-all-mersenne-numbers-of-prime-index-square-free
+Delta: Ring-class conductor order plateaus identify repeated prime factors
+Public root: https://lefttosolve.com/p/wp-are-all-mersenne-numbers-of-prime-index-square-free
+
+M_q=D s², prime q>3, R4 ord([𝔭] in Cl(O_K))=h0=q−2. For every odd f≥1, class order of invertible prime 𝔭_f above2 in Pic(O_f), O_f=Z+fO_K, multiple h0. Exactly h0 iff f|s: ideals coprime f extend/contract, 𝔭_f^h0 principal iff 𝔭^h0=(α) generated by ±α=(±1±s√−D)/2 lies in O_f, exactly f|s (norm2^h0 coprime f). Exact ratio ord(𝔭_f)/h0 equals order α in (O_K/fO_K)^×/(Z/fZ)^× via ring-class exact sequence, units±1. Thus root q>3 equivalent no odd prime conductor f=r has unchanged order, or no initial plateau. Kopp–Lagarias https://msp.org/ent/2025/4-1/ent-v4-n1-p01-p.pdf §6, Neukirch ANT §12.
+
+For odd r|s, γ=α/ᾱ, γ−1=2s√−D/(1−s√−D); integer r-adic divisibility exactly v_r(s) (√−D primitive in basis, denominator norm power2). α^t scalar mod r^a iff γ^t=1 mod r^a since difference α^t−ᾱ^t=c√−D, coefficient integral and divisibility equivalent r^a|c even when ramified. LTE gives integer r-divisibility floor(v_r(γ^t−1))=v_r(s)+v_r(t); exact order (q−2) r^{max(0,a−v_r(s))}. For ramified r|D,r∤s, r≥5 (3∤M), normalized local valuation v_r(γ−1)=1/2>1/(r−1); r-power raises exactly1. Formula still valid v_r(s)=0 ⇒ ratio r^a. For unramified r∤s, h_r=ord(γ mod r)>1 divides r−(−D/r), β_r=v_r^O(γ^{h_r}−1)≥1; ratio h_r r^{max(0,a−β_r)} by LTE. CRT arbitrary f via lcm local ratios. Conditional on abc applied (1,M_q,2^q), rad(M_q)≥c_ε2^{q/(1+ε)}, rad(M_q)≤M_q/s ⇒ s≪_ε 2^{εq} after reparametrizing; not unconditional. No proof absence of plateaus.
+
+OPEN: Exclude all odd-prime conductor plateaus in prime-index Mersenne case.
+Next: Preindex exact ring-class sequence, scalar residue order and LTE.
+
+===========================================================================
+
+#72 — wp-are-there-any-pairs-of-relatively-prime-amicable-numbers
+Delta: Effective finite inverse carrier for fixed prime support of common sum
+Public root: https://lefttosolve.com/p/wp-are-there-any-pairs-of-relatively-prime-amicable-numbers
+
+Opposite parity coprime amicable a=2A²,b=B², S=a+b. Every odd support prime p has e=v_p(ab) even≥2, n=e+1 odd≥3. Zsigmondy primitive divisor q of p^n−1 exists ord_q(p)=n, q|Φ_n(p)|S ⇒ n|q−1, e≤max T−2 for T=prime support S. For each finitely possible e, f_e(X)=1+X+…+X^e has distinct roots ζ,ζ′ in K=Q(μ_n). If f_e(p) T-smooth, p−ζ,p−ζ′ are units outside prime ideals over T (integral, all root factors valuations sum to0 outside T). Enlarge finite S' by divisors ζ−ζ′. U=(p−ζ)/(ζ′−ζ), V=−(p−ζ′)/(ζ′−ζ) are S'-units with U+V=1. Effective S-unit theorem yields finitely many explicitly enumerable solutions. Thus finite possible p,e across all carriers with fixed T, enumerate subsets/disjoint allocations to A,B and verify σ, no external bound on member exponents or support size. Complementary to fixed MEMBER-support results. Extends odd–odd if every exponent≥2 via Zsigmondy (n≥3 odd p no exceptions except n=2); e=1 not covered. Distinct primitive q_n for all n|e+1 constrain τ(e+1)−1≤|T\{3}| (3 cannot have odd order ≥3). T={3,q} forces each e+1 odd prime dividing q−1. Effective Evertse–Győry https://arxiv.org/abs/1107.5756, bound https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/bf01393743.pdf . No unrestricted existence. Independent literature criterion: Yamada INTEGERS 20 (2020) A91 Thm4 https://math.colgate.edu/~integers/u91/u91.pdf#page=4 . If every odd exponent e+1 in opposite-parity pair has a prime divisor in prescribed finite P, odd part N=(AB)^2 has σ(N)/N=(2A²+B²)²/(3A²B²)≥8/3, and σ(N)=S²/3 has no primes5,7 mod8 by R3 splitting. Thm4 bounds smallest odd member prime <C1(P), different from fixed common-sum support (which bounds all candidates). No fixed alphabet for full problem.
+
+OPEN: Both supports unbounded or odd–odd exponent-one members.
+Next: Preindex primitive divisors and effective S-unit equation.
+
+===========================================================================
+
+#73 — Kourovka.20.51.kourovka_20_51
+Delta: Classify faithful p-primary cyclic p^k complement and replay 1,949 new targets
+Public root: https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51
+
+G=(A_p×B)⋊C_{p^k}, B p′, p odd,k≥2, α order p^k on A_p. s_j=log_p|Fix α^(p^j)|. Strict chain: β=α^(p^j)≠id, N=1+…+β^(p−1) nilpotent mod p (β mod p unipotent), hence nilpotent on finite A_p. If ker((β−1)N)=ker(β−1), images equal and N surjects im(β−1), impossible nilpotent nonzero. s_j≥j+1, s_k≥k+1. R3 class formula term j coefficient p^(2(k−j−1)+s_j−k)(p²−1) times B-fixed count; final p^(s_k−k)|B|. All j<k−1 and final divisible p; prime t>p^k forces s_(k−1)=k, hence s_j=j+1 through k−1. Since k≥2 s0=1,s1=2. T=α−1 nilpotent, |ker T|=p ⇒ |ker T^r|=p^min(r,a) (successive kernels inject into ker T, strict until full); every T-invariant subgroup size p^r equals ker T^r by nilpotency. pA_p=T^h A_p where h=dim A_p/pA_p. If h≥2, α^p−1=pT+…+T^p image⊂T³A_p (p odd), so s1≥3 contradicts. A_p cyclic; faithful order p^k on C_{p^a} gives s0=a−k=1 ⇒ a=k+1. Coprime B blocks M_r for exact order p^r as R3; trivial fixed M0=1 forced by prime t (direct factor). Exact prime target formula
+t=p∏_{r=1}^k M_r+(p²−1)Σ_{j=0}^{k−1}p^{k−j−1}∏_{r≤j}M_r,
+each prime power ℓ^e||M_r obeys ℓ^e≡1 mod p^r. Converse C_{p^(k+1)} with multiplication 1+p, finite field B blocks. Necessarily t≡−1 modp. p3,k2 t=M1(3M2+8)+24; M1=7,M2=1 gives101; p3,k3 M_r=1 gives107. Other faithful total action branch open. No density-zero claim for variable blocks.
+
+Exact independent parent replay in 0.431s for p3,k2, primes 5≤t≤1m. SPF to 3m, enumerate divisors M1 of t−24; test M2=((t−24)/M1−8)/3 and prime-power congruences mod3,mod9. Prior F36948,NF10273,NC2240,old union43854; K2=5649, new1949, union45803 of78496. Examples (t,M1,M2) [[167,13,1],[431,37,1],[1493,1,487],[1571,13,37],[1601,1,523],[1871,1,613],[2039,31,19],[2741,247,1],[3221,1,1063],[4523,409,1]]. t167 group (C27×F13^+)⋊C9 order3159, ×4 on C27, order3 scale on F13. Standalone replay R05-73-p3-k2-replay.js commit c75eb8a1e3eaf5372113069ada2433b10f47efa8, exact readback. Prior full finite range covered by variable-p R3; only expands fixed-complement diversity.
+
+OPEN: Other branch where B supplies higher action order; all prime targets.
+Next: Preindex nilpotent action kernels and new factor-block class count.
+
+===========================================================================
+
+#74 — Erdos829.erdos_829
+Delta: Primitive representation repulsion independent of cube part; large-retained-mass bulk
+Public root: https://lefttosolve.com/p/Erdos829.erdos_829
+
+For primitive gcd(x,y)=1, x³+y³=n, points P on fixed E1 over K=Q(cuberoot n) via u=12 n^(1/3)/(x+y), v=36(x−y)/(x+y). For p|n,m=v_p(n), p∤6, if p|s=x+y then gcd(s,x²−xy+y²)|3 gives v_p(s)=m, v_p(u)=−2m/3, formal parameter −u/v valuation m/3. If p∤s then u valuation m/3, v unit reduces ±12√−3; local extension take T=(0,A), A=±12√−3 with v−A positive valuation, T order3. Translation P−T slope (v+A)/u val−m/3, new x=slope²−u val−2m/3, formal depth m/3. Thus [3]P formal depth≥m/3 both cases. p=2 both odd when p|n, quadratic factor odd ⇒v2(s)=m. p=3 primitive units if3|n, quadratic factor v3=1 ⇒v3(s)=m−1. At either v_p(u)≥2−2m/3 (p3 actually 2−2m/3); m>3 ⇒ depth≥m/3−1. [3] preserves. Thus [3](P−Q) formal depth≥m/3 for p∤6, ≥m/3−1 when positive at 2,3. For nontorsion R=P−Q, u([3]R)^3 rational (descends to E_d rational x cubed divided d²); reduced denominator p-val≥2m outside6, ≥max(2m−6,0) at 2,3. Hence h(u³)≥2log n−6log6; canonical height fixed E1 comparison ⇒9 hat h(R)≥(1/3)log n−O(1). Uniform primitive pair separation ≫log n, rather than R3 log d. Individual height O(log n). Pack on MW lattice modulo torsion (bounded torsion from R4) ⇒ r_prim(n)≤K C₁^rank absolute, independent cube part M (small n separate). General r(n)=Σ_{g³|n} r_prim(n/g³) ⇒≤K C₁^rank τ(M). Hence primitive polylog when rank=O(loglog n), even small d.
+
+For arbitrary reps n=dM³ with gcd g,h, primitive n_g=d(M/g)³,n_h likewise, same E1 points and local formal depth ≥v_p(n_g)/3−1_(p|6). Pair [3](P−Q) denominator gives 9 hat h(P−Q)≥(1/3)log gcd(n_g,n_h)−O(1)=(1/3)log d+log gcd(M/g,M/h)−O(1). If BOTH reduced cube parts≥M^θ for fixed θ>1/2, gcd≥M^(2θ−1). Thus all reps with gcd≤M^(1−θ) collectively separate ≫_θ log n, pack ≤K C_θ^rank without divisor count. Remaining heavily imprimitive or unbounded-rank exceptional cores open. Standard formal group and fixed-curve height; R4 Cohen–Pazuki https://www.impan.pl/shop/publication/transaction/download/product/82564#page=4 . Formal-group reference Silverman, Arithmetic of Elliptic Curves Ch IV and VII Prop2.2 https://www.math.ens.psl.eu/~obenoist/refs/Silverman.pdf ; integral expansion at smooth infinity suffices even at bad primes.
+
+OPEN: Heavily imprimitive reps and exceptional twist rank growth.
+Next: Preindex local formal subgroup and canonical height packing.
+
+===========================================================================
+
+#75 — wp-gold-partition-conjecture
+Delta: Two-sided predecessor fork criterion; every nonrigid nonchain
+Public root: https://lefttosolve.com/p/wp-gold-partition-conjecture
+
+Incomparable x,y equal U(x)=U(y). D(x)\D(y) nonempty has greatest p, D(y)\D(x) nonempty greatest q. p,q incomparable, p∥y,q∥x. For each skeleton P\{x,y}, both insertion intervals same upper endpoint, lower after common predecessors and own p/q. Let E early exclusive gaps of earlier starting interval, O shared gaps. If p precedes q, only x may insert before q: A=(x<q) has EO extensions, B=(y<p)=0, reverse if q before p. Shared M_s=O(O+1), exactly half x<y and half y<x. Sum A,B,M, M positive. A,B disjoint, A⊂C={x<y}, B⊂C^c, C=A+M/2,C^c=B+M/2. WLOG A≥B. If A≤B+M/2 compare C first then A, majority split A,M/2 each≤B+M/2. If B+M/2≤A≤B+M compare A first (A≤T/2,T=A+B+M) then C: majority A^c splits M/2,B+M/2 each≤A. Thus Gold when max(A,B)≤T/2 (equiv |A−B|≤M), e.g. E≤O+1 each skeleton. Strong subclass D(q)⊆D(x) and D(p)⊆D(y): x<q injects to q<x swapping x,q (q predecessors already before x, x successors U(x)=U(y)⊆U(q) since q<y), analog y<p. Then A,B≤T/2 automatically. In particular any equal-successor pair whose predecessor sets differ by exactly ONE element each, no ratio bound; height-two maximal vertices with neighborhood symmetric difference2. Dual same.
+
+Global symmetry corollary from R4 no-Gold majority transitivity (Long, https://hexagonmath.org/pdf/2612.00793v1): every finite nonchain with nontrivial automorphism satisfies Gold. If half-balanced pair repeat comparison; otherwise strict majority tournament on all distinct vertices invariant under automorphisms, no-Gold forces transitive, finite total order has no nonidentity automorphism. Contradiction. Thus every counterexample rigid, includes odd automorphism orbits without swapped pair. Good-pair source https://arxiv.org/abs/2410.12494v2; no priority claim.
+
+OPEN: Rigid posets lacking local fork or balanced comparisons.
+Next: Preindex exact slot counts, swap injection and majority tournament symmetry.
+
+===========================================================================
+
+#76 — wp-are-there-infinitely-many-cluster-primes
+Delta: New literature donor upgrades sparse upper bound to exp(−c(loglog x)^2 logloglog x)
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-cluster-primes
+
+New literature input: A. Radomskii, A lower bound for additive complements to the primes, Theorem 1.1, https://arxiv.org/html/2610.14127v1. Uniform constants c_*, X_*; any nonnegative integer set B with B(X)+1≤c_* log X loglog X omits at least one integer of [X/2,X] from P+B. Its proof uses large-shift lemma from Radomskii https://arxiv.org/abs/2609.38408 adapting OpenAI long-gap construction. This is a cited recent preprint theorem (exact statement and deduction checked; underlying large-shift proof not independently replayed). CX_RADOMSKII_BLOCK, explicit literature dependency, not native Lean verification.
+
+R3 reflected prefix D_p={d≥0 even:p−d prime}; for any cluster prime p and odd t≤p−2, t=q+d with q odd prime, d≤t−3. For any odd T<p−2, set D=D_p∩[0,T−3], B=D∪(D+1). Every odd 3≤t≤T belongs P+D; every even 4≤t≤T belongs P+(D+1) by t−1. Thus [T/2,T] fully covered for large T. Apply cited UNIFORM finite-interval theorem to THIS finite B (which varies with p,T), not its asymptotic complement corollary. Contradiction if 2|D|+1≤c_* log T loglog T. Therefore there exists absolute a>0 (e.g. any a<c_*/2 for large T) such that uniformly for all cluster p>T+2, |D_p∩[0,T−3]|≥a log T loglog T. This is stronger than R3 constant-log prefix. No fixed modulus or unknown arithmetic assumption on p needed besides cluster property.
+
+Transfer to counting: let H=loglog x, T odd ≍(log x)^δ with fixed 0<δ<1, s=floor(a log(T−3)loglog(T−3))≈aδ H log H. For p in [√x,x] choose s distinct offsets d≤T. Elementary pattern count ≤(T+1)^s gives log≤(aδ²+o(1)) H² log H. Elsholtz Lemma1 https://www.math.tugraz.at/~elsholtz/WWW/papers/papers13clusteractarith.pdf (R3–4) on each pattern: m=floor(aδ H² log H), y=x^(1/(2m)), use primes T<ℓ≤y with all s residues distinct and actual p−d>y. S=Σ s/ℓ=s(loglog y−loglog T+o(1))=(aδ+o(1))H²log H. Collision probability≤binom(m,2)(s/T)/S=o(1). Restrict sieve denominator to products of m distinct primes, log L≥log[(1−o(1))S^m/m!]≥(aδ+o(1))H² log H by Stirling. Thus for δ=1/2, C(x)≤x exp(−c H² log H) for any c<a/4, after absorbing p<√x. Stronger asymptotic order than original R4 exp(−c H²).
+
+Optionally improve constant using R4 ALL nested prefixes: choose jth smallest d_j. Inverse of j=a log t loglog t gives log t_j=(1+o(1))j/(a log j). For j≤s choose odd t_j sufficient, bounded T with endpoint rounding. log pattern count≤Σ_{j≤s}(1+o(1))j/(a log j)=(1+o(1))s²/(2a log s)=(aδ²/2+o(1))H² log H. Hence any c<a/2 by δ→1. Even simplest δ=1/2 sufficient. No claim independent proof of cited preprint's large-shift lemma; no full infinitude resolution (upper bound still grows with x).
+
+OPEN: Cofinal full cluster-prime cover or absolute finiteness; CX_RADOMSKII_BLOCK improves upper bound only.
+Next: Preindex exact finite-block literature theorem (not asymptotic corollary), parity-doubling attachment and nested-prefix/large-sieve transport.
+===========================================================================
+
+#77 — wp-are-there-infinitely-many-lehmer-pairs
+Delta: Arbitrarily narrow polynomial coalescence window and arbitrary polynomial lower pair mass
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-lehmer-pairs
+
+R4 two scalar input receiver uses sufficiently small fixed h along a sequence h→0, P(T,h) distinct critical-line pairs at normalized gap 0<u≤h, B triples with third distinct critical-line ordinate within δ of either pair endpoint. Keep P≥c h^A TL for ANY fixed A>0 (not necessarily A=3), B≤(1−η)P cofinally T and some η>0. Now choose arbitrary 0<κ<1, δ=h^κ rather than κ<1/4. Use all FIXED order Fujii microscopic-bin moments Σ_j N_j^k≪_k TL for integer k≥1 (all zeros counted with multiplicities, no RH). Original https://doi.org/10.1090/S0002-9904-1975-13674-3, corrected range in later work; recent formulation Lamzouri https://arxiv.org/abs/2611.14486 cites exact fixed-k unit-bin bound. To pass continuous short-interval moment to disjoint bins, each bin is contained in length-2-bin window for t in preceding bin, integrate then sum. Choose fixed integer r>A/(2−2κ). P_j≤N_j(N_j+N_(j+1)). Weighted Hölder gives
+ Σ_j P_j N_(j+k) ≤ P^(1−1/r)(Σ_j P_j N_(j+k)^r)^(1/r) ≪_r P^(1−1/r)(TL)^(1/r)
+using Hölder on r+2 moments in shifted bins, uniformly integer k. For surviving isolated pairs with gap u≤h, local bins |k|≤2 contribute far score ≤O(h²δ^-2) times this bound, distant bins summable by k^-2, outside [T/2,3T] negligible as R4. Thus average surviving-pair score ≤C_r c^(-1/r) η^-1 h^(2−2κ−A/r)→0. Markov discards o(P), remaining ≥ηP/2 satisfy Lehmer threshold1/5, consecutive because δ>h. Quantifiers: fixed κ,A,r first, then sufficiently small h chosen from cofinal input sequence, then arbitrarily large T. No need uniform moments with order growing in T. In particular with A=3 require near-cluster triple upper bound ONLY at h^(1−ε) for any fixed ε>0; far tail closed analytically by increasing finite moment order. This replaces R4 much larger coalescence exclusion radius and fixed exponent3 assumption.
+
+Why pair lower alone insufficient: stationary randomly translated renewal point process of disjoint 3-point clusters each with two gaps s>0, clusters separated by ≥2, s bounded <1/4 and Pr(s≤h) asymptotic const·h³. Then P within h has order h³ (two adjacent plus possible gap2s), but every such pair has third point within 2h, so no coalescence-isolated pairs. This only demonstrates logical gap of SMALL-GAP pair count alone (not counterexample to full GUE pair correlation or zeros). Root still depends on joint close-pair and triple exclusion. No RH or GUE proof.
+
+OPEN: For arbitrarily small h, jointly cofinal actual P≥c h^A TL and B≤(1−η)P at δ=h^κ with κ<1. Fixed moment estimates do not establish arithmetic/statistical lower and isolation.
+Next: Preindex weighted Hölder all-order bin moment receiver, seek explicit three-point near-diagonal controls from native Fourier/GP arithmetic.
