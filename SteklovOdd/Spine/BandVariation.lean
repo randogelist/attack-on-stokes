@@ -8,12 +8,11 @@ namespace SteklovOdd
 
 open MeasureTheory OMA.S_disk_minimization_conjecture_odd_stecklov_neumann
 
-/-- Cauchy-Schwarz uses at most N active frequencies. The coefficient sum
-on the right is the energy divided by π. -/
-theorem band_pointwise {N : ℕ} {a : ℕ →₀ ℝ} (haN : a.support ⊆ Finset.range N)
+/-- Cauchy-Schwarz uses at most N active frequencies. -/
+theorem band_pointwise_mass {N : ℕ} {a : ℕ →₀ ℝ} (haN : a.support ⊆ Finset.range N)
     (x : ℝ) :
     (trigEval (baseMode 1 a) x) ^ 2 ≤
-      (N : ℝ) * ∑ i ∈ a.support, (modeFreq 1 i : ℝ) * (a i) ^ 2 := by
+      (N : ℝ) * ∑ i ∈ a.support, (a i) ^ 2 := by
   let g (i : ℕ) := Real.cos ((modeFreq 1 i : ℝ) * x)
   have hg : (∑ i ∈ a.support, (g i) ^ 2) ≤ (N : ℝ) := by
     calc
@@ -26,15 +25,21 @@ theorem band_pointwise {N : ℕ} {a : ℕ →₀ ℝ} (haN : a.support ⊆ Finse
         exact hcos _
       _ = (a.support.card : ℝ) := by simp
       _ ≤ (N : ℝ) := Nat.cast_le.mpr (by simpa using Finset.card_le_card haN)
+  rw [eval_baseMode, mul_comm (N : ℝ)]
+  exact (Finset.sum_mul_sq_le_sq_mul_sq a.support (fun i => a i) g).trans
+    (mul_le_mul_of_nonneg_left hg (Finset.sum_nonneg fun _ _ => sq_nonneg _))
+
+/-- The frequency-weighted sum on the right is the energy divided by π. -/
+theorem band_pointwise {N : ℕ} {a : ℕ →₀ ℝ} (haN : a.support ⊆ Finset.range N)
+    (x : ℝ) :
+    (trigEval (baseMode 1 a) x) ^ 2 ≤
+      (N : ℝ) * ∑ i ∈ a.support, (modeFreq 1 i : ℝ) * (a i) ^ 2 := by
   have he : (∑ i ∈ a.support, (a i) ^ 2) ≤
       ∑ i ∈ a.support, (modeFreq 1 i : ℝ) * (a i) ^ 2 := by
     apply Finset.sum_le_sum
     intro i _
     exact le_mul_of_one_le_left (sq_nonneg _) (Nat.one_le_cast.mpr (le_modeFreq 1 i))
-  have ha0 : 0 ≤ ∑ i ∈ a.support, (a i) ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
-  rw [eval_baseMode, mul_comm (N : ℝ)]
-  exact (Finset.sum_mul_sq_le_sq_mul_sq a.support (fun i => a i) g).trans
-    (mul_le_mul he hg (Finset.sum_nonneg fun _ _ => sq_nonneg _) (ha0.trans he))
+  exact (band_pointwise_mass haN x).trans (mul_le_mul_of_nonneg_left he (Nat.cast_nonneg N))
 
 /-- Integrating the nonnegative deficit from the uniform bound on nested
 arcs gives a Lipschitz bound relative to the energy of the band. -/

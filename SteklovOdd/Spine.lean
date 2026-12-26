@@ -21,6 +21,8 @@ import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.DiscreteSecant
 import Spine.EdgeUpper
+import Spine.EighthMiddle
+import Spine.EighthSine
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.EndpointFlat
@@ -68,6 +70,7 @@ import Spine.SixthPair
 import Spine.SmallGrids
 import Spine.Statement
 import Spine.SymVolume
+import Spine.ThreeMode
 import Spine.TrialTools
 import Spine.TwoMode
 import Spine.WeakLower

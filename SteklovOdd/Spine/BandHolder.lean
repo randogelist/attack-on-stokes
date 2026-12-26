@@ -8,7 +8,7 @@ namespace SteklovOdd
 
 /-- Rounding the cutoff down costs no extra factor. The correction
 from the first omitted odd frequency compensates for the rounding. -/
-private theorem band_cutoff_sqrt {r : ℝ} (hr : 0 < r) (hs : 2 * r ≤ 1) :
+theorem band_cutoff_sqrt {r : ℝ} (hr : 0 < r) (hs : 2 * r ≤ 1) :
     ∃ N : ℕ, 0 < N ∧ 2 * (N : ℝ) * r ^ 2 + 1 / (2 * (N : ℝ) + 1) ≤ 2 * r := by
   have hp := mul_pos zero_lt_two hr
   let N := ⌊1 / (2 * r)⌋₊
