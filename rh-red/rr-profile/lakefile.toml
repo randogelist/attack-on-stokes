@@ -1,0 +1,18 @@
+name = "RRProfile"
+defaultTargets = ["RRProfile"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "RHRedPrimeRoot"
+path = "../prime-root"
+
+[[require]]
+name = "CXFourthConverse"
+path = "../../CX_PNT_Q_FOURTH_CONVERSE"
+
+[[lean_lib]]
+name = "RRProfile"
