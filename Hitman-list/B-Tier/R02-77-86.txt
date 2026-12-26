@@ -1,0 +1,449 @@
+HITMAN B-TIER — ROUND 2 TARGETS 77–86 — 26 Dec 2026, 08:15 CET cycle
+Rechecked all ten public roots: no verified solution shown, exact title PR
+search empty, proof/disproof files not found in upstream main. #83 history
+reports only a sent Lean statement; not a solution. #81 has source fidelity
+defect: no submission of vacuous literal theorem; genuine vector target
+separately developed. Paper derivations and primary literature index only.
+No Lean compilation, new axioms or external submission. No project goal
+change. No A-Tierability signal. Read baseline 61-80/81-90 for exact original
+root and dependency history.
+
+# 77 wp-are-there-infinitely-many-lehmer-pairs
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-lehmer-pairs
+R2-A03 — sharpen isolated-pair test. Literal source counts critical-line
+ordinates of either sign as a SET; no RH or multiplicities assumed.
+For consecutive a<b, c=(a+b)/2,d=(b−a)/2, M_j=Σ_{t≠a,b}|t−c|^(−2j),
+x=d²M_1. Zero-count bound O(T log T) gives absolute convergence.
+Other |t−c|>d. Expand the reciprocal pair:
+ Δ²S=8 Σ_{j≥1}(2j−1)d^{2j}M_j, Δ=2d.
+With y_t=d²/|t−c|², Σy_t=x; if x<1,
+ 8x≤Δ²S≤8x(1+x)/(1−x)².
+Indeed each summand is 8y_t(1+y_t)/(1−y_t)², bounded using
+y_t≤x and monotonicity of the multiplier. Therefore
+ x < (sqrt(5)−2)/3
+is sufficient for the exact strict Lehmer condition Δ²S<4/5, and
+x<1/10 necessary. Upper bound sharp knowing only x for unrestricted
+point collections; does not establish such collections of zeta zeros.
+Define P(z)=∏_{positive critical ordinates t}(1−z²/t²); local uniform
+convergence by zero count, symmetry of critical zeros, no ordinate 0.
+Then x=−d²(log|P|)''(c)−2
+    =−d²(log|P/((z−a)(z−b))|)''(c).
+Termwise derivative on zero-free interval after endpoints removed.
+Under RH and simple zeros product proportional to completed Xi;
+otherwise literally this critical-line-set product only. One scalar
+cofinally small curvature closes, not proved.
+
+R2-A04 — direct pair/triple inequality, cross #48. Need not first require
+consecutiveness: if a<t<b critical then Δ²[(t−a)^(-2)+(b−t)^(-2)]≥8
+by convexity; hence e(a,b)=Δ²S<4/5 forces consecutive.
+For a finite interval I and h>0 set Pairs={a<b in I:b−a≤h}. C2=|Pairs|,
+C3=Σ_{(a,b)∈Pairs} Σ_{t≠a,b} Δ²[(t−a)^(-2)+(t−b)^(-2)].
+Then #Lehmer pairs in Pairs ≥ C2−(5/4)C3, since pointwise good indicator
+dominates 1−(5/4)e. Thus cofinally disjoint intervals with C3<(4/5)C2
+suffice. R1 tail handles outer t. Root needs actual pair/triple margin;
+ordinary pair correlation not enough. Terry Tao's primary note
+https://terrytao.wordpress.com/2018/01/20/lehmer-pairs-and-gue/
+derives conditional infinitude from GUE; https://www.math.kent.edu/~varga/pub/paper_209.pdf
+is related DBN implication, not a converse. No full root proof found.
+Native candidate cross #48 finite Gram and zero-sum receiver; actual
+unconditional critical-line weighted triple estimate not certified.
+REMAINING OBLIGATION: Cofinal positive pair-vs-weighted-triple margin for actual critical-line ordinate set.
+NEXT MOVE: Cross #48 Montgomery pair correlation with triple isolation, not RH or GUE admission.
+
+==========================================================================
+
+# 78 wp-are-there-infinitely-many-lucas-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-lucas-primes
+R2-A03 — split prime branch. For odd prime q≥5, L_q odd (mod2 period 3),
+and 5∤L_q by L_q²−5F_q²=−4. Every prime r|L_q satisfies
+5F_q²≡4 mod r, hence (5/r)=+1. In F_r roots α,β of X²−X−1 satisfy
+β=−1/α. L_q=0 implies α^(2q)=1; α≠±1, so ord_r α∈{q,2q}.
+Thus r≡1 mod 2q, r≡±1 mod5. All such r split in K=Q(sqrt5).
+Exact norm N(α−1)=−1, N(α^q−1)=−L_q; hence
+ L_q=N_{K/Q}(Φ_q(α)).
+In ring of integers O_K, L_q prime iff principal ideal (Φ_q(α))
+is prime: norm absolute value L_q; every rational divisor split, so
+prime ideal norm r not r². This gives arithmetic ideal target
+rather than testing recurrence alone.
+
+R2-A04 — power-of-two branch. For n=2^k,k≥1 L_n odd, 5∤L_n
+(identity with +4). For every r|L_n, work in splitting field F_{r²}.
+β=−α^−1, L_n=0 gives α^(2n)=−1, exact multiplicative order 4n
+(since power of two). If split, r≡1 mod4n. If nonsplit, α^r=β,
+so α^(r+1)=−1 and r≡2n−1 mod4n. By L_(2n)=L_n²−2 and L_2=3,
+ L_n≡2n−1 mod4n
+by induction (n even). Thus nonsplit prime factors occur an odd
+number of times with multiplicity; at least one has v₂(r+1)=k+1.
+Different powers-of-two terms have disjoint prime supports by exact
+order; likewise distinct odd prime q terms have distinct possible
+orders q or 2q and disjoint supports, and these two branches disjoint
+for q≥5. Infinitely many distinct nonsplit divisors of Lucas terms
+follow, NOT infinitely many prime Lucas numbers. Small indices separate.
+Literature finite records https://t5k.org/top20/page.php?id=65 and
+order/divisibility https://arxiv.org/abs/2008.12506; no full root.
+Cross-dock R1 historical prime-root order, #71 and finite-field Lucas
+identities; new norm ideal and orders not built.
+REMAINING OBLIGATION: Cofinal prime norms at odd prime indices or prime terms at powers of two.
+NEXT MOVE: Exploit ideal norm and finite-order sieve without inferring prime terms from primitive divisors.
+
+==========================================================================
+
+# 79 wp-are-there-infinitely-many-palindromic-primes-to-every-base
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base
+R2-A03 — choose length 2m+1, fixed b≥2, d_0=d_m=1 with all
+other mirrored digit pairs independently uniform 0..b−1.
+Let odd modulus M≥3 coprime to b, L=ord_M(b). For j<m with j≡m mod L,
+coefficient b^j+b^(2m−j)≡2b^m mod M is a unit. At least
+J=floor((m−1)/L) eligible free digits. For h≠0 mod M,
+ ρ=max_{h≠0}|b⁻¹ Σ_{a=0}^{b−1} exp(2π i h a/M)|<1
+because terms a=0,1 have distinct phases. Unit multiplication permutes h;
+each eligible digit's normalized Fourier coefficient bounded by ρ,
+all other coefficients by 1. Fourier inversion gives exact bound
+ |Pr(P≡r mod M)−1/M|≤(M−1)ρ^J/M
+uniform r, in the b^(m−1) distinct palindromes with fixed leading and
+center. Hence for EVERY finite prime set S, let M product of odd primes
+not dividing b (if empty, avoid trivially). As m grows, asymptotic
+fraction φ(M)/M>0 avoids all S. Prime divisors of b automatically avoided
+by d0=1; parity when b odd by center1, when b even by d0=1. This is every
+sufficiently large odd length (no arithmetic progression restriction
+on m). Stronger order-free variant: free coefficients c_t=b^(m−t)(1+b^(2t)),
+1≤t≤m−1. For h≠0 put M'=M/gcd(h,M)>1. Two consecutive coefficients
+cannot both satisfy h c_t=0 mod M: that would give b^(2t)=b^(2t+2)=−1
+mod M', hence b²=1 and 1=−1, impossible for odd M'. At least
+J'=floor((m−1)/2) nontrivial Fourier factors. For any nontrivial phase
+at modulus M,
+ |digit average|²≤1−2(1−cos(2π/M))/b²≤1−16/(b²M²).
+Hence uniform discrepancy ≤exp(−8J'/(b² M²)), using Fourier inversion.
+This even allows a slowly growing M with M=o(sqrt(m/log m)) (fixed b),
+not the full prime sieve. No primality claim.
+External primary Tuxanidy–Panario https://arxiv.org/html/2307.16637v3
+Thm 1.4 counts #{n∈P_b(x):Ω(n)≤6,P^−(n)≥x^(1/21)} ≍_b #P_b(x)/log x;
+Thm 1.5 equidistribution up to x^(1/5−ε) for palindrome subset
+coprime to b³−b. These are almost-prime results; Ω=1 not established.
+Banks–Hart–Sakata https://arxiv.org/abs/math/0405056 gives density zero.
+No full root proposal located. Native finite DFT and digit masks
+candidate only; analytic sieve positivity remains genuinely open.
+REMAINING OBLIGATION: Infinitely many genuine prime palindromes in each base, not finite sieve survival.
+NEXT MOVE: Attach modular digit convolution; strengthen growing-modulus distribution and parity barrier.
+
+==========================================================================
+
+# 80 Erdos563.erdos_563
+Page: https://lefttosolve.com/p/Erdos563.erdos_563
+R2-A03 — deterministic alpha-dependent lower bound. Any 2-coloring
+on n≥2^k−1 has greedy ordered vertices v_1,...,v_k, with for each i
+one color c_i on all edges to later vertices. Choose larger-color
+neighborhood repeatedly, which retains at least half after one vertex
+removed. Fix integer 0≤t≤k. Among first k−t positions select majority
+color (at least ceil((k−t)/2)), append ALL t terminal vertices.
+Result has m≥ceil((k+t)/2) vertices, all edges except within appended
+tail same color. Minority ≤binom(t,2). If
+ binom(t,2)≤α·binom(ceil((k+t)/2),2),
+then an induced bad subset of size≥that threshold exists. Exact
+HasBalancedSubsets uses STRICT counts; equality is bad too. Thus
+F(n,α)>ceil((k+t)/2). Taking t/k just below sqrt(α)/(2−sqrt(α)) for α>0
+(and t=0 at α=0) gives
+ liminf F(n,α)/log n ≥1/((2−sqrt(α))log2).
+Select largest k with 2^k−1≤n to obtain all n, not subsequence.
+Also monochromatic s-clique extends by arbitrary vertices to bad
+m-set when binom(s,2)≥(1−α)binom(m,2); asymptotically m≈s/sqrt(1−α).
+Published Campos–Griffiths–Morris–Sahasrabudhe
+https://annals.math.princeton.edu/2026/203-3/p04 gives R(s,s)≤(4−ε)^s
+for a fixed ε>0 and large s; combine lower bound
+ 1/(sqrt(1−α)log(4−ε)).
+R2-A03b — optimize the same greedy sequence. Take k=2h, target
+m=h+s, 0≤s<h. After majority renaming there are R=h+a red and B=h−a
+blue vertices. If a≥s choose monochromatic red clique of size m.
+Otherwise choose red candidate all R plus last s−a blue vertices, or
+blue candidate all B plus last s+a red vertices. If last-blue tail
+starts later than last-red tail, red candidate has minority count
+≤(s−a)(s+a)+binom(s−a,2)≤1.5s²: any blue-before-red edge uses
+one of last s+a red. If last-red starts later, blue candidate minority
+≤(s²−a²)+binom(s+a,2)≤2s²−(s−a)²/2, while red candidate always has
+minority ≤(s−a)(h+a)+binom(s−a,2)≤(s−a)(h+(s+a)/2).
+The minimum of last two bounds is maximized when
+ s−a=2s²/(h+s), giving ≤2s²−2s⁴/(h+s)² (also ≥1.5s²).
+Hence for u=2s/(h+s), minority fraction ≤u²−u⁴/4+O(1/h).
+Choose u just below sqrt(2−2sqrt(1−α)), giving improved
+ liminf F(n,α)/log n ≥1/((2−sqrt(2−2sqrt(1−α)))log2).
+At α=0 use t=0 greedy or diagonal Ramsey directly. This improved
+lower bound plus clique extension still does not match R1 upper bound.
+
+R2-A04 — exact inverse threshold R_α(k)=min n that every 2-coloring
+contains k-set having one color ≤α binom(k,2). Bad larger set implies
+a bad k-set by averaging. Hence for k≥2, F(n,α)>k iff n≥R_α(k).
+Together with R1 Θ(log n) this implies
+ F(n,α)/log n→c  iff  log R_α(k)/k→1/c
+by squeezing n around integer thresholds (even if some repeated jumps).
+At α=0 exactly diagonal Ramsey exponential growth rate. Lexicographic
+power construction can multiply homogeneous clique sizes, rather than
+add them: G[G] has a same-color clique of size s² from a same-color
+s-clique. Naive additive growth of avoided threshold is invalid.
+No full root in primary literature or partial working report
+https://www.erdosproblemaday.com/report/563. Finite balanced-count
+receiver reusable, no certified normalizing-limit theorem.
+REMAINING OBLIGATION: Prove limsup equals liminf for every α, including diagonal Ramsey growth at α=0.
+NEXT MOVE: Study threshold inequalities preserving color balance; no naive lexicographic subadditivity.
+
+==========================================================================
+
+# 81 refined-entrywise-closure-q-polynomial-graphs
+Page: https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs
+R2-FIDELITY — literal source inspected:
+ https://github.com/lefttosolve2/open-math-agents/blob/main/statements/refined-entrywise-closure-q-polynomial-graphs.lean
+Its IsQPolynomial uses scalar entry powers of one eigenprojection E1.
+By contrast Liu https://arxiv.org/html/2611.35480v1 Def 2.2 uses spans
+of pointwise products of vectors in V1 eigenspace. These are not the
+same hypothesis. Literal scalar statement yields a vacuous implication:
+W has D+1 independent primitive eigenprojections by spectral theorem.
+Their spans in J,E1,...,E1^∘D imply W equals that truncated span by
+dimension. If D≥2 then E1^∘2∈W; every matrix in adjacency algebra
+of regular graph has constant row sum. Since E1 is real orthogonal
+projector, Σ_y (E1_xy)^2=(E1)_xx; hence diagonal is constant c.
+For D=1 directly E1=I−J/n; D=0 W=span J is closed.
+For D≥1, I∈W gives I=p(E1) entrywise degree≤D. Every off-diagonal
+entry of E1 is a root of nonzero p and p(c)=1. Thus ≤D different
+off-diagonal values and one diagonal value, total ≤D+1. R1 Vandermonde
+gives ≥D+1 and equality means W Hadamard closed. Contradicts exact
+root's nonclosed assumption. This is an on-paper statement mismatch,
+NOT a solution of intended Liu conjecture. Concrete witness in Liu Cor.3.6:
+K_3 □ K_{3,3} has 18 vertices, eigenvalues 5,2,−1,−4 and is vector-Q-
+polynomial in that order. For λ=2, eigenprojection is sum of tensor
+projections onto (2,0) and (−1,3) factor eigenspaces; normalized entries
+of 18 E1 are {−1,2}+2·{−1,0,2}={−3,−1,0,2,3,6}, six distinct >D+1=4.
+Coordinate fibers equitable; actual nonclosed example cannot satisfy
+literal scalar predicate in any order. Do not submit a vacuous
+proof to claim the mathematical result; no Lean verification.
+
+R2-A03 — corrected-vector receiver. For real orthogonal E1, choose
+v_x=E1 e_x, Gram E1. Put H_i=Σ_{ℓ=0}^i E1^∘ℓ with ℓ=0 giving J.
+Each summand PSD Gram of tensors v_x^⊗ℓ; range equals span of
+degree-ℓ pointwise products in V1. Since PSD sum kernel is intersection,
+range H_i=Σ_{ℓ≤i} V1^∘ℓ. Liu's condition equivalent to
+ H_i annihilates V_j for j>i and rank H_i=Σ_{j≤i}dim V_j.
+Tensor moment annihilation: Σ_x f(x) v_x^⊗ℓ=0 if f∈V_j and ℓ<j;
+retain full lower-rank. If in addition each E1^∘ℓ∈W for ℓ≤D, these
+ powers have scalar eigenblocks; triangular form with positive V_ℓ
+coefficient follows from rank H_ℓ and earlier annihilation, recovering
+literal scalar span and closure. Hence true nonclosed class MUST have
+some non-scalar Schur eigenblock power. Actual open target is
+equitable-partition pair in corrected geometry, abelian Cayley known
+by cited Liu paper. Native candidate finite Gram PSD, no verified
+graph bridge. Keep fidelity hold for literal proof; corrected math
+can still be studied. No external report or submission made.
+REMAINING OBLIGATION: Correct statement or prove intended Liu vector-eigenspace conjecture for nonabelian graphs.
+NEXT MOVE: Request fidelity correction before any root submission; target non-scalar Schur eigenblocks.
+
+==========================================================================
+
+# 82 ban-linial-internal-partitions-eight-regular
+Page: https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular
+R2-A03 — sharpen R1 disjoint-core receiver. Let A any nonempty induced
+4-core, a=|A|, B=complement, b=n−a≥3. If no disjoint 4-core then B is
+3-degenerate, so e(B)≤3b−6 (count earlier neighbors in degeneracy
+order). For d=8, crossing boundary c=8b−2e(B)≥2b+12.
+But c=8a−2e(A)≤4a. Thus b≤2a−6, a≥(n+6)/3. In particular any proper
+4-core of size <(n+6)/3 or e(A)>5a−n−6 suffices (provided b≥3).
+n≥16 any core ≤7 gives internal partition, notably K5; K4,4 suffices
+for n≥19. No-instance must have every 4-core large and not too dense
+in this precise sense. R1 constrained cut minimizer completes after
+two cores. Also B 3-degenerate iff starting at A repeatedly add any
+vertex with ≥5 neighbors in accumulated set until V: its remaining
+degree≤3. Every step decreases boundary by ≥2. No-instance requires
+every 4-core contagious for this 5-neighbor bootstrap.
+
+R2-A04 — for any cut A,B with min(a,b)≥3 and c<2 min(a,b)+12,
+e(S)=4|S|−c/2>3|S|−6 on both sides, so both contain an induced
+4-core. Bisection cut suffices at c≤n+10 even n or c≤n+9 odd n
+(c even by degree 8). Not a necessary condition for existence.
+Every 8-regular graph decomposes into four 2-factors: orient Euler
+circuits to indegree/outdegree4, split bipartite graph into four
+perfect matchings (Hall), each directed permutation cycles, undirected
+2-factors. Union of two gives 4-factor; if disconnected, each component
+is an induced min-degree-four core in original G. Therefore any no-instance
+has EVERY 4-factor connected in every 2-factorization.
+Literature https://arxiv.org/abs/2612.27709 covers n=16 and references
+Ferudun large-order claim https://eulersolve.org/papers/opg-37163/
+(DOI https://doi.org/10.5281/zenodo.23634287, unrefereed) at n≥500000.
+Residual 17≤n<500000 not solved by this; no full root found. No claim
+to have replayed cutoff. Native finite cut objective candidate from R1,
+new core receiver not compiled.
+REMAINING OBLIGATION: Construct two disjoint 4-cores for residual orders 17≤n<500000 or verify complete range.
+NEXT MOVE: Seek small/dense 4-cores and low-cut certificates; exploit 2-factorizations.
+
+==========================================================================
+
+# 83 gillibert-arc-transitive-brooks
+Page: https://lefttosolve.com/p/gillibert-arc-transitive-brooks
+R2-A03 — locally 2K_s classification s≥2. Each vertex is in exactly
+two maximal cliques of size s+1, each graph edge in one. Build H with
+maximal cliques as vertices and one edge per G-vertex joining its
+two cliques. Distinct maximal cliques intersect in ≤1, so no loops
+or parallel edges; H simple (s+1)-regular and G=L(H). By Vizing
+χ(G)=χ'(H)≤s+2≤2s−1=d−1 for s≥3. This closes local-2K_s family in
+d≥6 including residual d=6,8,10,12. s=2 requires cubic edge-coloring,
+not delivered by Vizing alone.
+R2-A04 — if all local graphs are complete multipartite with ≥2 parts,
+G is complete multipartite. For distance-two x,y sharing v and
+z∈N(x), if z∈N(v), x,y lie same part locally at v, so z∼x implies
+z∼y. z=v trivial. Otherwise v,z nonadjacent in N(x), choose
+w∈N(v) in a part other than x,y so w adjacent x,y,v. At x, w adjacent
+v, so w adjacent z (v,z same part). At w, v,z same part and y adjacent
+v, hence y adjacent z. Thus N(x)=N(y) for every distance-two pair.
+A shortest path of length≥3 impossible, nonadjacency equivalence
+follows. Regularity gives equal part size t≥2 unless complete (excluded).
+With r parts, χ=r≤(r−1)t−1=d−1 for d≥4. This covers all these local
+geometries, not just locally C4. Source primary problem note
+https://github.com/Gillibert/ConjecturesGillibert/blob/main/arc_transitive_brooks_conjecture.tex
+already proves d≥13 using local clique-coclique bound and
+Cranston–Rabern; local-2K2 and locally-C4 structures discussed there.
+The new generalization preserves exact exceptions; d=4 cubic line-graph
+requires further work. No full proposal found (site history statement
+only). R2-A05 — d=5: local 5-vertex regular graph has degree 0,2,4. Degree
+4 forces K6; degree 2 gives C5. In latter case clique complex is a
+closed connected triangulated surface: each vertex link C5, every edge
+in two triangles, no K4. Euler characteristic χ_top=n−5n/2+5n/3=n/6.
+Surface bound χ_top≤2 and integrality imply n=6 or12; n=6 impossible
+since 5-regular implies K6; n=12 is sphere, hence planar 4-colorable
+by 4-color theorem. Remaining d=5 counterexamples triangle-free.
+For arc-transitive graph local Λ vertex-transitive; if noncomplete,
+clique-coclique bound ω(Λ)α(Λ)≤d by automorphism averaging, giving
+ω(G)≤floor(d/2)+1<d. Cranston–Rabern general Δ≥13/ω≤Δ−4 theorem
+https://arxiv.org/abs/1305.3526 and claw-free degree≥9 theorem
+https://arxiv.org/abs/1206.1269 (Thm 5.5) yield that any degree 9–12
+counterexample has an independent triple in each neighborhood.
+Native rank/indicator candidates as R1; no coloring certificate imported.
+REMAINING OBLIGATION: General arc-transitive local graphs in degrees 4–12, especially cubic line-graph case.
+NEXT MOVE: Use local action and neighborhoods, classify residual small-degree patterns.
+
+==========================================================================
+
+# 84 Erdos693.erdos_693
+Page: https://lefttosolve.com/p/Erdos693.erdos_693
+R2-A03 — periodic exact covariance. For 1≤H≤n and n<d<2n let
+N_d(x)=Σ_{j=1}^H 1_{d|x+j}, T=Σ_d N_d. Uniform x over common period
+L=lcm of divisor window. E T=H S_n, S_n=Σ_d1/d≥1/3 for n≥2.
+For g=gcd(d,e), H=qg+r, # ordered (i,j)∈[1,H]² with i≡j mod g
+=gq²+2qr+r=(H²+r(g−r))/g. CRT gives joint probability g/(de)
+when i≡j mod g, zero otherwise. Thus
+ Cov(N_d,N_e)=r(g−r)/(de).
+For g≤H, term ≤g²/(4de) and at most (2n/g)² ordered pairs with gcd g,
+giving O(1) total per g. For g>H, r=H, term ≤Hg/(de), giving O(H/g)
+per g. Summation gives Var T=O(H(1+log(n/H))).
+Chebyshev: proportion of empty H-windows in full period at most
+O((1+log(n/H))/H). This is derived with exact dependence, no independent
+divisor events assumed.
+
+R2-A04 — transfer to finite polynomial-scale interval. Uniform x over
+ANY X consecutive starts, CRT counts differ from X/lcm(d,e) by ≤1
+each compatible pair (i,j), hence |E_X T²−E_period T²|≤(n−1)²H²/X.
+Likewise |E_X T−H S_n|≤(n−1)H/X. Thus
+ E_X(T−H S_n)² ≤ Var T+O(n²H²/X);
+ P_X(T=0)≤O((1+log(n/H))/H+n²/X).
+For H=ceil((log n)^(1+ε)), X=n^k−n (fixed k≥3) or any translated
+block of length ≥n^(2+δ), empty fraction o(1). Restrict to starts where
+whole window fits in allowed domain; removing O(H) boundary starts
+does not affect conclusion. This is a genuine uniform in block start
+density result, not uniform in EACH start, so rare gaps and k=2
+remain open. Primary Ford https://annals.math.princeton.edu/2008/168-2/p01
+addresses average density, not largest gap. External work
+https://we-solve.github.io/contributions/erdos-problem-693-713b93d3/attempt-3/r1/
+reports O(sqrt n) bound in restricted setting, not full root; no full
+proposal located. R1 DivisorComplement reindexing candidate, exact
+CRT covariance is a new receiver, not Lean compiled.
+REMAINING OBLIGATION: Uniform every internal short window nonempty, including rare exceptional positions and k=2.
+NEXT MOVE: Replace second-moment density by pointwise bound or explicit structured obstruction.
+
+==========================================================================
+
+# 85 Erdos544.erdos_544.parts.i
+Page: https://lefttosolve.com/p/Erdos544.erdos_544.parts.i
+R2-A03 — exact independent-fiber blow-up receiver, extending R1.
+For G extremal with N_k=R(3,k)−1 and α(G)=k−1 (k≥2), replace
+each v by 1+x_v independent twins, integer x_v≥0, and join all
+between fibers of each original edge. Blow-up triangle-free: a
+triangle would project to three distinct original adjacent vertices.
+Its exact independence number is max_{S independent in G}
+ Σ_{v∈S}(1+x_v),
+since any independent subset projects to independent S and all its
+fibers can be filled. Therefore
+ Δ_k=R(3,k+1)−R(3,k)≥max Σ_v x_v
+ subject to x_v∈N and Σ_{v∈S}x_v≤k−|S| for every independent S.
+For maximum S, RHS=1. In particular any two clones supported
+in a common max independent set violate constraints; cooccurrence
+graph on vertices constrains supports. x_v≤1 for vertices lying in
+a max independent set. For fractional LP, uniform x_v=1/(k−1)
+is feasible: |S|(1+1/(k−1))≤k. Fractional objective≥N_k/(k−1)
+→∞ by triangle-free Ramsey lower bound (e.g. Bohman–Keevash
+https://arxiv.org/abs/1302.6279). Key missing step is integer
+rounding WITH the unit budget, not fractional feasibility.
+For x_v∈{0,1}, choose M vertices U uniformly without replacement.
+If a_j=# independent sets size k−1−j, then for any such S violation
+means |S∩U|≥j+2; probability≤binom(M,j+2)(|S|/N_k)^(j+2)
+by union bound on (j+2)-subsets of sampled positions (hypergeometric
+probabilities ≤ corresponding powers). Therefore sufficient
+ Σ_{j=0}^{k−1} a_j binom(M,j+2)((k−1−j)/N_k)^(j+2)<1.
+No such bound shown for every extremal G. This refines clone selection
+into cooccurrence and small-slack strata. If deleting/replacing a base
+subset C with triangle-free H, independent neighborhoods J_v⊂C and
+J_u∩J_v=∅ for each uv∈E(H) ensure no triangles; independence exactly
+max_{S indep in C} (|S|+α(H[{v:J_v∩S=∅}])).
+This multiedge extension can exploit more than independent new twins.
+
+R2-A04 — uniform block statement from disjoint union. For every fixed
+M choose L with N_{L+1}/L>M by quadratic/log lower bound; R1
+superadditivity gives Σ_{j=0}^{L−1}Δ_{k+j}≥N_{L+1}>ML for every k.
+Hence gaps at least M occur with bounded waiting length L(M) uniformly
+in k, a syndetic large-gap property stronger than bare limsup∞.
+This cannot imply all gaps large (bounded bad gaps may persist).
+Literature Zhu–Xu–Radziszowski https://arxiv.org/abs/1507.01133
+gives refined graph extensions and 3≤Δ≤k+1 in relevant range,
+not full limit. Exact weighted finite counting candidate only; accepted
+LTS R1/R2/R3 receivers should be reused where matched. No full root.
+REMAINING OBLIGATION: Round weights with unit independence budget for all sufficiently large k or construct other extensions.
+NEXT MOVE: Analyze maximal independent set cooccurrence hypergraph; fractional optimum alone insufficient.
+
+==========================================================================
+
+# 86 Erdos761.erdos_761.parts.i
+Page: https://lefttosolve.com/p/Erdos761.erdos_761.parts.i
+R2-A03 — indegree injection for acyclic orientations of a graph H.
+If two orientations have same indegree at every vertex, orient the
+edges on which they differ according to first orientation. At each
+vertex this difference digraph has indegree=outdegree. If nonempty it
+contains a directed cycle (follow outgoing edges until repeat), which
+would be in first orientation. Thus acyclic orientations inject into
+integer indegree vectors, count≤∏_{v∈H}(deg_H(v)+1). Combine with
+|V(H)|! from R1 by taking min. This is exact counting, no
+factorial overcount forced for sparse H.
+
+R2-A04 — robust monochromatic-edge criterion. For any q-coloring
+c:V→[q], let E_c number monochromatic undirected edges, d_c(v)
+within-class degree. Random independent orientation probability
+all classes acyclic ≤2^(−E_c)∏_v(1+d_c(v))
+≤2^(−E_c)(1+2E_c/n)^n by AM–GM. Suppose EVERY q-coloring has
+E_c≥an, a≥1, and
+ a−log₂(1+2a)>log₂ q.
+Since f(a)=a−log₂(1+2a) increasing for a≥1, sum bad probabilities
+over q^n maps strictly <1. Hence some orientation needs >q colors.
+This is a finite linear edge-margin, not crude n log n.
+For d-regular graph adjacency A and least eigenvalue λ, let
+p_i=|S_i|/n, z_i=1_{S_i}−p_i 1. Then
+ 2E_c=Σ_i 1_{S_i}^T A 1_{S_i}
+ ≥n[d Σ p_i²+λ(1−Σ p_i²)]
+ ≥n[d/q+λ(1−1/q)].
+Take a=(d/q+λ(1−1/q))/2 if a≥1 and satisfies strict inequality.
+This gives explicit deterministic spectral certificate for
+δ(G)≥q+1, applicable also to any subgraph with these properties
+since orient it first then extend. It does NOT show that high
+ordinary χ implies such spectral margin; graphs of high χ can
+have small fractional χ and very different spectral structure.
+Cross-dock finite Gram/PSD and DFT of R1, actual donor match absent.
+Mohar–Wu https://arxiv.org/abs/1510.05982 establishes fractional
+version lower bound t/(4 log₂(2e t²)); Harutyunyan–Picasarri-Arrieta–
+Puig i Surroca https://arxiv.org/abs/2603.01020 gives LIST version
+using min degree, not ordinary dicoloring. No full root solution.
+The exact quantifier order remains existential orientation,
+then all q-colorings defeated.
+REMAINING OBLIGATION: Show high ordinary χ always forces an adequate orientation or subgraph margin.
+NEXT MOVE: Target high-chromatic bounded fractional families; separate list and fractional partials.
