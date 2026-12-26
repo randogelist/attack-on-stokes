@@ -1,0 +1,41 @@
+HITMAN B-TIER | R04 #62 | EXACT CAYLEY REPLAY
+Standalone Node JS below (no external dependencies). 14 semidirect representatives, 2,103,338 triangle-free sets degree4..9, 21,819,151 calls, zero failures. Independently replayed in V8 41.355s. Not a Lean certificate or all graphs.
+
+const names=['C8','C4C2','C2^3','D8','Q8'];
+const Pmul=[(u,v)=>(u+v)%8,(u,v)=>((u%4+v%4)%4)+4*((u>>2)^(v>>2)),(u,v)=>u^v,(u,v)=>((u%4+((u>>2)?-(v%4):v%4)+8)%4)+4*((u>>2)^(v>>2)),(u,v)=>((u%4+((u>>2)?-(v%4):v%4)+2*(u>>2)*(v>>2)+8)%4)+4*((u>>2)^(v>>2))];
+let res=[];
+for(let type=0;type<5;type++){
+ let mul=Pmul[type],homs=[];
+ for(let mask=0;mask<(1<<14);mask++){
+  let f=[0];for(let i=1;i<8;i++)f.push((mask>>(2*(i-1)))&3);
+  let ok=true;outer:for(let u=0;u<8;u++)for(let v=0;v<8;v++)if(f[mul(u,v)]!==((f[u]+f[v])%4)){ok=false;break outer;}if(ok)homs.push(f);
+ }
+ let autos=[];function perm(a,used){if(a.length===8){for(let u=0;u<8;u++)for(let v=0;v<8;v++)if(a[mul(u,v)]!==mul(a[u],a[v]))return;autos.push(a);return;}for(let v=1;v<8;v++)if(!((used>>v)&1))perm([...a,v],used|1<<v);}perm([0],1);
+ let seen=new Set(),reps=[];for(let f of homs){if(seen.has(f.join('')))continue;reps.push(f);for(let a of autos)seen.add(a.map(v=>f[v]).join(''));}
+ for(let f of reps){
+  let mt=Array.from({length:40},(_,g)=>Array.from({length:40},(_,h)=>((g%5)+[1,2,4,3][f[Math.floor(g/5)]]*(h%5))%5+5*mul(Math.floor(g/5),Math.floor(h/5))));
+  let inv=mt.map(row=>row.indexOf(0)),orbs=[],seen2=new Set([0]);for(let g=1;g<40;g++)if(!seen2.has(g)){let o=inv[g]===g?[g]:[g,inv[g]];o.forEach(x=>seen2.add(x));orbs.push(o);}
+  let bits=Array.from({length:40},(_,i)=>1n<<BigInt(i)),all=(1n<<40n)-1n,index=new Map(bits.map((v,i)=>[v,i]));let tf=Array(10).fill(0),calls=0,fail=null;let sel=[],on=new Uint8Array(40);
+  function check(){tf[sel.length]++;let adj=mt.map(row=>sel.reduce((a,s)=>a|bits[row[s]],0n));function indep(C,k){calls++;if(k===0)return true;let temp=C,n=0;while(temp&&n<k){temp&=temp-1n;n++;}if(n<k)return false;while(C){let lb=C&(-C),v=index.get(lb);C^=lb;if(indep(C&~adj[v],k-1))return true;temp=C;n=0;while(temp&&n<k){temp&=temp-1n;n++;}if(n<k)return false;}return false;}if(!indep(all&~1n&~adj[0],9)){fail=sel.slice();return false;}return true;}
+  function dfs(start){if(fail)return;if(sel.length>=4&&!check())return;for(let i=start;i<orbs.length;i++){let orb=orbs[i];if(sel.length+orb.length>9)continue;for(let a of orb){sel.push(a);on[a]=1;}let ok=true;outer:for(let a of orb)for(let b of sel)if(on[mt[a][b]]){ok=false;break outer;}if(ok)dfs(i+1);for(let a of orb){sel.pop();on[a]=0;}if(fail)return;}}
+  let t=Date.now();dfs(0);let r={type:names[type],f:f.join(''),orbits:orbs.length,involutions:orbs.filter(o=>o.length===1).length,tf:tf.slice(4),calls,fail,ms:Date.now()-t};res.push(r);console.log(JSON.stringify(r));
+ }
+}
+console.log(JSON.stringify({representatives:res.length,counts:res.reduce((a,b)=>a.map((v,i)=>v+b.tf[i]),Array(6).fill(0)),total:res.reduce((a,b)=>a+b.tf.reduce((c,d)=>c+d,0),0),calls:res.reduce((a,b)=>a+b.calls,0),failures:res.filter(r=>r.fail)}));
+
+REPLAY OUTPUT
+{"type":"C8","f":"00000000","orbits":20,"involutions":1,"tf":[154,129,611,406,1098,484],"calls":30618,"fail":null,"ms":51}
+{"type":"C8","f":"03210321","orbits":20,"involutions":1,"tf":[158,81,575,170,810,140],"calls":19406,"fail":null,"ms":33}
+{"type":"C8","f":"02020202","orbits":20,"involutions":1,"tf":[154,137,599,454,1062,460],"calls":29618,"fail":null,"ms":54}
+{"type":"C4C2","f":"00000000","orbits":21,"involutions":3,"tf":[188,355,833,1092,1718,1414],"calls":59285,"fail":null,"ms":97}
+{"type":"C4C2","f":"02022020","orbits":25,"involutions":11,"tf":[1044,2779,5981,10108,13514,14614],"calls":506017,"fail":null,"ms":1054}
+{"type":"C4C2","f":"01232301","orbits":25,"involutions":11,"tf":[1008,2563,5077,7424,7694,5762],"calls":300668,"fail":null,"ms":606}
+{"type":"C4C2","f":"02020202","orbits":21,"involutions":3,"tf":[180,291,789,1004,1842,1566],"calls":57908,"fail":null,"ms":105}
+{"type":"C2^3","f":"00000000","orbits":23,"involutions":7,"tf":[448,1127,2345,4228,5614,7042],"calls":210476,"fail":null,"ms":411}
+{"type":"C2^3","f":"00222200","orbits":31,"involutions":23,"tf":[10120,39175,111661,231180,344474,377498],"calls":11554156,"fail":null,"ms":21263}
+{"type":"D8","f":"00000000","orbits":22,"involutions":5,"tf":[284,661,1299,1992,2352,2324],"calls":94618,"fail":null,"ms":172}
+{"type":"D8","f":"02022020","orbits":26,"involutions":13,"tf":[1620,4573,10095,17352,23148,24812],"calls":833186,"fail":null,"ms":1601}
+{"type":"D8","f":"00002222","orbits":30,"involutions":21,"tf":[7524,27941,77303,157832,236916,268548],"calls":8066722,"fail":null,"ms":15652}
+{"type":"Q8","f":"00000000","orbits":20,"involutions":1,"tf":[156,97,643,244,1260,192],"calls":28469,"fail":null,"ms":63}
+{"type":"Q8","f":"02022020","orbits":20,"involutions":1,"tf":[164,17,759,4,1792,0],"calls":28004,"fail":null,"ms":54}
+{"representatives":14,"counts":[23202,79926,218570,433490,643294,704856],"total":2103338,"calls":21819151,"failures":[]}
