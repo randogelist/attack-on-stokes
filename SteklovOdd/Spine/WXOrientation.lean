@@ -140,8 +140,7 @@ private theorem optimal_axis {Γ : Set ℝ} {t β : ℝ}
   let C := ∫ x in Γ, Real.cos (2*x)
   let T := 2 * Real.sin (Real.pi*t)
   have hpos : 0 < T := mul_pos zero_lt_two (Real.sin_pos_of_pos_of_lt_pi
-    (mul_pos Real.pi_pos ht.1) (by simpa only [mul_one] using
-      mul_lt_mul_of_pos_left ht.2 Real.pi_pos))
+    (mul_pos Real.pi_pos ht.1) (by simpa only [mul_one] using mul_lt_mul_of_pos_left ht.2 Real.pi_pos))
   have hsub := hs.trans Ico_subset_Icc_self
   have hc : Continuous (fun x : ℝ => Real.cos (2*x)) :=
     Real.continuous_cos.comp (continuous_const.mul continuous_id)

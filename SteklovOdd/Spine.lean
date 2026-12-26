@@ -200,3 +200,4 @@ import Spine.WXGeometry
 import Spine.WXOrientation
 import Spine.WXRate
 import Spine.WXStrict
+import Spine.WXDeficit

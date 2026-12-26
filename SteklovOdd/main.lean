@@ -553,4 +553,115 @@ def CX_SUN_1_FULL : Prop := CX_SUN_1 ∧ CX_SUN_1_RIGID
 
 #print axioms oddCosRecip_contact_unique
 
+/-- The best finite centered half-series constant must cost at least q
+on this cell. This uses neither moments nor an equality of sets. -/
+def WXSharp (Γ : Set ℝ) (q a b : ℝ) : Prop :=
+  ∀ c : ℝ, 0 ≤ c → WXRate (sectorWeight Γ a b) c → q ≤ (b-a)*c
+
+theorem wxRate_profile (hsun : CX_SUN_1) {Γ : Set ℝ}
+    (hs : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi)) (hm : MeasurableSet Γ)
+    {a b t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) (hw : HalfWeight (sectorWeight Γ a b) t) :
+    0 ≤ oddCosRecip t ∧ WXRate (sectorWeight Γ a b) (oddCosRecip t) := by
+  rcases ht.1.eq_or_lt with h | hp
+  · subst t
+    rw [oddCosRecip_zero]
+    exact ⟨le_rfl, wxRate_zero hw⟩
+  rcases ht.2.eq_or_lt with h | hu
+  · subst t
+    exact ⟨by rw [oddCosRecip_one]; exact zero_le_one, halfEstimate_full hw⟩
+  have hi : t ∈ Set.Ioo (0 : ℝ) 1 := ⟨hp, hu⟩
+  have had : Admissible t (reflectedSector Γ a b) :=
+    ⟨reflectedSector_sub Γ a b, reflectedSector_measurable hs hm a b,
+      volume_reflectedSector hs hm hw⟩
+  exact ⟨(hp.trans (lt_oddCosRecip hi)).le, halfEstimate_of_first_lower hs hm hi hw
+    ((oddCosInf_le_symmetric_first hi).trans (hsun t hi _ had))⟩
+
+theorem wxSharp_rigid (h : CX_SUN_1_FULL) {Γ : Set ℝ} {a b α q : ℝ} (had : Admissible α Γ)
+    (ha : α ∈ Set.Ioo (0 : ℝ) 1) (hab : a < b) (hw : HalfWeight (sectorWeight Γ a b) α)
+    (hcost : (b-a)*oddCosRecip α = q) (hsharp : WXSharp Γ q a b) :
+    volume (reflectedSector Γ a b \ symArcs α 2) = 0 ∧
+    volume (symArcs α 2 \ reflectedSector Γ a b) = 0 := by
+  have hd : Admissible α (reflectedSector Γ a b) :=
+    ⟨reflectedSector_sub Γ a b, reflectedSector_measurable had.1 had.2.1 a b,
+      volume_reflectedSector had.1 had.2.1 hw⟩
+  have hl := h.1 α ha _ hd
+  have hp : 0 < steklovEig 1 (symArcs α 2) := by
+    rw [symmetric_first_eq_oddCosInf ha]
+    exact zero_lt_one.trans_le (one_le_oddCosInf ha)
+  have he : steklovEig 1 (reflectedSector Γ a b) = steklovEig 1 (symArcs α 2) := by
+    refine le_antisymm (le_of_not_gt fun hlt => ?_) hl
+    have hpos := hp.trans hlt
+    have hu := hsharp _ (inv_pos.mpr hpos).le
+      (wxRate_of_first_lower had.1 had.2.1 ha hw hpos le_rfl)
+    rw [← hcost, oddCosRecip_interior ha, ← symmetric_first_eq_oddCosInf ha] at hu
+    exact (mul_lt_mul_of_pos_left (one_div_lt_one_div_of_lt hp hlt) (sub_pos.mpr hab)).not_ge
+      (by simpa only [one_div] using hu)
+  obtain ⟨β, h₁, h₂⟩ := h.2 α ha _ hd he
+  rcases reflectedSector_orientation had.1 had.2.1 ha hw h₁ h₂ with hh | hv
+  · exact hh
+  · have hu := hsharp α ha.1.le (halfEstimate_vertical_strict ha hv)
+    rw [← hcost] at hu
+    exact ((mul_lt_mul_of_pos_left (lt_oddCosRecip ha) (sub_pos.mpr hab)).not_ge hu).elim
+
+theorem wx_moment_of_sharp (h : CX_SUN_1_FULL) {k : ℕ} {Γ : Set ℝ} {α q : ℝ}
+    (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (hq : 0 < q) (hQ : ((k : ℝ)+1) * q = 2 * Real.pi * oddCosRecip α)
+    (C : WXCut k Γ α q) (z : ℝ)
+    (hsharp : ∀ i : Fin (k+1), WXSharp Γ q (C.cutPoint z i.val) (C.cutPoint z (i.val+1))) :
+    (∫ x in Γ, Real.cos (((k+1 : ℕ) : ℝ) * (x - C.cutPoint z 0))) =
+      2 * Real.sin (Real.pi * α) := by
+  have he (i : Fin (k+1)) :
+      C.cellWidth z i.val * oddCosRecip α = q ∧
+      HalfWeight (sectorWeight Γ (C.cutPoint z i.val) (C.cutPoint z (i.val+1))) α := by
+    obtain ⟨ht, _, hcost⟩ := C.cellFraction_spec hq z i.val
+    have hw := C.cell_halfWeight had.2.1 hq z i.val
+    obtain ⟨hpos, hu⟩ := wxRate_profile h.1 had.1 had.2.1 ht hw
+    have hlo := hsharp i _ hpos hu
+    have hwidth : 0 < C.cellWidth z i.val := sub_pos.mpr (C.cutPoint_lt hq z i.val)
+    have htouch : oddCosRecip (C.cellFraction z i.val) = C.d + C.s * C.cellFraction z i.val :=
+      le_antisymm (C.support _ ht) (le_of_mul_le_mul_left (hcost.le.trans hlo) hwidth)
+    have htα := oddCosRecip_contact_unique C.hd C.hs C.support ht
+      (Set.Ioo_subset_Icc_self ha) htouch C.touch.symm
+    rw [htα, C.touch] at hcost
+    rw [htα] at hw
+    exact ⟨hcost, hw⟩
+  apply odd_moment_of_reflected_cells had.1 had.2.1 ha (Nat.succ_pos k) (C.cutPoint z)
+  · intro i
+    rw [Nat.cast_add, Nat.cast_one]
+    have hm : 0 < (k : ℝ) + 1 := by positivity
+    apply (eq_div_iff hm.ne').mpr
+    apply mul_right_cancel₀ (ha.1.trans (lt_oddCosRecip ha)).ne'
+    rw [mul_right_comm, ← hQ, mul_comm ((k : ℝ)+1)]
+    exact congrArg (· * ((k : ℝ)+1)) (he i).1
+  · intro i
+    exact wxSharp_rigid h had ha (C.cutPoint_lt hq z i.val) (he i).2 (he i).1 (hsharp i)
+
+#print axioms wxSharp_rigid
+#print axioms wx_moment_of_sharp
+
+/-- A local form of equality in the moving partition estimate. -/
+def WXSharpCuts : Prop :=
+  ∀ {k : ℕ} {Γ : Set ℝ} {α q : ℝ}, 0 < k → α ∈ Set.Ioo (0 : ℝ) 1 →
+    Admissible α Γ → 0 < q → ∀ C : WXCut k Γ α q, ∃ z : ℝ,
+      ∀ i : Fin (k+1), WXSharp Γ q (C.cutPoint z i.val) (C.cutPoint z (i.val+1))
+
+theorem odd_moment_of_sun_and_sharp (h : CX_SUN_1_FULL) (hcut : WXSharpCuts) : CX_ODD_MOMENT := by
+  intro k r hk ho hr α ha Γ had heq
+  let q := cutStep k oddCosRecip α
+  have hm : 0 < (k : ℝ)+1 := by positivity
+  have hq : 0 < q := div_pos (mul_pos Real.two_pi_pos (ha.1.trans (lt_oddCosRecip ha))) hm
+  have hQ : ((k : ℝ)+1)*q = 2*Real.pi*oddCosRecip α := mul_div_cancel₀ _ hm.ne'
+  obtain ⟨C⟩ := exists_wxCut ho hr ha had.1 had.2.1 had.2.2 hq hQ
+    (heq.trans (profile_cut_value hr ha).symm)
+    (reflectedBound_of_mirror had.2.1 (mirror_of_sun h.1 had.1 had.2.1))
+  obtain ⟨z, hz⟩ := hcut (by omega) ha had hq C
+  exact ⟨C.cutPoint z 0, (wx_moment_of_sharp h ha had hq hQ C z hz).ge⟩
+
+theorem target_of_sun_and_sharp (h : CX_SUN_1_FULL) (hcut : WXSharpCuts) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_and_moment h.1 (odd_moment_of_sun_and_sharp h hcut)
+
+#print axioms odd_moment_of_sun_and_sharp
+#print axioms target_of_sun_and_sharp
+
 end SteklovOdd
