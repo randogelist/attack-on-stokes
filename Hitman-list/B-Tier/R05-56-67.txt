@@ -1,0 +1,127 @@
+HITMAN B-TIER | ROUND 5 | BATCH #56–67 (stable IDs #63 and #64 archived)
+26 December 2026, 15:10–15:18 CET screening and development. Ten open roots, zero listed active agents; #61/#62 history sent Lean statements (not full solutions); exact-ID PR title searches empty; upstream root proofs/disproofs 404. Paper development; #65 finite exact arithmetic replay independently verified. No Lean compilation, native certification, external submission, or change of project goal.
+
+#56 — LovaszPlummerConjecture.sheehan_conjecture
+Delta: Successor/interlacement obstruction and odd-order defect mask
+Public root: https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture
+
+Let h be directed red Hamilton successor, D shifted-green arcs u→v iff {u,h(v)} green. Any permutation σ of tails with changed arcs allowed gives h∘σ bijection and second Hamilton exactly when single n-cycle. Adjacent cut positions allowed: directed single n-cycle n≥3 cannot use an undirected edge twice or loop. Reciprocal chord graph R edges uv iff both shifted-green arcs exist. No loops or cyclic adjacent chords. Matching of R chords gives product disjoint transpositions σ; Cohn–Lempel equality https://doi.org/10.1016/0097-3165(72)90010-6 says #cycles(hσ)=1+nullity over F2 of interlacement adjacency of selected chords. Any two crossing reciprocal chords give second H (direct cyclic permutation check). Thus unique H implies noncrossing chord graph max degree≤2. Odd cycle component follows circular order (otherwise crossing), coherent σ along it makes squared permutation on its ordered tails Hamilton for odd length; therefore only paths/even cycles. D cannot be fully reciprocal on every vertex: from u→v undirected green gives h(v)→h⁻¹(u); full reciprocal propagates chord (h⁻¹(u),h(v)), changing endpoint separation by2 modulo n; eventually equal or cyclic adjacent, impossible.
+
+Odd n=2m+1: n maximum red independent sets E_e obtained by alternating around H except one defect edge e both endpoints in complement O_e. Any green consecutive triple {x,y,z} with cyclic red gap lengths g1,g2,g3 sums n odd. Triple all O_e iff exactly one gap odd, e lies in it, and from initial vertex of that gap to first endpoint of e red distance even. Indeed alternation across all other edges forces two gaps even and defect arc odd; parity placement converse. Each triple obstructs precisely (g_odd+1)/2 defect sites, or zero if all three gaps odd. If union of explicit masks fails cover n, surviving E_e F-dominates, second H by Thomassen https://doi.org/10.1006/jctb.1997.1794. Sufficient sum of lengths <n (or all triples three odd gaps). No universal covering impossibility.
+
+OPEN: Noncrossing reciprocal chords and all independent-set defect positions blocked.
+Next: Preindex permutation cycles, reciprocal chord and alternating interval masks.
+
+===========================================================================
+
+#57 — Erdos1142.erdos_1142
+Delta: Geometric future-gap family forces prime-power cyclotomic exponent
+Public root: https://lefttosolve.com/p/Erdos1142.erdos_1142
+
+Hypothetical n=2^(K+1)−D where D=1+2^r+...+2^((h−1)r), h≥2,r≥1,(h−1)r≤K−1. R2 future gap every q|D has ord_q(2)>K (R2 accepted source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1142.erdos_1142.R2.lean). D=(2^(hr)−1)/(2^r−1)=∏_{e|hr,e∤r}Φ_e(2). Any proper divisor e of hr has e≤hr/2≤(h−1)r≤K−1; if e∤r then e≥2, Φ_e(2)>1 and every prime divisor has order≤e, contradiction. Thus every proper divisor of hr divides r. In particular hr/p|r for every prime p|hr ⇒ h|p ⇒ h prime and hr power of h, r=h^s. Then every q|D exact order hr (only divisor exceeding K). For odd h,r odd. K≥5 implies n divisible3 and5 by R2 P_K≥K+1 and order residues; D≡1 mod3 gives K odd; D≡1 mod5 if h≡1 mod4, else D≡2^r mod5 if h≡3 mod4 (2^r primitive mod5). Latter impossible K+1 even; h≡1 mod4,K≡3 mod4. If h≡5 mod8 and s even then r≡1 mod8; mod17 order8 D≡1+2+4+8+16=14=−3. K+1≡0 or4 mod8 means n≡4 or2, powers forbidden for K≥17 (all shifts>17). Thus h≡5 mod8 forces s odd there. h=2 already excluded R3 B57.7. Exact geometric missing-bit gap subclass, not all n.
+
+OPEN: General binary gaps or prime-power ladder surviving extra congruences.
+Next: Preindex future-gap cyclotomic factor exclusion.
+
+===========================================================================
+
+#58 — BalancedPrimes.balanced_primes
+Delta: Global density-zero bound; finite CPAP-k moment lower criterion
+Public root: https://lefttosolve.com/p/BalancedPrimes.balanced_primes
+
+Let B(X) count balanced consecutive triples with first p∈[X,2X]. For gap g≤H=log^(3/2)X, R4 uniform three-shift upper sieve gives ≪XH/log³X (average S_3 bounded). For g>H their first consecutive prime gaps are distinct disjoint intervals, total length≤4X by Bertrand, so O(X/H). Optimizing yields B(X)≪X/log^(3/2)X, dyadic sum same cumulative, relative density O(1/√log X) among primes. General consecutive k-term prime AP analog small count≪XH/log^kX, large≤X/H, choose H=log^(k/2)X to get O(X/log^(k/2)X). This does not decide infinitude.
+
+For k≥3 and H=λ log X, T_r counts p,p+g,…,p+(k−1)g all prime with r DISTINCT unordered extra interior prime offsets. R4 tail/divisor proof works (pair differences linear, O(H^r) preimages). Mean singular series S_k product over ℓ: local avg over g is (1/ℓ)(1−1/ℓ)^(1−k) if ℓ≤k, else (1−(k−1)/ℓ)/(1−1/ℓ)^(k−1). Extra offset averaging cancels r factors. Config count∼(k−1)^r H^(r+1)/((r+1)r!). Averaged HL up to R gives T_r/(X/log^(k−1)X)→S_k(k−1)^r λ^(r+1)/((r+1)r!). Odd R Bonferroni lower = S_k∫_0^λ Σ_{r=0}^R (−(k−1)t)^r/r! dt; Taylor error≤S_k λ[(k−1)λ]^(R+1)/(R+1)!. True integral S_k(1−e^(−(k−1)λ))/(k−1)>0; for any fixed λ choose finite R. R=1 enough λ<2/(k−1). For k3 λ=1, R=3 lower constant S_3/3=2C2/3 (six-point averaged correlations only). For sufficiently small fixed λ a single averaged k-point AP lower plus unconditional (k+1)-point upper bound O(XH²/log^(k+1)X) suffices. No short-AP lower known here.
+
+OPEN: Averaged logarithmic-window AP prime lower correlations.
+Next: Preindex gap budget, singular series product and finite Bonferroni.
+
+===========================================================================
+
+#59 — AndrewsCurtis.andrews_curtis_conjecture
+Delta: Trefoil quotient length≤10 and infinite alternating family
+Public root: https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture
+
+G=<x,y|x²=y³>, center z=x²=y³, weights x3,y2. A=xy^-1, B=xy^-2 weights +1,−1 form free basis (y=B^-1 A, x=A B^-1 A). C=B^-1; first relation becomes A C A C^-1 A^-1 C^-1 (braid). Any cyclic quotient image w in C2*C3 with odd m x-syllables and signs alternating except exactly one repetition (arbitrary m) has lift (AB)^k A or (AB)^k B up to cyclic rotation; primitive because AB,A and AB,B bases. Weight ±1 matches modulo6, so exact central lift equals normalized s; normal-closure transport gives AC closure.
+
+For m=5 (syllable length10), normal generation weight mod6 excludes sign split4+1 (sum0 mod3); all equal yields nontrivial quotient triangle (2,3,5) A5, explicit x permutation [1,0,3,2,4], y=[0,2,4,3,1] indexed0 has orders2,3,(xy)^5=1. Mixed split3+2 either alternating with one repeat, or contiguous blocks3+2. Contiguous lift A³B²=A³C^-2 or A²B³=A²C^-3 up to conjugacy, because weight ±1 matches. Correct s to it using conjugates r. Swap relators: s itself trefoil relation in basis (A,C), new x=C,y=A first or x=A,y=C second; old braid relator image has m=3 alternating free-product syllables (first y x y x y^-1 x, second x y x y^-1 x y^-1), so R4≤6 criterion closes. Thus every normally generating pair where one relator trefoil and other quotient length≤10 closes. Remaining first possible m≥7,length≥14. For contiguous sign blocks (k+1)+k lifts A^(k+1)C^-k, precisely Akbulut–Kirby family. Normally generates: braid makes A,C conjugate; A^(k+1)=C^k central, conjugate to C^(k+1), giving C=1 then A=1. k1,2 closed; k≥3 genuine hard residual. Silver–Whitten–Williams torus-knot killers https://arxiv.org/abs/0909.3275.
+
+OPEN: Length≥14 including Akbulut–Kirby k≥3.
+Next: Preindex free-basis changes, exact central lift and relator swap.
+
+===========================================================================
+
+#60 — wp-quantum-unique-ergodicity-conjecture
+Delta: Spatial Frostman and higher-codimension scar bounds
+Public root: https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture
+
+On compact M choose τ<inj(M). Any unit-speed geodesic segment of length τ minimizes between any pair of its times. Visits to closed ball B̄(z,r) at s,t imply |s−t|=dist(γ(s),γ(t))≤2r, so visit-time Lebesgue measure≤2r. Invariance/Fubini: for EVERY invariant probability μ, ν=π_*μ satisfies ν(B̄(z,r))≤2r/τ uniformly z,r, hence ν≪H^1 by ball covers. Semiclassical compactness/Portmanteau and compactness of centers gives limsup_{λ→∞}sup_{z,||u||=1,u∈Eλ}∫_{B̄(z,r)}|u|²≤2r/τ for fixed r (z_j→z enlarge by δ↓0); any r_j↓0 mass→0, no spectral rate. For finite union closed totally geodesic submanifolds N_i dimension≤k<d in constant curvature −1, geodesic intersects discretely unless confined, so ν(N)=μ(∪T¹N_i)=θ; confined invariant component entropy≤k−1 via topological entropy. Anantharaman–Nonnenmacher h≥(d−1)/2 ⇒ θ≤min(1,(d−1)/(2(d−k))). k=1 recovers half-scar bound. Literature https://numdam.org/articles/10.5802/aif.2340/ and https://sites.math.northwestern.edu/~zelditch/Preprints/QEM4.pdf.
+
+For compact smooth embedded N with II(v,v)≠0 every unit tangent v (e.g. closed nowhere-zero-geodesic-curvature curve, strictly convex hypersurface), any invariant μ satisfies ν(N_r)≤C√r. Compact unit vectors based on N covered by finite charts/local defining f: if nontangent |df(v)|>c, if tangent |Hess f(v,v)|>c. Uniform τ,c by compactness, any segment length≤τ meeting small tube lies in corresponding chart and first derivative or second derivative fixed sign and ≥c magnitude. Tube points |f|≤C0 r. First derivative monotonic dwell O(r), second derivative strict convexity at most two band intervals of length O(√r) (midpoint cL²/8≤2C0r). Invariant average yields bound; no mass on N, fixed tube limsup high eigenfunction mass≤C√r, shrinking tube vanishes. Does not distinguish volume from all other full-support Frostman measures.
+
+OPEN: Unicity of full-support nonatomic invariant spatial limits.
+Next: Preindex visit-time controls, entropy of confined components.
+
+===========================================================================
+
+#61 — randomstrasse28-degree-four-sos-paley-clique
+Delta: Full-coupled quartic PSD constraint and robust nonuniformity
+Public root: https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique
+
+Affine-square symmetrize y, t=E S=pu, S=Σx_i, m_j=E S^j, Q_j=Σ_{j-cliques K} y_K. Put F_z=Σ_{edges {a,b}}χ((a−z)(b−z))x_ax_b. Exact E[x_z F_z]=3Q3/p=(m3−3m2+2t)/(2p). Cauchy, average z. (1/p)Σ_z E[F_z²]=((p−2)/p)Q2−(12/p)Q3+(6/p)Σ_{K4} J_K y_K, J_K=Σ_z χ(∏_{a∈K}(a−z)): diagonal weight p−2; two overlapping clique edges sum over z −1−χ((b−a)(c−a))=−2 (six ordered pairs/triangle); disjoint six ordered pairs/K4. Consequently 6Σ J_K y_K≥(3Q3)^2/t−(p−2)Q2+12Q3. For t≥6, m2≥t²,m3≥m2²/t by Σ_i E[x_i(S−m2/t)^2]≥0, so 3Q3≥m3/4. Exact arbitrary moment PSD coupling extending KY FK test. Source https://arxiv.org/html/2211.02713#S5.
+
+Let n4=#K4≍p⁴ (KY Prop5.4), ybar4=Q4/n4 and Δ4=Σ|y_K−ybar4|. KY eq209,211 setting α4=1 in arithmetic sum gives Σ J_K=O(p⁴), independent of feasibility. Global quadratic identity modulo Boolean/nonedge S²+(p/a)||P_-x||²=√p S, a=(√p+1)/2. Multiply by S² then E gives m4≤√p m3; m4≥m3²/m2≥t m3 via Cauchy. t≥12 implies 0<Q4≤m4/24 (binomial expansion, m3≥t m2). For t≥C p^(1/3), previous quartic inequality forces Σ J_K y_K≥c m3²/t since (p−2)Q2≤p m2/2 and m3²/(t m2)≥t³. Constant part ybar4ΣJ_K=O(Q4)=O(√p m3)=o(m3²/t) (ratio≤√p/t²). Weil |J_K|≤3√p yields 3√p Δ4≥c m3²/t, hence Δ4/Q4≥c m3/(pt)≥c t²/p. Thus constant fourth clique moments imply t=O(p^(1/3)) even arbitrary triangle moments; relative ℓ1 deviation≤p^-δ uniformly would give t=O(p^(1/3)+p^((1−δ)/2)), hence power saving. Near-√p witness must have order-one relative nonuniformity.
+
+Exact Legendre reduction: ordered K4=(a,b,c,d), λ_b=(a−b)/(d−b), λ_c=(a−c)/(d−c), λ=λ_c/λ_b. Möbius t=(z−a)/(z−d) gives χ(∏(z−r))=χ(t(t−λ_b)(t−λ_c)), constant (d−a)²(d−b)(d−c) square, denominator (t−1)^4; omitted t=1 contributes +1, z=d contributes0. Scale by square λ_b: J_K=−1+Σ_sχ(s(s−1)(s−λ))=−1−a_p(E_λ) for Legendre elliptic E_λ. λ and 1−λ nonzero squares by clique cross-ratios, so |J_K+1|≤2√p Hasse; all root differences square (−1 square) yields rational E_λ[4], #E divisible16, J_K≡−p−2 mod16. Exact group Σ J_K y_K=−Σλ(1+a_p(E_λ))W_λ with Wλ sum weighted moments; still need control of weights, no unrestricted SOS power bound.
+
+OPEN: Bound signed cross-ratio weighted fourth moment fluctuations for arbitrary feasible degree-four solution.
+Next: Preindex Legendre trace classes, PSD polynomial identity and ℓ1 deviations.
+
+===========================================================================
+
+#62 — the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+Delta: Automorphism order restriction and fixed-point bounds for 40-vertex candidates
+Public root: https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+
+Any 40-vertex triangle-free α≤9 graph G connected: disconnected split α parts a+b≤9, max orders sum≤max_{a+b=9}(R(3,a+1)+R(3,b+1)−2)=37 (known R3,2..9=3,6,9,14,18,23,28,36). Let automorphism prime order p have nonempty fixed set F. Connectivity implies some moved p-orbit O adjacent a fixed vertex; invariance forces all vertices of O adjacent to fixed vertex, so O independent and p≤9. Thus primes >9 cannot divide Aut(G) by Cauchy and p>9 doesn't divide40 ⇒ fixed point. More generally let B⊂F all fixed neighbors of O; |B|≤9 since each orbit vertex degree≤9. F\B no adjacency to O, α(F\B)≤9−p, |F\B|≤R(3,10−p)−1. Therefore |F|≤9+R(3,10−p)−1; orbit congruence yields order7 fixes≤12 (moves≥28), order5 fixes≤20 (moves≥20), order3 fixes≤31 (moves≥9), order2 fixes≤36 (moves≥4). No single prime-cycle automorphism. Aut order 2,3,5,7-smooth; not all non-Cayley excluded. Complete vertex-transitive census Holt–Royle https://zenodo.org/records/4010122 (alltrans40.tar 1.2GB) and primary https://arxiv.org/abs/1811.09015, degree≤9 candidate data for future finite verification; NOT replayed. R4 all Cayley exclusions remain.
+
+OPEN: Arbitrary non-Cayley 40-vertex triangle-free α≤9 graphs.
+Next: Preindex prime-order orbit sieve and vertex-transitive census.
+
+===========================================================================
+
+#65 — Erdos203.erdos_203
+Delta: Pair-overlap correction excludes four enlarged period pools relative to finite prime cutoff
+Public root: https://lefttosolve.com/p/Erdos203.erdos_203
+
+R4 period N=4324320 old152-prime pool. New exact finite computation independently replayed by parent in 12.194s: sieve p≤10^7; g=gcd(p−1,N); confirms 152 old primes exactly listed. For q∈{17,19,23,29,31,37,41,43,47}, p with q|p−1 new iff both 2^(gq),3^(gq)≡1 and not both at g. Reduce order e=gq by prime divisors; compute projected logs a,b mod gcd(e,12) via generator of group generated by 2^(e/g0),3^(e/g0). Keep E=1 (or arbitrary m pure cover, no algebraic free cells). Normalize c5=c7=0 as R4, test each c13. On residual U0 mod12, coset i with gi=gcd(ei,12), projection j has coverage fi Ci(j) with fi=gi/ei, Ci matching cells. For pair i,j with gcd(ei/gi,ej/gj)=1, residual fiber congruences independent by CRT, union mass fi Ci+fj Cj−fi fj Cij; maximize over projections for exact upper. Improvement=sum separate maxima−max pair union≥0. Greedily choose disjoint positive-improvement pairs, subtract their exact corrections from sum (greedy only selects; arithmetic exact). Verified maximum over all c13 exact fractions: old 1498679201859840/1552078707379200; q31 (113 new) 1478793381607301760/1491547637791411200; q37 (105 new) 2112108779409108480/2124795750402124800; q41 (102 new) 2587509504596016000/2609044307104435200; q47 (110 new) 3404270540928216960/3428541864600652800; maxima c13=11, <1. q17,19,23,29,43 inconclusive (max 1.05276,1.01211,1.05300,1.01253,1.01043). p²<10^14<2^53 for exact modular arithmetic, BigInt final. No claim for primes>10^7, other periods or perfect-power free-cell extensions. R4 pinned old pool https://github.com/veljjanoski/erdos203/blob/master/primes_full_N4324320.json blob fc6c51a9191f62de2e7197e7b03f7b13f18cdbd0. Standalone replay source R05-65-expanded-pool-replay.js, commit 83f5f02168c59064e1a69ab9b8c4dbdf1529430e, exact readback. Parent reproduced all ten maxima and every exclusion with pinned input. For failed q17,19,23,29,43 respective maxima exact 472216293015667200/448550746432588800, 567087469167098880/560300413363891200, 864565735113400320/821049636203596800, 1321658633955179520/1305298192905907200, 2899735521814010880/2869793529944140800. Inconclusive is not a cover.
+
+OPEN: Other periods and arbitrary exponent free-cell extensions; global non-cover construction.
+Next: Replay larger prime cutoffs and other periods; include free cells without invalid independence.
+
+===========================================================================
+
+#66 — RationalDistanceProblem.rational_distance_problem
+Delta: Faltings finiteness on every rational polynomial graph of degree ≥5, and general line-fiber classification
+Public root: https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem
+
+New global algebraic receiver (not more finite denominator search). Fix f∈Q[t] of degree d≥2. Set z(t)=t+i f(t), w(t)=t−i f(t), C={0,1,i,1+i}. All four rational distances for point (t,f(t)) imply product polynomial
+ D(t)=∏_{c∈C}(z(t)−c)(w(t)−bar c)
+is rational square at rational t. Analyze branch points over C. For either z or w, degree d and total finite ramification d−1 (derivative). For each of four distinct corner values, sum multiplicities d; number odd-multiplicity preimages is d−2Σ floor(m/2), and floor(m/2)≤m−1 for every positive m. Summing distinct fibers gives at least 4d−2(d−1)=2d+2 distinct odd zeros for each product. A common zero of z-factor and w-factor has t=(c+bar c')/2, so t is among nine Cartesian half-grid points {0,1/2,1}+i{-1/2,0,1/2}. Real t=1/2 cannot occur: then real part a+a'=1 with a≠a', and f(t)=(c−bar c')/(2i) would have nonzero imaginary part. Thus at most eight common zeros, irrespective of coefficients or d. Symmetric difference of odd zero sets is odd zero set of D; number B≥4d+4−16=4d−12. D degree 8d even, no ramification at infinity. For d≥5, B≥8 and squarefree-part hyperelliptic model has genus (B−2)/2≥2d−7≥3, geometrically connected. Faltings ⇒ finitely many rational (t,y) on that smooth projective curve, hence finitely many all-four-distance points on EACH fixed polynomial graph f. Multiple-root exceptional t are finite anyway. More generally any d≥2 with common odd-zero count ≤2d−1 gives B≥6, hence genus≥2; generic no collisions gives B≥4d+4. Completely explicit finite resultant/discriminant tests for this condition using the four z and w fibers. Finiteness is ineffective and not uniform over f; any point lies on many varying polynomial graphs, so no whole-plane contradiction.
+
+Line-fiber extension of R3 vertical genus17: rational affine line param P=P0+t v with v≠0. Squared corner distance equals ||v||²[(t−a_c)²+b_c²] where a_c is orthogonal projection parameter and b_c signed perpendicular coordinate divided by ||v||. For off-line corners the quadratic has distinct conjugate complex roots; two such monic quadratics coincide iff the two corners are reflected in the line (equal projection and opposite signed distances). On-line distances are square-polynomials up to ||v||²; if ||v|| is irrational no rational noncorner point can have rational distance to an on-line corner. For nonspecial line avoiding all corners and not a perpendicular bisector of any corner pair, four disjoint quadratics yield connected degree16 multiquadratic cover, B=8 branch values of inertia2, genus17 as R3. Through exactly one corner and no bisector collision, three quadratic classes give degree8, B=6, genus5. The square's pair bisectors are its four symmetry axes (two through opposite corners, two midlines); side-lines pass two corners, remaining degree4 cover genus1. Diagonal directly impossible by irrational √2 separation. Side/midline nonexistence has been treated in Yang Ji https://arxiv.org/abs/2105.05250 (preprint; proof not independently replayed here); genus1 cases not closed by Faltings. This extends finite fibers to generic rational affine lines, not uniform counting or whole-plane resolution.
+
+OPEN: Uniform global rational-point obstruction or actual witness; fixed high-degree graphs can have finitely many but nonzero points.
+Next: Preindex explicit odd-root multiplicity count, hyperelliptic genus and resultant for d=2…4; inspect families of curves on distance surface.
+===========================================================================
+
+#67 — SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton
+Delta: Every spider, arbitrary number and lengths of arms, admits one near-regular TAS orientation
+Public root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton
+
+Use R3 gauge path polynomial p_D(z)=Σ_{unordered same-parity distinct u,v} ε_u ε_v z^(dist(u,v)/2−1), actual z∈[0,ρ], ρ=4/π². Let T be arbitrary spider with central root and q arms positive lengths L_i. For each arm, on each parity independently alternate gauge signs along the chain of that parity. Even nonroot arm has a_i=floor(L_i/2) vertices, odd arm b_i=ceil(L_i/2). Define A_j(z)=Σ_{h=0}^{j−1}(−z)^h=(1−(−z)^j)/(1+z), A_0=0. For j≥1 and z∈[0,ρ], 1−ρ≤A_j≤1. For every z∈[0,ρ], the ordering A_j is COMMON: j even ascending (including 0), followed by j odd descending. This follows directly by formula: even j are below 1/(1+z) increasing toward it, odd above decreasing toward it. Thus fix ordering of arm messages in each parity without knowing z. Choose alternating starting signs down descending message order. Sum S=Σσ_i A_j satisfies |S|≤max A_j, and can arrange uniformly S≤0 by starting with minus at largest message. No z-dependent orientation.
+
+Within each parity chain length j, internal contribution Σ_{h=1}^{j−1}(j−h)(−1)^h z^(h−1)≤0, indeed ≤−(1−ρ)(j−1) for j≥2 by alternating decreasing terms. Odd-parity cross-arm contribution exactly (S_odd²−Σ A_bi²)/2≤−(q−1)(1−ρ)²/2, using all b_i≥1 and |S_odd|≤max A_bi. For even parity set root sign +1, choose even starting signs giving S_even≤0; root to arm contribution S_even, cross-arm contribution z(S_even²−Σ A_ai²)/2≤0. Hence for q≥2, p_D(z)≤−(q−1)(1−ρ)²/2 uniformly. For one arm n≥3 (path), if L=2 root contribution −1 and if L≥3 odd chain internal ≤−(1−ρ), while even and root/cross nonpositive. Single-edge case exact benchmark. In particular every spider on n≥3 has a fixed orientation with uniform negative margin c≥(1−ρ)²/2, without any width/degree/leaf condition. Strengthen c by summing internal-chain deficits. By R3 exact path expansion and remainder, for m=n−1, ||K1||∞≤c/(2Σ_{j≥3}binom(m,j)) suffices (if sum=0 no remainder, all W). This is near-regular for all spider shapes incl arbitrary uneven arm lengths and high-degree center; does not yet prove all-W TAS for these shapes. Full-W literature subsets #43 remain separately valid. Compare R4 near-regular width bound, which could fail dramatically on wide spiders.
+
+OPEN: General multi-center trees or strongly irregular tournamentons; all-W TAS not implied by uniform quadratic margin.
+Next: Preindex common ordering of alternating arm messages, exact signed Gram across arms, try extend when multiple branching centers connected by paths.
