@@ -145,11 +145,12 @@ theorem prime_UV {j X m : ℕ} (hj : 1 ≤ j) (hX : 4 ≤ X) (hm : X < m)
       (Nat.mul_le_mul_right m (by omega))
   have hq : X < m^4 := by
     have h : m ^ 1 ≤ m ^ 4 := Nat.pow_le_pow_right hp.pos (by decide)
-    simpa using lt_of_lt_of_le hm h
+    rw [pow_one] at h
+    exact lt_of_lt_of_le hm h
   have hy : belowQuarter X m.primeFactors = ∅ := by
-    simp [belowQuarter, hp.primeFactors, not_le.mpr hq]
+    simpa [belowQuarter, hp.primeFactors] using hq
   have hroot : belowRoot X m.primeFactors = ∅ := by
-    simp [belowRoot, hp.primeFactors, not_le.mpr hs]
+    simpa [belowRoot, hp.primeFactors] using hs
   simp only [RU, RV, if_pos hr, U, V, hy, hroot, upperOn_empty, lowerOn_empty] <;> simp
 
 theorem composite_root_mark {X m : ℕ} (hm : 1 < m) (hmX : m ≤ 3*X)
