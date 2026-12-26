@@ -1,0 +1,85 @@
+Hitman #23 | Brenti log-concavity | arbitrary size, Eulerian degree ≤4
+26 December 2026, 14:15 CET rotation
+Background exact computation and independent root V8 replay completed
+at 12:30 CET (235.658s). No Lean compilation or submission.
+
+THEOREM (paper/exact symbolic finite calculation):
+For every finite naturally labeled poset having a chain leaving at most
+four elements outside it, its Eulerian descent coefficient sequence is
+log-concave. Equivalently all Eulerian degree ≤4, including ungraded
+posets of arbitrary size. General Brenti conjecture remains open.
+Root https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity
+Known width-two literature https://arxiv.org/abs/2410.00127.
+R04 three-outsider and R03 graded excess≤7 retained.
+
+PROOF OF FINITE REDUCTION
+For chain H vertices and exactly four outsiders, each outsider i has
+allowed gap interval [l_i,u_i] between chain vertices (number preceding
+chain vertices). Mark gaps 0,H and each endpoint, compress to 0,...,h,
+1≤h≤9, retaining arbitrary counts g_j of unmarked gaps in intervening
+families. Label naturally by inserting outsider i immediately after
+first l_i chain vertices, with ties in any linear extension order.
+Then l nondecreasing. All actual combinatorial templates among
+compressed l_i≤u_i and the six possible forward outsider
+comparabilities. Filter transitivity, u_i≤u_j if i<j in poset,
+required relation if u_i<l_j; monotonicity of l_i already imposed.
+These necessary filters allow every actual template (possibly
+additional templates, checked as well). Natural relabeling preserves W
+by triangular order-polynomial recovery from weak map counts.
+
+A linear extension is a legal outsider permutation split into maximal
+consecutive runs occupying the same gap. Run categories are marked
+gaps and intervening gap families in alternating order; assignment
+nondecreasing, marked gap cannot repeat across distinct runs. Run
+must fit common feasible gap interval. Internal descents determined
+by labels; one incoming descent exactly if gap exceeds l of the first
+outsider (preceding chain vertex larger label), none outgoing.
+At most four descents. If r_j runs in one unmarked family, choose
+r_j distinct increasing gaps, binom(g_j,r_j) assignments. Therefore
+a_k(g) is exact finite sum of products ∏ binom(g_j,r_j), coefficients
+obtained by this enumeration. A[0] exactly1 (natural labeling).
+
+For each k=1,2,3 multiply in this basis using
+ binom(x,a)binom(x,b)=sum_c binom(c,a)binom(a,a+b−c)binom(x,c),
+by union cardinality of two chosen subsets. Verify each coefficient
+of a_k²−a_(k−1)a_(k+1) nonnegative. Nonnegative binomial basis on
+all nonnegative integers g_j yields all arbitrary inflations,
+not bounded n; for k≥4 later terms zero. No numerical approximations.
+At most 24·Σ_(r=1..4) binom(3,r−1)binom(18+r,r)=285456 placement
+summands per template (≤19 categories). Product multiplier ≤4096:
+total union cardinality≤8 and total first subset cardinality≤4.
+Every signed coefficient/intermediate bounded by
+ 2·285456²·4096 < 2^53.
+Base9 exponent packing exact; exponent sums≤8. Spot checks via
+independent topological-order enumeration on alternating short
+inflations validate counting, not a substitute for exhaustive
+symbolic check.
+
+Why degree condition equivalent: order-polynomial reciprocity
+gives strict maps to [m] count Σ_k a_k binom(m+k,n). First positive
+m=n-deg W since coefficients nonnegative. Strict maps exist iff
+m≥H, maximum chain size, by longest-chain rank of elements.
+Thus deg W=n−H. If n≥5 shorten chain to leave exactly four
+outsiders; if n<5 append ordinal chain until n=5 without altering
+W. Hence all smaller degree cases follow too.
+
+STANDALONE exact checker:
+https://github.com/randogelist/attack-on-stokes/blob/45cd634b821af58a445141cd975ede4db03038ed/Hitman-list/B-Tier/R05-23-excess4-replay.js
+Run node on that JS. Expected root independently verified totals:
+{"h":1,"tested":628,"negative":[0,0,0],"entries":[1683,2248,1592],"sampleChecked":7}
+{"h":2,"tested":3854,"negative":[0,0,0],"entries":[19080,37927,45839],"sampleChecked":40}
+{"h":3,"tested":12794,"negative":[0,0,0],"entries":[99210,268201,438287],"sampleChecked":132}
+{"h":4,"tested":25958,"negative":[0,0,0],"entries":[287341,1002718,2043777],"sampleChecked":268}
+{"h":5,"tested":33850,"negative":[0,0,0],"entries":[503699,2187658,5347572],"sampleChecked":349}
+{"h":6,"tested":28618,"negative":[0,0,0],"entries":[548758,2886146,8255439],"sampleChecked":296}
+{"h":7,"tested":15214,"negative":[0,0,0],"entries":[364300,2271152,7466076],"sampleChecked":157}
+{"h":8,"tested":4634,"negative":[0,0,0],"entries":[135230,982375,3658814],"sampleChecked":48}
+{"h":9,"tested":618,"negative":[0,0,0],"entries":[21556,179933,750343],"sampleChecked":7}
+totals [126168,1304,1980857,9818358,28007739]
+
+No negative among 39,806,954 visited defect coefficient entries.
+126,168 templates; independent spot-check 1,304. This is paper
++ exact replay evidence, not a native Lean theorem; general
+ungraded degree≥5 remains outside this result. Next: longest-chain
+constraint removes l_i=u_i templates, and split at a comparable
+chain vertex separating outsider groups via ordinal sum convolution.
