@@ -1,0 +1,144 @@
+HITMAN-LIST | B-TIER | ROUND 2 BATCH 5: #43–54
+26 December 2026, 07:30 CET cycle | 10 active targets developed; two additional roots archived
+All twelve screened root pages show no verified solution; exact-ID all-state GitHub PR title searches empty; exact proof/disproof root files on main absent; no active agents listed on root pages. #47 has a live descendant H2, not a full root proposal. Literature search identified full external claims for #51 (Harborth) and #53 (1/3–2/3); both removed from active register, not independently verified. Prior preindex preserved. Paper-level only; no native compilation, Lean certification, public submission, or project goal change.
+
+ARCHIVED #51: https://hexagonmath.org/2612.03660v1 (claimed full Harborth and stronger Kleber).
+ARCHIVED #53: https://hexagonmath.org/2612.02085v2 and https://hexagonmath.org/2612.03278v1 (full proof claim and reported Lean verification with Kahn–Saks input and native_decide, not replayed).
+
+===============================================================================
+#43 SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+Root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+B43.1 Weighted loop-filled kernel U(x,y)+U(y,x)=1, diagonal 1/2, gives an equivalent universal TAS test for a fixed oriented tree D. Finite tournament arc indicators are dominated by their loop-filled kernel. Conversely approximate arbitrary finite type weights by rational weights, blow up types to proportional equal clones, and independently orient each distinct clone pair with probability U(type i,type j). On injective assignments of tree vertices the expected hom-product is exactly the product of U; repeated assignments have O(|V(D)|²/N) fraction as total clone count N→infinity. Thus any uniform finite tournament bound passes to the weighted kernel model.
+
+B43.2 Duplicate rooted branch gluing: assume a TAS oriented core D and TAS oriented rooted tree H with e edges, rooted profile h(y)>=0, integral h<=2^(-e). Attach two copies of H at a common core vertex x, one connecting arc outward and the other inward. Keeping internal orientations identical, multiplier is A(x)B(x), A=integral U(x,y)h(y), B=integral U(y,x)h(y); A+B=integral h. AM-GM gives AB<=2^(-2(e+1)) pointwise. Integrate with nonnegative core profile to close TAS of enlarged tree. Therefore a smallest non-TAS tree has no two isomorphic rooted branches at any vertex (remove duplicate pair and use smaller TAS trees). In particular no vertex has two leaf neighbors. Repeated equal-length spider legs peel in pairs; at most three unpaired legs close via paths or known three-legged spiders, Chen–Clemen–Noel Theorem 1.7 https://arxiv.org/html/2605.14138v2. This is a compositional receiver, not novelty claim or full tree orientations.
+
+B43.3 Necessary second variation: U=1/2+epsilon K with bounded antisymmetric K and r(x)=integral K(x,y). Disjoint edge pairs vanish by zero total K; pairs sharing v contribute ±integral r² according to equal or opposite orientations. The epsilon² coefficient is
+  2^(-(m-2)) * (1/2) * sum_v [(outdeg(v)-indeg(v))²-deg(v)] * integral r².
+A positive coefficient with nonzero r violates TAS for small epsilon. Balanced orientations (imbalance <=1 at each vertex by Euler augmentation) satisfy this second-order test; higher terms still matter.
+
+RESULT: Exact duplicate-rooted-branch gluing, minimal counterexample has no repeated branch type; second-order imbalance test.
+OPEN: Construct uniform TAS orientation for residual heterogeneous unpaired branches; higher signed moments uncontrolled.
+NEXT: Analyze branch profile products and higher moments, starting with asymmetric spiders.
+
+===============================================================================
+#44 GracefulLabeling.graceful_tree_conjecture
+Root: https://lefttosolve.com/p/GracefulLabeling.graceful_tree_conjecture
+B44.1 Given graceful f:T→[0,m], insert missing label L in [0,m+1] by f'(v)=f(v)+1_{f(v)>=L}. Each original edge of length d increases by one iff it crosses the label cut. Distinct transformed lengths occur exactly if crossing lengths form an upper interval {t,...,m} for 1<=t<=m+1 (empty for t=m+1): otherwise a crossing length d followed by a noncrossing d+1 collides; if upper interval, transformed lengths are 1,...,t-1,t+1,...,m+1. Therefore attachment at prescribed vertex u is graceful iff cut condition and |L-f'(u)|=t. For alpha-labeling (lower block 0,...,a-1, upper a,...,m), cut L=a crosses all edges, so t=1. Root at boundary a-1 or a extends by this rule repeatedly, preserving alpha-labeling.
+
+B44.2 Alpha-grafting: take alpha-labeled T_i with edge count m_i and low-block size a_i. Keep T1 low labels, shift T1 high by m2+1; shift all T2 labels by a1. Low blocks consecutive T1,T2; high blocks T2,T1. Internal edge lengths T2=1,...,m2 and T1=m2+2,...,m1+m2+1. Bridge length m2+1 obtained by joining T1 low root f1=a1-1 to T2 high root f2=m2, or T1 high root f1=a1 to T2 low root f2=0. Thus exact graceful concatenation, still alpha, in these boundary cases.
+
+B44.3 Limitation: star K1,3 with center 0, leaves 1,2,3, root old leaf 2. At L=0 or4 missing t=4 but new edge length 3 or2; at L=1,2,3 missing t=L but root gap 2,1,1 respectively. No order-preserving insertion extends this fixed labeling, even though enlarged tree is graceful. Need reordering/relabeling or different construction; alpha-labeling restriction not universal.
+
+RESULT: Exact leaf-label insertion criterion plus alpha-label grafting; fixed-label extension false.
+OPEN: Relabel arbitrary trees to achieve prescribed-root extension, or another universal graceful construction.
+NEXT: Index feasible insertion cuts over all label orders; investigate root boundary flexibility.
+
+===============================================================================
+#45 BalancedPrimes.balanced_primes_order
+Root: https://lefttosolve.com/p/BalancedPrimes.balanced_primes_order
+B45.1 For k>=1, use H_k={0} union {±15j(j+1):1<=j<=k}. Span 30k(k+1), symmetric hence exact zero centered sum. Unlike primorial-step AP, admissibility holds with quadratic span. For ell=2,3,5 offsets all 0. For odd prime ell>=7, let chi be Legendre character. Number of a with chi(1+4a)=chi(1-4a)=-1 equals (ell-chi(-1)-2+2chi(2))/4, positive since >=(ell-5)/4. Indeed expand (1-chi(1+x))(1-chi(1-x)) and subtract x=±1 contributions; sum chi(1-x²)=-chi(-1) by counting the factored hyperbola y²=x²-1. Thus neither a nor -a lies in the j(j+1) image (discriminant criterion), so 15a is missing from H_k mod ell.
+
+B45.2 D=15k(k+1). For each undesired h in [-D,D]\H_k, choose distinct primes r_h>2D+1, let Q=product r_h and use CRT a0≡-h mod r_h. Every a0+u for u in H_k is coprime to Q because nonzero difference <=2D. Forms L_u(t)=Qt+a0+u jointly admissible: local forbidden root count 0 at primes dividing Q; at others exactly the number of residues occupied by H_k. For sufficiently large t, simultaneous prime values force every intermediate non-H_k integer to be composite (divisible by r_h and exceeds r_h), so the 2k+1 primes are consecutive, symmetric about central prime, exact balanced order k. WX45-compressed: cofinal t with all L_u prime for every k. Conditional Hardy–Littlewood predicts positive main term since finite primes unobstructed and remaining Euler factors 1+O_k(ell^-2). No cofinal arithmetic proven.
+
+RESULT: Admissible quadratic symmetric prime tuple of span 30k(k+1), plus CRT consecutive-window forcing.
+OPEN: Cofinal simultaneous prime values of explicit 2k+1 linear forms.
+NEXT: Attach true Hardy–Littlewood/Dickson arithmetic to compact quadratic tuple; no generic prime theorem transfer.
+
+===============================================================================
+#46 Andrica.andrica_conjecture
+Root: https://lefttosolve.com/p/Andrica.andrica_conjecture
+B46.1 Consecutive primes p<q in one open square cell (m²,(m+1)²) automatically satisfy sqrt(q)-sqrt(p)<1. Thus only square bridges matter. Define P_m=max prime<m², Q_m=min prime>m² for m>=2; m² composite. Every failing pair crosses a square and equals that bridge; duplicates harmless. If each (m²-m,m²) and (m²,m²+m) contains a prime (Oppermann), then P_m>=m²-m+1,Q_m<=m²+m-1, gap g<=2m-2. Consequently (g-1)² <= (2m-3)² <4(m²-m)<4P_m, exactly Andrica after squaring positive sides. Sorenson–Webster's published computation https://doi.org/10.1007/s40993-024-00589-4 and full paper https://antsmath.org/ANTSXVI/papers/SorensonWebster.pdf verifies both half-interval prime witnesses for n<=N=7.05*10^13 (right for n=m and left for n=m-1; m=2 left by 3). Every pair with p<N² has either no square between, or first crossing m<=N. Thus Andrica follows for all lower primes p<4.97025*10^27, relying on the published finite computation, not replayed or Lean audited here. Cramer's hypothesis in the paper is a heuristic runtime analysis, not a prime-witness correctness hypothesis.
+
+B46.2 For odd primes p,q and h=(q-p)/2, exact integer criterion h(h-1)<p. With m=floor sqrt(p), allowable h<=m when p<m(m+1), h<=m+1 when p>m(m+1) (boundary composite for m>=2). The root is equivalent to the bridge inequalities (Q_m-P_m-1)²<4P_m; global Oppermann is sufficient but stronger. Finite range does not close the universal theorem.
+
+RESULT: Exact square-bridge reduction; literature finite witness implies Andrica below 4.97025e27.
+OPEN: All square bridges beyond verified range; no global prime-gap proof.
+NEXT: Use bridge-specific arithmetic h(h−1)<p and compare known unconditional interval bounds.
+
+===============================================================================
+#47 WallSunSun.infinite_isWallSunSunPrime_of_disc_eq
+Root: https://lefttosolve.com/p/WallSunSun.infinite_isWallSunSunPrime_of_disc_eq
+B47.1 For totally real quadratic K choose fundamental unit u by Dirichlet unit theorem, u'=conjugate, a=Tr(u) integer,b=N(u)=±1, Delta=a²-4b=(u-u')² nonzero. All units ±u^j. Exclude finite primes dividing 2D Delta. Put chi=(D/p), m=p-chi even, and Lucas sequence U_0=0,U_1=1,U_(n+2)=a U_(n+1)-b U_n. Then U_m=(u^m-u'^m)/(u-u'), with u'^m=u^(-m). Since Delta invertible mod p², u-u' is a unit there. Thus p² divides U_m iff u^(2m)=1 mod p²; integer divisibility agrees with O_K divisibility (p² O_K intersect Z=p² Z). In inert case exponent e=2m is exactly root's exponent; u^(p+1)=b mod p by Frobenius, so reduction exponent is valid. In split case e=m, u^m=1 mod p (both components), and u^(2m)-1=(u^m-1)(u^m+1), the latter factor a unit mod p² because p odd. Hence equivalence to root's all-unit test. Infinite set unchanged by removing the finitely many primes.
+
+B47.2 Let Q=(u^e-1)/p mod p. Since Norm(u^e)=1, its conjugate is -Q mod p, so it lies in the one-dimensional trace-zero F_p slot (also in split product). Reduction kernel on units mod p² is additive via 1+pv, exponent p. Thus order mod p² is ord_p(u) or p*ord_p(u); since e is p-coprime and multiple of ord_p, condition iff no order growth. Remaining genuine arithmetic is cofinal p²|U_(p-chi), not proved by the finite-field representation or unit theorem.
+
+RESULT: Exact scalar Lucas recurrence p² divisibility and one-dimensional anti-invariant lift residue.
+OPEN: Infinitely many primes with zero Lucas quotient/no order growth.
+NEXT: Develop scalar arithmetic production, not just finite-field unit orders.
+
+===============================================================================
+#48 MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture
+Root: https://lefttosolve.com/p/MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture
+B48.1 Root explicitly assumes RH and counts ordered zero pairs with multiplicities. Source https://github.com/google-deepmind/formal-conjectures/blob/9097e2f/FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean . Let L=T log T/(2 pi), u=(gamma-gamma')logT/(2 pi), w(v)=4/(4+v²), nu_T=L^-1 sum w(gamma-gamma') delta_u, over 0<gamma,gamma'<=T. Fourier transform convention exp(-2 pi i xi u), F_T real even nonnegative by w(v)=integral exp(-2|s|)exp(i v s) ds and Gram square. Literature low band Baluyot–Goldston–Suriajaya–Turnage-Butterbaugh Theorem 1 https://arxiv.org/html/2306.04799v1 specializes under RH to
+  F_T(xi)=T^(-2xi)(log T+O(1))+xi+O(1/sqrt(log T)), 0<=xi<=1 uniformly.
+Therefore F_T(xi) dxi tends weakly on [-1,1] to delta_0+|xi| dxi.
+
+B48.2 It suffices to prove a single high-frequency averaged family (not pointwise convergence):
+  for every rational A>1, integral_1^A F_T(xi) dxi → A-1.
+Positivity and monotone cumulative bounds squeeze all real interval endpoints, giving local weak convergence on high bands without atom at 1. Evenness gives negative side. To pass to physical windows, choose nonnegative Schwartz K=|g|² with compact Fourier support [-1/2,1/2] and K>=c>0 near 0. For every x, integral K(u-x) dnu_T bounded by ||hat K||_infty integral_{-1/2}^{1/2}F_T=O(1), so nu_T([j,j+1]) uniformly bounded. For compact smooth f, smooth Fourier cutoff tends to f in Schwartz norms; the sum over unit intervals of test sup-errors tends to zero uniformly in T. Thus vague convergence to delta_0+(1-sinc(pi u)^2)du by inverse Fourier transform of delta_0+min(|xi|,1)dxi. Positive interval endpoints alpha,beta are nonatoms; remove w with relative error O(beta²/log²T) from w^-1-1 and local mass bound. Gives the exact root limit under RH plus the high-band family.
+
+B48.3 Arithmetic explicit formula, source above Eq 2.3. Let x=T^xi, s_+=3/2+it,s_-=-1/2+it. Define
+ R(s,x)=sum_{n<=x} Lambda(n)n^-s + zeta'/zeta(s) - x^(1-s)/(1-s) - sum_{n>=1} x^(-2n-s)/(2n+s).
+For x>1 away from prime-power endpoints, RH yields S_x(t)=sum_gamma 2 x^(i gamma)/(1+(t-gamma)^2)=x^(s_+-1/2)R(s_+,x)-x^(s_--1/2)R(s_-,x). The missing endpoint half-weights cancel in the difference (also measure-zero for integration). Replace zeta'/zeta(s_+) by -sum Lambda(n)n^-s_+, and zeta'/zeta(s_-) by chi'/chi(s_-)+sum Lambda(n)n^(-3/2+it) using functional equation. Thus RHS explicitly prime series plus gamma/pole/trivial-zero corrections.
+
+With S_(x,T) over 0<gamma<=T, convolution of two Cauchy kernels gives integral_R |S_(x,T)|² dt=2pi sum_pairs w(gamma-gamma')x^(i(gamma-gamma')). Local zero count O(log(|t|+2)) implies |S_x|+|S_(x,T)|=O(log T) for t in [0,T], tails difference bounded by O(log T [(1+t)^-1+(1+T-t)^-1]) by unit-bin summation; outside interval, |S_(x,T)|=O(log T/(1+dist(t,[0,T]))). Squared-integral replacement error O(log³ T), uniform in x (phases unit). Hence F_T(xi)=1/(T log T) integral_0^T |RHS(T^xi,t)|² dt + O(log²T/T). Exact sufficient arithmetic provider WX48:
+  for every rational A>1, (T log T)^-1 integral_1^A integral_0^T |RHS(T^xi,t)|² dt dxi → A-1.
+Pole and trivial terms retained rather than dropped for long x. This is a paper-level analytical receiver with one arithmetic family; not a proof of high-band estimate, no literature-only or native unconditional closure.
+
+RESULT: Low-band literature plus exact analytic Gram/translation-bound receiver reduces root to averaged high-band prime mean square.
+OPEN: For every rational A>1, corrected prime-series mean square integral tends to A−1; no high-band asymptotic.
+NEXT: Target long-prime corrected mixed correlations with exact pole/trivial-zero contributions; audit native GP donor scope.
+
+===============================================================================
+#49 AlgebraicNormality.irrational_algebraic_normal_in_some_base
+Root: https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base
+B49.1 New base-variable theorem, all irrational x. For fixed N, vector ({bx},{b²x},...,{b^N x}) as integer b>=2 varies is equidistributed on T^N. Multivariate Weyl: for any nonzero m in Z^N, polynomial x sum_j m_j b^j has irrational leading nonzero coefficient, apply Weyl polynomial theorem (https://doi.org/10.1007/BF01475864). Thus for A_h(b,N)=N^-1 sum_{n=1}^N e(h b^n x), h nonzero, exact base-averaged mean square is 1/N: off-diagonal terms vanish, diagonals 1. For fixed H and epsilon>0, liminf_{B→infinity} fraction of 2<=b<=B with max_{1<=h<=H}|A_h(b,N)|<=epsilon is >=1-H/(N epsilon²). This proves abundance for individual finite prefixes, not a single base valid for all tails.
+
+B49.2 Exact compactness receiver: suffice finite B0 such that for every arbitrarily large j some b_j in [2,B0] has limsup_N max_{1<=h<=j}|A_h(b_j,N)|<=1/j. Pigeonhole recurrent b proves all Weyl limits. Alternatively a fixed probability law mu on integer bases and failure sets E_j={b: exists N>=M_j, max_{h<=j}|A_h(b,N)|>1/j} with sum_j mu(E_j)<1 gives a base outside union. The Cesaro law on growing base range escapes every finite set, no such tight estimate. Merely positive individual tail densities insufficient.
+
+B49.3 Normal in integer base b iff normal in b^k: if empirical orbit for multiplication T_b is Haar, any limit of residue-class subsequence measures is T_b^k invariant. Their average Haar is an extreme invariant probability because Haar ergodic for T_b^k, so each limit is Haar. Reverse by interleaving pushforwards under T_b^r. Thus reduce search to non-perfect-power bases. Project A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md is candidate Fourier Gram architecture, not proof of fixed-base tail. No exchange of base and orbit-length limits justified.
+
+RESULT: Base-varying finite-prefix joint Haar distribution and exact average mean square 1/N.
+OPEN: One fixed base with all Weyl amplitudes vanishing across tails; noncompact base averages do not choose it.
+NEXT: Seek tight finite-base/fixed-law uniform tail control; index true Fourier donors.
+
+===============================================================================
+#50 Bloch.landauConstant_exact_value
+Root: https://lefttosolve.com/p/Bloch.landauConstant_exact_value
+B50.1 Public R2 source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Bloch.landauConstant_exact_value.R2.lean verifies transport from Gaussian-rational polynomials (scaled_polynomial_image, covers_below_polyGood) using compact smaller image inside original open image. Lower comparison suffices for normalized polynomials, with Rademacher upper constant C=Gamma(1/3)Gamma(5/6)/Gamma(1/6) separate.
+
+B50.2 For p(z)=a0+z+a2 z²+sum_{j>=3} a_j z^j choose c=a0+conj(a2), q(z)=a0+z+a2 z². On |z|=1, q(z)-c=z[1+a2 z-overline(a2 z)], modulus>=1. Homotopy a2→t a2 and center a0+t conj(a2) keeps boundary modulus>=1, so winding number 1 and one interior zero (argument principle). Let T=sum_{j>=3}|a_j|. For T<1 and any |w-c|<1-T, |(p-w)-(q-c)|<=T+|w-c|<1 on boundary. Rouché supplies at least one root inside disk, hence p(D) contains B(c,1-T). Thus degree<=2 covers radius 1, and all tails T<=1-B cover radius B independent of quadratic coefficient. This closes those polynomial subfamilies, not the general extremizer.
+
+B50.3 For fixed degree d and rational radius B<C, universal sufficiency is the finite first-order real-closed-field sentence: for all real-imaginary coefficient pairs (a0=0,a1=1), exists complex c, forall complex w, if |w-c|²<B² then exists complex z with |z|²<1 and p(z)=w (real/imag equations). Quantifier elimination decides each fixed (d,B); requiring every d and rational B<C remains genuinely unbounded. It suffices to consider d>=3 and tail T>1-B, represented using nonnegative square-root witnesses for coefficient norms. No native build.
+
+RESULT: Quadratic normalized polynomials cover unit disk; higher-degree tail l1 radius 1−tail, exact fixed-degree RCF receiver.
+OPEN: Uniform all degrees d>=3, rational B<C, especially coefficient tails >1−B.
+NEXT: Restrict polynomial search to large tails and prove exact real-algebraic disk-existence certificates.
+
+===============================================================================
+#52 wp-woodall-s-conjecture
+Root: https://lefttosolve.com/p/wp-woodall-s-conjecture
+B52.1 Exact remote statement https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-woodall-s-conjecture.lean . For J subset E, add reverse arcs for each selected arc, retaining all original arcs. J is a dijoin iff augmented digraph is strongly connected (for >1 vertices). A proper nonempty incoming-free shore in original becomes incoming-free in augmentation exactly when no selected outgoing cut arc; if augmentation not strongly connected, choose source SCC. Thus k disjoint spanning trees of underlying undirected graph are sufficient (each tree meets every nontrivial shore's cut), but ordinary dicut-size lower bound alone does not ensure the Nash-Williams partition criterion.
+
+B52.2 Work with parallel arcs as distinct identities. This is equivalent to exact simple-digraph root via subdividing each nonloop arc e:u→v by private w_e. Any proper incoming-free shore of subdivision projects to a proper nonempty original ideal S: v inside forces w_e and u inside; all original vertices inside or outside force same for w_e. For crossing u inside,v outside exactly one of two half-arcs crosses, independently chosen by membership of w_e. Thus every dicut has same size as its original shore. Given k disjoint subdivision dijoins, assign original arc to color i only if BOTH half-arcs in that color. If a shore lacked color i, choose for each crossing arc a half avoiding i to construct an uncovered subdivision dicut, impossible. Hence projected sets are disjoint dijoins. Loops ignored.
+
+B52.3 Tight cut gluing. Suppose k>0 and original has every dicut size>=k. Let S and complement T both size>=2 with S incoming-free and boundary exactly k distinct arcs. Contract T to a capped sink to make D_L, contract S to capped source to make D_R; discard loops, retain boundary identities. Every dicut in either is an original dicut, so each has minimum>=k. If both admit k disjoint dijoins, each uses exactly one boundary arc per color since size k. Permute colors to align that single arc a→b on both sides. Glue same-color internal arcs plus shared boundary arc. To prove glued dijoin, augment by reverses. In D_L, the capped sink has exactly one outgoing augmented arc, the reverse to a; hence a reaches every vertex of S by paths staying in S (take suffix after last cap); each S vertex reaches some original boundary tail and exits. In D_R, every T vertex can reach b within T (take prefix before first cap, which is entered only by reverse b→cap); each T vertex is reachable from some boundary head by paths within T. Combining: a reaches all S, then any requisite outgoing boundary head and all T; all T reach b→a, all S can exit and return. Augmented whole graph strongly connected for every color. Therefore a vertex-minimal multigraph counterexample has no tight dicut with both shores size>=2. Need handle residual types; no blanket claim that every tight-cut-free graph packs.
+
+B52.4 External partial frontier, not full proof: quarter-bound Peng–Wu paper https://hexagonmath.org/pdf/2612.01911v1 reports ceil(tau/4) disjoint dijoins; this is only partial and not replayed. Full k packing open. The local gluing above uses exact boundary cardinality k, not fractional coloring or uniform LP rounding.
+
+RESULT: Exact dijoin-as-strong-connectivity receiver; gluing along tight dicuts; minimal counterexample has only singleton tight shores.
+OPEN: Pack k colors in residual multigraph with every size-k dicut trivial-sided, or control non-tight gluing.
+NEXT: Exploit tight-cut decomposition and local degree constraints; check unrestricted packing criterion.
+
+===============================================================================
+#54 BergeFulkersonConjecture.berge_fulkerson_conjecture
+Root: https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture
+B54.1 Edge cover allows repeated perfect matchings indexed by Fin 6, every edge exactly twice. Equivalently doubled multigraph 2G partitions into six perfect matchings: assign each edge's two occurrences to its two copies. For any cut delta(S), every perfect matching meets it with parity |S|, while cubicity gives |S| parity equal cut cardinality. A 2-cut thus has each matching using 0 or2 cut edges; total 4 appearances forces exactly two of six matchings to use both. A 3-cut gives crossings 1 or3 per matching; total 6 forces each of six to use exactly one, with each cut edge's two color indices a partition of six labels.
+
+B54.2 Two-cut gluing: each shore connected, since every component in bridgeless graph has cut >=2. Distinct endpoints on each shore, otherwise the third remaining edge at shared endpoint is a bridge (singleton cannot have cut2 in loopless cubic graph). Replace cut by one cap edge joining endpoints on each shore. Capped cubic multigraphs bridgeless: any alternate connection traversing other shore is replaced by cap, cap endpoints connected within shore. If six-covers exist, align the two colors using cap edge in each. For these colors remove caps and add both original crossing edges; remaining four glue unchanged. Every vertex covered once per color and every original crossing edge twice. Three-cut gluing: each shore connected by same component-bound; contract opposite shore to trivalent vertex (parallel arcs retained). Capped graphs bridgeless by contracting paths and connected shores. In six-covers each color uses exactly one of three cut edge identities. Permute colors to align two-index sets for each edge; remove dummy vertices, splice matching endpoints along original cut edge. All original multiplicities exact.
+
+B54.3 Multigraph reduction: triple parallel edges form isolated two-vertex cubic component with trivial six-cover. If u,v share exactly two parallel edges, their remaining edges lead to distinct x,y (if same outside vertex, its sole remaining arc is bridge, impossible). Suppress u,v and add edge xy, retaining possible parallel edge; bridgelessness follows from alternate paths (an x-y path outside gadget exists or outer link is bridge). Given six-cover of smaller graph, the two colors using xy replace it by xu and vy; other four each use a parallel u-v edge split exactly two colors each. Lifts cover. Thus minimal counterexample over loopless cubic bridgeless multigraphs is simple, connected, and has no 2-edge cut or nontrivial 3-edge cut with both sides >1 vertex; cyclically 4-edge-connected residual. Proves an exact inductive receiver for small cuts, not the residual theorem. External Mazzuoccolo equivalence to five perfect matchings covering all edges is reported e.g. https://www.sciencedirect.com/science/article/pii/S0012365X1500120X; still need unrestricted arithmetic/combinatorial integer cover, not fractional 1/3 or a given set of matchings.
+
+RESULT: Exact 2- and 3-edge-cut gluing plus parallel-edge suppression; cyclically 4-edge-connected residual.
+OPEN: Six-cover existence for bridgeless cubic residual with no nontrivial small cuts.
+NEXT: Use residual 2-factor odd cycles and alternating switches; cannot fix arbitrary preselected matchings.
