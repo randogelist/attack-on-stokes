@@ -12,7 +12,10 @@ builds with exit code 0. The root defines the all-dimensional statement as a
 proposition. The seven source modules cover parts of the paper.
 [MixedPrefix r4](https://github.com/randogelist/attack-on-stokes/commit/269579d490547fca4007fe6718c34492fbe0d741)
 also completed on [Leaner 03](https://github.com/randogelist/test/actions/runs/51955420793/job/160636629809)
-with exit code 0. That build does not cover the downstream DomainPrefix.
+with exit code 0. The downstream
+[DomainPrefix r3](https://github.com/randogelist/attack-on-stokes/commit/e1c86d9bcc0cc88a1638a900839ada0c8a0e8acb)
+completed [its separate native build](https://github.com/randogelist/test/actions/runs/51961243969/job/160654861427)
+with exit code 0.
 
 [Domain prefix](EmporerAllDimensions/Spine/DomainPrefix.lean) · [Mixed prefix](EmporerAllDimensions/Spine/MixedPrefix.lean) · [Periodic prefix](EmporerAllDimensions/Spine/Prefix.lean) · [Original source order](ANALYTICAL_EMPORER_ALL_DIMENSIONS_PRELEAN_PREFIX.txt)
 · [Root](EmporerAllDimensions/main.lean) · [Shared definitions](EmporerAllDimensions/Spine/Core.lean)
@@ -72,9 +75,8 @@ dimension and density work in BX04–BX07 is tracked above.
 
 ## DomainPrefix
 
-The new target `+EmporerAllDimensions.Spine.DomainPrefix:leanArts` imports
-MixedPrefix. The following claims describe the candidate proofs pending a
-separate native check.
+The target `+EmporerAllDimensions.Spine.DomainPrefix:leanArts` imports
+MixedPrefix. Its r3 build covers the following results.
 
 * **Periodic coordinates (I01).** PeriodicSplit eliminates one component
   at each nonzero frequency by the divergence equation. SlotIndex and
@@ -96,6 +98,20 @@ separate native check.
   a,b ≥ 1. The theorem `torus_to_mixed` gives an injective realization with
   exact sample recovery. Surjectivity onto all mixed fields, membership in
   the physical core and transport of the PDE are outside this conclusion.
+
+## Scalar Schwartz inputs
+
+The [paper derivation](SLICE_SCALAR_RAPID_B-TIER.txt) gives the two
+constructions and the precise boundary of the new Lean work.
+
+| Independent native target | Scope of r1 |
+|---|---|
+| [Slice](EmporerAllDimensions/Spine/Slice.lean) | Constructs the average, a normalized extension and the zero-integral primitive. The candidate `slice_exists` has no analytic premises. |
+| [ScalarRapid](EmporerAllDimensions/Spine/ScalarRapid.lean) | Constructs a sampling retraction, a compact partition of unity, continuous series operators and an isomorphism criterion. The candidate `scalar_of_windows` takes [WindowFourier.Data](EmporerAllDimensions/Spine/WindowFourier.lean) as input. |
+
+The local Fourier chart, its numbered real coefficients and atoms, and
+the decay and growth bounds still need a Lean construction. The two
+targets share DomainPrefix r3 and can be checked independently.
 
 ## Assembly
 

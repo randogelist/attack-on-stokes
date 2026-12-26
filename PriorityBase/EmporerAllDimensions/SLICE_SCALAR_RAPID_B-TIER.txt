@@ -1,0 +1,217 @@
+SCALAR SCHWARTZ COORDINATES FOR ALL-DIMENSIONAL EMPORER
+=======================================================
+
+Scope and evidence
+
+This is a paper proof and a map of the native Lean work. The targets are
+SchwartzSplit.Slice d for d ≥ 1 and DomainReduction.ScalarRapid d for d ≥ 2.
+In fact the scalar argument works for d ≥ 1. No conjectural input is used.
+
+DomainPrefix r3, revision e1c86d9, completed on Leaner 03 with exit 0.
+The two downstream requests are independent native work checks.
+  Slice r1         ade003e   emporer-all-dim-slice-r1-e03-ade003e
+  ScalarRapid r1   9115028   emporer-all-dim-scalar-rapid-r1-e03-9115028
+The following derivation does not assume either request has passed.
+
+The Slice candidate constructs the maps with no input hypothesis. The
+ScalarRapid candidate supplies the sampling retraction, the decomposition
+argument, a window partition, and the implication from WindowFourier.Data.
+The concrete inhabitant of WindowFourier.Data is still to be formalized.
+Sections 4–6 give its construction and estimates. In particular a successful
+build of ScalarRapid r1 alone would not prove Nonempty (WindowFourier.Data d).
+
+1. Spaces and weights
+
+Write E_d = S(R^d,R), with p_{k,j}(f) = sup_x |x|^k ||D^j f(x)||.
+Use q_{k,j}(f) = max_{0≤i≤j} sup_x (1+|x|)^k ||D^i f(x)|| as well.
+These families give the same topology by the binomial theorem and the
+bounds |x|^k ≤ (1+|x|)^k ≤ 2^k max(1,|x|^k). The derivatives have the
+operator norms of real multilinear maps. In fixed finite dimension
+coordinate partials through order j give equivalent bounds, by expanding
+each of j unit vectors in the coordinate basis.
+
+Let s be the real sequence space defined by
+  M_m(c) = ∑_{n≥0} (1+n)^m |c_n| < ∞  for every natural m.
+Write w_m(n) = (1+n)^m. The uniform estimates w_m(n)|c_n| ≤ C_m are
+equivalent to these bounds, with the reverse estimate using m+2 and
+∑_{n≥0} (1+n)^(-2) < ∞. All constants below may depend on fixed
+dimension, derivative order, moment order and the fixed windows.
+
+2. BX-S — A scalar slice
+
+Write z=(t,y) in R × R^d and choose a smooth compactly supported real
+function ρ with integral 1, for example a nonnegative bump equal to 1 near
+zero divided by its integral. Put
+  A f(y)   = ∫_R f(t,y) dt,
+  J g(t,y) = ρ(t)g(y),
+  H f      = f - J A f,
+  B f(t,y) = ∫_{-∞}^t H f(u,y) du.
+
+Every transverse derivative of order ≤ j can pass under A on compact
+sets by domination by q_{2,j}(f)(1+|t|)^(-2). Multiplying by (1+|y|)^k
+gives q_{k,j}(A f) ≤ 2 q_{k+2,j}(f) up to the coordinate norm factor.
+The product rule and compact support give q_{k,j}(Jg) ≤ C q_{k,j}(g).
+Thus A,J,H are continuous linear. We have AJ=id, A∂_t=0 by the boundary
+values at infinity, A∂_{y_i}=∂_{y_i}A and ∂_{y_i}J=J∂_{y_i}.
+
+The integral of Hf along every t-line is zero. Therefore for t≥0 use
+B f(t,y) = -∫_t^∞ H f(u,y) du, and for t≤0 use the original formula.
+For a pure transverse derivative the same identity holds, since the
+derivative has zero line integral. On both integration regions
+|(u,y)| ≥ |(t,y)|. Thus
+  (1+|(t,y)|)^k |∂_y^α B f(t,y)|
+    ≤ q_{k+2,|α|}(Hf) ∫_R (1+|u|)^(-2) du.
+Every derivative involving at least one t derivative is a derivative
+of Hf of one lower order by the fundamental theorem of calculus. The two
+expressions agree everywhere, so there is no seam at t=0. This proves
+continuity into E_{d+1} and the exact law JA + ∂_t B = id.
+The derivative ∂_t is injective on Schwartz functions by decay. Consequently
+its range equals ker A and (A,B) is inverse to (g,h) ↦ Jg + ∂_t h.
+
+Native map — SlicePrimitive, SliceAverage, Slice. The original verified
+SchwartzSplit.Slice.equiv turns these scalar identities into
+  S_σ(R^{d+1}) ≃ S_σ(R^d) × E_{d+1}^d.
+
+3. BX-R1 — The elementary retraction onto s
+
+For d≥1 let x_n=(n+1)e₁ and Q f=(f(x_n))_{n≥0}. Then
+  M_m(Qf) ≤ p_{m+2,0}(f) ∑_{n≥0} (1+n)^(-2).
+Choose a smooth bump β supported in the ball of radius 1/4 with β(0)=1.
+For c∈s put Uc=∑ c_n β(·−x_n). The supports are disjoint and locally
+finite, so QU=id. On each support |x| ≤ 2(1+n). Thus
+  p_{k,j}(Uc) ≤ 2^k ||D^j β||_∞ M_k(c).
+This gives a continuous linear section. Sampling alone loses functions
+supported away from the sample points. The other retraction uses all local
+Fourier coefficients.
+
+Native map — SchwartzSampling.sample, sectionMap, sample_section.
+
+4. BX-R2 — A fixed compact chart for every lattice point
+
+For k∈Z^d let |k| denote Euclidean norm. Take R=d+2, R'=d+3 and L=4R'.
+Let b be the radial bump used in SchwartzWindows, equal to 1 on the ball
+of radius d+1 and zero outside radius R. Then
+  P(x)=∑_{k∈Z^d} b(x−k),     χ(x)=b(x)/P(x).
+The sum is locally finite. A vector of coordinate floors is at distance
+at most √d, so P≥1. Reindexing shows P is lattice-periodic. Hence χ is
+a smooth compact window with ∑_k χ(x−k)=1. Define
+  g_k(y) = χ(y) f(y+k),      G_k([z]) = ∑_{m∈Z^d} g_k(L(z+m)).
+Here [z] lies in the unit torus. This sum is locally finite since g_k
+vanishes outside the fixed radius R. Integer translation just reindexes
+it. Thus G_k is smooth and periodic, and f ↦ G_k is real-linear. For
+|y|<R', every m≠0 satisfies |y+Lm| ≥ L−|y| > R, so
+  G_k([y/L]) = g_k(y).
+Let η be WindowFourier.outer, equal to 1 on the closed ball of radius R
+and zero outside radius R'. It follows for all y, including the boundary,
+that η(y) Re G_k([y/L]) = g_k(y).
+
+Use normalized Haar measure and the sign convention in UnitAddTorus.
+For l∈Z^d the complex Fourier coefficient is
+  c_{k,l}(f) = L^(-d) ∫_{R^d} g_k(y) exp(-2πi l·y/L) dy.
+Indeed one integrates over the centered unit cube and rescales. Only m=0
+contributes in that cube because R<L/2. These coefficients give the two
+real-linear functionals re, im in WindowFourier.Data.
+
+5. BX-R3 — Numbering and analysis bound
+
+Encode each integer z by 2z for z≥0, and -2z-1 for z<0. This is a bijection
+onto N with |z|≤code(z)≤2|z|. Encode the 2d coordinates of (k,l) by
+folding Nat.pair starting with the first code, with no trailing sentinel.
+Each step is bijective. Write n for the result, B=1+|k|+|l|. Then
+  B ≤ (1+2d)(1+n),       1+n ≤ (2B)^(2^(2d-1)).
+For the first inequality each component code is bounded by the pair.
+For the second use 1+pair(a,b)≤(1+max(a,b))² inductively. This constructs
+the address field with explicit polynomial control in both directions.
+
+On |y|≤R, 1+|k| ≤ (1+R)(1+|y+k|). Apply the product rule to g_k.
+For every N,r this gives
+  sup_y |(1−Δ_y)^r g_k(y)| ≤ C_{N,r}(1+|k|)^(-N) q_{N,2r}(f).
+The support volume is bounded independently of k. Integrating by parts
+r times with 1−Δ_y, without boundary terms, gives
+  (1+4π²|l|²/L²)^r |c_{k,l}(f)|
+    ≤ C'_{N,r}(1+|k|)^(-N) q_{N,2r}(f).
+For weight m take N=m 2^(2d−1), 2r≥N. Since
+  1+|k|+|l| ≤ (1+|k|)(1+|l|)
+and (1+|l|)^2 ≤ C_L(1+4π²|l|²/L²), this proves
+  (1+n)^m |c_{k,l}(f)| ≤ C''_{d,m} q_{N,2r}(f).
+The right side is a continuous seminorm. Both real channels satisfy
+SchwartzSeries.Rapid. Increasing m by two proves continuity into the
+original weighted ℓ¹ topology.
+
+6. BX-R4 — Synthesis and recovery
+
+Set y=x−k. For index n corresponding to (k,l) the real atoms are
+  u_n(x) = η(y) cos(2π l·y/L),    v_n(x) = η(y) sin(2π l·y/L).
+They are smooth with compact support. On that support |x|≤|k|+R'.
+A derivative of order j of the exponential has operator norm
+(2π|l|/L)^j. Leibniz's formula therefore yields
+  p_{a,j}(u_n) + p_{a,j}(v_n)
+    ≤ C_{a,j}(1+|k|)^a(1+|l|)^j ≤ C'_{a,j}(1+n)^(a+j).
+This gives both Polynomial fields in WindowFourier.Data. For arbitrary
+b,c∈s the series ∑ (b_n u_n − c_n v_n) is uniformly absolutely convergent
+at each derivative order. Each weighted derivative has norm bounded by
+C'_{a,j}(M_{a+j}(b)+M_{a+j}(c)). Termwise differentiation is valid before
+taking the weights. This proves continuity of the synthesis operator.
+
+For b=Re c_{k,l}(f), c=Im c_{k,l}(f), absolute convergence permits
+grouping by k. Fourier inversion of the absolutely summable series of the
+continuous G_k gives at x the k-th contribution
+  η(x−k) Re G_k([(x−k)/L]) = g_k(x−k) = χ(x−k)f(x).
+Summing over k gives f. No coefficient uniqueness is needed. Interleave
+the real and imaginary channels using RapidProduct.equiv 2. We have
+continuous linear maps j:E_d→s and r:s→E_d with rj=id.
+
+Native map — SchwartzWindows supplies χ and its partition. SchwartzSeries
+supplies analysis and synthesis from the two estimates. WindowFourier
+supplies the recombination from the local data, including the minus sign
+in the real part. What remains to encode is the chart and its local
+identity, the numbered coefficient and atom families, and the bounds of
+sections 5 and 6. The estimates here refer to the displayed chart only.
+
+7. BX-R5 — An actual isomorphism from two retractions
+
+It would be invalid simply to compose the two embeddings. Put P=jr on s.
+Use Nat.pair(i,n) to write s as a space of rows x_i∈s. Its topology is
+equivalently given by
+  sup_i (1+i)^a M_b(x_i),   a,b≥0.
+Indeed this expression is bounded by M_{a+b}(x). Conversely, the pairing
+bound 1+pair(i,n)≤(1+i)^2(1+n)^2 bounds M_m(x) by the displayed seminorm
+with a=2m+2 and b=2m, times ∑ (1+i)^(-2).
+
+At every order m, continuity of the linear P gives M_m(Pv)≤C M_k(v)
+for some C,k, since the M_k increase with k. To see it directly, if no
+bound exists choose v_n with M_m(Pv_n)=1 and M_n(v_n)<1/(n+1) by scaling.
+Then v_n→0 and P v_n fails to tend to zero. Consequently applying P
+rowwise and shifting a row index by one are continuous operations.
+
+Send x to (r x_0, y) in E_d × s, where
+  y_i=(I−P)x_i + P x_{i+1}.
+From (e,y) reconstruct
+  x_0=(I−P)y_0 + je,    x_{i+1}=(I−P)y_{i+1}+P y_i.
+These are mutual inverses by P²=P, rP=r and Pj=j, and are continuous by
+the row estimates. This proves s ≃ E_d × s. The first retraction gives
+E_d ≃ ker Q × s, so E_d × s ≃ E_d by interleaving two copies of s.
+Thus E_d ≃ s. This proves ScalarRapid for every positive d on paper.
+
+Native map — RapidRows, RapidAbsorption, ScalarBridge.scalar_iff_retract.
+
+8. Consequence and limits
+
+For d≥2 the established periodic equivalence identifies the periodic
+smooth real mean-zero divergence-free space with s. For d=1 the real
+solenoidal Schwartz space vanishes by decay. Now the splitting in section 2
+and finite interleaving identify the solenoidal Schwartz space with s by
+induction for every d≥2. The corresponding torus–Euclidean Fréchet
+isomorphism follows. For any one fixed d≥2 it suffices to construct the
+scalar coordinates in that dimension, because AJ=id gives a retraction
+in one lower dimension, and section 7 applies there again.
+
+This argument concerns continuous real-linear maps of the specified data
+spaces. It establishes no conjugacy of the equations, no solution transfer
+and no assertion of global regularity. It does not replace Schwartz decay
+by the intersection of unweighted Sobolev spaces.
+
+Status of this subproblem
+  BX-S and BX-R1 through BX-R5 have the paper derivations above.
+  The two r1 submissions are work checks of their exact Lean statements.
+  The remaining formal construction is the Data inhabitant in sections 4–6.
