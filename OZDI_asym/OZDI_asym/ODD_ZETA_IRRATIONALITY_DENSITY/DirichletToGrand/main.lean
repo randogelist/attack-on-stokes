@@ -1,4 +1,5 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Reduction
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Criterion
 
 /-!
 The selected Grand family is not assumed to be automorphic. Its realization
@@ -69,6 +70,76 @@ theorem selected_grand_iff_residual
   intro g hg
   obtain ⟨a⟩ := completion g hg
   exact mirror_of_completion a
+
+/-- Only the factors that appear in ResidualBound are tested. -/
+def OnResidual (G : LanglandsFamily) (A : AutomorphicData) (R : G.Datum → Row A)
+    (Q : A.Datum → Prop) : Prop :=
+  ∀ g, ¬ Supported (G.nontrivialZero g) →
+    ∀ i, ¬ Supported (NontrivialZero A ((R g).factor i)) → Q ((R g).factor i)
+
+def SquareIndex (G : LanglandsFamily) (A : AutomorphicData) (R : G.Datum → Row A) : Prop :=
+  OnResidual G A R (fun d => SquareBlocks (shortLaguerre A d))
+
+theorem residual_of_square_index {R : G.Datum → Row A}
+    (P : PrimeCayleyContinuationInputs A)
+    (poles : OnResidual G A R (fun d => PoleExpansion (P.continuation.regularized d)))
+    (test : SquareIndex G A R) : ResidualBound G A R := by
+  intro g hg i hi
+  exact finite_of_blocks P _ (poles g hg i hi) (test g hg i hi)
+
+theorem square_index_of_residual {R : G.Datum → Row A}
+    (P : PrimeCayleyContinuationInputs A)
+    (boundary : OnResidual G A R (fun d => BoundaryDecay (P.continuation.regularized d)))
+    (bound : ResidualBound G A R) : SquareIndex G A R := by
+  intro g hg i hi
+  exact blocks_of_finite P _ (boundary g hg i hi) (bound g hg i hi)
+
+/-- This equivalence does not require the Dirichlet premise or a row cover. -/
+theorem square_index_iff_residualBound {R : G.Datum → Row A}
+    (P : PrimeCayleyContinuationInputs A)
+    (poles : OnResidual G A R (fun d => PoleExpansion (P.continuation.regularized d)))
+    (boundary : OnResidual G A R (fun d => BoundaryDecay (P.continuation.regularized d))) :
+    SquareIndex G A R ↔ ResidualBound G A R :=
+  ⟨residual_of_square_index P poles, square_index_of_residual P boundary⟩
+
+/-- Sufficiency uses only the forward analytic hypotheses. -/
+theorem selected_grand_of_square_index
+    (hd : FullDirichlet) (R : selectedFamilies.grand.Datum → Row A)
+    (mirror : ∀ g, ¬ Supported (selectedFamilies.grand.nontrivialZero g) →
+      ReflectLeft (selectedFamilies.grand.nontrivialZero g))
+    (cover : Covers selectedFamilies.grand A R)
+    (P : PrimeCayleyContinuationInputs A)
+    (poles : OnResidual selectedFamilies.grand A R
+      (fun d => PoleExpansion (P.continuation.regularized d)))
+    (test : SquareIndex selectedFamilies.grand A R) :
+    TheEndOfRH.GRAND_RH selectedFamilies.grand :=
+  selected_grand_of_full hd R mirror cover P (residual_of_square_index P poles test)
+
+/-- The reverse Taylor bound follows from exactness of the continuation. -/
+theorem selected_grand_iff_square_index
+    (hd : FullDirichlet) (R : selectedFamilies.grand.Datum → Row A)
+    (completion : ∀ g, ¬ Supported (selectedFamilies.grand.nontrivialZero g) →
+      Nonempty (GrandReadout.Completed (selectedFamilies.grand.nontrivialZero g)))
+    (rows : ExactRows selectedFamilies.grand A R)
+    (P : PrimeCayleyContinuationInputs A)
+    (disk : GrandRHTaylorEquivalence.ContinuationDiskExactness A P.continuation)
+    (poles : OnResidual selectedFamilies.grand A R
+      (fun d => PoleExpansion (P.continuation.regularized d)))
+    (boundary : OnResidual selectedFamilies.grand A R
+      (fun d => BoundaryDecay (P.continuation.regularized d))) :
+    TheEndOfRH.GRAND_RH selectedFamilies.grand ↔ SquareIndex selectedFamilies.grand A R :=
+  (selected_grand_iff_residual hd R completion rows P
+    (GrandRHTaylorEquivalence.noRightZeroTaylorControl_of_continuation A P.continuation disk)).trans
+      (square_index_iff_residualBound P poles boundary).symm
+
+#print axioms laguerre_six
+#print axioms bounded_six
+#print axioms Phases.square_returns
+#print axioms LeadingTerms.no_blocks
+#print axioms residual_of_square_index
+#print axioms square_index_iff_residualBound
+#print axioms selected_grand_of_square_index
+#print axioms selected_grand_iff_square_index
 
 #print axioms grand_iff_unsupported
 #print axioms obstruction
