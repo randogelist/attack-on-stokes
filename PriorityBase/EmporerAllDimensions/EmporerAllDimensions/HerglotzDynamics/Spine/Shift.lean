@@ -65,7 +65,7 @@ theorem model_strict (A : Model) : IsProfile A.val := by
 theorem shift_chart (a : Cube) : shift (chart a) = chart (advance a) := by
   rw [shift, chart.symm_apply_apply]
 
-theorem shift_universal [T3Space X] [TopologicalSpace.SecondCountableTopology X]
+theorem shift_universal [T3Space X] [SecondCountableTopology X]
     (T : X → X) (hT : Continuous T) :
     ∃ e : X → Model, IsEmbedding e ∧
       ∀ (n : ℕ) (x : X), shift^[n] (e x) = e (T^[n] x) := by

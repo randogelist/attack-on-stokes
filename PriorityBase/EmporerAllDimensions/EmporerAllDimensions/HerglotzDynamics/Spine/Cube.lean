@@ -94,7 +94,7 @@ theorem cubeMap_strict (a : Cube) : IsProfile (cubeMap a) :=
   ⟨transform (coords a), transform_strict (cube_mass a), cubeMap_apply a⟩
 
 theorem matrix_embedding (X : Type*) [TopologicalSpace X] [T3Space X]
-    [TopologicalSpace.SecondCountableTopology X] :
+    [SecondCountableTopology X] :
     ∃ f : X → Profiles, IsEmbedding f ∧ ∀ x, IsProfile (f x) := by
   obtain ⟨b, hb⟩ := cube_embedding X
   exact ⟨cubeMap ∘ b, cubeMap_closed.isEmbedding.comp hb, fun x => cubeMap_strict (b x)⟩

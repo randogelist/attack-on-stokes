@@ -14,7 +14,7 @@ theorem model_compact : IsCompact (Set.range cubeMap) :=
   isCompact_range cubeMap.continuous
 
 theorem EMPORER_HERGLOTZ_DYNAMICS (X : Type*) [TopologicalSpace X] [T3Space X]
-    [TopologicalSpace.SecondCountableTopology X] :
+    [SecondCountableTopology X] :
     IsCompact (Set.range cubeMap) ∧ (∀ A : Model, IsProfile A.val) ∧
     Continuous shift ∧
     ∀ T : X → X, Continuous T →

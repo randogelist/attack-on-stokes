@@ -17,7 +17,7 @@ open Topology
 
 /-- Urysohn metrization followed by the Hilbert cube embedding. -/
 theorem cube_embedding (X : Type*) [TopologicalSpace X] [T3Space X]
-    [TopologicalSpace.SecondCountableTopology X] :
+    [SecondCountableTopology X] :
     ∃ f : X → ℕ → Set.Icc (0 : ℝ) 1, IsEmbedding f := by
   letI : MetricSpace X := TopologicalSpace.metrizableSpaceMetric X
   exact Metric.PiNatEmbed.exists_embedding_to_hilbert_cube (X := X)
@@ -27,7 +27,7 @@ variable {Y : Type*} [TopologicalSpace Y]
 /-- Compactness of the entire cube gives continuity of the inverse on
 the image, even for a noncompact state space. -/
 theorem through_cube (X : Type*) [TopologicalSpace X] [T3Space X]
-    [TopologicalSpace.SecondCountableTopology X] [T2Space Y]
+    [SecondCountableTopology X] [T2Space Y]
     {H : (ℕ → Set.Icc (0 : ℝ) 1) → Y} (hc : Continuous H)
     (hi : Function.Injective H) :
     ∃ f : X → ℕ → Set.Icc (0 : ℝ) 1, IsEmbedding f ∧ IsEmbedding (H ∘ f) := by
