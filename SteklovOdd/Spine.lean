@@ -114,7 +114,12 @@ import Spine.Modulation
 import Spine.Moments
 import Spine.OddTail
 import Spine.OddTailOrder
+import Spine.PairAnchors
 import Spine.PairBound
+import Spine.PairCross
+import Spine.PairFold
+import Spine.PairRegions
+import Spine.PairSmall
 import Spine.ParitySplit
 import Spine.Penultimate
 import Spine.PenultimateCubic

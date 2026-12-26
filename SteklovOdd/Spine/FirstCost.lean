@@ -30,7 +30,7 @@ theorem first_excess_exact (v : ℕ → ℝ) {t : ℝ} (ht : t ∈ Set.Ioo (0 : 
     funext x
     simp [halfSeries, pairWave]
   have hc : halfCost v 1 = Real.pi / 2 * (v 0) ^ 2 := by simp [halfCost]
-  have hab : 4 * |(0 : ℝ)| ≤ |v 0| := by simpa using abs_nonneg (v 0)
+  have hab : 4 * |(0 : ℝ)| ≤ |v 0| := by simp
   have he : excessCost (halfSeries v 1) t 0 ((v 0 * Real.cos (Real.pi * t / 2)) ^ 2) =
       2 * (∫ x in (0 : ℝ)..(Real.pi * t / 2), (v 0 * Real.cos x) ^ 2) := by
     rw [hw]
