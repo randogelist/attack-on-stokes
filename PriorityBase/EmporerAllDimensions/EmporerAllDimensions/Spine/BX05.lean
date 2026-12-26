@@ -112,10 +112,10 @@ theorem transport_periodic (A D : Coeff a 0) (i : Fin a) (K : Lattice a) (r : La
   rw [BX04.product_periodic]
   exact tsum_congr fun k => by rw [X_periodic]
 
-def rhs (ν : ℝ) (ΠA : Coeff a b → Coeff a b) (A : Coeff a b) : Coeff a b :=
+def rhs (ν : ℝ) (projA : Coeff a b → Coeff a b) (A : Coeff a b) : Coeff a b :=
   fun i k n => -(4 * (Real.pi : ℂ)^2 * ν) *
     (∑ j, X (a := a) (b := b) j (X (a := a) (b := b) j (A i)) k n) -
-    (2 * (Real.pi : ℂ) * Complex.I) * ΠA (transport A A) i k n
+    (2 * (Real.pi : ℂ) * Complex.I) * projA (transport A A) i k n
 
 open ModifiedNSE
 
