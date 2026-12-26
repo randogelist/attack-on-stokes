@@ -31,6 +31,7 @@ theorem TRACE_ENERGY_AS_TENSOR (S : SatakeDatum) (k : ℕ) :
   unfold traceEnergy
   rw [Complex.sq_norm, ← Complex.mul_conj]
   simp only [tensorEntry, map_sum, map_pow, Finset.sum_mul, Finset.mul_sum, mul_pow]
+  rw [Finset.sum_comm]
 
 /-- At represented prime powers the arithmetic input is precisely the
 quadratic readout hypothesis of RamanujansPackage. -/
