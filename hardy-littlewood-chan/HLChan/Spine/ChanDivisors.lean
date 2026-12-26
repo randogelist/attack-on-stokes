@@ -33,7 +33,10 @@ private theorem prime_product_bound (K P : ℕ) (a : ℝ) (ha : 0 < a)
     refine Real.rpow_le_rpow (Finset.prod_nonneg (by intros; positivity)) ?_ ha.le
     have hprod : (∏ p ∈ S, p) ≤ n :=
       Nat.le_of_dvd (Nat.pos_of_ne_zero hn) (Nat.prod_primeFactors_dvd n)
-    exact_mod_cast hprod
+    calc
+      (∏ p ∈ S, (p : ℝ)) = ((∏ p ∈ S, p : ℕ) : ℝ) :=
+        (Nat.cast_prod (R := ℝ) (fun p : ℕ => p) S).symm
+      _ ≤ (n : ℝ) := Nat.cast_le.mpr hprod
   calc
     _ = ∏ _p ∈ S, (K : ℝ) := by rw [Finset.prod_const]
     _ ≤ ∏ p ∈ S, b p * (p : ℝ) ^ a := by
