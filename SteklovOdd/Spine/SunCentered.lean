@@ -34,7 +34,7 @@ private theorem sun_center_integrals {E : Set ℝ} {m : ℝ} {f : ℝ → ℝ}
   · rw [integral_sub hi (hc c), setIntegral_const, smul_eq_mul, hvol]
     unfold c
     field_simp
-    <;> ring
+    ring
   · have hdiff : IntegrableOn (fun y => f y ^ 2 - 2*c*f y) E := hj.sub (hi.const_mul _)
     change (∫ y in E, (f y - c)^2) = 1
     simp_rw [show ∀ y, (f y - c)^2 = f y ^ 2 - 2*c*f y + c^2 from fun y => by ring]
@@ -42,7 +42,7 @@ private theorem sun_center_integrals {E : Set ℝ} {m : ℝ} {f : ℝ → ℝ}
       integral_const_mul, setIntegral_const, smul_eq_mul, hvol, ← hn]
     unfold sunTraceVariance c
     field_simp
-    <;> ring
+    ring
 
 theorem SunTraceLimit.centered {E : Set ℝ} {m : ℝ} {f : ℝ → ℝ}
     (h : SunTraceLimit (steklovEig 1 E) f)
@@ -80,7 +80,7 @@ theorem SunTraceLimit.centered {E : Set ℝ} {m : ℝ} {f : ℝ → ℝ}
       unfold P
       apply integral_congr_ae
       refine Eventually.of_forall fun y => ?_
-      rw [show x+2*Real.pi-y = x-y+2*Real.pi by ring, sunK_periodic]
+      simp only [show x+2*Real.pi-y = x-y+2*Real.pi by ring, sunK_periodic]
     unfold g
     rw [hh]
   · intro x

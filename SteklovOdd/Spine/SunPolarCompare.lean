@@ -62,7 +62,8 @@ private theorem sun_polar_KLp {S : Set ℝ} [IsFiniteMeasure (volume.restrict S)
   have hle := setIntegral_mono_set (s := S) (hi x)
     (Eventually.of_forall (fun _ => sq_nonneg _)) (Eventually.of_forall (fun _ hy => hs hy))
   change (∫ y, ‖sunK (g x-y) ^ 2‖ ∂μ) ≤ ∫ y, sunK y ^ 2 ∂μ₀
-  simp only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+  have hr (u : ℝ) : ‖u ^ 2‖ = u ^ 2 := Real.norm_of_nonneg (sq_nonneg u)
+  simp only [hr]
   exact hle.trans_eq (sun_polar_row_sq (g x))
 
 private theorem sun_polar_tensor {μ : Measure ℝ} [SFinite μ] {A B : ℝ → ℝ}
@@ -192,6 +193,8 @@ theorem sun_polar_energy_eq {p : ℝ → ℝ} (hm : Measurable p)
   apply integral_congr_ae
   apply Eventually.of_forall
   intro x
+  change (∫ y, sunPolarPair (fun t => p (t+θ)) (fun t => p (-t+θ)) (x,y) ∂μ₊) =
+    W (x+θ) + W (-x+θ)
   unfold W
   rw [(H (x+θ)).2, (H (-x+θ)).2, ← integral_const_mul, ← integral_const_mul,
     ← integral_add (Integrable.const_mul (H (x+θ)).1 (p (x+θ)))

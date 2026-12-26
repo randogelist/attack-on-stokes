@@ -255,3 +255,8 @@ import Spine.SunPotential
 import Spine.SunCentered
 import Spine.SunDualBound
 import Spine.SunPolarCompare
+import Spine.SunAxisProfile
+import Spine.SunDualTrial
+import Spine.SunDualAbel
+import Spine.SunDualLimit
+import Spine.SunPolarSwap
