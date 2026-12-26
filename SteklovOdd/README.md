@@ -16,7 +16,7 @@ gives a conditional assembly. No proof of the whole conjecture is claimed.
 | Worker | `leaner-e-01` only |
 | Foundation | Lean 4.33.0 and the source revision's locked `NativeMathlib433` |
 | Coverage | 12 modules under [Spine](Spine), [aggregate](Spine.lean) and [main](main.lean) |
-| Scope | 38 public theorems, one private lemma and 27 signature checks, prepared for a native work check |
+| Scope | 39 public theorems, one private lemma and 27 signature checks, prepared for a native work check |
 
 The aggregate requests the selected import trees once. It leaves compatible
 outputs on E. Individual rows can be isolated with the corresponding
@@ -30,8 +30,19 @@ The first job requests `+main:leanArts` at
 with 26 theorems and 18 checks. The second job targets `+Spine.TrialTools:leanArts`
 and depends only on [Statement](Spine/Statement.lean), [MinMax](Spine/MinMax.lean),
 [TrialBounds](Spine/TrialBounds.lean) and [TrialTools](Spine/TrialTools.lean)
-plus their Mathlib dependencies. The aggregate includes the new modules for
-future builds. Each worker result applies only to its own revision and target.
+plus their Mathlib dependencies. A final aggregate requests both branches together through
+`+main:leanArts`. Each worker result applies only to its own revision and target.
+
+| Completed prerequisite work check | Native result |
+|---|---|
+| [Initial aggregate](https://github.com/randogelist/test/actions/runs/51883169203/job/160407152331) | Leaner 1, build exit 0. The unused finiteness hypothesis on `sectorCost` is removed in this revision. |
+| [Trial tools](https://github.com/randogelist/test/actions/runs/51883626996/job/160408660525) | Leaner 1, build exit 0 at [2f19bf21](https://github.com/randogelist/attack-on-stokes/tree/2f19bf21bd6e49aaac60b5ff38052d1e6a30cb9f/SteklovOdd). |
+
+The combined entry point `comparison_of_moving_trials` gives the desired
+comparison and shows that equality forces the common value π/q. It needs tuple
+existence, continuity on the coefficient sphere, the sector construction with
+its local estimates, and the approximating symmetric trials. Geometric rigidity
+is still needed to conclude that equality implies a rotation.
 
 [TrialBounds](Spine/TrialBounds.lean) proves the scale laws for evaluation,
 mass and energy. These give `trialQuot_scale` and reduce boundedness from

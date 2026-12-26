@@ -13,7 +13,7 @@ namespace SteklovOdd
 
 section Sector
 
-variable {ι : Type*} [Fintype ι]
+variable {ι : Type*}
 variable {F P : ℝ → ℝ} {α q π₀ : ℝ}
 variable {width frac mass energy : ι → ℝ}
 
@@ -31,6 +31,8 @@ theorem sectorCost
     exact (ht i).mp (mul_left_cancel₀ (hw i).ne' h)
   · intro h
     exact congrArg (fun z : ℝ => width i * z) ((ht i).mpr h)
+
+variable [Fintype ι]
 
 /-- Summing (12) also covers a sector with zero boundary mass. -/
 theorem sectorSum
