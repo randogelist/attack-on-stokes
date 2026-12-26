@@ -1,0 +1,355 @@
+HITMAN B-TIER | #21 | m=8 / degree16 exact replay — 26 Dec 2026 14:00 CET cycle.
+No Lean compilation, exact integer arithmetic only. By R4 orbit/variance
+proof, B<=15 for all odd fields at m=8: proper-power exponent e=2,4,8,16
+each contributes at most 16/e, since odd characteristic and first 8
+coefficients determine its unique possible monic root. Hence K=49
+for q>=3. For q>49 all affine orbits exceed K, no finite search needed.
+For odd q<=49 possible fields are exactly the 18 enumerated.
+Trace normalization always works since odd p does not divide16;
+dilation stabilizer of size s|q-1 fixes top gap j only if s|j.
+The candidate loop enumerates every support compatible with orbit
+<=K. For q=3,5,7 all normalized representatives included.
+Fields extension moduli as R4; F49=F7[T]/(T²-3), 3 nonsquare.
+General checker used Rabin and root prefilter. q5 run completed,
+reported output then cell was stopped before combined q7; q7 then
+completed independently with prime-field Frobenius-column reduction
+and gcd for d=2,...,8, after excluding every linear factor.
+The latter test equivalent: every reducible monic degree16 has an
+irreducible factor of degree<=8, detected by gcd with X^(7^d)-X.
+No float tolerances; all arithmetic exact (integer moduli and
+BigInt K). Reps/attempt counts include explicit witness checks.
+Overall reps 160264, attempts 2527657, no missing block.
+Full execution code and aggregate check below. Prior R4 and source
+proofs preserved. No all-degree verification claimed.
+
+function checkBlocksN(q,m){
+ const p=q===9||q===27?3:q===25?5:q===49?7:q,n=2*m, ext=(q!==p), B=m===8?15: m===9?(p===3?13+6*q**3+2*q:21):0, K=Number(BigInt((m-1)**2)*BigInt(q)**BigInt(2*m)/(BigInt(q)**BigInt(m)-BigInt(B))**2n);
+ const f27add=(a,b)=>{let r=0,base=1;for(let i=0;i<3;i++){r+=((a%3+b%3)%3)*base;a=Math.floor(a/3);b=Math.floor(b/3);base*=3}return r};const f27mul=(a,b)=>{let A=[],B=[];for(let i=0;i<3;i++){A.push(a%3);B.push(b%3);a=Math.floor(a/3);b=Math.floor(b/3)}let c=Array(5).fill(0);for(let i=0;i<3;i++)for(let j=0;j<3;j++)c[i+j]+=A[i]*B[j];for(let i=4;i>=3;i--){c[i-2]+=c[i];c[i-3]+=c[i]}return c[0]%3+3*(c[1]%3)+9*(c[2]%3)};const add=Array.from({length:q},(_,a)=>Array.from({length:q},(_,b)=>q===27?f27add(a,b):ext?((a%p+b%p)%p)+p*((Math.floor(a/p)+Math.floor(b/p))%p):(a+b)%p));
+ const mul=Array.from({length:q},(_,a)=>Array.from({length:q},(_,b)=>q===27?f27mul(a,b):ext?(((a%p)*(b%p)+(p===7?3:2)*Math.floor(a/p)*Math.floor(b/p))%p)+p*(((a%p)*Math.floor(b/p)+Math.floor(a/p)*(b%p))%p):(a*b)%p));
+ const neg=Array.from({length:q},(_,a)=>add[a].indexOf(0));
+ const inv=Array.from({length:q},(_,a)=>mul[a].indexOf(1));
+ if(inv.slice(1).some(x=>x<1))throw Error("bad field");
+ const decode=(z,k)=>Array.from({length:k},()=>{const v=z%q;z=Math.floor(z/q);return v});
+ const encode=a=>a.reduceRight((s,v)=>q*s+v,0);
+ const sub=(a,b)=>add[a][neg[b]];
+ function trim(a){while(a.length&&a.at(-1)===0)a.pop();return a}
+ function rem(a,b){a=a.slice();while(a.length>=b.length&&a.length){const t=mul[a.at(-1)][inv[b.at(-1)]],shift=a.length-b.length;for(let j=0;j<b.length;j++)a[shift+j]=sub(a[shift+j],mul[t][b[j]]);trim(a)}return a}
+ function gcd(a,b){a=trim(a.slice());b=trim(b.slice());while(b.length){let r=rem(a,b);a=b;b=r}return a}
+ function prod(a,b,f){let c=Array(n*2-1).fill(0);for(let i=0;i<n;i++)if(a[i])for(let j=0;j<n;j++)if(b[j])c[i+j]=add[c[i+j]][mul[a[i]][b[j]]];for(let i=2*n-2;i>=n;i--)if(c[i])for(let j=0;j<n;j++)c[i-n+j]=sub(c[i-n+j],mul[c[i]][f[j]]);return c.slice(0,n)}
+ function pow(a,e,f){let r=Array(n).fill(0);r[0]=1;while(e){if(e%2)r=prod(r,a,f);e=Math.floor(e/2);if(e)a=prod(a,a,f)}return r}
+ const factors=[];for(let k=2;k<=n;k++)if(n%k===0&&!Array.from({length:k-2},(_,i)=>i+2).some(j=>j*j<=k&&k%j===0))factors.push(n/k);
+ const X=Array(n).fill(0);X[1]=1;
+ function irreducible(f){if(f[0]===0)return false;for(let x=1;x<q;x++){let val=1;for(let j=n-1;j>=0;j--)val=add[mul[val][x]][f[j]];if(!val)return false}let a=X;for(let i=1;i<=n;i++){a=pow(a,q,f);if(factors.includes(i)){const b=a.slice();b[1]=sub(b[1],1);if(gcd(f,b).length!==1)return false}}return a.every((v,j)=>v===X[j])}
+ // top digit order is coefficients degree m..2m−1 (leading after trace high digit).
+ // translation normalizes trace when p does not divide degree. Dilation acts by a^(i-n).
+ const useNorm=n%p!==0, topMax=q**(useNorm?m-1:m);
+ const scale=[];for(let a=1;a<q;a++){let z=1;const w=[];for(let j=1;j<=m;j++){z=mul[z][inv[a]];w.unshift(z)}scale.push(w)}
+
+ let reps=0,attempts=0,maxTry=0,failed=[],sum=0,pruned=0,covered=0;const witnesses=[];
+ const choose=(a,b)=>{let r=1;for(let i=1;i<=b;i++)r=r*(a-i+1)/i;return r%p};
+ const bin=Array.from({length:n+1},(_,a)=>Array.from({length:a+1},(_,b)=>choose(a,b)));
+ const powB=Array.from({length:q},(_,b)=>{let z=1;const a=[z];for(let j=1;j<=n;j++){z=mul[z][b];a.push(z)}return a});
+ const visit=useNorm?null:new Uint8Array(topMax);
+ const candidates=useNorm?new Set():null; if(useNorm){for(let s=1;s<q;s++)if((q-1)%s===0&&q*(q-1)/s<=K){const slots=[];for(let j=2;j<=m;j++)if(j%s===0)slots.push(m-j);for(let c=0;c<q**slots.length;c++){const a=Array(m).fill(0);let t=c;for(const j of slots){a[j]=t%q;t=Math.floor(t/q)}candidates.add(encode(a))}}} const searchMax=useNorm?candidates.size:topMax; const iterable=useNorm?[...candidates].sort((a,b)=>a-b):(function*(){for(let i=0;i<topMax;i++)yield i})();
+ for(const hi of iterable){
+   const h=decode(hi,m);let orb;
+   if(useNorm){
+     const sset=new Set(scale.map(r=>encode(h.map((v,j)=>mul[v][r[j]]))));
+     if([...sset].some(z=>z<hi))continue;orb=q*sset.size;
+   }else{
+     if(visit[hi])continue;const sset=new Set();
+     for(let b=0;b<q;b++){
+       const shifted=h.map((_,j)=>{const a=m+j;let t=0;for(let l=a;l<=n;l++){const z=l===n?1:h[l-m];t=add[t][mul[z][mul[bin[l][a]][powB[b][l-a]]]]}return t});
+       for(const sc of scale)sset.add(encode(shifted.map((v,j)=>mul[v][sc[j]])));
+     }
+     for(const z of sset)visit[z]=1;orb=sset.size;
+   }
+   covered+=orb;if(orb>K){pruned++;continue}
+   reps++;let yes=false;for(let lo=0;lo<q**m;lo++){
+     attempts++;const f=decode(lo,m).concat(h,[1]);
+     if(irreducible(f)){yes=true;sum+=lo;maxTry=Math.max(maxTry,lo+1);witnesses.push([hi,lo,orb]);break}
+   }if(!yes)failed.push(hi);
+ }
+ if(!useNorm&&covered!==q**m)throw Error("coverage count "+covered+" "+q**m);
+ return {q,m,K,useNorm,searchMax,reps,attempts,maxTry,failed,sum,pruned,covered,witnesses}
+}
+
+function replay7(){
+const p=7,m=8,n=16,mod=x=>((x%p)+p)%p;
+ const inv=[0,1,4,5,2,3,6];
+ const decode=(z,k)=>Array.from({length:k},()=>{const v=z%p;z=Math.floor(z/p);return v});
+ const encode=a=>a.reduceRight((s,v)=>p*s+v,0);
+ const scale=[];for(let a=1;a<p;a++){let z=1;const w=[];for(let j=1;j<=m;j++){z=(z*inv[a])%p;w.unshift(z)}scale.push(w)}
+ function trim(a){while(a.length&&a.at(-1)===0)a.pop();return a}
+ function gcd(a,b){a=trim(a.slice());b=trim(b.slice());while(b.length){while(a.length>=b.length){const c=mod(a.at(-1)*inv[b.at(-1)]),d=a.length-b.length;for(let j=0;j<b.length;j++)a[d+j]=mod(a[d+j]-c*b[j]);trim(a)}const t=a;a=b;b=t}return a.length}
+ function irreducible(f){if(f[0]===0)return false;for(let x=1;x<p;x++){let val=1;for(let j=n-1;j>=0;j--)val=(val*x+f[j])%p;if(!val)return false}
+  const cols=[Array(n).fill(0)];cols[0][0]=1;
+  for(let i=1;i<n;i++){let b=Array(p).fill(0).concat(cols[i-1]);for(let t=b.length-1;t>=n;t--){const a=mod(-b[t]);if(a)for(let j=0;j<n;j++)b[t-n+j]+=a*f[j]}cols.push(b.slice(0,n).map(mod))}
+  let cur=Array(n).fill(0);cur[1]=1;
+  for(let i=1;i<=n/2;i++){let next=Array(n).fill(0);for(let t=0;t<n;t++)if(cur[t])for(let j=0;j<n;j++)next[j]+=cur[t]*cols[t][j];cur=next.map(mod);if(i>1){let b=cur.slice();b[1]=mod(b[1]-1);if(gcd(f,b)!==1)return false}}
+  return true; // no factor with degree <= n/2; every composite has such a factor
+ }
+ let reps=0,attempts=0,sum=0,maxTry=0,covered=0;const failed=[];
+ for(let hi=0;hi<p**(m-1);hi++){const h=decode(hi,m);const orb=new Set(scale.map(w=>encode(h.map((v,j)=>v*w[j]%p))));if([...orb].some(z=>z<hi))continue;covered+=p*orb.size;reps++;
+ let yes=false;for(let lo=0;lo<p**m;lo++){attempts++;if(irreducible(decode(lo,m).concat(h,[1]))){yes=true;sum+=lo;maxTry=Math.max(maxTry,lo+1);break}}
+ if(!yes)failed.push(hi);
+ if(reps%20000===0)console.log({reps,attempts,hi,failed:failed.length});
+ }
+ if(covered!==p**m)throw Error("coverage");return {q:p,m,reps,attempts,sum,maxTry,covered,failed}
+}
+
+const results=[[3,5,9,11,13,17,19,23,25,27,29,31,37,41,43,47,49].map(q=>checkBlocksN(q,8)),[replay7()]].flat();
+if(results.some(r=>r.failed.length))throw Error("unverified block");
+console.log(JSON.stringify(results.map(({witnesses,...r})=>r).sort((a,b)=>a.q-b.q),null,2));
+
+Expected result (with witness arrays omitted):
+[
+  {
+    "q": 3,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 2187,
+    "reps": 1134,
+    "attempts": 17624,
+    "maxTry": 117,
+    "failed": [],
+    "sum": 16490,
+    "pruned": 0,
+    "covered": 6561
+  },
+  {
+    "q": 5,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 78125,
+    "reps": 19700,
+    "attempts": 308271,
+    "maxTry": 158,
+    "failed": [],
+    "sum": 288571,
+    "pruned": 0,
+    "covered": 390625
+  },
+  {
+    "q": 7,
+    "m": 8,
+    "reps": 137676,
+    "attempts": 2164154,
+    "sum": 2026478,
+    "maxTry": 352,
+    "covered": 5764801,
+    "failed": []
+  },
+  {
+    "q": 9,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 6561,
+    "reps": 1665,
+    "attempts": 35612,
+    "maxTry": 191,
+    "failed": [],
+    "sum": 33947,
+    "pruned": 0,
+    "covered": 59049
+  },
+  {
+    "q": 11,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 11,
+    "reps": 6,
+    "attempts": 425,
+    "maxTry": 138,
+    "failed": [],
+    "sum": 419,
+    "pruned": 0,
+    "covered": 121
+  },
+  {
+    "q": 13,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 181,
+    "reps": 63,
+    "attempts": 804,
+    "maxTry": 73,
+    "failed": [],
+    "sum": 741,
+    "pruned": 0,
+    "covered": 2353
+  },
+  {
+    "q": 17,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 17,
+    "reps": 9,
+    "attempts": 47,
+    "maxTry": 8,
+    "failed": [],
+    "sum": 38,
+    "pruned": 0,
+    "covered": 289
+  },
+  {
+    "q": 19,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 30,
+    "maxTry": 30,
+    "failed": [],
+    "sum": 29,
+    "pruned": 0,
+    "covered": 19
+  },
+  {
+    "q": 23,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 44,
+    "maxTry": 44,
+    "failed": [],
+    "sum": 43,
+    "pruned": 0,
+    "covered": 23
+  },
+  {
+    "q": 25,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 6,
+    "maxTry": 6,
+    "failed": [],
+    "sum": 5,
+    "pruned": 0,
+    "covered": 25
+  },
+  {
+    "q": 27,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 46,
+    "maxTry": 46,
+    "failed": [],
+    "sum": 45,
+    "pruned": 0,
+    "covered": 27
+  },
+  {
+    "q": 29,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 3,
+    "maxTry": 3,
+    "failed": [],
+    "sum": 2,
+    "pruned": 0,
+    "covered": 29
+  },
+  {
+    "q": 31,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 219,
+    "maxTry": 219,
+    "failed": [],
+    "sum": 218,
+    "pruned": 0,
+    "covered": 31
+  },
+  {
+    "q": 37,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 3,
+    "maxTry": 3,
+    "failed": [],
+    "sum": 2,
+    "pruned": 0,
+    "covered": 37
+  },
+  {
+    "q": 41,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 4,
+    "maxTry": 4,
+    "failed": [],
+    "sum": 3,
+    "pruned": 0,
+    "covered": 41
+  },
+  {
+    "q": 43,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 305,
+    "maxTry": 305,
+    "failed": [],
+    "sum": 304,
+    "pruned": 0,
+    "covered": 43
+  },
+  {
+    "q": 47,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 51,
+    "maxTry": 51,
+    "failed": [],
+    "sum": 50,
+    "pruned": 0,
+    "covered": 47
+  },
+  {
+    "q": 49,
+    "m": 8,
+    "K": 49,
+    "useNorm": true,
+    "searchMax": 1,
+    "reps": 1,
+    "attempts": 9,
+    "maxTry": 9,
+    "failed": [],
+    "sum": 8,
+    "pruned": 0,
+    "covered": 49
+  }
+]
