@@ -238,7 +238,9 @@ theorem Formula.expand (F : Formula A W X ℓ B m) (h : Ready A)
       calc
         _ = ∑ a, -(B a - m) := Finset.sum_congr rfl fun a _ => (neg_sub _ _).symm
         _ = 0 := by rw [Finset.sum_neg_distrib, F.centered, neg_zero]
-    simp only [fullZ, if_pos rfl, mul_zero, transform, matrix, pow_zero, mul_one]
+    have hz : fullZ A W X ℓ 0 = 0 := by simp [fullZ]
+    rw [hz, mul_zero]
+    simp only [transform, matrix, pow_zero, mul_one]
     rw [← Complex.ofReal_sum, hc, Complex.ofReal_zero]
   · simpa only [transform, g.matrix_eq] using F.explicitFormula i (Nat.pos_of_ne_zero hi₀) hi
 
@@ -386,8 +388,7 @@ theorem one_fourth {K : Type u} [Field K] [NumberField K] (rows : OneRows K) :
           exact mul_le_mul_of_nonneg_right hX (by linarith)
         exact hn'.trans (g.count_le.trans hsq)
       have hln := Real.log_le_log (zero_lt_one.trans hn) hsize
-      rw [Real.log_pow] at hln
-      norm_num at hln
+      rw [Real.log_pow, show ((2 : ℕ) : ℝ) = 2 by norm_num] at hln
       have hnlog := Real.log_nonneg hn.le
       calc
         _ ≤ C * Real.log ((a.val + 1 : ℕ) : ℝ) * C :=
