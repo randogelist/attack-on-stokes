@@ -14,6 +14,8 @@ import Spine.BandSplit
 import Spine.BandVariation
 import Spine.Concavity
 import Spine.CosineBound
+import Spine.CosineChord
+import Spine.CosineConcave
 import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.DiscreteSecant
@@ -40,8 +42,11 @@ import Spine.ReflectedTrials
 import Spine.Resolvent
 import Spine.SecantSupport
 import Spine.Sector
+import Spine.SharpDefect
+import Spine.SharpProfile
 import Spine.Statement
 import Spine.SymVolume
 import Spine.TrialTools
 import Spine.WeakLower
 import Spine.WeakSupport
+import Spine.WideMidpoint
