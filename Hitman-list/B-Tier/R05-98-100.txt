@@ -134,3 +134,25 @@ strong coefficient even over Q, 2-primary twist transfer, faithful
 cohomology, period and local-factor formal attachment. NOT one WX.
 NEXT: exact odd-primary Selmer descent and 2-primary isogeny defect,
 then individual coefficient normalization rather than bundling gaps.
+
+R5-A10: integral character-table isogeny removes any ambiguity at odd primes
+and bounds the remaining 2-primary defect, without dividing by d.
+Over L identify W=Res_{L/K} E_L with E^G and T=prod_chi E^chi with E^{G^∨}.
+The character matrix (chi(g)) and transpose give Galois-equivariant
+homomorphisms Phi:T→W, Psi:W→T, with Phi Psi=[d], Psi Phi=[d].
+Via Shapiro (including local conditions), on MW and Sha both kernels and
+cokernels are killed by d. With finite Sha, ratio
+ |Sha(E/L)| / prod_chi |Sha(E^chi/K)| = |coker Phi_Sha|/|ker Phi_Sha|
+is a power of two, numerator at most |Sha(E/L)[d]| and denominator at most
+prod_chi |Sha(E^chi/K)[d]| (finite coker quotient of target/dtarget).
+R4 d-level Selmer receiver gives these finite bounds. Does not determine
+the exact 2-primary ratio. On free MW lattice, character-map image
+index I divides d^r, r=rank E/L; χ-summands pairwise height-orthogonal.
+Under relative unnormalized height convention (to be faithfully checked
+in LTS Height.logHeight₁ transport), heights on restricted twists scale
+by d; hence d^r prod_chi Reg_K(E^chi)=I² Reg_L(E). If using absolute
+normalized heights the d^r factor is absent instead. Classical arithmetic
+BSD quotient isogeny/Weil-restriction invariance, with finite Sha, gives
+BSD(E/L)=prod_chi BSD(E^chi/K) after faithful normalization, so the analytic
+ratio L*/BSD is multiplicative. This is not numerical strong BSD for
+any unknown twist. Same Dokchitser–Dokchitser §2.1 source above.
