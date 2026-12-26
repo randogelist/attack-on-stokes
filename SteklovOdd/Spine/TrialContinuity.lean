@@ -69,8 +69,10 @@ theorem continuous_trialMass (hΓ : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi))
   have h := continuous_parametric_integral_of_continuous
     (μ := volume.restrict Γ) (s := Set.Icc (0 : ℝ) (2 * Real.pi))
     (f := fun (c : Fin (k + 1) → ℝ) (θ : ℝ) => (trigEval (∑ j, c j • u j) θ) ^ 2)
-    ((continuous_trialEval u).pow 2) isCompact_Icc
-  rw [Measure.restrict_restrict measurableSet_Icc, Set.inter_eq_self_of_subset_right hsub] at h
+    (by
+      unfold Function.uncurry
+      exact (continuous_pow 2).comp (continuous_trialEval u)) isCompact_Icc
+  simp only [Measure.restrict_restrict measurableSet_Icc, Set.inter_eq_self_of_subset_right hsub] at h
   exact h
 
 theorem continuousOn_trialQuot (hΓ : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi))
