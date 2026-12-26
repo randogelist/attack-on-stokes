@@ -1,0 +1,459 @@
+HITMAN B-TIER — ROUND 7 THIRD BATCH #23–33 (foundational #28 skipped)
+26 December 2026 19:30 CET wake. All ten selected exact public roots open,
+zero active agents (including #26, formerly one). Main proof/disproof
+files absent; 105 unique matching open PR changed-file lists checked,
+no exact root file. Paper derivations only; no Lean, CI, lease or external
+submission. Preserve frozen project goal.
+
+===========================================================================
+#23 — brenti-poset-eulerian-log-concavity
+R7-A09. Parallel-union log-concavity operator from order-polynomial
+root location, extending R6 beyond chains.
+Let P have size n, W coefficient sequence a_k nonnegative LC with no
+internal zeros, degree d and h=n−d. In order-polynomial binomial basis,
+multiplying Ω by (m+c) with −1<c≤h gives
+ b_k=(k+1+c)a_k+(n−k+1−c)a_(k−1).
+As R6, write α=k+1+c,β=n−k+1−c, expand b_k²−b_(k−1)b_(k+1).
+At interior k≤d the coefficients α−1,β−1 nonnegative. By LC,
+a_(k−1)a_(k+1)≤a_k², a_(k−2)a_k≤a_(k−1)²,
+a_(k−2)a_(k+1)≤a_(k−1)a_k. Expansion gives lower bound
+(a_k−a_(k−1))²≥0. At k=d+1 neighbors beyond support vanish.
+b nonnegative, gapless, and new h' equals h if c<h, h+1 if c=h.
+Now suppose Q naturally labeled with height h_Q and all Ω(Q,m)
+roots real in [−h_Q,1). Reciprocity gives roots 0,−1,...,−(h_Q−1)
+(strict maps below height impossible). Apply these linear factors
+first c=0,...,h_Q−1, raising current formal height to ≥h_Q.
+Remaining factors have −1<c≤h_Q, hence safe. Positive leading
+constant irrelevant. Ω(P⊔Q)=Ω(P)Ω(Q), so parallel union
+preserves LC under this explicit root-location hypothesis.
+ANY Q Eulerian degree1 meets it: size r height r−1,
+W=1+a t, a≤r−1 because one outsider and chain r−1 give ≤r
+extensions. Ω(Q)=binom(m+r−2,r−1)[(1+a)m+r−1−a]/r,
+residual root c=(r−1−a)/(1+a)∈[0,r−1].
+Thus arbitrary repeat of nonchain degree1 posets (e.g. V, Λ),
+chain ladders and ordinal sums preserves LC.
+
+R7-A10. Degree2 coefficient-only sufficient criterion.
+Q size r, h=r−2, W=1+a t+b t² (b>0):
+ Ω=binom(m+r−3,r−2)(A m²+B m+C)/(r(r−1)),
+ A=1+a+b, B=2r−3+a(r−3)−3b,
+ C=(r−2)(r−1)−a(r−2)+2b.
+Residual quadratic is positive at −h and 1:
+P(−h)=b(h+1)(h+2)>0, P(1)=r(r−1)>0. Both roots in (−h,1)
+iff B²≥4AC and −2A<B<2Ah (vertex inside plus endpoint positivity).
+Thus any realizable coefficients meeting these tests provide an
+LC-preserving degree2 parallel module. Concrete family: antichain3
+with arbitrary chain appended above/below by ordinal sum, r≥3,
+W=1+4t+t². A=6,B=6(r−3),C=(r−3)(r−4), Δ=12(r−3)(r−1)≥0,
+vertex in range. These connected nonchain Q can be inserted in parallel
+repeatedly. Not all Q known to meet criterion (no general root claim).
+Indecomposable higher-degree cores still open.
+Source R6-A08, standard order polynomial reciprocity;
+width2 established source https://arxiv.org/abs/2410.00127 .
+Root https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity .
+
+===========================================================================
+#24 — DeterminantalConjecture.determinantal_conjecture
+R7-A08. Exact maximally coupled pure-swap bridge closure, not perturbative.
+Keep vertex-disjoint simple occurrence cycles as R5. Allow unsafe
+temporal intercycle bridges (both endpoints strictly between their two
+own cycle edges) provided each is a pure swap (cosθ=0).
+Build H on occurrence cycles joined by unsafe pure-swap bridges.
+For fixed exterior minor I,J, feasible net edge flows differ only
+by binary cycle circulations. Zero-net-flow pure swap permits equal
+occupancies only (00 or11), since unequal occupancy forces transfer.
+At unsafe endpoints the alternatives of an unfixed cycle have opposite
+binary occupancy, so zero-flow pure swap imposes parity equality/
+inequality on two cycle bits, or fixes one if other fixed. Nonzero
+net flow fixes both participating occupancy bits. Intrinsic flow
+feasibility can also fix bits. Hence in each H-component inconsistent
+(no terms), all bits fixed, or exactly TWO compatible assignments,
+differing in ALL cycle bits of component.
+Safe bridges have at least one endpoint independent of its own bit,
+so factor amplitudes by component as R6; nonzero transfer constraints
+individually fix endpoint bits. Exterior signs and swap factors real
+up to fixed phases. If all original cycle oriented phase products
+are ±i and each H-component has odd cardinality, flipping that
+component has phase ratio purely imaginary (product of ±i or
+inverses), so its two alternatives' interference vanishes.
+More generally choose cycle phases in {±1,±i} with ODD number of
+imaginary products in each H-component (e.g. one ±i, rest real).
+Then criterion holds for ANY component cardinality, including two
+cycles with one real and one imaginary phase. Isolated cycles
+require ±i. Every free component has orthogonal phase alternatives;
+components factor and all interference cancels. Therefore for
+every I,J, squared minor exactly equals the probability from the
+SAME independent random transposition schedule of R5 (pure swaps
+deterministic). Simultaneous permutation coupling ⇒ Marcus–de
+Oliveira determinant convex hull for all complex spectra.
+Can combine with R6 residual weak unsafe bridges between components:
+treat collapsed free component as one binary alternative, intracomponent
+stay factors depend on its single bit; intercomponent bridge factors
+m_e(1+δ_e σ_iσ_j), so R6 subset-expansion error envelope applies if
+remaining phase products are still imaginary and fixed transfer
+constraints consistent. This last is conditional on retained factor
+structure; not exact all-interaction theorem.
+Generic 0<|cosθ|<1 unsafe and unrestricted unitary hull remain open.
+Root https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture ;
+prior paper donors R5/R6, no kernel run.
+
+===========================================================================
+#25 — WrittenOnTheWallII.GraphConjecture133.conjecture133
+R7-A12. Two-sided diameter-geodesic extension in bipartite C4-free graphs.
+Min degree δ, diameter D, keep original v0..vD, prepend j and append
+k vertices so induced path remains. At right endpoint, predecessor
+blocks 1; own appended + original vertices block ≤k: chord partner
+at even path distance≥4 (bipartite, C4 excludes2), original partner
+v_t requires t≥D−k−2 by avoiding shortcut. A chord to ith left
+extension gives original diameter shortcut of length i+k+2 unless
+i≥D−k−2; parity requires i≡D+k mod2. Thus at most
+ C(s)=max(0,floor((s−D+2)/2)+1), s=j+k,
+additional blocked vertices. Each can block at most one candidate
+by C4-freeness. Alternate shorter side k=floor(s/2), extension available
+whenever 1+floor(s/2)+C(s)<δ. Let s0 be first failure; path vertices
+≥D+1+s0. In particular D≥2δ gives C(s)=0 for s≤2δ−3,
+so path≥D+2δ−1. Direct exact formula also yields
+s0≥min(2δ−2, δ+floor(D/2)−3), combine one-sided R6.
+Thus closes irregular bipartite when avg degree≤D−rad+1+s0,
+notably avg degree≤2δ−1 for high diameter D≥2δ.
+R7-A13. If H induced bipartite min-degree-δ core and exterior y
+has distance ℓ≥1 to H, take shortest y→H path ending x. No H-vertex
+can be adjacent to earlier exterior vertex other than immediate
+predecessor of x (otherwise shorter route). That one blocks ≤1
+candidate by C4. Extend induced path in H at x; internal blockers
+at even distance≥4 plus predecessor and ≤1 extra exterior blocker.
+This reaches ≥2δ−1 core vertices, giving path(G)≥ℓ+2δ−1.
+With degree-core δ≥avgdeg/2 in bipartite case, closes if some such
+core and y satisfy dist(y,H)≥rad(G)+avgdeg−2δ+1.
+Not all irregular/nonbipartite cases.
+Root https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133 .
+
+===========================================================================
+#26 — Erdos128.erdos_128
+R7-A08. Exact critical C6 support: exclude all ≤2 active columns
+by balanced tripartite strict-degree obstruction.
+Use R6 boundary dual when critical set C exactly induced C6,
+every vertex has two C-neighbors, parity-pair types X_i,Y_i and
+opposite-pair Z_i, i=1,2,3. Write n=3m, |X_i|=|Y_i|=a_i,
+T=n(1/3−W), W=(1−z)/2, z=Σ|Z_i|/n>1/3. Then
+|Z_i|=a_i+T and m=a1+a2+a3+T. Edges between X_i,Y_i can occur
+only if a_i>T: both endpoints noncritical, each sees >T vertices
+of Z_i (other neighbor set ≤nW); triangle-free forces these disjoint,
+so a_i+T>2T. If a_i≤T, no such edge, each X_i/Y_i vertex has
+available neighbor count (nW−a_i)+(a_i+T)=m exactly, hence all
+allowed complete and every vertex critical; C exactly six implies
+a_i=1. Conversely if no same-index edge then a_i=1. Call a_i>T
+an active column. Since integer T≥1, inactive columns vanish in
+G−C. All remaining vertices noncritical and lose exactly2 neighbors,
+so H=G−C has δ(H)≥m−1>|H|/3, |H|=3(m−2).
+
+Key lemma: no triangle-free graph with a balanced tripartition and
+minimum degree >one third of order. Any same-part pair has a common
+neighbor by degree sum >2n'/3, so any maximal triangle-free extension
+preserves the coloring. By Chen–Jin–Koh theorem it is homomorphic to an
+Andrásfai graph F_d (bipartite maps d1); choose least d. This map
+surjective, since F_d minus any vertex maps to F_(d−1): delete 0,
+map indices1..3d−2 to i−1_{i≥d}−1_{i≥2d} modulo3d−4. Edges with
+differences d..2d−1 map to d−1..2d−3: min d cannot cross both cuts,
+max 2d−1 crosses both, next max crosses at least one.
+Maximality forces full blowup along homomorphism. No positive fiber
+splits among two parts, else all its neighbors lie in third of size
+n'/3, contradiction. Every color part maximal independent because
+any outside vertex with no neighbor there would have degree≤third
+part size. In F_d every maximal independent set is a d-consecutive
+cyclic interval (include 0, forward max a and backward max b in
+[0,d−1]; a+b≥d would be an edge, hence a+b≤d−1, maximality fills
+a d-interval). Such set is a neighborhood of a vertex. Surjective
+blowup gives that vertex degree n'/3, contradiction. Lemma proved
+relative to Chen–Jin–Koh DOI 10.1017/S0963548397003167,
+as stated in Bedenknecht et al https://arxiv.org/pdf/1609.05712 .
+
+If zero active columns, H just Z_i each size m−2, balanced.
+If one active i, color each Z_j by j; X_i (a_i−1 left) color j,
+Y_i color k (other indices). All color sizes m−2. If two active
+indices1,2, color Z_i by i, X1 color2,Y1 color3,X2 color1,Y2 color3.
+Same color sizes m−2; no conflicts since X-X/Y-Y nonedges and
+Xi,Yi only see Zi among Z. All cases contradict lemma.
+Thus any exact critical C6 with z>1/3 requires ALL three a_i>T,
+so W>3t where t=T/n ⇒ z<1/2. Entire z≥1/2 excluded, and R6 closes
+z≤1/3 (relative strict sparse-half preprint). Remaining genuinely
+three-active band 1/3<z<1/2, plus other critical supports and δ<1/3.
+
+R7-A09. Other boundary facts. For any index with w_i=a_i/n≥1/6,
+degree of noncritical u∈Z_j and v∈Z_k implies Z_i neighborhoods
+at least n(w_i−w_j)+1 and n(w_i−w_k)+1 respectively. If edge
+then disjoint gives 2w_i≤1/3−2/n impossible. Thus independent
+X_i∪Z_j∪Z_k size mass 2/3−W, closes when W≤4/15 (z≥7/15)
+using Razborov Thm3.1 independent set≥2/5 donor
+https://arxiv.org/abs/2104.09406 .
+At z>1/3 old uniform dual remains feasible for ANY ≥n/3
+independent-neighborhood zero-mass extension: independent C6 triplets
+only parity sides; any independent neighborhood containing such triplet
+cannot contain any vertex adjacent to it, so lies in X or Y union
+of mass W<1/3. All allowed new neighborhoods contain≤2 criticals;
+old λ(C)=2/6≤1/3 and μ=0. Thus no more such LP types will
+discharge this case. On H strict use Bispo–Mendonça–Mota
+https://arxiv.org/html/2612.17292v1 Thm1.1; add one parity triple
+of C with ≤|S| cross edges by averaging (each vertex of S has two
+C neighbors), no internal edges. Produces floor(n/2) set with
+e≤(n−6)²/50+floor((n−6)/2)=n²/50+.26n+O(1).
+This is only additive gap, not sharp closure for residual.
+Root https://lefttosolve.com/p/Erdos128.erdos_128 .
+
+===========================================================================
+#27 — Erdos568.erdos_568
+R7-A07. Size-linear target class for H5=K4 with one edge subdivided.
+For every m-edge no-isolate F admitting two-part partition A,B with
+Δ(F[A]),Δ(F[B])≤fixed b, R(H5,F)=O_b(m). Extends BGS Thm3
+bipartite-target case b=0 to bounded within-part degree.
+Let red G H5-free; hence K5-free. Iterate into neighborhood of
+maximum degree whenever Δ>η times current order, η=1/[1000(b+1)].
+Clique number decreases each step, ≤4 iterations retain ≥η^4 N_total
+and Δ≤η order. BGS Lemma2.2 regularize induced ≥1/6, giving
+Δ≤d log N and also Δ≤6η N. N still Θ_b(m) with constant freely large.
+Set S={pairs codeg≤2}, K_b=1000(b+1).
+Case1 |S|≥K_b N d logN: orient towards lower red degree, find x
+with ≥K_b d logN partners. Remove N(x), use BGS Lemma2.1
+(each partner ≤2 neighbors in N(x)) for X0⊂N(x) size≥D/3−1,
+D=deg x, Y0⊂S(x)\N(x) size≥(K_b−1)d logN/3−1,
+no red cross edges. Vertices of Y0 red degree≤D≤d logN,
+|Y0|≫bD. Red X0 C4-free, avg≤√|X0|+1; select half low internal
+degree subset X1 with Δ≤2(√|X0|+1). For D sufficiently large
+depending on b embed B0=top cross-degree vertices of B, min(|B|,
+floor(|X0|/4)), greedily into X1 (≤b red-neighbor exclusions of
+O(√|X0|), used <|X1|). For D≤C_b skip B0, later B cross costs
+≤mD=O_b(m). Embed A0=top cross-degree A, min(|A|,floor(|Y0|/2)),
+greedily into Y0 since bD≪|Y0|/2; all cross edges blue.
+Extend B\B0 first into low red-degree pool W size≥N/2, only
+A0 cross neighbors placed, count≤m/(|B0|+1), cost O_b(m)
+using D bound. Same-side neighbors each b global Δ≤N/100,
+used≤2m. Then A\A0 into W similarly, cross count≤m/(|A0|+1)
+and all B images degree≤max(Δ,2d)≤2d logN, cost O_b(m).
+Handles sufficiently large d; small d covered case3.
+Case2 |S|<K_bNd logN AND d≥C_b√(m logN): BGS §3 oriented
+outneighbor counting adjusts constants only; some outneighbor graph
+has size≥d/8 and avg O_b(√logN). Use Cor2.4 to embed highest-degree
+F core (size≤1/3 outneighbor count), then Lemma2.3 to extend; no
+bipartite requirement in this case.
+Case3 d≤C_b√(m logN): W low degree pool, induced avg d'.
+For d'≤√m/log N, Caro independent ≫N logN/√m ≥ const_b d.
+Otherwise use corrected hereditary triangle bound T≪N^(3/2)√d'
+from C4-free neighborhoods (T is per entire W). In AKS bound
+log d'−.5log(T/|W|)≥.75log d'−.25log N−O(1)≫logN
+for d'≥√m/log N, N=Θ_b(m); independent α≫N logN/d'≫_b d.
+Then embed highest-degree F core and greedy extension by BGS Lem2.3.
+All constants handled by large N/m; finite small cases absorb.
+This is a new size-linear target subclass, not general H5 size-linear
+or full Erdős implication.
+Primary BGS https://arxiv.org/html/2202.10388 §2–3,
+R6 arbitrary-target bound retained.
+Root https://lefttosolve.com/p/Erdos568.erdos_568 .
+
+===========================================================================
+#29 — wilson-countably-categorical-locally-nilpotent-groups
+R7-A07. Exponential nilpotency-class growth of finite witnesses from
+uniform verbal width, strengthens R6 derived-length obstruction.
+Let Q nontrivial perfect characteristic-simple locally finite
+omega-categorical p-group, exponent p^e. For every j=1..e−1,
+Q^(p^j)=Q (characteristic nontrivial); finite 1-orbits force width
+w_j for products of p^j-th powers. Recursively express fixed x≠1
+as product of such words to depth t. At most w_j^t generators
+(leaves) form finite p-group H_t containing x. Since Zassenhaus
+D_n^p⊂D_(pn) and [D_n,D_m]⊂D_(n+m), x∈D_(p^(jt))(H_t).
+Jennings/Lazard formula D_n=∏_{i p^u≥n} γ_i(H_t)^(p^u);
+exponent p^e means u<e for nontrivial term. Thus class(H_t)≥
+p^(jt−e+1) whenever exponent positive.
+Also local nilpotency and finite 2-orbits give uniform Engel bound.
+Choose largest nonidentity Engel word E_r(x,y)=[x,_r y];
+its values and inverses generate characteristic subgroup=Q with
+finite width w_r. Recursively expand fixed nonidentity element to
+depth t, at most (2w_r)^t leaves. Nested commutator weight gives
+x∈γ_((r+1)^t)(H), so class≥(r+1)^t even in exponent-p case.
+General nonidentity commutator word weight L in k variables with
+verbal width w likewise yields c((kw)^t)≥L^t.
+Contrasting upper in abelian-normal branch: if nontrivial abelian
+normal A exists, Aut-translates generate Q; uniform finite width b
+for products of these translates by finite 1-orbits. Every n-generator
+subgroup lies in product of ≤bn abelian normal subgroups, class≤bn
+(Fitting bound: a commutator from more than bn factors repeats an
+index, then cumulative commutator in that abelian normal subgroup
+vanishes; standard expansion). Compare exponential growth: necessary
+w_j≥p^j for every j<e, 2w_r≥r+1, general kw≥L for this branch.
+Uniform refinement: all nonidentity words simultaneously share a finite width W, since inverse-closed value sets are among finitely many Aut-invariant unions of 1-orbits, all generate Q by characteristic simplicity. Also element normal closures have uniform conjugacy width: stabilizer Aut(Q)_a has finitely many 1-orbits, ascending products of conjugates of a^{±1} stabilize at finite V(a); finitely many 1-orbits of a give universal V. No assertion Q simple. No such upper available in branch without abelian normal subgroup;
+widths need not be small. These exclude small verbal-width slices
+rather than Q globally. R6 exponential finite rank and pseudofinite
+obstruction preserved. Exact WX29 still exclude Q.
+Primary Zassenhaus formula Aschenbrenner–Friedl §1.1.4
+https://www.mat.univie.ac.at/~maschenbrenner/pdf/virt_res_p.pdf ;
+Wilson soluble donor and Engel cases d'Elbée
+https://arxiv.org/html/2608.15664v2 .
+Root https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups .
+
+===========================================================================
+#30 — CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+R7-A07. Distinct-small-prime multi-product relation statistics modulo3,
+arbitrary fixed log-power accuracy, without replacement.
+On good discriminants of R6 (BTT donor) L=# small primes≤c log X,
+S~L/2 split primes, V=Cl/3Cl. For nontrivial χ on V let
+a_χ(p)=(χ(v_p)+χ(−v_p))/2∈{1,−1/2}, avg O(L^-1/4).
+Sample t distinct split primes uniformly without replacement, each
+independently oriented ±. Product class ν_t Fourier is normalized
+sum over ordered distinct p_i of ∏a_χ(p_i). Inclusion-exclusion
+on partitions P of [t] gives numerator
+ Σ_P μ(P)∏_{B∈P} Σ_p a_χ(p)^|B|,
+ μ(P)=∏_B(-1)^(|B|−1)(|B|−1)!.
+If s singleton blocks, singleton sums O(S L^-1/4), others≤S.
+After divide (S)_t each term is O_t(L^-s/4 S^(#P−t))
+≤O_t(L^-t/4) since t−#P≥(t−s)/2. Hence all nontrivial Fourier
+coefficients O_t(L^-t/4), stronger than crude without-replacement
+TV O(1/L). For r disjoint t-tuples chosen jointly without replacement,
+same argument with aχ_i per slot; ignore trivial slots by marginal
+symmetry; any nontrivial joint char activates ≥t slots.
+Therefore joint Fourier O_{t,r}(L^-t/4). Fourier inversion on V^r
+relative error O_{t,r}(|V|^r L^-t/4), all targets, including
+joint cube relations and every quotient-coset family.
+DH average |V|→2, discard |V|>L^A on O(X L^-A) fields; choose
+fixed t>4A(r+1), gives relative error O(L^-A) simultaneously
+every r-tuple target on a density-one family of fields.
+Actual distinct-prime relation frequencies mod3, not distribution
+of V itself, lattice of relations, or p^j exponent≥9 / arbitrary p.
+Published BTT Thm1.3 https://arxiv.org/pdf/2107.12819 ; R6 DH mean.
+Full exact CL remains open. Root
+https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture .
+
+===========================================================================
+#31 — Erdos323.erdos_323.parts.i
+R7-A07. All-k complementary-product fiber identity.
+For k≥3 and x∈[0,M]^k integers, p_j=Σx_i^j, e_j elementary
+symmetric, S=p1. Fix p1,...,p_(k−2),p_k. Newton identities
+determine e1,...,e_(k−2); p_(k−1)=fixed+(-1)^k(k−1)e_(k−1).
+Substitute in p_k identity: e_k−S e_(k−1) fixed (both coefficients k).
+Then monic P_x(T)=∏(T−x_i) has P_x(S)=∏(S−x_i) determined
+by fixed moments. If at least two positive coordinates, all S−x_i
+positive and product≤(kM)^k. Any y with same joint moments gives
+ordered factorization of same integer into k positive factors, ≤
+τ_k(P_x(S))=O_{k,ε}(M^ε) by divisor bound. If product0, at most
+one nonzero coordinate, fixed p_k determines it (≤k permutations).
+Hence uniform subpower joint moment fiber multiplicity for all k.
+More generally for x fixed and allowed lower moment discrepancy
+vectors H⊂Z^(k−2), number of y with p_k(y)=p_k(x) and lower
+difference in H is O_{k,ε}(|H| M^ε); aggregate collisions
+O(M^(k+ε)|H|). Equal-sum cubic collisions close O(M^(3+ε)) even
+far coordinate changes; formula 3∏(S−x_i)=S³−p3. For |sum
+difference|≤(log M)^A same energy order. Full root residual:
+control across many lower-moment tuples, not within fibers.
+R7-A08. Near-common-center box all-k localized image scale.
+Let x_i=A+a_i, 0≤a_i≤H≤c_k A^(1/(k−1)), A large, c_k small.
+Equal kth sums gives
+Σ_{j=1}^k binom(k,j) A^(k−j) Δp_j(a)=0.
+Induct j=1..k−2: after earlier moments vanish, dominant
+integer coefficient A^(k−j) binom(k,j) Δp_j. Remaining abs
+≤C_k A^(k−j−1)H^(j+1)<A^(k−j) since H^(k−1)≪A.
+Therefore all lower j≤k−2 equal. Binomial expansion transfers
+these equalities to actual x=A+a; p_k(x) equal by premise,
+so R7-A07 gives multiplicity O_{k,ε}(A^ε). Equivalently remaining
+kAΔp_(k−1)(a)+Δp_k(a)=0 fixes e_k−[S+(k−1)A]e_(k−1)
+and complementary shifted product. At H~A^(1/(k−1)) this gives
+local image ≫H^(k−ε), after renaming ε. Tighter H≤c A^(1/k)
+forces all power sums j≤k (exact multiset). Scoped local density
+only, no global full-box conclusion for all k.
+Root https://lefttosolve.com/p/Erdos323.erdos_323.parts.i .
+
+===========================================================================
+#32 — Erdos483.erdos_483
+R7-A07. Bounded average run complexity suffices, exact spectral boundary.
+In Schur-free [1,N], R_i maximal consecutive runs per nonempty
+color, s_i first occurrence. Every run length≤s_i (else two
+points differ by s_i, forming triple). Order s_i increasing;
+M_0=1,M_i=1+Σ_{j≤i}R_j s_j. Before s_i, all points earlier colors,
+so s_i≤M_(i−1) and M_i≤(1+R_i)M_(i−1).
+Exactly N+1≤∏(1+R_i)≤(1+ΣR_i/k)^k (pad empty colors).
+Thus bounded average runs exponential threshold, regardless density.
+R6 symmetric B_i⊂F_p, p>3N, normalized Fourier mass μ_i and
+density α_i; cyclic d=1 runs = |B_i|−|B_i∩(B_i+1)|
+=p α_i(1−μhat_i(1))=2R_i. So bounded Σ p α_i(1−μhat_i(1))
+=O(k) is explicit sufficient weighted spectral translation defect.
+Common dilation d and covered prefix jd,1≤j≤L<p (in ±[1,N]):
+same first-occurrence induction using cyclic d-runs of symmetric
+sum-free colors, each length≤first gap s_i (else diff s_i d).
+Even if a run intersects prefix twice total length≤run length.
+L+1≤∏(1+R_i(d)) for colors appearing; L≥N^δ yields
+exponential threshold under bounded average runs.
+R7-A08. Partial good-color theorem with one Ramsey factor.
+Choose arbitrary r bad colors; R total runs of remaining good colors.
+Each good run [a,b] has b−a+1≤s_i≤a, so b≤2a−1.
+Color vertices {0,...,N} by floor(x/a) mod3 for each run,
+product ≤3^R classes. Same class differences either <a (same block)
+or ≥2a+1 (block gap≥3), never in [a,b]. Largest class size
+≥(N+1)/3^R, all intra-class differences only bad colors; edge-difference
+coloring prohibits monochromatic triangles by Schur equality.
+Hence N+1≤3^R(R_r(3)−1)≤3^R e r! (r≥1; r0 factor1).
+If O(k) total runs among all but O(k/log(k+1)) arbitrary colors,
+then N≤exp(O(k)), no density or common frequency carrier required.
+Singleton good run can use mod2 instead of3. More generally cover union of good positive differences by arbitrary integer bands [a_j,b_j], holes and mixed colors allowed. Use floor(x/a_j) mod c_j with c_j=ceil(b_j/a_j)+1; same-color distances <a_j or ≥(c_j−1)a_j+1>b_j. Thus N+1≤∏c_j·(R_r(3)−1), log-cost Σ log c_j=O(k) enough, including O(k) factor-two bands. No assumption actual runs. General coloring
+has no proved bounded variation/run guarantee, so full root open.
+Root https://lefttosolve.com/p/Erdos483.erdos_483 .
+
+===========================================================================
+#33 — gillibert-ggraph-lovasz
+R7-A12. Central-kernel voltage SPLICING, any finite central K.
+Let K≤Z(G), all tagged H_s∩K=1, fixed quotient Hamilton cycle of
+length m≥3 retaining distinct tags. Label fibers of quotient vertices
+by additive k∈K using coset reps. For edge i, allowable lift transitions
+exactly k→k+v_i+D_i, D_i subgroup of K. Reason the intersection
+I_i of projected cyclic subgroups has unique homomorphic lifts
+to both originals, differing by central elements; their difference
+is homomorphism I_i→K, D_i its image. Baseline common point supplies
+v_i, all other witnesses differ by D_i,
+|D_i|=|I_i|/|H_s∩H_t|. Let v=Σ v_i.
+Lifted subgraph on these cycle interfaces has Hamilton cycle iff
+L=⟨v,D_1,...,D_m⟩=K. Necessity: subtract baseline prefix from
+each layer label, edges preserve L-cosets (including wrap).
+Sufficiency: choose baseline perfect matching at each interface,
+giving disjoint directed cycles. If two cycles have source labels
+k,k' in same D_i coset at layer i, swap their successors; allowable
+target sets identical, matching stays valid and cycles MERGE.
+Repeat until no merge. Then each cycle's S_i at layer i is union
+of full D_i cosets. Since matches biject shifted cosets, S_(i+1)=S_i+v_i.
+Consequently S_0 invariant under every D_i and v; if L=K,
+S_0=K, contradiction to >1 cycle. Thus single Hamilton cycle.
+Strict beyond cyclic-prime generator walk and works even noncyclic K.
+In cyclic K, coset v+ΣD_i contains generator iff v generates
+quotient by ΣD_i (CRT); splicing removes cyclicity requirement.
+
+R7-A13. Q=F_p², all tags order p injective, exactly two projected
+directions, tags generate G, central kernel. Alternate row and
+column line-cliques in quotient cycle, traverse each line clique
+in fixed tag order. All within-direction lift differences generate
+central subgroup D of K and appear as edge options along cliques
+(telescoping homomorphic lifts). In G/D all tags collapse to two
+H=⟨x⟩,J=⟨y⟩, x^p=y^p=1, and central z=[x,y]. Every word
+normal form x^r y^c z^t proves K/D=⟨z⟩, z^p=1; trivial or order p.
+For abelian G, K=D, splicing unconditional regardless rank.
+In nonabelian class, arrange row-cliques c_i and column-cliques r_i
+in arbitrary alternating permutation orders. Within-direction
+transitions have zero voltage mod D, crossing at (r_i,c_i)
+gives central voltage z^(r_i c_i) using x^r y^c=z^(rc)y^c x^r;
+return gives z^(-r_i c_(i+1)). Total v modD exponent
+Σ_i r_i(c_i−c_(i+1)). For p≥5 choose nonarithmetic cyclic
+c list 0,2,1,3,4,...; at least two differences unequal.
+Swapping their r labels changes sum by nonzero value, so one
+ordering nonzero. For p2 unique difference list both1, sum r=1.
+Hence generator of K/D and splice joins all fibers for p2 or
+p≥5. For p3 all cyclic permutations constant differences, sum r=0;
+this particular alternating clique-cycle route not sufficient if
+K/D nontrivial. R7-A14 handles p3 via G/D quotient instead. If z
+nontrivial then G/D is Heisenberg H3 (27 normal forms distinct).
+Two-tag Ggraph has 18 vertices, row R(c,t) and column C(r,k)
+adjacent iff k=t+rc mod3. Explicit Hamilton cycle:
+R00,C00,R10,C11,R01,C01,R11,C12,R20,C21,R12,C10,R21,C22,R02,C02,R22,C20,R00.
+Parent exact direct adjacency replay: all 18 distinct vertices and
+18 edges satisfy equation including wrap. In G/D repeated tags
+have identical subgroup per direction; expand each row/column vertex
+into ordered clique of all tags by R6 domination. Apply central
+splicing with kernel D and quotient G/D: consecutive tag differences
+in each clique generate D, hence full lift. If K/D trivial use
+K_{3,3} cycle similarly. Therefore all primes p in two-direction
+central extension class closed. General arbitrary tags/quotients remain open.
+Root https://lefttosolve.com/p/gillibert-ggraph-lovasz .
+R6 voltage lift donor, no CI or external solution.
