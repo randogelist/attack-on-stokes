@@ -22,7 +22,7 @@ def dropNew {α : Type*} (t : ℕ) (v : Fin (t + d) → α) : Fin d → α :=
 theorem dropNew_pad {α : Type*} [Zero α] (t : ℕ) (v : Fin d → α) :
     dropNew (d := d) t (pad t v) = v := by
   funext i
-  exact Fin.append_right _ _ i
+  simp only [dropNew, pad, Fin.append_right]
 
 theorem pad_injective {α : Type*} [Zero α] (t : ℕ) :
     Function.Injective (pad (d := d) (α := α) t) := by
