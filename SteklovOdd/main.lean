@@ -956,4 +956,31 @@ theorem sun_minimizer_threshold {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E 
 
 #print axioms sun_minimizer_threshold
 
+/-- The trace of every minimizing indicator satisfies both a selection
+rule and the Euler equation against every polynomial. -/
+structure SunOptimalTrace (α : ℝ) (E : Set ℝ) (f : ℝ → ℝ) (q : ℝ) : Prop where
+  limit : SunTraceLimit (steklovEig 1 E) f
+  unit : sunTraceVariance (2*Real.pi*α) E f = 1
+  maximum : ∀ Γ, Admissible α Γ → sunTraceVariance (2*Real.pi*α) Γ f ≤ 1
+  threshold : ∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+    (q < (f x - (∫ y in E, f y)/(2*Real.pi*α))^2 → x ∈ E) ∧
+    ((f x - (∫ y in E, f y)/(2*Real.pi*α))^2 < q → x ∉ E)
+  euler : ∀ p : ℕ → TrigPoly,
+    Tendsto (fun n => dirichletEnergy (p n)) atTop (𝓝 (steklovEig 1 E)) →
+    Tendsto (fun n => ∫ x in Set.Ico (0 : ℝ) (2*Real.pi),
+      ((trigEval (p n) x - (p n).1 0) - f x)^2) atTop (𝓝 0) →
+    ∀ v : TrigPoly, Tendsto (fun n => energyPair (p n) v) atTop
+      (𝓝 (steklovEig 1 E * sunCov (2*Real.pi*α) E f (trigEval v)))
+
+theorem sun_optimal_trace {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set ℝ}
+    (hE : Admissible α E)
+    (hmin : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    ∃ f q, SunOptimalTrace α E f q := by
+  obtain ⟨f, hf, he, hu, q, hq⟩ := sun_minimizer_threshold ha hE hmin
+  exact ⟨f, q, hf, he, hu, hq, fun p hp ht =>
+    sun_euler_limit (p := p) (mul_pos Real.two_pi_pos ha.1) hE.1 hE.2.1 hE.2.2
+      hf.square he hp ht⟩
+
+#print axioms sun_optimal_trace
+
 end SteklovOdd

@@ -30,6 +30,7 @@ private theorem sun_row_square {ν : Measure ℝ} {v z : ℝ → ℝ}
         linarith only [mul_nonneg (neg_nonneg.mpr hy) (sq_nonneg ((B+1)*v y + Y))]
     have hi := integral_mono (h.const_mul (2*(B+1)*Y))
       ((he.const_mul ((B+1)^2)).add (hz.abs.const_mul (Y^2))) hb
+    simp only [Pi.add_apply] at hi
     rw [integral_const_mul, integral_add (he.const_mul ((B+1)^2)) (hz.abs.const_mul (Y^2)),
       integral_const_mul, integral_const_mul] at hi
     change 2*(B+1)*Y * Y ≤ (B+1)^2 * (∫ y, v y ^ 2 * |z y| ∂ν) + Y^2 * B at hi

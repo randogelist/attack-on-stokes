@@ -17,7 +17,7 @@ structure SunTraceLimit (L : ℝ) (f : ℝ → ℝ) : Prop where
     Tendsto (fun n => ∫ x in Ico (0 : ℝ) (2*Real.pi),
       ((trigEval (p n) x - (p n).1 0) - f x)^2) atTop (𝓝 0)
 
-private theorem sun_limit_variance {p : ℕ → TrigPoly} {f : ℝ → ℝ} {m : ℝ}
+theorem sun_limit_variance {p : ℕ → TrigPoly} {f : ℝ → ℝ} {m : ℝ}
     (hm : 0 < m) (hf : MemLp f 2 (volume.restrict (Ico (0 : ℝ) (2*Real.pi))))
     (ht : Tendsto (fun n => ∫ x in Ico (0 : ℝ) (2*Real.pi),
       ((trigEval (p n) x - (p n).1 0) - f x)^2) atTop (𝓝 0))

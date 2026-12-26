@@ -239,3 +239,6 @@ import Spine.SunTraceDensity
 import Spine.SunRowL2
 import Spine.SunColumns
 import Spine.SunArcRegular
+import Spine.SunEuler
+import Spine.SunAxisCut
+import Spine.SunMassLength
