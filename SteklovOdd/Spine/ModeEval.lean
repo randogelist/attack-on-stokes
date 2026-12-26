@@ -29,7 +29,7 @@ theorem eval_baseMode_anti {r : ℕ} (hr : 0 < r) (a : ℕ →₀ ℝ) (x : ℝ)
       (modeFreq r l : ℝ) * x + Real.pi + l * (2 * Real.pi) := by
     simp only [modeFreq, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, Nat.cast_one]
     field_simp
-    <;> ring
+    ring
   rw [he, Real.cos_add_nat_mul_two_pi, Real.cos_add_pi, mul_neg]
 
 private theorem weighted_add (f g : ℕ →₀ ℝ) (w : ℕ → ℝ) :
