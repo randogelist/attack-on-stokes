@@ -1,5 +1,6 @@
 import Spine.SunBalance
 import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-! Reflection across the gap. The hypotheses here are a single
 unreflected integral equation and a quadratic bound. -/
@@ -32,7 +33,7 @@ theorem reflected_ae (h : SunArcTrace d a τ u z)
   have ha := h.separated
   have h₁ := hi.1
   have h₂ := hi.2
-  exact ⟨hx ⟨by linarith, by linarith⟩, hx' ⟨by dsimp; linarith, by dsimp; linarith⟩⟩
+  exact ⟨hx ⟨by linarith, by linarith⟩, hx' ⟨by linarith, by linarith⟩⟩
 
 theorem kernel_bounds (h : SunArcTrace d a τ u z) :
     ∀ᵐ x ∂sunGapMeasure d a, ∀ᵐ y ∂sunGapMeasure d a,
@@ -40,7 +41,7 @@ theorem kernel_bounds (h : SunArcTrace d a τ u z) :
   filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := d) (b := a))]
     with x hx
   have hn : ∀ᵐ y ∂(volume : Measure ℝ), x ≠ y := by
-    have hh : ∀ᵐ y ∂(volume : Measure ℝ), y ≠ x := by simp
+    have hh : ∀ᵐ y ∂(volume : Measure ℝ), y ≠ x := Measure.ae_ne volume x
     exact hh.mono fun _ hy => Ne.symm hy
   filter_upwards [ae_restrict_mem (μ := volume) (measurableSet_Ioo (a := d) (b := a)),
     ae_restrict_of_ae hn] with y hy hne

@@ -709,4 +709,42 @@ theorem sun_iff_uniform_variance : CX_SUN_1 ↔
 
 #print axioms sun_iff_uniform_variance
 
+/-- A sharp constant for every finite trace and a uniform improvement
+for each individual competitor outside the rotation class. -/
+def SunVarianceCriterion : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+    ∃ L : ℝ, oddCosInf α ≤ L ∧
+      (∀ p : TrigPoly, L * sunVariance Γ p ≤ dirichletEnergy p) ∧
+      (L = oddCosInf α → ∃ β : ℝ, volume (Γ \ rotSet β (symArcs α 2)) = 0 ∧
+        volume (rotSet β (symArcs α 2) \ Γ) = 0)
+
+theorem sun_full_iff_variance : CX_SUN_1_FULL ↔ SunVarianceCriterion := by
+  have hv {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {Γ : Set ℝ} (had : Admissible α Γ) :
+      0 < volume Γ := by
+    rw [had.2.2]
+    exact ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ha.1)
+  constructor
+  · intro h α ha Γ had
+    refine ⟨steklovEig 1 Γ, (symmetric_first_eq_oddCosInf ha).ge.trans (h.1 α ha Γ had),
+      (first_lower_iff_variance had.1 had.2.1 (hv ha had)).mp le_rfl, ?_⟩
+    exact fun he => h.2 α ha Γ had (he.trans (symmetric_first_eq_oddCosInf ha).symm)
+  intro h
+  constructor
+  · intro α ha Γ had
+    obtain ⟨L, hl, hu, _⟩ := h α ha Γ had
+    rw [symmetric_first_eq_oddCosInf ha]
+    exact hl.trans ((first_lower_iff_variance had.1 had.2.1 (hv ha had)).mpr hu)
+  · intro α ha Γ had he
+    obtain ⟨L, hl, hu, hr⟩ := h α ha Γ had
+    rw [symmetric_first_eq_oddCosInf ha] at he
+    exact hr (le_antisymm (((first_lower_iff_variance had.1 had.2.1 (hv ha had)).mpr hu).trans
+      he.le) hl)
+
+theorem target_of_sun_variance (h : SunVarianceCriterion) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_full (sun_full_iff_variance.mpr h)
+
+#print axioms sun_full_iff_variance
+#print axioms target_of_sun_variance
+
 end SteklovOdd

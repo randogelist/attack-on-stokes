@@ -210,3 +210,5 @@ import Spine.SunNegative
 import Spine.SunBalance
 import Spine.SunVariance
 import Spine.SunGap
+import Spine.SunReflect
+import Spine.SunPolar
