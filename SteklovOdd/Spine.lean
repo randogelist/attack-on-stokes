@@ -13,6 +13,8 @@ import Spine.BandMatrix
 import Spine.BandProfile
 import Spine.BandSplit
 import Spine.BandVariation
+import Spine.CenterContinuity
+import Spine.CenterScale
 import Spine.Concavity
 import Spine.ConeDefs
 import Spine.ConeEndpoint
@@ -107,6 +109,7 @@ import Spine.PenultimateCubic
 import Spine.ProfileBounds
 import Spine.ProfileGap
 import Spine.ProfileOrder
+import Spine.RationalVectors
 import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
@@ -142,6 +145,7 @@ import Spine.TailBound
 import Spine.TailParity
 import Spine.TailThreshold
 import Spine.ThreeMode
+import Spine.TraceScreen
 import Spine.TrialTools
 import Spine.TwoMode
 import Spine.WeakLower
