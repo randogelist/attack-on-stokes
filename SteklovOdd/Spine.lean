@@ -217,3 +217,5 @@ import Spine.SunThreshold
 import Spine.SunArcTransfer
 import Spine.SunRotate
 import Spine.SunOddTest
+import Spine.SunOddTrial
+import Spine.SunDual

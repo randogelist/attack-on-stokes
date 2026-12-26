@@ -7,7 +7,7 @@ namespace SteklovOdd
 
 open Set Filter MeasureTheory
 
-structure SunArcSystem (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop where
+structure SunArcEquations (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop where
   order : 0 ≤ d
   width : d < a
   separated : a < (Real.pi+d)/2
@@ -23,6 +23,9 @@ structure SunArcSystem (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop where
   scale : 0 < k
   nonnegative : ∀ᵐ y ∂volume.restrict (Ioo (0 : ℝ) Real.pi), 0 ≤ z y
   equation : ∀ᵐ x ∂volume.restrict (Ioo (0 : ℝ) Real.pi), SunLogRow d a τ k z x
+
+structure SunArcSystem (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop
+    extends SunArcEquations d a τ k u z where
   dual : SunDualData (sunGapMeasure d a) sunD (sunC d) (sunSlopeDiff d z) k
 
 theorem SunArcSystem.zero_gap {d a τ k : ℝ} {u z : ℝ → ℝ}

@@ -10,11 +10,14 @@ open Filter MeasureTheory
 
 noncomputable def sunNeg (q : ℝ → ℝ) (x : ℝ) : ℝ := max (-q x) 0
 
-structure SunDualData (μ : Measure ℝ) (D C : ℝ → ℝ → ℝ) (q : ℝ → ℝ) (k : ℝ) : Prop where
+structure SunRowIntegrable (μ : Measure ℝ) (D C : ℝ → ℝ → ℝ) (q : ℝ → ℝ) : Prop where
   rowC : ∀ᵐ x ∂μ, Integrable (fun y => C x y * q y) μ
   rowD : ∀ᵐ x ∂μ, Integrable (fun y => D x y * sunNeg q y) μ
   square : Integrable (fun x => sunNeg q x ^ 2) μ
   quad : Integrable (fun x => sunNeg q x * ∫ y, D x y * sunNeg q y ∂μ) μ
+
+structure SunDualData (μ : Measure ℝ) (D C : ℝ → ℝ → ℝ) (q : ℝ → ℝ) (k : ℝ) : Prop
+    extends SunRowIntegrable μ D C q where
   dual : (∫ x, sunNeg q x * (∫ y, D x y * sunNeg q y ∂μ) ∂μ) ≤
     k * ∫ x, sunNeg q x ^ 2 ∂μ
 
