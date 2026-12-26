@@ -246,3 +246,5 @@ import Spine.SunAxisMass
 import Spine.SunAxisLevels
 import Spine.SunAxisOrdered
 import Spine.SunReflectOrder
+import Spine.SunKrad
+import Spine.SunPotentialModes
