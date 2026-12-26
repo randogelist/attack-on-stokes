@@ -1,7 +1,7 @@
 import Spine
 
 /-! The exact goal and a conditional assembly of its two conclusions.
-All three geometric estimates remain explicit inputs. -/
+The geometric and spectral hypotheses remain explicit. -/
 
 namespace SteklovOdd
 
@@ -97,5 +97,39 @@ theorem comparison_of_reflected_trials {k : ℕ} (hk : Odd k) (hk' : 0 < k)
     ⟨v, hv.transfer had.1 hvol⟩ (continuousOn_trialQuot had.1)
     (fun u _ => moving_of_reflected hk' ha.1 had.1 had.2.1 had.2.2 hd hpos hq he
       (fun t ht => (hsupport t ht).1) hr u) htrials
+
+/-- Weight assigned to each sector by the tangent partition. -/
+noncomputable def cutStep (k : ℕ) (F : ℝ → ℝ) (α : ℝ) : ℝ :=
+  (2 * Real.pi * F α) / ((k : ℝ) + 1)
+
+/-- Conditional reduction of the exact disk statement. The scalar curvature,
+local reflected estimate, finite orthogonal approximants and geometric
+rigidity are supplied separately. No spectral attainment is assumed of a
+finite trial tuple. -/
+theorem target_of_reflected_orthogonal (F : ℝ → ℝ)
+    (hF : ContinuousOn F (Set.Icc 0 1))
+    (hdd : ∀ t ∈ Set.Ioo (0 : ℝ) 1, deriv (deriv F) t < 0)
+    (hzero : F 0 = 0)
+    (hs : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∃ s : ℝ, HasDerivAt F s α ∧ 0 ≤ s)
+    (hr : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      ∀ p : TrigPoly, ReflectedBound (diskDensity Γ) F p)
+    (hu : ∀ k : ℕ, 3 ≤ k → Odd k → ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ ε : ℝ, 0 < ε →
+      ∃ u : Fin (k + 1) → TrigPoly,
+        OrthogonalTrial (symArcs α (k + 1)) u (Real.pi / cutStep k F α + ε))
+    (hrigid : ∀ k : ℕ, 3 ≤ k → Odd k → ∀ α ∈ Set.Ioo (0 : ℝ) 1,
+      ∀ Γ, Admissible α Γ → steklovEig k Γ = Real.pi / cutStep k F α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) :
+    Target := by
+  intro k hk ho α hα hα' Γ hsub hm hv
+  have ha : α ∈ Set.Ioo (0 : ℝ) 1 := ⟨hα, hα'⟩
+  have had : Admissible α Γ := ⟨hsub, hm, hv⟩
+  obtain ⟨s, hder, hpos⟩ := hs α ha
+  have hQ : ((k : ℝ) + 1) * cutStep k F α = 2 * Real.pi * F α :=
+    mul_div_cancel₀ _ (add_pos_of_nonneg_of_pos (Nat.cast_nonneg k) one_pos).ne'
+  have hk' : 0 < k := lt_of_lt_of_le (by decide : 0 < (3 : ℕ)) hk
+  obtain ⟨hle, heq⟩ := comparison_of_reflected_trials ho hk' ha had hF hdd hzero
+    hder hpos hQ (hr α ha Γ had) (symmetric_upper_trials (hu k hk ho α ha))
+  exact ⟨hle, fun h => hrigid k hk ho α ha Γ had (heq h)⟩
 
 end SteklovOdd

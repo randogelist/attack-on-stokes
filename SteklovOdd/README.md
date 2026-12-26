@@ -8,20 +8,43 @@ keeps the definitions and the type of the original endpoint. It records that
 type as a proposition. [main](main.lean) names it `SteklovOdd.Target` and
 gives a conditional assembly. No proof of the whole conjecture is claimed.
 
-## Native build
+## Current entry points
 
-| Item | Selection |
+The aggregate target is `+main:leanArts` in package `SteklovOdd`, on Leaner 1
+with Lean 4.33.0 and the locked local `NativeMathlib433`. A named module in
+the table can also be requested as `+Spine.Module:leanArts`. Compatible
+artifacts stay on E. Each work result belongs to one source revision.
+
+For $m=k+1$ and $q=2πF(α)/m$, start at
+[`target_of_reflected_orthogonal`](main.lean). It gives the exact proposition
+from four groups of hypotheses. For comparison alone, use
+`comparison_of_reflected_trials`, which accepts general upper approximants
+and determines the common value $π/q$ at equality.
+
+| Input to the conditional argument | What remains to prove in Lean |
 |---|---|
-| Package and target | `SteklovOdd` and `+main:leanArts` |
-| Worker | `leaner-e-01` only |
-| Foundation | Lean 4.33.0 and the source revision's locked `NativeMathlib433` |
-| Coverage | 12 modules under [Spine](Spine), [aggregate](Spine.lean) and [main](main.lean) |
-| Scope | 39 public theorems, one private lemma and 27 signature checks, prepared for a native work check |
+| Scalar function $F$ | Establish continuity on $[0,1]$, $F(0)=0$, negative second derivative in the interior, and interior derivatives with nonnegative slope. For the proposed function $1/σ₁(I_t^2)$ this includes the first-mode and folded-operator arguments. |
+| [`ReflectedBound`](Spine/SectorPartition.lean) | For each polynomial construct a periodic angular energy density with the correct integral. Prove the local weighted estimate on each proper subarc with zero mean, including fractions 0 and 1. |
+| [`OrthogonalTrial`](Spine/DiagonalTrials.lean) | For every positive tolerance construct a real tuple on the symmetric arcs, orthogonal for mass and energy, with positive diagonal masses and the required diagonal energy bounds. Identify the modes and prove the truncation limit. |
+| Equality classification | Prove equality at $π/q$ implies a common rotation modulo the two stated null differences. This needs the geometric equality cases and their compatibility. |
 
-The aggregate requests the selected import trees once. It leaves compatible
-outputs on E. Individual rows can be isolated with the corresponding
-`+Spine.Module:leanArts` target. Cache availability and native success
-require a matching worker record.
+## Precompilation map
+
+| Route | Named targets | Result in source |
+|---|---|---|
+| BX01 · quotient | [TrialBounds](Spine/TrialBounds.lean), [TrialContinuity](Spine/TrialContinuity.lean) | The union of the supports controls every linear combination. Continuity on the coefficient sphere gives bounded trial values. |
+| BX01 · nonempty family | [TrialExistence](Spine/TrialExistence.lean) | `TrialInjective.transfer` uses finitely many zeros of a nonzero analytic trace on a compact period. One upper trial at tolerance 1 works on the competitor as well. |
+| BX02–BX05 · scalar estimates | [Inventory](Spine/Inventory.lean), [Resolvent](Spine/Resolvent.lean), [Concavity](Spine/Concavity.lean) | Signature checks, scalar gap and curvature implications, and a strict tangent with positive intercept. The operator estimates are hypotheses. |
+| BX06 · density and cuts | [PeriodDensity](Spine/PeriodDensity.lean), [WeightedCuts](Spine/WeightedCuts.lean), [CutTools](Spine/CutTools.lean) | The half-open indicator is lifted periodically. Inverting its affine weighted primitive gives continuous strictly increasing cuts and the exact sector cost. |
+| BX06 · common zero | [MovingCuts](Spine/MovingCuts.lean), [TraceMoments](Spine/TraceMoments.lean), [Determinant](Spine/Determinant.lean) | A step cycles the moment rows, including the wraparound row. Parity gives a single nonzero coefficient vector. Its row sums are the actual integrals of the combined trial. |
+| BX06 · local to global | [SectorPartition](Spine/SectorPartition.lean), [ReflectedTrials](Spine/ReflectedTrials.lean), [Lower](Spine/Lower.lean) | Periodic sums recover both total mass and energy. The reflected estimate gives `SectorEstimate` for the moving moments. |
+| BX07 · upper trials | [Modulation](Spine/Modulation.lean), [MassPair](Spine/MassPair.lean), [EnergyPair](Spine/EnergyPair.lean), [DiagonalTrials](Spine/DiagonalTrials.lean) | `symmetric_upper_trials` reduces the uniform Rayleigh bound and injectivity to pairwise tests on a real tuple. |
+| BX08–BX09 · equality and target | [Sector](Spine/Sector.lean), [main](main.lean) | `sectorRigidity` is a finite equality lemma with strictly positive sector energies. The final rotation remains an explicit input. |
+
+The additional simplicity assertion BX10 lies outside the requested statement.
+The 27 signature checks in [Inventory](Spine/Inventory.lean) and
+[TrialTools](Spine/TrialTools.lean) are lookup aids. A native work check
+does not certify the conjecture.
 
 ## Independent trial-space target
 
@@ -38,45 +61,8 @@ plus their Mathlib dependencies. A final aggregate requests both branches togeth
 | [Initial aggregate](https://github.com/randogelist/test/actions/runs/51883169203/job/160407152331) | Leaner 1, build exit 0. The unused finiteness hypothesis on `sectorCost` is removed in this revision. |
 | [Trial tools](https://github.com/randogelist/test/actions/runs/51883626996/job/160408660525) | Leaner 1, build exit 0 at [2f19bf21](https://github.com/randogelist/attack-on-stokes/tree/2f19bf21bd6e49aaac60b5ff38052d1e6a30cb9f/SteklovOdd). |
 
-The combined entry point `comparison_of_moving_trials` gives the desired
-comparison and shows that equality forces the common value π/q. It needs tuple
-existence, continuity on the coefficient sphere, the sector construction with
-its local estimates, and the approximating symmetric trials. Geometric rigidity
-is still needed to conclude that equality implies a rotation.
-
-[TrialBounds](Spine/TrialBounds.lean) proves the scale laws for evaluation,
-mass and energy. These give `trialQuot_scale` and reduce boundedness from
-above to continuity on the unit sphere via `trialValues_bdd_of_continuous`.
-Nonnegativity alone gives `trialMaxima_bddBelow` and `steklovEig_nonneg`.
-The upper-bound entry point `steklovEig_upper_of_trials` takes just the
-approximating tuples. Nonnegativity by itself cannot show boundedness from above.
-[TrialTools](Spine/TrialTools.lean) adds nine checks for analytic continuation,
-change of variables, differentiation under the integral and extremal bounds.
-
-## Proof dependencies
-
-Write $m=k+1=2r$, $F(t)=1/\sigma_1(I_t^2)$ and $q=2\pi F(\alpha)/m$.
-The common comparison value is $\pi/q=r/F(\alpha)$.
-
-| Endpoint | Reusable Lean entry points | Further formal work |
-|---|---|---|
-| BX01 · min–max | [MinMax](Spine/MinMax.lean) · `steklovEig_lower`, `steklovEig_upper` | Give an admissible tuple, quotient continuity on the unit sphere and approximating upper tuples. Identify the harmonic spectral space for equality. |
-| BX02 · first mode | [Inventory](Spine/Inventory.lean) · Poisson representation, self-adjoint extrema | Formalize the first-index inequality, rigidity and odd first trace, including the endpoint fractions. |
-| BX03 · folded operator | [Inventory](Spine/Inventory.lean) · compact spectral theorem, Rayleigh norm, log-sine integrals | Identify the folded kernel and prove compactness, symmetry, positivity and a simple leading mode. |
-| BX04 · bounds | [Resolvent](Spine/Resolvent.lean) · `resolvent_gap_small`, `resolvent_gap_large`, `resolvent_row_small`, `resolvent_row_large` | Supply the operator and integral estimates used in the two regimes. |
-| BX05 · curvature | [Resolvent](Spine/Resolvent.lean) · coefficient, Cauchy, endpoint and second derivative sign. [Concavity](Spine/Concavity.lean) · `reciprocal_support_data` | Differentiate the eigenpair and derive the endpoint equation, continuity and curvature after scaling. |
-| BX06 · sector lower bound | [Moments](Spine/Moments.lean) → [Determinant](Spine/Determinant.lean) → [Sector](Spine/Sector.lean) → [Lower](Spine/Lower.lean) · `lower_of_moving_sectors` | Build equal-weight cuts, prove periodic row rotation, and realize `SectorEstimate` by reflection and conformal change of variables. |
-| BX07 · upper bound | [Modulation](Spine/Modulation.lean) · `fourierCoeff_modulate`, `paired_shift`, `paired_shift_sum` | Prove rotation orthogonality, independence and weighted energy convergence for the real trial family. |
-| BX08 · rigidity | [Sector](Spine/Sector.lean) · `sectorRigidity` | Prove attainment, strict sector energy and compatibility of the reflected equality cases across cuts. |
-| BX09 · exact statement | [main](main.lean) · `target_of_estimates` | Supply lower, upper and equality inputs. The conclusion preserves both volume-zero differences. |
-| BX10 · simplicity | [Inventory](Spine/Inventory.lean) · finite multiplicity of nonzero compact eigenvalues | Additional dimension argument, outside the required BX09 conclusion. |
-
-## Principal connections
-
-1. `continuous_sector_integral` uses interval integrability on every compact interval. It permits discontinuous indicator weights.
-2. `exists_zero_moments_of_row_cycle` uses the sign of a cyclic permutation on an even number of rows. A single coefficient vector kills all moments at one parameter.
-3. `sectorRayleigh` turns sector costs and local mass bounds into a quotient bound. `lower_of_moving_sectors` feeds the selected vector into the actual finite infimum.
-4. `steklovEig_upper` takes approximating tuples for every positive tolerance. It avoids assuming attainment among finite trigonometric polynomials.
-5. The compact spectral checks and the finite-dimensional eigenvalue ordering check have different hypotheses. Neither supplies the Steklov operator identification.
+| [Earlier combined target](https://github.com/randogelist/test/actions/runs/51883858135/job/160409411717) | Leaner 1, build exit 0 at [bacdd0e2](https://github.com/randogelist/attack-on-stokes/tree/bacdd0e2c2d807b0179b7b2ff2df6f3c3dffeafa/SteklovOdd). |
+| [Periodic partition](https://github.com/randogelist/test/actions/runs/51884674931/job/160412028070) | Leaner 1, build exit 0 for `+Spine.SectorPartition:leanArts` at [93a20593](https://github.com/randogelist/attack-on-stokes/tree/93a2059389de4b58ef2ba71dd8d369676120e4fe/SteklovOdd). |
+| [Comparison and pairwise tests](https://github.com/randogelist/test/actions/runs/51885006837/job/160413085475) | Leaner 1, build exit 0 for `+main:leanArts` at [b4589b71](https://github.com/randogelist/attack-on-stokes/tree/b4589b713d48fbee4db0639e0cb90f2537f8a730/SteklovOdd). This predates `target_of_reflected_orthogonal`. |
 
 See [NOTICE-OMA](NOTICE-OMA) for statement provenance.

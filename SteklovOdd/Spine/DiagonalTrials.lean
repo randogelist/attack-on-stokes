@@ -66,7 +66,7 @@ theorem measurableSet_symArcs (α : ℝ) (m : ℕ) : MeasurableSet (symArcs α m
   have he : symArcs α m = Set.Ico (0 : ℝ) (2 * Real.pi) ∩
       ⋃ j : ℤ, {θ : ℝ | |θ - 2 * Real.pi * (j : ℝ) / (m : ℝ)| ≤ Real.pi * α / (m : ℝ)} := by
     ext x
-    simp only [symArcs, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iUnion]
+    simp only [symArcs, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iUnion]
   rw [he]
   refine measurableSet_Ico.inter (MeasurableSet.iUnion fun j => ?_)
   exact (isClosed_le ((continuous_id.sub continuous_const).abs) continuous_const).measurableSet
