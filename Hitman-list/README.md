@@ -4,7 +4,7 @@
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
-**Latest re-audit (26 December, 06:09 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). #5 and #64 removed from the active register (reported external solutions); #26 has an active agent but no visible proof proposal. The fresh PR-search audit of #51–100 was interrupted by GitHub rate limiting; do not treat historical screening as current clearance.
+**Latest re-audit (26 December, 06:13 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Completed website and GitHub screening for all 100 original targets. #5 and #64 removed for reported external solutions. Of 98 active entries, 97 have no listed active agent; #26 has one active agent, no visible full root submission. All 98 have no matching public proof proposal found in the completed audit.
 
 ## Selection protocol
 
