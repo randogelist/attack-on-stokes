@@ -914,21 +914,16 @@ def SunFirstArcData : Prop :=
     (∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) →
     ∃ a b β τ : ℝ, ∃ u z : ℝ → ℝ, a + b = Real.pi * α ∧
       SunArcMoments E a b β ∧
-      SunArcEquations (a-b) a τ (Real.pi / steklovEig 1 E) u z ∧
-      MemLp z 2 (volume.restrict (Set.Ioo (0 : ℝ) Real.pi))
+      SunArcEquations (a-b) a τ (Real.pi / steklovEig 1 E) u z
 
 theorem sun_profiles_of_arc_data (h : SunFirstArcData) : SunFirstProfiles := by
   intro α ha E hE hmin
-  obtain ⟨a,b,β,τ,u,z,hlen,hm,he,hs⟩ := h α ha E hE hmin
-  have hπ : Real.pi * α < Real.pi := by
-    simpa only [mul_one] using mul_lt_mul_of_pos_left ha.2 Real.pi_pos
-  have ha' : a < Real.pi := by linarith only [hlen, he.width, hπ]
+  obtain ⟨a,b,β,τ,u,z,hlen,hm,he⟩ := h α ha E hE hmin
   have hp : 0 < steklovEig 1 E :=
     (show (0:ℝ) < 1/2 by norm_num).trans_le
       (sun_half_le_first hE.1 hE.2.1 (mul_pos Real.two_pi_pos ha.1) hE.2.2)
-  have hi := sun_odd_integrable he.order he.width.le ha' (sun_slope_L2 he ha'.le hs)
-  exact ⟨a,b,β,τ,Real.pi / steklovEig 1 E,u,z,hlen,hm,he,div_mul_cancel₀ _ hp.ne',hi,
-    sun_sine_exhaustion he.order he.width.le ha'.le (fun _ => le_max_right _ _) hi⟩
+  exact ⟨a,b,β,τ,Real.pi / steklovEig 1 E,u,z,hlen,hm,he,div_mul_cancel₀ _ hp.ne',
+    he.odd_integrals⟩
 
 theorem sun_full_of_arc_data (h : SunFirstArcData) : CX_SUN_1_FULL :=
   sun_full_of_profiles sun_first_attainment (sun_profiles_of_arc_data h)

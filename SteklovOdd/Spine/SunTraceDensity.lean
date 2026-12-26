@@ -16,6 +16,7 @@ theorem sunInd_mul (E : Set ℝ) (g : ℝ → ℝ) (x : ℝ) :
     sunInd E x * g x = E.indicator g x := by
   by_cases hx : x ∈ E <;> simp [sunInd, hx]
 
+omit [IsFiniteMeasure μ] in
 theorem sunInd_moment (hE : MeasurableSet E) (g : ℝ → ℝ) :
     (∫ x, sunInd E x * g x ∂μ) = ∫ x in E, g x ∂μ := by
   simp only [sunInd_mul E g, integral_indicator hE]
@@ -30,6 +31,7 @@ theorem sunInd_density (hi : Integrable f μ) (hj : Integrable (fun x => f x ^ 2
   · simp only [sunInd_mul E (fun x => f x ^ 2)]
     exact hj.indicator hE
 
+omit [IsFiniteMeasure μ] in
 private theorem sun_wgate {g h : ℝ → ℝ} (hρ : SunDensity μ m f ρ)
     (hg : Integrable (fun x => ρ x * g x) μ)
     (hg' : Integrable (fun x => sunInd E x * g x) μ)
@@ -62,6 +64,7 @@ private theorem sun_wgate {g h : ℝ → ℝ} (hρ : SunDensity μ m f ρ)
   · simp [hz x h₁]
   · rw [mul_right_cancel₀ h₁ (sub_eq_zero.mp hx)]
 
+omit [IsFiniteMeasure μ] in
 private theorem sun_wscore (hρ : SunDensity μ m f ρ) (c k : ℝ) :
     Integrable (fun x => ρ x * (k * (f x - c))) μ ∧
     (∫ x, ρ x * (k * (f x - c)) ∂μ) = k * ((∫ x, ρ x * f x ∂μ) - m * c) := by
@@ -283,7 +286,7 @@ theorem sun_trace_threshold {α : ℝ} (ha : α ∈ Ioo (0:ℝ) 1) {f : ℝ → 
   have hvol : ν univ = ENNReal.ofReal (2*Real.pi) := by
     simp only [ν, S, Measure.restrict_apply MeasurableSet.univ, univ_inter,
       Real.volume_Ico, sub_zero]
-  letI : IsFiniteMeasure ν := ⟨by rw [hvol]; exact ENNReal.ofReal_lt_top⟩
+  have : IsFiniteMeasure ν := ⟨by rw [hvol]; exact ENNReal.ofReal_lt_top⟩
   have hm := mul_pos Real.two_pi_pos ha.1
   have hT : 2*Real.pi*α < ν.real univ := by
     have hh := mul_lt_mul_of_pos_left ha.2 Real.two_pi_pos
