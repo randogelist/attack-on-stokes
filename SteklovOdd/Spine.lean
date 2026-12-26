@@ -80,6 +80,7 @@ import Spine.HeadTrace
 import Spine.InteriorConcavity
 import Spine.InteriorEndpoint
 import Spine.IntervalTrace
+import Spine.IntervalWeights
 import Spine.Inventory
 import Spine.LastTriple
 import Spine.Lower
@@ -123,6 +124,7 @@ import Spine.ScaleWeights
 import Spine.SecantSupport
 import Spine.Sector
 import Spine.SeriesEnergy
+import Spine.SeriesScreen
 import Spine.SeventhGrid
 import Spine.SeventhLeft
 import Spine.SeventhPair
@@ -135,6 +137,7 @@ import Spine.SixthPair
 import Spine.SmallGrids
 import Spine.Statement
 import Spine.SymVolume
+import Spine.TailBalance
 import Spine.TailBound
 import Spine.TailParity
 import Spine.TailThreshold
@@ -143,5 +146,6 @@ import Spine.TrialTools
 import Spine.TwoMode
 import Spine.WeakLower
 import Spine.WeakSupport
+import Spine.WeightBounds
 import Spine.WeightedHead
 import Spine.WideMidpoint

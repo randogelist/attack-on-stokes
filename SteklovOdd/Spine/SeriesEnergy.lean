@@ -31,7 +31,7 @@ private theorem seriesPoly_sum (v : ℕ → ℝ) (N : ℕ) (c : ℝ) (g : ℕ �
   · simp [seriesPoly]
   · intro i hi
     have h : i < N := Finset.mem_range.mp hi
-    simp [seriesPoly, h, Nat.succ_le_of_lt h]
+    simp [seriesPoly, Nat.succ_le_of_lt h]
 
 theorem seriesPoly_eval (v : ℕ → ℝ) (N : ℕ) (c x : ℝ) :
     trigEval (seriesPoly v N c) x = c + halfSeries v N x := by

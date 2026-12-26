@@ -17,7 +17,7 @@ theorem halfSeries_tail_identity (v : ℕ → ℝ) (N : ℕ) (t d : ℝ) :
   have he : Continuous (fun x : ℝ => 2 * e (2*x)) :=
     continuous_const.mul ((((continuous_halfSeries _ _).sub continuous_const).pow 2).comp
       (continuous_const.mul continuous_id))
-  rw [tailMass_fold ((continuous_halfSeries v N).sub continuous_const)]
+  rw [tailMass_fold (f := fun x => halfSeries v N x - d) ((continuous_halfSeries v N).sub continuous_const)]
   calc
     _ = ∫ x in (0 : ℝ)..(Real.pi * t / 2), 2 * (o x)^2 + 2 * e (2*x) := by
       apply intervalIntegral.integral_congr
