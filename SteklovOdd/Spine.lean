@@ -29,6 +29,7 @@ import Spine.FifthSine
 import Spine.FirstVector
 import Spine.FullCosine
 import Spine.GridSecants
+import Spine.HeadSquare
 import Spine.HeadTrace
 import Spine.InteriorConcavity
 import Spine.Inventory
