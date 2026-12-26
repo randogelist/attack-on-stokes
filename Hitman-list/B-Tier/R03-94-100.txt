@@ -1,0 +1,589 @@
+HITMAN B-TIER — ROUND 3 FINAL BATCH #94–100 — 26 Dec 2026 11:00 CET cycle
+Exact root pages rechecked: no verified solutions shown, zero exact-ID
+title PR matches, direct root proof/disproof paths 404 on upstream main;
+no active agent listed in snapshot. Primary partial literature and
+actual donor source read. These are paper-level identities/reductions,
+not Lean PASS, axiom audit, CI submission, or claims of full closure.
+All seven remaining eligible targets developed; original files retained.
+The frozen project goal is unchanged.
+
+
+============================================================================
+
+# 94 Erdos644.erdos_644.parts.i
+Page: https://lefttosolve.com/p/Erdos644.erdos_644.parts.i
+Exact root: f(k,7)/k → 3/4, using Hypergraph.subfamilyTransversalBound.
+R3-A05 — classification and quantitative stability of the
+critical seven-edge obstruction (R2-A04 ambiguity removed).
+Take seven k-edges on N vertices with no 2-point transversal.
+Missing signatures M(x)⊆[7] must be nonempty and pairwise
+intersecting, even for equal x. Every coordinate has load
+(N−k)/N. If N<2k, no signature has size at most two, by the
+same load argument as R2. Define ε=(N−k)/N−3/7, necessarily ≥0.
+At ε=0, all signatures are triples; any distribution on
+their support with equal coordinate loads 3/7 satisfies
+p_A≤1/7 for every present A, since E|A∩M|=9/7 and the
+diagonal |A∩A|=3. Consider the convex polytope of weights
+on present triples with the seven fixed coordinate loads:
+sum weights=1 follows from triple cardinality. An extreme
+point has ≤7 positive coordinates, by linear dependence
+and ± perturbation. Therefore exactly seven with weights
+1/7; every two distinct support triples meet once. They
+are the lines of a Fano plane (seven lines, 21 unordered
+point pairs covered exactly once). No additional triple
+is possible: a nonline triple meets six lines, three in
+two points and three in one point, and misses the seventh.
+So the original support is exactly the Fano lines and
+the weights equal 1/7.
+Quantitative extension: if an intersecting triple family
+on [7] contains no Fano lines, its fractional matching
+LP (maximize Σw with w≥0 and coordinate load≤1) has
+optimum strictly <7/3 by the exact characterization above.
+An extreme optimum is rational with denominator ≤46:
+at most seven independent active columns, submatrix
+integer with column norms≤sqrt3, determinant by Hadamard
+≤floor(3^(7/2))=46. Thus gap at least 1/138 from 7/3.
+Nontriple fraction is ≤7ε, since total signature-size
+excess is 7Nε. Renormalize triple weights by 3/7+ε,
+obtaining a fractional matching of weight
+  ≥(1−7ε)/(3/7+ε)>7/3−1/138 if ε<1/3003.
+Hence the present triples contain all seven Fano lines,
+and no other triple. All larger signatures meet each line.
+Let t=#nontriple vertices, n_L triple multiplicity, and r_i
+the number of nontriple vertices missing coordinate i.
+Sum loads over i∈L, using |L∩L'|=1 for L'≠L:
+  2 n_L+(N−t)=3(N−k)−Σ_{i∈L}r_i.
+Therefore n_L=N/7+O(4N−7k) and t≤4N−7k.
+For N=7k/4+O(1) all but O(1) vertices have one of the
+seven balanced Fano triple types, exact and constructive.
+This is a local witness classification, not a proof
+that arbitrary P7 families of large τ have such witnesses.
+Primary prior 1999 Fon-Der-Flaass–Kostochka–Woodall
+https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf
+and previous R2 upper bound source preserved. Open Proof
+Network also lists exact part i as open (0 attempts):
+https://openproofnetwork.org/problems/erdos-644/.
+The accepted exact reduction
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos644.erdos_644.parts.i.R1.lean
+has H1 asymptotic receiver and H2 uniform ±1/m at-most-seven
+transversal bounds. This stability does not discharge H2.
+REMAINING OBLIGATION: uniform arbitrary-family τ≤(3/4+o(1))k.
+NEXT MOVE: exploit Fano saturation/defect classification
+to force a near-critical seven-edge obstruction in any
+hypothetical exceeding family, or build a counterfamily.
+
+============================================================================
+
+# 95 Erdos644.erdos_644.parts.ii
+Page: https://lefttosolve.com/p/Erdos644.erdos_644.parts.ii
+Exact root: every r≥3 admits c>0 with f(k,r)/k→c.
+R3-A05 — exact finite-type receiver and scaling transfer.
+Partition vertices into fixed d blocks B_i of sizes N_i.
+Take ALL k-subsets of q prescribed types a_{j,i}, where
+0≤a_{j,i}≤N_i and Σ_i a_{j,i}=k. (Union of complete slices.)
+A transversal with block counts t_i hits every edge iff
+for every type j some i satisfies N_i−t_i<a_{j,i}.
+Thus the exact τ equals
+ min over assignments j→i with a_{j,i}>0 of
+ Σ_i max_{j assigned i}(N_i−a_{j,i}+1), empty max=0.
+For failure of P_r, take r types, repeats allowed (at most
+r edges equivalently), then globally an intersecting family
+S of nonempty subsets of [r] as allowable missing signatures.
+Use integer nonnegative variables x_{i,A}, A∈S, such that
+ Σ_A x_{i,A}=N_i,
+ Σ_{A∋h} x_{i,A}=N_i−a_{j_h,i} for each edge slot h.
+These conditions precisely reproduce the actual edges from
+their per-block membership signatures and prohibit a 2-hit;
+the equal-vertex case ensures each signature nonempty.
+For fixed d,q,r this is finite Boolean enumeration with
+linear integer constraints, so P_r, τ≥T, edge-size k
+are Presburger definable; maximize T by quantifier
+(upper bound 2k from exact upstream). The restricted
+extremal function f_{d,q}(k,r) is Presburger definable.
+Its graph is a finite union of linear sets
+(a,b)+Σ N(u_i,v_i). Being functional, u_i=0 ⇒ v_i=0,
+and u_i,u_j>0 imply u_j v_i=u_i v_j, by comparing equal
+first coordinates. So each unbounded component has one
+rational slope, with eventually periodic first-coordinate
+projection by numerical semigroup gcd. Finite union implies
+eventually affine rational on residue classes (possibly
+different slopes). References: Ginsburg–Spanier semilinear
+theorem; modern primary
+https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/tlm3.12011;
+current Mathlib docs
+https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.html
+not checked in pinned 4.33.0.
+For integer fixed template scaled by m, the failing scales
+of each fixed word/support are an additive subset of N
+(combine witness counts), hence eventually periodic;
+finite union gives eventual periodic P_r validity.
+For expanding k by l≥1, append one new block of size
+M≥τ+l−1; replace each old edge by all unions with an
+l-subset of new block. Local pair hit remains in old part.
+A transversal of full product must hit all old edges or
+all l-subsets, hence τ_new=min(τ,M−l+1)=τ. Thus a valid
+subsequence with bounded gaps transfers its leading
+coefficient to all k, using one extra block and same q.
+In particular
+ liminf f_{d+1,q}(k,r)/k ≥ limsup f_{d,q}(k,r)/k.
+For arbitrary families this shows a precise sufficient
+compactness principle: for every ε>0 find bounded d,q
+with limsup f_{d,q}/k ≥ limsup f/k − ε. Then padding
+forces liminf f/k≥limsup f/k; positivity from R2.
+No bounded-complexity approximation proven. This is
+genuine structural reduction, not naive clone scaling.
+R3-A06 — universal lossy inflation, independent of fixed types.
+For ANY finite k-uniform P_r family H, replace each v by
+an M-vertex disjoint block. Each new edge is union of
+exactly a elements from each block of some original edge.
+Transversal iff the old vertices whose blocks have ≥M−a+1
+chosen elements hit H, so τ_new=(M−a+1)τ(H).
+For ≤r chosen new edges first choose ≤2 old cover points.
+Assign slots to them so neither has >r−1 slots: if one
+point covers all, split the slots between two choices
+within its same block (if just one slot, trivial). All
+≤r−1 a-subsets of a block intersect when (r−1)(M−a)<M.
+Take a=floor((r−2)M/(r−1))+1; then P_r is preserved.
+The new ratio tends to (τ(H)/k)/(r−2) as M→∞.
+The values a run all large integers (increments 0 or1),
+so private padding of uniformity handles arbitrary k'
+with bounded gaps and no change of τ. By R2 finite witness,
+ liminf_{k'→∞} f(k',r)/k' ≥ (1/(r−2)) sup_{k≥1} f(k,r)/k.
+This is lossless at r=3. More generally, restrict to families
+where every ≤r selected edges can assign each edge to one
+of two covering vertices with ≤2 assigned slots per point
+(two occurrences of same point allowed). This balanced
+property is preserved by a=floor(M/2)+1, since pairs of
+a-subsets intersect. Inflation now has asymptotically no
+loss, so the balanced subclass HAS a limiting extremal
+ratio, equal to its supremum over finite uniformities.
+For r>4 the balanced subclass condition is impossible
+for families with >4 distinct edges; do not infer general
+lossless inflation. Exact accepted reduction R2.H2
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos644.erdos_644.parts.ii.R2.lean
+requires arbitrary r→r+1 convergence, not supplied by
+this restricted argument.
+REMAINING OBLIGATION: bounded-complexity approximation
+of arbitrary extremizers up to εk in the limit, or
+independent uniform scaling stability.
+NEXT MOVE: use incidence-type grouping and near-extremal
+support/coarsening to preserve P_r and transversal mass.
+
+============================================================================
+
+# 96 wp-algebraically-closed
+Page: https://lefttosolve.com/p/wp-algebraically-closed
+Exact root: every infinite minimal field of characteristic zero
+is algebraically closed, OMA.S_wp_algebraically_closed.main.
+R3-A04 — explicit curve obstructing any counterexample.
+In R2, minimality forces μ_d⊂K for all d, all irreducible
+polynomials of degree≤4 linear, and any proper extension
+L=K(α) of degree d≥5 gives finite fibers
+ D_a={ t∈K : (t−α)/(a−α)∈(L×)^d }, each a∈K.
+The finite-fiber theorem is actually in Conant–Freitag–
+Terry–Ye, https://arxiv.org/html/2611.31356v2 Thm5.5,
+whose argument was indexed in R2; it does not prove
+unbounded minimal fields impossible.
+Construct the K-curve
+ C_a: t∈A¹, z∈Res_{L/K}G_m, z^d=(t−α)/(a−α).
+Over Kbar it is the simultaneous Kummer cover
+ z_i^d=(t−α_i)/(a−α_i), i=1,...,d, of A¹ minus the
+distinct conjugate roots of the irreducible polynomial.
+It is finite étale of degree d^d and geometrically
+integral: each radicand has valuation 1 at its own
+root α_i and 0 at the others, so their classes freely
+generate (Z/d)^d in Kbar(t)×/(Kbar(t)×)^d; Kummer theory
+then gives degree d^d. The smooth K-point (a,1) exists.
+The projection of C_a(K) equals D_a, with fiber≤d^d,
+hence C_a(K) is finite nonempty.
+The smooth projective normalization still has finitely
+many K-points, since points added lie over the finite
+branch locus and the map is finite. Each of d simple
+finite branch values gives inertia d; at infinity the
+local ratios of the radicands are units with d-th roots
+over the algebraically closed residue, so joint diagonal
+inertia order d. Riemann–Hurwitz gives exact genus:
+  g=1+(d^d/2)(d−2−1/d).
+Removing the finitely many K-point projection values
+other than a yields an étale map to A¹ with image on
+K-points exactly {a}. Thus every hypothetical counterexample
+exhibits explicit finite-point smooth geometrically integral
+curves of known genus, and a discrete étale-image neighborhood.
+Compare established result that large minimal fields are
+algebraically closed (Johnson–Tran–Walsberg–Ye,
+https://ems.press/journals/jems/articles/11115710).
+The constructed curve gives a localized stronger route:
+prove infinitude of its rational points directly, rather
+than full largeness for all curves. Boundedness/large-field
+literature does not imply this for every minimal field.
+REMAINING OBLIGATION: eliminate finite nonempty C_a(K)
+under mere minimality in char0 (without a largeness or
+boundedness premise), or show no such irreducible f exists.
+NEXT MOVE: analyze definable finite étale image topology
+of these explicit Kummer curves and recover a field-level
+contradiction from minimality; no unconditional root.
+
+============================================================================
+
+# 97 wp-are-there-infinitely-many-cousin-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-cousin-primes
+Exact root: infinitely many p,p+4 prime.
+R3-A05 — linear arithmetic gap, strict improvement of R2's
+sqrt(center) margin. Let coprime A,B>1 and N=AB,
+ D(N)=σ(N)+φ(N)−2(N+1).
+Squarefree product baseline:
+ σ(N)/N+φ(N)/N−2 ≥ 2 Σ_{p<q |N}1/(pq);
+ subtracting 2/N gives R2's nonnegative D (a cross pair
+ p|A,q|B gives N/(pq)≥1). Higher powers add nonnegative
+ σ terms. If composite A has distinct prime divisors p,p',
+ D≥2(N/(pp')−1)≥2(B−1). If A=p^a with a≥2, the
+higher-power correction includes N/p²≥B, and the cross
+pair already cancels the −2. For a≥3 it yields ≥3B
+for odd A. Hence a failed pair A=m−2,B=m+2 (m odd>3)
+has D≥m−3; if neither coordinate is a prime square with
+the other prime, D≥2(m−3). Both odd squares cannot
+differ by4 (mod8). Thus root iff
+ liminf_{m odd→∞} D(m²−4)/m<1, with exact zero if root true.
+Moreover D(p²q)=q+2p−1 for distinct primes p,q.
+The only failure approaching normalized value1 is a
+prime square paired with a prime. Square on upper side
+p+4=r² implies p=(r−2)(r+2) composite except tiny r,
+but lower side r²+4 might be prime.
+R3-A06 — unconditional upper and sharp energy classification.
+Generalized Chen for h=4: Halberstam, A proof of Chen's
+theorem, Astérisque 24–25 (1975), §§1–3,
+https://www.numdam.org/item/AST_1975__24-25__281_0.pdf.
+Weighted sift at X^(.1), square-error discard, gives cofinal
+prime p and p+4 prime or distinct primes r,s with both
+≥(p+4)^(.1) up to constants. Then D(prs)=2(p+r+s−1);
+r+s=O(p^(.9)); m=p+2. Thus L=liminf D/m≤2.
+Precisely L=0 if infinitely many cousin primes; otherwise
+L=1 iff infinitely many primes of form r²+4 with r prime,
+and L=2 otherwise. The square-prime case is open too.
+Restrict to neither coordinate square (safe for root),
+and L∈{0,2} by Chen. On the Chen carrier, any nonprime
+partner obeys D−2m=2(r+s−3)≥4 sqrt(m+2)−6.
+Hence a cofinal bound liminf_{Chen carrier}(D−2m)/sqrt m<4
+would prove the root, while known roughness only gives
+D=2m+O(m^.9) on semiprime branch. This identifies a
+second-order analytical estimation target with explicit margin.
+R3-A07 — general energy coercivity: if Ω(A)≥3 counting
+multiplicity, its two smallest prime factors have product
+≤A^(2/3). If distinct, D≥2(B A^(1/3)−1); if repeated,
+D≥AB/p²≥B A^(1/3) from σ correction. Thus bounded D/m
+on cofinal m forces Ω(A),Ω(B)≤2, not just some bound on
+least factor. With both coordinates squarefree semiprime,
+all four primes distinct, the six even-pair terms have
+product N³; by AM–GM D=2Σ_{p<q} N/(pq)≥12 sqrt N.
+This provides exact integer-factor hierarchy beyond
+finite primality screening. No positive cofinal prime mass.
+R3-A08 — exact public rough receiver improvement.
+Public R2.H1/H2 use X=2^(5j), y=2^(2j), rows
+ X<n≤2X−4 with minFac(n),minFac(n+4)>y. Since y³≥2X,
+strict prime factors >y give Ω≤2 each. Unique sorted prime
+factorization even for squares means the public
+lowerFactors.card=B1 and upperFactors.card=B2 count
+composite rows on each side. If S total survivors,
+P prime-pair rows, B12 rows composite on both sides,
+  S−B1−B2=P−B12, so P=S−B1−B2+B12.
+The accepted reduction's open H1/H2 margin
+X/(6j²) on S−B1−B2 requires more than actual positivity
+of P. The exact product (2−Ω(n))(2−Ω(n+4)) avoids
+double-subtraction and also handles squares. For single
+semiprime, r>y and s≤2X/y give D−2m=O(X^.6); for
+two squarefree semiprimes D≥12 sqrt(m²−4).
+Exact reduction source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-are-there-infinitely-many-cousin-primes.R2.lean
+still contains open H1 and H2; no result proving saved
+margin, no Lean check of R3 exact product.
+REMAINING OBLIGATION: get L<1, or L<2 on nonsquare domain,
+or cross the 4 second-order threshold on the Chen carrier.
+NEXT MOVE: compare near-critical rough estimates from #99
+or sharpen semiprime excess with two-shift parity-breaking
+moment control; exact minFac donor as indexed #99.
+
+============================================================================
+
+# 98 wp-are-there-infinitely-many-prime-quadruplets
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets
+Exact root: infinitely many p,p+2,p+6,p+8 all prime.
+R3-A05 — coercive energy regimes, from #97 generalized.
+For m≡15 mod30 (center p+4), all four m±4,m±2 are
+pairwise coprime odd (differences divide powers of 2 or
+6, none divisible by 2 or3; all except small are >1).
+Set Q(m)=D(m²−16)+D(m²−4). Each nonprime pair has
+defect≥m−5. Thus root iff liminf Q(m)/m<1, an improvement
+over R2 scale sqrt(m), and bounded Q/m forces each of the
+four entries to have Ω≤2 by #97-A07. On nonsquare domain,
+every composite is product of distinct primes at bounded
+energy. Two composite entries in one pair contribute
+≥12 sqrt(m²−16) or ≥12 sqrt(m²−4); split between pairs
+contribute ≥4m−O(1). Consequently on nonsquare domain,
+cofinal Q/m<4−ε forces at least three entries prime;
+cofinal Q/m<2−ε forces all four prime. This is a graded
+near-primality receiver, rather than a finite prime test.
+True primes belong to nonsquare domain, so no weakening
+of root. No actual cofinal bounded-energy condition shown.
+R3-A06 — explicit existing unconditional benchmark.
+Maynard, Almost-prime k-tuples, arXiv:1205.4610,
+https://arxiv.org/pdf/1205.4610 Theorem 2.1/Table1 and
+proof (3.1), gives Ω(product of four admissible linear forms)
+≤11 in every sufficiently large dyadic interval.
+Take L_i(n)=30n+11,13,17,19, admissible since primes
+2,3,5 divide no value and other primes see at most four
+forbidden residues. These forms are pairwise coprime.
+With T=ΣΩ(L_i), known cofinal T≤11, exact desired T=4.
+If T≤7 and all FOUR Liouville signs negative, each Ω_i
+is positive odd and at most one composite (two would give
+T≥8). If T≤5 then all four prime under negative signs.
+On the alternative carrier all Ω_i≤2, the exact nonnegative
+fourfold product ∏(2−Ω_i)=∏(1−λ(L_i))/2^4
+is indicator of quadruplet. Thus positive cofinal weighted
+moment on that carrier suffices. Maynard's T≤11 does not
+imply all four Ω_i≤2, nor supply the Liouville signs.
+R3-A07 — direct analytical contamination control cross #99.
+For general fixed tuple H={0,2,6,8}, on n∈(X,2X], define
+R_α(X) all entries minFac>X^α, α≥α0>1/3, and P_H all
+four prime. If one coordinate h composite, write n+h=rq
+with prime r∈(X^α,sqrt(2X+8)], q prime. Every remaining
+coordinate rq+(h'−h) survives the small-prime sieve in q.
+For q≤Y=(2X+8)/r, primes 7≤ℓ≤D=Y^(1/12) see four
+distinct forbidden residues: r>D and the shifts differ
+only by 2,4,6,8. Apply same quadratic Selberg certificate
+as #99, now k=4, omitting 2,3,5. Uniform bound O(Y/log⁴Y)
+holds: CRT error≤4^ω(d)≤d, |λ_d|≤d, main G≫log⁴ D.
+For latter, represent squarefree integers as product of
+four pairwise coprime squarefree factors ≤D^(1/4) coprime30;
+their harmonic density is bounded below (φ(30)/30 minus
+Σ_{n≥7}n^-2 is positive). Relative bad gcd mass bounded
+by 6Σ_{p≥7}1/p²<1, using only odd n≥7 (sum<1/12).
+Thus uniform on α∈[α0,1/2),
+  0≤R_α−P_H≪ X/log⁴X [log(1/(2α))+o(1)].
+Sum over composite coordinate and prime r exactly as #99.
+When α(X)→1/2 below 1/2, R−P_H=o(X/log⁴X).
+This genuinely controls balanced semiprime error for all
+four simultaneous forms, but requires positive near-critical
+rough survivor lower mass, not established.
+R3-A08 — existing open R1.H1 implication closes on paper.
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets.R1.H1
+asks implication from cofinal k avoiding each prime q≥7
+with q²≤30k+19 as stated. For each N=30k+h, h∈{11,13,17,19},
+N>1 and gcd(N,30)=1. Composite would have prime divisor
+q≤sqrt N≤sqrt(30k+19), automatically q≥7, contradiction.
+All four prime and unbounded. H1 listed open, proof-level
+argument only, no CI; H2 is genuinely hard cofinal arithmetic.
+R3-A09 — sharp degree-three moment receiver improves
+the published R1.H2.R2.H1–H4 reduction. Take S all four
+Y^.4-rough rows and c(k) the number of distinct primes
+q|F(k) with Y^.4<q≤sqrt Y. Since each entry≤Y and
+strict roughness, each has at most two prime factors:
+0≤c≤8, c=0 iff all four entries prime. Public H2,H3,H4
+target E c≤6/5, E binom(c,2)≥4/9, E binom(c,3)≤2/9
+over uniform S (H1 supplies S). Ordinary Bonferroni
+would give prime fraction≥1/45. But integer c≥0 obeys
+  1_{c=0} ≥ 1−c+(5/6)binom(c,2)−(1/2)binom(c,3)
+          = −(c−1)(c−3)(c−4)/12.
+Indeed c=0 equality, c=1,3,4 zeros, c=2 negative, and
+all integers ≥5 negative. Thus same three moment bounds
+imply prime fraction≥1−6/5+(5/6)(4/9)−(1/2)(2/9)=8/135.
+This is sharp using only these inequalities on abstract
+integer-valued c: masses at c=0,1,3,4 of (8,112,10,5)/135
+saturate all three (check moments 162,60,30 over135).
+The weaker sufficient criterion is
+ E c−(5/6)E binom(c,2)+(1/2)E binom(c,3)<1.
+Exact accepted reduction source (read):
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.lean
+switch_sum matches binomial incidence sums; public H2/H3/H4
+are exact eventual inequalities. Direct source pages:
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.H1
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.H2
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.H3
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.H4
+This is new exact finite moment inequality, not proof of
+the three open arithmetic moment estimates. Candidate
+native receiver via finite Gram sums and integer moments.
+REMAINING OBLIGATION: achieve cofinal Q/m<2 on nonsquare
+domain, or positive near-critical rough R_α at X/log⁴X,
+or positive 4th mixed prime moment within Ω≤2 carrier.
+NEXT MOVE: strengthen actual almost-prime density and
+control arithmetic parity in same four slots; no closure
+from admissibility or Maynard bound alone.
+
+============================================================================
+
+# 99 wp-are-there-infinitely-many-sexy-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_sexy_primes.main.
+R3-A05 — near-square-root roughness receiver with quantitative
+composite removal, upgrading the R2 two-dimensional Selberg bound.
+Let X large, 1/3 < α < 1/2, z=X^α. Define
+ R_α(X)=#{ X<n≤2X : minFac(n),minFac(n+6)>z },
+ P_6(X)=#{ X<n≤2X : n,n+6 both prime }.
+Then P_6≤R_α. Uniformly for α in any fixed [α0,1/2),
+  0≤R_α(X)−P_6(X)
+    ≤ C X/(log X)^2 [log(1/(2α))+O(1/log X)].
+Here C absolute (α0>1/3), and the O-term can also be taken
+o(1) uniformly by the prime harmonic sum asymptotic.
+Proof: if one coordinate composite, write it r q with prime
+r=minFac≤sqrt(2X+6), q≥r>z. Both coordinates are >z-rough;
+r q contains only two prime factors because z^3>2X+6 for
+large X uniformly for α≥α0. Thus q prime (squares included).
+The other coordinate is rq±6. Fix r and put Y=(2X+6)/r.
+For every prime ℓ between 5 and D=floor(Y^(1/12)) the
+two forms q,rq±6 have distinct forbidden residues since
+D<r, and D<z. Thus every such q counted survives the sieve.
+Use the exact R2 quadratic Selberg certificate on 1..Y:
+the CRT main terms are 2^ω(d)/d for squarefree gcd(d,6)=1;
+the floor-count errors and bound |λ_d|≤d are uniform in r.
+Hence #admissible q ≤ C0 Y/log²Y (including square case).
+Since Y≥sqrt(2X+6) and ≤O(X^(1−α0)), log Y is comparable
+to log X. Union bound over which coordinate is composite:
+ R_α−P_6 ≤ C1 X/log²X Σ_{z<r≤sqrt(2X+6), r prime} 1/r.
+Prime harmonic estimate gives the stated bound. Mertens for
+primes, or PNT+partial summation, gives uniform error o(1);
+an O(1/log X) error follows from standard classical PNT
+with error term. No lower bound from this upper sieve.
+Consequences:
+ lim_{α↑1/2} limsup_{X→∞} (log X)^2 R_α(X)/X
+   = limsup_{X→∞} (log X)^2 P_6(X)/X.
+The equality uses the error uniform in α and monotonicity.
+More operationally, for every α(X)→1/2 with α(X)<1/2,
+ R_{α(X)}(X)−P_6(X)=o(X/log²X).
+The same holds for any other fixed nonzero even shift h:
+exclude primes dividing 2h, and use the same coefficient-
+uniform sieve in q (constant depends on h). This precisely
+removes balanced semiprime contamination with no parity
+assumption, provided a near-critical rough survivor lower
+estimate is supplied. Relative to R2, replaces exact
+sqrt(n+6) sieve survival by a strictly sub-square-root
+cutoff and a quantitative permitted error. Positive limsup
+at X/log²X scale for that rough family implies the root;
+mere infinitude of rough pairs is insufficient.
+Cross donor: attack-on-primes/MinFacGP.lean (main blob
+17e74f76cad1574142aeb5e8f2d41705f68e744c)
+MinFacGP.MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE and
+MinFacGP.Analytic.ANALYTIC_MINFAC_ENCODING (actual source
+read): ground-state minFac and free-energy limit give exact
+rough predicate as finite spectral exclusion. They do not
+provide its two-shift cofinal lower mass. R2's Gram sieve
+controls composite removal uniformly, not survivor lower mass.
+R3-A06 — sharpen defect margin and classify its liminf.
+For m even, 3∤m, m>3, A=m−3,B=m+3 are coprime odd.
+As #97 in this batch, D(AB)=σ(AB)+φ(AB)−2(AB+1).
+If a composite coordinate has two distinct prime factors
+p,q, the even subset terms yield D≥2(other coordinate−1).
+If it is p^a, a≥2, the exponent correction includes AB/p²,
+hence D≥other coordinate; if a≥3 it yields ≥3·other
+coordinate. D=0 iff prime pair. If both coordinates squares
+this contradicts mod8; thus every nonprime pair except a
+prime paired with an exact prime square has D≥2(m−4),
+and every failure has D≥m−4. If one side p², other prime q,
+D(p²q)=q+2p−1, which divided by center m tends to1.
+Generalized Chen for h=6 (Halberstam, A proof of Chen's
+theorem, Astérisque 24–25 (1975), §§1–3,
+https://www.numdam.org/item/AST_1975__24-25__281_0.pdf)
+gives cofinal prime p with p+6 prime or two primes r,s
+both ≥(p+6)^(.1) up to harmless constants; the proof's
+sift cutoff X^(.1), and square-error discard, are explicit.
+When r,s distinct and p prime, D(prs)=2(p+r+s−1);
+r+s=O(p^(.9)) and m=p+3, giving unconditional liminf≤2.
+Together the exact trichotomy for L=liminf D(m²−9)/m:
+  L=0 iff infinitely many sexy pairs;
+  L=1 iff finitely many sexy pairs but infinitely many
+       prime squares r² with r²−6 or r²+6 prime;
+  L=2 otherwise.
+The middle case is also open and must not be conflated
+with sexy primes. This is a true stronger arithmetic
+gap than the earlier √m normalization, not a prime-pair
+existence proof.
+REMAINING OBLIGATION: for some α(X)↑1/2 below 1/2, prove
+limsup (log X)^2 R_{α(X)}(X)/X>0, or a finer lower bound
+dominating the explicit semiprime contamination. This is
+a real lower-sieve/prime-pair gap, not supplied by PNT, GRH,
+or an isolated minFac identity.
+NEXT MOVE: compare the near-critical symmetric rough count
+with lower-sieve parity-breaking input; test quantitative
+Chen-type roughness with an actual cofinal margin; no root
+closure or Lean certification presently.
+
+============================================================================
+
+# 100 wp-birch-and-swinnerton-dyer-conjecture
+Page: https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+Exact root: OMA.S_wp_birch_and_swinnerton_dyer_conjecture.main
+Source https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+read actual definition: sha E is quotient of continuous
+global cocycles split in all local geometric point groups
+by global coboundaries. Root requires general number-field
+meromorphic continuation, order/rank equality, finite sha,
+explicit integral free basis/lifts and full trailing coefficient.
+R3-A05 — exact donor audit and reverse coefficient bridge.
+OpenAI pinned proof
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Finiteness.lean
+SAV.main proves A.Sha for local geometric coefficients.
+Comparator source
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/ShaAV/Comparator.lean
+finite_tateShafarevich restricts the global geometric
+coefficient module, and mem_sha maps global-coeff
+local triviality into local-coeff triviality.
+New paper converse for elliptic curves:
+Let global continuous 1-cocycle c have values in
+E(Kbar). Its class is torsion: profinite compactness and
+discrete continuous coefficients give finite image, open
+normal subgroup killing c and fixing values, so c descends
+to a cocycle on finite quotient with fixed coefficients.
+Finite group averaging kills its class by group order.
+Take n≥1,Q∈E(Kbar) with n c=dQ.
+At each place v (embedding j), suppose actual restriction
+c=dP in E(K_vbar). Then S=nP−jQ is Galois invariant,
+hence S∈E(K_v). Put F=K_v∩j(Kbar) relative algebraic
+closure in K_v, dense because K dense (including real/
+complex places with the correct embedding). Smoothness
+gives E(F) dense in E(K_v): choose an étale local
+coordinate around a K_v-point, approximate coordinate
+by F, solve nearby via real/complex inverse function
+or nonarchimedean Hensel; selected solution is algebraic
+over F, hence over K and lies in F. The map [n] on
+E(K_v) has invertible derivative (char0), so [n]E(K_v)
+is open. Choose R∈E(F) with S−R in [n]E(K_v),
+say S−R=nT, T∈E(K_v).
+Now P'=P−T has same local coboundary and
+ nP'=jQ+R∈j(E(Kbar)).
+Since [n] finite, P' is algebraic over K, so belongs
+to j(E(Kbar)). This supplies local triviality with
+the global geometric coefficient module. The other
+direction is inclusion. This is a true semantic
+coefficient equivalence on paper at every place and
+for every compatible embedding. Consequently quotient
+Sha carriers agree after constructing the scheme/affine
+equivariant geometric-point group isomorphism and H¹
+comparison maps. Formal exact embedding transport
+and quotient equivalence to source are NOT yet proven.
+Do not infer native certification from external paper proof.
+R3-A06 — actual rational rank donor source:
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD/WeakBSD.lean
+WeierstrassCurve.Affine.Rat.weakBSD has precisely
+existence of meromorphic L, equality on Re(s)>3/2 with
+E.LSeries, order at 1 equals Module.finrank ℤ E.Point
+over Q. atlas_coeff matches local LFunction coefficients
+and lSeries_eq uses Euler product uniqueness. The
+semantic analytic carrier for rational specialization
+therefore matches, subject to faithful Mathlib/Lean port.
+Independent public audit
+https://math.mit.edu/~drew/openai-bsd/index.html pinned
+25d68c..., reports 48/48 checks, 4.34.1 standard three
+axioms for six subchallenges. External audit scope not
+LTS whole strong root; no independent local replay here.
+Over Q mathematical remaining conjectural content is
+the strong trailing coefficient after Sha/basis transport.
+Over general K analytic continuation and equality of rank
+remain separate; weak donor over Q does not generalize
+by field notation. R2 rank-base-change regulator relation
+is still applicable but not enough.
+REMAINING OBLIGATION: formalize faithful source-point/
+cohomology/quotient transport and toolchain import; prove
+strong coefficient equality over all number fields plus
+general analytic continuation and rank equality.
+NEXT MOVE: exact field embedding action and cocycle
+coercion receiver, comparison of height pairing and
+local factors; no claim of full BSD closure.
