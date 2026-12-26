@@ -257,6 +257,8 @@ bound over all larger denominators removes that perturbation.
 | `target_of_mirror_and_rigidity` | The two obligations below | The original comparison and rigidity up to both null differences. |
 | `profile_comparison_of_rational_excess` | `RationalExcessBound` | Comparison for all admissible sets at real fractions. |
 | `target_of_rational_excess_and_rigidity` | `RationalExcessBound` and equality rigidity | The exact original target. |
+| `profile_comparison_of_finite_excess` | `FiniteExcessBound` | Comparison via finite tests with rational inputs and witnesses. |
+| `target_of_finite_excess_and_rigidity` | `FiniteExcessBound` and equality rigidity | The exact original target. |
 | `target_of_inner_grids` | The reduced finite-vector test on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
 
 Two proof obligations remain on this route.
@@ -301,6 +303,57 @@ The [implication](Spine/HalfReduction.lean) to `MirrorInequality` is proved.
 The general mixed-mode inequality remains open. The reverse implication
 is not needed for this route.
 
+### Two exact density cases and the remaining finite test
+
+For $g(x)=∑_{j=1}^N v_j\cos(jx)$ write $E=(π/2)∑ jv_j^2$ and $F(t)=$
+`oddCosRecip t`. The [interval estimate](Spine/IntervalTrace.lean) gives
+$∫_a^b(g-d)^2≤((b-a)/π)E$ for the interval mean $d$, whenever
+$0≤a<b≤π$. This uses the full-density trace bound on that sector and the
+[half-period energy identity](Spine/SeriesEnergy.lean).
+
+Take instead $A_t=[0,πt/2]∪[π-πt/2,π]$ and let $E_e$ be the energy of
+$∑_{j≥1} v_{2j}\cos(jx)$, with the frequencies halved. The
+[reflection identity](Spine/TailParity.lean) cancels the cross term. The
+[odd-mode estimate](Spine/OddTail.lean) bounds the odd part. The even part
+uses the interval result on $[0,πt]$. The [result](Spine/TailBound.lean)
+for some $d$ is
+
+$∫_{A_t}(g-d)^2 + (2F(t)-t)E_e ≤ F(t)E.$
+
+This is strict in the original estimate when $E_e>0$ because $F(t)>t$.
+Both [indicator weights](Spine/IntervalWeights.lean) satisfy
+[`HalfEstimate`](Spine/WeightBounds.lean) with arbitrary coefficients.
+For general weights the [threshold argument](Spine/TailThreshold.lean)
+also covers [decreasing odd series and a two-mode region](Spine/SeriesScreen.lean),
+and [decreasing mixtures with a bounded change of center](Spine/TailBalance.lean).
+
+**Open WX01 test.** [`FiniteExcessBound`](Spine/FiniteExcess.lean) asks for
+every rational $0<r<1$, $N≥2$, $v∈ℚ^N$ with $v_1=1$, and rational $ε>0$,
+a rational shift $d$, a nonnegative rational threshold $q$, a positive
+mesh size $n$ and a finite rational odd-cosine vector $b$ with positive energy.
+Put $h=π/n$, $L=2(∑|v_j|+|d|)∑j|v_j|$. The strict test is
+
+$πrq+h∑_{i=0}^{n-1}(\max\{(g(ih)-d)^2-q,0\}+Lh) < R_r(b)E+ε,$
+
+where $R_r$ is [`matrixRatio`](Spine/BandMatrix.lean) with explicit
+[sine entries](Spine/BandGram.lean). Each instance uses finite sums and
+real trigonometric values. The family has no fixed dimension or mesh bound.
+
+The [upper sum](Spine/SampledExcess.lean) differs from the exact excess by
+at most $2πLh$. [Rational odd vectors](Spine/MatrixDensity.lean) approach
+$F(r)$ from below. Thus the finite test is equivalent to the
+[screened countable test](Spine/CountableExcess.lean). Homogeneity and
+[continuity of the centered mass](Spine/CenterContinuity.lean) extend the
+[comparison](Spine/CountableTransfer.lean) to every real vector, including
+ones with vanishing first coefficient. The implication from
+[`RationalExcessBound`](Spine/ExcessApprox.lean) to the countable test is
+also proved.
+
+In [main](main.lean), `profile_comparison_of_finite_excess` assumes the
+finite test. `target_of_finite_excess_and_rigidity` also requires the WX02
+rotation statement for equality. Both inputs remain open. No equivalence
+between the disk conjecture and the finite test is asserted.
+
 ## Profile and reflection modules
 
 | Computation | Modules |
@@ -343,6 +396,18 @@ The 27 signature checks in [Inventory](Spine/Inventory.lean) and
 does not certify the conjecture.
 
 ## Native work records
+
+The [round 10 aggregate](https://github.com/randogelist/test/actions/runs/51902063006/job/160467675616) finished with exit 0 and zero warnings
+at [3841f495](https://github.com/randogelist/attack-on-stokes/tree/3841f4959ac1023e9600043790013caa528934db/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/4e1ab17c4e0c9ca06da7620454495e355635ce7a/requests/steklov-finite-e01-3841f495-r2.json)
+selected `+main:leanArts` on `leaner-e-01`. The aggregate completed 3,239
+build jobs with compatible cached dependencies. The source now has
+191 reachable Lean files, 13,689 lines and 656 public theorems.
+Round 10 adds 26 modules, 1,752 lines and 72 public theorems.
+Lean reported only `propext`, `Classical.choice` and `Quot.sound` on the
+printed declarations, including `halfSeries_tail_deficit`,
+`finiteExcess_iff_countable` and `target_of_finite_excess_and_rigidity`.
+The last theorem has two explicit hypotheses.
 
 The [round 9 aggregate](https://github.com/randogelist/test/actions/runs/51899639911/job/160459917677)
 finished with exit 0 and zero warnings at [02445044](https://github.com/randogelist/attack-on-stokes/tree/024450445b1decd1c35af57dc4620d893ff09f8f/SteklovOdd).
