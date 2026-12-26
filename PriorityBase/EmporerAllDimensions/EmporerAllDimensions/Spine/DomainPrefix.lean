@@ -49,7 +49,8 @@ theorem along_square (b : ℕ) [NeZero b] (c : rapidSpace) :
   have hz : ∀ r ∉ Set.range (ray b), ‖along b c r‖ ^ 2 = 0 :=
     fun r hr => by simp [along_zero c r hr]
   apply ((ray_injective b).summable_iff hz).mp
-  simpa only [Function.comp_apply, along_ray] using he
+  change Summable (fun n : ℕ => ‖along b c (ray b n)‖ ^ 2)
+  simpa only [along_ray] using he
 
 def samples (b : ℕ) (j : Fin a) (c : rapidSpace) (r : Lattice b) : Residual (a+b) :=
   Fin.append (fun i => if i = j then along b c r else 0) (fun _ : Fin b => 0)
