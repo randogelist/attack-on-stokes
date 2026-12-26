@@ -1,0 +1,200 @@
+HITMAN B-TIER | ROUND 3 | BATCH #62–73 (live stable IDs; #63/#64 archived)
+26 December 2026, 10:15 CET screening. All ten selected public roots open, no verified solution, no active root agents listed; exact-ID all-state GitHub PR title searches empty, proofs/<id>.lean and disproofs/<id>.lean in upstream main all 404. #62 history includes a statement submission, not proof. No matching full root LTS/GH submission found, not global absence. Exact declarations preserved. New developments below paper/computational only, literature inputs scoped, no Lean/CI/submission, no final certification or novelty claim. Previous rounds preserved.
+
+===========================================================================
+
+#62 — the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+Delta: Exact exhaustive enumeration excludes every abelian Cayley candidate on 40 vertices
+Public root: https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+
+The exact public root is ¬∃ G : SimpleGraph(Fin 40), IsThreeTenGraph G, not an either-answer theorem. Known bounds 40≤R(3,10)≤41 (Angeltveit https://doi.org/10.37236/12936 and https://arxiv.org/abs/2401.00392). Triangle-free α≤9 implies degrees between 4 and9 via R(3,9)=36 and independent neighborhoods as in R2; these bounds suffice to enumerate ALL undirected abelian Cayley candidates on 40 vertices.
+
+Finite abelian classification gives three order40 groups Z40, Z20×Z2, Z10×Z2×Z2. For each, construct inverse orbits {x,−x}, x≠0; enumerate choices of whole orbits whose total cardinality d=4,…,9. Cayley adjacency x↔x+s iff s∈S inverse closed. Triangle iff (S+S)∩S nonempty; discard all such. Translation invariance means independent size10 iff one containing0. Build 40-bit BigInt neighbor bitmasks, C=nonneighbors of 0 excluding0. Exact DFS choose lowest remaining v, recursively find need−1 vertices in C\({v}∪N(v)); if fails delete v and continue; need=0 success; popcount(C)<need failure. No approximate numerical relaxation.
+
+Actual hosted exact replay (none of triangle-free candidates survives independent-set test):
+degree       4          5          6           7           8            9
+Z40 all      171        171        969         969         3876         3876
+Z40 tf       154        129        611         406         1098          484
+Z20×Z2 all   207        477       1275        2601         5508         9996
+Z20×Z2 tf    188        355        833        1092         1718         1414
+Z10×Z2² all  491       1421       3647        8457        17892        34876
+Z10×Z2² tf   448       1127       2345        4228         5614         7042
+
+Recursive calls 37,864, 66,480, 213,944 respectively. Every surviving triangle-free S admits independent10, hence no abelian Cayley 40-vertex witness. This is a finite exhaustive exact computation (no Lean/SAT certificate), not extrapolation to all vertex-transitive graphs or all nonabelian Cayley graphs. Remaining public R1-H1/H2 support assignments and H3 8-regular nonexistence still open. Reproducible algorithm as above; no claim novelty vs other prior census.
+
+OPEN: All remaining nonabelian Cayley / non-Cayley graphs; public R1 H1,H2,H3 remain.
+NEXT: Preindex inverse-orbit enumeration and independent-set DFS; expand nonabelian families and support gluing.
+
+===========================================================================
+
+#65 — Erdos203.erdos_203
+Delta: Exact quotient exclusions for numerous perfect-power exponents in same 152-prime pool
+Public root: https://lefttosolve.com/p/Erdos203.erdos_203
+
+R2 exact listed pool N=4324320, 152 primes https://github.com/veljjanoski/erdos203/blob/master/primes_full_N4324320.json (blob fc6c51a9191f62de2e7197e7b03f7b13f18cdbd0). Completeness of this pool for period N external, not replayed; all listed entries verified R2. Public root ∃m coprime6, ∀k,l≥0, 2^k3^l m+1 nonprime. Cover construction with m=t^E,t>1 (m=1 fails k=l=0). Prime p with e=|<2,3>|, generator h, 2=h^a,3=h^b covers only exponent coset ak+bl≡c mod e such that −h^(−c) is E-th power mod p. Put x=(p−1)/gcd(E,p−1). If x even target T=0; if x odd need e even and T=e/2; then eligibility iff x c≡T mod e. If x odd and e odd no coset eligible. For quotient Z_d², d|N, g=gcd(e,d), eligible residues j mod g are exactly gcd(xg,e)|(T−xj). Conditional coset mass on cell (k0,l0) equals g/e when ak0+bl0≡j mod g, else0.
+
+Algebraic free cells: k,l≡0 mod odd prime q|E give odd-power sum factorization; if 4|E then k≡2,l≡0 mod4 gives Sophie Germain 4z^4+1, composite for z>1. These are exact free regions of specified construction, not a characterization of all possible composite values.
+
+New exact finite quotient replay: d=12 for E=3,4,12 and d=60 for E=5,15,20,60. Enumerate all eligible c5 mod4 and c7 mod6; remove known covered cells plus algebraic free cells. For untouched cells U every other prime contributes ≤g/e times max eligible j #{U cells of matching residue}/|U|. Exhaustive sums integer numerator Σ(N/e)*g*count and denominator N|U|, worst cases:
+ E=3 318003552/363242880; E=4 312679980/389188800;
+ E=12 252004872/363242880; E=5 9098272800/9340531200;
+ E=15 7249502400/8717829120; E=20 7117341120/9340531200;
+ E=60 5718450720/8717829120. All <1; BigInt rerun exact max comparisons passed. Thus no full cover by that listed pool with these free cells. Exponents with same odd prime support subset {3,5} and same indicator 4|E reduce to representative E0∈{1,3,4,5,12,15,20,60}: E0|E so eligible cosets only shrink, free sets identical. E0=1 is R2 pure cover.
+
+Single odd prime divisor q=7,11,13, E0=q, 4∤E. Normalize c5=c7=0 by translation of (k,l) multiples q (preserves free cells; mod4,6 linear map k+3l,2k+l surjective by determinant−5 invertible modulo12 and q coprime12). Enumerate full third coset p13 with e12, remove covered cells. For d=84,132,156 respectively worst exact ratios 16684439688/17228090880 (U3984),42145003560/43070227200 (U9960),59398159392/60298318080 (U13944), all <1. Hence E=q^a or 2q^a excluded for these q in listed pool mechanism.
+
+Finally 4∤E and every odd prime divisor q of E≥47 (arbitrarily many such primes): R2 slope-1 untouched-line bound B=3204703/3243240<1 normalized conditional on τ=k−l mod12. The free cells k=l=0 mod q cost exactly conditional density1/q² by CRT on enlarged period, regardless of q|N. Union bound ≤Σ_{n odd≥47} n^(-2)≤∫_45^∞ dx/(2x²)=1/90<1−B. Even ignoring power-residue restriction, cannot cover remaining. All conclusions limited to LISTED pool plus specified free regions; no assertion of global root infeasibility or full completeness replay. No native build.
+
+OPEN: Arbitrary exponent prime support, larger complete pools, or any non-cover construction.
+NEXT: Preindex power-residue coset eligibility and algebraic free-cell bound.
+
+===========================================================================
+
+#66 — RationalDistanceProblem.rational_distance_problem
+Delta: All-plane finite-height receiver O(Z²); exact no solutions for every denominator Z≤1200
+Public root: https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem
+
+Exact root ranges entire plane. R2 primitive integer coordinates X,Y,Z (Z>0, 12|Z) and four positive odd integer scaled distances a,b,c,d to corners (0,0),(Z,0),(0,Z),(Z,Z); positivity follows parity, not assuming interior. Let u=b−a,v=c−a,w=d−a, all even; triangle inequality gives |u|,|v|≤Z, |w|≤√2 Z. Identity a²+d²=b²+c² yields 2a(w−u−v)=u²+v²−w². If w−u−v≠0, even ⇒ |denom|≥4; numerator absolute≤2Z², hence a≤Z²/2. If w=u+v, identity forces uv=0. WLOG u=0 gives X=Z/2 and 2av+v²=Z²−2YZ. Substitute into a²=X²+Y²:
+ 4(Z²−v²)a²+4v(Z²−v²)a−[(Z²−v²)²+Z⁴]=0.
+|v|<Z (otherwise impossible), even ⇒ |v|≤Z−2. Positive root a=(-v+Z√(1+Z²/(Z²−v²)))/2≤Z²/2 for Z≥4, using Z²−v²≥4Z−4 and √(1+Z²/(4Z−4))≤Z−1. Similarly v=0. Thus any rational point of denominator Z lies globally within |X|,|Y|≤Z²/2 (not merely interior).
+
+Better exact O(Z²) enumeration: only use even u,v in [−Z,Z]; reconstruct X=(Z²−2au−u²)/(2Z), Y=(Z²−2av−v²)/(2Z). Substitution into a²=X²+Y² gives quadratic
+ 4(Z²−u²−v²)a²+4[u(Z²−u²)+v(Z²−v²)]a−[(Z²−u²)²+(Z²−v²)²]=0.
+Never identically zero: zero constant forces u²=v²=Z², then leading coefficient nonzero. At most two real roots (linear case handled). Exact discriminant square/divisibility, select positive odd integer a with a+u,a+v>0; reconstruct integral X,Y, require gcd(X,Y,Z)=1, verify remaining d². Hence at most 2(Z+1)² candidate numerators before gcd. Actual hosted BigInt computation for ALL plane Z=12,24,…,1200: 48,843,700 difference pairs, mod64/mod63 discriminant rejection then exact integer Newton square root and divisibility. 4,782 candidate positive odd integer roots, 1,590 primitive integral triples after reconstruction/gcd, ZERO fourth-distance squares. Finite scope only, much smaller than external interior-only search but covers all exterior points too.
+
+Generic fiber: for any fixed rational x≠0,1,1/2, in variable y the four square equations define degree16 multiquadratic cover of P¹ ramified at eight distinct complex branch points ±ix, ±i(x−1),1±ix,1±i(x−1), each inertia2; infinity unramified as polynomials have even degree. Independence of square classes by unique branch points gives connected degree16 cover. Riemann–Hurwitz 2g−2=16(−2)+8*8=32 ⇒ g=17. Faltings gives finitely many rational points in each fixed rational x fiber (ineffective), not globally. Related Bremner–Ulas https://doi.org/10.1016/j.jnt.2015.06.011 concerns dense RECTANGLE side ratios, not the unit-square root. Remaining denominator/unbounded base control.
+
+OPEN: Global bound on primitive denominator, effective descent or one actual witness.
+NEXT: Preindex integer quadratic difference solver and generic fixed-x genus17 fiber.
+
+===========================================================================
+
+#67 — SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton
+Delta: Near-regular TAS orientation for every subcubic tree n≥400000 using spectral path polynomial
+Public root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton
+
+Exact public root same fixed orientation for all tournamentons. R2 finite↔kernel transfer, #43 R03-40-49 exact path polynomial expansion: U=1/2+K skew, r=K1, m edges, path contribution 2^(−(m−2))⟨r,p_D(−4K²)r⟩ where p_D(z)=Σ_l≥1 (−1)^l C_(2l)(D) z^(l−1). C counts signed products of unoriented path directions. Nonpath branching/disconnected remainder absolute≤2^(−(m−2))||r||² *2||r||∞ Σ_{j≥3}binom(m,j). Therefore p_D≤−c on actual spectrum suffices for all kernels with ||r||∞≤c/(2Σ binom), no smallness of K itself.
+
+B67.6. For skew K bounded pointwise1/2, sharp ||K||op≤1/π. Compact real skew operator has top singular λ and real orthonormal f,g with λ=|⟨f,Kg⟩|≤(1/4)∬|f(x)g(y)−g(x)f(y)|. Write (f,g)=R(cosθ,sinθ). Fourier series of |sin| has constant2/π and all other cosine coefficients nonpositive; weighted pair integral≤(2/π)(∫R)^2≤4/π by ||f||²+||g||²=2. Thus spectral support −4K²⊂[0,ρ], ρ=4/π²<0.41. Related sharp skew bound https://arxiv.org/abs/2609.14655v2 §2.2 (normalization 2K).
+
+Use gauge signs ε_v∈±1 relative to one-way bipartition orientation: for path length2l, (−1)^l product arc signs = ε_u ε_v by telescoping. Thus p_D(z)=Σ_{unordered same-parity pairs u≠v} ε_u ε_v z^(dist(u,v)/2−1). For max degree≤3, distance-2 graph has maximum degree6 and at most one isolated vertex (if vertex has no dist2 then all neighbors leaves). A maximal matching of P pairs covers through its endpoints' closed neighborhoods all nonisolated vertices; each adjacent pair covers≤12, P≥(n−1)/12. Give opposite signs within each matched pair with independent random global flip; unmatched singletons independent signs. Then p_D(z)=−P+R(z), R mean-zero quadratic chaos across groups each size≤2. Distinct unordered group products uncorrelated, each group-pair at most4 vertex-pairs, so Var R(z)≤4Σ_{pairs} z^(2(l−1))≤12n/(1−4ρ²), since number of pairs distance2l≤3n4^(l−1). At z=0 Var≤12n; derivative Var R'(z)≤48n Σ_{k≥1}k²(4z²)^(k−1)=48n(1+4z²)/(1−4z²)^3. Fundamental theorem of calculus and Cauchy:
+ E sup_[0,ρ]|R| ≤ E|R(0)|+∫E|R'|
+ ≤√(12n)+0.41√[48n(1+4*0.41²)/(1−4*0.41²)^3] <25√n.
+Some fixed assignment reaches this bound. For n≥400000, P−25√n≥n/24, giving p_D(z)≤−n/24 uniformly actual spectrum. By #43 path expansion this fixed orientation satisfies TAS on every tournamenton with ||r||∞≤(n/24)/(2Σ_{j≥3}binom(m,j)). In particular arbitrary skew norm allowed within physical maximum; near regular rather than merely near constant. This is a new orientation existence argument for sufficiently large subcubic trees on paper; no full TAS nor all small n assertion. Can extend to trees with controlled distance-pair growth and large distance2 matching. Regular r=0 all orientations have exact benchmark. Uniform global deviation remains open.
+
+OPEN: Uniform fixed orientation for strongly irregular tournamentons and arbitrary tree degrees/small residuals.
+NEXT: Preindex sharp skew bound, gauge-sign matching and random quadratic chaos estimates.
+
+===========================================================================
+
+#68 — AlgebraicNormality.irrational_algebraic_absolutely_normal
+Delta: Inhomogeneous algebraic-target orbit separation via S-adic Subspace theorem; logical normality obstruction
+Public root: https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal
+
+Exact root ∀ algebraic irrational x, absolutely normal. Public R1 solved rational dilations and powers reductions, remaining algebraic integers in non-perfect-power bases. R2 Ridout repeated-block receiver; #49 R03 growing base-variable windows do not settle fixed-base tails.
+
+B68.3. For any algebraic irrational x, any fixed real algebraic y, base integer b≥2 and ε>0, only finitely many j have dist(b^j x−y,Z)<b^(−εj). Proof: let m nearest integer, integer vector v=(b^j,m,1), height ≍b^j for large j. Real independent algebraic linear forms (x X1−X2−y X3, X1, X3); at p|b coordinate forms. Product over S (infinite place and p|b) ≪ b^(−εj), since real b^j cancels ∏_{p|b}|b^j|_p=b^(−j) and |m|_p≤1; absorb constant by reducing ε. Exact real-form zero occurs at most once as two would force x rational. S-adic Subspace theorem (Schlickewei algebraic-forms version in Evertse lectures https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf) confines all solutions to finitely many proper rational linear subspaces. Any infinite j in one induces A b^j+B m+C=0; divide by b^j and m/b^j→x implies A=B=0 by irrationality, then C=0, contradiction. Thus for each fixed finite set of algebraic centers, eventually orbit stays ≥b^(−εj) from each. Digit block at position j matching prefix of fixed algebraic y∈[0,1] of length r implies distance≤b^(−r), so r<εj+O(1); this includes long runs or fixed periodic word repeats (rational center). It does not control fixed-length block frequencies. Related digit-complexity primary https://arxiv.org/abs/0709.1560.
+
+B68.4. Exact logical obstruction to converting separation/complexity alone to normality. Fix b≥2 and nonuniform full-support iid digit law (max atom ρ<1). For each algebraic y and j, dist(b^j x−y,Z)<b^(−εj) restricts prefix of tail to at most four cylinders of length floor(εj); probability≤4ρ^floor(εj), summable. Countable Borel–Cantelli gives this separation for EVERY algebraic y and rational ε>0 almost surely. For repeated block length r at i<j, reveal digits in order: each second-block position must coincide with an already revealed earlier digit, even if blocks overlap, probability≤ρ^r. Union over i<j and choose r=ceil(A log(j+2)), A>3/(-logρ); again summable, so longest repeats O(log j) almost surely. Every finite word has positive asymptotic frequency by iid ergodic theorem, maximal block complexity, yet one-digit frequencies unequal, not normal. No claim these are algebraic; it proves the logical limitation of the derived properties without arithmetic information on actual Fourier amplitudes. Need genuine fixed-base tail cancellation for x algebraic, not average over integer bases or digit complexity alone.
+
+OPEN: Fixed-base digit-frequency/DFT cancellation for every algebraic irrational, beyond sparse approximation.
+NEXT: Preindex S-adic linear forms and uniform finite target sets; avoid inferring normality from complexity.
+
+===========================================================================
+
+#69 — BabaiSeressConjectures.babai_seress_conjecture
+Delta: Exact conjugacy-orbit diameter receiver and R4 harmonic collision bound; specified-generator PSL all-rank subcase
+Public root: https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture
+
+Exact root BabaiSeressConjectures.babai_seress_conjecture, uniform polylog diameter over every nonabelian finite simple G, all generating sets S. R2 reduces to symmetric generator sets of size O(log|G|) and spectral gap.
+
+B69.3. For symmetric generating S, take x∈S nonidentity, C=x^G, δ_C diameter of Schreier action on C by conjugation using S. For each y∈C a conjugator word of length≤δ_C gives word y length≤2δ_C+1. Liebeck–Shalev primary https://annals.math.princeton.edu/articles/11021 proves C^k=G for k≤ceil(c log|G|/log|C|), absolute constant c for nontrivial class. Therefore D(G,S)≤(2δ_C+1)ceil(c log|G|/log|C|). Conversely δ_C≤D. So root equivalent to uniform polylog diameter of just ONE nonidentity generator's conjugacy orbit for each S, not all irreducible-representation gaps. Also equivalent to inverse-polylog lazy gap on that orbit (with small symmetric S). If D full group word diameter, Var(f)=(1/(2|C||G|))Σ_{z,g}|f(gz)−f(z)|² ≤2|S|D²Dirichlet by telescoping translated paths averaged over uniform z,g. Thus full root ⇒ gap on every orbit. Conversely for lazy gap γ>0, after t>log|C|/γ all walk entries positive by ℓ² contraction, so δ_C≤floor(log|C|/γ)+1; then class product bound yields root. Do not infer gap from δ_C alone, Schreier graph needn't be vertex-transitive. Normal subset product theorem alone has no short-conjugator bound.
+
+B69.4. Exact public accepted reduction source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/BabaiSeressConjectures.babai_seress_conjecture.R4.lean, H1 asks small generating sets to reach >sqrt(N) distinct elements at polylog radius, H2 asks for abelian H and power shortcuts plus harmonic sum over Hx ball unions. Let B=S_A^(≤k), M=|B|, n_j occupancy of right cosets H x b. |HxB|=|H|*#occupied cosets and 1/|HxB|≤Σ_j n_j²/(|H| M²) by Cauchy. r_B(g)=#{(u,v)∈B²:u v^−1=g}. Sum over x∈G, collision iff x g x^−1∈H, number of such x exactly N*|g^G∩H|/|g^G|. Thus
+ Σ_x |HxB|^−1 ≤ N/(|H|M²) Σ_g r_B(g)|g^G∩H|/|g^G|
+ ≤ N/(|H|M) + (N/|H|) max_{g∈BB^−1,g≠1} |g^G∩H|/|g^G|.
+This is a weighted conjugacy collision receiver (finite GP/Gram analogue), not proof of H2. Need H satisfying actual power condition, and estimates with specified A sizes. H1 remains open.
+
+B69.5. Constructive all-rank restricted PSL_n(F_q), n≥3, q=p^f, when S contains images of adjacent elementary transvections E_(i,i+1)(1),E_(i+1,i)(1), D_a=diag(a,a^−1,1,…), a primitive field element, and for p>2 D_2=diag(2,2^−1,1,…). E_13(1) from commutator E_12,E_23. Conjugation D_a scales coefficient by a and D_2 by2. Horner binary in prime field gives E_13(c), c∈F_p, length O(log p) (doubling via conjugation adds two letters, not doubling whole word). Then Horner in basis 1,a,…,a^(f−1) gives arbitrary E_13(t) length O(f log p)=O(log q). Signed adjacent swaps are products of three given transvections and inverses; O(n) swaps transport (1,3) to arbitrary (i,j), signs corrected by inverse. Every E_ij(t) length O(n+log q). Gaussian elimination uses O(n²) row ops, determinant-one diagonal corrections diag(t,t^−1) as ≤6 transvections. So D≤O(n²(n+log q))=polylog |PSL_n(F_q)| uniformly for these generating sets. Arbitrary S still require short word extraction, no full theorem. All paper-level.
+
+OPEN: Uniform polylog conjugacy orbit diameter or lazy gap for one generator under arbitrary generating sets.
+NEXT: Preindex normal-class product theorem, harmonic coset Gram estimates and elementary short-word extraction.
+
+===========================================================================
+
+#70 — wp-chern-s-conjecture-affine-geometry
+Delta: Euler product vanishing for odd or complex holonomy subquotients; virtually solvable and determinant reductions
+Public root: https://lefttosolve.com/p/wp-chern-s-conjecture-affine-geometry
+
+Public Lean root all connected compact positive-dimensional affine chart spaces Euler characteristic zero. Mathematical argument on closed smooth affine manifold with usual flat torsion-free tangent connection; exact Lean topological atlas/Betti attachment not established. R2 curvature receiver for commuting metric deformation and similarity holonomy; no general pointwise Euler vanishing from flatness alone.
+
+B70.5. If linear holonomy preserves a real invariant subspace W⊂R^n of odd dimension, parallel transport gives flat smooth subbundle E⊂TM, flat quotient F. Choose metric splitting TM≅E⊕F (not required ∇-parallel); pass finite cover orienting M,E,F. For oriented odd-rank E, fiberwise −Id covers identity and reverses orientation, so e(E)=−e(E), zero in real cohomology. Whitney Euler product e(TM)=e(E)e(F)=0; χ(cover)=degree·χ(base) ⇒ zero. Works for any invariant flag with odd-dimensional quotient; triangular real holonomy included even when determinant nontrivial. If invariant nonzero even-rank subquotient has invariant complex structure J, its flat complex connection gives all real Chern classes zero by Chern–Weil, and real Euler e(E)=±c_top(E)=0. Same product closes. Need only one such quotient, not whole tangent bundle complex.
+
+B70.6. For virtually solvable linear holonomy, pass finite cover corresponding to finite-index solvable subgroup, then preimage of connected component of its complex Zariski closure (finite index, connected solvable). Lie–Kolchin gives invariant complex line L⊂C^n. If L=conj L, there is real invariant line; otherwise L⊕conj L is complexification of real invariant 2-plane with J=+i on L, −i on conj L commuting with holonomy. Apply Euler product. Tits alternative to finitely generated linear holonomy makes amenable ⇒ virtually solvable. Known solvable-holonomy case historically Hirsch–Thurston; source Goldman/Hirsch https://math.umd.edu/~wmg/NilpotentHolonomy.pdf. This is direct scoped receiver, not novelty or general solution.
+
+B70.7. Absolute determinant character log|det|∘linear holonomy ∈Hom(π1,R)≅H^1(M;R). If b1=0 it vanishes; orient finite cover, holonomy determinant1 gives parallel volume form. Klingler's established special-affine result https://annals.math.princeton.edu/2017/186-1/p02 closes. More generally zero absolute determinant character suffices. Thus counterexample must have nontrivial absolute determinant character and b1>0, and no invariant odd-rank or complex-structured subquotient even after finite-index subgroup. Naively twisting connection by scalar to force determinant1 may destroy torsion-free affine structure, so cannot globally reduce to Klingler without new theorem. Exact geometry-to-Lean transport also open. No new native source or CI.
+
+OPEN: General even-dimensional irreducible real holonomy with no odd/complex flag quotient and nontrivial determinant character.
+NEXT: Preindex flat invariant subbundles, finite covers, Euler product and Chern–Weil/Klingler bridge.
+
+===========================================================================
+
+#71 — wp-are-all-mersenne-numbers-of-prime-index-square-free
+Delta: Cyclic binary carry lower bound for all square-divisor residue periods; tighter cofactor congruences
+Public root: https://lefttosolve.com/p/wp-are-all-mersenne-numbers-of-prime-index-square-free
+
+Exact root ∀ prime q, M_q=2^q−1 squarefree. q=2 trivial. R2 coset product carry shows each square divisor prime r has every coset C=a<2> upper-half count between3 and q−3, equivalently a modular reciprocal sum vanishes. New independent necessary condition grows as sqrt q.
+
+B71.3. Let q odd prime, r prime divisor, A=M_q/r, B=aA for 1≤a<r. If r²|M_q then M_q|B². Write q-bit support S of positive B<M_q, k=|S|. In Z/M_q, B² is sum exactly k(k+1)/2 positive powers of2: k diagonal i=i give 2^(2i), off-diagonal i<j give 2^(i+j+1). Reduce exponents modulo q (2^q=1), then repeatedly replace two tokens at same position t by one at t+1 modq. Each carry reduces token count by1, never annihilates last token. Finishes nonempty binary word C with 1≤C≤M_q, residue0, so C=M_q requiring q tokens. Therefore necessary k(k+1)/2≥q for every a. Complement M_q−B corresponds r−a, has bitweight q−k, also (q−k)(q−k+1)/2≥q. Binary period of a/r is q digits of B, precisely doubling carries of coset a<2>, since long division x→2x−r 1_(x>r/2). Hence every coset upper-count k,q−k≥ceil((√(8q+1)−1)/2) ~√(2q). Also any pair nonzero multiples B,C has M_q|BC, implying w(B)w(C)≥q by similar token argument. Directly excludes prime q=3,5,7 (q7 new vs R2: needs k≥4 and q−k≥4 impossible), independent of factoring. To use for large q find a coset violating occupancy, not proved.
+
+B71.4. Every prime r|M_q has r≡1 mod2q (order q odd, r odd) and r≡±1 mod8 (2 odd multiplicative order ⇒ quadratic residue by Euler criterion). If r²|M_q, cofactor s=M_q/r² satisfies s≡1 mod2q,s≡7 mod8. Write r=1+2qk,s=1+2qj, kq≡0 or3 mod4, jq≡3 mod4. Thus s≥L(q), L(q)=6q+1 for q≡1 mod4, 2q+1 for q≡3 mod4 (in particular s≠1), sharper lower bound by smallest prime ℓ≡1 mod2q,ℓ≡7 mod8 as at least one such prime has odd multiplicity. Therefore r² L(q)≤2^q−1. Fermat quotient F=(2^(q−1)−1)/q integer, expand M_q=(1+2qk)^2(1+2qj) modulo4q² ⇒ 2k+j≡F mod2q. Exact finite sieve for prime r smaller than usual square root and cofactor residues. Literature https://www.ams.org/mcom/2010-79-271/S0025-5718-10-02324-0/S0025-5718-10-02324-0.pdf and https://t5k.org/notes/proofs/SquareMerDiv.html reports already checked all q<1213 as of February 2026; no empirical-range claim. New bound necessary only, not universal exclusion. No Lean compilation.
+
+OPEN: Exclude all prime-index Wieferich square divisors for arbitrary q or find one.
+NEXT: Preindex cyclic digit-token convolution and cofactor sieve, not just ordinary Lucas order.
+
+===========================================================================
+
+#72 — wp-are-there-any-pairs-of-relatively-prime-amicable-numbers
+Delta: Opposite-parity cyclotomic exponent-factor sieve strengthens Hagis residue constraints; exact 2-adic odd case
+Public root: https://lefttosolve.com/p/wp-are-there-any-pairs-of-relatively-prime-amicable-numbers
+
+Root is existence of distinct positive coprime amicable a,b, σ(a)=σ(b)=a+b. R2 exact f=(I_a−1)(I_b−1)=1 plus mutual divisor-sum coprimality, finite support recursion. No full root proof. Hagis Proposition 2 and 3, primary paper https://doi.org/10.1090/S0025-5718-1970-0276167-4 (1970), proves opposite-parity product 2K² with (6,K)=1 and bulk exponent congruences; Pollack https://pollack.uga.edu/borhoexplicit3.pdf proves finite fixed number of support primes with explicit huge bound. Reproduce relevant structure, then strengthen to individual prime factors of exponent plus one.
+
+B72.3. If a even,b odd, σ(a),σ(b) odd ⇒ a=2^t A²,b=B² with odd coprime A,B. If t even, S=a+b is sum of coprime squares so its odd prime factors all 1 mod4; but 2^(t+1)−1≡3 mod4 divides σ(a)=S, contradiction. If odd t>1, S=B²+2(2^((t−1)/2)A)², all prime q|S have (-2/q)=1, q≡1 or3 mod8. Yet divisor 2^(t+1)−1≡7 mod8 cannot have only prime divisors 1,3 mod8. Thus t=1, S=3σ(A²)=σ(B²)=2A²+B², 3|S and 3∤AB by gcd. This is Hagis's known structural case.
+
+B72.4. For EVERY odd p|AB, write exponent e=v_p(ab) even. Every factor of σ(p^e) has primes ≡1,3 mod8 (as σ(p^e)|S). For every odd prime ℓ dividing e+1, the cyclotomic factor Φ_ℓ(p)=1+p+…+p^(ℓ−1) divides σ(p^e). Since p²≡1 mod8,
+ Φ_ℓ(p)≡1+((ℓ−1)/2)(p+1) mod8.
+As all its primes must be 1 or3 mod8, its residue is 1 or3. Thus the exact necessary exponent-factor sieve:
+ p≡1 (mod8): each ℓ|e+1 is 1 or3 mod8.
+ p≡3: each ℓ is 1 or5 mod8 (=1 mod4).
+ p≡5: each ℓ is 1 or7 mod8.
+ p≡7: no restriction from this test.
+This is stricter than checking e+1 as a single residue: e=48 and p≡1 mod8 satisfy the bulk congruence, but 7|e+1 forces forbidden Φ_7(p) residue. It is safe to add to R2 recursive exact support solver. Also S≡3 mod8 ⇒ among p|B with e≡2 mod8,p≡1, or e≡6 mod8,p≡5, an odd number occur (since each σ factor congruent 1 or3); number in A even because σ(A²)=S/3≡1 mod8. Equality v3σ(B²)=1+v3σ(A²) forces some p|B with p≡1 mod3 and 3|e+1 (geometric series modulo3); individual ℓ restriction at ℓ=3 gives p≡1 or7 mod8 and hence p≡1 or7 mod24. For p≡1 mod3, LTE gives v3σ(p^e)=v3(e+1); p≡2 mod3 with e even contributes zero. Therefore exact signed count Σ_{p|B,p≡1 mod3}v3(e+1)−Σ_{p|A,p≡1 mod3}v3(e+1)=1.
+
+Further for each d>1 dividing e+1 (odd), Zsigmondy's theorem for p^d−1 provides primitive prime q_d of order exactly d (no exceptions in this odd d>1, p odd case). Each divides Φ_d(p) and S, hence is outside AB support, distinct for distinct d, q_d≡1 mod d and q_d odd, q_d≥2d+1. Thus S≥∏_{d|e+1,d>1}(2d+1). For each fixed prime support the new exponent conditions are necessary only, not replacements for R2 equivalence. 
+
+B72.5. Odd-odd case v2(S)=v2σ(a)=v2σ(b); using LTE for odd exponent e of odd p, v2 σ(p^e)=v2(p+1)+v2(e+1)−1, while even e gives zero. If a,b have equal residue modulo4 (so v2(S)=1), each has exactly one odd exponent with p≡1 mod4 and e≡1 mod4, all other exponents even. In particular both must be 1 mod4, never both 3 mod4. For opposite residues mod4 the equality is still exact and requires total weight ≥2 on both sides. No general contradiction. Remains find actual support/exponents satisfying f=1 or refute all such candidates.
+
+OPEN: Find admissible disjoint prime supports with exact rational abundancy equality; odd-odd and opposite-parity global existence open.
+NEXT: Preindex cyclotomic prime-index factor filters, support exclusions and divisor-norm constraints.
+
+===========================================================================
+
+#73 — Kourovka.20.51.kourovka_20_51
+Delta: Coprime cyclic-action classification; independently replayed every odd target 5≤t≤1,000,000 (78,496 prime targets)
+Public root: https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51
+
+Public root exactly ∀ odd t>3 ∃ finite nonabelian odd-order G with k(G)=t. R2 cyclic-action Jordan-totient formula and a 71-class example; external finite claims at https://aixiv.online/abs/2612.02283 not relied upon. We introduce an exact arithmetic characterization of the coprime cyclic-action subclass and replay our own finite range.
+
+B73.3. Let odd h>1, abelian finite kernel A with gcd(h,|A|)=1, automorphism α^h=id. For each prime ℓ|A, filter the ℓ-primary component by powers ℓ^j; consecutive quotients F_ℓ-vector spaces carry semisimple cyclic action since ℓ∤h. Classify irreducibles by exact eigenvalue order d|h; dimension ord_d(ℓ) (d=1 uses degree1), from finite-field cyclotomic factorization. Sum dimensions e_(ℓ,d) over filtration; each divisible by ord_d(ℓ). Fixed-point counts on each subquotient multiply: taking fixed points for cyclic action of order prime to ℓ is exact on this finite filtration by averaging (lift and average with inverse order). Thus defining M_d=∏_ℓ ℓ^{e_(ℓ,d)}, we have |Fix α^j|=∏_{d|gcd(j,h)} M_d, gcd(M_d,h)=1, and ord_d(ℓ)|v_ℓ(M_d). Conversely any such integer data M_d give elementary abelian blocks F_{ℓ^{ord_d(ℓ)}} with multiplication by an exact-order-d root of unity, repeated v_ℓ(M_d)/ord_d(ℓ) times. Kernel is product of additive groups, nontrivial action iff some M_d>1 for d>1. Hence R2 formula becomes
+ k(A⋊C_h)= h^(-1) Σ_{d|h} J_2(h/d)∏_{e|d} M_e.
+This characterizes all class counts from coprime cyclic complements over abelian kernels, without constraining A to be cyclic. For fixed t, h≤t since quotient C_h needs ≥h classes; |A|≤ht from term d=h (others nonnegative). Prime t forces M_1=1 by factor in numerator and integer class count of remaining semidirect (nontrivial action with h≥3). Finite arithmetic search over h and all factor blocks is exact for this subclass, not all odd groups.
+
+B73.4. In particular prime complement p and prime target t>p≥3, M_1=1, M_p=m=p(t−p)+1. Necessary and sufficient that each ℓ^e||m satisfies ord_p(ℓ)|e, equivalently ℓ^e≡1 (mod p). (m≡1 mod p, so p∤m.) Construction takes additive fields as above; every nontrivial α^j acts fixed-freely. A⋊C_p has |A|=m and p+(m−1)/p=t classes: nonzero kernel orbits length p, all elements in each nontrivial complement coset conjugate, plus identity. Odd m and p, m>1, action nontrivial. Thus no need for m prime, which was a much stricter R1/R2 scalar proposal.
+
+Exact independent JS computation over all primes 5≤t≤1,000,000 (78,496). Sieve primes ≤1,000,000. For each t loop odd primes p<t in increasing order; m=p*(t-p)+1, trial divide by primes through sqrt(m), collect ℓ^e; accept iff each powmod(ℓ,e,p)=1. Stop at first accepted p. All integers tested m≤t²/4+1<2^53, powmod uses integer product ≤p²<2^53; no rounding dependency. 237,421 candidate p evaluated; EVERY prime target found a coprime cyclic-action witness. Largest smallest successful p=491, at t=472831, m=231918941 prime; maximum kernel m same. 29,752 accepted m composite; 3,438 accepted kernels require some ℓ not 1 mod p, max irreducible degree 6. Independently replayed all 78,496 accepted factor products and modular orders with BigInt exact integer modular multiplication, trial factors using sieve through 15,230 (sqrt max m<15,230), zero errors. Record increasing largest minimum complements: (t,p)=(5,3),(31,5),(101,7),(317,17),(409,19),(439,41),(2683,83),(11681,127),(18041,139),(32251,167),(55351,181),(102433,197),(124199,379),(472831,491). Examples t=11,p=3,m=25 with ℓ=5 order2, and t=71,p=5,m=331 prime. Reproduction algorithm above; finite hosted arithmetic only, not Lean/native certification.
+
+Every odd t>3 up to 1,000,000 follows: if divisible by prime r≥5, use verified G_r × cyclic group of order t/r, whose class count multiplies exactly. Otherwise t power of3, divisible9. For t=9 take p=3,m=19 (field F_19 fixed-free order3), and multiply by cyclic order t/9. This closes entire finite range constructively, not merely primes, while no uniform upper bound for least compatible p for arbitrary t is established. General root remains open.
+
+OPEN: Uniform realization of every unbounded odd prime target; finite computation is not asymptotic proof.
+NEXT: Preindex finite-field irreducible fixed-free action; analyze least prime p with admissible factor valuations.
