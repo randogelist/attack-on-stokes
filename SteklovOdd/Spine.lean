@@ -1,13 +1,17 @@
 import Spine.Concavity
 import Spine.Determinant
 import Spine.DiagonalTrials
+import Spine.FullCosine
 import Spine.Inventory
 import Spine.Lower
 import Spine.MinMax
+import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
 import Spine.ReflectedTrials
 import Spine.Resolvent
+import Spine.SecantSupport
 import Spine.Sector
 import Spine.Statement
+import Spine.SymVolume
 import Spine.TrialTools

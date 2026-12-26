@@ -156,7 +156,8 @@ theorem energy_cosMode (hj : 0 < j) (hjr : j < r) (a : ℕ →₀ ℝ) :
   refine congrArg (Real.pi * ·) (Finset.sum_congr rfl ?_)
   intro t ht
   obtain ⟨hp, hm⟩ := cos_values hj hjr hj hjr ht
-  simp only [hp, hm, if_pos (rfl : j = j)]
+  rw [if_pos (rfl : j = j)] at hp hm
+  rw [hp, hm]
   rw [Nat.cast_add, Nat.cast_sub (hjr.le.trans (le_modeFreq r t))]
   ring
 
@@ -170,7 +171,8 @@ theorem energy_sinMode (hj : 0 < j) (hjr : j < r) (a : ℕ →₀ ℝ) :
   have hr := le_modeFreq r t
   have h₁ : 1 ≤ modeFreq r t + j := by omega
   have h₂ : 1 ≤ modeFreq r t - j := by omega
-  simp only [hp, hm, if_pos (rfl : j = j)]
+  rw [if_pos (rfl : j = j)] at hp hm
+  rw [hp, hm]
   rw [Nat.sub_add_cancel h₁, Nat.sub_add_cancel h₂,
     Nat.cast_add, Nat.cast_sub (hjr.le.trans hr)]
   ring
