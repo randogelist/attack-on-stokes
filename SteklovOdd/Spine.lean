@@ -1,3 +1,6 @@
+import Spine.AngularDefs
+import Spine.AngularTransport
+import Spine.WeakSupport
 import Spine.Concavity
 import Spine.Determinant
 import Spine.DiagonalTrials
