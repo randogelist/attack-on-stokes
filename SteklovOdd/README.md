@@ -15,13 +15,32 @@ gives a conditional assembly. No proof of the whole conjecture is claimed.
 | Package and target | `SteklovOdd` and `+main:leanArts` |
 | Worker | `leaner-e-01` only |
 | Foundation | Lean 4.33.0 and the source revision's locked `NativeMathlib433` |
-| Coverage | 10 modules under [Spine](Spine), [aggregate](Spine.lean) and [main](main.lean) |
-| Scope | 26 theorem declarations and 18 signature checks, prepared for a native work check |
+| Coverage | 12 modules under [Spine](Spine), [aggregate](Spine.lean) and [main](main.lean) |
+| Scope | 38 public theorems, one private lemma and 27 signature checks, prepared for a native work check |
 
 The aggregate requests the selected import trees once. It leaves compatible
 outputs on E. Individual rows can be isolated with the corresponding
 `+Spine.Module:leanArts` target. Cache availability and native success
 require a matching worker record.
+
+## Independent trial-space target
+
+The first job requests `+main:leanArts` at
+[17b175f6](https://github.com/randogelist/attack-on-stokes/tree/17b175f671202c4c4f07d660dedca3a753a6343b/SteklovOdd)
+with 26 theorems and 18 checks. The second job targets `+Spine.TrialTools:leanArts`
+and depends only on [Statement](Spine/Statement.lean), [MinMax](Spine/MinMax.lean),
+[TrialBounds](Spine/TrialBounds.lean) and [TrialTools](Spine/TrialTools.lean)
+plus their Mathlib dependencies. The aggregate includes the new modules for
+future builds. Each worker result applies only to its own revision and target.
+
+[TrialBounds](Spine/TrialBounds.lean) proves the scale laws for evaluation,
+mass and energy. These give `trialQuot_scale` and reduce boundedness from
+above to continuity on the unit sphere via `trialValues_bdd_of_continuous`.
+Nonnegativity alone gives `trialMaxima_bddBelow` and `steklovEig_nonneg`.
+The upper-bound entry point `steklovEig_upper_of_trials` takes just the
+approximating tuples. Nonnegativity by itself cannot show boundedness from above.
+[TrialTools](Spine/TrialTools.lean) adds nine checks for analytic continuation,
+change of variables, differentiation under the integral and extremal bounds.
 
 ## Proof dependencies
 
@@ -30,7 +49,7 @@ The common comparison value is $\pi/q=r/F(\alpha)$.
 
 | Endpoint | Reusable Lean entry points | Further formal work |
 |---|---|---|
-| BX01 · min–max | [MinMax](Spine/MinMax.lean) · `steklovEig_lower`, `steklovEig_upper` | Give an admissible tuple, quotient boundedness and approximating upper tuples. Identify the harmonic spectral space for equality. |
+| BX01 · min–max | [MinMax](Spine/MinMax.lean) · `steklovEig_lower`, `steklovEig_upper` | Give an admissible tuple, quotient continuity on the unit sphere and approximating upper tuples. Identify the harmonic spectral space for equality. |
 | BX02 · first mode | [Inventory](Spine/Inventory.lean) · Poisson representation, self-adjoint extrema | Formalize the first-index inequality, rigidity and odd first trace, including the endpoint fractions. |
 | BX03 · folded operator | [Inventory](Spine/Inventory.lean) · compact spectral theorem, Rayleigh norm, log-sine integrals | Identify the folded kernel and prove compactness, symmetry, positivity and a simple leading mode. |
 | BX04 · bounds | [Resolvent](Spine/Resolvent.lean) · `resolvent_gap_small`, `resolvent_gap_large`, `resolvent_row_small`, `resolvent_row_large` | Supply the operator and integral estimates used in the two regimes. |
