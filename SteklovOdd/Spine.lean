@@ -40,6 +40,8 @@ import Spine.EighthSine
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.EndpointFlat
+import Spine.ExcessApprox
+import Spine.ExcessSlope
 import Spine.FeatureDominance
 import Spine.FeatureMap
 import Spine.FeatureMax
@@ -90,6 +92,7 @@ import Spine.LastTriple
 import Spine.Lower
 import Spine.LowerTangents
 import Spine.MatrixCurvature
+import Spine.MatrixDensity
 import Spine.MatrixWitness
 import Spine.MeshConcavity
 import Spine.MeshLimit
@@ -150,6 +153,7 @@ import Spine.ThreeMode
 import Spine.TraceScreen
 import Spine.TrialTools
 import Spine.TwoMode
+import Spine.UpperSum
 import Spine.WeakLower
 import Spine.WeakSupport
 import Spine.WeightBounds
