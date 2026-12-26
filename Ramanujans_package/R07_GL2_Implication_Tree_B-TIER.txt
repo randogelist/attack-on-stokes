@@ -1,0 +1,1719 @@
+R07    /    GL₂ OVER NUMBER FIELDS    /    ARITHMETIC SPINE
+B-Tier   ·   26 December 2026   ·   revision 5   ·   attack-on-stokes / main
+Root     All-place temperedness of every unitary cuspidal GL₂ representation
+Fixed CX   None
+Status   Paper reductions and restricted estimates. General WX03 remains open.
+
+R5   THE NINTH LAYER AND WX03    /    NO FIXED CX
+
+!!   With the original weights of (17), the degree-15 calculation gives
+
+       ∑_{Nv≤Y}|T(v,1)|⁹ ≪_{π,ε} Y^(25/12+ε)
+       |A₉(X)| + |D₉(X)| ≪_{π,ε} X^(1/108+ε).
+
+     The required exponent of Y is 2. On each block Y<Nv≤2Y the only
+     range left to bound by O_π(Y²) is
+       Y^(1/5) < |T(v,1)| < Y^(131/600).
+     See (35)–(43) for the calculation and its classical inputs.
+     This is a proposed paper derivation, unaudited in Lean.
+
+!    Equation (47) isolates an equivalent symmetric-ninth mean square.
+     Equation (48) ties the same family of estimates to full WX03.
+     Higher powers can still detect one fixed non-tempered place even
+     if the ninth layer were completely bounded.
+
+!    Equation (49) bounds the dimension of the exceptional cuspidal
+     subspace from low Fourier modes. It removes the infinite-place
+     obstruction for trivial-multiplier Maass forms of maximal cusp
+     width ≤35 and the additional levels described in §06L.
+
+R4   LINEAR REDUCTION    /    RETAINED RESULTS
+
+!!   Equation (27) reduces WX03 to one signed comparison along
+     X=2^(2^j). At each cutoff X it uses the last local power for
+     each prime ideal of norm ≤X^(1/9), plus one archimedean sum. No principal
+     shift, chosen zero set or auxiliary conjecture enters this test.
+     The exact growth exponent of the linear statistic is 2Θ.
+
+!    In this weighted statistic the first eight finite powers together
+     cost O_π(X^(−1/64)/log(2X)) by the classical inputs of §05.
+     Equation (24) also controls the clipped part at ALL depths.
+     The ninth layer is the first for which this argument loses decay.
+     Controlling only that layer would leave higher powers open.
+
+!    The same obstruction is the first real singularity of a weighted
+     Euler product when Θ>0. The contribution through power eight to
+     its finite logarithm extends across zero. See (28)–(30).
+
+!    WX03 follows for all unitary twists of holomorphic newforms of
+     weight ≥2 over ℚ by Deligne. For trivial-multiplier Maass cusp
+     forms of maximal cusp width ≤18, (33) removes the real-place
+     condition directly. The finite-place bounds remain necessary.
+
+R3   FIRST CORRELATIONS   /   RETAINED EQUIVALENCES
+
+CORRECTION: Start with the actual coefficients of π × π̃, including the
+bad local factors and the infinite places. The GL₂ reduction works before
+choosing any conjecture, zero representation or selected family. The older
+joint GL₁/GL₂ result stays available as a separate application. In
+particular, its SelectedCover obligations have not been proved here.
+
+!!   One fixed window, the nonprincipal first shifts and one real score U
+     suffice. The coefficient −4 in (11) gives a positive sum of squares.
+     There is no need to iterate a correlation bound to formulate R07.
+
+!!   With d=[K:ℚ], write Θ for the largest local exponent in the sense
+     of a supremum. At the explicit scales of §03 put
+
+       E_N(t) = ∑_{r=1}^N U_r / [64d² (2X_r)^(4t) log²(2X_r) r(r+1)].
+
+     For each fixed genuine π and each t≥0, using the classical local
+     identifications detailed below,
+
+       Θ≤t   ↔   ∀N, E_N(t)≤1   ↔   sup_N E_N(t)<∞,
+       lim_N log(1+E_N(t))/(N log 2) = 4 max(Θ−t,0).
+
+     In particular R07 is exactly the bound at t=0 for every K,π.
+     The available 7/64 theorem supplies the bound at t=7/64. It does
+     not imply the bound at t=0. All its rows come from the full
+     local self-pair of the same representation.
+
+!    With separate local factors a second exact test uses only the first
+     coefficient at each finite place and one integral at each infinite
+     place. Over ℚ these are already the ordinary c_p and G∞ (§06).
+
+How to read this revision
+  §§02–03   Main proof. Universal local comparison, finite sums and limits.
+  §§04–05   Alternative Gram path, mean estimates and optional zero adapters.
+  §06–06A   Specialization to ℚ and the native local energy.
+  §06B–06F  BX15–19. Linear test, power estimates, positive remainder,
+            analytic continuation and spherical specializations.
+  §06G–06J  BX20–23. Degree-15 twists and the remaining ninth-moment range.
+  §06K–06L  BX24–25. Common power tests and the low-mode estimate.
+  §§07–08   Active obligations, evidence and references.
+  BX01–08   Earlier reductions, with the hypotheses of each branch separated.
+  BX09–14   Finite score, schedule, cumulative and density tests, calibration
+            and local specialization. See §07 for the two active tasks.
+
+
+01    STRONGER STATEMENTS FIRST
+
+Follow each branch downward. An arrow A ⇒ B means that A suffices for
+B. It does not assert strict separation. Two statements on different
+branches need not be comparable. The order describes mathematical
+implication, independently of whether a claim is proved or open.
+
+Throughout, take unitary cuspidal automorphic representations. In the
+first three statements every place is included, even ramified finite
+places and the infinite places.
+
+  R10    Generic Ramanujan for quasi-split connected reductive groups
+         over every number field. Every globally generic representation
+         in this class is tempered at every place.
+
+  R08    Ramanujan for GLₙ over every number field, for all n ≥ 1.
+
+  R07    Ramanujan for GL₂ over every number field.
+         Equivalently, Θ(π)=0 for every such π. Θ is the supremum of
+         the absolute real local exponents, defined in §02.
+
+  R10  ⇒  R08  ⇒  R07
+
+The general linear groups are split. Every cuspidal automorphic representation
+of GLₙ is globally generic [L7], so the restriction from R10 loses no
+GLₙ cuspidal representations. Specializing n to 2 proves the next arrow.
+
+
+BRANCH I    Restrict the family
+
+  R07  ⇒  GL₂ temperedness over ℚ
+         ⇒  temperedness for holomorphic cusp forms
+         ⇒  R04   the holomorphic Ramanujan–Petersson bound
+         ⇒  R03   the prime bound for Ramanujan’s τ function.
+
+At a good prime the normalized Hecke eigenvalue is a sum of two unit
+phases. Therefore |a_p|≤2p^((k−1)/2) in the usual holomorphic weight-k
+normalization. Taking Δ of weight 12 gives |τ(p)|≤2p^(11/2).
+
+  R07  ⇒  GL₂ temperedness over ℚ
+         ⇒  temperedness for weight-zero congruence Maass cusp forms.
+
+         Finite places  ⇒  R05   |λ_p|≤2 at every good prime.
+         Real place     ⇒  R06   Laplace eigenvalue λ≥1/4.
+
+R05 and R06 are parallel consequences. For R06 the spectral parameter
+t is real, so λ=1/4+t². For R05 use the same sum of unit phases as
+above. The classical identifications are recorded in [L6].
+
+
+BRANCH II    Relax the exponent bound
+
+Keep the full GL₂ family and every place. Put H(δ) := ∀ K,π, Θ(π)≤δ.
+
+  R07  ⇔  H(0)
+       ⇒  H(1/32)
+       ⇒  H(1/16)
+       ⇒  H(7/64)     Blomer–Brumley, Theorem 1 [L1]
+       ⇒  H(1/8)
+       ⇒  H(1/4).
+
+The implication H(a) ⇒ H(b) for 0≤a≤b is just transitivity of ≤.
+The published 7/64 estimate already gives the weaker 1/8 bound.
+
+
+PROJECT CRITERIA    No conjecture is fixed in advance
+
+For each genuine π the following equivalences hold with the intrinsic
+arithmetic definitions of §§02–03.
+
+  R07(π)  ↔  Θ(π)=0
+          ↔  E_N(0)≤1 at every N
+          ↔  E_N(0)≤1 for arbitrarily large N
+          ↔  E_N(0) is bounded
+          ↔  the sparse linear coefficient test (S)
+          ↔  the first-shift test (12) at t=0.
+
+The fixed-depth correlation equivalence of §04 additionally uses a
+subpower bound on a₀ from the classical moment inputs of §05. It does
+not require GrandRH. In this interpretation all fixed depths are
+equivalent to unboundedly many fixed depths, and both are equivalent
+to R07. Cauchy applied to the unweighted first-shift energy loses
+a factor of order √X in the signed combination, as quantified in §03E.
+
+For any later mathematical hypothesis H, the only logical substitution
+needed in the main theorem is
+
+  (H → R07) ↔ (H → ∀ K,π,N, E_N(0)≤1).
+
+This is a way to test an input, not a proof of either implication from H.
+One may also work directly on the bound with no H. The number field and
+representation are fixed throughout each limit. No uniformity of analytic
+error terms across the whole automorphic family is used.
+
+02    INTRINSIC DATA AND OPTIONAL FOURIER COORDINATES                  BX01
+
+
+Fix K and π throughout a limit. Write d=[K:ℚ], q_v=Nv=p^{f_v} at v|p,
+and use unitary normalization. Write the local Langlands parameter in
+tempered blocks twisted by |·|_v^{t_i}, with the t_i real. Define
+
+  θ_v = max_i |t_i|,      θ_p = max_{v|p} θ_v,      θ∞ = max_{v|∞} θ_v,
+  Θ(π) = sup_v θ_v = max(θ∞, sup_p θ_p).
+
+Temperedness means θ_v=0. The identification in WX01 includes the local
+Langlands correspondence, compatibility with duals, and full pair factors.
+For a tempered block the finite pair roots have modulus ≤1 after taking
+inertia invariants and the monodromy kernel. The Γℝ shifts have nonnegative
+real parts. These assertions use standard local factor normalization [L1–L3].
+The generic unitary classification gives θ_v<1/2, so Θ is finite.
+
+The finite coefficients c_n and the archimedean shifts μ_j must come
+from the very same Rankin–Selberg self-product π × π̃. Use the full
+finite logarithmic derivative, including bad primes, and write
+
+  −L′/L(s,π × π̃) = ∑_{n≥2} c_n n^(−s)    on a right half-plane,
+  Γ∞(s) = ∏_{j=1}^{4d} Γℝ(s+μ_j),     Γℝ(s) = π_const^(−s/2) Γ(s/2).
+
+Here π_const is the numerical constant. Split Γℂ(s) into Γℝ(s)Γℝ(s+1).
+Take the shifts before pole clearing. Fix one smooth w with 0≤w≤1,
+w(1)=1 and support in [3/4,5/4]. For a fully specified choice use
+w(y)=exp(1−1/(1−16(y−1)²)) if |y−1|<1/4, and zero otherwise.
+Let W be its Mellin transform,
+W(s)=∫₀^∞ w(y)y^(s−1)dy. For X>4 set
+
+  G∞(X) = ∑_j ∑_{m≥0} W(−μ_j−2m) X^(−μ_j−2m).
+
+The main test can use the following integral directly,
+
+  G∞(X) = ∑_j ∫ w(y) (Xy)^(−μ_j)/(1−(Xy)^(−2)) dy/y,   y>0.
+
+Indeed Xy>1 on the support. Geometric expansion under a uniformly
+convergent majorant gives exactly the series above. Only a finite list
+of local shifts is needed. No zero count or explicit formula is needed.
+
+At integral X≥16 pad the following vector by zeros to M slots, numbered
+1,…,M. The default is M=4X. Any 5X/2≤M≤5X works.
+
+  B₁=G∞(X),     B_n=c_n w(n/X)   (n≥2),    B₂=0,    B_X=c_X.
+  m=M⁻¹∑B_n,    L₂=M⁻¹∑|B_n|²,    A=|B_X|²+|B₁|².
+
+The number s of occupied slots is at most X/2+2≤M/4 by interval length.
+Define the score directly by finite arithmetic
+
+  U=|B_X−m|²+|B₁−m|²−4|m|² + 2(L₂−|m|²).                               (1)
+
+The last term comes from dropping the diagonal shift. Keeping it is
+essential. Equation (1) is the default evaluation rule.
+
+To use Fourier coordinates choose any full character table χ_b(n),
+0≤b<M, cyclic in b with principal row χ₀=1. The cyclic discrete Fourier
+matrix χ_b(n)=exp(2πib(n−1)/M) works. For the project's original shifts
+take a prime ℓ with 5X<ℓ<10X, M=(ℓ−1)/2, and all even characters indexed
+cyclically. Representatives n=1,…,M are distinct up to sign. Use good ℓ
+away from the fixed bad set for the automorphic interpretation in §05.
+For those characters or the displayed cyclic matrix define
+
+  Z₀=0,    Z_b=−X^(−1/2)∑_n B_n χ_b(n)       (b≠0),
+  D_n=M⁻¹∑_b conj χ_b(n) Z_b,
+  R_b=M⁻¹∑_i Z_{i+b} conj Z_i              (indices modulo M).
+
+Orthogonality removes precisely the mean, so
+
+  −√X D_n = B_n−m,             X R_b=∑_n |B_n−m|² χ_b(n).              (2)
+
+The second equality follows by replacing B with B−m at all indices,
+including 0, and carrying out the i average. In particular
+
+  −√X(D_X−D₂)=c_X,           −√X(D₁−D₂)=G∞(X).                          (3)
+
+No prime modulus, selected datum or independent zero placement is
+necessary to compute (1). The even-character choice permits the same
+analysis on the original shifts with that choice of M. Changing M can
+change the value, but preserves all the bounds and equivalences below.
+
+03    ONE RECURRING SEQUENCE FOR EVERY PLACE                     BX02–BX03
+
+Let d=[K:ℚ], L=lcm(1,…,d). Let p_j be the j-th rational prime, starting
+at j=1. For r=1,2,… choose
+
+  j=1+ν₂(r),    p=p_j,   k_r=min{k≥1 : p^(Lk)≥2^(r+4)},   X_r=p^(Lk_r).
+
+This integer rule avoids numerical rounding. Every residue degree above
+p divides L. Each p_j returns on r≡2^(j−1) mod 2^j. By Bertrand's
+postulate p_j≤2^j≤2r, so
+
+  2^(r+4)≤X_r<2^(r+4)p_j^L,       log X_r=r log 2+O_K(log(r+2)).
+
+Repeated or out-of-order scales cause no problem. Keep the same w
+and choose one admissible M per r. Define
+
+  T_r = −√X_r (D_{X_r}+D₁−2D₂) = c_{X_r}+G∞(X_r).                       (4)
+
+Then
+
+  limsup_r log(1+|T_r|) / log X_r = 2 Θ(π).                             (5)
+
+
+Proof. In rank two a nontempered unitary generic local parameter has
+two one-dimensional constituents η|·|^t and η|·|^(−t), with η unitary
+and t=θ_v>0. Indeed the opposite exponents must each occupy one dimension.
+Conjugate-dual symmetry identifies their unitary characters. The parameter
+of π_v × π̃_v thus consists of 1,1,|·|^(2t),|·|^(−2t). This also holds
+when η is ramified. The common character cancels in the self-product.
+
+At X=p^k with f_v|k, the term of this v in c_X is exactly
+
+  (log q_v) (2 + X^(2t) + X^(−2t)).
+
+A tempered v contributes at most 4 log q_v in modulus. Summing uses
+∑_{v|p} f_v ≤ d. Thus |c_X| ≤ 4d (log p) X^(2Θ).
+
+At a nontempered infinite v the shift −2t occurs once. At a complex
+place the second shift of its Γℂ factor is 1−2t. All other shifts for
+that place have strictly larger real part than −2t. Its leading term
+is W(2t) X^(2t), with W(2t)>0. A tempered place contributes O(1).
+The gamma series tails with m≥1 are bounded by a geometric series after
+factoring out X^(2θ_v), since w is supported where y>1/2. Hence
+|G∞(X)|≪_{π,w} X^(2Θ). As log p≤log X these estimates prove the upper
+bound in (5), uniformly in the changing p.
+
+For the lower bound fix a rational p and restrict to its infinite set
+of indices. Put t*=max(θ_p,θ∞). If t*>0, then
+
+  T_r / X_r^(2t*)  →  ∑_{v|p, θ_v=t*} log q_v
+                       + W(2t*) · #{v|∞ : θ_v=t*}  > 0.               (6)
+
+Every extremal term is positive real. No oscillating term at that same
+exponent remains in rank two. If t*=0, T_r is bounded along this fixed
+prime subsequence, so the logarithmic ratio tends to zero. The limiting
+ratio at each fixed p is therefore 2t*. Taking the supremum of these
+lower bounds proves (5) without assuming that Θ is attained.             □
+
+Consequently the exact alternative form of WX03 is
+
+  For every K,π and every ε>0 there exist C,r₀ such that
+  |T_r| ≤ C X_r^ε for all r≥r₀.                                        (S)
+
+No uniformity across representations is needed. By (5), (S) ⇔ Θ=0
+for that π. One may instead work prime by prime, allowing constants
+depending on p and taking any unbounded sequence of multiples of the
+residue degrees for that p. The same proof gives (6).
+
+
+The scale law (5) follows from the local identities. It does not bound
+the exponent by zero. The following reduction reads the first
+correlation vector directly.
+
+03A   ONE REAL CONTRAST OF THE UNMODIFIED FIRST SHIFTS                  BX09
+
+For b≠0 put K_b=conj χ_b(X)+conj χ_b(1)−4 conj χ_b(2). From (2),
+
+  (X/M)∑_{b≠0} conj χ_b(n) R_b = |B_n−m|²−(L₂−|m|²).
+
+This is real, including for complex B. At n=2 the first term on the right
+is |m|². The coefficients 1,1,−4 sum to −2, giving precisely
+
+  U = (X/M) Re ∑_{b≠0} K_b R_b.                                         (11)
+
+The diagonal b=0 is unused and Z₀ stays zero. Write z=c_X, g=G∞(X).
+Two exact decompositions of the very same scalar are
+
+  U = A/2 + (|z−2m|²+|g−2m|²)/2 + 2(L₂−4|m|²),
+  (3/2)A+2L₂−U = (|z−g|²+|z+g+4m|²)/4.
+
+Both follow by expanding squared moduli. Cauchy on the s occupied
+slots gives |m|²≤(s/M)L₂≤L₂/4. Thus, writing H=max_n |B_n|,
+
+  (|c_X|²+|G∞(X)|²)/2 ≤ U ≤ (3/2)A+2L₂ ≤ (7/2)H² ≤ 4H².
+
+This is why the extra weight on the empty slot matters. It handles
+the unknown mean exactly, without a prime number theorem or a sign
+assumption on the archimedean or ramified terms.
+
+03B   THE SINGLE BOUND AND ITS EXACT EXPONENT                            BX10
+
+For any t≥0 define
+
+  C_t(X)=64d² (2X)^(4t) log²(2X).
+
+If Θ≤t then |c_n|≤4d log p · n^(2t) at n=p^k by the local bounds
+already proved, with missing residue degrees contributing zero.
+At infinity every shift has real part at least −2t. Hence
+
+  |G∞(X)| ≤ 4d (2X)^(2t) · (4/3) log(5/3) ≤ 4d (2X)^(2t).
+
+The second factor in the integral is bounded by 4/3 since Xy>2.
+Thus H≤4d (2X)^(2t) log(2X). In particular U≤C_t(X) at every scale,
+including small scheduled scales. Conversely, if Θ>t choose a fixed
+p with t*=max(θ_p,θ∞)>t. Equation (6) and A≥|T_r|²/2 give
+
+  U_r ≥ |T_r|²/4 ≫_{π,p,w} X_r^(4t*)
+
+at every sufficiently large return of that p, independently of M.
+Since C_t(X_r) grows more slowly, we have the exact equivalence
+
+  Θ(π)≤t   ↔   U_r≤C_t(X_r) for all r.                                 (12)
+
+The same equivalence holds with “for all sufficiently large r”.
+No assumption about the distribution of large local exponents has
+entered. Even a single exceptional place forces failure.
+
+03C   A MONOTONE TEST WITH EXPLICIT THRESHOLD ONE                      BX11
+
+Put E₀(t)=0 and use the E_N(t) on the first page. All increments are
+nonnegative. When Θ≤t the telescoping majorant gives
+
+  E_N(t) ≤ ∑_{r=1}^N 1/[r(r+1)] = 1−1/(N+1).                             (13)
+
+When Θ>t, each fixed witness p_j from §03B has a return r in
+(N−2^j,N] for every sufficiently large N. One term alone gives
+
+  E_N(t) ≫_{π,p_j,w,t} 2^(4(t*−t)N)/(N+1)^4.
+
+Indeed log X_r is O_K(r+1) and X_r≥2^(r+4). Conversely, using Θ itself
+in the upper bound of §03B yields
+
+  E_N(t) ≤ max_{1≤r≤N} (2X_r)^(4 max(Θ−t,0)).
+
+The schedule bounds the logarithm of this maximum by
+4 max(Θ−t,0)·(N log 2+O_K(log(N+2))). Lower-bound first with a fixed
+p_j and then take the supremum. If Θ≤t the nonnegative lower bound
+for log(1+E_N(t)) suffices. Thus the limit exists, and
+
+  lim_N log(1+E_N(t))/(N log 2) = 4 max(Θ−t,0).                          (14)
+
+Consequently at t=0 the all-place question is exactly whether E_N(0)≤1
+at every N. Equivalently a finite bound of any size, or success at
+arbitrarily large N, suffices. A finite list of successful N does not.
+
+03D   HOW MUCH FAILURE CAN BE IGNORED                                   BX12
+
+Let B_N(t) count the indices r≤N with U_r>C_t(X_r). Then
+
+  Θ≤t  ↔  liminf_N B_N(t)/N=0.
+
+If a fixed p_j witnesses t*>t, every sufficiently late r with
+ν₂(r)=j−1 fails. The lower density is then at least 2^(−j).
+If θ∞>t, even the gamma term alone gives eventual failure everywhere.
+Conversely when Θ≤t there are no failures by (12). This argument
+does not allow ignoring a fixed positive proportion independent of π.
+
+03E   A SCALAR ALTERNATIVE USING TWO CALIBRATIONS                       BX13
+
+For real B, write F(B)=X²∑_{b≠0}|R_b(B)|². Indices 2,3,4,5 are empty.
+Let v=e_X−e₁ and u=e₂+e₃−e₄−e₅ in row coordinates. Both have mean
+zero. Then
+
+  U = [F(B+i v)−F(B+i u)+2M−12]/(2M).                                  (15)
+
+Indeed F(B)=M∑d_n²−(∑d_n)² with d_n=|B_n−m|² by Parseval. Adding
+i h for a real centered vector h replaces d_n by d_n+h_n². The cross
+term is 2M∑(d_n−Avg d)h_n², and F(v)=2M−4, F(u)=4M−16. Subtract
+the two expansions and use the four empty slots. This is a difference
+of two modified scalar readings. The unmodified vector already suffices
+in (11). Formula (15) needs both modified readings.
+
+The first-correlation upper bound ∑_{b≠0}|R_b|²≪log³ X and Cauchy,
+using ∑|K_b|²=18M over all b, give only U≪√X log^(3/2) X. The known
+all-place 7/64 theorem gives U≪_K X^(7/16) log² X directly. The desired
+bound is logarithmic. In particular any fixed power gain below 7/16
+for U on the schedule would already improve the known uniform bound
+on Θ from that input. No such gain is asserted here.
+
+
+04    BRANCH B  /  THE CORRELATION TREE                         BX04–BX06
+
+Here use all large X, one fixed w as in §02 and the arithmetic Z on
+all good moduli. Requiring every test window also works.
+Let U_{χ,ψ}=Z(χψ⁻¹)/√M and H_X=I+UU*. Finite character orthogonality
+diagonalizes H_X, with eigenvalues
+
+  λ_a=1+M|D_a|²=1+(M/X)|B_a−m|² ≥ 1.
+
+Since M is comparable to X and |c_n|≪ n^(2Θ) log n at prime powers
+(and is zero elsewhere), ‖H_X‖≤1+O(X^(4Θ) log² X). The coefficient
+bound follows as in §03, omitting v if f_v does not divide the exponent.
+Conversely (4) gives |T_r|≤4√X_r max_a |D_a| at those scales. Equation
+(5) and ‖H_X‖≥1 therefore give
+
+  limsup_{X→∞} log ‖H_X‖ / log X = 4Θ(π).                              (7)
+
+This argument works for any choice of one good ℓ per large X.
+
+Define the identity column of H_X^(2^j) by C_j. Explicitly,
+
+  C₀(ψ) = 1_{ψ=1} + M⁻¹ ∑_χ Z(ψχ) overline{Z(χ)},
+  C_{j+1}(ψ) = ∑_χ C_j(ψχ) overline{C_j(χ)},
+  a_j = C_j(1) = M⁻¹∑_a λ_a^(2^j),
+  e_j = a_j^(−2) ∑_{ψ≠1} |C_j(ψ)|².
+
+Only the first character average has 1/M. Matrix multiplication gives
+a_{j+1}=a_j²(1+e_j). Also 1≤a₀=1+M⁻¹∑|Z|²≪1+log²X from §05 by Parseval. Define
+
+  P_j(π)    ∀ ε>0, 1+e_j ≪_{K,π,w,j,ε} X^ε for all sufficiently large X,
+            uniformly over good ℓ. The depth j is fixed before X grows.
+
+For F(t)=log(M⁻¹∑ λ_a^t), F″ is the variance of log λ_a with weights
+proportional to λ_a^t. Thus F(2t)−2F(t) is increasing for t>0, and
+e_0≤e_1≤… . With h=2^(j+1), the recurrence gives
+
+  1+e_j ≤ a_{j+1} ≤ a₀^h (1+e_j)^(h−1),      ‖H_X‖^h ≤ M a_{j+1}.
+
+So P_j alone implies a_{j+1}=X^{o(1)}, hence by (7)
+
+  P_j  ⇒  Θ ≤ 1/(4h) = 1/2^(j+3).                                     (8)
+
+At unbounded fixed depths this forces Θ=0. Conversely Θ=0 gives
+‖H_X‖≪1+log²X, hence every fixed P_j by the same moment formula.
+There is also a diagonal choice of depths. On the scheduled X_r let
+j_r→∞ with 2^j_r · log log X_r=o(log X_r). For example take
+j_r=floor(log₂(log X_r)/2). Then 1+e_{j_r}=X_r^{o(1)} is equivalent
+to Θ=0. Indeed take h-th roots in the two finite inequalities above.
+The operator norm is at most M^(1/h) a₀(1+e_{j_r}) on this schedule.
+Equation (4) supplies the reverse detection there. Conversely, for
+Θ=0 use 1+e_j≤‖H_X‖^(2^j), since a_j≥1. This particular moving-depth
+criterion does not exchange constants from separate fixed-depth bounds.
+
+An equivalent arithmetic statement for each j
+  P_j  ⇔  ∑_a |B_a|^(2h) ≪_ε X^(1+ε) for every ε>0.                     (9)
+
+Indeed P_j ⇔ a_{j+1}=X^{o(1)}. Since M/X is bounded above and below,
+(1+u)^h is comparable to 1+u^h for u≥0, with h fixed. This converts the
+trace to the centered moment of order 2h. At least M/4 rows are empty
+by the support count of §02. Therefore
+M|m|^(2h) ≤ 4∑|B_a−m|^(2h). Conversely M|m|^(2h) ≤ ∑|B_a|^(2h)
+by convexity. The triangle inequality in ℓ^(2h) removes centering in
+both directions. This proves (9).
+
+  Input          Arithmetic moment      Bound on Θ      Status here
+  Diagonal       second                  1/4             arithmetic §05
+  P₀             fourth                  1/8             arithmetic §05
+  P₁             eighth                  1/16            open
+  P₂             sixteenth               1/32            open
+  Cofinal P_j    unbounded orders         0               equivalent to R07
+
+P₁ is the first displayed improvement over 7/64 [L1]. At a good prime
+over ℚ its eighth row moment includes |α_p+β_p|¹⁶ (log p)⁸ w(p/X)⁸.
+Higher prime powers, bad places and G∞ must also be controlled.
+
+
+05    SHARP FIRST-CORRELATION ORDER AND THE OPTIONAL ZERO INPUTS      BX07
+
+The central criterion §§02–03 used none of the global theorems below.
+Here use the classical adjoint and symmetric-fourth transfers [L4–L5],
+their unitary isobaric decompositions, Rankin–Selberg theory at 1 and
+the all-place exponent bound 7/64 [L1]. These are mathematical inputs
+for genuine π. The Lean draft does not construct their proofs.
+
+For each good place write T_{v,k}=|α_v^k+β_v^k|² and Q(u)=u²−3u+1.
+At every unramified power the adjoint has trace T−1, while the
+normalized symmetric fourth has trace Q(T). For the isobaric sum
+
+  V = 2·1 ⊞ 3·Ad π ⊞ (Sym⁴π ⊗ ω_π^(−2))
+
+the trace is 2+3(T−1)+Q(T)=T². Here ω_π is the central character.
+Thus −L′/L(s,V×Ṽ) has retained log derivative coefficients
+log q_v · T_{v,k}⁴, nonnegative. For the upper estimate it suffices
+that the positive series converges on Re s>1 and that its logarithmic
+source has a nonzero meromorphic germ at 1. The localized real-axis
+argument of [P4, BX27] then gives
+
+  ∑_{q_v^k≤2X, good} log q_v · T_{v,k}⁴ ≪_π X.
+
+For completeness, write the derivative as a/(s−1)+H(s) near 1.
+Choose a smooth majorant kernel φ(u)=(sin(bu)/(bu))², φ(0)=1, with
+2b small enough that the triangular Fourier density is supported in
+the germ. Absolute convergence at 1+ε allows integration against that
+density and the phase X^(−it). The regular term is bounded uniformly.
+The pole term is bounded by |a|∫ℝ φ after writing
+(ε−it)⁻¹=∫₀^∞exp(−εy+ity)dy. Since φ has a positive lower bound on
+[−log 2, log 2], retaining one dyadic window and taking ε↓0 gives
+O(X) there. Sum dyadically. Finitely many small arguments are harmless.
+
+Group the good terms by n=p^k. The sum of log q_v weights per fibre is
+≤d log p, so weighted Hölder gives ∑|B_n|⁴≪X log³ X. Exclude all powers
+over finitely many bad rational primes. Their O_π(1) window entries and
+the gamma slot together contribute O_{π,w}(X^(7/8)) by [L1].
+Consequently the arithmetic diagonal a₀ in §04 is subpower by Cauchy.
+
+For the sharp comparison let F₄=∑|B_n|⁴, ρ=s/M and 𝒞=∑_{b≠0}|R_b|².
+For complex B put D'_n=|B_n|²−2 Re(conj(m)B_n). Equation (2) gives
+
+  X²𝒞=M∑(D'_n)²−(∑ D'_n)²,                                            (10)
+  (1−ρ)(1−2ρ)² M F₄ ≤ X²𝒞 ≤ (1+2ρ)² M F₄           for ρ≤1/2.
+
+Indeed ‖D'−|B|²‖₂≤2|m|‖B‖₂≤2ρ√F₄ by Cauchy on the support. Also D'
+vanishes outside those s slots. Applying Cauchy once more to ∑D'
+proves both inequalities. Counting prime powers gives ρ≪1/log X,
+so 𝒞≪log³ X and X²𝒞=(1+o(1))M F₄. This is the arithmetic statement,
+without a selected-cover input.
+
+A numerical constant in the rational case. Assume in addition the
+standard Rankin–Selberg prime number theorem for this V, in the precise
+form ∑_{q_v^k≤Y, good} log q_v · T_{v,k}⁴ ∼ m_V Y, where m_V is the
+sum of squares of the cuspidal multiplicities of V. One sufficient
+hypothesis is the usual pole law and boundary nonvanishing with no
+nonzero imaginary norm-shift poles. In the generic cuspidal case the
+normalized constituents have finite central characters, excluding such
+shifts. This input is independent of the selected family.
+
+To remove k≥2 write u=α_v/β_v, so T_{v,k}=2+u^k+u^(−k) and
+|u|+|u|⁻¹≤T_{v,1}+4. By [L1] both radii are ≤q_v^(7/32), whence
+
+  T_{v,k}⁴ ≪ q_v^(7(k−1)/8) (1+T_{v,1}⁴).
+
+At a fixed k≥2 the sum up to Y costs O_π(Y^(7/8+1/(8k))) by the
+first-power mass bound above and the prime ideal bound. The sum over
+all k≥2 is O_π(Y^(15/16) log Y). Partial summation now gives
+
+  ∑_{v,k good} (log q_v · T_{v,k} w(q_v^k/X))⁴
+      ∼ m_V I₄ X log³ X,        I₄=∫₀^∞ w(y)⁴dy.
+
+Grouping at most d nonnegative terms per rational prime power changes
+the leading lower and upper bounds by factors 1 and d³. Thus
+
+  m_V I₄ ≤ liminf X𝒞/(M log³ X) ≤ limsup X𝒞/(M log³ X) ≤ d³ m_V I₄.
+
+Over ℚ every good fibre is a singleton. If Ad π and the normalized
+Sym⁴π are cuspidal, their degrees 3 and 5 separate them from the
+degree-one factor, giving m_V=2²+3²+1²=14. The normalized limit is
+then 14 I₄. The earlier S₃ example gives 43 I₄ [P4, BX25], because
+its multiplicities differ. No coefficient 14 is claimed universally.
+
+05A   HOW TO REUSE AN ANALYTIC OR CONJECTURAL INPUT LATER
+
+  Arithmetic. Use (1) directly, or the even-character Z of §02.
+  Neither depends on a family of zeros.
+
+  Actual zeros. For genuine active completed twists suppose the smooth
+  explicit formula, convergence and multiplicity comparison hold. Then
+  for b≠0 and a good prime modulus
+
+    fullZ_b=∑_ρ W(ρ) X^(ρ−1/2) = −X^(−1/2) ∑_n B_n χ_b(n).
+
+  Here χ_b acts once by norm pullback. The conductor term vanishes by
+  w(1/X)=0. The reciprocal support on the dual side is empty. The
+  infinite-place contribution is precisely B₁ and all bad finite
+  factors must be restored. The principal entry stays zero. All the
+  arithmetic identities transfer before any assertion about Re ρ.
+
+  Projected zeros. To replace ρ by 1/2+i Im ρ throughout, it suffices
+  that the actual zeros lie on that line. One possible proof uses the
+  selected GrandRH and coverage. The native TwistZeros type also asks
+  for the selected labels themselves. These extra obligations belong
+  only to that interface. BX38 in [P4] explains why GrandRH alone cannot
+  supply a missing label. No old CX is imported into §§02–03.
+
+The existing GL12_FIRST_CORRELATION receiver still takes OneInputs,
+TwoInputs, the row estimates and selected GrandRH. It proves the original
+projected first-correlation conclusion with those arguments. It supplies
+neither this paper's arithmetic model in Lean nor (12) at t=0.
+
+
+06    LOCAL GL₂ TEST AND ITS RATIONAL SPECIALIZATION                    BX14
+
+When the individual local factors are accessible, the recurrence over
+prime powers can be omitted. For x>1 and t≥0 set
+
+  P_t(x)=2+x^(2t)+x^(−2t).
+
+For 0≤t<u the difference P_u(x)−P_t(x) equals
+(x^(2u)−x^(2t))(1−x^(−2(u+t)))>0. In particular P₀(x)=4.
+
+At a finite v let c(v,1) be the coefficient of q_v^(−s) in the full
+local −L′/L. At an infinite v take G_v(X₀) to be the summand of G∞(X₀)
+from that place, with X₀=16. Set a_v(z)=1 at a real place and
+a_v(z)=1+z^(−1) at a complex one. Put
+
+  J_v(t)=∫₀^∞ w(y) a_v(X₀y) P_t(X₀y)/(1−(X₀y)^(−2)) dy/y.
+
+Then, with each place treated separately,
+
+  Θ(π)≤t   ↔   |c(v,1)| ≤ (log q_v) P_t(q_v)     for every finite v
+           and |G_v(X₀)| ≤ J_v(t)                for every infinite v.   (16a)
+
+For tempered finite v there are at most four roots of modulus ≤1.
+For tempered real v there are four Γℝ shifts of nonnegative real part.
+For tempered complex v the four Γℂ shifts also have nonnegative real
+part. Splitting each into a Γℝ pair contributes exactly the factor
+a_v(z) to its absolute-value majorant. Thus t=0 suffices at tempered
+places. For θ_v=u>0 the local description in §03 gives exactly
+(log q_v) P_u(q_v) or J_v(u), respectively, with no phase. Both are
+strictly increasing in u≥0 since w is positive near 1. This proves
+both directions with all bad places included. For t≥0, (16a) and
+the single bound ∀N, E_N(t)≤1 therefore give equivalent tests.
+
+Here the local coefficients are independently indexed by v. A
+rational prime power in the global series can combine several places
+and the completed gamma row combines all infinite places. The return
+schedule of §03 works with these grouped data directly.
+
+Over ℚ the separation is automatic. Put
+
+  J(X)=∫₀^∞ w(y)/(1−(Xy)^(−2)) dy/y > 0.
+
+For any one fixed X₀≥16, for example 16, a genuine π over ℚ satisfies
+
+  Θ(π)=0   ↔   |c_p|≤4 log p at every rational prime p
+                and |G∞(X₀)|≤4 J(X₀).                                  (16)
+
+At a tempered finite place the full local pair has at most four roots
+of modulus at most one. At a nontempered place the coefficient divided
+by log p equals 2+p^(2t)+p^(−2t)>4, even if the common character is
+ramified. At the single real place tempered shifts imply the bound by
+the triangle inequality. A complementary pair gives exactly the shifts
+0,0,2t,−2t. Inside the integral the multiplier is
+2+(X₀y)^(2t)+(X₀y)^(−2t)>4 throughout the support. The strict inequality
+survives integration. This is where the rank and the field matter.
+For general K use (16a) with separate data, or (12)–(14) with grouped
+data.
+
+At unramified p the finite inequality is |λ_π(p)|≤2. For a weight-zero
+spherical Maass form the archimedean condition is the familiar local
+bound λ≥1/4. The finite and infinite conditions are logically separate.
+Dihedral representations induced from unitary Hecke characters give
+a concrete passing class in all fields by local boundedness of the
+induced Weil representations.
+
+06A   OTHER BRANCHES AND EXACT BOUNDARIES                              BX08
+
+
+Native Gram [P3, AX02]. Use both eigenvalues of the auxiliary Weil element
+in the normalized local model, with the SL₂ coordinate set to identity.
+At unramified finite v these are the ordinary Satake parameters α,β.
+At the other places do not replace this pair by a truncated Euler factor.
+
+  E_v = (|α|−|α|⁻¹)² + (|β|−|β|⁻¹)²
+      = 2 max(0, |α+β|²−4).
+
+Indeed conjugate-reciprocal symmetry either puts both on the unit circle,
+or gives a common phase and radii u,1/u. The latter case uses
+(u+1/u)²−4=(u−1/u)². With the genuine realization this gives
+
+  R07 ⇔ every E_v=0 ⇔ balanced mass at power one equals 4 everywhere.
+
+The unramified finite-place specialization is the Satake defect used in
+the Ehrenfest equivalence [AX03]. That reformulation gives no vanishing
+theorem and by itself does not test the other places.
+
+Full Rankin–Selberg criterion [P3, §8A]. For each actual π one can instead
+test |c_{p^k}|≤4d log p for all rational p and k≥1 and Re μ_j≥0 for all j.
+Tempered blocks give the bounds. A positive finite exponent contradicts
+the coefficient bound along multiples of L by the finite part of (6).
+A positive infinite exponent gives a negative shift. This equivalence
+on genuine local data needs no GrandRH hypothesis.
+
+Scope of the hierarchy
+  R01–R02 are the Hecke identities for Δ. They hold independently of
+  the bound in R03. R09 covers global function fields, outside the
+  number-field hierarchy here. See [L6].
+
+CORRECTION: The BKQRH arrow in the earlier overview suppressed a
+conjectural equivalence. In the inspected capstone [AX04], fix the intended
+all-rank interface A and canonical BKQR data D. It takes the extra input
+CX_GR A D, meaning CX_GRC A ↔ RAM_BKQR D. With those data the source gives
+
+  (R08 ∧ CX_RH) ⇔ CX_BKQRH,       CX_BKQRH ⇒ AllOddIrrational.
+
+The second arrow uses D alone. The source also gives R08 ⇒ AllOddIrrational
+with D and CX_GR. R07 cannot be substituted for the all-rank hypothesis
+on this evidence. No BKQRH edge is needed to prove the R07 reduction.
+
+
+06B   ONE LINEAR TEST AT ANY UNBOUNDED CUTOFFS                         BX15
+
+CORRECTION: For WX03 the full correlation vector and the prime return
+schedule can both be bypassed. The new test uses ordinary logarithmic
+derivatives of the SAME local factors as §02. It keeps prime ideals
+separate. Formula (19) below gives a grouped alternative.
+
+Write q=q_v at a finite v. Denote the local inverse roots by β_{v,i}
+and put T(v,k)=∑_i β_{v,i}^k, so c(v,k)=(log q)T(v,k) for k≥1.
+At a good place this agrees with T_{v,k} of §05. At a bad place the
+complete local factor is required. An empty list gives zero. Set
+
+  a(v,k)=Re T(v,k),   m_v(X)=max{k≥1 : q^k≤X} for q≤X,
+  A(X)=Re G∞(X) + X⁻¹∑_{q≤X} q⁻² ∑_{k=1}^{m_v(X)} q^k a(v,k),
+  D(X)=Re G∞(X) + X⁻¹∑_{q≤X} q^{m_v(X)−2} a(v,m_v(X)).               (17)
+
+Here and below sums over q mean sums over places, retaining equal norms.
+Take X≥16. D keeps just the last power of each place. The tests work
+also on integers or on any prescribed sequence tending to infinity.
+
+For S=A or D and each t≥0,
+
+  Θ≤t   ↔   S(X)≤8d(2X)^(2t) for all X≥16
+        ↔   liminf_{X→∞} X^(−2t) S(X)<+∞,
+  lim_{X→∞} log(1+max(S(X),0))/log X = 2Θ.                            (18)
+
+Indeed at a tempered place |a(v,k)|≤4. At any complementary place with
+u=θ_v>0 let r=q^(2u). By §03,
+
+  a(v,k)=2+r^k+r^(−k) > 4.
+
+This is exact even at ramified complementary places. If Θ≤t, then
+|a(v,k)|≤4X^(2t) for q^k≤X. Since
+
+  X⁻¹∑_{k≤m_v} q^k ≤ q/(q−1),    ∑_v 1/[q(q−1)] ≤ d∑_{n≥2}1/[n(n−1)]=d,
+
+the finite part is bounded in absolute value by 4d X^(2t). The gamma
+term is at most 4d (2X)^(2t) by §03B. The same proof works after deleting
+any subset of powers in the upper bound.
+
+For the converse, the entire tempered contribution is ≥−8d. Every
+complementary contribution is positive, including at a complex place.
+A fixed exceptional finite v contributes in the last power alone
+
+  q^{m_v−2} a(v,m_v)/X ≥ q^(−3−2u) X^(2u)      (X≥q),
+
+since q^{m_v}>X/q. At infinity a fixed exceptional v contributes at
+least W(2u) X^(2u), by retaining one positive shift term in §02.
+Thus if Θ>t, choose any u>t occurring at a place. The normalized test
+tends to +∞ along ALL sufficiently large cutoffs. The upper bound with
+t=Θ and the supremum of the individual lower exponents prove the limit,
+even if the supremum is not attained. No sign hypothesis for tempered
+local coefficients has been used. In particular at t=0 any finite
+upper bound on a cofinal subsequence suffices. Comparing (14) and (18)
+shows that the rate for E_N(0) is twice the linear rate in (18).
+
+If only the rationally grouped data are available, use instead
+
+  A_group(X)=Re G∞(X)+X⁻¹∑_{p^j≤X} p^{j−2} Re c_{p^j}/log p.             (19)
+
+The weight per v above p is now f_v/p² instead of 1/q_v². The same
+(18) holds since q_v/(q_v−1)≤p/(p−1) and ∑_{v|p}f_v≤d. The fixed-place
+lower bound changes only by a positive constant. The following power
+estimates use (17), not a silent substitution of (19). They agree
+over ℚ.
+
+
+06C   UNCONDITIONAL REMOVAL OF POWERS ONE THROUGH EIGHT                BX16
+
+Put δ=7/32, twice the all-place exponent of [L1]. Write
+
+  B_v=1+|T(v,1)|⁴,       ∑_{q≤Y} B_v ≪_π Y/log(2Y).                       (20)
+
+To prove the latter use the first powers in the positive fourth moment
+of §05, then partial summation to remove log q. The term 1 costs at
+most d times the rational prime count. Finite bad places are absorbed
+in the constant. Equivalently one can split at √Y and use the weighted
+bound for both ranges. This uses the established transfers and local
+inputs of §05, with no Rankin–Selberg prime number asymptotic required.
+
+At every place, for all k≥1,
+
+  |T(v,k)| ≤ 4 B_v q^{δ(k−4)_+}.                                      (21)
+
+For a tempered place use 4. In the complementary case T(v,k) increases
+with k, and for k≥4, r^(4−k)T(v,k)≤T(v,4)≤T(v,1)⁴ by direct expansion.
+Also r≤q^δ. In that case the coefficient 4 in (21) may be omitted.
+
+Let A_k(X)=X⁻¹∑_{q^k≤X} q^{k−2} a(v,k). For the corresponding D_k
+keep only the places with q^k≤X<q^(k+1). By (20)–(21), for fixed k≥2,
+
+  |A_k|, |D_k| ≪_{π,k} X^{(−1+δ(k−4)_+)/k}/log(2X).                    (22)
+
+The bound also holds with absolute values inside either sum. Indeed
+put Y=X^(1/k) and bound q^{k−2+δ(k−4)_+} by the value at Y, then apply
+(20). For k=1 partial summation gives O_π(log log(3X)/X).
+
+       k             2       3       4       5        6        7        8         9
+       X exponent   −1/2    −1/3    −1/4    −5/32    −3/32    −11/224  −1/64    +1/96
+
+Thus deleting k=1,…,8 from either sum changes it by
+O_π(X^(−1/64)/log(2X)). In particular ALL the first eight layers
+have been discharged in the weighted receiver. The exponent +1/96
+is a limitation of this estimate. It is not a lower bound for k=9.
+
+A precise intermediate question at the first missing layer is
+
+  sup_{X≥16} A₉(X)<∞   ↔   ∑_{q≤Y}|T(v,1)|⁹ ≪_π Y².                    (23)
+
+For a complementary place r≤T(v,1)≤4r and r⁹≤T(v,9)≤4r⁹. Tempered
+places cost O(1) each in the unweighted comparison. The ninth-moment
+bound gives the left side upon using q⁷≤Y⁷, Y=X^(1/9). Conversely take
+X=Y⁹, retain complementary places on (Y/2,Y], and lower-bound q⁷ by
+(Y/2)⁷. The discarded tempered part costs O_π(Y⁸) before division by X.
+Sum the resulting dyadic inequalities. Interpolation alone gives
+O_π(Y^(2+3/32)/log(2Y)) by (20) and |T(v,1)|≤4q^δ. The part θ_v≤1/10
+already costs O_π(Y²/log(2Y)). The remaining places in (Y/2,Y] number
+O_π(Y^(1/5)/log(2Y)), since each contributes ≫Y^(4/5) to (20).
+Even a proof of (23) alone could miss a single fixed exceptional place.
+
+
+06D   ISOLATING THE REMAINING POSITIVE TERMS                            BX17
+
+Take the explicit cap
+  b_v=max(4, B_v q^(7/8)),       [x]_+=max(x,0).
+By (20), dyadic summation gives
+  ∑_{q>Y} b_v/q² ≪_π Y^(−1/8)/log(2Y)      (Y≥2).                       (24)
+
+For D put
+  R(X)=[Re G∞(X)−4d]_+
+       + X⁻¹∑_{q≤X^(1/9)} q^{m_v(X)−2} [a(v,m_v(X))−b_v]_+.            (25)
+
+This choice of the cap is independent of every conjecture. For k≤8
+the bracket vanishes identically by (21) with coefficient 1 at the
+complementary places. At a tempered place it vanishes for all k.
+In particular the sum in (25) has at most one term per prime ideal
+of norm ≤X^(1/9). Only the first and the last powers enter the formula.
+
+The remainder D−R is uniformly bounded in absolute value, with bound
+8d+∑_v b_v/q². Indeed the clipped finite entries are between −4 and b_v
+and q^{m_v}/X≤1. At infinity the real part before clipping is ≥−4d,
+because every complementary summand is positive. Consequently
+
+  (∀N, E_N(0)≤1)   ↔    liminf_{X→∞} R(X)<∞    ↔    R(X)≡0.              (26)
+
+If Θ=0, every bracket vanishes. Otherwise D grows by (18), so R tends
+to +∞, with the same logarithmic exponent 2Θ. Even one nonzero bracket
+at a single cutoff certifies a violation in the exact model. This
+conclusion uses no uniformity across π. No finite list of passes proves
+(26). For example an exceptional place of very small exponent can
+remain below b_v for many powers.
+
+The finite bracket in (25) can also be evaluated from one coefficient
+per relevant place. Put z_v=max(2,a(v,1)−2), P₀=2, P₁=z_v and
+P_{j+1}=z_v P_j−P_{j−1}. Then
+
+  [a(v,m)−b_v]_+ = [2+P_m−b_v]_+.
+
+Indeed at a tempered place the right side is [4−b_v]_+=0. At a
+complementary place z_v=r+r⁻¹ and P_m=r^m+r^(−m). This identity explains
+the exact link to the power-one Gram test of [P3]. The test is a
+reorganization of local information, with no independence assumption.
+
+A version with no clipping or positive parts is especially simple.
+Let D_{≥9}(X)=D(X)−∑_{k=1}^8 D_k(X), retaining the gamma term. Then
+
+  Θ=0   ↔   liminf_{j→∞} [D_{≥9}(X_{j+1})−D_{≥9}(X_j)] ≤ 0,
+            X_j=2^(2^j), j≥2.                                        (27)
+
+Boundedness gives this by telescoping. If Θ>0, fix a place with
+u>Θ/2. At X² its last power or gamma term gives ≫X^(4u), versus the
+O(X^(2Θ)) bound at X. The other tempered terms cost O(1) and the
+omitted powers tend to zero. The difference tends to +∞. This sign
+condition involves only two consecutive finite sums and the gamma
+integrals. Its validity for arbitrary genuine π is still open.
+
+
+06E   A SINGLE REAL-AXIS CONTINUATION TEST                              BX18
+
+This is an analytic form of the same weighted calculation. No conjecture
+about global zeros is needed to state it. For each finite v write
+L_v(s)=L_v(s,π_v × π̃_v), and put
+
+  w_v=1/(4d q_v² log q_v) at finite places,
+  w_v=1/(4d) at infinite places,     W₀=∑_v w_v < 1.
+
+Indeed ∑_v q_v^(−2)≤d∑_{n≥2} n^(−2)<d and log 2>1/2. For Re s>1
+define the germ with logarithms from the real positive ray,
+
+  Z(s) = exp{ (log Γ∞(s))/(4d) + ∑_{v finite} w_v log L_v(s) },
+  log L_v(s) = ∑_{k≥1} T(v,k) q_v^(−ks)/k.
+
+The factors of the self-pair occur in conjugate packets. The argument
+also works with the branch fixed by the local convergent series and
+the usual log gamma in the right half-plane. The sign of the logarithmic
+derivative is fixed by
+
+  −4d (log Z_fin)'(s)
+     = ∑_{v,k} q_v^(−2) T(v,k) q_v^(−ks)
+     = (1+s)∫₁^∞ A_fin(X) X^(−s−1) dX,                                 (28)
+
+where A_fin is the finite part of (17), extended to X≥1. For the last
+equality the local trace is real by conjugate symmetry of the self-pair.
+Alternatively replace each finite logarithm by the analytic average of
+its germ and the conjugate germ at the conjugate argument. Integration
+from X=q^k evaluates each term. Absolute convergence justifies summation.
+
+The contribution k≤8 to log Z_fin is holomorphic throughout Re s>−1/64.
+Indeed for σ=Re s the absolute majorant for layer k is a constant
+times ∑_v B_v q_v^(−2+δ(k−4)_+−kσ)/log q_v. By (20) this converges
+locally uniformly as soon as σ>(−1+δ(k−4)_+)/k. Thus in Z one may
+drop all eight of these layers by a nonvanishing analytic multiplier
+on that larger region. The remaining object uses the archimedean
+factors and the ninth and higher finite powers only.
+
+Precise equivalence for every t≥0,
+
+  Θ≤t   ↔   Z admits meromorphic continuation along the real ray s>2t. (29)
+
+Continuation means a compatible continuation of the initial germ in
+neighborhoods of the real points, starting from the right. No bound on
+vertical lines and no global Euler-product conjecture occur in (29).
+
+Proof. With R=2Θ the product gives a holomorphic nonzero function for
+Re s>R. Indeed |T(v,k)|≤4q_v^(kR) and the weights are summable. The
+gamma product is also regular and nonzero there. Suppose R>2t. Near
+the real point R, approached from the right, one can write
+
+  log Z(s)=H(s)+F(s),
+  F(s)= ∑_{finite v, θ_v>0} w_v ∑_{k≥1} q_v^{−k(s−2θ_v)}/k
+        −∑_{v|∞, θ_v>0} w_v log(s−2θ_v).                               (30)
+
+Here H is holomorphic in a disk about R. For finite places the omitted
+roots have modulus ≤1. For a complementary infinite place the leading
+Γℝ shift gives a simple pole at 2θ_v. At complex places the other shift
+is 1−2θ_v>0. All the remaining factors are regular after removing the
+specified poles. The proof uses R>0.
+
+As h↓0 the real part of H(R+h) stays bounded. Each finite summand
+before weighting is between zero and −log(1−2^(−h)). Each archimedean
+logarithm after its minus sign is at most log(1/h) and bounded below.
+Consequently
+
+  0<c_π ≤ |Z(R+h)| ≪_π h^(−W₀),   W₀<1.
+
+A meromorphic extension at R could have neither a pole of integer order
+nor a zero. It would provide a local holomorphic logarithm. Subtraction
+of H would make F holomorphic there. To see the contradiction even if
+no place attains Θ, take s₀=R+ε for small ε>0. The positive-degree
+Taylor coefficients of F(s₀−z) are nonnegative sums. Each contributing
+place gives a series with radius exactly s₀−2θ_v. For finite places
+this follows by the series for −log(1−q_v^(−s₀+2θ_v+z)), and for
+infinite places by the ordinary logarithm. Coefficient domination
+bounds the combined radius by inf_v(s₀−2θ_v)=ε. Holomorphy in a disk
+about R would give a larger radius for sufficiently small ε. This
+proves (29). The same proof gives the boundary mass formula
+
+  lim_{h↓0} log|Z(R+h)| / log(1/h) = ∑_{v:2θ_v=R} w_v     when R>0,
+
+by dominated convergence using the preceding bounds. Zero boundary
+mass alone does not exclude an unattained positive supremum.
+
+What is proved unconditionally here is regularity for Re s>7/32 and
+the removal of the first eight finite layers across Re s=0. Extending
+the residual product along the entire positive ray remains the full
+difficulty. Meromorphy of the ordinary completed Rankin–Selberg product
+does not give meromorphy of this fractionally weighted product.
+
+
+06F   SPHERICAL TESTS AND UNCONDITIONAL SPECIAL CASES                   BX19
+
+There is a complementary way to reduce the family, independent of
+the new weights. It applies to the universal quantifier over all π.
+Global twists preserve the exponents and the full local self-pair.
+Whenever a complementary component occurs, it has the form
+η|·|^u ⊞ η|·|^(−u). There exists a global unitary Hecke character χ
+whose restriction at that one place is η⁻¹. To see this, embed the
+local compact units (at infinity, the signs or the unit circle) as
+a compact subgroup of the idèle class group. The map is injective
+since a principal idèle equal to 1 at all other places is 1. Extend
+the desired compact character by the character-extension theorem for
+locally compact abelian groups. The residual local unitary character
+factors through the absolute value. A global idèle norm twist removes
+it. This is a one-place assertion. It claims neither finite order
+nor simultaneous prescription everywhere.
+
+Thus to prove Θ≤t for every π it suffices, and is necessary, to check
+only the following one-sided tests among unitary cuspidal representations
+whose component at the tested place is spherical with trivial local
+central character. No other local component is restricted.
+
+  Finite v     λ_v ≤ q_v^t + q_v^(−t), where λ_v is the sum of the
+               unitary-normalized Satake parameters at v.
+  Infinite v   λ_v ≥ d_v²(1/4−t²), where d_v=1 at a real place and 2 at
+               a complex place. Use the positive spherical Laplacian
+               on curvature −1 hyperbolic space of dimension d_v+1.
+
+Indeed the twisted complementary pair at a finite place has positive
+eigenvalue q^u+q^(−u). At infinity its spectral parameter gives
+d_v²(1/4−u²) in the stated normalization. Tempered spherical parameters
+satisfy the inequalities at t=0 by the usual unramified and spherical
+spectral formulas. Any failure of the original exponent bound therefore
+produces a failure of one displayed test after twisting. Conversely
+the local classification gives necessity. The restriction to the
+entire twist family is essential to this one-sided argument.
+
+Application 1. WX03 holds for every classical holomorphic cuspidal
+newform over ℚ of weight k≥2, all levels and nebentypus, and for its
+unitary twists. At infinity use the discrete series. If a finite place
+were complementary, a finite-order Dirichlet twist can cancel η on
+ℤ_p^×, since the compact character factors through (ℤ/p^aℤ)^×. The
+resulting cuspidal representation still comes from a holomorphic newform
+of weight k and is unramified at p. The modulus of its normalized
+eigenvalue would be p^u+p^(−u)>2, contradicting Deligne at that good
+prime [L8]. This proves every local bound, hence (13) at t=0. No claim
+of a new proof of Deligne is intended.
+
+Application 2. A direct archimedean estimate applies to a Maass cusp
+form f of trivial multiplier for a finite-index subgroup Γ of PSL₂(ℤ).
+Let H be its largest cusp width. In curvature −1 normalization,
+
+  λ ≥ 3π²/(2H²).                                                       (31)
+
+Let F be the usual PSL₂(ℤ) domain and S={|x|≤1/2, y≥√3/2}. Then F⊂S,
+and almost every orbit of a point z∈F meets S at most twice. Indeed
+|cz+d|²≤2y/√3 forces |c|≤1. For c=0 only one translation works.
+For c=1 modulo sign, (x+d)²≤2y/√3−y²≤1/4 determines d uniquely off
+the boundary. The remaining translation is unique almost everywhere.
+Let g range over representatives of Γ\PSL₂(ℤ). The sum of Dirichlet
+energies of f∘g on S is at most 2λ‖f‖² by conformal invariance and
+this covering bound, since right multiplication permutes the cosets.
+Group them into right-translation cycles of length h≤H. At each y
+each cycle integrates over one full cusp period of zero mean. Wirtinger
+gives a lower bound (2π/H)²∑_g∫_S |f(gz)|² dxdy, which is at least
+(2π/H)²(3/4)‖f‖² by y²≥3/4 and F⊂S. This proves (31).
+
+An improvement using the vertical derivative. Put y₀=√3/2, s=3/10,
+a=s/y₀, and b(y)=a(1−(y₀/y)^(3/2)). For a Fourier coefficient g(y)
+of frequency κ=2π|n|/h≥a, integration by parts gives
+
+  ∫_{y₀}^∞ (|g′|²+κ²|g|²)dy
+    = ∫ |g′+bg|²dy + ∫ (κ²+b′−b²)|g|²dy.
+
+There is no boundary term since b(y₀)=0 and cusp modes decay at infinity.
+Writing z=√(y/y₀)≥1, the potential satisfies
+
+  y²(κ²+b′−b²) ≥ 2s²z−s²/z²+3s/(2z)
+               ≥ 2s²z+(3s/2−s²)/z ≥ 9√2/25 = C.                       (32)
+
+The last step is the arithmetic-geometric mean inequality. When H≤18,
+2π/H≥π/9>a. All modes then satisfy (32), since the constant mode vanishes.
+Parseval on each cusp period and the same covering bound give
+
+  λ ≥ C/2 = 9√2/50 > 1/4    for H≤18.                                  (33)
+
+In particular Γ₀(N) has maximal width N, so this removes the infinite
+place for N≤18 with trivial multiplier. For larger widths any λ<1/4
+forces at least (1−2λ/C)‖f‖² of the total hyperbolic strip mass into
+the finitely many frequencies 0<2π|n|/h<a, counted in all these periods.
+Indeed the high-frequency strip mass is at most 2λ‖f‖²/C, while the
+total strip mass is at least ‖f‖². This is a necessary condition on
+the low Fourier modes. The finite-place bounds remain open for general
+Maass forms even at level one.
+
+
+06G   ORIGINAL NINTH LAYER    /    DEGREE FIFTEEN                     BX20
+
+Keep the q⁻² weighting and all places in (17). For fixed K and π write
+t_v=|T(v,1)| in §§06G–06K, with q=Nv. Use Y≥2. The new paper bound is
+
+  ∑_{q≤Y} t_v⁹ ≪_{π,ε} Y^(25/12+ε),
+  |A₉(X)| + |D₉(X)| ≪_{π,ε} X^(1/108+ε).                               (34)
+
+The proof uses the classical symmetric-square functional equation in
+degree 15, with two applications of character orthogonality. It improves
+the interpolation exponent 67/32 by 1/96 in Y. It does NOT prove (23).
+
+Set τ=Sym⁴π ⊗ ω_π^(−2), a unitary isobaric GL₅ representation [L4–L5].
+Let a(𝔫) be the coefficients of the ordinary Dirichlet series, not the
+logarithmic derivative, for Sym²τ outside a fixed bad set S. Write
+n=N𝔫. Omit primes above 2, the different and all ramified places. At
+a good v let r=α_v/β_v, so t_v=2+r+r⁻¹≥0. The five parameters of τ
+are r^j, −2≤j≤2. The symmetric square has 15 parameters r^(i+j),
+−2≤i≤j≤2, and
+
+  a(𝔭)=t_v⁴−7t_v³+16t_v²−13t_v+3.                                     (35)
+
+Indeed its trace is half the sum of the squared trace and the trace
+at the squared parameters. Thus |a(𝔭)| is comparable to t_v⁴ when t_v
+is large. At every good place the maximum absolute root is at most
+q^(7/8), and it is at most 1+t_v⁴. By (20),
+
+  ∑_{n≤Y}|a(𝔫)| ≪_{π,ε} Y^(1+ε).                                       (36)
+
+For clarity, the Euler product of absolute coefficients at 1+ε has a
+convergent first-degree sum by (20). The j-th complete homogeneous
+coefficient is bounded by binom(j+14,14)(1+t_v⁴)q^((j−1)7/8).
+Summing this geometric majorant proves convergence of all the tails.
+The same estimates apply to the dual. This already gives the second
+moment with exponent 2+ε. We now improve this exponent iteratively.
+
+
+06H   CHARACTER ORTHOGONALITY OVER IDEALS                              BX21
+
+Use prime ideal moduli 𝔩 of norm L in (Q,2Q], outside S, with Q a fixed
+positive power of Y below Y. There are ≍_K Q/log Q by the prime ideal
+theorem. The construction avoids assumptions on the size of the image
+of the units modulo 𝔩.
+
+Let I_𝔩 be the fractional ideals prime to 𝔩. Write H for the real
+hyperplane of archimedean log coordinates with sum zero, using doubled
+complex logs. Let h(b) be the vector of log absolute values of b
+minus (d_v/d)_v log|N_{K/ℚ} b|, with d_v=1 or 2. Define
+
+  G_𝔩=(I_𝔩 × H) / {((b),−h(b)) : b≡1 mod 𝔩}.
+
+Congruences here use the local unit group. Put counting measure on
+ideals and fixed Lebesgue measure on H. Compactness follows from
+finiteness of the ray class group and the unit lattice. Its volume
+V_𝔩 is ≍_K L. Indeed the ray class cardinality is h_K(L−1) divided
+by the size of the unit image. The covolume of logs of units ≡1 is
+the ordinary log-unit covolume multiplied by the size of the unit
+image, up to a bounded roots-of-unity factor. Discard finitely many
+𝔩 such that a nontrivial root of unity is ≡1. The displayed subgroup
+is then indexed without repetitions.
+
+Characters χ on G_𝔩 are the unitary Hecke characters with finite
+conductor dividing 𝔩, spherical infinity and the norm direction removed.
+Indeed χ((b))=exp(i⟨t_χ,h(b)⟩) when b≡1 for t_χ in the dual space of H.
+The general principal ideal character differs by a character of the
+finite residues. Extend χ by zero on integral ideals divisible by 𝔩.
+For K=ℚ this construction just averages the even Dirichlet characters.
+Squaring χ can give a bounded extra multiplicity, which causes no loss.
+
+Choose a nonnegative Schwartz weight Φ on the dual of H with smooth
+compactly supported inverse Fourier transform φ, φ(0)=1. A normalized
+squared Fourier modulus of a smooth compactly supported bump works.
+In dimension zero use 1. For integral ideals 𝔪,𝔫 prime to 𝔩, Poisson
+summation with a consistent Fourier sign gives
+
+  V_𝔩⁻¹ ∑_χ Φ(t_χ) χ²(𝔪) overline{χ²(𝔫)}
+    = ∑_{(b)=𝔪²/𝔫², b≡1 mod 𝔩} φ(h(b)).                               (37)
+
+This follows by periodizing the function supported at the identity
+ideal times φ on H. At 𝔪=𝔫 the answer is 1 for large Q, since only
+finitely many units are in that support.
+
+If m,n∈[R,2R] and 𝔪≠𝔫, at most O_K,φ(1) generators have log vector
+in the fixed support, by the unit lattice. Each such b has bounded
+archimedean absolute values since |N b|=(m/n)². The nonzero integral
+ideal (b−1)𝔫² has norm O_K,φ(R²), and 𝔩 must divide it. Thus each
+off-diagonal pair contributes O_K,φ(log(2R)) in absolute value after
+summing the right sides over 𝔩. In particular for arbitrary coefficients
+z on this dyadic block,
+
+  ∑_𝔩 V_𝔩⁻¹ ∑_χ Φ(t_χ)|∑_𝔫 z_𝔫 χ²(𝔫)|²
+    ≪ Q∑|z|² + log(2R)(∑|z|)².                                       (38)
+
+The same estimate holds with a fixed polynomial weight
+(1+‖t_χ‖²)^B Φ(t_χ) for integer B≥0, because its inverse transform is
+still compactly supported. Characters χ for which χ² is unramified
+at 𝔩 have total Φ weight O_K,Φ(1) BEFORE dividing by V_𝔩. In fact
+their finite residue characters are trivial or quadratic, and each
+choice admits archimedean parameters on at most one translate of the
+fixed dual unit lattice, with at most h_K ideal-class choices per point.
+In (37) removing this set costs O(1/Q) per pair for each normalized
+modulus. In an upper bound for a sum of squares it may simply be restored.
+
+
+06I   APPLY THE FUNCTIONAL EQUATION BEFORE CAUCHY                       BX22
+
+Here are the analytic inputs and normalizations. They are classical
+results about a GL₅ symmetric square. No GL₁₅ automorphy is required.
+For unitary cuspidal τ use [L1, §3, (3.4)–(3.7)], in particular the
+entireness of the incomplete symmetric square of a non-self-dual twist,
+vertical bounds and the ramified factor at the varying prime. For an
+isobaric sum τ=⊞τ_i, factor Sym² into the symmetric squares of τ_i
+and the ordinary Rankin–Selberg products τ_i×τ_j for i<j, with the
+same twist. The dimensions add to 15. Use the same statements for
+each cuspidal factor and the classical Rankin–Selberg functional
+equation. At 𝔩 every τ_i is unramified, while χ² is ramified in
+the sums below. Hence no twisted τ_i is self-dual and no cross pair
+can be mutually contragredient even up to a norm shift. The rank-one
+cases use Hecke L-functions.
+
+For clean fixed local factors, choose once a unitary Hecke character ξ
+unramified outside S with ξ² sufficiently ramified at each finite v∈S.
+Extend a character of the product of all finite compact unit groups
+inside the idèle class group, as in §06F. This product embeds because
+its infinite components are 1. Choose each local character deep enough
+that its square is nontrivial on an inertia subgroup acting trivially
+on the fixed parameters. Then the local L-factors on both sides equal
+1 and conductor exponents are fixed, also after further unramified
+twists. This uses local factor compatibility [L10]. Write
+c(𝔫)=a(𝔫)ξ²(𝔫) on ideals outside S, zero otherwise. The phase does
+not affect (36).
+
+Let w₀ be smooth, supported in [1/2,3], equal to 1 on [1,2], with
+Mellin transform ŵ₀. Form P_χ=∑ c(𝔫)χ²(𝔫) w₀(n/Y).
+Write C_𝔩=C L^15 with C fixed. For χ² ramified at 𝔩 the incomplete
+functional equation, by Mellin inversion and z=1−s, gives
+
+  P_χ=ε_χ Y C_𝔩^(−1/2) ∑ overline{c(𝔪)χ²(𝔪)} W_χ(mY/C_𝔩),
+  W_χ(x)=(2πi)⁻¹∫_{(b)} ŵ₀(1−z) G_χ^*(z)/G_χ(1−z) x^(−z) dz,          (39)
+
+where b>1, |ε_χ|=1, G_χ is the archimedean gamma product and * means
+complex conjugation of the parameters. There is no residue. The local
+conductor exponent at 𝔩 is 15 as χ² is tamely ramified there. Fixed
+factors at the different are absorbed into C and the phase. The
+contour shift for P_χ is for each fixed χ separately. Absolute
+summation on the dual line follows from (36).
+
+In W_χ one may use any fixed line Re z≥σ₀=93/100.
+In unitary normalization the real parts of the shifts of G_χ are
+≥−12/13 by the general GL_n local bound with n≤5 applied to each
+constituent [L11], then addition of two shifts at the parameter level.
+In particular 12/13<σ₀<14/15. Splitting Γℂ and pairing each numerator
+with its denominator, the imaginary arguments have opposite signs.
+Stirling's formula bounds the integrand without x^(−z) by
+O_{b,A}((1+‖t_χ‖)^B(1+|Im z|)^(−A)) on each such fixed line for every
+A, since ŵ₀ decays rapidly. Poles of denominator gamma factors give
+zeros. Shifts of the integration line below 1 are made in W_χ on
+finite dyadic blocks after the dual expansion.
+
+Assume temporarily a bound M(α), for 0≤α≤2/15,
+
+  ∑_{n≤R}|c(𝔫)|² ≪_{π,ε} R^(2−α+ε) for every ε>0.                       (40)
+
+For any set P of N distinct ideals of norms in [Y,2Y] with |c|≥U,
+use the amplifier L_χ=∑_{𝔫∈P} z_𝔫 χ²(𝔫), z_𝔫=c(𝔫)/|c(𝔫)|, U>0.
+Average P_χ overline{L_χ} with weights Φ/V_𝔩, excluding the characters
+unramified after squaring, and divide by the number of moduli.
+The diagonal from (37) is (1−o(1))∑_{P}|c|. For a fixed 𝔫 the primes
+𝔩|𝔫 remove only O(log Y) moduli. All other terms, including the omitted
+characters, cost O_ε(NY^(1+ε)/Q) by the off-diagonal count and (36).
+The support [1/2,3] changes only the constant in that count.
+
+Put M=Q^15/Y, taking Y^(1/10)≤Q≤Y^(1/4). For the dual expression
+apply Cauchy over (𝔩,χ) after expanding (39) on a block m∈[R,2R].
+The two square sums from (38), before division by the number of moduli,
+are bounded up to arbitrarily small powers by
+
+  QN+N²,               R²+QR^(2−α).
+
+To see this, separate the variables by the Mellin integral in (39).
+At fixed Im z the dual coefficients include only a factor (m/R)^(−z),
+of bounded modulus, besides the characters. The dependence on C_𝔩,
+ε_χ and G_χ is bounded outside the ideal sums. The polynomial loss in
+t_χ is absorbed by the weighted version of (38), and the vertical
+integral converges absolutely. The dyadic factor is (R/M)^(−σ₀) for
+R≤M and (R/M)^(−b) for R>M with b chosen large. The resulting sum of
+dual square roots costs ≪_ε Y^ε M(1+Q/M^α)^(1/2), since
+1−α/2−σ₀≥1/300>0. Finally YQ^(−15/2) divided by the modulus count is
+≪_ε Y^ε Q^(13/2)/M. This proves
+
+  N U ≪_ε Y^ε [NY/Q + Q^7 √{(1+Q/M^α)(N+N²/Q)}].                       (41)
+
+Constants in this section may depend on the fixed field, form and
+test functions. No pointwise estimate for a varying Kloosterman sum
+is required. Using the triangle inequality before averaging would
+lose the second-moment saving.
+
+
+06J   ITERATION AND THE REMAINING RANGE                                 BX23
+
+By (36), M(0) holds. Suppose M(α) and set
+
+  ρ=(2−α)/(16−15α),   Q=Y^ρ,   1/8≤ρ≤2/15.
+
+The terms with |c|≤Y^(1−ρ+η) cost O_ε(Y^(2−ρ+η+ε)) in (40) on the
+block of norm Y, by (36). For a dyadic class U≤|c|<2U above this
+cut take ε small compared with η. The NY/Q term in (41) absorbs into
+the left side, and N≪Y^(1+ε)/U≤Q by (36). Squaring and cancelling N
+for a nonempty class gives
+
+  N U² ≪_ε Y^ε Q^14 (1+Q/M^α) ≪_ε Y^(2−ρ+ε).
+
+Indeed 14ρ≤2−ρ and 15ρ−α(15ρ−1)=2−ρ. Summing O(log Y) classes,
+then dyadic blocks, proves M(ρ) with arbitrary ε as η is arbitrary.
+The iterates 0,1/8,15/113,… increase to 2/15, the smaller fixed point.
+For any prescribed loss use only a finite number of steps. Therefore
+
+  ∑_{n≤Y}|c(𝔫)|² ≪_{π,ε} Y^(28/15+ε).                                   (42)
+
+Now work on Y<q≤2Y. For 13/60≤u≤7/32, take all the t_v≥Y^u and
+put U=c₀Y^(4u) in (41), using (35) with an absolute c₀>0 for large Y.
+By (20), N≪Y^(1−4u). Put Q=Y^(1−4u+η), α=2/15. The first term
+absorbs again and N≤Q. Since ρ₀=1−4u≤2/15, the square of the main
+factor is bounded by Y^(13ρ₀+2/15+14η) up to constants. Thus
+
+  #{Y<q≤2Y : t_v≥Y^u} ≪_{π,ε} Y^(197/15−60u+ε).                        (43)
+
+For a dyadic t_v class the ninth-moment cost is at most
+Y^(197/15−51u+ε). The final class t_v≥Y^(7/32) uses also t_v≪Y^(7/32)
+from [L1]. The threshold 13/60 gives 25/12. Below it (20) gives
+Y·Y^(5·13/60)/log Y. This proves (34) by dyadic summation and (22)'s
+weighting with k=9. Constants can be taken uniform over the displayed
+compact u interval because the same estimates apply with the same η.
+
+CORRECTION: The very largest coefficients can now be removed from
+the open estimate. At u=131/600 the exponent 197/15−51u is 2−1/600.
+For each block (Y,2Y] the three contributions are
+
+  t_v≤Y^(1/5)                        O_π(Y²/log Y)              by (20)
+  Y^(1/5)<t_v<Y^(131/600)             O_{π,ε}(Y^(25/12+ε))       by (34)
+  t_v≥Y^(131/600)                     O_{π,ε}(Y^(2−1/600+ε))     by (43).
+
+Hence (23) is equivalent to the O_π(Y²) bound on JUST the middle row.
+One may replace 131/600 by any fixed number above 167/765 and below
+7/32 for a positive power saving in the last row. In the first row
+the cutoff can be increased to Y^(1/5)(log Y)^(1/5) for boundedness.
+The gap is largest near t_v=Y^(13/60), where (20) and (43) meet.
+The required count there is O(Y^(1/20)), compared with Y^(2/15+ε).
+An estimate for that single count would still need control of nearby
+classes. This comparison targets the original test, without changing
+the weight or excluding fixed exceptional places from WX03.
+
+
+06K   WHAT THE NINTH LAYER WOULD GIVE, AND A COMMON TEST FOR WX03       BX24
+
+A new reduction avoids presupposing a zero-free theorem. Keep w₀ of
+§06I. For any positive integer h and each v, k≥1 define b_h(v,k) as
+(α_v^k+β_v^k)^h at good places and |T(v,k)|^(h/2) at the finitely
+many omitted places. In both cases |b_h(v,k)|²=|T(v,k)|^h. This definition
+does not assign a false unramified factor at the omitted places.
+
+Use the character space in (37) for ONE prime ideal modulus of norm
+L>Y³. Such a modulus can be chosen in (Y³,2Y³] for large Y. Choose
+Φ fixed, and form
+
+  P_h(χ,Y)=∑_{v,k} (log q) b_h(v,k) χ²(𝔭_v^k) w₀(q^k/Y),
+  J_h(Y) = |G∞(Y)|^h + (log Y)^(−2)V_𝔩⁻¹∑_χ Φ(t_χ)|P_h(χ,Y)|².
+
+For large Y there are exactly zero off-diagonal terms here. A nonzero
+ideal (b−1)𝔫² of norm O(Y²) in the proof of (38) cannot be divisible by
+𝔩. The diagonal multiplies by exactly 1. Thus
+
+  J_h(Y)=|G∞(Y)|^h
+       + ∑_{v,k} (log q/log Y)² |T(v,k)|^h |w₀(q^k/Y)|².                 (44)
+
+This test includes all powers and the infinite places. For h=9,
+
+  (23)  ↔  J₉(Y) ≪_π Y².                                                (45)
+
+Necessity of the first-power bound follows by keeping q∈[Y,2Y].
+In the reverse direction, for every k≥2 the complementary formula
+and the tempered bound give
+  |T(v,k)|⁹ ≪ (1+t_v⁹) q^((k−1)·63/32).
+Using (23) up to (3Y)^(1/k) therefore gives a cost
+O_π(Y^(63/32+1/(32k))) per k. There are O(log Y) powers and the
+largest exponent is 2−1/64. Also |G∞(Y)|⁹≪_π Y^(63/32). This proves
+(45), with an actual saving in the non-prime and archimedean terms
+once the ninth layer has been established.
+
+There is a useful exact separation at h=9. At a good place with
+a=α_v^k, b=β_v^k, write S_j(a,b)=∑_{i=0}^j a^(j−i)b^i. Then
+
+  (a+b)^9 = S₉ + 8ab S₇ + 27(ab)² S₅ + 48(ab)³ S₃ + 42(ab)⁴ S₁.        (46)
+
+This follows by comparing binomial coefficients. Because |ab|=1,
+the squared modulus of the lower four terms together is
+≪1+|T(v,k)|⁷. For a tempered pair use |S_j|≤j+1. For a complementary
+pair the common phase gives |S_j|≤(j+1)|a+b|^j. By §05 and [L1],
+the lower terms in (44), interpreted as the squared norm of the
+difference of the two character sums, cost ≪_π Y^(1+21/32).
+Indeed at q^k≍Y use |T(v,k)|³≪Y^(21/32) and sum the fourth powers
+by the positive fourth moment. The omitted finite places contribute
+O_π(Y^(63/32)) since each has O(1) relevant k. Therefore the exact
+remaining condition is
+
+  V_𝔩⁻¹ ∑_χ Φ(t_χ) | ∑_{good v,k} (log q) S₉(α_v^k,β_v^k)
+                         χ²(𝔭_v^k) w₀(q^k/Y) |² ≪_π Y² log²Y.           (47)
+
+Use the triangle inequality for the weighted ℓ² norm both ways.
+For this specific condition one may alternatively take the modulus
+so large that only the diagonal remains as above. The desired bound
+on the displayed character sums has not been proved. A statement
+about meromorphic continuation of a fixed ninth symmetric power does
+not supply this uniform mean square. No such input is adopted here.
+
+For full WX03, the same construction gives an exact, stronger test:
+
+  Θ(π)=0   ↔   J_h(Y) ≪_{π,h} Y² for an unbounded set of integers h.       (48)
+
+At Θ=0 the right side is O_{π,h}(Y) for each fixed h by counting prime
+powers and using the gamma bound. Conversely at a complementary finite
+place let Y=q^k tend to infinity through that place. Its single
+contribution in (44) is at least Y^(2hθ_v)/k². At a complementary
+infinite place the gamma term is ≫_{π,h} Y^(2hθ_v) for large Y
+by the positive leading term and bounded tempered contributions.
+Thus any successful h implies Θ≤1/h. Let h grow, without exchanging
+any quantifiers in Y. At h=9 alone this argument gives 1/9, already
+weaker than 7/64. The ninth layer is an averaged intermediate target.
+
+There is also a direct simplification of (27) which keeps its weights
+and does not require the ninth-moment estimate. For fixed h₀≥9, delete
+ALL powers k≤h₀ from D, retaining G∞. The sign comparison in (27)
+remains equivalent to Θ=0, since every fixed place eventually returns
+with m_v>h₀ and all complementary contributions have the same sign.
+In fact one can retain just q≤B(X), for any B(X)→∞, however slowly,
+and the same proof works. This bypass does not prove (23). It shows
+precisely why bounding finitely many layers cannot finish WX03.
+
+
+06L   ARCHIMEDEAN ADVANCE FOR MAASS FORMS                               BX25
+
+Here we strengthen the real-place result (33) without a conjecture.
+Let Γ have finite index in PSL₂(ℤ), trivial multiplier, and h_c be
+its cusp widths with respect to the usual modular group. For the
+cuspidal spectral subspace below 1/4,
+
+  dim E_cusp(<1/4) ≤ 2∑_c floor((h_c−1)/35).                             (49)
+
+In particular every such form is tempered at infinity if all h_c≤35.
+The following proof is given to isolate exactly which modes remain.
+
+Put y₀=√3/2 and Y₀=1/y₀. On the strip in §06F the exact multiplicity
+weight is w=1 above Y₀, and below it
+  w(x,y)=1−½·1_{dist(x,ℤ)≤q(y)},     q(y)=√(Y₀ y−y²).
+Indeed the only other image in the strip is obtained using |c|=1
+in the bottom row of a modular transformation. Such an image exists
+precisely when |x+d|≤q(y), with d unique almost everywhere. Translations
+fix the choice of representative. This gives multiplicity two there
+and one elsewhere. Summing over the same right cosets as in §06F,
+with weight w, therefore gives both the exact norm and the exact energy.
+
+On each period of integer length h the weight has mean 1−q and its
+centered primitive, zero at the integers, has norm at most
+q(1−2q)/2≤1/16. Integration by parts in x bounds the weighted norm
+at that height by (1−q)‖f‖²+‖f‖‖f_x‖/8 in unweighted horizontal norms.
+Subtract 1/4 of the hyperbolic norm from the energy. On [y₀,Y₀]
+use w≥1/2 for the energy and absorb ‖f‖‖f_x‖/(32y²) at cost
+‖f_x‖²/8+‖f‖²/(512y⁴). By Parseval the resulting lower bound for
+each Fourier mode g of frequency κ=2π|n|/h is
+
+  ∫_{y₀}^{Y₀} [½|g′|² + (3κ²/8−(1−q)/(4y²)−1/(512y⁴))|g|²]dy
+  + ∫_{Y₀}^∞ [|g′|²+(κ²−1/(4y²))|g|²]dy.                              (50)
+
+Each high mode |n|/h≥1/35 satisfies κ≥k=0.206/Y₀. Write
+s=log(y/y₀), S=log(4/3), and define
+  B₀(s)=½ tan(s/2)/(1−tan(s/2)),   B=B₀−D,
+  D′−D=q/4+3k²y²/8−1/(512y²),    D(0)=0.
+Here primes on B and D differentiate in s. The last right side lies
+between 0 and 0.15, so 0≤D≤0.15(e^s−1)≤s/5≤B₀. As
+B₀′=B₀+2B₀²+1/4 we have
+  B′−B−2B² ≥ (1−q)/4−3k²y²/8+1/(512y²).
+Expanding ½|g′+2Bg/y|² shows that the lower integral in (50) costs
+at worst −B(S)|g(Y₀)|²/Y₀. For a numerical bound, B₀(S)<0.0848,
+and integration of the equation for D gives
+  D(S)≥(Y₀/4)(2/√3−π/3)+3(0.206)²/32−1/1152 >0.0341.
+Indeed substitute y=Y₀ cos² t for the q term, and use y²≥3/4
+in the negative term. Consequently B(S)<0.051.
+
+On [Y₀,∞) use the positive solution u(y)=√y K₀(ky) of
+−u″+(k²−1/(4y²))u=0. Expanding |g′−(u′/u)g|² gives the lower bound
+  [x K₁(x)/K₀(x)−1/2] |g(Y₀)|²/Y₀,     x=kY₀=0.206.
+This more than pays for the lower interval. For verification let
+z=x²/4<0.01061, L=log(2/x)−γ<1.696, c=0.551. By the standard real
+series K₀(x)=∑_{j≥0}(L+H_j)z^j/(j!)², H_0=0 and H_j harmonic,
+  x K₁(x)−cK₀(x)=∑_{j≥0} [1−(2j+c)(L+H_j)] z^j/(j!)²
+  ≥1−0.551·1.696−5.878·0.01061−5·0.01061²/(1−0.01061)>0.002.
+For j≥2 use H_j≤j and (2j+c)(L+H_j)≤5j². The constants above can
+be bounded with 3.14159<π<3.14160, 1.73205<√3<1.73206,
+log(4/3)<0.28769, γ>0.5772 and elementary Taylor bounds.
+
+For a low mode 0<|n|/h<1/35 require g(Y₀)=0. The upper integral is
+nonnegative by Hardy's inequality. On the lower interval,
+∫|g|²≤(Y₀−y₀)²∫|g′|²/2 absorbs the negative terms in (50) directly.
+The constant mode vanishes by cuspidality. Hence the map recording
+these finitely many low values at Y₀ is injective on the whole
+exceptional cuspidal subspace. A nonzero finite linear combination of
+eigenfunctions below 1/4 would have strictly negative energy minus
+one quarter of its norm squared. Counting the values proves (49).
+
+A level consequence. If N divides m² with m≤35, pull a Γ₀(N) form
+back by z↦z/m. Indeed diag(m,1)⁻¹ Γ(m) diag(m,1) lies in Γ₀(N):
+the lower left entry becomes divisible by m² and the upper right
+entry remains integral. The pullback is cuspidal with the same
+eigenvalue, and Γ(m) has cusp widths m in the projective group.
+This works also for a nebentypus of conductor dividing m. Thus (49)
+removes the infinite place for these levels, including N=1225. It
+does not assert this for every N≤1225, or bound finite Hecke data.
+
+
+07    ACTIVE WX REGISTER    /    GL₂ ONLY
+
+The target remains R07. No earlier conjecture is a fixed premise.
+Revision 5 retains the original WX numbers. BX15–25 are paper reductions,
+with the analytic and arithmetic dependencies specified in each one.
+
+WX01   Realize the actual all-place GL₂ family in the formal interface.
+       Supply genuine π, all places and the local temperedness comparison.
+       Identify full local factors, gamma shifts, row support and the
+       scheduled exposure and envelope estimates of LocalFacts. An
+       arbitrary model or the incomplete good Euler product alone
+       does not provide that identification.
+
+WX03   Prove the arithmetic estimate
+          ∀ K,π,N,  E_N(0)≤1.
+       The current target is (27), a one-sided comparison at arbitrarily
+       late pairs of scales. Equivalently prove a cofinal finite upper
+       bound for (25) or continuation (29) at t=0. These are alternatives
+       for this same WX. Another equivalent target is (48) at unbounded
+       orders. For the original ninth layer (23), prove the middle-row
+       bound of §06J or equivalently (47). This intermediate estimate
+       remains open. The published exponent gives E_N(7/64)≤1.
+       No violation or proof of the universal zero bound is claimed.
+
+Optional WX02 from revision 2. Analytic identification, complete zero
+enumeration and selected coverage remain necessary when exporting to
+the old projected endpoint. They are outside the arithmetic root and
+remain open on their original register. In particular removing WX02
+from this count does not close either of the prior attachments WX-A1
+and WX-A2. No GL₁ prerequisite or all-rank claim is being added.
+
+
+08    SOURCE INDEX AND EVIDENCE
+
+Working notes and draft declarations
+  [P1] GrandRH_GRC_B-TIER.txt R2, §§2–5, 7.5 and 8.
+       GrandRH_Gram_Recursion.lean, GrandRHGram.dyadic_mode_bound.
+  [P2] GrandRH_GL12_Arithmetic_B-TIER.txt R2, §§4, 6 and 7.
+       GrandRH_GL12.lean, GrandRH_GL12_Arithmetic.lean and
+       GrandRH_GL12_PreLean.lean, GL2_FIRST_CORRELATION and
+       GL12_FIRST_CORRELATION. These declarations are conditional.
+  [P3] GRC_Native_Gram_B-TIER.txt R2, §§2–4, 8A and 9.
+
+  [P4] GrandRH_GL12_Attachments_B-TIER.txt R4, BX16, BX25, BX27,
+       BX34 and BX38–45. Historical joint route and selected suppliers.
+  [P5] Grand_RH_Residual_Cross_B-TIER.txt R05, §§9 and 14. The fullZ
+       comparison is separated from projection. Its Dirichlet hypothesis
+       and all-field zero-law target are outside the present spine.
+
+Revision 3 source check on main at 11c5338436470e849e557a1267bfff0358aee467
+  The_end_of_rh/TheEndOfRH/GrandRHGL12/main.lean
+  The_end_of_rh/TheEndOfRH/GrandRHGL12/Spine/Arithmetic.lean
+  The_end_of_rh/TheEndOfRH/GrandRHGL12/Spine/Rows.lean
+  BKQRH_OZI/BKQRH_OZI/RHRamanujan/Literature/Spine/Definitions.lean
+The last interface is parameterized. Its field of local temperedness
+does not construct a global automorphic realization.
+
+Earlier project source reference, relative paths below
+  https://github.com/randogelist/attack-on-stokes/tree/a3d4edb13a3ff005c97db870aedb9e5624827266
+  [AX01] The_end_of_rh/TheEndOfRH/URHEndpoint/main.lean
+       URH_TO_GRAND. The selected URH hypothesis remains explicit.
+  [AX02] GRC_Native_Gram/GRCNativeGram/main.lean
+       CX_GRC_IFF_NATIVE_GRAM and CX_GRC_IFF_POWER_ONE require
+       Realization A. The rank-two equivalence follows pointwise from
+       the local proof on restricting the quantifier to n=2.
+  [AX03] Ramanujans_package/B-Tier-Ramanujan-Ehrenfest-Unification.txt
+       ROOT REU and RN10. Local equivalence only.
+  [AX04] BKQRH_OZI/BKQRH_OZI/RHRamanujan/Literature/
+       Spine/Definitions.lean, Spine/Capstone.lean and main.lean.
+
+External references
+  [L1] V. Blomer and F. Brumley, On the Ramanujan conjecture over
+       number fields, §1.1 and Theorem 1, Annals of Mathematics (2011).
+       https://annals.math.princeton.edu/2011/174-1/p18
+       R5 uses §3, (3.4)–(3.7) and the setting of Theorem 2.
+       https://arxiv.org/html/1003.0559v4
+  [L2] P. Sarnak, Notes on the Generalized Ramanujan Conjectures, pp. 661–663.
+       https://publications.ias.edu/sites/default/files/FieldNotesCurrent.pdf
+  [L3] M. Adrian and S. Takeda, On local L-factors for Archimedean GL(n),
+       Journal of Algebra (2024). See the introduction on factor matching.
+       https://doi.org/10.1016/j.jalgebra.2024.05.004
+  [L4] S. Gelbart and H. Jacquet, A relation between automorphic
+       representations of GL(2) and GL(3), Ann. Sci. ENS (1978).
+       https://doi.org/10.24033/asens.1355
+       H. H. Kim, Functoriality for the exterior square of GL₄ and the
+       symmetric fourth of GL₂, JAMS (2003).
+       https://doi.org/10.1090/S0894-0347-02-00410-1
+  [L5] H. H. Kim and F. Shahidi, Cuspidality of symmetric powers with
+       applications, Duke Mathematical Journal (2002).
+       https://doi.org/10.1215/S0012-9074-02-11215-0
+  [L6] W.-C. W. Li, The Ramanujan conjecture and its applications.
+       https://pmc.ncbi.nlm.nih.gov/articles/PMC6939229/
+  [L7] J. W. Cogdell, I. I. Piatetski-Shapiro and F. Shahidi, discussion
+       of global genericity in Clay Mathematics Proceedings, vol. 13.
+       https://www.claymath.org/library/proceedings/cmip013c.pdf#page=131
+
+  [L8] P. Deligne, La conjecture de Weil. I, Publ. Math. IHÉS 43
+       (1974), 273–307. Use the Ramanujan–Petersson consequence for
+       holomorphic newforms at good primes in unitary normalization.
+       https://doi.org/10.1007/BF02684373
+  [L9] Standard facts used in §06F. Extension of continuous unitary
+       characters from closed subgroups of locally compact abelian
+       groups (Pontryagin duality), twisting of automorphic cusp forms,
+       classical newform theory and the spherical eigenvalue formulas
+       for PGL₂. The strip argument uses Parseval, Wirtinger, cusp decay
+       and the Dirichlet energy identity for the positive Laplacian.
+
+  [L10] G. Henniart, Correspondance de Langlands et fonctions L des
+       carrés extérieur et symétrique. Use compatibility of local
+       symmetric squares, and the usual local Rankin–Selberg matching
+       and epsilon factors. The fixed high twist in §06I kills inertia
+       invariants. Its unramified variations keep the conductor fixed.
+  [L11] Luo–Rudnick–Sarnak exponent 1/2−1/(n²+1), with the all-place
+       extension of Müller–Speh. For cuspidal τ of degree five one can
+       also apply [L1, Theorem 2] with (36), giving 7/16 directly.
+  [L12] The real modified Bessel function K₀ and K₀′=−K₁ in (50).
+       See the standard series in NIST DLMF §10.31 and the recurrence
+       relations in §10.29. The numerical inequalities use only
+       one-sided elementary estimates on that convergent series.
+
+Evidence and draft index
+
+  R5 checks. The identities (35) and (46) were expanded and evaluated
+  with exact integers at 351 scalar arguments and 625 ordered pairs.
+  The exponent identity following (41) was checked at the first six
+  successive fractions. The comparison constants in (50) were also
+  evaluated, including a positive margin above 0.002 in the Bessel
+  test. These finite checks are not a verification of the analytic
+  estimates. The degree-15 argument is a paper derivation from stated
+  classical inputs. No ninth symmetric-power zero-free region was
+  used. No new Lean submission or certification accompanies R5.
+
+  R4 checks. The recurrence and local bounds were checked in exact
+  integer arithmetic on 54,900 pairs of a rational radius r=i/j
+  and a power k, 1≤j≤i≤60 and 1≤k≤30. Geometric cutoff inequalities
+  were checked in 1,438 integer cases. These are checks of the local
+  identities, not examples of global automorphic representations.
+  R4 does not modify the R3 Lean draft or the R3 overview diagram.
+  No Lean execution, worker submission or evidence promotion for R4.
+
+  R3 draft scope
+
+  R07_GL2_Spine.lean, namespace R07GL2, imports only Mathlib. It has
+  no selected-family parameter, worker dependency or declared conjecture.
+  Reading.filtered is the finite weighted sum given the three inverse
+  coefficients. Reading.decomposition and upper_identity, rows_sparse
+  and rows_envelope treat the finite score. The supplied profile scale
+  is X_{n+1}. LocalFacts isolates positivity, sparsity, local upper
+  bounds and exposure of a failing place in the raw slots. Exposure
+  follows on paper from (6) since X_r grows exponentially while the
+  weight denominator is polynomial. It is an explicit Lean premise.
+
+  Profile.energy_le, atMost_of_bounded, pass_iff, cofinal_iff and
+  R07_iff give the threshold transfer conditional on LocalFacts.
+  rankTwo_iff also takes the interpretation of the local predicate.
+  Profile.route_iff permits a later H without choosing it. The local
+  comparison uses pairGrowth_strict and complementary_excess for the
+  elementary scalar inequalities. The analytic limit (14), local
+  realization, genuine Fourier transform construction,
+  prime number theorems and unconditional growth estimate are outside
+  the draft. No Lean execution, CI submission or kernel certification
+  for this revision. Earlier evidence concerns other declarations.
+
+  Finite checks. Across 3,720 complex or real integer vectors with
+  8≤M≤100 and occupancy at most one quarter, both identities in §03A
+  and the bounds held after clearing denominators. In 57 cyclic Fourier
+  examples the maximum discrepancy in (11), divided by max(1,|U|),
+  was below 3·10⁻¹⁴. Equation (15) passed 1,860 exact integer checks.
+  The scale inequalities were checked for d=1,…,8 and r=1,…,128.
+  These tests evaluate finite algebra and schedule construction only.
+  No conclusion about a particular Maass form follows from them.
+
+Remaining WX endpoints: 2
