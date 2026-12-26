@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 30 targets (3 batches × 10) · **Screened:** 26 December 2026, 05:45–05:53 CET.
+**Branch:** main · **Register:** 40 targets (4 batches × 10) · **Screened:** 26 December 2026, 05:45–05:55 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 30 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 40 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -65,9 +65,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 29 | [Wilson conjecture on countably categorical locally nilpotent groups](https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups)<br>`wilson-countably-categorical-locally-nilpotent-groups` | 92/100 | 56 | `OMA.S_wilson_countably_categorical_locally_nilpotent_groups.main` | None listed | Group-algebra structure |
 | 30 | [Cohen–Lenstra Heuristic (Imaginary Quadratic Case, u=0)](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)<br>`CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | 94/100 | 90 | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | Yes | Arithmetic class-group distribution |
 
+### Batch 04 — screened 26 December 2026, 05:55 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 31 | [Erdős Problem 323 Variant: i](https://lefttosolve.com/p/Erdos323.erdos_323.parts.i)<br>`Erdos323.erdos_323.parts.i` | 91/100 | 57 | `Erdos323.erdos_323.parts.i` | Yes | Additive powers / density and moment bounds |
+| 32 | [Erdős Problem 483](https://lefttosolve.com/p/Erdos483.erdos_483)<br>`Erdos483.erdos_483` | 91/100 | 57 | `Erdos483.erdos_483` | Yes | Finite Schur coloring and arithmetic progressions |
+| 33 | [Lovász conjecture for G-graphs (Hamiltonian paths)](https://lefttosolve.com/p/gillibert-ggraph-lovasz)<br>`gillibert-ggraph-lovasz` | 92/100 | 56 | `OMA.S_gillibert_ggraph_lovasz.main` | None listed | Group graph and coset combinatorics |
+| 34 | [Lonely runner conjecture](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture)<br>`LonelyRunnerConjecture.lonely_runner_conjecture` | 94/100 | 93 | `LonelyRunnerConjecture.lonely_runner_conjecture` | Yes | Torus phases / finite trigonometric inequalities |
+| 35 | [Lang–Trotter conjecture on supersingular primes](https://lefttosolve.com/p/wp-supersingular-primes)<br>`wp-supersingular-primes` | 93/100 | 84 | `OMA.S_wp_supersingular_primes.main` | Yes | Elliptic curve prime distributions |
+| 36 | [De Polignac's conjecture](https://lefttosolve.com/p/wp-de-polignac-s-conjecture)<br>`wp-de-polignac-s-conjecture` | 93/100 | 105 | `OMA.S_wp_de_polignac_s_conjecture.main` | Yes | Prime-gap and cofinal prime-window estimates |
+| 37 | [The reconstruction conjecture](https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture)<br>`ReconstructionConjecture.reconstruction_conjecture` | 91/100 | 95 | `ReconstructionConjecture.reconstruction_conjecture` | Yes | Graph deck and invariant reconstruction |
+| 38 | [Jørgensen's conjecture](https://lefttosolve.com/p/wp-apex-graph)<br>`wp-apex-graph` | 93/100 | 81 | `OMA.S_wp_apex_graph.main` | Yes | Finite graph minors / structural decomposition |
+| 39 | [Margulis's measure classification conjecture](https://lefttosolve.com/p/wp-margulis)<br>`wp-margulis` | 93/100 | 96 | `OMA.S_wp_margulis.main` | Yes | Measure rigidity / orbit invariants; no proved attachment |
+| 40 | [Parshin's conjecture](https://lefttosolve.com/p/wp-parshin-s-conjecture)<br>`wp-parshin-s-conjecture` | 93/100 | 96 | `OMA.S_wp_parshin_s_conjecture.main` | Yes | Finite-field algebraic K-theory; exploratory only |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 30 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 40 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -81,4 +96,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **04** (entries 31–40).
+Next batch: **05** (entries 41–50).
