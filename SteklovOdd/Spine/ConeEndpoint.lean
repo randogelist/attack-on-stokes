@@ -114,7 +114,7 @@ private theorem centeredCone_residual {A : C(ℝ, ℝ) →ₗ[ℝ] C(ℝ, ℝ)}
       (p - q) * v x - (A v x - q * v x) + A f 1 := by
     have hfx : A f x = A v x - c * (p * u x) := by
       unfold f
-      rw [map_sub, map_smul, hAu] <;> rfl
+      rw [map_sub, map_smul, hAu]; rfl
     change p * (f x - centeredCone A p f x) = _
     rw [centeredCone_apply, mul_sub, ← mul_assoc, mul_inv_cancel₀ hp.ne', one_mul, hfx]
     change p * (v x - c * u x) - _ = _

@@ -50,7 +50,8 @@ theorem hasDerivAt_scaleKernel (N : ℕ) {s : ℝ} (hs : s ∈ Set.Ioo 0 Real.pi
     HasDerivAt (scaleKernel N) (-(1 - Real.cos s ^ (2 * N)) / Real.sin s) s := by
   induction N with
   | zero =>
-    simpa [scaleKernel] using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
+    rw [show scaleKernel 0 = fun _ => 0 by funext x; simp [scaleKernel]]
+    simpa using (hasDerivAt_const (x := s) (c := (0 : ℝ)))
   | succ N ih =>
     have hn := (Real.sin_pos_of_pos_of_lt_pi hs.1 hs.2).ne'
     have he : -(1 - Real.cos s ^ (2 * (N + 1))) / Real.sin s =

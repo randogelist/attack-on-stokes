@@ -33,7 +33,7 @@ private theorem reflection_integral {f : ℝ → ℝ} (hf : Continuous f)
     (hr : ∀ y ∈ Icc (2 * m - 1) m, 0 ≤ f y + f (2 * m - y)) :
     0 ≤ ∫ y in (-1 : ℝ)..1, f y := by
   have hc : Continuous (fun y => f (2 * m - y)) := hf.comp (continuous_const.sub continuous_id)
-  have hp := intervalIntegral.integral_nonneg (by linarith only [hm.2] : 2 * m - 1 ≤ m)
+  have hp := intervalIntegral.integral_nonneg (μ := volume) (by linarith only [hm.2] : 2 * m - 1 ≤ m)
     (f := fun y => f y + f (2 * m - y)) hr
   rw [intervalIntegral.integral_add (hf.intervalIntegrable _ _) (hc.intervalIntegrable _ _),
     intervalIntegral.integral_comp_sub_left f, show 2 * m - m = m by ring,

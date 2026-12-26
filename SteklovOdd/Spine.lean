@@ -40,6 +40,7 @@ import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FirstVector
 import Spine.FixedOffset
+import Spine.FoldFacts
 import Spine.FoldOrder
 import Spine.FullCosine
 import Spine.GridSecants
