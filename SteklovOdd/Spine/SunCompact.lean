@@ -23,7 +23,8 @@ private theorem sunCompact_eval (p q : TrigPoly) (x : ℝ) :
     rw [Fin.sum_univ_two, Fin.sum_univ_two] at hh
     change trigEval ((1 : ℝ) • p + (-1 : ℝ) • q) x =
       1 * trigEval p x + -1 * trigEval q x at hh
-    simpa only [one_smul, neg_smul, one_mul, neg_mul, sub_eq_add_neg] using hh
+    rw [neg_one_smul ℝ q] at hh
+    simpa only [one_smul, one_mul, neg_mul, sub_eq_add_neg] using hh
   change trigEval (p-q) x - (p.1-q.1) 0 = _
   rw [he, Finsupp.sub_apply]
   ring
@@ -61,8 +62,10 @@ private theorem sunCompact_modes {p : ℕ → TrigPoly} {C : ℝ}
   have hu (i : ℕ) : U i ∈ {v : ℕ → ℝ × ℝ | ∀ n, v n ∈ K} := by
     intro n
     have h : ((p i).1 (n+1))^2 + ((p i).2 n)^2 ≤ C / Real.pi := by
-      simpa only [wxMode, sineCoeff, Nat.succ_ne_zero, if_false, Nat.add_sub_cancel] using
-        (wxMode_le (p i) (Nat.succ_pos n)).trans (div_le_div_of_nonneg_right (hb i) Real.pi_pos.le)
+      have hmode := (wxMode_le (p i) (Nat.succ_pos n)).trans
+        (div_le_div_of_nonneg_right (hb i) Real.pi_pos.le)
+      rw [wxMode, sineCoeff, if_neg (Nat.succ_ne_zero n), show n.succ - 1 = n by omega] at hmode
+      exact hmode
     have hmem (t : ℝ) (ht : t^2 ≤ C / Real.pi) : t ∈ Icc (-B) B := by
       unfold B
       constructor <;> linarith only [ht, sq_nonneg (t-1), sq_nonneg (t+1)]
@@ -153,7 +156,7 @@ theorem sun_compact {p : ℕ → TrigPoly} {C : ℝ}
   have hf (i : ℕ) : ⇑(F i) =ᵐ[μ] g i := (hg i).coeFn_toLp
   have hF : CauchySeq F := sunCompact_cut (p := p ∘ φ) (fun i => hb (φ i)) ht hf
   obtain ⟨f, hlim⟩ := cauchySeq_tendsto_of_complete hF
-  refine ⟨φ, hφ, f, f.stronglyMeasurable.measurable, f.memLp, ?_⟩
+  refine ⟨φ, hφ, f, (Lp.stronglyMeasurable f).measurable, Lp.memLp f, ?_⟩
   have hdist : Tendsto (fun i => dist (F i) f ^ 2) atTop (𝓝 0) := by
     simpa only [dist_self, zero_pow (by decide : (2 : ℕ) ≠ 0)] using
       (hlim.dist (tendsto_const_nhds (x := f))).pow 2

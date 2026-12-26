@@ -229,3 +229,5 @@ import Spine.SunOddL1
 import Spine.SunCompact
 import Spine.SunMomentLimit
 import Spine.SunTraceSelect
+import Spine.SunAbelLimit
+import Spine.SunNormalized

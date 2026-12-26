@@ -88,7 +88,7 @@ variable {Q : ℝ → Set ℝ}
 
 private theorem sun_pair_properties
     (hQ : ∀ t ∈ Icc 0 (μ.real univ), SunLowerCut μ f t (Q t))
-    (hm : 0 < m) (hT : m < μ.real univ) {t : ℝ} (ht : t ∈ Icc 0 m) :
+    (_hm : 0 < m) (hT : m < μ.real univ) {t : ℝ} (ht : t ∈ Icc 0 m) :
     MeasurableSet (sunTailPair μ m Q t) ∧ μ.real (sunTailPair μ m Q t) = m ∧
     ∀ g : ℝ → ℝ, Integrable g μ →
     (∫ x in sunTailPair μ m Q t, g x ∂μ) =
@@ -233,25 +233,29 @@ theorem sun_trace_select {α : ℝ} (ha : α ∈ Ioo (0:ℝ) 1) (hf : Measurable
       sunTraceVariance (2*Real.pi*α) Γ f ≤ sunTraceVariance (2*Real.pi*α) E f := by
   let S := Ico (0:ℝ) (2*Real.pi)
   let ν := (volume : Measure ℝ).restrict S
-  letI : IsFiniteMeasure ν :=
-    ⟨by simp [ν, S, Real.volume_Ico]⟩
+  have hvol : ν univ = ENNReal.ofReal (2*Real.pi) := by
+    simp only [ν, S, Measure.restrict_apply MeasurableSet.univ, univ_inter,
+      Real.volume_Ico, sub_zero]
+  letI : IsFiniteMeasure ν := ⟨by rw [hvol]; exact ENNReal.ofReal_lt_top⟩
   have hm := mul_pos Real.two_pi_pos ha.1
   have hT : 2*Real.pi*α < ν.real univ := by
     have hh := mul_lt_mul_of_pos_left ha.2 Real.two_pi_pos
-    simpa [ν, S, measureReal_def, Real.volume_Ico, ENNReal.toReal_ofReal Real.two_pi_pos.le] using hh
+    rw [measureReal_def, hvol, ENNReal.toReal_ofReal Real.two_pi_pos.le]
+    simpa only [mul_one] using hh
   obtain ⟨E, he, he', hmax⟩ := sun_trace_select_measure (μ := ν) hm hT hf hi hj
   have hmass : volume (E ∩ S) = ENNReal.ofReal (2*Real.pi*α) := by
     rw [← he', ofReal_measureReal]
     exact (Measure.restrict_apply he).symm
   refine ⟨E ∩ S, ⟨inter_subset_right, he.inter measurableSet_Ico, hmass⟩, ?_⟩
   rintro Γ ⟨hΓ, hme, hv⟩
+  have hint : Γ ∩ S = Γ := inter_eq_left.mpr hΓ
   have hΓm : ν.real Γ = 2*Real.pi*α := by
     rw [measureReal_def, show ν Γ = volume Γ from by
-      simp only [ν, Measure.restrict_apply hme, inter_eq_left.mpr hΓ],
+      simp only [ν, Measure.restrict_apply hme, hint],
       hv, ENNReal.toReal_ofReal hm.le]
   have h := hmax Γ hme hΓm
   simp only [ν, Measure.restrict_restrict hme, Measure.restrict_restrict he,
-    inter_eq_left.mpr hΓ] at h
+    hint] at h
   exact h
 
 #print axioms sun_trace_select_measure

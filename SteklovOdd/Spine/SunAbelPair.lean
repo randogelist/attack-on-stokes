@@ -89,7 +89,7 @@ theorem sunAbel_pair_bound {d a r B : ℝ} {w : ℝ → ℝ}
     2 * (∫ p : ℝ × ℝ, w p.1 * (sunAbelD r p.1 p.2 * w p.2)
       ∂(sunGapMeasure d a).prod (sunGapMeasure d a)) ≤ B := by
   let μ := sunGapMeasure d a
-  haveI : SFinite μ := by unfold μ sunGapMeasure; infer_instance
+  have : SFinite μ := by unfold μ sunGapMeasure; infer_instance
   have hw : Integrable w μ := by
     have hu : IntegrableOn (sunOddTest d a w) (Ioo d a) := hi.mono_set subset_union_left
     refine Integrable.congr hu ?_
