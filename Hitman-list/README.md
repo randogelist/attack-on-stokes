@@ -4,6 +4,8 @@
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
+**Latest re-audit (26 December, 06:09 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Hold #5 and #64 (reported external solutions); #26 has an active agent. The fresh PR-search audit of #51–100 was interrupted by GitHub rate limiting; do not treat historical screening as current clearance.
+
 ## Selection protocol
 
 1. Require the current Left To Solve difficulty to be strictly greater than 90 (91–100).
