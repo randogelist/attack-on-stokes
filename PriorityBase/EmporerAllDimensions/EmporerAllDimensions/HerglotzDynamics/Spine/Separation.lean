@@ -29,7 +29,7 @@ theorem timeOf_one : timeOf 1 = 0 := by
   exact Rat.cast_zero
 
 theorem timeOf_mul (g h : Clock) : timeOf (g * h) = timeOf g + timeOf h := by
-  simp only [timeOf, Multiplicative.toAdd_mul, NNRat.coe_add, Rat.cast_add]
+  simp only [timeOf, toAdd_mul, NNRat.coe_add, Rat.cast_add]
 
 /-- A single embedding of the signal space handles all rational times. -/
 theorem rational_slide :
@@ -37,8 +37,9 @@ theorem rational_slide :
       (∀ g, Continuous (S g)) ∧ (∀ F, S 1 F = F) ∧
       (∀ g h F, S (g*h) F = S g (S h F)) ∧ IsEmbedding e ∧
       ∀ g f, S g (e f) = e (slide (timeOf g) f) := by
-  letI : Countable Clock := Countable.of_injective
-    (fun g : Clock => (g.toAdd : ℚ)) (NNRat.coe_injective.comp Multiplicative.toAdd.injective)
+  have hinj : Function.Injective (fun g : Clock => (g.toAdd : ℚ)) :=
+    fun _ _ he => Multiplicative.toAdd.injective (NNRat.coe_injective he)
+  have : Countable Clock := hinj.countable
   obtain ⟨S, hc, h1, hm, hu⟩ := countable_actions Clock
   have ht (g : Clock) : Continuous (slide (timeOf g)) :=
     slide_continuous.comp (continuous_const.prodMk continuous_id)
@@ -81,7 +82,7 @@ theorem EMPORER_TIME_SEPARATION :
       (∀ g f, S g (e f) = e (slide (timeOf g) f)) ∧
       ¬ ∃ R : ℝ → Model → Model, Continuous (fun p : ℝ × Model => R p.1 p.2) ∧
         (∀ y, R 0 y = y) ∧ ∀ g f, R (timeOf g) (e f) = S g (e f) := by
-  letI : CompactSpace Model := isCompact_iff_compactSpace.mp model_compact
+  have : CompactSpace Model := isCompact_iff_compactSpace.mp model_compact
   obtain ⟨S, e, hc, h1, hm, he, heq⟩ := rational_slide
   refine ⟨model_compact, model_strict, S, e, hc, h1, hm, he, heq, ?_⟩
   rintro ⟨R, hR, h0, hr⟩
