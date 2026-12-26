@@ -15,7 +15,9 @@ import Spine.BandSplit
 import Spine.BandVariation
 import Spine.Concavity
 import Spine.ConeDefs
+import Spine.ConeEndpoint
 import Spine.ConeIteration
+import Spine.ConeMaximum
 import Spine.CoreGrid
 import Spine.CosineBound
 import Spine.CosineChord
@@ -38,6 +40,7 @@ import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FirstVector
 import Spine.FixedOffset
+import Spine.FoldOrder
 import Spine.FullCosine
 import Spine.GridSecants
 import Spine.GrowingEdge
@@ -48,6 +51,7 @@ import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.LastTriple
 import Spine.Lower
+import Spine.LowerTangents
 import Spine.MatrixCurvature
 import Spine.MatrixWitness
 import Spine.MeshConcavity
@@ -69,6 +73,8 @@ import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
+import Spine.ScaleKernel
+import Spine.ScaleSlope
 import Spine.SecantSupport
 import Spine.Sector
 import Spine.SeventhGrid

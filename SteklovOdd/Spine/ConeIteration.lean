@@ -33,7 +33,7 @@ theorem cone_iteration_le_one {E : Type*} [AddCommGroup E] [Module ℝ E]
   have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one hr₀ hr₁).const_mul c
   rw [mul_zero] at ht
   have h : c - J v ≤ 0 := by
-    refine le_of_tendsto ht (Filter.Eventually.of_forall fun n => ?_)
+    refine ge_of_tendsto ht (Filter.Eventually.of_forall fun n => ?_)
     simpa only [hJu, mul_one] using iterate n u v hu hv hd
   exact (sub_nonpos.mp h).trans hJv
 
