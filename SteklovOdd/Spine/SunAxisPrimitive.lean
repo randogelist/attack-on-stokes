@@ -18,6 +18,9 @@ private theorem sun_axis_triangle {f : ℝ → ℝ} {μ : Measure ℝ} [IsLocall
     (∫ x in s..t, f x * μ.real (Ioc x t)) = ∫ y in Ioc s t, (∫ x in s..y, f x) ∂μ := by
   let ν := (volume : Measure ℝ).restrict (Ioc s t)
   let ρ := μ.restrict (Ioc s t)
+  haveI : IsFiniteMeasure ρ := by
+    unfold ρ
+    exact isFiniteMeasure_restrict.mpr measure_Ioc_lt_top.ne
   let D := {p : ℝ × ℝ | p.1 < p.2}
   let F := D.indicator (fun p : ℝ × ℝ => f p.1 * (1:ℝ))
   have hm : MeasurableSet D := measurableSet_lt measurable_fst measurable_snd
@@ -54,11 +57,14 @@ theorem sun_axis_parts {J f u : ℝ → ℝ} {μ : Measure ℝ} [IsLocallyFinite
     (hp : ∀ x ∈ Icc s t, μ.real (Ioc x t) = u x - u t) :
     (∫ y in s..t, f y * u y) = J t * u t - J s * u s + ∫ y in Ioc s t, J y ∂μ := by
   obtain ⟨hi, he⟩ := sun_axis_triangle (μ := μ) hst hf
+  haveI : IsFiniteMeasure (μ.restrict (Ioc s t)) :=
+    isFiniteMeasure_restrict.mpr measure_Ioc_lt_top.ne
   have hl : (∫ x in s..t, f x * μ.real (Ioc x t)) =
       ∫ x in s..t, f x * u x - f x * u t := by
     apply intervalIntegral.integral_congr
     rw [uIcc_of_le hst]
     intro x hx
+    change f x * μ.real (Ioc x t) = f x * u x - f x * u t
     rw [hp x hx, mul_sub]
   rw [hl, intervalIntegral.integral_sub (hf.mul_continuousOn hu.continuousOn) (hf.mul_const _),
     intervalIntegral.integral_mul_const, hJ t] at he
@@ -67,6 +73,7 @@ theorem sun_axis_parts {J f u : ℝ → ℝ} {μ : Measure ℝ} [IsLocallyFinite
     apply integral_congr_ae
     apply Eventually.of_forall
     intro y
+    change J y = (∫ x in s..y, f x) + J s
     rw [hJ y, sub_add_cancel]
   rw [hr, integral_add hi (integrable_const (J s)), setIntegral_const, smul_eq_mul,
     hp s ⟨le_rfl, hst⟩]

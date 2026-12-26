@@ -69,7 +69,8 @@ private theorem sun_polar_occupied {α : ℝ} {E : Set ℝ} {g : ℝ → ℝ}
   rw [setIntegral_congr_fun measurableSet_Ico hd', setIntegral_indicator hD,
     inter_eq_self_of_subset_right hsub, setIntegral_const, smul_eq_mul, mul_one] at he
   refine ⟨D, hsub, hD, ?_, ?_⟩
-  · have hfin : volume D ≠ ⊤ := (measure_mono hsub |>.trans_lt (by finiteness)).ne
+  · have hb : volume (C₀) < ⊤ := by rw [Real.volume_Ico]; exact ENNReal.ofReal_lt_top
+    have hfin : volume D ≠ ⊤ := ((measure_mono hsub).trans_lt hb).ne
     rw [← he, ofReal_measureReal hfin]
   · intro x hx hn
     obtain ⟨t,ht⟩ := sunSwap_point θ p x

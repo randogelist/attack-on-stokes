@@ -1060,4 +1060,84 @@ theorem target_of_sun_axis (h : SunFirstAxisLaw) :
 #print axioms sun_half_le_first
 #print axioms sun_full_of_first_profiles
 
+
+/-! ## The axis and two active windows of a minimizing first trace -/
+
+theorem sun_first_dual {α : ℝ} (ha : α ∈ Set.Ioo (0:ℝ) 1) {E : Set ℝ}
+    (hE : Admissible α E)
+    (hmin : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    SunDualBound α (Real.pi / steklovEig 1 E) := by
+  have hm := mul_pos Real.two_pi_pos ha.1
+  have hl : 0 < steklovEig 1 E :=
+    (show (0:ℝ) < 1/2 by norm_num).trans_le (sun_half_le_first hE.1 hE.2.1 hm hE.2.2)
+  intro Γ hs he hv g hg hmean hu
+  have hv' : 0 < volume Γ := by rw [hv]; exact ENNReal.ofReal_pos.mpr hm
+  exact sun_dual_abel hs hg (div_pos Real.pi_pos hl)
+    (sun_dual_trial hs he hv' hl (hmin Γ ⟨hs, he, hv⟩) hg hmean hu)
+
+theorem SunOptimalTrace.windows {α : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {q : ℝ}
+    (hf : SunOptimalTrace α E f q) (ha : α ∈ Set.Ioo (0:ℝ) 1) (hE : Admissible α E)
+    (hmin : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    ∃ a b β τ s c : ℝ, ∃ g : ℝ → ℝ, q = τ^2 ∧ s^2 = 1 ∧
+      (∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+        g x = s * (f x - (∫ y in E, f y)/(2*Real.pi*α))) ∧
+      SunAxisArcs E a b β τ g ∧
+      SunAxisProfile a b τ (Real.pi / steklovEig 1 E) c (fun x => g (x+β)) := by
+  obtain ⟨c, g, hg, hfg⟩ :=
+    hf.limit.centered (mul_pos Real.two_pi_pos ha.1) hE.1 hE.2.1 hE.2.2 hf.unit
+  obtain ⟨β, heven, hanti⟩ :=
+    hg.axis_of_dual (sun_first_dual ha hE hmin) ha.1 hE.1 hE.2.1 hE.2.2
+  have hc : ∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+      (q < g x ^ 2 → x ∈ E) ∧ (g x ^ 2 < q → x ∉ E) := by
+    filter_upwards [hfg, hf.threshold] with x hx hx'
+    rw [hx]
+    exact hx'
+  obtain ⟨hq, a, b, γ, s, hs, hw⟩ := sun_axis_ordered hE.1 hE.2.1 hE.2.2 ha
+    hg.continuous hg.periodic heven hanti hg.mean hg.unit hc
+  refine ⟨a, b, γ, Real.sqrt q, s, s*c, fun x => s*g x, (Real.sq_sqrt hq.le).symm,
+    hs, ?_, hw, hg.axis_profile hE.1 hw⟩
+  exact hfg.mono fun x hx => congrArg (s * ·) hx
+
+#print axioms sun_first_dual
+#print axioms SunOptimalTrace.windows
+
+theorem sun_first_axis_law : SunFirstAxisLaw := by
+  intro α ha E hE hmin f q hf
+  obtain ⟨a,b,β,τ,s,c,g,hq,hs,hfg,hw,hp⟩ := hf.windows ha hE hmin
+  obtain ⟨z, he⟩ := hp.toArcEquations
+  refine ⟨a,b,β,τ,s,g,fun x => g (x+β),z,hq,hs,hw.periodic,hfg,?_,hw.monotone,he⟩
+  intro x _
+  rcases le_total 0 x with hx | hx
+  · rw [abs_of_nonneg hx]
+  · rw [abs_of_nonpos hx, hw.axis]
+
+theorem sun_first_arc_data : SunFirstArcData :=
+  sun_arc_data_of_axis sun_first_axis_law
+
+theorem sun_first_profiles : SunFirstProfiles :=
+  sun_profiles_of_arc_data sun_first_arc_data
+
+theorem sun_first_full : CX_SUN_1_FULL :=
+  sun_full_of_first_profiles sun_first_profiles
+
+theorem disk_minimization_odd :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_full sun_first_full
+
+#check sun_first_axis_law
+#check sun_first_arc_data
+#check sun_first_profiles
+#check sun_first_full
+#check disk_minimization_odd
+#print axioms SunTraceLimit.potential
+#print axioms SunTraceLimit.centered
+#print axioms SunCentered.axis_of_dual
+#print axioms SunAxisArcs.kernel
+#print axioms SunAxisProfile.toArcEquations
+#print axioms sun_first_axis_law
+#print axioms sun_first_arc_data
+#print axioms sun_first_profiles
+#print axioms sun_first_full
+#print axioms disk_minimization_odd
+
 end SteklovOdd

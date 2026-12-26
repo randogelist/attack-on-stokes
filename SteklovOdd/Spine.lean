@@ -264,3 +264,7 @@ import Spine.SunAxisMeasure
 import Spine.SunAxisPrimitive
 import Spine.SunAxisFubini
 import Spine.SunPolarSort
+import Spine.SunAxisSlope
+import Spine.SunAxisDrop
+import Spine.SunAxisRow
+import Spine.SunAxisClose

@@ -15,7 +15,7 @@ def SunDrop (u : ℝ → ℝ) (μ : Measure ℝ) : Prop :=
 
 theorem sun_drop_exists {u : ℝ → ℝ} (hc : Continuous u)
     (hu : AntitoneOn u (Icc 0 Real.pi)) :
-    ∃ μ : Measure ℝ, IsLocallyFiniteMeasure μ ∧ NoAtoms μ ∧ SunDrop u μ := by
+    ∃ μ : Measure ℝ, IsLocallyFiniteMeasure μ ∧ NullSingletonClass μ ∧ SunDrop u μ := by
   let v (x : ℝ) := max 0 (min x Real.pi)
   have hv (x : ℝ) : v x ∈ Icc 0 Real.pi :=
     ⟨le_max_left _ _, max_le Real.pi_pos.le (min_le_right _ _)⟩
@@ -27,7 +27,7 @@ theorem sun_drop_exists {u : ℝ → ℝ} (hc : Continuous u)
       fun x => ht.continuousWithinAt⟩
   have hF : Continuous F := ht
   refine ⟨F.measure, inferInstance, ⟨fun x => ?_⟩, ?_⟩
-  · rw [F.measure_singleton, hF.continuousAt.leftLim_eq, sub_self, ENNReal.ofReal_zero]
+  · rw [F.measure_singleton, (hF.continuousWithinAt (x := x) (s := Iio x)).leftLim_eq, sub_self, ENNReal.ofReal_zero]
   · intro l r hl hlr hr
     rw [measureReal_def, F.measure_Ioc]
     change (ENNReal.ofReal (-u (v r) - -u (v l))).toReal = _
