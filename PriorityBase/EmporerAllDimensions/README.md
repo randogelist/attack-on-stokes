@@ -6,19 +6,20 @@ The [B-Tier derivation](ANALYTICAL_EMPORER_ALL_DIMENSIONS_B-TIER.txt) extends
 case uses d+b primes to index each frequency cell and its internal Fourier
 series. On ℝᵈ the central cell carries genuine low-frequency data.
 
-**PreLean r2.** The seven modules below are source drafts. No Lean compilation
-or verification result accompanies this revision. The paper has no open WX
-endpoints. Every BX still requires native checking and the mathematical
-pieces in the last column still require implementation.
+**Native checks.** At [revision c6f7d34](https://github.com/randogelist/attack-on-stokes/commit/c6f7d3402bffc0ab9ffbd15022a6a1a0d497463f),
+Leaner 03 completed the BX01–BX07 prefix and the downstream root in separate
+builds with exit code 0. The root defines the all-dimensional statement as a
+proposition. The seven source modules cover parts of the paper. The mixed
+proofs below are a separate **uncompiled** draft.
 
-[Prefix](EmporerAllDimensions/Spine/Prefix.lean) · [Source order](ANALYTICAL_EMPORER_ALL_DIMENSIONS_PRELEAN_PREFIX.txt)
+[Mixed draft](EmporerAllDimensions/Spine/MixedPrefix.lean) · [Periodic prefix](EmporerAllDimensions/Spine/Prefix.lean) · [Original source order](ANALYTICAL_EMPORER_ALL_DIMENSIONS_PRELEAN_PREFIX.txt)
 · [Root](EmporerAllDimensions/main.lean) · [Shared definitions](EmporerAllDimensions/Spine/Core.lean)
 · [Periodic source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_TORUS.lean)
 · [Euclidean source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EuclideanSobolev.lean)
 
 ## Source map
 
-| Paper | Proof drafts in this revision | Remaining Lean work |
+| Paper | Scope of the r7 sources | Work beyond r7 |
 |---|---|---|
 | [BX01](EmporerAllDimensions/Spine/BX01.lean) | Invertible prime address, half-open cell equivalence, integer sinc sampling, periodic wave | Measure transport, the cell basis, mixed Plancherel, identification of the coordinate matrices and the weighted inverse |
 | [BX02](EmporerAllDimensions/Spine/BX02.lean) | Finite and infinite weighted bounds, exact scalar extremizers, discrete optimal constant criterion, sufficient lattice and Euclidean losses | Solenoidal sharpness at and below the threshold, mixed absolute derivative tails, completeness and topology |
@@ -39,7 +40,33 @@ conditions to BX03 and reindexes synthesis by the original pair of lattices.
 `Prefix.periodic_range` expresses both analysis and reconstruction for a
 unique field on the torus. The root imports the prefix and applies uniqueness
 of unordered sums in `periodic_representative`. Neither entry point proves the
-mixed-domain theorem. Both are uncompiled.
+mixed-domain theorem.
+
+## Mixed-domain draft
+
+The entry point is [MixedPrefix.lean](EmporerAllDimensions/Spine/MixedPrefix.lean).
+It imports the compiled root through MixedSynthesis. The root and the r7
+prefix have no dependency on this draft. The separate Lake target is
+`+EmporerAllDimensions.Spine.MixedPrefix:leanArts`.
+
+| Source | Statement drafted |
+|---|---|
+| [MixedMeasure](EmporerAllDimensions/Spine/MixedMeasure.lean) | The half-open translates partition the Euclidean factor. The mixed index equivalence preserves counting × Lebesgue measure in both directions. |
+| [MixedParseval](EmporerAllDimensions/Spine/MixedParseval.lean) | For (2), a cell coefficient at n equals a torus Fourier coefficient at −n. The L² expansion gives Parseval, uniqueness up to null sets and surjectivity onto square-summable sequences. |
+| [MixedCells](EmporerAllDimensions/Spine/MixedCells.lean) | Both bounds in (4), with constant 1 + π√b and the corresponding powers at each level. |
+| [MixedEnergy](EmporerAllDimensions/Spine/MixedEnergy.lean) | Equivalent spectral and array energies at each order, a scalar filter comparison, and the weighted cell range for (R1). |
+| [MixedPackets](EmporerAllDimensions/Spine/MixedPackets.lean) | The negative plane wave has the stated sinc coefficients. Parseval gives the exact residual sum of squared wave amplitudes, the order-zero case of (6). |
+| [MixedReality](EmporerAllDimensions/Spine/MixedReality.lean) | Reflection negates the cell index while retaining the inner index. The analysis is Hermitian and the sum of a convergent Hermitian expansion is real and periodic. |
+| [MixedSynthesis](EmporerAllDimensions/Spine/MixedSynthesis.lean) | The order-zero estimate in (7) for 2q > a+b, uniform absolute tails, and a unique pointwise real periodic lift from (R1) and (R2). |
+| [MixedPrefix](EmporerAllDimensions/Spine/MixedPrefix.lean) | `realizations` combines the two inverses. `range_of_physical_comparison` lists the remaining forward and inverse hypotheses for `MixedRange`. |
+
+The spectral inverse supplies cell functions. The pointwise inverse supplies
+a real lift. Identifying them through the physical Fourier transform still
+requires mixed Plancherel, integrability of the strip coefficients and the
+inverse formula. The derivative estimates, identification of X with the
+frequency multiplier in (3), divergence, smoothness and comparison with
+physical jets in `MixedTopology` remain open. The product, evolution,
+dimension and density work in BX04–BX07 is tracked above.
 
 ## Assembly
 
