@@ -1,5 +1,5 @@
 import Mathlib.Analysis.Convex.Slope
-import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-! A supporting line from secants alone, without differentiability. -/

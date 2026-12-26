@@ -7,6 +7,7 @@ import Spine.Lower
 import Spine.MinMax
 import Spine.ModeTrial
 import Spine.Modulation
+import Spine.ProfileBounds
 import Spine.Moments
 import Spine.ReflectedTrials
 import Spine.Resolvent
