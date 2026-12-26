@@ -1,0 +1,10 @@
+HITMAN B-TIER | ROUND 3 | #57 supplement
+26 December 2026, 10:07 CET. Exact unbounded sparse binary families, as further paper-level consequences of R3. Not full Erdős 1142, no Lean certification.
+
+A candidate n>2 has n−2^j prime for every j≥1 with 2^j<n. For odd n in (2^K,2^(K+1)) R2 proves ord_(P_j)(2)≥max(j,K−j+1) for P_j=n−2^j, 1≤j≤K.
+
+B57.5. No n=2^K+2^r−1 with 1≤r<K is a candidate. If r=1 then P_K=1. For r≥2, shifts at K,r equal Mersenne primes 2^r−1 and 2^K−1, forcing r,K prime. If r=2, K odd≥3 gives n≡−1 mod3 and n−2 divisible by 3 and >3. Otherwise both r,K odd. Induct t≥1 with 2^t+1<K: assume K,r≡−1 mod2^t (true at t=1). Choose ANY prime divisor q of Fermat number F_t=2^(2^t)+1. No primality of F_t is assumed. Then 2^(2^t)≡−1 and ord_q(2)=2^{t+1}. Exponents in the low/high residue 2^t−1 or 2^{t+1}−1 give powers −1/2 or +1/2 modulo q, respectively. Unless both high, n≡−2 or −1 mod q (both low or one low), so q divides P_j for j=2^t+1 or 2^t respectively. These j<K, hence P_j≥2^(K−1)+2^r−1>F_t≥q since 2^t≤K−2. Contradiction to prime P_j. Therefore K,r≡−1 mod2^{t+1}. Iterate through t*=floor(log_2(K−2)), valid since K≥5. With M=2^{t*+1}, M>K−2, hence K≤M+1. K≡−1 mod M implies K=M−1 (K>r and M≥4), but smaller positive r≡−1 mod M impossible.
+
+B57.6. For n=2^K+2^r+1 with 1≤r<K, the only candidates are 7 and 21. Shifts at K,r are primes 2^r+1 and 2^K+1, so r,K powers of two (otherwise factor 2^a+1 for an odd factor in exponent). For r=1, P_K=3 has order2, R2 gives K≤2; K=2 yields n=7, primes 5,3. For r=2, P_K=5 has order4, K≤4; K=4 gives n=21, shifts 19,17,13,5. If r≥4, both r,K multiples of4 and K≥8, so n≡3 mod5 while ord_5(2)=4≤K and all P_j≥2^r+1>5 force n avoid the subgroup modulo5, i.e. 5|n. Contradiction. Thus both unbounded sparse binary families classified exactly. General n with larger support still open.
+
+Exact public root https://lefttosolve.com/p/Erdos1142.erdos_1142 and R3 main batch R03-50-61.txt. These deductions use elementary modular orders and integer factorization without assuming additional conjectures.
