@@ -1,0 +1,545 @@
+HITMAN B-TIER — ROUND 3 TARGETS 08–18 (skip #13 hold) — 26 Dec 2026, 09:00 CET cycle
+Rechecked all ten public roots: no verified solution shown, exact title PR
+search empty, exact proof/disproof files not found in upstream main.
+Statement-only history not counted as solution. Paper derivations,
+primary literature scoped as CX candidates, and exact finite integer
+computations (not Lean). No native compilation, new axioms, CI, external
+submission, project goal change or A-Tierability signal. Earlier files
+preserved, open hypotheses explicit.
+
+# 08 Erdos1184.erdos_1184
+Page: https://lefttosolve.com/p/Erdos1184.erdos_1184
+R3-A03 — sharpen R2 pointwise subrange by uniform almost-all theorem
+on an entire polynomial-scale range. Primary Matomäki–Radziwiłł
+Annals 2016, Thm1 and Cor.6:
+ https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p06-p.pdf .
+Fix 0<a<b<1. Simultaneously ALL integer k∈[X^a,X^b] satisfy
+ f(n,k)/k=1−ρ(log n/log k)+o(1)
+outside ONE o(X)-sized exceptional subset n∈[X,2X].
+Proof: finite exponent mesh a=a0<...<aJ=b whose ρ(1/t)
+variation <ε. H=floor X^(a/2), F_j(m)=1_{P^+(m)≤X^{a_j}},
+μ_j=ρ(1/a_j). MR Thm1 uniform for varying bounded multiplicative
+f and h, and classical global Dickman give
+ g_j(n)=|H^−1 Σ_{i=1}^H F_j(n+i)−μ_j|,
+ Σ_{n=X}^{3X}g_j(n)=o(X)
+by finite dyadic interval applications (endpoint shifts O(1/H)).
+For any k≥X^a, double averaging over H then k yields
+ |k^−1 Σ_{i≤k}F_j(n+i)−μ_j|
+ ≤ k^−1 Σ_{i≤k} g_j(n+i)+2H/k.
+Discrete one-sided HL maximal weak-(1,1) (greedy disjoint interval
+lemma) bounds n∈[X,2X] with some k≤X^b average g_j>ε by
+ O(ε^−1 Σ_{[X,3X]}g_j)=o(X). Finite union over j, monotone
+F_j≤1_{P^+≤k}≤F_{j+1}, continuity and log n/log k
+=log X/log k+O(1/log X) give all-length assertion. For each fixed
+ε exceptional density→0; choose slowly shrinking ε diagonally.
+This is literature-derived uniform almost-all receiver, no
+claim of novel MR theorem. Does not solve EVERY start.
+
+R3-A04 — exact pointwise scale obstruction. Let D_k(n) be smooth
+fraction minus ρ(log X/log k). Sliding window difference obeys
+ |D_k(n+r)−D_k(n)|≤|r|/k (indicator difference ≤r, not 2r).
+A single |D|≥ε forces at least floor(εk/2) nearby starts
+in same [X,2X] with |D|≥ε/2; choose direction with space
+since k=o(X). Consequently uniform pointwise convergence on
+compact polynomial range equivalent to, for every ε>0,
+ #ε-bad starts=o(k) uniformly in that range.
+(Suffices at half-threshold; pointwise gives zero eventually.
+For original sequence quantifier equivalence on compact range
+use convergent subsequence of log n/log k.) Mean-square
+Σ_{n∈[X,2X]}|D_k(n)|²=o(k) sufficient by this cluster lower bound.
+MR yields o(X), not o(k); gap is factor X/k. Exact R2 signed
+divisor discrepancy unchanged, now localized to clusters.
+No full root proposal found; native Dickman/prime reciprocal
+and moment candidates only.
+REMAINING OBLIGATION: Reduce exceptional starts from o(X) to o(k) uniformly in compact polynomial ranges (all-window asymptotic).
+NEXT MOVE: Target mean square o(k) or local cluster exclusion; no density-to-pointwise inference.
+
+==========================================================================
+
+# 09 Erdos686.erdos_686
+Page: https://lefttosolve.com/p/Erdos686.erdos_686
+R3-A03 — fixed EVEN length k=2r, square N=s²,s≥2. Let
+ X=2m+k+1, Y=2n+k+1, F(z)=∏_{i=1}^k(z+2i−k−1).
+Equality F(X)=s²F(Y), X>Y≥k+1 (and parity/spacing constraints).
+Let A∈Q[z] be polynomial part at infinity of sqrt F(z),
+monic degree r, obtained uniquely by cancelling top r+1
+coefficients of F−A². B=F−A² nonzero (F simple roots),
+deg B=b≤r−1; l=r−b≥1.
+ R(z)=sqrt F(z)−A(z)=B(z)/(sqrt F(z)+A(z))~c z^−l,
+nonzero c rational from leading coefficient. Choose effective
+rational T,C>0 by polynomial coefficient bounds so z≥T:
+(3/4)|c|z^−l≤|R(z)|≤(5/4)|c|z^−l≤C z^−l.
+D clears denominators of A. If Y≥T and Y^l>DC(s+1), then
+ |A(X)−sA(Y)|≤C(s+1)Y^−l<1/D.
+Since A(X)−sA(Y)∈D^−1 Z it is zero, forcing R(X)=sR(Y).
+But |R(X)/R(Y)|≤(5/3)(Y/X)^l<2≤s, contradiction.
+Thus Y≤max(T,(DC(s+1))^(1/l)), and
+ X≤s^(2/k)(Y+k−1)+k−1 from extreme factor comparison.
+For k=4 l=2, k=6 l=1. Effective finite fixed-even-k search,
+not uniform k decision. (Actual m≥n+k checked in final tests.)
+
+R3-A04 — k=3 and s=t³, R=t². Set x=m+2,y=n+2,
+x³−x=R³(y³−y). x<Ry by strict monotonic cubic and value at Ry.
+At x=Ry−1 difference from R³(y³−y) equals Ry(R²+2−3Ry).
+Must be ≥0 ⇒ y≤(R²+2)/(3R), giving finite cubic-root slice.
+Odd k and general square roots still open.
+
+R3-A05 — literature finite-box replay, not Lean. Yi Yu
+https://aixiv.online/abs/2612.02121 author preprint abstract claims
+k=6, ω(s)=1 ⇒ s≤99,n≤1900,m≤10500;
+k=8, ω(s)≤2 ⇒ s≤4095,n≤388,m≤3111.
+AI-reviewed preprint, full PDF bounds not independently verified
+in this run; authors state finite searches not run.
+Executed exact BigInt enumeration: map P_k(m)=∏_{i=1}^k(m+i)
+for m up to stated bound (strict monotone). For each n in
+0..nmax, each eligible root s≥2 check map(s²P_k(n)) exists
+with m≥n+k. k6: 35 roots, 66,535 checks, 0 hits; k8:
+2423 roots, 942,547 checks, 0 hits. Conditional on faithful
+external bounds these fixed-length exclusions follow; actual
+finite boxes empty unconditionally. Related https://aixiv.online/abs/2612.00821
+reports even-k prime-power divisor bounds; no novelty claim for
+polynomial-part method. R2 k=2 Pell classification and accepted
+nonsquare receiver unchanged. No general solution found;
+native polynomial and integer arithmetic donors candidate.
+REMAINING OBLIGATION: Cover arbitrary square N by some k≥3 or produce square N excluded for all lengths.
+NEXT MOVE: Use polynomial-part residual discreteness and verified finite bounding; no uniform k bound.
+
+==========================================================================
+
+# 10 three-equal-sums-of-cubes
+Page: https://lefttosolve.com/p/three-equal-sums-of-cubes
+R3-A03 — refine R2 notation x=t−1, u=b−a>v=c−b, d=u−v,
+A=3x²+3x+1, B=3x²−3x+1. R2 proved A,B coprime odd
+with every prime factor 1 mod3, hence u,v≡1 mod6 and d≥6.
+Exclude v=1: B=3b²+3b+1 ⇒ x=b+1. Then u≡1 mod6,u>1
+so u≥7,b≥8; but A=3b²+9b+7<7b²≤u(3b²−3bu+u²)
+as b>u. Contradiction. Thus v≥7 and u≥13. A,B both
+composite (gap factor >1 and residual quadratic >1).
+B≤7vb², x²≤B hence x≤sqrt(7v)b. From u b²≤A=B+6x
+≤7vb²+6sqrt(7v)b and b>v≥sqrt(7v), get u≤7v+6≤8v.
+R2 Δ=6x formula gives b≤max(2(u²+v²)/d,4sqrt(7v)/d)
+≤130v²/d. Hence d x≤130sqrt7 v^(5/2). Further u<4v: if u≥4v, Δ(b)/b is
+increasing on b≥u since derivative ≥2u−3v+v³/u²>0. Hence
+ Δ(b)/b≥Δ(u)/u=u²−3uv−3v²−v³/u≥(3/64)u²≥3v²/4.
+But Δ/b=6x/b≤6sqrt(7v), forcing v^(3/2)≤8sqrt7, so v=7.
+u≡1 mod6 and u≥4v force u≥31; the increasing expression
+u²−21u−147−343/u≥151.9>42, contradiction. Thus u<4v,
+and previous b bound sharpens to b≤34v²/d, then
+ d x≤34sqrt7 v^(5/2),
+ v≥[d(t−1)/(34sqrt7)]^(2/5).
+Also u³≤A and v³≤B, so gaps confined to explicit t^(2/5)
+to t^(2/3) divisor window (d retained). This is uniform small-gap
+exclusion, not contradiction for all t.
+
+R3-A04 — exact generalized Pell pair:
+ (2x−1)^2−v(2b+v)^2=(v³−1)/3,
+ (2x+1)^2−u(2b−u)^2=(u³−1)/3.
+If v=s²≥7, first factors as D E=(v³−1)/3, with
+ D=(2x−1)−s(2b+v)>0, E=(2x−1)+s(2b+v)>0.
+D,E even (v odd,s odd). Hence finite divisor parametrization
+ x=(D+E+2)/4, b=(E−D−2sv)/(4s);
+check integer/positive and second equation exactly.
+General nonsquare u,v remain Pell loci, not solved.
+
+R3-A05 — exact gap-pair two-root receiver. Δ(b)=3db²−3b(u²+v²)+u³−v³.
+R2 eliminate x requiring Δ=6x and B=v(3b²+3bv+v²).
+Equivalent positive branch
+ G(b)=Δ(b)−3−sqrt(36v(b+v/2)^2+3v³−3)=0.
+On b>u>v, sqrt second derivative≤1/(2sqrt v), while Δ''=6d,
+so G strictly convex (at most two roots). G'<0 for
+b≤(u²+v²)/(2d), G'>0 for b>(u²+v²)/(2d)+sqrt v/d.
+Thus exact root isolation by convexity and integer square comparisons
+rather than scanning b, with residue Δ≡0 mod6, etc.
+Mod9 common C=t³+a³: consecutive base cubes 0,+1,−1 in
+some order, intersection of possible sums forces C≡0 mod9.
+Divisible-by-3 base and partner imply 27|C. Unit pairs give via LTE
+v3(base+partner)=v3(C)−1≥2.
+Primary Applegate–Pratt https://arxiv.org/abs/2609.20505v1 §5
+conjecture5.2, signed solution (6,−3,4,5) not positive witness,
+reports no positive t<10^4 counterexample. No full root.
+R3-A06 — exact computational screening independently executed in
+BigInt (not Lean): every eligible 7≤v≤10000, v<u≤8v,
+u≡v≡1 mod6, gcd(u,v)=1, all prime factors 1 mod6.
+984 admissible v, 2,884,048 pairs, 52,452,711 exact sign tests,
+ZERO integer G(b)=0. Reproducible algorithm: s=u²+v²,d=u−v,
+M=max(ceil(2s/d),ceil(4 ceil sqrt(7v)/d)),
+B0=floor(s/(2d)), B1=ceil((s+2 ceil sqrt(v))/(2d))+1.
+On [u+1,min(B0,M)], G decreases; on [max(u+1,B1),M],
+G increases; binary search exact zeros; scan remaining integer b
+strictly between B0,B1 within domain. sign G negative if Δ−3<0,
+else sign((Δ−3)^2−[36vb²+36v²b+12v³−3]). Every exact sign BigInt.
+This screened supersets of improved u<4v. Since B>7v³, B<3t²,
+and 3·1527525²≤7·10000³, excludes every positive solution
+with t≤1,527,525 (t≤2 elementary). Larger t open; no uniform
+bound from finite search. Concurrent project branch untouched.
+REMAINING OBLIGATION: Exclude unbounded coprime admissible gap pairs, or find genuine positive witness.
+NEXT MOVE: Use exact quartic root isolation and arithmetic gap window; analytic curvature alone insufficient.
+
+==========================================================================
+
+# 11 legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+Page: https://lefttosolve.com/p/legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+R3-A03 — amplify R2 2D moments to uniform-in-start estimates
+except sparse differences. Let T_H(a,b)=Σ_{x≤H}χ((x+a)(x+b)),
+p odd prime,H<p. Expand even moment exactly:
+ Σ_{a,b} T_H^{2r}
+ =Σ_{x_1,...,x_{2r}} (Σ_a χ(∏(x_i+a)))²
+ ≤(2r−1)!! p² H^r + (2r−1)² p H^(2r).
+Square tuples paired at most (2r−1)!! H^r, trivial bound p².
+For nonsquare product Weil character bound ≤(2r−1)sqrt p
+using distinct roots up to multiplicity; squared. For fixed r
+and large p this is valid; small p absorb into constants.
+Fix d=b−a. Sliding |T_H(a+1,a+d+1)−T_H(a,a+d)|≤2,
+as only boundary entries differ. If max_a|T|≥U≥8, at least
+floor(U/4)≥U/8 different a retain |T|≥U/2 (p>H≥U).
+Thus #bad gaps ≤8·2^(2r)[(2r−1)!!p²H^r+(2r−1)²pH^(2r)]
+/U^(2r+1). For U=H p^−η, fraction bad gaps ≤C_r
+p^((2r+1)η) [p/H^(r+1)+1/H].
+For any fixed 0<α<1/2, choose β=α/2, integer r with β(r+1)>1,
+0<η< min(β,β(r+1)−1)/(2r+1). Union bound over dyadic H≥p^β
+gives O(log p ·p^−δ) fraction bad gaps, δ=min(... )−(2r+1)η>0.
+Every H≥p^α decomposes into dyadic pieces, drop small pieces total
+<2p^β, shifts of remaining pieces controlled for all a on good d.
+Hence for ALL starts and ALL such H on good gaps,
+ |T_H|/H≤p^−η+2p^(β−α).
+This strictly strengthens almost-all pairs in R2; actual remaining
+gap is uniform elimination of sparse exceptional d, not merely
+almost-all starts or interval lengths. Literature Weil input
+classical, Bourgain–Konyagin–Shparlinski https://arxiv.org/abs/1308.4803v2
+§4 identifies same uniform distinct-shift sub-sqrt-p problem,
+GRH not immediately implying it. Cross-dock Fourier moments
+and shift-invariance candidates, no native certification.
+R3-A04 — exact incomplete Kloosterman receiver. For p odd,d=a−b≠0,
+y²=(x+a)(x+b) parametrized bijectively by z∈F_p^*:
+ x=(z+d²/z−2(a+b))/4, y=(z−d²/z)/4.
+Thus H+T_H counts z≠0 with x in interval I={1,..,H};
+Ĩ(k)=Σ_{x∈I}e_p(−kx). Fourier inversion gives
+ T_H=−H/p+p^−1 Σ_{k≠0}Ĩ(k)e_p(−k(a+b)/2) Kl_p(k/4,kd²/4),
+ Kl_p(A,B)=Σ_{z≠0}e_p(Az+B/z).
+Weil |Kl|≤2sqrt p yields O(sqrt p log p), not below sqrt p
+without cancellation across k for every d. Exact DFT receiver
+complementary to sparse-gap uniform estimate. No full root proposal found.
+REMAINING OBLIGATION: Eliminate sparse exceptional gaps, not just exceptional shifts; exact root demands EVERY nonzero gap.
+NEXT MOVE: Use weighted higher moments and sliding-start geometry; no GRH inference.
+
+==========================================================================
+
+# 12 Erdos1210.erdos_1210
+Page: https://lefttosolve.com/p/Erdos1210.erdos_1210
+R3-A03 — exact finite combinatorial receiver. B⊂[1,H] can be
+offsets of pairwise coprime positive n−b for some n>H
+(equivalently infinitely many n) iff for each prime p≤H−1
+there exists a residue r_p mod p containing ≤1 element of B.
+Necessity use r_p=n mod p. Sufficiency choose such r_p by CRT,
+add multiples of P_H=∏_{p≤H−1}p. A larger prime cannot
+divide two offsets' numbers since their nonzero difference≤H−1.
+More precisely let k_p(B)=#residues mod p containing ≥2 elements of B.
+The exact density of realizing n modulo P_H is
+ D(B)=∏_{p≤H−1}(1−k_p(B)/p)
+(count allowed residues independently via CRT; ignore n≤H asymptotically).
+This removes n from finite offset capacity:
+ F(H)=max_{B⊂[1,H], k_p(B)<p ∀p≤H−1} Σ_{b∈B}1/b.
+Exact lower F(H)≥1+Σ_{p≤H}1/p for B={1}∪{primes≤H},
+because residue0 contains at most one element for each p.
+R2 interval rough count A(h)≤2h/log h+integrable error is uniform
+in realizing n, hence F(H)≤2loglog H+O(1).
+Proving F(H)≤loglog H+O(1) sufficient for original root
+by H=n−1; converse NOT established, CRT realizing n may have
+size exponential in H so root bound at n may be much weaker.
+Explicit density formula and weighted finite capacity useful independent
+of a particular prime orbit. No uniform coefficient1 from this.
+
+R3-A04 — localize remaining offset scale. R2 interval count and partial
+summation give for every fixed 0<δ<1, contribution h≥n^δ
+≤2log(1/δ)+O(1), so root equivalent to bounding only h≤n^δ
+by loglog n+O_δ(1). In particular composite selected a at offsets
+≥sqrt n contribute o(1): assign distinct least prime p≤sqrt n,
+each weight≤1/sqrt n, total≤π(sqrt n)/sqrt n=O(1/log n).
+Upstream R3.H1 already isolates sqrt n short rough range; this
+is consistent, not a novelty claim. Primary Eric Li
+https://arxiv.org/abs/2606.17955v2 proves average/normal order
+e^(-γ)loglog n with exceptional O_η(N logloglog N/loglog N);
+does not imply uniform upper with coefficient1.
+R2 exact gcd/Möbius Gram and new CRT table can be native indexed
+only after explicit worker; no full root proposal.
+REMAINING OBLIGATION: Uniform bounded additive surplus over prime harmonic, not average/normal order.
+NEXT MOVE: Optimize finite residue occupancy capacity and near-window sieve beyond coefficient 2.
+
+==========================================================================
+
+# 14 furedi-ruszinko-near-linear-six-point-avoidance
+Page: https://lefttosolve.com/p/furedi-ruszinko-near-linear-six-point-avoidance
+R3-A03 — two-way digit capacity, strengthening R2 one-way.
+Let r(N) usual A6-free max size, s(N) max simultaneous A6/AP3/A4-free
+(all nonconstant scalar hexagons). Generalized Behrend
+Füredi–Ruszinkó Lemma2.2 https://arxiv.org/pdf/1103.1691 pp11–12
+supplies 4-sum-free B⊂[N], |B|≥N exp(−C sqrt(log N)).
+4-sum-free means 4-term average with repeats all equal unless
+trivial; excludes AP3 and A4 by e.g.
+ 1*(c−2d)+3*(c+2d)=4*(c+d).
+For maximum A6-free A⊂[N], sum over integer translations
+t∈[−(N−1),N−1] of |A∩(B+t)| equals |A||B|.
+Some t gives simultaneous strong free subset size
+ ≥r(N)|B|/(2N−1)≥r(N)exp(−C sqrt(log N))/2.
+Thus s and r have identical limiting log exponents, if exists.
+
+R3-A04 — entropy-capacity equality and EXISTENCE of exponent.
+Let C*=sup over m≥1 and strong hexagon-free D⊂[0,m]
+ log|D|/log(6m+1).
+R2 no-carry theorem with base B=6m+1 gives |D|^d≤r(B^d)
+(translation +1 if needed). For all intermediate N take
+d=floor(log_B N); monotonicity ⇒ liminf log r(N)/log N≥C*.
+Conversely use strong alphabet from R3-A03 along a sequence
+achieving limsup of r; translate from [N] to [0,N−1], m=N−1.
+log|D|≥log r(N)−O(sqrt(log N)), denominator log(6N−5)=log N+O(1).
+Hence C*≥limsup. Therefore
+ lim_{N→∞} log r(N)/log N = C*,
+and exact root iff for every ε>0 exists finite strong alphabet D
+with log|D|/log(6m+1)>1−ε (strict threshold enough).
+This replaces asymptotic selection by single alphabet at each ε,
+not a proof of rate1. R2 symmetric-type rotation obstruction
+shows why simple histogram shells cannot yield strong alphabets.
+Primary FR paper and LTS page report lower exponent 3/4
+with subexponential loss, local Lean check reported, not full proof.
+No full proposal found. Native digit/no-carry receiver candidate;
+all statements paper level.
+REMAINING OBLIGATION: Show the finite strong-alphabet capacity equals 1, not just >3/4.
+NEXT MOVE: Search non-symmetric alphabets and entropy constructions; use no-carry amplification.
+
+==========================================================================
+
+# 15 Erdos930.erdos_930
+Page: https://lefttosolve.com/p/Erdos930.erdos_930
+R3-A03 — unconditional elementary near-full hull slice. Let
+K=N−u+1 hull length, u first retained integer,N last,G omissions.
+Primes in (max(u−1,N/2),N] occur at most once in hull as multiplicative
+factors since 2p>N. If N=O(K), interval length≥K/2, prime number
+theorem gives ≥(1/2−o(1))K/log K such primes uniformly for fixed
+height ratio. If G≤(1/2−ε)K/log K, some retained p has
+valuation1, impossible for perfect power. No bounded relative span
+assumed for general root.
+
+R3-CX — new primary Shisong Xu preprint Dec16
+https://arxiv.org/html/2612.26206v1 Thm1.2 explicitly states
+for primitive progression length L, at most A L/log L omitted,
+remaining product b y^h≠0 with b L-smooth, h≥2, then all retained
+terms L-smooth and max absolute original endpoints O_A(L)
+(and common difference O_A(1)). No premise that terms already
+smooth. This is contemporary preprint theorem with proof text,
+not independently audited or Lean-certified; use as explicit
+literature-dependent input. For d=1 and b=1 it gives N=O_A(K) in
+near-full hull slice, so R3-A03 extends to arbitrary initial height
+under this theorem.
+
+R3-A04 — cross-interval localization, stronger than near-full hull.
+Let I_r=[u,N] rightmost interval, length L. Suppose global product
+qth power q prime≥2. Define D={m∈I_r: some prime p>L has
+v_p(m) nonzero mod q}. Each p>L divides at most one member I_r.
+Delete exactly D: retained product b y^q with b L-smooth by reducing
+small-prime valuations modulo q. Fix any A>0. If |D|≤A L/log L,
+Xu Thm1.2 (d=1, omissions allowed, original endpoint included)
+implies N=O_A(L) for L sufficiently large. PNT then finds
+p∈(max(u−1,N/2),N] inside I_r; this prime in ORIGINAL global
+product has valuation1 because 2p>N, contradiction.
+Therefore along any hypothetical counterexamples L→∞
+ |D| log L/L→∞, uniformly in q (for each fixed A eventually exceeds A).
+Select one p>L with defect for each m∈D; distinct since distance
+<L. Global qth power forces every such p to divide an earlier
+interval with nonzero residual contribution somewhere. Thus requires
+ω(L/log L) distinct shared prime cancellations. Each shared p
+≤K−1 (divides difference of two retained distinct integers).
+If hull K≤C L for fixed C, only O_C(L/log L) possible primes p,
+contradiction. Hence every fixed bounded-span-ratio geometry
+excluded RELATIVE to Xu primary theorem and PNT; unbounded
+geometric separation and dense shared cancellations are precisely
+remaining hard side. Not all disjoint intervals and no Lean audit.
+Cross prime valuation/projector donors only.
+REMAINING OBLIGATION: Exclude arbitrarily separated intervals whose shared valuation defects grow at this rate.
+NEXT MOVE: Use cross-interval residue cancellation and geometry rather than near-full hull alone.
+
+==========================================================================
+
+# 16 Grimm.grimm_conjecture
+Page: https://lefttosolve.com/p/Grimm.grimm_conjecture
+R3-A03 — replay R2 localization into actual finite certificate.
+Fix K=50, L=lcm(1,...,49)=3,099,044,504,245,996,706,400.
+For any width≤K block, prime p>49 divides at most one member,
+so assign each nonsmooth row a private large prime; smooth rows
+must match within primes≤49. If no full matching then a Hall
+deficient smooth subset exists. R2 proof selects from each prime
+appearing in deficient subset an index with maximal valuation;
+at least one row not selected (fewer primes than rows) has
+each prime power dividing difference to a selected other row.
+Thus that integer d>1 divides lcm of distances and hence L.
+For any counterexample block n≥2 (n=1 not composite), must
+contain a divisor d of L; candidate n in [max(2,d−K+1),d].
+This restricts the infinite problem without arbitrary start cap.
+
+R3-A04 — exact exhaustive BigInt replay, pseudocode:
+ enumerate all divisors d>1 of L by factorization and exponents;
+ factor every integer x∈[max(2,d−K+1),d+K−1] over primes≤49
+ by exact trial division; discard rows with residual>1;
+ if <2 smooth rows skip this d (no Hall deficiency);
+ for each start a∈[max(2,d−K+1),d]:
+   maintain maximum matching on smooth rows in [a,x] as x rises
+   through [a,a+K−1]; run augmenting path on each new row.
+   at first unmatched smooth row x, check [a,x] for a prime
+   by exact trial division; if none report counterexample.
+   if prime occurs, all subsequent prefixes have a prime; stop a.
+Every true all-composite deficient prefix appears (possibly many d);
+any shorter prefix matching failure also all-composite, so
+first-failure check suffices. Nonsmooth rows private relative to
+small-prime matching. BigInt throughout avoids overflow (L>2^53).
+Results K=50: 442,368 divisors incl1; 29,412 divisors had ≥2
+smooth rows in neighborhood; 1,469,375 candidate starts counted
+across divisors; 36,648 first match failures; 2,099 DISTINCT
+deficient prefixes, each contained a prime, ZERO all-composite
+prefixes. Largest deficient start a=4872, largest divisor implicated
+4921, 2407 integers underwent deterministic trial-division.
+Hence exact finite computational verification for EVERY n and
+every width k≤50 (not Lean-certified). Earlier K40 replay similarly
+no failures (36,864 divisors, 1,122 distinct deficient prefixes).
+Primary Laishram–Shorey https://www.isid.ac.in/~shanta/PAPERS/Grimm-IJNT.pdf
+checks all k for n≤1.9e10; this is different scope (all n but small widths),
+no novelty claim. R2 Hall rank receiver not yet Lean attached.
+No full root known.
+REMAINING OBLIGATION: All arbitrarily large widths, not checked k≤50.
+NEXT MOVE: Extend smooth-row matching and divisor localization; seek uniform non-enumerative witness bound.
+
+==========================================================================
+
+# 17 Erdos11.erdos_11
+Page: https://lefttosolve.com/p/Erdos11.erdos_11
+R3-A03 — exact multiplicity in minimal finite cover. Suppose
+one residue per distinct odd prime p, modulus o_p=ord_{p²}(2).
+Let L lcm all these moduli. For any prime ℓ with v_ℓ(L)=a>0,
+partition classes into those with ℓ-adic exponent a and lower.
+By minimality lower-exponent classes alone do not cover; choose x
+outside all of them. Consider x+j L/ℓ (0≤j<ℓ). Lower classes
+unchanged (their moduli divide L/ℓ). Each top class covers at most
+one j: mod o_p, step L/ℓ has exact order ℓ. Thus at least ℓ
+distinct top-exponent moduli required. In particular every prime
+dividing any modulus ≤#classes, and for non-Wieferich p with ord
+p ord_p(2) at least p top-p-power classes necessary. This
+strengthens R2 unique-factor deletion and gives a quantitative
+cover-admissibility filter; no full exclusion.
+
+R3-A04 — bounded blocker families cannot yield arbitrarily long
+initial covers without actual finite cover. Fix B≥1 and odd
+exceptional n, H=floor log₂(n−1), exponents 1..H. Suppose all
+these exponents are covered using ≤B distinct odd prime-square
+blockers (each n in cyclic subgroup gives exactly one class
+mod o_p). Select classes greedily, start σ=1 as LCM of selected.
+If selected do not cover Z, at least floor(H/σ) integers in
+[1,H] uncovered. If every remaining modulus >4Bσ, remaining
+≤B classes cover at most H/(4σ)+B, impossible when H≥4(B+1)σ.
+Thus must add one modulus≤4Bσ, next LCM≤4Bσ². Define
+ S_0=1,S_(j+1)=4B S_j². If H≥4(B+1)S_B, all steps valid;
+by exhaustion a selected subfamily covers Z. Its moduli all
+≤4B S_(B−1), and corresponding primes bounded by
+p²≤2^{o_p}−1. This is effective (huge) finite-cover extractor,
+not only qualitative subsequence compactness. In particular absent
+finite cover, along every cofinal exceptional-n sequence minimum
+#distinct blockers must tend∞. Finite support separately excluded
+by R2 for hypothetical complete Wieferich set {1093,3511}.
+No implication for families with unbounded cardinality (actual gap).
+R2 density-one theorem Sun–Zhao https://arxiv.org/html/2609.13894v1#S6
+doesn't exclude exceptional sequence. Fresh distribution claim
+https://zenodo.4open.science/p/25440462 concerns waiting-time
+probabilities, not full eventual root.
+
+R3-A05 — independently executed exact modular arithmetic regression.
+Sieve of Eratosthenes primes ≤10,000,000; 664,578 odd primes.
+For every odd prime compute 2^(p−1) mod p² by BigInt modular
+binary exponentiation; exactly 1093 and 3511 have residue1
+(also checked separately ≤1,000,000: 78,497 odd primes, same).
+Known external much farther computations; not record claim.
+By R2 descending prime dependency, any minimal finite cover whose
+prime labels ≤10^7 must terminate descending ancestors at these
+two and hence live in {3,5,7,13,1093,3511}; R2 exact reciprocal
+sum2693/9828<1 excludes it. Thus any finite counterexample-producing
+cover MUST involve a Wieferich prime >10^7 (at least this verified
+finite bound). Not a proof that no such primes exist. Hercher
+primary https://cs.uwaterloo.ca/journals/JIS/VOL28/Hercher2/hercher24.pdf
+checks representations through 2^50, separate from cover search,
+not independently replayed. Native order/cyclotomic candidates
+and exact cover table only.
+REMAINING OBLIGATION: Exclude finite cover for arbitrary primes and unbounded blocker growth at exceptional integers.
+NEXT MOVE: Target cover multiplicity and pointwise large-prime tail beyond bounded-cardinality case.
+
+==========================================================================
+
+# 18 ErdosMoser.erdos_moser_conjecture
+Page: https://lefttosolve.com/p/ErdosMoser.erdos_moser_conjecture
+R3-A03 — exact Bernoulli valuation derivation, complement R2 four
+moduli. For nontrivial even k≥4, R2 gives gcd(m,6)=1 and
+p−1∤k for p|m. Fix p≥5, a=v_p(m)≥1. Faulhaber with B1=−1/2:
+ S_k(m)/(mk) = B_k/k +
+ Σ_{j=2}^{k+1} [binom(k−1,j−2)/(j(j−1))] B_(k+1−j) m^(j−1).
+j=2 vanishes as B_(k−1)=0. Von Staudt–Clausen gives v_p(B_l)≥−1
+(and 0 or higher when l even,p−1∤l). Every j≥3 summand has
+valuation≥(j−1)a−1−v_p(j(j−1))≥2a−1 because
+v_p(j(j−1))≤j−3 for p≥5 (only one of consecutive integers
+divisible and 5^(j−2)>j). RHS equation S=m^k gives
+v_p(m^(k−1)/k)≥2a−1; hence v_p(B_k/k)≥2a−1≥1.
+Kummer congruence with even r=k mod(p−1)∈{2,4,...,p−3}
+implies v_p(B_r/r)≥1, so p irregular and r≠2 (B2/2=1/12).
+Now p−1∤k−2, so j=3 Bernoulli factor p-integral, denominators
+3·2 units, valuation≥2a. For j≥4, v_p(j(j−1))≤j−4,
+so all other terms also ≥2a, and (k−1)a−v_p(k)≥2a.
+Conclude
+ v_p(B_k/k)≥2 v_p(m) for every p|m,
+ m² | numerator(B_k/k).
+This known Kellner condition gains from normalized quotient and
+higher-order irregular pairs; independently derive for reliable
+attachment, no novelty claim. Sources Kellner
+https://pure.mpg.de/rest/items/item_3122423_1/component/file_3122424/content
+and https://www.bernoulli.org/~bk/irrpairord.pdf ; on higher irregular
+pairs https://arxiv.org/abs/math/0409223.
+Higher Kummer congruences with Euler unit factors give explicit
+residue constraint k mod φ(p^(2a)) for each p^a|m.
+Classical prime irregularity at p|m narrower than generic
+prime support of four adjacent moduli; no inference that m
+squarefree or impossible.
+
+R3-A04 — exact finite residue regression for p=37,59,67 (illustrative,
+literature actually excludes these small primes as divisors of m).
+For even r∈[4,p(p−1)), p−1∤r, Faulhaber for p² gives
+ S_r(p²)/(p²r)≡B_r/r mod p²
+since j=2 zero, remaining valuations≥3; r=2 trivial nonirregular.
+For r in range v_p(r)≤1. Compute S_r(p²) modulo p^5 by BigInt
+sum j=1..p²−1, repeatedly multiply j² for all even powers.
+Test first-order residue if divisible p^(3+v_p(r)),
+second-order p^(4+v_p(r)). Actual exact JS replay:
+ p37: modulus p(p−1)=1332, tested628, first-order classes37
+ all r≡32 mod36, unique second-order r=284;
+ p59: modulus3422, tested1651, first-order59, r≡44 mod58,
+ unique second-order r=914;
+ p67: modulus4422, tested2143, first-order67, r≡58 mod66,
+ unique second-order r=3292.
+These are finite arithmetic regressions of known irregular-pair
+tables, not exclusions of every prime factor or native certificate.
+
+R3-A05 — analytic receiver coupled to arithmetic. Put θ=k/m,
+L=log2. Exact equation 1=Σ_{j=1}^{m−1}(1−j/m)^k. Since term
+<e^(−θj), θ<L; Bernoulli inequalities for first two terms give
+θ≥1/3 for k≥2. For j≤m/2, Taylor log and e^u with u≤0,
+uniform θ range, remainder bounded by summable polynomial-in-j
+times e^(−j/3). Tail j>m/2 exponentially small. Writing
+ g_i(θ)=Σ_{j≥1}j^i e^(−θj), exact asymptotic
+ 1=g0−θ g2/(2m)+(−θ g3/3+θ²g4/8)/m²+O(m^−3).
+At L, g0=1,g1=2,g2=6,g3=26,g4=150. Expand θ about L
+(F'=-g1) and solve:
+ k=L(m−3/2)+(3L²−25L/12)/m+O(m^−2).
+This reproduces known Gallot–Moree–Zudilin expansion
+https://archive.mpim-bonn.mpg.de/id/eprint/3704/1/preprint_2009_49.pdf ,
+not novelty. Fresh Mehdi-Nezhad–Rahimi primary
+https://arxiv.org/abs/2611.28637 has two-sided estimate
+restricting next continued-fraction partial quotient to 2–3
+candidates after dividing by known N|k; still no complete proof.
+These provide a precise analytic integer candidate sieve alongside
+lifted irregular residue conditions. Root requires eliminate
+ALL compatible k,m, not a huge finite bound. Native finite power
+sum / arithmetic donor candidate only.
+REMAINING OBLIGATION: Eliminate all even exponent/m combinations compatible with Moser, lifted irregular indices and analytic convergents.
+NEXT MOVE: Combine prime-support and p-adic divisibility with exact real exponent; no finite sieve extrapolation.
