@@ -36,7 +36,7 @@ theorem sun_quantile (hf : Measurable f) (ht : 0 < t) (hT : t < μ.real univ) :
       by_contra! h
       have hi : (⋂ c, F c) = ∅ := by
         ext x
-        simp only [mem_iInter, F, mem_setOf_eq, notMem_empty, iff_false]
+        simp only [mem_iInter, F, mem_ofPred_eq, notMem_empty, iff_false]
         exact fun hx => (lt_irrefl (f x)) ((hx (f x - 1)).trans_lt (sub_lt_self _ one_pos))
       have hh := tendsto_measure_iInter_atBot (μ := μ)
         (fun i => (hme i).nullMeasurableSet) hm ⟨0, measure_ne_top _ _⟩
@@ -75,7 +75,7 @@ theorem sun_quantile (hf : Measurable f) (ht : 0 < t) (hT : t < μ.real univ) :
       ⟨c+1, lt_add_one _, measure_ne_top _ _⟩
     have eq : (⋂ r > c, F r) = F c := by
       ext x
-      simp only [F, mem_iInter, mem_setOf_eq]
+      simp only [F, mem_iInter, mem_ofPred_eq]
       exact ⟨fun h => le_of_not_gt (fun h' => by
         obtain ⟨r, hr, hr'⟩ := exists_between h'
         exact hr'.not_ge (h r hr)), fun hx _ h => hx.trans h.le⟩

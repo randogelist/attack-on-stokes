@@ -12,7 +12,8 @@ open Set Filter Topology MeasureTheory
 
 variable {μ : Measure ℝ} [IsFiniteMeasure μ] {f : ℝ → ℝ} {m : ℝ} {E Γ : Set ℝ}
 
-private theorem sun_gate {g h : ℝ → ℝ} (hg : Integrable g μ) (hh : Integrable h μ)
+omit [IsFiniteMeasure μ] in
+private theorem sun_gate {g h : ℝ → ℝ} (hg : Integrable g μ) (_hh : Integrable h μ)
     (hz : ∀ x, g x = 0 → h x = 0) (hE : MeasurableSet E) (hΓ : MeasurableSet Γ)
     (hp : ∀ x ∈ E, 0 ≤ g x) (hn : ∀ x ∉ E, g x ≤ 0) :
     (∫ x in Γ, g x ∂μ) ≤ (∫ x in E, g x ∂μ) ∧
@@ -23,7 +24,7 @@ private theorem sun_gate {g h : ℝ → ℝ} (hg : Integrable g μ) (hh : Integr
     refine Eventually.of_forall (fun x => ?_)
     change 0 ≤ E.indicator g x - Γ.indicator g x
     by_cases hx : x ∈ E <;> by_cases hy : x ∈ Γ <;>
-      simp [hx, hy, hp, hn] <;> first | exact hp _ hx | exact hn _ hx
+      simp [hx, hy, hp, hn]
   have hi : Integrable D μ := (hg.indicator hE).sub (hg.indicator hΓ)
   have he : (∫ x, D x ∂μ) = (∫ x in E, g x ∂μ) - ∫ x in Γ, g x ∂μ := by
     unfold D
@@ -86,7 +87,7 @@ noncomputable def sunTailPair (μ : Measure ℝ) (m : ℝ) (Q : ℝ → Set ℝ)
 
 variable {Q : ℝ → Set ℝ}
 
-private theorem sun_pair_properties
+theorem sun_pair_properties
     (hQ : ∀ t ∈ Icc 0 (μ.real univ), SunLowerCut μ f t (Q t))
     (_hm : 0 < m) (hT : m < μ.real univ) {t : ℝ} (ht : t ∈ Icc 0 m) :
     MeasurableSet (sunTailPair μ m Q t) ∧ μ.real (sunTailPair μ m Q t) = m ∧
@@ -109,7 +110,7 @@ private theorem sun_pair_properties
     rw [setIntegral_union hd hu.meas.compl hi.integrableOn hi.integrableOn,
       setIntegral_compl hu.meas hi]
 
-private theorem sun_pair_continuous
+theorem sun_pair_continuous
     (hQ : ∀ t ∈ Icc 0 (μ.real univ), SunLowerCut μ f t (Q t))
     (hm : 0 < m) (hT : m < μ.real univ) {g : ℝ → ℝ} (hi : Integrable g μ) :
     ContinuousOn (fun t => ∫ x in sunTailPair μ m Q t, g x ∂μ) (Icc 0 m) := by
@@ -236,7 +237,7 @@ theorem sun_trace_select {α : ℝ} (ha : α ∈ Ioo (0:ℝ) 1) (hf : Measurable
   have hvol : ν univ = ENNReal.ofReal (2*Real.pi) := by
     simp only [ν, S, Measure.restrict_apply MeasurableSet.univ, univ_inter,
       Real.volume_Ico, sub_zero]
-  letI : IsFiniteMeasure ν := ⟨by rw [hvol]; exact ENNReal.ofReal_lt_top⟩
+  have : IsFiniteMeasure ν := ⟨by rw [hvol]; exact ENNReal.ofReal_lt_top⟩
   have hm := mul_pos Real.two_pi_pos ha.1
   have hT : 2*Real.pi*α < ν.real univ := by
     have hh := mul_lt_mul_of_pos_left ha.2 Real.two_pi_pos

@@ -907,4 +907,58 @@ theorem sun_minimizer_trace {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Se
 #print axioms sun_sine_exhaustion
 #print axioms sun_minimizer_trace
 
+/-- The remaining geometric and variational task. The scale is forced
+by the first eigenvalue. No equality of the widths is imposed. -/
+def SunFirstArcData : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible α E →
+    (∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) →
+    ∃ a b β τ : ℝ, ∃ u z : ℝ → ℝ, a + b = Real.pi * α ∧
+      SunArcMoments E a b β ∧
+      SunArcEquations (a-b) a τ (Real.pi / steklovEig 1 E) u z ∧
+      MemLp z 2 (volume.restrict (Set.Ioo (0 : ℝ) Real.pi))
+
+theorem sun_profiles_of_arc_data (h : SunFirstArcData) : SunFirstProfiles := by
+  intro α ha E hE hmin
+  obtain ⟨a,b,β,τ,u,z,hlen,hm,he,hs⟩ := h α ha E hE hmin
+  have hπ : Real.pi * α < Real.pi := by
+    simpa only [mul_one] using mul_lt_mul_of_pos_left ha.2 Real.pi_pos
+  have ha' : a < Real.pi := by linarith only [hlen, he.width, hπ]
+  have hp : 0 < steklovEig 1 E :=
+    (show (0:ℝ) < 1/2 by norm_num).trans_le
+      (sun_half_le_first hE.1 hE.2.1 (mul_pos Real.two_pi_pos ha.1) hE.2.2)
+  have hi := sun_odd_integrable he.order he.width.le ha' (sun_slope_L2 he ha'.le hs)
+  exact ⟨a,b,β,τ,Real.pi / steklovEig 1 E,u,z,hlen,hm,he,div_mul_cancel₀ _ hp.ne',hi,
+    sun_sine_exhaustion he.order he.width.le ha'.le (fun _ => le_max_right _ _) hi⟩
+
+theorem sun_full_of_arc_data (h : SunFirstArcData) : CX_SUN_1_FULL :=
+  sun_full_of_profiles sun_first_attainment (sun_profiles_of_arc_data h)
+
+theorem target_of_sun_arc_data (h : SunFirstArcData) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_full (sun_full_of_arc_data h)
+
+#check sun_full_of_arc_data
+#check target_of_sun_arc_data
+#print axioms sun_profiles_of_arc_data
+#print axioms sun_full_of_arc_data
+#print axioms target_of_sun_arc_data
+
+/-- Every first-index minimizer is selected by the squared deviations
+of one of its extremizing traces. Equality at the threshold is permitted. -/
+theorem sun_minimizer_threshold {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set ℝ}
+    (hE : Admissible α E)
+    (hmin : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    ∃ f : ℝ → ℝ, SunTraceLimit (steklovEig 1 E) f ∧
+      sunTraceVariance (2*Real.pi*α) E f = 1 ∧
+      (∀ Γ, Admissible α Γ → sunTraceVariance (2*Real.pi*α) Γ f ≤ 1) ∧
+      ∃ q : ℝ, ∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+        (q < (f x - (∫ y in E, f y)/(2*Real.pi*α))^2 → x ∈ E) ∧
+        ((f x - (∫ y in E, f y)/(2*Real.pi*α))^2 < q → x ∉ E) := by
+  obtain ⟨f, hf, he, hu⟩ := sun_minimizer_trace ha hE hmin
+  exact ⟨f, hf, he, hu, sun_trace_threshold ha hf.measurable
+    (hf.square.integrable one_le_two) hf.square.integrable_sq hE
+    (fun Γ hΓ => (hu Γ hΓ).trans_eq he.symm)⟩
+
+#print axioms sun_minimizer_threshold
+
 end SteklovOdd

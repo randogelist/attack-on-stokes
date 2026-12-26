@@ -50,7 +50,7 @@ theorem sun_odd_integrable {d a : ℝ} {w : ℝ → ℝ} (hd : 0 ≤ d) (ha : d 
     SunOddIntegrable d a w := by
   let μ := (volume : Measure ℝ).restrict (sunOddDomain d a)
   let W := sunOddTest d a w
-  haveI : IsFiniteMeasure μ := by
+  have : IsFiniteMeasure μ := by
     unfold μ
     apply isFiniteMeasure_restrict.mpr
     exact ne_of_lt ((measure_mono (sunOdd_in hd)).trans_lt (by
