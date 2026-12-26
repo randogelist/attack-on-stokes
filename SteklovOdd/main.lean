@@ -253,6 +253,18 @@ theorem target_of_remaining_grids
           volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
   target_of_mirror (oddCosRecip_concave_iff_remaining.mpr hgrid) hmirror hrigid
 
+/-- The same disk target with both rightmost triples proved internally
+on every sufficiently fine grid. -/
+theorem target_of_core_grids
+    (hgrid : ∀ M : ℕ, ∃ n ≥ M, CoreGrid n)
+    (hmirror : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ → MirrorInequality Γ)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_mirror (oddCosRecip_concave_iff_core.mpr hgrid) hmirror hrigid
+
 /- The original strictly concave entry points remain available. -/
 
 theorem profile_comparison {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)

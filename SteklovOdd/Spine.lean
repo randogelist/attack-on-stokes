@@ -13,6 +13,7 @@ import Spine.BandProfile
 import Spine.BandSplit
 import Spine.BandVariation
 import Spine.Concavity
+import Spine.CoreGrid
 import Spine.CosineBound
 import Spine.CosineChord
 import Spine.CosineConcave
@@ -22,8 +23,10 @@ import Spine.DiscreteSecant
 import Spine.EdgeUpper
 import Spine.EmptySector
 import Spine.EndpointChord
+import Spine.EndpointFlat
 import Spine.FifthPair
 import Spine.FifthSine
+import Spine.FirstVector
 import Spine.FullCosine
 import Spine.GridSecants
 import Spine.HeadTrace
@@ -42,6 +45,7 @@ import Spine.MixedCosine
 import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
+import Spine.Penultimate
 import Spine.PenultimateCubic
 import Spine.ProfileBounds
 import Spine.ProfileGap
@@ -56,6 +60,7 @@ import Spine.SharpProfile
 import Spine.SineCubic
 import Spine.SineScaling
 import Spine.SixthPair
+import Spine.SmallGrids
 import Spine.Statement
 import Spine.SymVolume
 import Spine.TrialTools
