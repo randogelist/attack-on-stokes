@@ -20,8 +20,8 @@ theorem halfFlux_bound (p : TrigPoly) (a : ℝ) {l r : ℝ} (hl : 0 ≤ l) (hr :
   let g := fun x => polarTangent p r (a + l*x)
   have hc : Continuous (fun x : ℝ => (r, a + l*x)) :=
     continuous_const.prodMk (continuous_const.add (continuous_const.mul continuous_id))
-  have hf : Continuous f := (continuous_polarRadial p).comp hc
-  have hg : Continuous g := (continuous_polarTangent p).comp hc
+  have hf : Continuous f := by simpa only [f, Function.comp_def] using (continuous_polarRadial p).comp hc
+  have hg : Continuous g := by simpa only [g, Function.comp_def] using (continuous_polarTangent p).comp hc
   have hb := mul_le_mul_of_nonneg_left
     (add_le_add (cosMoment_bessel hf N) (sinMoment_bessel hg N)) (mul_nonneg hl hr)
   rw [← intervalIntegral.integral_add (f := fun x => (f x)^2) (g := fun x => (g x)^2) ((hf.pow 2).intervalIntegrable _ _)

@@ -51,7 +51,7 @@ private theorem cosine_excess_integral {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ Rea
     ← intervalIntegral.integral_add_adjacent_intervals
       (hc.intervalIntegrable (-a) a) (hc.intervalIntegrable _ _),
     hmid, add_zero, hcenter,
-    intervalIntegral.integral_sub ((Real.continuous_cos.pow 2).intervalIntegrable _ _)
+    intervalIntegral.integral_sub (f := fun x => Real.cos x ^ 2) ((Real.continuous_cos.pow 2).intervalIntegrable _ _)
       intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul]
   ring
 

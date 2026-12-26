@@ -70,7 +70,7 @@ theorem cosMoment_polar_tangent (p : TrigPoly) (a l r : ℝ) (i : ℕ) :
   have ht : Continuous (fun x : ℝ => polarTangent p r (a + l * x)) := by
     have hc : Continuous (fun x : ℝ => (r, a + l * x)) :=
       continuous_const.prodMk (continuous_const.add (continuous_const.mul continuous_id))
-    exact (continuous_polarTangent p).comp hc
+    simpa only [Function.comp_def] using (continuous_polarTangent p).comp hc
   have hg : Continuous (fun x : ℝ => r * l * polarTangent p r (a + l * x)) :=
     continuous_const.mul ht
   rw [← sinMoment_of_deriv (f := fun x => polarTrace p r (a + l * x))
