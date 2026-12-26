@@ -1,0 +1,113 @@
+HITMAN B-TIER | ROUND 4 | BATCH #88–97
+26 December 2026, 13:15 CET screening. All ten root pages open and no active agents listed; exact-ID all-state GitHub PR title searches empty; proofs/<id>.lean and disproofs/<id>.lean on upstream main 404. No matching full root LTS/GH submission found, not global absence. Paper/computational only, standard literature inputs scoped, no Lean CI or external submission; MMSM goal unchanged. New developments relative to R3.
+
+===========================================================================
+
+#88 — wp-are-there-infinitely-many-cullen-primes
+Delta: Exact consecutive Cullen gcd and density/logarithmic-moment receiver
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes
+
+C_n=n2^n+1. Common odd divisor g implies subtract twice C_n from C_(n+1): 2^(n+1)≡1 modg, and hence n≡−2 modg. Converse immediate. Exact gcd(C_n,C_(n+1))=gcd(n+2,2^(n+1)−1). For odd p, d=ord_p(2), shared p iff n≡−2 modp and n≡−1 modd, ONE residue mod pd. More exactly p^j common iff n≡−2 mod p^j, n≡−1 modd and j≤v_p(2^d−1), by LTE since p∤n+1. Thus common repeated prime only a base-2 Wieferich prime; exponent bounded by its Wieferich valuation. #n≤X with some shared prime>Y≤XΣ_{p>Y}1/(pd)+π(X+2), since shared p≤n+2. d≥log_2(p+1); primes 2^k<p≤2^(k+1) divide binom(2^(k+1),2^k), so #≤2^(k+1)/k, Σ1/(pd) per annulus≤2/k². Tail summable; π(X)=o(X). Therefore gcd=1 has natural density equal limiting finite periodic avoidance densities. Union bound gives lower≥1−Σ1/(pd)>0.399: exact small-prime rational upper Σ_{3≤p<256}ceil(10^6/(p ord_p2))=315017, tail k≥8≤2/7. Independent root integer trial/mod recurrence checked 53 primes, exact summed ceiling 315017, lower 0.3992687142857. Upper≤5/6 from p=3. Stronger E_{n≤X} log gcd=O(1): for p^j shared, count≤X/(p^j d)+1; sum errors weighted log p over p^j≤X+2 is ψ(X+2)=O(X). Main Σ log p/[(p−1)d] converges: dyadic p~Y with d≤Y^(1/4) divide ∏_{m≤Y^(1/4)}(2^m−1), log O(Y^1/2), low-order sum≪Y^-1/2; high order sum≪Y^-1/4 by Chebyshev θ(2Y)≪Y. Tight common-factor size despite individual Cullen almost-prime counts; does not imply prime values. Related Luca–Stănică https://faculty.nps.edu/pstanica/research/cullen.pdf.
+
+OPEN: Cofinal Cullen prime indices, not consecutive gcd.
+Next: Preindex exact gcd identity, bounded common p-adic valuations, periodic-tail density.
+
+===========================================================================
+
+#89 — wp-are-there-infinitely-many-kummer-primes
+Delta: Uniform thickened-root-free Chebyshev gap certifies Kummer primality
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes
+
+P=p_n#, N=P−1, count B(N)=#a modN with T_P(a)=1 AND U_(P−1)(a)=0. For r^e||N, h±=gcd(P,r±1), local count b_r=(h−+h+)/2−2 independent e: mod r non-endpoint traces (z+z⁻¹)/2 of z^P=1 in split/nonsplit tori; ±1 excluded by U_(P−1)(±1)=±P unit. At root z≠±1, U=(z^P−z^-P)/(z−z^-1), derivative numerator 2P/z≠0 and trace map étale, so U-root simple and unique Hensel lift maintains T_P=1 since T_P²−1=(a²−1)U² and T_P+1 unit. CRT B=∏b_r. Prime gives B=(N−1)/2 exactly (h−=2,h+=P). r odd, P squarefree, one r±1 multiple4, hence b_r≤(3r+1)/4. If any e≥2, B/N≤(1+1/r)/r=o(1) since all r>p_n. If k≥3 distinct factors, B/N≤(3/4+1/(4p_n))³=27/64+o(1). Semiprime N=rs, r≤s, rs≡−1 modP ⇒ h_−(r)=h_+(s)=a,h_+(r)=h_−(s)=b, lcm(a,b)=ab/2 divides r+s. If s≥4r, B/N≤(r+1)²/(rs)≤1/4+o(1); if s<4r min(a,b)≤√(10r), max≤r+1, B/N≤[(r+1+√(10r))/2]²/(rs)≤1/4+o(1). Thus all sufficiently large n have PRIME iff B(N)/N>0.46, an exact constant gap independent of factoring or thickened repeated roots. No cofinal positivity/efficient counting claimed. R3 T_P-only count had thickened roots and no constant gap. Classical comparator Williams https://doi.org/10.4153/CMB-1972-101-7.
+
+OPEN: Cofinal normalized Chebyshev root count above composite gap, not just finite primality test.
+Next: Preindex trace and U simple-root Hensel lifts, semiprime lcm tradeoff.
+
+===========================================================================
+
+#90 — wp-are-there-infinitely-many-newman-shanks-williams-primes
+Delta: Density-one primitive-factor lower bound and weighted least-factor summability
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes
+
+R2 odd prime index q, every rational prime divisor r of NSW S_q satisfies r=2kq+1. Let P_−(S_q) least divisor. Uniform Brun upper bound #q≤2X prime with 2kq+1 prime ≪ X/log²X ·(2k)/φ(2k) (Ford–Luca–Shparlinski https://arxiv.org/pdf/0704.1327 eq10 m=1,d=2k). Σ_{k≤K}k/φ(k)≪K via divisor expansion k/φ(k)=Σ_{d|k}μ²(d)/φ(d) and convergent Euler Σμ²(d)/(dφ(d)); partial summation Σ1/φ(k)≪log(2K). Thus for 1≤K≤log X, #{q∈[X,2X]:P_−(S_q)≤2qK+1}≪XK/log²X. For K proportional log^(1−ε)X gives P_−(S_q)>q(log q)^(1−ε) for density-one prime indices. Stronger: for fixed a<1 dyadic sum of (log q)^a/P_− over q odd prime∈[X,2X] split k≤log X, use sieve per k weighted 1/(2kX), get O((log X)^(a−2)loglog X); k>log X uses PNT count O(X/log X), same O((log X)^(a−2)). Sum X=2^j converges, Σ_{q odd prime}(log q)^a/P_−(S_q)<∞, also applies to #71 Mersenne or any primitive divisor r≡1 mod2q. Actual local composite factor k1: if q≡3 mod4 and 2q+1 prime, r≡7 mod8 split, α^(2q)=1 modr by Fermat in both components, so S_q=(α^q−α^−q)/2≡0. For q>3, S_q>2q+1 => composite; q≡1 mod4 r≡3 mod8 never divides, k2 r≡5 mod8 always forbidden. No unproved Sophie Germain infinitude used.
+
+OPEN: Cofinal ω(S_q)=1; least-factor sparsity not sufficient.
+Next: Preindex uniform two-form sieve and primitive congruence arithmetic.
+
+===========================================================================
+
+#91 — Green66.green_66
+Delta: Uniform square-annulus failure exponent improved from 1/18 to 1/8
+Public root: https://lefttosolve.com/p/Green66.green_66
+
+R3 parameters X=A²+2At, t∈[0,1], R_j=2A(t+j)−j², g_j=√R_j, j∈[J,2J], δ_j~c J^-1/2. Hit {g_j}<δ_j suffices for desired gap. Replace indicator by smooth bump f_j(x)=χ(x/δ_j) on [0,δ_j], extended periodically, fixed 0≤χ≤1 compact support (0,1), ∫χ>0. Mean μ_j~J^-1/2; Fourier |a_j(h)|≪_M δ(1+δ|h|)^−M uniform δ~J^-1/2, ℓ¹ O1, weighted derivative ℓ¹ O(1/δ). R3 joint derivative matrix inversion scales λ≳√A·|j−k|·J^−5/2 max(|h|,|l|); vdC splitting O(1) monotone pieces yields integral ≪A^-1/4 J^5/4 |j−k|^-1/2 maxfreq^-1/2. Sharpen by aggregate arithmetic resonance: opposite sign h g_j−l g_k, h,l>0 comparable (1/4≤l/h≤4), D=h²k−l²j; exact h²R_k−l²R_j=2A[D+(h²−l²)t]−h²k²+l²j². J²/A≤1. For nonnear |D|>Ch² large fixed C, |F′|≳√A |D|/(hJ^1.5), first derivative vdC. Fixed h,l,j k steps by h² so Σ_nonnear k |D|^-1≪log J/h², total over j,k ≪A^-1/2 J^2.5 log J/h. Weighted comparable h,l sum of coefficients/h=O(δ), hence aggregate O(A^-1/2 J² log J). Near |D|≤Ch² and h≠l: each j O(1) k near (l/h)²j; d=|j−k|≥1 has d^-1/2≪√(h/(J|l−h|)) (when target separation small RHS≥constant); sum over j,k≪J^1/2 h^1/2 |l−h|^-1/2. R3 scaled vdC per mode × d^-1/2 cancels h^1/2, gives A^-1/4 J^7/4 |l−h|^-1/2. Weighted frequency sum δ²Σ_h(1+δh)^−M Σ_{1≤|l−h|≤O(h)}|l−h|^-1/2=O(δ^1/2)=J^-1/4. Aggregate near O(A^-1/4 J^1.5). h=l direct |F′|≫h√A d/J^1.5; sums over j,k/frequency ≪A^-1/2 J^1.5 log²J. Same sign or noncomparable frequencies |F′|≫√A J^-1/2, total crude O(A^-1/2 J^2.5) from ℓ¹. Integer grid quadrature per pair O(A^-1/2) by derivative norm and weighted Fourier sums, total O(A^-1/2 J²). All o(√J) choose J=A^(1/4−η). Diagonal E[(f_j−μ_j)²]≪δ+O(A^-1/2 log J) by single-phase first derivative and smooth coefficients (also f² smooth), sum O(√J). Thus variance of Σ(f_j−μ_j) O(√J) on every square annulus including integer grid. If no hit all f_j=0, centered magnitude ≍√J. Chebyshev gives failure fraction Oε(A^-1/8+ε), count/measure per annulus Oε(A^(7/8+ε)); supersedes R3 1/18 and intermediate smooth estimates. Global aggregate weaker than Kalmynin https://arxiv.org/pdf/1706.07380; uniform annulus scope distinct. Standard vdC source https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/notes8.pdf. No full root.
+
+OPEN: Every exceptional position, not almost all locally.
+Next: Preindex smooth Fourier phase resonance pairing and integer-grid quadrature.
+
+===========================================================================
+
+#92 — Green61.green_61
+Delta: Square-class controlled core robust to n^(2/3−ε) unrestricted exceptions
+Public root: https://lefttosolve.com/p/Green61.green_61
+
+R3 A⊂N covers squares1²,…,n². Partition A=G⊔B with nonzero G squarefree parts D supported on radical R, 8R≤(log n)^C, so |D|≤2^ω(R)≤R=n^o(1). For prime p≤n,p≡−1 mod8R, R3 good-good reps p² require zero operand, thus p²∈A. Mixed p²=b+d u² with b∈B,b>0,d∈D, b≤n²: for d=1 factor (p−u)(p+u)=b gives ≤τ(b). For d>1 squarefree, β=p+u√d integral in Q(√d), norm b; its principal ideal norm b. Unique prime-ideal factorization yields at most τ(b)² ideals norm b. In each principal ideal elements of fixed norm differ by units norm1; positive real β∈[1,2n], ratio of two ordered distinct β is integral unit >1, trace u+u^-1 integer≥3 ⇒ ratio≥(3+√5)/2 uniformly. Thus ≤O(τ(b)² log n)=n^o(1) solutions per (b,d), independently d. Zero operand gives p²∈A. Bad-bad represented squares number S≤O(|B|^(3/2)n^o(1)): pick one ordered bipartite B×B edge per distinct prime-square label; wedge count S²/|B|−S≤τ_max|B−B|≤n^o(1)|B|² by difference-square factorization. Siegel–Walfisz as R3 gives ≫_C n/log^(C+1)n primes in class, so n^{1−o(1)}≤m+|B|n^o(1)+|B|^(3/2)n^o(1). If |B|≤n^(2/3−ε), fixed ε>0, m≥n^{1−o(1)}. Classical ideal factorization https://kconrad.math.uconn.edu/blurbs/gradnumthy/idealfactor.pdf; norm and prime decomposition https://ocw.mit.edu/courses/18-785-number-theory-i-fall-2021/pages/lecture-notes/ . This robust partial removes control on polynomial-size exception set. Arbitrary A no such controlled core.
+
+OPEN: Arbitrary A uncontrolled square classes; bad-bad bound n^(2/3) bottleneck.
+Next: Preindex uniform norm-equation count and mixed/exceptional wedge bound.
+
+===========================================================================
+
+#93 — Green86.green_86
+Delta: Implicit algebraic correspondence dilation; coefficients controlled only by bad-prime support
+Public root: https://lefttosolve.com/p/Green86.green_86
+
+R3 polynomial range receiver extends to integer values P(t)/Q(t) on interval I of length L=N^{1+o(1)}, P,Q∈Z[t] nonproportional, degrees≤d=N^o(1), exact Q(t)a=P(t), Q≠0. Fix nonzero 2×2 coefficient minor D=P_iQ_j−P_jQ_i; if log rad(D)=o(N), PNT gives prime N/2<p<N avoiding D, p>d. Then P−rQ nonzero modp for every residue r, ≤d roots including possible modular poles (no division); θ=1/p gives each 1/N arc ≤d ceil(L/p) projected distinct values (distinct residue spacing1/p>1/N). More generally implicit F(X,Y)=Σ_{i=0}^d C_i(Y)X^i∈Z[X,Y], deg_Y≤e, gcd(C_i)=1 over Q[Y]. Bezout gives Σ U_i(Y)C_i(Y)=D∈Z\{0}. Assume each of N distinct a has integer witness t∈I, F(t,a)=0 and F(t,Y) not identically zero. If log rad(D)=o(N), choose prime as above avoiding D. For every residue r, F(X,r) nonzero modp, ≤d roots; in I ≤d ceil(L/p) t-values. Actual polynomial F(t,Y) nonzero gives ≤e integer a per t. Thus each output residue ≤ed ceil(L/p)=N^o(1) for d,e,L/N=N^o(1); θ=1/p closes all fixed c>0. Finite union of K=N^o(1) such correspondences by product of D's with log radical o(N), sum individual bounds. Handles true multivalued relations and arbitrary large coefficients (only bad-prime support controlled), not generic A. R3 Green/KRS literature retained.
+
+OPEN: Arbitrary set not known to admit low-complexity algebraic correspondence.
+Next: Preindex Bezout certificate, modular nonvanishing and output occupancy.
+
+===========================================================================
+
+#94 — Erdos644.erdos_644.parts.i
+Delta: Shifted family extremal equality; Fano density obstruction
+Public root: https://lefttosolve.com/p/Erdos644.erdos_644.parts.i
+
+For any shifted k-uniform family H on [n] (closed under replacing vertex by smaller absent vertex) with τ=t, [t−1] not transversal ⇒ edge disjoint from it, whose jth vertex≥t−1+j. Shift down to {t,…,t+k−1}; every k-set in [t+k−1] coordinatewise ≤this edge. Thus entire complete k-graph on [k+t−1] in H. If H has P_r, its τ cannot exceed max complete-family g(k,r); complete families shifted, so f_shift(k,r)=g(k,r) exact. Part i r7: m=ceil(k/4); on 7m vertices replicate each Fano missing-line signature m times. Seven complements of line-incidence size4m, no2-hit; trim each to k, still no2-hit. Hence τ shifted P7 ≤7ceil(k/4)−k=.75k+O(1), lower via R3 missing-signature load N≥7k/4 for bad witness and complete hypergraph on N<7k/4. Thus f_shift(k,7)/k→3/4. Moreover ANY family on N≥7m with density>6/7 among k-subsets fails P7 by uniformly relabeling these seven bad edges, each marginal uniform k-set, union bound. Applies to any induced restriction and gives exact density obstruction. General compression not proved preserving both P_r and leading τ. Primary Fano 1999 https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf. Recent Xiang https://aixiv.online/html/2612.03865v1 claims upper f(k,7)≤floor(173k/200)+10 with standalone Lean certification (not independently replayed); no full 3/4 result. Preserve R3 Fano stability.
+
+OPEN: Unrestricted upper 3/4; no shift/compression reducing arbitrary families validly.
+Next: Preindex complete-family containment and density obstruction on arbitrary restrictions.
+
+===========================================================================
+
+#95 — Erdos644.erdos_644.parts.ii
+Delta: Heterogeneous-capacity scaling and all-r shifted-family asymptotics
+Public root: https://lefttosolve.com/p/Erdos644.erdos_644.parts.ii
+
+For fixed finite k-uniform P_r family H, assign base vertex capacities c_v∈{1,…,r} such that EVERY ≤r-tuple of edges (repetitions allowed) can be covered by at most two labeled slots v,w (allow v=w) with each edge assigned to slot it contains and slot load≤c_v or c_w. For common integer a→∞ inflate vertex v to block M_v=floor((c_v a−1)/(c_v−1)) if c_v≥2; if c_v=1 take M_v=(L+1)a fixed integer L≥1. Each inflated edge chooses arbitrary a elements from each of its k old blocks; uniformity ka. Every c_v selected a-subsets intersect since c_v(M_v−a)<M_v (trivial for c=1); slot assignment yields≤2 transversal for any ≤r new edges. Exact τ_new=min_{T old transversal}Σ_{v∈T}(M_v−a+1) by block fullness argument, so limiting ratio τ_new/(ka)=(1/k)min_T Σ weights w_v, weights 1/(c_v−1) for c≥2, L for c=1. Bounded missing k sizes handled R3 padding. c_v=r−1 everywhere yields old factor1/(r−2); heterogeneous assignment may protect transversal mass at low-capacity vertices and high loads only where inexpensive. Sufficient for general convergence: for each ε find finite H, capacities and L weighted τ/k≥limsup f/k−ε. No universal existence. Shifted-class all-r asymptotic: R4 #94 f_shift=g complete families. For fixed r, enumerate pairwise-intersecting nonempty missing-signature supports S⊂2^[r], minimize Σ_A x_A (N normalized to k=1) over x≥0 with Σ_{A:not containing i}x_A=1 for each i. Min over finite supports rational γ_r (finite for r≥3, e.g. missing all but one slot). Any r-edge no-2-hit witness N≥γ_r k by scaling. Conversely clear denominators optimum, integer witness k0,N0; for arbitrary k replicate ceil(k/k0) times and trim edges to k preserving no2-hit. Thus smallest bad complete ground size γ_r k+O_r(1) and f_shift(k,r)=g(k,r)=(γ_r−1)k+O_r(1). γ_r>1 since r(N−k)≥N⇒N≥rk/(r−1). Closes all r shifted subclass, no unrestricted approximation. Xiang https://aixiv.online/html/2612.03865v1 claims all-k r7 and r8 upper bounds, not convergence or full target; source not replayed.
+
+OPEN: General convergence: lossless asymptotic approximation by bounded capacity templates or independent stability argument.
+Next: Preindex capacity assignment LP, weighted minimum transversal and shifted-family complete LP.
+
+===========================================================================
+
+#96 — wp-algebraically-closed
+Delta: Power-class separation on every nonradial affine line in every finite extension
+Public root: https://lefttosolve.com/p/wp-algebraically-closed
+
+Use minimal F char0, μ_n⊂F, F× divisible, Conant–Freitag–Terry–Ye Thm5.5 https://arxiv.org/html/2611.31356v2: for E=F(α) proper finite degree d, t↦(t−α)E×^d has finite fibers. NEW finite-extension stability: let E⊂L finite, integer n, all μ_n⊂E. Kernel A of E×/E×^n→L×/L×^n has cardinal≤[L:E]. Indeed for any finite subgroup B⊂A choose roots in L of a representative of every class; because all μ_n⊂E, associated Kummer compositum lies in L, degree exactly |B| by Kummer duality. If A infinite, its exponent divides n and finite generated subgroups finite, one can produce arbitrarily large B by adjoining elements outside; contradiction. For prime ℓ dim kernel≤floor(log_ℓ[L:E]). Thus for F-affine line x+t y in arbitrary proper finite field L/F with x,y F-linearly independent, write α=−x/y∉F, E=F(α), d=[E:F]|D=[L:F]. A coset in L×/L×^D maps to a coset mod L×^d; the preimage t satisfying (x+t y) in that coset is finite, because if nonempty pick representative a∈F, ratios (t−α)/(a−α) in E× map into kernel of E×/E×^d→L×/L×^d; at most [L:E] power classes, each fiber finite by Thm5.5. More generally same if exponent any multiple of d. Every projective line in P_F(L) therefore has finite fibers under natural map [z]↦z L×^D (well-defined since F× divisible); no nonradial F-affine line can have infinite intersection with a fixed D-power coset. Each F-linear plane sees |F| distinct cosets. Arbitrary finite further extensions preserve this property on old lines for multiples of their minimal degree, with finite explicit collapse bound. In particular any prime ℓ with dimension |F| in E×/E×^ℓ (Thm5.5) retains dimension |F| in every finite L/E, since restriction kills only finite dimension and |L|=|F|. Thus any nonalgebraically-closed minimal counterexample exhibits stable maximal Kummer branching in all finite extensions of one such E, not just unboundedness at one layer. This is a geometric line-thin obstruction and finite base-change receiver, NOT a proof definable subsets of higher-dimensional F-vector spaces must contain a line; minimality alone does not give that. R3 explicit finite-point curve and large/bounded-field results retained.
+
+OPEN: Contradiction from minimality without assuming largeness/boundedness; line-thin power classes may exist.
+Next: Preindex Kummer restriction kernel bound, projective fiber separation and finite extension transfer.
+
+===========================================================================
+
+#97 — wp-are-there-infinitely-many-cousin-primes
+Delta: Near-balanced semiprime energy window negligible at prime-pair density scale
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-cousin-primes
+
+R3 Chen carrier p∈(X,2X] prime, p+4 prime or semiprime rs, m=p+2, defect D=σ+φ−2(N+1) for N=m²−4=p(p+4). On distinct semiprime branch exact D−2m=2(r+s−3), r≤s. Upper square branch p+4=r² implies p=(r−2)(r+2) composite for r>3, so irrelevant at large X. Let A=A(X)≥1 with log A=o(log X), and restrict energy D≤2m+A√m. Then r+s≤O(A√X), rs≈X ⇒ min r≥√X/(C A), r≤√(2X+4). For fixed r prime in that range, possible s≤Y=(2X+4)/r with both s and rs−4 prime. Uniform two-linear-form Selberg upper bound ≪Y/log²Y: sieve primes ℓ≤D_s=Y^(1/12), ℓ≥3, see two distinct forbidden residues since r>D_s for all sufficiently large X, ℓ∤4; exact CRT counts and standard dimension-two weight argument as R4 #45/R3 #99, primes s or rs−4 below cutoff contribute at most O(D_s) (in actual range rs−4~X and s≥r≫D_s, none). Since log Y≍log X, total ≤C X/log²X Σ_{√X/(CA)≤r≤√(2X+4),r prime}1/r. Partition r-range in dyadic bands; each reciprocal sum ≪1/log X by PNT upper uniformly, number O(1+log A). Hence contamination ≤O(X(1+log A)/log³X)=o(X/log²X). Consequently for every subpolynomial A≥1, on full prime-or-semiprime Chen carrier, COUNT of rows D≤2m+A√m differs from actual cousin-prime count by o(X/log²X). For any selected Chen subset, same comparison with the prime-pair count WITHIN that subset, with uniform error. Thus cofinal lower mass ≫X/log²X in this energy window suffices; relaxes R3 cofinal POINTWISE strict score (D−2m)/√m<4 to a quantitative positive proportion at any subpolynomial excess multiplier, even A=exp(√log X). Related general near-critical rough contamination in R3 #99, but this explicitly converts variable energy threshold to negligible contamination. Existing Chen lower bound yields prime/almost-prime carrier, NOT lower mass inside this near-balanced window. No cousin prime lower bound or full closure. Primary generalized Chen https://www.numdam.org/item/AST_1975__24-25__281_0.pdf and R4 #45 two-dimensional Selberg algebra.
+
+OPEN: Cofinal positive energy-window mass on Chen carrier, or R3 direct parity-breaking near-critical estimate.
+Next: Preindex uniform two-form sieve and threshold-to-factor-balance conversion.
+
