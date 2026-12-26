@@ -129,8 +129,8 @@ theorem weighted_iff_mass (P : Primes d) (A : Coeff d 0) (m : ℕ) :
   have h : BX03.mass P m (toPrime P A) ∘ P.index =
       fun k => (1 + radius k) ^ m * amplitude A k := by
     funext k
-    simp only [Function.comp_apply, BX03.mass, toPrime, P.valuation_index,
-      BX03.radialWeight, radius, amplitude]
+    exact congrArg (fun l : Lattice d =>
+      (1 + radius l) ^ m * amplitude A l) (P.valuation_index k)
   rw [← P.index.summable_iff, h]
   exact ⟨compare_sums A m (u := fun k => 1 + radius k) (v := BX02.radial) 2
       (fun _ => add_nonneg zero_le_one (Real.sqrt_nonneg _)) (fun k => (compare_weights k).1),

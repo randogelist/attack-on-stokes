@@ -116,7 +116,7 @@ def scalarKernel (c : Fin 3) (p q : ℤ) : ℂ :=
 theorem scalarKernel_zero :
     scalarKernel 0 0 0 = 1 / 8 ∧ scalarKernel 1 0 0 = 3 / 4 ∧
     scalarKernel 2 0 0 = 1 / 8 := by
-  norm_num [scalarKernel, positiveKernel, mass, map_div₀,
+  norm_num [scalarKernel, positiveKernel, mass, map_div₀, Complex.conj_ofNat 8,
     show (1 : Fin 3) ≠ 0 by decide, show (2 : Fin 3) ≠ 0 by decide,
     show (2 : Fin 3) ≠ 1 by decide]
 
