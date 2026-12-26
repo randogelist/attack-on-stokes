@@ -205,3 +205,7 @@ import Spine.WXLimit
 import Spine.WXOpen
 import Spine.WXRay
 import Spine.WXNonzero
+import Spine.SunKernel
+import Spine.SunNegative
+import Spine.SunBalance
+import Spine.SunVariance

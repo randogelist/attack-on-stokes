@@ -691,4 +691,22 @@ theorem target_of_sun_full (h : CX_SUN_1_FULL) :
 #print axioms odd_moment_of_sun_full
 #print axioms target_of_sun_full
 
+
+/-! ## Direct first-index route -/
+
+theorem sun_iff_uniform_variance : CX_SUN_1 ↔
+    ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      ∀ p : TrigPoly, oddCosInf α * sunVariance Γ p ≤ dirichletEnergy p := by
+  have he {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {Γ : Set ℝ} (had : Admissible α Γ) :
+      steklovEig 1 (symArcs α 2) ≤ steklovEig 1 Γ ↔
+      ∀ p : TrigPoly, oddCosInf α * sunVariance Γ p ≤ dirichletEnergy p := by
+    have hv : 0 < volume Γ := by
+      rw [had.2.2]
+      exact ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ha.1)
+    rw [symmetric_first_eq_oddCosInf ha, first_lower_iff_variance had.1 had.2.1 hv]
+  exact ⟨fun h α ha Γ had => (he ha had).mp (h α ha Γ had),
+    fun h α ha Γ had => (he ha had).mpr (h α ha Γ had)⟩
+
+#print axioms sun_iff_uniform_variance
+
 end SteklovOdd
