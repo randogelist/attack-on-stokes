@@ -1,0 +1,710 @@
+HITMAN B-TIER | ROUND 4 BATCH #12–22 (skip foundational hold #13)
+26 December 2026 11:30 CET cycle. All ten exact public roots open/no verified solution; exact-ID title PR queries empty, root proof/disproof paths 404 on upstream main; statement-only events not solutions. Primary literature scope retained, no claim of novelty or full root closure. Paper derivations and exact finite integer/finite-field computation only; no Lean compilation, new axioms, CI, lease, external submission, or frozen goal change.
+
+
+============================================================================
+
+# 12 Erdos1210.erdos_1210
+Page: https://lefttosolve.com/p/Erdos1210.erdos_1210
+R4-A05 — comparison with ordinary admissible-tuple capacity,
+new sharpening of shift-free finite CRT receiver. Let a(H)
+max cardinal of D⊆[1,H] missing a residue modulo every prime.
+Let K(H) max cardinal of R3 feasible B⊆[1,H] (each prime
+has some residue of occupancy ≤1). Clearly a≤K. For any B
+with k elements, every p>k misses a residue. For each
+p≤k select one residue with at most one element, delete its
+sole member if present. At most π(k) deletions total leave
+one ordinary admissible D: deletion cannot destroy any
+empty residue. Thus k−π(k)≤a(H). R2 uniform sieve gives
+K(H)≪H/log H, so PNT/Chebyshev yield
+ 0≤K(H)−a(H)≪H/log²H.
+This discrepancy is integrable under harmonic summation
+(no loss in leading loglog coefficient). For each shell
+B∩(2^j,2^(j+1)] same deletion, translating to interval
+length2^j, costs π(k_j)/2^j≪1/j² in weight, summable.
+Resulting shells individually admissible, NOT global.
+For each prefix h, B(h)≤a(h)+O(h/log²h). Exact Abel
+summation: Σ_{b∈B}1/b = B(H)/H+Σ_{h<H} B(h)/(h(h+1)).
+Therefore original uniform harmonic root follows from
+a(h)≤π(h)+O(h/log²h) at all h, or more generally
+ Σ_h (a(h)−π(h))_+/(h(h+1))<∞ plus boundary bounded
+(already by sieve). No justification for fixed dyadic
+mesh alone without interpolation. This isolates purely
+classical admissible tuple extremum as sufficient arithmetic
+target, not generic prime asymptotic. Converse from root
+not established because of CRT realization size.
+Primary Eric Li https://arxiv.org/html/2606.17955v2 §5–6
+coefficient2 barrier and conditional weakened second HL,
+no proof of sharp a(H). Previous CRT density and local
+offset bound retained; no native verification.
+REMAINING OBLIGATION: sharp summable surplus of admissible
+tuple extremum or directly weighted offset bound.
+NEXT MOVE: transfer improved admissible-diameter/weight
+estimates through exact deletion, no factor-two loss.
+
+============================================================================
+
+# 14 furedi-ruszinko-near-linear-six-point-avoidance
+Page: https://lefttosolve.com/p/furedi-ruszinko-near-linear-six-point-avoidance
+R4-A05 — rational quadratic-shell obstruction, dimension
+threshold exact. For any rational positive definite quadratic
+form Q on dimension d≥5 and positive rational R, the
+rational shell Q(x)=R contains genuine centered six-point
+hexagon. Meyer's theorem (indefinite rational quadratic
+form in ≥5 variables isotropic) on Q(x)−Ry² gives rational
+u with Q(u)=R (y≠0 by positivity). Restrict Q to rational
+polar-form orthogonal complement of u, dimension d−1≥4;
+append −3Ry² and again apply Meyer, obtaining w⊥u,
+Q(w)=3R. Put v=(w−u)/2. Then
+ Q(u)=Q(v)=Q(u+v)=R,
+and six ±u,±v,±(u+v) distinct since u,w independent.
+Clearing denominators and positive integer scaling produces
+infinitely many integral radii carrying such hexagons in
+every rational diagonal/asymmetric ellipsoid family.
+Translating into larger digit boxes preserves hexagon.
+Meyer classical, primary discussion
+https://link.springer.com/article/10.1007/s00222-021-01086-6.
+Does NOT rule out carefully selected integral radii,
+irrational forms or arbitrary shell subsets; it rules out
+a universal rational quadratic identity forbidding such
+six-point patterns on every level at d≥5.
+R4-A06 — sharp d=4 rational anisotropic example:
+ Q(a,b,c,d)=a²+b²+7(c²+d²).
+Suppose rational u,v nonzero form equal-norm hexagon.
+Clear denominators to integral. For first coordinate pairs
+U,V mod7, Q(u)=Q(v)=Q(u+v)=R gives squared lengths R,
+dot(U,V)=−R/2. Then det(U,V)²=3R²/4 mod7; 3 nonsquare
+forces R=0 mod7. −1 nonsquare forces U,V=0 mod7.
+Divide all three equal-norm equations by7: last two
+coordinates now carry norms mod7, same argument forces
+last pairs zero. Thus both u,v divisible7. Infinite
+descent impossible for nonzero integral vectors.
+Graph x↦Q(x) forbids nonconstant equal-opposite-sum
+hexagons by exact quadratic second differences. Encoding
+[m]^4 and one Q-coordinate up to O(m²) gives size m⁴
+in length O(m⁶) (exponent2/3, NOT improvement over known
+3/4). But gives sharp obstruction to dimension≥5
+rational quadratic-shell design and an explicit alternative
+small-dimensional arithmetic primitive.
+REMAINING OBLIGATION: strong digit alphabet capacity1
+(R3 exact equivalence), not shell choice alone.
+NEXT MOVE: test nonlinear or non-polynomial asymmetric
+alphabets and integral radius selection; preserve known
+3/4 lower, no unrestricted root closure.
+
+============================================================================
+
+# 15 Erdos930.erdos_930
+Page: https://lefttosolve.com/p/Erdos930.erdos_930
+R4-A05 — exact q-free kernel receiver, strengthening
+R3 shared-large-prime incidence. Take last interval I=[u,N],
+length L, earlier product A positive, and prime q≥2
+with A·∏I a qth power. Define
+ R_q(A)=∏_p p^(v_p(A) mod q),
+ S={p>L:v_p(A) nonzero mod q}.
+Each p>L divides at most one final member; cancellation
+forces exact bijection between S and primes p>L with
+nonzero valuation residue in final interval.
+Defective rows D (some p>L with nonzero residue) satisfy
+ |D|≤|S|≤log R_q(A)/log L.
+Thus by Xu Theorem1.2
+https://arxiv.org/html/2612.26206v1 (R3 explicit literature
+input, not independently audited/Lean), log R_q(A)≤C L
+for fixed C would allow omissions ≤C L/log L, forcing
+N=O_C(L). Then PNT gives prime>N/2 inside ORIGINAL
+last block (bounded height ratio), whose single occurrence
+contradicts qth power. Hence any counterexample sequence
+with L→∞ has log R_q(A)/L→∞ uniformly in q.
+Excludes preceding max endpoint B=O(L) even with arbitrary
+gap to final block (|S|≤π(B)), or m_prev log B=O(L)
+where m_prev total earlier length (R_q(A)≤A), or earlier
+blocks jointly near qth power up to exp(CL) kernel even
+if A enormous. No span premise. Separately BHP
+https://doi.org/10.1112/plms/83.3.532 gives prime in last
+block above N/2 when L≥C N^.525 large, ruling out that
+long-suffix subclass without Xu.
+
+R4-A06 — fixed affine-parametric subfamilies finite.
+Fix r blocks, affine starts a_i T+b_i (a_i≥0, not all zero),
+fixed lengths ℓ_i, disjoint and positive for large integer T.
+Product polynomial P(T)=∏_i ∏_{j=0}^{ℓ_i−1}(a_i T+b_i+j).
+Take one block of maximal positive slope a and lengthℓ.
+Same-slope blocks have disjoint intercept intervals, so
+cannot share roots. For each smaller positive slope a_j,
+a root −k/a of chosen block could coincide only if
+d_j=a/gcd(a,a_j)>1 divides k. Choose prime p_j|d_j,
+at most r−1 distinct selected primes. Inclusion–exclusion
+counts k among ℓ consecutive intercepts avoiding all
+at least ℓ∏(1−1/p_j)−2^(r−1)≥ℓ/2^(r−1)−2^(r−1).
+For ℓ≥2^(r−1)(2^(r−1)+3), at least three simple roots
+of P. Constant blocks nonzero factors only.
+For fixed prime q, curve Y^q=P(T) has genus≥1 by
+Riemann–Hurwitz (q=2 branch count even gives ≥4,
+q≥3 three simple branch points suffice); integral points
+finite by Siegel. Schinzel–Tijdeman
+https://matwbn.icm.edu.pl/ksiazki/aa/aa31/aa3129.pdf
+and standard superelliptic finiteness bound all exponents
+for this fixed polynomial, so only finitely many T yielding
+ANY perfect power. For r=2 with unequal slope, any six
+consecutive intercepts contain ≥3 avoiding one prime;
+equal slopes three suffice. Reparameterization T=f(t)
+does not evade finiteness in unbounded common parameter.
+Fixed slope/length only, no uniformity across families.
+Prior Bauer–Bennett length4 r≥3 examples
+https://personal.math.ubc.ca/~bennett/Erdos-Graham.pdf
+and length5 r≥5 DOI https://doi.org/10.1016/j.indag.2011.11.002
+show short-block infinitude. Tao https://arxiv.org/html/2603.27990v1
+Theorems1.9–1.10 counts type-F3 square products first
+block [1,a], last [b+1,c] by X^(1/2+o(1)), not complete
+long-length exclusion; exact identity a!c!/b!=y² iff
+a!b!c!=(b!y)². No generic finite-family proof claimed.
+REMAINING OBLIGATION: arbitrary varying sparse separated
+intervals of unbounded length with large q-free kernel.
+NEXT MOVE: restrict residual kernels using common
+prime incidence and interval lengths without fixed
+affine parameter or bounded span.
+
+============================================================================
+
+# 16 Grimm.grimm_conjecture
+Page: https://lefttosolve.com/p/Grimm.grimm_conjecture
+R4-A05 — exact all-start finite width verification extended.
+Fix K=60, L=lcm(1,...,59)=9690712164777231700912800.
+R2/R3 exact Hall maximal-valuation localization: if any
+all-composite block of width≤K fails matching to distinct
+prime factors, every row with a factor>59 has a private
+large prime (distinct from every other row's factors).
+Among smooth rows Hall deficiency T has fewer primes
+than rows. Select one row of maximal p-valuation per prime;
+some unselected row d has every prime power dividing
+distance to another selected row, hence d|L. Therefore
+a deficient block contains a divisor d of L, and its
+start a∈[max(2,d−59),d]. Test all such starts and all
+prefixes through width60, using incremental augmenting
+path matching of small-prime smooth supports; stop at
+first failure. If prefix contains a prime, no longer
+all-composite prefix at same start.
+R4 computation optimized factoring each neighborhood:
+for p≤59 visit only multiples using the low endpoint
+residue, divide residual by p until nondivisible,
+retain integer iff residual1. Exact prime supports as
+≤17-bit masks; all value operations BigInt. Enumerated
+1,769,472 divisors including1, all tested;
+61,455 divisors with ≥2 fully smooth rows in
+[max(2,d−59),d+59]; 3,685,530 candidate starts counted;
+66,115 first match failures; 3,418 DISTINCT failed
+prefixes, every one contains a prime by deterministic
+trial division (3931 values seen). ZERO all-composite
+deficient prefixes. Max implicated divisor6930, max
+deficient start6877. Thus EVERY start and width≤60,
+not merely n bounded; no Lean verification. Prior K50
+replay and external Laishram–Shorey
+https://www.isid.ac.in/~shanta/PAPERS/Grimm-IJNT.pdf
+different finite scope preserved. No general proof.
+R4-A05b — later same-cycle completed BIGINT K=70:
+L=lcm(1,...,69)=79,211,881,234,889,091,923,261,227,200;
+all 8,257,536 divisors (including1) streamed/tested.
+130,003 neighborhoods had ≥2 smooth rows,
+9,097,795 candidate starts, 114,728 first match failures,
+5,337 DISTINCT deficient prefixes, all contained a prime,
+ZERO all-composite failure. Largest implicated divisor12155,
+largest deficient start12100; 6062 values exact trial
+primality. Same exact coverage proof and residue sieve;
+19 small primes, masks exact. This upgrades scoped finite
+result to EVERY start and every k≤70, not native Lean.
+R4-A06 — fixed Hall support necessarily large.
+Minimal deficient subset T has s=|P(T)|=|T|−1 by
+minimality, where P union of its prime supports.
+No all-composite width can exceed O(n^.525) for large n
+by BHP prime in short intervals
+https://doi.org/10.1112/plms/83.3.532.
+For distinct A,B∈T, 0<|log(A/B)|≤k/n≪n^−.475.
+Express Λ=log(A/B)=Σ_{p∈P(T)} e_p log p, integer
+|e_p|=O(log n), nonzero. Matveev rational linear-form
+bound https://www.mathnet.ru/links/11696330cc866d273c92c771a63da235/im314_eng.pdf
+implies log|Λ|≥−C_s ∏ max(1,log p) loglog n (omit zero
+coefficients). Therefore any deficient T of FIXED s
+at large n satisfies
+ ∏_{p∈P(T)}max(1,log p) ≳_s log n/loglog n,
+some p≥exp(c_s(log n/loglog n)^(1/s)).
+Excludes constant-support deficiencies with all primes
+polylog n. s grows in general, so not uniform bound.
+Also |T|=2 impossible at every height: two distinct
+powers of same prime A<B imply B≥2A; Bertrand gives
+prime strictly between A and 2A≤B, contradiction.
+This arithmetic support condition mechanical complement
+to finite localization; no all-width result.
+REMAINING OBLIGATION: exclude arbitrary Hall deficiencies
+with width>70, variable s and large prime support.
+NEXT MOVE: grow exact finite width verification and
+improve support/height relation beyond fixed s.
+
+============================================================================
+
+# 17 Erdos11.erdos_11
+Page: https://lefttosolve.com/p/Erdos11.erdos_11
+R4-A06 — amplify finite-cover multiplicity into lower
+bound on required Wieferich labels. In inclusion-minimal
+finite cover by classes mod o_p=ord_{p²}(2) for distinct
+odd primes p, let B=#Wieferich labels. Let p be largest
+non-Wieferich label (if none, no bound needed).
+p|o_p, R3 top valuation multiplicity forces ≥p distinct
+top p-adic labels; all other such q must satisfy q>p
+because p|q−1 for q≠p, hence all others Wieferich.
+Thus p−1≤B, and EVERY non-Wief label≤B+1.
+For B≤32 the total reciprocal mass of non-Wief moduli
+is bounded by Σ_{p≤31 odd prime}1/(p ord_p2)
+=0.3016995... (orders 2,4,3,10,12,8,18,11,28,5
+for p3,5,7,11,13,17,19,23,29,31). R3 independent
+Wieferich replay to10^7 found only two p=1093,3511
+orders364,1755; all additional p>10^7 have o_p≥47
+since p²≤2^o−1. Therefore EVERY such cover with B≤32
+has mass≤0.3017+32/47<1, impossible. Need ≥33 distinct
+Wieferich labels, not just one new label.
+Stronger relative to published computational theorem:
+Dorais–Klyve 2011
+https://cs.uwaterloo.ca/journals/JIS/VOL14/Klyve/klyve3.html
+exclude any additional Wieferich p<6.7e15, so all
+Wieferich moduli≥106 (known two above also satisfy).
+For B≤73, non-W labels p≤74 have reciprocal sum
+0.3093348906659865... (extra (p,ord_p2):
+(37,36),(41,20),(43,14),(47,23),(53,52),(59,58),
+(61,60),(67,66),(71,35),(73,9)).
+Mass ≤0.309335+73/106<1. Hence ≥74 Wieferich labels
+needed relative to actual published computational bound;
+not independently replayed to that enormous limit.
+No assumption that known two must be present.
+R4-A07 — global top modulus restriction. For any odd
+ℓ^a at maximal valuation among moduli, at least ℓ labels
+have ℓ^a|o_q; except q=ℓ (only a=1) each label q≡1 mod
+2ℓ^a. If max label P, at least ℓ−1 distinct such q
+forces P≥2ℓ^a(ℓ−1)+1; if no exceptional q=ℓ, then
+P≥2ℓ^(a+1)+1. Thus largest odd prime factor of any
+cover order ≤sqrt(P/2)+O(1). Effective structural
+pruning in same finite-cover model, not pointwise tail.
+Sun–Zhao https://arxiv.org/html/2609.13894v1#S6
+density-one theorem and R3 finite-blocker extractor
+still not enough for unbounded exceptional n.
+REMAINING OBLIGATION: exclude covers with arbitrarily
+many W labels and unbounded blocker growth at exceptions.
+NEXT MOVE: use multiplicity/dependency graph plus
+Wieferich order mass estimate without arbitrary cutoff.
+
+============================================================================
+
+# 18 ErdosMoser.erdos_moser_conjecture
+Page: https://lefttosolve.com/p/ErdosMoser.erdos_moser_conjecture
+R4-A06 — exact Bernoulli quadratic lift, beyond R3
+m²|num(B_k/k). For hypothetical nontrivial solution
+p^a||m, R3 gives v_p(B_k/k)≥2a and p irregular, even
+r=k mod(p−1) in [2,p−3]. p≥37 by classical irregular
+prime table; B_2,B_4,B_6,B_8,B_10 numerators ±1 or5,
+so Kummer forces r≥12. In particular k≥12 and
+p−1∤k−2,k−4, thus B_{k−2},B_{k−4} p-integral.
+R3 exact Faulhaber normalized expansion:
+ S_k(m)/(mk)=B_k/k+
+ Σ_{j=2}^{k+1} binom(k−1,j−2) B_(k+1−j) m^(j−1)/(j(j−1)).
+j=2,4 vanish, j3 is (k−1)B_(k−2)m²/6,
+j5 is binom(k−1,3)B_(k−4)m⁴/20, valuation≥4a.
+For j≥6, von Staudt–Clausen bounds valuation≥
+(j−1)a−1−v_p(j(j−1))≥4a: for 6≤j≤36 no p-factor,
+for j≥37 elementary bound v≤j−6; B1 terminal safe.
+RHS m^(k−1)/k has valuation≥4a (k≥12,p≥37).
+Therefore EXACT stronger congruence
+  B_k/k ≡ −(k−1) B_(k−2) m²/6  (mod p^(4a)).
+Put U=(k−1)B_(k−2)/6 and b=B_k/(k p^(2a)).
+Then b ≡ −U (m/p^a)² mod p^(2a).
+If U unit, v_p(B_k/k)=2a exactly, square-class
+(−b/U | p)=1 required; Hensel gives exactly two possible
+unit residues m/p^a mod p^(2a), hence two m classes
+mod p^(3a). Sufficient unit check: p∤(k−1)(k−2)
+and adjacent even index r−2 not irregular (Kummer).
+Direct U-unit test avoids that sufficient premise.
+If U nonunit, still higher valuation≥2a+1, and
+min(v_p(B_k/k),4a)=min(2a+v_p(U),4a).
+This is a nontrivial arithmetic square-class obstruction
+and lifted m-residue filter. Cite Kellner
+https://pure.mpg.de/rest/items/item_3122423_1/component/file_3122424/content
+and https://arxiv.org/abs/math/0409223 for original
+higher irregular pairs; no priority or native claim.
+R4-A07 — exact illustrative p=37, a=1 replay.
+R3 requires k≡284 mod φ(37²)=1332. For t=0,...,36,
+r_t=284+1332t gives lifts mod φ(37³).
+BigInt S_{r_t}(37²) mod37^5, divide by37^4, multiply
+r_t^−1 mod37. Normalized Faulhaber at m=37² gives
+ b_t=B_{r_t}/(r_t 37²)≡4+21t mod37.
+Euler factors in Kummer are 1 mod37³ since r≥12.
+Similarly S_282(37²) mod37³ gives U=(283/6)B282≡16 mod37,
+invariant across t by Kummer (r_t mod37 fixed).
+Hence −b_t/U ≡ t+9 mod37. Unit m/37 requires nonzero
+quadratic residue, leaves EXACT 18 of 37 lifts:
+0,1,2,3,7,12,16,17,18,19,21,24,25,27,29,31,32,35.
+t28 yields zero and excluded for a=1, not necessarily
+a≥2. Replayed finite exact arithmetic; literature already
+excludes p37 as factor, so demonstration of filter,
+not new actual p37 solution exclusion.
+REMAINING OBLIGATION: eliminate every admissible even
+k,m satisfying four-moduli, higher Kummer, square residues
+and continued-fraction constraints, no finite extrapolation.
+NEXT MOVE: couple simultaneous m-residue classes across
+p|m to continued-fraction candidate interval.
+
+============================================================================
+
+# 19 wp-yau-s-conjecture-on-the-first-eigenvalue
+Page: https://lefttosolve.com/p/wp-yau-s-conjecture-on-the-first-eigenvalue
+R4-A04 — optimized ambient Rayleigh PSD receiver.
+On smooth connected closed orientable embedded minimal
+M^n⊂unit S^(n+1), n≥2, X position, N unit normal,
+A shape, D_jN=−A e_j. Suppose first eigenfunction u
+has positive eigenvalue λ<n, normalize ∫u²=1.
+Coordinate orthogonality ∫uX_i=0 since ΔX_i=nX_i.
+Ambient V=∇u,W=uX have componentwise mean0:
+∫V_i=∫u ΔX_i=n∫uX_i. Let
+ Z=uN−(∫uN)/Vol, m²=|∫uN|²/Vol.
+Each scalar component of V+tW+sZ is mean zero, so
+E−λ||·||²≥0. Integrated norms λ,1,1−m², cross norms0
+(pointwise V,W,uN orthogonal before centering).
+Define B=∫|A∇u|², C=∫⟨A∇u,∇u⟩, D=∫|A|²u².
+Ambient differential identity
+ D_j V=Hess_u(e_j)−u_j X+⟨A e_j,∇u⟩N;
+ use Gauss Ric=(n−1)I−A², Bochner to get
+ E(V)=(λ−n+2)λ+2B.
+E(W)=λ+n, E(Z)=λ+D.
+E(V,W)=−2λ using D_jW=u_jX+u e_j,
+∫u Δ_geom u=−λ; E(V,Z)=2C via div A=0 and
+∫u A:Hess u=−C; E(W,Z)=0 via tr A=0.
+Hence exact integrated matrix PSD:
+ [[(2−n)λ+2B, −2λ, 2C],
+  [−2λ,n,0],
+  [2C,0,D+λm²]].
+Optimize t=2λ/n,s=−2C/(D+λm²), with zero
+denominator forcing C=0 by PSD. Necessary:
+ 2B ≥ (n−2)λ+4λ²/n+4C²/(D+λm²),
+last term0 in degenerate case. In particular Choi–Wang
+λ≥n/2 implies B/λ≥n/2 plus signed-shape term
+(strict if λ>n/2). Since |A∇u|²≤(n−1)/n |A|²|∇u|²
+by tracefree A, obtain weighted curvature restriction
+on any low first eigenfunction. This is stronger than
+R3 trace-free Hessian energy alone but no contrary upper
+bound established. Literature Choi–Wang
+https://doi.org/10.4310/jdg/1214437788 and updated
+https://arxiv.org/abs/2405.20545. Standard identities
+paper receiver, not Lean source verification.
+
+R4-A05 — exact reflection invariant-sector reduction
+(classical Choe–Soret approach). If ambient great-sphere
+reflection σ preserves M, q=⟨a,X⟩ is eigenfunction n.
+On every component q>0 positive ground state identity
+ ∫(|∇φ|²−nφ²)=∫q²|∇(φ/q)|²≥0
+for compact support, extends H₀¹. Likewise −q on q<0.
+A smooth σ-odd u vanishes on q=0, so restrictions belong
+to H₀¹ by distance collar cutoff (u=O(dist), gradient
+error controlled on shrinking collars). No connectivity
+of each half assumed. Thus odd Rayleigh≥n. For λ<n,
+odd part of a λ-eigenfunction vanishes; all low eigenspace
+is σ-even. For all embedding-preserving great-sphere
+reflections, low eigenspace lies in generated G-invariants;
+exact invariant-sector Poincaré target. If closure of G
+acts transitively, no nonconstant invariant, hence λ1=n.
+For finite reflection groups Neumann fundamental piece
+still open in general. Primary Choe–Soret
+https://newton.kias.re.kr/~choe/eigenvalue9.pdf.
+Scoped repackaging, not novelty or general closure.
+R3 curvature pinching subcase and invalid 2025 variational
+minimum inference remain documented; no new full claim.
+REMAINING OBLIGATION: universal low-eigenspace curvature
+upper or invariant-sector coercivity under no symmetry.
+NEXT MOVE: compare curvature-weighted shape matrix and
+Dirichlet boundary transport without assuming minimization.
+
+============================================================================
+
+# 20 wp-selberg-s-1-4-conjecture
+Page: https://lefttosolve.com/p/wp-selberg-s-1-4-conjecture
+R4-A04 — exact parameter-free compact Robin equivalence
+on principal cover X=Γ(N)\H, N≥3. By R3 no residual
+positive exceptional eigenfunction (cusp constant zero).
+Fix truncated core Ω heights Y_c, cusp widths w_c.
+For H¹ core v with each boundary average0 and ∫Ωv dμ=0,
+write trace Fourier coefficients b_(c,k) (k≠0),
+κ=2π|k|/w_c, β₀=−1/(2Y_c)−κ K₀'(κY_c)/K₀(κY_c).
+Define threshold form
+ Q₀(v)=EΩ(v)−MΩ(v)/4+Σ_(c,k≠0) w_c β₀ |b_(c,k)|².
+φ(y)=sqrt(y) K₀(κ y)>0 solves
+ −φ''+(κ²−1/(4y²))φ=0.
+Ground-state integration exact:
+ ∫_Y^∞ (|h'|²+(κ²−1/(4y²))|h|²)dy
+ = β₀ |h(Y)|²+∫_Y^∞ φ² |(h/φ)'|²dy
+(first compact support, extend by form density).
+Equality with h=b φ/φ(Y), L² exponential tail. Thus
+the threshold extension minimizes E−M/4 for each trace,
+and global form is Q₀ plus nonnegative remainders.
+If Q₀≥0 for every such core v, no positive eigenvalue
+<1/4 by R3 cuspidality & global mean0. Conversely one
+smooth v with Q₀<0 extends by threshold exact tails to
+global H¹, L², meanzero Rayleigh<1/4, so essential
+spectrum [1/4,∞) and minmax give a positive discrete
+eigenvalue<1/4, violating literal root. Trace form extends
+by density (Bessel coefficients growth ~|k|).
+Exact equivalence at ONE fixed parameter1/4, not a
+weaker sufficient lower bound depending on unknown λ.
+Refs Bessel https://dlmf.nist.gov/10.32.E9,
+pseudo-Laplacian/automorphic background
+https://www.cmat.edu.uy/~lessa/rotation/bibliography/Inventiones_Mathematicae-Vol_108.pdf#page=92,
+essential spectrum Iwaniec IAS handout
+https://www.ias.edu/sites/default/files/video/ams/2001/Automorphic%20Forms/AutomorphicForms-Spectral_Theory_of_Automorphic_Forms_and_Analytic_Number_Theory-Iwaniec.pdf#page=6.
+
+R4-A05 — exact cell Hardy identity localizes negative
+term. Decompose Ω at common Y>1 into finite translates
+of truncated modular F_Y={|x|≤1/2,|z|≥1,y≤Y}.
+Pull functions v_j to F_Y (conformal Dirichlet invariant).
+Ground state φ=sqrt y gives
+ E−M/4=∫_{F_Y} y|∇(v_j/√y)|² dxdy+
+          ∫∂F_Y (ν_y/(2y)) |v_j|² ds.
+Vertical sides zero, top +1/(2Y) mass, lower unit-circle
+arc C outward normal −(x,y) contributes −1/2 trace
+mass. Sum over glued cells, top traces concatenate
+cusp circles; zero modes absent. Top correction
+β₀+1/(2Y)=−κ K₀'/K₀>0. Hence exact equivalence with
+ Σ_j ∫_{F_Y} y|∇(v_j/√y)|²
+ +Σ_c w_c Σ_(k≠0) κ(−K₀'/K₀)(κY)|b_(c,k)|²
+ ≥(1/2) Σ_j ∫_C |v_j|² ds
+for correctly glued meanzero core functions. Only
+modular-circle edges negative; cannot discard them
+nor infer from deck group symmetry. Potential native
+Hardy factorization and edge trace Gram receiver.
+Dirichlet cell λ_D>1/4 via same identity with trace0;
+can further reduce to fixed-cell Dirichlet-to-Neumann
+on glued skeleton, no global estimate supplied.
+
+R4-LIT — exact known finite-level unconditional result:
+Booker–Lee–Strömbergsson J London Math Soc 2020 Thm1.1
+https://uu.diva-portal.org/smash/get/diva2%3A1544083/FULLTEXT01.pdf
+DOI https://doi.org/10.1112/jlms.12349
+proves all Γ(N) with N≤226 and Γ₁(N) with N≤880 via
+rigorous Arb calculations (different Artin statement
+conditional). Finite-index covering inheritance yields
+every target congruence group containing such principal
+or Γ₁ group; no new theorem claim/Lean replay.
+General levels beyond known range remain open.
+REMAINING OBLIGATION: prove fixed Q₀≥0 at arbitrary
+principal level, equivalently explicit modular-circle
+trace inequality under gluing, or produce negative witness.
+NEXT MOVE: exact Hardy/trace Gram and deck-representation
+boundary assembly, not merely discard negative term.
+
+============================================================================
+
+# 21 legendre-conjecture-polynomials-over-finite-fields
+Page: https://lefttosolve.com/p/legendre-conjecture-polynomials-over-finite-fields
+Exact root: for all odd finite fields and all m≥1,
+each monic degree-2m block with top m coefficients fixed
+contains an irreducible; uniquely parameterized as g²+r,
+g monic deg m, deg r<m. R2/R3 character/variance receiver
+gives, with uniform proper-power mass bound B<q^m,
+ number of empty blocks ≤(1−q^(−m))(m−1)²/(1−B/q^m)²,
+ B≤2m τ(2m) q^(m/3).
+This uses classical function-field RH, actual
+Keating–Rudnick explicit formula (3.28)–(3.33):
+https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf
+and precise trivial-root cancellation derived R3.
+R4-A04 — explicit unconditional (classical Weil donor)
+large-field endpoint q≥m², UNIFORM in m.
+Under affine substitution F(t)↦a^(−2m)F(at+b),
+irreducibility and upper-coefficient block preserved;
+square center transforms to a^(−m)g(at+b).
+If g's translation stabilizer U⊆F_q has size u, then
+u|m: translation acts freely on geometric affine roots
+and preserves multiplicities, so orbit lengths u sum
+to m. Full affine stabilizer projects to subgroup of
+F_q× preserving U (conjugation of translations), kernel U.
+When u>1 this subgroup has ≤u−1 elements because map
+a↦a u0 for fixed nonzero u0∈U injects into U\{0}.
+When u=1, stabilizer size≤q−1, orbit≥q.
+When u>1, orbit≥q(q−1)/(u(u−1))≥q(q−1)/(m(m−1)).
+For q≥m², m≥2, both cases give orbit≥m².
+For m≥4, B/q^m≤4m²/q^(2m/3)≤4m^(2−4m/3)<1/m,
+hence #empty <m². For m=2, B≤3 (odd p, powers 2,4),
+q≥m² implies q≥5 and ratio<1/2. For m=3, B≤6 for
+p≠3 or ≤2q+4 for p=3; q≥9 gives ratio<1/3.
+Thus again #empty<m². Affine orbit of ANY empty block
+would have ≥m² elements, contradiction. m=1 elementary.
+Consequently q≥m² suffices, not only unspecified
+fixed-degree large q. More general q and degree:
+minimal required empty orbit bound is
+ min(q,q(q−1)/(u(u−1))) with u allowable p-power |m
+(and u=1 branch q), sharper than triangle Weil bound.
+This is a genuine new uniform receiver in this dossier,
+no claim of novelty over finite-field literature. Public
+root cites Bank–Bary-Soroker–Rosenzweig
+https://arxiv.org/abs/1302.0625 for fixed-degree large-q
+and Chen's small cases; exact full half-length remains open
+especially fixed q small and unbounded m.
+
+R4-A05 — CLOSE m=4,5,6,7 ALL odd q on paper + finite
+exact modular arithmetic, extending R3 m=3. For p∤m
+translation normalization unique (trace zero), so affine
+orbit size=q*(scale orbit size); if p|m use U above.
+Sharper B from R2 term-by-term:
+m4 B≤7 all odd chars (e=2,4,8);
+m5 B≤8 except p5, then B≤6+2q;
+m6 B≤16 except p3, then B≤12+4q²;
+m7 B≤10 except p7, then B≤8+2q.
+Check every case:
+• m4: q≥11 gives #empty<q by B7. q=3,5,7,9 finite.
+• m5: p≠5, q≥17 gives #empty<q. p5, q≥125 gives
+orbit≥q/5>16; q25 if u=5 orbit≥25·24/(5·4)=30>16,
+otherwise q; B bound gives ≤16 empties at q25.
+Finite q3,5,7,9,11,13 only.
+• m6: p≠3, q≥27 gives #empty<q. p3, q≥81
+orbit≥q/3≥27>25; q27 if u=3 orbit≥27·26/6=117>25,
+otherwise q; B bound gives ≤25 empties there.
+Finite q3,5,7,9,11,13,17,19,23,25.
+• m7: p≠7, q≥37 gives #empty<q. p7, q≥343 gives
+orbit≥q/7≥49>36; q49 if u=7 orbit≥49·48/(7·6)=56>36,
+otherwise q; B bound gives ≤36 empties there.
+Finite q3,5,7,9,11,13,17,19,23,25,27,29,31.
+Exact replay in attached file
+https://github.com/randogelist/attack-on-stokes/blob/393451b880d7c7c91be06b47daf3c3d15e35b62e/Hitman-list/B-Tier/R04-21-finite-fields-replay.txt
+contains all executed code and expected counts.
+Use prime fields, F9=F3[T]/(T²+1), F25=F5[T]/(T²−2),
+F27=F3[T]/(T³−T−1), moduli irreducible, inverse table
+checked. Rabin irreducibility criterion exactly tested
+with modular polynomial multiplication/exponentiation
+and Euclidean gcd. For m4,5 test every normalized
+scaling representative (q5 char5 no trace normalization,
+still all blocks through scaling); for m6,7 use
+K=floor((m−1)² q^(2m)/(q^m−B)²) exact integer bound.
+If p∤m and q*(scaleorbit)>K, orbit cannot be empty.
+For normalized top coefficients, scale stabilizer of
+order s divides q−1, each nonzero coefficient at gap
+j is invariant only if s|j. Thus enumerate candidate
+supports j multiples of divisor s with q(q−1)/s≤K.
+For q>K/2, q−1>m only fully scale-invariant (zero
+normalized top) can have orbit≤K. For p|m small fields
+enumerate all top coefficient codes and mark exact
+full affine orbits; test every orbit≤K.
+Actual retained reps / low-code attempts by m and q:
+m4 q3: 18/164, zero failures
+m4 q5: 40/332, zero failures
+m4 q7: 68/670, zero failures
+m4 q9: 104/880, zero failures
+m5 q3: 45/428, zero failures
+m5 q5: 790/8047, zero failures
+m5 q7: 411/4074, zero failures
+m5 q9: 833/8446, zero failures
+m5 q11: 1481/15056, zero failures
+m5 q13: 2399/24749, zero failures
+m6 q3: 138/1814, zero failures
+m6 q5: 815/9581, zero failures
+m6 q7: 140/2206, zero failures
+m6 q9: 23/789, zero failures
+m6 q11: 6/86, zero failures
+m6 q13: 1/3, zero failures
+m6 q17: 1/20, zero failures
+m6 q19: 1/21, zero failures
+m6 q23: 1/213, zero failures
+m6 q25: 1/8, zero failures
+m7 q3: 378/4844, zero failures
+m7 q5: 3940/53957, zero failures
+m7 q7: 141/2434, zero failures
+m7 q9: 185/3731, zero failures
+m7 q11: 6/348, zero failures
+m7 q13: 7/296, zero failures
+m7 q17: 1/26, zero failures
+m7 q19: 1/29, zero failures
+m7 q23: 1/30, zero failures
+m7 q25: 1/633, zero failures
+m7 q27: 1/30, zero failures
+m7 q29: 1/3, zero failures
+m7 q31: 1/44, zero failures
+Totals 11980 tested reps, 143992 witness tests,
+zero failures. For pruned m6,7 full orbit coverage
+proof independent of computational counts. Every
+retained positive witness exactly verified, no heuristic
+or probabilistic rejection. This closes degrees8,10,12,14
+on paper/computation relative to classical Weil theorem.
+No Lean build, no full theorem claim. Existing small-degree
+literature may overlap these cases; no priority claimed.
+REMAINING OBLIGATION: fixed small q with m≥8, more generally
+q<m² outside proved finite m cases. Actual arbitrary-degree
+root not solved; exact native checker remains separate.
+NEXT MOVE: use orbit size and stabilizer classification
+to reduce high-degree finite searches, and derive individual
+character cancellation for small orbits beyond variance.
+
+============================================================================
+
+# 22 pythagorean-triples-that-survive-one-application-of-euler-s-p-0075
+Page: https://lefttosolve.com/p/pythagorean-triples-that-survive-one-application-of-euler-s-p-0075
+R4-A04 — rule out EVERY pair of singleton residual
+radicals, not just all-three singleton. Use R2 primitive
+triple A²+B²=C², pairwise coprime radicals R_i,
+F_i=φ(R_i), Q_i=A_i²/R_i, R×F=t(Q_A,Q_B,−Q_C),
+t nonzero integer for an atypical first survivor.
+All R_i>1 already proved R2. If both legs singleton
+R_A=p,R_B=q, corresponding cross product third component
+p(q−1)−q(p−1)=q−p, so |p−q|=|t|Q_C≥C,
+impossible since p≤A<C and q≤B<C.
+If one leg and hyp singleton, say R_A=p,R_C=r,
+then cross second component r(p−1)−p(r−1)=p−r,
+so |p−r|=|t|Q_B≥B.
+Observation every prime factor of a primitive leg is
+strictly SMALLER than the opposite leg. Parametrize
+odd leg A=M²−N²=(M−N)(M+N), even B=2MN,
+M>N≥1, gcd1, opposite parity. Prime divisors of odd leg
+≤M+N<2MN=B; prime divisors of even leg≤M<A (since
+A=(M−N)(M+N)≥M+N). Symmetric for labels swapped.
+Thus p<B. If p>r, |p−r|<B impossible. So r>p and
+r−p≥B ⇒ r>B. But w(R_C)=1−1/r>w(R_A)=1−1/p,
+and positive weighted average equation forces
+ w(R_B)>w(R_C). Every prime divisor q of R_B must
+then exceed r (otherwise w(R_B)≤1−1/q≤1−1/r).
+Contradiction q≤B<r. Other leg symmetric.
+Hence any atypical first-φ survivor must contain at
+least TWO composite residual radicals (meaning products
+of ≥2 distinct primes), and the third is nonempty:
+at least FIVE distinct residual primes, all disjoint.
+In particular primitive triples with ω(ABC)≤4 admit
+only trivial all-shared-support first survivors, for
+ALL scales (R2 exact signature realization).
+Additional immediate subcase: if hypotenuse C prime,
+then nonempty R_C=C and all primes in either leg <C,
+so w(R_A),w(R_B)<w(R_C), impossible. Thus all primitive
+triples with prime C satisfy universal second iteration
+implication at every scaling. Doesn't exclude a general
+C composite with ≥5 residual primes.
+
+R4-A05 — strict finite extension of R2 primitive
+parameter scan: exact arithmetic M=1001..2000, N<M
+opposite parity and coprime. A=M²−N²,B=2MN,C=M²+N².
+Sieve SPF to8,000,000; generate every nonempty residual
+radical by subset product with stored φ and prime count.
+Map C-deficits C²/R_C·(R_C−F_C) to residual data;
+for each leg radical pair compute exact A/B-deficit sum
+and look up equality. Skip both legs singleton by new
+proved obstruction; no numeric search over common scale.
+All squared quantities≤(8,000,000)²<2^53 and divisions
+exact, no floating tolerance. 608,294 NEW primitive
+triples; 138,046,640 pair lookups, 9,036,570 singleton
+leg-pairs skipped; zero raw matches. Together with
+R2 M≤1000 (202,861 triples), exact scan of 811,155
+primitive triples through M=2000, all scales covered.
+No arbitrary M proof, no native certification.
+Reproducible algorithm: SPF smallest prime factor each
+n≤2·Mmax²; distinct support of each A_i; start subset
+list (R,F,k)=(1,1,0); for each prime p append products
+(Rp,F(p−1),k+1), remove empty. C map injective by R2
+w injective on supports. Compute deficits separately,
+sum positive leg deficits and compare map exactly.
+As R3, if actual minimal-scale signature survivor
+has differential first φ-prime supports, Dirichlet scale
+saturation supplies genuine root counterexample;
+first φ equality alone not sufficient. No match here.
+REMAINING OBLIGATION: unbounded primitive radical
+signatures with ≥5 disjoint residual primes and two
+composite radicals; exclude differential H-support.
+NEXT MOVE: exploit opposite-leg prime bounds for
+cross-product normality and structural minimum
+residual-support patterns; no all-depth extrapolation.
