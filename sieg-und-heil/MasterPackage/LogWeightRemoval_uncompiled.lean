@@ -259,13 +259,13 @@ theorem LOG_WEIGHT_REMOVAL
       · fun_prop
       · norm_num
     have hE : ∀ᶠ t in 𝓝 (1 : ℝ), l < σ / (2-t)^k :=
-      hc.tendsto.eventually (gt_mem_nhds (by
-        simpa only [show (2 : ℝ) - 1 = 1 by norm_num, one_pow, div_one] using hl))
+      (tendsto_order.1 hc.tendsto).1 l (by
+        simpa only [show (2 : ℝ) - 1 = 1 by norm_num, one_pow, div_one] using hl)
     obtain ⟨a,ha,ha1,hlA⟩ := exists_unit_left_of_eventually _ hE
     have hlim : Tendsto (fun X : ℕ => normalizedMass P w X / (2-a)^k)
         atTop (𝓝 (σ/(2-a)^k)) :=
       hMass.div_const ((2-a)^k)
-    filter_upwards [hlim.eventually (gt_mem_nhds hlA), hsand a ha ha1] with X hX hB
+    filter_upwards [(tendsto_order.1 hlim).1 l hlA, hsand a ha ha1] with X hX hB
     exact hX.trans_le hB.1
   · intro u hu
     have hc : ContinuousAt (fun t : ℝ => σ / t^k) 1 := by
@@ -273,7 +273,7 @@ theorem LOG_WEIGHT_REMOVAL
       · fun_prop
       · norm_num
     have hE : ∀ᶠ t in 𝓝 (1 : ℝ), σ/t^k < u :=
-      hc.tendsto.eventually (lt_mem_nhds (by simpa using hu))
+      (tendsto_order.1 hc.tendsto).2 u (by simpa only [one_pow, div_one] using hu)
     obtain ⟨a,ha,ha1,huA⟩ := exists_unit_left_of_eventually _ hE
     have hlim : Tendsto (fun X : ℕ =>
         normalizedMass P w X / a^k + earlyBudget a k X)
@@ -281,7 +281,7 @@ theorem LOG_WEIGHT_REMOVAL
       have h := (hMass.div_const (a^k)).add
         (earlyBudget_tendsto_zero a ha1 k)
       simpa only [add_zero] using h
-    filter_upwards [hlim.eventually (lt_mem_nhds huA), hsand a ha ha1] with X hX hB
+    filter_upwards [(tendsto_order.1 hlim).2 u huA, hsand a ha ha1] with X hX hB
     exact hB.2.trans_lt hX
 
 #print axioms earlyBudget_tendsto_zero
