@@ -1,0 +1,428 @@
+HITMAN B-TIER — ROUND 7 FIRST BATCH #01–11 (archived #05 skipped)
+26 December 2026, 19:00 CET wake, exact public roots all open, zero active
+agents at selection. Direct main proofs/disproofs all 404; 22 matching PRs
+checked (including #02 R1.H1 and #10 R1.H1 proof proposals, not full roots).
+Exact statements from upstream/LTS; previous declarations preserved.
+Paper mathematics and exact finite numerical bounds only. No Lean, CI,
+leases or external submissions. Frozen project goal unchanged.
+
+===========================================================================
+#01 — the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+R7-A09. Exact determinant-changing steering with NO valuation restriction.
+At n=q+2, q-core (a,b,c repeated q), centered. A=a−c,B=b−c,
+A+B=−nc. R6 physical T(A,B)=(s A/(pq), B−(p−1)A/(pq)),
+s=q−p+1; new repeated value e=c+(p−1)A/(pq).
+For forbidden ell|n,s, normalize primitive admissible data so A
+is ell-unit (if not B≡−A also zero). T is safe iff
+v_ell(e)≥v_ell(s) per R6. Previously steering required
+v_ell(s)≤v_ell(n), now remove it.
+In coordinates (A,c), physical R gives A'=-A/q, c'=c+A/q,
+so z=c/A ↦−q z−1 exactly. R5 mixed map M=L^-1 C has
+A'=A/p, B'=B+(p−1)A/p, c'=c, hence z↦p z.
+Although the inverse of L need not be physically realized over Q,
+the actual physical maps L,R,C have determinants −1/q,−1/q,
+−1/(pq) respectively in (A,c) (same as gap coordinates) and
+coefficients in Z[1/pq]. Modulo any m coprime to pq, inverses
+realized by positive powers in finite matrix group; hence M
+and its inverse are realized by physical words modulo m.
+At each ell|n, centered relation B≡−A and these invertible maps
+preserve unit A (their first-coordinate multipliers are units
+on that line). Therefore affine chart valid along the modular word.
+The commutator M R M^-1 R^-1 translates z↦z+(1−p) exactly in
+affine map algebra. Let m=∏_{ell|n,s, ell forbidden}ell^v_ell(s),
+with NO relation between v_ell(s) and v_ell(n). As s=n−p−1,
+p≡−1 mod ell, so 1−p≡2 is unit (n odd).
+Positive powers of commutator realize every translation mod m.
+Steer any admissible q-core to z≡−(p−1)/(pq) mod m so e≡0 mod m,
+then T safe at all forbidden determinants by R6. At forbidden
+ell not dividing n, all-equal nonzero residue contradicts
+centering; at ell|n not dividing s, determinant is unit.
+Intermediate averaging preserves the safety property as R6.
+This works for all odd primes p<q and every forbidden valuation,
+including high ell-powers, not only q=p+2 low valuations.
+Finite physical word length and rational height depend on m;
+modular surjectivity does not force any exact rational zero
+A+B=0. Exact critical consensus and wide-tail attachment remain.
+Root https://lefttosolve.com/p/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028 .
+Donors R5-A07 and R6-A08, no compilation.
+
+===========================================================================
+#02 — minc-lih-wang-permanent-convexity-inequality
+R7-A04. Half-chord for opposite-pair cores with pairwise EDGE-DISJOINT
+negative simple cycles, even if they share vertices.
+Use R6 coefficient expansion: selected paired row/columns give
+degree-2 bipartite multigraphs, each doubled edge e weight 2D_e²,
+each simple length-2l cycle weight 4^l product_e D_e; normalized
+coefficient denominator (n)_(2k) for k paired rows and columns.
+Let w_k=(t−t^(2k))/(n)_(2k), 0<t≤1/2, k≥1.
+Aggregate each negative square C together with the two full alternating
+double-matchings on its four vertices. Such blocks are identifiable
+uniquely because every constituent edge belongs to at most one negative
+cycle and selected blocks are vertex-disjoint. Replacing with the
+square or either matching preserves occupied vertices and other blocks.
+If P=prod_C |D_e|≤1, the alternating matchings have summed weight at
+least 8P by AM–GM, so negative aggregate magnitude b_C≤8P.
+Long negative cycles retain b_C=4^l P. Other components are nonnegative.
+
+For every negative transformed configuration (odd number of negative
+components), choose one such C, replace it by an ordinary doubled edge
+e of C, distributing its charge in proportion to D_e²/Σ_C D². The
+result is positive and cannot create an accidental aggregate square:
+e belongs only to C and all other C vertices were freed.
+For a positive target Q at degree k, a possible source is uniquely
+specified by a negative C having exactly one ordinary doubled edge e
+in Q, all other C vertices free. Its charge/weight ratio is bounded by
+ d_C w_(k+Δ)/w_k, Δ=l−1, d_C=b_C/(2Σ_C D²).
+For a square d_C≤1, for l≥3 AM–GM gives d_C≤4^Δ/(Δ+1),
+in either case ≤(2Δ−1)!. Write R=n−2k; if eligible then R≥2Δ.
+Since (t−t^(2k+2Δ))/(t−t^(2k))≤2,
+ ratio≤2d_C/(R)_(2Δ)≤2(2Δ−1)/(R(R−1)).
+The cycle has exactly 2Δ−1 free-free edges (three incident to endpoints
+of e). These free-free edge sets are disjoint among candidate negative
+cycles. If u,v are counts of free row/col pairs then u,v≤R/2.
+All incoming charges therefore total ≤2uv/[R(R−1)]≤1 for R≥2;
+R<2 has no eligible source. Every negative paid. At t=0 equality.
+Thus an arbitrary number of edge-disjoint unbalanced cycles is allowed,
+strictly beyond one cycle and beyond vertex-disjointness. Includes
+signed cactus supports (cycle blocks edge-disjoint), dense configurations
+with negative cycles meeting at vertices; positive cycles may overlap.
+Bounded negative-cycle edge multiplicity m multiplies free-edge budget
+by m, giving additional sufficient sparse-free-edge criteria.
+Overlapping negative squares require a new aggregation scheme; general
+signed and nonpaired matrices still open. Full WX02 unchanged.
+Root https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality ;
+R6-02-paired-sign-and-finite-WX.txt exact expansion and finite grid donor.
+PR https://github.com/lefttosolve2/open-math-agents/pull/367259 is
+a descendant R1.H1, not a root solution; no native verification here.
+
+===========================================================================
+#03 — oeis-a351984
+R7-A10. Det2 order10 maximizer pruning using near-kernel eigenvector.
+R6 score witness 56099 and determinant pruning imply a det±2
+maximizer has M=51..59 entries, mixed row degrees r_i∈{5,6},
+P9²>224360 (P_j product j largest singular values).
+Set u=(250+11(M−50))/10≤s1² and b=s9². If b≤21/10,
+AM–GM gives P9²≤u·(21/10)·((M−u−21/10)/7)^7:
+monotonic in b up to (M−u)/8; decreasing in s1² on the allowed
+range. Independently exact checked for M51..59 using
+ R=250+11(M−50), num=21R(10M−R−21)^7, den=100·70^7.
+Maximum numerator 182811489611520000000 at M59;
+den=823543000000000 and 221982·den=182811722226000000000.
+Hence P9²<221982 contradiction; s9²>2.1.
+Symmetric A, unit eigenvector v for smallest-magnitude eigenvalue
+λ, |λ|=2/P9<.005. Its adjugate equals ±P9 vv^T + R0 with
+||R0||op=2/s9<√2. Exact order9 binary max determinant 144 gives
+ |v_i|²≤(144+√2)/√224360<.308; last using 145415² <
+224360·308², √2<1.415. Thus |v_i|<.555.
+For row Hamming distance d_ij, spectral decomposition implies
+ d_ij=||A(e_i−e_j)||²≥2.1(2−(v_i−v_j)²).
+d=1 impossible (requires difference²>1.5238, but ≤4·.308).
+d=2 requires difference²>22/21, opposite signs and v_i²+v_j²>11/21;
+two disjoint d2 edges impossible, triangle impossible by signs.
+Thus d2 graph is a star; all vertices of this star have the same
+row degree, since d2 even and degrees only 5/6. If it has 3 leaves,
+take center positive c<.555; each leaf magnitude>1.023−c.
+Total four coordinate squares≥.555²+3(.468²)=.965097
+(the quadratic decreasing for c≤.555). Signed sum of star
+coordinates≤4c−3.069≤−.849. Eigen-equation summed over rows is
+Σ_i(r_i−λ)v_i=0. Star term ≤−4.995·.849<−4.24;
+remaining six absolute contribution ≤6.005√[6(1−.965097)]<2.75,
+contradiction. Therefore d2 graph empty, one edge, or two-edge path.
+All d≤3 edges cross sign (d3 needs difference²>4/7); d3 edges
+cross degrees by parity. d4 requires difference²>2/21>.09; in any
+same-degree group with v values within interval width .3,
+pairwise row distances≥6. Weight6 such group has ≤5 rows and
+weight5≤6 by double-counting Hamming distances (upper 2.4m² or
+2.5m² respectively, lower 3m(m−1)).
+Source exact order9 bound: Ziegler, Lectures on 0/1-Polytopes,
+§5.2 https://page.mi.fu-berlin.de/gmziegler/ftp/archiv/067zeroone.pdf .
+Root https://lefttosolve.com/p/oeis-a351984 .
+Not an exclusion of all det2 matrices; unrestricted optimum/count open.
+
+===========================================================================
+#04 — squares-are-p-for-p-4-rudin-p-0098
+R7-A08. Modular-fiber tensor receiver, periodic uniform supports.
+For odd prime q>2√M and a fixed nonzero residue r, roots n∈[M,2M],
+n≡r mod q, write n=r+qk. Equality of two square pair sums implies
+q divides the difference of the k sums; absolute difference ≤2M/q<q,
+so sums equal, then sums of squares equal, hence same unordered pair.
+Each full residue fiber is thus Sidon in its square frequencies and
+Λ4 constant ≤2^(1/4) by Parseval. More generally gcd(2r,q)=1 and
+2M<q² suffices.
+Select S⊂QR*(F_q) with finite cyclic Λ(p) constant C_p, one square
+root r(s) per s. Retain all n in [M,2M] congruent to r(s).
+Let F_s(t)=sum of the coefficients times e(n² t) in that fiber.
+Exact translation identity F_s(t+j/q)=e(sj/q)F_s(t) gives
+∫|Σ_s F_s|^p≤C_p^p∫(Σ_s |F_s|²)^(p/2).
+Minkowski in L^(p/2) yields ||F||_p≤C_p(Σ_s ||F_s||_p²)^1/2
+≤2^(1/4) C_p ||a||₂ for 2<p≤4.
+Bourgain, Theorem 1 (bounded orthogonal selections) applies to the
+(q−1)/2 cyclic QR characters and gives |S|≫_p q^(2/p), C_p independent
+of q. Bertrand choose q~√M satisfying above. Thus ≫_p M^(1/2+1/p)
+retained roots, periodically distributed: every subinterval of length
+H≫q has count |S| H/q+O(|S|). Finite cyclic selection exponent is
+optimal for this uniform construction by evaluating equal coefficients
+at j=0. At p=4 avoid Bourgain: explicit R6 integer Sidon set fitting
+[0,q/4), some translate has ≫√q entries in QR by averaging; since
+pair sums have range <q, retained subset remains Sidon mod q.
+Both square-root residue choices can be kept for cost √2 in the norm.
+This enlarges the uniform periodic subclass, not a bound for arbitrary
+unrestricted supports or a claim of overall support-record.
+Primary Bourgain https://repo-archives.ihes.fr/FONDS_IHES/I_Prepublications/BOURGAIN/1984-1989/M_88_23/M_88_23_web.pdf
+Root https://lefttosolve.com/p/squares-are-p-for-p-4-rudin-p-0098 .
+
+===========================================================================
+#06 — Erdos1137.erdos_1137
+R7-A08. Deterministic isolated-prime sparse-progression CRT receiver.
+Let 0<b<q, gcd(b,q)=1, x>q, y=floor((x−b)/q). Suppose progression
+qn+b,0≤n≤y contains one prime m0=qn0+b>u/2, n0∈[y/4,3y/4],
+u>2√x, u<x, and π(x;q,b)+1≤(π(u)−π(u/2))/2.
+For primes ell≤u/2 not dividing q cover residue −b/q mod ell,
+which avoids n0. Any survivor has qn+b prime or 1, since x<(u/2)².
+For ell|q choose any residue avoiding n0. Cover each other survivor
+with one distinct prime ell∈(u/2,u], ell∤(n−n0): at most one ell
+forbidden for each target since |n−n0|≤y<x<(u/2)²; the surplus
+makes greedy assignment possible. Other residues avoid n0.
+CRT gives t such that all t+n, n≠n0, divisible by a prime≤u,
+while t+n0 coprime to their product P. Add auxiliary prime modulus
+r in (u+y+1,2(u+y+1)+2] requiring t+n0≡u+y+1 mod r.
+Linnik yields a prime p=t+n0≪(Pr)^L; p≥u+y+1 makes every other
+shift >u, so composite. Therefore neighboring prime gaps both
+≥y/4, and M(X) (max product)≥y²/16, at X=exp((L+1)u) for
+large u if log x=o(u), including next prime by Bertrand. This
+constructs an actual isolated prime, rather than a prime-free
+interval with no center. No independent probabilistic assumption.
+Ford sparse AP method https://www.ford126.web.illinois.edu/wwwpapers/gaps_siegel_note.pdf
+Theorem 1.1 uses all survivors covered. Conditional illustration:
+Gallagher (Ford Prop. 1.3) gives π(x;q,b)≪δ x/φ(q) if real χ of
+conductor q has zero 1−δ, χ(b)=1, x≥q^B; for hypothetical
+exceptional-zero sequence δ=q^(-o(1)) by Siegel. Choose fixed C>max(B,3),
+auxiliary prime modulus r~q^C with prescribed residue ≥q^C,
+Linnik produces prime p0≡b modq in [q^C,q^O(1)], x=2p0.
+Then u≈K δ x log x/φ(q) for large absolute K obeys u≫√x, u=o(x),
+logu~logq and prime surplus. Central n0 near y/2, m0>u/2.
+At X=exp((L+1)u), G2(X)≫logX·φ(q)/(qδ loglogX); for hypothetical
+δ≤log^(-k)q, k≥3, this exceeds known FMT chain scale by diverging
+factor even with φ(q)/q≫1/loglogq. This is conditional on such zeros
+and a sparse AP; no unconditional existence of these certificates.
+The Erdős root requires D(X)≫G2(X) in ratio tending infinity,
+since M≥G2². Actual comparative max-single-gap behavior still open.
+Root https://lefttosolve.com/p/Erdos1137.erdos_1137 .
+
+===========================================================================
+#07 — Erdos890.erdos_890.parts.a
+R7-A13. Exceptional-row upper sieve all fixed k, not just k=2.
+Fix k≥2. A good block has sum ω_k(n+i)≤k for k consecutive rows,
+ω_k counting distinct prime divisors>k. Smooth-only rows give
+O_k(polylog X) possibilities; otherwise each row has exactly one such
+prime, n+i=s_i q_i^e_i, s_i k-smooth. Any e_i≥3 contributes
+O_k(X^(1/3)) via convergent smooth Euler sums (R5).
+For e_i=2 fix s=s_i, n+i=s q², Y=√((X+k)/s).
+For s>√X sum over smooth s gives O_k(X^(3/8)) by factoring out
+s^-1/4 and summing s^-1/4 over k-smooth s. For s≤√X, Y≫X^1/4.
+Discard globally q_h≤(X+k)^1/24: O_k(X^1/24 polylog X) starts.
+Sieve variable q with primes 2k<ell≤z=Y^1/12. Need q≠0 and
+s q²+h−i≠0 mod ell, all h≠i. Root sets distinct; ν(ell)=
+k+Σ_{h≠i} χ_{−(h−i)s}(ell). Squareclass of s among finite possibilities,
+nonsquare characters mean zero by Mertens AP, square adds 1.
+Thus sieve dimension at least k uniformly s.
+Selberg denominator G(z)≫_k log^k z by restricting its positive
+Euler product to ell≤z^(1/(8k)); under normalized weights expected
+log divisor ≤(2k−1)/(8k)logz+O_k(1), so >1/2 mass ≤z.
+Error ≪z^6=√Y using |λ_d|≤d, ν(d)≤d. Count ≪_k Y/log^k X.
+Sum over s using Σ s^-1/2<∞. Total exceptional good blocks
+ O_k(√X/log^k X).
+Hence any good count ω(√X/log^k X) forces infinitely many
+all-exponent1 rows; no such lower bound proved.
+
+R7-A14. Uniform upper bound and finite-pattern compactness.
+For all-exponent1 rows fix k-smooth tuple s, CRT n≡−i mod s_i
+either incompatible or n=r+L t where L=lcm(s_i). For ell>2k
+distinct linear roots of prime quotient forms. Dimension-k Selberg
+in t interval of length Z=X/L+O(1) gives O_k(Z/log^k Z+√Z)
+for L≤√X, after globally discarding q_i≤(X+k+1)^1/12.
+For L>√X each of O_k(polylog X) tuples contributes ≤√X+1.
+Since Σ_s L^-a=∏_{p≤k}Σ_{A≥0}[(A+1)^k−A^k]p^-aA<∞ for a>0,
+sum shows good blocks ≪_k X/log^k X. Tail L>Y contributes
+O_k(X/(√Y log^k X)+√X polylog X), by L^-1≤Y^-1/2 L^-1/2.
+Positive limsup count·log^k X/X implies one FIXED compatible smooth
+tuple has positive limsup at same scale after deleting tail and
+finite pigeonhole; conversely such tuple suffices. Density-level
+finite-pattern compactness, not bare infinitude equivalence.
+Root https://lefttosolve.com/p/Erdos890.erdos_890.parts.a ;
+prior R6 Selberg weights. Cofinal existence still open.
+
+===========================================================================
+#08 — Erdos1184.erdos_1184
+R7-A10. Strict disjoint low-product prime witness hierarchy.
+Fix 1<α<2 and log n/log k→α. L=log(2/α).
+For j=1,2,4,8,... use disjoint prime-size bands
+ t=log p/log k ∈(α/(2j)+δ,1/j] for small δ>0, finite collection.
+Events E_j: row n+i contains ≥j distinct primes in band.
+Their product >k^(α/2+jδ) and ≤k; complementary factor<k
+because α/2>α−1, hence row k-smooth. Two distinct bands'
+witness products together exceed n+k=k^(α+o(1)); events disjoint.
+C_j count of these primes per row ≤2j−1 eventually. By R6
+uniform low-product factorial simplex law,
+ E binom(C_j,j)→[log((1/j)/(α/(2j)+δ))]^j/j!.
+Therefore fraction E_j≥moment/binom(2j−1,j), j=1 exact.
+Let δ↓0 then finite collection grow, obtaining unconditional
+ liminf smooth fraction ≥ Σ_{j=2^h,h≥0} L^j/[j! binom(2j−1,j)].
+In particular L+L²/6+L⁴/(24·35)+… strictly strengthens single band.
+Can instead use j_0=1, j_{r+1}=ceil(2j_r/α); next upper band
+≤α/(2j_r), so same proof with potentially larger series.
+Uniform on compact α intervals with finite chosen bands.
+No overlap loss or cancellations. Still not ρ(α)=1−log α
+(or all α>1); R6 Harman density range unchanged.
+Root https://lefttosolve.com/p/Erdos1184.erdos_1184 .
+
+===========================================================================
+#09 — Erdos686.erdos_686
+R7-A12. Eliminate a larger cubic asymptotic range.
+Fixed N≥2, put n/k³→κ>0 finite along hypothetical representations.
+For ε fixed, p∈[εk,k], higher-level carry j≥2 in v_p binom(n+k,k)
+requires p²|n+i for some 1≤i≤k. Then frac(n/p²)≥1−1/(ε²k)
+(up to endpoint). Count all integers d in [εk,k] satisfying this.
+For h≤H, f(d)=h n/d² has f''~_{ε,κ}h/k; van der Corput second
+derivative bound gives |Σe(f)|≪√(hk)+√(k/h).
+Erdős–Turán with H=floor k^(1/3) bounds exceptional d count
+O_{ε,κ}(k^(2/3)). Contributions from p≥εk, j≥2 are therefore
+O(k^(2/3)log k)=o(k). For p<εk levels j≤3 contribute ≤3θ(εk),
+j≥4 all p contribute O(k^(3/4)log k)=o(k). Level1 ≤θ(k).
+Let ε↓0: log small-prime part binom≤(1+o(1))k, improving R6.
+Stirling hence log L_{>k}(binom(n+k,k))/k≥2log k+logκ+o(1).
+R6 exact divisibility into difference window gives upper
+2log k+2log(κlogN/2)+3+o(1). Compare:
+ κ(log N)^2≥4e^(-3).
+This is strictly larger than R6 lower 4exp(−4−min(1,κ^(1/3))).
+Uniform on compact positive κ ranges; n/k³→∞ still open.
+
+R7-A13. Optional strict enhancement using a standard upper-bound sieve.
+For small fixed δ∈(0,1/4), p∈[(1−δ)k,k], first-level carry needs
+frac(n/p)≥2−k/p≥1−2δ. Sift integers d in the interval satisfying
+frac(n/d)∈[1−2δ,1), removing primes≤z=k^.01. For modulus q≤D=z²,
+write d=qu; f(u)=h n/(qu) has third derivative ~_κ hq³/k.
+Standard third derivative bound gives
+ |Σe(f)|≪_κ k^(5/6) h^(1/6) q^-1/2 + k^(2/3) h^-1/6 q^-1.
+Erdős–Turán H=k^.1: the count in each multiple-of-q progression is
+2δ·(δk/q)+r_q, |r_q|≪ k^.9/q + k^.85 q^-1/2 + k^(2/3)/q.
+Dimension-one Selberg sieve with support ≤z, |λ_d|≤1, lcm≤z²,
+gives #prime carries ≪δ² k/log k+Σ_{q≤D}3^ω(q)|r_q|,
+the error o(k/log k). Hence near k level1 weighted ≤Cδ² k;
+others ≤(1−δ)k+o(k). Choose δ small with Cδ<1/2.
+Then κ(log N)^2≥4 exp(−3+δ/2), strict further improvement
+relative to established vdc and Selberg estimates. No explicit optimal δ.
+Primary vdc method Graham–Kolesnik
+https://assets.cambridge.org/97805213/39278/excerpt/9780521339278_excerpt.pdf ;
+R6 exact difference-window comparison, Erdős–Straus
+https://renyi.hu/~p_erdos/1977-18.pdf .
+Root https://lefttosolve.com/p/Erdos686.erdos_686 .
+
+===========================================================================
+#10 — three-equal-sums-of-cubes
+R7-A11. Independent paper verification of pending R1, one-WX sparse
+Pell-norm candidate exclusion. Root asks absence of positive a,b,c,t
+with t³+a³=(t−1)³+b³=(t−2)³+c³.
+Let u=t−1≥1 (u=0 would make two positive cubes differ by 1).
+r=b−a>q=c−b>0 since if r≤q then b³−a³≤b³−(b−q)³<
+(b+q)³−b³, whereas first difference exceeds second by 6u.
+Both gaps ≡1 mod6 from cube congruence, r≥q+6, b>q+6.
+With d=(b+q)³−b³=3u²−3u+1, u>(q+1)b impossible:
+u(u−1)≥(q+1)²b² but d<7qb² using q<b and
+(7/3)q<(q+1)². q=1 gives u=b+1, b≥8, yet
+b³−(b−7)³−(3b²+9b+7)=6(3b²−26b+56)>0, impossible.
+So q≥7. First difference−d=6u≤6(q+1)b, first difference
+≥b³−(b−q−6)³. Rearrange
+ 18b²+[(q+6)³−q³]≤(6q²+42q+114)b,
+giving 3b<q²+7q+19.
+Put w=2u−1, y=2b+q. Exact discriminant condition becomes
+ w²−q y²=N_q=(q³−1)/3.
+w,y positive odd and b=(y−q)/2 satisfies q+6<b,
+3b<q²+7q+19. Remaining cube:
+ a³=b³−d−3(w+1).
+Conversely such Pell witness with positive cube a³ reconstructs
+collision by u=(w+1)/2, c=b+q, t=u+1. Therefore single arithmetic WX10:
+for each q≥7, q≡1 mod6 and each positive odd (w,y) satisfying
+displayed Pell norm and b range, b³−d−3(w+1) is NOT a positive cube.
+This is exact sufficient and necessary, with independently derived
+finite window; no further hidden analytic bridge.
+PR https://github.com/lefttosolve2/open-math-agents/pull/372083
+contains R1 and proposed H1 proof, not accepted root. Its finite
+range q≤50000 (reported in patch context) is weaker than previous
+R03 supplement q≤100000; no competing root submission. Preserve
+existing centered-mask and MeanSeparation routes.
+
+Novel uniform compression: q=D f² squarefree D. If D>1,
+α=w+fy√D∈O_{Q(√D)} has positive norm N_q, both embeddings positive.
+Thus α>√N_q and α≪q^(5/2). Principal ideals (α) have norm N_q;
+at most τ(N_q) ideals of that norm by splitting/ramification
+(count e+1 for split prime power, ≤1 for inert/ramified).
+Within each ideal generators of positive norm and totally positive
+differ by norm-one totally positive units, whose successive ratios
+≥(3+√5)/2 since integral trace≥3. Therefore O(log q) generators
+per ideal in allowed window, hence O_ε(q^ε) possible pairs uniformly.
+No assumption maximal-order coordinates equal the suborder; only
+integrality needed. If D=1, (w−fy)(w+fy)=N_q factorization gives
+≤τ(N_q) possibilities, unit-free. Across q≤Q only O_ε(Q^(1+ε))
+Pell-norm candidates for cubic test, rather than quadratic b
+scan per q. This is a count bound, not a guaranteed factoring/
+unit-solving time complexity. Exact candidate generation possible
+via ideals/generators within bounded window or Pell norm solvers.
+One-WX Strong paper candidate, not solved or Lean-certified.
+
+R7-A12. All-depth fixed-q local cube sieve.
+Every prime ell|q satisfies ell≡1 mod3: q divides (u³−(u−1)³),
+so neither base vanishes mod ell and ratio has nontrivial order3;
+ell=3 excluded by q≡1 mod6. Thus ell≥7.
+For fixed q and ell|q, Pell w²=q(2b+q)²+N_q has two unit
+analytic branches w_±(b) over b∈Z_ell by Hensel at w²≡−1/3 mod ell.
+w'_±=2q(2b+q)/w_±≡0 mod ell.
+Cube candidate F_±(b)=b³−((b+q)³−b³)−3(w_±(b)+1)
+satisfies F≡b³−C mod ell, C=3(w_±+1)≠0 (w≡−1 implies ell|4).
+For nonzero F mod ell, local cubeness iff cubic residue mod ell.
+For F≡0, b unit, F'≡3b²≠0, so F bijects b residue disk
+onto ell Z_ell; cubeness iff F=0 or valuation positive multiple
+of 3 and leading unit cubic. If n_i nonzero-admissible residues,
+n_z=#b³=C residues (0 or3), exact Haar density on each branch
+is [n_i+n_z(ell−1)/(3(ell³−1))]/ell: sum conditional probabilities
+(1−1/ell)ell^(1−3j)/3, j≥1.
+Smooth projective cubic A³−B³=−C T³ genus1 has three rational
+points at infinity; Hasse gives 3n_i+n_z≤ell−2+2√ell.
+Allowed residue fraction ≤(ell+4+2√ell)/(3ell), near 1/3 per
+large prime on each branch. CRT combines local filters, NOT
+independence of actual integer Pell candidates.
+Root https://lefttosolve.com/p/three-equal-sums-of-cubes .
+No WX10 proof.
+
+===========================================================================
+#11 — legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+R7-A10. Unconditional density-one gap class with ALL starts and lengths.
+Let T_H(a,b)=Σ_{x≤H} χ(x+a)χ(x+b). Average 2r moment over
+all a,b∈F_p. Expand ordered tuples x_i; each factorizes into
+[Σ_a Π_i χ(a+x_i)]². The all-even multiplicity tuples
+≤(2r−1)!! H^r contribute ≤p² each; otherwise one-variable
+Weil squared gives O_r(p). Hence
+ Σ_{a,b}|T_H(a,b)|^(2r)≪_r p² H^r + p H^(2r).
+For fixed d=b−a, changing a,b jointly by j shifts interval,
+|T_H(a+j,b+j)−T_H(a,b)|≤2|j|.
+If max_a |T_H(a,a+d)|≥H p^-η then ≥c H p^-η starts of this
+gap have |T_H|≥(1/2)H p^-η, for large H p^-η.
+Thus #exceptional gaps at length H is
+ ≪_r p^((2r+1)η) (p²/H^(r+1)+p/H).
+Fix α=.49, L=floor p^(α−η), r=3, sufficiently small fixed η>0.
+Then r(α−η)>1 and B_p={d≠0: max_a |T_L(a,a+d)|≥L p^-η}
+has size O(p^(.51+8η)). For each d not in B_p, ALL starts
+at length L have power saving. Every H≥ceil p^α splits into
+whole length-L blocks and remainder <L, so for all starts
+ |T_H(a,a+d)| ≤ H p^-η + L ≤2H p^-η.
+For any ε>0 choose η>0 small: O_ε(p^(.51+ε)) exceptional gaps.
+General α∈(0,1/2), choose r>1/α and η sufficiently small;
+bad gaps O_{α,ε}(p^(1−α+ε)), all H≥p^α.
+Unconditional much stronger than average for fixed starts, but
+not all gaps. R6 WX11 localized fourth moment now needs only
+d∈B_p, all other gaps covered. The exceptional set can contain
+adversarial d; no proof of remaining estimate.
+Weil mixed-character bound donor from R6:
+https://www.ias.edu/sites/default/files/math/csdm/11-12/jbourgain_on_the_hidden_shifted_power_problem.pdf .
+Root https://lefttosolve.com/p/legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111 .
+Strong one-WX retained, no full closure.
