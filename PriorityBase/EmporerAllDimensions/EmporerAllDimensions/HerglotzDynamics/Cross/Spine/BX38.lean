@@ -297,7 +297,6 @@ theorem rankTable_cost_limit (ε f : ℕ → Bool) {p : ℝ} (hp : 0 < p) :
     · intro n
       apply tendsto_const_nhds.congr'
       filter_upwards [eventually_gt_atTop n] with R hR
-      change rankWeight n * rankBit ε n = rankTerm ε p f (rankTable f R) n
       rw [← diagonal_term ε f hp n]
       simp only [rankTerm, rankLevel, rankTable, if_pos hR]
     · exact Eventually.of_forall fun R => term_bound ε f (rankTable f R) hp
