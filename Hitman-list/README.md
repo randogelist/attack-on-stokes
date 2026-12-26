@@ -1,12 +1,14 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 98 active targets (100 originally registered across 10 batches; 2 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
+**Branch:** main · **Register:** 96 active targets (100 originally registered across 10 batches; 4 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
 **Latest re-audit (26 December, 06:13 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Completed website and GitHub screening for all 100 original targets. #5 and #64 removed for reported external solutions. Of 98 active entries, 97 have no listed active agent; #26 has one active agent, no visible full root submission. All 98 have no matching public proof proposal found in the completed audit.
 
 **B-Tier round 1:** [mathematical prederivation and native-source preindex](B-Tier/README.md) for all 98 active targets at the 06:13 CET snapshot. Exact root IDs, concrete reductions, open obligations and candidate donors; paper level only, no CI or external solution submissions. The live register remains authoritative for later removals.
+
+**Interim literature audit (26 December, 07:30 CET):** #51 Harborth and #53 1/3–2/3 moved to the removal log on published full-solution claims; no assertion of independent proof verification or accepted LTS submissions. 96 remain active. Original 98-entry preindex preserved.
 
 ## Selection protocol
 
@@ -103,9 +105,7 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 
 | # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
 |---:|---|---:|---:|---|---|---|
-| 51 | [Harborth's conjecture](https://lefttosolve.com/p/wp-harborth-s-conjecture)<br>`wp-harborth-s-conjecture` | 93/100 | 69 | `OMA.S_wp_harborth_s_conjecture.main` | Yes | Integer Euclidean length / exact polynomial constraints |
 | 52 | [Woodall's conjecture](https://lefttosolve.com/p/wp-woodall-s-conjecture)<br>`wp-woodall-s-conjecture` | 93/100 | 74 | `OMA.S_wp_woodall_s_conjecture.main` | Yes | Directed cut and packing duality |
-| 53 | [The 1/3–2/3 conjecture](https://lefttosolve.com/p/Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3)<br>`Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | 94/100 | 84 | `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | Yes | Finite count / probability and order structure |
 | 54 | [The Berge–Fulkerson conjecture (Fulkerson 1971).](https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture)<br>`BergeFulkersonConjecture.berge_fulkerson_conjecture` | 91/100 | 92 | `BergeFulkersonConjecture.berge_fulkerson_conjecture` | Yes | Finite matching cover / linear constraints |
 | 55 | [Vizing's conjecture (1968).](https://lefttosolve.com/p/VizingConjecture.vizing_conjecture)<br>`VizingConjecture.vizing_conjecture` | 91/100 | 95 | `VizingConjecture.vizing_conjecture` | Yes | Cartesian graph product and covering bounds |
 | 56 | [Sheehan's conjecture (1977).](https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture)<br>`LovaszPlummerConjecture.sheehan_conjecture` | 94/100 | 65 | `LovaszPlummerConjecture.sheehan_conjecture` | Yes | Exact graph cycle constructions |
@@ -177,6 +177,9 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 
 - **#05** `Green55.green_55` — 94/100, 69 points; [problem page](https://lefttosolve.com/p/Green55.green_55). Removed 26 December 2026 at 06:11 CET: reported external solution; not handed out.
 - **#64** `Erdos661.erdos_661` — 94/100, 80 points; [problem page](https://lefttosolve.com/p/Erdos661.erdos_661). Removed 26 December 2026 at 06:11 CET: reported solved elsewhere, being checked.
+
+- **#51** `wp-harborth-s-conjecture` — 93/100, 69 points; [problem page](https://lefttosolve.com/p/wp-harborth-s-conjecture). Removed during 26 December 2026 07:30 CET cycle: Kintali, [Every Planar Graph has an Integral Drawing](https://hexagonmath.org/2612.03660v1), 18 December, explicitly claims full Harborth and stronger Kleber cases. Published external proof claim; no independent verification asserted; LTS root still open and upstream root paths absent.
+- **#53** `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` — 94/100, 84 points; [problem page](https://lefttosolve.com/p/Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3). Removed during 26 December 2026 07:30 CET cycle: [full proof claim](https://hexagonmath.org/2612.02085v2) and [formal verification report](https://hexagonmath.org/2612.03278v1), 17 December, with Kahn–Saks literature input and native_decide certificates; not replayed, not LTS acceptance or standard-axiom certification. LTS root still open and upstream root paths absent.
 
 Original entry numbers remain stable. Do not re-add these IDs unless the public report is withdrawn and both screening sources are rechecked.
 
