@@ -1,0 +1,63 @@
+HITMAN B-TIER | ROUND 3 | #01 supplement
+26 December 2026 · main · Supplement to R03-01-07.txt
+Paper derivation. The full endpoint remains open. No Lean check or claim of priority.
+
+#01   TWO-PRIME FINITE AVERAGING   |   EXACT SHORTEST LENGTHS
+OMA.S_the_sharp_threshold_for_finite_averaging_with_two_prime_grou_p_0028.main
+https://lefttosolve.com/p/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+
+BX01f   Let p<q be odd primes, n=q+2, and suppose some prime ℓ dividing
+n lies outside {p,q}. A move replaces any p or q entries by their mean.
+For every j≥0 there is an admissible centered integer vector whose
+shortest averaging word to zero has exactly j+1 moves.
+
+Put
+    εⱼ=(−1)^j,   xⱼ=(q^j−εⱼ)/(q+1),   yⱼ=−(q^(j+1)+εⱼ)/(q+1),
+    vⱼ=(εⱼ,yⱼ,xⱼ,…,xⱼ) with q copies of xⱼ.
+These are integers because q≡−1 modulo q+1. The sum is zero, a unit
+coordinate makes the shape primitive and xⱼ−yⱼ=q^j. For j≥1,
+(q+1)(xⱼ−εⱼ)=q^j−(q+2)εⱼ is nonzero modulo q. Thus the gcd of all
+differences is 1, also true for j=0. This verifies admissibility.
+
+For j≥1 leave εⱼ and one xⱼ untouched in a q-move. They equal −εⱼ₋₁
+and −yⱼ₋₁, and the remaining mean is −xⱼ₋₁. Up to permutation the
+output is −vⱼ₋₁. The base vector (1,−1,0,…,0) needs just one move.
+This gives a word of length j+1.
+
+For minimality, define U=(0,−q,1,…,1) and W=(q+1,−1,…,−1). Then
+    (q+1)vⱼ = q^j U + εⱼ W.
+Suppose j≥1 and a successful word has at most j moves. Its last move
+leaves at least two entries unchanged, so at least two entries were
+already zero. Let T be the prefix operator before this move and D the
+product of the prefix move sizes, with empty product 1. Then D≤q^(j−1)
+and DT has nonnegative integer entries with every row and column sum D.
+This follows by clearing each averaging matrix by its selected size.
+
+For w=DT W, every wᵢ≡−D modulo ℓ because the entries of W are all −1
+modulo ℓ. Thus no wᵢ vanishes. At a zero position of T vⱼ the displayed
+identity forces q^j to divide wᵢ. Since wᵢ≥−D>−q^j, each such wᵢ is at
+least q^j. Two positions require positive mass at least 2q^j. But the
+column sums give
+    Σᵢ max(wᵢ,0) ≤ Σᵢ (DT W₊)ᵢ = D(q+1) ≤ q^(j−1)(q+1) < 2q^j.
+Here W₊ takes positive parts coordinatewise. This contradiction proves
+the lower bound for words using either size. The case j=0 follows from
+nonconstancy.
+
+For p=29 and q=31 take n=33 and ℓ=3. This is the conjectured threshold
+dimension. Indeed ω(m)≤3 for m≤58, and ω(31)=ω(32)=1. Thus none of
+31≤m≤58 has ω(m)>m−29, giving C(29)=30 and M(29,31)=33 in the public
+definitions. The first three shortest lengths are 1, 2 and 3 for
+    ( 1,   −1,  0 repeated 31 times),
+    (−1,  −30,  1 repeated 31 times),
+    ( 1, −931, 30 repeated 31 times).
+No dimension-only cutoff on the number of moves can prove the upper
+bound by exhaustive search even in this one dimension.
+
+WX01   The upper threshold still requires some finite word for every
+admissible input above threshold, or a counterexample. An unbounded
+family of finite shortest lengths does not decide that quantifier.
+
+Public statement
+https://github.com/lefttosolve2/open-math-agents/blob/a992338afabc6389c119693fe24d569aa6f9f9ce/statements/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028.lean
+
+Remaining WX endpoints: 1

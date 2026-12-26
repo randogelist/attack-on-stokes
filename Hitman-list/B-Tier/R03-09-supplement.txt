@@ -1,0 +1,28 @@
+HITMAN B-TIER | ROUND 3 | #09 supplement
+26 December 2026 · main · Supplement to R03-08-18.txt
+Paper derivation. The full endpoint remains open. No Lean check or claim of priority.
+
+#09   ERDŐS 686   |   LENGTH FOUR ADDS NO MULTIPLIERS
+Erdos686.erdos_686
+https://lefttosolve.com/p/Erdos686.erdos_686
+
+BX09b   Put Pₖ(z)=∏_{i=1}^k(z+i). A witness for N≥2 consists of
+n≥0, m≥n+k and k≥2 with Pₖ(m)=N Pₖ(n). Every length-four witness
+gives a length-two witness for the same N.
+
+Set T(z)=(z²+5z+2)/2. This is integral since z(z+5) is even.
+Pairing the two outer and the two inner factors yields
+    P₄(z) = (z²+5z+4)(z²+5z+6) = 4 P₂(T(z)).
+The common factor 4 cancels. Since T(z+1)−T(z)=z+3, the transformed
+starts are nonnegative and T(m)≥T(n)+2. Thus a search for multipliers
+missed by the length-two Pell criterion can omit length four entirely.
+The implication holds for all N. It requires no classification theorem.
+
+WX09   For square multipliers missed at length two, find witnesses
+at length three or lengths at least five, or exclude every length for
+one multiplier. This reduction alone does not provide such a witness.
+
+Public statement
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/686.lean
+
+Remaining WX endpoints: 1

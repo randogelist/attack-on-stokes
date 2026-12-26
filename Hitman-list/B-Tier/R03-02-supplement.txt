@@ -1,0 +1,129 @@
+HITMAN B-TIER | ROUND 3 | #02 supplement
+26 December 2026 · main · Supplement to R03-01-07.txt
+Paper derivation. The full endpoint remains open. No Lean check or claim of priority.
+
+#02   LIH–WANG   |   UNIFORM CURVATURE IN A RELATIVE ENTRYWISE BOX
+OMA.S_minc_lih_wang_permanent_convexity_inequality.main
+https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality
+
+BX02f   Let A be a real doubly stochastic n by n matrix, n≥1, and J the
+matrix with entries 1/n. Put
+    X = n(A−J),     δ = max |Xᵢⱼ|,     V = Σᵢⱼ Xᵢⱼ²/n² = ‖A−J‖_F²,
+    P(t) = per(J+t(A−J))/per(J).
+If δ≤1/8, then for every real t with |t|≤1,
+    P″(t) ≥ V/4.                                                     (1)
+In particular, for all 0≤t≤1,
+    (1−t)per(J)+t per(A)−per(J+t(A−J)) ≥ per(J) t(1−t)V/8.         (2)
+Indeed P(t)−Vt²/8 is convex, so its values are bounded above by its
+endpoint chord on [0,1]. For the public statement take t=1−α≤1/2.
+No symmetry or positive semidefiniteness assumption enters.
+
+What changed. The earlier analytical note proved a half-chord bound
+for δ≤1/100. This extension combines its derangement estimate with
+a direct permutation estimate, choosing the better one degree by
+degree. The Round 3 Frobenius ball ‖A−J‖_F≤1/(32n) lies in this box
+because δ≤n‖A−J‖_F. For even n, a checkerboard perturbation with
+Xᵢⱼ=(−1)^(i+j)/8 has ‖A−J‖_F=1/8 for every n.
+
+Proof. Expand P(t)=E_π ∏ᵢ(1+tXᵢ,π(i))=Σ gₖtᵏ, with π uniform on
+permutations of n elements. Here g₀=1 and g₁=0. Write (n)ₖ=n!/(n−k)!.
+For 2≤k≤n, summing over ordered tuples of distinct rows and columns,
+    gₖ = Σ_{i distinct, j distinct} ∏ₐ X_{iₐ,jₐ} / [k! (n)ₖ].
+The denominator accounts for the ordering and the probability that
+the prescribed distinct images are realized.
+
+First estimate. In this formula take independent uniform ordered
+samples of k rows and k columns without replacement. Each paired
+entry has second moment V. Bound k−2 entries by δ and apply Cauchy–
+Schwarz to two entries. There are (n)ₖ² terms, hence
+    |gₖ| ≤ binom(n,k) V δ^(k−2).                                    (3)
+
+Second estimate. For arbitrary i, the distinctness indicator equals
+    Σ_{σ∈Sₖ} sgn(σ) ∏ₐ 1_{iₐ=i_{σ(a)}}.
+The sum factors over equal-value classes, and a class of size ≥2
+has cancelling signs. Insert this indicator on rows and on columns.
+A fixed point leaves a free label in a single factor. Its sum vanishes
+because X has zero row and column sums. For each surviving pair of
+permutations, independently label the row and column cycles. Again
+each edge has second moment V under uniform labels, so the same
+two-factor Cauchy–Schwarz bound holds even if some entries coincide.
+Let Dₖ(n) be the sum of n^(number of cycles) over the derangements of
+k letters. Summing the absolute bounds over cycle labelings gives
+    |gₖ| ≤ Bₖ(n) V δ^(k−2),
+    Bₖ(n) = Dₖ(n)²/[k! (n)ₖ] = (Dₖ(n)/k!)² / binom(n,k).             (4)
+For k=2,3 the surviving permutations are precisely the single cycles.
+It follows directly that
+    g₂ = nV/[2(n−1)],
+    g₃ = 2Σ Xᵢⱼ³/[3n(n−1)(n−2)],    |g₃| ≤ 4δg₂/[3(n−2)]
+when the indicated degrees exist.
+
+For k≥4 write Mₖ(n)=min(binom(n,k), Bₖ(n)). The first argument of
+this minimum increases with n. The second decreases, since Dₖ(n)/n^(k/2)
+is a sum of nonincreasing monomials and n^k/(n)ₖ is nonincreasing.
+The recurrence
+    D₀(n)=1,   D₁(n)=0,   Dⱼ(n)=(j−1)(Dⱼ₋₁(n)+nDⱼ₋₂(n))
+follows by inserting a distinguished letter into a cycle or forming
+a new two-cycle.
+
+For n≥3 the quadratic and cubic terms in P″ are at least
+    V · n/(n−1) · (1−1/[2(n−2)]).
+The loss from higher degrees is at most V times
+    L(n) = Σ_{k=4}^n k(k−1)Mₖ(n)/8^(k−2).                           (5)
+For n=1, V=0 and P is constant. For n=2, P″=2V. For 3≤n≤9 the
+quadratic and cubic lower coefficient minus (5) is as follows.
+
+    n       exact lower coefficient
+    3       3/4
+    4       13/16
+    5       875/3072
+    6       3669/10240
+    7       1094821/2211840
+    8       16077209/30965760
+    9       44817687/73400320
+
+For n≥10 the quadratic and cubic lower coefficient is at least 15/16.
+In the following table use (3) below the split s and (4) at or above s.
+The 0 in the third column means the lower range is empty. The recurrence
+evaluates every bound by integer arithmetic.
+
+    k     s    max binom(n,k), 10≤n<s      upper bound for both ranges
+    4    10               0                           2
+    5    10               0                           2
+    6    10               0                           8
+    7    10               0                          32
+    8    11              45                         119
+    9    13             220                         220
+   10    14             286                         759
+   11    16            1365                        1420
+   12    17            1820                        4996
+
+To reproduce each row, check that the last column U dominates the
+third, and that Dₖ(s)²≤U(k!)² binom(s,k). Degrees above n are absent.
+The last column costs 39698797/67108864 in (5).
+
+For k≥13 the two bounds give Mₖ(n)≤3^k. In fact, for n≤2k their
+geometric mean is Dₖ(n)/k! ≤ Dₖ(2k)/k!. Cycle counting gives
+    Σ_{j≥0} Dⱼ(2k) zʲ/j! = exp(2k Σ_{r≥2} zʳ/r).
+Each r-cycle contributes a factor 2k/r, with a factorial divisor for
+repeated cycles of the same length. At z=1/2 the nonnegative series
+gives Dₖ(2k)/k! ≤ 2^k exp(2k(log 2−1/2)) = (8/e)^k < 3^k.
+For n≥2k, Bₖ(n)≤Bₖ(2k)≤3^(2k)/binom(2k,k)≤3^k. The last inequality
+starts at k=5 with 252≥243 and follows by the ratio 4−2/(k+1)>3.
+
+Put x=3/8. The remaining cost is bounded by
+    Σ_{k≥13} k(k−1)3^k/8^(k−2)
+    = (3^13/8^11) [156/(1−x) + 25x/(1−x)² + x(1+x)/(1−x)³]
+    = 1717085871/33554432000.
+Subtracting the two costs from 15/16 leaves
+    9890795629/33554432000 > 1/4.
+This proves (1) and (2). The tables and sums were checked with exact
+integer fractions. The proof uses no matrix sampling.
+
+WX02   For general A, establish the half-chord inequality for
+0≤t≤1/2, or give a counterexample. The local curvature estimate
+does not control matrices outside the box.
+
+Public statement
+https://github.com/lefttosolve2/open-math-agents/blob/a992338afabc6389c119693fe24d569aa6f9f9ce/statements/minc-lih-wang-permanent-convexity-inequality.lean
+
+Remaining WX endpoints: 1
