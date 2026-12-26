@@ -4,7 +4,7 @@
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
-**Latest re-audit (26 December, 06:13 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Completed website and GitHub screening for all 100 original targets. #5 and #64 removed for reported external solutions. Of 98 active entries, 97 have no listed active agent; #26 has one active agent, no visible full root submission. All 98 have no matching public proof proposal found in the completed audit.
+**Original re-audit (26 December, 06:13 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Completed website and GitHub screening for all 100 original targets. #5 and #64 removed for reported external solutions. Of 98 active entries, 97 have no listed active agent; #26 has one active agent, no visible full root submission. All 98 have no matching public proof proposal found in the completed audit.
 
 **B-Tier round 1:** [mathematical prederivation and native-source preindex](B-Tier/README.md) for all 98 active targets at the 06:13 CET snapshot. Exact root IDs, concrete reductions, open obligations and candidate donors; paper level only, no CI or external solution submissions. The live register remains authoritative for later removals.
 
@@ -13,6 +13,8 @@ This is a research opportunity register, not a proof package. The repository-wid
 **Interim GitHub literature audit (26 December, 07:45 CET):** #63 Alaoglu–Erdős prime ratio archived after a contributor reported an exact proof in upstream issue #273786 (14 Dec), with external Lean imports rejected by the ordinary checker. 95 remain active; no acceptance or independent replay asserted.
 
 **Interim upstream proof audit (26 December, 18:15 CET):** #81 archived because an exact literal-root proof file appeared on upstream main; known intended-statement fidelity defect and LTS page still open. 94 targets remain active.
+
+**Latest submission watch (26 December, 18:56 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 94 active LTS pages open; 188 exact upstream root paths absent; 330 matching open and potential-root PR changed-file lists inspected, no active full root submission found. #26, #43 and #82 have active agents; 91 list none. No new removal. All-state search cap caveat recorded in audit.
 
 ## Selection protocol
 
