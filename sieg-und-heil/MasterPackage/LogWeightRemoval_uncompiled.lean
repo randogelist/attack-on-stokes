@@ -113,7 +113,7 @@ theorem earlyBudget_tendsto_zero (a : ℝ) (ha : a < 1) (k : ℕ) :
   have he : 0 < ε/2 := by linarith
   have hsmall : ∀ᶠ x : ℝ in atTop,
       ‖Real.log x ^ (k : ℝ)‖ ≤ (ε/2) * ‖x ^ (1-a)‖ :=
-    (Real.isLittleO_log_rpow_rpow_atTop (s := 1-a) (k : ℝ)
+    (_root_.isLittleO_log_rpow_rpow_atTop (s := 1-a) (k : ℝ)
       (by linarith)).bound he
   have hNat : Tendsto (fun X : ℕ => (X : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop
@@ -127,6 +127,7 @@ theorem earlyBudget_tendsto_zero (a : ℝ) (ha : a < 1) (k : ℕ) :
   have hrpow : 0 ≤ (X : ℝ)^(1-a) := Real.rpow_nonneg hx.le _
   have hA : 0 ≤ (X : ℝ)^a := Real.rpow_nonneg hx.le _
   have hh := hN X ((le_max_left _ _).trans hX)
+  change ‖Real.log (X : ℝ) ^ (k : ℝ)‖ ≤ (ε/2) * ‖(X : ℝ) ^ (1-a)‖ at hh
   rw [Real.rpow_natCast, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (pow_nonneg hlog _), abs_of_nonneg hrpow] at hh
   have hp : (X : ℝ)^a * (X : ℝ)^(1-a) = (X : ℝ) := by
@@ -254,22 +255,22 @@ theorem LOG_WEIGHT_REMOVAL
   constructor
   · intro l hl
     have hc : ContinuousAt (fun t : ℝ => σ / (2-t)^k) 1 := by
-      apply continuousAt_const.div
-      · exact ((continuous_const.sub continuous_id).pow k).continuousAt
+      apply continuousAt_const.div₀
+      · fun_prop
       · norm_num
     have hE : ∀ᶠ t in 𝓝 (1 : ℝ), l < σ / (2-t)^k :=
-      hc.tendsto.eventually (gt_mem_nhds (by simpa using hl))
+      hc.tendsto.eventually (gt_mem_nhds (by
+        simpa only [show (2 : ℝ) - 1 = 1 by norm_num, one_pow, div_one] using hl))
     obtain ⟨a,ha,ha1,hlA⟩ := exists_unit_left_of_eventually _ hE
-    have hb : (2-a)^k ≠ 0 := ne_of_gt (pow_pos (by linarith) _)
     have hlim : Tendsto (fun X : ℕ => normalizedMass P w X / (2-a)^k)
         atTop (𝓝 (σ/(2-a)^k)) :=
-      hMass.div tendsto_const_nhds hb
+      hMass.div_const ((2-a)^k)
     filter_upwards [hlim.eventually (gt_mem_nhds hlA), hsand a ha ha1] with X hX hB
     exact hX.trans_le hB.1
   · intro u hu
     have hc : ContinuousAt (fun t : ℝ => σ / t^k) 1 := by
-      apply continuousAt_const.div
-      · exact (continuous_id.pow k).continuousAt
+      apply continuousAt_const.div₀
+      · fun_prop
       · norm_num
     have hE : ∀ᶠ t in 𝓝 (1 : ℝ), σ/t^k < u :=
       hc.tendsto.eventually (lt_mem_nhds (by simpa using hu))
@@ -277,7 +278,7 @@ theorem LOG_WEIGHT_REMOVAL
     have hlim : Tendsto (fun X : ℕ =>
         normalizedMass P w X / a^k + earlyBudget a k X)
         atTop (𝓝 (σ/a^k)) := by
-      have h := (hMass.div tendsto_const_nhds (ne_of_gt (pow_pos ha k))).add
+      have h := (hMass.div_const (a^k)).add
         (earlyBudget_tendsto_zero a ha1 k)
       simpa only [add_zero] using h
     filter_upwards [hlim.eventually (lt_mem_nhds huA), hsand a ha ha1] with X hX hB
