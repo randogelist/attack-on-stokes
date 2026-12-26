@@ -1,5 +1,6 @@
 import Spine.Concavity
 import Spine.Determinant
+import Spine.DiagonalTrials
 import Spine.Inventory
 import Spine.Lower
 import Spine.MinMax

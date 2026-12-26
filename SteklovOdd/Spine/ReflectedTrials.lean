@@ -42,11 +42,11 @@ theorem moving_of_reflected {k : ℕ} (hk : 0 < k) {Γ : Set ℝ} {α : ℝ}
   have hper : Function.Periodic (fun x => diskDensity Γ x * (trigEval p x) ^ 2)
       (2 * Real.pi) := by
     intro x
-    rw [hp x, trigEval_periodic p x]
+    exact congrArg₂ (· * ·) (hp x) (congrArg (fun r : ℝ => r ^ 2) (trigEval_periodic p x))
   refine sectorEstimate_of_cuts (p := p) hk hq hx hX (fun y => hstep y q hq) hF
     (diskDensity_mul_integrable hm hg) hper (diskDensity_bdryL2 hΓ hm p) (hr p) z ?_
   intro i
-  try unfold p
+  unfold p
   rw [trialMoment_sum hi]
   exact hz i
 
