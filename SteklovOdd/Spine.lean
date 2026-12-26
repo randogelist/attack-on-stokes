@@ -21,6 +21,7 @@ import Spine.DiagonalTrials
 import Spine.DiscreteSecant
 import Spine.EmptySector
 import Spine.EndpointChord
+import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FullCosine
 import Spine.GridSecants
@@ -52,6 +53,8 @@ import Spine.SineScaling
 import Spine.Statement
 import Spine.SymVolume
 import Spine.TrialTools
+import Spine.TwoMode
 import Spine.WeakLower
 import Spine.WeakSupport
+import Spine.WeightedHead
 import Spine.WideMidpoint
