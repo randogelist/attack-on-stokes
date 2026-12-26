@@ -149,6 +149,44 @@ rough mass; no implication from isolated minFac identity.
 NEXT: seek exact Möbius divisor complement cancellation on
 squarefree shifted primes, with explicit quantitative lower margin.
 
+R4-A08 — double-composite CRT and two-semiprime energy refinement.
+On the R3 near-critical rough carrier, both composites n=ab,n+6=cd
+with primes a<=b,c<=d and a,c in (X^alpha,sqrt(2X+6)].
+They are coprime. Fix a,c; CRT gives b=b0+ct,d=d0+at,
+cd0-ab0=6, with t in interval of length Y=X/(ac)+O(1).
+When ac<=X^(1-eta), fixed eta>0, Y>>X^eta. For primes l not
+dividing 6 below Y^kappa with kappa=min(1/12,alpha/4), both
+coefficients a,c are units, and the two linear forms have
+distinct forbidden roots (determinant 6). Apply R2 uniform
+two-form Selberg upper bound: O_eta(X/(ac log² X)) choices.
+Sum over a,c to get double-composite count in this region
+ O_eta(X/log² X · [log(1/(2alpha))+O(1/log X)]²).
+This improves linear harmonic width to quadratic for this
+restricted region, not uniformly as eta->0. The remaining
+ac>X^(1-eta) forces both a,c>X^(1/2-eta-o(1)), since neither
+exceeds sqrt(2X+6).
+
+On centers m even, 3∤m, with nonsquare semiprime n=m-3=ab,
+n+6=m+3=cd, all four odd primes distinct. Put x=(a+b)/2,
+u=(b-a)/2≥1, y=(c+d)/2,v=(d-c)/2≥1.
+Then x²-u²=m-3, y²-v²=m+3. If x=y then u²-v²=6,
+impossible modulo4. So |x-y|≥1. For D(N)=sigma(N)+phi(N)-2(N+1),
+expansion at four distinct primes gives exact D(m²-9)=4m+8xy
+(the six even-pair terms). As min(x,y)²≥m-2,
+ D(m²-9)-12m≥8 sqrt(m-2)-16.
+Also |y²-x²|≥2 sqrt(m-2) implies max(u²,v²)≥2sqrt(m-2)-6,
+so at least one factor gap is at least 2sqrt(2sqrt(m-2)-6).
+This eliminates simultaneous near-balanced factor gaps.
+On progression m≡2 mod6 both entries ≡2 mod3 and cannot be
+squares. Each prime factor pair must have residues 1 and 2,
+so x,y multiples of 3; |x-y|≥3. Sharper exact inequalities:
+ D(m²-9)-12m≥24 sqrt(m-2)-16,
+ max(u²,v²)≥6 sqrt(m-2)-6.
+This separates the two-composite energy layer more sharply,
+not a proof of prime-pair abundance. No new source or CI
+required; uses exact divisor-defect algebra of R3 and the
+coefficient-uniform R2 sieve. The R4-A07 parity gap persists.
+
 ============================================================================
 #100 wp-birch-and-swinnerton-dyer-conjecture
 Exact target: general number-field weak AND strong BSD, finite Sha,
