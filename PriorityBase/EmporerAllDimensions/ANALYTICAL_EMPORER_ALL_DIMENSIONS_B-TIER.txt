@@ -1,0 +1,515 @@
+ANALYTICAL_EMPORER_ALL_DIMENSIONS
+B-Tier theorem and derivation  •  26 December 2026  •  main
+Source snapshot  randogelist/attack-on-stokes@850d5e6a56101555cf7ba9fa40cefd09bbcbc726
+
+THEOREM
+
+Let a,b ≥ 0 be integers, d = a+b ≥ 1 and X = T^a × R^b, with T = R/Z.
+Use probability Haar measure on T and Lebesgue measure on R. Set
+
+  U = {u ∈ ⋂_{m≥0} H^m(X;R^d) | div u = 0 and, if b=0, ∫_X u = 0}.
+
+Take the smooth representative of each field. Pick any d+b distinct primes
+p_1,...,p_d, q_1,...,q_b. Write x=(x_T,y), k=(k_T,k_R) ∈ Z^d, n ∈ Z^b.
+The positive rational number
+
+  g(k,n) = ∏_{j=1}^d p_j^{k_j} ∏_{j=1}^b q_j^{n_j}
+
+labels one vector A[k,n] ∈ C^d. Unique factorization recovers every index
+by valuations. We use g only as a label. Frequency weights use the valuations.
+
+There is a real-linear Fréchet isomorphism E_{a,b} from U onto exactly the
+arrays satisfying (R1)–(R4) below. Its inverse is the following series.
+
+  u(x_T,y) = Σ_{k,n} A[k,n] exp(2πi(k_T·x_T + k_R·y)) S_b(y−n),          (1)
+
+  S_b(z) = ∏_{j=1}^b sinc(z_j),   sinc(t) = sin(πt)/(πt),   sinc(0) = 1.
+
+The empty product is 1. The series converges unconditionally in every H^m.
+Every differentiated series has uniformly vanishing absolute tails on X.
+The transform preserves the exact physical Sobolev energies in (5) and
+intertwines the projected unforced Navier–Stokes vector field with (15).
+The multiplication rule needs at most 3^b output frequency cells per pair
+of input cells. It has explicit scalar constants in ℚ(i,π).
+
+Specializations
+
+  (d,0)   d primes. The original periodic Emporer formula in all dimensions.
+  (3,0)   With p = (2,3,5) this recovers ANALYTICAL_EMPORER_IDENTITY.
+  (0,d)   2d primes. Exact coordinates for the whole solenoidal H^∞ core.
+  (a,b)   d+b primes. The same proof covers partially periodic fields.
+
+For d=1 the divergence condition leaves only constants and U is zero.
+For d≥2 the bound in (8) holds exactly for q>d/2, even on real
+solenoidal fields.
+There is no conjectural input. All results in this note are on paper.
+
+1   BX01   ANALYSIS, DISCRETE RANGE AND EXACT INVERSE
+
+Put Q=[−1/2,1/2)^b, ιθ=(0_a,θ), Λ=Z^a × R^b. Use counting times Lebesgue
+measure on Λ. For b=0 use a single point for Q, of mass one. The Fourier
+transform has forward phase exp(−2πi ξ·x) and is understood by Plancherel
+for L² data. Almost every ξ has the unique expression k+ιθ with θ∈Q.
+
+  B_k(θ) = û(k+ιθ),
+  A[k,n] = ∫_Q B_k(θ) exp(2πi n·θ) dθ,
+  B_k(θ) = Σ_n A[k,n] exp(−2πi n·θ)   in L²(Q).                         (2)
+
+Each coefficient equals ∫_X u(x) conjugate(ψ_{k,n}(x)) dx, where ψ_{k,n}
+is the scalar wave in (1). The integral converges by Cauchy–Schwarz.
+The waves form an orthonormal basis of complex scalar L²(X). Their
+transforms are the disjoint cell bases
+1_{k+ιQ}(ξ) exp(−2πi n·θ), using the discrete k_T coordinate as well.
+Integrating each cell basis function gives the wave in (1). In particular,
+
+  A[k,n] = (inverse transform of 1_{k+ιQ} û)(0,n).
+
+Here evaluation uses the continuous inverse of an integrable cell spectrum.
+Thus the integer samples after restricting to each cell suffice.
+
+Write W(ξ)=(1+4π²|ξ|²)^{1/2}. Use Euclidean lengths throughout. For a raw
+array the following conditions are necessary and sufficient.
+
+  (R1) D_m(A)² = Σ_{k,n} W(k)^{2m} |A[k,n]|² < ∞ for every integer m≥0.
+  (R2) A[−k,n] = conjugate A[k,n].
+  (R3) Σ_{j=1}^d X_j A_j = 0. The operators X_j are given in (3).
+  (R4) If b=0 then A[0,()] = 0.
+
+For each k, X_j is multiplication by k_j+ (ιθ)_j in (2). In the array,
+
+  X_j = k_j I                           if j≤a,
+  X_{a+h} = k_{a+h} I + M_h             if 1≤h≤b,                       (3)
+  M_h[n,l] = −i (−1)^{n_h−l_h}/(2π(n_h−l_h))
+             when n_h≠l_h and all other coordinates match,
+             0 otherwise.
+
+Indeed the matrix entry is the integral of θ_h exp(2πi(n−l)·θ) on Q.
+Integration by parts gives (3). The operator norm of M_h is ≤1/2 by
+unitarity. Each row acts on ℓ², and the operators X_j commute on (R1).
+They send level m+1 continuously into level m. The dot product in (R3)
+is bilinear. In the frequency cells it states ξ·û(ξ)=0 almost everywhere.
+
+Reflection of the full frequency sends (k,θ) to (−k,−θ) off null faces.
+Consequently reality fixes n and negates k. In prime notation it inverts
+the p-part only. When b>0 the origin has measure zero and discarding the
+entire k=0 cell would discard genuine low frequencies.
+
+Since |W(k+ιθ)−W(k)|≤2π|θ|≤π√b and W≥1, with C_b=1+π√b we have
+
+  C_b^{−1} W(k) ≤ W(k+ιθ) ≤ C_b W(k).                                   (4)
+
+Parseval in Q and Plancherel on X now give
+
+  ‖u‖_{H^m}² = Σ_k ∫_Q W(k+ιθ)^{2m} |B_k(θ)|² dθ
+             = Σ_{|α|≤m} m! (2π)^{2|α|} / ((m−|α|)! α!) ‖X^α A‖₂²,     (5)
+  C_b^{−m} D_m(A) ≤ ‖u‖_{H^m} ≤ C_b^m D_m(A).
+
+Here X^α=∏_j X_j^{α_j}. The second equality expands (1+4π²|ξ|²)^m.
+The ℓ² norm includes all indices and components. Formula (5) is exact.
+Weighting by W(k) alone gives an equivalent norm.
+
+Conversely, start from any array satisfying (R1)–(R4). Reconstruct B by
+(2), join the cells in L² and invert by Plancherel. Equations (3)–(5)
+give a real divergence-free field of all orders, with the required mean
+on the torus. Applying analysis returns the original array. Injectivity
+in L² and continuity of the representative give pointwise uniqueness.
+Section 2 establishes smoothness and the stronger synthesis statement.
+Thus the four conditions characterize existence of a unique physical
+representative, including for arrays given before any admissibility proof.
+
+2   BX02   TOPOLOGY, ABSOLUTE SYNTHESIS AND SHARP LOSS
+
+The intersection of the weighted ℓ² levels in (R1) is Fréchet. A sequence
+Cauchy in all levels has a limit in each Hilbert space, and the continuous
+inclusions identify the limits at level zero. The increasing norms separate
+points and yield the complete metric Σ_{m≥0} 2^{−m−1} min(1,D_m(A−A')).
+Reality and mean are closed conditions. Equation (3) makes the divergence
+kernel closed as well. This gives a complete metrizable locally convex real
+space with continuous addition and scalar multiplication on both sides by
+(5). For every filter, convergence is equivalent to D_m of the differences
+tending to zero for all m. No restriction to sequences is needed.
+
+For a multi-index α and the scalar wave ψ_{k,n} in (1), Parseval on Q yields
+
+  Σ_n |∂^α ψ_{k,n}(x)|²
+    = ∫_Q |(2πi(k+ιθ))^α|² dθ ≤ C_b^{2|α|} W(k)^{2|α|}.                 (6)
+
+For any subset F of coefficient pairs and any real q>d/2, two applications
+of Cauchy–Schwarz give
+
+  sup_x Σ_{(k,n)∈F} |A[k,n]| |∂^α ψ_{k,n}(x)|
+    ≤ C_b^{|α|} (Σ_{k∈Z^d} W(k)^{−2q})^{1/2} D_{|α|+q}(1_F A).         (7)
+
+Use the same formula for D at real orders. The right side tends to zero
+for complements of finite sets exhausting all pairs. This also proves
+unconditional convergence in uniform derivatives. The H^m tail bound
+follows directly from (5). The summed field is the unique smooth
+representative of the L² inverse. For b>0, (2) itself requires only L²
+convergence in θ. We never infer absolute summability over n of A alone.
+
+Sharp form. Let Λ* omit the zero frequency on a pure torus and otherwise
+equal Λ. Put L_m(u)=∫_{Λ*} W(ξ)^m |û(ξ)| dξ, including counting measure.
+For d≥2 the exact norm of the inequality on U is
+
+  sup_{u≠0} L_m(u)/‖u‖_{H^{m+q}} = (∫_{Λ*} W(ξ)^{−2q} dξ)^{1/2}.         (8)
+
+It is finite precisely when q>d/2. Here m≥0, q≥0. Cauchy–Schwarz gives
+the upper bound. For ξ≠0 choose a real even measurable unit vector e(ξ)
+perpendicular to ξ. Project the first coordinate vector whose projection
+is nonzero onto ξ^⊥ and normalize, testing axes in order. Take
+
+  û_R(ξ) = 1_{0<|ξ|≤R} W(ξ)^{−m−2q} e(ξ).
+
+This Hermitian transverse bounded-frequency spectrum gives u_R∈U. Its
+L_m and squared H^{m+q} norm both equal the truncated integral in (8).
+Let R increase. By (4) the tail has the same convergence as Σ_k W(k)^{−2q}.
+The shell |k|_∞=N contains (2N+1)^d−(2N−1)^d points, of order N^{d−1}.
+This proves necessity and sufficiency, including logarithmic divergence
+of the squared constant at equality. The least integer loss is ⌊d/2⌋+1.
+
+3   BX03   THE ORIGINAL EMPORER STATEMENT IN EVERY PERIODIC DIMENSION
+
+Suppose b=0. Write e(k)=∏p_j^{k_j}, G=e(Z^d), v=e^{−1}, and B_g=A[v(g),()].
+The transform is the integral over the actual unit cube, using the periodic
+lift of u. Cube boundaries have measure zero.
+
+  B_g = ∫_{[0,1]^d} u(x) exp(−2πi v(g)·x) dx,
+  u(x) = Σ_{g∈G} B_g exp(2πi v(g)·x).                                  (9)
+
+For arbitrary B, there exists exactly one smooth real mean-free solenoidal
+periodic field with these coefficients iff
+
+  B_1=0,    B_{g^{−1}}=conjugate B_g,    v(g)·B_g=0,
+  p_m(B)=Σ_g (1+|v(g)|)^m |B_g| < ∞ for every m≥0.
+
+Indeed for q>d/2 and J_m(u)=max_{|α|≤m} sup_x |∂^α u(x)|,
+
+  H_m := ‖u‖_{H^m} = D_m(A) ≤ (2π)^m p_m(B),
+  p_m(B) ≤ 2^m (Σ_{k≠0} W(k)^{−2q})^{1/2} H_{m+q},
+  J_m(u) ≤ (2π)^m p_m(B),      H_m ≤ (1+d)^{m/2} J_m(u).                (10)
+
+The first two use W≤2π(1+|k|), 1+|k|≤2W, ℓ¹⊂ℓ² and Cauchy–Schwarz.
+The third follows by absolute synthesis. For the last, expand (5) with
+physical derivatives and bound each L² norm by its supremum on a space
+of volume one. The multinomial coefficients sum to (1+d)^m. Coordinate
+jets and the full Fréchet derivative norms are equivalent by evaluating
+on basis vectors in one direction and expanding multilinearly in the other.
+Thus the uniform physical jet topology equals the Sobolev tower topology.
+For every filter, convergence on the arithmetic side is equivalent to all
+p_m of differences tending to zero. The source conventions using a maximum
+vector norm or an ℓ¹ lattice length give the same topology by
+|z|_∞ ≤ |z|₂ ≤ √d |z|_∞ and |k|₂ ≤ |k|₁ ≤ √d |k|₂.
+
+CORRECTION: The three-dimensional proof uses the sum Σ W(k)^{−4}.
+That particular sum diverges from d=4 onward. The squared weight in (8)
+gives the optimal replacement. In d=3 the least integer loss is 2. A loss
+of 4 still suffices by Cauchy–Schwarz through d=7. For d=8 it fails.
+
+The homogeneous energy used in D2-TORUS is precisely
+Σ_{g≠1}(4π²|v(g)|²)^m |B_g|², by summing the squared L² norms of all
+ordered derivatives of length m. At m=0 use the mean-free L² energy.
+These energies and (5) are related by binomial expansion.
+
+4   BX04   PRODUCT ON THE ARRAY AND THE EXACT CARRY
+
+Work first with arbitrary scalar complex arrays satisfying (R1). Use ⋆ for
+the coefficients of the pointwise product. Let A,D be the two inputs.
+For s,t∈Q write s+t=c+w with w∈Q, c∈{−1,0,1}^b, ignoring null faces.
+For K∈Z^d and r∈Z^b,
+
+  (A⋆D)[K,r] =
+    Σ_{c,k,h : k+h+ιc=K} Σ_{n,l} A[k,n] D[h,l] K_c(r−n,r−l),            (11)
+
+  K_c(p,q) = ∫_{Q²} 1_{s+t∈Q+c} exp(2πi(p·s+q·t)) ds dt.
+
+In fact the two input frequencies add to k+h+ιc+ιw. Taking the output
+coefficient introduces exp(2πi r·w) = exp(2πi r·(s+t)) since r·c is
+integral. In the first prime block the output label is e(k)e(h)e(ιc).
+The second prime block is mixed by the kernel. When b=0 there is one
+empty carry and kernel value 1, so ordinary multiplicative convolution is recovered.
+
+Explicit constants. K_c factors over coordinates. In one dimension put
+
+  J(0)=1/2,       J(t)=((−1)^t−1)/(2πit) for nonzero integers t.
+  K_+(p,q)=(−1)^q [J(p)−J(p−q)]/(2πiq)             for q≠0,             (12)
+  K_+(p,0)=K_+(0,p) for p≠0,                        K_+(0,0)=1/8,
+  K_−(p,q)=conjugate K_+(p,q),
+  K_0(p,q)=1_{p=q=0}−K_+(p,q)−K_−(p,q).
+
+For the positive carry, integrate t from 1/2−s to 1/2 and s from 0 to 1/2.
+This gives (12), including the triangular area 1/8. Reflection gives the
+negative carry and the partition gives K_0. For unit scalar inputs n=l=0 and
+output r=0 with b=1, the three output cells contribute 1/8, 3/4, 1/8.
+Dropping the outer cells loses exactly 1/4 of their sum.
+
+Convergence. On Λ, W(ξ+η)≤2W(ξ)W(η), by the triangle inequality and W≥1.
+Weighted Young therefore gives, for scalar H^∞ inputs f,g,
+
+  ‖fg‖_{H^m} ≤ 2^m ‖W^m f̂‖₁ ‖g‖_{H^m}.                               (13)
+
+The first factor is bounded by the H^{m+q} norm times ‖W^{−q}‖₂ on all Λ
+for q>d/2. This also applies without the mean or solenoidality restrictions.
+The spectra lie in L¹∩L², so Fubini in the inverse transform identifies
+the product with convolution. This proves (11) first on finite arrays and
+then by continuity in every weighted level using finite approximations.
+For fixed c,r, Parseval on Q² gives
+Σ_{n,l}|K_c(r−n,r−l)|² = volume{(s,t)∈Q² : s+t∈Q+c} ≤ 1.
+Cauchy–Schwarz bounds the absolute contribution of each cell pair by
+‖A[k,·]‖₂ ‖D[h,·]‖₂. Each sequence of cell norms is in ℓ¹ by (R1) and the
+lattice sum in (7). Thus the displayed scalar sums converge absolutely.
+
+A stronger bound holds for the array formed by replacing each term in
+(11) by its absolute value. It still satisfies (R1). Here is a proof to
+justify arbitrary finite summation orders in all weighted levels.
+
+Let f(t)=(1+|t|)^{−1} on Z. From (12) one has, uniformly in the three carries,
+
+  |K_c(p,q)| ≤ C f(q) ( f(p) + f(p−q) ).
+
+For q≠0 use |J(t)|≤C f(t). At q=0 use symmetry and the value at (0,0).
+For nonnegative ℓ² inputs U,V in the one residual coordinate, the absolute
+output is bounded pointwise by C times
+  (f∗U)(f∗V) + f∗(V(f∗U)),
+where ∗ denotes ordinary additive convolution. Since f∈ℓ^{4/3}, Young
+maps f∗U into ℓ⁴, Hölder maps V(f∗U) into ℓ^{4/3}, and Young maps its
+convolution with f into ℓ². The bound is 2C‖f‖_{4/3}²‖U‖₂‖V‖₂ in ℓ².
+For b>1 take the ℓ² norm in the last b−1 output coordinates, use the
+triangle inequality and induction on the corresponding input slices,
+then apply the one-dimensional estimate to the two lists of slice norms.
+For b=0 use ordinary scalar multiplication. Finally W(k+h+ιc)^m is at
+most a constant depending on m,b times W(k)^m W(h)^m. The weighted cell
+norms lie in ℓ¹ and ℓ² by (R1). Discrete Young and the finite carry sum
+give the assertion. Dominated convergence now controls arbitrary tails
+of (11) in every D_m.
+
+5   BX05   LERAY PROJECTION AND THE SIGNED EVOLUTION
+
+For ξ≠0 let P(ξ)=I−ξξᵀ/|ξ|². At the torus zero mode set P(0)=0 to
+enforce the mean. Elsewhere the value at the single origin is immaterial.
+Write Π for the conjugate of this multiplier by (2). It is contractive
+in every norm (5) and D_m, preserves reality and projects onto (R3)
+with (R4). The pointwise projector at the cell center k would generally
+fail to impose (R3).
+
+There is also a formula using only the discrete operators (3). On each
+cell put L_k=1+2|k|²+b and let X Xᵀ denote the matrix (X_i X_j)_{i,j}.
+Except on the pure torus zero mode, use
+
+  Π A = lim_{N→∞} (I−X Xᵀ/L_k)^N A.                                     (14)
+
+On the exceptional mode set the result to zero. In (2), |ξ|²≤2|k|²+b/2
+is strictly less than L_k. The matrix in (14) is the identity on ξ^⊥ and
+has eigenvalue 1−|ξ|²/L_k on the span of ξ. Its powers converge almost
+everywhere to P and have norm at most one. Dominated convergence proves
+the limit in each D_m and (5). This is strong convergence without a claimed
+uniform geometric rate near ξ=0. Finite truncations of A need not preserve
+divergence. Symmetrize under (R2) and apply Π after truncation to obtain
+admissible approximations converging in every level.
+
+Let ν>0 and let u be a C¹ path in U on a time interval, with one-sided
+derivatives at included ends. Write A=E_{a,b}u and
+  N_i(A,D)=Σ_j A_j ⋆ (X_j D_i).
+
+The path solves ∂_t u=νΔu−P((u·∇)u) if and only if
+
+  dA/dt = −4π²ν Σ_j X_j² A − 2πi Π N(A,A).                              (15)
+
+Indeed (3) makes the derivative ∂_j exactly 2πi X_j and Δ exactly
+−4π² Σ_j X_j². The derivative acts on the second factor in N. Use (11)
+for multiplication, (14) for the projection and continuity of E and E⁻¹
+to commute them with the time derivative in both directions. All operations
+are continuous on the all-orders spaces by (3), (5) and (13). This proves
+conjugacy of the actual projected vector fields on their respective spaces.
+
+For the pressure form ∂_t u+(u·∇)u=νΔu−∇p, choose the pressure with
+
+  p̂(ξ)=−Σ_{i,j} ξ_i ξ_j |ξ|^{−2} (û_j ∗ û_i)(ξ)   for ξ≠0,
+  p̂(0)=0 on the torus.
+
+This belongs to H^∞ by boundedness of the multipliers and (13).
+Since div u=0, ((u·∇)u)_i=Σ_j ∂_j(u_j u_i). Substitution shows
+∇p=−(I−P)((u·∇)u), with zero average of the transport on the torus.
+Conversely projection kills the gradient of such a pressure. This gives
+the same equivalence for a pressure in this class. It makes no assertion
+of existence of a solution beyond its given interval.
+
+For b=0 and g≠1, (15) becomes
+
+  ∂_t B_g = −4π²ν |v(g)|² B_g
+            −2πi P(v(g)) Σ_{hr=g} (B_h·v(r)) B_r.                       (16)
+
+At g=1 each v(r)=−v(h) and transversality kills the summand. In (10)'s
+moments the projected transport of two periodic fields has bound
+2π p_m(B) p_{m+1}(D), since 1+|k+l|≤(1+|k|)(1+|l|). With period 2π
+instead of 1, use exp(i k·x) and replace the derivative scale 2π by 1
+throughout (16). This matches NAM09 at ν=1.
+
+6   BX06   COMPATIBILITY ACROSS DIMENSIONS AND THE NATIVE EUCLIDEAN CORE
+
+Adding periodic variables. Take t new periodic variables and place them
+before the Euclidean ones. Keep all old primes assigned to their original
+coordinates. Lift u to a field independent of the new variables, inserting
+t zero velocity components. Its coefficients are the original ones padded
+by zeros in the new components and supported on zero new valuations.
+This follows by integrating the extra characters. It is an isometry at
+every physical Sobolev level because Haar mass is one. Projection,
+Laplacian and transport commute with the lift. The new derivative terms
+vanish, the old projection acts on the old components at (ξ_old,0) up to
+coordinate order, and (11) preserves the added zero valuations. Taking
+the average in the extra variables and deleting the extra components
+is a continuous linear left inverse. No commutation of this averaging
+operator with the nonlinear evolution is needed. A nonzero field constant
+in a new Euclidean coordinate would have infinite L² norm.
+
+Pure Euclidean case. With a=0, angular frequency z=2πξ gives
+  û_angular(z)=û(z/(2π)),   dξ=(2π)^{−d} dz.
+Thus the source angular moment of order r equals ∫ |2πξ|^r |û(ξ)|² dξ.
+The physical space of the native Euclidean Datum is the real solenoidal
+Schwartz subspace. Its exact extra condition on (2) is as follows.
+
+  Each B_k has a representative smooth up to every face of the closed
+  cube. All its derivatives on θ_j=1/2 equal the same derivatives of
+  B_{k+e_j} on θ_j=−1/2 with the other coordinates unchanged. For all
+  multi-indices α and integers N≥0 one has
+
+    sup_k (1+|k|)^N sup_{θ∈cl Q} |∂^α B_k(θ)| < ∞.                      (17)
+
+Necessity follows by restricting a Schwartz transform. Conversely the
+matching jets glue to a globally smooth function. Locally only finitely
+many cells meet, and equality of boundary derivatives permits successive
+coordinate differentiation across each face, also at corners. By (4) the
+bounds (17) are the usual Schwartz seminorms up to constants. Fourier
+inversion on Schwartz space proves sufficiency and the corresponding
+topological equivalence. There is no periodic identification of opposite
+faces within one cell. The full H^∞ theorem does not impose (17). The
+Leray multiplier can be singular at zero, so (15) is stated on H^∞.
+
+Why the extra indices matter. For b>0 no basis of nonzero L² functions
+can diagonalize all translations along R^b as scalar characters. Such
+an eigenfunction would have transform supported at a single Euclidean
+frequency, a null set. Indeed impose the eigenvalue identities for the
+countable dense rational translations and use continuity of characters.
+The second prime block in (2) retains the entire continuous spectrum
+without assigning a pure plane wave to each Euclidean label. The cells
+do not assert an equivalence of periodic and Euclidean solution spaces.
+
+7   BX07   FINITE INPUTS THAT PRESERVE THE CONSTRAINT EXACTLY
+
+For b>0, a finite raw array satisfying (R3) must have all its Euclidean
+velocity components zero. Fix k. Finite support in n makes B_k an analytic
+trigonometric polynomial. The identity (k+ιθ)·B_k(θ)=0 holds almost
+everywhere in Q, hence everywhere in its interior by continuity and on
+R^b by real analyticity. Subtract the identity at θ from the identity at
+θ+e_h. Periodicity of B_k gives (B_k)_{a+h}=0. This holds for every h.
+In particular on R^d the only finitely supported transverse array is zero.
+
+There is nevertheless a countable dense family given by finite inputs.
+Take a finitely supported skew-symmetric matrix array F with entries in
+ℚ(i), F_{ij}=−F_{ji}, and F[−k,n]=conjugate F[k,n]. Form
+
+  A_i = 2πi Σ_j X_j F_{ij}.                                              (18)
+
+Since the X_j commute, summing X_i A_i gives zero by skew symmetry.
+Multiplication by 2πi ξ_j preserves Hermitian symmetry and vanishes at
+the pure torus origin. Equation (3) gives all levels of (R1). Thus (18)
+always encodes a field in U. It has a finite description, even when its
+array has infinite support. Each output entry is a finite sum by (3).
+
+To see density, take u∈U and ε>0. On Λ define the matrix spectrum
+
+  F̂^ε_{ij}(ξ) = 1_{|ξ|>ε} (ξ_j û_i(ξ)−ξ_i û_j(ξ))/(2πi |ξ|²),
+
+using zero at the origin. It is skew-symmetric, with Hermitian symmetry
+under frequency reflection in each entry. It lies in every weighted L²
+level since its multiplier is bounded by a constant times 1/ε.
+Transversality gives 2πi Σ_j ξ_j F̂^ε_{ij}=1_{|ξ|>ε} û_i. As ε↓0 this
+converges to û_i in every level, including the mean-free torus case.
+For fixed ε apply (2) to this spectrum, truncate the array, approximate
+the entries by Gaussian rationals, and average under conjugate reflection
+and skew symmetrization. Both symmetrizations preserve finite support and
+are continuous in D_m. Such approximations converge in any prescribed
+finite set of levels. The map (18) loses at most one level. Taking ε↓0
+and approximating through level m+1 with output error below 1/m for
+m=1,2,... gives convergence in the entire Fréchet topology.
+
+Example on R². Set F_{12}[0,0]=1, F_{21}[0,0]=−1 and all other entries
+zero. Then for S(y)=sinc(y_1)sinc(y_2),
+
+  u=(∂₂S,−∂₁S),      div u = 0,       ‖u‖₂² = 2π²/3.
+
+The energy is 4π²∫_Q (θ_1²+θ_2²)dθ. For t∈Z with t≠0, the only nonzero
+entries are
+  A_1[0,(0,t)]=(−1)^t/t,       A_2[0,(t,0)]=−(−1)^t/t.
+They follow either from (3) or by differentiating sinc at integers.
+With p=(2,3) and q=(5,7) these entries carry labels 7^t and 5^t.
+All energy lies in the central frequency cell, and all Sobolev norms
+are finite. This example tests the sign, the role of the extra primes
+and the failure of absolute ℓ¹ summability over n.
+
+8   SOURCE MAP AND EVIDENCE
+
+The source observations below are for the main snapshot named above.
+They identify reusable interfaces. The arguments in §§1–7 are independent
+on-paper derivations using the standard Fourier and Hilbert-space results
+listed below. No previously compiled result is assumed for the new target.
+
+Project sources relative to randogelist/attack-on-stokes
+
+  S = LeanCutout/Library/Modified-NSE-4330-v2.25/src
+  D = LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges
+
+  S/AnalyticalEmporerIdentity.lean
+    Emperor.ANALYTICAL_EMPORER_IDENTITY, the T³ contract including
+    cube integration, HasSum, raw range, jet topology, convergence for
+    arbitrary filters and both real Fréchet structures.
+  S/Emperor/{Index,Weight,JetEquiv,MomentTopology,EuclideanMoments}.lean
+    Three-prime normalization and the original topology comparisons.
+  PriorityBase/PR01/PriorityBase/PR01.lean
+    PR01, the T³ analysis, synthesis and unique-representative clauses.
+  endpoints/subspines/D2-TORUS.md and D/D2_TORUS.lean
+    Existing general-d periodic construction. Reuse Primes.index,
+    Primes.reindex_constraint, coefficient_wave, reconstructed_coeff,
+    fourierLinearEquiv, continuous_prime_fourier, continuous_prime_synthesis,
+    fourierFrechetEquiv, physical_sobolev_prime, signed_prime_evolution
+    and nativeConclusion. The source evolution direction starts with a
+    physical equation. Section 5 specifies a two-way statement for C¹ paths.
+  endpoints/subspines/D2-EUCLID.md and D/{EuclideanSobolev,D2_EUCLID}.lean
+    Euclidean continuous-frequency inputs include real_fourier_iff,
+    divergence_fourier_iff, energy_identity, inverse_integral_ae,
+    fourier_schwartz_iff and the dimension-generic nativeConclusion.
+  S/ModifiedNSE/Euclidean.lean
+    Datum, angularFourier, inverseVolumeFactor and spectralMoment.
+  NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt §1
+    NAM09 uses the period-2π convention. See (16) for normalization.
+
+Ordinary mathematical inputs
+  Unique factorization of integers extended to positive rationals.
+  Product Plancherel, unit-cube Fourier basis and Fourier differentiation.
+  Tonelli, Fubini, dominated convergence, Cauchy–Schwarz, Hölder and Young.
+  Completeness of weighted ℓ², the Schwartz Fourier automorphism and
+  uniqueness of real analytic continuation.
+
+Proposed formalization order and paper status
+  BX01  Cells, prime valuations, L² range, inverse, energies    Plancherel
+  BX02  Fréchet structure, synthesis and sharp threshold        BX01
+  BX03  Full periodic specialization and topology               BX01–02
+  BX04  Product, elementary carry kernels and absolute tails    BX01–02
+  BX05  Leray projection, pressure and both equation directions BX01–04
+  BX06  Dimension inclusions and Euclidean Schwartz adapter     BX01–05
+  BX07  Finite-support obstruction and dense skew inputs        BX01–02
+  ROOT  ANALYTICAL_EMPORER_ALL_DIMENSIONS                      BX01–07
+
+For implementation, split the Plancherel inverse in BX01 from its smooth
+representative in BX02, then assemble the raw range. All seven entries
+have paper derivations. The discrete Euclidean operators and mixed-domain
+assembly still require Lean implementation and verification.
+
+Evidence scope
+  B-Tier only. No CX assumptions. Source publication does not establish a
+  Lean work pass, formal certification or database admission.
+  The result transports a vector field on a given time interval. Global
+  regularity, the fixed Gaussian law and MMSM coverage remain separate.
+  The all-dimensional quantifier runs over finite spatial dimensions.
+
+A-Tierability ready
+Remaining WX endpoints: 0

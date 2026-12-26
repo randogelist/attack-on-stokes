@@ -6,6 +6,8 @@
 
 **Hypotheses.** Use Haar probability and the character exp(2πi k·x). Fix d distinct primes. Set G_d to their multiplicative subgroup in the positive rationals. Coefficients vanish at 1, satisfy b(g⁻¹)=conj b(g), and valuation(g)·b(g)=0, with all polynomially weighted ℓ¹ moments finite.
 
+[All-dimensional Emporer extension](../../PriorityBase/EmporerAllDimensions/ANALYTICAL_EMPORER_ALL_DIMENSIONS_B-TIER.txt) · The case b=0 recovers the unit-cube integral and the original jet and moment topologies. Section 2 proves the sharp loss q>d/2. This is a paper result.
+
 ### S1
 
 **Prime valuations reindex each Fourier mode bijectively and transport the linear constraints.**

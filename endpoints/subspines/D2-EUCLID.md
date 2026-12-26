@@ -8,6 +8,8 @@
 
 **Bridge inputs.** `WR05C-L1`.
 
+[All-dimensional Emporer extension](../../PriorityBase/EmporerAllDimensions/ANALYTICAL_EMPORER_ALL_DIMENSIONS_B-TIER.txt) · Sections 1 and 4 retain Lebesgue frequencies through a Fourier expansion within each cell. Section 7 shows why a finite divergence-free input can require an infinite coefficient array. This is a paper result.
+
 ### S1
 
 **Plancherel realizes each real solenoidal Hᵐ(Rᵈ) as a closed constrained weighted L² space.**
