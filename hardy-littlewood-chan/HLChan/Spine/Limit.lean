@@ -70,9 +70,11 @@ theorem chan_weighted_limit (h : CX_CHAN_MS) (H : ShiftPattern)
   rw [zero_add, zero_add] at hl
   refine hl.congr' (Eventually.of_forall ?_)
   intro x
-  rw [chanError_eq, Nat.cast_add, Nat.cast_one]
+  change chanError H x / ((x + 1 : ℕ) : ℝ) +
+      (H.toAffineSystem.mangoldtProduct 1 - H.singularSeries) / ((x + 1 : ℕ) : ℝ) +
+      H.singularSeries = H.weightedCorrelation (x + 1) / ((x + 1 : ℕ) : ℝ)
+  simp only [chanError_eq, Nat.cast_add, Nat.cast_one]
   have hx : (x : ℝ) + 1 ≠ 0 := by positivity
-  field_simp
-  <;> ring
+  field_simp <;> ring
 
 end MasterPackage.HardyLittlewood

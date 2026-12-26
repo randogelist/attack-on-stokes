@@ -76,12 +76,17 @@ theorem singleton_weighted_limit (H : ShiftPattern) (h : ℕ) (hs : H.shifts = {
     refine hh.congr' ?_
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with X hX
     have hx : (X : ℝ) ≠ 0 := by exact_mod_cast hX.ne'
-    rw [Nat.cast_add, add_div, div_self hx]
+    change 1 + ((h + 1 : ℕ) : ℝ) / (X : ℝ) =
+      ((X + (h + 1) : ℕ) : ℝ) / (X : ℝ)
+    simp only [Nat.cast_add, add_div, div_self hx]
   have hlim := (hmain.mul hratio).sub (tendsto_const_div_atTop_nhds_zero_nat (S (h + 1)))
   rw [one_mul, sub_zero] at hlim
   refine hlim.congr' (Eventually.of_forall ?_)
   intro X
   have hn : ((X + (h + 1) : ℕ) : ℝ) ≠ 0 := by positivity
+  change S (X + (h + 1)) / ((X + (h + 1) : ℕ) : ℝ) *
+      (((X + (h + 1) : ℕ) : ℝ) / (X : ℝ)) - S (h + 1) / (X : ℝ) =
+    H.weightedCorrelation X / (X : ℝ)
   rw [hsum X, sub_div, div_mul_div_cancel₀ hn]
 
 /-- Discharges the full singleton branch, using the existing native weak PNT. -/
