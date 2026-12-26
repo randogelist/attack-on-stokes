@@ -102,6 +102,8 @@ theorem poly_small {s : ℕ} (x : Fin s → K) (u : Fin s → Coord)
     obtain ⟨B,hB,hq⟩ := hq
     have hc := cost_nonneg K
     refine ⟨cost K + A + B, by positivity, fun n hn => ?_⟩
+    change logHeight₁ (MvPolynomial.aeval (fun j => partialValue (x j) (u j) n)
+      (p + q)) ≤ (cost K + A + B) * size n
     rw [map_add, add_mul, add_mul]
     exact (logHeight₁_add_le _ _).trans (add_le_add
       (add_le_add (le_mul_of_one_le_right hc (one_le_size n)) (hp n hn)) (hq n hn))
@@ -109,6 +111,8 @@ theorem poly_small {s : ℕ} (x : Fin s → K) (u : Fin s → Coord)
     obtain ⟨A,hA,hp⟩ := hp
     obtain ⟨B,hB,hb⟩ := partial_small (x i) (u i)
     refine ⟨A+B, by positivity, fun n hn => ?_⟩
+    change logHeight₁ (MvPolynomial.aeval (fun j => partialValue (x j) (u j) n)
+      (p * MvPolynomial.X i)) ≤ (A + B) * size n
     rw [map_mul, MvPolynomial.aeval_X, add_mul]
     exact (logHeight₁_mul_le _ _).trans (add_le_add (hp n hn) (hb n hn))
 

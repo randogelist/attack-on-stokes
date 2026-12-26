@@ -72,7 +72,10 @@ theorem first_variation (x : Fin s → ℝ) (y : ℕ → Fin s → ℝ)
         (𝓝 (aeval x (pderiv i (X j : MvPolynomial (Fin s) ℚ)))) := by
       by_cases he : j = i
       · subst j
-        simpa only [pderiv_X_self, map_one, if_pos rfl] using hr i
+        have hi := hr i
+        rw [if_pos (rfl : i = i)] at hi
+        rw [pderiv_X_self, map_one]
+        exact hi
       · simpa only [pderiv_X_of_ne he, map_zero, if_neg he] using hr j
     simp only [pderiv_mul, map_add, map_mul, aeval_X]
     apply ((hp.mul (hy j)).add (hj.const_mul (aeval x p))).congr'
