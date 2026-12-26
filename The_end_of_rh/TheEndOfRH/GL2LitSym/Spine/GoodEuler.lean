@@ -29,13 +29,13 @@ theorem finite_good (F : CuspEigen K) (M : ℕ) :
   let code : S → Fin (M+1) × Fin d := fun v => (⟨p v.val, bound v⟩, slot v.val)
   have hc : Function.Injective code := by
     intro v w h
+    -- Forget the bound on the rational prime and retain the slot.
+    have hpair := congrArg (fun z : Fin (M+1) × Fin d => (z.1.val, z.2)) h
     apply Subtype.ext
     apply hinj
-    exact Prod.ext (congrArg (fun z : Fin (M+1) × Fin d => z.1.val) h)
-      (congrArg Prod.snd h)
-  haveI : Finite S := Finite.of_injective code hc
+    exact hpair
   change S.Finite
-  exact Set.finite_coe_iff.mp (by infer_instance : Finite S)
+  exact Set.finite_coe_iff.mp (Finite.of_injective code hc)
 
 def places (F : CuspEigen K) (n : ℕ) : Finset (PrimePlace K) :=
   (finite_good F (cutoff n)).toFinset
