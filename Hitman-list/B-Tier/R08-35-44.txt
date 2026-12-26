@@ -1,0 +1,614 @@
+HITMAN B-TIER — ROUND 8 FOURTH BATCH #35–44
+27 December 2026 00:45 CET wake, 00:55 CET work.
+All ten selected LTS roots open; #43 one agent in initial screen,
+later watch zero; no root proposals. Twenty exact upstream main
+proof/disproof paths absent; 15 unique matching open PR file
+lists checked, no exact root. External reductions #36,#37,#42
+have one substantive remaining endpoint with other steps checked
+by LTS, not our native certification. #35 character-sum translation,
+#43 branching-after-path reduction, #44 induction after caterpillars
+are not additional Strong promotions merely by counting hypotheses:
+their remaining statements largely retain the original hard case.
+No exact full-root BX closure. Paper derivations and independent
+exact finite arithmetic replays only; no Lean, CI, lease or external
+submission. Separate submission watch archived #32; 93 active,
+91 research-eligible (foundational holds #13,#28). Frozen goal
+unchanged.
+
+===========================================================================
+#35 — supersingular primes
+R8-A08. Growing-degree nonlinear family concentration.
+Fix odd e≥1 (or odd part e' dividing fixed e), arbitrary integer
+j≥1 allowed to grow without bound in X. Choose Legendre parameter
+λ(t)=±((At+B)/(Ct+D))^(2^j e'), Δ≠0, |Δ|≤X^K.
+At supersingular Legendre primes p≡3 mod4, v2(p−1)=1, so image
+and preimage count of t↦t^(2^j e') depend only on gcd(2e',p−1),
+NOT j. Local counts≤2e S_p (R7 notation).
+For lower bound pick fixed reduced AP p≡3 mod8 for minus or
+7 mod8 for plus and p≡−1 mod every odd prime dividing e.
+Then gcd(e',p−1)=1, image squares with preimage count2, exact
+R7 local count≥(2/3)S_p. Mishou–Nagoshi Thm1.3,
+https://www.jstage.jst.go.jp/article/kyushujm/66/1/66_21/_pdf ,
+ensures positive lower density of primes in that AP whose
+h(−p)/√p lies in [1,2], yielding Σ S_p/p≫_e√X/logX.
+No full mean asymptotic in AP presumed. Thus local mean μ
+≍_e√X/logX uniform in arbitrarily huge j. Möbius precomposition
+loses ≤1 preimage each p∤Δ, O_K(log X) exceptional primes p|Δ.
+Dual large sieve as R7 gives variance≤(H+X²)O_e(√X/logX)
+on ANY translated t interval H≥X^(3/2+ε).
+Exceptional fraction O_e(log X·(X^−1/2+X^−ε)) at fixed
+relative tolerance, uniform j. Union bound simultaneously for
+any prescribed family of ≤X^(min(ε,1/2)−δ) exponents,
+signs, divisors e', and polynomial-det Möbius transforms
+(almost all t satisfy all μ(1+o(1)), tolerance X^−δ/4).
+Pure powers of 2 have same μ as squares for all j. Odd fixed
+exponent e handled by same AP p≡−1 mod odd factors (bijection),
+mean order. This extends R7 fixed degree to arbitrary and
+simultaneously growing degree, NOT fixed non-CM curve
+asymptotic. Auer–Top https://arxiv.org/abs/math/0106273 .
+Exact root: https://lefttosolve.com/p/wp-supersingular-primes .
+
+===========================================================================
+#36 — de Polignac
+R8-A08. Synchronized quantitative recurrence across dyadic scales.
+Fix Q, all reduced residues a modQ, finite positive dilations E,
+m≥2. Let k be Maynard cluster size for ≥m, D divisible by Q
+and primorial(k). In any sufficiently large dyadic [X,2X],
+for every k-set S of distinct positive integers and (a,e),
+R7 fixed-modulus Pintz bound (2.19) produces ≫_(S,a,e) X/log^kX
+rough simultaneous shifts n+eD S with ≥m primes. Remove
+off-H primes O_H(X/log^(k+1)X), pick exact prime-shift pattern
+by finite pigeonhole and first m consecutive among them.
+Some m-subset T⊂S gives ≥c_(S,a,e) X/log^kX actual consecutive
+m-tuples of offsets eD·T, starts ≡a modQ, in shifted dyadic
+window [X+O_H(1),2X+O_H(1)]. Fix finite K large via m-uniform
+Ramsey on bit vectors of all (a,e). For ANY fixed K-set take
+common c>0 min over k-subsets/properties. Each large dyadic
+scale color T by properties with ≥c X/log^kX witnessed rough
+starts (witness S containing T). Every k-subset has good edge
+for each property, so Ramsey gives one monochromatic k-subset
+whose vector all ones. Thus SINGLE T good for ALL properties
+in SAME scale, varying T per scale. Pigeonhole among finite T
+and rough witness S for each property over X=2^j: fixed
+T/witnesses with positive UPPER density of j of simultaneous
+counts ≥c X/log^kX. Thus gap vector (m2 individual gap) of
+simultaneous multi-dilation/residue abundant recurrence meets
+every K-set m-difference pattern, and m2 set IP*_(K−1),
+syndetic, FS/FP by R7 combinatorics. No fixed prescribed gap,
+positive LOWER density or every scale for that fixed T.
+Primary Pintz https://arxiv.org/pdf/1509.01564 Eq(2.19),(2.24).
+R8-A09. Same winning scales support arbitrary fixed length
+APs of starts. Pintz 2010 proof §10,
+https://arxiv.org/pdf/1002.2899 , lines1618–1754,1843–1851,
+is local in X. Choose slowly growing W product of small primes,
+W'=lcm(W,Q), admissible residues b count ≍_H W'(φ(W')/W')^k.
+Pigeonhole rough witnesses into residue b with
+≫(X/W')·(W'/φ(W'))^k/log^kX. Rescale interval length X/W'.
+Pintz ν=(φ(W')/W')^k∏_{h∈H} Λ_R(W'm+b+h)^2/log R,
+R small fixed power of X/W'; on rough points constant
+(φ(W')/W')^k(log R)^k and normalized indicator positive mean.
+Fixed H and W' radical=W keep same correlation/linear forms
+conditions; shift affects no CRT estimate. Relative Szemerédi
+gives ≫_(L,H,c)(X/W')²/log^(kL)X APs for each fixed L,
+hence ≥X^(2−o(1))log^(−kL)X conservatively. Applies along
+synchronized subsequence, not global exact Pintz constant.
+Individual specified gap still unproved.
+R8-A10. External checked one-WX receiver, source R2 blob
+7b54696581573747e3ebf70bc18fbf65406a5365:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-de-polignac-s-conjecture.R2.lean .
+LTS explicitly reports checked reduction and [H2] source
+https://lefttosolve.com/p/wp-de-polignac-s-conjecture.R2.H2
+proved/Lean checked: uniform triple-rough-count C·2^j/(j+1)^3
+for all 0<i<d, threshold 2^(j/10), fixed even d.
+Only H1 open https://lefttosolve.com/p/wp-de-polignac-s-conjecture.R2.H1 :
+∀ d>0 even, NOT Summable of ((Nat.log 2 p)+1)/p restricted
+to primes p,p+d. A single genuine weighted prime-pair divergence
+obligation; unlike merely translating the consecutive-gap predicate,
+external H2 handles intervening primes. Our R8 synchronized
+recurrence only for selected differences, does not discharge H1.
+Strong externally checked reduction, not our native replay.
+Exact root: https://lefttosolve.com/p/wp-de-polignac-s-conjecture .
+
+===========================================================================
+#37 — reconstruction conjecture
+R8-A09. Degree-colored anchor receiver beyond R7 singleton/twins.
+Near-regular G degrees {r,r+1}; B high set size k (regular-card
+case k=r). Assume 2k≤n−1 and G[B] asymmetric; colored Kelly
+recovers canonically labelled B. Low vertex signatures N(v)∩B
+multiplicities from counts of all B high + one low (cost2k+1).
+Choose s low anchors S each with unique B signature, s≤n−2k−3.
+Their identities/induced edges are deck-known; other lows refined
+signature (N(v)∩B,N(v)∩S). Count induced patterns containing
+all B high, S anchors, plus one/two additional lows via colored
+Kelly (cost2k+s+1/2≤n−1). Anchor labels intrinsically
+identified by their signatures and uniqueness; counts give
+refined multiplicities and edge counts between refined classes.
+If classes singleton or true/false twins with uniform crossblocks,
+reconstruct G exactly. This handles repeated original signatures
+of nontwins. More general anchors may be any finite induced
+low pattern with prescribed B signatures that has UNIQUE ordered
+occurrence or one set with trivial color-preserving automorphism;
+adjacency to all lows follows in same budget. Iteratively choose
+new anchors newly distinguished by current signatures, preserving
+2k+s+2≤n−1; all steps canonical.
+Wrong-root d-regular B exact substitution: S=B\Nw⊂N_B(v),
+T=Nw\B, s=|S|=|T|. For b∈I=B\S except v,
+deg_T(b)=deg_S(b) (same high-induced d-regular signature);
+thus e(T)=e(S) from T total degree, v added to all T.
+If B triangle-free S,T independent. If B C4-free, T neighborhoods
+into I\{v} each d−1 and pairwise disjoint; union exactly the
+disjoint neighborhoods of S outside v. New rigid wrong-root
+replacement profile; arbitrary mask/general decks open.
+R8-A10. External R2 source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/ReconstructionConjecture.reconstruction_conjecture.R2.lean
+(blob 87f0241d734d5b2f9d74591b4f5fc59668a8f7d8).
+LTS https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture.R2.H1
+explicitly verified H1; accepted reduction also handles regular
+and complement-disconnected cases. Sole H2 open:
+https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture.R2.H2 .
+Every finite n≥3 G,H, hypomorphic G,H, G nonregular,
+both G and complement connected ⇒ graph isomorphism.
+Strong as externally checked restricted structural core;
+broad remaining class, not near-closure or local Lean proof.
+R8-A09 supplies concrete restricted subgroup of this H2, not
+general reconstruction.
+Exact root: https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture .
+
+===========================================================================
+#38 — Jørgensen apex
+R8-A08. Saturated degree-six neighborhood: original grid capacity
+test (≥29 vertices) independently replayed and audited, but
+superseded by a substantially stronger elementary proof below.
+Setup: G 6-connected K6-minor-free, deg(v)=6, N(v)=K3,3
+parts A,B, every cross edge ab has exactly3 common neighbors.
+C=G−N[v]. R7 exterior vertex touches ≤1 root label in each part.
+Each cross edge has v plus two common exterior neighbors:
+18 distinct marked vertices, two in each of 3×3 cells.
+All unmarked exterior vertices touch ≤1 root label.
+Initial rule no connected X⊂C of ≤3 vertices touches two A
+AND two B: any component W of C−X has ≥6−|X| boundary labels;
+it touches two on at least one side. Six branch sets
+{v},{a1},{b1},X∪{a2},W∪{b2},{a3,b3}, with labels matched
+to X's pair and W's opposite pair, give K6. Thus each marked
+closed-neighbor set lies in one row or column; every group of m≥2
+markers sharing a chosen line induces K4-minor-free (K4 minor
+lifts using common root and v+opposite roots), with ≤2m−3 edges.
+Outgoing marker degree demand ≥6 (singleton4). Old exact
+necessary-condition enumeration for k=0,1,2,3 extras tested
+19683,118098,413343,1102248 arrangements; after min-degree,
+line-cut, common-neighbor and K4-bound checks, survivors
+0,0,0,34 respectively. This replay is incomplete as a proof alone,
+and not needed by the stronger result. Parent independently
+matched counts; original audited paper casework closes k≤3.
+R8-A09. Stronger short-path exclusion and lower n≥52.
+In fact no connected X⊂C with |X|≤3 can touch two A labels
+(even if it has no pair in B), by saturation. If X does,
+EVERY component W of C−X touches ≥6−|X|≥3 boundary labels.
+If one touches two B, the preceding branch sets give K6.
+So each W touches ≤1 B, ≥2 A, at most four labels total,
+thus adjacent to X (otherwise deleting its ≤4 roots disconnects
+it from v). Each B label has six markers, so even after removing
+≤3 vertices each still attached to some marker outside X.
+Choose distinct W_b1,W_b2,W_b3 components for those B labels.
+Then X∪W_b1∪W_b2 connected touches two B, disjoint W_b3
+touches ≥2 A; use the SAME six branch sets with parts swapped.
+Contradiction. Thus paths ≤3 vertices between distinct cells
+forbidden (even same row/column). Each extra sees ≤2 markers
+in a single cell; each marker exterior degree≥4 and only the
+same-cell partner as other marker, so ≥3 extra neighbors.
+18*3=54 incidences, extras k≥27, n≥52.
+R8-A10. Strengthen to |X|≤4 and n≥56.
+For connected |X|=4 touching two A, every component W touches
+≥2 roots. None touches two B; all adjacent X (≤4 root neighbors).
+Each B still has marker outside (six each). If any W touches
+≥2 A, choose TWO other B-labelled comps (avoid its B if present)
+and union with X, give K6 as above. Hence all W touch exactly
+one A and one B. Boundary size2 forces every W adjacent to
+ALL FOUR X vertices by 6-connectivity. Removing 4 markers
+leaves ≥7 occupied grid cells (two markers per cell), so ≥7
+components, each one cell. Choose two W sharing same A label
+(pigeonhole), reserve; take four other comps W_i, connect each
+to distinct x_i∈X as four branch sets pairwise adjacent by
+complete cross adjacency. Remaining two branches reserved
+W5∪{common A root}, W6, adjacent each other and all four via X.
+Forbidden K6. Therefore different marker cells distance≥4 edges.
+Each extra adjacent to a marker assigned UNIQUE cell, touches
+no boundary root outside it. No edges between assigned extras
+of different cells (marker−extra−extra−marker path on4 vertices
+forbidden). For each cell, two markers +≥3 assigned extras
+have neighbors outside set only in remote extras and its two roots.
+6-connectivity gives ≥4 distinct remote extras adjacent to cell.
+Hence k≥9·3+4=31, n≥56. All arguments branch-set elementary,
+no global equality, maximality, high-triangle theorem, or casework.
+General 6-connected nonapex K6-minor-free root still open.
+R8-A11. Major strengthening: n≥88 via tiny exact assignment lemma.
+Suppose connected X⊂C size5 touches two A. All W components
+touch ≥1 root, ≤1 B (else K6), each adjacent X (boundary≤4).
+If ANY W touches≥2 A, choose TWO other B marker-comps (all
+B labels remain since6 markers each), union with X touches two
+B disjoint from W ⇒ K6. Thus each marker-containing W touches
+EXACT one A and one B, adjacent ≥4 of five X vertices.
+≥7 occupied distinct cells after deleting5 markers. Pick 7 comps;
+m(W)∈{five X labels,none}, unique missing X (none if all adjacent).
+Case1 ≤2 distinct actual missing labels: choose any 3 X avoiding
+them. Reserve 3 W cells with distinct rows/cols (perfect matching
+exists with ≤2 missing cells in 3x3 by Hall). Assign 3 other W to
+each chosen X, pairwise adjacent. Three reserved branches
+W1+A_i, W2+B_j, W3+A_k+B_l form triangle via core, each adjacent
+all 3 chosen X, yields K6.
+Case2 some actual missing label repeated≥4: choose four other X,
+reserve two majority W sharing A (pigeonhole). Among remaining
+5 choose four with ≥2 majority; assign ≤2 minorities to distinct
+X outside BOTH their missing labels (≥2 options), majority to
+remaining. No mutual missing; reserve W+common A and W form
+other two branches, adjacent four and each other.
+Case3 max missing multiplicity≤3 and ≥3 actual missing labels:
+choose two W sharing row/col with different missing labels, such
+that remaining5 contain a no-miss or ≥3 distinct actual labels.
+Existence: rook graph of ≥6 occupied cells connected (if split
+one component's a rows,b cols from remaining, 1≤a,b≤2,
+capacity ab+(3−a)(3−b)≤5; if all rows/cols used no other group).
+If ≥2 none, any diff edge; if exactly1 none, delete it, actual
+6 connected, choose diff edge. With no none exactly3 labels
+counts(3,3,1) or(3,2,2). First choose diff edge between 3-groups,
+must exist (disjoint row/col supports cannot each hold3 cells
+by same max5 bound); second any diff edge. With ≥4 labels choose
+diff edge incident to repeated label (must exist, connected).
+Reserve pair together with common boundary root forms sixth branch
+adjacent all5 X. Assign remaining FIVE W to X avoiding self-
+missing and mutual-missing. Finite lemma: among all 6^5 missing
+tuples with max actual multiplicity≤3 and (one none OR ≥3
+distinct values), every tuple admits p permutation of five:
+m[p[i]]≠i and NOT(m[p[i]]=j and m[p[j]]=i) all i≠j.
+Exact 7,446 cases checked via all120 permutations, zero failures.
+Independent parent replay verified. Thus Xi∪W_{p[i]} five
+connected pairwise adjacent branches; with sixth gives K6.
+All cases impossible. No connected X≤5 touching two A or B
+and different cells have distance≥5 edges. A remote extra
+(no marker neighbors) cannot be adjacent to assigned extras of
+two different cells (5-vertex marker−assigned−remote−assigned−marker).
+Hence nine cell clusters require disjoint sets of ≥4 remote
+neighbors each. ≥27 assigned +36 remote extras ⇒ n≥7+18+63=88.
+This is a nonextremal local necessary bound, not root closure.
+No maximality, high-triangle theorem, global regularity, or
+unverified arithmetic hypothesis. Finite replay separately.
+R8-A12. Near-saturated local extension. If exactly one cross
+edge t=2 (one exterior marker), other eight t=3 (two each),
+17 markers, row/col counts≥5. |X|≤4 proof still valid:
+each B survives removing4 markers; at most two erased cells
+(one singleton + one double or two doubles), hence ≥7
+occupied comps; same six-branch construction. Assigned extras
+unique cell; double needs ≥3, singleton ≥4 (no same-cell
+marker neighbor), so ≥28 assigned extras, plus4 remote by
+connectivity; n≥7+17+28+4=56. More generally if every row/col
+marker count≥4 and per-cell≤2, no connected X≤3 touching
+two labels via R8-A09. No arbitrary unsaturated claim.
+Exact root: https://lefttosolve.com/p/wp-apex-graph .
+Replay R08-38-five-vertex-assignment-replay.js, commit baa28a1ef5c67993f0f2f4267b1fcb977064f6f9; parent independently obtained {tested:7446,bad:0}.
+
+
+===========================================================================
+#39 — Margulis measure classification
+R8-A08. Zero-entropy opposite-flag graph receiver.
+For regular a∈A with distinct eigenvalues, full expanding/
+contracting unipotents U± and B±=AU±. Established leafwise
+entropy theorem (Einsiedler–Lindenstrauss Thm7.6(iii)
+https://math.huji.ac.il/~elon/Publications/TopErgThySp07.pdf#page=40 ;
+EKL https://akatok.s3.amazonaws.com/pub/EKL.pdf#page=14 )
+gives leafwise measures along U± trivial δ for zero entropy in
+a and a^−1. In sufficiently small lift of X=G/Γ to G, local
+quotient by left A embeds as local product of opposite full
+flag charts via A\G→B+\G × B−\G; derivative iso since
+Lie(B+)∩Lie(B−)=Lie(A), dims sum. A-flowbox μ=local Haar_a×ν.
+In each B± flowbox coordinate a u± s(t), left U± changes u±
+but not a,t. A-invariance product in a. Trivial U± disintegrations
+force ν conditional on each opposite flag marginal point mass.
+On full ν-measure Borel set both flag projections injective,
+coupling ν graph of measurable inverse bijections.
+If nonhomogeneous, R6 transverse ν nonatomic ⇒ both marginal
+probabilities nonatomic. Product marginals assign graph zero
+by Fubini, so ν⊥ν+×ν−, infinite KL mutual information.
+Conversely compact A-orbit Haar permits local chart with single
+plaque (embedded compact orbit), flag marginals delta and mutual
+information0. Therefore exact WX39 equivalently: every zero-
+entropy A-ergodic μ admits positive-mass small chart where
+opposite-flag coupling has nonzero absolutely continuous component
+wrt product marginals (or finite relative entropy).
+Refining dyadic flag partitions P_j,Q_j, I_j=I(P_j;Q_j)
+↑D(ν||ν+×ν−); in nonatomic graph case diverges by variational
+characterization/data processing. Bounded finite-resolution mutual
+information along subsequence yields homogeneity. No such bound
+deduced from zero entropy alone. Positive entropy branch EKL
+unchanged. Exact Strong WX39 remains, this is a concrete alternative
+receiver, not proof of marginal regularity.
+Exact root: https://lefttosolve.com/p/wp-margulis .
+
+===========================================================================
+#40 — Parshin
+R8-A08. Nilpotence-free geometry: no geometrically uniruled
+minimal-dimensional counterexample. Let X minimal-dim Parshin
+counterexample, dim d, finite k. Geometrically uniruled implies
+after finite k'/k dominant generically finite rational
+f:P¹×Y ⇢ X_(k'), dimY=d−1 (cut family if needed).
+Enlarge constants so some t0∈P¹(k') section in domain at
+generic y, Z=closure f({t0}×Y) mapped into X, dim<d.
+E=k'(Y)(t) finite over K=k(X) via f, possibly inseparable.
+Fix generic y as E-point, rational map P¹_E⇢X_E from f
+extends by valuative criterion (smooth curve, proper X).
+At t'=t gives generic point η base-changed, at t0 point on Z_E.
+CH0(P¹_E)=Z gives [η_E]=[z_E]; proper pushdown E/K yields
+[E:K][η] rationally equivalent to zero-cycle supported Z_K.
+R5 spread gives Δ=D+D' supported on X×Z and W×X proper;
+alterations factor through lower-dim smooth projective varieties,
+both vanish on positive higher Chow by minimality. Contradiction.
+No rational-map resolution, separability, Tate/nilpotence premise.
+Thus full Parshin for geometrically uniruled surfaces (lower dim
+curves known); all dimensions conditional ONLY lower-dim Parshin.
+Sources Bloch–Srinivas localization/de Jong R5
+https://www.numdam.org/item/PMIHES_1996__83__51_0.pdf .
+R8-A09. Abelian-family explicit finite Frobenius relation search.
+A/F_q abelian g-fold, Frobenius semisimple on H¹ (Tate).
+Group distinct normalized reciprocal pairs β_i,β_i^−1,
+β_i=α_i/√q with equal multiplicity m_i, none self reciprocal/
+root-of-unity. If ∏β_i^{e_i} root-of-unity only for e=0,
+then on every constant extension, q^{nj} eigenspaces in
+H^{2j}=∧^{2j}H¹ exactly multidegrees using equal counts of
+each ± pair. Wedge basis spanned by products of balanced degree2
+vectors. Tate divisor theorem gives all degree2 eigenspaces
+spanned by divisor classes on extension, so products span all
+Tate eigenspaces. Kimura finite-dimensional abelian motives+R6
+imply Parshin for all extensions. Need only finite relations
+|e_i|≤m_i and degree parity. Choose splitting number field L,
+γ_i=α_i²/q to avoid √q. For primes 𝔭|p form rational slope
+M_(𝔭,i)=v_𝔭(γ_i); γ_i units outside p, modulus1 all complex
+embeddings. Kronecker ⇒ ∏γ_i^{e_i} root-of-unity iff Me=0.
+Thus exact finite-box integer kernel test, full column rank
+suffices; even without full rank, weights with no feasible
+nonzero kernel vectors satisfy R6. Recover exact root-of-unity
+product for extension periods. Degree2 generation is standard,
+not novelty claim; Kahn
+https://webusers.imj-prg.fr/~bruno.kahn/preprints/full-faithfulnessIHES7.pdf#page=7 ;
+Tabuada https://math.mit.edu/~tabuada/SurveyConjectures2_Tabuada.pdf#page=4 .
+Arbitrary X Frobenius nilpotence/generic annihilator and missing
+weights remain.
+Exact root: https://lefttosolve.com/p/wp-parshin-s-conjecture .
+
+===========================================================================
+#41 — almost perfect numbers
+R8-A08. Quadratic-residue/cyclotomic sieve, even a, all supports.
+Exact Dσ(b²)=2^(a+1)b²−1, D=2^(a+1)−1.
+Every odd prime ℓ|σ(b²) is coprime to 2b and, if a even,
+Legendre(2/ℓ)=1 ⇒ ℓ≡±1 mod8 (thus 3 excluded).
+For every p^(2e)||b², each divisor d|2e+1,
+σ(p^(d−1)) divides σ(b²), hence ≡±1 mod8.
+Since σ(p^(d−1))≡1+((d−1)/2)(p+1) mod8, every d must satisfy:
+p≡1 mod8 ⇒ d≡1,7 mod8; p≡3 ⇒ d≡1 mod4; p≡5 ⇒
+d≡1,3 mod8; p≡7 unrestricted. Multiplicative sets so equivalent
+restriction on prime divisors d of 2e+1. If p≡1 mod3 then
+3∤2e+1. Squarefree b: p>3 must be ≡5 or23 mod24, p=3
+excluded since σ(3²)=13. #p≡5 mod24 even as σ(b²)≡1 mod8
+(a≥2 even and also a=0). Odd a: coprime odd factors
+Dσ(b²)=(2^((a+1)/2)b−1)(2^((a+1)/2)b+1), no similar
+2-residue condition.
+R8-A09. Density and power-log sparsity for fixed exponent e≥1.
+Choose any odd prime d|2e+1. For ℓ≡1 mod d, ℓ≡3 or5 mod8,
+all d−1 nonidentity d-th roots p modℓ forbidden because
+ℓ|Φ_d(p)|σ(p^(2e)), but (2/ℓ)=−1. Fixed finite set L of
+these ℓ gives upper relative prime density
+∏_(ℓ∈L)(1−(d−1)/(ℓ−1)) by PNT-AP. Tends0 via divergent
+reciprocals of the two CRT classes modulo8d.
+Quantitative: forbid residue0 at every ℓ plus d−1 roots at
+special ℓ; ω(ℓ)=d on special, else1; f(ℓ)=ω(ℓ)/ℓ,
+h(ℓ)=f/(1−f), H(z)=Σ_(m≤z squarefree)h(m).
+Selberg weights λ_m=μ(m)/(H(z)∏_(ℓ|m)(1−f(ℓ)))
+×Σ_(k≤z/m,(k,m)=1,sqfree)h(k), else0.
+λ1=1 and Σ λ_mλ_n f(lcm)=1/H(z) (expand
+1/f(gcd)=Σ_(d|gcd)1/h(d), Möbius inversion).
+CRT errors O(ω(lcm)); |λ_m|≤(d+1)^ω₀(m), so sieve bound
+X/H(z)+O(z^(2+2log₂[d(d+1)])). Choose tiny fixed z=X^c,
+error O(X^1/2), add z small primes. For w=z^η random weighted
+squarefree divisor of ∏_(ℓ≤w)ℓ with independent inclusion f(ℓ)
+has expected log m=Σ f(ℓ)logℓ≤Cd log w≤.5log z.
+Markov gives ≥half weight m≤z ⇒ H(z)≥.5∏(1−f(ℓ))^−1
+≍_d(log z)^(3/2) (Mertens fixed AP; special ℓ density
+2/φ(8d)=1/[2(d−1)]). So admissible p≤X count
+O_d(X/(log X)^(3/2)). R7 fixed-r exponent box yields union of
+finitely many d on unbounded even-a bounded-r sequences.
+Rarity, not nonexistence; arbitrary odd a, supports/exponents open.
+Exact root: https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two .
+
+===========================================================================
+#42 — betrothed numbers
+R8-A08. Exclude all cofinal one-escaped-prime-per-side patterns
+with disjoint fixed nonempty old-prime supports, each old power
+and escaped primes P,Q→∞. Write m=MP,n=NQ,
+M=A∏x_i,N=B∏y_j, x_i=p_i^a_i,y_j=q_j^b_j distinct prime
+bases, fixed cores coprime to corresponding escaped powers,
+S=σ(A)∏(p_i x_i−1)/(p_i−1), W=σ(B)∏(q_j y_j−1)/(q_j−1).
+Let C=M+N−1,E=MW+NS−SW. Betrothed Cramer gives
+P+1=WC/E,Q+1=SC/E, hence E|SC; abundance limit
+λ=lim S/M, μ=lim W/N gives λμ=λ+μ.
+Write D_x=1−∏(1−1/(p_i x_i)), D_y analogous.
+E=MN[μD_x+λD_y−λμD_xD_y]≫ MN(Σ1/x_i+Σ1/y_j)
+≫max of all coordinates (at least two), as all grow.
+E coprime S: mod each linear factor p_i x_i−1, E=MW≠0.
+C irreducible primitive linear in x_1: leading coefficient
+A∏_(i≠1)x_i coprime with constant N−1.
+If C|E, specialize all x=0: C=N−1, E=S(0)(N−W);
+thus W≡1 mod B∏y−1. If ≥2 y variables, restrict to torus
+∏y=1/B; proper-subset monomials of W have distinct Laurent
+exponents modulo allones relation, nonzero coefficients:
+not constant. Hence |Vset|=1, sym |Uset|=1.
+Single-vs-single case: x=p^a,y=q^b, β=σ(A)/(p−1),
+δ=σ(B)/(q−1), α=pβ,γ=qδ. Abundance A/α+B/γ=1.
+E=(α−A)δ x+(γ−B)β y−βδ. If E proportional C,
+α−A=β A,γ−B=δ B, so β=A/(p−A),δ=B/(q−B),
+abundance relation forces βδ=1. Hence qA+pB=pq ⇒ p|A
+since distinct p,q, contradict core coprime. Thus E,SC coprime.
+Clear denominators by fixed K. E(0)=−S(0)W(0)≠0,
+(SC)(0)=−S(0)≠0. Corvaja–Zannier (n=2)/Levin (n>2)
+theorem precisely as Levin–Wang Thm1.12(b)
+https://arxiv.org/pdf/1903.03876#page=6 : gcd(KE,KSC)
+≤max(coordinates)^ε outside finite union translates of proper
+algebraic subgroups for S-unit tuples. Every exception imposes
+∏x_i^{u_i}∏y_j^{v_j}=const, nonzero integer vector; distinct
+prime bases and all exponents growing exclude along sequence
+by prime valuations. But E|SC and E≫max coordinates contradict
+the bound. Thus no such cofinal family. Any fixed-pattern
+one-escaped-prime-per-side cofinal family with growing old
+powers on both sides must share old prime (or violate premises).
+Combining R5 same-p unequal-exponent exclusion, one old prime
+each side requires same common prime and equal exponent.
+No conclusion for multiple escaped primes, overlapping old
+supports or full infinitude.
+R8-A09. Exact external arithmetic carrier H3 (one substantive WX).
+Accepted R1 source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/BetrothedNumbers.infinitely_many_betrothed.R1.lean
+(blob d23870616f81c661ea9d10137a44d2be3dcc24c9).
+LTS H1 and H2 explicitly Lean-checked:
+https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed.R1.H1
+https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed.R1.H2 .
+Root page lists H3 open (individual H3 web fetch blocked; exact
+declaration read directly in source). For every N, positive A,B,
+p,q primes, p∤A, q∤B, N≤Ap,Bq. Put s=σ(A),t=σ(B),
+E=AB−(s−A)(t−B)>0, require
+E p=(t−B)s+(B−1)t, E q=(s−A)t+(A−1)s.
+Single cofinal arithmetic carrier existence with both prime
+and exact Cramer conditions, all receiver/inequality/dedup steps
+from external R1 and accepted H1/H2. R8-A08 removes entire
+disjoint growing-old-prime family, no general existence.
+Strong external one-WX, not native certification or imminent
+closure. H3 link https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed.R1.H3 .
+Exact root: https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed .
+
+===========================================================================
+#43 — tournament anti-Sidorenko trees
+R8-A08. Exact mixed-residue half-center P5 sandwich (legs1,4).
+Core v0←v1←v2←v3←v4←v5. Auxiliary components weight1/2:
+paired singleton roots mapped v2,v0 attached at core v1 with
+opposite arcs incoming from v2-map, outgoing to v0-map;
+paired directed edges mapped root→child v3→v2 and v1→v0
+respectively attached at core v2 with opposite arcs; unattached
+P_(2,2) oriented path four edges map [v5,v4,v3,v4,v5] forward
+two then backward two, involution identity. TAS by CCN Prop3.14,
+other components TAS. Edge covers: e0 singleton attachment .5
++ second edgepair internal .5; e1 singleton .5 + edgepair outgoing .5;
+e2 edgepair incoming .5+first internal .5; e3,e4 unattached twice*.5.
+Vertex covers all1 except v1=.5. Def4.1 checked. Glue at marked
+v1 with other half from CCN Lemma6.1 for legs a,b≥2 in same
+residue group {0,3} or {1,2}: four-spider (1,4,a,b) TAS,
+including genuine mixed 3+1 cases. Also odd-offspring branch
+pairs from prior gluing. 
+R8-A09. Direct mixed ≥2 four-spider exact certificates.
+Notation P(v,s,r,A,B): two disjoint copies of oriented path
+bit pattern s (1 forward,0 backward), root index r, mapped
+along arrays A,B; attach former root→core v, latter core v→root,
+pair involution positionwise. U(s,A): unattached oriented path,
+identity involution. Auxiliary vertex copies all distinct; map
+labels can repeat. All weights1/4. Core edges (parent,child),
+bit1 means parent→child.
+(2,2,2,3) core hub0; edges [(0,1),(1,2),(0,3),(3,4),(0,5),
+(5,6),(0,7),(7,8),(8,9)], dir=[0,0,1,0,1,0,0,0,0].
+P(0,'10',1,[2,1,2],[0,3,4]); P(0,'10',1,[2,1,2],[4,3,4]);
+U('1',[4,3]); 2×U('10',[6,5,6]);
+P(7,'11',1,[9,8,7],[1,0,3]); P(0,'11',2,[9,8,7],[1,0,5]);
+P(0,'11',2,[9,8,7],[7,0,5]); U('1',[9,8]).
+Six directed length2 paths and six V's, pair each into TAS
+partition (CCN Prop2.11). Standalone single edges TAS.
+All edge covers 4/4, all vertex covers 4/4. Lemma4.14 ⇒ TAS.
+Unattached standalone edges on terminals (3,4),(8,9): remove
+each, tip and neighbor lose1/4 and edge loses1/4; apply CCN
+Lemma6.11 local 4-edge extension there to restore covers independently.
+Thus ALL legs (2,2+4t,2,3+4u), t,u≥0, TAS. Exact mixed 3+1.
+(2,3,3,3) edges [(0,1),(1,2),(0,3),(3,4),(4,5),(0,6),
+(6,7),(7,8),(0,9),(9,10),(10,11)],
+dir=[0,0,0,0,0,0,0,0,1,0,0].
+2×P(1,'',0,[2],[0]); U('10',[2,1,2]);
+4×P(0,'11',2,[5,4,3],[11,10,9]);
+P(6,'10',1,[8,7,8],[1,0,1]); P(6,'10',1,[8,7,8],[6,0,6]);
+U('10',[7,6,7]).
+Edges full, v1/v6 cov3/4, other vertices full, 8 directed P2,
+6 V; pair6, leftover2 directed paths TAS.
+(2,2,2,4) edges [(0,1),(1,2),(0,3),(3,4),(0,5),(5,6),
+(0,7),(7,8),(8,9),(9,10)], dir=[0,1,1,0,1,1,0,0,0,0].
+4×P(0,'1',0,[1,2],[5,6]); 2×U('10',[0,3,4]);
+U('10',[4,3,4]); P(0,'11',2,[9,8,7],[7,0,3]);
+P(7,'11',2,[10,9,8],[8,7,0]); P(8,'',0,[9],[7]);
+P(9,'',0,[10],[8]); U('10',[10,9,10]).
+All edge/vertex cover1, 4 directed P2 and 4 V paired.
+Exact coverage/involution/homomorphism and TAS partition replay
+provided separately. CCN https://arxiv.org/html/2605.14138v1
+Def4.1, Prop2.11, Lemmas4.14,6.11. General branching cores/
+unrestricted mixed residue remain open. No priority claim.
+Extension detail (R8-A09): after removing standalone quarter
+edge at tip z neighbor u, cov(u),cov(z)≤3/4, cov(uz)=3/4.
+Glue CCN Construction6.10 partial P_(4t) at z following u→z
+(reverse all arrows if needed): z gets1/4; first/final new edge
+3/4; new first/penultimate/final vertices3/4 (others1).
+Paired singleton auxiliaries at z mapped u and first new vertex,
+opposite attachments weight1/4 fill old uz and first new edge;
+increment u and first new vertex by1/4, NOT z. Standalone
+directed edge maps final new edge weight1/4 filling penultimate
+and final. All coverage restored. Other branches/involution
+partition unchanged. Thus local tree extension, not unsupported
+path-to-tree inference. t=0 no removal. Nonoverlapping tips
+extend independently. Parent replay matches all covers and
+pair counts (6,6), (8,6), (4,4).
+Exact root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture .
+Replay R08-43-mixed-spider-replay.js, commit 2373bb2e448eda992a996ba3192c57a7000a2024; parent checked edge/vertex cover arrays and TAS partition counts.
+
+
+===========================================================================
+#44 — graceful tree
+R8-A09. Nonuniform α-shell composition.
+Take ANY α-graceful tree A on a+b vertices, labels 0..a+b−1,
+all edges cross cut a, and ANY graceful inner tree S of W vertices.
+Keep low outer labels, shift high labels by W, label S by a+f.
+Outer lengths W+1..W+a+b−1, inner 1..W−1; join high
+outer min a+W to inner min a (bridge length W). Gives graceful
+tree, arbitrary unequal sides and independent nonsymmetric shapes,
+not just mirror grafts. Alternative compatible roots: high label
+a+W+i to inner a+i, i<min(b,W); or low j to inner W+j if
+in [a,a+W−1]. Iterate shells. Necessary for this specific
+translation method and fixed W bridge: each old edge gains
+either0 orW; required total outer length sum old+W(a+b−1)
+forces every edge straddle cut, i.e. given A labeling α.
+Classical α/Δ donor https://www.cs.ucy.ac.cy/~mavronic/pdf/GRACEFUL.pdf ;
+no priority claim.
+R8-A10. Arbitrary-root leaf insertion, exact residue-suffix iff.
+Graceful T labels0..m, cut L∈[1,m], insert r consecutive new
+labels L..L+r−1, shift old labels≥L by r. Let A⊂[1,m] old
+lengths with straddling edge. Transformed old lengths noncollide
+IFF A upward-closed in each residue mod r: d∈A,d+r≤m⇒d+r∈A.
+Only collision shifted d+r with unchanged edge. Exactly r missing
+lengths D, one per residue: smallest A length in that residue
+if nonempty, else first >m in residue.
+Matching AUTOMATIC: let B=max(L−1,m−L). Every d>B,d≤m
+straddles; all missing lengths ≤B+r (first residue repr >B;
+if no crossing, first >m likewise ≤B+r). If larger right side,
+B=m−L, order D descending d_1>...>d_r, inserted j_i=L+i−1,
+attach to old upper j_i+d_i. Since r distinct positive ints,
+r−i+1≤d_i≤B+r−i+1, so L+r≤j_i+d_i≤m+r.
+If larger left side B=L−1, order ascending d_i, attach
+j_i−d_i, with i≤d_i≤B+i hence 0≤j_i−d_i≤L−1.
+Thus unconditional insertion iff residue-suffix, no Hall
+obligation. Strictly exceeds R4 suffix-tail/single-root cuts.
+Example r=2,m5,L2 initial graceful path labels [1,3,4,0,5,2],
+A={2,4,5} non-tail. Shift to [1,5,6,0,7,4] lengths4,1,6,7,3,
+missing2,5. Attach new2→old7 length5 and new3→old1 length2,
+graceful 8-vertex result, different roots.
+Agent exact enumeration m1..8 all labeled graceful trees, all cuts
+r≤m+4: 5,24,84,376,1732,9278,53602,350422 qualifying
+cases zero matching failures; analytic proof handles all,
+not a formal Lean certificate. Unrestricted graceful trees open.
+R8-A11. Multi-cut obstruction to automatic matching.
+Graceful m6 edges [(0,1),(2,4),(0,3),(2,6),(0,5),(0,6)] lengths1..6.
+Insert amounts at L=1..6 [1,2,2,0,1,0]; old labels become
+[0,2,5,8,9,11,12], new holes [1,3,4,6,7,10].
+Shifted old lengths {2,4,7,8,11,12} distinct, missing
+D={1,3,5,6,9,10}. For each d∈{3,6,9}, feasible holes
+with old label j±d lie in {3,6}; violates Hall.
+Thus one-cut automatic leaf matching is genuinely specific;
+arbitrary multi-cut still needs matching. Not a counterexample
+to graceful tree conjecture.
+Exact root: https://lefttosolve.com/p/GracefulLabeling.graceful_tree_conjecture .
