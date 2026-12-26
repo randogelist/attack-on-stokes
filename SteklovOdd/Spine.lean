@@ -16,6 +16,7 @@ import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
 import Spine.ProfileBounds
+import Spine.ProfileGap
 import Spine.ProfileOrder
 import Spine.ReflectedTrials
 import Spine.Resolvent
