@@ -1,0 +1,12 @@
+name = "HitmanLihWang"
+defaultTargets = ["LihWang"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "LihWang"
+roots = ["LihWang.CrossIndex"]
+globs = ["LihWang.+"]
