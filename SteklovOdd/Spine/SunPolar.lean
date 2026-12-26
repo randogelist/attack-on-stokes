@@ -97,7 +97,8 @@ private theorem sunPolar_weighted_neg {w : X → ℝ}
   have h₂ : ¬ ∀ᵐ x ∂μ, -Δ x = 0 := fun h =>
     hne (h.mono fun _ hx => neg_eq_zero.mp hx)
   have h₃ : Integrable (fun x => w x * -Δ x) μ := by
-    simpa only [mul_neg] using hi.neg
+    simp only [mul_neg]
+    exact hi.neg
   have h := sunPolar_weighted_pos (Δ := fun x => -Δ x) h₁ h₂ hw h₃
   simpa only [mul_neg, integral_neg, neg_pos] using h
 
