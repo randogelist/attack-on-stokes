@@ -1,0 +1,183 @@
+HITMAN-LIST | B-TIER PREDERIVATIONS | entries 41–60
+26 December 2026 | main | 20 distinct active targets
+Evidence: paper-level reductions and native source preindex; no new Lean build, no proof admission, no public submission, no A-Tier claim. Each exact declaration is retained; links point to the public statement consulted. Donor references point to repository source atlases inspected in this round; source-indexed does not imply compiled or attached. All proposed statements below require Lean carrier/proof transport before certification. Public reduction status is a snapshot, not an independent audit of their proof. Repository MMSM goal unchanged.
+
+===============================================================================
+#41 AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+Public endpoint: https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+Exact Lean declaration: `AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two`
+Target: existence of a positive n with sigma(n)=2n-1 not a power of 2.
+Reduction: write n=2^a m with m odd. Multiplicativity gives (2^(a+1)-1)*sigma(m)=2^(a+1)*m-1. Thus (2^(a+1)-1)*(sigma(m)-m)=m-1. For m>1 this forces 2^(a+1)-1 | m-1 and sigma(m)-m=(m-1)/(2^(a+1)-1). In particular all eligible m are confined to a progression; sigma(m)-m is a sum of proper divisors.
+Remaining: find a single odd m>1 and a>=0 satisfying the latter identity (equivalent for positive m); finite exclusions are not universal nonexistence. Site R1 already separates odd/even branches.
+Donor: A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md (DivisorComplement.complement; DIVISOR_COMPLEMENT_SELF_DUALITY). Candidate use: exact proper divisor sum and prime support decomposition. No target build.
+
+===============================================================================
+#42 BetrothedNumbers.infinitely_many_betrothed
+Public endpoint: https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed
+Exact Lean declaration: `BetrothedNumbers.infinitely_many_betrothed`
+Target: infinitely many m<n with sigma(m)=sigma(n)=m+n+1.
+Reduction: m=Ap,n=Bq for primes p not dividing A and q not dividing B. Set a=sigma(A), b=sigma(B). The equations become (a-A)p-Bq=1-a and -Ap+(b-B)q=1-b. Thus with D=(a-A)(b-B)-AB, D p=(1-a)(b-B)+B(1-b), D q=(a-A)(1-b)+A(1-a). Nonzero D gives an exact two-prime candidate from A,B, while D=0 must be handled separately. This algebra follows by eliminating p,q, not a prime-production theorem.
+Remaining: cofinal positive pair solutions with integral positive prime p,q, coprimality, Ap<Bq; then infinitely many distinct pairs. Site R1 H3 is also cofinal existence, while H1/H2 are checked there.
+Donor: A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md (TROPICAL_PRIME_SUPPORT_LAWS); candidate exact divisor factorization and rational-to-integral solver.
+
+===============================================================================
+#43 SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+Public endpoint: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+Exact Lean declaration: `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture`
+Target: for each finite tree T, one fixed orientation D has homDensity(D,G)<=2^(-|E(T)|) for every finite nonempty tournament G.
+Reduction: on W put K(x,y)=W_G(x,y)-1/2 for x!=y and K(x,x)=0, where W_G is arc indicator. Then K is antisymmetric and the loop-filled kernel U=1/2+K dominates W_G entrywise. For any fixed root, compute recursively H_v(x)=product over children w of (1/|W|) sum_y U_{v->w}(x,y) H_w(y), with U_{v->w} either U(x,y) or U(y,x); H_leaf=1. Average H_root gives exact loop-filled hom density. Expansion distributes into signed K-edge forest moments, one term 2^(-m), terms of a single K edge vanish by antisymmetry.
+Remaining: choose orientation independently of G such that sum of all higher-order signed moments <=0 uniformly (sufficient, potentially stronger than actual endpoint); or analyze exact diagonal corrections. Site reports solved star/simple-tree subcases but general orientation not supplied.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md finite rational Gram source atlas; finite average expansion is an analog, not established graph attachment.
+
+===============================================================================
+#44 GracefulLabeling.graceful_tree_conjecture
+Public endpoint: https://lefttosolve.com/p/GracefulLabeling.graceful_tree_conjecture
+Exact Lean declaration: `GracefulLabeling.graceful_tree_conjecture`
+Target: every finite tree with m edges has injective vertex labeling 0..m with all edge absolute differences 1..m.
+Reduction: root T and orient parent->child. Choose a bijection w:E->1..m and signs s_e in {-1,1}; define S(v)=sum_{e on root-v path} s_e*w(e). A label assignment f exists iff there are such w,s with S(v) distinct and max S-min S<=m: translate by -min S for a solution, conversely take edge increments of any graceful labeling. Since |V|=m+1, the span is exactly m with no holes.
+Remaining: all-tree signed edge permutation with distinct partial sums and span m (finite but unbounded family). This directly replaces independent vertex and edge constraints by a path-sum search.
+Donor: A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md (FiniteAxisOrder.rank_axisAt, axisAt_rank), candidate permutation and integer reindexing helpers; no tree theorem verified in donor.
+
+===============================================================================
+#45 BalancedPrimes.balanced_primes_order
+Public endpoint: https://lefttosolve.com/p/BalancedPrimes.balanced_primes_order
+Exact Lean declaration: `BalancedPrimes.balanced_primes_order`
+Target: for each k>0 infinitely many n>=k satisfy 2k*p_n=sum_{i=1..k}(p_(n-i)+p_(n+i)).
+Reduction: g_j=p_(j+1)-p_j. Telescoping gives sum_{r=1..k}(k-r+1)*(g_(n+r-1)-g_(n-r))=0 in integers. Consecutive prime arithmetic progressions of length 2k+1 with equal gaps suffice; unlike unordered prime progressions, primality of the terms alone is insufficient. The site R1 records a proved congruence setup excluding off-progression candidates and an open cofinal admissible prime tuple premise H2.
+Remaining: for every k>0 construct cofinally many admissible weighted gap cancellations, e.g. simultaneous primality in the R1 constrained arithmetic progression (Dickson-like, not proved by PNT alone).
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md (prime-root counting partition/finite sieve receiver, not its conditional density estimate); MASTER_PACKAGE arithmetic pair/tuple receiver is conditional and requires real prime family alignment.
+
+===============================================================================
+#46 Andrica.andrica_conjecture
+Public endpoint: https://lefttosolve.com/p/Andrica.andrica_conjecture
+Exact Lean declaration: `Andrica.andrica_conjecture`
+Target: sqrt(p_(n+1))-sqrt(p_n)<1 for all n.
+Reduction: p_n>=2, g=p_(n+1)-p_n>=1. Squaring the inequality between nonnegative sides yields g-1<2 sqrt(p_n); squaring again gives (g-1)^2<4p_n. This is equivalent (not a mere sufficient approximation); site R3 has the forward receiving theorem listed proved.
+Remaining: prove this integer gap bound for all n; can use finite exact checks below a threshold, but asymptotic O(p^theta) for theta>1/2 is insufficient.
+Donor: attack-on-primes/FactorExtrema.lean and A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md prime sieve finite count machinery, candidate exact gap witness only; no short-interval prime theorem inferred.
+
+===============================================================================
+#47 WallSunSun.infinite_isWallSunSunPrime_of_disc_eq
+Public endpoint: https://lefttosolve.com/p/WallSunSun.infinite_isWallSunSunPrime_of_disc_eq
+Exact Lean declaration: `WallSunSun.infinite_isWallSunSunPrime_of_disc_eq`
+Target: every real quadratic field K of discriminant D has infinitely many odd primes p not dividing D such that for every unit of its integer ring, p^2 divides eps^e-1, e=p-1 for Kronecker symbol +1 and 2p+2 otherwise.
+Reduction: fix fundamental unit u; the unit group is generated by u and -1, with even e, so one unit suffices. For an unramified p, reduction is either a pair of finite fields F_p or F_(p^2); in the inert case u^(p+1)=Norm(u)=+/-1 mod p, hence chosen e kills u modulo p. Define Fermat quotient Q_p(u)=[(u^e-1)/p] modulo p O_K. The p^2 condition is exactly Q_p(u)=0. Since u^e=1+pQ mod p^2, multiplication and integer powers linearize: Q_p(u^j)=j Q_p(u) mod p.
+Remaining: cofinally many p with Q_p(u)=0 (and formal construction of fundamental unit / ring divisibility and split/inert transport). This is an arithmetic Wieferich-type vanishing assertion, not a consequence of finite-field order alone.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md order-of-two and finite prime-order framework, candidate generalization to unit group; no verified Wall-Sun-Sun lift.
+
+===============================================================================
+#48 MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture
+Public endpoint: https://lefttosolve.com/p/MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture
+Exact Lean declaration: `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture`
+Target: under RH, for all 0<alpha<beta, normalized zeta pair count tends to integral_alpha^beta guePairKernel.
+Reduction: define empirical positive spacing measure M_T = 1/((T/(2*pi))*log T) sum_{counted pairs} delta_(normalized spacing). The target tests intervals away from zero. It suffices to prove vague convergence against C_c smooth test functions supported in (0,infinity) to density 1-(sin(pi*u)/(pi*u))^2. Construct smooth minorant/majorant at alpha,beta; boundary mass of limiting continuous density is zero, so squeeze yields the interval count. Before attachment verify exact Lean zero multiplicities and normalization against zetaPairCorrelationCount (do not import a donor with different counting conventions).
+Remaining: the substantive smooth-test asymptotic, particularly beyond the restricted Fourier support provided by classical Montgomery results; no RH->pair-correlation implication follows merely from location of zeros. Site R2 gives discrete lower/upper squeeze hypotheses; both remain open.
+Donor: A_TIER/GRAND_RH_PLSI_IDENTITIES.md AHVR_RESOLVENT_DEFECT_NULL_IFF_CRITICAL_LINE (conditional carrier-dependent), A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md projectedPower; proposed use only as lossless test-transform and spectral bookkeeping, not correlation estimate.
+
+===============================================================================
+#49 AlgebraicNormality.irrational_algebraic_normal_in_some_base
+Public endpoint: https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base
+Exact Lean declaration: `AlgebraicNormality.irrational_algebraic_normal_in_some_base`
+Target: every irrational algebraic real x is normal in at least one integer base b>=2.
+Reduction: for b integer, normality is equivalent to equidistribution of fractional parts of b^n*x; prove by matching length-k digit words with intervals [j/b^k,(j+1)/b^k), and density of their endpoints. Weyl criterion reduces to vanishing averages N^-1 sum_{n<N} exp(2*pi*i*h*b^n*x) ->0 for all nonzero integers h. The same b must work for all h. Site R1 already lists rational affine invariance as proved and isolates quadratic square roots and integral higher-degree cases.
+Remaining: existence of such b for each irrational algebraic x (already open in explicit quadratic cases). Norm or modulus preservation alone gives no cancellation over n.
+Donor: A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md PriorityBase.FourierPhasePower.projectedPower (candidate phase infrastructure), plus generic measurable partition of Fourier atlas; no assertion of actual digit equidistribution.
+
+===============================================================================
+#50 Bloch.landauConstant_exact_value
+Public endpoint: https://lefttosolve.com/p/Bloch.landauConstant_exact_value
+Exact Lean declaration: `Bloch.landauConstant_exact_value`
+Target: Landau constant equals C=Gamma(1/3)*Gamma(5/6)/Gamma(1/6).
+Reduction: Gamma reflection at 1/6,5/6 gives C=Gamma(1/3)*Gamma(5/6)^2/(2*pi). The public site marks upper bound L<=C proved (R1 H1). For the reverse direction it is enough to show each f holomorphic on unit disk with f'(0)=1 and f(0)=0 covers a disk of radius B for every B<C; translation by f(0) does not affect covering radius. A useful finite approximation receiver: if compact K is inside p(D) and each w in K has a root z in the disk with local isolating circle and positive boundary separation, uniform perturbations on those circles preserve coverage via Rouche. Need compactness to take one tolerance, and a uniform radius margin before polynomial approximation.
+Remaining: universal polynomial lower covering radius approaching C plus rigorous transfer to holomorphic f (the direction is delicate: approximation p->f alone does not preserve disks without uniform root separation or suitable normal-family arguments). Site R2 H2 is a polynomial lower-bound direction, so inspect its exact hypotheses before reuse.
+Donor: A_TIER/GRAND_RH_PLSI_IDENTITIES.md analytic test/polynomial cutoff framework is merely a potential analytic analogy; no direct Landau proof donor identified.
+
+===============================================================================
+#51 wp-harborth-s-conjecture
+Public endpoint: https://lefttosolve.com/p/wp-harborth-s-conjecture
+Exact Lean declaration: `OMA.S_wp_harborth_s_conjecture.main`
+Target: every finite planar simple graph has straight-line plane drawing with integer edge lengths.
+Reduction: sufficient (and equivalent) to find plane straight-line coordinates with rational edge lengths: a common positive integer multiple of all denominators scales every edge to an integer and preserves all incidence, non-crossing and injectivity conditions. For a fixed graph, introduce variables x_v,y_v and positive length variables r_e with (x_u-x_v)^2+(y_u-y_v)^2=r_e^2. Strict segment separation conditions select allowed embeddings; require r_e rational, but coordinates need not be rational. Feasible real solution does not imply rational r_e.
+Remaining: existence of length-rational solution inside some planar drawing chamber for every planar graph; prove topology/strict predicates match remote source. Site R1 H1 already establishes plane drawing exists.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md exact finite rational Gram certificates (candidate squared-distance constraints); no planar-embedding bridge verified.
+
+===============================================================================
+#52 wp-woodall-s-conjecture
+Public endpoint: https://lefttosolve.com/p/wp-woodall-s-conjecture
+Exact Lean declaration: `OMA.S_wp_woodall_s_conjecture.main`
+Target: if every directed cut has at least k arcs, pack k pairwise disjoint dijoins.
+Reduction: quotient strongly connected components; each directed cut is a union of SCCs with no incoming edge, so only arcs between components matter (retain distinct arc identities for parallel quotient edges). Assign each arc a color in {1,...,k} or unused. Then each color class is a dijoin iff each source-closed proper vertex set with a cut meets every color. Equivalently, x_ei in {0,1}, sum_i x_ei<=1 and sum_{e in cut}x_ei>=1. Uniform fractional solution x_ei=1/k on each arc immediately satisfies constraints for k>0. k=0 automatic.
+Remaining: simultaneous integrality/rounding of the coloring constraints preserving all cuts; integrality of a single minimum dijoin LP does not imply k-color packing.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md finite exact certificate infrastructure; GGH finite inverse would be a candidate for fixed constraint instances, not universal integrality.
+
+===============================================================================
+#53 Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3
+Public endpoint: https://lefttosolve.com/p/Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3
+Exact Lean declaration: `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3`
+Target: every finite non-total poset has elements x,y with fraction of linear extensions placing x before y in [1/3,2/3].
+Reduction: for incomparable x,y, let e(P+x<y) count extensions of transitive closure after adjoining x<y. Then e(P)=e(P+x<y)+e(P+y<x). Need one pair with both counts >=e(P)/3. An order automorphism swapping x,y induces bijection by composition on the two extension sets, giving exact half. This is also the symmetric case in public R2. For generic pairs, partition extensions by first element: e(P)=sum_{v minimal}e(P-v), and recurse simultaneously with x<y constraint; exact rational probabilities via integer counts.
+Remaining: prove one balanced pair in arbitrary asymmetric posets without enumerating bounded size only; site R3 splits prime-poset cases.
+Donor: A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md FiniteAxisOrder rank/permutation helpers; candidate count/bijection transport only.
+
+===============================================================================
+#54 BergeFulkersonConjecture.berge_fulkerson_conjecture
+Public endpoint: https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture
+Exact Lean declaration: `BergeFulkersonConjecture.berge_fulkerson_conjecture`
+Target: bridgeless cubic simple G admits six perfect matchings covering every edge exactly twice.
+Reduction: give each edge a 2-element subset S_e of Fin 6. At every vertex require three incident pairs to form a partition of Fin 6; then M_i={e:i in S_e} is perfect matching and every edge occurs in exactly two. Converse by taking cover membership. A proper 3-edge-coloring proves this special case by assigning pair {2c,2c+1} to color c. Fractional uniform edge weight 1/3 satisfies vertex sums and every odd cut >=1 by cubicity and bridgelessness, hence lies in perfect matching polytope (standard external theorem, not native evidence).
+Remaining: integer six-fold decomposition of this fractional point, equivalently 2*all-ones edge incidence as sum of six matching vectors; arbitrary convex decomposition does not fix denominator six.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md rational Gram/certificates, GGH finite integer solving candidate; no guarantee of exact cover integral decomposition.
+
+===============================================================================
+#55 VizingConjecture.vizing_conjecture
+Public endpoint: https://lefttosolve.com/p/VizingConjecture.vizing_conjecture
+Exact Lean declaration: `VizingConjecture.vizing_conjecture`
+Target: domination number of Cartesian G box H >= gamma(G)*gamma(H).
+Reduction: take minimal dominating set {g_i} in G and partition vertices into cells P_i subset N_G[g_i] each containing g_i, using a tie-break. For any dominating D of product, let D_i=projection to H of D intersect (P_i x V_H). Count |D|>=sum_i|D_i|. If each D_i dominates H, immediate. If y not in N_H[D_i], then (g_i,y) cannot be dominated by a vertex of D in P_i x V_H; hence some (x,y) in D with x outside P_i adjacent to g_i. This gives exact deficit witness for each (i,y), without yet a disjoint charge.
+Remaining: charge deficits so sum_i(gamma(H)-|D_i|) <= |D|-sum_i|D_i|, or give alternate structural counting argument. Repeated use of one cross-cell dominator is the obstacle.
+Donor: A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md finite partition (FiniteAxisOrder; sum_sector_integral) as reindexing candidate; graph domination bridge open.
+
+===============================================================================
+#56 LovaszPlummerConjecture.sheehan_conjecture
+Public endpoint: https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture
+Exact Lean declaration: `LovaszPlummerConjecture.sheehan_conjecture`
+Target: every 4-regular finite graph with a Hamiltonian cycle has a different Hamiltonian edge set.
+Reduction: if n vertices, G minus the supplied Hamiltonian edge set is 2-regular. Seeking a different cycle is equivalent to finding a spanning connected 2-factor after nonempty exchange between these two 2-factors. Exact independent polynomial count: with A_S adjacency submatrix for S subset V, H(G)=(1/(2n))*sum_S (-1)^(n-|S|) trace(A_S^n) for simple n>=3. Inclusion-exclusion counts closed n-step walks visiting every vertex; such walks visit each vertex once and each cycle has 2n encodings. Given supplied cycle, exact target becomes numerator >=4n.
+Remaining: show nontrivial exchange preserving connectedness, or uniform trace inequality in 4-regular Hamiltonian graphs. Merely producing another disconnected 2-factor is insufficient.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md finite exact arithmetic trace/Gram certificate candidate (no graph-cycle theorem identified).
+
+===============================================================================
+#57 Erdos1142.erdos_1142
+Public endpoint: https://lefttosolve.com/p/Erdos1142.erdos_1142
+Exact Lean declaration: `Erdos1142.erdos_1142`
+Target: infinitely many n>2 with n-2^k prime for each k>=1 with 2^k<n.
+Reduction: for n>4 even, n-2 is even >2; hence all sufficiently large candidates odd. Fix an odd prime q, d=ord_q(2). If n>2^d+q and n mod q lies in the cyclic subgroup <2> of (Z/qZ)^*, choose 1<=k<=d with n≡2^k mod q: then n-2^k is divisible by q and >q, contradicting primality. In particular for primes with 2 primitive, large candidate n must be divisible by q. For each fixed finite set of such q, candidates lie in progression modulo their product, but threshold grows.
+Remaining: simultaneous prime values for all k through log_2 n (growing tuple), not supplied by fixed-length prime tuple conjectures alone; public R1 isolates cofinal progression 4290m+2145.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md prime-step multiplicative order of 2, source-scoped native prime-root work pass referenced there. Exact reattachment to this congruence sieve still unbuilt.
+
+===============================================================================
+#58 BalancedPrimes.balanced_primes
+Public endpoint: https://lefttosolve.com/p/BalancedPrimes.balanced_primes
+Exact Lean declaration: `BalancedPrimes.balanced_primes`
+Target: infinitely many n for which floor((p_n+p_(n+2))/2) is prime.
+Reduction: for n>=1 both outer primes odd so mean is integral, strictly inside interval and only intervening prime is p_(n+1). Thus membership iff g_n=g_(n+1) where g_n=p_(n+1)-p_n. Translating n to n+1 shows this is exactly order k=1 case of #45 up to the single n=0 exception; no separate arithmetic theorem needed once #45 proved. An arithmetic-progression prime triple alone doesn't ensure consecutivity.
+Remaining: cofinally many repeated consecutive prime gaps, sufficient from #45 but presently open. Public R1 instead records a prime progression count minus obstructed terms.
+Donor: shared #45 prime-window telescope and A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md finite prime-count receiver; candidate shared native module.
+
+===============================================================================
+#59 AndrewsCurtis.andrews_curtis_conjecture
+Public endpoint: https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture
+Exact Lean declaration: `AndrewsCurtis.andrews_curtis_conjecture`
+Target: every normally generating n-tuple of free-group relators is Andrews-Curtis equivalent to standard relators.
+Reduction: map to abelianization Z^n. Normal generation implies row vectors span Z^n, hence square exponent-sum matrix determinant +/-1. AC inversion and multiplication act as integral elementary row operations; conjugation leaves row unchanged. Euclidean row elimination (swaps realizable as elementary operations/sign flips) normalizes any such tuple to exponent-sum matrix I. Thus it suffices to solve all normally generating tuples whose i-th row is the i-th standard basis vector; n=0 trivial.
+Remaining: lift unimodular normalization from abelianization to actual free-group AC equivalence for all residual tuples. Determinant +/-1 is necessary, not sufficient for normal generation or AC triviality.
+Donor: A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md finite rational exact matrix tools (candidate integer normal form); no noncommutative residual proof donor.
+
+===============================================================================
+#60 wp-quantum-unique-ergodicity-conjecture
+Public endpoint: https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture
+Exact Lean declaration: `OMA.S_wp_quantum_unique_ergodicity_conjecture.main`
+Target: for every supplied compact connected negatively curved smooth embedded manifold, induced finite nonzero volume, every L2-normalized real eigenfunction sequence of energies tending to infinity, integrals of a*f_n^2 converge to integral a against normalized volume for each continuous a. The literal Lean endpoint is spatial, not microlocal.
+Reduction: mu0=mu/mu(M); nu_n=f_n^2 mu0 are probability measures. For continuous tests a,b, |integral a d(nu_n-mu0) - integral b d(nu_n-mu0)| <=2||a-b||_infty. On compact metrizable M choose countable uniformly dense continuous tests; convergence there implies all tests by this inequality. Weak subsequential compactness of probability measures then makes full convergence equivalent to uniqueness of possible spatial weak limits. No inference from averaged quantum ergodicity to every eigenfunction sequence.
+Remaining: prove each weak limit equals mu0 for arbitrary permitted eigenfunctions, including exclusion of exceptional subsequences; ergodicity of geodesic flow alone does not prove QUE. Need exact induced-volume and eigenfunction adapter from public source.
+Donor: A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md (measure_iInter_eq_one_iff and finiteSection_failure_identity) only generic measure bookkeeping; A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md norm-sector identities only local analog. No specific microlocal rigidity donor verified.
