@@ -1109,7 +1109,8 @@ theorem sun_first_axis_law : SunFirstAxisLaw := by
   intro x _
   rcases le_total 0 x with hx | hx
   · rw [abs_of_nonneg hx]
-  · rw [abs_of_nonpos hx, hw.axis]
+  · rw [abs_of_nonpos hx]
+    exact (hw.axis x).symm
 
 theorem sun_first_arc_data : SunFirstArcData :=
   sun_arc_data_of_axis sun_first_axis_law
@@ -1141,3 +1142,29 @@ theorem disk_minimization_odd :
 #print axioms disk_minimization_odd
 
 end SteklovOdd
+
+namespace OMA.S_disk_minimization_conjecture_odd_stecklov_neumann
+
+open BigOperators MeasureTheory
+
+/-- Left to Solve, odd disk minimization. The telescope is the one
+from the statement by @TurtlesMaster1 at cd4476e06abe2d40772036019a0513e6e0d4b63c.
+See LICENSE-OMA and NOTICE-OMA. -/
+theorem main :
+    ∀ (k : ℕ), 3 ≤ k → Odd k →
+      ∀ (α : ℝ), 0 < α → α < 1 →
+        ∀ (Γ : Set ℝ),
+          Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi) →
+          MeasurableSet Γ →
+          volume Γ = ENNReal.ofReal (2 * Real.pi * α) →
+          steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+          (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+            ∃ ϕ : ℝ,
+              volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+              volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) :=
+  SteklovOdd.disk_minimization_odd
+
+#check main
+#print axioms main
+
+end OMA.S_disk_minimization_conjecture_odd_stecklov_neumann
