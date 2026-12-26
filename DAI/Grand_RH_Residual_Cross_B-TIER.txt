@@ -1,4 +1,4 @@
-GRAND RH    |    RESIDUAL SQUARE BOUND    |    B-TIER    |    R08
+GRAND RH    |    RESIDUAL SQUARE BOUND    |    B-TIER    |    R09
 26 December 2026    ·    attack-on-stokes / main    ·    LEFTTOSOLVETEST
 
 ACTIVE TARGET
@@ -7,6 +7,38 @@ Under FullDirichlet, derive SquareIndex for the retained standard factors.
 Work relative to the genuine analytic identifications below. The selected
 Grand family and URH require separate coverage inputs. Nothing here changes
 the selected predicates or asserts that their presentations exist.
+
+R09    Pairwise returns, a common-index test and prime deficits     §§72–81
+
+!!  At every fixed field E and averaging level A≥64, the same three
+    one-sided comparisons (173) have all three pairwise returns at
+    positive lower density under CX01. At each sufficiently large
+    square base, eleven rational choices suffice to realize any
+    specified pair. The third reading at the first successful
+    choice decides the remaining test. The pairing argument does
+    not establish that third inequality.
+
+    The new table T(j) tends to zero if (11) holds. Otherwise
+    T(j)≥2^(c j²) eventually for some c>0. A return below one
+    at arbitrarily large j is sufficient. The same test can be
+    restricted to actual conductor-three returns. See (186).
+
+!   The new consecutive-base pass fraction is at least 1/4 in
+    the limit. A cofinal gain of J^(−1/5) suffices as in (182).
+    Full coincidence follows under CX01 for A=64,…,68 at every
+    fixed field and up to A=72 in the cubic. These statements
+    concern the new recurrence, with the original benchmark B(k).
+
+!!  A single compact prime statistic also suffices. Under failure
+    the number of large negative exceptions through X is X^(1−o(1))
+    in logarithmic exponent. Under the line law it stays bounded.
+    A power saving along any cofinal sequence is enough. In the cubic
+    the comparison is three times the weighted three-root count against
+    the weighted inert count. See (194)–(196).
+
+    Status    On-paper derivations. WX01 and WX02 both remain open.
+    Source    Six DAI publications on main, listed after (197).
+    Scope     No Lean run, new CX assumption or selected-family claim.
 
 R08    Recurrent passing blocks from full Dirichlet GRH           §§63–71
 
@@ -245,7 +277,7 @@ H02   To realize the displayed GL₂ row use the actual dihedral induction
       receiver additionally supply Covers and ReflectLeft on unsupported
       rows. The arithmetic identities do not depend on selected Grand RH.
 
-BX01–BX51, BX53–BX61 and BX63–BX71 are paper results with stated inputs.
+BX01–BX51, BX53–BX61 and BX63–BX81 are paper results with stated inputs.
 BX52 and BX62 record finite checks only. No new Lean run is reported.
 In particular Attachments.joint assumes the selected Grand conclusion
 and is not used as a premise here.
@@ -4915,7 +4947,679 @@ The ten established levels do not exclude an off-line zero
 of large height.
 
 
-72   DEPENDENCIES, EVIDENCE AND ACTIVE WX REGISTER
+72   THE SAME THREE PRIME LISTS AND A POSITIVE SQUARE                    BX72
+
+R09 works under CX01 unless stated otherwise. The new test keeps
+B of (120). It changes the weighting of the nonabelian data. Its
+pair statistic is distinct from F₂(t) of (93). A pass need not be
+a pass of (124).
+
+As in §66 fix E/Q Galois, K its maximal abelian subfield, d=[E:Q],
+a=[K:Q], F=ζ_E/ζ_K. We may start the cofinal tower with the splitting
+field of x³−x−1. Restriction then surjects onto S₃, hence the commutator
+surjects onto A₃ and d≥3a. This choice is used only for the square below.
+By CX01 the abelian factor is on the line. The positive displacement
+of F is b_E of §8. F is entire by Aramata–Brauer, has no pole at one
+and has nonnegative integral zero orders. No individual Artin
+holomorphy assumption enters.
+
+For unramified p with Frobenius g put
+
+    e(g)=d·1_{g=1},   b(g)=a·1_{g in Gal(E/K)},   f=e−b.
+    f²=(d−2a)f+(d−a)b=(d−2a)e+a b.                                 (168)
+
+Indeed e²=de, b²=ab and eb=ae. Over the group the means of e,b
+are both one, so the mean square is d−a. Every linear character of
+the group is trivial on Gal(E/K), and its inner product with f is
+zero. Equation (168) identifies which error in this positive count
+survives removal of the abelian term.
+
+Let L_D(n) be the product of p≤n split completely in D, excluding the
+primes ramified in E throughout. Let ℓ be binary digit length, with
+ℓ(1)=1. Start with R(0)=0. Our primary signed integer for n≥1 is
+
+    R(n)=a ℓ(L_K(n))−d ℓ(L_E(n)).
+    Q(n)=∏_{p≤n, good} p^{f(g_p)²}=L_E(n)^{d(d−2a)} L_K(n)^{a²}.
+    (d−a)a ℓ(L_K(n))−ℓ(Q(n))=(d−2a)R(n)+O_E(1).                      (169)
+
+Thus the deficiency of a positive square product also works up to
+a fixed positive scaling. At index two that substitution would erase
+the residual. This explains the choice of tower.
+
+Let Ψ_D be the prime-ideal Chebyshev function. Write H(x)=Ψ_K(x)−Ψ_E(x).
+For x≥1,
+
+    (log 2) R(⌊x⌋)=H(x)+O_E(√x).                                    (170)
+
+The error is rounding, ramification and powers ≥2. The last cost is
+O_E(√x) by the ordinary Chebyshev bound. With the full products P_D
+and binary sequences of Dedekind_Integer_Moments.md (1), the variant
+R=(D_K−D_E)/2 has error O(1). These D symbols refer to that paper,
+distinct from (10). Digit lengths are taken AFTER multiplication.
+No squaring of rounded increments is used.
+
+For the first S₃ field, L_K uses precisely the list b_i and L_E the
+list q_i of (120). Thus R(n)=2ℓ(∏_{b_i≤n}b_i)−6ℓ(∏_{q_i≤n}q_i).
+The remaining list p_i supplies, with the b_i, the positive benchmark
+
+    k(N)=⌊π(N)/6⌋,        W(N)=B(k(N))/N ≍ √N/log N.                   (171)
+
+Here π(N) counts rational primes. Equation (123) under CX01 and
+p_{6k(N)}∼N prove (171). Only the conductor-23 law is needed for
+this benchmark. Computing B may require b_i a little beyond N.
+At good p, χ₂₃(p)=2·1_{split K}(p)−1 for this cubic. In the notation
+of Dirichlet_Conductor_Averages.md, the exact-conductor packet of
+conductor 23 includes other characters. Its line law includes the
+quadratic one. B uses the individual quadratic character.
+
+
+73   A RATIONAL RECURRENCE AND THREE SUCCESSIVE READINGS                  BX73
+
+Use integers A≥64 and j≥2. The parameter A here is independent of
+the sequence A(k) of (120). Put N=2^(j²), r=24j². The fixed compact
+average below uses only the last half of the input interval at a step.
+
+    (T_A h)(n) = ∑_{0≤k<n} h(k)
+                   · [(2k+2)^A−max(2k,n)^A]₊ / [(2^A−1)n^A],
+    (T_A h)(0)=h(0).                                                  (172)
+
+The coefficients are nonnegative and sum to one. Equivalently take
+h(⌊nU⌋) in expectation with density A u^(A−1)/(1−2^(−A)) on [1/2,1].
+Use I for the identity operator and put
+
+    v=i√3,   ω=(−1+v)/2,    t_j=⌊√(j^5)⌋/j³,
+    M=ω T_A (I+v t_j T_A)/(1+2t_j),
+    X_s(j)=Re (M^(r+s) R)(N),      s=0,1,2.
+    P_s(j)  means  N X_s(j)<B(k(N)).                                  (173)
+
+All parameters of a reading are fixed during the iteration. The last
+two readings require just two more applications of the same operator.
+Represent u+v w by two rationals (u,w), with v²=−3. Every comparison
+in (173) is an integer comparison after clearing positive denominators.
+There is no zero location or numerical field constant in it. The size
+of the input prefix is exponential in j². The number of final readings
+is not a bound for the work of producing them.
+
+Define the Mellin multiplier, the score and its positive excess by
+
+    λ(z)=E U^z = A(1−2^(−A−z))/[(A+z)(1−2^(−A))],
+    g_A(ρ)=Re ρ+24 log₂|λ(ρ)|,
+    d_A=max(0, sup_{F(ρ)=0 in the strip} g_A(ρ)−1/2).                  (174)
+
+Then 0≤d_A≤b_E and d_A→b_E. Indeed |λ(ρ)|≤1 and λ(ρ)→1 for each
+fixed zero. Approach the supremum by fixed zeros. No highest real part
+is required. The compact support, the square sampling and the drifting
+parameter will be used together. The explicit form of λ is needed since
+a general compact transform can cancel or identify two locations.
+
+For a version independent of the estimate (123), use the rational
+threshold ⌊√N⌋/j² in place of W(N) in every row. It has exactly
+the size in (171). All arguments for (173)–(186) work unchanged
+with that replacement. We keep B in the main version to expose
+the connection to the original three lists.
+
+
+74   RECOVERING ONE LEADING ZERO EVEN IN THE PRESENCE OF TIES             BX74
+
+Fix E and A. Allow also t=t_j+O(j^(−3/2)), t≥0, in place of t_j
+in (173). Define μ_t(z)=ω λ(z)(1+v t λ(z))/(1+2t). Then
+
+    (log 2) X_s(j)
+      = Re ∑_ρ (m_ρ/ρ) N^ρ μ_t(ρ)^(r+s) + O_{E,A}(N^(1/2−c_A)),       (175)
+
+for some c_A>0. The sign is positive since H=Ψ_K−Ψ_E. The sum is over
+distinct strip zeros of F, with multiplicity m_ρ as displayed.
+
+Here are details justifying the moving iteration count. In the expansion
+of M^l into powers T_A^h, l≤h≤2l, the sum of absolute coefficients is
+at most ((1+√3 t)/(1+2t))^l≤1. For each h couple the successive
+roundings to the same h independent copies of U. The last argument
+differs from N∏U_i by at most h. Prime-ideal Chebyshev jumps at integers
+≤N are O_E(log(2N)). By (170), substituting continuous H costs at most
+
+    O_E(√N λ(1/2)^h+(h+1)log(2N))
+
+in expectation, also when the rounded argument is zero. Since
+λ(1/2)<1 this has the required power saving. Bounded digit errors and
+the removal of all prime powers beyond first powers are covered here.
+
+For continuous H use Perron on Re z=2 with F′/F(z), N^z λ(z)^h/z.
+This computes the expectation since the product of the U_i has a
+continuous distribution. Shift to Re z=−1/2 as in (128), using good
+heights for the two Dedekind derivatives. At zero there is at most
+a double pole with contribution O_E(1+log N+h). There is no pole at
+one. On the left line |λ|≤λ(−1/2)≤A/(A−1/2), the last inequality
+by conditioning the full beta law on U≥1/2. Keep two powers for
+integrable decay. After the binomial sum use the bound
+
+    N^(−1/2) λ(−1/2)^l
+        [(1+√3 t λ(−1/2))/(1+2t)]^l · O_{E,A}(1).
+
+The bracket is ≤1 and 24 log₂(64/63.5)<1/2. This also justifies
+(175) by first shifting each term separately. Horizontal integrals
+vanish for each fixed j. The zero sum is absolutely convergent by
+the unit-height bound. At |Im ρ|≥4A one has |λ(ρ)|<1/3, and keeping
+two factors for summability makes that entire tail negligible.
+
+If d_A=0 every one of the finitely many remaining terms is bounded by
+O_{E,A}(√N exp(−c j^(3/2))) for some c>0. This uses the strict loss
+(1+√3 t)/(1+2t) at each step, including when g_A=1/2 exactly.
+By (171) all three readings pass eventually.
+
+Suppose d_A>0. Among maximizing locations for g_A choose the largest
+y=−Im λ, and among those the largest |λ|². The choice is unique.
+Indeed
+
+    |1+v t λ|²=1+2√3 y t+3|λ|² t².                                   (176)
+
+Any contender with g_A>1/2 has |λ|>2^(−1/48) and |Im ρ|<A/5,
+since (1+2^(−A))/(1−2^(−A))·(1+1/25)^(−1/2)<2^(−1/48).
+There Re λ>0. Equality of both secondary data gives equality of λ.
+For two such points z,w with the same λ, rearrangement gives
+
+    (w−z)(1−2^(−A−z))=(A+z)(2^(−A−z)−2^(−A−w)).
+
+The right side has modulus ≤2A(log 2)2^(−A)|z−w|, so z=w. The
+second-order comparison really is available since r t² grows like
+24j. First-order separation costs exp(−c j^(3/2)) and second-order
+separation exp(−c j) in the losing ratios. A strict initial score gap
+costs exp(−c j²). Constants can depend on E,A. This argument works
+even when the winning zero is real. It keeps its full multiplicity.
+
+Write ρ* for the winner, λ*=λ(ρ*). By conjugation Im λ*≤0. Also
+|arg λ*|<π/12, from |Im ρ*|<A/5 and the numerator of λ differing
+from 1 by at most 2^(−A). Consequently
+
+    δ=arg(ω λ*) ∈ (7π/12,2π/3].
+    C_j=(m_*/ρ*)N^(ρ*) μ_t(ρ*)^r,     φ_j=arg C_j.
+    |C_j|=N^(1/2+d_A+o(1)),
+    (log 2) X_s(j)/|C_j|
+        = |μ_t(ρ*)|^s cos(φ_j+s arg μ_t(ρ*))+O_{E,A}(exp(−c j)).        (177)
+
+In (177) the power of N means exp(ρ* log N). The bounds are uniform
+in the indicated small perturbations of t. This establishes a single
+leading phase without any simplicity or independence hypothesis.
+
+
+75   PAIRWISE RECURRENCE AND THE MISSING COMMON INDEX                     BX75
+
+Fix a row (E,A). For d_A>0 the three limiting directions in (177)
+have cyclic gaps δ,δ,2π−2δ, all strictly less than π. For every
+initial angle at least one of the three cosines is bounded below
+by a fixed positive number. Indeed every direction is within half
+the largest gap of a test direction. This is stable as t→0. Hence
+
+    lim_{j→∞} log(1+max(0,X_0(j),X_1(j),X_2(j))/W(N))/log N = d_A.
+    d_A=0  ↔  P₀(j) ∧ P₁(j) ∧ P₂(j) for arbitrarily large j.           (178)
+
+At d_A=0 the proof is §74. At d_A>0 every sufficiently late triple
+fails. Both statements remain true for the small perturbations in §74.
+The strength of the converse comes from testing the same input three
+times, with two successive applications of a fixed recurrence.
+
+Now take t=t_j. Write freq for the limiting fraction of integers
+J≤j<2J for which the displayed event occurs. When d_A=0 all entries
+of the following table are 1. For d_A>0 they are
+
+    P_s                        1/2       for s=0,1,2
+    P₀ ∧ P₁,  P₁ ∧ P₂          1/2−δ/(2π)   each, at least 1/6
+    P₀ ∧ P₂                    δ/π−1/2         greater than 1/12
+    P₀ ∧ P₁ ∧ P₂               0               eventually absent.      (179)
+
+To prove this, ignore a phase error O(1/j) coming from replacing
+t_j by j^(−1/2). Up to 2π the initial phase then has a smooth lift
+
+    Φ(x) = arg(m_*/ρ*) + x²(Im ρ* log 2 + 24 arg(ω λ*))
+                       + 24x² Im log(1+v λ* x^(−1/2))
+         = c₂ x² + c₃ x^(3/2) + O(x),     c₃=24√3 Re λ*>0.             (180)
+
+The last expansion is a convergent series in x^(−1/2) times x² for
+large x and is differentiable termwise. Even a real winner gives
+the nonzero term x^(3/2). Thus no root-of-unity exception arises.
+By the derivative estimates proved below, Φ(j) is uniformly distributed
+modulo 2π. Equation (177) and W(N)/|C_j|→0 turn passes into negative
+half-circles, with boundary strips of vanishing density. Intersecting
+two half-circles at angular distance α≤π gives length π−α.
+This proves (179).
+
+In particular for EVERY field and fixed A≥64, CX01 gives all THREE
+pairwise recurrences at positive lower density, using exactly (173).
+The three pairs can return at different j. The sum of their frequencies
+is at least 1/2, and is exactly 1/2 on every positive-score row. A
+strict gain on arbitrarily high fixed levels of each field would
+suffice. No independence of the three readings at one j is valid.
+
+
+76   A QUARTER THEOREM ON CONSECUTIVE SQUARE BASES                        BX76
+
+Keep t=t_j and write
+
+    Q_{E,A}(J) = J^(−1) #{J≤j<2J : P₀(j) and P₀(j+1)}.
+
+This time the second test has its own N,r,t. For every fixed row,
+
+    d_A=0      ⇒ Q_{E,A}(J)=1 eventually,
+    d_A>0      ⇒ Q_{E,A}(J)=1/4+O_{E,A}(J^(−3/14) log² J).             (181)
+
+Here are quantitative details. For integers m,n with
+0<max(|m|,|n|)≤H=⌊J^(3/14)⌋ consider mΦ(x)+nΦ(x+1). If m+n≠0,
+its third derivative has magnitude ≍|m+n| J^(−3/2) on [J,2J].
+Indeed the leading third derivative in (180) is −3c₃ x^(−3/2)/8,
+and the difference of adjacent third derivatives is O(J^(−5/2)).
+The error after factoring |m+n| is uniform since H=o(J).
+If m+n=0 its second derivative has magnitude ≍|n| J^(−3/2)
+by the same calculation and the mean value theorem.
+
+For completeness the normalized exponential sum bounds used here are
+O(λ^(1/2)+J^(−1)λ^(−1/2)) for second derivative comparable in absolute
+value to λ, and O(λ^(1/6)+J^(−1/2)λ^(−1/6)) for the third derivative
+in the present range. The second is obtained by van der Corput
+differencing at length ≍λ^(−1/3)≤J, using the second derivative bound
+at scale hλ on each difference. They give a common O_{E,A}(J^(−3/14))
+bound. Erdős–Turán–Koksma on the two angles gives rectangle discrepancy
+O_{E,A}(J^(−3/14)log² J). Taking one frequency zero proves the
+equidistribution used in (179). The O(1/J) rounding of the phases,
+the exponentially small relative error in (177), and the ratio of
+the threshold to the leading modulus are absorbed by the same bound
+using boundary rectangles. This proves (181).
+
+Thus every fixed row satisfies liminf Q_{E,A}≥1/4. Under CX01, (11)
+is equivalent to the following strictly stronger assertion:
+
+    for each E in the cofinal tower and arbitrarily large fixed A,
+    Q_{E,A}(J) ≥ 1/4 + J^(−1/5) for arbitrarily large J.              (182)
+
+Indeed J^(−3/14)log² J=o(J^(−1/5)). If b_E>0 then d_A>0 at all
+sufficiently large A. If b_E=0 all fixed rows eventually pass.
+The order of quantifiers in (182) matters. The constants in (181)
+are not uniform in a field or a level chosen after seeing J.
+
+There is also a triple-frequency distinction. At d_A>0 the limiting
+frequency of P₀(j),P₀(j+1),P₀(j+2) together is 1/8, although the
+three readings P₀(j),P₁(j),P₂(j) together never occur late. Indeed
+Φ(j+2)−2Φ(j+1)+Φ(j)→2c₂. If x,y are the first two angles, their
+limiting law is uniform on the two-torus. The third is 2y−x+2c₂.
+On any half-circle of y, doubling traverses a full circle, so all
+eight prescribed patterns have measure 1/8. Boundaries have measure
+zero. Thus extracting three consecutive square bases would still be
+insufficient. The missing coincidence is within one base.
+
+
+77   ELEVEN RATIONAL CHOICES AT EVERY LARGE BASE                         BX77
+
+CORRECTION: For pairwise returns one can dispense with the averaging
+over j and the derivative test in §76 if a choice of eleven rational
+parameters is allowed. The quarter theorem itself still concerns a
+single prescribed parameter.
+
+At each j use the same N,r and try
+
+    t_{j,l}=t_j+l/(68j²),        l=0,1,...,10.                          (183)
+
+Use X_s(j,l), P_s(j,l) for (173) with this t. For each fixed E,A,
+at EVERY sufficiently large j, each of the three pairs of inequalities
+passes at some l. The choice of l may depend on the pair.
+
+Proof. If d_A=0 every choice passes. Otherwise use the same winner
+for all eleven choices by §74. In the initial phase the parameter
+change adds
+
+    r Im log[(1+v t_{j,l} λ*)/(1+v t_j λ*)]
+                = l h + o(1),       h=24√3 Re λ*/68.
+
+We have 2π/11<h<0.62, since Re λ*>2^(−1/48) cos(π/12) and |λ*|≤1.
+Consequently the largest gap among 0,h,...,10h on the circle is
+at most h. For the pair arcs we can sharpen §74 slightly. In fact
+|arg λ*|<1/5, since arctan(1/5)+2^(1−A)<1/5. Thus the shortest
+of the three common negative arcs has length at least
+
+    min(π−δ,2δ−π) > π/3−2/5 > 0.64.
+
+The strict margin allows a small exclusion at each endpoint and
+absorbs o(1) phase changes uniformly in l. Each pair therefore
+occurs with both cosines strictly negative by a fixed margin.
+This proves the claim without any assertion about the distribution
+of j on a sparse set.
+
+The connection with Conductor_Returns.md can now be made on an
+actual prescribed subsequence. Let χ₃ be the nontrivial character
+modulo three, C=3√3/π, a₃(p^k)=1−χ₃(p) for k≥1, extended
+multiplicatively with a₃(1)=1. Put
+
+    J₃={j≥2 : −C<∑_{n≤j}a₃(n)−Cj≤0}.
+
+For each fixed 0<ε<1 this set meets [Y^(1−ε),Y] for every large Y
+by that paper's (1). The required real nonvanishing follows already
+from grouping (3m+1)^(−s)−(3m+2)^(−s)>0 for s>0. More generally
+one may take any of the prescribed levels in its stated range.
+At such a returning j all three pairs occur in (183) for any
+previously fixed finite list of rows, separately per pair and row.
+We use no equidistribution assertion along J₃. An abelian return
+selects a scale but cannot by itself synchronize the three readings.
+
+
+78   ONE RESIDUAL VALUE PER ROW AND A SINGLE FINITE TABLE                 BX78
+
+For each row choose l₀ to be the LEAST l in (183) passing P₀ and P₁.
+When W(N)>0 define
+
+    Y_{E,A}(j)=max(0,X₂(j,l₀))/W(N)      if l₀ exists,
+    Y_{E,A}(j)=1                         otherwise.                   (184)
+
+The default counts as a failed test. For a fixed row the default
+is never used late. This choice uses only the first two comparisons.
+For d_A>0 the proof of (178) gives X₂(j,l₀)≫_{E,A}|C_j| at this
+particular l₀. Neither of the other readings can supply the positive
+lower bound. Hence
+
+    d_A=0  ⇒  Y_{E,A}(j)→0,
+    d_A>0  ⇒  Y_{E,A}(j)=N^(d_A+o(1))  at EVERY sufficiently late j.   (185)
+
+Here (175) gives the decay at d_A=0. In particular a single upper
+bound for the remaining reading at arbitrarily late selected inputs
+is sufficient. The sign of an unselected reading is ineffective.
+
+Take the cofinal tower E_i of §72 and at j include exactly the rows
+
+    i≤j,   [E_i:Q]+ℓ(|disc E_i|)≤j,    64≤A≤j.
+
+Let T(j) be the maximum of 0 and the Y values in these rows. Set
+T(j)=1 if W(N)≤0. Each fixed row is included eventually. Under CX01,
+
+    lim_{j→∞} log(1+T(j))/(j² log 2) = sup_i b_{E_i} =: b,
+    (11)  ↔  T(j)<1 for arbitrarily large j
+          ↔  T(j)<1 for arbitrarily large j in J₃.                    (186)
+
+In fact T(j)→0 on the law. In case of failure T(j) exceeds
+2^(c j²) eventually for some c>0. The restriction to J₃ works
+equally for any unbounded set of bases. The test on all j uses
+only rational comparisons and field splitting data. The optional
+subsequence J₃ has a separate real constant in its definition.
+
+Proof of the table bounds. For the lower limit in (186) fix i,A,
+use (185), then let A increase and finally take the supremum in i.
+No uniformity in the leading-zero selection is needed. For the upper
+limit, if b=1/2 then (169), elementary Chebyshev and the contraction
+of M give T(j)≪1+j√N log N. Suppose b<1/2. For each fixed c with
+1/2+b<c<1, uniformly in the included fields and 1≤m≤N,
+
+    |R(m)| ≪_{c,b} j² (1+log(2m))³ m^c.                                    (187)
+
+Here are details. In the band c≤Re z≤2 the logarithmic derivative
+F′/F is O_c((log |disc E|+d log(2+|Im z|))/(c−1/2−b)), with the
+implied constant in (187) allowed to depend on the fixed gap.
+Subtract the completed Dedekind logarithmic derivatives at z and
+at 2+i Im z for E and K separately. The Hadamard differences
+give a zero sum bounded by a constant times the reciprocal gap
+times ∑_ρ (1+|Im z−Im ρ|²)^(−1). At 2+i Im z the real-part
+identity for the completed zeta with its poles removed bounds this
+sum by O(log |disc E|+d log(2+|Im z|)), using Stirling, the Euler
+bound and |disc K|≤|disc E|. The rational pole terms cancel between
+fields and the gamma terms obey the same bound. All zeros of K
+are on the line under CX01. This proves the claimed band bound.
+
+Apply truncated Perron at x=m+1/2, from Re z=2 at height (2x)^3.
+The coefficients have modulus ≤2d log n. The half-integer spacing
+and the usual min(1,1/(T|log(x/n)|)) error give O(d log²(2x)),
+by summing inside [x/2,2x] and using absolute convergence outside.
+Shifting to c crosses no pole. The vertical integral costs
+O_{c,b}(j x^c log²(2x)) and the horizontal integrals cost
+O_{c,b}(j x² log(2x)/(2x)^3). The error of (170) is uniformly
+O(d√x+d log |disc E|) by counting the omitted first powers.
+Use d log |disc E|≤j². The exponent upper bound follows from (171),
+the contraction and c↓1/2+b.
+
+For the stronger assertion when b=0 use the same proof at
+c=1/2+1/log N for large N. The moving gap costs only another
+factor log N. Thus max_{m≤N}|R(m)|≪poly(j)√N uniformly. The norm
+bound in §74 gives, for all rows, all eleven choices and all s,
+
+    |X_s(j,l)| ≪ poly(j) √N exp(−c₀ j^(3/2)) = o(W(N))
+
+with an absolute c₀>0. Every first pair is then available, and
+T(j)→0. This separate uniform step justifies growing the field
+list in (186). Fixed-field eventual passage alone would not do so.
+
+
+79   ONE COMPACT PRIME DEFICIT AND ITS ORDINARY GROWTH EXPONENT           BX79
+
+There is a second way to reach the same b_E. It uses the actual moving
+width of AHVRPNT_Compact_Tests.md and Gaussian localization. This gives
+a one-sided result on prime counts with no auxiliary level A.
+
+Use f₀(t)=(1−|t|)₊². Its Fourier integral is
+
+    w(v)=∫ f₀(t) cos(tv) dt=4(v−sin v)/v³,    w(0)=2/3.
+
+It is positive, comparable to (1+v)^(−2) for v≥0, with
+(log w)′=O(1/v) at infinity. For n≥3 put y=log n and
+
+    B_E(y)=∑_{p≤n, good} [d·1_{split E}−a·1_{split K}]
+                   (log p) p^(−1/2−1/√y) w(log p),
+    I_E(X)=∑_{3≤n≤X} (−B_E(log n))₊ / n.
+    lim_{X→∞} log(1+I_E(X))/log X = b_E.                              (188)
+
+This B_E denotes the prime part with the displayed sign, not the
+completed statistic or the list sum B(k). The normalization 1/π
+from the compact paper is immaterial here. We give the proof because
+an unsigned limsup does not imply (188).
+
+Let dν have mass (Λ_E(m)−Λ_K(m))/√m at v=log m, with Λ_D the
+coefficients of −ζ_D′/ζ_D. On all real y>0 define
+
+    D(y)=∫_{[0,y]} w(v)dν(v),    B(y)=∫_{[0,y]} e^(−v/√y)w(v)dν(v).
+
+The omitted powers change B by O_E(1). For squares this uses
+∑_p (log p) w(2 log p)/p <∞ by partial summation, and higher
+powers are absolutely summable. The ramified terms cost O_E(1).
+Write b=b_E for this section only. The fixed-field explicit formula
+gives Ψ_E(x)−Ψ_K(x)≪_E x^(1/2+b)log²(2x). Indeed truncate the two
+Dedekind formulas at suitable heights comparable to x, summing
+1/|ρ| up to that height by the unit-height count, or use the trivial
+bound at b=1/2. By partial summation
+
+    |D(y)|+|B(y)| ≪_E (1+y)³ exp(by).                                  (189)
+
+This proves the upper bound in (188) and settles b=0.
+
+For b>0 and any fixed ε>0 we prove, at every sufficiently large Y,
+
+    ∫_Y^((1+ε)Y) (−B(v))₊ dv ≥ exp(bY).                               (190)
+
+Choose η>0 small with η<1/10, ηb/4<ε, ε/(2η)>b and
+b(1+ε)−ε²/(4η)<0. Write G(v)=exp(−(v−Y)²/(4ηY)). For fixed real τ
+put S_τ=∫ G(v)exp(−iτv)dν(v). Gaussian Mellin inversion gives
+
+    S_τ=−√(4πηY) ∑_ρ m_ρ exp(Y(z+ηz²)) + O_{E,η,τ}(exp(−cY)),
+    z=ρ−1/2−iτ,     c>0.                                              (191)
+
+Indeed integrate −F′/F against the Gaussian transform on Re s=2
+and shift to −1/2. The pole of the logarithmic derivative at zero,
+if present, and the shifted integral decay exponentially. There is
+no pole at one. The unit-height count controls the Gaussian tails.
+
+Write u=Re ρ−1/2 and let r_τ be the maximum of
+u+ηu²−η(Im ρ−τ)². If a real zero attains b, then −S₀ has size
+≍√Y exp((b+ηb²)Y) with positive leading coefficient. Otherwise
+r₀<b+ηb² by discreteness and decay in the ordinates. Choose a fixed
+τ with a unique maximizing location and
+
+    r_τ>max(r₀,b+3ηb²/4).
+
+For existence start near the ordinate of a zero with u sufficiently
+close to b. Perturb within the strict margin. Only finitely many
+locations can compete locally, equal ordinates with unequal u never
+tie since u+ηu² is strictly increasing, and distinct ordinates tie at
+most once per pair. Thus |S_τ|≍√Y exp(r_τ Y), |S₀|=o(|S_τ|).
+No maximum for b itself was assumed in this second case.
+
+We now transfer this information to the NEGATIVE part of B. Define
+
+    V=(1+η b/4)Y,   L_τ(v)=−(G(v)exp(−iτv)/w(v))′,
+    E_Y=exp((b+η b²/4+o(1))Y).
+
+The symbol E_Y below absorbs polynomial and exp(O(√Y)) factors.
+Integration by parts gives S_τ=∫₀^∞ L_τ(v)D(v)dv. The part up to V
+costs O(E_Y) by (189). For v≥V one has L₀>0 and |L_τ|≪_{η,b,τ}L₀,
+since (v−Y)/(2ηY)≥b/8 and (log w)′=O(1/v). Moreover for t≥v≥V,
+
+    L₀(t)/L₀(v) ≪_{η,b} (1+t−v)³ exp(−b(t−v)/8).
+
+Partial summation at the actual moving width gives exactly
+
+    exp(√t)B(t)=D(t)+∫₀^t H(t,v)D(v)dv,
+    H(t,v)=t^(−1/2) exp((t−v)/√t).                                    (192)
+
+Put U=∫_V^∞ L₀(t)|D(t)|dt. For v≥V, the preceding ratio estimate
+implies ∫_v^∞ L₀(t)H(t,v)dt ≪ V^(−1/2)L₀(v), because 1/√V<b/16
+eventually. The part v<V inside (192), after integration against
+L₀(t) for t≥V, costs O(E_Y) by (189) and the Gaussian decay.
+All integrals are absolutely convergent. Therefore
+
+    ∫_V^∞ L₀(t)(−D(t))₊dt
+      ≤ ∫_V^∞ L₀(t)exp(√t)(−B(t))₊dt + O(V^(−1/2)) U + O(E_Y).
+
+Use |D|=D+2(−D)₊ and ∫_V^∞ L₀ D=S₀+O(E_Y). The last display gives
+
+    (1−o(1)) U ≤ S₀+2∫_V^∞ L₀(t)exp(√t)(−B(t))₊dt+O(E_Y).             (193)
+
+If the leading zero is real, the large negative S₀ forces the
+integral to dominate. Otherwise |S_τ|≪U+E_Y and |S₀|=o(|S_τ|)
+force the same conclusion. In either case the integral is at least
+exp((b+3η b²/4−o(1))Y). For t>(1+ε)Y the contribution decays
+exponentially by (189) and the choice of η, since the exponent
+bt−(t−Y)²/(4ηY) is already negative by a fixed multiple of Y and
+decreasing there. Up to that cutoff L₀(t)exp(√t)≤exp(o(Y)).
+This proves (190). Positivity in (193) is the reason a bound on
+just one side can work even with a nonreal leading zero.
+
+Finally on [log n,log(n+1)) the cutoff is fixed. Variation from
+the tilt alone is O_E(poly(log n)/√n) by differentiating the finite
+sum and using ∑_{m≤n}log(m)/√m≪√n log(2n). Replacing interval
+length by 1/n has summable error by (189), including endpoint
+rounding at the two ends of the window. Removing the higher powers
+costs O_E(1+Y) in the integrated bound. Take Y=log X/(1+ε) in (190)
+and then ε↓0. This proves the claimed ordinary limit.
+
+
+80   COUNTING EXCEPTIONS IN A POSITIVE PRIME MOMENT                      BX80
+
+Use only good primes. Write y=log n and
+w_n(p)=(log p) p^(−1/2−1/√y) w(log p)>0. Define
+
+    Z_E(n)=∑_{p≤n} w_n(p) [ f(g_p)²/(d−a) − 1 ],
+    bad_E(X)=#{3≤n≤X : Z_E(n)<−(log n)^4}.
+
+In the tower starting with S₃, CX01 gives the exact dichotomy
+
+    b_E=0  ⇒  bad_E(X)=O_E(1),
+    b_E>0  ⇒  lim_{X→∞} log(1+bad_E(X))/log X = 1.                    (194)
+
+Proof. Equation (168) gives
+
+    Z_E(n)=[(d−2a)/(d−a)] B_E(log n) + ∑_{p≤n} w_n(p)(b(g_p)−1).
+
+The last sum is O_E((1+log n)³) under CX01 by (189) applied to
+ζ_K/ζ, or by summing the fixed nonprincipal Dirichlet characters
+in the abelian regular representation. Removing the finitely many
+bad primes does not affect the bound. The leading constant of B_E
+is positive. The on-line case follows from (189). If b=b_E>0, (190)
+and discretization force the harmonic negative mass of Z_E on
+[X^(1/(1+ε)),X] to be at least X^(b/(1+ε)−o(1)) for every fixed ε>0.
+The indices not counted in bad_E contribute at most O(log⁵ X).
+Every other index contributes at most X^((b−1)/(1+ε)+o(1)) by (189).
+Division gives at least X^(1/(1+ε)−o(1)) bad indices. Let ε↓0.
+This is an exponent statement. It does not imply positive density.
+
+At the first cubic d=6,a=2. The three values of f at the identity,
+a 3-cycle and a transposition are 4,−2,0. Thus the whole signed
+statistic reduces to
+
+    Z_E(n) = 3 ∑_{p≤n, three roots} w_n(p)
+                − ∑_{p≤n, (p/23)=−1} w_n(p),       p≠23.             (195)
+
+The class with no roots drops out. The second sum is completely abelian.
+It is half the total good weight up to O((1+log n)³) under CX01.
+Therefore a power saving on the number of shortfalls of three times
+the weighted three-root count against the inert count, with tolerance
+(log n)^4, suffices. This is equivalent to the cubic line law under
+CX01. An estimate of relative error o(1) from fixed-field Chebotarev
+does not control this additive tolerance.
+
+For the whole tower the exact remaining version of WX01 is
+
+    ∀ fixed E_i  ∃ ε_i>0  ∀ X₀  ∃ integer X≥X₀,
+                     bad_{E_i}(X) ≤ X^(1−ε_i).                        (196)
+
+In (196) only one side matters. The exponent and cutoffs can vary
+with the field. The positive square is computed before centering.
+A first moment asymptotic for f² gives its main term d−a. Equation
+(168) shows why the needed error is still a nonabelian first moment.
+
+Combining the two parts of R09 gives the same displacement three ways:
+
+    sup_i lim_X log(1+I_{E_i}(X))/log X
+      = lim_j log(1+T(j))/(j² log 2)
+      = sup_i lim_A lim_j log(1+Y_{E_i,A}(j))/(j² log 2)
+      = sup_i b_{E_i}.                                                 (197)
+
+No exchange of the two limits within a row is asserted. The separate
+uniform argument of §78 proves the middle formula. The logical content
+under CX01 is (11) ↔ (182) ↔ either return in (186) ↔ (196).
+All are reductions of the same missing statement.
+
+Use of the six published results
+
+  Conductor_Returns                actual sparse scales J₃ in §§77–78
+  Polynomial_Zero_Sampling         square sampling and the phase issue
+                                   in §§73–76. The moving multiplier
+                                   requires the separate proof (180).
+  Gaussian_Prime_Runs              separation of competing locations
+                                   and Gaussian localization (191)
+  AHVRPNT_Compact_Tests            the sharp cutoff and moving tilt (192)
+  Dedekind_Integer_Moments         binary products and joint square (168)
+  Dirichlet_Conductor_Averages     abelian conductor isolation in §72,
+                                   the benchmark and the last sum in §80
+
+The exact-conductor equivalence can be used to replace CX01 throughout
+by the collection of upper average bounds in Theorem 1 of that paper,
+including conductor one. Conductor one must be included when using
+the full hypothesis. None of those bounds is used for a nonabelian
+trace. The operator (172), its parameter (183), the table and the
+one-sided transfer (193) are new arguments in this revision.
+
+
+81   COMPLETE LEVELS OF THE NEW TEST FROM CX01                            BX81
+
+One can prove the full coincidence, including the third reading, on
+the following fixed ranges for every sufficiently late j:
+
+    every fixed tower field       64≤A≤68,
+    the first cubic field         64≤A≤72.                            (198)
+
+These statements give Q_{E,A}=1 eventually and Y_{E,A}→0 on the
+indicated rows, under CX01. They do not use the wanted field law.
+
+To see this put D=(2^64+1)/(2^64−1). If β=Re ρ≤1/2 there is
+nothing to prove, since |λ|≤1. For a right zero use h=0 in general
+and h=7 for the cubic by §71. Then
+
+    g_A(ρ) ≤ β−12 log₂( ((A+β)²+h)/(A²D²) ).
+
+This upper bound is increasing in β because its derivative is at
+least 1−24/(A log 2)>0. It is also increasing in A. At β=1 the
+needed inequality for each last level is the integer comparison
+
+    [((A+1)²+h)(2^64−1)²]^24 > 2 [A²(2^64+1)²]^24.
+
+It holds by integer powering at (68,0) and (72,7). Thus d_A=0 on
+the claimed ranges. At (69,0) or (73,7) this particular comparison
+no longer proves the bound. There is no assertion of a zero there.
+These levels use A of (172), unrelated to the ten j levels of (167).
+For (11) unbounded fixed levels are essential.
+
+
+82   DEPENDENCIES, EVIDENCE AND ACTIVE WX REGISTER
 
 The following scopes keep arithmetic estimates separate from selected
 family identifications.
@@ -4994,6 +5698,17 @@ family identifications.
   BX57 + BX60 + BX69 + CX01   → BX70  one centered arithmetic mean
   BX06 + BX66–67              → BX71  explicit separation and cubic levels
 
+  BX08 + BX55 + DAI moments   → BX72  square identity and digit comparison
+  BX72 + compact averaging    → BX73  rational recurrence and score
+  BX73 + Mellin inversion    → BX74  unique leading location
+  BX74 + BX76 phase estimate → BX75  pairwise versus joint passage
+  BX74 + van der Corput      → BX76  quantitative quarter theorem
+  BX74 + conductor returns   → BX77  eleven choices at a prescribed base
+  BX75 + BX77 + CX01         → BX78  selected third test and finite table
+  BX66 + compact prime test  → BX79  one-sided ordinary growth exponent
+  BX72 + BX79 + CX01         → BX80  power saving criterion on exceptions
+  BX71 + BX74 + CX01         → BX81  complete finite ranges
+
   * BX20 uses the conclusion sought in WX01 only for the finite-order
     factors left by descent. Its descent identities do not require it.
 
@@ -5056,6 +5771,16 @@ WX01    Prove (11) from FullDirichlet, equivalently that Z(M)≤C_W
         the ten in (167), cannot give the required unbounded set.
         At the cubic one can instead target the single centered
         moment in (164). Neither (158) nor (162) controls it.
+
+        R09 obtains every pair in (179) and (183) under CX01.
+        The missing input is T(j)<1 cofinally in (186), equivalently
+        (182) or (196). The first unresolved nonabelian example
+        suffices as a test case only. In (195) the inert side is
+        abelian and the remaining additive lower estimate for the
+        three-root side is unknown. The finite levels of (198)
+        do not establish an unbounded family of successful levels.
+        No assertion about (93) or (149) follows from pairwise
+        recurrence alone.
 
         Why (11) suffices for genuine finite-image factors. At a strip
         point s₀ off the line form the virtual character with coefficients
@@ -5172,6 +5897,16 @@ Source index for this derivation
                                            Gaussian Mellin inversion, Artin
                                            formalism for S₃, graded free Lie
                                            algebras and PBW, theta functions
+  R09 publication snapshot                  f7df846a0956893547f99e4af7d9cd7e36ba8b26
+  DAI/Conductor_Returns.md                  integer return levels
+  DAI/Polynomial_Zero_Sampling.md           polynomial phases
+  DAI/Gaussian_Prime_Runs.md                packets and leading locations
+  DAI/AHVRPNT_Compact_Tests.md              moving width and prime cutoff
+  DAI/Dedekind_Integer_Moments.md           bit length and joint moments
+  DAI/Dirichlet_Conductor_Averages.md       primitive conductor tests
+  R09 additional inputs                     van der Corput derivative tests,
+                                           Erdős–Turán–Koksma, truncated
+                                           Perron and Gaussian inversion
 
 The use of two nonnegative counts in §§45–50 concerns multiplicative
 neighborhoods and Galois splitting. The fixed-shift revision motivates
@@ -5195,7 +5930,7 @@ R01 repository snapshot     a5a1081d72642f12bc77b0cf062e7de03c22ce19
 Provider snapshot           d6e45427d42404ef1dc0b6e3962c917522965e30
 R02 reads the companion GL12 attachments note, citing the R3 receiver
 at 20fdfb8d49b566090d1b3c107460af98507e558c. Its worker evidence
-applies to that conditional receiver only. No new R02–R08 theorem was run.
+applies to that conditional receiver only. No new R02–R09 theorem was run.
 The cited GL12 attachment is a separate working draft. No CI state
 or worker assignment has been inferred from its presence.
 
