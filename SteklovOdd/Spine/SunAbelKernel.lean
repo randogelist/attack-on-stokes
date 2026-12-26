@@ -15,14 +15,14 @@ noncomputable def sunAbelRadius (r t : ℝ) : ℝ :=
 noncomputable def sunAbelD (r x y : ℝ) : ℝ :=
   Real.log (sunAbelRadius r (x+y)) - Real.log (sunAbelRadius r (x-y))
 
-private theorem sunAbelRadius_sq {r : ℝ} (hr : 0 ≤ r) (t : ℝ) :
+theorem sunAbelRadius_sq {r : ℝ} (hr : 0 ≤ r) (t : ℝ) :
     sunAbelRadius r t ^ 2 = 1 + r^2 - 2 * (r * Real.cos t) := by
   unfold sunAbelRadius
   rw [Complex.sq_norm, Complex.normSq_sub, Complex.normSq_one, Complex.normSq_eq_norm_sq,
     norm_mul, Complex.norm_of_nonneg hr, Complex.norm_exp_ofReal_mul_I, mul_one,
     one_mul, Complex.conj_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
 
-private theorem sunAbelRadius_pos {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (t : ℝ) :
+theorem sunAbelRadius_pos {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (t : ℝ) :
     0 < sunAbelRadius r t := by
   unfold sunAbelRadius
   apply norm_pos_iff.mpr
@@ -56,7 +56,7 @@ theorem sunAbelD_measurable (r : ℝ) :
     fun_prop
   exact hp.measurable.log.sub hm.measurable.log
 
-private theorem sunAbelRadius_one (t : ℝ) :
+theorem sunAbelRadius_one (t : ℝ) :
     sunAbelRadius 1 t = 2 * |Real.sin (t/2)| := by
   unfold sunAbelRadius
   rw [Complex.ofReal_one, one_mul, norm_sub_rev, mul_comm (t : ℂ) Complex.I,
@@ -104,7 +104,7 @@ private theorem sunAbel_term (r t : ℝ) (n : ℕ) :
   rw [he, Complex.div_ofReal_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
   ring
 
-private theorem sunAbel_cos {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (t : ℝ) :
+theorem sunAbel_cos {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (t : ℝ) :
     HasSum (fun i : ℕ => r^(i+1) / ((i+1 : ℕ) : ℝ) *
       Real.cos (((i+1 : ℕ) : ℝ) * t)) (-Real.log (sunAbelRadius r t)) := by
   have hn : ‖(r : ℂ) * Complex.exp ((t : ℂ) * Complex.I)‖ < 1 := by

@@ -12,7 +12,7 @@ namespace SteklovOdd
 
 open Set Filter Topology MeasureTheory
 
-private theorem sunAbel_transfer {X : Type*} [MeasurableSpace X] {μ : Measure X}
+theorem sunAbel_transfer {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) {F : ℕ → X → ℝ} {f g : X → ℝ}
     (hi : ∀ i, Integrable (F i) μ) (hg : Integrable g μ) (hp : ∀ x, 0 ≤ g x)
     (hb : ∀ i x, |F i x| ≤ r ^ i * g x) (ht : ∀ x, HasSum (fun i => F i x) (f x)) :

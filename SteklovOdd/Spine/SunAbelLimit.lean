@@ -7,7 +7,7 @@ namespace SteklovOdd
 
 open Set Filter Topology MeasureTheory
 
-private theorem sun_fatou_bound {X : Type*} [MeasurableSpace X] {μ : Measure X}
+theorem sun_fatou_bound {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {F : ℕ → X → ℝ} {f : X → ℝ} {B : ℝ}
     (hi : ∀ i, Integrable (F i) μ) (hp : ∀ i, 0 ≤ᵐ[μ] F i)
     (hu : ∀ i, (∫ x, F i x ∂μ) ≤ B)
@@ -35,7 +35,7 @@ private theorem sun_fatou_bound {X : Type*} [MeasurableSpace X] {μ : Measure X}
   exact ⟨hif, (ENNReal.ofReal_le_ofReal_iff hB).mp
     ((ofReal_integral_eq_lintegral_ofReal hif hn).le.trans he)⟩
 
-private theorem sun_abel_radii :
+theorem sun_abel_radii :
     ∃ r : ℕ → ℝ, (∀ n, r n ∈ Ioo (0 : ℝ) 1) ∧ Tendsto r atTop (𝓝[<] (1 : ℝ)) := by
   let r (n : ℕ) := 1 - (1 / ((n : ℝ) + 1)) / 2
   have hr (n : ℕ) : r n ∈ Ioo (0 : ℝ) 1 := by
