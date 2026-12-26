@@ -18,12 +18,12 @@ private theorem logV_split_at (a b : ℕ) (hab : a ≤ b) :
   rw [Nat.add_sub_of_le hab] at h
   exact h
 
-private theorem logV_le_of_le (a b : ℕ) (hab : a ≤ b) : logV a ≤ logV b := by
+theorem logV_le_of_le (a b : ℕ) (hab : a ≤ b) : logV a ≤ logV b := by
   rw [logV_split_at a b hab]
   exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => Chebyshev.psi_nonneg _)
 
 /-- The extra interval has at most 4j terms and each costs at most 28j². -/
-private theorem short_gap (a b j : ℕ) (hab : a ≤ b)
+theorem short_gap (a b j : ℕ) (hab : a ≤ b)
     (hgap : b ≤ a + 4 * j) (htop : b ≤ 4 * j ^ 2) :
     logV b ≤ logV a + 112 * (j : ℝ) ^ 3 := by
   rw [logV_split_at a b hab]
@@ -57,10 +57,18 @@ private theorem twice_square (h : IntegerTest 4) (j : ℕ) (hj : 2 ≤ j) :
   rw [Nat.cast_ofNat] at htest
   linarith only [htest, hc]
 
-/-- At the next square beyond 2j² the integer test still controls the entire
-    interval up to (2j)². The estimates below give 484 before rounding up. -/
-theorem doubling (h : IntegerTest 4) (j : ℕ) (hj : 2 ≤ j) :
-    logV ((2 * j) ^ 2) ≤ 16 * logV (j ^ 2) + 600 * (j : ℝ) ^ 3 := by
+/-- A one-sided bound, with any given cubic coefficient, on all squares. -/
+def Cubic (D : ℝ) : Prop :=
+  ∀ j : ℕ, 2 ≤ j → logV (2 * j ^ 2) ≤ 4 * logV (j ^ 2) + D * (j : ℝ)^3
+
+/-- K is the coefficient that the lower estimate will lose after descent. -/
+def DoubleBound (K : ℝ) : Prop :=
+  ∀ j : ℕ, 2 ≤ j → logV ((2 * j)^2) ≤ 16 * logV (j^2) + 8*K * (j : ℝ)^3
+
+/-- Interpolate at the first square past 2j², then use the bound again. -/
+theorem double_of_cubic {D K : ℝ} (hd : 0 ≤ D) (hc : Cubic D)
+    (hk' : 448 + 12 * D ≤ 8 * K) : DoubleBound K := by
+  intro j hj
   let k := Nat.sqrt (2 * j ^ 2) + 1
   have hlow : 2 * j ^ 2 ≤ k ^ 2 := (Nat.lt_succ_sqrt' (2 * j ^ 2)).le
   have hleft : j ≤ Nat.sqrt (2 * j ^ 2) := Nat.le_sqrt'.mpr (by omega)
@@ -83,10 +91,18 @@ theorem doubling (h : IntegerTest 4) (j : ℕ) (hj : 2 ≤ j) :
       _ ≤ (2 * (j : ℝ)) ^ 3 := pow_le_pow_left₀ (Nat.cast_nonneg _) hreal 3
       _ = _ := by ring
   have h₁ := logV_le_of_le _ _ hlast
-  have h₂ := twice_square h k hk
+  have h₂ := hc k hk
   have h₃ := short_gap _ _ j hlow hgap htop
-  have h₄ := twice_square h j hj
+  have h₄ := hc j hj
   have h₅ : 0 ≤ (j : ℝ) ^ 3 := by positivity
-  linarith only [h₁, h₂, h₃, h₄, h₅, hcube]
+  linarith only [h₁, h₂, h₃, h₄, mul_le_mul_of_nonneg_left hcube hd,
+    mul_le_mul_of_nonneg_right hk' h₅]
+
+theorem doubling (h : IntegerTest 4) (j : ℕ) (hj : 2 ≤ j) :
+    logV ((2 * j) ^ 2) ≤ 16 * logV (j ^ 2) + 600 * (j : ℝ) ^ 3 := by
+  have hd := double_of_cubic (D := 3) (K := 75) (by norm_num)
+    (twice_square h) (by norm_num) j hj
+  norm_num at hd
+  exact hd
 
 end RHRedPrimeRoot.RRProfile.BX26

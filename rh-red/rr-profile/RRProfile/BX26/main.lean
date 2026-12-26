@@ -23,6 +23,19 @@ theorem classification_iff_rh :
 theorem four_iff_full : IntegerTest 4 ↔ DirichletLZerosOnLine :=
   RRProfile.BX26.four_iff_rh.trans RHRedPrimeRoot.FullDirichlet.RH_iff_full
 
+theorem odd_cubic_iff_full : OddCubic ↔ DirichletLZerosOnLine :=
+  (odd_iff_of_envelope envelope_of_rh).trans RHRedPrimeRoot.FullDirichlet.RH_iff_full
+
+theorem eventual_iff_four : EventuallyOddFour ↔ IntegerTest 4 :=
+  ⟨fun h => four_of_rh (rh_of_eventual h), four_to_eventual⟩
+
+theorem odd_J_iff_full : OddJ ↔ DirichletLZerosOnLine :=
+  odd_J_iff.trans odd_cubic_iff_full
+
+theorem J_iff_full :
+    (∀ j : ℕ, 2 ≤ j → J j < 2 * j^3) ↔ DirichletLZerosOnLine :=
+  J_four_iff.trans RRProfile.BX26.four_iff_full
+
 theorem main :
     (∀ j : ℕ, 2 ≤ j → V (2 * j ^ 2) < 4 ^ (j ^ 3) * V (j ^ 2) ^ 4) ↔
       DirichletLZerosOnLine :=
@@ -32,6 +45,10 @@ theorem main :
 #print axioms four_of_rh
 #print axioms RRProfile.BX26.four_iff_rh
 #print axioms classification_iff_rh
+#print axioms odd_cubic_iff_full
+#print axioms eventual_iff_four
+#print axioms odd_J_iff_full
+#print axioms J_iff_full
 #print axioms main
 
 end RRProfile.BX26

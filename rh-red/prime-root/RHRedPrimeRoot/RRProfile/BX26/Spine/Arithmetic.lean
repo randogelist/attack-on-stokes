@@ -38,7 +38,7 @@ theorem base_minimal (b : ℕ) (hb : IntegerTest b) : 4 ≤ b := by
   interval_cases b <;> norm_num at h
 
 theorem exponent_bound (j : ℕ) (hj : 2 ≤ j) :
-    10 * j ^ 2 - 16 + 2 * j ^ 3 ≤ 4 * j ^ 3 := by
+    10 * j ^ 2 - 16 + 2 * j ^ 3 ≤ j ^ 3 + 4 * j ^ 3 := by
   by_cases h4 : 4 ≤ j
   · have h : 10 * j ^ 2 ≤ 3 * j ^ 3 := by
       nlinarith [Nat.mul_le_mul_right (j ^ 2) h4, Nat.zero_le (j ^ 2)]
@@ -53,13 +53,10 @@ theorem centered_to_four (hu : CenteredUpper) : IntegerTest 4 := by
   intro j hj
   have he := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (exponent_bound j hj)
   have hc := (hu j hj).trans_le (Nat.mul_le_mul_right (V (j ^ 2) ^ 8) he)
-  rw [scale_identity] at hc
+  rw [pow_add (2 : ℕ) (j^3) (4*j^3), mul_assoc, scale_identity] at hc
   by_contra hn
   have hs := Nat.pow_le_pow_left (le_of_not_gt hn) 2
-  have hp : 1 ≤ 2 ^ (j ^ 3) := Nat.succ_le_of_lt (by positivity : 0 < (2 : ℕ) ^ (j ^ 3))
-  have hm := Nat.mul_le_mul_right (V (2 * j ^ 2) ^ 2) hp
-  rw [one_mul] at hm
-  exact (not_lt_of_ge (hs.trans hm)) hc
+  exact (not_lt_of_ge (Nat.mul_le_mul_left (2 ^ (j ^ 3)) hs)) hc
 
 theorem four_to_eventual (h : IntegerTest 4) : EventuallyOddFour :=
   ⟨2, fun j hj _ => h j hj⟩

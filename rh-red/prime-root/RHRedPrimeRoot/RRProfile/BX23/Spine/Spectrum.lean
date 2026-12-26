@@ -221,5 +221,69 @@ theorem cayley_expands_iff (z : ℂ) (hz : z.re < 1) :
     Complex.add_im, Complex.one_re, Complex.one_im]
   constructor <;> intro h <;> linarith
 
+/-- Repeated bases are allowed. A shared base retains positive real weight
+    after all occurrences above the comparison radius are collected. -/
+theorem positive_envelope_iff {ι : Type*} (a z : ι → ℂ)
+    (ha : Summable fun i => ‖a i‖) (hpos : ∀ i, 0 < (a i).re)
+    (hfinite : ∀ r : ℝ, 1 < r → ∃ S : Finset ι, ∀ i ∉ S, ‖z i‖ ≤ r)
+    (R : ℝ) (hR : 1 ≤ R) :
+    Envelope R (fun n => ∑' i, a i * (z i) ^ n) ↔ ∀ i, ‖z i‖ ≤ R := by
+  classical
+  constructor
+  · rintro ⟨C, hC, N, hb⟩ j
+    by_contra! hbig
+    obtain ⟨r, hr, htop⟩ := exists_between hbig
+    have hr₁ := hR.trans_lt hr
+    obtain ⟨S, hS⟩ := hfinite r hr₁
+    have hj : j ∈ S := by
+      by_contra h
+      exact (not_lt_of_ge (hS j h)) htop
+    let P : ι → Prop := fun i => z i = z j
+    let E := S.filter P
+    let D := S.filter (fun i => ¬ P i)
+    have hE : E.Nonempty := ⟨j, Finset.mem_filter.mpr ⟨hj, rfl⟩⟩
+    have hmass : (∑ i ∈ E, a i) ≠ 0 := by
+      have hreal : 0 < (∑ i ∈ E, a i).re := by
+        rw [Complex.re_sum]
+        exact Finset.sum_pos (fun i _ => hpos i) hE
+      intro he
+      rw [he, Complex.zero_re] at hreal
+      exact (lt_irrefl (0 : ℝ)) hreal
+    have hsep : ∀ i ∈ D, z j ≠ z i := by
+      intro i hi he
+      exact (Finset.mem_filter.mp hi).2 he.symm
+    apply finite_excludes r (zero_lt_one.trans hr₁) (z j) htop z D
+      a (∑ i ∈ E, a i) hmass hsep
+    let T := { i : ι // i ∉ S }
+    have ht : Summable (fun i : T => ‖a i.val‖) :=
+      ha.subtype (fun i => i ∉ S)
+    refine ⟨C + ∑' i : T, ‖a i.val‖, add_nonneg hC (tsum_nonneg fun _ => norm_nonneg _),
+      N, ?_⟩
+    intro n hn
+    obtain ⟨hsum, hu⟩ := tail_bound (fun i : T => a i.val) (fun i : T => z i.val)
+      ht r (fun i => hS i.val i.property) n
+    have hf : Summable (fun i => a i * (z i) ^ n) :=
+      (S.summable_compl_iff).mp hsum
+    have hlead : (∑ i ∈ E, a i) * (z j) ^ n = ∑ i ∈ E, a i * (z i) ^ n := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl ?_
+      intro i hi
+      have he : z i = z j := (Finset.mem_filter.mp hi).2
+      rw [he]
+    have heq : (∑ i ∈ E, a i) * (z j) ^ n + (∑ i ∈ D, a i * (z i) ^ n) =
+        (∑' i, a i * (z i) ^ n) - (∑' i : T, a i.val * (z i.val) ^ n) := by
+      rw [hlead]
+      calc
+        _ = ∑ i ∈ S, a i * (z i) ^ n :=
+          Finset.sum_filter_add_sum_filter_not S P (fun i => a i * (z i) ^ n)
+        _ = _ := eq_sub_iff_add_eq.mpr (hf.sum_add_tsum_compl (s := S))
+    rw [heq, add_mul]
+    refine (norm_sub_le _ _).trans (add_le_add ?_ hu)
+    exact (hb n hn).trans (mul_le_mul_of_nonneg_left
+      (pow_le_pow_left₀ (zero_le_one.trans hR) hr.le n) hC)
+  · intro hz
+    exact ⟨∑' i, ‖a i‖, tsum_nonneg fun _ => norm_nonneg _, 0,
+      fun n _ => (tail_bound a z ha R hz n).2⟩
+
 end RHRedPrimeRoot.RRProfile.BX23
 end

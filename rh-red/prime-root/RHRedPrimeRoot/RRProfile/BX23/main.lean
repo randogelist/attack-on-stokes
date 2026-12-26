@@ -28,6 +28,7 @@ theorem grouped_line_iff {ι : Type*} (a z : ι → ℂ)
 #print axioms folded_on_line
 #print axioms summable_line_bound
 #print axioms grouped_envelope_iff
+#print axioms positive_envelope_iff
 #print axioms grouped_line_iff
 
 end RHRedPrimeRoot.RRProfile.BX23
