@@ -199,7 +199,7 @@ theorem EXACT_MASTER_FORMAL_PROPERTIES
           C.hvr C.langlandsFamily M.satake M.globalAdapter
           M.localAdapter M.hvrTransport M.centralCharacterUnitary
       globalLocalIffGrandAndRamanujan :=
-        _root_.LanglandsAssembly.GLOBAL_LOCAL_PLSI_CONSERVATION_IFF_GRAND_RH_AND_RAMANUJAN
+        _root_.LanglandsAssembly.PoissonLelongTopLevel.GLOBAL_LOCAL_PLSI_CONSERVATION_IFF_GRAND_RH_AND_RAMANUJAN
           C.langlandsFamily M.satake M.globalAdapter M.localAdapter }
 
 /-- Explicit Grand-RH-plus gives global PLSI conservation through the strict
