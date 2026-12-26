@@ -1,0 +1,11 @@
+HITMAN B-TIER | R04 #73 | FIXED p=3 THREE-FAMILY REPLAY
+Exact integer SPF on range up to 3,000,000. Node JS below.
+Inputs prime t from5 through1,000,000 inclusive; admissibility 3∤argument and every prime ≡2 mod3 has even exponent. F=3t−8; NF=(t−8)/3^v3(t−8) if t>8; NC=(3t−56)/19 integer>1.
+Expected targets78496,F36948,NF10273,NFnew5789,NC2240,NCnew1117,union43854. Root independent replay matches. Not all prime targets via fixed complement nor full root.
+
+let n=3000000,spf=new Int32Array(n+1);for(let i=2;i<=n;i++)if(!spf[i]){spf[i]=i;if(i*i<=n)for(let j=i*i;j<=n;j+=i)if(!spf[j])spf[j]=i;}
+let admissible=x=>{if(x<1||x%3===0)return false;while(x>1){let p=spf[x],e=0;while(x%p===0){x/=p;e++}if(p%3===2&&e%2)return false;}return true};
+let c={targets:0,F:0,NF:0,NFnew:0,NC:0,NCnew:0,union:0},ex=[];
+for(let t=5;t<=1000000;t++)if(spf[t]===t){c.targets++;let F=admissible(3*t-8),x=t-8;while(x>0&&x%3===0)x/=3;let NF=x>0&&admissible(x);let L=(3*t-56)/19,NC=Number.isInteger(L)&&L>1&&admissible(L);if(F)c.F++;if(NF){c.NF++;if(!F)c.NFnew++}if(NC){c.NC++;if(!F&&!NF){c.NCnew++;if(ex.length<10)ex.push([t,L])}}if(F||NF||NC)c.union++;}
+console.log({c,ex});
+if(JSON.stringify(c)!==JSON.stringify({targets:78496,F:36948,NF:10273,NFnew:5789,NC:2240,NCnew:1117,union:43854}))throw Error("replay mismatch");
