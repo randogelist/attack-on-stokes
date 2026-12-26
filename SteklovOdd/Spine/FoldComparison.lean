@@ -53,7 +53,7 @@ theorem FoldEigen.endpoint (U : FoldEigen k) (V : FoldEigen l)
   apply cone_endpoint_le U.hp (U.ordered V hk hl hkl) U.hu V.hu U.hu1 U.norm V.norm
     U.eig (hk.map U.repr) U.sym (hk.row U.repr)
   intro x hx y hy hxy
-  have h := foldEval_antitone (hl.cont.sub hk.cont) hgap V.hu hx hy hxy
+  have h := foldEval_antitone (k := fun s => l s - k s) (hl.cont.sub hk.cont) hgap V.hu hx hy hxy
   rw [foldEval_sub hk.cont hl.cont, foldEval_sub hk.cont hl.cont,
     ← U.repr V.u y hy, ← U.repr V.u x hx, ← V.repr V.u y hy, ← V.repr V.u x hx, V.eig] at h
   change V.p * V.u y - U.A V.u y ≤ V.p * V.u x - U.A V.u x at h

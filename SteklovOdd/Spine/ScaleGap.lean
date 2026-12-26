@@ -111,8 +111,7 @@ theorem scaleFold_pos (N : ℕ) (hN : 0 < N) {t : ℝ} (ht : t ∈ Ioo 0 1) :
     ⟨(neg_lt_zero.mpr Real.pi_div_two_pos).trans ha, hu⟩
   have hl (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : Real.cos a ≤ Real.cos (a * x) :=
     Real.cos_le_cos_of_nonneg_of_le_pi (mul_nonneg ha.le hx.1)
-      (by linarith only [hu, Real.pi_pos]) (by simpa only [mul_one] using
-        mul_le_mul_of_nonneg_left hx.2 ha.le)
+      (by linarith only [hu, Real.pi_pos]) (by simpa using mul_le_mul_of_nonneg_left hx.2 ha.le)
   have he (z : ℝ) : Real.cos (a * |z|) = Real.cos (a * z) := by
     rw [show a * |z| = |a * z| by rw [abs_mul, abs_of_nonneg ha.le], Real.cos_abs]
   have hε := mul_pos zero_lt_two (pow_pos hc 2)

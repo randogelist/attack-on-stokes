@@ -34,7 +34,7 @@ theorem isClosed_falling_featureV (X : C(ℝ, E)) :
   let Q := ⋂ x ∈ I, ⋂ y ∈ I, ⋂ _ : x ≤ y, {c : E | inner ℝ c (X y) ≤ inner ℝ c (X x)}
   have he : {c : E | Falling (featureV X c)} = P ∩ Q := by
     ext c
-    simp only [P, Q, I, mem_inter_iff, mem_iInter, mem_setOf_eq, Falling,
+    simp only [P, Q, I, mem_inter_iff, mem_iInter, mem_ofPred_eq, Falling,
       AntitoneOn, featureV_apply]
   have hc (x : ℝ) : Continuous (fun c : E => inner ℝ c (X x)) :=
     continuous_id.inner continuous_const
@@ -119,6 +119,6 @@ theorem featureA_fold (X : C(ℝ, E)) (k : ℝ → ℝ)
   apply intervalIntegral.integral_congr
   intro y hy
   rw [uIcc_of_le zero_le_one] at hy
-  rw [featureV_apply, hk x hx y hy]
+  exact congrArg (· * w y) (hk x hx y hy)
 
 end SteklovOdd

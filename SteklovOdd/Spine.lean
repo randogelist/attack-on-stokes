@@ -38,6 +38,8 @@ import Spine.EndpointChord
 import Spine.EndpointFlat
 import Spine.FeatureMap
 import Spine.FeatureMax
+import Spine.FeatureNormalize
+import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FirstVector
