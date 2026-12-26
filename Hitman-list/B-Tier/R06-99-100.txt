@@ -1,0 +1,217 @@
+HITMAN B-TIER — ROUND 6 FINAL BATCH #99–100
+26 December 2026, 18:47 CET. Both exact LTS roots open, no verified
+solution and zero active agents at check. Exact-ID and exact-title GitHub
+open PR searches: #99 has #307182, #242161, #287751, all reduction/descendant
+files only; #100 no match. Both main root proof/disproof paths return 404.
+Source SHA #99 c33e9f2ae4e002bf53c2cc61ec46cd18da5435f2; #100
+d777574fd753d6e66a17c66e6fd16fdb36b5276b. Paper-level only, no CI,
+compilation, leases, or submissions. Exact public statements unchanged.
+
+===========================================================================
+#99 — wp-are-there-infinitely-many-sexy-primes
+R6-A10. Quantified local arithmetic progression parity receiver.
+Fix delta in (0,1/2), K,C,A>0; D=floor(X^delta), I=(u,u+H] subset
+[X,2X], H≥X/log^C X, 1≤M≤log^K X, gcd(a(a+6),M)=1.
+For prime p in I, p≡a mod M, define
+ S=-Σ_p log p Σ_{d|p+6,d≤D} μ(d)log d;
+ L=-Σ_p log p μ(R_p) Σ_{e|R_p,e<R_p/D} μ(e)log(R_p/e),
+ R_p=rad(p+6).
+Uniformly,
+ S=H F_6(M)/φ(M)+O_{delta,K,C,A}(H/[φ(M)log^A X]),
+ F_6(M)=4 C2 ∏_{ell|M,ell≥5}(ell−1)/(ell−2).
+Here C2 is the usual twin-prime product. All d coprime to 6M automatically
+for large X; CRT gives unique reduced class modulo Md. Classical
+maximal Bombieri–Vinogradov for theta at endpoints of I gives error
+O_L(X/log^L X) after the log d weight; MD below √X/log^B X for every
+fixed B eventually. Absorb H and φ(M) bounds. Main comes from
+ Σ_{(d,6M)=1} μ(d)/(φ(d)d^s)=H_M(s)/ζ(1+s),
+with local factors (1−ell^(-1−s))^-1 at ell|6M and
+(1−ell^-s/(ell−1))/(1−ell^(-1−s)) otherwise. H_M(0)=F_6(M)
+by comparing with M=1. For 0<eta<1/4 its coefficient absolute
+weighted norm Σ|h_M(b)|b^eta(1+log b)
+is ≤exp(O_eta((log(2M))^(2eta))) using local tails O(ell^-2+2eta)
+away from 6M and O(ell^-1+2eta) at altered factors, with
+Σ_{ell|M}ell^-1+2eta bounded by splitting at log(2M).
+Ordinary quantitative PNT yields
+ Σ_{n≤y}μ(n)/n=O(exp(-c√log y));
+ −Σ_{n≤y}μ(n)log n/n=1+O(exp(-c'√log y))
+with suitable constants. Convolve, split b≤√D vs tail; the first
+error beats exp(O(log^(2eta)X)), the tail is D^-eta/2 times that norm.
+Hence the main coefficient differs by O_A(log^-A X).
+
+R6-A11. Broader averaged modulus family.
+Fix theta>0 with theta+delta<1/2, M≤Q=floor(X^theta).
+Define E_X(q)=max_{(b,q)=1,y≤2X}|theta(y;q,b)−y/φ(q)|
+(the theta inside the absolute value is the prime counting weight).
+For fixed B,C,J, call M good if
+ log X Σ_{d≤D}E_X(Md)≤X/(M log^(C+B) X).
+By BV and weighted Cauchy,
+ Σ_{M≤Q} log X Σ_{d≤D}E_X(Md)
+ ≤log X Σ_{q≤QD} τ(q)E_X(q)=O_L(X/log^L X) for arbitrary L.
+For the weighted estimate, use trivial E_X(q)≪X log X/φ(q),
+Σ_{q≤QD}τ(q)^2/φ(q)≪log^c X (Euler product or standard divisor
+moments), then Cauchy and unweighted BV with a sufficiently high
+log exponent. Each bad M contributes >X/(Q log^(C+B)X).
+Thus #bad M=O_J(Q/log^J X). For every good M and all admissible
+a,I above, the CRT error and main Euler estimate give the same
+S=H F_6(M)/φ(M)+O_B(H/[φ(M)log^B X]).
+This is not a uniform assertion for every polynomial-size modulus,
+nor for windows of length X^gamma< X/log^C X.
+
+S+L is exactly the shifted von Mangoldt weight on primes p.
+Prime-power contamination O(√X log³X) is negligible at the scale
+H/(φ(M)log^A X), even for the good polynomial moduli, since theta<1/2.
+Single weakened arithmetic WX99:
+for some fixed A>0 and fixed delta,theta,C as above, with good M
+defined using B>A, 
+ limsup_X sup_{admissible I,good M,a}
+   [φ(M)log^A X/H] (L+H F_6(M)/φ(M)) > 0.
+This implies cofinally ≫H/(φ(M)log^(A+2)X) genuine pairs,
+which tends to infinity. R5 required a fixed positive linear
+correlation; R6 allows any fixed logarithmic deficit and an adaptive
+interval/congruence class. The parity lower bound remains open.
+
+R6-A12. Alternative sharp localized quadratic defect receiver.
+For even m, 3∤m, m>3, put A=m−3,B=m+3, N=AB=m²−9.
+A,B odd and coprime. Let D_0(n)=σ(n)+φ(n)−2(n+1),
+ E=D_0(N), w_t(m)=[1+(E−2m)_+/√m]^(-t).
+For I⊂[X,2X], H≥X^(1/2+epsilon), let W_t sum over such centers
+excluding either coordinate being an exact square; P6 counts genuine
+prime pairs there. Primes never squares, so the exclusion loses none.
+Prime pairs have E=0 and weight 1.
+For Ω(A)≥3, either distinct primes r,s|A satisfy rs≤A^(2/3),
+or a repeated prime r²|A with r≤A^(1/3). In the first case expand
+σ(N)≥N∏_{ell|N}(1+1/ell), φ(N)=N∏(1−1/ell) to obtain
+E≥2N/(rs)−2. In the repeated case σ has at least N/r² additional
+positive contribution. Either yields E≫X^(4/3); same for B.
+Both nonsquare semiprimes (four distinct primes) imply
+E=2Σ_{i<j}p_i p_j≥12√N. All E≥3m rows contribute
+O(H/√X) to W_1 and have normalized excess ≥3 for large X.
+Other nonsquare nonprime rows have exactly one semiprime rv with
+r<v and one prime. If m+3=rv, E−2m=2(r+v−4);
+if m−3=rv, E−2m=2(r+v+2). Thus E−2m≥4√(m−3)−8,
+normalized excess≥3 eventually, and w_1≪r/√X.
+For fixed prime r≤√(2X+3), count v in translated interval of
+length H/r+O(1) ≫X^epsilon with v,rv±6 prime. Two-form upper-bound
+Selberg sieve uniformly gives ≪_epsilon H/(r log²X); omit primes
+2,3,r (r≥5), at others two distinct roots, omitted factor bounded.
+Both actual prime values ≫√X, larger than the chosen sieve level.
+Summing the w_1 bounds over r gives O_epsilon(H/log³ X) by PNT.
+For every t≥1, w_t≤4^(1−t) w_1 on the nonprime rows retained,
+with no growing-t constant. Therefore
+ 0≤W_t−P6≪_epsilon 4^(1−t)H/log³X.
+Without square exclusion add O(H/√X+1). For A>0 choose t_X=
+1+ceil(A loglog X/log 4). For any fixed B<A+3,
+ limsup_X sup_{I:H≥X^(1/2+epsilon)} log^B X W_{t_X}(I)/H>0
+would give infinitely many genuine pairs. The lower mass remains
+the one open WX (alternative to R6-A11); no prime pair theorem proved.
+Donors R03-94-100 #99, R05-98-100 #99, R06-89-98 #97/#98;
+classical BV/PNT https://kskedlaya.org/ant/chap-bombieri.html ;
+Selberg upper-bound sieve in https://arxiv.org/abs/1205.4610 .
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+Upstream squarefree receiver R1 is not literally the same split:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-are-there-infinitely-many-sexy-primes.R1.lean .
+Strong one-WX paper candidate remains; not StrongStrong or A-Tierable.
+
+===========================================================================
+#100 — wp-birch-and-swinnerton-dyer-conjecture
+R6-A11. General Brauer relation away from group-order primes.
+Let L/K Galois with finite G, X=⊔G/H_i,Y=⊔G/J_j, and Q[X]≅Q[Y]
+as permutation representations. At p∤|G|, Z_p[X]≅Z_p[Y]:
+reduce modulo p, Maschke semisimplicity; all g have prime-to-p
+order, Brauer characters coincide by lifting roots of unity of
+permutation eigenvalues; semisimple classification/descent gives
+F_p module isomorphism. Lift its matrix, average by |G|^-1 to
+make G-equivariant. Invertible modulo p means invertible over Z_p.
+Apply Hom_G(-,M) to obtain direct-sum invariants iso for each
+p-primary module M=Sel_{p^k}(E/L), Sha(E/L)[p^∞], E(L)[p^∞]
+with their natural Z_p-module structures. Restriction equals each
+H_i or J_j invariant at coprime degree by Hochschild–Serre averaging,
+and local Kummer/triviality reflected by corestriction because the
+local extension degree is a p-unit. All p-power profiles coincide
+on the two sides, not only order/parity; no Sha finiteness hypothesis
+for these p-primary isomorphisms.
+
+Explicit odd ell elementary abelian rank two: G=C_ell², H runs over
+ell+1 order-ell lines. Character equality
+ [G/1]+ell[G/G]=Σ_H[G/H],
+checked at identity and every nonidentity element.
+Integral map Φ:⊕_H Z[G/H]→Z[G]⊕Z^ell,
+ Φ(x)=(Σj_H x_H,(ε_H x_H)_{H≠H0}),
+j_H coset-sum, q_H quotient, ε augmentation.
+ q_H j_H=ell I, q_H j_K=(augmentation)·1 for H≠K.
+Given (y,b), set s_H=b_H for H≠H0, s_0=ε(y)/ell−Σb.
+Then x_H=(q_H y−(Σ_Ks_K−s_H)·1)/ell is the rational inverse.
+Indeed kernel zero by augmentation and q_H, dimensions equal.
+ell²Φ^-1 integral G-map Ψ with both compositions [ell²].
+Via Weil restriction/Shapiro, induced isogeny corresponds to
+ E(L)⊕E(K)^ell vs ⊕_H E(L^H) and Sha analog, kernels/cokernels
+killed by ell². At p≠ell direct sums match exactly, with finite Sha
+the quotient of orders is an ell-power; numerator and denominator
+are bounded by ell²-torsion cardinal of the two respective sums.
+Artin formalism:
+ L(E/L,s)L(E/K,s)^ell=∏_H L(E/L^H,s).
+If K and all index-ell intermediate subfields have continuation,
+rank equality and exact strong coefficient, quotient gives
+meromorphic continuation for L and rank by rational character
+identity. Leading coefficients multiply/divide (nonzero germs);
+classical isogeny invariance of arithmetic BSD quotients with finite
+Sha in matching relative height, discriminant and period conventions
+gives strong coefficient on L. Finite Sha(L) follows isogeny.
+This is a non-multiquadratic conditional induction step, not full BSD
+or a proof for unknown cyclic-degree ell subfields.
+Source Dokchitser–Dokchitser, Annals 172 (2010), §2.1, §4.2:
+https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf .
+
+R6-A12. Exact paper Sha comparison to verified external all-field donor.
+LTS sha is locally trivial continuous cocycles modulo global
+coboundaries. For arbitrary E/K, smooth projective Weierstrass curve
+with identity is an abelian variety A_E. Its scheme-valued geometric
+points are canonically the affine points plus infinity in LTS, with
+natural group/action maps. Degree-one continuous cohomology is
+cocycles modulo coboundaries (discrete coefficients; open fibers).
+Comparator uses restrictions to local Galois groups with global
+geometric coefficients, whereas LTS allows completion-geometric
+coboundaries. Equality of kernels needs proof; not inferred from an
+inclusion in the wrong direction.
+For a cocycle c, let C/K be its smooth E-torsor, with geometric
+point x0∈C(Kbar). Local completion-coboundary iff C(K_v) nonempty.
+Given such point x, choose a smooth étale coordinate chart defined
+over K around its scheme image (dimension one); the chart induces
+local homeomorphism on K_v-points (implicit function/Hensel theorem,
+including Archimedean places). Choose chart coordinate t∈K in the
+image neighborhood by density. Its lifted point x'∈C(K_v) lies in a
+zero-dimensional finite-type étale fiber over K, so is algebraic
+over K. Thus x'∈C(K_v∩j(Kbar)) for any embedding j of closures.
+Difference with j(x0) is a witness in the global geometric coefficient
+group. Conversely such a witness gives the completion witness.
+For embedding independence j'=j∘γ, c(γ^-1 σγ)=
+γ^-1(c(σ)+(σ−1)c(γ)); if P is local coboundary witness for j,
+P+j(cγ) works for j'. Local kernels coincide. Therefore LTS.sha E
+is bijective at classical mathematical semantics to the comparator's
+SAV.AbVar.tateShafarevich A_E (degree-one continuous cohomology with
+the same sets of finite and infinite places).
+Exact pinned comparator:
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/ShaAV.lean
+blob 9369aab5b5bbc0374426fed8aff1fe38d0282397. The challenge itself
+has a placeholder, the separate solution export was checked independently,
+as recorded at https://math.mit.edu/~drew/openai-bsd/index.html
+(all 48 checks, also repeated 24 Dec); theorem
+SAV.AbVar.finite_tateShafarevich. This yields paper Sha finiteness
+relative to that externally kernel-audited theorem, not native Lean
+attachment. Scheme-point equivariance, degree-one cocycle transport,
+torsor descent, étale openness and universe/toolchain port remain
+formal implementation tasks, not supplied by comparator's name alone.
+Étale local homeomorphism reference:
+https://math.mit.edu/~poonen/papers/stacky.pdf (Prop. 9; verify scope
+for Archimedean/nonarchimedean local fields).
+Upstream R1 already proves Sha finiteness from H3+H4 via nonzero
+trailing coefficient, and transports all invariants through universe
+lowering. H1 Mordell–Weil is established literature; H2 global
+continuation, H3 weak rank equality over arbitrary fields, H4 strong
+coefficient remain independent mathematical obligations. The rational
+weak-BSD donor does not establish H3 over arbitrary fields.
+Exact R1:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-birch-and-swinnerton-dyer-conjecture.R1.lean
+Root https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture .
+No Strong promotion, no StrongStrong. No native CI.
