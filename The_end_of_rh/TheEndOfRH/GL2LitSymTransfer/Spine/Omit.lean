@@ -41,7 +41,10 @@ theorem omitPrime_system (F : CuspEigen K) (w : PrimePlace K) :
     have hgood : ∀ᶠ v in (Filter.cofinite : Filter (PrimePlace K)),
         v ∉ (omitPrime F w).bad := by
       change Set.Finite {v : PrimePlace K | ¬ v ∉ (omitPrime F w).bad}
-      simpa only [not_not] using (omitPrime F w).bad.finite_toSet
+      refine (omitPrime F w).bad.finite_toSet.subset ?_
+      intro v hv
+      change ¬ (v ∉ (omitPrime F w).bad) at hv
+      exact Finset.mem_coe.mpr (Classical.byContradiction hv)
     exact hgood.mono (fun v hv => omitPrime_eigenvalue F w v hv)
   apply Subtype.ext
   change heckeClass (omitPrime F w) = heckeClass F
