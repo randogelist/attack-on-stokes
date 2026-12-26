@@ -627,7 +627,7 @@ theorem wx_moment_of_sharp (h : CX_SUN_1_FULL) {k : ℕ} {Γ : Set ℝ} {α q : 
     exact ⟨hcost, hw⟩
   apply odd_moment_of_reflected_cells had.1 had.2.1 ha (Nat.succ_pos k) (C.cutPoint z)
   · intro i
-    rw [Nat.cast_add, Nat.cast_one]
+    rw [Nat.cast_succ]
     have hm : 0 < (k : ℝ) + 1 := by positivity
     apply (eq_div_iff hm.ne').mpr
     apply mul_right_cancel₀ (ha.1.trans (lt_oddCosRecip ha)).ne'

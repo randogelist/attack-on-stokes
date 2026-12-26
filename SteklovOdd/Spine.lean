@@ -201,3 +201,6 @@ import Spine.WXOrientation
 import Spine.WXRate
 import Spine.WXStrict
 import Spine.WXDeficit
+import Spine.WXLimit
+import Spine.WXOpen
+import Spine.WXRay
