@@ -54,7 +54,7 @@ theorem sunOddTest_zero {d a x : ℝ} (hx : x ∉ sunOddDomain d a) (w : ℝ →
     hx (Or.inr ⟨by linarith only [h.2], by linarith only [h.1]⟩)
   rw [sunOddTest, indicator_of_notMem h₁, indicator_of_notMem h₂, sub_zero]
 
-private theorem sunOdd_split {d a : ℝ} (hd : 0 ≤ d) (ha : d ≤ a)
+theorem sunOdd_split {d a : ℝ} (hd : 0 ≤ d) (ha : d ≤ a)
     {f : ℝ → ℝ} (hf : IntegrableOn f (sunOddDomain d a)) :
     (∫ x in sunOddDomain d a, f x) = ∫ x, f x + f (-x) ∂sunGapMeasure d a := by
   have h₁ : IntegrableOn f (Ioo d a) := hf.mono_set subset_union_left

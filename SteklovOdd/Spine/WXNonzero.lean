@@ -72,7 +72,7 @@ private theorem wxPair_sum (p : TrigPoly) (S : Finset ℕ) :
     simp only [hd, intervalIntegral.integral_const, sub_zero, smul_eq_mul]
   · exact fun m _ hmn => wxPair_offdiag p hmn.symm
 
-private theorem wx_trace_bound (p : TrigPoly) :
+theorem wx_trace_bound (p : TrigPoly) :
     (∫ x in (0 : ℝ)..2 * Real.pi, (trigEval p x - p.1 0)^2) ≤
       2 * Real.pi * ∑ n ∈ (angularSupport p).erase 0, wxMode p n := by
   let S := (angularSupport p).erase 0
@@ -142,7 +142,7 @@ private theorem normalized_modes (hm : MeasurableSet Γ) (hΓ : Γ ⊆ Ico (0 : 
     (hg.intervalIntegrable _ _) hj, intervalIntegral.integral_const_mul, hz, mul_zero, add_zero] at h
   exact h.trans (wx_trace_bound p)
 
-private theorem cut_off_modes (p : TrigPoly) (N : ℕ) :
+theorem cut_off_modes (p : TrigPoly) (N : ℕ) :
     (N : ℝ) * (∑ n ∈ (angularSupport p).erase 0, wxMode p n) ≤
       (N : ℝ) * (∑ n ∈ (Finset.range N).erase 0, wxMode p n) +
       dirichletEnergy p / Real.pi := by

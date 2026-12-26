@@ -221,3 +221,8 @@ import Spine.SunOddTrial
 import Spine.SunDual
 import Spine.SunSine
 import Spine.SunRows
+import Spine.SunAbelKernel
+import Spine.SunAbelPair
+import Spine.SunTraceCut
+import Spine.SunTraceValue
+import Spine.SunOddL1
