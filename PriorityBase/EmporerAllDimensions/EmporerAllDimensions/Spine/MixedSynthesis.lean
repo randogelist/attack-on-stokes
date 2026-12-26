@@ -127,7 +127,9 @@ theorem analysis_reality (a b : ℕ) (u : Lift a b) : Hermitian (analysis a b u)
 theorem analysis_mean (a b : ℕ) (u : Lift a b) (hu : PhysicalCore a b u) :
     b = 0 → ∀ i, analysis a b u i 0 0 = 0 := by
   rintro rfl i
-  exact (periodic_zero a (strip a 0) u i).trans (by rw [hu.2.2.2.2 rfl i, Complex.ofReal_zero])
+  refine (periodic_zero a (strip a 0) u i).trans ?_
+  rw [integral_complex_ofReal]
+  exact (congrArg Complex.ofReal (hu.2.2.2.2 rfl i)).trans Complex.ofReal_zero
 
 /-- Existence and uniqueness of a real periodic representative use only (R1)
 and (R2). Derivative estimates and recovery of the original array are separate. -/
