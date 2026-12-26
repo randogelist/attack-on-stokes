@@ -2,6 +2,10 @@ import Spine.AngularDefs
 import Spine.AngularPositive
 import Spine.AngularTotal
 import Spine.AngularTransport
+import Spine.BandMass
+import Spine.BandProfile
+import Spine.BandSplit
+import Spine.BandVariation
 import Spine.Concavity
 import Spine.CosineBound
 import Spine.Determinant
