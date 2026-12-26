@@ -446,7 +446,8 @@ theorem target_of_oddCosProfile
 
 The two inputs below are propositions, never global axioms. The first is
 the indicator specialization of J. Sun, arXiv:2612.11040, Theorem 1.1.
-The second is a separate open equality-case condition at higher odd indices.
+The second is a higher-index moment condition. The last section derives it
+from first-index minimization and first-index rigidity.
 The comparison theorem has no equality-case hypothesis. -/
 
 def CX_SUN_1 : Prop :=
@@ -491,7 +492,7 @@ theorem sun_iff_all_odd : CX_SUN_1 ↔
     fun h => h 1 odd_one⟩
 
 /-- WX02. At the sharp spectral value one phase attains the upper
-moment bound in frequency k+1. This is an open hypothesis. -/
+moment bound in frequency k+1. See `odd_moment_of_sun_full` below. -/
 def CX_ODD_MOMENT : Prop :=
   ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
     ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
@@ -663,5 +664,31 @@ theorem target_of_sun_and_sharp (h : CX_SUN_1_FULL) (hcut : WXSharpCuts) :
 
 #print axioms odd_moment_of_sun_and_sharp
 #print axioms target_of_sun_and_sharp
+
+/-- The limiting phase works simultaneously for every cell. Passing to
+a different subsequence for each cell is unnecessary. -/
+theorem sharpCuts_of_sun (h : CX_SUN_1) : WXSharpCuts := by
+  intro k Γ α q hk _ha had hq C
+  refine ⟨C.z₀, ?_⟩
+  intro i
+  exact C.sharp_of_nonvanishing had.2.1 had.1 (mirror_of_sun h had.1 had.2.1) hk hq i
+    (C.cellEnergy_not_tendsto_zero had.2.1 had.1 hq i)
+    (fun {_ _ _ _} hab hc hlt hr => wxRate_open had.2.1 hab hc hlt hr)
+
+/-- WX02 uses just the first-index inequality and its first-index equality case. -/
+theorem odd_moment_of_sun_full (h : CX_SUN_1_FULL) : CX_ODD_MOMENT :=
+  odd_moment_of_sun_and_sharp h (sharpCuts_of_sun h.1)
+
+/-- The literal imported disk statement under the full first-index input. -/
+theorem target_of_sun_full (h : CX_SUN_1_FULL) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_and_moment h.1 (odd_moment_of_sun_full h)
+
+#check sharpCuts_of_sun
+#check odd_moment_of_sun_full
+#check target_of_sun_full
+#print axioms sharpCuts_of_sun
+#print axioms odd_moment_of_sun_full
+#print axioms target_of_sun_full
 
 end SteklovOdd

@@ -204,3 +204,4 @@ import Spine.WXDeficit
 import Spine.WXLimit
 import Spine.WXOpen
 import Spine.WXRay
+import Spine.WXNonzero

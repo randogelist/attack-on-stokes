@@ -80,7 +80,6 @@ private theorem rayTail_recovery {a : ℕ → ℕ → ℝ} {N : ℕ → ℕ} {M 
     have h := ((ih r hr hr').sub (step k ih)).div_const r
     rw [sub_zero, zero_div] at h
     refine h.congr' (Eventually.of_forall fun j => ?_)
-    change (rayTail (a j) (N j) k r - a j k) / r = _
     rw [rayTail_step (hz j) k r, add_sub_cancel_left, mul_div_cancel_left₀ _ hr.ne']
 
 noncomputable def wxDegree (p : TrigPoly) := (angularSupport p).sup id + 1
@@ -137,7 +136,7 @@ theorem wxMode_le (p : TrigPoly) {n : ℕ} (hn : 0 < n) :
   rw [wx_energy, mul_div_cancel_left₀ _ Real.pi_pos.ne']
   by_cases h : n ∈ angularSupport p
   · exact (le_mul_of_one_le_left (wxMode_nonneg p n) (Nat.one_le_cast.mpr hn)).trans
-      (Finset.single_le_sum (f := fun m => (m : ℝ) * wxMode p m)
+      (Finset.single_le_sum (f := fun m : ℕ => (m : ℝ) * wxMode p m)
         (fun m _ => mul_nonneg (Nat.cast_nonneg _) (wxMode_nonneg p m)) h)
   obtain ⟨hc, hs⟩ := wx_coeff_zero p n h
   rw [show wxMode p n = 0 by simp [wxMode, hc, hs]]
@@ -246,7 +245,8 @@ private theorem ray_recovery {p : ℕ → TrigPoly} {u : ℕ → ℕ → ℝ} {M
       simp only [a, rayWeight, pow_zero, sub_self, mul_zero, abs_zero]
       exact (add_pos hM one_pos).le
     have hp := Nat.pos_of_ne_zero hm
-    rw [a, abs_mul, abs_of_pos (hw m hp)]
+    unfold a
+    rw [abs_mul, abs_of_pos (hw m hp)]
     refine (mul_le_of_le_one_right (abs_nonneg _) ?_).trans ?_
     · exact sub_le_self _ (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1/2) m)
     · rw [abs_le]
@@ -255,7 +255,8 @@ private theorem ray_recovery {p : ℕ → TrigPoly} {u : ℕ → ℕ → ℝ} {M
     intro j m h
     have h' : m ∉ angularSupport (p j) := fun hmem =>
       (not_lt_of_ge h) (Finset.mem_range.mp (wxDegree_sub _ hmem))
-    rw [a, hu j m h', zero_mul]
+    unfold a
+    rw [hu j m h', zero_mul]
   have hl := rayTail_recovery (add_pos hM one_pos) ha hz
     (fun r hr hr' => (ht r hr hr').congr'
       (Eventually.of_forall fun j => ray_identity (p j) (u j) (hu j) r)) n

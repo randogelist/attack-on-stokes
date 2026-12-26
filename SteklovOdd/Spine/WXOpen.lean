@@ -60,6 +60,7 @@ private theorem wxExt_pos {M : ℕ} {v : Fin M → ℝ} (hv : v ≠ 0) :
     rw [wxExt, dif_pos i.isLt]
     exact mul_pos (Nat.cast_pos.mpr (Nat.succ_pos _)) (sq_pos_of_ne_zero hi)
 
+set_option maxHeartbeats 1200000 in
 /-- Hold the physical test fixed. The difference from the moving test
 is bounded by an unweighted integral on the fixed half-period. -/
 private theorem wx_mass_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b : ℝ}
