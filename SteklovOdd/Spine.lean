@@ -62,10 +62,13 @@ import Spine.HalfFirst
 import Spine.HalfFlux
 import Spine.HalfFull
 import Spine.HalfHarmonic
+import Spine.HalfMean
 import Spine.HalfMirror
 import Spine.HalfPolar
 import Spine.HalfProjection
+import Spine.HalfRational
 import Spine.HalfRays
+import Spine.HalfReduction
 import Spine.HalfScreen
 import Spine.HalfSector
 import Spine.HalfTrace
