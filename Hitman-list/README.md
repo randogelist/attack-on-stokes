@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 96 active targets (100 originally registered across 10 batches; 4 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
+**Branch:** main · **Register:** 95 active targets (100 originally registered across 10 batches; 5 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -9,6 +9,8 @@ This is a research opportunity register, not a proof package. The repository-wid
 **B-Tier round 1:** [mathematical prederivation and native-source preindex](B-Tier/README.md) for all 98 active targets at the 06:13 CET snapshot. Exact root IDs, concrete reductions, open obligations and candidate donors; paper level only, no CI or external solution submissions. The live register remains authoritative for later removals.
 
 **Interim literature audit (26 December, 07:30 CET):** #51 Harborth and #53 1/3–2/3 moved to the removal log on published full-solution claims; no assertion of independent proof verification or accepted LTS submissions. 96 remain active. Original 98-entry preindex preserved.
+
+**Interim GitHub literature audit (26 December, 07:45 CET):** #63 Alaoglu–Erdős prime ratio archived after a contributor reported an exact proof in upstream issue #273786 (14 Dec), with external Lean imports rejected by the ordinary checker. 95 remain active; no acceptance or independent replay asserted.
 
 ## Selection protocol
 
@@ -120,7 +122,6 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 |---:|---|---:|---:|---|---|---|
 | 61 | [A degree-four sum-of-squares bound for Paley cliques](https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique)<br>`randomstrasse28-degree-four-sos-paley-clique` | 92/100 | 56 | `OMA.S_randomstrasse28_degree_four_sos_paley_clique.main` | None listed | Paley Fourier / moment Gram and sum-of-squares machinery |
 | 62 | [The exact value of the Ramsey number R(3,10)](https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057)<br>`the-exact-value-of-the-ramsey-number-r-3-10-p-0057` | 92/100 | 56 | `OMA.S_the_exact_value_of_the_ramsey_number_r_3_10_p_0057.main` | Yes | Exact finite graph verification / SAT certificates |
-| 63 | [Alaoglu–Erdős Prime-Ratio Conjecture](https://lefttosolve.com/p/ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture)<br>`ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | 91/100 | 54 | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | Yes | Divisor extremal geometry / prime-ratio transitions |
 | 65 | [Erdős Problem 203](https://lefttosolve.com/p/Erdos203.erdos_203)<br>`Erdos203.erdos_203` | 94/100 | 59 | `Erdos203.erdos_203` | Yes | Finite combinatorics / counting and structural reductions |
 | 66 | [Rational distance problem](https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem)<br>`RationalDistanceProblem.rational_distance_problem` | 92/100 | 72 | `RationalDistanceProblem.rational_distance_problem` | Yes | Rational squared-distance arithmetic |
 | 67 | [Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).](https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton)<br>`SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | 94/100 | 60 | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | Yes | Graphon integration / measure and finite-to-limit transport |
@@ -180,6 +181,8 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 
 - **#51** `wp-harborth-s-conjecture` — 93/100, 69 points; [problem page](https://lefttosolve.com/p/wp-harborth-s-conjecture). Removed during 26 December 2026 07:30 CET cycle: Kintali, [Every Planar Graph has an Integral Drawing](https://hexagonmath.org/2612.03660v1), 18 December, explicitly claims full Harborth and stronger Kleber cases. Published external proof claim; no independent verification asserted; LTS root still open and upstream root paths absent.
 - **#53** `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` — 94/100, 84 points; [problem page](https://lefttosolve.com/p/Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3). Removed during 26 December 2026 07:30 CET cycle: [full proof claim](https://hexagonmath.org/2612.02085v2) and [formal verification report](https://hexagonmath.org/2612.03278v1), 17 December, with Kahn–Saks literature input and native_decide certificates; not replayed, not LTS acceptance or standard-axiom certification. LTS root still open and upstream root paths absent.
+
+- **#63** `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` — 91/100, 54 points; [problem page](https://lefttosolve.com/p/ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture). Removed during 26 December 2026 07:45 CET cycle: [upstream issue #273786](https://github.com/lefttosolve2/open-math-agents/issues/273786), commenter kimihiro64 on 14 Dec reports full Lean 4.34.1 prime-ratio and rational-prime-powers proofs, three standard axioms in local reports, and ordinary 4.33.1 checker rejecting external imports. This is a visible exact root proposal, not accepted or independently replayed here. The independently checked [FourExponentials bridge](https://math.mit.edu/~drew/bridges/) supports the rational-power donor, not by itself exact root CI.
 
 Original entry numbers remain stable. Do not re-add these IDs unless the public report is withdrawn and both screening sources are rechecked.
 
