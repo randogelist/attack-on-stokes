@@ -518,3 +518,24 @@ If W≤.04, take T≥C'k^5/λ to obtain positive good mass
 in every such interval. Quantitative syndetic recurrence under
 stated weighted criterion, not unrestricted.
 Exact root: https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture .
+
+R8-A12 (#26 supplement). Balanced global-twin C6 blowup.
+The entire critical set may consist of SIX global-twin classes
+of equal size s≥1 inducing balanced blowup of C6. Any boundary
+dual λ collapses to total mass1/6 per C-class by C6 equations;
+every vertex neighbors exactly two FULL classes. Type equations
+x_i=y_i=a_i, z_i=a_i+T unchanged. R6 z≤1/3 works using one
+representative per class. For z>1/3 inactive Xi,Yi contain only
+critical twin classes, a_i=s; active with same-index edge a_i>T;
+no such edge implies all type vertices degree m thus critical.
+Remove all classes, H has n−6s=3(m−2s), noncritical loses
+exactly2s, δ_H≥m−2s+1. I_c has size m−2s. Inactive columns
+Xi',Yi' empty, R7 balanced tripartitions have part sizes m−2s,
+≤2 active contradiction. All active Xi',Yi' nonempty; maximal I
+proof identical: Z_l outside I bound Y_l'+Z_k =a_l−s+a_k+T
+=m−a_i−s<m−2s+1 since a_i>s. X_i' has >T Z_i neighbors;
+Y offdiagonal complete. Same-I pairs have H common neighbor;
+saturate H, every base fiber belongs exactly2 of six small sets.
+Andrásfai/Vega contradiction unchanged. Thus equal-size global-twin
+C6 critical supports of ANY class size close, relative to the
+same strict theorem. Unequal masses / other support shapes remain.
