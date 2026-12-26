@@ -60,7 +60,7 @@ theorem cubic_of_odd (h : OddCubic) : ∃ D : ℝ, 0 ≤ D ∧ Cubic D := by
 theorem rh_of_odd_cubic (h : OddCubic) : _root_.RiemannHypothesis := by
   obtain ⟨D, hd, hc⟩ := cubic_of_odd h
   have hb : DoubleBound (56 + 2 * D) := double_of_cubic hd hc (by linarith)
-  exact RHRed.fromPrimeSquares (square_lower_of_double (by linarith) hb)
+  exact RHRed.fromPrimeSquares (square_lower_of_double (K := 56 + 2 * D) (by linarith) hb)
 
 theorem rh_of_eventual (h : EventuallyOddFour) : _root_.RiemannHypothesis :=
   rh_of_odd_cubic (odd_cubic_of_eventual h)

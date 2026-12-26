@@ -19,7 +19,10 @@ theorem eventual_lower (ε : ℝ) (he : 0 < ε) :
     by_cases hk : M ≤ k
     · have h := hM k hk
       change ‖Chebyshev.psi (k : ℝ) - (k : ℝ)‖ ≤ ε * ‖(k : ℝ)‖ at h
-      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg k)] at h
+      have hkNorm : ‖(k : ℝ)‖ = (k : ℝ) := by
+        rw [Real.norm_eq_abs]
+        exact abs_of_nonneg (Nat.cast_nonneg (α := ℝ) k)
+      rw [hkNorm, Real.norm_eq_abs] at h
       linarith only [(abs_le.mp h).1, Nat.cast_nonneg (α := ℝ) M]
     · have hkm : (k : ℝ) ≤ (M : ℝ) := Nat.cast_le.mpr (by omega)
       linarith only [hkm, Chebyshev.psi_nonneg (k : ℝ),

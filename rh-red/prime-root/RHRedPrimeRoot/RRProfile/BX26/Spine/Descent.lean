@@ -44,7 +44,9 @@ theorem loss_nonpos (hk₁ : 1 ≤ K) (h : DoubleBound K) (j : ℕ) (hj : 2 ≤ 
   obtain ⟨N, hN⟩ := eventual_lower ε hε
   obtain ⟨k, hk, hk2, hl⟩ := propagate h j hj ε he N
   have hk' : 0 < (k : ℝ) := by exact_mod_cast (show 0 < k by omega)
-  have hb := hN (k^2) (hk.trans (by nlinarith))
+  have hsq : k ≤ k^2 := by
+    simpa only [one_mul, pow_two] using Nat.mul_le_mul_right k (show 1 ≤ k by omega)
+  have hb := hN (k^2) (hk.trans hsq)
   push_cast at hb
   unfold loss at hl
   linarith only [hl, hb, mul_pos (zero_lt_one.trans_le hk₁) (pow_pos hk' 3)]
@@ -64,8 +66,9 @@ theorem square_lower_of_double (hk₁ : 1 ≤ K) (h : DoubleBound K) : RHRed.Pri
 theorem square_lower (h : IntegerTest 4) : RHRed.PrimeSquareLower := by
   apply square_lower_of_double (K := 75) (by norm_num)
   intro j hj
-  norm_num
-  exact doubling h j hj
+  have hd := doubling h j hj
+  norm_num at hd ⊢
+  exact hd
 
 theorem rh_of_four (h : IntegerTest 4) : _root_.RiemannHypothesis :=
   RHRed.fromPrimeSquares (square_lower h)

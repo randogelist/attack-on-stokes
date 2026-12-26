@@ -25,7 +25,7 @@ theorem le_J_iff (j k : ℕ) (hk : 0 < k) :
 
 theorem J_cubic_iff (j K : ℕ) (hj : 0 < j) (hk : 0 < K) :
     J j < K * j^3 ↔ V (2 * j^2) < (2^K)^(j^3) * V (j^2)^4 := by
-  rw [J_lt_iff j _ (by positivity), pow_mul]
+  rw [J_lt_iff j (K * j^3) (by positivity), pow_mul]
 
 theorem J_four_iff :
     (∀ j : ℕ, 2 ≤ j → J j < 2 * j^3) ↔ IntegerTest 4 := by
