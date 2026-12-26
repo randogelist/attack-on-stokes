@@ -86,7 +86,8 @@ theorem OneScale.expansions (R : OneScale F V) : Expansions F V := by
     exact h₁
   · have hcast : (cutoff n : ℝ) = ((2^n : ℕ) : ℝ) * 2 := by
       unfold cutoff
-      rw [pow_succ, Nat.cast_mul] <;> norm_num
+      rw [pow_succ, Nat.cast_mul]
+      norm_num
     have hscale : R.mainTerm t * (cutoff n : ℝ)^(1+t) = (2 : ℝ)^(1+t) * b := by
       rw [hcast, Real.mul_rpow (by positivity) (by norm_num)]
       dsimp [b]

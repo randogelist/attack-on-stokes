@@ -104,7 +104,8 @@ def gridUnit (D : Parameters K) (F : CuspEigen K) (P : RegularPart K) (t : ℝ) 
 
 theorem gridUnit_continuous (D : Parameters K) (F : CuspEigen K) (P : RegularPart K) :
     ContinuousOn (gridUnit D F P) (Set.Icc (0 : ℝ) (1/4)) := by
-  have hc : Continuous (fun t : ℝ => (2 : ℝ)^(1+t) - 1) := by fun_prop
+  have hc : Continuous (fun t : ℝ => (2 : ℝ)^(1+t) - 1) := by
+    fun_prop (disch := norm_num)
   exact hc.continuousOn.mul (P.cont.mul (removedPolynomial_continuous D F))
 
 theorem gridUnit_origin (D : Parameters K) (F : CuspEigen K) (P : RegularPart K) :

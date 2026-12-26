@@ -27,7 +27,8 @@ theorem logScale_tendsto : Tendsto logScale (𝓝[>] (1 : ℝ)) atTop := by
     · have he : ∀ᶠ s in 𝓝[>] (1 : ℝ), 1 < s := self_mem_nhdsWithin
       filter_upwards [he] with s hs
       exact sub_pos.mpr hs
-  simpa only [Function.comp_def, one_div, logScale] using
+  change Tendsto (fun s : ℝ => Real.log (1 / (s - 1))) (𝓝[>] (1 : ℝ)) atTop
+  simpa only [Function.comp_def, one_div] using
     Real.tendsto_log_atTop.comp (tendsto_inv_nhdsGT_zero.comp h₂)
 
 /-- Divide the raw Euler logarithm by its exact native normalization.
