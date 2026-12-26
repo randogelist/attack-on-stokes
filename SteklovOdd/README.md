@@ -259,6 +259,8 @@ bound over all larger denominators removes that perturbation.
 | `target_of_rational_excess_and_rigidity` | `RationalExcessBound` and equality rigidity | The exact original target. |
 | `profile_comparison_of_finite_excess` | `FiniteExcessBound` | Comparison via finite tests with rational inputs and witnesses. |
 | `target_of_finite_excess_and_rigidity` | `FiniteExcessBound` and equality rigidity | The exact original target. |
+| `profile_comparison_of_finite_core` | `FiniteCoreBound` | Comparison after the degree and mass exclusions. |
+| `target_of_finite_core_and_rigidity` | `FiniteCoreBound` and equality rigidity | The exact original target. |
 | `target_of_inner_grids` | The reduced finite-vector test on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
 
 Two proof obligations remain on this route.
@@ -354,6 +356,40 @@ finite test. `target_of_finite_excess_and_rigidity` also requires the WX02
 rotation statement for equality. Both inputs remain open. No equivalence
 between the disk conjecture and the finite test is asserted.
 
+### WX01 after the two-mode estimate
+
+[`finiteExcess_two`](Spine/PairAll.lean) provides the requested finite
+witnesses for **every** $a\cos x+b\cos(2x)$ and every $0<t<1$.
+It allows arbitrary real coefficients, including $a=0$. The corresponding
+weighted variance bound `HalfWeight.pair_mass` holds for all admissible
+half-period densities. The proof uses [two trial bounds](Spine/PairAnchors.lean)
+and [concavity](Spine/PairRegions.lean) to select three ranges.
+
+| Fraction | Estimate for the normalized trace $g=\cos x+b\cos(2x)$ |
+|---|---|
+| $t≤1/3$ | [The squared oscillation](Spine/PairSmall.lean) is at most $4(1+2b^2)$. Center at the midpoint of the range. |
+| $1/3≤t≤3/5$ | [Reflect twice](Spine/PairMiddle.lean) at threshold $1/2$ to bound the excess by $πt/2+1/2+(1+3π/8)b^2$. |
+| $3/5≤t$ | For $b^2≥1/10$ the full mass suffices. Otherwise the [cutoff correction](Spine/PairLayer.lean) costs at most $6b^2/5$ in addition to the second cosine's full squared norm. |
+
+For any length $N$, write $A=t+\sin(πt)/π$ and
+$C=\sin(πt)(1+\cos(πt))/π$. [Adding the third cosine](Spine/FirstMargin.lean)
+gives $F(t)≥A+C^2/3>A$. Let $U$ be the unweighted squared norm of the
+remainder after dropping the first mode and $D$ its energy. If
+$(1-A)U≤(F(t)-A)D$, [orthogonality](Spine/BlockEstimate.lean) gives
+[finite witnesses](Spine/Separated.lean) with no coefficient-size restriction.
+A separate [perturbation bound](Spine/TracePerturb.lean) controls small $U$.
+
+The [odd reciprocal trial](Spine/HarmonicTrial.lean) gives $F(t)/t→+∞$
+as $t→0^+$. A [harmonic-sum comparison](Spine/HarmonicProduct.lean)
+makes the exclusion quantitative. [Every vector](Spine/ShortMass.lean)
+of length $N≥1$ satisfies the finite test when $48N^3t≤1$.
+
+The equivalence [`finiteExcess_iff_core`](Spine/FiniteCore.lean) leaves
+only $N≥3$ with a nonzero frequency above two, $48N^3t>1$, and the
+explicit inequalities in `CoreTrace`. The open proposition is
+`FiniteCoreBound`. The [disk assembly](main.lean) also requires the
+rotation statement at equality.
+
 ## Profile and reflection modules
 
 | Computation | Modules |
@@ -396,6 +432,18 @@ The 27 signature checks in [Inventory](Spine/Inventory.lean) and
 does not certify the conjecture.
 
 ## Native work records
+
+The [round 11 aggregate](https://github.com/randogelist/test/actions/runs/51904137555/job/160474301553) finished with exit 0 and zero warnings
+at [7c597b03](https://github.com/randogelist/attack-on-stokes/tree/7c597b0346a3a771692e015676fea25467e96298/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/71790b80d8bd8f7ac6bfe324daf8d4514055dcac/requests/steklov-cubic-e01-7c597b03-r1.json)
+selected `+main:leanArts` on `leaner-e-01`. The aggregate completed 3,268
+build jobs with compatible cached dependencies. The source now has
+220 reachable Lean files, 15,537 lines and 731 public theorems.
+Round 11 adds 29 modules, 1,848 lines and 75 public theorems.
+Lean reported only `propext`, `Classical.choice` and `Quot.sound` on the
+printed declarations, including `finiteExcess_two`,
+`finiteExcess_iff_core` and `target_of_finite_core_and_rigidity`.
+The last theorem has two explicit hypotheses.
 
 The [round 10 aggregate](https://github.com/randogelist/test/actions/runs/51902063006/job/160467675616) finished with exit 0 and zero warnings
 at [3841f495](https://github.com/randogelist/attack-on-stokes/tree/3841f4959ac1023e9600043790013caa528934db/SteklovOdd).
