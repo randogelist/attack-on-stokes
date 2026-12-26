@@ -42,6 +42,7 @@ import Spine.EndpointChord
 import Spine.EndpointFlat
 import Spine.ExcessApprox
 import Spine.ExcessSlope
+import Spine.ExcessSplit
 import Spine.FeatureDominance
 import Spine.FeatureMap
 import Spine.FeatureMax
@@ -51,6 +52,7 @@ import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FiniteExcess
+import Spine.FirstMargin
 import Spine.FirstVector
 import Spine.FixedOffset
 import Spine.FoldComparison
@@ -134,6 +136,7 @@ import Spine.ScaleWeights
 import Spine.SecantSupport
 import Spine.Sector
 import Spine.SeriesEnergy
+import Spine.SeriesRemainder
 import Spine.SeriesScreen
 import Spine.SeventhGrid
 import Spine.SeventhLeft
