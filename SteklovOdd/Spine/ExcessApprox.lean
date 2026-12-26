@@ -24,10 +24,11 @@ theorem continuous_excessCost {f : ℝ → ℝ} (hf : Continuous f) (t : ℝ) :
     continuous_snd.mul continuous_const
   exact hlin.add hi
 
-theorem RationalExcessBound.countable (h : RationalExcessBound) : CountableExcessBound := by
-  intro r hr N hn u _ _ ε hε
-  let v := finiteRatVec N u
-  obtain ⟨d, q, hq, he⟩ := h.all hr v hn
+theorem excess_approx (v : ℕ → ℝ) (N : ℕ) {r d q : ℝ} (hq : 0 ≤ q)
+    (he : excessCost (halfSeries v N) r d q ≤ oddCosRecip r * halfCost v N)
+    (ε : ℚ) (hε : 0 < ε) :
+    ∃ d' q' : ℚ, 0 ≤ q' ∧ excessCost (halfSeries v N) r d' q' ≤
+      oddCosRecip r * halfCost v N + ε := by
   have hc : ContinuousAt (fun z : ℝ × ℝ => excessCost (halfSeries v N) r z.1 z.2) (d, q) :=
     (continuous_excessCost (continuous_halfSeries v N) r).continuousAt
   obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.mp hc (ε : ℝ) (Rat.cast_pos.mpr hε)
@@ -48,5 +49,21 @@ theorem RationalExcessBound.countable (h : RationalExcessBound) : CountableExces
   refine ⟨d', q', Rat.cast_nonneg.mp (hq.trans hq₁.le), ?_⟩
   change excessCost (halfSeries v N) r d' q' ≤ oddCosRecip r * halfCost v N + ε
   linarith only [he, (abs_lt.mp hh).2]
+
+theorem RationalExcessBound.countable (h : RationalExcessBound) : CountableExcessBound := by
+  intro r hr N hn u _ _ ε hε
+  let v := finiteRatVec N u
+  obtain ⟨d, q, hq, he⟩ := h.all hr v hn
+  exact excess_approx v N hq he ε hε
+
+theorem CountableExcessBound.all (h : CountableExcessBound) {r : ℚ}
+    (hr : (r : ℝ) ∈ Ioo (0 : ℝ) 1) {N : ℕ} (hn : 2 ≤ N)
+    (u : Fin N → ℚ) (hu : finiteRatVec N u 0 = 1) (ε : ℚ) (hε : 0 < ε) :
+    ∃ d q : ℚ, 0 ≤ q ∧ excessCost (halfSeries (finiteRatVec N u) N) r d q ≤
+      oddCosRecip r * halfCost (finiteRatVec N u) N + ε := by
+  by_cases hs : UnresolvedTrace r (finiteRatVec N u) N
+  · exact h r hr N hn u hu hs ε hε
+  obtain ⟨d, q, hq, he⟩ := excess_of_screened hr _ _ hs
+  exact excess_approx _ _ hq he ε hε
 
 end SteklovOdd

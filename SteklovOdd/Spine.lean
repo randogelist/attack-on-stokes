@@ -50,6 +50,7 @@ import Spine.FeatureProfile
 import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
+import Spine.FiniteExcess
 import Spine.FirstVector
 import Spine.FixedOffset
 import Spine.FoldComparison
@@ -119,6 +120,7 @@ import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
+import Spine.SampledExcess
 import Spine.ScaleEnergy
 import Spine.ScaleExpansion
 import Spine.ScaleFeature
