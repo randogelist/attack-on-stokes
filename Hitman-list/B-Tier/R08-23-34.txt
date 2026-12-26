@@ -1,0 +1,520 @@
+HITMAN B-TIER — ROUND 8 THIRD BATCH #23–34, #28 foundational hold, #32 submitted root skipped
+27 December 2026 00:30 CET wake.
+Ten eligible roots #23,24,25,26,27,29,30,31,33,34 developed.
+All ten LTS pages reported open; #23 active agent @Vigants on
+latest page (not a submission). Other selected pages listed zero
+current agents. Exact upstream main proof/disproof absent for all
+ten; 162 unique matching open PR changed-file lists inspected, no
+exact root proposal for them. #32 has an actual root disproof file,
+skip and separately archive via submission watch. #26 has accepted
+external R2 reduction and H1/H2, single substantive H3 still open.
+Paper derivations only; no new Lean, CI, lease or external submission.
+No root BX closure certified. External one-WX distinct from native.
+Frozen project goal unchanged.
+
+===========================================================================
+#23 — Brenti poset Eulerian log-concavity
+R8-A11. First non-real-root parallel module, closing A2 ⊕ A2 addition.
+For Q the ordinal sum of two two-element antichains, W_Q=(1+t)^2 and
+Ω(Q,m)=m(m+1)(m²+m+1)/6. Its quadratic factor has complex roots.
+First multiply the order polynomial of any LC naturally labeled core
+by m(m+1), via R7, reaching formal height h≥2. The remaining factor
+(m+1/2)^2+3/4 acts on the Eulerian coefficient sequence a by
+c_k=p0 a_k+p1 a_(k−1)+p2 a_(k−2), x=k+1.5,y=n−k+1.5,
+p0=x²+3/4,p2=y²+3/4,p1=2xy−x−y−3/2. This follows by composing the
+two conjugate linear-factor operators in the binomial basis.
+For 1≤k≤d+1 (old degree d), x,y≥2.5. Normalize a_(k−1)=1,
+U=a_(k−2),V=a_k, hence UV≤1, a_(k−3)≤U²,a_(k+1)≤V².
+The required inequality is
+(p0 V+p1+p2 U)^2≥(p0^-+p1^- U+p2^- U²)(p0^+ V²+p1^+ V+p2^+),
+where ± shift k by ±1. The derivative sign of left-square over
+right quadratic in V is affine:
+(p0 p1^+−2p0^+ l)V+2p0 p2^+−p1^+ l, l=p1+p2U.
+It cannot switch negative to positive, since (p1^+)²≤4p0^+p2^+.
+Thus the minimum over 0≤V≤1/U is at an endpoint.
+At V=1/U divide out the geometric progression: Q_k=w²−U(x+y)
++3/4(1−U)²,w=x+Uy. Its LC defect is
+(1−U)²[2w²+2U(x+y)−(5/2)(1−U)²]≥0 since x,y≥2.5.
+At V=0 the three required coefficients are nonnegative explicitly.
+Scale p by4, X=2x−5≥0,Y=2y−5≥0, P0=(X+5)²+3,
+P2=(Y+5)²+3,P1=2(X+5)(Y+5)−2(X+5)−2(Y+5)−6.
+Shift ± means X→X±2,Y→Y∓2.
+P1²−P0^-P2^+ =432+312(X+Y)+52(X²+Y²)+188XY+
+26(X²Y+XY²)+3X²Y².
+2P1P2−P1^-P2^+ =1152+784Y+168Y²+12Y³+304X+176XY+32XY²+2XY³.
+P2²−P2^-P2^+=160+80Y+8Y². All nonnegative.
+U=0 by continuity and LC support; boundary k=d+2 has next
+coefficient zero. Consequently arbitrary parallel repetitions of
+this Q, with any R7 admissible real modules, preserve LC. This
+strictly enlarges R7's real-root criterion. General irreducible
+posets and general parallel factor families remain.
+Exact root: https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity .
+
+===========================================================================
+#24 — Marcus–de Oliveira determinant
+R8-A09. Exact spectral-group coupling using nested determinantal
+probability, independent of Givens occurrence graphs.
+After conjugation take A diagonal and B=b0 I+tP+sQ, projections
+Q≤P, rank P=k+1, rank Q=1. Spectrum b0,b0+t (mult k),
+b0+t+s singleton. Lyons stochastic domination theorem for nested
+projection subspaces, https://rdlyons.pages.iu.edu/pdf/bases.pdf
+Theorem 6.2, couples random sets I⊂J with I DPP(P−Q),
+J DPP(P), sizes k,k+1. Assign b0+t to I, b0+t+s to unique
+j∈J\I, b0 others. Expected permutation product is
+E det(D+t diag1_J+s diag1_(J\I)), D=diag(a+b0).
+Both actual det(D+tP+sQ) and expected polynomial affine in s
+(rank-one updates). At s=0 equal via DPP inclusion minors of J;
+at s=−t equal via DPP I. Hence all complex s,t (t=0 by continuity).
+Elementary rank2 no-literature version: orthonormal u,v,
+edge capacities D_ij=|u_i v_j−u_j v_i|², seek orientation weights
+w_ij+w_ji=D_ij, outflow |u_i|². Hall/flow feasible since any
+S internal capacity=||u_S||²||v_S||²−|⟨u_S,v_S⟩|²≤||u_S||²
+and total=1. Resulting marginals plus pair sums give all
+relevant determinant coefficients. This is eigenvalue-independent
+coupling of GROUPED projection coefficients, not universal
+permutation-minor coupling (Walsh obstruction). Three eigenvalues
+in known concyclic case; no novelty over that donor claimed.
+Explicit CX_LYONS rank-one attachment and block multiplication
+also permit globally nonconcyclic spectra for direct sum blocks
+meeting this condition; general interacting normal matrices open.
+Literature fidelity: https://hexagonmath.org/abs/2612.01995v1
+reports the (r1,r2,1) class via Lyons in companion work and
+earlier Kovačec special case. This construction is a faithful
+CX receiver, not claimed prior-art novelty.
+R8-A10. Arbitrary-phase temporal-commutation class.
+Occurrence graph consists of vertex-disjoint cyclic blocks length
+2 (two parallel factors) or3 (triangles) and bridges, arbitrary
+factor order. Require every incident bridge at each cyclic endpoint
+outside local time interval of its two cycle factors (safe at both
+ends, stronger than R6 at least one). No phase restriction.
+At each coordinate the two cycle factors consecutive in local list.
+Contract each cycle's factors into one block F_C, actual product
+on ≤3 coordinates in original order. Dependency digraph of contracted
+factors by local coordinate order has FOREST incidence graph (replace
+cycle by one block-star, bridges by degree2 factors). DAG:
+shortest directed cycle would have distinct shared coordinates
+(repeated coordinate gives transitive directed shortcut by local
+total order); distinct coordinates produce forbidden incidence
+cycle. Topologically order blocks. Expanding each F_C internally
+preserves relative ordering of all original factors sharing a coordinate,
+therefore equals original product by commuting disjoint-support swaps
+(linear extensions). The R3 forest donor for local ≤3 factors gives
+exact simultaneous permutation coupling (Birkhoff, complementary
+minors), hence MOC hull all spectra and arbitrary phase, any number
+triangles/pairs. General contraction works for arbitrary factor blocks
+admitting local universal coupling, contiguous per-coordinate with
+contracted incidence forest. Bridges interleaving cyclic endpoints
+and general U remain open. No priority/novelty claim vs literature.
+Exact root: https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture .
+R8-A11. Explicit arbitrary-size rank-one phase coupling and obstruction.
+For U=I+(e^{iθ}−1)vv*, ||v||=1, put p_i=|v_i|²,
+c=|e^{iθ}−1|². Rank-one minor lemma: |minor I,I|²=
+1−c s(1−s), s=Σ_(i∈I)p_i; one exchanged i,j gives c p_i p_j;
+≥2 exchanges zero. Thus any positive permutation in a universal
+coupling moves each subset by at most one exchange: identity,
+transposition or 3-cycle only (a ≥4 cycle or two disjoint
+nontrivial cycles have a subset moved by ≥2 exchanges).
+Symmetrize σ and inverse since law of minors symmetric.
+For each unordered triple choose each orientation weight t_ijk.
+For a one-exchange I→J i↔j exactly one orientation with each
+third vertex k maps I to J, regardless of whether k∈I.
+Necessary/sufficient w_ij=c p_i p_j−Σ_k t_ijk≥0,
+w0=1−c e2(p)+Σ_triples t≥0. These match all one-exchange
+and zero minors; row sums match diagonal. Exact criterion:
+fractional triangle packing on edge capacities c p_i p_j with
+total triangle weight ≥c e2−1.
+Construct t_ijk=c p_i p_j p_k, giving
+w_ij=c p_i p_j(p_i+p_j)≥0,
+w0=1−c(e2−e3)=1−c(1−Σp_i³)/3.
+Universal coupling for c≤3/(1−Σp_i³) (p concentrated treated
+trivially), hence all |θ|≤2π/3 modulo2π. This allows arbitrary
+support local blocks in R3 incidence forest / R8-A10 regrouping.
+For uniform p_i=1/n, n≥3, symmetric triangle packing saturates
+capacity; max total=c e2/3, hence exact criterion c≤3n/(n−1).
+Householder θ=π,n≥5 no universal minor law; NOT a determinant
+hull counterexample since universal coupling stronger than MOC.
+R2 obstruction background https://doi.org/10.1016/0024-3795(94)00361-0 .
+General normal matrices remain open.
+
+===========================================================================
+#25 — WrittenOnTheWallII.GraphConjecture133.conjecture133
+R8-A14. All cactus graphs and generalized theta graphs close.
+For a connected C4-free cactus, t=#triangle blocks,c=#long cycle
+blocks. e=n−1+t+c, Σ_v α(G[N(v)])=2(n−1)+2c−t,
+n−1≥2t+4c. Thus avg neighborhood independence <5/2 (or <2 when
+no long cycles). Established induced-radius bound path≥2rad−1
+(in vertices) closes rad≥4, or rad≥3 if no long cycle.
+Reference from prior rounds: https://www.uhd.edu/documents/academics/sciences/ind-radius-hamiltonian-pathsdec.pdf .
+Use prior rad≤1 and diam≤2 cases. For rad2, cycle length≥6 gives
+path≥5; C5 alone avg2/path4 and an exterior neighbor extends
+a 4-vertex induced arc of C5 to5, since the outside components
+each attach to only one cycle vertex. For rad3, a cycle length≥7
+gives path≥6; C6 alone avg2/path5, any attachment extends to6.
+For a C5, if an exterior vertex has distance≥2 from C, shortest
+path to unique attachment plus 4-vertex induced arc gives ≥6.
+Otherwise all exterior vertices at distance1. The attachment sites
+must include two nonadjacent vertices (else some site ecc≤2).
+Join them by the length3-edge induced arc and append a neighbor
+at each end, in distinct attached components: path≥6.
+This proves the root on all cactus graphs, with C4-present branch
+trivial by R1.
+R8-A15. Generalized theta: m≥3 internally disjoint u-v simple
+routes, lengths ℓ_i, no extra edges. C4-free implies at most one
+length2 route, and if a direct edge exists then no length3 route.
+Let L1≥L2 largest lengths, δ=min. n=2+Σ(ℓ_i−1),
+e=n+m−2, t≤1,n≥2m−1, hence avg l=(2e−3t)/n<3.
+There is an induced path avoiding v with L1+L2−1 vertices
+using the two longest routes through u. ecc(u)≤floor((L1+δ)/2),
+so path−rad≥3 when L1+L2≥7. Remaining C4-free possibilities:
+all lengths3 (R6 six-vertex path via three routes); one length2
+and several3 (the length2 midpoint ecc≤2, path5); (1,2,4)
+(rad≤2,path5). All close. Arbitrary graph, irregular noncactus/
+non-theta C4-free cases remain open.
+R8-A16. All uniform edge subdivisions of arbitrary connected simple H.
+For L longest simple path vertices of H, r=rad H, L≥2r:
+a shortest external tail to path index i has length≤min(i,L−1−i)
+or it extends the path; thus a path midpoint has ecc≤ceil((L−1)/2).
+For once subdivision G, n_H=v,m_H=e, avg l_G=4e/(v+e)<4,
+path(G)≥2L−1 (the expanded path is induced), radG≤2r+1.
+If r≥3 or r=2,L≥5, path−rad≥4. If r=2,L=4, any center c
+cannot have an edge uv with both distances2: c-a-u-v is four
+vertices and c has another neighbor b≠a (degree1 with ecc2
+forces rad1), producing b-c-a-u-v with five. Therefore radG≤4.
+Erdős–Gallai gives e≤1.5v, avg l_G≤12/5, path≥7. If r=1,L≥4
+then path≥7; connected L≤3 is star, triangle or singleton,
+giving tree/C6 cases. For common edge length t≥3,
+avg l_G=2te/[v+(t−1)e]<2t/(t−1)≤3;
+path≥t(L−1)+1; radG≤tr+floor(t/2). For r≥2, L≥2r
+gives path−rad≥ceil(t/2)+1≥3, also for r=1,L≥3.
+K2/singleton trivial. Thus all uniform subdivisions at lengths
+≥2 close. Unequal-length subdivision not covered generally.
+Exact root: https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133 .
+
+===========================================================================
+#26 — Erdos128.erdos_128
+R8-A10. Strict Vega structure of exact critical C6 residual.
+Assume R7 all-active critical C6, H=G−C strict δ(H)>|H|/3.
+Six sets I_c=N_G(c)∩H each independent size |H|/3=m−2,
+actually MAXIMAL independent in H after safe completion of
+off-diagonal X_i−Y_j i≠j (no triangle: their sole Z-neighbors
+in distinct columns, X/Y internally independent, C-neighborhoods
+disjoint). For c even index i, I_c=X_j'∪X_k'∪Z_i (j,k≠i,
+primes remove criticals). A vertex X_i' has >T Z_i neighbors
+in G (Y mass m−T, deg>m). Every Y_l' sees some X_j' or X_k'
+offdiagonal, nonempty by activity. Z_l,l≠i avoiding X_l' and
+Z_i could have H neighbors only Y_l' and remaining Z_k,
+capacity≤a_l−1+a_k+T=m−a_i−1<m−1 required.
+Hence maximality, symmetrically for odd. Every same-I pair
+has common H neighbor (degree sum>2|H|/3 in complement
+size2|H|/3), so ANY maximal trianglefree saturation retains
+I independence/maximality. Strict Brandt–Thomassé classification
+as stated in https://arxiv.org/html/2612.17292v1 lines49–54:
+maximal H blowup Andrásfai or Vega. In Andrásfai all maximal
+independent sets exactly vertex neighborhoods (consecutive
+cyclic intervals as R7); same in positive blowup. Each has
+size> |H|/3, contradiction. Thus surviving all-active case
+requires strict maximal VEGA blowup H. Now close this Vega possibility too. In a maximal blowup, each
+I_c maximal independent is a union of FULL base fibers (twins).
+Every base vertex belongs exactly TWO of six I_c, because every H
+vertex has exactly 2 C-neighbors. Vega definitions in same paper
+§2 (lines65–66): center x always present, all x_j and y_j present;
+x sees all x_j and y if present, x_j sees its own border, and
+x_j−y_k iff j≠k. Any maximal independent set containing exactly
+two distinct x_i,x_j cannot contain y_l or x, can contain only
+remaining border k and y if present; maximality includes all,
+so it equals N(y_k). If all three x_j, maximality gives N(x).
+Such neighborhoods have size strictly >|H|/3, contrary to I_c.
+Thus each small maximal I_c contains at most one x_j class.
+Two I_c containing center x contain none; remaining four each
+≤1 gives at most four incidences across x_j classes, but each of
+three x_j classes belongs exactly twice, total six: contradiction.
+Together with R6 (z≤1/3) and R7 ≤2 active columns this closes
+entire exact critical-C6 boundary slice relative to strict
+classification/preprint, not arbitrary critical support or δ<n/3.
+R8-A11. External verified one-WX receiver, not our native proof:
+exact upstream R2 reduction checked in Lean per LTS, source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos128.erdos_128.R2.lean
+(blob 8cef00d238dafc476e6d451a3b4e9a72dc8e6344).
+H1 (5/14≤δ/n≤4/11), H2 (1/3<δ/n<5/14) pages explicitly
+“Step proved · checked by Lean here”:
+https://lefttosolve.com/p/Erdos128.erdos_128.R2.H1
+https://lefttosolve.com/p/Erdos128.erdos_128.R2.H2 .
+H3 only open https://lefttosolve.com/p/Erdos128.erdos_128.R2.H3 .
+Precise residual: every finite simple G, n≥12, satisfying
+73 n²<800 e, 500000 e<99999 n², independence number <2n/5,
+contains C4,C5 and induced 2K2, δ≤n/3, and for EVERY subset S
+with 2|S|+1≥n has 50 e(G[S])>n², must contain a triangle.
+Equivalently exclude a trianglefree graph with these properties.
+This single low-minimum-degree endpoint is sufficient by the
+externally accepted R2 with H1/H2 discharged. Prior native/paper
+C6 analysis narrows only one slice of H3. Signal Strong (external
+checked reduction, not our independent kernel audit or native
+Lean result). Root remains unsolved; H3 not predicted easy.
+Exact root https://lefttosolve.com/p/Erdos128.erdos_128 .
+
+===========================================================================
+#27 — Erdos568.erdos_568
+R8-A08. General relative-bounded-degeneracy extension criterion.
+Assume root clique premise R(G,K_n)≤c₂ n², fixed G embeds in K_g.
+For fixed b,C, ALL targets F with m edges, no isolates, admitting
+core A of ≤C√m vertices and ordering v_1,...,v_s of F\A with
+≤b neighbors in A∪{v_1,...,v_(i−1)} per vertex have
+R(G,F)=O_(G,b,C)(m). Proof red G-free host ⇒ red K_g-free.
+Set η=1/[4(b+1)]. Iterate to neighborhood of vertex of maximum
+red degree whenever Δ>η current order: clique number strictly
+decreases, ≤g−2 iterations retain induced X of size≥η^(g−2)N
+with Δ≤η|X|. Start N sufficiently large constant m.
+Clique premise gives blue clique ≥|A| in X, embed arbitrary
+core there, then greedy ordered rest: ≤2m used plus ≤bη|X|
+forbidden red neighbors, <|X| for |X|≥4m.
+This closes arbitrary dense small cores plus unbounded-degree but
+ordered sparse tails; not restricted to R7 near-bipartite class.
+General R(G,K_n)=O(n^α) allows core O(m^(1/α)); R5 H5
+clique bound improves core size to O(m^(2/5) log m) as previously
+scoped. Tree premise automatic via Chvátal tree-vs-clique.
+Full F can have large relative back-degree for all such cores:
+general implication open. BGS https://arxiv.org/html/2202.10388 §2.
+R8-A09. H5-target relative arboricity (strict extension of R7).
+For H5=K4 with edge subdivided, R(H5,F)=O_b(m) whenever
+F admits bipartition with bounded within-part arboricity b,
+not just max degree. Closure lemma: in graph J with every
+induced S spanning ≤b(|S|−1) edges, start seed size s≥1
+and add any outside v with ≥2b neighbors in current set.
+After t additions 2bt≤b(s+t−1), hence t≤s−1, closed size<2s.
+Remaining v has ≤2b−1 core neighbors, remainder is
+(2b−1)-degenerate, hence order with ≤4b−2 previously placed
+same-side neighbors including preembedded core. Core itself
+(2b−1)-degenerate. In R7 case1 retain blue-cross X0,Y0;
+X1 half low-red-internal-degree of C4-free X0. Choose B seed
+top cross-degree min(|B|,floor(|X0|/8)), A seed
+min(|A|,floor(|Y0|/4)), then close each via lemma (all side
+if seed covers it; skip B seed if D small). B0≤|X0|/4,
+A0≤|Y0|/2. Degeneracy-order greedy B0→X1 (internal red
+≤2√|X0|+2, ample room when D≫_b1), A0→Y0 (red≤D,
+|Y0|≫_bD). All cross blue. Extend B tail first then A tail
+in relative degeneracy orders. Each has ≤4b−2 earlier same-side
+neighbors, costing ≤(4b−2)6ηN red exclusions (smaller η).
+Remaining cross-degree controlled by original high-degree seed
+sizes, retaining R7 O_b(m) costs. Used ≤2m. Cases2/3 of R7
+unchanged arbitrary-target proof. Allows unbounded internal
+stars/forests. Full implication and independent H5 clique
+quadratic bound remain open.
+Exact root: https://lefttosolve.com/p/Erdos568.erdos_568 .
+
+===========================================================================
+#29 — Wilson locally nilpotent omega-categorical groups
+R8-A08. Associative operator obstruction on abelian-normal branch.
+Let Q be a hypothetical perfect characteristic-simple locally finite
+omega-cat p-group. If Q has a nonzero abelian normal subgroup,
+pick a of order p there and N=⟨a^Q⟩. This is elementary abelian
+normal, definable over a by R7 finite conjugacy width. Put
+ρ:Q→GL_Fp(N), R=span_Fp{ρ(g)−1:g∈Q}. It is associative since
+(ρ(g)−1)(ρ(h)−1)=ρ(gh)−ρ(g)−ρ(h)+1.
+Every finite set of operators has supports in a finite p-subgroup H,
+hence lies in the image of the nilpotent augmentation ideal Fp[H].
+Thus R locally nilpotent and nil. Since Q perfect, g↦ρ(g)−1 mod R²
+is zero in additive R/R², implying R=R²; R≠0 because Z(Q)=1.
+If there is a finite determining tuple v∈N^d (evaluation injective),
+sets of evaluations of sums of at most j differences ρ(g)−1 are
+definable over a,v, nested and invariant under their pointwise
+stabilizer with finitely many orbits. They stabilize and cover all
+R evaluation vectors; injectivity yields uniform representation length.
+In fact ANY uniform additive length bound suffices: represent R by
+tuples (g_1,...,g_j), modulo definable equality of their summed
+action on N. Addition/multiplication definable via expansion and
+uniform representation witnesses. Thus R would be an interpreted
+omega-cat nilring. Cherlin's nilring theorem (Fact 1.2 in
+https://arxiv.org/html/2608.15664v2) implies nilpotence, contradicting
+R=R²≠0. Hence for every finite tuple in N some nonzero R operator
+annihilates it, and minimum additive support lengths unbounded.
+For each fixed d and given tuple evaluation still has finite width
+by oligomorphy (indeed uniform over d-tuples up to automorphism).
+This is a new necessary infinite operator-complexity condition.
+No assertion all Q have an abelian normal subgroup or R is already
+definably interpretable. Exact Strong WX29 unchanged: exclude Q.
+Exact root: https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups .
+
+===========================================================================
+#30 — Cohen–Lenstra imaginary quadratic p-Sylow
+R8-A08. Macroscopic signed-weight layers and injective class realization.
+On R6 good D, V=Cl/3Cl and S=# split primes≤Y=c log X, c<1/2,
+each nontrivial χ has Zχ=(2/3+o(1))S nontrivial prime classes.
+For signed t-subsets (t distinct primes, independently ± orient),
+Fourier coefficient is e_t(aχ)/binom(S,t), aχ∈{1,−1/2}.
+By Maclaurin, absolute value≤e_t(|aχ|)/binom(S,t)
+≤[(S−Zχ/2)/S]^t≤(3/4)^t uniformly all χ,t≤S.
+Hence simultaneously all v,
+N_t(v)=2^t binom(S,t)/|V| (1+O(|V|(3/4)^t)).
+By DH discard |V|>S^A at density O(S^−A); for t≥C_A log S
+all signed constant-weight layers through t=S have relative
+O(S^−A) cube/coset frequencies.
+Moreover all 3^S signed subset products are DISTINCT in full Cl
+for |D|≥X^(1−δ), δ<1−2c. A collision of signed exponent vectors
+e,e'∈{−1,0,1}^S gives integral ideal b of difference up to
+conjugation for negative signs, norm≤(∏_{p≤Y}p)^2=
+X^(2c+o(1))<|D|/4. A principal ideal of such norm is generated
+by a rational integer since nonreal α=(a+b√D)/2 has norm≥|D|/4.
+Then valuations at conjugate split ideals equal, impossible for
+nontrivial b which contains only one of each conjugate pair.
+Therefore t≈2S/3 counts ≫3^S/(√S|V|) distinct elements in 3Cl,
+not repeated samples. This concerns actual class elements but
+3Cl includes prime-to-3 group. It supplies neither 3-primary
+exponent distribution nor general CL for odd p.
+BTT https://arxiv.org/pdf/2107.12819 ; prior R6 DH mean.
+Exact root: https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture .
+
+===========================================================================
+#31 — Erdos323.erdos_323.parts.i
+R8-A09. Translation-averaged longer local boxes by VMVT.
+Fix k≥3, 1≤j≤k−2, H=floor(M^θ), θ<1/(j+1), and
+θ max(k−j(j+1)/2,0)<1. For A∈[M,2M] and a,b∈[0,H]^k,
+equality Σ(A+a_i)^k=Σ(A+b_i)^k forces p_l(a)=p_l(b) for l≤j:
+induct on l; remaining after l dominant coefficient bounded by
+C_k M^(k−l−1) H^(l+1)=o(M^(k−l)).
+If multisets differ, shifted difference polynomial in A is nonzero
+(all k moments determine multisets), degree≤k−j−1, so at most
+k−j−1 integer centers. Total NON-multiset collision count across
+all A ≤(k−j−1)J_{k,j}(H+1). The VMVT gives
+J≤Cε H^ε(H^k+H^(2k−j(j+1)/2)). Strict θ conditions imply
+O(M^(1−δ)H^k) for some δ>0. Markov: all but O(M^(1−δ/2))
+centers have O(M^(−δ/2)H^k) nontrivial ordered collisions.
+Distinct shifted sums then (1+o(1))H^k/k!, maximal unordered
+tuple count (repeated entries have lower-order count).
+For k=5,6 take j=2 and θ arbitrarily close 1/3 from below;
+improves R7 uniform-box exponent 1/(k−1)=1/4,1/5 and yields
+almost exact injectivity; for large k take j≈√(2k) and θ≈1/√(2k).
+Scope density-one centers, local image only; global all-M full-box
+remains open. The stronger sufficient single-equation energy bound
+in R1 is not supplied by VMVT. Primary:
+https://arxiv.org/abs/1512.01565 and https://arxiv.org/abs/1708.01220 .
+Exact root: https://lefttosolve.com/p/Erdos323.erdos_323.parts.i .
+
+===========================================================================
+#32 — Erdos483.erdos_483 — skipped from research
+On the 27 Dec 00:30 CET screening the exact upstream root file
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos483.erdos_483.lean
+appeared (blob 0011a16238b00f1ff0f2bedd0556f6f747f3c440; 1352 lines).
+It contains theorem OMA.disproof : ¬ (type_of% @Erdos483.erdos_483),
+citing Samuel Korsky's super-exponential Schur lower-bound paper
+https://hexagonmath.org/abs/2612.08575v1. LTS still reported
+“No verified solution yet.” This is external, not our closure or an
+independent kernel replay. Per saved policy skip as submitted full
+root; separate submission watch handles live register removal.
+Historical R1–R7 remain intact. Replacement in this batch: #34.
+Exact root: https://lefttosolve.com/p/Erdos483.erdos_483 .
+
+===========================================================================
+#33 — gillibert-ggraph-lovasz
+R8-A07. Noncentral normal voltage coset splicing.
+K◃G finite arbitrary, H_s∩K=1 for tagged subgroups. For a quotient
+Hamilton cycle, identify each fiber by right K labels. Interface
+W_i⊂K acts k→w k. Choose baseline v_i∈W_i, define right stabilizer
+D_i={d:W_i d=W_i}≤K; allowable transitions include v_iD_i k.
+Restrict matchings to these cosets and start baseline perfect matching.
+When two lifted cycles contain source labels k,k' in same D_i coset,
+swap successors (both allowable) to merge cycles. At terminal
+each cycle's layer sets S_i left-D_i invariant; S_(i+1)=v_i S_i,
+since each complete source coset maps bijectively to target coset.
+Let P_i=v_(i−1)…v_0, P_0=1, V=v_(m−1)…v_0.
+S_i=P_i S_0, and S_0 invariant under V and P_i^−1 D_i P_i.
+Consequently Hamilton lift iff these subgroups/elements generate
+K for RESTRICTED coset-transition lift; necessity by gauged left
+orbits. Sufficient only for original larger W_i transitions.
+If one edge tag centralizes K, W_i is coset of subgroup: with
+I projected cyclic intersection, lifts α,β:I→G,
+C={β(h)^−1α(h)}⊂K. If α centralizes K then c(hh')=c(h')c(h)
+(image subgroup), likewise if β centralizes. Common point lifts
+x_i,x_j give W_i=x_j^-1 C x_i. Right stabilizer is then full.
+New explicit noncentral family: G=V⋊Q, V additive F_p^n,
+Q=⟨x,y⟩≅C_p², x acts trivially, y acts A∈GL(V), A^p=1
+possibly nonidentity. Tags x,xv_1,...,xv_j,y (order p),
+V spanned by A^r v_i so tags generate. Quotient alternating
+row/column line cliques, each row all x-tag vertices in fixed order.
+Lift row reps y^r; same-direction adjacent tags differ by subgroup
+D_i=A^(−r)span(v_i−v_(i+1)), v_0=0, baseline1.
+Across directions unique witness, baseline arbitrary in V.
+All r occur, D_i generate V by telescoping and orbit span.
+K=V abelian so prefix conjugations trivial despite K noncentral
+in G. Splicing gives Hamilton cycle every prime p incl.2,3.
+General arbitrary kernels/tags and quotient Hamilton path remain.
+R8-A08. Nonabelian kernel upgrade. K any finite p-group,
+Q=C_p² acts with x trivial, y=A∈Aut(K), A^p=1.
+Assume K generated by all A^r(v_i), v_i order p, j≤p−1.
+Use distinct tags x^1,...,x^j (same subgroup, different tag),
+xv_1,...,xv_j,y. Order each quotient row clique
+x^1,xv1,x²,xv2,...,x^j,xvj so each v_i adjacent to centralizing
+tag. Row rep y^r, same-direction pair baseline1,
+W_i=⟨A^(−r)(v_i)⟩ because lifts over x^h are x^h versus x^h v_i^h.
+All r,i appear, prefix-conjugated D_i images generate K/Φ(K)
+(inner conjugations trivial on quotient). Burnside basis theorem
+implies generated subgroup K, by any proper subgroup contained
+in maximal subgroup containing Φ(K). Splicing gives full cycle
+even for nonabelian K. Example p=2, K dihedral 2-group generated
+by two reflections exchanged by involutive automorphism, j=1.
+No full arbitrary G-graph root yet.
+Capacity refinement: arbitrary many offsets v_i and any s≤p−1
+central tags; in each quotient row r choose ≤s offsets to pair
+with those tags, list remaining x-tags afterward in clique. If
+selected images A^(−r)v_i span K/Φ(K), proof unchanged.
+Linear/partition matroid intersection gives exact selection
+criterion dim(Σ_(r∈J) W_r)+s(p−|J|)≥d for every J⊂F_p,
+W_r span of row offset images, d=dim K/Φ(K). In rank formula
+rank_lin(A)+rank_part(E\A), if ≤s omitted row elements, add
+all to A, raising linear rank by at most decrease in partition
+rank; if >s omitted, drop remaining row elements from A at no
+partition cost. Thus minimum attained at unions of full rows.
+This is selection-method equivalence, not necessity for a full
+G-graph Hamilton cycle.
+Exact root: https://lefttosolve.com/p/gillibert-ggraph-lovasz .
+
+===========================================================================
+#34 — LonelyRunnerConjecture.lonely_runner_conjecture
+R8-A08. Quantitative bounded-frequency sparse relation receiver,
+including rank-one integer speeds. Fix runner, k=n−1≥2 nonzero
+w_i=a_i·θ with θ Q-independent, p=2/(k+1), M=1000k, a=1/(M+1).
+I bad closed interval ||x||≤1/(k+1). Selberg–Vaaler U,L of degree
+≤M, L≤1_I≤U a.e., constants p±a, U≥0 and U−L≥0.
+For subset S, j=|S|≤5, absent nonzero integer relation
+Σ_(i∈S) h_i a_i=0, |h_i|≤M, integrals of products of
+bandlimited polynomials factor. Pointwise ∏1_I≤∏U and
+∏1_I≥∏U−Σ_i(U_i−L_i)∏_(h≠i)U_h by telescoping.
+Each moment differs from p^j by at most 2ja(p+a)^(j−1).
+R7 fifth-order odd Bonferroni lower bound margin≥1/15 for k≥5,
+small k exact product≥1/9. Total approximation error bounded
+2ka exp(k(p+a))<.015<1/15. Gives strictly positive Haar good
+measure, open good set (boundaries null because each character
+nonzero), and actual positive recurrent Kronecker t.
+This weakens R7's no relations to no short sparse relations,
+even rank-one. More robust: R_l=#nonzero relation vectors of
+exact support l≤5, |h_i|≤M. Since U,D=U−L nonnegative,
+coefficients bounded by constants p+a,2a. Sum relation
+contributions ≤(1+10a/(p+a)) exp(k(p+a)) Σ_(l=2)^5 R_l(p+a)^l
+<7.5 times weighted sum. Weighted sum≤1/200 suffices.
+R8-A09. Fourier coefficient weights improve generic density.
+U−1_I≥0 integral a, so define u(0)=p+a,u(h)=min(p,1/(π|h|))+a
+for h≠0; d(h)=2a bounds Fourier of U−L. For each S≤5 sum
+over nonzero short relations h on S the weights
+∏_(i∈S)u(h_i)+Σ_i d(h_i)∏_(j≠i)u(h_j).
+Sum across S: if <1/15−.015, minorant positive.
+Σ_(|h|≤M)u(h)=O(1) (split at 1/p, tail log(Mp)=O(1)),
+Σ d(h)≤4. For k independently uniform integer differences
+in [1,X], each fixed nonzero relation holds prob≤1/X (solve
+one variable). Expected total weighted error O(k^5/X).
+Markov yields density-one generic rank-one slice X/k^5→∞.
+For n speeds iid [1,X], condition on distinguished speed and
+differences independent signed shifted intervals, same estimate;
+union over n runners plus O(n²/X) collisions gives all-runner
+density-one when X/n^6→∞. Deterministic criterion only sufficient;
+arbitrary correlated short relations and general root open.
+Primary Vaaler 1985 Thm19 https://doi.org/10.1090/S0273-0979-1985-15349-2 ;
+formal statement https://www.cslib.io/cslib-frontier/CslibFrontier/Foundations/Analysis/SpecialFunctions/BeurlingSelbergVaaler/Interval.html .
+R8-A10. Direct recurrence-time bound: λ=min positive
+|Σ h_i w_i| over support≤5, |h_i|≤M (finite positive).
+On ANY interval of length T each nonzero Fourier frequency
+average≤1/(πTλ). Zero modes give same weighted defect W.
+Total L1 weights across all |S|≤5 are O(k^5) by U1,D1=O(1).
+Thus time-average good indicator≥1/15−.015−W−C k^5/(Tλ).
+If W≤.04, take T≥C'k^5/λ to obtain positive good mass
+in every such interval. Quantitative syndetic recurrence under
+stated weighted criterion, not unrestricted.
+Exact root: https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture .
