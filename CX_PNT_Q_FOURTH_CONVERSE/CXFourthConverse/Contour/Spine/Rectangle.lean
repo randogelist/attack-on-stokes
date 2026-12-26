@@ -30,9 +30,9 @@ private theorem rectangle_interior (k : ℕ) (hk : 1 ≤ k) (T : ℝ) (hT : 2 �
   · obtain ⟨hpos, hlt, him, _⟩ := (zeros_finite hT).mem_toFinset.mp hs
     exact ⟨by linarith, by linarith, (abs_lt.mp him).1, (abs_lt.mp him).2⟩
   · unfold trivialSet at hj
-    obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hj
+    obtain ⟨j, hjRange, rfl⟩ := Finset.mem_image.mp hj
     have hjk : (j : ℝ) + 1 ≤ k := by
-      exact_mod_cast Nat.succ_le_of_lt (Finset.mem_range.mp hj)
+      exact_mod_cast Nat.succ_le_of_lt (Finset.mem_range.mp hjRange)
     have him : (triv j).im = 0 := by simp [triv]
     rw [rectangle_triv_re, him, left]
     exact ⟨by linarith, by linarith [Nat.cast_nonneg (α := ℝ) j],
