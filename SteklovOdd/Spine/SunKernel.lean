@@ -115,7 +115,7 @@ private theorem sun_pair_lt {d x : ℝ} (hd : 0 < d) (hdx : d < x)
   rw [show sunR d x + A = (d+r)+Real.pi by unfold r A sunR; ring,
     Real.cos_add_pi, Real.cos_add] at hL
   rw [show x + A = (d-r)+Real.pi by unfold r A; ring,
-    Real.cos_add_pi, Real.cos_sub] at hR
+    Real.cos_add_pi, Real.cos_sub d r] at hR
   linarith only [hL, hR, hp]
 
 theorem sunC_pair_pos {d x y : ℝ} (hd : 0 < d) (hdx : d < x)

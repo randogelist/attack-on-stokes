@@ -209,3 +209,4 @@ import Spine.SunKernel
 import Spine.SunNegative
 import Spine.SunBalance
 import Spine.SunVariance
+import Spine.SunGap

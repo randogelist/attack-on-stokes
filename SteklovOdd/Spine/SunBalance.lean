@@ -67,8 +67,8 @@ theorem impossible_of_slope (h : SunArcTrace d a τ u z)
   have hp : 0 < ∫ x in (0 : ℝ)..d, u x := by
     have hl := intervalIntegral.integral_mono_on (μ := volume) hd.le
       (f := fun _ => τ) intervalIntegrable_const (hc.intervalIntegrable _ _)
-      (fun x hx => h.left ▸ h.monotone ⟨hx.1, hx.2.trans (ha.trans haπ).le⟩
-        ⟨(hd.trans ha).le, haπ.le⟩ (hx.2.trans ha.le))
+      (fun x hx => h.left.ge.trans (h.monotone ⟨hx.1, hx.2.trans (ha.trans haπ).le⟩
+        ⟨(hd.trans ha).le, haπ.le⟩ (hx.2.trans ha.le)))
     rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hl
     exact (mul_pos hd h.threshold).trans_le hl
   have hi : Continuous (fun x => u (Real.pi+d-x)) := hc.comp (continuous_const.sub continuous_id)
