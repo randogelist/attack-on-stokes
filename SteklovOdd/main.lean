@@ -543,4 +543,14 @@ theorem sharp_scaling_of_sun (hsun : CX_SUN_1) {k r : ℕ}
 #print axioms sharp_scaling_of_sun
 
 
+def CX_SUN_1_RIGID : Prop :=
+  ∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible t E →
+    steklovEig 1 E = steklovEig 1 (symArcs t 2) →
+      ∃ β : ℝ, volume (E \ rotSet β (symArcs t 2)) = 0 ∧
+        volume (rotSet β (symArcs t 2) \ E) = 0
+
+def CX_SUN_1_FULL : Prop := CX_SUN_1 ∧ CX_SUN_1_RIGID
+
+#print axioms oddCosRecip_contact_unique
+
 end SteklovOdd

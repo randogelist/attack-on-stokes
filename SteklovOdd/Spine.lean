@@ -195,3 +195,8 @@ import Spine.SunLower
 import Spine.SunComponents
 import Spine.SunReflection
 import Spine.SunRigidity
+import Spine.WXCut
+import Spine.WXGeometry
+import Spine.WXOrientation
+import Spine.WXRate
+import Spine.WXStrict
