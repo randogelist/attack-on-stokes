@@ -46,21 +46,21 @@ The 27 signature checks in [Inventory](Spine/Inventory.lean) and
 [TrialTools](Spine/TrialTools.lean) are lookup aids. A native work check
 does not certify the conjecture.
 
-## Independent trial-space target
+## Native work records
 
-The first job requests `+main:leanArts` at
-[17b175f6](https://github.com/randogelist/attack-on-stokes/tree/17b175f671202c4c4f07d660dedca3a753a6343b/SteklovOdd)
-with 26 theorems and 18 checks. The second job targets `+Spine.TrialTools:leanArts`
-and depends only on [Statement](Spine/Statement.lean), [MinMax](Spine/MinMax.lean),
-[TrialBounds](Spine/TrialBounds.lean) and [TrialTools](Spine/TrialTools.lean)
-plus their Mathlib dependencies. A final aggregate requests both branches together through
-`+main:leanArts`. Each worker result applies only to its own revision and target.
+The latest [native build](https://github.com/randogelist/test/actions/runs/51885168766/job/160413628912)
+completed with exit code 0 on [7a158875](https://github.com/randogelist/attack-on-stokes/tree/7a15887556df810e6823e4ae9c38309803bb1bcb/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/44c4e697e874aeeda4a281d220d249427e90e91e/requests/steklov-reduction-e01-7a158875-r1.json)
+selected `+main:leanArts` on `leaner-e-01`. The package contains 26 Lean files,
+84 public theorems, two private lemmas and 27 signature checks. This includes
+12 new modules and 45 new public theorems since the earlier combined target.
+The final job rebuilt `Spine.DiagonalTrials`, `Spine` and `main` and reused
+compatible dependencies. The final compiler log had no Lean warnings.
 
-| Completed prerequisite work check | Native result |
+| Earlier work check | Native result |
 |---|---|
 | [Initial aggregate](https://github.com/randogelist/test/actions/runs/51883169203/job/160407152331) | Leaner 1, build exit 0. The unused finiteness hypothesis on `sectorCost` is removed in this revision. |
 | [Trial tools](https://github.com/randogelist/test/actions/runs/51883626996/job/160408660525) | Leaner 1, build exit 0 at [2f19bf21](https://github.com/randogelist/attack-on-stokes/tree/2f19bf21bd6e49aaac60b5ff38052d1e6a30cb9f/SteklovOdd). |
-
 | [Earlier combined target](https://github.com/randogelist/test/actions/runs/51883858135/job/160409411717) | Leaner 1, build exit 0 at [bacdd0e2](https://github.com/randogelist/attack-on-stokes/tree/bacdd0e2c2d807b0179b7b2ff2df6f3c3dffeafa/SteklovOdd). |
 | [Periodic partition](https://github.com/randogelist/test/actions/runs/51884674931/job/160412028070) | Leaner 1, build exit 0 for `+Spine.SectorPartition:leanArts` at [93a20593](https://github.com/randogelist/attack-on-stokes/tree/93a2059389de4b58ef2ba71dd8d369676120e4fe/SteklovOdd). |
 | [Comparison and pairwise tests](https://github.com/randogelist/test/actions/runs/51885006837/job/160413085475) | Leaner 1, build exit 0 for `+main:leanArts` at [b4589b71](https://github.com/randogelist/attack-on-stokes/tree/b4589b713d48fbee4db0639e0cb90f2537f8a730/SteklovOdd). This predates `target_of_reflected_orthogonal`. |
