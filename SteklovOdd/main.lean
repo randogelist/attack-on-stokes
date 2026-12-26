@@ -747,4 +747,74 @@ theorem target_of_sun_variance (h : SunVarianceCriterion) :
 #print axioms sun_full_iff_variance
 #print axioms target_of_sun_variance
 
+/-- Once a minimizing set has been placed on two equal, rotated windows,
+the polynomial inequality transports by rotating each individual trial. -/
+theorem sun_first_lower_of_windows {Γ : Set ℝ} {α β : ℝ}
+    (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (he : SunArcMoments Γ (Real.pi*α/2) (Real.pi*α/2) β) :
+    steklovEig 1 (symArcs α 2) ≤ steklovEig 1 Γ := by
+  have hs := admissible_symArcs (m := 2) ha (Nat.succ_pos 1)
+  have hv : 0 < ENNReal.ofReal (2 * Real.pi * α) :=
+    ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ha.1)
+  apply (first_lower_iff_centered had.1 had.2.1 (hv.trans_eq had.2.2.symm)).mpr
+  intro p hz
+  obtain ⟨q, hq, hE⟩ := sun_rotate_trial p β
+  have hc := (analyticOnNhd_trigEval p).continuous
+  have hp := trigEval_periodic p
+  have hzero : (∫ x in symArcs α 2, trigEval q x) = 0 := by
+    rw [sun_arc_transfer had.1 had.2.1 ha he _ hc hp] at hz
+    simpa only [hq] using hz
+  have hmass : bdryL2 Γ p = bdryL2 (symArcs α 2) q := by
+    have hh := sun_arc_transfer had.1 had.2.1 ha he (fun x => (trigEval p x)^2)
+      (hc.pow 2) (fun x => congrArg (fun r : ℝ => r^2) (hp x))
+    simpa only [bdryL2, hq] using hh
+  rw [hmass, ← hE]
+  exact first_mul_mass_le hs.1 hs.2.1 (hv.trans_eq hs.2.2.symm) q hzero
+
+/-- Attainment over sets of prescribed length. No particular shape is
+specified for the minimizer. -/
+def SunFirstAttainment : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∃ E, Admissible α E ∧
+    ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ
+
+/-- Data still to be constructed by polarization and the Euler equation.
+The larger half-width is listed first. The equations impose no equality
+between the widths as an input. -/
+def SunFirstStationarity : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible α E →
+    (∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) →
+    ∃ a b β τ k : ℝ, ∃ u z : ℝ → ℝ, a + b = Real.pi * α ∧
+      SunArcMoments E a b β ∧ SunArcSystem (a-b) a τ k u z
+
+theorem sun_windows_of_stationarity (h : SunFirstStationarity)
+    {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set ℝ} (had : Admissible α E)
+    (hle : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    ∃ β : ℝ, SunArcMoments E (Real.pi*α/2) (Real.pi*α/2) β := by
+  obtain ⟨a, b, β, τ, k, u, z, hlen, hm, hs⟩ := h α ha E had hle
+  obtain ⟨ha', hb'⟩ := hs.equal_widths hlen
+  rw [ha', hb'] at hm
+  exact ⟨β, hm⟩
+
+theorem sun_full_of_stationarity (hex : SunFirstAttainment) (hst : SunFirstStationarity) :
+    CX_SUN_1_FULL := by
+  have hl : CX_SUN_1 := by
+    intro α ha Γ had
+    obtain ⟨E, hE, hle⟩ := hex α ha
+    obtain ⟨β, hw⟩ := sun_windows_of_stationarity hst ha hE hle
+    exact (sun_first_lower_of_windows ha hE hw).trans (hle Γ had)
+  refine ⟨hl, ?_⟩
+  intro α ha Γ had he
+  have hle : ∀ E, Admissible α E → steklovEig 1 Γ ≤ steklovEig 1 E :=
+    fun E hE => he.le.trans (hl α ha E hE)
+  obtain ⟨β, hw⟩ := sun_windows_of_stationarity hst ha had hle
+  exact sun_arc_rotation had.1 had.2.1 had.2.2 ha hw
+
+theorem target_of_sun_stationarity (hex : SunFirstAttainment) (hst : SunFirstStationarity) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_full (sun_full_of_stationarity hex hst)
+
+#print axioms sun_first_lower_of_windows
+#print axioms sun_full_of_stationarity
+#print axioms target_of_sun_stationarity
+
 end SteklovOdd
