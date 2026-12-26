@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 70 targets (7 batches × 10) · **Screened:** 26 December 2026, 05:45–06:00 CET.
+**Branch:** main · **Register:** 80 targets (8 batches × 10) · **Screened:** 26 December 2026, 05:45–06:02 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 70 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 80 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -125,9 +125,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 69 | [Babai–Seress Conjecture (Conjecture 1.7)](https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture)<br>`BabaiSeressConjectures.babai_seress_conjecture` | 91/100 | 63 | `BabaiSeressConjectures.babai_seress_conjecture` | Yes | Finite group word metrics / Cayley structures |
 | 70 | [Chern's conjecture (affine geometry)](https://lefttosolve.com/p/wp-chern-s-conjecture-affine-geometry)<br>`wp-chern-s-conjecture-affine-geometry` | 93/100 | 96 | `OMA.S_wp_chern_s_conjecture_affine_geometry.main` | Yes | Affine geometry and Euler characteristic; exploratory only |
 
+### Batch 08 — screened 26 December 2026, 06:02 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 71 | [Are all Mersenne numbers of prime index square-free?](https://lefttosolve.com/p/wp-are-all-mersenne-numbers-of-prime-index-square-free)<br>`wp-are-all-mersenne-numbers-of-prime-index-square-free` | 93/100 | 56 | `OMA.S_wp_are_all_mersenne_numbers_of_prime_index_square_free.main` | Yes | Lucas–Lehmer / prime valuation and order structure |
+| 72 | [Are there any pairs of relatively prime amicable numbers?](https://lefttosolve.com/p/wp-are-there-any-pairs-of-relatively-prime-amicable-numbers)<br>`wp-are-there-any-pairs-of-relatively-prime-amicable-numbers` | 93/100 | 69 | `OMA.S_wp_are_there_any_pairs_of_relatively_prime_amicable_numbers.main` | None listed | Divisor-sum arithmetic / coprimality certificates |
+| 73 | [Conjecture 20.51](https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51)<br>`Kourovka.20.51.kourovka_20_51` | 91/100 | 59 | `Kourovka.«20.51».kourovka_20_51` | Yes | Finite-group constructions and conjugacy counts |
+| 74 | [Erdős Problem 829 (open).](https://lefttosolve.com/p/Erdos829.erdos_829)<br>`Erdos829.erdos_829` | 91/100 | 57 | `Erdos829.erdos_829` | Yes | Cubic sums / additive convolution and factorization |
+| 75 | [Gold partition conjecture](https://lefttosolve.com/p/wp-gold-partition-conjecture)<br>`wp-gold-partition-conjecture` | 93/100 | 53 | `OMA.S_wp_gold_partition_conjecture.main` | Yes | Finite poset counts / exact comparison tree |
+| 76 | [Are there infinitely many cluster primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-cluster-primes)<br>`wp-are-there-infinitely-many-cluster-primes` | 93/100 | 53 | `OMA.S_wp_are_there_infinitely_many_cluster_primes.main` | None listed | Prime-difference coverage / cofinal windows |
+| 77 | [Are there infinitely many Lehmer pairs?](https://lefttosolve.com/p/wp-are-there-infinitely-many-lehmer-pairs)<br>`wp-are-there-infinitely-many-lehmer-pairs` | 93/100 | 56 | `OMA.S_wp_are_there_infinitely_many_lehmer_pairs.main` | None listed | Zeta zeros / pair correlation; no proved attachment |
+| 78 | [Are there infinitely many Lucas primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-lucas-primes)<br>`wp-are-there-infinitely-many-lucas-primes` | 93/100 | 65 | `OMA.S_wp_are_there_infinitely_many_lucas_primes.main` | None listed | Lucas orders / recurrence and prime sieve |
+| 79 | [Are there infinitely many palindromic primes to every base?](https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base)<br>`wp-are-there-infinitely-many-palindromic-primes-to-every-base` | 93/100 | 60 | `OMA.S_wp_are_there_infinitely_many_palindromic_primes_to_every_base.main` | Yes | Digit operators / modular arithmetic |
+| 80 | [Erdős Problem 563](https://lefttosolve.com/p/Erdos563.erdos_563)<br>`Erdos563.erdos_563` | 91/100 | 57 | `Erdos563.erdos_563` | Yes | Finite coloring density / asymptotic bounds |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 70 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 80 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -141,4 +156,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **08** (entries 71–80).
+Next batch: **09** (entries 81–90).
