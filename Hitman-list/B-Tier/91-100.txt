@@ -1,0 +1,100 @@
+HITMAN B-TIER PREINDEX | BATCH 10 | 2026-12-26
+Scope: 10 active targets, stable numbers #91–100. Public exact endpoint statements checked against the LTS page; source-level prederivations are on paper, not Lean verified. The named native donors are search candidates or source-index evidence only; no build requested. Proposed sufficient bounds are clearly open. No external solution submission. Recheck status before worker allocation.
+
+#91 — Green66.green_66
+Source: https://lefttosolve.com/p/Green66.green_66
+Exact root: Green66.green_66
+Target: eventually every real X has a sum of two squares in [X - 0.1 X^(1/4), X].
+Paper identity: put a=floor(sqrt X), R=X-a^2, b=floor(sqrt R). Then 0<=R<2 sqrt X+1 and 0<=X-a^2-b^2<2 sqrt R+1; this yields an unconditional O(X^(1/4)) window, not the required constant 0.1. Improve via moving a: a_j=a-j, R_j=X-a_j^2, b_j=floor(sqrt R_j); exact gap R_j-b_j^2=2 b_j {sqrt R_j}+{sqrt R_j}^2. The minimum over j with 0<=a_j is the one-sided gap. Sufficient: for every sufficiently large integer M some j has 10^4*(M+1-a_j^2-b_j^2)^4<=M (matches the site's proved R2 receiver).
+Donor search: A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md, fourierman_lattice_shell_card is a lattice-cardinality primitive; candidate Gaussian-lattice arithmetic and phase estimates, not an exact short-annulus result.
+OPEN: uniform one-sided near-square hit with constant 1/10; lattice shell upper bounds alone do not supply a lower hit. PreLean first: floor/square identity and integer-to-real receiver.
+
+====================================================================
+
+#92 — Green61.green_61
+Source: https://lefttosolve.com/p/Green61.green_61
+Exact root: Green61.green_61
+Target: all n>=1 and finite A⊂N with {1^2,...,n^2}⊂A+A satisfy |A|≥n^(1-o(1)) uniformly in A.
+Paper reduction: choose one ordered pair (a,b) for each square label. This gives a simple bipartite graph on two copies of A∩[0,n^2], with n edges. For distinct a,a', every common neighbor b gives u^2-v^2=a-a'=(u-v)(u+v), 1<=u,v<=n; hence common neighbor count <=d(|a-a'|). Put m=|A∩[0,n^2]| and D=max_{1<=h<=n^2}d(h). Counting two-edge paths gives sum_b choose(deg b,2) <= D choose(m,2); Cauchy gives n^2/m-n <= D m(m-1). This recovers m≥n^(2/3-o(1)) by the divisor bound. A stronger sufficient target is an edge-count bound O_epsilon(m^(1+epsilon)) for any square-labelled graph with all edge labels distinct (no duplicated square), for every epsilon>0. Absorb constants and finitely many n into f(n)→0.
+Donor: attack-on-primes/DivisorComplement.lean and FactorExtremaMellin.lean (divisor-complement identities, prepared atlas), finite Gram/walk counts; no donor proves the stronger bound.
+OPEN: higher-order simultaneous distinct-square incidence estimate; pairwise divisor control alone stops at exponent 2/3. PreLean first: factor-pair injectivity and degree moment inequality.
+
+====================================================================
+
+#93 — Green86.green_86
+Source: https://lefttosolve.com/p/Green86.green_86
+Exact root: Green86.green_86
+Target: for each c>0 and all sufficiently large finite integer sets A, some θ admits no 1/n arc containing more than n^c points, n=|A|.
+Paper identity: F_A(k,θ)=Σ_a exp(2πik aθ). For k!=0, integral_0^1 |F_A(k,θ)|² dθ=n by orthogonality. Let C(θ)=#{ordered distinct (a,b): ||θ(a-b)||_R/Z≤1/n}. For n≥3 integral C=2(n-1); each arc containing r points contributes ≥r(r-1), so some θ has maximum occupancy O(sqrt n). Refine by discretizing arcs on a 1/n mesh (any target arc fits in two adjacent mesh arcs) and define N_j(θ) for mesh bins j. A sufficient bound: for every fixed ε>0 choose integer q>2/ε, and for every large A find θ with Σ_j N_j(θ)^q ≤ n^(1+o(1)) (uniform o(1)); then max target occupancy ≤2 n^((1+o(1))/q)≤n^ε.
+Donor: A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md, PriorityBase.FourierPhasePower.projectedPower (source-indexed phase identity); FRONTIER_WITNESS DFT/Gram candidate; exact integer-phase Haar orthogonality needs a receiver.
+OPEN: higher moments after eliminating rational resonances, not mere pair energy. PreLean first: torus orthogonality, arc-to-bin transport, occupancy moment bound.
+
+====================================================================
+
+#94 — Erdos644.erdos_644.parts.i
+Source: https://lefttosolve.com/p/Erdos644.erdos_644.parts.i
+Exact root: Erdos644.erdos_644.parts.i
+Target: Hypergraph.subfamilyTransversalBound k 7 2, converted from ENat, divided by k tends to 3/4.
+Paper identity: for a k-uniform family F on N=k+d vertices with F=all k-subsets, τ(F)=d+1. A pair fails one edge iff it lies in that edge's d-element complement. If 7*choose(d,2)<choose(N,2), every at-most-7 subfamily has a 2-point transversal by the union bound. Choosing d=floor(αk) with α<1/(sqrt 7-1) shows liminf F(k,7)/k≥1/(sqrt 7-1). This is only ~0.608. The exact upstream elementary_upper_bound and transversalBound_lt_top theorems already give F≤2k and legitimate toNat conversion; inspect https://github.com/google-deepmind/formal-conjectures/blob/9097e2f/FormalConjectures/ErdosProblems/644.lean.
+Donor: finite incidence/mask and covering certificates (GGH finite cell candidate). Upstream upper bound is an existing proved declaration, not a local native pass.
+OPEN: matching 3/4 lower constructions and upper estimate τ(F)≤(3/4+ε)k uniformly (actual at-most-seven property), for each ε>0. PreLean first: extremal complete-family lower bound and finite coercions.
+
+====================================================================
+
+#95 — Erdos644.erdos_644.parts.ii
+Source: https://lefttosolve.com/p/Erdos644.erdos_644.parts.ii
+Exact root: Erdos644.erdos_644.parts.ii
+Target: for each r≥3, F(k,r)/k converges to a positive constant (equivalent to target asymptotic comparison once k>0 and F finite).
+Paper identity: reuse #94 complement-pair construction with r in place of 7. It gives liminf≥1/(sqrt r-1)>0; the actual upstream finite bound is F≤2k for r≥3. Monotonicity in r: at-most-r+1 constraints imply at-most-r constraints, hence F(k,r+1)≤F(k,r). Thus only equality limsup=liminf for each fixed r remains after validating the finite construction. Site R2 has r=3 proved; do not reprove unnecessarily; R1 positive eventual lower bound is listed proved.
+Donor: same finite Boolean incidence machinery as #94 with finite-cover transport; transversalBound_lt_top upstream supplies finite order.
+OPEN: uniform scaling/stabilization of extremal ratios (r≥4), e.g. for each ε>0 all sufficiently large k,l satisfy |F(k,r)/k-F(l,r)/l|<ε. No subadditivity established. PreLean first: monotonicity and asymptotic comparison receiver; exact r=3 proof import audit.
+
+====================================================================
+
+#96 — wp-algebraically-closed
+Source: https://lefttosolve.com/p/wp-algebraically-closed
+Exact root: OMA.S_wp_algebraically_closed.main
+Target: infinite minimal field K of char zero is algebraically closed (minimal in the first-order ring language with parameters, not strong minimality).
+Paper lemma: for any m>0 the definable subgroup H_m={x^m:x∈K×} is infinite (fibers have at most m roots). Minimality implies H_m cofinite in K×. If H_m were proper a coset gH_m would be infinite disjoint from cofinite H_m, contradiction. Hence every nonzero element has m-th roots; all quadratic polynomials split by completing the square. Also every nonconstant polynomial has infinite definable image and therefore cofinite image. Need show image contains 0 for each monic irreducible polynomial, not just almost every value.
+Donor: Irrationality-operator/SCHANUEL algebraic field infrastructure as search candidate, but differential transcendence does not imply minimality or polynomial surjectivity. Current LTS R1 countable reduction should be inspected separately.
+OPEN: eliminate nonsplitting polynomials of degree≥3; power surjectivity alone is not algebraic closure. PreLean first: definable subgroup cofinite => total, power map and quadratic splitting.
+
+====================================================================
+
+#97 — wp-are-there-infinitely-many-cousin-primes
+Source: https://lefttosolve.com/p/wp-are-there-infinitely-many-cousin-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_cousin_primes.main
+Target: infinitely many p,p+4 prime (match IsCousinPrime definition from root). For p>3, modular test gives p=6k+1, p+4=6k+5.
+Paper identity: for H={0,4}, S_H(X)=Σ_{n≤X} ∏_{h∈H} Λ(n+h). The nonprime prime-power contamination is O(√X (log X)^3) for fixed H: <=O(√X log X) candidate prime powers, each term <=log²(X+4). Thus limsup S_H(X)/X>0 suffices for infinitely many exact pairs. Exact truncated sieve: for q≥5 there are two forbidden residues in k (q∤6); CRT product ∏(q-2) counts surviving classes on full periods, not on short windows.
+Donor: attack-on-primes/MinFacGP.lean MINFAC_EQ_IFF_GP_FIRST_HIT, under N≠1; prime-root sieve receiver PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND (historical conditional proof, upper bound only; source scope in A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md).
+OPEN: positive cofinal shifted correlation, or a cofinal residue survivor up to sqrt(p+4) (site R1 receiver already proved). Do not use PNT/GRH as if they supply this pair correlation. PreLean first: modular form and prime-power error.
+
+====================================================================
+
+#98 — wp-are-there-infinitely-many-prime-quadruplets
+Source: https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets
+Exact root: OMA.S_wp_are_there_infinitely_many_prime_quadruplets.main
+Target: infinitely many p with p,p+2,p+6,p+8 all prime.
+Paper identity: p>5 forces p≡11 (mod 30), by exhausting residues at 2,3,5. H={0,2,6,8} has ν_2=1,ν_3=2,ν_5=4,ν_q=4 for primes q≥7. For finite Q≥7 the exact CRT count of allowed residues is ∏_{q≤Q}(q-ν_q); local solubility is not joint primality. For S_H(X)=Σ∏Λ(n+h), nonprime prime-power error is O(√X log^5 X); limsup S_H(X)/X>0 suffices. Infinitude also implies cousin and sexy primes by taking p+2→p+6 and p→p+6, respectively, and twin primes by p→p+2.
+Donor: same exact prime-minFac/CRT and finite Fourier mask primitives as #97, plus finite cyclotomic mask candidate from NDS. No all-scale lower bound in those modules.
+OPEN: cofinal positive quadruple correlation (or exact square-root-sieve survivors in p=30k+11). Keep all four simultaneous prime predicates; two-pair existence separately insufficient. PreLean first: residue classifier and implication #98=>#97,#99.
+
+====================================================================
+
+#99 — wp-are-there-infinitely-many-sexy-primes
+Source: https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+Exact root: OMA.S_wp_are_there_infinitely_many_sexy_primes.main
+Target: infinitely many primes p,p+6 (match IsSexyPrime definition; no consecutiveness assumption). For p>3 the only possible p mod6 are 1 and 5, and both are locally admissible.
+Paper identity: reuse S_H(X), H={0,6}. Prime-power contamination O(√X log³X), so positive cofinal normalized sum suffices. For q≥5 the two excluded classes 0,-6 are distinct; for 2,3 they coincide. If W is squarefree product of sieving primes, count of residues coprime to p(p+6) is exactly ∏_{q|W}(q-ν_q). For any X, full-block count gives X/W times that count plus an error bounded by W (floor each progression). This does not control survivors when sieving up to sqrt X because W is huge.
+Donor: exact least-factor receiver attack-on-primes/MinFacGP.lean; conditional finite sieve/count partition documented in A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md.
+OPEN: prime parity barrier / positive cofinal two-shift correlation; small modulus sieve only. PreLean first: general H finite CRT cardinality, error bound independent of other pair targets.
+
+====================================================================
+
+#100 — wp-birch-and-swinnerton-dyer-conjecture
+Source: https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+Exact root: OMA.S_wp_birch_and_swinnerton_dyer_conjecture.main
+Target: exact strong BSD endpoint for all number fields K and elliptic E: meromorphic L agreeing with E.LSeries on Re(s)>3/2; order at 1 equals Z-rank, finite Sha, and its meromorphic trailing coefficient equals the stated period × regulator × Tamagawa × #Sha divided by sqrt|discr K| × torsion², with integral quotient basis and lifts.
+Paper identity: for finitely generated MW group with torsion T, two Z-bases of E(K)/T differ by U∈GL_r(Z); bilinear Néron–Tate Gram matrix transforms G' = U^T G U, detG'=det(U)^2 detG=detG. Changing lifts by torsion leaves the pairing unchanged: if m t=0 then m⟨t,P⟩=0 in R. Thus regulator independent of both choices, provided actual Lean regulator has the canonical height pairing. For meromorphic continuations agreeing on open half-plane, uniqueness where identity theorem applies; no artificial selection of L.
+Donor: A_TIER/GRAND_RH_PLSI_IDENTITIES.md / langlands-assembly/GRAND_RH_ARITHMETIC_SKELETON.md for conditional automorphic arithmetic interfaces; GP Gram modules for determinant congruence. Need exact carrier match (not just analogies). Literature Mordell–Weil finite generation is classical, but exact Lean proof/import remains separate; no claim of external all-field BSD theorem.
+OPEN: general meromorphic continuation of actual E.LSeries over all specified K; analytic order=arithmetic rank, finiteness of Sha and exact leading coefficient formula. Not closed by rank case or determinant invariance. PreLean first: free quotient basis, torsion lift invariant and determinant transformation; no A-Tierability signal.
