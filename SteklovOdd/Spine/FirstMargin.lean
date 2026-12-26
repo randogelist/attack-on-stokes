@@ -7,9 +7,6 @@ strictly improves the first cosine trial at every interior fraction. -/
 
 namespace SteklovOdd
 
-noncomputable def firstFraction (t : ℝ) : ℝ :=
-  t + Real.sin (Real.pi * t) / Real.pi
-
 noncomputable def firstCoupling (t : ℝ) : ℝ :=
   Real.sin (Real.pi * t) * (1 + Real.cos (Real.pi * t)) / Real.pi
 
@@ -24,10 +21,10 @@ theorem firstCoupling_pos {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
   exact div_pos (mul_pos (Real.sin_pos_of_pos_of_lt_pi hp hu)
     (by linarith only [hc])) Real.pi_pos
 
-theorem firstFraction_gain {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
-    firstFraction t + (firstCoupling t) ^ 2 / 3 ≤ oddCosRecip t := by
-  have h₁ : Real.pi * t + Real.sin (Real.pi * t) = firstFraction t * Real.pi := by
-    rw [firstFraction, add_mul, div_mul_cancel₀ _ Real.pi_pos.ne', mul_comm t]
+theorem cosineFraction_gain {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    cosineFraction t + (firstCoupling t) ^ 2 / 3 ≤ oddCosRecip t := by
+  have h₁ : Real.pi * t + Real.sin (Real.pi * t) = cosineFraction t * Real.pi := by
+    exact (first_scaled t).symm
   have h₂ : Real.sin (Real.pi * t) * (1 + Real.cos (Real.pi * t)) =
       firstCoupling t * Real.pi := by
     rw [firstCoupling, div_mul_cancel₀ _ Real.pi_pos.ne']
@@ -45,9 +42,9 @@ theorem firstFraction_gain {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
   apply le_of_mul_le_mul_right _ Real.pi_pos
   linarith only [h, hu, mul_nonneg h₃ hs]
 
-theorem firstFraction_lt {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
-    firstFraction t < oddCosRecip t :=
+theorem cosineFraction_lt {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    cosineFraction t < oddCosRecip t :=
   (lt_add_of_pos_right _ (div_pos (pow_pos (firstCoupling_pos ht) 2)
-    (by norm_num : (0 : ℝ) < 3))).trans_le (firstFraction_gain ht)
+    (by norm_num : (0 : ℝ) < 3))).trans_le (cosineFraction_gain ht)
 
 end SteklovOdd

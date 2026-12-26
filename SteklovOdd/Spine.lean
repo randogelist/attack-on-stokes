@@ -13,6 +13,9 @@ import Spine.BandMatrix
 import Spine.BandProfile
 import Spine.BandSplit
 import Spine.BandVariation
+import Spine.BlockEstimate
+import Spine.BlockOrthogonal
+import Spine.BlockSquare
 import Spine.CenterContinuity
 import Spine.CenterScale
 import Spine.Concavity
@@ -52,6 +55,7 @@ import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FiniteExcess
+import Spine.FirstCost
 import Spine.FirstMargin
 import Spine.FirstVector
 import Spine.FixedOffset
