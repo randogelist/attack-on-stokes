@@ -50,6 +50,7 @@ theorem odd_normalized_reciprocal_strictConcave {k r : ℕ}
   refine (oddCosRecip_strictConcave_closed.subset Ioo_subset_Icc_self (convex_Ioo 0 1)).congr ?_
   intro α ha
   have hn : (r : ℝ) ≠ 0 := by exact_mod_cast (show r ≠ 0 by omega)
+  change oddCosRecip α = (r : ℝ) / steklovEig k (symArcs α (k + 1))
   rw [oddCosRecip_interior ha, (sharp_scaling_of_sun sun_first_full.1 ho hr ha).1,
     symmetric_first_eq_oddCosInf ha, div_mul_eq_div_div, div_self hn, one_div]
 
