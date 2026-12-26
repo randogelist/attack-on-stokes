@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 50 targets (5 batches × 10) · **Screened:** 26 December 2026, 05:45–05:57 CET.
+**Branch:** main · **Register:** 60 targets (6 batches × 10) · **Screened:** 26 December 2026, 05:45–05:58 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 50 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 60 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -95,9 +95,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 49 | [Normality of Irrational Algebraic Numbers Variant: irrational algebraic normal in some base](https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base)<br>`AlgebraicNormality.irrational_algebraic_normal_in_some_base` | 91/100 | 81 | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | Yes | Royal Court and arithmetic digit density; no proved attachment |
 | 50 | [Bloch and Landau constants Variant: landau Constant exact value](https://lefttosolve.com/p/Bloch.landauConstant_exact_value)<br>`Bloch.landauConstant_exact_value` | 93/100 | 59 | `Bloch.landauConstant_exact_value` | Yes | Complex analysis / extremal function estimates |
 
+### Batch 06 — screened 26 December 2026, 05:58 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 51 | [Harborth's conjecture](https://lefttosolve.com/p/wp-harborth-s-conjecture)<br>`wp-harborth-s-conjecture` | 93/100 | 69 | `OMA.S_wp_harborth_s_conjecture.main` | Yes | Integer Euclidean length / exact polynomial constraints |
+| 52 | [Woodall's conjecture](https://lefttosolve.com/p/wp-woodall-s-conjecture)<br>`wp-woodall-s-conjecture` | 93/100 | 74 | `OMA.S_wp_woodall_s_conjecture.main` | Yes | Directed cut and packing duality |
+| 53 | [The 1/3–2/3 conjecture](https://lefttosolve.com/p/Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3)<br>`Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | 94/100 | 84 | `Conjecture_1_3_to_2_3.conjecture_1_3_to_2_3` | Yes | Finite count / probability and order structure |
+| 54 | [The Berge–Fulkerson conjecture (Fulkerson 1971).](https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture)<br>`BergeFulkersonConjecture.berge_fulkerson_conjecture` | 91/100 | 92 | `BergeFulkersonConjecture.berge_fulkerson_conjecture` | Yes | Finite matching cover / linear constraints |
+| 55 | [Vizing's conjecture (1968).](https://lefttosolve.com/p/VizingConjecture.vizing_conjecture)<br>`VizingConjecture.vizing_conjecture` | 91/100 | 95 | `VizingConjecture.vizing_conjecture` | Yes | Cartesian graph product and covering bounds |
+| 56 | [Sheehan's conjecture (1977).](https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture)<br>`LovaszPlummerConjecture.sheehan_conjecture` | 94/100 | 65 | `LovaszPlummerConjecture.sheehan_conjecture` | Yes | Exact graph cycle constructions |
+| 57 | [Erdős Problem 1142](https://lefttosolve.com/p/Erdos1142.erdos_1142)<br>`Erdos1142.erdos_1142` | 91/100 | 59 | `Erdos1142.erdos_1142` | Yes | Prime congruences and covering systems |
+| 58 | [Balanced prime conjecture Variant: balanced primes](https://lefttosolve.com/p/BalancedPrimes.balanced_primes)<br>`BalancedPrimes.balanced_primes` | 91/100 | 48 | `BalancedPrimes.balanced_primes` | Yes | Prime-window symmetric sum identities |
+| 59 | [The Andrews-Curtis conjecture.](https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture)<br>`AndrewsCurtis.andrews_curtis_conjecture` | 91/100 | 83 | `AndrewsCurtis.andrews_curtis_conjecture` | Yes | Free-group word normal forms |
+| 60 | [Quantum unique ergodicity conjecture](https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture)<br>`wp-quantum-unique-ergodicity-conjecture` | 94/100 | 105 | `OMA.S_wp_quantum_unique_ergodicity_conjecture.main` | Yes | Measureman and spectral measures; no proved attachment |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 50 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 60 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -111,4 +126,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **06** (entries 51–60).
+Next batch: **07** (entries 61–70).
