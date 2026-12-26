@@ -44,9 +44,9 @@ theorem continuous_halfFlux (p : TrigPoly) (a l : ℝ) (N : ℕ) :
   have hc : Continuous (fun z : ℝ × ℝ => (z.1, a + l * z.2)) :=
     continuous_fst.prodMk (continuous_const.add (continuous_const.mul continuous_snd))
   have hu : Continuous (Function.uncurry (fun r x => polarTrace p r (a + l*x))) :=
-    by simpa only [Function.uncurry, Function.comp_def] using (continuous_polarTrace p).comp hc
+    by unfold Function.uncurry; simpa only [Function.comp_def] using (continuous_polarTrace p).comp hc
   have hv : Continuous (Function.uncurry (fun r x => polarRadial p r (a + l*x))) :=
-    by simpa only [Function.uncurry, Function.comp_def] using (continuous_polarRadial p).comp hc
+    by unfold Function.uncurry; simpa only [Function.comp_def] using (continuous_polarRadial p).comp hc
   unfold halfFlux
   apply continuous_const.mul
   refine continuous_finsetSum _ ?_

@@ -249,6 +249,30 @@ theorem target_of_mirror_and_rigidity
           volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
   target_of_mirror oddCosRecip_concave_interior hmirror hrigid
 
+/-- A sufficient inequality on finite cosine sums at rational fractions
+implies the comparison for arbitrary admissible sets at real fractions. -/
+theorem profile_comparison_of_rational_excess {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (h : RationalExcessBound) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α) :=
+  profile_comparison_of_reflection ho hk ha had (profileReflection_of_mirror
+    (fun _ _ _ hΓ => mirrorInequality_of_rational h hΓ.2.1))
+
+/-- The remaining geometric input identifies all cases of equality. -/
+theorem target_of_rational_excess_and_rigidity
+    (h : RationalExcessBound)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_mirror_and_rigidity (fun _ _ _ had =>
+    mirrorInequality_of_rational h had.2.1) hrigid
+
+#print axioms target_of_rational_excess_and_rigidity
+
 /-- A finite-vector alternative to the interior concavity assumption.
 The grids may be chosen on any unbounded sequence of scales. -/
 theorem target_of_cofinal_grids

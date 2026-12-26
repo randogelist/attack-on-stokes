@@ -62,6 +62,7 @@ import Spine.HalfFirst
 import Spine.HalfFlux
 import Spine.HalfFull
 import Spine.HalfHarmonic
+import Spine.HalfHigh
 import Spine.HalfMean
 import Spine.HalfMirror
 import Spine.HalfPolar
