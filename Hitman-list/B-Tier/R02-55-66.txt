@@ -1,0 +1,140 @@
+HITMAN-LIST | B-TIER | ROUND 2 BATCH 6: #55–66
+26 December 2026, 07:45 CET cycle | 10 active targets developed; one further archived
+All eleven screened root pages show no verified solution; exact-ID all-state GitHub PR title searches empty; exact proof/disproof root files on main absent; no active root agents listed. #63 exact full proof report found in upstream issue #273786, outside title search, archived; prior baseline preserved. No new native compilation, Lean certification, public submission, or project goal change. Results paper-level; #65 finite arithmetic replay explicitly scoped.
+
+ARCHIVED #63: https://github.com/lefttosolve2/open-math-agents/issues/273786 (14 Dec report of full exact prime-ratio Lean proof with external imports rejected by ordinary checker; no acceptance or independent replay asserted). Four exponentials rational-prime-powers donor independently checked https://math.mit.edu/~drew/bridges/ (different statement). 
+
+===============================================================================
+#55 VizingConjecture.vizing_conjecture
+Root: https://lefttosolve.com/p/VizingConjecture.vizing_conjecture
+B55.1 Let D dominate G□H, Q projection on G, D_u={h:(u,h)∈D}, R_v=union_{u∈Q∩N_G[v]}D_u. Every R_v dominates H: (v,h) either dominated horizontally at h by a row in N[v], or vertically from D_v. For nonnegative x_v with sum_{v:u∈N[v]} x_v<=1 for all u in Q (not necessarily all G), let m(v,h)=#{u∈N[v]:(u,h)∈D}. Exact decomposition:
+ |D|-gamma(H) sum_v x_v
+ = sum_{(u,h)∈D}(1-sum_{v∈N[u]}x_v)
+ + sum_v x_v (|R_v|-gamma(H))
+ + sum_{v,h} x_v max(m(v,h)-1,0).
+Each nonnegative. Hence if support-restricted packing dual reaches gamma(G), inequality for D follows. If Q inclusion-minimal dominating, every u∈Q has private witness v_u with Q∩N[v_u]={u}; choose x=1 at these witnesses. Thus |D|>=|Q|gamma(H)>=gamma(G)gamma(H). Both projections of counterexample must be redundant.
+
+B55.2 More quantitative. Write |Q|=gamma(G)+s, E essential rows (singleton-private witnesses), r=|Q\E|. If r<=s then |E|>=gamma(G) already. If r>=s+1, each (s+1)-subset T of redundant rows has witness v_T with nonempty Q∩N[v_T] subset T, since removing T leaves gamma(G)-1 vertices and fails domination. Give each such witness weight 1/binom(r-1,s), aggregate repeats; essential witnesses weight 1. Each redundant u occurs in binom(r-1,s) subsets, so support constraints hold. Total objective |E|+r/(s+1). Therefore
+ |D|>=gamma(H)*(gamma(G)+s-r+r/(s+1)).
+At r=s+1 this is full bound; a counterexample needs r>=s+2 in BOTH factors. In s=1 case every redundant pair has exact two-row neighborhood witness, yielding |D_u union D_v|>=gamma(H). Additional reduction: add edges in each factor until edge-maximal preserving gamma; product domination can only fall. For every remaining nonedge uv, saturated graph G+uv has gamma(G)-1 dominating set, containing exactly one endpoint and leaving only the other uncovered in G. Connected factors suffice by component additivity. Recent partial literature https://aixiv.online/abs/2612.06076 reports 149/200 strict bound; https://aixiv.online/abs/2612.06628 reports both gamma=4 case, not full proof. 2011 full claim withdrawn https://arxiv.org/abs/1109.0707. No native attachment claimed.
+
+RESULT: Exact support-weight decomposition; both factor projections of counterexamples need >=s+2 redundant vertices.
+OPEN: Close residual redundancy case; uniform certificate or structural reduction still needed.
+NEXT: Exploit overlap penalties, support witness hypergraph, and edge-maximal domination-preserving factors.
+
+===============================================================================
+#56 LovaszPlummerConjecture.sheehan_conjecture
+Root: https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture
+B56.1 Let H be given Hamilton cycle of 4-regular simple graph G; complement F=G\H is 2-factor. On each even cycle select perfect matching; on each odd cycle choose arbitrary designated vertex t, perfect-match remaining even path. G'=G minus these matching edges preserves H and degree3 except T={one vertex per odd cycle} degree4. Accepted R1 H1 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/LovaszPlummerConjecture.sheehan_conjecture.R1.lean covers odd-degree graph with even-degree exceptions confined to a chosen H edge. Equivalently complement F has no odd cycles, one odd cycle, or two with an H edge linking their vertex sets. Residual H2 is >=3 odd cycles or exactly two unlinked odd cycles (number of vertices need not be even).
+
+B56.2 New parity receiver for general T: fix oriented H edge ab. Graph of Hamilton paths starting a,b with edges lollipop rotations: path v0=a,v1=b,...,z, rotate by reversing suffix along any edge z~v_i with i>=1 other than predecessor. These involutions have distinct neighbors and degree deg_(G')(z)-1-1_{z~a}. Handshake modulo2 gives number of Hamilton cycles containing ab ≡ number of Hamilton paths starting ab and ending in T (mod2), counting each cycle once by direction ab. Uniqueness forces odd T-ending path count for EVERY choice of odd-cycle representative T and H edge direction. Failure of any such parity gives a second Hamilton cycle.
+
+B56.3 Two-edge connected exchange: if F contains uv and u^+v^+ (successor along H), replace H edges uu^+,vv^+ by them to attain single cycle (endpoints distinct as F avoids H). Thus uniqueness forbids every simultaneous successor shift. This test insufficient: H=(0,1,2,3,4,5,6,7), F=(0,6,1,5,2,4,7,3), disjoint cycles; F edges {06,16,15,25,24,47,37,03}, successor shifts {17,27,26,36,35,05,04,14}, none in F, yet F itself second Hamilton cycle. General exchange choose R subset H,A subset F with deg_R(v)=deg_A(v); for nonempty R contract path components of H\R (including isolated vertices). Added edges form multigraph degree2 on components, loops counted twice; exchanged 2-factor connected iff contracted multigraph connected, checkable by tree cofactor. This explicitly guards against disconnected 2-factors. Recent literature regularity threshold https://arxiv.org/abs/2611.06985 not the full degree4 root.
+
+RESULT: Exact Hamilton-path lollipop parity over odd complement cycles; connectivity certificate for arbitrary edge switch.
+OPEN: Residual complementary 2-factor has >=3 odd cycles or two odd cycles unlinked by H; no universal parity violation.
+NEXT: Find representative set T with even endpoint-path count or a connected balanced multi-edge exchange.
+
+===============================================================================
+#57 Erdos1142.erdos_1142
+Root: https://lefttosolve.com/p/Erdos1142.erdos_1142
+B57.1 Exact source R2 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1142.erdos_1142.R2.lean . For hypothetical n>4 with all positive shifts n-2^j (j>=1,2^j<n) prime, n odd, K=floor log2 n, 2^K<n<2^(K+1). Let P_j=n-2^j, 1<=j<=K. Then d=ord_(P_j)(2)>=max(j,K-j+1). If d<j, shift j-d gives a strictly larger positive multiple of P_j, impossible prime. If j+d<=K, shift j+d gives a strictly smaller positive multiple, impossible.
+
+B57.2 Future gap D=2^(K+1)-n positive. Every prime factor q of D has ord_q(2)>=K+1. Indeed q odd, d=ord_q(2)>=2. If d<=K, set j=K+1-d∈[1,K-1]. Then q divides n-2^j, hence q=P_j>2^(K-1). Since D<2^K and q|D, q=D. Thus 2q=2^(K+1)-2^j=2^j(2^d-1); valuations at 2 force j=1,d=K,q=2^K-1,n=2^K+1, impossible because shift at K equals 1. Consequently D=1 or all prime factors exceed K+1 (indeed q>=K+2); D<= (K+1)^r implies Omega(D)<r. D=1 is Mersenne case, public R2 has finite large-exponent exclusion.
+
+B57.3 Factorization-free sieve: M_j=product_{a=1}^j(2^a-1), M_0=1. The above gives gcd(D,M_K)=1 and gcd(P_j,M_(max(j,K-j+1)-1))=1. Compute products mod each candidate by modular multiplication, no factoring. Excludes low-order prime factors even q≫K, not only primes <=K. Not sufficient for a shift to be prime. These restrictions apply across the whole dyadic cell, not merely near quadratic boundary; no cofinal n found.
+
+RESULT: Whole dyadic-cell lower bounds for prime orders and future-offset factor orders; factorization-free Mersenne gcd sieve.
+OPEN: Infinitely many n with every admissible shift n−2^j prime; no global arithmetic production.
+NEXT: Implement order-sieve for unbounded dyadic cells and exploit all-shift congruence compatibility.
+
+===============================================================================
+#58 BalancedPrimes.balanced_primes
+Root: https://lefttosolve.com/p/BalancedPrimes.balanced_primes
+B58.1 Root asks infinitely many n with prime (p_n+p_(n+2))/2, which for odd endpoints must be the unique intervening prime. Thus balanced consecutive triple p,p+g,p+2g; when all >3, g even and divisible by3 (else one term divisible3). Minimal g=6. For p=210t+47, simultaneous primality of p,p+6,p+12 forces all interior offsets composite: odd offsets even; h=2 killed by7, h=4,10 by3, h=8 by5. For p=210t+151, odd offsets even; h=2,8 by3, h=4 by5, h=10 by7. For t>=0 all excluded >7. Examples 47,53,59 and 151,157,163.
+
+B58.2 These are exactly the two classes modulo210 whose three endpoints are coprime to 210 and all undesired interior offsets hit 2,3,5,7. There are 1*2*2*4=16 endpoint-admissible classes: p odd; p mod3 nonzero; p mod5∈{1,2}; p mod7 avoiding {0,1,2}. If p mod3=2, remaining h=2,8 force p mod5=2 (kill h=8), then p mod7=5 (kill h=2), yielding47. If p mod3=1, remaining h=4,10 force p mod5=1 (kill h=4), p mod7=4 (kill h=10), yielding151. Mod30 alone cannot kill every interior offset. Each triple of forms is admissible: primes dividing210 no forbidden residues, any other prime≥11 at most3 forbidden classes. Suffices infinitely many t with 210t+47,210t+53,210t+59 prime, or reflected triple. No triple asymptotic needed. Public R1 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/BalancedPrimes.balanced_primes.R1.lean ; exact arithmetic provider still open.
+
+RESULT: Minimal balanced gap 6; exact 210-residue classes 47,151 force consecutivity.
+OPEN: Cofinal simultaneous primality of a single admissible triple; no asymptotic or infinitude proof.
+NEXT: Use native weighted prime-pattern receiver for exact residue family, not generic prime infinitude.
+
+===============================================================================
+#59 AndrewsCurtis.andrews_curtis_conjecture
+Root: https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture
+B59.1 Exact root and moves https://github.com/google-deepmind/formal-conjectures/blob/9097e2f/FormalConjectures/Wikipedia/AndrewsCurtis.lean . Normal generation implies abelianization matrix unimodular; integer elementary moves normalize tuple to r_i≡x_i mod gamma_2 F_n. NEW: for every c>=1 an actual finite AC sequence in free group reaches tuple r_i≡x_i mod gamma_(c+1). Induct k>=2: error r_i x_i^-1 central in gamma_k/gamma_(k+1). Quotient generated by [u,x_j], u∈gamma_(k-1), since gamma_k=[gamma_(k-1),F] and commutator product identities modulo gamma_(k+1). For j!=i, multiply r_i on right by [u,r_j]=u r_j u^-1 r_j^-1 via conjugating r_j by u, multiply i by j, restore j, invert j, multiply i by j, restore j. Net only i changes; factor equals [u,x_j] mod gamma_(k+1) since r_j≡x_j mod gamma_k. For j=i conjugate r_i by u, producing left factor [u,r_i], central mod gamma_(k+1). Inverse classes realized using u^-1. Finite products cancel error coordinatewise without spoiling other coordinates. Iterate. Rank zero/one trivial; rank1 normally generating exponent ±1.
+
+B59.2 Uniform-final-length criterion. If there exists L such that for every c one can choose an AC-reachable tuple agreeing with standard mod gamma_(c+1) whose final total reduced-word length<=L, only finitely many such rank-n tuples exist. One recurs at unbounded c; residual nilpotence intersection gamma_j={1} then forces that tuple literally standard. Conversely exact AC gives L=n. Thus uniform bound on final approximate tuple lengths is equivalent, after constructive depth lift, to the full root (no bound needed on intermediate moves). The proof of nilpotent lift supplies no such bound, and residual nilpotence alone does not choose a single finite AC sequence. Recent literature https://arxiv.org/abs/2611.31420 and https://arxiv.org/abs/2607.23611 remains scoped, no full result.
+
+RESULT: Finite AC trivialization at every lower-central depth; exact uniform-final-length compactness equivalence.
+OPEN: Uniform bound on final approximate tuple reduced-word lengths, or direct finite global correction.
+NEXT: Control growth of commutator corrections across depths; residual nilpotence alone insufficient.
+
+===============================================================================
+#60 wp-quantum-unique-ergodicity-conjecture
+Root: https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture
+B60.1 Exact source https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-quantum-unique-ergodicity-conjecture.lean . On fixed supplied compact manifold with actual induced metric/volume normalization mu0 and compact Laplace spectral resolution, center continuous real b=a-integral a dmu0. Let E_lambda real finite-dimensional eigenspace and B_lambda=P_lambda M_b P_lambda restricted to E_lambda. This bounded selfadjoint matrix satisfies literal root for all normalized real eigenfunction sequences iff ||B_lambda||op→0 as lambda→infinity: if fail choose diverging energies and normalized real extreme Rayleigh vectors. Equivalently D_b=direct sum_lambda B_lambda compact (finite-spectral truncation converges in operator norm iff block norms vanish). D_b is strong time-average limit (1/T)integral_0^T e^(itΔ)M_b e^(-itΔ)dt: finite spectral sums off-block frequencies average to zero; uniform boundedness extends to all H. This is spatial signature, not stronger full microlocal assertion.
+
+B60.2 Let m_lambda=dim E_lambda and k_lambda=ceil(log(m_lambda+1)). Exact inequalities
+ ||B_lambda|| <= (Tr B_lambda^(2k_lambda))^(1/(2k_lambda)) <= exp(1/2) ||B_lambda||.
+Thus one nonnegative scalar moment per lambda and each test from countable dense mean-zero continuous family suffices (sup norm controls approximation). Kernel K_lambda(x,y)=sum_{i=1}^{m_lambda}u_i(x)u_i(y), cycle expansion Tr B_lambda^(2k)=integral_{M^(2k)} product_j b(x_j) K_lambda(x_j,x_(j+1)) dmu0^(⊗2k), cyclic index. Exact finite Gram moment receiver, need actual growing-order decay. Standard averaged Hilbert-Schmidt variance o(N) does not preclude sparse rank-one blocks of norm1. Generic measure/Fourier identities not a geometry provider.
+
+B60.3 Window W=[Λ,2Λ], dimension N, minimal positive spacing δ among distinct eigenvalues (single-block error zero). A_T=(1/T)integral e^(itΔ)P_W M_b P_W e^(-itΔ)dt. Off-block entries bounded by 2/(Tδ) times original magnitude, diagonal blocks exact. Hilbert-Schmidt implies ||A_T-D_b|_W||op<=2 sqrt(N)||b||∞/(Tδ). Taking T>=2Λ sqrt(N)/δ gives error<=||b||∞/Λ. Spatial QUE equivalent to those gap-adapted averages vanishing in norm. Need long-time bound beyond fixed-time/Ehrenfest averages. Literature https://sites.math.northwestern.edu/~zelditch/CDMNov22.pdf and Hecke-only https://arxiv.org/abs/2612.22318 do not discharge general root; must first transport exact manifold Laplacian to spectral theorem.
+
+RESULT: Spatial QUE iff compact centered block observable, explicit logarithmic trace-moment and gap-adapted time receiver.
+OPEN: Uniform high-eigenspace operator decay/logarithmic cyclic Gram moments for actual Laplacian geometry.
+NEXT: Attach physical spectral and long-time gap control; averaged Quantum Ergodicity does not suffice.
+
+===============================================================================
+#61 randomstrasse28-degree-four-sos-paley-clique
+Root: https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique
+B61.1 Average degree<=4 moments over translations and square multipliers. Delete nonedge pair rows (identically zero by nonclique union). Singleton type *=A_*={0}, edge types r with A_r={-r,r}, one representative per ±r satisfying Legendre chi(2r)=1; every edge uniquely midpoint x plus A_r. d=1+(p-1)/4 types, p translation rows each. Define Y_ab(h)=y(A_a union (h+A_b)), M_(a,x),(b,z)=Y_ab(z-x). DFT on x gives Hermitian blocks B_k[a,b]=sum_h Y_ab(h) e^(2pi i k h/p), with Y_ba(-h)=Y_ab(h). Empty row couples only k=0, block [[1,sqrt(p) u^T],[sqrt(p)u,B_0]], u_a=y(A_a). Square symmetry Y_(ca,cb)(ch)=Y_ab(h) shows multiplication by a square merely permutes types and frequencies; thus only B_0 augmented, B_1, B_nonsquare PSD required, dimensions (p+3)/4+1, (p+3)/4, (p+3)/4. All shared-union moment equalities and clique-zero constraints retained. Exact reduction, no power bound solely from block structure.
+
+B61.2 Strict improvement at each prime p≡1 mod4. Write u=y(singleton), v=y(edge), a=(sqrt(p)+1)/2,d0=(p-1)/2; singleton Gram S=uI+v adjacency has eigenvalue u-av on negative-frequency Paley subspace P_-. If pu=sqrt(p), baseline inequalities force v=u/a>0 and S vanishes on P_-. Edge column g_e(i)=y(e union {i}) supported on K=e union common neighbors, |K|=(p+3)/4, and g_e(x)=g_e(y)=v. PSD implies P_-g_e=0. Thus DFT support <=(p+1)/2, contradicting Tao prime cyclic uncertainty |supp f|+|supp Ff|>=p+1 (https://arxiv.org/abs/math/0308286). Quantitative: kappa_p=min over nonzero f on K of ||P_-f||²/||f||²>0 by uncertainty and compact unit sphere, same for all edges via affine square symmetry. PSD Cauchy with pair row yields ||P_-g_e||²<=v(u-av); since ||g_e||²>=2v², u>=(a+2kappa_p)v. Row Schur bound p u²<=u+d0 v gives 
+ pu<=1+d0/(a+2kappa_p)<sqrt(p)
+ (if v=0 then pu<=1, if u=0 objective0). Since kappa_p<=1, this bound at best changes sqrt(p) by additive constant, not power. Kunisky–Yu lower bound Ω(p^(1/3)) https://arxiv.org/abs/2211.02713 forces any epsilon<=1/6. Need actual uniform three-block dual PSD power saving. No native build.
+
+RESULT: Exact degree-4 orbit/DFT SDP with three PSD blocks; strict below sqrt(p) bound via prime uncertainty.
+OPEN: Uniform power saving, coupled block dual certificate; strict additive improvement alone not enough.
+NEXT: Attach native FRONTIER_WITNESS DFT/Gram to three-block PSD certificate, without claiming verified SOS donor.
+
+===============================================================================
+#62 the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+Root: https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057
+B62.1 Correction to R1 baseline: R(3,9)=36 implies min degree>=4 on 40 vertices, not >=5; since 39-d<=35. Literature bound still needed. Accepted R1 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/the-exact-value-of-the-ramsey-number-r-3-10-p-0057.R1.lean has H4 proved, H1 degree9 plus <=99 residual edges, H2 degree8 plus <=95 residual edges, H3 8-regular, open. Census quoted in R1 gives degree9 residual 30 vertices, 86<=e(H)<=99 (literature, not replayed). Angeltveit https://arxiv.org/html/2401.00392v2 remains upper41.
+
+B62.2 Let root v have degree d=9 and N(v) independent labeled 1..9; H dual neighborhood. Assign each h∈H support C_h⊆[9] of its neighbors in N(v). Triangle-free iff adjacent h,h' supports disjoint (assuming H triangle-free). No independent 10-set iff every independent I⊆H, |union_{h∈I} C_h|>=|I|, and alpha(H)<=8 for sets containing v. Equivalently for each U⊆[9], alpha(H[{h:C_h⊆U}])<=|U|: only 512 induced-alpha constraints. General d threshold 9-d+|U|. Global degrees imply 4<=deg_H(h)+|C_h|<=9, row sums 3<=|{h:i∈C_h}|<=8. For d9 each support nonempty, 30<=sum |C_h|<=72. For each vertex deg_H=8 support singleton, labels distinct among such vertices: same singleton contradicts disjointness if adjacent and Hall if nonadjacent. Thus <=9 such vertices. In 9-regular case supports sizes exactly 9-deg_H and each row sum8, total72.
+
+B62.3 Two-color capacity U={i,j}: equal singleton at most1; doubles {i,j} pairwise nonadjacent, at most2; two doubles forbid either singleton by independent3. One double plus both singletons allowed only when those singleton vertices adjacent. Thus at most3 vertices whose supports contained in U, stronger than generic R(3,3)-1. These exact local constraints shrink H1/H2 gluing enumeration. Need prove no valid assignments for all candidate H or supply explicit counterexample; 8-regular H3 remains separate. No SAT/Lean certificate issued.
+
+RESULT: Exact root gluing via color-support Hall constraints (512 capacity tests); singleton/two-color pruning; corrected min degree4.
+OPEN: Discharge R1-H1/H2 support assignments and H3 8-regular nonexistence with certified census/SAT.
+NEXT: Use 30-vertex residue census and support-pattern capacities to shrink exact gluing certificates.
+
+===============================================================================
+#65 Erdos203.erdos_203
+Root: https://lefttosolve.com/p/Erdos203.erdos_203
+B65.1 Known partial https://erdosproblemaday.com/day/203-the-quotient-lemma-lines-close-the-open-pools excludes pure covers in all periods <=65520 and selected larger pools including 720720, not the general problem. New finite check applies their 5–7 bound to the subsequently available published pool https://github.com/veljjanoski/erdos203/blob/master/primes_full_N4324320.json (blob fc6c51a9191f62de2e7197e7b03f7b13f18cdbd0, 152 entries). Let N=4324320. For prime r write e=|<2,3>|, h generator, 2=h^a and 3=h^b. Each prime covers one residue ak+bl=c mod e. On slope-1 lines τ=k-l, image line residue modulo i=gcd(a+b,e) (gcd(a,i)=1), each reached line contributes  i/e. Coarsening line classes mod12 gives reached classes one residue mod d=gcd(i,12), contribution d/e. For r=5, i=4; r=7, i=3. Translate τ by CRT to their reached residues0 mod4,0 mod3. Untouched classes U={1,2,5,7,10,11} mod12. Entire cover demands average intensity >=1 there. For each other prime its best possible contribution on U is (d/e)*max_c #{u∈U:u≡c mod d}/6. Thus upper bound is exact finite sum B.
+
+B65.2 Actual arithmetic replay in hosted JS (no Lean): 152 distinct primes; independent trial primality for all entries, e|N, gcd(a,b,e)=1, h^e=1 mod r, h^(e/q)≠1 for all prime factors q of e, h^a=2,h^b=3 mod r all checked using repeated-squaring integer arithmetic; no failed check. Largest r=4324321. Density numerator sum_r N/e=5596164. For d=gcd(e,a+b,12) and m_d=max residue frequency in U, exact integer total Σ_{r≠5,7} (N/e)*d*m_d=25637624. Denominator 6N=25945920. Reduced B=3204703/3243240≈0.98811774645<1. Hence no pure covering using any subset of this 152-prime pool (omitted 5/7 can be added arbitrarily for upper bound). If pool completeness for period N is accepted as reported by its authors, excludes period 4324320 and every divisor. We independently validated all listed entries but did not replay the massive cyclotomic gcd completeness certificate, so computed exclusion unconditional for LISTED pool; full-period assertion relative to completeness. No claim novelty vs other unpublished computations or nonexistence of m.
+
+B65.3 General cross-branch Fourier receiver. On finite period torus let f=sum of coset indicators, mean S=Σ1/e. Cover iff f>=1. For nontrivial character χ, Fourier coefficient is Σ_{r:χ∈L_r^⊥} e^-1 phase(χ,c_r). Cover implies Toeplitz Gram of f-1 positive semidefinite for every selected character list, diagonal S-1. Thus |hat f(χ)|<=S-1. If χ isolated to a prime p, ψ isolated to q and χ−ψ belongs to none of dual support subgroups, three-character Gram on {0,χ,ψ} has off-diagonal magnitudes 1/e_p,1/e_q,0; PSD requires (S-1)^2>=e_p^-2+e_q^-2, stronger than individual coefficient constraints. Native DFT/Gram candidate; not yet evaluated on larger pools. Perfect-power factorizations add free cells but enforce power-residue cost; pure-cover exclusion not universal arithmetic obstruction.
+
+RESULT: Replayed 152-prime pool data and derived strict 5–7 cut bound 3204703/3243240<1 for period 4324320.
+OPEN: Covering with larger period, perfect-power free sets, or different construction; not all m excluded.
+NEXT: Extend quotient/Fourier PSD exclusions to larger complete prime pools and residue-priced perfect powers.
+
+===============================================================================
+#66 RationalDistanceProblem.rational_distance_problem
+Root: https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem
+B66.1 Root ranges throughout plane, not just interior. Scale rational coordinates to primitive integers X,Y,Z (Z>0,gcd=1) and four distances; squared distances are integer squares because their roots rational and integral squares. Equations pair both X,X-Z with Y,Y-Z. If Z odd then choose odd member from each pair: sum squares=2 mod4 impossible. Thus Z even; primitive condition plus no odd pair forces exactly one X,Y odd. If X odd, then X-Z odd, so Y and Y-Z each divisible4 (odd leg and even leg, squares mod8), hence 4|Z. Conversely for 4|Z, X odd,Y≡0 mod4 (or exchanged), all four squares ≡1 mod8, so are 2-adic squares. If 3∤Z choose nonzero residue from each coordinate pair; sum squares=2 mod3 impossible. Thus 3|Z and exactly one of X,Y divisible3 (primitive); converse gives all four ≡1 mod3 and hence local squares. In particular 12|Z.
+
+B66.2 For Z unit at p, normalize x=X/Z,y=Y/Z. Exact finite enumeration of x,y mod p requiring all four squared values among {t² mod p} gives p=7 solutions four corners plus center (4,4); p=11 only (0,6),(1,6),(6,0),(6,1). At p11 all four squared values in each class nonzero mod11, so every lift remains square by Hensel; exact count mod 11^k is 4*11^(2(k-1)). For p7 center all four nonzero squares, likewise. Near a p7 corner three squared distances are nonzero squares and only one condition remains: after translating corner, x²+y² square mod7^k with x,y multiples7. Define F_j=#pairs (u,v) mod7^j with u²+v² square mod7^j, F_0=1,F_1=25. Nonzero (u,v) mod7 norm field F49→F7*, every nonzero norm has8 preimages, 3 nonzero squares, hence 24 admissible nonzero norm pairs; arbitrary lifts remain square. Both divisible7 yield factor49 and require square mod7^(j-2), giving
+ F_j=24*7^(2(j-1))+49 F_(j-2) for j>=2.
+Thus all four-distance unit-denominator classes modulo7^k number C_1=5, C_k=7^(2(k-1))+196 F_(k-2), k>=2 (four corners disjoint). Exact C_2=245,C_3=7301,C_4=357749. Replayed mod7,49 and 11,121 by finite enumeration (5,245 and 4,484); higher counts follow recurrence. For denominator divisible p, this normalized-unit classification does not apply.
+
+B66.3 Finite local obstruction limit: for any finite set of primes let M be divisible by 8 and those odd primes. Take Z a sufficiently large multiple of M, X≡1 mod M,Y≡0 mod M. All four squared-distance numerators ≡1 mod M, hence rational distance squared values have square roots in each tested Q_p, irrespective of denominator p-adic valuation. By choosing nearest congruent X,Y to any real target (X/Z,Y/Z) as Z grows, these locally feasible rational points are dense in real plane. Thus finite local field solvability alone cannot refute root; local sieve prunes finite candidates but must be supplemented by a global argument. Reported viXra https://vixra.org/pdf/2605.0013v1.pdf only claims closed-square disproof, not arbitrary plane, and its displayed Cor 2.1 fails for e.g. (6,8,10) and the interior proof line equating x and z-x assumes what it seeks. Not treated as valid full-root solution. Recent interior exhaustive search https://github.com/Mulatram-UwU/rational-distance-problem reports denominators<=5*10^10 ruled out inside square; not independently replayed and not entire plane. No global existence or disproof.
+
+RESULT: Exact local congruence classification at 2,3,7,11 and all-order mod7 recursion; finite local tests cannot close.
+OPEN: Global rational/integer witness or nonlocal obstruction; all finite place conditions simultaneously satisfiable.
+NEXT: Use exact p-adic sieve to prune denominator/coordinate search; seek genuinely global height or descent argument.
