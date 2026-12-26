@@ -74,7 +74,7 @@ theorem superlinear (F : CuspEigen K) (S : Finset (PrimePlace K))
   have hA : A < ∑ J ∈ B, c / (Ideal.absNorm J.val : ℝ) := by
     have he := (div_lt_iff₀ hc).mp hB
     rw [Finset.sum_mul] at he
-    simpa only [one_div, div_eq_mul_inv, mul_comm] using he
+    simpa only [div_eq_mul_inv, one_mul, mul_one, mul_comm] using he
   filter_upwards [hlim.eventually (lt_mem_nhds hA)] with X hx
   rw [← Finset.sum_div] at hx
   exact hx.le.trans (div_le_div_of_nonneg_right (finite_test F S hS hlarge B hb X)
