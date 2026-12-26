@@ -1,5 +1,6 @@
 import ModifiedNSE.InitialEnergy
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-! Fourier decay of actual smooth periodic data in arbitrary finite dimension. -/
