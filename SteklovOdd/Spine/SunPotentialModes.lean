@@ -156,7 +156,8 @@ private theorem sunPotentialTest_eval (x y : ℝ) (i : ℕ) :
 private theorem sunPotentialTest_energy (p : TrigPoly) (x : ℝ) (i : ℕ) :
     energyPair p (sunPotentialTest x i) =
       Real.pi * (((i+1 : ℕ) : ℝ) * radialCoeff p x (i+1)) := by
-  simp [energyPair, sunPotentialTest, radialCoeff, sineCoeff] <;> ring
+  simp [energyPair, sunPotentialTest, radialCoeff, sineCoeff]
+  ring
 
 theorem sunPotential_mode_limit {E : Set ℝ} {m : ℝ} {p : ℕ → TrigPoly}
     {f : ℝ → ℝ} (hs : E ⊆ Ico (0 : ℝ) (2*Real.pi)) (hf : IntegrableOn f E)

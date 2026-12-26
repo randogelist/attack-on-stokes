@@ -35,7 +35,8 @@ private theorem sunDual_trial (N : ℕ) (a b : ℕ → ℝ) :
   obtain ⟨B, hB⟩ := sunDual_finsupp (Finset.range N) b
   have hC (w : ℕ → ℝ → ℝ) (hw : ∀ i, w i 0 = 0) :
       A.sum w = ∑ i ∈ Finset.range N, w (i+1) (a i) := by
-    rw [hA w hw, Finset.sum_image (g := Nat.succ) (fun _ _ _ _ h => Nat.succ.inj h)] <;> simp
+    rw [hA w hw, Finset.sum_image (g := Nat.succ) (fun _ _ _ _ h => Nat.succ.inj h)]
+    simp
   refine ⟨(A, B), ?_, ?_⟩
   · intro x
     simp only [trigEval]
@@ -104,7 +105,7 @@ private theorem sunDual_partial {E : Set ℝ} {g : ℝ → ℝ} {k : ℝ}
     change n i * ((a i)^2 + (b i)^2) = _
     have hn : 0 < n i := Nat.cast_pos.mpr (Nat.succ_pos i)
     unfold a b
-    field_simp <;> ring
+    field_simp
   have h := hp p
   rw [hQ, hE, mul_left_comm k Real.pi] at h
   have h' := le_of_mul_le_mul_left h Real.pi_pos

@@ -18,7 +18,7 @@ private theorem sun_axis_triangle {f : ℝ → ℝ} {μ : Measure ℝ} [IsLocall
     (∫ x in s..t, f x * μ.real (Ioc x t)) = ∫ y in Ioc s t, (∫ x in s..y, f x) ∂μ := by
   let ν := (volume : Measure ℝ).restrict (Ioc s t)
   let ρ := μ.restrict (Ioc s t)
-  haveI : IsFiniteMeasure ρ := by
+  have : IsFiniteMeasure ρ := by
     unfold ρ
     exact isFiniteMeasure_restrict.mpr measure_Ioc_lt_top.ne
   let D := {p : ℝ × ℝ | p.1 < p.2}
@@ -57,7 +57,7 @@ theorem sun_axis_parts {J f u : ℝ → ℝ} {μ : Measure ℝ} [IsLocallyFinite
     (hp : ∀ x ∈ Icc s t, μ.real (Ioc x t) = u x - u t) :
     (∫ y in s..t, f y * u y) = J t * u t - J s * u s + ∫ y in Ioc s t, J y ∂μ := by
   obtain ⟨hi, he⟩ := sun_axis_triangle (μ := μ) hst hf
-  haveI : IsFiniteMeasure (μ.restrict (Ioc s t)) :=
+  have : IsFiniteMeasure (μ.restrict (Ioc s t)) :=
     isFiniteMeasure_restrict.mpr measure_Ioc_lt_top.ne
   have hl : (∫ x in s..t, f x * μ.real (Ioc x t)) =
       ∫ x in s..t, f x * u x - f x * u t := by

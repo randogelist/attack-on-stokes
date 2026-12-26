@@ -92,7 +92,8 @@ theorem sunDropSlope_integral (μ : Measure ℝ) [IsLocallyFiniteMeasure μ] (a 
       intervalIntegral.integral_const_mul,
       intervalIntegral.integral_add (hj a) (hj (Real.pi-b)),
       sunDX_fubini (μ.restrict (Ioc 0 a)) hl hlr hr,
-      sunDX_fubini (μ.restrict (Ioc (Real.pi-b) Real.pi)) hl hlr hr] <;> rfl
+      sunDX_fubini (μ.restrict (Ioc (Real.pi-b) Real.pi)) hl hlr hr]
+  rfl
 
 #print axioms sunDropSlope_eq
 #print axioms sunDropSlope_integrable

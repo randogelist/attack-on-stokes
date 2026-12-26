@@ -56,10 +56,10 @@ private theorem sun_polar_occupied {α : ℝ} {E : Set ℝ} {g : ℝ → ℝ}
       (Eventually.of_forall ?_) (Eventually.of_forall ?_)
     · intro x
       change 0 ≤ d x
-      rcases hbin x with h|h <;> rw [h] <;> norm_num
+      rcases hbin x with h|h <;> norm_num [h]
     · intro x
       change d x ≤ 1
-      rcases hbin x with h|h <;> rw [h] <;> norm_num
+      rcases hbin x with h|h <;> norm_num [h]
   have he : (∫ x, d x ∂μ₀) = 2*Real.pi*α := by
     have H := diskDensity_integral hs hm hv hα
     rw [intervalIntegral.integral_of_le Real.two_pi_pos.le, ← restrict_Ico_eq_restrict_Ioc] at H

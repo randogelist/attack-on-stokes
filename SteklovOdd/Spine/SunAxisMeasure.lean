@@ -13,6 +13,13 @@ open Set Filter MeasureTheory
 def SunDrop (u : ℝ → ℝ) (μ : Measure ℝ) : Prop :=
   ∀ l r, 0 ≤ l → l ≤ r → r ≤ Real.pi → μ.real (Ioc l r) = u l - u r
 
+private theorem sun_stieltjes_atomless (F : StieltjesFunction ℝ) (hc : Continuous F) :
+    NullSingletonClass F.measure := by
+  constructor
+  intro x
+  rw [F.measure_singleton, ContinuousWithinAt.leftLim_eq, sub_self, ENNReal.ofReal_zero]
+  exact hc.continuousWithinAt
+
 theorem sun_drop_exists {u : ℝ → ℝ} (hc : Continuous u)
     (hu : AntitoneOn u (Icc 0 Real.pi)) :
     ∃ μ : Measure ℝ, IsLocallyFiniteMeasure μ ∧ NullSingletonClass μ ∧ SunDrop u μ := by
@@ -26,8 +33,7 @@ theorem sun_drop_exists {u : ℝ → ℝ} (hc : Continuous u)
     ⟨fun x => -u (v x), fun x y h => neg_le_neg (hu (hv x) (hv y) (hm h)),
       fun x => ht.continuousWithinAt⟩
   have hF : Continuous F := ht
-  refine ⟨F.measure, inferInstance, ⟨fun x => ?_⟩, ?_⟩
-  · rw [F.measure_singleton, (hF.continuousWithinAt (x := x) (s := Iio x)).leftLim_eq, sub_self, ENNReal.ofReal_zero]
+  refine ⟨F.measure, inferInstance, sun_stieltjes_atomless F hF, ?_⟩
   · intro l r hl hlr hr
     rw [measureReal_def, F.measure_Ioc]
     change (ENNReal.ofReal (-u (v r) - -u (v l))).toReal = _

@@ -84,8 +84,7 @@ private theorem sun_no_flat {F : ℝ → ℝ} (hp : Function.Periodic F (2*Real.
   obtain ⟨a,b,hab⟩ := hne
   apply hab
   apply sun_small_period_constant (sub_pos.mpr hlr)
-  intro w hw'
-  intro z
+  intro w hw' z
   rw [show z+w = l+r-(l+(r-w)-z) by ring, mirror r ⟨hlr, le_rfl⟩,
     mirror (r-w) ⟨by linarith only [hw'.2], by linarith only [hw'.1]⟩]
 
@@ -134,7 +133,7 @@ theorem sun_axis_of_order {F : ℝ → ℝ} (hc : Continuous F)
       rw [closure_Ioo Real.pi_pos.ne]
       exact ⟨le_rfl, Real.pi_pos.le⟩
     have h := closure_minimal hs (H₁.inter H₂) hzero
-    simp only [mem_inter_iff, mem_setOf_eq, add_zero, sub_zero] at h
+    simp only [mem_inter_iff, mem_ofPred_eq, add_zero, sub_zero] at h
     exact le_antisymm h.1 h.2
   · have anti (x y : ℝ) (hx : 0 ≤ x) (hy : y ≤ Real.pi) (hxy : x ≤ y) :
         F (y+β) ≤ F (x+β) := by

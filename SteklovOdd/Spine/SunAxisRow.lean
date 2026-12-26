@@ -16,7 +16,7 @@ private theorem sunDX_rows (ν : Measure ℝ) [IsLocallyFiniteMeasure ν] :
     ∀ᵐ x ∂volume.restrict (Ioo (0:ℝ) Real.pi),
       IntegrableOn (sunDX x) (Ioc (0:ℝ) Real.pi) ν := by
   rw [restrict_Ioo_eq_restrict_Ioc]
-  haveI : IsFiniteMeasure (ν.restrict (Ioc (0:ℝ) Real.pi)) :=
+  have : IsFiniteMeasure (ν.restrict (Ioc (0:ℝ) Real.pi)) :=
     isFiniteMeasure_restrict.mpr measure_Ioc_lt_top.ne
   exact (sunDX_integrable (ν.restrict (Ioc (0:ℝ) Real.pi))).prod_right_ae
 
