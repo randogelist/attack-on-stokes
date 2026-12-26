@@ -1,0 +1,683 @@
+HITMAN B-TIER — ROUND 4 FIRST BATCH #01–11 (skip archived #05) — 26 Dec 2026 11:15 CET cycle
+Live roots screened: all ten show no verified solution; exact-ID title
+PR searches empty and upstream root proof/disproof files not found.
+Statement-only history is not proof submission. Previous concurrent
+supplements for #01,#02,#09,#10 read and preserved. Mathematical paper
+and exact finite computational results only, no native Lean, CI, axiom
+audit, lease, external submission, or change of frozen project goal.
+No claim of unrestricted root proof.
+
+
+============================================================================
+
+# 01 the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+Page: https://lefttosolve.com/p/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+R4-A06 — remove the allowed q-adic common residue by a finite
+admissibility-preserving sequence. Work with primitive centered
+integer v and G(v)=gcd of all differences; admissible means all
+prime factors of G are in {p,q}, p<q odd primes. Assume q^e||G
+with e≥1. All entries congruent c mod q^e, c a unit mod q by
+primitivity; centered sum implies q^e|n. If n=q average all;
+otherwise n≥2q. Write v_i=c+q^e u_i, where u is nonconstant mod q.
+At least n−1 unordered pairs differ in u mod q; every bad prime
+ℓ|n outside {p,q} has at most one exceptional pair whose
+deletion leaves constant residue, by R3-A03. Choose pair i,j
+different mod q and nonexceptional for every bad prime (m<n−1).
+In complement of i,j reserve a minimal set T witnessing
+nonconstancy in each bad coloring, with |T|≤max(2,m).
+Since n≥2q, q≥5, m≤ω(n)≤n/2−1, have |T|≤n−q−1.
+Choose q−1 further positions avoiding i,j,T. The two candidate
+q-sets exchanging i/j have different sums of u modulo q, so
+one sum S is nonzero. Its integer mean is c+q^{e−1}S.
+Untouched entries ≡c mod q^e; the common residue-difference
+valuation therefore drops EXACTLY from e to e−1. Untouched
+q-units ensure primitive normalization does not change it.
+Bad primes remain nonconstant on T, and no new bad prime
+outside divisors of n appears (primitive zero-sum property).
+Iterate e times: p-only admissible G=p^a, or already consensus.
+Unlike geometric convergence and unbounded shortest-length
+supplement R03-01-supplement.txt, this arithmetic reduction
+has finite termination for the single valuation coordinate.
+
+Consequently, conditional on the existing single-prime
+sufficiency theorem for n≥2p+1, the entire wide upper tail
+has a finite mixing strategy: remove q valuation by above,
+then use p-only theorem. Pinned proposer source:
+https://github.com/test27818/finite-averaging-research/blob/bf76ecd117445334faae641ae38e73619ea114a6/README.md
+reports exactly the single-prime criterion; proof guide relies
+on actual projective returns/roots and Morris–Serre tools,
+not independently audited or compiled here. No unconditional
+claim for this wide tail without that theorem's proof audit.
+All remaining critical dimensions M(p,q)≤n≤2p satisfy
+q+2≤n<2q, so q∤n, and primitive G is already a p-power.
+Thus at critical scale q-moves' purpose is genuine geometric
+construction, not removal of q-adic residue. R2 lower half
+and R3 unbounded shortest word evidence are preserved.
+REMAINING OBLIGATION: exact single-prime donor verification
+for wide tail; finite constructive critical dimensions.
+NEXT MOVE: identify cross-prime positive inverse/grouping
+strategy in critical band, not q-valuation reduction alone.
+
+============================================================================
+
+# 02 minc-lih-wang-permanent-convexity-inequality
+Page: https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality
+R4-A05 — exact all-entry sparse-row subfamily, beyond new
+R03-02-supplement near-J relative box 1/8.
+Normalize P(t)=per(J+t(A−J))/per(J)=1+Σ_{k≥2}g_k t^k,
+X=n(A−J), V=Σ X_ij²/n². Zero sums and partition formula
+give g2=nV/(2(n−1)), g3=2ΣX_ij³/[3n(n−1)(n−2)].
+If X supported on at most three rows (or columns),
+g_k=0 for k≥4, since terms use different rows/columns.
+DS gives X≥−1 so ΣX³≥−ΣX², hence g3≥−4g2/[3(n−2)].
+For n≥4, 0≤t≤1/2,
+ chord defect=(1−t)P(0)+tP(1)−P(t)
+ = t(1−t)[g2+(1+t)g3]
+ ≥ t(1−t)g2[1−2/(n−2)] ≥0.
+For n≥5 strict if A≠J and 0<t≤1/2. n≤3 existing
+literature; zero additional depth. Example 3×3 block X
+diag2 offdiag−1, rest zero, has δ=2; beyond local box.
+Another block diag−1 offdiag1/2 gives g3<0 and is not
+even permutation-equivalent to PSD (R2 PSD coefficient
+nonnegativity invariant under permutation). Thus genuinely
+new nonsymmetric/indefinite sparse family receiver.
+
+R4-A06 — fixed number r≥2 of modified rows, explicit
+large-n closure without bound on absolute deviation.
+Column sum zero and X≥−1 imply |X_ij|≤r−1 and g_k=0 (k>r).
+Use R3 no-singleton bipartite partition argument with
+row variables in r active rows, columns in n. Define
+D_k(s)=Σ(no-singleton partitions π of [k])
+ |μ(π)| s^{number of blocks in π}.
+Equivalently sum s^{#cycles} over derangements, each
+cycle length≥2. For two remaining factors Cauchy yields
+row-column mean square nV/r, so
+ |g_k|≤ (n/r) D_k(r)D_k(n) V(r−1)^(k−2)/(k!(n)_k).
+Since D_k(s)≤k! s^floor(k/2), n≥2r, (n)_k≥(n/2)^k,
+g2≥V/2, get
+ |g_k|/g2≤2^(k+1) k! r^(floor(k/2)−1)
+             (r−1)^(k−2) n^(1−ceil(k/2)).
+Chord weight after factoring t(1−t) is ≤2 for t≤1/2.
+So fixed r and
+ n≥max(2r,1+Σ_{k=3}^r 2^(k+2)k!
+                r^(floor(k/2)−1)(r−1)^(k−2))
+implies strict chord unless A=J. All fixed-r sparse-row
+families have a uniform eventual closure. No assumption
+of symmetry or relative δ≤1/8. This does not control
+r growing with n, and is not global convexity.
+Primary prior Udayan–Somasundaram https://arxiv.org/abs/2312.00464
+and actual root. Existing R3 coefficient and supplement
+curvature identities retained, not treated as native pass.
+REMAINING OBLIGATION: general unrestricted rows/dimensions.
+NEXT MOVE: extend coefficient estimates to grouped active
+rows or sparse support rank without factorial loss.
+
+============================================================================
+
+# 03 oeis-a351984
+Page: https://lefttosolve.com/p/oeis-a351984
+R4-A04 — exact complete order-8 computational replay
+independently performed by background research; current
+batch independently verifies maximizer and rank-update
+logic below. This extends R3 n≤7 enumeration, confirms
+publicly reported n=8 count; not Lean or novelty.
+Maximum inverse squared Frobenius norm 2670, one orbit,
+trivial stabilizer, hence 40320=8! labelled maximizers.
+Order 1..7 symmetric binary parent orbit counts (singular
+included): 2,6,20,90,544,5096,79264. All order-8 children
+by bordering the 79264 order-7 representatives entail
+20,291,584 borders (duplicates across parent/border pairs),
+13,441,409 invertible and 6,850,175 singular in this list.
+Eight top borders all in same orbit (checked against all
+40320 simultaneous vertex permutations). Not eight orbits.
+Witness A rows:
+00110010/00001110/10010111/10101101/01011001/01110100/11100010/00111001.
+Independently replayed exact integer signed minor expansion
+in this batch: det A=−1, ||adj A||²=2670, A adj A=−I.
+Vertex invariants (loop,degree,sum of neighbor degrees):
+(0,3,14),(0,3,12),(0,5,20),(0,5,20),
+(1,4,16),(1,4,17),(1,4,15),(1,4,18).
+All except zero-based 2,3 unique; respective adjacency
+0,1 to fixed index4 distinguishes these two. Trivial group.
+Coverage reasoning: every labelled child has an (n−1)
+principal deletion; permuting remaining vertices to a
+prior representative gives a binary border. Deduplicate
+parent orbits by (loop,row sum), twice refine invariant
+colors by neighbors' colors, then enumerate permutations
+inside each ordered color class, minimum triangle bit
+encoding. Collisions in additive color signature only
+coarsen classes; no split of equivalent vertices. Equal
+minimum encodings literally equal reordered matrices.
+
+Fast exact rank-one formula for invertible parent C:
+d=det C, B=adj C, binary border x, bit b,
+s=db−x^T Bx. Child singular iff s=0; otherwise score
+ [s²||B||²+2s x^T B³x+(x^T B²x+d²)²]/(d² s²).
+Precompute B²,B³, all subset quadratic forms add one bit
+ q_H(S∪{i})=q_H(S)+H_ii+2Σ_{j∈S}H_ij.
+45,597 order7 parents invertible. 24,281 rank6, each
+has invertible principal order6 block (nonzero symmetric
+rank-one adjugate has some nonzero diagonal entry).
+Put that block C first with d,B as above, U=[w,x]
+two border vectors and D the 2×2 bottom block.
+P=BU,R=dD−U^TBU,t=det R,J=adj R,K=P^TP+d²I.
+R_11=0 by rank6, t=−R_12²; if t≠0 the score is
+ [t²||B||²+2t tr(J P^TBP)+tr(J K J K)]/(d²t²).
+Rank≤5 parents (9,386) cannot increase rank to8 with one
+new row/column. All branches covered, no optimal-parent
+assumption. Max absolute raw score numerator or denominator
+41,734,521; exact integer comparisons and divisions by
+fractions checked in independent replay. Parent bounds
+from converting binary minors to sign matrices: order7
+|d|≤32,|B_ij|≤15; order6 block |d|≤15,|B_ij|≤7.
+Exact finite verification still required in Lean.
+
+R4-A05 — direct check optimal-parent restriction FAILS at n9.
+Independently enumerate all 512 order9 borders of the order8
+maximal witness above (one orbit by full order8 replay).
+Rank-one formula exactly computed: 49 singular, best
+score8004, single maximizing border mask7, diagonal1
+(bit i is x_i). Direct cofactor witness for that border
+det1, adjugate norm²8004.
+Separately heuristic beam/local flip search used floating
+inverses only to identify candidates, then independently
+verified exact signed-minor expansion on the following
+order9 binary symmetric witness:
+001100101/010011101/100101110/101011010/010110010/011101000/111000100/001110011/110000011.
+det −1, adjugate norm²15618, hence valid score15618>8004.
+Its nine principal order8 deletions have exact (det,adjSq):
+(−38,6181),(−1,225),(−5,1519),(−16,2704),(−12,3121),
+(−1,2239),(−9,2584),(−42,7197),(−2,2740).
+All nonmaximal (best2239). Consequently any true order9
+maximizer CANNOT have an order8 optimal principal deletion.
+This is a nontrivial verified finite obstruction to greedy
+max-parent induction, independent of externally reported
+n9=16843 (not independently replayed). Search tested
+178330 one-flip and 159153 two-flip candidates, not an
+exhaustive global search; score15618 is only a lower bound.
+
+Exact upstream accepted reduction
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/oeis-a351984.R1.H1.R1.lean
+H3 := Nat.card {A : BinaryMatrix 8 // Maximizer A} = Nat.factorial 8.
+Matching proof file absent (404). Merged H1 order6 donor
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/oeis-a351984.R1.H1.R1.H1.lean
+actual blob 12047650013402f4ccaef8dc9de49e76577ba67f:
+conj_symm, det_conj, adjSq_conj, vkey_conj,
+exists_monotone_vkey, det5Sub, adjSq_mkMat, checkMat_w0..6.
+Private source lemmas need generalization/replay, not
+assumed imports. Older primary Graham–Sloane
+https://mathweb.ucsd.edu/~ronspubs/84_03_anti_hadamard.pdf
+2646 lower bound, not exact ceiling. Public exact root
+reports order9 max16843, not proven here. 
+REMAINING OBLIGATION: order8 finite verifier coverage and
+score comparison in Lean; order9 exact exhaustive replay,
+general n≥10 classification. 
+NEXT MOVE: all-parent rank1/rank2 finite verifier, not just
+maximizers; port order6 conjugacy/evaluator with extra
+adjacency rigidity discriminator only when user assigns worker.
+
+============================================================================
+
+# 04 squares-are-p-for-p-4-rudin-p-0098
+Page: https://lefttosolve.com/p/squares-are-p-for-p-4-rudin-p-0098
+R4-A04 — unbounded thick-block Λ(4) class on macroscopic
+annulus. R3 used short-block results but bounded number
+of separated blocks; here K→∞ is explicit.
+Fix 0<γ<1, H=floor(M^γ), K=floor(c(M/H)^(1/4)), c>0
+small absolute. Choose K starts M_i in [M,2M], one in each
+bin [M+(i−1)M/K, M+(i−1)M/K+M/(3K)].
+Greedily choose so all unordered pair centers M_i²+M_j²
+(i≤j) separated by >12MH. At kth insertion x in bin k,
+collision of x²+M_i² or 2x² with an old-pair center
+excludes O(H) integer x (monotone derivative≥2M).
+There are O(k³) comparisons. New-vs-new centers are
+already separated: old start separation≥2M/(3K) implies
+their squared separation≫M²/K≫MH; 2x² vs x²+M_i²
+also. Bin length M/(3K) dominates O(K³H) if c small.
+Thus greedy succeeds for M large.
+Each root block [M_i,M_i+H] has uniform local Λ4
+constant Bγ from Wang–Xiong arXiv:2612.14403v1
+https://arxiv.org/html/2612.14403v1 Thm1.2/Prop1.4
+(actual statement read: uniform 16(1−γ)^−1/4).
+For γ≤1/2 elementary Sidon range already suffices.
+Put F_i(t)=Σ_{n in block i} a_n e(n²t).
+Fourier support of F_i F_j lies in interval from
+M_i²+M_j² of width≤10MH, disjoint for unordered pairs.
+Parseval on square of sum gives
+ ||Σ F_i||₄⁴=Σ||F_i||₄⁴+4Σ_{i<j}||F_iF_j||₂²
+ ≤2(Σ||F_i||₄²)^2 ≤2 Bγ⁴ (Σ |a_n|²)^2.
+If pair-sum interval overlap≤R instead of disjoint,
+Cauchy at each frequency gives extra R factor in fourth
+power, i.e. (2R)^1/4 Bγ norm bound.
+Total support cardinal in root-index coordinate
+~ K H ~ M^((1+3γ)/4). For every fixed η>0 choose
+γ>max(0,1−4η/3) (less than1) to obtain Ωη(M^(1−η))
+roots in a macroscopic annulus with uniform Λ4.
+For each fixed β<1 no bounded number of root intervals
+of width M^β cover all starts: each covers
+O(1+K M^(β−1)) starts, negligible fraction.
+This extends bounded short-block class; for all γ<1/2
+independent elementary local Sidon proof, for larger γ
+uses cited recent preprint (not independently formalized).
+Further recent primary Lewko https://arxiv.org/html/2612.14190v1
+reports log^(1/2) unconditional K4 and sharp log^(1/4)
+under GRH via Gauss-sum orbit inequality; don't conflate
+that conditional upper with Wang–Xiong reported result.
+The arbitrary coefficient full support problem remains.
+REMAINING OBLIGATION: uniform Λ(p) for ALL square
+frequency coefficients p<4, not structured subfamilies.
+NEXT MOVE: replace pair-sum disjointness by controlled
+weighted overlaps for mixed blocks; use finite Fourier
+Gram receiver to isolate actual cancellation.
+
+============================================================================
+
+# 06 Erdos1137.erdos_1137
+Page: https://lefttosolve.com/p/Erdos1137.erdos_1137
+R4-A04 — quantitative record-scale sufficient obstruction
+using growing-order prime-window factorial moments.
+Let X→∞, H=floor(a log²X) with 0<a<1/2; choose central
+prime p in (X,2X], W(p)=# other primes in [p−H,p+H].
+M_j=average over centers of binom(W,j); λ=2H/log X.
+Take odd K~C log X, C sufficiently large, and assume
+for j≤K the strong relative estimates
+ |M_j−λ^j/j!|≤δ_X λ^j/j!, δ_X=o(X^(−4a)).
+By odd Bonferroni,
+ Pr(W=0)≥Σ_{j=0}^K(−1)^j M_j.
+Compare to exp(−λ): Taylor truncation error ≤λ^(K+1)/(K+1)!,
+moment comparison total ≤δ_X exp(λ). Stirling gives
+first=o(X^−2a) if C log(C/(2ea))>2a; second=o(X^−2a).
+Therefore isolated centers fraction≥(1−o(1))X^−2a,
+count≫X^(1−2a)/log X→∞. Each has both adjacent gaps>H.
+If in addition cofinal Cramér upper record D(3X)≤B log²X
+for gaps starting below 3X, then at index cutoff covering
+centers in (X,2X] the public max adjacent-product ratio
+≥(a/B+o(1))², disproof. (Ensure cutoff includes both
+gaps; Bertrand or choice of cutoff below 3X suffices
+for large X.) These hypotheses are NOT established.
+The literal power-level Poisson moment precision may
+itself be unrealistic due singular-series/lower-order
+corrections; better carrier is corrected model with
+positive alternating sum ≫X^(−2a+o(1)) and combined
+arithmetic alternating moment error o(main). Fixed-order
+Hardy–Littlewood and Cramér upper alone are insufficient.
+Primary fresh Ding–Li–Zhang
+https://arxiv.org/html/2612.11137v1 Thm1.4 reports
+positive proportion of primes with both gaps>C log p
+for EVERY FIXED C; no uniform C∼log X. Bank–Ford–Tao
+https://link.springer.com/article/10.1007/s00222-023-01199-0
+refined random models, not theorem on actual prime record.
+R4-A05 — unconditional moment barrier for normalized
+gap-products. D_N=max_{n<N} d_n. Each product≤D_N²
+and d_{n−1}≤D_N (natural subtraction at n0).
+For any fixed q≥1,
+ (1/N)Σ_{n<N}(d_nd_(n−1)/D_N²)^q ≤
+ (Σ_{n<N} d_n)/(ND_N) ≪ log p_N / D_N→0,
+using classical PNT and large gap lower bound growing
+faster than log p_N. For clarity y∈[0,1] implies y^q≤y.
+Bad-index count with product≥εD_N² is O(p_N/(εD_N)).
+Thus even simultaneous vanishing of every fixed averaged
+moment coexists logically with rare large maxima. It does
+not prove root. R3 exact centered-isolation receiver and
+record lower remain unchanged.
+REMAINING OBLIGATION: actual exclusion (or presence)
+of paired near-record gaps at cofinal cutoffs.
+NEXT MOVE: controlled alternating growing-window
+factorial moments including singular-series terms,
+or structural comparison with single record scale.
+
+============================================================================
+
+# 07 Erdos890.erdos_890.parts.a
+Page: https://lefttosolve.com/p/Erdos890.erdos_890.parts.a
+R4-A06 — k=2 exact limit-budget classification and
+unconditional upper from classical generalized Chen.
+For n≥3 budget=1 iff even member is 2^a, odd member
+q^u=2^a±1 with q odd prime. Both a,u≥2 implies adjacent
+perfect powers; Catalan–Mihăilescu leaves only 8,9.
+Hence except finite n, budget=1 iff actual primes
+2^a±1 (Mersenne with a prime, Fermat with a power of2).
+So liminf=1 iff infinitely many Mersenne OR Fermat primes.
+Primary https://doi.org/10.1515/crll.2004.048.
+For arbitrary k use R1 n=(k!)² t+1, fixed M=(k!)²,
+quotients L_i=(M/(i+1))t+1. Small-prime valuations exactly
+those of i+1 for p≤k, since M/(i+1) divisible by all
+such primes. Forms admissible: p≤k no roots; p>k at most
+k roots. Large-prime distinct-factor budget ≤Ω(product).
+Generalized Chen for two admissible linear forms gives
+cofinal budget≤3 (explicitly recorded r2=3 in Maynard,
+https://arxiv.org/pdf/1205.4610). Thus k=2 exact liminf
+values only1,2,3; 3 iff requested k=2 bound fails, 1 iff
+Mersenne/Fermat infinitude, 2 intermediate. For k=3,
+Maynard https://arxiv.org/abs/1205.5021 r3=7; prior
+https://arxiv.org/pdf/1205.4610 Thm2.1 gives r4..10
+=11,15,18,22,26,30,34. Genuine literature near-prime
+budgets, no proof ≤k. Earlier R3 Lau upper O(k log k)
+retained for growing k.
+
+R4-A07 — fixed smooth-coefficient rows and exponent rigidity.
+Let L=lcm(1,...,k−1). For p≤k, at most ONE row can have
+v_p(n+i)>floor(log_p(k−1)); otherwise p^v divides nonzero
+gap<k. Therefore ≤π(k) rows have S-smooth part not
+dividing L. For all sufficiently large n, S-unit finiteness
+from R2 precludes two smooth rows; budget≤k forces all rows
+except possibly one smooth and one with two large primes
+to have exactly one large prime. Smooth row (if any) itself
+has S-part n+i>L and is one of exceptional rows above.
+Thus at least k−π(k)−1 rows have both s_i|L and exactly
+one large prime, n+i=s_i q_i^{e_i}. Finite pigeonhole
+fixes shifts and coefficients along cofinal subsequence,
+so these are prime-power affine forms on fixed CRT progression.
+For any triple of fixed-coefficient rows with all e_i
+even, product divided by C=s_i s_j s_l is a square;
+polynomial has 3 simple roots. Baker/Siegel gives finite
+integral solutions. Finite union over choices; at most
+two even exponents among these rows for large good blocks.
+Stronger: if TWO exponents have common divisor d≥3,
+  (n+i)(n+j)/(s_i s_j)=(q_i^(e_i/d)q_j^(e_j/d))^d.
+Fixed rational polynomial with two simple roots; Bilu
+et al. Cor2.5
+https://www.impan.pl/shop/publication/transaction/download/product/83311
+(actual statement read) combines Schinzel–Tijdeman (variable
+exponent bound) and Baker (fixed exponent) to give finite
+effective x∈Z, y∈Q, d>2 solutions. So any two fixed
+bounded-coefficient row exponents have gcd≤2 on all
+sufficiently large good blocks, excluding shared odd higher
+exponent even when that exponent varies. At least
+k−π(k)−3 bounded-coefficient rows have odd exponent if
+positive; odd exponents may still exceed1. Does not
+force primality. R3 primitive prime order filters survive.
+REMAINING OBLIGATION: cofinal budget≤k; even k=2
+requires eliminating possible liminf3.
+NEXT MOVE: exploit fixed CRT coefficient prime-power
+forms and coprimality of higher exponents, not unsupported
+replacement of the multirow budget by separate prime hits.
+
+============================================================================
+
+# 08 Erdos1184.erdos_1184
+Page: https://lefttosolve.com/p/Erdos1184.erdos_1184
+R4-A04 — exact full-period high moments and transfer to
+finite intervals for truncated signed inclusion-exclusion.
+Fix M>1, T=k^M, squarefree d≤T with all prime factors>k.
+Let N_d(n)=Σ_{i=1}^k 1_{d|n+i};
+ E_D(n)=Σ_{1<d≤D,k-rough sf} μ(d)(N_d(n)−k/d), D≤T.
+On common primorial period, CRT covariance for d,e with
+g=gcd(d,e), r=k mod g is exactly r(g−r)/(de) (R3 #84
+finite Gram); g=1 gives0, g>1 means g>k so r=k.
+Thus Var≤k Σ g/(de)≪_M k by g=Σ_{s|g}φ(s),
+factor out s and use reciprocal mass of k-rough sf d≤T
+bounded C_M via Mertens harmonic sum and ≤M factors.
+New stronger moments: let Z_{p,i}=1_{p|n+i}−1/p.
+Expand each centered product in E_D:
+ E_D=Σ_i Σ_{∅≠J, ∏_{p∈J}p≤D} c_J ∏_{p∈J} Z_{p,i},
+ |c_J|≤C_M by reciprocal sum over supersets. Independence
+across distinct primes on full period. For integer r≥1,
+in 2r moment expansion nonzero terms need each prime
+appearing in ≥2 factor slots. A prime appearing at g
+distinct row labels has absolute joint centered moment
+≤C_r p^−g: it hits at most one row because p>k, whose
+probability is 1/p, all other row factors size1/p; no
+hit gives same or smaller bound. Fix equality-pattern of
+rows and prime slots (finitely many by M,r). Incidence
+bipartite graph with R row vertices, P prime vertices,
+E edges. Summing row labels costs k^R; for each prime
+degree g≥1, sum_{k<p≤k^M} p^−g≪_M k^(1−g), including
+g=1 via Mertens. Thus pattern costs O(k^(R+P−E))
+≤O(k^number of components)≤O(k^r), each component has
+at least 2 original slots (every prime repeated and
+all slots nonempty). Hence
+ E_period |E_D|^(2r)≪_{M,r} k^r.
+Fourier expansion of E_D^r has denominators≤D^r;
+coalesce identical frequencies, Parseval total squared
+coefficients≪k^r. Large sieve (Montgomery–Vaughan,
+https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf)
+with circular distance≥D^(−2r) yields, uniformly any
+X consecutive starts,
+ Σ |E_D(n)|^(2r)≪_{M,r}(X+D^(2r)) k^r.
+For r=1, D≤sqrt X, truncated discrepancy/k mean-square
+O(1/k), stronger quantitative finite transfer. For r≥1,
+D≤X^(1/(2r)), number of large truncated errors |E_D|≥εk
+is O(X/k^r). Need o(k) when X~k^α, i.e. r>α−1,
+but nontrivial D>k forces r<α/2, incompatible α≥2.
+Thus even high moments with naive spacing cannot close.
+Actual high divisor term via switch d|m↔m=ad:
+ Σ_{d>D} μ(d)N_d =
+ Σ_{a≤(n+k)/D} Σ_{max(D,n/a)<d≤(n+k)/a, P^−(d)>k} μ(d)
+with upper d≤T and squarefree convention (μ handles).
+Subtract floor main term separately. For D~sqrt X and
+α≥2 many intervals length k/a≤1, individual PNT not
+adequate. Need aggregate signed cancellation.
+
+R4-A05 — full-period CRT concentration at WRONG density.
+Uniform n modulo ∏_{k<p≤k^M} p gives independent choice
+for each prime: one of k positions with probability1/p
+each, or none. U=#unhit positions. E U=k∏(1−1/p)~k/M
+by Mertens, NOT kρ(M) in general (e.g. M=2).
+Changing one prime placement alters U by at most1.
+Doob martingale revealing primes has conditional increment
+range≤1, conditional variance≤k/p (compare conditional
+expectation for none); total variance≪_M k. Freedman
+inequality https://doi.org/10.1214/aop/1176996452 gives
+Pr(|U−EU|≥εk)≤2 exp(−c_{M,ε}k). Explains why even
+full-period exponential concentration at independent
+residue model is wrong for Dickman. On n+k≤k^M sieve
+indicator equals smoothness, but initial polynomial
+segment is tiny relative to full primorial, integer
+size constraints are essential. Do NOT infer arithmetic
+pointwise result from this model.
+
+R4-A06 — uniform smooth cutoff stability. For y≤k,
+difference between y- and k-smooth counts on ANY length
+k interval ≤Σ_{y<p≤k}(floor(k/p)+1)
+≤k Σ_{y<p≤k}1/p+π(k). If log y/log k→1 from below
+(e.g. y=k exp(−sqrt(log k))), this is o(k) uniformly;
+fixed β<1, y=k^β, bound log(1/β)+o(1) relative.
+If k≤y≤k(log k)^γ, γ<1, each p>k hits at most one
+position, π(y)−π(k)=o(k). Exact root equivalent to
+perturbed asymptotically equal thresholds; a sequence
+β↑1 of pointwise threshold versions suffices by monotone
+squeeze/Dickman continuity. R3 simultaneous density-one
+theorems remain weaker than all starts.
+REMAINING OBLIGATION: signed large-divisor cancellation
+and o(k) exceptional-start count uniformly, not o(X).
+NEXT MOVE: weighted large sieve exploiting denominator
+structure or genuine divisor-switch cancellation; cutoff
+smoothing now allowed without changing root.
+
+============================================================================
+
+# 09 Erdos686.erdos_686
+Page: https://lefttosolve.com/p/Erdos686.erdos_686
+R4-A06 — reconstruct classical fixed-length finiteness
+for EVERY fixed k≥3,N>1 (R3 only even square case effective).
+P_k(z)=∏_{i=1}^k(z+i), X=2m+k+1,Y=2n+k+1,
+F_k(z)=∏_{i=1}^k(z+2i−k−1), equation F_k(X)=N F_k(Y).
+Leading form X^k−NY^k has k distinct complex slopes and
+no singularity at infinity (derivative in X nonzero).
+Each irreducible Q-factor of degree d has d distinct
+smooth infinity points (leading form divides product).
+If infinitely many witnesses, one fixed Q-factor has
+infinitely many integral points and is geometrically
+irreducible (otherwise Q-points lie in finite intersections
+of conjugate geometric factors). Positive witnesses
+X/Y→λ=N^(1/k)>1 so contains real slope λ.
+d=1 impossible: X=λY+b; compare Y^(k−1) gives b=0;
+F=z^k+c z^(k−2)+..., c=−(1/2)Σ_i(2i−k−1)²≠0,
+so compare Y^(k−2): λ²=1 contradiction.
+d=2 for odd k impossible: only one real slope, second
+must real by conjugation if factor defined over Q.
+For even k≥4, a degree-two factor must use both ±λ.
+F even, involutions X→−X and Y→−Y preserve curve and
+exchange these slopes. Smoothness at infinity ensures
+each slope belongs to unique component, hence quadratic
+factor invariant under both after normalizing X² coeff1:
+ X²−λ²Y²+C. Write F(X)=f(X²), f degree k/2≥2 with
+distinct positive real roots {(2i−k−1)²:i>k/2}.
+Factor divisibility gives f(λ²Z−C)=N f(Z), thus
+affine map z↦λ²z−C permutes f roots, impossible: diameter
+strictly increases. Therefore d≥3 always. Siegel integral
+point theorem with ≥3 points at infinity yields finiteness.
+Classical exact result already stated by Erdős–Straus,
+On Products of Consecutive Integers (1977), introduction:
+https://renyi.hu/~p_erdos/1977-18.pdf#page=1
+attributes fixed k≥3,t>1 finiteness to Thue–Siegel;
+this is reconstructed paper receiver, NOT novel theorem.
+No effective bound in general or uniformity over k.
+k=2 Pell exception genuine. R3-09-supplement shows k=4
+adds no multipliers; preserve this reduction.
+
+R4-A07 — elementary explicit finite perfect-kth multiplier
+slice: N=R^k integer R>1. For z>k−1, F(z)/z^k
+=∏_{positive a}(1−a²/z²) strictly increasing (k≥2).
+F(RY)>R^k F(Y); monotonicity F yields X<RY.
+Let A=k−1. By paired factors, including central z for odd k,
+(z²−A²)^(k/2)≤F(z)≤z^k; hence X≥R sqrt(Y²−A²).
+Integer difference gives
+ 1≤RY−X≤R A²/[Y+sqrt(Y²−A²)]<R A²/Y,
+so Y<R(k−1)². Finite explicit search at every fixed k
+with this multiplier; does not bound k. Improves R3
+cubic perfect-root slice to arbitrary k.
+
+R4-A08 — unbounded-length structural restriction.
+m≥n+k, N=P_k(m)/P_k(n)≥[(n+2k)/(n+k)]^k.
+Use log(1+t)≥t/(1+t) to obtain n≥k²/log N−2k.
+For k≥8 log N this implies n≥6k, and
+m+1≤N^(1/k)(n+k)≤(8/7)(n+k), so m+k≤1.5 n−1<2(n+1).
+If denominator interval contains prime q>n, divisibility
+P_k(n)|P_k(m) forces a multiple of q in disjoint upper
+interval, impossible since next multiple≥2q>m+k.
+If numerator contains prime q>P^+(N), it is >n+k,
+cannot divide denominator, contradiction too.
+Thus for k≥max(8 log N,P^+(N)) both blocks must be
+prime-free. Again Erdős–Straus primary includes related
+stronger finite conditional result p.8; local proof
+clarifies prime-window restriction, not novel claim
+or proof controlling such windows for all k.
+REMAINING OBLIGATION: square multipliers missed at
+length2 must have witnesses length3 or k≥5, or exclude
+every length for one multiplier. Fixed k finite is
+not uniform in k.
+NEXT MOVE: exploit prime-free joint windows and
+effective perfect-power slices; retain exact spacing.
+
+============================================================================
+
+# 10 three-equal-sums-of-cubes
+Page: https://lefttosolve.com/p/three-equal-sums-of-cubes
+R4-A07 — new projection-orbit modular sieve for mean-gap
+candidates, independent of large section estimates from
+R03-10-supplement.txt (latest concurrent paper/unchecked
+Lean draft preserved). Same notation as supplement:
+u=t−1, a,b,c positive; m=(c−a)/2, d=b−(a+c)/2,
+x=db−m², h=m−x². Small branch d²<m gives x=floor sqrt m
+and 0<h<x (BX10x, already developed in previous branch).
+We only use THIS scope, not a proof all hits small.
+For p>3 prime p≡2 mod3, cubing permutes F_p. Thus for
+each (u,b)∈F_p², N=u³+b³ gives uniquely
+ a=cuberoot(N−(u+1)³), c=cuberoot(N−(u−1)³).
+Then m=(c−a)/2,d=b−(a+c)/2,x=db−m²,h=m−x² mod p.
+Define S_p image of (u,b)↦(x,h). Every true collision
+reduces to some such row. The involution (u,b)↦(−u,−b)
+takes (a,c)↦(−c,−a), so m↦m,d↦−d,x,h unchanged.
+Only fixed point is u=b=0, hence
+  |S_p|≤(p²+1)/2.
+This modular exclusion uses symmetry of all three
+representations, not just individual gap prime supports.
+For W product of s such primes, CRT gives exactly
+∏_p |S_p| residue pairs modulo W and any candidate x,h
+lies in them. Let m≤M with X=floor sqrt M and h in (0,x).
+For W≤X, counting in enclosing square [1,X]^2 gives
+ #{admissible means}≤(X/W+1)^2 ∏|S_p|
+ ≤4X²·2^(−s)∏(1+p^−2).
+Fixed W and then s→∞ gives density zero of modularly
+surviving mean candidates (Dirichlet infinitude suffices).
+Quantitatively take p≤log X, p≡2 mod3 using standard
+fixed-modulus PNT:
+ log W~(log X)/2, s~log X/(2 log log X), so W≤X.
+Hence small-branch actual mean count per M is at most
+  M exp(−(log 2/4+o(1)) log M/log log M).
+This is a nontrivial analytic count of potential mean hits
+without polynomial coefficient height cost; it does NOT
+show there are no unbounded hits or prove MeanSeparation.
+See fixed-modulus PNT formulation
+https://kskedlaya.org/ant/chap-primes-in-ap.html.
+ 
+R4-A08 — exact modular mask computation in integer JS.
+Trial primes p≡2 mod3 up to251, unique cube-root table.
+All arithmetic below exact 2^53 range. Table p:|S_p|:
+5:9, 11:44, 17:110, 23:209, 29:327, 41:660, 47:846, 53:1102, 59:1351, 71:1969, 83:2729, 89:3124, 101:3995, 107:4451, 113:5018, 131:6752, 137:7386, 149:8698, 167:11009, 173:11794, 179:12597, 191:14331, 197:15205, 227:20286, 233:21298, 239:22420, 251:24794.
+Each bound |S_p|≤(p²+1)/2 checked, independently checked
+the involution for all enumerated u,b. Algorithm:
+ for p, for u,b=0..p−1:
+   N=(u³+b³) mod p;
+   a=root[(N−(u+1)³) mod p]; c=root[(N−(u−1)³) mod p];
+   m=(c−a)*(p+1)/2 mod p;
+   d=b−(c+a)*(p+1)/2 mod p;
+   x=db−m² mod p; h=m−x² mod p; add (x,h) to mask.
+For 1≤m≤10,000,000 with x=floor sqrt m, 1≤h<x,
+4,996,136 starting means tested only modular masks.
+Successive survivors by primes listed in order:
+1798075,653623,248424,98338,38233,14994,5694,2256,
+845,332,155,59,20,7,4,1,1,1,0,0,0,0,0,0,0,0,0.
+No mean survives first 19 primes (p=167); exact finite
+exclusion of small branch up to10^7 by modular mask ALONE.
+Previous user's branch already excluded through10^10
+by stronger integer tests; this smaller replay provides
+an independent simpler projector and quantitative density
+bound, not an improved finite ceiling. No imports,
+signs or compiled source claimed; separate branch
+supplement and existing draft left untouched.
+REMAINING OBLIGATION: uniform MeanSeparation, actual
+nonexistence in small and large branches, or positive
+collision. Sparse admissible means ≠ no means.
+NEXT MOVE: exploit projected masks at prime powers or
+joint arithmetic denominator constraints on surviving
+(x,h); independent modular sieve is compatible with
+existing exact square test and native endpoint plan.
+
+============================================================================
+
+# 11 legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+Page: https://lefttosolve.com/p/legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+R4-A04 — exact dilation propagation of exceptional gaps.
+Write T_H(a,a+d)=Σ_{x=1}^H χ((x+a)(x+a+d)) over F_p,
+d≠0. Partition x by residues r=1,...,u, x=r+u j for
+1≤u≤H<p. Since χ(u²)=1, each class equals
+ T_{L_r}((a+r)/u−1,(a+r+d)/u−1),
+ L_r∈{floor(H/u),ceil(H/u)}. If |T_H|≥δH, then for
+EVERY u≤U≤H some class has |T_{L_r}|≥δL_r.
+Thus failure at length H~p^α entails inverse segment
+ {d/u:1≤u≤p^γ}
+of DISTINCT exceptional gaps at shorter lengths β<α−γ,
+same δ, because u→d/u injective mod p. This strengthens
+R3 almost-all-gap bound: an actual exception cannot be
+isolated under dilation. Need exclude entire inverse
+segments from sparse exception sets rather than prove
+empty via their global cardinality only.
+
+R4-A05 — many bad starts per dilated gap.
+If u≤H/2, choose sign of full sum. Classes with signed
+sum≥δ L_r/2 account for ≥δH/2 total length (all sums
+bounded by L_r), so ≥δu/4 good classes, since L_r≤2H/u.
+Slide each shorter start by j=0,...,floor(δ floor(H/u)/8)
+and use |T_L(a+j,b+j)−T_L(a,b)|≤2j. Then
+ |T_L|≥δ L/4. Grid mapping (r,j) to start
+ (a+r)/u−1+j injective mod p since r+u j integer in an
+interval shorter than H<p, distinct for distinct grid
+indices (regard length types separately to be safe).
+If δ floor(H/u)≥8, gives Ω(δ²H) distinct bad (start,length)
+points for EACH u; not only one and not merely shorter
+sliding count H/u. Combined over distinct gaps, exact
+structured rectangle target for weighted moments.
+R3 global exceptional-gap count O(p^(1−β+o(1))) alone
+can't exclude inverse segment size p^γ since β+γ<α<1/2;
+generic global moment term p still dominates H U≤H²<p.
+Primary Bourgain–Kowalski–Shparlinski short polynomial
+sums https://arxiv.org/abs/1308.4803v2 §4 and previous
+moment bounds indexed. No arbitrary-gap savings established.
+REMAINING OBLIGATION: exclude full multiplicative inverse
+segments and propagated start grid from actual bad gaps,
+or direct uniform bound for all d≠0.
+NEXT MOVE: exploit joint structured arithmetic of d/u
+and starts (a+r)/u instead of generic unweighted moments.
