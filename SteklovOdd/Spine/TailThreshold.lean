@@ -100,6 +100,6 @@ theorem tailMass_of_antisymm {f : ℝ → ℝ} (hf : Continuous f) (t : ℝ)
   rw [tailMass_fold hf, ← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro x _
-  rw [h, neg_sq, two_mul]
+  simp only [h, neg_sq, two_mul]
 
 end SteklovOdd

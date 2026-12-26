@@ -97,6 +97,9 @@ import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
 import Spine.OddTail
+import Spine.OddTailOrder
+import Spine.PairBound
+import Spine.ParitySplit
 import Spine.Penultimate
 import Spine.PenultimateCubic
 import Spine.ProfileBounds
@@ -118,6 +121,7 @@ import Spine.ScaleSlope
 import Spine.ScaleWeights
 import Spine.SecantSupport
 import Spine.Sector
+import Spine.SeriesEnergy
 import Spine.SeventhGrid
 import Spine.SeventhLeft
 import Spine.SeventhPair
