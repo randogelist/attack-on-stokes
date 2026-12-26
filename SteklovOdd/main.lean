@@ -349,6 +349,8 @@ theorem target_of_finite_core_and_rigidity
             volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
   target_of_finite_excess_and_rigidity h.full hrigid
 
+#print axioms oddCosRecip_div_at_zero
+#print axioms finiteExcess_short
 #print axioms cosineFraction_gain
 #print axioms excessCost_blocks
 #print axioms halfSeries_tail_tolerance

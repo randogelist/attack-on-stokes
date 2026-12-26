@@ -43,6 +43,7 @@ import Spine.EighthSine
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.EndpointFlat
+import Spine.EnvelopeBudget
 import Spine.ExcessApprox
 import Spine.ExcessSlope
 import Spine.ExcessSplit
@@ -89,6 +90,9 @@ import Spine.HalfSector
 import Spine.HalfTrace
 import Spine.HalfTransfer
 import Spine.HalfWeight
+import Spine.HarmonicEnvelope
+import Spine.HarmonicProduct
+import Spine.HarmonicTrial
 import Spine.HeadSquare
 import Spine.HeadTrace
 import Spine.InteriorConcavity
@@ -113,6 +117,7 @@ import Spine.MixedTail
 import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
+import Spine.OddHarmonic
 import Spine.OddTail
 import Spine.OddTailOrder
 import Spine.PairAll
@@ -161,6 +166,7 @@ import Spine.SeventhPair
 import Spine.SeventhSine
 import Spine.SharpDefect
 import Spine.SharpProfile
+import Spine.ShortMass
 import Spine.SineCubic
 import Spine.SineScaling
 import Spine.SixthPair

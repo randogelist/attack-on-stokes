@@ -1,4 +1,5 @@
 import Spine.PairAll
+import Spine.ShortMass
 import Spine.TracePerturb
 import Spine.TailWindow
 
@@ -12,6 +13,7 @@ open Set
 
 def CoreTrace (t : ℝ) (v : ℕ → ℝ) (N : ℕ) : Prop :=
   (∃ i ∈ Finset.range N, 2 ≤ i ∧ v i ≠ 0) ∧
+  1 < 48 * (N : ℝ)^3 * t ∧
   ¬ SmallPerturbation t v N ∧
   (firstCoupling t)^2 * halfCost (afterModes v 1) N <
     3 * (1 - cosineFraction t) * halfNormSq (afterModes v 1) N ∧
@@ -63,9 +65,12 @@ theorem coreTrace_of_obstruction {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (v : ℕ
     unfold perturbScale
     linarith only [cosineFraction_gain ht]
   have hb := mul_le_mul_of_nonneg_right hc (halfCost_nonneg v N)
-  refine ⟨?_, ?_, ?_, hb.trans_lt hu.1, hb.trans_lt hu.2.1⟩
+  refine ⟨?_, ?_, ?_, ?_, hb.trans_lt hu.1, hb.trans_lt hu.2.1⟩
   · by_contra hh
     exact h (no_higher_excess ht v hn hh)
+  · apply lt_of_not_ge
+    intro hs
+    exact h ⟨0, _, sq_nonneg _, short_excess ht v hn' hs⟩
   · intro hs
     exact h ⟨0, perturb_excess ht v hn' hs⟩
   · unfold LightRemainder tailAllowance at hg
