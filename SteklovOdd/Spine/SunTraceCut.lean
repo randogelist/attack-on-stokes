@@ -22,12 +22,12 @@ theorem sun_quantile (hf : Measurable f) (ht : 0 < t) (hT : t < μ.real univ) :
   let A := {c : ℝ | ENNReal.ofReal t ≤ μ (F c)}
   have hpos : 0 < ENNReal.ofReal t := ENNReal.ofReal_pos.mpr ht
   have ht' : ENNReal.ofReal t < μ univ := by
-    simpa only [ofReal_measureReal] using
-      (ENNReal.ofReal_lt_ofReal_iff (ht.trans hT)).mpr hT
+    rw [← ofReal_measureReal (μ := μ) (s := univ)]
+    exact (ENNReal.ofReal_lt_ofReal_iff (ht.trans hT)).mpr hT
   have hne : A.Nonempty := by
     by_contra h
     have hu : (⋃ c, F c) = univ :=
-      eq_univ_of_forall (fun x => mem_iUnion.mpr ⟨f x, le_rfl⟩)
+      eq_univ_of_forall (fun x => mem_iUnion.mpr ⟨f x, show f x ≤ f x from le_rfl⟩)
     apply ht'.not_ge
     rw [← hu, hm.measure_iUnion]
     exact iSup_le fun c => le_of_not_ge (fun hc => h ⟨c, hc⟩)
@@ -97,7 +97,7 @@ structure SunLowerCut (μ : Measure ℝ) (f : ℝ → ℝ) (t : ℝ) (E : Set �
   empty : t = 0 → E = ∅
   full : t = μ.real univ → E = univ
 
-theorem sun_lower_cut [NoAtoms μ] (hf : Measurable f) (hμ : 0 < μ.real univ)
+theorem sun_lower_cut [NullSingletonClass μ] (hf : Measurable f) (hμ : 0 < μ.real univ)
     (ht : t ∈ Icc 0 (μ.real univ)) : ∃ E, SunLowerCut μ f t E := by
   rcases ht.1.eq_or_lt with h | hp
   · subst t
@@ -112,10 +112,13 @@ theorem sun_lower_cut [NoAtoms μ] (hf : Measurable f) (hμ : 0 < μ.real univ)
   let L := {x | f x < c}
   let U := {x | f x = c}
   have hL : MeasurableSet L := measurableSet_lt hf measurable_const
-  have hU : MeasurableSet U := measurableSet_eq_fun hf measurable_const
-  have hd : Disjoint L U := disjoint_left.mpr fun _ hl hu => (ne_of_lt hl) hu
+  have hU : MeasurableSet U := hf (measurableSet_singleton c)
+  have hd : Disjoint L U := disjoint_left.mpr fun x hl hu => (show f x < c from hl).ne hu
   have hu : t - μ.real L ≤ μ.real U := by
-    have he : {x | f x ≤ c} = L ∪ U := by ext x; exact le_iff_lt_or_eq
+    have he : {x | f x ≤ c} = L ∪ U := by
+      ext x
+      change f x ≤ c ↔ f x < c ∨ f x = c
+      exact le_iff_lt_or_eq
     rw [he, measureReal_union hd hU] at hh
     linarith
   have hex : ∃ V : Set ℝ, MeasurableSet V ∧ (∀ x ∈ V, ∀ y ≤ x, y ∈ V) ∧
@@ -129,11 +132,10 @@ theorem sun_lower_cut [NoAtoms μ] (hf : Measurable f) (hμ : 0 < μ.real univ)
       (by rw [he]; exact hlt)
     change (μ.restrict U).real (Iio b) ≤ _ at hb
     change _ ≤ (μ.restrict U).real (Iic b) at hb'
-    rw [measureReal_def, measure_Iio_eq_measure_Iic] at hb
+    rw [measureReal_def, measure_congr (Iio_ae_eq_Iic (μ := μ.restrict U) (a := b))] at hb
     have heq : (μ.restrict U).real (Iic b) = t - μ.real L := le_antisymm hb hb'
-    refine ⟨Iic b, measurableSet_Iic, fun _ hx _ hy => hy.trans hx, ?_⟩
-    rwa [measureReal_def, Measure.restrict_apply measurableSet_Iic, inter_comm,
-      ← measureReal_def] at heq
+    refine ⟨Iic b, measurableSet_Iic, fun x hx _ hy => hy.trans (show x ≤ b from hx), ?_⟩
+    rwa [measureReal_restrict_apply measurableSet_Iic, inter_comm] at heq
   obtain ⟨V, hV, hinit, hm⟩ := hex
   refine ⟨L ∪ (U ∩ V), hL.union (hU.inter hV), ?_, ?_, ?_,
     fun h => (hp.ne' h).elim, fun h => (hT.ne h).elim⟩
@@ -145,8 +147,11 @@ theorem sun_lower_cut [NoAtoms μ] (hf : Measurable f) (hμ : 0 < μ.real univ)
     · rcases hy with hy | ⟨he,hy⟩
       · exact Or.inl (hy.trans_eq hx)
       · exact Or.inr ⟨he.trans hx, hinit x hv y hy⟩
-  · exact fun _ _ => ⟨c, fun _ hx => hx.elim le_of_lt (fun h => le_of_eq h.1),
-      fun _ hx => le_of_not_gt (fun h => hx (Or.inl h))⟩
+  · refine fun _ _ => ⟨c, ?_, ?_⟩
+    · rintro x (hx | ⟨hx,_⟩)
+      · exact le_of_lt hx
+      · exact le_of_eq hx
+    · exact fun _ hx => le_of_not_gt (fun h => hx (Or.inl h))
 
 theorem sun_lower_nested {Q : ℝ → Set ℝ}
     (hQ : ∀ t ∈ Icc 0 (μ.real univ), SunLowerCut μ f t (Q t)) :
@@ -182,7 +187,7 @@ theorem sun_lower_continuous {Q : ℝ → Set ℝ}
       Tendsto (fun u => ∫ x in Q (max t u) \ Q (v u), g x ∂μ) (𝓝[S] t) (𝓝 0) := by
     apply hi.tendsto_setIntegral_nhds_zero
     have hc : Continuous (fun u => ENNReal.ofReal (max t u - v u)) :=
-      ((continuous_const.max continuous_id).sub hv).ennreal_ofReal
+      ENNReal.continuous_ofReal.comp (((continuous_const : Continuous (fun _ : ℝ => t)).max continuous_id).sub hv)
     have hl := hc.continuousWithinAt (s := S) (x := t)
     simp only [ContinuousWithinAt, he, max_self, sub_self, ENNReal.ofReal_zero] at hl
     refine Tendsto.congr' ?_ hl

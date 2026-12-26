@@ -226,3 +226,6 @@ import Spine.SunAbelPair
 import Spine.SunTraceCut
 import Spine.SunTraceValue
 import Spine.SunOddL1
+import Spine.SunCompact
+import Spine.SunMomentLimit
+import Spine.SunTraceSelect
