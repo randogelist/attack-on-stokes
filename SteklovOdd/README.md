@@ -2,7 +2,7 @@
 
 [Left to Solve problem](https://lefttosolve.com/p/disk-minimization-conjecture-odd-stecklov-neumann) · [Pinned statement](https://github.com/lefttosolve2/open-math-agents/blob/cd4476e06abe2d40772036019a0513e6e0d4b63c/statements/disk-minimization-conjecture-odd-stecklov-neumann.lean)
 
-This is the precompilation map for the B-Tier proof dated 26 December 2026.
+This map tracks the Lean development of the 26 December 2026 proof plan.
 The upstream identifier spells the name `stecklov`. [Statement](Spine/Statement.lean)
 keeps the definitions and the type of the original endpoint. It records that
 type as a proposition. [main](main.lean) names it `SteklovOdd.Target` and
@@ -31,26 +31,59 @@ entries each have half the mass and half the energy of $h$. All distinct
 entries are orthogonal for both forms. The proof approximates the infimum
 directly with finite sums and requires no minimizer.
 
+### Explicit bounds on the profile
+
+Put $c(α)=α+\sin(πα)/π$. The [exact mass calculation](Spine/CosineBound.lean)
+gives $πα+\sin(πα)$ for the first cosine on the two arcs. Its energy is $π$.
+For $0<α<1$ the following estimates are unconditional.
+
+$$α<c(α)≤F(α)≤\frac{2+c(α)}{3}<1, \qquad F(α)=1/C(α).$$
+
+$$σ_{2r-1}(I_α^{2r})≤r C(α)≤\frac{rπ}{πα+\sin(πα)}<\frac rα.$$
+
+For the [upper bound on the reciprocal](Spine/ProfileGap.lean), split a
+polynomial as $f=h+g$ with $h$ its first cosine. Write $H,T$ for the
+full-circle squared masses of $h,g$. The remaining frequencies are at
+least three, so $E≥H+3T$. The identity
+$2 f^2+2 g^2-h^2=(h+2g)^2$ gives $2B≤(1+c)H+4T$ for the squared mass $B$ of $f$ on the two arcs.
+Thus $B≤(2+c)E/3$ uniformly over all finite profiles. This proves
+$C(α)>1$ even after taking the infimum. [Nested arcs](Spine/ProfileOrder.lean)
+also give monotonicity of $F$ with the prescribed values $F(0)=0$, $F(1)=1$.
+
 ### Conditional comparison and exact statement
 
-[`oddCosRecip`](Spine/ProfileBounds.lean) is $F(α)=1/C(α)$ in the interior
-with prescribed values $F(0)=0$ and $F(1)=1$. Full-circle orthogonality
-gives $C(α)≥1$. The upper construction supplies the trial family internally.
-The previous [general comparison](main.lean) remains available for other
-candidate functions.
+The original strictly concave entry points are preserved. The new
+[main](main.lean) route uses ordinary concavity on the open interval.
+The proof extends the secant inequalities to zero and one using the
+explicit bounds. If the supporting intercept is zero, a positive
+perturbation gives strictly increasing cuts. Taking the sharp scalar
+bound over all larger denominators removes that perturbation.
 
-| Entry in [main](main.lean) | Hypotheses beyond the index and set conditions | Conclusion |
+| Entry | Inputs beyond the set and index conditions | Conclusion |
 |---|---|---|
-| `profile_comparison` | Strict concavity of $F$ and `ProfileReflection` | The symmetric competitor minimizes the eigenvalue. Equality fixes its value at $r C(α)$. |
-| `profile_symmetric_value` | Same two inputs | $σ_k(I_α^{2r})=r C(α)$ by applying comparison to the symmetric set itself. |
-| `profile_symmetric_scaling` | Same two inputs | $σ_k(I_α^{2r})=r σ_1(I_α^2)$ including the case $r=1$. |
-| `target_of_oddCosProfile` | Both inputs and geometric rigidity at $r C(α)$ | The exact proposition including the two null differences. |
+| [`oddCosRecip_concaveOn_closed`](Spine/InteriorConcavity.lean) | Interior concavity | Concavity on the closed interval. The same file gives a positive lower bound on each interior secant slope. |
+| [`reflectedBound_of_mirror`](Spine/MirrorBound.lean) | Measurability and `MirrorInequality Γ` | `ReflectedBound` with a concrete energy density for each polynomial. |
+| `profile_lower` | Closed-interval concavity and `ProfileReflection` | $r C(α)≤σ_k(Γ)$ for $k+1=2r$. |
+| `profile_symmetric_scaling_of_concave` | Same two inputs | $σ_k(I_α^{2r})=r σ_1(I_α^2)$ including $r=1$. |
+| `target_of_mirror` | The three obligations below | The original comparison and rigidity up to both null differences. |
 
 Three proof obligations remain on this route.
 
-1. Prove strict concavity of the fixed finite-profile reciprocal. The [secant proof](Spine/SecantSupport.lean) then supplies a nonnegative supporting slope and a positive intercept without a derivative assumption.
-2. Prove [`ReflectedBound`](Spine/SectorPartition.lean) for every admissible boundary set and finite trace. Construct the angular energy density and justify the reflected local estimate, including empty and full fractions.
-3. Prove rigidity at the common value. The local equality cases must yield a single rotation, up to both stated null differences.
+1. Prove ordinary concavity of `oddCosRecip` on $(0,1)$.
+2. Prove [`MirrorInequality`](Spine/MirrorBound.lean) for each admissible set. For the even pullback of a zero-mean trace on a sector with $0<t≤1$, its weighted squared mass must be at most $2F(t)$ times the original sector energy. The full fraction is included. Empty sectors are handled in [EmptySector](Spine/EmptySector.lean).
+3. Prove that attaining $r C(α)$ forces a rotation of the symmetric set up to null sets. The weaker concavity input for comparison leaves this equality analysis open.
+
+## Profile and reflection modules
+
+| Computation | Modules |
+|---|---|
+| Common frequencies, continuous periodic energy and polar integral of squares | [AngularDefs](Spine/AngularDefs.lean), [AngularPositive](Spine/AngularPositive.lean) |
+| Integral over a whole period equals the Fourier energy | [AngularTotal](Spine/AngularTotal.lean) |
+| Affine reflection, empty sectors and normalized local estimate | [AngularTransport](Spine/AngularTransport.lean), [EmptySector](Spine/EmptySector.lean), [MirrorBound](Spine/MirrorBound.lean) |
+| First cosine and closed upper bound | [CosineWindow](Spine/CosineWindow.lean), [CosinePrimitive](Spine/CosinePrimitive.lean), [CosineBound](Spine/CosineBound.lean) |
+| First-frequency loss and the higher-frequency estimate | [CosineFraction](Spine/CosineFraction.lean), [CosineTail](Spine/CosineTail.lean), [MassDefect](Spine/MassDefect.lean), [ProfileGap](Spine/ProfileGap.lean) |
+| Monotonicity and endpoint extension | [ProfileOrder](Spine/ProfileOrder.lean), [InteriorConcavity](Spine/InteriorConcavity.lean) |
+| Supporting lines and the limiting comparison | [WeakSupport](Spine/WeakSupport.lean), [WeakLower](Spine/WeakLower.lean) |
 
 ## Upper trial modules
 
@@ -83,17 +116,21 @@ does not certify the conjecture.
 
 ## Native work records
 
-The latest [native build](https://github.com/randogelist/test/actions/runs/51886563823/job/160418081488)
-finished with exit code 0 and no Lean warnings at [4ca4aa27](https://github.com/randogelist/attack-on-stokes/tree/4ca4aa275678eabe35f481984a9333b5a16f8f5f/SteklovOdd).
-The [immutable request](https://github.com/randogelist/test/blob/adc8e927625cb163222e50e6c664dba8ab7ed651/requests/steklov-cosine-e01-4ca4aa27-r1.json)
-selected `+main:leanArts` on `leaner-e-01`. This revision contains 41 Lean
-files, 160 public theorems, 24 private lemmas and 27 signature checks.
-It adds 15 modules and 76 public theorems to the previous aggregate.
-The final job rebuilt `Spine.SecantSupport`, `Spine.ProfileBounds`, `Spine`
-and `main` and reused compatible dependencies.
+The latest [native build](https://github.com/randogelist/test/actions/runs/51889571218/job/160427670687)
+finished with exit code 0 and no Lean warnings at [7c6a312e](https://github.com/randogelist/attack-on-stokes/tree/7c6a312e8dcdf69495e7835d46bfc3c5a008a243/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/94e286ce24c96ba14615a396fb08f49392eae67e/requests/steklov-gap-e01-7c6a312e-r2.json)
+selected `+main:leanArts` on `leaner-e-01`. This revision contains 58 Lean
+files, 4,398 lines, 218 public theorems, 34 private lemmas and 27 signature
+checks. It adds 17 modules and 58 public theorems over the previous aggregate.
+The final job rebuilt `Spine.CosineFraction`, `Spine.ProfileGap`,
+`Spine.InteriorConcavity`, `Spine` and `main` and reused compatible dependencies.
 
 | Earlier work check | Native result |
 |---|---|
+| [Reflected inequality and cosine bound](https://github.com/randogelist/test/actions/runs/51889173860/job/160426383605) | Leaner 1, build exit 0. |
+| [Radial energy, weak lower bound and order](https://github.com/randogelist/test/actions/runs/51888903912/job/160425544471) | Leaner 1, build exit 0. |
+| [Angular coefficients, transport and supports](https://github.com/randogelist/test/actions/runs/51888751362/job/160425036095) | Leaner 1, build exit 0. |
+| [Finite cosine profile](https://github.com/randogelist/test/actions/runs/51886563823/job/160418081488) | Leaner 1, build exit 0 at [4ca4aa27](https://github.com/randogelist/attack-on-stokes/tree/4ca4aa275678eabe35f481984a9333b5a16f8f5f/SteklovOdd). |
 | [Earlier four-input reduction](https://github.com/randogelist/test/actions/runs/51885168766/job/160413628912) | Leaner 1, build exit 0 at [7a158875](https://github.com/randogelist/attack-on-stokes/tree/7a15887556df810e6823e4ae9c38309803bb1bcb/SteklovOdd). |
 | [Initial aggregate](https://github.com/randogelist/test/actions/runs/51883169203/job/160407152331) | Leaner 1, build exit 0. The unused finiteness hypothesis on `sectorCost` is removed in this revision. |
 | [Trial tools](https://github.com/randogelist/test/actions/runs/51883626996/job/160408660525) | Leaner 1, build exit 0 at [2f19bf21](https://github.com/randogelist/attack-on-stokes/tree/2f19bf21bd6e49aaac60b5ff38052d1e6a30cb9f/SteklovOdd). |
