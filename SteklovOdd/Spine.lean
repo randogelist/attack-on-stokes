@@ -54,6 +54,8 @@ import Spine.FullCosine
 import Spine.GridSecants
 import Spine.GrowingEdge
 import Spine.GrowingGrid
+import Spine.HalfBox
+import Spine.HalfPolar
 import Spine.HeadSquare
 import Spine.HeadTrace
 import Spine.InteriorConcavity
