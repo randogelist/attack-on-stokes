@@ -60,4 +60,10 @@ theorem finiteExcess_two {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (v : ℕ → ℝ
   obtain ⟨d,q,hq,he⟩ := pair_excess_all ht v
   exact exists_finite_excess ht v 2 (excess_approx v 2 hq he) ε hε
 
+theorem HalfWeight.pair_mass {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1)
+    {w : ℝ → ℝ} (hw : HalfWeight w t) (v : ℕ → ℝ) :
+    centerMass w t 2 v ≤ oddCosRecip t * halfCost v 2 := by
+  obtain ⟨d,q,hq,he⟩ := pair_excess_all ht v
+  exact (hw.center_le_excess ht.1 (continuous_halfSeries v 2) le_rfl d hq).trans he
+
 end SteklovOdd

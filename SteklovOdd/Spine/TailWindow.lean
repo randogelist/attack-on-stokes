@@ -12,7 +12,7 @@ theorem remainder_low_frequency {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) (v : 
       (firstCoupling t)^2 * ((i+1 : ℕ) : ℝ) < 3 * (1 - cosineFraction t) := by
   by_contra hn
   apply h
-  apply lightRemainder_of_support ht
+  apply lightRemainder_of_support
   intro i hi hp hv
   apply le_of_not_gt
   intro hb

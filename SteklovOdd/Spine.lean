@@ -54,6 +54,7 @@ import Spine.FeatureProfile
 import Spine.FeatureTrial
 import Spine.FifthPair
 import Spine.FifthSine
+import Spine.FiniteCore
 import Spine.FiniteExcess
 import Spine.FirstCost
 import Spine.FirstMargin
@@ -172,7 +173,9 @@ import Spine.TailParity
 import Spine.TailThreshold
 import Spine.TailWindow
 import Spine.ThreeMode
+import Spine.TracePerturb
 import Spine.TraceScreen
+import Spine.TraceTruncate
 import Spine.TrialTools
 import Spine.TwoMode
 import Spine.UpperSum

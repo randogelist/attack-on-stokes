@@ -35,7 +35,7 @@ theorem lightRemainder_excess {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (v : ℕ �
   rw [blockRate_allowance ht] at h
   exact ⟨_, mul_nonneg (blockFactor_nonneg ha hp hu) (sq_nonneg _), h⟩
 
-theorem lightRemainder_of_support {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (v : ℕ → ℝ) (N : ℕ)
+theorem lightRemainder_of_support {t : ℝ} (v : ℕ → ℝ) (N : ℕ)
     (hs : ∀ i ∈ Finset.range N, 0 < i → v i ≠ 0 →
       1 ≤ tailAllowance t * ((i+1 : ℕ) : ℝ)) : LightRemainder t v N := by
   unfold LightRemainder halfNormSq halfCost

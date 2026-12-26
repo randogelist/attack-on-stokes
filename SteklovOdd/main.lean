@@ -330,6 +330,37 @@ theorem target_of_finite_excess_and_rigidity
 #print axioms profile_comparison_of_finite_excess
 #print axioms target_of_finite_excess_and_rigidity
 
+/-- Only degree at least three, with a nonzero higher coefficient
+and the explicit energy restrictions in CoreTrace, still needs testing. -/
+theorem profile_comparison_of_finite_core {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (h : FiniteCoreBound) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α) :=
+  profile_comparison_of_finite_excess ho hk ha had h.full
+
+theorem target_of_finite_core_and_rigidity
+    (h : FiniteCoreBound)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α →
+          ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+            volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_finite_excess_and_rigidity h.full hrigid
+
+#print axioms cosineFraction_gain
+#print axioms excessCost_blocks
+#print axioms halfSeries_tail_tolerance
+#print axioms perturb_excess
+#print axioms finiteExcess_of_light
+#print axioms pair_excess_all
+#print axioms finiteExcess_two
+#print axioms HalfWeight.pair_mass
+#print axioms finiteExcess_iff_core
+#print axioms profile_comparison_of_finite_core
+#print axioms target_of_finite_core_and_rigidity
+
 /-- A finite-vector alternative to the interior concavity assumption.
 The grids may be chosen on any unbounded sequence of scales. -/
 theorem target_of_cofinal_grids
