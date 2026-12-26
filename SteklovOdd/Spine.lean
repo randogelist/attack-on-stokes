@@ -242,3 +242,4 @@ import Spine.SunArcRegular
 import Spine.SunEuler
 import Spine.SunAxisCut
 import Spine.SunMassLength
+import Spine.SunAxisMass

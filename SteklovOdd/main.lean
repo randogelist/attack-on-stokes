@@ -983,4 +983,75 @@ theorem sun_optimal_trace {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set 
 
 #print axioms sun_optimal_trace
 
+theorem sun_profiles_iff_arc_data : SunFirstProfiles ↔ SunFirstArcData := by
+  refine ⟨?_, sun_profiles_of_arc_data⟩
+  intro h α ha E hE hmin
+  obtain ⟨a,b,β,τ,k,u,z,hlen,hm,he,hk,_,_⟩ := h α ha E hE hmin
+  have hp : 0 < steklovEig 1 E :=
+    (show (0:ℝ) < 1/2 by norm_num).trans_le
+      (sun_half_le_first hE.1 hE.2.1 (mul_pos Real.two_pi_pos ha.1) hE.2.2)
+  have heq : k = Real.pi / steklovEig 1 E := (eq_div_iff hp.ne').mpr hk
+  exact ⟨a,b,β,τ,u,z,hlen,hm,heq ▸ he⟩
+
+theorem sun_full_of_first_profiles (h : SunFirstProfiles) : CX_SUN_1_FULL :=
+  sun_full_of_profiles sun_first_attainment h
+
+theorem target_of_first_profiles (h : SunFirstProfiles) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_sun_profiles sun_first_attainment h
+
+#check target_of_first_profiles
+#print axioms sun_profiles_iff_arc_data
+#print axioms target_of_first_profiles
+#print axioms SunArcEquations.odd_integrals
+#print axioms sun_trace_select
+#print axioms sun_compact
+#print axioms sun_euler_limit
+
+/-- A sufficient profile construction using the actual optimizing trace.
+Neither the identity of the minimizing set nor either arc length is
+specified as an input. -/
+def SunFirstAxisLaw : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible α E →
+    (∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) →
+    ∀ f q, SunOptimalTrace α E f q →
+    ∃ a b β τ s : ℝ, ∃ g u z : ℝ → ℝ, q = τ^2 ∧ s^2 = 1 ∧
+      Function.Periodic g (2*Real.pi) ∧
+      (∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+        g x = s * (f x - (∫ y in E, f y)/(2*Real.pi*α))) ∧
+      (∀ x ∈ Set.Ioo (-Real.pi) Real.pi, g (x+β) = u |x|) ∧
+      StrictAntiOn u (Set.Icc (0:ℝ) Real.pi) ∧
+      SunArcEquations (a-b) a τ (Real.pi / steklovEig 1 E) u z
+
+theorem sun_arc_data_of_axis (h : SunFirstAxisLaw) : SunFirstArcData := by
+  intro α ha E hE hmin
+  obtain ⟨f, q, hf⟩ := sun_optimal_trace ha hE hmin
+  obtain ⟨a,b,β,τ,s,g,u,z,hq,hs,hg,hcent,haxis,hmono,he⟩ := h α ha E hE hmin f q hf
+  have hc : ∀ᵐ x ∂volume.restrict (Set.Ico (0:ℝ) (2*Real.pi)),
+      (τ^2 < g x ^ 2 → x ∈ E) ∧ (g x ^ 2 < τ^2 → x ∉ E) := by
+    filter_upwards [hcent, hf.threshold] with x hx hx'
+    rw [hx, mul_pow, hs, one_mul, ← hq]
+    exact hx'
+  have hab : a + b < Real.pi := by linarith only [he.separated]
+  have hb : 0 < b := by linarith only [he.width]
+  have hr : u (Real.pi-b) = -τ := by
+    rw [show Real.pi-b = sunR (a-b) a by unfold sunR; ring]
+    exact he.right
+  have hw := sun_axis_moments hE.1 hE.2.1 (he.order.trans_lt he.width) hb hab
+    he.threshold hmono he.left hr (sun_axis_cut hg haxis hc)
+  exact ⟨a,b,β,τ,u,z,hw.length ha.1 hE.2.2,hw,he⟩
+
+theorem sun_profiles_of_axis (h : SunFirstAxisLaw) : SunFirstProfiles :=
+  sun_profiles_of_arc_data (sun_arc_data_of_axis h)
+
+theorem target_of_sun_axis (h : SunFirstAxisLaw) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal :=
+  target_of_first_profiles (sun_profiles_of_axis h)
+
+#check sun_profiles_of_axis
+#check target_of_sun_axis
+#print axioms sun_arc_data_of_axis
+#print axioms sun_profiles_of_axis
+#print axioms target_of_sun_axis
+
 end SteklovOdd

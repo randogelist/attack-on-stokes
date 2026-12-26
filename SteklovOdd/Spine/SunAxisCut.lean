@@ -22,9 +22,9 @@ theorem sun_axis_cut {E : Set ℝ} {β τ : ℝ} {g u : ℝ → ℝ}
   have he : ∀ᵐ x ∂(volume : Measure ℝ), P x :=
     (ae_restrict_iff' measurableSet_Ico).mp hcut
   have ht (n : ℤ) : ∀ᵐ x ∂(volume : Measure ℝ), P (x+β-n • (2*Real.pi)) := by
-    have hs := (Measure.measurePreserving_sub_right (volume : Measure ℝ)
-      (n • (2*Real.pi))).quasiMeasurePreserving.ae he
-    exact (Measure.measurePreserving_add_right (volume : Measure ℝ) β).quasiMeasurePreserving.ae hs
+    have hs := (measurePreserving_add_right (volume : Measure ℝ)
+      (β - n • (2*Real.pi))).quasiMeasurePreserving.ae he
+    simpa only [sub_eq_add_neg, add_assoc] using hs
   apply (ae_restrict_iff' measurableSet_Ioo).mpr
   filter_upwards [ae_all_iff.mpr ht] with x hx
   intro hi
