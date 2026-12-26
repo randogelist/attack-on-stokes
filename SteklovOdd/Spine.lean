@@ -3,8 +3,11 @@ import Spine.AngularPositive
 import Spine.AngularTotal
 import Spine.AngularTransport
 import Spine.BandApprox
+import Spine.BandContinuity
+import Spine.BandEndpoints
 import Spine.BandGram
 import Spine.BandMass
+import Spine.BandMatrix
 import Spine.BandProfile
 import Spine.BandSplit
 import Spine.BandVariation
@@ -18,6 +21,7 @@ import Spine.FullCosine
 import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.Lower
+import Spine.MeshConcavity
 import Spine.MeshLimit
 import Spine.MinMax
 import Spine.MirrorBound
