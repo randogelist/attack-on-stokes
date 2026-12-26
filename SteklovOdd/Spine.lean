@@ -57,12 +57,16 @@ import Spine.GrowingGrid
 import Spine.HalfBessel
 import Spine.HalfBox
 import Spine.HalfDensity
+import Spine.HalfFirst
 import Spine.HalfFlux
 import Spine.HalfFull
 import Spine.HalfHarmonic
+import Spine.HalfMirror
 import Spine.HalfPolar
 import Spine.HalfProjection
 import Spine.HalfRays
+import Spine.HalfTrace
+import Spine.HalfTransfer
 import Spine.HalfWeight
 import Spine.HeadSquare
 import Spine.HeadTrace

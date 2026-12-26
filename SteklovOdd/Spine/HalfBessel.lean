@@ -135,6 +135,7 @@ private theorem halfSum_bessel {U : ℕ → ℝ → ℝ} (hU : ∀ i, Continuous
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hm, hs] at h
   have hb : ∑ i ∈ Finset.range N, m i ^ 2 ≤ C * ∫ x in (0 : ℝ)..Real.pi, f x ^ 2 := by
     apply le_of_mul_le_mul_left _ (half_pos Real.pi_pos : 0 < C)
+    unfold C at h ⊢
     linarith only [h]
   change 2 / Real.pi * (∑ i ∈ Finset.range N, m i ^ 2) ≤ _
   rw [div_mul_eq_mul_div, div_le_iff₀ Real.pi_pos]

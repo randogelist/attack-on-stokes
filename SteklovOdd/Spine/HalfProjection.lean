@@ -17,9 +17,9 @@ private theorem half_sq_sub {f g : ℝ → ℝ} (hf : Continuous f) (hg : Contin
   have he (x : ℝ) : (f x - g x) ^ 2 = f x ^ 2 + g x ^ 2 - 2 * (f x * g x) := by ring
   have hp : Continuous (fun x => 2 * (f x * g x)) := continuous_const.mul (hf.mul hg)
   simp only [he]
-  rw [intervalIntegral.integral_sub (((hf.pow 2).add (hg.pow 2)).intervalIntegrable _ _)
+  rw [intervalIntegral.integral_sub (f := fun x => f x ^ 2 + g x ^ 2) (((hf.pow 2).add (hg.pow 2)).intervalIntegrable _ _)
       (hp.intervalIntegrable _ _),
-    intervalIntegral.integral_add ((hf.pow 2).intervalIntegrable _ _)
+    intervalIntegral.integral_add (f := fun x => f x ^ 2) (g := fun x => g x ^ 2) ((hf.pow 2).intervalIntegrable _ _)
       ((hg.pow 2).intervalIntegrable _ _), intervalIntegral.integral_const_mul]
 
 private theorem half_error_formula {f : ℝ → ℝ} (hf : Continuous f)
@@ -33,13 +33,13 @@ private theorem half_error_formula {f : ℝ → ℝ} (hf : Continuous f)
   have hpair : (∫ x in (0 : ℝ)..Real.pi, (f x - c) * halfSeries v N x) =
       ∑ i ∈ Finset.range N, v i * cosMoment f i := by
     simp only [sub_mul]
-    rw [intervalIntegral.integral_sub ((hf.mul hv).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_sub (f := fun x => f x * halfSeries v N x) (g := fun x => c * halfSeries v N x) ((hf.mul hv).intervalIntegrable _ _)
         ((hc.mul hv).intervalIntegrable _ _),
       intervalIntegral.integral_const_mul, halfSeries_mean, mul_zero, sub_zero,
       integral_mul_halfSeries hf]
   have he (x : ℝ) : f x - (c + halfSeries v N x) = f x - c - halfSeries v N x := by ring
   simp only [he]
-  rw [half_sq_sub (hf.sub hc) hv, half_sq_sub hf hc, hpair, halfSeries_sq,
+  rw [half_sq_sub (f := fun x => f x - c) (hf.sub hc) hv, half_sq_sub hf hc, hpair, halfSeries_sq,
     intervalIntegral.integral_mul_const, intervalIntegral.integral_const, sub_zero, smul_eq_mul,
     Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
   ring
