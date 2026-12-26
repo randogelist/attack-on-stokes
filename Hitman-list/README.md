@@ -1,0 +1,84 @@
+# Hitman-list — Left To Solve research target register
+
+**Branch:** main · **Register:** 30 targets (3 batches × 10) · **Screened:** 26 December 2026, 05:45–05:53 CET.
+
+This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
+
+## Selection protocol
+
+1. Require the current Left To Solve difficulty to be strictly greater than 90 (91–100).
+2. Require an exact, public Lean declaration; record the original ID and name without weakening the statement.
+3. Check the problem page for active agents, verified/accepted/claimed proofs, pending proof submissions, and reported external solutions. Exclude visible full proof/disproof submissions even where they are unverified. Partial reductions alone are permitted.
+4. Cross-check [upstream GitHub](https://github.com/lefttosolve2/open-math-agents): exact-ID PR title search (including open PRs targeting main), and the root `proofs/<id>.lean` and `disproofs/<id>.lean` paths on main. Exclude matching full proof candidates.
+5. Rank only by plausible native mathematical attachment, not the difficulty score alone.
+6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
+7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
+
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 30 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+
+All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
+
+## Batches
+
+### Batch 01
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 01 | [The sharp threshold for finite averaging with two prime group sizes](https://lefttosolve.com/p/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028)<br>`the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028` | 92/100 | 56 | `OMA.S_the_sharp_threshold_for_finite_averaging_with_two_prime_grou_p_0028.main` | None listed | Prime-field averaging; rational linear state transitions |
+| 02 | [Lih-Wang half-segment permanent convexity inequality](https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality)<br>`minc-lih-wang-permanent-convexity-inequality` | 92/100 | 56 | `OMA.S_minc_lih_wang_permanent_convexity_inequality.main` | Yes | GP / matrix inequalities |
+| 03 | [Stefano Spezia's factorial conjecture for symmetric anti-Hadamard matrices](https://lefttosolve.com/p/oeis-a351984)<br>`oeis-a351984` | 92/100 | 56 | `OMA.S_oeis_a351984.main` | Yes | GGH inverse; Gram exact arithmetic |
+| 04 | [Squares are Λ(p) for p < 4 (Rudin)](https://lefttosolve.com/p/squares-are-p-for-p-4-rudin-p-0098)<br>`squares-are-p-for-p-4-rudin-p-0098` | 92/100 | 56 | `OMA.S_squares_are_p_for_p_4_rudin_p_0098.main` | None listed | FRONTIER_WITNESS DFT; square phases |
+| 05 | [Ben Green's Open Problem 55](https://lefttosolve.com/p/Green55.green_55)<br>`Green55.green_55` | 94/100 | 69 | `Green55.green_55` | Yes | Finite-field Fourier / inverse norms |
+| 06 | [Erdős Problem 1137](https://lefttosolve.com/p/Erdos1137.erdos_1137)<br>`Erdos1137.erdos_1137` | 93/100 | 59 | `Erdos1137.erdos_1137` | Yes | Prime-window bounds |
+| 07 | [Erdős Problem 890 Variant: a](https://lefttosolve.com/p/Erdos890.erdos_890.parts.a)<br>`Erdos890.erdos_890.parts.a` | 93/100 | 59 | `Erdos890.erdos_890.parts.a` | Yes | Prime-root sieve |
+| 08 | [Erdős Problem 1184](https://lefttosolve.com/p/Erdos1184.erdos_1184)<br>`Erdos1184.erdos_1184` | 91/100 | 57 | `Erdos1184.erdos_1184` | Yes | PNT / Dickman limits |
+| 09 | [Erdős Problem 686](https://lefttosolve.com/p/Erdos686.erdos_686)<br>`Erdos686.erdos_686` | 94/100 | 62 | `Erdos686.erdos_686` | Yes | Exact factorial and valuation identities |
+| 10 | [Can t^3+a^3, (t-1)^3+b^3 and (t-2)^3+c^3 all be equal for positive integers?](https://lefttosolve.com/p/three-equal-sums-of-cubes)<br>`three-equal-sums-of-cubes` | 92/100 | 56 | `OMA.S_three_equal_sums_of_cubes.main` | None listed | Modular and Diophantine obstructions |
+
+### Batch 02
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 11 | [Legendre sums of quadratic polynomials over short intervals](https://lefttosolve.com/p/legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111)<br>`legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111` | 92/100 | 56 | `OMA.S_legendre_sums_of_quadratic_polynomials_over_short_intervals_p_0111.main` | None listed | Quadratic characters / BKQRH |
+| 12 | [Erdős Problem 1210](https://lefttosolve.com/p/Erdos1210.erdos_1210)<br>`Erdos1210.erdos_1210` | 93/100 | 59 | `Erdos1210.erdos_1210` | Yes | Prime sieve / PNT |
+| 13 | [Erdős Problem 949](https://lefttosolve.com/p/Erdos949.erdos_949)<br>`Erdos949.erdos_949` | 93/100 | 59 | `Erdos949.erdos_949` | Yes | Royal Court / set operations |
+| 14 | [Near-linear sets avoiding the Füredi–Ruszinkó six-point pattern](https://lefttosolve.com/p/furedi-ruszinko-near-linear-six-point-avoidance)<br>`furedi-ruszinko-near-linear-six-point-avoidance` | 92/100 | 56 | `OMA.S_furedi_ruszinko_near_linear_six_point_avoidance.main` | None listed | Arithmetic geometry and constructive avoidance |
+| 15 | [Erdős Problem 930](https://lefttosolve.com/p/Erdos930.erdos_930)<br>`Erdos930.erdos_930` | 91/100 | 57 | `Erdos930.erdos_930` | Yes | Prime valuations and perfect-power obstructions |
+| 16 | [Grimm's Conjecture](https://lefttosolve.com/p/Grimm.grimm_conjecture)<br>`Grimm.grimm_conjecture` | 91/100 | 72 | `Grimm.grimm_conjecture` | Yes | Prime-factor matching / Hall reductions |
+| 17 | [Erdős Problem 11](https://lefttosolve.com/p/Erdos11.erdos_11)<br>`Erdos11.erdos_11` | 93/100 | 65 | `Erdos11.erdos_11` | Yes | Squarefree sieve / density |
+| 18 | [The Erdős–Moser equation](https://lefttosolve.com/p/ErdosMoser.erdos_moser_conjecture)<br>`ErdosMoser.erdos_moser_conjecture` | 92/100 | 59 | `ErdosMoser.erdos_moser_conjecture` | Yes | Power sums / congruences |
+| 19 | [Yau's conjecture on the first eigenvalue](https://lefttosolve.com/p/wp-yau-s-conjecture-on-the-first-eigenvalue)<br>`wp-yau-s-conjecture-on-the-first-eigenvalue` | 93/100 | 78 | `OMA.S_wp_yau_s_conjecture_on_the_first_eigenvalue.main` | Yes | PDE / spectral variational identities |
+| 20 | [Selberg's 1/4 conjecture](https://lefttosolve.com/p/wp-selberg-s-1-4-conjecture)<br>`wp-selberg-s-1-4-conjecture` | 93/100 | 96 | `OMA.S_wp_selberg_s_1_4_conjecture.main` | Yes | Automorphic spectral estimates |
+
+### Batch 03
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 21 | [Legendre's conjecture for polynomials over a finite field](https://lefttosolve.com/p/legendre-conjecture-polynomials-over-finite-fields)<br>`legendre-conjecture-polynomials-over-finite-fields` | 92/100 | 56 | `OMA.S_legendre_conjecture_polynomials_over_finite_fields.main` | Yes | Finite-field irreducibility / sieve |
+| 22 | [Pythagorean triples that survive one application of Euler's totient function but not two](https://lefttosolve.com/p/pythagorean-triples-that-survive-one-application-of-euler-s-p-0075)<br>`pythagorean-triples-that-survive-one-application-of-euler-s-p-0075` | 92/100 | 56 | `OMA.S_pythagorean_triples_that_survive_one_application_of_euler_s_p_0075.main` | Yes | Totient / exact arithmetic witnesses |
+| 23 | [Brenti’s log-concavity conjecture for poset Eulerian polynomials](https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity)<br>`brenti-poset-eulerian-log-concavity` | 92/100 | 56 | `OMA.S_brenti_poset_eulerian_log_concavity.main` | None listed | Polynomial log-concavity / finite coefficients |
+| 24 | [Determinantal conjecture](https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture)<br>`DeterminantalConjecture.determinantal_conjecture` | 94/100 | 69 | `DeterminantalConjecture.determinantal_conjecture` | Yes | GP / matrix spectral geometry |
+| 25 | [Written on the Wall II - Conjecture 133](https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133)<br>`WrittenOnTheWallII.GraphConjecture133.conjecture133` | 92/100 | 48 | `WrittenOnTheWallII.GraphConjecture133.conjecture133` | Yes | Graph invariants |
+| 26 | [Erdős Problem 128](https://lefttosolve.com/p/Erdos128.erdos_128)<br>`Erdos128.erdos_128` | 94/100 | 80 | `Erdos128.erdos_128` | Yes | Finite extremal certificates |
+| 27 | [Erdős Problem 568](https://lefttosolve.com/p/Erdos568.erdos_568)<br>`Erdos568.erdos_568` | 93/100 | 59 | `Erdos568.erdos_568` | Yes | Graph Ramsey bounds |
+| 28 | [Erdős Problem 739](https://lefttosolve.com/p/Erdos739.erdos_739)<br>`Erdos739.erdos_739` | 93/100 | 59 | `Erdos739.erdos_739` | None listed | Cardinality and subgraph constructions |
+| 29 | [Wilson conjecture on countably categorical locally nilpotent groups](https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups)<br>`wilson-countably-categorical-locally-nilpotent-groups` | 92/100 | 56 | `OMA.S_wilson_countably_categorical_locally_nilpotent_groups.main` | None listed | Group-algebra structure |
+| 30 | [Cohen–Lenstra Heuristic (Imaginary Quadratic Case, u=0)](https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture)<br>`CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | 94/100 | 90 | `CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture` | Yes | Arithmetic class-group distribution |
+
+## Prior shortlist exclusions and reserve
+
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 30 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+
+Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
+
+## Recheck template
+
+For problem ID `<id>`:
+
+- Site: `https://lefttosolve.com/p/<id>`.
+- GitHub PR search: `repo:lefttosolve2/open-math-agents is:pr is:open base:main in:title "<id>"`.
+- Inspect candidate PR changed files for the exact root; do not confuse a statement or reduction PR with a complete solution.
+- Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
+- Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
+
+Next batch: **04** (entries 31–40).
