@@ -912,18 +912,18 @@ by the first eigenvalue. No equality of the widths is imposed. -/
 def SunFirstArcData : Prop :=
   ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible α E →
     (∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) →
-    ∃ a b β τ : ℝ, ∃ u z : ℝ → ℝ, a + b = Real.pi * α ∧
+    ∃ a b β τ : ℝ, ∃ u z : ℝ → ℝ,
       SunArcMoments E a b β ∧
       SunArcEquations (a-b) a τ (Real.pi / steklovEig 1 E) u z
 
 theorem sun_profiles_of_arc_data (h : SunFirstArcData) : SunFirstProfiles := by
   intro α ha E hE hmin
-  obtain ⟨a,b,β,τ,u,z,hlen,hm,he⟩ := h α ha E hE hmin
+  obtain ⟨a,b,β,τ,u,z,hm,he⟩ := h α ha E hE hmin
   have hp : 0 < steklovEig 1 E :=
     (show (0:ℝ) < 1/2 by norm_num).trans_le
       (sun_half_le_first hE.1 hE.2.1 (mul_pos Real.two_pi_pos ha.1) hE.2.2)
-  exact ⟨a,b,β,τ,Real.pi / steklovEig 1 E,u,z,hlen,hm,he,div_mul_cancel₀ _ hp.ne',
-    he.odd_integrals⟩
+  exact ⟨a,b,β,τ,Real.pi / steklovEig 1 E,u,z,hm.length ha.1 hE.2.2,hm,he,
+    div_mul_cancel₀ _ hp.ne',he.odd_integrals⟩
 
 theorem sun_full_of_arc_data (h : SunFirstArcData) : CX_SUN_1_FULL :=
   sun_full_of_profiles sun_first_attainment (sun_profiles_of_arc_data h)
@@ -986,12 +986,12 @@ theorem sun_optimal_trace {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set 
 theorem sun_profiles_iff_arc_data : SunFirstProfiles ↔ SunFirstArcData := by
   refine ⟨?_, sun_profiles_of_arc_data⟩
   intro h α ha E hE hmin
-  obtain ⟨a,b,β,τ,k,u,z,hlen,hm,he,hk,_,_⟩ := h α ha E hE hmin
+  obtain ⟨a,b,β,τ,k,u,z,_,hm,he,hk,_,_⟩ := h α ha E hE hmin
   have hp : 0 < steklovEig 1 E :=
     (show (0:ℝ) < 1/2 by norm_num).trans_le
       (sun_half_le_first hE.1 hE.2.1 (mul_pos Real.two_pi_pos ha.1) hE.2.2)
   have heq : k = Real.pi / steklovEig 1 E := (eq_div_iff hp.ne').mpr hk
-  exact ⟨a,b,β,τ,u,z,hlen,hm,heq ▸ he⟩
+  exact ⟨a,b,β,τ,u,z,hm,heq ▸ he⟩
 
 theorem sun_full_of_first_profiles (h : SunFirstProfiles) : CX_SUN_1_FULL :=
   sun_full_of_profiles sun_first_attainment h
@@ -1039,7 +1039,7 @@ theorem sun_arc_data_of_axis (h : SunFirstAxisLaw) : SunFirstArcData := by
     exact he.right
   have hw := sun_axis_moments hE.1 hE.2.1 (he.order.trans_lt he.width) hb hab
     he.threshold hmono he.left hr (sun_axis_cut hg haxis hc)
-  exact ⟨a,b,β,τ,u,z,hw.length ha.1 hE.2.2,hw,he⟩
+  exact ⟨a,b,β,τ,u,z,hw,he⟩
 
 theorem sun_profiles_of_axis (h : SunFirstAxisLaw) : SunFirstProfiles :=
   sun_profiles_of_arc_data (sun_arc_data_of_axis h)
@@ -1053,5 +1053,11 @@ theorem target_of_sun_axis (h : SunFirstAxisLaw) :
 #print axioms sun_arc_data_of_axis
 #print axioms sun_profiles_of_axis
 #print axioms target_of_sun_axis
+
+#print axioms SunArcMoments.length
+#print axioms SunArcEquations.slope_memLp
+#print axioms sun_axis_moments
+#print axioms sun_half_le_first
+#print axioms sun_full_of_first_profiles
 
 end SteklovOdd
