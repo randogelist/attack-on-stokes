@@ -213,7 +213,7 @@ theorem tensorTrace_one (a : ℂ) : tensorTrace a 1 = ‖a‖ ^ 2 := by
 theorem ratioTrace_powers (b : ℝ) (x y : ℂ) (h : x + y = (b : ℂ)) (hxy : x * y = 1)
     (r : ℕ) : (ratioTrace b r : ℂ) = x ^ r + y ^ r := by
   induction r using Nat.twoStepInduction with
-  | zero => simp [ratioTrace]
+  | zero => norm_num [ratioTrace]
   | one => simpa [ratioTrace] using h.symm
   | more r ih ih' =>
     rw [ratioTrace, Complex.ofReal_sub, Complex.ofReal_mul, ih', ih, ← h]
