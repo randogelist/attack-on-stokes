@@ -219,3 +219,4 @@ import Spine.SunRotate
 import Spine.SunOddTest
 import Spine.SunOddTrial
 import Spine.SunDual
+import Spine.SunSine

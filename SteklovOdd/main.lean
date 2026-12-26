@@ -818,7 +818,7 @@ theorem target_of_sun_stationarity (hex : SunFirstAttainment) (hst : SunFirstSta
 #print axioms target_of_sun_stationarity
 
 /-- The optimizer equations before the dual inequality. The last three
-clauses concern integrals and polynomial approximations on a single pair
+clauses concern integrability and a one-sided Fourier bound on a single pair
 of opposite intervals. -/
 def SunFirstProfiles : Prop :=
   ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ E, Admissible α E →
@@ -828,7 +828,7 @@ def SunFirstProfiles : Prop :=
       k * steklovEig 1 E = Real.pi ∧
       SunRowIntegrable (sunGapMeasure (a-b) a) sunD (sunC (a-b)) (sunSlopeDiff (a-b) z) ∧
       SunOddIntegrable (a-b) a (sunNeg (sunSlopeDiff (a-b) z)) ∧
-      SunOddApprox (a-b) a (sunNeg (sunSlopeDiff (a-b) z))
+      SunSineExhaustion (a-b) a (sunNeg (sunSlopeDiff (a-b) z))
 
 theorem sun_stationarity_of_profiles (h : SunFirstProfiles) : SunFirstStationarity := by
   intro α ha E had hmin
@@ -839,7 +839,7 @@ theorem sun_stationarity_of_profiles (h : SunFirstProfiles) : SunFirstStationari
   have ha' : a ≤ Real.pi * α := by linarith only [hlen, he.width]
   have hl : Real.pi ≤ k * steklovEig 1 (Set.Ioo (Real.pi-Real.pi*α) (Real.pi+Real.pi*α)) :=
     hk.ge.trans (mul_le_mul_of_nonneg_left (hmin _ (sun_middle_window ha)) he.scale.le)
-  have hb := sun_odd_bound_of_approx he.order hs ha' hπ he.scale hl hi hA
+  have hb := sun_odd_bound_of_sine he.order hs ha' hπ he.scale hl hi hA
   have hu := sun_dual_of_odd_test he.order he.width.le (ha'.trans hπ.le) hi hb
   exact ⟨a,b,β,τ,k,u,z,hlen,hm,he,hr,hu⟩
 
