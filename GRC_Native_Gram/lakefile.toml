@@ -1,0 +1,130 @@
+name = "grc_native_gram"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["GRCNativeGram"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+# Use the actual project sources with one locked Mathlib provider.
+# Only the transitive imports of GRCNativeGram.main are built.
+[[lean_lib]]
+name = "BKQRH_OZI"
+srcDir = "../BKQRH_OZI"
+roots = []
+globs = [
+  "BKQRH_OZI.RHRamanujan.Literature.Spine.Definitions",
+  "BKQRH_OZI.RHRamanujan.Spine.Definitions",
+]
+
+[[lean_lib]]
+name = "BKQRH_ODD_ZETA_IRRATIONALITY"
+srcDir = "../BKQRH_OZI"
+roots = []
+globs = [
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Arithmetic",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Continuation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Core",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceDegree",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DifferenceSolve",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Disk",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.DiskReduction",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Enclosures",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Implication",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelApprox",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.KernelCircle",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.LevelCount",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Mass",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MassGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentLimits",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.MomentTransfer",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIApprox",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZICore",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIEnergy",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIEuler",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIImplication",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZIMonomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.OZITransfer",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PolyGrowth",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Polynomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePairs",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePerturbation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimePolynomial",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.PrimeRestriction",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.RationalPhase",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.ResidueFilter",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Series",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailError",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailExpansion",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.TailTelescoping",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightLevels",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.WeightedCancellation",
+  "BKQRH_ODD_ZETA_IRRATIONALITY.Spine.Weights",
+]
+
+[[lean_lib]]
+name = "LanglandsAssembly"
+srcDir = "../langlands-assembly"
+roots = []
+globs = [
+  "LanglandsAssembly.AHVRArithmeticInput",
+  "LanglandsAssembly.AHVRPNTSharpCutoffClosure",
+  "LanglandsAssembly.AHVRPNTSharpCutoffDuality",
+  "LanglandsAssembly.ATierCayley",
+  "LanglandsAssembly.ATierGrandRHStructural",
+  "LanglandsAssembly.ATierHXY",
+  "LanglandsAssembly.ATierableAxiomEndpoints",
+  "LanglandsAssembly.ATierableDirichletGRHIdentities",
+  "LanglandsAssembly.Assembly",
+  "LanglandsAssembly.DedekindGrandRHBridge",
+  "LanglandsAssembly.DedekindGrandRHBridgeHypotheses",
+  "LanglandsAssembly.DedekindGrandRHFullChain",
+  "LanglandsAssembly.DedekindGrandRHRiemannChain",
+  "LanglandsAssembly.DedekindGrandRHStrengthening",
+  "LanglandsAssembly.DirichletDedekindGrandRHChain",
+  "LanglandsAssembly.DirichletGRHIdentityCore",
+  "LanglandsAssembly.EndpointConnections",
+  "LanglandsAssembly.ExactATierableEndpointReuseAssembly",
+  "LanglandsAssembly.GrandRHArithmeticSkeleton",
+  "LanglandsAssembly.GrandRHEquivalences",
+  "LanglandsAssembly.HypothesizedBatch",
+  "LanglandsAssembly.HypothesizedObjects",
+  "LanglandsAssembly.LanglandsCompletion",
+  "LanglandsAssembly.NativeEndpoints",
+  "LanglandsAssembly.NativeImports.ExactMaster",
+  "LanglandsAssembly.NativeImports.GrandRH",
+  "LanglandsAssembly.PLSIAHVRPNTExhaustion",
+  "LanglandsAssembly.PLSIAxiomaticMaster",
+  "LanglandsAssembly.PLSIHVRSatakeTransport",
+  "LanglandsAssembly.PoissonLelongCore",
+  "LanglandsAssembly.PoissonLelongTopLevel",
+  "LanglandsAssembly.PotentiallyATierableGrandRHClosure",
+  "LanglandsAssembly.PotentiallyATierableUniversalClosure",
+  "LanglandsAssembly.PublishedTRCMDedekindAdapter",
+  "LanglandsAssembly.SoftATierExactPLSIBalancedMomentAmplification",
+  "LanglandsAssembly.SoftATierExactPLSIBalancedMomentCompleteness",
+  "LanglandsAssembly.SoftATierExactPLSIMasterClosure",
+  "LanglandsAssembly.SoftATierExactPLSIRadialCompleteness",
+  "LanglandsAssembly.SoftATierExactPLSIReplacementSpine",
+  "LanglandsAssembly.SoftATierExactPLSISatakeGramEnergy",
+  "LanglandsAssembly.SoftATierGrandRHClosure",
+  "LanglandsAssembly.UniversalGrandDedekindAxioms",
+  "LanglandsAssembly.UniversalGrandRHBridge",
+]
+
+[[lean_lib]]
+name = "RamanujansPackage"
+srcDir = "../Ramanujans_package"
+roots = []
+globs = [
+  "RamanujansPackage.Spine.AX01_AHVRPNT_RS_Data",
+  "RamanujansPackage.Spine.AX02_RS_QuadraticReadout",
+]
+
+[[lean_lib]]
+name = "GRCNativeGram"
+roots = ["GRCNativeGram.main"]
+globs = ["GRCNativeGram.main", "GRCNativeGram.Spine.LocalModel", "GRCNativeGram.Spine.Tensor"]
