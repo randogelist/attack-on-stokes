@@ -1,12 +1,12 @@
 # Strong / StrongStrong candidate identification
 
-26 December 2026, 18:09 CET. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
+26 December 2026, 18:26 CET. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
 
 **StrongStrong (BX full closure):** zero unresolved substantive WX obligations; a complete paper proof of the exact root with every bridge discharged, including all arithmetic and analytic carrier existence. Established literature may be used only with a faithful statement, applicable hypotheses and explicit proof of attachment. Unverified or conjectural CX inputs do not count as closure. Distinguish unconditional paper closure, closure relative to an explicitly named conjectural input (not StrongStrong), and native kernel-certified A-Tier. Restricted subcases do not qualify for the full root.
 
 ## StrongStrong candidates — full BX closure
 
-No exact full-root BX closure confirmed in the round 6 seventh-batch screen. Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
+No exact full-root BX closure confirmed in the round 6 eighth-batch screen. Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
 
 ## Paper-level one-WX candidates
 
@@ -38,6 +38,6 @@ None independently verified by this first screen. Review the remaining active B-
 
 ## Excluded from promotion
 
-#100 BSD over arbitrary number fields retains independent strong-coefficient and general continuation/rank gaps, plus native transfer. A single bundled hypothesis would not qualify. Other registry entries require individual review; this list is not an exhaustive audit.
+#100 BSD over arbitrary number fields retains independent strong-coefficient and general continuation/rank gaps, plus native transfer. A single bundled hypothesis would not qualify. #82 entire k5 arbitrary unequal-step abelian two-layer subclass now closed (large-order proof and 73,520 exact finite representatives), but arbitrary unequal k6 and general graphs remain. #81 archived for a literal-root proof file on upstream main, with known fidelity defect; it is not an intended-mathematics closure. Other registry entries require individual review; this list is not an exhaustive audit.
 
 Every 15-minute research cycle checks newly developed chains; maintain candidates with new evidence, explicitly archive invalidated or closed entries. 
