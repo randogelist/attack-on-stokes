@@ -158,9 +158,9 @@ identity. Leading coefficients multiply/divide (nonzero germs);
 classical isogeny invariance of arithmetic BSD quotients with finite
 Sha in matching relative height, discriminant and period conventions
 gives strong coefficient on L. Finite Sha(L) follows isogeny.
-This is a non-multiquadratic conditional induction step, not full BSD
+Normalization detail: for old equation x=u_v² x_min+r, y=u_v³ y_min+...,\nω=u_v^-1 ω_min and Δ=u_v^12 Δ_min, so the finite differential factor\nis (|Norm Δ|/N(minDisc))^(1/12), as in LTS. The real archimedean\nintegral counts both y sheets with integrand (√Ψ₂Sq)^−1 on Ψ₂Sq>0;\nthe complex period uses both sheets and the standard factor two.\nThe full relative x-height under extension of degree d scales by d.\nFor the precise BSD regulator use the canonical Poincaré pairing\nnormalization; a native match must verify the dyadic x-height and\npolarization convention, not merely the basis congruence. See\nhttps://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Height/NumberField.html .\nIf B_F denotes the faithfully normalized arithmetic BSD quotient,\nTheorem 2.3 gives B_L B_K^ell=∏_H B_{L^H}; as analytic orders add,\nthe ratio of leading coefficient to B_F obeys the same multiplicative\nrelation. This is a non-multiquadratic conditional induction step, not full BSD
 or a proof for unknown cyclic-degree ell subfields.
-Source Dokchitser–Dokchitser, Annals 172 (2010), §2.1, §4.2:
+Source Dokchitser–Dokchitser, Annals 172 (2010), Theorem 2.3, §2.1, §4.2:
 https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf .
 
 R6-A12. Exact paper Sha comparison to verified external all-field donor.
@@ -203,8 +203,8 @@ attachment. Scheme-point equivariance, degree-one cocycle transport,
 torsor descent, étale openness and universe/toolchain port remain
 formal implementation tasks, not supplied by comparator's name alone.
 Étale local homeomorphism reference:
-https://math.mit.edu/~poonen/papers/stacky.pdf (Prop. 9; verify scope
-for Archimedean/nonarchimedean local fields).
+Poonen, Rational Points on Varieties, Prop. 3.5.73(i) local-field
+étale local homeomorphism: https://math.mit.edu/~poonen/papers/Qpoints.pdf .
 Upstream R1 already proves Sha finiteness from H3+H4 via nonzero
 trailing coefficient, and transports all invariants through universe
 lowering. H1 Mordell–Weil is established literature; H2 global
