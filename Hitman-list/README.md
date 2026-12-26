@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 95 active targets (100 originally registered across 10 batches; 5 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
+**Branch:** main · **Register:** 94 active targets (100 originally registered across 10 batches; 6 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -11,6 +11,8 @@ This is a research opportunity register, not a proof package. The repository-wid
 **Interim literature audit (26 December, 07:30 CET):** #51 Harborth and #53 1/3–2/3 moved to the removal log on published full-solution claims; no assertion of independent proof verification or accepted LTS submissions. 96 remain active. Original 98-entry preindex preserved.
 
 **Interim GitHub literature audit (26 December, 07:45 CET):** #63 Alaoglu–Erdős prime ratio archived after a contributor reported an exact proof in upstream issue #273786 (14 Dec), with external Lean imports rejected by the ordinary checker. 95 remain active; no acceptance or independent replay asserted.
+
+**Interim upstream proof audit (26 December, 18:15 CET):** #81 archived because an exact literal-root proof file appeared on upstream main; known intended-statement fidelity defect and LTS page still open. 94 targets remain active.
 
 ## Selection protocol
 
@@ -148,7 +150,6 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 
 | # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
 |---:|---|---:|---:|---|---|---|
-| 81 | [Refined entrywise-closure conjecture for Q-polynomial graphs](https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs)<br>`refined-entrywise-closure-q-polynomial-graphs` | 92/100 | 56 | `OMA.S_refined_entrywise_closure_q_polynomial_graphs.main` | None listed | Spectral projectors / Hadamard product algebra |
 | 82 | [Ban–Linial conjecture in degree 8: does every 8-regular graph on at least 16 vertices have an internal partition?](https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular)<br>`ban-linial-internal-partitions-eight-regular` | 92/100 | 56 | `OMA.S_ban_linial_internal_partitions_eight_regular.main` | None listed | Finite partition inequalities / exact witnesses |
 | 83 | [Brooks minus one conjecture for arc-transitive graphs](https://lefttosolve.com/p/gillibert-arc-transitive-brooks)<br>`gillibert-arc-transitive-brooks` | 92/100 | 56 | `OMA.S_gillibert_arc_transitive_brooks.main` | None listed | Graph symmetry and finite chromatic constraints |
 | 84 | [Erdős Problem 693](https://lefttosolve.com/p/Erdos693.erdos_693)<br>`Erdos693.erdos_693` | 91/100 | 57 | `Erdos693.erdos_693` | Yes | Divisor windows / factor geometry |
@@ -185,6 +186,8 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 - **#63** `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` — 91/100, 54 points; [problem page](https://lefttosolve.com/p/ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture). Removed during 26 December 2026 07:45 CET cycle: [upstream issue #273786](https://github.com/lefttosolve2/open-math-agents/issues/273786), commenter kimihiro64 on 14 Dec reports full Lean 4.34.1 prime-ratio and rational-prime-powers proofs, three standard axioms in local reports, and ordinary 4.33.1 checker rejecting external imports. This is a visible exact root proposal, not accepted or independently replayed here. The independently checked [FourExponentials bridge](https://math.mit.edu/~drew/bridges/) supports the rational-power donor, not by itself exact root CI.
 
 Original entry numbers remain stable. Do not re-add these IDs unless the public report is withdrawn and both screening sources are rechecked.
+
+- **#81** `refined-entrywise-closure-q-polynomial-graphs` — 92/100, 56 points; [problem page](https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs). Removed 26 December 2026 at 18:15 CET: [complete literal-root proof file on upstream main](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/refined-entrywise-closure-q-polynomial-graphs.lean), blob `28792642befbca09aba2b8d1d54aa8ee78a4fd98`. It proves the matrix-form `IsQPolynomial` hypothesis forces entrywise closure, hence implication vacuous; upstream formulation does not faithfully state Liu's eigenspace conjecture. Site still reports open, no independent Lean replay/acceptance asserted. Archived per no-submission rule, NOT mathematical closure of intended conjecture; retain all B-Tier history.
 
 ## Prior shortlist exclusions and reserve
 
