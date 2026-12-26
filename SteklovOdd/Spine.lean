@@ -26,6 +26,7 @@ import Spine.FullCosine
 import Spine.GridSecants
 import Spine.InteriorConcavity
 import Spine.Inventory
+import Spine.LastTriple
 import Spine.Lower
 import Spine.MatrixCurvature
 import Spine.MatrixWitness
