@@ -190,3 +190,8 @@ import Spine.WeakSupport
 import Spine.WeightBounds
 import Spine.WeightedHead
 import Spine.WideMidpoint
+import Spine.SunTrial
+import Spine.SunLower
+import Spine.SunComponents
+import Spine.SunReflection
+import Spine.SunRigidity

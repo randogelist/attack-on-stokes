@@ -441,4 +441,78 @@ theorem target_of_oddCosProfile
           volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
   target_of_concaveProfile hc.concaveOn href hrigid
 
+
+/-! ## The first-eigenvalue route
+
+The two inputs below are propositions, never global axioms. The first is
+the indicator specialization of J. Sun, arXiv:2612.11040, Theorem 1.1.
+The second is a separate open equality-case condition at higher odd indices.
+The comparison theorem has no equality-case hypothesis. -/
+
+def CX_SUN_1 : Prop :=
+  ∀ α ∈ Set.Ioo (0 : ℝ) 1,
+    ∀ Γ, Admissible α Γ →
+      steklovEig 1 (symArcs α 2) ≤ steklovEig 1 Γ
+
+/-- Only boundary indicators enter this proof. The reflected density of
+each individual sector is the indicator of another admissible set. -/
+theorem mirror_of_sun (h : CX_SUN_1) {Γ : Set ℝ}
+    (hs : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi)) (hm : MeasurableSet Γ) :
+    MirrorInequality Γ := by
+  apply mirrorInequality_of_halfEstimate hm
+  intro a b t _ _ ht hw
+  have had : Admissible t (reflectedSector Γ a b) :=
+    ⟨reflectedSector_sub Γ a b, reflectedSector_measurable hs hm a b,
+      volume_reflectedSector hs hm hw⟩
+  exact halfEstimate_of_first_lower hs hm ht hw
+    ((oddCosInf_le_symmetric_first ht).trans (h t ht _ had))
+
+theorem profileReflection_of_sun (h : CX_SUN_1) : ProfileReflection :=
+  profileReflection_of_mirror (fun _ _ _ had => mirror_of_sun h had.1 had.2.1)
+
+theorem sun_iff_profileReflection : CX_SUN_1 ↔ ProfileReflection := by
+  refine ⟨profileReflection_of_sun, ?_⟩
+  intro href α ha Γ had
+  exact (profile_comparison_of_reflection (k := 1) (r := 1) odd_one rfl ha had href).1
+
+/-- Comparison for every odd index follows from the first-index input alone. -/
+theorem odd_comparison_of_sun (h : CX_SUN_1) {k : ℕ} (ho : Odd k)
+    {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {Γ : Set ℝ} (had : Admissible α Γ) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ := by
+  obtain ⟨r, hr⟩ := ho.add_one
+  rw [← two_mul] at hr
+  exact (profile_comparison_of_reflection ho hr ha had (profileReflection_of_sun h)).1
+
+/-- The extension to all odd indices includes the original first index. -/
+theorem sun_iff_all_odd : CX_SUN_1 ↔
+    ∀ k : ℕ, Odd k → ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ :=
+  ⟨fun h _ ho _ ha _ had => odd_comparison_of_sun h ho ha had,
+    fun h => h 1 odd_one⟩
+
+/-- WX02. At the sharp spectral value one phase attains the upper
+moment bound in frequency k+1. This is an open hypothesis. -/
+def CX_ODD_MOMENT : Prop :=
+  ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+    ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+    steklovEig k Γ = (r : ℝ) * oddCosInf α →
+      FourierSaturation Γ α (k + 1)
+
+/-- The literal imported goal, including both null set differences. -/
+theorem target_of_sun_and_moment (hsun : CX_SUN_1) (hmoment : CX_ODD_MOMENT) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal := by
+  apply target_of_mirror_and_rigidity (fun _ _ _ had => mirror_of_sun hsun had.1 had.2.1)
+  intro k r hk ho hr α ha Γ had heq
+  exact rotation_of_fourierSaturation had.1 had.2.1 ha (Nat.succ_pos k)
+    (hmoment k r hk ho hr α ha Γ had heq)
+
+#print axioms symmetric_first_eq_oddCosInf
+#print axioms halfEstimate_of_first_lower
+#print axioms mirror_of_sun
+#print axioms sun_iff_profileReflection
+#print axioms odd_comparison_of_sun
+#print axioms sun_iff_all_odd
+#print axioms target_of_sun_and_moment
+
+
 end SteklovOdd
