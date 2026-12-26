@@ -2,6 +2,8 @@ import Spine.AngularDefs
 import Spine.AngularPositive
 import Spine.AngularTotal
 import Spine.AngularTransport
+import Spine.BandApprox
+import Spine.BandGram
 import Spine.BandMass
 import Spine.BandProfile
 import Spine.BandSplit
@@ -10,11 +12,13 @@ import Spine.Concavity
 import Spine.CosineBound
 import Spine.Determinant
 import Spine.DiagonalTrials
+import Spine.DiscreteSecant
 import Spine.EmptySector
 import Spine.FullCosine
 import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.Lower
+import Spine.MeshLimit
 import Spine.MinMax
 import Spine.MirrorBound
 import Spine.ModeTrial
