@@ -139,8 +139,8 @@ theorem grid_obstructions_of_not_concave (h : ¬ ConcaveOn ℝ (Ioo 0 1) oddCosR
   intro n hn
   have hfail : ¬ GridPass n := fun hp => hM ⟨n, hn, hp⟩
   obtain ⟨i, hi⟩ := not_forall.mp hfail
-  obtain ⟨hi₀, hi⟩ := not_imp.mp hi
-  obtain ⟨hin, hbad⟩ := not_imp.mp hi
+  obtain ⟨hi₀, hi⟩ := _root_.not_imp.mp hi
+  obtain ⟨hin, hbad⟩ := _root_.not_imp.mp hi
   obtain ⟨v, hv⟩ := not_forall.mp hbad
   obtain ⟨w, hw⟩ := not_forall.mp hv
   exact ⟨i, hi₀, hin, v, w, fun u => le_of_not_gt (fun hu => hw ⟨u, hu⟩)⟩

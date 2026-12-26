@@ -20,6 +20,8 @@ import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.DiscreteSecant
 import Spine.EmptySector
+import Spine.EndpointChord
+import Spine.FifthSine
 import Spine.FullCosine
 import Spine.GridSecants
 import Spine.InteriorConcavity
@@ -40,10 +42,12 @@ import Spine.ProfileGap
 import Spine.ProfileOrder
 import Spine.ReflectedTrials
 import Spine.Resolvent
+import Spine.RightScaling
 import Spine.SecantSupport
 import Spine.Sector
 import Spine.SharpDefect
 import Spine.SharpProfile
+import Spine.SineScaling
 import Spine.Statement
 import Spine.SymVolume
 import Spine.TrialTools
