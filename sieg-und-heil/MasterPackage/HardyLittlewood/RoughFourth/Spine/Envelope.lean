@@ -38,7 +38,10 @@ theorem profile_abs_le_one (a b t : ℝ) : |profile a b t| ≤ 1 := by
   · norm_num
   · split
     · norm_num
-    · exact envelope_ratio (envelope_bump_nonneg _) (envelope_bump_nonneg _)
+    · let u := (t - a) / (b - a)
+      change |bump (1 - u) / (bump u + bump (1 - u))| ≤ 1
+      rw [add_comm (bump u) (bump (1 - u))]
+      exact envelope_ratio (envelope_bump_nonneg (1 - u)) (envelope_bump_nonneg u)
 
 theorem divisorProfile_abs_le_one (X : ℕ) (a b : ℝ) (d : ℕ) :
     |divisorProfile X a b d| ≤ 1 := by

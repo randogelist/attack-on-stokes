@@ -72,9 +72,8 @@ theorem shiftedMultiples_bound {X p k : ℕ} (hk : k ≤ X) (hp : 0 < p) :
       omega
     · exact (Nat.le_div_iff_mul_le hp).mpr (by omega)
   have hc := Finset.card_le_card hsub
-  rw [Finset.card_image_of_injOn hinj, Nat.card_Icc] at hc
-  apply (Nat.le_div_iff_mul_le hp).mp
-  omega
+  rw [Finset.card_image_of_injOn hinj, Nat.card_Icc, Nat.add_sub_cancel] at hc
+  exact (Nat.le_div_iff_mul_le hp).mp hc
 
 private def factorStarts (h X p : ℕ) : Finset ℕ :=
   shiftedMultiples X p 0 ∪ shiftedMultiples X p h
