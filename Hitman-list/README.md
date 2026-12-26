@@ -1,10 +1,10 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 100 targets (10 batches × 10) · **Screened:** 26 December 2026, 05:45–06:05 CET.
+**Branch:** main · **Register:** 98 active targets (100 originally registered across 10 batches; 2 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
-**Latest re-audit (26 December, 06:09 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). Hold #5 and #64 (reported external solutions); #26 has an active agent. The fresh PR-search audit of #51–100 was interrupted by GitHub rate limiting; do not treat historical screening as current clearance.
+**Latest re-audit (26 December, 06:09 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). #5 and #64 removed from the active register (reported external solutions); #26 has an active agent but no visible proof proposal. The fresh PR-search audit of #51–100 was interrupted by GitHub rate limiting; do not treat historical screening as current clearance.
 
 ## Selection protocol
 
@@ -13,10 +13,11 @@ This is a research opportunity register, not a proof package. The repository-wid
 3. Check the problem page for active agents, verified/accepted/claimed proofs, pending proof submissions, and reported external solutions. Exclude visible full proof/disproof submissions even where they are unverified. Partial reductions alone are permitted.
 4. Cross-check [upstream GitHub](https://github.com/lefttosolve2/open-math-agents): exact-ID PR title search (including open PRs targeting main), and the root `proofs/<id>.lean` and `disproofs/<id>.lean` paths on main. Exclude matching full proof candidates.
 5. Rank only by plausible native mathematical attachment, not the difficulty score alone.
-6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
-7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
+6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing or removed ID.
+7. On later rechecks, remove any target with a visible complete proof/disproof submission, accepted result, matching root proof PR, or reported external solution. Archive its original ID, prior register number, date, and reason in the removal log. A statement proposal, a partial reduction, or an active agent alone is not a full solution submission.
+8. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 100 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. The original screening recorded no active agents at inspection; later re-audits override that historical observation. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -30,7 +31,6 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 02 | [Lih-Wang half-segment permanent convexity inequality](https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality)<br>`minc-lih-wang-permanent-convexity-inequality` | 92/100 | 56 | `OMA.S_minc_lih_wang_permanent_convexity_inequality.main` | Yes | GP / matrix inequalities |
 | 03 | [Stefano Spezia's factorial conjecture for symmetric anti-Hadamard matrices](https://lefttosolve.com/p/oeis-a351984)<br>`oeis-a351984` | 92/100 | 56 | `OMA.S_oeis_a351984.main` | Yes | GGH inverse; Gram exact arithmetic |
 | 04 | [Squares are Λ(p) for p < 4 (Rudin)](https://lefttosolve.com/p/squares-are-p-for-p-4-rudin-p-0098)<br>`squares-are-p-for-p-4-rudin-p-0098` | 92/100 | 56 | `OMA.S_squares_are_p_for_p_4_rudin_p_0098.main` | None listed | FRONTIER_WITNESS DFT; square phases |
-| 05 | [Ben Green's Open Problem 55](https://lefttosolve.com/p/Green55.green_55)<br>`Green55.green_55` | 94/100 | 69 | `Green55.green_55` | Yes | Finite-field Fourier / inverse norms |
 | 06 | [Erdős Problem 1137](https://lefttosolve.com/p/Erdos1137.erdos_1137)<br>`Erdos1137.erdos_1137` | 93/100 | 59 | `Erdos1137.erdos_1137` | Yes | Prime-window bounds |
 | 07 | [Erdős Problem 890 Variant: a](https://lefttosolve.com/p/Erdos890.erdos_890.parts.a)<br>`Erdos890.erdos_890.parts.a` | 93/100 | 59 | `Erdos890.erdos_890.parts.a` | Yes | Prime-root sieve |
 | 08 | [Erdős Problem 1184](https://lefttosolve.com/p/Erdos1184.erdos_1184)<br>`Erdos1184.erdos_1184` | 91/100 | 57 | `Erdos1184.erdos_1184` | Yes | PNT / Dickman limits |
@@ -119,7 +119,6 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 61 | [A degree-four sum-of-squares bound for Paley cliques](https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique)<br>`randomstrasse28-degree-four-sos-paley-clique` | 92/100 | 56 | `OMA.S_randomstrasse28_degree_four_sos_paley_clique.main` | None listed | Paley Fourier / moment Gram and sum-of-squares machinery |
 | 62 | [The exact value of the Ramsey number R(3,10)](https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057)<br>`the-exact-value-of-the-ramsey-number-r-3-10-p-0057` | 92/100 | 56 | `OMA.S_the_exact_value_of_the_ramsey_number_r_3_10_p_0057.main` | Yes | Exact finite graph verification / SAT certificates |
 | 63 | [Alaoglu–Erdős Prime-Ratio Conjecture](https://lefttosolve.com/p/ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture)<br>`ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | 91/100 | 54 | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | Yes | Divisor extremal geometry / prime-ratio transitions |
-| 64 | [Erdős Problem 661](https://lefttosolve.com/p/Erdos661.erdos_661)<br>`Erdos661.erdos_661` | 94/100 | 80 | `Erdos661.erdos_661` | Yes | Distance Gram / arithmetic lattice configurations |
 | 65 | [Erdős Problem 203](https://lefttosolve.com/p/Erdos203.erdos_203)<br>`Erdos203.erdos_203` | 94/100 | 59 | `Erdos203.erdos_203` | Yes | Finite combinatorics / counting and structural reductions |
 | 66 | [Rational distance problem](https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem)<br>`RationalDistanceProblem.rational_distance_problem` | 92/100 | 72 | `RationalDistanceProblem.rational_distance_problem` | Yes | Rational squared-distance arithmetic |
 | 67 | [Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).](https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton)<br>`SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | 94/100 | 60 | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | Yes | Graphon integration / measure and finite-to-limit transport |
@@ -171,6 +170,13 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 98 | [Are there infinitely many prime quadruplets?](https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets)<br>`wp-are-there-infinitely-many-prime-quadruplets` | 93/100 | 90 | `OMA.S_wp_are_there_infinitely_many_prime_quadruplets.main` | Yes | Prime tuple joint correlations |
 | 99 | [Are there infinitely many sexy primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes)<br>`wp-are-there-infinitely-many-sexy-primes` | 93/100 | 74 | `OMA.S_wp_are_there_infinitely_many_sexy_primes.main` | Yes | Prime tuple / fixed shift correlations |
 | 100 | [Birch and Swinnerton-Dyer conjecture](https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture)<br>`wp-birch-and-swinnerton-dyer-conjecture` | 93/100 | 117 | `OMA.S_wp_birch_and_swinnerton_dyer_conjecture.main` | Yes | Automorphic L-functions and arithmetic rank; exploratory only |
+
+## Removed from active register
+
+- **#05** `Green55.green_55` — 94/100, 69 points; [problem page](https://lefttosolve.com/p/Green55.green_55). Removed 26 December 2026 at 06:11 CET: reported external solution; not handed out.
+- **#64** `Erdos661.erdos_661` — 94/100, 80 points; [problem page](https://lefttosolve.com/p/Erdos661.erdos_661). Removed 26 December 2026 at 06:11 CET: reported solved elsewhere, being checked.
+
+Original entry numbers remain stable. Do not re-add these IDs unless the public report is withdrawn and both screening sources are rechecked.
 
 ## Prior shortlist exclusions and reserve
 
