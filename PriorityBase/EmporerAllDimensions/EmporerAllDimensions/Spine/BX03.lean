@@ -121,6 +121,8 @@ theorem tendsto_iff_moments {ι : Type*} (l : Filter ι)
     Tendsto f l (𝓝 b) ↔ ∀ m i,
       Tendsto (fun x => P.primeMoment m i (f x - b).val) l (𝓝 0) := by
   letI : TopologicalSpace (constrainedSpace P) := primeTopology P
+  change Tendsto f l (𝓝 b) ↔ ∀ m i,
+    Tendsto (fun x => P.primeMoment m i (f x - b).val) l (𝓝 0)
   have hi : Topology.IsInducing (momentLevel P) := ⟨rfl⟩
   rw [hi.tendsto_nhds_iff, tendsto_pi_nhds]
   apply forall_congr'
@@ -200,7 +202,8 @@ private theorem component_le_mass (m : ℕ) (b : P.Arithmetic) (i : Fin d) (g : 
   exact mul_le_mul (pow_le_pow_left₀
     (add_nonneg zero_le_one (Finset.sum_nonneg (fun j _ => hz j))) hw m)
     (component_le_length _ (fun j => norm_nonneg (b g j)) i) (norm_nonneg _)
-    (pow_nonneg (mul_nonneg (by positivity) (add_nonneg zero_le_one (Real.sqrt_nonneg _))) m)
+    (pow_nonneg (mul_nonneg (show 0 ≤ 1 + (d : ℝ) by positivity)
+      (add_nonneg zero_le_one (Real.sqrt_nonneg _))) m)
 
 private theorem components_hasSum (m : ℕ) (b : P.Arithmetic) (hb : P.PrimeConstraint b) :
     HasSum (fun g => ∑ i, Primes.weight m (P.valuation g) * ‖b g i‖)
@@ -240,6 +243,8 @@ theorem tendsto_iff_euclidean {ι : Type*} (l : Filter ι)
     Tendsto f l (𝓝 b) ↔ ∀ m,
       Tendsto (fun x => euclideanMoment P m (f x - b).val) l (𝓝 0) := by
   letI : TopologicalSpace (constrainedSpace P) := primeTopology P
+  change Tendsto f l (𝓝 b) ↔ ∀ m,
+    Tendsto (fun x => euclideanMoment P m (f x - b).val) l (𝓝 0)
   rw [tendsto_iff_moments P l f b]
   constructor
   · intro h m

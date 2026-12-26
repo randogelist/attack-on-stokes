@@ -173,7 +173,8 @@ theorem finite_cell_coeff_zero (S : Finset (Lattice b))
     intro l hl
     simp [c, hs l hl]
   have hw (t : Residual b) : wave c (BX03.torusPoint t) = 0 := by
-    rw [wave_apply hc, tsum_eq_sum (s := S) (fun l hl => by simp [c, hs l hl])]
+    rw [wave_apply hc, tsum_eq_sum (s := S)
+      (f := fun l => mFourier l (BX03.torusPoint t) * c l) (fun l hl => by simp [c, hs l hl])]
     simpa only [cell, mode_at_neg, c, mul_comm] using hz (-t)
   change c n = 0
   rw [← coefficient_wave hc n, mFourierCoeff_eq_integral _ n (0 : Residual b)]

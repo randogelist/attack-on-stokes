@@ -1,15 +1,8 @@
-import EmporerAllDimensions.Spine.BX01
-import EmporerAllDimensions.Spine.BX02
-import EmporerAllDimensions.Spine.BX03
-import EmporerAllDimensions.Spine.BX04
-import EmporerAllDimensions.Spine.BX05
-import EmporerAllDimensions.Spine.BX06
-import EmporerAllDimensions.Spine.BX07
+import EmporerAllDimensions.Spine.Prefix
 
-/-! First integration of the seven paper endpoints. The mixed-domain statement
-below is a proof target. The two final theorems identify the periodic case
-and show how analysis and synthesis imply uniqueness without any extra
-injectivity hypothesis. -/
+/-! The mixed range and topology remain proof targets. On the periodic face
+the prefix supplies the torus representative, and uniqueness of unordered
+sums identifies its lift among all functions with the same expansion. -/
 set_option autoImplicit false
 namespace EmporerAllDimensions
 noncomputable section
@@ -95,6 +88,15 @@ theorem periodic_reconstruction (P : Primes d) (c : constrainedSpace P)
       BX01.wave (a := d) (b := 0) (P.valuation g) 0 x)
       ((((fourierLinearEquiv P).symm c).val (BX03.torusPoint x) i : ℝ) : ℂ) := by
   simpa only [BX01.wave_periodic, BX03.character] using BX03.synthesis_lift P c x i
+
+/-- The periodic inverse has a unique pointwise representative even among
+arbitrary functions. This does not identify the mixed physical core. -/
+theorem periodic_representative (P : Primes d) (A : Coeff d 0) (h : Admissible A) :
+    ∃! u : Lift d 0, Represents d 0 A u := by
+  obtain ⟨u, ⟨_, hs⟩, _⟩ := (Prefix.periodic_range P A).mp h
+  let v : Lift d 0 := fun x => u.val (BX03.torusPoint x)
+  have hv : Represents d 0 A v := hs
+  exact ⟨v, hv, fun _ hw => representative_unique A hw hv⟩
 
 end
 end EmporerAllDimensions

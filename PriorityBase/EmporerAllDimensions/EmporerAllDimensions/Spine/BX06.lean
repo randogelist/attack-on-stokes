@@ -77,8 +77,12 @@ def euclidean (d : ℕ) : Data d ≃ₜ Frequencies d where
     exact b.property)⟩
   left_inv u := Subtype.ext (inverse_transform u.val)
   right_inv b := Subtype.ext (transform_inverse b.val)
-  continuous_toFun := (transform_continuous.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (inverse_continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := (transform_continuous.comp continuous_subtype_val).subtype_mk
+    (fun u => (admissible_iff u.val).mp u.property)
+  continuous_invFun := (inverse_continuous.comp continuous_subtype_val).subtype_mk
+    (fun b => (admissible_iff (inverse b.val)).mpr (by
+      rw [transform_inverse]
+      exact b.property))
 
 theorem euclidean_schwartz (u : Data d) :
     SchwartzSpectrum u.val.val ↔ SchwartzSpectrum ((euclidean d) u).val.val :=

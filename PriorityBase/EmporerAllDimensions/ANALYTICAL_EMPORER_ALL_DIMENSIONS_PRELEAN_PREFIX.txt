@@ -1,0 +1,57 @@
+ANALYTICAL_EMPORER_ALL_DIMENSIONS
+PreLean prefix r2 · source order and proof obligations
+
+Repository     randogelist/attack-on-stokes
+Branch         main
+Source base    61b98544f838a4f978650c5f649971525e55e9fc
+Package        PriorityBase/EmporerAllDimensions
+Toolchain      leanprover/lean4:v4.33.0
+Module         EmporerAllDimensions.Spine.Prefix
+Native target  +EmporerAllDimensions.Spine.Prefix:leanArts
+
+This register describes a source candidate. No worker result is attached.
+The paper derivation and the proof obligations for Lean are tracked separately.
+See ANALYTICAL_EMPORER_ALL_DIMENSIONS_B-TIER.txt and README.md.
+
+Local import order
+  Spine.Core
+  Spine.BX01, Spine.BX02, Spine.BX03, Spine.BX04      each imports Core
+  Spine.PeriodicRange                                  imports BX01–03
+  Spine.BX05                                           imports BX04
+  Spine.BX06                                           imports BX05
+  Spine.BX07                                           imports BX03
+  Spine.Prefix                                         imports PeriodicRange and BX04–07
+  main                                                 imports Prefix
+
+Periodic subproblem b = 0
+  For P : Primes d and A : Coeff d 0, write c g i = A i (P.valuation g) 0.
+  The singleton residual index is removed by PeriodicRange.pair.
+  Let r = |k|₂, W = √(1 + 4π²r²), a(k) = |A[k,0]|₂.
+
+  1  compare_weights          1+r ≤ 2W and W ≤ 2π(1+r).
+  2  level_iff_square         Level m sums the squares of W^m a.
+  3  levels_iff_weighted      Cauchy–Schwarz at m+q with q = ⌊d/2⌋+1.
+                              Conversely each nonnegative term is bounded
+                              by the full absolute moment at the same m.
+  4  levels_iff_moments       AllLevels A iff all BX03.mass moments of c
+                              are summable, via P.index and the two bounds.
+  5  admissible_iff           Transport (R2) by inversion, (R3) by
+                              transverse_periodic and (R4) by valuation_one.
+  6  raw_range, synthesis     Use BX03.euclidean_raw_range and pull the
+                              unordered sum back to PairIndex d 0.
+  7  Prefix.periodic_range    Unique torus field with cube coefficients
+                              c and the pair-index expansion.
+  8  periodic_representative  The root deduces uniqueness of the pointwise
+                              lift among all functions with that expansion.
+
+Scope of this prefix
+  BX01–03 supply the periodic argument. BX04–07 enter through imports
+  and declaration checks. Their product, evolution, Euclidean and skew
+  results are independent of the periodic range proof.
+  The next mixed step is the unitary cell transform in BX01 and the
+  identification of the residual multiplication matrix with X. The mixed
+  physical core, strip analysis and full topology still require Lean work.
+
+Evidence
+  Uncompiled. No BX has been promoted. No worker request or admission.
+  No CX assumption has been added.
