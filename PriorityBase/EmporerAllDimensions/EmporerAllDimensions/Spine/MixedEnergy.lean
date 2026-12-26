@@ -44,6 +44,7 @@ theorem weighted_integrable (a m : ℕ) (k : Lattice (a + b))
   apply h.mono' (hw.aestronglyMeasurable.mul hB.norm.integrable_sq.aestronglyMeasurable)
   filter_upwards [ae_restrict_mem (μ := volume) (MixedMeasure.cube_measurable b)] with t ht
   have hpos : 0 ≤ cellWeightSq a k t ^ m * ‖B t‖ ^ 2 := by unfold cellWeightSq; positivity
+  change ‖cellWeightSq a k t ^ m * ‖B t‖ ^ 2‖ ≤ _
   rw [Real.norm_eq_abs, abs_of_nonneg hpos]
   exact mul_le_mul_of_nonneg_right (compare_powers a k t ht m).2 (sq_nonneg _)
 
@@ -113,7 +114,8 @@ theorem level_iff_parts (A : Coeff a b) (m : ℕ) :
   · intro h
     have hs := hasSum_sum (s := Finset.univ)
       (fun i (_ : i ∈ (Finset.univ : Finset (Fin (a + b)))) => (h i).hasSum)
-    simpa only [part, levelTerm, Finset.mul_sum] using hs.summable
+    refine hs.summable.congr fun p => ?_
+    simp only [part, levelTerm, Finset.mul_sum]
 
 def coeffEnergy (a b m : ℕ) (B : Rows a b) : ℝ :=
   ∑' p, part a b m (coeffs a b B) p

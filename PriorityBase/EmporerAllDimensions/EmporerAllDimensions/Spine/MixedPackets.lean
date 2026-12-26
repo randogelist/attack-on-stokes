@@ -39,6 +39,7 @@ theorem phase_integral (z : ℝ) :
   rw [Complex.real_smul]
   push_cast
   field_simp
+  exact (div_eq_iff (Complex.ofReal_ne_zero.mpr hr)).mpr (mul_comm _ _)
 
 def plane (y t : Residual b) : ℂ := ∏ j, phase (-(y j)) (t j)
 
