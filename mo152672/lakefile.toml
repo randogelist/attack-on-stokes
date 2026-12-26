@@ -39,3 +39,8 @@ roots = ["Mo152672.Spine.S11_DirectClosure"]
 [[lean_lib]]
 name = "Mo152672SubmissionReplay"
 roots = ["Mo152672.SubmissionReplay"]
+
+# Standalone Mathlib proof and its exact MO-152672 statement check.
+[[lean_lib]]
+name = "Mo152672NativeSolution"
+roots = ["Mo152672.NativeSolution.Spine.Sobolev", "Mo152672.NativeSolution.main"]
