@@ -1,5 +1,6 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Reduction
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Criterion
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Expansion
 
 /-!
 The selected Grand family is not assumed to be automorphic. Its realization
@@ -82,10 +83,12 @@ def SquareIndex (G : LanglandsFamily) (A : AutomorphicData) (R : G.Datum → Row
 
 theorem residual_of_square_index {R : G.Datum → Row A}
     (P : PrimeCayleyContinuationInputs A)
-    (poles : OnResidual G A R (fun d => PoleExpansion (P.continuation.regularized d)))
     (test : SquareIndex G A R) : ResidualBound G A R := by
   intro g hg i hi
-  exact finite_of_blocks P _ (poles g hg i hi) (test g hg i hi)
+  let d := (R g).factor i
+  exact finite_of_blocks P d
+    (Disk.pole_expansion (P.continuation.analytic d) (P.continuation.centerNonzero d))
+    (test g hg i hi)
 
 theorem square_index_of_residual {R : G.Datum → Row A}
     (P : PrimeCayleyContinuationInputs A)
@@ -97,10 +100,9 @@ theorem square_index_of_residual {R : G.Datum → Row A}
 /-- This equivalence does not require the Dirichlet premise or a row cover. -/
 theorem square_index_iff_residualBound {R : G.Datum → Row A}
     (P : PrimeCayleyContinuationInputs A)
-    (poles : OnResidual G A R (fun d => PoleExpansion (P.continuation.regularized d)))
     (boundary : OnResidual G A R (fun d => BoundaryDecay (P.continuation.regularized d))) :
     SquareIndex G A R ↔ ResidualBound G A R :=
-  ⟨residual_of_square_index P poles, square_index_of_residual P boundary⟩
+  ⟨residual_of_square_index P, square_index_of_residual P boundary⟩
 
 /-- Sufficiency uses only the forward analytic hypotheses. -/
 theorem selected_grand_of_square_index
@@ -109,11 +111,9 @@ theorem selected_grand_of_square_index
       ReflectLeft (selectedFamilies.grand.nontrivialZero g))
     (cover : Covers selectedFamilies.grand A R)
     (P : PrimeCayleyContinuationInputs A)
-    (poles : OnResidual selectedFamilies.grand A R
-      (fun d => PoleExpansion (P.continuation.regularized d)))
     (test : SquareIndex selectedFamilies.grand A R) :
     TheEndOfRH.GRAND_RH selectedFamilies.grand :=
-  selected_grand_of_full hd R mirror cover P (residual_of_square_index P poles test)
+  selected_grand_of_full hd R mirror cover P (residual_of_square_index P test)
 
 /-- The reverse Taylor bound follows from exactness of the continuation. -/
 theorem selected_grand_iff_square_index
@@ -123,15 +123,14 @@ theorem selected_grand_iff_square_index
     (rows : ExactRows selectedFamilies.grand A R)
     (P : PrimeCayleyContinuationInputs A)
     (disk : GrandRHTaylorEquivalence.ContinuationDiskExactness A P.continuation)
-    (poles : OnResidual selectedFamilies.grand A R
-      (fun d => PoleExpansion (P.continuation.regularized d)))
     (boundary : OnResidual selectedFamilies.grand A R
       (fun d => BoundaryDecay (P.continuation.regularized d))) :
     TheEndOfRH.GRAND_RH selectedFamilies.grand ↔ SquareIndex selectedFamilies.grand A R :=
   (selected_grand_iff_residual hd R completion rows P
     (GrandRHTaylorEquivalence.noRightZeroTaylorControl_of_continuation A P.continuation disk)).trans
-      (square_index_iff_residualBound P poles boundary).symm
+      (square_index_iff_residualBound P boundary).symm
 
+#print axioms Disk.pole_expansion
 #print axioms laguerre_six
 #print axioms bounded_six
 #print axioms Phases.square_returns

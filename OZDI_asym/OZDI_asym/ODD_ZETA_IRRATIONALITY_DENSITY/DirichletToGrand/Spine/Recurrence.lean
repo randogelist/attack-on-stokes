@@ -36,7 +36,7 @@ private theorem colors (z : ι → ℂ) (hu : ∀ i, ‖z i‖ = 1) (e : ℝ) (h
     obtain ⟨hxt, h⟩ := Set.mem_iUnion.mp hx
     exact ⟨⟨x, hxt⟩, Metric.mem_ball.mp h⟩
   choose t h using hc
-  letI : Fintype T := ht.fintype
+  let _ : Fintype T := ht.fintype
   refine ⟨Fintype.card T, fun n => Fintype.equivFin T (t n), ?_⟩
   intro i j hij a
   have htij : t (i+j) = t i := (Fintype.equivFin T).injective hij

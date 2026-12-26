@@ -1,3 +1,4 @@
+import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Leading
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Cutoff
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Recurrence
 import Mathlib.Analysis.SpecificLimits.Normed
@@ -22,16 +23,6 @@ open scoped Topology
 def SquareBlocks (c : ℕ → ℂ) : Prop :=
   ∀ N : ℕ, ∃ J H : ℕ, N ≤ J ∧ N ≤ H ∧
     ∀ j : ℕ, J < j → j ≤ J + H → -((j^2 : ℕ) : ℝ) ≤ (c (j^2-1)).re
-
-/-- Real part of the expansion after subtracting the nearest simple poles
-of F'/F. A zero of order m gives m copies of its phase. -/
-def LeadingTerms (x : ℕ → ℂ) : Prop :=
-  ∃ (m : ℕ) (u : Fin (m+1) → ℂ) (b : ℝ), (∀ i, ‖u i‖ = 1) ∧ 1 < b ∧
-    Tendsto (fun n : ℕ => (x (n-1)).re / b ^ n + ∑ i, (u i ^ n).re) atTop (𝓝 0)
-
-/-- Analytic input only in the case of a disk zero. -/
-def PoleExpansion (F : ℂ → ℂ) : Prop :=
-  (∃ w ∈ Metric.ball (0 : ℂ) 1, F w = 0) → LeadingTerms (logarithmicTaylor F)
 
 /-- Boundary regularity consequence used only for necessity.
 Holomorphy in the open disk alone does not give this decay. -/

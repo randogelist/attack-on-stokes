@@ -33,7 +33,8 @@ private theorem kernel_bound (x : ℝ) (hx : 0 ≤ x) (w : ℂ) (hw : ‖w‖ = 
     rw [Complex.normSq_eq_norm_sq, hw]
     norm_num
   have he : Complex.normSq (1 - w) = 1 - 2 * w.re + Complex.normSq w := by
-    simp [Complex.normSq_apply] <;> ring
+    simp [Complex.normSq_apply]
+    ring
   have hr : -(3 / 20 : ℝ) ≤ (w / (1 - w)).re := by
     have eq : (w / (1 - w)).re = (w.re - Complex.normSq w) / Complex.normSq (1 - w) := by
       rw [Complex.div_re, ← add_div, Complex.sub_re, Complex.sub_im, Complex.one_re,
@@ -136,7 +137,7 @@ private theorem six_term (A : AutomorphicData) (d : A.Datum) (k n : ℕ)
       _ = _ := by
         have hq : (n : ℝ) ^ (3 / 4 : ℝ) * n / (n : ℝ) ^ (3 : ℕ) =
             1 / (n : ℝ) ^ (5 / 4 : ℝ) := by
-          apply (div_eq_div_iff₀ (by positivity) (by positivity)).mpr
+          apply (div_eq_div_iff (by positivity) (by positivity)).mpr
           rw [mul_right_comm _ (n : ℝ), hprod]
           ring
         calc
