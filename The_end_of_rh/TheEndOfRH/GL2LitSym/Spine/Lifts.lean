@@ -35,11 +35,11 @@ structure Parameters (K : Type u) [Field K] [NumberField K] where
 
 /-- Every place is matched by the same global isobaric lift. -/
 def MatchAt (D : Parameters K) (π : CuspTwo K) (n : ℕ)
-    (Π : D.Isobaric (n+1)) (v : Place K) : Prop :=
-  D.component (n+1) Π v = D.symPower v n (D.source π v)
+    (liftRep : D.Isobaric (n+1)) (v : Place K) : Prop :=
+  D.component (n+1) liftRep v = D.symPower v n (D.source π v)
 
 def HasLift (D : Parameters K) (π : CuspTwo K) (n : ℕ) : Prop :=
-  ∃ Π : D.Isobaric (n+1), ∀ v, MatchAt D π n Π v
+  ∃ liftRep : D.Isobaric (n+1), ∀ v, MatchAt D π n liftRep v
 
 def CofinalLifts (D : Parameters K) : Prop :=
   ∀ (π : CuspTwo K) (M : ℕ), ∃ n ≥ M, 0 < n ∧ HasLift D π n
@@ -73,11 +73,11 @@ structure LocalLaws (D : Parameters K) : Prop where
   nonneg : ∀ π v, 0 ≤ D.theta π v
   complementary : ∀ π v n, 0 < D.theta π v → 0 < n →
     D.exponents v (n+1) (D.symPower v n (D.source π v)) = weights n (D.theta π v)
-  summands : ∀ π n (Π : D.Isobaric (n+1)), 0 < n →
-    (∀ᶠ w in (Filter.cofinite : Filter (PrimePlace K)), MatchAt D π n Π (.inl w)) →
-    D.unitarySum (n+1) Π
-  unitary_bound : ∀ d (Π : D.Isobaric d), D.unitarySum d Π →
-    ∀ v x, x ∈ D.exponents v d (D.component d Π v) → |x| < 1 / 2
+  summands : ∀ π n (liftRep : D.Isobaric (n+1)), 0 < n →
+    (∀ᶠ w in (Filter.cofinite : Filter (PrimePlace K)), MatchAt D π n liftRep (.inl w)) →
+    D.unitarySum (n+1) liftRep
+  unitary_bound : ∀ d (liftRep : D.Isobaric d), D.unitarySum d liftRep →
+    ∀ v x, x ∈ D.exponents v d (D.component d liftRep v) → |x| < 1 / 2
 
 variable {D : Parameters K}
 
@@ -88,14 +88,14 @@ theorem degree_bound (laws : LocalLaws D) {π : CuspTwo K} {n : ℕ}
   rcases (laws.nonneg π v).eq_or_lt with hz | hp
   · rw [← hz, mul_zero]
     norm_num
-  obtain ⟨Π, hall⟩ := hlift
-  have hu := laws.summands π n Π hn (Eventually.of_forall fun w => hall (.inl w))
-  have hm : (n : ℝ) * D.theta π v ∈ D.exponents v (n+1) (D.component (n+1) Π v) := by
+  obtain ⟨liftRep, hall⟩ := hlift
+  have hu := laws.summands π n liftRep hn (Eventually.of_forall fun w => hall (.inl w))
+  have hm : (n : ℝ) * D.theta π v ∈ D.exponents v (n+1) (D.component (n+1) liftRep v) := by
     have he := hall v
     unfold MatchAt at he
     rw [he, laws.complementary π v n hp hn]
     exact extreme_weight n _
-  exact (le_abs_self _).trans_lt (laws.unitary_bound (n+1) Π hu v _ hm)
+  exact (le_abs_self _).trans_lt (laws.unitary_bound (n+1) liftRep hu v _ hm)
 
 /-- The cutoff may depend on the class and the place. -/
 theorem theta_zero (laws : LocalLaws D) (lifts : CofinalLifts D)
