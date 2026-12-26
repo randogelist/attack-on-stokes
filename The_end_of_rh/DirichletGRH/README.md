@@ -23,3 +23,7 @@ Only the isolated axiomatic target imports these new axioms.
 
 Coverage and arithmetic realization remain explicit. Native evidence stays
 bound to its original revision; see [historical record](../CYCLE_03.md).
+
+## B-Tier prime tests
+
+[Exact-conductor averages](../../DAI/Dirichlet_Conductor_Averages.md) give a separate test for each primitive conductor. [Compact tests](../../DAI/AHVRPNT_Compact_Tests.md) measure displacement for one character at a time. [Conductor returns](../../DAI/Conductor_Returns.md) gives unconditional recurrence examples at 3, 4, 5 and 8. Recurrence alone does not establish Dirichlet GRH.

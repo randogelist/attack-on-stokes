@@ -7,6 +7,7 @@
 | [URH active endpoints](URH_ACTIVE_ENDPOINTS.md) | Five open project obligations under Galois Dedekind GRH. Start with O01. |
 | [URH literature links](URH_LITERATURE_LINKS.md) | Historical six-root route, conditional Lean implications, native axiom reports and the remaining arithmetic identifications |
 | [URH checks](URH_WX_NATIVE.md) | Native build receipts, axiom reports and hypotheses of the conditional reductions |
+| [Six RH prime tests](#rh-prime-tests) | B-Tier papers on Dirichlet conductors, AHVRPNT, Dedekind zeta functions and polynomial sampling. |
 | [Grand RH residual bound · R08](Grand_RH_Residual_Cross_B-TIER.txt) · [DirichletToGrand](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/DirichletToGrand/README.md) | Recurrent cubic blocks under full Dirichlet GRH, a Gaussian prime test, and the two open arithmetic bounds WX01 and WX02. |
 | [Polynomial root counts modulo primes](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY.md) · [B-Tier text](AHVRPNT_POLYNOMIAL_ROOT_DISCREPANCY_B-TIER.txt) | The Dedekind zeta line law as a finite prime estimate, the principal AHVRPNT input and the remaining arithmetic comparison |
 | [Radial prime-pair sign test](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt) · [Open estimate](AHVRPNT_RADIAL_PRIME_PAIR_B-TIER.txt#L77) | Sections 111–130 derive the pair criterion and give four finite checks for primes of the form $a^2+207b^2$. The sign estimate remains open. |
@@ -81,6 +82,19 @@ The [sample estimate](OZDI_UNIFORM_DENSITY_B-TIER.txt#L215) allows a different p
 | Compare growth criteria | [Multiplicity](PAHVRPNT_Multiplicity.md) → [subexponential growth](PAHVRPNT_Subexponential_Growth.md) → [RH-type admission and the second Li coefficient](PAHVRPNT_RH_Admission.md) → [Taylor orders and field descent](PAHVRPNT_GP_RR_TAYLOR_ORDERS_B-TIER.txt#L250) |
 | Check proposed inputs | [GP, KING and spectral constructions](B-Tier.txt) · [RH and square-pole admission](RH_AHVR_GP_SQUARE_POLE_CLOSURE_B-TIER.txt) · [cofinal QQRH windows](DAI_B-TIER.txt). The last file treats fixed-test convergence only. |
 | Check foundational results | [Ten identities](FOUNDATIONAL_A_TIER_DESIRED_IDENTITIES_B-TIER.txt) · [arithmetic differential independence](ARITHMETIC_DIFFERENTIAL_INDEPENDENCE_B-TIER.txt) · [FDSP function families](DAI_FDSP_B-TIER.txt). Their local completion states do not settle specialization at $Z$. |
+
+## RH prime tests
+
+These six B-Tier papers give criteria and recurrences. Their arguments are on paper. The [R08 residual bounds](Grand_RH_Residual_Cross_B-TIER.txt#L4999-L5109) remain open.
+
+| Endpoint | Paper | Main result |
+|---|---|---|
+| [Dirichlet characters](../The_end_of_rh/DirichletGRH/README.md) | [Returns to prescribed levels](Conductor_Returns.md) | A growing range of levels is reached in every sufficiently late power interval. The real primitive characters of conductors 3, 4, 5 and 8 give unconditional cases. |
+| [Higher conductors](../rh-red/prime-root/RHRedPrimeRoot/HigherDirichlet/main.lean) | [Prime averages at exact conductor](Dirichlet_Conductor_Averages.md) | Möbius inversion isolates each conductor. A one-sided average tests its line law, under which twisted averages recover total multiplicities. |
+| [AHVRPNT](../langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L77-L97) | [Compact prime tests](AHVRPNT_Compact_Tests.md) | Every nonzero nonnegative continuous compact test detects the full displacement. The formula also accounts for cancellation in signed tests. |
+| [Dedekind RH](../The_end_of_rh/DedekindRH/README.md) | [Integer recurrence and splitting moments](Dedekind_Integer_Moments.md) | One integer sequence per field encodes zero multiplicities and joint splitting distributions. |
+| [Finite-image factors](Grand_RH_Residual_Cross_B-TIER.txt#L4479-L4638) | [Gaussian prime runs](Gaussian_Prime_Runs.md) | The longest passing run measures zero displacement for any fixed field. Section 5 controls the edges of individual runs. |
+| [Grand RH square criterion](../OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/DirichletToGrand/main.lean#L101-L116) | [Polynomial zero sampling](Polynomial_Zero_Sampling.md) | Samples at $h(j)-1$ recover the nearest zero radius and total nearest multiplicity for every admissible function exactly when $h$ has a root modulo every positive integer. |
 
 ## Lean evidence and source boundaries
 

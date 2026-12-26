@@ -124,6 +124,10 @@ cyclotomic Dedekind RH ↔ abelian-over-Q Dedekind RH
 abelian-over-Q Dedekind RH ↔ selected all-field Dedekind RH.
 ```
 
+## Compact tests for the sharp cutoff
+
+The [B-Tier compact-test paper](../DAI/AHVRPNT_Compact_Tests.md) uses the [prime statistic and reconstruction target](LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean#L77-L97). For a fixed primitive character, it gives the zero-displacement exponent for any nonzero nonnegative continuous compact test and describes cancellation for signed tests. It leaves the boundedness estimate open and supplies no new Lean evidence.
+
 ## H_XY external theorem layer
 
 `LanglandsAssembly.ATierHXY` is a lightweight adapter for the frozen FIX6

@@ -69,3 +69,9 @@ The boundary example specializes the window to $M=4$, $k=2$ and $A=1$. For $W\ge
 The axiom reports and single-root export for the measured revision agree on `propext`, `Classical.choice` and `Quot.sound`. The separate `RECORD_SEED_IS_PRIME` axiom in [PrimeSeedAdmissibility](../../attack-on-primes/PrimeSeedAdmissibility.lean) is absent from the exported theorem.
 
 The adapted compact proof retains its [NOTICE](NOTICE) and [LICENSE](LICENSE).
+
+## Dirichlet conductors
+
+[HigherDirichlet](RHRedPrimeRoot/HigherDirichlet/main.lean) uses the radial estimate above conductor one. [FullDirichlet](RHRedPrimeRoot/FullDirichlet/main.lean) relates the primitive and all-character statements.
+
+Two B-Tier papers give separate arithmetic tests. [Conductor returns](../../DAI/Conductor_Returns.md) proves recurrence in power intervals for five real primitive characters without a zero-location hypothesis. [Exact-conductor averages](../../DAI/Dirichlet_Conductor_Averages.md) isolates the primitive contribution before taking averages. Its criterion for conductors above one does not assume classical RH. The required bound remains open.

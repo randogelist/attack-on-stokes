@@ -35,3 +35,7 @@ bound to its original revision; see [historical record](../CYCLE_03.md).
 ## Contracted literal branch
 
 [ResearchLiteral.lean](ResearchLiteral.lean) derives all literal number-field and Dirichlet descendants using the Dedekind research axiom and RHAX06 only, without selecting represented families.
+
+## B-Tier field tests
+
+[Integer moments](../../DAI/Dedekind_Integer_Moments.md) recover zero multiplicities and joint splitting distributions from prime-ideal powers. [Gaussian prime runs](../../DAI/Gaussian_Prime_Runs.md) recover the supremal zero displacement from degree-one primes for each fixed field, including nonnormal fields. Both papers give criteria and leave the general line law open.

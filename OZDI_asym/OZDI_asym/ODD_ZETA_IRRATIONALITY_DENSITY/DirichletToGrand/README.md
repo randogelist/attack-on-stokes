@@ -15,3 +15,11 @@
 | What remains for the cubic norm form? | [Sections 68–70](../../../../DAI/Grand_RH_Residual_Cross_B-TIER.txt#L4648-L4855) control the two weighted counts. The first centered logarithmic moment of one class remains open. |
 
 The [dependency register](../../../../DAI/Grand_RH_Residual_Cross_B-TIER.txt#L4918) separates [WX01](../../../../DAI/Grand_RH_Residual_Cross_B-TIER.txt#L5000) for finite-image factors from [WX02](../../../../DAI/Grand_RH_Residual_Cross_B-TIER.txt#L5073) for the other residual rows. The numbering is local to this note.
+
+## B-Tier companions
+
+- [Polynomial zero sampling](../../../../DAI/Polynomial_Zero_Sampling.md) extends the shifted-square calculation to polynomial indices and recovers total nearest multiplicity. Applying it to a row still requires the analytic identification of that row.
+- [Gaussian prime runs](../../../../DAI/Gaussian_Prime_Runs.md) treats each number field directly. Section 5 supplies the consecutive-increment estimate for individual runs in R08 §67.
+- [Dedekind integer moments](../../../../DAI/Dedekind_Integer_Moments.md) gives another test for each field using prime-ideal powers and recovers joint splitting statistics.
+
+These are paper derivations. The [Dirichlet conductor criterion](../../../../DAI/Dirichlet_Conductor_Averages.md) concerns the input to this reduction. The estimates for WX01 and WX02 still have to be proved.
