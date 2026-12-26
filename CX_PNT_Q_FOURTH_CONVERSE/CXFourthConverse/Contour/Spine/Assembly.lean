@@ -35,10 +35,10 @@ private theorem vertical_residues (S : Supply) (n k : ℕ) (hn : 1 ≤ n) (hk : 
   have h := rectangle n k hn hk (S.H.val k) ht (S.free k)
   rw [normalize] at h
   have hi := congrArg Complex.im h
-  simp [Complex.mul_im, Complex.mul_re] at hi
+  simp [Complex.mul_im, Complex.mul_re] at hi ⊢
   unfold correction
   field_simp [Real.pi_ne_zero]
-  linarith only [hi]
+  linear_combination hi
 
 theorem finite_defect (S : Supply) (n k : ℕ) (hn : 1 ≤ n) (hk : 1 ≤ k) :
     chosenDefect S.H k n = -(zD 0).re * (n:ℝ) + (zD (-1)).re + correction S.H n k := by
@@ -57,7 +57,10 @@ private theorem correction_tendsto (S : Supply) (n : ℕ) (hn : 1 ≤ n) :
   have htop := (Complex.continuous_im.tendsto _).comp ht
   have hbot := (Complex.continuous_im.tendsto _).comp hb
   have hwest := (Complex.continuous_re.tendsto _).comp hw
-  simpa only [Function.comp_def, correction, Complex.zero_im, Complex.zero_re,
+  change Tendsto (fun k : ℕ =>
+    ((hor n k (S.H.val k)).im - (hor n k (-(S.H.val k))).im +
+      (ver n (left k) (S.H.val k)).re) / (2 * Real.pi)) atTop (𝓝 (0 : ℝ))
+  simpa only [Function.comp_def, Complex.zero_im, Complex.zero_re,
     sub_zero, add_zero, zero_div] using
     (((htop.sub hbot).add hwest).div_const (2 * Real.pi))
 
