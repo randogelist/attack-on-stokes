@@ -1,0 +1,137 @@
+HITMAN B-TIER | ROUND 5 | BATCH #78–87
+26 December 2026, 15:30 CET screening. All ten open, zero active agents; #83 history statement not full proof; #81 literal fidelity hold retained. Exact-ID PR title searches empty, root proof/disproof files 404. Paper development; #82 independent exact finite replay as corroboration. No native compilation, external submission, or goal change.
+
+#78 — wp-are-there-infinitely-many-lucas-primes
+Delta: Density-one Lucas prime indices have least factor >q(log q)^(1−ε)
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-lucas-primes
+
+For every ε>0 relative density ONE among odd prime indices q satisfies P_min(L_q)>q(log q)^(1−ε). More generally dyadic prime q∈[X,2X], count having any r|L_q, r≤2Kq+1, is O(K X/log²X) uniformly K≤(log X)^A (any fixed A). R2 rank/splitting gives r=2kq+1 (q≥5). Selberg upper sieve in forms x,2kx+1 gives ≪X/log²X∏_{p|k,p>2}(p−1)/(p−2) for each k, uniform polylog coefficients. Local roots ν=1 if p|2k, else2; actual primes exceed sieve threshold. Average product over k≤K ≤K Σ_{d sf odd}(1/d)∏_{p|d}1/(p−2)=O(K) by convergent Euler product. Union bound, dyadic sum and PNT yield density-one with K=(log X)^(1−ε); indeed all but O(KX/log²X) lack eligible low-index residue carriers independently of Lucas divisibility. Consequently on density-one prime indices Ω(L_q)≤log L_q/[log q+(1−ε)loglog q] counting multiplicities, strengthens primitive rank denominator. Primary affine sieve Green–Tao https://jtnb.centre-mersenne.org/item/?id=JTNB_2006__18_1_147_0 . No prime-term infinitude.
+
+OPEN: Infinitely many actual Lucas primes; least-factor growth does not force singleton support.
+Next: Preindex averaged two-linear-form sieve and multiplicity bound.
+
+===========================================================================
+
+#79 — wp-are-there-infinitely-many-palindromic-primes-to-every-base
+Delta: Sparse scattered free digits give exponentially rough palindromes uniformly
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base
+
+For length2m+1 fix leading/center1 and choose each of m−1 mirrored interior positions independently free with probability θ=θ_m, K=θ(m−1)→∞, fixed alphabet D0 containing adjacent digits. For every odd d coprime to base b and h≠0 mod d, R3 no-wrap recurrence ensures ≥c_b m/log(2d) positions have signed phase magnitude ≥δ_b. Retained count binomial expectation≥c_b K/log(2d); Chernoff failure <half mean ≤exp(−c'_bK/log(2d)). For Y=exp(a√K) small a, union over all d≤Y,h<d gives ≤Y² exp(−c'_b K/log(2Y))≤exp(−c''√K); total free count outside [K/2,2K] exponentially small. Therefore with probability 1−exp(−c√K), simultaneously all d≤Y,h retain enough offending positions. Arbitrary frozen assignments only contribute unit phase, so Fourier bound≤exp(−c K/log(2d)), summed errors ≤exp(−c'√K). R4 linear sieve with z=Y^(1/3) gives for EVERY frozen assignment ≍_{b,D0}|D0|^|F|/√K palindromes least prime factor>exp(a√K/3). Coprime2,b automatically by leading/center1; Ω≤O(m/√K), fixed θ O(√m). Unlike contiguous-prefix prior, free positions can be sparse through entire word. Uniform over frozen assignments without extra union. Literature unrestricted https://arxiv.org/abs/2307.16637; sieve R4 https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf . No actual prime production.
+
+OPEN: Actual prime palindromes rather than rough/almost-prime production.
+Next: Preindex random digit mask Chernoff uniformity and linear sieve.
+
+===========================================================================
+
+#80 — Erdos563.erdos_563
+Delta: Uniform shrinking-density bounds and second-order fixed-density estimates
+Public root: https://lefttosolve.com/p/Erdos563.erdos_563
+
+Let ε=ε_n→0, A=nε²→∞. Then (1/18−o(1)) ε^-2 log A ≤ F(n,1/2−ε) ≤ (1+o(1)) ε^-2 log A. Choose fixed η>0,m≈(1−η)log A/(18ε²), δ=(6+cη)ε small c so mI(δ)≤(1−η/2)log A, I∼δ²/2, m/n=o(1). For each vertex, majority-sign population≥half; compare stochastically with balanced even N≥n−1 (if odd add one negative). Hypergeom k successes / fair Bin(m,1/2) mass ratio R(k)=∏_{i<k}(1−2i/N)∏_{i<m−k}(1−2i/N)/∏_{i<m}(1−i/N). At central k ratio≥1 by pairing even/odd denominator factors. Consecutive ratio R(k+1)/R(k)=(N/2−k)/(N/2−m+k+1), log≥−C(h+1)/(N−m) for k close center+h. Thus R(k)≥exp(−C(h²+h)/(N−m)). At h≈δm/2 through next floor(1/δ) masses, this loss exp(−O(m²δ²/N+1))=exp(−O(log²A/A+1)) bounded below. Binomial Stirling mass ≳m^-1/2 exp(−mI(δ)−O1) over 1/δ range, giving tail≥c/(δ√m) exp(−mI(δ)−O1). Expected high-tail outside vertices ≥n A^{−1+η/2}/√log A≫m, select common-sign m-set B and apply R4 cross contradiction δ>6ε. Random upper: union all t≥m with Chernoff failure≤2exp(−ε²t(t−1)), binom(n,t)≤(en/t)^t. m=(1+η)ε^-2 log A makes log(en/t)−ε²(t−1)≤−cη log A all t≥m, sum<1. Then η↓0.
+
+Fixed 0<ε<1/6 second-order: choose m=floor((log n−1.5loglog n−Cε)/I(6ε)), δ=6ε+1/m; fair binomial threshold mass ≳_ε m^-1/2 exp(−mI(δ)), m(I(δ)−I(6ε))=Oε(1), hypergeom ratio1+o1. nP≳_ε e^{Cε}log n exceeds2m for large Cε. Hence F≥(log n−1.5loglog n)/I(6ε)−Oε(1). Random-coloring Chernoff D(α||1/2)=I(2ε), upper F≤(2/I(2ε))(log n−loglog n)+Oε(1). Different leading coefficients remain.
+
+OPEN: Match coefficients or establish limiting ratio for fixed α.
+Next: Preindex hypergeometric likelihood ratio and entropy union upper bound.
+
+===========================================================================
+
+#81 — refined-entrywise-closure-q-polynomial-graphs
+Delta: Intended vector-Q: generalized dicyclic Cayley and prime-square vertex-transitive graphs
+Public root: https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs
+
+ANY undirected Cayley graph on generalized dicyclic G=Dic(A,y)=A⊔Ax, A finite abelian index2, y order2, x²=y, xax⁻¹=a⁻¹, has two required equitable partitions, even without Q hypothesis. Automorphism φ fixes A and x↦x⁻¹ (relations preserved, φ²=1). For a∈A, φ(ax)=a x⁻¹=(ax)⁻¹, so any inverse-closed connection set S preserved. τ=L_x∘φ graph automorphism with τ²=L_(xφ(x))=1, swaps A and Ax no fixed points. Partition P={A,Ax} equitable as A-orbits in left regular action. Q=τ-orbits pairs equitable as automorphism orbits, each meets P cells exactly once. |A|≥2, factors nontrivial. Includes generalized quaternion groups Q8 etc where exact factorization may fail. More general index2 normal A and order≤2 S-preserving φ with φ(x)=x⁻¹ yields same. Link to intended Liu source https://arxiv.org/html/2611.35480v1 Conj1.2 vector definition.
+
+Any transitive graph of prime-square order p² is abelian Cayley. Given transitive Γ≤Aut, choose Sylow p-subgroup P containing stabilizer's Sylow, orbit size p² hence transitive faithful. Central z∈P order p fixed-point-free by centrality/transitivity. Its p orbits are blocks. P acts transitively on p blocks, choose g inducing p-cycle. Permutation degree p² ⇒ order p or p². Latter p²-cycle regular cyclic; former commutes with z, ⟨g,z⟩=C_p² transitive by block and within block cycles ⇒ regular. Apply Liu Thm1.3 to intended vector-Q graph. Prime order similarly Cauchy+regular. More generally graph order p^k with abelian Sylow p-subgroup of transitive automorphism group is abelian Cayley (transitive abelian action faithful ⇒ trivial stabilizer); primitive solvable permutation graph has elementary abelian regular normal subgroup. Literal scalar product fidelity mismatch unchanged, no vacuous proof claim.
+
+OPEN: Literal statement remains fidelity hold; general intended graphs lacking exact partitions.
+Next: Preindex involutive coset swap, transitive Sylow and regular action.
+
+===========================================================================
+
+#82 — ban-linial-internal-partitions-eight-regular
+Delta: All identical-step abelian two-layer graphs close, including full generalized dihedral/dicyclic Cayley subclass
+Public root: https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular
+
+Theorem: let finite abelian A, |A|≥8, vertices A×{0,1}; SAME symmetric nonzero step set R inside both layers, and any cross step set T, (a,0)~(a+t,1) for t∈T. If |R|+|T|=8, simple graph has internal partition. This includes every 8-regular Cayley graph on group with abelian index-two subgroup A and inversion action of outside coset, regardless of split extension (generalized dihedral/dicyclic). Right-Cayley coordinates a and az, rotations in second act as −r so identical symmetric set, cross differences T and −T. Root n≥16 exactly enforced.
+
+Cyclic-image arc lemma: chart nonzero character of A on actual image Z/d, d≥2. Color both layers by [0,L−1] and [L,d−1], L=floor(d/2), after shifting second coordinate by b. Cross lists project T−b and its negatives; count ALL upstairs multiplicities even if images coincide/vanish. If 2s−1 chosen cross steps in integer arc spread≤L, choose median b. At least s nonpositive and s nonnegative steps, extremal magnitudes p,q with p+q≤L. In interval length m≥L, any integer x∈[0,m−1] has x≥p or m−1−x≥q, because failure implies p+q≥m+1. Therefore at least s cross neighbors inside either color, signs reversed in other layer as needed. For at least5 cross steps, some three lie in one of two arcs of half-cut, spread≤L even odd d. Gives two cross neighbors. Killed rotation always internal; pair becoming ±1 at least one internal if both intervals length≥2.
+
+k=|T|≤4: split layers. k=8 bipartite, Kaneko theorem exact min degree≥s+t triangle-free => induced min degrees s=t=4, both nonempty: https://doi.org/10.1002/(SICI)1097-0118(199801)27:1%3C7::AID-JGT2%3E3.0.CO;2-U (verified original abstract). k=7 single involution, nonzero binary character exists; offset bit selects ≤3 cross disagreements, at most one more inside-layer disagreement. k=5 three rotational involutions or k=6 two: kill any two (generated subgroup≤4<|A|), choose nonzero char killing them, arc lemma gives two more internal cross neighbors.
+
+Remaining k5/6 contain pair ±r. If r fails generate A, kill r by nonzero char, arc lemma. If r generates A and k5, quotient by other involution, image r generator ±1, quotient order |A|/2≥4. Killed involution, one ±1 internal, two cross. Final cyclic A k6 rotations precisely ±1. If some short/long half arc contains ≥5 distinct cross shifts, median lemma s=3 plus one rotation. Otherwise every short and every long interval contains 2..4 by complementation. F(t)=#T in length-L arc starting t. Interior vertices have both rotations and ≥2 cross. At either endpoint of short interval in either layer, allowed short arcs have starts b and b−L+1; allowed corresponding long arcs contain these shorts. Need F(b),F(b−L+1)≥3. Even d: F(b−L+1)=6−F(b+1); cyclic sequence mean3 has weak downward crossing (or constant3). Odd d: mean6L/d∈(2,3) (d≥8), increments≤1 since distinct cross shifts; choose F(b)=3,F(b+1)=2. Complement of arc starting b−L+1 is length L+1 starting b+1, so F(b−L+1)≥6−2−1=3. Thus endpoint requirement met. All orders, no search-dependent hypothesis.
+
+Additional unequal-step receiver: replace inside sets by arbitrary symmetric R0,R1 of equal cardinality 8−k. k≤4 or k=8 unchanged, k=7 binary argument still works. For k=5,6, if a nonzero binary character kills at least one step in EACH R_i, choose offset parity keeping ≥ceil(k/2) cross neighbors, plus ≥1 rotation, enough for ≥4 (k5 requires 3+1,k6 3+1). In particular if dim_F2 Hom(A,C2)≥3, choose one step per layer, impose two homogeneous linear equations ⇒ nonzero solution. Alternatively if subgroup generated by two chosen distinct steps per layer is proper, take nonzero cyclic character killing them, arc lemma gives 2+2. Works for minimum generator count≥5 regardless of involutions, or ≥3 if both internal lists have inverse pairs. This handles differing internal sets in these additional cases, not all unequal lists.
+
+Independent exact replay of Dreamer support in 61.498s: 289662 triangle-bearing ordinary dihedral representatives cyclic base orders8..24, every has quotient half-cut, zero failures; constructive final ±1,k6 branch with cross pair0,1 at base orders8..37: 376986 passes, 286824 median/90162 endpoint. Source R05-82-two-layer-replay.js commit 5e81d38dc333fc682a8ac5482e2b4265542b38cc; readback exact. Counts corroborate proof, not required. R4 full abelian Cayley result preserved; no universal nonabelian or general root closure.
+
+OPEN: General nonabelian Cayley including arbitrary index-two actions with unequal internal sets outside sufficient criteria, non-Cayley 8-regular residual.
+Next: Preindex cyclic half-arc median, endpoint crossings, binary character constraints and nonabelian index-two coordinates.
+===========================================================================
+
+#83 — gillibert-arc-transitive-brooks
+Delta: ALL valency-four abelian Cayley graphs, all cubelike valencies 5–6, and degree-six locally 3K2 abelian closed
+Public root: https://lefttosolve.com/p/gillibert-arc-transitive-brooks
+
+Degree4 two inverse pairs: A=Z²/L with signed standard steps. If either coordinate projection of relation lattice L has gcd1, use relation coordinate1 to express one generator in terms of other, so cyclic; known circulant result in original Gillibert note https://github.com/Gillibert/ConjecturesGillibert/blob/main/arc_transitive_brooks_conjecture.tex and Heuberger https://www.opt.math.tugraz.at/~cheub/publications/circulant.pdf, Cervantes–Krebs https://arxiv.org/html/2303.06272#S2.SS2 . Otherwise both coordinate gcds≥2, reduction modulo them defines graph homomorphism to Cartesian product of two cycles (K2 for modulus2); sum mod3 of proper3-colorings of cycles.
+
+Degree4 one pair ±a, two distinct involutions b,c; m=ord(a)≥3,H=⟨b,c⟩=C2². If ⟨a⟩∩H trivial, cycle × K2², 3 colors. Otherwise sole nontrivial common element t=(m/2)a. If t=b+c, quotient by t maps graph to C_(m/2) square K2, no killed step. If t=b or c, product cubic Möbius ladder C_m(1,m/2) square K2, 3-color via Brooks unless m=4; then K4 square K2 has triangle-bearing within-layer edges and triangle-free K2 edges so not arc-transitive. If all four steps involutions, odd relation only possible triple; two distinct triples would differ in two distinct steps, impossible. One triple leaves fourth step in no triangle, violates arc-transitive. Without odd rel parity functional bipartition. Thus entire d4 abelian subclass closed, allowed exceptions unchanged.
+
+Degree5 triangle-free, three involutions plus ±a: involutions independent (else triangle), H=C2³. Same split; if t lies in H and is not step, quotient by t gives cycle times Q2 or K4 according to t sum2 or3 involutions. If t is step, Möbius ladder times Q2, m4 forbidden triangle-free. ≤4 colors. One-involution case closes if involution outside subgroup generated by two pairs (product of degree≤4 by K2; Brooks except K5, which would contain triangles). Nontriangle-free degree5 already R3 locally C5/complete analysis.
+
+All involutions d5/6 triangle-free: odd relation only size5, two such distinct differ in2 steps if d6, impossible; any nonzero even relation added gives another odd relation. Therefore parity bipartition if no odd relation, else relation space exactly line generated by one 5-step relation. Map to F2² assigning five steps to three nonzero values with counts3,1,1, give sixth any nonzero value. ≤4 colors. Strong extension to all triangle-bearing cubelike graphs: each zero-sum triple of S corresponds triangle through0, edge transitivity means each step lies in same number λ triples, λ≤floor((d−1)/2). d5: 3|5λ, λ≤2 ⇒0 (already handled). d6 λ∈{0,1,2}. If λ1, triples partition six steps into two sets of3; their generated F2² subgroups intersect trivially since nonzero members exactly each triple, graph K4 square K4, 4 colors. If λ2 four triples, each pair intersects≤1, total pair intersections6 ⇒ all pairs intersect once, labels s_ij at intersection of triples i,j. Four relations Σ_{j≠i}s_ij=0 of rank3 over F2, span dimension≤3 and six distinct nonzero require≥3. Thus graph Cay(F2³, all nonzero except one) =K8 minus perfect matching, χ4. All cubelike d5 and6 closed.
+
+d6 locally3K2: each edge unique common neighbor. For triangle {0,a,b} abelian Cayley involution v↦a−v swaps endpoints 0,a, fixes unique b ⇒2b=a; similarly 2a=b. Thus b=−a and a has order3. Six steps are three inverse order3 pairs, A elementary abelian over F3. Linear functional avoiding three annihilator hyperplanes exists (union bound strictly below whole incl common origin), gives 3 colors. This removes locally3K2 on abelian groups.
+
+Additional character criterion d6 triangle-free: if a binary character sends ≥4 of S to 1, each half induced degree≤2. Degree0/1 or even cycles: separate 2-color palettes =>≤4. Odd cycles occur only for remaining one pair ±r of odd order L≥5 by triangle-freeness. Cycles are cosets of ⟨r⟩. Greedily choose one representative from every coset, avoiding edges to previously chosen representatives: four cross steps each forbids at most one candidate, L≥5 guarantees. Representatives independent; removing them leaves bipartite paths in each half. Give shared fifth color to reps, disjoint two palettes on other vertices. In particular with three inverse pairs, if two step images in A/2A nonzero, a binary functional can send both to1 (equal or independent), giving ≥4 steps. Degree5 if binary char hits≥4 internal degree≤1 gives4 colors; if hits3 and remaining even cycles likewise. In d6 if three inverse pairs all nonzero in A/pA for p=3 or5, choose linear functional avoiding ≤3 hyperplanes, yielding ≤p colors. These cover noncyclic and cyclic families; no claim all degree5/6 abelian cases.
+
+OPEN: d4 nonabelian general exceptions (cubic line graphs and triangle-free); remaining d5 triangle-free and d6 triangle-free or locally3K2 outside scoped abelian cases. R4 all ≥7 retained.
+Next: Preindex relation lattice reduction, finite F2 triple-incidence cases, order3 local and binary coset path coloring.
+===========================================================================
+
+#84 — Erdos693.erdos_693
+Delta: Sublog density-one windows via many-small-prime divisor carrier
+Public root: https://lefttosolve.com/p/Erdos693.erdos_693
+
+First semiprime transfer: fix r≥1,H≤(log n)^2 with H→∞, B=floor(H^(1/(2r+2))). q≤B small prime, p∈(n/q,2n/q) large >B,H. Distinct divisors pq∈(n,2n). T=Σ_{p,q,j≤H}1_{pq|x+j}, μ=HΣ_q(1/q)Σ_{p~n/q}1/p∼(log2)H loglog B/log n by uniform PNT. Full common period conditional on residue mod product of small q, large p residues independent. For p at most one j has p|x+j; w_j=#{q eligible:q|x+j}. A_p=Σ_q 1/q≪1. For s≤2r expand Σ_j w_j^s over tuples q: CRT gives ≤HΣ_{tuples}1/∏distinct q+#tuples≪_s H A_p+B^s≪_s H A_p (nonempty A_p≥1/B). W_p=Σ_j1_{p|x+j}w_j conditional central moments2..2r≪_r H A_p/p. Conditional mean differs μ by O(Σ_p #Q_p/p)=O(B/log n)=o(1). μ≥1 gives E_period|T−μ|^(2r)≪_r μ^r by independent centered expansion. Fourier frequencies T−μ denominator pq<2n, rth power denominator≤(2n)^r; R3 triangular Gram transfers to ANY translated X block empty fraction ≪_r(1+n^(2r)/X)μ^-r. For X≈n^k fixed k≥2, r=floor(k/2), choose H=⌈log n·ω(n)/logloglog n⌉ with ω→∞ slow, e.g. sqrt(logloglog n), gives μ→∞ and H=o(log n).
+
+Stronger density-one threshold H=log n/(loglog n)^(1/2−ε) for fixed 0<ε<1/2, ANY quadratic+ translated windows. Replace q by squarefree m≤B=floor(H^1/4) exactly ℓ prime factors, ℓ=floor(S_B/2), S_B=Σ_{q≤B}1/q∼loglog B. Large prime p∈(n/m,2n/m), unique p>B. Condition on all small primes≤B. For each p, A_p=Σ_eligible m 1/m≪1 (m interval ratio2). Pair CRT bound Σ_{m1,m2}1/lcm≤C 2^ℓ A_p: fix m1,g=gcd among≤2^ℓ divisors, m2=g d with d in interval ratio2, Σ_d1/d≤C; 1/lcm=1/(m1 d). Conditional second moment weights Σ_j w_j²≤CH2^ℓ A_p+B²≤C'H2^ℓ A_p since nonempty A_p≥1/B and B³≤H. Period Var around μ≤C2^ℓ μ+o(1), independent p, conditional mean error O(B/log n)=o1. R3 Gram transfers to any translated X≥const n² empty fraction O(2^ℓ/μ). For lower harmonic mass, sample ℓ primes independently weights (1/q)/S_B. Collision prob≤binom(ℓ,2)Σ1/q²/S_B²<1/8; E log product=ℓ Σlog q/q /S_B≤(1/2+o1)log B by Mertens. Markov product>B≤1/2+o1. Thus ≥c fraction ordered tuples distinct/product≤B, Σ_allowed1/m≥c S_B^ℓ/ℓ!. Stirling gives [Σ1/m]/2^ℓ ≳exp(S_B/2)/√S_B≍√log B/√loglog B. Uniform PNT μ∼H(log2)/log n ×Σ1/m ⇒ μ/2^ℓ≳(H/log n)√loglog n/√logloglog n→∞. Strictly below log n window scale, density-one not worst individual gap. Period Gram from R03-84-93, no CI.
+
+OPEN: Rare worst all-divisor gaps; no uniform pointwise polylog bound.
+Next: Preindex conditioned large-prime independence, lcm moment bounds and rational frequency Gram.
+
+===========================================================================
+
+#85 — Erdos544.erdos_544.parts.i
+Delta: Hub-deletion stable C4 obstruction and multiscale overlap inequality
+Public root: https://lefttosolve.com/p/Erdos544.erdos_544.parts.i
+
+Fix v,d=deg(v), m_x=|N(x)∩N(v)|, x≠v. ANY hub set U outside N(v)∪{v}, delete U from ordinary graph, form conflict J on N(v) from common neighbors x∉U∪{v}; α(J)≥d²/(d+2Σ_{x∉U,v}binom(m_x,2)). Independent anchors leave only shared v; accepted R3.extend https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos544.erdos_544.parts.i.R3.lean yields Δ_k≥ceil(d²/[d+2Σ remaining binom])−|U|. Thus Δ≤M ⇒ EVERY v and EVERY U obey Σ_{x∉U,v}binom(m_x,2)≥(d²/(M+|U|)−d)/2, not just total C4(v). Forbids concentration in a few hubs.
+
+Random thinning independently each anchor probability p; expected deletion count outside v exactly Σ_x[1−(1−p)^{m_x}−m_x p(1−p)^(m_x−1)] (zero for m=0), so Δ≥pd−Σ_x min(1,p² binom(m_x,2)). For Δ≤M, p=L/d,M<L≤d gives Σ_{m_x≥2}min(1,L² m_x²/(2d²))≥L−M all scales. Integrate p^-2 from2M/d to1 when 2M<d. Per m≥2 ∫_0^1 min(1,p²m²/2)/p² dp≤√2m. RHS ∫(pd−M)/p²=d log(d/(2M))−d/2+M. Thus ∑_{x≠v:m_x≥2} m_x≥[d log(d/(2M))−d/2+M]/√2. New multiscale overlap obstruction; no proof all extremals violate.
+
+OPEN: Extremal graphs may retain dense overlap after few deletions; general gap divergence.
+Next: Preindex truncated shared-neighbor count and weighted scale integral.
+
+===========================================================================
+
+#86 — Erdos761.erdos_761.parts.i
+Delta: Sparse-blowup amplification via acyclic orientation counts
+Public root: https://lefttosolve.com/p/Erdos761.erdos_761.parts.i
+
+Fix base graph F with χ(F)>q, replace each v by fiber t=q s vertices (internal edges allowed), each base edge uv by ARBITRARY bipartite cross graph with every s×s rectangle having ≥Ls edges, L=16 log₂(2q), assume s≥L. Then host has dichromatic δ≥q+1. Orient each edge block independently. Any s×s rectangle R with e edges, number acyclic orientations ≤∏_{x∈R}(d_R(x)+1)≤(1+e/s)^(2s): indegree sequence injective on acyclic orientations, since difference of orientations with equal indegrees is balanced directed subgraph in first, nonempty ⇒ directed cycle. Thus acyclic probability≤[(1+a)^2 2^-a]^s,a=e/s≥L. Union ≤(eq)^(2s) rectangles (e in this expression Euler number) gives failure≤[(eq)^2(1+L)^2 2^-L]^s<1: log₂ bracket ≤2log₂(eq)+2log₂(1+L)−L<0 at L16 and decreasing for q≥1. Choose good orientation separately for every block; no dependence |F| or identical matrices. Any q-coloring has largest color class ≥s per fiber; χ(F)>q forces same majority color on adjacent fibers, hence directed monochrome cycle. High-chromatic sparse blowup quotients without twins included. Sufficient cross d-regular bipartite with second singular value σ≤d/(2q), d≥2qL, since expander mixing e(A,B)≥d s²/t−σs≥Ls. Degree O(q log q) independent of fiber size. No arbitrary graph result. Related Mohar–Wu https://arxiv.org/abs/1510.05982.
+
+OPEN: Arbitrary high-chromatic graphs need not have sparse blowup quotient.
+Next: Preindex indegree injectivity and bipartite expander mixing.
+
+===========================================================================
+
+#87 — Kourovka.1.40.kourovka_1_40
+Delta: Primewise profinite receiver without common law or uniform p-rank
+Public root: https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40
+
+In exact R2 fg witness A=A0 locally graded Engel, R_p intersection normal p-power-index subgroups, B_p=A/R_p; R=∩_pR_p since every finite Engel quotient nilpotent splits Sylow. Assume for EACH prime separately at least one of (i) B_p satisfies some nontrivial group law (may vary p); (ii) pro-p completion finite rank (finite upper p-rank for A). (i) fg RF Engel with law ⇒ nilpotent https://arxiv.org/abs/1805.12411 . (ii) finite rank pro-p ⇒ p-adic analytic (DDMS characterization, Segal https://arxiv.org/abs/2104.12281 p1); open normal subgroup linear over Q_p (receiver https://arxiv.org/pdf/1208.5623 Prop4.3). Intersection C with B_p finite index fg Engel linear; Tits alternative ⇒ C virtually soluble since Engel excludes F2. B_p virtually soluble; take soluble normal finite-index core D◁B_p, quotient finite Engel ⇒ nilpotent, so B_p soluble; Gruenberg fg soluble Engel⇒nilpotent. Thus every B_p nilpotent. Apply Wilson lemma Bastos et al arXiv1208.5623 Lemma4.2 to B=A/R: fg residually finite-nilpotent, p-residual quotients B_p, hence B nilpotent even if local classes unbounded. R4 finite residual perfectness argument R=A^(j)=A^(j+1) fg perfect, local gradedness forces R=1, L nilpotent by R2. No common law or uniform rank bound. If A_ab finite need only primes dividing |A_ab| (any nontrivial finite p-group quotient has C_p quotient). Conversely locally graded counterexample's fg witness has one prime p with B_p nonnilpotent, no law, infinite upper p-rank, nonanalytic pro-p completion. General RF Engel nilpotence not assumed; explicit fg Engel counterexamples https://doi.org/10.1112/jlms.12980.
+
+OPEN: Single nonanalytic law-free residual pro-p component, or non-locally-graded witness.
+Next: Preindex p-residual quotient, analytic linear Engel and Wilson lifting.
+
