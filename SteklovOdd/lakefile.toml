@@ -1,0 +1,13 @@
+name = "SteklovOdd"
+version = "0.1.0"
+defaultTargets = ["SteklovOdd"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "SteklovOdd"
+roots = ["main", "Spine"]
+globs = ["main", "Spine", "Spine.+"]

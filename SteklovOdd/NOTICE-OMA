@@ -1,0 +1,8 @@
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Spine/Statement.lean is adapted from @TurtlesMaster1's statement
+https://github.com/lefttosolve2/open-math-agents/blob/cd4476e06abe2d40772036019a0513e6e0d4b63c/statements/disk-minimization-conjecture-odd-stecklov-neumann.lean
+under the Apache License, Version 2.0. See LICENSE-OMA.
+Changes replace the aggregate Mathlib import with selected imports and
+record the conjecture as a proposition named Goal without a proof body.
