@@ -36,10 +36,14 @@ import Spine.EighthSine
 import Spine.EmptySector
 import Spine.EndpointChord
 import Spine.EndpointFlat
+import Spine.FeatureMap
+import Spine.FeatureMax
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FirstVector
 import Spine.FixedOffset
+import Spine.FoldComparison
+import Spine.FoldConcavity
 import Spine.FoldFacts
 import Spine.FoldOrder
 import Spine.FullCosine
@@ -74,8 +78,10 @@ import Spine.ReflectedTrials
 import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
+import Spine.ScaleGap
 import Spine.ScaleKernel
 import Spine.ScaleSlope
+import Spine.ScaleWeights
 import Spine.SecantSupport
 import Spine.Sector
 import Spine.SeventhGrid
