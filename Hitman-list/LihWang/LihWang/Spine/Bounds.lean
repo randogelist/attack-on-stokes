@@ -60,8 +60,11 @@ private theorem weight_step {m s d u v a b F G : ℝ}
         (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hb (sq_nonneg s)) hv)
     _ ≤ m * s * d * F := by
       rw [hF]
-      convert mul_le_mul_of_nonneg_left hdom
-        (show 0 ≤ m ^ 2 * s * G by positivity) using 1 <;> ring
+      calc
+        _ = (m ^ 2 * s * G) * (u * d * m + v * s) := by ring
+        _ ≤ (m ^ 2 * s * G) * (d ^ 2 * s) :=
+          mul_le_mul_of_nonneg_left hdom (by positivity)
+        _ = _ := by ring
     _ ≤ (m + 1) * s * d * F := by
       exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (show m ≤ m + 1 by linarith) hs) hd) hF0
@@ -80,13 +83,19 @@ private theorem squared_majorant {s d C L u v : ℝ}
       norm_num [derangementWeight] <;> ring
     change derangementWeight s 3 ^ 2 ≤ C * ((3 : ℕ).factorial : ℝ) * s ^ 3 * d ^ 1
     rw [h₃, show ((3 : ℕ).factorial : ℝ) = 6 by norm_num [Nat.factorial]]
-    convert mul_le_mul_of_nonneg_left hb (sq_nonneg s) using 1 <;> ring
+    calc
+      _ = s ^ 2 * 4 := by ring
+      _ ≤ s ^ 2 * (C * 6 * s * d) := mul_le_mul_of_nonneg_left hb (sq_nonneg s)
+      _ = _ := by ring
   · have hb := base₄ (by norm_num at hj ⊢; exact hj)
     have h₄ : derangementWeight s 4 = s * (6 + 3 * s) := by
       norm_num [derangementWeight] <;> ring
     change derangementWeight s 4 ^ 2 ≤ C * ((4 : ℕ).factorial : ℝ) * s ^ 4 * d ^ 2
     rw [h₄, show ((4 : ℕ).factorial : ℝ) = 24 by norm_num [Nat.factorial]]
-    convert mul_le_mul_of_nonneg_left hb (sq_nonneg s) using 1 <;> ring
+    calc
+      _ = s ^ 2 * (6 + 3 * s) ^ 2 := by rw [mul_pow]
+      _ ≤ s ^ 2 * (C * 24 * s ^ 2 * d ^ 2) := mul_le_mul_of_nonneg_left hb (sq_nonneg s)
+      _ = _ := by ring
   · rename_i j ih₀ ih₁
     have hm : L * ((j + 4 : ℕ) : ℝ) ≤ s := by
       push_cast at hj ⊢

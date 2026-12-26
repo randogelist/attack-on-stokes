@@ -18,7 +18,9 @@ private theorem w_succ (j : ℕ) (t : ℝ) :
   rw [Finset.sum_range_succ]
 
 theorem w_one (t : ℝ) : w 1 t = 1 + t := by
-  simpa only [w_zero, pow_one] using w_succ 0 t
+  calc
+    w 1 t = w 0 t + t ^ (1 : ℕ) := w_succ 0 t
+    _ = 1 + t := by rw [w_zero, pow_one]
 
 private theorem w_step (j : ℕ) (t : ℝ) :
     w (j + 1) t = 1 + t * w j t := by
