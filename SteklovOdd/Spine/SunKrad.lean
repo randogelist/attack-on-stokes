@@ -1,4 +1,6 @@
 import Spine.SunAbelKernel
+import Mathlib.Topology.UniformSpace.UniformApproximation
+import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Spine.SunKernelL2
 import Spine.SunMomentLimit
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
@@ -39,7 +41,7 @@ theorem sunK_row_memLp (x : ℝ) :
     MemLp (fun y => sunK (x-y)) 2 (volume.restrict (Ico 0 (2*Real.pi))) := by
   have hp : Function.Periodic (fun t => sunK t ^ 2) (2*Real.pi) := by
     intro t
-    rw [sunK_periodic t]
+    simp only [sunK_periodic t]
   have hi : IntervalIntegrable (fun t => sunK t ^ 2) volume (-Real.pi) (-Real.pi+2*Real.pi) := by
     rw [show -Real.pi+2*Real.pi=Real.pi by ring]
     exact (intervalIntegrable_iff_integrableOn_Icc_of_le (by linarith [Real.pi_pos])).mpr
@@ -49,7 +51,6 @@ theorem sunK_row_memLp (x : ℝ) :
   have hm : Measurable (fun y => sunK (x-y)) :=
     sunK_measurable.comp (measurable_const.sub measurable_id)
   apply (memLp_two_iff_integrable_sq hm.aestronglyMeasurable).mpr
-  unfold IntegrableOn
   rw [restrict_Ico_eq_restrict_Ioc]
   exact (intervalIntegrable_iff_integrableOn_Ioc_of_le Real.two_pi_pos.le).mp h
 
@@ -128,5 +129,87 @@ theorem sunKrad_L2 :
 
 #print axioms sunKrad_L2
 #print axioms sunK_row_memLp
+
+
+theorem sunKrad_uniform {E : Set ℝ} {w : ℝ → ℝ}
+    (hs : E ⊆ Ico (0:ℝ) (2*Real.pi))
+    (hw : MemLp w 2 (volume.restrict (Ico (0:ℝ) (2*Real.pi)))) :
+    TendstoUniformly (fun r x => ∫ y in E, sunKrad r (x-y) * w y)
+      (fun x => ∫ y in E, sunK (x-y) * w y) (𝓝[<] (1:ℝ)) := by
+  let B := Real.sqrt (∫ y in Ico (0:ℝ) (2*Real.pi), w y ^ 2)
+  have he := ((Real.continuous_sqrt.tendsto 0).comp sunKrad_L2).mul_const B
+  rw [Real.sqrt_zero, zero_mul] at he
+  refine Metric.tendstoUniformly_iff.mpr ?_
+  intro ε hε
+  filter_upwards [Ioo_mem_nhdsLT (show (0:ℝ) < 1 by norm_num), he.eventually (gt_mem_nhds hε)]
+    with r hr hεr
+  intro x
+  have hc : Continuous (fun y => sunKrad r (x-y)) :=
+    (sunKrad_cont hr).comp (continuous_const.sub continuous_id)
+  have hm : MemLp (fun y => sunKrad r (x-y)) 2 (volume.restrict (Ico 0 (2*Real.pi))) := by
+    refine (memLp_two_iff_integrable_sq hc.aestronglyMeasurable).mpr ?_
+    exact (intervalIntegrable_iff_integrableOn_Ico_of_le Real.two_pi_pos.le).mp
+      ((hc.pow 2).intervalIntegrable _ _)
+  have h₁ : IntegrableOn (fun y => sunKrad r (x-y) * w y) (Ico 0 (2*Real.pi)) :=
+    hm.integrable_mul hw
+  have h₂ : IntegrableOn (fun y => sunK (x-y) * w y) (Ico 0 (2*Real.pi)) :=
+    (sunK_row_memLp x).integrable_mul hw
+  let F (t : ℝ) := (sunKrad r t - sunK t) ^ 2
+  have hp : Function.Periodic F (2*Real.pi) := by
+    intro t
+    unfold F
+    rw [sunK_periodic t, sunKrad_periodic hr t]
+  have htr : (∫ y in Ico (0:ℝ) (2*Real.pi), F (x-y)) = ∫ y in Ioo (-Real.pi) Real.pi, F y := by
+    rw [integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le Real.two_pi_pos.le,
+      intervalIntegral.integral_comp_sub_left F, sub_zero, restrict_Ioo_eq_restrict_Ioc,
+      ← intervalIntegral.integral_of_le (by linarith [Real.pi_pos] : -Real.pi ≤ Real.pi)]
+    simpa only [sub_add_cancel, show -Real.pi+2*Real.pi = Real.pi by ring] using
+      hp.intervalIntegral_add_eq (x-2*Real.pi) (-Real.pi)
+  rw [dist_comm, Real.dist_eq, ← integral_sub (h₁.mono_set hs) (h₂.mono_set hs)]
+  simp_rw [← sub_mul]
+  have hb := sun_moment_pair_le (hm.sub (sunK_row_memLp x)) hw hs
+  change _ ≤ Real.sqrt (∫ y in Ico (0:ℝ) (2*Real.pi), F (x-y)) * B at hb
+  rw [htr] at hb
+  exact lt_of_le_of_lt hb hεr
+
+theorem sunKrad_integral_tendsto {E : Set ℝ} {w : ℝ → ℝ}
+    (hs : E ⊆ Ico (0:ℝ) (2*Real.pi))
+    (hw : MemLp w 2 (volume.restrict (Ico (0:ℝ) (2*Real.pi)))) (x : ℝ) :
+    Tendsto (fun r => ∫ y in E, sunKrad r (x-y) * w y) (𝓝[<] (1:ℝ))
+      (𝓝 (∫ y in E, sunK (x-y) * w y)) :=
+  (sunKrad_uniform hs hw).tendsto_at x
+
+theorem sunK_integral_continuous {E : Set ℝ} {w : ℝ → ℝ}
+    (hs : E ⊆ Ico (0:ℝ) (2*Real.pi))
+    (hw : MemLp w 2 (volume.restrict (Ico (0:ℝ) (2*Real.pi)))) :
+    Continuous (fun x => ∫ y in E, sunK (x-y) * w y) := by
+  refine (sunKrad_uniform hs hw).continuous (Eventually.frequently ?_)
+  filter_upwards [Ioo_mem_nhdsLT (show (0:ℝ) < 1 by norm_num)] with r hr
+  let C := |Real.log (1-r)| + |Real.log 2|
+  have hw' : IntegrableOn w (Ico 0 (2*Real.pi)) := hw.integrable one_le_two
+  have hi := Integrable.const_mul (Integrable.abs (hw'.mono_set hs)) C
+  have hc := sunKrad_cont hr
+  refine continuous_iff_continuousAt.mpr ?_
+  intro x
+  refine tendsto_integral_filter_of_dominated_convergence _ ?_ ?_ hi ?_
+  · refine Eventually.of_forall fun t => ?_
+    have ht : Continuous (fun y => sunKrad r (t-y)) := hc.comp (continuous_const.sub continuous_id)
+    exact ht.aestronglyMeasurable.mul (hw'.mono_set hs).aestronglyMeasurable
+  · refine Eventually.of_forall fun t => Eventually.of_forall fun y => ?_
+    have hl := Real.log_le_log (sub_pos.mpr hr.2) (sunKrad_est hr (t-y)).1
+    have hu := Real.log_le_log (sunAbelRadius_pos hr _) (sunKrad_est hr (t-y)).2
+    rw [Real.norm_eq_abs, abs_mul]
+    refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+    unfold sunKrad C
+    rw [abs_neg]
+    exact abs_le.mpr ⟨by linarith [neg_le_abs (Real.log (1-r)), abs_nonneg (Real.log 2)],
+      by linarith [le_abs_self (Real.log 2), abs_nonneg (Real.log (1-r))]⟩
+  · refine Eventually.of_forall fun y => ?_
+    have h : Continuous (fun t => sunKrad r (t-y) * w y) :=
+      (hc.comp (continuous_id.sub continuous_const)).mul continuous_const
+    exact h.tendsto x
+
+#print axioms sunKrad_integral_tendsto
+#print axioms sunK_integral_continuous
 
 end SteklovOdd

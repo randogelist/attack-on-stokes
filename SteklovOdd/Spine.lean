@@ -248,3 +248,7 @@ import Spine.SunAxisOrdered
 import Spine.SunReflectOrder
 import Spine.SunKrad
 import Spine.SunPotentialModes
+import Spine.SunReflectOrderKernel
+import Spine.SunAxisKernel
+import Spine.SunPotentialBound
+import Spine.SunPotential
