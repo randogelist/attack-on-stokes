@@ -34,12 +34,28 @@ theorem compact_time_lift {A Y J : Type*} [TopologicalSpace A] [TopologicalSpace
   obtain ⟨V, W, hV, _, hsub, hcw, hprod⟩ :=
     generalized_tube_lemma isCompact_singleton hU.isClosed_compl.isCompact hg hs
   have hv : V ∈ 𝓝 (O,y) := hV.mem_nhds (hsub (Set.mem_singleton _))
-  apply Filter.mem_of_superset ((ht.prodMk_nhds hy) hv)
+  have hv' : (fun j => (t j, S (t j) (u j))) ⁻¹' V ∈ l := (ht.prodMk_nhds hy) hv
+  apply Filter.mem_of_superset hv'
   intro j hj
   change u j ∈ U
   by_contra hn
   have h : ((t j, S (t j) (u j)), u j) ∈ G := hprod ⟨hj, hcw hn⟩
   exact h rfl
+
+/-- A necessary condition expressed entirely on the original state space.
+It applies without any compactness or completeness of X. -/
+theorem lift_through_embedding {A X Y J : Type*}
+    [TopologicalSpace A] [TopologicalSpace X] [TopologicalSpace Y]
+    [CompactSpace Y] [T2Space Y] {O : A} {S : A → Y → Y} {T : A → X → X}
+    (hc : Continuous (fun p : A × Y => S p.1 p.2)) (hid : ∀ y, S O y = y)
+    {e : X → Y} (he : IsEmbedding e) (h : ∀ a x, S a (e x) = e (T a x))
+    {l : Filter J} {t : J → A} {u : J → X} {x : X}
+    (ht : Tendsto t l (𝓝 O)) (hx : Tendsto (fun j => T (t j) (u j)) l (𝓝 x)) :
+    Tendsto u l (𝓝 x) := by
+  apply he.tendsto_nhds_iff.mpr
+  refine compact_time_lift hc hid ht ?_
+  have hlim := (he.continuous.tendsto x).comp hx
+  simpa only [Function.comp_def, h] using hlim
 
 abbrev Signal := C(I, ℝ)
 
@@ -91,7 +107,7 @@ def ramp (t : ℝ) : Signal :=
   ⟨fun x => max (t - x.val) 0 / t,
     ((continuous_const.sub continuous_subtype_val).max continuous_const).div_const t⟩
 
-theorem slide_ramp {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) : slide t (ramp t) = 0 := by
+theorem slide_ramp {t : ℝ} (_ht : 0 < t) (ht' : t ≤ 1) : slide t (ramp t) = 0 := by
   apply ContinuousMap.ext
   intro x
   have hx : t ≤ (siteAt t x).val :=
@@ -133,6 +149,7 @@ theorem no_compact_slide {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Sp
   rw [h t ht0.le, slide_ramp ht0 ht1.le]
 
 #print axioms compact_time_lift
+#print axioms lift_through_embedding
 #print axioms slide_continuous
 #print axioms slide_add
 #print axioms no_compact_slide
