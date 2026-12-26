@@ -34,12 +34,13 @@ theorem threeMode_mass (t : ℝ) (v : Fin 3 → ℝ) :
   have h (w : ℝ) (hw : w ≠ 0) :
       windowMoment t w = Real.sin (w / 2 * (Real.pi * t)) / (w / 2) := by
     rw [windowMoment, if_neg hw, show w * (Real.pi * t / 2) = w / 2 * (Real.pi * t) by ring,
-      div_div_eq_mul_div] <;> ring
+      div_div_eq_mul_div]
+    ring
   rw [threeMode_split, tripleMass]
   norm_num [bandEntry]
   rw [h₀, h 2 two_ne_zero, h 4 (by norm_num), h 6 (by norm_num),
     h 8 (by norm_num), h 10 (by norm_num)]
-  norm_num [one_mul, div_one] <;> ring
+  norm_num [one_mul, div_one]
 
 theorem threeMode_energy (v : Fin 3 → ℝ) :
     matrixEnergy v = Real.pi * ((v 0) ^ 2 + 3 * (v 1) ^ 2 + 5 * (v 2) ^ 2) := by

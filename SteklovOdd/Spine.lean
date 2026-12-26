@@ -4,6 +4,7 @@ import Spine.AngularTotal
 import Spine.AngularTransport
 import Spine.BandApprox
 import Spine.BandContinuity
+import Spine.BandDeficit
 import Spine.BandEndpoints
 import Spine.BandGram
 import Spine.BandHolder
@@ -44,6 +45,7 @@ import Spine.MeshLimit
 import Spine.MidpointRegion
 import Spine.MinMax
 import Spine.MirrorBound
+import Spine.MissingMass
 import Spine.MixedCosine
 import Spine.ModeTrial
 import Spine.Modulation
@@ -54,6 +56,7 @@ import Spine.ProfileBounds
 import Spine.ProfileGap
 import Spine.ProfileOrder
 import Spine.ReflectedTrials
+import Spine.RelativeBand
 import Spine.Resolvent
 import Spine.RightScaling
 import Spine.SecantSupport
