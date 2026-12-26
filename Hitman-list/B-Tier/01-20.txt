@@ -1,0 +1,185 @@
+HITMAN B-TIER PREINDEX 01-20 | 2026-12-26 | main
+19 active targets; original #05 removed and intentionally skipped.
+Mode: paper prederivation, no compilation, no upstream submission. Exact Lean names and root theorem statements read on each Left To Solve page. Mathematical identities below are paper derivations or proposed sufficient reductions, not certified Lean declarations. Donors are candidates unless explicitly marked source-visible; neither source visibility nor historical native passes verifies the new bridges. Before assignment, inspect exact statement imports and existing reductions, recheck proposal status, and use native worker only with user assignment. MMSM project goal unchanged.
+
+Shared source-visible donors:
+- AttackOnStokes.packetScore_completion, AttackOnStokes.normalEquation_mass, import Spine.M04.DualGP. Source https://github.com/randogelist/attack-on-stokes/blob/main/Spine/M04/DualGP.lean (source header notes native check pending; do not promote).
+- AttackOnStokes.GGH_FINITE_CELL_INVERSE, source selector https://github.com/randogelist/attack-on-stokes/blob/main/LeanCutout/CompilePackets/Spine/endpoints/SP44/Check.lean (structured causal inverse only).
+- https://github.com/randogelist/attack-on-stokes/blob/main/urh-giga-prelean/O02_GIGA_RIESZ_PRELEAN.md (conditional field-Riesz/SplitPNT route, not a new unconditional prime estimate).
+- https://github.com/randogelist/attack-on-stokes/blob/main/A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md (fixed-law identities, native PDE targets distinguished from theorem closure).
+- FRONTIER_WITNESS, QQRH, BKQRH, RHRedPrimeRoot, Universal Prime Monster, NDS and Royal Court are project-family search labels only pending source-level attachment.
+
+#01 — The sharp threshold for finite averaging with two prime group sizes
+ID: the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+Lean endpoint: OMA.S_the_sharp_threshold_for_finite_averaging_with_two_prime_grou_p_0028.main
+Exact statement source: https://lefttosolve.com/p/the-sharp-threshold-for-finite-averaging-with-two-prime-grou-p-0028
+A01 (paper identity): for S of size r∈{p,q}, P_S=I outside S and J_r/r on S; P_S²=P_S=P_S^T and 1^T P_S=1^T. On the centered vector v, ||v||²-||P_S v||²=(1/r)∑_{i<j∈S}(v_i-v_j)². Every word has entries in Z[1/(pq)]. If a prime ell∉{p,q} divides every difference of primitive v, all residues are the same nonzero residue; every move preserves it. This proves necessity, independently of any convergence estimate.
+A02 (construction test): graph directed states in Z[1/(pq)]^n∩1^⊥, moves P_S; closure is existence of a FINITE path to zero, not asymptotic contraction. Test gcd of cleared-denominator primitive state after each move and reject any new ell∉{p,q}. Explore schedules on residue classes before continuous lift.
+OPEN: construct a terminating schedule for every admissible state and every n≥M(p,q), and a witness that GoodFrom p q (M-1) fails. The announced lower bound/large-separation regime are proposer-reported, not imported proof.
+DONOR CANDIDATE: exact finite GP energy and rational matrix arithmetic; AttackOnStokes.packetScore_completion (Spine/M04/DualGP.lean) is a source-visible square-completion identity, not finite reachability.
+
+#02 — Lih-Wang half-segment permanent convexity inequality
+ID: minc-lih-wang-permanent-convexity-inequality
+Lean endpoint: OMA.S_minc_lih_wang_permanent_convexity_inequality.main
+Exact statement source: https://lefttosolve.com/p/minc-lih-wang-permanent-convexity-inequality
+A01: let D=A-J, t=1-alpha∈[0,1/2]. Expanding each row of per(J+tD) gives per(J)+∑_{k=1}^n c_k t^k, c_k=(n-k)!/n^(n-k) ∑_{|I|=|J'|=k} per(D[I,J']). Because D has zero row/column sums, c_1=0 and c_2=(n-2)!/(2 n^(n-2)) ||D||_F²≥0 (n≥2), by summing distinct rows and columns. For n=1 trivial.
+A02: divide the target difference by t>0: desired polynomial ∑_{k≥2} c_k(1-t^(k-1))≥0. Equivalently a finite family of polynomial nonnegativity tests over doubly stochastic A. Coefficients c_k for k≥3 need not all be nonnegative; don't assume that. A sufficient source certificate is nonnegative Bernstein coefficients on [0,1/2] after an admissible subdivision of the Birkhoff polytope.
+OPEN: uniform in n polynomial positivity (or counterexample) for the actual D constraints, especially n≥6. Existing dimension checks don't imply all n.
+DONOR CANDIDATE: finite GP Gram / square completion, matrix minors and exact SOS. Source-visible AttackOnStokes.normalEquation_mass supports quadratic bookkeeping only.
+
+#03 — Stefano Spezia's factorial conjecture for symmetric anti-Hadamard matrices
+ID: oeis-a351984
+Lean endpoint: OMA.S_oeis_a351984.main
+Exact statement source: https://lefttosolve.com/p/oeis-a351984
+A01: for nonsingular symmetric binary A, score(A)=tr(A^(-2))=∑ cof(A)_{ij}²/det(A)², exactly rational. Cross multiply determinants squared to compare candidates with integer arithmetic; no float conditioning. Conjugation by permutation P preserves score.
+A02: let R_n be one representative per permutation-conjugacy orbit of maximizers. By orbit-stabilizer a(n)=∑_{A∈R_n} n!/|Aut(A)|; the conjecture becomes ∑ 1/|Aut(A)|=1. A unique rigid maximizing orbit suffices but isn't necessary (reported n=3,5 have two orbits). A certificate can exhaust upper triangular binary choices, use exact determinant/cofactor calculation, quotient by graph isomorphism with loops, and check rational sum.
+OPEN: uniform maximizing-orbit structure/inverse norm bound; alternatively a certified finite n with a different stabilizer sum. Known n≤9 only.
+DONOR CANDIDATE: GGH_FINITE_CELL_INVERSE (import Spine.M07.RegularRepresentation; source-visible #check AttackOnStokes.GGH_FINITE_CELL_INVERSE) is for structured causal inverses only; arbitrary symmetric binary matrices require a new inverse argument. GP square-completion useful for comparisons.
+
+#04 — Squares are Λ(p) for p < 4 (Rudin)
+ID: squares-are-p-for-p-4-rudin-p-0098
+Lean endpoint: OMA.S_squares_are_p_for_p_4_rudin_p_0098.main
+Exact statement source: https://lefttosolve.com/p/squares-are-p-for-p-4-rudin-p-0098
+A01: Parseval ∫|F|²=∑|a_n|². Exact quartic identity ∫|F|⁴=∑_h |∑_{i²-j²=h} a_i conjugate(a_j)|². Nonzero h has divisor-factor representation (i-j)(i+j)=h, hence multiplicities at most d(|h|) and ||F||_4⁴ ≤ (1+max_{h≤N²}d(h))(∑|a|²)². This gives N^o(1) loss, not uniform subquartic.
+A02: layer cake ∫|F|^p=p∫_0^∞ λ^(p-1) μ{|F|>λ}dλ. With ||a||_2=1, a uniform λ^-4(1+log λ)^B tail for λ≥1 would imply every p<4. For λ≤1 use probability 1. Do not interpolate a dimension-dependent L4 bound and claim dimension-free.
+OPEN: uniform weighted restriction tail at all scales (or direct Lp norm bound), beyond unweighted additive energy.
+DONOR CANDIDATE: FRONTIER_WITNESS DFT Gram/orthogonality; finite-axis spectral factorization in NSE_NOH. Exact continuum integration and dimension-free tail are separate.
+
+#06 — Erdős Problem 1137
+ID: Erdos1137.erdos_1137
+Lean endpoint: Erdos1137.erdos_1137
+Exact statement source: https://lefttosolve.com/p/Erdos1137.erdos_1137
+A01: D_x=max_{n<x}d_n; M_x=max_{n<x}min(d_n,d_{n-1}); let P_x=max_{n<x}d_nd_{n-1}. Since M_x²≤P_x≤D_x M_x, the exact target P_x/D_x²→0 is equivalent to M_x/D_x→0 (D_x≥1). Consequently it suffices to rule out adjacent gaps BOTH ≥epsilon D_x, eventually for each epsilon>0. Boundary n=0 uses saturating subtraction.
+A02: strongest clean arithmetic target: eventual absence of a triple of consecutive primes with both nearest-neighbor gaps ≥epsilon D_x, uniformly over all indices<x. Typical prime-gap distribution or average pair correlation alone insufficient because denominator is a running maximum.
+OPEN: cofinal uniform relative extreme-gap exclusion; finite verification and known isolated large gaps do not settle it.
+DONOR CANDIDATE: RHRedPrimeRoot native arithmetic receiver and FRONTIER_PRIME prime-window frame (not proved extreme-gap exclusion).
+
+#07 — Erdős Problem 890 Variant: a
+ID: Erdos890.erdos_890.parts.a
+Lean endpoint: Erdos890.erdos_890.parts.a
+Exact statement source: https://lefttosolve.com/p/Erdos890.erdos_890.parts.a
+A01: any prime r>k divides at most one member of a length-k interval. Hence ∑ω_k(n+i)=ω_{>k}(∏_{i=0}^{k-1}(n+i)). Integer-valued liminf≤k is equivalent to cofinally finding n with this count ≤k.
+A02: choose L=(k!)² for k≥2, n=Lt. Then n+i=i*((L/i)t+1) for 1≤i<k; choose t and all k-1 forms prime. The k linear forms t and (L/i)t+1 avoid fixed prime divisors: for r≤k, r|L/i, and choose t not divisible by r; for r>k, at most k residue roots. Cofinal simultaneous primality makes each summand ≤1 because primes dividing L or i are ≤k. For k=1 infinitely many primes suffice. A prime-tuple existence assertion is thus sufficient but open; can seek almost-prime improvements rather than silently assume Dickson.
+OPEN: cofinal admissible prime-factor budget ≤k (possibly via weaker alternatives permitting zeros). 
+DONOR CANDIDATE: QQRH prime-window arithmetic, split-prime estimates; their specific assertions do not provide simultaneous prime tuples.
+
+#08 — Erdős Problem 1184
+ID: Erdos1184.erdos_1184
+Lean endpoint: Erdos1184.erdos_1184
+Exact statement source: https://lefttosolve.com/p/Erdos1184.erdos_1184
+A01: define Psi(x,k)=# positive integers ≤x with all prime factors ≤k. Exact f(n,k)=k-(Psi(n+k,k)-Psi(n,k)). A global Dickman asymptotic with error o(n) does NOT deliver a k-scale difference when n≫k. Need uniform short-window error o(k).
+A02: inclusion-exclusion by the squarefree product of distinct primes >k:
+f(n,k)=∑_{j=1}^{⌊log(n+k)/log(k+1)⌋} (-1)^(j+1) ∑_{k<p1<...<pj, d=∏p_i≤n+k} (⌊(n+k)/d⌋-⌊n/d⌋).
+For fixed α, bounded number of orders j; each order needs localized floor-sum asymptotics. On 1<α<2 only j=1 eventually, so one explicit prime-multiple floor sum remains.
+OPEN: prove uniform Dickman limit for these local sums as log n/log k→α for every α>1; handle transition α integer with error. 
+DONOR CANDIDATE: PNT_SPLIT_FOURTH and RHRed prime-window sums; no short-interval smooth-number input established by those modules.
+
+#09 — Erdős Problem 686
+ID: Erdos686.erdos_686
+Lean endpoint: Erdos686.erdos_686
+Exact statement source: https://lefttosolve.com/p/Erdos686.erdos_686
+A01 (substantial reduction): k=2 gives m²+3m+2=N(n²+3n+2), equivalently x²-N y²=1-N with x=2m+3,y=2n+3 odd ≥3. For nonsquare N, use Pell unit U+V√N>1 of norm 1, replacing by a power with U≡1,V≡0 mod2. Starting at x=y=1 (norm 1-N), multiply by its positive powers. x,y remain odd, tend to infinity and x/y→√N; eventually x-y≥4, giving m≥n+2. Thus all nonsquare N≥2 are solved on paper via standard Pell; this is not yet attached to Lean.
+A02: for N=s², k=2 factors (sy-x)(sy+x)=s²-1; enumerate finite positive divisor pairs and parity restrictions, which decide representability at k=2 for this N. Larger k ratio equivalently binom(m+k,k)/binom(n+k,k)=N.
+OPEN: square values s² not covered by k=2; provide any k≥2 construction or prove a square counterexample for every k. Before build, check public partial reduction for overlap with Pell.
+DONOR CANDIDATE: prime-field Lucas/order and exact factorial arithmetic; Mathlib Pell machinery is the primary pre-index candidate. No verified repository Pell declaration located in this pass.
+
+#10 — Can t^3+a^3, (t-1)^3+b^3 and (t-2)^3+c^3 all be equal for positive integers?
+ID: three-equal-sums-of-cubes
+Lean endpoint: OMA.S_three_equal_sums_of_cubes.main
+Exact statement source: https://lefttosolve.com/p/three-equal-sums-of-cubes
+A01: equality implies b>a,c>b. Subtraction gives (b-a)(b²+ab+a²)=3t²-3t+1 and (c-b)(c²+bc+b²)=3t²-9t+7. t≥2 by first positive equality if t=1 second inequality actually same formulas give first=1 impossible positive b>a. For t≥2 first RHS > second; hence u=b-a>v=c-b≥1, since if u≤v increasing cube derivative would give the reverse. All three consecutive t shifts cover mod3, cubes mod9 lie in {-1,0,1}; intersection for the common sum is {0}. Thus a≡-t,b≡1-t,c≡2-t (mod3) and u,v≡1 mod3, so u≥v+3.
+A02: for fixed t, enumerate positive divisors u,v of the two RHS with u>v and u,v≡1 mod3. Need 12 RHS/u -3u² to be a square equal to (6a+3u)² after multiplying correctly: equation RHS/u=3a²+3au+u², hence 12 RHS/u-3u²=(6a+3u)². Apply second with b=a+u and v; positivity exact.
+OPEN: prove all t excluded by compatible divisor/quadratic constraints, or find t giving positive integer witness. Finite modular tests alone cannot settle global t.
+DONOR CANDIDATE: exact modular and integer divisibility machinery; GGH finite certificate architecture (not an all-t number-theory result).
+
+#11 — Legendre sums of quadratic polynomials over short intervals
+ID: legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+Lean endpoint: OMA.S_legendre_sums_of_quadratic_polynomials_over_short_intervals_p_0111.main
+Exact statement source: https://lefttosolve.com/p/legendre-sums-of-quadratic-polynomials-over-short-intervals-p-0111
+A01: for odd p and shifts s1≠s2, complete quadratic character sum = -1. Complete square and count pairs (x,y) solving y²=(x+s1)(x+s2); after invertible linear change it is uv=(s1-s2)²≠0, with p-1 solutions. The count equals p+sum chi, proving -1. Handle p=2 separately and choose absolute C.
+A02: cyclic DFT with e_p(t)=exp(2πit/p): S_H=(1/p)∑_m Fhat(m) W_H(m), W_H geometric sum and |W_H(m)|≤min(H,p/(2 min(m,p-m))). ∑|W_H|=O(p log p). If one supplies usual complete twisted quadratic-character square-root bound Fhat(m)=O(√p), gets |S_H|≪√p log p, useful only H>p^(1/2+epsilon). Even unweighted complete sum -1 gives no sub-square-root saving.
+OPEN: short-interval cancellation for some α<1/2 and η>0 uniformly over distinct shifts, e.g. enhanced bilinear/shift averaging exploiting quadratic structure.
+DONOR CANDIDATE: FRONTIER_WITNESS DFT; BKQRH/KGRH are conditional research carriers and cannot supply missing finite-field short-sum bound by name.
+
+#12 — Erdős Problem 1210
+ID: Erdos1210.erdos_1210
+Lean endpoint: Erdos1210.erdos_1210
+Exact statement source: https://lefttosolve.com/p/Erdos1210.erdos_1210
+A01: pairwise coprime means sets of prime divisors of a>1 pairwise disjoint; weight w_a=1/(n-a). The exact extremal problem is weighted set packing on prime-support hyperedges, with a=1 free. For any nonnegative prices λ_p satisfying ∑_{p|a}λ_p≥w_a for each a>1, max_A∑w_a≤1/(n-1)+∑_{p<n}λ_p (n≥2), by disjoint supports. 
+A02: sufficient arithmetic dual target: prices with ∑ λ_p≤∑_{p<n}1/p+C uniformly n. More generally use slack/sign optimization and exact set-packing LP certificates. Naive choice λ_p=1/p fails for a=n-1 if prime large; price must depend on n, not individual prime reciprocals.
+OPEN: construct uniform price certificates (or another weighted extremal bound); a dual gap may mean stronger integer argument needed. To disprove, construct A_n whose excess grows unboundedly.
+DONOR CANDIDATE: source-visible AttackOnStokes.packetScore_completion for dual-certificate pattern, not a prime hyperedge price theorem.
+
+#13 — Erdős Problem 949
+ID: Erdos949.erdos_949
+Lean endpoint: Erdos949.erdos_949
+Exact statement source: https://lefttosolve.com/p/Erdos949.erdos_949
+A01: S sumfree ⇒ S-S⊆S^c (if s-t∈S and t∈S then s∈S+S). Thus if S-S contains an interval about 0, choose tiny interval A whose sums and elements stay there, obtaining continuum. For nonmeagre S with Baire property, Pettis gives this; for measurable S of positive measure, Steinhaus gives it.
+A02: for meagre S use addition R²→R continuous open: inverse image of meagre S is meagre; diagonal bad set 2x∈S is also meagre. On the comeagre complement of S∪(1/2)S use Mycielski's perfect-set selection to find continuum many points with distinct-pair sums outside S, and also diagonal sums. This establishes Baire-property case on paper conditional only on classical standard results; arbitrary non-Baire sumfree S not covered. The corresponding measure-zero case requires a distinct argument (null does not imply meagre).
+OPEN: arbitrary S with no definability/regularity assumption, or prove a combinatorial large clique for the relation x+y∉S. 
+DONOR CANDIDATE: Royal Court/CERTIFICATE_GAP topological and perfect-set architecture; no transfer of measure/topological regularity to arbitrary S.
+
+#14 — Near-linear sets avoiding the Füredi–Ruszinkó six-point pattern
+ID: furedi-ruszinko-near-linear-six-point-avoidance
+Lean endpoint: OMA.S_furedi_ruszinko_near_linear_six_point_avoidance.main
+Exact statement source: https://lefttosolve.com/p/furedi-ruszinko-near-linear-six-point-avoidance
+A01: translate 6-point pattern into integer variables c,u,v with six distinct points. For a base-B no-carry digit embedding of vectors, equality constraints lift coordinatewise if B large relative to digits (e.g. digits bounded b, B>12b for the integer linear relations having coefficient sum bounded 6). In a fixed Euclidean sphere shell, equality of norms of c±u, c±v, c±(u+v) forces c·u=c·v=0 and ||u||²=||v||²=||u+v||², hence 2u·v=-||u||². Thus obstruction is an equilateral 120-degree lattice pair.
+A02: select sphere-shell subsets avoiding those nondegenerate equal-length pairs; no-carry encoding then gives integer pattern avoidance. Simple generic random deletion: O(N³) patterns, retain randomly with θ~N^(-2/5), expectation |A|-#bad≈N^3/5; reported ≥N^(3/4-o(1)) better, not independently verified here.
+OPEN: shell or arithmetic-digit construction size N^(1-o(1)), or a genuine power-saving upper bound. Digitwise avoidance must forbid globally distinct patterns, not assume a single digit witnesses all six distinct.
+DONOR CANDIDATE: Royal Court arithmetic digit geometry, NDS cyclotomic finite carriers, exact Gram constraints; pair avoidance in expanding dimensions not established.
+
+#15 — Erdős Problem 930
+ID: Erdos930.erdos_930
+Lean endpoint: Erdos930.erdos_930
+Exact statement source: https://lefttosolve.com/p/Erdos930.erdos_930
+A01: let product P=∏_i ∏_{m=u_i}^{v_i}m. For positive P>1, P perfect power iff gcd_{p|P}ν_p(P)>1. Exact valuation V_p=∑_i∑_{a≥1}(⌊v_i/p^a⌋-⌊(u_i-1)/p^a⌋), finite at max v_i. This removes base and exponent from target.
+A02: a prime with V_p=1 is sufficient. Strong concrete sufficient witness: p>√(max v_i) and exactly one multiple of p falls among all r intervals. More generally two valuations coprime suffice. A proposed contrary sequence must have a common prime divisor ℓ of all nonzero valuations, i.e. every p-adic count divisible by ℓ.
+OPEN: for each r choose uniform k forcing gcd of V_p equal 1, not merely a large prime in one isolated interval. Need simultaneous control across all arbitrary disjoint intervals.
+DONOR CANDIDATE: factorial valuation and prime-window receivers; no verified arbitrary interval separation estimate.
+
+#16 — Grimm's Conjecture
+ID: Grimm.grimm_conjecture
+Lean endpoint: Grimm.grimm_conjecture
+Exact statement source: https://lefttosolve.com/p/Grimm.grimm_conjecture
+A01: form bipartite graph I={0,...,k-1} versus primes dividing ∏(n+i), edge i~p iff p|(n+i). Hall gives exact iff ∀J⊆I, ω(∏_{j∈J}(n+j))≥|J|. Prime p≥k divides at most one interval entry. Such a unique-to-index prime can assign that index immediately and cannot conflict with others; iteratively delete these vertices.
+A02: any remaining Hall-deficient J after such deletions has all its prime factors <k, and (n+j) composite. Thus sufficient show all subsets of the k-smooth core have at least their cardinality in distinct small prime factors. A certificate of failure is J plus exact prime factorizations and union size<|J|.
+OPEN: uniform Hall inequality in the smooth core of every composite interval, or finite counterexample. 
+DONOR CANDIDATE: finite exact certificate/interval prime factoring; Mathlib Hall theorem prior to bespoke solver. Don't replace Hall matching by a count on the full product only.
+
+#17 — Erdős Problem 11
+ID: Erdos11.erdos_11
+Lean endpoint: Erdos11.erdos_11
+Exact statement source: https://lefttosolve.com/p/Erdos11.erdos_11
+A01: odd n>1 admits representation iff ∃l with 2^l<n and all p²∤(n-2^l). Exact squarefree indicator μ²(m)=∑_{d²|m}μ(d); number of representations R(n)=∑_{2^l<n}∑_{d²|(n-2^l)}μ(d). 
+A02: for any finite fixed list of l values, pick distinct odd primes p_l, impose n≡2^l mod p_l² plus oddness by CRT; gives arbitrarily large odd n defeating all fixed l. Therefore proof cannot use a fixed finite set of exponents for all n. For each odd prime p, forbidden exponent classes solve 2^l≡n mod p², periodic modulo ord_{p²}(2) when soluble; p=2 only affects l=0. Seek uniform bound on union of forbidden classes for l≤floor(log₂(n-1)).
+OPEN: R(n)>0 eventually with moving exponent range, or infinite CRT/nonfixed covering obstruction. Average density is not pointwise existence.
+DONOR CANDIDATE: Universal Prime Monster / Lucas order work for multiplicative periods; Möbius sieve and covering machinery not certified on this target.
+
+#18 — The Erdős–Moser equation
+ID: ErdosMoser.erdos_moser_conjecture
+Lean endpoint: ErdosMoser.erdos_moser_conjecture
+Exact statement source: https://lefttosolve.com/p/ErdosMoser.erdos_moser_conjecture
+A01 (odd k closes on paper): write L=m-1. From S_k(m)=m^k, modulo L RHS≡1 when L>1. Pair residues i and L-i; for odd k they cancel, leaving 0 when L odd and (L/2)^k mod L when L even. The latter is a multiple of L/2, cannot equal 1 mod L if L≥4. m=1,2 impossible (k>0); m=3 implies 1+2^k=3^k, strict for k>1 by binomial, so k=1. Thus remaining k even, m≥4.
+A02: for prime p|m-1, reduce modulo p; S_k(m)≡((m-1)/p)∑_{r mod p}r^k (mod p). If p-1∤k, sum 0 contradict RHS 1; if p-1|k, sum=-1 gives (m-1)/p≡-1 mod p, so p²∤m-1. Hence m-1 squarefree, all p-1|k, plus exact congruence. This derives a prime-divisor condition independent of global power-sum estimates.
+OPEN: exclude even k satisfying combined constraints, including other moduli m+1, 2m±1 after rigorous derivation; no reliance on conjectural exponent size.
+DONOR CANDIDATE: Exact finite-field multiplicative order/universal prime theorem and power sum arithmetic. No current source audit certifies the global even-k contradiction.
+
+#19 — Yau's conjecture on the first eigenvalue
+ID: wp-yau-s-conjecture-on-the-first-eigenvalue
+Lean endpoint: OMA.S_wp_yau_s_conjecture_on_the_first_eigenvalue.main
+Exact statement source: https://lefttosolve.com/p/wp-yau-s-conjecture-on-the-first-eigenvalue
+A01: on a genuine compact boundaryless minimal immersion X:M^n→S^(n+1), use Δ=-div grad: ΔX=nX (trace second-fundamental form of sphere embedding). Each coordinate X_j solves eigen-equation; at least one nonzero coordinate, hence n is positive eigenvalue and λ1≤n. Green identity gives ∫X_j=0 for n>0. 
+A02: Rayleigh quotient on mean-zero f: R(f)=∫|∇f|²/∫|f|². Uniform Poincare inequality ∫|∇f|²≥n∫|f|² suffices for λ1≥n. Formal endpoint uses IsMinimalInUnitSphere/positiveEigenvalues, and actual induced metric and weak-to-strong Green identity must be checked, not assumed from names.
+OPEN: exact lower spectral bound n on all embedded minimal hypersurfaces. Audit structural hypotheses of formal carrier first (smooth chart derivatives, induced metric, volume). 
+DONOR CANDIDATE: native Sobolev local density (MO-152672), GGH energy/Gram, Measureman identities; proof of compact manifold Green formula and sharp geometric Poincare remains separate.
+
+#20 — Selberg's 1/4 conjecture
+ID: wp-selberg-s-1-4-conjecture
+Lean endpoint: OMA.S_wp_selberg_s_1_4_conjecture.main
+Exact statement source: https://lefttosolve.com/p/wp-selberg-s-1-4-conjecture
+A01: classical hyperbolic measure dμ=dxdy/y², Δ_h=-y²(∂xx+∂yy). For a smooth cusp eigenfunction f with justified boundary cancellation/limit at each cusp, ∫_Γ\H (|fx|²+|fy|²)dxdy=λ∫|f|²dμ. Thus Poincare bound energy≥(1/4) norm² on actual target eigenfunction class suffices. 
+A02: Hardy on a cusp y≥Y (for compactly supported test functions or suitable vanishing boundary data): ∫|∂_y f|²dy≥(1/4)∫|f|² dy/y² from expansion ∫|f'-f/(2y)|². This captures the critical constant but does not glue across compact core or unmatched boundary terms; cannot claim full gap from Hardy alone.
+OPEN: global automorphic spectral lower bound for all congruence subgroups; prove boundary/control and rule out exceptional discrete eigenvalues. The Lean declaration as shown uses modular invariance, integrability over translated fundamental domains and eigen-equation but no separately displayed cusp-vanishing condition; audit whether weighted integrability and other definitions match intended Maass cusp class before attaching.
+DONOR CANDIDATE: Sobolev/energy and automorphic project donors; GIGA_GP/GRH conditional reducers do not establish Selberg spectral gap.
+
+Next prelean priorities (not A-Tierability signals): #09 (nonsquare Pell reduction), #18 (odd exponent and modular restrictions), #13 (Baire-property partial reduction), #10 (finite divisor certificates), #16 (exact Hall obstruction), #02 (polynomial expansion). Each needs separate exact-target attachment/audit before certification.
