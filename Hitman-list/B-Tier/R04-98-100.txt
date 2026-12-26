@@ -1,0 +1,226 @@
+HITMAN B-TIER — ROUND 4 FINAL BATCH #98–100
+26 December 2026, 13:30 CET scheduled cycle (processed after wake).
+All three exact root pages rechecked open, no active agents listed,
+no matching exact-ID PRs across states, upstream main proof and
+disproof paths absent (404). Paper derivations only; no Lean,
+CI, lease, submission, or change of repository-wide goal.
+
+============================================================================
+#98 wp-are-there-infinitely-many-prime-quadruplets
+Exact target: infinitely many p,p+2,p+6,p+8 all prime.
+https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets
+R4-A10 — remove third factorial moment on a sufficiently large rough carrier.
+Read the exact public reduction:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-are-there-infinitely-many-prime-quadruplets.R1.H2.R2.lean
+Use its X<k<=2X, Y=60X+19, L_i=30k+h_i, h_i=11,13,17,19.
+S is the set where all four L_i have least prime factor >Y^.4;
+c(k) counts distinct primes Y^.4<q<=sqrt(Y) dividing the product.
+Let b(k) count composite coordinates. Each rough composite is exactly
+a product of two primes, with multiplicity; each contributes at least
+one to c(k), and distinct coordinates are coprime. Thus 0<=b<=4,
+b<=c<=8, and c>b only if at least one coordinate has two distinct
+prime factors both <=sqrt(Y). Let D be the number of such bad rows.
+
+Because L_i>Y/2, in a bad row the smaller factor r lies in
+(sqrt(Y)/2,sqrt(Y)]. Fix r and the coordinate i. In L_i=rq, q and
+the other three shifted linear forms rq+(h_j-h_i) avoid all small
+primes. Use the four-form Selberg upper bound proved in R3-A07,
+uniformly in r, with only primes >=7 and D_sieve=(Y/r)^(1/12).
+For each r the count is O((Y/r)/log^4 Y), since all four forbidden
+residues are distinct and r exceeds D_sieve. PNT or Chebyshev gives
+sum_{sqrt(Y)/2<r<=sqrt(Y),prime} 1/r=O(1/log Y). Consequently
+ D=O(Y/log^5 Y).
+This does not require the prime quadruplet conjecture.
+
+Integer b=0,...,4 satisfies
+ 1_{b=0} >= 1-b+ (1/2) binom(b,2).
+Indeed RHS at 0,1,2,3,4 is 1,0,-1/2,-1/2,0.
+Since c>=b and binom(c,2)-binom(b,2)<=28·1_{c>b},
+ 1_{b=0} >= 1-c+(1/2)binom(c,2)-14·1_{c>b}.
+Summing, the actual prime-quadruplet count P_0 satisfies
+ P_0 >= |S| - sum c + (1/2)sum binom(c,2) -14 D.
+Public H2/H3 are the first moment upper 6/5 and second moment
+lower 4/9, respectively. If both hold, then
+ P_0 >= |S|/45 - O(Y/log^5 Y).
+Hence replace the original nonempty/cofinal H1 by the stronger
+cofinal |S|/(Y/log^5 Y) -> infinity, e.g. the natural Y/log^4 Y
+lower scale, and entirely DELETE H4 (third factorial moment).
+Alternative: replace H3 by sum binom(b,2)>=4|S|/9, then original
+H1 and H2 suffice with no error or H4. The coefficient 1/2 is
+sharp for this quadratic minorant at b=4. b is accessible via the
+least-factor indicator on each actual coordinate; it is not an
+unrestricted divisor count. This is a new receiver, not an
+unconditional proof of any of the open moments. R3 cubic minorant
+remains available under its original hypotheses.
+Literature benchmark Maynard https://arxiv.org/abs/1205.4610;
+Ω(total product)<=11 is unconditional, not the four prime claim.
+REMAINING: cofinal rough mass and two actual moment bounds; or
+original H1 and coordinate-pair moment, with original H2.
+NEXT: obtain a lower bound for pair co-occurrence of composite
+coordinates, not for artificial double counts within one coordinate.
+
+============================================================================
+#99 wp-are-there-infinitely-many-sexy-primes
+Exact target: infinitely many primes n,n+6.
+https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+R4-A07 — rigorously close a modified small-divisor analytical input.
+Actual accepted R1 uses squarefree n+6, weighted prime n, and
+D=floor(sqrt(N)/log(N)^20). Its split is exact for every integer
+cutoff, not only that D:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-are-there-infinitely-many-sexy-primes.R1.lean
+In particular change the cutoff to D=N^(1/3) (integer floors
+implicit). Define
+ S(N,D)=-sum_{p<=N prime} log p · 1_{squarefree(p+6)}
+             sum_{d|p+6,d<=D} mu(d)log d.
+Then S(N,D)=(4 C_2+o(1))N unconditionally, with C_2 the usual
+twin-prime product over primes l>=3 of 1-1/(l-1)^2.
+This proves the modified H1 >=2N (since 4C_2>2), not the
+exact original cutoff H1; changing cutoff changes H2 as well.
+
+Proof: expand squarefree indicator as sum_{r²|p+6} mu(r),
+truncate r<=R=N^(1/24). The discarded absolute error is
+ O_epsilon(N^epsilon log²N (N/R+sqrt(N)))=o(N)
+for sufficiently small epsilon: count all integers m<=N+6
+with r²|m, sum over R<r<=sqrt(N+6), and bound the inner divisor
+sum by tau(m)log N. Contributions p=2,3 are bounded and
+may be dropped (for other p, (p+6,6)=1).
+Interchanging truncated sums uses theta(N;lcm(d,r²),-6),
+with (dr,6)=1 and q=lcm(d,r²)<=N^(5/12).
+The coefficient multiplicity is <=tau(q)^2 and log d<=log N.
+Bombieri-Vinogradov for theta gives sum_{q<=N^(5/12)} E_q
+=O_A(N/log^A N) for any A. For weighted sum apply Cauchy:
+ sum tau(q)^2 E_q <= (sum E_q)^1/2 (sum tau(q)^4 E_q)^1/2.
+Trivial E_q=O(N log N/phi(q)) here, and
+sum_{q<=N} tau(q)^4/phi(q)=O(log^C N) by the Euler product
+over primes (fixed C). Choose A sufficiently large, giving
+o(N/log N). Thus replacing theta by N/phi(q) incurs o(N).
+For each squarefree r, sum_{d<=D,squarefree}1/phi(lcm(d,r²))
+<=tau(r)·O(log D)/phi(r²): split d into part dividing r,
+and coprime complement, use sum_{e<=D}1/phi(e)=O(log D).
+Extending r to infinity in the main term is o(N), by
+tau(r)/phi(r²)=O_epsilon(r^(-2+epsilon)).
+
+The resulting g(d)=sum_{r,(r,6)=1} mu(r)/phi(lcm(d,r²))
+is zero when d not coprime to 6 (apart from already removed
+p=2,3), and for squarefree d coprime to 6 equals
+ C·prod_{l|d} a_l, C=prod_{l>=5}(1-1/[l(l-1)]),
+ a_l=(l-1)/(l²-l-1).
+Here the density of p+6 divisible l but not l² along primes
+is 1/(l-1)-1/[l(l-1)]=1/l; the squarefree factor is
+1-1/[l(l-1)]. No unproved independence assumption: the
+multiplicative Euler factors came from the absolutely
+convergent r-sum.
+
+For s>0,
+ sum mu(d)g(d)d^(-s)= C/ζ(1+s) · H(s),
+ H(s)=[(1-2^(-1-s))(1-3^(-1-s))]^(-1)
+     ·prod_{l>=5}(1-a_l l^(-s))/(1-l^(-1-s)).
+The coefficients of H and their log-weighted absolute sums
+are summable at s=0 because a_l-1/l=O(l^(-3)); local corrections
+at 2,3 are geometric. Classical PNT with zero-free error gives
+sum_{n<=x} mu(n)/n ->0 and sum mu(n)log n/n ->-1, with bounded
+partial sums. Dirichlet convolution and dominated convergence
+of the log-weighted coefficient sums therefore justify the
+ORDINARY cutoff limit, not merely an Abel limit:
+ -sum_{d<=D} mu(d)g(d)log d -> C H(0).
+Local multiplication gives
+ C H(0)=3 prod_{l>=5} l(l-2)/(l-1)^2 =4 C_2.
+For an elementary strict lower check, C_2 >=
+(1-1/4) prod_{integer j>=4}(1-1/j²)
+= (3/4)(3/4)=9/16 (including extra composite factors only
+decreases the product); hence 4C_2>=9/4>2.
+Reference for BV: Kedlaya MIT lecture note
+https://kskedlaya.org/18.785/bombieri.pdf
+and standard classical PNT/Möbius partial summation.
+Actual source R1 split and term_ne_zero are valid; no native
+port of BV or these estimates has been compiled.
+
+Therefore one can use this modified exact analytical split with
+the sole unresolved parity-sensitive input
+ limsup_{N->infty} (large-divisor sum with d>N^(1/3))/N > -4 C_2.
+A cofinal bound >=-N certainly suffices. For any cutoff, small
+plus large is the exact sum over sexy primes of log p log(p+6).
+Positive linear growth along a cofinal subsequence gives root.
+The larger complement here is genuinely harder than in the
+original cutoff; do not pretend H2 transferred. R3 rough
+pair receiver and #97 balanced-semiprime estimate remain separate.
+REMAINING: one actual parity-sensitive lower bound, or near-critical
+rough mass; no implication from isolated minFac identity.
+NEXT: seek exact Möbius divisor complement cancellation on
+squarefree shifted primes, with explicit quantitative lower margin.
+
+============================================================================
+#100 wp-birch-and-swinnerton-dyer-conjecture
+Exact target: general number-field weak AND strong BSD, finite Sha,
+free basis/lifts and literal normalized trailing coefficient.
+https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+R4-A07 — replace Sha cardinal by finite-descent profile.
+After faithful R3 geometric coefficient/quotient comparison and
+finite Mordell-Weil, write T=E(K)_tors, r=rank, S_m=Sel_m(E/K).
+The usual Kummer exact sequence
+ 0 -> E(K)/mE(K) -> S_m -> Sha(E/K)[m] -> 0
+gives |S_m|=m^r |T[m]| |Sha[m]|. If Sha finite (donor scope
+as in R3), m=j! eventually kills T and Sha. Thus
+ |S_{j!}|/((j!)^r |T|)=|Sha| eventually.
+More finely let s_k=log_p |Sel_{p^k}|, s_0=0,
+ t_k=dim_Fp(p^(k-1)T[p^infty]/p^k T[p^infty]).
+Then d_k=s_k-s_(k-1)-r-t_k is exactly the number of cyclic
+p-primary Sha summands of exponent at least k, by the min(a,k)
+count on each cyclic summand. It is nonnegative, nonincreasing,
+eventually zero, and d_k-d_(k+1) counts exponent-k summands.
+Perfect alternating Cassels–Tate pairing (finite elliptic-curve
+Sha) makes these multiplicities even: choose a max-order x,
+pair with y giving a primitive root pairing of the same order,
+split the nondegenerate hyperbolic plane and induct on its
+orthogonal complement. Thus v_p|Sha|=sum_k d_k and is even.
+Source Kummer and Selmer exact sequence:
+https://www.dpmms.cam.ac.uk/~taf1000/papers/ctp3.pdf (intro);
+https://cmsa.fas.harvard.edu/media/Coates_Exact-formulae-Arithmetic-Geometry.pdf
+(proof architecture uses classical elliptic-curve descent).
+
+For the literal LTS formula define
+ H= sqrt(|disc K|) |T|² L^*(1) /
+      (period E · regulator · tamagawaProduct).
+Interpret as complex unless shown positive real; denominator
+nonzero on the ordinary elliptic curve arithmetic data.
+Then strong formula is precisely H equals eventually
+|S_{j!}|/((j!)^r |T|), or equivalently H positive rational
+and for every rational prime p, v_p(H)=sum_k d_k.
+Indeed positive rational ratio with every valuation zero is 1.
+No finite sample of the p^k layers supplies a global stopping
+certificate. Positivity/rationality and all primary equalities
+remain substantive separate analytic/arithmetic obligations.
+Integral free basis exists given finite generation of the
+torsion-free quotient; lifting each basis individually is
+surjectivity. Basis changes U in GL_r(Z) yield det(U)^2=1,
+torsion lifts do not change canonical heights.
+
+R4-A08 — model-normalization transport, exact paper lemma.
+Use admissible Weierstrass change x=u²x'+a, y=u³y'+s u²x'+t.
+With old curve expressed in new coordinates, old discriminant
+Δ=u^12 Δ' and old Ψ₂Sq(u²x'+a)=u^6 Ψ₂Sq'(x'), since
+Ψ₂=2y+a₁x+a₃ transforms by u³.
+The exact LTS period definition's real integral gains
+|σ(u)|^(-1) by Jacobian substitution; complex integral over ℂ
+gains |σ(u)|^4/|σ(u)|^6=|σ(u)|^(-2). Product gains
+|Norm(u)|^(-1). Minimal discriminant ideal unchanged by
+isomorphism, so correction (|Norm Δ|/N minDisc)^(1/12)
+gains |Norm u|, exact cancellation. CanonicalHeight uses
+x-height; |h(u²x+a)-h(x)|<=C(u,a) by height inequality
+and inverse. Dividing by 4^n on multiples [2^n] gives
+equal limits, with zero point unchanged. Thus regulator,
+torsion, corrected archimedean period invariant under model
+change. Tamagawa factors are intrinsic local group indices;
+exact projective reduction isomorphism transport still needed
+in Lean. Primary compatible general normalization:
+https://arxiv.org/pdf/math/0610290 (Dokchitser–Dokchitser,
+Conjecture 2.1).
+Read actual public statement:
+https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+Earlier OpenAI Sha and weak Q donors unchanged; no claim that
+finiteness proves strong BSD or rank equality over general K.
+REMAINING: literal native comparisons, analytic continuation
+and rank over general number fields, positivity/rationality
+and all exact primary valuation identities of H.
+NEXT: preindex Kummer/Selmer exact sequence, stated normalized
+height and minimal discriminant model-invariance; no CI.
