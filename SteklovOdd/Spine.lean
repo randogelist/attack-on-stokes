@@ -6,6 +6,7 @@ import Spine.BandApprox
 import Spine.BandContinuity
 import Spine.BandEndpoints
 import Spine.BandGram
+import Spine.BandHolder
 import Spine.BandMass
 import Spine.BandMatrix
 import Spine.BandProfile
@@ -18,9 +19,11 @@ import Spine.DiagonalTrials
 import Spine.DiscreteSecant
 import Spine.EmptySector
 import Spine.FullCosine
+import Spine.GridSecants
 import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.Lower
+import Spine.MatrixWitness
 import Spine.MeshConcavity
 import Spine.MeshLimit
 import Spine.MinMax
