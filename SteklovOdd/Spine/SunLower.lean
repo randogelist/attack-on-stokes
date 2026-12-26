@@ -16,7 +16,7 @@ private theorem cancel_two_moments (m : Fin 2 → ℝ) :
     refine ⟨c, ?_, ?_⟩
     · intro he
       exact (one_ne_zero : (1 : ℝ) ≠ 0) (congrFun he 0)
-    · simp [Fin.sum_univ_two, c, hm]
+    · simp [c, hm]
   · let c : Fin 2 → ℝ := fun i => if i = 0 then m 1 else -m 0
     refine ⟨c, ?_, ?_⟩
     · intro he

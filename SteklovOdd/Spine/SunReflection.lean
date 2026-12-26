@@ -27,7 +27,7 @@ theorem reflectedSector_measurable {Γ : Set ℝ} (hs : Γ ⊆ Ico (0 : ℝ) (2 
   have he : {x | toIcoMod Real.two_pi_pos 0 (sectorFold a b x) ∈ Γ} =
       ⋃ j : ℤ, (fun x => sectorFold a b x - j • (2 * Real.pi)) ⁻¹' Γ := by
     ext x
-    simp only [mem_setOf_eq, mem_iUnion, mem_preimage]
+    simp only [mem_ofPred_eq, mem_iUnion, mem_preimage]
     constructor
     · intro hx
       exact ⟨toIcoDiv Real.two_pi_pos 0 (sectorFold a b x), hx⟩
@@ -143,7 +143,8 @@ theorem halfEstimate_of_first_lower {Γ : Set ℝ}
     rw [hpf, integral_reflectedSector hs hm a b hf he, hz, mul_zero]
   have hpm : bdryL2 (reflectedSector Γ a b) p = 2 * halfMass w f := by
     unfold bdryL2
-    rw [hpf, integral_reflectedSector hs hm a b (hf.pow 2) (fun x => by rw [he]), halfMass]
+    rw [hpf, integral_reflectedSector hs hm a b (f := fun x => f x ^ 2)
+      (hf.pow 2) (fun x => by rw [he]), halfMass]
   have hv : 0 < volume (reflectedSector Γ a b) := by
     rw [volume_reflectedSector hs hm hw]
     exact ENNReal.ofReal_pos.mpr (mul_pos Real.two_pi_pos ht.1)

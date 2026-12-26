@@ -496,7 +496,8 @@ def CX_ODD_MOMENT : Prop :=
   ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
     ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
     steklovEig k Γ = (r : ℝ) * oddCosInf α →
-      FourierSaturation Γ α (k + 1)
+      ∃ ϕ : ℝ, 2 * Real.sin (Real.pi * α) ≤
+        ∫ x in Γ, Real.cos (((k + 1 : ℕ) : ℝ) * (x - ϕ))
 
 /-- The literal imported goal, including both null set differences. -/
 theorem target_of_sun_and_moment (hsun : CX_SUN_1) (hmoment : CX_ODD_MOMENT) :
@@ -504,7 +505,8 @@ theorem target_of_sun_and_moment (hsun : CX_SUN_1) (hmoment : CX_ODD_MOMENT) :
   apply target_of_mirror_and_rigidity (fun _ _ _ had => mirror_of_sun hsun had.1 had.2.1)
   intro k r hk ho hr α ha Γ had heq
   exact rotation_of_fourierSaturation had.1 had.2.1 ha (Nat.succ_pos k)
-    (hmoment k r hk ho hr α ha Γ had heq)
+    ((fourierSaturation_iff had.1 had.2.2 ha (Nat.succ_pos k)).mpr
+      (hmoment k r hk ho hr α ha Γ had heq))
 
 #print axioms symmetric_first_eq_oddCosInf
 #print axioms halfEstimate_of_first_lower
@@ -513,6 +515,22 @@ theorem target_of_sun_and_moment (hsun : CX_SUN_1) (hmoment : CX_ODD_MOMENT) :
 #print axioms odd_comparison_of_sun
 #print axioms sun_iff_all_odd
 #print axioms target_of_sun_and_moment
+
+
+/-- The extra moment input is precisely the remaining equality problem
+once first-index minimization is available. -/
+theorem target_iff_moment_of_sun (hsun : CX_SUN_1) :
+    OMA.S_disk_minimization_conjecture_odd_stecklov_neumann.Goal ↔ CX_ODD_MOMENT := by
+  refine ⟨?_, target_of_sun_and_moment hsun⟩
+  intro h k r hk ho hr α ha Γ had heq
+  have hsym := profile_symmetric_value_of_concave ho hr ha
+    oddCosRecip_concave_closed (profileReflection_of_sun hsun)
+  obtain ⟨ϕ, h₁, h₂⟩ := (h k hk ho α ha.1 ha.2 Γ had.1 had.2.1 had.2.2).2
+    (heq.trans hsym.symm)
+  apply (fourierSaturation_iff had.1 had.2.2 ha (Nat.succ_pos k)).mp
+  exact fourierSaturation_of_rotation had.1 had.2.1 ha (Nat.succ_pos k) h₁ h₂
+
+#print axioms target_iff_moment_of_sun
 
 
 end SteklovOdd

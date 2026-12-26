@@ -75,7 +75,9 @@ private theorem split_arc {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuo
     apply odd_integral (f := fun x => 2 * f x * g x)
     intro x
     rw [he, ho, mul_neg]
-  have hf' := hf.pow 2
+  have hf' : Continuous (fun x => f x ^ 2) := hf.pow 2
+  have hg' : Continuous (fun x => g x ^ 2) := hg.pow 2
+  have hfg' : Continuous (fun x => f x ^ 2 + g x ^ 2) := hf'.add hg'
   have hmid := intervalIntegral.integral_comp_sub_left (a := a) (b := m)
     (fun x => f x ^ 2) (a+b)
   rw [show a+b-m = m by linarith only [hm], show a+b-a = b by ring] at hmid
@@ -85,9 +87,9 @@ private theorem split_arc {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuo
     have hc : Continuous (fun x => 2 * f x * g x) := (continuous_const.mul hf).mul hg
     have hw (x : ℝ) : (f x + g x)^2 = (f x ^ 2 + g x ^ 2) + 2 * f x * g x := by ring
     simp only [hw]
-    rw [intervalIntegral.integral_add ((hf'.add (hg.pow 2)).intervalIntegrable _ _)
+    rw [intervalIntegral.integral_add (hfg'.intervalIntegrable _ _)
         (hc.intervalIntegrable _ _), hcross, add_zero,
-      intervalIntegral.integral_add (hf'.intervalIntegrable _ _) ((hg.pow 2).intervalIntegrable _ _)]
+      intervalIntegral.integral_add (hf'.intervalIntegrable _ _) (hg'.intervalIntegrable _ _)]
   rw [← intervalIntegral.integral_add_adjacent_intervals
     (hf'.intervalIntegrable a m) (hf'.intervalIntegrable m b)] at hsum
   constructor <;> linarith only [hsum, hmid]
@@ -200,7 +202,8 @@ theorem symmetric_trace {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (p : TrigPoly)
   have hp : Function.Periodic (fun x => (trigEval p x)^2) (2 * Real.pi) := by
     intro x
     simp only [trigEval_periodic p x]
-  rw [bdryL2, two_windows ht ((analyticOnNhd_trigEval p).continuous.pow 2) hp,
+  rw [bdryL2, two_windows ht (f := fun x => (trigEval p x)^2)
+    ((analyticOnNhd_trigEval p).continuous.pow 2) hp,
     henergy, mul_add]
   simp only [hsum]
   rw [he₁, he₂]

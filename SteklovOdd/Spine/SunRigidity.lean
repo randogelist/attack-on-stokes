@@ -1,5 +1,6 @@
 import Spine.SymVolume
 import Spine.TrialExistence
+import Spine.CosinePrimitive
 
 /-! A scalar equality criterion for rotation of a boundary set.
 The missing spectral input is attainment of this moment at equality.
@@ -141,5 +142,115 @@ theorem rotation_of_fourierSaturation {Γ : Set ℝ} {α : ℝ} {m : ℕ}
     exact fun h => hx.2 (h.mpr hx.1)
 
 #print axioms rotation_of_fourierSaturation
+
+
+/-- The moment condition precisely detects rotations, up to null sets. -/
+theorem fourierSaturation_of_rotation {Γ : Set ℝ} {α ϕ : ℝ} {m : ℕ}
+    (hΓ : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi)) (hMeas : MeasurableSet Γ)
+    (ha : α ∈ Set.Ioo (0 : ℝ) 1) (hm : 0 < m)
+    (h₁ : volume (Γ \ rotSet ϕ (symArcs α m)) = 0)
+    (h₂ : volume (rotSet ϕ (symArcs α m) \ Γ) = 0) : FourierSaturation Γ α m := by
+  let R := rotSet ϕ (symArcs α m)
+  have he : ∀ᵐ x ∂volume, x ∈ Γ ↔ x ∈ R := by
+    have hl : ∀ᵐ x ∂volume, x ∉ Γ \ R := by
+      apply ae_iff.mpr
+      exact measure_mono_null (fun _ hx => Classical.byContradiction hx) h₁
+    have hr : ∀ᵐ x ∂volume, x ∉ R \ Γ := by
+      apply ae_iff.mpr
+      exact measure_mono_null (fun _ hx => Classical.byContradiction hx) h₂
+    filter_upwards [hl, hr] with x hx hy
+    exact ⟨fun h => Classical.byContradiction fun hn => hx ⟨h, hn⟩,
+      fun h => Classical.byContradiction fun hn => hy ⟨h, hn⟩⟩
+  let D := Set.Ico (0 : ℝ) (2 * Real.pi)
+  let f := phaseScore α m ϕ
+  have hi : (∫ x in D, max (f x) 0) = ∫ x in D, Γ.indicator f x := by
+    apply integral_congr_ae
+    filter_upwards [ae_restrict_of_ae he, ae_restrict_mem (μ := volume)
+      (show MeasurableSet D from measurableSet_Ico)] with x hx hD
+    have hs : x ∈ Γ ↔ 0 ≤ f x := hx.trans (mem_rotSet_iff_phaseScore ha hm hD)
+    by_cases h : x ∈ Γ
+    · rw [Set.indicator_of_mem h, max_eq_left (hs.mp h)]
+    · rw [Set.indicator_of_notMem h, max_eq_right (not_le.mp (mt hs.mpr h)).le]
+  rw [setIntegral_indicator hMeas, Set.inter_eq_self_of_subset_right hΓ] at hi
+  exact ⟨ϕ, hi.le⟩
+
+
+/-- The positive part of the shifted cosine integrates to an explicit
+constant, independent of phase and of the positive integer frequency. -/
+theorem integral_phaseScore_pos {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1)
+    {m : ℕ} (hm : 0 < m) (ϕ : ℝ) :
+    (∫ x in Set.Ico (0 : ℝ) (2 * Real.pi), max (phaseScore α m ϕ x) 0) =
+      2 * Real.sin (Real.pi * α) - 2 * Real.pi * α * Real.cos (Real.pi * α) := by
+  let c := Real.cos (Real.pi * α)
+  let f (x : ℝ) := max (Real.cos x - c) 0
+  have hc : Continuous f := (Real.continuous_cos.sub continuous_const).max continuous_const
+  have hp : Function.Periodic f (2 * Real.pi) := by
+    intro x
+    simp only [f, Real.cos_add_two_pi]
+  let g (x : ℝ) := f ((m : ℝ) * x)
+  have hg : Function.Periodic g (2 * Real.pi) := by
+    intro x
+    simp only [g, f, mul_add, Real.cos_add_nat_mul_two_pi]
+  have hshift := hg.intervalIntegral_add_eq (-ϕ) 0
+  rw [zero_add, add_comm (-ϕ) (2 * Real.pi)] at hshift
+  have hred : (∫ x in Set.Ico (0 : ℝ) (2 * Real.pi), max (phaseScore α m ϕ x) 0) =
+      ∫ x in -Real.pi..Real.pi, f x := by
+    have hc' := hp.intervalIntegral_add_eq 0 (-Real.pi)
+    rw [zero_add, show -Real.pi + 2 * Real.pi = Real.pi by ring] at hc'
+    rw [integral_Ico_eq_integral_Ioc, ← intervalIntegral.integral_of_le Real.two_pi_pos.le]
+    change (∫ x in (0 : ℝ)..2 * Real.pi, g (x - ϕ)) = _
+    simp only [sub_eq_add_neg]
+    rw [intervalIntegral.integral_comp_add_right g, zero_add, hshift]
+    exact (integral_periodic_nat_dilate hm hp (fun a b => hc.intervalIntegrable a b)).trans hc'
+  have hr : Real.pi * α < Real.pi := by
+    simpa only [mul_one] using mul_lt_mul_of_pos_left ha.2 Real.pi_pos
+  have hsub : Set.Icc (-(Real.pi * α)) (Real.pi * α) ⊆ Set.Ioc (-Real.pi) Real.pi :=
+    fun _ hx => ⟨(neg_lt_neg hr).trans_le hx.1, hx.2.trans hr.le⟩
+  have he : Set.EqOn f
+      ((Set.Icc (-(Real.pi * α)) (Real.pi * α)).indicator (fun x => Real.cos x - c))
+      (Set.Ioc (-Real.pi) Real.pi) := by
+    intro x hx
+    have h : x ∈ Set.Icc (-(Real.pi * α)) (Real.pi * α) ↔ 0 ≤ Real.cos x - c :=
+      (mem_arcWindow_centered ha.2 hx).symm.trans ((arcWindow_iff_cosine ha x).trans
+        sub_nonneg.symm)
+    unfold f
+    by_cases h' : 0 ≤ Real.cos x - c
+    · rw [max_eq_left h', Set.indicator_of_mem (h.mpr h')]
+    · rw [max_eq_right (not_le.mp h').le, Set.indicator_of_notMem (mt h.mp h')]
+  have hpa := neg_le_self (mul_pos Real.pi_pos ha.1).le
+  rw [hred, intervalIntegral.integral_of_le (neg_le_self Real.pi_pos.le),
+    setIntegral_congr_fun measurableSet_Ioc he, setIntegral_indicator measurableSet_Icc,
+    Set.inter_eq_self_of_subset_right hsub, integral_Icc_eq_integral_Ioc,
+    ← intervalIntegral.integral_of_le hpa,
+    intervalIntegral.integral_sub (Real.continuous_cos.intervalIntegrable _ _)
+      intervalIntegrable_const, intervalIntegral.integral_const, smul_eq_mul,
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => Real.hasDerivAt_sin x)
+      (Real.continuous_cos.intervalIntegrable _ _), Real.sin_neg]
+  unfold c
+  ring
+
+theorem fourierSaturation_iff {Γ : Set ℝ} {α : ℝ} {m : ℕ}
+    (hs : Γ ⊆ Set.Ico (0 : ℝ) (2 * Real.pi))
+    (hv : volume Γ = ENNReal.ofReal (2 * Real.pi * α))
+    (ha : α ∈ Set.Ioo (0 : ℝ) 1) (hm : 0 < m) :
+    FourierSaturation Γ α m ↔
+      ∃ ϕ : ℝ, 2 * Real.sin (Real.pi * α) ≤ ∫ x in Γ, Real.cos ((m : ℝ) * (x - ϕ)) := by
+  unfold FourierSaturation
+  apply exists_congr
+  intro ϕ
+  have hΓ := hs.trans Set.Ico_subset_Icc_self
+  have hc : Continuous (fun x => Real.cos ((m : ℝ) * (x - ϕ))) :=
+    Real.continuous_cos.comp (continuous_const.mul (continuous_id.sub continuous_const))
+  have hi := hc.integrableOn_Icc.mono_set hΓ
+  have hj : IntegrableOn (fun _ : ℝ => Real.cos (Real.pi * α)) Γ volume :=
+    continuous_const.integrableOn_Icc.mono_set hΓ
+  rw [integral_phaseScore_pos ha hm]
+  unfold phaseScore
+  rw [integral_sub hi hj, setIntegral_const,
+    smul_eq_mul, Measure.real, hv, ENNReal.toReal_ofReal (mul_pos Real.two_pi_pos ha.1).le]
+  constructor <;> intro h <;> linarith only [h]
+
+
+#print axioms fourierSaturation_iff
 
 end SteklovOdd
