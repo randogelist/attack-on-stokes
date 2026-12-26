@@ -66,7 +66,8 @@ private theorem wx_variation {w : ℝ → ℝ} {t : ℝ} (hw : HalfWeight w t)
       (∫ x in (0 : ℝ)..Real.pi, w x * g x) +
         ∫ x in (0 : ℝ)..Real.pi, |f x - g x| := by
   have hi := hw.integrable.mul_continuousOn hg.continuousOn
-  have hj := (hf.sub hg).abs.intervalIntegrable (0 : ℝ) Real.pi (μ := volume)
+  have hj : IntervalIntegrable (fun x => |f x - g x|) volume 0 Real.pi :=
+    (hf.sub hg).abs.intervalIntegrable (0 : ℝ) Real.pi (μ := volume)
   rw [← intervalIntegral.integral_add hi hj]
   refine intervalIntegral.integral_mono_on Real.pi_pos.le
     (hw.integrable.mul_continuousOn hf.continuousOn) (hi.add hj) ?_
