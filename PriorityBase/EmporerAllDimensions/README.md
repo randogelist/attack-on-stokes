@@ -9,10 +9,12 @@ series. On ℝᵈ the central cell carries genuine low-frequency data.
 **Native checks.** At [revision c6f7d34](https://github.com/randogelist/attack-on-stokes/commit/c6f7d3402bffc0ab9ffbd15022a6a1a0d497463f),
 Leaner 03 completed the BX01–BX07 prefix and the downstream root in separate
 builds with exit code 0. The root defines the all-dimensional statement as a
-proposition. The seven source modules cover parts of the paper. The mixed
-proofs below are a separate **uncompiled** draft.
+proposition. The seven source modules cover parts of the paper.
+[MixedPrefix r4](https://github.com/randogelist/attack-on-stokes/commit/269579d490547fca4007fe6718c34492fbe0d741)
+also completed on [Leaner 03](https://github.com/randogelist/test/actions/runs/51955420793/job/160636629809)
+with exit code 0. That build does not cover the downstream DomainPrefix.
 
-[Mixed draft](EmporerAllDimensions/Spine/MixedPrefix.lean) · [Periodic prefix](EmporerAllDimensions/Spine/Prefix.lean) · [Original source order](ANALYTICAL_EMPORER_ALL_DIMENSIONS_PRELEAN_PREFIX.txt)
+[Domain prefix](EmporerAllDimensions/Spine/DomainPrefix.lean) · [Mixed prefix](EmporerAllDimensions/Spine/MixedPrefix.lean) · [Periodic prefix](EmporerAllDimensions/Spine/Prefix.lean) · [Original source order](ANALYTICAL_EMPORER_ALL_DIMENSIONS_PRELEAN_PREFIX.txt)
 · [Root](EmporerAllDimensions/main.lean) · [Shared definitions](EmporerAllDimensions/Spine/Core.lean)
 · [Periodic source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/D2_TORUS.lean)
 · [Euclidean source](../../LeanCutout/CompilePackets/Spine/BridgeSources/Spine/Bridges/EuclideanSobolev.lean)
@@ -42,14 +44,14 @@ unique field on the torus. The root imports the prefix and applies uniqueness
 of unordered sums in `periodic_representative`. Neither entry point proves the
 mixed-domain theorem.
 
-## Mixed-domain draft
+## Mixed-domain prefix
 
 The entry point is [MixedPrefix.lean](EmporerAllDimensions/Spine/MixedPrefix.lean).
 It imports the compiled root through MixedSynthesis. The root and the r7
-prefix have no dependency on this draft. The separate Lake target is
+prefix have no dependency on these modules. The separate Lake target is
 `+EmporerAllDimensions.Spine.MixedPrefix:leanArts`.
 
-| Source | Statement drafted |
+| Source | Statement in r4 |
 |---|---|
 | [MixedMeasure](EmporerAllDimensions/Spine/MixedMeasure.lean) | The half-open translates partition the Euclidean factor. The mixed index equivalence preserves counting × Lebesgue measure in both directions. |
 | [MixedParseval](EmporerAllDimensions/Spine/MixedParseval.lean) | For (2), a cell coefficient at n equals a torus Fourier coefficient at −n. The L² expansion gives Parseval, uniqueness up to null sets and surjectivity onto square-summable sequences. |
@@ -67,6 +69,33 @@ inverse formula. The derivative estimates, identification of X with the
 frequency multiplier in (3), divergence, smoothness and comparison with
 physical jets in `MixedTopology` remain open. The product, evolution,
 dimension and density work in BX04–BX07 is tracked above.
+
+## DomainPrefix
+
+The new target `+EmporerAllDimensions.Spine.DomainPrefix:leanArts` imports
+MixedPrefix. The following claims describe the candidate proofs pending a
+separate native check.
+
+* **Periodic coordinates (I01).** PeriodicSplit eliminates one component
+  at each nonzero frequency by the divergence equation. SlotIndex and
+  RealSlots encode the remaining Hermitian pairs by real rapid sequences,
+  controlling the weights in both directions. In
+  [DomainReduction](EmporerAllDimensions/Spine/DomainReduction.lean),
+  `torusChange` composes these maps for any two dimensions at least two.
+* **Euclidean reduction (I02).** For each d ≥ 2, `domain_iff_euclidean`
+  reduces the original Fréchet isomorphism to the Euclidean sequence
+  bridge. SchwartzCurl, [SchwartzSplit](EmporerAllDimensions/Spine/SchwartzSplit.lean)
+  and RapidProduct give an inductive route. The two remaining inputs to
+  `domain_of_scalar` are scalar Schwartz slicing with a continuous primitive
+  (`Slice`) and scalar Schwartz coordinates (`ScalarRapid`). The Euclidean
+  space here consists of solenoidal Schwartz fields.
+* **Mixed recovery.** [MixedTrace](EmporerAllDimensions/Spine/MixedTrace.lean)
+  interpolates square-summable real samples in the central cell.
+  [DomainPrefix](EmporerAllDimensions/Spine/DomainPrefix.lean) places the
+  periodic coordinates on an integer ray in one periodic component for
+  a,b ≥ 1. The theorem `torus_to_mixed` gives an injective realization with
+  exact sample recovery. Surjectivity onto all mixed fields, membership in
+  the physical core and transport of the PDE are outside this conclusion.
 
 ## Assembly
 
