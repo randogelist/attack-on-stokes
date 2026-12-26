@@ -1,0 +1,599 @@
+HITMAN B-TIER | ROUND 5 BATCH #23–33 (skip foundational hold #28)
+26 December 2026 14:15 CET cycle. All ten exact roots still open; exact-ID
+title PR queries empty across states and root proof/disproof paths absent
+on upstream main (404). #23/#33 history only statement submissions.
+#26 has one active agent; paper research only, no external lease or
+submission. All mathematics below paper-level or exact finite replay;
+no native Lean, axiom audit, CI, or frozen project-goal change.
+
+============================================================================
+#23 brenti-poset-eulerian-log-concavity
+https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity
+R5-A06 — ALL naturally labeled posets of Eulerian DEGREE AT MOST FOUR,
+arbitrary size, graded OR ungraded, covered by exact symbolic check.
+Background research completed and root independently replayed earlier,
+235.658s, all totals match. Published checked source and full proof:
+https://github.com/randogelist/attack-on-stokes/blob/3a7db92e665f79b865fbff9f49a0ba7c5cd4562c/Hitman-list/B-Tier/R05-23-excess4-replay.txt
+https://github.com/randogelist/attack-on-stokes/blob/45cd634b821af58a445141cd975ede4db03038ed/Hitman-list/B-Tier/R05-23-excess4-replay.js
+For chain H vertices + four outsiders, compress gap endpoints 0,H,l_i,u_i
+to at most ten marks, retaining arbitrary counts g_j of unmarked gaps.
+Natural label via outsider insertion after l_i preceding chain vertices
+(ties ordered by extension). Enumerate legal partial order masks for
+four outsiders (6 possible forward edges, transitivity, monotone upper
+endpoints, required relation if u_i<l_j). Every actual poset covered.
+For each legal permutation, break into maximal runs at common gap,
+categorize into marked gaps / families; gap assignments contribute
+product binom(g_j,r_j) for r_j runs in family. Descent of run = internal
+descents + indicator(gap>l_first); no outgoing descent. Thus a_k exact
+multivariate binomial-basis polynomial. Multiply by identity
+ binom(x,a)binom(x,b)=sum_c binom(c,a)binom(a,a+b−c)binom(x,c).
+For k=1,2,3 ALL coefficients of a_k²−a_(k−1)a_(k+1)
+nonnegative: 126168 templates, 39806954 visited defect coefficient
+entries (1980857 / 9818358 / 28007739), ZERO negative; independent
+topological-order spot checks 1304 all agree. Bound on placements
+285456; product multipliers ≤4096; absolute intermediate
+≤2·285456²·4096<2^53. Base9 exponents exact. Full code/coverage
+and per-template-family replay above. This establishes every
+integer g_j≥0, not finite size truncation.
+Degree equivalence: order-polynomial reciprocity strict map count
+Σ a_k binom(m+k,n) first positive at m=n−deg W. Strict maps exist
+iff m≥H maximum chain size (longest-chain rank). Thus deg W=n−H.
+For n≥5 shorten chain to leave4 outsiders; smaller n pad ordinal
+chain without changing W. R3 graded excess≤7 retained.
+Known width2 stronger result https://arxiv.org/abs/2410.00127.
+General degree5+ outside prior classes remains.
+
+R5-A07 — exact degree5 reduction by separator/compression.
+For maximum chain with five outsiders, l_i=u_i impossible: outsider
+comparable to all chain and can be inserted to increase length.
+A chain vertex j comparable to every outsider when for each i either
+u_i<j (outsider below it), or l_i≥j (above it); if both groups
+nonempty, P ordinal sum P_− + {j} + P_+. Each side outside-count
+≤4 relative to its chain, so A06 closes each. Eulerian W multiplies
+on ordinal sums with natural block labeling (no boundary descent).
+No internal coefficient gaps for any naturally labeled poset:
+linear extensions connect by adjacent incomparable swaps (bubble
+toward prescribed extension). Descent count changes by at most1
+in such a swap: central sign flips, each adjacent-boundary change
+opposes that flip or is zero. Starting at natural increasing
+extension desc0, walk to max descent, gives all intermediate.
+Convolution preserves log-concavity of nonnegative sequences with
+no internal zeros, as their Toeplitz matrices are TP2 (all 2-minors
+from decreasing successive ratios) and Cauchy–Binet gives TP2
+for convolution. So every degree5 poset with a separating chain
+vertex closes by A06. If all outsiders on same side, trim
+comparable chain end (W unchanged). Hard irreducible degree5
+templates must have l_i<u_i and every remaining chain vertex
+incomparable to some outsider (union of intervals (l_i,u_i]
+covers chain). No degree5 general computation claimed.
+REMAINING: reduced ungraded degree5 templates and further degrees,
+native finite checker separate.
+NEXT: enumerate only maximum-chain connected residual templates.
+
+============================================================================
+#24 DeterminantalConjecture.determinantal_conjecture
+https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture
+R5-A05 — exact multi-cycle coupling with arbitrary factor interleaving.
+Let U a product of SU(2) Givens factors, occurrence multigraph
+coordinate vertices, one edge per factor; simple cycles vertex-
+disjoint (include length2 parallel-edge cycles), and NO bridge
+directly joins vertices of two distinct cycles. Arbitrary factor
+time order. Order coordinates with each cycle contiguous block
+and remaining vertices singleton blocks.
+For fixed exterior minor I,J, each occupancy path has edge transfers
+f_e∈{-1,0,1}; divergence fixed by I,J. Bridge flows determined by
+cuts. Each cycle flow then one scalar circulation parameter, local
+occupancy evolution depends ONLY on own cycle choices and fixed
+bridges; singleton occupancy fixed. Feasibility independent between
+cycles: nonzero-flow bridge fixes endpoint occupancies separately;
+zero-flow bridge permits equal endpoints or one occupant staying
+(weight c_e real; if c_e=0 require equal). Touches at most one
+cycle block, so dependent on at most that block.
+At earliest cycle edge where two circulation options disagree,
+prior local occupancies identical; opposite transfers impossible,
+hence ≤2 choices per cycle and difference exactly unit circulation.
+Exterior amplitude factors as constant K times ∏_C A_C(choice):
+internal factors local; bridge transfer factor fixed complex s_e
+times wedge sign, no-transfer magnitude1 or c_e depending on
+one cyclic endpoint at most. Wedge bridge sign parity counts occupied
+coordinates between endpoints; intervening whole block occupancies
+at that time determined by initial count + fixed bridge flows,
+partial endpoint blocks each depend only on own cycle choice.
+Thus signs factor too. Cycle alternative phase ratio = real sign
+times oriented ∏_e(s_e/|s_e|)^{orientation sign}, bridge variable
+stay factors real, cycle no-transfer real. If every cycle product
+is ±i, two amplitudes per cycle satisfy
+ |Σ choices A_C|²=Σ|A_C|².
+Consequently entire squared minor equals total squared path amplitude,
+exactly probability of occupancy transition under independent local
+permutation swaps (weights |s_e|² or |c_e|²; same occupancy both
+occupied/unoccupied has total probability1). Same permutation
+coupling simultaneously all I,J. R3 determinant principal-minor
+expansion then gives convex hull exactly for this U and arbitrary
+complex spectra. Extends one-cycle R3, no temporal grouping assumption.
+More generally ε_C=|cos Φ_C|: relative factor lies between
+∏(1−ε_C) and ∏(1+ε_C), because one-cycle interference ≤
+ε_C(|a|²+|b|²) by 2|ab|≤|a|²+|b|². Thus
+ |actual squared minor−classical q_IJ|≤[∏(1+ε_C)−1]q_IJ,
+and determinant distance to hull bounded by same factor times
+E_σ∏_i(|a_i|+|b_{σi}|), by expansion and triangle inequality.
+Zero transfer amplitudes may remove edges/choices. Direct
+bridges between distinct cyclic vertices with varying occupancy
+remain obstruction (stay factor c^{XOR} couples weights); if
+fixed transfer nonzero or one endpoint occupancy fixed, receiver
+can still work for that minor. Restricted spectral literature
+Huang https://arxiv.org/abs/2612.30246 not used.
+No universal coupling claim (R2 Walsh obstruction retained).
+REMAINING: arbitrary unitary interference with interacting cycles.
+NEXT: exact transfer coupling across direct intercycle bridges,
+or spectrum-dependent hull support inequalities.
+
+============================================================================
+#25 WrittenOnTheWallII.GraphConjecture133.conjecture133
+https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133
+R5-A06 — entire diameter≤2 subclass CLOSED on paper, elementary.
+If C4 present, general geodesic path≥rad+1. For C4-free graphs
+and universal vertex (radius1), neighborhood of center matching.
+Other vertices have local independence1, center≤n−1, avg l<2,
+so path3 enough unless complete (n≤3, path2 if n≥2; singleton
+trivial). Consider nonuniversal diameter2. R4 A²+A=J+D−I+T,
+T edges lying in triangles; C4-free neighborhoods are matchings.
+Nonadjacent neighbors u,v of w satisfy
+ d_v−d_u=T(w,v)−T(w,u).
+If bare edge w-u, any neighbor v≠u nonadjacent to u automatically
+or triangle contradiction. Thus bare neighbor has min degree
+among neighbors, neighbors of same degree bare and higher
+triangular, lower impossible. If mixed vertex (both edge types)
+in degree-spread-one graph, bare neighbors exactly lows,
+triangular neighbors exactly highs. R4 common nonneighbor lemma
+gives spread≤2; if all edges same type then AT−TA=0 yields
+equal degrees on every nonadjacent pair, and every adjacent
+pair has common nonneighbor, so regular. Regular diam2 C4-free
+has constant t (triangles incident to vertex) and local l=d−t
+from exact walk count Σneighbors d_u=n−1+2t.
+Longest induced path k≥δ+1 (R4); if t≥1 then k≥2+avg l.
+If t=0 every edge bare, endpoint improvement below k≥δ+2.
+Thus regular all closed, no friendship theorem needed.
+
+R5-A07 — spread2 impossible. Write δ=d≥2 (leaf ⇒ universal).
+All extreme low d and high d+2 pairs adjacent (R4).
+If a triangular low-high edge uv has common w, any third
+neighbor z of w nonadjacent to both u,v (neighborhood
+matching). Nonadjacent v,z demand d_z≥d+1, but comparing
+u,z at w, T(w,u)=1 forces d_z−d_u≤0, impossible.
+So deg w=2; if d>2 contradiction; if d=2, u,w both
+degree2 in pendant triangle at v, diameter2 forces v universal.
+Therefore extreme edges all bare. Low u with bare high v
+cannot have lower-degree other neighbor by preceding rule,
+ALL d neighbors high. Since d≥2 and C4-free full extreme
+adjacency, unique low u and H=d. Each high v has one bare
+low neighbor and all remaining d+1 neighbors triangular
+of degree>d; cannot high, adjacency of high pair would
+make low-high triangle through u. Thus others middle.
+Every middle w exactly one high neighbor (distance2 from
+u, uniqueness C4-free). So n=1+d+d(d+1)=d²+2d+1.
+At middle w, if any bare middle edge then all middle
+neighbors bare and only high edge triangular, impossible
+since triangle-edge count even. Thus all its edges triangular,
+2t_w=d+1. Exact walk equation
+ n−1+2t_w=(d+2)+d(d+1)=d²+2d+2
+gives n=d²+d+2, contradicting d≥2. Spread2 eliminated.
+
+R5-A08 — spread1 exact polarity classification.
+Degrees d,d+1, h_v=#high neighbors, K=n−1−d².
+Walk equation h_v−2t_v=K for low v, K−d for high.
+Mixed gives h_v=2t_v ⇒ K=0 if mixed low, K=d if mixed high.
+Irregular graph must have some mixed vertex (both types
+otherwise would be one type throughout connected graph).
+K=0: every high all triangular (mixed incompatible, bare
+h≥0 impossible h−2t=-d), so h=1,2t=d+1. Low h=2t;
+low all triangular ⇒ h=d, mixed triangular neighbors high.
+No low-low triangular edge. Every high triangle then contains
+another high, but only one high neighbor and C4-free edge
+lies in at most one triangle, contradict t>1 for d≥2.
+Thus K=d,n=d²+d+1. Low h=d,t=0, low independent all bare.
+High h=2t, so HH triangular, HL bare. Add loops at low vertices:
+ B=A+diag(1_L), symmetric binary, B²=J+dI, row sums d+1.
+Exactly projective-plane polarity incidence matrix, derived
+without classification or existence theorem.
+Let L=#low,H=n−L. Every pair of lows has one common high;
+if ell_v=#low neighbors at high v, Σell_v=d L and
+Σ binom(ell_v,2)=binom(L,2). Cauchy yields
+ d² L≤H(L+d−1), equivalently (L−1)²≤d³.
+α=H/n. Exact avg l=d+[d−(2d−1)α]/2.
+
+R5-A09 — close every polarity case WITHOUT plane classification.
+Longest induced path k≥3 endpoints: outside neighbor must
+have chord to further path vertex or extend. At most one
+outside neighbor per other index (two give C4), none at
+index2 (C4). High endpoint degree d+1 ⇒ k≥d+2 via R4.
+Low endpoint ALL incident edges bare, so no outside chord
+to first successor either (would triangle); d≤k−2, again
+k≥d+2. Sufficient avg l≤d iff L/n≤(d−1)/(2d−1).
+Bound (1+d^(3/2))/(d²+d+1)≤(d−1)/(2d−1) for d≥4,
+equality at4, left decreasing (direct derivative),
+right increasing. For nonsquare d (especially 2,3),
+B eigenvalues d+1 on ones, ±sqrt d on orthogonal space;
+integer trace L implies multiplicities equal, L=d+1.
+At d3 L=4,n13 gives avg l≤d, so done. At d2 L3,H4;
+HH degrees 0 or2 (triangular edges), total degrees there
+3H−2L=6, hence triangle a,b,c and isolated high z.
+Low vertices each meet z and distinct triangle vertex,
+so explicit induced path l_a,z,l_b,b,c of length5,
+meeting 2+avg l (which is less5). Therefore ALL C4-free
+diameter2 closed, and radius≤1 handled (including universal).
+R3 constant-local and prior cases retained. Agent also
+replayed small Desarguesian polarity paths but unnecessary
+here; proof entirely elementary independent of small-plane
+classification. No native Lean proof; general diameter≥3 open.
+REMAINING: C4-free diameter≥3 (radius≥2), no universal root.
+NEXT: extend commutator/geodesic constraints beyond diameter2.
+
+============================================================================
+#26 Erdos128.erdos_128
+https://lefttosolve.com/p/Erdos128.erdos_128
+Active competitor; internal paper research only.
+R5-A06 — boundary dual support classification with strict literature donor.
+R4 uses Bispo–Mendonça–Mota https://arxiv.org/html/2612.17292v1
+strict δ>n/3 sparse-half reported theorem; boundary δ=n/3 potential
+counterexample needs probability λ supported min-degree C with Aλ=1/3
+(and strengthened independent-set constraints R4).
+Let S positive support, H=G[S]. All H weighted degrees exactly1/3.
+Every comp has edge (positive degree); adjacent neighborhoods disjoint
+triangle-free so mass≥2/3, hence H connected. No degree1: if u leaf v,
+λ_v=1/3, then every neighbor of v must be leaf because its neighborhood
+already receives full weight1/3. H star would mass2/3 contradiction.
+No strict neighborhood inclusion N_H(u)⊊N_H(v) since all λ positive,
+equal weighted1/3. If H bipartite L,R, weighted edge mass implies
+λ(L)=λ(R)=1/2, no complete-to-opposite vertex. Both sides≥3 by min deg2.
+If |S|≤5 nonbipartite trianglefree contains induced C5 and exactly equals
+it, weights force uniform1/6 and total5/6 contradiction.
+If |S|=6 nonbipartite has C5 plus sixth vertex min degree2, adjacent
+to exactly two nonadjacent cycle vertices (α(C5)=2); twins with their
+common neighbor. Merge twin weights => C5 contradiction.
+If |S|=6 bipartite sides3 each, min degree2 and not3 ⇒ connected C6,
+all weights1/6. Thus boundary closes under strict donor whenever C
+has≤5 vertices, is forest, or |C|=6 but C≠C6.
+Further if C is chordal bipartite (no induced cycles length≥6), H
+inherits. Weakly simplicial vertex exists (Bruhn–Charbit–Telle–Vatshelle
+Theorem8 https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.081/Henning/unionclosedsets.pdf).
+Its neighbor neighborhoods nested, positivity/equal masses imply twins.
+Collapse twins summing λ; H' induced representative graph retains
+all equal weighted degrees, chordal bipartite and connected, no twins.
+Weakly simplicial vertex then degree≤1 contradiction. Exact new
+structural subcases, literature strict donor not independently verified.
+REMAINING: general boundary dual (starting C6), arbitrary lower degree.
+NEXT: use full λ(I)≤1/3 inequalities for large independent sets in C6
+and larger nonchordal support; no external lease.
+
+============================================================================
+#27 Erdos568.erdos_568
+https://lefttosolve.com/p/Erdos568.erdos_568
+R5-A05 — H5=K4 with one edge subdivided: logarithmic improvement
+of unresolved 5/2 exponent for R(H5,K_n).
+In H5-free red graph on N vertices each unordered pair {a,b} of
+common neighbors of edge xy has global codegree exactly2 (x,y),
+else third common neighbor supplies H5 (noninduced).
+Thus Σ_edges binom(t_xy,2)≤binom N2, Σt=3T. Cauchy gives
+T≪N sqrt(e)+e ≪ N^(3/2)sqrt(d), d avg degree. Hereditary.
+BGS primary https://arxiv.org/pdf/2202.10388 Lemma2.6 (AKS)
+gives α≥.1(V/d)(log d−.5log(T/V)); if T=0 use trianglefree
+bound or replace T by≥1. Suppose α<n,N≥n^(12/5).
+Each induced S of size≥N/2 has avg d_S≥|S|/n−1 by Caro-Wei,
+so log d−.5log(T/|S|)≥.75log d−.25log|S|−O(1)≫log n.
+Hence d_S≥c N log n/n. Repeatedly delete vertices degree
+<c/2 N log n/n (adjust c to strict). If remove half, induced
+graph on deleted vertices avg<c N log n/n, contradiction
+(each edge counted at its earlier deletion). Residual Γ' |V|≥N/2
+min degree D≫N log n/n. Each N(v) C4-free (cycle plus common
+center contains H5); triangles in C4-free graph edge-disjoint,
+T_local≤e_local/3. AKS plus α<n, local size u≥D ⇒ local avg
+b≥c' (u/n) log n, since Caro-Wei b≥u/n−1≫n^.4 and log
+term≥.5log b−O(1). Count length2 paths in each N(v):
+ ≥u b(b−1)/2 ≫u³ log²n/n² ≥D³ log²n/n².
+Each path a-z-b in N(v) gives diamond edge vz with common a,b;
+unordered endpoint pair has global codegree exactly2; hence at
+most two such paths across all v per endpoint pair. Sum≤N².
+Lower bound ≫N D³ log²n/n²≳N^4 log^5n/n^5, so
+ N² ≪ n^5/log^5n ⇒ N≪n^(5/2)/log^(5/2)n.
+Case N<n^(12/5) already smaller asymptotically.
+BGS Section6 original O(n^(5/2)) and AKS Lemma2.6 explicit
+literature donor. Paper improvement of bound, no novelty priority
+or Lean claim. Still NOT quadratic and general size-linear
+implication open. R4 2-tree complement bound retained.
+REMAINING: H5 quadratic clique Ramsey and arbitrary sparse forbidden.
+NEXT: exploit local diamond uniqueness beyond second moments.
+
+============================================================================
+#29 wilson-countably-categorical-locally-nilpotent-groups
+https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups
+R5-A05 — finite obstruction to pseudofinite approximation.
+R3/R4 hypothetical nontrivial perfect centerless ω-cat locally
+finite p-factor Q bounded exponent p^e and uniform commutator
+width w (ascending automorphism-invariant products of commutators,
+finitely many 1-orbits). Explicit first-order sentence
+ exists x≠1 AND forall x x^(p^e)=1 AND
+ forall x exists u_i,v_i x=product_{i=1}^w [u_i,v_i].
+No finite group model: exponent p^e implies finite p-group by
+Cauchy; nontrivial finite p-group never perfect. Thus such Q
+cannot be pseudofinite. Consequently Wilson conjecture holds
+in pseudofinite ω-cat locally nilpotent subclass using R3
+definable p-factor / characteristic quotient reduction:
+pseudofiniteness preserved under definable interpretations of
+these structures (relativize sentence and quotient equality).
+Alternatively characteristic derived series of each p-factor
+stabilizes by finitely many 1-orbits; nontrivial perfect stable
+definable subgroup impossible by this sentence; hence soluble,
+apply established Wilson soluble theorem. This is separate from
+finite-burden case; locally finite finite subgroups do not imply
+pseudofinite. Literature context
+https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/omegacategorical-pseudofinite-groups/FDDFC3930057B51D5EF004C1BA76F5B3
+No claim this restricted consequence novel or general Wilson.
+
+R5-A06 — exact commutation IP vs abelian centralizer dichotomy.
+If every finite F⊂Q has nonabelian centralizer, recursively
+choose noncommuting a_i,b_i inside centralizer of all prior
+pairs; all cross-pairs commute. For each subset S⊂{1,...,n},
+y_S=∏_{i∈S}b_i commutes with a_j iff j∉S (remaining factors
+centralize a_j, cancellation). Thus COMMUTATION formula itself
+has IP, stronger than prior order-property witness R4.
+Otherwise exists finite F with infinite ABELIAN A=C_Q(F)
+(infinity from R4). Double-centralizer C_Q(C_Q(A))=A (triple
+centralizer identity); for any finite automorphisms α_i,
+intersection α_i(A)=C_Q(union α_i(F)) infinite.
+Total intersection over Aut(Q) characteristic abelian, hence
+trivial in characteristically simple perfect nonabelian Q.
+Do not infer inner-conjugate total intersection trivial without
+normal simplicity; abelian-centralizer branch remains.
+New conjugacy displacement: for finite nontrivial subgroups A,B,
+bad g with A^g∩B≠1 finite union cosets of infinite-index
+C_Q(a) (a≠1), cannot cover Q (finite coset-cover lemma).
+Choose successively A_i conjugates with A_i∩⟨prior⟩=1,
+finite by local finiteness; ordered product set cardinal |A|^n.
+No commuting-product assertion. R3 uniform commutator depth
+growth retained (c((2w)^t)≥2^t, H_t order≥p^(2^t+1)),
+not counted as novel. Remaining infinite-burden nonpseudofinite
+perfect p-factor; no general contradiction.
+NEXT: exclude infinite abelian double-centralizer configuration
+or prove theoretical bound on local finite group complexity.
+
+============================================================================
+#30 CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+R5-A06 — unconditional robust small-prime generation for 3-Sylows.
+Fix c<1/2 positive,Y=c log X, N=product_{5≤ell≤Y,prime}ell.
+For imaginary fundamental D with |D|≤X, V=Cl/3Cl.
+Each nonzero cubic character up to inversion corresponds
+injectively to cubic field of discr D (class-field/Davenport–
+Heilbronn correspondence). Split prime ell in quadratic field
+is either totally split type111 or inert type3 in cubic field;
+χ nontrivial on split prime ideal exactly type3. Other local
+types cannot contribute. Let Zχ=#type3 primes in this list.
+Bhargava–Taniguchi–Thorne improved Davenport–Heilbronn
+https://arxiv.org/pdf/2107.12819 Thm1.3 (4)–(7), Table1:
+for ALL cubic fields, a prescribed type3 vs NOT pattern at
+these primes has main probability product with independent
+p_ell=ell²/[3(ell²+ell+1)], bounded secondary coefficient
+(product local probabilities ≤1), uniform error
+O_ε(X^(2/3+ε)N^(2/3)). There are 2^pi(Y)=X^o(1) patterns.
+Sum over Hoeffding-bad patterns |Zχ−pi(Y)/3|>eps pi(Y)
+(using O(loglog Y) mean correction, absorb small primes):
+ main ≤O(X exp(−c'_eps pi(Y))),
+ error ≤O(X^(5/6+o(1))+X^(2/3+2c/3+ε+o(1)) = O(X^(1−δ))
+with c<1/2, eps_error chosen sufficiently small. Count only
+fundamental imaginary cubic subclass by upper bound from
+all cubic fields, double to count oriented characters.
+Thus #bad (D,nonzero χ) ≪ X exp(−c'' log X/loglog X).
+By union bound, outside same exceptional proportion EVERY
+nonzero χ has ≥(1/3−eps)pi(Y) nonvanishing split-prime classes.
+Deleting ANY fewer than that many rational primes from list
+still leaves classes spanning V, since otherwise annihilator
+nonzero. Therefore generate FULL 3-Sylow after projection
+(finite abelian p-group Nakayama: generating mod3 implies
+whole group). Robust generator deletion theorem uniformly
+simultaneous across deletions; unconditional relative to
+published classical counting theorem (not new preprint).
+This does not determine relation ranks/exponents/full CL distribution.
+
+R5-A07 — weighted version using reported contemporary theorem.
+Bhargava https://hexagonmath.org/2612.02815v1 Thm32 (68),(69),
+Cor29 pp58–59, uniform congruence specification Ψ on cubic
+forms modulo N. Forbid local type3 at all primes≤Y.
+Write Q_Y=|V/span split primes≤Y|, T=|Cl[3]|.
+Σ_D(Q_Y−1)=(3/π²)λ_N X+O(N^A X^(1−δ)),
+Σ_D(Q_Y−1)(T−1)=(9/π²)λ_N X+same error;
+λ_N=∏(1−ell/[3(ell+1)])≤(3/4)^(pi(Y)−2),
+local ratio from explicit Cor29. Choose cA<δ/4 for uniform
+power-saving. Failure Q_Y−1≥2, so both failure proportion and
+weighted (T−1) failure mass stretched exponentially small.
+Moreover any union of local patterns fits invariant Ψ; apply
+weighted (69) to Hoeffding deviations for corresponding local
+Bernoulli law ⇒ weighted robust deletion failure mass similarly
+small (each bad nonzero character counted with T−1).
+This weighted extension relies on reported/preprint theorem
+not independent audit. Unweighted A06 does not rely on it.
+No inference of arbitrary two-character independence or all
+p distribution from one-prime local rank drop.
+REMAINING: true full joint higher/mixed class-group moments,
+arbitrary p and numerical relation/exponent distribution.
+NEXT: leverage robust generators to encode relations rather
+than falsely treating generator list as independent random vector.
+
+============================================================================
+#31 Erdos323.erdos_323.parts.i
+https://lefttosolve.com/p/Erdos323.erdos_323.parts.i
+R5-A05 — uniform collision bound for prescribed pair set,
+covers near-small pair and square/cube gap regimes.
+Disjoint positive cube triples x,y∈[1,M]^3 with same sum,
+ANY pairing whose (x1,y1)∈P⊂[1,M]^2 unequal. Write
+h_i=y_i−x_i, X_i=x_i+y_i. Fix (h1,X1) from P and h2,h3
+(O(M²) possibilities). Equality gives binary equation
+ h2 X2²+h3 X3²=K=−Σ h_i³/3−h1 X1²
+(integer if feasible). For K≠0, uniform O_ε(M^ε) solutions:
+same-sign imaginary quadratic norm as R4; opposite sign
+aX2²−bX3²=K, multiply by a, norm aK of
+aX2+sqrt(ab)X3. If ab square, ordinary factorization/divisor
+count. If nonsquare, real quadratic maximal order; elements
+of fixed nonzero norm |aK|≤O(M^4) give ideals of absolute
+norm |aK|, at most τ(|aK|) options (split prime exponent
+distribution), elements generating same ideal differ by unit.
+Each embedding ≤O(M²), product fixed nonzero bounds absolute
+below ≳M^(-2), units grow by at least golden ratio uniformly
+(integer trace/norm, smallest possible absolute unit>1).
+Hence O(log M) choices per ideal. Uniform M^ε.
+K=0 with same signs impossible positive. Opposite signs implies
+h2³+h3³=−h1(h1²+3X1²)≠0 (disjoint h1≠0). For fixed P
+pair, O(M^ε) h2,h3 choices by factorization of c³−b³;
+each nonzero divisor fixes c−b and at most2 roots. Then
+X2,X3 on linear ray if ab square (otherwise no solutions),
+≤O(M) choices. Exception O(M^(1+ε)|P|) absorbed.
+Total O_ε(M^(2+ε)|P|), including at most six pairing permutations.
+Hence any allowed pair set |P|≤M^(1+o1) reaches conjectural
+cubic collision energy scale. Examples:
+• both paired entries≤Y: |P|≤Y², closes Y≤sqrt M;
+• paired square gap |h1|X1≤M yields O(M log M) pairs;
+• paired cube gap ≤T=M^(3/2): |cube gap|≥(3/4)|h1|X1²,
+count Σ_{X≤2M}min(X,O(T/X²))=O(T^(2/3))=O(M).
+Thus remaining collisions can be narrowed to ALL pairings
+having square gaps>M and cube gaps>M^(3/2) for every permutation,
+plus previous near-mean/near-displacement exclusions. No claim
+all actual collisions have such a small pair.
+Primary Wooley https://arxiv.org/pdf/1502.01944 context;
+not claim novelty or higher exponent closure.
+REMAINING: unstructured far cubic collisions and kth powers.
+NEXT: norm pencil slicing by remaining large pair differences.
+
+============================================================================
+#32 Erdos483.erdos_483
+https://lefttosolve.com/p/Erdos483.erdos_483
+R5-A05 — partial-color spectral concentration on classical interval,
+residual arbitrary colors charged Ramsey factor ONCE.
+Schur-free k-coloring [1,N], choose prime p>3N and B_i=A_i∪−A_i
+⊂F_p*. Each genuinely sum-free mod p: signed congruence
+absolute difference≤3N<p implies signed equality and thus
+positive Schur triple (all entries nonzero).
+Pick GOOD subset of k−r colors, R4 common carrier d generators
+with bounded integer coefficient ℓ1 L and tail
+E_i<(α_i+α_i²)/3 (Fourier normalization R4). If nonzero t
+all generator phases within1/(6L), carrier phases ≤1/6,
+then R_i(t)>0 ⇒ t not in B_i for all good i.
+Partition points 0,...,N into Q^d cubes by generator phases,
+Q=ceil(6L) (L=1 direct). Differences within same cube have
+carrier phases within1/6, thus every positive difference
+uses only one of r BAD colors. Color edges of complete graph
+on cube points by positive difference's original color.
+Any monochromatic triangle produces a+b=c. Therefore each
+cube size≤R_r(3)−1 (for r=0 bound1), giving exact
+ N+1≤Q^d (R_r(3)−1).
+Same argument over F_p for symmetric modular cover.
+Key: residual cost once, not S(r)^d from Bohr progression.
+Elementary Ramsey recurrence R_r(3)=O(r!) suffices for
+ log N≤d log Q+O(r log(2r)).
+Thus exponential target would follow if good sets have common
+d log(6L)=O(k) and only r=O(k/log(2k)) arbitrary colors.
+Also cube of size m yields m−1 distinct positive differences
+from min, so sum bad class sizes≥ceil((N+1)/Q^d)−1.
+Actual existence of such common carriers open (no cyclic
+extension gap). Heule https://cdn.aaai.org/ojs/12209/12209-13-15737-1-2-20201228.pdf
+and author-recorded external Bohr approach
+https://erdosproblems.ai/wiki/research/schur_number_growth/proof_sketch
+context. Prior R4 Fourier criterion retained.
+REMAINING: concentration/rank uniformly for most color classes.
+NEXT: allow small unstructured residual budget, container structure.
+
+============================================================================
+#33 gillibert-ggraph-lovasz
+https://lefttosolve.com/p/gillibert-ggraph-lovasz
+R5-A06 — extend common cyclic quotient to NONABELIAN kernels,
+and use all layer differences rather than only 0/1.
+Let G generated by nontrivial cyclic H_s of same order d,
+φ:G→C_d injective on each, choose t_s∈H_s with φ=1.
+K=kerφ; t_0^d=1. Every tagged right coset H_s g has
+unique representative x∈K; Ggraph vertices (s,x).
+For each x∈K all tags form a clique (common point x).
+Set a_{s,i}=t_0^(−i)t_s^i∈K, 0≤i<d (also a_{s,d}=1).
+For y=a_{s,i}x, tagged cosets H_s x and H_0 y intersect
+at t_s^i x=t_0^i y; hence edge from tag s of clique x
+to tag0 of clique y.
+ALL a_{s,i} generate K, no abelian assumption:
+ a_{s,i+1} a_{s,i}^(−1)=t_0^(−i) a_{s,1} t_0^i.
+Thus subgroup generated by all increments contains all t_0
+conjugates of a_{s,1}; invariant under t0 (finite order).
+As G=<t0,a_{s,1}:s>, every word in K lies in this subgroup
+by moving t0 powers past conjugates and final exponent 0
+mod d. Conversely all increments in K. In finite group
+directed positive-word reachability = generation.
+If directed left Cayley digraph on K with these increments
+admits Hamilton PATH x_1,...,x_M, M=|K|, each step
+x_{j+1}=a_{s_j,i_j} x_j uses s_j≠0 (nonidentity increment).
+Enter each clique at tag0, list every other tag exactly once,
+ending at tag s_j for j<M; move via displayed edge to next
+tag0. Last clique list all tags. Gives Hamilton path through
+ALL tagged vertices, no vertex-transitivity assumption.
+If directed Hamilton CYCLE on K, also exit last clique
+via corresponding tag and close; ≥3 original vertices.
+If K singleton original graph is clique. This avoids
+assuming two-layer increment subgroup generates K (may fail
+in nonabelian case), and does not require Euler path receiver.
+Consequences:
+ • K abelian: direct induction on cyclic subgroup adjoining
+   increments gives directed Hamilton path, as R4.
+ • K p-group: Witte 1986 every connected nontrivial directed
+   Cayley digraph on p-group has Hamilton cycle, so entire
+   common-quotient nonabelian p-group-kernel graph cycles.
+   https://www.sciencedirect.com/science/article/pii/0095895686900687
+ • K=P×A with P p-group, A abelian, arbitrary increments,
+   or K nilpotent and increment set has a 2-element
+   generating subset: Witte Morris 2012 Thm1.1–1.2 proves
+   directed path (left versus right via inversion).
+   https://cdm.ucalgary.ca/article/download/62051/46704/177304
+   These are published literature donors; do not extend to
+   all solvable/nilpotent groups automatically.
+In any finite p-group generated by at most p elements each
+of order p and outside Frattini, choose common nonzero linear
+functional avoiding their hyperplanes in G/Φ(G), so above
+Hamilton CYCLE (unless trivial sizes), covering nonabelian
+p-groups with such generator tags. If tags in Frattini, may
+not have quotient; do NOT assume extra killed tags lift.
+
+R5-A07 — improve elementary abelian tag threshold to ≤p+1.
+For G=F_p^r order-p tags, if ≤p+1 annihilator hyperplanes
+cover V, must be exactly p+1 distinct ones (≤p impossible).
+Fix H0; complement size (p−1)p^(r−1). Each other H_i
+contributes (p−1)p^(r−2) outside H0, and exactly p of them.
+Equality forces disjoint outside H0, hence H_i∩H_j⊂H0.
+Distinct hyperplanes pairwise codim2, so all intersections
+H0∩H_i are same codim2 subspace. Tag normals span dimension≤2.
+If S generates G then r≤2. In rank2 distinct directions
+give complete multipartite graph, p vertices per direction,
+Hamilton cycle by cycling direction order p times. Repeated
+tags of same subgroup replace each corresponding original
+vertex by a clique (same tagged coset intersects); lift
+cycle/path by listing clique vertices. Rank1 clique trivial.
+Thus all elementary abelian generating sets with ≤p+1 tags
+have Hamilton path, and arbitrary number in rank≤2.
+
+R5-A08 — all finite groups with sufficiently many prime-order tags.
+Suppose S generates finite G, distinct nonidentity elements
+of prime orders h_s≤P (not necessarily equal). For any
+proper subgroup A, tags H_s not contained A intersect A
+trivially. R4 weighted formula becomes
+ λ_w(A)=Σ_{s:H_s not contained A}|A|/h_s
+          ≥ (|A|/P) # {s not in A}.
+If |S|≥2P, then for |A|=a≤2P,
+ count outside≥2P−a+1, since at most a−1 nonidentity s inside.
+Hence a(2P−a+1)/P≥2 on integer interval [1,2P] by concavity
+(min endpoints). If a≥2P at least one outside by generation,
+again λ_w≥2. R4 weighted hyperedge min-cut receiver now
+gives two tag-disjoint spanning trees and connected even
+tagged graph (loops for unused tags), Euler trail -> Hamilton
+cycle for all original Ggraph vertices (≥3).
+Thus all finite groups with ≥2P generating prime-order elements
+have Hamilton cycles, not only involutions or abelian groups.
+Combining with A07, for elementary abelian rank≥3 remaining
+tag counts p+2,...,2p−1 without common functional, and other
+general noncommuting orders outside hypotheses.
+REMAINING: arbitrary tags, noncyclic/common quotient failure,
+intermediate sparse rank≥3 tags, general low-weight cuts.
+NEXT: find clique partition with generating directed increments
+or spanning support when no common φ.
