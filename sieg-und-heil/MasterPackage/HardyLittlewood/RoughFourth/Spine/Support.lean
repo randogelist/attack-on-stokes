@@ -140,7 +140,7 @@ theorem Keep.E_card {j X m : ℕ} (hk : Keep j X m) (hm : m ≤ 3 * X)
   have hmax : largest m = p := by
     unfold largest
     rw [← heq, Finset.sup_insert, Finset.sup_singleton]
-    exact sup_eq_right hqp.le
+    exact sup_eq_right.mpr hqp.le
   have hbad := hk.two (by rw [← heq, htwo])
   rw [hmax] at hbad
   exact (not_le_of_gt hbad) hp2

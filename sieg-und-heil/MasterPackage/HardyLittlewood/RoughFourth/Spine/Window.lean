@@ -30,7 +30,7 @@ theorem V_model_nonpos {j X : ℕ} {t : Finset ℕ} (ht : t ∈ (modelPrimes j X
 
 theorem U_single_high {p X : ℕ} (j : ℕ) (hp : X < p ^ 4) : U j X {p} = 1 := by
   have hs : belowQuarter X {p} = ∅ := by
-    simp [belowQuarter, not_le.mpr hp]
+    simpa [belowQuarter] using hp
   rw [U, hs, upperOn_empty]
 
 private theorem window_square_singleton {q : ℕ} {f : ℕ → ℝ} (h1 : f 1 = 1)
@@ -67,7 +67,15 @@ theorem V_two_large {q p X : ℕ} (hX : 1 < X) (hq : 1 < q) (hqp : q < p)
     V X {q, p} = -1 := by
   have hqroot : q ^ 2 ≤ 3 * X := (Nat.pow_le_pow_left hqp.le 2).trans hp
   have hs : belowRoot X {q, p} = {q, p} := by
-    simp [belowRoot, Finset.filter_insert, hqroot, hp]
+    ext x
+    simp only [belowRoot, Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+    constructor
+    · exact fun h => h.1
+    · intro hx
+      refine ⟨hx, ?_⟩
+      rcases hx with rfl | rfl
+      · exact hqroot
+      · exact hp
   have hlog : logScale X q ≤ logScale X p := by
     have hx : (1 : ℝ) < X := by exact_mod_cast hX
     have hqpos : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
@@ -93,7 +101,13 @@ theorem V_two_large {q p X : ℕ} (hX : 1 < X) (hq : 1 < q) (hqp : q < p)
     exact orderedSquare_first hmin _ _ _
   have hsecond : oneMark X {q, p} p = 1 := by
     have hf : ({q, p} : Finset ℕ).filter (· < p) = {q} := by
-      simp [Finset.filter_insert, hqp]
+      ext x
+      simp only [Finset.mem_filter, Finset.mem_insert, Finset.mem_singleton]
+      constructor
+      · rintro ⟨hx, hlt⟩
+        exact hx.resolve_right (ne_of_lt hlt)
+      · rintro rfl
+        exact ⟨Or.inl rfl, hqp⟩
     change mobiusSquare (({q, p} : Finset ℕ).filter (· < p))
       (divisorProfile X (plateauRatio * b) b) = 1
     rw [hf]

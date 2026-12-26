@@ -68,6 +68,7 @@ theorem expect_single_lower {s A : Finset ℕ} {f : Finset ℕ → ℝ}
     unfold singles
     apply Finset.sum_image
     intro p _ q _ heq
+    change ({p} : Finset ℕ) = {q} at heq
     have hmem : p ∈ ({q} : Finset ℕ) := by rw [← heq]; simp
     exact Finset.mem_singleton.mp hmem
   calc
@@ -121,7 +122,8 @@ theorem expect_pairs_lower {s A B : Finset ℕ} {f : Finset ℕ → ℝ}
     · exact hB hp
   have himage : (∑ t ∈ pairs, g t) = ∑ q ∈ A, ∑ p ∈ B, g {q, p} := by
     unfold pairs
-    rw [Finset.sum_image hinj, Finset.sum_product]
+    rw [Finset.sum_image hinj]
+    exact Finset.sum_product A B (fun x => g (mark x))
   have hnonneg : ∀ t ∈ s.powerset, 0 ≤ g t := by
     intro t ht
     change 0 ≤ law s t * f t

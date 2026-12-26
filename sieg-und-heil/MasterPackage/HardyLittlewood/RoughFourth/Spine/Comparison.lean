@@ -97,7 +97,8 @@ theorem AnalyticInputs.test_iff_log (H : AnalyticInputs h S) :
   · intro hm
     simpa only [pairError, sub_add_cancel, zero_add] using hm.add hs
   · intro hm
-    simpa only [pairError, sub_self] using hm.sub hs
+    change Tendsto (fun X : ℕ => logMean h X - S) atTop (𝓝 0)
+    simpa only [sub_self] using hm.sub hs
 
 theorem AnalyticInputs.test_iff_count (H : AnalyticInputs h S) :
     UpperTest h S ↔ Tendsto (countMean h) atTop (𝓝 S) :=
