@@ -1,0 +1,661 @@
+HITMAN B-TIER | ROUND 5 BATCH #34–43
+26 December 2026 14:30 CET cycle. All ten exact roots still open; no
+active agents listed; exact-ID all-state GitHub PR queries empty;
+direct root proof/disproof paths absent on upstream main (404).
+Paper-level derivations and explicitly scoped exact finite arithmetic;
+no Lean, axiom audit, CI, lease, or external submission. Prior files
+preserved, frozen project goal unchanged.
+
+============================================================================
+#34 LonelyRunnerConjecture.lonely_runner_conjecture
+https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture
+R5-A04 — rank-expanded positive real-speed slice via coloopless zonotope.
+Take k positive relative speeds w∈R^k, saturated relation lattice
+L⊂Z^k rank m, A integer row basis, columns generate Z^m (SNF).
+Z=A[0,1]^k zonotope. Every column non-coloop since Aw=0
+with all w_i>0. Blanco–Criado–Santos
+https://arxiv.org/html/2603.24784v1 Cor1.15 (actual statement checked)
+gives central radius κ(Z)≤m/(m+2) for ALL coloopless m-zonotopes
+IF integer lonely runner known for m+1 positive relative speeds
+(m+2 total runners). Center z_c=A(1/2,...,1/2). Image of required
+good box [1/(k+1),k/(k+1)]^k is
+ z_c+(k−1)/(k+1)(Z−z_c).
+If k>m+1, the inequality κ≤m/(m+2)<(k−1)/(k+1) puts a
+lattice point strictly interior to image. Relative interior of
+a linear image is image of relative interior (or simple slack
+convex combination with box center). Lift to open good box;
+Kronecker density on annihilator torus of saturated L gives
+actual point tw mod1 in box. If k=m+1 rational rank1:
+scale to integer speeds and apply known m+2 runner result
+DIRECTLY (do not infer exact-boundary hit from density).
+m=0 immediate dense torus. Thus real-speed relation rank≤7
+using established 9-total-runner literature
+https://arxiv.org/abs/2512.01912 ; newer reported computer-assisted
+14/15-total https://arxiv.org/abs/2609.02604v2 together with
+11–13 claims would extend cutoff to m≤13 subject to audit
+(not independently replayed or declared established here).
+Improves R4 rank≤2 flatness. Any absolute-value reflection/zero
+relative velocities to be handled in exact usual reduction to
+positive distinct relative speeds (actual root formulation preserved).
+
+NEW block decomposition: if L=⊕L_j over disjoint coordinate
+blocks, each κ factor controlled with rank m_j. Product zonotope
+Z gives κ(Z)=max_j κ(Z_j) for central radius (minimum
+homothety meeting product lattice). Thus UNBOUNDED total rank
+qualifies whenever each block m_j≤7 (or ≤13 with recent sources)
+and k>max_j(m_j+1). Independent blocks detected by support graph
+of any actual integer lattice basis, each relation confined
+to one connected component; exact direct sum, not arbitrary
+rational projection. Zero-relation blocks trivial. No assertion
+all relation lattices so decompose.
+REMAINING: general high-rank indecomposable lattice, particularly
+unbounded integer rank k−1. NEXT: actual central radius of
+indecomposable high relation-rank coloopless zonotopes.
+
+============================================================================
+#35 wp-supersingular-primes
+https://lefttosolve.com/p/wp-supersingular-primes
+R5-A04 — rational Legendre parameter concentration at height
+H≥X^(5/4+ε), beyond R4 integer threshold X^(3/2+ε).
+For p≥5 let R_p supersingular Legendre parameters, S_p=|R_p|
+≪sqrt(p)log p by Auer–Top https://arxiv.org/abs/math/0106273
+and class number formula. On F_p² let
+ I_p(a,b)=1_{b≠0,a/b∈R_p}, q_p=(p−1)S_p/p².
+μ_X=Σ_{p≤X} q_p ≍sqrt X/log X using Nagoshi
+https://doi.org/10.1007/s10986-012-9157-5 as in R4.
+Centered Fourier coefficient at nonzero (u,v) is exactly
+ [p·1_{u≠0,−v/u∈R_p}−S_p]/p²,
+by sum over b≠0; Parseval Σ|c|²≤q_p.
+On dyadic P≤p≤2P, weight a,b by sinc² independently
+W_H(t)=(sin(πt/(2H))/(πt/(2H)))²≥4/π² when |t|≤H.
+Discrete transform 2H(1−2H||ξ||)_+ via Poisson. Thus
+normalized mean-square on [1,H]² ≤C times sum |c_p c_q|
+over frequency pairs close within 1/(2H) in both coordinates.
+Same-prime diagonal only (H≫X). For distinct p,q each near
+pair uniquely encoded by d=(u q−u' p,v q−v' p) mod pq,
+centered |d_i|≤L=2P²/H up to constant; selected-p slope
+imposes d_2/d_1∈−R_p mod p, d_1≠0.
+For each slope r, lattice Γ_r={d:d2≡r d1 mod p} det p,
+shortest nonzero Euclidean vector z length λ_r primitive in
+lattice, extend to basis; parallel z-lines separated by
+p/|z|. Square radius L meets O(1+L|z|/p) lines each
+O(1+L/|z|) points. Minkowski/pigeonhole |z|²≪p gives
+ #points≪L²/p+L/λ_r+1.
+#slopes λ_r≤T ≪T² (each short integer vector fixes slope,
+d1=0 impossible for nonzero vector length≪sqrt p<p).
+Sort lengths ⇒ Σ_{r∈R_p}1/λ_r≪sqrt S_p.
+Selected-p near pairs ≤C(S L²/P+L sqrt S+S) with S=sqrt P log P.
+Coefficients ≤1/P on selected slopes plus S/P² background;
+selected/mixed terms bounded by near pair count P^(−2),
+background pair count O(L²+1) times S²/P^4.
+Sum over O(P²/log²P) prime pairs, normalized dyadic variance
+ ≪ μ_P + [S L²/P+L sqrt S+S+(S²/P²)(L²+1)]/log²P
+ ≪ μ_P + P^(7/2)/(H² log P)+P^(9/4)/(H log^(3/2)P)+sqrt P/log P.
+For H≥X^(5/4+ε), all ≪o(μ_X²) uniformly with power saving
+(even after log²X factor combining dyadic blocks by Minkowski).
+Hence by Chebyshev all but o(H²) pairs (a,b) have
+π_SS(E_{a/b},X)=μ_X(1+o(1)) in probability in growing boxes.
+Restrict coprime a,b (positive density); for p≥5 bad reduction
+at these Legendre parameters occurs if p divides a,b,a−b
+(j-pole), consistent with indicator; discard O(H) singular
+or finitely many rational CM parameters.
+This is a genuine averaged rational-family estimate, not fixed
+individual curve asymptotic or proof of arbitrary non-CM Lang–Trotter.
+REMAINING: fixed curve. NEXT: exploit actual slope-lattice
+count along a fixed primitive rational vector, not only box.
+
+============================================================================
+#36 wp-de-polignac-s-conjecture
+https://lefttosolve.com/p/wp-de-polignac-s-conjecture
+R5-A05 — AP-rich Polignac carrier, finite multiplicative patterns.
+Pintz Theorem2 https://arxiv.org/pdf/1509.01564 pp2,7
+(actual consecutive-pattern proof checked): for sufficiently
+large k=k(m), every fixed admissible k-tuple has fixed m-subtuple
+whose translated consecutive-prime patterns form arbitrarily
+long nontrivial APs of starting translations. Choose m=2,
+D=primorial(k). Define P_AP={j>0: starts p of consecutive prime
+pair (p,p+Dj) contain arbitrarily long nontrivial APs}.
+Every k-element subset S of integers yields admissible DS and
+some successful pair. R4 maximal independent set argument gives
+P_AP syndetic lower Banach density≥1/(k−1), IP*_{k−1};
+Hindman yields infinite finite-sums sequence all nonempty finite
+sums in P_AP. Infinite Ramsey on any unbounded A⊂N_+
+gives infinite B⊂A with ALL pairwise positive differences in P_AP
+(no independent k-set). This strengthens recurring pairs to AP-rich.
+Use Q=1 only; do not infer congruence extension of Pintz donor
+without checking additional conditions.
+
+For finite E⊂N_+, define P_E={j: e j∈P_AP for every e∈E}.
+Color pairs of integers by truth vector over e∈E of
+ e|x−y|∈P_AP (multiplication e times distance).
+Every k-set has success for each e separately by scaling shifts.
+Ramsey K=R_2(k;2^|E|) gives each K-set a common-success pair
+(monochromatic k-subset vector must be all ones).
+Hence P_E itself IP*_{K−1}, syndetic positive lower Banach density.
+Take shifts {0,n,...,(K−1)n}: for EVERY n≥1 some j≤K−1
+makes all D e j n (e∈E) AP-rich consecutive gaps.
+Bounded positive multiplier uniform in n, not necessarily1.
+Recursive E={1}∪all products of already chosen finitely many
+factors, choose new arbitrarily large x_i∈P_E (syndetic)
+construct increasing sequence all nonempty finite PRODUCTS
+in P_AP (not simultaneously FS and FP). Each fixed gap
+independently admits prime-pair APs of every finite length.
+REMAINING: prescribed specific even gap (multiplier1).
+NEXT: fixed-gap selection rather than recurrence combinatorics.
+
+============================================================================
+#37 ReconstructionConjecture.reconstruction_conjecture
+https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture
+R5-A04 — deck-reconstructible local degree signature beyond
+walk spectra and separate degree quotas.
+Reconstruct degree histogram D_j via card counting. For card C=G−v,
+know d(v)=m(G)−m(C), D'_j=D_j−1_{j=d(v)}.
+Let x_j=#neighbors of v of full G degree j. Card histogram
+c_j=D'_j−x_j+x_(j+1), starting x_0=0. Solve recursively
+x_(j+1)=c_j−D'_j+x_j. Hence complete deck determines MULTISET
+of signatures (d(v),(x_j)_j), including correlations among
+neighbor-degree counts, beyond global edge degree-pair totals.
+Compare candidate masks on common card by this exact multiset.
+Countermodel to sufficiency of R4 walk/quotas/spectral tests:
+card C=C8, masks B={0,1,3,4}, B'={0,1,2,5}.
+Both have same unordered cyclic distance counts
+(1:2,2:1,3:2,4:1). A^j entries depend only cyclic distance;
+thus b^TA^j b identical for ALL j and A^j1 constant, sums4.
+Schur complement spectra/generalized spectra identical, full
+degree histogram same (root4, attached vertices3, rest2),
+root-neighbor quota equal. But B extension every degree3
+vertex has exactly one degree3 neighbor; B' counts 0,1,1,2
+among four attached (run3+single vs two runs2). Thus deck
+distinguishes via local signatures; new actual obstruction to
+one previous sufficient candidate criterion, not counterexample
+to reconstruction. Literature generalized rooted spectra
+https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i4p33.
+
+R5-A05 — identifiable exceptional-root block, unbounded walk nullity.
+Let G have nonempty exceptional R={r_i}, each unique full degree d_i,
+|d_i−d_j|≥2 and |d_i−deg_G(u)|≥2 for ordinary u∉R.
+Let C=G−R have degree set D with no consecutive integers
+(in particular any regular C). Every surviving r_i in ANY card
+uniquely identified by its degree interval [d_i−1,d_i], all
+disjoint and no ordinary degree after deletion enters.
+Hypomorphic graph same full histogram, hence same separation.
+Choose card deleting root r_i; matched card deletes same
+degree root, remove remaining identified roots; yields H−R'≅C
+and same ordinary degree set. Choose card deleting ordinary v;
+same deleted degree in matched card. Identify roots and remove
+them, see C−v. Each ordinary survivor u with degree s in C−v
+had unique degree in {s,s+1}∩D; v adjacent iff s+1∈D.
+Connections to each exceptional r_i via root-degree deficit
+d_i−deg_card(r_i). All edges recovered, so reconstructible.
+Handles arbitrary number roots, regular C with walk rank1,
+nonregular separated degree set. Sharper for singleton r-regular
+C: root degree k≥r+2, k<|C|, choose deleted ordinary NONneighbor
+so root retains k, uniquely highest card vertex; matched card's
+root identified (histogram), unique degree condition can
+include k=r+2. k=|C| universal trivial; k≤r−1 via complement.
+So all regular-card extensions outside k=r,r+1 close.
+
+R5-A06 — canonical root orbit even regular-card residual.
+Any vertices whose deletion yields r-regular graph have same
+full degree k via edge count. If k=r, high degree class H
+of degree r+1 size r, candidates low roots have neighborhood
+exactly H, false twins. If k=r+1, high H size r+2, candidates
+neighbor exactly H\{v}, true twins. Outside these cases unique
+exceptional degree as above. Hence regular-card roots form one
+automorphism orbit, multiplicity directly reconstructed from
+regular-card count. Does not automatically reconstruct other
+adjacency at near-regular k=r or r+1.
+REMAINING: overlapping root degree intervals/arbitrary C masks.
+NEXT: add local signature multisets and canonical orbit anchors.
+
+============================================================================
+#38 wp-apex-graph
+https://lefttosolve.com/p/wp-apex-graph
+R5-A05 — matching robustness in 6-connected K6-minor-free graphs.
+R3 Chudnovsky–Scott–Seymour–Spirkl donor strict toughness:
+when G−S disconnected, c(G−S)≤|S|−1.
+https://web.math.princeton.edu/~mchudnov/K6bip.pdf
+Even-order G retains perfect matching after ANY ≤2 edge deletions;
+odd-order G retains near-perfect after ANY ≤3. For H=G−F,
+Tutte–Berge failure requires S with o(H−S)≥|S|+2 even or
+≥|S|+3 odd. If G−S disconnected, edge deletions create at
+most c+|F| comps ≤s+1 even or s+2 odd, contradiction.
+If G−S connected and s≥2, c(H−S)≤1+f≤3/4 less required≥4/5.
+For s=0,1 edge-connectivity ≥6−s≥5, f≤3 cannot disconnect.
+Hence robust matching preclusion ≥3 even, ≥4 odd.
+At first preclusion f=3 even or f=4 odd, connected-case
+component cap requires s≤2, edge connectivity≥4 rules out
+even; odd s2 every component cut≥4 so 4c≤2f=8, c≤2,
+contradicts required5. Thus G−S disconnected, s≥6.
+All inequalities equal: c(G−S)=s−1, each deletion splits a
+component, all resulting components odd. Tight forest splitting
+necessary for smallest preclusion sets.
+
+Concrete exclusion: cost w_e=t_e+c_e/2 as R4. If all but
+≤2 edges (even) or ≤3 (odd) have w_e≤1, choose near-perfect M
+avoiding exceptions. D(M)≤Σw_e≤floor(n/2) contradicts
+Mader lower bound (minimum degree6). More generally if sum
+of largest floor(n/2) costs after deleting those expensive
+edges <m−4n+10+3floor(n/2), impossible K6-minor-free.
+Exact duplicate-suppression correction: for matched 2-vertex
+blocks with k cross edges, t+c=binom(k,2), D=k−1 for k>0,
+t cross-edge pairs sharing endpoint (triangle through matched
+edge), c disjoint cross-edge pairs (alternating C4).
+Therefore
+ D(M)=Σ_{e∈M}t_e+N_alt4(M)−N_3(M)−3N_4(M)
+where N_j block pairs with j cross edges, N_alt4 cycles with
+opposite edges in M. Singleton block valid too. Stronger than
+R4 coarse bound in diamond/K4-dense graph.
+
+R5-A06 — HIGH-TRIANGLE SLICE forces APEX.
+Fabila-Monroy–Wood rooted K4-minors
+https://arxiv.org/abs/1102.3760 : 4-connected nonplanar graph
+has K4 minor rooted at any prescribed four vertices; 3-connected
+planar graph lacks specified rooted K4 iff roots cofacial.
+For ANY edge uv with ≥4 common neighbors let H=G−{u,v},
+4-connected. If rooted K4 in H at 4 common neighbors, add
+adjacent u,v as singleton branch sets to form K6. Hence H
+planar, every 4-subset common neighbors cofacial. Fix3 such
+vertices, unique face containing them (distinct faces of
+3-connected planar graph meet at most in edge/vertex);
+all others on same facial cycle C. Facial cycles in
+3-connected planar graph peripheral: induced and H−V(C)
+connected (Tutte peripheral-cycle theorem; used also
+https://arxiv.org/html/2611.12172v1 Lemmas31/30).
+All C vertices have interior neighbor since deg_H≥4, C induced.
+If both u,v have off-face neighbor, take interior K=H−V(C)
+as one connected branch set, u,v singletons, partition C
+into THREE consecutive nonempty arcs each containing one
+distinct common neighbor (break just before chosen three).
+These three arc branch sets pairwise adjacent, K adjacent
+all three, u,v adjacent all three and each other and K.
+Six disjoint connected pairwise adjacent branches K6,
+contradiction. Thus one endpoint entire H-neighborhood on C;
+can insert it into face by noncrossing spokes, G−other planar.
+G apex. Therefore any genuine nonapex residual has t_e≤3
+on ALL edges. This is substantial structural closure independent
+of R4 regularity. Also works with 3 common neighbors once H
+known planar and cofacial. Not general Jørgensen proof.
+REMAINING: all edges ≤3 common neighbors, arbitrary C4-rich
+nonapex residual. NEXT: combine low triangles with robust
+matching correction and rooted K4 patterns.
+
+============================================================================
+#39 wp-margulis
+https://lefttosolve.com/p/wp-margulis
+Exact Lean target full positive diagonal group on SL_k/SL_k(Z),
+k≥3; homogeneous connected closed L containing A. Read actual
+https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-margulis.lean
+R5-A05 — exact two-way compact-fiber quotient, not just descent.
+R4 for intermediate stabilizer field E degree d|k, m=k/d:
+C^+=Z×S, Z=A_E block scalars, S=∏_{σ:E→R}SL_m(R),
+Γ_C arithmetic intersection, H_Z=Z∩Γ_C lattice, projection
+Δ=pr_SΓ_C discrete arithmetic (finite extension), support
+X_C=C^+/Γ_C closed orbit. q:X_C→S/Δ principal compact torus
+T=Z/H_Z bundle: Z acts freely modulo H_Z transitively on fibers.
+Every A-invariant μ disintegrates as unique fiber Haar over ν=q_*μ,
+Z-invariance (countable dense subgroup and continuity to extend
+conditional invariance). Conversely every A'=A∩S-invariant ν
+has unique Haar lift; A-ergodicity iff A'-ergodicity by averaging
+invariant functions over T. For a∈A action on fibers commutes
+with T-translations, hence relative isometric compact extension.
+Classical relative entropy zero and Abramov–Rokhlin:
+ h_μ(a)=h_ν(pr_S a).
+Thus zero entropy BOTH directions, not only descent.
+If ν homogeneous on closed L' orbit, L' connected containing A',
+preimage closed Z×L' orbit; Haar lift invariant, homogeneous μ.
+Conversely connected L of homogeneous μ⊂C^+ since orbit sits
+closed embedded centralizer orbit (tangent lift/discrete lattice).
+L contains Z, so pr_S L closed; q proper (compact quotient)
+maps closed orbit to closed orbit, homogeneous ν.
+Projected action free a.e. as R4: any stabilizing a' lifts
+to ca'∈H⊂Z; a'=1. Thus intermediate field branch classification
+is EQUIVALENT to full internal diagonal classification on explicit
+Hilbert modular quotient, no unknown fiber obstruction.
+Lindenstrauss survey https://math.huji.ac.il/~elon/Publications/diagonal-survey.pdf
+and standard compact entropy theory; no new rigidity asserted.
+
+R5-A06 — ALL homogeneous measures exact connected block structure.
+L connected containing A, finite Haar quotient ⇒ unimodular.
+Lie L = a ⊕ Σ_{(i,j)∈J} R E_ij by Ad(A) one-dimensional roots.
+Brackets imply directed root graph transitive along paths
+for distinct endpoints. Unimodularity tr ad(H)=
+Σ_(i,j)(h_i−h_j)=0 for all tracezero diagonal H ⇒ at each vertex
+indegr=outdegr (sum of imbalances zero). Balanced directed graph
+has no edges between strongly connected components (source in
+condensation DAG otherwise positive outward excess); inside SCC
+transitivity gives both directions all distinct pairs.
+Hence L exact connected block-diagonal positive-determinant Levi
+Z×∏ SL_{m_i}(R), dimZ=b−1 (#blocks b).
+Lattice intersection with central Z full lattice by radical
+lattice-heredity in absence of compact semisimple factors
+https://nyjm.albany.edu/j/2015/21-14p.pdf Theorem1.3.
+Pick generic central lattice element distinct block values
+if b>1; R3 arithmetic exclusion of rational coordinate splitting
+⇒ charpoly single irreducible f^m forces ALL block sizes equal m,
+b=d divides k. Haar-a.e. point has no extra diagonal stabilizer
+outside central lattice: possible a countable (integer matrix
+eigenvalues); noncentral a fixed set in L-orbit countable union
+of translates of proper lower-dimensional centralizer, Haar-null.
+Exact stabilizer rank b−1. b=1 homogeneous full ambient Haar,
+free a.e.; b=k compact torus Haar; intermediate b|k precise
+Hilbert modular closed-orbit type. Essentially free branch of
+root asks only μ=ambient Haar; zero-entropy free candidate
+would necessarily be nonhomogeneous (not constructed).
+
+Entropy fingerprint ON HOMOGENEOUS branch: for t tracezero,
+h(exp t)=Σ_{i,j in same block,t_i>t_j}(t_i−t_j).
+v_i:t_i=k−1,others−1 ⇒ h(v_i)=k(m−1).
+w_ij: t_i=t_j=k−2,others−2 ⇒ h(w_ij)=2k(m−2) if same block,
+2k(m−1) otherwise. With m=1 same-block impossible.
+These finite k+binom(k,2) tests recover block partition and
+stabilizer rank; h(v_i)=0 all i ⇒ m=1 compact torus
+on homogeneous branch. For unclassified measures no use
+of homogeneous formula. Positive entropy EKL donor already
+in R3; not proof zero entropy classification.
+REMAINING: essentially free zero-entropy diagonal dynamics.
+NEXT: exploit exact lower-rank quotient and stabilizer obstruction.
+
+============================================================================
+#40 wp-parshin-s-conjecture
+https://lefttosolve.com/p/wp-parshin-s-conjecture
+R5-A04 — nilpotent-defect correspondence criterion.
+Suppose rational Chow correspondences α_j,β_j through known
+Parshin varieties Y_j (arbitrary twists), and
+ Δ_X−Σβ_j∘α_j=N nilpotent in End(h(X)).
+On each CH_r(X,m)_Q, m>0, D=Σβα acts0 by factorization,
+N=id, N^L=0 ⇒ group zero. Equivalently Δ=(Δ−N)^−1 D
+=(Σ_{i=0}^{L−1}N^i)D itself factors through Y_j.
+Thus if numerical motive h_num(X) retract of direct sum of
+known Parshin motives AND X Kimura finite-dimensional,
+lift numerical α,β arbitrarily, defect numerically trivial
+and nilpotent by Kimura's theorem. Same for homological
+decompositions assuming numerical nilpotence. Distinct from
+R4 literal Chow factorization. Does not claim arbitrary X
+finite-dimensional or every abelian motive already Parshin.
+
+R5-A05 — weight-selective Frobenius nilpotent criterion.
+Geisser https://www2.rikkyo.ac.jp/web/geisser/Tate_KtheoryJournal.pdf
+K-theory section identifies geometric Frobenius F=q^j scalar
+on rational K_m^(j) (use matching convention), functorial via
+Chow motives. If polynomial P(T)∈Q[T], P(q^j)≠0,
+P(F)=D+N with D factoring through known Parshin motives and
+N nilpotent, then K_m^(j),m>0 zero (D=0,N=P(q^j)id).
+Concrete sufficient condition for X Kimura finite-dimensional:
+generalized q^j Frobenius eigenspace in ℓ-adic cohomology
+(only H^(2j) by Weil weights) spanned by algebraic cycle
+classes z_i of codim j (over base field), complementary
+q^(d−j) generalized eigenspace spanned by w_i codim d−j.
+These classes actual eigenvectors, so semisimple on these
+spaces. Poincare duality perfect on them (F similitude q^d),
+rational intersection matrix invertible. Define rational
+correspondence D_j via inverse matrix through Tate points,
+projector onto q^j, zero elsewhere. Choose P polynomial
+annihilating remaining generalized eigenvalues with
+P(q^j)≠0 (characteristic polynomial rational and add
+multiplicity). P(F)−P(q^j)D_j homologically trivial,
+hence numerically trivial nilpotent by Kimura. Apply each weight.
+If q^j absent entirely use D=0. Needs only Tate spanning
+two specified complementary weights, not full rational=
+numerical equivalence. General all-weight spanning/nilpotence
+open. Nilpotence primary extension
+https://www.numdam.org/articles/10.1016/j.crma.2005.07.010/
+
+R5-A06 — resolution-free proper diagonal support reduction.
+R4 curves normalization generalizes to arbitrary projective
+support Z if a smooth projective alteration Y→Z known Parshin.
+For irreducible support C⊂X×Z, fibre over generic C nonempty
+(surjective alteration). Pick closed point of finite-type
+fibre, take closure C' in X×Y. Proper dominant generically
+finite over C, pushforward [C']=[k(C'):k(C)] [C].
+Rationally lift cycles, factor via graphs Y→X; no need
+alteration finite over full support. de Jong
+https://www.numdam.org/item/PMIHES_1996__83__51_0.pdf provides
+smooth projective alteration (finite base-field extension
+still smooth/projective over original finite field).
+Hence in MINIMAL DIMENSION counterexample d, any diagonal
+decomposition each term supported X×Z or Z×X with dim Z<d
+impossible (alterations have lower dimension; assumed Parshin).
+In particular generic point in CH₀(X_{k(X)})_Q rationally
+equivalent to class from proper Z ⇒ spread/localization gives
+Δ=D+D' supported on X×Z and W×X proper W; contradiction.
+Bloch–Srinivas mechanism, context
+https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-cohomology-of-reciprocity-sheaves/B934B4AE25F5D69369B8C868BCF4B1BB
+Not all X given such decomposition. Exact Lean cycle transport
+still absent, no Lean claims.
+REMAINING: generic full-support motives and arbitrary nilpotence.
+NEXT: weight-by-weight algebraic projectors and proper diagonal support.
+
+============================================================================
+#41 AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+R5-A05 — prior fixed-a bounded-support finiteness independent
+reconstruction (R2 already proved, not novel). n=2^a b² with
+odd b, D=2^(a+1)−1; Dσ(b²)=(D+1)b²−1. Fixed a and
+bound ω(b) permit diagonal subsequence of sorted primes
+fixed or escaping∞, exponents fixed or escaping∞.
+I(b²)→(D+1)/D; each finite/infinite fixed-prime abundance
+factor has odd numerator; escaping prime factors→1 uniformly.
+Product cannot have even reduced numerator. Contradiction.
+Exact terminating interval algorithm as R2: primes≤B
+or >B, exponents≤B or >B; product interval for I and b^−2,
+if unresolved tail survives arbitrarily large B, width→0
+and diagonal subsequence forbidden limit; terminates.
+AI preprint https://ai.vixra.org/pdf/2610.0070v1.pdf Thm11.7
+same fixed-a,ω scope and claimed explicit bound, not audited
+or Lean replayed. Any bounded-ω infinite family must a→∞,
+all odd p>D escape; DΣ1/p_i=1+O_r(1/D), limit ratios
+p_i/D→c_i require Σ1/c_i=1.
+
+R5-A06 — mixed-sign 2-adic moment sieve, applies to ALL odd
+prime profiles at s=2; R4 only negative cluster.
+Assume p_i≡s_i=±1 mod2^s, s≥2; z_i=s_i p_i−1 divisible 2^s.
+C=∏_(s_i=+1)(2e_i+1) odd, S=Σe_i z_i, Q=Σ e_i² z_i²,
+T=Σe_i z_i², U=(1/3)Σ_(s_i=+1)e_i(e_i+1)z_i² in Z₂.
+Taylor via finite geometric sum:
+ plus normalized σ(p^(2e))/(2e+1)=1+e z+[e(2e−1)/3]z²,
+ minus σ(−1−z)=1+e z+e² z² modulo z³.
+So modulo2^(3s), σ(b²)≡C[1+S+(S²+Q)/2−U],
+b²≡1+2S+2S²−T. Plug exact identity:
+ D(C−1)+[DC−2(D+1)]S+DC[(S²+Q)/2−U]
+    −(D+1)(2S²−T)≡0 mod2^(3s).
+First C≡1 mod2^s; next (D+2)S≡D(C−1) mod2^(2s), coefficient
+odd. Second-order congruence handles mixed signs, genuine new filter.
+If b squarefree, all p≡±1 mod2^s,s≥3, C=3^(r_+) ⇒
+r_+ divisible2^(s−2) (order of3). If r<2^(s−2) all negative
+cluster forced. Necessary only.
+
+R5-A07 — odd-prime resonant cluster sieve.
+For odd ℓ and all p≡−1 modℓ^s, choose y_i=p_i+1,
+S=Σe_i y_i,Q=Σe_i² y_i²,T=Σe_i y_i² as R4.
+Integer expansion valid modulo ℓ^(3s):
+ (D+2)S+D(S²+Q)/2−(D+1)(2S²−T)≡0.
+If ℓ∤D+2 ⇒ S≡0 modℓ^(2s).
+If ℓ^s|D+2, replace D≡−2 in quadratic terms ⇒
+ (D+2)S+S²−Q−T≡0 modℓ^(3s).
+Divide ℓ^(2s), u_i=y_i/ℓ^s,Z=Σe_i u_i,λ=(D+2)/ℓ^s:
+ λ Z+Z²−Σ(e_i²+e_i)u_i²≡0 modℓ^s.
+Concrete squarefree b, a even and 3|(a+1) (LTE:
+v3(D+2)=1+v3(a+1)≥2). Take ℓ=3,s=1,
+all p≡2 mod3. Let m=#p not≡8 mod9. Then Z²+m≡0 mod3.
+m≡1 impossible; m≡0 ⇒Z=0, m≡2 ⇒Z≠0.
+If all p same2 or5 mod9, Z²=r²,m=r, so r(r+1)≡0 mod3,
+excludes r≡1 mod3. New odd-prime exclusion independent
+of a magnitude. No arbitrary support closure.
+REMAINING: unbounded a/support and candidate existence.
+NEXT: joint resonant moduli and mixed-sign moment compatibility.
+
+============================================================================
+#42 BetrothedNumbers.infinitely_many_betrothed
+https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed
+R5-A04 — exact common-prime growth classification in one-escaped-
+prime-per-side family. Suppose cofinal betrothed pairs
+ m=A p^a P, n=B p^b Q, p fixed prime, A,B fixed positive
+ integers coprime p, a,b→∞, P,Q escaping primes coprime
+ their respective cores. Put s=σ(A),t=σ(B), assume swap a≤b.
+From exact equality σ(m)=σ(n)=m+n+1 modulo p^a after multiplying
+by p−1, get p∤s t and
+ s(P+1)+(p−1)=r U, t(Q+1)+(p−1)=r' U,
+ U=p^a,V=p^b=T U, T=p^(b−a), r,r' positive integers.
+Abundance limits give (s p/[(p−1)A]−1)(t p/[(p−1)B]−1)=1,
+equivalently A/s+B/t=p/(p−1). Let S=σ(AU), W=σ(BV):
+S=α U−β, W=γ V−δ, α=s p/(p−1),β=s/(p−1),
+γ=t p/(p−1),δ=t/(p−1). Linear equations
+(S−AU)P−BV Q=1−S; −AU P+(W−BV)Q=1−W.
+Determinant=(α−A)(γ−B)UV−AB UV
+ −(α−A)δ U−(γ−B)β V+βδ ≍−(U+V)
+by abundance limit. Cramer numerators ≍−V(U+V) and
+≍−U(U+V) respectively. Hence P≍V,Q≍U, r' bounded, so
+along infinite subseq fix r'. Necessarily s,t≠1 modp
+(otherwise P or Q≡0 modp although escaping).
+
+We show unequal exponents CANNOT persist cofinally.
+Write z=r−T r', b0=B/t, κ=1−b0(p−1)/p=(p−1)A/(p s)>0.
+Exact equality of the two σ-values after expressing P+1,Q+1
+as above gives
+ (pU−1) z = (T−1)(r'−p(p−1)).                    (1)
+Using σ(m)=m+n+1, eliminating Uz with (1), and abundance
+reciprocal identity gives
+ κ z + T(κ r'−(p−1)B) −(p−1)A + b0(p−1)r'/p=0.     (2)
+These follow by expanding
+ σ(m)=1 + rp/(p−1)U² −[p+r/(p−1)]U,
+ σ(n)=1 + r'pT/(p−1)U² −[pT+r'/(p−1)]U,
+ m+n=U²(A r/s+B T r'/t)
+       −U[A(s+p−1)/s+B T(t+p−1)/t].
+No approximation in (1),(2).
+
+If T>1 bounded, fix T. As U grows, (1) forces z=0 and
+r'=p(p−1). Then (2), equivalently equality linear coefficient,
+ A+B T+(p−1)b0(T−1)=pT.
+Reduce modp (T divisible p): A+b0≡0. Abundance identity
+modp gives A/s+b0≡0 ⇒ s≡1 modp, impossible.
+
+If T→∞, divide (2) by T; (1) implies z/T→0, so exactly
+κ r'=(p−1)B ⇒ r'=p s B/A integer divisible p.
+Then (2) makes z fixed. If r'=p(p−1), (1) gives z=0,
+and (2) gives A=(p−1)B/t; κp=B gives p=A+B.
+Abundance identity now s=(p−1)A/B, t=(p−1)B/A, integral.
+A+B=p ⇒ gcd(A,B)=1, so A,B divisors of p−1. Since two
+proper divisors sum≤p−1, one equals1, contradict s,t≠1 modp.
+If r'≠p(p−1), write D'=r'−p(p−1)≠0. Equation (1)
+forces T/U→p z/D'>0. Both powers of fixed p, so exponent
+(b−a)−a bounded; pass subseq fixing h with T=p^h U.
+Compare linear expressions in unbounded U: z=D', p^h=p.
+Substitute z=r'−p(p−1) into (2) with T coefficient0:
+ r'=(p−1)A[1+(p−1)/s].
+Reduce modp using p|r': s≡1 modp, impossible.
+Thus any infinite family of this COMMON FIXED p, two growing
+powers, one escaped prime each type must eventually have a=b
+(after finitely many exceptions, or contradict any infinite
+unequal subsequence). No assumption all betrothed pairs share
+this restricted type.
+
+R5-A05 — exact equal-exponent parameter family + large witness.
+When a=b, (1) forces r=r'. Eq(2) or direct linear coefficient
+comparison yields r=(p−1)(A+B). Conversely if
+ A/σ(A)+B/σ(B)=p/(p−1), p∤AB,
+ define U=p^a, D=(p−1)((A+B)U−1),
+ P=D/σ(A)−1, Q=D/σ(B)−1.
+If both are positive primes coprime respective cores, m=AUP,
+n=BUQ distinct, then EXACT
+ σ(m)=σ(n)=σ(U)D=(pU−1)((A+B)U−1)
+              = m+n+1.
+Thus specific two exponential prime conditions suffice;
+no theorem of their cofinal primality.
+p=31,A=1335=3·5·89,B=16744=2³·7·13·23,
+s=2160,t=40320 satisfy A/s+B/t=31/30 exactly.
+P=(18079·31^a−73)/72,
+Q=(18079·31^a−1345)/1344.
+Integral odd together iff 18079·31^a≡1 mod8064.
+Exact modular period12, solution a≡7 mod12.
+At a=7, U=27512614111,
+P=6908340979343, Q=370089695321 BOTH PRIME (root exact
+trial division all odd divisors ≤sqrt for each, plus2),
+so exact ordered betrothed pair:
+ 170489668001712995438421464
+ 253738803548348828047612455
+ common σ=424228471550061823486033920 = m+n+1.
+All multiplications exact BigInt; factorization of A,B above.
+This is independently constructed and verified witness of
+26-digit scale; no claim it is globally new or a record, and
+one witness says nothing about infinitude.
+Search to find candidate: divisor sieve A,B≤100000, odd primes
+p≤199; hash reduced A/σ(A), require complement p/(p−1)−A/σ(A),
+B≥A, p∤A B s t, s,t not1 modp; if g=gcd((p−1)(A+B),
+lcm(2s,2t)) not dividing p−1 reject. 713 remaining triples.
+At exponents1..30 exactly5 had simultaneous odd integrality:
+(p,A,B,a_first)=(31,1335,16744,7),(53,112,2745,20),
+(79,176,6525,10),(97,561,3640,8),(193,10528,32505,20).
+For primes within 64-bit candidate test found one prime pair
+above; exact trial division then done for this witness.
+No completeness claim for huge candidates outside 64-bit;
+finite search only. Prior Pollack quasi-amicable rarity and
+R4 fixed-core constraints retained.
+REMAINING: cofinal prime pairs in any actual parametric family,
+or different asymptotic factor pattern. Especially exact family
+a=7 mod12 needs infinitely many simultaneous primes (unproved).
+NEXT: algebraic congruence obstructions to exponential prime
+forms and broaden unequal old-prime / multiple escape classification.
+
+============================================================================
+#43 SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+R5-A05 — pointwise rooted even-offspring attachment, unequal branches.
+R2 duplicate branch gluing required identical rooted shape.
+Instead call rooted tree pointwise TAS if fixed orientation
+has root profile f(x)≤2^(−e) for every x and every tournamenton
+(and finite loop-free tournament similarly). ALL rooted trees
+with EVEN number of children at EVERY vertex are pointwise TAS:
+induct from leaves. Root has 2r children with subtree profiles
+f_j(x)≤2^(−e_j) by induction, orient r root connecting arcs
+outward, r inward (arbitrary pairing; subtrees need not match).
+For U+U^T=1 write d(x)=∫U(x,y)dy. Parent profile bounded
+pointwise by (∏2^(−e_j)) d(x)^r(1−d(x))^r≤
+(∏2^(−e_j))4^(−r)=2^(−total edges).
+Finite loop-free d^++d^−≤1 gives same inequality.
+Orientation chosen from tree only, uniform G. Known at most-one-
+even-degree TAS case (Fox et al Prop1.13) reconstructed,
+but pointwise receiver glues UNEQUAL eligible rooted branches.
+
+R5-A06 — general PARITY CORE reduction.
+Suppose connected subtree C⊂T admits TAS orientation, contains
+every even-degree vertex of T, and d_T(v)−d_C(v) even at
+each v∈C. Every component outside C attaches by a single edge
+(tree), root at attachment-side neighbor; all its vertices odd
+in T, so each has even children (degree minus parent).
+A05 supplies pointwise profiles. At every core vertex number
+of attachments even, orient exactly half connecting arcs out
+and half in, independent shapes. Product of multipliers
+≤2^(−number outside edges) pointwise on full core labels.
+Integrate with original nonnegative core hom product => TAS T.
+For arbitrary T with even-degree vertices nonempty let S be
+minimal subtree spanning them (singleton allowed). All outside
+vertices odd. At each v∈S with d_T(v)−d_S(v) odd, add ONE
+off-S neighbor as leaf to core C; exists by mismatch and no two
+S vertices share such neighbor in a tree. C now satisfies
+parity condition (new leaf has odd original degree, core degree1).
+Thus T is TAS whenever its much smaller canonical parity core
+C is TAS. In smallest non-TAS tree C must equal T:
+every outside-S component singleton leaf, at most one per S
+vertex, no deep heterogeneous odd-only branch. This rules out
+non-isomorphic odd-offspring branch collections which previous
+duplicate gluing could not eliminate.
+
+R5-A07 — entire EVEN-DEGREE-SPINE family.
+If all even-degree vertices lie on a single path (including
+zero, one, or two even-degree vertices automatically), S is
+a path. C formed by one-leaf parity corrections above is a
+caterpillar. Literature every caterpillar TAS (He–Mani–Nie–
+Tung–Wei Thm1.4, cited explicitly in Chen–Clemen–Noel
+https://arxiv.org/html/2605.14138v1 introduction and §6).
+Thus by A06 T TAS, arbitrary heterogeneous off-spine branches
+of odd-degree vertices, arbitrary number even-degree vertices
+along spine. If zero even vertices, choose one edge core and
+all other vertices odd; tree with isolated vertex trivial.
+This strictly extends at-most-one-even-degree case and
+caterpillars with arbitrary attached odd-only components,
+not claim priority nor all trees. R4 sandwich four-spider
+residue slice separate (mixed 3+1 remains).
+REMAINING: branching even-degree hull parity cores, including
+mixed-residue four-spiders. NEXT: combine sandwich gluing with
+parity core topology, not repeated identical branches only.
