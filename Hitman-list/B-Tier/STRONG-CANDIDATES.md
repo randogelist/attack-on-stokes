@@ -1,12 +1,12 @@
 # Strong / StrongStrong candidate identification
 
-26 December 2026, 18:36 CET. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
+26 December 2026, 18:49 CET. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
 
 **StrongStrong (BX full closure):** zero unresolved substantive WX obligations; a complete paper proof of the exact root with every bridge discharged, including all arithmetic and analytic carrier existence. Established literature may be used only with a faithful statement, applicable hypotheses and explicit proof of attachment. Unverified or conjectural CX inputs do not count as closure. Distinguish unconditional paper closure, closure relative to an explicitly named conjectural input (not StrongStrong), and native kernel-certified A-Tier. Restricted subcases do not qualify for the full root.
 
 ## StrongStrong candidates — full BX closure
 
-No exact full-root BX closure confirmed in the round 6 ninth-batch screen. Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
+No exact full-root BX closure confirmed in the complete round 6 screen. Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
 
 ## Paper-level one-WX candidates
 
