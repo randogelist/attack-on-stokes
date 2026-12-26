@@ -8,6 +8,7 @@ import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.EmptySector
 import Spine.FullCosine
+import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.Lower
 import Spine.MinMax

@@ -44,8 +44,9 @@ theorem cosine_head_mass {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (c : ℝ) 
 theorem cosine_head_full (c : ℝ) :
     (∫ x in (0 : ℝ)..2 * Real.pi, (c * Real.cos x) ^ 2) = Real.pi * c ^ 2 := by
   have hf : (∫ x in (0 : ℝ)..2 * Real.pi, (Real.cos x) ^ 2) = Real.pi := by
-    simpa only [Nat.cast_one, one_mul, if_pos rfl, pow_two] using
-      full_cosine_pair Nat.one_pos Nat.one_pos
+    have h := full_cosine_pair Nat.one_pos Nat.one_pos
+    rw [if_pos rfl] at h
+    simpa only [Nat.cast_one, one_mul, pow_two] using h
   simp only [mul_pow]
   rw [intervalIntegral.integral_const_mul, hf, mul_comm]
 

@@ -220,14 +220,15 @@ theorem profileReflection_of_mirror
 /-- All energy normalization, reflection transport, empty sectors and the
 regularization of the supporting line are internal to this implication. -/
 theorem target_of_mirror
-    (hc : ConcaveOn ℝ (Set.Icc 0 1) oddCosRecip)
+    (hc : ConcaveOn ℝ (Set.Ioo 0 1) oddCosRecip)
     (hmirror : ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ → MirrorInequality Γ)
     (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
       ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
       steklovEig k Γ = (r : ℝ) * oddCosInf α →
         ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
           volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
-  target_of_concaveProfile hc (profileReflection_of_mirror hmirror) hrigid
+  target_of_concaveProfile (oddCosRecip_concaveOn_closed hc)
+    (profileReflection_of_mirror hmirror) hrigid
 
 /- The original strictly concave entry points remain available. -/
 
