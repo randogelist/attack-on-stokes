@@ -1,0 +1,63 @@
+name = "PriorityBaseEmporerAllDimensions"
+defaultTargets = ["EmporerAllDimensions"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "EmporerNativeContracts"
+srcDir = "../../LeanCutout/CompilePackets/Spine/Local/NativeImports"
+roots = []
+globs = [
+  "SingularClosure.Contracts",
+  "SingularClosure.SixChannels",
+]
+
+[[lean_lib]]
+name = "EmporerGalerkin"
+srcDir = "../../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
+roots = []
+globs = [
+  "SingularClosure.Galerkin",
+  "SingularClosure.GalerkinAlgebra",
+]
+
+[[lean_lib]]
+name = "EmporerPeriodicInputs"
+srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = [
+  "ModifiedNSE.CutoffBounds",
+  "ModifiedNSE.DimensionInitial",
+  "ModifiedNSE.Dynamics",
+  "ModifiedNSE.EnergyCancellation",
+  "ModifiedNSE.Fourier",
+  "ModifiedNSE.FourierLattice",
+  "ModifiedNSE.InitialEnergy",
+  "ModifiedNSE.Kinetic",
+  "ModifiedNSE.KineticDerivative",
+  "ModifiedNSE.LatticeMoments",
+  "ModifiedNSE.Periodic",
+  "ModifiedNSE.Physical",
+  "ModifiedNSE.PhysicalFourierDerivatives",
+  "ModifiedNSE.PhysicalFourierSynthesis",
+  "ModifiedNSE.WindowComparison",
+]
+
+[[lean_lib]]
+name = "EmporerFourierInputs"
+srcDir = "../../LeanCutout/CompilePackets/Spine/BridgeSources"
+roots = []
+globs = [
+  "Spine.Bridges.Prelude",
+  "Spine.Bridges.FourierScale",
+  "Spine.Bridges.EuclideanSobolev",
+  "Spine.Bridges.D2_TORUS",
+]
+
+[[lean_lib]]
+name = "EmporerAllDimensions"
+roots = ["EmporerAllDimensions.main"]
+globs = ["EmporerAllDimensions.+"]
