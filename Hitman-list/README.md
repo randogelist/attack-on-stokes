@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 94 active targets (100 originally registered across 10 batches; 6 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
+**Branch:** main · **Register:** 93 active targets (100 originally registered across 10 batches; 7 removed) · **Screened:** 26 December 2026, 05:45–06:05 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 
 **Interim upstream proof audit (26 December, 18:15 CET):** #81 archived because an exact literal-root proof file appeared on upstream main; known intended-statement fidelity defect and LTS page still open. 94 targets remain active.
 
-**Latest submission watch (26 December, 18:56 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 94 active LTS pages open; 188 exact upstream root paths absent; 330 matching open and potential-root PR changed-file lists inspected, no active full root submission found. #26, #43 and #82 have active agents; 91 list none. No new removal. All-state search cap caveat recorded in audit.
+**Latest submission watch (27 December, 00:51 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). 94 registered roots rechecked; #32 Erdős 483 external root refutation accepted by Lean, statement review pending. Removed #32; 93 active remain. #23 and #82 show active agents (not submissions); 91 list none. 493 successful PR changed-file checks; one closed descendant batch manifest checked after connector failure. Search cap caveats in audit.
 
 ## Selection protocol
 
@@ -82,7 +82,6 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
 |---:|---|---:|---:|---|---|---|
 | 31 | [Erdős Problem 323 Variant: i](https://lefttosolve.com/p/Erdos323.erdos_323.parts.i)<br>`Erdos323.erdos_323.parts.i` | 91/100 | 57 | `Erdos323.erdos_323.parts.i` | Yes | Additive powers / density and moment bounds |
-| 32 | [Erdős Problem 483](https://lefttosolve.com/p/Erdos483.erdos_483)<br>`Erdos483.erdos_483` | 91/100 | 57 | `Erdos483.erdos_483` | Yes | Finite Schur coloring and arithmetic progressions |
 | 33 | [Lovász conjecture for G-graphs (Hamiltonian paths)](https://lefttosolve.com/p/gillibert-ggraph-lovasz)<br>`gillibert-ggraph-lovasz` | 92/100 | 56 | `OMA.S_gillibert_ggraph_lovasz.main` | None listed | Group graph and coset combinatorics |
 | 34 | [Lonely runner conjecture](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture)<br>`LonelyRunnerConjecture.lonely_runner_conjecture` | 94/100 | 93 | `LonelyRunnerConjecture.lonely_runner_conjecture` | Yes | Torus phases / finite trigonometric inequalities |
 | 35 | [Lang–Trotter conjecture on supersingular primes](https://lefttosolve.com/p/wp-supersingular-primes)<br>`wp-supersingular-primes` | 93/100 | 84 | `OMA.S_wp_supersingular_primes.main` | Yes | Elliptic curve prime distributions |
@@ -190,6 +189,8 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 Original entry numbers remain stable. Do not re-add these IDs unless the public report is withdrawn and both screening sources are rechecked.
 
 - **#81** `refined-entrywise-closure-q-polynomial-graphs` — 92/100, 56 points; [problem page](https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs). Removed 26 December 2026 at 18:15 CET: [complete literal-root proof file on upstream main](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/refined-entrywise-closure-q-polynomial-graphs.lean), blob `28792642befbca09aba2b8d1d54aa8ee78a4fd98`. It proves the matrix-form `IsQPolynomial` hypothesis forces entrywise closure, hence implication vacuous; upstream formulation does not faithfully state Liu's eigenspace conjecture. Site still reports open, no independent Lean replay/acceptance asserted. Archived per no-submission rule, NOT mathematical closure of intended conjecture; retain all B-Tier history.
+
+- **#32** `Erdos483.erdos_483` — 91/100, 57 points; [problem page](https://lefttosolve.com/p/Erdos483.erdos_483). Removed 27 December 2026 at 00:51 CET: [complete root external refutation](https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos483.erdos_483.lean), blob `0011a16238b00f1ff0f2bedd0556f6f747f3c440`, [checker receipt](https://lefttosolve.com/r/150406#proofs/Erdos483.erdos_483.lean). Page says “Refutation accepted · statement being verified”; credit @yhay81, citing Korsky's super-exponential Schur lower bound. External Lean acceptance, independent review pending; not our proof or replay. R1–R7 historical work and R8 skip preserved.
 
 ## Prior shortlist exclusions and reserve
 
