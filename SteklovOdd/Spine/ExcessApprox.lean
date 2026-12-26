@@ -47,7 +47,6 @@ theorem excess_approx (v : ℕ → ℝ) (N : ℕ) {r d q : ℝ} (hq : 0 ≤ q)
   rw [Real.dist_eq] at hh
   change |excessCost (halfSeries v N) r d' q' - excessCost (halfSeries v N) r d q| < (ε : ℝ) at hh
   refine ⟨d', q', Rat.cast_nonneg.mp (hq.trans hq₁.le), ?_⟩
-  change excessCost (halfSeries v N) r d' q' ≤ oddCosRecip r * halfCost v N + ε
   linarith only [he, (abs_lt.mp hh).2]
 
 theorem RationalExcessBound.countable (h : RationalExcessBound) : CountableExcessBound := by

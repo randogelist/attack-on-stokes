@@ -325,6 +325,7 @@ theorem target_of_finite_excess_and_rigidity
 
 #print axioms RationalExcessBound.countable
 #print axioms sampledExcess_bounds
+#print axioms finiteExcess_of_screened
 #print axioms finiteExcess_iff_countable
 #print axioms profile_comparison_of_finite_excess
 #print axioms target_of_finite_excess_and_rigidity

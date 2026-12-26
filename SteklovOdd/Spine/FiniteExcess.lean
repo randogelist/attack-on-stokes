@@ -50,19 +50,35 @@ theorem exists_matrix_budget {t E δ : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) (he : 0
     change oddCosRecip t * E < matrixRatio t z * E + δ
     linarith only [hu, hl]
 
-theorem CountableExcessBound.finite (h : CountableExcessBound) : FiniteExcessBound := by
-  intro r hr N hn u hu ε hε
-  let v := finiteRatVec N u
+theorem exists_finite_excess {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (v : ℕ → ℝ) (N : ℕ)
+    (h : ∀ η : ℚ, 0 < η → ∃ d q : ℚ, 0 ≤ q ∧
+      excessCost (halfSeries v N) r d q ≤ oddCosRecip r * halfCost v N + η)
+    (ε : ℚ) (hε : 0 < ε) :
+    ∃ (d q : ℚ) (n M : ℕ) (b : Fin M → ℚ), 0 ≤ q ∧ 0 < n ∧
+      0 < matrixEnergy (fun i => (b i : ℝ)) ∧
+      sampledExcess v N r d q n <
+        matrixRatio r (fun i => (b i : ℝ)) * halfCost v N + ε := by
   have hp : 0 < (ε : ℝ) := Rat.cast_pos.mpr hε
   have hd : 0 < (ε : ℝ)/3 := by linarith only [hp]
   obtain ⟨η, hη, hη'⟩ := exists_rat_btwn hd
-  obtain ⟨d, q, hq, he⟩ := h.all hr hn u hu η (Rat.cast_pos.mp hη)
+  obtain ⟨d, q, hq, he⟩ := h η (Rat.cast_pos.mp hη)
   obtain ⟨n, hpos, hs⟩ := exists_sampledExcess v N r d q hd
   obtain ⟨M, b, hb, hm⟩ := exists_matrix_budget hr (halfCost_nonneg v N) hd
   refine ⟨d, q, n, M, b, hq, hpos, hb, ?_⟩
-  change excessCost (halfSeries v N) r d q ≤ oddCosRecip r * halfCost v N + η at he
-  change sampledExcess v N r d q n < matrixRatio r (fun i => (b i : ℝ)) * halfCost v N + ε
   linarith only [he, hs, hm, hη']
+
+theorem finiteExcess_of_screened {r : ℝ} (hr : r ∈ Ioo (0 : ℝ) 1) (v : ℕ → ℝ) (N : ℕ)
+    (hs : ¬ UnresolvedTrace r v N) (ε : ℚ) (hε : 0 < ε) :
+    ∃ (d q : ℚ) (n M : ℕ) (b : Fin M → ℚ), 0 ≤ q ∧ 0 < n ∧
+      0 < matrixEnergy (fun i => (b i : ℝ)) ∧
+      sampledExcess v N r d q n <
+        matrixRatio r (fun i => (b i : ℝ)) * halfCost v N + ε := by
+  obtain ⟨d, q, hq, he⟩ := excess_of_screened hr v N hs
+  exact exists_finite_excess hr v N (excess_approx v N hq he) ε hε
+
+theorem CountableExcessBound.finite (h : CountableExcessBound) : FiniteExcessBound := by
+  intro r hr N hn u hu ε hε
+  exact exists_finite_excess hr _ _ (h.all hr hn u hu) ε hε
 
 theorem finiteExcess_iff_countable : FiniteExcessBound ↔ CountableExcessBound :=
   ⟨FiniteExcessBound.countable, CountableExcessBound.finite⟩
