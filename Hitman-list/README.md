@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 40 targets (4 batches × 10) · **Screened:** 26 December 2026, 05:45–05:55 CET.
+**Branch:** main · **Register:** 50 targets (5 batches × 10) · **Screened:** 26 December 2026, 05:45–05:57 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 40 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 50 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -80,9 +80,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 39 | [Margulis's measure classification conjecture](https://lefttosolve.com/p/wp-margulis)<br>`wp-margulis` | 93/100 | 96 | `OMA.S_wp_margulis.main` | Yes | Measure rigidity / orbit invariants; no proved attachment |
 | 40 | [Parshin's conjecture](https://lefttosolve.com/p/wp-parshin-s-conjecture)<br>`wp-parshin-s-conjecture` | 93/100 | 96 | `OMA.S_wp_parshin_s_conjecture.main` | Yes | Finite-field algebraic K-theory; exploratory only |
 
+### Batch 05 — screened 26 December 2026, 05:57 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 41 | [Non-Power-of-2 Almost Perfect Numbers Conjecture.](https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two)<br>`AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two` | 91/100 | 63 | `AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two` | Yes | Divisor-sum identities / exact witness search |
+| 42 | [Infinitude of betrothed numbers conjecture.](https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed)<br>`BetrothedNumbers.infinitely_many_betrothed` | 91/100 | 48 | `BetrothedNumbers.infinitely_many_betrothed` | Yes | Divisor geometry / amicable pairs |
+| 43 | [Tournament Anti-Sidorenko (TAS) Trees Conjecture.](https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture)<br>`SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | 94/100 | 84 | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture` | Yes | Finite signed homomorphism sums / graph density |
+| 44 | [Graceful Tree Conjecture (Ringel–Kotzig conjecture)](https://lefttosolve.com/p/GracefulLabeling.graceful_tree_conjecture)<br>`GracefulLabeling.graceful_tree_conjecture` | 94/100 | 90 | `GracefulLabeling.graceful_tree_conjecture` | Yes | Exact graph labeling and combinatorial construction |
+| 45 | [Balanced prime conjecture Variant: balanced primes order](https://lefttosolve.com/p/BalancedPrimes.balanced_primes_order)<br>`BalancedPrimes.balanced_primes_order` | 91/100 | 54 | `BalancedPrimes.balanced_primes_order` | Yes | Prime windows and symmetric sums |
+| 46 | [Andrica's conjecture](https://lefttosolve.com/p/Andrica.andrica_conjecture)<br>`Andrica.andrica_conjecture` | 91/100 | 83 | `Andrica.andrica_conjecture` | Yes | Prime-gap inequalities |
+| 47 | [Infinitude of Wall–Sun–Sun primes Variant: infinite is Wall Sun Sun Prime of disc eq](https://lefttosolve.com/p/WallSunSun.infinite_isWallSunSunPrime_of_disc_eq)<br>`WallSunSun.infinite_isWallSunSunPrime_of_disc_eq` | 94/100 | 69 | `WallSunSun.infinite_isWallSunSunPrime_of_disc_eq` | Yes | Prime-field Lucas orders and p-adic lifting |
+| 48 | [Montgomery's GUE pair correlation conjecture for zeta zeros](https://lefttosolve.com/p/MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture)<br>`MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | 94/100 | 96 | `MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture` | Yes | Montgomery pressure / GP correlation reductions |
+| 49 | [Normality of Irrational Algebraic Numbers Variant: irrational algebraic normal in some base](https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base)<br>`AlgebraicNormality.irrational_algebraic_normal_in_some_base` | 91/100 | 81 | `AlgebraicNormality.irrational_algebraic_normal_in_some_base` | Yes | Royal Court and arithmetic digit density; no proved attachment |
+| 50 | [Bloch and Landau constants Variant: landau Constant exact value](https://lefttosolve.com/p/Bloch.landauConstant_exact_value)<br>`Bloch.landauConstant_exact_value` | 93/100 | 59 | `Bloch.landauConstant_exact_value` | Yes | Complex analysis / extremal function estimates |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 40 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 50 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -96,4 +111,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **05** (entries 41–50).
+Next batch: **06** (entries 51–60).
