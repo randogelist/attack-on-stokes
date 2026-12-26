@@ -1,6 +1,6 @@
 import Spine.SunVariance
 import Spine.SunTraceValue
-import Spine.WXCut
+import Spine.WXNonzero
 
 /-! A sequence of near-minimal first eigenvalues can be tested using
 polynomials of unit boundary variance. Removing the constant Fourier
@@ -55,8 +55,10 @@ private theorem sun_shift_sq {Γ : Set ℝ} (hs : Γ ⊆ Ico (0 : ℝ) (2*Real.p
   have hk : IntegrableOn (fun _ : ℝ => c^2) Γ volume :=
     continuous_const.integrableOn_Icc.mono_set hsub
   have h (x : ℝ) : (trigEval p x - c)^2 = (trigEval p x)^2 - 2*c*trigEval p x + c^2 := by ring
+  have hdiff : IntegrableOn (fun x => trigEval p x ^ 2 - 2*c*trigEval p x) Γ volume :=
+    hj.sub (hi.const_mul (2*c))
   simp only [h]
-  rw [integral_add (hj.sub (hi.const_mul (2*c))) hk, integral_sub hj (hi.const_mul (2*c)),
+  rw [integral_add hdiff hk, integral_sub hj (hi.const_mul (2*c)),
     integral_const_mul, setIntegral_const, smul_eq_mul]
 
 theorem sun_trace_variance_shift {Γ : Set ℝ} (hs : Γ ⊆ Ico (0 : ℝ) (2*Real.pi))
@@ -71,8 +73,34 @@ theorem sun_trace_variance_shift {Γ : Set ℝ} (hs : Γ ⊆ Ico (0 : ℝ) (2*Re
   rw [sun_shift_sq hs, sun_shift_sq hs, integral_sub hi hj, setIntegral_const, smul_eq_mul,
     sunMean, hvol]
   field_simp
-  <;> ring
+  ring
 
+theorem sun_half_le_first {Γ : Set ℝ} (hs : Γ ⊆ Ico (0 : ℝ) (2*Real.pi))
+    (he : MeasurableSet Γ) {m : ℝ} (hm : 0 < m) (hv : volume Γ = ENNReal.ofReal m) :
+    1/2 ≤ steklovEig 1 Γ := by
+  have hv' : 0 < volume Γ := by rw [hv]; exact ENNReal.ofReal_pos.mpr hm
+  refine (first_lower_iff_variance hs he hv').mpr ?_
+  intro p
+  let g (x : ℝ) := trigEval p x - p.1 0
+  have hc : Continuous g := (analyticOnNhd_trigEval p).continuous.sub continuous_const
+  have hi : IntegrableOn (fun x => g x ^ 2) (Ico (0 : ℝ) (2*Real.pi)) :=
+    (hc.pow 2).integrableOn_Icc.mono_set Ico_subset_Icc_self
+  have h₁ : sunVariance Γ p ≤ ∫ x in Γ, g x ^ 2 := by
+    rw [← sun_trace_variance_shift hs hm hv p (p.1 0)]
+    exact sub_le_self _ (div_nonneg (sq_nonneg _) hm.le)
+  have h₂ := setIntegral_mono_set hi (Eventually.of_forall fun _ => sq_nonneg _)
+    (show Γ ≤ᵐ[(volume : Measure ℝ)] Ico (0 : ℝ) (2*Real.pi) from
+      Eventually.of_forall fun _ hx => hs hx)
+  have h₃ := wx_trace_bound p
+  rw [intervalIntegral.integral_of_le Real.two_pi_pos.le, ← restrict_Ico_eq_restrict_Ioc] at h₃
+  have h₄ := WXCut.cut_off_modes p 1
+  simp only [Nat.cast_one, one_mul, Finset.range_one, Finset.erase_singleton,
+    Finset.sum_empty, zero_add] at h₄
+  have h₅ := mul_le_mul_of_nonneg_left h₄ Real.pi_pos.le
+  rw [mul_div_cancel₀ _ Real.pi_pos.ne'] at h₅
+  linarith only [h₁.trans (h₂.trans h₃), h₅]
+
+#print axioms sun_half_le_first
 #print axioms sun_normalized_trial
 #print axioms sun_trace_variance_shift
 

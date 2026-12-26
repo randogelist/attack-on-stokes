@@ -231,3 +231,7 @@ import Spine.SunMomentLimit
 import Spine.SunTraceSelect
 import Spine.SunAbelLimit
 import Spine.SunNormalized
+import Spine.SunAttain
+import Spine.SunSlopeL2
+import Spine.SunKernelL2
+import Spine.SunOddPotentialL2

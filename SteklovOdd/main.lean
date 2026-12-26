@@ -863,4 +863,48 @@ theorem target_of_sun_profiles (hex : SunFirstAttainment) (h : SunFirstProfiles)
 #print axioms sun_odd_bound_of_sine
 #print axioms SunArcEquations.rows
 
+
+/-! ## First-index attainment and traces of all minimizers -/
+
+open Filter Topology
+
+theorem sun_first_attainment : SunFirstAttainment := by
+  intro α ha
+  let V := {s : ℝ | ∃ Γ, Admissible α Γ ∧ steklovEig 1 Γ = s}
+  have hm := mul_pos Real.two_pi_pos ha.1
+  have hn : V.Nonempty :=
+    ⟨_, Set.Ioo (Real.pi-Real.pi*α) (Real.pi+Real.pi*α), sun_middle_window ha, rfl⟩
+  have hb : BddBelow V := by
+    refine ⟨1/2, ?_⟩
+    rintro _ ⟨Γ, hΓ, rfl⟩
+    exact sun_half_le_first hΓ.1 hΓ.2.1 hm hΓ.2.2
+  have hl (Γ) (hΓ : Admissible α Γ) : sInf V ≤ steklovEig 1 Γ :=
+    csInf_le hb ⟨Γ, hΓ, rfl⟩
+  have hu (ε : ℝ) (he : 0 < ε) : ∃ Γ, Admissible α Γ ∧ steklovEig 1 Γ < sInf V + ε := by
+    obtain ⟨_, ⟨Γ, hΓ, rfl⟩, h⟩ := exists_lt_of_csInf_lt hn (lt_add_of_pos_right (sInf V) he)
+    exact ⟨Γ, hΓ, h⟩
+  obtain ⟨E, hE, h⟩ := sun_trace_attainment (P := Admissible α) ha (fun _ => Iff.rfl) hl hu
+  exact ⟨E, hE, fun Γ hΓ => h.trans (hl Γ hΓ)⟩
+
+theorem sun_minimizer_trace {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) {E : Set ℝ}
+    (hE : Admissible α E)
+    (hmin : ∀ Γ, Admissible α Γ → steklovEig 1 E ≤ steklovEig 1 Γ) :
+    ∃ f : ℝ → ℝ, SunTraceLimit (steklovEig 1 E) f ∧
+      sunTraceVariance (2*Real.pi*α) E f = 1 ∧
+      ∀ Γ, Admissible α Γ → sunTraceVariance (2*Real.pi*α) Γ f ≤ 1 := by
+  have hm := mul_pos Real.two_pi_pos ha.1
+  obtain ⟨f, hf, he⟩ := sun_fixed_trace hm hE.1 hE.2.1 hE.2.2
+  refine ⟨f, hf, he, ?_⟩
+  intro Γ hΓ
+  have hp : 0 < steklovEig 1 Γ :=
+    (show (0:ℝ) < 1/2 by norm_num).trans_le (sun_half_le_first hΓ.1 hΓ.2.1 hm hΓ.2.2)
+  apply le_of_mul_le_mul_left _ hp
+  rw [mul_one]
+  exact (hf.bound hm hΓ.1 hΓ.2.1 hΓ.2.2).trans (hmin Γ hΓ)
+
+#check sun_first_attainment
+#print axioms sun_first_attainment
+#print axioms sun_sine_exhaustion
+#print axioms sun_minimizer_trace
+
 end SteklovOdd
