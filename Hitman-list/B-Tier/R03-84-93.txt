@@ -1,0 +1,162 @@
+HITMAN B-TIER | ROUND 3 | BATCH #84–93
+26 December 2026, 10:45 CET screening. All ten selected public roots open, no verified solution, no active root agents listed; exact-ID all-state GitHub PR title searches empty, proofs/<id>.lean and disproofs/<id>.lean in upstream main all 404. Prior matched #84 batch PRs concern reductions, not full root. No matching full root LTS/GH submission found, not global absence. Exact declarations preserved. New developments below paper only, literature inputs scoped, no Lean/CI/submission, no final certification or novelty claim. Historical baseline and all prior rounds preserved.
+
+===========================================================================
+
+#84 — Erdos693.erdos_693
+Delta: Exact separated-frequency Gram transfer removes quadratic-scale density floor; uniform translated blocks
+Public root: https://lefttosolve.com/p/Erdos693.erdos_693
+
+Exact root ∃C uniform k≥2, eventually n maximal internal gap between integers in [n,n^k] with divisor in (n,2n) ≤(log n)^C. R2 covariance and CRT mean square left additive O(n²/X) floor at k=2 even for density. Remove floor as follows.
+
+Let 1≤H≤n, T(x)=Σ_{n<d<2n}Σ_{j=1}^H 1_{d|x+j}, μ=HΣ_d1/d≥H/3. Uniform full common period; for g=gcd(d,e), r=H mod g, R2 exact covariance r(g−r)/(de). Group ordered pairs by gcd; at most (2n/g)² pairs, giving ≤1 per g≤H and ≤4H/g for g>H. Thus Var T≤H+4H log(2n/H). Expand divisibility indicators by roots-of-unity orthogonality and collect equal rational frequencies: T(x)−μ=Σ_α c_α e(αx), e(t)=exp(2πit), nonzero reduced frequencies denominator<2n. They are separated on circle by δ=1/(4n²) since any nonzero distance denominator at most product. Finite Parseval over common period gives Σ|c_α|²=Var T, all duplicate-frequency interactions already included.
+
+For ANY block of X consecutive integer starts center at integer a with all distances≤X/2. M=max(X,4n²), weight w(t)=max(1−|t|/M,0)≥1/2 there. Triangular kernel identity K(β)=Σ_t w(t)e(βt)=|Σ_{j=0}^{M−1}e(jβ)|²/M. K(0)=M; K(β)≤1/(4M||β||²) off zero by geometric series and sin(πu)≥2u on [0,1/2]. Around any α the kth neighbor in each circle direction up to half turn lies≥kδ away; off-diagonal row sum≤(1/(2Mδ²))Σ_{k≥1}k^(−2)≤1/(Mδ²)≤M. Therefore finite weighted Gram sum ≤2MΣ|c_α|² by 2|c_αc_β|≤|c_α|²+|c_β|²; centering adds only unit phases. Unweighted block sum |T−μ|²≤4M Var T. Each empty start contributes μ², yielding uniformly
+  #{empty starts}/X ≪ (1+n²/X)(1+log(2n/H))/H.
+For H=ceil((log n)^(1+ε)), fraction o(1) even for X≍n², covering k=2 density-one including any translated quadratic-scale block. More generally on ANY translated block X≥n²/(log n)^A, choose H≥(log n)^(A+1+ε) yielding failure O((log n)^−ε) for fixed A≥0. Restrict starts to whole window fitting inside [n,n^k], boundary negligible. This finite Gram proof uses no independent events or imported large-sieve library; compare classical additive large sieve https://www.cambridge.org/core/journals/mathematika/article/abs/large-sieve/2B0269C6D6662EED351C6C06AA8D62ED. Native CRT and DFT donor still subject to exact attachment/build.
+
+Scope correction to R2: October writeup https://we-solve.github.io/contributions/erdos-problem-693-713b93d3/attempt-3/r1/ reports pointwise upper bound 12√n/5+3 for the WHOLE k=2 case, not restricted subset, and a superlog lower bound along subsequence for every fixed k≥2: limsup G/(log n·loglog n/logloglog n)≥1/2. External paper claims with proof text, not independently Lean-verified and no full endpoint. R2 density-one and new finite Gram transfer cannot rule out rare large gaps. Public root remains open, matched upstream batches are supporting steps/reductions not full proof.
+
+OPEN: Pointwise all internal polylog windows including rare exceptions, not density-one.
+NEXT: Preindex triangular-kernel finite Gram and covariance; seek genuine worst-gap arithmetic.
+
+===========================================================================
+
+#85 — Erdos544.erdos_544.parts.i
+Delta: Exact extremal-independent-set two-side extension with contracted Property-B constraints; superadditivity obstruction
+Public root: https://lefttosolve.com/p/Erdos544.erdos_544.parts.i
+
+Exact root Δ_k=R(3,k+1)−R(3,k)→∞. Read actual upstream accepted reduction https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos544.erdos_544.parts.i.R3.lean, with H1 open and H2 proved. Its extend lemma consumes triangular-free ordinary graph C, independent blockers N_i, and Boolean coloring of shared ordinary vertices giving each critical one-sided trace both colors or a private hit. We sharpen this receiver beyond the sufficient vertex-wise asymmetric LLL in H1.
+
+B85.5. Take ANY extremal G triangle-free on R(3,k)−1 vertices, α(G)=k−1, and independent anchor set I size r. Ordinary C=G\I, N_i=N_G(i)∩C, independent. Every independent T in C of size k−1 meets each N_i (else add anchor i to get k). For T indep in C and B⊆I, |T|+|B|=k+1, form bipartite incidence graph of edges between T and B. Minimum vertex cover ≥2: otherwise remove ≤1 vertices from T∪B to get independent ≥k in G, impossible. In fact maximum matching≥2 by König (or elementary no-two-disjoint-edges ⇒ star for bipartite graph). Thus if there is no private hit, shared trace W=T∩∪_{i∈B}N_i contains≥2 DISTINCT ordinary vertices. This eliminates singleton impossible traces automatically in specialized extremal receiver. If there exists a two-coloring with every such trace W bichromatic, R3.extend applies: add two copies per anchor, link opposite-side copies of distinct indices and assign shared ordinary vertices their single side, private vertices both sides of their sole index. Then extended graph triangle-free, α≤k; order R(3,k)−1+r, so Δ_k≥r. This is the actual R3 hypothesis on a specialized host, not a proof all such W are colorable. 
+
+B85.6. Stronger Property-B criterion on family F of trace witnesses (choose subwitness of trace for each no-private case if desired). Build graph Q on ordinary vertices containing every two-vertex W in F as edge. Any coloring must properly 2-color Q; if Q nonbipartite this fixed witness family impossible, though different anchor set or different larger subwitness choices might work when available. If bipartite, fix bipartition in each connected component including isolated vertices. Color entire component by independent random flip of base coloring. Any W containing both parity classes of a single Q-component automatically bichromatic. For remaining W, each component represented by only one parity class; write C(W) set of represented components. Monochromatic event probability exactly 2^(1−|C(W)|), and events of disjoint component support are jointly independent. Thus sufficient an asymmetric LLL over remaining W with weights p_W∈[0,1), 
+ 2^(1−|C(W)|)≤p_W∏_{V≠W:C(V)∩C(W)≠∅}(1−p_V).
+This gives actual coloring, hence extend proof, and in particular if all witnesses are pairs, bipartiteness alone is necessary and sufficient. The original LLL on individual vertices can fail even on two overlapping pairs (p1(1−p2)≥1/2 and p2(1−p1)≥1/2 impossible), while a path or any bipartite pair graph permits coloring. If remaining C(W) are disjoint and ≥2, choose flips explicitly independently to split. This is a genuine stronger finite receiver for the R3 trace conditions; no claim that all extremal graphs admit large anchor sets satisfying it.
+
+B85.7. Quantify and limit R2 superadditive gap route. Set A(t)=R(3,t+1)−1. Disjoint union gives superadditivity, lower A(L)≳L²/log L (Bohman–Keevash https://arxiv.org/abs/1302.6279), while Δ_k≤k+1 standard Ramsey recurrence. Thus for fixed M every k interval length O(M log(2M)) contains some Δ≥M; more generally every length L block has average ≳L/log L. On k≤j<2k, total≳k²/log k and individual Δ_j≤2k+1; at least ≳k/log k gaps ≥c k/log k for sufficiently small absolute c.
+
+However no pointwise limit follows EVEN from superadditivity, two-sided order k²/log k, eventual Δ≤k+1 and uniform Δ≥3. Explicit numerical countermodel (not actual Ramsey numbers): define B(m)=6m+floor(4m²/log(2m+2)), B(0)=0. m↦4m/log(2m+2) nondecreasing (derivative numerator log(2m+2)−m/(m+1)>0 for m≥1; also at0), hence real function 4m²/log(2m+2) superadditive on integers and flooring retains superadditivity. B superadditive, each increment≥6. Define A*(2m)=B(m), A*(2m+1)=B(m)+3. For two odd arguments, B(m+n+1)≥B(m)+B(n)+6, giving superadditivity; others immediate. A*(t)∼t²/log t, increments eventually≤t+1 by derivative O(t/log t), but A*(2m+1)−A*(2m)=3 forever. Thus strong arithmetic growth plus disjoint union cannot establish Δ_k→∞ without actual graph structure. Need cofinally uniformly large anchor r or new graph extension; no full theorem/Lean.
+
+OPEN: Find arbitrarily large independent deletion anchors whose critical shared traces admit a two-coloring, not just fractional weights.
+NEXT: Preindex accepted R3.extend, trace pair graph contraction and component LLL.
+
+===========================================================================
+
+#86 — Erdos761.erdos_761.parts.i
+Delta: Fixed-dimensional shift graphs have unbounded ordinary dichromatic number despite fractional chromatic≤4
+Public root: https://lefttosolve.com/p/Erdos761.erdos_761.parts.i
+
+Exact root ∀k∃m, every graph G of chromatic≥m has maximum-over-orientations dichromatic≥k. R2: for every q-coloring with monoedge count E_c≥aN, if a≥1 and a−log₂(1+2a)>log₂ q then some orientation needs >q colors: acyclic orientations inject into indegree vectors, probability of all classes acyclic ≤2^(−E_c)∏(1+d_c(v))≤2^(−E_c)(1+2E_c/N)^N; union bound q^N. Fractional lower bound Mohar–Wu https://arxiv.org/abs/1510.05982 alone insufficient.
+
+Consider fixed r≥2, generalized shift graph S_r(n), vertices increasing r-subsets of [n], edge between (i₁,…,i_r) and (i₂,…,i_(r+1)) for each increasing (r+1)-tuple. χ_f≤4 uniformly: choose random independent red/blue labels of indices; vertices whose first index red, second blue form independent set (shared shifted index would need opposite colors); each vertex probability1/4. Scaling distribution gives fractional coloring of weight4. For any q-coloring of graph vertices (r-subsets), choose t=R_q^(r)(r+1) finite hypergraph Ramsey. Every t-subset contains monochromatic (r+1)-subset all of whose r-subsets have same q-color; in particular extremal overlapping vertices form one monochromatic SHIFT EDGE. Count pairs (t-set, monochromatic (r+1)-set contained): E_c≥binom(n,t)/binom(n−r−1,t−r−1)=binom(n,r+1)/binom(t,r+1), since distinct (r+1)-tuples give distinct shift edges. With N=binom(n,r), E_c/N≥(n−r)/[(r+1)binom(t,r+1)]→∞ uniformly in every q-coloring, so R2 robust margin applies for sufficiently large n. Thus ordinary dichromatic unbounded in this genuine high-chromatic family with χ_f uniformly≤4, not covered by high-fractional result. Ramsey argument also gives χ unbounded. No universal coloring-to-surplus transfer; other bounded-fractional high-χ families remain open. No Lean compilation.
+
+OPEN: General high-chromatic bounded-fractional graphs without uniform monoedge surplus.
+NEXT: Preindex hypergraph Ramsey double-count and acyclic orientation indegree injection.
+
+===========================================================================
+
+#87 — Kourovka.1.40.kourovka_1_40
+Delta: Residually finite law intersection closes; explicit graded Engel bound for nilpotent intersection
+Public root: https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40
+
+Exact root G=HK product normal Engel H,K; G Engel. R2 reduction to L=<a,h,k> with H0=L∩H,K0=L∩K, A0=L∩(H∩K) all fg, L/A0 abelian and a∈A0 witnesses nonterminating commutator with hk if counterexample. R2 soluble/locally finite cases. 
+
+B87.5. If A=H∩K residually finite and satisfies ANY nontrivial group identity, it is Engel and locally nilpotent by Shumyatsky–Tortora–Tota Engel groups with an identity https://arxiv.org/abs/1805.12411 . Then A0 fg locally nilpotent ⇒ nilpotent, L/A0 abelian ⇒ soluble L; Engel-element radical theorem (Bastos et al. Proposition 2.7 https://arxiv.org/pdf/1208.5623) gives fg nilpotent L since generators a,h,k are Engel elements of L. More generally enough each fg subgroup of A residually finite and satisfying some law (depending subgroup); actual A0 only one needed. E.g. G RF and either normal Engel factor satisfies any law. RF alone NOT sufficient to conclude local nilpotence: explicit finitely generated nonnilpotent Engel branch groups https://doi.org/10.1112/jlms.12980 . No blanket assertion.
+
+B87.6. For γ_i(A)/γ_(i+1)(A), conjugations α,β by h∈H,k∈K induce commuting automorphisms: [h,k]∈A and inner A acts trivially on each lower-central quotient. Additive operators U=α−I,V=β−I commute; conjugation by hk acts with difference U+V+UV. For v in a factor, h/k Engel on A gives U^r v=V^s v=0 for some r,s. Every monomial of (U+V+UV)^(r+s−1) has U exponent≥r or V exponent≥s, hence vanishes on v. Therefore each a∈γ_i(A) enters γ_(i+1)(A) after finite explicit r+s−1 iterations of commutator [·,hk]. If A nilpotent class c, iterate c times to kill; if H uniform n-Engel and K m-Engel, then r≤n,s≤m on factors and G/A is max(n,m)-Engel, giving G bounded Engel depth ≤max(n,m)+c(n+m−1). For arbitrary A the orbit enters every finite lower-central level but no common finite time proved; residual nilpotence only gives intersection trivial, not finite iteration. Strong definite finite target, no unrestricted root closure or Lean verification.
+
+OPEN: Arbitrary nonsoluble finitely generated Engel intersections; graded depth may diverge without finite termination.
+NEXT: Preindex commuting lower-central actions and exact binomial nilpotence in factors.
+
+===========================================================================
+
+#88 — wp-are-there-infinitely-many-cullen-primes
+Delta: Moving rough-number sieve to X^α for α<1/4; truncated Erdős–Kac limit via exact joint densities
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes
+
+Exact root infinitely many n with C_n=n 2^n+1 prime. R2 triangular CRT exact hit masks: each odd squarefree d divides term with periodic probability1/d, period≤d², giving A_d(X)=X/d+O(d) uniformly. R2 Selberg upper bound O(X/log X), Hooley density zero.
+
+B88.6. For every fixed 0<α<1/4, polynomially rough terms with no prime p<X^α dividing C_n have count ≍_α X/log X. Sum absolute remainders for odd squarefree d≤D=X^(1/2−ε) is O(D²)=o(X/log X). Local sieve g(p)=1/p for odd primes (2 never hits), dimension one Mertens product V(z)=∏_{3≤p<z}(1−1/p)∼2e^(−γ)/log z. Choose ε so s=(1/2−ε)/α>2. Standard Iwaniec/Rosser lower and upper linear sieve have f(s)>0 and finite F(s); remainder condition just verified, hence lower positive and upper constant times XV(z). Primary https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf (Rosser sieve Thm1). This supplies cofinally many rough Cullen terms, not primes: sqrt(C_n) exponential in n.
+
+B88.7. Independent truncated divisor moments without sieve CX. Let y=X^(1/(log log X)^2), W_X(n)=Σ_{3≤p≤y}1_(p|C_n), μ=Σ1/p, σ²=Σ(1/p)(1−1/p); n uniform≤X. Compare each fixed order k centered moment to independent Bernoulli B_p probabilities 1/p, expanding tuples and repeated indicators grouped via idempotence; product of ≤k distinct prime indices d≤y^k gives joint probability error O(d/X), so total moment error O_k(y^(2k)/X)=o(1). Independent centered cumulants order k≥2 are O_k(μ), variance~μ, μ∼log log X with this y. All standardized higher cumulants→0, standardized moments converge Gaussian. Method of moments gives (W_X−μ)/σ→N(0,1). In particular all but o(X) Cullen indices have at least (1−ε)log log X distinct prime divisors ≤y. This is actual distribution for TRUNCATED factors, not full ω(C_n) normality, and not primality. Exact joint CRT independent law used for finite products only with explicit interval error. No native build.
+
+OPEN: Prime-valued Cullen indices beyond polynomial roughness; no lower-bound primality.
+NEXT: Preindex dimension-one sieve and fixed-order centered Bernoulli moments.
+
+===========================================================================
+
+#89 — wp-are-there-infinitely-many-kummer-primes
+Delta: Gcd-free exact Chebyshev N+1 primality certificate; prime-power root count and Möbius diagnostic
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes
+
+Exact root Kummer terms N=P−1 prime infinitely often, P product of first n primes, n≥2. N≡5 mod12, all prime r|N≥5 and r∤P. R2 B_n trace test with gcd(N,T_(P/p_i)(a)−1)=1. New certificate removes ALL gcd tests:
+ T_P(a)≡1 (mod N) and T_(P/p_i)(a)≠1 (mod N) for each p_i|P.
+Here T_j Chebyshev first kind. For r|N choose z=a+sqrt(a²−1) in F_(r²), z^−1=a−sqrt(a²−1); T_P=(z^P+z^−P)/2, so h_r=ord(z)|P and also divides r−1 or r+1. If j|P and h_r|j, T_j≡1 mod r. For r^e||N, composition T_P=T_(P/j)∘T_j, quotient (T_k(X)−1)/(X−1) at X=1 equals k², a unit modulo r as r∤P. Thus T_P≡1 mod r^e implies T_j≡1 mod r^e iff h_r|j (forward direction via reduction, reverse via unit factor). Consequently global order exactly lcm h_r=P if all inequalities hold. If N has k≥2 distinct primes r, all h_r divide one of EVEN integers r±1; lcm h_r≤∏(r+1)/2^(k−1)<∏r≤N since r≥5 and k≥2, ratio≤2(3/5)^k<1. Contradiction. If N=r^e,e≥2, h_r≤r+1<P. Prime case norm-one group cyclic order N+1=P, primitive elements exactly φ(P), trace pairs inverse, count φ(P)/2. Thus plain modular non-equality certificate sound, no factorization of N required to run it. This improves receiver not primality infinitude. Classical context Williams https://doi.org/10.4153/CMB-1972-101-7.
+
+Exact diagnostic root count: for j|P, r^e||N, h_±=gcd(j,r±1), b=1+1_(2|j). Mod r count of distinct roots T_j=1 is (h_-+h_+)/2 (split/norm-one cyclic group union modulo inversion; common self-inverse endpoints). b roots ±1 simple; all other roots double since even j=2m gives T_j−1=2(X²−1)U_(m−1)(X)², odd j=2m+1 gives (X−1)(U_m+U_(m−1))², U_−1=0. Finite-field roots in square factors simple (z^j=1 separable, trace derivative nonzero away ±1); ±1 derivative ±j² a unit. Hensel and valuation imply count mod r^e exactly b+((h_-+h_+)/2−b) r^floor(e/2). CRT gives A(j)=product over r^e; Möbius ∑_{j|P}μ(P/j)A(j) counts traces of exact global order P among T_P congruence, equals φ(P)/2 for prime N else0. Factorization needed for this diagnostic formula, not for gcd-free modular tests. Need cofinally positive count; no native verification.
+
+OPEN: Cofinal existence of passing trace or nonzero primitive trace count (equiv. prime primorial-minus-one).
+NEXT: Preindex Chebyshev composition/Hensel and finite trace count.
+
+===========================================================================
+
+#90 — wp-are-there-infinitely-many-newman-shanks-williams-primes
+Delta: Published no-perfect-power theorem gives one-distinct-primitive-divisor target; real cyclotomic scalar and Hensel receiver
+Public root: https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes
+
+Root infinite prime VALUES S_(2m+1), strict increase S_n for n≥1; R1 odd composite indices excluded, so equivalent infinitely many odd prime indices q≥3. O=Z[√2], α=1+√2,β=1−√2, αβ=−1, α^q+β^q=2S_q. R2 all rational prime divisors r|S_q split, order α∈{q,2q}, r≡1 mod2q. Pell rank for γ=α/β exact 2q, all prime divisors primitive. R2 exact norm N(Φ_q(α))=S_q.
+
+B90.4. Faithful established literature input, independently inspected Cohn Acta Arithmetica 106.1 (2003) 'The Diophantine equation x^n=Dy²+1', Theorem6.1 p81–82, primary https://www.impan.pl/shop/en/publication/transaction/download/product/81995 . It defines associated Pell sequence Q0=Q1=1, Q_(n+2)=2Q_(n+1)+Q_n (exact NSW sequence), proves only perfect power is 1. Hence S_q>1 prime iff ω(S_q)=1 iff exactly one primitive rational divisor at rank2q. Both odd/even exponents excluded by proved literature (not relying on new Dec2026 powerful-number preprint). Same distinct-factor target as Lucas #78.
+
+B90.5. Real cyclotomic scalar attachment to #47: γ=−α², γ+γ^−1=−6. Pell P_n=(α^n−β^n)/(α−β). For prime q odd, homogeneous Ψ_(2q)=β^φ(2q) Φ_(2q)(γ)=P_(2q)/(P_q P_2)=S_q, since P_1=1,P_2=2,P_(2q)=2S_qP_q. Let C_m∈Z[X] minimal polynomial of ζ_m+ζ_m^−1, Φ_m(z)=z^(φ(m)/2)C_m(z+z^−1). Then Ψ_(2q)=(αβ)^((q−1)/2) C_(2q)(−6)=(-1)^((q−1)/2) C_(2q)(−6). Thus NSW prime iff integer |C_(2q)(−6)| prime, a single evaluation ladder. For r|S_q necessarily r∤2q, C_(2q) mod r simple at −6 because primitive roots z≠±1, trace map pairs inverses without extra ramification. Unique Hensel lift −6+rj with j=−(C_(2q)(−6)/r)/C'_(2q)(−6) mod r; r²|S_q iff j=0. This is exact cross-attachment to #47's cyclotomic Hensel machinery.
+
+B90.6. Automatic pseudoprime barrier: for N=S_q, α^(2q)≡1 mod NO (α^q+β^q=2N, αβ=−1, q odd), also β. Since every r|N≡1 mod2q, N≡1 mod2q, hence α^N≡α, β^N≡β mod NO even if N composite. Also (2/N)=1 as all split. Consequently N|P_(N−1) (2√2 divisor unit modulo N), so naive Frobenius/Pell primality test always passes. Example S_11=8119=23·353. No inference about distinct factors via single recurrence check. Remaining cofinal ω=1, no Lean attachment.
+
+OPEN: Infinitely many odd prime indices with exactly one distinct rational primitive divisor.
+NEXT: Preindex faithful Cohn theorem and primitive rank; not automatic Pell probable-prime check.
+
+===========================================================================
+
+#91 — Green66.green_66
+Delta: Power-saving failure fraction Oε(A^−1/18+ε) uniformly on every square annulus; correct global comparison
+Public root: https://lefttosolve.com/p/Green66.green_66
+
+Exact root eventual [X−0.1 X^(1/4),X] contains sum of two squares. R2 density-one on every annulus via fixed-J qualitative equidistribution. New local quantitative result: A integer large, X=A²+2At, t∈[0,1], R_j=2A(t+j)−j², g_j(t)=sqrt R_j. For j∈[J,2J], J=A^(1/9−η), 0<η<1/9, and δ_j=c/[4sqrt(2(j+2))], c=.1, a hit {g_j}<δ_j suffices for sqrt-gap: (A−j)²+floor(g_j)² is sum within c sqrt A≤c X^(1/4). Mean expected hits ≍√J.
+
+For distinct j,k∈[J,2J], h,l integer not both0, derivative matrix rows (g'_j,g'_k),(g''_j,g''_k) has determinant magnitude A³|R_k−R_j|/(R_jR_k)^(3/2)≥c_0 A|j−k|/J³ (R_j≍AJ and diff≥A|j−k|), entries O(√A J^−1/2). Inverse bound gives max(|(hg_j+lg_k)'|, |(...)''|)≥c_1√A |j−k|/J^(5/2)=λ_jk uniformly t. Second derivative has at most one zero: ratio R_j/R_k monotone, so first derivative monotone on ≤2 pieces. Split |F'|≥λ/2 vs rest into O(1) intervals, on remainder |F''|≥λ/2. Van der Corput first/second derivative bounds give Fourier integral O(λ^−1/2)=O(A^−1/4 J^(5/4)|j−k|^−1/2), uniformly nonzero frequencies. Single Fourier integrals via first derivative ≪A^−1/2√J. For integer grid t=j0/(2A), Riemann sum error ≪H A^−1/2 J^−1/2 for frequencies |h|,|l|≤H. Erdős–Turán–Koksma rectangle discrepancy bounds with H=floor(A^1/4) transfer expected indicators and pair covariance. Summing pair errors, Σ_{j≠k}|j−k|^−1/2≪J^1.5, total covariances 
+ ≪ A^−1/4 J^(11/4) log²A + J²/H + J² H A^−1/2 J^−1/2 log²A = o(√J)
+for J=A^(1/9−η) (first ratio J^(9/4) A^−1/4→0, other ratios similarly). Single errors negligible. Total hit variance O(√J); Chebyshev no-hit fraction O(J^−1/2)=O_η(A^−1/18+η/2). Both real measure and grid integer count on every annulus [A²,(A+1)²); end extra t interval of length1/(2A) harmless. Bad measure/count per annulus ≪_ε A^(17/18+ε), or ≪_ε Y^(17/36+ε) at Y=A². Sum gives global O_ε(X^(35/36+ε)) but not best global.
+
+Comparison: Kalmynin primary https://arxiv.org/pdf/1706.07380 Thm4 γ=2 gives Σ_{s_(n+1)≤Y}(s_(n+1)−s_n)^2≪Y(log Y)^(5/2). For X∈[Y,2Y] failure implies containing gap d>.1 Y^1/4, bad portion ≤d≤10Y^−1/4 d², endpoint≤3Y by elementary O(Y^1/4). Hence global bad measure/count O(Y^3/4(log Y)^2.5), stronger globally than ours but does not yield uniform-annulus o(√Y) count (global bound larger than annulus). Kalmynin flags Plaksin proof errors, do not claim sharper γ<2 estimates from that source. This local uniform power-saving is actual new scope vs R2 not unrestricted root. Standard v.d.Corput source https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/notes8.pdf; Green https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf. No native proof.
+
+OPEN: Exclude every exceptional position for exact 0.1 X^(1/4) gap.
+NEXT: Preindex first/second derivative joint phase control and per-annulus covariance.
+
+===========================================================================
+
+#92 — Green61.green_61
+Delta: Internal difference-piece packing and square-class reciprocity give near-linear exponent in two new families
+Public root: https://lefttosolve.com/p/Green61.green_61
+
+Exact root A⊆N finite, covers squares 1²,…,n² in A+A, |A|≥n^(1−o(1)). R2 single difference-set wedge. Set m=|A|; choose one ordered edge per square in bipartite A×A. Partition right A into K disjoint pieces B_j, Δ_j=(B_j−B_j)\{0}. For left a and piece j let d_(a,j) degree. Cauchy Σ_(a,j)d(d−1)≥n²/(mK)−n. Ordered pairs sharing left & right-piece inject into ordered label pairs by uniqueness, difference in Δ=⋃Δ_j. For nonzero difference integer z≤n², #ordered pairs of squares difference z≤τ_max(n²) via (u−v)(u+v)=z, τ_max=n^{o(1)}. Hence n²≤mK[n+τ_max|Δ|]. Symmetrizing against left pieces adds factor2 to both counts. In particular K=n^{o(1)}, |Δ|=m^{1+o(1)} yields m≥n^{1−o(1)} (either mK≥n/2 or m² ≥n^{2−o(1)}). This captures unions of subpower many AP/low-doubling pieces even when full |A−A|≈m² (e.g. two APs with dissimilar large coprime strides). Finer nonuniform bound piece edge count e_j satisfies e_j²/m−e_j≤τ|Δ_j| ⇒ n≤Km+√(mτ)Σ√|Δ_j|. More generally |Δ|≤m^{2−η}, K=n^{κ+o(1)} gives m≥min(n^{1−κ−o(1)},n^{(2−κ)/(3−η)−o(1)}). Need a suitable covering by pieces for arbitrary A, trivial singleton blocks too costly. Primary Erdős-Newman https://www.maths.tcd.ie/EMIS/classics/Erdos/cit/pdf/35910045.pdf ; Green https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf.
+
+B92.5. Different near-linear class without small differences. Suppose all nonzero A have squarefree parts from fixed finite positive D. Let M=8 rad(∏D), prime p≡−1 modM (p∤D). Quadratic reciprocity gives (d/p)=+1 for each d∈D (odd ℓ|d contributes (ℓ/p)=(−1/ℓ)^2=1; (2/p)=1) and (−1/p)=−1. If p²=d u²+e v² with d,e∈D,u,v>0, modulo p gives p|u,v because −de nonresidue; then p²≥2p² impossible. Thus every such prime ≤n must use 0+p², p²∈A. Fixed-modulus PNT-AP implies |A|≥(1+o(1))n/(φ(M)log n), near-linear exponent; if 1∉D no such coverage at large n. Extends uniformly to D=D(n) supported on primes with radical R(n), 8R≤(log n)^C: Siegel–Walfisz in modulus polylog gives ≫_C n/(φ(8R)log n)≥constant n/log^(C+1)n. Number of square classes may grow; still controlled prime support. Arbitrary A has no such restriction, cannot apply to global root. No Lean verification.
+
+OPEN: Arbitrary A with unbounded difference complexity and uncontrolled squarefree support.
+NEXT: Preindex bipartite wedge injection by pieces; quadratic residue sieve with polylog modulus.
+
+===========================================================================
+
+#93 — Green86.green_86
+Delta: Polynomial and controlled-union rational dilation gives all exponent bounds on structured families
+Public root: https://lefttosolve.com/p/Green86.green_86
+
+Exact root ∀c>0 eventually all N-point distinct integer A have θ such that each half-open interval length1/N has at most N^c projected points. R2 affine-independent and small-difference structure. New deterministic receiver for polynomial ranges with possibly large difference sets and many additive relations.
+
+Let A be N distinct values selected from P(I), P∈Z[X] nonconstant deg d, I integer interval length L=N^{1+o(1)}, d=N^{o(1)}. Write P(t)=c+g Q(t) with g=gcd(nonconstant coefficients)>0, Q normalized primitive nonconstant coefficients. Choose prime N/2<p≤N by Bertrand (for odd N apply floor or ceil with p>N/2−1 enough), p>d for large N. Set θ=1/(gp). Each residue Q(t) mod p has ≤d preimages among residues of t since polynomial nonconstant modulo p, every t residue in I occurs ≤ceil(L/p) times. Projected grid positions are 1/p apart (constant translates), and half-open arcs length1/N≤1/p contain at most one grid residue. Thus maximal occupancy≤d ceil(L/p)=N^{o(1)}, yields all c>0 in this class. E.g. A={j²:1≤j≤N} bound ≤4, not requiring small difference set.
+
+For union K polynomial ranges P_j(I_j), write nonconstant content g_j, normalize by global g=gcd_j g_j. Let H=∏_j (g_j/g). If log H=o(N), PNT θ_primes(N)−θ_primes(N/2)∼N/2 implies a prime N/2<p≤N not dividing H. Every normalized polynomial nonconstant mod p, even if they have different constant translations. Choose θ=1/(gp); any length1/N interval meets at most one residue per translated grid. So maximal occupancy≤Σ d_j ceil(|I_j|/p). This is N^{o(1)} when K,max_j d_j,max_j|I_j|/N=N^{o(1)}, log H=o(N). Handles selected values of controlled unions and unrelated primitive rates up to exp(o(N)) relative content. No arbitrary integer set representation supplied. Green primary https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf, Konyagin–Ruzsa–Schlag DOI https://doi.org/10.1006/jnth.1999.2420 gives known general c>1/3; our bound on restricted structure is not full conjecture or native certificate.
+
+OPEN: Arbitrary integer sets not covered by controlled degree/parameter/content.
+NEXT: Preindex polynomial modular root counts and common-content prime selection.
