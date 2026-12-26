@@ -57,15 +57,17 @@ theorem missing_mass_square {Γ : Set ℝ} (hΓ : Γ ⊆ Set.Ico (0 : ℝ) (2 * 
     linarith only [sq_nonneg (q * h x + g x), mul_nonneg hq (sq_nonneg (g x))]
   have cf : Continuous (fun x => q * (f x) ^ 2) := continuous_const.mul (hf.pow 2)
   have ch : Continuous (fun x => q * (1 - q) * (h x) ^ 2) := continuous_const.mul (hh.pow 2)
-  have cd : Continuous D := (cf.add (hg.pow 2)).sub ch
+  have cg : Continuous (fun x => (g x) ^ 2) := hg.pow 2
+  have cs : Continuous (fun x => q * (f x) ^ 2 + (g x) ^ 2) := cf.add cg
+  have cd : Continuous D := cs.sub ch
   have hi {u : ℝ → ℝ} (hu : Continuous u) : IntegrableOn u I volume :=
     hu.integrableOn_Icc.mono_set Set.Ico_subset_Icc_self
   have hd {S : Set ℝ} (hs : S ⊆ I) :
       (∫ x in S, D x) = q * (∫ x in S, (f x) ^ 2) + (∫ x in S, (g x) ^ 2) -
         q * (1 - q) * (∫ x in S, (h x) ^ 2) := by
     unfold D
-    rw [integral_sub ((hi (cf.add (hg.pow 2))).mono_set hs) ((hi ch).mono_set hs),
-      integral_add ((hi cf).mono_set hs) ((hi (hg.pow 2)).mono_set hs),
+    rw [integral_sub ((hi cs).mono_set hs) ((hi ch).mono_set hs),
+      integral_add ((hi cf).mono_set hs) ((hi cg).mono_set hs),
       integral_const_mul, integral_const_mul]
   have hw (u : ℝ → ℝ) : (∫ x in I, (u x) ^ 2) = ∫ x in (0 : ℝ)..2 * Real.pi, (u x) ^ 2 := by
     rw [intervalIntegral.integral_of_le Real.two_pi_pos.le, ← integral_Ico_eq_integral_Ioc]

@@ -18,10 +18,15 @@ import Spine.CoreGrid
 import Spine.CosineBound
 import Spine.CosineChord
 import Spine.CosineConcave
+import Spine.CubicLimit
 import Spine.Determinant
 import Spine.DiagonalTrials
 import Spine.DiscreteSecant
+import Spine.EdgeRates
+import Spine.EdgeSqueeze
 import Spine.EdgeUpper
+import Spine.EighthGrid
+import Spine.EighthLeft
 import Spine.EighthMiddle
 import Spine.EighthSine
 import Spine.EmptySector
@@ -30,6 +35,7 @@ import Spine.EndpointFlat
 import Spine.FifthPair
 import Spine.FifthSine
 import Spine.FirstVector
+import Spine.FixedOffset
 import Spine.FullCosine
 import Spine.GridSecants
 import Spine.HeadSquare
