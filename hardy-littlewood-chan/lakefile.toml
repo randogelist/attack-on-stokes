@@ -1,0 +1,19 @@
+name = "HLChan"
+version = "0.1.0"
+defaultTargets = ["HLChan"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "KTheta6N"
+path = "../KTHETA_6N_ZETA5"
+
+[[require]]
+name = "SiegUndHeilConditional"
+path = "../sieg-und-heil"
+
+[[lean_lib]]
+name = "HLChan"
