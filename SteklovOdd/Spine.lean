@@ -114,10 +114,15 @@ import Spine.Modulation
 import Spine.Moments
 import Spine.OddTail
 import Spine.OddTailOrder
+import Spine.PairAll
 import Spine.PairAnchors
 import Spine.PairBound
 import Spine.PairCross
 import Spine.PairFold
+import Spine.PairLarge
+import Spine.PairLayer
+import Spine.PairMiddle
+import Spine.PairMiddlePoint
 import Spine.PairRegions
 import Spine.PairSmall
 import Spine.ParitySplit
@@ -144,8 +149,10 @@ import Spine.ScaleSlope
 import Spine.ScaleWeights
 import Spine.SecantSupport
 import Spine.Sector
+import Spine.Separated
 import Spine.SeriesEnergy
 import Spine.SeriesRemainder
+import Spine.SeriesScale
 import Spine.SeriesScreen
 import Spine.SeventhGrid
 import Spine.SeventhLeft
@@ -163,6 +170,7 @@ import Spine.TailBalance
 import Spine.TailBound
 import Spine.TailParity
 import Spine.TailThreshold
+import Spine.TailWindow
 import Spine.ThreeMode
 import Spine.TraceScreen
 import Spine.TrialTools
