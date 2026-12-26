@@ -41,11 +41,12 @@ theorem SunAxisArcs.kernel_cont {E : Set ℝ} {a b β τ : ℝ} {g K : ℝ → �
     simp only [hneg, neg_zero] at he
     exact he.symm
   have h₂ : (∫ y in Real.pi..Real.pi+b, F y) = ∫ y in Real.pi-b..Real.pi, G y := by
-    have he := intervalIntegral.integral_comp_sub_left (a := Real.pi) (b := Real.pi+b)
+    have he := intervalIntegral.integral_comp_sub_left (a := Real.pi-b) (b := Real.pi)
       F (2*Real.pi)
     simp only [href] at he
-    rwa [show 2*Real.pi-(Real.pi+b) = Real.pi-b by ring,
-      show 2*Real.pi-Real.pi = Real.pi by ring] at he
+    rw [show 2*Real.pi-Real.pi = Real.pi by ring,
+      show 2*Real.pi-(Real.pi-b) = Real.pi+b by ring] at he
+    exact he.symm
   have he := h.moments f hf hf'
   simp only [hfg] at he
   rw [← intervalIntegral.integral_add_adjacent_intervals
@@ -74,7 +75,7 @@ private theorem sun_axis_pair_integral {K w : ℝ → ℝ} {l u : ℝ} (hlu : l 
   apply integral_congr_ae
   apply Eventually.of_forall
   intro y
-  rw [show -x-y = -(x+y) by ring, hk, add_mul]
+  simp only [show -x-y = -(x+y) by ring, hk, add_mul]
 
 private theorem sun_axis_rad_neg {r : ℝ} (hr : r ∈ Ioo (0:ℝ) 1) (t : ℝ) :
     sunKrad r (-t) = sunKrad r t := by

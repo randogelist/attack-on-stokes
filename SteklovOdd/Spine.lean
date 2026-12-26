@@ -252,3 +252,6 @@ import Spine.SunReflectOrderKernel
 import Spine.SunAxisKernel
 import Spine.SunPotentialBound
 import Spine.SunPotential
+import Spine.SunCentered
+import Spine.SunDualBound
+import Spine.SunPolarCompare
