@@ -20,7 +20,11 @@ private def tag : ℤ → ℕ
   | .negSucc n => 2 * n + 1
 
 private theorem tag_inj : Function.Injective tag := by
-  rintro (u | u) (v | v) h <;> simp only [tag] at h <;> omega
+  rintro (u | u) (v | v) h <;> simp only [tag] at h
+  · exact congrArg Int.ofNat (show u = v by omega)
+  · omega
+  · omega
+  · exact congrArg Int.negSucc (show u = v by omega)
 
 private theorem tag_bounds (z : ℤ) : z.natAbs ≤ tag z ∧ tag z ≤ 2 * z.natAbs := by
   cases z <;> simp [tag] <;> omega
@@ -47,7 +51,7 @@ private theorem radius_succ {d : ℕ} (k : Lattice (d+1)) :
     radius k = (k 0).natAbs + radius (fun j : Fin d => k j.succ) := by
   unfold radius
   rw [Fin.sum_univ_succ]
-  omega
+  exact Nat.add_left_comm 1 (k 0).natAbs (∑ j : Fin d, (k j.succ).natAbs)
 
 private theorem code_bounds (d : ℕ) (k : Lattice d) (i : ℕ) :
     radius k ≤ 1 + code d k i ∧
@@ -95,8 +99,7 @@ private def diagonal (d n : ℕ) : Lattice d := fun _ => ((n + 1 : ℕ) : ℤ)
 
 private theorem diagonal_ne (n : ℕ) : diagonal d n ≠ 0 := by
   intro h
-  have he := congrFun h (0 : Fin d)
-  simp [diagonal] at he
+  exact Nat.succ_ne_zero n (congrArg Int.natAbs (congrFun h (0 : Fin d)))
 
 private theorem other_exists (hd : 2 ≤ d) (j : Fin d) : ∃ i : Fin d, i ≠ j := by
   by_cases h : j.val = 0
@@ -143,7 +146,8 @@ private theorem fits_number (s : Slot P) : Fits P s (number P s) := by
 private theorem fits_seed (hd : 2 ≤ d) (n : ℕ) : Fits P (seed P hd n) n := by
   have hr : radius (P.valuation (seed P hd n).val.1) = 1 + d * (n + 1) := by
     rw [seed_val]
-    simp [radius, diagonal]
+    change 1 + (∑ _ : Fin d, (n + 1 : ℕ)) = 1 + d * (n + 1)
+    simp
   unfold Fits
   rw [hr]
   constructor
