@@ -133,7 +133,9 @@ theorem glue_preserving (a b : ℕ) :
   have hg := measurable_glue a b
   refine ⟨hg, (Measure.ext_iff_lintegral _).mpr ?_⟩
   intro f hf
-  rw [lintegral_map hf hg, lintegral_prod _ (hf.comp hg).aemeasurable, lintegral_count]
+  have hfg : AEMeasurable (fun z => f (glue a b z))
+      (Measure.count.prod (volume.restrict (cube b))) := (hf.comp hg).aemeasurable
+  rw [lintegral_map hf hg, lintegral_prod (fun z => f (glue a b z)) hfg, lintegral_count]
   exact (lintegral_mixed f hf.aemeasurable).symm
 
 /-- The actual cube subtype carries the induced Lebesgue measure. -/
@@ -151,7 +153,9 @@ theorem inverse_cells_preserving (a b : ℕ) :
 
 theorem measurable_centre (b : ℕ) : Measurable (centre (b := b)) := by
   refine measurable_pi_iff.mpr fun j => ?_
-  exact ((measurable_pi_apply j).add_const (1 / 2 : ℝ)).floor
+  have hj : Measurable (fun x : Residual b => x j) :=
+    measurable_pi_apply (X := fun _ : Fin b => ℝ) j
+  exact (hj.add_const (1 / 2 : ℝ)).floor
 
 theorem measurable_cells (a b : ℕ) : Measurable (cells a b) := by
   have hc := measurable_centre b

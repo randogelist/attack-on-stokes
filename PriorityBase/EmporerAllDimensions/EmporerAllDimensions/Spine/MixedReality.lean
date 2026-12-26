@@ -48,7 +48,7 @@ theorem analysis_hermitian (a b : ℕ) (s : Set (Residual (a + b)))
   rw [← integral_conj]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun x => ?_
-  rw [wave_reflect, map_mul, Complex.conj_ofReal]
+  simp only [wave_reflect, map_mul, Complex.conj_ofReal]
 
 /-- On the purely periodic face the identity coefficient is the mean. -/
 theorem periodic_zero (a : ℕ) (s : Set (Residual a)) (u : Residual a → Residual a)

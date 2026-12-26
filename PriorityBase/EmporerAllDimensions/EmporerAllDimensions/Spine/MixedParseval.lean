@@ -34,8 +34,9 @@ theorem box_measurable (b : ℕ) : MeasurableSet (box b) :=
 theorem box_ae_cube (b : ℕ) : box b =ᵐ[volume] cube b := by
   let hi : Residual b := fun _ => 1 / 2
   have hb : box b = Set.univ.pi (fun i => Set.Ioc (lo b i) (hi i)) := by
+    have htop (i : Fin b) : lo b i + 1 = hi i := by norm_num [lo, hi]
     ext x
-    simp [box, lo, hi, Set.mem_pi, show -(1 / 2 : ℝ) + 1 = 1 / 2 by norm_num]
+    simp only [box, Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ, true_implies, htop]
   have hc : cube b = Set.univ.pi (fun i => Set.Ico (lo b i) (hi i)) := by
     ext x
     simp [cube, lo, hi, Set.mem_pi, Set.mem_Ico]
@@ -152,8 +153,8 @@ theorem cell_surjective (c : Lattice b → ℂ) (hc : Summable (fun n => ‖c n�
   let v : ℓ²(Lattice b, ℂ) := ⟨fun n => c (-n), memℓp_gen (by
     simpa [Real.rpow_two] using hn)⟩
   let F : TorL2 b := mFourierBasis.repr.symm v
-  refine ⟨(fun t => F (BX03.torusPoint t)), F.memLp.comp_measurePreserving
-    (torus_preserving b), ?_⟩
+  refine ⟨(fun t => F (BX03.torusPoint t)),
+    (MeasureTheory.Lp.memLp F).comp_measurePreserving (torus_preserving b), ?_⟩
   funext n
   rw [analysis_eq]
   have he : (fun t => F (BX03.torusPoint t)) ∘ cut b = ⇑F := by
