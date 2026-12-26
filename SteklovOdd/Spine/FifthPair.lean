@@ -10,7 +10,7 @@ namespace SteklovOdd
 
 open Set
 
-private theorem scaled_recip_upper {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
+theorem scaled_recip_upper {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     oddCosRecip t * Real.pi ≤
       (Real.pi + 2 * (Real.pi * t + Real.sin (Real.pi * t))) / 3 := by
   have h := mul_le_mul_of_nonneg_right (oddCosRecip_sharper_bound ht) Real.pi_pos.le

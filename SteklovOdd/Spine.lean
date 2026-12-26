@@ -56,6 +56,10 @@ import Spine.Resolvent
 import Spine.RightScaling
 import Spine.SecantSupport
 import Spine.Sector
+import Spine.SeventhGrid
+import Spine.SeventhLeft
+import Spine.SeventhPair
+import Spine.SeventhSine
 import Spine.SharpDefect
 import Spine.SharpProfile
 import Spine.SineCubic
