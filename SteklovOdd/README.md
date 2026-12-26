@@ -109,6 +109,50 @@ growing with $n$.
 
 ### Interior concavity
 
+[`oddCosRecip_concave_interior`](Spine/InteriorEndpoint.lean) gives
+$\operatorname{ConcaveOn}_{\mathbb R}((0,1),F)$ without hypotheses. The same
+module gives concavity and strict increase on $[0,1]$. Strict concavity of
+the limiting profile would require a further argument.
+
+**Finite approximation.** Set $a=πt/2$ and
+$L_N(s)=\sum_{j<N}\cos^{2j+1}(s)/(2j+1)$. The folded kernel on the unit square is
+$K_t(x,y)=L_N(a|x-y|)+L_N(a|x+y|)$. Its [odd Fourier weights](Spine/ScaleExpansion.lean)
+are $2e_{N,i}/(2i+1)$, where $0≤e_{N,i}≤1$ and
+$e_{N,i}\to1$ for each fixed $i$. The [coefficient recursion](Spine/ScaleWeights.lean)
+proves both assertions. The [Gram representation](Spine/ScaleFeature.lean)
+gives a finite-dimensional maximization problem. The [mass](Spine/ScaleMass.lean)
+and [energy](Spine/ScaleEnergy.lean) identities recover each fixed finite trial.
+Thus the [finite profiles converge pointwise](Spine/ScaleLimit.lean) to $F$.
+
+**Order of the kernels.** For $0<t≤u<b<1$ and sufficiently large $N$ depending
+only on $b$, the function $s↦L_N(πus/2)-L_N(πts/2)$ decreases on $[0,2]$.
+This follows from the [monotonicity](Spine/ScaleSlope.lean) of
+$-sL_N'(s)=s(1-\cos^{2N}s)/\sin s$ on $(0,πb)$.
+[Reflection across a midpoint](Spine/FoldOrder.lean) proves that a decreasing
+kernel, even a signed one, sends nonnegative decreasing profiles to decreasing
+functions after folding. The [lower bound](Spine/ScaleGap.lean)
+$K_t≥2\cos^2(a)>0$ also preserves nonnegativity.
+
+**Order of the endpoint values.** Let $A,B$ be the two integral operators
+at $t,u$. The [cone maximum](Spine/ConeMaximum.lean) produces normalized
+nonnegative decreasing eigenfunctions $g,h$. A [maximum ratio argument](Spine/FeatureDominance.lean)
+shows that their eigenvalues $p,q$ are the unrestricted maxima. Then $p≥q$,
+and $(A-B)h$ is increasing. Put $c=h(1)/g(1)$ and $Dw=(Aw-Aw(1))/p$.
+The residual $(1-D)(h-cg)$ is nonnegative and decreasing.
+On this cone $J(w)=\int_0^1 gw$ satisfies $0≤J(Dw)≤rJ(w)$ for some $r<1$.
+[Iteration](Spine/ConeEndpoint.lean) gives $c≤J(h)≤1$. Thus
+$qh(1)^2/2≤pg(1)^2/2$.
+
+**Passage to the limit.** The finite profile has value $tp/2$ at $t$.
+Holding a maximizing coefficient vector fixed gives a [differentiable lower
+support](Spine/FeatureTrial.lean) with derivative $pg(1)^2/2$. These derivatives
+are ordered. The [secant lemma](Spine/LowerTangents.lean) therefore yields
+[concavity on $(0,b)$](Spine/ScaleProfile.lean) for all sufficiently large $N$.
+Every interior triple lies in such an interval. Its secant inequality passes
+to the pointwise limit.
+
+### Quantitative comparisons
+
 The full profile $F$ is [monotone](Spine/ProfileOrder.lean) and
 [continuous](Spine/BandContinuity.lean) on $[0,1]$, with $F(0)=0$ and
 $F(1)=1$. On this closed interval the [modulus](Spine/BandHolder.lean) is
@@ -165,7 +209,7 @@ and [eighth-angle bounds](Spine/EighthSine.lean).
 The sevenths use [rational enclosures](Spine/SeventhSine.lean) for the sines.
 The [small-grid](Spine/SmallGrids.lean), [sevenths](Spine/SeventhGrid.lean)
 and [eighths](Spine/EighthGrid.lean) proofs also provide one middle witness for all outer vectors at each triple.
-General interior concavity remains open.
+The general theorem supplies the non-strict comparison on every grid.
 
 ### Equivalent finite-dimensional tests
 
@@ -190,14 +234,14 @@ so it needs no maximizing vector. A passing grid gives a bound of
 $2/n^3$ for the second differences of $F$. Subtracting $t^2/n$ from
 $F(t)$ cancels this error exactly. The resulting [discrete secants](Spine/DiscreteSecant.lean)
 pass to arbitrary triples by [continuity](Spine/MeshConcavity.lean).
-The tests quantify over real vectors and unbounded grid sizes. A check
-at one fixed size cannot establish concavity. The first unproved adjacent
-triple by denominator is $(1/9,2/9,3/9)$.
+The [general theorem](Spine/InteriorEndpoint.lean) now gives
+`uniformGridPass_all` and `gridPass_all`. For each triple on every grid,
+a single middle vector works for all pairs of outer vectors.
 
 ### Conditional comparison and exact statement
 
-The original strictly concave entry points are preserved. The new
-[main](main.lean) route uses ordinary concavity on the open interval.
+The [main](main.lean) route uses the proved ordinary concavity theorem.
+The original strictly concave entry points are preserved.
 The proof extends the secant inequalities to zero and one using the
 explicit bounds. If the supporting intercept is zero, a positive
 perturbation gives strictly increasing cuts. Taking the sharp scalar
@@ -209,14 +253,14 @@ bound over all larger denominators removes that perturbation.
 | [`reflectedBound_of_mirror`](Spine/MirrorBound.lean) | Measurability and `MirrorInequality Γ` | `ReflectedBound` with a concrete energy density for each polynomial. |
 | `profile_lower` | Closed-interval concavity and `ProfileReflection` | $r C(α)≤σ_k(Γ)$ for $k+1=2r$. |
 | `profile_symmetric_scaling_of_concave` | Same two inputs | $σ_k(I_α^{2r})=r σ_1(I_α^2)$ including $r=1$. |
-| `target_of_mirror` | The three obligations below | The original comparison and rigidity up to both null differences. |
+| `profile_comparison_of_reflection` | `ProfileReflection` | Symmetric arcs minimize the odd eigenvalue. Equality fixes its value. |
+| `target_of_mirror_and_rigidity` | The two obligations below | The original comparison and rigidity up to both null differences. |
 | `target_of_inner_grids` | The reduced finite-vector test on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
 
-Three proof obligations remain on this route.
+Two proof obligations remain on this route.
 
-1. Prove ordinary concavity of `oddCosRecip` on $(0,1)$, equivalently the remaining grid tests on an unbounded set of scales.
-2. Prove [`MirrorInequality`](Spine/MirrorBound.lean) for each admissible set. For the even pullback of a zero-mean trace on a sector with $0<t≤1$, its weighted squared mass must be at most $2F(t)$ times the original sector energy. The full fraction is included. Empty sectors are handled in [EmptySector](Spine/EmptySector.lean).
-3. Prove that attaining $r C(α)$ forces a rotation of the symmetric set up to null sets. The weaker concavity input for comparison leaves this equality analysis open.
+1. Prove [`MirrorInequality`](Spine/MirrorBound.lean) for each admissible set. For the even pullback of a zero-mean trace on a sector with $0<t≤1$, its weighted squared mass must be at most $2F(t)$ times the original sector energy. The full fraction is included. Empty sectors are handled in [EmptySector](Spine/EmptySector.lean).
+2. Prove that attaining $r C(α)$ forces a rotation of the symmetric set up to null sets.
 
 ## Profile and reflection modules
 
@@ -247,7 +291,7 @@ Three proof obligations remain on this route.
 |---|---|---|
 | BX01 · quotient | [TrialBounds](Spine/TrialBounds.lean), [TrialContinuity](Spine/TrialContinuity.lean) | The union of the supports controls every linear combination. Continuity on the coefficient sphere gives bounded trial values. |
 | BX01 · nonempty family | [TrialExistence](Spine/TrialExistence.lean) | `TrialInjective.transfer` uses finitely many zeros of a nonzero analytic trace on a compact period. One upper trial at tolerance 1 works on the competitor as well. |
-| BX02–BX05 · scalar estimates | [Inventory](Spine/Inventory.lean), [Resolvent](Spine/Resolvent.lean), [Concavity](Spine/Concavity.lean) | Signature checks, scalar gap and curvature implications, and a strict tangent with positive intercept. The operator estimates are hypotheses. |
+| BX02–BX05 · scalar estimates | [Inventory](Spine/Inventory.lean), [Resolvent](Spine/Resolvent.lean), [Concavity](Spine/Concavity.lean) | Signature checks, scalar gap and curvature implications, and a strict tangent with positive intercept. The operator estimates here are hypotheses. The finite-kernel argument above proves ordinary concavity independently. |
 | BX06 · density and cuts | [PeriodDensity](Spine/PeriodDensity.lean), [WeightedCuts](Spine/WeightedCuts.lean), [CutTools](Spine/CutTools.lean) | The half-open indicator is lifted periodically. Inverting its affine weighted primitive gives continuous strictly increasing cuts and the exact sector cost. |
 | BX06 · common zero | [MovingCuts](Spine/MovingCuts.lean), [TraceMoments](Spine/TraceMoments.lean), [Determinant](Spine/Determinant.lean) | A step cycles the moment rows, including the wraparound row. Parity gives a single nonzero coefficient vector. Its row sums are the actual integrals of the combined trial. |
 | BX06 · local to global | [SectorPartition](Spine/SectorPartition.lean), [ReflectedTrials](Spine/ReflectedTrials.lean), [Lower](Spine/Lower.lean) | Periodic sums recover both total mass and energy. The reflected estimate gives `SectorEstimate` for the moving moments. |
@@ -261,7 +305,20 @@ does not certify the conjecture.
 
 ## Native work records
 
-The latest [native build](https://github.com/randogelist/test/actions/runs/51895415017/job/160446394810)
+The [interior endpoint check](https://github.com/randogelist/test/actions/runs/51897513055/job/160453092654)
+finished with exit 0 and zero warnings at [fc0522b1](https://github.com/randogelist/attack-on-stokes/blob/fc0522b1e14accba5ea75898ba149c02e11ca1e9/SteklovOdd/Spine/InteriorEndpoint.lean).
+Lean reported only `propext`, `Classical.choice` and `Quot.sound` for
+`SteklovOdd.oddCosRecip_concave_interior`.
+
+The [round 8 aggregate](https://github.com/randogelist/test/actions/runs/51897661908/job/160453576177)
+also finished with exit 0 and zero warnings at [bdfeb8d1](https://github.com/randogelist/attack-on-stokes/tree/bdfeb8d1c35f0b450a6dc6ca4711de5e0c6761c2/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/4b30d7f423ef7edf88544cfb27577f712281d97f/requests/steklov-closed-e01-bdfeb8d1-r1.json)
+selected `+main:leanArts` on `leaner-e-01`. The aggregate completed 3,189 build
+jobs, reusing compatible dependencies. All 144 Lean files are reachable from
+`main`. They contain 10,525 lines, 516 public theorems, 108 private lemmas and
+27 signature checks. This adds 26 modules, 2,148 lines and 83 public theorems.
+
+The round 7 [native build](https://github.com/randogelist/test/actions/runs/51895415017/job/160446394810)
 finished with exit code 0 and no Lean warnings at [388e4e38](https://github.com/randogelist/attack-on-stokes/tree/388e4e38171996bcc99cf0270047f75b2b358e81/SteklovOdd).
 The [immutable request](https://github.com/randogelist/test/blob/75f5998ad0fb492c06495b8002957b09c2d8f2a6/requests/steklov-growing-e01-388e4e38-r1.json)
 selected `+main:leanArts` on `leaner-e-01`. This revision contains 118 Lean
