@@ -77,6 +77,36 @@ $$\frac{1001π^2}{8000}(1-t)^3 ≤ 1-F(t) ≤ \frac{π^2}{6}(1-t)^3.$$
 
 In particular the left derivative at $1$ is zero. This uses no concavity assumption.
 
+### Exact right endpoint asymptotic
+
+Let $F_N$ denote the supremum of the mass-to-energy quotient for the
+first $N$ odd cosines. The [relative error](Spine/RelativeBand.lean) is
+
+$$0 ≤ F(t)-F_N(t) ≤ \frac{1-F_N(t)}{2N+1} \qquad (N≥1,\ 0<t<1).$$
+
+Write $d=1/(2N+1)$, retain a fraction $1-d$ of the first $N$ modes,
+and put the rest in the residual. The retained energy divided by $1-d$
+plus the residual full-circle mass divided by $d$ is at most the original
+energy, coefficient by coefficient.
+
+For $t≥2/3$, [estimating the missing mass](Spine/MissingMass.lean)
+gives the [finite bound](Spine/BandDeficit.lean)
+$1-F_N(t)≥(1-2N(1-t))(1-c(t))$. Choosing $N$ as a function of $t$
+and using the [relative estimate](Spine/EdgeSqueeze.lean) gives
+
+$$(1-2\sqrt{1-t})(1-c(t)) ≤ 1-F(t) ≤ 1-c(t).$$
+
+The [exact limit](Spine/CubicLimit.lean) and its
+[consequence at a fixed offset](Spine/FixedOffset.lean) are
+
+$$\lim_{t\uparrow 1}\frac{1-F(t)}{(1-t)^3}=\frac{π^2}{6},$$
+
+$$\lim_{n\to\infty} n^3\left[2F(1-a/n)-F(1-(a+1)/n)-F(1-(a-1)/n)\right]=π^2a \quad(a>1).$$
+
+The second limit proves eventual strictness at every fixed offset $a$.
+The [uniform rate](Spine/EdgeRates.lean) below also permits offsets
+growing with $n$.
+
 ### Interior concavity
 
 The full profile $F$ is [monotone](Spine/ProfileOrder.lean) and
@@ -94,22 +124,30 @@ $F(x)+F(z)<2F((x+z)/2)$ holds under any one of these conditions.
 | $10(1-z)≤1-x$ | [EndpointChord](Spine/EndpointChord.lean) |
 | $x≥2/5$ and $3(1-z)≤1-x$ | [EndpointChord](Spine/EndpointChord.lean) |
 | $x≥7/9$ and $2(1-z)≤1-x$ | [Penultimate](Spine/Penultimate.lean) |
+| $(1-x)^5≤((z-x)/2)^4$ | [GrowingEdge](Spine/GrowingEdge.lean) |
 
-The final row gives a gap of at least $π^2(1-x)^3/8000$. In fact
+The penultimate row gives a gap of at least $π^2(1-x)^3/8000$. In fact
 $F(x)+F(z)+π^2(1-x)^3/8000≤2c((x+z)/2)$. The proof uses
 [cubic sine bounds](Spine/SineCubic.lean) and the [factorization](Spine/PenultimateCubic.lean)
 $3(r^3+s^3)-(r+s)^3=(r-2s)(2r-s)(r+s)$ for $r=π(1-x)$, $s=π(1-z)$.
 Thus the [first basis vector](Spine/FirstVector.lean) at the midpoint suffices
 with zero tolerance, even when the outer vectors have different dimensions.
 
+For the last row put $s=1-x$ and $h=(z-x)/2$. The key estimate is
+$h^2≥s^2\sqrt{s}$. Since $(s-h)^2+3h^2<s^2$, the two outer deficits
+exceed twice the middle first-cosine deficit in sum. Here too the first
+basis vector works with zero tolerance. At $x=i/n$, $h=1/n$ this
+[proves strictness](Spine/GrowingEdge.lean) for all interior triples
+with $(n-i)^5≤n$.
+
 The [last triple](Spine/LastTriple.lean) is strict on every grid $n≥4$.
 The [penultimate triple](Spine/Penultimate.lean) is strict for every $n≥18$.
-All ten adjacent interior triples through $n=7$ are now
-[proved](Spine/SeventhGrid.lean). For the six triples outside the last
+All fifteen adjacent interior triples through $n=8$ are now
+[proved](Spine/EighthGrid.lean). For the ten triples outside the last
 position, the table gives strict lower bounds on
 $2F((i+1)/n)-F(i/n)-F((i+2)/n)$.
 
-| Grid $n$ | Start $i$ | Middle coefficients at frequencies 1, 3 | Gap | Proof |
+| Grid $n$ | Start $i$ | Middle coefficients in odd frequency order | Gap | Proof |
 |---|---|---|---|---|
 | 5 | 1 | (5, 1) | $11/420$ | [Fifths](Spine/FifthPair.lean) |
 | 6 | 1 | (5, 1) | $1/40$ | [Sixths](Spine/SixthPair.lean) |
@@ -117,10 +155,16 @@ $2F((i+1)/n)-F(i/n)-F((i+2)/n)$.
 | 7 | 1 | (31, 8) | $1/20000$ | [Left seventh](Spine/SeventhLeft.lean) |
 | 7 | 2 | (5, 1) | $1/400$ | [Central sevenths](Spine/SeventhPair.lean) |
 | 7 | 3 | (9, 1) | $1/80$ | [Central sevenths](Spine/SeventhPair.lean) |
+| 8 | 1 | (29, 8, 3) | $1/400$ | [Left eighth](Spine/EighthLeft.lean) |
+| 8 | 2 | (5, 1) | $1/150$ | [Middle eighths](Spine/EighthMiddle.lean) |
+| 8 | 3 | (7, 1) | $1/320$ | [Middle eighths](Spine/EighthMiddle.lean) |
+| 8 | 4 | (13, 1) | $1/200$ | [Middle eighths](Spine/EighthMiddle.lean) |
 
+The first eighths triple uses the [three-mode formula](Spine/ThreeMode.lean)
+and [eighth-angle bounds](Spine/EighthSine.lean).
 The sevenths use [rational enclosures](Spine/SeventhSine.lean) for the sines.
-The [small-grid](Spine/SmallGrids.lean) and [sevenths](Spine/SeventhGrid.lean)
-proofs also provide one middle witness for all outer vectors at each triple.
+The [small-grid](Spine/SmallGrids.lean), [sevenths](Spine/SeventhGrid.lean)
+and [eighths](Spine/EighthGrid.lean) proofs also provide one middle witness for all outer vectors at each triple.
 General interior concavity remains open.
 
 ### Equivalent finite-dimensional tests
@@ -128,14 +172,15 @@ General interior concavity remains open.
 Let $Q_N(t,v)$ be the [explicit quotient](Spine/BandMatrix.lean) on
 $N$ real coefficients and let $F_N(t)=\sup_v Q_N(t,v)$. The
 [Gram entries](Spine/BandGram.lean) are sums of two integrated cosines.
-Their zero-frequency value is treated separately. The [error bound](Spine/BandApprox.lean)
-is $0≤F(t)-F_N(t)≤1/(2N+1)$ for $0<t<1$ and $N≥1$.
+Their zero-frequency value is treated separately. The [uniform bound](Spine/BandApprox.lean)
+$0≤F(t)-F_N(t)≤1/(2N+1)$ also follows from the relative error estimate
+for $0<t<1$ and $N≥1$.
 In dimension one the [exact profile](Spine/CosineConcave.lean) is $c$,
 which is strictly concave.
 
-[`oddCosRecip_concave_iff_core`](Spine/CoreGrid.lean) reduces
+[`oddCosRecip_concave_iff_inner`](Spine/GrowingGrid.lean) reduces
 interior concavity to the following requirement for arbitrarily large
-integers $n$. Set $N=n^3$. For each $1≤i≤n-5$ and every pair of vectors
+integers $n$. Set $N=n^3$. For each $1≤i≤n-5$ with $(n-i)^5>n$ and every pair of vectors
 $v,w$ in $\mathbb R^N$, find a vector $u$ in that space with
 
 $$Q_N(i/n,v)+Q_N((i+2)/n,w)<2Q_N((i+1)/n,u)+1/N.$$
@@ -147,7 +192,7 @@ $F(t)$ cancels this error exactly. The resulting [discrete secants](Spine/Discre
 pass to arbitrary triples by [continuity](Spine/MeshConcavity.lean).
 The tests quantify over real vectors and unbounded grid sizes. A check
 at one fixed size cannot establish concavity. The first unproved adjacent
-triple by denominator is $(1/8,2/8,3/8)$.
+triple by denominator is $(1/9,2/9,3/9)$.
 
 ### Conditional comparison and exact statement
 
@@ -165,7 +210,7 @@ bound over all larger denominators removes that perturbation.
 | `profile_lower` | Closed-interval concavity and `ProfileReflection` | $r C(α)≤σ_k(Γ)$ for $k+1=2r$. |
 | `profile_symmetric_scaling_of_concave` | Same two inputs | $σ_k(I_α^{2r})=r σ_1(I_α^2)$ including $r=1$. |
 | `target_of_mirror` | The three obligations below | The original comparison and rigidity up to both null differences. |
-| `target_of_core_grids` | The finite-vector test through $i=n-5$ on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
+| `target_of_inner_grids` | The reduced finite-vector test on arbitrarily large grids, plus reflection and rigidity | The same exact target. |
 
 Three proof obligations remain on this route.
 
@@ -216,17 +261,21 @@ does not certify the conjecture.
 
 ## Native work records
 
-The latest [native build](https://github.com/randogelist/test/actions/runs/51893888144/job/160441469605)
-finished with exit code 0 and no Lean warnings at [b2e5351e](https://github.com/randogelist/attack-on-stokes/tree/b2e5351e7a95261bd0910543b0b1d5435b9f80d4/SteklovOdd).
-The [immutable request](https://github.com/randogelist/test/blob/91d5dc355e28447803b56a74b7f63fc82bc1dc11/requests/steklov-sevenths-e01-b2e5351e-r1.json)
-selected `+main:leanArts` on `leaner-e-01`. This revision contains 104 Lean
-files, 7,479 lines, 394 public theorems, 56 private lemmas and 27 signature
-checks. It adds 19 modules, 1,202 lines and 68 public theorems over round 5.
-The aggregate completed 3,149 build jobs, with 9 targets rebuilt and compatible
-dependencies reused. All 104 Lean files are reachable from `main`.
+The latest [native build](https://github.com/randogelist/test/actions/runs/51895415017/job/160446394810)
+finished with exit code 0 and no Lean warnings at [388e4e38](https://github.com/randogelist/attack-on-stokes/tree/388e4e38171996bcc99cf0270047f75b2b358e81/SteklovOdd).
+The [immutable request](https://github.com/randogelist/test/blob/75f5998ad0fb492c06495b8002957b09c2d8f2a6/requests/steklov-growing-e01-388e4e38-r1.json)
+selected `+main:leanArts` on `leaner-e-01`. This revision contains 118 Lean
+files, 8,377 lines, 433 public theorems, 64 private lemmas and 27 signature
+checks. It adds 14 modules, 898 lines and 39 public theorem declarations over round 6.
+One of these declarations exposes the existing cutoff lemma.
+The aggregate completed 3,163 build jobs, with 8 targets rebuilt and compatible
+dependencies reused. All 118 Lean files are reachable from `main`.
 
 | Earlier work check | Native result |
 |---|---|
+| [Eighths, cubic limit and fixed offsets](https://github.com/randogelist/test/actions/runs/51895247182/job/160445862838) | Leaner 1, exit 0. The missing-mass integral was rewritten with explicit integrands after the [relative band check](https://github.com/randogelist/test/actions/runs/51895089772/job/160445343183) returned exit 1. |
+| [Three modes and central eighths](https://github.com/randogelist/test/actions/runs/51894909342/job/160444763121) | Leaner 1, exit 0. Subsequent builds removed three tactic warnings. |
+| [Full grids through seven](https://github.com/randogelist/test/actions/runs/51893888144/job/160441469605) | Leaner 1, exit 0 at [b2e5351e](https://github.com/randogelist/attack-on-stokes/tree/b2e5351e7a95261bd0910543b0b1d5435b9f80d4/SteklovOdd). |
 | [Two linear tests for the two-mode bound](https://github.com/randogelist/test/actions/runs/51893735898/job/160441023685) | Leaner 1, exit 0. |
 | [Penultimate triples, endpoint derivative and full grids through six](https://github.com/randogelist/test/actions/runs/51893476554/job/160440158685) | Leaner 1, exit 0. |
 | [Weighted modes and sixths](https://github.com/randogelist/test/actions/runs/51893173031/job/160439192805) | Leaner 1, exit 0. Fixed two local-definition rewrites and removed three unused simplifier arguments from the [first attempt](https://github.com/randogelist/test/actions/runs/51892748223/job/160437841261). |
