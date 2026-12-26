@@ -17,13 +17,22 @@ theorem finiteRatVec_limit (N : ℕ) (v : ℕ → ℝ) :
       (nhds (fun i => if i < N then v i else 0)) := by
   have hden (n : ℕ) : 0 < (n : ℝ) + 1 := add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos
   have happrox (n : ℕ) (i : Fin N) :
-      ∃ q : ℚ, v i.val < (q : ℝ) ∧ (q : ℝ) < v i.val + 1 / ((n : ℝ) + 1) :=
-    exists_rat_btwn (lt_add_of_pos_right _ (div_pos one_pos (hden n)))
+      ∃ q : ℚ, q ≠ 0 ∧ v i.val < (q : ℝ) ∧ (q : ℝ) < v i.val + 1 / ((n : ℝ) + 1) := by
+    obtain ⟨q, hq, hu⟩ := exists_rat_btwn
+      (lt_add_of_pos_right (v i.val) (div_pos one_pos (hden n)))
+    by_cases hz : q = 0
+    · obtain ⟨r, hr, hq'⟩ := exists_rat_btwn hq
+      have hn : r ≠ 0 := by
+        intro he
+        rw [he, hz] at hq'
+        exact (lt_irrefl _) hq'
+      exact ⟨r, hn, hr, hq'.trans hu⟩
+    exact ⟨q, hz, hq, hu⟩
   let a (n : ℕ) (i : Fin N) := Classical.choose (happrox n i)
   have ha (n : ℕ) (i : Fin N) :
       v i.val < (a n i : ℝ) ∧ (a n i : ℝ) < v i.val + 1 / ((n : ℝ) + 1) :=
-    Classical.choose_spec (happrox n i)
-  refine ⟨a, fun n i => (Classical.choose_spec (approx n i)).1, tendsto_pi_nhds.mpr ?_⟩
+    (Classical.choose_spec (happrox n i)).2
+  refine ⟨a, fun n i => (Classical.choose_spec (happrox n i)).1, tendsto_pi_nhds.mpr ?_⟩
   intro i
   by_cases hi : i < N
   · simp only [finiteRatVec, dif_pos hi, if_pos hi]

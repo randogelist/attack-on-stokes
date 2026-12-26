@@ -24,6 +24,8 @@ import Spine.CoreGrid
 import Spine.CosineBound
 import Spine.CosineChord
 import Spine.CosineConcave
+import Spine.CountableExcess
+import Spine.CountableTransfer
 import Spine.CubicLimit
 import Spine.Determinant
 import Spine.DiagonalTrials

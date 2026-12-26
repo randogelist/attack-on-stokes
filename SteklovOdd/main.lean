@@ -273,6 +273,37 @@ theorem target_of_rational_excess_and_rigidity
 
 #print axioms target_of_rational_excess_and_rigidity
 
+/-- Only normalized rational vectors and rational accuracy requests
+remain in the scalar sufficient condition for the comparison. -/
+theorem profile_comparison_of_countable_excess {k r : ℕ} (ho : Odd k) (hk : k + 1 = 2 * r)
+    {Γ : Set ℝ} {α : ℝ} (ha : α ∈ Set.Ioo (0 : ℝ) 1) (had : Admissible α Γ)
+    (h : CountableExcessBound) :
+    steklovEig k (symArcs α (k + 1)) ≤ steklovEig k Γ ∧
+      (steklovEig k Γ = steklovEig k (symArcs α (k + 1)) →
+        steklovEig k Γ = (r : ℝ) * oddCosInf α) :=
+  profile_comparison_of_reflection ho hk ha had (profileReflection_of_mirror
+    (fun _ _ _ hΓ => mirrorInequality_of_countable h hΓ.2.1))
+
+/-- The remaining geometric input identifies all cases of equality. -/
+theorem target_of_countable_excess_and_rigidity
+    (h : CountableExcessBound)
+    (hrigid : ∀ k r : ℕ, 3 ≤ k → Odd k → k + 1 = 2 * r →
+      ∀ α ∈ Set.Ioo (0 : ℝ) 1, ∀ Γ, Admissible α Γ →
+      steklovEig k Γ = (r : ℝ) * oddCosInf α →
+        ∃ ϕ : ℝ, volume (Γ \ rotSet ϕ (symArcs α (k + 1))) = 0 ∧
+          volume (rotSet ϕ (symArcs α (k + 1)) \ Γ) = 0) : Target :=
+  target_of_mirror_and_rigidity (fun _ _ _ had =>
+    mirrorInequality_of_countable h had.2.1) hrigid
+
+#print axioms halfEstimate_interval
+#print axioms halfSeries_tail_deficit
+#print axioms halfEstimate_tails
+#print axioms balanced_excess
+#print axioms pairSeries_excess
+#print axioms orderedOdd_excess
+#print axioms mirrorInequality_of_countable
+#print axioms target_of_countable_excess_and_rigidity
+
 /-- A finite-vector alternative to the interior concavity assumption.
 The grids may be chosen on any unbounded sequence of scales. -/
 theorem target_of_cofinal_grids
