@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 60 targets (6 batches × 10) · **Screened:** 26 December 2026, 05:45–05:58 CET.
+**Branch:** main · **Register:** 70 targets (7 batches × 10) · **Screened:** 26 December 2026, 05:45–06:00 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 60 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 70 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -110,9 +110,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 59 | [The Andrews-Curtis conjecture.](https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture)<br>`AndrewsCurtis.andrews_curtis_conjecture` | 91/100 | 83 | `AndrewsCurtis.andrews_curtis_conjecture` | Yes | Free-group word normal forms |
 | 60 | [Quantum unique ergodicity conjecture](https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture)<br>`wp-quantum-unique-ergodicity-conjecture` | 94/100 | 105 | `OMA.S_wp_quantum_unique_ergodicity_conjecture.main` | Yes | Measureman and spectral measures; no proved attachment |
 
+### Batch 07 — screened 26 December 2026, 06:00 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 61 | [A degree-four sum-of-squares bound for Paley cliques](https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique)<br>`randomstrasse28-degree-four-sos-paley-clique` | 92/100 | 56 | `OMA.S_randomstrasse28_degree_four_sos_paley_clique.main` | None listed | Paley Fourier / moment Gram and sum-of-squares machinery |
+| 62 | [The exact value of the Ramsey number R(3,10)](https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057)<br>`the-exact-value-of-the-ramsey-number-r-3-10-p-0057` | 92/100 | 56 | `OMA.S_the_exact_value_of_the_ramsey_number_r_3_10_p_0057.main` | Yes | Exact finite graph verification / SAT certificates |
+| 63 | [Alaoglu–Erdős Prime-Ratio Conjecture](https://lefttosolve.com/p/ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture)<br>`ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | 91/100 | 54 | `ColossallyAbundantNumber.alaoglu_erdos_colossally_abundant_prime_ratio_conjecture` | Yes | Divisor extremal geometry / prime-ratio transitions |
+| 64 | [Erdős Problem 661](https://lefttosolve.com/p/Erdos661.erdos_661)<br>`Erdos661.erdos_661` | 94/100 | 80 | `Erdos661.erdos_661` | Yes | Distance Gram / arithmetic lattice configurations |
+| 65 | [Erdős Problem 203](https://lefttosolve.com/p/Erdos203.erdos_203)<br>`Erdos203.erdos_203` | 94/100 | 59 | `Erdos203.erdos_203` | Yes | Finite combinatorics / counting and structural reductions |
+| 66 | [Rational distance problem](https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem)<br>`RationalDistanceProblem.rational_distance_problem` | 92/100 | 72 | `RationalDistanceProblem.rational_distance_problem` | Yes | Rational squared-distance arithmetic |
+| 67 | [Tournament Anti-Sidorenko (TAS) Trees Conjecture (Tournamenton limit version).](https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton)<br>`SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | 94/100 | 60 | `SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton` | Yes | Graphon integration / measure and finite-to-limit transport |
+| 68 | [Normality of Irrational Algebraic Numbers Variant: irrational algebraic absolutely normal](https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal)<br>`AlgebraicNormality.irrational_algebraic_absolutely_normal` | 91/100 | 95 | `AlgebraicNormality.irrational_algebraic_absolutely_normal` | Yes | Royal Court and digit density; no proved attachment |
+| 69 | [Babai–Seress Conjecture (Conjecture 1.7)](https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture)<br>`BabaiSeressConjectures.babai_seress_conjecture` | 91/100 | 63 | `BabaiSeressConjectures.babai_seress_conjecture` | Yes | Finite group word metrics / Cayley structures |
+| 70 | [Chern's conjecture (affine geometry)](https://lefttosolve.com/p/wp-chern-s-conjecture-affine-geometry)<br>`wp-chern-s-conjecture-affine-geometry` | 93/100 | 96 | `OMA.S_wp_chern_s_conjecture_affine_geometry.main` | Yes | Affine geometry and Euler characteristic; exploratory only |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 60 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 70 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -126,4 +141,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **07** (entries 61–70).
+Next batch: **08** (entries 71–80).
