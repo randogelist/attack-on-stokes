@@ -104,14 +104,44 @@ MixedPrefix. Its r3 build covers the following results.
 The [paper derivation](SLICE_SCALAR_RAPID_B-TIER.txt) gives the two
 constructions and the precise boundary of the new Lean work.
 
-| Independent native target | Scope of r1 |
-|---|---|
-| [Slice](EmporerAllDimensions/Spine/Slice.lean) | Constructs the average, a normalized extension and the zero-integral primitive. The candidate `slice_exists` has no analytic premises. |
-| [ScalarRapid](EmporerAllDimensions/Spine/ScalarRapid.lean) | Constructs a sampling retraction, a compact partition of unity, continuous series operators and an isomorphism criterion. The candidate `scalar_of_windows` takes [WindowFourier.Data](EmporerAllDimensions/Spine/WindowFourier.lean) as input. |
+| Native target | Leaner 03 check | Scope |
+|---|---|---|
+| [Slice](EmporerAllDimensions/Spine/Slice.lean) | [r2 passed](https://github.com/randogelist/test/actions/runs/51965018875/job/160666739180) at [1e54fb0](https://github.com/randogelist/attack-on-stokes/commit/1e54fb0be8f35184a3e8ac048b601ca3b99db4fa) | `slice_exists` constructs the slice in every dimension. `solenoidal_split` gives the continuous linear field decomposition. |
+| [ScalarRapid](EmporerAllDimensions/Spine/ScalarRapid.lean) | [r4 passed](https://github.com/randogelist/test/actions/runs/51966115334/job/160670211586) at [7dabc56](https://github.com/randogelist/attack-on-stokes/commit/7dabc5682057e564765e0a1b6c7d117aa9170a32) | Sampling has a continuous linear section. The converse retraction is equivalent to `ScalarRapid d` for positive d. |
 
-The local Fourier chart, its numbered real coefficients and atoms, and
-the decay and growth bounds still need a Lean construction. The two
-targets share DomainPrefix r3 and can be checked independently.
+## From Euclidean fields to the two-torus
+
+[TorusTwo](EmporerAllDimensions/Spine/TorusTwo.lean) imports both modules.
+Leaner 03 completed [r1](https://github.com/randogelist/test/actions/runs/51967030901/job/160673151253)
+at [0c0994d](https://github.com/randogelist/attack-on-stokes/commit/0c0994d09216c84e934a5ead7e57cf1eafe549f6)
+with exit code 0 for `+EmporerAllDimensions.Spine.TorusTwo:leanArts`.
+Lean reported only `propext`, `Classical.choice` and `Quot.sound` for
+`split_surjection`, `iso_iff_scalar` and `intertwines_iff`.
+
+For d ≥ 2 the input consists of real divergence-free Schwartz fields on ℝᵈ.
+The output consists of smooth mean-zero divergence-free fields on 𝕋² with
+the uniform jet topology. The declarations belong to
+`EmporerAllDimensions.TorusTwo`.
+
+| Declaration | Statement |
+|---|---|
+| `periodic` | Continuous linear equivalence of periodic data on 𝕋ᵈ and 𝕋². |
+| `split_surjection` | The continuous linear maps P = `toTorus` and J = `fromTorus` satisfy P(J(v)) = v for every torus datum. P is onto and J is injective. |
+| `nonzero_kernel` | Some nonzero Euclidean field projects to zero. This particular P cannot have a two-sided inverse. |
+| `iso_iff_scalar`, `iso_iff_retract` | Existence of a full continuous linear equivalence is equivalent to `ScalarRapid d`, or equivalently to `ScalarBridge.Retract d`. |
+| `intertwines_iff` | For given evolution maps, projected outputs must agree on each input fibre and agree with the specified torus evolution on lifted data. Together these conditions suffice. |
+
+P reads one scalar potential in the solenoidal splitting and samples it
+at the positive integer points of the first axis. Torus synthesis uses the
+resulting rapid sequence. J reverses these steps by bump interpolation and
+field assembly. A scalar bump supported within distance 1/2 of the origin
+has value one at zero but vanishes at every sampling point. Its assembled
+field witnesses the nonzero kernel.
+
+The local chart, coefficients, atoms and bounds in
+[WindowFourier.Data](EmporerAllDimensions/Spine/WindowFourier.lean) would
+supply the scalar hypothesis via `iso_of_windows`. Their construction and
+the two evolution conditions for Navier–Stokes remain separate obligations.
 
 ## Assembly
 
