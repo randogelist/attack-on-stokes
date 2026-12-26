@@ -23,9 +23,11 @@ import Spine.GridSecants
 import Spine.InteriorConcavity
 import Spine.Inventory
 import Spine.Lower
+import Spine.MatrixCurvature
 import Spine.MatrixWitness
 import Spine.MeshConcavity
 import Spine.MeshLimit
+import Spine.MidpointRegion
 import Spine.MinMax
 import Spine.MirrorBound
 import Spine.ModeTrial
