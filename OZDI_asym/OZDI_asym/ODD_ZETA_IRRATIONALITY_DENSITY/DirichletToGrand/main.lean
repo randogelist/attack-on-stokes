@@ -130,6 +130,52 @@ theorem selected_grand_iff_square_index
     (GrandRHTaylorEquivalence.noRightZeroTaylorControl_of_continuation A P.continuation disk)).trans
       (square_index_iff_residualBound P boundary).symm
 
+/-- Allow all exponential thresholds instead of the fixed linear one.
+The choice of block can depend on the factor and threshold. -/
+def SquareRateIndex (G : LanglandsFamily) (A : AutomorphicData) (R : G.Datum → Row A) : Prop :=
+  OnResidual G A R (fun d => SquareRates (shortLaguerre A d))
+
+theorem square_rates_iff_residualBound {R : G.Datum → Row A}
+    (P : PrimeCayleyContinuationInputs A) :
+    SquareRateIndex G A R ↔ ResidualBound G A R := by
+  have he (d : A.Datum) := rates_iff_finite P d
+    (Disk.pole_expansion (P.continuation.analytic d) (P.continuation.centerNonzero d))
+  constructor
+  · intro test g hg i hi
+    exact (he ((R g).factor i)).mp (test g hg i hi)
+  · intro bound g hg i hi
+    exact (he ((R g).factor i)).mpr (bound g hg i hi)
+
+theorem selected_grand_iff_square_rates
+    (hd : FullDirichlet) (R : selectedFamilies.grand.Datum → Row A)
+    (completion : ∀ g, ¬ Supported (selectedFamilies.grand.nontrivialZero g) →
+      Nonempty (GrandReadout.Completed (selectedFamilies.grand.nontrivialZero g)))
+    (rows : ExactRows selectedFamilies.grand A R)
+    (P : PrimeCayleyContinuationInputs A)
+    (disk : GrandRHTaylorEquivalence.ContinuationDiskExactness A P.continuation) :
+    TheEndOfRH.GRAND_RH selectedFamilies.grand ↔ SquareRateIndex selectedFamilies.grand A R :=
+  (selected_grand_iff_residual hd R completion rows P
+    (GrandRHTaylorEquivalence.noRightZeroTaylorControl_of_continuation A P.continuation disk)).trans
+      (square_rates_iff_residualBound P).symm
+
+def DiagonalIndex (G : LanglandsFamily) (A : AutomorphicData) (R : G.Datum → Row A) : Prop :=
+  OnResidual G A R (fun d => DiagonalBlocks (shortLaguerre A d))
+
+theorem diagonal_iff_residualBound {R : G.Datum → Row A}
+    (P : PrimeCayleyContinuationInputs A) :
+    DiagonalIndex G A R ↔ ResidualBound G A R := by
+  rw [← square_rates_iff_residualBound P]
+  constructor
+  · intro test g hg i hi
+    exact (diagonal_iff_rates _).mp (test g hg i hi)
+  · intro test g hg i hi
+    exact (diagonal_iff_rates _).mpr (test g hg i hi)
+
+#print axioms diagonal_iff_residualBound
+
+#print axioms square_rates_iff_residualBound
+#print axioms selected_grand_iff_square_rates
+
 #print axioms Disk.pole_expansion
 #print axioms laguerre_six
 #print axioms bounded_six

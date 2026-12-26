@@ -1,5 +1,6 @@
 import OZDI_asym.ODD_ZETA_IRRATIONALITY_DENSITY.DirichletToGrand.Spine.Leading
 import Mathlib.Analysis.Complex.Liouville
+import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Calculus.LogDeriv
@@ -69,7 +70,7 @@ private theorem deflate {F : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
         (analyticAt_id.sub analyticAt_const).pow q
       apply ((hf z hzr).div hd hqz).congr
       filter_upwards [show ∀ᶠ w in 𝓝 z, w ≠ a from isOpen_ne.mem_nhds hza] with w hw
-      simp only [G, if_neg hw]
+      simp only [G, if_neg hw, Pi.div_apply]
   have hg0 : G 0 ≠ 0 := by
     intro h
     apply h0
@@ -86,26 +87,28 @@ private theorem remainder {F : ℂ → ℂ} {r : ℝ} (hr : 0 < r)
   have ha : AnalyticOnNhd ℂ f (closedBall 0 r) := hf.deriv.div hf hne
   have hd : DiffContOnCl ℂ (deriv f) (ball 0 r) :=
     ha.deriv.differentiableOn.diffContOnCl_ball (by exact Set.Subset.rfl)
-  obtain ⟨M, hM⟩ := isCompact_sphere.exists_bound_of_continuousOn
+  obtain ⟨M, hM⟩ := (isCompact_sphere (0 : ℂ) r).exists_bound_of_continuousOn
     (hd.continuousOn_ball.mono sphere_subset_closedBall)
   have bound (k : ℕ) : |(logarithmicTaylor F (k+1)).re / (r⁻¹)^(k+2)| ≤
       (M * r ^ 2) / ((k : ℝ) + 1) := by
     have h := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k hr hd hM
     rw [abs_div, abs_of_pos (pow_pos (inv_pos.mpr hr) _)]
-    apply (div_le_div_of_nonneg_right (Complex.abs_re_le_norm _) (by positivity)).trans
+    refine (div_le_div_of_nonneg_right (Complex.abs_re_le_norm _)
+      (show 0 ≤ (r⁻¹) ^ (k+2) by positivity)).trans ?_
     unfold logarithmicTaylor
     rw [iteratedDeriv_succ', norm_div, Complex.norm_natCast, Nat.factorial_succ,
       Nat.cast_mul, Nat.cast_add, Nat.cast_one]
     change ‖iteratedDeriv k (deriv f) 0‖ / _ / _ ≤ _
-    apply (div_le_div_of_nonneg_right
-      (div_le_div_of_nonneg_right h (by positivity)) (by positivity)).trans
+    refine (div_le_div_of_nonneg_right
+      (div_le_div_of_nonneg_right h (show 0 ≤ ((k : ℝ) + 1) * (k.factorial : ℝ) by positivity))
+      (show 0 ≤ (r⁻¹) ^ (k+2) by positivity)).trans ?_
     apply le_of_eq
     rw [inv_pow, pow_add]
     have hn : (0 : ℝ) < k.factorial := by positivity
     field_simp <;> ring
   have hlim : Tendsto (fun n : ℕ => 2 * (M*r^2) / (n : ℝ)) atTop (𝓝 0) :=
     tendsto_natCast_atTop_atTop.const_div_atTop _
-  apply squeeze_zero_norm' _ hlim
+  refine squeeze_zero_norm' ?_ hlim
   filter_upwards [eventually_ge_atTop 2] with n hn
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [Nat.add_comm 2 k, show k+2-1 = k+1 by omega, Real.norm_eq_abs]
@@ -156,9 +159,10 @@ private theorem factor_coeff {F G : ℂ → ℂ} {a : ℂ} {r : ℝ} {q : ℕ} (
       have hne : 1 - w/a ≠ 0 := sub_ne_zero.mpr fun h => by
         rw [← h, norm_one] at hwa
         exact lt_irrefl _ hwa
-      have hid : 1 - w / a = -(w-a) / a := by field_simp <;> ring
+      have hid : 1 - w / a = -(w-a) / a := by field_simp; ring
       rw [hid]
-      field_simp <;> ring
+      field_simp
+      ring
     simp only [sub_zero, FormalMultilinearSeries.coeff_ofScalars, smul_eq_mul] at hw ⊢
     rw [deq]
     have hs := hw.sub hgeo
