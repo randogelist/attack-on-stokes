@@ -26,7 +26,7 @@ structure SunArcEquations (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop where
 
 structure SunArcSystem (d a τ k : ℝ) (u z : ℝ → ℝ) : Prop
     extends SunArcEquations d a τ k u z where
-  dual : SunDualData (sunGapMeasure d a) sunD (sunC d) (sunSlopeDiff d z) k
+  dual : 0 < d → SunDualData (sunGapMeasure d a) sunD (sunC d) (sunSlopeDiff d z) k
 
 theorem SunArcSystem.zero_gap {d a τ k : ℝ} {u z : ℝ → ℝ}
     (h : SunArcSystem d a τ k u z) : d = 0 := by
@@ -35,7 +35,7 @@ theorem SunArcSystem.zero_gap {d a τ k : ℝ} {u z : ℝ → ℝ}
   have ht : SunArcTrace d a τ u z :=
     ⟨hd, h.width, h.separated, h.threshold, h.continuous, h.monotone,
       h.left, h.right, h.mean, h.integrable, h.primitive⟩
-  exact (ht.impossible_of_log h.scale h.nonnegative h.equation h.dual).elim
+  exact (ht.impossible_of_log h.scale h.nonnegative h.equation (h.dual hd)).elim
 
 theorem SunArcSystem.equal_widths {a b τ k α : ℝ} {u z : ℝ → ℝ}
     (h : SunArcSystem (a-b) a τ k u z) (hlen : a + b = Real.pi * α) :

@@ -817,7 +817,7 @@ theorem target_of_sun_stationarity (hex : SunFirstAttainment) (hst : SunFirstSta
 #print axioms sun_full_of_stationarity
 #print axioms target_of_sun_stationarity
 
-/-- The optimizer equations before the dual inequality. The last three
+/-- The optimizer equations before the dual inequality. The last two
 clauses concern integrability and a one-sided Fourier bound on a single pair
 of opposite intervals. -/
 def SunFirstProfiles : Prop :=
@@ -826,13 +826,14 @@ def SunFirstProfiles : Prop :=
     ∃ a b β τ k : ℝ, ∃ u z : ℝ → ℝ, a + b = Real.pi * α ∧
       SunArcMoments E a b β ∧ SunArcEquations (a-b) a τ k u z ∧
       k * steklovEig 1 E = Real.pi ∧
-      SunRowIntegrable (sunGapMeasure (a-b) a) sunD (sunC (a-b)) (sunSlopeDiff (a-b) z) ∧
       SunOddIntegrable (a-b) a (sunNeg (sunSlopeDiff (a-b) z)) ∧
       SunSineExhaustion (a-b) a (sunNeg (sunSlopeDiff (a-b) z))
 
 theorem sun_stationarity_of_profiles (h : SunFirstProfiles) : SunFirstStationarity := by
   intro α ha E had hmin
-  obtain ⟨a,b,β,τ,k,u,z,hlen,hm,he,hk,hr,hi,hA⟩ := h α ha E had hmin
+  obtain ⟨a,b,β,τ,k,u,z,hlen,hm,he,hk,hi,hA⟩ := h α ha E had hmin
+  refine ⟨a,b,β,τ,k,u,z,hlen,hm,he,?_⟩
+  intro hd
   have hs := mul_pos Real.pi_pos ha.1
   have hπ : Real.pi * α < Real.pi := by
     simpa only [mul_one] using mul_lt_mul_of_pos_left ha.2 Real.pi_pos
@@ -841,7 +842,7 @@ theorem sun_stationarity_of_profiles (h : SunFirstProfiles) : SunFirstStationari
     hk.ge.trans (mul_le_mul_of_nonneg_left (hmin _ (sun_middle_window ha)) he.scale.le)
   have hb := sun_odd_bound_of_sine he.order hs ha' hπ he.scale hl hi hA
   have hu := sun_dual_of_odd_test he.order he.width.le (ha'.trans hπ.le) hi hb
-  exact ⟨a,b,β,τ,k,u,z,hlen,hm,he,hr,hu⟩
+  exact ⟨he.rows hd (ha'.trans hπ.le) hi, hu⟩
 
 theorem sun_full_of_profiles (hex : SunFirstAttainment) (h : SunFirstProfiles) :
     CX_SUN_1_FULL :=
@@ -856,5 +857,10 @@ theorem target_of_sun_profiles (hex : SunFirstAttainment) (h : SunFirstProfiles)
 #print axioms sun_stationarity_of_profiles
 #print axioms sun_full_of_profiles
 #print axioms target_of_sun_profiles
+
+#print axioms SunArcSystem.equal_widths
+#print axioms sun_sine_polynomial
+#print axioms sun_odd_bound_of_sine
+#print axioms SunArcEquations.rows
 
 end SteklovOdd
