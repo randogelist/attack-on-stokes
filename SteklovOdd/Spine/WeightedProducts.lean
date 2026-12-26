@@ -59,6 +59,7 @@ theorem weighted_trig_block {w : ℝ → ℝ} {i j : ℕ} (hij : i ≤ j)
   have c₂ := ps.symm.trans hp₂
   have c₃ := mc.symm.trans hm₁
   have c₄ := ms.symm.trans hm₂
+  simp only [Pi.mul_apply] at c₁ c₂ c₃ c₄
   exact ⟨by linarith only [c₁, c₃], by linarith only [c₁, c₃],
     by linarith only [c₂, c₄], by linarith only [c₂, c₄]⟩
 
