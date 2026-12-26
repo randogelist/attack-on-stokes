@@ -98,7 +98,14 @@ private theorem wx_trace_bound (p : TrigPoly) :
   rw [hr]
   have h := le_add_of_nonneg_right (a := (∑ n ∈ S, radialCoeff p x n)^2)
     (sq_nonneg (∑ n ∈ S, tangentialCoeff p x n))
-  simpa only [wxPair, pow_two, Finset.sum_mul, Finset.mul_sum, Finset.sum_add_distrib] using h
+  have hs (a : ℕ → ℝ) : (∑ n ∈ S, a n)^2 = ∑ n ∈ S, ∑ m ∈ S, a n * a m := by
+    rw [pow_two, Finset.sum_mul]
+    refine Finset.sum_congr rfl ?_
+    intro n _
+    rw [Finset.mul_sum]
+  refine h.trans (le_of_eq ?_)
+  rw [hs, hs]
+  simp only [wxPair, Finset.sum_add_distrib]
 
 namespace WXCut
 
@@ -196,7 +203,7 @@ private theorem small_ray (hq : 0 < q) (i : Fin (k+1)) (j : ℕ) :
   have hc := continuous_angularEnergy (C.p j)
   obtain ⟨x, _, hx⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr hab.le) hc.continuousOn
   refine ⟨x, (le_div_iff₀ (sub_pos.mpr hab)).mpr ?_⟩
-  have hi := intervalIntegral.integral_mono_on hab.le
+  have hi := intervalIntegral.integral_mono_on (μ := volume) hab.le
     (f := fun _ => angularEnergy (C.p j) x) intervalIntegrable_const
     (hc.intervalIntegrable _ _) (fun y hy => hx hy)
   rw [intervalIntegral.integral_const, smul_eq_mul, mul_comm] at hi

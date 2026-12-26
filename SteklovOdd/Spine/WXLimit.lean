@@ -25,7 +25,7 @@ theorem WXCut.vanish_of_improvement {k : ℕ} {Γ : Set ℝ} {α q : ℝ} (C : W
     (Eventually.of_forall (fun j => C.cellEnergy_nonneg hq j i)) ?_
   filter_upwards [hr, he] with j hj hle
   have hu : C.cellMass j i ≤ C.cellWidth (C.z j) i.val*c/Real.pi * C.cellEnergy j i :=
-    wx_cell_bound_of_rate hm (C.p j) (C.cutPoint_lt hq (C.z j) i.val)
+    wx_cell_bound_of_rate (C.p j) (C.cutPoint_lt hq (C.z j) i.val)
       (C.cell_halfWeight hm hq (C.z j) i.val) (C.cell_zero j i) hc hj
   have hu' := hu.trans (mul_le_mul_of_nonneg_right
     (div_le_div_of_nonneg_right (show C.cellWidth (C.z j) i.val*c < p from hle).le Real.pi_pos.le)

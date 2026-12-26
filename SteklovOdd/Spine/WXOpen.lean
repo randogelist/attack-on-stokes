@@ -60,34 +60,45 @@ private theorem wxExt_pos {M : ℕ} {v : Fin M → ℝ} (hv : v ≠ 0) :
     rw [wxExt, dif_pos i.isLt]
     exact mul_pos (Nat.cast_pos.mpr (Nat.succ_pos _)) (sq_pos_of_ne_zero hi)
 
-set_option maxHeartbeats 1200000 in
-/-- Hold the physical test fixed. The difference from the moving test
-is bounded by an unweighted integral on the fixed half-period. -/
-private theorem wx_mass_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b : ℝ}
-    (hab : a < b) {M : ℕ} (v : Fin M → ℝ) (A d : ℝ)
-    (h : halfMass (sectorWeight Γ a b) (fun x => halfSeries (wxExt v) M x - d) <
-      A * halfCost (wxExt v) M) :
-    ∀ᶠ z : (ℝ × ℝ) × (Fin M → ℝ) in 𝓝 ((a,b),v),
-      halfMass (sectorWeight Γ z.1.1 z.1.2) (fun x => halfSeries (wxExt z.2) M x - d) <
-        A * halfCost (wxExt z.2) M := by
-  let Z := (ℝ × ℝ) × (Fin M → ℝ)
-  let z₀ : Z := ((a,b),v)
-  let P (z : Z) := z.1.1
-  let Q (z : Z) := z.1.2
+private theorem wx_variation {w : ℝ → ℝ} {t : ℝ} (hw : HalfWeight w t)
+    {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) :
+    (∫ x in (0 : ℝ)..Real.pi, w x * f x) ≤
+      (∫ x in (0 : ℝ)..Real.pi, w x * g x) +
+        ∫ x in (0 : ℝ)..Real.pi, |f x - g x| := by
+  have hi := hw.integrable.mul_continuousOn hg.continuousOn
+  have hj := (hf.sub hg).abs.intervalIntegrable (0 : ℝ) Real.pi (μ := volume)
+  rw [← intervalIntegral.integral_add hi hj]
+  refine intervalIntegral.integral_mono_on Real.pi_pos.le
+    (hw.integrable.mul_continuousOn hf.continuousOn) (hi.add hj) ?_
+  intro x hx
+  have hh := (mul_le_mul_of_nonneg_left (le_abs_self (f x - g x))
+    (hw.bounds x hx).1).trans (mul_le_of_le_one_left (abs_nonneg _) (hw.bounds x hx).2)
+  rw [mul_sub] at hh
+  exact sub_le_iff_le_add'.mp hh
+
+private theorem wx_cont_int {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z]
+    [LocallyCompactSpace Z] {f : Z → ℝ → ℝ} (hf : Continuous (Function.uncurry f)) :
+    Continuous (fun z : Z => ∫ x in (0 : ℝ)..Real.pi, f z x) := by
+  have hc := continuous_parametric_integral_of_continuous (μ := volume)
+    (s := Icc (0 : ℝ) Real.pi) (f := f) hf isCompact_Icc
+  simpa only [intervalIntegral.integral_of_le Real.pi_pos.le, integral_Icc_eq_integral_Ioc] using hc
+
+set_option maxHeartbeats 600000 in
+private theorem wx_move {Γ : Set ℝ} (hm : MeasurableSet Γ)
+    {Z : Type} [TopologicalSpace Z] [FirstCountableTopology Z] [LocallyCompactSpace Z]
+    {P Q B : Z → ℝ} {z₀ : Z} {f : Z → ℝ → ℝ}
+    (hp : Continuous P) (hq : Continuous Q) (hB : Continuous B)
+    (hf : Continuous (Function.uncurry f)) (hab : P z₀ < Q z₀)
+    (h : (∫ x in (0 : ℝ)..Real.pi, sectorWeight Γ (P z₀) (Q z₀) x * f z₀ x) < B z₀) :
+    ∀ᶠ z in 𝓝 z₀, (∫ x in (0 : ℝ)..Real.pi, sectorWeight Γ (P z) (Q z) x * f z x) < B z := by
   let R (z : Z) (x : ℝ) := P z + (Q z-P z)/Real.pi*x
-  let f (z : Z) (x : ℝ) := (halfSeries (wxExt z.2) M x - d)^2
-  let g (y : ℝ) := (halfSeries (wxExt v) M ((y-a)/((b-a)/Real.pi)) - d)^2
+  let g (y : ℝ) := f z₀ ((y-P z₀)/((Q z₀-P z₀)/Real.pi))
+  have hfc (z : Z) : Continuous (f z) := hf.comp (continuous_const.prodMk continuous_id)
+  have hg : Continuous g := (hfc z₀).comp ((continuous_id.sub continuous_const).div_const _)
   let F (y : ℝ) := ∫ t in (0 : ℝ)..y, diskDensity Γ t * g t
   let I (z : Z) := Real.pi / (Q z-P z) * (F (Q z) - F (P z))
   let E (z : Z) (x : ℝ) := |f z x - g (R z x)|
   let J (z : Z) := ∫ x in (0 : ℝ)..Real.pi, E z x
-  let B (z : Z) := A * halfCost (wxExt z.2) M
-  have hp : Continuous P := continuous_fst.comp continuous_fst
-  have hq : Continuous Q := continuous_snd.comp continuous_fst
-  have hv : Continuous (fun z : Z => wxExt z.2) := wxExt_cont.comp continuous_snd
-  have hg : Continuous g :=
-    (((continuous_halfSeries (wxExt v) M).comp
-      ((continuous_id.sub continuous_const).div_const _)).sub continuous_const).pow 2
   have hF : Continuous F :=
     intervalIntegral.continuous_primitive (diskDensity_mul_integrable hm hg) 0
   have hI : ContinuousAt I z₀ :=
@@ -96,25 +107,10 @@ private theorem wx_mass_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b : ℝ}
   have hR : Continuous (Function.uncurry R) :=
     (hp.comp continuous_fst).add ((((hq.sub hp).comp continuous_fst).div_const _).mul
       continuous_snd)
-  have hf : Continuous (Function.uncurry f) := by
-    unfold Function.uncurry f halfSeries
-    refine (Continuous.sub (continuous_finsetSum _ ?_) continuous_const).pow 2
-    intro i _
-    exact ((continuous_apply i).comp (hv.comp continuous_fst)).mul
-      (Real.continuous_cos.comp (continuous_const.mul continuous_snd))
   have hE : Continuous (Function.uncurry E) := (hf.sub (hg.comp hR)).abs
-  have hJ : Continuous J := by
-    have hc := continuous_parametric_integral_of_continuous (μ := volume)
-      (s := Icc (0 : ℝ) Real.pi) (f := E) hE isCompact_Icc
-    simpa only [J, intervalIntegral.integral_of_le Real.pi_pos.le, integral_Icc_eq_integral_Ioc]
-      using hc
-  have hB : Continuous B := by
-    unfold B halfCost
-    exact continuous_const.mul (continuous_const.mul
-      (continuous_finsetSum _ fun i _ => continuous_const.mul (((continuous_apply i).comp hv).pow 2)))
+  have hJ : Continuous J := wx_cont_int hE
   have he (x : ℝ) : g (R z₀ x) = f z₀ x := by
-    change (halfSeries (wxExt v) M (((a + (b-a)/Real.pi*x)-a)/((b-a)/Real.pi)) - d)^2 =
-      (halfSeries (wxExt v) M x - d)^2
+    unfold g R
     rw [add_sub_cancel_left, mul_div_cancel_left₀ _ (div_pos (sub_pos.mpr hab) Real.pi_pos).ne']
   have hi (z : Z) (hz : P z < Q z) :
       I z = ∫ x in (0 : ℝ)..Real.pi, sectorWeight Γ (P z) (Q z) x * g (R z x) :=
@@ -130,21 +126,38 @@ private theorem wx_mass_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b : ℝ}
   rw [hi z hpq] at hz
   obtain ⟨_, hw⟩ := wx_open_weight hm hpq
   have hr : Continuous (R z) := continuous_const.add (continuous_const.mul continuous_id)
-  have hez : Continuous (E z) :=
-    hE.comp (continuous_const.prodMk continuous_id)
-  have hi₁ := hw.integrable.mul_continuousOn (hg.comp hr).continuousOn
-  have hi₂ := hez.intervalIntegrable (0 : ℝ) Real.pi (μ := volume)
-  unfold J at hz
-  rw [← intervalIntegral.integral_add hi₁ hi₂] at hz
-  refine lt_of_le_of_lt ?_ hz
-  refine intervalIntegral.integral_mono_on Real.pi_pos.le
-    (hw.sq_int ((continuous_halfSeries (wxExt z.2) M).sub continuous_const))
-    (hi₁.add hi₂) ?_
-  intro x hx
-  have hh := (mul_le_mul_of_nonneg_left (le_abs_self (f z x - g (R z x)))
-    (hw.bounds x hx).1).trans (mul_le_of_le_one_left (abs_nonneg _) (hw.bounds x hx).2)
-  rw [mul_sub] at hh
-  exact sub_le_iff_le_add'.mp hh
+  exact (wx_variation hw (hfc z) (hg.comp hr)).trans_lt hz
+
+set_option maxHeartbeats 1200000 in
+/-- Hold the physical test fixed. The difference from the moving test
+is bounded by an unweighted integral on the fixed half-period. -/
+private theorem wx_mass_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b : ℝ}
+    (hab : a < b) {M : ℕ} (v : Fin M → ℝ) (A d : ℝ)
+    (h : halfMass (sectorWeight Γ a b) (fun x => halfSeries (wxExt v) M x - d) <
+      A * halfCost (wxExt v) M) :
+    ∀ᶠ z : (ℝ × ℝ) × (Fin M → ℝ) in 𝓝 ((a,b),v),
+      halfMass (sectorWeight Γ z.1.1 z.1.2) (fun x => halfSeries (wxExt z.2) M x - d) <
+        A * halfCost (wxExt z.2) M := by
+  let Z := (ℝ × ℝ) × (Fin M → ℝ)
+  let z₀ : Z := ((a,b),v)
+  let P (z : Z) := z.1.1
+  let Q (z : Z) := z.1.2
+  let f (z : Z) (x : ℝ) := (halfSeries (wxExt z.2) M x - d)^2
+  let B (z : Z) := A * halfCost (wxExt z.2) M
+  have hp : Continuous P := continuous_fst.comp continuous_fst
+  have hq : Continuous Q := continuous_snd.comp continuous_fst
+  have hv : Continuous (fun z : Z => wxExt z.2) := wxExt_cont.comp continuous_snd
+  have hf : Continuous (Function.uncurry f) := by
+    unfold Function.uncurry f halfSeries
+    refine (Continuous.sub (continuous_finsetSum _ ?_) continuous_const).pow 2
+    intro i _
+    exact ((continuous_apply i).comp (hv.comp continuous_fst)).mul
+      (Real.continuous_cos.comp (continuous_const.mul continuous_snd))
+  have hB : Continuous B := by
+    unfold B halfCost
+    exact continuous_const.mul (continuous_const.mul
+      (continuous_finsetSum _ fun i _ => continuous_const.mul (((continuous_apply i).comp hv).pow 2)))
+  exact wx_move hm (z₀ := z₀) hp hq hB hf hab h
 
 private theorem wx_head_near {Γ : Set ℝ} (hm : MeasurableSet Γ) {a b c A : ℝ}
     (hab : a < b) (hca : c < A) (hr : WXRate (sectorWeight Γ a b) c) (M : ℕ) :

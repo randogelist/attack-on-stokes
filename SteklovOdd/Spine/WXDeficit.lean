@@ -8,7 +8,7 @@ namespace SteklovOdd
 
 open Set Filter Topology MeasureTheory OMA.S_disk_minimization_conjecture_odd_stecklov_neumann
 
-theorem wx_cell_bound_of_rate {Γ : Set ℝ} (hm : MeasurableSet Γ) (p : TrigPoly)
+theorem wx_cell_bound_of_rate {Γ : Set ℝ} (p : TrigPoly)
     {a b t c : ℝ} (hab : a < b) (hw : HalfWeight (sectorWeight Γ a b) t)
     (hz : (∫ x in a..b, diskDensity Γ x * trigEval p x) = 0)
     (hc : 0 ≤ c) (hr : ∀ (v : ℕ → ℝ) (N : ℕ), ∃ d : ℝ,
