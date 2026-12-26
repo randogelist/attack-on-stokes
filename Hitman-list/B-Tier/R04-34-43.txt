@@ -1,0 +1,113 @@
+HITMAN B-TIER | ROUND 4 | BATCH #34–43
+26 December 2026, 12:00 CET scheduled screening; processing completed after next wake. All ten root pages open and no active agent listed; exact-ID all-state GitHub PR title searches empty; proofs/<id>.lean and disproofs/<id>.lean on upstream main 404. No matching full root LTS/GH submission found; not a claim of worldwide absence. Paper/computational only, no Lean CI or external submission; MMSM goal unchanged. New developments relative to prior R3 files.
+
+===========================================================================
+
+#34 — LonelyRunnerConjecture.lonely_runner_conjecture
+Delta: Real-speed high-rational-rank slice; zonotope lattice-width closure
+Public root: https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture
+
+Let k distinct positive magnitudes w_i be the speed differences from the selected runner, with duplicates removed (the original target threshold is no larger). Let L={a∈Z^k:a·w=0} rank m and A an integral basis of L. L is saturated. Kronecker says the continuous orbit closure is the subtorus {x mod 1: Ax∈Z^m}. Map the good closed box B=[1/(k+1),1−1/(k+1)]^k by A to a full-dimensional affine zonotope Z in R^m. Surjective linear maps send interiors onto interiors. The lattice width of Z equals ((k−1)/(k+1)) min_{a∈L\{0}}||a||_1: the integer linear functionals on R^m correspond bijectively to relation vectors. Distinct strictly positive w imply min relation norm≥3, since norm1 implies zero speed and norm2 implies equal magnitudes or their sum zero. When m=0 use torus density; m=1 and k≥3 width>1, hence Z contains interior integer point; m=2 and k≥7 width≥9/4>1+2/√3, the planar flatness constant (Hurkens https://www.sciencedirect.com/science/article/pii/002437959090010A). Thus all real instances with at most TWO independent integer relations close, using known small-k result otherwise. More generally any relation lattice with min ||a||_1 > ((k+1)/(k−1))Flt(m) suffices. The exact integer H4 has m=k−1 and is not solved. Related literature https://arxiv.org/abs/2609.06259; no priority assertion. Literature candidate only: Wang–Xue preprint https://arxiv.org/abs/2612.28987 claims centrally symmetric flatness ≤m; if verified, any failing tuple has relation ℓ1≤m(k+1)/(k−1), integer case ≤k+1. No independent audit.
+
+OPEN: Low-rational-rank tuples, especially integer H4, and lattice widths in large rank.
+Next: Preindex relation lattice basis, zonotope width and interior Kronecker receiver.
+
+===========================================================================
+
+#35 — wp-supersingular-primes
+Delta: Large-sieve concentration for one-parameter Legendre curves
+Public root: https://lefttosolve.com/p/wp-supersingular-primes
+
+Fix integer λ≠0,1, E_λ:y²=x(x−1)(x−λ). For p≥5 let R_p⊂F_p be supersingular Legendre parameters (excluding singular 0,1). Auer–Top https://arxiv.org/abs/math/0106273 gives |R_p|=0 for p≡1 mod4 and 3h(−p) for p≡3 mod4; Nagoshi https://doi.org/10.1007/s10986-012-9157-5 gives first-moment scale Σ_{p≤X,p≡3(4)}h(−p) ≍ X^{3/2}/log X. By partial summation μ_X=Σ q_p ≍ √X/log X where q_p=|R_p|/p. Expand f_p(λ)=1_{R_p}(λ mod p)−q_p in nonzero frequencies a/p. Parseval gives Σ_a|c_{p,a}|²=q_p(1−q_p)≤q_p. Distinct reduced frequencies separated on circle ≥X^-2. Classical dual additive large sieve gives Σ_{λ=1}^H |Σ_{p≤X}f_p(λ)|²≪(H+X²)μ_X. Therefore exceptional fraction where |π_SS(E_λ,X)−μ_X|>μ_X/2 is O((1+X²/H)/μ_X)=O(log X/√X+X^{3/2}log X/H). All but o(H) parameters for H≥X^{3/2+ε} have desired two-sided order in this growing box. Finite singular and rational CM parameters removable (j-map degree six). Fixed bad primes 2,3 harmless. Stronger threshold than R3 CRT box, in a narrower 1D family; not fixed E. Literature inputs not Lean attached. Fixed Legendre arithmetic: SS p has full rational 2-torsion, p≡3 mod4; standard 2-divisibility criterion for (e_i,0) requires both root differences square. (0,0) never doubles, (1,0) doubles iff χ(1−λ)=+1, (λ,0) iff χ(λ)=+1 and χ(1−λ)=−1. Thus SS p≡3 mod8 require both χ=-1; SS p≡7 mod8 require not both −1. Exact projective 2-adic detector: A≡I mod2 at good prime. For k≥2 work mod2^{k+1}; if [A]^2=1 and A nonscalar mod4, Cayley–Hamilton gives tr(A)A scalar and some off-diagonal or diagonal difference v₂=1 ⇒ 2^k|tr(A). Conversely trace exactly0 implies nonscalar mod4 and [A]^2=1. For 2^k>2√X exact detection; actual 2-adic image may not full principal kernel, use image-specific counts. No distribution result.
+
+OPEN: Fixed individual non-CM curve at all sufficiently large X.
+Next: Preindex exact Legendre class-number mask and large-sieve norm bound; seek fixed-parameter estimate.
+
+===========================================================================
+
+#36 — wp-de-polignac-s-conjecture
+Delta: Syndetic recurrent prime extensions in every fixed residue class
+Public root: https://lefttosolve.com/p/wp-de-polignac-s-conjecture
+
+Use Banks–Freiberg–Turnage–Butterbaugh Theorem 1 https://arxiv.org/pdf/1311.7003 (admissible integer shifts, multiplier coprime to shifts). For fixed m choose k_m such that every admissible k_m-set has an m-subtuple realized infinitely often as consecutive primes. Choose D multiple of Q and every prime≤k_m. For each reduced a mod Q, define P_{m,a}(S): offsets a+D S+Q n for |S|=m recur as consecutive primes. Every k_m subset contains a successful edge for each a; admissible translates and gcd(Q,a+D s)=1 hold. Color m-subsets by their entire 2^{φ(Q)}-color truth vector. Finite hypergraph Ramsey threshold K=R_m(k_m;2^{φ(Q)}) gives on each K-set a monochromatic k_m-set whose vector must be all ones. Thus every K-set contains a pattern recurring in every fixed reduced residue class (not simultaneously for one n). Choose inclusion-maximal finite A⊂N with no such m-edge by successive additions, at most K−1 elements. For every x>max A, some B⊂A of size m−1 has common recurrent pattern B∪{x}. Then E_B={x−max B>0:B∪{x} common recurrent} yields finite translated cover of entire integer tail. For m=2 write P_D common recurrent gaps Dj: ∪_{a∈A}(a+P_D) covers tail. In any long interval length L, at least L/|A| elements of P_D in the interval widened by diameter A. So lower Banach density≥1/(K−1), and P_D syndetic; Q=1 requires only k_m. For m>2 fixed prefix family gives positive upper Banach density of an extension set, and van der Waerden gives arbitrarily long arithmetic progressions in one such extension set (finite prefix choices). No fixed individual even gap selected; not uniform over growing Q. Further: P_D common-gap index set is IP* (already finite IP_{K−1}*): for any K−1 positive increments the K increasing partial sums force some nonempty consecutive block sum in P_D. Hindman finite-sums theorem https://doi.org/10.1016/0097-3165(74)90023-5 partitions N into P_D and complement, forces an infinite sequence all of whose nonempty finite sums lie in P_D (complement impossible). All those scaled gaps recur in every reduced residue mod Q. This does not select a prescribed gap.
+
+OPEN: Single prescribed even gap, not a recurrent gap family.
+Next: Preindex maximal independent-set finite extension cover and fixed-gap selection.
+
+===========================================================================
+
+#37 — ReconstructionConjecture.reconstruction_conjecture
+Delta: Twin-block quotient controllability; unbounded card nullity
+Public root: https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture
+
+For a common card C, partition into twin classes T_i with identical external adjacency and each internally complete/empty. Q_ij=# neighbors in T_j of any vertex of T_i, so walk vectors A^j1 constant on classes, quotient W_Q=[1,Q1,…,Q^{r−1}1]. R3 generalized spectral resolvent gives Wᵀ(b−c)=0 for hypomorphic extension masks b,c (Hagos https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r12). If rank W_Q=r then counts |b∩T_i|=|c∩T_i|, and arbitrary within-class permutations are graph automorphisms, giving isomorphic extensions. No full vertex-level W rank required. Example: independent-part blowup of P5 with part sizes t·(1,1,3,1,5), t≥1; Q-walk matrix at t=1 rows [1,1,4,7,40]; [1,4,7,40,61]; [1,2,12,18,116]; [1,8,11,76,109]; [1,1,8,11,76]. Exact determinant −1104 (checked by Bareiss), scales −1104t^10. Nullity 11t−5 unbounded. Degree quotas alone may choose one endpoint-class vertex from T1 or T5 (same degree t) but A²1 different (4t² vs8t²), so quotient method distinguishes. More general integer receiver: augment W_Q with degree-class indicators; require no nonzero signed class-count vector in kernel satisfying |z_i|≤|T_i| and reconstructed quotas. Related https://www.combinatorics.org/ojs/index.php/eljc/article/view/v32i4p33. Not all decks.
+
+OPEN: Arbitrary cards lacking a controllable twin quotient; complete deck must eliminate all distinct balanced class-count masks.
+Next: Preindex equitable quotient walk operators and integer bounded null-mask test.
+
+===========================================================================
+
+#38 — wp-apex-graph
+Delta: Matching-polytope averaging gives global short-cycle exclusions
+Public root: https://lefttosolve.com/p/wp-apex-graph
+
+Let n,m,T,C count vertices, edges, triangles, 4-cycles and t_e,c_e local counts. R3 for near-perfect M: D(M)≤Σ_{e∈M}(t_e+c_e/2), Mader D≥m−4n+10+3⌊n/2⌋. For d-regular 6-connected K6-minor-free graphs d=6 or7 by Mader. If n even, x_e=1/d lies in perfect-matching polytope (degree sums1; odd cuts≥d by 6-edge-connectivity and parity if d=7). Edmonds/Balinski https://ftp.eecs.umich.edu/~pettie/matching/Balinski-establishing-the-matching-polytope.pdf. Thus some random distribution over perfect M has uniform marginals, and expectation gives 3T+2C≥d[(d−5)n/2+10]: d6 ≥3n+60, d7 ≥7n+70. If n odd, d=6; append dummy adjacent to all, x_dummy=1/n and original x=(n−1)/(6n). Odd proper cuts not containing dummy have mass≥(n−1)/n+|S|/n≥1; S=V orig mass1; complementary cuts same. Gives near-perfect M uniform marginals, hence 3T+2C≥3n+54n/(n−1). In particular closes regular graphs with smaller GLOBAL short-cycle count even if individual edges have many C4. General receiver: any feasible perfect/near-perfect matching fractional vector x with Σ_e x_e(t_e+c_e/2)<m−4n+10+3⌊n/2⌋ forces K6 minor, by matching-polytope integrality; odd n use augmented dummy graph, cost0 there. No proof every nonapex residual admits x.
+
+OPEN: Nonregular or short-cycle-dense residual; no global apex conclusion.
+Next: Preindex blossom LP dual to localize expensive matching edges and structure.
+
+===========================================================================
+
+#39 — wp-margulis
+Delta: Exact arithmetic stabilizer rank and free-action reduction
+Public root: https://lefttosolve.com/p/wp-margulis
+
+For ergodic A-invariant probability μ on SL_k/SL_k(Z), stabilizing diagonal entries are eigenvalues of integral unimodular matrices, hence a countable fixed universe. Each Fix(a) Borel A-invariant, μ=0/1; intersect countably many full-measure events to get ONE common discrete stabilizer H a.e. For Λ outside R3 excluded proper rational-coordinate decompositions, E={D real diagonal:D(QΛ)⊆QΛ} embeds in End_Q(QΛ), finite-dimensional commutative reduced Q-algebra. Any nontrivial idempotent projects onto proper coordinate span defined over QΛ, contradicting R3 covolume exclusion; hence E totally real number field degree d|k, QΛ dimension m=k/d over E, every embedding occurs m times. Order O={α:αΛ⊆Λ} is full Z-lattice (clear denominators), integral by characteristic polynomial. H=totally positive units O^×, since norm +1 and determinant norm^m; converse obvious. Dirichlet theorem for orders https://kconrad.math.uconn.edu/blurbs/gradnumthy/unittheorem.pdf yields EXACT rank(H)=d−1; log H spans block-scalar A_E. d=1 means free, d=k => regular and compact orbit by R3. For 1<d<k choose a∈H with d distinct embedding values by avoiding finite hyperplanes; charpoly f^m. Fix(a) countable disjoint closed C_G(a)-orbits: integer conjugacy labels g^-1ag, same conjugacy class iff same centralizer orbit, closed since local lifts g_n→g give integer matrices eventually constant. Ergodic μ supported on one. Positive block-determinant centralizer component C^+≅A_E×∏_σ SL_m(R); finite components reduce to one under connected A. Its arithmetic stabilizer commensurable with norm-one GL_m(O_E), derived intersection commensurable SL_m(O_E) by full lattice in E^m. Mod A_E compact fibre (positive units full lattice), quotient is product SL_m(R) by finite extension of derived arithmetic subgroup (normalized determinant adds finite index, units mod mth powers finite). Project μ to this Hilbert modular type quotient, invariant/ergodic for internal diagonal A' rank d(m−1)=k−d. A' stabilizer trivial a.e.: if projected a' fixes orbit then ca'∈H⊂A_E for some c∈A_E, hence a'=1. Thus composite singular-stabilizer case reduces to essentially free diagonal action on lower-rank arithmetic product with compact central torus fibres, not arbitrary low-rank H. Paper only; candidate Mathlib.NumberTheory.NumberField.Units.DirichletTheorem to inspect in native preindex.
+
+OPEN: Essentially free zero-entropy dynamics on original or Hilbert modular product.
+Next: Preindex diagonal field/order, exact rank and arithmetic centralizer quotient.
+
+===========================================================================
+
+#40 — wp-parshin-s-conjecture
+Delta: Rational diagonal motive factorization through curves closes all dimensions
+Public root: https://lefttosolve.com/p/wp-parshin-s-conjecture
+
+If smooth projective X admits rational diagonal decomposition Δ_X=Σ β_j∘α_j in Chow correspondences through smooth projective Y_j over finite field with arbitrary Tate twists, rational higher Chow functoriality gives id=Σ β_*α_* on CH_r(X,m)_Q. If every Y_j satisfies Parshin, RHS zero for m>0 (twist shifts r, not m). In particular all X whose rational Chow motive is retract of finite sum of twisted motives of curves/points (arbitrary d) close on paper. Sufficient decomposition Δ_X=Σ cycles supported on X×Z_j with dim Z_j≤1 together with cycles supported on W_j×X dim W_j≤1: finite disjoint normalization of each reduced curve/point smooth projective over finite field. For each irreducible support C in X×Z_j choose a dominating irreducible component in X×Z̃_j (finite surjection gives finite degree e), pushforward gives e[C]; rational coefficients lift the entire correspondence. Thus support term factors through normalized curve/point with dimension-dependent Tate twist via graph of Z̃_j→X; transpose handles W_j×X. Rational decomposition of diagonal with curve support works in ALL dimensions. Gregory's appendix https://www.sciencedirect.com/science/article/pii/S0022404923002001 (2024) proves surface case; no novelty claim. Actual root rational cycle boundary; Lean adapter still needs faithful Bloch comparison and correspondence action.
+
+OPEN: General X need not have this diagonal decomposition; higher-dimensional motives open.
+Next: Preindex diagonal decomposition, finite normalization pushforward, correspondence action/projection formula.
+
+===========================================================================
+
+#41 — AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+Delta: Uniform 2-adic moment sieve for clustered prime factors
+Public root: https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+
+Write n=2^a b² with odd b>1, D=2^{a+1}−1. R3 identity Dσ(b²)=(D+1)b²−1 gives exact D(σ(b²)−1)=(D+1)(b²−1), hence v₂(σ(b²)−1)=a+1+v₂(b²−1). Let b=∏p_i^{e_i} with all p_i≡−1 mod2^s, s≥2, put y_i=p_i+1 and S=Σ e_i y_i, Q=Σ e_i²y_i², T=Σ e_i y_i². Polynomial expansion at p=−1 yields σ(p^{2e})≡1−e y+e² y² mod y³ (geometric-series identity (2−y)σ=1−(−1+y)^{2e+1}; coefficient comparison valid over integers). Hence modulo 2^{3s}: σ−1≡−S+(S²+Q)/2 (integral since sum square terms + twice pair terms), b²−1≡−2S+2S²−T. Substitute exact equation: (D+2) S + D(S²+Q)/2−(D+1)(2S²−T)≡0 mod2^{3s}. First reduce mod2^{2s}, all second-order terms divisible 2^{2s} (S²+Q)/2 polynomial sum of e_i²y_i² and pair products. D+2 odd ⇒ S≡0 mod2^{2s}; equivalently Σ e_i(p_i+1)/2^s ≡0 mod2^s and b≡(−1)^{Σ e_i} mod2^{2s}. If all p_i≡2^s−1 mod2^{s+1}, need Σ e_i even. More generally exclude any residue profile whose weighted sum fails the congruence, for EVERY a. Substituting S≡0 mod2^{2s} into second-order condition gives (D+2)S+D Q/2+(D+1)T≡0 mod2^{3s}. This is a genuine next-bit sieve even when first moment passes; Q/2 integral. Independently exact BigInt Taylor regression: 12,800 tests s2..5, two y values each multiplier1..5, e_i1..4, h=a+1 from1..8, zero discrepancies. No primality needed in polynomial test. This is necessary condition on one factor-cluster class, not existence. Previous Shnoudi residue sieve https://lifeofresearch.com/articles/144/files/152/Shnoudi_prime_factors_odd_almost_perfect.pdf applies odd case separately.
+
+OPEN: Unbounded prime supports and mixed residue classes; no candidate n.
+Next: Preindex 2-adic Taylor moments for mixed classes, exact valuation and modular lifting.
+
+===========================================================================
+
+#42 — BetrothedNumbers.infinitely_many_betrothed
+Delta: Bounded-support/valuation obstruction and escaping-prime scale
+Public root: https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed
+
+Suppose infinite betrothed pairs m=AM,n=BN with fixed A,B, gcd(A,M)=gcd(B,N)=1 and I(M),I(N)→1, I=σ/id; e.g. bounded number of new primes all tending∞. Both m,n→∞. Exact (I(m)−1)(I(n)−1)=1+1/m+1/n+1/(mn), so a=I(A)−1,b=I(B)−1 satisfy ab=1, a,b>0. Also n/m→a. Positive cross terms imply I(M)−1=O(1/m), I(N)−1=O(1/n). For p|M, I(M)−1≥1/p ⇒ M/p bounded, likewise N/q. If all new primes escape, eventually M,N single primes p,q exponent1. Then equations A a p−Bq=1−σ(A)<0 and B b q−Ap=1−σ(B)<0 contradict ab=1 (multiply first by b and add second). Therefore no infinite such family. Corollary: bounded ω of both and bounded exponents of all fixed primes along infinite sequence impossible: pass diagonal subsequence fixing small prime cores, all others escape; I(M),I(N)→1. In particular bounded-ω squarefree pairs finite. Together with R3 finite fixed total prime support, any infinite bounded-ω family requires both unbounded exponent of a fixed prime and escaping primes, after subsequence. Stronger scale: split fixed cores, old-prime powers p^e with e→∞, escaped factors P,Q. Write I(m)=A∞(1−D_m)(1+E_m), D_m=1−∏_{old p}(1−p^{−e−1}), E_m=I(P)−1; similarly n. Limits (A∞−1)(B∞−1)=1. For product F=(A∞(1−D_m)(1+E_m)−1)(B∞(1−D_n)(1+E_n)−1), derivatives in E_i uniformly positive and in D_i uniformly negative near origin. Thus exact F−1=δ=1/m+1/n+1/(mn) gives E_m+E_n ≍ D_m+D_n+δ, by subtracting F(0,D). Since an old prime power diverges and m,n comparable, δ=O(D_m+D_n). Bounded ω gives E_total ≍ 1/P_min, D_total ≍ 1/T_min where P_min smallest escaping prime and T_min smallest diverging old-prime p^{e+1}; REQUIRE P_min≍T_min. Statistical literature Pollack–Pomerance https://math.dartmouth.edu/~carlp/quasi-CM.pdf gives quasiamicable members ≤x count ≤x/(log x)^{1/2+o(1)}, not infinitude. No full root proof.
+
+OPEN: Growing prime support or simultaneous fixed-prime exponent growth and escaping primes at required comparable scale.
+Next: Preindex exact abundance product, fixed-core scale imbalance, candidate escaping prime powers.
+
+===========================================================================
+
+#43 — SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+Delta: Global 4-spider family from entropy sandwich gluing
+Public root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+
+Use Chen–Clemen–Noel arXiv:2605.14138v1 https://arxiv.org/html/2605.14138v1, exact Lemmas4.14 &6.1 and Constructions5.1–5.2. A path of two leg lengths a,b≥2 in same residue class group G0={0,3} or G1={1,2} mod4 admits an orientation and sandwich with coverage≤1/2 at designated inner vertex separating the legs. This is exactly six cases of Lemma6.1 (0,0),(0,3),(3,3),(1,1),(1,2),(2,2). Each edge coverage1, all other vertices≤1, external forest weighted components satisfy the TAS and paired-attachment requirements. Given a four-spider of leg lengths≥2 with an EVEN number in each group, pair its four legs within groups. For each pair choose referenced path sandwich; identify their designated inner vertices in both target and D forests (otherwise disjoint). Homomorphism, weights, component partition and involution are inherited; each edge belongs to one path; shared center coverage≤1/2+1/2=1; off-center unchanged; external components retain at most one attachment, balanced pairing. Hence by Lemma4.14 the whole oriented four-spider is globally TAS. This includes arbitrary four unequal lengths matching residue condition. More generally any forest of pieces with valid sandwiches glued along vertices in an acyclic pattern and total vertex coverage≤1 at every gluing is globally TAS by the same verification (not assuming gluing arbitrary TAS patterns). For any such tree append a pair of leaves at any vertex with opposite orientations; at x their integrated product U1(x)(1−U1(x))≤1/4; thus arbitrary repeated pair-leaf extensions preserve TAS. This is a new attachment derived from cited literature, not a priority claim; paper notes (2,2,2,2) independently known. Three-spider arbitrary legs known Thm1.7. 4-spider mixed 3+1 groups and arbitrary branching remain.
+
+OPEN: Mixed residue four-spiders and arbitrary branching; global strongly irregular tournament kernels.
+Next: Preindex low-coverage sandwich support; seek mixed-class pair and multiple marked-vertex certificates.
+
