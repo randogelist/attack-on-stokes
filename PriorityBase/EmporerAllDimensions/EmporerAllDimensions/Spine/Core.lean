@@ -80,10 +80,10 @@ theorem transverse_periodic {a : ℕ} (A : Coeff a 0) :
     Transverse A ↔ ∀ k : Lattice a, ∑ j, (k j : ℂ) * A j k 0 = 0 := by
   constructor
   · intro h k
-    simpa only [X_periodic] using h k 0
+    simpa only [X_periodic] using! h k 0
   · intro h k n
     rw [Subsingleton.elim n (0 : Lattice 0)]
-    simpa only [X_periodic] using h k
+    simpa only [X_periodic] using! h k
 
 end
 end EmporerAllDimensions

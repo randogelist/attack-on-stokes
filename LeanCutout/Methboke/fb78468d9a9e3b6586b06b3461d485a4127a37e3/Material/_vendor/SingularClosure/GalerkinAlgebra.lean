@@ -1,4 +1,6 @@
 import SingularClosure.Galerkin
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # Finite-state algebra for the concrete Galerkin equation
