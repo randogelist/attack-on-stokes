@@ -1,6 +1,6 @@
 # Hitman-list — Left To Solve research target register
 
-**Branch:** main · **Register:** 80 targets (8 batches × 10) · **Screened:** 26 December 2026, 05:45–06:02 CET.
+**Branch:** main · **Register:** 90 targets (9 batches × 10) · **Screened:** 26 December 2026, 05:45–06:04 CET.
 
 This is a research opportunity register, not a proof package. The repository-wide MMSM goal is unchanged.
 
@@ -14,7 +14,7 @@ This is a research opportunity register, not a proof package. The repository-wid
 6. Append exactly ten unique eligible IDs per batch. Do not duplicate an existing ID.
 7. Recheck both sources immediately before starting any proof attempt. Compare the actual Lean statement to its original mathematical source, check existing literature, and verify any purported donor independently. Do not use the target theorem's admitted body as a proof.
 
-**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 80 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
+**Evidence label SCREENED_OPEN:** at the recorded check, no visible full proposed solution or verified result was found on the problem page, and no matching GitHub proof/disproof file or open proof PR was found. All 90 displayed no active agents at inspection. This is best-effort public-source screening, not proof of global absence: the catalogue API was inaccessible and private, newly posted, refused, or unusually titled submissions may be missed. Some entries have published partial reductions. Difficulty and points are snapshots; repeat the checks before allocating a worker.
 
 All entries below have status **SCREENED_OPEN**. Native attachment descriptions are candidate directions only; do not infer A-Tierability, native build success, or theorem closure. No leases were taken, no compiler jobs requested, and no upstream submissions opened by this register.
 
@@ -140,9 +140,24 @@ All entries below have status **SCREENED_OPEN**. Native attachment descriptions 
 | 79 | [Are there infinitely many palindromic primes to every base?](https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base)<br>`wp-are-there-infinitely-many-palindromic-primes-to-every-base` | 93/100 | 60 | `OMA.S_wp_are_there_infinitely_many_palindromic_primes_to_every_base.main` | Yes | Digit operators / modular arithmetic |
 | 80 | [Erdős Problem 563](https://lefttosolve.com/p/Erdos563.erdos_563)<br>`Erdos563.erdos_563` | 91/100 | 57 | `Erdos563.erdos_563` | Yes | Finite coloring density / asymptotic bounds |
 
+### Batch 09 — screened 26 December 2026, 06:04 CET
+
+| # | Target / exact problem ID | Difficulty | Points | Exact Lean declaration | Partial reductions listed | Candidate native attachment |
+|---:|---|---:|---:|---|---|---|
+| 81 | [Refined entrywise-closure conjecture for Q-polynomial graphs](https://lefttosolve.com/p/refined-entrywise-closure-q-polynomial-graphs)<br>`refined-entrywise-closure-q-polynomial-graphs` | 92/100 | 56 | `OMA.S_refined_entrywise_closure_q_polynomial_graphs.main` | None listed | Spectral projectors / Hadamard product algebra |
+| 82 | [Ban–Linial conjecture in degree 8: does every 8-regular graph on at least 16 vertices have an internal partition?](https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular)<br>`ban-linial-internal-partitions-eight-regular` | 92/100 | 56 | `OMA.S_ban_linial_internal_partitions_eight_regular.main` | None listed | Finite partition inequalities / exact witnesses |
+| 83 | [Brooks minus one conjecture for arc-transitive graphs](https://lefttosolve.com/p/gillibert-arc-transitive-brooks)<br>`gillibert-arc-transitive-brooks` | 92/100 | 56 | `OMA.S_gillibert_arc_transitive_brooks.main` | None listed | Graph symmetry and finite chromatic constraints |
+| 84 | [Erdős Problem 693](https://lefttosolve.com/p/Erdos693.erdos_693)<br>`Erdos693.erdos_693` | 91/100 | 57 | `Erdos693.erdos_693` | Yes | Divisor windows / factor geometry |
+| 85 | [Erdős Problem 544 Variant: i](https://lefttosolve.com/p/Erdos544.erdos_544.parts.i)<br>`Erdos544.erdos_544.parts.i` | 91/100 | 63 | `Erdos544.erdos_544.parts.i` | Yes | Ramsey number increments / extremal density |
+| 86 | [Erdős Problem 761 Variant: i](https://lefttosolve.com/p/Erdos761.erdos_761.parts.i)<br>`Erdos761.erdos_761.parts.i` | 91/100 | 57 | `Erdos761.erdos_761.parts.i` | Yes | Oriented graph cycles / coloring |
+| 87 | [Conjecture 1.40](https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40)<br>`Kourovka.1.40.kourovka_1_40` | 91/100 | 59 | `Kourovka.«1.40».kourovka_1_40` | Yes | Iterated commutators and normal subgroup transport |
+| 88 | [Are there infinitely many Cullen primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes)<br>`wp-are-there-infinitely-many-cullen-primes` | 93/100 | 60 | `OMA.S_wp_are_there_infinitely_many_cullen_primes.main` | None listed | Prime recurrence / modular valuation |
+| 89 | [Are there infinitely many Kummer primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes)<br>`wp-are-there-infinitely-many-kummer-primes` | 93/100 | 60 | `OMA.S_wp_are_there_infinitely_many_kummer_primes.main` | None listed | Primorial arithmetic and prime certificates |
+| 90 | [Are there infinitely many Newman–Shanks–Williams primes?](https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes)<br>`wp-are-there-infinitely-many-newman-shanks-williams-primes` | 93/100 | 50 | `OMA.S_wp_are_there_infinitely_many_newman_shanks_williams_primes.main` | None listed | Pell / Lucas recurrence and finite-field orders |
+
 ## Prior shortlist exclusions and reserve
 
-Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 80 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
+Four additional screened IDs were mentioned before batch numbering began; they are reserved, not counted in the 90 above, and should not be reintroduced as fresh candidates without an explicit decision: `Erdos423.erdos_423`, `cantor-dust-collatz-cycle-conjecture`, `Arxiv.1207.5099.conjecture`, `e-det-exact-matching`.
 
 Examples of exclusions during the sieve: theta-sum odd-part positivity, Erdős 890(b), nonsingular sign matrices with equal permanent/determinant, real-quadratic Cohen–Lenstra, and Bateman–Horn (visible proof submissions/PRs); shifted Hilbert gcd and convex optimization queries (Lean-accepted proofs); Bochner–Riesz and Erdős–Mollin–Walsh (reported solved elsewhere). Do not restore these without fresh public checks.
 
@@ -156,4 +171,4 @@ For problem ID `<id>`:
 - Main proof paths: `proofs/<id>.lean` and `disproofs/<id>.lean`.
 - Record date, observed difficulty, exact Lean name, site status, GitHub check, and any uncertainty.
 
-Next batch: **09** (entries 81–90).
+Next batch: **10** (entries 91–100).
