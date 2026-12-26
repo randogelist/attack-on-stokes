@@ -17,19 +17,21 @@ private theorem wpos (m i : ℕ) : 0 ≤ rapidWeight m i := by
   unfold rapidWeight
   positivity
 
+private theorem mass_zero (k : ℕ) : mass k 0 = 0 := by
+  simpa only [zero_smul, norm_zero, zero_mul] using mass_smul k 0 (0 : rapidSpace)
+
 private theorem shift_control (P : rapidSpace →L[ℝ] rapidSpace)
     (f : ℕ → ℕ) (h : ∀ i, 1+i ≤ 2*(1+f i)) (skip : ℕ) :
     Controlled (fun i => if i < skip then 0 else P.comp (row (f i))) := by
   intro m k
   obtain ⟨l,C,hC,hP⟩ := finite_loss P k
   refine ⟨m+l,2^m*C,fun x i => ?_⟩
-  split
-  · rw [zero_apply]
-    have hz : mass k 0 = 0 := by
-      simp [mass, RealSlots.rapidMass]
-    rw [hz, mul_zero]
+  by_cases hi : i < skip
+  · simp only [if_pos hi]
+    change rapidWeight m i * mass k 0 ≤ _
+    rw [mass_zero, mul_zero]
     exact mul_nonneg (mul_nonneg (by positivity) hC) (mass_nn _ _)
-  · rw [ContinuousLinearMap.comp_apply]
+  · simp only [if_neg hi, ContinuousLinearMap.comp_apply]
     have hw : rapidWeight m i ≤ 2^m * rapidWeight m (f i) := by
       unfold rapidWeight
       rw [← mul_pow]
@@ -54,13 +56,16 @@ private def put : rapidSpace →L[ℝ] rapidSpace :=
   build (fun i => if i = 0 then ContinuousLinearMap.id ℝ rapidSpace else 0) (by
     intro m k
     refine ⟨k,1,fun x i => ?_⟩
-    split
+    by_cases hi : i = 0
     · subst i
       simp [rapidWeight]
-    · rw [zero_apply, one_mul]
-      have hz : mass k 0 = 0 := by simp [mass, RealSlots.rapidMass]
-      rw [hz, mul_zero]
-      exact mass_nn _ _)
+    · simpa [hi, mass_zero] using mass_nn k x)
+
+private theorem row_put (x : rapidSpace) (i : ℕ) :
+    row i (put x) = if i = 0 then x else 0 := by
+  unfold put
+  rw [row_build]
+  by_cases hi : i = 0 <;> simp [hi]
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   (j : E →L[ℝ] rapidSpace) (r : rapidSpace →L[ℝ] E)
@@ -86,7 +91,7 @@ private theorem restore_zero (p : E × rapidSpace) :
     row 0 (restore j r p) = j p.1 + (row 0 p.2 - j (r (row 0 p.2))) := by
   change row 0 (put (j p.1) + (p.2 - current (j.comp r) p.2 + previous (j.comp r) p.2)) = _
   rw [map_add, map_add, map_sub]
-  simp [put, current, previous]
+  simp [row_put, current, previous]
 
 private theorem restore_succ (p : E × rapidSpace) (n : ℕ) :
     row (n+1) (restore j r p) =
@@ -94,7 +99,7 @@ private theorem restore_succ (p : E × rapidSpace) (n : ℕ) :
   change row (n+1) (put (j p.1) + (p.2 - current (j.comp r) p.2 +
     previous (j.comp r) p.2)) = _
   rw [map_add, map_add, map_sub]
-  simp [put, current, previous]
+  simp [row_put, current, previous]
 
 variable (h : ∀ e, r (j e) = e)
 
