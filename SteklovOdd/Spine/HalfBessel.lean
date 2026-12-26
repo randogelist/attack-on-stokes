@@ -41,8 +41,8 @@ private theorem half_trig_pair (i j : ℕ) :
     Real.continuous_cos.comp (continuous_const.mul continuous_id)
   have ht (w : ℝ) : Continuous (fun x => Real.sin (w * x)) :=
     Real.continuous_sin.comp (continuous_const.mul continuous_id)
-  have hcc := ((hc a).mul (hc b)).intervalIntegrable 0 Real.pi (μ := volume)
-  have htt := ((ht a).mul (ht b)).intervalIntegrable 0 Real.pi (μ := volume)
+  have hcc : IntervalIntegrable (fun x => Real.cos (a*x) * Real.cos (b*x)) volume 0 Real.pi := ((hc a).mul (hc b)).intervalIntegrable 0 Real.pi (μ := volume)
+  have htt : IntervalIntegrable (fun x => Real.sin (a*x) * Real.sin (b*x)) volume 0 Real.pi := ((ht a).mul (ht b)).intervalIntegrable 0 Real.pi (μ := volume)
   simp only [sub_mul, Real.cos_sub, hz] at hd
   simp only [add_mul, Real.cos_add, if_neg hp.ne'] at hs
   rw [intervalIntegral.integral_add hcc htt] at hd
@@ -128,7 +128,8 @@ private theorem halfSum_bessel {U : ℕ → ℝ → ℝ} (hU : ∀ i, Continuous
   have he (x : ℝ) : (C * f x - S x) ^ 2 =
       (C ^ 2 * f x ^ 2 - (2 * C) * (f x * S x)) + S x ^ 2 := by ring
   simp only [he] at h
-  rw [intervalIntegral.integral_add ((h₁.sub h₂).intervalIntegrable _ _)
+  rw [intervalIntegral.integral_add (f := fun x => C ^ 2 * f x ^ 2 - (2 * C) * (f x * S x))
+      (g := fun x => S x ^ 2) ((h₁.sub h₂).intervalIntegrable _ _)
       ((hS.pow 2).intervalIntegrable _ _),
     intervalIntegral.integral_sub (h₁.intervalIntegrable _ _) (h₂.intervalIntegrable _ _),
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, hm, hs] at h
