@@ -1,0 +1,201 @@
+HITMAN B-TIER — ROUND 2 TARGETS 97–100 — 26 Dec 2026, 08:45 CET cycle
+Last four eligible roots in round 2.
+Public pages report no verified root solution; exact-ID title PR searches
+empty; direct proof/disproof paths not found. Statement-only history is
+not a solution. Paper derivations, exact finite arithmetic regressions
+and primary literature index only. No Lean compilation, new axioms,
+CI, external submission, project goal change or A-Tierability signal.
+Historical R1 and R2 files remain intact.
+
+# 97 wp-are-there-infinitely-many-cousin-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-cousin-primes
+R2-A03 — define D(N)=σ(N)+φ(N)−2(N+1).
+For N=∏p_i^{a_i}, divide σ+φ by N:
+ ∏(1+p_i^-1+...+p_i^-a_i)+∏(1−p_i^-1).
+The all-exponent-one contribution cancels odd subset monomials,
+leaving twice the even ones. Additional higher-exponent contributions
+nonnegative, strictly positive if any exponent>1. Hence for ≥2
+distinct prime divisors,
+ D(N)≥2(N Σ_{i<j}1/(p_i p_j)−1),
+zero iff EXACTLY two distinct primes, both exponent1 (others add
+positive terms or N/(p_i p_j)>1). For single p^a, excess σ+φ−2N
+=Σ_{j=0}^{a−2}p^j (empty if a=1), never 2 for p≥2;
+N=1 excess0. So D(N)=0 iff distinct squarefree semiprime.
+For odd m≥5, m−2 and m+2 odd coprime >1, thus
+ D(m²−4)≥0, zero iff both m±2 prime.
+This is one scalar equality with no independent semiprime premise.
+R2-A04 — genuine growing-gap estimate. For N=AB with A=m−2,B=m+2
+coprime and odd, if either composite (say A), select prime p≤sqrt A
+dividing A, q prime dividing B. Then
+ D(N)≥2(N/(pq)−1)≥2(sqrt A−1)≥2(sqrt(m−2)−1).
+Thus every failure has defect at least the displayed growing gap.
+Exact root equivalent to
+ liminf_{m→∞, m odd} D(m²−4)/sqrt m < 2.
+Cofinal prime pairs imply liminf0; if finitely many, eventual
+normalized lower limit≥2. This reformulates positivity as an
+approximate analytic upper target beating fixed threshold 2,
+not merely demanding exact prime indicator 1. No such bound shown.
+Static donors attack-on-primes/FactorExtrema.lean
+maxProperFactor_eq_one_iff_prime, minFac_mem_primeFactors;
+MinFacGP.lean MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE,
+ANALYTIC_MINFAC_ENCODING, freeEnergy_tendsto_minFac (N>1).
+New σ+φ expansion and gap not certified. Primary Chen partial for
+p,p+2 with almost-prime https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/
+does not give cousin primes. No credible full proposal found.
+REMAINING OBLIGATION: Prove liminf over odd m D(m²−4)/√m < 2 (equiv. cofinal pair primes).
+NEXT MOVE: Cross-dock divisor/φ multiplicativity and exact minFac, seek analytic normalized defect upper estimate.
+
+==========================================================================
+
+# 98 wp-are-there-infinitely-many-prime-quadruplets
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets
+R2-A03 — use #97 D(N)=σ(N)+φ(N)−2(N+1); exact zero iff N
+product of two distinct primes by multiplicative expansion.
+For odd m≥9, each factor pair m±4 and m±2 consists of coprime
+odd integers >1 (gcd divides 8 or4). Therefore
+ Q(m)=D(m²−16)+D(m²−4)≥0
+and Q=0 iff all m−4,m−2,m+2,m+4 prime.
+Equivalently sum of two σ and φ expressions equals 4m²−36.
+Each failed pair contributes ≥2(sqrt(m−4)−1), by #97
+composite-factor square-root divisor choice. Hence full root
+iff liminf_{m odd→∞} Q(m)/sqrt m <2 (then actually zero).
+This is a genuine normalized-defect threshold with fixed separation,
+not proof of cofinality. All arithmetic factors distinct as offsets
+positive, quadruplet start p=m−4.
+
+R2-A04 — semiprime-jump receiver linked to primary Choudhury–Wei
+https://arxiv.org/html/2606.10331v1 Thm2.2:
+ D(n)=D(n+12)=0 and φ(n+12)−φ(n)=12
+equivalent to prime quadruplet via n=p(p+8).
+For n=pq,n+12=p'q', φ jump implies p+q=p'+q', since products differ12.
+If even n, then p=p'=2, q'=q+6 contradict sums; hence all odd.
+Let u=q−p,v=q'−p' nonzero positive even (sort factors).
+(u−v)(u+v)=48, giving u=8,v=4 (the only factor pair with
+u,v even positive). Then p'=p+2,q'=p+6. Converse elementary.
+Our combined Q(m) eliminates both independent semiprime hypotheses
+and uses one nonnegative identity. Do not rely on broader assertions
+in that preprint (Thm3.1 contains suspect reversed inequality); only
+explicit verified elementary calculation. Historic rxiv
+https://rxiv.org/pdf/2501.0157v3.pdf §§9–10 makes unsupported inference
+from full primorial row uniformity to moving square-window and inverse
+randomness; not a valid complete proof or current root submission.
+Maynard https://arxiv.org/abs/1205.4610 gives almost-prime tuple results,
+not all-primality. Same candidate minFac GP plus multiplicative sigma/φ
+as #97; no native attachment.
+REMAINING OBLIGATION: Prove normalized liminf of combined defect <2, not generic prime tuple admissibility.
+NEXT MOVE: Use divisor-sum scalar receiver and paired moment estimates; no lower bound inferred from singular series.
+
+==========================================================================
+
+# 99 wp-are-there-infinitely-many-sexy-primes
+Page: https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+R2-A03 — explicit upper-sieve receiver. For H={0,6}, or
+H={0,2,6}/{0,4,6}, k=|H|=2 or3, all prime p≥5 have k
+distinct roots of product Π(n+h) mod p. For squarefree d coprime6,
+w(d)=∏_{p|d} k/p, h(d)=∏(1/w(p)−1), G=Σ_{d≤D}1/h(d)
+over such d (1 included). CRT incidence A_d(X)=Xw(d)+O(k^{ω(d)}),
+error≤O(d). Use y_r=μ(r)/(h(r)G) and
+ λ_d=w(d)^−1 Σ_{d|m≤D} μ(m/d)y_m.
+Inversion λ1=1, Σ_{d:r|d}λ_d w(d)=y_r, |λ_d|≤1/(w(d)h(d))≤d.
+Since w([d,e])=w(d)w(e)/w(gcd(d,e)), expansion using
+1/w(g)=Σ_{r|g}h(r) gives exact main quadratic 1/G.
+Sum squared weights: tuples with all entries prime>D contribute1;
+all smaller exceptions O(D). Count ≤X/G+O(D^6+D).
+G≫log^k D: 1/h(r)≥k^{ω(r)}/r, count ordered k-tuples of pairwise
+coprime sf a_i≤D^{1/k}, gcd(a_i,6)=1, by product r≤D and split
+assignments. Harmonic mass S≫log D/k (sf density≥1/3−Σ_{n≥5}1/n²>0).
+Bad gcd pair has harmonic relative mass ≤Σ_{p≥5}p^-2 for each pair,
+total binom(k,2)Σ_{p≥5}p^-2<1, so coprime tuples give ≫S^k.
+Choose D=floor X^(1/12), obtaining O(X/log^k X).
+Thus sexy prime pairs O(X/log² X), and those NOT consecutive
+O(X/log³ X): for p>3 exactly one of p+2,p+4 divisible3,
+so intermediate prime yields one of listed triples. Hence positive
+cofinal normalized pair count (limsup count·log²X/X>0) forces infinitely
+many consecutive gaps6. Mere infinitude alone need not imply this.
+Singular series ratio S_6/S_2=2 from local factor at3, others same.
+Conditional Siegel-zero literature https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12663
+not unconditional correlation. Cross #88/#12 Selberg Gram,
+not primality lower bound or novelty claim.
+
+R2-A04 — cross #97 defect for gap6. Center m=p+3 even (p odd).
+For p>3 with p+6 prime, p≠0 mod3 ⇒ m≠0 mod3, and
+m−3,m+3 odd coprime (gcd divides6, excludes2 and3).
+For even m≥8, 3∤m, D(m²−9) is nonnegative zero iff both factors
+prime, every failure ≥2(sqrt(m−3)−1), as #97. Thus exact root iff
+liminf along even m with 3∤m D(m²−9)/sqrt m <2.
+Finite p=3 separately irrelevant. No cofinal margin demonstrated.
+REMAINING OBLIGATION: Positive cofinal pair count or divisor-defect threshold for gap 6.
+NEXT MOVE: Prove simultaneous primality lower bound; distinguish consecutive gaps and prime-pair claim.
+
+==========================================================================
+
+# 100 wp-birch-and-swinnerton-dyer-conjecture
+Page: https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+R2-CX — exact public donor scope. OpenAI's official Dec19 repository
+https://github.com/openai/math/blob/main/lean/docs/386.md reports Lean
+proof of rank equality over Q, and finiteness of Tate–Shafarevich for
+every abelian variety over any number field. These are reported
+formal results, not independently replayed here or full BSD over K.
+Actual proof source (not comparator sorry):
+ https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/ShaAV/Finiteness.lean
+ SAV.main : SAV.Theorem1_2, SAV.afterBaseChange, SAV.mordellWeil.
+Statement in .../ShaAV/Statement/Finiteness.lean: ∀ k [NumberField]
+A:AbVar k, Finite(A.Sha k). Localizations to A.H1 v.Completion,
+coefficients over local algebraic closure. In .../Statement/Restrict.lean
+helpers SAV.AbVar.local_eq_zero_iff, mkClass_mem_Sha_iff,
+mkClass_eq_zero, res_eq, resZ_apply. Candidate bridge:
+equivariant group iso affine curve points ↔ smooth proper integral
+elliptic scheme A.Point over every field extension. LTS locally trivial
+cocycle c maps to A.mkClass; fibers-open ↔ continuous discrete;
+localTrivial ∀j implies chosen v.lift restriction coboundary by
+resZ_apply; class equality ⇒ global coboundary via mkClass_eq_zero,
+injective quotient. Finite.of_injective gives Finite(sha E), reverse
+via local_eq_zero_iff gives Nat.card equality. Direct H1 source
+.../ShaAV/Statement/H1.lean defines SAV.AbVar.Z K locally constant
+crossed cocycles z:GK K→A.Point(AlgebraicClosure K), A.d K P=σP−P,
+H1=Z/(d.range), resZ through chosen lift. Fiber-open in LTS matches
+locally constant; any compatible local automorphism preserves the
+embedded algebraic closure, since it is exactly algebraic elements
+over K. No claim of automatic literal equality.
+SAV.mordellWeil : SAV.MW in .../ShaAV/Descent/Interfaces.lean
+supplies Module.Finite ℤ (A.Point K) for number-field extensions.
+Via same point equivalence, free torsion-free quotient over PID ℤ
+and surjective quotient maps supply basis and lifts (root basis field). Need actual
+isomorphisms, local-coefficient field maps, universe and axiom audits;
+no bridge proved by mere name match. Weak rank-Q actual source
+ https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/BSD/WeakBSD.lean
+ WeierstrassCurve.Affine.Rat.weakBSD theorem with E.LSeries.
+Comparator docs include ShaAV.lean and BSD.lean. Full BSD reported
+over global FUNCTION fields, not strong number-field BSD. Do not
+import comparator proof-hole as result or assert independent validation.
+
+R2-A03 — quadratic base change exact structural receiver on paper.
+For L/K quadratic σ, E defined over K, twist E^d identifies E^d(K)
+with minus eigenspace E(L)^− via L-isomorphism; plus subgroup E(K).
+In free lattice M=E(L)/tors, image of plus⊕minus lattice finite
+index I, quotient killed by 2 since 2P=(P+σP)+(P−σP).
+Intersection torsion. Hence rank r=r_++r_− and I=2^j,j≤r.
+Relative naive x-height scales by degree2 under field extension
+(weighted local-place sums); coordinate isomorphism changes naive
+height O(1), so canonical 4^-n limit exact. σ-isometry implies
+plus/minus pairings zero. Gram block diagonal, index-regulator
+formula:
+ 2^r Reg_K(E)Reg_K(E^d)=I² Reg_L(E).
+Analytic L(E/L,s)=L(E/K,s)L(E^d/K,s) by Artin/twist formalism including
+bad local factors. Orders add, nonzero trailing coefficients multiply.
+Thus weak rank closure over K for all curves extends to base-changed
+curves over quadratic/multiquadratic fields. Strong formula additionally
+transports under classical Weil restriction/isogeny with finite Sha:
+Res_{L/K} E_L ∼ E×E^d; Dokchitser–Dokchitser primary
+https://arxiv.org/pdf/math/0610290 §2.1 / Thm2.3 proof uses Weil
+restriction and isogeny invariant BSD quotient (finite Sha required).
+Not all E over arbitrary fields. Literal LTS root requires global
+meromorphic continuation, finite Sha and full leading coefficient
+over every number field. Source normalization relative x-height agrees
+with upstream non-normalized regulator comments
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66/FormalConjecturesForMathlib/AlgebraicGeometry/EllipticCurve/Regulator.lean .
+No clear vacuity; LTS global meromorphic condition stronger than
+mere continuation near s=1. Cross GrandRH/automorphic machinery
+candidate only; no unconditional full endpoint or local CI claim.
+REMAINING OBLIGATION: Faithful Sha carrier bridge; arbitrary number-field analytic rank, meromorphic continuation and full leading coefficient.
+NEXT MOVE: Audit exact external ShaAV/WeakBSD types and carrier equivalence, then target missing strong BSD factors.
