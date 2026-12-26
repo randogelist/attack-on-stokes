@@ -104,7 +104,7 @@ private theorem simple_expansion (n : ℕ) (hn : 1 ≤ n) (p : ℂ) :
   · subst p
     obtain ⟨g, hg, hd⟩ := logDeriv_one RHRed.Box.primitive_one
     have hu : ∀ᶠ s in 𝓝[≠] (1 : ℂ), zD s = (-1 : ℂ) / (s-1) + g s := by
-      simpa only [principal_eq, if_pos (rfl : (1 : ℕ) = 1), zD] using hd
+      simpa [principal_eq, zD] using hd
     refine weighted_expansion hn h0 hm hg hu ?_
     rw [residue, if_pos rfl, show (1 : ℂ)+1 = 2 by norm_num, Complex.cpow_two]
     ring

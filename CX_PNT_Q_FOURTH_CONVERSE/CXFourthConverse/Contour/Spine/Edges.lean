@@ -103,7 +103,7 @@ theorem edges (H : Heights) (hu : ∀ k : ℕ, H.val k ≤ (k : ℝ) + 3)
     apply Or.inr
     simp only [western, Complex.add_re, Complex.add_im, Complex.mul_I_re,
       Complex.mul_I_im, Complex.ofReal_re, Complex.ofReal_im, neg_zero, add_zero, zero_add]
-    exact ⟨rfl, ht'⟩
+    exact ⟨True.intro, ht'⟩
 
 end Secondgen.Admission.OddURH.PrincipalFourth.Converse.Sharp.Contour
 
