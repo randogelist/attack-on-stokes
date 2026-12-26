@@ -122,7 +122,8 @@ private theorem triple_zero (f g h : Fin n → ℝ)
               (if j = k then f i * g j * h j else 0) := by
         by_cases hik : i = k
         · subst k
-          simp [hij.symm]
+          have hji : j ≠ i := fun e => hij e.symm
+          simp [hji]
         by_cases hjk : j = k
         · subst k
           simp [hij]
