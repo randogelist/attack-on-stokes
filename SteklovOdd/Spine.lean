@@ -92,9 +92,11 @@ import Spine.MinMax
 import Spine.MirrorBound
 import Spine.MissingMass
 import Spine.MixedCosine
+import Spine.MixedTail
 import Spine.ModeTrial
 import Spine.Modulation
 import Spine.Moments
+import Spine.OddTail
 import Spine.Penultimate
 import Spine.PenultimateCubic
 import Spine.ProfileBounds
@@ -128,6 +130,7 @@ import Spine.SixthPair
 import Spine.SmallGrids
 import Spine.Statement
 import Spine.SymVolume
+import Spine.TailThreshold
 import Spine.ThreeMode
 import Spine.TrialTools
 import Spine.TwoMode
