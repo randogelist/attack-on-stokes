@@ -1,0 +1,276 @@
+A 2/9 LOWER BOUND FOR DISAGREEMENT OF ABSOLUTE GL₂ HECKE EIGENVALUES
+
+B-Tier   ·   26 December 2026   ·   revision 1   ·   attack-on-stokes / main
+Endpoint   GL2_ADJOINT_MISMATCH_TWO_NINTHS
+Status     On-paper proof using classical theorems. No fixed CX.
+Scope      Two fixed representations over one number field.
+
+1   STATEMENT
+
+Let F be a number field. Let π₁ and π₂ be unitary cuspidal automorphic
+representations of GL₂ over F, with central characters ω₁ and ω₂. Put
+
+    Uᵢ = Ad πᵢ = Sym² πᵢ ⊗ ωᵢ⁻¹,       Wᵢ = Sym⁴ πᵢ ⊗ ωᵢ⁻².
+
+Assume that U₁ and U₂ are cuspidal on GL₃ and W₁ and W₂ are cuspidal
+on GL₅. In particular these conditions hold if both πᵢ are outside
+the dihedral, tetrahedral and octahedral classes [1–3]. The two Wᵢ
+may be isomorphic.
+
+Omit a fixed finite set S containing the archimedean and ramified
+places and any exceptions to the unramified transfer identities.
+At v outside S write qᵥ = Nv = p^(fᵥ), with p a rational prime and fᵥ the
+residue degree. Write Aᵢ(v) for the GL₂ Satake class in unitary
+normalization, so the standard local factor is
+det(I − Aᵢ(v) qᵥ^(−s))⁻¹. Set aᵢ(v) = tr Aᵢ(v) and define
+
+    D = {v outside S with |a₁(v)| ≠ |a₂(v)|},
+    D₁ = {v in D with fᵥ = 1},
+    δ(X) = (1/log 2) ∑_{v in D₁, X < qᵥ ≤ X²} 1/qᵥ       (X > 1).
+
+Each place is counted separately, including places above the same p.
+All logarithms are natural.
+
+THEOREM   If U₁ ≇ U₂, then
+
+    liminf_{X→∞} δ(X) ≥ 2/9.                                      (1)
+
+Consequently the lower Dirichlet density of D satisfies
+
+    liminf_{s↓1} (∑_{v in D} qᵥ^(−s)) / log(1/(s−1)) ≥ 2/9.       (2)
+
+By [4], U₁ ≇ U₂ holds exactly when no Hecke character χ of F
+satisfies π₂ ≅ π₁ ⊗ χ. If U₁ ≅ U₂, then D is empty by the local
+adjoint identity below. Thus agreement of the absolute eigenvalues
+on more than 7/9 of the degree-one harmonic mass, by a fixed positive
+margin along an unbounded sequence of these windows, forces twist
+equivalence.
+
+The proof keeps all prime powers until after a pointwise inequality.
+Only a bounded indicator has to be removed at the end. This order of
+operations avoids estimating the higher powers of the Hecke traces.
+
+2   CLASSICAL INPUTS AND NOTATION
+
+Use the unramified symmetric-square and symmetric-fourth transfers
+[1–3]. The cuspidality assumptions in §1 are part of the theorem.
+The following form of Rankin–Selberg theory is the analytic input [5].
+
+For unitary cuspidal P and R among the Uᵢ, Wᵢ and the trivial GL₁
+character, write L^S(s,P × R̃) for the product outside S, with R̃ the
+contragredient. At s = 1 this product has a simple pole if P ≅ R
+and is holomorphic and nonzero otherwise. The partial products are
+holomorphic and nonzero at every real s > 1. We need meromorphic
+continuation only near the real ray s ≥ 1. A pole shifted away from
+1 by an imaginary norm twist contributes no pole order at 1.
+
+For a finite isobaric sum P of these representations, let m_P(τ)
+be the multiplicity of the cuspidal constituent τ. Use the notation
+
+    [P,R] = ∑_τ m_P(τ)m_R(τ),      t_P(v,r) = tr(A_P(v)^r),  r ≥ 1.
+
+Here A_P(v) is the block sum of the unramified classes. Both the
+trace and the bracket extend additively to formal differences.
+Rankin–Selberg products for sums factor over all constituent pairs.
+In particular the pole order for P × P̃ at 1 is [P,P].
+
+3   BX01   RANKIN–SELBERG PAIRINGS IN MOVING WINDOWS
+
+For a function h of a place and an integer r ≥ 1 write
+
+    M_X(h) = (1/log 2) ∑_{v outside S, r≥1, X < qᵥ^r ≤ X²}
+                           h(v,r)/(r qᵥ^r).
+
+We claim that for any two sums as above,
+
+    lim_{X→∞} M_X(Re(t_P conjugate(t_R))) = [P,R].               (3)
+
+First take P = R. Unitarity makes the dual trace the complex
+conjugate. The Euler logarithmic derivative and the pole order give,
+as t decreases to zero,
+
+    H_P(t) = ∑_{v outside S, r≥1} |t_P(v,r)|² log qᵥ / qᵥ^(r(1+t))
+           = −(d/dt) log L^S(1+t, P × P̃)
+           = [P,P]/t + O_P(1).                                   (4)
+
+For clarity, the Euler expansion first holds far to the right.
+Group its nonnegative coefficients by the integer qᵥ^r. If the
+abscissa of convergence in s = 1+t were greater than 1, Landau's
+theorem for Dirichlet series with nonnegative coefficients would
+force a singularity at that real point. The analytic input in §2
+excludes this. Thus the series identity applies for every real t > 0.
+
+Set Y = log X. Place mass
+
+    |t_P(v,r)|² (log qᵥ)/Y · qᵥ^(−r(1+1/Y))
+
+at u = qᵥ^(−r/Y) in [0,1] for every v outside S and r ≥ 1. Call the
+resulting positive measure μ_Y. By (4), for each integer j ≥ 0,
+
+    ∫ u^j dμ_Y = H_P((j+1)/Y)/Y → [P,P]/(j+1).
+
+The j = 0 case bounds the total mass for large Y. Polynomial
+approximation on [0,1] now gives weak convergence to [P,P] du.
+Use the bounded function equal to 1/(−u log u) on [e⁻²,e⁻¹) and
+zero elsewhere. Its discontinuities have zero limiting measure.
+The condition on u is exactly X < qᵥ^r ≤ X², and multiplying the
+mass by this function gives |t_P(v,r)|²/(r qᵥ^r) on that interval.
+Substituting h = −log u gives ∫₁² dh/h = log 2 for the integral
+of the cutoff against du. This proves the diagonal case of (3).
+Expanding |t_P + t_R|² for the sum P ⊞ R proves (3) by
+polarization. Bilinearity then gives (3) for formal differences.
+
+4   BX02   THE TWO MOMENTS
+
+At each pair (v,r) put
+
+    x = |tr(A₁(v)^r)|²,    y = |tr(A₂(v)^r)|²,
+    b = x−y,               z = x+y,              Q(T) = T²−3T+1.
+
+The traces are taken after raising the matrices to the r-th power.
+For π₁ let α, β be its two Satake parameters and w = (α/β)^r.
+Local unitarity identifies {conjugate(α), conjugate(β)} with
+{α⁻¹, β⁻¹} as multisets. Therefore
+
+    x = (α^r+β^r)(α^(−r)+β^(−r)) = 2+w+w⁻¹,
+    t_{U₁} = w+1+w⁻¹ = x−1,
+    t_{W₁} = w²+w+1+w⁻¹+w⁻² = Q(x).
+
+The same identities hold for π₂ with y. In particular these lifted
+traces are real, even when the Satake parameters have unequal moduli.
+With B = U₁−U₂ and C = W₁−W₂ as formal differences we get
+
+    t_B = b,                 t_C = Q(x)−Q(y) = b(z−3).
+
+By (3), the distinct cuspidal GL₃ representations give
+
+    M_X(b²) → [B,B] = 1+1−0−0 = 2.                               (5)
+
+Every [Uᵢ,Wⱼ] is zero since both representations are cuspidal and
+their degrees differ. Hence
+
+    M_X(b²(z−3)) → [B,C] = 0,          M_X(b²z) → 6.              (6)
+
+5   BX03   FROM MOMENTS TO DISAGREEMENT
+
+Write I(v,r) = 1 if x ≠ y and 0 otherwise. For all x,y ≥ 0,
+
+    b²(9−2z) ≤ 27 I(v,r).                                        (7)
+
+If b = 0 this is equality. For z ≥ 9/2 the left side is nonpositive.
+In the remaining case use |b| ≤ z and
+
+    27 − z²(9−2z) = (z−3)²(2z+3) ≥ 0.
+
+Applying the positive average M_X to (7) and using (5)–(6) gives
+
+    27 liminf_{X→∞} M_X(I) ≥ 9·2 − 2·6 = 6.                       (8)
+
+An equivalent derivation uses Hölder with exponents 3/2 and 3.
+Since |b| ≤ z,
+
+    M_X(b²)³ ≤ M_X(|b|³)² M_X(I) ≤ M_X(b²z)² M_X(I).
+
+The limiting ratio is 2³/6² = 2/9.
+
+6   BX04   REMOVING HIGHER POWERS AND HIGHER RESIDUE DEGREES
+
+The terms of M_X(I) with fᵥ·r = 1 give exactly δ(X). The remaining
+terms carry at most the tail of a convergent series. Indeed, putting
+d = [F:ℚ], for each p there are at most d places above p and, for
+a fixed v and k, at most one r satisfying fᵥ·r = k. Thus
+
+    0 ≤ M_X(I) − δ(X)
+      ≤ (d/log 2) ∑_p ∑_{k≥2, p^k > X} p^(−k) → 0,               (9)
+
+because ∑_{k≥2} p^(−k) = 1/(p(p−1)). Combining (8) and (9) proves
+(1). The same removal applied to M_X(1), whose limit is 1 by (3)
+for the trivial character, shows that
+
+    (1/log 2) ∑_{v outside S, fᵥ=1, X < qᵥ ≤ X²} 1/qᵥ → 1.
+
+This justifies the agreement formulation in §1. The tail argument
+in (9) applies to bounded indicators. No individual trace moment
+was restricted to degree-one primes in deriving (5) or (6).
+
+7   BX05   LOWER DIRICHLET DENSITY
+
+Fix 0 < ε < 2/9. Set Xⱼ = exp(2^j) for integers j ≥ 0. The windows
+(Xⱼ, Xⱼ²] are disjoint since Xⱼ² = X_{j+1}. By (1), every j ≥ j₀(ε)
+contributes at least (2/9−ε) log 2 to the sum of 1/qᵥ over D₁.
+
+For t = s−1 > 0 and a fixed integer m ≥ 1 retain just the windows
+
+    j₀ ≤ j ≤ floor(log₂(1/t)) − m − 1.
+
+On each of these windows t log qᵥ ≤ 2^(−m), so qᵥ^(−t) ≥ exp(−2^(−m)).
+There are log(1/t)/log 2 + O_{ε,m}(1) retained windows as t ↓ 0.
+Consequently
+
+    liminf_{t↓0} (∑_{v in D₁} qᵥ^(−1−t)) / log(1/t)
+        ≥ exp(−2^(−m)) (2/9−ε).
+
+Let m tend to infinity and ε tend to zero. This proves (2) already
+for D₁. Including the places of higher residue degree changes the
+numerator by O_F(1) by the same convergence as in (9).
+
+8   COMPARISON AND SCOPE
+
+Tsang [6, Theorem 1.2] gives the general lower Dirichlet density
+bound 1/8 for pairs inequivalent up to twist. For two representations
+outside the solvable polyhedral classes he gives a bound written as
+1/6.965, and in the following remark gives 2/9 under an additional
+symmetric sixth-power automorphy hypothesis.
+
+Here the vanishing mixed pairing in (6) uses degrees three and five.
+The proof of (1)–(2) uses neither a symmetric sixth-power transfer
+nor a pointwise Ramanujan bound. No RH hypothesis is used. The result
+concerns the cuspidality range stated in §1. It makes no claim of
+priority, optimality of 2/9, or existence of a natural density.
+
+9   REFERENCES AND DEPENDENCIES
+
+[1] S. Gelbart and H. Jacquet, A relation between automorphic
+    representations of GL(2) and GL(3), Ann. Sci. ENS 11 (1978).
+    https://doi.org/10.24033/asens.1355
+
+[2] H. H. Kim, Functoriality for the exterior square of GL₄ and the
+    symmetric fourth of GL₂, J. Amer. Math. Soc. 16 (2003).
+    https://doi.org/10.1090/S0894-0347-02-00410-1
+
+[3] H. H. Kim and F. Shahidi, Cuspidality of symmetric powers with
+    applications, Duke Math. J. 112 (2002). See also [6, Theorem 2.1].
+    https://doi.org/10.1215/S0012-9074-02-11215-0
+
+[4] D. Ramakrishnan, Modularity of the Rankin–Selberg L-series,
+    and multiplicity one for SL(2), Ann. of Math. 152 (2000).
+    Used for the characterization by twists. See also [6, §2].
+
+[5] H. Jacquet and J. A. Shalika, On Euler products and the
+    classification of automorphic representations I, II,
+    Amer. J. Math. 103 (1981). H. Jacquet, I. I. Piatetski-Shapiro
+    and J. A. Shalika, Rankin–Selberg convolutions,
+    Amer. J. Math. 105 (1983). The inputs used here are the
+    incomplete product properties stated in §2.
+
+[6] K. M. Tsang, Comparing Hecke eigenvalues for pairs of automorphic
+    representations for GL(2), J. Number Theory 281 (2026).
+    https://doi.org/10.1016/j.jnt.2025.09.012
+    https://arxiv.org/html/2408.01643v3#S1.Thmdefinition2
+
+10   ENDPOINT REGISTER
+
+    BX01   Rankin–Selberg window pairing          §2 and [5]
+    BX02   Adjoint and fourth-power moments       BX01 and [1–3]
+    BX03   Disagreement inequality                BX02
+    BX04   Degree-one window theorem (1)          BX01 and BX03
+    BX05   Dirichlet consequence (2)              BX04
+
+The count covers only GL2_ADJOINT_MISMATCH_TWO_NINTHS. The proof
+is complete on paper with the indicated classical inputs. A Lean
+formalization would have to supply those inputs or expose them as
+hypotheses. No Lean verification or closure of the general GL₂
+Ramanujan problem is claimed.
+
+A-Tierability ready
+Remaining WX endpoints: 0
