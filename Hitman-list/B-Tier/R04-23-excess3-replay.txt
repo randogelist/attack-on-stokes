@@ -1,0 +1,79 @@
+HITMAN B-TIER | #23 | ungraded posets with three outsiders
+26 Dec 2026 11:45 CET cycle
+Exact symbolic finite checker for all posets containing a chain with
+exactly three outsiders (actual chain length arbitrary; no purity).
+Coverage and polynomial formula are explained in R04-23-33.txt.
+Integer exponents packed in base7 (products have e_i≤6).
+The count of all placement summands per template bounded by
+6·4·15³=81000, and individual product coefficient multiplier ≤2^9.
+Thus LC coefficient magnitude≤2·81000²·512<2^53. All Number arithmetic
+integer-valued, exact. Binomial choose only for n≤6 in symbolic
+products and short validation. Independent direct topological-order
+enumeration at alternating interior gap lengths validates all 2521
+templates. No Lean compilation or kernel audit.
+
+--- exact executed JavaScript ---
+function verifyExcess3(){
+let tested=0,bad=0,firstBad=null,checks=0;
+const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+function key(v){return v.reduceRight((s,n)=>s*7+n,0)}
+function digits(v,h){return Array.from({length:h},()=>{let a=v%7;v=(v-a)/7;return a})}
+const choose=(n,k)=>{if(k<0||k>n)return 0;let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return a};
+const products=Array.from({length:4},(_,a)=>Array.from({length:4},(_,b)=>{let l=[];for(let c=Math.max(a,b);c<=a+b;c++)l.push([c,choose(c,a)*choose(a,a+b-c)]);return l}));
+function multiply(A,B,h,sign,out){for(const [ka,va] of A)for(const [kb,vb] of B){const a=digits(ka,h),b=digits(kb,h);function walk(i,k,p,c){if(i===h){out.set(k,(out.get(k)||0)+sign*va*vb*c);return}for(const [j,w] of products[a[i]][b[i]])walk(i+1,k+j*p,p*7,c*w)}walk(0,0,1,1)}}
+for(let h=1;h<=7;h++){
+ for(let l0=0;l0<=h;l0++)for(let l1=l0;l1<=h;l1++)for(let l2=l1;l2<=h;l2++)
+ for(let u0=l0;u0<=h;u0++)for(let u1=l1;u1<=h;u1++)for(let u2=l2;u2<=h;u2++){
+  const l=[l0,l1,l2],u=[u0,u1,u2];
+  if(new Set([0,h,...l,...u]).size!==h+1)continue;
+  for(let mask=0;mask<8;mask++){
+   const rel=(i,j)=>i===0&&j===1?!!(mask&1):i===0&&j===2?!!(mask&2):i===1&&j===2?!!(mask&4):false;
+   if(rel(0,1)&&rel(1,2)&&!rel(0,2))continue;
+   let ok=true;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if((rel(i,j)&&u[i]>u[j])||(!rel(i,j)&&u[i]<l[j]))ok=false;
+   if(!ok)continue;tested++;
+   const A=Array.from({length:4},()=>new Map());
+   for(const p of perms){if([0,1,2].some(i=>[i+1, i+2].some(j=>j<3&&rel(i,j)&&p.indexOf(i)>p.indexOf(j))))continue;
+    for(let cuts=0;cuts<4;cuts++){
+     const runs=[[p[0]]];for(let j=1;j<3;j++){if(cuts&(1<<(j-1)))runs.push([p[j]]);else runs.at(-1).push(p[j])}
+     const exps=Array(h).fill(0);
+     function recurse(i,prev,descs){if(i===runs.length){const k=key(exps),map=A[descs];map.set(k,(map.get(k)||0)+1);return}
+      const run=runs[i],min=2*Math.max(...run.map(j=>l[j])),max=2*Math.min(...run.map(j=>u[j]));
+      let inner=0;for(let j=1;j<run.length;j++)if(run[j-1]>run[j])inner++;
+      for(let v=Math.max(min,prev);v<=max;v++){if(i&&v===prev&&v%2===0)continue;let idx=(v-1)/2;if(v%2)exps[idx]++;
+       recurse(i+1,v,descs+inner+(v>2*l[run[0]]?1:0));
+       if(v%2)exps[idx]--;
+      }
+     }recurse(0,-1,0)
+    }
+   }
+   if((A[0].get(0)||0)!==1||A[0].size!==1)throw Error("natural order");
+   // Independent direct linear-extension check at alternating short block lengths.
+   const gaps=Array.from({length:h},(_,j)=>j%2), marks=[0];
+   for(let j=0;j<h;j++)marks.push(marks.at(-1)+1+gaps[j]);
+   const H=marks.at(-1), ll=l.map(j=>marks[j]), uu=u.map(j=>marks[j]);
+   const labC=[],labO=[],order=[];
+   for(let j=0;j<=H;j++){if(j>0){labC[j-1]=order.length;order.push(["c",j]);}for(let i=0;i<3;i++)if(ll[i]===j){labO[i]=order.length;order.push(["o",i]);}}
+   const pred=Array(order.length).fill(0);
+   for(let i=1;i<H;i++)pred[labC[i]]|=1<<labC[i-1];
+   for(let i=0;i<3;i++){for(let j=1;j<=ll[i];j++)pred[labO[i]]|=1<<labC[j-1];
+      for(let j=uu[i]+1;j<=H;j++)pred[labC[j-1]]|=1<<labO[i];
+      for(let k=i+1;k<3;k++)if(rel(i,k))pred[labO[k]]|=1<<labO[i];}
+   const coeff=Array(4).fill(0);
+   function enumerate(mask,last,ds){if(mask===(1<<order.length)-1){coeff[ds]++;return}
+     for(let i=0;i<order.length;i++)if(!(mask&(1<<i))&&(mask&pred[i])===pred[i])enumerate(mask|1<<i,i,ds+(last>i?1:0));}
+   enumerate(0,-1,0);
+   const evaluated=A.map(poly=>[...poly].reduce((s,[k,v])=>s+v*digits(k,h).reduce((p,e,j)=>p*choose(gaps[j],e),1),0));
+   if(coeff.some((v,i)=>v!==evaluated[i]))throw Error("extension mismatch "+JSON.stringify([h,l,u,mask,coeff,evaluated]));
+   const diff=new Map();multiply(A[2],A[2],h,1,diff);multiply(A[1],A[3],h,-1,diff);
+   checks+=diff.size;
+   const neg=[...diff].filter(([k,v])=>v<0);
+   if(neg.length){bad++;if(!firstBad)firstBad={h,l,u,mask,neg:neg.slice(0,20),rates:A.map(x=>[...x])}}
+  }
+ }
+}
+return {tested,bad,checks,firstBad}
+}
+console.log(JSON.stringify(verifyExcess3()));
+--- expected output ---
+{"tested":2521,"bad":0,"checks":74951,"firstBad":null}
+--- end ---
