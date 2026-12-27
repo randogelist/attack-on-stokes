@@ -43,7 +43,17 @@ lemma IsPolar.landauViaCuts {r} (h : IsPolar E r) (cuts : AHVRReal.CutLimits) {�
       ← one_le_exp]] <;> simp [field, *, u.out.le] <;> bound
   have H ρ u := ((ContinuousWithinAt.tendsto (by fun_prop (disch := aesop))).sub (h ρ
     (hβ.trans u))).congr fun z ↦ (.symm (mul_sub ..) : _ = _ * Ψ z)
-  have hu : 2 + β ∈ upperBounds (insert β Sᶜ) := by grind [e ⟨·, 0⟩]
+  have hu : 2 + β ∈ upperBounds (insert β Sᶜ) := by
+    intro x hx
+    rcases Set.mem_insert_iff.mp hx with hx | hx
+    · subst x
+      linarith only [hβ]
+    · change x ∉ S at hx
+      apply le_of_not_gt
+      intro hxgt
+      have hx2 : (2 : ℝ) < x := by linarith only [hβ, hxgt]
+      have hβx : β - x < 0 := by linarith only [hxgt]
+      exact hx (e ⟨x, 0⟩ hx2 hβx).1
   obtain ⟨a, ha⟩ := AHVRReal.cutLUB cuts μ β hβ hu
   change IsLUB (insert β Sᶜ) a at ha
   clear cuts hu
