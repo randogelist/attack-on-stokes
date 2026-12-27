@@ -12,8 +12,8 @@ namespace MasterPackage.HardyLittlewood.Composite194
 size of the integer row. The minus sign agrees with the real sample. -/
 def ratSample (k t B : ℕ) (z : Cell) : ℚ :=
   let v := signedRow k t B z
-  let R := 1 + k * 2 ^ k * v.natAbs
-  -((ratLog R 2) ^ k / ((2 * magnitude k t * t ^ k : ℕ) : ℚ)) * (v : ℚ)
+  let R := 1 + k * 2 ^ k * v.natAbs;
+  (-((ratLog R 2) ^ k / ((2 * magnitude k t * t ^ k : ℕ) : ℚ)) * (v : ℚ))
 
 private theorem rat_gain_error (k R : ℕ) (hR : 0 < R) :
     |(ratLog R 2 : ℝ) ^ k - gain k| ≤ (k : ℝ) * 2 ^ k * (1 / (R : ℝ)) := by
@@ -60,8 +60,8 @@ theorem ratSample_error {k t B : ℕ} (ht : 2 ≤ t) (z : Cell) :
       (v : ℚ) : ℚ) : ℝ) = _
     rw [Rat.cast_mul, Rat.cast_neg, Rat.cast_div, hp, Rat.cast_natCast, hs, Rat.cast_intCast]
   rw [hcast]
-  change | -((ratLog R 2 : ℝ) ^ k / scale k t) * (v : ℝ) -
-    (-(gain k / scale k t) * (v : ℝ))| ≤ 1
+  change abs (-((ratLog R 2 : ℝ) ^ k / scale k t) * (v : ℝ) -
+    (-(gain k / scale k t) * (v : ℝ))) ≤ 1
   have hid : -((ratLog R 2 : ℝ) ^ k / scale k t) * (v : ℝ) -
       (-(gain k / scale k t) * (v : ℝ)) =
       -(((ratLog R 2 : ℝ) ^ k - gain k) * (v : ℝ) / scale k t) := by ring

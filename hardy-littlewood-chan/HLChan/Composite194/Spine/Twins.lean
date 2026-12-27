@@ -35,10 +35,11 @@ theorem twin_cells {t : ℕ} (ht : 5 ≤ t) :
     cells 2 t 4 = {(({2} : Finset ℕ), 0)} := by
   ext z
   rcases z with ⟨s, j⟩
-  rw [Finset.mem_singleton, cells, Finset.mem_filter, Finset.mem_product,
-    Finset.mem_powersetCard]
+  rw [Finset.mem_singleton, cells]
   constructor
-  · rintro ⟨⟨⟨hs, hc⟩, _⟩, hlt, ha⟩
+  · intro hz
+    obtain ⟨hpair, hlt, ha⟩ := Finset.mem_filter.mp hz
+    obtain ⟨hs, hc⟩ := Finset.mem_powersetCard.mp (Finset.mem_product.mp hpair).1
     obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp (show s.card = 1 from hc)
     have hi := twin_gap (hs (Finset.mem_singleton_self i)) ha
     have hj : j = 0 := by
@@ -49,8 +50,9 @@ theorem twin_cells {t : ℕ} (ht : 5 ≤ t) :
       omega
     rw [hi, hj]
   · intro he
-    obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
-    refine ⟨⟨⟨?_, by decide⟩, by decide⟩, ?_, admissible_two⟩
+    rw [he]
+    refine Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+      ⟨Finset.mem_powersetCard.mpr ⟨?_, by decide⟩, by decide⟩, ?_, admissible_two⟩
     · exact Finset.singleton_subset_iff.mpr (by decide)
     · simp [diameter]
 
