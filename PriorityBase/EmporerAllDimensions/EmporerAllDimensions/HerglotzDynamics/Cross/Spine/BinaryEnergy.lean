@@ -27,14 +27,15 @@ theorem tape_mean (rank : ℕ → ℕ) (D : LocationData)
     split <;> norm_num
   have he : ∀ l, heatMoving rank D.rows f f l = sampled rank D l := by
     intro l
-    simp [heatMoving, heatCost, sampled, frame]
+    change heatCost f f (rank l) (frame D.rows l (rank l)) = sampled rank D l
+    cases h : frame D.rows l (rank l) <;> simp [sampled, h, heatCost]
   have hb : ∀ᶠ l in atTop, heatMoving rank D.rows f f l ≤ sampled rank D l ∧
       sampled rank D l ≤ max (heatMoving rank D.rows f f l) 0 :=
     Eventually.of_forall fun l => by rw [he]; exact ⟨le_rfl, le_max_left _ _⟩
   have ht := observed_moment D rank (fun _ => 0) (sampled rank D) (fun _ => 0)
     f f 1 one_pos hf hn (by simp) hb
-  simpa only [heatMean, Nat.zero_add, Real.rpow_one, rankTerm, rankLevel,
-    if_pos rfl, add_zero, baseMass] using ht
+  unfold heatMean at ht
+  simpa [rankTerm, rankLevel, baseMass] using ht
 
 def dyadicNorm (a : ℕ → ℂ) (N : ℕ) : ℝ :=
   ‖transform a (Complex.I * (dyad N : ℂ)) 0 1‖
@@ -51,6 +52,7 @@ theorem energy_of_mean (a : ℕ → ℂ) {c : ℝ}
     apply ht.congr'
     filter_upwards [eventually_gt_atTop (0 : ℕ)] with N hN
     have hp : (0 : ℝ) < N := by exact_mod_cast hN
+    change (((N : ℝ)⁻¹ * dyadicNorm a N)^2) / (1 + (N : ℝ)⁻¹) = term N
     simp only [term, if_neg hN.ne']
     field_simp <;> ring
   simpa only [term, sampleEnergy, dyadicNorm, div_eq_inv_mul] using hs.cesaro
@@ -71,6 +73,7 @@ theorem tape_energy (rank : ℕ → ℕ) (D : LocationData)
     rw [neg_zero] at hn
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le hn ht ?_ ?_
     · intro N
+      change -((N : ℝ)⁻¹ * 3) ≤ (N : ℝ)⁻¹ * d N
       rw [← mul_neg]
       exact mul_le_mul_of_nonneg_left (abs_le.mp (hs N)).1 (by positivity)
     · intro N

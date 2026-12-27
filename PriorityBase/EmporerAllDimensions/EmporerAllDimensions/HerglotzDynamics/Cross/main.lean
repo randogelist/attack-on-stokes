@@ -28,6 +28,25 @@ theorem EMPORER_HERGLOTZ_CROSS {H : Type*} [NormedAddCommGroup H] [NormedSpace �
     uniformProfile_eq A D.flags, class_jump A D.flags⟩
 
 #print axioms sample_binary
+/-- Equations (75), (76), (84) and (85) with exactly one location record.
+The additional inputs are the rank distribution and a uniform sampling error. -/
+theorem CROSS_ENERGY (D : LocationData) (A : RankClasses) (rank : ℕ → ℕ)
+    (hf : HeatFrequencies rank (fun _ => 0) rankWeight)
+    (hs : ∀ N : ℕ, |dyadicNorm (tape rank D) N -
+      ∑ l ∈ Finset.range N, sampled rank D l| ≤ 3) :
+    (D.Line ↔ finiteProfile A D.flags 1 = 0) ∧
+    Tendsto (fun X : ℕ => sampleEnergy (tape rank D) X / (X : ℝ))
+      atTop (𝓝 (finiteProfile A D.flags 1 ^ 2)) ∧
+    finiteProfile A D.flags 1 ^ 2 ≤ sample (chart (binaryCube (frozen D.flags))) ∧
+    sample (chart (binaryCube (frozen D.flags))) ≤ 8 * finiteProfile A D.flags 1 ^ 2 := by
+  refine ⟨D.line_iff_profile A, ?_⟩
+  have he : finiteProfile A D.flags 1 = baseMass D.flags := by
+    simpa using finiteProfile_eq A D.flags (by norm_num : (0 : ℝ) < 1)
+  rw [he, sample_binary]
+  exact ⟨tape_energy rank D hf hs, reading_mass D.flags⟩
+
+#print axioms reading_mass
+#print axioms CROSS_ENERGY
 #print axioms reading_gap
 #print axioms LocationData.line_iff_orbit
 #print axioms logCut_iff_limsup_lt
