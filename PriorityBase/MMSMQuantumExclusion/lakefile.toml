@@ -1,0 +1,12 @@
+name = "PriorityBaseMMSMQuantumExclusion"
+defaultTargets = ["MMSMQuantumExclusion"]
+fixedToolchain = true
+
+[[require]]
+name = "PriorityBaseMMSMGaussianFinal"
+path = "../MMSMGaussianFinal"
+
+[[lean_lib]]
+name = "MMSMQuantumExclusion"
+roots = ["MMSMQuantumExclusion.main"]
+globs = ["MMSMQuantumExclusion.+"]
