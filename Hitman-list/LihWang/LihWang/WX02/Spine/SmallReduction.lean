@@ -241,7 +241,7 @@ theorem Certificates.identities (C : Certificates) : Identities where
     intro L h z hz
     exact D.row ok h z hz (six_form L z hz)
 
-theorem Certificates.inputs (C : Certificates) : SmallInputs := inputs C.identities
+theorem Certificates.inputs (C : Certificates) : SmallInputs := LihWang.WX02.SmallReplay.inputs C.identities
 
 end LihWang.WX02.SmallReplay
 end
