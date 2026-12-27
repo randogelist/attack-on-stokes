@@ -32,7 +32,7 @@ namespace CertificateFamily
 variable {D : Type u} (C : CertificateFamily D)
 
 /-- The first `N + 1` regions at horizon index `n`. -/
-def prefix (n N : Nat) : Set D :=
+def «prefix» (n N : Nat) : Set D :=
   {a | ∃ j, j ≤ N ∧ a ∈ C.region n j}
 
 /-- The event admitting some certificate at this finite horizon. -/
@@ -114,7 +114,7 @@ theorem measurable_prefix
     MeasurableSet (C.prefix n N) := by
   have hset : C.prefix n N = ⋃ j, ⋃ (_ : j ≤ N), C.region n j := by
     ext a
-    simp only [prefix, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
+    simp only [«prefix», Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
   rw [hset]
   exact NativeImports.Nativizer04.MeasurableSetCore.iUnion_nat fun j =>
     NativeImports.Nativizer04.MeasurableSetCore.iUnion_countable fun _ => hregion n j
