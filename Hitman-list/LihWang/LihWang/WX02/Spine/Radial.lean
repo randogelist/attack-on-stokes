@@ -39,7 +39,9 @@ def DriftSign (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=
 theorem hasDerivAt_radial (A : Matrix (Fin n) (Fin n) ℝ) {x : ℝ} (hx : 0 < x) :
     HasDerivAt (radial A) (drift A x / x ^ 2) x := by
   have h := ((hasDerivAt_line A x).sub_const (d n)).fun_div (hasDerivAt_id' x) hx.ne'
-  simpa only [radial, drift, mul_one] using h
+  change HasDerivAt (fun y : ℝ => (line A y - d n) / y)
+    ((slopePoly A x * x - (line A x - d n)) / x ^ 2) x
+  simpa only [mul_one] using! h
 
 /-- Work on a compact interval starting at the evaluation point, away from zero. -/
 theorem radial_le_mid {A : Matrix (Fin n) (Fin n) ℝ} (hs : DriftSign A)

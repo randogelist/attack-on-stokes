@@ -2389,6 +2389,7 @@ theorem evaluate_nonneg (B : Fin 40 → ℝ) (p : ℕ) (hp : p < 35)
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl ?_
     intro i _
+    change (combine (terms p) (fun j => column (block p) j i.val) : ℝ) * B i = _
     rw [coordinate p hp i, Int.cast_mul, Int.cast_natCast, mul_assoc]
   rw [he] at hh
   exact nonneg_of_mul_nonneg_right hh (Nat.cast_pos.mpr (Nat.succ_pos _))
