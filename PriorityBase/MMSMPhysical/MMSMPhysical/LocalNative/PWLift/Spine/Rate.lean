@@ -11,6 +11,7 @@ open BTierLeanTreeMirror MeasureTheory Filter Set
 open scoped ENNReal Interval ContDiff Topology
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 150000
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 3500
 
@@ -68,6 +69,17 @@ private theorem commuteTwice (M : Chart d Ω) (n : ℕ) (x : M.X) :
   exact congrArg (fun A : M.X →L[ℝ] M.X => A x)
     ((pow_succ (twice M) n).symm.trans (pow_succ' (twice M) n))
 
+private theorem smooth_quadratic {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (A : X →L[ℝ] X) (F : X →L[ℝ] X →L[ℝ] X) {a : ℝ → X} {S : Set ℝ}
+    {j : ℕ} (ha : ContDiffOn ℝ j a S) :
+    ContDiffOn ℝ j (fun t => A (a t) - F (a t) (a t)) S := by
+  have hA : ContDiff ℝ j A := A.contDiff
+  have hF : ContDiff ℝ j F := F.contDiff
+  have hL : ContDiffOn ℝ j (fun t => A (a t)) S := hA.comp_contDiffOn ha
+  have hB : ContDiffOn ℝ j (fun t => F (a t)) S := hF.comp_contDiffOn ha
+  have hQ : ContDiffOn ℝ j (fun t => F (a t) (a t)) S := hB.clm_apply ha
+  exact hL.sub hQ
+
 /-- The order 2n representative of timeRHS is a bounded polynomial of
 the order 2n representative of the input. -/
 private theorem forcePath (P : ProductFacts M) (h : Translation.AdditiveWave M)
@@ -87,7 +99,7 @@ private theorem forcePath (P : ProductFacts M) (h : Translation.AdditiveWave M)
     rw [map_sub, map_smul, map_sub, commuteTwice, ← hF, ha]
   · intro j hj
     have ha : ContDiffOn ℝ j a (Icc s T) := hj
-    exact (A.contDiff.comp_contDiffOn ha).sub ((F.contDiff.comp_contDiffOn ha).clm_apply ha)
+    exact smooth_quadratic A F (a := a) (j := j) ha
 
 theorem rate (P : ProductFacts M) (h : Translation.AdditiveWave M)
     (ν : MMSM.RealViscosity) {s T : ℝ} {z : ℝ → M.X}

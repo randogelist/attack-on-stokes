@@ -10,6 +10,7 @@ noncomputable section
 open BTierLeanTreeMirror MeasureTheory
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 150000
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 3500
 
@@ -41,6 +42,16 @@ private theorem mixed_sum (P : ProductFacts M) (F : Bil M) (x y : M.X) :
   simp only [V_apply, map_smul, _root_.smul_apply, smul_smul]
   norm_num
 
+/- Keep the bilinear expansion independent of the chart and its multipliers. -/
+private theorem factor_algebra {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : X →L[ℝ] X →L[ℝ] X) (x y a b c : X) :
+    (8 : ℝ) • (F a b - ((F (a - x) b + c) + (c + F a (b - y)))) =
+      F ((2 : ℝ) • x + a) ((2 : ℝ) • y + b) -
+        F ((3 : ℝ) • a - (2 : ℝ) • x) ((3 : ℝ) • b - (2 : ℝ) • y) - (16 : ℝ) • c := by
+  simp only [map_add, map_sub, map_smul,
+    _root_.add_apply, _root_.sub_apply, _root_.smul_apply]
+  module
+
 /-- The factorization uses ordered bilinear arguments throughout. -/
 theorem factor (P : ProductFacts M) (F : Bil M) (x y : M.X) :
     (8 : ℝ) • up P F x y =
@@ -49,9 +60,9 @@ theorem factor (P : ProductFacts M) (F : Bil M) (x y : M.X) :
   simp_rw [first_twice P F]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
       left_sum, right_sum]
-  simp only [U_apply, W_apply, map_add, map_sub, map_smul,
-    _root_.add_apply, _root_.sub_apply, _root_.smul_apply]
-  module
+  simp only [U_apply, W_apply]
+  exact factor_algebra F x y (twice M x) (twice M y)
+    (∑ i, F (M.lower (R P i x)) (M.lower (R P i y)))
 
 private def weights (P : ProductFacts M) (x : M.X) : Option (Option (Fin d)) → ℝ
   | none => ‖U M x‖
@@ -78,7 +89,7 @@ private theorem paired_bound (P : ProductFacts M) (x y : M.X) :
 
 /-- One lift has norm at most 4/3 times the incoming bilinear norm. -/
 theorem up_bound (P : ProductFacts M) (F : Bil M) : ‖up P F‖ ≤ (4 / 3 : ℝ) * ‖F‖ := by
-  apply (up P F).opNorm_le_bound₂ (by positivity)
+  refine (up P F).opNorm_le_bound₂ (C := (4 / 3 : ℝ) * ‖F‖) (by positivity) ?_
   intro x y
   have h (u v : M.X) : ‖F u v‖ ≤ ‖F‖ * (‖u‖ * ‖v‖) := by
     rw [← mul_assoc]
@@ -103,10 +114,12 @@ theorem up_bound (P : ProductFacts M) (F : Bil M) : ‖up P F‖ ≤ (4 / 3 : �
 theorem iterate_bound (P : ProductFacts M) (F : Bil M) (n : ℕ) :
     ‖iterateUp P F n‖ ≤ (4 / 3 : ℝ) ^ n * ‖F‖ := by
   induction n with
-  | zero => simp [iterateUp]
+  | zero =>
+    change ‖F‖ ≤ (4 / 3 : ℝ) ^ 0 * ‖F‖
+    simp only [pow_zero, one_mul, le_refl]
   | succ n ih =>
-    rw [iterateUp, pow_succ', mul_assoc]
-    exact (up_bound P _).trans (mul_le_mul_of_nonneg_left ih (by norm_num))
+    rw [pow_succ', mul_assoc]
+    exact (up_bound P (iterateUp P F n)).trans (mul_le_mul_of_nonneg_left ih (by norm_num))
 
 end MMSMPhysical.LocalNative.Deterministic.PWLift
 end
