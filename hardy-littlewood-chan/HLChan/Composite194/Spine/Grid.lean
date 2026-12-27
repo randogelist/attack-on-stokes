@@ -32,7 +32,7 @@ theorem width_spec (B : ℕ) (h : 1 ≤ B) :
       rw [he]
       exact Nat.lt_succ_self i
     have hprev : ¬ B ≤ 2 ^ i := Nat.find_min (width_exists B) hi
-    rw [Nat.succ_eq_add_one, pow_succ]
+    rw [pow_succ]
     omega
 
 theorem width_eq {B : ℕ} (h : IsDyadic B) : upperWidth B = B := by
@@ -68,7 +68,7 @@ theorem root_near (x : ℕ) : upperRoot x ^ 2 ≤ x + 2 * upperRoot x := by
       rw [he]
       exact Nat.lt_succ_self t
     have hprev : ¬ x ≤ t ^ 2 := Nat.find_min (root_exists x) ht
-    rw [Nat.succ_eq_add_one, add_sq, mul_one, one_pow]
+    rw [add_sq, mul_one, one_pow]
     omega
 
 theorem root_spec (x : ℕ) (h : 1 ≤ x) :

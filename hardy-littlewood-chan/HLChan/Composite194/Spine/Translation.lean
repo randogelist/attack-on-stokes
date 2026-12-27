@@ -104,9 +104,9 @@ theorem localRootCount_shift (x : ℕ) (s : Finset ℕ) {p : ℕ} (hp : 0 < p) :
     have hr : r < p := Nat.mod_lt _ hp
     have he : (x + r) % p = b := by
       dsimp [r]
-      rw [Nat.add_mod_mod, ← Nat.mod_add_mod x (p - x % p + b) p, ← Nat.add_assoc,
+      rw [Nat.add_mod_mod, ← Nat.mod_add_mod x p (p - x % p + b), ← Nat.add_assoc,
         Nat.add_comm (x % p) (p - x % p), Nat.sub_add_cancel (Nat.mod_lt x hp).le,
-        ← Nat.mod_add_mod p b p, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hb']
+        ← Nat.mod_add_mod p p b, Nat.mod_self, zero_add, Nat.mod_eq_of_lt hb']
     refine ⟨r, (bad_shift_iff x s hr).mpr ?_, he⟩
     rwa [he]
 

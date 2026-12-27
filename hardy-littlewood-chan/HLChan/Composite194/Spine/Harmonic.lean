@@ -50,9 +50,9 @@ private theorem harmonicPart_bounds {R : ℕ} (hR : 0 < R) (N : ℕ) :
   | zero => simp [harmonicPart]
   | succ N ih =>
       have h := log_step (y := ((R + N : ℕ) : ℝ)) (by positivity)
-      have hn : ((R + N.succ : ℕ) : ℝ) = ((R + N : ℕ) : ℝ) + 1 := by
-        rw [Nat.add_succ, Nat.cast_succ]
-      rw [hn, Nat.succ_eq_add_one N, harmonicPart_succ]
+      have hn : ((R + (N + 1) : ℕ) : ℝ) = ((R + N : ℕ) : ℝ) + 1 := by
+        rw [← Nat.add_assoc, Nat.cast_add, Nat.cast_one]
+      simp only [Nat.succ_eq_add_one N, hn, harmonicPart_succ]
       constructor
       · linarith only [ih.1, h.1]
       · linarith only [ih.2, h.2]

@@ -132,7 +132,11 @@ theorem kernelHit_product (S : Finset ℕ) (m c : ℕ)
     (∏ p ∈ S, kernelHit p m c) =
       if Nat.ModEq (∏ p ∈ S, p) m c then ∏ p ∈ S, ((p - 1 : ℕ) : ℤ) else 0 := by
   unfold kernelHit
-  rw [Finset.prod_ite_zero, modEq_support_iff S m c hp]
+  rw [Finset.prod_ite_zero]
+  have hs := modEq_support_iff S m c hp
+  by_cases h : Nat.ModEq (∏ p ∈ S, p) m c
+  · rw [if_pos (hs.mpr h), if_pos h]
+  · rw [if_neg (mt hs.mp h), if_neg h]
 
 /-- Integer reconstruction in (176), valid also at nonunit anchors. -/
 theorem kernelJ_sum_divisors {v : ℕ} (hv : Squarefree v) (m c : ℕ) :
