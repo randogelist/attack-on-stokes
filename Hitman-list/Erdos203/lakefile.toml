@@ -1,0 +1,12 @@
+name = "HitmanErdos203"
+defaultTargets = ["Erdos203"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Erdos203"
+roots = ["Erdos203.main"]
+globs = ["Erdos203.+"]
