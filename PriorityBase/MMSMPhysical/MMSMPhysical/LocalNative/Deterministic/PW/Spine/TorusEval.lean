@@ -67,7 +67,7 @@ def component (k : Mode d) (i : Fin d) : (lattice d).X →L[ℝ] ℂ :=
 
 theorem majorant (i : Fin d) : Summable (fun k : Mode d => ‖component k i‖) := by
   let C := ((d : ℝ) + 1) ^ (d+1)
-  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) ?_
+  refine Summable.of_nonneg_of_le (fun k => (component k i).opNorm_nonneg) ?_
     ((inverse_weight_summable d).mul_left C)
   intro k
   let b := (lattice d).bessel k

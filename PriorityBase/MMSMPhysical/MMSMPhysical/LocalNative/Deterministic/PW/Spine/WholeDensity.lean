@@ -53,13 +53,15 @@ private theorem lap_smul {φ : Euclidean.Field d} (h : ContDiff ℝ ∞ φ) (c :
 def lapRange (d : ℕ) : Submodule ℝ (PhysicalL2 d) where
   carrier := laplaceTests d
   zero_mem' := by
+    have h₀ : ContDiff ℝ ∞ (0 : Euclidean.Field d) := contDiff_const
     have hz : Euclidean.laplacian (0 : Euclidean.Field d) = 0 := by
-      funext x
-      simp [Euclidean.laplacian, Euclidean.spatialDerivative]
-    refine ⟨0, contDiff_const, HasCompactSupport.zero, ?_, ?_, ?_⟩
+      simpa only [zero_smul] using lap_smul h₀ 0
+    refine ⟨0, h₀, HasCompactSupport.zero, ?_, ?_, ?_⟩
     · rw [hz]; exact continuous_const
     · rw [hz]; exact HasCompactSupport.zero
-    · rw [hz]; exact Lp.coeFn_zero
+    · rw [hz]
+      exact Lp.coeFn_zero (E := Euclidean.Space d) (p := 2)
+        (μ := (volume : Measure (Euclidean.Space d)))
   add_mem' := by
     rintro z w ⟨φ,hφ,kφ,cφ,lφ,hz⟩ ⟨ψ,hψ,kψ,cψ,lψ,hw⟩
     refine ⟨φ+ψ,hφ.add hψ,kφ.add kψ,?_,?_,?_⟩ <;> rw [lap_add hφ hψ]

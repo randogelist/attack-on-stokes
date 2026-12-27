@@ -46,21 +46,22 @@ theorem besselMoment_le (v : Euclidean.Field d) (h : Euclidean.FiniteSlice v) (m
     (∫⁻ k, ENNReal.ofReal ((1 + ‖k‖ ^ 2) ^ m * ‖AngularMoment.raw v h k‖ ^ 2)
       ∂(angular d).μ) ≤
     ENNReal.ofReal (2 ^ m) * (Euclidean.fieldMoment 0 v + Euclidean.fieldMoment (2*m) v) := by
-  rw [AngularMoment.formula v h 0, AngularMoment.formula v h (2*m), mul_add]
+  rw [AngularMoment.formula v h 0, AngularMoment.formula v h (2*m)]
   let f (k : X) := ‖AngularMoment.raw v h k‖ ^ 2
   have hm : Measurable f := (angular_raw_meas h).norm.pow_const 2
   have hm₀ : Measurable (fun k : X => ENNReal.ofReal (‖k‖ ^ (0 : ℕ) * f k)) :=
     ((measurable_id.norm.pow_const 0).mul hm).ennreal_ofReal
-  have hm₂ : Measurable (fun k : X => ENNReal.ofReal (‖k‖ ^ (2*m) * f k)) :=
-    ((measurable_id.norm.pow_const (2*m)).mul hm).ennreal_ofReal
-  rw [← lintegral_const_mul _ hm₀, ← lintegral_const_mul _ hm₂,
-      ← lintegral_add_left (measurable_const.mul hm₀)]
+  rw [← lintegral_add_left hm₀,
+    ← lintegral_const_mul' (ENNReal.ofReal (2 ^ m)) _ ENNReal.ofReal_ne_top]
   apply lintegral_mono
   intro k
-  change ENNReal.ofReal ((1 + ‖k‖ ^ 2) ^ m * f k) ≤ _
+  change ENNReal.ofReal ((1 + ‖k‖ ^ 2) ^ m * f k) ≤
+    ENNReal.ofReal (2 ^ m) * (ENNReal.ofReal (‖k‖ ^ (0 : ℕ) * f k) +
+      ENNReal.ofReal (‖k‖ ^ (2*m) * f k))
   have hf : 0 ≤ f k := sq_nonneg _
-  rw [← mul_add, pow_zero, one_mul, ← ENNReal.ofReal_add hf (by positivity),
-    ← ENNReal.ofReal_mul (by positivity),
+  have hfm : 0 ≤ ‖k‖ ^ (2*m) * f k := mul_nonneg (by positivity) hf
+  rw [pow_zero, one_mul, ← ENNReal.ofReal_add hf hfm,
+    ← ENNReal.ofReal_mul (by positivity : 0 ≤ (2 : ℝ) ^ m),
     show f k + ‖k‖ ^ (2*m) * f k = (1 + ‖k‖ ^ (2*m)) * f k by ring, ← mul_assoc]
   apply ENNReal.ofReal_le_ofReal
   apply mul_le_mul_of_nonneg_right _ hf

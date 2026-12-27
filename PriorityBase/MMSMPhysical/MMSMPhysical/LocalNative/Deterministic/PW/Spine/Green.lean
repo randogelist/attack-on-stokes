@@ -54,7 +54,9 @@ theorem commute {f : X → ℝ} (h : ContDiff ℝ ∞ f) (i j : Fin d) :
     exact congrArg (fun A : X →L[ℝ] ℝ => A (Euclidean.basis a))
       (L.hasFDerivAt.comp x (hd.differentiable (by simp) x).hasFDerivAt).fderiv
   rw [he, he]
-  have hs : IsSymmSndFDerivAt ℝ f x := h.contDiffAt.isSymmSndFDerivAt (by simp)
+  have h₂ : ContDiff ℝ 2 f := by
+    simpa only [Nat.cast_ofNat] using contDiff_infty.mp h 2
+  have hs : IsSymmSndFDerivAt ℝ f x := h₂.contDiffAt.isSymmSndFDerivAt (by simp)
   exact hs (Euclidean.basis i) (Euclidean.basis j)
 
 theorem prod_int {f g : X → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
@@ -138,6 +140,8 @@ theorem identity {φ : Euclidean.Field d} (hφ : ContDiff ℝ ∞ φ) (kφ : Has
   apply congrArg Neg.neg
   apply integral_congr_ae
   exact .of_forall fun x => by
+    change (∑ i, D j (D j f) x * D i (g i) x) =
+      D j (D j f) x * Euclidean.divergence φ x
     rw [← Finset.mul_sum]
     have div : (∑ i, D i (g i) x) = Euclidean.divergence φ x := by
       unfold Euclidean.divergence

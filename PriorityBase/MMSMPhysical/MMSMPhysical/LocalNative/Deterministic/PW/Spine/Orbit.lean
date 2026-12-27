@@ -149,36 +149,39 @@ private theorem estimate (n : ℕ) (a h : Dir d) :
     mul_assoc (3 * ((d : ℝ) * ‖h‖)^2)]
   exact mul_le_mul_of_nonneg_left hu (by positivity)
 
-private theorem deriv (n : ℕ) (a : Dir d) :
-    HasFDerivAt (shift P (n+2)) (differential P n a) a := by
-  rw [hasFDerivAt_iff_isLittleO_nhds_zero, isLittleO_iff]
+-- Use the normed-space instances before specializing to operators on the chart.
+private theorem deriv_of_estimate {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (f : Dir d → F) (L : Dir d →L[ℝ] F) (a : Dir d)
+    (bound : ∀ h, ‖f (a+h) - f a - L h‖ ≤ 3 * ((d : ℝ) * ‖h‖)^2) :
+    HasFDerivAt f L a ∧ ContinuousAt f a := by
+  suffices hd : HasFDerivAt f L a from ⟨hd, hd.continuousAt⟩
+  refine hasFDerivAt_iff_isLittleO_nhds_zero.mpr (isLittleO_iff.mpr ?_)
   intro ε hε
   have hc : Tendsto (fun h : Dir d => (3 * (d : ℝ)^2) * ‖h‖) (𝓝 0) (𝓝 0) := by
-    have hc' : Continuous (fun h : Dir d => (3 * (d : ℝ)^2) * ‖h‖) := by fun_prop
-    simpa using hc'.tendsto 0
+    have hc' : Continuous (fun h : Dir d => (3 * (d : ℝ)^2) * ‖h‖) :=
+      continuous_const.mul continuous_norm
+    simpa only [norm_zero, mul_zero] using hc'.tendsto 0
   filter_upwards [hc.eventually_lt_const hε] with h hh
-  apply (estimate P n a h).trans
-  exact le_trans (le_of_eq (by ring : 3 * ((d : ℝ) * ‖h‖)^2 =
-    (3 * (d : ℝ)^2) * ‖h‖ * ‖h‖)) (mul_le_mul_of_nonneg_right hh.le (norm_nonneg _))
+  apply (bound h).trans
+  calc
+    _ = (3 * (d : ℝ)^2) * ‖h‖ * ‖h‖ := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right hh.le (norm_nonneg _)
 
+set_option synthInstance.maxHeartbeats 150000 in
 theorem smooth_shift (n : ℕ) : ContDiff ℝ n (shift P (n+2)) := by
+  have hd (m : ℕ) (a : Dir d) :=
+    deriv_of_estimate (shift P (m+2)) (differential P m a) a (estimate P m a)
   induction n with
   | zero =>
-    exact contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun a =>
-      (deriv P 0 a).continuousAt)
+    exact contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun a => (hd 0 a).2)
   | succ n ih =>
     change ContDiff ℝ ((n : ℕ∞ω) + 1) (shift P (n+1+2))
-    apply contDiff_succ_iff_fderiv_apply.mpr
-    refine ⟨fun a => (deriv P (n+1) a).differentiableAt, ?_, ?_⟩
-    · simp
-    · intro h
-      have he : (fun a => fderiv ℝ (shift P (n+1+2)) a h) =
-          fun a => (shift P (n+2) a).comp (diffDir P h) := by
-        funext a
-        rw [(deriv P (n+1) a).fderiv]
-        rfl
-      rw [he]
-      exact ih.clm_comp contDiff_const
+    refine (contDiff_succ_iff_hasFDerivAt (n := n)).mpr
+      ⟨differential P (n+1), ?_, fun a => (hd (n+1) a).1⟩
+    apply contDiff_clm_apply_iff.mpr
+    intro h
+    change ContDiff ℝ n (fun a => (shift P (n+2) a).comp (diffDir P h))
+    exact ih.clm_comp contDiff_const
 
 def coords (d : ℕ) : Euclidean.Space d →L[ℝ] Dir d :=
   ContinuousLinearMap.pi fun i => EuclideanSpace.proj i

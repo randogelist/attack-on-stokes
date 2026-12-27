@@ -23,8 +23,7 @@ theorem toAngular (d : ℕ) :
   change Measure.map (fun k : Space d => (2 * π) • k) volume =
     ENNReal.ofReal (((2 * π) ^ d)⁻¹) • volume
   rw [Measure.map_addHaar_smul volume hr.ne']
-  simp [Space, finrank_euclideanSpace, inv_pow, abs_of_nonneg (pow_nonneg hr.le _),
-    abs_of_pos hr]
+  simp [Space, finrank_euclideanSpace, abs_of_nonneg (pow_nonneg hr.le _)]
 
 theorem fromAngular (d : ℕ) :
     MeasurePreserving (fun k : Space d => (2 * π)⁻¹ • k) (angular d).μ volume := by
@@ -33,8 +32,11 @@ theorem fromAngular (d : ℕ) :
     (continuous_id.const_smul ((2 * π)⁻¹ : ℝ)).measurable
   refine ⟨hc, ?_⟩
   rw [← (toAngular d).map_eq, Measure.map_map hc (toAngular d).measurable]
-  simpa only [Function.comp_def, inv_smul_smul₀ hr.ne'] using
-    (Measure.map_id (μ := (volume : Measure (Space d))))
+  have hid : (fun k : Space d => (2 * π)⁻¹ • k) ∘
+      (fun k : Space d => (2 * π) • k) = id := by
+    funext k
+    exact inv_smul_smul₀ hr.ne' k
+  rw [hid, Measure.map_id]
 
 def raw (x : (angular d).X) (i : Fin d) (k : Space d) : ℂ :=
   coefficients (angular d) x ((2 * π) • k) i
@@ -114,9 +116,16 @@ theorem admissible {x : (angular d).X} (hx : x ∈ (angular d).smoothCore) :
         by simpa only [q, PiLp.smul_apply, smul_eq_mul, Complex.ofReal_mul, mul_assoc,
           Finset.mul_sum] using hz)).resolve_left hp
     change (∑ i, (k i : ℂ) * field x i k) = 0
-    simp only [he, raw, coefficients, PiLp.smul_apply, Complex.real_smul]
-    simp_rw [mul_left_comm (↑(k _) : ℂ)
-      (↑((Real.sqrt ((angular d).bessel q ^ d))⁻¹) : ℂ), ← Finset.mul_sum, hz', mul_zero]
+    let c := (Real.sqrt ((angular d).bessel q ^ d))⁻¹
+    calc
+      _ = (c : ℂ) * ∑ i, (k i : ℂ) * x.val q i := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [he i]
+        change (k i : ℂ) * (c • x.val q i) = _
+        rw [Complex.real_smul, mul_left_comm]
+      _ = 0 := by rw [hz', mul_zero]
 
 end Cycles
 
