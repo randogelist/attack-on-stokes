@@ -1,5 +1,6 @@
 import EmporerAllDimensions.HerglotzDynamics.Cross.Spine.BX36
 import EmporerAllDimensions.HerglotzDynamics.Cross.Spine.Readings
+import EmporerAllDimensions.HerglotzDynamics.Cross.Spine.BinaryEnergy
 
 /-! BX33â€“BX38. Joint endpoint for a family supplied with disk-count limits
 and coverage, a block decomposition, and classes satisfying the named
@@ -36,6 +37,7 @@ theorem EMPORER_HERGLOTZ_CROSS {H : Type*} [NormedAddCommGroup H] [NormedSpace â
 #print axioms Blocks.transient_norm
 #print axioms observed_moment
 #print axioms uniformProfile_eq
+#print axioms tape_energy
 #print axioms finiteCost_limit
 #print axioms mass_gap
 #print axioms profile_one_injective
