@@ -1,0 +1,456 @@
+HITMAN B-TIER — ROUND 9 FIFTH BATCH #45–56 (skip archived #51,#53)
+27 December 2026 03:30 CET wake. All ten live root LTS pages open,
+zero active agents at roots; all twenty exact upstream main proof/disproof
+paths absent. Exact ID and alternate-title open PR manifests checked:
+80 unique PRs, no exact full-root proposal. Descendant reductions remain.
+No new full BX closure, no new Strong promotion (#45,#48,#50,#52,#54,#55,#56
+already in candidate index). Paper-level derivations and two finite exact
+replays only; no Lean, CI, lease or external submission. Goal unchanged.
+
+===========================================================================
+#45 — Balanced primes of order k
+R9-A09. Long-run rigidity, distinct from R8 upper scarcity.
+Fix k≥1. Suppose r consecutive centers n..n+r−1 are exactly
+order-k balanced, window length m=r+2k, span H. Subtract first
+prime from each entry, obtaining x_j with range [0,H].
+The linear recurrence on this entire window has reciprocal
+characteristic P_k(z)=sum_{i=1}^k(z^(k+i)+z^(k−i))−2k z^k,
+monic and constant coefficient1. Extend uniquely to a bilateral
+integer recurrence. On |z|=1 the root condition sum cos(iθ)=k
+forces z=1; this root is exactly double (Taylor second
+derivative sum i² nonzero). No other unit-circle eigenvalues.
+Companion matrix A therefore has stable, unstable and generalized
+1 subspaces. Second forward difference y=(A−I)²x annihilates
+the entire generalized1 subspace. At both ends where the full
+2k-state y is in the window, sup norm ≤4H. Fix rho<1 above
+all stable moduli and reciprocal unstable moduli. Jordan bounds
+for A^d on stable and A^(−d) on unstable give middle state
+norm ≤C_k H rho^floor((r−3)/2). If r≥C'_k log(2+H) this is
+<1: all integer entries vanish. Since A invertible, y is
+identically zero and the whole block is an arithmetic progression.
+For k=1 this is immediate. Thus non-AP runs have length O_k(log H).
+For prime AP length m with smallest prime>m, every prime ℓ≤m
+must divide step (otherwise m terms include a multiple of ℓ);
+H≥(m−1) primorial(m). For runs fully inside [X,2X] with m<X,
+non-AP rigidity or AP primorial implies H≥exp(c_k r) for
+large r, uniformly growing r. Summing all spans uses each
+prime gap at most m−1 times, total≤(m−1)X. Hence number of
+r-run starts ≪_k(r+2k)X exp(−c_k r). In particular no
+r>C'_k logX, and r≫loglog X gives super-log scarcity relative
+to X/logX. In polylog-X spans, runs at least
+C_k loglog X necessarily equispaced. This does not produce
+a prime AP or a single balanced center cofinally. WX45 unchanged:
+R6 averaged lower for fixed k and sufficiently small λ, with
+H=λ log X, T0≥c_k X H^(2k−1)/log^(2k+1)X cofinally,
+c_k exceeding deletion constant C_k λ. Root:
+https://lefttosolve.com/p/BalancedPrimes.balanced_primes_order .
+
+===========================================================================
+#46 — Andrica
+R9-A09. Exact arithmetic granularity of hypothetical violations.
+For consecutive odd primes p<q and gap g=2m, Andrica fails iff
+(g−1)²≥4p. Then p=m²−m−r, q=m²+m−r for integer r≥0.
+Parity forces r odd and hence r≥1; p,q>3 also forces r not
+0 mod3 (one of m(m±1) always 0 mod3). At a fixed near-critical
+r, candidates lie in a fixed pair of quadratic prime forms
+with additional consecutive-prime condition, not arbitrary gaps.
+Exact
+A_p−1=(4r+1)/[(g−1+2sqrt p)(sqrt q+sqrt p+1)],
+A_p=sqrt q−sqrt p. At near-threshold g~2sqrt p the numerator
+is at least5 and denominator~8p, giving (5+o(1))/(8p).
+Uniformly a bad gap gives A_p−1≥c/p for an absolute c>0:
+if g≤4sqrt p the denominator is O(p), else monotonicity makes
+the excess bounded below for large p. Consequently if
+V_X=Leb{s∈[sqrt X,sqrt(3X)]: no prime square-root coordinate
+in (s,s+1)}, V_X=o(1/X) suffices to exclude every bad gap with
+p∈[X,2X] for large X. For q≤3X, interval (sqrt p,sqrt q−1)
+lies in the sampling range, length A_p−1≥c/X. For q>3X
+the same contribution truncated to sqrt(3X)−1 is much larger.
+Finite initial range still needs checking. A void-measure
+limit merely tending to zero is not enough. This quantization
+does not derive V_X=o(1/X) or an unconditional all-gap bound.
+A recent unreviewed .52 prime-gap exponent claim was encountered
+(https://zenodo.org/records/25431571); NOT used as established CX.
+R9-A10. Signed finite-grid RH receiver. R8 smooth bounded
+w≥0, support (0,1), integral1, T=sqrt X, δ=1/T and coefficients
+a_gamma as there. Truncate |gamma|≤T^(1+η), tail o(T).
+Grid t_j=log X+j/(4T), 0≤j≤ceil(4T log3), real signed
+S_j=sum a_gamma exp(i gamma t_j) by conjugate symmetry.
+Bad gap gives witness interval length>(sqrt2−1−o(1))/T
+>1/(4T), hence at least one sample with smoothed count
+negligible prime powers and explicit formula S_j≥(1−o(1))exp(t_j/2).
+Sufficient eventual max_j exp(−t_j/2) S_j≤1−ε (fixed ε>0),
+no absolute value or energy bound. Also sufficient positive-part
+sum_j (S_j−(1−ε)exp(t_j/2))_+=o(T). Bad sample contributes
+≥εT/2. O(sqrt X) exact samples, no derivative discretization.
+RH and initial range still separate; no claim bound proved.
+Root https://lefttosolve.com/p/Andrica.andrica_conjecture .
+
+===========================================================================
+#47 — Wall–Sun–Sun
+R9-A09. Nested joint Gaussian / marked high-order law for rare
+growing prescribed pattern, varying fields only. Use R7 natural
+trace families for both norm signs, without squarefree
+discriminant restriction; delete O(sqrt X+X^(1/3)log X)
+nonfundamental traces. For fixed 0<c<1/3 let y=c log X.
+Condition on every odd p≤y unramified WSS (H_p≥2).
+M2=prod_{p≤y,odd}p²=X^(2c+o(1)),
+R2=prod(p−r_p)=M2^(1/2−o(1)), with r_p ramified residues
+in the fixed trace family. Hensel gives one lift from each
+good mod-p residue to every higher modulus. Conditional population
+≫X^(1−c−o(1)) dominates deleted nonfundamental traces.
+M3=prod p³=X^(3c+o(1))=o(X); relative CRT discrepancy across
+all admitted classes ≤O(M3/X). Thus the entire vector of
+indicators H_p≥3 for p≤y is TV-close to independent
+Bernoulli(1/p), giving Gaussian A=#H≥3 with mean and variance
+~loglog y. H_p≥4 forms an independent limiting rare marked
+process (conditional probabilities p^−2, geometric further
+levels). For q>Z tail expectation ≤sum_{p>Z}p^−2+
+O(y³ M2/X)=O(1/Z)+o(1); finite exact deeper lifts by CRT.
+Joint independence of normalized A and marks via fixed finite
+conditioning then vanishing tail.
+For B count ordinary unramified WSS y<p≤U=floor sqrt(X/M2),
+mean mu_B=sum_{y<p≤U}(p−r_p)/p²~loglog X. Set
+Y=X^(1/(loglog X)^2). Mixed factorial/centered moments of
+A and B_{≤Y} from CRT moduli M3 prod_{selected q}q² ≤X^(3c+o(1));
+even after summing at most y^j Y^k terms for fixed moment,
+errors decay polynomially. Hence independent joint normalized
+Gaussian. Tail Y<p≤U conditional expectation
+≪sum1/p+(M2/X)sum p=O(logloglog X+1)=o(sqrt loglog X).
+Adding finitely many low-depth marks preserves joint limits;
+then tail tightness gives independent rare marked process.
+Hensel input https://arxiv.org/abs/2611.20650, earlier R5/R7.
+No fixed-field inference; exact root remains ∀ real quadratic K,
+infinitely many unramified odd p for which all units' stated
+powers are 1 mod p². Not Strong by a mere unit-group restatement.
+Root https://lefttosolve.com/p/WallSunSun.infinite_isWallSunSunPrime_of_disc_eq .
+
+===========================================================================
+#48 — Montgomery (RH exact root premise)
+R9-A09. New equivalent three-window SECOND-difference receiver,
+with nontrivial inverse. Use R8 a=e^t, W_j=theta(a^(j+1)x)−theta(a^j x),
+cutoff w(x/X), J_t=∫A_t² w dx/x. Let
+E_t=∫[W0−2 a^(−1)W1+a^(−2)W2]² w dx/x².
+Means cancel exactly since E W_j=(a−1)a^j x. Write
+B_j=a^(j/2)A_t(a^j x). Changes of variables/cutoffs cost
+O(t J_t(4X))=O(t²log²X) by R8 weighted Selberg RH bound.
+Hence shifted norms J and adjacent lag C1 agree to this error;
+J_2t=2J+2C1, J_3t=3J+4C1+2C2 modulo the error.
+||B0−2B1+B2||²=6J−8C1+2C2, yielding
+E_t=15J_t−6J_2t+J_3t+O(t²log²X).
+The a^(−j) factors differ from1 by O(t), same error by Cauchy.
+At T=1/t, X=T^β, β>1 rational, J_t/(t log²T)→β−1/2
+implies E_t/(t log²T)→6β−3, by monotone cutoff sandwich
+with β±ε at fixed multiples of t.
+Reverse: suppose E limit for all rational β>1. For arbitrary
+sequence t_n→0 take diagonal subsequence over fixed
+r∈{2^a3^b:a,b∈Z} of F_n(r)=J_(rt_n)(T_n^β)/(rt_n log²T_n).
+Weighted Selberg RH bounds give uniformly bounded limits.
+Same β sandwich at rt_n gives centered limits
+g(r)=lim F_n(r)−(β−1/2) satisfying
+15g(r)−12g(2r)+3g(3r)=0.
+The exact window increment A_s−A_t=a_t^(1/2)A_(s−t)(a_t x)
+for s>t and RH L² bound give
+|g(r')−g(r)|≤C_β sqrt(|r'/r−1|) for near ratios1,
+uniform in fixed r,r'. If M=sup|g|>0, take r with g(r)
+near M (or reverse signs). In g(r)=.8g(2r)−.2g(3r),
+near equality of triangle inequality forces g(2^k r) near M
+and g(3^ℓ r) near (−1)^ℓ M for any prescribed k,ℓ;
+deficits amplify by at most fixed (5/4)^k or 5^ℓ.
+Choose positive k, odd ℓ with 2^k/3^ℓ as close to1 as needed
+(irrational log3/log2, even/odd subsequence density), then
+take initial deficit small. Uniform scale continuity contradicts
+difference approaching2M. Thus g=0 on the whole group;
+all subsequences of F_n(1) have the required limit.
+This proves equivalence, not just another sufficient test.
+Cutoff w can be removed by monotone β sandwich. For sharp
+E_t, expand to exact prime kernel with c=(1,−2,1):
+sum_{p,q≤a³X} log p log q sum_{i,j=0}² c_i c_j a^(−i−j)
+[1/max(1,p/a^(i+1),q/a^(j+1))−1/min(X,p/a^i,q/a^j)]_+ .
+Diagonal p=q only i=j (windows disjoint up to endpoints).
+For a³<p≤X this diagonal kernel is
+(a−1)(1+4/a+1/a²)/p. PNT gives normalized diagonal→3β²,
+boundary error o(t log²T) as R3.
+Thus sole signed OFFDIAGONAL asymptotic normalized by t log²T
+is −3(β−1)² for every rational β>1. Nonzero support is
+p/q∈(a^−3,a³); short gaps h≤H=o(log T) contribute
+O(H log T/T) by R5 pair sieve, nine coefficients fixed.
+One genuine prime arithmetic receiver; limit open.
+Primary weighted RH and GGM input
+https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=30 .
+Exact frozen root source:
+https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean
+blob 5deedd1b83f027193da02cc1895788c1ba7a2a1d: BOTH zero
+multiplicities counted, no simple-zero hypothesis. R3 converse
+from positive interval counts uses uniform translated unit-bin
+bound, vague subsequential limits fixed off0, unknown atom at0;
+known low-band Montgomery tested by nonnegative Schwartz K
+with Fourier support inside (−1,1), K(0)>0 forces atom1.
+Thus GGM receiver matches full positive-interval root under RH.
+Root https://lefttosolve.com/p/MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture .
+Strong retained (paper, exact RH premise), no RH claim.
+
+===========================================================================
+#49 — Algebraic normality in some base
+R9-A10. Quantitative JOINT moving-base coarse-prefix law for
+finite algebraic families, strengthening R8 single number.
+Fix real x_1,...,x_M with 1,x_i Q-independent in common
+degree-s number field. For fixed ε>0, bases b=b0+vt, t≤T,
+D≤(1−ε)log_2 log T, v≤T^(1/[4(s−1)D]), b0≥0 arbitrary.
+Fourier polynomial sum_{j≤D} b^j sum_i h_ij x_i, top nonzero
+degree d has irrational coefficient. H=floor exp(log^(ε/2)T),
+0<max|h_ij|≤H, β=d! v^d sum_i h_id x_i, A=d!v^d H.
+Clear fixed algebraic denominator K; norm K(qβ−a) gives
+|β−a/q|≥c A^(−(s−1))q^−s using other conjugates O(qA).
+For d≥2 Dirichlet with r=d−1, M0=T^r, q≤M0 and error
+≤1/(q M0) yields q≥c T^(r/(s−1))/A≥T^(1/[2(s−1)]).
+Degree1 geometric mean normalized ≤C T^−1 A^(s−1)≤T^−3/4+o(1).
+R7 differencing for d≥2:
+(|S|/T)^(2^r)≤2^(2^r)[r2^r/T+
+2^r T^(−r−1) sum_{m≤M0} d_r(m) min(T,1/(2||βm||))].
+d_r²≤d_(r²), summatory ≤M0(1+log M0)^(r²−1).
+In blocks length≤q/2 rational spacing≥1/(2q); sum of min
+≤C M0(T/q+log q), squares≤T times first. Cauchy bracket
+≤C2^r(1+log M0)^(r²/2)sqrt(q^−1+log q/T)+r2^r/T≤T^−c_s
+since r²loglogT=o(logT). Thus Fourier decay≤2exp(−c_s log^εT).
+For J=MD dimensions use Fejér H, δ=H^−1/3, tail O(1/(Hδ)).
+Each interval upper U, lower L has error Oδ, Fourier l1
+O(log H); box upper prod U, lower prod U−sum_i(U_i−L_i)
+prod_{j≠i} U_j. Discrepancy ≤C J δ(1+Cδ)^J+
+C J(C log H)^J exp(−c log^εT)=exp(−c' log^(ε/2)T).
+Partition Q^J≤exp(log^(ε/3)T), then total variation small.
+Actual coarse digit floor(Q floor(b{xb^j})/b) differs near
+boundaries only; discard t≤sqrt T, remaining error bounded
+by O(JQ/sqrt T+JQ discrepancy). Joint IID coarse digits
+across ALL M numbers and D positions, uniformly in APs.
+General finite algebraic family write x_i=a_i/D0+sum_l m_il y_l
+for Q-independent 1,y_l and integers m_il (clear denominators).
+On b≡c mod D0, each j-component is affine image of Haar
+on T^rank via y↦m y+a_i c^j/D0, independent across j.
+Nonzero rows have uniform marginals, hence boundary-strip
+estimate; zero rows are EXACT deterministic coordinates, not
+claims about box boundary convergence. Rational coarse symbols
+computed directly if on boundary: for rational x=a/D0, θ_j={a c^j/D0}, ξ_j={c θ_j},
+coarse symbol floor(Q θ_j−Q ξ_j/b) deterministic. For b>D0 Q,
+when Qθ_j nonintegral no boundary crossed; when integral
+subtract1 iff ξ_j>0. This records all rational
+relations in joint torus support. No fixed-base inference,
+no exchange of limiting variables, root still open.
+Root https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base .
+
+===========================================================================
+#50 — Landau constant
+R9-A10. Polynomial precision periodic rational-puncture receiver.
+R8 sparse support supplement had O(n log²n) actual punctures
+per square period P=O(log n), radius approximation O(1/n),
+but exp(O(n)) rational denominator from Schottky safety.
+Set δ=1/n. First take unrounded actual omitted punctures,
+Ω containing f(rD), r=1−1/n, R(Ω)≤L+Oδ and covering derivative
+π_old'(0)≥r. Thin to maximal δ-separated subset on flat torus:
+every deleted puncture within δ of retained translates, radius
+increases ≤δ; derivative increases by Schwarz lift under inclusion.
+Uniform disk B(0,c) has no puncture: normalized extremizer
+f'(0)=1 and R7 Bloch derivative envelope on D_1/2 give fixed
+small image disk by Cauchy/Rouché. Round retained punctures
+to grid step τ=P/ceil(P/δ²), distance Oδ², no collisions.
+Periodic smooth Φ(z)=z+sum_s (round(s)−s) χ((z−s)/(δ/5))
+over all translates, bump χ(0)=1, support unit disk. Disjoint
+supports give ||DΦ−I||≤Cδ, global biLipschitz homeo,
+K=(1+Oδ)/(1−Oδ)=1+Oδ quasiconformal, identity near0.
+Maps Ω to rounded Ω'; radius increases≤Oδ².
+Lift Φ∘π_old via universal cover π_new to a K-QC disk
+homeomorphism F fixing0 (inverse lift follows covering theory).
+F is conformal on a fixed D_r0: normalized Landau bound at
+each π_old∘disk automorphism gives
+(1−|z|²)|π_old'(z)|≤R/L≤C, hence π_old(D_r0)⊂B(0,c/2).
+QC Schwarz bound |F(z)|≤φ_K(|z|), Hersch–Pfluger
+φ_K(r)≤4^(1−1/K)r^(1/K). At fixed r0 Cauchy gives
+|F'(0)|≤φ_K(r0)/r0≤1+Oδ. Thus
+π_new'(0)=π_old'(0)/|F'(0)|≥r/(1+Oδ),
+L≤R(Ω')/π_new'(0)≤L+Oδ.
+P integer; rational denominator ceil(P/δ²)=O(n²log n).
+Hence exponentially large coordinate denominators NOT needed:
+O(n log²n) punctures and polynomial precision suffice for
+O(1/n) Landau enclosure. Number of candidate configurations
+≤O(log n) sum_{j≤M} binom(K²,j)=exp(O(n log³n)),
+M=O(nlog²n), K=ceil(Pn²), centered denominator≤2K;
+bit description O(nlog³n), not algorithm runtime. Primary distortion source
+Qiu–Vamanamurthy–Vuorinen, doi:10.1155/S1025583499000326
+https://doi.org/10.1155/S1025583499000326 .
+No metric evaluation runtime or sharp gamma lower bound.
+WX50-H2 remains universal rational-coefficient polynomial lower
+image disk for every B<Γ(1/3)Γ(5/6)/Γ(1/6), R2 checked upper.
+Root https://lefttosolve.com/p/Bloch.landauConstant_exact_value .
+
+===========================================================================
+#52 — Woodall
+R9-A12. ALL simple chordless cycle overlap cores close in strict
+t=3 residual, not only R8 directional quotas. Use same R7
+ticket circulation (total mass3k, parallel classes mass≤k,
+complement lines D_i mass≤2k, pairwise intersections either
+empty or single entire class of mass<k, A_i=R\D_i).
+For chordless m≥4 cycle D_i=P_i∪C_(i−1)∪C_i, private
+parts P_i mutually disjoint. If some adjacent cluster
+U=P_i∪C_i∪P_(i+1) has r(U)≥k, choose tickets A_i,A_(i+1),U.
+Every other D_j misses U wholly. Hall singles≥k, pair
+A_i∪A_(i+1) misses only C_i mass<k, A_i∪U misses only
+C_(i−1), A_(i+1)∪U only C_(i+1), triple union all R.
+All unions of entire classes, hence actual network packing
+of k triple dijoins by R7 circulation; not just matroid selection.
+If no adjacent cluster mass≥k, all r(P_i)+r(C_i)<k:
+R8 clockwise gates cap1 close. Thus all mass distributions
+on a chordless cycle. In unique large component (mass>2k),
+outside mass<k; merge entire outside into one cap1 superclass
+(all outside points have identical ticket memberships A_i,
+A_(i+1), not U); automatic peeled private caps and small
+component caps. When no large component R7 grouped cap closure
+already applies. After R8 leaf peeling residual needs genuinely
+branching cyclic interaction, not merely a simple cycle.
+Generalization: for adjacent D_i,D_j let U_ij be classes whose
+owners are nonempty subset {i,j}. If r(U_ij)≥k,
+r(D_i\U_ij),r(D_j\U_ij)≤k and D_i∩D_j⊂U_ij, same
+three tickets satisfy Hall. This covers triangle-free overlap
+with local edge mass+private parts≥k and other incident
+overlap sums≤k at each endpoint. General branching core and
+t>3 remain. Primary network literature https://mzlatin.github.io/dijoins.pdf .
+Exact external WX52-H2 remains k≥3 loopless nonstrong dicut packing.
+Root https://lefttosolve.com/p/wp-woodall-s-conjecture .
+
+===========================================================================
+#54 — Berge–Fulkerson
+R9-A11. Additional exact TWO-defect same-side boundary closure.
+Use pinned R8 alternating replay at 5b45273f28069fb4fd36e951b6e80fff16e8e14d,
+same exterior, cap legality and minimal cyclically5-edge-connected
+zero-coincidence C6 assumptions. Enumerate all remaining boundary
+types (up to rotation/reflection and side inversion), typ1
+opposite, typ2 both defects internal A. Exact ranks/flags and
+balanced overapproximation as R8. Parent independent exact replay:
+(side,typ,domain,direct,remaining):
+(0,1,3060,285,2340), (63,1,3060,285,2340),
+(7,1,3465,340,2099), (11,1,3465,425,1428),
+(1,2,2886,334,2075), (60,2,2744,275,2161),
+(58,2,2744,413,692), (54,2,2744,310,1362).
+No winning pair/triple cap in first seven. Side54 four A sockets,
+two B opposite, rank rounds +533,+201,+210,+120,+8;
+UNIQUE winning pair cap [9,6,48], pairs the two B sockets
+and adjacent pairs of other four A. Initial cap cover by
+minimality, rank-decreasing switch for every physical xor pairing,
+then glue. Therefore ALL labeled same-side opposite-B case
+excluded under scoped minimality, despite nonwinning signatures
+not compatible with chosen cap. Incident same-side defects
+are already ≤1 bipartization by flipping shared vertex.
+If a defect meets a socket v with one anomaly/one cross edge,
+flip v: defect moves to opposite side (meeting defects reduce
+to ≤1). For same-side a=4 with minority B at distance2,
+flipping the third same-parity A socket when incident to defect
+gives alternating 3+3, R8 closed. In mixed opposite-side
+3+3 (mask11), flipping singleton on either side incident to
+own-side defect gives both defects on opposite side and
+minority opposite sockets, R9 closed. Same-side a=4 with
+both defects meeting separate A sockets, leaving two A
+opposite after flipping both, also R9 closed after relabeling.
+Exact replay R09-54-two-defect-all-boundary-replay.js
+commit aa20c1dfe7d3086381b4215f88d2bd9a31728860,
+blob 4486fb0845479da7c04678ce869e0f2cddde6457.
+Remaining two-defect nonalternating other types and general
+higher-girth exteriors. External H1 still broad cubic bridgeless
+nontrivial cuts≥4, no full solution.
+Root https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture .
+
+===========================================================================
+#55 — Vizing
+R9-A09. Arbitrary BIPARTITE internal pair-constraint graph
+rounding in R8 local trace receiver (not only stars/matchings).
+After selecting x_i≥1, internal component C has bipartition
+L_C,R_C. Independent U_C uniform[0,1]; select i∈L iff U≤x_i,
+j∈R iff U≥1−x_j. Each pair covered via x_i+x_j≥1; marginals
+exactly x. External trace F miss in C iff U>max_L(F)x and
+U<1−max_R(F)x, length z_FC=(1−max_L−max_R)_+ (empty max0).
+q_F=prod_C z_FC. Add one row per missed F: sufficient
+sum_F q_F<1−{sum x} gives integer cost≤floor sum x.
+More general nonuniform independent threshold atoms:
+variables p_C,j≥0,sum1 over finite atoms, marginal caps≤x_i;
+LP minimizes total expected cost, and q_F product of miss atom
+masses. Sufficient expected cost+sum q_F<floor sum x+1.
+No claim LP minimizes products or ensures inequality.
+If actual asymmetric LLL witnesses y_F satisfy
+q_F≤y_F prod_neighbors(1−y_G), conditional atom inflation
+alpha_C=prod_{F touching C}(1−y_F)^−1 (NOT z_FC).
+Indeed atom B independent of joint avoidance of all bad
+events not touching C; probability conditional all good
+≤P(B)/P(avoid touching | avoid others)≤alpha_C P(B)
+by standard LLL induction. Hence upper conditional cost
+sum_i min(1,alpha_C x_i), or sharper finite atom fractional
+knapsack (allocate prob mass up to alpha_C p_j in decreasing
+atom cost, total1). If bound<floor sum x+1, an all-good
+realization fits budget. Requires certified y_F, not automatic.
+
+R9-A10. Integral cardinality-limited internal cover polytope
+for max-degree2, including odd cycles. Constraints
+0≤x_i≤1, x_i+x_j≥1 on pair edges; sum_{i∈C}x_i≥(|C|+1)/2
+for each odd cycle C; sum x_i≤integer B. Proof at extreme point:
+fractional tight-edge components paths or whole cycles (a
+tight edge to integral forces integral). Whole odd tight cycle
+x=.5 violates odd-cycle row; even tight cycle or even-length
+vertex-count tight path has alternating perturbation with
+zero total, preserving every active sum. Remaining fractional
+tight paths each have odd vertex count, one alternating
+direction changing total by ±1. If active local odd-cycle sum
+contains ≥2 paths, cancel directions; if exactly1, local
+integer sum minus integral coordinates forces its alternating
+parameter integral, impossible. Outside active local sums,
+global sum inactive permits any perturbation; if active and
+≥2 paths cancel global, if exactly1 integrality contradiction.
+Thus vertices integral. Every feasible x decomposes into
+covers of size≤B preserving marginals, with B=floor original
+sum if a feasible dominated x' exists at that budget (or
+original sum integer). Finite LP over such covers may minimize
+weighted external miss probabilities; sum miss probabilities<1
+ensures simultaneous cover. Arbitrary local constraints and
+nondecomposable pairs not resolved. External WX55-H2 as R8.
+Root https://lefttosolve.com/p/VizingConjecture.vizing_conjecture .
+
+===========================================================================
+#56 — Sheehan
+R9-A15. Exact coherent mixed monodromy with ONE reverse type B
+and arbitrarily many forward types A_1,...,A_m. Circular
+selected word B_i W_i, W_i forward words possibly empty.
+For each block W_i=a1...aL compute P_i product of star
+transpositions (0,a_t) on S_(m+1) in sweep order. Retain all
+forward type slots even if absent in this block. Let Q_i on
+{1,...,m} delete 0 from cycle decomposition of P_i.
+Exact number of circuits of hσ =
+#{i:P_i(0)=0}+cycles(Q_q ... Q_1), with consistent map direction.
+At cut just after B only m forward strands. First forward a:
+old F_a maps to lag0, vertex connects incoming B reverse
+strand from right to new pending F_a, adding dummy0 label.
+Each subsequent forward swaps lag and F_a. At following B
+cup connects lag to pending reverse B. If lag holds dummy0
+closes an isolated circuit; remaining map restriction P_i.
+Otherwise lag holds input j and dummy is in slot s; cup
+splices j to output s (=delete 0 from cycle). Empty W gives
+adjacent B fixed circuit and P_i=id. Glue m strands across
+whole circle, count cycles of Q product plus local loops.
+Second Hamilton iff every P_i moves0 and Q product is m-cycle,
+for an actually legal nonempty selected chord switch.
+For m=1 recovers all intervening A lengths odd.
+If every W_i nonempty and without repeated type, P_i one cycle
+on {0}∪W_i; Q_i a cycle on W_i, no local loops. If hyperedges
+W_i (ignore singletons) form connected incidence hypertree
+on m types (connected and sum_i(|W_i|−1)=m−1), then in ANY
+order each Q_i combines distinct current cycles, by forest
+connectivity. Product m-cycle, giving actual second Hamilton
+when legal switch available. In particular any ordered blocks
+of length1 or2 whose distinct length2 pairs form a spanning
+tree. Pure alternation m>1 gives m circuits instead.
+Parent replay
+of all words with all types present, m1..4, n=m+1..10,
+(m+1)^n≤2e6: 2,119,378 words, counts 2026,82464,1056048,978840,
+zero mismatches against explicit next/prev same-type+1 map.
+R09-56-one-reverse-monodromy-replay.js commit
+c0bbbd6aedad9bc9683728a3e3f04975472ca397,
+blob 29f7d7c755862ddc066e379ce68b097c6c2d1238.
+This does not assert availability of a winning coherent selection
+or eliminate general mixed type switches. External WX56-H2
+still disconnected complement/no parallel switch/cut conditions.
+Root https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture .
