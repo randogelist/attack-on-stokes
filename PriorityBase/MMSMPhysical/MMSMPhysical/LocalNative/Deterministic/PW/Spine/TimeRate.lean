@@ -193,17 +193,29 @@ private theorem at_zero (P : ProductFacts M) {x : M.X} (hx : x ∈ M.smoothCore)
   change op P 0 (D P a x) = D P a x
   exact op_zero P _
 
+/- Differentiate before specializing to the Fourier carrier. -/
+private theorem bilinear_curve_unique {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : X →L[ℝ] X →L[ℝ] X) (x y : X)
+    {u v w : ℝ → X} {du dv dw : X}
+    (hu : HasDerivAt u du 0) (hv : HasDerivAt v dv 0) (hw : HasDerivAt w dw 0)
+    (hx : u 0 = x) (hy : v 0 = y) (he : ∀ t, w t = F (u t) (v t)) :
+    dw = F du y + F x dv := by
+  have hf : HasDerivAt (fun t => F (u t) (v t)) (F du (v 0) + F (u 0) dv) 0 :=
+    (F.hasFDerivAt.comp_hasDerivAt 0 hu).clm_apply hv
+  rw [hx, hy] at hf
+  have eq : w = fun t => F (u t) (v t) := funext he
+  rw [eq] at hw
+  exact hw.unique hf
+
 theorem fluxD (P : ProductFacts M) (ν : MMSM.RealViscosity)
     (hd : 2 ≤ d) (hw : AdditiveWave M) {x y : M.X}
     (hx : x ∈ M.smoothCore) (hy : y ∈ M.smoothCore) (a : Fin d → ℝ) :
     D P a (graphFlux P x y) = graphFlux P (D P a x) y + graphFlux P x (D P a y) := by
-  have h := ((graphFlux P).hasFDerivAt.comp_hasDerivAt 0 (at_zero P hx a)).clm_apply
-    (at_zero P hy a)
-  change HasDerivAt (fun r : ℝ => graphFlux P (op P (r • a) x) (op P (r • a) y))
-    (graphFlux P (D P a x) (op P ((0 : ℝ) • a) y) +
-      graphFlux P (op P ((0 : ℝ) • a) x) (D P a y)) 0 at h
-  simp only [covariance P hw, zero_smul, op_zero] at h
-  exact (at_zero P (fluxCore P ν hd hw hx hy) a).unique h
+  refine bilinear_curve_unique (graphFlux P) x y
+    (at_zero P hx a) (at_zero P hy a) (at_zero P (fluxCore P ν hd hw hx hy) a) ?_ ?_ ?_
+  · simp only [zero_smul, op_zero]
+  · simp only [zero_smul, op_zero]
+  · exact fun t => (covariance P hw (t • a) x y).symm
 
 /-- A fibre multiplier which can be applied to every graph product. -/
 def Mask (P : ProductFacts M) (I : Set ℝ) (j : Regularity M I) (g : Ω → ℂ) : Prop :=
@@ -295,9 +307,9 @@ theorem Jets.flux (hu : Jets M I j u) (hv : Jets M I j v) (P : ProductFacts M)
     intro t _
     apply Filter.Eventually.of_forall
     intro k
-    rw [Chart.higherRaw, ← Complex.ofReal_pow]
-    ext l : 1
-    simp only [PiLp.smul_apply, Complex.real_smul, smul_eq_mul]
+    change (M.bessel k : ℂ) ^ (2*m) • (graphFlux P (u t) (v t)).val k =
+      M.bessel k ^ (2*m) • (graphFlux P (u t) (v t)).val k
+    rw [← Complex.ofReal_pow, Complex.coe_smul]
   intro n
   by_cases hn : 2*((n+1)/2) = n
   · simpa only [hn] using even ((n+1)/2)
