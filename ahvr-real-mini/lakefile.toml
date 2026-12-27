@@ -1,0 +1,16 @@
+name = "AHVRRealMini"
+defaultTargets = ["AHVRRealMini"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+linter.all = false
+
+[[require]]
+name = "RemoteAHVR"
+path = "../LeanCutout/CompilePackets/RemoteAHVR"
+
+[[lean_lib]]
+name = "AHVRRealMini"
+roots = ["AHVRRealMini.main", "AHVRRealMini.Spine.Landau"]
