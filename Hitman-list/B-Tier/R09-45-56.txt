@@ -441,8 +441,8 @@ on m types (connected and sum_i(|W_i|−1)=m−1), then in ANY
 order each Q_i combines distinct current cycles, by forest
 connectivity. Product m-cycle, giving actual second Hamilton
 when legal switch available. In particular any ordered blocks
-of length1 or2 whose distinct length2 pairs form a spanning
-tree. Pure alternation m>1 gives m circuits instead.
+of length1 or2 whose length2 pairs each occur once and form
+a spanning tree. Pure alternation m>1 gives m circuits instead.
 Parent replay
 of all words with all types present, m1..4, n=m+1..10,
 (m+1)^n≤2e6: 2,119,378 words, counts 2026,82464,1056048,978840,
