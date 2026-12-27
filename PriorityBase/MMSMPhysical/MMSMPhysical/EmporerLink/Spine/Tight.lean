@@ -48,7 +48,8 @@ theorem native_tight {i : MMSM.Case} (L : FixedLaw (Data i)) (ε : ℝ≥0∞) (
   letI : T2Space (Data i) := native_t2 i
   obtain ⟨K, _, hK, hsmall⟩ := native_inner L isOpen_univ ε hε
   refine ⟨K, hK, hK.isClosed.measurableSet, ?_⟩
-  simpa using hsmall
+  have hsub : Kᶜ ⊆ Set.univ \ K := fun a ha => ⟨Set.mem_univ a, ha⟩
+  exact (measure_mono (μ := L.μ) hsub).trans_lt hsmall
 
 /-- The actual continuous real linear probes separate distinct native data. -/
 theorem native_separates {i : MMSM.Case} {a b : Data i} (h : a ≠ b) :
