@@ -132,7 +132,10 @@ theorem word_column_finite (hn : 6 ≤ n) (hA : DS A) (R : Fin 6 → Fin n)
     ((n : ℝ) - I.card) * word A R q ((10 * r.val + c.val) :: e) +
       (∑ i ∈ I, word A R q ((10 * r.val + i.val) :: e)) = 0 := by
   let y : Fin 6 ↪ Fin n := ⟨fun i => ⟨i.val, lt_of_lt_of_le i.isLt hn⟩,
-    fun _ _ h => Fin.ext (congrArg Fin.val h)⟩
+    by
+      intro i j h
+      have hv := congrArg (fun z : Fin n => z.val) h
+      exact Fin.ext hv⟩
   let D := d n * (n.descFactorial 6 : ℝ) / ((samples n q).card : ℝ)
   let f (i : Fin 6) := colOrbit A R y r e (y i)
   let v (i : Fin 6) := word A R q ((10 * r.val + i.val) :: e)
@@ -193,7 +196,7 @@ private theorem col_independent_zero (hA : DS A) (R : Fin 6 → Fin n)
       rw [Fintype.sum_prod_type]
       refine Finset.sum_eq_zero ?_
       intro s _
-      unfold v
+      change (∑ j : Fin n, X A (R (s.1 r)) j * monomial e (entries A R s)) = 0
       rw [← Finset.sum_mul, X_row_sum hA, zero_mul]
 
 /-- A column that appears once kills the whole moment. The existence
@@ -234,7 +237,7 @@ theorem word_singleton_column (hn : 6 ≤ n) (hA : DS A) (R : Fin 6 → Fin n)
       ⟨Finset.subset_univ I, fun h => hc (h (mem_univ c))⟩
     have hlt : I.card < 6 := by simpa using Finset.card_lt_card hsub
     have hp : (I.card : ℝ) < n := by exact_mod_cast (lt_of_lt_of_le hlt hn)
-    rw [if_neg hq, div_eq_iff (sub_pos.mpr hp).ne', mul_comm]
+    rw [if_neg hq, eq_div_iff (sub_pos.mpr hp).ne', mul_comm _ ((n : ℝ) - I.card)]
     exact eq_neg_of_add_eq_zero_left (word_column_finite hn hA R hq I r c e hc he)
 
 end LihWang.WX02.SixReplay

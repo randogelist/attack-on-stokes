@@ -194,8 +194,9 @@ private theorem differentiate (hf : BernoulliFactors r a y x) (z : ℝ)
     refine sum_congr rfl ?_
     intro i hi'
     rw [smul_eq_mul, ← Finset.mul_prod_erase (range r) (fun j => 1 - x j + x j * z) hi']
-    have hne := hn i hi'
-    field_simp <;> ring
+    have cancel (b P u : ℝ) (hb : b ≠ 0) : P * u = (b * P) * (u / b) := by
+      rw [mul_comm b P, mul_assoc, mul_comm b (u / b), div_mul_cancel₀ _ hb]
+    exact cancel _ _ _ (hn i hi')
   have he : (fun t : ℝ => ∑ k ∈ range (r + 1), a k * y ^ k * t ^ k) =
       (fun t : ℝ => tiltMass r a y * ∏ i ∈ range r, (1 - x i + x i * t)) :=
     funext hf
