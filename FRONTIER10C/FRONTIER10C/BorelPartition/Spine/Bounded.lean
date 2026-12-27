@@ -149,7 +149,8 @@ private theorem bp_small_level {I : Type} [TopologicalSpace I] [DiscreteTopology
         intro a c h
         have h' : f a.val = f c.val := congrArg Subtype.val h
         rw [hf a.val a.property.1, hf c.val c.property.1] at h'
-        exact Subtype.ext (congrArg Subtype.val (e.injective h'))
+        have hval := congrArg (fun z : ↥A => z.val) (e.injective h')
+        exact Subtype.ext hval
       have hpb : BorelSet (P b) := by
         letI : MeasurableSpace (ℕ → I) := borel (ℕ → I)
         have h₁ : MeasurableSet E := hE
