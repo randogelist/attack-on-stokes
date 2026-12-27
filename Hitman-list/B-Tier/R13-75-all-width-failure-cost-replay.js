@@ -1,0 +1,2 @@
+// R13 #75 exact Riemann upper bound for all-width slot failure cost, m>=1000.
+let J=1000n,K=12n,F=1n;for(let j=1n;j<=K;j++)F*=j;let D=J**K*F,S=1000000000n,sum=0n;for(let i=0n;i<4n*J;i++){let x=i<J?i+1n:i;let num=0n,f=1n;for(let j=0n;j<=K;j++){if(j)f*=j;num+=x**j*J**(K-j)*(F/f)}let a=25n*x*D*1000n-7n*J*num*999n,b=4n*J*num*999n;if(a>0n)sum+=(a*S+b-1n)/b;}if(sum*1001n*125n>=67n*999n*J*S)throw Error('not certified');console.log(String(sum));
