@@ -346,12 +346,13 @@ theorem P_continuous : Continuous (A.windowP ν) := by
       -(amplitude ν (max t 0) (M.ρ z ^ 2) - amplitude ν (max s 0) (M.ρ z ^ 2)) by ring,
       norm_neg, Real.norm_eq_abs]
     exact amp_modulus ν s t (sq_nonneg _)
-  refine (A.windowP ν t - A.windowP ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le) ?_
-  intro x y
-  change ‖M.act (M.signedSymbol ν t) (A.N x y) -
-    M.act (M.signedSymbol ν s) (A.N x y)‖ ≤ c t * A.D * ‖(x : M.X)‖ * ‖(y : M.X)‖
-  exact (M.act_diff (M.signedSymbol ν t) (M.signedSymbol ν s) h0 hb (A.N x y)).trans
-    ((mul_le_mul_of_nonneg_left (A.estimate x y) h0).trans_eq (by ring))
+  -- Keep both input norms on the chart until the pointwise estimate is complete.
+  have hxy (x y : M.X) :
+      ‖M.act (M.signedSymbol ν t) (A.N x y) - M.act (M.signedSymbol ν s) (A.N x y)‖ ≤
+        c t * A.D * ‖x‖ * ‖y‖ := by
+    refine (M.act_diff (M.signedSymbol ν t) (M.signedSymbol ν s) h0 hb (A.N x y)).trans ?_
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (A.estimate x y) h0
+  exact (A.windowP ν t - A.windowP ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le) hxy
 
 def kernel : CXCore.HeatKernel ν where
   B := M.window
