@@ -1,0 +1,12 @@
+name = "PriorityBaseGGHGaussianEmporer"
+defaultTargets = ["GGHGaussianEmporer"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "GGHGaussianEmporer"
+roots = ["GGHGaussianEmporer.main"]
+globs = ["GGHGaussianEmporer.+"]
