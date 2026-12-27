@@ -1,0 +1,4213 @@
+{
+  "baseRepository": "https://github.com/openai/math",
+  "baseRevision": "d8a83e95f2784780115951f4e26343f0de305676",
+  "sourceRoot": "lean",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "notice": "/- Modified for Lean 4.33.0. See PORT.md and port-changes.json. -/\n",
+  "changedFiles": 207,
+  "counts": {
+    "ite_eq_left": 148,
+    "ite_eq_right": 183,
+    "dite_eq_left": 74,
+    "dite_eq_right": 30,
+    "Mathlib.Basic.Real.Basic": 6,
+    "ite_true": 27,
+    "ite_false": 10,
+    "Mathlib.Basic.Finite.Prod": 3,
+    "Mathlib.Basic.Complex.Basic": 3,
+    "Mathlib.Analysis.Normed.Module.Seminorm.Basic": 1,
+    "Mathlib.Basic.Finite.Sum": 2,
+    "Mathlib.Basic.Finite.Sigma": 3
+  },
+  "files": [
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arc/Available.lean",
+      "changes": [
+        {
+          "upstreamLine": 80,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 93,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arc/Scene.lean",
+      "changes": [
+        {
+          "upstreamLine": 190,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Adelic/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 119,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 128,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 204,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Adelic/Often.lean",
+      "changes": [
+        {
+          "upstreamLine": 146,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 35,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 42,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Int.lean",
+      "changes": [
+        {
+          "upstreamLine": 57,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "purpose": "Use the pinned IsNonarchimedean signatures and orientation",
+          "fromLine": 27,
+          "from": "hv.apply_intCast_le_one (map_zero_le v 1) (map_one v) (map_neg_eq_map v)",
+          "to": "IsNonarchimedean.apply_intCast_le_one hv"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Operations.lean",
+      "changes": [
+        {
+          "upstreamLine": 386,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 389,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/PowerSeries.lean",
+      "changes": [
+        {
+          "upstreamLine": 59,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "purpose": "Use the pinned IsNonarchimedean signatures and orientation",
+          "fromLine": 70,
+          "from": "(v.isNonarchimedean hv).apply_intCast_le_one (map_zero_le v.abv 1)\n        (map_one v.abv) (by simp)",
+          "to": "IsNonarchimedean.apply_intCast_le_one (v.isNonarchimedean hv)"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Gauge/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 25,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 27,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Gauge/Det.lean",
+      "changes": [
+        {
+          "upstreamLine": 316,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 83,
+              "from": "    refine (Finset.prod_le_prod₀ (fun _ _ => α.nonneg _) (fun i _ => h (σ i) i)).trans ?_",
+              "to": "    refine (Finset.prod_le_prod (fun _ _ => α.nonneg _) (fun i _ => h (σ i) i)).trans ?_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Gauge/Pivot.lean",
+      "changes": [
+        {
+          "upstreamLine": 153,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 153,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 175,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 179,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Local/CycloBasis.lean",
+      "changes": [
+        {
+          "upstreamLine": 213,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Place/Approx.lean",
+      "changes": [
+        {
+          "upstreamLine": 229,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 236,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 236,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 236,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 240,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 318,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 319,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Place/Product.lean",
+      "changes": [
+        {
+          "upstreamLine": 247,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 287,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 309,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Scl/Pack.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Scl/Rules.lean",
+      "changes": [
+        {
+          "upstreamLine": 247,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 250,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 727,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Actions.lean",
+      "changes": [
+        {
+          "upstreamLine": 40,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 40,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 52,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 81,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 380,
+              "from": "  exact le_trans (Finset.prod_le_prod₀ (by intros; positivity)",
+              "to": "  exact le_trans (Finset.prod_le_prod (by intros; positivity)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Core/Extract.lean",
+      "changes": [
+        {
+          "upstreamLine": 29,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 102,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 124,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Core/Pack.lean",
+      "changes": [
+        {
+          "upstreamLine": 78,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 79,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 80,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 81,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 82,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 245,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 248,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 304,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Slots/Packing.lean",
+      "changes": [
+        {
+          "upstreamLine": 226,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Continuation/Tracing.lean",
+      "changes": [
+        {
+          "upstreamLine": 174,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Cover/Existence.lean",
+      "changes": [
+        {
+          "upstreamLine": 109,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 111,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 312,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 312,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/GM/Basis.lean",
+      "changes": [
+        {
+          "upstreamLine": 80,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 248,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/HolMat.lean",
+      "changes": [
+        {
+          "upstreamLine": 72,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 74,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 83,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/Line.lean",
+      "changes": [
+        {
+          "upstreamLine": 174,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/OneForm.lean",
+      "changes": [
+        {
+          "upstreamLine": 103,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 104,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 104,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 106,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 106,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 107,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 112,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/PoleGauge.lean",
+      "changes": [
+        {
+          "upstreamLine": 151,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 152,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 293,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 334,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/Straight.lean",
+      "changes": [
+        {
+          "upstreamLine": 103,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 246,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 250,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/Traverse.lean",
+      "changes": [
+        {
+          "upstreamLine": 441,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/WordDeriv.lean",
+      "changes": [
+        {
+          "upstreamLine": 320,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Localization/Cauchy.lean",
+      "changes": [
+        {
+          "upstreamLine": 151,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 154,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 248,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Localization/Packet.lean",
+      "changes": [
+        {
+          "upstreamLine": 414,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Localization/Trace.lean",
+      "changes": [
+        {
+          "upstreamLine": 194,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Localization/Trim.lean",
+      "changes": [
+        {
+          "upstreamLine": 253,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 273,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/GalMatrix.lean",
+      "changes": [
+        {
+          "upstreamLine": 68,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/Graph.lean",
+      "changes": [
+        {
+          "upstreamLine": 81,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 149,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 149,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 150,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 150,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 201,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 201,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 471,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/Matrices.lean",
+      "changes": [
+        {
+          "upstreamLine": 190,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 324,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 494,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/Pieces.lean",
+      "changes": [
+        {
+          "upstreamLine": 189,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 199,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 203,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 204,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/ProPath.lean",
+      "changes": [
+        {
+          "upstreamLine": 551,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 551,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 551,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/TWordsCore.lean",
+      "changes": [
+        {
+          "upstreamLine": 126,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 128,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 135,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 648,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Paths/TWordsTopology.lean",
+      "changes": [
+        {
+          "upstreamLine": 36,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Punctured.lean",
+      "changes": [
+        {
+          "upstreamLine": 254,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 290,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 301,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 301,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/RCost/Division.lean",
+      "changes": [
+        {
+          "upstreamLine": 155,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/RCost/LocalJet.lean",
+      "changes": [
+        {
+          "upstreamLine": 128,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/RCost/Wjets.lean",
+      "changes": [
+        {
+          "upstreamLine": 86,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Taylor/Economy.lean",
+      "changes": [
+        {
+          "upstreamLine": 127,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 150,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 150,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 151,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 151,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 157,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Taylor/SpectralProof.lean",
+      "changes": [
+        {
+          "upstreamLine": 45,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 50,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 58,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Taylor/UltraLift.lean",
+      "changes": [
+        {
+          "upstreamLine": 149,
+          "from": "ite_false",
+          "to": "if_false"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/Gauss/Core.lean",
+      "changes": [
+        {
+          "upstreamLine": 283,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 341,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 346,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/Gauss/Laurent.lean",
+      "changes": [
+        {
+          "upstreamLine": 226,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 227,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/Lisse/Affine.lean",
+      "changes": [
+        {
+          "upstreamLine": 560,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 655,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 695,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/Lisse/Operations.lean",
+      "changes": [
+        {
+          "upstreamLine": 6,
+          "from": "Mathlib.Basic.Finite.Prod",
+          "to": "Mathlib.Data.Finite.Prod"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/Lisse/Paths.lean",
+      "changes": [
+        {
+          "upstreamLine": 176,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Deep/N/Trace.lean",
+      "changes": [
+        {
+          "upstreamLine": 79,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 115,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Drive/Closure.lean",
+      "changes": [
+        {
+          "upstreamLine": 177,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 181,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 75,
+              "from": "      _ ≤ ∏ i, (n*(p*A))^(c i) := Finset.prod_le_prod (fun i _ => (h i).card)",
+              "to": "      _ ≤ ∏ i, (n*(p*A))^(c i) := Finset.prod_le_prod' (fun i _ => (h i).card)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Drive/Step.lean",
+      "changes": [
+        {
+          "upstreamLine": 155,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 167,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/Etale.lean",
+      "changes": [
+        {
+          "upstreamLine": 56,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/Eval.lean",
+      "changes": [
+        {
+          "upstreamLine": 206,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 264,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/HolFamily.lean",
+      "changes": [
+        {
+          "upstreamLine": 152,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 167,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 178,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 178,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/HolOs.lean",
+      "changes": [
+        {
+          "upstreamLine": 59,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/HolRing.lean",
+      "changes": [
+        {
+          "upstreamLine": 184,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 185,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 189,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 189,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 191,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 191,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 193,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 194,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 197,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 197,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 197,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 201,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 201,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 201,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 207,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 208,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 208,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/An/Immersion.lean",
+      "changes": [
+        {
+          "upstreamLine": 227,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 227,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Analytic/Chart.lean",
+      "changes": [
+        {
+          "upstreamLine": 408,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Betti/Chain.lean",
+      "changes": [
+        {
+          "upstreamLine": 186,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Betti/Interior.lean",
+      "changes": [
+        {
+          "upstreamLine": 92,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Betti/Path.lean",
+      "changes": [
+        {
+          "upstreamLine": 107,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Betti/Subdivision.lean",
+      "changes": [
+        {
+          "upstreamLine": 231,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Cx/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 302,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Cx/Ops.lean",
+      "changes": [
+        {
+          "upstreamLine": 384,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Cx/Pairing.lean",
+      "changes": [
+        {
+          "upstreamLine": 134,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Scheme/Stalk.lean",
+      "changes": [
+        {
+          "upstreamLine": 136,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/TopSite/Local.lean",
+      "changes": [
+        {
+          "upstreamLine": 279,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 283,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/TopSite/Reg.lean",
+      "changes": [
+        {
+          "upstreamLine": 44,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Groups/Affine/Defs.lean",
+      "changes": [
+        {
+          "upstreamLine": 4,
+          "from": "Mathlib.Basic.Complex.Basic",
+          "to": "Mathlib.Data.Complex.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Groups/Group/Relations.lean",
+      "changes": [
+        {
+          "upstreamLine": 4,
+          "from": "Mathlib.Basic.Complex.Basic",
+          "to": "Mathlib.Data.Complex.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Groups/Hodge/OpposedDefs.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Basic.Complex.Basic",
+          "to": "Mathlib.Data.Complex.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Groups/Structure/NilExp.lean",
+      "changes": [
+        {
+          "upstreamLine": 162,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 173,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 235,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "purpose": "Prove the two inverse series identities locally over the rationals using Mathlib 4.33",
+          "fromLine": 27,
+          "from": "private theorem log_exp : (log ℚ).subst (exp ℚ - 1) = X :=\n  subst_log_exp_sub_one ℚ\n\nprivate theorem exp_log : (exp ℚ - 1).subst (log ℚ) = X := by\n  rw [subst_sub HasSubst.log, subst_exp_log ℚ,\n    ← coe_substAlgHom HasSubst.log, map_one, add_sub_cancel_left]\n\n",
+          "to": "private theorem derivative_log_mul_one_add_X :\n    PowerSeries.derivative ℚ (log ℚ) * (1 + X) = 1 := by\n  rw [deriv_log, mul_add, mul_one]\n  ext n\n  cases n with\n  | zero => simp [coeff_zero_eq_constantCoeff_apply]\n  | succ n =>\n    have shift (f : ℚ⟦X⟧) : coeff (n + 1) (f * X) = coeff n f := by\n      simpa only [pow_one] using coeff_mul_X_pow f 1 n\n    rw [map_add, shift, coeff_mk, coeff_mk, coeff_one, if_neg (Nat.succ_ne_zero n)]\n    simp [pow_succ]\n\nprivate theorem log_exp : (log ℚ).subst (exp ℚ - 1) = X := by\n  have he : HasSubst (exp ℚ - 1) := HasSubst.exp_sub_one\n  apply PowerSeries.derivative.ext\n  · rw [derivative_subst he, map_sub, derivative_exp, derivative_one, sub_zero, derivative_X]\n    have h := congrArg (substAlgHom (R := ℚ) he) derivative_log_mul_one_add_X\n    have hs : 1 + (exp ℚ - 1) = exp ℚ := by rw [add_comm, sub_add_cancel]\n    rw [map_mul, map_add, map_one, substAlgHom_X, hs, coe_substAlgHom] at h\n    exact h\n  · rw [constantCoeff_X]\n    exact constantCoeff_logOf (f := exp ℚ) constantCoeff_exp\n\nprivate theorem exp_log : (exp ℚ - 1).subst (log ℚ) = X := by\n  have h0 : constantCoeff (log ℚ) = 0 := constantCoeff_log\n  have h1 : IsUnit (coeff 1 (log ℚ)) := by rw [coeff_one_log]; exact isUnit_one\n  have he : HasSubst (exp ℚ - 1) := HasSubst.exp_sub_one\n  have hi : exp ℚ - 1 = (log ℚ).substInvOfIsUnit h1 := calc\n    _ = PowerSeries.subst (exp ℚ - 1) (X : ℚ⟦X⟧) := (subst_X he).symm\n    _ = _ := by\n      rw [← (log ℚ).subst_substInvOfIsUnit_left h0 h1,\n        subst_comp_subst_apply (HasSubst.of_constantCoeff_zero' h0) he _, log_exp, X_subst _]\n  rw [hi, (log ℚ).subst_substInvOfIsUnit_left h0 h1]\n\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MatrixApprox/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 131,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 135,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MatrixApprox/Factor.lean",
+      "changes": [
+        {
+          "upstreamLine": 117,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 130,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MatrixApprox/Route.lean",
+      "changes": [
+        {
+          "upstreamLine": 86,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 88,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 107,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 109,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 175,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MatrixApprox/Tensor.lean",
+      "changes": [
+        {
+          "upstreamLine": 240,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 241,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 172,
+              "from": "  exact Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => h i)",
+              "to": "  exact Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => h i)"
+            },
+            {
+              "upstreamLine": 186,
+              "from": "  refine prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun j hj => ?_)",
+              "to": "  refine prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun j hj => ?_)"
+            },
+            {
+              "upstreamLine": 222,
+              "from": "  exact prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => h i _ _)",
+              "to": "  exact prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => h i _ _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Actor/Series.lean",
+      "changes": [
+        {
+          "upstreamLine": 213,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Actor/Transfer.lean",
+      "changes": [
+        {
+          "upstreamLine": 346,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 368,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Cell/CohOps.lean",
+      "changes": [
+        {
+          "upstreamLine": 129,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 164,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Confluence.lean",
+      "changes": [
+        {
+          "upstreamLine": 256,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 256,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Deletion.lean",
+      "changes": [
+        {
+          "upstreamLine": 247,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 250,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 680,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Independence.lean",
+      "changes": [
+        {
+          "upstreamLine": 146,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 245,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 311,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 316,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Lyndon.lean",
+      "changes": [
+        {
+          "upstreamLine": 374,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Orbit.lean",
+      "changes": [
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/PolylogCoeff.lean",
+      "changes": [
+        {
+          "upstreamLine": 164,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 346,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 351,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/PolylogDeriv.lean",
+      "changes": [
+        {
+          "upstreamLine": 191,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Reduction.lean",
+      "changes": [
+        {
+          "upstreamLine": 188,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 287,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/Hoffman/Spanning.lean",
+      "changes": [
+        {
+          "upstreamLine": 375,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 377,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/LoopD/Rep.lean",
+      "changes": [
+        {
+          "upstreamLine": 76,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/LoopD/WorldProof.lean",
+      "changes": [
+        {
+          "upstreamLine": 125,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 127,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/TMatrix/Sys.lean",
+      "changes": [
+        {
+          "upstreamLine": 73,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 83,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Mobile/Carry.lean",
+      "changes": [
+        {
+          "upstreamLine": 113,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Mobile/Clock.lean",
+      "changes": [
+        {
+          "upstreamLine": 493,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 510,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 535,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 570,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Mobile/Costs.lean",
+      "changes": [
+        {
+          "upstreamLine": 259,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Mobile/Ideal.lean",
+      "changes": [
+        {
+          "upstreamLine": 377,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 501,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Mobile/Polynomial.lean",
+      "changes": [
+        {
+          "upstreamLine": 203,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 438,
+          "from": "ite_true",
+          "to": "if_true"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MumfordTate/L/TapeAlgebra.lean",
+      "changes": [
+        {
+          "upstreamLine": 65,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 70,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 152,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MumfordTate/L/TapeBounds.lean",
+      "changes": [
+        {
+          "upstreamLine": 42,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 54,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 57,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 157,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 160,
+          "from": "ite_false",
+          "to": "if_false"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MumfordTate/Laurent/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 185,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 329,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 449,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MumfordTate/Laurent/Puiseux.lean",
+      "changes": [
+        {
+          "upstreamLine": 52,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 61,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MumfordTate/M/RHRadial.lean",
+      "changes": [
+        {
+          "upstreamLine": 151,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 151,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/Kummer.lean",
+      "changes": [
+        {
+          "upstreamLine": 183,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/Log/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 65,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 65,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 65,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 69,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 73,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/LogData.lean",
+      "changes": [
+        {
+          "upstreamLine": 91,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 100,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/PolyRep.lean",
+      "changes": [
+        {
+          "upstreamLine": 96,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/Torus/Certification.lean",
+      "changes": [
+        {
+          "upstreamLine": 103,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 111,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 124,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/Torus/Localization.lean",
+      "changes": [
+        {
+          "upstreamLine": 438,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 442,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/AGL/Tile.lean",
+      "changes": [
+        {
+          "upstreamLine": 122,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 123,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 170,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 174,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 603,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 605,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/Batcher.lean",
+      "changes": [
+        {
+          "upstreamLine": 262,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 323,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 323,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 330,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 330,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 343,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 343,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 515,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 527,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/FieldDerivation.lean",
+      "changes": [
+        {
+          "upstreamLine": 222,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 229,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/Grid/Mv.lean",
+      "changes": [
+        {
+          "upstreamLine": 104,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 147,
+              "from": "  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun b _ => (hz b).small_lagrange ..",
+              "to": "  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun b _ => (hz b).small_lagrange .."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/JetMat.lean",
+      "changes": [
+        {
+          "upstreamLine": 72,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 74,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 168,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 171,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/Matrix/Shift.lean",
+      "changes": [
+        {
+          "upstreamLine": 135,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 149,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 179,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 180,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 180,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 181,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 266,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 276,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 282,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 284,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/ModCyc.lean",
+      "changes": [
+        {
+          "upstreamLine": 44,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 122,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Hasse.lean",
+      "changes": [
+        {
+          "upstreamLine": 209,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 100,
+              "from": "    exact Finset.prod_le_prod fun _ _ => Nat.choose_le_two_pow _ _",
+              "to": "    exact Finset.prod_le_prod' fun _ _ => Nat.choose_le_two_pow _ _"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/PolyAction/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 133,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/ProdSwap.lean",
+      "changes": [
+        {
+          "upstreamLine": 79,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 87,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Extraction.lean",
+      "changes": [
+        {
+          "upstreamLine": 231,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 403,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 416,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean",
+      "changes": [
+        {
+          "upstreamLine": 160,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 162,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 285,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 351,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 376,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 397,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 496,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean",
+      "changes": [
+        {
+          "upstreamLine": 185,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 237,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 276,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 318,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 319,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 352,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 352,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 402,
+          "from": "ite_false",
+          "to": "if_false"
+        },
+        {
+          "upstreamLine": 404,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 725,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 747,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 749,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Sector.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
+          "to": "Mathlib.Analysis.Seminorm"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Wick.lean",
+      "changes": [
+        {
+          "upstreamLine": 853,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 867,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 871,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 871,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSL.lean",
+      "changes": [
+        {
+          "upstreamLine": 4,
+          "from": "Mathlib.Basic.Finite.Prod",
+          "to": "Mathlib.Data.Finite.Prod"
+        },
+        {
+          "upstreamLine": 5,
+          "from": "Mathlib.Basic.Finite.Sum",
+          "to": "Mathlib.Data.Finite.Sum"
+        },
+        {
+          "upstreamLine": 6,
+          "from": "Mathlib.Basic.Finite.Sigma",
+          "to": "Mathlib.Data.Finite.Sigma"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLGrid.lean",
+      "changes": [
+        {
+          "upstreamLine": 293,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 293,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 309,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DSLLogic.lean",
+      "changes": [
+        {
+          "upstreamLine": 653,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 655,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean",
+      "changes": [
+        {
+          "upstreamLine": 261,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskCable.lean",
+      "changes": [
+        {
+          "upstreamLine": 45,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskEuler.lean",
+      "changes": [
+        {
+          "upstreamLine": 437,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean",
+      "changes": [
+        {
+          "upstreamLine": 64,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 65,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 196,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 196,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 200,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 200,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 205,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 210,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 210,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 235,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 235,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 357,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 368,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 368,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 684,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 684,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 688,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 693,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 724,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 726,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarKnit.lean",
+      "changes": [
+        {
+          "upstreamLine": 5,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarProject.lean",
+      "changes": [
+        {
+          "upstreamLine": 177,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 177,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 183,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarReplace.lean",
+      "changes": [
+        {
+          "upstreamLine": 684,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 685,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarSocket.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Basic.Finite.Sigma",
+          "to": "Mathlib.Data.Finite.Sigma"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarStep.lean",
+      "changes": [
+        {
+          "upstreamLine": 481,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 505,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 90,
+              "from": "  refine (Finset.prod_le_prod (fun i _ => (P i).data_card (p.bits w))).trans ?_",
+              "to": "  refine (Finset.prod_le_prod' (fun i _ => (P i).data_card (p.bits w))).trans ?_"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/GrammarZipper.lean",
+      "changes": [
+        {
+          "upstreamLine": 198,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 208,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 415,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 416,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 419,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean",
+      "changes": [
+        {
+          "upstreamLine": 91,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 169,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 198,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 209,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 211,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 257,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostNetwork.lean",
+      "changes": [
+        {
+          "upstreamLine": 102,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 103,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostPacket.lean",
+      "changes": [
+        {
+          "upstreamLine": 325,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostSimulate.lean",
+      "changes": [
+        {
+          "upstreamLine": 75,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 434,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 436,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostVerify.lean",
+      "changes": [
+        {
+          "upstreamLine": 104,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 109,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 189,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 199,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 199,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 250,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 255,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 264,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/Jobs.lean",
+      "changes": [
+        {
+          "upstreamLine": 9,
+          "from": "Mathlib.Basic.Finite.Sigma",
+          "to": "Mathlib.Data.Finite.Sigma"
+        },
+        {
+          "upstreamLine": 425,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 428,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/Near.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean",
+      "changes": [
+        {
+          "upstreamLine": 5,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCut.lean",
+      "changes": [
+        {
+          "upstreamLine": 105,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchDecoder.lean",
+      "changes": [
+        {
+          "upstreamLine": 5,
+          "from": "Mathlib.Basic.Finite.Sum",
+          "to": "Mathlib.Data.Finite.Sum"
+        },
+        {
+          "upstreamLine": 140,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 143,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchFinish.lean",
+      "changes": [
+        {
+          "upstreamLine": 42,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 43,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 195,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 200,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 206,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 212,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 258,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchNetwork.lean",
+      "changes": [
+        {
+          "upstreamLine": 174,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 177,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 181,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 212,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 215,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 293,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchPolygon.lean",
+      "changes": [
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 294,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 312,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchUncross.lean",
+      "changes": [
+        {
+          "upstreamLine": 204,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 209,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseALoom.lean",
+      "changes": [
+        {
+          "upstreamLine": 392,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBProfile.lean",
+      "changes": [
+        {
+          "upstreamLine": 69,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 70,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 83,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 115,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBRows.lean",
+      "changes": [
+        {
+          "upstreamLine": 89,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 163,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 168,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 170,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBSlabs.lean",
+      "changes": [
+        {
+          "upstreamLine": 197,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 199,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 208,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 211,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorBlock.lean",
+      "changes": [
+        {
+          "upstreamLine": 165,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 179,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorDecision.lean",
+      "changes": [
+        {
+          "upstreamLine": 56,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 74,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorProgress.lean",
+      "changes": [
+        {
+          "upstreamLine": 83,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 148,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 237,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 242,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 317,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 333,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 346,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorRound.lean",
+      "changes": [
+        {
+          "upstreamLine": 101,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 102,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 116,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorTree.lean",
+      "changes": [
+        {
+          "upstreamLine": 34,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 259,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 288,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 330,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 333,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SocketCharge.lean",
+      "changes": [
+        {
+          "upstreamLine": 133,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 139,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/Soup.lean",
+      "changes": [
+        {
+          "upstreamLine": 4,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        },
+        {
+          "upstreamLine": 155,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 157,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 210,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupCalculus.lean",
+      "changes": [
+        {
+          "upstreamLine": 75,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 76,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 78,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        },
+        {
+          "upstreamLine": 79,
+          "from": "dite_eq_right",
+          "to": "dif_neg"
+        },
+        {
+          "upstreamLine": 96,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 97,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean",
+      "changes": [
+        {
+          "upstreamLine": 142,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 332,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 377,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 443,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Dual/Multiplicity.lean",
+      "changes": [
+        {
+          "upstreamLine": 181,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 166,
+              "from": "    exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun _ _ => E.bound _)",
+              "to": "    exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun _ _ => E.bound _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Dual/SplitPower.lean",
+      "changes": [
+        {
+          "upstreamLine": 4,
+          "from": "Mathlib.Basic.Real.Basic",
+          "to": "Mathlib.Data.Real.Basic"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Layout/Basic.lean",
+      "changes": [
+        {
+          "upstreamLine": 3,
+          "from": "Mathlib.Basic.Finite.Prod",
+          "to": "Mathlib.Data.Finite.Prod"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Layout/Restrictions.lean",
+      "changes": [
+        {
+          "upstreamLine": 345,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Robust/Final.lean",
+      "changes": [
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 230,
+          "from": "ite_eq_left",
+          "to": "if_pos"
+        },
+        {
+          "upstreamLine": 231,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 231,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Sensor/GateAPI.lean",
+      "changes": [
+        {
+          "upstreamLine": 83,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Sensor/Lift.lean",
+      "changes": [
+        {
+          "upstreamLine": 252,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Tropical/Laws.lean",
+      "changes": [
+        {
+          "upstreamLine": 140,
+          "from": "ite_true",
+          "to": "if_true"
+        },
+        {
+          "upstreamLine": 143,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 215,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Tropical/Trajectory.lean",
+      "changes": [
+        {
+          "upstreamLine": 212,
+          "from": "dite_eq_left",
+          "to": "dif_pos"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Realize.lean",
+      "changes": [
+        {
+          "upstreamLine": 129,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 129,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        },
+        {
+          "upstreamLine": 129,
+          "from": "ite_eq_right",
+          "to": "if_neg"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/TateAlgebra.lean",
+      "changes": [
+        {
+          "purpose": "Make the ring argument of PowerSeries.derivative explicit in Lean 4.33",
+          "replacements": [
+            {
+              "upstreamLine": 387,
+              "from": "    ‖coeff i ((PowerSeries.derivative (R := K)) (forget f))‖ * r ^ i ≤",
+              "to": "    ‖coeff i ((PowerSeries.derivative K) (forget f))‖ * r ^ i ≤"
+            },
+            {
+              "upstreamLine": 396,
+              "from": "  toFun f := ⟨PowerSeries.derivative (forget f), by",
+              "to": "  toFun f := ⟨PowerSeries.derivative K (forget f), by"
+            },
+            {
+              "upstreamLine": 402,
+              "from": "  map_add' f g := forget_injective (map_add (PowerSeries.derivative (R := K)) (forget f) (forget g))",
+              "to": "  map_add' f g := forget_injective (map_add (PowerSeries.derivative K) (forget f) (forget g))"
+            },
+            {
+              "upstreamLine": 403,
+              "from": "  map_smul' c f := forget_injective (map_smul (PowerSeries.derivative (R := K)).toLinearMap c (forget f))",
+              "to": "  map_smul' c f := forget_injective (map_smul (PowerSeries.derivative K).toLinearMap c (forget f))"
+            },
+            {
+              "upstreamLine": 404,
+              "from": "  map_one_eq_zero' := forget_injective ((PowerSeries.derivative (R := K)).map_one_eq_zero)",
+              "to": "  map_one_eq_zero' := forget_injective ((PowerSeries.derivative K).map_one_eq_zero)"
+            },
+            {
+              "upstreamLine": 405,
+              "from": "  leibniz' f g := forget_injective ((PowerSeries.derivative (R := K)).leibniz (forget f) (forget g))",
+              "to": "  leibniz' f g := forget_injective ((PowerSeries.derivative K).leibniz (forget f) (forget g))"
+            },
+            {
+              "upstreamLine": 408,
+              "from": "    forget (derivation f) = PowerSeries.derivative (forget f) := rfl",
+              "to": "    forget (derivation f) = PowerSeries.derivative K (forget f) := rfl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/TaylorSeries.lean",
+      "changes": [
+        {
+          "purpose": "Make the ring argument of PowerSeries.derivative explicit in Lean 4.33",
+          "replacements": [
+            {
+              "upstreamLine": 132,
+              "from": "    taylorSeries x (deriv f) = PowerSeries.derivative (taylorSeries x f) := by",
+              "to": "    taylorSeries x (deriv f) = PowerSeries.derivative ℂ (taylorSeries x f) := by"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Taylor/Basic.lean",
+      "changes": [
+        {
+          "purpose": "Make the ring argument of PowerSeries.derivative explicit in Lean 4.33",
+          "replacements": [
+            {
+              "upstreamLine": 304,
+              "from": "    PowerSeries.derivative (A.taylor p x) = A.taylor p (A.δ x) := by",
+              "to": "    PowerSeries.derivative M (A.taylor p x) = A.taylor p (A.δ x) := by"
+            },
+            {
+              "upstreamLine": 305,
+              "from": "  let d (a : A) := PowerSeries.derivative (A.taylor p a)",
+              "to": "  let d (a : A) := PowerSeries.derivative M (A.taylor p a)"
+            },
+            {
+              "upstreamLine": 310,
+              "from": "theorem derivative_τ (x : A) : PowerSeries.derivative (A.τ x) = A.τ (A.δ x) :=",
+              "to": "theorem derivative_τ (x : A) : PowerSeries.derivative A (A.τ x) = A.τ (A.δ x) :="
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Integrals/FormalHol.lean",
+      "changes": [
+        {
+          "purpose": "Make the ring argument of PowerSeries.derivative explicit in Lean 4.33",
+          "replacements": [
+            {
+              "upstreamLine": 39,
+              "from": "lemma derivative_prim [CharZero K] (f : K⟦X⟧) : PowerSeries.derivative (prim f) = f := by",
+              "to": "lemma derivative_prim [CharZero K] (f : K⟦X⟧) : PowerSeries.derivative K (prim f) = f := by"
+            },
+            {
+              "upstreamLine": 87,
+              "from": "  deriv_nil : PowerSeries.derivative (H []) = 0",
+              "to": "  deriv_nil : PowerSeries.derivative K (H []) = 0"
+            },
+            {
+              "upstreamLine": 89,
+              "from": "    PowerSeries.derivative (H (a :: l)) = ω a * H l",
+              "to": "    PowerSeries.derivative K (H (a :: l)) = ω a * H l"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Logs.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 43,
+              "from": "  exact Finset.prod_le_prod₀ (fun _ _ ↦ v.abv.nonneg _) h",
+              "to": "  exact Finset.prod_le_prod (fun _ _ ↦ v.abv.nonneg _) h"
+            }
+          ]
+        },
+        {
+          "purpose": "Use the pinned IsNonarchimedean signatures and orientation",
+          "fromLine": 103,
+          "from": "(v.isNonarchimedean hv).apply_intCast_le_one\n      (map_zero_le v.abv 1) (map_one v.abv) (map_neg_eq_map v.abv)",
+          "to": "IsNonarchimedean.apply_intCast_le_one (v.isNonarchimedean hv)"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Mv.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 316,
+              "from": "    exact Finset.prod_le_prod (fun i _ ↦ (hb i).1)",
+              "to": "    exact Finset.prod_le_prod' (fun i _ ↦ (hb i).1)"
+            }
+          ]
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 36,
+          "from": "\n    (Set.range f.coeff).Finite :=\n",
+          "to": "\n    (Set.range (fun m => MvPolynomial.coeff m f)).Finite :=\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 48,
+          "from": "\n  extDeg : jointDegree f.coeff ≤ e\n",
+          "to": "\n  extDeg : jointDegree (fun m => MvPolynomial.coeff m f) ≤ e\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 49,
+          "from": "\n  height : affineHeight f.coeff ≤ h\n",
+          "to": "\n  height : affineHeight (fun m => MvPolynomial.coeff m f) ≤ h\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 86,
+          "from": "\n    (hd : g.totalDegree ≤ d) (hs : ∀ i, coeff i g ∈ insert 0 (Set.range f.coeff)) :\n",
+          "to": "\n    (hd : g.totalDegree ≤ d) (hs : ∀ i, coeff i g ∈ insert 0 (Set.range (fun m => MvPolynomial.coeff m f))) :\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 108,
+          "from": "\n  have h (j : ι →₀ ℕ) : AddMonoidAlgebra.coeff (X i : MvPolynomial ι K) j ∈ insert 0 (Set.range y) := by\n",
+          "to": "\n  have h (j : ι →₀ ℕ) : MvPolynomial.coeff j (X i : MvPolynomial ι K) ∈ insert 0 (Set.range y) := by\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 183,
+          "from": "\n  change v.abv (AddMonoidAlgebra.coeff (monomial j (f.coeff j) * g) i) ≤ _\n",
+          "to": "\n  change v.abv (MvPolynomial.coeff i (monomial j (f.coeff j) * g)) ≤ _\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 212,
+          "from": "\n    affineHeight (∏ j ∈ s, f j).coeff ≤ ∑ j ∈ s, (c j + affineHeight (f j).coeff) :=\n",
+          "to": "\n    affineHeight (fun m => MvPolynomial.coeff m (∏ j ∈ s, f j)) ≤ ∑ j ∈ s, (c j + affineHeight (fun m => MvPolynomial.coeff m (f j))) :=\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 220,
+          "from": "\n    (hh : ∀ j ∈ s, affineHeight (f j).coeff ≤ h) :\n",
+          "to": "\n    (hh : ∀ j ∈ s, affineHeight (fun m => MvPolynomial.coeff m (f j)) ≤ h) :\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 221,
+          "from": "\n    affineHeight (∏ j ∈ s, f j).coeff ≤ s.card * (Nat.card ι * d + h) := by\n",
+          "to": "\n    affineHeight (fun m => MvPolynomial.coeff m (∏ j ∈ s, f j)) ≤ s.card * (Nat.card ι * d + h) := by\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 384,
+          "from": "\n  change ‖AddMonoidAlgebra.coeff ((optionEquivLeft ℤ ι f).coeff j) i‖ ≤ _\n",
+          "to": "\n  change ‖MvPolynomial.coeff i ((optionEquivLeft ℤ ι f).coeff j)‖ ≤ _\n"
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 403,
+          "from": "\n    (hd : f.totalDegree ≤ d) (hh : affineHeight f.coeff ≤ h) :\n",
+          "to": "\n    (hd : f.totalDegree ≤ d) (hh : affineHeight (fun m => MvPolynomial.coeff m f) ≤ h) :\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Place/Budget.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 196,
+              "from": "      (Finset.one_le_prod₀ fun _ _ => one_le_pow₀ (hR _)))",
+              "to": "      (Finset.one_le_prod fun _ _ => one_le_pow₀ (hR _)))"
+            }
+          ]
+        },
+        {
+          "purpose": "Use the pinned IsNonarchimedean signatures and orientation",
+          "fromLine": 173,
+          "from": "(w.isNonarchimedean.apply_natCast_le_one (map_zero_le w.abv 1) (map_one w.abv))",
+          "to": "(IsNonarchimedean.apply_natCast_le_one w.isNonarchimedean)"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Core/Encode.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 81,
+              "from": "  apply Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)",
+              "to": "  apply Finset.prod_le_one (fun _ _ => norm_nonneg _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Compiler/Samples.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 34,
+              "from": "  apply Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)",
+              "to": "  apply Finset.prod_le_prod (fun _ _ => norm_nonneg _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Curves/Localization/Weight.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 208,
+              "from": "      exact mul_le_mul (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _)",
+              "to": "      exact mul_le_mul (Finset.prod_le_prod (fun _ _ => norm_nonneg _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Geo/Topos/Assoc.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 45,
+              "from": "    exact ⟨(S.fiber p).elementsMk W z, ⟨i,h⟩, Functor.Elements.Hom.ext k⟩",
+              "to": "    exact ⟨(S.fiber p).elementsMk W z, ⟨i,h⟩, CategoryOfElements.ext (S.fiber p) _ _ k⟩"
+            },
+            {
+              "upstreamLine": 50,
+              "from": "  ((Functor.Elements.π (S.fiber p)).op ⋙ P).ColimitType",
+              "to": "  ((CategoryOfElements.π (S.fiber p)).op ⋙ P).ColimitType"
+            },
+            {
+              "upstreamLine": 54,
+              "from": "  ((Functor.Elements.π (S.fiber p)).op ⋙ P).ιColimitType (op ((S.fiber p).elementsMk U x)) s",
+              "to": "  ((CategoryOfElements.π (S.fiber p)).op ⋙ P).ιColimitType (op ((S.fiber p).elementsMk U x)) s"
+            },
+            {
+              "upstreamLine": 60,
+              "from": "  ((Functor.Elements.π (S.fiber p)).op ⋙ P).ιColimitType_map",
+              "to": "  ((CategoryOfElements.π (S.fiber p)).op ⋙ P).ιColimitType_map"
+            },
+            {
+              "upstreamLine": 68,
+              "from": "  refine (((Functor.Elements.π (S.fiber p)).op ⋙ P).ιColimitType_eq_iff_of_isFiltered'",
+              "to": "  refine (((CategoryOfElements.π (S.fiber p)).op ⋙ P).ιColimitType_eq_iff_of_isFiltered'"
+            },
+            {
+              "upstreamLine": 72,
+              "from": "    exact ⟨q.obj, q.val, i.unop.hom, i.unop.map_val, e⟩",
+              "to": "    exact ⟨q.1, q.2, i.unop.1, i.unop.2, e⟩"
+            },
+            {
+              "upstreamLine": 80,
+              "from": "    ((Functor.Elements.π (S.fiber p)).op ⋙ P).ιColimitType_jointly_surjective a",
+              "to": "    ((CategoryOfElements.π (S.fiber p)).op ⋙ P).ιColimitType_jointly_surjective a"
+            },
+            {
+              "upstreamLine": 81,
+              "from": "  exact ⟨q.obj, q.val, s, e⟩",
+              "to": "  exact ⟨q.1, q.2, s, e⟩"
+            },
+            {
+              "upstreamLine": 145,
+              "from": "  ((Functor.Elements.π (S.fiber p)).op ⋙ P).descColimitType {",
+              "to": "  ((CategoryOfElements.π (S.fiber p)).op ⋙ P).descColimitType {"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/MixedTate/LoopD/Transfer.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 140,
+              "from": "  apply Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)",
+              "to": "  apply Finset.prod_le_one (fun _ _ => norm_nonneg _)"
+            }
+          ]
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 149,
+          "from": "\n    affineHeight (test d p) ≤ affineHeight p.coeff + d^2 := by\n",
+          "to": "\n    affineHeight (test d p) ≤ affineHeight (fun m => MvPolynomial.coeff m p) + d^2 := by\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 150,
+          "from": "\n  have hp : (Set.range p.coeff).Finite := (AddMonoidAlgebra.coeff p).finite_range\n",
+          "to": "\n  have hp : (Set.range (fun m => MvPolynomial.coeff m p)).Finite := (AddMonoidAlgebra.coeff p).finite_range\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 154,
+          "from": "\n    v.logsAff p.coeff + v.arch (d^2) - log (v.abv N)\n",
+          "to": "\n    v.logsAff (fun m => MvPolynomial.coeff m p) + v.arch (d^2) - log (v.abv N)\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 155,
+          "from": "\n  have total : (Emb.mean qbar) charge = affineHeight p.coeff + d^2 := by\n",
+          "to": "\n  have total : (Emb.mean qbar) charge = affineHeight (fun m => MvPolynomial.coeff m p) + d^2 := by\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 297,
+          "from": "\n      Module.finrank ℚ L ≤ Module.finrank ℚ K * jointDegree p.coeff ∧\n",
+          "to": "\n      Module.finrank ℚ L ≤ Module.finrank ℚ K * jointDegree (fun m => MvPolynomial.coeff m p) ∧\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 300,
+          "from": "\n  have eq : jointDegree x = jointDegree p.coeff := jointDegree_map _ _\n",
+          "to": "\n  have eq : jointDegree x = jointDegree (fun m => MvPolynomial.coeff m p) := jointDegree_map _ _\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 360,
+          "from": "\n  have hfield : jointDegree p.coeff ≤ 2 ^ d := by\n",
+          "to": "\n  have hfield : jointDegree (fun m => MvPolynomial.coeff m p) ≤ 2 ^ d := by\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 361,
+          "from": "\n    have : (jointDegree p.coeff : ℝ) ≤ 2 ^ d := hj.trans (by\n",
+          "to": "\n    have : (jointDegree (fun m => MvPolynomial.coeff m p) : ℝ) ≤ 2 ^ d := hj.trans (by\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 367,
+          "from": "\n  let H := 1 + affineHeight p.coeff\n",
+          "to": "\n  let H := 1 + affineHeight (fun m => MvPolynomial.coeff m p)\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/PadicLogarithms/SplitDrop.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 217,
+              "from": "  apply Finset.prod_le_one₀ (fun _ _ => norm_nonneg _)",
+              "to": "  apply Finset.prod_le_one (fun _ _ => norm_nonneg _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/Grid/Vandermonde.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 179,
+              "from": "  apply prod_le_prod₀",
+              "to": "  apply prod_le_prod"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Norm.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 116,
+              "from": "  rw [MvPolynomial.monomial_mul_monomial, monomial_eq, mul_mul_mul_comm (v _), ← radiusWeight_add]",
+              "to": "  rw [MvPolynomial.monomial_mul, monomial_eq, mul_mul_mul_comm (v _), ← radiusWeight_add]"
+            }
+          ]
+        },
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 231,
+          "from": "    ext d\n    rw [AddMonoidAlgebra.coeff_zero]",
+          "to": "    apply MvPolynomial.ext\n    intro d\n    rw [MvPolynomial.coeff_zero]"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/Clip.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 55,
+              "from": "  exact prod_le_prod₀ (fun i _ => abs_nonneg _) h",
+              "to": "  exact prod_le_prod (fun i _ => abs_nonneg _) h"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchLocal.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 58,
+              "from": "  exact Finset.prod_le_prod fun v _ => (hr v).card",
+              "to": "  exact Finset.prod_le_prod' fun v _ => (hr v).card"
+            },
+            {
+              "upstreamLine": 64,
+              "from": "  exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) (fun v _ => (hr v).wt _)",
+              "to": "  exact Finset.prod_le_one (fun _ _ => abs_nonneg _) (fun v _ => (hr v).wt _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Dual/SplitPowerEval.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 101,
+              "from": "    apply prod_le_prod₀ (fun _ _ ↦ norm_nonneg _)",
+              "to": "    apply prod_le_prod (fun _ _ ↦ norm_nonneg _)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Dual/SplitPowerLocal.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 76,
+              "from": "  exact prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) hx",
+              "to": "  exact prod_le_prod (fun _ _ ↦ norm_nonneg _) hx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Robust/Table.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 146,
+              "from": "  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun _ _ => h _ _",
+              "to": "  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun _ _ => h _ _"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Robust/TablePush.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 49,
+              "from": "    exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun _ _ => hnorm _ _",
+              "to": "    exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun _ _ => hnorm _ _"
+            },
+            {
+              "upstreamLine": 54,
+              "from": "    exact Finset.prod_le_prod₀",
+              "to": "    exact Finset.prod_le_prod"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Tensor/Tropical/Simulation.lean",
+      "changes": [
+        {
+          "purpose": "Use the 4.33 ordered-product, monomial and category-of-elements APIs",
+          "replacements": [
+            {
+              "upstreamLine": 148,
+              "from": "  exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun i _ => hf i)",
+              "to": "  exact Finset.prod_le_prod (fun _ _ => norm_nonneg _) (fun i _ => hf i)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/AlgHeight/Roots.lean",
+      "changes": [
+        {
+          "purpose": "Use the pinned IsNonarchimedean signatures and orientation",
+          "fromLine": 81,
+          "from": "refine hv.apply_sum_eq_of_lt _ v.map_neg",
+          "to": "refine hv.apply_sum_eq_of_lt (fun a => (v.map_neg a).symm)"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Coefficient.lean",
+      "changes": [
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 12,
+          "from": "/-- Extract a coefficient with the exponent before the polynomial. -/\npublic abbrev coeff (m : σ →₀ ℕ) (p : MvPolynomial σ R) : R :=\n  AddMonoidAlgebra.coeff p m\n\npublic theorem coeff_add_apply (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :\n    coeff m (p + q) = coeff m p + coeff m q := by\n  simp [coeff]\n\n@[simp] public theorem coeff_zero_apply (m : σ →₀ ℕ) : coeff m (0 : MvPolynomial σ R) = 0 := by\n  simp [coeff]\n\n\n",
+          "to": "/- The exponent-first function MvPolynomial.coeff is already in Mathlib 4.33. -/\npublic theorem coeff_add_apply (m : σ →₀ ℕ) (p q : MvPolynomial σ R) :\n    coeff m (p + q) = coeff m p + coeff m q :=\n  coeff_add m p q\n\n@[simp] public theorem coeff_zero_apply (m : σ →₀ ℕ) : coeff m (0 : MvPolynomial σ R) = 0 :=\n  coeff_zero m\n\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Support.lean",
+      "changes": [
+        {
+          "purpose": "Use the existing exponent-first MvPolynomial.coeff and its 4.33 lemmas",
+          "fromLine": 103,
+          "from": "generalize AddMonoidAlgebra.coeff p d = a",
+          "to": "generalize MvPolynomial.coeff d p = a"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Diophantine/Bounds.lean",
+      "changes": [
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 70,
+          "from": "\n  (f.totalDegree : ℝ) ≤ B ∧ (jointDegree f.coeff : ℝ) ≤ B ∧\n",
+          "to": "\n  (f.totalDegree : ℝ) ≤ B ∧ (jointDegree (fun m => MvPolynomial.coeff m f) : ℝ) ≤ B ∧\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 71,
+          "from": "\n    affineHeight f.coeff / Real.log 2 ≤ B\n",
+          "to": "\n    affineHeight (fun m => MvPolynomial.coeff m f) / Real.log 2 ≤ B\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Diophantine/Defs.lean",
+      "changes": [
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 37,
+          "from": "\n    f.totalDegree ≤ d → jointDegree f.coeff ≤ d → aeval x f ≠ 0 →\n",
+          "to": "\n    f.totalDegree ≤ d → jointDegree (fun m => MvPolynomial.coeff m f) ≤ d → aeval x f ≠ 0 →\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 38,
+          "from": "\n    (2:ℝ) ^ (-C * (1 + affineHeight f.coeff / Real.log 2)) ≤ ‖aeval x f‖\n",
+          "to": "\n    (2:ℝ) ^ (-C * (1 + affineHeight (fun m => MvPolynomial.coeff m f) / Real.log 2)) ≤ ‖aeval x f‖\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 53,
+          "from": "\n      Real.logb 2 (2 + (jointDegree f.coeff : ℝ) + affineHeight f.coeff / Real.log 2) ^ C))) ≤\n",
+          "to": "\n      Real.logb 2 (2 + (jointDegree (fun m => MvPolynomial.coeff m f) : ℝ) + affineHeight (fun m => MvPolynomial.coeff m f) / Real.log 2) ^ C))) ≤\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 70,
+          "from": "\n    (f.totalDegree : ℝ) ≤ J → (jointDegree f.coeff : ℝ) ≤ (2:ℝ)^J →\n",
+          "to": "\n    (f.totalDegree : ℝ) ≤ J → (jointDegree (fun m => MvPolynomial.coeff m f) : ℝ) ≤ (2:ℝ)^J →\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 71,
+          "from": "\n    affineHeight f.coeff ≤ (2:ℝ)^J → aeval x f ≠ 0 →\n",
+          "to": "\n    affineHeight (fun m => MvPolynomial.coeff m f) ≤ (2:ℝ)^J → aeval x f ≠ 0 →\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 80,
+          "from": "\n    (f.totalDegree : ℝ) ≤ J → (jointDegree f.coeff : ℝ) ≤ (2:ℝ)^J → aeval x f ≠ 0 →\n",
+          "to": "\n    (f.totalDegree : ℝ) ≤ J → (jointDegree (fun m => MvPolynomial.coeff m f) : ℝ) ≤ (2:ℝ)^J → aeval x f ≠ 0 →\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 81,
+          "from": "\n    (2:ℝ) ^ (-((2:ℝ) ^ (J ^ C)) * (1 + affineHeight f.coeff)) ≤ ‖aeval x f‖\n",
+          "to": "\n    (2:ℝ) ^ (-((2:ℝ) ^ (J ^ C)) * (1 + affineHeight (fun m => MvPolynomial.coeff m f))) ≤ ‖aeval x f‖\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Diophantine/Eliminate.lean",
+      "changes": [
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 172,
+          "from": "\n  let x := Sum.elim f.coeff g.coeff\n",
+          "to": "\n  let x := Sum.elim (fun m => MvPolynomial.coeff m f) (fun m => MvPolynomial.coeff m g)\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 323,
+          "from": "\n      s.card = jointDegree f.coeff ∧\n",
+          "to": "\n      s.card = jointDegree (fun m => MvPolynomial.coeff m f) ∧\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 328,
+          "from": "\n  have ht : t.ncard = jointDegree f.coeff := by\n",
+          "to": "\n  have ht : t.ncard = jointDegree (fun m => MvPolynomial.coeff m f) := by\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 330,
+          "from": "\n    refine Set.ncard_congr (fun g _ ↦ g.coeff) ?_ ?_ ?_\n",
+          "to": "\n    refine Set.ncard_congr (fun g _ m ↦ MvPolynomial.coeff m g) ?_ ?_ ?_\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 374,
+          "from": "\n    (hd : f.totalDegree ≤ d) (hh : affineHeight f.coeff ≤ h) :\n",
+          "to": "\n    (hd : f.totalDegree ≤ d) (hh : affineHeight (fun m => MvPolynomial.coeff m f) ≤ h) :\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 422,
+          "from": "\n  · have eqm : affineHeight (map (algebraMap ℚ F) R).coeff = affineHeight R.coeff := by\n",
+          "to": "\n  · have eqm : affineHeight (fun m => MvPolynomial.coeff m (map (algebraMap ℚ F) R)) = affineHeight (fun m => MvPolynomial.coeff m R) := by\n"
+        }
+      ]
+    },
+    {
+      "file": "OAI/NumberTheory/Transcendence/Arith/Diophantine/Fixed.lean",
+      "changes": [
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 202,
+          "from": "\n    (max (jointDegree (A j).coeff : ℝ) (affineHeight (A j).coeff)))).bddAbove\n",
+          "to": "\n    (max (jointDegree (fun m => MvPolynomial.coeff m (A j)) : ℝ) (affineHeight (fun m => MvPolynomial.coeff m (A j)))))).bddAbove\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 309,
+          "from": "\n  have hp := affineHeight_nonneg f.coeff\n",
+          "to": "\n  have hp := affineHeight_nonneg (fun m => MvPolynomial.coeff m f)\n"
+        },
+        {
+          "purpose": "Write out the full coefficient function for multivariate polynomials in the 4.33 API",
+          "fromLine": 310,
+          "from": "\n  have h := hb (1 + affineHeight f.coeff) (le_add_of_nonneg_right hp)\n",
+          "to": "\n  have h := hb (1 + affineHeight (fun m => MvPolynomial.coeff m f)) (le_add_of_nonneg_right hp)\n"
+        }
+      ]
+    }
+  ],
+  "additionalCounts": {
+    "prod_le_prod₀": 17,
+    "prod_le_prod": 5,
+    "one_le_prod₀": 1,
+    "prod_le_one₀": 5,
+    "Functor.Elements.Hom.ext k": 1,
+    "Functor.Elements.π": 6,
+    "q.obj, q.val": 2,
+    "i.unop.hom, i.unop.map_val": 1,
+    "MvPolynomial.monomial_mul_monomial": 1
+  }
+}
