@@ -1,0 +1,346 @@
+HITMAN B-TIER — ROUND 10 FIFTH BATCH #45–56 (skip archived #51,#53)
+27 Dec 2026 06:00 CET wake. All ten live root LTS pages open, zero listed
+active root agents; all twenty exact upstream main proof/disproof path
+checks return 404. Parent exact-ID/title and alternate-title searches
+yielded 89 distinct open PRs, all file manifests retrieved, no matching
+exact root proof/disproof (descendant / variant / unrelated files only).
+Additional agent checks same. Exact frozen statements inspected from
+google-deepmind/formal-conjectures 9097e2f and upstream Woodall.
+Prior preindices and R09 derivations reviewed. No source/goal changes
+outside B-Tier, Lean, CI, lease, or external submission. All results
+paper-level, faithful literature-dependent or exact finite replays only.
+
+#45 — balanced primes order k: prime-specific modular run constraints
+Exact root https://lefttosolve.com/p/BalancedPrimes.balanced_primes_order
+For k≥1, R9 characteristic P_k=(E−1)^2Q_k, with
+ Q_k(z)=Σ_(i=1..k)z^(k−i)(1+...+z^(i−1))², Q_k(1)=Σi².
+Q_k nonnegative integer coefficients. On a consecutive balanced run
+the invariant I_j=(E−1)Q_k(E)x_j is constant positive, fixed positive
+linear combination of prime gaps. Extend bilateral integer recurrence.
+At any prime ℓ with Q_k modℓ squarefree, Q_k(1)≠0 modℓ, and using
+monic/constant1, decompose recurrence modℓ x_j=A+Bj+q_j periodic of
+period L|lcm(ℓ^d−1 over irreducible degrees d of Q_k modℓ).
+gcd(L,ℓ)=1; I=Q_k(1)B. If all run primes>ℓ and whole window m≥ℓL,
+then B=0 modℓ, otherwise a fixed index mod L traverses all modℓ
+residues across ℓ terms, forcing one prime divisible by ℓ. Thus
+positive I divisible by product of every such ℓ, unconditionally.
+k=2: Q=z²+3z+1, I=g_j+3g_(j+1)+g_(j+2), ℓ≠2,5, L divides
+ℓ−(5/ℓ); hence every ℓ≤√m−1 except bad divides I.
+Summing m−3 consecutive I gives H≥(m−3)I/5, I≥exp((1+o1)√m).
+Prime-residue obstruction beyond R9 spectral rigidity, not stronger
+asymptotic span bound. For full-order split λ and CD≠0,
+x_j=A+Cλ^j+Dλ^(-j) zero-free iff A²−4CD nonsquare (zero not counted);
+monomial/constant cases elementary. For full-order inert λ (norm1),
+x_j=A+Tr(Cλ^j), C≠0, zero-free iff A²−4N(C) nonzero square:
+trace/norm quadratic roots must be conjugates, which happens for
+nonsquare discriminant or double root. Thus exact modular filters
+on actual run invariant, not just AP slope. No cofinal prime AP
+or balanced center. Existing WX45 unchanged.
+
+#46 — Andrica: Gevrey bump yields nearly linear zero cutoff under RH
+Exact root https://lefttosolve.com/p/Andrica.andrica_conjecture
+In R8/R9 signed critical-grid receiver T=√X, δ=1/T,
+fix any integer a≥1, s=1+1/a>1, normalized compact bump
+ w(v)=C exp(−[v(1−v)]^(−a)), v∈(0,1), zero outside.
+For d=min(v,1−v), Cauchy estimate on complex disk radius c_a d
+gives |w^(N)|≤C_a^(N+1)N! d^(−N) exp(−c'_a d^(−a)).
+Optimize d: ≤C_a^(N+1)(N!)^s. Uniform for w(v)e^(δ v/2),
+0<δ≤1 by Leibniz. Integrate N times choosing N~c(|γ|/T)^(1/s):
+ a_γ=∫w(v)e^(δ(1/2+iγ)v)dv, |a_γ|≤C exp(−c(|γ|/T)^(1/s)).
+Riemann–von Mangoldt local count O(log(|γ|+2)); sum above |γ|>TL
+≤C T log(TL) polynomial(L)e^(−c L^(1/s)). Set L=K_s(loglog T)^s,
+K_s fixed sufficiently large, tail=o(T). Thus same R9 signed
+finite grid now needs O(T log T (loglog T)^(1+ε)) zeros for any
+fixed ε>0 choose a≥1/ε, rather than T^(1+η) polynomial oversampling.
+RH critical-window threshold max_j exp(−t_j/2)S_j≤1−ε0 unchanged;
+prime powers o(T), exact all-gap finite initial range remains.
+No claim phase cancellation or RH proved. Literature fidelity:
+frozen 9097e2f calls Ferreira large-n variant solved, but current
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Andrica.lean
+blob b92abc66a9a43e1cfe7fbdcb759fee37d03b2d5e corrects this:
+Proposition 2.18 in arXiv:2307.08725v4 fails at λ=1/2,
+asymptotic variant is research open. See
+https://google-deepmind.github.io/formal-conjectures/theorem/?name=Andrica.andrica_conjecture.large_n .
+No use of that claim as CX; no Strong promotion.
+
+#47 — Wall–Sun–Sun: nested rare conditioned laws to natural c<1/2
+Exact root https://lefttosolve.com/p/WallSunSun.infinite_isWallSunSunPrime_of_disc_eq
+Extend R9 varying-field trace families (both norm signs) from c<1/3
+to ALL fixed c<1/2 by fixed-degree CRT moments, not full depth3 TV.
+Condition H_p≥2 for all odd primes p≤y=c log X, M2=∏p²=X^(2c+o1),
+R2=M2^(1/2−o1), population≫X^(1−c−o1), dominates nonfundamental
+deletion O(√X+X^(1/3)logX). For fixed j chosen p≤y impose H_p≥3
+only there, extra modulus≤y^j, no M3. For fixed k selected
+q∈(y,Y], Y=X^(1/(loglog X)^2), impose WSS mod q²,
+total modulus ≤M2 y^j Y^(2k)=X^(2c+o1), uniform relative CRT
+error O(X^(2c−1+o1)). Sum over ≤y^j Y^k terms (and centering
+powers polylog), error polynomially small. All mixed normalized
+moments A=#small depth≥3 (mean,var~loglog y), B≤Y=#large WSS
+(~loglog X) agree with independent Bernoulli products (small
+prob1/p, large (q−r_q)/q²), joint Gaussian by moments.
+Fixed finite marked depth≥4 pattern uses bounded extra modulus,
+tail expectation Σ_(p>Z)p^-2+O(M2 y³/X)=O(1/Z)+o1. Thus
+asymptotic independence of marks. B tail Y<q≤U=√(X/M2)
+ordinary conditional expectation≪Σ1/q+(M2/X)Σq
+=O(logloglog X+1)=o(√loglog X) by Markov. Restrict fundamental
+traces AFTER law (TV deletion o1), not moment preservation under
+deletion. Primary Hensel input https://arxiv.org/abs/2611.20650
+and R7/R9. No fixed-field WSS existence or whole depth3-vector TV
+for c≥1/3. No new Strong.
+
+#48 — Montgomery: asymmetric-window equivalence and robust signed family
+Exact root https://lefttosolve.com/p/MontgomeryPairCorrelationConjecture.montgomery_pair_correlation_conjecture
+RH is literal premise, both zero multiplicities counted. Fix integer
+m≥2, a=e^t, W0=θ(ax)−θ(x), Wm=θ(a^(m+1)x)−θ(ax),
+c_t=(a−1)/(a(a^m−1)). D_m=∫(W0−c_t Wm)² w dx/x², exact
+deterministic mean cancellation. B=√a A_mt(ax);
+A_(m+1)t=A_t+B, D_m=||A_t−B/m||²+O_m(t²log²X) by
+c_t a→1/m and R9 RH weighted Selberg estimate, shifted norm
+||B||²=J_mt+O_m(t²log²X). Thus
+ D_m=(1+1/m)J_t+(1/m²+1/m)J_mt−(1/m)J_(m+1)t+O_m(t²log²X).
+Forward GGM limit C=β−1/2 implies D_m/(t log²T)→(1+1/m)C all
+rational β>1, T=1/t. Reverse diagonal subsequence r in group
+generated by m,m+1 (log ratio irrational, coprime); normalized
+J limit bounded by RH Selberg, centered g(r) satisfies
+ g((m+1)r)=g(r)+g(mr).
+R9 exact increment L² continuity |g(r')−g(r)|≪_β√|r'/r−1|
+for nearby ratios uniformly, extends bounded continuous h(s)=g(e^s)
+to R. Translation eq h(s+log(m+1))−h(s+log m)−h(s)=0.
+Tempered Fourier transform multiplied by e^(iξ log(m+1))−
+e^(iξ log m)−1. No real zeros: if 1+e^(iA)=e^(iB), then
+A≡±2π/3,B≡±π/3 mod2π same sign ⇒ B/A rational,
+contradict irrational logs ratio (ξ=0 not zero). Test against
+arbitrary compactly supported smooth functions divided by symbol:
+Fourier distribution zero, h=0. Thus equivalence with GGM, no extra
+arithmetic premise. Sharp kernel intervals for W0 [p/a,p],
+Wm [p/a^(m+1),p/a]; diagonal p∈(a^(m+1),X] exact
+[(a−1)+c_t² a(a^m−1)]/p ~t(1+1/m)/p; PNT normalized diagonal
+→(1+1/m)β²/2. Sole offdiagonal limit −(1+1/m)(β−1)²/2;
+support p/q∈(a^−(m+1),a^(m+1)). Sharp/smooth equivalence as R9.
+
+Parent independent supplement, checked by agent:
+mean-free three consecutive windows use normalized coefficients
+(1,−b,b−1), b≥1, actual coefficients (1,−b/a,(b−1)/a²),
+a=e^t. From autocorrelations (R0=2b²−2b+2,R1=−b²,R2=b−1)
+and R9 identities
+ E_b=L J_t+M J_2t+N J_3t+O_b(t²log²X),
+ L=4b²−b+1, M=−b²−2b+2, N=b−1.
+Forward limit E_b/(t log²T)→(2b²−2b+2)(β−1/2).
+Reverse same bounded subsequential centered relation
+ Lg(r)+2Mg(2r)+3Ng(3r)=0.
+ L−2|M|−3|N|=2(b−2)²>0 unless b=2.
+For b≠2 take supremum to force g=0 with strict diagonal dominance;
+b=2 handled by R9 scale-continuity inverse. Diagonal
+→(b²−b+1)β², sole signed offdiagonal −(b²−b+1)(β−1)².
+Explicit robust one-parameter family of equivalent arithmetic limiting
+tests. Primary weighted GGM/RH as R9
+https://personal.science.psu.edu/rcv4/personal/Publications/MNTI/17.0_pp_419_451_Conditional_estimates.pdf#page=30 .
+Existing paper Strong WX48, no GUE proof.
+
+#49 — algebraic normality: sieve-stable joint moving-base IID law
+Exact root https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_normal_in_some_base
+Fix finite admissible shifts H, k=|H|, e.g. {0,2}; independent
+algebraic family as R9, degree s. Bases b∈[B,2B], D≤
+(1−ε)log₂log(B^(1/2)) with slack, Q coarse symbols as R9.
+L=B^(1/[16(s−1)D(1+log₂(k+1))]), even r≥100(k+1)loglog B
+chosen of that order, z=L^(1/(r+1))=B^(c/(D loglog B)).
+For squarefree d composed of primes≤z with ω(d)≤r+1, d≤L,
+CRT excludes ν(d)=∏ν(p) residue classes (ν(p)=# shifts mod p<p).
+For arbitrary coarse event E, R9 uniform AP law gives count on
+each residue mod d=(B/d)(P_IID(E)+O(η))+O(1),
+η=exp(−c log^(ε/2)(B/L)), T≈B/d, d≤L below R9 AP limit
+T^(1/[4(s−1)D]). Uniform TV error over E. Sum absolute
+inclusion-exclusion remainders degree≤r+1 gives
+ ≪_k Bη∏_(p≤z)(1+ν(p)/p)+Σ_(d≤L)ν(d)
+ ≪_k Bη(log z)^k+L^(1+log₂k)
+using ν(d)≤k^ω(d). Bonferroni adjacent partial sums bracket
+bases with every b+h free of primes≤z; main terms deviate from
+V=∏(1−ν(p)/p) by ≤(Σν(p)/p)^r/r!≤log^(−40(k+1))B
+by λ≤k loglog B+O_H(1) and large r (Mertens).
+V≫_H(log z)^−k since H admissible, collision primes finite.
+Apply E arbitrary and E whole; divide conditional TV=o1, indeed
+O(log^-10 B)+stretched-exp. Thus joint IID coarse prefix law
+survives ALL fixed admissible pattern roughness and grows D,Q
+uniformly as R9. In particular b with all prime factors
+>B^(c/(loglog B)^2), twin-like simultaneous roughness, not merely
+fixed AP. No prime-tuple existence or fixed-base inference.
+R9 rational relations handled by affine torus images; event TV
+pushforward valid. General fixed base normality remains open,
+no new Strong.
+
+#50 — Landau constant: sparsity √n polylog via radial-envelope selection
+Exact root https://lefttosolve.com/p/Bloch.landauConstant_exact_value
+Improve R8/R9 periodic rational punctures O(nlog²n) to O(√n log²n).
+Let true omitted E be tiled into unit-size compact clusters E_i
+diameter≤L/4 (L≥1/2), each centered c, so all radius-L disks around
+E_i contain c. Their union radial outer envelope
+ ρ(θ)=max_(u∈E_i−c)[u·e_θ+√(L²−|u|²+(u·e_θ)²)].
+Individual ρ_u have uniformly bounded |ρ'_u|,|ρ''_u|, |u|≤L/4.
+Set g_u=ρ_u+Cθ²/2 convex on [0,2π], F=max g_u convex,
+bounded derivative variation V=O(1). Select endpoints of √δ mesh
+and where right derivative crosses √δ slope-grid levels,
+≤O(1/√δ) breakpoints even with jumps. At each breakpoint choose
+maximizing u whose g_u' equals F'_+ (compact family one-sided
+Danskin). Between adjacent breakpoints length≤√δ and
+F'_−(right)−F'_+(left)≤√δ. Tangent lower bound
+g_u(x)≥F(left)+F'_+(left)(x−left) gives F(x)−g_u(x)≤δ.
+Thus selected O(δ^-1/2) original punctures approximate EACH
+cluster radial envelope below within δ. Any point within L of E_i
+lies in a selected disk radius L+δ, since along ray distance from
+selected radial endpoint≤δ. Periodic R8 construction with clusters
+in cell plus fixed margin, #clusters O(P²), P=O(log n), δ=1/n:
+O(√n log²n) omissions, radius L+Oδ, cover derivative≥1−1/n.
+R9 quasiconformal rounding unchanged (thin at δ separation then
+δ² grid), retains count. Rational coordinate denominator O(n²log n);
+finite config log count/description O(√n log³n), strict improvement.
+No metric evaluation runtime, no sharp lower bound. R9 QC primary
+https://doi.org/10.1155/S1025583499000326 .
+External WX50-H2 universal rational-polynomial gamma lower remains.
+
+#52 — Woodall: private-region/cluster tickets close pseudoforest overlaps
+Exact root https://lefttosolve.com/p/wp-woodall-s-conjecture
+R7 strict t=3 ticket circulation total mass3k, parallel classes≤k,
+complement lines D_i mass≤2k, A_i=R\D_i. If ANY D_i private region
+P_i=D_i\∪_(j≠i)D_j has mass≥k, tickets {P_i,A_i,R}.
+P_i,A_i disjoint mass≥k, Hall all subsets, every other A_j
+contains P_i. R7 network circulation realizes actual k dijoins, no
+need TWO heavy leaves as R8. General cluster L of lines:
+U_L all classes with nonempty owner set subset L,
+V_L=R\∪_(i∈L)D_i. If both mass≥k, tickets U_L,V_L,R satisfy Hall
+(first two disjoint) hit all A (i∈L contains V_L, outside contains U_L).
+After light-leaf peeling ANY heavy surviving leaf closes with its
+one private mass≥k. All pseudoforest components (tree or unicyclic
+with arbitrary attached trees) closed by R8 peel+R9 cycle or heavy
+ticket. General branching ≥2-core remains.
+Additional separator criterion: for any set S of overlap-line vertices,
+remove S, components L_j, U_j all classes whose nonempty owners
+contained in L_j; distinct U_j and owner sets disjoint.
+If masses partition into two disjoint groups each totaling≥k,
+use both groups as tickets and R; every line misses owners in at
+least one group, separator misses both. Sufficient: H=Σr(U_j)≥
+(2+δ)k, each U_j≤δ k, δ≤1; greedy group until sum reaches k
+gives≤(1+δ)k, remainder≥k. Or one U_j∈[k,H−k]. Arbitrary
+two/three disjoint private owner regions each≥k with each line
+not owning at least one group suffice by same rule. Entire classes
+preserved, actual network realization, not matroid relaxation.
+Primary network https://mzlatin.github.io/dijoins.pdf .
+Exact external WX52-H2 remains general k≥3 loopless nonstrong dicut
+packing; t>3 open, no root closure.
+
+#54 — Berge–Fulkerson: exact three-defect audit, structural minimality restrictions
+Exact root https://lefttosolve.com/p/BergeFulkersonConjecture.berge_fulkerson_conjecture
+R7–R9 minimal cyclically5-edge-connected, zero-coincidence C6 exterior.
+New exact 3-defect flag boundary rank audit (dihedral and side
+inversion types). typ defects A, remaining 3−typ B; balance
+ pop_A−pop_B+2pop(flags_A)−2pop(flags_B)=(2a+4typ−12)/3.
+Each defect flag used twice, even masks, path assignments of xor flags;
+cycles carry even number defect bits, so with 3 flags at most one
+optional two-bit cycle. Parent independent generalized rank replay verified all rank decreases
+and all nine counts: R10-54-three-defect-replay.js, commit
+735573c6406e0037b64326ae3c63698035346ece,
+blob 1bd74129f141c2a70b65b81ea82c94e32f58da2e.
+(side,typ,domain,direct,bad):
+(0,3,22951,2275,18600),(63,3,21570,2066,17374),
+(7,3,23214,2292,18543),(11,3,23214,2682,16188),
+(21,3,23214,5574,2514),(3,2,23931,2414,19051),
+(5,2,23931,3469,13659),(9,2,23931,2628,17243),
+(31,2,22046,2399,16289).
+No winning single pair/triple donor at any boundary type. Alternating
+all3 same-side side21 strongest, ranks +4692,+5826,+2409,+1578,+549,+72,
+2514 flagged bad. Agent dedup 419 unflagged masks; among all175 R7
+donors minimum set cover11, no improvement; not independently replayed
+donor set-cover enumeration. No full additional type closure.
+NEW geometric restrictions in ANY minimum edge bipartization of
+girth≥5 cubic exterior (socket degrees2): defect edges form matching,
+since flip one vertex with≥2 defects reduces. Let L induced graph of
+ordinary cross edges among defect endpoints. If length-two path u-v-w
+in L then endpoints correspond to 3 distinct defects (if u,w partners,
+forbidden triangle). Flip all3: remove 3 defects, ≤2 ordinary boundary
+become defects (each has ordinary degree≤2, two path edges). Contradiction.
+Hence L has max degree≤1. NO socket defect endpoint can be incident to
+edge in L: flip connected endpoints removes2 distinct defects,
+creates≤1 because one degree≤2. More generally connected S of t
+distinct defect endpoints, one endpoint per defect, with e ordinary
+edges internal and s sockets: flip changes count ≤t−s−2e≤2−s−t;
+connected t≥3 impossible. These apply at arbitrary defect count.
+For opposite-side defects adjacent ordinary endpoints, flipping both
+removes both and creates≤one if either socket; 2-defect exterior then
+closes via R8 one-edge bipartization under same minimality premise.
+For same-side endpoints connected by 2-edge ordinary path with clean
+middle and ≥2 sockets among 3, flip all3 removes two defects, creates
+≤1 (3−s boundary good). For 3-defect exterior respective tests can
+reduce to≤2 before R8/R9 boundary receiver. Does not bound full
+bipartization defect count and not arbitrary BF. Existing external
+Strong WX54-H1 cubic bridgeless nontrivial cuts≥4 remains.
+Primary cyclic minimality https://iris.univr.it/handle/11562/1030915 .
+
+#55 — Vizing: exact fixed-budget dependent bipartite-component rounding
+Exact root https://lefttosolve.com/p/VizingConjecture.vizing_conjecture
+R9 local trace receiver after selecting x_i≥1. Suppose internal pair
+graph bipartite components C and x tight on each internal edge;
+connected nontrivial C constant x=t_C on one side,1−t_C other. Choose
+whole light side of size l_C or heavy size l_C+w_C. If all imbalanced
+components have same w>0, total fractional residual budget
+Σx=Σl_C+wΣp_C, p_C heavy marginal. Balanced components independent.
+K=floorΣp_C; choose EVERY realization exactly K heavy components, cost
+Σl_C+wK≤floorΣx. More generally x dominates a tight distribution and
+K=min(M,floor((Σx−Σl_C)/w)). For any positive weights a_C fixed-card
+law P(S)=∏_(C∈S)a_C/e_K(a) on |S|=K; budget independent of choice.
+External trace F missed iff heavy-only-hit components I_F avoid S,
+light-only-hit J_F contained S, both-side hit gives0. Thus
+ q_F=(∏_(C∈J_F)a_C)e_(K−|J_F|)(a outside I_F∪J_F)/e_K(a)
+ times independent balanced-component misses. Σ_F q_F<1 suffices
+for exact integer budget (or exact coverage inclusion-exclusion).
+Uniform a=1 gives binomial ratio C(M−|I|−|J|,K−|J|)/C(M,K).
+No claim individual marginals preserved unless compatible integral sum.
+Unequal w_C use weighted budget generating polynomial
+∏(1+a_C z^(w_C)), truncate degree≤floorΣx−Σl_C and compute q_F by
+fixed literal factors. Exact existence criterion via nonnegative
+inclusion-exclusion count, not automatic fractional domination.
+Separation example: 6 disjoint K1,3 internal stars, x=.5 all vertices,
+total budget12, l=1,w=2,K=3. Each of 15 four-component subsets I
+make 2 external traces: their four centers, or fixed leaf each.
+Each trace mass2. Independent fair-side rounding has30 misses
+prob1/16, sum30/16>1; prior alteration bound fails. Exactly3 heavy
+of6 always hits both kinds (neither heavy nor light occupies only
+2-component complement); all q=0,cost12. Abstract receiver example
+not asserting actual product graph realization of these traces.
+General WX55-H2 open; existing external Strong unchanged.
+
+#56 — Sheehan: exact direction-flip receiver for arbitrary mixed switches
+Exact root https://lefttosolve.com/p/LovaszPlummerConjecture.sheehan_conjecture
+Construct fictitious ALL-reverse coherent π0=hσ^− on selected tails,
+whether or not its green directed arcs are legal. Let A union of
+classes whose actual direction forward. Actual π=π0ρ with
+ ρ=∏_(i forward) σ_(i,+)^2 (since σ_i^−1 σ_i²=σ_i).
+Decompose π0 circuits, c0 counts circuits disjoint from A, R:A→A
+first-return under π0 (next A on same base circuit).
+ #cycles(π)=c0+#cycles(Rρ)
+by contracting π0 paths between marked A tails after reroute.
+Discard all A fixed by ρ, i.e. size1/2 forward classes. Applies
+arbitrarily many reverse and forward types (A empty gives base).
+For 3 coherent types, no adjacent repeated letters cyclically and total
+n odd, R8 all-reverse monodromy S fixes hole and parity(−1)^n,
+so other2 slots transposition, π0 one circuit (fictitious, no legality).
+Exactly one forward type size3, all others reverse: one circuit iff R
+same cyclic orientation as σ_+² (both 3-cycles); opposite gives id
+and3 circuits. One forward class size4, ρ=(a c)(b d), criterion
+alternating chord pairs in R-order via Cohn–Lempel2×2. More generally
+multiple forward classes size3/4 expand ρ into star transpositions or
+disjoint reciprocal pairs, rank over F2 in BASE circuit order, not
+original red order, test nonsingularity. Linear scan of long reverse
+blocks, only dimension controlled by forward type slots. Actual legal
+nonempty switch yields distinct second Hamilton iff exact criterion;
+does not guarantee existence of legal successful switch.
+Parent exact replay R10-56-direction-flip-replay.js
+commit 727b7f545670e333e4f99ce810beefe2f2b6c09a,
+blob a6e9a1b755408f072cb0be75dfd8abe86a605f3c:
+246,544 words×direction masks (2 types n≤11:16288;3 types n≤8:66672;
+4 types n≤7:163584, all types present), zero mismatches;
+162 all-reverse 3-type odd no-adjacent-repeat cases all one circuit.
+No graph selection existence, external WX56-H2 remains.
+
+STATUS: 50/91 research-eligible visited in round 10. Existing one-WX
+candidates unchanged: 55 Strong (24 paper/literature; 31 external), 0
+StrongStrong. All new results partial or sufficient receivers, no full
+public root proof or native Lean certification. Next #57.
