@@ -1,9 +1,10 @@
+import EmporerGRH.Spine.Mertens
 import EmporerGRH.Spine.Site
 import EmporerGRH.Spine.Selected
 
 /-! Emporer Herglotz dynamics, Dirichlet specialization.
 The literal character assertions and the selected universal remainder
-are kept separate. The energy here uses the binary location tape. -/
+are kept separate. GRH_ATTACHMENT uses the binary tape. Mertens treats the direct energy. -/
 set_option autoImplicit false
 noncomputable section
 namespace EmporerAllDimensions.HerglotzDynamics.Cross.Next.Dirichlet
@@ -42,6 +43,8 @@ theorem GRH_PROFILES (p : Bool) {A : RankClasses} {R : ℕ → Bool}
     tailObservationValue A (cellCosts (certificate p) R) m = (if A.P = A.N then 0 else 2) :=
   ⟨fun _ hr => profile_zero A p hr, uniform_eq A p, cell_values p V m⟩
 
+#print axioms abscissa_eq
+#print axioms direct_log_equivalence
 #print axioms GRH_EQUIVALENCES
 #print axioms GRH_ATTACHMENT
 #print axioms GRH_PROFILES
