@@ -1,0 +1,430 @@
+ROUND 9 | #90–99 | 27 December 2026 04:30 CET | paper-level B-Tier
+All ten live exact public roots open (no verified solution, zero active agents);
+20 upstream main root proof/disproof paths absent. Exact ID/title PR checks
+and changed files: #90 291940 (R1), #91 288590 (R2.H2.R1), #92 289695/327860
+(R3 and descendant proof), #93 288768/304083 (descendant reduction/R2.H1),
+#96 254125/288209 (R1 descendants), #97 none, #98 271809/285866
+(R1.H2.R1/R2), #99 307182/242161/287751 (R1.H1 descendants/R2).
+Broader Erdős644 search (see #94–95) found only reductions/step proofs.
+Exact declarations read on site and upstream (statements for wp IDs).
+Prior numbered preindexes, R08-90-99 and relevant earlier derivations used.
+No matching full-root proposal. No new Lean runs, compilation, lease or external
+submission. Frozen MMSM unchanged. Paper derivations are not native audits.
+
+====================================================================
+
+#90 — Newman–Shanks–Williams primes: joint small common factor range near q^(4/3), CONDITIONAL on GRH
+Exact root https://lefttosolve.com/p/wp-are-there-infinitely-many-newman-shanks-williams-primes
+Use the R8 splitting-field estimates and the same specified Dedekind GRH
+for the Kummer fields and their cyclotomic composita, NOT an unconditional
+prime result. For individual S_q use R8 split-prime count, Selberg level
+D=X^(epsilon/2) for 0<epsilon<1/3 and K=X^(1/3−epsilon).
+Total remainder O(sqrt(X) K^(3/2) D log^C X)=O(X^(1−epsilon)log^C X).
+Main ≪_epsilon X log(2K)/log²X. For common S_q,L_q, split k≤X^.1
+(R8 joint estimate O(X/log²X)) and X^.1<k≤K*=X^(1/3)/log^B X.
+For the latter drop q primality in the upper bound and count all r fully split
+in joint J_k in (2kX+1,4kX+1]. R7 degree ≫k² φ(2k); main
+≪X/logX Σ_(k>X^.1) 1/[k φ(k)] ≪ X^(.9)/logX, by divisor expansion.
+GRH total error ≪sqrt(X) K*^(3/2) log^C X = X/log^(1.5B−C)X,
+o(X/log²X) for sufficiently large fixed B. Thus all but O(X/log²X) prime
+indices q∈[X,2X] have gcd(S_q,L_q)=1 or every prime divisor of that gcd
+>2q K*≫q^(4/3)/log^B q. Strict improvement over R8 q·X^.1,
+only under stated GRH. No cofinal prime terms or control of all large factors.
+Reference Moree Artin survey https://guests.mpim-bonn.mpg.de/moree/artinsurveysmallfont.pdf.
+No Strong promotion.
+
+====================================================================
+
+#91 — Green66: adaptive hyperbola wings and large square-part elimination
+Exact root https://lefttosolve.com/p/Green66.green_66
+Use explicit R7 W and T (compact frequency band); R8 exponent-pair κ=13/84,
+λ=55/84 (with arbitrary epsilon slack). Dyadic Y<dh≤2Y, fixed small d
+or h; partial summation bound for wing ≤D is
+≪N^(13/168+epsilon) Y^(55/168+epsilon) D^(1/2), using κ−λ=−1/2.
+Rather than a fixed D=N^η use per dyad D(Y)=N^(29/84−δ)Y^(−55/84)
+for sufficiently small fixed δ>0. Wing bound ≪N^(1/4−δ/2+O(epsilon)),
+so summing logarithmically many dyads gives o(N^1/4). At Y≈N^(1/3),
+D≈N^(8/63−δ), versus earlier N^η, η<1/56; at Y≈sqrt(N),
+D≈N^(1/56−δ). D²<Y for Y≥N^.32 since .32>29/97.
+Separately write each n=dh=a² b, b squarefree. Delete large square part
+a≥A(Y)=max(1,N^δ Y^(3/4)N^(−1/4)), using absolute bound
+Σ_(Y<n≤2Y, a≥A(Y)) τ(n)n^(−1/4)≪_epsilon Y^(3/4+epsilon)/A(Y)
+≪ N^(1/4−δ+O(epsilon)) (count divisibility by a²).
+This controls signed expanded divisor coefficients too by absolute values,
+not just r2(n); at top Y≈sqrt N remove a≥N^(1/8+δ), near N^(1/3)
+remove a≥N^δ. If A(Y)=1 entire band negligible by the same bound.
+With low band n≤N^.32 already removed in R8, new sufficient WX91:
+the R7/R8 weighted cosine sum, restricted in each dyad to
+d,h>D(Y), square part a<A(Y), all n≤T sqrt N, is ≥−πN^(1/4)/3
+eventually for every sufficiently large real N. The omitted weights
+are o(N^1/4), so R7 midpoint attachment retains exact .1 backward gap.
+The adaptive balanced core still needs genuinely coupled pointwise
+cancellation. Primary Bourgain exponent pair https://arxiv.org/abs/1408.5794 Thm6.
+Strong retained, no full solution or native certification.
+
+====================================================================
+
+#92 — Green61: square-sumset obstruction for translated multiplicative-small-doubling covers
+Exact root https://lefttosolve.com/p/Green61.green_61
+Let n grow and trim A⊂[0,n²]. Suppose A covered by n^o(1) translates
+B_i+c_i of positive integer sets B_i satisfying |B_i B_i|≤K_i |B_i|,
+uniformly K_i=o(log n), plus the R5 allowed additive low-difference pieces
+and an arbitrary exceptional B with |B|≤n^(2/3−epsilon).
+Prime exponent vectors for a multiplicative piece form finite set V in Z^s;
+|V+V|=|B_i B_i|. Freiman's dimension lemma (Ruzsa ICM 2006 Thm1.1 citing Freiman Lemma1.14, https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2006.3/ICM2006.3.ocr.pdf#page=921) gives
+|V+V|≥(r+1)|V|−r(r+1)/2≥(r+1)|V|/2, where r is affine dimension.
+Hence r≤2K_i−1. Differences lie in the rank-r integral lattice
+(span_Q(V−V))∩Z^s; its mod2 image has at most 2^r elements,
+so V has ≤2^r parity classes. Each class consists of integers in one
+squareclass d·t², hence translated B_i+c_i partitions into n^o(1)
+quadratic ranges even for arbitrary prime support and heights.
+Now apply R8 fixed-operand quadratic norm count. Trimming to [0,n²]
+and translating the integer parameter at its least represented value
+gives polynomial coefficient/parameter bounds by the R8 divided differences
+(≤2 distinct values counted directly). Any operand in quadratic core gives
+≤n^o(1) square hits per partner, except one zero-norm partner per piece
+giving ≤|piece| hits. For labels with at least one additive-piece operand, choose one ordered
+representation per label with that operand first. Partition its degree at
+each other operand according to K=n^o(1) additive pieces. Every wedge
+in one piece has square difference in the combined internal difference
+set Δ of cardinal ≤|A|^(1+o(1)). For each nonzero difference, at most
+τ_max=n^o(1) distinct square-label pairs by factorization; since selected
+representations have distinct labels, each pair contributes at most one
+wedge. Therefore S²≤|A|K(S+2τ_max|Δ|), so S≤|A|n^o(1), including
+mixed additive-piece/exceptions. Exceptional B+B contributes
+≤|B|^(3/2)n^o(1)=o(n) by ordinary wedge bound.
+Thus covering all squares 1²,…,n² forces |A|≥n^(1−o(1)).
+Full arbitrary A remains open; no universal covering theorem. R2.H1 exact
+upstream proof is diagonal exponent selection only, not a substantive
+one-WX reduction. No Strong promotion.
+
+====================================================================
+
+#93 — Green86: p-adic block-branching trees, arbitrary height and centers
+Exact root https://lefttosolve.com/p/Green86.green_86
+N=|A|, p any prime, m=ceil(log_p N) for N≥2. Organize A into rooted
+trie of residues mod p^(jm), assume every occupied node has at most B
+children, B=(log N)^o(1), depth finite on distinct integer inputs.
+Any subset S of size >B^(2r) contains a leaf a0 with at least 2r+1
+branching nodes (if all paths had ≤2r branching nodes, induction over
+height gives at most B^(2r) leaves). Choose one other leaf at each such
+node; at branch j the difference valuation v_p(a_i−a0)∈[jm,(j+1)m−1].
+Select r branching levels of same parity, so distinct valuations differ
+by ≥m. Choose H>max over all pair valuations +m, T uniform mod p^H,
+θ=T/p^H. If all S projections fit one arc length 1/N, each of these r
+differences projects to centered arc of length 2/N.
+Order h_i=H−v_p(a_i−a0) increasingly. Conditional on T mod p^(h_i−m),
+all prior blocks T mod p^(h_j) are fixed; the next m digits uniform.
+Unit multiplication permutes these digits given the lower-block carry.
+The admissible arc has ≤2p^m/N+2 options, probability ≤4/N (p^m≥N).
+Same conditional bound holds with arbitrary deterministic offsets.
+Iteration and union over N·binom(N−1,r) potential stars gives failure
+probability ≤N·4^r/r!, o(1) for r=ceil((1+epsilon)log N/loglog N).
+Hence some θ has maximum arc occupancy ≤B^(2r)=N^o(1).
+Quantitative if B≤(log N)^β, max occupancy ≤N^(2(1+epsilon)β+o(1)).
+This covers trees with many branching nodes and no single-center valuation
+chain; R7 independent p-adic multipliers with fixed offset conditioning
+extend to n^o(1) affine classes having these bounds, without height limit.
+More refined exact finite receiver: F_leaf(k)=1, F_v(0)=max_child F_child(0),
+F_v(k)=max(max_child F_child(k), Σ_child F_child(k−1)) for k≥1.
+Induction gives maximum leaf subset with at most k branching nodes along
+every induced path: using a single child spends nothing; using ≥2 spends one.
+The star argument bounds occupancy by F_root(2r), valid even without a
+uniform B bound. Unary nodes may be suppressed while retaining their actual
+branch block labels for the valuation-separation argument. Dynamic cost
+O(number occupied nodes·r); a certificate F_root(2r)=N^o(1) suffices.
+General unrestricted branching remains open. R2.H1 exact upstream integer
+power-to-real exponent conversion alone is not substantive Strong.
+No full-root promotion.
+
+====================================================================
+
+#94 — Erdős644(i): linear VC dimension and constant fractional transversal obstruction
+Exact root https://lefttosolve.com/p/Erdos644.erdos_644.parts.i
+Let H be finite k-uniform P7 (every ≤7 edges admit a transversal of size ≤2).
+Lemma: any s-wise intersecting k-uniform family (all ≤s edges share a point)
+has τ=t≤floor((k+s−2)/(s−1)). Starting with an edge E, choose s−2 more
+edges successively avoiding t−1 chosen points of current intersection,
+possible by definition of τ. At each step the intersection of at most
+s−1 edges is itself a transversal and therefore has ≥t points; it shrinks
+by at least t−1. Thus t≤k−(s−2)(t−1).
+For any triple A,B,C of H, U=(A∩B)∪(A∩C)∪(B∩C). Every four edges
+in residual H_U (edges disjoint U) share a point: a two-point cover of
+the triple and four residual edges must use a point in U to hit ≥2 of
+triple, leaving the other point to hit all residuals. Same for ≤4.
+Apply lemma s=4; empty residual costs zero. τ(H)≤|U|+floor((k+2)/3).
+Normalize optimal fractional matching to probability on edges of H,
+p_v=Pr(v belongs to random edge)≤1/τ*, Σ_v p_v=k.
+For three independent samples E|U|≤3Σ_v p_v²≤3k/τ*, hence
+  τ(H) ≤ 3k/τ* + floor((k+2)/3).
+Sharper E|U|=Σ_v(3p_v²−2p_v³). If τ*≥4/3 then 3p−2p² is increasing
+on [0,1/τ*], so E|U|≤k(3/τ*−2/(τ*)²). Thus for τ≥(.75+epsilon)k,
+(5/12+epsilon−o(1))(τ*)²−3τ*+2≤0 (if τ*<4/3 already small).
+At epsilon=0 this forces τ*≤(36+sqrt(816))/10+o(1)≈6.45657+o(1),
+improving earlier O(k^(1/3)) bound to a CONSTANT on near-counterexamples.
+Greedy randomized rounding τ≤τ*(1+log |H|)+O(1) implies
+log |H|≥(.75/6.45657+o(1))k≈.11616 k (for τ≥.75k).
+R8 ε-net bound τ≪d τ*log(2τ*) now forces VC dimension Ω(k).
+Any triple sunflower with core size ≤5k/12+O(1) yields the target upper
+(.75+o(1))k even with all other overlaps unrestricted. Finite-family
+compactness from R8 extends uniform upper slice bounds to arbitrary H.
+Full WX94-UPPER (uniform P7 upper (3/4+o(1))k) remains unresolved;
+R8 complete-family lower bound sharp on paper, so Strong retained.
+Broader searches PR299850/292450/381475/287924 are descendants, including
+a lower-half adaptation, no exact root submission.
+
+====================================================================
+
+#95 — Erdős644(ii): bounded fractional near-extremals and robust weighted classifiers
+Exact root https://lefttosolve.com/p/Erdos644.erdos_644.parts.ii
+For finite k-uniform P_r family, choose 3≤h≤r−2 and let a=ceil(h/2).
+Sample h edges, U_h=vertices lying in ≥a of these edges. For any at
+most r−h residual edges disjoint U_h, a two-point cover of these
+and sample edges must place one point in U_h (one hit covers ≥a samples);
+other hits every residual edge. Thus residual is (r−h)-wise intersecting,
+#94 lemma gives τ≤|U_h|+floor((k+r−h−2)/(r−h−1)).
+With normalized optimal fractional matching, E|U_h|≤binom(h,a)Σ p_v^a
+≤binom(h,a) k/(τ*)^(a−1). In particular
+ τ/k ≤ 1/(r−h−1)+binom(h,a)/(τ*)^(a−1)+O_r(1/k).
+For every r≥6, h=3 and complete-family asymptotic lower
+1/(sqrt(r)−1)>1/(r−4) force τ*=O_r(1) on near-extremal sequences.
+(The lower follows taking complements of size d on N=k+d vertices:
+r·binom(d,2)<binom(N,2) implies some pair uncontained in every
+complement, a two-point transversal; let d/N approach 1/sqrt(r) from
+below.) Thus R7 rounding and R8 epsilon-net imply log|H|=Ω_r(k),
+VC dimension Ω_r(k) at near-extremal ratios. Finite-witness compactness
+as #94 suffices for arbitrary families: choose witness edges disjoint
+from each partial transversal at every node of depth ≤m, branch by
+its at most k vertices through depth m; no m-point transversal of this
+finite tree's edges exists. P_r inherited; in exactly-r convention
+pad subfamilies with extra edges when possible, otherwise bounded τ.
+
+NEW sufficient structural approximation criterion: suppose near-extremal
+finite H is exactly described on k-subsets by a Boolean formula in
+signs of t=O_(r,epsilon)(1) linear inequalities Σ_(v∈E)w_jv−u_j,
+with w_jv≥0 and Σ_v w_jv≤1. Classification has uniform margin
+δ≥k^(−η), 0≤η<1/t (e.g. all signs separated from zero by δ,
+or Boolean output stable under coordinate errors δ).
+Put β=t(1+η)/(t+1)<1. Make heavy vertices with any w≥k^−β
+singleton blocks, ≤t k^β. Quantize light weights down in steps
+δ/(4k), group identical t-vectors. Number classes
+O_t((1+k^(1−β+η))^t)=O(k^β), all subset scores change by <δ/4.
+So H is EXACTLY invariant within these b=O(k^β)=o(k) blocks.
+R7/R8 robustification and scaling (O_r(b) loss) then show unrestricted
+liminf reaches limsup IF such descriptions exist on near-extremal
+sequences. No bound on ground set or individual weight heights needed.
+Margin/bounded t for arbitrary H unproved. More targeted WX95:
+approximate near-extremal finite P_r with bounded fractional τ* and
+linear VC/entropy (r≥6) by coarse exchangeable templates; robust weighted
+classifier is one concrete sufficient structural subclass.
+Pure one-weight density certificate limitation: with R4 complete-family
+LP γ_r and u_r=1/γ_r (maximum min edge mass over pairwise-intersecting
+missing-signature supports, normalize total weight1; inequalities reduced
+to equal edge weights by trimming memberships, preserving missing-set
+intersection), any family guaranteed P_r solely by μ(E)>u_r with one
+probability weight μ has τ≤floor(k/u_r−k)+1. Choose that many largest
+weights (or all but k−1 if fewer vertices), every remaining k-set has
+mass at most k/(k+t)<u_r. Thus a pure density certificate cannot beat
+complete-family slope γ_r−1, even nonuniform weights. To exceed complete
+slope such a certificate needs additional structure.
+General unrestricted approximation remains the sole sufficient WX95,
+no proof margin representation always exists, paper Strong.
+Broader searches PR287343/352146/334431/224457/284705/309131 were
+nested steps/reductions only, no root proposal.
+
+====================================================================
+
+#96 — Podewski minimal fields: generic monomial antichains and fiber degree obstruction
+Exact root https://lefttosolve.com/p/wp-algebraically-closed
+R8 external Strong reduction R1.H2: exclude a countable char0 minimal
+field with a parameter-definable irreflexive transitive r whose strict
+upper cones are cofinite. Downsets finite. Minimality implies F* divisible:
+nth power image infinite definable subgroup of F*, hence cofinite; any
+proper coset would be disjoint infinite. Choose coherent rational powers
+of 2: z_1=2, z_(j+1)^(j+1)=z_j, define 2^(a/j!)=z_j^a. This is
+an injective homomorphism Q→F* by coherent roots and char0.
+For any pair of DISTINCT Laurent monomials φ_i(x)=a_i x^e_i, a_i≠0,
+nonzero e_i∈Z, their values are generically incomparable. Equal
+exponents or opposite exponents reduce to a nonidentity multiplication
+or inversion Möbius permutation (R8). Otherwise divisibility gives
+b^(e_i−e_j)=a_j/a_i, hence φ_i(b)=φ_j(b)=c. Were one orientation
+cofinite (minimality on x, collisions finite), take x_k=b·2^((e_j/e_i)^k),
+k∈Z, distinct since ratio≠±1. Then φ_j(x_k)=φ_i(x_(k+1)),
+yielding a strict chain in either direction on tails avoiding finite
+exceptions; choose a descending ray to contradict finite downsets.
+Thus any finite collection of distinct Laurent monomial maps yields
+a generic antichain, all lying above any prescribed finite set
+(maps finite-to-one). This extends R8 affine-only antichains to
+arbitrary normalized powers and rational multiplicative progressions.
+
+Further generic fiber obstruction: definable maps f,g with cofinite
+images and UNIFORMLY bounded finite fibers have generic constant
+fiber counts d_f,d_g by minimality (finite union of definable fiber-size
+classes); e.g. nonconstant rational maps on cofinite domains.
+If f(x)<g(x) cofinite, then g^−1(D(y))⊆f^−1(D(y))∪finite E, allowing
+finite domain differences. Therefore d_g |D(y)|≤d_f|D(y)|+O(1).
+Since |D(y)| unbounded (cofinite upper cones and arbitrarily long chains),
+d_g≤d_f. This imposes degree monotonicity on all generic rational-function
+comparisons; no claim exact algebraic degree unless actual fiber counts
+proved. No full order exclusion. KTW https://arxiv.org/pdf/1201.5709,
+R8 exact upstream R1/H1 receiver unchanged. External Strong retained.
+
+====================================================================
+
+#97 — Cousin primes: squarefree Selberg covariance and positive carrier at pair-count scale
+Exact root https://lefttosolve.com/p/wp-are-there-infinitely-many-cousin-primes
+Fix D=X^δ, 0<δ<1/4 and W_D(n)=Σ_(d|n,d≤D) μ(d)log(D/d).
+New unconditional squarefree SECOND moment:
+  Σ_(X<p≤2X prime) log p μ²(p+4) W_D(p+4)^2 ~ 2C2 X log D.
+Proof expand d,e and squarefree r² with R=X^ρ, 2δ+2ρ<1/2.
+Modulus lcm(d,e,r²)≤D²R²; R8 BV tail and divisor multiplicities
+absorb log weights with arbitrary log savings. Actual r>R tail bounded
+by X^epsilon(X/R+sqrt X) via divisor bound and integer count.
+For Euler-main r-tail, l=lcm(d,e) squarefree has multiplicity ≤3^ω(l);
+1/φ(lcm(l,r²))=φ(gcd(l,r))/(φ(l)φ(r²)). Sum over l≤D²
+≪4^ω(r)log^C D (expand gcd divisors or Euler product), hence r>R
+error R^−1+epsilon times polylogs. Let C=∏_(ℓ odd) Cℓ,
+Cℓ=1−1/[ℓ(ℓ−1)], g(ℓ)=1/(ℓ Cℓ) if odd, g(2)=0;
+extend multiplicatively on squarefree odd d. Main
+X C Σ_(d,e≤D odd sf) μd μe log(D/d)log(D/e)g(lcm).
+Set h(r)=∏_(ℓ|r)(1/g(ℓ)−1). Exact Selberg diagonalization using
+1/g(gcd(d,e))=Σ_(r|gcd)h(r) gives
+  quadratic sum = Σ_(r≤D odd sf) h(r)g(r)^2 T_r(D/r)^2,
+  T_r(y)=Σ_(m≤y,(m,r)=1) μ(m)g(m)log(y/m).
+Kernel Dirichlet series ζ(1+s)^−1 H_r(s), with
+H(0)=∏_ℓ(1−g(ℓ))/(1−1/ℓ)=2C2/C (includes factor2 at ℓ=2),
+H_r(0)=H(0)/∏_(ℓ|r)(1−g(ℓ)).
+For fixed η>0, r≤D^(1−η), y≥D^η, uniform PNT convolution
+T_r(y)=H_r(0)+o(1) with arbitrary log saving. Indeed H_r log moments
+polylog D and small positive-power norm D^o(1) (removed Euler factors),
+split b≤sqrt(y) and tail; PNT gives Σ μ(m)/m log(y/m)
+=1+O_A(log^−A y). For all r bound |T_r|≪∏_(ℓ|r)(1−1/ℓ)^−1
+by l1 convolution and bounded weighted μ sum. Main summand
+h g² H_r²=H(0)^2∏ g/(1−g); multiplicative sum ∼log D/H(0)
+by convolution with 1/n and absolutely summable O(ℓ^-2) correction.
+Tail r>D^(1−η) bounded O(η logD+1) by same 1/r-type convolution for
+g(r)(1−g(r))∏_(ℓ|r)(1−1/ℓ)^−2. Let η↓0 and multiply C.
+Similarly first moment W_D=logD·M_D+S_sf has main 2C2 X
+(raw M_D fast log decay by same PNT convolution). On positive part
+of W_D Cauchy–Schwarz yields weighted mass of squarefree anchor
+rows with W_D>0 at least (2C2+o(1)) X/logD; unweighted count
+≫X/log²X for fixed δ. A positive actual arithmetic carrier
+at the expected pair-count scale, NOT a proof these rows are prime pairs.
+
+Cross-moment extension for D_i=X^δ_i, fixed positive δ_i,
+δ_i+δ_j+2ρ<1/2: diagonalization r≤min(D_i,D_j), products
+T_r(D_i/r)T_r(D_j/r), split at min(D_i,D_j)^(1−η), same uniform
+PNT and tail. Therefore
+  Σ_(X<p≤2X prime) log p μ²(p+4) W_Di W_Dj
+      ~ 2C2 X log(min(D_i,D_j)).
+For fixed ordered 0<δ_1<…<δ_k<1/4, after normalization by
+2C2 X log X the Gram entries converge to min(δ_i,δ_j), positive
+definite; successive cutoff increments asymptotically orthogonal
+with squared norms ~2C2 X(δ_j−δ_{j−1})log X (δ_0=0).
+Prime rows W_D=logD yield coherent linear values; Gram positivity
+alone bounds prime mass above, not below. New independent
+unconditional positive-carrier and multiscale Gram receiver.
+R8 squarefree BV/PNT and standard Selberg diagonalization as proved
+above. Genuine prime lower (WX97-SF long parity complement)
+still unknown; Strong retained, no root closure.
+
+====================================================================
+
+#98 — Prime quadruplets: joint Fourier–Laplace hierarchy and full positive smoothed tuple limit
+Exact root https://lefttosolve.com/p/wp-are-there-infinitely-many-prime-quadruplets
+Use R8 squarefree short-window setup: γ>3/5, M≤X^α multiple30,
+D=X^δ, R=X^η, α+δ+6η<γ−1/2. h=(2,6,8), F=∏(p+h_i).
+For any fixed multi-index J=(j1,j2,j3)≥0, set S_J to the R8 truncated
+colored-divisor sum over primes p with μ²(F(p)) log p and weights
+∏ μ(d_i)(log d_i)^ji, ∏ d_i≤D. Same squarefree t-tail and weighted BV
+absorb arbitrary fixed log powers. If G_M(s)=H_sf,M(s)/∏ζ(1+s_i)
+with H_sf,M from R8, main is
+  H/φ(M) · (−1)^|J| ∂^J G_M(0),
+averaged error O_K(H/log^K X) as in R8. Hyperbolic PNT derivative lemma:
+∑_{d≤Y} μ(d)(log d)^j/d converges to (−1)^j derivative of 1/ζ(1+s)
+at zero, rapid log decay by PNT. Product cutoff ∏d≤Y contains box
+d_i≤Y^(1/3); outside the box partition by first index >Y^(1/3),
+fix other coordinates, and cancel selected coordinate over the truncated
+interval using the uniform PNT tail. Remaining absolute sums polylog.
+Convolution with H_sf coefficients and log weights: split their product
+at sqrt(D), use positive coefficient moment for tail and PNT inside.
+Thus every J with some ji=0 has exact zero main, J=(1,1,1) gives −H_sf,M(0),
+and higher derivatives explicit. Complete squarefree row F_j(n)=Σ_(d|n)
+μ(d)(log d)^j vanishes if Ω(n)>j, F1=−log n on primes; F2−log n F1
+exactly isolates squarefree semiprimes with weight 2logr logs.
+Taking that factor at one shifted coordinate and F1 at the other two
+isolates one specified semiprime and other shifted primes (anchor prime).
+Short projection subtract log(p+h_i) S111 integrand; replace by logp+O(1/X),
+then partial summation in p, controlling the error by divisor-weight bound.
+All short analytic moments computed; full parity mass remains unknown.
+
+NEW full positive smoothed asymptotic on fixed M=30,a=11, I=[X,2X].
+For any fixed 0<δ<1/2 choose γ,α,η as in R8 with sufficient slack.
+Replace weight by ∏ μ(d_i)d_i^(−s_i), 0≤Re s_i≤1 and
+|Im s_i|≤(log X)^B, fixed B≥0. Same absolute errors; uniform PNT
+tail by partial summation with factor 1+|s_i|, rapid log decay absorbs
+all polylogs; hyperbolic argument above applies. Short weighted
+main X G_M(s)/φ(M), arbitrary log savings. Complete product
+∏_{i=1}^3∏_(ℓ|p+h_i)(1−ℓ^−s_i), with μ²(F), has omitted
+terms absolute ≤D^(−σ_min)∏τ(p+h_i).
+Hölder over all integers bounds weighted tail by
+O(X D^(−σ_min) log^8 X): ∑_{n≤2X+8}τ(n)^3≪X log^7 X since
+(a+1)^3≤binom(a+7,7) (encode three choices at each prime exponent through
+eight membership-pattern counts along the a ordered levels, from which
+the three choices recover). Then log p contributes one extra log.
+Choose σ_i=σ_X=(12/δ)loglogX/logX. Tail O(X/log^4 X)
+=o(X σ_X³). Since G_M(σ,σ,σ)~H_sf,M(0) σ³ and
+30∏_(ℓ|30)(1−νℓ/ℓ)=30*(1/2)*(1/3)*(1/5)=1,
+H_sf,M(0)/φ(M)=𝔖_4, the four-tuple singular series. Thus
+  Σ_(X≤p≤2X prime,p≡11 mod30) log p μ²(F(p))
+     ∏_(i=1)^3 ∏_(ℓ|p+h_i)(1−ℓ^−σ_X)
+    ~ 𝔖_4 X [(12/δ)loglogX/logX]^3.
+This is a full smoothed positive average, not just a truncated divisor main.
+No assertion of full-tail uniformity for polynomial moduli or every short
+window. Crucially σ_X logX→∞, so this weight does NOT isolate primes;
+the mixed derivative at zero and the long parity complement remain
+unresolved (WX98-SHORT-SF; or literal R1.H2 modular sqrt-sieve).
+PPS primary https://www.numdam.org/item/ASNSP_1984_4_11_4_529_0.pdf.
+Strong retained, no full solution.
+
+====================================================================
+
+#99 — Sexy primes: uniform Fourier–Laplace probe at literal cutoff and full smoothed limit
+Exact root https://lefttosolve.com/p/wp-are-there-infinitely-many-sexy-primes
+At literal R1 cutoff D=floor(sqrt N/log^20 N), set
+S(s,N)=Σ_(p≤N prime) log p μ²(p+6)Σ_(d|p+6,d≤D) μ(d)d^(−s).
+Uniformly 0≤Re s≤1, |Im s|≤(log N)^B for arbitrary fixed B,
+   S(s,N)/N=G(s)+O_(B,epsilon)(log^(−16/3+epsilon)N),
+G(s)=H_sf(s)/ζ(1+s) as R7/R8. Same R8 j=0 error proof
+since |d^(−s)|≤1. For the main, quantitative PNT and partial summation
+give tail of μ(n)n^(−1−s) ≪_A(1+|s|) log^(−A)Y uniformly in strip,
+limit to 1/ζ(1+s) by Abel from Re s>0 (value0 at s=0).
+Choose A>B+K; H_sf coefficients have positive-power absolute norm,
+split convolution b≤sqrt D and larger tail using polylog bound on
+truncated and complete μ-weight sums. Thus uniform Fourier test packets:
+for finite signed/complex measure ν_N on |t|≤log^B N, test
+w_N(log d)=∫exp(−it log d)dν_N(t), short average equals
+N∫G(it)dν_N(t)+O(N||ν_N||TV log^(−16/3+epsilon)N).
+Complete product ∏_(ℓ|n)(1−exp(−it logℓ)) has exact vanishing order Ω(n)
+for squarefree n (at t=0). This does not control its derivatives
+through arbitrary shrinking difference quotients, since errors scale by
+the inverse step powers.
+
+NEW full positive smoothed asymptotic: for n=p+6, omitted terms in the
+complete product ∏_(ℓ|n)(1−ℓ^−s) have absolute ≤D^−σ τ(n).
+Σ_(p≤N) log p τ(p+6)≪N log²N by integer divisor sum. Consequently
+  (1/N)Σ_(p≤N prime) log p μ²(n)∏_(ℓ|n)(1−ℓ^−s)
+   =G(s)+O(log^(−16/3+epsilon)N + D^−σ log²N)
+in same strip. At σ_N=10 loglogN/logN, D^−σ_N log²N
+=log^(−3+o(1))N, and G(σ_N)~4C2 σ_N. Therefore
+  Σ_(p≤N prime) log p μ²(p+6) ∏_(ℓ|p+6)(1−ℓ^−σ_N)
+      ~ 40 C2 N loglogN/logN.
+Also complete smoothed product tends to G(it) after normalization
+when σ_N→0 for each fixed t. This controls a shrinking real-part
+boundary but σ_N logN→∞; does not permit fixed-N zero derivative
+to be interchanged with N→∞ and does not isolate primes from
+semiprimes. Literal upstream WX99-H2:
+−Σ_(p≤N prime,p+6 squarefree) log p Σ_(d|p+6,d>D) μ(d)log d≥−N
+eventually, remains open. R7 H1 is paper-discharged, no native audit.
+Sedunova https://arxiv.org/pdf/1705.06660 and quantitative PNT.
+Strong retained; no full-root closure.
