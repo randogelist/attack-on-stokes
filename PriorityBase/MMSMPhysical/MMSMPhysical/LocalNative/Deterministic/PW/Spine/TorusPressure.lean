@@ -23,7 +23,8 @@ variable {d : ℕ}
 namespace TorusPolarization
 open AttackOnStokes.Bridges.D2_TORUS TorusEvaluation
 
-abbrev PairC (d : ℕ) := (lattice d).X →L[ℝ] (lattice d).X →L[ℝ] ℂ
+/- The window bundles the normed-space instances on the same lattice carrier. -/
+abbrev PairC (d : ℕ) := (lattice d).window.X →L[ℝ] (lattice d).window.X →L[ℝ] ℂ
 
 def pressureMultiplier (k : Mode d) (i j : Fin d) : ℂ :=
   (k i : ℂ) * (k j : ℂ) / ((latticeSq k : ℝ) : ℂ)
@@ -55,7 +56,8 @@ theorem atom_apply (i j : Fin d) (k p : Mode d) (v w : (lattice d).X) :
 
 theorem atom_bound (i j : Fin d) (k p : Mode d) :
     ‖atom i j k p‖ ≤ ‖component p i‖ * ‖component (k-p) j‖ := by
-  refine (atom i j k p).opNorm_le_bound₂ (by positivity) ?_
+  refine (atom i j k p).opNorm_le_bound₂
+    (mul_nonneg (component p i).opNorm_nonneg (component (k-p) j).opNorm_nonneg) ?_
   intro v w
   rw [atom_apply,norm_mul,norm_mul]
   calc
@@ -63,7 +65,7 @@ theorem atom_bound (i j : Fin d) (k p : Mode d) :
       mul_le_of_le_one_left (by positivity) (multiplier_bound k i j)
     _ ≤ (‖component p i‖ * ‖v‖) * (‖component (k-p) j‖ * ‖w‖) :=
       mul_le_mul ((component p i).le_opNorm v) ((component (k-p) j).le_opNorm w)
-        (norm_nonneg _) (by positivity)
+        (norm_nonneg (component (k-p) j w)) (mul_nonneg (component p i).opNorm_nonneg (norm_nonneg v))
     _ = _ := by ring
 
 /-- The bijection used in ModifiedNSE.PhysicalLimitTransport, whose
@@ -88,15 +90,20 @@ def modePair (k : Mode d) : PairC d :=
   -∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, atom i j k p
 
 theorem mode_summable (d : ℕ) : Summable (fun k : Mode d => modePair k) := by
+  have row (i j : Fin d) : Summable (fun k : Mode d => ∑' p : Mode d, atom i j k p) :=
+    (atom_summable i j).prod
+  have rows (i : Fin d) : Summable (fun k : Mode d =>
+      ∑ j : Fin d, ∑' p : Mode d, atom i j k p) :=
+    summable_sum (s := Finset.univ) (fun j _ => row i j)
   have h : Summable (fun k : Mode d =>
       ∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, atom i j k p) :=
-    summable_sum (s := Finset.univ) (fun i _ =>
-      summable_sum (s := Finset.univ) (fun j _ => (atom_summable i j).prod))
+    summable_sum (s := Finset.univ) (fun i _ => rows i)
   exact h.neg
 
 def evaluate (x y : (lattice d).X) : PairC d →L[ℝ] ℂ :=
-  (ContinuousLinearMap.apply ℝ ℂ y).comp
-    (ContinuousLinearMap.apply ℝ ((lattice d).X →L[ℝ] ℂ) x)
+  (ContinuousLinearMap.apply ℝ ℂ (show (lattice d).window.X from y)).comp
+    (ContinuousLinearMap.apply ℝ ((lattice d).window.X →L[ℝ] ℂ)
+      (show (lattice d).window.X from x))
 
 /-- Use the native D2 reconstruction *before* applying the product theorem.
 In particular, no generic Fourier uniqueness hypothesis is needed. -/
@@ -130,11 +137,11 @@ theorem mode_spec (hd : 2 ≤ d) {z : (lattice d).X} (hz : z ∈ (lattice d).smo
           pressureMultiplier k i j * UnitAddTorus.mFourierCoeff (fun t =>
             ((torusVelocity z t i * torusVelocity z t j : ℝ) : ℂ)) k) := by
   intro y
-  rw [modePair,map_neg,map_sum,mul_neg,Finset.mul_sum]
+  rw [modePair, map_neg (evaluate y y), map_sum (evaluate y y), mul_neg, Finset.mul_sum]
   apply congrArg Neg.neg
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_sum,Finset.mul_sum]
+  rw [map_sum (evaluate y y), Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
   have hs : Summable (fun p : Mode d => atom i j k p) := (atom_summable i j).prod_factor k

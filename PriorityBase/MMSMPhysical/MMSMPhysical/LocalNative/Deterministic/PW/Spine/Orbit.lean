@@ -103,11 +103,9 @@ def shift (n : ℕ) (a : Dir d) := (op P a).comp (lowerN M n)
 private def differential (n : ℕ) (a : Dir d) : Dir d →L[ℝ] M.X →L[ℝ] M.X :=
   (ContinuousLinearMap.compL ℝ M.X M.X M.X (shift P (n+1) a)).comp (diffDir P)
 
-private theorem estimate (n : ℕ) (a h : Dir d) :
-    ‖shift P (n+2) (a+h) - shift P (n+2) a - differential P n a h‖ ≤
-      3 * ((d : ℝ) * ‖h‖)^2 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-  intro x
+private theorem estimate (n : ℕ) (a h : Dir d) (x : M.X) :
+    ‖shift P (n+2) (a+h) x - shift P (n+2) a x - differential P n a h x‖ ≤
+      3 * ((d : ℝ) * ‖h‖)^2 * ‖x‖ := by
   let u := lowerN M (n+2) x
   let v := reducedOp P h x
   let w := lowerN M (n+1) v
@@ -167,21 +165,40 @@ private theorem deriv_of_estimate {F : Type} [NormedAddCommGroup F] [NormedSpace
     _ = (3 * (d : ℝ)^2) * ‖h‖ * ‖h‖ := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hh.le (norm_nonneg _)
 
-set_option synthInstance.maxHeartbeats 150000 in
-theorem smooth_shift (n : ℕ) : ContDiff ℝ n (shift P (n+2)) := by
-  have hd (m : ℕ) (a : Dir d) :=
-    deriv_of_estimate (shift P (m+2)) (differential P m a) a (estimate P m a)
+-- Take the operator norm and perform the induction in an arbitrary normed space.
+private theorem smooth_of_estimate {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : ℕ → Dir d → X →L[ℝ] X) (L : ℕ → Dir d → Dir d →L[ℝ] X →L[ℝ] X)
+    (D : Dir d →L[ℝ] X →L[ℝ] X)
+    (bound : ∀ m a h x, ‖S (m+2) (a+h) x - S (m+2) a x - L m a h x‖ ≤
+      3 * ((d : ℝ) * ‖h‖)^2 * ‖x‖)
+    (step : ∀ m a h, L (m+1) a h = (S (m+2) a).comp (D h))
+    (n : ℕ) : ContDiff ℝ n (S (n+2)) := by
+  have hd (m : ℕ) (a : Dir d) : HasFDerivAt (S (m+2)) (L m a) a := by
+    refine (deriv_of_estimate (S (m+2)) (L m a) a ?_).1
+    intro h
+    apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+    intro x
+    exact bound m a h x
   induction n with
   | zero =>
-    exact contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun a => (hd 0 a).2)
+    exact contDiff_zero.mpr (continuous_iff_continuousAt.mpr fun a => (hd 0 a).continuousAt)
   | succ n ih =>
-    change ContDiff ℝ ((n : ℕ∞ω) + 1) (shift P (n+1+2))
-    refine (contDiff_succ_iff_hasFDerivAt (n := n)).mpr
-      ⟨differential P (n+1), ?_, fun a => (hd (n+1) a).1⟩
-    apply contDiff_clm_apply_iff.mpr
+    change ContDiff ℝ ((n : ℕ∞ω) + 1) (S (n+1+2))
+    apply contDiff_succ_iff_fderiv_apply.mpr
+    refine ⟨fun a => (hd (n+1) a).differentiableAt, ?_, ?_⟩
+    · simp
     intro h
-    change ContDiff ℝ n (fun a => (shift P (n+2) a).comp (diffDir P h))
+    have he : (fun a => fderiv ℝ (S (n+1+2)) a h) =
+        fun a => (S (n+2) a).comp (D h) := by
+      funext a
+      rw [(hd (n+1) a).fderiv, step]
+    rw [he]
     exact ih.clm_comp contDiff_const
+
+set_option synthInstance.maxHeartbeats 150000 in
+theorem smooth_shift (n : ℕ) : ContDiff ℝ n (shift P (n+2)) :=
+  smooth_of_estimate (X := M.window.X) (shift P) (differential P) (diffDir P)
+    (estimate P) (fun _ _ _ => rfl) n
 
 def coords (d : ℕ) : Euclidean.Space d →L[ℝ] Dir d :=
   ContinuousLinearMap.pi fun i => EuclideanSpace.proj i
