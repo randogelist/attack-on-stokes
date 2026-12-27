@@ -10,6 +10,31 @@ path = "../MMSMQuantumExclusion"
 name = "PriorityBaseEmporerAllDimensions"
 path = "../EmporerAllDimensions"
 
+# T³ uses the registered real Fourier law without the historical Galerkin stack.
+[[lean_lib]]
+name = "MMSMPeriodicSmoothCode"
+srcDir = "../Compatibility/DeterministicSupply"
+roots = []
+globs = ["MeasuremanPeriodicData", "MeasuremanSmoothFields"]
+
+[[lean_lib]]
+name = "MMSMTorusFourierLaw"
+srcDir = "../Compatibility/SelectedTorus3"
+roots = []
+globs = [
+  "GaussianCoordinates",
+  "StrongMeasuremanGaussianCoefficients",
+  "StrongMeasuremanGaussianModes",
+  "StrongMeasuremanGaussianDecay",
+  "StrongMeasuremanGaussianLimits",
+  "StrongMeasuremanGaussianReadout",
+  "StrongMeasuremanGaussianExpansion",
+  "StrongMeasuremanGaussianSupport",
+  "StrongMeasuremanSeriesCore",
+  "StrongMeasuremanFieldLawCore",
+  "StrongMeasuremanFourierDensity",
+]
+
 [[lean_lib]]
 name = "MMSMPhysical"
 roots = ["MMSMPhysical.main"]
