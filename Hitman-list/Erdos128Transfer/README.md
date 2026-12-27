@@ -1,8 +1,12 @@
-# Erdős 128 · BX26.11–BX26.14 · PreLean r3
+# Erdős 128 · BX26.11–BX26.14 · PreLean r4
 
 **Native work-check candidate, 27 December 2026.** This package covers the transfer arguments, finite profiles and integer vertex subsets. The paper reference is ERDOS128_B-TIER.txt, equations (20)–(36). It targets the R2.H3 work on Hitman #26 in attack-on-stokes/main.
 
 The entry module is `Erdos128Transfer.main`. The package belongs at `Hitman-list/Erdos128Transfer` in the research checkout. The relative dependency on `../../LeanCutout/NativeMathlib/Mathlib433` uses that checkout’s Lean 4.33.0 foundation. The assigned work check is `+Erdos128Transfer.main:leanArts` on `leaner-e-08`. This source revision makes no claim about the worker result.
+
+## Native work check r4
+
+The r3 build stopped in `Graph.max_degree_envelope` because `sub_nonneg.mpr` needed `AddRightMono (ι → ℝ)`. The weighted graph module now imports `Mathlib.Algebra.Order.Pi` for pointwise order on functions. Bisection, Transfer, Codegree and Proportional inherit the same instances. All definitions, statements and proof bodies are unchanged from r3.
 
 ## Changes in r3
 

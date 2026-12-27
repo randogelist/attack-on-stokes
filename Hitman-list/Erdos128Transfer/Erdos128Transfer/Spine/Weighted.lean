@@ -1,4 +1,5 @@
 import Erdos128Transfer.Spine.Imports
+import Mathlib.Algebra.Order.Pi
 
 /-! Finite real capacities. An edge contributes once to cost and twice
 to the symmetric bilinear form. -/
