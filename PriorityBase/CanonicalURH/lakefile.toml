@@ -1,0 +1,33 @@
+name = "CanonicalURH"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["CanonicalURH"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 1200000
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "PriorityBaseEmporerAllDimensions"
+path = "../EmporerAllDimensions"
+
+[[require]]
+name = "URHCXReciprocalCandidate"
+path = "../../urh-cx-reciprocal"
+
+# Use the original B12 and OZDI modules in the native Mathlib workspace.
+[[lean_lib]]
+name = "CanonicalBKQRH"
+srcDir = "../../BKQRH_OZI"
+roots = []
+globs = ["BKQRH_DUAL_HB.+", "OZDI.+", "BKQRH_OZDI.+", "BKQRH_OZI.+",
+         "CX_01_OZDI.+", "CX_01_RR_OZDI.+", "BKQRH_ODD_ZETA_IRRATIONALITY.+"]
+
+[[lean_lib]]
+name = "CanonicalURH"
+roots = ["CanonicalURH.main"]
+globs = ["CanonicalURH.+"]
