@@ -64,7 +64,7 @@ theorem path_budget (v q b : ℕ → ℝ) (α L : ℝ) (m : ℕ)
       (fun k hk => hw k (Nat.lt_succ_of_lt hk))
     have hed := pivot_young (hp m (Nat.lt_succ_self m))
       (hw m (Nat.lt_succ_self m)) (v m) (v (m + 1))
-    simp only [Nat.succ_eq_add_one, sum_range_succ] at hprev ⊢
+    simp only [sum_range_succ] at hprev ⊢
     linarith only [hprev, hed]
 
 /-- Dropping the nonnegative last budget gives the weighted path estimate. -/

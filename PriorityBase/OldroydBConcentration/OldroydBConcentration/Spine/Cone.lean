@@ -57,10 +57,12 @@ lemma cone_bound {i n a b d e q c U V W Z : ℝ}
   have ht : 0 ≤ t := div_nonneg (sub_nonneg.mpr hlo) hpos.le
   have hi' : s*a + t*d = i := by
     dsimp only [s, t]
-    field_simp [hpos.ne'] <;> ring
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hpos.ne']
+    ring
   have hn' : s*b + t*e = n := by
     dsimp only [s, t]
-    field_simp [hpos.ne'] <;> ring
+    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hpos.ne']
+    ring
   have hsum : s*(a+b) + t*(d+e) = i+n := by
     linear_combination hi' + hn'
   have h₁ := cone_geom_mean hs ht ha hd (add_nonneg ha hb) (add_nonneg hd he)

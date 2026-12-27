@@ -131,6 +131,7 @@ def pivots (q : ℕ → ℕ) (K A E D H B : ℕ) : Bool :=
       (List.range (K + 1)).all (fun s =>
         checkPivots r 0 L 0 (max (D - 2) (H - 1 - s)) s L))
 
+set_option maxHeartbeats 1500000 in
 theorem pivots_sound {q : ℕ → ℕ} {K A E D H B : ℕ}
     (h : pivots q K A E D H B = true) (start m : ℕ) :
     PathCert (fun d => (q (min (start + d) K) : ℝ) / 1000000000)
@@ -154,8 +155,10 @@ theorem pivots_sound {q : ℕ → ℕ} {K A E D H B : ℕ}
       unfold c
       rw [Nat.cast_mul, Nat.cast_add, Nat.cast_sub hA]
       norm_num <;> ring
-    rw [← hs]
-    exact budget_cert hg
+    have hpath := budget_cert (q := r) (b := g) (start := start)
+      (m := m) (a := A) (L := 2*c) hg
+    rw [hs] at hpath
+    exact hpath
   · intro hlen
     let s := min start K
     have hs : s ∈ List.range (K + 1) := List.mem_range.mpr (by unfold s; omega)
@@ -164,7 +167,8 @@ theorem pivots_sound {q : ℕ → ℕ} {K A E D H B : ℕ}
     have hm : m ≤ max (D - 2) (H - 1 - s) := by
       unfold s
       omega
-    have hcert := (budget_cert hf).truncate hm
+    have hcert := (budget_cert (q := r) (a := 0) (L := 2 * (1000000000 - B))
+      (b := f) (start := s) hf).truncate hm
     have hrow : (fun d => (r (s + d) : ℝ) / 1000000000) =
         (fun d => (q (min (start + d) K) : ℝ) / 1000000000) := by
       funext d
@@ -175,7 +179,7 @@ theorem pivots_sound {q : ℕ → ℕ} {K A E D H B : ℕ}
         2 * (1 - (B : ℝ) / 1000000000) := by
       rw [Nat.cast_mul, Nat.cast_sub hB]
       norm_num <;> ring
-    rw [← hrow, ← hscale]
+    rw [hrow, hscale] at hcert
     simpa only [Nat.cast_zero, zero_div] using hcert
 
 end OldroydBConcentration

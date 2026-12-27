@@ -1,6 +1,6 @@
 import OldroydBConcentration.Spine.RowT
 import OldroydBConcentration.Spine.RowS
-import OldroydBConcentration.Spine.Concentration
+import OldroydBConcentration.Spine.Specialization
 
 /-!
 Quantitative concentration for Peng's cubic convolution problem (arXiv:2606.27606).
@@ -45,5 +45,30 @@ theorem common_shift (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
     ∃ n ∈ Icc 1 N, 0 < x n ∧ (19/20:ℝ) * E3 N x < (∑ i ∈ Icc 1 N, u i * u (i+n)) ∧
       ∃ i : ℕ, 1 ≤ i ∧ ∀ k : ℕ, k < 18 → 0 < x (i+k*n) := by
   exact common_shift_of_T N x hx hs (main N x hx hs).1 bad
+
+/-- Both normalized functional statements, for a nonzero mass-energy product. -/
+theorem normalized (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cut : ∀ i, N < i → x i = 0) (pos : 0 < A N x * E3 N x) :
+    C N x / (A N x * E3 N x) ≤ 1986/1000 + (27/1000) * share N x 18 20 (19/20) ∧
+    C N x / (A N x * E3 N x) ≤ 19998/10000 + (117/10000) * share N x 26 29 (97/100) := by
+  obtain ⟨ht, hs⟩ := main N x hx cut
+  rw [mul_assoc (1986/1000 : ℝ)] at ht
+  rw [mul_assoc (19998/10000 : ℝ)] at hs
+  exact ⟨normalized_bound pos ht, normalized_bound pos hs⟩
+
+/-- Inclusion of the two sets of witnesses in the common normalization.
+The inequalities also give positive published mass by transitivity. -/
+theorem specialization (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cut : ∀ i, N < i → x i = 0) (pos : 0 < A N x * E3 N x)
+    (bad : 2 * A N x * E3 N x < C N x) :
+    14/27 < share N x 18 20 (19/20) ∧
+    share N x 18 20 (19/20) ≤ publishedMass N x / (A N x * E3 N x) ∧
+    2/117 < share N x 26 29 (97/100) := by
+  obtain ⟨ht, hs⟩ := concentration_required N x hx cut bad
+  unfold share
+  refine ⟨(lt_div_iff₀ pos).mpr ?_, div_le_div_of_nonneg_right
+    (included_T N x hx) pos.le, (lt_div_iff₀ pos).mpr ?_⟩
+  · rwa [← mul_assoc]
+  · rwa [← mul_assoc]
 
 end OldroydBConcentration
