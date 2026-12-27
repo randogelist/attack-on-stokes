@@ -1,3 +1,6 @@
+import CanonicalURH.Spine.Langlands
+import CanonicalURH.Spine.Downward
+import CanonicalURH.Spine.Herglotz
 import CanonicalURH.Spine.Comparison
 import CanonicalURH.Spine.Covariance
 import CanonicalURH.Spine.Germs
@@ -73,3 +76,43 @@ theorem CANONICAL_URH_OF_GERMS (p : R.ClassicalData) (c : R.ClassicalTotal)
 #print axioms initial_gap
 #print axioms kernel_admission
 end CanonicalURH
+
+/- Frozen public surface. Print dependencies from this integrated build. -/
+#print axioms URH.Family
+#print axioms URH.Registry
+#print axioms URH.Descriptor
+#print axioms URH.Completion
+#print axioms URH.Admissible
+#print axioms URH.Identification
+#print axioms URH.ZeroCover
+#print axioms URH.Mark
+#print axioms URH.Line
+#print axioms URH.Total
+#print axioms URH.Arithmetic
+#print axioms URH.Selected
+#print axioms URH.Full
+#print axioms URH.Canonical
+#print axioms URH.admission_iff
+#print axioms URH.identification_iff
+#print axioms URH.total_iff
+#print axioms URH.sector_reduction
+#print axioms URH.classical_reduction
+#print axioms URH.motivic_reduction
+#print axioms URH.selected_residual_iff
+#print axioms URH.canonical_iff
+#print axioms URH.Herglotz.model
+#print axioms URH.Herglotz.observation
+#print axioms URH.Herglotz.energy
+#print axioms URH.Herglotz.dichotomy
+#print axioms URH.Herglotz.canonical_iff
+#print axioms URH.Langlands.Realization
+#print axioms URH.Langlands.Functoriality
+#print axioms URH.Langlands.Statement
+#print axioms URH.Langlands.to_urh
+#print axioms URH.to_RH
+#print axioms URH.to_GRH
+#print axioms URH.to_DedekindGRH
+#print axioms URH.to_ArtinRH
+#print axioms URH.to_GrandRH
+#print axioms URH.to_MotivicRH
+#print axioms URH.to_Selected
