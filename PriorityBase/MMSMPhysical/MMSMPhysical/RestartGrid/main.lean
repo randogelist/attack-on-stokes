@@ -107,8 +107,13 @@ theorem of_sample_tails
       0 < ε → ∃ k : ℕ, ∀ j ∈ Finset.range (k+1),
         ((k+1 : ℕ) : ℝ≥0∞) * sampleMass L i ν n k j < ε) :
     MMSM.MMSM Data (law L) analysis.selected := by
-  apply (MMSMPhysical.iff_window_null L analysis.nativeFlows analysis.nativeGraphs).mpr
-  intro i ν n
+  apply (LocalNative.Deterministic.PW.equivalence L).mpr
+  intro i ν
+  rw [BTierLeanTreeMirror.QUANTUM_EXCLUSION.zeroDefect_iff_horizon_null]
+  intro n
+  have hc := CXCore.restart_calibrated (analysis.nativeFlows i ν)
+    (analysis.solvers i ν).restart
+  rw [(profile analysis.nativeFlows i ν).infinite_eq hc n]
   by_contra hn
   obtain ⟨k, hk⟩ := tail i ν n _ (pos_iff_ne_zero.mpr hn)
   obtain ⟨j, hj, hj'⟩ := obstruction L i ν n k
