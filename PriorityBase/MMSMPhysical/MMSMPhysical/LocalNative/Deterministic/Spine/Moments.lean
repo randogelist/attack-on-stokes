@@ -36,14 +36,15 @@ theorem formula (v : Euclidean.Field d) (h : Euclidean.FiniteSlice v) (m : ℕ) 
   apply lintegral_congr
   intro k
   rw [ENNReal.ofReal_mul (pow_nonneg (norm_nonneg _) _),EuclideanSpace.norm_sq_eq,
-    ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)] <;> rfl
+    ENNReal.ofReal_sum_of_nonneg (fun _ _ => sq_nonneg _)]
+  rfl
 
 theorem recover (hd : 2 ≤ d) (x : (angular d).X)
     (h : Euclidean.FiniteSlice (wholeVelocity x))
     (ha : ∀ᵐ k ∂(angular d).μ, angularCoeff (wholeVelocity x) h k =
       ratio (angular d) k • x.val k) :
     raw (wholeVelocity x) h =ᵐ[(angular d).μ] coefficients (angular d) x := by
-  letI : Nonempty (Fin d) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin d) := ⟨⟨0,by omega⟩⟩
   have hn : ∀ᵐ k ∂(angular d).μ, k ≠ 0 :=
     Measure.ae_smul_measure ((volume : Measure (Euclidean.Space d)).ae_ne 0)
       (ENNReal.ofReal (Euclidean.inverseVolumeFactor d))
@@ -167,8 +168,11 @@ theorem whole_kinetic (hd : 2 ≤ d) (c : WholeTransform d) :
     Controlled (angular d) (fun x => kineticMass (wholeVelocity x)) := by
   refine ⟨0,1,zero_le_one,?_⟩
   intro x hx
-  rw [one_mul,kineticMass,← AngularMoment.fieldMoment_zero_eq_energy (wholeVelocity x) (c x hx).choose]
-  exact AngularMoment.bound hd c 0 x hx
+  obtain ⟨hv, _⟩ := c x hx
+  have henergy : Euclidean.fieldMoment 0 (wholeVelocity x) = kineticMass (wholeVelocity x) :=
+    AngularMoment.fieldMoment_zero_eq_energy (wholeVelocity x) hv
+  rw [one_mul]
+  exact henergy.symm.trans_le (AngularMoment.bound hd c 0 x hx)
 
 end MMSMPhysical.LocalNative.Deterministic
 end
