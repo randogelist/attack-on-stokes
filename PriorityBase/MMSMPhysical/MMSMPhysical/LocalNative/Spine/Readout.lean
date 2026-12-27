@@ -23,6 +23,11 @@ open CXCore.HeatKernel
 
 variable {i : MMSM.Case} {ν : MMSM.RealViscosity}
 
+private theorem eq_zero_of_norm_fourth_le_zero {E : Type} [NormedAddCommGroup E]
+    (z : E) (h : ‖z‖ ^ 4 ≤ 0) : z = 0 := by
+  by_contra hz
+  exact (not_lt_of_ge h) (pow_pos (norm_pos_iff.mpr hz) 4)
+
 theorem Fixed.initial {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A}
     (hx : Fixed A b δ x) (hδ : 0 < δ) (hs : ∀ z, A.S 0 z = z) :
     x ⟨0,left_mem_Icc.mpr zero_le_one⟩ = A.lift b := by
@@ -30,8 +35,7 @@ theorem Fixed.initial {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A}
   have hp : A.P 0 = 0 := by
     have hu := A.toHeatKernel.regularized 0 le_rfl
     rw [zero_div, mul_zero] at hu
-    exact norm_eq_zero.mp (le_antisymm
-      (le_of_not_gt fun h => (not_lt_of_ge hu) (pow_pos h 4)) (norm_nonneg _))
+    exact eq_zero_of_norm_fourth_le_zero (A.P 0) hu
   have hi : A.toHeatKernel.integrand δ x x t = fun _ => 0 := by
     funext z
     simp [integrand, block, t, hp]
@@ -153,10 +157,10 @@ theorem match_before {a : Data i} {u : ℝ → SpaceField i} {p : ℝ → Scalar
   rw [same]
   exact C.competitor_eq sol g t ⟨hs.trans ht.1,ht'.2.trans_lt he'⟩
 
+include R in
 /-- Launch and genuine restart. In the second branch the original
 competitor already covers a nonempty interval beyond s. This avoids
 requiring an extension of a Schwartz datum at a positive restart time. -/
-include R in
 theorem read (hzero : ∀ z, A.S 0 z = z) : PhysicalReadout A := by
   intro a s b seed δ hd x small fixed
   have hx : Fixed A b δ x := fixed
