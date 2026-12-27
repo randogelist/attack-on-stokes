@@ -88,7 +88,7 @@ theorem pair_value {v : Euclidean.Field d} (hv : RegularSlice v) (i j : Fin d) :
        ((PiLp.continuous_apply 2 _ j).comp hv.smooth.continuous))
   have hi : Integrable F := by
     apply ((hv.finite i).integrable_mul (hv.finite j)).congr
-    exact .of_forall fun x => (Complex.ofReal_mul _ _).symm
+    exact .of_forall fun x => (Complex.ofReal_mul (v x i) (v x j)).symm
   have he : 𝓕⁻ (𝓕 F) = F := hc.fourierInv_fourier_eq hi (rapid (pairMoments hv i j)).int
   funext x
   exact congrArg Complex.re (congrFun he x)
@@ -133,7 +133,7 @@ theorem diffusion (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smo
     (∑ j, value (symbol (Euclidean.basis j) (symbol (Euclidean.basis j) (Cycles.raw z i))) x) =
       Euclidean.laplacian (wholeVelocity z) x i := by
   let v := wholeVelocity z
-  have hv := Solenoidal.smooth hd hz
+  have hv : ContDiff ℝ ∞ v := Solenoidal.smooth hd hz
   change _ = (EuclideanSpace.proj i : X →L[ℝ] ℝ)
     (∑ j, Euclidean.spatialDerivative (Euclidean.spatialDerivative v j) j x)
   rw [map_sum]
@@ -143,10 +143,10 @@ theorem diffusion (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smo
   have h₀ : value (Cycles.raw z i) = fun y => v y i := rfl
   have h₁ : value (symbol a (Cycles.raw z i)) = fun y => Euclidean.spatialDerivative v j y i := by
     funext y
-    rw [← (raw_rapid hd hz i).diff,h₀,component_deriv hv] <;> rfl
+    rw [← (raw_rapid hd hz i).diff y a, h₀, component_deriv hv] <;> rfl
   have hv' : ContDiff ℝ ∞ (Euclidean.spatialDerivative v j) :=
     (hv.fderiv_right (by simp)).clm_apply contDiff_const
-  rw [← ((raw_rapid hd hz i).step a).diff,h₁,component_deriv hv'] <;> rfl
+  rw [← ((raw_rapid hd hz i).step a).diff x a, h₁, component_deriv hv'] <;> rfl
 
 theorem value_add (hf : Integrable f) (hg : Integrable g) (x : X) :
     value (fun k => f k + g k) x = value f x + value g x := by
@@ -194,11 +194,16 @@ theorem native_angularForce (hd : 2 ≤ d) (ν : MMSM.RealViscosity) :
   have hG : Integrable G := (hg.step (Euclidean.basis i)).int
   have hA : Integrable (fun k => ∑ j, A j k) :=
     integrable_finsetSum Finset.univ (fun j _ => hi j)
+  have hm : (fun k => Cycles.raw w i k + (∑ j, A j k) + G k) =ᵐ[volume]
+      (fun k => (ν.val : ℂ) * (∑ j, B j k)) :=
+    angular_symbol hd ν hz hw he i
   have eq : value (fun k => Cycles.raw w i k + (∑ j, A j k) + G k) x =
       value (fun k => (ν.val : ℂ) * (∑ j, B j k)) x :=
-    congrArg Complex.re (Real.fourierInv_congr_ae (angular_symbol hd ν hz hw he i) x)
-  rw [value_add ((raw_rapid hd hw i).int.add hA) hG,
-    value_add (raw_rapid hd hw i).int hA, value_sum A hi, value_mul, value_sum B hj] at eq
+    congrArg Complex.re (Real.fourierInv_congr_ae hm x)
+  have hs : Integrable (fun k => Cycles.raw w i k + ∑ j, A j k) :=
+    (raw_rapid hd hw i).int.add hA
+  rw [value_add hs hG, value_add (raw_rapid hd hw i).int hA, value_sum A hi,
+    value_mul ν.val (fun k => ∑ j, B j k) x, value_sum B hj] at eq
   have adv : (∑ j, value (A j) x) = advect (wholeVelocity z) x i := advection hr x i
   have lap : (∑ j, value (B j) x) = Euclidean.laplacian (wholeVelocity z) x i :=
     diffusion hd hz x i
@@ -208,7 +213,8 @@ theorem native_angularForce (hd : 2 ≤ d) (ν : MMSM.RealViscosity) :
   change value (Cycles.raw w i) x =
     ν.val * Euclidean.laplacian (wholeVelocity z) x i - advect (wholeVelocity z) x i -
       Euclidean.gradient (snapshotPressure (wholeVelocity z)) x i
-  linarith only [eq]
+  rw [← eq]
+  abel
 
 end MMSMPhysical.LocalNative.Deterministic.PW
 end
