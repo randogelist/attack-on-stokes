@@ -29,11 +29,12 @@ private theorem inner_integrable {v : Euclidean.Field d}
     Integrable (fun x => ⟪u x, v x⟫_ℝ) volume :=
   (hu.norm.integrable_mul hv.norm).mono'
     (hu.aestronglyMeasurable.inner hv.aestronglyMeasurable)
-    (.of_forall fun x => norm_inner_le_norm _ _)
+    (.of_forall fun _ => norm_inner_le_norm _ _)
 
 private theorem component {v : Euclidean.Field d} (h : MemLp v 2 volume) (i : Fin d) :
-    MemLp (fun x => v x i) 2 volume :=
-  h.continuousLinearMap_comp (EuclideanSpace.proj i)
+    MemLp (fun x => v x i) 2 volume := by
+  let L : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
+  exact h.continuousLinearMap_comp L
 
 private theorem component_deriv (hu : ContDiff ℝ ∞ u) (i : Fin d) (x : X) :
     fderiv ℝ (fun y => u y i) x (Euclidean.basis i) =
@@ -47,12 +48,17 @@ private theorem against_gradient (h : EnergyJets u) (hu : ContDiff ℝ ∞ u)
     {q : X → ℝ} (hq : ContDiff ℝ ∞ q) (hq₂ : MemLp q 2 volume)
     (hd : ∀ i : Fin d, MemLp (fun x => fderiv ℝ q x (Euclidean.basis i)) 2 volume) :
     (∫ x, ∑ i : Fin d, u x i * fderiv ℝ q x (Euclidean.basis i)) = 0 := by
-  have ha (i : Fin d) := (component hu₂ i).integrable_mul (hd i)
-  have hb (i : Fin d) := (component (h.first i) i).integrable_mul hq₂
+  have ha (i : Fin d) :
+      Integrable (fun x => u x i * fderiv ℝ q x (Euclidean.basis i)) volume :=
+    (component hu₂ i).integrable_mul (hd i)
+  have hb (i : Fin d) :
+      Integrable (fun x => Euclidean.spatialDerivative u i x i * q x) volume :=
+    (component (h.first i) i).integrable_mul hq₂
   have he (i : Fin d) :
       (∫ x, u x i * fderiv ℝ q x (Euclidean.basis i)) =
       -(∫ x, Euclidean.spatialDerivative u i x i * q x) := by
-    have hc : ContDiff ℝ ∞ (fun x => u x i) := (EuclideanSpace.proj i).contDiff.comp hu
+    let L : X →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin d => ℝ) i
+    have hc : ContDiff ℝ ∞ (fun x => u x i) := L.contDiff.comp hu
     have hh : Integrable (fun x =>
         fderiv ℝ (fun y => u y i) x (Euclidean.basis i) * q x) := by
       simp only [component_deriv hu]
@@ -115,7 +121,7 @@ theorem transport (h : EnergyJets u) (hu : ContDiff ℝ ∞ u) (hu₂ : MemLp u 
         change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : X →L[ℝ] ℝ)
           (∑ j : Fin d, u x j • Euclidean.basis j) = u x k
         rw [map_sum]
-        simp [Euclidean.basis, PiLp.smul_apply, EuclideanSpace.single_apply]
+        simp [Euclidean.basis]
       have he := congrArg (fun v => ⟪u x, fderiv ℝ u x v⟫_ℝ) split
       simp only [map_sum, map_smul, inner_sum, real_inner_smul_right] at he
       dsimp only [q]

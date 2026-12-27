@@ -29,8 +29,10 @@ theorem ratio_le (hd : 1 ≤ d) (z : Ω) :
   have hb := M.bessel_pos z
   have hp := Real.sqrt_pos.mpr (pow_pos hb d)
   have he : (M.bessel z)⁻¹ * M.bessel z ^ d = M.bessel z ^ (d-1) := by
-    conv_lhs => rhs; rw [← Nat.sub_add_cancel hd, pow_succ]
-    field_simp
+    have hs : M.bessel z ^ d = M.bessel z ^ ((d-1)+1) :=
+      congrArg (fun n : ℕ => M.bessel z ^ n) (Nat.sub_add_cancel hd).symm
+    rw [hs, pow_succ, mul_comm (M.bessel z ^ (d-1)) (M.bessel z),
+      ← mul_assoc, inv_mul_cancel₀ hb.ne', one_mul]
   apply (div_le_iff₀ hp).mpr
   rw [← Real.sqrt_mul (inv_nonneg.mpr hb.le), he]
   exact Real.sqrt_le_sqrt (pow_le_pow_left₀ (M.nonneg z) (rho_le_bessel M z) _)
@@ -118,6 +120,7 @@ theorem core_zero : (0 : M.X) ∈ M.smoothCore := by
   refine ⟨0, ?_⟩
   filter_upwards [Lp.coeFn_zero (E := Fiber d) (p := 2) (μ := M.μ)] with z hz
   change (0 : M.Full) z = M.bessel z ^ m • (0 : M.Full) z
+  change (0 : M.Full) z = (0 : Fiber d) at hz
   rw [hz, smul_zero]
 
 theorem higher_spec {x : M.X} (hx : x ∈ M.smoothCore) (m : ℕ) :
@@ -135,11 +138,13 @@ theorem commute (f g : M.Symbol) (x : M.X) : M.act f (M.act g x) = M.act g (M.ac
 
 theorem lower_comm (f : M.Symbol) (x : M.X) : M.lower (M.act f x) = M.act f (M.lower x) := by
   change M.act M.halfSym (M.act M.halfSym (M.act f x)) = _
-  rw [commute M M.halfSym f x, commute M M.halfSym f (M.act M.halfSym x)] <;> rfl
+  rw [commute M M.halfSym f x, commute M M.halfSym f (M.act M.halfSym x)]
+  rfl
 
 theorem twice_comm (f : M.Symbol) (x : M.X) : twice M (M.act f x) = M.act f (twice M x) := by
   change M.lower (M.lower (M.act f x)) = _
-  rw [lower_comm, lower_comm] <;> rfl
+  rw [lower_comm, lower_comm]
+  rfl
 
 def fromTrace (x : M.X) : M.X := by
   classical

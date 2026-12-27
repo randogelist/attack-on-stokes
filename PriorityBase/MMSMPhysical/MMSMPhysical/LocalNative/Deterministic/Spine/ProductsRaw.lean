@@ -102,13 +102,19 @@ theorem transport_meas (x y : M.X) :
     Measurable (Function.uncurry (productTransport M l r x y)) := by
   letI := h.facts.madd
   letI := h.facts.mneg
-  have hx := ((im (d := d) h.lm).smul (Lp.stronglyMeasurable x.val).measurable).comp
-    (measurable_snd (α := Ω))
-  have hy := ((im (d := d) h.rm).smul (Lp.stronglyMeasurable y.val).measurable).comp
-    (show Measurable (fun p : Ω × Ω => p.1-p.2) from measurable_fst.sub measurable_snd)
-  have hi := (continuous_inner (𝕜 := ℂ)).measurable.comp
-    ((h.facts.measurable.comp (measurable_fst (β := Ω))).prodMk hx)
-  exact (measurable_const.mul hi).smul hy
+  have fst : Measurable (fun p : Ω × Ω => p.1) := measurable_fst
+  have snd : Measurable (fun p : Ω × Ω => p.2) := measurable_snd
+  have sub : Measurable (fun p : Ω × Ω => p.1 - p.2) := fst.sub snd
+  have hx : Measurable (fun p : Ω × Ω => inputWeight d l p.2 • x.val p.2) :=
+    ((im (d := d) h.lm).smul (Lp.stronglyMeasurable x.val).measurable).comp snd
+  have hy : Measurable (fun p : Ω × Ω =>
+      inputWeight d r (p.1-p.2) • y.val (p.1-p.2)) :=
+    ((im (d := d) h.rm).smul (Lp.stronglyMeasurable y.val).measurable).comp sub
+  have hi : Measurable (fun p : Ω × Ω =>
+      ⟪wave M p.1, inputWeight d l p.2 • x.val p.2⟫_ℂ) :=
+    (continuous_inner (𝕜 := ℂ)).measurable.comp ((h.facts.measurable.comp fst).prodMk hx)
+  have hI : Measurable (fun _ : Ω × Ω => Complex.I) := measurable_const
+  exact (hI.mul hi).smul hy
 
 include h in
 theorem coeff_meas (x y : M.X) :
@@ -174,14 +180,15 @@ theorem weighted_integral (x y : M.X) (z : Ω) :
       ‖wave M z‖ₑ * ‖inputWeight d l w • x.val w‖ₑ := by
     simpa only [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm] using
       ENNReal.ofReal_le_ofReal (norm_inner_le_norm (𝕜 := ℂ) (wave M z) (inputWeight d l w • x.val w))
-  unfold productTransport productKernel
-  rw [enorm_smul, enorm_mul, show ‖Complex.I‖ₑ = 1 by rw [← ofReal_norm, Complex.norm_I]; simp,
-    one_mul]
+  change ‖outputWeight d o z‖ₑ * ‖productTransport M l r x y z w‖ₑ ≤
+    ‖x.val w‖ₑ * ‖y.val (z-w)‖ₑ * productKernel M l r o z w
+  have hI : ‖Complex.I‖ₑ = 1 := by rw [← ofReal_norm, Complex.norm_I]; simp
+  rw [productTransport, enorm_smul, enorm_mul, hI, one_mul]
   have step := mul_le_mul_right (mul_le_mul_left hb ‖inputWeight d r (z-w) • y.val (z-w)‖ₑ)
     ‖outputWeight d o z‖ₑ
   refine step.trans_eq ?_
-  simp only [enorm_smul]
-  ring
+  simp only [productKernel, enorm_smul]
+  ac_rfl
 
 theorem coeff_le (x y : M.X) (z : Ω) :
     ‖productCoeff M l r o x y z‖ₑ ≤ envelope M l r o x y z := by
@@ -192,34 +199,59 @@ theorem coeff_le (x y : M.X) (z : Ω) :
   simp only [ofReal_norm] at hp
   exact mul_le_mul_right (hp.trans (enorm_integral_le_lintegral_enorm _)) _
 
+section Integrability
+set_option maxHeartbeats 3000000
+
+private theorem integrable_of_weighted {Y : Type} [NormedAddCommGroup Y]
+    {μ : Measure Ω} {g : Ω → Y} {a b : ℝ≥0∞}
+    (hg : AEStronglyMeasurable g μ) (ha : a ≠ 0) (hb : b < ⊤)
+    (hw : a * (∫⁻ w, ‖g w‖ₑ ∂μ) ≤ b) : Integrable g μ := by
+  refine ⟨hg,hasFiniteIntegral_iff_enorm.mpr ?_⟩
+  apply lt_top_iff_ne_top.mpr
+  intro heq
+  rw [heq,ENNReal.mul_top ha] at hw
+  exact (not_le_of_gt hb) hw
+
+include h in
+private theorem envelope_finite (x y : M.X) :
+    ∀ᵐ z ∂M.μ, envelope M l r o x y z < ⊤ := by
+  obtain ⟨D,_,he⟩ := h.energy
+  have ht : (∫⁻ z, (envelope M l r o x y z)^2 ∂M.μ) < ⊤ :=
+    (he x y).trans_lt ENNReal.ofReal_lt_top
+  have hm : Measurable (fun z => (envelope M l r o x y z)^2) :=
+    (h.envelope_meas x y).pow_const 2
+  filter_upwards [ae_lt_top hm ht.ne] with z hz
+  exact (ENNReal.pow_lt_top_iff.mp hz).resolve_right (by decide)
+
+include h in
+private theorem slice_meas (x y : M.X) (z : Ω) :
+    Measurable (productTransport M l r x y z) := by
+  have hz : Measurable (fun w : Ω => (z,w)) := measurable_const.prodMk measurable_id
+  exact (h.transport_meas x y).comp hz
+
+include h in
+private theorem positive_output (z : Ω) (h0 : M.ρ z ≠ 0) :
+    ‖outputWeight d o z‖ₑ ≠ 0 := by
+  have ho := h.pos z (lt_of_le_of_ne (M.nonneg z) (Ne.symm h0))
+  unfold outputWeight
+  exact enorm_ne_zero.mpr
+    (div_ne_zero (Real.sqrt_pos.mpr (pow_pos ho (d-2))).ne' ho.ne')
+
 include h in
 theorem integrable (x y : M.X) : ∀ᵐ z ∂M.μ, Integrable (productTransport M l r x y z) M.μ := by
-  obtain ⟨D,_,he⟩ := h.energy
-  have ht := (he x y).trans_lt ENNReal.ofReal_lt_top
-  filter_upwards [ae_lt_top ((h.envelope_meas x y).pow_const 2) ht.ne] with z hz
+  filter_upwards [h.envelope_finite x y] with z hz
   by_cases h0 : M.ρ z = 0
   · have hk := norm_eq_zero.mp ((h.facts.radius z).trans h0)
     have hz' : productTransport M l r x y z = (fun _ => 0) := by
       funext w
       simp [productTransport, hk]
     rw [hz']
-    simp
-  have hs : outputWeight d o z ≠ 0 := by
-    have ho := h.pos z (lt_of_le_of_ne (M.nonneg z) (Ne.symm h0))
-    unfold outputWeight
-    positivity
-  have hm : Measurable (productTransport M l r x y z) :=
-    (h.transport_meas x y).comp (measurable_const.prodMk measurable_id)
-  refine ⟨hm.aestronglyMeasurable, ?_⟩
-  change (∫⁻ w, ‖productTransport M l r x y z w‖ₑ ∂M.μ) < ⊤
-  apply lt_top_iff_ne_top.mpr
-  intro heq
-  have hw := weighted_integral (l := l) (r := r) (o := o) x y z
-  rw [heq, ENNReal.mul_top (by simpa using hs)] at hw
-  change envelope M l r o x y z ^ 2 < ⊤ at hz
-  rw [top_unique hw] at hz
-  simp at hz
+    exact integrable_zero Ω (Fiber d) M.μ
+  exact integrable_of_weighted (g := productTransport M l r x y z) (μ := M.μ)
+    (h.slice_meas x y z).aestronglyMeasurable
+    (h.positive_output z h0) hz (weighted_integral (l := l) (r := r) (o := o) x y z)
 
+end Integrability
 end ProductCase
 
 end MMSMPhysical.LocalNative.Deterministic

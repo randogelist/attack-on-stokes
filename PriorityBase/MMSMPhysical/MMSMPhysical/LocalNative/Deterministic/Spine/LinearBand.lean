@@ -376,15 +376,29 @@ variable {h : ℝ} (x : GraphState M.X h)
 theorem raw_mem : MemLp (GraphState.raw ν x) 2 (slabMeasure h) :=
   (Lp.memLp x.snd).const_smul (Real.sqrt ν.val)
 
-theorem kernel {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLength h)) :
-    IntervalIntegrable (fun r => M.S ν (t-r) (GraphState.raw ν x r)) volume 0 t := by
-  have hf := (raw_mem M ν x).mono_measure
-    (Measure.restrict_mono (Icc_subset_Icc_right ht.2) le_rfl)
+/-- Integrability of a shifted, contractive operator family on each prefix.
+Keep the volume restriction and product measurability proof independent of
+the graph carrier and its chosen L² representative. -/
+private theorem kernel_prefix {V : Type} [NormedAddCommGroup V]
+    (K : ℝ × V → V) (hc : Continuous K) (hb : ∀ s y, ‖K (s,y)‖ ≤ ‖y‖)
+    {T t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) (f : ℝ → V)
+    (hf : MemLp f 2 (volume.restrict (Icc 0 T))) :
+    IntervalIntegrable (fun r => K (t-r,f r)) volume 0 t := by
+  have hr : MemLp f 2 (volume.restrict (Icc 0 t)) :=
+    hf.mono_measure (Measure.restrict_mono (Icc_subset_Icc_right ht.2) le_rfl)
+  have hl : Continuous (fun r : ℝ => t - r) := continuous_const.sub continuous_id
+  have hp : AEStronglyMeasurable (fun r => (t-r,f r)) (volume.restrict (Icc 0 t)) :=
+    hl.aestronglyMeasurable.prodMk hr.1
+  have hm : AEStronglyMeasurable (fun r => K (t-r,f r)) (volume.restrict (Icc 0 t)) :=
+    hc.comp_aestronglyMeasurable hp
+  have hi : Integrable f (volume.restrict (Icc 0 t)) := hr.integrable (by norm_num)
   apply (intervalIntegrable_iff_integrableOn_Icc_of_le ht.1).mpr
-  exact (hf.integrable (by norm_num)).norm.mono'
-    ((S_joint M ν).comp_aestronglyMeasurable
-      ((continuous_const.sub continuous_id).aestronglyMeasurable.prodMk hf.1))
-    (.of_forall fun r => M.S_bound ν (t-r) _)
+  exact hi.norm.mono' hm (Filter.Eventually.of_forall fun r => hb (t-r) (f r))
+
+theorem kernel {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLength h)) :
+    IntervalIntegrable (fun r => M.S ν (t-r) (GraphState.raw ν x r)) volume 0 t :=
+  kernel_prefix (V := M.X) (fun p => M.S ν p.1 p.2)
+    (S_joint M ν) (M.S_bound ν) ht (GraphState.raw ν x) (raw_mem M ν x)
 
 def w (t : ℝ) := M.primitive ν x.fst (GraphState.raw ν x) t
 
