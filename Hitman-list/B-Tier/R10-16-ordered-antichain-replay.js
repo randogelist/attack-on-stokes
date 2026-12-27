@@ -1,0 +1,23 @@
+// R10 Grimm: exact antichain classification for s11/12.
+function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a}
+function inc(u){return u.every((v,i)=>!i||v>u[i-1])}
+function neg(u){return u.map(x=>-x)}
+function rat(a,b){if(b<0n){a=-a;b=-b}return[a,b]}
+function lt(a,b){return a[0]*b[1]<b[0]*a[1]}
+function feasible(u,v){if(inc(u)||inc(neg(u)))return true;for(let t of [1n,-1n]){let lo=null,hi=null,ok=true;for(let i=1;i<u.length;i++){let a=u[i]-u[i-1],b=t*(v[i]-v[i-1]);if(a===0n){if(b<=0n){ok=false;break}}else{let r=rat(-b,a);if(a>0n){if(lo===null||lt(lo,r))lo=r}else{if(hi===null||lt(r,hi))hi=r}}}if(ok&&(lo===null||hi===null||lt(lo,hi)))return true}return false}
+function kernel(rows,s){let B=rows.map(t=>Array.from({length:s},(_,i)=>BigInt(t.includes(i)))),pivs=[],r=0;
+for(let c=0;c<s&&r<B.length;c++){let i=r;while(i<B.length&&B[i][c]===0n)i++;if(i===B.length)continue;[B[r],B[i]]=[B[i],B[r]];let p=B[r][c];for(let j=0;j<B.length;j++)if(j!==r&&B[j][c]!==0n){const t=B[j][c];B[j]=B[j].map((x,k)=>p*x-t*B[r][k]);let g=B[j].reduce(gcd,0n);if(g)B[j]=B[j].map(x=>x/g)}pivs.push(c);r++}
+let basis=[];for(let j=0;j<s;j++)if(!pivs.includes(j)){let D=1n;for(let i=0;i<r;i++){let p=B[i][pivs[i]];if(p<0n)p=-p;D=D*p/gcd(D,p)}let u=Array(s).fill(0n);u[j]=D;for(let i=0;i<r;i++)u[pivs[i]]=-B[i][j]*D/B[i][pivs[i]];let g=u.reduce(gcd,0n);u=u.map(x=>x/g);if(rows.some(t=>t.reduce((a,i)=>a+u[i],0n)!==0n))throw Error("kernel");basis.push(u)}return[r,basis]}
+function scan(s){let T=[];for(let i=0;i<s;i++)for(let j=i+1;j<s;j++)for(let k=j+1;k<s;k++)T.push([i,j,k]);let bits=T.map((_,i)=>1n<<BigInt(i)),idx=new Map(bits.map((b,i)=>[b,i])),A=T.map(t=>T.reduce((a,u,j)=>!t.every((x,l)=>x<=u[l])&&!t.every((x,l)=>x>=u[l])?a|bits[j]:a,0n)),contains=Array.from({length:s},(_,v)=>T.reduce((a,u,i)=>u.includes(v)?a|bits[i]:a,0n));
+function pc(x){let c=0;while(x){x&=x-1n;c++}return c}
+function color(P){let O=[],C=[],c=0;while(P){c++;let Q=P;while(Q){let b=Q&(-Q),i=idx.get(b);P^=b;Q^=b;Q&=~A[i];O.push(i);C.push(c)}}return[O,C]}
+let ds=Array(s).fill(0),cl=[],calls=0,count=0,hist={},good=0,normalSet=new Set(),normalList=[],rankTwo=0;
+function search(P){calls++;if(cl.length===s+1){if(!ds.every(d=>d>=3))return;count++;let rows=cl.map(i=>T[i]),[r,bs]=kernel(rows,s);hist[r]=(hist[r]||0)+1;
+if(bs.length===1){let u=bs[0];if(!inc(u))u=neg(u);if(inc(u)){good++;normalSet.add(u.join(","));if(s===11)normalList.push(u.map(String));}}
+else if(bs.length===2){if(feasible(...bs)){good++;rankTwo++}}else if(bs.length>2)throw Error('unexpected rank');
+return;}
+let need=ds.map(d=>Math.max(0,3-d));if(need.reduce((a,b)=>a+b,0)>3*(s+1-cl.length))return;
+for(let v=0;v<s;v++)if(need[v]>0&&pc(P&contains[v])<need[v])return;
+let [O,C]=color(P);for(let j=O.length-1;j>=0;j--){if(cl.length+C[j]<s+1)return;let i=O[j];cl.push(i);for(let v of T[i])ds[v]++;search(P&A[i]);cl.pop();for(let v of T[i])ds[v]--;P^=bits[i];}}
+search((1n<<BigInt(T.length))-1n);return{s,calls,count,hist,good,distinctNormals:normalSet.size,rankTwo,normalList}}
+for(let s of [11,12])console.log(JSON.stringify(scan(s)));
