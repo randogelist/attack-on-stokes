@@ -32,18 +32,12 @@ theorem Fixed.initial {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A}
     rw [zero_div, mul_zero] at hu
     exact norm_eq_zero.mp (le_antisymm
       (le_of_not_gt fun h => (not_lt_of_ge hu) (pow_pos h 4)) (norm_nonneg _))
-  have hz : (show Traj A from A.toHeatKernel.Q δ x x) t = 0 := by
-    rw [A.toHeatKernel.Q_apply hδ]
-    have hi : A.toHeatKernel.integrand δ x x t = fun _ => 0 := by
-      funext z
-      simp [integrand, block, t, hp]
-    rw [hi]
-    simp
-  unfold Fixed at hx
-  have hr := congrArg (fun y : Traj A => y t) hx
-  change x t = A.S (δ * 0) (A.lift b) + (show Traj A from A.toHeatKernel.Q δ x x) t at hr
-  rw [hz, add_zero, mul_zero, hs] at hr
-  exact hr
+  have hi : A.toHeatKernel.integrand δ x x t = fun _ => 0 := by
+    funext z
+    simp [integrand, block, t, hp]
+  have hr := (fixed_iff hδ).mp hx t
+  rw [hi, show t.val = 0 from rfl, mul_zero, hs] at hr
+  simpa only [intervalIntegral.integral_zero, add_zero] using hr
 
 /-- The state z is the upper coordinate. Its two-step image J²z has
 the units of the force. The physical frequency is W−1, so the diffusion
@@ -132,10 +126,8 @@ theorem old_path {a : Data i} {u : ℝ → SpaceField i} {p : ℝ → ScalarFiel
   obtain ⟨hc,hm⟩ := R.forward a u p H sol g s ε hs he hl
   let y : Traj A := ⟨fun t => A.lift (u (s + ε*t.val)),hc⟩
   refine ⟨y,?_,?_⟩
-  · unfold Fixed
-    apply ContinuousMap.ext
+  · apply (fixed_iff he).mpr
     intro t
-    rw [ContinuousMap.add_apply, A.toHeatKernel.Q_apply he]
     exact hm t
   · intro t ht
     change A.lift (u (s + ε*(clock s ε t).val)) = _

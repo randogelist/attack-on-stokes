@@ -84,7 +84,7 @@ private theorem smooth_jet (sol : Periodic.ClassicalOn ν a u p H)
       funext l
       by_cases h : l = j
       · subst l
-        simp [point, v, AddCircle.coe_add]
+        simp [point, v]
       · simp [point, v, Pi.single_eq_of_ne h, Function.update_of_ne h]
     have he (r : ℝ) : spatialJet u i w (z + r • v) =
         jets (fun y => u (z.1 ^ 2) y i) w
@@ -127,7 +127,7 @@ private theorem level_bound (sol : Periodic.ClassicalOn ν a u p H)
     refine ⟨C ^ 2, ?_⟩
     intro t ht v hv
     let μ := haarVolume d
-    letI : IsProbabilityMeasure μ := by
+    let : IsProbabilityMeasure μ := by
       change IsProbabilityMeasure
         (Measure.pi (fun _ : Fin d => (AddCircle.haarAddCircle : Measure UnitAddCircle)))
       infer_instance
@@ -137,7 +137,8 @@ private theorem level_bound (sol : Periodic.ClassicalOn ν a u p H)
         apply integral_mono_of_nonneg (.of_forall fun _ => sq_nonneg _) (integrable_const _)
         apply Filter.Eventually.of_forall
         intro x
-        rw [jetMap_eq, Complex.norm_real, hv]
+        change ‖jetMap v w i x‖ ^ 2 ≤ C ^ 2
+        rw [jetMap_eq v w i x, Complex.norm_real, hv]
         exact pow_le_pow_left₀ (norm_nonneg _) (hC t ht x) 2
       _ = _ := by simp
   | succ r ih =>

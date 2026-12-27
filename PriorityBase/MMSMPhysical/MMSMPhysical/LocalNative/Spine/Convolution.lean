@@ -39,7 +39,7 @@ theorem angular_translates (d : ℕ) : Translates (angular d) := by
       (measurePreserving_add_left (volume : Measure (Euclidean.Space d)) z).comp
         (Measure.measurePreserving_neg volume)
   apply Measure.ae_smul_measure _ (ENNReal.ofReal (Euclidean.inverseVolumeFactor d))
-  exact pres.quasiMeasurePreserving.ae ((Measure.ae_smul_measure_iff hc).mp h)
+  exact pres.quasiMeasurePreserving.ae ((ae_ennreal_smul_iff hc).mp h)
 
 namespace ConvolutionEstimate
 variable {M : Chart d Ω} (B : ConvolutionEstimate M)

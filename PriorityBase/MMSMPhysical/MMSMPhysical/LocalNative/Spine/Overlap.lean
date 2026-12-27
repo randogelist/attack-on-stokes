@@ -23,15 +23,33 @@ abbrev Traj (A : Heat i ν) := A.toHeatKernel.Path
 def Fixed (A : Heat i ν) (b : SpaceField i) (δ : ℝ) (x : Traj A) : Prop :=
   x = A.free δ b + (show Traj A from A.toHeatKernel.Q δ x x)
 
+/-- Evaluate the packaged window equation once, in the physical fibre. -/
+theorem fixed_iff {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A}
+    (hδ : 0 < δ) :
+    Fixed A b δ x ↔ ∀ t : UnitTime,
+      x t = A.S (δ * t.val) (A.lift b) +
+        ∫ z in (0 : ℝ)..1, A.toHeatKernel.integrand δ x x t z := by
+  let w : Traj A := A.free δ b + (show Traj A from A.toHeatKernel.Q δ x x)
+  have hw (t : UnitTime) : w t = A.S (δ * t.val) (A.lift b) +
+      ∫ z in (0 : ℝ)..1, A.toHeatKernel.integrand δ x x t z :=
+    congrArg (fun q : A.B.X => A.S (δ * t.val) (A.lift b) + q)
+      (A.toHeatKernel.Q_apply hδ x x t)
+  change x = w ↔ _
+  constructor
+  · intro h t
+    exact (congrArg (fun y : Traj A => y t) h).trans (hw t)
+  · intro h
+    exact ContinuousMap.ext fun t => (h t).trans (hw t).symm
+
 def rescale (c : UnitTime) (t : UnitTime) : UnitTime :=
   ⟨c.val * t.val, mul_nonneg c.property.1 t.property.1,
     (mul_le_of_le_one_right c.property.1 t.property.2).trans c.property.2⟩
 
-private theorem scale_earlier (c t : UnitTime) {z : ℝ} (hz : z ∈ Ι (0 : ℝ) 1) :
+private theorem scale_earlier (c t : UnitTime) {z : ℝ} (hz : z ∈ uIcc (0 : ℝ) 1) :
     earlier (rescale c t) z = rescale c (earlier t z) := by
-  rw [uIoc_of_le zero_le_one] at hz
+  rw [uIcc_of_le zero_le_one] at hz
   have hr : 1 - z^4 ∈ Icc (0 : ℝ) 1 :=
-    ⟨sub_nonneg.mpr (pow_le_one₀ hz.1.le hz.2), sub_le_self _ (by positivity)⟩
+    ⟨sub_nonneg.mpr (pow_le_one₀ hz.1 hz.2), sub_le_self _ (by positivity)⟩
   have h (u : UnitTime) : (earlier u z).val = u.val * (1 - z^4) := by
     have hu : u.val * (1 - z^4) ∈ Icc (0 : ℝ) 1 :=
       ⟨mul_nonneg u.property.1 hr.1,
@@ -56,19 +74,19 @@ theorem shortenPath_bound {A : Heat i ν} (x : Traj A) (c : UnitTime) :
 theorem Fixed.restrict {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A}
     (hx : Fixed A b δ x) (hδ : 0 < δ) (c : UnitTime) (hc : 0 < c.val) :
     Fixed A b (δ * c.val) (shortenPath (A := A) x c) := by
-  unfold Fixed at hx ⊢
-  apply ContinuousMap.ext
+  apply (fixed_iff (mul_pos hδ hc)).mpr
   intro t
   change x (rescale c t) = _
-  refine (congrArg (fun y : Traj A => y (rescale c t)) hx).trans ?_
-  simp only [ContinuousMap.add_apply, A.toHeatKernel.Q_apply hδ,
-    A.toHeatKernel.Q_apply (mul_pos hδ hc)]
-  apply congrArg₂ (· + ·)
+  refine ((fixed_iff hδ).mp hx (rescale c t)).trans ?_
+  apply congrArg₂ (fun u v : A.B.X => u + v)
   · change A.S (δ * (c.val * t.val)) (A.lift b) =
       A.S (δ * c.val * t.val) (A.lift b)
     rw [mul_assoc]
   · apply intervalIntegral.integral_congr
     intro z hz
+    change A.toHeatKernel.integrand δ x x (rescale c t) z =
+      A.toHeatKernel.integrand (δ * c.val) (shortenPath (A := A) x c)
+        (shortenPath (A := A) x c) t z
     unfold integrand block
     rw [scale_earlier c t hz]
     have he : δ * (rescale c t).val * z^4 = δ * c.val * t.val * z^4 := by
@@ -76,6 +94,12 @@ theorem Fixed.restrict {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A
       rw [mul_assoc δ c.val t.val]
     rw [he]
     <;> rfl
+
+private theorem quadratic_diff {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Q : E →L[ℝ] E →L[ℝ] E) (a x y : E) :
+    (a + Q x x) - (a + Q y y) = Q (x - y) x + Q y (x - y) := by
+  simp only [map_sub, sub_apply]
+  abel
 
 theorem Fixed.short_unique {A : Heat i ν} {b : SpaceField i} {h : ℝ} {x y : Traj A}
     (hx : Fixed A b h x) (hy : Fixed A b h y)
@@ -86,9 +110,7 @@ theorem Fixed.short_unique {A : Heat i ν} {b : SpaceField i} {h : ℝ} {x y : T
     calc
       x - y = (A.free h b + (show Traj A from Q x x)) -
           (A.free h b + (show Traj A from Q y y)) := congrArg₂ (· - ·) hx hy
-      _ = _ := by
-        simp only [map_sub, sub_apply]
-        abel
+      _ = _ := quadratic_diff Q (A.free h b) x y
   have est : ‖x-y‖ ≤ ‖Q‖ * (‖x‖ + ‖y‖) * ‖x-y‖ := by
     calc
       _ = ‖Q (x-y) x + Q y (x-y)‖ := congrArg norm diff
@@ -161,9 +183,12 @@ theorem Fixed.overlap {A : Heat i ν} {b : SpaceField i} {δ ε : ℝ} {x y : Tr
     have hge := pow_le_pow_left₀ zero_le_one (le_of_not_gt hbad) 4
     rw [one_pow] at hge
     exact (not_lt_of_ge hge) hp
-  have same := ex.short_unique ey
-    ((mul_le_mul_of_nonneg_left (add_le_add (shortenPath_bound (A := A) x c)
-      (shortenPath_bound (A := A) y d)) (norm_nonneg _)).trans_lt hs)
+  have small : ‖A.toHeatKernel.Q h‖ *
+      (‖shortenPath (A := A) x c‖ + ‖shortenPath (A := A) y d‖) < 1 := by
+    refine lt_of_le_of_lt ?_ hs
+    exact mul_le_mul_of_nonneg_left (add_le_add (shortenPath_bound (A := A) x c)
+      (shortenPath_bound (A := A) y d)) (norm_nonneg (A.toHeatKernel.Q h))
+  have same := ex.short_unique ey small
   refine ⟨h, hh, hδ, hε, ?_⟩
   intro t ht
   have e := congrArg (fun u : Traj A => u (clock s h t)) same

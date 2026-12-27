@@ -239,15 +239,18 @@ theorem Piece.join (hs : s < r) (left : Piece i ν 0 r u p) (right : Piece i ν 
       obtain ⟨K,hK,b⟩ := left.moment m
       obtain ⟨L,hL,c⟩ := right.moment m
       refine ⟨max K L,max_lt hK hL,?_⟩
-      apply join_pred hs
-      · exact fun t ht => (b t ht).trans (le_max_left _ _)
-      · exact fun t ht => (c t ht).trans (le_max_right _ _)
+      refine join_pred (T := T) hs
+        (P := fun t => Euclidean.fieldMoment (d := d.val) m (u t) ≤ max K L) ?_ ?_
+      · exact fun t ht => (b t ht).trans (le_max_left K L)
+      · exact fun t ht => (c t ht).trans (le_max_right K L)
     · obtain ⟨K,b⟩ := left.kinetic
       obtain ⟨L,c⟩ := right.kinetic
       refine ⟨max K L,?_⟩
-      apply join_pred hs
-      · exact fun t ht => (b t ht).trans (ENNReal.coe_le_coe.mpr (le_max_left _ _))
-      · exact fun t ht => (c t ht).trans (ENNReal.coe_le_coe.mpr (le_max_right _ _))
+      refine join_pred (T := T) hs
+        (P := fun t => (∫⁻ x : Euclidean.Space d.val, ENNReal.ofReal (‖u t x‖ ^ 2)) ≤
+          ((max K L : ℝ≥0) : ℝ≥0∞)) ?_ ?_
+      · exact fun t ht => (b t ht).trans (ENNReal.coe_le_coe.mpr (le_max_left K L))
+      · exact fun t ht => (c t ht).trans (ENNReal.coe_le_coe.mpr (le_max_right K L))
 
 theorem start_value {H : ℝ} (sol : Solves i ν a u p H) : u 0 = initial i a := by
   rcases i with ⟨d,o⟩

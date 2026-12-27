@@ -50,6 +50,7 @@ theorem measure_le (hr : 0 < r) (le : r ≤ h) : slabMeasure r ≤ slabMeasure h
 def restrictForce (hr : 0 < r) (le : r ≤ h) (v : Forcing V h) : Forcing V r :=
   ((Lp.memLp v).mono_measure (measure_le hr le)).toLp v
 
+omit [NormedSpace ℝ V] in
 theorem restrictForce_ae (hr : 0 < r) (le : r ≤ h) (v : Forcing V h) :
     (restrictForce hr le v : ℝ → V) =ᵐ[slabMeasure r] v :=
   ((Lp.memLp v).mono_measure (measure_le hr le)).coeFn_toLp
@@ -70,14 +71,16 @@ def restrictForceL (hr : 0 < r) (le : r ≤ h) : Forcing V h →ₗ[ℝ] Forcing
       Lp.coeFn_smul c (restrictForce hr le x)] with t ha hb hc hd
     exact ha.trans (hb.trans ((congrArg (fun z : V => c • z) hc.symm).trans hd.symm))
 
-def restrictState (hr : 0 < r) (le : r ≤ h) : GraphState V h →ₗ[ℝ] GraphState V r where
-  toFun x := WithLp.toLp 2 (x.fst, restrictForceL hr le x.snd)
-  map_add' x y := by
-    apply WithLp.ofLp_injective 2
-    exact Prod.ext rfl (map_add (restrictForceL hr le) x.snd y.snd)
-  map_smul' c x := by
-    apply WithLp.ofLp_injective 2
-    exact Prod.ext rfl (map_smul (restrictForceL hr le) c x.snd)
+/-- Map just the forcing coordinate. Compose existing linear maps before
+specializing the two factors to different restricted L² spaces. -/
+private def mapForce (E : Type) [AddCommGroup E] [Module ℝ E]
+    {F G : Type} [AddCommGroup F] [Module ℝ F]
+    [AddCommGroup G] [Module ℝ G] (L : F →ₗ[ℝ] G) :
+    WithLp 2 (E × F) →ₗ[ℝ] WithLp 2 (E × G) :=
+  LinearMap.withLpMap 2 ((LinearMap.fst ℝ E F).prod (L.comp (LinearMap.snd ℝ E F)))
+
+def restrictState (hr : 0 < r) (le : r ≤ h) : GraphState V h →ₗ[ℝ] GraphState V r :=
+  mapForce V (restrictForceL (V := V) hr le)
 
 end Restrict
 
@@ -93,6 +96,7 @@ abbrev space (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Comple
 def raw (ν : MMSM.RealViscosity) (x : GraphState V h) (t : ℝ) :=
   Real.sqrt ν.val • x.snd t
 
+omit [CompleteSpace V] in
 theorem raw_sq (ν : MMSM.RealViscosity) (x : GraphState V h) (t : ℝ) :
     ‖raw ν x t‖ ^ 2 / ν.val = ‖x.snd t‖ ^ 2 := by
   rw [raw, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow,
@@ -129,7 +133,6 @@ theorem signed_diag {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   rw [← two_smul ℝ (B x x), smul_smul (-(Real.sqrt ν.val)⁻¹ / 2 : ℝ) (2 : ℝ), smul_smul]
   have h : Real.sqrt ν.val * (-(Real.sqrt ν.val)⁻¹ / 2 * 2) = -1 := by
     field_simp [(Real.sqrt_pos.mpr ν.property).ne']
-    <;> ring
   rw [h, neg_one_smul]
 
 theorem signed_pair {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -142,7 +145,7 @@ theorem signed_pair {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
   have H : Real.sqrt ν.val * (c+c) = -1 := by
     dsimp [c]
     field_simp [(Real.sqrt_pos.mpr ν.property).ne']
-    <;> ring
+    ring
   rw [H, neg_one_smul]
 
 theorem pair_bound {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]

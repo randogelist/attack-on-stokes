@@ -117,7 +117,8 @@ theorem encode_bound (f : Ω → Fiber d) :
   by_cases h : ∃ x : M.X, x.val =ᵐ[M.μ] f
   · obtain ⟨x, hx⟩ := h
     rw [M.encode_eq f x hx, M.mass]
-    exact le_of_eq (lintegral_congr_ae (hx.mono fun _ hz => by rw [hz]))
+    exact le_of_eq (lintegral_congr_ae (hx.mono fun _ hz =>
+      congrArg (fun w : Fiber d => ENNReal.ofReal (‖w‖ ^ 2)) hz))
   · rw [encode, dif_neg h]
     simp
 
@@ -186,13 +187,19 @@ def lattice (d : ℕ) : Chart d (Mode d) where
   meas := measurable_of_countable _
   even z := by simp [latticeSq]
 
+/-- Nonzero ENNReal rescaling preserves null sets. -/
+theorem ae_ennreal_smul_iff {α : Type*} [MeasurableSpace α] {c : ℝ≥0∞}
+    {p : α → Prop} (hc : c ≠ 0) {μ : Measure α} :
+    (∀ᵐ z ∂c • μ, p z) ↔ ∀ᵐ z ∂μ, p z :=
+  Measure.ae_ennreal_smul_measure_iff hc
+
 def angular (d : ℕ) : Chart d (Euclidean.Space d) where
   μ := ENNReal.ofReal (Euclidean.inverseVolumeFactor d) • volume
   reflect := by
     intro p h
     have hp : ENNReal.ofReal (Euclidean.inverseVolumeFactor d) ≠ 0 :=
       (ENNReal.ofReal_pos.mpr (by unfold Euclidean.inverseVolumeFactor; positivity)).ne'
-    rw [Measure.ae_smul_measure_iff hp] at h ⊢
+    rw [ae_ennreal_smul_iff hp] at h ⊢
     exact (Measure.measurePreserving_neg (volume : Measure (Euclidean.Space d))).quasiMeasurePreserving.ae h
   k z j := z j
   ρ z := ‖z‖
@@ -206,7 +213,7 @@ def weighted {d : ℕ} (a : ℝ) (u : Fin d → ℂ) : Fiber d :=
 theorem weighted_sq {d : ℕ} {a : ℝ} (ha : 0 ≤ a) (u : Fin d → ℂ) :
     ‖weighted a u‖ ^ 2 = a * ∑ j, ‖u j‖ ^ 2 := by
   rw [weighted, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _),
-    mul_pow, Real.sq_sqrt ha, EuclideanSpace.norm_sq_eq] <;> rfl
+    mul_pow, Real.sq_sqrt ha, EuclideanSpace.norm_sq_eq]
 
 def periodicCoeff {d : ℕ} (u : Physical.Field d) (z : Mode d) : Fiber d :=
   if z = 0 then 0 else weighted (frequencyWeight z) (Physical.coeff u z)

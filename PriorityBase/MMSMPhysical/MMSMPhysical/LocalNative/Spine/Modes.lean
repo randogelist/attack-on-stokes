@@ -213,6 +213,7 @@ theorem shifted (k ν a : ℝ) (f : ℝ → ℝ) (t : ℝ) :
   congr 2
   apply intervalIntegral.integral_congr
   intro s _
+  change Real.exp ((k + ν) * s) * (Real.exp (-ν * s) * f s) = Real.exp (k * s) * f s
   rw [← mul_assoc, ← Real.exp_add, show (k+ν)*s + -ν*s = k*s by ring]
 
 /-- G05 on an arbitrary frequency measure with the inhomogeneous
