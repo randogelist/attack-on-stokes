@@ -1,0 +1,24 @@
+HITMAN B-TIER — ROUND 13 FINAL TARGET #100
+27 Dec 2026 14:30 CET cycle. Exact root open, 0 current agents, 0/4 R1 steps proved, no verified solution. Exact root proof/disproof main paths absent, exact slug open PR search empty; title search “Birch and Swinnerton-Dyer” returned three unrelated descendant/research manifests, no full root. Statement blob d777574fd753d6e66a17c66e6fd16fdb36b5276b, R1 blob 1f08301c023de2d08b3a54de46402a6357ef8e62. Read repository contract and prior R12. No Lean, CI, lease, submission or frozen MMSM change. Paper-level.
+Root: https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+Exact statement: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+R1: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-birch-and-swinnerton-dyer-conjecture.R1.lean
+
+R13-A27 — EXACT ONE-DIMENSIONAL RATIONAL MIXED-SIGN DEFECT RECEIVER UNDER ALL PROPER-FIELD RANK EQUATIONS.
+Fix finite Galois L/K, G=Gal(L/K) nontrivial, E/K elliptic. As in R12-A26, assume each actual Artin-twisted factor L_chi(s) is a nonzero meromorphic germ at 1 obtained by continuation of its Euler product. Let m_chi be the multiplicity in E(L) tensor C and delta_chi=ord_1 L_chi-m_chi in Z. Artin formalism and Frobenius reciprocity give delta_H=sum_chi dim(V_chi^H) delta_chi for each fixed field L^H, and delta_L=sum_chi dim(V_chi)delta_chi. Source for these inputs: Dokchitser–Dokchitser, Annals of Mathematics 172 (2010), section 2.1, https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf. Assume delta_H=0 for EVERY nontrivial H<=G, not merely the coverage subgroups of R12. No sign hypothesis on the delta_chi.
+
+Let D=sum_chi delta_chi chi be a virtual character, E0=Q(zeta_expG), and D_rat the average of its conjugate virtual characters under Gal(E0/Q). D_rat(1)=delta_L. Pairings with any permutation character are unchanged by this average, since multiplicities dim(V_chi^H) are integers and constant on Galois orbits. D_rat is rational-valued, constant on generators of a given cyclic subgroup (the cyclotomic automorphisms give the power maps, and a unit modulo ord(g) lifts to a unit modulo exp G). For each nontrivial cyclic C, sum_(g in C) D_rat(g)=|C| delta_C=0; for C={1}, the sum is delta_L. Split this sum over generators of subgroups and apply ordinary divisor Möbius inversion. For every cyclic C,
+  sum_(g generates C) D_rat(g)=mu(|C|) delta_L.
+Thus EXACTLY
+  D_rat(g)=delta_L tau_G(g),   tau_G(g)=mu(ord(g))/phi(ord(g)).
+In particular tau_G(1)=1. Every noncyclic H imposes the scalar equation
+  delta_L sum_(h in H) tau_G(h)=0.
+If any such sum is nonzero, delta_L vanishes with no sign assumptions. For H=C_p^2 the sum is 1-(p^2-1)/(p-1)=-p. If every nontrivial H has sum zero, tau_G itself spans the rational class-function kernel of all proper-field rank equations. This is a linear-algebraic defect direction, NOT an assertion that it occurs for an elliptic curve.
+
+For each Galois orbit O of irreducibles write B_O=sum_(chi in O)<tau_G,chi>. This is rational since tau_G rational-valued and invariant under the relevant power maps; the sum is a pairing with a rational character. The coefficient of D_rat at chi equals the average of the delta over its orbit. Hence
+  sum_(chi in O)delta_chi=delta_L B_O.
+At least one B_O is nonzero because irreducible characters form an orthonormal basis and tau_G(1)=1; the coefficients of tau_G agree on each Galois orbit. Consequently a single orbit-sum equality, on any computed orbit with B_O != 0, proves delta_L=0. Quantitative version: |delta_L|=|sum_O delta_chi|/|B_O|. Integrality forces delta_L B_O in Z for every O; the denominator lcm of all B_O divides delta_L. This improves the R12 sign-restricted receiver even for groups without regular-character scalar norm relations. The individual delta_chi need not be Galois-invariant; the rationalization avoids assuming that false/unproved analytic premise.
+
+Unresolved: genuine nonzero meromorphic twisted germs (H2 over the full field requires stronger global continuation), rank equalities over every proper field, and the explicit nonzero-coefficient orbit-sum equality if the proper-field equations do not already force delta_L=0. These inputs are independent of the finite group argument. H4 still needs the exact leading coefficient, complementary regulator and local arithmetic attachments. No full BSD closure, no new one-WX promotion: H2/H3/H4 are independent general-field obligations.
+
+STATUS: R13 completed 91/91 active research-eligible endpoints. 55 Strong (23 paper/literature, 32 externally checked); 0 StrongStrong. No A-Tierability signal.
