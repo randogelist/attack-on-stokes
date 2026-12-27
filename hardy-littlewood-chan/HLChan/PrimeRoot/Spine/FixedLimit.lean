@@ -142,7 +142,11 @@ theorem fixedRatioAll_of_fixedRatio {k : ℕ} (h : FixedRatio k) : FixedRatioAll
     filter_upwards [eventually_ge_atTop (N ^ 2)] with x hx
     exact Nat.le_sqrt'.mpr hx
   have hlo : Tendsto (fun t : ℕ => r (t ^ 2) / a t) atTop (𝓝 1) := by
-    simpa only [one_div, inv_one] using hr.div ha (by norm_num)
+    have hdiv := hr.div ha (by norm_num)
+    rw [div_one] at hdiv
+    refine hdiv.congr' (Eventually.of_forall ?_)
+    intro t
+    rfl
   have hhi : Tendsto (fun t : ℕ => r ((t + 1) ^ 2) * a t) atTop (𝓝 1) := by
     simpa only [Function.comp_def, one_mul] using (hr.comp (tendsto_add_atTop_nat 1)).mul ha
   have hg : ∀ᶠ x : ℕ in atTop, r ((Nat.sqrt x) ^ 2) / a (Nat.sqrt x) ≤ r x ∧

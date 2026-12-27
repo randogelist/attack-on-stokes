@@ -1,10 +1,10 @@
 # Prime-root reduction of WX01
 
-PrimeRoot PreLean r4 covers §§60–69 of CX_CHAN_MS_B-TIER.txt.
-The [r3 retry](https://github.com/randogelist/test/actions/runs/52043258708/job/160916816673)
-failed in ChainLoss, Polarization and CountBlocks. This revision uses
-prime positivity for interval membership, expands the cell multiplicity
-explicitly and qualifies the shift in the block proofs and IdealExtend.
+PrimeRoot PreLean r5 covers §§60–69 of CX_CHAN_MS_B-TIER.txt.
+The [r4 build](https://github.com/randogelist/test/actions/runs/52044069285/job/160919469027)
+compiled ChainLoss, Polarization and CountBlocks. It failed in FixedLimit.
+The lower bound in `fixedRatioAll_of_fixedRatio` now uses `Tendsto.congr'`
+to identify the quotient of functions with its pointwise formula.
 The statements and hypotheses are unchanged. Native verification of this
 revision is pending. `ROOT_MIXED` and `SPARSE_ROOT` remain open.
 
