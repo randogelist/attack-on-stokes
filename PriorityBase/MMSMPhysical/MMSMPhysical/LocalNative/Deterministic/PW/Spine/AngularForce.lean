@@ -7,6 +7,7 @@ noncomputable section
 open BTierLeanTreeMirror ModifiedNSE MeasureTheory Filter Set FourierTransform
 open scoped ENNReal Interval ContDiff Topology InnerProductSpace FourierTransform
 set_option autoImplicit false
+set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 4000
@@ -28,7 +29,9 @@ theorem rapid (h : ∀ n : ℕ, Integrable (fun k => ‖k‖ ^ n • f k)) : Rap
   refine ⟨by simpa only [pow_zero,one_smul] using h 0,?_⟩
   intro n
   apply (h n).norm.congr
-  exact .of_forall fun k => by rw [norm_smul,Real.norm_of_nonneg (by positivity)]
+  exact .of_forall fun k => by
+    change ‖‖k‖ ^ n • f k‖ = ‖k‖ ^ n * ‖f k‖
+    rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n)]
 
 theorem raw_rapid (hd : 2 ≤ d) {x : (angular d).X} (hx : x ∈ (angular d).smoothCore)
     (i : Fin d) : Rapid (Cycles.raw x i) := by
@@ -50,12 +53,14 @@ theorem Rapid.step (h : Rapid f) (a : X) : Rapid (symbol a f) := by
     (measurable_id.norm.pow_const n).aestronglyMeasurable.smul hm
   apply ((h.moments (n+1)).const_mul (‖a‖ * ‖2 * Real.pi‖)).mono' hme
   filter_upwards with k
-  rw [norm_smul,Real.norm_of_nonneg (by positivity),symbol,norm_mul,norm_mul,
+  change ‖‖k‖ ^ n • symbol a f k‖ ≤ ‖a‖ * ‖2 * Real.pi‖ * (‖k‖ ^ (n+1) * ‖f k‖)
+  rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n), symbol, norm_mul, norm_mul,
     Complex.norm_I,mul_one,Complex.norm_real]
   have hi := norm_inner_le_norm (𝕜 := ℝ) a ((2 * Real.pi) • k)
   rw [norm_smul] at hi
   refine (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hi (norm_nonneg (f k)))
     (pow_nonneg (norm_nonneg k) n)).trans_eq ?_
+  rw [pow_succ]
   ring
 
 def value (f : X → ℂ) (x : X) := (𝓕⁻ f x).re
