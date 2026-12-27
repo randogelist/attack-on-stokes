@@ -129,11 +129,13 @@ theorem decoded {v : Euclidean.Field d} (hv : RegularSlice v) : Decoded v := by
   rw [he] at hi
   have hL : Continuous (fun x => v x i) :=
     (EuclideanSpace.proj i : Space d →L[ℝ] ℝ).continuous.comp hv.smooth.continuous
-  refine Measure.eq_of_ae_eq ?_ hL
+  have hae : (fun x : Space d => v x i) =ᵐ[volume]
+      (fun x => (𝓕⁻ (b.val i : Space d → ℂ) x).re) := by
+    filter_upwards [hi, (hv.finite i).coeFn_toLp] with x hx hx'
+    exact congrArg Complex.re (hx'.symm.trans hx)
+  exact Measure.eq_of_ae_eq hae hL
     (Complex.reCLM.continuous.comp
       (AttackOnStokes.Bridges.EuclideanSobolev.inverse_smooth b i).continuous)
-  filter_upwards [hi, (hv.finite i).coeFn_toLp] with x hx hx'
-  exact congrArg Complex.re (hx'.symm.trans hx)
 
 variable {v : Euclidean.Field d}
 
