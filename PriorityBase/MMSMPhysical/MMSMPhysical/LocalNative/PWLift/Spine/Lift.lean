@@ -59,13 +59,31 @@ theorem second_step (P : ProductFacts M) (i : Fin d) {F : Bil M} (h : Cov P F) (
     M.lower (M.lower (firstLift P i (firstLift P i F) x y))
   rw [first_step P i h, R_lower, first_step P i (first_cov P i h)]
 
+section
+set_option synthInstance.maxHeartbeats 150000
+
+/- Resolve the additive structure of the space of bilinear maps once,
+before specializing to the chart's L² submodule. -/
+private def bilSum {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {n : ℕ} (f : Fin n → X →L[ℝ] X →L[ℝ] X) : X →L[ℝ] X →L[ℝ] X :=
+  ∑ i, f i
+
+private theorem bilSum_apply {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {n : ℕ} (f : Fin n → X →L[ℝ] X →L[ℝ] X) (x y : X) :
+    bilSum f x y = ∑ i, f i x y := by
+  simp only [bilSum, _root_.sum_apply]
+
 def up (P : ProductFacts M) (F : Bil M) : Bil M :=
-  F.bilinearComp (twice M) (twice M) - ∑ i, firstLift P i (firstLift P i F)
+  F.bilinearComp (twice M) (twice M) -
+    bilSum (X := M.X) (fun i : Fin d => firstLift P i (firstLift P i F))
 
 theorem up_apply (P : ProductFacts M) (F : Bil M) (x y : M.X) :
     up P F x y = F (twice M x) (twice M y) - ∑ i, firstLift P i (firstLift P i F) x y := by
-  change F (twice M x) (twice M y) - (∑ i, firstLift P i (firstLift P i F)) x y = _
-  simp only [_root_.sum_apply]
+  change F (twice M x) (twice M y) -
+    bilSum (X := M.X) (fun i : Fin d => firstLift P i (firstLift P i F)) x y = _
+  rw [bilSum_apply]
+
+end
 
 theorem up_cov (P : ProductFacts M) {F : Bil M} (h : Cov P F) : Cov P (up P F) := by
   intro a x y
