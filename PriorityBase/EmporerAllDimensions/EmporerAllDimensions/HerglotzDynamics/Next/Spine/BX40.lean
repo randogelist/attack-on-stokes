@@ -86,7 +86,7 @@ theorem error_estimate (D d n : ℕ) (r R : ℝ) (f p : ℂ) (a : ℕ → ℂ)
   have hj : ‖s‖ ≤ coeffError d n * jetSum r n := by
     unfold jetSum
     rw [Finset.mul_sum]
-    exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun j hj =>
+    exact (norm_sum_le (Finset.range (n+1)) a).trans (Finset.sum_le_sum fun j hj =>
       hc j (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)))
   calc
     ‖f-p‖ = ‖s + ((f-p)-s)‖ := by rw [add_comm, sub_add_cancel]
@@ -123,13 +123,17 @@ structure Square where
   boundary : Set ℂ
   f : ℂ → ℂ
   poly : ℕ → ℂ → ℂ
+  vertices : ℕ → Finset ℂ
   vertex : ℕ → ℂ → ℂ
   chord : ℕ → ℕ → ℂ → ℂ
   meshCost : ℕ → ℕ → ℝ
   wind : ℕ → ℕ → ℤ
   zeros : ℕ
-  vertex_mem : ∀ h z, z ∈ boundary → vertex h z ∈ boundary
-  approx : ∀ n, 1 ≤ n → ∀ z ∈ boundary, ‖f z - poly n z‖ ≤ error D d r R n
+  vertex_mem : ∀ h z, z ∈ boundary → vertex h z ∈ vertices h
+  on_boundary : ∀ h u, u ∈ vertices h → u ∈ boundary
+  local_estimates : ∀ n, 1 ≤ n → ∀ z ∈ boundary, ∃ a : ℕ → ℂ,
+    ‖(f z - poly n z) - ∑ j ∈ Finset.range (n+1), a j‖ ≤ tail D d r R n ∧
+    ∀ j ≤ n, ‖a j‖ ≤ coeffError d n * (4*r)^j
   mesh_small : ∀ n, 1 ≤ n → ∀ δ : ℝ, 0 < δ → ∃ h, 1 ≤ h ∧ meshCost n h < δ
   variation : ∀ n h, 1 ≤ n → 1 ≤ h → ∀ z ∈ boundary,
     ‖poly n z - poly n (vertex h z)‖ ≤ meshCost n h
@@ -142,10 +146,15 @@ structure Square where
 namespace Square
 variable (S : Square)
 
+theorem approx (n : ℕ) (hn : 1 ≤ n) (z : ℂ) (hz : z ∈ S.boundary) :
+    ‖S.f z - S.poly n z‖ ≤ error S.D S.d S.r S.R n := by
+  obtain ⟨a, ht, hc⟩ := S.local_estimates n hn z hz
+  exact error_estimate S.D S.d n S.r S.R (S.f z) (S.poly n z) a ht hc
+
 def radius (n h : ℕ) := error S.D S.d S.r S.R n + S.meshCost n h
 
 def clear (n h : ℕ) : Prop :=
-  ∀ z ∈ S.boundary, S.radius n h ^ 2 < ‖S.poly n (S.vertex h z)‖ ^ 2
+  ∀ u ∈ S.vertices h, S.radius n h ^ 2 < ‖S.poly n u‖ ^ 2
 
 def passes (n h : ℕ) : Prop :=
   1 ≤ n ∧ 1 ≤ h ∧ S.clear n h ∧ 1 ≤ S.wind n h
@@ -159,7 +168,7 @@ theorem wind_exact {n h : ℕ} (hn : 1 ≤ n) (hh : 1 ≤ h) (hs : S.clear n h) 
   have hc : S.radius n h < ‖S.poly n (S.vertex h z)‖ := by
     apply lt_of_not_ge
     intro hle
-    exact (hs z hz).not_ge (pow_le_pow_left₀ (norm_nonneg _) hle 2)
+    exact (hs _ (S.vertex_mem h z hz)).not_ge (pow_le_pow_left₀ (norm_nonneg _) hle 2)
   refine segment_ne_zero _ _ _ _ ?_ ?_ hc t ht hu
   · rw [← sub_add_sub_cancel (S.f z) (S.poly n z) (S.poly n (S.vertex h z))]
     exact (norm_add_le _ _).trans (add_le_add he (S.variation n h hn hh z hz))
@@ -177,18 +186,17 @@ theorem complete (hpos : 0 < S.zeros) (η : ℝ) (hη : 0 < η)
     ((tendsto_order.1 hd).2 (η/3) (by positivity))).exists
   obtain ⟨h, hh, hδ⟩ := S.mesh_small n hn (η/3) (by positivity)
   have hc : S.clear n h := by
-    intro z hz
-    have hu := S.vertex_mem h z hz
-    have h1 := norm_add_le (S.f (S.vertex h z) - S.poly n (S.vertex h z))
-      (S.poly n (S.vertex h z))
+    intro u hu'
+    have hu := S.on_boundary h u hu'
+    have h1 := norm_add_le (S.f u - S.poly n u) (S.poly n u)
     rw [sub_add_cancel] at h1
     have hmin := hm _ hu
     have h2 := S.approx n hn _ hu
-    have h3 := S.variation n h hn hh z hz
+    have h3 := S.variation n h hn hh u hu
     have hn0 := (norm_nonneg _).trans h2
     have hm0 := (norm_nonneg _).trans h3
     have hr : 0 ≤ S.radius n h := add_nonneg hn0 hm0
-    have hl : S.radius n h < ‖S.poly n (S.vertex h z)‖ := by
+    have hl : S.radius n h < ‖S.poly n u‖ := by
       unfold radius
       linarith
     nlinarith

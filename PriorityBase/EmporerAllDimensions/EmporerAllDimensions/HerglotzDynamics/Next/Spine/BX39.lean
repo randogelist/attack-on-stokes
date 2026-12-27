@@ -76,7 +76,7 @@ theorem running_le (i N : ℕ) : C.running i N ≤ C.count i := by
 
 theorem running_eventually (i : ℕ) : ∀ᶠ N in atTop, C.running i N = C.count i := by
   obtain ⟨hb, hr⟩ : C.count i ≤ C.cap i ∧ (C.count i = 0 ∨ C.realized i (C.count i)) :=
-    highest_spec _ _
+    highest_spec (C.cap i) (C.realized i)
   by_cases hz : C.count i = 0
   · exact Filter.Eventually.of_forall fun N =>
       le_antisymm (C.running_le i N) (by rw [hz]; exact Nat.zero_le _)
@@ -100,7 +100,8 @@ theorem sound (i : ℕ) (hp : 0 < C.count i) :
 theorem cover (z : ℂ) (hs : C.stripZero z) (hz : z.re ≠ 1/2) :
     ∃ i, 0 < C.count i := by
   obtain ⟨i, hi⟩ := C.disks z hs hz
-  exact ⟨i, le_highest (P := C.realized i) (C.cap_pos i) hi⟩
+  have hp : 1 ≤ C.cap i := C.cap_pos i
+  exact ⟨i, le_highest (P := C.realized i) hp hi⟩
 
 def location : LocationData where
   marked := C.marked
@@ -117,16 +118,23 @@ theorem rows_mono : ∀ j N M, N ≤ M →
   intro j N M hNM h
   cases j with
   | zero =>
-    simp [LocationData.rows] at h ⊢
-    obtain ⟨z, hz, hl⟩ := h
-    exact ⟨z, hz, hl.trans_le (mul_le_mul_of_nonneg_right
-      (Nat.cast_le.mpr hNM) (abs_nonneg _))⟩
+    rw [LocationData.rows] at h ⊢
+    split at h
+    · rename_i hs
+      obtain ⟨z, hz, hl⟩ := hs
+      apply if_pos
+      exact ⟨z, hz, hl.trans_le (mul_le_mul_of_nonneg_right
+        (Nat.cast_le.mpr hNM) (abs_nonneg _))⟩
+    · contradiction
   | succ j =>
-    simp [LocationData.rows] at h ⊢
+    rw [LocationData.rows] at h ⊢
     have hu : C.location.traceValue (Nat.unpair j).1 N ≤
         C.location.traceValue (Nat.unpair j).1 M :=
       Nat.cast_le.mpr (C.running_mono _ hNM)
-    exact h.trans_le hu
+    split at h
+    · rename_i hs
+      exact if_pos (hs.trans_le hu)
+    · contradiction
 
 end DiskCertificates
 end EmporerAllDimensions.HerglotzDynamics.Cross.Next
