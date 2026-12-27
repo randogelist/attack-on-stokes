@@ -87,7 +87,7 @@ private theorem stagePick_expansion :
       congr 1
       · refine prod_congr rfl ?_
         intro l hl
-        have hle : l.val ≤ j.val := mem_Iic.mp hl
+        have hle : l.val ≤ j.val := (show l ≤ j from Finset.mem_Iic.mp hl)
         rw [extracted, if_pos (Nat.lt_succ_of_le hle)]
         exact stageBase_step A j y (σ l)
       · refine prod_congr rfl ?_
@@ -135,12 +135,12 @@ private theorem stagePick_singleton (k : Fin n) (hk : k ∈ Iic j) :
     rw [if_neg hlk]
     by_cases hlj : l = j
     · subst l
-      have hle : k.val ≤ j.val := mem_Iic.mp hk
+      have hle : k.val ≤ j.val := (show k ≤ j from Finset.mem_Iic.mp hk)
       have hlt : k.val < j.val := lt_of_le_of_ne hle (fun h => hlk (Fin.ext h.symm))
       rw [if_pos (mem_Iic.mpr (le_refl j)), Equiv.swap_apply_right, extracted, if_pos hlt] <;> rfl
     rw [Equiv.swap_apply_of_ne_of_ne hlk hlj, extracted]
     by_cases hl : l ∈ Iic j
-    · have hle : l.val ≤ j.val := mem_Iic.mp hl
+    · have hle : l.val ≤ j.val := (show l ≤ j from Finset.mem_Iic.mp hl)
       have hlt : l.val < j.val := lt_of_le_of_ne hle (fun h => hlj (Fin.ext h))
       rw [if_pos hl, if_pos hlt] <;> rfl
     · have hlt : ¬ l.val < j.val := fun h => hl (mem_Iic.mpr h.le)
