@@ -249,15 +249,17 @@ theorem domination (x : GraphState V h) :
   apply (pow_le_pow_left₀ (bot_le : (0 : ℝ≥0∞) ≤ _) (G.charge_le (G.upper h x t)) 2).trans_eq
   rw [← ENNReal.ofReal_pow (sq_nonneg _), ← pow_mul]
 
-/- Unpack the two product projections before using the evolution law.
-This keeps definitional reduction of L² representatives out of causality. -/
+/- Project the explicit output pair. Direct reflexivity on the first
+projection can force a comparison of the two different slab measures. -/
 omit [CompleteSpace V] in
 private theorem cut_initial (hr : 0 < r) (le : r ≤ h) (x : GraphState V h) :
-    (restrictState hr le x).fst = x.fst := rfl
+    (restrictState hr le x).fst = x.fst :=
+  WithLp.toLp_fst (p := 2) (x.fst, restrictForce hr le x.snd)
 
 omit [CompleteSpace V] in
 private theorem cut_force (hr : 0 < r) (le : r ≤ h) (x : GraphState V h) :
-    (restrictState hr le x).snd = restrictForce hr le x.snd := rfl
+    (restrictState hr le x).snd = restrictForce hr le x.snd :=
+  WithLp.toLp_snd (p := 2) (x.fst, restrictForce hr le x.snd)
 
 omit [CompleteSpace V] in
 private theorem cut_raw (ν : MMSM.RealViscosity) (hr : 0 < r) (le : r ≤ h)
