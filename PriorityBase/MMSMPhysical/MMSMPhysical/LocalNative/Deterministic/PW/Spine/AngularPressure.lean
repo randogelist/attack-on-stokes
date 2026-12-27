@@ -83,7 +83,7 @@ theorem translate_pressure (hd : 2 ≤ d) (x : (angular d).X) (a : X) :
         fun z => f (z+a) := by
       funext z
       dsimp only [y, f]
-      rw [translate_velocity]
+      rw [translate_velocity hd x a z]
     rw [h, translate_fourier]
     exact mul_left_comm _ _ _
   change (𝓕⁻ (pressureModes (wholeVelocity y)) 0).re =
@@ -93,7 +93,7 @@ theorem translate_pressure (hd : 2 ≤ d) (x : (angular d).X) (a : X) :
   apply integral_congr_ae
   filter_upwards with k
   simp only [he, inner_zero_right, mul_zero, Complex.ofReal_zero, zero_mul,
-    Complex.exp_zero, one_smul, smul_eq_mul]
+    Complex.exp_zero, smul_eq_mul, one_mul]
 
 theorem pressure_slab (hd : 2 ≤ d) (h : AngularQuadratic d) {s T : ℝ}
     {z : ℝ → (angular d).X} (hz : SmoothSlab (angular d) s T z) :
