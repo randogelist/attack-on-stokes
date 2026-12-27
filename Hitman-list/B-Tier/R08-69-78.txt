@@ -1,0 +1,518 @@
+ROUND 8 | #69–78 | 27 December 2026 01:30 CET | paper-level B-Tier
+Ten active endpoints: exact public definitions and historical B-Tier checked against
+61-80.txt, R07-68-77.txt, R07-78-88.txt and earlier chains. LTS pages: all ten
+"No verified solution yet", agents on it now 0 each. Both exact root paths
+proofs/<id>.lean and disproofs/<id>.lean absent upstream main for all ten.
+Exact-ID/title open PR searches yielded only descendants/reductions, not full roots:
+#69 289059 (R2); #70 368035/366726 (R1.H1);
+#71 290904/288728 (R1.H2 descendants); #72 288791 (R1);
+#73 251635/352874/159098 (R2.H1 descendants);
+#74 106655/106561/342835/277995/292467 (R1 steps/R2);
+#75 358802/296510/291940 (R2/R3 incl R3.H1);
+#76 291920 (R1); #77 292524 (R1); #78 291808 (R1).
+All matching changed-file manifests inspected; reductions do not count as submitted
+full roots. No new Lean runs, no CI, no lease, no submission, frozen MMSM unchanged.
+These calculations are proofs on paper and exact finite replays, not native certificates.
+
+====================================================================
+
+#69 — Babai–Seress: updated literature boundary and constructive field-word receiver
+Exact endpoint: https://lefttosolve.com/p/BabaiSeressConjectures.babai_seress_conjecture
+NEW external slice: Bucić–He–Kučerák, Hexagon 2612.04299v2 (19 Dec), Theorem 1
+https://hexagonmath.org/pdf/2612.04299v2 claims one absolute C for ALL generators
+of A_n, diam≤n^C, plus S_n by Schreier. This supersedes research restricted to
+involution or short support in alternating groups if source accepted. External
+formalization: https://github.com/mbucic4/polynomial-diameter-palomar/blob/9834e442632f/Solution.lean
+(blob e94bc4a899e00d0050bb2c9ae84b88ae091b3f6a), exact
+Babai.diameter_in_group_order quantifies a single real C>0 before n≥3 and all
+generating S, with natural-log order bound. Papex reports comparator and default
+kernel acceptance (with other reruns; no separate lake build, no independent
+human review, comparator against repository Challenge, not our LTS root):
+https://papex.org/problems/babai-diameter-conjecture-alternating-groups.
+We inspected actual theorem types; this is EXTERNAL evidence, not our CI.
+GroupDiam is maximum over connected undirected Cayley graphs; uniform exponent
+can be rounded up (log|A_n|>1), and isomorphism of groups transports all sets
+and word lengths. Finite sporadics absorbed by increasing exponent. Established
+Pyber–Szabó bounded-rank result https://arxiv.org/abs/1005.1858 plus CFSG means
+the outstanding middle is uniform unbounded-rank classical groups (types
+A, twisted A, B,C,D, twisted D); no claim these multiple routes are solved.
+The new manuscripts are not independently reviewed here. We do NOT count the
+integer-log-only R1.H2 reformulation as substantive one-WX, nor combine the
+unresolved classical families into a Strong label.
+
+New native-paper field-word receiver, PSL_n(F_q), n≥3, q=p^f. Fix basis.
+Suppose short-word access length L to adjacent forward/backward unit
+transvections T_{i,i+1}(1),T_{i+1,i}(1), and one T_12(α) with F_p(α)=F_q
+(no α needed f=1). Signed Weyl swaps T_ij(1)T_ji(−1)T_ij(1) conjugate these
+to any ordered roots, inverses correct signs, cost O(nL). Exact identities
+T_ij(a+b)=T_ij(a)T_ij(b), [T_ik(a),T_kj(b)]=T_ij(ab) for third k allow a
+depth D arithmetic expression to be implemented with length 4^D O(nL).
+For coefficients in F_p use balanced binary divide-and-conquer
+c=c_low+2^m c_high; 2^m has depth O(log m) by balanced products and the
+coefficient recurrence gives O(log log(2p)). Horner replaced by balanced
+polynomial evaluation in α (powers by balanced products) gives depth
+O(log f+log log(2p))=O(log log(2q)). Thus arbitrary transvections cost
+O(nL(log(2q))^C0) for absolute C0; Gaussian elimination ± swaps and diagonal
+determinant-one pairs (constant many elementary transvections each) use O(n²),
+so diameter ≤O(n³L(log(2q))^C0). Uniform rank/field, but seed not obtained
+for arbitrary generating sets. Exact elementary Steinberg relation, not
+assumed general group growth.
+
+New literature strengthening: Jezernik–Miščič Thm 1.3, preprint 23 Dec
+https://arxiv.org/html/2612.39918v1, fixed support codimension s for a
+nonidentity element in a symmetric SL_n(q) generating set gives
+(n log q)^C(s) bound; eigen-space nonscalar variant Remark 6.12. If such word
+has length L, enlarge S by it and inverse, pay at most max(1,L).
+Project from full SL preimage to PSL. New spectral-factor sufficient seed:
+fixed d,s,b, q≤n^b, D=lcm(1,…,d). Suppose a polynomial-length word x
+has all but ≤s generalized eigenspace dimensions (counted over closure)
+with eigenvalues in F_{q^D}, and at least one eigenvalue external.
+M=(q^D−1)p^{ceil(log_p n)} ≤ q^{D+1}n kills both those eigenvalues and all
+Jordan blocks; external eigenvalues remain non1 since multiplication by the
+p-power preserves their prime-to-p order. x^M is nonidentity with support≤s,
+n>s implies nonscalar, polynomial-word length. The new bounded-support result
+receives this slice. Remaining: produce such a word uniformly without assumed
+spectral seed or small-field relation, and analogous other classical types.
+No full root closure.
+
+====================================================================
+
+#70 — Chern affine: quaternionic and high-rank spin Euler vanishing
+Exact endpoint: https://lefttosolve.com/p/wp-chern-s-conjecture-affine-geometry
+For any flat associated oriented real algebraic representation of Sp(p,q),
+standard complex W=C^{2n} has equivariant antilinear J²=−1. Primitive exterior
+power V(ω_j)=ker(symplectic contraction in Λ^j W) has induced antilinear map
+J_j with square (−1)^j. Contraction kernel is stable (form is preserved by J
+up to conjugation/sign). In tensor product for λ=Σa_jω_j, unique highest
+Cartan constituent multiplicity 1 is J-stable (conjugate type same), with
+square (−1)^(Σj a_j). If odd exponent, Schur implies quaternionic type, no
+absolutely real form: any corresponding real irreducible has invariant
+complex structure so Euler equals top Chern class, zero by flatness.
+If even exponent, λ in type C root lattice (integral coordinates with
+even sum); zero weight exists, so torus restriction of Euler vanishes
+(R5 rational maximal-compact injection). All reducible cases by Whitney and
+rank-one trivial Euler. Positive scalar/finite-center adjustments as R5.
+Thus all Sp(p,q) real algebraic holonomy subquotients kill real Euler.
+
+Spin(p,q) for p+q=N odd≥11 (B_m m≥5) or even≥14 (D_m m≥7).
+Rational maximal compact cohomology same as SO(p)×SO(q) under finite cover.
+For equal rank, regular sequence quotient from complex invariant polynomials
+has top degree dim G/K=pq (R7); if p=2a+1,q=2b+1 then m=a+b+1,
+Pfaffian restriction zero, degrees 2,4,…,2m−2 restrict to symmetric
+polynomials in squared torus roots, common zero only origin. Quotient top
+cohomological degree 2[m(m−1)−a(a+1)−b(b+1)]=4ab≤pq.
+Any associated real rank>pq has zero Euler. For B_m all fundamentals
+besides vector and spin are exterior powers dimension≥N(N−1)/2; spin
+2^m>m(m+1)≥pq. For D_m analogous halfspin dimension2^{m−1}>m²≥pq.
+Traceless symmetric degree2 of vector dim N(N+1)/2−1>pq; highest-weight
+monotonicity then eliminates every nontrivial complexified irreducible
+besides vector. Non-absolutely-real type has invariant J; vector
+pseudo-orthogonal Euler vanishes by invariant Pfaffian (R4); trivial factors
+kill Euler. Spin*(2m), m≥7, equal-rank K covering U(m) top m(m−1), same
+dimensions, standard has quaternionic type. SO*(2m) itself ALL m≥3:
+integer coordinates force final Dynkin coeffs same parity. Besides vector,
+a_j>0 (2≤j≤m−2) or a1≥2 gives above rank lower bound; both spin coeffs odd
+dominates ω_(m−1)+ω_m dim binom(2m,m−1), positive even dominates 2ω spin
+dim ½binom(2m,m); both >m(m−1) for m≥3. m2 top2, any nontrivial 2D
+complex Spin4 standard of one SL2 factor does not descend diagonal
+(−1,−1); m1 compact torus flat Chern–Weil. Thus these families vanish.
+CW source https://webhomes.maths.ed.ac.uk/~v1ranick/papers/dupont2.pdf.
+No claim standard split E7, general symplectic or arbitrary affine
+holonomy is covered; low-rank spin covers not asserted. Chern root still open.
+
+====================================================================
+
+#71 — Mersenne squarefreeness: cofinal least-prime-factor enhancement by covering + Linnik
+Exact endpoint: https://lefttosolve.com/p/wp-are-all-mersenne-numbers-of-prime-index-square-free
+Ford–Green–Konyagin–Maynard–Tao: https://ford126.web.illinois.edu/wwwpapers/primegaps2.pdf
+§3 deduction after Thm 2 constructs residue classes for all primes ℓ≤Cx
+covering consecutive length U≫x log x log_3 x/log_2 x (eq 3.1,
+lines of proof following the smooth-number bound). Restrict to parity
+not covered by ℓ=2, parameterize as 2k+c to obtain consecutive length
+≥floor(U/2) covered by transformed odd-prime residue classes. CRT
+complement is nonempty periodically: choose a different class per ℓ.
+Translate to the last uncovered integer before that interval; all classes
+now NONZERO, cover [1,L], L≥floor(U/2). Specify prime index q by
+q≡−(2a_ℓ)^−1 mod ℓ for each transformed nonzero covering class a_ℓ;
+force q>Cx via auxiliary prime P∈(2Cx,4Cx), q≡P−1 mod P. All residues
+reduced. Linnik https://arxiv.org/abs/0906.2749 yields q≤
+(P∏_{ℓ≤Cx,ℓ odd}ℓ)^O(1), so log q=O(x), q→∞.
+Then every 2kq+1, 1≤k≤L, composite (divisor ℓ≤Cx strictly smaller).
+All prime divisors r of M_q=2^q−1 are r=2kq+1 for q odd prime.
+Consequently along cofinal q,
+P^−(M_q) ≫ q log q log_2 q log_4 q/log_3 q.
+Also ω(M_q)≤q log2/log(2qL), all squarefree-kernel D factors similarly.
+This is different from R7 density-one and improves the cofinal scale;
+does not rule out a single squared large prime. Strong WX71 (no
+odd-prime conductor order plateau) retained, no full squarefree claim.
+
+====================================================================
+
+#72 — coprime amicable: extend two-prime-sum exclusion to 1000-smooth q−1
+Exact endpoint: https://lefttosolve.com/p/wp-are-there-any-pairs-of-relatively-prime-amicable-numbers
+Assume q odd prime, q−1 has all prime factors≤1000. Odd–odd S=2^r q^s
+and opposite parity S=3^r q^s, as R6/R7. Zsigmondy and R7 LTE n=4
+reduce higher blocks to n=e+1 odd prime dividing q−1 or n=4; for
+opposite parity use Hagis a=2A²,b=B²,(6,AB)=1, and n odd prime.
+For pure Φ_n(p)=q^v,v≥2 Bugeaud–Mihailescu Lemma 3
+https://journals.msp.org/mscand/article/download/659/658#page=4
+(given any prime divisor of v as the power exponent) shows every
+unknown block outside known exceptions has p≥10^6 and n≥29.
+For fixed q,n let v0 first such unknown block and p0≥P0=10^6.
+Monotonicity and p^(n−1)≤Φ_n(p)≤p^(n−1)/(1−1/P0) imply for
+later v: 1/p≤(1−1/P0)^−1/(n−1) P0^-1 q^{−(v−v0)/(n−1)}.
+Deficits 1−p^(n−1)/q^v<1/p. Sum all unknown blocks for this n
+≤(1−1/P0)^−1 P0^-1[1+(n−1)/log q] by geometric series.
+Since n≤B=1000 and number of n≥29 dividing q−1 at most both B
+and log q/log29, total unknown deficit across all n<.0013.
+Known v=1 forces p|q−1, p,n prime≤1000. n=4 non-Fermat v=1,
+p=2^k−1 with k prime≤1000 by R7 Zsigmondy. Include known v≥2
+exception (q,p,n,v)=(11,3,5,2). Exact exhaustive BigInt enumeration
+over these parameters and filtering q−1 smooth (overincludes composite
+q and p in n4) yields 285 rows, all distinct q, max q
+9444732965601851473921. Two independent replays matched.
+Replay https://github.com/randogelist/attack-on-stokes/blob/a7998e7ba4f64f863c500772b6f702dfd76adf1a/Hitman-list/B-Tier/R08-72-smooth-support-replay.js.
+Thus every non-Fermat q has at most one known higher block ratio>2/3.
+If unknown blocks exist then q≥59, exponent-one reciprocal bound
+q/(q−1)−1/2<.518. Total additional decrease <.5193<2/3, contradicts
+A_ratio+B_ratio=1. If no unknown blocks and known one use R7; if no
+known block, total decreases bounded by reciprocal sum plus .0013 <1,
+also contradiction. Fermats covered R6. Opposite parity support {3,q}:
+pure known block p≥5 deficit<.2, unknown pure deficits<.0013;
+mixed p²+p+1=3q^v sum≤2/5+1/18 as R7, total <.657<2/3 required.
+q5 impossible by odd primitive order, q3 degenerate prior pure support.
+Full 1000-smooth cut closes these support families without needing proof
+of full Nagell–Ljunggren. STRONGER extension: allow AT MOST ONE distinct
+prime >1000 in q−1, of arbitrary size and exponent. Bugeaud–Mihailescu
+Lemma3 gives p≥2v+1 for any exponent v≥2 outside known exceptions.
+For a=(n−1)/log q, v≥a log p, so p0≥2a log P0, hence per-n
+unknown total ≤(1−1/P0)^−1(1+a)/p0
+≤(1−1/P0)^−1[10^-6+1/(2log10^6)]<.037.
+For the sole n>1000 add .037 to .0013 for small n.
+Known v1 base p>1000 must equal the unique large divisor of q−1;
+at most one n by strict monotonicity of Φ_n(p), deficit<.001.
+n4 v1 high Mersenne base unique from q=(p²+1)/2, deficit<.001.
+Low p table of all odd primes p,n≤1000 without smoothness filtering,
+n4 small Mersenne p≤1000, and known q11 exception: 27894 rows ALL
+distinct q (max 2987 digits, <1000^1000). Additional low p,n>1000
+requires n the sole large divisor; at most one p. Collision with
+small table requires 3^(n−1)≤1000^1000, so n≤7000. Tested all
+low p, prime n∈(1000,7000] with Φ_n(p)≤max table q:
+6884 tests, ZERO collision. Independently matched:
+https://github.com/randogelist/attack-on-stokes/blob/efb66c861717ce77688ea6b3181e54c16950077b/Hitman-list/B-Tier/R08-72-one-large-prime-replay.js.
+Thus at most one low known block overall plus high known deficits<.002.
+If large divisor present q>2000; odd–odd exponent-one tail<.501,
+unknown+high <.0403, combined <.5413<2/3 contradicts even allowing
+one low known block. If none low known, same bound <1. Opposite
+parity low known p≥5 deficit<.2, high known <.002, unknown<.0383,
+mixed 3q^v sum for q>2000 <.014, total far below2/3.
+Arbitrary common sum support and at least two large prime factors
+of q−1 remain open; no unrestricted disproof. More general budget
+Σ_{n≥29 prime|q−1} min(1.000002·10^-6(1+(n−1)/log q),.037)
+can be used whenever number of known higher blocks independently
+controlled. No assumption of the full NL conjecture.
+
+====================================================================
+
+#73 — Kourovka 20.51: NEW externally checked Strong cyclic carrier, all t≤10^6 checked
+Exact endpoint https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51
+Upstream R2: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Kourovka.20.51.kourovka_20_51.R2.lean
+R2.H2 source https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Kourovka.20.51.kourovka_20_51.R2.H2.lean
+(blob 8ddd894837a36636ec669fb714eea6e847e6fc89), publicly checked by Lean:
+https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H2.
+H2 gives odd-order nonabelian G=(Z/N)⋊C_d with d+(N−1)/d conjugacy
+classes whenever odd d,N>1, unit u^d=1 mod N, 1−u^i units for 0<i<d.
+R2 capstone uses this for prime t and direct products (base9 realized
+by d3,N19,u7), giving every odd t>3. H1 is open:
+https://lefttosolve.com/p/Kourovka.20.51.kourovka_20_51.R2.H1.
+Exact arithmetic equivalence to H1 (paper): units condition iff each
+prime ℓ|N has d|(ℓ−1). Necessity: reduction u modℓ exact order d.
+Sufficiency: each ℓ odd, d|(ℓ−1); lift an order d element to ℤ/ℓ^e
+via cyclic units or Hensel (d unit modℓ); CRT. It forces N≡1 mod d,
+so floor division exact. Hence sole sufficient residual
+WX73-CYCLIC:
+∀ prime t>3, ∃ odd integer 3≤d<t,
+∀ prime ℓ | (1+d(t−d)), ℓ≡1 mod d.
+This is NOT equivalent to the full group realization conjecture; it
+implies it via the checked R2.H2. No native compile here.
+
+Exact finite replay all 78,496 prime t 5..1,000,000: zero misses;
+231,583 d candidates tested, 11,450 accepted minimal d composite,
+largest minimal d=109 at t588061, max accepted N=89474159.
+Complete trial division up to sqrt(N); all products <2^53 exactly.
+This certifies the strict cyclic kernel route, unlike prior elementary
+abelian factors condition ℓ^e≡1 mod d. Two independent runs matched.
+https://github.com/randogelist/attack-on-stokes/blob/309d7c319ffea698750463f0d922592b4cfbc6af/Hitman-list/B-Tier/R08-73-cyclic-carrier-replay.js.
+Finite d cannot cover all primes asymptotically (below). No unbounded
+carrier existence proof. New Strong (external verified reduction), not A-Tier,
+not StrongStrong.
+
+New density restraint for fixed coprime CYCLIC complement d in broader
+abelian-kernel semidirect class-count model from R7: exact action-order
+variables M_r for r|d,r>1, each ℓ^e||M_r satisfies ℓ^e≡1 modr.
+For prime target t, M1=1; put δ_r=1/φ(r), Δ=Σδ_r. Unique M_r=a b
+with a supported only on ℓ≡1 modr, b squarefull (other primes exponent≥2).
+AP Mertens plus Σ_squarefull 1/b finite gives
+Σ_{M≤X admissible}1/M≪_r(log X)^δ_r. Product ≤dX by R7 Jordan formula.
+Take largest M_r. All small ≤X^{1/(2s)} gives O_d(X^.5), s=#r.
+Fix other variables product P; M_r≤Y=dX/P with Y≥X^{1/(2s)};
+t=(AM_r+B)/d, A>0,B>0 and coeffs≤X^O_d(1). Uniform sieve bounds
+admissible M with prime t: b>√Y tail O(Y^.75); b≤√Y put Z=Y/b.
+Omit 0 modℓ for ℓ not 1 modr, omit root of Ab a+B modℓ for primality,
+away from primes dividing ABdrb; dimension κ=2−δ_r, exceptional
+coefficient Euler factors cost ≤(loglog X)^C. Standard Selberg
+truncation z=Z^(1/12) (CRT error O(z^6)), Mertens AP, lower
+denominator ≫log^κ z/(loglog X)^C. Small t≤z contribute O(z).
+Summing b (reciprocal sum finite and Σ_{b≤√Y}b^−1/2≪logY) gives
+≪Y(loglog X)^C/(log X)^κ + O(Y^.75 polylog).
+Harmonic sums over other variables then give #realized prime t≤X
+≪_d X(loglog X)^C/(log X)^(2−Δ). Error lower order as Y≥X^c.
+In particular d=15 has Δ=7/8, prime density zero despite substantial
+finite coverage. All fixed odd prime-power d likewise Δ<1.
+For the STRICT H1 Frobenius chain, even simpler Δ=1/φ(d)<1 for any
+fixed d (only one variable), so no finite collection can suffice.
+No uniform estimate for growing d, no bound for Δ≥1 in broader model.
+
+====================================================================
+
+#74 — Erdős829: rank-sensitive Legendre constraints for cube representations
+Exact endpoint https://lefttosolve.com/p/Erdos829.erdos_829
+Write x=g x0,y=g y0 primitive, n_g=n/g³, s=x0+y0,
+t=x0²−x0 y0+y0². Inert prime p≡2 mod3 cannot divide t
+(Eisenstein primitivity R7). For odd inert p|n_g, p|s and x0 not
+divisible p; t≡3x0² modp, so (3t/p)=+1.
+Each split prime q|n_g lies wholly in s or t (gcd(s,t)|3).
+Write t=3^ε∏_{q split}q^{e_q z_q}, ε∈{0,1},
+e_q=v_q(n_g), z_q∈{0,1}. Once g,t fixed, s=n_g/t and
+(x0−y0)²=(4t−s²)/3 determine at most two ordered pairs.
+Thus fixed g bound 4·2^ω_split (no orientation factor).
+Permanent inert rows p≥5 with v_p(n) not divisible3 always remain
+for any g, and permanent split columns q with v_q(n)=1.
+A_{p,q}=[(q/p)=−1] over F₂. Exact Legendre constraints
+Σ_{q split, e_q odd} A_{p,q} z_q + [(3/p)=−1]ε = [(3/p)=−1].
+Fix ε and nonpermanent z: rank R on permanent columns bounds
+possibilities 2^{ω_split(n_g)−R}. Hence r(n)≤4 τ(M)2^{ω_split(n)−R}
+where M³ maximal cube factor. For cube-free n take ALL odd-exponent
+split columns, rank R, gives r(n)≤4·2^(#split_even+#split_odd−R);
+if additionally 3∤n factor2. This gives genuine polylog bound when
+rank deficiency (including even columns) plus log τ(M)=O(loglog n),
+even if split support unbounded.
+Alternative eliminate τ(M) using R7 product. For fixed ε and all
+nonpivot t-exponents, constraints determine R permanent binary pivots.
+Each absent weight1/present2 changes from summed3 to at most2.
+R7 unit/orientation count weighted by admissible t then yields
+r(n)≤4(2/3)^R ∏_{q split}(1+2ceil(v_q(n)/3)).
+Take min of both bounds. Nonempty unbounded-rank slice: arbitrary
+distinct split q_j, choose distinct inert p_i≡1 mod4 and 2 mod3
+with (q_j/p_i)=(-1)^{δij} by reciprocity, CRT and Dirichlet;
+n=∏p_i ∏q_j squarefree, no factor3, A identity. Thus r(n)≤2
+even for arbitrarily many split primes, not asserting existence
+of a representation. Optional additional constraints for split
+p assigned z_p=0: same (3t/p)=1 by p|s.
+Source Eisenstein UFD already in R7:
+https://pi.math.cornell.edu/~hatcher/TN/Algebraic%20Theory%20of%20Quadratic%20Numbers%2C%20Trifkovic%2C%202013.pdf#page=31.
+Remaining general low-rank and even-split carriers, cube factors;
+no uniform polylog for all n. The externally checked R1.H1
+merely converts integer count bound to Big-O; H2 is restatement
+of the full arithmetic conjecture, not substantive Strong.
+
+====================================================================
+
+#75 — Gold partition: weighted boundary improves the module threshold
+Exact endpoint https://lefttosolve.com/p/wp-gold-partition-conjecture
+Notation R7: chain module C length m, all exterior D below, U above,
+I incomparable to every C; i=|I|≥1,d0=|D|+|U|. J_x=#C prior to x,
+F(k)=P(J_x≤k). Conditional central interleaving bounds slot k by
+β(m,k)=binom(m,k)(k/m)^k(1−k/m)^(m−k) (mixture of Binomial),
+interior median 2..m−2 gives Gold as R7. For m≥7 the slot1 bound
+t≤β(m,1)≤(6/7)^6<2/5. If Gold fails and median 1, set a=F(0)<1/2,
+b=F(1)>1/2,t=b−a. Comparing x with first two C vertices, BOTH
+orders failing forces b>2a and a<2b−1, hence a+2t>1. Indeed
+A then B for nested A⊂B succeeds iff b≤2a and a+b≥1; B then A
+succeeds iff a≥2b−1 and a+b≤1. If a+b≤1 and B fails, a<2b−1;
+assuming b≤2a would force b>2/3 and a+b>1. If a+b≥1 and A fails,
+b>2a; assuming a≥2b−1 forces b<2/3 and a+b<1.
+Then 2a+1.5t>2−2.5t>1. Symmetric at median m−1; median0/m
+already contributes >1 via weight2 on extremes. Thus failure forces
+for all x, 2P(J_x∈{0,m})+1.5P(J_x∈{1,m−1})>1.
+Summing x and using R7 central exchangeability, outer expected
+occupancy O, μ=(i−O)/(m+1), gives
+i<2(O+2μ)+3μ=2i−(2m−5)μ.
+But μ≥i/(m+d0+1), contradiction if m≥d0+6, d0≥1.
+Improves R7 m≥d0+7; d0=0,m≥6 by Schubr literature
+https://doi.org/10.5281/zenodo.25313100.
+Further sufficient condition independent of d0: O/i≤(m−6)/(2m−5)
+for m≥7, e.g. at most that fraction of I can occupy any outer gap.
+Thus arbitrary huge exterior allowed with enough forced central occupancy.
+Effective exterior refinement: for d∈D∪U let b_d=#I elements
+incomparable to d. In each fixed internal order, outer gap immediately
+before d∈D or after d∈U has occupancy ≤b_d and mean ≤central μ_cond
+by R7 swap injection. Average and use concavity of min:
+O≤Σ min(b_d,μ). Failure requires μ<i/(2m−5); using i=(m+1)μ+O
+contradiction whenever Σ min(b_d,i/(2m−5))≤i(m−6)/(2m−5).
+This adapts to sparse exterior incomparability regardless of raw size.
+Beta-binomial bound self-contained: uniform interleaving is merge of
+two independent uniform order-statistic samples; x of rank j in central
+I has U~Beta(j,L+1−j), J_x|U~Bin(m,U). Binomial peak β(m,k);
+β(k+1)/β(k)=[(1+1/k)^k]/[(1+1/(m−k−1))^(m−k−1)]≤1 to middle.
+Interior maximum k2: β(m,2)=2(1−1/m)(1−2/m)^(m−2) decreases
+for m>2 (log derivative negative), m6 gives80/243<1/3;
+β(m,1) decreases by log(1−1/m)+1/m<0. Hence m≥7 proof independent
+of new literature atom bounds. General rigid posets absent long
+chain module remain open.
+
+====================================================================
+
+#76 — cluster primes: sparse suffix-compatible extension and improved rare-event bound
+Exact endpoint https://lefttosolve.com/p/wp-are-there-infinitely-many-cluster-primes
+Fix finite admissible even D0 containing0, H=(log T)^5,
+Y0=ceil((log T)^100). For each odd prime ℓ≤H choose forbidden a_ℓ
+avoiding D0 (nonzero since 0∈D0). For each odd t∈[Y,2Y] (Y≥Y0),
+sieve primes q∈[Y/4,Y/2] such that q≠t−a_ℓ mod ℓ.
+If that residue=0, instead forbid1 (stronger, q>H avoids0).
+For arbitrary prescribed reduced classes one per ℓ, the dimension-one
+lower sieve on primes has local density 1/(ℓ−1), V(H)≍1/log H,
+level H³≤Y^.15<Y^(1/3); weighted moduli error
+2Σ_{m≤H³}3^ω(m)E*(Y;m) negligible by BV.
+Primary source Ford–Luca–Pomerance Lemma2.3 and Lemma2.2 Cor1
+https://ford126.web.illinois.edu/wwwpapers/lambda_range.pdf
+(their proof transfers to arbitrary reduced classes since CRT gives
+one reduced class per modulus and the same max-residue error).
+Hence ≫Y/(log Y log H) choices q, each d=t−q an allowed even gap.
+Independent uniform samples even d∈[0,2Y], discard forbidden d,
+O((log Y)^2 log H) samples: union bound covers every odd t in block.
+Across O(log T) blocks choose union size O(log³T loglogT);
+remove d>T (never needed for t≤T). Together with D0 avoids all ℓ≤H
+and has size<H, so larger ℓ also admissible. Therefore every fixed
+admissible prefix can coexist with full large-t suffix starting polylog T,
+sparse |D|≤|D0|+O(log³T loglogT).
+Conditional finite sparse seed induction: fix C≥1, choose T* sufficiently
+large so for T>T*, Y0<T,
+C(log(Y0+2))^4 + K log³T loglogT ≤ C log^4(T+2)<H.
+If every odd T≤T* has a compatible admissible cover with |D|≤C log^4(T+2)
+and 0∈D, induction yields such cover all T (use D0 at Y0; adjust by
+rounding to odd endpoints). Threshold existence only; BV constants may be ineffective and no numerical T* extracted. Seed test not computed. No proof actual
+prime gaps at p-dependent length, nor full modular compatibility unless
+finite sparse seed verified.
+
+New unconditional upper count using R6 uniform pattern sieve. Put
+T=(log x)^δ, H0=loglog x. For cluster p>T+2, all odd 3≤t≤T
+covered by D_p+odd primes. For fixed odd squarefree M and
+p>T+max prime ℓ|M, D=D_p∩[0,T] avoids p modℓ. Uniformly choose
+target class a mod M among product allowed D classes. For d∈D,
+P(gcd(a−d,M)=1)=∏_{ℓ|M}(ℓ−2)/(ℓ−1). Some a has at most
+s times this product eligible d, s=|D|. Odd target count ≍T/(2M);
+each eligible d covers ≤(1+o_M(1))T/(φ(M)log T) by fixed AP PNT,
+noneligible d only prime factors of M, ≤sω(M) hits (negligible
+if s=O(log T), otherwise required inequality already holds).
+Thus s≥(1/2−o_M(1))∏[(ℓ−1)^2/(ℓ(ℓ−2))] log T.
+Let M exhaust odd primes after T→∞, s≥(1/(2C2)−o(1))log T,
+C2=∏_{ℓ>2}(1−1/(ℓ−1)^2)=.6601618… .
+R6 uniform pattern sieve applies s=O(H0) and gives
+C(x)≤x exp(−(1/(8C2)+o(1))(loglog x)^2) upon δ=1/2
+(constant ~.18935 vs naive .125 and R7 subquadratic exponent).
+This is an unconditional paper bound using classical sieve, not a
+claim that it surpasses any stronger literature-relative Radomskii bound.
+Exact simultaneous CRT extension, adding BOTH 23 and 29 to R6
+M=4,849,845; base survivors 1,022,130. For each base class a and
+composite odd t≤301, enumerate valid d=t−q with q odd prime≤t and
+gcd(a−d,M)=1. First valid d forces any blocking pair (r,s) to lie
+in row r=d mod23 or column s=d mod29. In fixed-row branch, all valid
+d outside row must share one mod29 class (or none, then all columns
+blocked); symmetric fixed-column branch. Union bitmask over tests,
+exclude zero residues, count exact reduced pairs. Independent parent
+replay agrees: at T101 survivors 551,473,749; at T301 551,465,554
+out of φ(M)·22·28=1,021,870,080. Excluded 470,404,526 (~46.03%);
+additional 78,166,526 beyond lifted base survivors 629,632,080.
+https://github.com/randogelist/attack-on-stokes/blob/244aa8352b993149be79a00082f7685300cc2851/Hitman-list/B-Tier/R08-76-pair-CRT-replay.js.
+Necessary test for p>330 only, not count actual prime candidates.
+Actual full p-dependent coverage/cofinal existence or finite obstruction
+remains open.
+
+====================================================================
+
+#77 — Lehmer pairs: lower concentration threshold and exact adaptive certificate
+Exact endpoint https://lefttosolve.com/p/wp-are-there-infinitely-many-lehmer-pairs
+Exact score for consecutive distinct critical-line ordinates; no RH.
+R7 M=16 Q_-Q_+, inverse-square normalized nearest side weights a,b,
+P± side total, R=1−a−b. Since Q±≤a_or_b P±, M≥m implies
+ab≥m/4, R≤1−sqrt m, a,b≥l=(1−sqrt(1−m))/2. A Δ²
+=(a^−1/2+b^−1/2)^2≤4/m+4/sqrt m. For other weight u on b-side,
+score contribution AΔ² u[(1−sqrt(u/b))^−2+(1+sqrt(u/a))^−2],
+symmetric a-side. Thus total score ≤(4/m+4/sqrt m)(1−sqrt m)
+[(1−sqrt((1−sqrt m)/l))^−2+1]. At m=.94, sqrt m>.9695,
+l>.3775, R<.0305, sqrt(R/l)<.285; AΔ²<8.39, score<.757<1/1.3.
+So cofinal M_cert(x)≥.94 (same unconditional R7 finite window tail)
+suffices with uniform C=1.3>1.25, lowering .99 threshold.
+
+At midpoint x=(a_ordinate+b_ordinate)/2,r=Δ/2,
+y_γ=(r/(γ−x))² for outside ordinates. U=Σy, V=Σy²,
+score=8Σ f(y), f(y)=y(1+y)/(1−y)^2. For U<1, superadditivity
+8U≤score≤8U(1+U)/(1−U)^2; upper sharp for general discrete sets
+as all mass concentrated one exterior point. U<(sqrt5−2)/3
+(~.078689) sufficient, U<.1 necessary. Sharper with s=max y≤sqrt V:
+score≤8[U+V(3−s)/(1−s)^2].
+Exact adaptive certificate: m_k=Σy^k, s<1 and s≤m_K^(1/K)→s.
+score/8=Σ_{k≥1}(2k−1)m_k. For n≥1, truncation tail
+≤m_(n+1)[(2n+1)−(2n−1)s]/(1−s)^2.
+Finite window moments with tail bounded by
+O_k(r^{2k}[log(x+2)+log(R0+2)]R0^(1−2k)) for exterior cutoff R0≥1,
+from unconditional unit zero count. Hence finite local upper certificate
+with b≥s,b<1 can certify every strict score<.8 (strict margin; let
+window/truncation grow). Lower partial sum≥.1 rules out pair.
+Exact equivalence to cofinal adaptive moment certificates, not claiming
+a computable zero-list without a completeness provider.
+Strong WX77-MOMENT strengthened .94, or alternative exact adaptive
+cofinal certificate. No RH or #48. Unbounded occurrence remains open.
+
+====================================================================
+
+#78 — Lucas primes: uniform low-factor factorial moments and nonabelian obstruction
+Exact endpoint https://lefttosolve.com/p/wp-are-there-infinitely-many-lucas-primes
+For q∈[X,2X] prime, N_K(q)=# distinct prime factors r of L_q with
+r=2kq+1,k≤K, K≤X^A fixed A. Every fixed h:
+E_q (N_K)_h≪_(h,A)(K/log X)^h.
+Upper-sieve h+1 linear forms q,2k_iq+1 for distinct ordered k_i≤K
+as in R5: uniform bound ≪X/log^(h+1)X times singular factor
+S(k)≪_h ∏_{ℓ|D}(1+C_h/ℓ), D=2∏k_i∏_{i<j}|k_i−k_j|.
+Away D roots distinct and Euler factor 1+O_h(ℓ^−2); finitely small
+primes discarded or inadmissible. Sieve at X^c_h, residue count error
+O((h+1)^ω(d)) independent coefficients. Average factor O_h(1):
+Hölder over J=h+binom(h,2) individual k or differences, and
+F(n)^J≤∏_{p|n}(1+C'_h/p) expansion gives mean≤∏(1+C'_h/p²).
+Difference multiplicity O(K). Sum K^h, divide by prime count.
+Hence fraction with ≥h distinct factors ≤2q(log q)^(1−ε)+1
+is O_h(log^(−hε)X); all fixed factorial moments bounded at K=C log X.
+Joint dyadic boxes likewise (difference marginal O(1/max K_i,K_j)),
+and weighted h-fold elementary symmetric moment of
+1/[k log^(1+δ)(2k)] ≪_(h,δ) (log X)^−h via dyadic sum,
+k>X² deterministically small and use lower moments for cross terms.
+No positive density prime-term inference. Sieve background
+https://jtnb.centre-mersenne.org/item/?id=JTNB_2006__18_1_147_0.
+
+Exact R7 Kummer extension F_k=K(ζ_2k,α^(1/k)),K=Q(sqrt5),
+α=(1+sqrt5)/2, E_k=K(ζ_2k), Gal(F_k/E_k)=Z/k (R7 proof).
+NEW maximal abelian subfield F_k^ab=E_k for all k. In G=Gal(F_k/Q),
+H=Gal(F_k/E_k), commutators contained H. Conjugation on H by σ
+multiplies exponent by a·s mod k, where σ(ζ_k)=ζ_k^a and s=±1
+according as σ fixes/flips K, from σ(α^(1/k))=root of unity times
+(α^(1/k))^s. For each odd prime ℓ|k choose unit a mod2k with
+a*s≠1 modℓ: if ℓ≠5, choose a=−1 modℓ, a=1 mod5 if 5|k and
+σ fixes K (independent if 5∤k); if ℓ=5 choose a=2 mod5, s=−1
+by quadratic conductor, product3. Hence commutator subgroup contains
+an exponent not divisible by each odd ℓ. For 2|k, F_2⊂F_k,
+F_2/Q nonabelian (real α square-root field nonnormal, R7);
+E_2 index2 abelian so commutator maps onto H_2, exponent odd
+under restriction. Subgroup of cyclic H with exponents not all
+divisible by any prime divisor must be H. Therefore [G,G]=H,
+F_k∩Q(ζ_M)=E_k∩Q(ζ_M) for every M.
+For M multiple lcm(5,2k), any reduced AP a mod M compatible with
+splitting E_k (a=1 mod2k and Legendre(a/5)=1), Chebotarev in
+F_k Qζ_M gives proportion 1/k among primes of AP splitting F_k:
+intersection E_k, degree kφ(M); exactly one central element restricts
+to identity on F_k and a on Qζ_M. Hence for k>1 infinitely many split
+AND nonsplit primes in every compatible finer fixed AP. No congruence-only
+replacement of genuine Kummer condition. R7 joint Lucas–NSW splitting
+degree unchanged. Chebotarev source https://guests.mpim-bonn.mpg.de/moree/artinsurveysmallfont.pdf.
+Does NOT give simultaneous q=(r−1)/(2k),r prime, nor cofinal Lucas
+prime term. Root remains open.
