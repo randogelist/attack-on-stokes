@@ -1,0 +1,16 @@
+name = "AHVRRealCompleteness"
+defaultTargets = ["AHVRRealCompleteness"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+linter.all = false
+
+[[require]]
+name = "RemoteAHVR"
+path = "../LeanCutout/CompilePackets/RemoteAHVR"
+
+[[lean_lib]]
+name = "AHVRRealCompleteness"
+roots = ["AHVRRealCompleteness.main", "AHVRRealCompleteness.Spine.Cuts", "AHVRRealCompleteness.Spine.Landau"]
