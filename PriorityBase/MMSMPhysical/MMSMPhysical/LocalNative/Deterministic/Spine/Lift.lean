@@ -134,12 +134,17 @@ theorem orbit_smooth {P : ProductFacts M} (hδ : 0 < δ) (p : PhaseFacts P ν δ
     {b : M.X} (hb : b ∈ M.smoothCore) {y : Paths M}
     (hy : y = heatPath M ν δ (M.half b) + graphQ P ν δ y y) :
     ContDiff ℝ ∞ (fun a => p.translate a y) := by
-  apply smooth_moving (graphQ P ν δ) _ _ (p.cont y) (p.heat b hb)
-  · intro a
+  have htranslated (a : Fin d → ℝ) :
+      p.translate a y = p.translate a (heatPath M ν δ (M.half b)) +
+        graphQ P ν δ (p.translate a y) (p.translate a y) := by
     have e := congrArg (p.translate a) hy
-    rwa [map_add,p.product] at e
-  · intro a
-    exact graph_inverse P ν hδ _
+    rw [map_add, p.product] at e
+    exact e
+  exact smooth_moving (d := d) (Y := Paths M) (graphQ (M := M) P ν δ)
+    (fun a => p.translate a y)
+    (fun a => p.translate a (heatPath M ν δ (M.half b)))
+    (p.cont y) (p.heat b hb) htranslated
+    (fun a => graph_inverse (M := M) P ν hδ (p.translate a y))
 
 end MMSMPhysical.LocalNative.Deterministic
 end
