@@ -1,4 +1,7 @@
+import CanonicalURH.Spine.Comparison
+import CanonicalURH.Spine.Germs
 import CanonicalURH.Spine.Kernel
+import CanonicalURH.Spine.Local
 import CanonicalURH.Spine.Orders
 import CanonicalURH.Spine.Sample
 
@@ -15,7 +18,42 @@ theorem CANONICAL_ARITHMETIC_ADMISSION {J : Type*} (G : J → ℂ → Prop) :
       (BKQRHDualHB.FullURH (admission G) ↔ UNIVERSAL_RH U)) :=
   ⟨full_singletons G, full_image G, fun _ e => full_identified G e⟩
 
+variable {D : Type*} (R : Registry D)
+
+/-- The primitive zero-family comparison and the analytic totality condition
+are separated. The registry, sector inputs and norm twists are parameters. -/
+theorem CANONICAL_URH (s : R.Inputs) (c : R.ClassicalTotal)
+    (h : Twists (R.zeros .cusp)) :
+    (R.Arithmetic ↔ UNIVERSAL_RH (imageFamily R.marks)) ∧
+    (R.CompleteURH ↔ R.MotiveTotal ∧ R.zeros .cusp = H ∧
+      reSet (R.zeros .motive) ⊆ reSet (R.zeros .cusp)) ∧
+    (R.CompleteURH ↔ R.MotiveTotal ∧ observation (R.zeros .cusp) 0 < 1 ∧
+      Line (R.zeros .motive ∖ R.zeros .cusp)) := by
+  refine ⟨full_image R.marks, ?_, ?_⟩
+  · rw [R.complete_split s c, line_iff_critical h, motive_cover h]
+  · rw [R.complete_split s c, initial_gap h 0]
+
+theorem PRESENTED_CANONICAL_URH (s : R.Inputs) (h : Twists (R.zeros .cusp))
+    (hr : regularRows (R.rows .cusp)) (hp : R.ProductPresentation .motive .cusp)
+    (ht : R.Total) :
+    R.CompleteURH ↔ observation (R.zeros .cusp) 0 = 0 := by
+  rw [R.signed_motive hr hp s, and_iff_right ht, observation_zero h 0]
+
+theorem LOCAL_CANONICAL_URH (s : R.Inputs) (c : R.ClassicalTotal)
+    (hr : regularRows (R.rows .cusp)) (p : R.LocalProducts) (h : Twists (R.zeros .cusp)) :
+    (R.CompleteURH ↔ R.Arithmetic) ∧ (R.Arithmetic ↔ Line (R.zeros .cusp)) ∧
+      (R.CompleteURH ↔ observation (R.zeros .cusp) 0 = 0) := by
+  obtain ⟨e,f⟩ := R.local_iff s c hr p
+  exact ⟨e,f,e.trans (f.trans (observation_zero h 0))⟩
+
+#print axioms PRESENTED_CANONICAL_URH
 #print axioms CANONICAL_ARITHMETIC_ADMISSION
+#print axioms CANONICAL_URH
+#print axioms LOCAL_CANONICAL_URH
+#print axioms Registry.compare_selected
+#print axioms Registry.beyond_selected
+#print axioms Registry.same_descriptor
+#print axioms Registry.signed_row
 #print axioms sector_reduction
 #print axioms initial_gap
 #print axioms kernel_admission
