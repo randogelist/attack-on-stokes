@@ -11,7 +11,7 @@ theorem dissipation_le {b paid initial radius : ℝ}
     b ≤ radius := by
   calc
     b = b + 0 := (add_zero b).symm
-    _ ≤ b + paid := add_le_add_left hp b
+    _ ≤ b + paid := add_le_add_right hp b
     _ ≤ initial := hlaw
     _ ≤ radius := hinit
 
@@ -20,7 +20,7 @@ theorem dissipation_lt {b paid initial radius : ℝ}
     b < radius := by
   calc
     b = b + 0 := (add_zero b).symm
-    _ < b + paid := add_lt_add_left hp b
+    _ < b + paid := add_lt_add_right hp b
     _ ≤ initial := hlaw
     _ ≤ radius := hinit
 

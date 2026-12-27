@@ -48,7 +48,8 @@ theorem complement_null_iff (m : OuterMeasure D) (h : m Set.univ = 1)
 theorem union_le (m : OuterMeasure D) (s t : Set D) :
     m (s ∪ t) ≤ m s + m t := by
   have hu := CountableCore.outerMeasure_iUnion_le m (fun b : Bool => cond b s t)
-  simpa only [← union_eq_iUnion, tsum_fintype, Fintype.sum_bool, cond, add_comm] using hu
+  rw [union_eq_iUnion]
+  simpa only [tsum_fintype, Fintype.sum_bool, cond, add_comm] using hu
 
 /-- Full mass is transferred across a null directed gap. This works for
 normalized outer measures and does not assume either set is measurable. -/

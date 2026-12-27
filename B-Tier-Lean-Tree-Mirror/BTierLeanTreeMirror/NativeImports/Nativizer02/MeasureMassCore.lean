@@ -85,12 +85,12 @@ theorem measure_eq_extend (hs : MeasurableSet s) :
 theorem measure_iUnion {m0 : MeasurableSpace α} {μ : Measure α} [Countable ι] {f : ι → Set α}
     (hn : Pairwise (Disjoint on f)) (h : ∀ i, MeasurableSet (f i)) :
     μ (⋃ i, f i) = ∑' i, μ (f i) := by
-  rw [measure_eq_extend (Nativizer04.MeasurableSetCore.iUnion_countable h),
-    extend_iUnion Nativizer04.MeasurableSetCore.empty _
-      Nativizer04.MeasurableSetCore.iUnion_nat _ hn h]
-  · simp [measure_eq_extend, h]
-  · exact μ.empty
-  · exact μ.m_iUnion
+  rw [measure_eq_extend (μ := μ) (Nativizer04.MeasurableSetCore.iUnion_countable h)]
+  refine (extend_iUnion (m := fun t (_ : MeasurableSet t) => μ t)
+    Nativizer04.MeasurableSetCore.empty μ.empty
+    (fun ⦃g⦄ hg => Nativizer04.MeasurableSetCore.iUnion_nat (f := g) hg)
+    (fun ⦃g⦄ hg hd => μ.m_iUnion (f := g) hg hd) hn h).trans ?_
+  exact tsum_congr fun i => extend_eq (fun t (_ : MeasurableSet t) => μ t) (h i)
 
 end CountableAdditivity
 

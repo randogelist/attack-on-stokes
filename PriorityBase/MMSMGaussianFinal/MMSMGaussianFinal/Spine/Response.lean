@@ -73,7 +73,11 @@ theorem response_nonneg (μ : Measure E) (D : Set E) (k : ℕ) :
 theorem corner_binary (D : Set E) (k j : ℕ) (z : Six E) (a b : Bool) :
     corner D k j z a b = 0 ∨ corner D k j z a b = 1 := by
   unfold corner
-  split <;> simp
+  by_cases h : ((if a then z.2.1 else z.1.1),
+      (if b then z.2.2.1 else z.1.2.1),
+      rotate k j z.1.2.2 z.2.2.2) ∈ failure D
+  · exact Or.inr (if_pos h)
+  · exact Or.inl (if_neg h)
 
 /-- All complete rotations have the same endpoints, pointwise. -/
 theorem end_cost (D : Set E) (k : ℕ) (hk : 0 < k) :
