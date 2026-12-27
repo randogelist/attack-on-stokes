@@ -37,7 +37,7 @@ def shift (k : X) (F : Scalar d) : Scalar d :=
   Lp.compMeasurePreserving _ (measurePreserving_add_right volume (-k)) F
 
 theorem shift_ae (k : X) (F : Scalar d) :
-    ∀ᵐ s ∂volume, shift k F s = F (s + -k) :=
+    (shift k F : X → ℂ) =ᵐ[volume] (fun s => F (s + -k)) :=
   Lp.coeFn_compMeasurePreserving F (measurePreserving_add_right volume (-k))
 
 theorem modulation (k : X) (F : Scalar d) (hF : Integrable (F : X → ℂ)) :
@@ -77,11 +77,11 @@ theorem product (v : Euclidean.Field d) (hv : Euclidean.FiniteSlice v)
       change Z x = Complex.exp (((2 * π * inner ℝ k x : ℝ) : ℂ) * Complex.I) * U j x at hx
       change U i x = (v x i : ℂ) at hxi
       change U j x = (v x j : ℂ) at hxj
-      rw [RCLike.inner_apply,hx,hxi,hxj,smul_eq_mul,Complex.ofReal_mul,
+      rw [RCLike.inner_apply,hx,hxi,hxj,smul_eq_mul,Complex.ofReal_mul (v x i) (v x j),
         map_mul,Complex.conj_ofReal,← Complex.exp_conj,map_mul,Complex.conj_ofReal,
         Complex.conj_I,real_inner_comm k x]
-      have he : (((-2 * π * inner ℝ x k : ℝ) : ℂ) * Complex.I) =
-          (((2 * π * inner ℝ x k : ℝ) : ℂ) * -Complex.I) := by push_cast; ring
+      have he : (((-2 * π * inner ℝ k x : ℝ) : ℂ) * Complex.I) =
+          (((2 * π * inner ℝ k x : ℝ) : ℂ) * -Complex.I) := by push_cast; ring
       rw [he]
       ring
     _ = ⟪shift k (F j),F i⟫_ℂ := by
@@ -94,6 +94,7 @@ theorem product (v : Euclidean.Field d) (hv : Euclidean.FiniteSlice v)
       have hh := (measurePreserving_add_right volume (-k)).quasiMeasurePreserving.ae
         (Angular.reality v hv j)
       filter_upwards [shift_ae k (F j), hh] with s h hs
+      change shift k (F j) s = F j (s + -k) at h
       change conj (F j (-(s + -k))) = F j (s + -k) at hs
       rw [RCLike.inner_apply,h,← hs,starRingEnd_self_apply,
         show -(s + -k) = k - s by abel]

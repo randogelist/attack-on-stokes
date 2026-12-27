@@ -81,10 +81,13 @@ private theorem smooth_prefix (sol : Periodic.ClassicalOn ν a u p H)
       ⟨⟨hs'.1, hs'.2.trans hRA.le⟩, mem_univ _⟩).hasFDerivWithinAt
     have hl : HasDerivWithinAt (fun r : ℝ => (r,x)) (1,0) (Icc 0 A) s :=
       ((hasDerivAt_id s).prodMk (hasDerivAt_const s x)).hasDerivWithinAt
-    apply (hu.comp_hasDerivWithinAt s hl (fun _ hr => ⟨hr,mem_univ _⟩)).mono_of_mem_nhdsWithin
-    filter_upwards [self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (hs'.2.trans_lt hRA))] with r hr hlt
-    exact ⟨hr, hlt.le⟩
+    have hmap : MapsTo (fun r : ℝ => (r,x)) (Icc 0 A) S :=
+      fun _ hr => ⟨hr,mem_univ x⟩
+    have hloc : Icc (0 : ℝ) A ∈ 𝓝[Ici 0] s := by
+      filter_upwards [self_mem_nhdsWithin,
+        mem_nhdsWithin_of_mem_nhds (gt_mem_nhds (hs'.2.trans_lt hRA))] with r hr hlt
+      exact ⟨hr, hlt.le⟩
+    exact (hu.comp_hasDerivWithinAt_of_eq s hl hmap rfl).mono_of_mem_nhdsWithin hloc
   constructor
   · have hsub : Icc (0 : ℝ) R ×ˢ (univ : Set (Fin d → ℝ)) ⊆ S :=
       fun z hz => ⟨⟨hz.1.1, hz.1.2.trans hRA.le⟩, hz.2⟩
@@ -133,12 +136,15 @@ private theorem curve_deriv (sol : Periodic.ClassicalOn ν a u p H)
   have hJ : Convex ℝ J := (convex_Icc _ _).inter (convex_ball _ _)
   have htJ : t ∈ J := ⟨⟨ht.1,htR.le⟩,Metric.mem_ball_self hδ⟩
   have hsJ : s ∈ J := ⟨⟨hs, hsr.le⟩,hst⟩
-  let F (r : ℝ) := u r (point x) i - (r-t) • speed u t i (point x)
+  let F (r : ℝ) := u r (point x) i - (r-t) * speed u t i (point x)
   let G (r : ℝ) := speed u r i (point x) - speed u t i (point x)
   have hF (r : ℝ) (hr : r ∈ J) : HasDerivWithinAt F (G r) J r := by
-    have hl := ((hasDerivAt_id r).sub_const t).smul_const (speed u t i (point x))
+    have hl : HasDerivWithinAt (fun y : ℝ => (y-t) * speed u t i (point x))
+        (speed u t i (point x)) J r :=
+      (((hasDerivAt_id' r).sub_const t).mul_const (speed u t i (point x))).hasDerivWithinAt.congr_deriv
+        (one_mul _)
     have hg := (hd r hr.1 (point x)).mono (show J ⊆ Ici 0 from fun _ h => h.1.1)
-    simpa only [one_smul, id_eq] using hg.sub hl.hasDerivWithinAt
+    exact hg.sub hl
   have hG (r : ℝ) (hr : r ∈ J) : ‖G r‖ ≤ ε := by
     have h : dist (V (r,x)) (V (t,x)) < ε := by
       apply hstep
@@ -159,7 +165,7 @@ private theorem curve_deriv (sol : Periodic.ClassicalOn ν a u p H)
   rw [Complex.real_smul, ← Complex.ofReal_mul, ← Complex.ofReal_sub, ← Complex.ofReal_sub,
     Complex.norm_real]
   rw [sub_right_comm]
-  simpa only [F, sub_self, zero_smul, sub_zero] using hb
+  simpa only [F, sub_self, zero_mul, sub_zero] using hb
 
 theorem coeff_deriv (sol : Periodic.ClassicalOn ν a u p H)
     (ht : t ∈ Ico (0 : ℝ) H) (i : Fin d) (k : Mode d) :
@@ -171,8 +177,9 @@ theorem coeff_deriv (sol : Periodic.ClassicalOn ν a u p H)
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
     (gt_mem_nhds ht.2)] with r hr hlt
   change _ = haarCoefficient k (curve sol i r)
-  rw [curve, dif_pos (show r ∈ Ico (0 : ℝ) H from ⟨hr,hlt⟩), haarCoefficient_eq]
-  <;> rfl
+  have hrH : r ∈ Ico (0 : ℝ) H := ⟨hr,hlt⟩
+  rw [curve, dif_pos hrH]
+  exact (haarCoefficient_eq k (componentMap (admissible_at sol hrH) i)).symm
 
 theorem transverse (sol : Periodic.ClassicalOn ν a u p H)
     (ht : t ∈ Ico (0 : ℝ) H) (k : Mode d) :

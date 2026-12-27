@@ -133,8 +133,9 @@ theorem extract_spec (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).
   rw [hk,hc,ho,hh,he]
   change inner ℂ ((((b ^ (d + 2))⁻¹ * (Real.sqrt (b ^ d))⁻¹ : ℝ) : ℂ))
     _ = _
-  rw [RCLike.inner_apply, Complex.conj_ofReal, Complex.ofReal_mul, Complex.ofReal_inv]
-  simp only [PiLp.smul_apply, Complex.real_smul, smul_eq_mul]
+  rw [RCLike.inner_apply, Complex.conj_ofReal]
+  simp only [PiLp.smul_apply, Complex.real_smul, smul_eq_mul,
+    Complex.ofReal_mul, Complex.ofReal_inv]
   exact cancel _ _ _ hn
 
 end AngularEvaluation

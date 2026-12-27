@@ -72,7 +72,7 @@ theorem transverse (a : WholeCore d) (k : Space d) :
   rw [Finset.mul_sum]
   refine Eq.trans (Finset.sum_congr rfl ?_) hh
   intro i _
-  have hg : (inner ℝ · Euclidean.basis i).HasTemperateGrowth :=
+  have hg : (fun y : Space d => inner ℝ y (Euclidean.basis i)).HasTemperateGrowth :=
     ((innerSL ℝ).flip (Euclidean.basis i)).hasTemperateGrowth
   rw [SchwartzMap.fourierTransformCLM_apply, SchwartzMap.fourier_lineDerivOp_eq,
     smul_apply, SchwartzMap.smulLeftCLM_apply_apply hg]
@@ -87,14 +87,14 @@ def vector (d : ℕ) : WholeCore d →L[ℝ] 𝓢(Space d, Fiber d) :=
 
 theorem vector_apply (a : WholeCore d) (k : Space d) (j : Fin d) :
     vector d a k j = mode j a k := by
-  rw [vector,ContinuousLinearMap.sum_apply,sum_apply]
+  rw [vector, sum_apply, sum_apply]
   change (EuclideanSpace.proj j : Fiber d →L[ℂ] ℂ)
     (∑ i, slot i (mode i a k)) = _
   rw [map_sum]
   have e (i : Fin d) : (EuclideanSpace.proj j : Fiber d →L[ℂ] ℂ)
       (slot i (mode i a k)) = if j = i then mode i a k else 0 := by
     change (mode i a k • (EuclideanSpace.single i (1 : ℂ) : Fiber d)) j = _
-    by_cases hj : j = i <;> simp [EuclideanSpace.single, PiLp.single_apply, hj]
+    by_cases hj : j = i <;> simp [EuclideanSpace.single, hj]
   simp [e]
 
 /-- Use an integer polynomial on Schwartz space. The remaining factor
@@ -175,8 +175,8 @@ theorem good (hd : 2 ≤ d) (r : ℕ) (a : WholeCore d) : (angular d).good (full
   rw [hq,hm]
   refine ⟨fun i => ?_,?_,fun h => False.elim (hne (norm_eq_zero.mp h))⟩
   · have hh' : mode i a (-((2 * π)⁻¹ • q)) = conj (mode i a ((2 * π)⁻¹ • q)) := hh i
-    simp [Chart.bessel,(angular d).even, smul_neg, PiLp.smul_apply, vector_apply, hh',
-      Complex.real_smul]
+    simp only [Chart.bessel, (angular d).even, smul_neg, PiLp.smul_apply, vector_apply,
+      hh', Complex.real_smul, map_mul, Complex.conj_ofReal]
   · have ht : (∑ i, (q i : ℂ) * mode i a ((2 * π)⁻¹ • q)) = 0 := by
       have hp : (((2 * π)⁻¹ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (show (2 * π)⁻¹ ≠ 0 by positivity)
       refine (mul_eq_zero.mp (show (((2 * π)⁻¹ : ℝ) : ℂ) *
@@ -230,7 +230,7 @@ theorem lift_eq (hd : 2 ≤ d) (a : WholeCore d) :
   rwa [decode] at h
 
 theorem high_eq (hd : 2 ≤ d) (a : WholeCore d) :
-    (wholeModel d hd).high a.val = entry hd d a := by
+    (wholeModel d hd).high (a.val : Euclidean.Field d) = entry hd d a := by
   change (angular d).raise (angularLift a.val) = _
   rw [lift_eq hd,raise_bridge]
 
@@ -240,7 +240,7 @@ open SchwartzEntry
 
 theorem wholeInitial (d : ℕ) (hd : 2 ≤ d) : InitialFacts (wholeModel d hd) where
   represented := by
-    change ∀ a : WholeCore d, (wholeModel d hd).Represented a.val
+    change ∀ a : WholeCore d, (wholeModel d hd).Represented (a.val : Euclidean.Field d)
     exact fun a => ⟨entry hd d a,smooth hd a,decode hd a⟩
   add := by
     change ∀ a b : WholeCore d, angularLift (a+b).val = angularLift a.val + angularLift b.val
@@ -251,7 +251,8 @@ theorem wholeInitial (d : ℕ) (hd : 2 ≤ d) : InitialFacts (wholeModel d hd) w
     intro c a
     rw [lift_eq hd, lift_eq hd a, map_smul, map_smul]
   trace := by
-    change Continuous (fun a : WholeCore d => (angular d).lower ((wholeModel d hd).high a.val))
+    change Continuous (fun a : WholeCore d =>
+      (angular d).lower ((wholeModel d hd).high (a.val : Euclidean.Field d)))
     simp only [high_eq hd]
     exact (angular d).lower.continuous.comp (entry hd d).continuous
 

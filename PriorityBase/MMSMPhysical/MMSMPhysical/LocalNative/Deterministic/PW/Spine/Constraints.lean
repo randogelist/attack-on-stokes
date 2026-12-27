@@ -32,8 +32,11 @@ private theorem scalar_zero (b : Mode d → ℂ) (h0 : b 0 = 0) :
       rw [hc]
     have hz : (∫ x, F x) = 0 := by
       have h : UnitAddTorus.mFourierCoeff F 0 = 0 := (coefficient_wave hb 0).trans h0
-      rw [hv]
-      simpa [UnitAddTorus.mFourierCoeff, UnitAddTorus.mFourier_zero] using h
+      change (∫ x, UnitAddTorus.mFourier (-(0 : Mode d)) x • F x ∂Measure.pi
+        (fun _ : Fin d => (AddCircle.haarAddCircle : Measure UnitAddCircle))) = 0 at h
+      rw [← hv] at h
+      simp [UnitAddTorus.mFourier_zero] at h
+      exact h
     change (∫ x, Complex.reCLM (F x)) = 0
     rw [Complex.reCLM.integral_comp_comm hi, hz, map_zero]
   · have he (x : Periodic.Torus d) : PhysicalFourierSynthesis.scalar b x = 0 := by
@@ -82,23 +85,31 @@ theorem directional {f : X → ℂ} (hf : Integrable f)
 private theorem mode_int (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCore)
     (i : Fin d) : Integrable (raw z i) := by
   apply (integrable_norm_iff (raw_meas z i).aestronglyMeasurable).mp
-  simpa only [pow_zero, one_mul] using coeff_moments hd hz i 0
+  have h := coeff_moments hd hz i 0
+  simp only [pow_zero, one_mul] at h
+  exact h
+
+private theorem first_int (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCore)
+    (i : Fin d) : Integrable (fun k : X => ‖k‖ * ‖raw z i k‖) := by
+  have h := coeff_moments hd hz i 1
+  simp only [pow_one] at h
+  exact h
 
 private theorem diag_int (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCore)
     (i : Fin d) : Integrable (symbol (Euclidean.basis i) (raw z i)) := by
   let a := Euclidean.basis i
   have hs : Continuous (fun k : X =>
       (inner ℝ a ((2 * Real.pi) • k) : ℂ) * Complex.I) := by fun_prop
-  have h1 : Integrable (fun k : X => ‖k‖ * ‖raw z i k‖) := by
-    simpa only [pow_one] using coeff_moments hd hz i 1
-  apply (h1.const_mul (‖a‖ * ‖2 * Real.pi‖)).mono'
-    (hs.aestronglyMeasurable.mul (raw_meas z i).aestronglyMeasurable)
+  have hm : AEStronglyMeasurable (symbol a (raw z i)) volume :=
+    hs.aestronglyMeasurable.mul (raw_meas z i).aestronglyMeasurable
+  apply ((first_int hd hz i).const_mul (‖a‖ * ‖2 * Real.pi‖)).mono' hm
   filter_upwards with k
-  unfold symbol
+  change ‖((inner ℝ a ((2 * Real.pi) • k) : ℂ) * Complex.I) * raw z i k‖ ≤
+    ‖a‖ * ‖2 * Real.pi‖ * (‖k‖ * ‖raw z i k‖)
   rw [norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real]
   have hi := norm_inner_le_norm (𝕜 := ℝ) a ((2 * Real.pi) • k)
   rw [norm_smul] at hi
-  exact (mul_le_mul_of_nonneg_right hi (norm_nonneg _)).trans_eq (by ring)
+  exact (mul_le_mul_of_nonneg_right hi (norm_nonneg (raw z i k))).trans_eq (by ring)
 
 private theorem diag_zero {z : (angular d).X} (hz : z ∈ (angular d).smoothCore) :
     ∀ᵐ k : X ∂volume, ∑ i, symbol (Euclidean.basis i) (raw z i) k = 0 := by
@@ -126,8 +137,6 @@ theorem div (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCor
   let F (i : Fin d) := symbol (Euclidean.basis i) (raw z i)
   have he (i : Fin d) : Euclidean.spatialDerivative (wholeVelocity z) i x i =
       (𝓕⁻ (F i) x).re := by
-    have h1 : Integrable (fun k : X => ‖k‖ * ‖raw z i k‖) := by
-      simpa only [pow_one] using coeff_moments hd hz i 1
     let L : X →L[ℝ] ℝ := EuclideanSpace.proj i
     have hl := L.hasFDerivAt.comp x (((smooth hd hz).differentiable (by simp) x).hasFDerivAt)
     have hr := Complex.reCLM.hasFDerivAt.comp x
@@ -136,7 +145,7 @@ theorem div (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCor
     have ha := congrArg (fun A : X →L[ℝ] ℝ => A (Euclidean.basis i)) (hl.unique hr)
     change Euclidean.spatialDerivative (wholeVelocity z) i x i =
       (fderiv ℝ (𝓕⁻ (raw z i)) x (Euclidean.basis i)).re at ha
-    rw [directional (mode_int hd hz i) h1] at ha
+    rw [directional (mode_int hd hz i) (first_int hd hz i)] at ha
     exact ha
   have hsum : (∑ i, 𝓕⁻ (F i) x) = 0 := by
     simp_rw [Real.fourierInv_eq_fourier_neg, Real.fourier_eq]
@@ -144,7 +153,7 @@ theorem div (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d).smoothCor
       (Real.fourierIntegral_convergent_iff (-x)).2 (show Integrable (F i) from diag_int hd hz i))]
     apply integral_eq_zero_of_ae
     filter_upwards [diag_zero hz] with k hk
-    rw [← Finset.smul_sum, show ∑ i, F i k = 0 from hk, smul_zero]
+    rw [← Finset.smul_sum, show ∑ i, F i k = 0 from hk, smul_zero, Pi.zero_apply]
   unfold Euclidean.divergence
   simp_rw [he]
   rw [← Complex.re_sum, hsum, Complex.zero_re]

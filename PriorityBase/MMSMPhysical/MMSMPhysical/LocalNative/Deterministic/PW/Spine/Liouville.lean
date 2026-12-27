@@ -44,7 +44,8 @@ theorem lap_regular {φ : X → ℝ} (h : ContDiff ℝ ∞ φ) (k : HasCompactSu
       exact (Green.compact (Green.compact k i) i).add ih
   have he : scalarLap φ = ∑ i, g i := by
     funext x
-    rw [Finset.sum_apply] <;> rfl
+    rw [Finset.sum_apply]
+    rfl
   rw [he]
   exact hk _
 
@@ -75,9 +76,10 @@ theorem factor_ne {k : X} (hk : k ≠ 0) : factor k ≠ 0 := by
 theorem multiplier (ψ : 𝓢(X,ℂ)) (k : X) : (𝓕 (lap ψ)) k = factor k * (𝓕 ψ) k := by
   have hd (p : 𝓢(X,ℂ)) (i : Fin d) : (𝓕 (∂_{Euclidean.basis i} p)) k =
       (2 * (π : ℂ) * Complex.I) * ((k i : ℂ) * (𝓕 p) k) := by
-    have hg : (inner ℝ · Euclidean.basis i).HasTemperateGrowth :=
+    have hg : (fun y : X => inner ℝ y (Euclidean.basis i)).HasTemperateGrowth :=
       ((innerSL ℝ).flip (Euclidean.basis i)).hasTemperateGrowth
     rw [SchwartzMap.fourier_lineDerivOp_eq,smul_apply,SchwartzMap.smulLeftCLM_apply_apply hg]
+    change (2 * (π : ℂ) * Complex.I) * (inner ℝ k (Euclidean.basis i) • (𝓕 p) k) = _
     simp [Complex.real_smul, Euclidean.basis, EuclideanSpace.inner_single_right]
   change SchwartzMap.fourierTransformCLM ℂ (lap ψ) k = _
   rw [lap,map_sum,sum_apply,factor,EuclideanSpace.real_norm_sq_eq,
@@ -95,13 +97,13 @@ theorem pairing {f φ : X → ℝ} (hf : MemLp f 2 volume) (hφ : MemLp φ 2 vol
   rw [SchwartzMap.toLp_fourier_eq,L2.inner_def,L2.inner_def] at hp
   refine Eq.trans (integral_congr_ae ?_) (hp.trans ?_)
   · filter_upwards [(𝓕 ψ).coeFn_toLp 2 volume] with k hk
-    rw [RCLike.inner_apply,hk] <;> ring
+    rw [RCLike.inner_apply,hk]
   · refine Eq.trans (integral_congr_ae ?_) (Complex.ofRealCLM.integral_comp_comm (hφ.integrable_mul hf))
     filter_upwards [ψ.coeFn_toLp 2 volume,hg] with x hx h
     change g x = (f x : ℂ) at h
     rw [RCLike.inner_apply,hx,h,he,Complex.conj_ofReal]
     change _ = ((φ x * f x : ℝ) : ℂ)
-    rw [Complex.ofReal_mul] <;> ring
+    rw [Complex.ofReal_mul]
 
 theorem injective {v : X → ℂ} (hv : Integrable v) (hz : ∀ a, (𝓕⁻ v) a = 0) :
     ∀ᵐ k ∂volume, v k = 0 := by
@@ -179,7 +181,8 @@ theorem scalarLiouville (hd : 2 ≤ d) : CompactTests.ScalarLiouville d := by
     rw [Real.fourierInv_eq']
     refine Eq.trans (integral_congr_ae ?_) hp
     filter_upwards with s
-    rw [shift_lap h k a s ha ka,smul_eq_mul,mul_assoc] <;> rfl
+    rw [shift_lap h k a s ha ka,smul_eq_mul]
+    exact (mul_assoc _ ((𝓕 (lap ψ)) s) (conj ((𝓕 g) s))).symm
   have hv0 := Liouville.injective hv hz
   have hn : ∀ᵐ s : X ∂volume, s ≠ 0 := (volume : Measure X).ae_ne 0
   have hu : (∫ s, (𝓕 ψ) s * conj ((𝓕 g) s)) = 0 := by
