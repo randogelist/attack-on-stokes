@@ -34,12 +34,14 @@ private theorem strip_meas {f : Ω → ℝ} (hf : Measurable f) (p q n : ℕ) (t
 private theorem strip_mono {f : Ω → ℝ} (hn : ∀ w, 0 ≤ f w) (p q : ℕ) (t : ℝ) :
     Monotone (fun n w => strip p q n t (f w)) := by
   intro i j h w
+  change strip p q i t (f w) ≤ strip p q j t (f w)
   unfold strip
-  split
-  · rename_i hi
-    have hj := hi.trans_le (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) h) (hn w))
-    rw [if_pos hj]
-  · exact zero_le _
+  by_cases hi : t < f w * 2^i
+  · have hj : t < f w * 2^j := hi.trans_le
+      (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) h) (hn w))
+    rw [if_pos hi, if_pos hj]
+  · rw [if_neg hi]
+    exact zero_le
 
 private theorem strip_step {p q : ℕ} (hq : 1 ≤ q) (n : ℕ) {t : ℝ} (ht : 0 < t)
     (f : Ω → ℝ) (w : Ω) :
@@ -72,8 +74,8 @@ private theorem strip_step {p q : ℕ} (hq : 1 ≤ q) (n : ℕ) {t : ℝ} (ht : 
         rw [mul_pow] at hi
         exact (mul_le_mul_of_nonneg_right hi (pow_nonneg ht.le q)).trans_eq (by ring)
     · rw [cut,if_neg hz,ENNReal.ofReal_zero]
-      exact zero_le _
-  · exact zero_le _
+      exact zero_le
+  · exact zero_le
 
 theorem Growth.moment {μ : Measure Ω} {f : Ω → ℝ} (h : Growth μ f d) (hf : Measurable f)
     (hn : ∀ w, 0 ≤ f w) (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (hd : d = p+q) :
@@ -105,7 +107,7 @@ theorem Growth.moment {μ : Measure Ω} {f : Ω → ℝ} (h : Growth μ f d) (hf
         rw [← ENNReal.ofReal_mul (show 0 ≤ (2:ℝ)^p / t^(p+q) by positivity)]
         congr 1
         dsimp only [C]
-        field_simp <;> ring
+        field_simp
       refine (lintegral_mono (strip_step (p := p) hq n ht f)).trans ?_
       rw [lintegral_add_left hm,lintegral_indicator_const hs,
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]

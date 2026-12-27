@@ -81,36 +81,47 @@ theorem terminal_deriv {z f : ℝ → M.X} {r T : ℝ} (hr : r ≤ T) (n : ℕ)
   rw [band_generator,map_add,map_add,neg_add_cancel_left]
   exact on_band M ν (sub_nonneg.mpr hr) n (f r)
 
-/-- Integrate a projected derivative before specializing the space to the chart. -/
+/-- Keep the time shift and the integral on the same abstract space. -/
 private theorem integrate_band {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [CompleteSpace V] (A : V →L[ℝ] V) {T : ℝ} {g v : ℝ → V} {x y : V}
-    (hT : 0 ≤ T) (hg : ContinuousOn g (Icc 0 T)) (hv : ContinuousOn v (Icc 0 T))
-    (hd : ∀ r ∈ Ioo (0 : ℝ) T, HasDerivAt v (A (g r)) r)
+    [CompleteSpace V] (A : V →L[ℝ] V) (K : ℝ → V →L[ℝ] V)
+    (hK : Continuous (fun p : ℝ × V => K p.1 p.2))
+    {T : ℝ} {f v : ℝ → V} {x y : V}
+    (hT : 0 ≤ T) (hf : ContinuousOn f (Icc 0 T)) (hv : ContinuousOn v (Icc 0 T))
+    (hd : ∀ r ∈ Ioo (0 : ℝ) T, HasDerivAt v (A (K (T-r) (f r))) r)
     (h₀ : v 0 = A x) (hT' : v T = A y) :
-    A (x + ∫ r in (0 : ℝ)..T, g r) = A y := by
+    A (x + ∫ r in (0 : ℝ)..T, K (T-r) (f r)) = A y := by
+  let g (r : ℝ) := K (T-r) (f r)
+  have hs : Continuous (fun r : ℝ => T-r) := continuous_const.sub continuous_id
+  have hp : ContinuousOn (fun r => (T-r, f r)) (Icc 0 T) := hs.continuousOn.prodMk hf
+  have hg : ContinuousOn g (Icc 0 T) := hK.comp_continuousOn hp
   have ha : ContinuousOn (fun r => A (g r)) (Icc 0 T) :=
     A.continuous.comp_continuousOn hg
   have he : (∫ r in (0 : ℝ)..T, A (g r)) = v T - v 0 :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f' := fun r => A (g r))
       hT hv hd (ha.intervalIntegrable_of_Icc hT)
+  change A (x + ∫ r in (0 : ℝ)..T, g r) = A y
   rw [map_add, ← A.intervalIntegral_comp_comm (hg.intervalIntegrable_of_Icc hT),
     he, h₀, hT', add_comm, sub_add_cancel]
+
+private theorem terminal_start (M : Chart d Ω) (ν : MMSM.RealViscosity) (n : ℕ)
+    (T : ℝ) (z : ℝ → M.X) (hT : 0 ≤ T) :
+    terminal M ν n T z 0 = B M n (M.S ν T (twice M (z 0))) := by
+  rw [terminal_at M ν n T z hT, sub_zero]
 
 theorem variation {z f : ℝ → M.X} {T : ℝ} (hT : 0 ≤ T)
     (hc : ContinuousOn z (Icc 0 T)) (hf : ContinuousOn f (Icc 0 T))
     (hd : ∀ r ∈ Ioo (0 : ℝ) T, Rate M ν z f r) :
     M.primitive ν (M.lower (z 0)) f T = twice M (z T) := by
-  let g (r : ℝ) : M.X := M.S ν (T-r) (f r)
-  have hs : Continuous (fun r : ℝ => T-r) := continuous_const.sub continuous_id
-  have hp : ContinuousOn (fun r => (T-r, f r)) (Icc 0 T) := hs.continuousOn.prodMk hf
-  have hg : ContinuousOn g (Icc 0 T) := (S_joint M ν).comp_continuousOn hp
+  rw [Chart.primitive, show M.lower (M.lower (z 0)) = twice M (z 0) from rfl]
   apply band_ext (M := M)
   intro n
-  have h₀ : terminal M ν n T z 0 = B M n (M.S ν T (twice M (z 0))) := by
-    rw [terminal_at M ν n T z hT, sub_zero]
-  exact integrate_band (V := M.X) (B M n) (g := g) (v := terminal M ν n T z)
-    (x := M.S ν T (twice M (z 0))) (y := twice M (z T)) hT hg (terminal_cont hc ν n)
-    (fun r hr => terminal_deriv hr.2.le n (hd r hr)) h₀ (terminal_end M ν n T z)
+  exact integrate_band (V := M.X) (B M n) (M.S ν) (S_joint M ν)
+    (T := T) (f := f) (v := terminal M ν n T z)
+    (x := M.S ν T (twice M (z 0))) (y := twice M (z T)) hT hf
+    (terminal_cont (M := M) (z := z) hc ν n)
+    (fun r hr => terminal_deriv (M := M) (ν := ν) (T := T) (r := r)
+      (z := z) (f := f) hr.2.le n (hd r hr))
+    (terminal_start M ν n T z hT) (terminal_end M ν n T z)
 
 end MMSMPhysical.LocalNative.Deterministic
 end

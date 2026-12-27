@@ -94,14 +94,16 @@ def high : Forcing M.X h := (upper_limit M ν x).choose
 
 theorem modes : ∀ᵐ r ∂slabMeasure h, w M ν x r = M.lower (M.lower (high M ν x r)) := by
   have hy : Tendsto (Z M ν x) atTop (𝓝 (high M ν x)) := (upper_limit M ν x).choose_spec
-  obtain ⟨φ,hφ,hp⟩ := (tendstoInMeasure_of_tendsto_Lp hy).exists_seq_tendsto_ae
+  obtain ⟨ns,hns,hp⟩ := (tendstoInMeasure_of_tendsto_Lp hy).exists_seq_tendsto_ae
   filter_upwards [hp,ae_all_iff.mpr (Z_ae M ν x),
     ae_restrict_mem (μ:=volume) (measurableSet_Icc (a:=0) (b:=slabLength h))] with r hr he hmem
-  have hJ := (M.lower.continuous.tendsto _).comp ((M.lower.continuous.tendsto _).comp hr)
-  apply tendsto_nhds_unique _ hJ
-  exact ((strong M (w M ν x r)).comp hφ.tendsto_atTop).congr fun i => by
-    change E M (φ i) (w M ν x r) = M.lower (M.lower (Z M ν x (φ i) r))
-    rw [he,Jz M ν x _ hmem,v_eq M ν x _ hmem,JB]
+  have hJ : Tendsto (fun i => M.lower (M.lower (Z M ν x (ns i) r))) atTop
+      (𝓝 (M.lower (M.lower (high M ν x r)))) :=
+    (M.lower.continuous.tendsto _).comp ((M.lower.continuous.tendsto _).comp hr)
+  refine tendsto_nhds_unique ?_ hJ
+  exact ((strong M (w M ν x r)).comp hns.tendsto_atTop).congr fun i => by
+    change E M (ns i) (w M ν x r) = M.lower (M.lower (Z M ν x (ns i) r))
+    rw [he (ns i),Jz M ν x (ns i) hmem,v_eq M ν x (ns i) hmem,JB]
 
 private theorem high_bound :
     ‖high M ν x‖ ≤ Real.sqrt (1 / (q ν (slabLength h) * ν.val)) * ‖x‖ := by
@@ -125,7 +127,8 @@ theorem w_add (y : GraphState M.X h) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLe
     have hr' : r ∈ Icc (0 : ℝ) (slabLength h) :=
       Icc_subset_Icc_right ht.2 ((uIcc_of_le ht.1) ▸ uIoc_subset_uIcc hr)
     change M.S ν (t-r) (Real.sqrt ν.val • (x.snd + y.snd) r) = _
-    rw [hxy hr',Pi.add_apply,smul_add,map_add] <;> rfl
+    rw [hxy hr',Pi.add_apply,smul_add,map_add]
+    rfl
   unfold w Chart.primitive
   rw [he,show (x+y).fst = x.fst + y.fst from rfl,map_add,map_add]
   abel
@@ -140,7 +143,8 @@ theorem w_smul (c : ℝ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLength h)) :
     have hr' : r ∈ Icc (0 : ℝ) (slabLength h) :=
       Icc_subset_Icc_right ht.2 ((uIcc_of_le ht.1) ▸ uIoc_subset_uIcc hr)
     change M.S ν (t-r) (Real.sqrt ν.val • (c • x.snd) r) = _
-    rw [hc hr',Pi.smul_apply,smul_comm,map_smul] <;> rfl
+    rw [hc hr',Pi.smul_apply,smul_comm,map_smul]
+    rfl
   unfold w Chart.primitive
   rw [he,show (c • x).fst = c • x.fst from rfl,map_smul,map_smul,smul_add]
 

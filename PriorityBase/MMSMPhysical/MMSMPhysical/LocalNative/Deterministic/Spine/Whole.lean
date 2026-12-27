@@ -157,33 +157,42 @@ theorem gradients (e : WholeEstimates ν H u p) (hH : 0 < H)
     (sol : Euclidean.Evolution ν a u p (ENNReal.ofReal H))
     (hd : Dense (laplaceTests d)) {t : ℝ} (ht : t ∈ Ico (0 : ℝ) H) :
     Euclidean.gradient (p t) = Euclidean.gradient (recoveredPressure u t) := by
-  refine Measure.eq_of_ae_eq ?_ (gradient_cont (smooth_pressure hH sol ht))
+  have hae : Euclidean.gradient (p t) =ᵐ[volume] Euclidean.gradient (recoveredPressure u t) := by
+    filter_upwards [gradient_error hH sol ht (e.slices t ht), e.time_ae hH sol hd ht]
+      with x hx he
+    rw [he] at hx
+    let v := derivWithin (fun s => u s x) (Ici 0) t
+    have hcancel : v + (Euclidean.gradient (p t) x -
+        Euclidean.gradient (recoveredPressure u t) x) = v + 0 :=
+      hx.symm.trans (add_zero v).symm
+    exact sub_eq_zero.mp (add_left_cancel hcancel)
+  exact Measure.eq_of_ae_eq hae (gradient_cont (smooth_pressure hH sol ht))
     (gradient_cont (e.slices t ht).spatial)
-  filter_upwards [gradient_error hH sol ht (e.slices t ht), e.time_ae hH sol hd ht]
-    with x hx he
-  rw [he] at hx
-  exact sub_eq_zero.mp (add_left_cancel ((add_zero _).trans hx)).symm
 
-private theorem gauge_identity {f g : X → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
+/-- Equal gradients determine a smooth pressure up to its offset at the origin. -/
+theorem gauge_identity {f g : X → ℝ} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g)
     (he : Euclidean.gradient f = Euclidean.gradient g) :
     g = fun x => f x + (g 0 - f 0) := by
-  apply eq_of_fderiv_eq (hg.differentiable (by simp))
-    ((hf.differentiable (by simp)).add differentiable_const) _ (0 : X) (by ring)
-  intro x
-  rw [fderiv_add_const]
-  apply ContinuousLinearMap.ext
-  intro y
-  have split : (∑ i : Fin d, y i • Euclidean.basis i) = y := by
-    ext k
-    change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : X →L[ℝ] ℝ)
-      (∑ i : Fin d, y i • Euclidean.basis i) = y k
-    rw [map_sum]
-    simp [Euclidean.basis, PiLp.smul_apply, EuclideanSpace.single_apply]
-  rw [← split, map_sum, map_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [map_smul, map_smul]
-  exact congrArg (fun z : X => y i • z i) (congrFun he.symm x)
+  have hshift : Differentiable ℝ (fun x => f x + (g 0 - f 0)) :=
+    (hf.differentiable (by simp)).add (differentiable_const (g 0 - f 0))
+  refine eq_of_fderiv_eq (hg.differentiable (by simp)) hshift ?_ (0 : X) ?_
+  · intro x
+    rw [fderiv_add_const]
+    apply ContinuousLinearMap.ext
+    intro y
+    have split : (∑ i : Fin d, y i • Euclidean.basis i) = y := by
+      ext k
+      change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : X →L[ℝ] ℝ)
+        (∑ i : Fin d, y i • Euclidean.basis i) = y k
+      rw [map_sum]
+      simp [Euclidean.basis]
+    rw [← split, map_sum, map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [map_smul, map_smul]
+    exact congrArg (fun z : X => y i • z i) (congrFun he.symm x)
+  · change g 0 = f 0 + (g 0 - f 0)
+    ring
 
 theorem pressure_smooth (e : WholeEstimates ν H u p) (hH : 0 < H)
     (sol : Euclidean.Evolution ν a u p (ENNReal.ofReal H))

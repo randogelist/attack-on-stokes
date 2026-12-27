@@ -44,29 +44,13 @@ private theorem gauge_unique (hd : 2 ≤ d) {f g : Euclidean.Space d → ℝ}
     (g₂ : MemLp g 2 volume) (he : Euclidean.gradient f = Euclidean.gradient g) : g = f := by
   letI : Nonempty (Fin d) := ⟨⟨0, by omega⟩⟩
   let c := g 0 - f 0
-  have hc : g = fun x => f x + c := by
-    refine eq_of_fderiv_eq (hg.differentiable (by simp))
-      ((hf.differentiable (by simp)).add differentiable_const) ?_ (0 : Euclidean.Space d) (by unfold c; ring)
-    intro x
-    rw [fderiv_add_const]
-    apply ContinuousLinearMap.ext
-    intro y
-    have split : (∑ i : Fin d, y i • Euclidean.basis i) = y := by
-      ext k
-      change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : Euclidean.Space d →L[ℝ] ℝ)
-        (∑ i : Fin d, y i • Euclidean.basis i) = y k
-      rw [map_sum]
-      simp [Euclidean.basis, PiLp.smul_apply, EuclideanSpace.single_apply]
-    rw [← split, map_sum, map_sum]
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [map_smul, map_smul]
-    exact congrArg (fun z : Euclidean.Space d => y i • z i) (congrFun he.symm x)
+  have hc : g = fun x => f x + c := WholeEstimates.gauge_identity hf hg he
   have hm : MemLp (fun _ : Euclidean.Space d => c) 2 volume := by
     apply (g₂.sub f₂).ae_eq
     exact .of_forall fun x => by
       change g x - f x = c
       rw [congrFun hc x]
+      change f x + c - f x = c
       abel
   have hi : (volume : Measure (Euclidean.Space d)) univ = ∞ :=
     measure_univ_of_isAddLeftInvariant volume

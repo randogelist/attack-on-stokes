@@ -147,7 +147,7 @@ private theorem lattice_growth (d : ℕ) (f : Mode d → ℝ)
       ext w
       exact iff_of_false (fun hw => ht' ((hg w hw.1).trans hw.2)) (Set.notMem_empty _)
     rw [he,measure_empty]
-    exact zero_le _
+    exact zero_le
 
 theorem lattice_productFacts (d : ℕ) (hd : 2 ≤ d) : ProductFacts (lattice d) := by
   letI : SFinite (lattice d).μ := by change SFinite (Measure.count : Measure (Mode d)); infer_instance
