@@ -218,7 +218,7 @@ theorem solve (h : CausalBound K) (f : C(UnitTime,V)) : ∃! y, y = f + K y := b
     exact hk (x-y)
   let k : ℝ≥0 := ⟨1/2, by norm_num⟩
   have hf : ContractingWith k F :=
-    ⟨by norm_num [k], LipschitzWith.of_dist_le_mul hd⟩
+    ⟨by change (1 : ℝ) / 2 < 1; norm_num, LipschitzWith.of_dist_le_mul hd⟩
   let u := ContractingWith.fixedPoint F hf
   have he : F u = u := hf.fixedPoint_isFixedPt.eq
   refine ⟨weight l u,?_,?_⟩

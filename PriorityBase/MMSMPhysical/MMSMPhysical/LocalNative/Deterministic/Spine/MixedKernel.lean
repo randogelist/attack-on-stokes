@@ -80,13 +80,13 @@ theorem majorant (t C : ℝ) (ht : 0 ≤ t) (hc : 0 ≤ C)
     apply le_root hc
     rw [amplitude_fourth ν t (sq_nonneg _)]
     exact h _ (sq_nonneg _)
+  have hroot : 0 ≤ fourthRoot C := Real.sqrt_nonneg _
   have hxy (x y : M.X) :
       ‖M.act (symbol M ν t) (mixedFlux P x y)‖ ≤ fourthRoot C * D P * ‖x‖ * ‖y‖ := by
-    apply (M.act_bound _ (Real.sqrt_nonneg _) hb _).trans
-    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (estimate P x y)
-      (show 0 ≤ fourthRoot C from Real.sqrt_nonneg _)
+    refine (M.act_bound (symbol M ν t) (C := fourthRoot C) hroot hb (mixedFlux P x y)).trans ?_
+    simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (estimate P x y) hroot
   have hh : ‖base ν P t‖ ≤ fourthRoot C * D P :=
-    (base ν P t).opNorm_le_bound₂ (mul_nonneg (Real.sqrt_nonneg _) (D_pos P).le) hxy
+    (base ν P t).opNorm_le_bound₂ (mul_nonneg hroot (D_pos P).le) hxy
   exact (pow_le_pow_left₀ (base ν P t).opNorm_nonneg hh 4).trans_eq
     (by rw [mul_pow, fourthRoot_pow hc, mul_comm])
 
