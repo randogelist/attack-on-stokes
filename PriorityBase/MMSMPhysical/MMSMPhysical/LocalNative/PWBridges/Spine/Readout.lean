@@ -9,6 +9,7 @@ open BTierLeanTreeMirror ModifiedNSE MeasureTheory Filter Set Asymptotics
 open scoped ENNReal ContDiff Topology
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 180000
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 3500
 
@@ -174,23 +175,45 @@ private theorem boundError (x h : Fin d → ℝ) (u : M.X) :
   have hk := M.bessel_pos k
   apply (mul_le_mul_of_nonneg_right he (by positivity : 0 ≤
     (M.bessel k)⁻¹ * ((M.bessel k)⁻¹ * ‖u.val k‖))).trans
-  exact le_of_eq (by field_simp [hk.ne'] <;> ring)
+  exact le_of_eq (by field_simp [hk.ne'])
 
-private theorem diff_shifted (n : ℕ) (x : Fin d → ℝ) :
-    HasFDerivAt (shifted P (n+2)) (differential P n x) x := by
-  rw [hasFDerivAt_iff_isLittleO_nhds_zero,isLittleO_iff]
+/- Establish the calculus statements in an arbitrary normed codomain.
+This keeps the nested operator spaces out of the little-o conversion. -/
+section Calculus
+variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable {f : (Fin d → ℝ) → F} {A : (Fin d → ℝ) →L[ℝ] F} {x : Fin d → ℝ}
+
+private theorem of_quadratic_error
+    (err : ∀ h, ‖f (x+h) - f x - A h‖ ≤ 3 * ((d : ℝ) * ‖h‖)^2) :
+    HasFDerivAt f A x := by
+  apply hasFDerivAt_iff_isLittleO_nhds_zero.mpr
+  apply isLittleO_iff.mpr
   intro ε hε
   have hc : Tendsto (fun h : Fin d → ℝ => 3 * (d : ℝ)^2 * ‖h‖) (𝓝 0) (𝓝 0) := by
     simpa using ((continuous_const.mul continuous_norm :
       Continuous (fun h : Fin d → ℝ => 3 * (d : ℝ)^2 * ‖h‖)).tendsto 0)
   filter_upwards [hc.eventually_lt_const hε] with h hh
-  apply le_trans (b := 3 * ((d : ℝ) * ‖h‖)^2)
-  · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
-    intro v
-    exact (boundError P x h (dropOrder M n v)).trans
-      (mul_le_mul_of_nonneg_left (drop_le M n v) (by positivity))
-  · rw [show 3 * ((d : ℝ) * ‖h‖)^2 = 3 * (d : ℝ)^2 * ‖h‖ * ‖h‖ by ring]
-    exact mul_le_mul_of_nonneg_right hh.le (norm_nonneg _)
+  apply (err h).trans
+  rw [show 3 * ((d : ℝ) * ‖h‖)^2 = 3 * (d : ℝ)^2 * ‖h‖ * ‖h‖ by ring]
+  exact mul_le_mul_of_nonneg_right hh.le (norm_nonneg _)
+
+private theorem fderiv_value (hd : HasFDerivAt f A x) (h : Fin d → ℝ) :
+    fderiv ℝ f x h = A h := by
+  rw [hd.fderiv]
+
+end Calculus
+
+private theorem diff_shifted (n : ℕ) (x : Fin d → ℝ) :
+    HasFDerivAt (shifted P (n+2)) (differential P n x) x := by
+  refine of_quadratic_error (F := M.X →L[ℝ] M.X) (f := shifted P (n+2))
+    (A := differential P n x) (x := x) ?_
+  intro h
+  let R : M.X →L[ℝ] M.X :=
+    shifted P (n+2) (x+h) - shifted P (n+2) x - differential P n x h
+  refine R.opNorm_le_bound (by positivity : 0 ≤ 3 * ((d : ℝ) * ‖h‖)^2) ?_
+  intro v
+  exact (boundError P x h (dropOrder M n v)).trans
+    (mul_le_mul_of_nonneg_left (drop_le M n v) (by positivity))
 
 /-- We spend one extra order so the base case follows from differentiability. -/
 theorem shifted_smooth (j : ℕ) : ContDiff ℝ j (shifted P (j+2)) := by
@@ -207,8 +230,7 @@ theorem shifted_smooth (j : ℕ) : ContDiff ℝ j (shifted P (j+2)) := by
       have he : (fun x => fderiv ℝ (shifted P (j+1+2)) x h) =
           fun x => (reducedOp P h).comp (shifted P (j+2) x) := by
         funext x
-        rw [(diff_shifted P (j+1) x).fderiv]
-        rfl
+        exact fderiv_value (F := M.X →L[ℝ] M.X) (diff_shifted P (j+1) x) h
       rw [he]
       exact ((ContinuousLinearMap.compL ℝ M.X M.X M.X) (reducedOp P h)).contDiff.comp ih
 

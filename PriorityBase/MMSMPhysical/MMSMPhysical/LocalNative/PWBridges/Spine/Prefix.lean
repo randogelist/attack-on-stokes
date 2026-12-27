@@ -12,6 +12,7 @@ open BTierLeanTreeMirror ModifiedNSE MeasureTheory Filter Set
 open scoped ENNReal ContDiff Topology InnerProductSpace
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option synthInstance.maxHeartbeats 150000
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 3500
 
@@ -74,10 +75,11 @@ private theorem liftedOneBound (P : ProductFacts M) :
   let G := graphFlux P
   let J := (twice M).comp M.half
   let A := fun i : Fin d => (axis P i).comp M.half
-  have hs := quadSum (fun i x => G (A i x) (A i x))
+  have hs := quadSum (fun (i : Fin d) (x : M.X) => G (A i x) (A i x))
     (fun i => quadTerm G (A i) (A i)) Finset.univ
-  exact quadSub (quadSub (quadAdd (quadTerm G M.half J) (quadTerm G J M.half))
+  have h := quadSub (quadSub (quadAdd (quadTerm G M.half J) (quadTerm G J M.half))
     (quadTerm G J J)) (quadAdd hs hs)
+  exact h
 
 private theorem viscousBound {x : M.X} (hx : x ∈ M.smoothCore) :
     ‖M.higher 2 x - x‖ ≤ ‖M.higher 2 x‖ := by
@@ -224,6 +226,8 @@ def canonicalOfSlices (F : FourierFamily)
         simp only [wholeQ, recoveredPressure, L.represents t ht]
       apply Lp.ext
       filter_upwards [ha,hb] with x hx hy
+      change forceClass ν.val H u t x = ν.val • Euclidean.laplacian (u t) x -
+        advect (u t) x - Euclidean.gradient (recoveredPressure u t) x at hx
       rw [hx,hy,hq,← L.represents t ht]
       exact physicalRate (obs d hd) (forces d hd ν) (L.core t ht) x
 

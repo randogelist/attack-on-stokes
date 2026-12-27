@@ -105,7 +105,7 @@ private theorem normalize (b τ a : ℝ) (hb : 0 < b) :
       show b^3 = b^2*b by ring, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hb.le]
   have h := Real.sqrt_pos.mpr hb
   rw [hr, Real.sqrt_inv]
-  field_simp <;> ring
+  field_simp
 
 private theorem mixed_lower (P : ProductFacts M) (ν : MMSM.RealViscosity)
     (hd : 2 ≤ d) {τ : ℝ} (hτ : 0 ≤ τ) (hle : τ ≤ δ) (x : M.X) :
@@ -135,7 +135,8 @@ private theorem free (n : ℕ) (a : M.X) {τ : ℝ} (hτ : 0 ≤ τ) (s : ℝ) :
       propagator (-(L M ν n)) s (B M n (twice M a)) := by
   have e : M.lower (M.half (M.S ν τ (M.half a))) = M.S ν τ (twice M a) := by
     change M.lower (M.act M.halfSym (M.act (M.freeSymbol ν τ) (M.half a))) = _
-    rw [commute M M.halfSym (M.freeSymbol ν τ), lower_comm] <;> rfl
+    rw [commute M M.halfSym (M.freeSymbol ν τ), lower_comm]
+    rfl
   change propagator (-(L M ν n)) (s+τ)
     (B M n (M.lower (M.half (M.S ν τ (M.half a))))) = _
   rw [e, ← on_band M ν hτ, backwards, add_sub_cancel_right]
@@ -185,9 +186,11 @@ private theorem conjugated (hd : 2 ≤ d) (hδ : 0 < δ) (a : M.X)
   have ey : y t = M.S ν (δ*t.val) (M.half a) +
       intervalIntegral (E := M.X) (H.integrand δ (thetaPath M y) y t) 0 1 volume := by
     have h := congrArg (fun w : Paths M => w t) eq
-    change y t = M.S ν (δ*t.val) (M.half a) + (show H.Path from H.Q δ (thetaPath M y) y) t at h
-    rw [H.Q_apply hδ] at h
-    exact h
+    change y t = M.S ν (δ*t.val) (M.half a) + graphQ P ν δ y y t at h
+    have hQ : graphQ P ν δ y y t =
+        intervalIntegral (E := M.X) (H.integrand δ (thetaPath M y) y t) 0 1 volume :=
+      H.Q_apply hδ (thetaPath M y) y t
+    exact h.trans (congrArg (fun v : M.X => M.S ν (δ*t.val) (M.half a) + v) hQ)
   have hz : M.half (z (s+δ*t.val)) = y t := by rw [hy, clock_eval s hδ]
   have hb : Continuous (back s δ t) := by unfold back; fun_prop
   have h := integrate K (H.integrand δ (thetaPath M y) y t) (fun q => -F (back s δ t q))
@@ -220,7 +223,8 @@ theorem projected (hd : 2 ≤ d) (hδ : 0 < δ) (a : M.X)
     have hh := conjugated hd hδ a y eq hy n F F₀ cF dF (clock s δ r)
     have htime : s+δ*(clock s δ r).val = r := by
       rw [clock_val hδ hr]
-      field_simp [hδ.ne'] <;> ring
+      field_simp [hδ.ne']
+      ring
     rw [htime] at hh
     exact hh
   apply (derivative A (propagator (-A) s (B M n (twice M a)))

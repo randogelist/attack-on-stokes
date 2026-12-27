@@ -144,7 +144,8 @@ private theorem orderTail {x : (angular d).X} (hx : x ∈ (angular d).smoothCore
     simp only [cut, if_neg hk, zero_smul, sub_zero, pow_succ', mul_smul,
       norm_smul, Real.norm_of_nonneg hb.le]
     rw [le_inv_mul_iff₀ hn]
-    exact mul_le_mul_of_nonneg_right (le_of_not_ge hk) (norm_nonneg _)
+    exact mul_le_mul_of_nonneg_right (le_of_not_ge hk)
+      (mul_nonneg (norm_nonneg _) (norm_nonneg _))
 
 /-- Continuity of each order follows by one bounded band and a uniform
 tail. No interpolation exponent is needed for either record. -/
@@ -236,6 +237,8 @@ theorem smoothOrigin (hd : 2 ≤ d) (hR : R ∈ Ioo (0 : ℝ) H)
   have hz := (L.smoothOfDerivative hd hR hder).2 1
   apply ((K.contDiff.comp_contDiffOn hz).clm_apply hz).congr
   intro t ht
+  change recoveredPressure u t 0 =
+    K ((angular d).higher 1 (L.z t)) ((angular d).higher 1 (L.z t))
   rw [← hK _ (L.core t ht)]
   change recoveredPressure u t 0 = recoveredPressure (fun _ => wholeVelocity (L.z t)) 0 0
   simp only [recoveredPressure, L.represents t ht]

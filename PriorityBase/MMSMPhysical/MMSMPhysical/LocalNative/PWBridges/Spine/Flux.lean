@@ -61,6 +61,7 @@ private theorem rep_sum {x : Fin d → M.X} {f : Fin d → Ω → Ω → Fiber d
     filter_upwards [Lp.coeFn_zero (E := Fiber d) (p := 2) (μ := M.μ)] with z hz
     refine ⟨integrable_zero Ω (Fiber d) M.μ,?_⟩
     change (0 : M.Full) z = _
+    change (0 : M.Full) z = (0 : Fiber d) at hz
     rw [hz,integral_zero,map_zero]
   | @insert i s hi ih =>
     simp only [Finset.sum_insert hi]

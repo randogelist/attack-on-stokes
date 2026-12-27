@@ -130,8 +130,10 @@ theorem equations {hd : 2 ≤ d} {ν : MMSM.RealViscosity} (h : PeriodicModes hd
     have cv : ContinuousOn (fun r => twice (lattice d) (z r)) (Icc 0 R) :=
       (twice (lattice d)).continuous.comp_continuousOn cz
     have cg : ContinuousOn (fun r => timeRHS (TP d hd) ν (z r)) (Icc 0 R) := by
-      simpa only [timeRHS, forcing, sub_eq_add_neg] using
-        (((cz.sub cv).const_smul (-ν.val)).add (forcing_cont (P := TP d hd) cz))
+      have cf : ContinuousOn (fun r => (-ν.val) • (z r - twice (lattice d) (z r)) +
+          forcing (TP d hd) z r) (Icc 0 R) :=
+        ((cz.sub cv).const_smul (-ν.val)).add (forcing_cont (P := TP d hd) cz)
+      simpa only [timeRHS, forcing, sub_eq_add_neg] using cf
     have step := projected_derivative atMode separate cv cg
       (fun k r hr => h.momentum a u p H sol r ⟨hr.1,hr.2.trans hRH⟩ k) t ⟨ht.1,htR⟩
     simpa only [Rate, timeRHS, forcing, sub_eq_add_neg] using step
