@@ -1,0 +1,526 @@
+HITMAN B-TIER — ROUND 9 EIGHTH BATCH #79,80,82–89 (archived #81 skipped)
+27 December 2026 04:15 CET wake. Ten selected LTS pages open;
+#82 one active agent, others zero. All 20 exact upstream main
+proof/disproof paths absent; 39 unique exact-ID/title open PR
+manifests inspected, no full root proposal. #82 proposal JSON
+only. 55 Strong retained, 0 StrongStrong. No Lean/CI/lease/external
+submission. Exact finite replay and paper proof, frozen goal unchanged.
+
+===========================================================================
+#79 — Palindromic primes
+R9-A09. Multibase rough palindrome theorem with EXACT
+prescribed block weights, arbitrary frozen digit pattern.
+Fix distinct bases b_i, K, block length Q≥2, 1≤s<Q.
+As R8 freeze arbitrary same binary palindrome digits outside
+free progression j≡m mod K inside interval length≥κm.
+Reserve fixed O_(b,K,Q)(1) prefix of this progression,
+split rest into consecutive Q-site blocks, freeze leftover
+<Q. Within each block uniformly choose exactly s ones.
+For every sufficiently large m, bounded reserve assignment
+such that ≫binom(Q,s)^B/m^(r/2) words give ALL P_i least
+prime factor>exp(c sqrt m), with EXACT block weight s.
+Mixed mod Md Fourier phase difference of two Q-block configs
+swapping first and second sites (same s−1 others):
+sequence of actual integer coefficient differences
+∑(M h_i+d t_i)[b_i^(a+KQ l)(1−b_i^K)+
+ b_i^(2m−a−KQ l)(1−b_i^−K)].
+Characteristic roots b_i^(±KQ), take
+M=rad(2∏ b_i(b_i^(2KQ)−1)∏_{i<j}|b_i^(KQ)−b_j^(KQ)|
+       (b_i^(KQ)b_j^(KQ)−1)).
+Swap factors and root differences units mod d coprime M.
+R8 no-wrap Vandermonde argument ensures ≥c B/log(2d)
+blocks with signed phase difference≥δ mod1 for h≠0.
+Block characteristic squared bounded by
+1−2(1−cos(2πδ))/binom(Q,s)^2 using the two swapped
+configurations. Product error exp(−c B/log(2d)).
+Local M feasibility: reserve enough sites to contain M
+positions j≡m mod L with L=lcm(K,orders of unit bases mod
+primes|M). Initially fixed s sites in each block, reserve
+zeros. Normalized P_i/b_i^m at odd unit primes changes by
+2u adding u of these reserve ones. At most (p+1)/2 forbidden
+u from inverse-pair equality, so CRT u<M avoids every
+odd p; p2 center1, bases nonunits leading1. Fix reserve.
+Mod M block-difference sets periodic in l; each class Θ(B),
+nontrivial subgroup characters contract ⇒ feasible vector's
+mass positive constant. Condition it, mixed Fourier inversion
+joint uniform d≤exp(a sqrt m) with summable errors;
+dimension-r lower sieve yields count above. Exact total free
+weight sB+u; entropy per block site log binom(Q,s)/Q tends
+H(θ) for s/Q→θ. Established sieve background
+https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/ ,
+single-base unrestricted almost-prime https://arxiv.org/abs/2307.16637
+different scope. NO prime/prime-power lower count claimed.
+WX79-H1 cofinal prime-power palindrome abundance unchanged.
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base .
+
+===========================================================================
+#80 — Erdős563
+R9-A09. Shrinking-density lower coefficient .243→.245
+via TWO sequential density-sensitive nested pools.
+Notation R8 signed sums, ε→0,A=N ε²→∞, all induced
+sets≥m=c0 ε^-2 log A balanced. Strata a=.30,b=.06,c=.08,
+equal fine fixed tail total w=.56; U=.70,V=.64.
+First two successive pool shifts d2=1.4,d3=1.5, remaining2.
+Required signed cross
+R=1+U²−(2−d2)(bV+b²/2)−(2−d3)(c w+c²/2)=1.44188,
+D=aU²+bV²+c w²+w³/3=.255202666... .
+Optimum y_j=R U_j/D, threshold z=2D/R²=.245503093...
+exact R=36047/25000,D=95701/375000,
+z=957010000/3898158627. At z first two cumulative costs
+r1=.57601279,r2=.67231272; z/(1−r1)<.580,
+z/(1−r2)<.750. R7 C(1.4)≥8(.33)²(.67)/(.6+
+3.4(.33)²)^2=.6200353, C(1.5)≥8(.3)²(.7)/(.5+
+3.5(.3)²)^2=.7587790 strictly larger. Thus applying R7
+to each selected pool with color flip forces its signed
+density>−d_j ε. R8 conditional selection with these shifts,
+internal lower sign≥−(d_j/2+η)ε t_j²m², cross likelihood
+cost mε² Σ t_j y_j²/2. Fixed sufficiently many tail strata,
+tiny inflation, small η preserve strict inequalities at
+c0=.245; exact size m union violates balance. Rational
+margins independently cross-multiplied. Gives rigorous
+liminf ε²F(N,.5−ε)/log(Nε²)≥.245.
+Fixed α limit still open; R1 equivalent reformulation
+does not qualify Strong.
+Root https://lefttosolve.com/p/Erdos563.erdos_563 .
+
+===========================================================================
+#82 — Ban–Linial
+R9-A09. GENERAL 8-regular graphs universal threshold n≥2084,
+from R8 2216. Refine Lin–Zeng rebalancing:
+https://arxiv.org/html/2610.19014v1 Lemmas2.1/2.2.
+R8 notation min bisection A,B, B lacking 4-core,
+H=A∪{v1}, N=a+1, 5≤degree≤8, w=degree−5,
+D=6N−2e(H), parity minima D6,8,10.
+X_l neighbors in H of v2..v_l. Moving first t peeled B
+vertices to A and t selected H vertices S back, exact
+min-bisection inequality
+e_H(S)≤Σw(v)+edges(S,{v2..vt})−L_t,
+L_t=Σ_{i≤t}(3−d_(B_{i−1})(v_i))≥0.
+If ANY slack L_t≥1 for t≤5, selecting t degree5 vertices
+outside X_t impossible: e≤−1. Thus n0≤|X_t|+t−1≤25.
+Else first five peeled degrees remaining EXACT3, original
+d_B(v_i)=3+#neighbors earlier. Sum A-neighbors i2..l
+≤5(l−1)−e_B({v1..v_l}); add v1 at most1 if touched,
+charged to an edge. Thus |X_l|≤5(l−1) for l≤5,
+X=X5≤20,X2≤5.
+Mixed X2/X5 peeling: P0=all degree5 vertices outside X2,
+independent by size2 inequality. B0=P0∩X, b0=|B0|,
+x02=#degree5 in X2, X'=X\P0. In H1=H−P0, outside X
+number of CLEAN P0-neighbors≤w(v) so deficit below5
+≤#B0 neighbors. Define L=P1_low outside X, w≤2,
+degree5 in H1, no B0 neighbors. All clusters clean.
+From 6|H1|−2e=D+4|P0|: vertices outside X with B0
+neighbors contribute ≤1+#B0 neighbors, total≤10b0;
+clean P1 exclude w3≤n3; X'≤6(X−b0).
+Thus q=|P0|+|L|≥D+5n0−5x02−6|X|−4b0−n3.
+Remove L to H2; internal e1 edges among L only w2–w2
+as R8. For remaining degree6, losses among clean P0,L
+charge deficits to w2 centers (R8), losses to B0 charged
+≤5b0. High degree deficits≤5 each. X' penalty
+−5(|X|−b0) canceled by −5b0. Hence same R8 q upper
+N/5+|X|+n2+n3−D/5.
+Combine n2+2n3≤n0−D:
+4n0≤N/5+7|X|+5x02+4b0−11D/5
+≤N/5+11|X|+x02−11D/5.
+So n0≤floor((N+1125−11D)/20), since |X|≤20,x02≤5.
+Slack case n0≤25 covered by max(25,floor bound) using
+parity minimum D for numerical test. Retain R8 exact
+edge excess for S6, delete X_(3L−1) with penalty
+(6−s)(15L−10), and three-nonbacktracking-walk union:
+margin
+(3−s)N−(12−2s)max(25,floor((N+1125−11D)/20))
++(6.5−s)D−(6−s)(15L−10)>0
+with s(2s−1)^(L−1)≥N yields contradiction.
+Independent exact rational threshold replay:
+D6 N1044..1050 s1623/1000,L9,min margin×1000=555,
+N1051 s1624 min9472. Continuous tail N≥1052
+s1632 cap9/10=1126/2550, margin×20000 at1052=5184,
+1127=91584. D8 N1016..1018 s1619 min795,
+N1019..1026 s1620 min1000, N1027..1028 s1621 min5816;
+tail N≥1029 s1629 cap9/10=1100/2485 margins6068,39584.
+D10 N995 s1616 min1120, N996..1003 s1617 min1823,
+N1004..1005 s1618 min4816; tail N≥1006 s1626
+cap9/10=1075/2422, margins4972,4012. Future starts
+more than double, increments exceed fixed L penalty,
+all radius bounds hold. Thus larger-A odd n≥2085,
+smaller-A odd n≥1989, even n≥2030. Universal n≥2084.
+Exact replay R09-82-mixed-peeling-threshold-replay.js
+bdce56f61cd1ff4f3bcd67d820d2a5d26aa184b5,
+blob 96d3bac9de20f287bb62ae3cd6e3b31f318a1142.
+With n16 literature https://arxiv.org/html/2612.27709
+Prop8.1, finite residual odd17..2083 and even18..2028.
+Strong retained, one other active agent, no root enumeration
+or Lean certificate. Root
+https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular .
+
+===========================================================================
+#83 — Brooks-minus-one
+R9-A09. ALL NONCYCLIC normal abelian arc-transitive Cayley
+graphs closed in d4..12 (larger d known). R8 even generator
+order covered. Odd exponent m, d=2k≤12, any p|exp(A)
+with rank r=A/pA≥2. Every step full order m, hence nonzero
+mod p (otherwise p-primary order lower). If images collide
+up to sign, quotient degree≤d−2 and greedy d−1.
+Otherwise S' has d distinct ±steps. For r≥3 choose three
+independent reps a,b,c. If all six pair sums/differences
+directions represented, their pair planes intersect only
+in basis lines, thus ≥9 distinct step lines including basis,
+impossible k≤6. Some absent direction from a±b etc,
+quotient by its line kills no step and merges reps ⇒d−1.
+For r=2 set U={0}∪S' size d+1 noncollinear. If p≥d+1,
+Rédei–Szőnyi theorem determines ≥(|U|+3)/2=k+2 directions
+for |U|≤p; one outside step lines produces quotient merge
+via difference between nonzero steps. If p≤d, U>p
+determines all p+1 directions (pigeonhole); same if p+1>k.
+Primary Szőnyi theorem as stated in Yip Theorem1.1
+https://math.colgate.edu/~integers/v51/v51.pdf .
+Residual p+1≤k: p3,d8/10/12 and p5,d12. On F3² cannot
+have 10/12 distinct nonzero steps, so only d8 all directions.
+p3,d8 with 3-primary exponent≥2: full order steps and all
+four mod3 directions force homocyclic (Z/3^e)^2; otherwise
+pure lower exponent direction has no full-order lift.
+Quotient (Z/9)^2, GL2 normalize independent two reps e1,e2;
+remaining ≡(1,1),(1,2) mod3 up to sign. EXACT all81 lifts:
+DSATUR greedy colors counts max3:13,4:32,5:23,6:7,7:6.
+p5,d12 rank2 all six rep lines (or collapse); one of two
+±pairs each line, 64 graphs F5²; max color count7:40,9:24
+(≤11 required). DSATUR tie-breaking: vertex index p x+y,
+maximize number distinct colored neighbor colors then count
+uncolored neighbors then least index, assign smallest unused.
+Every directed edge checked. Parent replay
+R09-83-odd-rank2-quotient-coloring-replay.js
+8bead05bc2de5b2097869da7054c23047907e3a5,
+blob a9b2732b0cafaa47abe28114bae0af24ce3df792.
+Remaining 3-primary exponent3 rank2 with other primary ranks1:
+A=C3²×C_m, m odd coprime3, m≥5 (m1 gives K9 exempt).
+Nonzero χ:C3²→C3 splits three fibers of size3m.
+Exactly one inverse step pair in kernel, full order3m,
+so induced graph in each fiber SINGLE odd Hamilton cycle.
+Each vertex has exactly3 neighbors in either other fiber.
+Choose one exceptional vertex from each fiber pairwise
+nonadjacent (second avoid≤3, third≤6 <3m).
+Remove each chosen vertex, path 2-color with disjoint
+palettes (6 colors), use shared seventh on exceptions.
+Closes last mixed noncyclic case. Together all noncyclic
+normal abelian families.
+R9-A10. EFFECTIVE finite residual for cyclic normal odd m,
+d=8,10,12. If any p|m projection collapses generator set,
+greedy d−1. Otherwise S=coset of subgroup H⊂(Z/m)^×
+order d, injective onto order d subgroup of F_p^× for every p.
+Thus p≡1 mod d, H cyclic generator r, r^j−1 unit mod m
+for 1≤j<d, Φ_d(r)≡0 mod m. Normalize S=H initially.
+H acts freely on all nonzero residues, including nonunits,
+(m−1)/d orbits. Let L=ceil(m/(d−1))−1. If some cH
+misses [1,L], it misses negatives since −1∈H (unique order2
+reduction and primitive r, r^(d/2)=−1 mod m).
+Multiplication by any nonzero c (not necessarily unit) followed
+by partition of Z/m into d−1 consecutive intervals ≤L+1
+points is proper coloring of source, since no step maps0
+and all step images avoid ±[1,L]. Need find missing orbit.
+Pairs a→ra with both reps [1,L] form directed paths on
+H-orbits, not cycle (orbit contains negatives outside range).
+Number of these pairs ≤∑_orbits(t_C−1)_+ with t_C hits.
+Lattice Λ={(a,b):b≡ra mod m}, determinant m. Any nonzero
+lattice point homogeneous Φ_d(b,a) nonzero and divisible m;
+d8,10,12 degree4 coeff abs sum≤5. Thus shortest Euclidean
+λ≥(m/5)^1/4; Minkowski λ²≤4m/π<2m. Reduced basis u shortest,
+v parallel projection≤λ/2 and perpendicular m/λ. Centered
+cell radius R≤.75λ+.5m/λ≤2m/λ. Continuous square
+[.5,L+.5]^2 inner square side L−2R covered by cells centered
+in integer box, so #pairs≥(L−4m/λ)^2/m.
+For m≥10^14, λ>2112=16·12·11, exact 5·2112^4=
+99,482,263,879,680<10^14. h=1/(d−1), δ=4/λ≤
+1/[4d(d−1)]; x=L/m∈[h−1/m,h]. Function (x−δ)^2−x
+decreasing for x≤h and x>δ, so difference vs required
+L−(m−1)/d ≥m[(h−δ)^2−h+1/d]−1/d≥
+m/[2d(d−1)^2]−1/d>0. More pairs than L−#orbits means
+at least one orbit missed. Thus ≤d−1 colors all m≥10^14.
+Cyclic normal d4,6 earlier; finite cyclic odd residual
+m<10^14 with every prime divisor ≡1 mod d (no enumeration).
+Nonnormal/nonabelian arbitrary arc-transitive graph open.
+No A-Tier/root closure.
+Root https://lefttosolve.com/p/gillibert-arc-transitive-brooks .
+
+===========================================================================
+#84 — Erdős693
+R9-A09. Prime-anchored divisors and near-diagonal variance
+give major density-one shortening. For window j=1..H,
+T(x)=∑_{d,j}1_{d|x+j}; only d∈(n,2n) squarefree made
+from a unique large prime p>n^3/4 and small primes all >H.
+Full-period μ=H∑1/d. Coprime distinct supports independent
+by CRT for every shift. Common prime>H forces equal j
+in simultaneous hits, so E[T_d T_e]=H/lcm(d,e);
+diagonal≤H/d. For fixed d and exact gcd g>1,
+upper covariance weight H/[d(e/g)].
+Semiprimes d=pq, H<q≤n^1/4: μ≍H loglog n/log n,
+each dyad reciprocal sum ≤C, hence Var≪μ. For fixed r
+small factors q∈[Y,n^(1/(4r))], Y=exp((loglog n)^(r+1)),
+S=∑1/q~loglog n. Then μ≍_r H S^r/(r!log n).
+If shared p, t≥1 unmatched small factors, distinguish
+one dyadic prime at cost O(1/logY), all other free harmonic
+sums ≤S^(t−1)/(t−1)!. Sum over at most2^(r+1) gcd subsets
+⇒o(1)H/d. If p not shared, e includes different large p',
+dyadic cost O(1/log n), rest harmonic free ⇒o(1)H/d.
+Thus Var≤(1+o1)μ. For any fixed inverse loglog power A,
+take r>A, H=ceil(log n/(loglog n)^A), μ→∞.
+
+R9-A10. Growing r one-bin power saving. L=loglog n,
+a=.537,b=.28,x=.425,Y=exp((log n)^a), r=floor(b L),
+small primes≤n^(1/(4r)), S=(1−a+o1)L. Harmonic mass of
+squarefree r-products≥(1−o1)S^r/r! by iid collision
+O(r²/(S²Y)). μ≥H/log n·exp([b(1+log((1−a)/b))+o1]L)
+with exponent .420822... . Shared-p offdiagonal sum
+over t omissions ≤C/logY·∑binom(r,t)S^(t−1)/(t−1)!.
+Use t/S=O1 and S^t/t!≤exp(S x)x^−t:
+exponent (1−a)x+b log(1+1/x)=.535529...<a.
+Shared-small without p has same bound /log n.
+Hence Var≤(1+o1)μ, H=ceil(log^.58 n) already sufficient.
+
+R9-A11. FINAL stronger exact-bin cross from R8, with all
+small primes above H and unique large p. For any ε>0
+choose small fixed a>0, fixed J and δ=(1−a)/J<a/2,
+B=n^(1/(10L)), Z_i=exp((log B)^(a+iδ)), i=0..J.
+S_i=∑_{Z_(i−1)<q≤Z_i}1/q=(δ+o1)L, choose
+ℓ_i=floor(α S_i), α=.4815. Total r~α(1−a)L;
+product m of exactly ℓ_i distinct primes per bin ≤B^r
+<n^1/4, p∈(n/m,2n/m) prime unique. All q≥Y=Z0≫H.
+No losses of harmonic mass except o(1) from collisions,
+PNT for p gives μ≥H/log n exp([(1−a)α(1−logα)+o1]L).
+Shared p and fixed d: g exact gcd, omissions t_i≤ℓ_i,
+top occupied bin j. e/g requires same t_i; distinguish
+one prime in highest bin, reciprocal dyad cost
+O(1/log Z_(j−1))=exp[−(a+(j−1)δ)L+o(L)].
+Other unordered factors ≤∏ S_i^(t_i−1_{i=j})/
+(t_i−1_{i=j})!. Sum binom(ℓ_i,t_i) choices for gcd.
+R8 entropy maximum M0=u+α log((1+u)/u)<1,
+u²+u=α, exact signs previously independently checked:
+https://github.com/randogelist/attack-on-stokes/blob/99970df4d4947a1a5bf36b6022a079d41dc691b1/Hitman-list/B-Tier/R08-84-entropy-sign-replay.js .
+Stirling total exponent ≤−a−(j−1)δ+jδM0+o1≤−a+δ<0.
+Sum O(L^J) profiles negligible. Shared smaller factors
+without p: dyadic p' cost exp(−L), exponent
+≤−1+(1−a)M0<0. Hence Var(T)≤(1+o1)μ.
+Transfer for ALL translated blocks length X≥c n²:
+Fourier support rational denom d<2n, distinct reduced
+frequencies mod1 spacing≥1/(4n²); large sieve bounds
+∑block |T−μ|²≤(X+O(n²))Var T (R3 Gram). Empty fraction
+≤O((1+n²/X)/μ). Since α(1−logα)>5/6 (R8 exact sign),
+choose a sufficiently small; for EVERY fixed ε>0
+H=ceil((log n)^(1/6+ε)) gives μ→∞, hence density-one
+occupied windows in every such translated block.
+This improves R8 H=log n/(loglog n)^(5/6−ε) by a
+power of log n. Not a bound on worst individual gap;
+no Strong based on trivial log-base conversion.
+Root https://lefttosolve.com/p/Erdos693.erdos_693 .
+
+===========================================================================
+#85 — Erdős544(i)
+R9-A09. Graph-AWARE matching trace receiver fits literal
+external R3.H1. Same extremal triangle-free G on R(3,k)−1,
+independent anchors A, optional deleted U, C=G−A−U,
+blockers N_i. For B⊂A, |T|+|B|=k+1 and no private hit,
+trace H=T∩S_B (shared vertices adjacent to some B)
+independent in C[S_B], |H|≥2+def(B) by R8.
+Choose disjoint witness pairs P of shared ordinary vertices,
+augmented K_B=C[S_B] plus pairing edges P within S_B.
+If EVERY |B|≥2 satisfies α(K_B)<2+def(B), H must
+contain a pair. This strictly improves crude bound
+|S_B|−P_B by including actual edges before counting.
+F=P,p(W)=1/2 exact LLL equality, order budget
+|A|−|U|≥d. Concrete slice: incidence-signature classes
+C_I={x:N(x)∩A=I}, |I|≥2 independent. Partition shared
+vertices into biclique blocks with sides each uniform
+signature I,J (disjoint signatures for ordinary edges);
+pair vertices within each side. S_B contains entire side(s)
+according to intersections with B. Both sides included:
+α augmented≤max(ceil(a/2),ceil(b/2)); one side included:
+≤ceil(side/2); sum over blocks, disregard cross-block
+edges safely. Balanced both-sided block contributes ~|block|/4
+vs R8 |block|/2, admits twice as many shared blockers.
+Still no eventual-in-k host theorem.
+
+R9-A10. Separate five-label weighted independence receiver.
+Replace each anchor by (i,z), z∈C5; connect (i,z),(j,w)
+whenever zw edge of C5 INCLUDING same index. Keep C,
+each ordinary x assigned independent L_x⊂C5; links to
+(i,z) iff x∈N_i,z∈L_x. Triangle-free because N_i and
+L_x independent and C5 triangle-free. For independent
+T⊂C put d_z(T)=#{i: no x∈T∩N_i has z∈L_x}.
+Maximum new vertices jointly independent with T exactly
+max_z[d_z(T)+d_(z+2)(T)] (nonnegative weights, maximal
+independent label sets are nonadjacent pairs).
+If all T satisfy |T|+max_z(d_z+d_(z+2))≤k,
+get Δ_k≥4|A|−|U|. General trianglefree label graph
+gives weighted α(F) criterion. Not literal H1, separate
+sufficient route. No actual eventual construction.
+Checked R3/H2 as R8; exact H1 quantifies ∀d≥0
+eventually in k, not merely cofinally; existing Strong
+WX85-HOST retained. Primary context
+https://doi.org/10.1016/j.dam.2016.06.003 .
+Root https://lefttosolve.com/p/Erdos544.erdos_544.parts.i .
+
+===========================================================================
+#86 — Erdős761(i)
+R9-A09. FULL generalized Kneser and exact-intersection
+Johnson-type families. K(n,k,s) edges |A∩B|≤s (<k);
+exact variant equality. If n<2k, complement maps to
+k'=n−k,s'=s+n−2k; if s'<0 edgeless, else n≥2k'.
+Assume n=2k+r,r≥0. Fix common s-set; induced graph
+on k-sets containing it ordinary KG(n−s,k−s),
+slack r+s, for BOTH edge versions. If r+s→∞ R8
+whole-Kneser theorem δ→∞. If r+s bounded, color by
+A∩B for fixed B size m=r+3s+1≤n (if >n n bounded).
+Same pattern t≥s+1 ⇒ intersect>s; if t≤s, outside
+intersection≥2(k−t)−(n−m)=m−r−2t≥s+1.
+Thus χ≤2^(r+3s+1) (upper for ≤s also upper equality).
+Full implication χ→∞⇒δ→∞ in these families.
+R9-A10. Uniform quantitative ordinary KG slack bound
+δ≫r^(2/3)/(log(r+2))^(1/3).
+For q≥2, use R8 entropy orientation threshold
+τ_q/|V|≥8log2(2q) ⇒δ>q; Schrijver stable-set copy edges
+refine alternating-run assignments≤2^min(q−1,2k)
+on 2k occupied vertices (q−1 omitted).
+Take r≥10^5 q^(3/2) sqrt(log2(2q)).
+If k≤r/(32 q log2(2q)), clique of disjoint k-sets
+t=floor((2k+r)/k) gives τ_q/t≥(t/q−1)/2≥8log2(2q).
+Else k>r/(32 q log). For k≤q, refined Schrijver denominator
+≤4^k binom(2k+q−1,2k)≤(3e q/k)^(2k),
+numerator binom(k+r,k)≥(r/k)^k; ratio
+≥[rk/(9e²q²)]^k>[r²/(288e² q³log)]^k≫threshold.
+For q≤k<1000q, r/k≥100, numerator≥binom(k+r,q)
+≥((k+r)/q)^q, denominator≤(12e k/q)^(q−1);
+ratio≥[(1+r/k)/(12e)]^q*(12e k/q)≫threshold.
+For k≥1000q previous bound r≥2q:
+ratio≥(k/(2q))^(2q)/(12e k/q)^(q−1)
+=12e(k/q)[k/(48e q)]^q≫threshold.
+All constants conservative, thus quantitative exponent
+2/3 after invert. For generalized/exact intersection
+χ≤2^(r+3s+1) ⇒ induced ordinary slack≥(log2χ−1)/3,
+so δ≫(logχ)^(2/3)/(loglogχ)^(1/3) uniformly.
+Primary Schrijver https://ir.cwi.nl/pub/6835/6835D.pdf ,
+related https://www.sciencedirect.com/science/article/pii/S0012365X19303607 .
+No arbitrary graph root, not Strong.
+Root https://lefttosolve.com/p/Erdos761.erdos_761.parts.i .
+
+===========================================================================
+#87 — Kourovka Engel
+R9-A09. Literature-strict weaker actual p-completion receiver:
+Bastos–Shumyatsky J Algebra 427 (2015)
+https://doi.org/10.1016/j.jalgebra.2015.01.002 ,
+https://arxiv.org/abs/1501.05670 .
+Thm1.1 profinite group with every element some positive
+power Engel is locally virtually nilpotent. Thm1.2
+fg profinite G with every γ_k-value some p-power Engel
+⇒γ_k(G) locally virtually nilpotent.
+For R8 fg ambient witness L pro-p completion P,
+sufficient EITHER one topologically fg closure B of
+H0,K0,A0,L′ has every b some positive power Engel in B,
+OR every ACTUAL commutator x=[u,v] in P has some p-power
+Engel in P. Apply first to B, second with k=2, B=cl(L′)
+topologically fg and γ2(P)=cl(L′). Locally virtually
+nilpotent + topologically fg ⇒ abstract subgroup of finite
+topological generators virtually nilpotent; nilpotent
+finite-index subgroup closure nilpotent by continuity,
+finite cosets cover hence open. Open topologically fg
+nilpotent pro-p finite rank, analytic. P/B fg abelian,
+extension finite rank ⇒ P analytic, R8 closes p branch.
+No uniform exponent, no sinks required; actual completion
+must satisfy property, NOT just dense Engel generators or
+finite quotients. Thus bad P has actual commutator with
+no p-power Engel AND every listed B has element no positive
+power Engel. Perfect residual branch separate.
+R9-A10. Elementary centerless Engel centralizer obstruction.
+If y≠1 has abelian C=C_G(y) with C_G(z)=C for EVERY
+nonidentity z∈C, then u∈N_G(C) gives terminating iterated
+[y,_n u] in C, last nontrivial z commutes u ⇒u∈C.
+Thus N(C)=C. If [x,y]∈C then y^x∈C, nontriv,
+C(y^x)=C=C^x forces x∈C; backward Engel iteration
+forces every x∈C, contradict centerless. Therefore EVERY
+abelian nontrivial centralizer in hypothetical infinite
+simple perfect Engel residual strictly contained in
+C_G(z) for some nonidentity z within it. In particular
+no inclusion-maximal proper centralizer abelian. Finite
+centralizer chain dimension gives finite ascending extension
+to nonabelian centralizer, not itself closure.
+For involution y Engel, c=y^x y=[x,y], y inverts c,
+[x,_n y]=c^((-2)^(n−1)); order c power2. In simple centerless
+Engel group with all element orders 2-primary exponent≤2,
+involutions commute with all conjugates, class generates
+normal elementary abelian subgroup impossible ⇒ no involutions.
+Bounded 2-primary order gives bounded depth for involutions,
+not all elements. Two independent residual branches remain.
+Root https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40 .
+
+===========================================================================
+#88 — Cullen primes
+R9-A09. Multivariate truncated Erdős–Kac over expandable
+cutoff, asymptotic independence at ANY fixed shifts.
+Distinct fixed shifts h_i,i=1..k, Y=Y(X)→∞,
+logY=o(logX). W_i(n)=∑_{p≤Y odd}1_{p|C_(n+h_i)},
+μ=∑1/p~loglogY. Then ((W_i−μ)/sqrt μ)_i jointly
+under uniform n≤X tend to k INDEPENDENT standard Gaussians.
+Finite uniform CRT model modulus lcm(p d_p:p≤Y),
+d_p=ord_p2. Expose lower-prime digits ascending including
+all powers needed by later d's. At p, each W_i hit
+targets one residue a_i mod p determined by earlier digits;
+p-coordinate uniform independent. Conditional vector has
+Bernoulli(1/p) marginals; TV to independent k Bernoullis
+≤C_k/p² if all a_i distinct, otherwise ≤C_k/p.
+Expected collision event a_i=a_j probability =
+p P(common hit). Hence sum over p of expected TV errors
+≤C_k∑(p^−2+∑pairs P(common hit))<∞ by R6 dyadic tail.
+Sequential maximal coupling to independent k Bernoullis
+per p independent of past gives E total discrepancy O_shifts(1),
+normalized difference→0. Independent CLT gives joint Gaussian.
+Each marginal exactly independent across primes by CRT, all
+fixed normalized moments bounded (expand centered products,
+multiplicities≥2), uniform integrability via Hölder implies
+mixed moments converge. Transfer to actual n≤X:
+product of ≤r hit indicators periodic with period dividing
+∏distinct p d_p≤Y^(2r); uniform integer count vs Haar error
+≤2Y^(2r)/X. At most Y^r terms in fixed moment expansion;
+centering factors ≤2^r; total O_r(Y^(3r)/X)→0.
+Moment method gives actual joint CLT for any subpower Y,
+pairwise normalized covariance→0. No claim full ω(C_n)
+CLT or control of primes above Y. Cullen prime infinitude
+open. R2 triangular CRT and R6 fixed shift gcd-tail inputs;
+Luca–Stănică https://faculty.nps.edu/pstanica/research/cullen.pdf .
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes .
+
+===========================================================================
+#89 — Kummer primes
+R9-A09. Conditional-prime equidistribution of actual torus
+log windows/residue constraints, beyond R8 primitive-only.
+Keep R8 compatible affine branch graph, r distinct edges,
+v vertices, curve C:y_w²=t_w(a−w), N=P−1 PRIME,
+P=2M squarefree M odd, norm-one torus order2M.
+Fix generator g, odd-part log u_i∈Z/M from z_i²=(g²)^u_i
+for each rational lift. Arbitrary A_i⊂Z/M, f_i=1_Ai,
+normalized DFT fhat_i(k)=M^-1∑f_i(u)e(−ku/M), L_i=∑|fhat|.
+R8 infinity valuations ±2 and Walsh inversion imply EVERY
+nonzero tuple k_i mod M multiplicative twist geometrically
+nontrivial (z_i² valuations ±4 unit mod odd M). Additive
+nonzero frequency Swan2. Genus/conductor O(v2^v).
+Thus # (a in cyclic interval H, rational lifts satisfying
+u_i∈A_i) /2^v =
+H·2^−v∏(|A_i|/M)+O(v sqrt N log N ∏L_i).
+This counts oriented lifts, not exact trace if A_i nonsymmetric;
+positive count certifies a trace. If negation invariant, all
+lifts agree and exact trace count. For A_i={u≡b_i mod d_i},
+d_i|M, L_i=1, arbitrary prescribed residue classes feasible
+when ∏d_i< H/(C v2^v sqrt N log N). Growing moduli allowed.
+For A_i={u≡b_i mod d_i,gcd(u,M)=1}, empty iff
+gcd(b_i,d_i)>1; otherwise density
+(1/d_i)φ(M/d_i)/(M/d_i), L_i≤φ(M/d_i)/(M/d_i)2^ω(M/d_i)
+by CRT squarefree and primitive-character expansion.
+Positivity if H>C v2^v sqrt N log N∏[d_i 2^ω(M/d_i)].
+Combine sign ε_i=−1 for primitive torus witnesses.
+For log interval J_i, L_i≪log(2M) by geometric series,
+allows product window proportions ≳
+C v2^v sqrt N(log N)^(r+1)/H; primitive restriction via
+product with primitive indicator L1 bound. This extends
+R8 arbitrary compatible affine cycles to discrete-log
+conditions, always CONDITIONAL ON N prime, no cofinal
+Kummer prime proof. Lang/Deligne background
+https://math.uchicago.edu/~ngo/PCMI.pdf ,
+https://people.math.ethz.ch/~kowalske/exponential-sums-rism.pdf .
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes .
