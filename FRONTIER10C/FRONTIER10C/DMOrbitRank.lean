@@ -102,7 +102,7 @@ theorem JetTop.earlier {x : K} {w : Branch} {m : Den} {k : ℕ}
     Prod.Lex.toLex_le_toLex.mp hle
   rcases hcmp with hlt | ⟨hr,hj⟩
   · have hm : 0 < m.val := lt_of_lt_of_le (by decide : 0 < 2) m.property
-    exact hv.beyond _ (Nat.mul_lt_mul_of_pos_right hlt hm) _
+    exact hv.beyond (stretch u.1 m) (Nat.mul_lt_mul_of_pos_right hlt hm) (k + u.2)
   · have he : v.1 = u.1 := Subtype.ext hr
     have hj' : v.2 < u.2 := lt_of_le_of_ne hj (fun e => hne (Prod.ext he e))
     rw [← he]
