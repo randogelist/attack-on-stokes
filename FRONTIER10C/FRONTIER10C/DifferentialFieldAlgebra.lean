@@ -144,6 +144,11 @@ private theorem fractionBaseChange :
 private def differentialMap : KaehlerDifferential ℚ K →ₗ[K] K :=
   fractionBaseChange.lift polyD.liftKaehlerDifferential
 
+private theorem differentialMap_poly (p : RingPoly) :
+    differentialMap (KaehlerDifferential.D ℚ K (algebraMap RingPoly K p)) = polyD p := by
+  rw [← KaehlerDifferential.map_D ℚ ℚ RingPoly K, differentialMap,
+    IsBaseChange.lift_eq, Derivation.liftKaehlerDifferential_comp_D]
+
 /-- Use the same rational action on the field as in its rational algebra.
 The localization also provides an action on the underlying module. -/
 scoped instance (priority := high) fieldRatModule : Module ℚ K := Algebra.toModule
@@ -156,10 +161,8 @@ private def viaDifferentials {R A : Type} [CommRing R] [CommRing A] [Algebra R A
 def D : Derivation ℚ K K :=
   viaDifferentials (R := ℚ) (A := K) differentialMap
 
-theorem D_poly (p : RingPoly) : D (algebraMap RingPoly K p) = polyD p := by
-  change differentialMap (KaehlerDifferential.D ℚ K (algebraMap RingPoly K p)) = polyD p
-  rw [← KaehlerDifferential.map_D ℚ ℚ RingPoly K, differentialMap,
-    IsBaseChange.lift_eq, Derivation.liftKaehlerDifferential_comp_D]
+theorem D_poly (p : RingPoly) : D (algebraMap RingPoly K p) = polyD p :=
+  differentialMap_poly p
 
 @[simp] theorem D_gen (i : Label) : D (gen i) = gen (nextJet i) := by
   unfold gen
