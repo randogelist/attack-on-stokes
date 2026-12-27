@@ -48,15 +48,17 @@ endpoints/PROJECT_WIDE_ROOT_ENDPOINTS.json
 B-Tier-Lean-Tree-Mirror/README.md
 B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
 endpoints/MMSM_ENDPOINTS.json
+PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean
+PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Law.lean
 endpoints/QUANTUM_EXCLUSION.json
 docs/QUANTUM_EXCLUSION.md
 ```
 
 The aggregate imports the current split source modules. Follow those imports
-for source work; the aggregate file alone is navigation, not a standalone
-proof. The endpoint registers identify the generic interfaces and open native
-providers. The mathematical specification separates the implemented logical
-assembly from the paper-level Gaussian construction.
+for source work. The [MMSM register](MMSM_ENDPOINTS.md) records the
+conditional all-dimensional theorem, its native evidence and the open
+fixed-law zero-defect estimate. Use `PW.equivalence` for the universal
+statement and `WholeThree.coupledLaws` for a concrete law family.
 
 The frozen goal remains `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`; GGH supplies its
 underlying representation spine.

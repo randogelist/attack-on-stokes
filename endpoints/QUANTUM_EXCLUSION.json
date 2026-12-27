@@ -7,7 +7,7 @@
   "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
   "tier": "B-Tier",
   "branch": "main",
-  "candidate_status": "prepared_uncompiled",
+  "candidate_status": "native_MMSM_application_checked_at_exact_revision",
   "analytical_closure": "open",
   "package": "B-Tier-Lean-Tree-Mirror",
   "package_version": "0.5.0",
@@ -22,7 +22,7 @@
     "defect": "defect mu A = mu (badSet A)",
     "structural_equivalence": "Under a probability law and measurable finite-action events: exceptional measure = 0 iff defect = 0 iff regularity domain has mass one iff each finite-horizon infinite-action event is null.",
     "closure_obligation": "Establish ZeroDefect for the prescribed native Gaussian. The structural equivalence does not prove this condition.",
-    "selected_gap": "Physical exclusion yields MMSM only with native soundness, measurable selected admission, action-domain identification, and a null regular-to-selected representation gap.",
+    "selected_gap": "The generic bridge requires native soundness, measurable selected admission, action identification and a null representation gap. PW.analysis supplies them with an empty gap.",
     "law_scope": "In all-cell theorems mu is indexed only by dimension/domain. It is fixed before viscosity, horizon, or budget.",
     "viscosity_scope": "A null exceptional event for each viscosity separately; no common null event for all real viscosities is asserted."
   },
@@ -43,7 +43,8 @@
         "measurable_regularityDomain",
         "measurable_badSet"
       ],
-      "obligation": "Supply the actual finite-horizon action and its exact native NSE regularity criterion."
+      "obligation": "Supply the actual finite-horizon action and its exact native NSE regularity criterion.",
+      "native_status": "PW.analysis and CXCore.LocalAnalysis.finite_action identify finite action with strict survival through n + 1."
     },
     {
       "id": "QE-M",
@@ -63,7 +64,8 @@
         "zeroDefect_iff_horizon_null",
         "QUANTUM_EXCLUSION"
       ],
-      "obligation": "Construct the fixed native law and prove the zero-defect estimate."
+      "obligation": "Construct the fixed native law and prove the zero-defect estimate.",
+      "native_status": "The fixed Gaussian is constructed. Proving zero defect for it remains open."
     },
     {
       "id": "QE-C",
@@ -84,7 +86,8 @@
         "CertificateFamily.defect_eq_one_sub_prefix_mass",
         "CertificateFamily.zeroDefect_iff_prefix_full"
       ],
-      "obligation": "Provide sound complete measurable physical certificates and prove that their finite-prefix masses exhaust one at every horizon."
+      "obligation": "Provide sound complete measurable physical certificates and prove that their finite-prefix masses exhaust one at every horizon.",
+      "native_status": "This alternative route is optional for the conditional theorem."
     },
     {
       "id": "QE-B",
@@ -99,7 +102,8 @@
         "BTierLeanTreeMirror.MMSM.MMSM_of_quantum_exclusion",
         "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap"
       ],
-      "obligation": "Supply physical identification, native selected soundness/measurability and the null representation gap for every cell."
+      "obligation": "Supply physical identification, native selected soundness/measurability and the null representation gap for every cell.",
+      "native_status": "PW.analysis has measurable, sound admission equal to ordinary regularity and the action domain."
     }
   ],
   "source_signatures": [
@@ -120,19 +124,11 @@
     }
   ],
   "native_obligations": [
-    "Native data spaces, solution class, and prescribed centered full-support Gaussian per dimension/domain.",
-    "Finite-horizon Sobolev/Serrin continuation and identification with the ordinary global regularity domain.",
-    "Measurability of finite-action events, or a measurable sound complete certificate family.",
-    "Fixed-law zero-defect or per-horizon certificate mass exhaustion estimate.",
-    "Selected global GGH witness family, exact readout and NativeSpine soundness.",
-    "Measurability of selected admission and null physical-regularity-to-selected gap.",
-    "Every finite d >= 2, both torus and whole space, every positive viscosity.",
-    "Exact-source native compiler work check, separately from any final certification."
+    "Prove CX_quantum_exclusion for the same fixed laws and native flows in every registered case and at each positive viscosity."
   ],
   "paper_only": [
     "Gaussian finite-observation remainder formula and exact limiting defect functional.",
-    "Native PDE action and domain identification.",
-    "Topological density/comeagreness consequences and optional full-measure Hilbert section.",
+    "Optional full-measure Hilbert section.",
     "Infinite-time action equivalence where an additional tail estimate is justified."
   ],
   "nonclaims": [
@@ -154,6 +150,20 @@
     "provider_pin_changed": false,
     "toolchain_changed": false,
     "dependency_pin_changed": false,
-    "historical_receipts": "Apply only to their exact historical source revisions."
+    "historical_receipts": "Apply only to their exact historical source revisions.",
+    "scope": "The compiler flags here concern the standalone generic aggregate. See the exact WholeThree work pass in endpoints/MMSM_ENDPOINTS.json for the native application."
+  },
+  "native_application": {
+    "status": "conditionally_closed_under_CX_quantum_exclusion",
+    "assumption": "MMSMQuantumExclusion.CX_quantum_exclusion",
+    "scope": "Every finite d >= 2, both registered domains, each viscosity > 0, with the same fixed laws and native flows on both sides.",
+    "theorem": "MMSMPhysical.LocalNative.Deterministic.PW.equivalence",
+    "source": "PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean",
+    "law_family": "MMSMPhysical.WholeThree.coupledLaws",
+    "unconditional_goal": "open",
+    "remaining_deterministic_inputs": [],
+    "premise_source": "PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean",
+    "evidence_register": "endpoints/MMSM_ENDPOINTS.json",
+    "source_revision": "b041e90a95bb47ff37c0ccd36d716fa009ba51fc"
   }
 }

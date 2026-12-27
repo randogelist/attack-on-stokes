@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.5.2",
+  "version": "2.5.3",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
@@ -181,9 +181,12 @@
       "source_roots": [
         "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
         "B-Tier-Lean-Tree-Mirror/README.md",
-        "B-Tier-Major-Major/StrongMeasuremanAtlas.lean"
+        "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
+        "PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean",
+        "PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/main.lean",
+        "PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean"
       ],
-      "anti_inference": "Representation, structural equivalence, or zero-defect interfaces do not supply the open full-mass analytical provider."
+      "anti_inference": "PW.equivalence closes MMSM conditionally under CX_quantum_exclusion for the matching laws and native flows. An independent zero-defect estimate remains open."
     },
     {
       "id": "MASTERPACKAGE_URH_PLSI",
@@ -617,8 +620,8 @@
     "Historical evidence remains bound to its exact recorded source and target."
   ],
   "latest_scoped_refresh": {
-    "source_snapshot": "cdb19418d62b037ab15baf9ce5df737b0ce12854",
-    "scope": "BA-089 only. Record the full Dirichlet GRH to M40 implication checked on Leaner 1, including the native finite check.",
-    "family_register": "rh-red/m40/ENDPOINTS.json"
+    "source_snapshot": "b041e90a95bb47ff37c0ccd36d716fa009ba51fc",
+    "scope": "MMSM only. Record conditional closure under CX_quantum_exclusion and the remaining fixed-law zero-defect estimate.",
+    "family_register": "endpoints/MMSM_ENDPOINTS.json"
   }
 }

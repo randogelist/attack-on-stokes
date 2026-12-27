@@ -1,62 +1,71 @@
 # MMSM endpoint register
 
-**Main package anchors:** `MMSM` and `QUANTUM_EXCLUSION`.
+**MMSM is conditionally closed under `CX_quantum_exclusion`.** The
+[unconditional project goal](../PROJECT_GOAL.txt) remains open.
 
-**Branch:** `main`  
-**Tier:** B-Tier  
-**Status:** open  
-**Live source:** [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)
+For every finite dimension $d\ge 2$, both $\Omega=\mathbb T^d$ and
+$\Omega=\mathbb R^d$, and each $\nu>0$, let $A_\infty$ denote the
+initial traces of the selected global GGH witnesses. The native construction
+gives the following set identity before any probability assumption.
 
-This is the canonical endpoint register for the Strong Measureman goal
+$$
+A_\infty
+= \operatorname{Reg}_\infty
+= \bigcap_{n\ge 0}\{a:\mathcal A_{\nu,n}(a)<\infty\}
+= \bigcap_{n\ge 0}\{a:\tau_\nu(a)>n+1\}.
+$$
 
-\[
-\forall d\ge 2,\quad \Omega\in\{\mathbb T^d,\mathbb R^d\},\quad
-\forall \nu>0:\qquad
-A_\infty\subseteq\operatorname{Reg}_\infty,\qquad
-\mu_{d,\Omega}(A_\infty)=1.
-\]
+Here $\tau_\nu$ is the maximal lifespan. The representation gap is empty.
+Under CX the trace set is measurable, dense and has probability one. A
+nonempty null exceptional set is allowed. A prescribed countable sequence
+of viscosities can share a conull set. The theorem makes no such assertion
+for the whole positive real axis.
 
-One probability law is fixed for each dimension and domain before viscosity,
-horizon, or certificate budget varies. The generic Lean spine accepts that law
-as an input; construction of the prescribed centered full-support Gaussian on
-each native data space is still a provider obligation.
+## All-dimensional theorem
 
-## Live endpoint spine
-
-| ID | Boundary | Live declarations | Current obligation |
-|---|---|---|---|
-| `MMSM-C` | Common cell | `Model`, `Model.admitted`, `FrontierAt`, `full_of_null_gap` | Instantiate the native data space, selected global witnesses, exact trace, regular set, and fixed law. |
-| `MMSM-N` | Native soundness | `NativeSpine`, `NativeSpine.soundness` | Realize M4 → M3 → M1/M2 so every selected trace is ordinarily regular. |
-| `MMSM-W` | Finite-window coverage | `Windows`, `finiteTraces_exhaust`, `window_mass`, `coverage_of_sections`, `coverage_of_realization` | Prove measurable section exhaustion, full mass on every horizon, and a null or exact global realization gap. |
-| `MMSM-A` | Fixed-law action coverage | `coverage_of_cutoffs` | Prove null physical failure and a null regular-to-selected trace gap under the same fixed law. |
-| `MMSM-QE` | Physical exclusion bridge | `MMSM_of_quantum_exclusion`, `MMSM_iff_quantum_exclusion_and_null_gap` | Prove physical zero defect and the separate null selected gap after exact action-domain identification. |
-| `MMSM-F` | All-dimensional frontier | `MMSM`, `MMSM_of_routes` | Supply `MMSM-C`, `MMSM-N`, measurability, and one coverage provider for every `(d, Ω, ν)`. |
-| `MMSM-X` | Exceptional-set consequence | `frontier_null_exceptions`, `MMSM_with_exceptions` | Conditional consequence after `MMSM-F`; it does not prove existence or emptiness of exceptional data. |
-
-The capstone is:
+[`MMSMPhysical.LocalNative.Deterministic.PW.equivalence`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean)
+has the following type in its source namespace.
 
 ```lean
-BTierLeanTreeMirror.MMSM.MMSM_of_routes
+theorem equivalence (L : Laws) :
+    MMSM.MMSM Data (law L) analysis.selected ↔
+      CX_quantum_exclusion Data (law L) (profile analysis.nativeFlows)
 ```
 
-## QUANTUM_EXCLUSION route
+The reverse implication proves MMSM under the matching CX. Each
+`L i` is a centered, full-support Borel Gaussian probability fixed by
+dimension and domain. The premise and conclusion refer to exactly the same
+law. [`WholeThree.coupledLaws`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Law.lean)
+chooses the two 3D laws below and the native rapid sampler elsewhere.
 
-[QUANTUM_EXCLUSION](QUANTUM_EXCLUSION.md) is the main physical regularity
-interface. Its source defines the all-finite-horizon action domain, the
-restricted exceptional measure, and the zero-defect equivalence. With a sound
-complete certificate family, it also records the exact ordered mass
-exhaustion. The native action criterion and full-mass estimate remain open.
+[`PW.analysis`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) constructs `LocalAnalysis` without hypotheses.
+[`CXCore`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/CXCore/main.lean) supplies `finite_action`, `trace_eq`,
+`action_eq` and `full_measure`. This discharges the deterministic inputs of
+the [generic assembly](../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean).
 
-The new bridge preserves the selected-representation obligation:
+## Remaining estimate for unconditional closure
 
-```text
-sound measurable MMSM frontier
-  ↔ physical zero defect AND null regular-to-selected gap.
-```
+Proving [`CX_quantum_exclusion`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean) for this family is equivalent
+to proving the following for every case, viscosity and $n\in\mathbb N$.
 
-The all-cell law remains indexed only by dimension and domain. The full
-mathematical scope and paper-level Gaussian route are in
-[the specification](../docs/QUANTUM_EXCLUSION.md).
+$$
+\mu_{d,\Omega}\{a:\tau_\nu(a)\le n+1\}=0.
+$$
+
+Failure at the endpoint counts. The equivalence supplies no independent
+estimate of this probability. See the [exclusion register](QUANTUM_EXCLUSION.md).
+
+## Endpoint status
+
+| ID | Boundary | Status for the native construction |
+|---|---|---|
+| `MMSM-C` | Data, model and law | Constructed on the smooth periodic and solenoidal Schwartz cores. |
+| `MMSM-N` | Native soundness | Exact initial readout and representation of every regular datum. |
+| `MMSM-W` | Finite windows | CX gives almost-sure survival on every window. The certificate route is optional. |
+| `MMSM-A` | Fixed-law action | Finite action is equivalent to strict survival. Zero defect is assumed. |
+| `MMSM-QE` | Exclusion bridge | The selected trace and physical regularity sets coincide. |
+| `MMSM-F` | All-dimensional frontier | Conditionally closed for all registered cases under the matching CX. |
+| `MMSM-X` | Exceptional sets | Physical failure is null under CX. The representation gap is empty even before CX. |
 
 ## Retired endpoint aliases
 
@@ -73,29 +82,34 @@ The former seven-stage endpoint hierarchy is no longer live:
 Former paper nodes `00–17` are absorbed by these boundaries. Nodes `18–20`
 remain lateral transfer, universal-admission, and obstruction questions.
 
-## Specializations
+## Three-dimensional specializations
 
-### T3
+- [`TorusThree.main`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/TorusThree/main.lean) gives periodic MMSM under `CX_T3`
+  for the registered Fourier Gaussian after physical readout.
+- [`WholeThree.main`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/main.lean) gives whole-space MMSM under `CX_R3`
+  for the image law. The [operator](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Operator.lean)
+  is continuous and linear with dense range, so the Gaussian retains full support.
+- `WholeThree.both_of_quantum_exclusion` specializes the all-case premise
+  to both domains. `paired_sample` uses the same random coefficients for
+  both solutions and any prescribed sequence of viscosities.
 
-`T3_STRONG_MEASUREMAN` is `MMSM-F` at `d = 3` and the torus. It remains
-open. Historical source checks established several model-specific components,
-but they do not compile or certify the consolidated source. The load-bearing
-open input is a full-mass provider under the prescribed fixed law, historically
-recorded as `SM-T08` feeding `SM-T09`.
+With only `CX_T3`, [`transfer_iff`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Transfer.lean)
+leaves one condition for each viscosity. The periodic law must give zero
+mass to admitted periodic data whose images fail whole-space admission.
+The direct all-case theorem requires no cross-domain regularity transfer.
 
-### R3
+## Native evidence
 
-`R3_STRONG_MEASUREMAN` is `MMSM-F` at `d = 3` and whole space. It remains
-open. Its fixed law and measurability, native soundness, and a full-mass
-coverage provider must still be supplied.
+| Binding | Recorded value |
+|---|---|
+| Source | [`b041e90a95bb47ff37c0ccd36d716fa009ba51fc`](https://github.com/randogelist/attack-on-stokes/commit/b041e90a95bb47ff37c0ccd36d716fa009ba51fc) |
+| Package and target | `PriorityBase/MMSMPhysical` · `+MMSMPhysical.WholeThree.main:leanArts` |
+| Request | [`mmsm-physical-wholethree-e01-20261227-r1-b041e90`](https://github.com/randogelist/test/blob/2792d52d75e47a16007551f41838b64fb59622d4/requests/mmsm-physical-wholethree-e01-20261227-r1-b041e90.json) |
+| Worker result | [Leaner 1, run 52133405820, attempt 1](https://github.com/randogelist/test/actions/runs/52133405820/job/161205437044) · FINISHED · build exit 0 · 2026-12-27 |
 
-Cross-domain `SM-IFF` is lateral: it may transfer a proved specialization but
-is not required when each cell is discharged directly.
-
-## Evidence boundary
-
-The current split-module source is **prepared and uncompiled**. Historical Lean
-checks remain evidence only for their exact historical declarations and source
-commits. They are not promoted to a work pass for this consolidated tree.
-No final certification, database admission, or published binary is claimed.
-
+The checked target imports `TorusThree.main` and the all-case
+`LocalNative.Deterministic.PW.main` through its dependencies. The universal
+statement comes from `PW.equivalence`. The paired theorem specializes to
+dimension three. This work pass applies to that build at the recorded
+revision. Final certification, database admission and binary publication
+are separate.

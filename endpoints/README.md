@@ -3,8 +3,9 @@
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
 **Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
-**Prior scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
-**Latest scoped refresh:** `cdb19418d62b037ab15baf9ce5df737b0ce12854` (BA-089, Dirichlet GRH to M40 only)  
+**Earlier scoped refresh:** `2d7daa20aabfb89b618fd04e6f6fdd90ffe02723` (GGDMRH construction only)  
+**Prior scoped refresh:** `cdb19418d62b037ab15baf9ce5df737b0ce12854` (BA-089, Dirichlet GRH to M40 only)\
+**Latest scoped refresh:** [MMSM under `CX_quantum_exclusion` at `b041e90`](MMSM_ENDPOINTS.md#native-evidence)\
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -116,9 +117,11 @@ packaging, or an equivalence theorem does not promote WA/WX to AX.
 | Current source package | [`../B-Tier-Lean-Tree-Mirror/README.md`](../B-Tier-Lean-Tree-Mirror/README.md) |
 | Generic Strong Measureman source | [`../B-Tier-Major-Major/StrongMeasuremanAtlas.lean`](../B-Tier-Major-Major/StrongMeasuremanAtlas.lean) |
 
-The main goal remains MMSM. GGH is its deterministic representation spine;
-QUANTUM_EXCLUSION is the physical zero-defect interface. Neither representation
-nor a structural equivalence supplies the open full-mass analytical provider.
+[`MMSM-PW-CX`](../PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) records the checked all-dimensional
+equivalence. **MMSM is conditionally closed under `CX_quantum_exclusion`.**
+The fixed Gaussian laws, native physical model and exact GGH trace identity
+are constructed. The unconditional `MMSM-ALL` goal still requires proof of
+zero defect for those laws at every positive viscosity.
 
 ### 2. GGH bridge construction and native-interface dossiers
 

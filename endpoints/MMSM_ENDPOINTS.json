@@ -2,8 +2,9 @@
   "schema": "mmsm-endpoints-v1",
   "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
   "tier": "B-Tier",
-  "status": "open",
-  "candidate_status": "prepared_uncompiled",
+  "status": "conditionally_closed_under_CX_quantum_exclusion",
+  "candidate_status": "WORK_PASS_EXACT_REVISION",
+  "candidate_scope": "The native result and its imports at evidence_policy.native_work_pass.source_commit. The source and namespace below identify the generic interface.",
   "branch": "main",
   "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
   "namespace": "BTierLeanTreeMirror.MMSM",
@@ -11,7 +12,7 @@
     "scope": "Every finite integer d >= 2, both domains T^d and R^d, and every positive viscosity.",
     "law": "One probability measure is indexed only by dimension and domain and is fixed before viscosity, horizon, or certificate budget varies.",
     "conclusion": "The selected global trace image is measurable, is contained in the ordinary global regularity set, and has measure one.",
-    "native_law_gap": "The generic Lean spine accepts a probability measure. Construction of the prescribed centered full-support Gaussian on each native data space remains a provider obligation."
+    "native_law_gap": "Resolved by the centered full-support Borel Gaussian construction for each native data space. A prescribed law must match the one used in CX."
   },
   "live_endpoints": [
     {
@@ -24,7 +25,7 @@
         "full_of_null_gap"
       ],
       "role": "Fix the selected global witness model, exact trace image, ordinary regularity set, and common measure transfer.",
-      "status": "prepared_uncompiled"
+      "status": "native_constructed"
     },
     {
       "id": "MMSM-N",
@@ -34,7 +35,7 @@
         "NativeSpine.soundness"
       ],
       "role": "Expose the load-bearing M4 -> M3 -> M1/M2 chain and prove that every selected exact trace is ordinarily regular.",
-      "status": "provider_open"
+      "status": "native_proved"
     },
     {
       "id": "MMSM-W",
@@ -48,7 +49,8 @@
         "coverage_of_realization"
       ],
       "role": "Turn measurable finite certificate sections plus full horizon mass and a null realization gap into full selected global mass.",
-      "status": "provider_open"
+      "status": "window_survival_under_CX_optional_certificate_route_open",
+      "native_result": "The survival criterion is an alternative characterization. The direct proof uses the action route and makes no claim of certificate mass exhaustion without its hypotheses."
     },
     {
       "id": "MMSM-A",
@@ -57,7 +59,7 @@
         "coverage_of_cutoffs"
       ],
       "role": "Turn null physical failure and a null regular-to-selected trace gap under the same fixed law into full selected mass.",
-      "status": "provider_open"
+      "status": "conditionally_closed_under_CX_quantum_exclusion"
     },
     {
       "id": "MMSM-QE",
@@ -68,8 +70,9 @@
       ],
       "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean",
       "role": "Identify MMSM with physical zero defect and a null representation gap after native soundness, measurability and physical identification are supplied.",
-      "status": "prepared_uncompiled",
-      "register": "endpoints/QUANTUM_EXCLUSION.json"
+      "status": "native_equivalence_proved",
+      "register": "endpoints/QUANTUM_EXCLUSION.json",
+      "native_result": "The selected-representation gap is empty for PW.analysis. The physical zero-defect premise remains explicit."
     },
     {
       "id": "MMSM-F",
@@ -79,7 +82,8 @@
         "MMSM_of_routes"
       ],
       "role": "Assemble one measurable native cell and one full-mass provider for every dimension, domain, and positive viscosity.",
-      "status": "open_goal"
+      "status": "conditionally_closed_under_CX_quantum_exclusion",
+      "native_declaration": "MMSMPhysical.LocalNative.Deterministic.PW.equivalence"
     },
     {
       "id": "MMSM-X",
@@ -116,10 +120,10 @@
   "specializations": {
     "T3_STRONG_MEASUREMAN": {
       "endpoint": "Per-cell FrontierAt at d=3 and domain=torus, for every positive viscosity; later consumed by MMSM-F.",
-      "status": "open",
+      "status": "conditionally_closed_under_CX_T3",
       "canonical_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md",
       "fixed_law_closure": "endpoints/T3_FIXED_LAW_CLOSURE.md",
-      "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08, plus current-source binding of the fixed law, selected model, and NativeSpine.",
+      "current_open_input": "For unconditional closure prove CX_T3 for the registered periodic law. The older tail and certificate routes below are optional.",
       "historical_checked_components": "Historical source checks do not certify the current split-module spine or a current T3 specialization.",
       "zergrush_integration": {
         "former_path": "ZERGRUSH/README.md",
@@ -197,16 +201,23 @@
           "StrongMeasuremanHelicityConcentration.lean"
         ],
         "evidence_promotion": false
-      }
+      },
+      "theorem": "MMSMPhysical.TorusThree.main",
+      "source": "PriorityBase/MMSMPhysical/MMSMPhysical/TorusThree/main.lean",
+      "law": "MMSMPhysical.TorusThree.Fourier.fixed",
+      "unconditional_status": "open"
     },
     "R3_STRONG_MEASUREMAN": {
       "endpoint": "Per-cell FrontierAt at d=3 and domain=wholeSpace, for every positive viscosity; later consumed by MMSM-F.",
-      "status": "open",
+      "status": "conditionally_closed_under_CX_R3",
       "current_open_inputs": [
-        "prescribed fixed law and measurability",
-        "native exact-readout soundness",
-        "one full-mass coverage provider"
-      ]
+        "For unconditional closure prove CX_R3 for the image of the periodic law under WholeThree.operator."
+      ],
+      "theorem": "MMSMPhysical.WholeThree.main",
+      "source": "PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/main.lean",
+      "law": "MMSMPhysical.WholeThree.fixed",
+      "unconditional_status": "open",
+      "transport": "WholeThree.transfer_iff identifies the extra null-set condition if only CX_T3 is supplied. WholeThree.both_of_quantum_exclusion uses the matching all-case premise directly."
     }
   },
   "lateral": [
@@ -218,10 +229,29 @@
     "forced M9/M10 and optional M11"
   ],
   "evidence_policy": {
-    "current_live_source_checked": false,
     "historical_checks": "Retained only at their exact historical source commits; deleted source paths are not current endpoints.",
-    "remote_work_pass_requested": false,
-    "final_certification": false
+    "final_certification": false,
+    "native_work_pass": {
+      "stage": "WORK_PASS_EXACT_REVISION",
+      "source_repository": "randogelist/attack-on-stokes",
+      "source_commit": "b041e90a95bb47ff37c0ccd36d716fa009ba51fc",
+      "package": "PriorityBase/MMSMPhysical",
+      "target": "+MMSMPhysical.WholeThree.main:leanArts",
+      "worker": "leaner-e-01",
+      "request_id": "mmsm-physical-wholethree-e01-20261227-r1-b041e90",
+      "request_url": "https://github.com/randogelist/test/blob/2792d52d75e47a16007551f41838b64fb59622d4/requests/mmsm-physical-wholethree-e01-20261227-r1-b041e90.json",
+      "run_id": "52133405820",
+      "attempt": "1",
+      "job_id": "161205437044",
+      "job_url": "https://github.com/randogelist/test/actions/runs/52133405820/job/161205437044",
+      "state": "FINISHED",
+      "phase": "build",
+      "exit_code": 0,
+      "finished_utc": "2026-12-27T15:56:55.537894+00:00"
+    },
+    "scope": "WholeThree.main and its imports at the bound source revision, including the universal PW equivalence. The 3D pair theorem alone does not quantify over other dimensions.",
+    "database_admission": false,
+    "published_binary": false
   },
   "main_anchors": [
     "MMSM",
@@ -231,8 +261,22 @@
     "register": "endpoints/QUANTUM_EXCLUSION.json",
     "document": "endpoints/QUANTUM_EXCLUSION.md",
     "specification": "docs/QUANTUM_EXCLUSION.md",
-    "role": "Physical regularity domain and exceptional measure; the exact bridge retains a separate null selected-representation gap.",
+    "role": "The native action criterion is proved. The selected-representation gap is empty. CX_quantum_exclusion supplies physical zero defect.",
     "analytical_closure": "open"
+  },
+  "native_result": {
+    "status": "conditionally_closed_under_CX_quantum_exclusion",
+    "assumption": "MMSMQuantumExclusion.CX_quantum_exclusion",
+    "scope": "Every finite d >= 2, both registered domains, each viscosity > 0, with the same fixed laws and native flows on both sides.",
+    "theorem": "MMSMPhysical.LocalNative.Deterministic.PW.equivalence",
+    "source": "PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean",
+    "law_family": "MMSMPhysical.WholeThree.coupledLaws",
+    "unconditional_goal": "open",
+    "remaining_deterministic_inputs": [],
+    "implication": "(PW.equivalence L).mpr cx",
+    "identification": "The selected trace image, ordinary physical regularity and finite action on every horizon coincide before CX.",
+    "assumption_source": "PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean",
+    "law_source": "PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Law.lean",
+    "remaining_estimate": "For every case, viscosity and n in Nat, the fixed law gives mass zero to {a | duration(a) <= n + 1}."
   }
 }
-

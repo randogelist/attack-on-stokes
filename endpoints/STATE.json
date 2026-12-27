@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-active-state-v2",
-  "as_of": "2026-12-06",
+  "as_of": "2026-12-27",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "project_goal": {
@@ -13,11 +13,11 @@
   "active_scope": {
     "name": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
     "tier": "B-Tier",
-    "status": "prepared_uncompiled",
-    "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+    "status": "conditionally_closed_under_CX_quantum_exclusion",
+    "source": "PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean",
     "register": "endpoints/MMSM_ENDPOINTS.json",
     "document": "endpoints/MMSM_ENDPOINTS.md",
-    "capstone": "BTierLeanTreeMirror.MMSM.MMSM_of_routes",
+    "capstone": "MMSMPhysical.LocalNative.Deterministic.PW.equivalence",
     "main_anchors": [
       "MMSM",
       "QUANTUM_EXCLUSION"
@@ -28,26 +28,40 @@
       "specification": "docs/QUANTUM_EXCLUSION.md",
       "capstone": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION",
       "bridge": "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap",
-      "status": "prepared_uncompiled",
-      "native_zero_defect_closure": "open"
-    }
+      "status": "native_criterion_proved_zero_defect_assumed",
+      "native_zero_defect_closure": "open",
+      "premise": "MMSMQuantumExclusion.CX_quantum_exclusion",
+      "premise_source": "PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean",
+      "regular_to_selected_gap": "empty"
+    },
+    "generic_source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+    "generic_capstone": "BTierLeanTreeMirror.MMSM.MMSM_of_routes",
+    "explicit_assumption": "MMSMQuantumExclusion.CX_quantum_exclusion",
+    "law_family": "MMSMPhysical.WholeThree.coupledLaws",
+    "unconditional_goal": "open",
+    "remaining_deterministic_inputs": []
   },
   "open_providers_per_cell": [
-    "native selected model and prescribed fixed probability law",
-    "NativeSpine exact-readout soundness",
-    "measurability of the admitted trace image",
-    "one full-mass CoverageRoute from windows or fixed-law actions",
-    "QUANTUM_EXCLUSION: physical action identification, fixed-law zero defect, and the separate null selected-representation gap"
+    "Prove CX_quantum_exclusion for the same fixed laws and native flows in every registered case and at each positive viscosity."
   ],
   "specializations": {
     "T3_STRONG_MEASUREMAN": {
-      "status": "open",
+      "status": "conditionally_closed_under_CX_T3",
       "principal_historical_input": "SM-T08 fixed-law full-mass coverage",
-      "plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md"
+      "plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md",
+      "theorem": "MMSMPhysical.TorusThree.main",
+      "source": "PriorityBase/MMSMPhysical/MMSMPhysical/TorusThree/main.lean",
+      "law": "MMSMPhysical.TorusThree.Fourier.fixed",
+      "unconditional_status": "open"
     },
     "R3_STRONG_MEASUREMAN": {
-      "status": "open",
-      "register": "endpoints/STRONG_MEASUREMAN_THEOREMS.json"
+      "status": "conditionally_closed_under_CX_R3",
+      "register": "endpoints/MMSM_ENDPOINTS.json",
+      "theorem": "MMSMPhysical.WholeThree.main",
+      "source": "PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/main.lean",
+      "law": "MMSMPhysical.WholeThree.fixed",
+      "unconditional_status": "open",
+      "historical_register": "endpoints/STRONG_MEASUREMAN_THEOREMS.json"
     }
   },
   "workflow": {
@@ -60,16 +74,33 @@
     "ci_contract": "ci/workflow.json"
   },
   "evidence": {
-    "current_mmsm_source_work_pass": false,
     "historical_evidence_scope": "exact historical declaration and source commit only",
     "final_certification": false,
     "database_admission": false,
     "published_binary": false,
-    "current_quantum_exclusion_source_work_pass": false,
     "compiler_worker_assigned_for_this_revision": false,
     "compiler_request_submitted_for_this_revision": false,
-    "provider_pin_changed": false
+    "provider_pin_changed": false,
+    "native_work_pass": {
+      "stage": "WORK_PASS_EXACT_REVISION",
+      "source_repository": "randogelist/attack-on-stokes",
+      "source_commit": "b041e90a95bb47ff37c0ccd36d716fa009ba51fc",
+      "package": "PriorityBase/MMSMPhysical",
+      "target": "+MMSMPhysical.WholeThree.main:leanArts",
+      "worker": "leaner-e-01",
+      "request_id": "mmsm-physical-wholethree-e01-20261227-r1-b041e90",
+      "request_url": "https://github.com/randogelist/test/blob/2792d52d75e47a16007551f41838b64fb59622d4/requests/mmsm-physical-wholethree-e01-20261227-r1-b041e90.json",
+      "run_id": "52133405820",
+      "attempt": "1",
+      "job_id": "161205437044",
+      "job_url": "https://github.com/randogelist/test/actions/runs/52133405820/job/161205437044",
+      "state": "FINISHED",
+      "phase": "build",
+      "exit_code": 0,
+      "finished_utc": "2026-12-27T15:56:55.537894+00:00"
+    },
+    "scope": "The checked WholeThree target imports the all-dimensional PW equivalence. The work pass is limited to that target and revision. This status edit runs no compiler.",
+    "unconditional_zero_defect_proved": false
   },
   "historical_state": "endpoints/STATE_done.json"
 }
-

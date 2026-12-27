@@ -1,10 +1,9 @@
 # MMSM and QUANTUM_EXCLUSION
 
-**Status: B-Tier specification and prepared, uncompiled Lean source.** The
-package's main anchors are `MMSM` and `QUANTUM_EXCLUSION`. Its mathematical goal
-remains `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`. The new anchor identifies physical
-regularity and its exceptional measure, then exposes the additional condition
-needed for full selected GGH admission.
+**MMSM is conditionally closed under `CX_quantum_exclusion`.**
+[`PW.equivalence`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) proves the all-dimensional equivalence
+for a fixed law family and the native flows. The [native work pass](../endpoints/MMSM_ENDPOINTS.md#native-evidence)
+covers the conditional theorem. The zero-defect estimate remains open.
 
 ## 1. Data, dynamics, and the fixed law
 
@@ -19,13 +18,15 @@ $$
 Here $\sigma$ means divergence-free, and the torus subscript $0$ specifies
 zero spatial mean. On the whole space, Schwartz regularity is an initial-data
 condition; the trajectory class must allow the spatial tails produced by the
-equation. Identifying that trajectory class is a native provider obligation.
+equation. The native [regularity predicate](../PriorityBase/MMSMPhysical/MMSMPhysical/Spine/Carrier.lean)
+uses `ModifiedNSE.Periodic.Regular` and `ModifiedNSE.Euclidean.Regular`.
 
 Choose a centered, full-support Gaussian probability law $\mu_{d,\Omega}$
 on the Borel data space **before** choosing viscosity, horizon, or certificate
-budget. The generic Lean interface accepts a probability measure; construction
-of this prescribed native Gaussian remains separate. Fractional Sobolev
-exponents below do not change the integer dimension of the spatial domain.
+budget. The native [`coupledLaws`](../PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/Spine/Law.lean) family
+uses the registered periodic Gaussian and its dense-range linear image in
+dimension three. It uses the [rapid sampler](../PriorityBase/MMSMPhysical/MMSMPhysical/CXCore/Spine/Synthesis.lean)
+in other dimensions.
 
 ## 2. The regularity domain
 
@@ -39,10 +40,9 @@ A_{\nu,d,\Omega,n}(a)=\nu^{-3}
 \quad\in[0,\infty].
 $$
 
-At a finite maximal endpoint, this is an improper integral. The native
-continuation argument must prove divergence when $T_{\max}\le h_n$; assigning
-infinity by convention would not prove the action criterion. The intended
-analytical input is
+At a finite maximal endpoint this is an improper integral.
+[`LocalAnalysis.finite_action`](../PriorityBase/MMSMPhysical/MMSMPhysical/CXCore/main.lean), applied to `PW.analysis`,
+gives the exact criterion, including failure at equality.
 
 $$
 A_n(a)<\infty\quad\Longleftrightarrow\quad T_{\max}(a)>h_n.
@@ -53,8 +53,9 @@ Its standard route uses $\dot H^{(d-1)/2}\hookrightarrow L^{2d}$ and the
 Serrin pair $L_t^4L_x^{2d}$, whose exponents satisfy
 $2/4+d/(2d)=1$. The dimension-general criterion is recalled in
 [Yamazaki, §1.1](https://ems.press/content/serial-article-files/38732?nt=1).
-The precise local theory, periodic version, measurability, and native solution
-identification must be connected to the package explicitly.
+The native proof uses the restart criterion. The [action](../PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean)
+integrates over the active part of the window, with no infinity assigned
+by convention.
 
 Define
 
@@ -202,20 +203,20 @@ or establish that the chosen certificate balls can be generated algorithmically.
 
 ## 6. The MMSM bridge
 
-Write $A_\infty$ for the selected global GGH trace image. Native soundness
-gives $A_\infty\subseteq\mathrm{REGULAR}_\nu$. Supply the exact action-domain
-identification and the separate representation-gap estimate
+Write $A_\infty$ for the selected global GGH trace image. For a general
+model, the bridge requires both physical zero defect and a null
+regular-to-selected gap. The native `trace_eq` and `action_eq` theorems
+give a stronger deterministic identity.
 
 $$
-\mathcal R^{QE}=\mathrm{REGULAR}_\nu,\qquad
-\mu(\mathcal R^{QE}\setminus A_\infty)=0.
+A_\infty=\mathrm{REGULAR}_\nu=\mathcal R^{QE},\qquad
+\mathcal R^{QE}\setminus A_\infty=\varnothing.
 \tag{QE-GGH}
 $$
 
-Together with $\delta=0$, these imply $\mu(A_\infty)=1$, the existing
-`CoverageRoute`. Conversely, sound measurable full selected admission forces
-both the physical exception and representation gap to be null. The bridge
-therefore preserves both obligations instead of identifying them.
+Consequently $\mu(A_\infty)=1$ if and only if $\delta=0$ for this model.
+For unconditional closure one must establish $\mu\{a:T_{\max}(a)\le n+1\}=0$
+at each horizon for every case and each positive viscosity.
 
 `MMSMBridge.lean` exposes `coverage_of_quantum_exclusion` and
 `frontier_iff_quantum_exclusion_and_null_gap`. Its all-cell endpoints
@@ -236,16 +237,13 @@ provides a measurable Hilbert section $J\subset X$ with $\mu(J)=1$, then
 $J\cap\mathcal R^{QE}$ has full measure under zero defect, but need not be
 linear. That optional section is not constructed in this package revision.
 
-| Layer | Prepared source or specification | Remaining native input |
-|---|---|---|
-| `Core.lean` | `ActionProfile`, `finiteRegularity`, `regularityDomain`, `badSet` | Actual PDE action and exact regularity identification |
-| `Measure.lean` | `exclusionMeasure`, `defect`, `ZeroDefect`, `QUANTUM_EXCLUSION` | Prescribed fixed Gaussian and zero-defect estimate |
-| `Certificates.lean` | Finite prefixes, exact exhaustion, mass assembly | Sound complete native certificates and full horizon mass |
-| `MMSMBridge.lean` | Physical exclusion and representation-gap bridge | Native soundness, selected-event measurability, null gap |
-| Gaussian route above | Conditional finite-observation derivation | Native Hilbert realization, certificates, quantitative bounds |
+| Layer | Native status |
+|---|---|
+| Action and continuation | `PW.analysis` identifies finite action with strict survival. |
+| Fixed-law exclusion | The Gaussian family is constructed. Zero defect is the explicit CX premise. |
+| Selected GGH traces | Measurability and equality with the regularity domain hold before CX. |
+| Certificates and finite observations | Optional routes to a proof of zero defect still require probability estimates. |
 
-All Lean declarations are under `BTierLeanTreeMirror.QUANTUM_EXCLUSION`, except
-the all-cell endpoints under `BTierLeanTreeMirror.MMSM`. They are imported by
-the package aggregate. Static source preparation does not establish a native
-work pass, final certification, database admission, or a compiled theorem
-binary. The analytical and compilation obligations remain explicit.
+The generic interfaces live in `BTierLeanTreeMirror`. The physical construction
+and conditional theorem live in `MMSMPhysical`. The work pass is scoped to
+the [recorded revision](../endpoints/MMSM_ENDPOINTS.md#native-evidence).

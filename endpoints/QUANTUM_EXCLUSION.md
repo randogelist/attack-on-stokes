@@ -2,7 +2,8 @@
 
 **Main anchors:** `MMSM`, `QUANTUM_EXCLUSION`  
 **Branch:** `main` · **Tier:** B-Tier  
-**Source:** prepared, uncompiled · **Native zero-defect closure:** open
+**MMSM is conditionally closed under `CX_quantum_exclusion`.**
+The fixed-law zero-defect estimate itself remains open.
 
 [Mathematical specification](../docs/QUANTUM_EXCLUSION.md) ·
 [Machine register](QUANTUM_EXCLUSION.json) ·
@@ -29,21 +30,22 @@ exclusionMeasure μ A = 0
   ↔ every finite-horizon infinite-action event has measure zero.
 ```
 
-The exact Lean signature is in `Measure.lean`. This register describes the
-prepared source; it is not a compiler-exported or certified interface.
+The exact Lean signature is in `Measure.lean`. The table below gives the
+status of each interface in the native application.
 
-The separate analytical task is to prove `ZeroDefect μ A` for the
-prescribed native Gaussian and identify `regularityDomain A` with ordinary
-NSE global regularity. Neither assertion follows from the definition.
+The native [`PW.equivalence`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) identifies MMSM with
+[`CX_quantum_exclusion`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMQuantumExclusion/MMSMQuantumExclusion/Spine/Action.lean) for the same law family and
+native flows. Before assuming CX, the selected trace image already equals
+ordinary global regularity and the domain of finite action on every horizon.
 
 ## Public source layers
 
-| ID | Module | Main declarations | Required native input |
+| ID | Module | Main declarations | Native status |
 |---|---|---|---|
-| `QE-D` | `Core` | `ActionProfile`, `finiteRegularity`, `regularityDomain`, `badSet`, set identities and measurability | Actual action and exact PDE continuation criterion |
-| `QE-M` | `Measure` | `exclusionMeasure`, `defect`, `ZeroDefect`, `QUANTUM_EXCLUSION` | Fixed Gaussian realization and zero-defect estimate |
-| `QE-C` | `Certificates` | `CertificateFamily`, `SoundComplete`, `prefix_exhaust`, `domain_mass`, `defect_eq_one_sub_prefix_mass`, `zeroDefect_iff_prefix_full` | Sound complete catalogue and full mass at each horizon |
-| `QE-B` | `MMSMBridge` | `coverage_of_quantum_exclusion`, `coverage_of_certificate_exhaustion`, `frontier_iff_quantum_exclusion_and_null_gap` | Native identification and null selected-representation gap |
+| `QE-D` | `Core` | `ActionProfile`, `finiteRegularity`, `regularityDomain`, `badSet`, set identities and measurability | Finite action is equivalent to survival strictly past the horizon. |
+| `QE-M` | `Measure` | `exclusionMeasure`, `defect`, `ZeroDefect`, `QUANTUM_EXCLUSION` | The Gaussian law is constructed. Zero defect is assumed. |
+| `QE-C` | `Certificates` | `CertificateFamily`, `SoundComplete`, `prefix_exhaust`, `domain_mass`, `defect_eq_one_sub_prefix_mass`, `zeroDefect_iff_prefix_full` | Optional route requiring a sound complete catalogue and full horizon mass. |
+| `QE-B` | `MMSMBridge` | `coverage_of_quantum_exclusion`, `coverage_of_certificate_exhaustion`, `frontier_iff_quantum_exclusion_and_null_gap` | The representation gap is empty for the selected native model. |
 
 Each module has prefix `BTierLeanTreeMirror.QUANTUM_EXCLUSION.`; certificate
 methods have the additional namespace `CertificateFamily`.
@@ -89,12 +91,8 @@ A null physical exception can coexist with a nonempty exceptional set.
 
 ## Native-check boundary
 
-The package target remains `BTierLeanTreeMirror`; a focused source module is
-`BTierLeanTreeMirror.QUANTUM_EXCLUSION.MMSMBridge`. No compiler request is
-created by recording these names.
-
-No native compiler worker is assigned to this revision. Lean, Lake, and
-kernel checks must run only on a separately assigned E-backed WSL Leaner
-worker. Current-source work pass, final certification, database admission,
-and compiled theorem binary remain unestablished. Toolchain, dependency and
-provider pins are unchanged.
+The [MMSM evidence record](MMSM_ENDPOINTS.md#native-evidence) binds the
+native application to the exact `MMSMPhysical.WholeThree.main` build and
+its imports. The generic aggregate `BTierLeanTreeMirror` has a separate
+build scope. This record makes no standalone aggregate or final
+certification claim.

@@ -1,15 +1,21 @@
 # attack-on-stokes
 
-## Main package: MMSM and QUANTUM_EXCLUSION
+## MMSM is conditionally closed under `CX_quantum_exclusion`
 
-**Branch:** `main` · **Tier:** B-Tier · **Source status:** prepared; evidence is
-source-bound per exact theorem target.
+For every finite dimension `d ≥ 2`, on both `T^d` and `R^d`, and for each
+viscosity `ν > 0`, the selected global GGH traces are exactly the globally
+regular data in the registered physical solution class. Under
+`CX_quantum_exclusion` they form a measurable, dense set of probability one.
+Each centered, full-support Gaussian law is fixed before viscosity, horizon
+or certificate budget is chosen.
 
-The main package anchors are **MMSM** and **QUANTUM_EXCLUSION**. The frozen
-goal remains `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`: for every finite dimension
-`d ≥ 2`, both `T^d` and `R^d`, and every positive viscosity, prove that the
-selected global GGH trace image is sound and has probability one under the
-prescribed law for that dimension and domain.
+[`PW.equivalence`](https://github.com/randogelist/attack-on-stokes/blob/b041e90a95bb47ff37c0ccd36d716fa009ba51fc/PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) proves the equivalence for the
+same laws and native flows. The deterministic identification holds before
+assuming CX. **Unconditional MMSM remains open.** It requires showing that
+the probability of failure by each finite horizon is zero.
+
+[Project goal](PROJECT_GOAL.txt) · [Theorem and evidence](endpoints/MMSM_ENDPOINTS.md) ·
+[Leaner 1 work pass at `b041e90`](https://github.com/randogelist/test/actions/runs/52133405820/job/161205437044)
 
 | Anchor | What it supplies | Main endpoint |
 |---|---|---|
@@ -17,10 +23,10 @@ prescribed law for that dimension and domain.
 | `MMSM` | Sound, measurable selected global admission with full mass in every registered cell. | `BTierLeanTreeMirror.MMSM.MMSM_of_routes` |
 | Their connection | Physical zero defect plus a null selected-representation gap yields MMSM; a sound measurable MMSM frontier implies both nullities. | `BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap` |
 
-The law is fixed before viscosity, horizon, or certificate budget varies.
-`QUANTUM_EXCLUSION` characterizes the zero-defect condition; it does not supply
-the fixed-Gaussian probability estimate. Native PDE identification, selected
-GGH soundness, and representation-gap nullity remain explicit inputs.
+The table lists the generic interfaces. The native implementation in
+[`MMSMPhysical`](PriorityBase/MMSMPhysical/MMSMPhysical) supplies the fixed laws, selected
+soundness and measurability. Equality of the domains makes the
+regular-to-selected gap empty.
 
 ## Supporting research target: classical Schanuel
 
@@ -163,7 +169,7 @@ directed obstruction transfers. The stronger fixed-law target
 actions, readouts, selected soundness, full mass, and null gaps; it remains
 open and optional for the direct capstone.
 
-## Strong Measureman identities and open provider
+## Strong Measureman identities and the remaining probability estimate
 
 The exact generic source includes:
 
@@ -189,10 +195,11 @@ mass(admitted complement)
     + mass(finite budget but not admitted).
 ```
 
-The live T³ provider is `T3_PREFIX_TIGHTNESS`: one fixed finite threshold must
-control projected-horizon action in probability at arbitrarily late cutoffs.
-Consequently T³ Strong Measureman, R³ Strong Measureman, and their fixed-law
-cross-domain equivalence remain open.
+[T³](PriorityBase/MMSMPhysical/MMSMPhysical/TorusThree/main.lean) uses the registered Fourier Gaussian.
+[ℝ³](PriorityBase/MMSMPhysical/MMSMPhysical/WholeThree/main.lean) uses its image under a continuous linear
+map with dense range. The two results hold under the corresponding exclusions.
+Transport of the law alone does not transfer regularity. `T3_PREFIX_TIGHTNESS`
+remains an alternative route to the unconditional periodic estimate.
 
 ## Priority Fourier geometry and finite-budget continuation
 

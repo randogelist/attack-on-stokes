@@ -6,7 +6,10 @@ Package version `0.5.0`. Both main anchors are imported by:
 import BTierLeanTreeMirror
 ```
 
-**Status: B-Tier source preparation; not compiled or certified.**
+**MMSM is conditionally closed under `CX_quantum_exclusion`** in
+[the native application](../endpoints/MMSM_ENDPOINTS.md). Its work pass
+covers the imported modules at the recorded revision. The standalone
+aggregate has a separate build scope.
 
 ## Module map
 
@@ -83,16 +86,14 @@ nullity is manufactured by the structural equivalence.
 - [Mathematical specification and analytical obligations](../docs/QUANTUM_EXCLUSION.md)
 - [Finite-observation majorant and open Gaussian providers](../docs/QUANTUM_EXCLUSION_OBSERVATION.md)
 
-The generic measure interface does not itself construct a centered full-support
-Gaussian. Native PDE identification, certificate construction, zero-defect
-estimates, GGH soundness, and the selected-representation gap remain open
-provider obligations. The default target is still `BTierLeanTreeMirror` and the
-pinned toolchain remains Lean 4.33.0.
+[`PW.analysis`](../PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean) supplies native PDE identification, GGH soundness
+and exact equality of the trace and regularity sets. The native application
+constructs the Gaussian laws. Zero defect for those laws remains open.
+The certificate route is optional for this implication.
 
-No local Lean/Lake/kernel run is authorized. A new explicitly assigned native
-E worker must check the exact published source before a work pass is claimed.
-A work pass would remain distinct from final certification and admission.
-
+The default target remains `BTierLeanTreeMirror` with Lean 4.33.0.
+Native checks require an assigned E worker. Final certification and
+admission remain separate.
 
 ## Bounded Turing complexity (pointwise lateral receiver)
 

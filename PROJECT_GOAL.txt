@@ -5,8 +5,8 @@ Main package anchors: MMSM; QUANTUM_EXCLUSION
 Underlying representation spine: GGH_REGULAR_REPRESENTATION
 Branch: main
 Target tier: B-Tier
-Status: prepared logical assembly; native analytical providers remain open;
-not currently Lean-verified.
+Status: MMSM conditionally closed under CX_quantum_exclusion (2026-12-27).
+Unconditional MMSM remains open. Section 6 records the native work pass.
 
 1. FROZEN GOAL
 
@@ -95,17 +95,16 @@ delta = beta(X). Its named structural theorem characterizes
 
   beta = 0 iff delta = 0 iff mu(regularityDomain) = 1.
 
-Identifying that domain with native NSE regularity and proving delta = 0
-under the prescribed fixed law remain analytical obligations. A separate null
-gap from physical regularity to the selected GGH trace image is still required.
-Finite certificate exhaustion records the exact order inf_horizon sup_budget;
-it does not establish that the resulting mass is one.
+The native PW construction identifies that domain with ordinary global
+regularity and the selected trace image before assuming CX. The representation
+gap is empty. CX supplies the remaining assertion delta = 0 for each fixed law
+and viscosity. Finite certificate exhaustion alone gives no mass-one estimate.
 
 The capstone is the all-cell assembly represented by
 
   BTierLeanTreeMirror.MMSM.MMSM_of_routes.
 
-The new exact connection between the two main anchors is
+The generic connection between the two main anchors is
 
   BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap.
 
@@ -120,6 +119,7 @@ The smallest routine project input is:
   PROJECT_GOAL.txt
   B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
   endpoints/MMSM_ENDPOINTS.json
+  PriorityBase/MMSMPhysical/MMSMPhysical/LocalNative/Deterministic/PW/main.lean
   endpoints/QUANTUM_EXCLUSION.json
   docs/QUANTUM_EXCLUSION.md
 
@@ -139,22 +139,26 @@ Supporting records are not routine MMSM input:
 
 The precise input classification is recorded in endpoints/ROOT_INPUT.md.
 
-6. OPEN NATIVE OBLIGATIONS
+6. CONDITIONAL CLOSURE AND REMAINING ESTIMATE
 
-The logical module assembly does not manufacture any analytical provider.
-Every quantified cell still needs:
+MMSMPhysical.LocalNative.Deterministic.PW.equivalence
+proves MMSM iff CX_quantum_exclusion for each fixed law family L and the
+native flow profile of PW.analysis. The construction supplies LocalAnalysis
+without additional deterministic assumptions. One concrete choice of L is
+MMSMPhysical.WholeThree.coupledLaws.
 
-- the prescribed fixed Gaussian law and measurable event model;
-- the measured-core to native-core interface where the two differ;
-- the exact selected global witness family and native soundness;
-- either a finite-window full-mass argument or a fixed-law action estimate;
-- for the QUANTUM_EXCLUSION route, an exact native action criterion and a
-  null selected-representation gap in addition to physical zero defect;
-- assembly for every finite dimension and both registered domains.
+For unconditional closure, prove for that family, in every registered case
+and for each positive viscosity and natural number n,
 
-Historical T3, R3, finite-section, action, or transfer results remain scoped to
-their exact declarations and source revisions until explicitly reconnected to
-the consolidated spine.
+  mu_(d,Omega) {a | duration(d,Omega,nu,a) <= n + 1} = 0.
+
+The inequality includes failure exactly at the horizon. This is equivalent
+to the retained CX premise. The exceptional set can depend on viscosity.
+
+Leaner 1 finished +MMSMPhysical.WholeThree.main:leanArts
+at b041e90a95bb47ff37c0ccd36d716fa009ba51fc with exit 0.
+That target imports the all-dimensional PW theorem. The endpoint register
+records the exact request, job and separate three-dimensional conclusions.
 
 7. CHANGE AND EVIDENCE BOUNDARY
 
