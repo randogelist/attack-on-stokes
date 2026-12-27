@@ -73,8 +73,10 @@ private theorem zero_mode {f : Periodic.Torus d → ℝ} (hf : Continuous f)
   have he : (∫ x, (f x : ℂ)) = 0 := by
     change (∫ x, Complex.ofRealCLM (f x)) = 0
     rw [Complex.ofRealCLM.integral_comp_comm hi,hm,map_zero]
-  rw [hv] at he
-  simpa [coeff,UnitAddTorus.mFourierCoeff,UnitAddTorus.mFourier_zero] using he
+  change (∫ x, UnitAddTorus.mFourier (-(0 : Mode d)) x • (f x : ℂ) ∂Measure.pi
+    (fun _ : Fin d => (AddCircle.haarAddCircle : Measure UnitAddCircle))) = 0
+  rw [← hv]
+  simpa [UnitAddTorus.mFourier_zero] using he
 
 /-- Smoothness is needed to evaluate a coordinate derivative, but not
 to recover a continuous scalar once its Fourier coefficients vanish. -/

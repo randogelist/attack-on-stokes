@@ -35,7 +35,9 @@ theorem raw_rapid (hd : 2 ≤ d) {x : (angular d).X} (hx : x ∈ (angular d).smo
   have hm := coeff_moments hd hx i
   refine ⟨?_,hm⟩
   apply (integrable_norm_iff (Cycles.raw_meas x i).aestronglyMeasurable).mp
-  simpa only [pow_zero,one_mul] using hm 0
+  have h0 := hm 0
+  simp only [pow_zero,one_mul] at h0
+  exact h0
 
 theorem Rapid.step (h : Rapid f) (a : X) : Rapid (symbol a f) := by
   have hc : Continuous (fun k : X =>
