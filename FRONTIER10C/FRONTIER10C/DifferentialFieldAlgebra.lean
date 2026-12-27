@@ -32,7 +32,9 @@ theorem move_injective (r : Factor) : Function.Injective (move r) := by
   have he : r.val * i.1.1.val = r.val * j.1.1.val :=
     congrArg (fun k : Label => k.1.1.val) h
   have hm : i.1.1 = j.1.1 := Subtype.ext (Nat.eq_of_mul_eq_mul_left r.property he)
-  exact Prod.ext (Prod.ext hm (congrArg (fun k : Label => k.1.2) h)) (congrArg Prod.snd h)
+  have hw := congrArg (fun k : Label => k.1.2) h
+  have hj := congrArg (fun k : Label => k.2) h
+  exact Prod.ext (Prod.ext hm hw) hj
 
 theorem move_next (r : Factor) (i : Label) :
     move r (nextJet i) = nextJet (move r i) := rfl
@@ -142,9 +144,13 @@ private theorem fractionBaseChange :
 private def differentialMap : KaehlerDifferential ℚ K →ₗ[K] K :=
   fractionBaseChange.lift polyD.liftKaehlerDifferential
 
+private def viaDifferentials {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
+    (f : KaehlerDifferential R A →ₗ[A] A) : Derivation R A A :=
+  f.compDer (KaehlerDifferential.D R A)
+
 /-- The derivation on the entire field, including rational quotients. -/
 def D : Derivation ℚ K K :=
-  differentialMap.compDer (KaehlerDifferential.D ℚ K)
+  viaDifferentials (R := ℚ) (A := K) differentialMap
 
 theorem D_poly (p : RingPoly) : D (algebraMap RingPoly K p) = polyD p := by
   change differentialMap (KaehlerDifferential.D ℚ K (algebraMap RingPoly K p)) = polyD p
@@ -179,9 +185,13 @@ theorem D_unique (E : Derivation ℚ K K) (h : ∀ i, E (gen i) = gen (nextJet i
   obtain ⟨p, q, _, rfl⟩ := IsFractionRing.div_surjective RingPoly x
   rw [E.leibniz_div, D.leibniz_div, he, he]
 
+private def overIntegers {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
+    (d : Derivation R A A) : Derivation ℤ A A :=
+  d.restrictScalars ℤ
+
 /-- An opt-in differential ring structure. No global instance on fraction fields. -/
 def fieldDifferential : Differential K :=
-  ⟨D.restrictScalars ℤ⟩
+  ⟨overIntegers (R := ℚ) (A := K) D⟩
 
 end
 end FRONTIER10C.DTA

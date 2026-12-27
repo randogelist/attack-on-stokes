@@ -135,6 +135,7 @@ theorem jet_net (t : Point) (j A : ℕ) (L : ℝ) (hL : 1 ≤ L) :
     Fintype.equivFinOfCardEq (by simp [Fintype.card_fun])
   refine ⟨fun i => prefixValue d t.val (jet_pad (e.symm i), j), fun w => ?_⟩
   refine ⟨e (fun i => w i.val), ?_⟩
+  dsimp only
   rw [e.symm_apply_apply, jet_pad_prefix, ← Gap.prefix_add_tail t (w, j) hd1,
     add_sub_cancel_left, abs_of_pos (tails_pos t.val t.property.1 t.property.2.1 (w, j) d)]
   exact hd w
