@@ -144,6 +144,10 @@ private theorem fractionBaseChange :
 private def differentialMap : KaehlerDifferential ℚ K →ₗ[K] K :=
   fractionBaseChange.lift polyD.liftKaehlerDifferential
 
+/-- Use the same rational action on the field as in its rational algebra.
+The localization also provides an action on the underlying module. -/
+scoped instance (priority := high) fieldRatModule : Module ℚ K := Algebra.toModule
+
 private def viaDifferentials {R A : Type} [CommRing R] [CommRing A] [Algebra R A]
     (f : KaehlerDifferential R A →ₗ[A] A) : Derivation R A A :=
   f.compDer (KaehlerDifferential.D R A)

@@ -354,7 +354,9 @@ theorem scaled_generator_orbits (t : Input) (m : Den) (j₀ : ℕ)
   let f : ℕ × Factor × ℕ → Branch × Factor × ℕ := fun u => (w u.1, u.2)
   have hf : Function.Injective f := by
     intro u v h
-    exact Prod.ext (hw (congrArg Prod.fst h)) (congrArg Prod.snd h)
+    have h₁ := congrArg Prod.fst h
+    have h₂ := congrArg Prod.snd h
+    exact Prod.ext (hw h₁) h₂
   simp only [orbit_rat_mul, map_mul, map_ratCast]
   exact independent_rat_mul _ ((generator_orbits t m j₀).comp f hf)
     (fun u => c u.1) (fun u => hc u.1)

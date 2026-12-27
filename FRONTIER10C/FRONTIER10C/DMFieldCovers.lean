@@ -142,6 +142,7 @@ theorem Narrow.paired_image {s t : Set ℝ} (hs : Narrow s) (ht : Narrow t)
   obtain ⟨j, hj⟩ := hv y hy
   rw [mul_assoc (4 * c) B] at hi hj
   refine ⟨e (i,j), ?_⟩
+  dsimp only
   rw [e.symm_apply_apply]
   exact hz (i,j) x y ⟨hx, hy, hxy, hi, hj⟩
 
