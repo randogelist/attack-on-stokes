@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.SmoothSeries
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Logic.Equiv.List
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Group
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
@@ -335,6 +336,14 @@ private theorem periodicSecond (d : ℕ) :
     letI : TopologicalSpace (TorusCore d) := D2_TORUS.physicalTopology d
     SecondCountableTopology (TorusCore d) := by
   letI : TopologicalSpace (TorusCore d) := D2_TORUS.physicalTopology d
+  letI : SecondCountableTopology UnitAddCircle :=
+    QuotientAddGroup.instSecondCountableTopology (AddSubgroup.zmultiples (1 : ℝ))
+  letI : SecondCountableTopology (D2_TORUS.Torus d) :=
+    inferInstanceAs (SecondCountableTopology (Fin d → UnitAddCircle))
+  letI : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+  letI : CompactSpace UnitAddCircle := AddCircle.compactSpace 1
+  letI : SecondCountableTopology C(D2_TORUS.Torus d, ℂ) :=
+    ContinuousMap.instSecondCountableTopology (X := D2_TORUS.Torus d) (Y := ℂ)
   let J := fun v : TorusCore d => fun w j => D2_TORUS.jetMap v w j
   have h : Topology.IsInducing J := ⟨rfl⟩
   exact h.secondCountableTopology
@@ -346,7 +355,8 @@ theorem dataSecond (i : MMSM.Case) : SecondCountableTopology (Data i) := by
   | wholeSpace =>
     let E := ModifiedNSE.Euclidean.Space d.val
     letI : SecondCountableTopology 𝓢(E,E) := schwartz_secondCountable
-    exact inferInstanceAs (SecondCountableTopology (WholeCore d.val))
+    exact TopologicalSpace.secondCountableTopology_induced (WholeCore d.val) 𝓢(E,E)
+      (DomainFrechetIsomorphism.solenoidalSchwartz d.val).subtype
 
 private theorem enumerateSeminorms {E ι : Type} [AddCommGroup E] [Module ℝ E]
     [TopologicalSpace E] [Countable ι] [Nonempty ι]
@@ -495,7 +505,9 @@ private theorem tower_closed : IsClosed (Set.range (momentLinear P)) := by
   simp only [Set.ofPred_and, Set.ofPred_forall]
   refine IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_ ?_))
   · refine isClosed_iInter fun m => isClosed_iInter fun j => isClosed_iInter fun k => ?_
-    exact isClosed_eq (ev m j k) (continuous_const.smul (ev 0 j k))
+    have hw : Continuous (fun _ : Tower P => Primes.weight m (P.valuation k)) :=
+      continuous_const
+    exact isClosed_eq (ev m j k) (hw.smul (ev 0 j k))
   · exact isClosed_iInter fun j => isClosed_eq (ev 0 j 1) continuous_const
   · exact isClosed_iInter fun k => isClosed_iInter fun j =>
       isClosed_eq (ev 0 j k⁻¹) (ev 0 j k).star
@@ -622,7 +634,8 @@ private theorem completeSchwartz : CompleteSpace 𝓢(E,F) := by
     have hs : p (k,n) ≤ (I j).sup p := Finset.le_sup hm
     change ‖p (k,n) (f j)‖ ≤ (1 / 2 : ℝ)^j
     rw [Real.norm_of_nonneg (apply_nonneg (p (k,n)) (f j))]
-    exact (Seminorm.le_def.mp hs (f j)).trans (Seminorm.mem_ball_zero.mp ht).le
+    rw [Seminorm.mem_ball_zero] at ht
+    exact (Seminorm.le_def.mp hs (f j)).trans ht.le
   obtain ⟨S, hS⟩ := exists_schwartz_partial_sum_limit f hf
   refine ⟨S + u 0, ?_⟩
   have ht : Tendsto (fun n => (∑ j ∈ Finset.range n, f j) + u 0) atTop (𝓝 (S + u 0)) :=
@@ -636,6 +649,10 @@ private theorem wholeCoreComplete (d : ℕ) : CompleteSpace (WholeCore d) := by
 
 theorem wholeComplete (n : {n : ℕ // 2 ≤ n}) : DataComplete (n, .wholeSpace) := by
   intro h
+  let X := ModifiedNSE.Euclidean.Space n.val
+  letI : IsUniformAddGroup (WholeCore n.val) :=
+    IsUniformAddGroup.comap (u := inferInstanceAs (UniformSpace 𝓢(X,X)))
+      (DomainFrechetIsomorphism.solenoidalSchwartz n.val).subtype
   change @CompleteSpace (WholeCore n.val)
     (IsTopologicalAddGroup.rightUniformSpace (WholeCore n.val))
   rw [IsUniformAddGroup.rightUniformSpace_eq (G := WholeCore n.val) (u := inferInstance)]

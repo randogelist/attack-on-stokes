@@ -205,22 +205,30 @@ def responseLinear {δ : ℝ} (hδ : 0 < δ) : H.Path →ₗ[ℝ] H.Path →ₗ[
     intro z _
     simp only [integrand, ContinuousMap.smul_apply, map_smul]
 
+private def positiveQ {δ : ℝ} (hδ : 0 < δ) :
+    H.space.X →L[ℝ] H.space.X →L[ℝ] H.space.X :=
+  (H.responseLinear hδ).mkContinuous₂ (H.radius δ) (H.integral_norm hδ)
+
 def Q (δ : ℝ) : H.space.X →L[ℝ] H.space.X →L[ℝ] H.space.X :=
-  if hδ : 0 < δ then (H.responseLinear hδ).mkContinuous₂ (H.radius δ) (H.integral_norm hδ)
-  else 0
+  if hδ : 0 < δ then H.positiveQ hδ else 0
+
+private theorem Q_pos {δ : ℝ} (hδ : 0 < δ) : H.Q δ = H.positiveQ hδ := by
+  unfold Q
+  exact dif_pos hδ
 
 theorem Q_apply {δ : ℝ} (hδ : 0 < δ) (u v : H.Path) (t : UnitTime) :
     (show H.Path from H.Q δ u v) t = ∫ z in (0 : ℝ)..1, H.integrand δ u v t z := by
-  rw [Q, dif_pos hδ]
-  rfl
+  have he := congrArg (fun q : H.space.X →L[ℝ] H.space.X →L[ℝ] H.space.X =>
+    (show H.Path from q u v) t) (H.Q_pos hδ)
+  exact he
 
 theorem response (δ : ℝ) (hδ : 0 < δ) : ‖H.Q δ‖ ^ 4 ≤ H.K * δ := by
   have hn : ‖H.Q δ‖ ≤ H.radius δ := by
-    refine (H.Q δ).opNorm_le_bound₂ (H.radius_nonneg δ) ?_
+    rw [H.Q_pos hδ]
+    refine (H.positiveQ hδ).opNorm_le_bound₂ (H.radius_nonneg δ) ?_
     intro u v
-    rw [Q, dif_pos hδ]
     exact H.integral_norm hδ u v
-  exact (pow_le_pow_left₀ (norm_nonneg _) hn 4).trans_eq (H.radius_fourth hδ)
+  exact (pow_le_pow_left₀ (H.Q δ).opNorm_nonneg hn 4).trans_eq (H.radius_fourth hδ)
 
 end HeatKernel
 end MMSMPhysical.CXCore

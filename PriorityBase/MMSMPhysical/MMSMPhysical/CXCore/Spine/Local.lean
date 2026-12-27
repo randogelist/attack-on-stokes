@@ -35,7 +35,7 @@ def free (δ : ℝ) (a : SpaceField i) : A.toHeatKernel.Path where
 
 theorem free_norm (a : SpaceField i) {δ : ℝ} (hδ : 0 < δ) :
     ‖A.free δ a‖ ≤ ‖A.lift a‖ :=
-  (ContinuousMap.norm_le _ (norm_nonneg _)).mpr fun t =>
+  (ContinuousMap.norm_le (A.free δ a) (norm_nonneg (A.lift a))).mpr fun t =>
     A.contraction _ (mul_nonneg hδ.le t.property.1) _
 
 /-- An explicit positive time for any finite-norm input. -/
@@ -59,7 +59,8 @@ theorem small (a : SpaceField i) :
       _ = 256 * ‖A.toHeatKernel.Q δ‖ ^ 4 * ‖A.free δ a‖ ^ 4 := by ring
       _ ≤ 256 * (K * δ) * ‖A.lift a‖ ^ 4 := by
         exact mul_le_mul (mul_le_mul_of_nonneg_left hq (by norm_num))
-          (pow_le_pow_left₀ (norm_nonneg _) (A.free_norm a hd) 4) (by positivity) (by positivity)
+          (pow_le_pow_left₀ (norm_nonneg (A.free δ a)) (A.free_norm a hd) 4)
+          (by positivity) (by positivity)
       _ = 256 * K * ‖A.lift a‖ ^ 4 / (512 * K * (1 + ‖A.lift a‖ ^ 4)) := by
         change 256 * (K * (1 / (512 * K * (1 + ‖A.lift a‖ ^ 4)))) * ‖A.lift a‖ ^ 4 = _
         ring
@@ -84,7 +85,7 @@ def Seed (i : MMSM.Case) (ν : MMSM.RealViscosity) (a : Data i)
 def PhysicalReadout (A : Heat i ν) : Prop :=
   ∀ a s b, Seed i ν a s b → ∀ δ : ℝ, 0 < δ → ∀ x : A.toHeatKernel.Path,
     ‖x‖ ≤ 2 * ‖A.free δ b‖ →
-    x = A.free δ b + A.toHeatKernel.Q δ x x →
+    x = A.free δ b + (show A.toHeatKernel.Path from A.toHeatKernel.Q δ x x) →
     ∃ (u : ℝ → SpaceField i) (p : ℝ → ScalarField i), Solves i ν a u p (s + δ) ∧
       ∀ t : HeatKernel.UnitTime, t.val < 1 → A.lift (u (s + δ * t.val)) = x t
 
@@ -117,8 +118,9 @@ def Heat.mild (A : Heat i ν) (read : PhysicalReadout A) (L : LocalTheory) :
   heat_bound := by
     intro a s δ _ _ hδ
     rw [Flow.critical_fourth]
+    let b := (flows L.windows i ν).velocity a s
     exact (ENNReal.ofReal_le_ofReal
-      (pow_le_pow_left₀ (norm_nonneg _) (A.free_norm _ hδ) 4)).trans (A.charge_bound _)
+      (pow_le_pow_left₀ (norm_nonneg (A.free δ b)) (A.free_norm b hδ) 4)).trans (A.charge_bound b)
   extend := by
     intro a s δ hs hpre hδ x hx hq
     obtain ⟨I, hI⟩ := L.covered_window a s hs hpre
