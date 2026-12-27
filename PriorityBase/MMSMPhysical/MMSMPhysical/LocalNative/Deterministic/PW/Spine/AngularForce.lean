@@ -24,14 +24,18 @@ structure Rapid (f : X → ℂ) : Prop where
   int : Integrable f
   moments : ∀ n : ℕ, Integrable (fun k => ‖k‖ ^ n * ‖f k‖)
 
-variable {f g : X → ℂ}
+private theorem weighted_norm (n : ℕ) (k : Euclidean.Space d) (z : ℂ) :
+    ‖‖k‖ ^ n • z‖ = ‖k‖ ^ n * ‖z‖ :=
+  (norm_smul (‖k‖ ^ n) z).trans
+    (congrArg (fun r : ℝ => r * ‖z‖) (Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n)))
+
+variable {f g : Euclidean.Space d → ℂ}
+
 theorem rapid (h : ∀ n : ℕ, Integrable (fun k => ‖k‖ ^ n • f k)) : Rapid f := by
   refine ⟨by simpa only [pow_zero,one_smul] using h 0,?_⟩
   intro n
   apply (h n).norm.congr
-  exact .of_forall fun k => by
-    change ‖‖k‖ ^ n • f k‖ = ‖k‖ ^ n * ‖f k‖
-    rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n)]
+  exact .of_forall fun k => weighted_norm n k (f k)
 
 theorem raw_rapid (hd : 2 ≤ d) {x : (angular d).X} (hx : x ∈ (angular d).smoothCore)
     (i : Fin d) : Rapid (Cycles.raw x i) := by
@@ -54,7 +58,7 @@ theorem Rapid.step (h : Rapid f) (a : X) : Rapid (symbol a f) := by
   apply ((h.moments (n+1)).const_mul (‖a‖ * ‖2 * Real.pi‖)).mono' hme
   filter_upwards with k
   change ‖‖k‖ ^ n • symbol a f k‖ ≤ ‖a‖ * ‖2 * Real.pi‖ * (‖k‖ ^ (n+1) * ‖f k‖)
-  rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n), symbol, norm_mul, norm_mul,
+  rw [weighted_norm n k (symbol a f k), symbol, norm_mul, norm_mul,
     Complex.norm_I,mul_one,Complex.norm_real]
   have hi := norm_inner_le_norm (𝕜 := ℝ) a ((2 * Real.pi) • k)
   rw [norm_smul] at hi

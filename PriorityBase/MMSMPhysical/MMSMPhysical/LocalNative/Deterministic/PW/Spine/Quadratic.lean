@@ -74,7 +74,7 @@ theorem decode (i : Fin d) {x : V} (hx : x ∈ (angular d).smoothCore) :
   rw [input,hk,hc,hh]
   change (((b ^ (d+2))⁻¹ * (Real.sqrt (b ^ d))⁻¹ : ℝ) : ℂ) *
     (b ^ (d+2) • x.val q) i = ((Real.sqrt (b ^ d))⁻¹ • x.val q) i
-  simp only [PiLp.smul_apply,Complex.real_smul,smul_eq_mul,Complex.ofReal_mul,
+  simp only [PiLp.smul_apply,Complex.real_smul,Complex.ofReal_mul,
     Complex.ofReal_inv]
   rw [mul_comm _ ((Real.sqrt (b ^ d) : ℂ)⁻¹),mul_assoc,← mul_assoc _ (((b ^ (d+2) : ℝ) : ℂ)) _,
     inv_mul_cancel₀ hn,one_mul]
@@ -133,20 +133,23 @@ theorem combine (i : Fin d) (c : ℝ) (x u : V) :
     ∀ᵐ s ∂volume, input i (c • x + u) s = c • input i x s + input i u s := by
   filter_upwards [Lp.coeFn_add (c • coord i x) (coord i u), Lp.coeFn_smul c (coord i x)]
     with s ha hs
-  simp only [input,map_add,map_smul,ha,Pi.add_apply,hs,Pi.smul_apply,Complex.real_smul,smul_eq_mul]
+  simp only [input,map_add,map_smul,ha,Pi.add_apply,hs,Pi.smul_apply,Complex.real_smul]
   ring
 
 theorem integrate (i j : Fin d) (c : ℝ) (a b x y u v : V)
     (ht : ∀ k, ∀ᵐ s ∂volume, integrand i j a b (k,s) =
       c • integrand i j x y (k,s) + integrand i j u v (k,s)) :
     value i j a b = c • value i j x y + value i j u v := by
+  have hs : Integrable (fun z => c • integrand i j x y z) (volume.prod volume) :=
+    (integrable i j x y).fun_smul c
+  have hsum : Integrable (fun z => c • integrand i j x y z + integrand i j u v z)
+      (volume.prod volume) := hs.add (integrable i j u v)
   unfold value
   rw [← map_smul Complex.reCLM c, ← map_add Complex.reCLM,
     ← integral_smul c (integrand i j x y),
-    ← integral_add ((integrable i j x y).smul c) (integrable i j u v)]
+    ← integral_add hs (integrable i j u v)]
   apply congrArg Complex.reCLM
-  rw [integral_prod _ (integrable i j a b),integral_prod _
-    (((integrable i j x y).smul c).add (integrable i j u v))]
+  rw [integral_prod _ (integrable i j a b), integral_prod _ hsum]
   apply integral_congr_ae
   exact .of_forall fun k => integral_congr_ae (ht k)
 
@@ -155,7 +158,7 @@ theorem left (i j : Fin d) (c : ℝ) (x u y : V) :
   apply integrate
   intro k
   filter_upwards [combine i c x u] with s h
-  simp only [integrand,h,Complex.real_smul,smul_eq_mul]
+  simp only [integrand,h,Complex.real_smul]
   ring
 
 theorem right (i j : Fin d) (c : ℝ) (x y v : V) :
@@ -164,7 +167,7 @@ theorem right (i j : Fin d) (c : ℝ) (x y v : V) :
   intro k
   filter_upwards [(reflect_preserving k).quasiMeasurePreserving.ae (combine j c y v)] with s h
   change input j (c • y + v) (k-s) = c • input j y (k-s) + input j v (k-s) at h
-  simp only [integrand,h,Complex.real_smul,smul_eq_mul]
+  simp only [integrand,h,Complex.real_smul]
   ring
 
 private def linearize {Y : Type} [AddCommGroup Y] [Module ℝ Y]
