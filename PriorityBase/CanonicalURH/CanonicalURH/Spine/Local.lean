@@ -35,7 +35,7 @@ theorem product_order (z : ℂ) :
 
 theorem product_finite (z : ℂ) : meromorphicOrderAt (product p b) z ≠ ⊤ := by
   rw [product_order]
-  simp
+  exact WithTop.coe_ne_top
 
 theorem product_equation (q : Fin n → Factor) (e : Fin n → ℂ)
     (h : ∀ i, ∀ z : ℂ, ∀ᶠ s in 𝓝[≠] z, (p i).value s = e i * (q i).value (1-s))
@@ -98,8 +98,8 @@ theorem local_cover (hc : regularRows (R.rows .cusp)) (p : R.LocalProducts) :
       exact ⟨hc _ ⟨l,hl,rfl⟩ z, fun h => (R.zero_iff .cusp z).mpr ⟨l,hl,h⟩⟩
     · simp [a,he z]
   change 0 < (meromorphicOrderAt (Factor.product w.p w.b) z).untop₀ at ho
-  rw [Factor.product_order] at ho
-  have hsum : 0 < ∑ i, w.b i * a i := by simpa [a] using ho
+  rw [Factor.product_order, WithTop.untop₀_coe] at ho
+  have hsum : 0 < ∑ i, w.b i * a i := ho
   obtain ⟨i,_,hi⟩ := signed_positive w.b a (fun i => (ha i).1) hsum
   exact (ha i).2 hi
 
