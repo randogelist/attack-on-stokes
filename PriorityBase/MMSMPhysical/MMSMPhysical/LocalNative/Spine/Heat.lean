@@ -316,8 +316,17 @@ theorem P_majorant (t C : ℝ) (ht : 0 ≤ t) (hc : 0 ≤ C)
   have hh : ‖A.windowP ν t‖ ≤ fourthRoot C * A.D :=
     (A.windowP ν t).opNorm_le_bound₂ (mul_nonneg (Real.sqrt_nonneg _) A.pos.le)
       (A.bilinear_le ν t (Real.sqrt_nonneg _) hb)
-  apply (pow_le_pow_left₀ (norm_nonneg _) hh 4).trans_eq
-  rw [mul_pow, fourthRoot_pow hc, mul_comm]
+  exact (pow_le_pow_left₀ (A.windowP ν t).opNorm_nonneg hh 4).trans_eq
+    (by rw [mul_pow, fourthRoot_pow hc, mul_comm])
+
+-- Use one normed group for the norm and the neighborhood filter.
+private theorem tendsto_of_norm_modulus {E : Type} [NormedAddCommGroup E]
+    (f : ℝ → E) (s : ℝ) (g : ℝ → ℝ) (hg : Tendsto g (𝓝 s) (𝓝 0))
+    (h : ∀ t, ‖f t - f s‖ ≤ g t) : Tendsto f (𝓝 s) (𝓝 (f s)) := by
+  have hz : Tendsto (fun t => ‖f t - f s‖) (𝓝 s) (𝓝 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hg
+      (fun t => norm_nonneg (f t - f s)) h
+  exact tendsto_iff_norm_sub_tendsto_zero.mpr hz
 
 theorem P_continuous : Continuous (A.windowP ν) := by
   apply continuous_iff_continuousAt.mpr
@@ -327,8 +336,8 @@ theorem P_continuous : Continuous (A.windowP ν) := by
   have ht : Tendsto (fun t => c t * A.D) (𝓝 s) (𝓝 0) := by
     simpa [c, fourthRoot] using hc.tendsto s
   change Tendsto (A.windowP ν) (𝓝 s) (𝓝 (A.windowP ν s))
-  apply tendsto_iff_norm_sub_tendsto_zero.mpr
-  refine squeeze_zero (fun t => norm_nonneg _) ?_ ht
+  suffices hdiff : ∀ t : ℝ, ‖A.windowP ν t - A.windowP ν s‖ ≤ c t * A.D from
+    tendsto_of_norm_modulus (A.windowP ν) s (fun t => c t * A.D) ht hdiff
   intro t
   have h0 : 0 ≤ c t := by unfold c fourthRoot; positivity
   have hb (z : Ω) : ‖(M.signedSymbol ν t).g z - (M.signedSymbol ν s).g z‖ ≤ c t := by
@@ -337,11 +346,11 @@ theorem P_continuous : Continuous (A.windowP ν) := by
       -(amplitude ν (max t 0) (M.ρ z ^ 2) - amplitude ν (max s 0) (M.ρ z ^ 2)) by ring,
       norm_neg, Real.norm_eq_abs]
     exact amp_modulus ν s t (sq_nonneg _)
-  apply (A.windowP ν t - A.windowP ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le)
+  refine (A.windowP ν t - A.windowP ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le) ?_
   intro x y
   change ‖M.act (M.signedSymbol ν t) (A.N x y) -
     M.act (M.signedSymbol ν s) (A.N x y)‖ ≤ c t * A.D * ‖(x : M.X)‖ * ‖(y : M.X)‖
-  exact (M.act_diff _ _ h0 hb (A.N x y)).trans
+  exact (M.act_diff (M.signedSymbol ν t) (M.signedSymbol ν s) h0 hb (A.N x y)).trans
     ((mul_le_mul_of_nonneg_left (A.estimate x y) h0).trans_eq (by ring))
 
 def kernel : CXCore.HeatKernel ν where
