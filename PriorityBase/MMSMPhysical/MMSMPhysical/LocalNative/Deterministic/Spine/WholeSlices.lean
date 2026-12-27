@@ -28,14 +28,8 @@ def advect (v : Euclidean.Field d) : Euclidean.Field d :=
 
 private theorem sums_mem (v : Fin d → Euclidean.Field d)
     (h : ∀ i, MemLp (v i) 2 volume) (s : Finset (Fin d)) :
-    MemLp (fun x => ∑ i ∈ s, v i x) 2 volume := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa only [Finset.sum_empty] using
-      (MemLp.zero : MemLp (fun _ : X => (0 : X)) 2 volume)
-  | @insert i s hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact (h i).add ih
+    MemLp (fun x => ∑ i ∈ s, v i x) 2 volume :=
+  memLp_finsetSum (f := v) s (fun i _ => h i)
 
 theorem EnergyJets.lap_mem {v : Euclidean.Field d} (j : EnergyJets v) :
     MemLp (Euclidean.laplacian v) 2 volume :=
@@ -62,7 +56,7 @@ theorem EnergyJets.advect_mem {v : Euclidean.Field d} (j : EnergyJets v)
       change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : X →L[ℝ] ℝ)
         (∑ i : Fin d, v x i • Euclidean.basis i) = v x k
       rw [map_sum]
-      simp [Euclidean.basis, PiLp.smul_apply, EuclideanSpace.single_apply]
+      simp [Euclidean.basis]
     have he := congrArg (fun y => fderiv ℝ v x y) split
     simp only [map_sum, map_smul] at he
     exact he
@@ -115,6 +109,7 @@ theorem SliceBounds.moments {t : ℝ} (b : SliceBounds u t) (n : ℕ) :
     Integrable (fun k => ‖k‖ ^ n * ‖pressureModes (u t) k‖) := by
   apply (b.weighted n).norm.congr
   exact .of_forall fun k => by
+    change ‖(‖k‖ ^ n • pressureModes (u t) k)‖ = ‖k‖ ^ n * ‖pressureModes (u t) k‖
     rw [norm_smul, Real.norm_of_nonneg (pow_nonneg (norm_nonneg k) n)]
 
 /-- The pressure multiplier has absolute value at most one, including
@@ -153,6 +148,7 @@ theorem SliceBounds.square {t : ℝ} (b : SliceBounds u t) :
   apply (memLp_two_iff_integrable_sq_norm hm).mpr
   apply (b.integrable.norm.const_mul C).mono' (hm.norm.pow 2)
   exact .of_forall fun x => by
+    change ‖(‖pressureModes (u t) x‖ ^ 2)‖ ≤ C * ‖pressureModes (u t) x‖
     rw [Real.norm_of_nonneg (sq_nonneg _), pow_two]
     exact mul_le_mul_of_nonneg_right (hC x) (norm_nonneg _)
 
@@ -211,6 +207,7 @@ private theorem symbol_integrability {f : X → ℂ} (hf : Integrable f)
   apply (memLp_two_iff_integrable_sq_norm hm).mpr
   apply (hf₂.const_mul (B ^ 2 * C)).mono' (hm.norm.pow 2)
   exact .of_forall fun k => by
+    change ‖(‖symbol a f k‖ ^ 2)‖ ≤ B ^ 2 * C * (‖k‖ ^ 2 * ‖f k‖)
     rw [Real.norm_of_nonneg (sq_nonneg _)]
     calc
       _ ≤ (B * (‖k‖ * ‖f k‖)) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (h k) _
@@ -252,7 +249,7 @@ theorem gradient_mem {f : X → ℂ} (hf : Integrable f)
     change (PiLp.proj 2 (fun _ : Fin d => ℝ) k : X →L[ℝ] ℝ)
       (∑ i : Fin d, v i x) = fderiv ℝ q x (Euclidean.basis k)
     rw [map_sum]
-    simp [v, Euclidean.basis, PiLp.smul_apply, EuclideanSpace.single_apply]
+    simp [v, Euclidean.basis]
 
 end PressureSpatial
 

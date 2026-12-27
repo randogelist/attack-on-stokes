@@ -77,7 +77,8 @@ theorem energy_deriv (n : ℕ) :
   have dr : HasDerivAt (v M ν x n)
       (B M n (GraphState.raw ν x r) + L M ν n (v M ν x n r)) r := hr hmem
   apply dr.norm_sq.congr_deriv
-  rw [rhs,work,Jz M ν x n hmem] <;> rfl
+  rw [rhs,work,Jz M ν x n hmem]
+  rfl
 
 theorem energy (n : ℕ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLength h)) :
     ‖v M ν x n t‖^2 = ‖E M n x.fst‖^2 +
@@ -105,8 +106,13 @@ private theorem weighted_deriv (n : ℕ) :
         ‖GraphState.raw ν x r‖^2 / ν.val := by
   filter_upwards [energy_deriv M ν x n] with r hd hr
   have dm : HasDerivAt (q ν) (q ν r * (-(2 * ν.val))) r := by
-    simpa [q] using ((hasDerivAt_id r).const_mul (-(2 * ν.val))).exp
-  rw [(dm.mul (hd hr)).deriv]
+    unfold q
+    exact (hasDerivAt_const_mul (x := r) (-(2 * ν.val))).exp
+  have dp : HasDerivAt (fun s => q ν s * ‖v M ν x n s‖ ^ 2)
+      (q ν r * (-(2 * ν.val)) * ‖v M ν x n r‖ ^ 2 +
+        q ν r * work ν M.lower (z M ν x n) (GraphState.raw ν x) r) r :=
+    dm.mul (hd hr)
+  rw [dp.deriv]
   have H := trace_bound ν (z M ν x n r) (GraphState.raw ν x r) (‖v M ν x n r‖^2)
     (work ν M.lower (z M ν x n) (GraphState.raw ν x) r) (by
       rw [work,Jz M ν x n hr,sub_add_cancel])
@@ -136,12 +142,13 @@ theorem budget (n : ℕ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) (slabLength h)) :
       (((z_mem M ν x n).integrable_norm_pow (p:=2) (by decide)).mono_measure
         (Measure.restrict_mono (Icc_subset_Icc_right ht.2) le_rfl))
   have hf : IntervalIntegrable F volume 0 (slabLength h) := GraphState.raw_integrable ν x
+  have hft : IntegrableOn F (Ioc 0 t) volume :=
+    hf.1.mono_set (Ioc_subset_Ioc_right ht.2)
   have hi : a t - a 0 + c * (∫ r in (0 : ℝ)..t, ‖z M ν x n r‖^2) ≤ ∫ r in 0..t, F r := by
     rw [← ha.integral_deriv_eq_sub, ← intervalIntegral.integral_const_mul,
       ← intervalIntegral.integral_add ha.intervalIntegrable_deriv (hz.const_mul c),
       intervalIntegral.integral_of_le ht.1, intervalIntegral.integral_of_le ht.1]
-    apply integral_mono_ae (ha.intervalIntegrable_deriv.add (hz.const_mul c)).1
-      (hf.1.mono_measure (Measure.restrict_mono (Ioc_subset_Ioc_right ht.2) le_rfl))
+    apply integral_mono_ae (ha.intervalIntegrable_deriv.add (hz.const_mul c)).1 hft
     filter_upwards [ae_restrict_of_ae (weighted_deriv M ν x n),
       ae_restrict_mem (μ:=volume) (measurableSet_Ioc (a:=0) (b:=t))] with r hdr hr
     exact hdr ⟨hr.1.le,hr.2.trans ht.2⟩

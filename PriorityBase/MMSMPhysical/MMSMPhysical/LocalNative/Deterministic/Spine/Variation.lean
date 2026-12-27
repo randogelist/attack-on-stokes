@@ -58,41 +58,59 @@ theorem band_generator (M : Chart d Ω) (ν : MMSM.RealViscosity) (n : ℕ) (x :
   change (-ν.val) • (B M n (B M n (B M n (twice M x))) - B M n (twice M x)) = _
   rw [h,map_smul,map_sub]
 
+private theorem backward_prop_deriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] (A : V →L[ℝ] V) (T r : ℝ) :
+    HasDerivAt (fun u => propagator A (T-u)) (-(propagator A (T-r) * A)) r := by
+  have hp : HasDerivAt (propagator A) (propagator A (T-r) * A) (T-r) :=
+    hasDerivAt_exp_smul_const A (T-r)
+  have hs : HasDerivAt (fun u : ℝ => T-u) (-1) r := (hasDerivAt_id r).const_sub T
+  have hc := HasDerivAt.scomp_of_eq (F := V →L[ℝ] V) (𝕜 := ℝ) (𝕜' := ℝ) r hp hs rfl
+  rw [neg_one_smul] at hc
+  exact hc
+
 theorem terminal_deriv {z f : ℝ → M.X} {r T : ℝ} (hr : r ≤ T) (n : ℕ)
     (hd : Rate M ν z f r) : HasDerivAt (terminal M ν n T z)
       (B M n (M.S ν (T-r) (f r))) r := by
   let k := fun u => propagator (L M ν n) (T-u)
-  have dk : HasDerivAt k (-(k r * L M ν n)) r := by
-    have hh := (hasDerivAt_exp_smul_const (L M ν n) (T-r)).scomp r
-      ((hasDerivAt_const r T).sub (hasDerivAt_id r))
-    simpa [k,propagator,Function.comp_def] using hh
+  have dk : HasDerivAt k (-(k r * L M ν n)) r :=
+    backward_prop_deriv (L M ν n) T r
   unfold Rate at hd
   apply (dk.clm_apply ((B M n).hasFDerivAt.comp_hasDerivAt r hd)).congr_deriv
   change -(k r (L M ν n (B M n (twice M (z r))))) +
       k r (B M n ((-ν.val) • (z r - twice M (z r)) + f r)) = _
   rw [band_generator,map_add,map_add,neg_add_cancel_left]
-  exact on_band M ν (sub_nonneg.mpr hr) n _
+  exact on_band M ν (sub_nonneg.mpr hr) n (f r)
+
+/-- Integrate a projected derivative before specializing the space to the chart. -/
+private theorem integrate_band {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] (A : V →L[ℝ] V) {T : ℝ} {g v : ℝ → V} {x y : V}
+    (hT : 0 ≤ T) (hg : ContinuousOn g (Icc 0 T)) (hv : ContinuousOn v (Icc 0 T))
+    (hd : ∀ r ∈ Ioo (0 : ℝ) T, HasDerivAt v (A (g r)) r)
+    (h₀ : v 0 = A x) (hT' : v T = A y) :
+    A (x + ∫ r in (0 : ℝ)..T, g r) = A y := by
+  have ha : ContinuousOn (fun r => A (g r)) (Icc 0 T) :=
+    A.continuous.comp_continuousOn hg
+  have he : (∫ r in (0 : ℝ)..T, A (g r)) = v T - v 0 :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f' := fun r => A (g r))
+      hT hv hd (ha.intervalIntegrable_of_Icc hT)
+  rw [map_add, ← A.intervalIntegral_comp_comm (hg.intervalIntegrable_of_Icc hT),
+    he, h₀, hT', add_comm, sub_add_cancel]
 
 theorem variation {z f : ℝ → M.X} {T : ℝ} (hT : 0 ≤ T)
     (hc : ContinuousOn z (Icc 0 T)) (hf : ContinuousOn f (Icc 0 T))
     (hd : ∀ r ∈ Ioo (0 : ℝ) T, Rate M ν z f r) :
     M.primitive ν (M.lower (z 0)) f T = twice M (z T) := by
-  have hi : IntervalIntegrable (fun r => M.S ν (T-r) (f r)) volume 0 T :=
-    ((S_joint M ν).comp_continuousOn
-      ((continuous_const.sub continuous_id).continuousOn.prodMk hf)).intervalIntegrable_of_Icc hT
-  apply band_ext
+  let g (r : ℝ) : M.X := M.S ν (T-r) (f r)
+  have hs : Continuous (fun r : ℝ => T-r) := continuous_const.sub continuous_id
+  have hp : ContinuousOn (fun r => (T-r, f r)) (Icc 0 T) := hs.continuousOn.prodMk hf
+  have hg : ContinuousOn g (Icc 0 T) := (S_joint M ν).comp_continuousOn hp
+  apply band_ext (M := M)
   intro n
-  have hbi := (B M n).intervalIntegral_comp_comm hi
-  have hci : ContinuousOn (fun r => B M n (M.S ν (T-r) (f r))) (Icc 0 T) :=
-    (B M n).continuous.comp_continuousOn ((S_joint M ν).comp_continuousOn
-      ((continuous_const.sub continuous_id).continuousOn.prodMk hf))
-  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hT (terminal_cont hc ν n)
-    (fun r hr => terminal_deriv hr.2.le n (hd r hr)) (hci.intervalIntegrable_of_Icc hT)
-  rw [terminal_end, terminal_at M ν n T z hT,sub_zero] at he
-  unfold Chart.primitive
-  rw [map_add, ← hbi,he]
-  change B M n (M.S ν T (twice M (z 0))) + _ = _
-  abel
+  have h₀ : terminal M ν n T z 0 = B M n (M.S ν T (twice M (z 0))) := by
+    rw [terminal_at M ν n T z hT, sub_zero]
+  exact integrate_band (V := M.X) (B M n) (g := g) (v := terminal M ν n T z)
+    (x := M.S ν T (twice M (z 0))) (y := twice M (z T)) hT hg (terminal_cont hc ν n)
+    (fun r hr => terminal_deriv hr.2.le n (hd r hr)) h₀ (terminal_end M ν n T z)
 
 end MMSMPhysical.LocalNative.Deterministic
 end

@@ -224,12 +224,6 @@ private theorem envelope_finite (x y : M.X) :
   exact (ENNReal.pow_lt_top_iff.mp hz).resolve_right (by decide)
 
 include h in
-private theorem slice_meas (x y : M.X) (z : Ω) :
-    Measurable (productTransport M l r x y z) := by
-  have hz : Measurable (fun w : Ω => (z,w)) := measurable_const.prodMk measurable_id
-  exact (h.transport_meas x y).comp hz
-
-include h in
 private theorem positive_output (z : Ω) (h0 : M.ρ z ≠ 0) :
     ‖outputWeight d o z‖ₑ ≠ 0 := by
   have ho := h.pos z (lt_of_le_of_ne (M.nonneg z) (Ne.symm h0))
@@ -247,8 +241,11 @@ theorem integrable (x y : M.X) : ∀ᵐ z ∂M.μ, Integrable (productTransport 
       simp [productTransport, hk]
     rw [hz']
     exact integrable_zero Ω (Fiber d) M.μ
+  have hm : Measurable (productTransport M l r x y z) :=
+    Measurable.of_uncurry_left (f := productTransport M l r x y) (x := z)
+      (h.transport_meas x y)
   exact integrable_of_weighted (g := productTransport M l r x y z) (μ := M.μ)
-    (h.slice_meas x y z).aestronglyMeasurable
+    hm.aestronglyMeasurable
     (h.positive_output z h0) hz (weighted_integral (l := l) (r := r) (o := o) x y z)
 
 end Integrability
