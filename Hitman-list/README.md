@@ -16,7 +16,9 @@ This is a research opportunity register, not a proof package. The repository-wid
 
 **Previous submission watch (27 December, 00:51 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). 94 registered roots rechecked; #32 Erdős 483 external root refutation accepted by Lean, statement review pending. Removed #32; 93 active remain. #23 and #82 show active agents (not submissions); 91 list none. 493 successful PR changed-file checks; one closed descendant batch manifest checked after connector failure. Search cap caveats in audit.
 
-**Latest submission watch (27 December, 06:53 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 93 active roots and 186 exact upstream proof/disproof paths rechecked; no new root submission found. #02, #23 and #82 show active agents (not submissions); 90 list none. 488 relevant PR file manifests screened, with the old closed #194681 explicit manifest caveat. 93 active, 91 research-eligible.
+**Previous submission watch (27 December, 06:53 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 93 active roots and 186 exact upstream proof/disproof paths rechecked; no new root submission found. #02, #23 and #82 show active agents (not submissions); 90 list none. 488 relevant PR file manifests screened, with the old closed #194681 explicit manifest caveat. 93 active, 91 research-eligible.
+
+**Latest submission watch (27 December, 12:50 CET; scheduled 13:15 early wake):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 93 active roots and 186 exact proof/disproof paths rechecked; no verified solution, root submission or active agent listed. All three previously active agents no longer listed. 329 relevant unique PR manifests screened without a failed manifest; all-state title search caveats in audit. 93 active, 91 research-eligible.
 
 ## Selection protocol
 
