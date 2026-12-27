@@ -1,0 +1,457 @@
+HITMAN B-TIER — ROUND 10 SECOND BATCH #12–22 (#13 foundational hold skipped)
+27 December 2026 05:15 CET cycle. All ten exact roots open, zero listed
+active agents. Twenty exact upstream main proof/disproof path checks return
+404. 85 unique open exact-ID/title PR manifests checked; remaining matches
+are variants, descendants or reductions, no full-root file. In particular
+#12 21610 R1.H1,278897 descendant,248462 variant,292034 R4; #15 355526,
+270640,276521,158353,249829,225450,290904,301113,249967,227687 partial/variants;
+#17 broad search 66 PRs, root matches only descendants 325509,264546;
+#18 290593 R2 (335624 unrelated); #22 372579 R1.H2.R1 and step proofs.
+Additional broad checks by individual researchers likewise no matching full
+root. #20 historical sent-proof event at R3 split remains ambiguous, no
+verified root or exact current full submission; both R3 hypotheses open.
+#13 hold preserved. Baseline, R09 and exact statements reviewed. Paper-level
+derivations and finite numerical arithmetic replays only; no Lean, CI, lease,
+external submission, frozen-goal change or priority claim.
+
+#12 — Erdős1210: unbounded logloglog extreme deviations on primorial progression
+Exact root https://lefttosolve.com/p/Erdos1210.erdos_1210
+R9 definitions L(n)=Σ self-rough b (P^-(n−b)>b) 1/b and M(n) supremum
+of harmonic sum over pairwise coprime A⊂[1,n), with b=n−a.
+NEW side result: arbitrarily large n have
+  M(n) ≥ e^(-γ) loglog n + (1−e^(-γ))logloglog n − O(1);
+possibly different n have
+  L(n) ≤ e^(-γ) loglog n − e^(-γ)logloglog n + O(1).
+Take h=floor sqrt(log X), Q=∏p≤h p=X^o(1), n∈[X,2X], n≡0 mod Q
+uniform on H≈X/Q points; Y=X^ε tiny fixed ε>0. Small shifts b=p prime≤h
+give pairwise coprime n−p: any common prime ≤h dividing p−p' would need
+to divide p and p', impossible since n≡0 modQ. They are coprime to all
+self-rough shifts b>h since prime divisors n−b exceed b>|b−p|.
+L has no shift 2≤b≤h (a prime dividing b divides n−b); b=1 costs≤1.
+For b>h self-rough possible only when (b,Q)=1. On n progression
+P(P^-(n−b)>b)=V(b)/V(h)(1+O(e^(−c logH/log b)))+O(H^−1/2)
+uniformly b≤Y by dimension-one fundamental lemma D=H^1/4, using CRT
+step invertible outside small primes. V=∏(1−1/p).
+For B≥h^C (fixed large C), count h-rough b≤B similarly
+B V(h)(1+O(e^(−c logB/logh)))+O(B^1/2) at level B^1/4,
+uniform upper O(B V(h)). Let T(n)=Σ_(h^C<b≤Y self-rough)1/b.
+Abel/Mertens V(b)=e^(-γ)/logb+O(1/log²b) gives E T =
+e^(-γ)(loglogY−loglogh)+O(1). Relative errors integrated against
+dB/(B logB) are bounded: t=logB/logh or t=logH/logB gives ∫e^(−ct)dt/t
+over t bounded below, and CRT errors negligible.
+Some n have T≥mean; add all small prime shifts harmonic sum
+loglogh+O(1) to obtain M lower. Some n have T≤mean; leftover h<b≤h^C,
+and Y<b≤n tails O(1) using R9 deterministic prefix C_A(B)≪B/logB and Abel.
+Since loglogh=logloglog X+O(1), get L upper. This establishes true
+unbounded (oppositely signed) deviations, compatible with R9 log-m
+moments. Original uniform harmonic bound coefficient1 not contradicted.
+Fundamental lemma Li appendix https://arxiv.org/html/2606.17955v2#A1.
+Literal R3 SHORT remains one substantive WX; external Strong retained.
+
+====================================================================
+
+#14 — Füredi–Ruszinkó: degree-free fixed-characteristic product capacity obstruction
+Exact root https://lefttosolve.com/p/furedi-ruszinko-near-linear-six-point-avoidance
+In odd groups, if two factors A,B each contain a nonconstant 3AP c±u,c
+and d±v,d, then product contains six distinct points about (c,d)
+with directions (u,0),(0,v),(u,v). Hence ANY weak-free Cartesian
+product has at most one factor containing a nonconstant 3AP,
+not merely at most one factor failing a stronger pattern criterion.
+Strong-free (also excludes degenerate nonconstant patterns)
+implies 3AP-free by one direction zero.
+For AP3-free A⊂F_p^D, fixed odd p, CLP/Ellenberg–Gijswijt yields
+|A|≤3 C_p^D, C_p=min_(0<t<1)(1+t+…+t^(p−1))/t^((p−1)/3)<p.
+Thus every strong-free full graph F:F_p^d→F_p^r has
+r≥(log p/log C_p−1)d−log3/log C_p,
+no degree or locality assumption. Any repeated tensor of ≥2 identical
+weak-free graph factors forces the individual graph to be AP3-free.
+For variable small/large blocks, absorb factor3 for sufficiently large
+D and use strict finite AP3-free |A|<p^D at bounded D to get λ_p<p
+with all positive D AP3-free |A|≤λ_p^D. Exponential loss for combined
+dimensions of all AP3-free factors, i.e. for bounded-dimension product
+constructions even with one exception. One unbounded exceptional block
+and arbitrary weak-free sets are NOT controlled; no capacity upper
+for general cyclic p^m alphabets.
+Further R9 odd-polynomial degree obstruction extends to p=3,5 with
+threshold +1: Warning second theorem on fixed-u equations g(v)=0,
+nonempty since v=0, gives ≥p^(d−Σ(D_j−1)_+) solutions. If d>sum+1,
+more than p solutions, nonparallel v, six distinct even p=3. Mixed E/O
+same with initial nonzero u and corresponding R9 degree sum plus1.
+Cap-set primary https://arxiv.org/abs/1605.09223, classical Warning.
+WX14 unrestricted modular alphabet capacity 1 remains paper Strong.
+
+====================================================================
+
+#15 — Erdős930: subexponentially many structured transfer slopes
+Exact root https://lefttosolve.com/p/Erdos930.erdos_930
+R8/R9 structured omission adaptation relative to Xu's preprint lemmas
+https://arxiv.org/html/2612.26206v1 (Thm1.2 itself permits only
+Ak/logk arbitrary omissions). Primitive AP N_i length k; retained
+product b y^q with b k-smooth, omitted U∪E, |E|≤A k/logk.
+U=∪U_j, U_j={b_j|N_i}, b_j≤k^C, gcd(b_j,d)=1 (otherwise empty
+in primitive AP), u_j=|U_j|, R classes; u_ij pair intersection.
+Set H_j=max(1,floor(u_j/R)), w_j(i)=Σ_(ℓ≤H_j,ℓ∤d,ℓ|N_i)logℓ on U_j,
+zero outside. For nonempty class N_i progresses modulo b_j, so count
+with ℓ|N_i≥u_j/ℓ−1 (all u_j if ℓ|b_j). Thus
+Σw_j≥u_j(logH_j−Ω)−O(u_j+H_j), Ω=Σ_(ℓ≤k,ℓ|d)logℓ/ℓ.
+Overlap min(w_i,w_j) truncated radical at min H, intersection progression
+mod lcm(b_i,b_j); upper bound
+u_ij(log k+log lcm(b_i,b_j))+O(min(H_i,H_j))
+by Mertens plus primes dividing lcm. Pointwise max_j w_j≥Σ w_j−Σ_(i<j)min,
+global rad_k dominates max. If
+ S=Σu_j=o(k), Σu_j log(k/max(1,u_j/R))=O(k),
+ Σu_ij=O(k/log k), R²=O(k),
+then Σ_(U)lograd_k≥|U|(logk−Ω)−O(k).
+Indeed Σ min H≤R ΣH=O(S+R²), log lcm≤2C logk, and if
+logk−Ω negative it is bounded below by −O(1) so replacing S by |U|
+costs O(S). Same R8 abstract deficit receiver, so Xu proof adaptation
+excludes these omissions under its precise transfer hypotheses.
+Concrete: R≤exp(c sqrt(log k)), pairwise coprime b_j≥R sqrt(log k)
+and ≤k^C. S≤k/√logk+R; Σu_ij≤kR²/(2 min b²)+R²/2=O(k/logk).
+Using nonempty classes and floor correction ≤log2, Jensen gives
+Σu_j log(kR/u_j)≤S log(kR²/S)=O(k) since logR=O(√log k).
+This strictly extends R9 sublogarithmic many slopes with explicit
+sparse overlap; R8 fixed denominator exceptions and O(k/logk) unassigned
+rows preserved. Unrestricted many varying transfer rows remain.
+External Strong WX15-SPARSE unchanged, no general root closure.
+
+====================================================================
+
+#16 — Grimm: ordered antichain classification and exact Hankel rank constraints
+Exact root https://lefttosolve.com/p/Grimm.grimm_conjecture
+Terminal squarefree Ω3 high-prime witness h=s+1, each prime label degree≥3,
+primes ordered p_0<…<p_(s−1), p_i≥n^β β>21/80, all products ∈[n,n+K],
+K=O(n^(21/40)) (BHP). max p_i=O(n^(1−2β)).
+Any two distinct sorted triples componentwise comparable would product
+difference ≥n/max p ≫K (one coordinate changes by at least1, others
+nondecreasing), impossible. Therefore supports are clique in
+incomparability graph of sorted 3-subsets. In particular linear:
+sharing two labels implies comparable after sorting.
+Exact finite clique enumeration: greedy coloring by independent sets of
+vertices bounds clique size at each prefix; remove chosen vertex after
+recursing on adjacent candidates, prune if sum degree deficits >3
+remaining edges or any label lacks enough remaining incidences.
+Exact integer Gaussian elimination (row multiplication/subtraction,
+gcd divisions) gives rank and kernel normals, verify original row sums.
+Independent parent replay:
+ s=11/h12: 165 triples, calls355, six size12 cliques with degree≥3,
+ ranks 11:2,10:4. Rank11 forces all log p=logn/3+O(K/n) impossible.
+ Four remaining have increasing primitive null vector
+  u=(-5,-4,...,5) (two patterns),
+  u=(-16,-13,-10,-7,-4,-1,2,5,11,14,17),
+  u=(-17,-14,-11,-5,-2,1,4,7,10,13,16).
+Hence log p_i=(log n)/3+t u_i+O(K/n) from fixed minor inversion,
+t>0 (else violates distinct increasing labels), t≤[(1/3−β)log n+O(K/n)]/|u0|.
+ s=12/h13: calls22418, 624 antichains, ranks12:388,11:232,10:4.
+ Of 232 rank11, only 88 strictly monotone normals up to sign (58 distinct);
+ others impossible by log order and integer gaps (if t=O(K/n),
+ all log gaps O(K/n); else sign forces order). Four rank10 admit
+ strict increasing cone (test first basis alone or normalize coefficient
+ of second to ±1, solve 11 strict rational linear inequalities).
+ Thus 92 ordered patterns remain, not a closure of h13.
+ h12 exact Hankel constraints: on arithmetic run in u, p_{i+j}
+ =n^(1/3)e^(t u_{i+j})(1+O(ε)), ε=K/n. On k×k minor rescale
+ rows/cols to rank-one ones perturbed O(ε); determinant integer bounded
+ O(n^(k/3)e^(t sum u_{i+π(i)}) ε^(k−1)), permutation sum fixed.
+ For linear u full 6×6 Hankel all 5×5 minors max sum u=5, exponent
+ ≤5/3+(1/3−β)−4*.475<0 ⇒ rank≤4; first seven prime 4×4
+ sum u=−8 ⇒ rank≤3. Gapped first run length8, first 4×5 Hankel
+ all 4×4 minors sum u negative ⇒ exponent4/3−3*.475<0, rank≤3.
+ Mirrored last8 run starts u=−5 with step3; 4×5 minors omitting
+ column j have sum u=28−3j. Omit j=2,3,4 gives ≤22; since
+ t/logn≤(1/3−β)/17<1/240, exponent4/3+22/240−3*.475=0
+ with strict margin β>21/80, these minors vanish. First two columns
+ independent since p0 p2≠p1² (indices relative to run). In their
+ quotient images of last3 pairwise dependent by those minors, hence
+ quotient dimension≤1 and whole rank≤3. No claim other minors vanish
+ by direct exponent bound. Low-rank integral recurrences remain.
+Exact R10-16-ordered-antichain-replay.js, commit
+76092ab1561770f6e46f3e198d41374b44ebdb0f,
+blob ddec8c2eccfe2d5d40c09c6b92f9c71e75abc14c, independent
+parent replay matched all counts and normals. Arbitrary high-prime
+h12/h13 residuals, lower/mixed factor patterns and larger s open.
+External Strong actual-distance-lcm WX16-HALL unchanged.
+
+====================================================================
+
+#17 — Erdős11: ≥311 Wieferich labels via full-grid prefix capacities
+Exact root https://lefttosolve.com/p/Erdos11.erdos_11
+Retain R9 capacity slot construction: 16610 order slots, scale S=10^12,
+upward rounded weights, bound on unknown Wieferich primes from
+Dorais–Klyve; dummy tails deliberately overcount. For a fixed ell,q
+present and four-bucket tuple, R9 F0 neither-divisible upper mass,
+row q-only weights Vq=q*w, col ell-only Ve=ell*w, both labels count b.
+For h-th largest load, R9 upper M(h)=max integer m satisfying
+Σ min(V_i,m)≥hm. New exact closed formula after sorting V descending:
+  M(h)=min_(0≤j<h) floor((Σ_(i>j)V_i)/(h−j)).
+Necessity follows removing j largest summands (each ≤m); sufficiency
+follows by choosing j=number of V_i>m, or j≥h automatic.
+Sort row/col loads increasingly; each upper bound R_i=M_q(q−i+1),
+C_j=M_ell(ell−j+1). For ALL sorted cells compute lower deficit
+D_ij=max(0,S−F0−R_i−C_j), positive values sorted descending D_1…D_h.
+Every positive cell requires at least one both-divisible label, so h>b
+is impossible, strengthens R9 max-rectangle cut. If h≤b, sort the
+both-label capacities U_l=q ell w_l descending; for each s≤h, necessary
+  Σ_(j≤s)D_j ≤ Σ_(l≤b−h+s)U_l,
+because other h−s positive cells each require one separate label,
+reserving at least h−s out of total b. Upper capacities only overcount,
+so any positive deficit certificate excludes tuple. Dual clipped tests
+and R9 exact fmax/y scan retained.
+With B=310 labels, exhaustive branching by largest prime ell dividing
+period and present/absent successive primes q. At each chain step test
+present using grid prefix, then recurse if absent excluding its dividing
+slots/NW; final all-absent single-prime clipped test. Chains:
+41:[37];43:[41,37];47:[43,41];53:[47,43];59:[53,47,43];
+61:[59,53,47,43];67:[61,59,53,47];71:[67,61,59];73:[71,67,61,59];
+79:[73,71,67];83:[79,73,71];89:[83,79]. All cases positive.
+52 unbranched ell minimum +133741089040 at ell97,t96; final absent
+minimum +13895902988 ell89,t90. Present smallest positive count
+surplus1 at ell47,q43,t49,x0, lower y42 (actual y scanned).
+Scales differ between certificate types; do not identify their
+numerical magnitude as a common slack. Exact parent replay matched all
+branches, R10-17-full-grid-prefix-replay.js commit
+feaceba0332d220315cbd766dbece090495b9336,
+blob 5d88140bad2f6aeccf19316085588fb482fca2ec.
+Hence finite minimal cover requires ≥311 distinct W labels (R9≥306).
+B311 not excluded by current method (not a counterexample).
+Arbitrary finite covers and nonperiodic blockers remain, no Strong promotion.
+
+====================================================================
+
+#18 — Erdős–Moser: singular irregular roots, Newton-face valuation and Hensel receiver
+Exact root https://lefttosolve.com/p/ErdosMoser.erdos_moser_conjecture
+For p≥37, even r∈[12,p−3], retain R8 analytic H_m(K)=F(K,z),
+z=m², K∈Z_p. No nonsingularity assumption. Restricted series on
+K,M=m/p bidisc, evenness gives series in z/p²: R8 Faulhaber n-th
+summand coefficient-norm valuation ≥ n−2−(n−1)ε−v_p(n!)
+−v_p(n+1) on |K|_p≤p^ε, |M|_p≤1; use binom(K,n)/K product
+and v_p(B_j)≥−1, exp convergence for ε<1−1/(p−1). Bound→∞ for small ε.
+First Σ f_a/(pK) analytic by numerator zero constant. Thus translate
+any κ∈Z_p and coefficients A_i(z) bounded below uniformly all i,z,
+v A_ij≥−C−2j for coefficients of z^j.
+F(K,0) nonzero analytic since at dense positive even K≡r mod(p−1)
+constant term (1−p^(K−1)) B_K/K≠0. Strassmann finite Z_p roots κ
+each multiplicity s. If no root, compactness bounds vF(K,0);
+F(K,m²)→F(K,0) uniformly for a=v_p(m)→∞, whereas EM
+vF(k,m²)≥T=k−1−v_p(k) excludes all sufficiently high a.
+Same compactness localizes hypothetical high-a k to finitely many
+κ disks with b=v(k−κ)→∞. T≫a: EM 1=Σ_(j<m)(j/m)^k
+≤Σ_(i≥1)e^(−ki/m) gives k/m≤log2; integral lower bound
+1≥(m−1)(1−1/m)^k/(k+1), latter power≥1/4, gives k≥c m≥c p^a.
+For each κ, F(κ+x,z)=Σ_i A_i(z)x^i. For i≤s with A_i nonzero,
+d_i=min j with A_ij≠0, ν_i=v_p(A_i,d_i). d_s=0, indices i<s
+have d_i≥1. d0 finite by R9 nonidentical-in-m proof (valid ANY κ,
+no nonsingularity required). For V=v(z)=2a≫1 exact
+v A_i(z)=d_i V+ν_i by coefficient bound. Higher i>s terms cannot
+minimize as b≫1, because A_s fixed valuation ν_s and all A_i bounded
+below. Min L=min_(i≤s)(2a d_i+ν_i+i b)≤2a d0+ν0<T.
+Therefore ≥2 lines tie at L, necessarily
+  b=[2a(d_j−d_i)+ν_j−ν_i]/(i−j), i≠j,
+finite rational affine slopes (integrality cuts).
+Leading residual equation in F_p:
+Σ_(i:L_i=L) c_i Z^d_i Y^i=0,
+c_i=overline(p^−ν_i A_i,d_i), Z=(m/p^a)^2 square unit,
+Y=(k−κ)/p^b unit. If k=κ exactly, d0 valuation<T excludes.
+For any simple Y root, normalized p^−L F(κ+p^bY,m²) restricted
+analytic integral in Y, derivative unit; Hensel unique Y0 there with
+vF=L+v(Y−Y0). Actual k pinned mod p^(b+T−L).
+Concrete singular slice d0=1 (or all d_i≥d0 for i<s):
+intermediate 0<i<s terms strictly higher for b≫1, only i=0,s tie,
+s b=2a d0+ν0−ν_s, residual c_s Y^s+c0 Z^d0=0.
+For d0=1 and s even, −c0/c_s nonsquare excludes entire high-a
+branch; s|(2a+ν0−ν_s) necessary. If p∤s all unit residual roots
+simple. R8 C2(κ) modp=(κ−1)(κ−2) B_(r−2)/[6(r−2)],
+testable curvature-unit slice. Covers hypothetical singular roots;
+no specific singular irregular pair presumed. Repeated residual roots
+and global integer intersections remain open, no root closure.
+Kellner https://arxiv.org/abs/math/0409223 ; Strassmann Thm5.1
+https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf#page=13.
+R9 moment nonvanishing cited DLMF. No native audit.
+
+====================================================================
+
+#19 — Yau: five-sector curvature-gradient Gram and stricter directional constraints
+Exact root https://lefttosolve.com/p/wp-yau-s-conjecture-on-the-first-eigenvalue
+R9 oriented minimal M²⊂S³, S=|A|², hypothetical λ<2 first eigenfunction
+u with ∫u²=1, V=∇u, J parallel rotation, Y=AV, Z=AJV, W=uX,
+C=∫uN, q=λ/Vol. Centered ambient PSD form
+Q(F,G)=∫⟨DF,DG⟩−λ⟨F,G⟩+q⟨∫F,∫G⟩.
+R9 Q(Y,Y)=K+qλ²|C|²=K1, Q(Z,Z)=K=K2, Q(Y,Z)=0.
+V,JV,W mean zero via coordinate orthogonality (λ<2) and div JV=0.
+Define B0=∫S|V|², h=⟨AV,V⟩, j=⟨AJV,V⟩, H=∫S h,
+Jc=∫S j, h0=∫h,j0=∫j. Exact cross identities:
+ Q(Y,V)=H, Q(Z,V)=Jc, Q(Y,JV)=Jc, Q(Z,JV)=−H;
+ Q(Y,W)=−2h0, Q(Z,W)=−2j0.
+Proof rough ∇*∇V=(λ−1+S/2)V, same JV; ambient derivative adds
+X and N terms (1+S/2)⟨Y,V⟩, subtract λ leaves S⟨Y,V⟩.
+A anticommutes J. D_i W=u_i X+u e_i: dot with D_iY gives
+−⟨Y,V⟩+u divY, integration −2⟨Y,V⟩; similarly Z.
+Remaining entries Q(V,JV)=Q(JV,W)=0, Q(V,V)=Q(JV,JV)=B0,
+Q(V,W)=−2λ, Q(W,W)=2. Full 5×5 PSD exact Gram.
+Schur eliminate Y,Z: for every real t,s,
+ B0−4λt+2t²+s²B0
+ ≥(H−2t h0+s Jc)^2/K1+(Jc−2t j0−s H)^2/K2,
+zero denominators interpreted as corresponding numerator necessarily zero.
+In particular at t=λ,s=0,
+ B0≥2λ²+(H−2λh0)^2/K1+(Jc−2λj0)^2/K2.
+Strengthens R9 directional curvature inequality with independent
+radial/tangent tests, no sign assumptions. No proof general B0 upper
+or contradiction for nonconstant S. Exact coordinate-orthogonal
+R1.H2 remains sole external Strong WX; no full root closure.
+
+====================================================================
+
+#20 — Selberg: ALL d9 conductor336 exact interval trace certificates
+Exact root https://lefttosolve.com/p/wp-selberg-s-1-4-conjecture
+R7 census for dimension9 only conductor336=16·3·7 (exclude228 and252
+by central character). Tensor dim9 forces local16 dim3, local7 dim3,
+local3 dim1; odd-dimensional local7 central+ (det character trivial
+on central −I), χ3 central+, hence local16 central+.
+As R9 deepest K8 conductor16 character orbit3; invariant size1
+weight excluded by ≥4 lifts K4. Monomial S,T induce distinct
+transpositions. Gauge central+ S e∞=e0,S e0=e∞,S e1=(-1)^e e1,
+e=0,1. T e∞=a e∞, swaps other two each with gauge equal factor.
+(ST)^3=S²=I gives a b c (-1)^e=1 in original swap factors.
+Primitivity requires bc order8: else T^8 acts trivially on all three
+(a^8=1 by relation), normal conjugates generate deepest kernel.
+So a=ζ16^(2r), r=1,3,5,7 and both swap factors normalize
+ζ16^(−r−4e) (square root sign just swaps diagonal basis).
+In T diagonal sum/diff basis WITHOUT rephase S=V,
+ V=[[0,1/√2,1/√2],[1/√2,σ/2,−σ/2],[1/√2,−σ/2,σ/2]],
+ σ=+1 if e=0 else−1, T exponents [2r,−r−4e,−r−4e+8]/16.
+Exact local generator replay all8, 3072 states/6144 edges each:
+R10-20-conductor16-plus-group-replay.js commit
+8d051e8d33cc251a4b38f00cd16da5289243692a, blob
+c08184dc391b9276bf733957d86f1fbe53e83b65.
+Tensor χ3^b odd Weil7(c), b∈{1,2},c∈{1,3}; S=V⊗W7,
+T phase centered f=(21*l+112*b+48*c*j²) mod336. Use R8/R9
+R=.5 finite 9×9 lower matrix diag(β−.045)+.95(I−J_low) with
+β=κ K1(κ)/K0(κ)−.5, κ=2π|phase|.
+All32 exact directed interval LDL positive, minimum lower pivot
+25925253778099176028/10^20 at (r,e,b,c)=(5,1,2,3). Same interval
+pi/gamma/sin/log/Bessel remainder certificates as pinned R9,
+parent independently replayed R10-20-conductor336-interval-replay.js,
+commit 85a415da3a2b231ef37511cc6358c70804b69300, blob
+3b402bb8753863d268b1ca45f0157b3a25e74b17.
+Hence entire d9 exception eliminated on paper, within R7 census and
+finite-level donor Booker–Lee–Strömbergsson Thm1.1
+https://uu.diva-portal.org/smash/get/diva2%3A1544083/FULLTEXT01.pdf.
+Remaining small-dimensional d6 conductor240 four reps (two conjugate
+pairs), plus d≥10 above conductor226. Trace WX20 still open globally.
+No native certificate; paper Strong retained, historical send noted.
+
+====================================================================
+
+#21 — Finite-field Legendre: degree22 F9 and all characteristic11 fields closed
+Exact root https://lefttosolve.com/p/legendre-conjecture-polynomials-over-finite-fields
+n=22,m=11; R8 variance bound K=100 empty high blocks. For q=9
+characteristic3 ∤m, high trace coefficient can be centered uniquely.
+Affine-semilinear group order 9·8·2=144>K. Any empty block has
+nonidentity centered stabilizer (translations used uniquely to center).
+If nontrivial scaling stabilizer, cyclic F9* order8 implies −1 stabilizes,
+so only even gaps in high coefficient vector. Otherwise some aσ
+(a scaling then Frobenius σ), square scaling a^4. If a^4=−1 reduce to
+even gaps; if a^4=1, Hilbert90 (here directly a belongs image c/c³
+in cyclic order8) conjugates to plain σ, so all high coefficients F3.
+For non-even F3 high block, at least one nonzero odd gap, so scaling
+preserving F3 coefficients requires scale∈F3* (odd exponent invertible
+mod8). Thus canonical reps in even mode under arbitrary F9 scalings
+and Frobenius, and in semi mode under F3* cover every possible empty
+block. Field F9=F3[z]/(z²−2), exact tables/inverse check.
+Degree22 high coefficients f[11+i], i0..9, f[21]=0; even high code
+using 5 base9 digits ×9^(2k+1), semi mode all 3^10 high codes with at
+least one nonzero i even (odd gap), canonical modulo scale1,2.
+Scales inverse powers j=2..11 reversed; low code base9^11 (<2^53).
+Check no linear root and exact Frobenius gcd for every factor degree
+2..11, sufficient for irreducible degree22. Every even rep has witness:
+7515 reps/210308 tests/maxLow769/checksum232015 (parent independent replay).
+Full semi run completed by research worker:
+29403 reps/1043499 tests/maxLow368/checksum1159326, no missing witness.
+Expected semi count (3^10−3^5)/2=29403 exactly; parent separately
+replayed even mode, parent duplicate semi stopped unfinished after
+worker completed (not falsely reported a second completed replay).
+Exact source stored R10-21-degree22-f9-replay.js, commit
+23f2563bfd419f5d889876d60e0923975992d9f3,
+blob 7ccdbe38c74ca67f3a0288c6cfbfd5c28c587a6a. Thus full F9 degree22.
+
+Characteristic11 extensions. Unique monic square-root high polynomial
+g deg11 as R9. Translation stabilizer of g size≤11 since all stabilizing
+b roots of g(T)−g(0), evaluate at T=b. For q=11^a≥1331 translation orbit
+≥q/11≥121>K100 (proper powers bound B≤12+2q, same variance).
+For q121>K100 any empty block must have nontrivial translation stabilizer.
+If g(T+b)=g(T), b≠0, polynomial T^11−b^10 T invariant; subtract from
+g to obtain invariant lower degree<11, constant since evaluates equally
+on bF11 (11 roots of difference). Scale by b, normalize monic,
+g=T^11−T+c. Translation changes c by u^11−u (trace-zero subspace,
+image size11); F11 complements that subspace since trace(c)=2c.
+Thus can normalize c∈F11, just eleven high templates
+g²=T^22−2T^12+2cT^11+lower. Exact F121 modulus X²+1 over F11,
+K100=floor(100 q^22/(q^11−254)^2)=100. Eleven templates, Rabin checks
+q^22 and gcd levels2,11, all witnesses; 1729 tries/maxLow1344/checksum1740.
+Parent independent replay R10-21-degree22-f121-replay.js,
+commit af89218d80e7a14c162b0da5b269eab4f1165f55,
+blob 6e481d0eaf43487e0054dfc40aae990ad77143c5. All char11 degree22
+now closed (F11 R9, F121 this, q≥1331 orbit).
+Remaining degree20 F5/F7, degree22 F3/F5/F7, degree24 small fields,
+unrestricted larger m. Source variance Keating–Rudnick
+https://www.math.tau.ac.il/~rudnick/papers/KeatingRudnickIMRNfinal.pdf,
+exact root arxiv1302.0625. Paper Strong retained, no native closure.
+
+====================================================================
+
+#22 — Pythagorean totient: composite minimum radicals with prime residual ratio
+Exact root https://lefttosolve.com/p/pythagorean-triples-that-survive-one-application-of-euler-s-p-0075
+Retain R8/R9 residual notation: x even squarefree minimum radical
+(on even leg), F=φ(x), g=gcd(x,F), x/g=ℓ assume odd PRIME.
+This includes composite minima x=42,78,114 etc, not just 2ℓ.
+R9 congruence K²≡F² (mod x) and g|K give (K/g)²≡(F/g)² modℓ.
+Since F≤x/2 and 0<K<x−F, only + root K=F survives
+(other gives x−F excluded), gcd(F/g,ℓ)=1. σ positive necessarily:
+negative σ in first weighted identity gives −2F w², impossible.
+Let F'=F/g, v=ℓs since x t_L φ(R_L)=2Fv² and ℓ odd coprime F',
+primitive Euclidean gcd(v,w)=1 opposite parity, v>w>0.
+Then exact residual:
+ L=ℓ²s²−w², H=ℓ²s²+w², A_x=2ℓsw; g|2sw;
+ t_x=2sw/g; t_L,t_H odd pairwise coprime, t_L t_H|F;
+ squarefree disjoint radicals R_L=L/t_L,R_H=H/t_H>x,
+ t_L φ(R_L)=t_H φ(R_H)=2ℓ F' s²=F*.
+Converse by R9 weighted cross identities with actual radicals and
+primitive parameters (no omitted rad(t)|R assumption).
+C=ℓ(ℓ−2F')>0. If R_H prime, then w²=t_H−C s²>0 ⇒
+s²<t_H/C≤F/C, explicit finite search in s,w for prime hyp radical.
+If t_H=1 impossible. If R_L prime, w²=C s²−t_L,
+so −t_L quadratic residue modℓ (w unit); excludes t_L=1 if ℓ≡3 mod4.
+All hyp labels ≡1 mod4, v2(F*)=1+v2(F')+2v2(s)≥2ω(R_H).
+Since φ(R_H)/R_H=F*/H<2F'/ℓ, use smallest allowed primes ≡1 mod4
+not dividing x. Exact products: x=42, F*=28s², threshold4/7:
+smallest sixteen allowed primes [5,13,17,29,37,41,53,61,73,89,97,101,
+109,113,137,149], first15 ratio≥4/7, all16 ratio
+1430754567561938322063360000/2515181402329213060851342805<4/7.
+Thus ω(R_H)≥16, v2s≥15 ⇒32768|s. x=78,F*=104s², threshold8/13:
+first16 primes [5,17,29,37,41,53,61,73,89,97,101,109,113,137,149,157],
+first15≥8/13; all16 ratio
+18599809378305198186823680000/30375652320437419273358524645<8/13.
+v2s≥15 again. x=114,F*=228s², threshold12/19:
+first7 [5,13,17,29,37,41,53], first6≥12/19, first7
+1610219520/2576450045<12/19, ω≥7 yields v2s≥6.
+Parent verified each comparison using exact BigInt products.
+All three t_H=1 (odd part F has only prime3). For x42, t_L=1 or3,
+only t_L3 potentially prime leg; g|2sw forces 3|sw.
+These are exact divisibility gates, no global elimination.
+
+Analogous odd minimum on odd leg, x/g=ℓ prime and F<x/2.
+Same range K<x−F gives K=F; negative σ impossible in weighted
+identity F(E−H)<0. Let actual A_x=v²−w², E=2vw, H=v²+w²;
+x t_E φ(R_E)=F(E+H)=F(v+w)², same for H.
+Thus ℓ|(v+w), v+w=ℓs, Δ=v−w positive odd coprime to v+w,
+ A_x=ℓsΔ, E=((ℓs)²−Δ²)/2,H=((ℓs)²+Δ²)/2,
+ weighted total F*=ℓ(F/g)s², g|sΔ; t_E t_H|F.
+Unlike even case t_E may even. Example x=3·5·7·211 has
+F<x/2 and x/g=211. Exact conditional family criterion, no solution.
+Odd minimum hypotenuse and x/g with ≥2 prime factors remain separate.
+Original WX22 composite cross-square exclusion and second-iteration
+Dirichlet scale-saturation route unchanged. Paper Strong retained.
+Source original MSE2657457, exact declaration and R9 identities.
+
+R10 second batch 10 more eligible visited =20/91; no Strong or
+StrongStrong newly qualified. No A-Tierability signal.
