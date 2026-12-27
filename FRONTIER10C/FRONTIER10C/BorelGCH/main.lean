@@ -1,7 +1,7 @@
 import FRONTIER10C.BorelPartition.main
 
 /-!
-BorelGCH • PreLean r1. Candidate source, pending native verification.
+BorelGCH • PreLean r2. Candidate source, pending native verification.
 Place in FRONTIER10C/FRONTIER10C/BorelGCH/main.lean in attack-on-stokes.
 Depends on BorelPartition r3. No dependency on BorelCH.
 The avoidance construction is adapted from BorelCH r2. A second selection
@@ -515,6 +515,7 @@ private theorem coded_open {I D : Type} [TopologicalSpace I] [TopologicalSpace D
       intro i hi
       have heq : b i = x i :=
         hb (i, x i) (Finset.mem_image.mpr ⟨i, Finset.mem_coe.mp hi, rfl⟩)
+      change b i ∈ v i
       rw [heq]
       exact (hv i (Finset.mem_coe.mp hi)).2
     have hyt : y ∈ A t := interior_maximal hUt hU hy
