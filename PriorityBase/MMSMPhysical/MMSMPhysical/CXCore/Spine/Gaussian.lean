@@ -238,7 +238,8 @@ theorem shift_nonsingular (j : ι) (r : ℝ) :
     exact (gaussianReal_absolutelyContinuous r one_ne_zero).trans
       (gaussianReal_absolutelyContinuous' 0 one_ne_zero)
   have hp := replaceOne_preserving j
-  have hprod := hc.prodMap (Measure.QuasiMeasurePreserving.id (noise ι))
+  have hprod := MeasureTheory.QuasiMeasurePreserving.prodMap hc
+    (Measure.QuasiMeasurePreserving.id (noise ι))
   have he : (shift j r) ∘ replaceOne j =
       (replaceOne j) ∘ Prod.map (fun x : ℝ => x + r) id := by
     funext p k

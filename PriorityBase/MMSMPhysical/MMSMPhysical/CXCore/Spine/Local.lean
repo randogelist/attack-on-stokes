@@ -91,8 +91,8 @@ def PhysicalReadout (A : Heat i ν) : Prop :=
 theorem Heat.start (A : Heat i ν) (read : PhysicalReadout A) (a : Data i) :
     ∃ H : ℝ, 0 < H ∧ ∃ u p, Solves i ν a u p H := by
   let b := initial i a
-  obtain ⟨x, hx, hq⟩ := small_mild_solution (A.free (A.time b) b)
-    (A.toHeatKernel.Q (A.time b)) (A.small b)
+  obtain ⟨x, hx, hq⟩ := small_mild_solution (X := A.toHeatKernel.space.X)
+    (A.free (A.time b) b) (A.toHeatKernel.Q (A.time b)) (A.small b)
   refine ⟨A.time b, A.time_pos b, ?_⟩
   obtain ⟨u, p, sol, _⟩ :=
     read a 0 b (Or.inl ⟨rfl, rfl⟩) (A.time b) (A.time_pos b) x hx hq

@@ -93,8 +93,11 @@ theorem block_norm {δ : ℝ} (hδ : 0 < δ) (t : UnitTime) {z : ℝ} (hz : 0 < 
   have ht := t.property.1
   have hs : 0 ≤ δ * t.val * z ^ 4 := mul_nonneg (mul_nonneg hδ.le ht) (by positivity)
   have hf : ‖H.block δ t z‖ ^ 4 ≤ H.radius δ ^ 4 := by
-    rw [H.radius_fourth hδ, block, norm_smul, Real.norm_eq_abs,
-      abs_of_pos (div_pos (by norm_num) hz), mul_pow]
+    rw [H.radius_fourth hδ, block]
+    have hscale := ContinuousLinearMap.opNorm_smul_le (4 / z : ℝ)
+      (H.P (δ * t.val * z ^ 4))
+    refine (pow_le_pow_left₀ (norm_nonneg _) hscale 4).trans ?_
+    rw [Real.norm_eq_abs, abs_of_pos (div_pos (by norm_num) hz), mul_pow]
     calc
       _ ≤ (4 / z) ^ 4 * (H.D ^ 4 * (δ * t.val * z ^ 4 / ν.val ^ 3)) :=
         mul_le_mul_of_nonneg_left (H.regularized _ hs) (by positivity)
@@ -202,19 +205,21 @@ def responseLinear {δ : ℝ} (hδ : 0 < δ) : H.Path →ₗ[ℝ] H.Path →ₗ[
     intro z _
     simp only [integrand, ContinuousMap.smul_apply, map_smul]
 
-def Q (δ : ℝ) : H.Path →L[ℝ] H.Path →L[ℝ] H.Path :=
+def Q (δ : ℝ) : H.space.X →L[ℝ] H.space.X →L[ℝ] H.space.X :=
   if hδ : 0 < δ then (H.responseLinear hδ).mkContinuous₂ (H.radius δ) (H.integral_norm hδ)
   else 0
 
 theorem Q_apply {δ : ℝ} (hδ : 0 < δ) (u v : H.Path) (t : UnitTime) :
-    H.Q δ u v t = ∫ z in (0 : ℝ)..1, H.integrand δ u v t z := by
+    (show H.Path from H.Q δ u v) t = ∫ z in (0 : ℝ)..1, H.integrand δ u v t z := by
   rw [Q, dif_pos hδ]
   rfl
 
 theorem response (δ : ℝ) (hδ : 0 < δ) : ‖H.Q δ‖ ^ 4 ≤ H.K * δ := by
   have hn : ‖H.Q δ‖ ≤ H.radius δ := by
+    refine (H.Q δ).opNorm_le_bound₂ (H.radius_nonneg δ) ?_
+    intro u v
     rw [Q, dif_pos hδ]
-    exact (H.responseLinear hδ).mkContinuous₂_norm_le (H.radius_nonneg δ) (H.integral_norm hδ)
+    exact H.integral_norm hδ u v
   exact (pow_le_pow_left₀ (norm_nonneg _) hn 4).trans_eq (H.radius_fourth hδ)
 
 end HeatKernel
