@@ -3,7 +3,7 @@ HITMAN B-TIER — ROUND 10 FOURTH BATCH #35–44
 solution and zero active root agents, with recent returned agents #39/#40.
 20 exact upstream proof/disproof path checks return 404; 21 distinct
 exact-ID/title open PR file manifests fetched: #35 233991,258471,286997,243748,
-275061 unrelated; descendant files; #36 296724,286194 descendant files, 326584,338402 no match; #37 154130,305837,239563
+descendant files, 275061 unrelated; #36 296724,286194 descendant files, 326584,338402 no match; #37 154130,305837,239563
 unrelated; #38 185699 only R1.H1, 296238,354523,217754 unrelated; #39 none; #40 322042,262122,322802,322268
 descendant/reduction files; #41,#42 none; #43 287694 R3 only; #44 none.
 Exact statements inspected at upstream main (wp IDs) and
@@ -179,6 +179,12 @@ flag preserves all complement blocks; triangular implies diagonal.
 This is stronger than trivial unipotent stabilizers, no extra entropy
 hypothesis. Standard recurrence, no atomicity or homogeneous measure
 proved; existing exact WX39 transverse atom remains.
+For zero-entropy nonhomogeneous μ, neither opposite full lattice flag
+can be algebraic over Qbar on positive mass: algebraic full flags form
+countable Γ-invariant set; R8 injective projections / non-atomic flag
+marginals in countably many local lifts vanish on every countable set.
+Positive mass would force transverse atom and compact A-orbit Haar.
+No claim every individual flag coordinate transcendental.
 
 #40 — Parshin: phase-separated product donor with finite-rank slope test
 Exact root https://lefttosolve.com/p/wp-parshin-s-conjecture
@@ -237,6 +243,42 @@ motives, weight vanishes without general nilpotence. If P squarefree
 F exactly q^j on phantom. D_j=0 allowed with absent cohom eigenspace.
 No assertion all F algebraic or all Tate, no proof phantom necessarily
 violates Parshin. Same Geisser and R6 references.
+
+R10 LITERATURE UPDATE (separate CX branch, not native certification):
+Milne's Dec 19 2026 preprint https://arxiv.org/pdf/2612.32557 Thm3.1
+states full Tate for all abelian varieties over finite fields, explicitly
+using the recent OpenAI CM-Hodge result. §3.2 matches numerical pole rank
+in R6 and footnote 15 explains the full-vs-cycle-class comparison.
+Treat this as a recent literature claim, not an independently replayed
+Lean proof. If accepted, all abelian motives Kimura finite-dimensional;
+apply Kahn Thm3.2.2 (nilpotence+Tate gives rational=numerical; for A×A
+also abelian), and Thm8.0.2 (weight vanishing under corresponding
+X×X comparison and cohomological Tate), or direct Geisser/R6
+Frobenius projector proof. Therefore:
+ CX_MILNE_FULL_TATE_AB -> ∀ abelian A/F_q, ∀ m>0, K_m(A)_Q=0.
+Motivic positive-degree Chow vanishing also transfers to twists and
+rational-Chow-motive direct summands of finite sums of abelian motives.
+Full abelian-type slice, not all smooth projective varieties.
+Primary Kahn https://webusers.imj-prg.fr/~bruno.kahn/preprints/full-faithfulnessIHES7.pdf
+Thms3.2.2,8.0.2; Kimura finite dimensionality for abelian motives
+also Kahn–Murre–Pedrini https://webusers.imj-prg.fr/~bruno.kahn/preprints/kmp.pdf .
+Additional recent paper CX_TATE_DIVISORS: OpenAI divisorial Tate in
+arbitrary dimension over finitely generated positive characteristic
+claimed in accompanying Dec19 paper. Official Lean scope explicitly
+dim≤2 over finite fields, rational and integral comparator:
+https://github.com/openai/math/blob/main/lean/docs/386.md .
+For dim≤3 finite-dimensional motive X, divisor cohomological Tate
+implies numerical pole equality: F/q isometry for nondegenerate
+H² pairing with ample^(d−2), fixed vectors divisors; Hodge index and
+numerical/homological equality for divisors give nondegenerate
+pairing on fixed space. Nontrivial Jordan chain (F/q−1)w=v fixed
+would pair v zero with every fixed z, contradiction. Hard Lefschetz
+gives complementary weight and all codims for d≤3, R6 gives Parshin.
+Dim3 uses general preprint, NOT surface Lean comparator; neither
+finite-dimensionality of arbitrary surfaces/threefolds nor exact
+formal root closure obtained. General non-uniruled non-abelian-type
+case remains; no candidate promotion. Source preprint links in
+official scope docs; exact R1 public theorem unchanged.
 
 #41 — almost perfect numbers: exact all-depth 2-adic isometry + quadratic CRT
 Exact root https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
