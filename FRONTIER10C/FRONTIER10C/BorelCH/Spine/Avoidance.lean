@@ -56,7 +56,7 @@ theorem univ_not_captured (hI : Cardinal.mk I = Cardinal.aleph 2) :
       change x k = (if k = n then f n (u n) else u n k)
       by_cases h : k = n
       · subst k
-        simp only [x, if_pos (Eq.refl n)]
+        simp [x]
       · rw [if_neg h]
         exact ih k (by omega)
   obtain ⟨k, _, hk⟩ := hh x (Set.mem_univ _)
