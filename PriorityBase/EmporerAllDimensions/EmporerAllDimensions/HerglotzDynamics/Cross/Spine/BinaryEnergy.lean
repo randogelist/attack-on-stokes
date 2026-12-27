@@ -54,7 +54,7 @@ theorem energy_of_mean (a : ℕ → ℂ) {c : ℝ}
     have hp : (0 : ℝ) < N := by exact_mod_cast hN
     change (((N : ℝ)⁻¹ * dyadicNorm a N)^2) / (1 + (N : ℝ)⁻¹) = term N
     simp only [term, if_neg hN.ne']
-    field_simp <;> ring
+    field_simp
   simpa only [term, sampleEnergy, dyadicNorm, div_eq_inv_mul] using hs.cesaro
 
 theorem tape_energy (rank : ℕ → ℕ) (D : LocationData)

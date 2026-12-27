@@ -27,7 +27,7 @@ theorem EMPORER_HERGLOTZ_CROSS {H : Type*} [NormedAddCommGroup H] [NormedSpace �
     fun _ hp => finiteProfile_power A D.flags hp, finiteProfile_limit A D.flags,
     uniformProfile_eq A D.flags, class_jump A D.flags⟩
 
-#print axioms sample_binary
+
 /-- Equations (75), (76), (84) and (85) with exactly one location record.
 The additional inputs are the rank distribution and a uniform sampling error. -/
 theorem CROSS_ENERGY (D : LocationData) (A : RankClasses) (rank : ℕ → ℕ)
@@ -45,6 +45,47 @@ theorem CROSS_ENERGY (D : LocationData) (A : RankClasses) (rank : ℕ → ℕ)
   rw [he, sample_binary]
   exact ⟨tape_energy rank D hf hs, reading_mass D.flags⟩
 
+theorem location_indicator (D : LocationData) :
+    badFlag D.flags = if D.Line then 0 else 1 := by
+  by_cases h : D.Line
+  · rw [if_pos h]
+    exact (badFlag_eq_zero_iff D.flags).mpr (D.flags_iff.mp h)
+  · rw [if_neg h]
+    have hn : badFlag D.flags ≠ 0 :=
+      fun he => h (D.flags_iff.mpr ((badFlag_eq_zero_iff D.flags).mp he))
+    by_cases he : ∃ j, D.flags j = true
+    · rw [badFlag, if_pos he]
+    · exact (hn (by rw [badFlag, if_neg he])).elim
+
+/-- Equation (86) at the level of the line predicate and equality of the
+two classes. Both tests retain their original quantifiers. -/
+theorem CROSS_INDICATORS (D : LocationData) (A : RankClasses) :
+    uniformProfile A D.flags =
+      (if D.Line then 0 else 1) + (if A.P = A.N then 0 else 2) := by
+  rw [uniformProfile_eq, location_indicator]
+
+theorem CROSS_ZERO (D : LocationData) (A : RankClasses) :
+    uniformProfile A D.flags = 0 ↔ D.Line ∧ A.P = A.N := by
+  rw [CROSS_INDICATORS]
+  by_cases h : D.Line <;> by_cases he : A.P = A.N <;> norm_num [h, he]
+
+theorem CROSS_CONTINUITY (D : LocationData) (A : RankClasses) :
+    Tendsto (finiteProfile A D.flags) atTop (𝓝 (uniformProfile A D.flags)) ↔ A.P = A.N := by
+  constructor
+  · intro ht
+    have he := tendsto_nhds_unique (finiteProfile_limit A D.flags) ht
+    by_contra h
+    rw [uniformProfile_eq, if_neg h] at he
+    linarith
+  · intro he
+    rw [uniformProfile_eq, if_pos he, add_zero]
+    exact finiteProfile_limit A D.flags
+
+#print axioms CROSS_INDICATORS
+#print axioms CROSS_ZERO
+#print axioms CROSS_CONTINUITY
+#print axioms heat_moment
+#print axioms sample_binary
 #print axioms reading_mass
 #print axioms CROSS_ENERGY
 #print axioms reading_gap
