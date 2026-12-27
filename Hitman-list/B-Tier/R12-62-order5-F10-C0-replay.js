@@ -1,0 +1,12 @@
+// R12 F10 C0 order-five automorphism exclusion, 7 attachment patterns.
+const F=31,pc=Array.from({length:32},(_,m)=>m.toString(2).replaceAll('0','').length),rot=(m,d)=>((m<<d)|(m>>(5-d)))&F;
+const N=Array.from({length:32},(_,a)=>Array.from({length:32},(_,d)=>{let r=0;for(let i=0;i<5;i++)if(a>>i&1)r|=rot(d,i);return r}));
+const sub=Array.from({length:32},(_,a)=>{let arr=[];for(let b=a;;b=(b-1)&a){arr.push(b);if(!b)break}return arr});
+const reps=Array.from({length:31},(_,i)=>i+1).filter(m=>Array.from({length:5},(_,k)=>rot(m,k)).every(a=>a>=m)), aff=reps.filter(m=>!reps.some(n=>pc[n]===pc[m]&&n<m));const ram=t=>t>=9?4:t>=6?3:t>=3?2:t>=1?1:0;
+const cache=new Map();
+function high(ms,lim){let k=ms.length,key=ms.flat().join(',')+';'+lim;if(k<=3&&cache.has(key))return cache.get(key);function rec(t,a,n){let ub=n;for(let j=t;j<k;j++)ub+=pc[a[j]];if(ub<lim)return false;if(t===k)return n>=lim;for(let s of sub[a[t]]){let b=a.slice();for(let j=t+1;j<k;j++)b[j]&=~N[s][ms[t][j]];if(rec(t+1,b,n+pc[s]))return true}return false}let r=rec(0,Array(k).fill(F),0);if(k<=3)cache.set(key,r);return r}
+function run(b){let counts=[0,0,0,0,0,0],full=0,sum=b.reduce((s,j)=>s+j,0), ms=Array.from({length:6},()=>Array(6).fill(0)),deg=Array(6).fill(0),limit=Array(64).fill(10);for(let u=0;u<64;u++){let js=[];for(let i=0;i<6;i++)if(u>>i&1)js.push(i);let bs=js.reduce((s,j)=>s+b[j],0),other=b.filter((_,i)=>!(u>>i&1));limit[u]=10-Math.max(ram(10-bs),...other, sum===8?1+other.filter(x=>x===2).length:0)}
+function check(k){for(let u=0;u<(1<<k);u++){if(pc[u&31]+(u>>5)<2)continue;let mask=u|(1<<k),js=[];for(let i=0;i<=k;i++)if(mask>>i&1)js.push(i);let m=js.map((j,t)=>js.map((l,s)=>s>t?ms[j][l]:0));if(high(m,limit[mask]))return false}return true}
+function rec(k,i){if(k===6){full++;return}if(i===k){if(!check(k))return;counts[k]++;rec(k+1,0);return}let cand=i===0?(k===1?aff:reps):Array.from({length:31},(_,a)=>a+1);for(let d of cand){let c=pc[d];if(i===0&&k>1&&b[k]===b[k-1]&&d<ms[0][k-1])continue;if(deg[i]+c+(5-k)>9-b[i] ||deg[k]+c+(4-i)>9-b[k])continue;let ok=true;for(let j=0;j<i;j++){if(N[ms[j][i]][d]&ms[j][k]){ok=false;break}let z=(1<<j)|(1<<i)|(1<<k);if(high([[0,ms[j][i],ms[j][k]],[0,0,d],[0,0,0]],limit[z])){ok=false;break}}if(!ok)continue;ms[i][k]=d;deg[i]+=c;deg[k]+=c;rec(k,i+1);deg[i]-=c;deg[k]-=c;ms[i][k]=0}}
+rec(1,0);if(full!==0)throw Error('survivor');console.log(JSON.stringify({b,counts,full,cache:cache.size}));}
+for(let b of [[0,0,2,2,2,2],[0,1,1,2,2,2],[1,1,1,1,2,2],[0,1,2,2,2,2],[1,1,1,2,2,2],[0,2,2,2,2,2],[1,1,2,2,2,2]])run(b);
