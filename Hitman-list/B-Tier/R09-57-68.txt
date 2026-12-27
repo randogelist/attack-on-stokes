@@ -1,0 +1,535 @@
+HITMAN B-TIER — ROUND 9 SIXTH BATCH #57–68 (skip archived #63,#64)
+27 December 2026 03:45 CET wake. Ten selected LTS pages open,
+zero active agents; 20 exact upstream main proof/disproof root
+paths absent. Exact ID plus alternate-title checks: 46 unique open
+PR manifests, no full root submission. New Strong #67 by paper
+sampling bridge to checked finite-tournament pruned-tree reduction.
+54→55 Strong, 0 StrongStrong. No Lean/CI/lease/external submission.
+Frozen goal unchanged.
+
+===========================================================================
+#57 — Erdős1142
+R9-A10. Exact powerful-number exclusion across a million dyadic
+cells. In 2^K<n<2^(K+1), every odd prime p≤K with ord_p(2)=p−1
+is forced to divide n: powers j=1..p−1 cover every nonzero
+residue, and n−2^j>p in this range. Product d_K of those primes.
+Powerful n requires d_K²|n. For K95..10^6 use exact lower
+log sum S_K=sum floor(32 log_2 p) obtained as bitlength(p^32)−1.
+If 2S_K>32(K+1), d_K²>2^(K+1) impossible.
+SPF sieve and exact modular order test to10^6: 29,341 primitive
+root primes, S_final=17,214,096. Only rough exceptions
+K334..346 and368..372; exact BigInt products eliminate334,368.
+For remaining K335..346,369..372 put a=d_K²,
+L=floor(2^K/a)+1,U=floor((2^(K+1)−1)/a). Enumerate every odd
+t∈[L,U], n=at (superset of powerful possibilities).
+K335..346 intervals:
+[1,1],[2,3],[4,6],[7,13],[14,26],[27,52],[53,104],[105,208],
+[209,417],[418,835],[836,1670],[1671,3340];
+K369..372 [1,1],[2,3],[4,7],[8,15].
+For odd p≤5000 not among forced primes, forbid n mod p in
+{2^j:1≤j<K}; differences exceed5000. 1,678 odd quotients
+tested, zero survivors. Number modular products<10^12 exact,
+dyadic arithmetic BigInt. With R7/R8 generic exclusion on
+2^44<n<2^95 and endpoint evenness, no POWERFUL candidate on
+2^44<n<2^1000001. No unrestricted exclusion beyond2^95.
+For any surviving ordinary candidate, the weight of forced
+primes appearing with exponent exactly1 is at least
+log_2(d_K²/n)≥(2 S_K−32(K+1))/32. Exact minimum ratio
+(2S_K−32(K+1))/K over K in [10^3,10^6], [10^4,10^6],
+[10^5,10^6] respectively: 836/1860, 27508/18730,
+419592/191452. Hence ≥.014K,.045K,.068K bits respectively
+in forced exponent-one primes. Independent parent exact replay
+R09-57-powerful-dyadic-replay.js commit
+02825ca0b1abc34f1e21f8b94a31340b05023ecc,
+blob fcecb730c299264a77892d577d525119ef821d2e.
+Hooley conditional on relevant GRHs gives theta_2(K)~A K,
+A=.3739558>log2/2; then all sufficiently large powerful n
+excluded and arbitrary candidate has weighted exact-one mass
+≥(2A−log2−o(1))K natural log, ≫K/logK such prime factors.
+Primary https://doi.org/10.1515/crll.1967.225.209 . No
+unconditional Artin density premise or arbitrary candidate
+claim. Strong external WX57-H2 remains cofinal AP shifted primes.
+Root https://lefttosolve.com/p/Erdos1142.erdos_1142 .
+
+===========================================================================
+#58 — Balanced primes, ordinary order
+R9-A09. Scale-FREE positive divergence receiver, with NO
+X-dependent gap cutoff in final WX. Fix ε,δ>0 and
+w(g)=1/[g²(log(2g))^(1+ε) S3(g)] on 6|g, zero otherwise.
+S3(g)≥absolute c>0 for admissible g (local factors at p≥5
+with collisions only increase). Sum all prime AP triples
+p,p+g,p+2g, p∈[X,2X), g≥1. For nonconsecutive triples with
+g≤H=(log X)^6, R7 uniform four-point Selberg upper bound
+per g≪X g S3(g)/log^4 X: sum over intervening prime offsets
+and average singular ratios. Weighted sum≪_ε X/log^4X
+by sum_{6|g}1/[g log(2g)^(1+ε)]<∞.
+For g>H no primality necessary: tail≤X sum_{g>H} w(g)
+≪X/H=o(X/log^4 X), even arbitrarily far g. Thus all
+nonconsecutive APs contribute FINITE total to the series
+∑_{p,p+g,p+2g prime; p≥5,g≥1}
+ (log p)^3 w(g)/[p (loglog p)^(1+δ)],
+dyadic contribution O(1/[j(log j)^(1+δ)]) for X=2^j.
+Divergence of this single full scale-free weighted series
+therefore forces infinitely many genuinely consecutive prime
+AP triples, hence exact root. If finitely many balanced primes,
+the full series must converge for every ε,δ>0. Sufficient
+WX58_series, not asserted necessary or established. Fixed-g HL
+would imply divergence, but is not assumed. This analytically
+removes intervening primes at ALL gaps, rather than relabeling
+the target. Primary uniform sieve
+https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf .
+Root https://lefttosolve.com/p/BalancedPrimes.balanced_primes .
+
+===========================================================================
+#59 — Andrews–Curtis
+R9-A11. ALL proper-power cyclic quotient words excluded from
+normal generation in trefoil C2*C3, including arbitrary highly
+repetitive necklaces. Let α²−α+1=0, X=[[0,−1],[1,0]],
+Y(t)=[[α,t],[0,1−α]], X²=Y³=−I. A=XY^−1, B=XY^−2
+have bottom-right entry −t, top-left0 and other entries
+constant. For cyclic alternating non-torsion word v in A,B
+of length m>0, tr V(t) polynomial of degree m, leading
+(−1)^m: only all-bottom-right path contributes t^m.
+If w=v^k,k≥2 (up to cyclic conjugacy/inverse), choose t root
+tr V=2cos(π/k). V determinant1, distinct eigenvalues
+exp(±iπ/k), so V^k=−I. X remains nontrivial projectively,
+therefore nontrivial quotient kills w, center already killed,
+any central lift cannot normally generate. α,t algebraic
+integers since trace polynomial monic up to sign and RHS
+algebraic integral. Reducing matrix entries mod any odd prime
+ideal gives finite PSL2(F_q) nontrivial X, scalar identity
+persists. Torsion cyclic powers also killed in a nontrivial factor
+quotient (or trivial word). No generic small cancellation
+or residual-finiteness assumption.
+Context https://arxiv.org/abs/0909.3275 .
+
+R9-A12. Exact all-character congruence screen in PGL2 over
+algebraic closure, char≠2,3. For arbitrary W(t), ideal
+I=(W12,W21,W11−W22) in Z[1/6,α,t]/(α²−α+1).
+Proper ideal ⇒ maximal residue finite field (finite-type
+Z[1/6]-algebra Jacobson), nontrivial PSL2 image X, W scalar.
+In particular nonconstant gcd in Q(α)[t] suffices.
+Conversely assume abelian-eligible w (kills C6): any
+nontrivial two-dimensional projective representation of
+the perfect quotient is irreducible; triangular image
+solvable hence would be trivial. X,Y both nontrivial since
+otherwise cyclic. Lift x trace0, y trace1, diagonalize y
+distinct eigenvalues α,1−α. Trace XY^−1 determines x
+diagonal entries; determinant fixes offdiagonal product,
+nonzero by irreducibility. Diagonal conjugation fixes the
+two entries up to equivalence. The matrix family above
+covers this trace parameter and same characters; its
+offdiagonal product after diagonalization equals the fixed
+nonzero value. Therefore I unit iff no nontrivial PSL2
+quotient over algebraically closed fields of char≠2,3
+(for eligible words); decidable ideal membership. Does not
+exclude other finite or infinite quotients. Proper-power
+result independent of eligibility. Exact new witness beyond R8 fixed integer matrix screen:
+word 000011010101011 (A=0,B=1), old W=[[55,−144],
+[−241,631]], offdiag/difference gcd1. Mod13 α=4,t=6,
+new A=[[0,9],[10,7]],B=[[0,10],[9,7]], product exactly I,
+X nontrivial. Exhaustive canonical necklaces under rotations
+and reverse-complement with abelian-eligible weight ±1 mod6:
+lengths9,11,13,15 counts19,63,211,729; old gcd exclusions
+0,3,6,18; variable t tests p=7,13,19,31,37,43 add0,0,0,1.
+Independent exact replay R09-59-variable-character-replay.js
+f6d9bb39f2bf2780888312fde5c6fb02c43ac9cc,
+blob 910bbb64ff19ff85060041d8aa3b6b47626f810e.
+General rank-halving WX59-H1 remains open, no AC root closure.
+Root https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture .
+
+===========================================================================
+#60 — Quantum unique ergodicity
+R9-A09. All-dimensional pinched curvature entropy-DEFICIT
+receiver, improving R7 constant. Compact −b²≤K≤−a²<0,
+flow-ergodic component ω, unstable positive Lyapunov
+exponents λ_j∈[a,b] with multiplicities m_j. Ledrappier–Young
+δ_u=∑γ_j with 0≤γ_j≤m_j, h=∑λ_jγ_j. R7 weak unstable
+plaque projection argument gives ν_ω(E)>0 ⇒ δ_u≤s−1
+for Borel dim_H E≤s. Define D_ω=∑λ_j m_j−h≥
+a(d−1−δ_u), so charging component deficit≥a(d−s).
+Anantharaman–Koch–Nonnenmacher Theorem4:
+∫D_ω≤(d−1)λ_max/2≤(d−1)b/2 for global semiclassical μ.
+Hence ν(E)≤min(1,(d−1)b/[2a(d−s)]) for 1≤s<d.
+No full-carrier dim<d−(d−1)b/(2a). Sharper component
+receiver D_s(ω)=sum of smallest d−s units of positive
+exponents (fractional last multiplicity): deficit minimized
+by allocating γ mass to largest exponents, so integral
+over components charging E of D_s≤(d−1)λ_max/2.
+No assertion each ergodic component itself quantum limit.
+R9-A10. Fine spatial information dimension. Set
+E_s={x:lower local dim_ν(x)≤s}, dim_H E_s≤s by covering
+argument with s+ε then limit. For countably rational s,
+under joint ω,x~ν_ω, lower local dim_ν(x)≥1+δ_u(ω) a.s.
+For arbitrary finite partitions P_ε mesh≤ε, H_ν(P_ε)=
+∫−log ν(P_ε(x))≥∫−log ν(B(x,ε)); Fatou implies
+liminf H_ν(P_ε)/log(1/ε)≥∫ lower local dim≥
+d−(d−1)b/(2a); constant curvature (d+1)/2.
+For surfaces Rivière ∫λ(t−.5)≥0 with t=h/λ∈[0,1].
+Endpoint chord gives λ(t−.5)≤(a+b)t/2−a/2,
+hence ∫t≥a/(a+b); information lower bound≥1+a/(a+b).
+R8 hard full-carrier dim≥1.5 remains separate sharper
+statement for full-support dimension. Sources
+https://arxiv.org/abs/0704.1564 ,
+https://www.imo.universite-paris-saclay.fr/~stephane.nonnenmacher/publis/AnantharamanKochNonnen2009.pdf ,
+https://math.nyu.edu/~lsy/papers/metric-entropy-part2.pdf ,
+https://arxiv.org/abs/0911.1840 .
+No spatial uniformity or spectral rate; exact root asks
+spatial weak QUE for real normalized eigenfunctions (not
+microlocal full lift). No Strong via trivial spectral
+density equivalent reformulation.
+Root https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture .
+
+===========================================================================
+#61 — Paley clique degree-four SOS
+R9-A11. Explicit cyclic matching PSD constraints on R7
+projective relaxed full moment matrix. For p≡1 mod4
+use unordered matching pairs {a,−a}, a∈F_p*/±1, split
+by χ(a)=σ (well-defined), each torsor of
+H=(squares)/±1, |H|=(p−1)/4. Distinct pairs union
+K={a,−a,b,−b} coherent iff χ(a)=χ(b)=σ and
+χ(1−(b/a)²)=σχ(2) (triple signs products
+χ(2a(a²−b²)) and χ(2b(a²−b²))). Cross ratio
+λ=((1−r)/(1+r))², r=b/a modulo±1; replacing r by−r
+reciprocates λ preserving moment; 1−λ square since
+r square. Two circulants diagonal v, offdiag f_σ(r)=y_λ
+if χ(1−r²)=σχ2 else0. Every ψ char H:
+λ_σ(ψ)=v+∑_{r≠1} f_σ(r)ψ(r)≥0 (real by inverse
+symmetry). Thus |∑_{r≠1}χ(1−r²)y_λ ψ(r)|≤
+2v+∑_{r≠1} y_λ ψ(r). O(p) scalar affine necessary
+constraints in addition to corrected Steinberg trace.
+
+R9-A12. EXACT Jacobi-square trace spectrum and capped
+Fourier mass. For coherent K as above
+j_K=1+∑_z χ((z²−1)(z²−r²))
+=∑_t χ(t(t−1)(t−r²))=−a_p(E_{r²}),
+using square preimage count1+χ(t), quadratic sum−1,
+χ(2a)χ(2b)=1. Equal R8 Legendre trace. Extend j(r)
+at1 as −1. Map H→fourth powers u=r². Each ψ
+lifts to η on F_p*, project onto fourth powers
+using quartic character χ4:
+hat j(ψ)=(1/4)∑_{k=0}³ J(ηχ4^k,χ)^2,
+J(A,χ)=∑_u A(u)χ(1−u), all chars extended0 at0.
+Inner u sum A(t)χ(t)J(A,χ) for t≠0, outer
+χ(t(t−1)) yields second same J (χ(−1)=1).
+Hence |hat j|≤p. For g(r)=χ(1−r²), g(1)=0,
+hat g=(1/4)∑ J(ηχ4^k,χ), modulus≤sqrt p.
+Modulating f_σ by any ψ0 leaves positive type, Fourier
+eigenvalues nonnegative total |H|v. Parseval bounds
+|∑ g f_σ ψ0|≤sqrt p v, and by sign support LHS=
+|λ_σ(ψ0)−v|. Thus EVERY matching eigenvalue
+0≤λ_σ≤(1+sqrt p)v; normalized Fourier mass needs at
+least |H|/(1+sqrt p) modes when v>0.
+Global J=(|PSL2|/24)∑_{r≠1}j(r)y_λ by ordered
+coherent triple transport and λ two-to-one r (full
+square group excluding±1, quotient halves; j,y inverse
+invariant). Sum f_++f_− diagonal2v and Fourier cap
+2(1+sqrt p)v. Exact sorted-spectrum LP bound on J:
+|PSL2|/24 times [2v + 2v(1+sqrt p)/|H| times sum
+of largest floor(|H|/(1+sqrt p)) hat j coefficients,
+plus fractional next weighted by remaining mass].
+This strengthens generic max-spectrum bound without
+asserting cancellation of Jacobi phases. No power saving
+yet, and only projective RELAXATION constraints.
+R9-A13. DIRECT original edge-normalized H2 constraint:
+for actual edges e_a={a,−a}, χ(a)=χ2, square scaling
+transitive on matching H. Pair union clique iff χ(1−r)=
+χ(1+r)=χ2. Otherwise w4=0. Principal edge-pair circulant
+with diag1 has offdiag exact affine moment W(r) on this
+support. Here g(r)=χ(1−r²)=1 on support, |hat g|≤sqrt p,
+so every multiplicative eigenvalue 0≤λψ≤1+sqrt p by
+same modulation/Parseval argument. Trace mass must spread
+across at least |H|/(1+sqrt p) modes. Original H2, but only
+centrally symmetric quartet subset. Exact external WX61-H2
+edge-pair PSD scalar power bound unchanged. Root https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique .
+
+===========================================================================
+#62 — R(3,10)
+R9-A11. COMPLETE order5 with F=15 fixed-vertex exclusion
+including internal C5 orbits. Candidate triangle-free
+40 vertices α≤9; 5 moved 5-orbits. Let C count internal
+C5 orbits (others independent by triangle-free circulant).
+Each C5 anticomplete to F. If C≥3, their15 vertices
+have independent5 by R(3,5)=14 and F15 independent5.
+Thus C≤2. Each independent orbit I must touch every
+other I (else independent10), and every C5 (else
+7 plus independent3 in ≥6 fixed nonneighbors).
+Fixed vertices attach to at most one orbit since any
+degree≤9. Attached set B_I independent, anticomplete
+to other20 moved (independent6 by R(3,6)=18), so b≤3;
+b≥2 else F−B_I≥14 independent5. If C=2, ≤3 I attach
+≤9 fixed; ≥6 unattached independent3, all25 moved
+independent7 by R(3,7)=23 ⇒10.
+If C=1, four independent I plus D internal C5.
+ANY three I plus D must have α≤6, since ≥6 fixed
+vertices anticomplete to those orbits supply independent3.
+Normalize D internal step1 via generator and translate
+first star offsets 0∈AB,AC,AD. For independent triples
+nonempty pair masks, 171 normalized triangle-free triples,
+157 with α6. Attach D using shift masks with no adjacent
+positions in C5: {1,2,4,5,8,9,10,16,18,20}; AD contains0.
+Exact 3,520 normalized triangle-free four-orbit configs,
+120 have α≤6 (all6), 3,400 have ≥7 (early cutoff).
+Extend each bad config by fourth independent E,
+0∈AE, nonempty AE,BE,CE, ED cycle mask. Exact triangle
+tests give 6,584 extensions. Enforce α(A,B,E,D)≤6
+leaves254; enforce α(A,C,E,D)≤6 leaves ZERO.
+Thus C1 impossible; C0 excluded R8. All F15 order5
+closed. Independent parent replay matches all counts,
+R09-62-order5-F15-internal-cycle-replay.js
+76a0b13382a2751992e94d52ffde160637af353a,
+blob 48d7addd8ecb51d4338cee56eab12bd13fb4ac36.
+R9-A12. F10 partial narrowing: six moved5-orbits. For
+independent I, b fixed neighbors and r touched moved other
+orbits satisfy b+5r≥22 (residual≤13), b+r≤9 ⇒r≥4.
+Attached B anticomplete ≥20 touched moved vertices, α≥6,
+so b≤3. Missing any orbit impossible: independent missed
+⇒α10; missed C5 ⇒independent7 plus ≥3 fixed nonneighbors
+(10−b≥7). Therefore r=5, b≤2 since other25 α≥7.
+If C≥4 internal cycles, ≥20 vertices α6 + F10 α4 ⇒10;
+if C3, at most3 I attach≤6 fixed, ≥4 unattached α2 +
+all30 moved α8 by R(3,8)=28 ⇒10. Thus C≤2. C2 gives
+four I exactly two fixed neighbors each (otherwise ≥3
+unattached α2); exactly two unattached fixed x,y adjacent.
+For each attached B_i={u_i,v_i}, other25 moved α≥7 ⇒
+F[B_i∪{x,y}] α≤2. B_i independent, x~y, triangle-free
+forces x and y each adjacent to exactly one different member
+of B_i. All F bipartite (neighbors of same x or y independent),
+with x,y edge and four disjoint attached pairs. Remaining
+C0,1,2 F10 cases open. F≤10/free action and arbitrary
+40-vertex candidates open. Primary R(3,10) bounds
+https://doi.org/10.37236/12936 . Exact Lean root nonexistence
+of 40-vertex (3,10)-graph (a graph witness disproof).
+Root https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057 .
+
+===========================================================================
+#65 — Erdős203
+R9-A12. ALL single-new-prime enlargements N0*q at arbitrary
+prime q>13, p≤10^7 now excluded under R4/R8 covering
+mechanisms (N0=4324320), not just small q. First replay same
+R8 128 E masks each q53..199, 31×128=3968 all excluded.
+Every maximum at E=q and anchor opts [0,0,1], worst
+q83 ratio 444094866864/477720603360<1.
+With R8 nine periods, 40 primes q17..199,5120 masks.
+Independent exact replay pinned old152 pool
+https://github.com/veljjanoski/erdos203/blob/master/primes_full_N4324320.json
+blob fc6c51a9191f62de2e7197e7b03f7b13f18cdbd0;
+R09-65-all-E-53-199-replay.js
+b8e24e7bbb6a4e8c5f96db50f21d1d0b7c12613c,
+blob 71a2df272f4f8e799c377d7d87ff72e69dac1414.
+For each prime p≤10^7, g=gcd(p−1,N0), old iff
+2^g=3^g=1 modp. Otherwise iterate distinct prime
+q>13 dividing (p−1)/g. Exactly new gate iff
+2^(gq)=3^(gq)=1 mod p since gcd(p−1,N0q)=gq.
+This enumerates ALL possible q, no q bound needed.
+Exact SPF scan across 664,579 primes: old152, 98,688 q
+with nonempty new pool, 260,174 incidences, max q4,999,523.
+Only q with #new≥q are
+(17,141),(19,120),(23,114),(29,105),(31,113),(37,105),
+(41,102),(43,104),(47,110),(53,94),(59,97),(61,97),
+(67,99),(71,100),(73,99),(79,96).
+All 16 covered R8+R9 weighted replay. Every other q,
+including absent q, has fewer than q new gates.
+Old-only exact allSlope replay at dummy q17 empty new pool:
+all128 E masks excluded, maximum 90654448500/98702604000.
+Dummy slope weight s cancels (both old numerator/denom).
+For actual q>13, old eligibility unchanged by adjoining q|E:
+q coprime to e|N0 and q odd, x changes by unit modulo e,
+T=0 or e/2 invariant. Thus some admissible base fiber not
+covered by old gates for every E, independently q-coordinate.
+In F_q² new gates each single line; #new≤q−1 ⇒
+union≤q(q−1)<q²−1 (even if q|E frees origin).
+R4 arbitrary exponent reduction to reduced mask applies.
+Hence arbitrary SINGLE prime q>13 enlargement period excluded
+at cutoff10^7; no multi-prime enlargement, prime power
+enlargement or unbounded prime size exclusion. Exact parent
+replays R09-65-all-new-prime-counts-replay.js
+67324c24f760b40746b2ca6785a7590fe8c9daf7,
+blob e14833f9cfb1c1879ab8ab90c1b814e06cbc1a5e;
+R09-65-base-only-replay.js
+363712c4cfcc5942645dee98942f56661dd8a6f5,
+blob 902da5a916c3f34a6eaa3cec29f1ae05af98d302.
+Sole external WX65-H1 covering certificate unrestricted.
+Root https://lefttosolve.com/p/Erdos203.erdos_203 .
+
+===========================================================================
+#66 — rational distance
+R9-A12. ALL fixed smooth rational conics have only finitely
+many all-four-rational-distance points (R8 circles, new
+noncircular cases below). Any such point has rational x,y
+by differences of squared distances. Write z=x+iy,w=x−iy,
+degree2 on smooth noncircular conic normalization. For
+nonparabolic, two simple poles at infinity; squared distances
+double poles. f=#critical corner z values (≤2), h=#corners
+on conic. Odd finite z branch roots≥8−2f, ≤h same-corner
+cancellations. Combined branch count B≥5 ensures genus≥2
+in multiquadratic cover as R6; Faltings finite.
+R8 covered 2f+h≤3 and all h4. Remaining:
+f=2: center midpoint critical corner pair, rotate axes along
+pair; conic aX²+bY²=1 diagonal, critical z'=±c0,
+c0²=1/a−1/b. Critical real corners not on conic since
+a c0²=1 would force 1/b=0. Adjacent pair c0=.5,
+other z'=±.5+i; if on conic a/4+b=1 with relation,
+a=12±8sqrt2 impossible rational axes coefficients;
+h=0. If B≤4 then both odd w branches match four z roots
+at off corners. Each off z fiber's two distinct w roots
+would be its two off conjugate values sum −2i; quadratic
+gives sum −2(a+b)/(a−b) z' varying between ±.5+i
+unless a+b=0 (sum0), contradiction.
+Opposite critical corners rotate45°, c0=1/sqrt2.
+Off z'=±i/sqrt2 either both on or neither. If neither and
+branch sets equal, w-root sum0 forces a+b=0; relation
+a=4,b=−4, z'^2+w'^2=1/2, but off z'^2=−1/2 gives
+w'^2=1 not−1/2. If off pair on, b=2,a=1, conic
+u²+2v²=2 with u=x+y−1,v=y−x rational.
+In Q2, negative valuations cannot cancel (even vs odd),
+so u,v∈Z2. Mod2 u even, mod4 v odd. One v±1 divisible4;
+corresponding off-corner squared distance 2−(v±1)²/2≡2
+mod8 impossible square. Exceptional ellipse empty.
+f=1: critical corner cannot lie on smooth real conic
+(isotropic complex tangent not real); h≤3. h≤1 covered.
+h2 odd z,w sets each4 after two same-corner cancellations;
+B≤4 forces equality. Three noncritical labels have degrees
+1,1,2 in undirected simple graph of cross-corner intersections
+(complex conjugation); off-corner must connect to both on.
+WLOG off=(0,0), F=ax²+bxy+cy²+dx+ey+f0.
+If missing critical=(1,1), on=(1,0),(0,1): horizontal
+cross forces e=−b/2,a/4+d/2+f0−c/4=0; vertical
+d=−b/2,c/4+e/2+f0−a/4=0 ⇒a=c,f0=b/4;
+on corners force a=b/4, F∝x²+4xy+y²−2x−2y+1.
+Center(1/3,1/3), diagonal normalized rotated coefficients
+(−9,3), critical along imaginary rotated axis, not (1,1).
+If missing critical=(1,0), on=(0,1),(1,1), vertical
+cross x=−i/2,y=1/2 forces d=−b/2 and
+(c−a)/4+e/2+f0=0. Opposite cross ((1−i)/2,(1+i)/2)
+forces e=a−c+d,f0=(c−a)/2. Thus c=a+b,e=−3b/2,
+f0=b/2; F(0,1)=a,F(1,1)=2a+b/2 give a=b=0,
+all coefficients0 contradiction.
+h3: WLOG missing critical (1,1); f0=0,d=−a,e=−c.
+Odd z,w sets each3; B≤4 needs at least one cross-pair.
+Horizontal (0,0)-(1,0) forces c=b/2,a=−c,
+F∝x²−2xy−y²−x+y, center(.5,0), critical
+z'^2=(1−i)/4≠(.5+i)^2; vertical symmetric.
+Opposite cross between (1,0),(0,1) forces a+c=0,b=0,
+reducible lines. Hence no cross-pair, B≥6.
+PARABOLA: rational normalization z,w polynomial degree2
+(common double pole infinity, direction real nonisotropic);
+four squared-distance pole orders even. Only one finite
+critical z value, f≤1. f0,h≤3 gives B≥5; h4 impossible
+since through square corners F=a(x²−x)+b(y²−y),
+parabola rank one means ab=0 reducible. f1,h≥2
+same linear cross-pair classification yields only
+nonparabolic conics or degeneracy, contradiction. Thus all
+parabolas finite too. All conic statements fixed carrier,
+not uniform bound or arbitrary curve/nonexistence.
+Faltings context: Solymosi–de Zeeuw 2010
+https://link.springer.com/content/pdf/10.1007/s00454-009-9179-x.pdf
+addresses pairwise rational-distance sets, a different condition
+from four fixed square corners. No novelty claim without
+broader literature review. External WX66-H2 coupled integer Pythagorean system still open.
+Root https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem .
+
+===========================================================================
+#67 — tournamenton TAS
+R9-A09. Local-degree logarithmic subdivision theorem, no
+dependence on total skeleton size. Arbitrary finite skeleton
+tree H, m≥2. Choose local L_v≥2 with
+(deg(v)+1)ρ^((L_v−1)/2)/(1−ρ)<1−ρ and
+(deg(v)−1)ρ^{L_v}≤ε=1/100 (<c0/16), ρ=4/π²,
+c0=(1−ρ)²/2 as R8; L_v=O(log(2+deg(v))).
+Each edge uv path length≥L_u+L_v+1, cut leaving spider
+arms≥local L. Normalize boundary messages as R8, signs
+fixed, absolute≤2. Per-parity gauge flips on tree make
+adjacent pieces contributions nonpositive. Nonadjacent i,j
+skeleton distance d≥2 gives each parity contribution≤
+4ρ^{sum_internal L_v} (discard extra d−2 path factor).
+For fixed i, sum weights over paths length d≤deg(i) ε^(d−1):
+each extension at internal v adds (deg(v)−1)ρ^{L_v}≤ε.
+Sum length≥2≤deg(i)ε/(1−ε). Sum all unordered pairs and
+two parities gives upper positive contribution≤
+8(m−1)ε/(1−ε)<mc0/2. Each piece p_i≤−c0.
+Uniform negative p_T(z)≤−mc0/2 for all z∈[0,ρ],
+one fixed near-regular TAS orientation via R3.
+Uniform L for bounded degree independent m; arbitrary
+unbounded local degrees and unequal long arms. Full W open.
+
+R9-A10. NEW Strong via finite tournament checked R2
+and exact PAPER sampling bridge (not a kernel audit).
+#43 external source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture.R2.lean
+blob 77283db55c52499886ab4936a9695176aa67d614;
+checked H1 paths (max degree≤2, no siblings)
+https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture.R2.H1 ,
+exact proof blob 992e151ef8ebdf825921e827b4b6c76fa5108852.
+R2 prune_induction restores sibling leaves with opposite arcs,
+4 homCount(D,G)≤homCount(pruned,G)|W|², normalizes by
+|W|^{|V|}. Sole exact H2:
+for each finite tree T with ∃z degree(z)≥3 and
+∀ distinct a,b and any c, if a has singleton neighborhood
+{c} then b does NOT have singleton neighborhood {c},
+a SINGLE orientation D works for every nonempty finite
+tournament G with homDensity≤(1/2)^|E|.
+Let H2, use R2+H1 to select fixed D for given tree T.
+For tournamenton W, sample N≥|V| iid uniform X_i
+and independent uniform coins per unordered pair, orient
+i→j with probability W(X_i,X_j) (antisymmetry a.e.).
+Each injective φ:V→[N] has expected hom indicator equal
+to product integral defining tournamentonHomDensity(D,W),
+since each unordered edge used once and independent coins.
+Noninjective map contributions≥0. Therefore
+E finite homDensity(D,G_N)≥(N)_{|V|}/N^|V|·t(D,W).
+Finite bound for every random G_N; limit N→∞ with same D
+proves t(D,W)≤2^−|E| for all W. Conversely finite tournament
+G gives equal block step tournamenton, offdiagonal deterministic,
+same-block 1/2; integral includes all hom maps' contributions
+N^−|V| plus nonnegative others, so t(D,G)≤t(D,W_G).
+Exact root theorem orientation before W, integral over unit
+cube matches normalization. Thus single substantive pruned
+branching H2 sufficient and equivalently expressed in
+tournamenton terms. New Strong on PAPER with external
+checked reduction source; no native #67 verification, same
+mathematical residual as #43 (not two independent advances).
+Root https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton .
+
+===========================================================================
+#68 — algebraic absolute normality
+R9-A11. Functional Gaussian limit over exponentially short
+arbitrary frequency windows, stronger than R8 full-character
+scalar CLT. Fix b≥2, α_i with 1,α_i Q-linearly independent.
+Choose diagonal L(N)=o(N), L/log N→∞ so for each fixed
+support/coefficient bound h, nonzero canonical sparse forms
+Λ=∑ c_(i,n) α_i b^n,n≤2N satisfy ||Λ||≥b^−L/8,
+by R5 p-adic separation + diagonal. Digit blocks
+A_i,n=floor(b^L{b^n α_i}), n≤N. Nonzero canonical vector
+⇒||∑c A/b^L||≥(1/2)b^−L/8.
+Uniform random integer r in ANY interval of length
+R≥b^(L/2); geometric progression mean
+|E exp(2πir∑c A/b^L)|≪b^(L/8)/R≪b^−3L/8.
+All noncanonical collisions in fixed mixed moments negligible
+O_h(N^h b^−3L/8) uniformly in window position.
+Canonical collisions balanced powers dominated by distinct
+labels/permutations giving phase1 exactly; carry exceptions
+O(M^(h−1)), unequal powers O(M^min) as R8.
+For disjoint label subsets J_j of size~c_j N, dominant
+matches stay within same subset, independent complex Gaussian
+variance c_j. Partial-sum processes
+S_i,N(t)=N^−1/2 ∑_{n<floor Nt} exp(2πir A_i,n/b^L),
+linear interpolation. Finite-dimensional limits independent
+standard complex Brownian across i. Tightness:
+fourth moment of any length K interval ≤C K²+
+O(K^4 b^−3L/8)≤C'K². Normalized grid increments ≤C|t−s|²
+as fourth moment. Interpolation tiny intervals δ≤1/N
+fourth bound N²δ^4≤δ² (split at grid endpoints Minkowski).
+Kolmogorov criterion gives tightness in C([0,1],C^d).
+Same result for r uniformly varying with prescribed low
+j digits r≡r0 mod b^j, 0≤j≤L/2: orthogonality modulo
+b^(L−j), equality of floors requires
+||∑c α_i b^(n+j)||≤h b^−(L−j), ruled out by separation
+at n+j≤2N unless canonical vector zero. Equal canonical
+distinct-label collisions phase1 regardless r0.
+Uniform over frequency windows or prescribed residues,
+not a statement at a fixed nonzero Weyl frequency.
+Primary https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf .
+External WX68-H3 primitive-base irrational algebraic
+integer normality still open. Root
+https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal .
