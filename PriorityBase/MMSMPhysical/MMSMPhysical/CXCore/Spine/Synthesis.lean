@@ -650,9 +650,11 @@ private theorem wholeCoreComplete (d : ℕ) : CompleteSpace (WholeCore d) := by
 theorem wholeComplete (n : {n : ℕ // 2 ≤ n}) : DataComplete (n, .wholeSpace) := by
   intro h
   let X := ModifiedNSE.Euclidean.Space n.val
+  let F : WholeCore n.val →ₗ[ℝ] 𝓢(X,X) :=
+    (DomainFrechetIsomorphism.solenoidalSchwartz n.val).subtype
+  have hF : IsUniformInducing F := ⟨rfl⟩
   letI : IsUniformAddGroup (WholeCore n.val) :=
-    IsUniformAddGroup.comap (u := inferInstanceAs (UniformSpace 𝓢(X,X)))
-      (DomainFrechetIsomorphism.solenoidalSchwartz n.val).subtype
+    IsUniformInducing.isUniformAddGroup F hF
   change @CompleteSpace (WholeCore n.val)
     (IsTopologicalAddGroup.rightUniformSpace (WholeCore n.val))
   rw [IsUniformAddGroup.rightUniformSpace_eq (G := WholeCore n.val) (u := inferInstance)]
