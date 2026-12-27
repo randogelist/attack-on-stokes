@@ -841,3 +841,15 @@ globs = [
 name = "SCBGoal01"
 roots = []
 globs = ["SCBGoal01.Spine.Obstruction", "SCBGoal01.main"]
+
+# Opt-in joint endpoint with the PNorm machine model and Goal 01.
+[[lean_lib]]
+name = "SCBGoal02"
+roots = []
+globs = [
+  "PNorm.Spine.Classes",
+  "SCBNativeJoint",
+  "SCBGoal02.Spine.Drift",
+  "SCBGoal02.Spine.UniformGap",
+  "SCBGoal02.main",
+]
