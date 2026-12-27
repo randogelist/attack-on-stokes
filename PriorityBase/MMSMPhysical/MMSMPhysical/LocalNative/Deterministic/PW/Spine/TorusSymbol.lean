@@ -307,8 +307,9 @@ theorem lap_coeff_native (a : physicalSpace d) (i : Fin d) (k : Mode d) :
       -(((lattice d).ρ k ^ 2 : ℝ) : ℂ) * Physical.coeff a.val k i := by
   have hr : (((lattice d).ρ k ^ 2 : ℝ) : ℂ) =
       4 * (Real.pi : ℂ)^2 * (Primes.squaredRadius k : ℂ) := by
-    rw [radius,show (latticeSq k : ℝ) = Primes.squaredRadius k by
-      simp [latticeSq,Primes.squaredRadius]]
+    have hs : (latticeSq k : ℝ) = Primes.squaredRadius k := by
+      simp [latticeSq, Primes.squaredRadius]
+    rw [radius, hs]
     ring
   rw [hr,lapMap,map_sum]
   simp only [haarCoefficient_eq,coefficient_jetMap,←Finset.sum_mul]
@@ -341,8 +342,8 @@ theorem lower_coord (hd : 2 ≤ d) (k : Mode d) (i : Fin d)
     {z : (lattice d).X} (hz : z ∈ (lattice d).smoothCore) :
     coordinate k i (twice (lattice d) z) =
       outputWeight d (lattice d).bessel k • Physical.coeff (torusVelocity z) k i := by
-  have hc : Physical.coeff (torusVelocity z) =
-      fun l j => coefficients (lattice d) z l j := reconstructed_coeff (TorusOrders.constraint hz)
+  have hc : Physical.coeff (torusVelocity z) k i = coefficients (lattice d) z k i :=
+    congrFun (congrFun (reconstructed_coeff (TorusOrders.constraint hz)) k) i
   have he : (twice (lattice d) z).val k = ((lattice d).bessel k)⁻¹ ^ 2 • z.val k :=
     Measure.ae_count_iff.mp (Orbit.lowerN_ae (M := lattice d) 2 z) k
   change (twice (lattice d) z).val k i = _

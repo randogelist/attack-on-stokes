@@ -26,8 +26,8 @@ private theorem torus_coordinate_twice {z : (lattice d).X}
     (hz : z ∈ (lattice d).smoothCore) (k : Mode d) (i : Fin d) :
     coordinate k i (twice (lattice d) z) =
       twiceScale k • Physical.coeff (torusVelocity z) k i := by
-  have hc : Physical.coeff (torusVelocity z) =
-      fun l j => coefficients (lattice d) z l j := reconstructed_coeff (TorusOrders.constraint hz)
+  have hc : Physical.coeff (torusVelocity z) k i = coefficients (lattice d) z k i :=
+    congrFun (congrFun (reconstructed_coeff (TorusOrders.constraint hz)) k) i
   have he : (twice (lattice d) z).val k = ((lattice d).bessel k)⁻¹ ^ 2 • z.val k :=
     Measure.ae_count_iff.mp (Orbit.lowerN_ae (M := lattice d) 2 z) k
   change (twice (lattice d) z).val k i = _
