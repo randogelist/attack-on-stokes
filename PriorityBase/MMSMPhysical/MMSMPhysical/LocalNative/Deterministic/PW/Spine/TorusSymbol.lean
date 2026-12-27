@@ -319,7 +319,7 @@ theorem lap_coeff_native (a : physicalSpace d) (i : Fin d) (k : Mode d) :
   rw [Finset.mul_sum,←Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro j _
-  simp [multiplier,PhysicalFourierSynthesis.derivativeSymbol]
+  simp [AttackOnStokes.Bridges.D2_TORUS.multiplier, PhysicalFourierSynthesis.derivativeSymbol]
   ring_nf
   simp
 
