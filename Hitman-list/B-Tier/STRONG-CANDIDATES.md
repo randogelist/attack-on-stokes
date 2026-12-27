@@ -1,12 +1,12 @@
 # Strong / StrongStrong candidate identification
 
-27 December 2026, 02:00 CET. 40 Strong candidates (21 paper-level; 19 externally checked one-WX reductions); 0 StrongStrong. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
+27 December 2026, 02:15 CET. 40 Strong candidates (21 paper-level; 19 externally checked one-WX reductions); 0 StrongStrong. Simon's promotion criterion: exactly one substantive unresolved WX after discharging the remaining steps and bridges. Do not count open conjunctions as one WX. A paper reduction is not a Lean certificate, and a one-WX result is not a claim that the residual is easy. No A-Tier promotion on this basis.
 
 **StrongStrong (BX full closure):** zero unresolved substantive WX obligations; a complete paper proof of the exact root with every bridge discharged, including all arithmetic and analytic carrier existence. Established literature may be used only with a faithful statement, applicable hypotheses and explicit proof of attachment. Unverified or conjectural CX inputs do not count as closure. Distinguish unconditional paper closure, closure relative to an explicitly named conjectural input (not StrongStrong), and native kernel-certified A-Tier. Restricted subcases do not qualify for the full root.
 
 ## StrongStrong candidates — full BX closure
 
-No exact full-root BX closure confirmed in the round 8 ninth-batch screen. Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
+No exact full-root BX closure confirmed in the complete round 8 screen (91/91 eligible). Review the existing derivations and each new batch for zero-WX proofs; record proof links, scope, literature dependencies and remaining formalization work (if any). Prioritize these for preLean planning, without autonomous CI or external publication.
 
 ## Paper-level one-WX candidates
 
@@ -68,6 +68,6 @@ None independently verified by this screen. Review the remaining active B-Tier c
 
 ## Excluded from promotion
 
-#100 BSD over arbitrary number fields retains H2 continuation, H3 weak rank and H4 strong coefficient, plus native transfer. R6 matches the externally audited all-field Sha theorem at classical paper semantics via the local kernel comparison, not native Lean. R7 completes restricted rank-zero CM literature normalization and S3 prime-to-3 transfer; not general root.  A single bundled hypothesis would not qualify. #81 archived for a literal-root proof file on upstream main, with known fidelity defect; it is not an intended-mathematics closure. Other registry entries require individual review; this list is not an exhaustive audit.
+#100 BSD over arbitrary number fields retains H2 continuation, H3 weak rank and H4 strong coefficient, plus native transfer. R6 matches the externally audited all-field Sha theorem at classical paper semantics via the local kernel comparison, not native Lean. R7 completes restricted rank-zero CM literature normalization and S3 prime-to-3 transfer. [R8](R08-100.txt) generalizes H2 transport to cyclic towers and selected nonnormal mixed extensions, provides exact cyclic-tower S4 obstruction, extends integral transfer to generalized dihedral groups of odd abelian kernel, and proves general trace-regulator decomposition; not general root.  A single bundled hypothesis would not qualify. #81 archived for a literal-root proof file on upstream main, with known fidelity defect; it is not an intended-mathematics closure. Other registry entries require individual review; this list is not an exhaustive audit.
 
 Every 15-minute research cycle checks newly developed chains; maintain candidates with new evidence, explicitly archive invalidated or closed entries. 
