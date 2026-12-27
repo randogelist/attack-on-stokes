@@ -1,0 +1,69 @@
+name = "PriorityBaseMMSMGaussianFinal"
+defaultTargets = ["MMSMGaussianFinal"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "BTierLeanTreeMirror"
+srcDir = "../../B-Tier-Lean-Tree-Mirror"
+roots = []
+globs = [
+  "BTierLeanTreeMirror.MMSM.Action",
+  "BTierLeanTreeMirror.MMSM.CappedTightness",
+  "BTierLeanTreeMirror.MMSM.Common",
+  "BTierLeanTreeMirror.MMSM.FiniteTrace",
+  "BTierLeanTreeMirror.MMSM.Frontier",
+  "BTierLeanTreeMirror.MMSM.PrefixTightness",
+  "BTierLeanTreeMirror.MMSM.Window",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.CoverLogicCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.InducedCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.LimitCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MassExtensionCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureAECore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureMassCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.NormalizedMassCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.OuterConstructorCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.OuterNullCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.ProbabilityMass",
+  "BTierLeanTreeMirror.NativeImports.Nativizer02.SeriesCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.ENNRealCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.MeasurableSetCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.SigmaPredicateCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.FiniteTraceCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow",
+  "BTierLeanTreeMirror.NativeImports.Nativizer05.NullPredicateCore",
+  "BTierLeanTreeMirror.NativeImports.SmallIdentities.ScalarOrder",
+  "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Certificates",
+  "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Core",
+  "BTierLeanTreeMirror.QUANTUM_EXCLUSION.MMSMBridge",
+  "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Measure",
+]
+
+[[lean_lib]]
+name = "GGHGaussianEmporer"
+srcDir = "../GGHGaussianEmporer"
+roots = []
+globs = [
+  "GGHGaussianEmporer.Spine.Algebra",
+  "GGHGaussianEmporer.Spine.Cutoff",
+  "GGHGaussianEmporer.Spine.Dyadic",
+  "GGHGaussianEmporer.Spine.Mass",
+  "GGHGaussianEmporer.Spine.Observation",
+  "GGHGaussianEmporer.Spine.Rotation",
+  "GGHGaussianEmporer.main",
+]
+
+[[lean_lib]]
+name = "MMSMGaussianFinal"
+roots = ["MMSMGaussianFinal.main"]
+globs = ["MMSMGaussianFinal.+"]
