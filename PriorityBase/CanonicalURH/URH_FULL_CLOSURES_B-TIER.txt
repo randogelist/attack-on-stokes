@@ -1,0 +1,3424 @@
+URH_FULL_CLOSURES
+LEFTTOSOLVETEST  ·  attack-on-stokes  ·  main  ·  27 December 2026
+B-Tier  ·  mathematical derivations  ·  no new Lean verification
+
+WX01 UPDATE   ·   BX39–BX47
+
+!!  The even local powers in (91) have total squared window norm
+    Oπ(L³) in every rank and field, below the L⁴ threshold. Over
+    a Galois field this extends to all even rational exponents a,
+    including even residue degrees. The proof uses the two factors
+    of a Rankin product at Re s>1 and the arithmetic averaging in
+    (100). It does not assume the standard cuspidal RH estimate.
+
+    First-prime gaps ≤L⁵/(log L)^9 contribute Oπ(L⁴/log L) in
+    absolute value. For a≥2 the gaps in BX40 contribute o(1).
+    On the finite Artin input the full sum is ≤Oπ(L^(5/3)) for
+    the examples of BX33. For arbitrary rows (95) still falls
+    short of the desired L⁴ upper bound.
+
+    The remaining equivalent test is (110). After the fixed field
+    transfer of BX46, ranks 1–5 need only first rational primes
+    when the normal closure is solvable over the base field.
+    General rows still require the terms specified in BX47.
+    The missing signed bound has not been derived from M149.
+    WX01 and WX02 both remain open.
+
+WX01 UPDATE   ·   BX31–BX38
+
+!!  CORRECTION: For the full (75) task under B149 it suffices to
+    bound pairs of distinct rational primes p,p' with the SAME
+    exponent a<n²+1. Both powers must be 1 modulo one specified
+    growing Q and must satisfy |log(p/p')|<exp(−L^(1/3))/a.
+    The weights are given in (81)–(83) and (89). No Laguerre
+    polynomials occur in this test. The new exponent in (90) equals
+    the original Herglotz exponent 2β★−1. The proof in BX36
+    prevents a fixed off-line zero from disappearing in the moving
+    progression even when the new twists have additional zeros.
+
+    For a Galois base the original grouped diagonal has an explicit
+    asymptotic (79). Equation (80) gives the sign alternative.
+    BX33 proves (75) for actual examples in ranks 2 through 6 with
+    the separate finite Artin input. Its optional extension to
+    symmetric powers of all ranks assumes the estimate in [16].
+
+    The outstanding inequality (91) asks for P_same(L)≤L⁴ at
+    arbitrarily large L on each remaining row. It is not proved
+    by the localization. WX01 and WX02 both remain open.
+
+WX01 UPDATE   ·   BX24–BX30
+
+!!  The same exponent 2β★−1 is obtained in (73) by a positive sum
+    of finite, untwisted prime-power expressions. At every rank the
+    powers stop at n²+1. The proof uses real anchors and a phase
+    in the polynomial coefficients, without twisting the row.
+    The fixed-row diagonal is of exact order N³. Any failure of
+    the line property forces eventual exponential growth in N⁵.
+    The unresolved correlation in (75) involves distinct rational
+    primes only. This is a reduction on paper, not a proof of (75).
+
+    The literal first moment in (55) agrees with Dπ to better than
+    square-root accuracy. For Dπ itself, (60) gives an unconditional
+    saving over X. For the negative mass, all heights above
+    X^((1−2/A)/3) log(2X)^(2/3) cost Oπ(√X) by (63). The retained
+    low zeros still prevent a proof of the required bound from M149.
+    WX01 and WX02 both remain open.
+
+WX01 UPDATE   ·   BX15–BX23
+
+!!  For each rank, most of a specified finite family of moving
+    twists satisfy a square-root estimate with logarithmic loss,
+    simultaneously over the whole testing interval. See (35) and
+    (41). The original untwisted term is exactly the one missing
+    from that estimate, as equation (42) shows.
+
+    One first-prime statistic over cyclic extensions detects the
+    remaining obstruction. Either a proportion tending to one
+    succeeds, or the successful proportion decays faster than any
+    inverse power in the sampling scheme of (54). For each row a
+    lower bound of 1/X at arbitrarily large X would suffice. Proving
+    this lower bound for all rows is still WX01.
+
+    BX21 gives an obstruction to direct transfer by bounded-cost
+    mixtures of rational rows. BX22 records the finite-order,
+    infinite-order and elliptic-curve literature inputs separately.
+    These paper results have not undergone Lean verification.
+
+RESULT
+
+Use the genuine arithmetic families specified below. Write β★ for the
+supremum of the real parts of nontrivial standard cuspidal zeros in
+unitary coordinates, over all ranks and all number fields. The single
+matrix H★ in BX08 uses finite-place coefficients and local normalizations.
+No zero appears in its definition. For integer X → ∞,
+
+    lim log(1+E★(X))/log X = 2β★−1.                                  (1)
+
+    CX_RH17  ⇔  liminf E★(X)/log X < ∞
+              ⇔  liminf log(1+E★(X))/log X = 0
+              ⇔  E★(X) ≤ (2√log X + 3)² for every integer X ≥ 2.       (2)
+
+The ratio E★(X)/log X has a finite, strictly positive limit on CX_RH17.
+It tends to infinity if CX_RH17 fails. The coefficients in (1) use the
+negative part of a first Riesz mean in place of the Möbius coefficients
+of the Dirichlet theorem. The same dyadic matrix model, off-diagonal
+observation and energy weights work.
+
+CORRECTION: One estimate suffices for the three line problems 09, 10
+and 17. The degree-one sector and signed induction give
+
+    CX_RH17  ⇒  CX_RH10  ⇒  CX_RH09.                                 (3)
+
+For D4 suppose a signed match of the good Euler products is available,
+paired with its dual. Meromorphic continuation then follows. The
+prescribed functional equation is equivalent to a finite comparison
+of local data. Under (2) the remaining full zero test is a boundary
+multiplicity comparison. For the D4 scope of the fixed registry,
+
+    the energy bound in (2) ∧ universal BX12 certificates
+        ⇒ CX_RH09 ∧ CX_RH10 ∧ CX_RH17 ∧ CX_MOTIVIC_COMPLETION
+           ∧ CX_RH19 ∧ URH.Statement.                                (4)
+
+BX14 gives the equivalent one-sided test (33) at fourth-power
+orders of finite differences of the M149 real samples. In fact
+any fixed positive integral power sequence suffices.
+
+The energy estimate and the universal construction remain open. (1)–(4)
+are reductions. No claim is made that M149 proves the estimate, that
+every motive has an automorphic realization, or that a native Lean
+declaration has been constructed for the fixed registry.
+
+INDEX AND DEPENDENCIES
+
+  BX01  Arithmetic meaning and exact scope of M149             AX01–03
+  BX02  Algebraic Weil reduction and converse                  BX01, CL1
+  BX03  Rank-one reduction to one tower                       CL1
+  BX04  Reduced cuspidal spectrum with the same abscissa      BX03, CL2
+  BX05  A zero-independent upper majorant                     CL3
+  BX06  Exponential lower bound at every large cutoff         BX05
+  BX07  Integer observations and a single row                 BX05–06
+  BX08  One Herglotz matrix for the full cuspidal sector       BX04–07
+  BX09  Sharp logarithmic behavior and attainment             BX05, BX08
+  BX10  Good-prime matching and the finite FE test             CL3, AX02
+  BX11  Orders, the endpoint test and a counterexample         BX10, CL3
+  BX12  Arithmetic certificate and the five implications      BX01–11
+  BX13  Exact remaining implication from M149                 BX08, BX12
+  BX14  Even real samples and fourth-power differences       BX05–06, AX01
+
+  BX15  M149 normalization and Rankin–Selberg bounds          BX04–05, CL3
+  BX16  Cyclic Kummer sampling and uniform residue pairs       BX15, [3]–[4]
+  BX17  Uniform estimates for the moving twists              BX15–16
+  BX18  The untwisted term under cyclic base change           BX17, CL2
+  BX19  First-prime sums on a single cyclic extension         BX15–17
+  BX20  Necessary and sufficient frequency of success         BX07, BX13, BX19
+  BX21  Obstruction to bounded-cost transfer                  BX05, CL1–3
+  BX22  Actual subfamilies from external inputs               BX05, [5]–[8]
+  BX23  Polynomially rare success suffices                    BX19–20
+
+  BX24  Exact first moment bias and centered moment bound     BX15–16, BX19–23
+  BX25  Estimate for the original untwisted mean              BX05–08, [9]–[10]
+  BX26  Square-root error for a finite sum over zeros         BX07, BX24–25
+  BX27  Finite polynomial test with the main pole removed     BX04–05, BX15
+  BX28  Exact order of the diagonal                           BX24, BX27
+  BX29  Eventual sign and distinct-prime reduction            BX07, BX27–28
+  BX30  Real anchors recover the Herglotz energy exponent     BX08, BX27–29
+
+  BX31  Absolute removal of powers and of far pairs           BX24, BX27–28
+  BX32  Asymptotic and sign over a Galois field               BX24, BX28–29, [12]
+  BX33  Explicit rows satisfying the distinct-prime bound     BX04, BX32, [13]–[17]
+  BX34  One progression and short intervals                   BX24, BX31
+  BX35  Upper bound by a log-derivative integral              BX05, BX25, BX34
+  BX36  Exact exponent for one moving class                   BX27–30, BX34–35
+  BX37  Same rational exponents and the universal test        BX04–05, BX34–36
+  BX38  Quantitative result for the first primes              BX24, BX31, BX36–37
+
+  BX39  Universal estimate on the actual schedule (81)        BX24–25, BX34, [18]
+  BX40  Power saving on sparse rational norms                  BX24, [2], [12]
+  BX41  Absolute small-gap estimate at first primes           BX24, BX40
+  BX42  Character averages separating every exponent          BX34–35, [19]
+  BX43  Factor estimate to the right of one                    BX35, [2], [12], [20]
+  BX44  All even local powers                                  BX31, BX42–43
+  BX45  Even residue degrees via Asai factors                  BX42–44, CL2
+  BX46  Fixed tower removing small odd residue degrees         BX04, BX31, BX45
+  BX47  Remaining signed sum and actual cases of (91)          BX33–38, BX39–46
+
+  WX01  Establish the energy estimate from the permitted base.
+  WX02  Construct the BX12 certificate on every required D4 pair.
+
+These are two tasks for the sufficient route (4). No independence or
+minimality claim is intended. Other project files keep their WX lists.
+
+BX01   ARITHMETIC MEANING
+
+AX01  Write B149 for blank-input nonhalting at M149.blank_iff_grh.
+      Use the project identification with all-level Dirichlet GRH.
+      UnitaryTwists.rational_iff specializes general Hecke syntax to
+      Dirichlet characters and their imaginary norm twists. Over ℚ
+      every continuous unitary idèle class character has this form.
+      Imprimitive factors have zeros only on Re s=0 and so do not
+      affect the open-strip statement. Hence the rational sector is
+      equivalent to B149. The project separately derives M149.nonhalting
+      from the imported LFunction_eq_zero_re. The recorded proof of
+      the reverse implication from nonhalting to Dirichlet GRH lists
+      the standard three Lean axioms. The other direction uses the
+      additional native_decide trust assumption from the bounded
+      check. The compact GRH proof itself is listed with the standard
+      three. These are existing project records, not a fresh audit.
+      To use Dirichlet GRH as input one can bypass the machine entirely.
+
+AX02  Use URH_CANONICAL_REGISTRY_B-TIER.txt, BX01–12. The intended R★
+      contains D1 zeta, Dirichlet and all unitary Hecke characters,
+      D2 finite-image Artin data, D3 all unitary cuspidals, including
+      rank one, with their finite isobaric sums, and D4 M_geom.
+      D4 retains the prescribed Chow realizations, both orientations,
+      local polynomials at all places, root numbers and conductors.
+      The unitarized variable is s=u−w/2, where u is arithmetic.
+      Λ=Q^(s/2) Γ L denotes the meromorphic completion before clearing
+      any pole. A positive order in 0<Re s<1 is a registry mark.
+
+AX03  CompletedFamily.UnitaryRH includes nonemptiness and weight zero.
+      CompletedFamily.ZeroLine uses all regular zeros at Re u=(w+1)/2.
+      CX_RH09 here uses semisimple algebraic global Weil parameters,
+      unitarized by pure weight, with sums in the unitary convention.
+      CX_RH10 is the strip test on all unitary Hecke characters.
+      CX_RH17 uses standard completed cuspidal L-functions for GL_n,
+      n≥1. CX_RH19 uses the genuine completed geometric family, all
+      regular zeros. CX_MOTIVIC_COMPLETION names existence of the
+      meromorphic continuations with the prescribed dual equations.
+      This last label denotes a paper obligation. The Tate unit and
+      trivial character witness nonemptiness. All-family claims require
+      actual indexing coverage. A common Lean predicate on two different
+      carriers provides no transfer.
+
+      Native01To08Arithmetic proves conditional adapters. With the
+      separate finite-sector input of Native01To08_B-TIER.txt one can
+      omit the finite-order rows below. The present proof keeps these
+      rows, so does not depend on importing that external proof.
+
+BX02   ALGEBRAIC WEIL AND DEGREE ONE
+
+Every unitary Hecke character occurs in degree one of D3. The standard
+degree-one gamma factors are finite and nonzero in the open strip.
+Thus CX_RH17 implies CX_RH10. For degree one the functional equation
+and Hecke nonvanishing at the right edge give the completed line
+assertion from the strip assertion, including pure norm twists.
+
+Let AH be the line assertion for the unitary normalizations of algebraic
+Hecke characters over all number fields. Then
+
+    CX_RH09 ⇔ AH,                 CX_RH10 ⇒ AH.                      (5)
+
+For the forward implication take rank one. Conversely decompose into
+irreducibles. By induction from a primitive parameter and the structure
+theorem for primitive Weil parameters, a piece is induced from a
+finite-image representation tensor a character. Before normalization
+the latter is algebraic, since finite image is trivial on the connected
+archimedean part and restriction contains the inducing data. Apply
+Brauer to the finite-image piece. The projection formula tensors each
+one-dimensional term by the pullback of that character under the
+corresponding norm. Finite twists and restriction preserve algebraicity.
+
+Artin formalism gives the completed function as a signed product of
+these normalized Hecke completions up to a nonvanishing exponential.
+Use the induction law at ramified places too. On the open strip orders
+add with integer multipliers. A positive order implies a positive order
+in some positive-multiplicity factor, because all factors are holomorphic
+there. AH puts that point on the line. No division at a zero is used.
+
+For Re s≥1 use nonvanishing for irreducible unitary Weil parameters,
+with only the norm-character pole exception (CL1). At these points
+the unitary archimedean factors are regular and nonzero. A sum of
+such pieces cannot acquire zeros there. Apply the functional equation
+to the dual for Re s≤0. Equivalently, at a possible norm pole the net
+pole multiplicity is the dimension of invariants after the matching
+norm twist by Frobenius reciprocity. This is a zero statement. It
+does not establish Artin holomorphy.
+
+BX03   ONE TOWER FOR ALL OF RANK ONE
+
+Fix a nested sequence E_j of finite Galois extensions of ℚ containing
+i. At each step adjoin the splitting field of the next integer
+polynomial in an enumeration, and the Hilbert class field of E_j,
+taking the normal closure over ℚ. The union is the algebraic closure.
+
+For every finite Galois extension E/K and unitary character χ of K,
+and every z in the open strip,
+
+    ord_z L_E(χ∘N_E/K) ≥ ord_z L_K(χ).                                (6)
+
+Indeed for G=Gal(E/K) define the virtual character
+Θ=Σ_ρ ord_z L_K(χ⊗ρ) χ_ρ over irreducible representations ρ of G.
+These are integral meromorphic orders by Brauer and Hecke theory.
+For a cyclic subgroup C and a character λ of C, induction and the
+projection formula give
+
+    ⟨Res_C Θ,λ⟩ = ord_z L_{E^C}((χ∘N_{E^C/K}) λ) ≥ 0.
+
+Thus the restriction to each cyclic subgroup is an actual character.
+In particular |Θ(g)|≤Θ(1) by taking the subgroup generated by g.
+The regular representation gives Θ(1)=ord_z L_E(χ∘N_E/K). Averaging
+over G gives ⟨Θ,1⟩=ord_z L_K(χ), which proves (6).
+
+Remove the scalar norm twist of χ, translating zeros vertically.
+At each finite ramified v the character on units has finite image.
+Extend that restriction to K_v^× by assigning 1 to a uniformizer.
+Local reciprocity gives a finite abelian extension killing the extended
+character on norms. By approximation of a primitive polynomial and
+Krasner's lemma realize that extension at a place of a number field
+over K. Include the normal closures for the finitely many v in E_j.
+Galois conjugacy gives the required inclusion at every place above v.
+Norm transitivity on units kills the original ramification. Previously
+unramified places stay unramified. Scalar normalization is preserved.
+
+For each j take one everywhere finite-unramified character of E_j per
+realized normalized infinity type. Test its norm pullback to E_{j+1}.
+The choice is immaterial. Two such characters of the same type differ
+by a class group character killed on norms from E_{j+1}. Thus by (6)
+every real part of an original strip zero occurs in this test list.
+All test entries are actual GL₁ data. This proves equality of the sets
+of real parts, even if one keeps only a cofinal set of levels. The
+same argument restricts to the normalized algebraic subclass.
+
+The list is countable. After scalar normalization the angular powers
+at complex places are integral. For fixed angular powers the log-unit
+relations give an affine translate of a dual lattice of real exponents
+in the trace-zero hyperplane, if any solution exists. Type zero leaves
+only the zeta function after the additional lift. Nonzero normalized
+types cannot be trivialized by a finite norm extension, since the norm
+at infinity has surjective differential. There is no deduction of
+these rows from rational twists here.
+
+BX04   THE HIGHER-RANK LIST
+
+For n≥2 keep only unitary cuspidals satisfying all four restrictions.
+
+  (i)   The field contains i.
+  (ii)  The positive scalar part of the central character is trivial.
+  (iii) At every finite place r_v(I_v)=1 in the Weil–Deligne parameter.
+        N_v may be nonzero. Sphericality is not required.
+  (iv)  The representation remains cuspidal after every finite tower
+        of cyclic prime-degree base changes.
+
+Together with BX03 these form a countable list R of rows. Use the
+separable cuspidal space modulo the positive scalar center as in the
+registry record. Distinct unitary classes have orthogonal irreducible
+summands. The fields and ranks are countable. This is a mathematical
+enumeration, with no assertion of effective decidability.
+
+For a cyclic prime-degree step E/K, Arthur–Clozel base change is an
+isobaric sum of unitary cuspidals. Outside finitely many factors,
+
+    L_E(BC π) = ∏_{η∈Gal(E/K)^} L_K(π⊗η).
+
+Here η ranges over the character group. This follows at each unramified
+place by grouping the roots of unity of the Frobenius action. On
+Re s>1/2 the removed local factors are regular and nonzero by CL3.
+So are the gamma factors. The trivial twist occurs and no factor has
+a pole in the strip. A right-strip zero persists in some constituent.
+It suffices to work on the right, since reflection in the completed
+equation preserves the family and handles the left.
+
+Fix a real part σ in (1/2,1) occurring anywhere. Choose a cuspidal
+occurrence of minimal rank among all number fields. It cannot split
+after any such tower. At the first split the preceding argument would
+give the same σ in smaller rank. Rank one is handled by BX03. Otherwise
+first adjoin i if necessary. At a finite place kill the finite inertial
+action by a finite Galois extension of the local field. Indeed choose
+an open normal subgroup of the absolute Galois group meeting inertia
+inside the open kernel there. Finite local Galois groups are solvable
+by the wild, tame and residue filtration. A subnormal series gives
+cyclic prime-degree steps.
+
+Realize each step at all current places over the selected place by
+the prime-degree Grunwald–Wang theorem. At each stage use the actual
+current completions. Repeat at the remaining bad places. Previously
+trivial inertial action remains trivial by restriction, and no new bad
+places arise from an unramified parameter. Local compatibility of cyclic
+base change with restriction gives (iii). The representation still
+satisfies (iv) by minimality. Remove the scalar central character by an
+imaginary determinant twist, which preserves these properties and σ.
+The converse inclusion is automatic. In particular
+
+    β★ = sup_{π∈R} βπ,       βπ = sup_{Λπ(ρ)=0} Re ρ.                 (7)
+
+Every βπ is between 1/2 and 1, using the usual symmetry and existence
+of completed zeros. Existence also follows from the order-one
+factorization in CL3. A finite zero set would give an exponential
+times a polynomial, contradicting the σ log σ growth of the gamma
+product on the positive real axis. No general nonsolvable GL_n base
+change or general functoriality is required.
+
+BX05   A MAJORANT FROM LOCAL DATA
+
+Fix a row π∈R. Write d=n[K:ℚ], δ=1 for the trivial degree-one character
+and 0 otherwise. Complete using Γ_R factors with shifts ν_1,…,ν_d,
+splitting Γ_C(z)=Γ_R(z)Γ_R(z+1). Write θ<1/2 for the nonnegative
+exponent in CL3. Thus Re ν_j≥−θ and |α_{v,j}|≤q_v^θ with q_v=Nv.
+Local parameters at ramified places are included, padded by zeros.
+Define
+
+    b(v,k) = (log q_v) Σ_j α_{v,j}^k,        k≥1,
+    Dπ(x) = Re Σ_{q_v^k≤x} b(v,k)(1−q_v^k/x) − δ x/2,       x≥1,
+    Zπ = 3δ/2 + (log Q)/2 + Σ_j |(Γ_R'/Γ_R)(2+ν_j)| + 8d,
+    Cπ = 1 + 8d + 48(Zπ+2d) + 14δ.                                  (8)
+
+Then
+
+    |Dπ(x)| ≤ Cπ x^βπ.                                                (9)
+
+Here is a proof including uniform constants. Let
+Ξ(s)=(s(s−1))^δ Q^(s/2) Γ(s) L(s). Its order-one product is over the
+nontrivial completed zeros ρ, repeated with multiplicity. Write h_a(s)
+=1/(s−a)−1/(2−a). Put p_{j,k}=−ν_j−2k for k≥0. Taking logarithmic
+derivatives at s and 2, the Hadamard and digamma expansions give
+
+    −L'/L(s) = −L'/L(2) − Σ_ρ h_ρ(s)
+               + δ(h_0(s)+h_1(s)) − Σ_{j,k} h_{p_{j,k}}(s).           (10)
+
+The difference terms converge normally away from poles. By reflection
+Ξ(s)=W overline{Ξ(1−conj s)}, subtract logarithmic derivatives at
+2 and −1 and take real parts. Pairing ρ with 1−conj ρ gives
+
+    Σ_ρ 1/|2−ρ|² ≤ Σ_ρ (2−Re ρ)/|2−ρ|² = Re Ξ'/Ξ(2) ≤ Zπ.            (11)
+
+For the last bound group primes by the underlying rational prime p.
+Writing q_v=p^f gives Σ_{v|p} f ≤ [K:ℚ]. Hence
+|L'/L(2)| ≤ d Σ_{m≥2} (log m) m^(−3/2) ≤ 8d, using
+log m ≤ (4/e)m^(1/4) and the integral bound for Σ_{m≥2} m^(−5/4).
+Also Σ_{j,k} |2−p_{j,k}|^(−2) ≤ 2d by comparison to Σ_{k≥0}(1+k)^−2.
+
+For u=log x let
+
+    J_a(x) = ∫₀ᵘ e^{av}(1−e^{−(u−v)}) dv − (1−x⁻¹)/(2−a).
+
+Its Laplace transform in u is h_a(s)/(s(s+1)). For Re a≤βπ and
+|a|≤2 the integral has modulus at most 2x^βπ and |2−a|≥1. For
+|a|>2 use the exact formula
+
+    J_a(x) = x^a/[a(a+1)] − 2/[a(2−a)] + 3x⁻¹/[(a+1)(2−a)].
+
+Using |2−a|≤2|a| and |a+1|≥|a|/2 in the latter case gives in both cases
+
+    |J_a(x)| ≤ 48 x^βπ / |2−a|².
+
+The integral formula includes a=0,−1. For a=1, J_1(x)−x/2=−2+3/(2x).
+Divide (10) by s(s+1) and invert in u. Equivalently take Laplace
+transforms of the resulting series and use uniqueness. The majorants
+above justify the interchange on Re s>2 and uniform convergence on
+bounded u-intervals. Each prime-power term inverts to the first
+Riesz weight in (8). Thus Dπ is the real part of
+
+    (−L'/L(2))(1−x⁻¹) − Σ_ρ J_ρ(x) − Σ_{j,k} J_{p_{j,k}}(x)
+        + δ(J_0(x)+J_1(x)−x/2).                                     (12)
+
+Bounds (11) and |J_0|≤12x^βπ prove (9). All constants in (8) are
+available before any zero test. No uniform error in a prime number
+theorem or Ramanujan conjecture is used.
+
+BX06   NEGATIVE MASS CANNOT BE CONFINED TO A SUBSEQUENCE
+
+For a fixed row write f(u)=Dπ(e^u), f⁻=max(−f,0), β=βπ. We prove
+
+    lim_{Y→∞} log(1+∫₀^Y f⁻(u)du)/Y = β,                              (13)
+
+and the same holds on
+[(1−ε)Y,Y] for every fixed 0<ε<1. The upper bound follows from (9).
+
+The transform F(s)=∫₀^∞ f(u)e^(−su) du, initially on Re s>2, equals
+
+  −[(L'/L)(s,π)+(L'/L)(s,π∨)]/[2s(s+1)] − δ/[2(s−1)].                (14)
+
+The pole from the trivial character at 1 cancels. In Re s>θ the
+remaining poles are exactly the completed zeros of π or π∨. They
+are simple as poles of F, with residue −(mπ+mπ∨)/(2ρ(ρ+1)).
+The multiplicities are taken at ρ. In particular no cancellation
+occurs and every real pole has negative residue. The complex conjugate
+family is used in (14) because Dπ is real.
+
+Fix θ<b<β and a large positive real a>3. There is a pole with real
+part >b. Let r₀ be the nearest pole distance from a, treating it as
+infinite for the comparison below if the closed disk of radius a−b
+has none. For the normalized moments put
+
+    M_k(z) = (−1)^k F^(k)(z)/k! = ∫₀^∞ f(u)e^(−zu)u^k/k! du,
+    N_k(a) = ∫₀^∞ f⁻(u)e^(−au)u^k/k! du.
+
+If r₀≤a−b and the only nearest pole is real, its residue gives
+M_k(a)≤−c r₀^(−k) for all large k. Indeed subtract its principal
+part and apply Cauchy's estimate on a slightly larger pole-free
+circle for the remainder. Thus N_k(a)≥c(a−b)^(−k).
+
+Otherwise, if r₀≤a−b, choose a nonreal nearest pole. Moving the
+center vertically to its ordinate decreases its distance strictly.
+If the original closed disk had no pole, instead choose a pole with
+real part >b and center at its ordinate. In either case perturb the
+new ordinate slightly so that z=a+it has a unique nearest pole at
+distance r<min(r₀,a−b). The strict inequalities persist. Only finitely
+many poles in a compact neighborhood matter. Two distinct poles to
+the left of Re z=a have at most one equidistant ordinate on that line.
+This avoids any assumption about zero spacing or multiplicity.
+
+The principal part now gives |M_k(z)|≥c r^(−k). Cauchy's estimate
+on a disk about a with radius strictly between r and min(r₀,a−b)
+gives M_k(a)=o(r^(−k)). The triangle inequality gives
+
+    2N_k(a) ≥ |M_k(a+it)| − M_k(a).
+
+Consequently for every sufficiently large k in either case
+
+    a^k N_k(a) ≥ c_a (a/(a−b))^k,                                    (15)
+
+with a positive constant allowed to depend on π and b.
+
+Take λ=1−a^(−1/3) and k=⌊λaY⌋. The kernel
+K_k(u)=e^(−au)(au)^k/k! is at most 1. For u≥Y the logarithmic
+derivative of e^(2u)K_k(u) is at most 2−a^(2/3). From k!≥(k/e)^k,
+
+    log(e^(2Y)K_k(Y)) ≤ [2−a(1−λ+λ log λ)]Y
+                       ≤ [2−a^(1/3)/2]Y.
+
+The last inequality follows by integrating −log t ≥ 1−t from λ to 1.
+For large fixed a the tail is exponentially small, since |f(u)|≤Cπe^u.
+For the optional shorter window take a still larger so λ>1−ε.
+On 0<u≤(1−ε)Y the same majorant increases for large Y. Its endpoint
+logarithm divided by Y is bounded above by
+
+    2(1−ε) − a[(1−ε)−λ+λ log(λ/(1−ε))] + o(1),
+
+negative for sufficiently large a. This lower tail is also negligible.
+Apply (15), use K_k≤1, and take Y→∞ with a fixed. The liminf is at
+least λa log(a/(a−b)). Let a→∞ and then b↑β. This proves (13),
+including the case β=1/2. Attainment of the supremum was never used.
+
+BX07   INTEGER OBSERVATIONS
+
+For each integer m≥1 put
+
+    a_{π,m}=Dπ(m)⁻/(Cπ m),              0≤a_{π,m}≤m^(βπ−1)≤1.
+
+Between consecutive integers differentiation of (8) gives
+|Dπ'(x)|≪_π x^θ log(2x). Indeed the sum of |b(v,k)| over q_v^k≤x
+is O_π(x^(1+θ) log(2x)) by grouping by rational prime powers, and
+q_v^k/x²≤1/x. A term entering at the endpoint has weight zero.
+Taking negative parts is 1-Lipschitz. Replacing the integral over
+[m,m+1] of Dπ(x)⁻ dx/x by Dπ(m)⁻/m costs
+
+    O_π(m^(θ−1)log(2m) + m^(βπ−2)).
+
+Summed to X this is O_π(X^θ log²(2X)), of strictly smaller exponent
+than βπ. Equation (13) therefore gives, with Sπ(N)=Σ_{m≤N} a_{π,m},
+
+    lim log(1+Sπ(N))/log N = βπ.                                     (16)
+
+This also holds for the sum restricted to N^(1−ε)≤m≤N. Endpoint
+rounding costs at most two bounded terms. The estimate uses all prime
+powers. Removing higher powers at general rank would require a separate
+argument.
+
+BX08   ONE MATRIX
+
+Choose any enumeration (π_j)_{j≥1} of R covering every row. Positive
+weights 2⁻ʲ sum to one. Define a₀=0 and
+
+    a_m = Σ_{1≤j≤m} 2⁻ʲ a_{π_j,m},    S(N)=Σ_{1≤m≤N} a_m,
+    H★(z) = Σ_{m≥0} 2⁻ᵐ/(2⁻ᵐ−z)
+                  [[1, a_m], [a_m, 1+a_m²]],
+    F_N = (H★)₁₂(i2⁻ᴺ),           E★(X)=Σ_{1≤N<X}|F_N|²/[N(N+1)].
+
+Every coefficient uses a finite list. This does not constitute a
+computable listing of all cuspidal representations. The matrices have
+determinant 1 and positive trace, and the total trace mass is finite.
+The series converges locally normally on Im z>0, where Im H★ is strictly
+positive definite. For the off-diagonal entry the dyadic estimate of
+EMPORER_HERGLOTZ_DYNAMICS, BX12, gives
+
+    |F_N−S(N)|≤Σ_{m=1}^N 2^{m−N}+Σ_{m>N}2^{N−m}<3.                  (17)
+
+The bound a_m≤m^(β★−1) gives S(N)≤N^β★/β★≤2N^β★. For every fixed j,
+S(N)≥2⁻ʲ[Sπ_j(N)−Sπ_j(j−1)] once N≥j. Equation (16) and then the
+supremum in (7) show log(1+S(N))/log N→β★. Positivity avoids any
+cancellation among rows. No exchange of an infinite supremum with a
+nonuniform error estimate is needed.
+
+For the upper exponent of E★ use (17) and sum N^(2β★−2). For the
+lower bound take N from ⌊X/2⌋ to X−1. By monotonicity of S, (17)
+bounds E★(X) below by
+
+    max(S(⌊X/2⌋)−3,0)² · (1/⌊X/2⌋−1/X).
+
+This proves (1). When β★=1/2 the triangle inequality for the weighted
+square norm gives √E★≤2(Σ_{N<X}1/(N+1))^(1/2)+3≤2√log X+3.
+Conversely any one off-line zero implies β★>1/2 by reflection,
+and (1) gives E★(X)/log X→∞. This proves (2). The same proof for
+one row gives exponent 2βπ−1. The matrix here uses arithmetic inputs.
+The registry's previously defined slope energy on supplied zero sets
+has a different input and is not being redefined.
+
+BX09   SHARP LOGARITHMIC BEHAVIOR
+
+For a fixed row, (12) and dominated convergence give, with β=βπ,
+
+    Dπ(e^u)e^(−βu) = Pπ(u)+o(1),
+    Pπ(u) = −Re Σ_{Re ρ=β} e^{i Im(ρ)u}/[ρ(ρ+1)].                    (18)
+
+For each zero strictly to the left the rescaled J tends to zero.
+The same is true of every gamma term since θ<1/2. For every zero on
+the edge the remainder after removing the displayed oscillation tends
+to zero. Bounds (11)–(12) dominate these terms by a summable majorant,
+enlarged by a fixed factor for the edge terms. The series in (18)
+converges absolutely and uniformly, so Pπ is uniformly almost periodic.
+
+If the edge is attained then Pπ is nonzero. After taking the real
+part, the coefficient at γ combines multiplicities at γ and −γ with
+the same sign and denominator. Its constant coefficient is nonpositive.
+Thus it is strictly negative somewhere. Indeed a nonnegative continuous
+uniformly almost periodic function positive somewhere has positive mean.
+To see this, uniform continuity gives a positive interval. Relatively
+dense almost periods reproduce intervals of half that height with
+bounded gaps. The existence of the mean and relative density here
+also follow by uniform trigonometric approximation and compactness of
+the finite frequency torus. Taking negative parts preserves uniform
+almost periodicity.
+
+Define
+
+    Φπ(t) = Cπ⁻¹ ∫₀^∞ e^(−βv) max(−Pπ(t−v),0) dv.
+
+It is uniformly almost periodic by approximation by finite translated
+sums. If the edge is attained then Φπ has a strictly positive lower
+bound, by integrating over a preceding bounded window containing one
+of the positive intervals just described. Otherwise Φπ=0. Substituting
+(18) in the integral of BX07 and setting v=log N−u gives
+
+    Sπ(N)/N^β = Φπ(log N)+o(1).
+
+The replacement error is o(1) by BX07. The convolution of a bounded
+error tending to zero with e^(−βv) also tends to zero, by splitting
+off a fixed initial interval and using integrability on the tail.
+
+For the total matrix put
+    Φ(t)=Σ_{j:βπ_j=β★} 2⁻ʲ Φπ_j(t).
+The sum converges uniformly. For example (9) and recurrence of
+Pπ imply |Pπ(t)|≤Cπ everywhere, so |Φπ|≤2. Each row has Sπ(N)≤2N^βπ.
+Use a finite head and the uniformly bounded tail, with the finite
+initial omissions j>m immaterial for each fixed j. Equation (17) gives
+
+    F_N/N^β★ = Φ(log N)+o(1).                                        (19)
+
+In particular, when CX_RH17 holds, β★=1/2 and each row has a zero
+attaining it. Then
+
+    lim E★(X)/log X = Mean(Φ²) ∈ (0,4].                              (20)
+
+Indeed the energy differs from Σ_{N<X} Φ(log N)²/(N+1) by o(log X).
+After division by log X this sum has the same limit as the integral
+average on [0,log X] by uniform continuity and the summable difference
+between log(1+1/N) and 1/(N+1). The mean is positive by any one row.
+
+More generally if β★>1/2 and some row attains the edge, (19) gives
+E★(X) bounded above and below by positive multiples of X^(2β★−1).
+If the edge is unattained, (19) gives little-o of that power, while
+(1) still holds. By BX03–04 attainment on the right is equivalent
+between the reduced list and the original family.
+
+BX10   D4 CONTINUATION AND THE FINITE FUNCTIONAL-EQUATION TEST
+
+Fix an oriented geometric pair M,M∨. All finite polynomials here
+use the unitary shift of AX02. Group places over a rational prime p
+into one polynomial in T=p^(−s), substituting T^f for the variable of
+a place of residue degree f. Write P_{M,p}(0)=1 and similarly for the
+automorphic data. Allow different number fields for different rows.
+
+The good-prime input is a finite list of unitary cuspidals π_j,
+integers c_j of either sign and a finite set S of rational primes with
+
+    P_{M,p}(T)=∏_j P_{π_j,p}(T)^c_j                (p outside S).     (21)
+
+Require the dual identity with π_j∨ and the same c_j. These are
+identities of rational functions, so one can clear denominators.
+No assertion about a global zero or an unknown continuation enters
+(21). The quantifier over all good primes is a substantial requirement.
+
+Put V=∏Λ_{π_j}^c_j with pole factors left intact, W_V=∏W_{π_j}^c_j,
+q=Q_M/∏Q_{π_j}^c_j and
+
+    R_p(T) = (∏_j P_{π_j,p}(T)^c_j)/P_{M,p}(T),
+    B_M(s) = Γ_M(s)/∏Γ_{π_j}(s)^c_j,
+    D_M(s) = q^(s/2) B_M(s) ∏_{p∈S} R_p(p^(−s)).
+
+Use the same formulas for M∨ and the contragredient list. On a
+sufficiently far right half-plane the arithmetic germ equals D_M V.
+All factors on the right already extend meromorphically to ℂ and
+the germ is not identically zero. This proves unique meromorphic
+continuation of both germs. Cancellation in the field of meromorphic
+functions gives the following exact condition for the prescribed FE.
+
+    W_V D_M(s) = W_M D_{M∨}(1−s).                                     (22)
+
+This is equality as meromorphic functions, including at the level of
+punctured germs. It is not a test of values assigned at poles.
+
+There is a finite criterion for (22), even without assuming beforehand
+that the gamma factors match. Split Γ_C into Γ_R factors.
+
+  A. Require equality of the signed multisets of Γ_R shifts on the
+     two sides of the matching of M with V, also for the dual.
+  B. Set both gamma ratios to 1 in (22). Clear the finitely many
+     rational denominators. Group equal real exponents in the resulting
+     finite sum Σ c_λ e^{λs}. Require all coefficients to vanish.
+
+Sufficiency is immediate. For necessity all nonconstant finite rational
+factors in p^(−s) have divisors on finitely many vertical lines because
+they have value 1 at T=0. Far enough to the right both gamma ratios
+are regular and nonzero. By (22) the same must hold far enough to the
+left for both corrections. Thus each gamma ratio has neither zeros
+nor poles sufficiently far to the left. Group shifts modulo 2ℤ. Each
+group gives one eventual pole progression, with net multiplicity
+equal to its signed count. These net counts vanish. The recurrence
+Γ_R(z+2)=z Γ_R(z)/(2π) makes both B ratios rational functions of s.
+
+Clear denominators in (22) again, now keeping B_M and B_{M∨} as
+rational coefficients. The exponentials with distinct real exponents
+are independent over ℂ(s). After multiplication by a common denominator,
+divide by the largest exponential and let real s tend to +∞. The
+corresponding polynomial tends to zero and hence is identically zero.
+Repeat for the others. Since neither finite product is zero as a
+function, comparison of one nonzero coefficient gives
+B_M(s)=c B_{M∨}(1−s) for a nonzero constant c. Both original gamma
+ratios have no divisors on Re s≥1/2. This follows for the automorphic
+factors from CL3, and for M from its Γ_C shifts |p₁−p₂|/2 and Γ_R
+shifts 0 or 1. Reflection therefore leaves no divisors anywhere.
+A rational function with this property is constant. Within each
+shift class the multiplicities at successive potential poles are
+the running signed counts. Since all vanish, every shift multiplicity
+agrees exactly. Both gamma ratios equal 1 in the fixed convention.
+This proves A, and the same independence gives B.
+
+The checks are finite equalities of specified local parameters. This
+does not assert a decision algorithm for equality of arbitrary complex
+inputs. If a necessary input is unknown, the check is still outstanding.
+
+BX11   ORDERS AND THE EDGE OF THE STRIP
+
+Assume (21) and (22). For Re z≥1/2 the finite automorphic polynomials
+are nonzero by |α|≤q_v^θ with θ<1/2. Both gamma products are regular
+and nonzero there. Consequently
+
+    ord_z D_M = −Σ_{p∈S} ord_z P_{M,p}(p^(−s)) ≤ 0.                    (23)
+
+No bound at a bad motivic prime is assumed. The motivic polynomial
+enters reciprocally. In particular it can add a pole but cannot
+create a positive order there. On CX_RH17 every V factor has zero
+order in 1/2<Re z<1, so (23) and the dual FE settle the entire open
+strip. This proves all required D4 registry marks lie on the line.
+
+For all regular zeros, set
+    b_t = Σ_{j:π_j is GL₁ and equals |·|^{it}} c_j.
+
+The pure norm factor is, up to a nonzero constant, the appropriate
+completed Dedekind zeta function translated by it. Its right pole is
+at 1−it. There are no other right poles. Hence on CX_RH17, for
+Re z>1/2,
+
+    ord_z Λ_M = −Σ_{p∈S} ord_z P_{M,p}(p^(−s))
+                 − Σ_t b_t · 1_{z=1−it}.                            (24)
+
+The high-rank standard completions are entire, and the degree-one
+boundary nonvanishing is included here. Thus under the stated inputs
+the exact additional condition for both completed rows is
+
+    b_t + Σ_{p∈S} ord_{1−it} P_{M,p}(p^(−s)) ≥ 0                      (25)
+
+in both orientations, for the finitely many t with negative b_t.
+The derivative of p^(−s) never vanishes, so the orders are ordinary
+polynomial multiplicities at the specified values. A sufficient
+condition is b_t≥0. Reflection treats Re z<1/2, including Re z=0.
+Undoing the shift gives Re u=(w+1)/2. No assertion about simplicity,
+absence of motivic poles or multiplicity one follows.
+
+Why the endpoint test matters. Take the virtual quotient
+
+    Λ(χ₅) Λ(χ₂₉) Λ(χ₁₄₅) / Λ(1_ℚ)
+
+with primitive real quadratic characters of the indicated positive
+fundamental discriminants and pole factors left intact. Away from
+5,29 the three signs multiply to 1, so the effective local polynomial
+is (1−T)² or (1+T)². At 5 and 29 it is 1, since 5 is a square modulo
+29 and 29 is a square modulo 5. The archimedean product is Γ_R(s)²,
+Q=145², the root number is 1 and the quotient is self-dual. Yet
+b₀=−1 and nonvanishing at 1 gives a regular zero at 1, hence also
+at 0. This is the virtual character Reg−2·1 of the Klein four-group. Its
+trivial multiplicity is negative. It is not a genuine D4 example.
+It refutes dispensing with (25) from local polynomial effectiveness
+and a functional equation alone.
+
+BX12   CERTIFICATE AND COVERAGE
+
+For each D4 pair a certificate consists of the paired list, signed
+multiplicities and exceptional set in (21), a proof of (21) in both
+orientations, checks A and B of BX10, and check (25) for both sides.
+None of these asks for an RH conclusion. The infinite part of the
+matching concerns the Euler polynomials away from S. The boundary
+check may be omitted if the only target is the strip-based registry.
+
+Some ways to obtain the certificate are worth distinguishing.
+
+  1. An effective isobaric realization matching all standard local
+     factors, conductors and phases has R_p=B_M=1, q=1 and b_t≥0.
+     This covers the Tate unit immediately. Finite Artin realizations
+     with the actual local matches also admit signed lists via Brauer
+     induction, with nonnegative net norm multiplicity by invariants.
+
+  2. A more general source of (21) is a finite Galois extension E/K
+     with a Brauer decomposition 1_G=Σ c_i Ind_{H_i}^G ψ_i, G=Gal(E/K),
+     ψ_i linear. Suppose for each i the restriction of the normalized
+     system to K_i=E^{H_i}, twisted by ψ_i, has a compatible isobaric
+     realization at almost all places. Require the paired dual matches.
+     Tensor the Brauer identity with the original system, and apply
+     the projection formula and induction of Euler polynomials. This
+     gives (21) after grouping the rational primes, including residue
+     degrees. The descent data over the K_i matter. An automorphic
+     representation over E by itself is insufficient in this step.
+
+     If these realizations contain no pure norm constituent, (25) is
+     immediate. Another sufficient case is an even weight w with only
+     the possible norm phase t=0, and with trivial multiplicities equal
+     to dimensions of invariants of the corresponding twists of
+     U=V(w/2). Then b₀=dim U^{G_K}. Indeed U^{G_E} is a representation
+     of the finite group G. Pair it with the dual of the displayed
+     Brauer identity and apply Frobenius reciprocity. The resulting
+     dimensions are exactly those of (U|_{G_{K_i}}⊗ψ_i)^{G_{K_i}}.
+     Comparisons of multiplicities are hypotheses in this argument.
+
+  3. For systems within the assumptions of BLGGT, Corollaries 5.4.2–3,
+     potential automorphy, meromorphic continuation and the functional
+     equation are available. These require the stated CM or totally
+     real base, regularity, irreducibility, polarization, total oddness
+     and compatible-system hypotheses. When the arithmetic data and
+     normalization agree, the continuation part is already supplied
+     on that subclass. The theorem does not cover D4 in general.
+
+The signed-product method also handles power identities without an
+unjustified root extraction. If two coprime powers m,n of the same
+primal and dual germs have virtual continuations A,B with the powered
+FE, choose integers r,t with rm+tn=1. The product A^r B^t is a
+meromorphic continuation of the germ and has precisely the desired
+phase. With only one power m, divisibility of ord_z A by m at every
+point is necessary and sufficient for a meromorphic root extending
+the germ. Necessity follows by orders. For sufficiency integrate
+A'/(mA) away from the divisor and exponentiate from a fixed right-hand
+base point with the prescribed germ value. Every closed-path period is
+in 2πiℤ by residues. Local orders give extension across each puncture.
+Do this on both sides. A powered FE still leaves a constant m-th root
+of unity in the FE ratio, fixed by one regular nonzero comparison.
+No such divisibility or phase hypothesis is hidden in (21).
+
+Assume the bound in (2) and the universal certificate. BX08 gives
+CX_RH17. BX02 supplies the other two line assertions. BX10 supplies
+the prescribed continuations, and BX11 gives CX_RH19. For URH.Statement
+use AX02. D1 is degree one. D2 has meromorphic completion by Brauer,
+and all signed factors have order zero off the line in the open
+strip. D3 has its usual completions, and finite isobaric products have
+additive orders. D4 is settled by BX10–11. Uniqueness of continuation
+identifies every allowed completion of the same germ. This proves (4)
+for R★ without changing its universe or replacing it by a selected list.
+
+BX13   WHAT M149 ACTUALLY LEAVES
+
+There is a direct subtraction of the rational part, with no numerical
+zero data. Let χ range over primitive Dirichlet characters, including
+the conductor-one character, viewed as centered degree-one rows.
+For each m≥1 define
+
+    r_m = max_{cond χ ≤ m} a_{χ,m},       e_m = max(a_m−r_m,0).         (26)
+
+Both are in [0,1]. Set their zeroth entries to zero. Write E_r,E_e
+for BX08's energy using these sequences. All tests are fixed before
+assuming B149. Let β_ℚ be the supremum of the primitive Dirichlet
+zero abscissae. Then
+
+    lim log(1+E_r(X))/log X = 2β_ℚ−1,
+    liminf log(1+E_e(X))/log X = 0  together with B149
+        ⇔ CX_RH17.                                                    (27)
+
+For the first identity use r_m≤m^(β_ℚ−1) and domination of each fixed
+Dirichlet row from its conductor onward. Apply BX07 and the monotone
+partial-sum proof of BX08. In particular B149 gives r_m≤m^(−1/2)
+and E_r(X)≤(2√log X+3)². Conversely E_r of subpower exponent along
+a cofinal subsequence gives Dirichlet GRH, hence B149.
+
+All kernels 1/(1−i2^{m−N}) have nonnegative real and imaginary parts.
+Thus entrywise inequalities on the nonnegative coefficients pass to
+both coordinates of the observation. From e_m≤a_m≤e_m+r_m one gets
+
+    √E_e(X) ≤ √E★(X) ≤ √E_e(X)+√E_r(X).                             (28)
+
+If β★>β_ℚ, (1) shows E_r/E★→0. Hence E_e/E★→1 and the full limit
+for the excess exponent is 2β★−1. If β★=β_ℚ=1/2 both excess and
+total exponents vanish. This proves (27), since CX_RH17 includes
+all rational characters. In particular, under B149 any failure of
+CX_RH17 survives the subtraction with asymptotically full energy.
+
+An equivalent elementary version of the residual test under B149 is
+
+    liminf_{N→∞} log(1+Σ_{m≤N} e_m)/log N ≤ 1/2.                      (29)
+
+Indeed Σ r_m≤2√N and S(N) has exponent β★ by BX08. When β★>1/2,
+the partial sum of e_m is squeezed between S(N)−2√N and S(N).
+When β★=1/2 it is at most 2√N. For (29) it suffices to find arbitrarily
+large N with Σ e_m≤N^(1/2+ε) for each ε>0. There is no requirement
+that the same N work for a fixed numerical threshold at every scale.
+
+The residual has been made explicit, not proved small. The equivalence
+M149.blank_iff_grh does not give a majorant for the remaining cuspidal
+coefficients. In particular a finite computation at one cutoff, a
+selected-family square-index certificate, or a zero-set identity with
+unproved full coverage does not supply (29).
+
+BX14   A SINGLE INDEX AT THE ACTUAL M149 SAMPLING POINTS
+
+There is a second, more local form of WX01. To see the connection
+to the existing code, let χ be primitive of conductor q, and write
+Rχ(y) for M149.Anchored.row (smoothCharacter χ) at 0<y≤1. The
+identity row_smooth in PrimeRows.lean has
+    coeff χ j = Re χ(j) · Λ_vonMangoldt(j),
+    tent j y = y² max(1−jy,0).
+Consequently the rational specialization of (8) satisfies exactly
+
+    y² Dχ(1/y) = Rχ(y) − δ y/2.                                      (30)
+
+For a general centered row put Rπ(y)=y²Dπ(1/y)+δ y/2. Equation (14)
+is equivalently the moment formula
+    ∫₀¹ y^n [Rπ(y)−δ y/2] dy = Fπ(n+3),     n=0,1,…
+The right side on the real axis is
+
+    Fπ(s) = −Re (L'/L)(s,π)/[s(s+1)] − δ/[2(s−1)].                   (31)
+
+This is the same tent integral and real slope convention as smooth_test.
+It has been extended here on paper to every centered unitary cusp.
+We can discard the odd sample points and all but fourth-power orders
+of a single finite difference. Define, for k≥0,
+
+    Jπ(k) = Σ_{j=0}^k (−1)^j binom(k,j) Fπ(4+2j),
+    I(k)  = (1/2) Beta(7/4,k+1)
+          = (2/7) ∏_{h=1}^k 4h/(4h+7).                               (32)
+
+The following three conditions on a fixed row are equivalent.
+
+    (a) Every completed zero is on Re s=1/2.
+    (b) Jπ(k) ≥ −Cπ I(k) for every k≥0.
+    (c) There is some finite Aπ≥0 with
+             Jπ(m⁴) ≥ −Aπ I(m⁴)   for every sufficiently large m.    (33)
+
+In particular, no uniformity across the list is needed in (c).
+Every entry of (32) uses a real logarithmic derivative in the half-plane
+of absolute convergence. The finite sum is an exact identity. Its
+terms may have severe numerical cancellation.
+
+Proof. Expand the binomial and substitute y=1/x in (14) to get
+
+    Jπ(k) = ∫₀¹ y³ Dπ(1/y) (1−y²)^k dy,
+    I(k)  = ∫₀¹ y^(5/2) (1−y²)^k dy.
+
+Then (a) implies (b) by (9), and (b) implies (c). For the converse
+use the unconditional bound |Dπ(1/y)|≤Cπ/y. When l=m⁴≤k<(m+1)⁴,
+
+    |Jπ(k)−Jπ(l)|
+      ≤ Cπ (k−l) ∫₀¹ y⁴(1−y²)^l dy
+      = Cπ (k−l) Beta(5/2,l+1)/2
+      ≪ Cπ (1+l)^(−7/4).
+
+Indeed k−l=O((1+l)^(3/4)), and Beta(a,l+1) is comparable to
+(1+l)^(−a) for fixed a>0, by the gamma ratio or the defining integral.
+Since I(k) is comparable to (1+l)^(−7/4), (c) gives Jπ(k)+A I(k)≥0
+for every k, with an enlarged row-dependent A covering initial terms.
+
+For t≥0 form a Poisson average of these nonnegative numbers,
+
+    G(t) = e^(−t) Σ_{k≥0} [Jπ(k)+A I(k)] t^k/k!
+         = ∫₀¹ y³[Dπ(1/y)+A y^(−1/2)] e^(−t y²) dy ≥ 0.
+
+The interchange follows by the integrable majorant Cπ y²+A y^(5/2).
+For 0<Re z<3/2, absolute convergence and the gamma integral give
+
+    ∫₀^∞ t^(z−1) G(t) dt
+        = Γ(z) [Fπ(4−2z)+A/(7/2−2z)].                                (34)
+
+The right side is meromorphic throughout 0<Re z<7/4. The integral on
+(0,1) is holomorphic there. Let τ be the upper real abscissa of
+convergence for the tail on [1,∞). If τ<7/4, then τ≥3/2 is a real
+singularity of that tail by positivity. For completeness, if it were
+regular, choose a real center c<τ sufficiently close to τ so its
+Taylor disk reached beyond τ. The coefficients are the nonnegative
+integrals of t^(c−1)G(t)(log t)^k/k! on the tail. Summing at a positive
+increment beyond τ and using monotone convergence contradicts the
+definition of τ.
+
+A real singularity at τ in (34) would be a pole from a real zero at
+s=4−2τ>1/2. At s=1 the principal pole already cancels. At a real zero
+the residue of Fπ is strictly negative. As real z approaches τ from
+below, 4−2z approaches this pole from the right, and the right side
+of (34) would tend to −∞. This contradicts G≥0. Thus τ≥7/4. The
+transform is holomorphic on 0<Re z<7/4. The gamma function has no
+zeros and the correction term is regular there. Any off-line zero
+with 1/2<Re ρ<1 would yield an uncanceled pole at z=(4−ρ)/2 by (14).
+Reflection excludes the left half too. This proves (a).
+
+Applying (33) row by row to BX04 is therefore equivalent to CX_RH17.
+Under B149 the rational rows satisfy the explicit all-k version (b)
+by (30) and BX05. This proves the rational specialization of the
+analytical test using the actual M149 profile. It does not imply the
+remaining cases. The fourth powers in (33) are orders of a finite
+difference. They are unrelated to the 149 states of the machine.
+
+Stronger sampling conclusion. Fourth powers are not essential.
+In (33) any increasing unbounded sequence of positive integer orders
+l with consecutive gaps O(l^(1−η)), for some fixed 0<η≤1, suffices.
+This includes m^h for every fixed positive integer h. Here is why
+the loss in interpolating larger gaps cannot hide the rightmost zeros.
+
+Use the actual β in (9) solely inside the proof. Set α=(4−β)/2.
+For an index k between two successive tested orders beginning at l,
+
+    |Jπ(k)−Jπ(l)|
+      ≤ (Cπ/2) (k−l) Beta(α+1,l+1) ≪_π (1+k)^(−α−η).
+
+If β>1/2, let q=min(7/4,α+η)>α. The assumed sample bound implies
+Jπ(k)≥−A' Beta(q,k+1)/2 at all k after increasing A'. Run the preceding
+argument with correction A' y^(2q−4) inside the bracket defining G(t).
+Its weighted integral is Beta(q,k+1)/2 and its contribution inside
+the brackets of (34) is A'/(2q−2z). The original common half-strip
+0<Re z<3/2 is still valid, since q>α≥3/2. Positivity gives analyticity
+up to Re z<q by the same real singularity argument. But the definition
+of β supplies a completed zero with Re ρ>4−2q≥1/2, which produces a
+pole there. This contradiction proves the assertion even when β is
+unattained. The tests themselves never require β as input.
+
+CLASSICAL INPUTS AND PROVENANCE
+
+CL1  Tate's thesis, Hecke analytic continuation and nonvanishing at
+     Re s=1, Artin formalism, Brauer induction, Frobenius reciprocity,
+     local/global class field theory, Krasner's lemma and Dirichlet's
+     unit theorem. For the structure of global Weil parameters and
+     nonvanishing see Johansson, On the Sato–Tate conjecture for
+     non-generic abelian surfaces, §3.1, Propositions 7 and 11.
+     https://arxiv.org/pdf/1307.6478
+     https://kskedlaya.org/cft/sec_hilbert.html
+     https://kskedlaya.org/cft/sec_localrecip.html
+
+CL2  Arthur–Clozel, Simple Algebras, Base Change, and the Advanced
+     Theory of the Trace Formula, Chapter 3, Theorems 4.2 and 5.1.
+     Harris, Automorphic representations of GL(n), §§1.2.2–1.2.3
+     for the local restriction convention. Rajan, On Langlands
+     functoriality, reduction to the semistable case, §2 for the
+     cyclic globalizations. Use these inputs over number fields.
+     https://www.claymath.org/library/cw/arthur/pdf/30.pdf
+     https://webusers.imj-prg.fr/~michael.harris/SatoTate/notes/GL%28n%29.pdf
+     https://arxiv.org/pdf/math/0209317
+
+CL3  Standard analytic theory of the cuspidal GL_n standard function.
+     Thorner–Zaman, §2.1, (2.1)–(2.4), including the order-one
+     pole-cleared completion, location in the open strip and strict
+     local exponent below 1/2, including ramified factors. Imaginary
+     norm twists are translated before using these conventions.
+     https://arxiv.org/pdf/1906.07717
+     For the restricted motivic input see Barnet-Lamb, Gee, Geraghty
+     and Taylor, Potential automorphy and change of weight, pp. 74–75.
+     https://www.ma.imperial.ac.uk/~tsg/Index_files/potentialautomorphy.pdf
+
+Project sources used for scope
+     randogelist/attack-on-stokes, main, inspected revision
+     c3614085e0b846b3b86d124f03d08a96524f9d04
+     rh-red/m149/leaner-03/Conclusion.lean and PrimeRows.lean
+     rh-red/m149/leaner-03/evidence/Conclusion.txt
+     The_end_of_rh/TheEndOfRH/LiteratureRH/CX_RH{09,10,17,19}.lean
+     The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/UnitaryTwists.lean
+     The_end_of_rh/TheEndOfRH/LiteratureRH/Descent/ProductBridge.lean
+     Native01To08Arithmetic.lean and Native01To08_B-TIER.txt
+     EMPORER_HERGLOTZ_DYNAMICS_B-TIER.txt, BX02 and BX12
+     URH_CANONICAL_REGISTRY_B-TIER.txt, BX01–12
+     URH_CANONICAL_ARITHMETIC_ADMISSION_B-TIER.txt
+     DAI/Grand_RH_Residual_Cross_B-TIER.txt
+
+No recent claim of full algebraic Weil RH, general Hecke RH, Grand RH
+or general motivic automorphy is used as a proved input. No external
+Lean project has been imported. The earlier conditional adapter receipts
+do not verify the new statements. This record supplies paper proofs
+of reductions, with no new compilation, publication or CI request.
+
+EXTENDING THE M149 ESTIMATE TO THE RESIDUAL SPECTRUM
+Revision 2  ·  27 December 2026  ·  BX15–BX23
+
+The result of this pass is a transfer to moving twists and a precise
+test of what is left. For each fixed retained cusp π, choose a cyclic
+Kummer character ξ_a of fixed order h as in BX16. With probability
+1−Oπ(log(2X)^−3) over a finite box depending on X, simultaneously
+
+  |D_{π⊗ξ_a^j}(y)| ≪π √y log³(2X)     (2≤y≤X, ord(ξ_a^j)>n²+1).      (35)
+
+For the prime-order subextension of degree ℓ>n²+1, every nontrivial
+twist is covered. Its base-changed sum still contains Dπ. For the
+full h extension, a positively weighted sum of just first prime-ideal
+traces after main-term subtraction recovers Dπ to root-mean-square
+error Oπ(√y log(2y)).
+The key probability test (47) separates square-root cancellation of
+the mean from the already proved concentration about it.
+
+These are paper statements. The probability is on radicands in a
+specified box, not the uniform measure on isomorphism classes of
+fields or representations. No datum is discarded from the universal
+problem because its verification is difficult.
+
+BX15   NORMALIZATION AND THE TWO DIFFERENT KINDS OF INPUT
+
+Fix a centered π of rank n over K as in BX03–04. Let v be a finite
+place, q=Nv, and A_v its unramified Satake matrix at good v. Write
+p_r(v)=tr(A_v^r), W(u)=(1−u)₊. Terms at bad places have the meaning
+of (8). Let
+
+    U(y)=Σ_{p^r≤y} log p · W(p^r/y),
+    Vπ(y)=Re Σ_{v,r} b(v,r) W(q^r/y) − δ U(y).
+
+Here p runs over rational primes. Under B149 the conductor-one
+specialization of BX05 and (30) gives |U(y)−y/2|≤C₁√y. Consequently
+
+    Vπ(y)=Dπ(y)−δ D₁(y),           |Vπ(y)−Dπ(y)|≤δ C₁√y.             (36)
+
+For every primitive rational Dirichlet row the same anchor gives
+|Dχ(y)|≤Cχ√y. At n>1 and on every nontrivial centered character row
+δ=0, so (36) makes no estimate of the missing trace. The rational
+main-term comparison and the independent analytic cancellation must
+be kept separate throughout.
+
+Use D=n²+1, θ=1/2−1/D, ℓ any fixed prime greater than D, and
+h=ℓ·lcm(1,…,D). It suffices to test rows over K containing μ_h.
+For rank one BX03 may retain cofinal levels containing μ_h. For
+higher rank, adjoin μ_h at the end of the minimal-rank construction
+in BX04. This is abelian over the current field, hence admits a tower
+of cyclic prime-degree steps. The same real part survives, and no
+split is possible by minimality. Condition (iii) persists. A final
+imaginary norm twist restores the central convention if needed.
+Thus the supremum of right-strip real parts is unchanged.
+
+Two estimates used below are uniform in y≥2 for each fixed row.
+
+    Σ_{v good, q^r≤y} |p_r(v)|² log q ≪π y log(2y),                  (37)
+    Σ_{v good, r>D, q^r≤y} |p_r(v)| log q ≪π √y.                    (38)
+
+In (37) sum over all r≥1. For the good Rankin–Selberg self-product
+the coefficients of the negative logarithmic derivative are
+|p_r(v)|² log q. Its simple pole at 1 gives Oπ(log(2y)) at
+1+1/log y. Omitted local factors are regular units near 1, or one
+can retain the nonnegative full self-product coefficients. Multiply
+by y^(1+1/log y) and use positivity. For (38), bound each trace by
+n y^θ, each log by log y, the number of powers by O(log(2y)) and
+the number of prime ideals involved by O_K(y^(1/(D+1))). Since
+θ+1/(D+1)<1/2 this proves (38). A fixed set of places contributes
+Oπ(y^θ log(2y)) by the local bounds, also Oπ(√y).
+These statements require no Ramanujan or exterior-power hypothesis.
+
+BX16   FINITE CYCLIC FAMILY AND PAIRWISE UNIFORMITY
+
+Fix a rational prime p₀ not dividing h, unramified in K and below
+only good places for π. Fix 𝔯|p₀, a₀∈𝔯∖𝔯², and an integral basis
+ω₁,…,ω_d of K, here d=[K:ℚ]. For real X≥2 choose
+
+    a=a₀+p₀² Σ b_i ω_i,      b_i uniform in {0,…,⌈X⁸⌉−1}             (39)
+
+independently. The polynomial T^h−a is Eisenstein at 𝔯. Since
+μ_h⊂K its splitting field L_a=K(a^(1/h)) is cyclic of degree h.
+Let ξ_a be the faithful finite character defined by its action on
+a chosen h-th root via reciprocity, with a fixed Frobenius convention.
+Every nontrivial power is ramified at 𝔯 because inertia there is
+the whole cyclic group. In particular no nontrivial twist of a
+degree-one π in this construction is the trivial character.
+
+Write S for the fixed primes over hp₀ and all bad primes of π. For
+v outside S with v∤a the extension is unramified and its Frobenius
+corresponds to g_v=a^((q−1)/h) modulo v or its inverse. Indeed apply
+the q-power map to a root and divide by that root. The difference of
+the two conventions has no effect on a uniform distribution or an
+order. A uniform nonzero residue a mod v gives a uniform g_v in μ_h.
+If a=0 mod v, omit the local sample and set it to zero.
+
+For two distinct v,w outside S, with norms ≤X, the joint law of their
+residues differs from independent uniform residues by O_K(X^−6) in
+total variation. Reduce every b_i modulo the product of the distinct
+underlying rational primes, at most X². The error in each coordinate
+is at most that modulus divided by the box length. The integral basis,
+the Chinese remainder map and the invertible multiplier p₀² give
+the assertion, including when both places are over the same rational
+prime. For one v the sharper error is O_K(q/X⁸).
+
+The heights of the conjugates of a are O_K(X⁸), so
+Σ_{v|a} log Nv ≪_K log(2X). The relative discriminant divides the
+ideal generated by h^h a^(h−1), the polynomial discriminant up to
+sign. The absolute discriminant and the norms of the conductors of
+these characters are bounded by fixed powers of X, by the
+conductor-discriminant formula. These bounds depend on K and h.
+
+BX17   ACTUAL SQUARE-ROOT CANCELLATION FOR MOVING TWISTS
+
+For ξ_a^j of order >D first keep only v outside S with v∤a and
+1≤r≤D. Define the complex unsmoothed sum T_j(t) on q^r≤t with
+coefficients (log q) p_r(v) g_v^(jr). Under independent uniform
+residues the mean at each v is exactly zero, including the zero
+residue convention, because ord(ξ_a^j) does not divide r. For each
+place the absolute value is at most
+    B_v(t)=Σ_{1≤r≤D, q^r≤t} |p_r(v)| log q.
+
+By Cauchy and (37), Σ_v B_v(t)²≪π t log²(2t) and hence
+Σ_v B_v(t)≪π t log(2t). Replacing independent residues by (39) in
+the square expansion therefore gives
+
+    𝔼_a |T_j(t)|² ≪π t log²(2t) + X^−6 (Σ_v B_v(t))²
+                   ≪π t log²(2t)                       (2≤t≤X).      (40)
+
+No independence among three or more primes is being used. The tent
+weight is exactly y⁻¹∫₀^y T_j(t)dt. For a dyadic shell Y≤y≤2Y with
+y≤X, Cauchy gives
+    sup |y⁻¹∫₀ʸ T_j(t)dt|² ≤ Y⁻¹ ∫₀^{min(2Y,X)} |T_j(t)|² dt.
+Its expectation is Oπ(Y log²(2Y)). The tail r>D is Oπ(√y) by (38).
+At omitted places the full twisted local bound costs at most
+Oπ(y^θ log(2X) log(2y))=Oπ(√y log(2X)). This includes places where
+the twist happens to remain unramified. The completed twist is
+cuspidal and has no principal main term. Markov's inequality at
+√Y log³(2X), summed over the O(log(2X)) shells and at most h
+characters, proves (35), in fact with exceptional probability
+Oπ(log(2X)^−3).
+
+This gives a literal extension of the real-sample estimate too. For
+τ=π⊗ξ_a^j in the good event, (32) gives simultaneously
+
+    |Jτ(k)| ≪π log³(2X) I(k)                    (0≤k≤X^(12/7)).       (41)
+
+For y≥1/X in that integral apply (35) at 1/y, bounding the compact
+initial segment directly. For 0<y<1/X use
+|Dτ(t)|≪π t log²(2t) for all t≥2. To see the latter, use (37) and
+Cauchy at all good places where τ is unramified. At a good place
+twisted by a ramified character its local polynomial is 1. The fixed
+bad places are controlled by the local bound. Thus the tail integral
+costs Oπ(X^−3 log²(2X)), absorbed by I(k)≍(1+k)^(-7/4). This proves
+(41) without any zero law for the twisting family.
+
+The project requires control for a fixed row as the test order tends
+to infinity. The fact that both the parameter a and the valid range
+move in (35)–(41) is essential.
+
+BX18   WHERE THE UNTWISTED TERM SURVIVES
+
+Let L'_a=K(a^(1/ℓ)), and π' its cyclic base change. On the good set
+of (35), every nontrivial character of Gal(L'_a/K) is among the
+controlled twists. The unramified local identity for base change
+gives
+    D_{π'}(y)=Dπ(y)+Oπ(√y log³(2X))                   (2≤y≤X).       (42)
+
+Indeed sum D_{π⊗ξ_a^{jh/ℓ}} over 0≤j<ℓ. For a prime outside S and
+not dividing a, the character sum over j selects exactly the powers
+divisible by its residue degree over K. The log weights then agree
+with the local sum upstairs. At the omitted places apply the bound
+used in BX17 to both sides, since the total degree above each v is
+bounded by ℓ. For degree one there is a principal term upstairs
+exactly when π is trivial. A nontrivial character factoring through
+this extension would ramify at 𝔯. For higher rank the base change
+is cuspidal by BX04. This proves (42).
+
+In particular, making all the genuinely varying twists small leaves
+the original term with coefficient one. This calculation identifies
+the precise gap in using those estimates as a proof of WX01.
+
+BX19   ONE CYCLIC EXTENSION AND FIRST PRIME-IDEAL TRACES ONLY
+
+For the full extension L_a from (39) define the real sum
+
+    P_a(y) = Re Σ_{w|v, v∉S, v∤a}
+                tr(A_{BC π,w}) log Nw · W(Nw/y) / φ(f(w/v)),          (43)
+
+where φ is Euler's totient, f is the relative residue degree, and
+only prime ideals w occur, with no powers of w. Because L_a/K is
+cyclic and admits a tower of prime-degree steps these are actual
+automorphic data. The factor φ(f) is positive. One such extension
+per radicand suffices at every rank.
+
+Here is the arithmetic cancellation responsible for the weights.
+At a place outside the omissions let r=ord(g_v). There are h/r
+places above v, all of residue degree r. Their total contribution is
+
+    Re [ (h/φ(r)) p_r(v) log q W(q^r/y) ].
+
+Among the h possible Frobenius elements exactly φ(r) have order r
+for each r|h. Thus the conditional average given a uniform nonzero
+residue is precisely Σ_{r|h} Re p_r(v) log q W(q^r/y). There is no
+loss of a factor r. Every 1≤r≤D divides h. All larger terms, with
+or without this restriction, contribute Oπ(√y) by (38). This also
+bounds the r>D portion of each actual sample, since h is fixed.
+
+Before smoothing, putting zero at the zero residue causes a bias
+bounded by
+    Σ_{1≤r≤D, q^r≤t} |p_r(v)| log q / q
+        ≪π t^θ log²(2t) ≪π √t.
+Here and below the sum includes v. The displayed estimate follows
+by bounding q^{rθ}≤t^θ and summing log q/q. Under (39) the additional
+one-site error is Oπ(X^−6 Σ_v B_v(t)). The two-site bound in BX16
+and (37) apply to the centered sum with local bound 2h B_v(t).
+Restore the fixed set S and the tails using (38). The same integration
+argument as in BX17 proves
+
+    𝔼_a sup_{Y≤y≤min(2Y,X)}
+      |P_a(y)−δ y/2−Dπ(y)|²  ≪π Y log²(2Y)                (2≤Y≤X).   (44)
+
+This proves square-root accuracy about the true mean, with a
+logarithmic loss, including for non-tempered local parameters.
+
+There is an alternative interpretation if one wants no f-dependent
+weights in the prime sums. Choose u uniformly from (ℤ/hℤ)× and put
+k=gcd(h,u−1). In the subfield K(a^(1/k)) use the ordinary first-prime
+sum with the same omissions. Conditional on k, its independent
+residue mean at v, excluding residue zero, is
+    Σ_{r|k} φ(r) Re p_r(v) log q W(q^r/y).
+Since reduction of units onto (ℤ/rℤ)× is surjective, Pr(r|k)=1/φ(r)
+for r|h. Average the ordinary sums over u for each a. This has the
+same independent expectation and the same bounds as (43)–(44).
+It need not agree pointwise with (43).
+
+Compared with the arbitrary polynomial sampling in §32 of the
+project's Grand_RH_Residual_Cross record, (43) uses cyclic extensions,
+positive local weights, polynomial discriminant and actual base
+changes. Its second-moment proof and probability threshold differ
+from that record's high-moment argument. Neither argument treats
+the individual trace mean as known.
+
+BX20   THE EXACT FIRST-PRIME TEST FOR WX01
+
+Use one common a at all cutoffs m≤X. Define
+
+    B_a(X) = Σ_{2≤m≤X} [P_a(m)−δ U(m)]⁻ / m,
+    Bπ(X)  = Σ_{2≤m≤X} Dπ(m)⁻ / m,           t⁻=max(−t,0).           (45)
+
+If preferred use only first rational primes in U. Indeed the higher
+rational powers cost O(√m) by the elementary Chebyshev bound, since
+the squares cost O(√m) and all remaining powers O(m^(1/3)log(2m)).
+Alternatively replace U by m/2 and drop B149 in this comparison.
+By (36), (44), the Lipschitz bound for the negative part, and the
+triangle inequality in L² of the finite box,
+
+    ‖B_a(X)−Bπ(X)‖₂ ≪π Σ_{m≤X} m^(−1/2) log(2m)
+                     ≪π √X log(2X).                                  (46)
+
+For each fixed reduced row the following criterion is exact.
+
+    All completed zeros of π lie on Re s=1/2
+       ⇔  for arbitrarily large integers X,
+           Pr_a{B_a(X)≤√X log²(2X)} ≥ 1/log(2X).                       (47)
+
+To prove necessity, on the line (9) gives Bπ(X)≤2Cπ√X. By (46)
+the success probability tends to one, with failure Oπ(log(2X)^−2).
+Conversely an off-line zero implies βπ>1/2. Then (16) gives
+Bπ(X)=X^(βπ+o(1)), since the missing initial term is bounded. On a
+success event the difference from Bπ(X) is at least Bπ(X)/2 for
+all large X. Hence (46) gives
+
+    Pr_a{success} ≤ X^(1−2βπ+o(1)).                                  (48)
+
+This rules out (47) even on an arbitrarily sparse cofinal sequence.
+The threshold 1/log(2X) may be replaced by any positive X^(−o(1))
+bounded away from one. The event also admits a deterministic count
+description since all tuples in (39) have equal probability.
+
+In particular, under B149, (47) for all rows of BX15 is equivalent
+to WX01's estimate (29). This follows by BX04, BX13 and the unchanged
+right-strip supremum in BX15. Different rows may use different
+horizons. Formula (47) is a first-prime test with one side and one
+explicit threshold. Its unknown part is a lower bound for success
+frequency, not the concentration estimate (46).
+
+A useful quantitative version follows without assuming either outcome.
+If the same probability is ≥X^(−η) along an unbounded sequence for
+a fixed η≥0, then βπ≤(1+η)/2. This would give successively narrower
+strips containing the zeros as η decreases. Estimate (35) controls
+other twists and leaves the success frequency unresolved.
+
+BX21   WHAT THE RATIONAL ROWS CANNOT REPRESENT
+
+There is a structural obstruction to one tempting direct transfer of
+the M149 estimate. Let π be a centered cuspidal row over any K of
+rank n≥2, or a degree-one row of nonzero normalized infinity type in
+BX03. Group the local logarithmic coefficients by rational prime
+powers as follows, using the local parameters also at bad places.
+
+    Gπ(p^k) = Σ_{v|p, f_v|k} f_v tr(A_v^{k/f_v}),
+    Hπ(p^k) = Re Gπ(p^k).
+
+At a bad v, tr denotes the corresponding power sum of the local
+parameters, padded by zeros. The coefficient in −L'/L is
+Gπ(p^k) log p. Write χ for a primitive Dirichlet character. Then
+
+    lim_{ε↓0} ε Σ_{p,k≥1} Hπ(p^k) overline{χ(p^k)}
+                             log p · p^{−k(1+ε)} = 0.                 (49)
+
+To see this use π and π∨ to take the real part before twisting.
+Outside a finite set each series is the logarithmic derivative with
+negative sign for a twist by the norm pullback of the conjugate of χ.
+At 1 those twists have neither zeros nor poles. Cuspidality excludes
+a trivial rank-one factor in higher rank, and the nonzero infinity
+type excludes it in rank one. Local corrections are regular there by
+the strict exponent bound. This proves (49). Products of two primitive
+rational rows in the same pairing have limit 1 for equal primitive
+characters and 0 otherwise, by the pole of ζ and nonvanishing at 1.
+Their absolute pairings stay uniformly bounded, by comparison with
+−ε ζ'/ζ(1+ε).
+
+Consequently Hπ cannot be a fixed absolutely summable combination
+of rational Dirichlet coefficient rows. Testing against each primitive
+character and applying dominated convergence would make every grouped
+coefficient zero. If Hπ vanished identically, L(s,π)L(s,π∨) would
+equal 1 in the region of absolute convergence and hence identically.
+But both finite L-functions are entire in these cases, and π has a
+completed zero with real part ≥1/2, where the gamma factors are
+regular units. This is impossible.
+
+The same argument rules out equality of all uncentered real slopes
+at 4,6,8,… with such a combination of real rational slopes. Equality
+of absolutely convergent Dirichlet series along an unbounded sequence
+of real arguments determines every coefficient. Multiply their
+difference by n₀^s for the first differing index n₀ and let s tend
+to infinity. Taking real parts only replaces each χ by the average
+of χ and its conjugate. For centered slope data the apparent extra
+pole correction must vanish first by exponential decay of the slope
+series as s→∞.
+
+In fact no sequence of finite linear combinations with uniformly
+bounded Σ |cχ| log(2 cond χ) can approximate these real samples
+simultaneously with error tending to zero at every fixed even index.
+The weighted bound gives uniformly small ℓ¹ tails beyond conductor Q,
+and only finitely many primitive characters remain below Q. A diagonal
+subsequence converges in ℓ¹. At each fixed sample the rational slopes
+are uniformly bounded by absolute convergence. The limit would give
+the impossible fixed combination. This does not exclude comparisons
+using cancellation of signed sums, growing cost, or nonlinear tests.
+
+A quantitative obstruction in degree one. Take K a Galois tower
+field of BX03, d=[K:ℚ], χ finite-unramified of nonzero normalized
+infinity type, and
+    b(p)=Re Σ_{v|p, f_v=1} χ(v),    w_p=log p · W(p/x).
+Let σ<1 be an available right zero bound for all unitary characters
+of K, and assume σ≥1/2. For every primitive rational ψ and t real,
+
+    |Σ_p b(p) Re(ψ(p) p^{it}) w_p|
+        ≪_{K,χ} x^σ log(2 cond ψ · (2+|t|)).                          (50)
+
+Indeed the products of χ or its conjugate with the norm pullbacks
+and norm twists remain nontrivial with nonzero normalized infinity
+type. Formula (12) applies with δ=0, also after the imaginary shift.
+The archimedean logarithmic derivatives at 2 cost O_{K,χ}(log(2+|t|))
+by Stirling, the conductor divides the extended modulus, and excluded
+prime factors cost O_K(log(2 cond ψ) log(2x)) at worst. Removing
+all terms f_v k≥2 costs O_K(√x) by Chebyshev.
+
+Writing G=Gal(K/ℚ) and
+    cχ=(#{g∈G:χ^g=χ}+#{g∈G:χ^g=χ⁻¹})/4>0,
+one also has Σ b(p)² w_p=cχ x+O_{K,χ}(x^σ).
+For an unramified p with a degree-one place, G acts simply transitively
+on the places above p. Expand the square of a real part as half the
+sum of the absolute square and the real part of the ordinary square.
+The two terms, summed over places and conjugates g, use the characters
+χ overline{χ^g} and χ χ^g. Each trivial term contributes x/2 before
+the factor 1/2, and the others have error O(x^σ) by (12). Ramified
+rational primes and higher powers are harmless as above. Thus for
+P(p)=Σ c_j Re(ψ_j(p) p^{it_j}) with real coefficients,
+
+    d Σ_p |b(p)−P(p)| w_p
+       + O_{K,χ}(x^σ) Σ_j |c_j| log(2 cond ψ_j · (2+|t_j|))
+         ≥ cχ x − O_{K,χ}(x^σ).                                      (51)
+
+More precisely the positive coefficient represented by the first
+O term can be taken to be the constant of (50) times x^σ. This follows
+by pairing with b and using |b|≤d. Even at a single growing sequence of
+scales, achieving o(x) absolute weighted error requires conductor-
+weighted cost at least a constant times x^(1−σ). The finite-order
+shifts cannot be used with a triangle inequality of subpower cost.
+This obstruction applies to coefficientwise approximation, not the
+one-sided test (47).
+
+BX22   SUBFAMILIES AND EXTERNAL EVIDENCE
+
+The following sources are separate inputs. No inference here imports
+their code or enlarges M149.blank_iff_grh.
+
+  R1. Finite-order Hecke characters of every number field are within
+      the externally checked HeckeArtin statement in reference [5].
+      Its definition of HeckeCharacter contains a finite_order field.
+      With this input BX03's type-zero rows and their norm translates
+      have the required line property. This also follows from the
+      separately supplied finite-sector package in Native01To08.
+
+  R2. Hu's Theorem 1.2 states σ=7/8 for all unitary Hecke characters
+      and reports a Lean proof. The broader character type matters.
+      Applied as an external input, (8)–(9) give |Dχ(x)|≤Cχ x^(7/8)
+      for centered characters, and the degree-one energy is O(X^(3/4)).
+      Liu's December preprint [7] states the sharper σ=0.8475127441296088.
+      If its estimate is used, the corresponding energy bound becomes
+      O(X^0.6950254882592176) and (51) forces cost at least a constant
+      times x^0.1524872558703912. For either input these energy bounds
+      follow by summing m^(σ−1) and applying (17). The bound on Jχ(k)
+      is Cχ Beta((4−σ)/2,k+1)/2 in absolute value. Neither exponent
+      reaches 1/2. The sharper numerical bound here is explicitly
+      conditional on the cited preprint.
+
+  R3. A genuine higher-rank example follows from the externally
+      checked EllipticRH statement [8] and classical modularity.
+      Let E/ℚ be a semistable elliptic curve with a multiplicative
+      prime, and F/ℚ a multiquadratic field containing i. The base
+      change π_F of its unitarily normalized GL₂ form has the line
+      property. Indeed, outside finitely many places,
+
+          L_F(s,π_F)=∏_{η∈Gal(F/ℚ)^} L_ℚ(s+1/2,E^η).
+
+      Each η is trivial or quadratic, and every E^η is an elliptic
+      curve over ℚ. The source puts all completed zeros in arithmetic
+      coordinates on Re u=1. The factorization and local units transfer
+      the right-half-strip assertion, and reflection handles the left.
+      Thus BX05 gives the desired bound for each such π_F. The
+      multiplicative prime gives nonzero Weil–Deligne monodromy N
+      which persists after restriction to every finite extension.
+      A split into two characters would have N=0, so no cyclic tower
+      can split this representation. Semistability gives r(I)=1 at
+      finite places. These are actual BX04 rows, even before the
+      additional cyclotomic reduction in BX15. The example 11.a1 has
+      conductor 11 and minimal discriminant −11. This application
+      covers no general symmetric power or arbitrary cuspidal form.
+
+BX23   POLYNOMIALLY RARE SUCCESS IS ENOUGH
+
+The frequency required in (47) can be lowered further. Keep the same
+field degree, the same success statistic and the same threshold.
+Enlarge only the coefficient box in (39). Given an integer k≥1 use
+side length ⌈X^(8k)⌉, and denote its law by Pr_k. For every fixed k,
+
+    ‖B_a(X)−Bπ(X)‖_{2k} ≪_{π,k} √X log(2X).                          (52)
+
+To prove this, fix t≤X. In the unsmoothed sum of BX19 first center
+each real local variable with respect to the independent uniform
+residues. Its absolute value is bounded by 2h B_v(t). Under those
+independent residues Hoeffding's exponential bound, or expansion of
+the even moment, gives a 2k-th moment at most
+    (C h² k Σ_v B_v(t)²)^k.
+For a direct proof, a centered variable bounded by b has exponential
+moment at most cosh(ub)≤exp(u²b²/2) by convexity. Multiply, optimize
+the two tails and integrate 2k s^(2k−1) times the tail probability.
+
+Every term of the expanded moment involves at most 2k places. The
+product of the distinct underlying rational primes is at most X^(2k).
+Consequently the total variation error per tuple is O_K(X^(−6k)).
+Even after the full expansion its cost is at most
+    O_K(X^(−6k)) (2h Σ_v B_v(t))^(2k).
+This is negligible by BX17. The deterministic bias and tail terms
+from BX19 are unchanged. Integrating the 2k-norm against the tent
+kernel and applying the weighted triangle inequality as in (46)
+proves (52). The prime statistic simply omits v|a, so there is no
+growing ramification cost in this comparison.
+
+On a fixed failing row the success event therefore has
+
+    Pr_k{B_a(X)≤√X log²(2X)} ≤ X^(−k(2βπ−1)+o(1))                    (53)
+
+for each fixed k. On a passing row its probability tends to one.
+Thus it is necessary and sufficient on each row that for arbitrarily
+large fixed integers k, success has probability ≥1/X at arbitrarily
+large X depending on k. Each fixed k still uses polynomial-height
+radicands and polynomial discriminants. A single such lower bound
+for one k gives βπ≤1/2+1/(2k).
+
+For a single schedule, take the side length ⌈X^(8k(X))⌉ with
+k(X)=⌈log log(3X)⌉. For every fixed k the same proof of (52) works
+once k(X)≥k, with constants independent of X. It follows that
+
+    line for π
+      ⇔ some fixed A>0 admits arbitrarily large integers X with
+        Pr_{k(X)}{B_a(X)≤√X log²(2X)} ≥ X^(−A).                      (54)
+
+Under failure the left probability decays faster than any power of
+1/X. Under the line it tends to one. In particular one may specify
+A=1. Here the law is the box law at that X. This version permits
+slightly larger than polynomial discriminants and has no hidden
+uniformity in k. The fixed-k version above avoids that price.
+
+The equivalent WX01 task is now to count enough successful radicands.
+For example (54) with A=1 asks for at least one successful tuple per
+X tuples as a proportion of the entire box, on a cofinal set of
+horizons for each row. Neither the small nontrivial twists of BX17 nor
+the second and higher centered moments determine that mean. All
+criteria refer to rows fixed independently of the test horizon.
+
+
+REFERENCES FOR BX15–BX23
+
+[1]  M149.Anchored.row_smooth and smooth_test in PrimeRows.lean,
+     plus Conclusion.lean and its evidence listed above. The tower
+     and base-change inputs are CL1–3. Earlier comparison source
+     DAI/Grand_RH_Residual_Cross_B-TIER.txt, §§21–24 and 32.
+[2]  Thorner–Zaman, §§2.1–2.2, equations (2.4), (2.6)–(2.8),
+     local bounds, Rankin–Selberg coefficients and the pole at one.
+     https://arxiv.org/pdf/1906.07717
+[3]  Stacks Project, Kummer extensions, §9.24.
+     https://stacks.math.columbia.edu/tag/09I6
+[4]  Arthur–Clozel, Chapter 3, Theorems 4.2 and 5.1, as in CL2.
+     Milne, Class Field Theory, for the reciprocity convention.
+     https://www.jmilne.org/math/CourseNotes/CFT.pdf
+[5]  Sutherland, verification of OpenAI's ERH challenge, HeckeArtin.
+     https://math.mit.edu/~drew/erh/
+[6]  Hu, A seven-eighths zero-free half-plane for unitary Weil
+     L-functions, version 2, Theorem 1.2 and linked formalization.
+     https://hexagonmath.org/2610.00216v2
+     https://github.com/Rogerhu12/hecke-seven-eighths
+[7]  Liu, Prime factors in sextic averages and a zero-free half-plane
+     for unitary Hecke L-functions, version 3.
+     https://hexagonmath.org/2612.04836v3
+[8]  Sutherland, verification of the EllipticRH arithmetic statement
+     and its precise completion hypothesis. LMFDB curve data.
+     https://math.mit.edu/~drew/openai-bsd/index.html
+     https://www.lmfdb.org/EllipticCurve/Q/11/a/1
+
+
+THE UNTWISTED MEAN
+Revision 3  ·  27 December 2026  ·  BX24–BX30
+
+The mean here is the deterministic, untwisted row Dπ in (8). It
+also occurs in the literal first moment of (43). The negative part
+of that first moment and the expectation of the negative part are
+different. We estimate both. Every implied constant below may depend
+on the fixed row. The problem requires no uniform conductor bound.
+
+BX24   THE ACTUAL FIRST MOMENT AND THE CENTERED ERROR
+
+Set D=n²+1 as in BX15, κ=1/[D(D+1)], and let
+Mπ,X(y)=𝔼_a P_a(y)−δ y/2 under (39) or any of the larger BX23 boxes.
+For 2≤y≤X,
+
+    Mπ,X(y)=Dπ(y)+Oπ(y^(1/2−κ) log²(2y)).                           (55)
+
+Indeed, the sum of the r>D terms in either model is at most
+Oπ(y^(θ+1/(D+1)) log²(2y)) by the proof of (38). The exponent is
+exactly 1/2−κ. The fixed omissions and the zero-residue bias cost
+Oπ(y^θ log²(2y)) by BX19. The one-site error is at most
+Oπ(X^−6 y log(2y)) by BX16–17. The uniform nonzero average for each
+remaining power was computed in BX19. This proves (55) without B149.
+In particular, writing M⁻ for the negative part after averaging,
+
+    Σ_{m=2}^X Mπ,X(m)⁻/m = Bπ(X)+Oπ(X^(1/2−κ) log²(2X)).            (56)
+
+Replacing δy/2 by δU(y) costs at most Oπ(δ√X) in (56) under B149.
+This saves a power in the bias for every nonprincipal row.
+
+For later use the good-place Rankin measure on the real line is
+
+    μ=Σ_{v good,r≥1} |p_r(v)|² (log q) q^(−r) δ_{r log q}.
+
+The mass of any interval of length one is Oπ(1). There exist fixed
+A₀,c₀>0 such that μ([T−A₀,T+A₀])≥c₀ for every sufficiently large T.
+Here is a local proof using only the simple Rankin pole, with no
+assumption about distant zeros. For Re z>0 the Laplace transform is
+the good part of −L'/L(1+z,π×π∨), so equals 1/z+g(z) near zero with
+g holomorphic. The finitely removed factors are regular units at 1.
+Choose 0<η<π small enough that the band [−2η,2η] lies inside the
+corresponding segment on the imaginary axis. H(u)=(sin(ηu)/(ηu))²,
+with H(0)=1, has an integrable triangular Fourier transform there.
+Fourier inversion after multiplying both μ and Lebesgue measure on
+[0,∞) by exp(−εu) gives the difference of the convolutions at T as
+the inverse transform of Ĥ(t)g(ε+it). As ε decreases to zero the
+two positive integrals converge by monotonicity and the difference
+has a finite limit by dominated convergence. Thus
+
+    ∫ H(T−u)dμ(u)=∫₀^∞ H(T−u)du+oπ(1)    as T→∞,
+
+by Riemann–Lebesgue. The right side tends to ∫ℝ H>0. Positivity on
+[−1,1] gives the unit-interval upper bound, including bounded T by
+local finiteness. The tails |T−u|>A₀ now cost Oπ(1/A₀). This gives
+the lower bound for sufficiently large fixed A₀.
+
+Multiplying back by exp(u) and summing unit intervals gives
+Σ_{v good,q^r≤y}|p_r(v)|² log q ≪π y, saving the logarithm in (37).
+Consequently Σ_v B_v(t)²≪π t log(2t) for BX17's truncated sums. In
+the proof of (52) this improves the independent centered moment to
+(Cπ' k t log(2t))^k, with Cπ' fixed. The same total variation error
+is negligible. Integrate the norm and sum with weights 1/m as there.
+Under B149, or unconditionally with δm/2 in place of δU(m), this gives
+
+    ‖B_a(X)−Bπ(X)‖_{2k} ≪π √(k X log(2X))                           (57)
+
+for all integers k≥1 with box side ≥X^(8k), rounded up. The estimate
+also follows for the absolute difference of the expectations with
+k=1. The implicit constant in (57) can be taken independent of k.
+In particular, when using a uniform-residue approximation of a 2k-th
+moment, the error after taking the root is at most a fixed multiple
+of X^−3 Σ_v B_v(t). No k-dependent count of unordered tuples is needed.
+
+BX25   AN UNCONDITIONAL BOUND FOR THE UNTWISTED ROW
+
+Write ρ=σ+iγ. Use the fixed-row zero-free region [9] and the log-free
+zero density theorem [10]. Put A=10⁷ n⁴[K:ℚ]. For suitable c=cπ>0,
+
+    1−σ ≥ c/log(3+|γ|),
+    #{ρ: |γ|≤T, σ>1−d} ≪π T^(Ad)     (T≥2, 0≤d≤1).                (58)
+
+Shrink c to absorb a possible fixed exceptional real zero, which
+lies strictly below 1. No effective bound uniform in π is claimed.
+In [10] take any fixed conductor cutoff containing π. Counting with
+multiplicity is understood. Only σ>1/2 is needed, where the gamma
+factors have no poles. The standard local count in |γ−v|≤1 is
+Oπ(log(3+|v|)). In fact (11) at 2+iv has left side bounded by the
+real logarithmic derivative there. Reflect at −1+iv, use the same
+Euler bound and Stirling on the gamma factors. Every zero in the
+unit window contributes at least 1/5 in the sum of inverse squares.
+
+For u≥0 equation (12) gives the absolutely convergent formula
+
+    Dπ(e^u)=−Re Σ_{σ>1/2} exp(ρu)/[ρ(ρ+1)] + Oπ(exp(u/2)).           (59)
+
+Use the J bound with exponent 1/2 on all other zeros and gamma poles,
+and the elementary pole corrections already evaluated in BX05. For
+σ>1/2 the two lower-order terms of J are O(|2−ρ|^−2), by direct
+comparison even at small height. Equation (11) sums their errors.
+
+For X≥3 let L=log X and group heights by T/2<3+|γ|≤T for dyadic T.
+In the range A log T≤L/2, write each X^(σ−1) as the integral of
+L exp(−Ld) from 1−σ to infinity. By (58) the sum of X^σ in a shell
+is at most a constant times
+
+    X ∫_{c/log T}^∞ L exp(−(L−A log T)d)dd
+      ≤ 2X exp(Ac−cL/log T).
+
+For d>1 the same counting majorant follows from the total count.
+The weight in (59) is O(T^−2), and
+2 log T+cL/log T ≥ 2√(2cL). There are O(L) such shells. Beyond
+exp(L/(2A)) the elementary local count bounds the whole weighted
+tail by Oπ(X(1+L) exp(−L/(2A))). Enlarging constants for bounded X,
+
+    |Dπ(X)|+Bπ(X) ≪π X log(2X) exp(−2√(2cπ log X)).                 (60)
+
+For the Bπ term, integrate (59) in absolute value, using
+∫₀^L exp(σu)du ≤ 2X^σ for σ>1/2 and BX07 for discretization.
+Equations (55)–(57) give the same bound for |Mπ,X(X)|, the mass
+in (56), and the expected sampled mass with the stated centering.
+Thus the estimate applies to the actual mean before any random
+twist. Its exponent still tends to one, not one half.
+
+There is also a consequence on the fixed full list without uniform
+constants. Equation (60) gives a_{π,m}→0 for each π. Truncate the
+geometric weights of BX08, using a_{π,m}≤1 on the remaining tail.
+Then a_m→0, S(N)=o(N) and |F_N|=o(N) by (17). Cesàro summation gives
+
+    E_e(X) ≤ E★(X) = o(X).                                           (61)
+
+The qualitative estimate (61) also follows from BX09 and absence
+of zeros at real part one. It is compatible with logarithmic
+exponent one and does not prove (29).
+
+BX26   SQUARE-ROOT ERROR AFTER REMOVING A FINITE ZERO SUM
+
+The negative mass Bπ needs a smaller height cutoff than the pointwise
+mean. For any subset I of right-hand zeros, with multiplicities, put
+Q_I(u)=Σ_{ρ∈I} exp(ρu)/[ρ(ρ+1)]. For L=log X≥1,
+
+    ∫₀^L |Q_I(u)|du ≪π
+       (Σ_{ρ∈I} X^(2σ) log(3+|γ|)/(3+|γ|)^4)^(1/2).                (62)
+
+To see this on [v−1,v], insert in the squared norm a nonnegative
+smooth majorant of the interval translated by v, of fixed compact
+support. Twice integrating by parts bounds the cross kernel after
+pulling out exp((σ+σ')v) by O((1+|γ−γ'|)^−2), uniformly in the
+two real parts. Use 2ab≤a²+b². Summing this kernel over γ' costs
+Oπ(log(3+|γ|)) by the unit-window count and convergence of
+Σ_{m≥1} m^−2 log(2+m). Cauchy gives the local L¹ bound. Take v=L−j
+for 0≤j<L and intersect the last interval with [0,L]. The local
+bound decays at least as exp(−j/2). Absolute convergence justifies
+passage from finite subsets to the full sum.
+
+Put H=X^((1−2/A)/3) log(2X)^(2/3). Retain only the following zeros:
+
+    I_X={ρ: σ>1/2, 3+|γ|≤H,
+          X^(σ−1/2) > (3+|γ|)^(3/2)/log²(3+|γ|)}.
+
+Then with z₊=max(z,0),
+
+    Bπ(X)=∫₀^L (Re Q_{I_X}(u))₊ du + Oπ(√X).                         (63)
+
+For the discarded small amplitudes the squared right side of (62)
+on a dyadic shell is Oπ(X/log² T), since the count is Oπ(T log T).
+These bounds are summable over dyadic T. For shells T>H, one has
+A log T≥3L. Zeros with 1−σ≥1/A contribute at most
+Oπ(T log T X^(2−2/A)) to Σ X^(2σ). For the others use
+exp(−2Ld)=exp(−2L/A)+∫_d^{1/A} 2L exp(−2Lt)dt. The counting estimate
+in (58) bounds the extra integral after summation by
+
+    Oπ(∫₀^{1/A} 2L exp((A log T−2L)t)dt) ≪π T X^(−2/A)
+
+before multiplication by X². The endpoint term obeys the same bound
+by (58). Thus the entire high tail in (62), squared, is at most
+Oπ(X^(2−2/A) H^−3 log²(2H))=Oπ(X). Use (59), the Lipschitz bound
+for the positive part, and BX07. This proves (63), also for (56).
+The cutoff depends on X. A fixed finite verification cannot remove
+every I_X. A low off-line zero eventually always belongs to I_X.
+
+For the pointwise analogue, retaining all σ>1/2 up to
+H₀=X^(1/2−1/A) log(2X) leaves Oπ(√X) in (59) at u=L. Repeat the
+last integral with L in place of 2L, then sum T^−2 times
+Oπ(T log T X^(1−1/A)) above H₀. Equation (55) transfers this
+estimate to the literal Kummer mean as well.
+
+
+BX27   A FINITE TEST DIRECTLY ON UNTWISTED PRIME POWERS
+
+CORRECTION: For the sign test one can dispense with the random
+extension, conductor growth and probabilities. A linear factor
+annihilates the main pole, including for the trivial degree-one row.
+A small complex phase distinguishes conjugate leading terms. This
+changes the test, not the set of rows or the desired conclusion.
+
+Fix a centered π from BX04. Pure norm twists are translated to the
+trivial character first, so that the only possible right pole is at
+one. Recall n is the rank, d=n[K:ℚ] and D=n²+1.
+For each integer N≥2 set
+
+    m=N⁵, k=2N⁴, η=N^−3, J=m+k+1, B=2^(24J),
+    P_l(t)=[w^l] exp(tw/(1+w)),
+    K_N(t)=2^−k Σ_{j=0}^k binom(k,j) exp(ijη)
+                   (P_{m+j}(t)−P_{m+j+1}(t)/2).
+
+These are finite polynomials. For l≥1 one may use
+P_l(t)=Σ_{b=1}^l (−1)^(l−b) binom(l−1,b−1)t^b/b!.
+The index set consists of good finite places v and 1≤r≤D with
+x=q_v^r≤B. For i=(v,r) define
+
+    z_i=b(v,r) x^−2 K_N(3 log x),      S_N=Σ_i z_i,
+    Δ_N=Σ_i |z_i|²,                    C_N=Σ_{i≠j} Re(z_i conj z_j)
+                                           =|S_N|²−Δ_N.                (64)
+
+Pairs are ordered. Distinct indices can have equal norms. There is
+no twist, no unknown zero in the coefficients, and no completion
+term in the sum. All powers retained in (64) are bounded in terms
+of rank alone. The following proof gives a majorant before the line
+test and a sharp exponential growth rate if the line fails.
+
+Write s(w)=(2−w)/(1+w), λ_a=(1+a)/(2−a). For l≥1,
+
+    [w^l] (s(w)−a)^−1 = 3 λ_a^(l−1)/(2−a)².
+
+Apply the indicated linear combination to the Taylor coefficients of
+−L'/L(s(w)) in (10). This is legitimate near w=0 by normal convergence
+there. Write
+
+    T_N(λ)=λ^(m−1) ((1+exp(iη)λ)/2)^k (1−λ/2).
+
+The a=1 pole vanishes because λ_1=2. The a=0 pole, gamma poles and
+all zeros with real part ≤1/2 have |λ|≤1 and |T_N(λ)|≤3/2. For
+all zeros in the open strip, |λ|≤2. The Euler side has exactly the
+coefficients in (64) before truncation, since x^(−s(w)) equals
+x^−2 exp(3 log(x)w/(1+w)).
+
+Here are explicit bounds for the truncations. On |w|=1/11 the maximum
+of Re(w/(1+w)) is 1/12, so |P_l(3 log x)|≤11^l x^(1/4).
+The sum of absolute coefficients of the polynomial combination is
+at most 3/2. For integer x the total absolute b at that norm is at
+most d x^(1/2) log x by the argument of (11). The tail x>B costs at
+most (3/2)d (4 log B+16)(11/64)^J ≤ 200d by integral comparison.
+For every t≥0, |exp(−t/2)P_l(t)|≤1 by coefficient extraction on
+circles of radius increasing to 1, since Re(w/(1+w))≤1/2 on the
+unit disk. Therefore |exp(−t/2)K_N(t)|≤3/2. The additional cost of
+discarding bad places and powers r>D is at most
+
+    Uπ=(3n/2) [ Σ_{v bad} log q_v/(q_v^(1/D)−1)
+         + [K:ℚ] (1−2^(−1/D))^−1 (D+1)D² ].
+
+Indeed |p_r(v)| q^(−r/2)≤n q^(−r/D). Sum the geometric tail and use
+Σ_{v} (log q_v) q_v^(−1−1/D) ≤ [K:ℚ] Σ_{a≥2} (log a) a^(−1−1/D)
+≤ [K:ℚ](D+1)D². For the last bound integrate on successive unit
+intervals starting at 1 with log a≤log u+1 for a−1≤u≤a.
+
+In particular, with V_{π,1}=256d+(4/3)Uπ+6(Zπ+2d+δ+1), one has
+
+    S_N=−3 Σ_{σ>1/2} T_N(λ_ρ)/(2−ρ)² + R_N,    |R_N|≤V_{π,1}.            (65)
+
+This choice agrees with the general bound in BX30 and differs from
+the function Vπ(y) in (36). With 1≤R≤2 an upper bound on the moduli of all λ_ρ,
+a direct bound before splitting off the right zeros gives
+
+    |S_N|≤V_{π,1} R^(m−1) ((1+R)/2)^k.                                    (66)
+
+Indeed the final linear factor is bounded by 2, the gamma sum of
+inverse squares is at most 2d, and (11) controls all zeros together.
+
+BX28   THE UNCONDITIONAL SIZE OF THE DIAGONAL
+
+For each fixed row, with the exact truncations of (64),
+
+    Δ_N ≍π N³.                                                        (67)
+
+Write F(t)=exp(−t/2) K_N(t) for t≥0. Radial coefficient extraction
+and dominated convergence, as in BX27, give
+
+    F(t)=exp(ikη/2)/(2π) ∫_{−π}^π
+         exp(i t tan(φ/2)/2 − i(m+k/2)φ)
+         cos^k((φ−η)/2) (1−exp(−iφ)/2) dφ.                          (68)
+
+The formula at the two endpoints is interpreted almost everywhere.
+Put y=tan(φ/2)/2, with dφ/dy=4/(1+4y²). Use the integral to extend
+F to the real line. Plancherel bounds the integral of |F|²+|F'|²
+there by a constant times
+
+    ∫_{−π}^π (1+y²)(dφ/dy) |cos((φ−η)/2)|^(2k) dφ ≪ k^−1/2=N^−2/√2.
+
+The last estimate follows from the Gaussian bound for cosine about
+its maximum modulo π. For unit intervals in u the squared supremum
+of F(3u) is bounded by a fixed multiple of its squared H¹ norm on
+the interval, by the fundamental theorem of calculus and Cauchy.
+The upper mass bound of BX24 now gives
+∫₀^∞ |F(3u)|²dμ(u) ≪π N^−2. In Δ_N the extra factor is log q≤log B
+and log B≪N⁵, proving the upper bound.
+
+For the lower bound write M=m+k/2. Uniformly for |a|≤1,
+
+    N² exp(−ikη/2) F(4M+aN²) → exp(−a²/16)/(2√π),                   (69)
+
+where π in the numerical constant is the circle constant. Substitute
+φ=u/N² in (68). The linear phase is au/4 and the cubic remainder
+is O((M+N²)|u|³/N⁶)=o(1) on compact u-sets. The cosine power tends
+to exp(−u²/4), since N²η→0. The final factor tends to 1/2.
+A bound C exp(−c u²) follows from the distance of φ−η to 2πℤ on
+[−π,π], which is at least max(0,|φ|−η). This justifies uniform
+integration and yields (69) by the Gaussian integral.
+
+The log-norm window |3u−4M|≤N² lies below log B for large N. Pack it
+with disjoint intervals of length 2A₀ and positive gaps. BX24 gives
+mass ≫π N². Powers r>D have finite total μ-mass, by summing
+n²(log q) q^(−2r/D), so the retained mass is still ≫π N². Throughout
+this retained window log q=u/r ≫π N⁵ and |F(3u)|²≫N^−4 by (69).
+Their product integrated against the retained measure proves (67).
+No lower bound for individual prime traces, Ramanujan hypothesis,
+or restriction on the multiplicities of the zeros has been used.
+
+BX29   THE EXACT SIGN ALTERNATIVE
+
+If the row satisfies the line property then (66) with R=1 and (67)
+give C_N=−Δ_N+Oπ(1). If it fails, set Rπ=max_ρ |λ_ρ|>1. The maximum
+exists since |λ_ρ| tends to one at unbounded height, there are only
+finitely many zeros in bounded strips of height, and reflection puts
+a failed zero on the right. Then
+
+    log |S_N| = m log Rπ + oπ(m),
+    C_N = exp(2m log Rπ+oπ(m))       for all sufficiently large N.    (70)
+
+To prove this choose the distinct λ of maximal modulus with largest
+real part and, in case of a tie, smallest imaginary part. Repeated
+zeros contribute the same nonzero coefficient times their positive
+multiplicity. All zeros of smaller modulus have a common bound R'<Rπ,
+with R'≥1. By (11) their total is Oπ((R')^(m−1) ((1+R')/2)^k).
+For maximal modulus, |1+exp(iη)λ|≥Rπ−1 and 1−λ/2≠0, since ρ≠1.
+Thus the chosen term has magnitude exp(m log Rπ+Oπ(k+1)).
+The smaller radii are negligible because k=o(m). Among equal radii
+a strictly smaller real part loses a fixed factor raised to k, using
+
+    |1+exp(iη)λ|²=1+Rπ²+2 Re(λ) cos η−2 Im(λ) sin η.
+
+At equal real part two distinct values are conjugate. The smaller
+imaginary part wins by a ratio at least exp(c'π kη) for some c'π>0
+and all large N. Here kη=2N→∞. Consequently every competitor is
+negligible, uniformly along the whole sequence. This proves (70)
+by (65), then (67). In particular there is no appeal to a generic
+phase, a simple-zero assumption or a choice of a good subsequence.
+
+The following statements for one row are equivalent:
+
+    Bπ(X) ≪π √X
+    ⇔ C_N≤0 for infinitely many N
+    ⇔ C_N/Δ_N → −1
+    ⇔ for every ε>0, C_N≤exp(εN⁵) for arbitrarily large N.           (71)
+
+Use (9) and (16) for the first statement. If the line fails the last
+statement fails with any 0<ε<2 log Rπ. On any fixed divergent integer
+subsequence one gets the same sign criterion. Strict negativity on
+a single finite initial segment is insufficient.
+
+One may isolate correlations between distinct rational primes. Group
+indices i of (64) by the rational prime p under v, and write Z_p=Σ z_i
+inside a group. There are at most D[K:ℚ] indices per group. Hence
+
+    0≤Σ_p |Z_p|² ≤ D[K:ℚ] Δ_N ≪π N³,
+    C_N^dist=Σ_{p≠p'} Re(Z_p conj Z_{p'})=|S_N|²−Σ_p |Z_p|².         (72)
+
+Thus the last inequality in (71) can use C_N^dist instead of C_N.
+No sign is claimed for C_N^dist on the line. In fact C_N^dist≤V_{π,1}²
+on the line and this upper bound cofinally is sufficient. The same
+reasoning applies after removing any graph of ordered pairs with
+maximum incoming and outgoing degrees exp(o(N⁵)), by 2ab≤a²+b²
+and (67). For example one can also discard pairs with integer norms
+within exp(N⁴) of one another, since the number of indices of any
+fixed norm is bounded. These removals apply to the subexponential
+upper test, not to the exact sign in (71).
+
+
+BX30   ONE UNTWISTED ARITHMETIC EXPRESSION FOR THE FULL EXPONENT
+
+Pole cancellation and the diagonal bound also work at every integral
+anchor l+1, l≥1. Put h_l=2l+1, a_l=l/(l+1), and use
+
+    s_l(w)=(l+1−lw)/(1+w),        λ_{l,b}=(l+b)/(l+1−b).
+
+In (64) change x^−2 to x^(−l−1), the argument 3 log x to h_l log x
+and the 1/2 multiplying P_{m+j+1} to a_l. Keep B, m, k, η and the
+prime-power list. Write S_{π,l,N} and Δ_{π,l,N} for these sums.
+Use the explicit, zero-independent constant
+
+    V_{π,l}=256d+(4/3)Uπ+2h_l(Zπ+2d+δ+1).
+
+Here are the estimates needed at this anchor.
+
+  • The coefficient of order b≥1 in (s_l(w)−ρ)^−1 is
+    h_l λ_{l,ρ}^(b−1)/(l+1−ρ)². Constants in (10) disappear.
+    The factor 1−a_l λ kills the pole at one and no open-strip
+    zero. The denominators are at least as large in modulus as
+    before, and |λ|≤(l+1)/l for strip zeros. On |w|=1/11 the
+    Euler tail exponent after the local x^(1/2) bound is
+    −(l+1)+1/2+h_l/12=−5h_l/12≤−5/4. The combination now has
+    absolute weight ≤2. Thus the tail is at most
+    2d(4 log B+16)(11/64)^J≤256d. The bad and high-power bound
+    is (4/3)Uπ. This proves (66) with V_{π,l} for any radius
+    1≤R≤(l+1)/l bounding the zero moduli in the λ-coordinate.
+    Indeed |1−a_l λ|≤2.
+  • In (68) the last factor becomes 1−a_l exp(−iφ), with limit
+    1/(l+1) at zero. Thus (69) has constant 1/((l+1)√π) and
+    the window is |h_l u−4M|≤N². This gives
+    Δ_{π,l,N} ≍_{π,l} N³ for each fixed pair. The index set
+    is unchanged, and the window still lies below log B.
+  • The comparison of maximal radii, phase tie breaking and
+    nonzero residues in (70) are unchanged. In particular, if
+    R_{π,l}=max(1,sup_ρ |λ_{l,ρ}|)>1 then
+    log |S_{π,l,N}|/N⁵→log R_{π,l}. For R_{π,l}=1 the bound is
+    |S_{π,l,N}|≤V_{π,l} at every N.
+
+Enumerate the pairs (π,l) of the centered BX04 list and positive
+integers with each pair present. For j indexing such a pair write
+S_{j,N}, Δ_{j,N}, V_j and l_j. Define for N≥2
+
+    T★(N)=Σ_{j=1}^N 2^−j [(V_j²+|S_{j,N}|²)/(2V_j²+Δ_{j,N})]^(l_j).
+
+For this arithmetic quantity,
+
+    lim_{N→∞} log(1+T★(N))/(2N⁵)
+       = 2β★−1 = lim_{X→∞} log(1+E★(X))/log X.                        (73)
+
+    CX_RH17 ⇔ T★(N)<1 for all N≥2
+            ⇔ T★(N)≤1 for arbitrarily large N
+            ⇔ T★(N)→0.                                                (74)
+
+On failure it tends to infinity exponentially in N⁵. In particular,
+a single rigorously evaluated T★(N)≥1 would contradict CX_RH17.
+The test is finite in each N for a fixed enumeration with supplied
+row data. No claim is made of an algorithm to enumerate all cusps,
+of practicality of B, or of exact decidability of real comparisons.
+
+Proof. Write b★=β★−1/2. For every zero of every row,
+
+    |λ_{l,ρ}| ≤ (l+1/2+b★)/(l+1/2−b★) = R_l,
+    l log R_l ≤ 2b★.
+
+Indeed when σ>1/2 the squared ratio decreases with γ². Integrate
+1/(l+1/2−t) over −b★≤t≤b★ for the logarithmic inequality.
+Conversely every fixed right zero satisfies
+l log |λ_{l,ρ}|→2σ−1 by expansion at infinity. Therefore
+
+    sup_{π,l} l log R_{π,l}=2β★−1.
+
+By (66) at the new anchor, |S_{π,l,N}|≤V_{π,l} R_l^(m+k−1).
+The fraction in the summand is at most R_l^(2(m+k−1)).
+Raising it to l and summing gives T★(N)≤exp(4b★(m+k−1)),
+uniformly even over newly introduced rows. For the reverse exponent
+keep any fixed pair with R_{π,l}>1 once its index occurs. Its
+denominator grows only polynomially by (67) at that anchor. Its
+contribution has exponent l log R_{π,l} in (73). Take the supremum.
+When b★=0 the upper bound suffices. The last equality is (1).
+
+On the line every fraction is at most one, so T★(N)≤1−2^−N.
+Each fixed fraction tends to zero by the diagonal lower bound.
+Truncation of the geometric tail proves convergence to zero. On
+failure (73) gives divergence, proving (74). For a sign criterion
+alone use just l=1 in every row, by BX29. All anchors are used to
+recover the precise real-part supremum in (73) without imaginary
+shifts.
+
+WHAT REMAINS FOR THE UNTWISTED MEAN
+
+There are now two ways to locate the same gap under B149.
+
+  Analytic. In (63) prove that the integral of the positive part is
+  Oπ(√X) for each row, or ≤X^(1/2+ε) cofinally for each ε>0.
+  The latter suffices by (16). Equations (58)–(63) settle the error,
+  including the high zeros. They do not bound that retained sum
+  at the desired exponent. For instance, an isolated real zero at
+  σ₀>1/2 would itself contribute (X^σ₀−1)/[σ₀²(σ₀+1)] before
+  interaction with other terms. A zero density upper bound cannot
+  exclude even one such zero at fixed height. Equation (16) handles
+  cancellations among multiple zeros in the converse direction.
+
+  Arithmetic. By (72) it suffices to show, for every fixed remaining
+  row, that for every ε>0 there exist arbitrarily large N with
+
+      Σ_{p≠p'} Re(Z_p conj Z_{p'}) ≤ exp(εN⁵).                         (75)
+
+  All diagonal terms and all pairs above the same rational prime
+  together are Oπ(N³) in absolute sum, by (67) and the bounded
+  group size in (72). The missing upper bound concerns different
+  rational primes. The trivial Cauchy bound contains the number
+  of terms, whose available bound is exponential in N⁵. It cannot
+  give (75) for every ε. BX17 controls centered twists, whereas
+  (75) is an untwisted correlation. The M149 estimates apply to
+  the Dirichlet sector of (71). No transfer to (75) for arbitrary
+  cuspidal local traces has been supplied.
+
+Neither description is an additional independent WX endpoint.
+Their equivalence to the row target is proved. The target itself
+remains open. In particular (73) does not identify a zero exponent
+from finitely many computed values.
+
+REFERENCES FOR BX24–BX30
+
+[9]  Peter Humphries, with an appendix by Farrell Brumley,
+     Standard Zero-Free Regions for Rankin–Selberg L-Functions via
+     Sieve Theory, introduction, equation (1.1) for the standard
+     L-function over a number field, including the possible exception.
+     https://arxiv.org/pdf/1703.05450
+[10] Jesse Thorner and Asif Zaman, An unconditional GL(n) large sieve,
+     Theorem 1.2 with (1.4) for the density bound. Sections 2.1–2.2
+     supply the standard and Rankin–Selberg inputs as in CL3 and [2].
+     https://arxiv.org/pdf/1906.07717
+
+The filters, limits and sign tests above are derivations in this
+record. The cited theorems do not assert (75) or CX_RH17. No
+compilation, verification or publication is claimed for BX24–30.
+
+
+DISTINCT RATIONAL PRIMES
+Revision 4  ·  27 December 2026  ·  BX31–BX38
+
+We work with the same centered rows as BX04. Equations (76)–(80)
+address the original expression (75). Equations (81)–(94) replace it
+by correlations with no Laguerre weights. The second route uses B149
+only for the rational reference. A twist in an auxiliary argument
+does not turn a conclusion about that twist into a conclusion about
+the original row.
+
+BX31   TERMS THAT CAN BE BOUNDED IN ABSOLUTE VALUE
+
+Put q=q_v=p^f, x=q^r=p^a, a=fr. Retain the notation of BX27. For
+good v write k_v for the number of Satake parameters of modulus >1
+with multiplicity. Unitarity gives the same number of parameters of
+modulus <1, because the multiset is invariant under α↦1/conj α.
+Put k_v^+=max(1,k_v)≤max(1,⌊n/2⌋).
+
+On each unit interval in u=log x one has
+
+    Σ_{r>k_v^+ or a≥D} |b(v,r)|/√x ≪π 1.                            (76)
+
+Here and below sums include all v under consideration. For a≥D the
+bound is n f log p times p^(−a/D). At a=D sum (log p)/p over a
+bounded ratio interval by Chebyshev. For a>D the full tail is
+summable by geometric comparison, with at most [K:ℚ] choices of v
+above a given p for fixed a. Fixed bad places also have summable tails.
+
+It remains to consider 2≤r<D and k_v<r. Partition by k_v=k.
+Small roots contribute at most n q^(−r/2) before the log weight.
+If k>0, write U_j=q^(−j/2) Σ_{|α|>1} α^j, 1≤j≤k. Newton's identities
+express the normalized r-th power sum of these k roots as a polynomial
+in the U_j of weighted degree r, the weight of U_j being j. Indeed,
+first express elementary symmetric functions in the first k power
+sums and use the degree-k characteristic recurrence. Each monomial
+contains at least two factors since r>k. All |U_j|≤n by the local
+bound. Moreover, on this interval
+
+    Σ_v |U_j|² log q ≪π 1.
+
+The full normalized power sum has that bound by the unit mass of μ
+in BX24, since j log q varies over an interval of bounded length.
+The subtracted small roots use Σ_v (log q)/q^j on the corresponding
+log q interval, also bounded by Chebyshev. Apply Cauchy to two factors
+of each monomial and bound the rest pointwise. This proves (76).
+
+By (68), sup |F|≪N^−2, integrating the absolute cosine power. Since
+log B≪N⁵ the discarded terms cost Oπ(N³) in absolute value in S_N.
+Pairs with BOTH ends discarded cost Oπ(N⁶) absolutely. Mixed pairs
+cannot be discarded individually at this cost. Instead use the
+triangle inequality before squaring and (72) on each retained subset.
+Thus in (75) it suffices to use only
+
+    a<D,    1≤r≤k_v^+.                                                (77)
+
+In particular ranks 1–3 require only first prime ideals. This does
+not remove residue degrees f>1. At rank 4 one can also keep just
+r=1 for the subexponential test. By [11], for every fixed ε>0,
+Σ_v max_j|α_{v,j}|² q^(−1−ε)<∞. For 2≤r≤D bound
+|p_r(v)| q^(−r/2)≤n max_j|α_{v,j}|²/q. Up to x≤B this costs
+O_{π,ε}(B^ε log B), hence exp(o(N⁵)) by taking ε arbitrarily small.
+We use this last refinement only for the exponent test.
+
+There is a separate absolute estimate for pairs with a large norm.
+On a unit interval starting at u, BX24 and Cauchy give
+Σ |b|/√x ≪π exp(u/2) for the indices in (64), using Chebyshev on
+Σ log q. Coefficient extraction on radius 0<t<1 gives
+|z_i|≤(3/2)|b| t^−J x^(−2+3t/(1+t)). Take t=1/2 for the whole sum
+and t=1/8 for the tail. This yields
+
+    Σ_i |z_i| ≪π J 2^J,       Σ_{x≥Y}|z_i| ≪π 8^J Y^(−2/3).
+    Σ_{max(x_i,x_j)≥64^J}|z_i z_j| ≪π J.                              (78)
+
+Thus all pairs touching that tail are controlled, even with no sign.
+For the exponent test one may truncate S_N first at 2^(9J/2) since
+its remaining tail is Oπ(1).
+
+BX32   THE RATIONAL-PRIME DIAGONAL AND THE SIGN OF (75)
+
+Write H_N=Σ_p |Z_p|², as grouped in (72), and c₀=4/(9√(2π)), where
+π inside this numerical constant is the circle constant. Then
+
+    Δ_N ∼ c₀ N³                          for every fixed row,
+    H_N ∼ c₀ |Stab_G(π)| N³              if K/ℚ is Galois,             (79)
+
+where G=Gal(K/ℚ) acts by conjugation on the representation. Both
+statements are independent of any critical-line assertion.
+
+Details of the localization. If a positive measure ν supported on
+[0,∞) has Laplace transform R/z plus a holomorphic germ at zero,
+the proof of BX24 gives bounded unit masses and, for continuous
+compactly supported g and M=m+k/2,
+
+    N^−2 ∫g((3u−4M)/N²)dν(u) → (R/3)∫ℝ g(t)dt.
+
+Indeed convolve ν with BX24's H normalized to have integral one.
+The convolution tends to R at positive infinity. Every fixed translation
+of the scaled test changes the normalized integral by o(1) by uniform
+continuity. The bound by unit masses is uniform in the translation,
+so one can integrate this difference against H. The result also
+applies by polarization to cross measures dominated by the sum of
+two such positive measures when the same pole expansion is available.
+
+For F in (68), extended to the line as there, Plancherel gives
+∫ |F|²∼N^−2/√(2π) and ∫ |F'|²≪N^−6. Indeed the first integral is
+1/(2π) times the integral in φ of the squared cosine power, times
+|1−exp(−iφ)/2|²·4/(1+4y²), y=tan(φ/2)/2. At φ=t/N² the multiplier
+tends to one and the cosine power squared tends to exp(−t²/2).
+For the derivative insert y². Its product with 4/(1+4y²) is
+sin²(φ/2) and the Gaussian bound of (69) applies. The central limit
+profile (69) exhausts this first integral, since
+∫ exp(−t²/8)/(4π) dt=1/√(2π). Thus the mass of |F|² outside
+|t−4M|≤A N² is o_A(N^−2), meaning the limsup after division by
+N^−2 tends to zero as A→∞. The same holds for |F(3u)|² against
+any ν above, by the unit-interval supremum bound of BX28, enlarging
+the excluded central interval by a bounded amount when needed.
+The extra log factor in (64) is O(N⁵) on its finite support.
+
+To see where the mass lies, fix any prime b≤D[K:ℚ] and any integer
+s≥1. Choose s Dirichlet characters ψ_j of exact order b, each of a
+different prime conductor congruent to 1 modulo b and avoiding
+all rational primes ramified in K or below a bad place of π.
+
+Dirichlet's theorem supplies these primes.
+Their norm lifts give pairwise nonisomorphic twists of π by new
+ramification at distinct places. Form the positive measure
+
+    |s^−1 Σ_j ψ_j(q^r)|² dμ
+
+with the indicated multiplier at each atom of μ, omitting primes
+over the conductors. By expanding the square its Laplace transform
+has residue 1/s, since each Rankin cross product at 1 is regular
+and nonzero except for identical twists, by [12]. Finite omissions
+do not affect residues. At every rational exponent a divisible by b
+the multiplier is one. On any central scaled window as above their
+normalized mass is therefore at most the corresponding mass for
+residue 1/s. The finitely removed places have finite total mass.
+Let s→∞, then take the finite union over b. This proves that a>1 in
+(64) contributes o(N³) to Δ_N. For μ itself the unbounded exponents
+outside this finite union cost finite mass when r>D by the local
+bound. Thus a=1 exhausts the leading term. On the central window
+log q=u∼4N⁵/3, and the scaled integral contributes
+N^−2/(3√(2π)). This proves the first assertion of (79).
+
+For Galois K use off the finitely many bad rational primes the measure
+
+    ν=Σ_{p,r} f² log p |Σ_{v|p} p_r(v)|² p^(−fr) δ_{fr log p}.
+
+The common residue degree is f. Its Laplace transform is the sum
+of the good negative logarithmic derivatives at 1+z for
+π×(π^g)∨, g∈G. Each target place occurs f times in an orbit sum.
+Thus its residue is |Stab_G(π)| by [12]. Cauchy bounds ν by
+[K:ℚ]μ, so higher exponents have negligible mass on the same scale.
+For a=1 the grouped diagonal has exactly the additional factor log p
+against ν. The remaining grouped terms have squared norm o(N³) by
+bounded multiplicity per p and (79)'s first assertion for the tail.
+Their cross terms are o(N³) by Cauchy. This proves (79).
+
+Consequently for any centered Galois row
+
+    on the line    C_N^dist ∼ −c₀ |Stab_G(π)| N³,
+    off the line   C_N^dist = exp(2N⁵ log Rπ+oπ(N⁵)).                 (80)
+
+Use (66), (70) and (72). On these rows recurring nonpositivity of
+the original DISTINCT-prime sum is equivalent to the line property.
+The upper bound (72) is still sufficient over other fields.
+
+BX33   GENUINE CASES OF THE DISTINCT-PRIME BOUND
+
+Here the external inputs are separate from B149. Reference [5] as
+spelled out in [13] supplies the finite Artin assertion, including
+arbitrary finite omissions. Apply it when the unramified factors of
+a cuspidal row agree with a finite-image representation. Agreement
+on Re s>1 and meromorphic uniqueness give equality after omissions.
+Omitted standard factors are regular units on Re s>1/2 by CL3.
+So are the gamma factors there. By reflection the row passes (75)
+with C_N^dist≤V_{π,1}² for every N, and with (80) on a Galois field.
+
+Here are examples that survive BX04. Take the odd weight-one Artin
+representation with projective image A₅ from the level 633 form of
+[14]. For 1≤j≤5 its symmetric powers are irreducible. The associated
+cuspidal lifts exist by the established symmetric powers through four
+and Wang's Theorem A for five [15]. The strong modularity condition
+holds for this odd modular form over ℚ by conjugating its coefficients.
+At every cyclic prime-degree extension the restricted projective
+image stays A₅, since its quotient would be cyclic. The irreducibility
+criterion therefore persists. To see that the isobaric base change
+stays cuspidal, compare its incomplete Rankin self-product to the
+Artin function of the endomorphism representation. The latter has
+pole order one at 1 by irreducibility, Brauer induction and Hecke
+nonvanishing there. The former has order Σ e_j² by [12] for constituent
+multiplicities e_j. Hence there is exactly one constituent of
+multiplicity one. All comparisons use unramified parameters.
+
+As in BX04 adjoin i and remove finite inertia by cyclic towers.
+One may pass to their normal closure over ℚ, still solvable since
+the normal closure of a tower of cyclic extensions is solvable.
+Over the tower field the remaining Galois extension is solvable and
+therefore also a cyclic prime tower. This gives Galois BX04 examples
+in each rank 2 through 6. Every conjugate has the same good factors
+because the parameters descend from ℚ. Strong multiplicity one gives
+|Stab_G(π)|=[K:ℚ]. Thus [13] gives an actual negative asymptotic
+in (80) for these examples. This use of an external result does
+not constitute an import of its Lean proof into the project.
+
+There is an optional route in every rank n≥2 with a different
+evidence status. Assume the prime estimate of Chen [16], equation
+(1.1), as a preprint input. For a semistable non-CM elliptic curve
+over ℚ with a multiplicative prime, take its unitarized symmetric
+power n−1 over a totally real field by [17], followed by a cyclic
+tower containing i. A regular nilpotent monodromy block of length n
+at the multiplicative place persists on restriction. A nontrivial
+isobaric split would decompose this block. Thus the representation
+remains cuspidal as required by BX04. Semistability gives trivial
+finite inertia in the Weil part. Finite-order everywhere finite-
+unramified twists are also permitted. Summing [16] over Frobenius
+classes with the twist values gives Σ_{q≤x} p₁(v)≪π√x log(2x).
+Partial summation gives the log-weighted version with one extra
+log. Good powers r≥2 cost Oπ(√x log²(2x)) by temperedness here.
+Consequently (16) gives the line and (66) proves (75). This last
+paragraph is conditional on [16], with no claim of independent
+verification of that recent preprint.
+
+
+BX34   A SHORT-INTERVAL SUM IN ONE MOVING RESIDUE CLASS
+
+Assume B149 in BX34–38 for rational Dirichlet comparisons. When
+δ=0 no comparison is needed. Fix an odd prime ℓ unramified in K,
+away from all bad places of π. It can be chosen separately for each
+row. Let L tend to infinity through positive integers. For large L put
+
+    X=e^L,   h=exp(−L^(1/3)),
+    Q=largest power of ℓ not exceeding L/(log L)^4.                    (81)
+
+Here Q is the progression modulus, distinct from the conductor in (8).
+Let χ range over rational Dirichlet characters of ℓ-power conductor,
+including the principal one. Write πχ=π⊗(χ∘Norm) in the unitary
+convention, and set b_ℓ=sup_χ β_{πχ}−1/2 ∈ [0,1/2]. A nonprincipal
+character is ramified above ℓ after pullback, since the norm on units
+for an unramified local extension is onto. Hence it cannot produce
+a principal twist. The positive scalar normalization is unchanged.
+At primes away from ℓ we may use the actual Euler coefficients of πχ.
+
+Define first the full coefficient, zero except at rational prime
+powers x=p^a with p≠ℓ,
+
+    c(x)=x^−1/2 [Σ_{v|p,f_v|a} b(v,a/f_v) − δ log p].
+
+Here f_v is the rational residue degree. The rational subtraction in
+every power cancels the principal pole, also in the Euler comparison
+after twisting. For the shortened coefficient c₀(x) keep a<D and
+only good v satisfying (77), and in the rational term retain only
+a=1. The subscript 0 here denotes a coefficient, distinct from the
+constant in (79). For either coefficient d define
+
+    W_d(t)=Σ_{t−h<log x≤t, x≡1 (mod Q)} d(x),
+    I_d(L)=h^−1 ∫₀^L |W_d(t)|² dt.                                   (82)
+
+This is a finite sum. With u=log x, v=log y write
+w_L(x,y)=max(0,min(L,u+h,v+h)−max(u,v))/h. Each ordered pair gets
+this nonnegative weight. It is zero unless |log(x/y)|<h.
+Define the signed sum
+
+    Pπ(L)=Σ_{x=p^a,y=p'^{a'}, x,y≤X, x≡y≡1 (mod Q), p≠p'}
+            w_L(x,y) Re(c₀(x) conj c₀(y)).                            (83)
+
+For the same rational prime, distinct powers are separated by at
+least log 2>h for large L. Thus I_{c₀}=Pπ plus just the ordinary
+diagonal at equal x. By BX24 that diagonal is Oπ(L²). Indeed at
+each norm Cauchy costs at most [K:ℚ]+1 terms, and summing
+|b(v,r)|²/x costs at most L times μ([0,L]). The rational term uses
+Chebyshev. Also |√I_c−√I_{c₀}|≪π√L. To see it, the discarded
+absolute mass is Oπ(1) per unit log interval by (76) and the
+analogous elementary bound for rational powers a≥2. In the square
+only neighboring unit intervals can interact, since w_L vanishes
+otherwise. These comparisons hold with any further restrictions
+on the individual terms. In particular Pπ≥−Oπ(L²).
+
+BX35   A UNIFORM UPPER ESTIMATE WITHOUT A POINTWISE PRIME ERROR
+
+For the unshortened coefficients, with β=1/2+b_ℓ, one has
+
+    I_c(L) ≪π exp(2b_ℓ L) L [log(3Q/h)]².                            (84)
+
+The same proof works with other moduli supported on good unramified
+primes, with those primes omitted and β an upper bound for all the
+corresponding twisted zero real parts, β≥1/2. For use below we give
+the argument, including the conductor dependence.
+
+For a character modulo Q use the primitive automorphic twist and
+subtract the primitive rational twist times δ in the negative log
+derivative. Remove all Euler factors at primes dividing Q. Call the
+result Fχ(s). Its Dirichlet coefficients are χ(x)√x c(x) off the
+omissions. For extra moduli include ℓ in the omissions as before.
+The only possible principal pole at one cancels, including for the
+principal character. There is no exceptional pure norm twist by
+the scalar convention. At an unramified place above a prime dividing
+Q the conductor exponent of the local twist is at most n times
+that of the rational character, by the unramified Weil parameter
+and the norm on units. Thus the finite log conductor is Oπ(log(3Q)).
+Only finitely many archimedean shifts occur, as the rational signs
+at infinity have two choices. The removed logarithmic derivatives
+on Re s≥1/2 are Oπ(log(3Q)) by the local gap 1/D and the geometric
+series at each omitted prime.
+
+Set s=β+1/L+it and B_t=log(3Q(3+|t|)). By (11) at 2+it the number
+of zeros within one unit of t is Oπ(B_t), for either completion.
+Subtract the log derivative at 2+it from the one at s as in (10).
+The distant zero terms are Oπ(B_t), using (11) there since the
+difference decays quadratically. The gamma terms are bounded using
+the strict fixed gap, or Stirling. Principal poles cancel before
+any absolute values are taken. Thus
+
+    |Fχ(s)|² ≪π B_t² + B_t Σ_{|γ−t|≤1} (L^−2+(t−γ)²)^−1,
+
+counting both zero multisets. Integrating over j≤t≤j+1 gives
+Oπ(L log²(3Q(3+|j|))) by the same count and the Cauchy kernel
+integral. There is no hypothesis on distances between ordinates.
+
+Put α=b_ℓ+1/L, or β−1/2+1/L in the general version. The bilateral
+Laplace transform of the unrestricted log-window sum with character
+χ(x) is
+
+    (1−exp(−hz))/z · Fχ(1/2+z).
+
+This follows directly far to the right. It remains valid in L² on
+Re z=α. Indeed the transform is analytic between that line and a
+fixed initial line Re z=2. The preceding log derivative argument
+gives polynomial growth there, uniformly in height for fixed Q,L.
+Pair the inversion on the initial line with a compactly supported
+smooth function of the log variable. Its transform decays faster
+than every power on the closed intervening strip by integration by
+parts. Shift the contour, then use uniqueness of distributions and
+Plancherel, since the transform on the new line is square integrable.
+This identifies the weighted window function even when its original
+Dirichlet series does not converge on the new line.
+
+Bound the multiplier by min(h,2/|t|). The unit estimates summed with
+its square are Oπ(h L log²(3Q/h)), by splitting at 1/h and summing
+dyadically thereafter. Undo the exponential weight on [0,L] at cost
+exp(2αL) in the squared norm. Divide by h. Project to x≡1 modulo Q
+by averaging all characters and use Cauchy. This proves (84).
+Any combination of the same twists with bounded sum of absolute
+weights obeys the corresponding estimate. In particular on the line
+for all these twists one has Pπ(L)≤Oπ(L^(5/3)) for (81).
+
+BX36   WHY ONE PROGRESSION DETECTS EVERY FIXED TWIST
+
+The direct reciprocal to (84) at the level of exponents is
+
+    lim_{L→∞} log(1+max(Pπ(L),0))/L = 2b_ℓ.                           (85)
+
+No choice of an advantageous subsequence of moduli is made. We
+prove the lower bound. Let ρ* be any right zero of any one fixed
+twist of ℓ-power conductor. For all sufficiently large L that
+character occurs modulo Q. Take 0<ε<1 and a fixed integer l≥1
+chosen sufficiently large below. Use the real anchor of BX30,
+d_l=2l+1, λ_ρ=(l+ρ)/(l+1−ρ). Put
+
+    m=⌊(1−ε)d_l L/4⌋,     H=⌊L/(log L)²⌋,
+    G_j(u)=exp(−d_l u/2) P_{m+j+1}(d_l u),       0≤j≤H.
+
+At the anchor l+1 take the coefficient of order m+j+1 of Fχ(s_l(w))
+and average over characters modulo Q. The gamma poles and the zeros on
+or left of the line contribute O_{π,l}(log(3Q)) by (10)–(11) with
+the twist conductor estimate. The rational zeros are in this error
+by B149. Omitted factors at ℓ cost Oπ(1) by the bound on the local
+normalized series. On the Euler side the coefficient has precisely
+the weight G_j. Thus
+
+    Σ_{x≡1 (mod Q)} c(x) G_j(log x)
+      = −φ(Q)^−1 Σ_{χ mod Q, Re ρ>1/2}
+          A(λ_ρ) λ_ρ^(m+j) + O_{π,l}(log(3Q)),
+      A(λ)=(1+λ)²/d_l.                                                (86)
+
+Here ρ runs over the completed zeros of πχ with multiplicities.
+Indeed A(λ_ρ)=d_l/(l+1−ρ)². No polynomial pole filter is needed
+because the rational subtraction has already removed the pole.
+
+We can multiply G_j by a smooth cutoff equal to one for u≤L−1
+and zero for u≥L with bounded derivative, with exponentially small
+error. To check this choose a fixed t>0 so small that
+c_ε=tanh(t/2)/2−(1−ε)t/4>0. Extract the polynomial on radius e^−t.
+For u≥L−1 the coefficient weight is bounded by
+
+    exp((m+j+1)t − d_l u tanh(t/2)/2).
+
+Even the crude local estimate gives Σ_{u≤log x<u+1}|c(x)|≪π
+(1+u)e^u. For d_l c_ε>2 the series from L−1 onward is exponentially
+small, uniformly since H=o(L). Such l can be arbitrarily large.
+
+Here is the finite power-sum estimate that prevents cancellation
+between zeros of different moving twists. Fix 1<r<|λ_{ρ*}|. List
+the λ with modulus >r for all characters in (86). Their number s,
+with repetitions, is O_{π,l,r}(Q log(3Q)) by (11), since
+|1+λ|≥r−1. Thus 1≤s≤H and s log L=o(L) eventually. Let λ₁ have
+maximal modulus, z_i=λ_i/λ₁ and b_i=A(λ_i)/A(λ₁). Then z₁=b₁=1,
+|z_i|≤1 and |b_i−1|≤C_{l,r}|z_i−1|. With C=C_{l,r}, put
+δ₀=1/[4s(m+C+1)], t=1−δ₀, and consider
+
+    U(t)=Σ_i b_i z_i^m/(1−t z_i),          D(t)=∏_i (1−t z_i).
+
+In the real part keep the first term 1/δ₀. For all others compare
+with 1/(1−t z_i), whose real part is positive. Since
+|b_i z_i^m−1|≤(m+C)|1−z_i| and |1−z_i|≤2|1−t z_i|,
+Re U(t)≥1/(2δ₀). Also |D(t)|≥δ₀^s. Now D U is a polynomial of
+degree <s. Its coefficients are convolutions of coefficients of D
+with the first s Taylor coefficients of U. The absolute coefficient
+sum of D is at most 2^s. Therefore
+
+    max_{0≤j<s} |Σ_i b_i z_i^(m+j)| ≥ δ₀^(s−1)/(2^(s+1)s)
+                                      = exp(−o(L)).                    (87)
+
+Undo normalization. The tail |λ|≤r on the right in (86) contributes
+O_{π,l}(log(3Q) r^(m+j)). Since |λ₁|≥|λ_{ρ*}|>r and φ(Q)=exp(o(L)),
+some left side in (86) has modulus ≥|λ_{ρ*}|^m exp(−o(L)). This
+uses equal signs of multiplicities in logarithmic derivatives.
+There is no zero separation or uniform simple-zero premise.
+
+Finally let A(u)=Σ_{log x≤u,x≡1 (mod Q)} c(x), zero for u<0.
+The exact telescoping identity A(u)=Σ_{j≥0} W_c(u−jh) gives
+
+    ‖A‖_{L²[0,L]} ≤ (1+L/h)√(h I_c(L)).
+
+Each cutoff G_j has derivative of L² norm polynomial in L for fixed
+l. Indeed |exp(−t/2)P_b(t)|≤1 and the derivative of P_b is the
+alternating sum of lower P_i by the generating series. Integrating
+the cutoff against dA and applying Cauchy proves that the detected
+left side of (86) is at most exp(o(L))√I_c(L)+o(1).
+It follows that liminf log(1+I_c(L))/L is at least
+(1−ε)d_l log|λ_{ρ*}|/2. Let l→∞, then ε↓0. This tends to
+2 Re ρ*−1. Take the supremum over fixed zeros and fixed twists.
+BX34 removes the shortened terms and the ordinary diagonal at
+polynomial cost, so (84) proves (85), also if b_ℓ=0.
+
+In particular, under B149, (75) for every row is equivalent to
+
+    for each BX04 row,   Pπ(L)≤L² for arbitrarily large L.            (88)
+
+Necessity uses CX_RH17 for the auxiliary twists, then (84).
+Sufficiency uses the principal member of (85) and BX04. For a
+single row alone (85) tests its whole ℓ-power twist family, so no
+converse from that single row to its twists has been assumed.
+
+
+BX37   ONLY PAIRS WITH THE SAME RATIONAL EXPONENT
+
+For 1≤a<D let I_{π,a}(L) use (82) with c₀ supported on x=p^a.
+Let P_{π,a}(L) use (83) with this same exponent at both ends.
+Define P_same(L)=Σ_{a<D} P_{π,a}(L), with the fixed row understood.
+The diagonal bound of BX34 applies to their sum. The pairs in
+P_{π,a}(L) are now just distinct rational primes p,p' with
+
+    p^a,p'^a≤e^L,   p^a≡p'^a≡1 (mod Q),   |log(p/p')|<h/a.          (89)
+
+In particular neither end is free to occupy an arbitrary residue
+class. The possible prime residues form a set of size ≤a since
+the unit group of an odd prime power is cyclic. Also
+|p^a−p'^a|≥Q, so both near equality and a minimum absolute
+separation are imposed.
+
+Under B149 the following two suprema over centered BX04 rows agree:
+
+    sup_π liminf_L log(1+max(P_same(L),0))/L
+    = sup_π limsup_L log(1+max(P_same(L),0))/L
+    = 2β★−1.                                                         (90)
+
+Moreover
+
+    CX_RH17 ⇔ for every fixed row, P_same(L)≤L⁴
+              for arbitrarily large integer L.                        (91)
+
+For the lower exponent, Cauchy gives I_{c₀}≤(D−1)Σ_a I_{π,a}.
+Use (85), b_ℓ≥βπ−1/2, and the Oπ(L²) total diagonal. Taking the
+supremum gives at least 2β★−1, even for the liminf. If β★=1 the
+matching upper bound follows from Cauchy with at most e^L indices
+and the diagonal bound. For β★<1 we justify the separate upper
+bound for each exponent next. This step matters because cancellation
+between different exponents could otherwise hide large sums.
+
+Power detection. Set Y=exp((log L)²). Fix any t with 2≤t<D and a
+rational prime p≤e^L. For each prime b|t put
+F=ℚ(μ_t), E=F(p^(1/b)). Except for the fixed primes p|t, the
+extension E/F has degree b by Eisenstein. Both fields are Galois
+over ℚ. Their degrees are bounded in terms of D and
+log |disc E| ≪_D 1+log p by the polynomial discriminant bound.
+By (8)–(9) for their zeta functions, after division by field degree
+the tent sum over completely split rational primes q≤Y has main
+term Y/(2[field:ℚ]) and error
+
+    O_D((1+log p)Y^β★ + √Y log²(2Y) + 1+log p).
+
+Indeed the degree-one unramified primes are exactly the completely
+split primes. Higher rational powers cost O_D(√Y log²(2Y)) by
+Chebyshev and primes ramified in E lie over tbp. The zeta constants
+in (8) use only degree and log discriminant here. Each of these
+zeta rows is included in the original universal supremum by BX03–04.
+The error is o(Y) uniformly since β★<1 and log p≤L. Subtract the
+two estimates. There is a fixed positive proportion, measured by
+the weights (log q)(1−q/Y), of primes splitting completely in F
+but not in E. Finitely many forbidden primes, including ℓ, those
+ramified in K, bad for π, or ≤D, do not change this assertion.
+
+At each such unramified q, t divides q−1 and p is not a b-th power
+modulo q. For each p∤t and a<D with t∤a choose b dividing
+t/gcd(t,a). In a cyclic group of order divisible by t the discrete
+exponent of p is not divisible by b. Its product by a cannot be
+divisible by t. Hence p^a is not a t-th power at this q.
+
+Select independently Oπ(L) primes with replacement with probabilities
+proportional to the preceding tent weights on all allowed q≤Y.
+The total weight is O(Y) by Chebyshev. Each required separation has
+probability bounded below by a positive constant per draw. There
+are O_D(e^L) required separations, so the union bound gives a choice
+achieving all of them. Let d be the squarefree product of the chosen
+primes, log d≪π L(log L)². This is an existence argument internal
+to the proof. Neither the choice of primes nor d enters (89).
+For D<p≤e^L not dividing dℓ, with G=(ℤ/dℤ)×, we now have
+
+    p^a∈G^t ⇔ t|a,            1≤t,a<D.                               (92)
+
+The implication from right to left is immediate. The reverse was
+proved at one of the selected primes. The t=1 case is automatic.
+
+The indicator of G^t is the average of all characters trivial on
+that subgroup. On the finite exponent range, the indicator of
+a=a₀ is Σ_{j a₀<D} μ_Mob(j) 1_{G^(j a₀)} by ordinary Möbius
+inversion, where μ_Mob denotes the integer Möbius function.
+Together with the progression x≡1 mod Q this is a combination of
+characters modulo Qd with bounded absolute coefficient sum depending
+only on D. The projections act on x, not on v, and use only characters
+unramified outside the selected rational primes and ℓ. Apply BX35
+to the full coefficients with β=β★ and the Euler factors at primes
+dividing Qd removed. A nontrivial primitive character is ramified
+somewhere among these good primes, so the pole cancellation argument
+still holds. Shorten as in BX34. Restoring the ≤Oπ(L) removed primes
+and the finitely many p≤D costs at most Oπ(L(log L)²) in the square
+root of (82) by the triangle inequality and the local bounds.
+The shortening and the projection commute up to the Oπ(√L) norm
+error from (76). We obtain, for each fixed exponent,
+
+    I_{π,a}(L) ≪π exp((2β★−1)L) L³(log L)^4.                          (93)
+
+This proves (90), and gives P_same(L)<L⁴ eventually on CX_RH17.
+If the right side of (91) holds, (90) forces β★=1/2. Alternatively,
+each I_{π,a} is at most P_same plus the total diagonal, so a common
+cofinal sequence of bounds for the finitely many exponents suffices.
+Unrelated subsequences for different a are not asserted to suffice.
+
+BX38   A QUANTITATIVE FIRST-PRIME CONSEQUENCE
+
+Suppose only the exponents 1≤a<A are controlled, 2≤A≤D. For the
+remaining powers one can give an unconditional estimate independent
+of both the power detection argument and B149. Put
+
+    c_A=max(0,min(1/(2A), 1/A−1/D)).
+
+For a fixed a with A≤a<D, a unit interval in log x starting at u
+contains O(exp(u/a)) possible indices. The sum of squares of the
+individual absolute coefficients is
+Oπ(1+u) by BX24. Cauchy gives an absolute sum at most
+Oπ((1+u) exp(u/(2a))). Alternatively the local bound gives
+Oπ((1+u) exp((1/a−1/D)u)). The two estimates decrease in exponent
+as a increases. Summing the better estimate over the intervals and
+using that each normalized window indicator has L² norm at most
+one gives
+
+    Σ_{A≤a<D} I_{π,a}(L) ≪π (1+L)^4 exp(2c_A L).                     (94)
+
+Under B149, if Σ_{a<A} P_{π,a}(L)≤exp(o(L)) along one unbounded
+sequence for the row, equations (85), (94) and Cauchy give
+βπ≤1/2+b_ℓ≤1/2+c_A. This is a genuine partial zero-region
+implication. In particular controlling only a=1 would give βπ≤3/4
+in every rank. For A=D there is no tail and one gets the line.
+
+If the good places are tempered, the entire a≥2 absolute mass is
+Oπ(1) per unit log interval, by Σ (log p)/p for a=2 and convergence
+for a>2. Hence their total contribution to the sum of the I_{π,a}
+is Oπ(L). This applies to every unitary GL₁ character. On such rows
+the a=1 test alone suffices. For a=1 its weight at a rational prime
+is simply
+
+    c₀(p)=(log p)/√p · [ Σ_{v|p, f_v=1, v good} tr(A_v) − δ ].
+
+For K=ℚ, ranks 1–3 have only a=1 by (77), and the rank-four
+exponent test also reduces to a=1 by [11]. These rational-field
+statements concern individual centered rows before any BX04 field
+extension. For general K, reducing r does not reduce f.
+
+STATUS AFTER THE DISTINCT-PRIME PASS
+
+Under B149, (91) is sufficient and necessary for the full (75)
+task. A convenient remaining inequality is the joint upper bound
+P_same(L)≤L⁴ for arbitrarily large L on each remaining BX04 row.
+In (89) even a=1 tests only primes p,p'≡1 mod Q. The near-equality
+weight and the shared exponent matter. One cannot infer this bound
+from a diagonal estimate or from the omission of high powers. The
+window length in the prime variable can still be exponentially
+large in L. The upper proof of (93) uses β★, and substituting 1/2
+there without a further argument would assume the conclusion.
+Neither a sign argument for these pairs nor a deduction of (75)
+for arbitrary cuspidal rows from Dirichlet GRH has been established.
+WX02 is unchanged. No new Lean execution, CI or publication.
+
+REFERENCES FOR BX31–BX38
+
+[11] Humphries and Thorner, Towards a GLn variant of the Hoheisel
+     phenomenon, Lemma 7.1, the maximal Satake product for n≤4.
+     https://arxiv.org/pdf/2004.09488
+[12] Humphries, with an appendix by Brumley, reference [9],
+     introduction, the Rankin pole criterion and nonvanishing at 1.
+     https://arxiv.org/pdf/1703.05450
+[13] Sutherland's external HeckeArtin verification record, theorem
+     exists_artinLFunction and RegularOffCriticalLine, as in [5].
+     https://math.mit.edu/~drew/erh/
+[14] Buzzard and Lauder, weight-one computations, the icosahedral
+     level 633 form, pp. 1–2.
+     https://www.ma.imperial.ac.uk/~buzzard/maths/research/papers/weight1comps.pdf
+[15] Song Wang, the icosahedral symmetric powers, Theorem A and
+     discussion of irreducibility and prior lifts, pp. 1–2.
+     https://arxiv.org/pdf/math/0301074
+[16] Chen, Joint Sato–Tate for elliptic curves over arbitrary number
+     fields, Theorem 1.1, equation (1.1), 20 December 2026.
+     Optional preprint input to BX33 only.
+     https://hexagonmath.org/pdf/2612.04779v1
+[17] Clozel, Newton and Thorne, Non-abelian base change for symmetric
+     power liftings of holomorphic modular forms, Theorem 1.1.
+     https://arxiv.org/pdf/2312.01774
+
+Other analytic and base change inputs are CL1–3, [2]–[4] and [9].
+No new authority is assigned to the project CX declarations.
+
+
+THE ARITHMETIC INEQUALITY (91)
+Revision 5  ·  27 December 2026  ·  BX39–BX47
+
+Keep exactly the schedule (81) and the weights (82)–(83), (89).
+For a sequence d let ‖d‖_W=√I_d(L). This is a seminorm. Pair
+estimates below distinguish a bound on a block before squaring
+from an absolute bound on pairs touching that block. The Rankin,
+sieve and square-factor estimates do not require CX_RH17.
+Use B149 in the final equivalences as in BX34. Implied constants
+may also depend on the fixed auxiliary choices. The parameter L
+tends to infinity with K, π and ℓ fixed.
+
+BX39   A SAVING ON THE ORIGINAL SUM FOR EVERY ROW
+
+Unconditionally, for some c=c(π,ℓ)>0,
+
+    −Oπ(L²) ≤ P_same(L) ≤ Σ_{1≤a<D} I_{π,a}(L)
+                          ≪π exp(L−c√L).                              (95)
+
+Here is why uniformity in the growing progression is available.
+Use [18] with the second representation trivial. The twists πχ
+in BX34 have log conductor Oπ(log(3Q)). A self-dual twist forces
+χ^(2n) trivial on ℤ_ℓ^× by the central character, since the base row
+is good above ℓ and the local norm on units is onto. There are only
+finitely many such characters of ℓ-power conductor, as the quotient
+of ℤ_ℓ^× by its 2n-th powers is finite. Thus the possible exceptional
+real zeros come from a fixed finite set. Shrink the constant once
+to absorb them. The same applies to the rational reference. Hence
+for every relevant nontrivial zero
+
+    1−Re ρ ≥ c₁ / log(3Q(3+|Im ρ|)).
+
+On L/3≤u=log x≤L+1 use (12) in its complex form with height
+exp(√u). At that height and below, the right zeros save exp(−c₂√u)
+and their absolute coefficients sum to Oπ(log(3Q)) by (11).
+The tail costs Oπ(x exp(−√u) log(3Q exp(√u))) by the unit count.
+The terms left of or on the line and the gamma and elementary
+terms cost Oπ(√x log(3Q)). Principal main terms cancel. Omitted
+powers at ℓ cost Oπ(√x) by the local gap. Thus the twisted complex
+tent sum for √x c(x), evaluated at y in this range, is
+Oπ(y exp(−c₃√(log y))) uniformly.
+
+Difference y times the tent sum at y and at y(1+ε), and divide by
+εy. This recovers the sharp sum up to y with an extra slice, weighted
+between zero and one. BX24 and Cauchy give slice cost
+Oπ(√((εy+1)y log(2y))) by counting integer norms with bounded
+multiplicity. Fixed bad places alone cost Oπ(√y). Taking
+ε=exp(−c₃√(log y)/2) gives a sharp bound with another positive
+constant. Partial summation over the interval in (82), followed by
+averaging the characters, yields |W_c(t)|≪π exp(t/2−c₄√t)
+for L/2≤t≤L. Below L/2 the trivial bound Oπ((1+t)exp(t/2))
+suffices. The factor 1/h=exp(L^(1/3)) is absorbed by the saving.
+Shorten by BX34. To separate a=1 use the triangle inequality and
+(94) for A=2, with no hypothesis about β★. This proves (95).
+Its upper exponent is still one. It does not imply a polynomial
+bound in L.
+
+BX40   A POWER SAVING FOR SPARSE RATIONAL NORMS
+
+Put d'=n²[K:ℚ] and κ=1/(d'+1). For fixed 2≤a<D, a log shell
+Y≤p^a<eY and any ε>0 we have
+
+    Σ_{p in shell} |c₀(p^a)|² ≪_{π,ε} Y^(−κ+ε).                     (96)
+
+One may also take absolute values before aggregating places above p.
+Here is a proof using only positive Rankin coefficients. Remove a
+fixed finite set S of rational primes containing the bad primes
+and the primes ramified in K. Write A(m) for the ordinary coefficients
+grouped by integer norm of the incomplete Rankin Euler product
+R(s)=L^S(s,π×π∨). They are nonnegative. At a good prime ideal v,
+expanding the exponential of Σ_{r≥1}|p_r(v)|² T^r/r shows that the
+coefficient at T^r is ≥|p_r(v)|²/r. Hence Cauchy with bounded
+multiplicity controls the left side by
+Oπ((log Y)²/Y) times the sum of A(p^a), apart from bounded initial
+shells. The same argument applies to the rational comparator when
+needed.
+
+Fix a prime b|a, and take J≫_b Z/log Z characters ψ_i of exact order
+b and distinct prime conductors in [Z,2Z] outside S. The prime number
+theorem in the fixed class 1 modulo b supplies them. The absolute
+square of J^−1 Σ_i ψ_i(m) is at least (1−1/J)² for m=p^a.
+Majorize the shell by a nonnegative smooth compactly supported weight
+V(m/Y) on the positive half-line and expand this square against A(m).
+The diagonal costs O_{π,ε}(Y^(1+ε)/J) by absolute convergence.
+For i≠j the product character ψ_i conj ψ_j is primitive at both
+new primes. Its norm lift ramifies there. The twisted Rankin function
+has no pole, since the underlying cusp and its twist cannot agree
+locally at these places. Its conductor is Oπ(Z^(2d')) by twisting
+the unramified local tensor, and the archimedean types are fixed
+up to signs. The missing factors at the two new primes are already
+one in the twisted product. The fixed omissions are uniformly bounded
+on Re s≥ε for fixed π. Move the smooth Mellin integral to Re s=ε.
+The functional equation and absolute convergence on Re s=1+ε
+give the convexity bound O_{π,ε}(Z^(d'+O(ε))(3+|t|)^C) there by
+interpolating with the reflected line. The transform of V decays
+faster than any power. Thus the total off-diagonal after division
+by J² costs O_{π,ε}(Y^ε Z^(d'+O(ε))). Take Z=Y^κ and relabel ε.
+This proves (96). The analytic inputs for this proof are [2], [12].
+
+Two consequences use (96) on the actual pairs. First (94) holds
+with an exp(εL) loss and the improved constant
+
+    c'_A=max(0,min((1/A−κ)/2, 1/A−1/D)).                              (97)
+
+Use Cauchy on O(Y^(1/a)) possible indices for (96), or the local
+bound of BX38. Second, for any fixed 0<η<κ all the pairs of (89)
+with a≥2 and
+
+    0<|p−p'|≤min(p,p')^(a(κ−η))
+
+contribute o(1) even in absolute value. Indeed p,p' are comparable,
+and each point has Oπ(Y^(κ−η)) neighbors. Use 2|uv|≤|u|²+|v|²
+on enlarged shells and (96) with ε<η. A nonzero integer gap in
+(89) requires min(p,p')≫1/h, so the geometric tail tends to zero.
+This conclusion is independent of the signs of the coefficients.
+
+BX41   THE SMALLER GAPS BETWEEN FIRST PRIMES
+
+For a=1 there is an absolute estimate with two sieve factors.
+Let H≥Q. For the terms in (89) with 0<|p−p'|≤H,
+
+    Σ w_L(p,p') |c₀(p)c₀(p')| ≪π H L/Q².                              (98)
+
+In particular H=L⁵/(log L)^9 gives Oπ(L⁴/log L). This is a bound
+on a genuine subset of (91). The upper endpoint of (89) can still
+permit gaps exponentially larger than this H.
+
+Proof. Enlarge S in BX40 by 2 and ℓ. For P≤p≤2P, Q|b, 0<b≤P,
+consider the contribution p'=p+b with p≡1 modulo Q. Only
+P≫1/h can occur, up to a fixed factor, so Q≪(log P)^3 and fixed
+omissions are harmless. At a rational prime not in S,
+A(p)=Σ_{v|p,f_v=1}|p₁(v)|². Cauchy bounds the absolute product
+by Oπ((log P)²/P)(A(p)+A(p+b)+1). It suffices to show the
+following count for A, and the same for the coefficients of ζ^S:
+
+    Σ_{n,n+b prime, n≡1 mod Q, P≤n≤2P} A(n)
+        ≪π P S(b)/(φ(Q) log²P),
+    S(b)=∏_{q|b, q>2} (1+1/(q−2)).                                    (99)
+
+For the A(p+b) term use −b and a smooth majorant on [P,3P].
+Throughout that use only pairs for which both primes are ≥P.
+
+Here are details of the upper-bound sieve. Choose a smooth positive
+majorant V on [1,3], nonnegative with compact support in (0,∞).
+For squarefree d outside S, sieve the weighted integers A(n)V(n/P)
+with n≡1 mod Q by the divisibility d|n(n+b). Their mass is
+
+    M g(d) + Oπ(P^(1−1/D)(Qd)^C),
+    M=P V̂(1) Res_{s=1} R(s)/φ(Q),
+    g(q)=1−R_q(1)^−1+1_{q∤b} R_q(1)^−1/(q−1),
+
+with g multiplicative and V̂ the Mellin transform. Indeed split
+d=ef, assigning q|f to q|n and q|e to n≡−b mod q with q∤b.
+These are disjoint local cases. Project the coprime progression modulo
+Qe by characters. The twisted series has omitted factors at Qe and
+is multiplied by ∏_{q|f}(1−R_{q,χ}(s)^−1) to impose f|n.
+Only the principal character gives a pole by fresh ramification at
+primes of its primitive conductor for every nonprincipal character.
+The principal residue contributes the indicated product after summing
+the assignments. For the error shift to 1−1/D. The primitive
+conductor is Oπ((Qe)^d'), so convexity as in BX40 is polynomial.
+Each omitted inverse local polynomial and each additional multiplier
+is bounded by a fixed constant per prime there, since 2θ=1−2/D.
+The choices of assignments also cost only a fixed power of d.
+This proves the stated error for a constant C independent of b.
+
+Take z=P^c with c>0 sufficiently small depending on C,D, and
+w=z^u with u>0 sufficiently small and fixed. Use squarefree divisors
+of the product of q≤w outside S with g(q)>0. Write
+B(q)=g(q)/(1−g(q)), extended multiplicatively, and
+G=Σ_{d≤z} B(d) on these divisors. The Selberg weights
+
+    λ_d=μ_Mob(d) B(d)/(g(d)G) Σ_{r≤z/d,(r,d)=1} B(r)
+
+on the same divisors, zero elsewhere, have λ₁=1 and |λ_d|≤1.
+For the bound include all factors of d multiplied by each such r
+in G. Expanding 1/g(gcd(d,e))=Σ_{r|d,r|e}1/B(r) and inverting gives
+Σ_{d,e}λ_d λ_e g(lcm(d,e))=1/G. Explicitly
+Σ_{d:r|d} λ_d g(d)=μ_Mob(r) B(r)/G for r≤z by divisor summation.
+Squaring the divisor sum of the λ_d majorizes the indicator of the
+prime pairs under consideration. It costs M/G plus
+Oπ(P^(1−1/D)(Qz²)^C z²), a power saving for small enough c.
+
+To lower-bound G, on all divisors before truncation use probability
+proportional to B(d). The mean of log d is Σ_{q≤w,q∉S} g(q) log q
+≪π log w. Indeed g(q)≤log R_q(1)+1/(q−1), and the first sum uses
+BX24 up to q_v^r≤w^(D[K:ℚ]) for r≤D and summable r>D tails
+by the local gap.
+Markov gives G≥(1/2)∏_{q≤w,q∉S}(1−g(q))^−1 if u is small enough.
+One factor is ∏ R_q(1)≫π log w. To see it use the pole at
+1+1/log w, bounding the logarithm of the omitted q>w product by
+∫_{log w}^∞ exp(−t/log w)dμ(t)/t=Oπ(1) using BX24. The other
+factor is ∏_{q≤w,q∉S,q∤b}(1−1/(q−1))^−1≫π log w/S(b)
+by comparison with the harmonic Euler product. This proves (99).
+The case ζ^S follows identically, or by the ordinary dimension-two
+upper-bound sieve. Since Σ_{j≤U} S(Qj)≪ℓ U by expanding the product
+and using Σ_{q>2}1/[q(q−2)]<∞, summing over multiples b of Q and
+O(L) dyadic intervals proves (98), including the reverse ordering.
+
+
+BX42   AN ARITHMETIC PROJECTOR FOR THE INDIVIDUAL EXPONENTS
+
+CORRECTION: One can avoid the auxiliary zero bound in the separation
+step (92), and reduce the auxiliary log moduli to Oπ(L). Use random
+principal ideals in a fixed cyclotomic field. No assertion about
+zeros of a field depending on p is needed.
+
+Fix 1≤t<D. For rational p outside a fixed finite set S containing
+primes ≤D, the ramified and bad primes, ℓ and any additional fixed
+omissions, there is a finite probability distribution on Dirichlet
+characters ψ, possibly imprimitive, such that
+
+    log(modulus ψ)≪π L,   (modulus ψ,∏_{q∈S}q)=1,
+    𝔼 ψ(p^a)=1_{t|a}+Oπ(p^−1+exp(−3L))
+                  for 1≤a<D,  p^a≤exp L.                             (100)
+
+The same distribution works for every such p,a. For t=1 use the
+trivial character. For t≥2 take F=ℚ(μ_t), fix an integral basis
+ω_j, and choose a fixed positive integer M supported on S, divisible
+by every prime of S and by enough powers of t that 1+M O_{F,w} consists
+of t-th powers at every w|t. Hensel's lemma suffices. Take
+
+    b=1+M Σ_j n_j ω_j,   n_j uniform in {0,…,⌈exp(4L)⌉−1}.
+
+This b is nonzero and is positive when F=ℚ by using the basis 1.
+For a rational integer x coprime to the absolute norm of b put
+ψ_b(x)=(x/(b))_t, the product of the t-th power residue symbols
+at the prime ideals of b with multiplicities. Set it to zero
+otherwise. This is a Dirichlet character modulo the radical of
+the absolute norm, since each factor on rational units depends
+only on the reduction modulo its underlying rational prime. The
+norm bound follows from the fixed field and box. It avoids S.
+
+To prove (100), the extension F(p^(1/t))/F is cyclic of degree t
+by Eisenstein at each w|p and the roots of unity in F. At each
+w|p it is totally and tamely ramified. Global reciprocity applied
+to b identifies ψ_b(p), when p∤N(b), with the product of the
+inverse local Kummer characters on b at w|p. Indeed the action
+at the unramified primes dividing b gives just the displayed
+residue symbols. The contributions at t and infinity vanish by
+the congruence and positivity conditions. At w|p, reciprocity
+on units maps onto the entire inertia group and principal units
+are killed by tameness. Thus the local character on the residue
+field units has exact order t. See [19]. Reversing all reciprocity
+conventions would only conjugate the characters.
+
+Modulo p O_F the law of b differs from uniform by O_F(p exp(−4L))
+in total variation, since each coordinate has that error. Under
+the uniform law the residue fields above p are independent.
+Averaging the a-th power over units gives zero if t∤a and one
+if t|a. The event of a nonunit has probability O_F(1/p).
+This proves (100), since p≤e^L. Linearity of expectation is all
+that is required between different rational primes.
+
+Take Σ_{j a₀<D} μ_Mob(j) times (100) with t=j a₀. This projects
+onto the rational exponent a=a₀ for 1≤a<D, up to the stated
+error. The absolute coefficient mass of the error on c₀ is Oπ(1):
+use |c₀(p^a)|≪π(log p) p^(−a/D) and sum over p≤exp L. The same
+holds if a subset of the local terms was selected before projection.
+The W seminorm is at most the absolute coefficient mass. The
+progression x≡1 mod Q can be imposed simultaneously by ordinary
+orthogonality. Each resulting character has log modulus Oπ(L).
+The sum of absolute weights is bounded solely in terms of D.
+
+For example BX35 now gives in place of (93), under B149,
+
+    I_{π,a}(L) ≪π L³ exp(2b L),                                       (101)
+
+where 1/2+b bounds the zero real parts for the standard twists
+that occur, including the principal character. One may take β★.
+Apply the character combination to the full series first, then
+use BX34 to shorten with Oπ(√L) norm error uniformly for each
+character, and restore the fixed omissions. This is an upper
+estimate. No general substitution b=0 is justified here. The next
+application works at a different point of evaluation.
+
+BX43   A BOUND FOR THE TWO FACTORS OF A RANKIN PRODUCT
+
+Let τ be a fixed centered unitary cusp twisted by a finite-order
+rational character pulled back by norm, of displayed modulus M'
+with log M'=Oπ(L). All fields and ranks here are fixed. In the
+Asai case let E/F be quadratic, τ over E, and ι its nonidentity
+automorphism. Consider the two pairs of partial Euler products
+
+    Sym² τ, ∧² τ                  over the field of τ,
+    Asai⁺ τ, Asai⁻ τ              over F.
+
+In the first case their product is the partial L(s,τ×τ).
+In the second it is the partial L(s,τ×τ^ι) over E. Use unramified
+factorizations, omitting a fixed finite set and the rational
+primes of M' throughout. For n=1 take the exterior factor to be
+one. The assertions on each partial factor used here are those of
+Finis–Lapid [20], Theorem 5.1 and §5.1, in particular Lemma 5.2.
+Each factor times s(1−s) is entire of order at most one. The order
+assertion follows there from Remark 3.7. Finite additional inverse
+Euler polynomials preserve the assertion. This does not assume
+automorphy of a general exterior-square or Asai lift.
+
+Write B(s) for either individual partial factor, and
+U_t=log(3M'(3+|t|)). All zeros of the two pole-cleared factors,
+with multiplicities added, are zeros of the pole-cleared product
+s²(1−s)² L^S(s,Rankin). In particular there are none in Re s>1
+by Rankin nonvanishing and the local bounds. The following
+estimate holds uniformly, for integral j and 0<α≤1:
+
+    ∫_j^{j+1} |B'/B(1+α+it)|² dt ≪π α^−1 U_j².                       (102)
+
+Here are details justifying the needed uniformity. The primitive
+Rankin completion has fixed degree and finite log conductor
+Oπ(log(3M')), by twisting unramified tensors outside the fixed
+set. The varying prime factors of M' are at good unramified
+places. The finitely many archimedean types have bounded shifts.
+The unit count for its strip zeros is Oπ(U_t), by the proof of
+(11) at 3+it using the Rankin functional equation and absolute
+convergence. The real parts of gamma poles are ≤2θ<1. The zeros
+from omitted local polynomials have real parts ≤2θ and there
+are Oπ(log(3M')) per unit ordinate interval, since each local
+progression contributes Oπ(1+log q). The gamma tails on the left
+are progressions in the real direction and give a bounded sum of
+inverse squared distances from 3+it. These facts give the same
+bounds for the individual factors by inclusion, without any
+individual conductor estimate for them. The primitive analytic
+facts are [2], [12].
+
+Take the difference of the two Hadamard logarithmic derivatives
+for the SAME pole-cleared B at 1+α+it and 3+it. The constant
+disappears. At 3+it the Euler derivative is uniformly bounded,
+since the good parameters have modulus at most q^(2θ).
+Distant strip zeros contribute Oπ(U_t), by the quadratic decay
+in the difference, as do the omitted and gamma terms by their
+fixed gap. Include the elementary pole corrections at 0 and 1.
+For the remaining Oπ(U_t) nearby strip terms use Cauchy and
+integrate (α²+(t−γ)²)^−1 on the unit interval. This proves (102),
+including possible poles on Re s=1.
+
+For the negative logarithmic derivative of B let d_B(y) be its
+coefficients grouped by integer norm y. Place mass d_B(y)/y
+at log x=2 log y, so x=y². Before any progression restriction
+use these masses in (82). Their Laplace transform for the window
+is (1−exp(−hz))/z times −B'/B(1+2z). The line Re z=1/L is
+strictly inside the nonvanishing half-plane. Apply the contour
+and Plancherel argument of BX35 using (102), with height rescaled
+by two. This yields
+
+    h^−1 ∫₀^L |Σ_{t−h<2 log y≤t} d_B(y)/y|² dt
+          ≪π L log²(3M'/h).                                         (103)
+
+An individual pole at one is allowed since (102) included its
+elementary derivative. No positive gap from one is required.
+
+
+BX44   EVEN LOCAL POWERS IN EVERY RANK AND FIELD
+
+At a good v let A=A_v. The exact character identity
+
+    tr(A^(2j))=tr(Sym²(A^j))−tr(∧²(A^j))                              (104)
+
+follows by listing the diagonal and off-diagonal monomials in
+the eigenvalues. In (103) take y=q_v^j. The difference of the
+negative logarithmic derivatives gives precisely the mass
+(log q_v) p_{2j}(v)/q_v^j at x=q_v^(2j). There is no factor j
+and no factor two missing. Twisting the original cusp by ψ∘Norm
+multiplies this contribution by ψ(q_v)^(2j)=ψ(x). At primes
+dividing the displayed modulus omit the local factors even for
+imprimitive ψ. This realizes its extension by zero.
+
+For a fixed rational exponent a let e_a(x) denote the part of
+c₀(x) with x=p^a and r even. The rational comparator has no
+such term. Combining (100), (103), (104) and shortening by (76)
+gives, without B149,
+
+    Σ_{1≤a<D} I_{e_a}(L) ≪π L³.                                      (105)
+
+Indeed use the full even-r series for each character in BX42,
+including the Q projection, then shorten before identifying the
+projected exponent. All norms are combined by the triangle
+inequality, and the number of exponents is fixed. The same
+argument with no exponent separation costs only Oπ(L^(5/3))
+for the squared norm of the aggregate even-r window, since
+log(3Q/h)≪L^(1/3). This closes the isolated even-r terms at
+the required scale, in every field. If f is even there can
+still be odd r at the same rational exponent.
+
+BX45   EVEN RESIDUE DEGREES
+
+First suppose K/ℚ is Galois. For each involution c in Gal(K/ℚ)
+use the quadratic extension K/K^c. Away from the omitted primes
+the difference of the two Asai negative logarithmic derivatives
+has zero local coefficients at split places. At an inert place
+w below v, even powers cancel. For odd j the difference has
+coefficient
+
+    2 log Nw · tr(A_v^j) = log Nv · tr(A_v^j),   y=(Nw)^j.             (106)
+
+In fact the inert Asai action is conjugate to (A_v⊗1) followed
+by interchange of tensor factors, up to the Asai sign. Its square
+acts as A_v⊗A_v, and tr((U⊗V)swap)=tr(UV). Thus (106) follows,
+including its sign. Here x=y²=(Nv)^j. A rational twist upstairs
+acts by ψ(x) just as required. A place v of residue degree f over
+p is inert in exactly one of these extensions if f is even, and in
+none otherwise. Its cyclic decomposition group has the unique
+involution Frob_v^(f/2) in the even case. This counts every odd-r
+term with even f exactly once. Together with (105) it gives
+
+    Σ_{a<D, a even} I_{π,a}(L) ≪π L³,
+    Σ_{a<D, a even} |P_{π,a}(L)| ≪π L³.                               (107)
+
+Use the ordinary Oπ(L²) diagonal bound for the second assertion.
+Both estimates are unconditional for a Galois base, including
+the shortened coefficients of (91). No exceptional-zero
+hypothesis enters (103)–(107).
+
+A more general sufficient field condition is available. Write
+N for the normal closure, G=Gal(N/ℚ), H=Gal(N/K), Ω=G/H.
+For each non-diagonal G-orbit of ordered pairs in Ω×Ω stable
+under reversal, represent it by (H,gH). The ordered stabilizer
+U=H∩gHg^−1 has index two in the unordered stabilizer V. Put
+E=N^U=K·gK and F=N^V. Assume the good base change of π to E
+along the first embedding exists as a centered unitary cusp.
+This holds for BX04 if H is nilpotent, since U is then subnormal
+in H and the required steps refine to a cyclic prime tower.
+No general nonsolvable base change is being assumed as a theorem.
+
+For an unramified p let σ be a Frobenius permutation on Ω.
+Each even cycle of length f contains exactly one σ-orbit of
+opposite unordered pairs {x,σ^(f/2)x}. Its orbit length is f/2
+and its orientation is exchanged after f/2 steps. Conversely
+an orbit of unordered pairs of length j with orientation exchanged
+after j steps comes from a cycle of length 2j. The two points lie
+in one cycle, and its length equals the ordered orbit length 2j.
+These are exactly the inert places in the indicated E/F, by the
+description of prime decomposition by Frobenius orbits. The ordered
+orbit maps bijectively to the original cycle under the first
+projection. The place upstairs thus has relative degree one over
+v and the same Satake matrix. This proves (106) once per even
+cycle. Only reversal-stable orbits are needed. Consequently (107)
+holds under the stated base change condition as well.
+
+BX46   A FIXED FIELD EXTENSION THAT REMOVES SMALL ODD RESIDUE DEGREES
+
+Suppose the normal closure of K is solvable over K. For a BX04
+row pass first to that closure by a cyclic prime tower, if needed.
+All degrees n are unchanged and cuspidality persists. Write K₀
+for this Galois base and τ for the transferred row. Every right
+zero of π persists by the product argument in BX04. There is a
+single further finite E/K₀, solvable and Galois over K₀, with
+E/ℚ Galois, such that in Gal(E/ℚ)
+
+    σ^d=1 with d odd, 1≤d<D  ⇒  σ|_{K₀}=1.                           (108)
+
+Indeed, let F be the compositum of all finite solvable Galois
+extensions of K₀. It is Galois over ℚ and contains all roots of
+unity. It contains every radical of each of its elements. For a
+b-th root first use a finite solvable level containing the element
+and μ_b, then adjoin b-th roots of all its conjugates. The new
+Galois kernel is abelian, so this is still a solvable extension.
+
+Gal(F/ℚ) has no element σ of odd prime order b. Such σ fixes
+every b-power root of unity since (ℤ/b^jℤ)× has no nontrivial
+compatible sequence of elements of order dividing b. Indeed those
+elements at level j+1 are 1 modulo b^j, for b odd. By linear
+independence of distinct field automorphisms the operator
+Σ_{j=0}^{b−1} ζ_b^(−j) σ^j is nonzero. Its image contains y≠0
+with σy=ζ_b y. Choose z∈F with z^b=y. Then σz/z is a primitive
+b²-th root of unity fixed by σ. Iterating b times gives
+σ^b z=ζ_b z, a contradiction. Thus there is no nontrivial element
+of finite odd order. For fixed odd d<D the closed conditions
+σ|_{K₀}≠1 and σ^d trivial on each finite level have empty joint
+intersection in the compact Galois group. Finitely many levels
+suffice, and adjoining all ℚ-conjugates preserves solvability over
+K₀. Combine the finitely many d. Surjectivity of restriction proves
+(108). The extension does not move with L.
+
+Apply (91) on E to the base-changed row Π, choosing a good ℓ
+there as usual. If an odd a<D occurs upstairs then f_E|a implies
+Frob_p^a=1. By (108) p splits completely in K₀. At w over v
+the good local coefficient in that rational power is
+f_E(log p) tr(A_{τ,v}^a), since restriction raises A_{τ,v}
+to the power f_E and r=a/f_E. Summing absolute values over w|v
+costs at most [E:K₀] times the downstairs absolute coefficient.
+Thus BX31 on K₀ removes all odd a>max(1,⌊n/2⌋) in squared window
+norm Oπ,E(L). Fixed ramification contributes a bounded error.
+The even a on E are already controlled by (107).
+
+Consequently, on this selected field, only
+
+    a odd,   1≤a≤max(1,⌊n/2⌋)                                        (109)
+
+are required in the test. In particular ranks 1 through 5 need
+only a=1. For such rows this leaves rational prime pairs, with
+p,p' themselves congruent to 1 modulo Q. E is chosen before L.
+Apply (85) directly to the centered transferred row. It suffices
+to obtain a subexponential upper bound on the remaining signed
+sum cofinally. A single fixed positive exponential upper exponent
+would not exclude every right zero.
+
+
+BX47   THE REMAINING SIGNED SUM AND CASES OF (91)
+
+Here is a precise way of using the savings together. Fix one test
+row for each original BX04 row as follows.
+
+  1. If its normal closure is solvable over its field, use the
+     fixed row on E from BX46 and a good prime ℓ there. Keep
+     only the exponents in (109).
+  2. Otherwise use the original row. In every exponent first
+     keep only odd local r. If the additional base changes in
+     BX45 are supplied, omit all even a as well. Without such
+     data keep odd r even when f is even.
+
+In both cases keep (77), the rational subtraction for a=1, and
+the schedule and weights (81), (89) for the test row. Denote the
+retained part of c₀(p^a) by d_a(p). The row, ℓ and auxiliary
+field are fixed independently of L. For any tempered test row one
+can retain only a=1 by the bound in BX38. Now in the signed sum
+remove the following small gaps (κ uses the actual test field):
+
+    a=1           |p−p'|≤L⁵/(log L)^9,
+    a≥2           |p−p'|≤min(p,p')^(aκ/2).
+
+Let P_far(L) be the remaining sum of w_L(p^a,p'^a) times
+Re(d_a(p) conj d_a(p')) over the ordered pairs in (89). Only the
+retained exponents enter. Under B149,
+
+    CX_RH17 ⇔ for every test row there are arbitrarily large
+               integer L with P_far(L)≤L⁴.                            (110)
+
+In fact the two suprema over test rows of liminf and limsup of
+log(1+max(P_far(L),0))/L are both 2β★−1.
+
+Proof. The difference between the retained signed sum and P_far
+costs Oπ(L⁴/log L)+o(1) absolutely by (96) and (98). The ordinary
+diagonal costs Oπ(L²). If U is the square root of the sum of the
+retained window energies over a, and V is that of the original
+energies on the test row, then
+
+    |U−V| ≪π L^(3/2).                                                  (111)
+
+This is the triangle inequality in the direct sum of the window
+spaces. Use (105) for even local powers, or (107) for all even
+rational exponents where applicable, together with BX46 or the
+tempered bound when used. It would be invalid to bound mixed
+products of discarded and retained terms absolutely by (105).
+With (111) there is no such step.
+
+On CX_RH17, (101) gives V²≪π L³, hence P_far=oπ(L⁴). Conversely
+the bound in (110) cofinally gives V²≪π L⁴ at those cutoffs.
+Thus (85) with Cauchy over a forces the line on the test row,
+and indeed on every member of its ℓ-power twist family. The
+argument of BX34–36 applies to any fixed centered test cusp, even
+if the transferred rank-one character is outside BX03's chosen
+representatives. The right-zero containment of BX04 transfers the
+conclusion back to every original row. This proves (110).
+
+For the exponent assertion the same argument gives the lower
+exponent 2βπ−1 for each original row by (85) and persistence,
+since polynomial additive errors and (111) do not change a positive
+exponential rate. For the upper bound use (101) with b=β★−1/2
+on each fixed test row and (111). Finally take the supremum. In
+particular replacing L⁴ in (110) by exp(o(L)) along a cofinal
+sequence per row gives an equivalent task. The savings on the
+omitted terms do not require a sign for P_far.
+
+Quantitative implications. First-prime control alone in the sense
+of BX38 now implies the sharper bound βπ≤3/4−κ/2 for n≥2 by
+(97) with A=2. When all even a are covered by BX45 the corresponding
+bound is βπ≤2/3−κ/2 by A=3. Here n≥2 ensures D≥5. One takes
+the better bound if the tail has disappeared. In particular a
+first-prime bound on the BX46 field suffices for the line in ranks
+through five. These are implications of a first-prime estimate.
+They do not unconditionally establish either new zero-free strip.
+
+There are actual full estimates for (91) on known inputs. For any
+fixed row with good parameters matching a finite-image Artin
+representation, all finite-order rational twists still have that
+property. With [13], finite omissions and BX33 therefore give
+b_ℓ=0. The good parameters are tempered outside a fixed finite set
+because the Frobenius matrices have finite order. By (84), (76),
+the tempered tail of BX38 and the triangle inequality,
+
+    P_same(L) ≤ Σ_{a<D} I_{π,a}(L) ≪π L^(5/3).                        (112)
+
+This includes the examples of BX33 in ranks 2 through 6. The same
+argument works for any tempered row with line control on every
+ℓ-power twist. In particular the optional [16] route of BX33 gives
+(112) for those specific symmetric powers if the stated preprint
+input is granted for the fixed finite-order twists, one at a time.
+The uniform upper estimate then comes from (84), so a uniform
+constant in that preprint over growing conductors is unnecessary.
+Equation (112) is an upper bound on the signed sum. No lower bound
+of the same order is asserted. None of these applications transfers
+finite Artin data to arbitrary unitary cuspidals.
+
+STATUS OF WX01 AFTER (91)
+
+The general upper estimate (95) saves an exponential in √L over
+exp L. It falls short of L⁴. The even local powers meet the requested
+budget by (105). The even rational powers meet it over Galois bases
+by (107), with the precise extension to other bases given in BX45.
+The small gaps meet it in absolute value. The leading unresolved
+case of (110) is cancellation for different first primes in the
+remaining gap range, with coefficients that vary with the row.
+Odd higher powers and the field cases explicitly retained above
+are also part of that same WX01 test. M149 alone has not supplied
+the missing estimate. WX02 is unchanged. This record contains
+on-paper derivations and no new Lean checks or CI results.
+
+REFERENCES FOR BX39–BX47
+
+[18] Brumley, appendix to Humphries [9], Theorem A.1 and Remark A.2,
+     specializing one representation to the trivial character.
+     https://arxiv.org/pdf/1703.05450
+[19] Milne, Class Field Theory, local reciprocity, the global
+     reciprocity law and Chapter VIII on the power residue symbol.
+     https://www.jmilne.org/math/CourseNotes/CFT.pdf
+[20] Finis and Lapid, On the analytic properties of intertwining
+     operators I, global normalizing factors, §5.1, Theorem 5.1,
+     Remark 3.7 and Lemma 5.2, on the partial L-functions.
+     https://arxiv.org/pdf/1603.05475
+
+Use [2], [12] for the Rankin product, positivity, order and local
+bounds, CL1–3 for base change and standard analytic conventions,
+[13] only for the stated finite Artin applications, and [16] only
+as an optional preprint input. The exponents and inequalities
+(95)–(112) are calculations in this record.
+
+
+OPEN ENDPOINTS FOR THIS RECORD
+
+WX01  Given B149, prove the excess bound (29) on the full reduced
+      spectrum. Equivalent tasks include (33) on BX04 and the lower
+      success-frequency bound (54) with A=1 on the reduced rows
+      of BX15. The first-prime statistic is (43) and (45).
+      Equivalently, prove (75) for every fixed remaining BX04 row,
+      or prove (91) for the localized sums of BX37. Equations
+      (88) and (91) give two separate sufficient and necessary
+      tests over the full list. BX47 reduces this further to
+      (110), the remaining signed sum after the proved estimates.
+      These are equivalent routes to the same WX01. The open
+      implication remains Dirichlet GRH to CX_RH17.
+
+WX02  Construct the signed list and prove all BX12 certificate fields
+      for every prescribed D4 pair. This includes (21), the finite FE
+      comparison and (25). It is a sufficient arithmetic route. No
+      converse from RH to virtual automorphy has been assumed.
+
+If a different route to D4 is used, it must still provide continuation,
+the prescribed dual FE, and control of regular zeros outside the open
+strip for the stronger CX_RH19 target. The open-strip conclusion URH.Statement
+uses (21) and (22) without (25).
+
+Remaining WX endpoints: 2
