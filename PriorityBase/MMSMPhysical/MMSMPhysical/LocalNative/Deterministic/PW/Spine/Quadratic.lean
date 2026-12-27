@@ -141,8 +141,9 @@ theorem integrate (i j : Fin d) (c : ℝ) (a b x y u v : V)
       c • integrand i j x y (k,s) + integrand i j u v (k,s)) :
     value i j a b = c • value i j x y + value i j u v := by
   unfold value
-  rw [← map_smul,← map_add,← integral_smul,← integral_add ((integrable i j x y).smul c)
-    (integrable i j u v)]
+  rw [← map_smul Complex.reCLM c, ← map_add Complex.reCLM,
+    ← integral_smul c (integrand i j x y),
+    ← integral_add ((integrable i j x y).smul c) (integrable i j u v)]
   apply congrArg Complex.reCLM
   rw [integral_prod _ (integrable i j a b),integral_prod _
     (((integrable i j x y).smul c).add (integrable i j u v))]
@@ -219,7 +220,8 @@ theorem angularQuadratic (hd : 2 ≤ d) : AngularQuadratic d := by
   have hp : wholeQ x 0 = -(∑ i : Fin d, ∑ j : Fin d, Complex.reCLM (∫ k, F i j k)) := by
     change Complex.reCLM (𝓕⁻ (pressureModes (wholeVelocity x)) 0) = _
     rw [Real.fourierInv_eq']
-    simp only [inner_zero_right,mul_zero,Complex.ofReal_zero,zero_mul,Complex.exp_zero,one_smul]
+    simp only [inner_zero_right, mul_zero, Complex.ofReal_zero, zero_mul,
+      Complex.exp_zero, smul_eq_mul, one_mul]
     change Complex.reCLM (∫ k, -(∑ i, ∑ j, F i j k)) = _
     rw [integral_neg,integral_finsetSum Finset.univ (fun i _ =>
       integrable_finsetSum Finset.univ (fun j _ => hi i j))]
