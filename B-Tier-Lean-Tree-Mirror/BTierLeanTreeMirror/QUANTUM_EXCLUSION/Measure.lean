@@ -61,7 +61,7 @@ theorem defect_le_one {D : Type u} [MeasurableSpace D]
 theorem defect_ne_top {D : Type u} [MeasurableSpace D]
     (μ : Measure D) [IsProbabilityMeasure μ] (A : ActionProfile D) :
     defect μ A ≠ ∞ :=
-  ne_of_lt ((defect_le_one μ A).trans_lt one_lt_top)
+  NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ (badSet A)
 
 /-- Exact complement formula under the prescribed probability law. -/
 theorem defect_eq_one_sub_mass {D : Type u} [MeasurableSpace D]
