@@ -14,7 +14,9 @@ This is a research opportunity register, not a proof package. The repository-wid
 
 **Interim upstream proof audit (26 December, 18:15 CET):** #81 archived because an exact literal-root proof file appeared on upstream main; known intended-statement fidelity defect and LTS page still open. 94 targets remain active.
 
-**Latest submission watch (27 December, 00:51 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). 94 registered roots rechecked; #32 Erdős 483 external root refutation accepted by Lean, statement review pending. Removed #32; 93 active remain. #23 and #82 show active agents (not submissions); 91 list none. 493 successful PR changed-file checks; one closed descendant batch manifest checked after connector failure. Search cap caveats in audit.
+**Previous submission watch (27 December, 00:51 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). 94 registered roots rechecked; #32 Erdős 483 external root refutation accepted by Lean, statement review pending. Removed #32; 93 active remain. #23 and #82 show active agents (not submissions); 91 list none. 493 successful PR changed-file checks; one closed descendant batch manifest checked after connector failure. Search cap caveats in audit.
+
+**Latest submission watch (27 December, 06:53 CET):** [RECHECK_2026-12-26.md](RECHECK_2026-12-26.md). All 93 active roots and 186 exact upstream proof/disproof paths rechecked; no new root submission found. #02, #23 and #82 show active agents (not submissions); 90 list none. 488 relevant PR file manifests screened, with the old closed #194681 explicit manifest caveat. 93 active, 91 research-eligible.
 
 ## Selection protocol
 
