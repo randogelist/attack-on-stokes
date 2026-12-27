@@ -35,7 +35,8 @@ theorem coverage_of_quantum_exclusion {D : Type u} [MeasurableSpace D]
     exact hzero
   have hregular : μ M.regular = 1 := by
     apply MMSM.full_of_null_gap μ (W := Set.univ) (A := M.regular) measure_univ
-    simpa only [Set.univ_diff] using hfailure
+    rw [← Set.compl_eq_univ_sdiff]
+    exact hfailure
   exact MMSM.full_of_null_gap μ hregular hgap
 
 /-- Sound complete finite certificates provide the same coverage route when
