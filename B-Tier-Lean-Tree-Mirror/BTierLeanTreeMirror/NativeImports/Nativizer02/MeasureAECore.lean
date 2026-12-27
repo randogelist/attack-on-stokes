@@ -49,7 +49,13 @@ the actual outer-measure null ideal. -/
 theorem ae_eq_iff_native :
     s =ᵐ[μ] t ↔ (OuterNullCore.ofOuterMeasure μ.toOuterMeasure).AEEq s t := by
   change (s =ᵐ[μ] t) ↔ μ (s \ t) = 0 ∧ μ (t \ s) = 0
-  simp only [eventuallyLE_antisymm_iff, ae_le_set]
+  have forward := ae_le_set (μ := μ) (s := s) (t := t)
+  have backward := ae_le_set (μ := μ) (s := t) (t := s)
+  constructor
+  · intro h
+    exact ⟨forward.mp h.le, backward.mp h.symm.le⟩
+  · rintro ⟨hst, hts⟩
+    exact (forward.mpr hst).antisymm (backward.mpr hts)
 
 theorem ae_eq_compl (h : s =ᵐ[μ] t) : (sᶜ : Set α) =ᵐ[μ] tᶜ :=
   (ae_eq_iff_native (μ := μ)).2
