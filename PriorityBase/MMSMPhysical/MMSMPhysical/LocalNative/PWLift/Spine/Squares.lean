@@ -25,7 +25,7 @@ theorem R_ae (P : ProductFacts M) (i : Fin d) (x : M.X) :
       Translation.reduced M (Pi.single i 1) k • x.val k :=
     Translation.reducedRaw_ae P (Pi.single i 1) x.val
   filter_upwards [H] with k hk
-  have he : (∑ j, M.k k j * (Pi.single i (1 : ℝ)) j) = M.k k i := by
+  have he : (∑ j, M.k k j * (Pi.single i 1 : Fin d → ℝ) j) = M.k k i := by
     rw [Finset.sum_eq_single i]
     · simp
     · intro j _ hj
