@@ -1,0 +1,112 @@
+import MMSMPhysical.LocalNative.PWLift.Spine.Lift
+import MMSMPhysical.LocalNative.PWLift.Spine.Energy
+import Mathlib.Algebra.BigOperators.Option
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Module
+
+/-! K01–K02. The norm cost of a lift is independent of the number of
+spatial directions. The original flux may still depend on dimension. -/
+noncomputable section
+open BTierLeanTreeMirror MeasureTheory
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3200000
+set_option maxRecDepth 3500
+
+namespace MMSMPhysical.LocalNative.Deterministic.PWLift
+variable {d : ℕ} {Ω : Type} [MeasurableSpace Ω] [AddCommGroup Ω]
+variable {M : Chart d Ω}
+
+private theorem first_twice (P : ProductFacts M) (F : Bil M) (i : Fin d) (x y : M.X) :
+    firstLift P i (firstLift P i F) x y =
+      (F (R P i (R P i x)) (twice M y) + F (M.lower (R P i x)) (M.lower (R P i y))) +
+      (F (M.lower (R P i x)) (M.lower (R P i y)) + F (twice M x) (R P i (R P i y))) := by
+  simp only [first_apply, R_lower, twice, ContinuousLinearMap.comp_apply]
+
+private theorem left_sum (P : ProductFacts M) (F : Bil M) (x y : M.X) :
+    ∑ i, F (R P i (R P i x)) y = F (twice M x - x) y := by
+  change ∑ i, F.flip y (R P i (R P i x)) = F.flip y (twice M x - x)
+  rw [← map_sum, sum_R_sq]
+
+private theorem right_sum (P : ProductFacts M) (F : Bil M) (x y : M.X) :
+    ∑ i, F x (R P i (R P i y)) = F x (twice M y - y) := by
+  rw [← map_sum, sum_R_sq]
+
+private theorem mixed_sum (P : ProductFacts M) (F : Bil M) (x y : M.X) :
+    ∑ i, F (V P i x) (V P i y) =
+      (16 : ℝ) • ∑ i, F (M.lower (R P i x)) (M.lower (R P i y)) := by
+  rw [Finset.smul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  simp only [V_apply, map_smul, _root_.smul_apply, smul_smul]
+  norm_num
+
+/-- The factorization uses ordered bilinear arguments throughout. -/
+theorem factor (P : ProductFacts M) (F : Bil M) (x y : M.X) :
+    (8 : ℝ) • up P F x y =
+      F (U M x) (U M y) - F (W M x) (W M y) - ∑ i, F (V P i x) (V P i y) := by
+  rw [up_apply, mixed_sum]
+  simp_rw [first_twice P F]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib,
+      left_sum, right_sum]
+  simp only [U_apply, W_apply, map_add, map_sub, map_smul,
+    _root_.add_apply, _root_.sub_apply, _root_.smul_apply]
+  module
+
+private def weights (P : ProductFacts M) (x : M.X) : Option (Option (Fin d)) → ℝ
+  | none => ‖U M x‖
+  | some none => ‖W M x‖
+  | some (some i) => ‖V P i x‖
+
+private def slots (d : ℕ) : Finset (Option (Option (Fin d))) :=
+  Finset.insertNone (Finset.insertNone (Finset.univ : Finset (Fin d)))
+
+private theorem weights_sq (P : ProductFacts M) (x : M.X) :
+    (∑ i ∈ slots d, weights P x i ^ 2) ≤ (32 / 3 : ℝ) * ‖x‖ ^ 2 := by
+  simp only [slots, Finset.sum_insertNone, weights]
+  linarith only [energy P x, sq_nonneg ‖W M x‖]
+
+private theorem paired_bound (P : ProductFacts M) (x y : M.X) :
+    ‖U M x‖ * ‖U M y‖ + ‖W M x‖ * ‖W M y‖ + ∑ i, ‖V P i x‖ * ‖V P i y‖ ≤
+      (32 / 3 : ℝ) * ‖x‖ * ‖y‖ := by
+  have h := Finset.sum_mul_sq_le_sq_mul_sq (slots d) (weights P x) (weights P y)
+  have he := h.trans (mul_le_mul (weights_sq P x) (weights_sq P y)
+    (Finset.sum_nonneg fun _ _ => sq_nonneg _) (by positivity))
+  refine (sq_le_sq₀ (by positivity) (by positivity)).mp ?_
+  simp only [slots, Finset.sum_insertNone, weights, ← add_assoc] at he
+  exact he.trans_eq (by ring)
+
+/-- One lift has norm at most 4/3 times the incoming bilinear norm. -/
+theorem up_bound (P : ProductFacts M) (F : Bil M) : ‖up P F‖ ≤ (4 / 3 : ℝ) * ‖F‖ := by
+  apply (up P F).opNorm_le_bound₂ (by positivity)
+  intro x y
+  have h (u v : M.X) : ‖F u v‖ ≤ ‖F‖ * (‖u‖ * ‖v‖) := by
+    rw [← mul_assoc]
+    exact F.le_opNorm₂ u v
+  have hs : ‖∑ i, F (V P i x) (V P i y)‖ ≤ ‖F‖ * ∑ i, ‖V P i x‖ * ‖V P i y‖ := by
+    rw [Finset.mul_sum]
+    exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => h _ _)
+  have hb : (8 : ℝ) * ‖up P F x y‖ ≤ ‖F‖ * ((32 / 3 : ℝ) * ‖x‖ * ‖y‖) := by
+    calc
+      _ = ‖(8 : ℝ) • up P F x y‖ := by
+        rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 8)]
+      _ ≤ ‖F (U M x) (U M y)‖ + ‖F (W M x) (W M y)‖ + ‖∑ i, F (V P i x) (V P i y)‖ := by
+        rw [factor]
+        exact (norm_sub_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
+      _ ≤ ‖F‖ * (‖U M x‖ * ‖U M y‖ + ‖W M x‖ * ‖W M y‖ +
+          ∑ i, ‖V P i x‖ * ‖V P i y‖) := by
+        rw [mul_add, mul_add]
+        exact add_le_add (add_le_add (h _ _) (h _ _)) hs
+      _ ≤ _ := mul_le_mul_of_nonneg_left (paired_bound P x y) (norm_nonneg _)
+  linarith only [hb]
+
+theorem iterate_bound (P : ProductFacts M) (F : Bil M) (n : ℕ) :
+    ‖iterateUp P F n‖ ≤ (4 / 3 : ℝ) ^ n * ‖F‖ := by
+  induction n with
+  | zero => simp [iterateUp]
+  | succ n ih =>
+    rw [iterateUp, pow_succ', mul_assoc]
+    exact (up_bound P _).trans (mul_le_mul_of_nonneg_left ih (by norm_num))
+
+end MMSMPhysical.LocalNative.Deterministic.PWLift
+end
