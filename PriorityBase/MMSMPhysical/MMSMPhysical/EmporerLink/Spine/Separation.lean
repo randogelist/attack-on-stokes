@@ -127,7 +127,8 @@ theorem centers (N : ℕ) {C : Set (Data i)} (hC : IsCompact C) :
   obtain ⟨b,hb⟩ := Set.mem_iUnion.mp (hs ha)
   obtain ⟨hbs,hmem⟩ := Set.mem_iUnion.mp hb
   refine ⟨s.equivFin ⟨b,hbs⟩, ?_⟩
-  rw [Equiv.symm_apply_apply]
+  change a ∈ U (s.equivFin.symm (s.equivFin ⟨b,hbs⟩)).val
+  rw [s.equivFin.symm_apply_apply]
   exact hmem
 
 end Probes
