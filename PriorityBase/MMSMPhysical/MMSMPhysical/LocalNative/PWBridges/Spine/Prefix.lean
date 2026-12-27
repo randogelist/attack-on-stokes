@@ -24,12 +24,12 @@ variable {d : ℕ} {Ω : Type} [MeasurableSpace Ω] [AddCommGroup Ω]
 namespace Flux
 
 section Quadratic
-variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+variable {X : Type*} [NormedAddCommGroup X]
 
 private def HasQuadBound (f : X → X) : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧ ∀ x, ‖f x‖ ≤ C * ‖x‖^2
 
-private theorem quadTerm (G : X →L[ℝ] X →L[ℝ] X) (A B : X →L[ℝ] X) :
+private theorem quadTerm [NormedSpace ℝ X] (G : X →L[ℝ] X →L[ℝ] X) (A B : X →L[ℝ] X) :
     HasQuadBound (fun x => G (A x) (B x)) := by
   refine ⟨‖G‖ * ‖A‖ * ‖B‖, by positivity, ?_⟩
   intro x
@@ -223,7 +223,9 @@ def canonicalOfSlices (F : FourierFamily)
       have hw := Flux.rate_core (WP d hd) ν (Translation.whole_wave d) (L.core t ht)
       have hb := F.agrees d hd _ hw
       have hq : recoveredPressure u t = wholeQ (L.z t) := by
-        simp only [wholeQ, recoveredPressure, L.represents t ht]
+        funext x
+        change recoveredPressure u t x = recoveredPressure (fun _ => wholeVelocity (L.z t)) 0 x
+        simp only [recoveredPressure, L.represents t ht]
       apply Lp.ext
       filter_upwards [ha,hb] with x hx hy
       change forceClass ν.val H u t x = ν.val • Euclidean.laplacian (u t) x -
