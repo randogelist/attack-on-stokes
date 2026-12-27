@@ -44,7 +44,7 @@ private theorem ordinary_shift (D : Finset ℕ) (x n : ℕ) :
 theorem countDensity_shift (D : Finset ℕ) (x n : ℕ) :
     countDensity (shift x D) n = countDensity D (x + n) := by
   have hi : Function.Injective (fun d : ℕ => x + d) := fun _ _ h => Nat.add_left_cancel h
-  unfold countDensity shift
+  unfold countDensity Composite194.shift
   rw [Finset.prod_image hi.injOn]
   refine Finset.prod_congr rfl ?_
   intro d _
@@ -60,7 +60,8 @@ private theorem blocks_from_one (g : ℕ → ℝ) (x : ℕ) :
   exact Finset.sum_congr rfl (fun n _ => congrArg g (Nat.add_comm 1 n))
 
 private theorem blocks_add (g : Finset ℕ → ℕ → ℝ)
-    (hs : ∀ D x n, g (shift x D) n = g D (x + n)) (D : Finset ℕ) (x y : ℕ) :
+    (hs : ∀ (D : Finset ℕ) (x n : ℕ), g (Composite194.shift x D) n = g D (x + n))
+    (D : Finset ℕ) (x y : ℕ) :
     (∑ n ∈ Finset.Icc 1 (x + y), g D n) =
       (∑ n ∈ Finset.Icc 1 x, g D n) + ∑ n ∈ Finset.Icc 1 y, g (shift x D) n := by
   rw [blocks_from_one (g D) (x + y), blocks_from_one (g D) x,
@@ -87,11 +88,11 @@ theorem expectedHits_add (D : Finset ℕ) (x y : ℕ) :
   rw [densitySum_add, mul_add, singularSeries_shift]
 
 private theorem four_from_add (F : Finset ℕ → ℕ → ℝ)
-    (h : ∀ D x y, F D (x + y) = F D x + F (shift x D) y)
+    (h : ∀ (D : Finset ℕ) (x y : ℕ), F D (x + y) = F D x + F (Composite194.shift x D) y)
     (D : Finset ℕ) (x : ℕ) :
     F D (4 * x) = ∑ i : Fin 4, F (shift (i.val * x) D) x := by
   have hzero : F D 0 = 0 := by
-    have hz : shift 0 D = D := by simp [shift]
+    have hz : Composite194.shift 0 D = D := by simp [Composite194.shift]
     have he := h D 0 0
     rw [zero_add, hz] at he
     linarith only [he]

@@ -120,7 +120,7 @@ theorem ideal_extend_row {t : ℕ} {D : Finset ℕ} (ht : 1 ≤ t) (hD : ∀ d �
       |idealScore (4 * t) (shift (17 * t ^ 2) D) - ((4 * t : ℕ) : ℝ) ^ 2| +
       |idealScore (4 * t) (shift (t ^ 2) D) - ((4 * t : ℕ) : ℝ) ^ 2| := by
   have h₇ := scale_block_le ht (by decide : 1 ≤ 7) hD 0
-  rw [show shift 0 D = D by simp [shift]] at h₇
+  rw [show Composite194.shift 0 D = D by simp [Composite194.shift]] at h₇
   have h₄ := scale_block_le ht (by decide : 1 ≤ 4) hD
   apply (mul_le_mul_iff_right₀ (density_strict hD (show 1 ≤ t ^ 2 by nlinarith))).mp
   rw [← scale_adjusted ht hD, adjusted_prefix]

@@ -69,10 +69,10 @@ private theorem big_origin_of_avoid {D : Finset ℕ} {n t L d : ℕ}
   intro p hp hpr a _ he
   obtain ⟨hp3, hpt⟩ := Finset.mem_Icc.mp hp
   have ha := depth_lt (a := a) hpr hp3 hL (by rw [he]; omega)
+  have hpI : p ∈ Finset.Icc 1 (2 * t) := Finset.mem_Icc.mpr ⟨hpr.pos, hpt⟩
   apply h
   refine Finset.mem_image.mpr ⟨(d, p, a), Finset.mem_product.mpr
-    ⟨hd, Finset.mem_product.mpr ⟨Finset.mem_Icc.mpr ⟨by omega, hpt⟩,
-      Finset.mem_range.mpr ha⟩⟩, ?_⟩
+    ⟨hd, Finset.mem_product.mpr ⟨hpI, Finset.mem_range.mpr ha⟩⟩, ?_⟩
   change step^[a] p - d = n
   rw [he, Nat.add_sub_cancel]
 

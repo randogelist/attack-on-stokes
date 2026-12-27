@@ -1,9 +1,12 @@
 # Prime-root reduction of WX01
 
-Prepared Lean source for §§60–69 of CX_CHAN_MS_B-TIER.txt, revision 14.
-This is PrimeRoot PreLean r3. Static review only. The new modules have
-no worker result. The estimates `ROOT_MIXED` and `SPARSE_ROOT` are
-equivalent on paper and remain open.
+PrimeRoot PreLean r4 covers §§60–69 of CX_CHAN_MS_B-TIER.txt.
+The [r3 retry](https://github.com/randogelist/test/actions/runs/52043258708/job/160916816673)
+failed in ChainLoss, Polarization and CountBlocks. This revision uses
+prime positivity for interval membership, expands the cell multiplicity
+explicitly and qualifies the shift in the block proofs and IdealExtend.
+The statements and hypotheses are unchanged. Native verification of this
+revision is pending. `ROOT_MIXED` and `SPARSE_ROOT` remain open.
 
 ## What r3 adds
 

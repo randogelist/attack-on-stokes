@@ -80,8 +80,9 @@ theorem ROOT_MIXED_IFF_BALANCE : ROOT_MIXED ↔ ROOT_BALANCE :=
 theorem twin_energy {t : ℕ} (ht : 5 ≤ t) :
     cellEnergy 2 (balanceValues 2) t 4 =
       4 * (correction 2 t {0, 2} - deficit 2 t {0, 2}) ^ 2 := by
-  have hm : multiplicity t 4 ({2}, 0) = 2 := by
-    simp [multiplicity, diameter, min_eq_right (show 2 ≤ t by omega)]
+  have hm : Composite194.multiplicity t 4 ({2}, 0) = 2 := by
+    change min t (4 - Composite194.diameter {2} - 0 * t) = 2
+    simp [Composite194.diameter, min_eq_right (show 2 ≤ t by omega)]
   have hs : representative t ({2}, 0) = {0, 2} := by
     simp [representative, pack, baseIndex]
   rw [cellEnergy, twin_cells ht, Finset.sum_singleton, hm,
