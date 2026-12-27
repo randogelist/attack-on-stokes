@@ -7,6 +7,8 @@ const rep=(n,x)=>Array.from({length:n},()=>x);
 const path=(a,b,blocks)=>({legs:[a,b],root:a,edges:Array.from({length:a+b},(_,i)=>[i,i+1]),dir:Array(a+b).fill(1),blocks});
 const h45=path(4,5,[P(3,'11',2,[0,1,2],[2,3,4]),P(2,'1',1,[0,1],[2,3]),U('1100',[0,1,2,1,0]),...rep(2,P(4,'',0,[3],[5])),P(5,'11',0,[4,5,6],[6,7,8]),P(7,'0011',1,[7,6,5,6,7],[9,8,7,8,9]),U('01',[9,8,9])]);
 const h17=path(1,7,[P(2,'10',1,[0,1,0],[2,3,2]),...rep(2,P(1,'',0,[0],[2])),P(2,'',0,[1],[3]),P(4,'11',0,[3,4,5],[5,6,7]),U('01',[4,3,4]),P(5,'11',0,[4,5,6],[6,7,8]),P(6,'',0,[5],[7]),P(7,'',0,[6],[8]),U('01',[8,7,8])]);
+const h19=path(1,9,[P(2,'10',1,[0,1,0],[2,3,2]),...rep(2,P(1,'',0,[0],[2])),P(2,'',0,[1],[3]),P(5,'1100',1,[7,6,5,6,7],[5,4,3,4,5]),P(4,'1',1,[6,5],[4,3]),P(7,'11',2,[10,9,8],[8,7,6]),P(8,'1',1,[10,9],[8,7]),U('1100',[10,9,8,9,10])]);
+h19.dir=[1,1,1,0,0,0,0,0,0,0];
 const locV=[P(1,'11',2,[4,3,2],[2,1,0]),P(3,'1100',1,[5,4,3,4,5],[3,2,1,2,3]),U('10',[5,4,5])];
 const locP=[P(1,'1',1,[3,2],[1,0]),P(2,'',0,[3],[1]),P(3,'11',2,[6,5,4],[4,3,2]),P(4,'1',1,[6,5],[4,3]),U('1100',[6,5,4,5,6])];
 const flip=s=>s.replace(/[01]/g,c=>c==='0'?'1':'0');
@@ -26,7 +28,7 @@ function extend(o,kind,old,rev){
  for(const b of isV?locV:locP){if(b[0]==='P'){const [,v,t,r,A,B]=b;o.blocks.push(P(mp[v],rev?flip(t):t,r,(rev?B:A).map(x=>mp[x]),(rev?A:B).map(x=>mp[x])))}else o.blocks.push(U(rev?flip(b[1]):b[1],b[2].map(x=>mp[x])))}
  return isV?mp.slice(-2):mp.slice(-3);
 }
-for(const [orig,donors] of [[h45,[['P',[2,1,0],false],['V',[8,9],true]]],[h17,[['V',[7,8],true]]]]){
+for(const [orig,donors] of [[h45,[['P',[2,1,0],false],['V',[8,9],true]]],[h17,[['V',[7,8],true]]],[h19,[['P',[8,9,10],false]]]]){
  let o=JSON.parse(JSON.stringify(orig)),ds=JSON.parse(JSON.stringify(donors));
- for(let step=0;step<=3;step++){let N=1+Math.max(...o.edges.flat());let d=check(o,Array(o.edges.length).fill(4),Array.from({length:N},(_,i)=>i===o.root?2:4));console.log(JSON.stringify({legs:orig.legs,step,edges:o.edges.length,root:d.V[o.root],direct:d.direct,vee:d.vee}));ds=ds.map(([kind,old,rev])=>[kind,extend(o,kind,old,rev),rev]);}
+ for(let step=0;step<=3;step++){let N=1+Math.max(...o.edges.flat());let d=check(o,Array(o.edges.length).fill(4),Array.from({length:N},(_,i)=>i===o.root?2:(orig.legs[0]===1&&orig.legs[1]===9&&i===4?3:4)));console.log(JSON.stringify({legs:orig.legs,step,edges:o.edges.length,root:d.V[o.root],direct:d.direct,vee:d.vee}));ds=ds.map(([kind,old,rev])=>[kind,extend(o,kind,old,rev),rev]);}
 }
