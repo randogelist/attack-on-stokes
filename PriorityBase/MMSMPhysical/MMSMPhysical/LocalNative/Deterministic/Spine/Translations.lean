@@ -42,7 +42,7 @@ theorem symm (a : Fin d → ℝ) (k : Ω) : χ M a (-k) = conj (χ M a k) := by
     simpa [wave] using h
   simp [χ,he,neg_mul,Finset.sum_neg_distrib,← Complex.exp_conj]
 
-def symbol (P : ProductFacts M) (a : Fin d → ℝ) : MemLp (χ M a) ∞ M.μ :=
+theorem symbol (P : ProductFacts M) (a : Fin d → ℝ) : MemLp (χ M a) ∞ M.μ :=
   memLp_top_of_bound (meas P a).aestronglyMeasurable 1
     (.of_forall fun k => (unit M a k).le)
 
@@ -87,7 +87,7 @@ theorem strong (x : M.X) : Continuous (fun a => op P a x) := by
     apply integral_congr_ae
     filter_upwards [Lp.coeFn_sub (op P b x).val (op P a x).val,
       op_ae P b x,op_ae P a x] with k h h₁ h₂
-    rw [h,Pi.sub_apply,h₁,h₂,← sub_smul,norm_smul,mul_pow] <;> rfl
+    rw [h,Pi.sub_apply,h₁,h₂,← sub_smul,norm_smul,mul_pow]
   have hm (b) : AEStronglyMeasurable (err b) M.μ := by
     have hu := meas P a
     have hv := meas P b
@@ -140,9 +140,11 @@ def translate (a : Fin d → ℝ) : Paths M →L[ℝ] Paths M :=
         exact (bound P a (x t)).trans (x.norm_coe_le_norm t))
 
 theorem continuous_translate (x : Paths M) : Continuous (fun a => translate P a x) := by
-  let f : C((Fin d → ℝ) × UnitTime,M.X) :=
-    ⟨fun p => op P p.1 (x p.2), (joint P).comp (continuous_fst.prodMk (x.continuous.comp continuous_snd))⟩
-  exact f.curry.continuous
+  have hi : Continuous (id : (Fin d → ℝ) → (Fin d → ℝ)) := continuous_id
+  have hc := (joint P).comp (hi.prodMap x.continuous)
+  apply ContinuousMap.continuous_of_continuous_uncurry
+  change Continuous (fun p : (Fin d → ℝ) × UnitTime => op P p.1 (x p.2))
+  exact hc
 
 def AdditiveWave (M : Chart d Ω) : Prop := ∀ z w j, M.k (z-w) j = M.k z j - M.k w j
 
