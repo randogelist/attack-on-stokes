@@ -1,0 +1,6 @@
+// R12 Erdős563: exact rational nested pool certificate, .257.
+let B=100000n,t=[27500n,...Array(256).fill(205n)],s=B,P=[],D=0n,R=2n*B**3n+2n*B*(B-t[0])**2n;for(let x of t){s-=x;D+=3n*x*s*s;P.push(D)}D+=s**3n;
+function maxu(d){let l=0n,h=B;while(l+1n<h){let u=(l+h)/2n;if((2n*B-d)*(2n*B-3n*u)*B**2n>(2n*B+d)*u*u*(2n*B-u))l=u;else h=u;}return h;}
+function frac(d,u){return [8n*u*u*(B-u)*B**3n,((2n*B-d)*B**2n+(2n*B+d)*u*u)**2n];}
+let ds=[],us=[],rem=B-t[0];for(let j=0;j<t.length-1;j++){let lo=0n,hi=2n*B-1n;function ok(d){let u=maxu(d),[a,b]=frac(d,u);return a*10000n*(D-P[j])>b*2574n*D;}while(lo+1n<hi){let d=(lo+hi)/2n;if(ok(d))hi=d;else lo=d;}if(!ok(hi))throw Error('bad');let u=maxu(hi);ds.push(hi);us.push(u);let x=t[j+1];rem-=x;R-=(2n*B-hi)*(2n*x*rem+x*x);}
+let ZN=2n*D*(2n*B**3n)**2n,ZD=(3n*B**3n)*R*R,min=null,idx=-1;for(let j=0;j<ds.length;j++){let [a,b]=frac(ds[j],us[j]),ma=a*ZD*(D-P[j])-b*ZN*D;if(ma<=0n)throw Error('margin'+j);if(min===null||ma<min){min=ma;idx=j}} if(ZN*1000n<=257n*ZD)throw Error('threshold');console.log(JSON.stringify({R:String(R),D:String(D),s:String(s),z:Number(ZN)/Number(ZD),min:String(min),idx,first:[String(ds[0]),String(us[0])],last:[String(ds.at(-1)),String(us.at(-1))]}));
