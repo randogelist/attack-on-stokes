@@ -1,0 +1,385 @@
+HITMAN B-TIER — ROUND 10 FOURTH BATCH #35–44
+27 Dec 2026 05:45 CET cycle. All ten exact roots display no verified
+solution and zero active root agents, with recent returned agents #39/#40.
+20 exact upstream proof/disproof path checks return 404; 21 distinct
+exact-ID/title open PR file manifests fetched: #35 233991,258471,286997,243748,
+275061 unrelated; descendant files; #36 296724,286194 descendant files, 326584,338402 no match; #37 154130,305837,239563
+unrelated; #38 185699 only R1.H1, 296238,354523,217754 unrelated; #39 none; #40 322042,262122,322802,322268
+descendant/reduction files; #41,#42 none; #43 287694 R3 only; #44 none.
+Exact statements inspected at upstream main (wp IDs) and
+google-deepmind/formal-conjectures 9097e2f (dotted IDs). Prior R09/R08 and
+numbered preindexes reviewed. No source/goal changes outside B-Tier,
+no Lean, CI, lease, or external submission. All results paper-level,
+faithful literature-dependent, external checked reductions, or exact
+finite certificate replays as labeled.
+
+#35 — supersingular primes: simultaneous common-prime concentration and CLT
+Exact root https://lefttosolve.com/p/wp-supersingular-primes
+Fix AP and arbitrary projective permutation maps F_(i,X) from R9,
+independent integer t_i in translated intervals length H≥X^(2+ε).
+For good AP primes p≤X let S_(i,p)=preimages of supersingular Legendre
+parameters, size S_p+O(1), q_ip=|S_ip|/p≪log p/√p by class numbers.
+Bad determinant prime count ≤X^β from R9 ALONE does not preserve the
+loglog lower bound: can remove all small primes. Require fixed bad sets
+or removal of only O(1) total reciprocal prime weight, e.g. fixed
+determinants. Positive-density class-number AP subset lower then yields
+μ=Σ_good q_1p q_2p≫loglog X−O(1). Y counts primes simultaneously in
+the two preimage test sets. For p≠q CRT per-coordinate joint event has
+probability q_ip q_iq+O(|S_ip||S_iq|/H); product error
+O(log^C X/H+X² log^C X/H²) since |S_ip S_iq|≪√pq log²X.
+Sum across all primes pairs gives o(1) for H≥X^(2+ε); individual mean
+error likewise o(1). Var Y≤μ+o(1), hence almost all parameter pairs
+Y=(1+o(1))μ≥c loglog X. Arbitrarily growing Dickson/Lattès degrees
+allowed as R9. For k≥3 independent families joint expectation uniformly
+bounded (Σ_p(log p/√p)^k converges), tail beyond R uniformly
+O(Σ_(p>R)∏_i q_ip)+o(1). For fixed map collection or convergent local
+laws, finite prime events asymptotically independent by CRT, hence
+common count converges in law to a.s. finite sum of independent Bernoulli
+variables with probabilities ∏_i q_ip. For k=2, H≥X^A(X), A(X)→∞,
+fixed m moments compare CRT over distinct prime products≤X^m;
+absolute errors O_m(X^(2m)/H)→0 even after polynomial normalization.
+Independent Bernoulli variance~μ→∞ (Σ joint probabilities² finite),
+bounded increments give Gaussian standardized moments/CLT. As in R9
+generic non-CM holds, no fixed-pair or fixed-curve asymptotic.
+Primary Mishou–Nagoshi https://www.jstage.jst.go.jp/article/kyushujm/66/1/66_21/_pdf
+and Auer–Top https://arxiv.org/abs/math/0106273. Exact root open.
+
+#36 — De Polignac: explicit short-window critical sieve constant
+Exact root https://lefttosolve.com/p/wp-de-polignac-s-conjecture
+Fixed even d; C_d=48 Σ_(0<i<d, {0,i,d} admissible) S({0,i,d}),
+S=∏_ℓ(1−ν_ℓ/ℓ)/(1−1/ℓ)^3. For any translated interval [U,U+H],
+H→∞, U≥H, nonconsecutive pairs ≤(C_d+o_d(1))H/log³H uniformly.
+Proof: Selberg upper bound for 3 forms with z=H^(1/2)/log^A H (A
+sufficiently large), g(ℓ)=ν_ℓ/ℓ, G(z)=Σ_(m≤z,sf)∏ℓ|m ν_ℓ/(ℓ−ν_ℓ)
+~log³z/(6S). Euler product compare ζ(1+s)^3: w=3/ℓ+O(ℓ^-2)
+outside finite ℓ, local coefficients of H(s)=product ratio admit
+absolute moment Σ|h_m|m^δ<∞ for small δ>0, H(0)=1/S. Convolve with
+d_3(n)/n whose summatory harmonic triple count log³z/6+O(log²z).
+Optimal λ bounded by ∏(1−g)^−1≪_d 4^ω; CRT remainder
+Σ_(a,b≤z)|λ_aλ_b|ν([a,b])≪_d z² log^C z=o(H/log³H) choosing A.
+Main H/G gives 48S. Inadmissible triples require one fixed small
+prime equal a form, no large U. Sum over i. Thus any moving windows
+with H→∞ and limsup log³H/H*#all pairs>C_d force true consecutive
+gaps (positive excess count), without H~U. For global [1,X] discard
+O(z) small primes and obtain B_d(X)≤(C_d+o)X/log³X.
+Critical Dirichlet second derivative transfer by partial summation:
+ limsup_(σ↓1) Σ_bad(log p)^2 p^(−σ)/log(1/(σ−1))≤C_d.
+So sufficient WX36-CRITICAL: limsup same ratio over ALL prime pairs
+>C_d for every even d. If finite consecutive, their contribution
+bounded, impossible. Complements R9 damped-weight criterion with a
+finite supercritical coefficient, no implication between sufficient
+tests asserted. d=2,4 have C_d=0 (all large pairs consecutive).
+Classical sieve receiver https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/
+and https://www.impan.pl/shop/publication/transaction/download/product/102606?download.pdf .
+No actual critical pair coefficient lower bound proved; external Strong
+WX36-H1 retained.
+
+#37 — reconstruction: spectral regular-card receiver for arbitrary masks
+Exact root https://lefttosolve.com/p/ReconstructionConjecture.reconstruction_conjecture
+Let G−z=C connected r-regular on N vertices, B=N_G(z) size k, indicator
+b, H hypomorphic with same regular card C and b' size k by edge count.
+ P_G(x)=xP_C(x)−bᵀadj(xI−A_C)b.
+Deck determines P_G' via sum card polynomials (principal-minor derivative),
+so difference between hypomorphic characteristic polynomials constant.
+Evaluate at r, simple Perron root: adj(rI−A_C)=P_C'(r)·11ᵀ/N,
+P_G(r)=−P_C'(r)k²/N fixed. Exact P_G deck-reconstructible and spectral
+measures bᵀ(xI−A_C)^−1 b=b'ᵀ(xI−A_C)^−1 b'.
+If non-Perron polynomial P_C(x)/(x−r) irreducible over Q, W=1⊥ over Q
+is simple Q[x]-module. For 0<k<N, u=b−k/N·1 nonzero is cyclic on W,
+so u'=q(A_C)u rational polynomial; equal spectral measures and cyclicity
+imply q(λ)^2=1 on every non-Perron eigenvalue, q²−1=0 modulo
+irreducible factor, hence q=±1 in field. b'=b or 2k/N·1−b. Negative
+branch binary only for N=2k (literal complement). When k=r, degree-high
+B reconstructed by R5 colored Kelly; if C[B]≇C[B^c] the negative branch
+cannot occur, another sufficient separator. Thus full regular-card
+subclass reconstruction for N≠2k, and also N=2k if C has automorphism
+exchanging B/complement. This includes arbitrary irregular masks.
+General squarefree non-Perron polynomial with s active rational irreducible
+factors: independent ± sign per active factor, zero projections stay
+zero, ≤2^s exact rational candidates; repeated factors not covered.
+R5 already treats k≠r,r+1 independently; new spectral receiver matters
+particularly near-regular masks and exact candidate narrowing. Exact
+external Strong WX37-H2 remains general nonregular connected co-connected
+hypomorphic pair. No full root closure.
+
+#38 — Jørgensen: degree-six growth via K5-minor transversals
+Exact root https://lefttosolve.com/p/wp-apex-graph
+For ANY S⊆V(G), |S|≥6, add vertex x adjacent exactly S. Six-connectivity
+preserved: after ≤5 deletions original residual connected, surviving x
+has ≥1 neighbor. Nonapex preserved under induced G (if apex x then G
+planar; if old apex v then G−v planar). Thus largest counterexample
+must create K6 for EVERY six-set S. No assumption of available degree7+
+split vertex as in R9. Exact receiver: for each K5 minor model U1..U5
+(nonempty disjoint connected pairwise-adjacent sets) define
+ R_i=U_i∪union of components C of G−∪U_j with edge to U_i.
+G+x has K6 iff exists K5 model with S∩R_i≠∅ for all five i.
+Necessity: x must be used; its branch contains x plus pieces of
+remainder components each meeting S, so adjacency to U_i requires S
+in U_i or a component meeting U_i. Sufficiency take x plus all
+remainder components meeting S; connected via x and meets all U_i.
+Since G K6-free, every remainder component sees ≤4 U_i; branch
+vertices belong only to their own R_i. Each original vertex misses
+at least one R_i. Largest counterexample gives covering of all
+six-subsets by these model transversals. If six vertices share the
+same incidence signature across ALL R_i of all models choose S
+to obstruct every model and grow; enough that for each model all six
+share some missed R_i. One missed class size≥ceil(n/5) by total
+missing incidences≥n; a model hits at most binom(n,6)−binom(ceil(n/5),6)
+six-sets (union of missing classes can improve). No proof some S
+escapes all models. Exact sufficient criterion independent of degree.
+General connected gadget receiver: replace v by connected H with
+external neighborhoods A_y⊆N(v), union=N(v); for every nonempty
+T⊆V(H), |N_H(T)\T|+|∪_(y∈T)A_y|≥6. Then expanded G is 6-connected:
+if delete no gadget vertex, contract intact H; if deleted some,
+G−v minus≤4 outside connected and each surviving H component
+has external neighbor, by inequality (else ≥6 deletions).
+Nonapex preserved via contraction. Triangle split at deg6 with
+|A_y|=4, omitted pairs distinct with empty common intersection
+satisfies degree test, but K3,3 neighbor case can itself create
+local K6 (no claim it always escapes). Existing paper/literature
+Strong WX38-GROWTH conditional on faithfully matched KNTW eventual
+large theorem remains. Criterion for non-K6 extension NOT proved.
+KNTW https://arxiv.org/abs/1203.2192 , R9 exact R1-H3 receiver.
+
+#39 — Margulis: exterior-weight recurrence and commensurator obstruction
+Exact root https://lefttosolve.com/p/wp-margulis
+For ANY A-invariant probability on SL_k(R)/SL_k(Z), not just zero
+entropy, on a full-measure set of lattices Λ the following holds for
+all 1≤j<k and all nonzero w∈∧^j Λ. Write S={I:|I|=j,w_I≠0},
+χ_I(t)=Σ_(i∈I)t_i on tracezero t. Then 0∈relative interior(conv{χ_I:I∈S})
+(equivalently uniform barycenter (j/k,...,j/k) in relint conv{1_I}).
+Otherwise choose rational t separating support so all χ_I(t)≤0 and
+one strictly negative, possible by rational polytope separation.
+There are finitely many supports, so Poincaré recurrence for each
+chosen a=exp t on common full set. a^n w→w0, projection to zero-weight
+coordinates. Along return subsequence a^(n_l)Λ→Λ, lattice continuity
+in exterior power (local convergent bases) gives w0∈∧^jΛ. Thus nonzero
+w−w0 contracts to0, contradicting positive shortest exterior-lattice
+norm on a compact return neighborhood. Handles boundary as well as
+outright separation, no decomposability assumption.
+For Λ-rational j-space W use primitive decomposable wedge with support
+its nonzero minors. For all coordinate J,
+ rank(proj_J W)≥j|J|/k (max over support of |I∩J|).
+If equality, all nonzero minors attain it (relint); then also
+rank(proj_Jc W)=j−j|J|/k (min complementary count), so W is direct
+sum of its real coordinate-block parts. No claim Λ-rational parts.
+For prime k, strict ceil bound for all proper j and nonempty proper J.
+More generally equality requires k|j|J| and block decomposition.
+Same recurrence works in any Q-rational linear representation ρ
+with Γ-invariant discrete full lattice W_Z, weight decomposition and
+ρ(g)W_Z continuous. In endomorphism representation End_Z(Λ), any
+Λ-rational M scale to integral. Offdiagonal directed support
+i→j iff M_ij≠0: every edge must belong within an SCC, else choose
+t constant on SCC, strictly increasing along condensation DAG and
+subtract mean; all weights t_i−t_j≤0, some negative, impossible.
+Hence after SCC ordering M block diagonal; no one-way block edges.
+Every Λ-rational commensurator preserving standard coordinate partial
+flag preserves all complement blocks; triangular implies diagonal.
+ U_± ∩ Comm(Λ)={1} a.e. (linear lattice commensurator).
+This is stronger than trivial unipotent stabilizers, no extra entropy
+hypothesis. Standard recurrence, no atomicity or homogeneous measure
+proved; existing exact WX39 transverse atom remains.
+
+#40 — Parshin: phase-separated product donor with finite-rank slope test
+Exact root https://lefttosolve.com/p/wp-parshin-s-conjecture
+Let X,Y smooth projective finite-dimensional (Kimura) motives with
+strong numerical Tate pole equalities over sufficiently large constants
+in all codimensions, as R6 (spanning and semisimplicity at weight
+eigenvalues). Pass common finite extension eliminating all torsion
+normalized Frobenius phases (even extension). Suppose multiplicative
+groups generated by normalized eigenphases of X and Y in Qbar^×/torsion
+intersect trivially, and at least one factor has no torsion normalized
+phase in odd cohomological degree (ordinary suffices by R9).
+Then any q^j eigenvalue in H^(2j)(X×Y) from Künneth requires individual
+torsion phases by group intersection, odd/odd impossible, only
+even-even Tate eigenspaces. Each spanned by algebraic cycles via
+factor Tate assumption with semisimplicity there; product motive
+finite-dimensional, full Parshin by R6 criterion, restrict/corestrict
+back down finite constants. Extends supersingular partner R9 and
+permits arbitrary already-algebraic exotic even relations WITHIN both
+factors.
+Effective sufficient test: common Galois splitting field L, for each
+weight-i eigenvalue α take γ=α²/q^i. Unit away p, all arch norms1;
+multiplicative torsion relation iff sum of rational p-adic valuation
+vectors zero (Kronecker after clearing rational exponents). Require
+Q-spans V_X,V_Y of these vectors disjoint; concatenate matrix rank
+=rankX+rankY. Galois permutes primes over p; disjoint isotypic
+components ensure disjoint slope vector spaces. Example ordinary
+elliptic factors with distinct imaginary quadratic Frobenius fields
+over F_q: in multiquadratic compositum each α²/q valuation vector
+proportional to distinct quadratic character (ordinary p splits),
+orthogonal even if characters linearly dependent as F2 characters.
+Their powers have known Tate divisors; can adjoin to any known-Tate
+finite-dimensional X whose slope span is orthogonal to these character
+vectors. Not proof general Tate or general Parshin.
+Primary as R6/R9: Geisser https://www2.rikkyo.ac.jp/web/geisser/Tate_KtheoryJournal.pdf ;
+Kahn https://webusers.imj-prg.fr/~bruno.kahn/preprints/full-faithfulnessIHES7.pdf .
+Existing paper/literature Strong WX40 non-uniruled higher Chow
+exactness remains open, no formal bridge claimed.
+
+Further #40: exact phantom-projector obstruction WITHOUT Kimura nilpotence.
+Assume Frobenius F algebraic in rational Chow correspondence algebra,
+P(F)=0 nonzero polynomial, plus strong numerical Tate pole equality
+in specified codim j (R6). If q^j not root of P, K_m^(j)=0 immediately
+(F=q^j there). Otherwise P=(T−q^j)^s Q(T), Q(q^j)≠0; polynomial CRT
+idempotent e_j in Q[F] projects generalized q^j primary summand,
+acts identity on K_m^(j). R6 numerical dual cycle bases with invertible
+intersection give actual Chow Tate projector D_j. In Geisser consistent
+Frobenius correspondence convention F D_j=D_j F=q^j D_j (F acts q^j
+on CH^j, complementary dual via complementary pull/push).
+Thus e_j D_j=D_j e_j=D_j. P_j=e_j−D_j is a Chow idempotent, cohomologically
+ZERO by Tate pole and semisimplicity at weight eigenvalue, with
+(F−q^j)^s P_j=0. D_j acts zero on positive K by factorization through
+Tate motives, P_j acts identity. Nonzero K_m^(j), m>0 hence forces
+nonzero rational Chow phantom summand (X,P_j), specifically q^j-primary.
+If no such phantom projectors or all factor through known Parshin
+motives, weight vanishes without general nilpotence. If P squarefree
+F exactly q^j on phantom. D_j=0 allowed with absent cohom eigenspace.
+No assertion all F algebraic or all Tate, no proof phantom necessarily
+violates Parshin. Same Geisser and R6 references.
+
+#41 — almost perfect numbers: exact all-depth 2-adic isometry + quadratic CRT
+Exact root https://lefttosolve.com/p/AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two
+For n=2^a b², D=2^(a+1)−1, exact Dσ(b²)=2^(a+1)b²−1.
+F_e(p)=σ(p^(2e))=1+p(p+1)G_e(p), G_e=Σ_(j<e)p^(2j).
+Let e=2^v e0 odd part; H_e=G_e/2^v=G_e0 ∏_(h=0..v−1)
+(1+p^(2^(h+1)e0))/2; each factor odd for odd p in Z₂, 1-Lipschitz:
+for m even LTE v₂((p^m−q^m)/(2(p−q)))=v₂(p+q)+v₂(m)−2≥0
+(p=−q gives zero difference). Polynomial identity
+ (F_e(p)−F_e(q))/(2^v(p−q))
+  =(p+q+1)H_e(p)+q(q+1)(H_e(p)−H_e(q))/(p−q)
+odd, so exact v₂(F_e(p)−F_e(q))=v+v₂(p−q).
+F_e(−1)=1 and finite residue injectivity/cardinality at each level
+gives image exactly 1+2^(v+1)Z₂. Therefore σ(b²)≡1 mod2^(a+1)
+determines UNIQUE residue of any chosen p_i mod 2^(a+1−v₂(e_i))
+if a+1>v₂(e_i), given all other primes/exponents (unless target
+outside image, then none). Minimum v₂(e_i)+v₂(p_i+1)<a+1 must
+occur twice, else product minus1 cannot reach target valuation.
+Moreover D|b²−1 ⇒ gcd(b,D)=1. With U=b/p^e fixed,
+p^(2e)≡U^(-2) mod D, at most ∏_(ℓ^j||D)gcd(2e,φ(ℓ^j))
+≤(2e)^ω(D) unit residue classes mod D. CRT with above coprime
+2-power gives at most that many classes mod D(D+1)/2^v.
+Hence #eligible p≤Y ≤(2e)^ω(D)(1+2^v Y/[D(D+1)]).
+For fixed e this D^o(1)(1+Y/D²), valid even OR odd a. Fixed-r
+profiles exponents bounded in prior R7; comparable box p_i≤C D
+has at most D^(r−1+o1) surviving tuples after this one-coordinate
+test. No exclusion of all tuples. R2 checked H1 elementary
+identity, H2 essentially original existence, no Strong promotion.
+
+#42 — betrothed: partial-sharing S-unit exclusion including unequal proportional exponents
+Exact root https://lefttosolve.com/p/BetrothedNumbers.infinitely_many_betrothed
+m=A U X P,n=B U Y Q, U=∏z_i≥one shared fixed-prime powers with
+equal exponents on both sides. X=∏x_i,Y=∏y_j disjoint extra
+old prime powers, all distinct prime bases and exponents→∞,
+fixed coprime cores, escaped P,Q→∞. T=σ(U), s=σ(A)σ(X),
+t=σ(B)σ(Y), M=AUX,N=BUY,C=M+N−1. E=T E', E'=M t+N s−T st,
+Cramer P+1=tC/E',Q+1=sC/E'. Abundance limits λ,μ with
+λμ=λ+μ; R8 deficit expansion E=MN[μD_m+λD_n−λμD_mD_n]
+(up to abundance constants included in λ,μ), D_m/n=1−∏(1−1/(p z or x)),
+T≈L U. Thus E'≫U X Y (Σ1/z+Σ1/x+Σ1/y)≫max coords when ≥2 bases.
+E' coprime s modulo each linear factor p x−1, E'≡Mt≠0.
+C primitive irreducible polynomial linear in chosen shared z,
+coefficient (U/z)(AX+BY), constant −1. C does not divide E':
+take positive real all extra variables and other z large,
+set chosen z=1/[(U/z)(AX+BY)] to make C=0, chosen z<1/p so T<0
+while other shared factors positive; E'=Mt+Ns−Tst>0.
+Works with ≥2 bases. Hence gcd(E',sC)=1 as polynomials;
+E'(0)≠0,C(0)=−1. Clear fixed denominators, apply established
+Levin–Wang Thm1.12(b) https://arxiv.org/pdf/1903.03876#page=6 .
+For ε>0 outside finitely many translated proper subtori,
+gcd(E',sC)≪max(coords)^ε. Each exceptional relation ∏coords^u=constant
+forces some fixed exponent by distinct prime valuations, incompatible
+all exponents growing. Integral E'|sC contradicts lower growth.
+Thus ALL disjoint, fully shared, partially shared fixed-base patterns
+with matching shared exponents and ≥2 total growing bases excluded
+(R8,R9 boundary cases merged).
+New unequal extension: keep at least ONE equal-exponent shared z
+so C remains primitive linear there. For each other shared prime base p,
+a=u h,b=v h, fixed unequal positive integers u,v and h→∞, x=p^h
+enters X as x^u and Y as x^v. Factors p x^u−1, p x^v−1 coprime
+since equal root requires |x|=p^(-1/u)=p^(-1/v). Thus E' coprime s
+still mod each irreducible factor, same real C=0 evaluation and
+constant-at-origin tests. Growth E'≫ (∏z)(∏x^(u+v))(∏disjoint powers)
+×Σ deficit inverse powers, removing one factor from a coordinate
+other than maximal retains ≥max coord. S-unit gcd contradiction
+again. No equal-exponent shared base, arbitrary varying ratios, more
+escaped primes, or one total old base remain outside this theorem.
+Existing external Strong WX42-H3 cofinal coupled prime carrier open.
+
+#43 — TAS trees: three new mixed half-centers including length-one arms
+Exact root https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture
+Notation R8/R9 P(v,s,r,A,B), U(s,A), all weights1/4, core path indices
+increasing, ALL core arrows forward. Mixed (4,5), vertices0..9 root4:
+P(3,'11',2,[0,1,2],[2,3,4]); P(2,'1',1,[0,1],[2,3]);
+U('1100',[0,1,2,1,0]); 2×P(4,'',0,[3],[5]);
+P(5,'11',0,[4,5,6],[6,7,8]);
+P(7,'0011',1,[7,6,5,6,7],[9,8,7,8,9]); U('01',[9,8,9]).
+Exact edge cover all4, vertex root2 others4, directed P2=4,V=1.
+P22 '0011' full reversal '1100' TAS; outward V/inward V same count
+(Σoutdegree²=Σindegree²), pair with directed P2 CCN Prop2.11,
+remaining directed paths and other shapes TAS. Left P22 tip U1100
+matches R9 recursion, right V tip U01 matches reverse V gadget
+(reverse bits and swap paired incoming/outgoing maps). Extends all
+(4+4s,5+4t), both independent.
+New half-center (1,7), path0..8 root1:
+P(2,'10',1,[0,1,0],[2,3,2]); 2×P(1,'',0,[0],[2]);
+P(2,'',0,[1],[3]); P(4,'11',0,[3,4,5],[5,6,7]);
+U('01',[4,3,4]); P(5,'11',0,[4,5,6],[6,7,8]);
+P(6,'',0,[5],[7]); P(7,'',0,[6],[8]); U('01',[8,7,8]).
+Edge all4, root2 others4, directed P2=4,V=4, paired. Right reverse V
+tip extends (1,7+4t). Glue any two such half-centers at root
+(with covers adding to4), or with same-group CCN Lemma6.1 (a,b≥2),
+gives new infinite four-spider families allowing one length-one arm.
+Third half-center (1,9), vertices0..10 root1, bits[1,1,1,0,0,0,0,0,0,0]:
+P(2,'10',1,[0,1,0],[2,3,2]); 2×P(1,'',0,[0],[2]);
+P(2,'',0,[1],[3]); P(5,'1100',1,[7,6,5,6,7],[5,4,3,4,5]);
+P(4,'1',1,[6,5],[4,3]); P(7,'11',2,[10,9,8],[8,7,6]);
+P(8,'1',1,[10,9],[8,7]); U('1100',[10,9,8,9,10]).
+Exact E all4, V=[4,2,4,4,3,4,4,4,4,4,4], direct/vee2/2.
+Root2 with extra interior deficit allowed; right P22 tip extends all
+(1,9+4t). Parent independently exact replay all bases and 3 extensions:
+R10-43-mixed-half-center-replay.js, commit 11756b5927df8d30ed3af5c4cc32c66eccdd7548,
+blob 80ee7d1b2b70e3fef7b50dacc0afcd2dce55461e. (4,5) edge sizes
+9,17,25,33 root2, direct/vee 4/1,8/1,12/1,16/1; (1,7) sizes
+8,12,16,20 root2, direct/vee4/4,6/4,8/4,10/4; (1,9) 10,14,18,22
+root2, direct/vee2/2,4/2,6/2,8/2, vertex4 deficit constant. Exact coverage only,
+not Lean. CCN https://arxiv.org/html/2605.14138v1
+Def4.1/Lemma4.14/Prop2.11,3.14 and R9 recursive donors.
+External Strong WX43-PRUNED still arbitrary branching no sibling leaves;
+no proof all such trees.
+
+#44 — graceful tree: exact Hall receiver for arbitrary rooted forest lengths
+Exact root https://lefttosolve.com/p/GracefulLabeling.graceful_tree_conjecture
+Keep R9 residue-suffix cut L,r, missing D, holes j=L+t (0≤t<r),
+B=max(L−1,m−L). ANY rooted forest on r holes with c components and
+distinct internal lengths F⊂D (not necessarily initial 1..r−c).
+D'=D\F, |D'|=c. A root offset t can attach length d left iff
+t+1≤d≤L+t, right iff r−t≤d≤(m−L)+r−t.
+Hall on union-of-two-interval bipartite graph is exact necessary
+AND sufficient for this insertion (each root attached exactly once).
+Equivalently partition remaining lengths and roots into left/right
+subsets; right sorted roots t_i increasing and assigned d_i decreasing
+must satisfy interval bounds (uncross by monotone lower/upper endpoints);
+left roots and lengths both increasing. 
+New automatic criterion for EVERY placement of c roots:
+ D'⊂[r−c+1,B+c].
+Use larger side. Right t_i∈[i−1,r−c+i−1], d_i descending distinct
+implies r−i+1≤d_i≤B+c−i+1, so r≤t_i+d_i≤B+r; left ascending
+analogous. No first/last-c restriction, can omit short lengths absent
+from D. Explicit root-universal noninitial example m4,L1,r4, old
+edges(1,2),(2,4),(0,3),(0,4); shift (5,6),(6,8),(0,7),(0,8),
+missing D={3,4,5,6}, holes1,2,3,4. Forest edge1−4 length3 plus
+isolates2,3, c3,D'={4,5,6} within band[2,6].
+Roots1,2,3 attach lengths6,5,4 to old7; or roots2,3,4 same to old8.
+Both graceful; R9 cannot apply because 1∉D. Non-band example m4,L1,r3,
+old edges(3,4),(0,2),(1,4),(0,4); shift(6,7),(0,5),(4,7),(0,7),
+D={2,4,6}, forest edge1−3 length2 root1 plus isolate2, attach 1→7
+length6,2→6 length4. Parent independently checked connectivity and
+unique exact edge lengths 1..8,1..8,1..7 respectively.
+No unrestricted cut existence theorem/arbitrary tree labeling, no new
+Strong; root remains open.
+
+STATUS: 40/91 research-eligible visited in round 10. Existing one-WX
+candidates unchanged: 55 Strong (24 paper/literature; 31 external), zero
+StrongStrong. All new results are partial or sufficient receivers,
+not full public roots or new native Lean passes. Next #45.
