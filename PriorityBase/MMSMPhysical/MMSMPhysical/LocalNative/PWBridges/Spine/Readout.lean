@@ -189,12 +189,14 @@ private theorem of_quadratic_error
   apply hasFDerivAt_iff_isLittleO_nhds_zero.mpr
   apply isLittleO_iff.mpr
   intro ε hε
-  have hc : Tendsto (fun h : Fin d → ℝ => 3 * (d : ℝ)^2 * ‖h‖) (𝓝 0) (𝓝 0) := by
-    simpa using ((continuous_const.mul continuous_norm :
-      Continuous (fun h : Fin d → ℝ => 3 * (d : ℝ)^2 * ‖h‖)).tendsto 0)
+  let c : ℝ := 3 * (d : ℝ)^2
+  have hc : Tendsto (fun h : Fin d → ℝ => c * ‖h‖) (𝓝 0) (𝓝 0) := by
+    have hcont : Continuous (fun h : Fin d → ℝ => c * ‖h‖) :=
+      continuous_const.mul continuous_norm
+    simpa only [norm_zero, mul_zero] using hcont.tendsto 0
   filter_upwards [hc.eventually_lt_const hε] with h hh
   apply (err h).trans
-  rw [show 3 * ((d : ℝ) * ‖h‖)^2 = 3 * (d : ℝ)^2 * ‖h‖ * ‖h‖ by ring]
+  rw [show 3 * ((d : ℝ) * ‖h‖)^2 = c * ‖h‖ * ‖h‖ by dsimp only [c]; ring]
   exact mul_le_mul_of_nonneg_right hh.le (norm_nonneg _)
 
 private theorem fderiv_value (hd : HasFDerivAt f A x) (h : Fin d → ℝ) :
