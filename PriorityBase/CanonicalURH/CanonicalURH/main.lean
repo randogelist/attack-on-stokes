@@ -1,3 +1,4 @@
+import CanonicalURH.Spine.Contract
 import CanonicalURH.Spine.Langlands
 import CanonicalURH.Spine.Downward
 import CanonicalURH.Spine.Herglotz
