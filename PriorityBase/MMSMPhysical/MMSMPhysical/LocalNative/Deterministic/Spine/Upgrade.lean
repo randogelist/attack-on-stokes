@@ -56,7 +56,7 @@ private theorem cut_raise {x : M.X} (hx : x ∈ M.smoothCore) (n m : ℕ) :
     higher_spec M hx (m+1), higher_spec M hx m] with ξ he hb hs hm
   rw [he, hb, hs, hm]
   by_cases h : M.bessel ξ ≤ n
-  · simp only [cut, weight, if_pos h, Chart.higherRaw, one_smul, smul_smul, pow_succ']
+  · simp only [cut, weight, if_pos h, Chart.higherRaw, smul_smul, pow_succ', one_mul]
   · simp only [cut, weight, if_neg h, zero_smul]
 
 private theorem cut_ext {x y : M.X} (h : ∀ n, E M n x = E M n y) : x = y := by
@@ -106,8 +106,10 @@ private theorem high_primitive {w : ℝ → M.X}
   | zero => simpa only [higher_zero] using base t ht
   | succ m ih =>
       have hs : s ∈ Icc s T := ⟨le_rfl, ht.1.trans ht.2⟩
-      have hi (k : ℕ) := (prefix_cont (cw k) ht).intervalIntegrable_of_Icc ht.1
-      apply cut_ext
+      have hi (k : ℕ) :
+          IntervalIntegrable (fun r => M.higher k (w r)) volume s t :=
+        (prefix_cont (cw k) ht).intervalIntegrable_of_Icc ht.1
+      apply cut_ext (M := M)
       intro n
       rw [cut_raise (hz t ht), map_add, cut_raise (hz s hs), ih, map_add,
         ← (E M n).intervalIntegral_comp_comm (hi (m+1)),

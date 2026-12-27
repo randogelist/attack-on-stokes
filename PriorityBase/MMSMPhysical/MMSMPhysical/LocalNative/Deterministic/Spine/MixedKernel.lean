@@ -52,12 +52,18 @@ def symbol (t : ℝ) : M.Symbol where
 
 variable {M} (P : ProductFacts M)
 
-def D := ‖mixedFlux P‖ + 1
+-- Use the same normed-space instances as the HeatKernel fields below.
+private def windowFlux : M.window.X →L[ℝ] M.window.X →L[ℝ] M.window.X := mixedFlux P
 
-theorem D_pos : 0 < D P := add_pos_of_nonneg_of_pos (norm_nonneg _) zero_lt_one
+def D : ℝ := ‖windowFlux P‖ + 1
+
+theorem D_pos : 0 < D P :=
+  add_pos_of_nonneg_of_pos (norm_nonneg (windowFlux P)) zero_lt_one
 
 theorem estimate (x y : M.X) : ‖mixedFlux P x y‖ ≤ D P * ‖x‖ * ‖y‖ := by
-  apply ((mixedFlux P).le_opNorm₂ x y).trans
+  have hb : ‖mixedFlux P x y‖ ≤ ‖windowFlux P‖ * ‖x‖ * ‖y‖ :=
+    (windowFlux P).le_opNorm₂ x y
+  apply hb.trans
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) (norm_nonneg _)) (norm_nonneg _)
 
@@ -150,7 +156,7 @@ variable {M : Chart d Ω}
 interval the coefficient is the physical heat multiplier. -/
 def mixedKernel (P : ProductFacts M) (ν : MMSM.RealViscosity) (δ : ℝ) : HeatKernel ν where
   B := M.window
-  D := Real.exp (ν.val * δ) * D P
+  D := Real.exp (ν.val * δ) * Mixed.D P
   pos := mul_pos (Real.exp_pos _) (D_pos P)
   P t := cap ν δ t • base ν P t
   continuous := by
@@ -158,7 +164,9 @@ def mixedKernel (P : ProductFacts M) (ν : MMSM.RealViscosity) (δ : ℝ) : Heat
     exact hc.smul (P_continuous ν P)
   multiplier := by
     intro t C ht hc hC
-    rw [norm_smul,Real.norm_of_nonneg (cap_pos ν δ t).le,mul_pow,
+    have hscale := ContinuousLinearMap.opNorm_smul_le (cap ν δ t) (base ν P t)
+    refine (pow_le_pow_left₀ (norm_nonneg _) hscale 4).trans ?_
+    rw [Real.norm_of_nonneg (cap_pos ν δ t).le, mul_pow,
       mul_pow (Real.exp (ν.val * δ)),mul_assoc]
     exact mul_le_mul (pow_le_pow_left₀ (cap_pos ν δ t).le (cap_le ν δ t) 4)
       (majorant ν P t C ht hc hC) (pow_nonneg (norm_nonneg _) _)

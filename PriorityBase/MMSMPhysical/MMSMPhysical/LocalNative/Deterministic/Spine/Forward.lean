@@ -76,50 +76,65 @@ theorem block_deriv (hd : 2 ≤ d) (N : Tensor M) (hδ : 0 < δ)
   unfold forcing
   rw [map_neg,map_neg,map_neg,smul_neg,neg_neg,map_smul]
 
+/-- Integrate the projected rate with the two reversed clock endpoints. -/
+private theorem integrate_back {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [CompleteSpace V] (L : V →L[ℝ] V) (g v : ℝ → V) (a b : V)
+    (hi : IntervalIntegrable g volume 0 1) (hc : ContinuousOn v (Icc 0 1))
+    (hd : ∀ q ∈ Ioo (0 : ℝ) 1, HasDerivAt v (L (g q)) q)
+    (h₁ : v 1 = -(L a)) (h₀ : v 0 = -(L b)) :
+    L b = L (a + ∫ q in (0 : ℝ)..1, g q) := by
+  have hj : IntervalIntegrable (fun q => L (g q)) volume 0 1 :=
+    ⟨L.integrable_comp hi.1, L.integrable_comp hi.2⟩
+  have he : (∫ q in (0 : ℝ)..1, L (g q)) = v 1 - v 0 :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (f' := fun q => L (g q))
+      zero_le_one hc hd hj
+  rw [map_add, ← L.intervalIntegral_comp_comm hi, he, h₁, h₀,
+    sub_neg_eq_add, add_neg_cancel_left]
+
 theorem quartic (hd : 2 ≤ d) (N : Tensor M) (hδ : 0 < δ)
     (x : (N.kernel ν).Path) (hx : ∀ u, x u = bridge M (z (s+δ*u.val))) (t : UnitTime)
     (hc : ContinuousOn z (Icc s (s+δ*t.val)))
     (hr : ∀ r ∈ Ioo s (s+δ*t.val), Rate M ν z (forcing P z) r) :
     x t = M.S ν (δ*t.val) (bridge M (z s)) +
-      ∫ q in (0 : ℝ)..1, (N.kernel ν).integrand δ x x t q := by
+      intervalIntegral (E := M.X) ((N.kernel ν).integrand δ x x t) 0 1 volume := by
   rcases t.property.1.eq_or_lt with ht|ht
-  · have hi : (N.kernel ν).integrand δ x x t = fun _ => 0 := by
+  · have hi : (N.kernel ν).integrand δ x x t = fun _ => (0 : M.X) := by
       funext q
-      change (4 / q : ℝ) • N.P ν (δ * t.val * q ^ 4) _ _ = _
+      change (4 / q : ℝ) • N.P ν (δ * t.val * q ^ 4) (x (earlier t q)) (x (earlier t q)) = 0
       simp [← ht, N.P_nonpos ν (le_refl (0 : ℝ))]
     rw [hi, hx t, ← ht,mul_zero,add_zero,M.S_zero,intervalIntegral.integral_zero,add_zero]
   let w := fun u => bridge M (z u)
   have hw : ContinuousOn w (Icc s (s+δ*t.val)) := (bridge M).continuous.comp_continuousOn hc
-  apply twice_injective M
-  apply band_ext
-  intro n
-  let D := (B M n).comp (twice M)
-  have hi := (N.kernel ν).integrable hδ x x t
-  have hj : IntervalIntegrable (fun q => D ((N.kernel ν).integrand δ x x t q)) volume 0 1 :=
-    ⟨D.integrable_comp hi.1,D.integrable_comp hi.2⟩
-  have hf : ContinuousOn (fun q => -terminal M ν n (s+δ*t.val) w (back s δ t q)) (Icc 0 1) :=
-    ((terminal_cont hw ν n).comp (by unfold back; fun_prop) (back_range hδ)).neg
-  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one hf
-    (fun q hq => block_deriv hd N hδ t ht n hq x hx hr) hj
+  have hb : Continuous (back s δ t) := by unfold back; fun_prop
   have ht' : s ≤ s+δ*t.val := le_add_of_nonneg_right (mul_nonneg hδ.le ht.le)
   have e₁ : back s δ t 1 = s := by simp [back]
   have e₀ : back s δ t 0 = s+δ*t.val := by simp [back]
-  rw [D.intervalIntegral_comp_comm hi,e₁,e₀,terminal_end,
-    terminal_at M ν n _ w ht',add_sub_cancel_left] at he
-  change D (x t) = D (_ + _)
-  rw [map_add,he,hx t]
   have hS (v : M.X) : twice M (M.S ν (δ*t.val) v) = M.S ν (δ*t.val) (twice M v) :=
-    twice_comm M _ _
-  simp only [D,ContinuousLinearMap.comp_apply,hS,w]
-  abel
+    twice_comm M (M.freeSymbol ν (δ*t.val)) v
+  rw [hx t]
+  apply twice_injective M
+  apply band_ext (M := M)
+  intro n
+  refine integrate_back (V := M.X) ((B M n).comp (twice M))
+    ((N.kernel ν).integrand δ x x t)
+    (fun q => -terminal M ν n (s+δ*t.val) w (back s δ t q))
+    (M.S ν (δ*t.val) (w s)) (w (s+δ*t.val)) ((N.kernel ν).integrable hδ x x t)
+    ?_ (fun q hq => block_deriv hd N hδ t ht n hq x hx hr) ?_ ?_
+  · exact ((terminal_cont (M := M) (z := w) hw ν n).comp hb.continuousOn (back_range hδ)).neg
+  · change -terminal M ν n (s+δ*t.val) w (back s δ t 1) =
+      -(B M n (twice M (M.S ν (δ*t.val) (w s))))
+    rw [e₁, terminal_at M ν n _ w ht', add_sub_cancel_left, hS]
+  · change -terminal M ν n (s+δ*t.val) w (back s δ t 0) =
+      -(B M n (twice M (w (s+δ*t.val))))
+    rw [e₀, terminal_end]
 
 theorem forward_path {S : Model i M} (hd : 2 ≤ d) (c : CoreLaw S) (r : SliceFacts S P ν)
     (N : Tensor M) {a : Data i} {u : ℝ → SpaceField i} {p : ℝ → ScalarField i} {H : ℝ}
     (sol : Solves i ν a u p H) (hs : 0 ≤ s) (hδ : 0 < δ) (hl : s+δ < H) :
     Continuous (fun t : UnitTime => S.lift (u (s+δ*t.val))) ∧
     ∀ t : UnitTime, S.lift (u (s+δ*t.val)) = M.S ν (δ*t.val) (S.lift (u s)) +
-      ∫ q in (0 : ℝ)..1, (N.kernel ν).block δ t q
-        (S.lift (u (s+δ*(earlier t q).val))) (S.lift (u (s+δ*(earlier t q).val))) := by
+      intervalIntegral (E := M.X) (fun q => (N.kernel ν).block δ t q
+        (S.lift (u (s+δ*(earlier t q).val))) (S.lift (u (s+δ*(earlier t q).val)))) 0 1 volume := by
   let z := fun t => S.high (u t)
   have hm (t : UnitTime) : s+δ*t.val ∈ Ico (0 : ℝ) H :=
     ⟨add_nonneg hs (mul_nonneg hδ.le t.property.1),
