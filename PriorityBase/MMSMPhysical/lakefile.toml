@@ -1,0 +1,16 @@
+name = "PriorityBaseMMSMPhysical"
+defaultTargets = ["MMSMPhysical"]
+fixedToolchain = true
+
+[[require]]
+name = "PriorityBaseMMSMQuantumExclusion"
+path = "../MMSMQuantumExclusion"
+
+[[require]]
+name = "PriorityBaseEmporerAllDimensions"
+path = "../EmporerAllDimensions"
+
+[[lean_lib]]
+name = "MMSMPhysical"
+roots = ["MMSMPhysical.main"]
+globs = ["MMSMPhysical.+"]
