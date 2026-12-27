@@ -32,7 +32,7 @@ R9 F=10 fixed points, 6 moved 5-orbits, internal cycles≤2. R10 C2 excluded. C1
 [1,1,2,2,2]:54,16,0,0;
 [1,2,2,2,2]:48,514,168,0;
 [2,2,2,2,2]:36,360,144,0.
-No survivors. Parent replay matching: Hitman-list/B-Tier/R11-62-order5-F10-C1-replay.js, commit 7ae879ee867f698e9a00cbaff8d9919845459070, blob f48fb76e23067cf49273b6da271d11d4aa198540. Only C0 F10 remains; F≤5/free actions and arbitrary graphs open. Source https://doi.org/10.37236/12936 . No root proof/disproof or new Strong.
+No survivors. Parent replay matching: Hitman-list/B-Tier/R11-62-order5-F10-C1-replay.js, commit 7ae879ee867f698e9a00cbaff8d9919845459070, blob f48fb76e23067cf49273b6da271d11d4aa198540. Only C0 F10 remains; F≤5/free actions and arbitrary graphs open. Next C0 receiver: six I, Σb_i∈{8,9,10}. For sum8 the two unattached fixed vertices x,y adjacent; for each b_i=2, B_i∪{x,y} has α≤2 (other25 moved α≥7), hence x,y meet exactly one different member each. For any selected subset J of moved orbits, untouched fixed α≥1+#excluded i with b_i=2: choose x plus each non-x neighbor in B_i; all latter adjacent y, therefore independent. Combine this with RamseyLower and max b_i in next enumeration. Source https://doi.org/10.37236/12936 . No root proof/disproof or new Strong.
 Root: https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057
 
 #65 — Erdős203: arbitrary multivariate period pruning at prime cutoff 10^7
