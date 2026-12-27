@@ -1,0 +1,27 @@
+R08 #50 supplementary periodic puncture complexity reduction
+Late result from preceding #45–56 batch; paper only, no CI.
+The R08-45-56 periodic-domain O(1/n) enclosure can use O(n log²n)
+punctures per cell instead of O(n² log²n). Set δ=1/n and integer
+period P>2M_n+12 as in R8-A08. Tile cell into O(P²) unit squares.
+Relative each tile center use true omitted compact E=Ω_f^c∩
+closed ball radius4, which contains some actual nearest omitted
+point of each tile x (inradius L≤1).
+Lift u→(u_1,u_2,|u|²), K=conv(lift E) in fixed-radius R0 ball
+in R³. Squared distance d(x,E)²=|x|²−h_K(2x_1,2x_2,−1).
+Approximate support h_K uniformly within δ using O(1/δ) ORIGINAL
+lifts: take sqrt δ-net y_i of sphere radius2R0 (area packing).
+For each y_i nearest projection p_i∈K, include ≤4 original lifts
+whose convex combo p_i (Carathéodory). For any unit u supporting
+p∈K choose y=p+t u on sphere, t≥R0, y_i within sqrt δ.
+Projection inequality v=p−p_i:
+|v|²+t u·v+(y_i−y)·v≤0 ⇒ u·v≤δ/(4R0).
+Thus h_K−h_selected≤δ/(4R0), and norm of (2x_1,2x_2,−1)
+bounded on unit tile. Squared distance to selected omissions
+≤L²+O(δ), so distance≤L+O(δ) since L≥1/2.
+Union O(P²/δ)=O(n log²n) punctures, tile selections outside cell
+by ≤4; wraps remain far from f(rD) by enlarged P margin.
+R8-A08 Schottky-safe rounding gives rational coordinate
+denominator exp(O(n)). Same ratio L≤R(Ω)/π′(0)≤
+(L+O(1/n))/(1−1/n), explicit rational finite configuration.
+No runtime/metric algorithm claim or exact gamma proof.
+See R08-45-56.txt and accepted external R2 H2 for scope.
