@@ -1,0 +1,417 @@
+HITMAN B-TIER — ROUND 10 EIGHTH BATCH #79,80,82–89 (archived #81 skipped)
+27 December 2026 06:45 CET scheduled wake. All ten exact roots open;
+#82 one active competitor, other nine zero. All 20 root proof/disproof
+paths absent on upstream main; 13 distinct parent exact-ID/title open
+PR manifests checked, no root proof/disproof. #82 PR316494 proposal JSON
+only. Additional agent title variants checked; no full-root submission.
+55 Strong retained, 0 StrongStrong. Paper, exact finite arithmetic
+only; no Lean/CI/lease/external submission. Frozen goal unchanged.
+
+===========================================================================
+#79 — Palindromic primes
+R10-A11. Global EXACT Hamming weight, no fixed-block entropy loss.
+In R8 free progression reserve O_(bases,K)(1) CRT positions,
+freeze arbitrary outside pattern, keep N≫m free sites. Prescribe
+εN≤s≤(1−ε)N. Uniform s-subset gives ≫binom(N,s)/m^(r/2)
+simultaneously exp(c√m)-rough palindromes in r distinct bases,
+exact free weight s+u (bounded CRT reserve u). For Fourier phase,
+form disjoint adjacent good pairs with phase difference dist≥δ.
+Condition on unordered pair occupancies (0,1,2) and outside choices;
+active occupancy1 orientations independent uniform. Thus modulus
+≤E ρ^(#active), ρ=cos πδ<1. Use only min(g,floor(εN/4))
+of g disjoint good pairs. In sequential exposure, both remaining
+ones and zeros ≥εN/2, conditional mixed occupancy probability
+≥cε>0. Iterated bound (1−cε(1−ρ))^min(g,εN/4)≤exp(−c'g).
+R8 no-wrap Vandermonde on adjacent coefficient differences
+uses roots b_i^(±K), multipliers 1−b_i^(±K) units modulo d
+coprime fixed M. ≥c N/log(2d) bad signed residues; greedy
+disjoint adjacent pairs lose at most factor2. Hence mixed
+Fourier error exp(−c N/log(2d)). For mod M local coset,
+take any exact-s assignment and choose bounded reserve by
+inverse-residue-pair CRT (R8). All exact-s differences generate
+same subgroup as adjacent swaps since 1≤s<N; periodicity of
+adjacent differences modulo M gives ≫N good pairs for each
+nontrivial subgroup character. Feasible coset residue has
+positive constant mass; conditioning followed by mixed
+inversion and dimension-r lower sieve yields count above.
+Full binomial entropy H(s/N), no R9 fixed-Q approximation.
+Sieve context https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/ .
+External Strong WX79-H1 prime-power abundance unchanged;
+rough numbers do not establish it.
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-palindromic-primes-to-every-base .
+
+===========================================================================
+#80 — Erdős563
+R10-A10. Shrinking-density lower constant .245 → .252.
+Use R8/R9 signed nested pool construction with 12 coarse strata
+t_j/1000=(287,18,21,29,33,32,28,30,28,29,20,27);
+remaining .418 split into sufficiently many equal fixed fine
+strata. Pool shifts d_j/1000 for j2..12:
+(1358,1399,1447,1510,1574,1631,1677,1723,1760,1795,1822);
+later shifts2. Let U_j=remaining mass after j.
+R=1+U1²−Σ_(j≥2)(2−d_j)(t_j U_j+t_j²/2)
+=2880924968/(2e9);
+D=Σcoarse t_j U_j²+tail³/3=786474949/(3e9).
+z=2D/R²=.252690975. Prefix cost P_j/D with P numerator
+[437705709,463789059,492408447,528602622,565682478,
+597976878,623572014,648095574,668594598,687406173,
+699287673,713440317] (common 3e9).
+R7 C(d) lower tested at u/1000=
+(337,328,316,300,283,266,250,234,219,204,192),
+C=8u²(1−u)/(2−d+(2+d)u²)² in normalized units.
+All 11 exact rational cross-products C(d_(j+1))>
+z/(1−P_j/D) and z>.252 independently replayed.
+Strict margins permit sufficiently fine finite tail and
+tiny inflation at c0=.252. Each selected pool forced signed
+density>−d_j ε by R7, final exact-size m union violates
+balance via R9 likelihood optimization y_j=R U_j/D.
+Thus liminf_(ε→0,Nε²→∞) ε²F(N,.5−ε)/log(Nε²)≥.252.
+Replay R10-80-nested-pool-replay.js, commit
+72d490a610a2fd498abd0c013053337a44965a6c,
+blob 9b5d417bc2a1e2f24a14f1766875efec020697a7.
+Fixed-density limit remains open.
+Root https://lefttosolve.com/p/Erdos563.erdos_563 .
+
+===========================================================================
+#82 — Ban–Linial
+R10-A10. General 8-regular threshold n≥2054, from 2084.
+Use R9-A09 mixed peeling bound for n0, exactly same
+edge-excess margin. The nonbacktracking core J lies in S6,
+so |J|≤N−n0 rather than N. Jensen gives >2s|J|
+(2s−1)^(L−1)≥2(N−n0)|J|≥2|J|²; hence three distinct
+equal-endpoint walks, same R8/R9 local contradiction.
+For parity Dmin∈{6,8,10}, check every integer n0 between
+0 and B=max(25,floor((N+1125−11Dmin)/20)).
+For L=7..12 and Q=10000, binary search smallest integer
+a∈(Q,2Q] satisfying a(2a−Q)^(L−1)≥(N−n0)Q^L.
+Then exact margin times Q =
+(3Q−a)N−(12Q−2a)n0+(13Q/2−a)Dmin−(6Q−a)(15L−10).
+For each N,n0 select L maximizing margin; larger actual D
+only increases inequality and narrows feasible n0.
+Independent exact replay gives positive margin:
+D6 N1029..1051, minimum 966 (N1029,n0=104,L9,a16067);
+D8 N1008..1028, minimum 520 (N1008,n0=102,L9,a16040);
+D10 N988..1005, minimum11905(N988,n0=100,L9,a16015).
+Preceding N worst margins −11565,−12754,−736 respectively;
+not proofs of counterexamples. R9 continuous tail beyond
+upper intervals remains unchanged. Translate larger-A odd
+n≥2055, smaller-A odd≥1975, even≥2014, universal n≥2054.
+With n16 literature https://arxiv.org/html/2612.27709
+Prop8.1 leaves exact finite residual odd17..2053 and
+even18..2012. Primary peeling source
+https://arxiv.org/html/2610.19014v1 Lemmas2.1/2.2.
+Replay R10-82-core-capacity-replay.js commit
+81bf3381963eae7445dc464a333ed73739b9a61a,
+blob 756ecabbecc4e158a17116ee9bbc80dd69fa6c07.
+This is finite threshold arithmetic, NOT exhaustive graph
+search. Strong retained, one other active agent; no lease.
+R10-A11. Retain degree counts: D=n0−n2−2n3,
+n1=N−n0−n2−n3≤N−n0−ceil((n0−D)/2).
+Replacing N−n0 by this upper bound, enumerate actual
+even D≥Dmin through B(Dmin), n0=D..B(D), B(D)=
+max(25,floor((N+1125−11D)/20)); use actual D in margin.
+Additional positive intervals D6 N1026..1028 (min10893),
+D8 N1005..1007 (min7888), D10 N978..987 (min12560).
+Then keep exact n1=N−2n0+D+n3 and positive n3 term
+in e(S6)−s n1:
+(3−s)N−(12−2s)n0+(6.5−s)D+(6−s)n3.
+Enumerate n3=0..floor((n0−D)/2), capacity K=n1;
+margin×Q now adds (6Q−a)n3. Additional interval minima:
+D6 N1022..1025 min9770 (1022,D6,n0=104,n3=0,L9,a15914);
+D8 N995..1004 min11740 (995,D8,n0=101,n3=0,L9,a15885);
+D10 N974..977 min5879 (974,D10,n0=99,n3=0,L9,a15861).
+Maximum chosen L10 across six extra intervals.
+Combined threshold larger-A odd≥2041, smaller odd≥1947,
+even≥1988, universal n≥2040. This supersedes 2054.
+Residual odd17..2039/even18..1986. Independent replay
+R10-82-degree-stratum-replay.js commit
+100903a48deb0d981ad2196f0b5390f1a2630eaf,
+blob e93206c11ed7b13f554659f4f2e73cdf24a7bb19.
+Exact finite arithmetic of the sufficient bound only.
+Root https://lefttosolve.com/p/ban-linial-internal-partitions-eight-regular .
+
+===========================================================================
+#83 — Brooks-minus-one
+R10-A11. Cyclic normal odd order d∈{8,10,12}: reduce
+effective threshold from 10^14 to 3·10^10.
+Use R9-A10 homogeneous cyclotomic lattice Λ det m,
+shortest Euclidean λ≥(m/5)^1/4, λ≤sqrt(2m).
+Reduced basis u,v with parallel projection of v≤λ/2
+and perpendicular m/λ. Coordinate halfwidth of centered
+fundamental parallelogram R∞≤(λ+|v|)/2≤3λ/4+m/(2λ).
+Square inner area yields ≥(L−2R∞)^2/m lattice pairs;
+δ=2R∞/m≤3λ/(2m)+1/λ≤3/sqrt m+(5/m)^1/4.
+For m≥30,000,000,000, 5·278^4<m and sqrt m>170000;
+δ<1/278+3/170000<1/275. Let h=1/(d−1), x=L/m
+∈[h−1/m,h], x>δ. Decreasing (x−δ)^2−x gives
+pair count minus L−#orbits at least
+m[(h−δ)^2−h+1/d]−1/d
+≥ m[1/(d(d−1)^2)−2/(275(d−1))]−1/d.
+Worst d12 coefficient≥1/(25·1452), positive.
+Thus an H-orbit missed by [1,L]; interval coloring using
+its multiplier gives d−1 colors by R9 argument, even
+if multiplier nonunit. Effective finite cyclic residual
+m<3·10^10 (factor3333 narrower), every prime divisor
+≡1 mod d. General nonnormal/nonabelian scope remains open.
+Root https://lefttosolve.com/p/gillibert-arc-transitive-brooks .
+
+===========================================================================
+#84 — Erdős693
+R10-A12. Sharp Ford log exponent in FULL-PERIOD density,
+with exponential empty-window bound via negative association.
+Let H≥4, rough divisors d∈(n,2n) have all prime factors>H.
+For uniform x modulo lcm of divisors, take truncated valuations
+V_(p,j)=min(v_p(x+j), floor(log(2n)/log p)), j=1..H,
+p>H (can extend modulus to all p^floor(log(2n)/log p)).
+By CRT independent prime-vectors. Every prime-vector has at most
+one nonzero coordinate. For increasing f,g on disjoint
+coordinate sets subtract f(0),g(0), both nonnegative with
+product zero identically: Cov≤0. Thus negative association.
+Independent products preserve NA by conditioning and induction;
+disjoint increasing functions preserve NA. I_j=1_{exists
+rough d dividing x+j} increases in own valuations, hence
+decreasing events of no hits have probability ≤(1−ρ)^H
+≤exp(−Hρ) by NA. Exact one-point rough-divisor density from
+Ford Thm1/Remark1 https://ford126.web.illinois.edu/wwwpapers/h-rough.pdf :
+E=1−(1+loglog2)/log2=.086071332...,
+H(X,n,2n;R_w) ≍ X loglog w /
+[(log n)^E(log w)^(1/log2)(loglog n)^(3/2)]
+for 4≤w≤n/8, n≤sqrt X, loglog w≤sqrt(loglog n).
+Let X→∞ for fixed n,w=H. Divisibility by primes≤w
+independent of rough-divisor event; divide by Mertens
+factor ∏_(p≤w)(1−1/p)≍1/log w. Remove endpoint d=2n at
+cost ≤1/(2n). Thus ρ≍loglog H/
+[(log n)^E(log H)^(1/log2−1)(loglog n)^(3/2)].
+For H=ceil((log n)^E(loglog n)^(1/2+1/log2+ε)),
+Hρ≫(loglog n)^ε (even extra logloglog n). For
+H=(log n)^(E+ε), empty fraction exp(−log^(ε+o(1)) n).
+Improves R9 exponent .1667 for full-period density only;
+not transferred to arbitrary translated length n², since
+nonlinear indicator has potentially exponential lcm denominator.
+R9 local-block result stays separate. Worst individual gap open.
+More precise critical scale H=ceil((log n)^E
+(loglog n)^(1/2+1/log2) A(n)/logloglog n), A(n)→∞,
+log A=o(loglog n), yields Hρ≫A(n).
+Root https://lefttosolve.com/p/Erdos693.erdos_693 .
+
+===========================================================================
+#85 — Erdős544(i)
+R10-A11. Coherent block-coloring receiver strengthens R9
+disjoint witness matching. Direct checked R3.extend, not
+literal H1 LLL. Partition shared ordinary vertices into
+packets of disjoint induced labelled templates H_g, m_g copies;
+labels exactly anchor incidence signatures; cross-template edges
+ignored safely. Within each family color entire copies side0/1
+as equally as possible. For B⊆A let H_g(B) induced by
+signatures meeting B. Any monochromatic independent trace
+H⊆S_B has size≤Σ_g ceil(m_g/2) α(H_g(B)).
+If for all no-private potential traces this is <2+def(B),
+every actual trace meets both colors by R8 deficit. This
+gives R3.extend cover directly; private vertices linked both,
+opposite sides of distinct anchors adjacent, the mixed-side
+independent case only identical anchor handled by max T hitting
+blocker. Order r−|U| gain. Strict improvement over R9:
+m even disjoint ordinary edges all same two disjoint shared
+signatures I,J at endpoints. B meeting both yields S_B of 2m
+vertices; adding ANY disjoint witness matching yields union
+of two matchings, bipartite, α≥m. R9 matching cannot show
+trace bound ≤m. Color whole original edges, half each color:
+monochromatic α≤m/2, also when B meets one signature only.
+Larger finite triangle-free templates with fixed signature
+profiles permit quota from their alpha. Equivalent to complete
+bipartite witness graph across known color classes, so no LLL.
+This is separate direct sufficient criterion, not proof of
+eventual-in-k hosts. WX85-HOST (external H2 checked) remains.
+Primary context https://doi.org/10.1016/j.dam.2016.06.003 .
+Root https://lefttosolve.com/p/Erdos544.erdos_544.parts.i .
+
+===========================================================================
+#86 — Erdős761(i)
+R10-A11. Join witnesses improve KG slack exponent to
+LINEAR for k≥3 and r/log r universally.
+KG(2k+r,k), r large. Use R8 orientation entropy threshold
+τ_q/|V|≥8log2(2q) ⇒ δ>q. Let C=10000, q=floor(r/10^6).
+If k≥3, r/k≥C, partition ground into
+t=floor((2k+r)/(3k)) disjoint 3k-blocks, take Schrijver
+SG(3k,k) on each, χ=k+2, |V|≤(3e)^k. Join all blocks
+(cross edges all disjoint), witness F has χ=t(k+2)≥r/4,
+|E(F)|≤t²(3e)^(2k)/2. Any q-coloring has ≥1 monochrome
+edge in each permuted F; edge transitivity yields
+τ_q/|V|≥binom(k+r,k)/(2|E(F)|)
+≥(r/k)^(k−2)/(9e²)^k≫r uniformly since r/k≥10000,
+k≥3 and 2^(k−3)/k≥1/3. If r/C≤k≤r, q≤k/100;
+ordinary SG(2k+q−1,k) witness edge bound
+2^(q−1)binom(2k+q−1,q−1)≤(6e k/q)^q.
+d≥binom(k+r,k)≥2^k while denominator ≤exp(.08k),
+so ratio≫log r. If k≥r, d=binom(k+r,r)≥
+((k+r)/r)^r≥(2sqrt(k/r))^r, same witness gives ratio
+≥exp(cr)(k/r)^(r/2−q)≫log r. Thus δ>floor(r/10^6).
+k=1,2 clique receiver δ≫r/log r; complete graph k1
+is matching order (random tournament lower and arbitrary
+tournament upper via transitive subset). Hence uniform δ≫r/log r,
+and R9 generalized/exact intersection transfers give
+δ≫logχ/loglogχ universally, δ≫logχ if k−s≥3.
+Primary Schrijver https://ir.cwi.nl/pub/6835/6835D.pdf .
+Arbitrary high-χ graph remains open.
+R10-A12. Improve k=2 to LINEAR too. KG(n,2), color
+edges of K_n with q≤n/4 colors. In color graph F_c a=#edges,
+d=max degree,b=a−d. Monochrome KG pair count
+T_c=binom(a,2)−Σ_v binom(d_v,2).
+If d≥a/4, each off-star edge disjoint from ≥d−2 star
+edges, so T_c≥b(d−2)≥b²/4−2b.
+If d<a/4, degree sum 2a gives Σbinom(d_v,2)≤a(d−1)
+and T_c≥a²/4≥b²/4. Thus always T_c≥b²/4−2b.
+Σb≥binom(n,2)−q(n−1)≥n(n−1)/4, Σb≤binom(n,2).
+Cauchy gives ΣT_c≥(Σb)^2/(4q)−2Σb≫n³ for
+q=floor(n/4), n large. Divide |V|=binom(n,2) and apply
+entropy criterion: δ>floor(n/4). Therefore δ≫r for EVERY
+k≥2, only k1 complete graphs r/logr; generalized induced
+k−s≥2 gives δ≫logχ. Uniform generalized lower remains
+logχ/loglogχ. Root arbitrary G still open.
+Root https://lefttosolve.com/p/Erdos761.erdos_761.parts.i .
+
+===========================================================================
+#87 — Kourovka Engel
+R10-A11. Simple residual exclusion with Artinian involution
+centralizer. Sozutov 2019 https://www.mathnet.ru/eng/al902
+https://doi.org/10.1007/s10469-019-09544-0 defines a finite
+element a by finiteness of EVERY pair-generated subgroup
+<a,a^b>, not just finite order (Russian p376). Every
+involution y in an Engel group is such: c=y^x y,
+[x,_n y]=c^((-2)^(n−1)); Engel gives c finite 2-power
+order, so <y,y^x> finite dihedral 2-group.
+Sozutov's theorem: normal closure of a finite Engel element
+with Artinian centralizer is locally nilpotent Chernikov.
+Hence nontrivial simple nonabelian Engel residual cannot
+have an involution with Artinian centralizer (normal closure
+whole, simple locally nilpotent must be cyclic prime).
+Includes finite nonabelian involution centralizer. More
+generally same for any pair-conjugate finite element with
+Artinian centralizer; cannot assume all torsion elements
+are finite elements in this sense.
+R10-A12. Independent actual-countable-sink pro-p receiver.
+Khukhro–Shumyatsky https://arxiv.org/abs/1908.11637 Thm1.2
+and https://arxiv.org/abs/2004.11680 compact group with every
+element some countable left OR right Engel sink has finite
+normal N, quotient locally nilpotent. More local: Acciarri–
+Khukhro–Shumyatsky https://arxiv.org/abs/2006.05959:
+profinite B with elementary abelian coprime automorphisms
+A order ℓ², ℓ≠p, every element of C_B(a), a≠1, has countable
+left Engel sink in B ⇒ finite normal N, B/N locally nilpotent.
+For topologically finitely generated actual B among R9
+closures or ambient P, quotient B/N t.f.g. locally nilpotent:
+dense abstract subgroup generated by finite topological
+generators nilpotent; continuity closes it. Finite kernel
+preserves finite rank via lifts and kernel rank≤log_p|N|.
+So B analytic; whenever P/B is fg abelian, P analytic,
+and R7 receiver closes relevant p-branch. Countable-sink
+property only on actual fixed-point centralizers, no uniform
+bound; no assertion such automorphisms or sink condition
+always hold. Distinct from R9 power-Engel condition.
+Bad completion and perfect residual remain independently open.
+Root https://lefttosolve.com/p/Kourovka.1.40.kourovka_1_40 .
+
+===========================================================================
+#88 — Cullen primes
+R10-A10. Fixed-shift roughness singular factor, beyond
+R9 joint Gaussian. For k distinct fixed h_i, odd p>k,
+D_p(n)=#distinct bad residues modulo p determined by
+n modulo d_p=ord_p2. Under triangular CRT, let V_p=
+P(no p'≤p odd divides ANY shifted Cullen), V_(p−) prev.
+Exact recurrence V_p=(1−k/p)V_(p−)+
+E[1_(survive<p)(k−D_p)]/p. Error nonnegative bounded
+by Σ_(i<j)P(p divides both shifts)≤C_h/(p d_p),
+using R6 (finitely exceptional p|2^|h_i−h_j|−1
+put in base). Take fixed Y0>k all exceptional primes.
+Finite admissibility V(Y0)>0 exactly requires no empty
+mask from primes≤k; subsequent factors ≥1−k/p>0.
+Example choose all shifts multiples of lcm_(odd p≤k)(pd_p).
+Define A(Y)=V(Y)/∏_(Y0<p≤Y)(1−k/p). Monotone, increments
+≪log^k p/(p d_p), summable by R6 dyadic tail
+≪_h log^(k−1)Y/sqrt Y. Thus finite positive A∞,
+V(Y)=A∞∏(1−k/p)(1+O_h(log^(k−1)Y/sqrt Y))
+~C_h/(log Y)^k, if initial mask empty V≡0.
+This gives convergent non-Euler-product singular factor
+via exact finite CRT periods with certified tail.
+Actual n in ANY consecutive interval length X at Y≤c log X:
+lcm_(p≤Y)(p d_p) divides lcm(1,..,floorY), ≤X^1/2
+for small absolute c, error O(X^−1/2) negligible.
+So simultaneous Y-rough tuple count ~C_h X/(logY)^k,
+Y→∞≤c log X, uniform interval start. Prime production open.
+Context https://faculty.nps.edu/pstanica/research/cullen.pdf .
+R10-A11. ALL subpower moving cutoffs Y→∞, logY=o(logX).
+Fix p0>k incorporating exceptional primes, V0>0. Modify
+actual bad residues at each p>p0 by filling to exactly k
+deterministically using only n mod d_p. Keep p≤p0 actual.
+For squarefree d over p>p0 triangular CRT gives exact
+joint modified hit density V0*k^ω(d)/d with base survivor,
+period≤L0 d², count error O_(h,p0)(k^ω(d)d).
+Fundamental lemma combinatorial sieve at D=X^(1/3),
+s=log D/logY→∞: modified survivor count asymptotic
+X V0∏_(p0<p≤Y)(1−k/p); total remainder
+O(D² log^O(k) D)=o(X/log^kY).
+Bound real survivors lost: choose LARGEST p where
+artificial extra residue hit. For any p>p0, collision of
+two target residues fixes one n class mod d_p per pair
+(R6 linear D_h plus exponential residue), so extra-hit
+event E_p union of O_k(1) classes mod p d_p, density
+O_k(1/(p d_p)). For q>p modified hit sets have exactly
+k targets conditional lower-prime digits. Hence E_p plus
+hits for d over q>p has density |E_p|/(p d_p)*k^ω(d)/d,
+period≤p d_p d², remainder O(k^ω(d)d) uniformly in p.
+Largest extra-hit actual survivor must avoid modified hits
+at ALL q>p (drop earlier constraints). Same upper sieve,
+D=X^(1/3) uniformly for sieving primes (p,Y], gives count
+≤(1+o1)XC_k/(p d_p) ∏_(p<q≤Y)(1−k/q)
++O(D² log^O(k)D). Sum errors Y=X^o1 negligible.
+Main discrepancy ≪_h X/log^kY Σ_(p>p0)log^k p/(p d_p)
+≪_h X/log^kY log^(k−1)p0/sqrt p0. Let X→∞ fixed p0,
+then p0→∞ and squeeze using R10-A10 Haar recurrence:
+actual count ~C_h X/log^kY uniformly interval start.
+Primary fundamental lemma
+https://pub.math.leidenuniv.nl/~evertsejh/Fundamental%20Lemma.pdf
+Lemma10.2.2. For fixed Y=X^α with α<1/3 error sum still
+negligible, sieve factors 1±η_k(1/(3α)), η_k(s)→0.
+Choosing α sufficiently small yields normalized liminf/sup
+within arbitrary prescribed factor1±ε of C_h after p0→∞;
+in particular positive ≫X/log^kX simultaneous polynomial
+roughness lower bound, NOT exact fixed-α asymptotic nor primes.
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-cullen-primes .
+
+===========================================================================
+#89 — Kummer primes
+R10-A10. Mixed norm-one torus and base-field multiplicative
+log equidistribution on R8 affine branch graph, CONDITIONAL
+N=P−1 prime. R9 torus logs u_i∈Z/M and constraints A_i.
+In addition choose affine forms b_j(a)=c'_j(a−w_j), c'_j≠0,
+pairwise distinct roots w_j (may coincide with branch vertices).
+Base logs v_j∈Z/(N−1) wrt generator F_N*. If root w_j
+is branch vertex, χ(b_j)=χ(c'_j)s_(w_j) fixed; log parity π_j.
+Otherwise unrestricted. On multiquadratic C delete b_j zeros,
+adds ≤s2^v punctures. Expand torus f_i and base g_j indicators
+with normalized multiplicative DFT. At place above w_j, b_j
+valuation1 if unramified or2 if branch; other forms and all
+z_i units there. Geometrically trivial twist forces base
+exponent k_j=0 mod N−1 unramified, or 0,(N−1)/2 branch.
+Latter quadratic twists are constants on rational C points,
+equal fixed χ(c'_j)s_w. After removing constants R8 Walsh
+infinity forces every torus exponent trivial modulo M.
+Nonzero additive freq Swan2 cannot cancel tame twists.
+For cyclic interval H, count divided by2^v =
+H 2^−v ∏_i |A_i|/M ∏_j δ_j
++ O((v+s)sqrt N log N ∏L_i∏L'_j),
+δ_j=|B_j|/(N−1) if nonbranch, else
+2|B_j∩parity π_j|/(N−1), L normalized DFT L1.
+Finite punctures absorbed. Primitive torus AND primitive base
+affine traces simultaneously; branch primitive possible iff
+fixed parity odd, then δ_j=2φ(N−1)/(N−1).
+Primitive L'_j≤φ(N−1)/(N−1)2^ω(N−1), torus analogous.
+Positive count if H≫(v+s)2^v 2^{rω(M)+sω(N−1)}sqrt N log N.
+Both r+s up to cε loglog N via factorial bound on ω,
+v≤2r, H≥N^(1/2+ε). Count directed lifts; primitive sets
+invariant under torus inversion so exact trace count.
+Compatible prescribed congruences also possible via L1=1.
+No cofinal prime existence. Background
+https://math.uchicago.edu/~ngo/PCMI.pdf ,
+https://people.math.ethz.ch/~kowalske/exponential-sums-rism.pdf .
+Root https://lefttosolve.com/p/wp-are-there-infinitely-many-kummer-primes .
