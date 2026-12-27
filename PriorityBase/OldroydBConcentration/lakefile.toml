@@ -1,0 +1,12 @@
+name = "PriorityBaseOldroydBConcentration"
+defaultTargets = ["OldroydBConcentration"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "OldroydBConcentration"
+roots = ["OldroydBConcentration.main"]
+globs = ["OldroydBConcentration.+"]
