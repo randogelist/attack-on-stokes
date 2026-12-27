@@ -71,6 +71,21 @@ private theorem band_deriv (P : ProductFacts M) (n : ℕ) (h : Fin d → ℝ) (x
   change op P 0 (reducedOp P h (M.higher 1 (E M n (M.lower x)))) = _
   rw [op_origin,band_first]
 
+/-- Check the product rule and derivative uniqueness before specializing
+to the Fourier carrier. The two outer operators stay separate. -/
+private theorem bilinear_curve_unique {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (F : X →L[ℝ] X →L[ℝ] X) (A J : X →L[ℝ] X) (x y : X)
+    {u v w : ℝ → X} {du dv dw : X}
+    (hu : HasDerivAt u du 0) (hv : HasDerivAt v dv 0) (hw : HasDerivAt w dw 0)
+    (hx : u 0 = x) (hy : v 0 = y) (he : ∀ t, w t = A (J (F (u t) (v t)))) :
+    dw = A (J (F du y + F x dv)) := by
+  have hf : HasDerivAt (fun t => F (u t) (v t)) (F du (v 0) + F (u 0) dv) 0 :=
+    (F.hasFDerivAt.comp_hasDerivAt 0 hu).clm_apply hv
+  rw [hx, hy] at hf
+  have eq : w = fun t => A (J (F (u t) (v t))) := funext he
+  rw [eq] at hw
+  exact hw.unique (A.hasFDerivAt.comp_hasDerivAt 0 (J.hasFDerivAt.comp_hasDerivAt 0 hf))
+
 private theorem band_covariance (P : ProductFacts M)
     (F : M.X →L[ℝ] M.X →L[ℝ] M.X)
     (hF : ∀ a x y, F (op P a x) (op P a y) = op P a (F x y))
@@ -78,20 +93,16 @@ private theorem band_covariance (P : ProductFacts M)
     reducedOp P h (E M n (F (E M m (M.lower x)) (E M m (M.lower y)))) =
       E M n (M.lower (F (reducedOp P h (E M m x)) (E M m (M.lower y)) +
         F (E M m (M.lower x)) (reducedOp P h (E M m y)))) := by
-  let u := E M m (M.lower x)
-  let v := E M m (M.lower y)
-  have he : (fun t : ℝ => op P (t • h) (E M n (M.lower (F u v)))) =
-      fun t => E M n (M.lower (F (op P (t • h) u) (op P (t • h) v))) := by
-    funext t
-    rw [op_cut_lower,hF]
-  have hl := band_deriv P n h (F u v)
-  rw [he] at hl
-  have hf := (F.hasFDerivAt.comp_hasDerivAt 0 (band_deriv P m h x)).clm_apply
-    (band_deriv P m h y)
-  have hr := (E M n).hasFDerivAt.comp_hasDerivAt 0
-    (M.lower.hasFDerivAt.comp_hasDerivAt 0 hf)
-  apply hl.unique
-  simpa only [u,v,Function.comp_def,zero_smul,op_origin] using hr
+  refine bilinear_curve_unique F (E M n) M.lower
+    (E M m (M.lower x)) (E M m (M.lower y))
+    (band_deriv P m h x) (band_deriv P m h y)
+    (band_deriv P n h (F (E M m (M.lower x)) (E M m (M.lower y)))) ?_ ?_ ?_
+  · simp only [zero_smul, op_origin]
+  · simp only [zero_smul, op_origin]
+  · intro t
+    exact (op_cut_lower P n (t • h) (F (E M m (M.lower x)) (E M m (M.lower y)))).trans
+      (congrArg (fun z => E M n (M.lower z))
+        (hF (t • h) (E M m (M.lower x)) (E M m (M.lower y))).symm)
 
 /-- Bounded first-order identity (18). First remove the output cutoff,
 then the two input cutoffs. No smoothness of the output is assumed. -/
