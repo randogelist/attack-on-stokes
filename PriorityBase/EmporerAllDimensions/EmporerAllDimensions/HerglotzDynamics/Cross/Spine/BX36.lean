@@ -61,7 +61,7 @@ theorem strong {b : Tests} {ε : ℕ → Bool} (h : Stabilizes b ε) (z : H) :
     change ‖(‖B.part n (d t)‖ ^ 2 : ℝ)‖ ≤ _
     rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
     simp only [d, map_sub, B.select]
-    cases hf : frame b t n <;> cases he : frozen ε n <;> simp [sq_nonneg]
+    cases hf : frame b t n <;> cases he : frozen ε n <;> simp
   have ht := tendsto_tsum_of_dominated_convergence (f := a) (g := fun _ => 0)
     (B.parseval z).summable ha hb
   have he (t : ℕ) : (∑' n, a t n) = ‖d t‖ ^ 2 := (B.parseval (d t)).tsum_eq

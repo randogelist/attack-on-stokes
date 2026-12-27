@@ -1,3 +1,7 @@
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Data.Nat.Find
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Mathlib.Data.Nat.Pairing
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
@@ -350,6 +354,133 @@ theorem class_jump (A : RankClasses) (ε : ℕ → Bool) :
     rw [uniformProfile_eq, add_sub_cancel_left]
   rw [he] at ht
   exact ht
+
+/-- Equation (83). Each rank has strictly positive mass. The power limit
+for each pair of records is taken before the class optimization. -/
+theorem finiteCost_limit (ε f g : ℕ → Bool) :
+    Tendsto (fun p : ℝ => finiteCost ε p f g) atTop (𝓝 (uniformCost ε f g)) := by
+  let M := uniformCost ε f g
+  have hM : 0 ≤ M := (rankLevel_bounds ε f g 0).1.trans (uniformCost_lower ε f g 0)
+  have ws : HasSum rankWeight 1 := by
+    have hh := (hasSum_geometric_of_lt_one (r := (1/2 : ℝ))
+      (by norm_num) (by norm_num)).mul_right (1/2)
+    norm_num at hh
+    exact hh
+  have sm (p : ℝ) (hp : 0 < p) : Summable (rankTerm ε p f g) :=
+    (weight_sum.mul_right ((3 : ℝ) ^ p)).of_norm_bounded (term_bound ε f g hp)
+  have nn (p : ℝ) (n : ℕ) : 0 ≤ rankTerm ε p f g n :=
+    mul_nonneg (weight_pos n).le (Real.rpow_nonneg (rankLevel_bounds ε f g n).1 _)
+  apply tendsto_order.2
+  constructor
+  · intro a ha
+    obtain ⟨n,hn⟩ : ∃ n, a < rankLevel ε f g n := by
+      by_contra h
+      apply ha.not_ge
+      apply csSup_le (Set.range_nonempty (rankLevel ε f g))
+      rintro y ⟨k,rfl⟩
+      exact le_of_not_gt (fun hk => h ⟨k,hk⟩)
+    have ht : Tendsto (fun p : ℝ => rankWeight n ^ p⁻¹) atTop (𝓝 (rankWeight n ^ (0 : ℝ))) :=
+      ((Real.continuous_const_rpow (weight_pos n).ne').tendsto 0).comp tendsto_inv_atTop_zero
+    rw [Real.rpow_zero] at ht
+    have ht' := ht.mul_const (rankLevel ε f g n)
+    rw [one_mul] at ht'
+    filter_upwards [eventually_gt_atTop (0 : ℝ), (tendsto_order.1 ht').1 _ hn] with p hp hlt
+    have hle := (sm p hp).le_tsum n (fun k _ => nn p k)
+    have hrt := Real.rpow_le_rpow (nn p n) hle (inv_pos.mpr hp).le
+    rw [rankTerm, Real.mul_rpow (weight_pos n).le
+      (Real.rpow_nonneg (rankLevel_bounds ε f g n).1 _),
+      Real.rpow_rpow_inv (rankLevel_bounds ε f g n).1 hp.ne'] at hrt
+    exact lt_of_lt_of_le hlt hrt
+  · intro a ha
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with p hp
+    have hu := ws.mul_right (M ^ p)
+    have hle : (∑' n, rankTerm ε p f g n) ≤ M ^ p := by
+      have h := (sm p hp).tsum_le_tsum (fun n =>
+        mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (rankLevel_bounds ε f g n).1
+          (uniformCost_lower ε f g n) hp.le) (weight_pos n).le) hu.summable
+      rwa [hu.tsum_eq, one_mul] at h
+    have hrt := Real.rpow_le_rpow (tsum_nonneg (nn p)) hle (inv_pos.mpr hp).le
+    rw [Real.rpow_rpow_inv hM hp.ne'] at hrt
+    exact lt_of_le_of_lt hrt ha
+
+/-- For the first distinct column, its occurrence at row one eliminates
+the ambiguous binary expansion of its occurrence at row zero. -/
+theorem mass_gap_signed (x y : ℕ → Bool) (j : ℕ)
+    (hprev : ∀ i, i < j → x i = y i) (hx : x j = true) (hy : y j = false) :
+    (1/2 : ℝ) ^ Nat.pair 1 j ≤ baseMass x - baseMass y := by
+  let n := Nat.pair 0 j
+  let m := Nat.pair 1 j
+  have hn : n < m := Nat.pair_lt_pair_left j (by decide)
+  let d (i : ℕ) := rankWeight i * rankBit x i - rankWeight i * rankBit y i
+  have sd : Summable d := (base_sum x).sub (base_sum y)
+  have he (k : ℕ) : d (Nat.pair k j) = rankWeight (Nat.pair k j) := by
+    simp [d, rankBit, hx, hy]
+  have hpre : (∑ i ∈ Finset.range n, d i) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    have hl := Finset.mem_range.mp hi
+    have hi' : (Nat.unpair i).2 < j := by
+      by_contra! h
+      have hh : Nat.pair 0 j ≤ Nat.pair (Nat.unpair i).1 (Nat.unpair i).2 := by
+        have h1 : Nat.pair 0 j ≤ Nat.pair 0 (Nat.unpair i).2 :=
+          (show StrictMono (fun k => Nat.pair 0 k) from fun _ _ hlt => Nat.pair_lt_pair_right _ hlt).monotone h
+        exact h1.trans (show Nat.pair 0 (Nat.unpair i).2 ≤
+            Nat.pair (Nat.unpair i).1 (Nat.unpair i).2 from
+          (show StrictMono (fun k => Nat.pair k (Nat.unpair i).2) from
+            fun _ _ hlt => Nat.pair_lt_pair_left _ hlt).monotone (Nat.zero_le _))
+      rw [Nat.pair_unpair] at hh
+      exact (not_le_of_gt hl) hh
+    simp [d, rankBit, hprev _ hi']
+  have hs := sd.sum_add_tsum_nat_add (n+1)
+  have hd : (∑' i, d i) = baseMass x - baseMass y :=
+    (base_sum x).tsum_sub (base_sum y)
+  rw [Finset.sum_range_succ, hpre, zero_add, show d n = rankWeight n from he 0, hd] at hs
+  have sw : HasSum (fun i => rankWeight (i + (n+1))) (rankWeight n) := by
+    have hg := (hasSum_geometric_of_lt_one (r := (1/2 : ℝ))
+      (by norm_num) (by norm_num)).mul_right ((1/2 : ℝ)^(n+1) * (1/2))
+    have hval : (1 - (1/2 : ℝ))⁻¹ * ((1/2 : ℝ)^(n+1) * (1/2)) = rankWeight n := by
+      rw [pow_succ, rankWeight]
+      ring
+    rw [hval] at hg
+    simpa only [rankWeight, pow_add, mul_assoc] using hg
+  have sd' := (summable_nat_add_iff (f := d) (n+1)).mpr sd
+  have hnneg (i : ℕ) : 0 ≤ d i + rankWeight i := by
+    have hp := weight_pos i
+    unfold d rankBit
+    split <;> split <;> linarith
+  have hlo := (sd'.add sw.summable).le_tsum (m - (n+1))
+    (fun i _ => hnneg (i + (n+1)))
+  rw [sd'.tsum_add sw.summable, sw.tsum_eq, Nat.sub_add_cancel hn,
+    show d m = rankWeight m from he 1, add_comm _ (rankWeight n), hs] at hlo
+  exact le_trans (show (1/2 : ℝ)^m ≤ rankWeight m + rankWeight m by
+    unfold rankWeight; linarith) hlo
+
+theorem mass_gap (x y : ℕ → Bool) (j : ℕ)
+    (hprev : ∀ i, i < j → x i = y i) (hne : x j ≠ y j) :
+    (1/2 : ℝ) ^ Nat.pair 1 j ≤ |baseMass x - baseMass y| := by
+  cases hx : x j <;> cases hy : y j
+  · exact (hne (hx.trans hy.symm)).elim
+  · rw [abs_sub_comm]
+    exact (mass_gap_signed y x j (fun i hi => (hprev i hi).symm) hy hx).trans (le_abs_self _)
+  · exact (mass_gap_signed x y j hprev hx hy).trans (le_abs_self _)
+  · exact (hne (hx.trans hy.symm)).elim
+
+theorem baseMass_injective : Function.Injective baseMass := by
+  intro x y he
+  by_contra hne
+  have hex : ∃ j, x j ≠ y j := not_forall.mp (fun h => hne (funext h))
+  have hp : ∀ i, i < Nat.find hex → x i = y i :=
+    fun _ hi => not_not.mp (Nat.find_min hex hi)
+  have h := mass_gap x y _ hp (Nat.find_spec hex)
+  rw [he, sub_self, abs_zero] at h
+  exact (not_le_of_gt (by positivity)) h
+
+theorem profile_one_injective (A : RankClasses) :
+    Function.Injective (fun ε => finiteProfile A ε 1) := by
+  intro x y he
+  apply baseMass_injective
+  simpa only [finiteProfile_eq A _ (by norm_num : (0 : ℝ) < 1), inv_one,
+    Real.rpow_one] using he
 
 end EmporerAllDimensions.HerglotzDynamics.Cross
 end

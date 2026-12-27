@@ -36,6 +36,9 @@ theorem EMPORER_HERGLOTZ_CROSS {H : Type*} [NormedAddCommGroup H] [NormedSpace â
 #print axioms Blocks.transient_norm
 #print axioms observed_moment
 #print axioms uniformProfile_eq
+#print axioms finiteCost_limit
+#print axioms mass_gap
+#print axioms profile_one_injective
 #print axioms EMPORER_HERGLOTZ_CROSS
 
 end EmporerAllDimensions.HerglotzDynamics.Cross
