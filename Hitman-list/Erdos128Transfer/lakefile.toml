@@ -1,0 +1,12 @@
+name = "HitmanErdos128Transfer"
+defaultTargets = ["Erdos128Transfer"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Erdos128Transfer"
+roots = ["Erdos128Transfer.main"]
+globs = ["Erdos128Transfer.+"]
