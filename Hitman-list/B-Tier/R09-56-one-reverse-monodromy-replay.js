@@ -1,0 +1,7 @@
+'use strict';
+// Abstract coherent red successor h and one reverse selected type (0).
+function cycles(p){let c=0,seen=new Uint8Array(p.length);for(let i=0;i<p.length;i++)if(!seen[i]){c++;for(let j=i;!seen[j];j=p[j])seen[j]=1;}return c;}
+function direct(w,m){const n=w.length,by=Array.from({length:m+1},()=>[]);w.forEach((v,i)=>by[v].push(i));let p=Array(n);for(let t=0;t<=m;t++)for(let j=0;j<by[t].length;j++){let i=by[t][j],k=(j+(t===0?by[t].length-1:1))%by[t].length;p[i]=(by[t][k]+1)%n;}return cycles(p);}
+function predicted(w,m){const n=w.length,start=w.indexOf(0);let q=Array.from({length:m},(_,i)=>i),loops=0,p=Array.from({length:m+1},(_,i)=>i);for(let k=1;k<=n;k++){let a=w[(start+k)%n];if(a){p=p.map(v=>v===0?a:v===a?0:v);}else{if(p[0]===0)loops++;let u=Array.from({length:m},(_,i)=>(p[i+1]===0?p[0]:p[i+1])-1);q=q.map(v=>u[v]);p=Array.from({length:m+1},(_,i)=>i);}}return loops+cycles(q);}
+let total=0,by=[];for(let m=1;m<=4;m++){let count=0;for(let n=m+1;n<=10;n++){if((m+1)**n>2e6)break;const max=(m+1)**n;for(let v=0;v<max;v++){let x=v,w=[],mask=0;for(let i=0;i<n;i++){let k=x%(m+1);x=Math.floor(x/(m+1));mask|=1<<k;w.push(k);}if(mask!==((1<<(m+1))-1))continue;let a=direct(w,m),b=predicted(w,m);if(a!==b)throw Error(JSON.stringify({w,m,a,b}));count++;}}total+=count;by.push({m,count});} if(total!==2119378||by.map(x=>x.count).join()!=='2026,82464,1056048,978840')throw Error('enumeration count mismatch');
+console.log(JSON.stringify({total,by,mismatches:0}));
