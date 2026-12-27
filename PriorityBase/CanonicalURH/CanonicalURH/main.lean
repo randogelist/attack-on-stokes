@@ -1,3 +1,4 @@
+import CanonicalURH.Spine.Conditional
 import CanonicalURH.Spine.Contract
 import CanonicalURH.Spine.Langlands
 import CanonicalURH.Spine.Downward
@@ -117,3 +118,46 @@ end CanonicalURH
 #print axioms URH.to_GrandRH
 #print axioms URH.to_MotivicRH
 #print axioms URH.to_Selected
+
+namespace CanonicalURH
+variable {D : Type*} (R : Registry D)
+
+/-- The two-input implication for any supplied arithmetic registry.
+CX01 provides the motivic products and CX02 is the time-zero estimate. -/
+theorem CONDITIONAL_URH (p : R.ClassicalData) (c : R.ClassicalTotal)
+    (laws : R.CuspLaws) (cx01 : R.LocalProducts)
+    (cx02 : URH.Herglotz.energy (R.zeros .cusp) 0 < 1) :
+    URH.Canonical R :=
+  (R.local_gap_iff p c laws cx01 0).mpr cx02
+
+/-- This second reduction uses only realization and the indicated
+cuspidal energy test. It does not import an arithmetic line hypothesis
+from the stronger Langlands statement. -/
+theorem REALIZED_URH {A : LiftData D} (r : URH.Langlands.Realization R A) (t : ℕ) :
+    (URH.Canonical R ↔ URH.Herglotz.energy (R.zeros .cusp) t = 0) ∧
+    (URH.Canonical R ↔ ∀ m : ℕ, ∃ u : ℕ, m ≤ u ∧
+      URH.Herglotz.energy (R.zeros .cusp) u < 1) ∧
+    (R.CuspLaws → (URH.Canonical R ↔ URH.Herglotz.energy (R.zeros .cusp) t < 1)) := by
+  have h := R.realized_cusp_iff r
+  exact ⟨h.trans (line_iff_energy_zero _ t), h.trans (line_iff_cofinal_gap _),
+    fun laws => R.realized_gap_iff r laws t⟩
+
+#print axioms eventual_slope
+#print axioms line_iff_energy_zero
+#print axioms alarm_of_hits
+#print axioms eventual_alarm
+#print axioms line_iff_cofinal_gap
+#print axioms line_iff_energy_gap
+#print axioms Registry.canonical_all_energy
+#print axioms Registry.residual_energy
+#print axioms Registry.local_cusp_iff
+#print axioms Registry.cusp_projection
+#print axioms Registry.local_energy_iff
+#print axioms Registry.local_gap_iff
+#print axioms Registry.realized_total
+#print axioms Registry.realized_marks
+#print axioms Registry.realized_cusp_iff
+#print axioms Registry.realized_gap_iff
+#print axioms CONDITIONAL_URH
+#print axioms REALIZED_URH
+end CanonicalURH
