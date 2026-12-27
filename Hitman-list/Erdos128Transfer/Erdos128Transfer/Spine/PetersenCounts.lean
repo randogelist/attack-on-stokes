@@ -198,8 +198,8 @@ theorem sum_deviation_sq (d : Label → ℝ) {b : ℝ} (hd : ∑ i, d i = -b) :
       intro j _
       rw [← Finset.sum_mul, sum_mask_pair]
       by_cases h : i = j
-      · subst j
-        simp only [if_pos rfl]
+      · rw [if_pos h, if_pos h]
+        subst j
         ring
       · simp only [if_neg h]
         ring

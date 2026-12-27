@@ -38,10 +38,26 @@ structure Sizes (s : Label → ℝ) : Prop where
   single : ∀ i, 31 ≤ s i ∧ s i ≤ 34
   double : ∀ i, 62 ≤ s i + s (nextTwo i) ∧ s i + s (nextTwo i) ≤ 65
 
+-- Check the table on finite labels before applying weights or graph pairings.
+private theorem first_positions : ∀ k : Row,
+    (attached k = firstChord k ∧ other k = nextTwo (firstChord k)) ∨
+    (attached k = nextTwo (firstChord k) ∧ other k = firstChord k) := by decide
+
+private theorem second_positions : ∀ k : Row,
+    (other k = secondChord k ∧ third k = nextTwo (secondChord k)) ∨
+    (other k = nextTwo (secondChord k) ∧ third k = secondChord k) := by decide
+
+private theorem cycle_positions : ∀ k : Row,
+    (attached k = cycleEdge k ∧ third k = nextOne (cycleEdge k)) ∨
+    (attached k = nextOne (cycleEdge k) ∧ third k = cycleEdge k) := by decide
+
 theorem full_bounds {s : Label → ℝ} (h : Sizes s) (k : Row) :
     62 ≤ full s k ∧ full s k ≤ 65 := by
   have he : full s k = s (firstChord k) + s (nextTwo (firstChord k)) := by
-    fin_cases k <;> first | rfl | exact add_comm _ _
+    unfold full
+    rcases first_positions k with ⟨ha, hb⟩ | ⟨ha, hb⟩
+    · rw [ha, hb]
+    · rw [ha, hb, add_comm]
   rw [he]
   exact h.double _
 
@@ -55,12 +71,10 @@ private theorem sum_rows (f : Row → ℝ) :
     ∑ k, f k = f 0 + (f 1 + (f 2 + (f 3 + (f 4 + (f 5 +
       (f 6 + (f 7 + (f 8 + f 9)))))))) := by
   simp [Row, Fin.sum_univ_succ]
-  <;> rfl
 
 private theorem sum_labels (f : Label → ℝ) :
     ∑ k, f k = f 0 + (f 1 + (f 2 + (f 3 + f 4))) := by
   simp [Label, Fin.sum_univ_succ]
-  <;> rfl
 
 theorem full_mean {s : Label → ℝ} (h : Sizes s) :
     ∑ k, (full s k - 64) = 0 := by
@@ -146,7 +160,7 @@ theorem trial_mask (k : Row) (v : ι) :
   simp only [trial, raw, Pi.smul_apply, Pi.add_apply, smul_eq_mul, mask,
     add_mul, sum_add_distrib, ite_mul, zero_mul, one_mul]
   simp
-  <;> ring
+  ring
 
 private theorem triple_le (u : Label → ℝ) (hu : ∀ i, 0 ≤ u i) (k : Row) :
     u (attached k) + u (other k) + u (third k) ≤ ∑ i, u i := by
@@ -216,28 +230,18 @@ theorem edge_positions (k : Row) :
     G.pair (W (attached k)) (W (third k)) =
       size W (attached k) * size W (third k) - lost G W (cycleEdge k) := by
   refine ⟨?_, ?_, ?_⟩
-  · fin_cases k <;> first | rfl | exact G.pair_comm _ _
-  · fin_cases k <;> first | rfl | exact G.pair_comm _ _
-  · have forward (i : Label) :
-        G.pair (W i) (W (nextOne i)) =
-          size W i * size W (nextOne i) - lost G W i := by
-      unfold lost
-      ring
-    have backward (i : Label) :
-        G.pair (W (nextOne i)) (W i) =
-          size W (nextOne i) * size W i - lost G W i := by
-      rw [G.pair_comm, mul_comm, forward]
-    fin_cases k
-    · exact backward 4
-    · exact forward 2
-    · exact backward 0
-    · exact forward 3
-    · exact backward 1
-    · exact forward 4
-    · exact backward 2
-    · exact forward 0
-    · exact backward 3
-    · exact forward 1
+  · unfold chord
+    rcases first_positions k with ⟨ha, hb⟩ | ⟨ha, hb⟩
+    · rw [ha, hb]
+    · rw [ha, hb, G.pair_comm]
+  · unfold chord
+    rcases second_positions k with ⟨hb, hc⟩ | ⟨hb, hc⟩
+    · rw [hb, hc]
+    · rw [hb, hc, G.pair_comm]
+  · unfold lost
+    rcases cycle_positions k with ⟨ha, hc⟩ | ⟨ha, hc⟩
+    · rw [ha, hc, sub_sub_cancel]
+    · rw [ha, hc, G.pair_comm, mul_comm, sub_sub_cancel]
 
 set_option maxHeartbeats 800000 in
 theorem row_estimate (hW : ∀ i, 0 ≤ W i) (hs : Sizes (size W)) (k : Row) :

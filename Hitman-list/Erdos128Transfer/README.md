@@ -1,10 +1,14 @@
-# Erdős 128 · BX26.11–BX26.14 · PreLean r4
+# Erdős 128 · BX26.11–BX26.14 · PreLean r5
 
 **Native work-check candidate, 27 December 2026.** This package covers the transfer arguments, finite profiles and integer vertex subsets. The paper reference is ERDOS128_B-TIER.txt, equations (20)–(36). It targets the R2.H3 work on Hitman #26 in attack-on-stokes/main.
 
 The entry module is `Erdos128Transfer.main`. The package belongs at `Hitman-list/Erdos128Transfer` in the research checkout. The relative dependency on `../../LeanCutout/NativeMathlib/Mathlib433` uses that checkout’s Lean 4.33.0 foundation. The assigned work check is `+Erdos128Transfer.main:leanArts` on `leaner-e-08`. This source revision makes no claim about the worker result.
 
-## Native work check r4
+## Native work check r5
+
+The [r4 retry on Leaner 8](https://github.com/randogelist/test/actions/runs/52044793299/job/160921824021) finished with build exit 1. In PentagonCounts, the kernel timed out checking `full_bounds` and `edge_positions`. Three private lemmas now check the two chord orientations and the cycle edge on the finite labels alone. The real-valued proofs use these lemmas and symmetry. In PetersenCounts, `sum_deviation_sq` now rewrites both diagonal conditionals before substituting the equal index. The public statements, hypotheses and toolchain are unchanged.
+
+## Changes in r4
 
 The r3 build stopped in `Graph.max_degree_envelope` because `sub_nonneg.mpr` needed `AddRightMono (ι → ℝ)`. The weighted graph module now imports `Mathlib.Algebra.Order.Pi` for pointwise order on functions. Bisection, Transfer, Codegree and Proportional inherit the same instances. All definitions, statements and proof bodies are unchanged from r3.
 
@@ -40,6 +44,6 @@ Weighted, Moment, Bisection and Simple contain the weighted graph model, simple-
 
 ## Evidence and limits
 
-The package has 19 Lean modules and 218 theorem declarations including private helpers. Static inspection covered the local import graph, source delimiters and placeholder tokens. Independent integer arithmetic checks for r2 covered the two mask tables, 1,024 binary spread cases, and 836,872 rounding inputs on 6,228 labeled triangle-free graphs of orders 1 through 6. These checks cannot establish elaboration, kernel acceptance or the general conjecture.
+The package has 19 Lean modules and 221 theorem declarations including private helpers. Static inspection covered the local import graph, the 30 edge positions, the public declarations and placeholder tokens. Independent integer arithmetic checks for r2 covered the two mask tables, 1,024 binary spread cases, and 836,872 rounding inputs on 6,228 labeled triangle-free graphs of orders 1 through 6. These checks cannot establish elaboration, kernel acceptance or the general conjecture.
 
 **WX26-H3 remains open.** No proof of universal transfer coverage or exact import of the external R2.H3 declaration is included. The six-test condition `Graph.CoversLocal` is sufficient. The exact equivalence in `Graph.finite_escape_iff` instead allows any valid transfer.
