@@ -83,22 +83,47 @@ theorem atom_summable (i j : Fin d) :
     (f := fun p => ‖component p i‖) (g := fun q => ‖component q j‖)
     (majorant i).norm (majorant j).norm
   have h := hF.comp_injective (inputs d).injective
-  exact Summable.of_norm_bounded h (fun z => atom_bound i j z.1 z.2)
+  refine Summable.of_norm_bounded (f := fun z : Mode d × Mode d => atom i j z.1 z.2) h ?_
+  intro z
+  exact atom_bound i j z.1 z.2
 
 /-- A single output Fourier mode, including the native minus sign. -/
 def modePair (k : Mode d) : PairC d :=
   -∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, atom i j k p
 
-theorem mode_summable (d : ℕ) : Summable (fun k : Mode d => modePair k) := by
-  have row (i j : Fin d) : Summable (fun k : Mode d => ∑' p : Mode d, atom i j k p) :=
-    (atom_summable i j).prod
+-- Sum in an arbitrary Banach space before specializing to the nested operator space.
+private theorem sum_modes {E : Type} [NormedAddCommGroup E] [CompleteSpace E]
+    (A : Fin d → Fin d → Mode d → Mode d → E)
+    (hA : ∀ i j, Summable (fun z : Mode d × Mode d => A i j z.1 z.2)) :
+    Summable (fun k : Mode d => -∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, A i j k p) := by
+  have row (i j : Fin d) : Summable (fun k : Mode d => ∑' p : Mode d, A i j k p) :=
+    (hA i j).prod
   have rows (i : Fin d) : Summable (fun k : Mode d =>
-      ∑ j : Fin d, ∑' p : Mode d, atom i j k p) :=
-    summable_sum (s := Finset.univ) (fun j _ => row i j)
+      ∑ j : Fin d, ∑' p : Mode d, A i j k p) :=
+    summable_sum (s := Finset.univ) (f := fun j k => ∑' p, A i j k p) (fun j _ => row i j)
   have h : Summable (fun k : Mode d =>
-      ∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, atom i j k p) :=
-    summable_sum (s := Finset.univ) (fun i _ => rows i)
+      ∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, A i j k p) :=
+    summable_sum (s := Finset.univ) (f := fun i k => ∑ j, ∑' p, A i j k p) (fun i _ => rows i)
   exact h.neg
+
+theorem mode_summable (d : ℕ) : Summable (fun k : Mode d => modePair k) :=
+  sum_modes (d := d) (E := PairC d) atom atom_summable
+
+private theorem map_mode {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+    (A : Fin d → Fin d → Mode d → Mode d → E)
+    (hA : ∀ i j, Summable (fun z : Mode d × Mode d => A i j z.1 z.2))
+    (L : E →L[ℝ] ℂ) (k : Mode d) :
+    L (-∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, A i j k p) =
+      -∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, L (A i j k p) := by
+  rw [map_neg L, map_sum L]
+  apply congrArg Neg.neg
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [map_sum L]
+  apply Finset.sum_congr rfl
+  intro j _
+  have hs : Summable (fun p : Mode d => A i j k p) := (hA i j).prod_factor k
+  exact L.map_tsum hs
 
 def evaluate (x y : (lattice d).X) : PairC d →L[ℝ] ℂ :=
   (ContinuousLinearMap.apply ℝ ℂ (show (lattice d).window.X from y)).comp
@@ -128,6 +153,11 @@ theorem product_modes {z : (lattice d).X} (hz : z ∈ (lattice d).smoothCore)
   change (∑' p : Mode d, Physical.coeff u p i * Physical.coeff u (k-p) j) = _
   rw [he]
 
+private theorem eval_mode (y : (lattice d).X) (k : Mode d) :
+    evaluate y y (modePair k) =
+      -∑ i : Fin d, ∑ j : Fin d, ∑' p : Mode d, evaluate y y (atom i j k p) :=
+  map_mode (d := d) (E := PairC d) atom atom_summable (evaluate y y) k
+
 theorem mode_spec (hd : 2 ≤ d) {z : (lattice d).X} (hz : z ∈ (lattice d).smoothCore)
     (x : Periodic.Space d) (k : Mode d) :
     let y := Translation.op (TP d hd) (fun j => x j) ((lattice d).higher (d+1) z)
@@ -137,15 +167,14 @@ theorem mode_spec (hd : 2 ≤ d) {z : (lattice d).X} (hz : z ∈ (lattice d).smo
           pressureMultiplier k i j * UnitAddTorus.mFourierCoeff (fun t =>
             ((torusVelocity z t i * torusVelocity z t j : ℝ) : ℂ)) k) := by
   intro y
-  rw [modePair, map_neg (evaluate y y), map_sum (evaluate y y), mul_neg, Finset.mul_sum]
+  rw [eval_mode y k, mul_neg, Finset.mul_sum]
   apply congrArg Neg.neg
   apply Finset.sum_congr rfl
   intro i _
-  rw [map_sum (evaluate y y), Finset.mul_sum]
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
-  have hs : Summable (fun p : Mode d => atom i j k p) := (atom_summable i j).prod_factor k
-  rw [(evaluate y y).map_tsum hs,product_modes hz i j k,← tsum_mul_left,← tsum_mul_left]
+  rw [product_modes hz i j k, ← tsum_mul_left, ← tsum_mul_left]
   apply tsum_congr
   intro p
   change atom i j k p
