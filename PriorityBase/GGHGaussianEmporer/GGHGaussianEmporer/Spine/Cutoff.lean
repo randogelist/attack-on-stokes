@@ -89,7 +89,14 @@ theorem triple_shut {g : Fin 3 → ℕ → ℝ} (i : Fin 3)
     (hg : ∀ᶠ n in atTop, g i n = 0) :
     ∀ᶠ n in atTop, triple g n = 0 := by
   filter_upwards [hg] with n hn
-  fin_cases i <;> simp [triple, hn]
+  unfold triple
+  fin_cases i
+  · change g 0 n = 0 at hn
+    rw [hn, zero_mul, zero_mul]
+  · change g 1 n = 0 at hn
+    rw [hn, mul_zero, zero_mul]
+  · change g 2 n = 0 at hn
+    rw [hn, mul_zero]
 
 theorem eventually_saturated {L M E : ℕ → ℝ} {κ c C : ℝ}
     (hL : Tendsto L atTop atTop) (hκ : 2 * κ < c)
