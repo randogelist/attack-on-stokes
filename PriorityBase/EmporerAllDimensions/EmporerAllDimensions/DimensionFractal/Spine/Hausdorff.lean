@@ -48,7 +48,8 @@ private theorem copy_in_lines (w : List (Fin 5)) :
     place w '' openBars ⊆
       (horizontal (place w (2/3, 1/3)).2 '' Set.univ) ∪
       (vertical (place w (2/3, 1/3)).1 '' Set.univ) := by
-  rintro ⟨p, hp, rfl⟩
+  intro z hz
+  obtain ⟨p, hp, rfl⟩ := hz
   rcases hp with ⟨_, _, hy⟩ | ⟨hx, _, _⟩
   · left
     refine ⟨(place w p).1, Set.mem_univ _, Prod.ext rfl ?_⟩
@@ -69,7 +70,8 @@ private theorem copy_dimH_le (w : List (Fin 5)) :
 
 private theorem interval_in_excess :
     horizontal (1/3) '' Set.Ioo (1/3) (2/3) ⊆ excess := by
-  rintro ⟨x, ⟨hl, hr⟩, rfl⟩
+  intro z hz
+  obtain ⟨x, ⟨hl, hr⟩, rfl⟩ := hz
   have hp : horizontal (1/3) x ∈ openBars := by
     left
     change 1 < 3*x ∧ 3*x < 2 ∧ 3*((1 : ℝ)/3) = 1
