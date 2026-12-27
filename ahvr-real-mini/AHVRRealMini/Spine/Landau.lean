@@ -34,7 +34,16 @@ private theorem lub (h : CX_COMPLETENESS_R) {S : Set ℝ} (hne : S.Nonempty)
   obtain ⟨a, ha⟩ : ∃ a : ℝ, Tendsto (Subtype.val : S → ℝ) atTop (𝓝 a) :=
     @CompleteSpace.complete ℝ _ (Metric.complete_of_cauchySeq_tendsto (α := ℝ) h) _ hc
   have hm : Monotone (Subtype.val : S → ℝ) := fun _ _ hle => hle
-  exact ⟨a, by simpa only [Set.range_val] using isLUB_of_tendsto_atTop hm ha⟩
+  have hr : Set.range (Subtype.val : S → ℝ) = S := by
+    apply Set.ext
+    intro x
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact y.property
+    · exact fun hx => ⟨⟨x, hx⟩, rfl⟩
+  have hl := isLUB_of_tendsto_atTop hm ha
+  rw [hr] at hl
+  exact ⟨a, hl⟩
 
 end AHVRRealMini
 
