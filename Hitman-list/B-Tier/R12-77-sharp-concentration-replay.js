@@ -1,0 +1,7 @@
+// Exact BigInt closed-box replay, R12 #77.
+function isqrt(n){if(n<2n)return n;let x=1n<<BigInt(Math.ceil(n.toString(2).length/2));while(true){let y=(x+n/x)>>1n;if(y>=x)return x;x=y;}} const D=1000000000n,S=10000000000n,m=8625688n,C=125000001n;function lo(n,d){return isqrt(n*S*S/d)}function hi(n,d){let z=lo(n,d);return z*z*d===n*S*S?z:z+1n}let stack=[[D*314n/1000n,D/2n,0n,D*72n/1000n]],skipped=0,passed=0,split=0,maxdepth=0;while(stack.length){let [a,A,r,R,depth=0]=stack.pop();maxdepth=Math.max(maxdepth,depth);let bH=D-r-a,bL=D-R-A;if(a>bH||bL<=0n||160000000n*bH*bH*(A*A+R*R)<m*D**4n){skipped++;continue}let H=hi(D,a)+hi(D,bL),X=S-hi(R,a),Y=S+lo(R,bH);if(X>0n){let sn=H*H*R*(X*X+Y*Y),sd=D*X*X*Y*Y;if(C*sn<100000000n*sd){passed++;continue}}if(A-a<=1n&&R-r<=1n)throw Error('uncertified leaf');if(A-a>=R-r){let mid=(a+A)/2n;stack.push([a,mid,r,R,depth+1],[mid,A,r,R,depth+1])}else{let mid=(r+R)/2n;stack.push([a,A,r,mid,depth+1],[a,A,mid,R,depth+1])}split++}console.log({skipped,passed,split,maxdepth});
+
+if(skipped!==74936||passed!==24896||split!==99831||maxdepth!==47)throw Error('unexpected replay');
+const a=474618440n,R=37712060n,b=D-a-R,H=lo(D,a)+lo(D,b),X=S-lo(R,a),Y=S+hi(R,b);
+if(160000000n*b*b*(a*a+R*R)<=8625686n*D**4n||5n*H*H*R*(X*X+Y*Y)<=4n*D*X*X*Y*Y)throw Error('lower obstruction failed');
+console.log(JSON.stringify({a:String(a),b:String(b),R:String(R),H:String(H),X:String(X),Y:String(Y),abstractMAbove:'0.8625686',scoreAbove:'0.8'}));
