@@ -67,7 +67,7 @@ theorem gain_off {l s : ℕ} (h : s ≠ l) : gain (shellRatio l s) ≤ qCell := 
       rw [div_le_div_iff₀ (by positivity) (by norm_num), one_mul, ← pow_succ]
       exact pow_le_pow_right₀ (by norm_num) h
     have hc : gain (shellRatio l s) ≤ gain (1/4) := compare_gain (by norm_num) (by linarith)
-    rw [gain, show (1:ℝ)-1/4 = 3/4 by norm_num] at hc
+    rw [gain (1/4), show (1:ℝ)-1/4 = 3/4 by norm_num] at hc
     unfold qCell
     linarith
   · have hx : 4 ≤ shellRatio l s := by
@@ -81,7 +81,7 @@ def cellKernel : ShellKernel where
     obtain ⟨ha,hb⟩ := gain_bounds (x := shellRatio l s) (by unfold shellRatio; positivity)
     exact ⟨pow_nonneg ha _, pow_le_one₀ ha hb⟩
   peak l := by
-    simp [gain, shellRatio, div_self (by positivity : (4 : ℝ)^l ≠ 0)]
+    simp [gain, shellRatio]
 
 theorem cell_off {l s : ℕ} (h : s ≠ l) :
     cellKernel.value l s ≤ qCell^(4 * 4^l : ℕ) :=
@@ -143,6 +143,7 @@ theorem cell_decay (l : ℕ) : Tendsto (cellKernel.value l) atTop (𝓝 0) := by
       change 4 * Real.exp 1 / ((4:ℝ)^s / 4^l) = 4 * Real.exp 1 * 4^l * (1/4:ℝ)^s
       rw [div_pow, one_pow, div_div_eq_mul_div]
       ring
+  change Tendsto (fun s => gain (shellRatio l s) ^ (4 * 4^l : ℕ)) atTop (𝓝 0)
   simpa only [zero_pow (by positivity : (4 * 4^l : ℕ) ≠ 0)] using hg.pow (4 * 4^l : ℕ)
 
 namespace ShellKernel

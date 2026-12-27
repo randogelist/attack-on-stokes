@@ -35,7 +35,7 @@ theorem verifier_query_bound {k q : ℕ} (h : verifierQuery k q) (j : ℕ) :
   have hb : q+1 < (k+2) * (k+1) :=
     hq.trans_le (Nat.mul_le_mul_left (k+2) ha)
   have he : (k+2) * (k+1) = Nat.pair (k+1) 0 := by
-    simp [Nat.pair] <;> ring
+    simp [Nat.pair]; ring
   rw [he] at hb
   have hm : StrictMono (fun i => Nat.pair (k+1) i) :=
     fun _ _ hlt => Nat.pair_lt_pair_right _ hlt

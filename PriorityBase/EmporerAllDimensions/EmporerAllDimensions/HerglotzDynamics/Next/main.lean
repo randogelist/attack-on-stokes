@@ -1,3 +1,4 @@
+import EmporerAllDimensions.HerglotzDynamics.Next.Spine.Arithmetic
 import EmporerAllDimensions.HerglotzDynamics.Next.Spine.Joint
 import EmporerAllDimensions.HerglotzDynamics.Next.Spine.BX47
 import EmporerAllDimensions.HerglotzDynamics.Cross.main
@@ -50,6 +51,9 @@ theorem CELL_CLASS_DIFFERENCE (C : DiskCertificates) {A T : RankClasses}
 #print axioms Winding.error_decay
 #print axioms Winding.Square.wind_exact
 #print axioms Winding.no_certificate_iff
+#print axioms polygon_check_iff
+#print axioms polygon_family_iff
+#print axioms selected_polygon_iff
 #print axioms cyclotomic_descent
 #print axioms selected_iff
 #print axioms FieldSearch.allLine_iff_nonhalting
