@@ -1,0 +1,611 @@
+HITMAN B-TIER — ROUND 8 SIXTH BATCH #57–68 (skip archived #63,#64)
+27 December 2026 01:15 CET wake. Ten selected LTS pages open,
+zero active agents; 20 exact upstream root proof/disproof paths
+absent; 15 unique matching open PR changed-file lists checked,
+no full-root proposal. Native paper/exact finite arithmetic only.
+#57,#59,#61,#65,#66,#68 substantial checked external one-WX
+routes indexed separately from native; no full-root BX closure.
+#60 density-test equivalent reformulation and #67 star-only split
+not promoted merely by counting hypotheses. Late completed R8 #50
+supplement periodic puncture count reduction separately saved,
+commit da23ca27b8561588203cf8401a748c0c12ecacb6. No Lean/CI/lease/external submission.
+Frozen goal unchanged.
+
+===========================================================================
+#57 — Erdős1142
+R8-A08. Exact adaptive dyadic interval exclusion through 2^95.
+R7 exact necessary modular sieve excluded (2^44,2^83).
+For candidate n in 2^K<n<2^(K+1), every odd prime p≤K
+with ord_p2=p−1 divides n (otherwise residue n occurs in
+powers 2^j mod p,1≤j<K, n−2^j>p composite). Thus n=(2m+1)d.
+For K83..94, d=46386460035477705 fixed (includes83).
+Test all odd primes≤5000 not dividing d, forbid residues of
+(2m+1)d≡2^j mod p for j=1..K−1, all tested shifts>5000.
+Adaptive stronger CRT wheel primes 101,107,131,139 with
+W=196784663, enumerate exact residues then test ALL post-wheel
+candidates for remaining primes, strongest fraction first.
+K83..94 post-wheel counts:
+703051,1230351,2141670,3705587,6367853,10860389,
+18364986,30758134,50949381,83323649,134237296,212405963.
+Wheel residue counts:
+1326675,1161216,1010735,874368,751275,640640,
+541671,453600,375683,307200,247455,195776.
+Total 555,048,310 post-wheel candidates, ZERO survivors.
+dyadic powers of two excluded evenness; m<2^39, BigInt bound
+d and dyadic endpoints, all Number modular products exact.
+Combines with R7 through 2^95; finite classification below
+2^44 separate pending variant, no claim of complete root disproof.
+Exact principal root still infinite, not equivalent to variant.
+R8-A09. External checked R1 source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1142.erdos_1142.R1.lean
+(blob f15d81dbd083af478b631d2a39b687d59adb1393).
+H1 explicitly checked https://lefttosolve.com/p/Erdos1142.erdos_1142.R1.H1
+leaves cofinal arithmetic carrier H2 open:
+https://lefttosolve.com/p/Erdos1142.erdos_1142.R1.H2 .
+∀N ∃m≥N, ∀ k∈[1,Nat.log₂(4290m+2144)],
+4290m+2145−2^k prime. Single growing prime pattern on
+fixed progression, no finite-test extrapolation. Strong external
+sufficient route, not a prediction of success, not native audit.
+R2 bounded search compactness only is not independently
+stronger.
+Parent independently ran full 12-cell replay in 105.243s,
+matched all counts, 555,048,310 candidates, zero survivors.
+This is programmatic exact arithmetic, not Lean/formal pass.
+Exact root: https://lefttosolve.com/p/Erdos1142.erdos_1142 .
+Independent replay R08-57-dyadic-sieve-replay.js commit 6fa53b2bd0253938c644171e8ac5e1be9eeefec6.
+
+
+===========================================================================
+#58 — balanced primes, ordinary order
+R8-A08. W-tricked exact cancellation receiver, unconditional
+linear analytic discharge. H=floor(logX sqrt(loglogX)),
+w(g)=1/(g S3(g)) on 6|g≤H. z=A loglogX fixed A>0,
+W=primorial(z)≤log^(2A)X,c=W/φ(W),
+f(n)=c·1_(n,W)=1,e(n)=Λ(n)−f(n). Write f_i,e_i at n+ig.
+B=Σ_g w(g)Σ_n f0f1f2, R=Σ_g w(g)Σ_n
+[e0e1f2+e0f1e2+f0e1e2+e0e1e2], X<n≤2X.
+Every linear term Σ_n e_i f_j f_k=o(X/log^M X)
+uniform g for ANY fixed M by Siegel–Walfisz: per residue
+n mod W, Λ count shifted interval minus exact f mass,
+reduced residues main X/φW, nonreduced Λ only powers
+of primes|W total O(log²X); other multipliers constant c²,
+≤W²; choose SW log saving>M+6A. Σw(g)≪log H, so
+A_w=B+R+o(XH/logX).
+Exact B=XΣ_g w(g)S_(3,z)(g)+O(Wc³ logH) from periodicity.
+S_(3,z)/S3=1+o(1) uniform 6|g≤H: p>z not dividing g
+contribution O(Σ p^−2)=o(1), p>z|g contribution
+O(log g/(z log z))=o(1). Thus B~X logH/6.
+Always R≥−B−o(XH/logX) (A_w≥0). If finitely many
+actual balanced primes, R7 nonconsecutive upper and prime-power
+removal imply R=−B+O(XH/logX), i.e. (R+B)/B=
+O((loglogX)^−1/2), asymptotically COMPLETE negative cancellation.
+Sufficient WX58_R: limsup (R+B)/(XH/logX)=∞ or
+> explicit R7 sieve C; weaker qualitative limsup R/B>−1
+also suffices (H scales so B/(XH/logX)→∞).
+Linear/principal residue terms discharged; genuine quadratic/
+cubic correlations remain, not assuming HL. Strong paper only.
+SW classical PNT/AP; sieve
+https://web.math.princeton.edu/~gyujino/Selbergsieve.pdf .
+Exact root: https://lefttosolve.com/p/BalancedPrimes.balanced_primes .
+
+===========================================================================
+#59 — Andrews–Curtis
+R8-A08. Exact congruence obstruction for highly repetitive two-
+minority trefoil sign words, beyond R7 generic small cancellation.
+In C2*C3 put A=xy^−1, B=xy^−2=A y^−1.
+Two B cyclic code A^(r−1) B A^(s−1) B=A^r y^−1 A^s y^−1,
+r,s≥1,m=r+s odd; eligible abelian weight m−4≡±1 mod6.
+PSL2 reduction X=[[0,−1],[1,0]],Y=[[0,1],[−1,1]],
+X²=Y³=−I, A up to sign [[1,0],[−1,1]],
+Y^−1=[[1,−1],[1,0]]. Product matrix (up to sign)
+[[s,−(s+1)],[1−rs,−1+r+rs]]; determinant1.
+Scalar mod prime p iff r≡s≡−1 modp (offdiag conditions);
+both diagonals −1 then. ANY gcd(r+1,s+1)>1 yields
+nontrivial quotient PSL2(F_p) image of trefoil, central z killed,
+all central lifts excluded from normal-generation. Exactly
+gcd(r+1,m+2)>1. Oriented r choices 1..m−1 rejected count
+m+1−φ(m+2) (omitted residues1,m+1 both units).
+For m+2 product of primes≥5 up to y, eligibility automatic,
+survivor fraction ≤φ(m+2)/(m−1)→0. Highly periodic runs
+defeat generic small cancellation, here exact.
+More generally even number k of B's, all r_i≡−1 mod d≥2:
+nontrivial triangle group (2,3,d) with A^d=1,
+w=(A^−1 y^−1)^k=1 (A^−1 y^−1 conjugate x), exclude.
+Universal congruence screen for any cyclic sign word compute
+integer SL2 matrix W; gcd(W12,W21,W11−W22)>1 ⇒
+nontrivial quotient obstruction; content0 ⇒ W scalar over Z,
+exclude directly. Necessary screen, not sufficient normal generation.
+R8-A09. Three-minority congruence extension. C_u=A^uY^−1.
+C_r C_s C_t top row [−1+(1+s)t,−s−(1+s)t].
+Scalar mod p forces top-left=−1−s=±1, so s=0 or−2;
+offdiag implies t=s in either case. By cyclic rotations
+(scalar central), r=s=t all0 or all−2 modp.
+Conversely C_0,C_(−2) each projective order3, these patterns
+scalar. Thus excluded whenever gcd(r,s,t)>1 or
+gcd(r+2,s+2,t+2)>1. Exact standard congruence family only,
+other finite quotients may reject more. Genuine normally-generating
+cases and general AC moves remain open.
+R8-A10. Exact external checked one-WX R3:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/AndrewsCurtis.andrews_curtis_conjecture.R3.lean
+(blob f25256e3af59e1791cbebbfd17ef9d779feed6a1).
+H2 (lifting equivalent subtuples) explicitly checked
+https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture.R3.H2 .
+Sole root-listed H1 open. Every n>0 normally generating relator
+tuple r in free rank n can be AC-transformed to s with some m,
+2m≤n, injection e:Fin m→Fin n and hom p:F_n→F_m such that
+p(x_(e i))=x_i, ker p⊆normalClosure of complementary generators,
+(p(s_(e i))) normally generates F_m, and
+∀j outside e, s_j^−1 x_j∈normalClosure({s_(e i)}).
+This is a substantial single rank-halving/relative normal-closure
+obligation, not just restatement of AC equivalence. R3 checked
+as reported by site, proof of H2 external; exact H1 source
+inspected. Our quotient tests eliminate some candidate relators,
+do not establish H1. Strong external reduction only.
+Exact root: https://lefttosolve.com/p/AndrewsCurtis.andrews_curtis_conjecture .
+
+===========================================================================
+#60 — quantum unique ergodicity
+R8-A08. Sharp variable-curvature SURFACE fractal scar bound
+using Rivière half-Ruelle, not coarse uniform λmax. Compact
+surface −b²≤K≤−a²<0; μ semiclassical, ergodic flow components
+μ_ω, positive λ_ω∈[a,b], entropy h_ω≤λ_ω.
+R7 weak unstable plaque argument with one-dimensional
+Ledrappier–Young dimension=h_ω/λ_ω implies
+πμ_ω(E)>0 ⇒ h_ω≤(s−1)λ_ω for arbitrary Borel E of dim_H≤s,
+s≥1. Rivière Duke/primary https://arxiv.org/abs/0911.1840
+and https://numdam.org/articles/10.5802/jedp.72/
+gives ∫h_ω≥.5∫λ_ω. Let A components charging E, θ=weight A.
+Then (2−s)∫_A λ≤.5∫λ. For 1≤s<1.5,
+(1.5−s)aθ≤(b/2)(1−θ), hence
+ν(E)≤θ≤b/[b+a(3−2s)]<1.
+Improves R7 h0/b and proves NO full-measure spatial carrier
+dimension<3/2 for every negatively curved compact surface,
+independent pinching. If μ flow-ergodic, every positive-mass E
+has dimension≥3/2 by h/λ≥1/2. Dim<1 zero all invariant by
+flowbox; ≥1.5 bound trivial.
+No claim individual ergodic components of nonergodic μ each
+satisfy half-Ruelle. Nonuniform full-dimensional limits and
+arbitrary d>2 QUE remain. External R3 H2 spectral-coordinate
+vanishing is another equivalent representation, not a sufficient
+new rigidity bound; no new Strong based just on density reduction.
+Exact root: https://lefttosolve.com/p/wp-quantum-unique-ergodicity-conjecture .
+
+===========================================================================
+#61 — Paley clique degree-four SOS
+R8-A08. Exact representation-theoretic reduction of R7 projective
+two-graph SDP: ALL PSD blocks size≤3, O(p) blocks.
+G=PSL₂(F_p), p≡1 mod4. Unordered pair stabilizer
+H=N_G(T), order p−1, split torus T cyclic m=(p−1)/2 even.
+All wT elements split involutions conjugate to order2 t0∈T
+(since −1 square). Pair permutation module Ind_H^G1 has
+multiplicity m_ρ=(mean_T χρ+χρ(t0))/2.
+Ordinary character table (e.g. https://www.sciencedirect.com/science/article/abs/pii/S002186932100644X ;
+https://www.sciencedirect.com/science/article/pii/S0021869322000400
+Table1 SL₂ even central chars descend) gives:
+trivial m=1; Steinberg dim p, χ(t≠1)=1, mean_T=3 ⇒ m=2;
+principal series dim p+1, nontrivial nonquadratic θ of T
+up to inversion, χ(t≠1)=θ+θ^−1, mean_T=2 ⇒
+m=1+θ(t0)∈{0,2}; cuspidal dim p−1 indexed nonsplit torus
+nontrivial chars modulo inverse, χ(split t≠1)=0, mean_T=2
+⇒ m=1; exceptional two constituents dim(p+1)/2 of quadratic
+θ principal, χ(split t≠1)=θ(t), mean_T=1 ⇒
+m=(1+θ(t0))/2∈{0,1}. All pair mult≤2.
+Degree4 projective moment matrix index module=trivial(empty)⊕
+permutation vertices(1⊕St)⊕unordered pairs. Hence trivial
+and St mult3 each; others≤2. Schur decomposition gives
+Hermitian PSD iff O(p) blocks size1,2,3 PSD.
+Finite block formula for pair-only ρ: take orthonormal basis v_i
+of ρ^H; K(H,gH)=moment of union determined cross-ratio or overlap,
+Hecke Fourier B_ij=Σ_(gH)K(H,gH)〈v_i,ρ(g)v_j〉
+(up to consistent transpose convention); singleton/empty coupled
+blocks for 1,St. Exact compression of R7 RELAXATION, not equality
+to original affine SDP, not power estimate. Need feasible
+projective objective O(p^(1/2−δ)) or original receiver.
+R8-A09. External checked single-WX edge-pair receiver.
+R1 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/randomstrasse28-degree-four-sos-paley-clique.R1.lean
+(blob b45eb9162f80a3b62f1ca325a228d935e140a5a4).
+Root lists H1 proved; exact upstream file
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/randomstrasse28-degree-four-sos-paley-clique.R1.H1.lean
+(blob 237282144613a8886dc99323726e173b7146c499) theorem
+OMA.solution : H1 := edge_reduction. H2 sole open:
+∃ ε∈(0,1/2], C>0,N, for every prime p≥N,p≡1 mod4,
+all real w(S) normalized w(edge)=1, vanish on noncliques
+|S|≤4, invariant under Paley automorphisms, PSD edge-pair
+matrix (w(d∪e))_(d,e), have
+Σ_(i≠j,i,j∉{0,1}) w({0,1,i,j})≤(C p^(1/2−ε))².
+One precise analytic SDP power upper obligation, meaningful
+even if projective relaxation is too weak. External Strong,
+not our independent native audit; individual step pages did
+not render, root status and exact source checked.
+R8-A10. Explicit corrected 3×3 Steinberg block. N=p+1,
+conference C, triple τ, singleton/pair/coherent triple moments
+u,v,w, totals Q_j. For unit z with Σz=0 put
+V_z=Σ_i z_i x_i; L_z=Σ_ab(z_a+z_b)x_ax_b;
+R_z=Σ_ab Σ_(i∉ab) τ(a,b,i) z_i x_ax_b.
+Equivariant L,R span two Steinberg copies in pair module:
+L*L=(N−2)I on St, R*R=N(N−2)/2 I, L*R=0
+via C²=pI, trace and equivariance; R kills constants.
+For coherent quartet K let
+j_K=C_ab C_cd Σ_i∏_(r∈K)C_ir (independent split);
+J=Σ_K j_K y_K. Projective moment Gram on (V_z,L_z,R_z):
+A=u−v,
+B=(N−2)(v−w/2), C0=N(N−2)w/4,
+D=[2Q2+6Q3−(4/N)(Q2+6Q3+6Q4)]/(N−1),
+E=(6Q3+12Q4)/(N−1),
+F=[(N−2)Q2−6Q3+6J]/(N−1).
+Matrix [[A,B,C0],[B,D,E],[C0,E,F]] PSD.
+Vertex→pair block vL+(w/2)(J_all−L+R), z⊥1 kills J_all.
+Pair trace contractions LL* overlap (2 diag,1 shared,0 disjoint);
+IMPORTANT subtract trivial constant component 4/N times
+sum pair moments Q2+6Q3+6Q4 before divide N−1.
+LR* coherent cross incidences (0 diag,1 shared,2 disjoint);
+RR*=(N−2) diag,−1 shared from C² cancellation,j_K disjoint.
+R1=0 so LR/RR unchanged on St. Trivial block ordinary
+moment Gram (1,S,binom(S,2)); other irreps pair-only ≤2.
+For A>0,D−B²/A>0, Schur complement yields
+6J≥(N−1)[C0²/A+(E−BC0/A)²/(D−B²/A)]−(N−2)Q2+6Q3.
+Zero denominator forces E=BC0/A; A=0 forces B=C0=0.
+Map coherent K via PSL to ∞,0,1,λ with λ,1−λ squares.
+j_K=Σ_(z∈Fp)χ(z(z−1)(z−λ))=−a_p(Eλ) exactly
+(no affine −1). Corrected block is trace-bin weighted inequality
+with nonnegative extra variance residual, not power estimate.
+Native/global root open; exact external H2 remains.
+Exact root: https://lefttosolve.com/p/randomstrasse28-degree-four-sos-paley-clique .
+
+===========================================================================
+#62 — R(3,10)
+R8-A08. Complete order-seven symmetry exclusion in R7 structure.
+Hypothetical triangle-free 40-vertex α≤9 graph with order7
+automorphism: R6/R7 fixed F must5, moved five independent
+7-orbits, edges to fixed C5 exactly attached orbit per vertex.
+Choose THREE moved orbits whose complementary two fixed
+vertices are nonadjacent in C5. Need independent ≥8 among
+the three moved orbits. Treat three Z7 circulant difference
+sets D_AB,D_AC,D_BC. If any empty, corresponding independent
+orbits union gives14. Otherwise translate B,C independently
+so 0∈D_AB,D_AC. If |D_AB|+|D_AC|≥8, Cauchy–Davenport
+forces triangle for nonempty D_BC. For remaining normalized
+triples, triangle iff N_(D_BC)(D_AB)∩D_AC≠∅.
+For triangle-free triple enumerate every A-mask and every
+B⊆complement N_DAB(A), max independent size
+|A|+|B|+7−|N_DAC(A)∪N_DBC(B)|.
+Exact 2,902 normalized triples, zero with α≤7,
+2,536 α=8, 366 α≥9. Parent independently executed bitmask
+replay, matched counts. Add complementary two nonadjacent
+fixed vertices (anticomplete to chosen moved orbits) to α≥8
+⇒ α≥10 contradiction. NO order7 automorphism (free action
+impossible since 7∤40). This closes the whole order7 symmetry
+slice, not general 40-vertex graphs or exact Ramsey number.
+No CI or Lean verification.
+R8-A09. Partial order5 fixed15 all-independent moved-orbit slice.
+Five independent 5-orbits, fixed F size15, every pair touched
+otherwise α≥10. Attached orbit b fixed neighbors has b≥2
+(nonneighbors≤13 by R(3,5)=14) and b≤3 (its neighbors
+anticomplete to other 20 moved vertices with α≥6 via R(3,6)=18).
+Fixed belongs≤one B_i by degree≤9. Same triple checker q5
+yields 171 normalized triangle-free nonempty triples (empty D
+gives independent10 directly), 157 α6,14 α≥7, none α≤5;
+parent independently replayed. Three moved orbits with
+total |B_i|≤6 give independent6 plus independent4 among
+≥9 complementary fixed vertices (R(3,4)=9), contradiction.
+Thus all attached, at most two b=2, others3.
+Singleton-edge triangle among orbit pairs impossible: three pair
+matchings 2regular trianglefree 5-cover K3, cycles multiples3,
+none3, total15⇒α≥7, plus independent3 among at least6 other
+fixed vertices. Singleton pair graph triangle-free.
+If all b3, cross degree≤6, baseline four singleton edges
+so nonsingleton pair graph maxdeg≤2 and independence≤2
+(singleton triangle prohibited). Hence exactly C5 or disjoint
+K3+K2 (only such maxdeg2 graph on five vertices).
+C5 all multi edges exactly2; in K3+K2 triangle edges exactly2,
+isolated edge may2 or3. Partial fixed15 all-independent branch;
+internal C5 orbits and unrestricted graphs remain.
+R8-A10. COMPLETE F15 order5 all-independent moved-orbit branch.
+From above at most two b2 vertices, all others b3. Triangle
+pair-size sum between4 and6 (singleton triangle forbidden,
+Cauchy–Davenport q5). For each labeled four-orbit pair-size
+pattern (lex 01,02,03,12,13,23), sizes1..4,row sums≤6,
+at most2 rows>5 (only b2 vertices), each triangle sum4..6,
+exact normalized difference set search for existence α≤6:
+72 patterns survive, 3288 normalized complete configurations
+looked at (early success per pattern). Enumerate five-orbit
+sizes1..4, row budgets7 if b2 and6 if b3, triangles4..6;
+when delete EACH b3 orbit, remaining 4 pattern must be among
+72 (else independent≥7+3 attached fixed≥10).
+nb2=0,1,2: initial 32,44,75 patterns; survivors0,0,2.
+Remaining two (lex 01,02,03,04,12,13,14,23,24,34):
+[3,1,1,1,1,1,1,2,2,2], [4,1,1,1,1,1,1,2,2,2].
+Delete either b2 orbit: four pattern K3 doubled plus isolated
+singleton edges [2,2,1,2,1,1]. Normalized exact 56 configs,
+ALL independent≥8. Add two fixed vertices attached to
+deleted orbit ⇒10. Thus entire F15 order5 ALL-INDEPENDENT
+branch excluded; remaining must include internal C5 orbit(s).
+Parent independently executed full four-orbit replay exact counts.
+Not arbitrary order5 exclusion, not general Ramsey root.
+Exact root: https://lefttosolve.com/p/the-exact-value-of-the-ramsey-number-r-3-10-p-0057 .
+Exact replays R08-62-order7-replay.js d5211187b80791adbc0290b5354f9f17d17017a6, R08-62-order5-triple-replay.js fcb4e7b842d4661ac387a1300f7d2bd4e197ac40, R08-62-order5-four-orbit-replay.js 74adb60e56ded9665da6aff5b3e4f3724a9d5ad3.
+
+
+===========================================================================
+#65 — Erdős203
+R8-A08. Complete finite nine-period extension to ALL 1152 reduced
+exponent masks, not just E=1. N0=4324320, q∈{17,19,23,29,31,
+37,41,43,47}, period N0q with prime cutoff≤10^7,
+pinned base pool 152 primes
+https://github.com/veljjanoski/erdos203/blob/master/primes_full_N4324320.json
+blob fc6c51a9191f62de2e7197e7b03f7b13f18cdbd0.
+Reduced E=4^v times any squarefree product of odd primes
+{3,5,7,11,13,q}, v=0,1. Thus 128 masks per q.
+R7 old/new prime pools, BSGS logs and slope data pinned.
+For p primitive≠2,3 in covering construction m=t^E,
+h^c=−t^(−E) in H=<2,3> order e. Let x=(p−1)/gcd(E,p−1).
+Eligibility h^(xc)=(-1)^x: x c≡T mod e, T=0 for x even,
+T=e/2 for x odd if e even, else impossible.
+New-gate base period e'=e/q; old e'=e. Projection c→j mod g,
+g=gcd(e',d), solvable iff x j≡T mod gcd(xg,e).
+Thus j≡j0 mod H with H=gcd(xg,e)/gcd(gcd(xg,e),x),
+j0 modular inverse after division; exact. R4 free cells:
+odd ℓ|E, ℓ|k,l gives z^ℓ+1 factorization; 4|E, k≡2,
+l≡0 mod4 gives Sophie Germain. We study prescribed periodic
+COVER with these mechanisms, not all algebraic primality.
+R8-A09. Adjust weighted slope-discard for a free origin.
+In each base fiber F_q², if q∤E cover all, if q|E cover all
+except possibly origin. Global per-direction line count≤q−2
+(verified old pool). Discard direction with m distinct active
+parallels. If s0 total distinct lines, union≤m q+(s0−m)(q−m).
+Coverage≥q²−1 gives (q−(s0−m))(q−m)≤1;
+q−m≥2 implies integer s0−m≥q. If rare direction absent,
+complete cover by adding ≤1 arbitrary line through origin of
+direction neither rare nor discarded. In projective dual append
+point of line∞, obtaining blocking set. No full line: one
+through line∞ corresponds q parallel affine lines (≤q−2+1);
+one not through it corresponds full q+1 pencil (rare absent).
+Blokhuis prime field bound ≥3(q+1)/2. Subtract line∞ point
+and ≤1 added line, original ≥3(q+1)/2−2. Active outside
+discarded ≥ B=3(q+1)/2−2−M_d (global count M_d).
+Set s=max(q,B). Rare absent ⇒ count≥s, rare present ⇒
+count≥q plus rare gate weight boost s−q on ≥1 gate yields
+weighted sum≥s. Both q cases unify; no need triple grouping.
+R8-A10. Exact singleton anchored CRT quotient.
+On mod12 residual U exclude 3/4 free cells and p5,7,13
+gates as R4. Q={ℓ|E,ℓ>3,ℓ≠q}, remove origin in each
+independent CRT coordinate F_ℓ². d=12∏Q, mult=∏(ℓ²−1).
+R4 max conditional base count C0 (eligible projections) and
+factors Cℓ: if g%ℓ≠0, ℓ²−1; else if H%ℓ=0 and j0%ℓ=0,
+ℓ−1; otherwise ℓ. For anchor p23 e=11:
+if E odd and 11∤E, density1/11 independent of anchor residue;
+if E odd,11|E, eligibility forces c=0 and exclude origin in
+F11² gives density1/12. If E divisible4 anchor ineligible.
+All non-anchor gate factors whose e' not divisible11 exactly
+conditionally independent of anchor by CRT, multiply their
+maximal densities by 1−anchor_density. Others leave unchanged.
+Pointwise 1≤A+(1−A)Σ weighted other gates on residual;
+averaging yields strict impossible upper if total<1.
+Translation normalization k,l shifts by multiples E in full
+torus preserve eligible coset centers since xE multiple p−1,
+preserve all ℓ-free cells, mod12 shifts exactly subgroup step
+gcd(E,12). Choose one representative for p5,7,13 projections;
+all final maxima exact BigInt. Float only heuristic selection
+of discarded/rare directions, inequalities checked exactly.
+All nine max conditional coverage ratios (each over 128 E):
+q17 66133598916/67117770720 (dir12,rare6,s17)
+q19 78654163236/82910187360 (13,11,21)
+q23 97778190048/102650708160 (19,10,26)
+q29 151576685436/161872270560 (21,10,41)
+q31 161698777152/173716583040 (30,29,44)
+q37 194783446836/209249520480 (13,6,53)
+q41 201189638496/217145728800 (31,0,55)
+q43 213709863180/228990041280 (13,0,58)
+q47 232186108968/248730562080 (34,26,63).
+All <1. Parent independently executed full exact replay on pinned
+152-entry pool, all128 masks each q and maxima matched; 1152/1152
+excluded. General E within SAME finite pool/period and R3 free
+mechanisms follows R4 reduction to E0: odd outside-period ℓ|E
+free cells can be avoided via CRT k≠0 modℓ; E0=4^v times odd
+ℓ|gcd(E,N0q), E0|E and E-eligible cosets subset E0.
+Replay itself certifies explicitly 9×128 REDUCED masks.
+No arbitrary q, arbitrary period, larger primes, extra factorization
+mechanisms, or non-cover construction claim; not root disproof.
+R8-A11. External R2 checked single-WX covering certificate:
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos203.erdos_203.R2.lean
+(blob 2db6dcf8e7052b1c1a9b528ca6f1f67b247a38a5).
+H2 CRT attachment explicitly Lean checked
+https://lefttosolve.com/p/Erdos203.erdos_203.R2.H2 .
+Sole H1 open https://lefttosolve.com/p/Erdos203.erdos_203.R2.H1 :
+∃ D≥1,n and arrays p,a,b,α,β,r:Fin n→N, distinct primes
+p∤6, a,b>0, p|2^α3^β r^D+1; congruence k≡α mod a
+preserves 2^k mod p, l≡β mod b preserves 3^l modp.
+∀ k≥1,l≥0, either odd divisor d≥3 of D,k,l;
+or 4|D,k≡2 mod4,4|l; or matching k≡α_i,l≡β_i.
+One finite covering existence. H2 ensures suitable base by CRT.
+R8 excludes reduced masks in limited period/prime range only,
+does not refute H1. External Strong checked reduction, no native audit.
+Exact root: https://lefttosolve.com/p/Erdos203.erdos_203 .
+Exact replay R08-65-all-E-anchored-replay.js f965cbf1b568bf644a306aee54b3cc6bf05ab7ea.
+
+
+===========================================================================
+#66 — rational distance
+R8-A08. Fixed rational polynomial graph classes.
+Any fixed BIRATIONAL rational polynomial parametrization
+P(t)=(x(t),y(t)), nonlinear, coordinate degrees d=max,
+m=min, d−m≥2 (axis-aligned). Put z=x+iy,w=x−iy degree d.
+Four z corner fibers have ≥2d+2 distinct odd roots by R5
+ramification. Same-corner cancellations require common root
+x−a,y−b; count via lower-degree coordinate at its TWO
+values0,1 gives ≤2m cancellations (not 4m).
+Thus multiquadratic union branch count B≥2d+2−2m≥6,
+infinity unramified since each g_c degree2d. Genus≥2 as R6;
+Faltings finite rational t, birational inverse rational at all
+but finitely many image points ⇒ finite rational all-distance
+points on fixed curve. Also rational projection L(x,y) degree m
+with s distinct corner values (s=2,3,4) works when sm≤2d−4,
+extends R7 linear to arbitrary large projection degree.
+Comparable coordinate degrees / global root remain.
+R8-A09. All fixed rational circles finite, exceptional types empty.
+Circle center h∈Q(i), radius² R²∈Q^+, over C use z,
+w=conj(h)+R²/(z−h), inversion j(c)=h+R²/(conj(c)−conj(h)),
+h↔∞. For corner c≠h, g_c=(z−c)(w−conj(c)) has poles
+h,∞ simple, zeros c,j(c); if c on circle zeros coincide
+cancel parity; c=h constant. Thus union branch count
+B=2+|U∪j(U)|, U off-circle noncenter corners. If |U|≥3,
+B≥5. Noncenter circle other than circumcircle passes≤2
+corners, |U|≥2. If |U|=2, B=4 only if inversion exchanges
+off-circle pair. Impossible: on-circle pair adjacent ⇒ center
+on perpendicular bisector of their side AND line through other
+adjacent pair, midpoint latter, so other pair opposite rays and
+positive inversion cannot exchange; on-circle pair opposite ⇒
+center on other diagonal, signed axial s, off-pair product
+s²−1/2 vs R²=s²+1/2 unequal. Hence B≥5 outside exceptions.
+If center corner, |U|≥3 unless R²=1 or2; R²=2 center
+distance irrational. R²=1 two adjacent on-circle corners,
+|U|=1,B=4, but NO all-distance point: WLOG center0,
+x²+y²=1, rational distances force rational x,y. Distance
+A to (1,0) satisfies A²=2−2x. If A≠0, v=A/2 rational,
+u=y/(2v) rational, u²+v²=1,x=u²−v²,y=2uv.
+Distance B to(0,1): B²=2−4uv=2(u−v)², rational B forces
+u=v, impossible rational u²=1/2. If A=0, P=(1,0), B=√2.
+Circumcircle impossible by Ptolemy on cyclic P and three
+consecutive corners: diagonal √2×distance to middle corner
+equals signed sum of two other rational distances, contradiction
+unless coincident corner itself impossible.
+For all other circles B≥5, multiquadratic connected cover
+genus1+2^(r−2)(B−4)≥2 as R6; Faltings finite rational lifts.
+Any Q-point supplies rational conic parameter if needed,
+or component with rational lift geometrically defined over Q.
+All fixed rational circles finite; two exceptional types empty.
+Not uniformity, nor nonexistence of global unit-square point.
+R8-A10. Exact external checked one-WX integer receiver.
+R1 https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/RationalDistanceProblem.rational_distance_problem.R1.lean
+(blob facd47c139c08b0d0b8b566511672ed4c7ba4d1e).
+H1 checked https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem.R1.H1 ;
+sole H2 open https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem.R1.H2 :
+∃ L1,B1,M1,L2,B2,M2,c,d∈Z,
+L1²+B1²=M1², L2²+B2²=M2², L1 B2+L2 B1≠0,
+(L1 B2)²+(B1 B2−L1 B2−L2 B1)²=d²,
+(B2 M1)²+c²=(B1 M2)²+d².
+One coupled integer witness; exact public root existence rational
+distances to unit-square corners, not full-plane dense set.
+This is sufficient by accepted external checked reduction, no
+native proof or known witness. Strong external only.
+R8-A11. Further fixed nonsingular noncircular conic slices.
+For conic neither parabola nor circle, z,w degree2 on
+normalization, two simple poles at infinity (distinct nonisotropic
+points, squared distances double poles). Let f=#critical corner
+z values (0,1,2), h=#corners on conic. Odd z root count≥8−2f;
+≤h same-corner cancellations ⇒ B≥8−2f−h; Faltings finite
+if 2f+h≤3. Entire smooth conic through four corners also
+finite: equation a(x²−x)+b(y²−y)=0, ab(a+b)≠0.
+a=b circle already handled. Center X=x−.5,Y=y−.5,
+z'=X+iY. Substitute Y=(z'−X)/i yields
+(a−b)X²+2bz'X−b z'^2−(a+b)/4=0.
+Discriminant 4ab z'^2+(a²−b²), critical z'^2 real but corners
+(±1±i)/2 square ±i/2. Thus no critical corners.
+For distinct corners c,d with z=c,w=conj(d), if adjacent
+one of x²−x,y²−y has imaginary ±1/2, other real; impossible
+ab≠0. If opposite, both equal−1/2, impossible a+b≠0.
+No cross-corner odd root overlap, B≥8 after4 same-corner
+cancellations. Finite rational all-distance points on each
+such fixed smooth conic. Generic conics above, others open
+(critical values at corners and larger h).
+Exact root: https://lefttosolve.com/p/RationalDistanceProblem.rational_distance_problem .
+
+===========================================================================
+#67 — tournamenton anti-Sidorenko
+R8-A08. Arbitrary branching skeleton, sufficiently long uniform
+near-regular orientation (independent edge subdivision lengths).
+Let base tree H have m≥2 vertices max degree Δ.
+Replace each edge by path length≥2L+1, cut one middle edge
+leaving ≥L edges each side. Pieces P_i rooted spiders.
+R5 alternating parity-arm sign construction gives
+p_i(z)≤−c0=−(1−ρ)^2/2, ρ=4/π². At any boundary leaf b,
+global parity p, δ=0/1 parity mismatch, normalize
+M_(i,b,p)(z)=Σ_(v in P_i parity p)ε_v t^(d(v,b)−δ), t=√z.
+Along b own arm nonroot vertices at distances δ,δ+2,...
+alternate; magnitude≥1−ρ, sign nearest vertex independent
+of z. All remaining vertices (root+other arms) contribute
+≤(Δ+1)ρ^((L−1)/2)/(1−ρ). Choose L≥2 with this<1−ρ.
+Thus every normalized boundary message fixed sign, |M|≤2.
+Flip all gauges of each parity independently in each piece;
+quotient H tree lets recursively choose flips making cross product
+of normalized messages NONPOSITIVE for every adjacent piece
+each parity, without changing internal p_i.
+For nonadjacent pieces i,j path between exit leaves b_i,b_j
+crosses ≥2 cut edges and two distinct arms of intermediate
+spider, distance D≥2L+2. Cross contribution in each parity
+M_i M_j t^(D+δ_i+δ_j−2)≤4ρ^L, irrespective huge arm lengths.
+Sum p_T≤−mc0+8 binom(m,2)ρ^L. Choose L additionally
+4(m−1)ρ^L<c0. Strict uniform negative margin, R3 near-
+regular TAS orientation. Arbitrary branching skeleton, not
+just chain backbone, arbitrary independent long lengths.
+Attach R7 branch bundles preserving near-reg threshold of
+original core. Full strongly irregular W / general tree open.
+Star-only external H1 split does not substantively narrow
+this mixed/general-W core enough for new Strong.
+Exact root: https://lefttosolve.com/p/SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture_tournamenton .
+
+===========================================================================
+#68 — algebraic irrational absolute normality
+R8-A08. Fixed-base digit blocks as exact additive codes.
+Fix b≥2, algebraic α_1,…,α_d, 1,α_i Q-linearly independent.
+A_(i,n)=floor(b^L{b^nα_i}) in Z/b^L, n=0,…,N.
+Fixed h, ε>0, L=ceil(ε N). Restrict n to multiples of g
+chosen b^g>2h+1. For all sufficiently large N these
+d(floor N/g+1) blocks are B_h mod b^L: sum of any h blocks
+(multiset repeats allowed) determines multiset uniquely.
+Collision coefficients c_(i,n), ≤2h support, |c|≤h,
+at least one nonzero, imply ||Σ c_(i,n)α_i b^n||≤2h b^−L.
+Group by i, C_i=Σ c_(i,n)b^n nonzero in some group because
+spacing makes largest term dominate lower coefficients.
+By Q-linear independence sum not integer, and R5 p-adic
+S-unit separation (fixed finite signed forms with u=|c|b^n)
+gives ≥b^(−εN/2) for unbounded max n; bounded n handled by
+finite positive separation. Contradiction. More generally
+q-sparse |c|≤K and b^g>2K+1 exclude modular relations.
+For fixed h,K/support diagonal L(N)=o(N) still works;
+diagonal over h(N)→∞, g(N)=ceil(log_b(2h(N)+2)),
+L=o(N), h(N)≤logN possible (ineffective).
+Primary Evertse p-adic subspace theorem
+https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf .
+R8-A09. No spacing needed for additive energy: exact carry
+classification. For unspaced n≤N and fixed h modular collision
+implies equality of integer vectors (Σ_(entries i)b^n)_i by
+same separation, unless these vectors coincide. Converse may
+fail (floor carries), sufficient upper. Each vector with h terms
+has unique canonical base-b digits, total digit sum w≤h.
+All h-term representations arise by reverse carries (replace
+b^j by b copies b^(j−1)), exactly (h−w)/(b−1)≤h steps,
+≤h choices of existing term each ⇒ ≤h^h unordered multiset,
+≤h!h^h ordered tuples. If ordered h-tuple all labels distinct,
+no carries,w=h, unique multiset, exactly h! permutations
+give collision; O_h(M^(h−1)) tuples have repeats, M=d(N+1),
+each vector has ≤h!h^h reps. Thus full unspaced energy
+E_h=h!M^h+O_h(M^(h−1)). Exact finite Fourier identity
+b^−L Σ_r |Σ_(i,n)e(rA_(i,n)/b^L)|^(2h)=E_h.
+For λ>0 fraction |sum|≥λ√M ≤(h!+o(1))/λ^(2h).
+Mixed moments powers a≠b' collide only if canonical vectors
+coincide (use separation with support a+b'); assume a>b'.
+Each smaller b'-tuple has O_(a,b')(1) larger representations
+by reverse carries; total collisions O(M^b'), normalized
+M^((a+b')/2) gives0. Equal powers h! as above.
+Method of moments (complex Gaussian moment-determinate)
+gives standard complex Gaussian law of sum/√M over UNIFORM
+finite Fourier characters. Can diagonal L=o(N), all fixed
+moments. Crucially this is distribution over varying characters,
+NOT pointwise fixed nonzero Weyl frequency cancellation, still
+no fixed-base normality proof.
+R8-A10. External checked R1 one-WX primitive-base integer route.
+Source https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/AlgebraicNormality.irrational_algebraic_absolutely_normal.R1.lean
+(blob 10b8744551f9571a5a2a5a2aa4adee855fb2950a).
+H1 invariance under nonzero rational multiplication and H2
+normality transfer b→b^k both explicitly Lean-checked:
+https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal.R1.H1
+https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal.R1.H2 .
+Only H3 root-listed open: every irrational algebraic INTEGER
+x and each integer b≥2 not proper perfect power (no c,j≥2
+with c^j=b), normal in base b. One restricted fixed-base
+normality property, external reduction eliminating scaling/base
+power transfer (not independent proof of H3); still profound.
+Our fixed-base random-character CLT supplies no pointwise
+Weyl cancellation. Strong externally checked route, not native.
+Exact root: https://lefttosolve.com/p/AlgebraicNormality.irrational_algebraic_absolutely_normal .
