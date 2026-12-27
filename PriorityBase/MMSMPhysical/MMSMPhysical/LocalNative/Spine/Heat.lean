@@ -71,7 +71,7 @@ private theorem amplitude_pos {t : ℝ} (ht : 0 ≤ t) (r : ℝ) : 0 ≤ amplitu
 
 theorem amplitude_fourth (t : ℝ) {r : ℝ} (hr : 0 ≤ r) :
     amplitude ν t r ^ 4 = t ^ 4 * r ^ 3 * Real.exp (-(ν.val * t * r)) ^ 4 := by
-  rw [amplitude, mul_pow, mul_pow, fourthRoot_pow (pow_nonneg hr 3)] <;> rfl
+  rw [amplitude, mul_pow, mul_pow, fourthRoot_pow (pow_nonneg hr 3)]; rfl
 
 private theorem amp_le {t h r : ℝ} (ht : 0 ≤ t) (hth : t ≤ h) (hr : 0 ≤ r) :
     amplitude ν t r ≤ fourthRoot (h / ν.val ^ 3) := by
@@ -218,7 +218,7 @@ theorem S_strong (x : M.X) : Continuous (fun t => M.S ν t x) := by
       M.act_ae (M.freeSymbol ν s) x, M.act_ae (M.freeSymbol ν t) x] with z h hs ht
     rw [h, Pi.sub_apply]
     change ‖(M.act (M.freeSymbol ν s) x).val z - (M.act (M.freeSymbol ν t) x).val z‖ ^ 2 = _
-    rw [hs, ht, ← sub_smul, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs] <;> rfl
+    rw [hs, ht, ← sub_smul, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]; rfl
   have hm (s : ℝ) : AEStronglyMeasurable (err s) M.μ := by
     have hmρ := M.meas
     have hmx := (Lp.stronglyMeasurable x.val).measurable
@@ -284,7 +284,7 @@ theorem P_ae (t : ℝ) (x y : M.X) :
     ∀ᵐ z ∂M.μ, (A.P ν t x y).val z =
       (-amplitude ν (max t 0) (M.ρ z ^ 2)) • tensorCoeff M x y z := by
   filter_upwards [M.act_ae (M.signedSymbol ν t) (A.N x y), A.coeff x y] with z hz h
-  exact hz.trans (by rw [h] <;> rfl)
+  exact hz.trans (by rw [h]; rfl)
 
 theorem P_nonpos {t : ℝ} (ht : t ≤ 0) : A.P ν t = 0 := by
   apply ContinuousLinearMap.ext
@@ -295,12 +295,17 @@ theorem P_nonpos {t : ℝ} (ht : t ≤ 0) : A.P ν t = 0 := by
   apply Subtype.ext
   apply Lp.ext
   filter_upwards [A.P_ae ν t x y, Lp.coeFn_zero (E := Fiber d) (p := 2) (μ := M.μ)] with z hz h
-  exact hz.trans (by simpa only [amplitude, max_eq_right ht, zero_mul, neg_zero, zero_smul]
-    using h.symm)
+  change (A.P ν t x y).val z = (0 : M.Full) z
+  rw [hz, h]
+  simp [amplitude, max_eq_right ht]
+
+/-- Use the same normed-space instances as the r5 kernel. The underlying
+bilinear map and its action on Fourier coefficients are unchanged. -/
+def windowP (t : ℝ) : M.window.X →L[ℝ] M.window.X →L[ℝ] M.window.X := A.P ν t
 
 theorem P_majorant (t C : ℝ) (ht : 0 ≤ t) (hc : 0 ≤ C)
     (h : ∀ r : ℝ, 0 ≤ r → t ^ 4 * r ^ 3 * Real.exp (-(ν.val * t * r)) ^ 4 ≤ C) :
-    ‖A.P ν t‖ ^ 4 ≤ A.D ^ 4 * C := by
+    ‖A.windowP ν t‖ ^ 4 ≤ A.D ^ 4 * C := by
   have hb : ∀ z, ‖(M.signedSymbol ν t).g z‖ ≤ fourthRoot C := by
     intro z
     change ‖-amplitude ν (max t 0) (M.ρ z ^ 2)‖ ≤ _
@@ -308,21 +313,21 @@ theorem P_majorant (t C : ℝ) (ht : 0 ≤ t) (hc : 0 ≤ C)
     apply le_root hc
     rw [amplitude_fourth ν t (sq_nonneg _)]
     exact h _ (sq_nonneg _)
-  have hh : ‖A.P ν t‖ ≤ fourthRoot C * A.D :=
-    (A.P ν t).opNorm_le_bound₂ (mul_nonneg (Real.sqrt_nonneg _) A.pos.le)
+  have hh : ‖A.windowP ν t‖ ≤ fourthRoot C * A.D :=
+    (A.windowP ν t).opNorm_le_bound₂ (mul_nonneg (Real.sqrt_nonneg _) A.pos.le)
       (A.bilinear_le ν t (Real.sqrt_nonneg _) hb)
   apply (pow_le_pow_left₀ (norm_nonneg _) hh 4).trans_eq
   rw [mul_pow, fourthRoot_pow hc, mul_comm]
 
-theorem P_continuous : Continuous (A.P ν) := by
+theorem P_continuous : Continuous (A.windowP ν) := by
   apply continuous_iff_continuousAt.mpr
   intro s
   let c (t : ℝ) := 4 * fourthRoot (|max t 0 - max s 0| / ν.val ^ 3)
   have hc : Continuous (fun t => c t * A.D) := by unfold c fourthRoot; fun_prop
   have ht : Tendsto (fun t => c t * A.D) (𝓝 s) (𝓝 0) := by
     simpa [c, fourthRoot] using hc.tendsto s
-  change Tendsto (A.P ν) (𝓝 s) (𝓝 (A.P ν s))
-  rw [tendsto_iff_norm_sub_tendsto_zero]
+  change Tendsto (A.windowP ν) (𝓝 s) (𝓝 (A.windowP ν s))
+  apply tendsto_iff_norm_sub_tendsto_zero.mpr
   refine squeeze_zero (fun t => norm_nonneg _) ?_ ht
   intro t
   have h0 : 0 ≤ c t := by unfold c fourthRoot; positivity
@@ -332,16 +337,18 @@ theorem P_continuous : Continuous (A.P ν) := by
       -(amplitude ν (max t 0) (M.ρ z ^ 2) - amplitude ν (max s 0) (M.ρ z ^ 2)) by ring,
       norm_neg, Real.norm_eq_abs]
     exact amp_modulus ν s t (sq_nonneg _)
-  apply (A.P ν t - A.P ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le)
+  apply (A.windowP ν t - A.windowP ν s).opNorm_le_bound₂ (mul_nonneg h0 A.pos.le)
   intro x y
-  apply (M.act_diff _ _ h0 hb (A.N x y)).trans
-  exact (mul_le_mul_of_nonneg_left (A.estimate x y) h0).trans_eq (by ring)
+  change ‖M.act (M.signedSymbol ν t) (A.N x y) -
+    M.act (M.signedSymbol ν s) (A.N x y)‖ ≤ c t * A.D * ‖(x : M.X)‖ * ‖(y : M.X)‖
+  exact (M.act_diff _ _ h0 hb (A.N x y)).trans
+    ((mul_le_mul_of_nonneg_left (A.estimate x y) h0).trans_eq (by ring))
 
 def kernel : CXCore.HeatKernel ν where
   B := M.window
   D := A.D
   pos := A.pos
-  P := A.P ν
+  P := A.windowP ν
   continuous := A.P_continuous ν
   multiplier := A.P_majorant ν
 

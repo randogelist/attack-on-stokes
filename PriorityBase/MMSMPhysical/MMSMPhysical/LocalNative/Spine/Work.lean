@@ -37,6 +37,8 @@ theorem ScalarMode.trace_energy {T : ℝ} (ν ρ a : ℝ) (f : ℝ → ℝ)
       ∫ s in (0 : ℝ)..T, 2 * ((b * f s) * v s) - 2 * (ν * ρ^2) * v s^2 := by
     apply intervalIntegral.integral_congr
     intro t _
+    change 2 * (b * v t * f t) - 2 * ν * ((b * v t) ^ 2 - v t ^ 2) =
+      2 * (b * f t * v t) - 2 * (ν * ρ ^ 2) * v t ^ 2
     rw [mul_pow b, hb]
     ring
   change v T ^ 2 + 2 * (ν * ρ^2) * (∫ t in (0 : ℝ)..T, v t ^ 2) =
@@ -52,6 +54,7 @@ variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSp
 def work (ν : MMSM.RealViscosity) (J : V →L[ℝ] V) (z g : ℝ → V) (t : ℝ) : ℝ :=
   2 * ⟪z t, g t⟫_ℝ - 2 * ν.val * (‖z t‖ ^ 2 - ‖J (z t)‖ ^ 2)
 
+omit [CompleteSpace V] in
 theorem work_integrable (ν : MMSM.RealViscosity) (J : V →L[ℝ] V)
     {h : ℝ} (z : Forcing V h) (x : GraphState V h) :
     IntervalIntegrable (work ν J z (GraphState.raw ν x)) volume 0 (slabLength h) := by

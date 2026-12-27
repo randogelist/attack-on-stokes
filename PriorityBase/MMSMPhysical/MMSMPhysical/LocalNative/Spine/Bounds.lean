@@ -161,7 +161,9 @@ theorem KineticCalculus.energy_antitone (K : KineticCalculus u p H)
       inner ℝ (K.U t) (ν • K.L t) at he
     rw [inner_add_right, inner_add_right, K.transport_work t ht, K.pressure_work t ht,
       add_zero, add_zero, real_inner_smul_right] at he
-    rw [(K.derivative t ht).norm_sq.deriv, he]
+    change deriv (fun s : ℝ => ‖K.U s‖ ^ 2) t ≤ 0
+    rw [(K.derivative t ht).norm_sq.deriv]
+    first | rw [he] | rw [real_inner_comm, he]
     exact mul_nonpos_of_nonneg_of_nonpos (by norm_num)
       (mul_nonpos_of_nonneg_of_nonpos hν.le (K.diffusion_work t ht))
 
@@ -194,24 +196,42 @@ structure WholeCalculus : Prop where
     (∀ t ∈ Ico (0 : ℝ) H, MemLp (p t) 2 volume) →
     Nonempty (KineticCalculus u p H)
 
+/-- Keep the pressure abstract during restriction to a time slice, so the
+smoothness argument does not unfold the inverse Fourier integral. -/
+private theorem replace_pressure {q : Euclidean.Pressure d} (hH : 0 < H)
+    (sol : Euclidean.Evolution ν a u p (ENNReal.ofReal H)) :
+    ContDiffOn ℝ ∞ (fun z : ℝ × Euclidean.Space d => q z.1 z.2)
+      {z | Euclidean.Active (ENNReal.ofReal H) z.1} →
+    (∀ t ∈ Ico (0 : ℝ) H, SamePressureTests (p t) (q t)) →
+    Euclidean.Evolution ν a u q (ENNReal.ofReal H) := by
+  intro hs hq
+  refine ⟨sol.positive, sol.velocity_smooth, hs, sol.initial, sol.solenoidal,
+    ?_, sol.finite_slices, sol.sobolev_windows, sol.energy_bound⟩
+  intro t ht x
+  have hm : t ∈ Ico (0 : ℝ) H := ⟨ht.1, (ENNReal.ofReal_lt_ofReal_iff hH).mp ht.2⟩
+  have hc : ContDiff ℝ ∞ (fun x : Euclidean.Space d => (t,x)) :=
+    contDiff_const.prodMk contDiff_id
+  have hp : ContDiff ℝ ∞ (p t) := sol.pressure_smooth.comp_contDiff hc (fun _ => ht)
+  have hg : ContDiff ℝ ∞ (q t) := hs.comp_contDiff hc (fun _ => ht)
+  rw [← gradient_eq_of_tests hp hg (hq t hm)]
+  exact sol.equation t ht x
+
+private theorem real_part_mem_two {f : Euclidean.Space d → ℂ}
+    (hf : MemLp f 2 volume) : MemLp (fun x => (f x).re) 2 volume :=
+  Complex.reCLM.comp_memLp' hf
+
 theorem whole_normalize (W : WholeCalculus) (hd : 2 ≤ d) (hν : 0 < ν) (hH : 0 < H)
     (sol : Euclidean.Evolution ν a u p (ENNReal.ofReal H)) :
     Euclidean.Evolution ν a u (recoveredPressure u) (ENNReal.ofReal H) ∧
       ∀ t ∈ Ico (0 : ℝ) H, MemLp (recoveredPressure u t) 2 volume := by
-  obtain ⟨hs, hq⟩ := W.reconstruction hd hν hH sol
-  refine ⟨⟨sol.positive, sol.velocity_smooth, hs, sol.initial, sol.solenoidal,
-    ?_, sol.finite_slices, sol.sobolev_windows, sol.energy_bound⟩, ?_⟩
-  · intro t ht x
-    have hm : t ∈ Ico (0 : ℝ) H := ⟨ht.1, (ENNReal.ofReal_lt_ofReal_iff hH).mp ht.2⟩
-    have hc : ContDiff ℝ ∞ (fun x : Euclidean.Space d => (t,x)) :=
-      contDiff_const.prodMk contDiff_id
-    have hp : ContDiff ℝ ∞ (p t) := sol.pressure_smooth.comp_contDiff hc (fun _ => ht)
-    have hg : ContDiff ℝ ∞ (recoveredPressure u t) := hs.comp_contDiff hc (fun _ => ht)
-    rw [← gradient_eq_of_tests hp hg (hq t hm).2.2]
-    exact sol.equation t ht x
-  · intro t ht
-    obtain ⟨hi, hmem, _⟩ := hq t ht
-    exact Complex.reCLM.comp_memLp' (inverse_mem_two _ hi hmem)
+  have h := W.reconstruction hd hν hH sol
+  refine ⟨replace_pressure (q := recoveredPressure u) hH sol h.1
+    (fun t ht => (h.2 t ht).2.2), ?_⟩
+  intro t ht
+  have hs := h.2 t ht
+  unfold recoveredPressure
+  exact real_part_mem_two (f := 𝓕⁻ (pressureModes (u t)))
+    (inverse_mem_two (pressureModes (u t)) hs.1 hs.2.1)
 
 theorem normalize (W : WholeCalculus) :
     ∀ i ν a (H : ℝ), 0 < H → ∀ u p, Solves i ν a u p H →

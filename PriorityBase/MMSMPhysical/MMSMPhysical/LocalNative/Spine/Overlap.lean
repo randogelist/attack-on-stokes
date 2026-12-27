@@ -93,24 +93,18 @@ theorem Fixed.restrict {A : Heat i ν} {b : SpaceField i} {δ : ℝ} {x : Traj A
       change δ * (c.val * t.val) * z^4 = _
       rw [mul_assoc δ c.val t.val]
     rw [he]
-    <;> rfl
+    rfl
 
-private theorem quadratic_diff {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Q : E →L[ℝ] E →L[ℝ] E) (a x y : E) :
-    (a + Q x x) - (a + Q y y) = Q (x - y) x + Q y (x - y) := by
-  simp only [map_sub, sub_apply]
-  abel
-
-theorem Fixed.short_unique {A : Heat i ν} {b : SpaceField i} {h : ℝ} {x y : Traj A}
-    (hx : Fixed A b h x) (hy : Fixed A b h y)
-    (small : ‖A.toHeatKernel.Q h‖ * (‖x‖ + ‖y‖) < 1) : x = y := by
-  unfold Fixed at hx hy
-  let Q := A.toHeatKernel.Q h
-  have diff : x - y = (show Traj A from Q (x-y) x + Q y (x-y)) := by
-    calc
-      x - y = (A.free h b + (show Traj A from Q x x)) -
-          (A.free h b + (show Traj A from Q y y)) := congrArg₂ (· - ·) hx hy
-      _ = _ := quadratic_diff Q (A.free h b) x y
+/-- Keep the subtraction and the op-norm calculation on a single space.
+Only the final application specializes the argument to the window. -/
+private theorem quadratic_unique {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Q : E →L[ℝ] E →L[ℝ] E) (a x y : E)
+    (hx : x = a + Q x x) (hy : y = a + Q y y)
+    (small : ‖Q‖ * (‖x‖ + ‖y‖) < 1) : x = y := by
+  have diff : x - y = Q (x-y) x + Q y (x-y) := by
+    refine (congrArg₂ (fun u v : E => u - v) hx hy).trans ?_
+    simp only [map_sub, sub_apply]
+    abel
   have est : ‖x-y‖ ≤ ‖Q‖ * (‖x‖ + ‖y‖) * ‖x-y‖ := by
     calc
       _ = ‖Q (x-y) x + Q y (x-y)‖ := congrArg norm diff
@@ -124,6 +118,12 @@ theorem Fixed.short_unique {A : Heat i ν} {b : SpaceField i} {h : ℝ} {x y : T
   have e := mul_lt_mul_of_pos_right small hlt
   rw [one_mul] at e
   exact (not_lt_of_ge est) e
+
+theorem Fixed.short_unique {A : Heat i ν} {b : SpaceField i} {h : ℝ} {x y : Traj A}
+    (hx : Fixed A b h x) (hy : Fixed A b h y)
+    (small : ‖A.toHeatKernel.Q h‖ * (‖x‖ + ‖y‖) < 1) : x = y :=
+  quadratic_unique (E := A.toHeatKernel.space.X) (A.toHeatKernel.Q h)
+    (A.free h b) x y hx hy small
 
 def clock (s δ t : ℝ) : UnitTime := Set.projIcc 0 1 zero_le_one ((t-s)/δ)
 

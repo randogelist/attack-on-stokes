@@ -88,6 +88,7 @@ private def includeFour (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ
     (h : ℝ) : Lp V 4 (slabMeasure h) →L[ℝ] Forcing V h :=
   (ContinuousLinearMap.lsmul ℝ ℝ (E := V)).holderL (slabMeasure h) 4 4 2 (ones h)
 
+omit [CompleteSpace V] in
 private theorem includeFour_ae (y : Lp V 4 (slabMeasure h)) :
     (includeFour V h y : ℝ → V) =ᵐ[slabMeasure h] y := by
   have ho : (ones h : ℝ → ℝ) =ᵐ[slabMeasure h] fun _ => (1 : ℝ) :=
@@ -96,6 +97,7 @@ private theorem includeFour_ae (y : Lp V 4 (slabMeasure h)) :
     (r := 2) (ones h) y, ho] with t ht ht'
   exact ht.trans (show ones h t • y t = y t by rw [ht', one_smul])
 
+omit [CompleteSpace V] in
 private theorem includeFour_inj (h : ℝ) : Function.Injective (includeFour V h) := by
   intro y z e
   apply Lp.ext
@@ -113,13 +115,16 @@ theorem mid_mem (x : GraphState V h) :
     (G.M.comp_memLp (G.upper h x)).1
   have hi := ((Lp.memLp (G.upper h x)).integrable_norm_pow (p := 2) (by decide)).const_mul C
   have hi' : Integrable (fun t => ‖G.M (G.upper h x t)‖ ^ 4) (slabMeasure h) := by
-    apply hi.mono' (hm.norm.pow 4)
+    have hm4 : AEStronglyMeasurable (fun t => ‖G.M (G.upper h x t)‖ ^ 4) (slabMeasure h) :=
+      hm.norm.pow 4
+    refine hi.mono' hm4 ?_
     filter_upwards [G.lower_eq h x,
       ae_restrict_mem (μ := volume) (measurableSet_Icc (a := 0) (b := slabLength h))]
       with t hl ht
     have hbound : ‖G.J (G.upper h x t)‖ ^ 2 ≤ C := by
       rw [← hl]
       exact hC ⟨t, ht, rfl⟩
+    change ‖‖G.M (G.upper h x t)‖ ^ 4‖ ≤ C * ‖G.upper h x t‖ ^ 2
     rw [Real.norm_of_nonneg (by positivity : 0 ≤ ‖G.M (G.upper h x t)‖ ^ 4)]
     calc
       _ = (‖G.M (G.upper h x t)‖ ^ 2) ^ 2 := by ring
@@ -244,13 +249,31 @@ theorem domination (x : GraphState V h) :
   apply (pow_le_pow_left₀ (bot_le : (0 : ℝ≥0∞) ≤ _) (G.charge_le (G.upper h x t)) 2).trans_eq
   rw [← ENNReal.ofReal_pow (sq_nonneg _), ← pow_mul]
 
+/- Unpack the two product projections before using the evolution law.
+This keeps definitional reduction of L² representatives out of causality. -/
+omit [CompleteSpace V] in
+private theorem cut_initial (hr : 0 < r) (le : r ≤ h) (x : GraphState V h) :
+    (restrictState hr le x).fst = x.fst := rfl
+
+omit [CompleteSpace V] in
+private theorem cut_force (hr : 0 < r) (le : r ≤ h) (x : GraphState V h) :
+    (restrictState hr le x).snd = restrictForce hr le x.snd := rfl
+
+omit [CompleteSpace V] in
+private theorem cut_raw (ν : MMSM.RealViscosity) (hr : 0 < r) (le : r ≤ h)
+    (x : GraphState V h) :
+    GraphState.raw ν (restrictState hr le x) =ᵐ[slabMeasure r] GraphState.raw ν x := by
+  filter_upwards [restrictForce_ae hr le x.snd] with s hs
+  simp only [GraphState.raw, cut_force hr le x, hs]
+
 theorem lower_restrict (hr : 0 < r) (le : r ≤ h) (x : GraphState V h)
     (t : ℝ) (ht : t ∈ Icc 0 r) : G.lower (restrictState hr le x) t = G.lower x t := by
-  apply G.local_eq _ _ _ t ht.1
   have H : volume.restrict (Icc 0 t) ≤ slabMeasure r :=
     Measure.restrict_mono (Icc_subset_Icc_right (ht.2.trans_eq (length_eq hr).symm)) le_rfl
-  filter_upwards [ae_mono H (restrictForce_ae hr le x.snd)] with s hs
-  exact congrArg (fun z : V => Real.sqrt ν.val • z) hs
+  unfold lower
+  rw [cut_initial hr le x]
+  exact G.local_eq x.fst (GraphState.raw ν (restrictState hr le x)) (GraphState.raw ν x)
+    t ht.1 (ae_mono H (cut_raw ν hr le x))
 
 theorem middle_restrict (hr : 0 < r) (le : r ≤ h) (x : GraphState V h) :
     ∀ᵐ t ∂slabMeasure r, G.middle r (restrictState hr le x) t = G.middle h x t := by
