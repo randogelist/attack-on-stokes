@@ -40,7 +40,9 @@ theorem exponent_bound (h : Fin d → ℝ) (k : Ω) :
       intro j _
       rw [norm_mul]
       exact mul_le_mul (hc j) (norm_le_pi_norm h j) (norm_nonneg _) (M.bessel_pos k).le
-    _ = _ := by simp <;> ring
+    _ = _ := by
+      simp
+      ring
 
 def reduced (M : Chart d Ω) (h : Fin d → ℝ) (k : Ω) : ℂ :=
   exponent M h k / (M.bessel k : ℂ)
@@ -53,7 +55,7 @@ theorem reduced_symm (h : Fin d → ℝ) (k : Ω) :
     simpa [wave] using H
   simp [reduced,exponent,Chart.bessel,M.even,he,neg_mul,Finset.sum_neg_distrib]
 
-def reduced_mem (P : ProductFacts M) (h : Fin d → ℝ) : MemLp (reduced M h) ∞ M.μ := by
+theorem reduced_mem (P : ProductFacts M) (h : Fin d → ℝ) : MemLp (reduced M h) ∞ M.μ := by
   have hm (j : Fin d) : Measurable (fun k => M.k k j) := by
     have H := Complex.continuous_re.measurable.comp
       ((PiLp.continuous_apply 2 (fun _ : Fin d => ℂ) j).measurable.comp P.measurable)
@@ -192,8 +194,9 @@ theorem orbit_deriv (hx : x ∈ M.smoothCore) (a : Fin d → ℝ) :
   intro ε hε
   let c : ℝ := 3 * (d : ℝ)^2 * ‖M.higher 2 x‖
   have hc : Tendsto (fun h : Fin d → ℝ => c * ‖h‖) (𝓝 0) (𝓝 0) := by
-    simpa using (continuous_const.mul continuous_norm :
-      Continuous (fun h : Fin d → ℝ => c * ‖h‖)).tendsto 0
+    have hcont : Continuous (fun h : Fin d → ℝ => c * ‖h‖) :=
+      continuous_const.mul continuous_norm
+    simpa only [norm_zero, mul_zero] using hcont.tendsto 0
   filter_upwards [hc.eventually_lt_const hε] with h hh
   apply (remainder_bound P hx a h).trans
   calc
@@ -214,7 +217,8 @@ theorem finite_order (n : ℕ) (x : M.X) (hx : x ∈ M.smoothCore) :
       have he : (fun a => fderiv ℝ (fun b => op P b x) a h) =
           fun a => op P a (tangent P hx h) := by
         funext a
-        rw [(orbit_deriv P hx a).fderiv] <;> rfl
+        rw [(orbit_deriv P hx a).fderiv]
+        rfl
       rw [he]
       exact ih _ (first_core P hx h)
 
