@@ -14,14 +14,13 @@ set_option backward.isDefEq.respectTransparency false
 namespace MMSMPhysical.LocalNative.Deterministic
 variable {d : ℕ} {Ω : Type} [MeasurableSpace Ω] [AddCommGroup Ω]
 
-open ProductIntegral
-
 private theorem from_growth (M : Chart d Ω) (hd : 2 ≤ d)
     [MeasurableAdd₂ Ω] [MeasurableNeg Ω] [SFinite M.μ]
     [M.μ.IsAddRightInvariant] [M.μ.IsAddLeftInvariant] [M.μ.IsNegInvariant]
     (hm : Measurable (wave M)) (ha : ∀ z w, wave M (z+w) = wave M z + wave M w)
     (hr : ∀ z, ‖wave M z‖ = M.ρ z)
-    (g : Growth M.μ M.ρ d) (b : Growth M.μ M.bessel d) : ProductFacts M := by
+    (g : ProductIntegral.Growth M.μ M.ρ d)
+    (b : ProductIntegral.Growth M.μ M.bessel d) : ProductFacts M := by
   have hb : Measurable M.bessel := by
     have h := M.meas
     unfold Chart.bessel
@@ -35,7 +34,7 @@ private theorem from_growth (M : Chart d Ω) (hd : 2 ≤ d)
     b.moment hb hp 1 (d-1) le_rfl (by omega) (by omega)⟩
 
 private theorem angle_growth (d : ℕ) (hd : 2 ≤ d) (f : Euclidean.Space d → ℝ)
-    (h : ∀ w, ‖w‖ ≤ f w) : Growth (angular d).μ f d := by
+    (h : ∀ w, ‖w‖ ≤ f w) : ProductIntegral.Growth (angular d).μ f d := by
   letI : Nonempty (Fin d) := ⟨⟨0,by omega⟩⟩
   let c := Real.sqrt Real.pi ^ d / Real.Gamma ((d : ℝ)/2 + 1)
   let a := Euclidean.inverseVolumeFactor d
@@ -49,10 +48,10 @@ private theorem angle_growth (d : ℕ) (hd : 2 ≤ d) (f : Euclidean.Space d →
     exact (h w).trans hw.2
   apply (measure_mono sub).trans
   change (ENNReal.ofReal a • (volume : Measure (Euclidean.Space d))) (Metric.closedBall 0 t) ≤ _
-  rw [Measure.smul_apply, smul_eq_mul, EuclideanSpace.volume_closedBall, Fintype.card_fin,
+  rw [Measure.smul_apply, smul_eq_mul, EuclideanSpace.volume_closedBall (Fin d), Fintype.card_fin,
     ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hv, ENNReal.ofReal_pow ht.le]
   dsimp only [v,c]
-  exact le_of_eq (by ring)
+  exact le_of_eq (by ac_rfl)
 
 theorem angular_productFacts (d : ℕ) (hd : 2 ≤ d) : ProductFacts (angular d) := by
   letI : SFinite (angular d).μ := by
@@ -116,7 +115,7 @@ private theorem lattice_gap (w : Mode d) (h : 0 < (lattice d).ρ w) : 1 ≤ (lat
 
 private theorem lattice_growth (d : ℕ) (f : Mode d → ℝ)
     (hs : ∀ w, (lattice d).ρ w ≤ f w) (hg : ∀ w, 0 < f w → 1 ≤ f w) :
-    Growth (lattice d).μ f d := by
+    ProductIntegral.Growth (lattice d).μ f d := by
   refine ⟨(3:ℝ)^d, by positivity, ?_⟩
   intro t ht
   by_cases ht' : 1 ≤ t
