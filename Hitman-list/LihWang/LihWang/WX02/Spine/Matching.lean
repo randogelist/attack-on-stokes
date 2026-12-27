@@ -73,10 +73,11 @@ theorem line_masses (A : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :
         simpa using Finset.card_le_card (Finset.subset_univ s)
       have hm : s.card ∈ range (n + 1) := mem_range.mpr (by omega)
       rw [Finset.sum_eq_single_of_mem s.card hm]
-      · simp only [if_pos rfl, Finset.prod_mul_distrib, Finset.prod_const,
+      · rw [if_pos (show s.card = s.card from rfl)]
+        simp only [Finset.prod_mul_distrib, Finset.prod_const,
           Finset.card_sdiff_of_subset (Finset.subset_univ s), Finset.card_univ,
           Fintype.card_fin]
-        <;> ring
+        ring
       · intro k _ hne
         rw [if_neg hne, zero_mul]
 
