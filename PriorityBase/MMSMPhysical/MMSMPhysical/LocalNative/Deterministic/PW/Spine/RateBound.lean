@@ -15,6 +15,17 @@ variable {M : Chart d Ω}
 
 namespace RateProof
 
+-- Take the operator norms before specializing to the chart's L² subspace.
+private theorem linear_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : E →L[ℝ] E) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x : E, ‖A x‖ ≤ K * ‖x‖ :=
+  ⟨‖A‖, A.opNorm_nonneg, fun x => A.le_opNorm x⟩
+
+private theorem bilinear_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (A : E →L[ℝ] E →L[ℝ] E) :
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ x y : E, ‖A x y‖ ≤ K * ‖x‖ * ‖y‖ :=
+  ⟨‖A‖, A.opNorm_nonneg, fun x y => A.le_opNorm₂ x y⟩
+
 def boundedClass (M : Chart d Ω) (I : Set ℝ) : Regularity M I where
   valid u := ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ I, ‖u t‖ ≤ C
   congr := by
@@ -35,14 +46,16 @@ def boundedClass (M : Chart d Ω) (I : Set ℝ) : Regularity M I where
     exact mul_le_mul_of_nonneg_left (h t ht) (norm_nonneg _)
   linear := by
     rintro A u ⟨C, hC, h⟩
-    exact ⟨‖A‖*C, mul_nonneg (norm_nonneg _) hC, fun t ht =>
-      (A.le_opNorm _).trans (mul_le_mul_of_nonneg_left (h t ht) (norm_nonneg _))⟩
+    obtain ⟨K, hK, bound⟩ := linear_bound (E := M.X) A
+    exact ⟨K*C, mul_nonneg hK hC, fun t ht =>
+      (bound (u t)).trans (mul_le_mul_of_nonneg_left (h t ht) hK)⟩
   bilinear := by
     rintro A u v ⟨C, hC, h⟩ ⟨D, hD, k⟩
-    refine ⟨‖A‖*C*D, by positivity, fun t ht => ?_⟩
-    exact (A.le_opNorm₂ _ _).trans (mul_le_mul
-      (mul_le_mul_of_nonneg_left (h t ht) (norm_nonneg _)) (k t ht)
-      (norm_nonneg _) (mul_nonneg (norm_nonneg _) hC))
+    obtain ⟨K, hK, bound⟩ := bilinear_bound (E := M.X) A
+    refine ⟨K*C*D, mul_nonneg (mul_nonneg hK hC) hD, fun t ht => ?_⟩
+    exact (bound (u t) (v t)).trans (mul_le_mul
+      (mul_le_mul_of_nonneg_left (h t ht) hK) (k t ht)
+      (norm_nonneg (v t)) (mul_nonneg hK hC))
 
 end RateProof
 
