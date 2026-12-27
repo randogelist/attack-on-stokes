@@ -24,7 +24,7 @@ variable {d : ℕ}
 namespace PeriodicReadout
 open AttackOnStokes.Bridges.D2_TORUS
 open PW.TorusPolarization
-local notation "V" => (lattice d).X
+local notation "V" => Chart.X (lattice d)
 
 private def weight (k : Mode d) : ℝ :=
   (Real.sqrt ((lattice d).bessel k ^ d))⁻¹ * ((lattice d).bessel k)⁻¹

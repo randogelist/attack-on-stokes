@@ -22,7 +22,7 @@ namespace MMSMPhysical.LocalNative.Deterministic.PW
 open AttackOnStokes.Bridges.EuclideanSobolev
 variable {d : ℕ}
 local notation "X" => Space d
-local notation "V" => (angular d).X
+local notation "V" => Chart.X (angular d)
 
 namespace Quadratic
 open AngularEvaluation Pairing
@@ -49,7 +49,7 @@ theorem cauchy (a b : Scalar d) :
       rw [L2.inner_def]
       apply integral_congr_ae
       filter_upwards [he a,he b] with s ha hb
-      simp [ha,hb,norm_mul,RCLike.inner_apply,mul_comm]
+      simp [ha,hb,RCLike.inner_apply,mul_comm]
     _ ≤ ‖N a‖ * ‖N b‖ := (le_abs_self _).trans (abs_real_inner_le_norm _ _)
     _ ≤ _ := mul_le_mul (hn a) (hn b) (norm_nonneg _) (norm_nonneg _)
 
@@ -124,9 +124,9 @@ theorem value_le (i j : Fin d) (x y : V) :
       (dominated i j x y)).trans ?_
     rw [he]
     exact mul_le_mul (estimate i x) (estimate j y) (integral_nonneg (fun _ => norm_nonneg _))
-      (by unfold cost; positivity)
+      (mul_nonneg (mul_nonneg (norm_nonneg (kernel d)) (coord i).opNorm_nonneg) (norm_nonneg x))
   refine (Complex.reCLM.le_opNorm _).trans
-    ((mul_le_mul_of_nonneg_left hb (norm_nonneg _)).trans (le_of_eq ?_))
+    ((mul_le_mul_of_nonneg_left hb Complex.reCLM.opNorm_nonneg).trans (le_of_eq ?_))
   ring
 
 theorem combine (i : Fin d) (c : ℝ) (x u : V) :

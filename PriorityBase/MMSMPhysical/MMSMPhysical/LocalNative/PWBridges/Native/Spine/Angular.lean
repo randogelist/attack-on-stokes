@@ -143,7 +143,7 @@ theorem evaluator_spec (hd : 2 ≤ d) {z : (angular d).X} (hz : z ∈ (angular d
   exact extract_spec hd hz x
 
 local notation "X" => Space d
-local notation "V" => (angular d).X
+local notation "V" => Chart.X (angular d)
 
 def input (i : Fin d) (x : V) (k : X) : ℂ := kernel d k * coord i x k
 
@@ -225,9 +225,9 @@ theorem value_le (i j : Fin d) (x y : V) :
       (dominated i j x y)).trans ?_
     rw [he]
     exact mul_le_mul (estimate i x) (estimate j y) (integral_nonneg (fun _ => norm_nonneg _))
-      (by unfold cost; positivity)
+      (mul_nonneg (mul_nonneg (norm_nonneg (kernel d)) (coord i).opNorm_nonneg) (norm_nonneg x))
   refine (Complex.reCLM.le_opNorm _).trans
-    ((mul_le_mul_of_nonneg_left hb (norm_nonneg _)).trans (le_of_eq ?_))
+    ((mul_le_mul_of_nonneg_left hb Complex.reCLM.opNorm_nonneg).trans (le_of_eq ?_))
   ring
 
 theorem combine (i : Fin d) (c : ℝ) (x u : V) :
