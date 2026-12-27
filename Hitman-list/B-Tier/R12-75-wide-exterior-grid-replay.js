@@ -1,0 +1,3 @@
+// R12 Gold partition exact closed interval grid; no floating point inequalities.
+function chk(M0,C,J){let M=BigInt(M0),S=10n**12n,c=280000000000n,max={num:0n,den:1n,a:0};for(let a=50;a<100*C;a++){let sum=0n;for(let j=1;j<=J;j++){let t=BigInt(Math.min(Math.max(100*j,a),a+1)),num=BigInt(j)*100n*t**BigInt(j)*2n*(M-1n)*S,den=(100n+t)**BigInt(j+1)*(2n*M-5n),U=(num+den-1n)/den;if(U>c)sum+=U-c;if(j===J&&U>=c)throw Error('tail')}let num=25n*sum*100n*(M+1n),den=4n*BigInt(a)*S*M;if(2n*num>=den)throw Error('bound '+a);if(num*max.den>max.num*den)max={num,den,a}}return [M0,C,J,max.a,max.num.toString(),max.den.toString()]}
+console.log(JSON.stringify([chk(200,20,100),chk(1000,30,100),chk(10000,40,120)]));
