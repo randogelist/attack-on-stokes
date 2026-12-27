@@ -67,7 +67,8 @@ theorem gain_off {l s : ℕ} (h : s ≠ l) : gain (shellRatio l s) ≤ qCell := 
       rw [div_le_div_iff₀ (by positivity) (by norm_num), one_mul, ← pow_succ]
       exact pow_le_pow_right₀ (by norm_num) h
     have hc : gain (shellRatio l s) ≤ gain (1/4) := compare_gain (by norm_num) (by linarith)
-    rw [gain (1/4), show (1:ℝ)-1/4 = 3/4 by norm_num] at hc
+    unfold gain at hc ⊢
+    rw [show (1:ℝ)-1/4 = 3/4 by norm_num] at hc
     unfold qCell
     linarith
   · have hx : 4 ≤ shellRatio l s := by

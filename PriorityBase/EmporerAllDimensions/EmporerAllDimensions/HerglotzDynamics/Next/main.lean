@@ -46,6 +46,29 @@ theorem CELL_CLASS_DIFFERENCE (C : DiskCertificates) {A T : RankClasses}
         if A.P ≠ T.P ∧ T.P = A.N then 2 else 0 :=
   intermediate_gap V W (cell_observation C (verifierOutput R) m) hsub hsame
 
+/-- For the arithmetic sector the same data feed both the finite
+rational checks and the explicit heat observation. The search index
+enumerates candidates, with no machine complexity claim. -/
+theorem POLYGON_CELL_TEST (P : PolygonFamily) {A : RankClasses}
+    {R : ℕ → Bool} (V : VerifierData A R) (m : ℕ) :
+    let D := cellKernel.observe P.search.rows (verifierOutput R)
+    ((∀ j i n h, (P.input j i n h).check n h = false) ↔
+      sample (chart (binaryCube P.search.record)) = 0) ∧
+    ((∀ j i n h, (P.input j i n h).check n h = false) ↔
+      finiteObservationValue A D m = 0) ∧
+    (tailObservationValue A D m - finiteObservationValue A D m =
+      if A.P = A.N then 0 else 2) := by
+  let D := cellKernel.observe P.search.rows (verifierOutput R)
+  have he : P.search.allLine ↔ ∀ j i n h, (P.input j i n h).check n h = false :=
+    polygon_family_iff P
+  have H : ObservationData P.search.flags (verifierOutput R) D m :=
+    cellKernel.observation_data P.search.rows_mono P.search.stabilizes cell_decay _ _
+  refine ⟨he.symm.trans P.search.line_iff_sample, ?_, observation_gap V H⟩
+  change _ ↔ finiteObservationValue A D m = 0
+  rw [finite_observation_eq A H, badFlag_eq_zero_iff]
+  exact he.symm.trans P.search.flags_iff
+
+#print axioms POLYGON_CELL_TEST
 #print axioms DiskCertificates.running_eventually
 #print axioms DiskCertificates.rows_mono
 #print axioms Winding.error_decay
