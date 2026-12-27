@@ -56,8 +56,8 @@ theorem tower_of_orbit {p : PhaseFacts P ν δ} (h : LaplaceRule p)
   intro t
   change (M.lower (v t)).val =ᵐ[M.μ] _
   filter_upwards [M.lower_ae (v t),hv t] with k hk hl
-  rw [hk,hl,Chart.higherRaw,Chart.higherRaw,smul_smul,pow_succ,
-    inv_mul_cancel_right₀ (M.bessel_pos k).ne']
+  rw [hk, hl, Chart.higherRaw, Chart.higherRaw, smul_smul, pow_succ',
+    ← mul_assoc, inv_mul_cancel₀ (M.bessel_pos k).ne', one_mul]
 
 theorem upper_of_tower (hd : 2 ≤ d) {x y : Paths M} (hx : thetaPath M y = x)
     (hy : Tower M y) :
@@ -72,7 +72,8 @@ theorem upper_of_tower (hd : 2 ≤ d) {x y : Paths M} (hx : thetaPath M y = x)
   have hb (t : UnitTime) : bridge M (M.half (v t)) = x t := by
     rw [← theta_half M (by omega)]
     change theta M (M.lower (v t)) = _
-    rw [he,← hx] <;> rfl
+    rw [he, ← hx]
+    rfl
   have hr (t : UnitTime) : M.raise (x t) = M.half (v t) := by rw [← hb,raise_bridge]
   have ho (m : ℕ) : ∃ w : Paths M,
       ∀ t, (w t).val =ᵐ[M.μ] M.higherRaw m (M.raise (x t)) := by
