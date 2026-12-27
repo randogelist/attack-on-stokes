@@ -9,6 +9,7 @@ namespace CanonicalURH
 
 open EmporerAllDimensions.HerglotzDynamics
 open EmporerAllDimensions.HerglotzDynamics.Cross
+open EmporerAllDimensions.HerglotzDynamics.Cross.Next
 open scoped Classical
 
 variable {C : Set ℂ}

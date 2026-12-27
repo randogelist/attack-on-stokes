@@ -1,3 +1,4 @@
+import CanonicalURH.Spine.Normalization
 import CanonicalURH.Spine.Conditional
 import CanonicalURH.Spine.Contract
 import CanonicalURH.Spine.Langlands
@@ -160,4 +161,29 @@ theorem REALIZED_URH {A : LiftData D} (r : URH.Langlands.Realization R A) (t : �
 #print axioms Registry.realized_gap_iff
 #print axioms CONDITIONAL_URH
 #print axioms REALIZED_URH
+end CanonicalURH
+
+namespace CanonicalURH
+variable {D : Type*} (R : Registry D)
+
+/-- Both single-time tests permit the nowhere-vanishing factor of BX08. -/
+theorem NORMALIZED_URH (laws : R.UnitTranslations) (t : ℕ) :
+    (R.ClassicalData → R.ClassicalTotal → R.LocalProducts →
+      (URH.Canonical R ↔ URH.Herglotz.energy (R.zeros .cusp) t < 1)) ∧
+    (∀ A : LiftData D, URH.Langlands.Realization R A →
+      (URH.Canonical R ↔ URH.Herglotz.energy (R.zeros .cusp) t < 1)) := by
+  constructor
+  · intro p c products
+    exact (R.local_cusp_iff p c products).trans
+      (line_iff_energy_gap (R.project_unit c laws) t)
+  · intro A r
+    have c : R.ClassicalTotal := fun d _ => R.realized_total r d
+    exact (R.realized_cusp_iff r).trans
+      (line_iff_energy_gap (R.project_unit c laws) t)
+
+#print axioms Registry.UnitTranslations
+#print axioms Registry.exact_to_unit
+#print axioms Registry.translated_unit
+#print axioms Registry.project_unit
+#print axioms NORMALIZED_URH
 end CanonicalURH
