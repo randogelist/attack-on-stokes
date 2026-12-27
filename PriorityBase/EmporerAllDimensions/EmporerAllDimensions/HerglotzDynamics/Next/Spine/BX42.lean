@@ -50,7 +50,7 @@ theorem line_iff_origin (D : LocationData) (hi : IncreasingTests D.rows) :
     unfold origin basePoint
     rw [show frame D.rows 0 = fun _ => false from funext h]
   · intro h n
-    exact congrFun (sample_separates (frame D.rows 0) (fun _ => false) (congrArg sample h)) n
+    exact congrFun (sample_separates (x := frame D.rows 0) (y := fun _ => false) (congrArg sample h)) n
 
 theorem failed_site_bound {b : Tests} {k j : ℕ} (h : b j (k + 1) = true) :
     (1/4 : ℝ) ^ Nat.pair k j ≤ sample (origin b) := by
@@ -79,7 +79,7 @@ theorem projection_contracts (w : ℕ → Bool) : ‖B.proj w‖ ≤ 1 := by
     rw [B.select]
     split
     · exact le_rfl
-    · simp [sq_nonneg]
+    · simp
   nlinarith [norm_nonneg z, norm_nonneg (B.proj w z)]
 
 theorem projection_norm (w : ℕ → Bool) (hn : ¬ ∀ n, w n = false) :
@@ -124,12 +124,13 @@ theorem shellRank_visit (n k : ℕ) : shellRank (2^n * (2*k+1) - 1) = n := by
   refine le_antisymm (Nat.find_min' hex hfail) ?_
   by_contra! h
   apply Nat.find_spec hex
-  rw [Nat.sub_add_cancel hp]
-  exact dvd_mul_of_dvd_left (pow_dvd_pow 2 h) _
+  have hd : 2^(Nat.find hex+1) ∣ 2^n * (2*k+1) :=
+    dvd_mul_of_dvd_left (pow_dvd_pow 2 (Nat.succ_le_of_lt h)) _
+  exact dvd_trans hd (by rw [Nat.sub_add_cancel hp])
 
 theorem shellRank_cofinal (n m : ℕ) : ∃ l ≥ m, shellRank l = n := by
   refine ⟨_, ?_, shellRank_visit n m⟩
-  have h := Nat.mul_le_mul_right (2*m+1) (show 1 ≤ (2:ℕ)^n by positivity)
+  have h := Nat.mul_le_mul_right (2*m+1) (show 1 ≤ (2:ℕ)^n from one_le_pow₀ (by decide))
   rw [one_mul] at h
   omega
 
@@ -189,10 +190,15 @@ theorem rank_max (ε f g : ℕ → Bool) :
     refine (Set.finite_range (fun p : Bool × Bool =>
       (if p.1 then (1:ℝ) else 0) + if p.2 then 0 else 2)).subset ?_
     rintro _ ⟨i,rfl⟩
-    exact ⟨(frozen ε i, decide (f i = g i)), by simp [rankLevel, rankBit, frozen]⟩
-  obtain ⟨a,ha⟩ := finite.exists_isGreatest (Set.range_nonempty _)
-  obtain ⟨n,hn⟩ := ha.1
-  exact ⟨n,hn.trans ha.csSup_eq.symm⟩
+    exact ⟨(frozen ε i, decide (f i = g i)), by
+      cases h : ε (Nat.unpair i).2 <;> simp [rankLevel, rankBit, frozen, h]⟩
+  let u := finite.toFinset
+  have hn : u.Nonempty := ⟨rankLevel ε f g 0, finite.mem_toFinset.mpr ⟨0,rfl⟩⟩
+  have hm : IsGreatest (Set.range (rankLevel ε f g)) (u.max' hn) := by
+    refine ⟨finite.mem_toFinset.mp (Finset.max'_mem u hn), ?_⟩
+    exact fun y hy => Finset.le_max' u y (finite.mem_toFinset.mpr hy)
+  obtain ⟨n,he⟩ := hm.1
+  exact ⟨n,he.trans hm.csSup_eq.symm⟩
 
 theorem peak_tail (K : ShellKernel) {b : Tests} {ε : ℕ → Bool}
     (hi : IncreasingTests b) (hs : Stabilizes b ε) (f g : ℕ → Bool) (m : ℕ) :

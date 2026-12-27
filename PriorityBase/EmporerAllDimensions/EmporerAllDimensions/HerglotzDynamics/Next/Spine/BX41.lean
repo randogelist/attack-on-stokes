@@ -100,7 +100,10 @@ theorem stabilizes : Stabilizes A.rows A.flags := by
   · rw [flags, if_pos hx]
     obtain ⟨t, ht⟩ := hx
     filter_upwards [eventually_ge_atTop (t + 2^t)] with k hk
-    exact (A.row_iff j k).mpr ⟨t, by omega, by omega, ht⟩
+    have h₁ : t ≤ k := le_trans (Nat.le_add_right _ _) hk
+    have h₂ : 2^t ≤ k := le_trans (Nat.le_add_left _ _) hk
+    exact (A.row_iff j k).mpr ⟨t, h₁.trans (Nat.le_add_right _ _),
+      h₂.trans (Nat.le_add_right _ _), ht⟩
   · rw [flags, if_neg hx]
     apply Eventually.of_forall
     intro k

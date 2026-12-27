@@ -103,7 +103,8 @@ theorem finite_observation_eq (A : RankClasses) (H : ObservationData ε f D m) :
   have hg : IsGreatest (Set.range (fun J : ObservationWindow m => windowInf A D J))
       (badFlag ε) := by
     refine ⟨⟨I, le_antisymm (hu I) ?_⟩, ?_⟩
-    · rw [finite_window_inf A H I]
+    · change badFlag ε ≤ windowInf A D I
+      rw [finite_window_inf A H I]
       exact he.ge.trans (window_lower I _ (Finset.mem_singleton_self l))
     · rintro y ⟨J, rfl⟩
       exact hu J
