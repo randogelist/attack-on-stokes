@@ -123,6 +123,7 @@ private theorem ratio_im (hs : StableAt A F) (hz : Upper z)
       (Complex.normSq_pos.mpr hv).le
   have hu : Upper (fun a => if a = i then z a - v⁻¹ else z a) := by
     intro a
+    change 0 < (if a = i then z a - v⁻¹ else z a).im
     split_ifs
     · rw [Complex.sub_im]
       exact sub_pos.mpr (hm.trans_lt (hz a))
@@ -169,26 +170,26 @@ private theorem one_more (hp : Positive A) (hs : StableAt A F)
   let s := (stack A F u).permanent
   let b (i : Fin n) := rowD A F u i / s
   have hneg (i) (hi : rowD A F u i ≠ 0) : (v i * b i).im < 0 := by
-    rw [show v i = (A i j : ℂ) from rfl, Complex.im_ofReal_mul]
+    change ((A i j : ℂ) * b i).im < 0
+    rw [Complex.im_ofReal_mul]
     exact mul_neg_of_pos_of_neg (hp i j) (ratio_im A F u hs hu i hi)
   have ht : (∑ i, v i * b i).im < 0 := by
-    rw [Complex.im_sum]
-    refine sum_neg' ?_ ?_
-    · intro i _
-      by_cases hi : rowD A F u i = 0
-      · simp [b, hi]
-      · exact (hneg i hi).le
-    · obtain ⟨i,hi⟩ := some_row A F u hs hu hj
-      exact ⟨i, mem_univ _, hneg i hi⟩
+    obtain ⟨i,hi⟩ := some_row A F u hs hu hj
+    rw [Complex.im_sum, ← add_sum_erase univ (fun k => (v k * b k).im) (mem_univ i)]
+    refine add_neg_of_neg_of_nonpos (hneg i hi) (sum_nonpos ?_)
+    intro k _
+    by_cases hk : rowD A F u k = 0
+    · simp [b, hk]
+    · exact (hneg k hk).le
   intro hx
   rw [he] at hx
   have hzero : (∑ i, v i * b i) = 0 := by
     dsimp only [b]
-    simp only [← mul_div_assoc, ← sum_div]
+    simp only [div_eq_mul_inv, ← mul_assoc, ← sum_mul]
     rw [row_total]
     have hh : (∑ k ∈ F, (put (stack A F u) k v).permanent) = 0 :=
       sum_eq_zero (fun k hk => (free_swap A F u v hj hk).trans hx)
-    rw [hh, zero_div]
+    rw [hh, zero_mul]
   rw [hzero, Complex.zero_im] at ht
   exact lt_irrefl _ ht
 
@@ -200,7 +201,9 @@ private theorem all_free : StableAt A univ := by
     have hh (σ : Equiv.Perm (Fin n)) :
         (∏ i, stack A univ u (σ i) i) = ∏ i, u i := by
       simp only [stack, mem_univ, if_true]
-      exact Fintype.prod_equiv σ _ _ (fun _ => rfl)
+      apply Fintype.prod_equiv σ
+      intro i
+      rfl
     simp only [hh, sum_const, card_univ, nsmul_eq_mul]
   rw [h]
   refine mul_ne_zero ?_ (prod_ne_zero_iff.mpr ?_)

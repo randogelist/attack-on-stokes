@@ -33,8 +33,12 @@ def allowed (e : Edges) : Bool :=
   decide (e.length ≤ 6 ∧ ∀ a ∈ e, a / 10 < 6 ∧ a % 10 < 6)
 
 private theorem allowed_sound {e : Edges} (he : allowed e = true) : Allowed e := by
+  unfold Allowed
   unfold allowed at he
   exact of_decide_eq_true he
+
+private theorem splitAnd {a b : Bool} (h : (a && b) = true) : a = true ∧ b = true := by
+  simpa only [Bool.and_eq_true] using h
 
 structure Rule where
   row : Bool
@@ -68,7 +72,7 @@ theorem equation {q : ℕ} (hq : q < 4) {L : WordValues} (h : Relations q L)
     (s : Rule) (ok : s.valid = true) :
     (s.den q : ℝ) * L s.headWord + ∑ i ∈ s.kids q, L (s.child i) = 0 := by
   unfold valid at ok
-  obtain ⟨ht,hw⟩ := Bool.and_eq_true.mp ok
+  obtain ⟨ht,hw⟩ := splitAnd ok
   obtain ⟨hlen,hnot,hmem⟩ := of_decide_eq_true hw
   have hc : s.used.card ≤ 6 := by simpa using card_le_univ s.used
   cases hr : s.row with
@@ -154,7 +158,7 @@ def nodeOK (q i : ℕ) : Bool :=
 theorem entry {q i j : ℕ} (h : D.nodeOK q i = true) (hj : j < 40) :
     D.coeffOK q i j = true := by
   unfold nodeOK at h
-  exact List.all_eq_true.mp (Bool.and_eq_true.mp h).2 j (List.mem_range.mpr hj)
+  exact List.all_eq_true.mp (splitAnd h).2 j (List.mem_range.mpr hj)
 
 theorem leaf {q i : ℕ} (hq : q < 4) (hi : i < 40) (ok : D.nodeOK q i = true)
     (L : WordValues) :
@@ -232,7 +236,7 @@ theorem sound {q N : ℕ} (hq : q < 4) {L : WordValues} (h : Relations q L)
   intro j hj
   have hv := D.entry (good _ hi) hj
   unfold coeffOK at hv
-  exact of_decide_eq_true (Bool.and_eq_true.mp hv).1
+  exact of_decide_eq_true (splitAnd hv).1
 
 end Book
 end LihWang.WX02.SixReplay.Reduction

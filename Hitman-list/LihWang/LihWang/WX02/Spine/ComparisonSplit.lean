@@ -45,9 +45,9 @@ private theorem poly_complex (r : ℕ) (a : ℕ → ℝ) (z : ℂ) :
 private theorem factors (s : Multiset ℝ) :
     ∃ d : ℕ → ℝ, ∀ t : ℝ, (s.map (fun x => t - x)).prod =
       ∏ i ∈ range s.card, (d i + t) := by
-  induction s using Multiset.induction_on
-  · exact ⟨fun _ => 0, by simp⟩
-  · rename_i a s ih
+  induction s using Multiset.induction_on with
+  | empty => exact ⟨fun _ => 0, by simp⟩
+  | @cons a s ih =>
     obtain ⟨d,hd⟩ := ih
     let e := fun i : ℕ => if i = s.card then -a else d i
     refine ⟨e, ?_⟩
