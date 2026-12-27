@@ -1,0 +1,166 @@
+HITMAN B-TIER — ROUND 9 FINAL TARGET #100
+27 December 2026 04:45 CET cycle. Exact LTS root remains open, zero of four
+R1 steps proved on site, zero agents. Exact ID and title open PR searches
+empty; root proof/disproof paths on upstream main both 404. Original statement
+blob d777574fd753d6e66a17c66e6fd16fdb36b5276b, R1 accepted blob
+1f08301c023de2d08b3a54de46402a6357ef8e62. Read exact statement and R1;
+prior 91–100, R6–R8 derivations preserved. No new native runs, CI, lease,
+external submission, or claims of novelty. Frozen MMSM unchanged.
+Root: https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture
+Exact source: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+R1: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-birch-and-swinnerton-dyer-conjecture.R1.lean
+H1 Mordell–Weil finite generation is classical mathematical literature,
+not a new native import. H2 arbitrary-field continuation, H3 weak BSD rank
+and H4 exact trailing coefficient are still independent substantive gaps.
+
+R9-A19 — Integral Frobenius-group isogeny, arbitrary abelian kernel and
+fixed-point-free complement, including complement-primary Selmer and Sha.
+
+Extend R8-A17 odd generalized dihedral relation to ANY semidirect product
+G=A⋊H, A finite abelian of order n≥2, H finite of order m≥2 acting freely
+on the nontrivial complex characters of A. Equivalently, for each h≠1
+the endomorphism h−1 of A is invertible: fixed characters are characters
+of A/(h−1)A, and A is finite. Thus H also acts freely on nonidentity
+elements of A and m divides n−1; gcd(n,m)=1. No assumption H cyclic,
+solvable, or A cyclic for the general arithmetic transfer.
+
+R=Z[1/n], T=Σ_(a∈A)a, B=R[A]/(T). Augmentation plus quotient
+R[A]≅R⊕B, inverse (z,[x])↦x+(z−aug x)T/n for any lift x.
+The permutation module W=R[G/H] identifies with R[A], with A acting
+by multiplication and H by ring automorphisms. U=R[G/A]=R[H], A acts
+trivially. On A-invariant parts R[G]⊕R^m and W^m⊕U are both U⊕R^m.
+Complement in R[G] is B^{(H)} with diagonal multiplication by A and
+semilinear permutation H action (g·y)_h=g(y_(g^−1 h)).
+Complement in W^m is B^m, H acts diagonally by ring automorphisms.
+
+Construct explicit B-linear equivariant isomorphism V:B^m→B^{(H)}.
+Rational character orbits O of A other than the trivial character give
+idempotents e_O=n^−1Σ_a(Σ_(χ∈O)χ(a^−1))a; coefficients in (1/n)Z
+since sums rational algebraic integers. Orthogonal, sum to 1_B.
+For χ∈O of order d, factor e_O B≅R[ζ_d] by evaluation: all dth roots
+occur as image of χ, and over Q this is an isomorphism of components
+of abelian group algebra; both rings torsion-free, evaluation surjects
+because a primitive root is in the image. More concretely the inverse sends
+a polynomial in ζ_d to e_O times same polynomial in a choice a_O∈A
+with χ(a_O) primitive. Thus these inverse maps have denominator at most n
+on integral polynomial inputs. H permutes these rational orbits; on an
+orbit of components {O_1,…,O_t}, stabilizer S_i of O_i has order s=m/t,
+acts faithfully on e_(O_i)B by cyclotomic automorphisms (any kernel
+would fix a nontrivial complex character, forbidden).
+For this orbit of components choose m column elements b_(i,l)=e_(O_i) a_i^l,
+1≤i≤t, 0≤l<s, where a_i∈A evaluates to a primitive dth root on O_i.
+For EACH H orbit of rational components, assign these m elements to
+column indices j=1,…,m, then sum across the disjoint H orbits to obtain
+global elements b_j∈B. All have denominator ≤n in integral group ring.
+Define
+  (V x)_h = Σ_(j=1)^m h(b_j)x_j.
+Equivariance: (g·Vx)_h=g((Vx)_(g^−1 h))=Σ h(b_j)g(x_j)=V(g·x)_h.
+A-linearity is multiplication on both sides.
+
+At each component e_O the matrix breaks after row/column permutations
+into t blocks of size s×s: column group i supported on rows
+{h : h O_i=O}, a coset of S_i. Within block entries indexed by l
+are powers of distinct primitive dth roots under stabilizer automorphisms.
+They are distinct by faithfulness on the cyclotomic field. This is an
+ordinary Vandermonde. Every difference x−y of distinct dth roots is
+invertible after inverting n, since x−y=y(ξ−1) with ξ nontrivial root
+of order d'|d|n; if S_(d')(X)=1+⋯+X^(d'−1), then
+  (ξ−1)ξ S'_(d')(ξ)=d'
+by differentiating (X−1)S_(d')(X)=X^d'−1.
+Hence inverse of difference has denominator d' dividing n. Lagrange
+interpolation coefficients of the inverse Vandermonde have denominator
+at most n^(s−1): numerator is product of integral linear polynomials,
+denominator is product of s−1 differences. Expressing each polynomial
+in its factor e_O and summing idempotent-supported pieces gives an
+inverse V^−1 with denominator at most n^m (s≤m; idempotents add factor n).
+Thus the isomorphism exists over R without dividing by m. Invariant
+splitting reconstruction introduces at most one more n; integral maps
+  f: R[G]⊕R^m → W^m⊕U,  inverse g
+have respective denominators at most n^(m+1), n², using V^−1 and V.
+Consequently Φ=n^(m+1)f and Ψ=n²g are Z[G]-equivariant on the original
+integral permutation lattices, with composites [n^(m+3)]. Explicit
+sufficient exponent, not minimal.
+
+Sharper cyclic-A case. A=C_n, B=R[u]/S_n(u), k_h∈(Z/n)^* action of h.
+Take b_l=u^l, l=0,…,m−1 directly. Free character action implies
+gcd(k_h−k_g,n)=1 for h≠g, so Vandermonde rows u^(k_h) distinct in every
+nontrivial cyclotomic component and each difference inverse has
+denominator n by automorphism u→u^(k_h−k_g). V integral, V^−1 denominator
+≤n^(m−1); reconstruction one factor n. Here Φ=n^m f, Ψ=n g, and both
+composites [n^(m+1)] (R8 m=2 recovers n³).
+Examples C7⋊C3, C11⋊C5, C13⋊C4, or noncyclic A=C_p^d with finite
+multiplicative field group acting by scalar multiplication on F_(p^d).
+All retain complement-primary information, unlike localization at |G|.
+
+Arithmetic realization. Let L/K finite Galois with group G above,
+F=L^H, F0=L^A. For E/K elliptic the equivariant integer matrices descend
+to maps of products of Weil restrictions
+  X=Res_(L/K) E_L × E^m,
+  Y=(Res_(F/K) E_F)^m × Res_(F0/K) E_F0.
+Over L maps are integer matrices between factors E_L; G-equivariance
+gives descent. Composites [N] with N=n^(m+3) (cyclic n^(m+1)), so isogeny.
+In particular unconditional rank identity
+  rk E(L) + m rk E(K) = m rk E(F) + rk E(F0).
+For every rational prime p∤n, including every p|m, [N] automorphism
+on p^j torsion and p-primary groups. Functorial Kummer/local-global
+cohomology and Shapiro for Weil restrictions give exact isomorphisms
+  Sel_(p^j)(E/L) ⊕ Sel_(p^j)(E/K)^m
+       ≅ Sel_(p^j)(E/F)^m ⊕ Sel_(p^j)(E/F0)   (all j≥1);
+same for Sha[p∞] and E[p∞], no finite-Sha assumption. All kernel and
+cokernel groups for the integral maps on MW/Sha killed by N.
+Sha[N] finite by finiteness of finite-level Selmer. Thus aggregate
+Sha finiteness on either side iff on the other (if source finite,
+target maps by quasi-inverse to finite source with finite kernel).
+Finer primary sizes at n-primes remain outside prime-to-n isomorphism.
+
+R9-A20 — Full leading-coefficient transfer and exact defect relations.
+Product principal polarizations on X,Y: over L adjoint of integral
+matrix Φ is its transpose, equivariant; Φ^† has quasi-inverse Ψ^†.
+Relative canonical height over K of a restriction point is sum over
+embeddings multiplied by relative K height normalization, hence
+equals relative height over that point's field (R8-A18 trace scaling).
+Let I=[Y(K)_free:Φ X(K)_free], T=Φ^†Φ on X(K)_free. Orthogonal block
+product of Gram determinants and pullback equality
+  I² Reg_Y=det(T) Reg_X,
+  Reg_X=Reg(E/L) Reg(E/K)^m,
+  Reg_Y=Reg(E/F)^m Reg(E/F0).
+Since I integer and det T positive integer with n-primary factors only
+(use both integral quasi-inverses), ratio Reg_Y/Reg_X is a positive
+rational n-unit. This holds even with arbitrary rank growth, no choice
+of free basis or lifts changes it; in rank zero interpret empty determinant
+as 1. No assumption that the n-primary factors are computable.
+
+The permutation relation gives exact Artin L identity
+  L(E/L,s) L(E/K,s)^m = L(E/F,s)^m L(E/F0,s)
+on Re s>3/2; the product includes bad local Euler factors by local
+induction/Weil restriction. Classical Artin formalism and Shapiro,
+see Dokchitser–Dokchitser, Annals 172(2010), Thm2.3 and §2
+https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf.
+Thus if H2 supplied for proper fields K,F,F0, quotient gives the
+actual meromorphic continuation over L, not a choice of nth root.
+If all continuations exist, let δ_J=ord_1 L(E/J)−rk E(J), finite
+meromorphic order since L-series nonzero on right half-plane. Then
+  δ_L + m δ_K = m δ_F + δ_F0.
+In particular full rank identity H3 transfers to L when known over
+K,F,F0; not a H3 proof for those base fields.
+Assuming Sha finite on all four fields (equivalently all three proper
+fields by the isogeny above), Dokchitser–Dokchitser Thm2.3 proves
+multiplicativity of the normalized arithmetic BSD quotient for this
+permutation relation. With R7 normalization of discriminant/period
+and R8 relative regulator, define B_J=period_J Reg_J |Sha_J| Tam_J /
+(sqrt|disc J|·|tors_J|²), exactly the paper semantics of root.
+Then B_L·B_K^m=B_F^m·B_F0. The signed leading coefficient ratio
+D_J=L^*(E/J,1)/B_J obeys identical multiplicative relation by analytic
+product. All are nonzero under stated applicability; no claim that
+D_J positive without hypotheses. Hence if exact H2/H3/H4 known over
+K,F,F0, they all transfer to L (with Sha finite as above), even with
+nonabelian H or cyclic complement m>2. Combining prime-to-n torsion/Sha
+and regulator ratio also shows combined normalized period/Tamagawa
+ratio is a positive rational n-unit when Sha finite. Only a scoped
+transfer, not global BSD proof or a faithful native Lean attachment.
+
+STATUS: full R9 visits 91/91 active research-eligible endpoints.
+#100 has new exact B-Tier representation/isogeny/defect receiver beyond
+dihedral, but no unconditional arbitrary-field H2, H3, or H4.
+55 Strong (24 paper/literature; 31 external checked), 0 StrongStrong.
+No A-Tierability signal. Next R10 #01, if still eligible under live registry.
