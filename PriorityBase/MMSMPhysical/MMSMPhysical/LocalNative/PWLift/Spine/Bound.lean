@@ -114,15 +114,17 @@ theorem up_apply_bound (P : ProductFacts M) (F : Bil M) (x y : M.X) :
           ∑ i, ‖V P i x‖ * ‖V P i y‖) := by
         rw [mul_add, mul_add]
         exact add_le_add (add_le_add (h _ _) (h _ _)) hs
-      _ ≤ _ := mul_le_mul_of_nonneg_left (paired_bound P x y) (norm_nonneg _)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (paired_bound P x y) (windowBil M F).opNorm_nonneg
   linarith only [hb]
+
+theorem lift_coeff_nonneg (M : Chart d Ω) (F : Bil M) :
+    0 ≤ (4 / 3 : ℝ) * ‖windowBil M F‖ :=
+  mul_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 3) (windowBil M F).opNorm_nonneg
 
 /-- One lift has norm at most 4/3 times the incoming bilinear norm. -/
 theorem up_bound (P : ProductFacts M) (F : Bil M) :
     ‖windowBil M (up P F)‖ ≤ (4 / 3 : ℝ) * ‖windowBil M F‖ :=
-  (windowBil M (up P F)).opNorm_le_bound₂
-    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 3) (norm_nonneg (windowBil M F)))
-    (up_apply_bound P F)
+  (windowBil M (up P F)).opNorm_le_bound₂ (lift_coeff_nonneg M F) (up_apply_bound P F)
 
 theorem iterate_bound (P : ProductFacts M) (F : Bil M) (n : ℕ) :
     ‖windowBil M (iterateUp P F n)‖ ≤ (4 / 3 : ℝ) ^ n * ‖windowBil M F‖ := by

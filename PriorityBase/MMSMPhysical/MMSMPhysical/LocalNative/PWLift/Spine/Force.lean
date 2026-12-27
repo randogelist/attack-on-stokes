@@ -79,7 +79,8 @@ theorem normalizedRate_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
     ‖normalizedRate P ν x‖ ≤ ν.val * r + (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * r ^ 2 := by
   apply (normalizedRate_bound P ν x).trans
   exact add_le_add (mul_le_mul_of_nonneg_left hx ν.property.le)
-    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg x) hx 2) (by positivity))
+    (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg x) hx 2)
+      (lift_coeff_nonneg M (graphBase P)))
 
 theorem normalizedRate_sub_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
     {r : ℝ} {x y : M.X} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) :
@@ -90,7 +91,7 @@ theorem normalizedRate_sub_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
   apply add_le_add le_rfl
   calc
     _ ≤ (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * (r + r) :=
-      mul_le_mul_of_nonneg_left (add_le_add hx hy) (by positivity)
+      mul_le_mul_of_nonneg_left (add_le_add hx hy) (lift_coeff_nonneg M (graphBase P))
     _ = _ := by ring
 
 end MMSMPhysical.LocalNative.Deterministic.PWLift
