@@ -2,6 +2,8 @@ import OldroydBConcentration.Spine.RowT
 import OldroydBConcentration.Spine.RowS
 import OldroydBConcentration.Spine.RowP
 import OldroydBConcentration.Spine.Support
+import OldroydBConcentration.Spine.SmallShifts
+import OldroydBConcentration.Spine.Sparse
 import OldroydBConcentration.Spine.Separation
 
 /-!
@@ -126,5 +128,63 @@ theorem sample_bound : C 20 sample ≤ (1986/1000) * A 20 sample * E3 20 sample 
   have h := (main 20 sample sample_nonneg sample_cut).1
   rw [separation.2, mul_zero, add_zero] at h
   exact h
+
+open scoped Classical
+
+/-- A cardinality restriction independent of the width of the support. -/
+theorem sparse_support (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cut : ∀ i, N < i → x i = 0)
+    (hcard : ((Icc 1 N).filter (fun i => x i ≠ 0)).card ≤ 29) :
+    C N x ≤ (199967/100000) * A N x * E3 N x := by
+  apply le_of_not_gt
+  intro excess
+  have hc := support_card_of_progression (progression_of_excess N x hx cut excess)
+  exact (by decide : ¬ (30 : ℕ) ≤ 29) (hc.trans hcard)
+
+/-- A criterion using only the ordinary sum of x over small shifts. -/
+theorem half_mass (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cut : ∀ i, N < i → x i = 0)
+    (hm : (∑ n ∈ Icc 1 N, if 20*n < N then x n else 0) ≤ A N x / 2) :
+    C N x ≤ (19995/10000) * A N x * E3 N x :=
+  T_of_half_mass N x hx cut (main N x hx cut).1 hm
+
+/-- The remaining class is specified entirely by the input sequence.
+It does not use C or assume the failure of any upper bound. -/
+def Residual (N : ℕ) (x : ℕ → ℝ) : Prop :=
+  (14/27) * A N x * E3 N x < X N x 18 20 (19/20) ∧
+  (2/117) * A N x * E3 N x < X N x 26 29 (97/100) ∧
+  (1/29) * A N x * E3 N x < longMass N x 29 34 ∧
+  (14/27) * A N x < (∑ n ∈ Icc 1 N, if 20*n < N then x n else 0) ∧
+  30 ≤ ((Icc 1 N).filter (fun i => x i ≠ 0)).card ∧
+  ∃ n a : ℕ, 0 < n ∧ n ≤ N ∧ 0 < x n ∧ 6*n < a ∧
+    (∀ k < 29, 0 < x (a+k*n)) ∧ 34*n < a+28*n ∧ a+28*n ≤ N
+
+theorem residual_of_violation (N : ℕ) (x : ℕ → ℝ) (hx : ∀ i, 0 ≤ x i)
+    (cut : ∀ i, N < i → x i = 0) (bad : 2 * A N x * E3 N x < C N x) :
+    Residual N x := by
+  obtain ⟨ht, hs⟩ := concentration_required N x hx cut bad
+  have ha : 0 ≤ A N x := by
+    unfold A
+    exact sum_nonneg fun i _ => hx i
+  have he : 0 ≤ E3 N x := by
+    rw [← energy_eq N x]
+    unfold energy
+    exact sum_nonneg fun _ _ => sq_nonneg _
+  have hp := progression_of_excess N x hx cut (by linarith only [bad, mul_nonneg ha he])
+  exact ⟨ht, hs, necessary_P N x hx cut bad,
+    small_mass_necessary_T N x hx cut (main N x hx cut).1 bad,
+    support_card_of_progression hp, hp⟩
+
+/-- Exact reduction of the unrestricted sharp inequality to Residual. -/
+theorem sharp_iff_residual :
+    (∀ (N : ℕ) (x : ℕ → ℝ), (∀ n, 0 ≤ x n) → (∀ n, N < n → x n = 0) →
+      C N x ≤ 2 * A N x * E3 N x) ↔
+    (∀ (N : ℕ) (x : ℕ → ℝ), (∀ n, 0 ≤ x n) → (∀ n, N < n → x n = 0) →
+      Residual N x → C N x ≤ 2 * A N x * E3 N x) := by
+  constructor
+  · exact fun h N x hx cut _ => h N x hx cut
+  · intro h N x hx cut
+    exact le_of_not_gt fun bad =>
+      (not_le_of_gt bad) (h N x hx cut (residual_of_violation N x hx cut bad))
 
 end OldroydBConcentration
