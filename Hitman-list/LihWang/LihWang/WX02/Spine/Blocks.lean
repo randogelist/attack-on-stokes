@@ -315,8 +315,11 @@ theorem three_blocks (A : Matrix (Fin n) (Fin n) ℝ) (R : Fin 6 → Fin n)
   intro e _
   apply congrArg (symmTensor A R)
   funext i
-  generalize p i = a
-  fin_cases a <;> rfl
+  have hcons (a : Fin 3) :
+      (Fin.cons j e : Fin 2 → Fin n) ((![0,1,1] : Fin 3 → Fin 2) a) =
+        (Fin.cons j (Fin.cons (e 0) e) : Fin 3 → Fin n) a := by
+    fin_cases a <;> rfl
+  exact hcons (p i)
 
 end Blocks
 end LihWang.WX02.SixReplay

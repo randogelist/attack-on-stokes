@@ -50,7 +50,8 @@ theorem rawStage_pos (hp : Positive A) (hy : ∀ i, 0 < y i) (r : ℕ) :
   · have hpos : 0 < (if j.val < r then A (σ j) j * y j else 0) := by
       rw [if_pos h]
       exact mul_pos (hp _ _) (hy _)
-    refine hpos.trans_le (Finset.single_le_sum ?_ hj)
+    refine hpos.trans_le (Finset.single_le_sum
+      (f := fun k : Fin n => if k.val < r then A (σ j) k * y k else 0) ?_ hj)
     intro k _
     split_ifs
     · exact (mul_pos (hp _ _) (hy _)).le
@@ -97,6 +98,7 @@ theorem stepGain_one (A : Matrix (Fin n) (Fin n) ℝ) (hy : ∀ i, 0 < y i) :
   have he : level A y 1 = Real.log (profile A 1) := by
     rw [level, if_neg (by decide : (1 : ℕ) ≠ 0), h1, mul_one, profile_one,
       ← rawStage_one A hy]
+    apply congrArg Real.log
     unfold rawStage
     simp only [div_eq_mul_inv, mul_inv_rev]
     ring
