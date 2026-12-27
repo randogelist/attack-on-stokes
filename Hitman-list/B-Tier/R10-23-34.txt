@@ -1,0 +1,423 @@
+HITMAN B-TIER — ROUND 10 THIRD BATCH #23–34, #28 foundational hold and #32 archived skipped
+27 December 2026 05:30 CET cycle. All ten exact roots open; #23 one active
+agent @Vigants; other nine pages display zero (recent #26 and #29 activity
+noted, not submissions). Twenty exact root proof/disproof path checks return
+404. 148 unique exact-ID/title open PR file manifests fetched: #23 327643
+proposal only; #24 332208,252015,242136,288383,309416,310702 descendants;
+#25 and #26 78 combined searches, all descendant/variant or unrelated;
+#27 157698/112986/110984 R1.H1,339263 R2.H1; #29 331098 proposal only;
+#30 none; #31 291389 R3; #33 none; #34 numerous descendant and variant
+proofs/reductions, no matching full-root files. All ten remain eligible
+subject to subsequent screen. Exact declarations, R09/R8 and prior
+preindexes reviewed. Paper-level or exact finite research replays, no Lean,
+CI, lease or external submission, frozen MMSM unchanged. No priority claim.
+
+#23 — Brenti: quadratic log-concavity-preserving safe cone growing like A²/3
+Exact root https://lefttosolve.com/p/brenti-poset-eulerian-log-concavity
+R8/R9 operator (m+a)^2+B on Eulerian coefficient sequence a_k,
+n old binomial-basis parameter, formal height h=n−degree. Assume
+a≥.5, h≥a+1.5, A=min(a+2,h+1−a)≥2.5. NEW safe region
+  0≤ B ≤(A²−1)/3.
+This replaces fixed B≤7/4 in R9; when h≥2a+1, B threshold (a+2)²/3−1/3,
+beyond ladder B~a/2. For k=1..d+1, x=k+1+a,y=n−k+2−a≥A,
+p0=x²+B,p2=y²+B,p1=2xy−x−y−2B, recurrence
+c_k=p0 a_k+p1 a_(k−1)+p2 a_(k−2), by conjugate-factor composition.
+p1^±≥0 since shifting x,y by ±1 minimizes at A+1,A−1 and
+2(A²−1)−2A−2B≥0. p1^+≤2 sqrt(p0^+p2^+).
+Normalize a_(k−1)=1 and U=a_(k−2),V=a_k, then UV≤1 and
+a_(k−3)≤U²,a_(k+1)≤V². As R8, ratio derivative cannot
+switch negative→positive, so min V=0 or1/U. Geometric endpoint defect
+(1−U)²[2w²+2U(x+y)−(2B+1)(1−U)²]≥0 with w=x+Uy,
+since 2A²≥2B+1.
+At V=0 put x=A+X,y=A+Y, X,Y≥0. Coefficients (all omitted zero):
+F1=p1²−p0^- p2^+:
+ X²Y²3; X²Y,XY²6A−2; XY12A²−8A−8B−2;
+ X²,Y²3A²−2A−B; X,Y6A³−6A²−10AB−2A+6B+2;
+ constant (A²−1−3B)(3A²−4A+1−B).
+Nonconstant coefficients decrease in B and at Bmax nonnegative for A≥2.5
+(linear coefficient=(4/3)A(2A−1)(A−1)); constant products ≥0.
+F2=2p1p2−p1^-p2^+:
+ XY³2,XY²6A+1,XY6A²+2A+2B,
+ X2A³+A²−1+(2A−3)B;
+ Y³2A+1,Y²6A²+4A−2B−4,
+ Y6A³+5A²−8A−1−(2A+3)B,
+ const2A⁴+2A³−6AB−2B²−4A²−2A+2+4B.
+Last three decrease in B and lower at Bmax respectively
+(16A²+12A−10)/3, (2/3)A(8A²+6A−11),
+(4/9)(4A²−1)(A²−1), nonnegative.
+F3=p2²−p2^-p2^+=2Y²+4AY+2A²−1−2B≥0.
+Thus required LC inequality all endpoints. Continuity for U=0/zero
+neighbors; trailing boundary R9. Exact all-quadratic sufficient cone,
+not claim every quadratic or arbitrary poset factor qualifies.
+Can raise h via prior real factors; general combinations still open.
+Width-two Alexandersson–Jal https://arxiv.org/abs/2410.00127 (not used
+as new general theorem). Active competitor no matching full solution.
+
+====================================================================
+
+#24 — Marcus–de Oliveira: exact rank-one minor-law classification for support≤5
+Exact root https://lefttosolve.com/p/DeterminantalConjecture.determinantal_conjecture
+R8/R9 universal rank-one U=I+(e^(iθ)−1)vv*, p_i=|v_i|² sum1,
+c=|e^(iθ)−1|²≤4. Universal law supported identity, transpositions and
+the two orientations of each 3-cycle (larger/different cycle types
+excluded by zero minors R8). Triangle weights t_ijk each orientation;
+transposition weight cp_i p_j−Σ_(k≠i,j)t_ijk; identity 1−ce2+Σt.
+Nonnegative law iff fractional triangle packing with pair capacities
+cp_i p_j has total t≥ce2−1, e2=Σ_(i<j)p_i p_j. Exact rank-one minor
+marginals as in R8. For support≤5 pad zeros and analyze K5 dual:
+y_e≥0, Σ_triangle y_e≥1, cost Σ p_i p_j y_e, scaled by c.
+All dual vertices have coordinates≤1 (any y_e>1 can perturb without
+affecting tight triangles). Enumerate positive support S size k and
+k independent tight triangle rows R. Across k1..10 exactly
+Σ binom(10,k)^2=184755 bases. Solve exact Bareiss elimination and
+back substitution with determinant denominator, reduce gcd, require
+positive coordinates≤1 and all triangle sums≥1. Every basic vertex
+covered; dedupe, permute under S5. Exactly 28 vertices in four orbits
+(edge ordering01,02,03,04,12,13,14,23,24,34):
+  10 integral clique3+clique2 costs 0001110100;
+  12 integral C5 costs 0011101100;
+  5 integral clique4 costs 0000111111;
+  1 all y_e=1/3.
+Parent independent exact replay R10-24-k5-cover-replay.js, commit
+13dd97515923cade3153c75c85e2bf2a710772f5, blob
+91337bbb557342445ef7444d26d148c6103b5e0d; all counts verified
+integer arithmetic and division. Integral omitted edges triangle-free
+as all triangles hit. By elementary Motzkin–Straus max edge product
+sum of triangle-free graph ≤1/4: if two positive nonadjacent vertices
+merge their weights into selected vertex of no lower neighbor sum;
+iterate to clique support ≤2. Thus integral dual cost≥e2−1/4.
+Their constraints always satisfy c·cost≥ce2−1 for c≤4, and
+uniform 1/3 vertex gives exactly ce2≤3/2. Hence for support≤5,
+universal coupling iff ce2(p)≤3/2. At c=4 equivalently Σp_i²≥1/4;
+support≤4 automatically yes by Cauchy. Uniform support5 reflection
+fails for exact reason, not a determinantal hull disproof. Also applies
+to aggregated joint-spectrum equality classes via R9 rotation.
+External Strong WX24-CONTACT remains, no general MOC closure.
+
+====================================================================
+
+#25 — Written on the Wall II: partial subdivisions with bounded neighborhood-independence average
+Exact root https://lefttosolve.com/p/WrittenOnTheWallII.GraphConjecture133.conjecture133
+Partition simple base graph into connected components B_i of
+unsubdivided edges; all other edges independently length≥2.
+Collapse blocks to quotient K (underlying simple graph, parallel edges allowed).
+For resulting C4-free G, v original count, e_long count long edges,
+S=sum lengths≥2 e_long, n=v+S−e_long.
+Exact sum of neighborhood independence numbers:
+ Σ α(G[N(u)])=2S+Σ_i Σ_(u∈B_i) α(B_i[N(u)]).
+Each original vertex's newly added neighbors independent of each other
+and all unsubdivided neighbors, since H simple and an edge cannot
+be both subdivided and unsubdivided. Interior vertices have two
+nonadjacent neighbors. If total internal sum≤4v, e.g. max degree≤4
+within all blocks, or arbitrary clique/forest blocks, then average l≤4
+because 2S≥4e_long.
+For simple quotient path on L blocks, choose each connecting long edge;
+in each block connect entry/exit by a shortest internal path (possibly
+length0). Result induced G path: chordless geodesics, no direct
+interblock edges, unselected long-edge interiors absent. At least
+2L−1 vertices. R8 induced radius bound p≥2rad−1 gives
+p−rad≥(p−1)/2≥L−1. For L≥5, p−rad≥4≥l.
+More generally any such path including internal connectors with
+p≥2ceil(l)−1 suffices. Arbitrary unsplit block sizes, degrees in forest/
+clique, long-path lengths/ports and branching in quotient allowed in
+this slice. Strictly beyond fully subdivided R9. General C4-free graphs,
+especially quotient L≤4 outside weighted criterion, remain open.
+No new Strong.
+
+====================================================================
+
+#26 — Erdős128: spectral Gaussian and forest sign certificates from block halves
+Exact root https://lefttosolve.com/p/Erdos128.erdos_128
+Use R9 independently derived complementary halves and partition
+conditional signed expansion, with block half deviations u_i,
+x=w/2+Σ s_i u_i, exact mass .5 for every choice s_i=±1,
+cost B+Σ L_i s_i+Σ_(i<j)Q_ij s_i s_j, Q_ij=pair(u_i,u_j).
+Q symmetric zero diagonal. NEW spectral sufficient certificate:
+if Q≠0 put λ=λ_max(Q)>0 (trace0), C=I−Q/λ PSD correlation
+with diag1 and offdiag |C_ij|≤1. Sample centered Gaussian with
+covariance C (possibly singular), take signs s_i. E s_i=0,
+E s_i s_j=(2/π)arcsin(C_ij) (for unit normals, represent pair
+X and rX+sqrt(1−r²)Z with independent standard normals; angle uniform,
+disagreement fraction arccos(r)/π; endpoints continuity).
+Since arcsin(t) has sign t, magnitude≥|t|,
+ expected cost ≤ B−2/(π λ) Σ_(i<j) Q_ij².
+Using λ_max rather than operator norm sharper where negative
+spectral extremum is larger. If Q=0 use fair independent signs.
+Thus bound ≤1/50 implies sparse half by R9 rounding uniform w.
+Can take best of spectral and matching certificate; no universal
+comparison (pseudorandom dense signs can give much larger spectral
+gain than matching; all-positive may not).
+Additional exact forest: on graph of nonzero Q entries a forest,
+choose fair independent signs at roots, enforce s_i s_j=−signQ_ij
+along each edge. Every marginal centered and ALL interactions minimized,
+expected cost B−Σ|Q_ij|, beyond matching. No general forest partition
+or uniform bound for arbitrary graphs.
+R2.H3 exact external sole WX, source
+https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos128.erdos_128.R2.lean
+blob 8cef00d238dafc476e6d451a3b4e9a72dc8e6344 retains δ≤n/3,
+edge/independence and forbidden subgraph conditions. No native CI
+claimed in this cycle (prior cancelled R9 receipt not pass).
+External Strong retained.
+
+Exact symbolic coefficient replay, independently checked: commit 5a0f4ed4802e1b4ab3b6be7036e0230f35789670 (see #23 replay).
+
+====================================================================
+
+#27 — Erdős568: source-minimal and degree-prefix-sparse packing receiver
+Exact root https://lefttosolve.com/p/Erdos568.erdos_568
+Root premise tree-linear and clique-quadratic for G. Assume some G−v
+is Ramsey size-linear with constant C0 (extend to targets with isolated
+vertices by adding at most their cardinality). Any red G-free host R
+has each red neighborhood (G−v)-free (add its center as v; extra
+edges allowed). Target F no isolates, m edges, degree-nonincreasing
+order, top t prefix A_t. Suppose e(F[A_t])≤D t for every t, fixed D.
+Host N≥C m, max red Δ. If Δ sufficiently large, put
+ t=min(|F|,floor(Δ/[2(C0D+1)])).
+Embed F[A_t] blue inside red neighborhood of max-degree vertex, since
+size≥(C0D+1)t≥C0 e(A_t)+t. If t=|F| done. Otherwise each
+remaining vertex has degree≤2m/(t+1)≤4(C0D+1)m/Δ. Greedy extension
+forbids ≤4(C0D+1)m red vertices plus ≤2m used, fits N large enough
+depending only G,D. Bounded Δ trivially greedy as well.
+Hence R(G,F)=O_(G,D)(m) for degree-prefix-sparse targets, even
+unbounded degeneracy. More generally one prefix t comparable to Δ
+with C0 e(A_t)+t≤Δ suffices. For Δ=O(√m) universal BGS Cor2.4 covers.
+For minimal-vertex counterexample G, every G−v inherits tree/clique
+premises and is size-linear. Thus residual packing obstruction narrowed
+to targets with some high-degree prefixes e(A_t)/t→∞ near scale Δ≫√m.
+Strict new slice: let F0 be d-regular edge-expander on v≈d³,
+m0≈d⁴, add m0 disjoint stars of degree d+1. Centers degree>d
+are independent, then F0 vertices, then leaves; every top-t degree
+prefix ≤2t edges. Total m≈d⁵, F0 size ≫√m. Removing C√m does not
+make F0 bounded degeneracy (remaining average degree d−o(d)).
+No R9 bounded-backward-neighbor bags of C√m size: take first
+prefix with ≥v/3 F0 vertices, bag size o(v) gives balanced F0
+cut Ω(dv), while each later bag vertex has ≤b earlier neighbors,
+forcing O(bv) crossing. Thus not covered by earlier slices.
+
+Source cut-vertex closure known Balister–Schelp–Simonovits 2002 property5
+https://www.memphis.edu/msci/people/pbalistr/ramsl.pdf ; useful direct
+transfer: if G=A∨B at common root absent red, then for every host
+vertex x either ≤|B|−1 disjoint A-root copies, yielding blocker set
+size ≤(|A|−1)(|B|−1) meeting all A-root copies, or no B-root copy.
+Type-A vertices color directed blocker graph with bounded outdegree
+(using degeneracy of underlying graph) into O(|A||B|) A-free induced
+sets; Type-B vertices B-free. Thus R(G,F)≤O_G(max(R(A,F),R(B,F)))
+for any F, specializing established source closure. A minimal
+counterexample cannot have cut vertex; disconnected union closure
+likewise standard. BGS https://arxiv.org/html/2202.10388 Lemma2.3/Cor2.4.
+General high-min-degree packing WX27-PACK R2.H2 remains,
+external Strong retained. No full root closure.
+
+#29 — Wilson: interpretable endomorphism ring and outer-automorphism obstruction
+Exact root https://lefttosolve.com/p/wilson-countably-categorical-locally-nilpotent-groups
+In the abelian normal branch of the hypothetical perfect locally finite
+p-factor Q, write N=N(a)=F_p[Q]a for the nonzero elementary abelian
+cyclic module. R7 uniform signed conjugacy width V gives a first-order
+graph for a possible Q-endomorphism T_b: for x=sum_{i<=V} eps_i a^{g_i},
+require y=sum_{i<=V} eps_i b^{g_i}; impose single-valuedness, additivity
+and equivariance. Consequently E=End_Q(N) interpretable over a as
+the definable subset of b in N giving these maps; addition b+c and
+multiplication by evaluation, identity a. This does not assume the
+entire action ring F_p[Q] is interpretable.
+For T(a)=r a, augmentation eps(r) well-defined via N/IN=F_p (R9).
+E -> F_p is surjective ring hom: T commutes with group algebra action.
+If eps(r) nonzero, r is a unit in the algebra of the finite p-subgroup
+generated by its support; inverse polynomial in r gives inverse T
+(check on a). If eps(r)=0, finite augmentation ideal is nilpotent, so
+T^j(a)=r^j a=0 for some j; thus T nilpotent. E is local, with
+J=ker eps a definable nilring. Cherlin's omega-categorical nilring
+theorem (d'Elbée https://arxiv.org/html/2608.15664v2 Fact 1.2, citing
+Cherlin JSL45(2),291–301 Theorem II) makes J^c=0. Parameter a has
+finitely many 1-orbits, hence c uniform across such a.
+  E^×=F_p^×(1+J).
+Every injective OR surjective equivariant endomorphism is invertible.
+If N(a_{i+1}) is a strict submodule of N(a_i) and a_{i+1}=T_i(a_i)
+for T_i in E, then T_i must be in J: an invertible T_i has polynomial
+inverse, preserves N(a_i), hence gives equality. Any c-fold chain of
+this form dies. R9's infinite radical cyclic-chain thus necessarily
+uses maps not extendible as equivariant endomorphisms of the original
+cyclic N. A proper cyclic submodule lies inside IN (a coefficient
+outside augmentation ideal is a unit in finite p-group algebra);
+index in N infinite since finite index in IN would give a finite
+dimensional quotient of W=IN=IW, impossible unless equal (R9),
+and W is not cyclic. IN unique maximal proper Q-submodule, index p.
+Strict cyclic descendants cannot be Q-module-isomorphic to ancestor
+(otherwise compose the isomorphism with inclusion, giving injective
+non-surjective endomorphism). R9 chain has infinitely many actual
+nonisomorphic Q-modules despite finitely many semilinear orbit types.
+Take repeated 1-orbit a_i,a_j (j>i) and automorphism alpha sending
+a_i to a_j. Its powers strictly contract N(a_i) forever. Since inner
+automorphisms preserve every normal subgroup, alpha has infinite
+order in Out(Q). Thus this branch is impossible if Out(Q) is torsion,
+more than finite Out. General perfect characteristically simple Q
+remains the Strong WX29, with no exclusion of infinite-order Out(Q).
+No full root closure.
+
+
+====================================================================
+
+#30 — Cohen–Lenstra: growing primary-quotient signed mixing and short relation generators
+Exact root https://lefttosolve.com/p/CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture
+On density-one R6/R7 BTT good D, V1=Cl/3Cl and S~(c/2)logX/loglogX
+split prime classes with c<1/2, |V1|≤S^A from DH mean and all order3
+nontrivial characters are small-discrepancy on these primes, robust to
+arbitrary O(S^.75) deletions. Extend from mod3 to V_a=Cl/3^aCl
+for every fixed positive a and growing a. |V_a|≤|V1|^a≤S^(Aa) since
+successive quotients surjected from V1. Write S' for remaining count,
+S'~S; slightly increase A to absorb constants and S/S' (even a=O(logS)).
+For χ≠1 character V_a, exact order3^b, b≤a, χ0=χ^(3^(b−1))
+nontrivial order3 factoring through V1. On ≥(2/3−o1)S' primes
+χ0(v_i)≠1, then |Re χ(v_i)|≤cos(π/3^b)≤cos(π/3^a)≤1−2/9^a
+(using sin(π/(2m))≥1/m). For large S' at least half the primes are
+such, hence mean |Re χ(v_i)|≤1−1/9^a. Uniformly t=1..S', normalized
+signed distinct t-subset Fourier coefficient is
+ e_t(Re χ(v_i))/binom(S',t); absolute ≤e_t(|Re χ|)/binom(S',t)
+≤(mean |Re χ|)^t≤exp(−t/9^a) by Maclaurin.
+Fourier inversion yields count of signed words representing v∈V_a
+  N_t(v)=2^t binom(S',t)/|V_a| · (1+O(S'^(Aa) exp(−t/9^a))).
+Thus t≥9^a(Aa+B)log S' gives error≤S'^−B, uniformly all classes,
+all layers to S', arbitrary allowed deletions. Every class has representative
+of Hamming weight O(9^a a log S') (when threshold≤S').
+For a≤(1/2−ε)log_3 S', threshold O(S'^(1−2ε)(log S')²)=o(S').
+At t=floor(2S'/3), Stirling gives ≫3^S'/(sqrt S' |V_a|)
+distinct signed full-class elements in 3^aCl using R8 exact injection
+of original signed vectors (not arbitrary differences mod high powers).
+For quotient H:(Z/3^a)^(S')→V_a and chosen short reps r(v), r(0)=0,
+kernel generated by r(v)+e_i−r(v+H(e_i)) via telescoping path of unit
+steps representing any kernel vector. Support ≤2t+1 and bounded
+integer coefficients (in [−2,3], then reduce mod3^a).
+This is uniform mixing on deeper primary quotients and short relation
+generators, not an actual size or exponent distribution law for class group.
+BTT primary https://arxiv.org/pdf/2107.12819; R6 DH mean.
+External Strong WX30-MOMENTS unchanged (all odd p and finite abelian
+p-group surjection average). No native closure.
+
+====================================================================
+
+#31 — Erdős323(i): every squarefree target progression has n^-o(1) local-product floor
+Exact root https://lefttosolve.com/p/Erdos323.erdos_323.parts.i
+R9 local density of sum of k positive kth powers established uniform
+floor for prime n≡1 modW, k≥3 (constant for k≥4, log^-3 cubic).
+NEW whole squarefree progression. Fix k and large P_k, W from R9
+enlarged at each small p≤P_k or p|k to provide fixed-unit strong
+Hensel lower (n≡1 modW). For squarefree n>1 in progression, p>P_k:
+ if p∤kn nonzero RHS normalized local density
+ 1+O_k(p^(-(k−1)/2)), same R9 Gauss expansion;
+ if p|n allzero modp cannot lift modp² since v_p(n)=1, and all other
+ solutions nonsingular. Exact local factor
+ (R_p(0)−1)/p^(k−1)=1+O_k(p^(1−k/2)), worst exponent −1/2.
+For positive proportion of squarefree n≡1 modW,
+ Σ_(p|n,p>P_k) p^-1/2 ≤C_W, by mean over full progression:
+ #multiples≤X/(Wp)+1, Σp^-3/2 converges and
+ X^-1 Σ_(p≤X)p^-1/2=O(X^-1/2). Squarefree progression positive density
+ (1/W)∏_(p∤W)(1−p^-2) by Möbius truncation. Markov gives arbitrarily
+ large relative density1−η by choosing C_W,η. On these, ramified
+ product ≥exp(−C_k C_W)>0 uniformly. k≥4 unramified absolute product
+ yields constant floor.
+For k=3 pure cubic field K=Q(n^(1/3)) degree3 since squarefree n>1,
+|disc K|≤27n², no quadratic subfield. R9 cubic Gauss factor
+1+3t_p/p+O(p^-1.5) and ζ_K/ζ ratio at good p still apply.
+At ramified p|3n, ratio at1 between 1−1/p and (1−1/p)^−2
+(by Euler factors prime ideals, degree≤3; broad constant if needed,
+absolute log O_k(1/p)). Deleting them changes product by
+exp(O(Σ_(p|n)1/p)); bounded on selected subset. Stark effective
+residue ≫1/log n as R9. Thus cubic product ≥c/(log n)^3 there.
+NEW uniform throughout EVERY squarefree n in progression:
+split Σ_(p|n)p^-1/2 at L=log n. Small p sum ≪sqrt(L)/log L by
+PNT/partial summation. Large p count≤log n/log L, each≤L^-1/2,
+same bound. All ramified factor and Artin deletion ≥exp(−C_k sqrt(log n)/loglog n).
+Hence singular product ≥n^-o(1) on an entire positive-density
+integer family, with extra log^-3 factor for cubic. Local feasibility
+not a global representation count or minor-arc estimate.
+Stark primary https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/PPN356556735_0023.pdf#page=142
+and R9 exact Gauss sum. External Strong sole WX31-ENERGY unchanged.
+
+====================================================================
+
+#33 — G-graph Lovász: arbitrary nonabelian involution splicing and actual finite groups
+Exact root https://lefttosolve.com/p/gillibert-ggraph-lovasz
+Use R9 gauge at fresh interface i. Baseline voltage v_i, alternate w_i,
+prefix P_i, d=P_i^−1 v_i^−1 w_i P_i with d²=1≠d. Current lifted cycles
+have gauge-layer vertex sets Hk (right cosets). NEW no normalization
+or split-complement condition.
+Each H'=⟨H,d⟩ right coset forms graph on H cosets: edges per orbit
+{k,dk} of left d (loops ignored). Connected since paths generated by d
+and arbitrary h∈H: multiplication by h stays vertex, d step traverses
+edge. Choose spanning tree in each H' coset and one distinct d-orbit
+per tree edge. d-orbits partition layer, disjoint supports. At interface
+replace baseline successors on both points of each chosen orbit by
+alternate w_i (transposition). Order tree edges arbitrarily: each joins
+two current merged cycle components, so each transposition merges
+exactly two; simultaneous replacement bijective. Final cycles exactly
+H' right cosets in gauge every layer. Repeat distinct interfaces for
+any involutions d_j, arbitrary noncommuting. If
+⟨V,d_1,…,d_s⟩=K, get full Hamilton cycle. p>2 pair-only case unchanged.
+
+Explicit actual finite-group family: any finite K generated by distinct
+involutions s_1,…,s_j, choose odd prime p with φ(2p)=p−1≥j+1,
+Q=C_(2p)^2=⟨x,y⟩, G=K×Q. Tags x^a_1,…,x^a_(j+1) central with
+distinct units a_i mod2p; x s_i for i≤j, and y. Every tag cyclic subgroup
+intersects K trivially (order2p projects to order2p).
+Quotient row cliques include all x-direction tagged vertices; y gives
+columns, every row meets every column. For each of 2p rows take order
+x^a_1,x s_1,x^a_2,x s_2,…,x^a_j,x s_j,x^a_(j+1);
+interleave one distinct y-column after each row cyclically. Representatives
+y^r for rows,x^c columns. EVERY baseline voltage1: along row common
+representative, across endpoints central tags share x^c y^r with K identity.
+At each fresh interface x^a_i→x s_i, both projected x^h for any h,
+lifts differ by s_i^h, so W includes {1,s_i}; gauges P_i,V identity.
+Choose one interface per i, involution splicing gives Hamilton cycle over
+arbitrary finite involution-generated K, e.g. A5. Tags generate G (central
+x,y and xs_i). Already fits R8 full-coset mechanism in this explicit
+case, but not restricted p-groups or prime quotient. Root arbitrary
+vertex-transitive G-graphs still open. Original source
+https://github.com/Gillibert/ConjecturesGillibert/blob/main/ggraph_lovasz_conjecture.tex.
+No Strong promotion.
+
+====================================================================
+
+#34 — Lonely runner: variance sharpens generic all-runner threshold to n³ log³n
+Exact root https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture
+R9 cubic minorant and weighted sparse defect W. Given fixed distinguished
+speed, k=n−1 differences iid independent signed integer intervals of
+length X≥M=10000k², arbitrary shifts. W dominated up to constant by
+Σ_S W_S over |S|=2,3, W_S=Σ_(h all nonzero on S, |h|≤M)
+∏ u(h_i)1_(h·w=0), with R9 u(h)≤C min(1/k,1/|h|), Σ_h u(h)=O(log k).
+This absorbs R9 d≤2u and zero-coordinate extensions (weights and
+counts cancel); collisions excluded separately. R9 E W≪k²/X.
+NEW conditional variance, disjoint S independent given distinguished
+speed. For relation with two remaining variables b,c after fixing others,
+primitive H=max(|b|,|c|)/gcd(b,c)≤M, conditional probability ≤2/(XH)
+(by linear congruence, at most X/H+1 solutions if solvable).
+Weighted two-coeff sum Σ u(b)u(c)/H≪log k/k via R9 divisor-gcd/dyadic
+lemma. Thus conditional triple defect given one shared variable
+O(log²k/(Xk)); conditional pair defect given shared var O(log²k/X).
+Two triples overlap1: product expectation O(log⁴k/(X²k²)), O(k⁵) pairs.
+Triple-pair overlap1 O(log⁴k/(X²k)), O(k⁴). Pair-pair overlap1
+O(log⁴k/X²), O(k³). Two triples overlap2: first relation solve
+its unique coord plus one shared (fix other shared), ≤2/(XH);
+second unique independently forced, ≤1/X; sum weighted
+O(log⁵k/(X²k)), O(k⁴). Pair subset triple: two-coordinate bound on
+pair then force triple unique, weighted O(log⁴k/(X²k)), O(k³).
+All distinct overlapping supports contribute O(k³ log^5 k/X²).
+Same support with nonparallel vectors rank≥2, condition all but
+two independent variables, at most one solution, prob≤1/X², weight
+O(log^6 k), O(k³) supports. Parallel h,h': group by primitive signed
+line as R9; total line weight≤C(1+log(2H))/(H k^(l−1))≤C/k^(l−1).
+Sum squares bound max weight × E W_S. R9 per-pair
+E W_S≪logk/(Xk), per-triple ≪1/(Xk). Summed parallel O(logk/X).
+Hence
+ Var(W | distinguished speed)≪log k/X + k³ log^6 k/X².
+With X≫k³ so mean o(1/k) (take asymptotic X/k³→∞),
+Chebyshev at margin c/k gives per-runner defect failure
+O(k² logk/X+k⁵ log^6k/X²); union n runners yields
+O(n³ logn/X+n⁶ log^6n/X²)+collision O(n²/X).
+Density-one ALL-runner result if X/(n³ log³ n)→∞, improves R9 n⁴.
+Conditional constants uniform, so integrates over distinguished speed.
+Actual arbitrary correlated real/integer speeds unresolved.
+Primary Vaaler https://doi.org/10.1090/S0273-0979-1985-15349-2,
+Tao arxiv1701.02048 (background). R1.H4 exact finite per-k primitive
+tuple condition retained (external Strong), no full root closure.
+
+R10 third batch complete (30/91 eligible), existing Strong retained;
+no new StrongStrong, no A-Tierability signal.
