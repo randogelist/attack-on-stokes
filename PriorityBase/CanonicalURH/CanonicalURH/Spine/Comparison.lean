@@ -78,8 +78,8 @@ theorem complete_identified {U : UniversalCompletedLFamily}
   and_congr_right fun _ => full_identified R.marks e
 
 theorem compare (U : UniversalCompletedLFamily) :
-    (R.Arithmetic ∧ Line (unionMarks U ∖ R.allMarks)) ↔
-      (UNIVERSAL_RH U ∧ Line (R.allMarks ∖ unionMarks U)) := by
+    (R.Arithmetic ∧ Line (unionMarks U \ R.allMarks)) ↔
+      (UNIVERSAL_RH U ∧ Line (R.allMarks \ unionMarks U)) := by
   rw [R.arithmetic_iff, universal_line]
   exact mismatch _ _
 
@@ -92,8 +92,8 @@ theorem compare_selected (s : R.Inputs) (t : Twists (R.zeros .cusp)) :
 theorem beyond_selected (s : R.Inputs) (c : R.ClassicalTotal)
     (hu : UNIVERSAL_RH selectedUniversal) :
     R.CompleteURH ↔ R.MotiveTotal ∧
-      Line (R.zeros .cusp ∖ unionMarks selectedUniversal) ∧
-      Line (R.zeros .motive ∖ (unionMarks selectedUniversal ∪ R.zeros .cusp)) := by
+      Line (R.zeros .cusp \ unionMarks selectedUniversal) ∧
+      Line (R.zeros .motive \ (unionMarks selectedUniversal ∪ R.zeros .cusp)) := by
   rw [CompleteURH, R.total_split, and_iff_right c, R.arithmetic_iff, R.reduce s]
   exact and_congr_right fun _ => selected_remainder ((universal_line _).mp hu) _ _
 

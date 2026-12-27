@@ -29,7 +29,7 @@ theorem CANONICAL_URH (s : R.Inputs) (c : R.ClassicalTotal)
     (R.CompleteURH ↔ R.MotiveTotal ∧ R.zeros .cusp = H ∧
       reSet (R.zeros .motive) ⊆ reSet (R.zeros .cusp)) ∧
     (R.CompleteURH ↔ R.MotiveTotal ∧ observation (R.zeros .cusp) 0 < 1 ∧
-      Line (R.zeros .motive ∖ R.zeros .cusp)) := by
+      Line (R.zeros .motive \ R.zeros .cusp)) := by
   refine ⟨full_image R.marks, ?_, ?_⟩
   · rw [R.complete_split s c, line_iff_critical h, motive_cover h]
   · rw [R.complete_split s c, initial_gap h 0]
@@ -53,7 +53,7 @@ equations and analytic continuation. -/
 theorem CANONICAL_URH_OF_GERMS (p : R.ClassicalData) (c : R.ClassicalTotal)
     (laws : R.CuspLaws) (seed : ∃ z ∈ R.zeros .cusp, z.re = 1/2) :
     (R.CompleteURH ↔ R.MotiveTotal ∧ observation (R.zeros .cusp) 0 < 1 ∧
-      Line (R.zeros .motive ∖ R.zeros .cusp)) ∧
+      Line (R.zeros .motive \ R.zeros .cusp)) ∧
     (R.LocalProducts → (R.CompleteURH ↔ observation (R.zeros .cusp) 0 = 0)) := by
   have s := R.classical_inputs p
   have t := R.cusp_twists c laws seed

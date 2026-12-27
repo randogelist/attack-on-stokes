@@ -126,12 +126,12 @@ theorem reduce (s : R.Inputs) : R.allMarks = R.zeros .cusp ∪ R.zeros .motive :
   rw [R.all_sectors, (sector_reduction s).2.2]
 
 theorem arithmetic_split (s : R.Inputs) :
-    R.Arithmetic ↔ Line (R.zeros .cusp) ∧ Line (R.zeros .motive ∖ R.zeros .cusp) := by
+    R.Arithmetic ↔ Line (R.zeros .cusp) ∧ Line (R.zeros .motive \ R.zeros .cusp) := by
   rw [R.arithmetic_iff, R.reduce s, line_union_diff]
 
 theorem complete_split (s : R.Inputs) (c : R.ClassicalTotal) :
     R.CompleteURH ↔ R.MotiveTotal ∧ Line (R.zeros .cusp) ∧
-      Line (R.zeros .motive ∖ R.zeros .cusp) := by
+      Line (R.zeros .motive \ R.zeros .cusp) := by
   rw [CompleteURH, R.total_split, and_iff_right c, R.arithmetic_split s]
 
 #print axioms total_iff

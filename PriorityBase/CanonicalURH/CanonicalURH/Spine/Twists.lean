@@ -13,7 +13,7 @@ def reSet (A : Set ℂ) : Set ℝ := Complex.re '' A
 
 /-- This comparison allows unrestricted Grand marks. -/
 theorem line_union_diff (A B : Set ℂ) :
-    Line (A ∪ B) ↔ Line A ∧ Line (B ∖ A) := by
+    Line (A ∪ B) ↔ Line A ∧ Line (B \ A) := by
   constructor
   · intro h
     exact ⟨fun z hz => h z (Or.inl hz), fun z hz => h z (Or.inr hz.1)⟩
@@ -24,11 +24,11 @@ theorem line_union_diff (A B : Set ℂ) :
       · exact hb z ⟨hz,h⟩
 
 theorem mismatch (A B : Set ℂ) :
-    (Line A ∧ Line (B ∖ A)) ↔ (Line B ∧ Line (A ∖ B)) := by
+    (Line A ∧ Line (B \ A)) ↔ (Line B ∧ Line (A \ B)) := by
   rw [← line_union_diff A B, ← line_union_diff B A, Set.union_comm A B]
 
 theorem selected_remainder {B : Set ℂ} (hb : Line B) (C M : Set ℂ) :
-    Line (C ∪ M) ↔ Line (C ∖ B) ∧ Line (M ∖ (B ∪ C)) := by
+    Line (C ∪ M) ↔ Line (C \ B) ∧ Line (M \ (B ∪ C)) := by
   constructor
   · intro h
     exact ⟨fun z hz => h z (Or.inl hz.1), fun z hz => h z (Or.inr hz.1)⟩
@@ -62,7 +62,7 @@ theorem twists_of_rows {ι : Type*} (Z : ι → ℂ → Prop) (tw : ι → ℝ �
     have eq : w + ((z.im - w.im : ℝ) : ℂ) * Complex.I = z := by
       apply Complex.ext
       · simp [he]
-      · simp <;> ring
+      · simp
     rw [eq]
     exact hi
   · rintro z ⟨i,hi⟩ hl
@@ -131,7 +131,7 @@ theorem vertical_cover (t : Twists C) (M : Set ℂ) :
     exact (vertical_iff t z).mpr (h ⟨z,hz,rfl⟩)
 
 theorem motive_cover (t : Twists C) (M : Set ℂ) :
-    Line (M ∖ C) ↔ reSet M ⊆ reSet C := by
+    Line (M \ C) ↔ reSet M ⊆ reSet C := by
   rw [← vertical_cover t M]
   constructor
   · intro h z hz
