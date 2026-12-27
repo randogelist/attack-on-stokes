@@ -69,10 +69,12 @@ theorem prefixAction_le {a : D} {n : ℕ} {t : ℝ} (ht : U.active n a t)
   refine mul_le_mul' le_rfl ?_
   apply lintegral_mono
   intro s
+  change (if 0 ≤ s ∧ s < t then U.criticalNorm a s ^ 4 else 0) ≤
+    (if U.active n a s then U.criticalNorm a s ^ 4 else 0)
   by_cases hs : 0 ≤ s ∧ s < t
   · have hs' : U.active n a s :=
       ⟨hs.1, hs.2.trans ht.2.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt ht.2.2⟩
-    rw [if_pos hs, if_pos hs']
+    simp only [if_pos hs, if_pos hs', le_refl]
   · rw [if_neg hs]
     exact bot_le
 
@@ -182,6 +184,8 @@ theorem finite_of_survives (n : ℕ) (a : D) (ha : a ∈ U.survives n) :
     exact ENNReal.mul_ne_top hB ENNReal.ofReal_ne_top
   refine ne_top_of_le_ne_top hdom (lintegral_mono ?_)
   intro s
+  change (if U.active n a s then U.criticalNorm a s ^ 4 else 0) ≤
+    (Ico 0 t).indicator (fun _ => B) s
   by_cases hs : U.active n a s
   · have hst : s ∈ Ico 0 t := ⟨hs.1, hs.2.1⟩
     rw [if_pos hs, Set.indicator_of_mem hst]
