@@ -87,35 +87,48 @@ private theorem paired_bound (P : ProductFacts M) (x y : M.X) :
   simp only [slots, Finset.sum_insertNone, weights, ← add_assoc] at he
   exact he.trans_eq (by ring)
 
-/-- One lift has norm at most 4/3 times the incoming bilinear norm. -/
-theorem up_bound (P : ProductFacts M) (F : Bil M) : ‖up P F‖ ≤ (4 / 3 : ℝ) * ‖F‖ := by
-  refine (up P F).opNorm_le_bound₂ (C := (4 / 3 : ℝ) * ‖F‖) (by positivity) ?_
-  intro x y
-  have h (u v : M.X) : ‖F u v‖ ≤ ‖F‖ * (‖u‖ * ‖v‖) := by
+/-- View the same map through the bundled real normed space used in
+Mixed.windowFlux and Tensor.windowP. No rescaling of the arguments. -/
+def windowBil (M : Chart d Ω) (F : Bil M) :
+    M.window.X →L[ℝ] M.window.X →L[ℝ] M.window.X := F
+
+theorem windowBil_apply (M : Chart d Ω) (F : Bil M) (x y : M.X) :
+    windowBil M F x y = F x y := rfl
+
+theorem up_apply_bound (P : ProductFacts M) (F : Bil M) (x y : M.X) :
+    ‖up P F x y‖ ≤ (4 / 3 : ℝ) * ‖windowBil M F‖ * ‖x‖ * ‖y‖ := by
+  have h (u v : M.X) : ‖F u v‖ ≤ ‖windowBil M F‖ * (‖u‖ * ‖v‖) := by
     rw [← mul_assoc]
-    exact F.le_opNorm₂ u v
-  have hs : ‖∑ i, F (V P i x) (V P i y)‖ ≤ ‖F‖ * ∑ i, ‖V P i x‖ * ‖V P i y‖ := by
+    exact (windowBil M F).le_opNorm₂ u v
+  have hs : ‖∑ i, F (V P i x) (V P i y)‖ ≤ ‖windowBil M F‖ * ∑ i, ‖V P i x‖ * ‖V P i y‖ := by
     rw [Finset.mul_sum]
     exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => h _ _)
-  have hb : (8 : ℝ) * ‖up P F x y‖ ≤ ‖F‖ * ((32 / 3 : ℝ) * ‖x‖ * ‖y‖) := by
+  have hb : (8 : ℝ) * ‖up P F x y‖ ≤ ‖windowBil M F‖ * ((32 / 3 : ℝ) * ‖x‖ * ‖y‖) := by
     calc
       _ = ‖(8 : ℝ) • up P F x y‖ := by
         rw [norm_smul, Real.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 8)]
       _ ≤ ‖F (U M x) (U M y)‖ + ‖F (W M x) (W M y)‖ + ‖∑ i, F (V P i x) (V P i y)‖ := by
         rw [factor]
         exact (norm_sub_le _ _).trans (add_le_add (norm_sub_le _ _) le_rfl)
-      _ ≤ ‖F‖ * (‖U M x‖ * ‖U M y‖ + ‖W M x‖ * ‖W M y‖ +
+      _ ≤ ‖windowBil M F‖ * (‖U M x‖ * ‖U M y‖ + ‖W M x‖ * ‖W M y‖ +
           ∑ i, ‖V P i x‖ * ‖V P i y‖) := by
         rw [mul_add, mul_add]
         exact add_le_add (add_le_add (h _ _) (h _ _)) hs
       _ ≤ _ := mul_le_mul_of_nonneg_left (paired_bound P x y) (norm_nonneg _)
   linarith only [hb]
 
+/-- One lift has norm at most 4/3 times the incoming bilinear norm. -/
+theorem up_bound (P : ProductFacts M) (F : Bil M) :
+    ‖windowBil M (up P F)‖ ≤ (4 / 3 : ℝ) * ‖windowBil M F‖ :=
+  (windowBil M (up P F)).opNorm_le_bound₂
+    (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4 / 3) (norm_nonneg (windowBil M F)))
+    (up_apply_bound P F)
+
 theorem iterate_bound (P : ProductFacts M) (F : Bil M) (n : ℕ) :
-    ‖iterateUp P F n‖ ≤ (4 / 3 : ℝ) ^ n * ‖F‖ := by
+    ‖windowBil M (iterateUp P F n)‖ ≤ (4 / 3 : ℝ) ^ n * ‖windowBil M F‖ := by
   induction n with
   | zero =>
-    change ‖F‖ ≤ (4 / 3 : ℝ) ^ 0 * ‖F‖
+    change ‖windowBil M F‖ ≤ (4 / 3 : ℝ) ^ 0 * ‖windowBil M F‖
     simp only [pow_zero, one_mul, le_refl]
   | succ n ih =>
     rw [pow_succ', mul_assoc]

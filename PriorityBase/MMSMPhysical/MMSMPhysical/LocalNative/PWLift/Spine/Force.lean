@@ -47,22 +47,16 @@ private theorem linear_bound (M : Chart d Ω) (ν : MMSM.RealViscosity) (x : M.X
   rw [norm_smul, norm_neg, Real.norm_of_nonneg ν.property.le]
   exact mul_le_mul_of_nonneg_left (sub_twice_bound M x) ν.property.le
 
-private theorem nonlinear_bound (P : ProductFacts M) (x y : M.X) :
-    ‖up P (graphBase P) x y‖ ≤ (4 / 3 : ℝ) * ‖graphBase P‖ * ‖x‖ * ‖y‖ := by
-  apply ((up P (graphBase P)).le_opNorm₂ x y).trans
-  exact mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (up_bound P (graphBase P)) (norm_nonneg x)) (norm_nonneg y)
-
 theorem normalizedRate_bound (P : ProductFacts M) (ν : MMSM.RealViscosity) (x : M.X) :
-    ‖normalizedRate P ν x‖ ≤ ν.val * ‖x‖ + (4 / 3 : ℝ) * ‖graphBase P‖ * ‖x‖ ^ 2 := by
+    ‖normalizedRate P ν x‖ ≤ ν.val * ‖x‖ + (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * ‖x‖ ^ 2 := by
   unfold normalizedRate
   apply (norm_sub_le _ _).trans
-  rw [pow_two, ← mul_assoc ((4 / 3 : ℝ) * ‖graphBase P‖)]
-  exact add_le_add (linear_bound M ν x) (nonlinear_bound P x x)
+  rw [pow_two, ← mul_assoc ((4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖)]
+  exact add_le_add (linear_bound M ν x) (up_apply_bound P (graphBase P) x x)
 
 theorem normalizedRate_sub_bound (P : ProductFacts M) (ν : MMSM.RealViscosity) (x y : M.X) :
     ‖normalizedRate P ν x - normalizedRate P ν y‖ ≤
-      (ν.val + (4 / 3 : ℝ) * ‖graphBase P‖ * (‖x‖ + ‖y‖)) * ‖x - y‖ := by
+      (ν.val + (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * (‖x‖ + ‖y‖)) * ‖x - y‖ := by
   let F := up P (graphBase P)
   have he : normalizedRate P ν x - normalizedRate P ν y =
       (-ν.val) • ((x - y) - twice M (x - y)) - (F (x - y) x + F y (x - y)) := by
@@ -77,12 +71,12 @@ theorem normalizedRate_sub_bound (P : ProductFacts M) (ν : MMSM.RealViscosity) 
   rw [he]
   apply (norm_sub_le _ _).trans
   apply (add_le_add (linear_bound M ν (x-y)) ((norm_add_le (F (x-y) x) (F y (x-y))).trans
-    (add_le_add (nonlinear_bound P (x-y) x) (nonlinear_bound P y (x-y))))).trans_eq
+    (add_le_add (up_apply_bound P (graphBase P) (x-y) x) (up_apply_bound P (graphBase P) y (x-y))))).trans_eq
   ring
 
 theorem normalizedRate_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
     {r : ℝ} {x : M.X} (hx : ‖x‖ ≤ r) :
-    ‖normalizedRate P ν x‖ ≤ ν.val * r + (4 / 3 : ℝ) * ‖graphBase P‖ * r ^ 2 := by
+    ‖normalizedRate P ν x‖ ≤ ν.val * r + (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * r ^ 2 := by
   apply (normalizedRate_bound P ν x).trans
   exact add_le_add (mul_le_mul_of_nonneg_left hx ν.property.le)
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg x) hx 2) (by positivity))
@@ -90,12 +84,12 @@ theorem normalizedRate_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
 theorem normalizedRate_sub_ball (P : ProductFacts M) (ν : MMSM.RealViscosity)
     {r : ℝ} {x y : M.X} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) :
     ‖normalizedRate P ν x - normalizedRate P ν y‖ ≤
-      (ν.val + (8 / 3 : ℝ) * ‖graphBase P‖ * r) * ‖x - y‖ := by
+      (ν.val + (8 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * r) * ‖x - y‖ := by
   apply (normalizedRate_sub_bound P ν x y).trans
   apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
   apply add_le_add le_rfl
   calc
-    _ ≤ (4 / 3 : ℝ) * ‖graphBase P‖ * (r + r) :=
+    _ ≤ (4 / 3 : ℝ) * ‖windowBil M (graphBase P)‖ * (r + r) :=
       mul_le_mul_of_nonneg_left (add_le_add hx hy) (by positivity)
     _ = _ := by ring
 

@@ -40,7 +40,7 @@ theorem time_iff_projected (P : ProductFacts M) (h : Translation.AdditiveWave M)
 
 /-- Quantitative version of graph_tower, including order zero. -/
 theorem graph_lift (P : ProductFacts M) (h : Translation.AdditiveWave M) (n : ℕ) :
-    ∃ F : Bil M, ‖F‖ ≤ (4 / 3 : ℝ) ^ n * ‖graphBase P‖ ∧
+    ∃ F : Bil M, ‖windowBil M F‖ ≤ (4 / 3 : ℝ) ^ n * ‖windowBil M (graphBase P)‖ ∧
       ∀ x y, graphFlux P (M.half ((twice M ^ n) x)) (M.half ((twice M ^ n) y)) =
         (twice M ^ n) (F x y) :=
   ⟨iterateUp P (graphBase P) n, iterate_bound P _ n, iterate_eq P (graph_cov P h) n⟩
