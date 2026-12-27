@@ -835,3 +835,9 @@ globs = [
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayVelocityMean",
   "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS.E6_Exceptions.ClayViscosity",
 ]
+
+# Goal 01 is opt-in. The default assembly stays unchanged.
+[[lean_lib]]
+name = "SCBGoal01"
+roots = []
+globs = ["SCBGoal01.Spine.Obstruction", "SCBGoal01.main"]
