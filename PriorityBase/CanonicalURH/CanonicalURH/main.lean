@@ -1,4 +1,5 @@
 import CanonicalURH.Spine.Comparison
+import CanonicalURH.Spine.Covariance
 import CanonicalURH.Spine.Germs
 import CanonicalURH.Spine.Kernel
 import CanonicalURH.Spine.Local
@@ -46,6 +47,20 @@ theorem LOCAL_CANONICAL_URH (s : R.Inputs) (c : R.ClassicalTotal)
   obtain ⟨e,f⟩ := R.local_iff s c hr p
   exact ⟨e,f,e.trans (f.trans (observation_zero h 0))⟩
 
+/-- Version using the registry rows, right-half-plane translation laws
+and dual sector closure. Reflection of zeros follows from the functional
+equations and analytic continuation. -/
+theorem CANONICAL_URH_OF_GERMS (p : R.ClassicalData) (c : R.ClassicalTotal)
+    (laws : R.CuspLaws) (seed : ∃ z ∈ R.zeros .cusp, z.re = 1/2) :
+    (R.CompleteURH ↔ R.MotiveTotal ∧ observation (R.zeros .cusp) 0 < 1 ∧
+      Line (R.zeros .motive ∖ R.zeros .cusp)) ∧
+    (R.LocalProducts → (R.CompleteURH ↔ observation (R.zeros .cusp) 0 = 0)) := by
+  have s := R.classical_inputs p
+  have t := R.cusp_twists c laws seed
+  exact ⟨(CANONICAL_URH R s c t).2.2, fun q => (LOCAL_CANONICAL_URH R s c p.regular q t).2.2⟩
+
+#print axioms CANONICAL_URH_OF_GERMS
+#print axioms alarm_series
 #print axioms PRESENTED_CANONICAL_URH
 #print axioms CANONICAL_ARITHMETIC_ADMISSION
 #print axioms CANONICAL_URH

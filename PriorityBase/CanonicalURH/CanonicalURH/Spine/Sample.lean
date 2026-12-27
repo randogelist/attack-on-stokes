@@ -46,6 +46,29 @@ theorem alarm_term (k j : ℕ) :
     simp [digitWeight, he]
   · simp [frozen, singletonBit, hj]
 
+/-- Exact evaluation of the nonzero branch, with the original pairing. -/
+theorem alarm_series :
+    sample alarm = ∑' k : ℕ, 2 / (1 + (4 : ℝ) ^ (k * (k+1))) := by
+  let f : ℕ → ℝ := fun n => if frozen (singletonBit 0) n then digitWeight n else 0
+  let g := fun k : ℕ => Nat.pair k 0
+  have inj : Function.Injective g := by
+    intro i j h
+    simpa [g] using congrArg Nat.unpair h
+  have supp : Function.support f ⊆ Set.range g := by
+    intro n hn
+    have h : (Nat.unpair n).2 = 0 := by
+      by_contra he
+      exact hn (by simp [f, frozen, singletonBit, he])
+    exact ⟨(Nat.unpair n).1, (congrArg (Nat.pair (Nat.unpair n).1) h.symm).trans
+      (Nat.pair_unpair n)⟩
+  rw [alarm, sample_binary]
+  change (∑' n, f n) = _
+  rw [← inj.tsum_eq supp]
+  apply tsum_congr
+  intro k
+  change (if frozen (singletonBit 0) (Nat.pair k 0) then digitWeight (Nat.pair k 0) else 0) = _
+  rw [alarm_term, if_pos rfl]
+
 variable {C : Set ℂ}
 
 theorem slope_test (h : Twists C) (N : ℕ) (hN : 0 < N) : slopeHit C N ↔ ¬ Line C := by
