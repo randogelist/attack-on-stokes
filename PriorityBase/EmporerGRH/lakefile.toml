@@ -1,0 +1,25 @@
+name = "EmporerGRH"
+version = "0.1.0"
+defaultTargets = ["EmporerGRH"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "PriorityBaseEmporerAllDimensions"
+path = "../EmporerAllDimensions"
+
+[[require]]
+name = "GRH"
+path = "../../LeanCutout/CompilePackets/AHVRPNT/packages/GRH"
+
+[[require]]
+name = "TheEndOfRH"
+path = "../../The_end_of_rh"
+
+[[lean_lib]]
+name = "EmporerGRH"
+roots = ["EmporerGRH.main"]
+globs = ["EmporerGRH.+"]
