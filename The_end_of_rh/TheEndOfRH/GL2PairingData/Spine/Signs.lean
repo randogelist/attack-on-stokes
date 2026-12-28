@@ -88,8 +88,13 @@ theorem prod_mask (p : Pattern d) (i : V × ℕ) :
     unfold matchesAt at h
     obtain ⟨j, hj⟩ := not_forall.mp h
     apply Finset.prod_eq_zero (Finset.mem_univ j)
-    rcases S.atRow_sign i j with ha | ha <;> rcases bit_sign (p j) with hb | hb <;>
-      rw [ha, hb] at hj ⊢ <;> norm_num at hj ⊢
+    rcases S.atRow_sign i j with ha | ha
+    · rcases bit_sign (p j) with hb | hb
+      · exact (hj (ha.trans hb.symm)).elim
+      · norm_num [ha, hb]
+    · rcases bit_sign (p j) with hb | hb
+      · norm_num [ha, hb]
+      · exact (hj (ha.trans hb.symm)).elim
 
 def restrictMean (p : Pattern d) (M : ℝ → (V × ℕ → ℝ) →ₗ[ℝ] ℝ) (X : ℝ) :
     (V × ℕ → ℝ) →ₗ[ℝ] ℝ where
