@@ -174,7 +174,8 @@ theorem strict_spec (h : ∀ N : ℕ, 2 ≤ N → ShellSpec N (starts N))
     subst N
     constructor
     · rw [Finset.card_singleton, Nat.cast_one]
-      linarith only [lift_small_power hN (by decide)]
+      rw [div_lt_iff₀ (by norm_num : (0 : ℝ) < 231), one_mul]
+      exact lt_of_le_of_lt (lift_small_power hN (by decide)) (by norm_num)
     · intro n hn
       obtain rfl := Finset.mem_singleton.mp hn
       exact ⟨by decide, by decide, lift_one⟩
@@ -213,7 +214,11 @@ private theorem lift_prefix (P : ℕ → ℕ → Prop)
       refine ⟨{1}, ?_, ?_⟩
       · rw [Finset.card_singleton, Nat.cast_one]
         have hsmall := lift_small_power hN (by decide)
-        rcases pair with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> linarith only [hsmall]
+        have hD : 16 < D := by
+          rcases pair with ⟨_, rfl⟩ | ⟨_, rfl⟩ <;> norm_num
+        have hpos : 0 < D := lt_trans (by norm_num : (0 : ℝ) < 16) hD
+        rw [div_lt_iff₀ hpos, one_mul]
+        exact lt_of_le_of_lt hsmall hD
       · intro n hn
         have he := Finset.mem_singleton.mp hn
         subst n
