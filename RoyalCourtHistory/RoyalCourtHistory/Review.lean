@@ -1,0 +1,48 @@
+import RoyalCourtHistory.main
+
+/-! Optional checks for the native review target. Read the theorem types as
+well as the axiom reports. Inputs of theorems are visible in their types. -/
+
+#check RoyalCourtHistory.ROYAL_COURT_ULTRAFILTER_CLASSIFICATION
+#check RoyalCourtHistory.courtOrderIso
+#check RoyalCourtHistory.ROYAL_COURT_FULL_HISTORY_ORDER_EMBEDDING
+#check RoyalCourtHistory.ROYAL_COURT_HISTORY_ORDER_ISOMORPHISM
+#check RoyalCourtHistory.ROYAL_COURT_HISTORY_IFF_INFINITE
+#check RoyalCourtHistory.ROYAL_COURT_DISJOINT_COFINAL_COPIES
+#check RoyalCourtHistory.ROYAL_COURT_SYMMETRY_CARDINAL
+#check RoyalCourtHistory.ROYAL_COURT_HISTORY_CARDINAL
+#check RoyalCourtHistory.ROYAL_COURT_COPIES_ABOVE
+#check RoyalCourtHistory.ROYAL_COURT_SEQUENCE_COMPARISON
+#check RoyalCourtHistory.ROYAL_COURT_OMEGA_ONE_COPIES
+#print RoyalCourtHistory.WeakP
+#print RoyalCourtHistory.Markers
+#print RoyalCourtHistory.MarkerSupply
+#print RoyalCourtHistory.HistorySupply
+#print RoyalCourtHistory.Realizes
+#print RoyalCourtHistory.Copies
+#print axioms RoyalCourtHistory.ROYAL_COURT_ULTRAFILTER_CLASSIFICATION
+#print axioms RoyalCourtHistory.color_up_to_flip
+#print axioms RoyalCourtHistory.orbit_iff_permutation
+#print axioms RoyalCourtHistory.courtOrderIso
+#print axioms RoyalCourtHistory.color_orbit_iff
+#print axioms RoyalCourtHistory.fixed_ae
+#print axioms RoyalCourtHistory.free_row_diagonal
+#print axioms RoyalCourtHistory.rk_right_cancel
+#print axioms RoyalCourtHistory.proper_sum
+#print axioms RoyalCourtHistory.compare_sum
+#print axioms RoyalCourtHistory.sum_history
+#print axioms RoyalCourtHistory.makeLadder
+#print axioms RoyalCourtHistory.lift_iff
+#print axioms RoyalCourtHistory.cross_iff
+#print axioms RoyalCourtHistory.label_descent
+#print axioms RoyalCourtHistory.smaller_upper
+#print axioms RoyalCourtHistory.sequence_counterexample
+#print axioms RoyalCourtHistory.ROYAL_COURT_FULL_HISTORY_ORDER_EMBEDDING
+#print axioms RoyalCourtHistory.ROYAL_COURT_HISTORY_ORDER_ISOMORPHISM
+#print axioms RoyalCourtHistory.ROYAL_COURT_HISTORY_IFF_INFINITE
+#print axioms RoyalCourtHistory.ROYAL_COURT_DISJOINT_COFINAL_COPIES
+#print axioms RoyalCourtHistory.ROYAL_COURT_SYMMETRY_CARDINAL
+#print axioms RoyalCourtHistory.ROYAL_COURT_HISTORY_CARDINAL
+#print axioms RoyalCourtHistory.ROYAL_COURT_COPIES_ABOVE
+#print axioms RoyalCourtHistory.ROYAL_COURT_SEQUENCE_COMPARISON
+#print axioms RoyalCourtHistory.ROYAL_COURT_OMEGA_ONE_COPIES
