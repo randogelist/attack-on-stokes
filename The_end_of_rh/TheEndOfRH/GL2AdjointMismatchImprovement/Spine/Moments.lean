@@ -68,7 +68,7 @@ theorem GramAt.square (G : GramAt M x y s) :
   · intro i
     simp only [row, adj]
     ring
-  · norm_num [target, coincide]
+  · simp [target, coincide] <;> norm_num
 
 /-- The basis of the degree-four symmetric moment problem in (7). -/
 structure Table (M : ℝ → (ι → ℝ) →ₗ[ℝ] ℝ) (x y : ι → ℝ) : Prop where
@@ -90,7 +90,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, avg]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply ((((((((G.entry .u .v).scale (2)).add
       (G.entry .z .one)).add
       (G.entry .w .one)).add
@@ -100,7 +100,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, avg]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply ((((((((((((G.entry .u .z).scale (3)).add
       ((G.entry .w .v).scale (3))).add
       (G.entry .v .z)).add
@@ -114,7 +114,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, avg]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply ((((((((G.entry .u .v).scale (-2)).add
       (G.entry .z .one)).add
       (G.entry .w .one)).add
@@ -124,7 +124,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, avg, prod, gap]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply ((((((((((((G.entry .u .z).scale (-1)).add
       ((G.entry .w .v).scale (-1))).add
       (G.entry .v .z)).add
@@ -138,7 +138,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, avg, prod, gap]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply (((((((((((((((G.entry .w .z).scale (-2)).add
       (G.entry .z .z)).add
       (G.entry .w .w)).add
@@ -155,7 +155,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, avg, prod, gap]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
   · apply (((((((((G.entry .w .z).add
       ((G.entry .u .z).scale (3))).add
       ((G.entry .w .v).scale (3))).add
@@ -168,7 +168,7 @@ theorem BX04_table (G : GramAt M x y False) : Table M x y := by
     · intro i
       simp only [row, adj, fourth, prod]
       <;> ring
-    · norm_num [target, coincide]
+    · simp [target, coincide] <;> norm_num
 
 theorem Table.p (T : Table M x y) :
     Moment M (fun i => prod (x i) (y i)) 1 := by

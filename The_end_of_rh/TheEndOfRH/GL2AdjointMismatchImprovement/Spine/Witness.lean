@@ -21,7 +21,12 @@ namespace Extremal
 
 private inductive Node where
   | n1 | n2 | n3 | n4 | n5 | n6 | n7 | n8
-  deriving Fintype
+
+private instance : Fintype Node := by
+  classical
+  refine ⟨{Node.n1, Node.n2, Node.n3, Node.n4, Node.n5, Node.n6, Node.n7, Node.n8}, ?_⟩
+  intro n
+  cases n <;> simp
 
 private abbrev Site := Node × Bool
 
@@ -205,10 +210,12 @@ private theorem disagreement (n : Node) (b : Bool) :
     mismatch (leftTrace (n,b)) (rightTrace (n,b)) = offDiag n := by
   by_cases h : center n ^ 2 - joint n = 0
   · have hr : rad n = 0 := by simp [rad, h]
-    have ho : offDiag n = 0 := by cases n <;> norm_num [center, joint, offDiag] at h ⊢
+    have ho : offDiag n = 0 := by
+      cases n <;> first | rfl | norm_num [center, joint] at h
     cases b <;> simp [mismatch, leftTrace, rightTrace, hr, ho]
   · have hr : 0 < rad n := Real.sqrt_pos.2 (lt_of_le_of_ne (valid n).2.2 (Ne.symm h))
-    have ho : offDiag n = 1 := by cases n <;> norm_num [center, joint, offDiag] at h ⊢
+    have ho : offDiag n = 1 := by
+      cases n <;> first | rfl | norm_num [center, joint] at h
     have hne : leftTrace (n,b) ≠ rightTrace (n,b) := by
       intro he
       cases b <;> simp only [leftTrace, rightTrace] at he <;> linarith
