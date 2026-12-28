@@ -1,0 +1,1 @@
+import CollatzFastShell.Project
