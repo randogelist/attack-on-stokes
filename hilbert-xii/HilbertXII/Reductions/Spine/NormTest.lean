@@ -16,7 +16,7 @@ theorem norm_factor_iff (N : A →* J) (hN : Function.Surjective N) (χ : A →*
   · intro h
     choose s hs using hN
     have eq (a b : A) (hab : N a = N b) : χ a = χ b := by
-      have hh := h (a / b) (by rw [map_div, hab, div_self])
+      have hh := h (a / b) (by rw [map_div, div_eq_one]; exact hab)
       rw [map_div, div_eq_one] at hh
       exact hh
     let ψ : J →* U :=
@@ -89,7 +89,7 @@ theorem power_character {n : ℕ} {y : L} (hy : y ≠ 0) (a : E)
   refine ⟨χ, fun t => (hc t).symm, ?_⟩
   intro t
   apply Units.ext
-  rw [Units.val_pow]
+  rw [Units.val_pow_eq_pow_val]
   exact hp t
 
 variable [FiniteDimensional E L] [IsGalois E L]
@@ -142,7 +142,7 @@ theorem rejected_sum [Fintype D.N.ker] {y : L} {χ : A →* Lˣ} (hy : y ≠ 0)
   let f (v : D.N.ker) := D.art v.val y
   have he : (∑ v, f v) = (χ t : L) * ∑ v, f v := by
     calc
-      _ = ∑ v, f (u * v) := ((Equiv.mulLeft u).sum_comp f).symm
+      _ = ∑ v, f (u * v) := (Equiv.sum_comp (Equiv.mulLeft u) f).symm
       _ = _ := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_
@@ -210,7 +210,7 @@ theorem accepted_coverage {I : Type*} (z : I → L) (χ : I → A →* Lˣ)
       unfold f
       calc
         _ = ∑ g : L ≃ₐ[E] L, c (D.art t * g) * (D.art t * g) (z i) :=
-          ((Equiv.mulLeft (D.art t)).sum_comp (fun g => c g * g (z i))).symm
+          (Equiv.sum_comp (Equiv.mulLeft (D.art t)) (fun g => c g * g (z i))).symm
         _ = _ := by
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl ?_

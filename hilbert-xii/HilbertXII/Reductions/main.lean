@@ -100,7 +100,7 @@ theorem marked_normal_ray {I : Type*} [Fintype I]
     rw [hor]
     exact sparse_full M.support hi hcover
   have hlin := normal_of_modes ι z hall
-  have htr := trace_generator ι 1 x
+  have htr : Algebra.trace K H z = 1 := trace_generator ι 1 x
   refine ⟨hrows, ?_, htr, hlin, normal_adjoin z hlin, hall, mixed_trace ι z, ?_⟩
   · rw [hor]
     exact A.assemble_boundary 1 hrows

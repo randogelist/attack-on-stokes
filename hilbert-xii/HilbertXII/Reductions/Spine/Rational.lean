@@ -97,8 +97,12 @@ theorem boundary (law : A.PrimeLaw σ) (hf : ClassInvariant f)
     rw [← Finset.mul_sum, mul_left_comm]
   have he' : A.Fast (fun p => weights A w p - g (σ p)) := fast (σ := σ) (f := f) hb he
   have hsum : Summable (fun p => (weights A w p - (g ∘ σ) p) / (A.Q p : ℂ)) := by
-    have hh := law.fast_abs _ he' 1
-    simpa only [PrimeIndex.term, Complex.cpow_one, Function.comp_apply] using hh
+    have hterm : A.term (fun p => weights A w p - g (σ p)) 1 =
+        fun p => (weights A w p - (g ∘ σ) p) / (A.Q p : ℂ) := by
+      funext p
+      simp only [PrimeIndex.term, Complex.cpow_one, Function.comp_apply]
+    rw [← hterm]
+    exact law.fast_abs _ he' 1
   have ht := A.moving_limit (law.moving_mean g hg) hsum
   rw [hmean, mul_right_comm, inv_mul_cancel₀ logTwo_ne, one_mul] at ht
   have hd : HasSum (fun j : ℕ => if j = 0 then logTwo⁻¹ else 0) logTwo⁻¹ :=

@@ -32,8 +32,9 @@ private theorem bounded_transfer {w v : ℕ → ℂ} {B : ℝ} (hb : ∀ p, ‖w
     Summable (A.term w s) := by
   refine Summable.of_norm_bounded (ht.norm.mul_left B) ?_
   intro p
-  have hp : (1 : ℝ) ≤ A.Q p := by exact_mod_cast A.pos p
+  have hp : (1 : ℝ) ≤ A.Q p := by exact_mod_cast (show 1 ≤ A.Q p from A.pos p)
   have hpos := zero_lt_one.trans_le hp
+  change ‖A.term w s p‖ ≤ B * ‖A.term v t p‖
   rw [norm_term, norm_term, ← mul_div_assoc]
   exact div_le_div₀ ((norm_nonneg _).trans (hb p)) (hb p) (by positivity)
     (Real.rpow_le_rpow_of_exponent_le hp hle)
@@ -97,7 +98,7 @@ theorem normal_convergence (A : PrimeIndex) : NormalConvergence A := by
       ((differentiableAt_const (Complex.log (A.Q p : ℂ))).mul differentiableAt_id).cexp
       (Complex.exp_ne_zero _)).differentiableWithinAt
   have hb (p : ℕ) (s : ℂ) (hs : s ∈ U) : ‖F p s‖ ≤ ‖A.term w 0 p‖ := by
-    have hp : (1 : ℝ) ≤ A.Q p := by exact_mod_cast A.pos p
+    have hp : (1 : ℝ) ≤ A.Q p := by exact_mod_cast (show 1 ≤ A.Q p from A.pos p)
     have hpos := zero_lt_one.trans_le hp
     have hz : (0 : ℂ).re ≤ s.re := by rw [Complex.zero_re]; exact le_of_lt hs
     change ‖A.term w s p‖ ≤ ‖A.term w 0 p‖
@@ -120,7 +121,7 @@ theorem fast_absolute (h : Expansion A (fun _ => 1) 1)
   filter_upwards [he, A.norm_exhaust.eventually (ht.eventually (gt_mem_nhds zero_lt_one))]
     with p hp hQ
   change R * ((A.Q p : ℝ) ^ k * ρ ^ A.Q p) < 1 at hQ
-  have hq : (1 : ℝ) ≤ A.Q p := by exact_mod_cast A.pos p
+  have hq : (1 : ℝ) ≤ A.Q p := by exact_mod_cast (show 1 ≤ A.Q p from A.pos p)
   have hp' : ‖w p‖ * (A.Q p : ℝ) ^ (2 - s.re) ≤ 1 := by
     calc
       _ ≤ ‖w p‖ * (A.Q p : ℝ) ^ (k : ℝ) :=
@@ -132,6 +133,7 @@ theorem fast_absolute (h : Expansion A (fun _ => 1) 1)
       _ ≤ 1 := hQ.le
   have hq' : (0 : ℝ) < A.Q p := zero_lt_one.trans_le hq
   rw [Real.rpow_sub hq', ← mul_div_assoc, div_le_iff₀ (by positivity), one_mul] at hp'
+  change ‖A.term w s p‖ ≤ ‖A.term (fun _ => 1) 2 p‖
   rw [norm_term, norm_term, norm_one, show (2 : ℂ).re = 2 by norm_num,
     div_le_div_iff₀ (by positivity) (by positivity), one_mul]
   exact hp'

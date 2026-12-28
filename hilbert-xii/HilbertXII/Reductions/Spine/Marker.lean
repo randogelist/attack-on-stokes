@@ -70,7 +70,8 @@ theorem marked_block_iff (ι : R →+* ℂ) (hι : Function.Injective ι)
     (∑ d, (∑ j, (η d j : ℂ)) * ι (m d * u d)) ≠ 0 ↔ ∃ d, η d = 1 := by
   refine ⟨block_support_upper η _, fun hex => ?_⟩
   have hsum : (∑ d, (∑ j, (η d j : ℂ)) * ι (m d * u d)) =
-      (Fintype.card J : ℂ) * ι (∑ d, if η d = 1 then m d * u d else 0) := by
+      (Fintype.card J : ℂ) * ι (∑ d, @ite R (η d = 1) (Classical.propDecidable _)
+        (m d * u d) 0) := by
     rw [map_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
     by_cases h : η d = 1

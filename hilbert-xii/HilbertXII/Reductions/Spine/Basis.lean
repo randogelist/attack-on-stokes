@@ -39,6 +39,7 @@ theorem scaled_fiber_mode (π : G →* C) (f : G → ℂ) (χ : C →* ℂˣ)
     _ = ∑ g : C, ∑ σ : G, if π σ = g then (χ g : ℂ) * f σ else 0 := by
       refine Finset.sum_congr rfl ?_
       intro g _
+      dsimp only
       rw [← mul_assoc (Fintype.card C : ℂ), mul_left_comm (r : ℂ),
         ← mul_assoc (r : ℂ), hk, one_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl ?_

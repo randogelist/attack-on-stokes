@@ -45,7 +45,7 @@ theorem prime_power_witness [Fintype J] (j : J) (hj : j ≠ 1) :
     ∃ p k : ℕ, p.Prime ∧ p ∣ Fintype.card J ∧ (j ^ k) ^ p = 1 ∧ j ^ k ≠ 1 := by
   have hn : orderOf j ≠ 1 := mt orderOf_eq_one_iff.mp hj
   obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd hn
-  refine ⟨p, orderOf j / p, hp, hd.trans (orderOf_dvd_card j), ?_, ?_⟩
+  refine ⟨p, orderOf j / p, hp, hd.trans (orderOf_dvd_card (x := j)), ?_, ?_⟩
   · rw [← pow_mul, Nat.div_mul_cancel hd, pow_orderOf_eq_one]
   · intro h
     have hlo := Nat.le_of_dvd (Nat.div_pos (Nat.le_of_dvd (orderOf_pos j) hd) hp.pos)
@@ -217,10 +217,10 @@ theorem power_compare (d e : ℕ) (z w : L) (hz : z ≠ 0) (hw : w ≠ 0)
     · intro h
       have h' := mul_right_cancel₀ hn (h.trans (one_mul r).symm)
       apply Units.ext
-      rw [Units.val_pow]
-      exact div_eq_one.mp h'
+      rw [Units.val_pow_eq_pow_val]
+      exact (div_eq_one_iff_eq (pow_ne_zero e (ψ t).ne_zero)).mp h'
     · intro h
-      rw [h, Units.val_pow, div_self (pow_ne_zero _ (ψ t).ne_zero), one_mul]
+      rw [h, Units.val_pow_eq_pow_val, div_self (pow_ne_zero _ (ψ t).ne_zero), one_mul]
   constructor
   · intro h
     refine ⟨r, ?_, hn, ?_⟩

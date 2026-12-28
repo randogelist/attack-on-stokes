@@ -26,8 +26,9 @@ theorem point_limit (k : ℕ) : Tendsto (point k) atTop (𝓝 1) := by
   have ht : Tendsto step atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp (Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ)))
   have hc := (Complex.continuous_ofReal.tendsto 0).comp ht
-  simpa only [point, Function.comp_def, Complex.ofReal_zero, mul_zero, add_zero] using
-    (hc.const_mul (Complex.ofReal (scale k))).const_add (1 : ℂ)
+  have hl := (hc.const_mul (Complex.ofReal (scale k))).const_add (1 : ℂ)
+  rw [Complex.ofReal_zero, mul_zero, add_zero] at hl
+  exact hl
 
 theorem point_right (k : ℕ) : ∀ᶠ X in atTop, 1 < (point k X).re := by
   filter_upwards [eventually_gt_atTop 1] with X hX
@@ -43,8 +44,8 @@ private theorem log_point (k X : ℕ) (h : 1 < (point k X).re) :
     intro he
     rw [point, he, mul_zero, add_zero, Complex.one_re] at h
     exact (lt_irrefl _ h)
-  rw [point, add_sub_cancel_left]
-  exact Complex.log_ofReal_mul (show 0 < scale k by unfold scale; positivity) hn
+  have hs : 0 < scale k := by unfold scale; positivity
+  rw [point, add_sub_cancel_left, Complex.log_ofReal_mul hs hn, Complex.ofReal_log hs.le]
 
 variable {A : PrimeIndex} {w : ℕ → ℂ} {m : ℂ}
 
@@ -116,11 +117,14 @@ theorem total_hasSum (h : Absolute A w) (c : Fin n → ℂ) :
     (fun i => c i * difference A w i.val X)
   intro i
   have ht := ((h _ (hX i).1).hasSum.sub (h _ (hX i).2).hasSum).mul_left (c i)
-  unfold difference PrimeIndex.primeSum
-  convert ht using 1
-  funext p
-  simp only [atom, PrimeIndex.term, Pi.sub_apply]
-  ring
+  have eqTerms : (fun p => w p * (c i * atom i.val X (A.Q p))) =
+      (fun p => c i * (A.term w (point i.val X) p - A.term w (point (i.val+1) X) p)) := by
+    funext p
+    simp only [atom, PrimeIndex.term, div_eq_mul_inv, one_mul]
+    ring
+  change HasSum (fun p => w p * (c i * atom i.val X (A.Q p))) (c i * difference A w i.val X)
+  rw [eqTerms]
+  exact ht
 
 private theorem cut_sum (A : PrimeIndex) (w : ℕ → ℂ) (X : ℕ) :
     HasSum (fun p => w p * cut X (A.Q p)) (A.moving w X) := by
@@ -128,7 +132,6 @@ private theorem cut_sum (A : PrimeIndex) (w : ℕ → ℂ) (X : ℕ) :
   change Tendsto (fun t : Finset ℕ => ∑ p ∈ t, w p * cut X (A.Q p)) atTop (𝓝 (A.moving w X))
   apply tendsto_const_nhds.congr'
   filter_upwards [eventually_ge_atTop S] with t ht
-  change A.moving w X = ∑ p ∈ t, w p * cut X (A.Q p)
   calc
     _ = ∑ p ∈ S, w p * cut X (A.Q p) := by
       apply Finset.sum_congr rfl
