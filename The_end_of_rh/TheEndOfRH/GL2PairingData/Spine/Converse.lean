@@ -64,7 +64,7 @@ theorem not_exceptional (G : GramAt R.mean x y s) (pb : R.PowerBound)
 theorem eligible_of_gram (F : Comparison S x y L) (E : EulerInputs R S x y L)
     (pb : R.PowerBound) (nx : ∀ i, 0 ≤ x i) (ny : ∀ i, 0 ≤ y i)
     (G : GramAt R.mean x y s) : L.Eligible := by
-  have H := G.interval (a := 0) (b := 1) le_rfl zero_lt_one
+  have H := G.interval (α := 0) (β := 1) le_rfl zero_lt_one
   refine ⟨?_,?_,?_⟩
   · by_contra h
     exact not_exceptional G pb E nx (marginal_left G) (marginal_left H) (F.left h)

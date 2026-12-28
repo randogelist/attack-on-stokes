@@ -57,6 +57,15 @@ theorem classDenominator (G : GramAt R.mean x y s) (H : GramAt (S.restrictMean p
       atTop (𝓝 1) := (H.interval ha hab).unitMass
   simpa only [mul_one, sub_add_cancel, zero_add] using he.add hm
 
+/-- Tendsto.div returns the quotient of functions. Expose its value
+at each cutoff before simplifying the numerator and the limit. -/
+private theorem div_limit {N D : ℝ → ℝ} {c : ℝ}
+    (hn : Tendsto N atTop (𝓝 c)) (hd : Tendsto D atTop (𝓝 1)) :
+    Tendsto (fun X => N X / D X) atTop (𝓝 c) := by
+  have h := hn.div hd one_ne_zero
+  rw [div_one] at h
+  exact h.congr' (Eventually.of_forall fun _ => rfl)
+
 private theorem ratio_lower {N D A U : ℝ → ℝ} {c : ℝ}
     (he : Tendsto (fun X => N X - A X) atTop (𝓝 0))
     (hd : Tendsto D atTop (𝓝 1)) (hu : Tendsto U atTop (𝓝 1))
@@ -65,7 +74,7 @@ private theorem ratio_lower {N D A U : ℝ → ℝ} {c : ℝ}
   have hp := (tendsto_order.1 hd).1 0 zero_lt_one
   have move (g : ℝ → ℝ) (t : ℝ) (hg : Tendsto g atTop (𝓝 t)) :
       Tendsto (fun X => (N X - A X + g X) / D X) atTop (𝓝 t) := by
-    simpa only [zero_add, div_one] using (he.add hg).div hd one_ne_zero
+    simpa only [zero_add] using div_limit (he.add hg) hd
   obtain ⟨g,hg,hga⟩ := hm
   have hlow : Minor atTop (fun X => N X / D X) c := by
     refine ⟨_,move g c hg,?_⟩
@@ -105,7 +114,7 @@ theorem classTransfer (G : GramAt R.mean x y s) (H : GramAt (S.restrictMean p R.
     unfold Moment at hm
     have he := scaled_error R S p k G hR ha hab hf
     have hd := classDenominator R S p G H hR ha hab
-    simpa only [sub_add_cancel, zero_add, div_one] using (he.add hm).div hd one_ne_zero
+    simpa only [sub_add_cancel, zero_add] using div_limit (he.add hm) hd
 
 end GL2PairingData
 end

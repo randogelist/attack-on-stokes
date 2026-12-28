@@ -18,7 +18,7 @@ def smallGap (x y : V × ℕ → ℝ) (i : V × ℕ) : ℝ :=
 theorem flag_of_first (G : GramAt R.mean x y s) (pb : R.PowerBound)
     (h : FirstAgree x y) (hu : InUnit (smallGap x y)) : s := by
   by_contra hn
-  have H := G.interval (a := 0) (b := 1) le_rfl zero_lt_one
+  have H := G.interval (α := 0) (β := 1) le_rfl zero_lt_one
   have m : Moment (intervalMean R.mean 0 1) (smallGap x y) (1/50) := by
     apply ((((H.entry .w .w).add (H.entry .z .z)).sub
       ((H.entry .w .z).scale 2)).scale (1/100)).changeRow

@@ -50,7 +50,7 @@ theorem weak_lower (p : Pattern d) (G : GramAt R.mean x y s)
     (H : GramAt (S.restrictMean p R.mean) x y s) (pb : R.PowerBound)
     (nx : ∀ i, 0 ≤ x i) (ny : ∀ i, 0 ≤ y i) :
     (1:ℝ)/7 ≤ liminf (relative R S p true 0 1 (disc x y)) atTop := by
-  have I := H.interval (a := 0) (b := 1) le_rfl zero_lt_one
+  have I := H.interval (α := 0) (β := 1) le_rfl zero_lt_one
   have f := (marginal_left I).powers.2.2.2
   have g := (marginal_right I).powers.2.2.2
   apply classLower R S p true G H pb le_rfl zero_lt_one (mismatch_unit x y)
@@ -66,7 +66,7 @@ theorem BX08 (F : Comparison S x y L) (E : EulerInputs R S x y L)
     have G := h.gram
     have he := eligible_of_gram F E pb nx ny G
     have H := BX07 E he G
-    have hi (p : Pattern d) := (H p).interval (a := 0) (b := 1) le_rfl zero_lt_one
+    have hi (p : Pattern d) := (H p).interval (α := 0) (β := 1) le_rfl zero_lt_one
     refine ⟨finite_side G H pb nx (fun p => marginal_left (hi p)),
       finite_side G H pb ny (fun p => marginal_right (hi p)),?_⟩
     let p : Pattern d := fun _ => false
