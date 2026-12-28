@@ -38,7 +38,7 @@ theorem bx01_graph [CompleteSpace W] (G : Graph W Z) {u : ℝ → W}
   have ha := hu t ht
   exact (((G.D.analyticAt (deriv u t)).comp ha.deriv).add
     ((G.L.analyticAt (u t)).comp ha)).add
-      ((G.B.analyticAt_bilinear (u t, u t)).comp (ha.prod ha))
+      ((G.B.analyticAt_bilinear (u t, u t)).comp₂ (f := u) (g := u) (x := t) ha ha)
 
 def budget (r : ℝ → Z) : ℝ := Real.sqrt (∫ t in (0:ℝ)..1, ‖r t‖ ^ 2)
 
@@ -81,8 +81,11 @@ theorem bx03_upper {P : (ℝ → Z) → Prop} {E : Set ℝ} (hE : E ⊆ unitTime
     Cardinal.mk E ≤ Cardinal.aleph 1 := by
   apply upper hu h.counts
   intro r hr s hs hne
-  exact (bx01_coincidence (h.analytic r hr) (h.analytic s hs)
-    (fun e => hne (h.separates r hr s hs e))).mono (fun _ ht => ⟨hE ht.1, ht.2⟩)
+  have hc := bx01_coincidence (h.analytic r hr) (h.analytic s hs)
+    (fun e => hne (h.separates r hr s hs e))
+  apply hc.mono
+  intro t ht
+  exact And.intro (hE ht.1) ht.2
 
 theorem bx03 {P : (ℝ → Z) → Prop} {E : Set ℝ} (hE : E ⊆ unitTimes)
     (h : GW P E) : Cardinal.mk E ≤ Cardinal.aleph 1 := by

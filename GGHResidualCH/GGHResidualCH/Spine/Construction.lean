@@ -154,7 +154,10 @@ theorem coherent_of_plus {P : (ℝ → Z) → Prop} {h l q : Z}
     rw [mul_comm]
     exact (div_lt_iff₀ hε).mp (by linarith)
   apply hu n
-  exact hc.mono fun r hr => ⟨mem_iUnion.mpr ⟨n, hr⟩, (hb n r hr).trans he⟩
+  apply hc.mono
+  intro r hr
+  change r ∈ Γ ∧ budget r < ε
+  exact ⟨mem_iUnion.mpr ⟨n, hr⟩, (hb n r hr).trans he⟩
 
 theorem ch_iff_coherent {P : (ℝ → Z) → Prop} {h l q : Z} (hh : h ≠ 0)
     (hp : ContainsProfile P h l q) :
