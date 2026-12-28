@@ -126,7 +126,8 @@ private theorem parent_rule (f : Forest J) (m : ℕ) (op : J → Block → Block
   rw [he]
   dsimp only [F]
   by_cases h : ∃ i, f.parent m j = some i
-  · rw [dif_pos h, Classical.choose_spec h] <;> rfl
+  · rw [dif_pos h]
+    exact congrArg (fun t : Option J => op j (prior B t)) (Classical.choose_spec h).symm
   · have hn : f.parent m j = none := by
       cases hj : f.parent m j with
       | none => rfl
