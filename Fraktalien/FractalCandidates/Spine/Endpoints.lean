@@ -54,8 +54,11 @@ private theorem smallAlphabet (m : ℕ) (hl : 1 ≤ m) (hr : m ≤ 2) :
 
 theorem small_dimension (m : ℕ) (hl : 1 ≤ m) (hr : m ≤ 2) :
     dimH (range (digits m 0)) = ENNReal.ofReal (Real.log (m+1 : ℕ) / Real.log 4) := by
-  have hh := (BX02 (smallAlphabet m hl hr)).dimension
-  simpa only [digits, series, code, smul_eq_mul, Nat.add_zero] using hh
+  have he : digits m 0 = code (fun _ => num m) := by
+    funext a
+    simp only [digits, series, code, Nat.add_zero, smul_eq_mul]
+  rw [he]
+  exact (BX02 (smallAlphabet m hl hr)).dimension
 
 structure SumResult : Prop where
   representation : ∀ m, sumset m = range (digits m 0)
