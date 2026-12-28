@@ -6,9 +6,21 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 namespace UniversalRHTransfer
 
+/-- Translate a natural range to the closed integer interval [-n,n]. -/
+def gridAxis176 (n : ℕ) : Finset ℤ :=
+  (Finset.range (2*n+1)).image (fun i => (i : ℤ) - (n : ℤ))
+
+private theorem mem_gridAxis176 (n : ℕ) (a : ℤ) :
+    a ∈ gridAxis176 n ↔ -(n : ℤ) ≤ a ∧ a ≤ (n : ℤ) := by
+  simp only [gridAxis176, Finset.mem_image, Finset.mem_range]
+  constructor
+  · rintro ⟨i,hi,he⟩
+    omega
+  · rintro ⟨hl,hu⟩
+    exact ⟨(a + (n : ℤ)).toNat, by omega, by omega⟩
+
 def gridCodes176 (k : ℕ) : Finset (ℤ × ℤ) :=
-  let j : ℤ := ((k+1 : ℕ) : ℤ)
-  (Finset.Icc (-(2*j)) (2*j)).product (Finset.Icc (-(3*j)) (3*j))
+  gridAxis176 (2*(k+1)) ×ˢ gridAxis176 (3*(k+1))
 
 def gridCoord176 (k : ℕ) (a : ℤ) : ℚ :=
   (a : ℚ) / (4 * ((k+1 : ℕ) : ℚ))
@@ -52,10 +64,10 @@ private theorem grid_box176 (k : ℕ) (z : ℂ) (p : ℤ × ℤ)
     (|z.re| ≤ 1/2 ∧ |z.im| ≤ 3/4) ↔ p ∈ gridCodes176 k := by
   have hd : (0 : ℝ) < 4 * ((k+1 : ℕ) : ℝ) := by positivity
   have hr : (1/2 : ℝ) * (4 * ((k+1 : ℕ) : ℝ)) =
-      ((2 * ((k+1 : ℕ) : ℤ) : ℤ) : ℝ) := by push_cast; ring
+      (((2 * (k+1) : ℕ) : ℤ) : ℝ) := by push_cast; ring
   have hi : (3/4 : ℝ) * (4 * ((k+1 : ℕ) : ℝ)) =
-      ((3 * ((k+1 : ℕ) : ℤ) : ℤ) : ℝ) := by push_cast; ring
-  simp only [gridCodes176, Finset.mem_product, Finset.mem_Icc]
+      (((3 * (k+1) : ℕ) : ℤ) : ℝ) := by push_cast; ring
+  rw [gridCodes176, Finset.mem_product, mem_gridAxis176, mem_gridAxis176]
   exact and_congr (grid_bounds176 hd hx hr) (grid_bounds176 hd hy hi)
 
 theorem grid_iff_code176 (k : ℕ) (z : ℂ) :
