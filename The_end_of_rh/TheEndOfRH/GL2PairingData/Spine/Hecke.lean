@@ -6,7 +6,8 @@ namespace GL2PairingData
 open GL2Improvement GL2Improvement.Boundary Filter
 open scoped Topology Classical
 
-open GL2Mismatch GrandRHGL12.Arithmetic GL2Improvement.Native
+open GL2Mismatch (Pair Good Row power hecke traceRow traceRow_one tensor_nonneg)
+open GrandRHGL12.Arithmetic GL2Improvement.Native
 universe u
 variable {K : Type u} [Field K] [NumberField K]
 
@@ -37,7 +38,7 @@ theorem hecke_characters (D : Pair K) (π : CuspTwo K) (v : Good D.S)
     exact zero_ne_one hd
   have ha := left_ne_zero_of_mul hn
   have hb := right_ne_zero_of_mul hn
-  have hu : a / b * (b / a) = 1 := by field_simp <;> ring
+  have hu : a / b * (b / a) = 1 := by field_simp
   have hsum : a / b + b / a = ((‖a+b‖^2 - 2 : ℝ) : ℂ) := by
     rw [Complex.ofReal_sub,Complex.ofReal_ofNat,satake_ratio a b ha hb ht]
     ring
@@ -77,7 +78,7 @@ private theorem rec_conserved (b : ℝ) (r : ℕ) :
       (4 - b ^ 2) * ratioTrace b r ^ 2 = 4 * (4 - b ^ 2) := by
   induction r with
   | zero =>
-    simp only [Nat.zero_add, ratioTrace]
+    simp only [ratioTrace]
     ring
   | succ r ih =>
     change (2 * ratioTrace b (r + 2) - b * ratioTrace b (r + 1)) ^ 2 +

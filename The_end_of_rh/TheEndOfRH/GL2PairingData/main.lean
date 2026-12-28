@@ -6,7 +6,8 @@ namespace GL2PairingData
 open GL2Improvement GL2Improvement.Boundary Filter
 open scoped Topology Classical
 
-open GL2Mismatch GrandRHGL12.Arithmetic GL2Improvement.Native
+open GL2Mismatch (Pair Good)
+open GrandRHGL12.Arithmetic GL2Improvement.Native
 universe u
 variable {K : Type u} [Field K] [NumberField K]
 
