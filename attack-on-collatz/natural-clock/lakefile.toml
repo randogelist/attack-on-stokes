@@ -1,0 +1,16 @@
+name = "CollatzNaturalClock"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["CollatzNaturalClock"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "CollatzFrontierAZeroDensity"
+path = "../frontier-a-zero-density"
+
+[[lean_lib]]
+name = "CollatzNaturalClock"
+globs = ["CollatzNaturalClock", "CollatzNaturalClock.+"]
