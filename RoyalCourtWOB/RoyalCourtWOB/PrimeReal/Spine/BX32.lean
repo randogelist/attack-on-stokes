@@ -177,7 +177,7 @@ theorem binary (h : MarkerGap b) : BinaryCode (z b) := by
       change (n ∈ A ∨ n ∈ B) ↔ n ∈ C
       have hn := hd n
       by_cases ha : n ∈ A <;> by_cases hb : n ∈ B <;> by_cases hc : n ∈ C <;>
-        norm_num [digit, ha, hb, hc] at hn ⊢
+        norm_num [digit, ha, hb, hc] at hn <;> simp [ha, hb, hc]
   · rintro ⟨hd, rfl⟩
     unfold z
     rw [← (h.summable_digit A).tsum_add (h.summable_digit B)]

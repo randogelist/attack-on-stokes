@@ -265,7 +265,7 @@ theorem BX31_count {R t : ℕ} (hR : 2^20 ≤ R) (ht : 20 ≤ t) (hd : 2^t ≤ R
     linarith only [h.central]
   have hnum : 4*(R : ℝ)/t + (R : ℝ)/(4*t) ≤ 16*(R : ℝ)/(3*((t : ℝ)+5)) := by
     field_simp
-    <;> nlinarith only [hr0, mul_nonneg hr0 (sub_nonneg.mpr ht')]
+    linarith only [ht']
   have hremove : (primeBand R : ℝ) ≤ ((rootBlock R).card : ℝ) + primesThrough R := by
     exact_mod_cast h.remove
   have hcount : (R : ℝ)/(4*t) - 5*Real.sqrt R - 1 ≤ ((rootBlock R).card : ℝ) := by

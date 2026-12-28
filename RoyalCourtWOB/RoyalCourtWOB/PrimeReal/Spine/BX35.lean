@@ -47,7 +47,8 @@ theorem Normalized.upward (hf : Normalized z f) (hz : BinaryCode z)
 
 theorem Normalized.compl (hf : Normalized z f) (hz : BinaryCode z) (A : Set ℕ) :
     f (z A) + f (z Aᶜ) = 1 := by
-  have h := hf.union hz (A := A) (B := Aᶜ) (by simp)
+  have hd : Disjoint A Aᶜ := Set.disjoint_left.mpr fun _ ha hc => hc ha
+  have h := hf.union hz hd
   have heq : A ∪ Aᶜ = Set.univ := by
     ext n
     by_cases hn : n ∈ A <;> simp [hn]
