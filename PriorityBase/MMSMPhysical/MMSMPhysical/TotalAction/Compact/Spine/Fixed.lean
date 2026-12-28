@@ -17,7 +17,6 @@ set_option maxRecDepth 4000
 set_option backward.isDefEq.respectTransparency false
 open BTierLeanTreeMirror MMSMQuantumExclusion ModifiedNSE
 open BTierLeanTreeMirror.QUANTUM_EXCLUSION
-open scoped ContDiff
 
 namespace MMSMPhysical.TotalAction.Realize.R05.Compact
 open Native CXCore
@@ -38,7 +37,7 @@ def continuum (d : ℕ) : Frequencies (Euclidean.Space d) d where
   κ := fun x j => x j
   ω := fun x => ‖x‖
   measurable := continuous_norm.measurable
-  even := fun x => by rw [norm_neg]
+  even := fun x => norm_neg x
 
 abbrev T (d : ℕ) := ↥((lattice d).core)
 abbrev W (d : ℕ) := ↥((continuum d).core)
@@ -94,8 +93,9 @@ theorem lattice_series {d : ℕ} (v : Physical.Field d) (f : T d)
       ∑ j : Fin d, frequencyWeight k * Complex.normSq (Physical.coeff v k j)) = w := by
     funext k
     by_cases h : k = 0
-    · subst k
-      simp only [if_pos rfl,w,lattice_zero,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero]
+    · rw [if_pos h]
+      subst k
+      simp only [w,lattice_zero,norm_zero,zero_pow (by decide : 2 ≠ 0),mul_zero]
     · rw [if_neg h]
       simp only [w,EuclideanSpace.norm_sq_eq,hf,Complex.normSq_eq_norm_sq,Finset.mul_sum]
   rw [he,lattice_charge]
