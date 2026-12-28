@@ -1,0 +1,4464 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "Definitions",
+    "Dynamics",
+    "FiniteAlgebra",
+    "MatrixWitness",
+    "CrownMain",
+    "MatrixObstruction",
+    "RawSearch",
+    "SearchMain"
+  ],
+  "compiled_modules": {
+    "Definitions": {
+      "baseline_sha256": "3825f37751b438c3f5bd70dffb5c4e565f3642c33836147cb6399dcb93d81815",
+      "candidate_sha256": "3825f37751b438c3f5bd70dffb5c4e565f3642c33836147cb6399dcb93d81815"
+    },
+    "Dynamics": {
+      "baseline_sha256": "64cea58dff2baddcbf4715e9cf62a1d87207b358a2b17ad1a492417f60d42b1f",
+      "candidate_sha256": "061394214e70e895fe9b3a9bb94df35128b52d0cfe6b57c51b1c53f9f7059776"
+    },
+    "FiniteAlgebra": {
+      "baseline_sha256": "5e77e691243d2e088fe6b7ea5f58b2e6d59407d9fd1ec1a5dc068a179890be06",
+      "candidate_sha256": "9d937814c1adbd267dc44f89cc0fa85c2da0239d25bf008b12602b801942b3be"
+    },
+    "MatrixWitness": {
+      "baseline_sha256": "793e2e0c4d4c6cee0ac787298e54b2f8649dabd0de8a7396a05bb2b913aae34e",
+      "candidate_sha256": "61ac951e8705a2036576461167ee71a1fcab9e18a34cd296782e658f6550bbed"
+    },
+    "CrownMain": {
+      "baseline_sha256": "00a42a8ffb3370fb6319b785fc6142d048921d7d6e0619d78a6201a08ee46aba",
+      "candidate_sha256": "00a42a8ffb3370fb6319b785fc6142d048921d7d6e0619d78a6201a08ee46aba"
+    },
+    "MatrixObstruction": {
+      "baseline_sha256": "74af4f80f454417e0e883b74a8cc21cec20c250fdab264d6858dc5e59bf0bc05",
+      "candidate_sha256": "c3d557c4f23a784f24cf2ee4de1987d2e2f45010b3c5140d72a39be16cba4722"
+    },
+    "RawSearch": {
+      "baseline_sha256": "1e2f874676ed72926fc4a7e3938fd99045103165f8c61dbf9bd135f9fb5b4d51",
+      "candidate_sha256": "1e2f874676ed72926fc4a7e3938fd99045103165f8c61dbf9bd135f9fb5b4d51"
+    },
+    "SearchMain": {
+      "baseline_sha256": "b7353beac70e02d0a7bbf6754a0dad1d5f6b36ca2792ec9b89230e9dcbd4c006",
+      "candidate_sha256": "b7353beac70e02d0a7bbf6754a0dad1d5f6b36ca2792ec9b89230e9dcbd4c006"
+    }
+  },
+  "matched": [
+    {
+      "name": "CollatzFiniteWitness.ACCEPTED_DIMENSION_POSITIVE",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "411e264c021cf8e109b04c5c77d53701626af999f0d01773d2aa1f8b39a8a0cb"
+    },
+    {
+      "name": "CollatzFiniteWitness.ACCEPTED_EXISTS_IFF_POSITIVE_DIMENSION",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0d3d846d09ad372a17ed6159663c1804104c178cee1dc1b2a05d0a458fec5ff3"
+    },
+    {
+      "name": "CollatzFiniteWitness.ACCEPTED_REQUIRES_FIRST_ROW_COUPLING",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d546a775cc415751e9369a5db8d40674f358b882b8ba9c6b096f7f02fe4f8a46"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine",
+      "owner": "FiniteAlgebra",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f6f89b1e202b0402af79d58f047c64c0c027411fd8a20194e7a83a70d5bb9d4f"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.bias",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b9d20eea1ccede5beb1767ae5aa4a7b6bb002dd8bf6fde38d7ae9632f2972610",
+      "body_sha256": "0e99e615eb289ee18cf91fe8f3a28ac3420c938b665c11cd34d81efcdf7f4939"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.casesOn",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "986f304cac2f323dda03da241ea82c1aa6457fa6b47b78c6db4d4143e4f8dedb",
+      "body_sha256": "9fa138751ab938a60d738c6e9e8813e110fe266a5363080015a4a206593cce7a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.compose",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "66a6784eb19625d91578c60afd2d47583e2a7b46546a3f76a033d4a2b941910f",
+      "body_sha256": "5018459647dfc4ced4479c84c8806f7ccc8374df99ea64868ab6ee02701af235"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.compose.eq_1",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b73b4de1e9ee14daa20525dc87ba9be8ca2b8c4018c20003ef9c6bc1301fa624"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.ctorIdx",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e196a0c906f89a6bd96c77e8f61bb9201da2a9fd682654b40fb49cc3eb94303b",
+      "body_sha256": "a6f4fec4775ac20970f4dc2ea09bd3780fd09bf35e279ff9dfa721d17effa2fb"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7e603df31d86f04b31addcbc41af6bf47dcd7a2e77087e126b4addae1d20141e",
+      "body_sha256": "84d704a317d6f30c58e19d12a3757a198e0eb807278a00ecd958c6a4cabf497a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_coeff_le",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9c208016e36e18c8ac1d29f262d9c9d595456f7de57f33f89f1c8dce16bd7430"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_coeff_strict",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "353f80365e6c4129f1ca9d82c67d20ca1ff8f4ddddca6136375e13f18bee7f73"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_compose",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e370e4b5136d642d271f0319b450a5d8d0c8388da55d594f91a46f1d1a74a068"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_identity",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3a213499b3653034663b0f16aa191961d4215463cf9f7950ab888692c5cbe474"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_mono",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1511f2e6d3e25b412114e1704f38a4336bdceb6df0f53e1d4bb325cad85311cc"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.eval_strict",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f91d23cc7cf0d75ab4a4429d491794773bd27267bb9a1a5d202d366dd96e900e"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.identity",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "30f7b7149ee69ca150b1ede104eb68afde3409bc1f9450bb8c6bff991f2a0448",
+      "body_sha256": "3197c0ba5c5e493ee993a54a725dd6a5555818dd861a57f55d1a488e0c8dd570"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.identity.eq_1",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3854c3bd16a7f19321d5ba2a00f8c3eed9e1815035b085a01f41fc79150cc087"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.matrix",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "342c75890f899e4292a3e88d622513ba553b179f5254ec860d906f3f623e3288",
+      "body_sha256": "8fa72e0f87e9edee56ef549b8d0c123a6cbf5008d51145cfe85c3ce70d2f20ec"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.mk",
+      "owner": "FiniteAlgebra",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5069427df40221c6cc26606cdc55a4b02704e4f6a15fb92b8cc9ac5dd6a29a41"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.mk.inj",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8e808a82baadbfd447e1759db238110cd5b98c13abab48ae30548433e4177f41"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.mk.injEq",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c02007d44dcff8b5327c00709fb3f7fb7a437695e7dc471b3eab253d74f982a5"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.mk.noConfusion",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "030f84495985a71de763e8206eddf602c0a6328ffef7c00e2095afa83473ea03",
+      "body_sha256": "1ea41b3da58885077f13f481ef949d4eb9314d9e8f03b2569e92c982d2aa8832"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.mk.sizeOf_spec",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f012fe695d30113f47597e452b530218dd055fa8cfae4005a5f6eedcf1dcf623"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.noConfusion",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "d65179f0a4e8fef3a1852e36e37e1f0b61e9b828accd867f40f02063d251a52c",
+      "body_sha256": "a08a927427369763e9fc8ab032229d3287fcf5e4b23fc7f0cf5e6f24d41a3e28"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.noConfusionType",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "4ed7dd9fc5b9ed88082b722f03c3130ff7ec173f5ef6666dcd5f39271b48134e",
+      "body_sha256": "361612356cd0f6213473897b7621da80712d6532f5bc056538c2c56ba0cf7720"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.rec",
+      "owner": "FiniteAlgebra",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "c2fd4a7057b0a980ad80e30a7b51946ec1b4ca2a9458a81c9ec97b42a7373c86"
+    },
+    {
+      "name": "CollatzFiniteWitness.Affine.recOn",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "986f304cac2f323dda03da241ea82c1aa6457fa6b47b78c6db4d4143e4f8dedb",
+      "body_sha256": "d9952a624db21f7a5e03b2873d7f3f30c6391ada926c524ff5667bc77eb75e26"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary",
+      "owner": "Dynamics",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.below",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "81107f053f406a4fcd5f6bf6e52eeb5341a895c98fd9518c6f76f86c27f28dac",
+      "body_sha256": "96b6c20f11def9daec13f4dcaf95abc0080056628dd4032cb594a1af78076418"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ceaacba543b9de75df12f88e3866989782b3fe67b23b6e15f7c0a7bff82515e3"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f0b88c6d9e55beee1a0dee2c85b61911ca2e2f79b6132049eab23e98b8f5f1a3",
+      "body_sha256": "de664c9e0f3d31929a58055dd257375045327f1b93f892433397037243d0c597"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0.inj",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e326989671e20c5c95edb8ce46844745f974f787464bec3f7b3943ae9aaf5011"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0.injEq",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1864224e849808cdb4708a6828855043a7ba96063f02d4204825f1846b725195"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0.noConfusion",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "48936001cb6c40774c8800871f2f9763298e16e68a998c2c3bcacbf63b08a919",
+      "body_sha256": "8890db2dfe219858199cc66b78e599842848c891b70551bae4861b37523a350d"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit0.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "78124e2a8a5ef15fe068a8cca3cedd40937d13a22227b047b307abe820c1434a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ceaacba543b9de75df12f88e3866989782b3fe67b23b6e15f7c0a7bff82515e3"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "1d7e17279ade823ccf70d712f449e6801e17cb4007d677f56b8e422f582062de",
+      "body_sha256": "3053833d7e8a3741eba48dc8e793681043e62409d3099204574bcfdde8013f47"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1.inj",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "63ea9da001600d143cfe7bc2a4bb984c2b3e0a43219adf8c85b30fdd6ab189b4"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1.injEq",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b500d79dbf9cebd5527489d883bb9a4d3ee97523d085b09fd8566265bd30dc14"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1.noConfusion",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "0bea108a685d84dff03ec0100fe7b080e2abf11ba87be3bdc56c79db46aee204",
+      "body_sha256": "f0bb8fdfe92b035e8544281fef1c4c2a705b34cd7c61a8efe10c8363097b6f93"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.bit1.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a5ddcef32d2333c413e69004f5596943c216f4f82e95f1544558109249d5174e"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.brecOn",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "2cde593ac785c89f90bb963cea59a3e865ad8deec296b18c83ebfbf9d8af952b",
+      "body_sha256": "bbe3e2f2993750024aee0bbc55d3aeff6a7063cccde3273916c025364c1fff9e"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.brecOn.eq",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "9da97c32d0f3e848981efaf3081ca4178828bfc4fcdbddf8078a1dc45821aaea"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.brecOn.go",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f8b8cf8a5363df55c1af7386428d698688e699e5e0faadc4ae679af463e6c990",
+      "body_sha256": "b8d6873a1689b765b5d3e3175601090ee3ec499a1d63039f858f8c44c982c2bc"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.casesOn",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "9b084e53c261b451b34470138701127aaa6328db7b11e43c3739e4e55cdc40b9",
+      "body_sha256": "91965d8b55b9c6056bc2789ad6ef979337e3ea0b901a6c63e4f4cdab19a376bc"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.ctorElim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "162fe790de143baf2e33a5cc74664ae7b86eead4b5f64da5ca7107c83806d162",
+      "body_sha256": "96b22a5a82f2407cac8c84637b145956b5efec010ecb7276a99444040a104d44"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.ctorElimType",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "633c8803e6753a6115588cbb239b9e2e5b32ea512b6b3ff797efbf613048c78b",
+      "body_sha256": "4a589757039c479a0ad6b2af321d959a226360a585705e46aeb5ecabf672b4cd"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.ctorIdx",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "21f3d0e28f4bdbabbc8dba2bd9beee00d891b240135282f9a2cb341e362641af",
+      "body_sha256": "ffcf96fea91af585226f0e4a3a511a652c76c44a8614948500e79c7a74733eea"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.noConfusion",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "e69962f411f6efb3319eef081be1d33bd9ece59aec803828182d8e1bee9becaf",
+      "body_sha256": "1cab6ce2e0612f613ba7e6923958b9c06ff695295f4af00067a9a7cfed3e1ec7"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.noConfusionType",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "015972775f120c6a57bcbf0753db8ba192023b139f7d15dc96172f997e5c0cf8",
+      "body_sha256": "eb8db7e89c297026320d31f4b6b572fea5ca0a92f3e6d37fb0756a6d2296b92c"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.one",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "72592686fa4ea6e74e2b48fda4e93f36ba8a36296943453dfeee79bd0fa1e9ca"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.one.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "8290f91f742b02a5dfe9930195c57aa085c656ce45b6eb60fc75b276cd3c3177",
+      "body_sha256": "2484c213818344e90240c4b58b4b4261b268b191bb4d890a2bf42e8839275e87"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.one.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9d0382068a4677b417462475c1cf0fafae2be264636de0f343ce84d6d60d1170"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.rec",
+      "owner": "Dynamics",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "4da615a8894941b92a50f6fe1d758a4723e1b55ca2cc531ac1469589ffdd8b41"
+    },
+    {
+      "name": "CollatzFiniteWitness.Binary.recOn",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "585a8b8dfd71ba6c87638647fd3d3f3395c19c5ef435ae1ad2123b3ce6e6a4da",
+      "body_sha256": "35da773cb3a45ceeb1ad5b016c96619464f044f781160f7373636450f39c0008"
+    },
+    {
+      "name": "CollatzFiniteWitness.C",
+      "owner": "CrownMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4e839ff771d39c7a6d34919dae6a171f707805428fae35f438e2ef9b3be2f71",
+      "body_sha256": "49c232a9087aadc2fe27bf4d654b8002afeb1f672478bbb3ba85f88706bd12e5"
+    },
+    {
+      "name": "CollatzFiniteWitness.C.eq_1",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aa17e465674f2c3fe5689ff22d7e7b0265c2081cd1df663516ea0a8bfbacda62"
+    },
+    {
+      "name": "CollatzFiniteWitness.CHECKER_SOUND",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ff1d418e47e3cf62662443ceaecff01a84f227833085879abf2d23966ced6b61"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check",
+      "owner": "MatrixWitness",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "271d80d3efb0728903b44a1abf510450d9b7ddbab11f67200e6c3301e6df957b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.bias",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e189e73483069e5b1c493b4103ea88c70658e7c61d848c882b49655858239e2e"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.casesOn",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "a870f09d38a0a8a8cf5ffdc4348b3f76b5b7c7c26887f20d34dc60a6f5594c79",
+      "body_sha256": "f99054ea36039a58f741121b4b105399034d412e6bffd7319b835b764a345b24"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.matrix",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1b59a342d46642753d96a97031da6abdd93bff3e05cf0d5cf730528cde2c7b1b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.mk",
+      "owner": "MatrixWitness",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "531c38fc68e4ca580e930fea25df109f0acb36510f405423ab905f4470961e24"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.odd_strict",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "683930ad979bcf436a4167a88541f193ee9142339004e52718a31fc5659c3083"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.positive",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "79ef1b22d4c88d9ba7bc50407b01ca31a037a858a782a2a3e9acd2c626f8c11b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.rec",
+      "owner": "MatrixWitness",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "22a2759d496f21acc4c9490cf4113b6e5373d6dca299e643ea6cd7e478238b09"
+    },
+    {
+      "name": "CollatzFiniteWitness.Check.recOn",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "a870f09d38a0a8a8cf5ffdc4348b3f76b5b7c7c26887f20d34dc60a6f5594c79",
+      "body_sha256": "8225a93d36722c1e1ad56ea7365e506a34561e92c733c90bf180d555045b537b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Collatz",
+      "owner": "CrownMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "78a805f84cce1b8c9fa7ed00ac4e02c73c8b2841ab8d2aa7c40f34fe5c58e96c"
+    },
+    {
+      "name": "CollatzFiniteWitness.FINITE_WITNESS_IMPLIES_COLLATZ",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aa31c521f5d0357ba8360d582c636bfc1d3f53ab563bc266f117a5ded2614360"
+    },
+    {
+      "name": "CollatzFiniteWitness.FirstRowScalar",
+      "owner": "MatrixObstruction",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "110bfb58a4c622fbafeeaaf47eaf310d6ce4369837d162ecf7960fa8d3539432",
+      "body_sha256": "31b57b6a9467532dbc7fe77df9365832dd1427c79cc27801d6d9f44dedd877ee"
+    },
+    {
+      "name": "CollatzFiniteWitness.Mat",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f6f89b1e202b0402af79d58f047c64c0c027411fd8a20194e7a83a70d5bb9d4f",
+      "body_sha256": "54a929efb11653fea211360f4f824e2322036feb052973d26d803fbaf458df10"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking",
+      "owner": "Definitions",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.casesOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "dfa2d732f7af74257d83fa718f934ea0fd990fd7691fed41589122f25cfccfc8",
+      "body_sha256": "0e0546aaa25e9b840e01265147280aac6aca6e2c30d09c9c02b35ecdb6c4f850"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.ctorIdx",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "12d016e7e6bcea38cd2468d1f90771503b00893f398991f7a9c36b6ddb980702",
+      "body_sha256": "c2b995fd29a0c2c696fc81620e3acf6ef77acddb1de293f0157f0eed63452a39"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.mk",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9eeaad3e091e5e96e899a8132baf9fec5717a2a9ecafaed6fea9ea7c7d1b4769"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.mk.inj",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "08e88d8d627abcce68c6eb73c62497aa70a3ffc9c345eec6fe24a94015a94f7e"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.mk.injEq",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5a5cdfb8fde56f142234104e8fec3a05739b85e0fb34854b53675e6381c02be6"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.mk.noConfusion",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3f0cd3d285bf7a2ed70b5bcf8975c9dc76694396817ab84aaa8ce8ce2d78abd6",
+      "body_sha256": "4c273e11c39957b3b820604910267cf0b13f9a2bcdba995b06f9573af64e31ad"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.mk.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2f7cbeb7a904b01c7a7ec9c164271a3eb15f93d2a75fcb1d1ad03212b2f56f38"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.noConfusion",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "21d63df5ed9cc72671286a2fac79d1d840fc23d0a4765debe8f0038feba37d4d",
+      "body_sha256": "42164474d404932824ef73baa3651f56f8b8973093f3244a7dbca54d7c18ed33"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.noConfusionType",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "4c3465d5df7728b2e03ad218edc91c417a546bb57de1d1536b50e2a9e724540f",
+      "body_sha256": "5c69de66f02ac30320ece4ddc41350c93080cbdaa4fdee258b9dc8e12288e30b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.odd_strict",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e5d355624b2069daaac3610b61608547f480ae7950c4157d16fa7ec57a5a520d"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.rank",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aac62b4d7ff9b3182c6008370f00c574a345c13ba5eee5d6d4e66a006775e538",
+      "body_sha256": "afa39228e87b9c1d22442c70da0d1fd4555824393d4e2f88428c6df8e9dab3e5"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.rec",
+      "owner": "Definitions",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "06e5efe3021714c15ed7464422a1db4b4989dd09f514fed16a96592f7679eb77"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.recOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "dfa2d732f7af74257d83fa718f934ea0fd990fd7691fed41589122f25cfccfc8",
+      "body_sha256": "9dd45a5ff58de55349312ac71c83e0fe75399ae3e8a3112b94f61c3e01ebcea0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Ranking.weak",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dc305d5fe4829287539d9c8c3b30c056349dd41f8c93a4263754c84c0e94229e"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.ACCEPTED_INDEX_EVENTUALLY_FOUND",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "12cc22ac69df2d15336bbc3d37ac75c08021039e73d33dab1bf6597f37bc1c62"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.BOUNDED_SEARCH_SOUND",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5309b3ad3b4addd97858ab9dfb2df5cfa359174c97ea02ccf55eb52c8e776698"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.CHECK_CODE_SOUND",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a13d8d77f1367cabf4a29d016ccbc6fbb2fe1d9ccd727250306bb688194b9b9b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.COUNTABLE_RAW_SEARCH",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9e66ae73b4a406f8a20ee9acf657c7e23c88f5483b427ecd1eec0615581c85e0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.DECODE_POSITIVE_ENTRIES",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ccf8c009ea8ca57d465e21f944b94ddfb8acce0d06e1f9a455fc12123c398e1c"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.FirstRowCoupled",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "271d80d3efb0728903b44a1abf510450d9b7ddbab11f67200e6c3301e6df957b",
+      "body_sha256": "cb9c9d628e97ef22a415ea2af9a896ca21b261beb4359f0e74ed9ba75e5a8aa8"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.INDEXED_SEARCH_IFF_ORIGINAL_ACCEPTANCE",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a6d2fad8db1bac8f8136b0479a83e7d6573ebfe2c2777291156af76e9a6c163f"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.INDEXED_SEARCH_IMPLIES_COLLATZ",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ff30b9ac8ce0d7eee52759ccddcc8402b4a1ab4d6f4993e63b1b49a686871687"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.ORIGINAL_WITNESS_COVERED",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1f39d6890d1f8c5588933cdd95327ac9d958c2d9f577be7ea9e223a4192bdeaa"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RAW_SEARCH_DIMENSIONS_UNBOUNDED",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "be98dbb35f2b9430ce8654b1322f494e44a64ab5a83a02f3ca4035e1259d3cd1"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.REDUCED_CHECK_EQ_ORIGINAL",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "28aabc20e76df7af3ab6a71815533573ddb16a0c4161111103e81067bdb70976"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness",
+      "owner": "RawSearch",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.biasCode",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a8f80e3644ba0e5d48aa1d17c6f2635f268c79a133472bc261660be179a48dd5",
+      "body_sha256": "49998c21f26497de4ff8450996db9b1462ca78f25c8a64a10c7fa2dfda8b6983"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.casesOn",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "34eababe31bb26dfca3af11014ae0b22bb4cdadd6f925e1d604dfb7b8b7ac387",
+      "body_sha256": "5eea04f2f1d7530c6b739e84de46476d61f994305c3394acc5855ae1a3c3c0c6"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.code",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "38d94597f4b839e1ffd44da8cffde5e77c5ab28a73da59d33c1a02806dc43781",
+      "body_sha256": "1917b9289a6ea25d328c0bce2bfae952e45b12170834aa6278ddd37f61b4b52a"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.code.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3d10f11a4ffc8734b3a392c80bb083e0ab8abb5b08383e1b0202b2916e0cbebb"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.ctorIdx",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5ee7447f2cbc241dbc5c7ee3a47a5298989d3efec459ad00247cb79a580d5c51",
+      "body_sha256": "976114163ac21dc70194476ff16cd8db35df36a9d737da10b367f20ba8c9dae3"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.decode",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2f85a5bb3bd92f23361dbab249e4ebbc89b990ccd3808703109be196a56af1a1",
+      "body_sha256": "8dda3f2cd59f8f8427befc672211e71669f968a8a9ff1db8ea4b8e6a84884974"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.decode.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "289f5ce12464c812818c263207bed7eb184a0e81b8b0f4f1e802e7a89f47e8ce"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.dimension",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a8f80e3644ba0e5d48aa1d17c6f2635f268c79a133472bc261660be179a48dd5",
+      "body_sha256": "fd5e1fa35ea247960b3ba3e6cd17d26a40de1750435bd1bf748aab23fb01eb34"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.matrixCode",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a8f80e3644ba0e5d48aa1d17c6f2635f268c79a133472bc261660be179a48dd5",
+      "body_sha256": "977d3971bd4fe0679f5fa6170624e7151234ffe128f810ad8fcbc93c0f90361d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.mk",
+      "owner": "RawSearch",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1f1457214d8ea863451783a12d2cbc7a49930f28e94790015631620b3c0fb8d7"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.mk.inj",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a6c6f63181b59d7aef05c8b4f6ec54e53beee28a022ca90bc9feb54b5083931a"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.mk.injEq",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bbf2cb5c8083b35b888260ad409f27a5ce8e38d43f6885c4ffaed6d1328720ea"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.mk.noConfusion",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "c1797e2f913edb4beca909e7e41508c077beee02b3b1581d01ec12f16a720b7d",
+      "body_sha256": "004dc7c8b6b4706fa7e5df0adbf233bfa6d17df9fb233dc22264f9c81bf38478"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.mk.sizeOf_spec",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3eae0ee4680c2a213c437efb26c8142100d331f042a4c9dda3b7188c2d597b87"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.noConfusion",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "55b04f92e8eada148792708a5a5d12f3314dccc7d7e61803e863c13a5812c096",
+      "body_sha256": "8f2a3a606d33ec101edaae58d8fad203f255f38cfe23d6a0532fbc02341d7ace"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.noConfusionType",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "8637920fa40df812b3e0b417202c1a592e57d715a1d2bdc573c1bf6a58946b00",
+      "body_sha256": "19cbd1f3d8b3257379b4479dc157f10df6ac77c5b3234b5bfd1248be38de1199"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.rec",
+      "owner": "RawSearch",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "9192cde42e0204425c8f6a6b54a62a1ff4c24ccc74800b278843f2173577a6ce"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.RawWitness.recOn",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "34eababe31bb26dfca3af11014ae0b22bb4cdadd6f925e1d604dfb7b8b7ac387",
+      "body_sha256": "c244e7526ea9aba0558b750cac8271f4a81719d31bbe26b73eecfff5cb6a39ee"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.SEARCH_SUCCESS_IFF_ORIGINAL_ACCEPTANCE",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8ee17c48929799ab30192f7c339b8d4fcb942b6d72432af9926816599ea712de"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.accepted_coupling_guard",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e2d7c95aff0d45c7bd27be1c61873c831f820fb92aa324d1c0515ac8e4003c44"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.candidate",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "acf7e47b998edb60919a38ea5ae9a0c8a1f57d800a5483cbd0865043875b45c4",
+      "body_sha256": "92eeaece1aaeddcb531dea6a8b7318403ab060cf89717d24cb54969d0c81a81b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.candidate.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c1489f9df6d7d710e3d1839532f7c5b9d7196c4a58d1b64acd68559e937246ad"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.candidate_code",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ca3f36f42f86b3c74700f33d3574af138b0f59ab14c05db4599ee36949f2082e"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.checkCode",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "04c4bc8ce205c269bdce646906e24dfac339abcc818c9bf8048d2684dd78b94e",
+      "body_sha256": "e55cfafee8d713f90aa0e44fceac183cd27d85b0cee4c8e3af45bb9fb29c6bc0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.checkCode_eq_original",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9dca41e81cf3f97e28d33ded89ba9ad531dda95cd38e9bbe28f71099e1ad0058"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.couplingGuard",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8f9fdb07b29f282965855a2eded77cde113484de85aa32840f50ced874be2b65",
+      "body_sha256": "9c4498b5006fb583369cae979c457ffdf4a152feaeff2249d16a8ad5bac5a4bb"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a36546d2cf8c143cf1eaef90663f64327bdfc3954ed8a55e2d08fdefa30c56fe",
+      "body_sha256": "5e28026347c53f1b19f0572903df74fc91b1435c8e5a22718b5812facc047e1a"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6aa742ed0139034a5eb30683cf7ca3f55993a6ff499a91bf977f32fa16afed5d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin.eq_2",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8c1cff28695df3cc5da28d3c43ab57e469ec30eec991f25e7cb97d56cea1fa8b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin.eq_def",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0878dfbdb0eb32c4eed997d9214633233f6c443533057383aa36e8f6689c9aa1"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "0d38f2c9c7cb1db7320f031273f4ae6611349c44fe0ef1ea57137ebc31c0c971",
+      "body_sha256": "5f14c2ac869f0e7c2277ee3e36e3ce55adc8f418194d2f220fa8f90321da7df3"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decodeFin_encodeFin",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "046af2c8c725a9668f1b3ba560dc22f7878a5b19a5af8817930bbd7a253d314b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.decode_pack",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "552799e1b2febd655b5442322365dac35704b90fd9d4b53ffb090157ed83e286"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.encodeFin",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "85ea303376f3f6ef7b4a4c5842dddf5a15b6eff749c77a24c87af6d626e6a177",
+      "body_sha256": "447323ac5038f0220235dfe7f40434a3b0c389d2e0fecbc84c3545c94b2ee6e6"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.encodeFin.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4ae4d7eb1a854bc64d55715ff901368bf3849cc28883d112c88124c1940f8ea0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.encodeFin.eq_2",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "46383773934a3e3d5214a68ae889d2d5ca70074f9cd7b7ee4962e6f7e24cc013"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.encodeFin.eq_def",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9cf48e7adcf6fb332d3e2f4afbb7779b77be8055cfb33f2938c62c585de12c8e"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.encodeFin.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "ad4ef3d2c752ae3e7a8be5790f23e2abf3277a3f8da79f9f799469328913eb9c",
+      "body_sha256": "ee9783c1979a3606100e2c41a11e6dac7c76da2e259a9eba45be8cb103b0b789"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.findAccepted",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1e3fe735b73646f01f1703229fa284dd88677b2b325e8ff5bbfbc21a6f3180c6",
+      "body_sha256": "0a03c86cc3763332ce1eca2954e9d92472f26260f2813be67dcc6716adef1ed6"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.findAccepted.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3d490468e4f6edeb744d8cd31bdf8929c67096c59ae9335ff853df0dbb2957e3"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.findAccepted.eq_2",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6f232f9936f028949a99b4520af114cff7513262b966b127f8f6e4458f05cd10"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.findAccepted.eq_def",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a3857820bb99908287904c25091cbbb8861d2002d0c5985ab853d9910e01568c"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.firstRowCoupledDecidable",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9280a1c4ee4a0598377b997ea132079e839163b1374157ef58b5ffe8b15c8196",
+      "body_sha256": "f65ea6d13b61c168283e2ef702c99b767371014c46a480347b178fb083df1e51"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.instDecidableEqRawWitness",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "64ce554987dec19eaf0759d1bfc7554e6426dac7877d8ed4974121dffaf39153",
+      "body_sha256": "4b471825a8807ba161baf38b426c77ec184e4c2f3cb30e0ded6dcc04fd230e71"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.instDecidableEqRawWitness.decEq",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ce0f112bddfd7cff59e64144b9c205df42368d642426a06702b852ad1ab28623",
+      "body_sha256": "0235e53a322a09e07daff4dc9e0417f6d7d7fd147e4e4dbd97f46b98bd1f43c3"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.instDecidableEqRawWitness.decEq.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "98a94d823cd86959fefc89dea21858e326ef319969cbd9c91fa0d388bdcdd0c1",
+      "body_sha256": "6f347c63eec180863382e1a09bebe93f2633151a00ae5f6ed044e023ee133286"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.instReprRawWitness",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e70b1cce4c6243318d8faeac53a925fefaa405682963ecffa842bcc3858a9524",
+      "body_sha256": "451fa61e70967c2aac4397d717e4e7a80e88f820b0064f3425bba936f1f240e9"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.instReprRawWitness.repr",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2a6b9d2bc186a31ccb86b140af9dcef3a55574cca5253c439a292a5ab030439c",
+      "body_sha256": "bb8767785f2cedebf64915935f87f3688da20414dbd768d2f4c14daa85d6d5d0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.pack",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4f14728cd06e6478e213739212949e6dbd5afbac34429c089b46dfdade9b9e89",
+      "body_sha256": "13a11e097f930b5532443b5575fb6875a1a0b3c5e2bb9e27f100dd6c050f2abe"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.pair",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "684752a19811b1b6897aa384cc69456932790f5e4e174b31d445931dd686c2d1",
+      "body_sha256": "4818403d4029ae5bb7b2bba4dff44900564ad8de67f5bbc18c5f95e128c19489"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.raw_code_injective",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "799ea76c5369add856f777a1a369eacc4e82b0c148774e7d68421dc44a7d73a0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.reducedCheck",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8f9fdb07b29f282965855a2eded77cde113484de85aa32840f50ced874be2b65",
+      "body_sha256": "1e2f6ca4a077abb4edad4fc3e7a58a0a00ae98225d7c0c5387526d1edbb04bee"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.reducedCheck.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a01296431cbf3112ffb049f5e66d73ea89a033ce13f3b5c873d3b1fff1a54ea5"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.symbolAt",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4153078222651da9559db497809d49aaa094ef35f7bf32001911b3559deba44",
+      "body_sha256": "9cef319c14e2d0b11e55fa12a641c09fbbc08596a496f1c137eeb2ab82c0e0b0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.symbolAt.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "a815e65fe7ac9297b2ad499a5afabdb753d17d5f9fd873d63d850fc0a81ff0ae",
+      "body_sha256": "842989d8d88bee49fe59bde316751311401e9567ae515aa5bba2b6ddf44496a3"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.symbolAt_index",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9e837dba01725a352a183678dcaeff63a635068e303f103f6be46fd064992c1d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.symbolIndex",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a13cfda1f886c3747b3d35849a05af104e1d3c091887b8943f6133a2215e09b9",
+      "body_sha256": "94a9ece5be3d6a257fedfe7739eb10f9d5e68d279b85adc89053e415e9768d5b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.symbolIndex.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "3cd672243da9d901eca0af4dddbc023616b409758e8b93714c63b1073d22b59a",
+      "body_sha256": "a23c1688b9becdf44d9062eb3d276043acc580ef60d71c7381456658caf68bfb"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.triangle",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e2aa04b5dbcde90dac959502e8d8fa0046c9d754e461bf6e56e3479a43180ccd",
+      "body_sha256": "67c8d8c5ebd4a31c7010ac197f2b93f5486b04052b3e2a5228c8ed8f7f3fa476"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.triangle.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "bc0979da762fb0b9453dda6eaea5ccdc9b049a1cb078f098a704fa3a7ee675e7",
+      "body_sha256": "95090ecd6a47de35a861f154d9f023f67ab8194fd1ff91546fc8f14fae565457"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1ad315808090319f76bf8a5dfcd984ea5ef052537d290238d01c531723017845",
+      "body_sha256": "3ddf86797bba17c9613988bba8d3a1c1be36e9f1fb6dbf99ca1699165cb12f6f"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair.eq_1",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a8d788e1b6bf426f5f0bbac0fb674430ac725afd616ec2c20a71ba9e9d745f5d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair.eq_2",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e2fcc84839ce71c1e06b4b77cc24f50b4d72139b40d1adad50ebe0f9abf6e701"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair.eq_def",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5c4a27a0f89736871f99705428509c4caf9741a99194dc3889592c71bf4654ab"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair.match_1",
+      "owner": "RawSearch",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "fc5e79dc8563eb5abbab532ff73f92f3078dea4110379f1227b7b31480168caa",
+      "body_sha256": "81b129c1938d799dc0cac6db6ef504a6900d03f985f413d5c79896596f491082"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair_diagonal",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "adb8ee9e0040ae11f6308fe3db545e083a6c11442ba000e92227d2849d67875b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RawSearch.unpair_pair",
+      "owner": "RawSearch",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "41a3f0af4b039dea12a75c6b6e14ffd0011220d1dfd274f1d7a4dc6e313c83d6"
+    },
+    {
+      "name": "CollatzFiniteWitness.ReachesOne",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "30ae8e47239fc41a197c9b27201d14f120873072f733cbd240e2182e6746abb8",
+      "body_sha256": "e01dc9daee943276928f2862b71ad7939481d9fe712f70dd754c4b2d31247052"
+    },
+    {
+      "name": "CollatzFiniteWitness.ReachesOne.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "462b0ed428c4e3e0e8d1c13c169c73c2014ce7c21388b5c7b4135044eb87ccb8"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId",
+      "owner": "Definitions",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L0",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L0.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "80ae870f8d89d8105896ccba561f66bbd6371b4cd728f7eb9b26a47560773eae",
+      "body_sha256": "265ef6bf9dbfe5f5da5414866c44fe8be47b1e01990e7f6309c24694d180cd3e"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L0.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0af69dc2828d12d1f1cf557757f50d29c2b01f7c097ea759ed84175a204ebbf2"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L1",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L1.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "79f6c689fff99e4f1ac2044584a7f7cbb89676f59159e27d160045b7167c1013",
+      "body_sha256": "704ced3ff4dc3c58d4091e60b4adf85a2266ec378988c5417b019143a80fc153"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L1.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8b4a5b390ab0fc05c973ab113f9199874f69fe5fc2602f8169f9af77bdd24c8a"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L2",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L2.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "a0a82d6089ebc7130eecb9e485a05d1dd6c2a3177df667e6966c92fba2ee0513",
+      "body_sha256": "ba112b358a7f64e33460e810dcd7e462a5cd20fe4fb9b04be7ea21e6cf6fe896"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.L2.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fe58463f6f5feb6ec38eb9e488b5d4d5415f0b65a189962426f5ce6d48e9727b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.casesOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3bbda80e16eec52a1e6100bbfdfd2ceea0d72394e3727114958b21c3a1a225b9",
+      "body_sha256": "16ce376e7d9a68c962d646599883b614499d71c57854e059ffe245211d811099"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.ctorElim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "2c2b517a22054522a4536e8480848b2322143b641995069126866c8e3f799121",
+      "body_sha256": "cdfe3eb87a5c789c7b0619b13b647902585c0cc3a626cf688367b2a49702b865"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.ctorElimType",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3d0e006140ab3647b3f962fab1bbb7be83fc8eab32553a1309c6119e39173877",
+      "body_sha256": "59d9d2383d2588ea482a2882a86a0ff7c471a966c345ee837f081f0e188679ec"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.ctorIdx",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "07b7c2ff0807898992ad01831de0d9da5e1707d7e32203ff29cacf02e8a57457",
+      "body_sha256": "30d7ad3c8bc46d8cb94bc30d81b94066219a6ac972351f77a4a526a9bc224559"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.even",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.even.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "60eaadae849c2b73e52698c9e8aa8c744bb4457142452c5567e1153b289f8eac",
+      "body_sha256": "5c4af9ca9ad31bac3d0d5422b99a612dafec652c508b63fb96cc1afe204c7ce1"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.even.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d7e22ed7075473962803ad43e89acec32d07bf5e54a0a3ba3a8d64ab886ec109"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f0",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f0.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "1dcbab477d7c95706fbe0171762dae8165c440050e436c8f80247d9ae6b584e4",
+      "body_sha256": "d5bffa9fdbb97208bb5787a7d8e35576835b2bd17bdd6775c0397c2ef1873230"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f0.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2994fe18dc2b30976641357954d394e9882e45d7acd73580d06c32712dfaf3cd"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f1",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f1.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "6930fccb8e2f86b73f1a280f1042bfeac6fb871d3a6a701bdc1331a5805c6862",
+      "body_sha256": "357243f44824908fb3363fd1f07c2444afa6f0d0396ef09bb0549749fd16df4d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f1.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a425179065c8e03b709f2e021659282d8f7ec6cb86b451b6dc167778b4c8be54"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f2",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f2.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "bb658bf4921cec8c155447c775dbd8da22bed0dc460a1d0df5a1a69e05e5452d",
+      "body_sha256": "9ceaf974730ac90552240f99bffd9aff0c9160cc8eb18b8b4eafe4aa02e2aa6b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.f2.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "39288a61f4b8885e16c0992d6a5ab3215c431c2809149e8474451fb060076d7d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.noConfusion",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "7e3b4b1ef2dcdc12641a570397017ca75302cf2224e1e2b6fa18fd4c4b5d2d22",
+      "type_sha256": "b9988dc9b9acce0133f114731785181de6f7480d833b6158a230a89a7ffe4c4a",
+      "body_sha256": "1b54649790fec2d674c340e7443d13b15884badba4e09b5c3ea4ee860cd92cd6"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.noConfusionType",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "a18af270208006ef22e2fe14762d0db170ca3c7abf6718755866a8c62624622f",
+      "type_sha256": "2c0c4ed59ebace98d3dd6f40cbf56887f8481cf1096da68066fa59cf8791001c",
+      "body_sha256": "49916e73d84470b09ae3b26adff2a7caf36149559abb3b4081694e7f0c76f9f4"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.odd",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.odd.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "14e490eec68e708d90e42494e0478ac811af089cafff358b8587ebe5779e2e07",
+      "body_sha256": "0678e63c18a93aa871f3e82ff7437a4a4adb3c20ab4632c152a7229075b96667"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.odd.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "17e8058770ae2912bebf5ce7015b5e3fffe529265476c7b2bc7e2867750ad939"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.ofNat",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3889d08dc1afe9df1d55c96b0f1c5ffce71c1982780c030339786bbcea73a642",
+      "body_sha256": "17e73764aa3bcfc0748ecb54d968c938c5592f2d1c635767f5ab56f33f625256"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.ofNat_ctorIdx",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "643f1cfc2f6213bbaae9fb648d00389e06709195fee7fcdde04f28bab470bea6"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.rec",
+      "owner": "Definitions",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f638cf51034bb51060aa97ecc1c8d1885ee78f963ffc0029e5bb16902e5508a4"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.recOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3bbda80e16eec52a1e6100bbfdfd2ceea0d72394e3727114958b21c3a1a225b9",
+      "body_sha256": "16ce376e7d9a68c962d646599883b614499d71c57854e059ffe245211d811099"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t0",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t0.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b031e00faf4524af5ee9b255e4c42ec91f8be2fb1799a01d3a04d0b24b48ba62",
+      "body_sha256": "e99f9b1ebac290efacab773db460c5701b6b936acf7ae8ca154bbcd7d6696bc0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t0.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3a1b319676fc119e8e6e176a4141c81d9c11706fccc16debfa6c6bba15f4e6ee"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t1",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t1.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "13211fb11e4cdd1e8d0a053ae03e8353fa7c5f924c5d0822bbcd5fa072ef03b7",
+      "body_sha256": "90e2435c23fa93afb69e5f37e0015994071f631f0a77f6ee295537e8f62780bd"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t1.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0c79b70d49782a02a81e7c447ae443362878160cdd886bbb3384ed2108cef4c0"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t2",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9fed19ee2ebbf871b2c39dd953fc49ebc725e0ad6bd27130bd209374deeaed2b"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t2.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "d1b8f2db19a1810809493aad210d31e6e972430ea680aeb3363613e7e8b292a2",
+      "body_sha256": "0615f9bd741796d4be60c7254b3e40e2f4647132517e5392bcbfb995d4b0b76d"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.t2.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bbf00169f51c8b4fce2bf4de37527b172008010ecf8769b60ec148f46dae837a"
+    },
+    {
+      "name": "CollatzFiniteWitness.RuleId.toCtorIdx",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "07b7c2ff0807898992ad01831de0d9da5e1707d7e32203ff29cacf02e8a57457",
+      "body_sha256": "1854d425d3cb2645d1244958b88c84734401c314bd9ce0645e8478dc8fa572fd"
+    },
+    {
+      "name": "CollatzFiniteWitness.SCALAR_CHECKER_REJECTS",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "931a81aeaf5b3b76c331be8ee3c01cd957d04ce359c29eea448ae70f1d035ad6"
+    },
+    {
+      "name": "CollatzFiniteWitness.SCALAR_CHECK_IMPOSSIBLE",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9935b85f872bc0f30c4739bb40e59b88654f212066ab5eb1e3041e18745ff29e"
+    },
+    {
+      "name": "CollatzFiniteWitness.ShortcutCollatz",
+      "owner": "CrownMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "463d9c865b27555b6c6b1c356452d7760bd5969e764141a0289e88717bb44deb"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol",
+      "owner": "Definitions",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.L",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.L.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "1cfa38baeead8c41f933d00c88ed415f17852c6bfde6adc7a0a7b8d89c9658d6",
+      "body_sha256": "aa40da216e8ef2eeabb1077ae34061a86d299f9729a8aa6f9a0110721bbfdd07"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.L.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cc3d97380e4db0b5470dbceca5afde8d7e1ea0b6886b4f6e99a0a8555d2eeeaf"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.R",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.R.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "e56ee84e583500040aae27572153ecb506b4c3ba87d2b35b43c4399310f75153",
+      "body_sha256": "5b2f5abb9c5df8ed27eb8d1bc672f8f98edb01a45156870572dd658867a17a60"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.R.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e9513369a81c031e80afd08fc0c87ac5e45a265f5fbf8a73ae9c78ba4d3928ba"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.casesOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f7fcb411f3c243a6a662df425c016d3a870aa297c26a993b8cef6d2d88f3f48f",
+      "body_sha256": "6a55014582475cd80d4807e307aecc65694e360ab913132b4b6e177878fe0fe4"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.ctorElim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "a0fb5428b86ba66a3de754cffda1efa837b62e2b523bdbf3e88393521af18210",
+      "body_sha256": "b4ba50f83d2396e1760029590286f46816dc9cb7e5a18ffaab365b78e9193178"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.ctorElimType",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "ce4d824afd062d887da43de20917093dbe7d90f6b7bf3adfef9ea52dfaf0ae68",
+      "body_sha256": "4dc11f95cfc0ad7157620f7ef92eaf1a4300594f855c8cf6ac30b5a687024acc"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.ctorIdx",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4fb5cb0d3458978bcc4058cec833c57175eec1cab4b2f4ee194d6eb4f6702a7",
+      "body_sha256": "6d6f36129fec041b225b6155f94f7718c8caafc05b939be58d5cf6c8aceddf94"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.f",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.f.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b5dcf44f0310635559f7a69b7a01e46b3625adc6fc76efdb6cdfcc50ff7cf79e",
+      "body_sha256": "91c1eb5488a548b2884872a2e381835c931f032a41b47bbe2801414eee9f4d82"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.f.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1802486f5f8c608af72a1b9fe50398032a32b512ae3036efacaa5d00b68d89f4"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.noConfusion",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "1c417b201c4d7f27365734f35c87cbdfaa3deee37b32bf31c98dea855a95500b",
+      "type_sha256": "7d75da917992eb52cd3fe55012d237122967ad63f3e2178b6d991edda9cfad66",
+      "body_sha256": "2d2e60ceb538422c8d4cbb77ce1b9e3b5b50ca99feb697aa77d84d773de07213"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.noConfusionType",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "1f591a0a4800fff8c49146fae62020aeeddcbe36b46e71ee9f4ba204dfd3a862",
+      "type_sha256": "a6f9822c8dc5f514baabdf5b46cada12c0dcc7bbad9e3b037eaa282d6da47fc6",
+      "body_sha256": "74d38fe0831383bc49ad05c57eba1565eb6ea0d003e73def116c9b78a283a115"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.ofNat",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b802fa41e50c296bc8b2bdd231805d34b18332cc8e659909e59063db26f728c6",
+      "body_sha256": "641809912d2a4e1d100f215309cc75423ad748e49c72c188e729f50377af8541"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.ofNat_ctorIdx",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0ac20a9465ca636d7f28dd881ab09bb01c9c4b8c631f5c71458a1844eab4b51d"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.one",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.one.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "c67c047a1565029a8fe77db408d984bba5fcf96910a3c3bc13885b3a8e9d5314",
+      "body_sha256": "8c54a831bd0cf96eb44cc265d2bfc210d48bb78d50b3c0bfeadc8fd4ccba4763"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.one.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4e4a455da20751109a59571aeb26019d595f9811321b14fd5b7fdc8df5d66505"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.rec",
+      "owner": "Definitions",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "6c2eed06d9c42bb21230b93a9d3981656cdbbd366d32ff17154674cf69f96fd3"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.recOn",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f7fcb411f3c243a6a662df425c016d3a870aa297c26a993b8cef6d2d88f3f48f",
+      "body_sha256": "6a55014582475cd80d4807e307aecc65694e360ab913132b4b6e177878fe0fe4"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.t",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.t.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "85dc85df0ff813663b8524bb92b56cd6fa58ec7990904aae96bb84d8227c8885",
+      "body_sha256": "1546cb2f9802134f68a40454bd3e36f042ab3e7264582451d3cbf8cf5f15c469"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.t.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2d2a74a8b16b7bd2c47cdc38f3c60984ec0280f690352ad2faf5d9f24e83cd4f"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.toCtorIdx",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4fb5cb0d3458978bcc4058cec833c57175eec1cab4b2f4ee194d6eb4f6702a7",
+      "body_sha256": "ca0b4db046976a4739e6cda812d794adfa68b99c61682ffb9302d8c9b2640f05"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.two",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.two.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f265e56c50bb5955b0a802f2282570830997884b81a5b7b4062c547a584811d8",
+      "body_sha256": "699a117f26f9e82ca36e52694f6394d3f86768b6af083d1d8ab80fd04f33f9bd"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.two.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8914545e735a9db537aacb8247146f15f6001c23770a792b7f738019ba9bdd64"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.zero",
+      "owner": "Definitions",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1410a545b02f9dd5447f910586210c1c263bd012311d108dbf42b411f7a6b1f0"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.zero.elim",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "e9702c0546fbf62156af71647014ed8bbc15090ca48cad911b99b4400c9cad71",
+      "body_sha256": "69f96e38b831e2a535a7c9352e84fe3996e10bac8c244b3afb11399411a88ab5"
+    },
+    {
+      "name": "CollatzFiniteWitness.Symbol.zero.sizeOf_spec",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a7ec9e7f9561a6dd1592d8c312fb4d614a1ef9018af1d8cfb87521ea8ccb2033"
+    },
+    {
+      "name": "CollatzFiniteWitness.T",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4e839ff771d39c7a6d34919dae6a171f707805428fae35f438e2ef9b3be2f71",
+      "body_sha256": "8ace42dfb7e056ddb0a84d4a5fce920558c71e5eb39b170e8f5dab6a333caa63"
+    },
+    {
+      "name": "CollatzFiniteWitness.T.eq_1",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0bc67344413b2851f44ffd1d81c60c5b7bb2d8f0cccf8da2aa7203a7655c4fd6"
+    },
+    {
+      "name": "CollatzFiniteWitness.THREE_SCALAR_ROWS_IMPOSSIBLE",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "609ac207de7a5e82e6d9acd949e4a8d68d7d4ebea5e7af3cde9222b37d8f2f70"
+    },
+    {
+      "name": "CollatzFiniteWitness.T_even",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "75d984e542379c7ffec375e0b86d213efc22df733d97d08db18c7918eba3b1b3"
+    },
+    {
+      "name": "CollatzFiniteWitness.T_odd",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c06261b33d516541f9bf4a2bb6e3acd6c2d5b1ef47a037dd5ed68f174e35269e"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit",
+      "owner": "Dynamics",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.casesOn",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "84016944adbd7a9777f4e89dd7e2fddb04026527c146966380deb4bf7f9c6421",
+      "body_sha256": "8d04bfe8a03d2d223090421b5e0fea5759b8364d812ad63e263336d480c6bf0c"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.ctorElim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "fa7e91eb8659337ab21fa2b17365c4546d4802cd47aa0694d4f5aa8d541e9c44",
+      "body_sha256": "ec9a193c6e4d7755c239fd6bfb6a686022dbbc775e6d91084a1299742bed385b"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.ctorElimType",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "39f024843f8e61d1275ba68e1b79a944b2bacbd68c7d3bffc36c7bd8b34dd5a9",
+      "body_sha256": "104eecd92f9ec03cc9b0b304276182fbfbe10d503946ba52868a31f88b889a97"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.ctorIdx",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9c9456398adbf997b5f9bd8f95f83c6126ee97c370ad77f121708c0624843687",
+      "body_sha256": "31750a756e96abfe2b802b3423cd00a42af7ee7a55aeee358dc12ccf8e610c21"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.noConfusion",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "a51648e0baf2c84a215274bde2b4df4fa7a6d4b9e728f06172d5797af8eefcd6",
+      "type_sha256": "9ababf4397fc824b3290f61088bd257708ba5118797cfabd8825ceeef874dcaa",
+      "body_sha256": "5dc9a0a91b48b4d1e6bbbc0af7ff6d373246ba5f5eb3e75c1152d63d277cb7ff"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.noConfusionType",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "e3504d6efebdd817c5d21edeca7cca9c8588ad0c69b40a6eb35cde49e5e94e59",
+      "type_sha256": "4efc8f84efdf1425147f9e9220e4d151a5d36f0f49f144948c288c2fbb114561",
+      "body_sha256": "675362d3f663e165a41c9bbb16c79551872c90f3ef164f04a916c7e108ddf0e9"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.one",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "58a547a241235e4a27d1e1865782b562bd563ae9ea220b85a97a81ccc579f85d"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.one.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "9be70088aa06a8df0bbb8cd960ecfdf83b067214300fe7a86eab30eebebab953",
+      "body_sha256": "17c391efca23f5da9b5e520128eaa97c1aebc51d0e10920d396dd8c465e96884"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.one.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "319b9d34ab69feef3135410aa2fa594df461a9f2907d69c1b6664026a18a0025"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.rec",
+      "owner": "Dynamics",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "093881d00a7f116389a14a6da39367807fbbe535324014fdd9c54de8d82a6830"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.recOn",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "84016944adbd7a9777f4e89dd7e2fddb04026527c146966380deb4bf7f9c6421",
+      "body_sha256": "8d04bfe8a03d2d223090421b5e0fea5759b8364d812ad63e263336d480c6bf0c"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.toCtorIdx",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9c9456398adbf997b5f9bd8f95f83c6126ee97c370ad77f121708c0624843687",
+      "body_sha256": "6c3e68245d843cdeb72bd8689944c0299f7ed081e5cbe1f3fe18edb0e7bc6f21"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.two",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "58a547a241235e4a27d1e1865782b562bd563ae9ea220b85a97a81ccc579f85d"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.two.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "7bd965200b81badf90b4a8e90943c393dc09183bcb3c3d51935625f15249a3e8",
+      "body_sha256": "32b43f6fd66c8e4bd0bdeb45cc507b6040c7b9ae1ca9ffce2dfd1c17f2a236e3"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.two.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d51182903398a8610b168ba049cd0dbd2c4f8f46abefba5f0ee2eead92133e97"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.zero",
+      "owner": "Dynamics",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "58a547a241235e4a27d1e1865782b562bd563ae9ea220b85a97a81ccc579f85d"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.zero.elim",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "eaee7018fe7857572a0c740fcc2036f63f4856ac88ec56a0d1d3cb9b253e69ca",
+      "body_sha256": "5f9e1e553595458402b7288a440762ae753720276a04678dc80e4c55e41e1ac6"
+    },
+    {
+      "name": "CollatzFiniteWitness.TriDigit.zero.sizeOf_spec",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7c1086618adca52c7465edb9123bd4fcdae5254a5b1faaf7726b1125b48bee4a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Vec",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f6f89b1e202b0402af79d58f047c64c0c027411fd8a20194e7a83a70d5bb9d4f",
+      "body_sha256": "d7335778c854b57b0d5b27cf044d96ffb9a44e6de8483c2d770ce7fedf0141c9"
+    },
+    {
+      "name": "CollatzFiniteWitness.WITNESS_IMPLIES_COLLATZ",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b6ef2983fdc8155a4b77e6b496334ec99f153fcd0677aab753787ce8e9bf14bf"
+    },
+    {
+      "name": "CollatzFiniteWitness.WITNESS_IMPLIES_SHORTCUT_COLLATZ",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "909050a81b6b1d07a1447d3b085d45da045cfb196dd4195c6bbc1c8b5994df0a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness",
+      "owner": "MatrixWitness",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d7ed366d4a33bb347d55d5b6db2afb0a5299a3bcc4aedf342c6cd82204d75ad2"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.affine",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "99b3d9e3372627ee94be46103a42b04982e7f20bad0d7dca40e526b6f6450505",
+      "body_sha256": "c6f4d0c4ad223259aec147330f2596d67ab5d0cf3029858199545e1cc48d3c1d"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.affine.eq_1",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "751d8f891dadb2af69abc32d2b7abfe9b2a2aa5b67af5066c7c237366a79e9be"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.bias",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "02db2601df8fa3dc53be9e09e443d1da2479bd5d5147a0d9ac716898feaee9a5",
+      "body_sha256": "abbd95ac8b682ad8ae9d95a35f3e4bfd63e81f063e6341235a36c6de913e7d51"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.casesOn",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "420b779dfd2241ef6b3634505293b37624102488f8775c51c57dde98b4f71818",
+      "body_sha256": "4a33667be34579bd6673e24c065d1a0ba6af0373643a56a97c4725c2bb74e342"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.compile",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "11880c699d85fa5411a63174c4f88ebd506921f50f3b322f7989e340c2c2f84b",
+      "body_sha256": "f52eaac75642035105d4385ae4418fda1d6065cb5c605e5ec1062264a06a0f0b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.compile.eq_1",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dd03da9e17a628127ef9473fcce487319a6a16c059e17ad8a4503f67b7cdaac7"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.compile.eq_2",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ca8002252f0a61a7d55b12604e4e5710a7c378cb4b58a98e11cb3cf1beb04ac3"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.compile.eq_def",
+      "owner": "MatrixObstruction",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cc0ee2c7663920cd1251f1d7fe3c0256bb26ecc18c83d93664ca7fd9e0c35067"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.compile.match_1",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "316c14749d30605933e9385e0981d2d107a1c03bbeb78a4f904354d7f180417f",
+      "body_sha256": "8554ff06b2d2fe9926ec8bf5d39e4ba59f4ee59cdb061b2961d9abdf62e103e4"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.ctorIdx",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4275b4993969bd04cf5c6a3619a7b323c747408075de04b0367c6ff9142328eb",
+      "body_sha256": "0638cc50f695400b886be60ee482ef1fa30b9fa461072d2197ca11abe147a85d"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.evalWord",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3c4516e1b6f15290d316cc7faf9a421d8469d3504e0be00e70974d2673d1f50d",
+      "body_sha256": "3a2e7dd48b97a3b5892368eda8fd7eb2fcb33c68af2c6aa3ce0a4311b2a9349a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.evalWord.match_1",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "aa19d2e867cb1b7bf7961355bc14c4a8aa8f8c90662f295dbe79d5f886c770a9",
+      "body_sha256": "943e8ae835a55511907a08336237a01b68b709cdd0f0f2ca7c94bfee7df5239c"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.evalWord_append",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f3bf8e5fa5bcc41cea7643f62ba7f63742d57f98d67d4da9786bc211adca5e9b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.evalWord_mono",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e0f404802e13bef9d5707499ed043e27a3d798f5e5f2dd6957b8769b7ce498da"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.evalWord_strict",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "28fc0e4cef63371b3b2a276e4ded238e73a0c709bcdd634438951ce635afa7ef"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.eval_compile",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5dc96be11058108b087d497ebebcea8d4b320c5bfa3556a212702a27f6f89e0c"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.matrix",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "241e1fde756946a8bc97229e9029c7ee687930f3279a76387f651b3dc3a68988",
+      "body_sha256": "e41c19593704b69a7137f34124a8afa22ecd05bb6270d1692199f4b40ac0e291"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.mk",
+      "owner": "MatrixWitness",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "78c160e4c3d1d639c2551e62c0f29b10113fc1443d4bc8dccbc917951d752ddf"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.mk.inj",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8ff3166fdd62d41adbe5fa577bf8da6bf3d5f5260e009ad76a6c1dfb90be703b"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.mk.injEq",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cf28277ff27ef40b5fe0a2154755352aac32505c2f32f91fd46256f6f5a949a3"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.mk.noConfusion",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b9e8da532df181df17eb07d70ba5cdb82abc756387e50f46992579235c02df67",
+      "body_sha256": "d8c67b92e3c4a69c5222d900ace2ccfbee7760a709ff802dacede5b37b867303"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.mk.sizeOf_spec",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2dc90fc5fde1549d2671cf6f374e3daac1a7abc2cfb2254d14b8df8c8ca5d776"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.noConfusion",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "1916a6503e1983790d374137342fbbf981b07effc4bad4178a88ce2e7155a62c",
+      "body_sha256": "2f03e0320106f9d62b97577d49824baaf9b9c53631cc42b075f1883ab0b31c4a"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.noConfusionType",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b6488f6f7eab991041718b7d7cc54a6c1a959f62443d3da4a8a4a476b6a37fb0",
+      "body_sha256": "a1f0f3f33e081cf504324ab2e4bd250dd4ed9921533f9af31ed9ccf73b0bd577"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.rec",
+      "owner": "MatrixWitness",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "bb91a14ae85ec2e98c8d6a229fc9a897771c2916264dc6984de7a02819fe0725"
+    },
+    {
+      "name": "CollatzFiniteWitness.Witness.recOn",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "420b779dfd2241ef6b3634505293b37624102488f8775c51c57dde98b4f71818",
+      "body_sha256": "5708580345c62793b8516304a8e0a64516604acda73a51a1be860879e15ffeb2"
+    },
+    {
+      "name": "CollatzFiniteWitness.Word",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05",
+      "body_sha256": "aa62a0974418f34978773bbfb4efb98cfe3a333d30413951184710d023992bd3"
+    },
+    {
+      "name": "CollatzFiniteWitness.allFin",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3fb825cdd717b9764d6326794b38374bbb064dc45fda193af6f282b2af279bfa",
+      "body_sha256": "36097b2506c0f6602abbe32dc243d4a2aa3de5a81135fe0c6c005ad94ee42dd9"
+    },
+    {
+      "name": "CollatzFiniteWitness.allFin.match_1",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "2a1b3b347bb16cf82926edffe73e79d73824fbd8032a7dadb05bf184d99574d9",
+      "body_sha256": "8599621def7a075adcdd1c44deb0053dc6fec9d9145c0b8c23b3d001b564ac2e"
+    },
+    {
+      "name": "CollatzFiniteWitness.allFin_true",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "009ce1ea01c9ffe257b160c05276a7b2356f2875b639bc93a23716191607cb1f"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e19eb3310d51041d6c5e37f2fa4b3036b80962515fdb60599d5aae89c54b4aae",
+      "body_sha256": "d598bfd40481121b5c52bd2a7872e3755587f7327c4b361f2395b58cf1858d01"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList.eq_1",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "65d087c3b80d0120578bea3352a89b695ce7d66c6134afefcfa85c115a1e350a"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList.eq_2",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "318375ce7ac32691b822770f6929c20c5f66ba86334c8313f27a773b6d3e962c"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList.eq_def",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bec7737433669f347933ec492df912d9344f889ea4a4c55893c690679f9155ed"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList.match_1",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "3b193d0b9a20f51ef9b71546e882ffeb8e2e6f87a5aa6ef254d31f4c838a06b5",
+      "body_sha256": "bd288efe2c127adfddad01f40b76abbc08da3ab10c0224d00bda7bdc4f4e79f2"
+    },
+    {
+      "name": "CollatzFiniteWitness.allList_true",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5a147ae8d593ded70be50c0ec40682599de3767d094e44e8aa22fe46170e7046"
+    },
+    {
+      "name": "CollatzFiniteWitness.allRules",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "67fb47b5ff4945e65c29b80d16bf0e4119c883ea8c4391381b798dc183503d7c",
+      "body_sha256": "81226d26de1cb5de4f0e664e44f5463a6142ffe613d7d5fc4c187c019899b202"
+    },
+    {
+      "name": "CollatzFiniteWitness.allRules.eq_1",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4dc989dab4c3a592c8b36b51ede324ba793ea25b72f25dfdb88931ff8728193e"
+    },
+    {
+      "name": "CollatzFiniteWitness.allSymbols",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aa62a0974418f34978773bbfb4efb98cfe3a333d30413951184710d023992bd3",
+      "body_sha256": "acb764c1289af2de537370df138c4097c9fc7654cf87a2f5a6961f6930db5329"
+    },
+    {
+      "name": "CollatzFiniteWitness.allSymbols.eq_1",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a0a9e0e35994e454e18a6d8a7b43174a34cc2a543a946af08e1ba02735a143ff"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryValue",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "abf5a8d8de088377d529b53a728240b4b24475644c07a8282d935d087eef3768",
+      "body_sha256": "6133fdb199df7bf41af50ff99b0e84a07c35cc752de251510cf92a3b18e73c34"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryValue.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "473daf91e75c99001d53d3a1511d85d8cbee7281f1c8dcc694d5e2abafc6dc35"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryValue.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0cdcc1a6db0475180943634675e80a67e2ad2b74de97b91b50d11e806363ff54"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryValue.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bc9063e7a993a7d079fd80bce38e5598c7781920f45efa10ce21fe55ece898ba"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryValue.eq_def",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fa82a9dda83d56b0fa9bac4165a264f4a3a2881c2eb6de6c5b4824101f4aa4a6"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryWord",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c566a66d0385cbd9b8737c7393acab3ca0668e5d79e45f707e750ab2926d3e7a",
+      "body_sha256": "9da268be7f87ef5329599b7270386b893cd97074030a9fc222681994867f9bab"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryWord.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2c6242e39e3905a803c62db199abf209810f805436f912012041166cfdf35b09"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryWord.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cf291f521cf082c6ba9cab89a8fc6cff1524bdd8698814d342904a8a93bf43fb"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryWord.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7f353d69e445cb14d379072be23c9ae98341bd1195f51df16c43a8d0bda7ab2d"
+    },
+    {
+      "name": "CollatzFiniteWitness.binaryWord.eq_def",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0a2f3667cd265fe2260e47f6d96fa8e7ae3123927d67e6f37de3951b3c0eb6da"
+    },
+    {
+      "name": "CollatzFiniteWitness.binary_even_rank",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "caafa71331c4f59bdcc440b7d83100681a08d943ceb4539a0339beacba30567a"
+    },
+    {
+      "name": "CollatzFiniteWitness.binary_odd_rank",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8327b18233f8515c062e361becddad9b5b94b735d2093f1efed3e55dbc5c0a16"
+    },
+    {
+      "name": "CollatzFiniteWitness.bool_and_true_iff",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2c166189ee261e34d2089f17428bf9cc531514098f3dd0658ff8a6a9b7ea4b9d"
+    },
+    {
+      "name": "CollatzFiniteWitness.check",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8f9fdb07b29f282965855a2eded77cde113484de85aa32840f50ced874be2b65",
+      "body_sha256": "e48e569e358ec9c02f1f8e58fb7862eab216f669bb16af407256f22242341fc2"
+    },
+    {
+      "name": "CollatzFiniteWitness.check_complete",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4992d97407cd939ab09e50b013094de3201b8a29e4f9975cb2f55fbe01c042c7"
+    },
+    {
+      "name": "CollatzFiniteWitness.check_iff",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "12ef4e096d58f1b18e636bb2605648da5c89979f5d953e35f15e1c598e3ad47a"
+    },
+    {
+      "name": "CollatzFiniteWitness.check_sound",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "655813d113940bb62f85164732b133bbd2bd022fb36ad42752128dd8553aa663"
+    },
+    {
+      "name": "CollatzFiniteWitness.closedWord",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0b399726167309003d3e6da0c31b586d3e9bb5ea2afde94c6c1f1ec7a809e813",
+      "body_sha256": "17401b30a95606402be14a361d6d4c42fee52b1bcc307ecae8400fa5ed183fde"
+    },
+    {
+      "name": "CollatzFiniteWitness.closedWord.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "58c131e3be67626740c0865b3c67d87a4901b9f5466d35c7df6549aea3d164b8"
+    },
+    {
+      "name": "CollatzFiniteWitness.decide_true_iff",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c9f3ef4ecbfe2ae183585efbe1f082bf2e84fffbbf0d0215c22da99eb69ba63c"
+    },
+    {
+      "name": "CollatzFiniteWitness.exists_binary",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5aa369f9c51cc756986580ec8ac7a450a211f77f428fcc89e8d18bf8bfe8397e"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "85ea303376f3f6ef7b4a4c5842dddf5a15b6eff749c77a24c87af6d626e6a177",
+      "body_sha256": "9fe0829211f6872d553a41c237f38445f856ae3e7d9e0b7b14c3e334df4ea166"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum.eq_1",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "648fa8b6dc83585f5c9ae3cb43555c3b9e124e41f247b016c962e67955326be5"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum.eq_2",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d749e3f88ba2dbe7c4c3e6a49f88e591467aaa7084b088f6c098f5efb98ab73"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum.eq_def",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4380d5f500d23e31d43a6c7aa3b0f4d621f8b1a20e27d1fc3529c6ccf3528885"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum.match_1",
+      "owner": "FiniteAlgebra",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "0aee2349f319018cd0cb832cbd3c7bbfb8266e85fa6886967e2633f22a27e0af",
+      "body_sha256": "a6919ab657999598b13fed82bb1994cb8f5bdd44a54eb488b3e8ac2112dd3291"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_add",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f86438fe7360ce03f58e6c13abc55851f29f54c8c280ca6b069b502f9ace5bbe"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_congr",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "24da7e87e2bd8762c2919c16615825c8f05ac68f3fa6f9d7b82a9bda874022f7"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_le",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9b66a0bfb6d37030b6802c1003f55b124260329475b1b52681e48891f85390ff"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_mul_left",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c7d216c34b25c56996f3930d23446e2864e1ecf8ba1d05f13284b613ee51ae7f"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_mul_right",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "82c708b9dd61bb119e90fe9431c795f16c5c5ee20028d2aa0c79531677bdafbf"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_select",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "031c4117edae0eed1d97b27ee17a685a120770dafb8a4d6ec60bfd331e43cb37"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_swap",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "89166f51cd96d499e14bd96a3bce9b4c030387ee08a3023404f5ce6ffd29815f"
+    },
+    {
+      "name": "CollatzFiniteWitness.finSum_zero",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0a6ef7eb1928b3b4e4d6f33db02f4749a6ce89694fc82ab2baf33d02399eeb33"
+    },
+    {
+      "name": "CollatzFiniteWitness.fin_succ_injective",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7b0eafd7a73356ad362e3bdfc39e18218a2d5fec9cbfbacb638817006c76555f"
+    },
+    {
+      "name": "CollatzFiniteWitness.fin_succ_ne_zero",
+      "owner": "FiniteAlgebra",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "579e06bc2f15431f81f256f1c4b22d98608655c3976ebc4d1854dd0df976328e"
+    },
+    {
+      "name": "CollatzFiniteWitness.full_iterate_add",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4b83d9046bde8953b731fd8e3e3de603e3882b9445539e30758fc1f4ebbc319d"
+    },
+    {
+      "name": "CollatzFiniteWitness.full_simulates_shortcut",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "723b1536aa6d5bf9eb61e8a18a6a67a93f50d53e4fb9985c1e1cf92301bc7fbe"
+    },
+    {
+      "name": "CollatzFiniteWitness.full_simulates_shortcut_iterate",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "afc47d10d0b4a2ea307ab0b357349449e7e2067ad7722752c47d737965654131"
+    },
+    {
+      "name": "CollatzFiniteWitness.instDecidableEqRuleId",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c49382c10f3b5d878dc60eed744eca04595d8b03c39f6c9ea527726fe421929a",
+      "body_sha256": "68665f5977ee36b93239a1129133da2abae560faa73893176258eaabd8fb6519"
+    },
+    {
+      "name": "CollatzFiniteWitness.instDecidableEqSymbol",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "88ec7649d6edc0b0cfc53021f307fb4aa7dd295b009c8979650d095e26e7ed4a",
+      "body_sha256": "09c3953689f29426b8a3cb3b0a9efe8910c4440304dfdee16e70e3191c4b83a7"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprBinary",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a88714a03b533776ba04c4afe85255267d36e7e957251d954d9b12a6d9751fd5",
+      "body_sha256": "8a91962ce3c213be2d401cb2c3c2a6da424f0c79a990bdb9b7b157430dd70035"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprBinary.repr",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0b06192f670aa245de5e171a2c924575d0ab6246b374a2b325326583c2e4eea8",
+      "body_sha256": "a1b35d2f4b29aaad2eb33005b5800d4e84ce1beec957011cfc43b7c799093bb4"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprBinary.repr.match_1",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "75f74e8aabd6faea7b5e3a6c6a8ae955925660a16a071a9a4908bbff82bb650a",
+      "body_sha256": "580ca9c66b40c9268a8792c33a8cf35e417fc16b0ad08d6b33e26baf8b370938"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprRuleId",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d6fce5fa0e8dcdb78601f8b767ed1def312a79b1532ac4550c201b9bac328973",
+      "body_sha256": "f0e2a4339fd316c290287ec46ad62c306fe8eed2a5c41a2819999e49342fa88e"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprRuleId.repr",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "22759cca6a679eb7a138f7f611d4feae04f5c0d862d4f3489a818c600554072e",
+      "body_sha256": "a058c79ec9a9add8e4c549fddfa8d7053a7e8cd040661a563e340809987bc458"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprRuleId.repr.match_1",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "94123c18dfac56e19f5cbb3c8a5a66176d8392d4c4b86ca26e92755ba3bd78f9",
+      "body_sha256": "5811c7f06387d897a0529d3487c3e796cbdd4ac80738b726ef22eae2984f7ccf"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprSymbol",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "484caf5a6281e42641d70f97646c80ca2e6678e2a2d42def60a91c2eb145c2f0",
+      "body_sha256": "f33c25e9d249cb789e0018b9dfb6ca679d7abc727fc94759fd023e3ea0eb5b31"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprSymbol.repr",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "de9eef83bb9f57769a8506ff4cb7df6e5b58bc64b0ffbd8b9943b0288388cf76",
+      "body_sha256": "5ef2d39b5de7e8bce2828b35d32b75881d01f5214f0d8d1263a443705e9843bc"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprSymbol.repr.match_1",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "62db786f257e53818ee4259694ad0f8c2b76a9d668b531af70a1c3ff0d7eeba4",
+      "body_sha256": "876b177ae84a8b4eefbfb7872064692600a4f2a884de0ebef4b2945bb1fbb7ce"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprTriDigit",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dd3d1e2b842a77a199b87e9e45e6e049e3a44998e946adfa10be28811e0fee71",
+      "body_sha256": "d08d563544e48ba3dc1eec27ab13b535633fd3a3d17721cb61d27bf703ecc093"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprTriDigit.repr",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "84b480b30c2c000c949ab205711d98404ffafa47a2e03ef3ab52a887dc106c2e",
+      "body_sha256": "65e493008d67b8bef579524bd5b438f2ca019cd3fbb08bd195cc930331d5ac7f"
+    },
+    {
+      "name": "CollatzFiniteWitness.instReprTriDigit.repr.match_1",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "325a4449a435ab68fbcbc98b9529eac7e4c32fc29514ca8eced398be0e8e5948",
+      "body_sha256": "6709678fb78a54c7d33481641c1d7651f5efe9bd0a80987ca8909e55c189814f"
+    },
+    {
+      "name": "CollatzFiniteWitness.iterate",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c6ef79ac85d9d282dc36599fbb721d0a7e59f687529d0f27312200b185ad34d9",
+      "body_sha256": "1fc247ade5e4419e0d024d95c9e7327c1cc3b3229ac985eb24c2bde61ad89300"
+    },
+    {
+      "name": "CollatzFiniteWitness.iterate.eq_1",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "eace22a419c116cfafb102d5759cb7aadb8c513634986651febd1b8ba7869680"
+    },
+    {
+      "name": "CollatzFiniteWitness.iterate.eq_2",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "266f1bb8f8d14bdce0f9e0a53c347c786e04d5cec5095585dfa3e4234ff92a6d"
+    },
+    {
+      "name": "CollatzFiniteWitness.iterate.eq_def",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1a285bc91b1883ea3f5dc000116fcba507f2f4ce4403d557581e50b8d7c81e02"
+    },
+    {
+      "name": "CollatzFiniteWitness.iterate.match_1",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "71c30d0ccddeb7c335c7af24997a732538c695ee60468b92336ac644e5959f9c",
+      "body_sha256": "88af235a4c5b326ce4a8770a801ffac1cfbfbc1084a589af3f52b4f678690a74"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5b0e8b95a815fa66a1be64b81539f5e2b03fe9eede8c86a7cec3a8eec77b6dd7",
+      "body_sha256": "adf4206e5cd724b5c61df296dfd3bfc62c9cc883c7aa922da9cf7ab5d8437005"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "98a00e06b70eb094f0e5a05c985f9fb8a322f4c1b760911eb184e6563670949a"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_10",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0ee13aa94f5fcc4398bccb541555ad3385d7b25feb013680dbbe1dc07fdc1894"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_11",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "97faf7947b1b7e239c7b878d2c42bc175a61df098212a266975bde18d6fc9a63"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e41761fb91d13e07f9b439eed5e4948a2a708a77031318d7a6e7415945a0fcd3"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "feef3ef510199c99509d4d7f27df98e18be64074c0267c439284e60e54aa9636"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_4",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "998716a5a40eed63f4106f6298773a53b39e1bd1cce6f8b6d64d372c9ad6a195"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_5",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "997fcf13e3ef642a9a85920c7ad593a5399cceed629131d9ee9801f00cf08512"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_6",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "727c4d4b1f477a16322c304900b6ea82c85f067f9c562bc6a0fc63adf7b31038"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_7",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e9f83798376de18e8109b835f5c5081e9e0c5632bbaf9c6330647c91fe094b28"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_8",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a3e6dd380de6a35b469b4c40e2e28295c944748b6aecf58cd0f7fda4fb5194de"
+    },
+    {
+      "name": "CollatzFiniteWitness.lhs.eq_9",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "18c98e6a297b25efe41a9913aac1fdbf4adeab0570a8b87969222051121f2b32"
+    },
+    {
+      "name": "CollatzFiniteWitness.local_odd_strict",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "af8b741753ac7fb3b71d16ec5b25a15e6add214cbec0bff36cb7dc1907dd32eb"
+    },
+    {
+      "name": "CollatzFiniteWitness.local_rule_weak",
+      "owner": "MatrixWitness",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "898dd1377aff6a8e3535a03c49770d8b9f560449495c388b472ed231b8e5e493"
+    },
+    {
+      "name": "CollatzFiniteWitness.mem_allRules",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e36450cf89e7ecc5186bfa2aad68270736c56b1c36c4a3f3f232230f6ed05ad4"
+    },
+    {
+      "name": "CollatzFiniteWitness.mem_allSymbols",
+      "owner": "Definitions",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "49e7f52832ee5d9994321211a34df68efc5938b542ee4e53ab24270ec2873d1f"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "82834480f8f7c8fedc4c6cfe4522d155bf0d3ad291ef3850a2b615c771609441",
+      "body_sha256": "a77a1f982f0874fa9c85ced8e34d34d25d27cf67f3811445121e3a025b2977a5"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "63333b1613eb60c05b2ac5ef3cb63ef6111b1868730548b70d5a29793362d043"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "697f22146cc413f3a3243cb3a930e7f7d1404c6c6294b06ae0b8012504d4c1bf"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "85f113e742d0ed7838261fa887a8e3e2d3b13089b6b1288b666121a98f484901"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_4",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7f6a31859bf313f410892ff365e3ae09ba62076e563958e2c2e1c9b10668c7bf"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_5",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "525eaad80baeb7a6f500ded7b98b12a8cbe78a7cc99c1af2b13ab51bdab4cbc9"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_6",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "888c78b01cd3965cb6d065e8da8ba74eadc07ba53f9a8c464678414d60c63383"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_7",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "07d974f3a5095339dfb1909e14fdbabcdf19759c20d9a724147af5b7456a4396"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_8",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8a2b6b2c8971191a76d93ddf8043888bc3b788576b84cf6f21c28dddc427535b"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_9",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "feaed00775325d98ea4cb7c29b4814a9ed7c80c95b6fdc886dacea22c0da4d16"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.eq_def",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b9fc5a2c956aaa3a857d5131b6afb1f40fec0e52383c4e94b3f7a8516e266c41"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize.match_1",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "e6e4a4435dcc2c91f0ac63cbd40ad522d49406fe320ef09493e2ec7ce1164e8f",
+      "body_sha256": "1937b8aacf7831cc1b44c40af841c10d01556006524b626680e449bdfca75d08"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize_rank",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c9ebd442a4261b898f3cae6574547e5dd8b015358ba2528b38220ca4d8eaab63"
+    },
+    {
+      "name": "CollatzFiniteWitness.normalize_value",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1943d1ca8a51bf02d92a013aaf30233cb3744a48bd0b891e1aec1dd7be856904"
+    },
+    {
+      "name": "CollatzFiniteWitness.ranking_implies_collatz",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6fc83b95269ae415ed9dbc50f870dff6b6d723a3b19f0655516a158363dc9beb"
+    },
+    {
+      "name": "CollatzFiniteWitness.ranking_reaches_binary",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9d138ca0e2a23b94a3860fb717540e1b3035c8c19d31464b8e94ecca98c952ef"
+    },
+    {
+      "name": "CollatzFiniteWitness.reachesOne_one",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ed875e6f07ee8c2333d71d8bfe843de7223511e192012c6e44c87328112a5831"
+    },
+    {
+      "name": "CollatzFiniteWitness.reachesOne_step",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "059a408a79363399a57bc26df635be0ba422180c0dc75e9994f3ea8296618762"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs",
+      "owner": "Definitions",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5b0e8b95a815fa66a1be64b81539f5e2b03fe9eede8c86a7cec3a8eec77b6dd7",
+      "body_sha256": "df6668a091077cf0e92d6c4c35902947765fddbfffc97d61595ed1177036dfa2"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c98c9b6d71db493fd26f0536017aa40ffa2c0ec805667b13248ace7574b47481"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_10",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fecc7061f4636445b3330432c16d10ae4a9786476968e4b7966d0b16432daff6"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_11",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c61030f22590554dd1d384051cb9b3ce45ae3d55b5ca2f88ed5b0bc1ba504d9c"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d1a16f10a51e5e56abddb75c066270a2f088c54ed33aa6c005ee40e9e6c0baee"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4d7b3d022e27d1bace5be3441b713276f9ac658b2a79cbcc463f2ee0d69335b6"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_4",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "140c4578c79e1ce81c9163917cecdb8039be9f0656688d21329ce73f8aee0e58"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_5",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "58d9ad59c1605de8a03b2448babb9ab6b947b5be678070be94917e00f8d72883"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_6",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ea56523c9d6982405bc157a912947ab52efd71be187d3438ad1cd8472cee0b03"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_7",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b6fd92b2005c4843715ff6e44ab587752a4ddff115ad642ae872d78ac840b108"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_8",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f197e7df69b77aa1d45efcf06f57115bff2c13f1fff1c73fe62d99fa57a35072"
+    },
+    {
+      "name": "CollatzFiniteWitness.rhs.eq_9",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "99bad3cab2b720e68bd1290273ac6f48855ca01a91f4d1c752b7b3ff2df5a07f"
+    },
+    {
+      "name": "CollatzFiniteWitness.shortcut_implies_full",
+      "owner": "CrownMain",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e1d544f73ed864bada8f684df200721019e7d76285e08b1e2d8d9cc735db8e81"
+    },
+    {
+      "name": "CollatzFiniteWitness.toRanking",
+      "owner": "MatrixWitness",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e47ebdb4cc79db335bdeed8446825b968b52c60f740214d796fae75db503051f",
+      "body_sha256": "6141a73b1318ff158f0a3205def7c1a27602b10314310a90654dd2141c55b6cc"
+    },
+    {
+      "name": "CollatzFiniteWitness.triSymbol",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c0e08710896c7d52c66afc5e3eeb1ed7a6308ac50eba855fe9596c9815a4bc9b",
+      "body_sha256": "8e54cbdd75a286bdb3e5c569af334cd1745a1618339acb8db8658c6d8d988403"
+    },
+    {
+      "name": "CollatzFiniteWitness.triSymbol.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b55a9b0a39f08bc2ee5c8143645e12ada3a4afec84a7b5f592cc959b588828d5"
+    },
+    {
+      "name": "CollatzFiniteWitness.triSymbol.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "48b25588c0b97ac5d3111b7b3b31130ef58a71e644aa84ddc16a643956f4dafa"
+    },
+    {
+      "name": "CollatzFiniteWitness.triSymbol.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "817ba5aa201430efb7716af211338ed15e340670e0199b73cc90950680df7315"
+    },
+    {
+      "name": "CollatzFiniteWitness.triValue",
+      "owner": "Dynamics",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4bf46957948171f758471ae6efa4c1cd82705460b7ca173f0ce4873cd0f781aa",
+      "body_sha256": "bbf9002c608230814a1257129c29161d7e2176f5156b4f5e00b3f2417e53e078"
+    },
+    {
+      "name": "CollatzFiniteWitness.triValue.eq_1",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "00b40b657cd18c500a5ed48fe76ace9abb16157c14a157eb50189d47a36cef28"
+    },
+    {
+      "name": "CollatzFiniteWitness.triValue.eq_2",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4b5dad0710146472560cc54b839cb7fe871d00c290c5e4dc42676e709da04408"
+    },
+    {
+      "name": "CollatzFiniteWitness.triValue.eq_3",
+      "owner": "Dynamics",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2588ac00f973b43d7ca99941b7da6c0ecd96036b255ae0a994cc3a3e801ecca5"
+    },
+    {
+      "name": "main",
+      "owner": "SearchMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "054a124e3611c7ba4c9dd2b6c8a39ee1ac86178fd3bc9bca2c5ec4295739c7bb",
+      "body_sha256": "8f143e5bbaa1cb4ebbd8c7ede3575714b3bc0af3bd7afafc56d44921dbc55834"
+    },
+    {
+      "name": "main.match_1",
+      "owner": "SearchMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "d8c9a421e8bba80ad1786f415e5cd11a6df0aef7a676216ffaf0ee71246097b8",
+      "body_sha256": "3a7bdaf7698bec09a12a021bfdc24ebbbb07fd6c1db65eb9582aafac4c294019"
+    },
+    {
+      "name": "main.match_3",
+      "owner": "SearchMain",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "47b01edf42f05ef94d06ccd8069644c89efbdedcf724371e18fbe646826ff23f",
+      "body_sha256": "27385856e1c9e130957df8dfe02bd44e2645a956ac3ceb08cebc223a0a3c37a1"
+    }
+  ],
+  "additional_declarations": []
+}

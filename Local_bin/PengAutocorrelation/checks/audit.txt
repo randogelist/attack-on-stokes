@@ -1,0 +1,32 @@
+def Peng.Cert.ScalarTest : Prop :=
+∀ (r : ℝ), 1 ≤ r → r ≤ 640 → 0 < Peng.Cert.test r
+def Peng.Cert.Samples : Prop :=
+∀ (i : Fin 51643),
+  have a := Peng.Mesh.point ↑i;
+  have b := Peng.Mesh.point (↑i + 1);
+  Peng.Cert.MidCheck a b
+def Peng.Cert.MidCheck : ℝ → ℝ → Prop :=
+fun a b =>
+  0 < Peng.Cert.test ((a + b) / 2) ∧
+    ContinuousOn Peng.Cert.test (Set.Icc a b) ∧
+      DifferentiableOn ℝ Peng.Cert.test (Set.Ioo a b) ∧
+        ∀ x ∈ Set.Ioo a b, |deriv Peng.Cert.test x| * ((b - a) / 2) < Peng.Cert.test ((a + b) / 2)
+Peng.Cert.bound_of_scalar (ok : Peng.Cert.ScalarTest) (N : ℕ) (x : ℕ → ℝ) (hx : ∀ (i : ℕ), 0 ≤ x i)
+  (cut : ∀ (i : ℕ), N < i → x i = 0) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2002927 / 1000000 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+Peng.Cert.bound_of_samples (checks : Peng.Cert.Samples) (N : ℕ) (x : ℕ → ℝ) (hx : ∀ (i : ℕ), 0 ≤ x i)
+  (cut : ∀ (i : ℕ), N < i → x i = 0) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2002927 / 1000000 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+'Peng.Mesh.endpoints' does not depend on any axioms
+'Peng.Cert.coverage_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.reciprocal_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.positive_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.bound_of_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.bound_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.bound_of_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.gaussian_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.bound_of_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.bound_of_no_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.bound_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.bound_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldroydBConcentration.universal' depends on axioms: [propext, Classical.choice, Quot.sound]

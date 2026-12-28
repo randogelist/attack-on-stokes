@@ -1,0 +1,41 @@
+COLLATZ PROJECT ENDPOINT LIMITS -- v0.1.0
+
+Concrete objects:
+  Syracuse S(u) = oddPart(3u+1), valuation v(u) = v_2(3u+1).
+  F(m) = S^(160*m)(m).
+  Z_k(u) = F^k(S(u)); sigma_k is the sum of the block lengths.
+  Clocks continue after 1. The source measure is p_X(u)=1/(u*W_X)
+  on positive odd u<=X, W_X=sum(1/u).
+  epsilon_a and epsilon_s are the square roots of the sums of
+  endpoint probability times positive conditional mean squared,
+  using the exact adaptive and stopped residuals respectively.
+
+PROVED WITHOUT PROJECT OR MAZUR ASSUMPTIONS:
+  WeakProjectEndpointNull:
+    liminf_(X,k)->infinity |epsilon_s(X,k)-epsilon_a(X,k)| = 0.
+  Stronger: the full joint difference limit equals zero.
+  Derived bound: exists K>=1, for every X>0 and k>=K,
+    |epsilon_s(X,k)-epsilon_a(X,k)| <= 13/k.
+  Actual initial valuation second moment <=48*W_X (<=96*W_X also exported).
+  Both endpoint certificates <=10 for every X>0 and k>=0.
+  ProjectEndpointNull iff individual joint liminf epsilon_a = 0.
+  ProjectEndpointNull iff cofinal arbitrarily small epsilon_a.
+  Adaptive and stopped zero-subsequence formulations are equivalent.
+
+PROJECT ASSUMPTION (NOT DISCHARGED):
+  ProjectEndpointNull := exists X_j>=2,k_j>=1 with both tending
+  to infinity and epsilon_a(X_j,k_j)->0.
+
+CONDITIONAL DERIVATIONS:
+  ProjectEndpointNull -> LowerLogZero Bad -> FiniteClassNull.
+  MazurInput + ProjectEndpointNull -> OrdinaryCollatz.
+  MazurInput + liminf_(X,k)->infinity epsilon_a(X,k)=0 -> OrdinaryCollatz.
+
+MazurInput is the explicit external predecessor-density premise:
+  every positive a not divisible by 3 has an ordinary predecessor
+  set of positive lower natural density.
+
+The weak comparison statement does not assert individual vanishing.
+TaoTailInput is not a premise of this endpoint closure.
+No unconditional Collatz theorem is claimed.
+The paper rate 8/(6k+1) is not a checked target in this package.

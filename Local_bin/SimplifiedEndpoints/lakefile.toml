@@ -1,0 +1,21 @@
+name = "simplified_endpoints"
+defaultTargets = ["SimplifiedEndpoints"]
+
+[[require]]
+name = "collatz-finite-witness"
+path = "collatz"
+
+[[require]]
+name = "ising_criticality"
+path = "ising"
+
+[[require]]
+name = "RemoteQQRH"
+path = "qqrh"
+
+[[require]]
+name = "zeta_endpoints"
+path = "zeta"
+
+[[lean_lib]]
+name = "SimplifiedEndpoints"

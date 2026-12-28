@@ -1,0 +1,607 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "QQRH",
+    "RHMaster.AngularCoverage",
+    "RHMaster.QQRHClosure"
+  ],
+  "compiled_modules": {
+    "QQRH": {
+      "baseline_sha256": "ce37a269f5c0e88029024e72ff1e1f534a1d4e7221b6d26b1eec6b0ed6bb5811",
+      "candidate_sha256": "8f3eff39ae070ab47b7af65de7243955d0f3c58a0616f91a51fcff51b5ee069b"
+    },
+    "RHMaster.AngularCoverage": {
+      "baseline_sha256": "83363b8d084610e0ea73691ca635ca82300b353a808f26d3545e06a53e47a2cd",
+      "candidate_sha256": "83363b8d084610e0ea73691ca635ca82300b353a808f26d3545e06a53e47a2cd"
+    },
+    "RHMaster.QQRHClosure": {
+      "baseline_sha256": "008e7f77444594fb6a2de09b3a1fa59af7e334c1f922a8617ec9fba205c70d3e",
+      "candidate_sha256": "008e7f77444594fb6a2de09b3a1fa59af7e334c1f922a8617ec9fba205c70d3e"
+    }
+  },
+  "matched": [
+    {
+      "name": "QQRH",
+      "owner": "QQRH",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "78ae5cd35ffd868222dd79407c7a6d04dc04a689e395fc90c2300e2215a26dad",
+      "body_sha256": "6d9d0cb4beba29518eea824a79d8a8cbe133fd5dd19171bd5d6daeee1e98ae02"
+    },
+    {
+      "name": "QQRH.cutoff",
+      "owner": "QQRH",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aeb2afc59840a3639ab6b01379ddcc1f5163739158283832e83605e14b17e99a",
+      "body_sha256": "24f51735535d715415b55f0d2f4c8c06c4872b3c47a685891e3160ee45c31080"
+    },
+    {
+      "name": "QQRH.cutoff_eleven",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a5ff689edc80eb5434cda514349614ee423b63ac84909bd88aaa9467b461f9a6"
+    },
+    {
+      "name": "QQRH.cutoff_ten",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "75c4349af21193f841de6d5530e2b7e6a35c6c390cb433288105b67dea807a5b"
+    },
+    {
+      "name": "QQRH.cutoff_two",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3cbbfe82eb8b9569dd41cf862f1673949690863fc18c7f1fbd02f790e8d70799"
+    },
+    {
+      "name": "QQRH.eleven",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d46a291058407f5edd522955353f72c50580f09072657bef575205da01e20120"
+    },
+    {
+      "name": "QQRH.of_positivity",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2b775dd293e9e07a748417015409b19f269f650f8cde83c75a53d40ec082331d"
+    },
+    {
+      "name": "QQRH.of_sq_lt_122",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b354986c0b7787c99cdf519f26a10b6b06e4d92283acb5f89ff6ef09754b3660"
+    },
+    {
+      "name": "QQRH.positivity_eleven",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bd3519969cc3e0b5491ef1db32a9dfb34cd2091e4b2c987d3110528d27f101ad"
+    },
+    {
+      "name": "QQRH.positivity_ten",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ed0aa7cb33adf28274b1ba07d5198de5a3a872e5a8ca98573da78e20bfa575d7"
+    },
+    {
+      "name": "QQRH.positivity_two",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "75a7c5778352272d305d8af196d92652cef42e29c27be35b9f13f70296ee0249"
+    },
+    {
+      "name": "QQRH.profile",
+      "owner": "QQRH",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9eea8bbb62d339d8e2bb2aaf19455fb5d4fe4aa51ada740f245c91660f185ff4",
+      "body_sha256": "36963adb71152334b898c394decc42ca130756c6fbd81813007d3c7fdcbfb185"
+    },
+    {
+      "name": "QQRH.secondFullXRadius",
+      "owner": "QQRH",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d911f09835182653774830143fd8a4a6359e6b86c758307666bd46acf67b496",
+      "body_sha256": "c0116228aa664263e7bf4d4d12dbd3e5f5fbf28d0dadf906b5895fdca991a984"
+    },
+    {
+      "name": "QQRH.second_full_x_monotone",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "02924f69c5b61cb40c4617526b0010437943bd5f61fbfe834e357f684c15a4be"
+    },
+    {
+      "name": "QQRH.second_full_x_positive",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a20b129c4bb0b3bdf129471c8003538eeeefc080b899e7a735b86856401cd03d"
+    },
+    {
+      "name": "QQRH.second_full_x_radius",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0888d12c3f66b602d8edfe58c3b8b46e3cbf3654c78aa90f3941dc74c02ba2d2"
+    },
+    {
+      "name": "QQRH.second_full_x_range_anchor",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "03ca25dcc4aca0f7a1898a39a94f79fd9a7ec8c09be3fc6eabcfa1e20561676c"
+    },
+    {
+      "name": "QQRH.ten",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2a030f91b72508e0be2bc4a02a5f6df050835482bbb6ef9179653f8bd751fdfd"
+    },
+    {
+      "name": "QQRH.two",
+      "owner": "QQRH",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bf638c2758f67dee93bf6ed29f2868e7b5ef7f066aa3ce17fc160b8afcd455d9"
+    },
+    {
+      "name": "RHMaster.AllSlopePositivity",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "a82b7d477ed297e620cc0f900dd93e3e63c6f7effd2ff34832a25bf3ff8d703b"
+    },
+    {
+      "name": "RHMaster.AllSlopeQQRH",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "0f8b0e8f1296eba48f2eec16caf8d1256cf7ea04adca182480f65c96707de8d4"
+    },
+    {
+      "name": "RHMaster.AngularResidualNonnegative",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "98cf5f15fb7b70e7c95b98d0ede7b6810b5df4aa3390bc4d476c70fe5c2e63f8"
+    },
+    {
+      "name": "RHMaster.CofinalSlopeQQRH",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "ffb0c996879944c7ebd33340ae4ee8df2623938ffd02bbc435d57cd3b0504681"
+    },
+    {
+      "name": "RHMaster.QQRH_thirteen",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7fe23d217551ec49d67ac836fad1b212f066ca6ba9a821602b04a81ffd361639"
+    },
+    {
+      "name": "RHMaster.actualAngularSlope_nonnegative_above_neg_eightyfour_eightyfive",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "41eb2a1bba1d778c2434da28548b95c681ede7765888e56b00d522cbd4e3ed79"
+    },
+    {
+      "name": "RHMaster.actualAngularSlope_nonnegative_on_known_region",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0310001343a557c01d2a4adb5754ec5420a2625edec7ddf838c5d263264f7cbf"
+    },
+    {
+      "name": "RHMaster.actualAngularSlope_nonnegative_on_second_full_x_slab",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8303813e785233cdbd1a28f9676861cdc23619a95fe167fde414efdab3d885b2"
+    },
+    {
+      "name": "RHMaster.actualInteriorSlopeNonnegative_of_residual",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "864148b737c1183e8fafed7ac28ea3ecb4fe762568d937c0b6d5baa7197a9527"
+    },
+    {
+      "name": "RHMaster.actualProfile_positive_on_second_full_x_slab",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2abf393612010869cab2215d0c113ea543ed757bf91f1ba77d49a5e42eed2ad9"
+    },
+    {
+      "name": "RHMaster.actual_cutoff_thirteen_nonnegative",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "378ac1814f3ebcfc2a8cde8bd02e3bc804a2f96559107de83eb3bb97f1dbac8c"
+    },
+    {
+      "name": "RHMaster.allSlopePositivity_of_rh",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bbedae20b0bd44d484f6c187609c44e79d0b222f9696449ce067b165e9125660"
+    },
+    {
+      "name": "RHMaster.allSlopeQQRH_of_allSlopePositivity",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "097d3591d0160ccd3d1e7ed551fa8888c3703d9640119e0f0cdaed7e88ffd800"
+    },
+    {
+      "name": "RHMaster.allSlopeQQRH_of_cofinal",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "54d4cc0f481d389402b45dc04c888ddf083d085c351afc5e814f7ac8908d29fb"
+    },
+    {
+      "name": "RHMaster.allSlopeQQRH_of_rh",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d543f9eae748478c7b18c593001bed9ba3791dc8274891643abfdcc83f67838e"
+    },
+    {
+      "name": "RHMaster.cofinalSlopeQQRH_of_all",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "029746e0a2bb01e21534de5687494a852ecefc44e65327e93a9021288f430134"
+    },
+    {
+      "name": "RHMaster.native_RH_iff_angularResidualNonnegative",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "562122236120814a94072c30d99375151bfe6f4947243b987833174819f6ad0d"
+    },
+    {
+      "name": "RHMaster.native_RH_of_angularResidualNonnegative",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e0078d4de6ae788f87f4f722f585f9cd84a605f7aa505e756eb51db8adc19dca"
+    },
+    {
+      "name": "RHMaster.qqrh_mono",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5497b3b8ecf6f8a3d32aa4bd77312b8b3a3998c343d3f3537955ebfe9e4e33d8"
+    },
+    {
+      "name": "RHMaster.rh_iff_allSlopePositivity",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d88c87531e3e5df595dc90c95428a8531b4d2f906afb5c61881be68a90a33d3d"
+    },
+    {
+      "name": "RHMaster.rh_iff_allSlopeQQRH",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9d79fc8bd6e470e4bd9fc8ff824f3a312b84e53ab0ffbe3ed72e50aed835c8f8"
+    },
+    {
+      "name": "RHMaster.rh_iff_cofinalSlopeQQRH",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "117ac9581eb4478e796204a58adc97ac2beff62e020a4063de5f1a4345f3179e"
+    },
+    {
+      "name": "RHMaster.rh_of_allSlopePositivity",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "419b1044c3eb9d35cf80de7c95b4b39563345d608ea33305a35d27c0f9007ea7"
+    },
+    {
+      "name": "RHMaster.rh_of_allSlopeQQRH",
+      "owner": "RHMaster.QQRHClosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f80f48a11b2c7bb7b67645ab8b60966cc1ff7f0f179c30733b82ad57768c1318"
+    },
+    {
+      "name": "RHMaster.slopeCutoff_thirteen",
+      "owner": "RHMaster.AngularCoverage",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6ec77a06ab416b7169deb2236ad33fec61cb52b335f5a158cb7c3dda478e9976"
+    }
+  ],
+  "additional_declarations": [
+    "QQRH.of_le_thirteen"
+  ]
+}

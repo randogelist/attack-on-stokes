@@ -1,0 +1,2228 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "PCD.Q3Defs",
+    "PCD.Q3BaseBounds",
+    "PCD.Q3D3",
+    "PCD.Q3D4",
+    "PCD.Q3D5",
+    "PCD.Q3D6",
+    "PCD.Q3D7",
+    "PCD.Q3D8",
+    "PCD.Q3D9",
+    "PCD.Q3D10",
+    "PCD.Q3D11",
+    "PCD.Q3Aggregate",
+    "IsingCriticality.Approximants",
+    "IsingCriticality.FinitePartition",
+    "IsingCriticality.Identification",
+    "IsingCriticality.Irrationality"
+  ],
+  "compiled_modules": {
+    "PCD.Q3Defs": {
+      "baseline_sha256": "654d6cb9f62c066aa67a9287b6203beb4b34912238e8f445904468d55590994d",
+      "candidate_sha256": "654d6cb9f62c066aa67a9287b6203beb4b34912238e8f445904468d55590994d"
+    },
+    "PCD.Q3BaseBounds": {
+      "baseline_sha256": "4a502993ffa6b72aecce60645fd7f758a7ae81c506dde620c7455272be78bbdc",
+      "candidate_sha256": "275f418840ba57268e1412be6b5ee3ebc867affc7b70a24892a176595a675d21"
+    },
+    "PCD.Q3D3": {
+      "baseline_sha256": "b2502805e9d235c27d08d26111d6cb21ec4cade67bf67b064bdfd44bf71c916a",
+      "candidate_sha256": "f03158e55639c51214fe08c12e0ce4c946efd272cbcf83c1465b0ba432dd04f3"
+    },
+    "PCD.Q3D4": {
+      "baseline_sha256": "ae62301791bc477ca730ef8f31dceada5cb737ad2feda686b08c736738778138",
+      "candidate_sha256": "7faf5b47bb6270e895a1f665f2d2312737f57b99c49da6a206622665ab073b8e"
+    },
+    "PCD.Q3D5": {
+      "baseline_sha256": "707a06a5416b28ddb6043326973e106304d62dff4997cac5b58491f32266658b",
+      "candidate_sha256": "b37e3a83ea905d62c5e93d6f22305621b46938bd2e573d0df1cdbb1d95a5775c"
+    },
+    "PCD.Q3D6": {
+      "baseline_sha256": "aeaa988f1fe6c9a85dd1e694d595602af27c3cfaa8a98400106781bae3f63577",
+      "candidate_sha256": "8f646b2b2da8e017f142ddf8efe5ef9d95905b88984e8b7fc6b935cda988a970"
+    },
+    "PCD.Q3D7": {
+      "baseline_sha256": "1b094fa2a07feac75dfab2ee238e4e17abdfb78f71023baaceff538a06c30fa7",
+      "candidate_sha256": "bbcc7362a252cb7f043296313aabb260b2b9a77aba21d00ac314e2c8e6a7a395"
+    },
+    "PCD.Q3D8": {
+      "baseline_sha256": "58f564bf92a3e0ea832eb8cbc0d31df701aa66db266d4e05543eefb73cdada2c",
+      "candidate_sha256": "8001f2e30b511a2be6f3cac4302265ecde63fdc58cd4b9a8220db65a753705d5"
+    },
+    "PCD.Q3D9": {
+      "baseline_sha256": "e9d06ab8837eda9166e3ec70d5ee50815e6322094eaaa6bdbbf1fb06454dbdb2",
+      "candidate_sha256": "3534ba5370c5c4a808517a61df1e1558991337e49619fedf594bf4509b9fcb0e"
+    },
+    "PCD.Q3D10": {
+      "baseline_sha256": "afb24be2a798bb142969fcde22972ba4ce378b71ce7f0d08c30ef2b589954493",
+      "candidate_sha256": "cdacf8de2d4f742a255d1bf897f7a757c8ea84b7d27bb6d2d8e975a36183d9d5"
+    },
+    "PCD.Q3D11": {
+      "baseline_sha256": "e2b90acefdbdfdd11c928298f013ba748fcd5ae8811a5da26fdd6e8bcc582e4a",
+      "candidate_sha256": "ace865df347432676d065bae57f8fa2c2b03851b5b23cd9dc917d9b12b0a4556"
+    },
+    "PCD.Q3Aggregate": {
+      "baseline_sha256": "8202d748551624d62557a716d46344e33c93a25d87a45566a96e77de3310f836",
+      "candidate_sha256": "82c83d8ceea74cac3f3f03fb06c4635a081514845ef4567bd971e5e47855e083"
+    },
+    "IsingCriticality.Approximants": {
+      "baseline_sha256": "b3bb6b74d889931cd18e11d29966db0e322b8afbdc22dd297cf3404cf3d28470",
+      "candidate_sha256": "b3bb6b74d889931cd18e11d29966db0e322b8afbdc22dd297cf3404cf3d28470"
+    },
+    "IsingCriticality.FinitePartition": {
+      "baseline_sha256": "6ed348983cbe28d873cad51bef1f539a4c7730cdec09f552b489fe9356d2ee47",
+      "candidate_sha256": "6ed348983cbe28d873cad51bef1f539a4c7730cdec09f552b489fe9356d2ee47"
+    },
+    "IsingCriticality.Identification": {
+      "baseline_sha256": "88cdf47bd705c19c1f05e6848f6c9f544e5cd91fda2d51fcef7bd58fd1e06b91",
+      "candidate_sha256": "88cdf47bd705c19c1f05e6848f6c9f544e5cd91fda2d51fcef7bd58fd1e06b91"
+    },
+    "IsingCriticality.Irrationality": {
+      "baseline_sha256": "5e1ccd3f06154f5a7b0e8b4d43e9a3143701dff43b0efd37ea0d73557ee17d27",
+      "candidate_sha256": "5e1ccd3f06154f5a7b0e8b4d43e9a3143701dff43b0efd37ea0d73557ee17d27"
+    },
+    "PCD.Q3Certificate": {
+      "candidate_sha256": "bbf47ed18c4e1a1ff0e06f698f630b6862dc68443476d26f56766170bbbff7fb"
+    }
+  },
+  "matched": [
+    {
+      "name": "IsingCriticality.BoxVertex",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dc01a04c245ccc09bf3a856374b8722dab1274ab591a9d665607f06500fad8b9",
+      "body_sha256": "9985fb321719b613350916fa60cddf3ef8ad8df8e430c5acf95bdc2d85bb783d"
+    },
+    {
+      "name": "IsingCriticality.OnBoxBoundary",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d5e4254278b73755660efe71a845b924ab0873df2dbc275f669d9ca5673ae02a",
+      "body_sha256": "273e4d13600bbd028f615169830becc2825946f2e8b29af98674b90c26152aea"
+    },
+    {
+      "name": "IsingCriticality.activityOfProbability",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "37a84f1dc74bb7f871d78c61fbd5f60f01e94de6d1f8896ca3d4dcfd08ebaf84",
+      "body_sha256": "55dd413201482ac8db1a0bba0458a4d5895be1674fc0c42bd563195fe2d11c46"
+    },
+    {
+      "name": "IsingCriticality.activity_probability_inverse",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6f95f5b35cfd7119460579ed5419f659c264c09b921f34a10b5340c7f4206ae2"
+    },
+    {
+      "name": "IsingCriticality.boxCenter",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "34af4c6fb11e2a7c03cc023141155e4f0970b23cbf48257592673f56c34205ce",
+      "body_sha256": "08cb37d2995901ac90a838f1b06beaaed5e5c0ec9b20e83ff01b500cef39acd8"
+    },
+    {
+      "name": "IsingCriticality.boxEdges",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5df608794059da759948d9af8e96d3ba9bdcbafbefc72465881b34cb96002d50",
+      "body_sha256": "d90b2bd11d4cffb5f6aad7dadc30f0300d5e029928259ffb4689e85841478ee0"
+    },
+    {
+      "name": "IsingCriticality.boxPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7cf935c3fa3817939d5c7131ef418c684574351f360fd65faf30beafc6fb1490",
+      "body_sha256": "17ec7d4b5a900495ac12ef583a883045b4d23af7e04c7951342836f7ea7a43ba"
+    },
+    {
+      "name": "IsingCriticality.canonicalWiredRoot",
+      "owner": "IsingCriticality.Identification",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3c7512ff3630579312f7fd047cb6bb30f8272722b4d5f822c24ecd3568a098da",
+      "body_sha256": "1e8023f12e21bde3e5cdb88fa3685b39a91cb10e5dc5b308118c44d23d01ff22"
+    },
+    {
+      "name": "IsingCriticality.canonicalWiredRoot.eq_1",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1de35cde1819ee71a5ec5aaaba5b5bd794346b9c1ac56a8f2abbb9bff3e20038"
+    },
+    {
+      "name": "IsingCriticality.canonicalWiredRoot_spec",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "26faaf2a5ad2d41f2f43c0b125de75cc8261b515736012501bf09a8112f3d5bd"
+    },
+    {
+      "name": "IsingCriticality.canonicalWiredRoots_tendsto",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "85de96ae44ea58c0ab7130731da5ea46a6aa936b36ea4a21f70b3588e04e77fd"
+    },
+    {
+      "name": "IsingCriticality.concreteWiredRoots_tendsto",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "621ea3d14a4ff99b8ea5518f27a2a7606935877c7255706acb3b4c1effe1835c"
+    },
+    {
+      "name": "IsingCriticality.crossingRoots_tendsto",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6e12f6050120b63b0d633a0b823696b590f10bf6523acbbea85f460759aac7b1"
+    },
+    {
+      "name": "IsingCriticality.evaluate_boxPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c6577e6df237a044f2953fdb2ec69e82ab15b89447fba6ce0169cf148941cd7b"
+    },
+    {
+      "name": "IsingCriticality.evaluate_pottsPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "e11122019b099e99bef1f6c94943bc18f2c6dfa67ea26754fa50eeebb20444b0"
+    },
+    {
+      "name": "IsingCriticality.evaluate_restrictedPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "5dddb624cdcc899837d83a0dea08fb217b3ad54d9b28cd9ff2e6b11301ddb383"
+    },
+    {
+      "name": "IsingCriticality.evaluate_wiredCenterPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c1481e48ebd6d9b1d84ca32cc8ba4ad0776e96e18d68993b6fdb4b363b8ba933"
+    },
+    {
+      "name": "IsingCriticality.evaluate_wiredPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7afb157fe421160b2bf4e197b63c08edaccd93c41a963bd6a3be02f906d2fae8"
+    },
+    {
+      "name": "IsingCriticality.finiteRoot_exists",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "98563f07ef4ccd2b177f5976c9346d5672d8968bc24bd082d0084e6dd91181d9"
+    },
+    {
+      "name": "IsingCriticality.finiteRoot_unique",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "614bc0557ffb233a14556c4d87f3a23fa3bcd44f9c4f8554e5aa6df8a456d316"
+    },
+    {
+      "name": "IsingCriticality.finiteRoots_tendsto_of_decay",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8d8ea55b06205b168ccd421ff0ddb0edfd0651fc29ebfa6a77606654fc8b9ae3"
+    },
+    {
+      "name": "IsingCriticality.finiteRoots_tendsto_pcInf",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b9cd1edd098cc1be596bef6b5c5070a2b56a51a6bc4753ce63d3cb43cbbc379b"
+    },
+    {
+      "name": "IsingCriticality.gp4",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "79d4662b60ece904ff33db7ed7e4136313107825d2f8f17f44d68ec1b6cfc939",
+      "body_sha256": "26cd6d8df21ceb967767c684a1b87d3eb695fa3dc6dfe8cafc2065de9cbaf099"
+    },
+    {
+      "name": "IsingCriticality.gp4.eq_1",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "311daff521f2bc6ffac09d30f6805958160687f9583295400eb04455c77f5323"
+    },
+    {
+      "name": "IsingCriticality.gp4A",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "79d4662b60ece904ff33db7ed7e4136313107825d2f8f17f44d68ec1b6cfc939",
+      "body_sha256": "7fb169ed855335fb331ec08418ff65c632a3393fee8cc320b78f686d94af66b0"
+    },
+    {
+      "name": "IsingCriticality.gp4A.eq_1",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2f3272109baa873879e3c7757419a7e8647f13fb9d6ac2093acbe855621d2ff8"
+    },
+    {
+      "name": "IsingCriticality.gp4Rational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "171d8cd0e99c5dcfaf88d533f01941c5b0759c206278455d8dae3d29aab2c785",
+      "body_sha256": "704441f11418fa78873f10a5432f7281437b7407c6f0d41fead7738683ec617f"
+    },
+    {
+      "name": "IsingCriticality.gp4Rational.eq_1",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4e541b01f49a63f1f2312ece2a7bb38f61aa5e56810a4f01c1ace6dadeaaebb8"
+    },
+    {
+      "name": "IsingCriticality.gp4_natCast_not_irrational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622bb2a48c712c1aac8242f8485cfa782e10d2b60b1cd70be5e98b437ce447d7"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d10_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "710278f1f7a3f871159ff8d305be372adaf2becc705913b93b71babb31ec3213"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d11_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "774ae28db9a0ab0d5b8ed8f8a5ccac8362bf7fdda5be6e21c6e7aa3e25f1286c"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d3",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d1e240c7da7b789d9f08e199b3b9daacf0803eb2498c38abbb35872b0c2b9c63"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d3_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1711ba58b1ca6053217c30eb59901cf64245f4f688c0744d2fa9bb0b46fb796c"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d4_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dc9c1ed444782d028d9b068685ca412b0766f87cc3198da8518ad08866ba2cdb"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d5_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "79e5bb6341828be8fc178fe0a9c9c1f2a56a66d6781bbabf7181624bea6d4b6a"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d6_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4be4a4db9dcc4dac06397649c110f886d8f1f50e750d0c7cb034ea35a7c54e6f"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d7_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "90e6695f7932fa2ce987e18eb190fd800d1ada221d9b93ecd272e2ce30e32fc2"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d8_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "17466ade9baefba51cca3a9bbca371d428a9992e6c709a67a4f6034af1cba1e3"
+    },
+    {
+      "name": "IsingCriticality.gp4_q1_d9_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3b90194762b20a9c214ef144085896cdc2d8e1729c69cce5839bdaae9bf5e67b"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_correction",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "53ba210dce7bf0c3d41687f9535ef670fc1074c4835141c52c3440748be5e9d3"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d10_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9d98ed0defd1ba8ddaf153316a65b7b8598b2475051d7f9e1929b0c69bcdb9d0"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d11_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f08998c0e04ee5cc591369fc29d37a8e1a2ce0705a7e7302683312ee38e57139"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d3",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d1446b2ed5e8f775cc3fe1f44ec29c11e5649a98335b3d1cb5397c6a3f2cf32c"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d3_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6c3158a488422d5ebefc7a8ba2e632b85857053fe17b7bbc099167a228108ee5"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d4_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "69e01d7fced0189ee3ee39b2e8c48b57ff1512d3238cf20ac3cde10b371cf180"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d5_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cae253c1ee82beca8b691fa4dfa5cda73a2332049a59c312856669df28ac141d"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d6_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8071acf009da06a1ee8511db7ee066a04a4c6d10567304b9dae54d19900199da"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d7_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "965103bfe8e3e6d6250022aca5f814c9033d45580ed5dd9d04c0ced79b43a421"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d8_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ae1565f02e85ad5417fa7ca1bce0aa03f8234e975240dc610cc96a9e104d3295"
+    },
+    {
+      "name": "IsingCriticality.gp4_q2_d9_rounds8",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "38f395acde506709dae85abb1c049d35f2567a2669d3b8768b07fd973b69f871"
+    },
+    {
+      "name": "IsingCriticality.gp4_ratCast",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7e0018ef8cb0dc92ba63bc97500f594931d4fbcaa99ecd1e6cce9e4ab5dfa8eb"
+    },
+    {
+      "name": "IsingCriticality.gp4_ratCast_not_irrational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "34797ae4f28f9494d4804dd45a95f6179f3ef7a067833c1085c230fe18cd7258"
+    },
+    {
+      "name": "IsingCriticality.gp4_solves",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "157584e07f52481aad9ad43effa41b0848edf27a7670797edc105cd0182a5a79"
+    },
+    {
+      "name": "IsingCriticality.gp4_unique",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "351a3ccaec23ef33dc9abc1443cb4af41498e3cbd6b3f9412e0fc78c3cd397ef"
+    },
+    {
+      "name": "IsingCriticality.irrational_odds_iff",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "70c8447874d0f4fb6ffa387bc50e59319e60262d1a1f9c611da5b016ac082e9c"
+    },
+    {
+      "name": "IsingCriticality.irrational_of_eventual_factorial_cells",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5a3f25e2f97f99eb68c43e925ff5dd4289f127722c63c6e9134f6fee15b98ca4"
+    },
+    {
+      "name": "IsingCriticality.irrational_of_eventual_scaled_factorial_cells",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3372da53e00e476816cd52410b3b8e38a631b61025d861911f405e048de8c1ec"
+    },
+    {
+      "name": "IsingCriticality.pcInf",
+      "owner": "IsingCriticality.Identification",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "effc13caf7d18706e3aaaf345e6e2237d05b4e9ed8a1c42b9573cad3c524532d",
+      "body_sha256": "c9c76cc33a2f274f5c3496e416df7cddf8575c2ec4d4b77ff80333914a97e804"
+    },
+    {
+      "name": "IsingCriticality.pcInf_le_of_positive",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "681267eb1c8609a31d879d28c572b8f5a64652a4213ec87a2ef565dd35c85ad5"
+    },
+    {
+      "name": "IsingCriticality.positive_bound_eventually_above",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5080601b6aabb6beb3b5f892df9bfe6995be1b196c2dfae6e833458f54e4b86d"
+    },
+    {
+      "name": "IsingCriticality.pottsBoltzmannPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "df141c4a99f83a48c1684271707123ad969234efaea1adc5f888b52001b0b8c5",
+      "body_sha256": "39a1a75a025598324366b7fccecf142590a68b6f7bf5bef5e067c4c56b9d9e5e"
+    },
+    {
+      "name": "IsingCriticality.pottsPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "97e380b49e22fc83af225d0d3d874ce671436ada32cbf7baf465f707f0bbbe43",
+      "body_sha256": "89410dcd0f20980e4357359e1d6305e36582f214d8a10c33be52d7c4837c3da4"
+    },
+    {
+      "name": "IsingCriticality.pottsPartition.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "bb78a036cd9b0561525a4f78f4b0cecda35306f329e98e90d7a636a4a8c0afb4"
+    },
+    {
+      "name": "IsingCriticality.pottsPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "3b9dc8f620a629825a52784cf2811680f2e23fece00d035bf1a90a62d2b239ef",
+      "body_sha256": "2f701d0403fa0751c916c997cf8d962790810bd2bee1d8a281a2177083ad5c02"
+    },
+    {
+      "name": "IsingCriticality.pottsPartitionPolynomial.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "1566d136f4400c3def8686e0e1f7341d2b1affb760c4006379c82ec981e2b34b"
+    },
+    {
+      "name": "IsingCriticality.pottsPartition_eq_boltzmann",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "639b43dca79915d1162415c771a752741fb3df7bcbdcc85a213ebf2bf621852d"
+    },
+    {
+      "name": "IsingCriticality.pottsPartition_pos",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "3f9bfb95fefe469c3cd2ce1a3a63614cebcb357b7903fb0c08594cc2553d11be"
+    },
+    {
+      "name": "IsingCriticality.probabilityOfActivity",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dc85726c361671d2145bbbf17202922151245921bf243a33aef732eda5d37d6a",
+      "body_sha256": "556e0b46823032900898899900cd2880a301078c074f71872fb0cde799f84005"
+    },
+    {
+      "name": "IsingCriticality.probabilityOfActivity.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "151f5a9cd74d448bd9fdf7cb307ba042be21371874d984b70e6ce838905246d7"
+    },
+    {
+      "name": "IsingCriticality.probabilityOfActivity_mem_Ico",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "387293e33a19eb4982ea382e05f397cf1ee55d2fdde098c9e21917619eb710de"
+    },
+    {
+      "name": "IsingCriticality.probabilityOfActivity_pos",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0a4b19d92333ddc42181f7eebf963affd508e0f58182b786562b95b150448dc3"
+    },
+    {
+      "name": "IsingCriticality.probabilityOfActivity_strictMonoOn",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2d041765528f71656a078057e431e7317c7289feff0faf0c5e0f48e147279628"
+    },
+    {
+      "name": "IsingCriticality.probabilityPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "fc99dcdc13d17c9cd498d3e77ed6b8c97fa6e91a4ffed8cab8d581887a0f8ace",
+      "body_sha256": "7cd27ed97180d55e99807ab6f9696473fddabe5c710756ef168cad2336f029f2"
+    },
+    {
+      "name": "IsingCriticality.probabilityPartition_eq_activity",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "4e7a310b6da5c7f609626e9c06c536c569d731ea14ee0027b433eb1db7d904b1"
+    },
+    {
+      "name": "IsingCriticality.probability_activity_inverse",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3dfcbaa9e5423d36efb1f26e2727ee0f230407dc7005b3b7d5245d6267529a87"
+    },
+    {
+      "name": "IsingCriticality.probability_exp_activity",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a6906b8a406a23152e21475268e1e1aa553f6bcdda1173e709d59d6064611ef6"
+    },
+    {
+      "name": "IsingCriticality.quadratic_bound_eventually_below",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d5f6a2857e8637db470141794a5efdae33074f0aa4f8f1f43e231acf77fdae3a"
+    },
+    {
+      "name": "IsingCriticality.restrictedPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "b3c7eaa86b922a2b1c6016e984b91ec53d2e4ac3165334305fab04b2b13b72ee",
+      "body_sha256": "920728daca2996b94d53083c6aba5d8e13c061407e1039eba3af5591c80ee76d"
+    },
+    {
+      "name": "IsingCriticality.restrictedPartition.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "c0a02cb225ca3d931c65f73f0443f5dbd65ad9af81933b0a2b987ec790404cc7"
+    },
+    {
+      "name": "IsingCriticality.restrictedPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "50c324d945ef21d07a56dd4833acf7ab3107b49dc0f3b3800cd66dd70700e6e4",
+      "body_sha256": "5c31958d96546db01fa3361ac81146a22c938446a4715cc1b3804887d011fbed"
+    },
+    {
+      "name": "IsingCriticality.restrictedPartitionPolynomial.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "8371c48f17c9a68a045492fa4136033cdce3cb4746b689b329551a731239922d"
+    },
+    {
+      "name": "IsingCriticality.restrictedPartition_pos",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "b59761a7245370d257478d1461bbcfd937f682a4482463f5793cf62c2bd9e295"
+    },
+    {
+      "name": "IsingCriticality.restrictedProbabilityPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "a274273ddeac139be1386117dbea89e170fbae31a687b6e9a0915897285384de",
+      "body_sha256": "4030a178af1585f6d08a280fa4f658da54467d8673505050efb8b257a0766682"
+    },
+    {
+      "name": "IsingCriticality.restrictedProbabilityPartition_eq_activity",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "f3f330d27b1d2950c7a75d0941417b033070d3bf138012772631ba5a710638fc"
+    },
+    {
+      "name": "IsingCriticality.rootLevel",
+      "owner": "IsingCriticality.Identification",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a852588f293290482227e34d7d88a4131a7b4c4b4b255071a9a4ad661d106036",
+      "body_sha256": "2b2895620eeeb6b96e9b3c4702e1a6ff67fbf4b3f884db8bfb49abce76d2f976"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "31231a751849c09c748e73e27b987e668a292265c7f9d1a3f536b1a6c7e6dafd",
+      "body_sha256": "15b8059e4ed00e7793d105409e46b6bf4c943496b1cbecb89623bc342148bfaf"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor.eq_1",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e46c200d8136c562ce09b1bca2269f914b9700c935687b7b11056e419835855f"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor_irrational_iff",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a41c0500696433fd03b9f86f62348407da4f7c1049fbdc9267344a5c1f9a0c5b"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor_one",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3f690c6f011f2021baa194f30f02964fe63fd2d51783960380c88b23d230c25f"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor_one_not_irrational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f91b26b0ffde4151f9a5af58da79a9712d0ae33da40fcb9888c2bd9a6456f4c8"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor_three_irrational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ddfdb59bb92e5b73a78a9a25a21347eb15126a90357992e7aef68eb7281f3a38"
+    },
+    {
+      "name": "IsingCriticality.squareLatticeAnchor_two_irrational",
+      "owner": "IsingCriticality.Irrationality",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6bdf34b4f42077efa8271a4c71bb9becd69d74c4870ea0b3819a63acf0570ac2"
+    },
+    {
+      "name": "IsingCriticality.theta_positive_above_pcInf",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dffbe731e220f57627f7271d338e88098ee2a33c77969e48538800ff577994b3"
+    },
+    {
+      "name": "IsingCriticality.theta_zero_below_pcInf",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7314fea020c91d319a2ac537c170fca1ab47e93a37690b54e680b8eebdc5c185"
+    },
+    {
+      "name": "IsingCriticality.wiredCenterPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d36488ffe3b85c60b4db8502efecbf049fb5b9ab4118688426415eb0d227635e",
+      "body_sha256": "0b254811ca2fc8adf976761b7a07955d2c05dde879897da2fe38a685a5fb8237"
+    },
+    {
+      "name": "IsingCriticality.wiredCenterPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "54ac4aba09e310d079b72b9b3e148c808b3476f6367f57eabcbd81c168e6d04d",
+      "body_sha256": "af16e04d4e00c4b0ed3231878e5ca0f52f13f00699418e9dbfdb6333e331bb51"
+    },
+    {
+      "name": "IsingCriticality.wiredCenterStates",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a6d48e10b86947846e3b083c2333e10fbc63f800cb18054f3cb7aa19820dbce6",
+      "body_sha256": "bb70bbf6a1a271f8562c95368fcb98d836edc2db24f5e3c1c0de58cd308f47b0"
+    },
+    {
+      "name": "IsingCriticality.wiredCriticalPoint",
+      "owner": "IsingCriticality.Identification",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f9b8180aea0a86493731a3785136e2827a1300b658f039cbbc442b98ce1d734b",
+      "body_sha256": "0bfa4ee971f13b29f5029bce7df76b72220ebaa8ad962d87c1a7f9d737112860"
+    },
+    {
+      "name": "IsingCriticality.wiredInfiniteObservable",
+      "owner": "IsingCriticality.Identification",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "382e88aafb200a9f4ba319af559dd33f8b28f0b37e2a12c88e8514a35c1321c5",
+      "body_sha256": "f2db1200776e18e37c03e47995c5af65a19a494edea97724b22e4418502a862c"
+    },
+    {
+      "name": "IsingCriticality.wiredInfiniteObservable.eq_1",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c68a46c34aa7215e21525537baf64a2da57f39a1cbe38a4a0e07e87a4ace281f"
+    },
+    {
+      "name": "IsingCriticality.wiredInfiniteObservable_le",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c9d4f28efcf0848cded150eff59ee97cf0f5ecfecf9004a6074b0dbebc7d4bb0"
+    },
+    {
+      "name": "IsingCriticality.wiredInfiniteObservable_monotone",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "eb62ba7cb66d44315aa221e86a2a4cb1a33ea5d333a48df7917728caa2415750"
+    },
+    {
+      "name": "IsingCriticality.wiredInfiniteObservable_nonneg",
+      "owner": "IsingCriticality.Identification",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bdd9cd80e360c6a06325bb604778c1392f55fa099357552eef9924656710ea44"
+    },
+    {
+      "name": "IsingCriticality.wiredMagnetization",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d36488ffe3b85c60b4db8502efecbf049fb5b9ab4118688426415eb0d227635e",
+      "body_sha256": "57d1b78b41a8b96961eb390832c1dbaf3720e917e3a2e5faf2049ca42b30bd9b"
+    },
+    {
+      "name": "IsingCriticality.wiredMagnetization_root_iff",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "55bf60aaf70db0b7dd24534d29cd3f685a0e3549827500075eed1e77a52876f7"
+    },
+    {
+      "name": "IsingCriticality.wiredObservable",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6789641d2e5941ab86458ce58d00d491e63349e1bef21154ee3f71cebf6069ba",
+      "body_sha256": "9b3574f108f2a0239a039a571e912f99b8c7bfa9c305e2e5427f4be92f1d7ee6"
+    },
+    {
+      "name": "IsingCriticality.wiredObservable_eq_activity",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "33af9028bb97b410a7f9d80422830bbe2525501d0971e0139262954f1cb0eb1a"
+    },
+    {
+      "name": "IsingCriticality.wiredPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d36488ffe3b85c60b4db8502efecbf049fb5b9ab4118688426415eb0d227635e",
+      "body_sha256": "a721d9606619ae498f29d5d7a49895931c2ce14d69580bb9c38d9dc599605e94"
+    },
+    {
+      "name": "IsingCriticality.wiredPartitionPolynomial",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "54ac4aba09e310d079b72b9b3e148c808b3476f6367f57eabcbd81c168e6d04d",
+      "body_sha256": "f5def3b70e50ea88331d80ce7eb0f92738da33d1aa74c70d7d96746da986eac2"
+    },
+    {
+      "name": "IsingCriticality.wiredPartition_pos",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b7583a251683b36bcad8afb932275accbd5edd1fd8920d15f76f1a7071e739e6"
+    },
+    {
+      "name": "IsingCriticality.wiredProbabilityCenterPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6789641d2e5941ab86458ce58d00d491e63349e1bef21154ee3f71cebf6069ba",
+      "body_sha256": "b7e0858be023540115dd8b047bf5acdd7c43d8fff1d6ee17fd856c333357e3b7"
+    },
+    {
+      "name": "IsingCriticality.wiredProbabilityPartition",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6789641d2e5941ab86458ce58d00d491e63349e1bef21154ee3f71cebf6069ba",
+      "body_sha256": "5cd2218c6f1478b8b66a7602e6496020476a4630c6026633240a97f1b3923225"
+    },
+    {
+      "name": "IsingCriticality.wiredProbabilityPartition_pos",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dcc3f566bd98a4ebd2455385b9b1be002566797163e417d85acfd781e840e5f3"
+    },
+    {
+      "name": "IsingCriticality.wiredStates",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a6d48e10b86947846e3b083c2333e10fbc63f800cb18054f3cb7aa19820dbce6",
+      "body_sha256": "1063215eb9a3509236999526299ec48837a397d0737446e85f8285ba5684ee23"
+    },
+    {
+      "name": "IsingCriticality.wiredStates.eq_1",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fd416ff7c2f8eabb1dcf8c6816acd40eb6899844ea57acaffb11f5ed9680b7c6"
+    },
+    {
+      "name": "IsingCriticality.wiredStates_nonempty",
+      "owner": "IsingCriticality.FinitePartition",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "882b146c167173aa4b97f7f68fd0753ef0051b972b53134c4a56649b54d414f8"
+    },
+    {
+      "name": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+      "owner": "PCD.Q3Aggregate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "515f4f24a3e95462b028c6858f210376b70aaa7d5d9ff0dba530f240ba24b092"
+    },
+    {
+      "name": "PCD.deltaSquare",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "9d5b5bf98e0b9af5af0b38d498a84f1cc3e523799e23aa6cf25da7dcc4d3e2cb"
+    },
+    {
+      "name": "PCD.log_three_halves_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e0fd81dad51bad6656328d4f1f3aeab20770f306867edb2867ec559eaaf31254"
+    },
+    {
+      "name": "PCD.pSquare",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "aa22c9a63fcbc7d99f249f2e33725ce38866af51ca6d05655752076367a24bf8"
+    },
+    {
+      "name": "PCD.q3_all_d3_to_d11_round_to_8",
+      "owner": "PCD.Q3Aggregate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "515f4f24a3e95462b028c6858f210376b70aaa7d5d9ff0dba530f240ba24b092"
+    },
+    {
+      "name": "PCD.q3_d10_enclosure",
+      "owner": "PCD.Q3D10",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "45ce03c14846a150a0ea50350db31dd93197b6ec86a211bd2a8759e1737445b0"
+    },
+    {
+      "name": "PCD.q3_d10_rounds8",
+      "owner": "PCD.Q3D10",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "10ac0ba5013048052eb7d72b357b0f1b2baa127aca0a1e4d6c227c962c246188"
+    },
+    {
+      "name": "PCD.q3_d11_enclosure",
+      "owner": "PCD.Q3D11",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "868028613d09a85a18d6f1d49cecd58a22af39339819782cf1300c61c4c57e11"
+    },
+    {
+      "name": "PCD.q3_d11_rounds8",
+      "owner": "PCD.Q3D11",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cfcef08cfd68adc51ae564b741e4649ec16633ace40ef92c9e38895fa0d19d10"
+    },
+    {
+      "name": "PCD.q3_d3_enclosure",
+      "owner": "PCD.Q3D3",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c184da25c2d0ed51463222e5a778e0d80ea2dbf054e18463ea40abd887ec4d5e"
+    },
+    {
+      "name": "PCD.q3_d3_rounds8",
+      "owner": "PCD.Q3D3",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c6fbc8a7218812eee2cc408a34198e5ea02fcbe81a809fe6b901db29d5689c2d"
+    },
+    {
+      "name": "PCD.q3_d4_enclosure",
+      "owner": "PCD.Q3D4",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ddea9c55b467fd1fa2c762958e68ed60e18e1a55f48ae17a8fd11b3fc40882c2"
+    },
+    {
+      "name": "PCD.q3_d4_rounds8",
+      "owner": "PCD.Q3D4",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "977554a14900698b1b9fa057159eb16871ccfe684d1641d991d39cd28aa2e6a7"
+    },
+    {
+      "name": "PCD.q3_d5_enclosure",
+      "owner": "PCD.Q3D5",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9cbbdf9765c8759f8aff7e94587d62526b6bf4be18323bfb03124667cf5e2008"
+    },
+    {
+      "name": "PCD.q3_d5_rounds8",
+      "owner": "PCD.Q3D5",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "70953b234b0020909bf046a62ca96cdea1f4f23f05195b6bdbd4f46cabe7a2d0"
+    },
+    {
+      "name": "PCD.q3_d6_enclosure",
+      "owner": "PCD.Q3D6",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "13df3f37ace510eed9782adf06ac4b2a8ed94a58ed72e3b71fbc36e235e7f2ba"
+    },
+    {
+      "name": "PCD.q3_d6_rounds8",
+      "owner": "PCD.Q3D6",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "df58e8316839096fcdcbfda678c412efa7bcdc68576bf21c72a9018b9c86dada"
+    },
+    {
+      "name": "PCD.q3_d7_enclosure",
+      "owner": "PCD.Q3D7",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e7c25bc21f3d6fcdc4d3b4056b0097ddb5ab39fb00d1e7f67fc7ff5a0f210281"
+    },
+    {
+      "name": "PCD.q3_d7_rounds8",
+      "owner": "PCD.Q3D7",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "240feea283407d12d27604453661e1b26567a252fcb864c598d2f6195632c515"
+    },
+    {
+      "name": "PCD.q3_d8_enclosure",
+      "owner": "PCD.Q3D8",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3967e8778c854f9745a41eca69697c5e5df0fc12455f7372a98ceecd7c800839"
+    },
+    {
+      "name": "PCD.q3_d8_rounds8",
+      "owner": "PCD.Q3D8",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "85811c117f6d37f685b591e2e8c8b048f0758da971f1a4ac5723a076b78a7fb3"
+    },
+    {
+      "name": "PCD.q3_d9_enclosure",
+      "owner": "PCD.Q3D9",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a831e134613940ee3da65c69772f66fe428dbaf5b8805c6188b42d9771af97e4"
+    },
+    {
+      "name": "PCD.q3_d9_rounds8",
+      "owner": "PCD.Q3D9",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "15c013f2313d7e7375ad65526cc08a62cc3fca175dd42a08506444d85159df01"
+    },
+    {
+      "name": "PCD.rat",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "43ee33a6bb268e0fe255b1329a09e5f97ad9fc6d4d162b44fae47a8e629d49cd",
+      "body_sha256": "6e7fa5f95347586b95fc4582a820e88cfb1b8ceafe5c76bbb7d87e453f12c888"
+    },
+    {
+      "name": "PCD.rat.eq_1",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "568b0ec2044f261d2756c36989a763554d00faab8b3d26ffd8a89ada8fb3a581"
+    },
+    {
+      "name": "PCD.root2",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "617bcc383eb87bec9b61d34ee77f99f7e0729095573550c79539bd9ad096a86c"
+    },
+    {
+      "name": "PCD.root2_d10_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5a01f95a2e73c806ebc6a4eaf8682e3fccf870548a8435e6be4b2ac8cb06754f"
+    },
+    {
+      "name": "PCD.root2_d11_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cd73b85a2e8b9feebbda049b4ec561a9f4bcaddd8c235251b105f719faed21bb"
+    },
+    {
+      "name": "PCD.root2_d2_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "079fe4a597201a3e2db73de6c0d695fbcfd15649660d82bdcce44d70e38764a8"
+    },
+    {
+      "name": "PCD.root2_d3_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1a834d52c6ca6ded53a00bb2a900c626d04d5562956f36d046b9fb0e176cc1fa"
+    },
+    {
+      "name": "PCD.root2_d4_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4a21aab7964691d5459964b1c27e0f36ba394e28eeab3917196dffcaf0f1a1ff"
+    },
+    {
+      "name": "PCD.root2_d5_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "935202d14e845e79761df76b888107a8b8825b71a5f923160ca2242cdbb9b9d2"
+    },
+    {
+      "name": "PCD.root2_d6_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9061eea8e9f35ffe6ef44413b6b79942b9a634a8bab517b41cbbaecca9613c3b"
+    },
+    {
+      "name": "PCD.root2_d7_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f6f021b46a39bbc59504a14f81fe2a3be7ad2b9d8c1fc182600fcca16a89686a"
+    },
+    {
+      "name": "PCD.root2_d8_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "004a9a6db0c532844e8dce463c45c6079534796faa125bfa2bcf00fefcf704ce"
+    },
+    {
+      "name": "PCD.root2_d9_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1346be0ccbad269213a91676e2fed662dbb46012579ea5bc97828f937460c003"
+    },
+    {
+      "name": "PCD.roundsTo8Real",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cd7b29c9edb797247260a1b81d5a5f67c70735d49c9b9020ece66afca89129ff",
+      "body_sha256": "00e2dc29c82df4cbe6ec38ebf0f451b18546a944f49a867674603560f62c7509"
+    },
+    {
+      "name": "PCD.roundsTo8Real.eq_1",
+      "owner": "IsingCriticality.Approximants",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d797cb37a7ad26489a62f12ad449642633f189b8dc6bffd7eb0636083be577cc"
+    },
+    {
+      "name": "PCD.tB",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "bbd3ce55c9805386bc34eff485bc7ab70938c03a801bc5e5d663e5ad80e771b9"
+    },
+    {
+      "name": "PCD.tB2_bounds",
+      "owner": "PCD.Q3BaseBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f5a68a7aacbe50d5832af110c2acbe72c5e1111a07e3867d230619ff576ce24c"
+    },
+    {
+      "name": "PCD.tRatio",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "5a66690215e5fccb0db3fc7fdf257add63ea0491e1d9d71c131e66ecaf93ec06"
+    },
+    {
+      "name": "PCD.vB",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "3120a9411f39dc940341532aa5e73246a2505928e0ac84d06c6c434945ff770a"
+    },
+    {
+      "name": "PCD.vSquare",
+      "owner": "PCD.Q3Defs",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "622b43aad651547eb9f5c19c4213ff394f00a2294f25013409b4e2c83cd44767",
+      "body_sha256": "3b2e7ca9e8bde0d0763772620224aaf9ec52801ace9252164cdfa0036c92c3b0"
+    }
+  ],
+  "additional_declarations": [
+    "PCD.SquareLoop.bond",
+    "PCD.SquareLoop.bond.eq_1",
+    "PCD.SquareLoop.enclosure",
+    "PCD.SquareLoop.exponentAt",
+    "PCD.SquareLoop.exponentAt.eq_1",
+    "PCD.SquareLoop.probability",
+    "PCD.SquareLoop.probability.eq_1",
+    "PCD.SquareLoop.rounds_of_enclosure",
+    "PCD.SquareLoop.taylor7",
+    "PCD.SquareLoop.taylor7.eq_1"
+  ],
+  "registered_endpoints": [
+    {
+      "module": "PCD.Q3Aggregate",
+      "declaration": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+      "registry_sha256": "441de2d6ce65b73e9d034a552caef8dc94ba1f25d609418f26749b15c26d5799",
+      "type_sha256": "515f4f24a3e95462b028c6858f210376b70aaa7d5d9ff0dba530f240ba24b092",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "module": "IsingCriticality.Irrationality",
+      "declaration": "IsingCriticality.squareLatticeAnchor_irrational_iff",
+      "registry_sha256": "d1894d9c6c9b8e97e3b70556b9676de2241499b013eb60851d53cb472c8a4d29",
+      "type_sha256": "a41c0500696433fd03b9f86f62348407da4f7c1049fbdc9267344a5c1f9a0c5b",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

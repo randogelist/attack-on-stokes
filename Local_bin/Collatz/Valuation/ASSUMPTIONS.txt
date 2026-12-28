@@ -1,0 +1,42 @@
+OPEN INPUTS AND CLAIM BOUNDARY
+
+1. MazurNaturalDensityInput
+   An explicit theorem argument asserting positive lower natural density
+   of bad starts whenever a bad start exists. The external manuscript's
+   proof is not formalized or certified by this package.
+
+2. AveragedValuationControl
+   An explicit cofinal bound on the normalized signed valuation deficit,
+   with log(X)/T small. Its proof remains open in this development.
+
+   The new round proposes unconditional equivalences with:
+     OneSidedValuationControl: only the upper deficit bound is requested;
+     BadLogMassCofinalZero: arbitrarily small bad logarithmic mass occurs
+       at arbitrarily large cutoffs.
+   These are alternative forms of the same remaining input, not three
+   independent assumptions to be imposed together.
+
+3. ValuationSequenceControl
+   The baseline also accepts this sequence condition as an alternative
+   sufficient valuation input. This extension does not add the reverse
+   construction from cofinal control to strictly increasing sequences.
+
+ALREADY CHECKED BASELINE IMPLICATIONS
+  M and V imply the ordinary Collatz conjecture.
+  M and ValuationSequenceControl imply the ordinary Collatz conjecture.
+  The ordinary Collatz conjecture implies V, without M.
+  Therefore M implies (V <-> the ordinary Collatz conjecture).
+
+NEW SOURCE-LEVEL TARGETS, USER COMPILATION PENDING
+  V <-> OneSidedValuationControl <-> BadLogMassCofinalZero,
+    without external research assumptions.
+  M implies (BadLogMassCofinalZero <-> the ordinary Collatz conjecture).
+
+PROOF AUDIT INTERPRETATION
+Research conditions occur as explicit theorem arguments. They are not
+installed as global Lean axioms. An axiom report listing only propext,
+Classical.choice and Quot.sound does not discharge those arguments.
+The runner checks the named audit reports and replays every module.
+It rejects unapproved axiom dependencies and incomplete audit output.
+
+No unconditional Collatz result is asserted by this package.

@@ -1,0 +1,27 @@
+theorem	direct_constants	root_dag	root_tree	local_decls	local_theorems	proof_constants	proof_dag	proof_tree	proof_names
+Comparison.inhabitedFailure	43	245	1298	15	1	43	245	1298	Comparison.inhabitedFailure
+Comparison.oddCancellation	226	2553	194027	10	6	528	8840	639885	Comparison.cancelling._proof_1, Comparison.oddCancellation, OMA_Helpers.bound, OMA_Helpers.freq, OMA_Helpers.temp, satakeCriterion
+Comparison.powerSumCriterion	19	57	89	14	5	461	6776	445924	Comparison.powerSumCriterion, OMA_Helpers.bound, OMA_Helpers.freq, OMA_Helpers.temp, satakeCriterion
+Comparison.radial_eq_one	115	552	3375	8	2	115	554	3379	Comparison.radial_eq_one, LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.rank_pos
+Comparison.radial_iff_powerSums	149	797	3649	20	10	541	8048	464149	Comparison.powerSumCriterion, Comparison.radial_eq_one, Comparison.radial_iff_powerSums, Comparison.radial_iff_powerSums._proof_1_1, LanglandsAssembly.PLSIAxiomatic.SATAKE_RAMANUJAN_OF_UNIT_PRODUCT_AND_UPPER_BOUND, LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.rank_pos, OMA_Helpers.bound, OMA_Helpers.freq, OMA_Helpers.temp, satakeCriterion
+Comparison.sharedCriterion	19	66	109	9	2	64	349	1609	Comparison.sharedCriterion, LanglandsAssembly.PLSIAxiomatic.SATAKE_RAMANUJAN_OF_UNIT_PRODUCT_AND_UPPER_BOUND
+Comparison.sharpPrefactor	112	759	5011	3	1	112	759	5011	Comparison.sharpPrefactor
+LanglandsAssembly.PLSIAxiomatic.SATAKE_RAMANUJAN_OF_UNIT_PRODUCT_AND_UPPER_BOUND	60	322	1500	7	1	60	322	1500	LanglandsAssembly.PLSIAxiomatic.SATAKE_RAMANUJAN_OF_UNIT_PRODUCT_AND_UPPER_BOUND
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.alpha_ne_zero	1	4	4	5	1	1	4	4	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.alpha_ne_zero
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.inj	21	165	347	8	1	21	165	347	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.inj
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.injEq	25	293	815	9	2	27	367	1162	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.inj, LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.injEq
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.sizeOf_spec	22	102	245	6	1	22	102	245	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.sizeOf_spec
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.q_gt_one	1	4	4	4	1	1	4	4	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.q_gt_one
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.rank_pos	1	4	4	4	1	1	4	4	LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.rank_pos
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.inj	9	333	1381	8	1	9	333	1381	OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.inj
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.injEq	13	1173	3635	9	2	15	1353	5016	OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.inj, OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.injEq
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.sizeOf_spec	12	78	187	6	1	12	78	187	OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.sizeOf_spec
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.inj	8	329	1369	8	1	8	329	1369	OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.inj
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.injEq	12	751	3157	9	2	14	951	4526	OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.inj, OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.injEq
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.sizeOf_spec	10	58	101	6	1	10	58	101	OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.sizeOf_spec
+OMA_Helpers.bound	305	3203	155090	4	2	396	4935	309737	OMA_Helpers.bound, OMA_Helpers.freq
+OMA_Helpers.freq	319	3007	154647	1	1	319	3007	154647	OMA_Helpers.freq
+OMA_Helpers.temp	187	1562	61813	2	1	187	1562	61813	OMA_Helpers.temp
+globalDisproof	20	119	416	14	1	20	119	416	globalDisproof
+localDisproof	29	157	3053	15	1	29	157	3053	localDisproof
+satakeCriterion	233	1937	74285	7	4	455	6745	445835	OMA_Helpers.bound, OMA_Helpers.freq, OMA_Helpers.temp, satakeCriterion

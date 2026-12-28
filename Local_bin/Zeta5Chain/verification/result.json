@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-23",
+  "version": "0.2.0",
+  "lean": "4.33.0",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "platform": "Linux x86_64",
+  "main_modules": [
+    "ITEMS_01_DEFINITIONS",
+    "ITEMS_02_PENCIL",
+    "ITEMS_03_SPECTRAL",
+    "ITEMS_04_TRANSFER",
+    "ITEMS_05_MAIN_INPUTS",
+    "ITEMS_06_EXTENSIONS",
+    "MAIN_CHAIN"
+  ],
+  "main_replay_exit": 0,
+  "native_replay_exit": 0,
+  "catalog_validation_exit": 0,
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_shortcuts_found": [],
+  "windows": "CMD scripts supplied but not executed on Linux host",
+  "remaining_hypotheses": [
+    "MainNormalization",
+    "BaseValuePositive",
+    "MultiplierUpper",
+    "ArchimedeanUpper",
+    "MainSpectralData",
+    "IndexBudget"
+  ]
+}

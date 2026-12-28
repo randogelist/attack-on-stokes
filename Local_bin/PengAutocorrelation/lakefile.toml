@@ -1,0 +1,12 @@
+name = "peng-window"
+version = "0.1.0"
+defaultTargets = ["Peng"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "Peng"
+roots = ["PengCore", "Reassembly", "Ordinates", "Certificate", "Tail", "Coverage", "Endpoint", "Window", "Chains", "Walk", "WalkJensen", "Holder", "Coupling", "Majorization", "Positive", "Layers", "Weighted", "Averages", "Kernels", "Integrate", "Embedding", "Application", "Enclosures", "Grid", "Partition", "Ramps", "RampsCheck", "Transport", "Young", "AreaDesign", "Bin", "Quantile", "SlicePack", "SourceCell", "Strips", "SourceArea", "TargetArea", "StripPack", "Peng", "Near", "Reciprocal", "Square", "Midpoint", "Mesh", "Single", "TaylorBound", "TaylorPrimitive", "GaussBase", "Gaussian", "RunBound", "Bounded", "Audit"]

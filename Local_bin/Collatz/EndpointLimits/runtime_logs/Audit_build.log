@@ -1,0 +1,98 @@
+def AdaptiveEndpoint.WeakProjectEndpointNull : Prop :=
+(EndpointLimitTools.jointLiminf fun X k =>
+    |AdaptiveEndpoint.stoppedEpsilon X k - AdaptiveEndpoint.adaptiveEpsilon X k|) =
+  0
+def AdaptiveEndpoint.ProjectEndpointNull : Prop :=
+∃ X k,
+  (∀ (j : ℕ), 2 ≤ X j) ∧
+    (∀ (j : ℕ), 1 ≤ k j) ∧
+      Filter.Tendsto X Filter.atTop Filter.atTop ∧
+        Filter.Tendsto k Filter.atTop Filter.atTop ∧
+          Filter.Tendsto (fun j => AdaptiveEndpoint.adaptiveEpsilon (X j) (k j)) Filter.atTop (nhds 0)
+def AdaptiveEndpoint.ProjectStoppedNull : Prop :=
+∃ X k,
+  (∀ (j : ℕ), 2 ≤ X j) ∧
+    (∀ (j : ℕ), 1 ≤ k j) ∧
+      Filter.Tendsto X Filter.atTop Filter.atTop ∧
+        Filter.Tendsto k Filter.atTop Filter.atTop ∧
+          Filter.Tendsto (fun j => AdaptiveEndpoint.stoppedEpsilon (X j) (k j)) Filter.atTop (nhds 0)
+@[reducible] def ConditionalClosure.MazurInput : Prop :=
+CollatzDensity.PredecessorDensity
+def CollatzDensity.PredecessorDensity : Prop :=
+∀ (a : ℕ), 0 < a → a % 3 ≠ 0 → DensityCounts.PositiveLower (CollatzDensity.Predecessor a)
+def CollatzDensity.OrdinaryCollatz : Prop :=
+∀ (n : ℕ), 0 < n → CollatzDensity.OrdinaryTerminates n
+AdaptiveEndpoint.weak_project_endpoint_null : AdaptiveEndpoint.WeakProjectEndpointNull
+'AdaptiveEndpoint.weak_project_endpoint_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.project_endpoint_null_iff_liminf :
+  AdaptiveEndpoint.ProjectEndpointNull ↔
+    Filter.liminf (fun p => AdaptiveEndpoint.adaptiveEpsilon p.1 p.2) Filter.atTop = 0
+'AdaptiveEndpoint.project_endpoint_null_iff_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.project_endpoint_null_iff_stopped :
+  AdaptiveEndpoint.ProjectEndpointNull ↔ AdaptiveEndpoint.ProjectStoppedNull
+'AdaptiveEndpoint.project_endpoint_null_iff_stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.adaptive_mass_bound (ε : ℝ) (hε : 0 < ε) :
+  ∃ X₀ K₀,
+    1 ≤ K₀ ∧
+      ∀ (X k : ℕ),
+        X₀ ≤ X →
+          K₀ ≤ k →
+            0 < X →
+              AdaptiveEndpoint.gap * AdaptiveEndpoint.survivorMass X k ≤ AdaptiveEndpoint.adaptiveEpsilon X k + 2 * ε
+'AdaptiveEndpoint.adaptive_mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.endpoint_limits_equivalent {X k : ℕ → ℕ} (hX : ∀ (j : ℕ), 0 < X j)
+  (hk : Filter.Tendsto k Filter.atTop Filter.atTop) :
+  Filter.Tendsto (fun j => AdaptiveEndpoint.adaptiveEpsilon (X j) (k j)) Filter.atTop (nhds 0) ↔
+    Filter.Tendsto (fun j => AdaptiveEndpoint.stoppedEpsilon (X j) (k j)) Filter.atTop (nhds 0)
+'AdaptiveEndpoint.endpoint_limits_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.project_endpoint_null_implies_bad_null (project : AdaptiveEndpoint.ProjectEndpointNull) :
+  ConditionalClosure.LowerLogZero ConditionalClosure.Bad
+'AdaptiveEndpoint.project_endpoint_null_implies_bad_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.project_endpoint_null_implies_finite_class_null (project : AdaptiveEndpoint.ProjectEndpointNull) :
+  ConditionalClosure.FiniteClassNull
+'AdaptiveEndpoint.project_endpoint_null_implies_finite_class_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AdaptiveEndpoint.collatz_of_mazur_and_project_endpoint_null (mazur : ConditionalClosure.MazurInput)
+  (project : AdaptiveEndpoint.ProjectEndpointNull) : CollatzDensity.OrdinaryCollatz
+'AdaptiveEndpoint.collatz_of_mazur_and_project_endpoint_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdaptiveEndpoint.project_endpoint_conditional_anchor (mazur : ConditionalClosure.MazurInput)
+  (project : AdaptiveEndpoint.ProjectEndpointNull) :
+  ConditionalClosure.LowerLogZero ConditionalClosure.Bad ∧
+    ConditionalClosure.FiniteClassNull ∧ CollatzDensity.OrdinaryCollatz
+'AdaptiveEndpoint.project_endpoint_conditional_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'project_endpoint_closure_exact_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weak_project_endpoint_exact_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE_THEOREMS=CollatzAP:462
+MODULE_THEOREMS=DensityCounts:35
+MODULE_THEOREMS=CollatzDensity:80
+MODULE_THEOREMS=FrozenOrbitReduction:183
+MODULE_THEOREMS=SaturationCore:26
+MODULE_THEOREMS=LogMass:40
+MODULE_THEOREMS=RepresentativeDensity:6
+MODULE_THEOREMS=GeometricRefinement:75
+MODULE_THEOREMS=NaturalToLog:25
+MODULE_THEOREMS=ConditionalClosure:18
+MODULE_THEOREMS=AdaptiveSyracuse:83
+MODULE_THEOREMS=AdaptiveWeights:63
+MODULE_THEOREMS=ValuationMoment:16
+MODULE_THEOREMS=ValuationResidues:11
+MODULE_THEOREMS=InitialValuation:19
+MODULE_THEOREMS=EndpointFinite:62
+MODULE_THEOREMS=AdaptiveEndpoint:28
+MODULE_THEOREMS=EndpointScaling:5
+MODULE_THEOREMS=StoppedEndpoint:23
+MODULE_THEOREMS=AdaptiveBadMass:10
+MODULE_THEOREMS=ProjectEndpointClosure:14
+MODULE_THEOREMS=GenericJointLimits:8
+MODULE_THEOREMS=EndpointLimits:7
+THEOREMS_AUDITED=1299
+AXIOM_AUDIT=PASS_STANDARD_LEAN_AXIOMS_ONLY
+WEAK_PROJECT_ENDPOINT_NULL=PROVED_COMPARISON_LIMINF
+PROJECT_ENDPOINT_NULL=ASSUMED_INDIVIDUAL_VANISHING
+PROJECT_ENDPOINT_NULL_LIMINF_EQUIVALENCE=PROVED
+ADAPTIVE_ENDPOINT_CONDITIONAL_CLOSURE=PASS
+EXTERNAL_MAZUR=ASSUMED_EXPLICIT_PARAMETER
+TAO_TAIL_INPUT=NOT_REQUIRED
+FINITE_CLASS_NULL=DERIVED_FROM_PROJECT_LIMIT
+UNCONDITIONAL_COLLATZ=NOT_PROVED

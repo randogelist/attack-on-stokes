@@ -1,0 +1,25 @@
+ManuscriptChain.MAIN_CHAIN_MEASURE (normalization : ManuscriptChain.MainChain.MainNormalization)
+  (positive : ManuscriptChain.MainChain.BaseValuePositive normalization.onset)
+  (multiplier : ManuscriptChain.MainChain.MultiplierUpper normalization)
+  (archimedean : ManuscriptChain.MainChain.ArchimedeanUpper normalization.onset)
+  (spectral : ManuscriptChain.MainChain.MainSpectralData normalization.onset) {b₀ : ℕ}
+  (index :
+    ManuscriptChain.RealTransfer.IndexBudget normalization.Q ManuscriptChain.MainChain.mainSpectralRadius
+      ManuscriptChain.MainChain.decayBudget normalization.onset 25687 b₀)
+  (a : ℤ) (b : ℕ) : 0 < b → b₀ ≤ b → 1 / ↑b ^ 25687 < |ManuscriptChain.Real.zeta 5 - ↑a / ↑b|
+ManuscriptChain.MAIN_CHAIN (normalization : ManuscriptChain.MainChain.MainNormalization)
+  (positive : ManuscriptChain.MainChain.BaseValuePositive normalization.onset)
+  (multiplier : ManuscriptChain.MainChain.MultiplierUpper normalization)
+  (archimedean : ManuscriptChain.MainChain.ArchimedeanUpper normalization.onset)
+  (spectral : ManuscriptChain.MainChain.MainSpectralData normalization.onset) {b₀ : ℕ}
+  (index :
+    ManuscriptChain.RealTransfer.IndexBudget normalization.Q ManuscriptChain.MainChain.mainSpectralRadius
+      ManuscriptChain.MainChain.decayBudget normalization.onset 25687 b₀) :
+  Irrational (ManuscriptChain.Real.zeta 5)
+ManuscriptChain.MAIN_EXTENSION_POSITIVITY {h K M : ℕ} (coefficients : Fin h → Fin (K + 1) → ℚ)
+  (tail : ManuscriptChain.Extensions.WeightSevenTailBound coefficients M)
+  (certificate : ManuscriptChain.Extensions.FinitePositiveCertificate coefficients M) :
+  ManuscriptChain.Extensions.PositiveQForm (ManuscriptChain.Extensions.weightSevenGram coefficients)
+'ManuscriptChain.MAIN_CHAIN_MEASURE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.MAIN_CHAIN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.MAIN_EXTENSION_POSITIVITY' depends on axioms: [propext, Classical.choice, Quot.sound]

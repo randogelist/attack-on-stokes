@@ -1,0 +1,22 @@
+import Audit
+import BadMassEquivalence
+
+#print CollatzAV.OneSidedValuationControl
+#print CollatzAV.BadLogMassCofinalZero
+
+#check CollatzAV.ONE_SIDED_VALUATION_IFF
+#check CollatzAV.VALUATION_CONTROL_IFF_BAD_LOG_MASS_ZERO
+#check CollatzAV.BAD_LOG_MASS_ZERO_IFF_COLLATZ
+
+#print axioms CollatzAV.MEAN_DEFICIT_VALUATION_IDENTITY
+#print axioms CollatzAV.MEAN_DEFICIT_LOWER_BOUND
+#print axioms CollatzAV.MEAN_VALUATION_UPPER_BOUND
+#print axioms CollatzAV.ONE_SIDED_IMPLIES_VALUATION_CONTROL
+#print axioms CollatzAV.ONE_SIDED_VALUATION_IFF
+#print axioms CollatzAV.FULL_ONE_SIDED_CONDITIONAL_COLLATZ
+#print axioms CollatzAV.FINITE_GOOD_PREFIX_TERMINATION
+#print axioms CollatzAV.MEAN_DEFICIT_UPPER_FROM_BAD_MASS
+#print axioms CollatzAV.BAD_LOG_MASS_ZERO_IMPLIES_ONE_SIDED
+#print axioms CollatzAV.ONE_SIDED_IMPLIES_BAD_LOG_MASS_ZERO
+#print axioms CollatzAV.VALUATION_CONTROL_IFF_BAD_LOG_MASS_ZERO
+#print axioms CollatzAV.BAD_LOG_MASS_ZERO_IFF_COLLATZ

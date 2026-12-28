@@ -1,0 +1,354 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "RiemannHypothesis.Xi.RiemannHypothesisBridge"
+  ],
+  "compiled_modules": {
+    "RiemannHypothesis.Xi.RiemannHypothesisBridge": {
+      "baseline_sha256": "8ea7a93e27837fae2b79255b14f7afb4f3e63831a81eb6b5cf01cf816378d108",
+      "candidate_sha256": "6a6aa6e5e9e9bcb0b67a919a699c6190a557a99590b914b8038634084363f690"
+    }
+  },
+  "matched": [
+    {
+      "name": "OverflowResidueRH.IsMathlibNontrivialZetaZero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "af87acd9629bf8afcb59d681fddcd459b1736849dbced077bedf3c97bd9ba678",
+      "body_sha256": "e1ea7c43ecddb7d4ffccdc0e03a3e420f06af554cbf1eaaeeb71e4d5b5702759"
+    },
+    {
+      "name": "OverflowResidueRH.completedRiemannZeta_eq_GammaReal_mul_riemannZeta",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ed00c1c1da4cffa6ec8e3dcb23dab3c6102532dc1d468ff163f9415b489aee7d"
+    },
+    {
+      "name": "OverflowResidueRH.completedXiFunction.eq_1",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "87bc04c7e459dfcb48a703d899b5ae55449570b6e1d52ae9fe2566bb872d7be7"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi.eq_1",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d0b1051983c195bfe50da11de38fad2b9b29f5f1d807d9f649de3ba0f09ab0f0"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_analyticOrderAt_eq_riemannZeta_of_mathlib_nontrivial_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fedd5bf47e3d2764a0baa527866c3757a984c48a677aaeb018c7c6db6d0c2268"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_analyticOrderAt_eq_riemannZeta_of_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e7aedda57e9d17e1f10673bfb30c606c360f349b2160b69939c9ff7d1a37e98f"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_analyticOrderNatAt_eq_riemannZeta_of_mathlib_nontrivial_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7ca6f83d8dce8a0e204ad30e35162e1b2454b2240766d6d55ea43cdb1678bfea"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_analyticOrderNatAt_eq_riemannZeta_of_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "342aa850afc1701e671a3ce7c3a8f8b92553b189cf33810f04b248343ca091f2"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_eq_completedRiemannZeta",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e76c2d79a0ef84211d2f72c41c5c62db5e148f0a3380e3f9197056d3a37c8d40"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_eq_zero_iff_mathlib_nontrivial_zeta_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "efee8b101fd535f3e879355f1d1c7543ab7eeead336c26a9b92cdf53b096ce93"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_eq_zero_iff_riemannZeta_eq_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5f0b540ca72644a789033c41145ea91244e21b134f68d19d138d85a5f898f3af"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_eq_zero_of_nontrivial_zeta_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8a264fc40391683aa95c3dac1c29ca9e9cb4c03573b4f9fffcc4207a68372efe"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_ne_zero_of_one_lt_re",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "16ac2a785d15e69e44a60c24931a10c552ebaf64fea095aa12871d3bc3e6249f"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_neg_two_mul_nat_add_one_ne_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "746c1543a1350fdd46dc53fd3908cfe2e5bc08037d5d77207c364b5fe0e4487e"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_one_ne",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "99368a48024cc2870fa86f3ff153e992c03fd23f9ac778c0f9f4a81682a73f15"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_zero_ne",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d35efd23c845532f179ca54dd1803a9ddb94a2207565e4cc30b2b5076133c57f"
+    },
+    {
+      "name": "OverflowResidueRH.entireRiemannXi_zero_re_mem_Ioo",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f1fcecabd48b8dc0cd5a212e153f3290d5fd1c53cc90fde04ab512781f3b79dc"
+    },
+    {
+      "name": "OverflowResidueRH.entireXiPullback_zero_im_abs_lt_half",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6bfe9fc76be15bb5157fea2753074d7cabcfab7fa794be61c60636d4bf2577e1"
+    },
+    {
+      "name": "OverflowResidueRH.half_not_mem_gammaPoleSet_of_entireRiemannXi_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a05243609c718e228a7f9e797b65c08e79d42a56b1cd783514bc2ca58f214549"
+    },
+    {
+      "name": "OverflowResidueRH.half_not_mem_gammaPoleSet_of_nontrivial_zeta_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0e55e878a0f1ce25b73a276fa0f81a18d65fe03029cf8761ddbdf8d3f11b2f0f"
+    },
+    {
+      "name": "OverflowResidueRH.ne_one_of_entireRiemannXi_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3ad903fa1b4702cb4ced3e9c17430dab079d21a1b40ec32f7f8daaea624196de"
+    },
+    {
+      "name": "OverflowResidueRH.not_trivial_of_entireRiemannXi_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c7f936e53edf20f3223ae7ccb512f2aa302e02d5fcdde064c6da57cd6e0441be"
+    },
+    {
+      "name": "OverflowResidueRH.riemannHypothesis_iff_entireRiemannXi_zeros_on_critical_line",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d6d0541a3e437c2d3cc2c000262f6be45444a6e9e11b299c7ad0ba75007a4946"
+    },
+    {
+      "name": "OverflowResidueRH.riemannHypothesis_iff_entireXiPullback_zeros_real",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "886b627d86233bbe961e9f58db6b074143552d7a59b802bbb5f0d4eb7f1b3e97"
+    },
+    {
+      "name": "OverflowResidueRH.riemannHypothesis_of_entireXi_leftHalfPlaneLogDerivSign",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "50f0f78dfe8d199bfc28aa680ce109814f26971d041b989ab7c5fc91b3c4a818"
+    },
+    {
+      "name": "OverflowResidueRH.riemannZeta_eq_zero_of_entireRiemannXi_zero",
+      "owner": "RiemannHypothesis.Xi.RiemannHypothesisBridge",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f15f5ceb26dc55479cd03be732943ba423e18569aeaa66240972d3c4ae398e8d"
+    }
+  ],
+  "additional_declarations": []
+}

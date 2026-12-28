@@ -1,0 +1,23 @@
+3bb2aa117f62ee078b0ed9d34750b211d76c9da77201a00dcdfe9f8c251a2130  Blocks.lean
+65b42c2ffd83ad53ae2867daf74f8ca79bf63b3cd22b41f26bbe71c854a5beee  Sharpness.lean
+2f354bdcf5dc35d7bfb70b3c107d3a0d5ab8b6dcae88bd40bcfb38526b49266c  Recovery.lean
+b25f4b3240cad60ee1aa77b5d81d57d3002af7de6182aa7173d053a09a878027  Optimal.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Blocks
+'SatakeBlocks.radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatakeBlocks.unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatakeBlocks.paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharpness
+'BlockSharpness.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSharpness.paired_off_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSharpness.paired_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlockSharpness.unit_sparse_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recovery
+'Recovery.weighted_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.radius_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.packet_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.WA03a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Optimal
+'SatakeBlocks.optimal_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatakeBlocks.optimal_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatakeBlocks.optimal_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]

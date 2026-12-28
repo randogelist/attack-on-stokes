@@ -1,0 +1,15 @@
+name = "manuscript_chain"
+version = "0.2.0"
+defaultTargets = ["MainChain"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "MainChain"
+roots = ["ITEMS_01_DEFINITIONS", "ITEMS_02_PENCIL", "ITEMS_03_SPECTRAL", "ITEMS_04_TRANSFER", "ITEMS_05_MAIN_INPUTS", "ITEMS_06_EXTENSIONS", "MAIN_CHAIN"]
+
+[[lean_lib]]
+name = "ManuscriptChain"

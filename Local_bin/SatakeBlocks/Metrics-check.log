@@ -1,0 +1,37 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compare.lean a6ea51cd45349e02dbd9dfb45f73b21655e0b95e169595ed5bad139605c21d25
+Metrics.lean 9912a8d784d3607ce1f727368cb87df4806fc865ac4765b4f1e1cbe6243461f5
+MetricsMatched.lean fdb5dc71043c8c2543568c48caf8542b4f8b21b85f99efeb060433d49197c178
+Identical types for OMA_Helpers.temp and MetricsMatched.temp
+Identical types for satakeCriterion and MetricsMatched.satakeCriterion
+'MetricsMatched.temp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MetricsMatched.satakeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem	direct_constants	root_dag	root_tree	local_decls	local_theorems	proof_constants	proof_dag	proof_tree
+Comparison.inhabitedFailure	43	245	1298	15	1	43	245	1298
+Comparison.oddCancellation	226	2553	194027	10	6	528	8840	639885
+Comparison.powerSumCriterion	19	57	89	14	5	461	6776	445924
+Comparison.radial_eq_one	115	552	3375	8	2	115	554	3379
+Comparison.radial_iff_powerSums	149	797	3649	20	10	541	8048	464149
+Comparison.sharedCriterion	19	66	109	9	2	64	349	1609
+Comparison.sharpPrefactor	112	759	5011	3	1	112	759	5011
+LanglandsAssembly.PLSIAxiomatic.SATAKE_RAMANUJAN_OF_UNIT_PRODUCT_AND_UPPER_BOUND	60	322	1500	7	1	60	322	1500
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.alpha_ne_zero	1	4	4	5	1	1	4	4
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.inj	21	165	347	8	1	21	165	347
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.injEq	25	293	815	9	2	27	367	1162
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.mk.sizeOf_spec	22	102	245	6	1	22	102	245
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.q_gt_one	1	4	4	4	1	1	4	4
+LanglandsAssembly.PoissonLelongTopLevel.SatakeDatum.rank_pos	1	4	4	4	1	1	4	4
+MetricsMatched.satakeCriterion	233	1937	74285	7	4	447	6161	385348
+MetricsMatched.temp	57	324	1326	2	1	57	324	1326
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.inj	9	333	1381	8	1	9	333	1381
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.injEq	13	1173	3635	9	2	15	1353	5016
+OMA.S_wpc_langlands_functoriality.FunctorialityData.mk.sizeOf_spec	12	78	187	6	1	12	78	187
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.inj	8	329	1369	8	1	8	329	1369
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.injEq	12	751	3157	9	2	14	951	4526
+OMA.S_wpc_local_langlands.LocalLanglandsModel.mk.sizeOf_spec	10	58	101	6	1	10	58	101
+OMA_Helpers.bound	305	3203	155090	4	2	396	4935	309737
+OMA_Helpers.freq	319	3007	154647	1	1	319	3007	154647
+OMA_Helpers.temp	187	1562	61813	2	1	187	1562	61813
+globalDisproof	20	119	416	14	1	20	119	416
+localDisproof	29	157	3053	15	1	29	157	3053
+satakeCriterion	233	1937	74285	7	4	455	6745	445835

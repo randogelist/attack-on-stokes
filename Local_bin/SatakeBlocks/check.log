@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'globalDisproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'localDisproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'satakeCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.inhabitedFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.radial_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.radial_iff_powerSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.sharedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.powerSumCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.sharpPrefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.oddCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

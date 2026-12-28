@@ -1,0 +1,6 @@
+708051c8f3f71b743742b00d57fa5afac4364451fd205fc90347d15c36df1a3f  RamanujansPackage/Spine/Contracts.olean
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+'RamanujansPackage.BlockProof.weighted_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujansPackage.BlockProof.radius_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujansPackage.BlockProof.packet_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamanujansPackage.BlockProof.WA03a' depends on axioms: [propext, Classical.choice, Quot.sound]

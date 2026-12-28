@@ -1,0 +1,6 @@
+Lean 4.33.0 on Windows. Analytic.lean
+Peng.Cert.bound_of_scalar (ok : Peng.Cert.ScalarTest) (N : ℕ) (x : ℕ → ℝ) (hx : ∀ (i : ℕ), 0 ≤ x i)
+  (cut : ∀ (i : ℕ), N < i → x i = 0) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2002927 / 1000000 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+'Peng.Cert.positive_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Cert.bound_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]

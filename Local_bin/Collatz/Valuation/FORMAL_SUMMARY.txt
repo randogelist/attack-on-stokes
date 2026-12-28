@@ -1,0 +1,117 @@
+ONE-SIDED VALUATION AND BAD-MASS EQUIVALENCE
+Package version 0.1.0; correction revision 0.2.1
+
+STATUS
+The nine baseline Lean modules passed compilation and kernel replay on
+the user's Windows Lean 4.34.0 compiler. See BASELINE_WINDOWS_PASS.txt.
+The user's first extension run passed the cached-import check and compiled
+the nine baseline modules. It stopped in OneSidedValuation at an incorrect
+multiplication-cancellation lemma name. This revision fixes that call and
+the matching call in BadMassEquivalence. The corrected new source awaits
+the user's compiler and kernel replay. No internal Lean process was run.
+See SOURCE_FIX_0_2_1.txt for the exact edits and supplied-run boundary.
+
+NOTATION
+u_t(n) = orbit t n, the odd-part Syracuse orbit.
+a_t(n) = v_2(3*u_t(n)+1).
+d_T(n) = 2*T - sum_{t<T} a_t(n).
+H_X = sum_{1<=n<=X} 1/n.
+D(X,T) = H_X^{-1} sum_{1<=n<=X} d_T(n)/n.
+A(X,T) = H_X^{-1} sum_{1<=n<=X} (sum_{t<T} a_t(n))/n.
+B = {n>0 : n does not terminate}.
+b(X) = H_X^{-1} sum_{1<=n<=X, n in B} 1/n.
+kappa = log(6/5) > 0.
+All logarithms are natural. The cutoff X and orbit time T are natural numbers.
+
+BASELINE ESTIMATE ALREADY CHECKED
+For X>0 and every T:
+  kappa*T*b(X) <= log X + D(X,T)*log 2.
+It follows that D(X,T) >= -log X/log 2.
+Also D(X,T) + A(X,T) = 2*T.
+
+THREE CONDITIONS
+V: for every epsilon>0 and every N, some X,T satisfy
+  X>=N, X>=2, T>=N, T>0,
+  log X <= epsilon*T, |D(X,T)| <= epsilon*T.
+
+W: the same statement, replacing the absolute-value bound by
+  D(X,T) <= epsilon*T.
+Equivalently, its valuation bound is A(X,T) >= (2-epsilon)*T.
+
+Z: for every epsilon>0 and every N, some X satisfies
+  X>=N, X>=2, b(X)<=epsilon.
+Z is cofinal smallness of the bad logarithmic mass. Since b is nonnegative,
+this is the epsilon characterization of lower logarithmic density zero.
+It is weaker in formulation than convergence b(X)->0 along all cutoffs.
+The Lean definition uses the displayed epsilon condition; this round
+does not add a separate theorem about Mathlib's Filter.liminf notation.
+
+NEW EQUIVALENCES: NO RESEARCH PREMISES
+  W <-> V <-> Z.
+These are reductions between conditions; no proof that they hold is supplied.
+
+WHY THE ONE-SIDED BOUND SUFFICES
+V immediately implies W. Conversely, apply W with
+  eta = min(epsilon, epsilon*log 2).
+The baseline estimate supplies the missing lower bound
+  D(X,T) >= -epsilon*T.
+Together with W this gives |D(X,T)| <= epsilon*T.
+
+WHY COFINAL BAD-MASS SMALLNESS SUFFICES
+Fix a finite X. Only finitely many terminating starts lie below X.
+Choose R after all of those starts have reached 1. Their deficits are
+constant for T>=R, because each subsequent valuation is 2.
+For every start, terminating or not, d_T(n)<=2*T.
+Let K = H_X^{-1} sum_{1<=n<=X} |d_R(n)|/n >= 0. Then for T>=R:
+  D(X,T) <= K + 2*T*b(X).
+This uses no assumption that all starts terminate.
+
+Given epsilon>0 and N, Z provides X>=max(N,2) with b(X)<=epsilon/4.
+For this fixed X, choose T sufficiently large that
+  T>=max(R,N,1), log X<=epsilon*T, K<=epsilon*T/2.
+The preceding bound gives D(X,T)<=epsilon*T, hence W and V.
+
+WHY W IMPLIES COFINAL BAD-MASS SMALLNESS
+For any epsilon>0 choose W's tolerance
+  eta = kappa*epsilon/(1+log 2).
+Its witnesses satisfy
+  kappa*T*b(X) <= eta*T*(1+log 2) = kappa*T*epsilon.
+Cancel kappa*T>0 to obtain b(X)<=epsilon at a cofinal cutoff X.
+
+CONDITIONAL COLLATZ CONSEQUENCE
+Let M be the explicit external premise MazurNaturalDensityInput:
+  if a bad start exists, bad starts have positive lower natural density.
+The passed baseline proves M implies (V <-> CollatzConjecture).
+The extension therefore gives M implies (Z <-> CollatzConjecture)
+and M together with W implies CollatzConjecture.
+M is not needed for any of the new equivalences between V, W and Z.
+
+LEAN DECLARATIONS ADDED
+OneSidedValuation.lean:
+  meanValuation
+  MEAN_DEFICIT_VALUATION_IDENTITY
+  MEAN_DEFICIT_LOWER_BOUND
+  MEAN_VALUATION_UPPER_BOUND
+  OneSidedValuationControl
+  ONE_SIDED_IMPLIES_VALUATION_CONTROL
+  ONE_SIDED_VALUATION_IFF
+  FULL_ONE_SIDED_CONDITIONAL_COLLATZ
+
+BadMassEquivalence.lean:
+  BadLogMassCofinalZero
+  FINITE_GOOD_PREFIX_TERMINATION
+  MEAN_DEFICIT_UPPER_FROM_BAD_MASS
+  BAD_LOG_MASS_ZERO_IMPLIES_ONE_SIDED
+  ONE_SIDED_IMPLIES_BAD_LOG_MASS_ZERO
+  VALUATION_CONTROL_IFF_BAD_LOG_MASS_ZERO
+  BAD_LOG_MASS_ZERO_IFF_COLLATZ
+
+ExtensionAudit.lean prints the new interfaces and twelve axiom reports.
+The original thirteen audit reports remain in Audit.lean.
+
+LIMIT OF THIS ROUND
+The exact remaining arithmetic/density input can be written as any one
+of V, W or Z. This work does not establish any of them unconditionally,
+does not supply an effective bound on the chosen T, and does not prove M.
+The frozen-C classification, saturation estimates, Tao's theorem and
+the external manuscript proof are not imported as dependencies here.

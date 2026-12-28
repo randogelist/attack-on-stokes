@@ -1,0 +1,131 @@
+{
+  "pinned_main": "de4f852be4ed1c6e10bf12c7e3c7881720995273",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "verification": "Native compilation and fresh downstream imports of the listed theorems. All transitive axioms stayed within the three recorded standard axioms.",
+  "targets": 16,
+  "verified_public_theorems": 32,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    {
+      "source": "DimensionDomainBatch/Continuation.lean",
+      "source_sha256": "5f1ece8d7446c515b6a5a604f8f42433e09ca9b3b93b08af0d9e7a65bcb2d70f",
+      "olean_sha256": "3e8ace3c3a34731582dfe9ed0bcac85cc1ffd0035391f814966a5fa756b208a4",
+      "declarations": [
+        "DimensionDomainBatch.Continuation.trajectoryOrder_eq",
+        "DimensionDomainBatch.Continuation.oneGradientRange",
+        "DimensionDomainBatch.Continuation.highDimensionalModeObstruction",
+        "DimensionDomainBatch.Continuation.cubeCutoff"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "DimensionDomainBatch/FixedLaw.lean",
+      "source_sha256": "4a35b357bb2d5c9e7c44b09ccf6b7f49233a0380b84dda4a8fdc9a75eb3f990d",
+      "olean_sha256": "3f7d5fb49c768c3e3d0b3ae38c38fac76e069c395fbe71b15a4f0bbfbd0a3f8d",
+      "declarations": [
+        "DimensionDomainBatch.FixedLaw.transferAdmission",
+        "DimensionDomainBatch.FixedLaw.coupledWindows",
+        "DimensionDomainBatch.FixedLaw.admissionOfWindowCoupling",
+        "DimensionDomainBatch.FixedLaw.concentrationObstruction"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "DimensionDomainBatch/Frequency.lean",
+      "source_sha256": "4aad5e037366fffb814528ed3673b1c724835eb115815decb317f92f4599361e",
+      "olean_sha256": "c0c5f8d9d19c659d4035eb29dce94a2536c14d620b7e9b366021e3182324ec65",
+      "declarations": [
+        "DimensionDomainBatch.Frequency.rectangularSymbol_unit",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_zero",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_lower",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_gap",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_neg",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_single",
+        "DimensionDomainBatch.Frequency.rectangularSymbol_shift_le",
+        "DimensionDomainBatch.Frequency.mixedSymbol_gap_of_periodicMode",
+        "DimensionDomainBatch.Frequency.mixedSymbol_arbitrarily_small",
+        "DimensionDomainBatch.Frequency.mixedSymbol_low_positive_measure"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "DimensionDomainBatch/Shear.lean",
+      "source_sha256": "f95c675a8e485dd3336311581046d3513d92f5ac04eca3482439684ef9ad34a1",
+      "olean_sha256": "7ce4294d93849e8b818b053c9e082d5f3e3c1b84f51993e5b13da4adb209de0c",
+      "declarations": [
+        "DimensionDomainBatch.Shear.smooth",
+        "DimensionDomainBatch.Shear.divergence_zero",
+        "DimensionDomainBatch.Shear.advection_zero",
+        "DimensionDomainBatch.Shear.heat_balance",
+        "DimensionDomainBatch.Shear.unforced_balance",
+        "DimensionDomainBatch.Shear.periodic",
+        "DimensionDomainBatch.Shear.nonzero_at_quarter",
+        "DimensionDomainBatch.Shear.tendsto_zero"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "DimensionDomainBatch/Transport.lean",
+      "source_sha256": "9ae82d8ed888edef1b07d5155b559f213d270d7bf67535e62d7240caae540f86",
+      "olean_sha256": "d86890f77e11846c77d30a5733fb898a00706087ac66be9fae501f52549cf229",
+      "declarations": [
+        "DimensionDomainBatch.Transport.constant_lift_energy",
+        "DimensionDomainBatch.Transport.disjoint_cell_masses_summable",
+        "DimensionDomainBatch.Transport.disjoint_cell_energy_tends_to_zero",
+        "DimensionDomainBatch.Transport.infinite_energy_of_recurrent_cell_floor"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "companions/IsingExtension.lean",
+      "source_sha256": "430223a180e056f4be6095b12a599cd57fb1962f15d6208f71c8a9c02e4a1929",
+      "olean_sha256": "2f47d65c4a1bda68d4f46d604ed7bd5da871c3d41d18559dbd73e68bd4977402",
+      "declarations": [
+        "DimensionDomainBatch.ising_square_loop_high_dimension"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "companions/QQRHExtension.lean",
+      "source_sha256": "6f30cdafc28cb477dbd9bd0d0d8db0f977fad09771d025a63dc4e3f1b6aa5916",
+      "olean_sha256": "873c81d5490ebc68798f21cbebd8d3009b0c4cdadb09e66b631dfdf825999f4f",
+      "declarations": [
+        "DimensionDomainBatch.qqrh_fourteen_of_height_band"
+      ],
+      "axioms_used": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

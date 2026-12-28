@@ -1,0 +1,14 @@
+WINDOWS_TARGET_LEAN=4.33.0
+WINDOWS_TARGET_MATHLIB=db584cd6d46c92f209a44c0f1c829460d327499d
+BASELINE_LOCAL_VALIDATION_LEAN=4.34.0
+BASELINE_LOCAL_VALIDATION_LEAN_COMMIT=293d5d0c0c3f3dded4688b3ccd6a33939ac5102b
+BASELINE_LOCAL_VALIDATION_MATHLIB=5ed2965256430c3649e86755f9576b54eca72435
+ALLOWED_LOGICAL_DEPENDENCIES=propext,Classical.choice,Quot.sound
+DEPENDENCY_DOWNLOADS=DISABLED
+RUNNER=CALIBRATED_433_8T_ENDPOINT_LIMITS_FIX3_20260927
+
+The ten original baseline modules are copied from the earlier frozen-C
+closure source. Newly added modules define the actual Syracuse orbit,
+retained weights, adaptive clocks, endpoint means and comparison limits.
+All project source is included. Runtime Mathlib and compiler must be
+provided by the existing matching cache.

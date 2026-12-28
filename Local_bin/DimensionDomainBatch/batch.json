@@ -1,0 +1,273 @@
+{
+  "pinned_main": "de4f852be4ed1c6e10bf12c7e3c7881720995273",
+  "bridge_evidence": "endpoints/MAIN_FRONTIER.json",
+  "lean_namespace": "DimensionDomainBatch",
+  "targets": [
+    {
+      "id": "M01",
+      "checkpoint": "Major",
+      "endpoint": "GGH_SURJECTIVE_REPRESENTATION",
+      "accepted_main_bridges": [
+        "M1.1",
+        "M1.2"
+      ],
+      "proposed_target": "Construct the exact smooth witness quotient on a rectangular torus or full cylinder at each finite horizon.",
+      "status": "open native target",
+      "guide": "EarlySpine.md",
+      "local_checks": []
+    },
+    {
+      "id": "M02",
+      "checkpoint": "Major",
+      "endpoint": "GGH_SMOOTH_READOUT_FIDELITY",
+      "accepted_main_bridges": [
+        "M2.1",
+        "M2.2",
+        "M2.3"
+      ],
+      "proposed_target": "Identify the fixed points of the seed retraction with the target admitted data and prove injectivity on its smooth quotient.",
+      "status": "open native target",
+      "guide": "EarlySpine.md",
+      "local_checks": []
+    },
+    {
+      "id": "M03",
+      "checkpoint": "Major",
+      "endpoint": "GGH_REGULARITY_READOUT",
+      "accepted_main_bridges": [
+        "M3.1",
+        "M3.2"
+      ],
+      "proposed_target": "Identify the cylinder graph with distributional Navier–Stokes velocity and gauged pressure. Test the cover equations first on transverse rectangular shears.",
+      "status": "open native target",
+      "guide": "EarlySpine.md",
+      "local_checks": [
+        "Shear.unforced_balance",
+        "Shear.periodic"
+      ]
+    },
+    {
+      "id": "M04",
+      "checkpoint": "Major",
+      "endpoint": "GGH_GLOBAL_HILBERT",
+      "accepted_main_bridges": [
+        "M4.1",
+        "M4.2",
+        "M4.3",
+        "M4.4",
+        "M4.5"
+      ],
+      "proposed_target": "Construct the inhomogeneous Stokes trace isometry on a cylinder. Test the critical bilinear estimate separately for a smooth bounded no-slip domain.",
+      "status": "open native target",
+      "guide": "EarlySpine.md",
+      "local_checks": [
+        "Frequency.rectangularSymbol_gap",
+        "Frequency.mixedSymbol_low_positive_measure"
+      ]
+    },
+    {
+      "id": "M05",
+      "checkpoint": "Major",
+      "endpoint": "GGH_LOCAL_FRECHET_LIE",
+      "accepted_main_bridges": [
+        "M5.1",
+        "M5.2",
+        "M5.3"
+      ],
+      "proposed_target": "Realize the continuous Lie bracket and the weak tangent metric on a calibrated mixed-domain smooth tower.",
+      "status": "open native target",
+      "guide": "LateSpine.md",
+      "local_checks": []
+    },
+    {
+      "id": "M06",
+      "checkpoint": "Major",
+      "endpoint": "GGH_SMOOTH_HILBERT_DENSITY",
+      "accepted_main_bridges": [
+        "M6.1",
+        "M6.2",
+        "M6.3",
+        "M6.4",
+        "M6.5",
+        "M6.6",
+        "M6.7"
+      ],
+      "proposed_target": "Establish mixed spectral-core density including the compact zero fibre, and transfer finite-section nullity under its original hypotheses.",
+      "status": "open native target",
+      "guide": "LateSpine.md",
+      "local_checks": [
+        "Frequency.mixedSymbol_low_positive_measure"
+      ]
+    },
+    {
+      "id": "M07",
+      "checkpoint": "Major",
+      "endpoint": "GGH_C",
+      "accepted_main_bridges": [
+        "DU01",
+        "DU02",
+        "DU03"
+      ],
+      "proposed_target": "Seek exact native readout at every horizon on a restricted invariant slice before asking for every smooth datum.",
+      "status": "open native target",
+      "guide": "LateSpine.md",
+      "local_checks": []
+    },
+    {
+      "id": "M08",
+      "checkpoint": "Major",
+      "endpoint": "GGH_O",
+      "accepted_main_bridges": [
+        "EH01",
+        "EH02",
+        "EH03",
+        "EH04",
+        "EH05"
+      ],
+      "proposed_target": "Test a claimed accessible radial endpoint in a specified native context and require an actual witness with the calibrated escape and flux.",
+      "status": "open native target",
+      "guide": "LateSpine.md",
+      "local_checks": []
+    },
+    {
+      "id": "M09",
+      "checkpoint": "Major",
+      "endpoint": "FDSN_ALL_DIMENSIONAL_EXTENSION",
+      "accepted_main_bridges": [
+        "M9.1",
+        "M9.2",
+        "M9.3",
+        "M9.4",
+        "M9.4T",
+        "M9.4R",
+        "M9.5",
+        "M9.6",
+        "M9.7",
+        "FDSN-PRODUCT"
+      ],
+      "proposed_target": "On a finite transverse product compare all competitors. On an infinite transverse factor test localized velocity corrections for disjoint-cell energy decay.",
+      "status": "open native target",
+      "guide": "LateSpine.md",
+      "local_checks": [
+        "Transport.constant_lift_energy",
+        "Transport.infinite_energy_of_recurrent_cell_floor"
+      ]
+    },
+    {
+      "id": "QFB",
+      "checkpoint": "Mejor",
+      "endpoint": "Quasi-Fefferman B",
+      "accepted_main_bridges": [],
+      "proposed_target": "Transfer the every-path QFB tail to an isotropic cube and retain the same physical gradient, safe cutoff and strict restarts. Test the higher-dimensional cutoff against high modes.",
+      "status": "open native target",
+      "guide": "Mejor.md",
+      "local_checks": [
+        "Continuation.cubeCutoff",
+        "Continuation.oneGradientRange",
+        "Continuation.highDimensionalModeObstruction"
+      ],
+      "main_anchor": {
+        "path": "PriorityBase/PO07/PriorityBasePO07.lean",
+        "name": "PriorityBase.PO07_every_path",
+        "status": "verified source or selector"
+      }
+    },
+    {
+      "id": "D1-TRANSFER",
+      "checkpoint": "Mejor",
+      "endpoint": "Domain equivalence",
+      "accepted_main_bridges": [],
+      "proposed_target": "Construct directed obstruction transfers between an expanding periodic box and a cylinder in the same dimension and at fixed viscosity.",
+      "status": "open native target",
+      "guide": "Mejor.md",
+      "local_checks": [],
+      "main_anchor": {
+        "path": "PriorityBase/H0108/PriorityBase/H0108.lean",
+        "name": "PriorityBase.nseAB_iff_two_obstruction_transfers",
+        "status": "verified source or selector"
+      }
+    },
+    {
+      "id": "WEAK-FOURIERMAN",
+      "checkpoint": "Mejor",
+      "endpoint": "Weak Fourierman B",
+      "accepted_main_bridges": [],
+      "proposed_target": "Obtain a mixed-domain Sobolev-to-Serrin bound with zero-fibre control and a regular continuation on the very same physical trajectory.",
+      "status": "open native target",
+      "guide": "Mejor.md",
+      "local_checks": [
+        "Continuation.trajectoryOrder_eq",
+        "Frequency.mixedSymbol_low_positive_measure"
+      ],
+      "main_anchor": {
+        "path": "LeanCutout/CompilePackets/RemoteMethboke/endpoints/METH01.lean",
+        "name": "MethbokeAddon.WeakFouriermanB.Weak_Fourierman_B",
+        "status": "verified source or selector"
+      }
+    },
+    {
+      "id": "MEASUREMAN",
+      "checkpoint": "Mejor",
+      "endpoint": "Measureman",
+      "accepted_main_bridges": [
+        "MEASUREMAN-EUCLID"
+      ],
+      "proposed_target": "Construct a full-support varying Gaussian family on a rectangular torus, then on a mixed space with decay, and prove the joint regularity and size event.",
+      "status": "open native target",
+      "guide": "Mejor.md",
+      "local_checks": []
+    },
+    {
+      "id": "SM-IFF",
+      "checkpoint": "Major_Major",
+      "endpoint": "Strong Measureman fixed-law comparison",
+      "accepted_main_bridges": [],
+      "proposed_target": "Construct directed native window comparisons for each fixed Gaussian pair. Test homothetic tori before a pair involving a cylinder.",
+      "status": "open fixed-law target; conditional probability assembly verified",
+      "guide": "StrongMeasureman.md",
+      "local_checks": [
+        "FixedLaw.admissionOfWindowCoupling",
+        "FixedLaw.concentrationObstruction"
+      ],
+      "main_anchor": {
+        "path": "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
+        "name": "SM-IFF",
+        "status": "open research register"
+      }
+    },
+    {
+      "id": "ISING-Q3",
+      "checkpoint": "Additional",
+      "endpoint": "Square-loop formula in high dimension",
+      "accepted_main_bridges": [],
+      "proposed_target": "Determine the limit of d times the existing q=3 square-loop formula over natural dimensions.",
+      "status": "proved for the formula",
+      "guide": "AdditionalEndpoints.md",
+      "local_checks": [
+        "ising_square_loop_high_dimension"
+      ],
+      "main_anchor": {
+        "path": "LeanCutout/CompilePackets/ProjectOwners/endpoints/PO10/Check.lean",
+        "name": "PCD.Q3_SQUARELOOP_8DIGIT_CERTIFIED",
+        "status": "verified source or selector"
+      }
+    },
+    {
+      "id": "QQRH-14",
+      "checkpoint": "Additional",
+      "endpoint": "Slope-14 zero-free wedge",
+      "accepted_main_bridges": [],
+      "proposed_target": "Extend wedge exclusion to slope 14 by improving the Xi estimate on the remaining height band.",
+      "status": "conditional reduction proved; band estimate open",
+      "guide": "AdditionalEndpoints.md",
+      "local_checks": [
+        "qqrh_fourteen_of_height_band"
+      ],
+      "main_anchor": {
+        "path": "LeanCutout/CompilePackets/RemoteQQRH/RemoteQQRHChecks.lean",
+        "name": "RHMaster.QQRH_thirteen",
+        "status": "verified source or selector"
+      }
+    }
+  ]
+}

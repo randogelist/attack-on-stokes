@@ -1,0 +1,52 @@
+'ManuscriptChain.Exact.Poly.eval_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.rat_mul_left_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.rat_pow_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Poly.eval_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.Affine.toPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.determinantTwo_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.pencilM_eq_vandermonde_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.numerator_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.residue_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Exact.hankelEntry_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.bernoulli_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.zeta_three_constant_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.one_dimensional_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.principal_derivative_can_vanish' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManuscriptChain.Certificates.two_dimensional_pencil_00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.two_dimensional_pencil_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.two_dimensional_pencil_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.two_dimensional_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.two_dimensional_determinant_at_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManuscriptChain.Certificates.one_dimensional_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.tail_division_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.formal_beta_four_constant_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManuscriptChain.Certificates.formal_beta_four_constant_moment_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManuscriptChain.Certificates.corrected_transfer_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.corrected_integer_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ManuscriptChain.Certificates.original_rate_optimized_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ManuscriptChain.Inventory.numbered_count' does not depend on any axioms
+'ManuscriptChain.Inventory.complete_numbered_coverage' does not depend on any axioms
+'ManuscriptChain.Inventory.unique_numbered_ids' does not depend on any axioms
+'ManuscriptChain.Inventory.subclaim_count' does not depend on any axioms
+'ManuscriptChain.Inventory.unique_subclaim_ids' does not depend on any axioms
+'ManuscriptChain.Inventory.subclaim_counts_match' does not depend on any axioms
+'ManuscriptChain.Inventory.no_refuted_active_hypothesis' does not depend on any axioms
+'ManuscriptChain.Inventory.no_refuted_hole_tags' does not depend on any axioms
+'ManuscriptChain.Inventory.active_hypotheses_are_mathematical_holes' does not depend on any axioms
+'ManuscriptChain.Inventory.registered_subclaim_hole_tags' does not depend on any axioms

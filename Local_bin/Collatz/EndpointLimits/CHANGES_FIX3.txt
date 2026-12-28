@@ -1,0 +1,16 @@
+FIX3 -- Lean 4.33 multiplication-order API repair
+
+The FIX2 Windows run failed because mul_le_mul_right resolved to a
+monotonicity lemma, not an equivalence with an mp projection.
+The proof now states the multiplied inequality explicitly, obtains the
+quotient inequality with div_le_iff₀, and cancels the positive denominator
+using mul_div_assoc, div_self, and mul_one. The calc block is unchanged.
+
+Only this proof step in AdaptiveEndpoint.lean changes. Definitions,
+theorem statements, hypotheses, audit source, and runner gates are unchanged.
+
+Runner marker: CALIBRATED_433_8T_ENDPOINT_LIMITS_FIX3_20260927
+RUN_WINDOWS.cmd.txt uses a separate FIX3 folder and checks this marker.
+
+Static review and package checks: PASS.
+Fresh compilation and kernel replay: pending Windows run.

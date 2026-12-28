@@ -1,0 +1,104 @@
+'CollatzAP.terminating_prefix_contracts' depends on axioms: [propext, Quot.sound]
+'CollatzAP.endpoint_anchor_affine_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_anchor_affine_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_anchor_one' does not depend on any axioms
+'CollatzAP.endpoint_anchor_two' does not depend on any axioms
+'CollatzAP.endpoint_anchor_three' does not depend on any axioms
+'CollatzAP.endpoint_known_descent_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_residual_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_endpoint_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_of_endpoint_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_of_endpoint_finite_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_finite_base_three' depends on axioms: [propext, Quot.sound]
+'CollatzAP.endpoint_arithmetic_link_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_affine_moves_connect_one_to_zero' does not depend on any axioms
+'CollatzAP.endpoint_affine_moves_do_not_connect_five_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.odd_meets_ternary_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_progression_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.cplus_group_connection_iff' depends on axioms: [propext, Quot.sound]
+'CollatzAP.collatz_iff_endpoint_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_one_cplus_family_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_all_cplus_groups_anchored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.endpoint_iterated_return' depends on axioms: [propext, Quot.sound]
+'CollatzAP.cplus_cross_parameter_identity' depends on axioms: [propext, Quot.sound]
+'CollatzAP.parameter_link_sound' depends on axioms: [propext, Quot.sound]
+'CollatzAP.positive_parameter_not_linked_to_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.orbit_affine_lift' depends on axioms: [propext, Quot.sound]
+'CollatzAP.cplus_seed_certificates' does not depend on any axioms
+'CollatzAP.cplus_common_endpoint' depends on axioms: [propext, Quot.sound]
+'CollatzAP.cplus_interfamily_meets' depends on axioms: [propext, Quot.sound]
+'CollatzAP.cplus_subprogression_descent' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_in_cplus' depends on axioms: [propext, Quot.sound]
+'CollatzAP.collatz_iff_cplus_termination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.q_three_step_return' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_iterated_return' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_iterated_descent' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_merge_then_strip_orbit' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_merge_then_strip_descent' depends on axioms: [propext, Quot.sound]
+'CollatzAP.known_descent_earlier' depends on axioms: [propext, Quot.sound]
+'CollatzAP.progression_residual_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_residual_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.least_bad_index_restrictions' depends on axioms: [propext, Quot.sound]
+'CollatzAP.meets_equivalence' depends on axioms: [propext]
+'CollatzAP.q_nine_steps' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_eleven_steps' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_anchor' does not depend on any axioms
+'CollatzAP.merge30_pair' depends on axioms: [propext, Quot.sound]
+'CollatzAP.q_neighbor_residue_family' depends on axioms: [propext, Quot.sound]
+'CollatzAP.e_anchor' does not depend on any axioms
+'CollatzAP.progression_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_of_anchored_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_anchored_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_neighbor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.collatz_iff_earlier_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAP.counterexample13_survives' does not depend on any axioms
+'CollatzAP.universal_thirteen_block_exclusion_false' does not depend on any axioms
+THEOREMS_AUDITED=462
+AXIOM_AUDIT=PASS_STANDARD_LEAN_AXIOMS_ONLY
+PROGRESSION_SUFFICIENCY=PROVED
+ANCHOR_6139=PROVED_81_SHORTCUT_STEPS
+CONDITIONAL_CLOSURE=PROVED
+THIRTY_STEP_MERGE_IDENTITY=PROVED
+Q_NEIGHBOR_RESIDUE_FAMILY=PROVED
+Q_NINE_TO_EIGHT_DESCENT=PROVED
+Q_ARBITRARY_ITERATED_RETURN=PROVED
+Q_MERGE_THEN_STRIP_DESCENT=PROVED
+THREE_RESIDUE_DESCENT_FAMILIES=PROVED
+FINITE_REDUCTION_TO_RESIDUAL_INDICES=PROVED
+RESIDUAL_DESCENT_EQUIVALENT_TO_COLLATZ=PROVED
+LEAST_BAD_INDEX_RESIDUE_RESTRICTIONS=PROVED
+CPLUS_34_SEED_CERTIFICATES=PROVED
+ARBITRARY_FINITE_PARITY_LIFT=PROVED
+CPLUS_COMMON_ENDPOINT_SUBPROGRESSIONS=PROVED
+CPLUS_INTERFAMILY_MEETING=PROVED
+CPLUS_SUBPROGRESSION_STRICT_DESCENT=PROVED
+Q_INSIDE_FROZEN_CPLUS=PROVED
+COLLATZ_IFF_CPLUS_TERMINATION=PROVED
+ARBITRARY_TERNARY_RESIDUE_REPRESENTATIVE=PROVED
+COMMON_ENDPOINT_PROGRESSION_SUFFICIENCY=PROVED
+GROUP_CONNECTION_IFF_ENDPOINT_CONNECTION=PROVED
+COLLATZ_IFF_COMMON_ENDPOINT_ANCHORED=PROVED
+COLLATZ_IFF_ONE_SCALED_CPLUS_FAMILY_ANCHORED=PROVED
+COLLATZ_IFF_ALL_CPLUS_GROUPS_ANCHORED=PROVED
+CPLUS_CROSS_PARAMETER_IDENTITY=PROVED
+SCALING_MOVES_PRESERVE_ZERO_PARAMETER=PROVED
+TERMINATING_PREFIX_MULTIPLIER_CONTRACTION=PROVED
+ENDPOINT_ANCHOR_AFFINE_RETURN=PROVED
+ENDPOINT_ANCHOR_AFFINE_STRICT_DESCENT=PROVED
+ENDPOINT_ANCHOR_ONE=PROVED_485_STEPS_243_ODD_BRANCHES
+ENDPOINT_ANCHOR_TWO=PROVED_486_STEPS_243_ODD_BRANCHES
+ENDPOINT_ANCHOR_THREE=PROVED_485_STEPS_242_ODD_BRANCHES
+FOUR_ENDPOINT_DESCENT_FAMILIES=PROVED
+ENDPOINT_FINITE_REDUCTION_TO_RESIDUAL_PARAMETERS=PROVED
+COLLATZ_IFF_ENDPOINT_RESIDUAL_EARLIER=PROVED
+ENDPOINT_SINGLE_HYPOTHESIS_CONDITIONAL_CLOSURE=PROVED
+FINITE_BASE_PLUS_UNIFORM_TAIL_DESCENT_CLOSURE=PROVED
+ENDPOINT_BASE_ZERO_THROUGH_THREE=PROVED
+AFFINE_MOVES_CONNECT_ONE_TO_ZERO=PROVED
+AFFINE_RULES_LEAVE_PARAMETER_FIVE_ISOLATED=PROVED
+ENDPOINT_RESIDUAL_EARLIER=NOT_PROVED
+ALL_CPLUS_GROUPS_ANCHORED=NOT_PROVED
+CPLUS_ALL_PARAMETERS_COVERED=NOT_PROVED
+OPEN_HYPOTHESIS=ENDPOINT_RESIDUAL_EARLIER
+EQUIVALENT_OPEN_HYPOTHESIS=FOR_ALL_U_Z_U_MEETS_ONE
+UNCONDITIONAL_COLLATZ=NOT_PROVED

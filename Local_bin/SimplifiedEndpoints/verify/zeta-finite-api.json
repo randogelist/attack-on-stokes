@@ -1,0 +1,1248 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "FareyDenominatorCertificate",
+    "ZetaSevenSeriesBounds",
+    "ZetaSevenFarey",
+    "ZetaSevenTailEnclosure",
+    "ZetaSevenCertificates"
+  ],
+  "compiled_modules": {
+    "FareyDenominatorCertificate": {
+      "baseline_sha256": "fce962e19199253383517dad3687056433fadc219ce2ef3749771b8387b25872",
+      "candidate_sha256": "1074ae23872c0baaac689b9d1327056f07187f0a80cf24c8374de2de01a99aed",
+      "baseline_source_lf_sha256": "5d965a1f6d11489c3bcf64a2095e18ca1dc64d47eab189a917ac2232fc053311",
+      "archived_linux_olean_sha256": "ae2a720ea53463932dc789bdadd15b92cbf865927a6ee189a8ec5c7b48b66e3c",
+      "candidate_source_lf_sha256": "8fb3d13181a4ce234b4d3400444d821d7ab8f349e113c3dca9a010902c699cff"
+    },
+    "ZetaSevenSeriesBounds": {
+      "baseline_sha256": "50880fbfb11da0a01fe2e056e69a35ce50dcd51be57bba2ce64ebc383db6e947",
+      "candidate_sha256": "28133cbe55a8e14f05483986283a7ab8cb67c385c82ec8a5406f9e7cd7932197",
+      "baseline_source_lf_sha256": "cd94554dfa5a7202b8d1247c3a21fe45fbf12b217d75144567e2c7de7961ea2a",
+      "archived_linux_olean_sha256": "86d5e2dcedf458b8bd668226e70f1c117d747636a1d261553b5c2c9c43fbc1eb",
+      "candidate_source_lf_sha256": "dea1d58e36fe60952d7b85562eef2bd5deb425eff19f222b0decd8570eeab166"
+    },
+    "ZetaSevenFarey": {
+      "baseline_sha256": "b6b09709f719de4d6ea53ee79e9571d0510391f1bc417daf48a30706b79fe8d6",
+      "candidate_sha256": "d1c6a7f92b9d05a159fee18f79823fc9ed952521e6f86c45de3080b4ca283340",
+      "baseline_source_lf_sha256": "88ad2774b3673a7169df54c80510f98b5b23921d6ab3f562ac28b0b94054047a",
+      "archived_linux_olean_sha256": "971b2c72db0a129f9a5028d32031d719ea89665b615328b4e2d6766fcf653b95",
+      "candidate_source_lf_sha256": "6ba73f024eb943dbe3ccbe37440f72d3063cf6e675f9e0760a2150d147ffad90"
+    },
+    "ZetaSevenTailEnclosure": {
+      "baseline_sha256": "93234fef55fbb8bf4bc945bb544c47553a6a238e20951fcee481a959d7d729fe",
+      "candidate_sha256": "515cb2fd2d71eaf2c6a9dcebca84bbf75ca7dfd63228ddcf63c3b718a1e9eca0",
+      "baseline_source_lf_sha256": "0e2e14a0e317de38a9f0d51cf6d6e8357f4cff19289e4a3fb7585410f8c0e8a2",
+      "archived_linux_olean_sha256": "cc4fb458c47245ee246ceff7e95d017635b8e0d39b7482521012c5cd99fb8176",
+      "candidate_source_lf_sha256": "3331585a488cbb17f551d9149db96146ed78361a8d53c4ad2a33d4ac6d04bc14"
+    },
+    "ZetaSevenCertificates": {
+      "baseline_sha256": "17e1c5fbcc86141b127573897ce384f8471b70e16e0eaa2595de913424d1f547",
+      "candidate_sha256": "8b54cb139469de2321523e5a055b4877276b4b05b27ef4bf4ca3848569bbb2bf",
+      "baseline_source_lf_sha256": "fac8eaddb5ed883d41e05d6687a27513c58b88a113294f70de61d301f07748f2",
+      "archived_linux_olean_sha256": "0f671fe2c38c0b100e960eee77b54003d719a6e56507a5edf17be008c43b80a3",
+      "candidate_source_lf_sha256": "e68be0420c9234d4df2ee2ac35920ca8500d55d7f1838582847175f8bd28b7aa"
+    },
+    "ZetaNatSeries": {
+      "candidate_sha256": "68f43def9f1fb66d0a1455584348e8d6baa274e0e6bb592ed23f34a6ad4762de",
+      "candidate_source_lf_sha256": "ed9bdd99fc907433467074be857fb588590fe4dc4d5b9a213f0fd24173900ef5"
+    }
+  },
+  "matched": [
+    {
+      "name": "FareyDenominatorCertificate.denominator_ge_239_int",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "634ceb73d7e49dbd677c3bfe6b7d2f5eac8f4e604a14422e1aa728d95f9863dc"
+    },
+    {
+      "name": "FareyDenominatorCertificate.denominator_ge_239_of_s5_bounds",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e31fb17aeebabcc2e83318f62162738cd7c815d8e336952986274683c3de7a21"
+    },
+    {
+      "name": "FareyDenominatorCertificate.denominator_ge_239_real",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4918718a9346c3d1d24264e1888e4f9c2fb7158c5caf2cb4ce67162ddbf8b5d4"
+    },
+    {
+      "name": "FareyDenominatorCertificate.farey_denominator_bound",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a56a650195d5f5b4a2209324c2170917839a336dbdda6a2a9e6300726545c4ad"
+    },
+    {
+      "name": "FareyDenominatorCertificate.s5",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d911f09835182653774830143fd8a4a6359e6b86c758307666bd46acf67b496",
+      "body_sha256": "ad5ed3bfd9d43f4259d7c3dc6a44ded76c827cbd12428e355bcc847d18ced993"
+    },
+    {
+      "name": "FareyDenominatorCertificate.s5.eq_1",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d6915e32469cd522906a63480c535eb62d72c6e9810bac0eafcb19c8698443bb"
+    },
+    {
+      "name": "FareyDenominatorCertificate.s5_enclosure_in_farey_interval",
+      "owner": "FareyDenominatorCertificate",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1e7aa5d1a1f88bd8e4fec2236428fcf5594362e154e39496144f9e3919e5d6ec"
+    },
+    {
+      "name": "ZetaSevenCertificates.Checked",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b5eb42299e4e4d8f720112cf11efc3fa1ee4d3c92ca66a67d9872fb718463754",
+      "body_sha256": "4c43edd199afea8d307c7752cd53400706861411c31f2c4ce633504130db1010"
+    },
+    {
+      "name": "ZetaSevenCertificates.CofinalCertificates",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "0681ff9d1c3ecd9d4da084c6aaedb578416b684f1b9e1ad1efcbc4c2e3feee73"
+    },
+    {
+      "name": "ZetaSevenCertificates.Output",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05",
+      "body_sha256": "b5b4898cee2793a4c1f0fe3783057902ad5ceedaa1b86385263d201a8ffe3a0c"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row",
+      "owner": "ZetaSevenCertificates",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b4611575b2b62eb57ff8b514cf96bf01666158b035ac2fcc89065136260d1e05"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.a",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "53353df4c84b2cc18eabac3d8ec5b547466075daf1698a1d100bbb389927ee05",
+      "body_sha256": "b6278daedc955432b2bf8079c0285f377d3b2fee8bacd3cecd832e465f557c5f"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.b",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "53353df4c84b2cc18eabac3d8ec5b547466075daf1698a1d100bbb389927ee05",
+      "body_sha256": "960f7267cca1c108d73fa2d5c217eb431fc68f5e7d87c1945c706c70ec1c7046"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.c",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "53353df4c84b2cc18eabac3d8ec5b547466075daf1698a1d100bbb389927ee05",
+      "body_sha256": "ea08a5512923fbf5174f6fefeabeab961e403ff5d5ed66d926882ff04f71573c"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.casesOn",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "fa0b58ee36964f40e21d045e5af02bf9df11a24db9f055928a61430b36ec7aaf",
+      "body_sha256": "0a15d2313b86597e67ed171bae5fa6bdc470b160241939d12cf00b78b7eea3b4"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.ctorIdx",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "84dc324141abf46072df90debd35906c0028597c51c8134551bde8e16dc2f77c",
+      "body_sha256": "f805865a142f3328998ab454cc26c6ad38e03dbe9ea3b4152f694057ced68ee1"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.cutoff",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "eacff09176e7a3ce6f2ef014555f144aad6d194f3617a0fa0369f1aa97b05eef",
+      "body_sha256": "5025c67190c8bf98c57af744e7e725e552cf091d0e9cd874053b866769a168f9"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.d",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "53353df4c84b2cc18eabac3d8ec5b547466075daf1698a1d100bbb389927ee05",
+      "body_sha256": "23ce1393ef34ca5c2042d900371fa95cd24684f82793b07953c204b9fa59b547"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.mk",
+      "owner": "ZetaSevenCertificates",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f74974b24a5d33b0cc90c96dc6dd55b92a16dee9a6f1b2ab3c82852f3ca4fcfe"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.mk.inj",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8ea26643c3c0a106469641e183c45958d1da9babfc5765b1e32acc34832eb912"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.mk.injEq",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a445492010842979ccd2b74eebb7ea727b1c11dd21e51d058b79f78fb244ae2a"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.mk.noConfusion",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "99cc826b7998041f3703f77b7f092e7179c9e8f3a67cccd01d9301c398619bb1",
+      "body_sha256": "76726d0751cb76ecb60fe087365d84e1c601a4157eeaaf0ca45e200d24101ff2"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.mk.sizeOf_spec",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8d2654cf6f63ac9e0c751490a32f7dfe8740cf6df303a1ece28551ab17da2a61"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.noConfusion",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b75908d739c23fb16d2a19615df3ac388c80e173be8b2f5d7909e2a66746e74a",
+      "body_sha256": "274e4624b20b7be43213fa94baf9c1aff8ca0201f99877f70eb56ae303d0e3f8"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.noConfusionType",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "09808c8f3910c5ef1ce8927364d896347ddf89cfd5ce538fb5f3cd92df531e9d",
+      "body_sha256": "c78c6903e658baac8f01f45d521990e5ae6600e2ae2db97d9d54e88ed7c2f93c"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.rec",
+      "owner": "ZetaSevenCertificates",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "e5efc2c7ae27051a8620c939e12c8f89c8f3353b68bcce4974ebd7b3913deca1"
+    },
+    {
+      "name": "ZetaSevenCertificates.Row.recOn",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "fa0b58ee36964f40e21d045e5af02bf9df11a24db9f055928a61430b36ec7aaf",
+      "body_sha256": "02f8f55ba893afb6090acd801139d97c69bfa9c7835a05e67c9fd72966ca4eb2"
+    },
+    {
+      "name": "ZetaSevenCertificates.UnboundedGeneratedBounds",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7eb9c843b0fd71b8fd2d1fabbb34bb5e51c5767a961a5fe1323fb9a277b48cde",
+      "body_sha256": "1c633e821b1cdc5ee868c9c4cf55edd0a4949747dd2f11ea87bdf1b62bebcfbf"
+    },
+    {
+      "name": "ZetaSevenCertificates.Valid",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "df758fa09c0919e37ffffa8e0b907ab33c6b1bcc5ded4ac5535dbc5a5c4e54b9",
+      "body_sha256": "3cea83a7c475c8d0a383bcfc199e4b296ddee758c9e0e1cc5f05fa70235ff6c9"
+    },
+    {
+      "name": "ZetaSevenCertificates.Valid.eq_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "45fba30a9f36a0af59367ade1fca1a970bb429f47b71d85529ce90a99ddf09d2"
+    },
+    {
+      "name": "ZetaSevenCertificates.certify",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c4006c336706b8fdfbadb8966a31ff57e39eced0844b31d7fbac5c0c8675ad0d",
+      "body_sha256": "74cfc76da375134cd54708b4b3841e101ad74a0777056a718cc8f3d311faf58a"
+    },
+    {
+      "name": "ZetaSevenCertificates.check",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d85b9eae4131413fd52fbd46dfe95098e0d9b874c68363896360460bee20c858",
+      "body_sha256": "92e136e89b61e2d6a28b713a1b883d60b82f85e2e50841664ed5e119beecfd46"
+    },
+    {
+      "name": "ZetaSevenCertificates.check.eq_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "42f0bbebe0ede85d35c2221892c5fa7a643d4779300be9c546ec1d36f83d9229"
+    },
+    {
+      "name": "ZetaSevenCertificates.check_eq_true_iff",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "29b9d393703aea9b1b8aabd115bc0d4c4befe9c8adf806fb18e0257f81892d85"
+    },
+    {
+      "name": "ZetaSevenCertificates.check_sound",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "713b084447b7a9620972d317fe78165fd9e474c647a376026971a20564670260"
+    },
+    {
+      "name": "ZetaSevenCertificates.cofinal_of_unbounded_generated",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c0ff1546d8e703df46e4250571555bbbe931bd366e437e90d7e35228694b4193"
+    },
+    {
+      "name": "ZetaSevenCertificates.controlSeed",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "83e0e95dadcec7fd642f4d6359e5bbf39e424a4d0dcba2fc9b59fe1969fc477b",
+      "body_sha256": "8e39ee566fef08ac8943fd7c9dd92301c7dbeeeb812b6accc61c5a23262be587"
+    },
+    {
+      "name": "ZetaSevenCertificates.controlSeed.eq_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0abbf7d0495dcdafec859df747e9e4fb9c913d1a6699aa1759f27db34184aa03"
+    },
+    {
+      "name": "ZetaSevenCertificates.controlSeed_five",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b83485f6966bd9f2bfccb950d1ad7751695828677ed82ac7cce291773f00bf44"
+    },
+    {
+      "name": "ZetaSevenCertificates.controlSeed_hundred",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e229db3363b1abeccee44133a75b9ddbb0a0b233b5a89f8b084e2a388b563015"
+    },
+    {
+      "name": "ZetaSevenCertificates.decodeSeed",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f3d05a96239f454c9c1ce813ce33562cb6aaccf235fbf2bcb578341999289ac5",
+      "body_sha256": "e38a655446ccf60afad1c7d1b7c5c7ef5409833e05dbb4d00b83541f5fb69073"
+    },
+    {
+      "name": "ZetaSevenCertificates.denominator_gt_of_valid",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "561caafd9d63fcd52ad45d685b0560417266993a82532f3878b2a051cfa4f73e"
+    },
+    {
+      "name": "ZetaSevenCertificates.farey_denominator_bound_real",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3df964c1f982b656bf4e6db465df5e5463933a9220549f9138396d90392d1386"
+    },
+    {
+      "name": "ZetaSevenCertificates.fiveTermRow",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f7d0397800993b6afea7286e80a2a984cde0dd9920875e60ce33b12264f423b4",
+      "body_sha256": "0398fdc1a641e1d3f26740104e7364aa6e501870a5198f662b0e4456402221c4"
+    },
+    {
+      "name": "ZetaSevenCertificates.fiveTermRow.eq_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1b16312446005cd107df4fc8e859abf4cceeb51f96025a8bb49edf49bed4829f"
+    },
+    {
+      "name": "ZetaSevenCertificates.fiveTermRow_checked",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "618d805452028ab099a7e99676e3d3f80d85cc9dc7910102aa05f446e18328ac"
+    },
+    {
+      "name": "ZetaSevenCertificates.fiveTermRow_valid",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2a900a66d0c44fb201da211d415b9d0331b755f4e13333602f0bf7007e9f4f92"
+    },
+    {
+      "name": "ZetaSevenCertificates.generate",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "08da54c48262e66a820c102f1bbc4c572653296f791bf9ce0563ee5aea2db9c3",
+      "body_sha256": "d5345d0a6a1f054ba9194ebeb71c21bffce40d5bb4eddd77c33a23f8963f2821"
+    },
+    {
+      "name": "ZetaSevenCertificates.generate.match_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "75fb8166a7d8d936f62f5314372c0e01205c33e015e9a5fd4082731f55330adb",
+      "body_sha256": "fedb32e77fba340381d9574fd6438fc169dd817aee9434f26df8ac7d48f65f2c"
+    },
+    {
+      "name": "ZetaSevenCertificates.generate.match_3",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "f06521b33131a3b6d79b96133f018c32bf1c1b0ee220e5b5f3f73b523175f6b5",
+      "body_sha256": "c2f386c000f1b289a64da62e049204d5364ddb75cd24faf9c92c4946ee2819d8"
+    },
+    {
+      "name": "ZetaSevenCertificates.instDecidableEqRow",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ebe58ab8dd37e4024974dca68dfafa80b40623b60e47ddd3e46676e1a9511a56",
+      "body_sha256": "3dae23c125a73fc1024cb9aa7c8c3ef51659e6b0bdc8da308be9e50e0893bc12"
+    },
+    {
+      "name": "ZetaSevenCertificates.instDecidableEqRow.decEq",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c61e9a171b2de97bf631d8cd5210bd704974dc85329ac0dd1e6444120c2c7364",
+      "body_sha256": "035015336a168c7864d8ae2d81515f25905288c3b93daa9bbaba010a073a8829"
+    },
+    {
+      "name": "ZetaSevenCertificates.instDecidableEqRow.decEq.match_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "47d5a82b824726f47d6d2491a474dedd63bf504594c68d45aa176ecd25184c69",
+      "body_sha256": "b9d89bce15530aa81c59f618726c912a05abec4de826a5c4091eeeb3ec0e31b6"
+    },
+    {
+      "name": "ZetaSevenCertificates.instReprRow",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8af5cdc861195be20800fd42e25d2666f8acf57a960f0ba3b1c13744c5e2dd1b",
+      "body_sha256": "8acbe6116ff02bb636a7bbaf0e9c803c0d1c39c4ba5aa1b62f73decf359906da"
+    },
+    {
+      "name": "ZetaSevenCertificates.instReprRow.repr",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d8002b503e8cecb97feaa57c36ffdcee1b4ae45d5ebf2f98c2ec4c268312da76",
+      "body_sha256": "b64a8f1460227776c33c4b8dc8aa7907a4399aaa05879075a08e87aa58996251"
+    },
+    {
+      "name": "ZetaSevenCertificates.ne_fraction_of_valid",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "731b18804fc650a74568c33fb9ef914515b48698f3af19e168224dc4d1b42e23"
+    },
+    {
+      "name": "ZetaSevenCertificates.output_sound",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dbf69099e6248ae0c1c71b9993b922f6e99ab73dff10c308a109948d0e5869b4"
+    },
+    {
+      "name": "ZetaSevenCertificates.propose",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ccf229de77f425e0a2abb5f6fcfc6c48d45015d496f776f06d422b9f00e6472d",
+      "body_sha256": "744eb780f8a7cd33fc68f0c71d3a2a1a66a6d626eb1a4eef50a9261ae9680702"
+    },
+    {
+      "name": "ZetaSevenCertificates.real_bounds_of_valid",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f4d801cdccd170fe2dd40dd0b6a4285521993705ecc8f6abb756806355bb87f9"
+    },
+    {
+      "name": "ZetaSevenCertificates.refineRow",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b44175e1ff6acd9c2be9edcda457bcef529d7c5511806e7126ae186829f0998a",
+      "body_sha256": "286dae146412eba007cb457d4b36f7f2a6228ae8164477b392e55b76922246cc"
+    },
+    {
+      "name": "ZetaSevenCertificates.refineRow.match_1",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "d6fb0e55574438400b286b1db23c8fec43424248a0e3a11026127bac06b4e3eb",
+      "type_sha256": "bf418534030a91b27076c406bdc6658b6ef3f19b9a2b624f032996d3873ecbc3",
+      "body_sha256": "d7a518a97a12ee2c5a33fc3b92437e4627d89819527d9bc419731fceb08c631b"
+    },
+    {
+      "name": "ZetaSevenCertificates.validDecidable",
+      "owner": "ZetaSevenCertificates",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0cfb12448e2b0d80d86ebc8dbbe4cd6c38bf178f9acbb4209fa89a4d17ace99d",
+      "body_sha256": "4e662a5e659f00eab323c9fd83b27fa0b737eddbaa22b56c7d2d0cd67565d0ee"
+    },
+    {
+      "name": "ZetaSevenCertificates.valid_mono",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "434d8e272855027b16a03c506888ecd22b038017313067299b7d8d0c092bb28a"
+    },
+    {
+      "name": "ZetaSevenCertificates.zeta7_irrational_of_cofinal_certificates",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "07318a35f478a238e218d5bd5daf3869885a23e2325261b7575cb5ae3f74e7cf"
+    },
+    {
+      "name": "ZetaSevenCertificates.zeta7_irrational_of_unbounded_generated",
+      "owner": "ZetaSevenCertificates",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7bb710b7e85016175f478b0289eb4c3ba0b0e93e5fc1ee9a1bff559fe5c23abf"
+    },
+    {
+      "name": "ZetaSevenFarey.zeta7_denominator_ge_239",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "212921910bfe25ccff6971d7de8c4042f92eb68c655d0aebadcfc11681944382"
+    },
+    {
+      "name": "ZetaSevenFarey.zeta7_eq_ofReal_z7Real",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cff5ef3e2a456bdfd46843a543288e99bccfe26d3b11943d4609743a8a1a08d7"
+    },
+    {
+      "name": "ZetaSevenFarey.zeta7_ne_rat_of_den_le_238",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0bc9981299d7240e187fdcc22f2585caf178dd30b525560aa6ca9675b7791e8f"
+    },
+    {
+      "name": "ZetaSevenFarey.zeta7_re_bounds",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ba994410b991ff5af276620b02917ee9ef1751018f859c30ab9287d019df79e7"
+    },
+    {
+      "name": "ZetaSevenFarey.zeta7_re_eq_z7Real",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1432ca5ced2999eb00464604795d94f4d5f9d96544c721f3f1252c2fcd2ef68f"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.reciprocal",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a852588f293290482227e34d7d88a4131a7b4c4b4b255071a9a4ad661d106036",
+      "body_sha256": "ce80a4d01037d68b3e580adb2ecd7b6653357530c23abfac6f85d99278923415"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.reciprocal.eq_1",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "280d2a3fd693352d7d44c5cf39980a7db8a374e4e98998d08a1df4c01730c0ad"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.reciprocal_nonneg",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ade61477452f43524637a2743b8fe29421e1e0ac5a7a51b284ec92bf4c7529f8"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.summable_reciprocal",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b2ac004f7eea160713cdcd701aeeef5682520a1938fa2b2f4b78b985ad7ccc7c"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.tail_after_five_le",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ac7cdd8f231f599931e02fe97d25e98d9a082b9a6535902b1d8b9bbf0f678461"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.z7Real",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d911f09835182653774830143fd8a4a6359e6b86c758307666bd46acf67b496",
+      "body_sha256": "7fa0874abf71f7a3474c866019f475717c67e6f6c96e21b55000a6b2f6d6d2ed"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.z7Real.eq_1",
+      "owner": "ZetaSevenFarey",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0f935be810ec76896e727568d153684e59c7b45d68cc22fa6c9014ff8160a9f9"
+    },
+    {
+      "name": "ZetaSevenSeriesBounds.z7Real_bounds",
+      "owner": "ZetaSevenSeriesBounds",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "30714981351d0f8bb5b44215602c5f1f5b03bcbcfafa2a442e2605dcdd641c96"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.cast_partialSumQ",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1044483418f47c3f8cc1859ba186ae9330d33e19ab7d990593a644b70dd873ab"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.cast_tailBoundQ",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9be6a0f5ef4b39a2ee13166293725aa26bbedb4d030e1dcbde994f1e24628819"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSum",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6cd143bf2b8cfe6ad5cbd55107ea7a669e50bbbc6304e8cbd6888f506c2f20e5",
+      "body_sha256": "33827d4570dde25c1182084b36f47ea18b2be5666956ca1f5027f3f2831406e1"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSum.eq_1",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bd04780610dc3a025432b8f29c9b0cdcb351f9ce90fbc12c080fcba063ed8df0"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSumQ",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "83e0e95dadcec7fd642f4d6359e5bbf39e424a4d0dcba2fc9b59fe1969fc477b",
+      "body_sha256": "47f8f60e31eec115b82e2924a7487594c6ff8d71ba33af654d1b89b61d4019a8"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSumQ.eq_1",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d642e1d5cf16e61df204a02f14f783a1208b7348808ad40fde02d6dc6d2d562f"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSumQ_succ",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9bf09b7569690d71de43a7e5fbee6a79350ae5b41a9b60225cc30973b7f80f59"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.partialSum_le",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3e255ee948dc3b804cada6e59aa6d15a20088328206dc6b94afcec00347705dc"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.summable_tail",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4fa0aadb098643eef0ba22d669e02df80c11c1f1cb71a97a18cf337d940072a3"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.tailBound",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6cd143bf2b8cfe6ad5cbd55107ea7a669e50bbbc6304e8cbd6888f506c2f20e5",
+      "body_sha256": "5f63278c7963a1ca8467442336dce087787eb972d703b2e35ab884be774b634e"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.tailBound.eq_1",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "64f3e0fb4e9fb6486b194a24c04919ec240a08eae38e504e0c8e6800cdcfce08"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.tailBoundQ",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "83e0e95dadcec7fd642f4d6359e5bbf39e424a4d0dcba2fc9b59fe1969fc477b",
+      "body_sha256": "1c7ba04bbd19e7dfd262750c13efaea12ce06f4472673ec05beead5da43b2503"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.tailBoundQ.eq_1",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "163ad59627b0d8d673900864c7e34c4cf55e82215ec56b2bbd376125f8f731a3"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.tail_le",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a4bac228d48b19be47d8b265c7775e3590b5df9b37800bcfe27250a94ac808c2"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.z7Real_enclosure",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "910db7540dd4e51a0d15fe2dea2a30decf18f7bcc14d657a6f82f85d5c07dddc"
+    },
+    {
+      "name": "ZetaSevenTailEnclosure.z7Real_enclosure_real",
+      "owner": "ZetaSevenTailEnclosure",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "93e1b010936a25126558a5ae7663a9ad56eaa24599b93d2eaf4e470a280b68b1"
+    }
+  ],
+  "additional_declarations": [
+    "FareyDenominatorCertificate.denominator_bound_real",
+    "ZetaNatSeries.enclosure_at",
+    "ZetaNatSeries.reciprocal",
+    "ZetaNatSeries.reciprocal.eq_1",
+    "ZetaNatSeries.reciprocal_nonneg",
+    "ZetaNatSeries.summable_reciprocal",
+    "ZetaNatSeries.tail_from_cutoff_le",
+    "ZetaNatSeries.value",
+    "ZetaNatSeries.value.eq_1",
+    "ZetaNatSeries.zeta_eq_ofReal",
+    "ZetaNatSeries.zeta_re_eq",
+    "ZetaSevenSeriesBounds.z7Real_bounds.match_1_1"
+  ],
+  "source_pin": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "8daa59e93eb331cc6c5c39a718ff6dca74c32d1d",
+    "source_directory": "attack-on-zeta-odd",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "historical_module_receipt": "full-odd-zeta-conditional-and-farey/1797279846892000110-4c18e8f89b90/modules.jsonl",
+  "archived_endpoint_comparison": {
+    "owner_module": "ZetaSevenFarey",
+    "declaration": "ZetaSevenFarey.zeta7_denominator_ge_239",
+    "verified_original_binary_sha256": "971b2c72db0a129f9a5028d32031d719ea89665b615328b4e2d6766fcf653b95",
+    "check": "Original compiled owner module matched all public declaration types, definition bodies and transitive axiom dependencies."
+  }
+}

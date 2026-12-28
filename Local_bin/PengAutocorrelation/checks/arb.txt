@@ -1,0 +1,17 @@
+External numerical runs using python-flint 0.9.0.
+PASS, exact upper bound = 2002927/1000000
+rows, ordinates, initial intervals, verified leaves, max depth = 4 8346 9492 51632 6
+Lower bounds on the five margins on [1,640], right limit at 1:
+m-h [0.0031646997181878550670463621800305943723 +/- 3.09e-41]
+m_next-h_next [0.0031646469348416575604735208959558041245 +/- 7.18e-43]
+m_recip [1.6478592181431597194639154283060363454 +/- 2.54e-38]
+m_recip_next-h_recip_next [1.2719720293302372783490142375452772965 +/- 3.79e-38]
+coverage [1.1783789769751762970956559770040333002e-12 +/- 4.74e-50]
+SHA256 c1152a6e744103fa632c2f92ca0bec3605ef86218a6767555be6a04b5cd4e8e9
+
+PASS: logarithmic derivatives and squared comparison 2002927/1000000
+4 rows, 8346 knots, 9492 pieces, 51640 verified intervals
+
+PASS strict single test 51643 midpoint enclosures
+Smallest certified lower bound (display rounded) 7.464235619924351e-20
+Cell endpoints SHA256 ea21a72ee50d281fa124ece068ce83193dcfc1f2799a66118dcb2b2eee5156dc

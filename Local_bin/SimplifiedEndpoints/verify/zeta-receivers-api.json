@@ -1,0 +1,1822 @@
+{
+  "compiler": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "modules": [
+    "OddZetaConditional",
+    "ZetaOddConditional"
+  ],
+  "compiled_modules": {
+    "OddZetaConditional": {
+      "baseline_sha256": "36bf80a7f381967d334ac1efe3fc08bc60cf93ea703aca94cf061a0b6aabae51",
+      "candidate_sha256": "d0594cc28d2337a201834892146a5e57058805f33f74cdd4ca55b8446fb7f5f2"
+    },
+    "ZetaOddConditional": {
+      "baseline_sha256": "ec5941b3f2e17a1cf07f5bdf134a6af8289afd88130eb65d84612df75967dd5e",
+      "candidate_sha256": "d0ac04fcc0115a7ef918c3fbff620bf992bca476e36be868247f7bc96f3bfdb0"
+    },
+    "OddZetaGrowth": {
+      "candidate_sha256": "fd45dc62366a827fa744560076227d116dbab1bfa585f472d79efc3c02b85144"
+    },
+    "OddZetaBridge": {
+      "candidate_sha256": "4468e8e3d0b0d26911507ef86a94488a12aea6599f0927705bbb735de7dc557e"
+    }
+  },
+  "matched": [
+    {
+      "name": "AttackOnZeta.CircleRealization",
+      "owner": "OddZetaConditional",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0657f35d9169a51c00a15556554c300e81ed4fd6b27f6bc307f943500543b195"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.casesOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "eade8fea116a12a272c683683dfbbb32cf3c28a55fb9a81f15bdeafd817c22fa",
+      "body_sha256": "1469bd368daa9b3854158901cde03a1fe1e8d0cf329ada47a5fbcb1c90ef9636"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.ctorIdx",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "350dea4dfc0060c31705e1fd3675683c0e9ee796e9f7a3fa4ae218c63ccbe177",
+      "body_sha256": "aab630c6677a397cefd2743ca2e0db96dd4af843b69892cab6f29bcdd465eccd"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.holomorphic",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3842afc1fa399e8e0b78997bd7d79b2ec12e777082689a91e4ec9f0bc6526162"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.mk",
+      "owner": "OddZetaConditional",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e463157a5598a913807c667a95f338207dc3bbdf6890a8d6887ab0183b91a833"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.mk.inj",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aaa052116266405bbf692e3cec05855cf6f96b20821bd12afe8ebc47eeebdded"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.mk.injEq",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2f629725360753c462205aaa977c7fe8b07d7016ff36df88cb33c29aa6695b33"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.mk.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "76452fa03c2fd9afefb6296880270f2c936984b77b82049a4d3a137fb91f6273",
+      "body_sha256": "b23ac0ccf54cdc562fe13c3948b9a1dca0460200ed5e20127a5be2ca146b358a"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.mk.sizeOf_spec",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6c1a380bef907fe11aefcf70958d2e5f0cc94cf478b5746608fa05f9580e97c3"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3945a9e58388e7771bcc6aa2960603e3b3969804b7ab143197dd1b221987aaee",
+      "body_sha256": "2eec26681b93686d88f74245f8d36c890b2f17e4b8ac92fba897ac41b9dfa1de"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.noConfusionType",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "fb64b6226095486dc83db125013721d31f0c116c6836d55c3a51a6e3c547bdb4",
+      "body_sha256": "7df3a82913c3716ed875a1fdb4ccaadb44c9ca8781b861f736266378796525fb"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.readout",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "747f6fd7bf688009cc6e006c017e75986102117ba9ed1a925f8ba95c228b251f"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.rec",
+      "owner": "OddZetaConditional",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "c9ea0a5640fdb29bb5e14b8e7051407407df7364b881e080f51f045f1feeddd5"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.recOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "eade8fea116a12a272c683683dfbbb32cf3c28a55fb9a81f15bdeafd817c22fa",
+      "body_sha256": "3acdeb187001138793914f8936f795440542f1a9c50369d4a4959d1a551f4e3c"
+    },
+    {
+      "name": "AttackOnZeta.CircleRealization.regularized",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e521c1e13be05ab442c58e54fd946724b390b9712f8251cc4b7aecbe1ade061f",
+      "body_sha256": "49b83dd931392452b196bbefdb84bfe24aa149e1bd06d575e72bcb6378f2b013"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket",
+      "owner": "OddZetaConditional",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a968d116bc82c69996d268ab1e4a05e3cdf1a981018dd4bc6517dfe7eed66c39"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.casesOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b13655a2afc5edd9668e606655b248cbfb72c8725b199000bb0e526fab604b4d",
+      "body_sha256": "2d4d744b36e0d3da33f26987f866afe0f319e8360e3c76d7ebb595b3b6d35516"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.cell",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fa3486c18aa97f8065264bcb77f68c52cb61aa87380a4e2127e4431288abd988",
+      "body_sha256": "ee49565a2129c127e1538bba844875396f8f71da7040262525f60cd664b82d67"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.cellReadout",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "041aed921d2442916014084da504cecb3011ec6ba2de6be76717adc966ab6529"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.cofinalGrowth",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ccde8153004d32bc2c1b2152dd383a0bf51e0f45a5ce86e2f4a7b07c53e5dcf7"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.continuousCell",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3274e8e5c4f5def575573acf2dff3123c63dd59711cb9f8292e3b917997efedb"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.ctorIdx",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "bd72101f828d99b0eb117138befcfed843c803dd4fa35a9cfe8315f0cdcc75d6",
+      "body_sha256": "64c87ebf253def2ff263da684df840eb465c053008d5c702ce6e07f38cf56d5b"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.mk",
+      "owner": "OddZetaConditional",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2832fc8c21255eb6dbbb7cc8573dd3b6ed54cc5c5e1d4e4aa8009da6e4fcdec1"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.mk.inj",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6513ca89fb5926f132786ef23952fc3b739dfbe2bebf96328287786b427115f5"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.mk.injEq",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9328e41fd6f80b1e5d8a36d8ebc2c0af5d78af9be9225a69a062193e8d8bb0dc"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.mk.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "62a99adb6f7af71f62c760887acda52751c1cf3ede0397fea7e2a6402d6a97a6",
+      "body_sha256": "d212167b54a59969e0546385100d04891f8f9dbdfdbe7a1488718b9c905e86da"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.mk.sizeOf_spec",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "5d9e2d446e6897c7f2626e3f5a196da3c31aa9cf9d06313048ce8f5f2889e2c4"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "3c160a32897fa622b559adebebc48e19c3fba3635e43458d2e3150d6144a1a2e",
+      "body_sha256": "4547e8cf93b940319e99fd069e5ad1ea4fd1c88b93f6f0ce036fd1c9a91629ba"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.noConfusionType",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "77d78dad535dab9910ddbb0f68df026e41586d233b741d03758b8b944c31aca7",
+      "body_sha256": "7fd5fe71e4d38c22b4310d0e5d12b0d1814b0d48311e8084487e74f7aac703d2"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.rec",
+      "owner": "OddZetaConditional",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "f3172e558d13fdb2dfeab529b69a16a5bb44ca28308e89688a75d9388c11a9b3"
+    },
+    {
+      "name": "AttackOnZeta.HVRMixedPacket.recOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b13655a2afc5edd9668e606655b248cbfb72c8725b199000bb0e526fab604b4d",
+      "body_sha256": "1178e04db849de5ef10ff2c3e622e74da20660cd28cf39776c3b5727b90a872e"
+    },
+    {
+      "name": "AttackOnZeta.HVR_GP_AHVRPNT_ALL_ODD_ZETA_IRRATIONALITY",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c080385bc120a925cf542af3c3eac7013e22398921f3b92f6ec9eb7e4f6b467c"
+    },
+    {
+      "name": "AttackOnZeta.HVR_GP_AHVRPNT_ODD_ZETA_IRRATIONALITY",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1a2546e857dfb2102744c1de88bea8294608f819dd10ec7bce9ee43bb40e0c43"
+    },
+    {
+      "name": "AttackOnZeta.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "18637b9ed64d6bc36127fe0f912e951483c58eb41661737bf224dc7d09b3b2d1"
+    },
+    {
+      "name": "AttackOnZeta.JensenInput",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "276ba3a8efb19cef7c14b93db861c4365077cbb4d1392ef012508f0d174e411f",
+      "body_sha256": "e226119a58176608b95aa31132c68f5e9513c05ed3eaad6c2b395e8f23fb5acc"
+    },
+    {
+      "name": "AttackOnZeta.NearPrincipal",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "91e550858d69c485989f7f59b046413b7fafd7dc91e9e0e45a4f81be294405e8",
+      "body_sha256": "02e7402a589c197701f94a94ae41b88a66a482ebdbea4ee23a6166e832a7e3eb"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData",
+      "owner": "OddZetaConditional",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9d3e5c159e7bd8d8fa6d9b48c99d7d17450f9751e4d83c0afeae73dd28cf2963"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.casesOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "ebd609ec9cdd395f3aabfb01964004f5ed33f1efeea432b177ebbb5444eed724",
+      "body_sha256": "97b728350da3dcff491618770f1498dee5816a9395470eea0d105174a1f54e6b"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.clearing",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3206404bda73450e3bbbdeb193c1b0f7a928a2f988c02c1fa7500865fc78a1b7"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.conductorLower",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "df00b819bc2d1e34ac9a286d05e7d03c996e3d7d419a375675a53ec98ad48a25"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.conductorUpper",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ebcddeafd9cf68e42443404b2f89f6dcc3dae4d085904a722ccff75b138c3051"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.ctorIdx",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "656a40155e6951032e8a9b811d256bf3bec9f57c9eedcf7d1d0d30853f4ec2d5",
+      "body_sha256": "e84c7aaaa737ca1e8ca8005e06dc4227a98efa5c3b2581db5e43509a25817f7e"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.determinantBelow",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "105dedf2bcf0840497d0caa27e9edfc6b4c7a7a59f1ed395983f5655aaed0773"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.mk",
+      "owner": "OddZetaConditional",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3afe115da7701c2b72977bb91be9bc11e7f5ae9605949b6e36717c1afcc1eb52"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.mk.inj",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7a5fc260d57ce1d68e2e44904382b6651e85c8fb78012b02d69ea534f48d014a"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.mk.injEq",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4d5ce58ebe3b2b881d4fec99775b997bd08a1c77454413c2c0613c2a11c378c3"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.mk.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "09bdf1a99185e4254aa578ef76690fea32bd48820e2c0d10ee01d718acaf3d41",
+      "body_sha256": "c1ac34d892293f09ad6acee550d53a2025cf43cb7f560cb757e23ecd2b5e8f83"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.mk.sizeOf_spec",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6abb23f335a080b2b85c21a33f8a83bb8cc8cb4947726c8e44e7599de0f73273"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.modulus",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ac6d2bad60374c71de9ce0bc7acc274cf7bc5594df0153016dd6b4eb2095b014",
+      "body_sha256": "cfbd8501cfaff0e01fc83dc73de1efdf90e9ca97800b9482a01180841dbdadd6"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.noConfusion",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "b6e25bc241d9c3beb086804462fd102b663e3226a01f045b695b91fef244a5ad",
+      "body_sha256": "cb9ac8b479449b20d7394e68a063ccc63489a82466788548152f367b0d71f400"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.noConfusionType",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "1554a72ac44c128d404df4c074996f9771f8cc6d3901b44d363f0fdc26db7ab9",
+      "body_sha256": "cc4528372863f1ee395e2dd52e42a4047fc32e63d1b9d197ac91194db180b58f"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.nonprincipal",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "548f1641a7ad55a54409cb8023668fb85a83b9ad3424e4e61e64eb8253dad8d2"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.numerator",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0380e7cd2be298d9b4f27f4a7d124a87b41697f80a7dfc170ba2a4b058e5ad53",
+      "body_sha256": "baa4577b53bbf91b1f0f677aa1c0e86f31d5d5c55b19ae80a38c296896e7f361"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.phaseError",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e378480d0a152fdde25f24df71810d19135ff61c59e47ca4f97c84187a7f5cae"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.prime",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a401fe9173df2410970be6ac21d712cab487f25132165e20172cbb3bb28e2a76"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.rec",
+      "owner": "OddZetaConditional",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "acb0be5c24535e4e885c8b4997382d695cc42e6786d354092a752b5b94c32ea0"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.recOn",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "ebd609ec9cdd395f3aabfb01964004f5ed33f1efeea432b177ebbb5444eed724",
+      "body_sha256": "f8f00e7932f3d09800cbe19634bc80a0fc8108a6e503aa88dc9d2ead688d6a75"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.rounding",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "217f1e5f224c518c2633cc52bb9e52eb3f9a888ac8cb8c1876b9bec4dbc20ed2"
+    },
+    {
+      "name": "AttackOnZeta.PhaseData.slopeNonzero",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4b7dec7e3d3f2d3f23559df23ce6b675568fd11121caa29ca7533370c75b894d"
+    },
+    {
+      "name": "AttackOnZeta.circleEnergy",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fa48027910a794b194f7fa8a3b6f5245d93b982bbc1943000c192745f59eb934",
+      "body_sha256": "71dbd6b922005b10784f2ee47f7d2ae616d0430621633d475cb47cdc540c6195"
+    },
+    {
+      "name": "AttackOnZeta.circleNorm",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fa48027910a794b194f7fa8a3b6f5245d93b982bbc1943000c192745f59eb934",
+      "body_sha256": "3997692b4c5c0e99018aab839c8de0e8ace5ef5ddc9587cb22a2d285dec284b6"
+    },
+    {
+      "name": "AttackOnZeta.circlePoint",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0c68189c013d65d077d315b1976d832ab61313582dc9a702f7089fbc360e9240",
+      "body_sha256": "d14067d961eaf372e6db3d7e035c50cce0db0d81f371a94cefae189e65130110"
+    },
+    {
+      "name": "AttackOnZeta.circleTrace",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "807117f9ea4e952dfd91def0e5837c990b36b9112ae54196e23b91b897e0107d",
+      "body_sha256": "def0e748c2b60913f9d5831dded0710de96de95911808d451d39a133e2223661"
+    },
+    {
+      "name": "AttackOnZeta.clearingScale",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7f21044b4917e6f5ca199816050ba407c20b06a059baf0cb6f5d6eea7afed003",
+      "body_sha256": "bf0d2dd98ae21d3ba1d09398db3f98d620a873844a0bdad7503c5f6f35615311"
+    },
+    {
+      "name": "AttackOnZeta.determinantOrder",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7f21044b4917e6f5ca199816050ba407c20b06a059baf0cb6f5d6eea7afed003",
+      "body_sha256": "aa9c7df01f88d9a52570df1acd354cd53eaf1bbe1e0606da41a4dc5169c60edf"
+    },
+    {
+      "name": "AttackOnZeta.determinantRoot",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ef10e19d62660b12dd0d8d1709fc6570a8af68f28c02af0c7e2a7096762447bc",
+      "body_sha256": "ca412c1627cc8ee30edb6dc013f71aec5866e71fce118eff60ccd526d6a9c87c"
+    },
+    {
+      "name": "AttackOnZeta.harmonic",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ef10e19d62660b12dd0d8d1709fc6570a8af68f28c02af0c7e2a7096762447bc",
+      "body_sha256": "5458bc6fe362884dffe681043d7c6fc3e6679d2862a1e4d9209180f2c9dbb244"
+    },
+    {
+      "name": "AttackOnZeta.jensenRate",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "300e894fd1e19f12700c39694475bcc5dc7daf51acfc92ffc40ca3d3fad11573",
+      "body_sha256": "f01d510bb809700e4ecbf5add5efddd16debc6113a0cd7db471329b641cd1d23"
+    },
+    {
+      "name": "AttackOnZeta.jensenRate_pos",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a4df2470b591f08c05c6ff5f28890acbbfa2424718ceb17768d1db7b7595a33d"
+    },
+    {
+      "name": "AttackOnZeta.mixedCell_le_variation",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "e2dddbc9945eacd21c9091ab7779b28487d23fa8d75113e7d899add1acba2e03"
+    },
+    {
+      "name": "AttackOnZeta.mixedEnergy",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "91b2509a6a31908f1f23e68c80abb00ccf74bd251d87c39decb85d045a0a5bb7",
+      "body_sha256": "be2f761d3149072b37c8fb0a69831739c5e33a97c6926b94eca543173dcb3186"
+    },
+    {
+      "name": "AttackOnZeta.momentDet",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "abf601221c1a239f0cf545d9738be9ae028b09c8dca709924c65b816e76473a0",
+      "body_sha256": "484b29783ceabbccbb20d9132aa1348aef2c83a89eb27f39fb1177350f3a6c0b"
+    },
+    {
+      "name": "AttackOnZeta.nearPrincipal_of_not_irrational",
+      "owner": "OddZetaConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a8337001a0371b279b259388b1bc7a4f26973168898b65e371dad059abc741f0"
+    },
+    {
+      "name": "AttackOnZeta.oddZeta",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "300e894fd1e19f12700c39694475bcc5dc7daf51acfc92ffc40ca3d3fad11573",
+      "body_sha256": "68d2571857d4fd77267307781ca23088ff85a844d12be9648b78b72a9c43f71f"
+    },
+    {
+      "name": "AttackOnZeta.packetVariation",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "1ce252f32ac9895210f025608d89abff93534219b257e5f31b848910da34bc0d",
+      "body_sha256": "c302ee40134d980a0d85b54bd9fff5869c61fcbae37e7fe954bc17e972b3070f"
+    },
+    {
+      "name": "AttackOnZeta.phase",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "a5438ffa89d9f94ff8eadf882378d690c61c8165744e61e6aa3a2c8488236b2e",
+      "body_sha256": "1f80d39fd8aec4d6d5c18307de59278823b9513f454240d7a2b0701ea70fc400"
+    },
+    {
+      "name": "AttackOnZeta.primeReadout",
+      "owner": "OddZetaConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "71c287af6d6cd0169daf3aa9ea15f1a94d15271b26c29f80c2e6ed73527f1f66",
+      "body_sha256": "71c1f0593801713a06354f0a1af42d61d28a175d9b8c5daa6e37b1b444d1451e"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders",
+      "owner": "ZetaOddConditional",
+      "kind": "inductive",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ded7a478ee739ac252fe80aa233373ab44695d5029ec998aabf3152ce19cb681"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.casesOn",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "790820a19dba09e7cce11bd3a535b61bd2ab18597f3e7d9eaa68500078b315fa",
+      "body_sha256": "cf284ca7c32332629348fb071656dde0a4598fd7085729cd9e3f9b892d713349"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.ctorIdx",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dfc862d27c2cf9f5be9d23ebb6c493fa611dbedf26f81cd09730a451b63b8869",
+      "body_sha256": "09ea460cdb3c68cede93bb5fcea3465a520a934ef4032cee169d1c2b86678192"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.defect_holomorphic",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cef469d0cebc621ea868815f1281d52b20fa2ab6cc71758d3c2a253d5f589c84"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.determinant_positive",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "757702b6da7fde4f01df217dbe7dbf9e4b3d1819ac666f001251c7ae70eace81"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.determinant_rate",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "4e17eb34244b63f5eaab9007ae31be8b0af6c28567c69f0d16026d242a165908"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.energy_nonneg",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "706f31d848804102ac26033791dde4b6455650b592a629a2a13569bd5ef2d2c0"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.exact_readout",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "2c654d34de19474ea7c34637bd119ff06b6f8ed1a50dc8c18d2c22cef504a465"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.gram_nonsingular",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ac0ba7cd32f237c50ef534c9742c037b12a4636ff264ccbf734e384b78d13154"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.inner_decay",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ac5954bb76fe567a95093951df0c64698a97c982d4a2e4c8f2059163fdb0c0e8"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.inner_nonneg",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d9cd50386c1446d790baa95d9affdc00dbb0dcffedd8683c2964fc26983b67b6"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.mk",
+      "owner": "ZetaOddConditional",
+      "kind": "constructor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b7792846fa5cf258792f7076bbaf36db5e4d0b2c2d0632b54338e9c83ba5ad18"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.mk.inj",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3ba3ed79ab6f311fbf2fd2a6f5301590ff2d3e282ae0628e70398ae9b74110ec"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.mk.injEq",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "dbfd25844ac54cc8cb35d785212c1c28d14dd1afe661019c6612c4d8679edefd"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.mk.noConfusion",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "4142ecf77f384950ea713f74db7c2be7cc6b853f11175290e62166d683bcc99e",
+      "body_sha256": "24397dfb6ecab7950f215be517dc4fb251398740c1c6defb811572b97e0e9dea"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.mk.sizeOf_spec",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d7f64f869c3249e50db686b47a26272325b9693c437e262deb78d735b87a391b"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.noConfusion",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "461cd420b138932df3d840d06a8b5251c0955917cade16fd120a801f412dcc5d",
+      "body_sha256": "d077bac1f888d027602d9cb90c494a373bec5a4598c51834e562c018a1c53016"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.noConfusionType",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "38ea8f2db6b223bcacea1f5b569247ebd75d2f3f56c762cb9106a312176913c1",
+      "body_sha256": "0e1843894450733aa59c8519a24380fffd580aab03e5a5800341204bdba2e6b3"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.outerConstant",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8bbf66027fa55176c96f8a40615c930306450c7506f65a3746e21abc3e3bbcb3",
+      "body_sha256": "c396fd789b242ee4d0c7c4ac49da2e90fe471568aeae12ddb3c4fad9c234f63c"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.outerConstant_pos",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "17c9662d2de3cdcccb9ce8a32344a87814eed5acece9d375894a493c7c919e55"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.outer_bound",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "67f3803e14dc13b387348d77e7f41065c8f18f4953e664650206c50e87150c8f"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.outer_nonneg",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "aa108b87261adb26d11948cdc88af18eec9aecf4c4b3c30ce433b64f89c24897"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.rec",
+      "owner": "ZetaOddConditional",
+      "kind": "recursor",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "6c4c1d2f6abe20bc90a6e7d016e18c4bb51ca846fd1dd3dfdecdc46bfefc0f82"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.recOn",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "c5d6dbe0729eb1976d99569d9dfd4afeae7d10ced7c0a00cca34e3ce1c6306dc",
+      "type_sha256": "790820a19dba09e7cce11bd3a535b61bd2ab18597f3e7d9eaa68500078b315fa",
+      "body_sha256": "b7f7416336f8f0704f3e46a7dbfb2888b92777d28cb864673e61f21abe2b5f38"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.resolvent_holomorphic",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b527b30ba8b95fda195b5e647a91b7216fa220eb067ba3068d0e58981e009e81"
+    },
+    {
+      "name": "ZetaOdd.CircleProviders.three_circle",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "be1db25782033d2fdf8b2b301ac58ed3a403571ff1353e5367034d1ab561cd59"
+    },
+    {
+      "name": "ZetaOdd.CofinalSubexponential",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "d5a42b64b33be6a20032a5fd362463abf7509488b7445aa7aebc870bd01eb082",
+      "body_sha256": "a97901d4a383408db39897bb5523336a3a4113fdfe2264375eead09dfcf6e831"
+    },
+    {
+      "name": "ZetaOdd.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "c4cad4acf56039f51bef9814391faffea92a65ee725f7d4a0a8b63e549d12998"
+    },
+    {
+      "name": "ZetaOdd.HVR_MIXED_GAUSS_PACKET_CELL_READOUT",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "0618d8fd79969ab85255a07c92c5d2821788d9f08bfe054e30af5fc74867237b"
+    },
+    {
+      "name": "ZetaOdd.additivePhase",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "7a284ccb55c56b69ff2f7401f86d1a1e52bd335b3efd2b3dd24a5a15dcb57fdb",
+      "body_sha256": "ceb1d29940cdbdd5e024dd338d3424924ad16faebf733498e5bd921d2e7fa666"
+    },
+    {
+      "name": "ZetaOdd.cofinalSubexponential_mono",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "b2aeba90233eebd2961a099693b6994da3dcb9f366c45d8b3697058494bfb0bb"
+    },
+    {
+      "name": "ZetaOdd.cofinalSubexponential_sqrt",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fae9880c3386850ecd54d10e17246fbb739e9544db52eda2dfeb065193a00245"
+    },
+    {
+      "name": "ZetaOdd.defect",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "cd6313f855829dbc35bfe20b2ce2628a708c82714ceaed01f2c8abd8c242e43e",
+      "body_sha256": "d198c9133ea507a212abf8b75fbbc407826a9045fa5cf6e4ca91f4dba4df66e0"
+    },
+    {
+      "name": "ZetaOdd.determinantApproximant",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "fd88a2029ca3520ce1c1ad74a9e61da33c13bad5e9b187b31ef13eb86a228b83",
+      "body_sha256": "b523a1286e45ca67b5a393a1bd2c6f6cba211bdc7c403f7745e650b32c7de944"
+    },
+    {
+      "name": "ZetaOdd.determinantValue",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "01e4911f1a0d1f814c08e0fb46955220990ea30e187732df546784b95aef01e1",
+      "body_sha256": "c36a54b04f5c77549d60476c84895aee5c899a38645502bcbd8f022549126d75"
+    },
+    {
+      "name": "ZetaOdd.diskMaximum",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "f20e41ace1e4223409e0f80a108d0894b23b6cfc65519cb4ebcf151977e9f976",
+      "body_sha256": "c9b78cdf7b15f4d061a4bc6c6f065cd087de5d1b343193d4c88f0a9f255de43a"
+    },
+    {
+      "name": "ZetaOdd.gramMatrix",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ea82e17cbc85c1c3fa84166f6a0e71a249b4ce97de6da189021670fab681615e",
+      "body_sha256": "22a60b4940029b560fc89f93a9ac4af9de5fe525f2aa8cec8e4b7b3a34f161fd"
+    },
+    {
+      "name": "ZetaOdd.harmonicSeven",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "49ff6055f8f50bd15a025ae2b97fa5f761564ec8335b733bf3b55c88d155244e",
+      "body_sha256": "d3a4f1b82d7d38c567dc02db4a8d8dd9b7000f872ba9f6e6dde3546f7231b9d0"
+    },
+    {
+      "name": "ZetaOdd.innerMaximum",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8b7b7bfd37f6b09cfad6a8f3391397ab50ee153f67899cd1faa4e55b8e77a309",
+      "body_sha256": "d16ab1eb4a1cce3cc678f8d2158cb0a1e0f99d6f87a10f786b90c1a762d244c2"
+    },
+    {
+      "name": "ZetaOdd.irrationalOfNormAdmission",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "88a9c459b0f25bf4cfcdb9abfc41c65ab467beca80f052136577a7f783260821"
+    },
+    {
+      "name": "ZetaOdd.mixedCircleEnergy",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8b7b7bfd37f6b09cfad6a8f3391397ab50ee153f67899cd1faa4e55b8e77a309",
+      "body_sha256": "b6398c31d7b649d81558ab47c25453f0ae533b7f60b5268724bb84e8b112cef0"
+    },
+    {
+      "name": "ZetaOdd.momentMatrix",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "ceddfb3631da340d236babdcca6e73322718a26af7fbab13321ba9cc08e99f30",
+      "body_sha256": "4d5aa94aeefdcc7c555061ebd086a3b2e8ea8c0135acb6a04c3f59ec0e2156d1"
+    },
+    {
+      "name": "ZetaOdd.obstructionRate",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d911f09835182653774830143fd8a4a6359e6b86c758307666bd46acf67b496",
+      "body_sha256": "f776db94e4f7d7fd2f6097f5bcd1f797057cbe0c38bc97bf10456f0a4232225a"
+    },
+    {
+      "name": "ZetaOdd.outerMaximum",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "8b7b7bfd37f6b09cfad6a8f3391397ab50ee153f67899cd1faa4e55b8e77a309",
+      "body_sha256": "f75b41864da8a83a93c953924b221362b60bab7597bc117e4df495716e05da5b"
+    },
+    {
+      "name": "ZetaOdd.packetVariation",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "9dfa39dfd3f3eb79899404773092dae5a30029bc65e1f6968d6aa0d31e5ecd1e",
+      "body_sha256": "1bb2b77af78ccee1b443429ad074127edda685fbc6b5c874bdc3a312f518af30"
+    },
+    {
+      "name": "ZetaOdd.phase",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "3cbc31e4d2567db83e8b1e9210462a7e0cc0c4667fe8e5201755b37ca950827f",
+      "body_sha256": "e38a4318c771f9429f1b4f88500178208e6061f114b571008060ea47d8ad01a3"
+    },
+    {
+      "name": "ZetaOdd.principalResidue",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "eedbd9657b757595fe9ca469bb9abd4b532ab2dbd225c276e847ccffab2b36ce",
+      "body_sha256": "7f96a5ab8cfa226a2669e389f175722cbb145fc854dbe7114a61e2489df92889"
+    },
+    {
+      "name": "ZetaOdd.rationalityForcesExponentialNorm",
+      "owner": "ZetaOddConditional",
+      "kind": "theorem",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "292eefe9c976d2efc115409f80c1f5e3469307c681dcad64b4058b2e90e858d7"
+    },
+    {
+      "name": "ZetaOdd.regularizedPrimeSeries",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6dc13663b25db2d92ce3de87dec946ad3881deb7cd4a66df792e397f5e0ac23c",
+      "body_sha256": "2a147e6f425583c1af021263d01bc378c7668a73216ad59d61f31e0caf43f769"
+    },
+    {
+      "name": "ZetaOdd.zetaSeven",
+      "owner": "ZetaOddConditional",
+      "kind": "definition",
+      "unsafe": false,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "universes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "type_sha256": "6d911f09835182653774830143fd8a4a6359e6b86c758307666bd46acf67b496",
+      "body_sha256": "5991c77c1fe265c506cf6e839d25f8a17913e5678adeda9cedb9e5933f4682d9"
+    }
+  ],
+  "additional_declarations": [
+    "AttackOnZeta.circleEnergy.eq_1",
+    "AttackOnZeta.circlePoint.eq_1",
+    "AttackOnZeta.circleTrace.eq_1",
+    "AttackOnZeta.harmonic.eq_1",
+    "AttackOnZeta.momentDet.eq_1",
+    "AttackOnZeta.oddZeta.eq_1",
+    "OddZetaBridge.circleEnergy_eq",
+    "OddZetaBridge.harmonic_seven",
+    "OddZetaBridge.momentDet_seven",
+    "OddZetaBridge.oddZeta_three",
+    "OddZetaGrowth.firstCell_le_sum",
+    "OddZetaGrowth.incompatibleRates",
+    "ZetaOdd.determinantValue.eq_1",
+    "ZetaOdd.harmonicSeven.eq_1",
+    "ZetaOdd.mixedCircleEnergy.eq_1",
+    "ZetaOdd.zetaSeven.eq_1"
+  ],
+  "source_files": {
+    "OddZetaConditional": {
+      "original_sha256": "e3a3a17856cd8ea1cc14d88e0da8c9c0a081de6726a77e8d2bb89f4a613592e8",
+      "revised_sha256": "cd3be01d37f046e5a33fa5237be13f0a9eb5dde31da5530e7eb483ffbd7093aa",
+      "original_lines": 225,
+      "revised_lines": 204,
+      "receipt": "g5-attack-on-zeta/1797259000418946221-def2f94d1201/endpoint-receipts.jsonl",
+      "original_lf_sha256": "dece79fa6658b9819cb188967811b4b7aca0ed236b82b20a4e3c621ece9e3584",
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "8daa59e93eb331cc6c5c39a718ff6dca74c32d1d",
+      "source_path": "attack-on-zeta/OddZetaConditional.lean"
+    },
+    "ZetaOddConditional": {
+      "original_sha256": "1bcd365f4747fe9ebbf4dbafe2a9345b40f679347b6aa9a425ec763256085f9f",
+      "revised_sha256": "9668d2c7343609e82efed0fedb91246dd2605a2a2d26fcecdf14bd34840e0270",
+      "original_lines": 236,
+      "revised_lines": 213,
+      "receipt": "work-zeta-odd-conditional/1797260052835749843-4bb26ebadfa4/endpoint-receipts.jsonl",
+      "original_lf_sha256": "88bc7ccbc4a12a1a300ef8f6ff57700d837f9505aab9531d48e308c3feb65bd5",
+      "repository": "randogelist/attack-on-stokes",
+      "revision": "8daa59e93eb331cc6c5c39a718ff6dca74c32d1d",
+      "source_path": "attack-on-zeta-odd/ZetaOddConditional.lean"
+    },
+    "OddZetaBridge": {
+      "revised_sha256": "13865c1b31256f9009d367a547520981af5ce842aad098948ea3d22c32d1bf58",
+      "revised_lines": 22
+    },
+    "OddZetaGrowth": {
+      "revised_sha256": "a91a76858dc6694ce4a7412e5d943aaef9ddd3059291df7e40e3fab287717d34",
+      "revised_lines": 22
+    }
+  },
+  "historical_endpoints": [
+    {
+      "job_id": "g5-attack-on-zeta",
+      "declaration": "AttackOnZeta.HVR_GP_AHVRPNT_ALL_ODD_ZETA_IRRATIONALITY",
+      "owner_module": "OddZetaConditional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "olean_sha256": "5baa0e967d42357a2d491baad56b6aad115f5e38782566b537609f97c116bef4",
+      "audit_log_sha256": "13579c8a003cdb75726759ac8ae7c32300b144d161aad51e8c7baff0078fe00c"
+    },
+    {
+      "job_id": "g5-attack-on-zeta",
+      "declaration": "AttackOnZeta.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY",
+      "owner_module": "OddZetaConditional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "olean_sha256": "5baa0e967d42357a2d491baad56b6aad115f5e38782566b537609f97c116bef4",
+      "audit_log_sha256": "c03fe1e7e1867e8f6a88e83513f1d78ba09855b0884cf44c61fc7639c86ea239"
+    },
+    {
+      "job_id": "work-zeta-odd-conditional",
+      "declaration": "ZetaOdd.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY",
+      "owner_module": "ZetaOddConditional",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "olean_sha256": "1c7c25f7e522a116e7d73ba0005bf446d2fbe90de74fec639b697183bf0628c2",
+      "audit_log_sha256": "ba6bf85e73856ff5b884024e6251a48b355986096a209c9af1aeda095646fcfc"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+def CollatzAV.MazurNaturalDensityInput : Prop :=
+(∃ n, CollatzAV.Bad n) → ∃ d, 0 < d ∧ ∃ X₀, ∀ (X : ℕ), X₀ ≤ X → d * ↑X ≤ CollatzAV.prefixCount CollatzAV.badIndicator X
+def CollatzAV.AveragedValuationControl : Prop :=
+∀ (ε : ℝ),
+  0 < ε → ∀ (N : ℕ), ∃ X T, N ≤ X ∧ 2 ≤ X ∧ N ≤ T ∧ 0 < T ∧ Real.log ↑X ≤ ε * ↑T ∧ |CollatzAV.meanDeficit X T| ≤ ε * ↑T
+def CollatzAV.ValuationSequenceControl : Prop :=
+∃ X T,
+  StrictMono X ∧
+    StrictMono T ∧
+      (∀ (j : ℕ), 2 ≤ X j) ∧
+        (∀ (j : ℕ), 0 < T j) ∧
+          Filter.Tendsto (fun j => Real.log ↑(X j) / ↑(T j)) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun j => CollatzAV.meanDeficit (X j) (T j) / ↑(T j)) Filter.atTop (nhds 0)
+def CollatzAV.CollatzConjecture : Prop :=
+∀ (n : ℕ), 0 < n → CollatzAV.OrdinaryTerminates n
+CollatzAV.FULL_CONDITIONAL_COLLATZ (hMazur : CollatzAV.MazurNaturalDensityInput)
+  (hV : CollatzAV.AveragedValuationControl) : CollatzAV.CollatzConjecture
+CollatzAV.FULL_SEQUENCE_CONDITIONAL_COLLATZ (hMazur : CollatzAV.MazurNaturalDensityInput)
+  (hV : CollatzAV.ValuationSequenceControl) : CollatzAV.CollatzConjecture
+CollatzAV.VALUATION_CONTROL_IFF_COLLATZ (hMazur : CollatzAV.MazurNaturalDensityInput) :
+  CollatzAV.AveragedValuationControl ↔ CollatzAV.CollatzConjecture
+CollatzAV.SEQUENCE_BAD_MASS_TENDS_TO_ZERO {X T : ℕ → ℕ} (hX : ∀ (j : ℕ), 0 < X j) (hT : ∀ (j : ℕ), 0 < T j)
+  (hlog : Filter.Tendsto (fun j => Real.log ↑(X j) / ↑(T j)) Filter.atTop (nhds 0))
+  (hmean : Filter.Tendsto (fun j => CollatzAV.meanDeficit (X j) (T j) / ↑(T j)) Filter.atTop (nhds 0)) :
+  Filter.Tendsto (fun j => CollatzAV.badLogMass (X j)) Filter.atTop (nhds 0)
+'CollatzAV.terminates_iff_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.Q_VALUATION_IDENTITY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.Q_CONTRACTION_ON_BAD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.Q_LOG_IDENTITY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.POINTWISE_VALUATION_BUDGET' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.VALUATION_COUNTING_BOUND' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.ABEL_IDENTITY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.MAZUR_NATURAL_TO_LOG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.SEQUENCE_BAD_MASS_TENDS_TO_ZERO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.FULL_CONDITIONAL_COLLATZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.FULL_SEQUENCE_CONDITIONAL_COLLATZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.COLLATZ_IMPLIES_VALUATION_CONTROL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzAV.VALUATION_CONTROL_IFF_COLLATZ' depends on axioms: [propext, Classical.choice, Quot.sound]
