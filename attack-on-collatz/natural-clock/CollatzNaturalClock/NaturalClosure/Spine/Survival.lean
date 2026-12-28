@@ -53,10 +53,13 @@ theorem live_step (s k : ℕ) :
     · rw [if_pos h]
       apply Finset.sum_congr rfl
       intro z _
+      change testBelow s (k+1) (push a (push b (suffix (2*k) z))) =
+        testBelow (s+21-20*(a+b)) k (suffix (2*k) z)
       rw [push_test a b s k (suffix (2*k) z) (by simp [suffix]), if_pos h]
     · rw [if_neg h]
       apply Finset.sum_eq_zero
       intro z _
+      change testBelow s (k+1) (push a (push b (suffix (2*k) z))) = 0
       rw [push_test a b s k (suffix (2*k) z) (by simp [suffix]), if_neg h]
   have h₀ := branch 0 0
   have h₁ := branch 0 1
@@ -71,6 +74,18 @@ theorem live_step (s k : ℕ) :
   by_cases h : 19 ≤ s
   · rw [if_pos (show 20*(1+1) ≤ s+21 by omega),if_pos h]; omega
   · rw [if_neg (show ¬ 20*(1+1) ≤ s+21 by omega),if_neg h]; omega
+
+private theorem combine_branches {V a b w R x y z : ℝ}
+    (ha : V ≤ a + R*x*V) (hb : V ≤ b + R*y*V) (hw : V ≤ w + R*z*V)
+    (ht : (x+2*y+z)*(R*V) ≤ 4*(R*V)) :
+    V*4 ≤ a+2*b+w + R*(V*4) := by
+  calc
+    _ = V + (V+V) + V := by ring
+    _ ≤ (a + R*x*V) + ((b + R*y*V) + (b + R*y*V)) + (w + R*z*V) :=
+      add_le_add (add_le_add ha (add_le_add hb hb)) hw
+    _ = a+2*b+w + (x+2*y+z)*(R*V) := by ring
+    _ ≤ a+2*b+w + 4*(R*V) := add_le_add le_rfl ht
+    _ = _ := by ring
 
 /-- Rational exponential barrier. Using slack in twentieths avoids
     fractional powers. The four branch multipliers sum to at most four. -/
@@ -88,7 +103,10 @@ theorem live_bound (s k : ℕ) :
       have hb : below s 0 (suffix 0 0) := by
         intro i hi
         simp [suffix,oddCount]
-      simp [live,walk,testBelow,hb]
+      change (∑ z ∈ Finset.range 1, testBelow s 0 (suffix 0 z)) = 1
+      rw [Finset.sum_range_one]
+      unfold testBelow
+      exact if_pos hb
     rw [hv]
     simp only [pow_zero,Nat.cast_one,mul_one]
     exact le_add_of_nonneg_right (by positivity)
@@ -118,7 +136,7 @@ theorem live_bound (s k : ℕ) :
     rw [live_step, pow_succ (4:ℝ) k]
     change _ ≤ ((live (s+21) k + 2 * live (s+1) k + w : ℕ) : ℝ) + _
     simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-    linarith only [ht,hh,h₀,h₁]
+    exact combine_branches h₀ h₁ hh ht
 
 private theorem live_mono {s t : ℕ} (h : s ≤ t) (k : ℕ) : live s k ≤ live t k := by
   classical
@@ -177,7 +195,8 @@ theorem survival (B : ℕ) : Survival B 13 5 := by
   have hq : 32 * 2^k ≤ (4:ℕ)^k := by
     calc
       _ ≤ 2^k * 2^k := Nat.mul_le_mul_right _ hp
-      _ = _ := by rw [← mul_pow]
+      _ = _ := (mul_pow (2:ℕ) 2 k).symm.trans
+        (congrArg (fun t : ℕ => t^k) (by decide : (2:ℕ)*2 = 4))
   have hl := live_zero k
   have hf := fair_include B k
   omega

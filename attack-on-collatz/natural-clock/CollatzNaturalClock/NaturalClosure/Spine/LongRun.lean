@@ -325,7 +325,8 @@ theorem run_class {s C J K : ℕ} (hs : 1 ≤ s) (hK : s ≤ K) (hJ : J ≤ K)
     refine telescope (K := K) (m := m) (A := 1) (V := 4^m)
       (fun k => m * mass e (s+8) m d k) (by omega) hseed ?_
     intro k hk hkm
-    exact drop_one (hv e m d k (by omega) hcentral (hJ.trans hk) hkm)
+    rw [one_mul (4^m)]
+    exact drop_one (V := 4^m) (hv e m d k (by omega) hcentral (hJ.trans hk) hkm)
   calc
     _ ≤ m * mass e (s+8) m d m := htel
     _ ≤ m * (3^(m-d) * (rows e m d).card) :=

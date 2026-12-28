@@ -227,7 +227,8 @@ theorem at_one_class {J K : ℕ} (hK : 4 ≤ K) (hJ : J ≤ K)
     refine telescope (K := K) (m := m) (A := 1) (V := 4^m)
       (fun k => m * mass e 12 m d k) (by omega) hs ?_
     intro k hk hkm
-    exact drop_one (hv e m d k (by omega) hc (hJ.trans hk) hkm)
+    rw [one_mul (4^m)]
+    exact drop_one (V := 4^m) (hv e m d k (by omega) hc (hJ.trans hk) hkm)
   calc
     _ ≤ m * mass e 12 m d m := htel
     _ ≤ m * (3^(m-d) * (rows e m d).card) :=

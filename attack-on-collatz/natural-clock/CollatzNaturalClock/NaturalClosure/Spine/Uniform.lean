@@ -108,7 +108,9 @@ private theorem two_mod_three (e : ℕ) : (2:ℕ)^e % 3 = e%2 + 1 := by
   | succ e ih =>
     rw [pow_succ (2 : ℕ) e, Nat.mul_mod, ih]
     change ((e%2+1)*2)%3 = (e+1)%2+1
-    omega
+    rcases (show e%2 = 0 ∨ e%2 = 1 by omega) with he | he
+    · rw [he, show (e+1)%2 = 1 by omega] <;> decide
+    · rw [he, show (e+1)%2 = 0 by omega] <;> decide
 
 /-- Shift a prescribed exponent into a prescribed residue of the same
     parity class. The bound is independent of the initial exponent. -/

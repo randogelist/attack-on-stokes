@@ -24,7 +24,9 @@ theorem affine_lift (b q l z : ℕ) (hz : z < 2^l) :
   induction l generalizing b z with
   | zero =>
     rw [pow_zero] at hz
-    exact ⟨0,by simp,by simp [show z = 0 by omega]⟩
+    refine ⟨0, by decide, ?_⟩
+    rw [pow_zero, Nat.mod_one]
+    omega
   | succ l ih =>
     rw [pow_succ] at hz ⊢
     obtain ⟨u,hu,he⟩ : ∃ u : ℕ, u ≤ 1 ∧ (b+3^q*u)%2 = z%2 := by

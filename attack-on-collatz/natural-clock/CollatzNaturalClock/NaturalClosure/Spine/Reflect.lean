@@ -81,6 +81,7 @@ private theorem branch (n a b x y : ℕ) (hb : a+x+y = b+1) :
   unfold paths walk
   refine Finset.sum_congr rfl ?_
   intro w _
+  change hit (n+1) a (push x (push y (suffix (2*n) w))) = hit n b (suffix (2*n) w)
   simp only [hit, step_lands n a b x y (suffix (2*n) w) hb]
 
 private theorem boundary (n : ℕ) :
@@ -94,6 +95,7 @@ private theorem boundary (n : ℕ) :
     have h₁ := h.2 1 (by omega)
     change 1 ≤ 0 + (0 + suffix (2*n) w 0) + 0 at h₁
     simp [suffix] at h₁
+  change hit (n+1) 0 (push 0 (push 0 (suffix (2*n) w))) = 0
   unfold hit
   exact if_neg hn
 
@@ -148,7 +150,9 @@ private theorem initial (a : ℕ) : paths 0 a = bin 0 a := by
       intro i hi
       exact hi.trans (Nat.zero_le _)
   have he : paths 0 a = if a = 0 then 1 else 0 := by
-    simp [paths, walk, hit, hh]
+    change (∑ z ∈ Finset.range 1, hit 0 a (suffix 0 z)) = _
+    rw [Finset.sum_range_one]
+    simp only [hit, hh]
   rw [he]
   cases a with
   | zero => rfl

@@ -16,6 +16,7 @@ theorem ratio_identity (n a : ℕ) :
   have h₁ := congrArg (fun x : ℕ => n*x) h
   have h₂ := congrArg (fun x : ℕ => (a+1)*x) h
   have h₃ := congrArg (fun x : ℕ => (n+a+1)*x) h'
+  rw [show n+a+2 = n+a+1+1 by omega]
   linarith only [h₁, h₂, h₃]
 
 theorem reflected_identity (n a : ℕ) :
@@ -40,9 +41,10 @@ private theorem partial_choose (n l : ℕ) :
     | succ l =>
       have hh := ih (l+1)
       have hu := ih l
-      rw [Finset.sum_range_succ',Nat.choose_zero_right] at hh
-      rw [Finset.sum_range_succ',Nat.choose_zero_right,pow_succ]
-      simp only [Nat.choose_succ_succ, Finset.sum_add_distrib]
+      simp only [Finset.sum_range_succ', Nat.choose_zero_right] at hh
+      rw [pow_succ]
+      simp only [Finset.sum_range_succ', Nat.choose_zero_right,
+        Nat.choose_succ_succ, Finset.sum_add_distrib]
       omega
 
 private theorem outer_le (n a : ℕ) :
