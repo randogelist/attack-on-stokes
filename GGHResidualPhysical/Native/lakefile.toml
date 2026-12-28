@@ -1,0 +1,36 @@
+name = "GGHResidualPhysicalNative"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["Integration"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+maxRecDepth = 4000
+
+[[require]]
+name = "PriorityBaseMMSMPhysical"
+path = "../../PriorityBase/MMSMPhysical"
+
+[[lean_lib]]
+name = "RiemannWetzel"
+srcDir = ".."
+roots = ["RiemannWetzel"]
+globs = ["RiemannWetzel", "RiemannWetzel.+"]
+
+[[lean_lib]]
+name = "GGHResidualCH"
+srcDir = ".."
+roots = ["GGHResidualCH"]
+globs = ["GGHResidualCH", "GGHResidualCH.+"]
+
+[[lean_lib]]
+name = "GGHResidualPhysical"
+srcDir = ".."
+roots = ["GGHResidualPhysical"]
+globs = ["GGHResidualPhysical", "GGHResidualPhysical.+"]
+
+[[lean_lib]]
+name = "Integration"
+srcDir = ".."
+roots = ["Integration.main"]
+globs = ["Integration.+"]
