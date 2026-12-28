@@ -31,7 +31,7 @@ private theorem product_bound176 (ξ : Fin L → ℂ) (hr : ∀ i, Root67 (ξ i)
     | zero => simp
     | succ k =>
       rw [Fin.sum_univ_succ]
-      simp
+      simp [Polynomial.coeff_one]
   | @insert a s ha ih =>
     rw [Finset.prod_insert ha, Finset.card_insert_of_notMem ha, sub_mul, pow_succ]
     let R : Polynomial ℂ := ∏ b ∈ s, (Polynomial.X - Polynomial.C (ξ b))
