@@ -94,6 +94,7 @@ private theorem marked_lower (k : ℕ) :
 private theorem marked_rich {k z : ℕ} (hz : z < 4^(k+4))
     (hm : marked k (suffix (2*(k+4)) z)) :
     z ∈ richWords (k+4) := by
+  classical
   have ht := hm.1
   have h8 : 8 ≤ oddCount z (2*(k+4)) := by
     unfold suffix at ht

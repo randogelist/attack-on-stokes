@@ -79,6 +79,7 @@ theorem minus_one {x P : ℕ} (hp : 0 < P) (hd : P ∣ x+1) :
 private theorem marked_rich {s k z : ℕ} (hs : 1 ≤ s) (hz : z < 4^(k+s))
     (hm : marked s k (suffix (2*(k+s)) z)) :
     z ∈ runWords s (k+s) := by
+  classical
   have ht := hm.1
   have hq : 2*s ≤ oddCount z (2*(k+s)) := by
     unfold suffix at ht

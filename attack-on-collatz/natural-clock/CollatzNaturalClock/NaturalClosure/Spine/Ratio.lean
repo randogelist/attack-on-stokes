@@ -45,7 +45,8 @@ private theorem partial_choose (n l : ℕ) :
       rw [pow_succ]
       simp only [Finset.sum_range_succ', Nat.choose_zero_right,
         Nat.choose_succ_succ, Finset.sum_add_distrib]
-      omega
+      rw [Nat.add_assoc, Nat.mul_two]
+      exact Nat.add_le_add hu hh
 
 private theorem outer_le (n a : ℕ) :
     (2*n).choose (n+(a+1)) ≤ (2*n).choose (n+a) := by
