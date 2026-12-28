@@ -1,0 +1,12 @@
+name = "GL2RankinSelbergProducts"
+version = "0.1.0"
+defaultTargets = ["GL2RankinSelbergProducts"]
+fixedToolchain = true
+
+[[require]]
+name = "GL2WienerIkehara"
+path = "../gl2-wiener-ikehara"
+
+[[lean_lib]]
+name = "GL2RankinSelbergProducts"
+globs = ["GL2RankinSelbergProducts", "GL2RankinSelbergProducts.+"]
