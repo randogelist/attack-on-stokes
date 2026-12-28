@@ -34,13 +34,17 @@ theorem above_le (b : ℝ) (hb : 0 ≤ b) (c : ModifiedNSE.Euclidean.Spectrum d)
   apply mul_le_mul_of_nonneg_left _ bot_le
   refine (lintegral_const_mul_le _ _).trans (lintegral_mono ?_)
   intro ξ
-  split_ifs with h
-  · rw [← mul_assoc, ← ENNReal.ofReal_mul hb, pow_succ ‖ξ‖ (d-1)]
-    apply mul_le_mul_of_nonneg_right _ bot_le
-    exact ENNReal.ofReal_le_ofReal (by
+  let massξ := ∑ i : Fin d, ENNReal.ofReal (‖c ξ i‖ ^ 2)
+  change ENNReal.ofReal b *
+      (if b < ‖ξ‖ then ENNReal.ofReal (‖ξ‖ ^ (d-1)) * massξ else 0) ≤
+    ENNReal.ofReal (‖ξ‖ ^ (d-1+1)) * massξ
+  by_cases h : b < ‖ξ‖
+  · rw [if_pos h, ← mul_assoc, ← ENNReal.ofReal_mul hb, pow_succ ‖ξ‖ (d-1)]
+    have hw : b * ‖ξ‖ ^ (d-1) ≤ ‖ξ‖ ^ (d-1) * ‖ξ‖ := by
       rw [mul_comm b]
-      exact mul_le_mul_of_nonneg_left h.le (by positivity))
-  · rw [mul_zero]
+      exact mul_le_mul_of_nonneg_left h.le (pow_nonneg (norm_nonneg ξ) _)
+    exact mul_le_mul_of_nonneg_right (ENNReal.ofReal_le_ofReal hw) bot_le
+  · rw [if_neg h, mul_zero]
     exact bot_le
 
 variable (i : MMSM.Case) (ν : MMSM.RealViscosity)
