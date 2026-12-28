@@ -29,7 +29,7 @@ theorem satake_ratio (u v : ℂ) (hu : u ≠ 0) (hv : v ≠ 0)
     (h : star (u+v) = u⁻¹ + v⁻¹) :
     (↑(‖u+v‖^2 : ℝ) : ℂ) = 2 + u/v + v/u := by
   have hh : (↑(‖u+v‖^2 : ℝ) : ℂ) = (u+v) * star (u+v) := by
-    simpa only [Complex.ofReal_pow] using (Complex.mul_conj' (u+v)).symm
+    simpa only [Complex.ofReal_pow, starRingEnd_apply] using (Complex.mul_conj' (u+v)).symm
   rw [hh, h]
   field_simp <;> ring
 
@@ -88,13 +88,11 @@ def InUnit (f : ι → ℝ) : Prop := ∀ i, 0 ≤ f i ∧ f i ≤ 1
 
 theorem mismatch_unit (x y : ι → ℝ) : InUnit (fun i => mismatch (x i) (y i)) := by
   intro i
-  unfold mismatch
-  split <;> norm_num
+  by_cases h : x i = y i <;> simp [mismatch, h]
 
 theorem greater_unit (x y : ι → ℝ) : InUnit (fun i => greater (x i) (y i)) := by
   intro i
-  unfold greater
-  split <;> norm_num
+  by_cases h : y i < x i <;> simp [greater, h]
 
 end GL2Improvement
 end
