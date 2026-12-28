@@ -1,0 +1,12 @@
+name = "GL2FixedGap"
+version = "0.1.0"
+defaultTargets = ["GL2FixedGap"]
+fixedToolchain = true
+
+[[require]]
+name = "GL2RankinSelbergProducts"
+path = "../gl2-rankin-selberg-products"
+
+[[lean_lib]]
+name = "GL2FixedGap"
+globs = ["GL2FixedGap", "GL2FixedGap.+"]
