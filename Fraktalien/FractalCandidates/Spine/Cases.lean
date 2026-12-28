@@ -69,20 +69,20 @@ theorem two_components :
   · rintro (⟨hl,hr⟩ | ⟨hl,hr⟩)
     · by_cases h₁ : x ≤ -w 0 + S 1
       · refine ⟨3, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       by_cases h₂ : x ≤ -(7/10) * w 0 + S 1
       · refine ⟨2, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       refine ⟨1, ?_⟩
-      norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+      simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
     · by_cases h₁ : x ≤ (3/10) * w 0 + S 1
       · refine ⟨4, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       by_cases h₂ : x ≤ (7/10) * w 0 + S 1
       · refine ⟨5, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       refine ⟨0, ?_⟩
-      norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+      simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
 
 set_option maxHeartbeats 800000 in
 /-- At u = 3/5 the three pairs (3,2), (1,4), (5,0) form the
@@ -110,19 +110,19 @@ theorem three_components :
   · rintro (⟨hl,hr⟩ | ⟨hl,hr⟩ | ⟨hl,hr⟩)
     · by_cases h : x ≤ -w 0 + S 1
       · refine ⟨3, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       refine ⟨2, ?_⟩
-      norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+      simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
     · by_cases h : x ≤ -(1/5) * w 0 + S 1
       · refine ⟨1, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       refine ⟨4, ?_⟩
-      norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+      simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
     · by_cases h : x ≤ (4/5) * w 0 + S 1
       · refine ⟨5, ?_⟩
-        norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+        simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
       refine ⟨0, ?_⟩
-      norm_num [pd, Set.mem_Icc] <;> constructor <;> linarith
+      simp only [pd, Matrix.cons_val, Set.mem_Icc] <;> constructor <;> linarith
 
 structure CasesSpec : Prop where
   bracket : threshold 0 < 3/5 ∧ 3/5 < threshold 1

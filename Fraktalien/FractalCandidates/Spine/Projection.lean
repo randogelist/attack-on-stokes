@@ -63,11 +63,14 @@ theorem filled (hs : ScaleSpec) {u : ℝ} (hu : u ∈ Icc 0 1) (n : ℕ)
   have hw : w j = S j - S (j+1) := rfl
   refine chain_cover (P := fun i => w j * pd u i) (i := 3) (j := 0)
     (l := -S (j+1)) (r := S (j+1)) ?_ ?_ [2,1,4,5] ?_
-  · norm_num [pd]; linarith [hy.1]
-  · norm_num [pd]; linarith [hy.2]
+  · change w j * (-1) + -S (j+1) ≤ y
+    linarith only [hw, hy.1]
+  · change y ≤ w j * 1 + S (j+1)
+    linarith only [hw, hy.2]
   · simp only [List.cons_append, List.nil_append, List.isChain_cons_cons,
       List.IsChain.singleton, and_true]
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num [pd] <;> linarith only [h1,h2,h3]
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+      simp only [pd, Matrix.cons_val] <;> linarith only [h1,h2,h3]
 
 /-- The gap about zero and the gap about w₀/2 detect the two spacings. -/
 theorem fill_iff (hs : ScaleSpec) {u : ℝ} (hu : u ∈ Icc 0 1) :
@@ -138,7 +141,8 @@ theorem scale_interval {c : ℝ} (hc : 0 < c) (a b : ℝ) :
   ext x
   constructor
   · rintro ⟨y,hy,rfl⟩
-    rw [mul_comm c]
+    change c * y ∈ Icc (a*c) (b*c)
+    rw [mul_comm c y]
     exact ⟨mul_le_mul_of_nonneg_right hy.1 hc.le, mul_le_mul_of_nonneg_right hy.2 hc.le⟩
   · intro hx
     exact ⟨x / c, ⟨(le_div_iff₀ hc).mpr hx.1, (div_le_iff₀ hc).mpr hx.2⟩,
@@ -203,6 +207,7 @@ theorem normalized_cover (hs : ScaleSpec) {u : ℝ} (hu : u ∈ Icc 0 1)
       let z : Fin (N+1) → Fin 6 := Fin.cons i p
       have htail : tail z = p := by funext j; simp [tail,z]
       refine ⟨z, ?_⟩
+      change x ∈ Icc (a (tail z) + w n * pd u (z 0)) (b (tail z) + w n * pd u (z 0))
       rw [htail, show z 0 = i by simp [z]]
       exact ⟨le_sub_iff_add_le.mp hp.1, sub_le_iff_le_add.mp hp.2⟩
     · rintro ⟨p,hp⟩
