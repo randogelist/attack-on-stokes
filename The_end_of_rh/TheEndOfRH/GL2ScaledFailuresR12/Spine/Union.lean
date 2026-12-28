@@ -51,8 +51,11 @@ theorem zeroGrid_union_bound {α ι : Type*} (s : Finset α) (J : ℕ)
     _ ≤ ((Finset.Icc 1 J).card : ℝ) * ((H.card : ℝ) * ((J : ℝ) * B)) := by
       refine finite_cover_card_le _ (Finset.Icc 1 J) bad _ ?_ heach
       intro x hx
-      obtain ⟨hxs, j, hj, hex⟩ := Finset.mem_filter.mp hx
-      exact ⟨j, hj, Finset.mem_filter.mpr ⟨hxs, hex⟩⟩
+      simp only [Finset.mem_filter] at hx
+      obtain ⟨hxs, j, hj, hex⟩ := hx
+      refine ⟨j, hj, ?_⟩
+      simp only [bad, Finset.mem_filter]
+      exact ⟨hxs, hex⟩
     _ = (H.card : ℝ) * (J : ℝ)^2 * B := by
       rw [hcard]
       ring

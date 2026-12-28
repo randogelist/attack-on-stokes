@@ -1,21 +1,23 @@
-# GL₂ scaled failures · BX84–BX92 · PreLean r2
+# GL₂ scaled failures · BX84–BX92 · PreLean r3
 
-This additive source overlay targets the narrow band estimate (77) in revision 12 of GL2_ScaledFailures_B-TIER.txt. It leaves the original five GL2ScaledFailures modules unchanged. Source preparation and static checks are the only evidence for these new declarations.
+This additive source overlay targets the narrow band estimate (77) in revision 12 of GL2_ScaledFailures_B-TIER.txt. It leaves the original five GL2ScaledFailures modules unchanged.
 
 ## Project target
 
 - Repository randogelist/attack-on-stokes, branch main
-- Source baseline 2c69091747df54896393811471ef08eff2ec7975
+- Source baseline e1c16b604314b1a65a5b92f2c5ae1815c6ddbd77
 - Package The_end_of_rh, Lean and Mathlib 4.33.0
 - Module TheEndOfRH.GL2ScaledFailuresR12.main
 - Worker target +TheEndOfRH.GL2ScaledFailuresR12.main:leanArts
 - Namespace R07GL2.Scaled.R12
 
-The ZIP is a source overlay at repository root. This is a complete replacement for the BX84–BX92 r1 candidate under GL2ScaledFailuresR12, keeping the five underlying GL2ScaledFailures modules unchanged. The separate Prefix file is a single-file alternative that imports Mathlib and the existing TheEndOfRH.GL2ScaledFailures.main. The separate Standalone file requires only Mathlib and stops at generic Routes. Use one representation of the new declarations in a given target.
+The ZIP is a source overlay at repository root. This is a complete replacement for BX84–BX92 r2 under GL2ScaledFailuresR12. The separate Prefix file is a single-file alternative that imports Mathlib and the existing TheEndOfRH.GL2ScaledFailures.main. The separate Standalone file requires only Mathlib and stops at generic Routes. Use one representation of the new declarations in a given target.
 
-## Revision 2
+## Revision 3
 
-The overlay contains 19 Lean modules, 2,366 source lines and 121 theorem declarations. The six additions are Zeros, Series, Absorption, Contour, Exclusion and Entry. The original generic statements remain available.
+The [Leaner 1 build of r2](https://github.com/randogelist/test/actions/runs/52347334594/job/161905846502) exited with code 1. Its sole Lean error occurred in the outer finite cover in `zeroGrid_union_bound` at Union.lean line 54. Lean synthesized a finite existential decision procedure while the original filter used classical decidability. The r3 proof simplifies membership in the existing filters on both sides, then transfers the same power and height witnesses. All theorem statements, hypotheses and imports are unchanged.
+
+The overlay contains 19 Lean modules, 2,369 source lines and 121 theorem declarations. The six modules added in r2 were Zeros, Series, Absorption, Contour, Exclusion and Entry.
 
 **Main new statement.** GL2_NATIVE_PROGRESSIONS_OF_NOT_BAND77 takes a positive fixed J, a NativeEuler input, MomentInput, DiskInput, and the existence of an allowed prime modulus in each sufficiently large window. If (77) fails, there are fixed positive c, a, C and C₀ and arbitrarily large U and R = 100 J² log U with |T(U)| ≥ c reference77(U). Write Q = exp R and H = Q exp(−C R/log R). In each such window there is at least one admissible modulus. At every admissible modulus with Q < q ≤ 2Q there is a set of at least H generators. Every generator in that set has frequency ≤ min(1,C₀/R) and squared residue order ≥ H and > Q^0.99. For every j from 1 through J its Gaussian sum has magnitude at least U^0.00000003, its squared residue character is nontrivial, and the corresponding twist has at least aR zeros with multiplicity at Re s ≥ 0.9333155 and |Im s| ≤ 2. Those J squared residue characters are pairwise distinct for that generator. The zero locations may differ across powers. The moment and disk estimates are assumptions.
 
@@ -57,6 +59,6 @@ The three scales are separate. The first uses R = U^(1/4000000). The second uses
 
 ## Evidence and outstanding work
 
-The modular import graph and generated representations undergo static inspection. No Lean compilation or kernel check has been performed on r2. The count of declarations includes private theorems.
+The modular import graph and generated representations undergo static inspection. The count of declarations includes private theorems. A separate native result for r3 is required to establish compilation.
 
-WX01 and WX03 are still open. Neither (182) nor the three alternative tests is proved by this package. The fixed slope does not supply the unbounded orders required by (41). No new worker request, compilation result, certification, or database admission is associated with this revision.
+WX01 and WX03 are still open. Neither (182) nor the three alternative tests is proved by this package. The fixed slope does not supply the unbounded orders required by (41).
