@@ -1,0 +1,19 @@
+name = "so3transfer_oma"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["SO3TransferOMA"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "OMAStatements"
+globs = ["OMAStatements.+"]
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+[[lean_lib]]
+name = "SO3TransferOMA"
+globs = ["SO3TransferOMA.+"]
