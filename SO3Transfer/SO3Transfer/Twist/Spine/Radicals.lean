@@ -90,27 +90,30 @@ theorem finite_prime_power_roots (K : IntermediateField ℚ ℂ) [FiniteDimensio
     have e := hs p σ
     rw [hz, zero_pow hn.ne'] at e
     exact hp0 p e.symm
+  -- Any one embedding provides a common denominator for all profiles.
+  -- Keep it at the same AlgHom type as the variable embedding σ.
+  obtain ⟨τ⟩ : Nonempty (K →ₐ[ℚ] ℂ) := ⟨K.val⟩
   let ratios : S → (K →ₐ[ℚ] ℂ) → ↥(Polynomial.nthRootsFinset n (1 : ℂ)) :=
-    fun p σ => ⟨σ (x p) / K.val (x p), by
+    fun p σ => ⟨σ (x p) / τ (x p), by
       apply (Polynomial.mem_nthRootsFinset hn (1 : ℂ)).mpr
-      rw [div_pow, hs p σ, hs p K.val, div_self (hp0 p)]⟩
+      rw [div_pow, hs p σ, hs p τ, div_self (hp0 p)]⟩
   have hinj : Function.Injective ratios := by
     intro p q e
     have same (σ : K →ₐ[ℚ] ℂ) :
-        σ (x p / x q) = K.val (x p) / K.val (x q) := by
-      have h : σ (x p) / K.val (x p) = σ (x q) / K.val (x q) :=
+        σ (x p / x q) = τ (x p) / τ (x q) := by
+      have h : σ (x p) / τ (x p) = σ (x q) / τ (x q) :=
         congrArg Subtype.val (congrFun e σ)
-      rw [map_div₀, div_eq_div_iff (hnz q σ) (hnz q K.val)]
-      rw [div_eq_div_iff (hnz p K.val) (hnz q K.val)] at h
-      exact h.trans (mul_comm _ _)
+      rw [map_div₀]
+      apply (div_eq_div_iff (hnz q σ) (hnz q τ)).mpr
+      exact ((div_eq_div_iff (hnz p τ) (hnz q τ)).mp h).trans (mul_comm _ _)
     obtain ⟨r, hr⟩ := rational_of_constant_embeddings (K := K) (x p / x q) _ same
     apply Subtype.ext
     by_contra hne
     apply ha
     apply ratio_forces_divisibility p.property.1 q.property.1 hne r
     apply (algebraMap ℚ ℂ).injective
-    rw [map_pow, hr, div_pow, hs p K.val, hs q K.val, map_div₀,
-      map_zpow₀, map_zpow₀, map_natCast, map_natCast]
+    rw [map_pow, hr, div_pow, hs p τ, hs q τ]
+    simp only [map_div₀, map_zpow₀, map_natCast]
   exact Set.finite_coe_iff.mp (Finite.of_injective ratios hinj)
 
 end SO3Transfer.Twist
