@@ -131,7 +131,7 @@ theorem Geometry.read (p : a.Geometry) (hs : 0 < s)
       =ᵐ[a.σ] a.sizeAt j f := by
     filter_upwards [p.zero f,a.low_ae hf] with x hz hlo
     by_cases h : x ∈ a.shell s
-    · rw [indicator_of_mem h,one_mul]
+    · simp only [indicator_of_mem h,one_mul]
     · have hzero : f.val x = 0 := by
         rcases (abs_nonneg (a.ω x)).eq_or_lt with heq | hp
         · exact hz heq.symm

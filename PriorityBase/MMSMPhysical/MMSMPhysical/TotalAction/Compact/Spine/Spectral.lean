@@ -222,10 +222,12 @@ theorem remainder (p : ℕ) (b : ℝ) (f : H) :
   rw [moment, lowMoment, ← integral_sub (c.integrable p f) ((c.integrable p f).indicator hs)]
   apply integral_congr_ae
   refine Filter.Eventually.of_forall fun r => ?_
+  change |r| ^ p - ({t : ℝ | |t| ≤ b} : Set ℝ).indicator (fun t => |t| ^ p) r =
+    ({t : ℝ | b < |t|} : Set ℝ).indicator (fun t => |t| ^ p) r
   rcases le_or_gt |r| b with hr | hr
-  · rw [indicator_of_mem (show r ∈ {r : ℝ | |r| ≤ b} from hr),
+  · simp only [indicator_of_mem (show r ∈ {r : ℝ | |r| ≤ b} from hr),
       indicator_of_notMem (show r ∉ {r : ℝ | b < |r|} from hr.not_gt), sub_self]
-  · rw [indicator_of_notMem (show r ∉ {r : ℝ | |r| ≤ b} from hr.not_ge),
+  · simp only [indicator_of_notMem (show r ∉ {r : ℝ | |r| ≤ b} from hr.not_ge),
       indicator_of_mem (show r ∈ {r : ℝ | b < |r|} from hr), sub_zero]
 
 /-- Pointwise tail estimate. There is just one multiplier for each p,b. -/

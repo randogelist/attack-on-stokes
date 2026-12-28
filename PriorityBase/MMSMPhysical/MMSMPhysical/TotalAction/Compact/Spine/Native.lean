@@ -43,12 +43,12 @@ theorem PathOn.restrict {D : Model V} {d : ℕ} {ν : ℝ} {τ : ℝ≥0∞}
     rw [he t h]
     exact hw t h
   · intro φ hφ
-    exact (x.cont φ hφ).congr (fun t h => by rw [he t h])
+    exact (x.cont φ hφ).congr (fun t h => by simp only [he t h])
   · intro φ hφ t h
     rw [he t (Ioo_subset_Icc_self h)]
     apply (x.law φ hφ t h).congr_of_eventuallyEq
     filter_upwards [Ioo_mem_nhds h.1 h.2] with s hs
-    rw [he s (Ioo_subset_Icc_self hs)]
+    simp only [he s (Ioo_subset_Icc_self hs)]
 
 end Restrict
 

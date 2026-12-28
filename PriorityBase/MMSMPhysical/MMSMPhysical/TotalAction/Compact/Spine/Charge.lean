@@ -109,10 +109,9 @@ theorem charge_deriv (w : Readings D d ν T u e R) {r : ℝ} (hr : r ∈ Ioo (0 
   apply hasDerivAt_iff_tendsto_slope_zero.mpr
   apply h.congr'
   filter_upwards [hin] with δ hδ
-  rw [w.charge (r+δ) (Ioo_subset_Icc_self hδ),w.charge r (Ioo_subset_Icc_self hr),
+  simp only [w.charge (r+δ) (Ioo_subset_Icc_self hδ),w.charge r (Ioo_subset_Icc_self hr),
     D.spec.polar,smul_eq_mul,inner_add_left,inner_sub_left,velocitySlope,
-    real_inner_smul_right,real_inner_smul_right]
-  unfold A
+    real_inner_smul_right,A]
   ring
 
 end Readings

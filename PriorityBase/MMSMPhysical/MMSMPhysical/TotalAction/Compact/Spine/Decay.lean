@@ -116,8 +116,7 @@ private theorem Geometry.decay_cancel (p : a.Geometry) (f : ↥(a.core)) :
   · simp only [sizeAt,hz he.symm,norm_zero,mul_zero,add_zero]
   · have hx : x ∈ {y | 0 < |a.ω y|} := hp
     have ht : 0 < 1 + |a.ω x| ^ (d+1) := by positivity
-    rw [decayWeight,indicator_of_mem hx]
-    simp only [sizeAt,pow_zero,one_mul]
+    simp only [decayWeight,indicator_of_mem hx,sizeAt,pow_zero,one_mul]
     rw [show ‖f.val x‖ + |a.ω x| ^ (d+1) * ‖f.val x‖ =
       (1 + |a.ω x| ^ (d+1)) * ‖f.val x‖ by rw [add_mul,one_mul],
       ← mul_assoc,inv_mul_cancel₀ ht.ne',one_mul]
