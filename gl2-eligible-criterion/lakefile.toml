@@ -1,0 +1,12 @@
+name = "GL2EligibleCriterion"
+version = "0.1.0"
+defaultTargets = ["GL2EligibleCriterion"]
+fixedToolchain = true
+
+[[require]]
+name = "GL2FixedGap"
+path = "../gl2-fixed-gap"
+
+[[lean_lib]]
+name = "GL2EligibleCriterion"
+globs = ["GL2EligibleCriterion", "GL2EligibleCriterion.+"]
