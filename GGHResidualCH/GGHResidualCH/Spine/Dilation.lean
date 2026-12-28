@@ -153,10 +153,10 @@ private theorem mix_energy (b : ℝ) {r : ℝ → Z} (hr : ContinuousOn r unitTi
       ∫ x in (0:ℝ)..1, 2 * (E x + b^2 * O x) := by
     apply intervalIntegral.integral_congr
     intro x _
-    unfold F E O
-    rw [mix_reflect]
-    change ‖evenPart r x + b • oddPart r x‖^2 + ‖evenPart r x - b • oddPart r x‖^2 = _
-    rw [parallelogram_law_with_norm ℝ, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    change ‖evenPart r x + b • oddPart r x‖^2 + ‖mixParts b r (1-x)‖^2 =
+      2 * (‖evenPart r x‖^2 + b^2 * ‖oddPart r x‖^2)
+    rw [mix_reflect b r x, parallelogram_law_with_norm ℝ, norm_smul,
+      mul_pow, Real.norm_eq_abs, sq_abs]
   rw [intervalIntegral.integral_add hi hj, intervalIntegral.integral_comp_sub_left F 1,
       sub_self, sub_zero, intervalIntegral.integral_const_mul,
       intervalIntegral.integral_add hk (hl.const_mul (b^2)), intervalIntegral.integral_const_mul] at hpair

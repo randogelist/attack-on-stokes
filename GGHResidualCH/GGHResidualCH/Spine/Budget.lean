@@ -37,7 +37,8 @@ private theorem scale_bound (h l q : Z) {f : Fn} (hf : Seed f) {c : ℝ}
     (he : ∀ t ∈ unitTimes, envelope h l q f t ≤ M) :
     budget (force h l q c f) ≤ c*M := by
   have cont : Continuous (force h l q c f) :=
-    fun t => (force_analytic h l q c hf t (mem_univ t)).continuousAt
+    continuous_iff_continuousAt.mpr fun t =>
+      (force_analytic h l q c hf t (mem_univ t)).continuousAt
   apply budget_bound cont (mul_nonneg hc.le hm)
   intro t ht
   rw [force_scale]
@@ -60,7 +61,8 @@ theorem bx06 (h l q : Z) {S : Set Fn} (hu : ¬ S.Countable)
   have cover : S ⊆ ⋃ n, U n := by
     intro f hf
     have hc (x y z : Z) : Continuous (force x y z 1 f) :=
-      fun t => (force_analytic x y z 1 (hs f hf) t (mem_univ _)).continuousAt
+      continuous_iff_continuousAt.mpr fun t =>
+        (force_analytic x y z 1 (hs f hf) t (mem_univ t)).continuousAt
     have hcont : Continuous (envelope h l q f) :=
       (hc h l 0).norm.add (hc 0 0 q).norm
     have hk : IsCompact unitTimes := isCompact_Icc

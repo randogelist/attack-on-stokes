@@ -136,7 +136,8 @@ theorem bx02_budget {h : Z} (hh : h ≠ 0) (l q : Z)
       rw [hzero]
       simp [amp]
   obtain ⟨t, ht, hne⟩ := nz
-  have hcont : Continuous r := fun x => (hr x (mem_univ x)).continuousAt
+  have hcont : Continuous r :=
+    continuous_iff_continuousAt.mpr fun x => (hr x (mem_univ x)).continuousAt
   unfold budget
   apply Real.sqrt_pos.mpr
   exact intervalIntegral.integral_pos zero_lt_one (hcont.norm.pow 2).continuousOn
