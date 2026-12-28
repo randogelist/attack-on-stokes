@@ -62,11 +62,11 @@ theorem assembled_matches (L : X.LocalSteps) :
   lifts a n t i v ht hn hi := by
     change X.Lift a n t i v ↔ _
     unfold Lift
-    rw [clean_allowed hi, and_iff_right ht, and_iff_right hn]
+    rw [clean_allowed hi]
+    exact ⟨fun h => h.2.2, fun h => ⟨ht, hn, h⟩⟩
   action a n t i v _ _ _ hv := by
     change X.Lift a n t i v at hv
-    change X.chart.cost X.ν v.b v = _
-    rw [hv.tag]
+    exact congrArg (fun b => X.chart.cost X.ν b v) hv.tag
 
 variable [CompleteSpace H] (R : X.LinearTheory)
 

@@ -103,9 +103,10 @@ def point (x : ℝ) : Z := B (v (projIcc s t hst x)) (w (projIcc s t hst x))
 
 theorem point_bound (x : ℝ) : ‖point B hst v w x‖ ≤ ‖B‖ * ‖v‖ * ‖w‖ := by
   let y := projIcc s t hst x
+  have hB : 0 ≤ ‖B‖ := by positivity
   exact (B.le_opNorm₂ (v y) (w y)).trans
-    (mul_le_mul (mul_le_mul_of_nonneg_left (v.norm_coe_le_norm y) (norm_nonneg _))
-      (w.norm_coe_le_norm y) (norm_nonneg _) (by positivity))
+    (mul_le_mul (mul_le_mul_of_nonneg_left (v.norm_coe_le_norm y) hB)
+      (w.norm_coe_le_norm y) (norm_nonneg (w y)) (mul_nonneg hB (norm_nonneg v)))
 
 theorem point_mem : MemLp (point B hst v w) 2 (volume.restrict (Ioc s t)) := by
   have h : Continuous (point B hst v w) := by
@@ -153,17 +154,18 @@ theorem coe_bilinear :
 theorem convection {K : ℝ} (hK : ‖B‖ ≤ K) :
     ‖bilinear B hst v w‖ ≤ K * Real.sqrt (t-s) * ‖v‖ * ‖w‖ := by
   let g := bilinear B hst v w
-  have hk := (norm_nonneg _).trans hK
+  have hB : 0 ≤ ‖B‖ := by positivity
+  have hk : 0 ≤ K := hB.trans hK
   have hu : (∫ x in s..t, ‖g x‖^2) ≤ ∫ _x in s..t, (K * ‖v‖ * ‖w‖)^2 := by
     rw [intervalIntegral.integral_of_le hst, intervalIntegral.integral_of_le hst]
     apply setIntegral_mono_ae_restrict (load_integrable hst g).1
       (integrable_const _)
     filter_upwards [coe_bilinear B hst v w] with x hx
-    apply pow_le_pow_left₀ (norm_nonneg _)
+    apply pow_le_pow_left₀ (norm_nonneg (g x))
     change ‖bilinear B hst v w x‖ ≤ _
     rw [hx]
     exact (point_bound B hst v w x).trans
-      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hK (norm_nonneg _)) (norm_nonneg _))
+      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hK (norm_nonneg v)) (norm_nonneg w))
   rw [intervalIntegral.integral_of_le hst, ← load_sq g, intervalIntegral.integral_const,
     smul_eq_mul] at hu
   have hr : 0 ≤ K * Real.sqrt (t-s) * ‖v‖ * ‖w‖ := by positivity
