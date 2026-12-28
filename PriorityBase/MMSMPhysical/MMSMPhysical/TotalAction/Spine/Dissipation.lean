@@ -136,8 +136,10 @@ theorem Segment.budget (s : Segment ν K L C₀ start finish)
       apply (le_div_iff₀ (by positivity : 0 < 2 * ν ^ 4)).mpr
       nlinarith only [hb, sq_nonneg (s.C L)]
     linarith only [hh]
-  rw [← s.atStart, ← s.atEnd, ← ENNReal.ofReal_add s.nonneg (by positivity)]
-  exact ENNReal.ofReal_le_ofReal ha
+  have hbound := ENNReal.ofReal_le_ofReal ha
+  rw [ENNReal.ofReal_add s.nonneg (by positivity : 0 ≤ C₀ ^ 2 / (2 * ν ^ 4)),
+    s.atEnd, s.atStart] at hbound
+  exact hbound
 
 /-- Scalar input at each strictly active positive time. No survival,
 infinite-horizon, or probability claim occurs among the fields. -/
