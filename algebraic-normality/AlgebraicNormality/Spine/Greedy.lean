@@ -72,14 +72,14 @@ theorem chooseSeparated (k : ℕ) (Q : Finset ℕ) (S : ℕ → Finset ℕ)
       rcases mem_insert.mp hp with he | hp'
       · subst p
         have hr' := (mem_insert.mp hr).resolve_left (Ne.symm hpr)
-        simpa only [if_pos (rfl : q = q), if_neg (Ne.symm hpr)] using hs r hr'
+        simpa [Ne.symm hpr] using hs r hr'
       · rcases mem_insert.mp hr with he | hr'
         · subst r
           have hrev : separated k (f p) i := by
             rcases hs p hp' with h | h
             · exact Or.inr h
             · exact Or.inl h
-          simpa only [if_neg hpr, if_pos (rfl : q = q)] using hrev
+          simpa [hpr] using hrev
         · simpa only [if_neg (hne p hp'), if_neg (hne r hr')] using hd p hp' r hr' hpr
 
 end AlgebraicNormality.Analytic
