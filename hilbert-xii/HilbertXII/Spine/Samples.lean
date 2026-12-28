@@ -17,7 +17,9 @@ theorem point_tendsto : Tendsto point atTop (𝓝[≠] (0 : ℂ)) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
   · have hr : Tendsto (fun n : ℕ => (n : ℝ)⁻¹) atTop (𝓝 0) :=
       tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
-    simpa only [point, Complex.ofReal_zero] using tendsto_ofReal_iff.mpr hr
+    change Tendsto (fun n : ℕ => (((n : ℝ)⁻¹ : ℝ) : ℂ)) atTop (𝓝 (0 : ℂ))
+    rw [← Complex.ofReal_zero]
+    exact tendsto_ofReal_iff.mpr hr
   · filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
     change point n ≠ 0
     simp [point, hn.ne']
