@@ -80,7 +80,7 @@ theorem fill (c : Calculus H) (f : H) (m : ℕ) :
     c.moment m f ≤ c.moment 0 f + c.moment (4*m) f := by
   unfold Calculus.moment
   rw [← integral_add (c.integrable 0 f) (c.integrable (4*m) f)]
-  apply integral_mono (c.integrable m f) ((c.integrable 0 f).add' (c.integrable (4*m) f))
+  apply integral_mono (c.integrable m f) ((c.integrable 0 f).add (c.integrable (4*m) f))
   intro r
   change |r| ^ m ≤ |r| ^ 0 + |r| ^ (4*m)
   rw [pow_zero]
