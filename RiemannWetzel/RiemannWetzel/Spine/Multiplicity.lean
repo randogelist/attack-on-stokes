@@ -155,7 +155,11 @@ theorem curve_reads {D : Spectrum} {b : Config} (hb : D.Box b) : D.Reads (D.curv
       · rw [if_neg (mt (hroot i).mpr hi)]
         refine Finset.sum_eq_zero ?_
         intro z hz
-        exact if_neg (fun h => hi (h ▸ hz))
+        have hne : z ≠ upperRoot b i := by
+          intro heq
+          rw [heq] at hz
+          exact hi hz
+        exact if_neg hne
 
 end RiemannWetzel.Spectrum
 end

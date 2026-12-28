@@ -91,7 +91,11 @@ theorem xi_reads (hx : D.XiExpansion) : D.Reads xi D.a := by
       · rw [if_neg (mt (hzeta i).mpr hi)]
         refine Finset.sum_eq_zero ?_
         intro z hz
-        exact if_neg (fun h => hi (h ▸ hz))
+        have hne : z ≠ D.rho i := by
+          intro heq
+          rw [heq] at hz
+          exact hi hz
+        exact if_neg hne
 
 theorem bx03 (hx : D.XiExpansion) : D.Identifies where
   actual := xi_at_rho hx
