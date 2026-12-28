@@ -1,0 +1,20 @@
+name = "GL2WienerIkehara"
+version = "0.1.0"
+defaultTargets = ["GL2WienerIkehara"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "KTheta6N"
+path = "../KTHETA_6N_ZETA5"
+
+[[require]]
+name = "TheEndOfRH"
+path = "../The_end_of_rh"
+
+[[lean_lib]]
+name = "GL2WienerIkehara"
+globs = ["GL2WienerIkehara", "GL2WienerIkehara.+"]
