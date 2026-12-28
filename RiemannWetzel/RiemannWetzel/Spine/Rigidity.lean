@@ -134,10 +134,10 @@ theorem cancel_tail {E f : Fn} (he : Admissible E) (hf : Admissible f)
   obtain ⟨w,p,q,c,d,hp,hq⟩ := ht f hf ha
   have hc := affine_exp_cancel f (fun z => p.eval (z^2) * pairedFactors w z) c
     hf.entire.continuous hf.nonzero hf.symmetry.1
-    (by intro z; rw [neg_sq, pairedFactors_neg]) hp
+    (by intro z; simp only [neg_sq, pairedFactors_neg]) hp
   have hd := affine_exp_cancel E (fun z => q.eval (z^2) * pairedFactors w z) d
     he.entire.continuous he.nonzero he.symmetry.1
-    (by intro z; rw [neg_sq, pairedFactors_neg]) hq
+    (by intro z; simp only [neg_sq, pairedFactors_neg]) hq
   simp only [hc, hd, zero_mul, Complex.exp_zero, mul_one] at hp hq
   refine ⟨p,q,?_⟩
   intro x hx

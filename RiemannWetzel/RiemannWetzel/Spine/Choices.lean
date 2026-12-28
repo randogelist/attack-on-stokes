@@ -115,9 +115,11 @@ theorem free_coordinate (hid : D.Identifies) (hu : (J U).Nonempty) :
         exact hroom _ (e x).property
       · simpa only [d, Function.update_of_ne hj] using h₀ j
     refine ⟨d,hd,?_⟩
+    change Function.invFun enc (coord (D.curve d)) = x
     rw [hcoord d hd, show d i = enc x from Function.update_self _ _ _]
     exact Function.leftInverse_invFun hen x
   · intro b c hb hc h
+    change Function.invFun enc (coord (D.curve b)) = Function.invFun enc (coord (D.curve c))
     rw [hcoord b hb, hcoord c hc, h]
 
 theorem block_data (hid : D.Identifies) (hu : (J U).Nonempty)

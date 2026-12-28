@@ -16,7 +16,7 @@ def monicPart (b : Config) (B : Finset ℕ) : ℝ[X] :=
   ∏ i ∈ B, (X + C (b i))
 
 def blockBase (D : Spectrum) (b : Config) (B : Finset ℕ) : Fn := fun s =>
-  (xi half * ∏' i : (↑B : Set ℕ)ᶜ, D.factor b s i) / ∏ i ∈ B, (D.den i : ℂ)
+  (xi half * ∏' i : ↥((↑B : Set ℕ)ᶜ), D.factor b s i) / ∏ i ∈ B, (D.den i : ℂ)
 
 def atSquare (P : ℝ[X]) (s : ℂ) : ℂ :=
   (P.map Complex.ofRealHom).eval ((s-half)^2)
@@ -38,8 +38,8 @@ theorem separate (hb : D.Box b) (B : Finset ℕ) (s : ℂ) :
 theorem same_blockBase (D : Spectrum) (h : ∀ i, i ∉ B → c i = b i) :
     D.blockBase c B = D.blockBase b B := by
   funext s
-  have he : (fun i : (↑B : Set ℕ)ᶜ => D.factor c s i) =
-      fun i : (↑B : Set ℕ)ᶜ => D.factor b s i := by
+  have he : (fun i : ↥((↑B : Set ℕ)ᶜ) => D.factor c s i) =
+      fun i : ↥((↑B : Set ℕ)ᶜ) => D.factor b s i := by
     funext i
     rw [factor, factor, h i i.property]
   unfold blockBase

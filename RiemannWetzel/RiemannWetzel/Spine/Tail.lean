@@ -51,7 +51,7 @@ theorem subproduct_ne (hb : D.Box b) (S : Set ℕ) (z : ℂ)
     tprod_one_add_ne_zero_of_summable hh ((D.factor_summable hb z).subtype S)
 
 theorem extract_block (hb : D.Box b) (B : Finset ℕ) (s : ℂ) :
-    D.curve b s = (xi half * ∏' i : (↑B : Set ℕ)ᶜ, D.factor b s i) *
+    D.curve b s = (xi half * ∏' i : ↥((↑B : Set ℕ)ᶜ), D.factor b s i) *
       ∏ i ∈ B, D.factor b s i := by
   have h := Multipliable.tprod_mul_tprod_compl (f := D.factor b s) (s := (↑B : Set ℕ))
     (subproduct hb _ s) (subproduct hb _ s)

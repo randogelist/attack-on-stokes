@@ -68,9 +68,9 @@ theorem quotient_estimate (hb : D.Box b) (hr : 1 ≤ r) (i : ℕ) :
 theorem quotient_majorant (hb : D.Box b) (hr : 1 ≤ r) (i : ℕ) :
     ‖D.quotient b r i - 1‖ ≤ 2 * (D.a i)⁻¹ := by
   apply (quotient_estimate hb hr i).trans
-  exact mul_le_mul_of_nonneg_left
-    (by simpa only [one_div] using one_div_le_one_div_of_le (D.a_pos i)
-      (le_add_of_nonneg_left (sq_nonneg r))) (by norm_num)
+  have ha : D.a i ≤ r^2 + D.a i := le_add_of_nonneg_left (sq_nonneg r)
+  refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+  simpa only [one_div] using one_div_le_one_div_of_le (D.a_pos i) ha
 
 private lemma one_add_diff (x : ℝ) : 1 + (x - 1) = x := by ring
 
