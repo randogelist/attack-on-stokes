@@ -113,7 +113,7 @@ theorem intersection (hs : ScaleSpec) (N : ℕ) :
       have hij := unique_child hs hi hj
       subst j
       change -(w n * num 3 i) + y ∈ level d (n+1) at hj
-      rwa [sub_eq_add_neg, add_comm]
+      rwa [sub_eq_add_neg, add_comm y]
   · rintro _ ⟨a, rfl⟩
     exact mem_iInter.mpr fun d => level_contains hs d N a
 
@@ -211,7 +211,7 @@ theorem fat (hs : ScaleSpec) : FatSpec := by
       rw [hausdorffMeasure_real, hv]
     have hn : (Measure.hausdorffMeasure ((1 : ℝ≥0) : ℝ)) (sumset 3) ≠ 0 := by
       rw [NNReal.coe_one, hh]
-      positivity
+      exact ENNReal.div_ne_zero.mpr ⟨three_ne_zero, ENNReal.ofNat_ne_top⟩
     have ht : (Measure.hausdorffMeasure ((1 : ℝ≥0) : ℝ)) (sumset 3) ≠ ∞ := by
       rw [NNReal.coe_one, hh]
       finiteness

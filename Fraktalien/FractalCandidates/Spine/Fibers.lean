@@ -64,7 +64,7 @@ theorem shadowAlphabet :
   · intro _ i j h
     rw [Real.dist_eq, shadowDigit, shadowDigit, ← mul_sub, abs_mul, abs_of_pos hp]
     apply le_mul_of_one_le_right hp.le
-    fin_cases i <;> fin_cases j <;> norm_num at h ⊢
+    fin_cases i <;> fin_cases j <;> first | exact (h rfl).elim | norm_num
   · intro _ i j
     rw [Real.dist_eq, shadowDigit, shadowDigit, ← mul_sub, abs_mul, abs_of_pos hp,
       mul_comm 2]
@@ -98,6 +98,7 @@ theorem shadow_code_eq_digits (hs : ScaleSpec) (a : ℕ → Fin 3) :
   rw [← h'.tsum_eq]
   unfold code
   refine tsum_congr fun i => ?_
+  change w i • shadowDigit (a i) = Real.sqrt 3 / 2 * (w i * ((a i).val : ℝ) - w i)
   rw [shadowDigit, smul_eq_mul]
   ring
 
