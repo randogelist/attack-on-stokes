@@ -30,7 +30,7 @@ theorem nonneg_halfplane {F : ℂ → ℂ}
   have hdiff : DifferentiableOn ℂ (fun z : ℂ => F (-z))
       (Metric.ball (-(c : ℂ)) (c - 1)) := by
     intro z hz
-    rw [Metric.mem_ball, dist_eq] at hz
+    rw [Metric.mem_ball, Complex.dist_eq] at hz
     have hlt := (Complex.re_le_norm _).trans_lt hz
     simp only [Complex.sub_re, Complex.neg_re, Complex.ofReal_re] at hlt
     have hs : 1 < (-z).re := by
@@ -48,7 +48,7 @@ theorem nonneg_halfplane {F : ℂ → ℂ}
     have heq : -(y : ℂ) - -(c : ℂ) = ((c - y : ℝ) : ℂ) := by
       rw [Complex.ofReal_sub]
       ring
-    rw [Metric.mem_ball, dist_eq, heq, Complex.norm_of_nonneg (sub_nonneg.mpr hyc.le)]
+    rw [Metric.mem_ball, Complex.dist_eq, heq, Complex.norm_of_nonneg (sub_nonneg.mpr hyc.le)]
     linarith
   simpa only [neg_neg] using hdiff.nonneg_of_iteratedDeriv_nonneg hsign hle hmem
 
