@@ -61,8 +61,10 @@ theorem reciprocal_sum : Summable (fun i : Occ => (‖w i‖ ^ 2)⁻¹) := by
 
 theorem paired_product (z : ℂ) : xi (half + z) = xi half * pairedFactors w z := by
   have hs : Summable (fun i : Occ => ‖-(z^2 / (w i)^2)‖) := by
-    simpa only [norm_neg, norm_div, norm_pow, div_eq_mul_inv] using
-      reciprocal_sum.mul_left (‖z‖^2)
+    -- Take norms before rewriting the resulting real quotient.
+    simp only [norm_neg, norm_div, norm_pow]
+    simp only [div_eq_mul_inv]
+    exact reciprocal_sum.mul_left (‖z‖^2)
   have hprod : Multipliable (fun i => atom i z) := by
     simpa only [atom, sub_eq_add_neg] using
       (multipliable_one_add_of_summable (f := fun i : Occ => -(z^2 / (w i)^2)) hs)
