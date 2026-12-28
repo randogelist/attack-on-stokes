@@ -64,7 +64,7 @@ theorem read_windows (a : Data i) :
 theorem compact (a : Data i) (t : ℝ) (ht : 0 < t)
     (hl : ENNReal.ofReal t < duration i ν a) :
     cost ν.val (duration i ν a) (Q i ν a) t < ⊤ := by
-  obtain ⟨B,hB,h⟩ := (pw.nativeFlows i ν).compact_charge a t ht hl
+  obtain ⟨B,hB,h⟩ := (pw.nativeFlows i ν).compact_charge a t ht.le hl
   refine cost_finite ν.property t (b := B ^ 2)
     (lt_top_iff_ne_top.mpr (ENNReal.pow_ne_top hB.ne)) ?_
   intro r hr
