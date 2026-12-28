@@ -1,11 +1,15 @@
-# CX_LIOUVILLE to SCB · PreLean r1
+# CX_LIOUVILLE to SCB · PreLean r2
 
 Branch main · 28 December 2026  
-Native source baseline in randogelist/attack-on-stokes at `28c0815a4bf50a8150c2e62e3950ab6d5495770d`  
+Native source baseline in randogelist/attack-on-stokes at `8b188427345bd56bab853c4d7931cfd50d2cbd67`  
 Module `Ramanujanse.T3Liouville.Converse.WorkCheck`  
 Namespace `T3Liouville.Converse`
 
-**Prepared source only.** No Lean run, worker submission or certification for this package.
+**PreLean r2.** Source candidate pending native verification. In the r1 build
+[on Leaner 7](https://github.com/randogelist/test/actions/runs/52361517153/job/161954529897),
+Lean treated the adjacent closing brackets in `fast_record` as one token.
+The cancellation and the endpoint substitution in `prefix_right` now have
+separate named equalities. The statements and hypotheses are unchanged.
 The existing R08–R09 equivalence is an imported result. WX01 remains open.
 The target is the implication at the same fixed positive viscosity, with the original
 quantifiers on the datum, drift parameters and cutoff sequence.

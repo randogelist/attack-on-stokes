@@ -21,7 +21,9 @@ theorem prefix_right {f : ℝ → ℝ} (hf : ContinuousOn f (Ici 0)) {t : ℝ} (
       (fun x => le_max_right _ _)
   have h : HasDerivWithinAt (prefixCost f₀) (f₀ t) (Ici 0) t :=
     (hc.integral_hasStrictDerivAt 0 t).hasDerivAt.hasDerivWithinAt
-  rw [show f₀ t = f t by simp only [f₀, max_eq_left ht]] at h
+  have hval : f₀ t = f t := by
+    simp only [f₀, max_eq_left ht]
+  rw [hval] at h
   refine h.congr_of_mem ?_ ht
   intro b hb
   have he : EqOn f f₀ (uIcc 0 b) := by

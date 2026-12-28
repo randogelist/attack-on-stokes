@@ -155,8 +155,9 @@ theorem fast_record (P : RecordCore T g F) {a b : ℝ} (ha : a ∈ Ico (0 : ℝ)
   · obtain ⟨d, hd, hgd⟩ := hJd s ⟨hs0, hs.2⟩
     have hf : HasDerivAt f (F s * g s - k * d) s := by
       have h := ((P.g_deriv s hs').log hgs.ne').sub (hd.const_mul k)
-      rw [show F s * g s ^ 2 / g s = F s * g s by
-        rw [sq, ← mul_assoc, mul_div_cancel_right₀ _ hgs.ne']] at h
+      have hcancel : F s * g s ^ 2 / g s = F s * g s := by
+        rw [sq, ← mul_assoc, mul_div_cancel_right₀ _ hgs.ne']
+      rw [hcancel] at h
       exact h
     have hn : 0 ≤ F s * g s - k * d := by
       apply neg_nonpos.mp
