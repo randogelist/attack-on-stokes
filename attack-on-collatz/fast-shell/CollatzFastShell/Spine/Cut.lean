@@ -36,7 +36,9 @@ theorem room_exists {N x : ℕ} (p : 0 < x) (q : x < N) : ∃ b, Room N x b := b
 theorem Room.lt {N x b : ℕ} (a : Room N x b) : x < N := by
   have h : 0 < (2:ℕ)^b := by positivity
   have lo : x ≤ 2^b*x := by
-    simpa only [one_mul] using Nat.mul_le_mul_right x (Nat.succ_le_of_lt h)
+    calc
+      x = 1*x := (Nat.one_mul x).symm
+      _ ≤ 2^b*x := Nat.mul_le_mul_right x (by omega)
   exact lo.trans_lt a.fits
 
 theorem Room.anti {N x y b c : ℕ} (a : Room N x b)
@@ -59,8 +61,7 @@ theorem spare_eq {N x b : ℕ} (a : Room N x b) (f : ℕ) :
       simp [spare, h]
     | succ b =>
       have u := room_step.mp a
-      rw [spare, if_neg (not_le_of_gt u.lt), ih u]
-      omega
+      simp only [spare, if_neg (not_le_of_gt u.lt), ih u] <;> omega
 
 def Batch (N : ℕ) (P : ℕ → Prop) (w : ℝ) (S : Finset ℕ) (c p : ℕ) : Prop :=
   w ≤ (S.card : ℝ) ∧ c+p ≤ 6*S.card ∧
