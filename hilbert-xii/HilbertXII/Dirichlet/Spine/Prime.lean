@@ -110,8 +110,9 @@ private theorem continue_pair {w : ℕ → ℂ} {R : ℂ → ℂ} {m : ℂ} (h :
     have hh : AnalyticAt ℂ (fun _ : ℂ => (h : ℂ)) 1 := analyticAt_const
     have hm : AnalyticAt ℂ (fun _ : ℂ => m * logTwo) 1 := analyticAt_const
     exact (hh.mul normalizer_analytic).mul ((hr.sub hrd).add hm)
-  · rw [hd1, sub_self, zero_add, normalizer_one]
-    field_simp [logTwo_ne]
+  · change (h : ℂ) * normalizer 1 * (R 1 - R (d 1) + m * logTwo) = (h : ℂ) * m
+    rw [hd1, sub_self, zero_add, normalizer_one, mul_assoc (h : ℂ),
+      mul_comm m logTwo, inv_mul_cancel_left₀ logTwo_ne]
   · filter_upwards [he, ht.eventually he] with s h1 h2 hs
     have hds : 1 < (d s).re := by
       unfold d
@@ -137,7 +138,11 @@ theorem boundary_of_fast {σ : ℕ → G} (law : A.PrimeLaw σ)
   · rw [hadd]
     exact (law.class_abs f hf s hs).add (he s)
   · have hsum : Summable (fun p => (w p - (f ∘ σ) p) / (A.Q p : ℂ)) := by
-      simpa only [term, Complex.cpow_one, Function.comp_apply, e] using he 1
+      have hterm : A.term e 1 = fun p => (w p - (f ∘ σ) p) / (A.Q p : ℂ) := by
+        funext p
+        simp only [term, Complex.cpow_one, Function.comp_apply, e]
+      rw [← hterm]
+      exact he 1
     have ht := (A.ordinary_limit hb (law.moving_mean f hf) hsum).const_mul (h : ℂ)
     rwa [mul_comm (avg f) logTwo, inv_mul_cancel_left₀ logTwo_ne] at ht
   · obtain ⟨R, hr, hR⟩ := law.log_expansion f hf
@@ -165,8 +170,11 @@ theorem not_summable_prime {h : ℕ} {b w : ℕ → ℂ} {z : ℂ}
     ¬ Summable (fun p => w p / (A.Q p : ℂ)) := by
   intro hs
   have hu : Tendsto (A.moving (fun _ => 0)) atTop (𝓝 0) := by
-    have ht : Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 0) := tendsto_const_nhds
-    simpa [moving] using ht
+    have hzero : A.moving (fun _ => 0) = fun _ : ℕ => (0 : ℂ) := by
+      funext X
+      simp [moving]
+    rw [hzero]
+    exact tendsto_const_nhds
   have he : Summable (fun p => (w p - 0) / (A.Q p : ℂ)) := by simpa using hs
   have ht := (A.ordinary_limit hb hu he).const_mul (h : ℂ)
   rw [mul_zero, mul_zero] at ht
