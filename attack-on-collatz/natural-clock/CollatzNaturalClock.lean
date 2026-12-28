@@ -1,1 +1,2 @@
 import CollatzNaturalClock.Project
+import CollatzNaturalClock.NaturalClosure.main
