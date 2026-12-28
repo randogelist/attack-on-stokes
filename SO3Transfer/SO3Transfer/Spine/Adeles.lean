@@ -107,7 +107,7 @@ theorem finite_charts (F : Family) (hi : Invariant F)
     rw [hx]
     apply ContinuousMap.ext
     intro R
-    simpa only [mul_inv_cancel_left] using hi γ y (γ.realPart.g⁻¹ * R)
+    simpa only [shift_apply, mul_inv_cancel_left] using hi γ y (γ.realPart.g⁻¹ * R)
 
 theorem charts_preserve_sum (F : Family) {S : Set C(Rot, ℂ)}
     (hs : S ⊆ Set.range F)
