@@ -86,7 +86,8 @@ theorem finite_prime_squares (K : IntermediateField ℚ ℂ) [FiniteDimensional 
     apply Subtype.ext
     apply prime_eq_of_product_rat p.property.1 q.property.1 r
     change (algebraMap ℚ ℂ r)^2 = (p.val : ℂ) * (q.val : ℂ)
-    rw [hr, mul_pow, hs p K.val, hs q K.val]
+    rw [hr, mul_pow]
+    exact congrArg₂ (fun a b : ℂ => a * b) (hs p K.val) (hs q K.val)
   exact Set.finite_coe_iff.mp (Finite.of_injective sign hinj)
 
 /-- The scalars preserving a finite rational space form a field.
