@@ -7,6 +7,18 @@ open CollatzNaturalClock.BX106
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
+private theorem cube_factor (x t : ℕ) (ht : x+1 = 3*t) :
+    ∃ q : ℕ, q%3 = 1 ∧ x^3+1 = (x+1)*(3*q) := by
+  cases t with
+  | zero => exact False.elim (Nat.succ_ne_zero x ht)
+  | succ u =>
+    have he : x = 3*u+2 :=
+      Nat.add_right_cancel (show x+1 = 3*u+2+1 from ht.trans (Nat.mul_succ 3 u))
+    refine ⟨1 + 3*(u*(u+1)), ?_, ?_⟩
+    · rw [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (by decide : 1 < 3)]
+    · rw [he]
+      ring
+
 /-- Cubing lifts −1 by exactly one ternary digit and preserves the
     leading unit of the quotient. -/
 theorem minus_lift (j : ℕ) :
@@ -20,21 +32,9 @@ theorem minus_lift (j : ℕ) :
     have ht : x+1 = 3*t := by
       unfold x t
       rw [he,pow_succ' (3:ℕ) j,mul_assoc]
-    have hpos : 1 ≤ t := by omega
-    have hle : x ≤ 3*t^2 := by
-      have hh := Nat.mul_le_mul_right t hpos
-      rw [one_mul,← pow_two] at hh
-      omega
-    let q := 3*t^2 - x
-    have hq : q%3=1 := by unfold q; omega
-    have hq' : 3*q + 3*x = (x+1)^2 := by
-      rw [← mul_add, show q+x = 3*t^2 from Nat.sub_add_cancel hle,ht]
-      ring
-    have hx : x^3+1 = (x+1)*(3*q) := by
-      have hh := congrArg (fun y : ℕ => (x+1)*y) hq'
-      linarith only [hh]
+    obtain ⟨q,hq,hx⟩ := cube_factor x t ht
     refine ⟨b*q,?_,?_⟩
-    · rw [Nat.mul_mod,hb,hq] <;> rfl
+    · rw [Nat.mul_mod,hb,hq]
     · rw [pow_succ (3:ℕ) j,pow_mul (2:ℕ)]
       change x^3+1 = 3^(j+1+1)*(b*q)
       change x+1 = 3^(j+1)*b at he
@@ -44,7 +44,7 @@ theorem minus_lift (j : ℕ) :
 private theorem four_mod (s : ℕ) : (4:ℕ)^s % 3 = 1 := by
   induction s with
   | zero => rfl
-  | succ s ih => rw [pow_succ,Nat.mul_mod,ih] <;> rfl
+  | succ s ih => rw [pow_succ,Nat.mul_mod,ih]
 
 /-- Compare the two exponents after undoing 2s consecutive odd inputs.
     The reverse site is 4^s b − 1 when 2^e+1 = 3^(2s) b. -/
@@ -55,7 +55,7 @@ theorem extra_digit {s j : ℕ} (hj : 2*s = j+1) :
   obtain ⟨c,hc,hf⟩ := minus_lift (j+1)
   constructor
   · refine ⟨b,by rw [hj,he],?_⟩
-    have ht : (4^s*b)%3 = 1 := by rw [Nat.mul_mod,four_mod,hb] <;> rfl
+    have ht : (4^s*b)%3 = 1 := by rw [Nat.mul_mod,four_mod,hb]
     omega
   · refine ⟨3*c,?_,?_⟩
     · rw [hj,hf,pow_succ (3:ℕ) (j+1),mul_assoc]
