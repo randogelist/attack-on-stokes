@@ -38,7 +38,8 @@ theorem compare_data {a' : S} (hv : X.Lift a n t i v) (hw : X.Lift a' n s j w) (
     have hgi : IntervalIntegrable g volume 0 x := hg.mono_set (by
       rw [uIcc_of_le hx.1, uIcc_of_le (horizon_pos n).le]
       exact Icc_subset_Icc le_rfl hxn)
-    have hfi := (hf.mul (v.contGap w)).intervalIntegrable (0:ℝ) x
+    have hfi : IntervalIntegrable (fun y => f y * v.gap w y) volume 0 x :=
+      (hf.mul (v.contGap w)).intervalIntegrable _ _
     have hle := hu.le (show x ∈ Icc 0 s from ⟨hx.1, hxs⟩) ((hgi.const_mul F.C).add hfi)
     have hi : v.gap w x ≤ v.gap w 0 + ∫ y in (0:ℝ)..x, F.C * g y + f y * v.gap w y := by
       apply hle
@@ -60,9 +61,12 @@ theorem compare_data {a' : S} (hv : X.Lift a n t i v) (hw : X.Lift a' n s j w) (
   have hle := integral_gronwall hf (v.contGap w) hn hb.1 hineq
   have hm := prefix_mono hf hn hb.1 (hb.2.trans hst)
   have ht : (∫ x in (0:ℝ)..t, f x) = F.C * (t + v.energy) := by
+    have hone : IntervalIntegrable (fun _ : ℝ => (1 : ℝ)) volume 0 t :=
+      intervalIntegrable_const
+    have hy : IntervalIntegrable v.Y volume 0 t := v.contY.intervalIntegrable _ _
     unfold f Trace.energy
-    rw [hv.tag, intervalIntegral.integral_const_mul, intervalIntegral.integral_add
-      intervalIntegrable_const (v.contY.intervalIntegrable _ _), intervalIntegral.integral_const,
+    rw [hv.tag, intervalIntegral.integral_const_mul, intervalIntegral.integral_add hone hy,
+      intervalIntegral.integral_const,
       smul_eq_mul, sub_zero, mul_one]
   exact hle.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (hm.trans_eq ht))
     (add_nonneg (sq_nonneg _) (mul_nonneg F.Cpos.le (intervalIntegral.integral_nonneg (horizon_pos n).le

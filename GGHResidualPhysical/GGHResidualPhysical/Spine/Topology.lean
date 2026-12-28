@@ -57,7 +57,7 @@ theorem energy_cap {d : ℝ} (hv : v.b = t) (hw : w.b = t)
     (h : ∀ x ∈ Icc 0 t, v.gap w x ≤ d) : w.energy ≤ energyCap v t d := by
   have ht := v.pos.le.trans_eq hv
   let c := 2 * Real.sqrt v.peak * Real.sqrt d + d
-  have hi := v.contY.intervalIntegrable (0:ℝ) t
+  have hi : IntervalIntegrable v.Y volume 0 t := v.contY.intervalIntegrable _ _
   have hj : IntervalIntegrable (fun _ => c) volume 0 t := intervalIntegrable_const
   have hu : (∫ x in (0:ℝ)..t, w.Y x) ≤ ∫ x in (0:ℝ)..t, v.Y x + c := by
     apply intervalIntegral.integral_mono_on ht (w.contY.intervalIntegrable _ _) (hi.add hj)

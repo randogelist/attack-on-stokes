@@ -31,7 +31,7 @@ theorem force_mem (n : ℕ) (i : Option (ℝ → Z)) :
         ((hir.add hi').smul (1/2:ℝ)).add (((hir.sub hi').smul (1/2:ℝ)).smul T⁻¹)
       simp only [windowForce, clean, if_pos h, prescribed]
       change IntervalIntegrable (fun x => g (x / T)) volume 0 T
-      simpa only [zero_div, one_div, inv_inv, div_eq_mul_inv, one_mul] using
+      simpa only [div_eq_mul_inv, inv_inv, zero_mul, one_mul] using
         hu.comp_mul_right (c := T⁻¹)
     · simp only [windowForce, clean, if_neg h, prescribed]
       exact intervalIntegrable_const

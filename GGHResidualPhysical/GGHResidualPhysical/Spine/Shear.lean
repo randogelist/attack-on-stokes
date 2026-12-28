@@ -11,7 +11,8 @@ namespace Lattice
 variable {d : ℕ}
 
 theorem wave_add (k l : Mode d) : wave (k+l) = wave k + wave l := by
-  ext j <;> simp [wave, freq, mul_add]
+  ext j
+  simp [wave, freq, mul_add]
 
 /-- Every advecting mode is perpendicular to both output frequencies in
 the two-mode shear. The proof uses the same complex convolution as BX02. -/
@@ -36,7 +37,8 @@ theorem shear_B_zero {u : Series d} {e : Mode d}
         rw [hkl, wave_add, inner_add_left, ht l, add_zero]
       rw [fourierTerm, hz, mul_zero, zero_smul]
     · exact (hk ((sub_eq_iff_eq_add.mp he).trans (neg_add_cancel l))).elim
-  rw [B, if_neg hk, show fourierTerm u u k = 0 from funext hterm, tsum_zero, map_zero]
+  have hz : fourierTerm u u k = (fun _ => (0 : Coeff d)) := funext hterm
+  rw [B, if_neg hk, hz, tsum_zero, map_zero]
 
 end Lattice
 
@@ -45,7 +47,7 @@ variable {S H W Z : Type} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
 
 namespace Scale
-open Lattice
+open GGHResidualPhysical.Lattice
 variable {d m : ℕ} {X : Scale S H W Z}
 
 /-- A Fourier coefficient description of the first smooth transverse mode.
