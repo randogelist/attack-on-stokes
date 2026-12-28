@@ -59,7 +59,9 @@ private theorem variation_scale {k D V u w : ℕ} (A : ℕ)
 theorem control_of_estimates (h : Estimates) : Control := by
   obtain ⟨B,C,D,J,hC,hs,hp,hv⟩ := h
   let K := J + 2*C^2 + D
-  have hJ : J ≤ K := by unfold K; omega
+  have hJ : J ≤ K := (Nat.le_add_right J (2*C^2)).trans (Nat.le_add_right _ D)
+  have hC₂ : 2*C^2 ≤ K := (Nat.le_add_left (2*C^2) J).trans (Nat.le_add_right _ D)
+  have hD : D ≤ K := Nat.le_add_left D (J + 2*C^2)
   obtain ⟨v,hv₀,hf⟩ := fair_anchor (hs K hJ)
   obtain ⟨e,he,hmod⟩ := anchor_power v (2*K) (32*cap B) hv₀
   obtain ⟨M,hm⟩ := hp K hJ v e hv₀ hmod
@@ -68,11 +70,13 @@ theorem control_of_estimates (h : Estimates) : Control := by
     by omega,by omega,he,?_⟩
   intro m d hM hd
   constructor
-  · have h₀ := seed_scale (K := K) (C := C) (W := 4^K) (by positivity) (by unfold K; omega) hf
+  · have h₀ := seed_scale (K := K) (C := C) (W := 4^K) (by positivity)
+      (hC₂.trans (Nat.le_succ K)) hf
       (hm m d (by omega) hd)
     simpa only [mul_assoc] using h₀
   · intro k hk hkm
-    have h₀ := variation_scale (k := k) (D := D) (2*C^2) (by unfold K at hk; omega)
+    have h₀ := variation_scale (k := k) (D := D) (2*C^2)
+      ((hD.trans hk).trans (Nat.le_succ k))
       (hv e m d k (by omega) hd (hJ.trans hk) hkm)
     simpa only [mul_assoc] using h₀
 

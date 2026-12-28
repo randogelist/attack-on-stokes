@@ -39,7 +39,7 @@ theorem energy_step (z l i : ℕ) (hi : i+1 ≤ l) :
     show site z (i+1) = shortcut (site z i) by rfl]
   calc
     _ = 2^i * 3^(oddCount z l - oddCount z (i+1)) *
-        (2 * shortcut (site z i)) := by ac_rfl
+        (2 * shortcut (site z i)) := by ring
     _ = _ := by rw [shortcut_eq]; ring
 
 /-- Every odd input adds at least one unit of positive offset. -/
@@ -54,9 +54,9 @@ theorem energy_growth (z l i : ℕ) (hi : i ≤ l) :
       Nat.succ_le_of_lt (by positivity)
     have h' := Nat.mul_le_mul_right (site z i % 2) hp
     rw [one_mul] at h'
-    rw [show oddCount z (i+1) = oddCount z i + site z i % 2 by rfl]
-      at h' ⊢
-    omega
+    change 3^(oddCount z l) * z + (oddCount z i + site z i % 2) ≤ _
+    rw [← add_assoc]
+    exact Nat.add_le_add h h'
 
 def TailCap (z l C : ℕ) : Prop :=
   ∀ i : ℕ, i ≤ l → 8^(l-i) * 3^(oddCount z l - oddCount z i) ≤ C * 15^(l-i)
@@ -95,7 +95,7 @@ private theorem energy_aux {z l C : ℕ} (ht : TailCap z l C) (i : ℕ) (hi : i 
         _ = 8 * 16^i * (8^r * 3^(oddCount z l - oddCount z (i+1))) := by
           rw [mul_one, ← mul_assoc, he, mul_assoc]
         _ ≤ 8 * 16^i * (C * 15^r) := Nat.mul_le_mul_left _ (ht (i+1) hi)
-        _ = _ := by ac_rfl
+        _ = _ := by ring
     have h := ih (by omega)
     rw [hr, pow_succ (15:ℕ) r] at h
     rw [energy_step z l i hi, mul_add, pow_succ (16:ℕ) i]

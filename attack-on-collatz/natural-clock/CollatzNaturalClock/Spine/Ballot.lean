@@ -28,7 +28,7 @@ private theorem ballot_of_clock {n u i r : ℕ}
         rw [mul_assoc, pow_mul, mul_pow]
       _ ≤ 4 ^ (i + r) * (2 ^ i * u) ^ 3 :=
         Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hsize 3)
-      _ = _ := by rw [mul_pow]; ac_rfl
+      _ = _ := by rw [mul_pow]; exact mul_left_comm _ _ _
   exact (not_lt_of_ge hle) (mul_lt_mul_of_pos_left hclock (by positivity))
 
 private theorem ballot_step_size (x : ℕ) :

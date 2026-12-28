@@ -40,7 +40,7 @@ private theorem schedule_start {e N d : ℕ} (hN : N ≠ 0)
   have he : (4 : ℕ) ^ L N = 2 ^ L N * 2 ^ L N := mul_pow (2 : ℕ) 2 (L N)
   unfold scheduleFits
   calc
-    _ = (64 * 2 ^ e * 3 ^ d * 2 ^ L N) * 2 ^ L N := by rw [he]; ac_rfl
+    _ = (64 * 2 ^ e * 3 ^ d * 2 ^ L N) * 2 ^ L N := by rw [he]; ring
     _ ≤ 3 ^ L N * N :=
       Nat.mul_le_mul ((Nat.mul_le_mul_right _ hc).trans (schedule_powers hs))
         (Nat.pow_log_le_self 2 hN)
@@ -86,8 +86,9 @@ theorem schedule (e M : ℕ) :
       (∀ d ∈ band N, window e N d (f d) ∧ M ≤ f d ∧ d ≤ f d ∧
         d ^ 2 ≤ 4 * f d ∧ f d ≤ 16 * d ^ 2 ∧ f d ≤ 8 * L N) ∧
       (∀ a ∈ band N, ∀ b ∈ band N, a < b → f b ≤ f a) := by
-  refine ⟨2 + 2 ^ ((M + e + 16) ^ 2), by omega, ?_⟩
+  refine ⟨2 + 2 ^ ((M + e + 16) ^ 2), Nat.le_add_right _ _, ?_⟩
   intro N hN
+  have hN₂ : 2 ≤ N := (Nat.le_add_right 2 (2 ^ ((M + e + 16) ^ 2))).trans hN
   have hp : (2 : ℕ) ^ ((M + e + 16) ^ 2) ≤ N := by omega
   have hr : M + e + 16 ≤ Nat.sqrt (L N) :=
     Nat.le_sqrt'.2 (Nat.le_log_of_pow_le (by decide) hp)
@@ -101,7 +102,7 @@ theorem schedule (e M : ℕ) :
     rw [band, Finset.mem_Icc] at hd
     obtain ⟨hd₁, hd₂⟩ := hd
     have hs : 2 * (6 + e + 2 * d) ≤ L N := by omega
-    have hstart := schedule_start (by omega : N ≠ 0) hs
+    have hstart := schedule_start (ne_of_gt (lt_of_lt_of_le (by decide : 0 < 2) hN₂)) hs
     have hb : L N ≤ B := by unfold B; omega
     have hfit : scheduleFits e N d (f d) := Nat.findGreatest_spec hb hstart
     have hlo : L N ≤ f d := Nat.le_findGreatest hb hstart

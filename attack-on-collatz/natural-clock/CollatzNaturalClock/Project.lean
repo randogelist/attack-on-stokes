@@ -13,8 +13,8 @@ theorem iterate_eq (n j : ℕ) :
   induction j generalizing n with
   | zero => rfl
   | succ j ih =>
-    rw [Nat.add_comm j 1, ord_add]
-    exact ih (step n)
+    exact (congrArg (ord n) (Nat.add_comm j 1)).trans
+      ((ord_add n 1 j).trans (ih (step n)))
 
 theorem project_pass (n t : ℕ) :
     Pass n t ↔

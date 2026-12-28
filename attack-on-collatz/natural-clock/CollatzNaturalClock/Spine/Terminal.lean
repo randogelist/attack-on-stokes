@@ -30,7 +30,8 @@ private theorem low_site {e B m d z : ℕ} (ht : test e B m d m z)
   have h₁ := Nat.mul_le_mul_left (4^m) h
   have h₂ := Nat.mul_lt_mul_of_pos_left hz
     (show 0 < (3:ℕ)^oddCount z (2*m) by positivity)
-  have h₃ := Nat.mul_le_mul_right (4^m) (show 8*cap B ≤ 2^e by omega)
+  have h₃ := Nat.mul_le_mul_right (4^m)
+    ((Nat.mul_le_mul_right (cap B) (by decide : 8 ≤ 32)).trans hv)
   linarith only [hoff,h₁,h₂,h₃]
 
 private theorem row_from_tail {e B m d x : ℕ} (hd : d < m)
@@ -62,7 +63,7 @@ private theorem row_from_tail {e B m d x : ℕ} (hd : d < m)
     omega
   · have h := energy_growth x (2*m) (2*m) le_rfl
     rw [energy_end, he, hsite, ho] at h
-    omega
+    exact lt_of_lt_of_le (Nat.lt_add_of_pos_right (Nat.sub_pos_of_lt hd)) h
 
 /-- Each final-cut representative has a legal lift in its own dyadic class. -/
 theorem lift_row {e B m d z : ℕ} (hd : d < m) (hv : 32 * cap B ≤ 2^e)
@@ -118,7 +119,7 @@ theorem local_mass (h : Control) : LocalMass := by
     have h₃ := Nat.mul_lt_mul_of_pos_right (show 4 < m by omega)
       (show 0 < m by omega)
     rw [pow_two m] at h₁
-    omega
+    exact (not_lt_of_ge (h₁.trans h₂)) h₃
   obtain ⟨seed, drop⟩ := hall m d hM hc
   have htel := telescope (K := K) (m := m) (A := A) (V := 4^m)
     (fun k => A*m*mass e B m d k) (by omega) seed drop

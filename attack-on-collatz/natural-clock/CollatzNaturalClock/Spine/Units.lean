@@ -41,9 +41,9 @@ private theorem unit_digit (e q t : ℕ) :
     rcases (show (2 : ℕ)^e % 3 = 1 ∨ (2 : ℕ)^e % 3 = 2 by omega) with h | h <;>
       rw [h] <;> decide
   refine ⟨2^e * (t + 2*q), ?_⟩
-  rw [← mul_assoc, Nat.add_mod, Nat.mul_mod (2^e * 2^e), hsq, one_mul,
-    Nat.add_mod_mod, Nat.mod_add_mod,
-    show q + (t + 2*q) = t + 3*q by ring, Nat.add_mul_mod_self_left]
+  rw [← mul_assoc, Nat.add_mod, Nat.mul_mod (2^e * 2^e), hsq, one_mul]
+  simp only [Nat.add_mod_mod, Nat.mod_add_mod]
+  rw [show q + (t + 2*q) = t + 3*q by ring, Nat.add_mul_mod_self_left]
 
 private theorem unit_reduce (x p a : ℕ) :
     (x + p*a) % (p*3) = (x + p*(a%3)) % (p*3) := by
@@ -81,7 +81,7 @@ private theorem anchor_succ (v j b : ℕ) (hv : v % 3 ≠ 0) :
     have he : (2 : ℕ)^(2*b) % 3 = 1 := by
       obtain ⟨w, hw⟩ := unit_blocks 0 b
       rw [pow_zero, mul_one, pow_one] at hw
-      rw [hw, Nat.add_mul_mod_self_left] <;> decide
+      rw [hw, Nat.add_mul_mod_self_left]
     change ∃ e : ℕ, b ≤ 2^e ∧ 2^e % 3 = v % 3
     by_cases h : v%3 = 1
     · exact ⟨2*b, hb, he.trans h.symm⟩
@@ -107,7 +107,7 @@ private theorem anchor_succ (v j b : ℕ) (hv : v % 3 ≠ 0) :
 theorem anchor_power (v r b : ℕ) (hv : v % 3 ≠ 0) :
     ∃ e : ℕ, b ≤ 2^e ∧ 2^e % 3^r = v % 3^r := by
   cases r with
-  | zero => exact ⟨b, (anchor_size b).le, by simp⟩
+  | zero => exact ⟨b, (anchor_size b).le, by simp only [pow_zero, Nat.mod_one]⟩
   | succ j => exact anchor_succ v j b hv
 
 end CollatzNaturalClock.BX106

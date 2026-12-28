@@ -37,7 +37,7 @@ private theorem tail_powers {B r q : ℕ}
       Nat.mul_le_mul_left _ hp
     _ = (3 ^ (B+4)) ^ 20 * (8 ^ 20 * 3 ^ 11) ^ r := by
       rw [he 8, mul_pow ((8 : ℕ) ^ 20) (3 ^ 11) r]
-      ac_rfl
+      exact mul_left_comm _ _ _
     _ ≤ (3 ^ (B+4)) ^ 20 * (15 ^ 20) ^ r :=
       Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hc r)
     _ = _ := by rw [he 15]

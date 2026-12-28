@@ -109,7 +109,7 @@ private theorem real_of_int (h : IntTarget) : RealTarget := by
           ≤ Real.log 2 / K * ((K : ℝ) * L N * (count N : ℝ) ^ 2) :=
             mul_le_mul_of_nonneg_left he ha.le
       _ = ((L N : ℝ) * Real.log 2) * (count N : ℝ) ^ 2 := by
-            field_simp <;> ring
+            field_simp
       _ ≤ Real.log N * (count N : ℝ) ^ 2 :=
             mul_le_mul_of_nonneg_right hlo (sq_nonneg _)
   · calc
