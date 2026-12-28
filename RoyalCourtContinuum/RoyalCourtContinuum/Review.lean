@@ -9,31 +9,31 @@ universe u
 section
 variable (α : Type u) [Infinite α]
 
-example : ∃ x : Court α, #(Set.Iic x) = 2 ^ #α :=
+example : ∃ x : Court α, #(Set.Iic x) = (2 : Cardinal.{u}) ^ #α :=
   (ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY α).1
 
-example (x : Court α) : #(Set.Iic x) ≤ 2 ^ #α :=
+example (x : Court α) : #(Set.Iic x) ≤ (2 : Cardinal.{u}) ^ #α :=
   (ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY α).2
     (show #(Set.Iic x) ∈ coneSizes (Court α) from ⟨x,rfl⟩)
 
-example (B : Set (Court α)) (h : #B ≤ 2 ^ #α) : BddAbove B :=
+example (B : Set (Court α)) (h : #B ≤ (2 : Cardinal.{u}) ^ #α) : BddAbove B :=
   (ROYAL_COURT_BOUNDED_IFF B).mpr h
 
-example (B : Set (Court α)) (h : 2 ^ #α < #B) : ¬ BddAbove B :=
+example (B : Set (Court α)) (h : (2 : Cardinal.{u}) ^ #α < #B) : ¬ BddAbove B :=
   fun hb => (not_le_of_gt h) ((ROYAL_COURT_BOUNDED_IFF B).mp hb)
 
-example : Nonempty ((Order.succ (2 ^ #α)).ord.ToType ↪o Court α) :=
+example : Nonempty ((Order.succ ((2 : Cardinal.{u}) ^ #α)).ord.ToType ↪o Court α) :=
   (ROYAL_COURT_CHAIN_SPECTRUM α _).mpr le_rfl
 
-example : ¬ Nonempty (((Order.succ (2 ^ #α)).ord + 1).ToType ↪o Court α) :=
-  fun h => (not_le_of_gt (Order.lt_succ _)) ((ROYAL_COURT_SUCCESSOR_CHAIN_IFF α (Order.succ (2 ^ #α))).mp h)
+example : ¬ Nonempty (((Order.succ ((2 : Cardinal.{u}) ^ #α)).ord + 1).ToType ↪o Court α) :=
+  fun h => (not_le_of_gt (Order.lt_succ _)) ((ROYAL_COURT_SUCCESSOR_CHAIN_IFF α (Order.succ ((2 : Cardinal.{u}) ^ #α))).mp h)
 
-example (μ : Cardinal.{u}) (h : μ ≤ 2 ^ #α) :
+example (μ : Cardinal.{u}) (h : μ ≤ (2 : Cardinal.{u}) ^ #α) :
     Nonempty ((μ.ord + 1).ToType ↪o Court α) :=
   (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α μ).mpr h
 
 example {β : Type u} (e : α ↪ β) :
-    ∃ x : Court α, #(Set.Iic (coordinateEmbedding e x)) = 2 ^ #α :=
+    ∃ x : Court α, #(Set.Iic (coordinateEmbedding e x)) = (2 : Cardinal.{u}) ^ #α :=
   (ROYAL_COURT_RECOVERY_INSIDE e).1
 
 example (c d : Color α) (h : colorClass c = colorClass d) :
@@ -42,15 +42,15 @@ example (c d : Color α) (h : colorClass c = colorClass d) :
 end
 
 example (κ : Cardinal.{u}) (h : Cardinal.aleph0 ≤ κ) :
-    recoveredContinuum ⟨κ,h⟩ = 2 ^ κ := by
+    recoveredContinuum ⟨κ,h⟩ = (2 : Cardinal.{u}) ^ κ := by
   rw [ROYAL_COURT_CONTINUUM_FUNCTION_EQ]
 
 /- A singular cardinal of countable cofinality. -/
 example : IsGreatest (coneSizes (Court (Cardinal.aleph (Ordinal.omega0.{0})).out))
-    (2 ^ Cardinal.aleph (Ordinal.omega0.{0})) :=
+    ((2 : Cardinal.{0}) ^ Cardinal.aleph (Ordinal.omega0.{0})) :=
   ROYAL_COURT_RECOVERY_AT _ (Cardinal.aleph0_le_aleph _)
 
-example : IsGreatest (coneSizes (Court ℕ)) (2 ^ Cardinal.aleph0) := by
+example : IsGreatest (coneSizes (Court ℕ)) ((2 : Cardinal.{0}) ^ Cardinal.aleph0) := by
   have h := ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY ℕ
   rw [Cardinal.mk_nat] at h
   exact h

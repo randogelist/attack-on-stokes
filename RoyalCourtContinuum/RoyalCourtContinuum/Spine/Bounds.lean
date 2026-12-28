@@ -10,10 +10,10 @@ universe u
 
 variable {α : Type u} [Infinite α]
 
-theorem self_maps (α : Type u) [Infinite α] : #(α → α) = 2 ^ #α := by
+theorem self_maps (α : Type u) [Infinite α] : #(α → α) = (2 : Cardinal.{u}) ^ #α := by
   rw [← Cardinal.power_def, Cardinal.power_self_eq (Cardinal.aleph0_le_mk α)]
 
-theorem cone_bound (x : Court α) : #(Set.Iic x) ≤ 2 ^ #α := by
+theorem cone_bound (x : Court α) : #(Set.Iic x) ≤ (2 : Cardinal.{u}) ^ #α := by
   let f (g : α → α) := cls ((rep x).map g)
   have sub : Set.Iic x ⊆ Set.range f := by
     intro b hb
@@ -25,7 +25,7 @@ theorem cone_bound (x : Court α) : #(Set.Iic x) ≤ 2 ^ #α := by
 /-- If D is cofinal, pairs of an index and a self-map cover ALL ultrafilters,
 including the different representatives of a single orbit. -/
 theorem cofinal_lower {ι : Type u} (D : ι → Court α)
-    (h : ∀ x, ∃ i, x ≤ D i) : 2 ^ (2 ^ #α) ≤ #ι := by
+    (h : ∀ x, ∃ i, x ≤ D i) : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) ≤ #ι := by
   let eval (p : ι × (α → α)) := (rep (D p.1)).map p.2
   have he : Function.Surjective eval := by
     intro U
@@ -35,16 +35,16 @@ theorem cofinal_lower {ι : Type u} (D : ι → Court α)
     exact ⟨(i,f),hf⟩
   have hcard := Cardinal.mk_le_of_surjective he
   rw [point_card, ← Cardinal.mul_def, self_maps] at hcard
-  let m := max #ι (2 ^ #α)
+  let m := max #ι ((2 : Cardinal.{u}) ^ #α)
   have hinf : Cardinal.aleph0 ≤ m :=
     ((Cardinal.aleph0_le_mk α).trans (Cardinal.cantor _).le).trans (le_max_right _ _)
-  have hm : 2 ^ (2 ^ #α) ≤ m :=
+  have hm : (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) ≤ m :=
     hcard.trans (Cardinal.mul_le_of_le hinf (le_max_left _ _) (le_max_right _ _))
   by_contra hn
-  exact (not_le_of_gt (max_lt (lt_of_not_ge hn) (Cardinal.cantor (2 ^ #α)))) hm
+  exact (not_le_of_gt (max_lt (lt_of_not_ge hn) (Cardinal.cantor ((2 : Cardinal.{u}) ^ #α)))) hm
 
 theorem ROYAL_COURT_CARDINALITY (α : Type u) [Infinite α] :
-    #(Court α) = 2 ^ (2 ^ #α) := by
+    #(Court α) = (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) := by
   have hir : Function.Injective (rep : Court α → Ultrafilter α) := by
     intro x y he
     exact (cls_rep x).symm.trans ((congrArg cls he).trans (cls_rep y))
@@ -52,7 +52,7 @@ theorem ROYAL_COURT_CARDINALITY (α : Type u) [Infinite α] :
     (cofinal_lower (id : Court α → Court α) (fun x => ⟨x,le_rfl⟩))
 
 theorem ROYAL_COURT_COFINALITY (α : Type u) [Infinite α] :
-    Order.cof (Court α) = 2 ^ (2 ^ #α) := by
+    Order.cof (Court α) = (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) := by
   obtain ⟨s,hs,he⟩ := Order.exists_cof_eq (Court α)
   apply le_antisymm ((Order.cof_le_cardinalMk _).trans_eq (ROYAL_COURT_CARDINALITY α))
   rw [← he]
@@ -63,7 +63,7 @@ theorem ROYAL_COURT_COFINALITY (α : Type u) [Infinite α] :
 
 /-- Boundedness has a sharp cardinal threshold for every infinite carrier. -/
 theorem ROYAL_COURT_BOUNDED_IFF (B : Set (Court α)) :
-    BddAbove B ↔ #B ≤ 2 ^ #α := by
+    BddAbove B ↔ #B ≤ (2 : Cardinal.{u}) ^ #α := by
   classical
   constructor
   · rintro ⟨x,hx⟩
@@ -84,9 +84,9 @@ theorem ROYAL_COURT_BOUNDED_IFF (B : Set (Court α)) :
     have hle : cls (rep x) ≤ cls U := cls_le.mpr ⟨f (e b),(hU (e b)).trans hd⟩
     exact (cls_rep x).symm.le.trans hle
 
-theorem strict_upper (B : Set (Court α)) (hB : #B ≤ 2 ^ #α) :
+theorem strict_upper (B : Set (Court α)) (hB : #B ≤ (2 : Cardinal.{u}) ^ #α) :
     ∃ x : Court α, ∀ b ∈ B, b < x := by
-  have ha : Cardinal.aleph0 ≤ 2 ^ #α :=
+  have ha : Cardinal.aleph0 ≤ (2 : Cardinal.{u}) ^ #α :=
     (Cardinal.aleph0_le_mk α).trans (Cardinal.cantor _).le
   have missing : ∃ y : Court α, ¬ ∃ i : ↥B, y ≤ i.val := by
     by_contra hn
@@ -95,8 +95,8 @@ theorem strict_upper (B : Set (Court α)) (hB : #B ≤ 2 ^ #α) :
     have ht := cofinal_lower (fun i : ↥B => i.val) hc
     exact (not_le_of_gt (Cardinal.cantor _)) (ht.trans hB)
   obtain ⟨y,hy⟩ := missing
-  have hyc : #({y} : Set (Court α)) ≤ 2 ^ #α := Cardinal.mk_le_aleph0.trans ha
-  have hb : #(B ∪ {y} : Set (Court α)) ≤ 2 ^ #α :=
+  have hyc : #({y} : Set (Court α)) ≤ (2 : Cardinal.{u}) ^ #α := Cardinal.mk_le_aleph0.trans ha
+  have hb : #(B ∪ {y} : Set (Court α)) ≤ (2 : Cardinal.{u}) ^ #α :=
     (Cardinal.mk_union_le B {y}).trans
       ((add_le_add hB hyc).trans_eq (Cardinal.add_eq_self ha))
   obtain ⟨z,hz⟩ := (ROYAL_COURT_BOUNDED_IFF _).mpr hb

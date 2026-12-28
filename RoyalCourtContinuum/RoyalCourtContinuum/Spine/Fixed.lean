@@ -68,7 +68,7 @@ theorem fixed_ae {U : Ultrafilter α} {f : α → α} (h : U.map f = U) :
     {x | f x = x} ∈ U := by
   classical
   let V := Ultrafilter.of (atTop : Filter (Finset α))
-  have large (x : α) : ∀ᶠ s in V, x ∈ s := by
+  have large (x : α) : ∀ᶠ s in (V : Filter (Finset α)), x ∈ s := by
     have hx : ∀ᶠ s in (atTop : Filter (Finset α)), x ∈ s :=
       (eventually_ge_atTop ({x} : Finset α)).mono
         (fun _ hs => Finset.singleton_subset_iff.mp hs)

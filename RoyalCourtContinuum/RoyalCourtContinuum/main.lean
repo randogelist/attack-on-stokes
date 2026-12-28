@@ -17,9 +17,9 @@ def coneSizes (P : Type u) [PartialOrder P] : Set Cardinal.{u} :=
 /-- The continuum at the cardinality of α is the greatest size of
 a principal lower set of the Royal Court. -/
 theorem ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY (α : Type u) [Infinite α] :
-    IsGreatest (coneSizes (Court α)) (2 ^ #α) := by
-  have h : 2 ^ #α ≤ #(Court α) :=
-    (Cardinal.cantor (2 ^ #α)).le.trans_eq (ROYAL_COURT_CARDINALITY α).symm
+    IsGreatest (coneSizes (Court α)) ((2 : Cardinal.{u}) ^ #α) := by
+  have h : (2 : Cardinal.{u}) ^ #α ≤ #(Court α) :=
+    (Cardinal.cantor ((2 : Cardinal.{u}) ^ #α)).le.trans_eq (ROYAL_COURT_CARDINALITY α).symm
   obtain ⟨B,hB⟩ := Cardinal.le_mk_iff_exists_set.mp h
   obtain ⟨x,hx⟩ := (ROYAL_COURT_BOUNDED_IFF B).mpr hB.le
   have sub : B ⊆ Set.Iic x := fun _ hb => hx hb
@@ -30,7 +30,7 @@ theorem ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY (α : Type u) [Infinite α] :
 
 /-- Cardinal-indexed form. No regularity is assumed of κ or its power set. -/
 theorem ROYAL_COURT_RECOVERY_AT (κ : Cardinal.{u}) (h : Cardinal.aleph0 ≤ κ) :
-    IsGreatest (coneSizes (Court κ.out)) (2 ^ κ) := by
+    IsGreatest (coneSizes (Court κ.out)) ((2 : Cardinal.{u}) ^ κ) := by
   letI : Infinite κ.out := Cardinal.infinite_iff.mpr (by rw [Cardinal.mk_out]; exact h)
   have q := ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY κ.out
   rw [Cardinal.mk_out] at q
@@ -43,7 +43,7 @@ def recoveredContinuum (κ : {κ : Cardinal.{u} // Cardinal.aleph0 ≤ κ}) : Ca
 /-- Extensional equality of functions on the entire indicated universe. -/
 theorem ROYAL_COURT_CONTINUUM_FUNCTION_EQ :
     recoveredContinuum.{u} =
-      (fun κ : {κ : Cardinal.{u} // Cardinal.aleph0 ≤ κ} => 2 ^ κ.val) := by
+      (fun κ : {κ : Cardinal.{u} // Cardinal.aleph0 ≤ κ} => (2 : Cardinal.{u}) ^ κ.val) := by
   funext κ
   have h := ROYAL_COURT_RECOVERY_AT κ.val κ.property
   unfold recoveredContinuum
@@ -52,18 +52,18 @@ theorem ROYAL_COURT_CONTINUUM_FUNCTION_EQ :
 /-- The same maximum can be read using only tests for successor chains. -/
 theorem ROYAL_COURT_CHAIN_RECOVERY (α : Type u) [Infinite α] :
     IsGreatest {μ : Cardinal.{u} | Nonempty ((μ.ord + 1).ToType ↪o Court α)}
-      (2 ^ #α) := by
+      ((2 : Cardinal.{u}) ^ #α) := by
   constructor
-  · exact (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α (2 ^ #α)).mpr le_rfl
+  · exact (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α ((2 : Cardinal.{u}) ^ #α)).mpr le_rfl
   · intro μ h
     exact (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α μ).mp h
 
 /-- The first size at which an unbounded family is possible. -/
 theorem ROYAL_COURT_LEAST_UNBOUNDED (α : Type u) [Infinite α] :
     IsLeast {μ : Cardinal.{u} | ∃ B : Set (Court α), ¬ BddAbove B ∧ #B = μ}
-      (Order.succ (2 ^ #α)) := by
-  have h : Order.succ (2 ^ #α) ≤ #(Court α) :=
-    (Order.succ_le_iff.mpr (Cardinal.cantor (2 ^ #α))).trans_eq
+      (Order.succ ((2 : Cardinal.{u}) ^ #α)) := by
+  have h : Order.succ ((2 : Cardinal.{u}) ^ #α) ≤ #(Court α) :=
+    (Order.succ_le_iff.mpr (Cardinal.cantor ((2 : Cardinal.{u}) ^ #α))).trans_eq
       (ROYAL_COURT_CARDINALITY α).symm
   obtain ⟨B,hB⟩ := Cardinal.le_mk_iff_exists_set.mp h
   constructor
@@ -76,12 +76,12 @@ theorem ROYAL_COURT_LEAST_UNBOUNDED (α : Type u) [Infinite α] :
 /-- An order comparison of Courts implies the corresponding inequality
 between values of the continuum function. -/
 theorem ROYAL_COURT_EMBEDDING_BOUND {α β : Type u} [Infinite α] [Infinite β]
-    (e : Court α ↪o Court β) : 2 ^ #α ≤ 2 ^ #β := by
-  obtain ⟨f⟩ := (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α (2 ^ #α)).mpr le_rfl
-  exact (ROYAL_COURT_SUCCESSOR_CHAIN_IFF β (2 ^ #α)).mp ⟨f.trans e⟩
+    (e : Court α ↪o Court β) : (2 : Cardinal.{u}) ^ #α ≤ (2 : Cardinal.{u}) ^ #β := by
+  obtain ⟨f⟩ := (ROYAL_COURT_SUCCESSOR_CHAIN_IFF α ((2 : Cardinal.{u}) ^ #α)).mpr le_rfl
+  exact (ROYAL_COURT_SUCCESSOR_CHAIN_IFF β ((2 : Cardinal.{u}) ^ #α)).mp ⟨f.comp e⟩
 
 theorem ROYAL_COURT_ISOMORPHISM_INVARIANT {α β : Type u} [Infinite α] [Infinite β]
-    (e : Court α ≃o Court β) : 2 ^ #α = 2 ^ #β :=
+    (e : Court α ≃o Court β) : (2 : Cardinal.{u}) ^ #α = (2 : Cardinal.{u}) ^ #β :=
   le_antisymm (ROYAL_COURT_EMBEDDING_BOUND e.toOrderEmbedding)
     (ROYAL_COURT_EMBEDDING_BOUND e.symm.toOrderEmbedding)
 
@@ -89,7 +89,7 @@ theorem ROYAL_COURT_ISOMORPHISM_INVARIANT {α β : Type u} [Infinite α] [Infini
 continuum function below its size. Cones are taken in the ambient order. -/
 theorem ROYAL_COURT_RECOVERY_INSIDE {α β : Type u} [Infinite α] (e : α ↪ β) :
     IsGreatest (Set.range (fun x : Court α => #(Set.Iic (coordinateEmbedding e x))))
-      (2 ^ #α) := by
+      ((2 : Cardinal.{u}) ^ #α) := by
   have he : (fun x : Court α => #(Set.Iic (coordinateEmbedding e x))) =
       (fun x : Court α => #(Set.Iic x)) := funext (coordinateEmbedding_cone e)
   rw [he]

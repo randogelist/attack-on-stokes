@@ -13,7 +13,7 @@ namespace Spectrum
 
 /-- All indices below a given one map into a single lower cone. -/
 theorem initial_bound {α : Type u} [Infinite α] {I : Type u} [LinearOrder I]
-    (e : I ↪o Court α) (i : I) : #(Set.Iio i) ≤ 2 ^ #α := by
+    (e : I ↪o Court α) (i : I) : #(Set.Iio i) ≤ (2 : Cardinal.{u}) ^ #α := by
   let g : Set.Iio i → Set.Iic (e i) := fun j => ⟨e j.val, (e.strictMono j.property).le⟩
   have hg : Function.Injective g := by
     intro j k he
@@ -23,14 +23,14 @@ theorem initial_bound {α : Type u} [Infinite α] {I : Type u} [LinearOrder I]
 
 /-- The first excluded ordinal would contain a point with too many predecessors. -/
 theorem upper {α : Type u} [Infinite α] {o : Ordinal.{u}} (e : o.ToType ↪o Court α) :
-    o ≤ (Order.succ (2 ^ #α)).ord := by
+    o ≤ (Order.succ ((2 : Cardinal.{u}) ^ #α)).ord := by
   by_contra hn
-  have h : (Order.succ (2 ^ #α)).ord < Ordinal.type (α := o.ToType) (· < ·) := by
+  have h : (Order.succ ((2 : Cardinal.{u}) ^ #α)).ord < Ordinal.type (α := o.ToType) (· < ·) := by
     have ht : Ordinal.type (α := o.ToType) (· < ·) = o := Ordinal.type_toType o
     rw [ht]
     exact lt_of_not_ge hn
   obtain ⟨i,hi⟩ := Ordinal.typein_surj (α := o.ToType) (· < ·) h
-  have hb : (Ordinal.typein (α := o.ToType) (· < ·) i).card ≤ 2 ^ #α := by
+  have hb : (Ordinal.typein (α := o.ToType) (· < ·) i).card ≤ (2 : Cardinal.{u}) ^ #α := by
     rw [Ordinal.card_typein]
     exact initial_bound e i
   rw [hi, Cardinal.card_ord] at hb
@@ -39,8 +39,8 @@ theorem upper {α : Type u} [Infinite α] {o : Ordinal.{u}} (e : o.ToType ↪o C
 /-- Recursion includes the endpoint, since every proper initial segment
 has at most 2^κ indices even at the initial ordinal of (2^κ)⁺. -/
 theorem realize (α : Type u) [Infinite α] {o : Ordinal.{u}}
-    (h : o ≤ (Order.succ (2 ^ #α)).ord) : Nonempty (o.ToType ↪o Court α) := by
-  have small (i : o.ToType) : #(Set.Iio i) ≤ 2 ^ #α := by
+    (h : o ≤ (Order.succ ((2 : Cardinal.{u}) ^ #α)).ord) : Nonempty (o.ToType ↪o Court α) := by
+  have small (i : o.ToType) : #(Set.Iio i) ≤ (2 : Cardinal.{u}) ^ #α := by
     have hi := Order.lt_succ_iff.mp
       (Cardinal.lt_ord.mp (lt_of_lt_of_le (Ordinal.typein_lt_self i) h))
     rw [Ordinal.card_typein] at hi
@@ -48,7 +48,7 @@ theorem realize (α : Type u) [Infinite α] {o : Ordinal.{u}}
   have stage (i : o.ToType) (prev : ∀ j, j < i → Court α) :
       ∃ x : Court α, ∀ j (hj : j < i), prev j hj < x := by
     let g : Set.Iio i → Court α := fun j => prev j.val j.property
-    have hg : #(Set.range g) ≤ 2 ^ #α := Cardinal.mk_range_le.trans (small i)
+    have hg : #(Set.range g) ≤ (2 : Cardinal.{u}) ^ #α := Cardinal.mk_range_le.trans (small i)
     obtain ⟨x,hx⟩ := strict_upper (Set.range g) hg
     exact ⟨x, fun j hj => hx (prev j hj) ⟨⟨j,hj⟩,rfl⟩⟩
   let op (i : o.ToType) (prev : ∀ j, j < i → Court α) :=
@@ -68,7 +68,7 @@ end Spectrum
 
 /-- The exact spectrum of well-ordered chains. -/
 theorem ROYAL_COURT_CHAIN_SPECTRUM (α : Type u) [Infinite α] (o : Ordinal.{u}) :
-    Nonempty (o.ToType ↪o Court α) ↔ o ≤ (Order.succ (2 ^ #α)).ord := by
+    Nonempty (o.ToType ↪o Court α) ↔ o ≤ (Order.succ ((2 : Cardinal.{u}) ^ #α)).ord := by
   constructor
   · rintro ⟨e⟩
     exact Spectrum.upper e
@@ -76,7 +76,7 @@ theorem ROYAL_COURT_CHAIN_SPECTRUM (α : Type u) [Infinite α] (o : Ordinal.{u})
 
 /-- Existence of a final point over a chain of type μ.ord tests μ ≤ 2^κ. -/
 theorem ROYAL_COURT_SUCCESSOR_CHAIN_IFF (α : Type u) [Infinite α] (μ : Cardinal.{u}) :
-    Nonempty ((μ.ord + 1).ToType ↪o Court α) ↔ μ ≤ 2 ^ #α := by
+    Nonempty ((μ.ord + 1).ToType ↪o Court α) ↔ μ ≤ (2 : Cardinal.{u}) ^ #α := by
   rw [ROYAL_COURT_CHAIN_SPECTRUM, ← Order.succ_eq_add_one, Order.succ_le_iff,
     Cardinal.ord_lt_ord, Order.lt_succ_iff]
 
@@ -89,7 +89,7 @@ theorem ROYAL_COURT_DOUBLE_SUCCESSOR_CHAIN (α : Type u) [Infinite α] :
 
 /-- Local GCH is equivalent to failure of the extra last point. -/
 theorem ROYAL_COURT_GCH_AT (α : Type u) [Infinite α] :
-    2 ^ #α = Order.succ (#α) ↔
+    (2 : Cardinal.{u}) ^ #α = Order.succ (#α) ↔
       ¬ Nonempty (((Order.succ (Order.succ (#α))).ord + 1).ToType ↪o Court α) := by
   rw [ROYAL_COURT_SUCCESSOR_CHAIN_IFF, Order.succ_le_iff, not_lt]
   exact ⟨fun h => h.le, fun h => le_antisymm h (Order.succ_le_iff.mpr (Cardinal.cantor _))⟩
@@ -97,7 +97,7 @@ theorem ROYAL_COURT_GCH_AT (α : Type u) [Infinite α] :
 /-- Universally quantified GCH in the chosen universe, using the order test
 on every infinite coordinate type. -/
 theorem ROYAL_COURT_GCH :
-    (∀ κ : Cardinal.{u}, Cardinal.aleph0 ≤ κ → 2 ^ κ = Order.succ κ) ↔
+    (∀ κ : Cardinal.{u}, Cardinal.aleph0 ≤ κ → (2 : Cardinal.{u}) ^ κ = Order.succ κ) ↔
       ∀ (α : Type u) [Infinite α],
         ¬ Nonempty (((Order.succ (Order.succ (#α))).ord + 1).ToType ↪o Court α) := by
   constructor

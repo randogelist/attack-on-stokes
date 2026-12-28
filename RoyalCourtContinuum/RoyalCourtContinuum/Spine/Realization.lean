@@ -68,9 +68,9 @@ theorem ROYAL_COURT_SIMULTANEOUS_PROJECTIONS (α : Type u) [Infinite α] :
 
 /-- Two distinct principal marginals already encode a whole family of subsets. -/
 theorem point_card (α : Type u) [Infinite α] :
-    #(Ultrafilter α) = 2 ^ (2 ^ #α) := by
+    #(Ultrafilter α) = (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) := by
   classical
-  have hs : #(Set (Set α)) = 2 ^ (2 ^ #α) := by rw [Cardinal.mk_set, Cardinal.mk_set]
+  have hs : #(Set (Set α)) = (2 : Cardinal.{u}) ^ ((2 : Cardinal.{u}) ^ #α) := by rw [Cardinal.mk_set, Cardinal.mk_set]
   apply le_antisymm
   · let code : Ultrafilter α → Set (Set α) := fun U => {A | A ∈ U}
     have hin : Function.Injective code := by

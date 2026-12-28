@@ -1,6 +1,6 @@
 # Royal Court continuum function recovery
 
-PreLean r1 · 28 December 2026 · Static preparation only
+PreLean r2 · 28 December 2026 · Native verification pending
 
 The package studies the whole ordered set of Royal Court symmetry classes on
 each infinite coordinate type. Import `RoyalCourtContinuum.main` and open
@@ -8,7 +8,7 @@ each infinite coordinate type. Import `RoyalCourtContinuum.main` and open
 
 ```lean
 theorem ROYAL_COURT_CONTINUUM_FUNCTION_RECOVERY (α : Type u) [Infinite α] :
-    IsGreatest (coneSizes (Court α)) (2 ^ #α)
+    IsGreatest (coneSizes (Court α)) ((2 : Cardinal.{u}) ^ #α)
 ```
 
 Here `coneSizes P` is the range of the function sending a point of the
@@ -88,7 +88,10 @@ The root module is `RoyalCourtContinuum`. The separate review target is
 ℵω and test both sides of the successor threshold. The standalone source
 contains the proof modules in import order and omits the review commands.
 
-This is a new candidate. No worker has checked it. It generalizes the
+The [r1 review](https://github.com/randogelist/test/actions/runs/52328399933/job/161840977090)
+failed during elaboration in Fixed and Realization. Revision r2 specifies
+the finite-set filter and the universe of the cardinal base in each power.
+It also uses the explicit order-embedding composition. The package generalizes the
 countable coordinate order directly and does not import RoyalCourtHistory.
 The countable example tests CH in the whole Court. The analogous assertion
 inside every exact history at a general cardinal would require a further
