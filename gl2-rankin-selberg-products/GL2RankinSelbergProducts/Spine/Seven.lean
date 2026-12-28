@@ -6,7 +6,8 @@ set_option autoImplicit false
 noncomputable section
 namespace GL2RankinSelbergProducts
 open GL2Improvement GL2Improvement.Native GL2PairingData
-open GrandRHGL12.Arithmetic GL2Mismatch
+open GrandRHGL12.Arithmetic
+open GL2Mismatch (Pair Row traceRow hecke)
 
 section
 variable {V : Type*} {R : Places V} {x y : V × ℕ → ℝ}
