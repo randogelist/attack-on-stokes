@@ -1,0 +1,15 @@
+name = "royal_court_wob"
+version = "0.5.0"
+fixedToolchain = true
+defaultTargets = ["RoyalCourtWOB"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "RoyalCourtWOB"
+roots = ["RoyalCourtWOB"]
+globs = ["RoyalCourtWOB.+"]
