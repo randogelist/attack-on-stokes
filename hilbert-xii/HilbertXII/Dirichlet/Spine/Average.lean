@@ -22,7 +22,7 @@ theorem central_invariant (u : G → ℂ) : ClassInvariant (central u) := by
   unfold central avg
   congr 1
   calc
-    _ = ∑ τ, u ((τ * t) * σ * (τ * t)⁻¹) := by simp only [inv_mul_rev, mul_assoc]
+    _ = ∑ τ, u ((τ * t) * σ * (τ * t)⁻¹) := by simp only [mul_inv_rev, mul_assoc]
     _ = _ := Equiv.sum_comp (Equiv.mulRight t) (fun τ => u (τ * σ * τ⁻¹))
 
 theorem project_conj (π : G →* C) (τ σ : G) : π (τ * σ * τ⁻¹) = π σ := by

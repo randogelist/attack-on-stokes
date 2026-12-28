@@ -36,8 +36,8 @@ theorem DyadicDecay.polynomial {w : ℕ → ℂ} (h : DyadicDecay w) (p : ℂ[X]
 a polynomial dependence would have this form. -/
 theorem no_reduced_relation {I : Type*} [Fintype I] {w : ℕ → ℂ}
     (h : DyadicDecay w) (p : ℂ[X]) (hp : p ≠ 0) (a : I → ℂ[X]) (d : I → ℕ) :
-    ¬ ∀ᶠ n in (atTop : Filter ℕ), p.eval (n : ℂ) +
-      (∑ i, (a i).eval (n : ℂ) * w n ^ (d i + 1)) = 0 := by
+    ¬ Filter.Eventually (fun n : ℕ => p.eval (n : ℂ) +
+      (∑ i, (a i).eval (n : ℂ) * w n ^ (d i + 1)) = 0) atTop := by
   intro he
   have hw : Tendsto w atTop (𝓝 0) := by simpa using h.monomial 0
   have ht (i : I) : Tendsto (fun n : ℕ => (a i).eval (n : ℂ) * w n ^ (d i + 1))
