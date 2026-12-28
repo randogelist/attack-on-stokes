@@ -118,7 +118,7 @@ theorem projected {w : W} {g : Z} {u : Physical.Field D.val}
   have hz : P.coeff 0 = 0 := by
     have hh := F.add 0 0
     rw [zero_add] at hh
-    exact add_left_cancel (hh.symm.trans (add_zero (P.coeff 0)))
+    exact add_left_cancel (hh.symm.trans (add_zero (P.coeff 0)).symm)
   rw [hz, F.add, F.add, P.nonlinear_symbol, he]
   funext k
   simp only [Pi.add_apply, Pi.zero_apply, P.linear_symbol, he, F.viscosity]
