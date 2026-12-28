@@ -46,7 +46,8 @@ spans H even when some individual seeds have zero projection. -/
 theorem normalizedTrace_span {I : Type*} (y : I → P) (hy : Submodule.span K (Set.range y) = ⊤) :
     Submodule.span K (Set.range (fun j => normalizedTrace K H P (y j))) = ⊤ := by
   apply top_unique
-  intro z _
+  intro z hz
+  clear hz
   obtain ⟨x, rfl⟩ := normalizedTrace_surjective K H P z
   have hx : x ∈ Submodule.span K (Set.range y) := by rw [hy]; trivial
   induction hx using Submodule.span_induction with

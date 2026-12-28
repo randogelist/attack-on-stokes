@@ -36,7 +36,8 @@ theorem radical_span (u : I → P) (hgen : Algebra.adjoin E (Set.range u) = ⊤)
     obtain ⟨i, c, he⟩ := hone
     exact he ▸ S.smul_mem c (hmem i)
   apply top_unique
-  intro x _
+  intro x htop
+  clear htop
   have hx : x ∈ Algebra.adjoin E (Set.range u) := by rw [hgen]; trivial
   change x ∈ S
   induction hx using Algebra.adjoin_induction with
@@ -68,7 +69,8 @@ theorem seed_span {l : ℕ} (a : Fin l → P) (u : I → P) (c : I → J → E)
     | add a b _ _ ha hb => rw [add_smul]; exact S.add_mem ha hb
     | smul d a _ ha => rw [smul_assoc]; exact S.smul_mem d ha
   apply top_unique
-  intro x _
+  intro x htop
+  clear htop
   have hx : x ∈ Submodule.span E (Set.range u) := by rw [hu]; trivial
   suffices hh : ∀ t : E, t • x ∈ S by simpa only [one_smul] using hh 1
   induction hx using Submodule.span_induction with

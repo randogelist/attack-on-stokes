@@ -190,6 +190,7 @@ private theorem DominantRoot.remainder (h : DominantRoot n a y ζ) (r : ℕ)
     unfold f
     rw [div_pow, pow_zero]
     ring
+  change (∑ i ∈ Finset.range n, f i k) / scaledPart n k 0 y ζ = _
   rw [h.ratio_eq, div_sub' hk, he]
   simp only [div_eq_mul_inv]
   ring

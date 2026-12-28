@@ -94,7 +94,8 @@ private theorem selected_eq (w : W) (j : J) (hb : D.ratio w j ∈ E) :
     D.selected w = D.ratio w j := by
   apply D.selected_unique
   refine ⟨hb, D.ratio_power w j, ?_⟩
-  apply D.cancel_restrict w j _ (E.sub_mem hb (E.pow_mem D.seed _))
+  refine D.cancel_restrict w j (D.ratio w j - D.a ^ D.k)
+    (E.sub_mem hb (_root_.pow_mem D.seed D.k)) ?_
   have he : y ^ D.Q = D.a ^ D.k * y ^ r := by
     rw [D.divmod, pow_add, pow_mul, D.radical]
   rw [sub_mul, D.ratio_times, ← he]
@@ -180,13 +181,13 @@ private theorem cancel_ratio (w : W) (j : J) (hb : D.ratio w j ∉ E) :
     have hp : b ^ n ∈ E := by
       unfold b
       rw [D.ratio_power]
-      exact E.div_mem D.shifted (E.pow_mem D.seed _)
+      exact E.div_mem D.shifted (_root_.pow_mem D.seed r)
     unfold ξ
     rw [div_pow, ← map_pow, fixed hp t, div_self (pow_ne_zero _ hb0)]
   let f : E.fixingSubgroup → L := fun τ => (τ : L ≃ₐ[K] L) b
   have hs : (∑ τ, f τ) = ξ * ∑ τ, f τ := by
     calc
-      _ = ∑ τ, f (τ * t) := ((Equiv.mulRight t).sum_comp f).symm
+      _ = ∑ τ, f (τ * t) := (Equiv.sum_comp (Equiv.mulRight t) f).symm
       _ = _ := by
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl ?_

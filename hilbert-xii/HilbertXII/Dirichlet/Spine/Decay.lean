@@ -29,14 +29,14 @@ theorem DyadicDecay.polynomial {w : ℕ → ℂ} (h : DyadicDecay w) (p : ℂ[X]
       atTop (𝓝 0) := by
     simpa only [mul_assoc, mul_zero] using (h.monomial i).const_mul (p.coeff i)
   simpa only [eval_eq_sum_range, Finset.sum_mul, Finset.sum_const_zero] using
-    (tendsto_finsetSum (f := fun i n => p.coeff i * (n : ℂ) ^ i * w n)
+    (tendsto_finsetSum (f := fun (i n : ℕ) => p.coeff i * (n : ℂ) ^ i * w n)
       (a := fun _ => (0 : ℂ)) (Finset.range (p.natDegree + 1)) (fun i _ => ht i))
 
 /-- After clearing denominators and removing the common power of w,
 a polynomial dependence would have this form. -/
 theorem no_reduced_relation {I : Type*} [Fintype I] {w : ℕ → ℂ}
     (h : DyadicDecay w) (p : ℂ[X]) (hp : p ≠ 0) (a : I → ℂ[X]) (d : I → ℕ) :
-    ¬ ∀ᶠ n in atTop, p.eval (n : ℂ) +
+    ¬ ∀ᶠ n in (atTop : Filter ℕ), p.eval (n : ℂ) +
       (∑ i, (a i).eval (n : ℂ) * w n ^ (d i + 1)) = 0 := by
   intro he
   have hw : Tendsto w atTop (𝓝 0) := by simpa using h.monomial 0
@@ -47,7 +47,7 @@ theorem no_reduced_relation {I : Type*} [Fintype I] {w : ℕ → ℂ}
   have hs : Tendsto (fun n : ℕ => ∑ i, (a i).eval (n : ℂ) * w n ^ (d i + 1))
       atTop (𝓝 0) := by
     simpa only [Finset.sum_const_zero] using
-      (tendsto_finsetSum (f := fun i n => (a i).eval (n : ℂ) * w n ^ (d i + 1))
+      (tendsto_finsetSum (f := fun (i : I) (n : ℕ) => (a i).eval (n : ℂ) * w n ^ (d i + 1))
         (a := fun _ => (0 : ℂ)) Finset.univ (fun i _ => ht i))
   have hz : Tendsto (fun n : ℕ => p.eval (n : ℂ)) atTop (𝓝 0) := by
     have hh := hs.neg

@@ -154,7 +154,7 @@ theorem scaled_integer_norm_lower {P : Type*} [Field P] [NumberField P]
     _ ≤ (D : ℝ) * ((M : ℝ) ^ l) ^ (k * D) * ‖z‖ :=
       mul_le_mul_of_nonneg_right
         (mul_le_mul hr' hpow (by positivity) (by positivity)) (norm_nonneg _)
-    _ = _ := by rw [pow_mul]
+    _ = _ := by rw [← pow_mul]
 
 end
 end HilbertXII.Dirichlet
