@@ -97,7 +97,7 @@ theorem point_single {u : W} {p : H} {du : Z} (hu : X.D u = X.incl p)
   have h := Lattice.critical_absorb X.positive F.Lpos (abs_nonneg _) (sq_nonneg _)
     (norm_nonneg _) hb hi
   have h4 : |X.χ p| ^ 4 = X.χ p ^ 4 := by
-    simpa only [← pow_mul] using congrArg (fun z : ℝ => z^2) (sq_abs (X.χ p))
+    rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul |X.χ p| 2 2, pow_mul (X.χ p) 2 2, sq_abs]
   rw [h4] at h
   have hv := X.positive
   have he : (27/2) * F.L^4 ≤ F.C := le_max_right _ _
