@@ -54,7 +54,8 @@ theorem hit_length {N x t : ℕ} (h : Hit x t)
     exact Finset.mem_range.mpr (bound i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)))
   have hh : (Finset.range (t+1)).card ≤ (Finset.range N).card :=
     Finset.card_le_card_of_injOn (walk x) maps inj
-  simpa only [Finset.card_range] using hh
+  simp only [Finset.card_range] at hh
+  omega
 
 /-- At intermediate skipped vertices k may reach 36. Prefix accounting
     is imposed only at positive times just after an ordinary halving. -/

@@ -14,9 +14,12 @@ theorem log_two_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
 private theorem clk_two_lower : (6848/10000 : ℝ) ≤ Real.log 2 := by
   exact le_trans (by norm_num : (6848/10000 : ℝ) ≤ 0.6931471803) Real.log_two_gt_d9.le
 
-private theorem clk_three_upper : 200 * Real.log 3 ≤ 317 * Real.log 2 := by
-  have h := Real.log_le_log (by positivity : (0 : ℝ) < 3^(200 : ℕ))
-    (show (3 : ℝ)^(200 : ℕ) ≤ 2^(317 : ℕ) by norm_num)
+theorem clk_three_upper : 200 * Real.log 3 ≤ 317 * Real.log 2 := by
+  have hNat : (3 : ℕ)^200 ≤ 2^317 := by decide
+  have hCast : ((3^200 : ℕ) : ℝ) ≤ ((2^317 : ℕ) : ℝ) := Nat.cast_le.mpr hNat
+  have hReal : (3 : ℝ)^(200 : ℕ) ≤ 2^(317 : ℕ) := by
+    simpa only [Nat.cast_pow, Nat.cast_ofNat] using hCast
+  have h := Real.log_le_log (by positivity : (0 : ℝ) < 3^(200 : ℕ)) hReal
   simp only [Real.log_pow, Nat.cast_ofNat] at h
   exact h
 

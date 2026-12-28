@@ -50,14 +50,11 @@ theorem bx41 (data : MassData) (N : ℕ) (hN : 2 ≤ N) :
 /-- Decimal bounds are consequences of the exact rate, with no numerical
     rounding in the definition of a first hit. -/
 theorem decimal_rates : 1 / Λ ≤ (158/100 : ℝ) ∧ rate ≤ (552/100 : ℝ) := by
-  have h := Real.log_le_log (by positivity : (0 : ℝ) < 3^200)
-    (show (3 : ℝ)^200 ≤ 2^317 by norm_num)
-  simp only [Real.log_pow, Nat.cast_ofNat] at h
   have hl : (6931/10000 : ℝ) ≤ Real.log 2 := by
     linarith only [Real.log_two_gt_d9]
   have floorΛ : (915/1000 : ℝ) * (6931/10000) ≤ Λ := by
     unfold Λ
-    linarith only [hl, h]
+    linarith only [hl, clk_three_upper]
   constructor
   · rw [div_le_iff₀ lambda_pos]
     linarith only [floorΛ]
