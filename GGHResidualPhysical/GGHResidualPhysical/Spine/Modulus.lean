@@ -68,8 +68,10 @@ theorem action_bound (X : Scale S H W Z) (hv : v.b = t) (hw : w.b = t)
     intro x hx
     rw [Real.norm_eq_abs]
     exact X.critical_fourth_diff hv hw he (Ioc_subset_Icc_self hx)
-  rw [intervalIntegral.integral_sub (((X.contCrit w).pow 4).intervalIntegrable _ _)
-      (((X.contCrit v).pow 4).intervalIntegrable _ _), Real.norm_eq_abs,
+  have hi (u : Trace H) :
+      IntervalIntegrable (fun x => X.chart.critical u x ^ 4) volume 0 t :=
+    ((X.contCrit u).pow 4).intervalIntegrable _ _
+  rw [intervalIntegral.integral_sub (hi w) (hi v), Real.norm_eq_abs,
       sub_zero, abs_of_nonneg ht] at hu
   unfold action Chart.cost
   rw [hw, hv, ← mul_sub, abs_mul, abs_of_nonneg hν]

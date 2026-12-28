@@ -11,9 +11,7 @@ namespace Lattice
 variable {d : ℕ}
 
 theorem wave_add (k l : Mode d) : wave (k+l) = wave k + wave l := by
-  ext j
-  change (↑(freq (k+l) j) : ℂ) = ↑(freq k j) + ↑(freq l j)
-  simp [freq, mul_add]
+  ext j <;> simp [wave, freq, mul_add]
 
 /-- Every advecting mode is perpendicular to both output frequencies in
 the two-mode shear. The proof uses the same complex convolution as BX02. -/
@@ -30,7 +28,8 @@ theorem shear_B_zero {u : Series d} {e : Mode d}
     by_cases h' : u (k-l) = 0
     · simp [fourierTerm, h']
     have he : k-l = l ∨ k-l = -l := by
-      rcases hs l h with hl | hl <;> rcases hs (k-l) h' with hj | hj <;> simp [hl, hj]
+      rcases hs l h with hl | hl <;> rcases hs (k-l) h' with hj | hj <;>
+        rw [hj, hl] <;> simp
     rcases he with he | he
     · have hkl := sub_eq_iff_eq_add.mp he
       have hz : inner ℂ (wave k) (u l) = 0 := by

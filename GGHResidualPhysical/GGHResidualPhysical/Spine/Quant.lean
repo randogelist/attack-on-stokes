@@ -100,18 +100,18 @@ theorem bx17_regular {Γ : Set (ℝ → Z)} (hΓ : Accum budget Γ) :
   rw [bx16 P hΓ]
   ext a
   change (∀ n, Survives P a n) ↔ _
-  simp only [mem_iInter, mem_setOf_eq, lt_top_iff_ne_top, ne_eq, A_top, not_not]
+  simp only [mem_iInter, mem_ofPred_eq, lt_top_iff_ne_top, ne_eq, A_top, not_not]
 
 section Chart
 variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
-  {C : Chart S P.Path W Z} {G : Graph W Z} {ν : ℝ}
+  {C : Chart S P.Path W Z} {G : GGHResidualCH.Graph W Z} {ν : ℝ}
 
 /-- The real action is nonnegative for every legitimate physical lift,
 including the unforced one. -/
 theorem action_nonneg (H : Matches P C G ν) {a : S} {n : ℕ}
     {i : Option (ℝ → Z)} {v : P.Path} (hi : AllowedInput i)
     (hv : P.lift a n (horizon n) i v) : 0 ≤ P.action v := by
-  rw [H.action _ _ _ _ _ (horizon_pos n) le_rfl hi hv, Chart.cost]
+  rw [H.action a n (horizon n) i v (horizon_pos n) le_rfl hi hv, Chart.cost]
   exact mul_nonneg (inv_nonneg.mpr (pow_nonneg H.viscosity.le 3))
     (intervalIntegral.integral_nonneg (horizon_pos n).le (fun _ _ => by positivity))
 
@@ -233,7 +233,7 @@ theorem bx18_zero (hr : Tendsto (fun j => budget (r j)) l (𝓝 0))
   have hk : Tendsto (fun j => ENNReal.ofReal (K * P.mass n (r j))) l (𝓝 0) := by
     simpa using ENNReal.tendsto_ofReal ((mass_limit P hr n).const_mul K)
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hk
-    (Eventually.of_forall fun _ => zero_le _) ?_
+    (Eventually.of_forall fun j => show (0 : ℝ≥0∞) ≤ Q P (2*P.C) a n (r j) from zero_le) ?_
   filter_upwards [hr.eventually (Iio_mem_nhds hδ)] with j hj
   exact hu _ hj
 
@@ -455,7 +455,7 @@ theorem shear_injective (b : ℝ) {z : Z} (hz : ‖z‖ = 1) :
   have h := congrArg (fun r : ℝ → Z => ‖r 0‖) hjk
   have hp := horizon_pos j
   have hq := horizon_pos k
-  simp only [shear, mul_zero, sub_zero, zero_mul, add_zero, norm_smul, Real.norm_eq_abs,
+  simp only [shear, mul_zero, sub_zero, add_zero, norm_smul, Real.norm_eq_abs,
     hz, mul_one, abs_of_pos (one_div_pos.mpr hp), abs_of_pos (one_div_pos.mpr hq)] at h
   have he := (div_eq_div_iff hp.ne' hq.ne').mp h
   simp only [one_mul, horizon] at he
@@ -481,7 +481,7 @@ theorem bx18_shear_action (b : ℝ) {z : Z} (hz : ‖z‖ = 1) (a : S) (n : ℕ)
   bx17_limit P (shear_small b hz) a n
 
 variable {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
-  {C : Chart S P.Path W Z} {G : Graph W Z} {ν : ℝ}
+  {C : Chart S P.Path W Z} {G : GGHResidualCH.Graph W Z} {ν : ℝ}
 
 /-- The force is the graph momentum of the symmetric polynomial loop
 whenever the spatial direction is an eigenvector with zero self-advection. -/
@@ -519,7 +519,8 @@ theorem shear_lower (H : Matches P C G ν) (b : ℝ) {z : Z} (hz : ‖z‖ = 1)
     {a : S} {n : ℕ} (hs : ¬ Survives P a n) (j : ℕ) :
     ENNReal.ofReal (2 * (horizon j)^2 / (P.C * shearCoeff b (horizon n))) ≤
       Q P (2*P.C) a n (shear b z j) := by
-  have he := (H.mass n _ (shear_cont b z j)).trans (bx18_shear_mass b hz j (horizon_pos n))
+  have he := (H.mass n (shear b z j) (shear_cont b z j)).trans
+    (bx18_shear_mass b hz j (horizon_pos n))
   have hm : 0 < P.mass n (shear b z j) := by
     rw [he]
     exact div_pos (shearCoeff_pos b (horizon_pos n)) (sq_pos_of_pos (horizon_pos j))
@@ -535,7 +536,7 @@ theorem shear_upper (H : Matches P C G ν) (b : ℝ) {z : Z} (hz : ‖z‖ = 1)
   refine ⟨K * shearCoeff b (horizon n), mul_pos hK (shearCoeff_pos b (horizon_pos n)), ?_⟩
   filter_upwards [(shear_small b hz).eventually (Iio_mem_nhds hδ)] with j hj
   have hi := hu (shear b z j) hj
-  rwa [H.mass n _ (shear_cont b z j), bx18_shear_mass b hz j (horizon_pos n),
+  rwa [H.mass n (shear b z j) (shear_cont b z j), bx18_shear_mass b hz j (horizon_pos n),
     ← mul_div_assoc] at hi
 
 end Shear

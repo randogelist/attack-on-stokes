@@ -41,7 +41,12 @@ theorem mode_derivative (α a : ℝ) (ht : 0 ≤ t) (hf : IntervalIntegrable f v
     ((hx hm 0 (by simp)).const_add a)
   have he : Real.exp (-(α*x)) * Real.exp (α*x) = 1 := by
     rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-  convert hd using 1
+  suffices h : f x - α * mode α a f x =
+      Real.exp (-(α*x)) * (-(α * 1)) *
+        (a + ∫ z in (0:ℝ)..x, Real.exp (α*z) * f z) +
+      Real.exp (-(α*x)) * (Real.exp (α*x) * f x) by
+    rw [h]
+    exact hd
   unfold mode
   linear_combination -(f x) * he
 

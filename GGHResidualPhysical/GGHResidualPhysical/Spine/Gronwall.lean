@@ -77,7 +77,7 @@ theorem force_sq_int (n : ℕ) (i : Option (ℝ → Z)) :
           ((memLp_two_iff_integrable_sq_norm hg.aestronglyMeasurable).mp hg)
       simp only [windowForce, clean, if_pos h, prescribed]
       change IntervalIntegrable (fun x => ‖g (x / T)‖ ^ 2) volume 0 T
-      simpa only [zero_div, one_div, inv_inv, div_eq_mul_inv, one_mul] using
+      simpa only [div_eq_mul_inv, inv_inv, zero_mul, one_mul] using
         hu.comp_mul_right (c := T⁻¹)
     · simp only [windowForce, clean, if_neg h, prescribed, Pi.zero_apply]
       exact intervalIntegrable_const
