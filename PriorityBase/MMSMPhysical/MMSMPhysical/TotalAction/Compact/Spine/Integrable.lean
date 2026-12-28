@@ -1,4 +1,6 @@
 import MMSMPhysical.TotalAction.Compact.Spine.Estimate
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner
 import Mathlib.MeasureTheory.Group.Arithmetic
 import Mathlib.MeasureTheory.Integral.Prod
