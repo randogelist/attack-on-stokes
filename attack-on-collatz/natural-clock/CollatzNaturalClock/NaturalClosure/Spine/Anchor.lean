@@ -89,12 +89,15 @@ set_option maxRecDepth 4096 in
 /-- At the first cut the entire class is known. The extra digit makes
     the site after the forced run a unit. This is a fixed-cut result. -/
 theorem explicit_seed : Seed 256 (3^512) := by
-  obtain ⟨v,_,_,hv,hs⟩ := seed_cylinder (K := 256) le_rfl
-  obtain ⟨b,hb,_⟩ := (extra_digit (s := 256) (j := 511) rfl).2
-  have hres := LongRun.minus_one (by positivity : 0 < (3:ℕ)^(2*256))
-    (show 3^(2*256) ∣ (2:ℕ)^(3^512)+1 from ⟨b,hb⟩)
-  refine ⟨anchor_large (B := 264) (j := 512) (by decide),?_⟩
-  intro m d hm hd
-  exact hs (3^512) m d (hres.trans hv.symm) hm hd
+  -- Keep the double power symbolic until the residue comparison is complete.
+  have aux (j : ℕ) (hj : 2*256 = j+1) : Seed 256 (3^(j+1)) := by
+    obtain ⟨v,_,_,hv,hs⟩ := seed_cylinder (K := 256) le_rfl
+    obtain ⟨b,hb,_⟩ := (extra_digit (s := 256) (j := j) hj).2
+    have hres := LongRun.minus_one (by positivity : 0 < (3:ℕ)^(2*256))
+      (show 3^(2*256) ∣ (2:ℕ)^(3^(j+1))+1 from ⟨b,hb⟩)
+    refine ⟨anchor_large (B := 264) (j := j+1) (by omega),?_⟩
+    intro m d hm hd
+    exact hs (3^(j+1)) m d (hres.trans hv.symm) hm hd
+  exact aux 511 rfl
 
 end CollatzNaturalClock.BX106f

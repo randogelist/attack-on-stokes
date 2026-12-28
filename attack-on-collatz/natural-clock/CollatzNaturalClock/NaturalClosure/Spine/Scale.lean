@@ -70,8 +70,12 @@ theorem scale_eventual (B : ℕ) : ∃ J : ℕ, ∀ k : ℕ, J ≤ k → Scale B
   intro k hk
   have hlo : k ≤ 9*bits k := by unfold bits; omega
   have hhi : bits k ≤ 2*k := by unfold bits; omega
-  have hN' : (N:ℝ) ≤ bits k := by exact_mod_cast (show N ≤ bits k by omega)
-  have hB : (3:ℝ)^B ≤ bits k := by exact_mod_cast (show 3^B ≤ bits k by omega)
+  have hsum : N + 3^B ≤ bits k :=
+    Nat.le_of_mul_le_mul_left (hk.trans hlo) (by decide : 0 < 9)
+  have hN' : (N:ℝ) ≤ bits k := by
+    exact_mod_cast ((Nat.le_add_right N (3^B)).trans hsum)
+  have hB : (3:ℝ)^B ≤ bits k := by
+    exact_mod_cast ((Nat.le_add_left (3^B) N).trans hsum)
   have hk' : (k:ℝ) ≤ 9*(bits k:ℝ) := by exact_mod_cast hlo
   have hu : (bits k:ℝ) ≤ 2*(k:ℝ) := by exact_mod_cast hhi
   obtain ⟨ht,_,hs,hp⟩ := log_window (hN.le.trans hN')
