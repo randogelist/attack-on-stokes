@@ -41,7 +41,9 @@ theorem bx11_times {K : Type} [TopologicalSpace K] [SecondCountableTopology K]
   obtain ⟨v, z, hz⟩ := nonempty_interior_of_iUnion_of_closed closed cover
   obtain ⟨U, hU, _, sub⟩ := hB.exists_subset_of_mem_open hz isOpen_interior
   let b : B := ⟨U, hU⟩
-  have he (w : K) (hw : w ∈ U) : F w t = v.val := interior_subset (sub hw)
+  have he (w : K) (hw : w ∈ U) : F w t = v.val := by
+    change w ∈ A v
+    exact interior_subset (sub hw)
   exact mem_iUnion.mpr ⟨b, ht, (he _ (hx b)).trans (he _ (hy b)).symm⟩
 
 /-- Prune the open sets with countable image. The remaining closed Polish
@@ -67,13 +69,13 @@ private theorem prune {X Y : Type} [TopologicalSpace X] [PolishSpace X]
     apply hv.mono
     rintro _ ⟨x, rfl⟩
     exact ⟨x, Classical.byContradiction fun hx => h ⟨x, hx⟩, rfl⟩
-  refine ⟨Vᶜ, ho.isClosed_compl, hn, ?_⟩
+  let K : Set X := Vᶜ
+  refine ⟨K, ho.isClosed_compl, hn, ?_⟩
   intro U hopen hne
   obtain ⟨x, hx⟩ := hne
   obtain ⟨O, ho', he⟩ := isOpen_induced_iff.mp hopen
   have hxO : x.val ∈ O := by
-    change x ∈ (Subtype.val : Vᶜ → X) ⁻¹' O
-    rw [he]
+    rw [← he] at hx
     exact hx
   obtain ⟨W, hW, hxW, hw⟩ := hB.exists_subset_of_mem_open hxO ho'
   refine ⟨x, hx, ?_⟩
@@ -83,10 +85,11 @@ private theorem prune {X Y : Type} [TopologicalSpace X] [PolishSpace X]
     rintro _ ⟨y, hy, rfl⟩
     by_cases hmem : y ∈ V
     · exact Or.inr ⟨y, hmem, rfl⟩
-    · have hU : (⟨y, hmem⟩ : Vᶜ) ∈ U := by
+    · let y' : K := ⟨y, hmem⟩
+      have hU : y' ∈ U := by
         rw [← he]
         exact hw hy
-      exact Or.inl (h _ hU).symm
+      exact Or.inl (h y' hU).symm
   exact x.property (mem_iUnion₂.mpr ⟨W, ⟨hW, hcnt⟩, hxW⟩)
 
 /-- BX11. In particular take Y to be a space of continuous histories.
@@ -154,7 +157,8 @@ theorem bx12_orbit {S : Type} (R D : Set S) (hD : D.Countable)
   have hv (x : ℝ) : p (F x) = Complex.exp (z x) * p a := by
     unfold F z
     rw [(hτ _).2, show k * (Real.arctan x / k) = Real.arctan x by field_simp]
-  have him (x : ℝ) : (z x).im = Real.arctan x := by simp [z]
+  have him (x : ℝ) : (z x).im = Real.arctan x := by
+    simp only [z, Complex.mul_I_im, Complex.ofReal_re]
   have hb (x : ℝ) : -Real.pi < (z x).im ∧ (z x).im ≤ Real.pi := by
     rw [him]
     obtain ⟨hl, hr⟩ := Real.arctan_mem_Ioo x
