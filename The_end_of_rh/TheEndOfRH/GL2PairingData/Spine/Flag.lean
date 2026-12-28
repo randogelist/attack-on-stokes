@@ -25,7 +25,8 @@ theorem flag_of_first (G : GramAt R.mean x y s) (pb : R.PowerBound)
     · intro i
       simp only [row,smallGap]
       ring
-    · norm_num [target,coincide,hn]
+    · have hwz : Label.w ≠ Label.z := by decide
+      norm_num [target, coincide, hn, hwz]
   have z (v : V) (_ : (R.q v).Prime) : smallGap x y (v,0) = 0 := by
     simp [smallGap,h v]
   have err := R.count_error le_rfl zero_lt_one
