@@ -249,8 +249,12 @@ theorem bounded_normal_reciprocal [CharZero M]
   · let c := (Algebra.trace K M (((b : M) - Y)⁻¹))⁻¹
     apply Fintype.linearIndependent_iff.mpr
     intro f hf i
+    have hnorm (σ : M ≃ₐ[K] M) :
+        σ (normalReciprocal K Y b) = c • σ (((b : M) - Y)⁻¹) := by
+      change σ (c • (((b : M) - Y)⁻¹)) = _
+      rw [Algebra.smul_def, map_mul, σ.commutes, Algebra.smul_def]
     have hs : (∑ σ : M ≃ₐ[K] M, (f σ * c) • σ (((b : M) - Y)⁻¹)) = 0 := by
-      simpa only [normalReciprocal, map_smul, mul_smul, c] using hf
+      simpa only [hnorm, mul_smul] using hf
     have hc : c ≠ 0 := inv_ne_zero ht
     exact (mul_eq_zero.mp (Fintype.linearIndependent_iff.mp hi (fun σ => f σ * c) hs i)).resolve_right hc
 

@@ -72,7 +72,8 @@ theorem UnitCoordinates.separates (y : Fin ν → Mˣ) (hy : U.Spans y) :
       LinearMap.ker L := by
     apply Submodule.span_le.mpr
     rintro _ ⟨i, rfl⟩
-    rw [LinearMap.mem_ker]
+    change U.cl (Additive.ofMul (y i)) ∈ LinearMap.ker L
+    apply LinearMap.mem_ker.mpr
     change U.act σ (U.cl (Additive.ofMul (y i))) - U.cl (Additive.ofMul (y i)) = 0
     rw [U.compat, h i, sub_self]
   unfold UnitCoordinates.Spans at hy

@@ -53,6 +53,7 @@ theorem LeadingData.full_limit (B : LeadingData L s Z) :
   rw [B.value]
   refine (ht.pow 2).congr' (Eventually.of_forall ?_)
   intro j
+  change (∏ i, ((j : ℂ) ^ s * L.L i (point j))) ^ 2 = (L.sample s j ⊤ : ℂ)
   rw [L.sample_cast, Family.productFn, hp, mul_one, Family.block, hm,
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, mul_pow,
     ← pow_mul (j : ℂ) s (Fintype.card ι),

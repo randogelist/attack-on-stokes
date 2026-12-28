@@ -111,7 +111,9 @@ private def signHalf (x : D) (b : Bool) : D := (1 + (if b then -x else x)) / 2
 
 private theorem map_signHalf (σ : D ≃ₐ[K] D) (x : D) (b : Bool) :
     σ (signHalf x b) = signHalf (σ x) b := by
-  cases b <;> simp [signHalf]
+  have htwo : σ (2 : D) = 2 := by
+    rw [← one_add_one_eq_two, map_add, map_one]
+  cases b <;> simp [signHalf, htwo]
 
 private theorem signHalf_pair [CharZero D] {x : D} (hx : x ≠ 0) (a b : Bool) :
     (∑ c : Bool, signHalf ((if c then -x else x)⁻¹) a *
@@ -142,7 +144,7 @@ theorem halfProduct_orbit [CharZero D] (x : ι → D) (hx : ∀ i, x i ≠ 0)
     rw [map_prod]
     refine Finset.prod_congr rfl ?_
     intro i _
-    simp [signHalf, h σ i]
+    simpa [signHalf, h σ i] using map_signHalf σ (x i) false
   constructor
   · apply (algebraMap K D).injective
     rw [trace_sign_product e _ (fun i b => signHalf (x i) b) act, map_one]
@@ -173,7 +175,10 @@ theorem halfProduct_orbit [CharZero D] (x : ι → D) (hx : ∀ i, x i ≠ 0)
     have hr (i : ι) : (∑ b, r i b) = if e τ i = e σ i then 1 else 0 :=
       signHalf_pair (hx i) (e τ i) (e σ i)
     by_cases hστ : σ = τ
-    · simp [hr, hστ]
+    · rw [if_pos hστ, map_one]
+      refine Finset.prod_eq_one ?_
+      intro i _
+      rw [hr i, hστ, if_pos rfl]
     · have hne : ¬ ∀ i, e τ i = e σ i :=
         fun he => hστ (e.injective (funext he)).symm
       obtain ⟨i, hi⟩ := not_forall.mp hne
