@@ -136,8 +136,7 @@ theorem coincidence_countable {f g : Fn} (hf : Differentiable ℂ f)
       (fun he => hne (funext fun z => he (mem_univ z)))
   have hd : IsDiscrete {z : ℂ | f z = g z} := by
     simpa only [inter_univ] using isDiscrete_of_codiscreteWithin hmem
-  letI : DiscreteTopology {z : ℂ // f z = g z} := isDiscrete_iff_discreteTopology.mp hd
-  exact countable_coe_iff.mp (TopologicalSpace.separableSpace_iff_countable.mp inferInstance)
+  exact (HereditarilyLindelofSpace.isLindelof _).countable_of_isDiscrete hd
 
 private theorem stage_pair_union (Z : Stage × Stage → Set ℂ)
     (hZ : ∀ p, (Z p).Countable) :

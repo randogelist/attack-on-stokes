@@ -38,8 +38,8 @@ theorem xi_ne_zero : xi ≠ 0 := by
 theorem xi_differentiable : Differentiable ℂ xi := by
   have hi : Differentiable ℂ (fun s : ℂ => s) := differentiable_id
   have ho : Differentiable ℂ (fun _ : ℂ => (1 : ℂ)) := differentiable_const _
-  simp only [xi, div_eq_mul_inv]
-  exact (ho.add ((hi.mul (hi.sub ho)).mul differentiable_completedZeta₀)).mul_const _
+  unfold xi
+  exact (ho.add ((hi.mul (hi.sub ho)).mul differentiable_completedZeta₀)).div_const (2 : ℂ)
 
 theorem xi_analytic : AnalyticOnNhd ℂ xi univ :=
   Complex.analyticOnNhd_univ_iff_differentiable.mpr xi_differentiable

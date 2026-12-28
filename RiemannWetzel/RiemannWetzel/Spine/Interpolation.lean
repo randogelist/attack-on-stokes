@@ -149,7 +149,11 @@ theorem gaussian_perturbation {y c x : ℂ} (h : AdmissibleDirections y c x)
     let solve (u : ℝ) : ℝ × ℝ := ((u - y.re) / c.re, 0)
     have ht : Tendsto solve (𝓝 y.re) (𝓝 0) := by
       have hs : Continuous solve := by unfold solve; fun_prop
-      simpa [solve] using (hs.tendsto y.re)
+      have hzero : solve y.re = (0 : ℝ × ℝ) := by
+        change ((y.re - y.re) / c.re, (0 : ℝ)) = ((0 : ℝ), (0 : ℝ))
+        rw [sub_self, zero_div]
+      rw [← hzero]
+      exact hs.tendsto _
     obtain ⟨p, hp⟩ := nearby_rational (Q := fun u => Q (solve u)) (ht.eventually hq)
     refine ⟨solve p, hp, p, 0, ?_⟩
     apply Complex.ext
@@ -161,7 +165,11 @@ theorem gaussian_perturbation {y c x : ℂ} (h : AdmissibleDirections y c x)
     let solve (u : ℝ) : ℝ × ℝ := ((u - y.im) / c.im, 0)
     have ht : Tendsto solve (𝓝 y.im) (𝓝 0) := by
       have hs : Continuous solve := by unfold solve; fun_prop
-      simpa [solve] using (hs.tendsto y.im)
+      have hzero : solve y.im = (0 : ℝ × ℝ) := by
+        change ((y.im - y.im) / c.im, (0 : ℝ)) = ((0 : ℝ), (0 : ℝ))
+        rw [sub_self, zero_div]
+      rw [← hzero]
+      exact hs.tendsto _
     obtain ⟨p, hp⟩ := nearby_rational (Q := fun u => Q (solve u)) (ht.eventually hq)
     refine ⟨solve p, hp, 0, p, ?_⟩
     apply Complex.ext
@@ -237,8 +245,9 @@ theorem bx08 (h : LocalBlock ok φ) (e : ℕ → ℂ) (n N : ℕ) (b : Config)
     ∃ M : ℕ, N < M ∧ ∃ c : Config, ok c ∧
       (∀ j, j ≤ N ∨ M < j → c j = b j) ∧
       (∀ j < n, jetAt φ e j c = jetAt φ e j b) ∧ Gaussian (jetAt φ e n c) := by
-  rcases h e n N b hb hprev with hg | ⟨w⟩
+  rcases h e n N b hb hprev with hg | hw
   · exact ⟨N + 1, Nat.lt_succ_self _, b, hb, fun _ _ => rfl, fun _ _ => rfl, hg⟩
+  let w : BlockPresentation ok φ e n N b := Classical.choice hw
   obtain ⟨t, ⟨r, hr⟩, hg⟩ := gaussian_perturbation w.directions (bx07 w.block)
   obtain ⟨c, hc, hoff, _, heq, hnew⟩ := w.replace t r hr
   refine ⟨max (N + 1) w.last, lt_of_lt_of_le (Nat.lt_succ_self _) (le_max_left _ _),

@@ -132,8 +132,9 @@ def HasMasks (D : Spectrum) (U : Set ℝ) : Prop :=
 
 theorem localBlock_of_masks (hm : D.HasMasks U) : LocalBlock (D.allowed U) D.curve := by
   intro e n N b hb hprev
-  rcases hm e n N b hb hprev with h | ⟨W⟩
+  rcases hm e n N b hb hprev with h | hw
   · exact Or.inl h
+  let W : D.JetMask U e n N b := Classical.choice hw
   right
   refine ⟨⟨W.P, W.slot, W.inj, W.last, W.fresh, W.bounded, W.slope,
     (e (Nat.unpair n).1 - half)^2, W.direction, ?_⟩⟩

@@ -37,7 +37,8 @@ theorem subproduct_entire (hb : D.Box b) (S : Set ℕ) :
       (.of_forall fun I => by
         simpa [Finset.prod_fn] using
           (show DifferentiableOn ℂ (fun y => ∏ i ∈ I, D.factor b y i) (Metric.ball half R) from
-            DifferentiableOn.finsetProd (fun i _ => by unfold factor; fun_prop)))
+            DifferentiableOn.fun_finsetProd (f := fun (i : S) y => D.factor b y i) (u := I)
+              (fun i _ => by unfold factor; fun_prop)))
       Metric.isOpen_ball
   exact hprod.differentiableAt (Metric.isOpen_ball.mem_nhds hm)
 

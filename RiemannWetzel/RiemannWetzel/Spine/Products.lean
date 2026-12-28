@@ -25,7 +25,7 @@ theorem factor_estimate (hb : D.Box b) (z : ℂ) (i : ℕ) :
       ((z - half)^2 + ((b i - D.den i : ℝ) : ℂ)) / (D.den i : ℂ) := by
     rw [factor, Complex.ofReal_sub, ← add_sub_assoc, sub_div, div_self hn]
   rw [hid, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hd, ← div_eq_mul_inv]
-  refine div_le_div₀ ?_ (by positivity) ?_ (D.a_pos i)
+  refine div_le_div₀ (by positivity) ?_ (D.a_pos i) ?_
   · refine (norm_add_le _ _).trans ?_
     rw [norm_pow, Complex.norm_real, Real.norm_eq_abs]
     exact add_le_add le_rfl he
@@ -61,7 +61,8 @@ theorem bx04_entire (hb : D.Box b) : Differentiable ℂ (D.curve b) := by
       (.of_forall fun I => by
         simpa [Finset.prod_fn] using
           (show DifferentiableOn ℂ (fun y => ∏ i ∈ I, D.factor b y i) (Metric.ball half R) from
-            DifferentiableOn.finsetProd (fun i _ => by unfold factor; fun_prop)))
+            DifferentiableOn.fun_finsetProd (f := fun (i : ℕ) y => D.factor b y i) (u := I)
+              (fun i _ => by unfold factor; fun_prop)))
       Metric.isOpen_ball
   exact (differentiableAt_const _).mul (hprod.differentiableAt (Metric.isOpen_ball.mem_nhds hm))
 
