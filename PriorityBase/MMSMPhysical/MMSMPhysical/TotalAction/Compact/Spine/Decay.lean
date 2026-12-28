@@ -44,8 +44,10 @@ private theorem Geometry.decay_mem (p : a.Geometry) :
   let B : ℕ → ℝ := fun n => ((2 : ℝ) ^ n) ^ (d+1)
   let D : ℕ → Set X := fun n =>
     a.shell ((2 : ℝ) ^ (n+1)) ∩ {x | B n ≤ h x}
-  have hS : MeasurableSet S := measurableSet_lt measurable_const a.measurable.abs
-  have hm : Measurable h := measurable_const.add (a.measurable.abs.pow_const (d+1))
+  have hω : Measurable (fun x => |a.ω x|) := by
+    simpa only [Real.norm_eq_abs] using a.measurable.norm
+  have hS : MeasurableSet S := measurableSet_lt measurable_const hω
+  have hm : Measurable h := measurable_const.add (hω.pow_const (d+1))
   have hw : Measurable w := hm.inv
   have hD (n : ℕ) : MeasurableSet (D n) :=
     (a.shell_meas _).inter (measurableSet_le measurable_const hm)

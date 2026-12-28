@@ -64,9 +64,11 @@ theorem mag_one (f : ↥(a.core)) : ‖a.mag 1 f‖ = a.calculus.grad f := by
 
 def shell (s : ℝ) : Set X := {x | 0 < |a.ω x| ∧ |a.ω x| ≤ s}
 
-theorem shell_meas (s : ℝ) : MeasurableSet (a.shell s) :=
-  (measurableSet_lt measurable_const a.measurable.abs).inter
-    (measurableSet_le a.measurable.abs measurable_const)
+theorem shell_meas (s : ℝ) : MeasurableSet (a.shell s) := by
+  have hω : Measurable (fun x => |a.ω x|) := by
+    simpa only [Real.norm_eq_abs] using a.measurable.norm
+  exact (measurableSet_lt measurable_const hω).inter
+    (measurableSet_le hω measurable_const)
 
 structure Geometry : Prop where
   cube : ∀ s : ℝ, 0 < s → a.σ (a.shell s) < ⊤ ∧
@@ -96,8 +98,10 @@ measure counts the zero frequency. -/
 theorem Geometry.energy_pos (p : a.Geometry) (u : ↥(a.core)) :
     ∀ᵐ r ∂(a.calculus.μ u), 0 < |r| := by
   change ∀ᵐ r ∂Measure.map a.ω (a.σ.withDensity (a.range.density u)), 0 < |r|
+  have hr : Measurable (fun r : ℝ => |r|) := by
+    simpa only [Real.norm_eq_abs] using (continuous_norm : Continuous (fun r : ℝ => ‖r‖)).measurable
   have hm : MeasurableSet {r : ℝ | 0 < |r|} :=
-    measurableSet_lt measurable_const measurable_id.abs
+    measurableSet_lt measurable_const hr
   refine (ae_map_iff (p := fun r => 0 < |r|)
     (μ := a.σ.withDensity (a.range.density u)) a.measurable.aemeasurable hm).mpr ?_
   refine (ae_withDensity_iff' (a.range.density_measurable u)).mpr ?_
