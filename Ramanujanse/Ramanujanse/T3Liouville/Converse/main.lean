@@ -68,7 +68,7 @@ theorem UNIT_FAILURE_IFF_DESCENTS :
         MaximalClassicalFront 1 z.val u p (ENNReal.ofReal T) →
         ∀ a b : ℝ, 0 < a → a < b → ∀ H : ℝ, ∀ v ∈ Ico (0 : ℝ) T,
           ∃ s t : ℝ, v < s ∧ t < T ∧ Descent (physicalG u) (physicalF u) a b H s t := by
-  rw [UNIT_WX01_IFF_RECORD_OMISSION, not_imp]
+  rw [UNIT_WX01_IFF_RECORD_OMISSION, Classical.not_imp]
   constructor
   · rintro ⟨hf, hn⟩
     refine ⟨hf, ?_⟩

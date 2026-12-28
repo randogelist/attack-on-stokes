@@ -1,17 +1,15 @@
-# CX_LIOUVILLE to SCB · PreLean r3
+# CX_LIOUVILLE to SCB · PreLean r4
 
 Branch main · 28 December 2026  
-Native source baseline in randogelist/attack-on-stokes at `5a8c26abdaf1633c5a3c601483e31c060eda8496`  
+Native source baseline in randogelist/attack-on-stokes at `cb927b54e33c89d3dbca0ba9b84d7bbafb5bbae6`  
 Module `Ramanujanse.T3Liouville.Converse.WorkCheck`  
 Namespace `T3Liouville.Converse`
 
-**PreLean r3.** Source candidate pending native verification. The
-[r2 build on Leaner 7](https://github.com/randogelist/test/actions/runs/52362427720/job/161957655037)
-reported two type mismatches. In `prefix_right`, the maximum belongs to the
-nonnegative ray by an explicit membership proof. In `record_core`, a pointwise
-identity identifies normalized production with the continuous quotient.
-Two redundant tactic sequences in `Tests` have also been simplified.
-The theorem statements and hypotheses are unchanged.
+**PreLean r4.** Source candidate pending native verification. The
+[r3 build on Leaner 7](https://github.com/randogelist/test/actions/runs/52363113468/job/161960001369)
+found an ambiguous reference in `UNIT_FAILURE_IFF_DESCENTS`.
+The proof now explicitly applies `Classical.not_imp`. The theorem statements,
+hypotheses and all Spine modules are unchanged.
 The existing R08–R09 equivalence is an imported result. WX01 remains open.
 The target is the implication at the same fixed positive viscosity, with the original
 quantifiers on the datum, drift parameters and cutoff sequence.
