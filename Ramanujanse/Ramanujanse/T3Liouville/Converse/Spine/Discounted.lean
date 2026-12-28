@@ -18,7 +18,7 @@ theorem prefix_right {f : ℝ → ℝ} (hf : ContinuousOn f (Ici 0)) {t : ℝ} (
   let f₀ := fun x : ℝ => f (max x 0)
   have hc : Continuous f₀ :=
     hf.comp_continuous (f := fun x : ℝ => max x 0) (continuous_id.max continuous_const)
-      (fun x => le_max_right _ _)
+      (fun x => Set.mem_Ici.mpr (le_max_right x (0 : ℝ)))
   have h : HasDerivWithinAt (prefixCost f₀) (f₀ t) (Ici 0) t :=
     (hc.integral_hasStrictDerivAt 0 t).hasDerivAt.hasDerivWithinAt
   have hval : f₀ t = f t := by

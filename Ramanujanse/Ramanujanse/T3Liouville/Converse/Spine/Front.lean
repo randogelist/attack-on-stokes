@@ -105,8 +105,13 @@ theorem record_core (a : SmoothDatum) (u : Velocity) (p : Pressure) (T : ℝ) (h
       continuous_halfopen (initial_physicalEnstrophyRate_continuousOn_Icc 1 u T HF.velocity_smooth)
     have hne : ∀ s ∈ Ico (0 : ℝ) T, physicalG u s ^ 2 ≠ 0 :=
       fun s _ => (pow_pos (zero_lt_one.trans_le (hg s)) 2).ne'
-    simpa only [physicalF, normalizedPhysicalProduction, scaledPhysicalProduction, one_mul,
-      physicalG] using (hr.div_const 2).div (hc.pow 2) hne
+    have hform : physicalF u =
+        (fun s => (physicalEnstrophyRate 1 (u s) / 2) / (physicalG u s) ^ 2) := by
+      funext s
+      unfold physicalF normalizedPhysicalProduction scaledPhysicalProduction physicalG
+      rw [one_mul]
+    rw [hform]
+    exact (hr.div_const 2).div (hc.pow 2) hne
   · intro t ht
     have hne : (1 + physicalHalfEnstrophy (u t)) ^ 2 ≠ 0 :=
       (pow_pos (zero_lt_one.trans_le (hg t)) 2).ne'

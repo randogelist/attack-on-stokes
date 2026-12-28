@@ -1,15 +1,17 @@
-# CX_LIOUVILLE to SCB · PreLean r2
+# CX_LIOUVILLE to SCB · PreLean r3
 
 Branch main · 28 December 2026  
-Native source baseline in randogelist/attack-on-stokes at `8b188427345bd56bab853c4d7931cfd50d2cbd67`  
+Native source baseline in randogelist/attack-on-stokes at `5a8c26abdaf1633c5a3c601483e31c060eda8496`  
 Module `Ramanujanse.T3Liouville.Converse.WorkCheck`  
 Namespace `T3Liouville.Converse`
 
-**PreLean r2.** Source candidate pending native verification. In the r1 build
-[on Leaner 7](https://github.com/randogelist/test/actions/runs/52361517153/job/161954529897),
-Lean treated the adjacent closing brackets in `fast_record` as one token.
-The cancellation and the endpoint substitution in `prefix_right` now have
-separate named equalities. The statements and hypotheses are unchanged.
+**PreLean r3.** Source candidate pending native verification. The
+[r2 build on Leaner 7](https://github.com/randogelist/test/actions/runs/52362427720/job/161957655037)
+reported two type mismatches. In `prefix_right`, the maximum belongs to the
+nonnegative ray by an explicit membership proof. In `record_core`, a pointwise
+identity identifies normalized production with the continuous quotient.
+Two redundant tactic sequences in `Tests` have also been simplified.
+The theorem statements and hypotheses are unchanged.
 The existing R08–R09 equivalence is an imported result. WX01 remains open.
 The target is the implication at the same fixed positive viscosity, with the original
 quantifiers on the datum, drift parameters and cutoff sequence.

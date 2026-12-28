@@ -56,7 +56,7 @@ theorem conjugate {g F c q dq lam w : ℝ} (hg : 0 < g) :
         g ^ c * (lam * w * q - dq - c * g * F * q) := by
   rw [Real.rpow_sub_one hg.ne']
   field_simp
-  <;> ring
+  ring
 
 theorem production_cap {D d C : ℝ} (hD : 0 ≤ D) (hC : 0 ≤ C)
     (h : d ≤ C * D ^ 3) : (d / 2) / (1 + D / 2) ^ 2 ≤ 2 * C * D := by
@@ -75,7 +75,6 @@ theorem gate_energy {ν δ C D F : ℝ} (hν : 0 < ν) (hδ : 0 < δ)
     exact le_add_of_nonneg_right hpos
   · have heq : C / (ν ^ 4 * δ) * (2 * ν * D) = (2 * (C / ν ^ 3) * D) / δ := by
       field_simp
-      <;> ring
     rw [heq]
     have hlarge : 1 ≤ (2 * (C / ν ^ 3) * D) / δ :=
       (le_div_iff₀ hδ).mpr (by rw [one_mul]; exact hhigh.le.trans hf)
