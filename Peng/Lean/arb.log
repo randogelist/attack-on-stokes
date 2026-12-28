@@ -1,0 +1,18 @@
+﻿verified diagonal reserve 0.406 and infinite ratio tail
+At 0 of 13852 ratio 1 cells 55
+At 1000 of 13852 ratio 200/133 cells 47989
+At 2000 of 13852 ratio 929/400 cells 105593
+At 3000 of 13852 ratio 889/200 cells 155524
+At 4000 of 13852 ratio 881/100 cells 212373
+At 5000 of 13852 ratio 899/50 cells 264950
+At 6000 of 13852 ratio 714/25 cells 316386
+At 7000 of 13852 ratio 1207/25 cells 368632
+At 8000 of 13852 ratio 2033/25 cells 430617
+At 9000 of 13852 ratio 868/5 cells 499008
+At 10000 of 13852 ratio 1148 cells 566538
+At 11000 of 13852 ratio 2148 cells 623343
+At 12000 of 13852 ratio 3148 cells 663585
+At 13000 of 13852 ratio 4148 cells 699675
+full proof 0 13852 13852
+r intervals 13906 y intervals checked 741385
+PASS 200069/100000 d67c4c8e0997bf9aa4094f93384bad09aa1537586ee08fb06b4fa358eb136bae

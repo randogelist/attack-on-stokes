@@ -1,0 +1,41 @@
+Peng.Critical.mix_bounds {N k l m : ℕ} (hk : k ∈ Finset.Icc 1 N) (hl : l ∈ Finset.Icc 1 N) (hm : m ∈ Finset.Icc 1 N) :
+  9 / 20 ≤ Peng.Critical.mix N k l m ∧ Peng.Critical.mix N k l m ≤ 54
+Peng.Critical.critical_monotone (N : ℕ) (x : ℕ → ℝ) (cut : ∀ (i : ℕ), N < i → x i = 0)
+  (decr : ∀ (n : ℕ), 1 ≤ n → n ≤ N → ↑(n + 1) ^ (5 / 3) * x (n + 1) ≤ ↑n ^ (5 / 3) * x n) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+Peng.Critical.critical_monotone_remainder (N : ℕ) (x : ℕ → ℝ) (cut : ∀ (i : ℕ), N < i → x i = 0)
+  (decr : ∀ (n : ℕ), 1 ≤ n → n ≤ N → ↑(n + 1) ^ (5 / 3) * x (n + 1) ≤ ↑n ^ (5 / 3) * x n) :
+  3 / 20 * x 1 ^ 3 ≤ 2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x - OMA.S_arxiv_2606_27606.C N x
+Peng.Critical.variation_bound (N : ℕ) (x : ℕ → ℝ) (cut : ∀ (i : ℕ), N < i → x i = 0) :
+  3 / 20 * Peng.Critical.totalDrops N x ^ 3 -
+      18 * (3 * Peng.Critical.totalDrops N x ^ 2 * Peng.Critical.totalRises N x + Peng.Critical.totalRises N x ^ 3) ≤
+    2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x - OMA.S_arxiv_2606_27606.C N x
+Peng.Critical.critical_variation (N : ℕ) (x : ℕ → ℝ) (cut : ∀ (i : ℕ), N < i → x i = 0)
+  (cond : 400 * Peng.Critical.totalRises N x ≤ Peng.Critical.totalDrops N x) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+Peng.Critical.critical_variation_strict (N : ℕ) (x : ℕ → ℝ) (cut : ∀ (i : ℕ), N < i → x i = 0)
+  (cond : 400 * Peng.Critical.totalRises N x ≤ Peng.Critical.totalDrops N x) (nonzero : ∃ n, 1 ≤ n ∧ 0 < x n) :
+  OMA.S_arxiv_2606_27606.C N x < 2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+Peng.Critical.power_law (N : ℕ) (hN : 1 ≤ N) :
+  OMA.S_arxiv_2606_27606.C N (Peng.Critical.powerLaw N) + 3 / 20 ≤
+    2 * OMA.S_arxiv_2606_27606.A N (Peng.Critical.powerLaw N) * OMA.S_arxiv_2606_27606.E3 N (Peng.Critical.powerLaw N)
+Peng.Critical.dilate_variation {N d : ℕ} {x : ℕ → ℝ} (hd : 1 ≤ d) (cut : ∀ (i : ℕ), N < i → x i = 0)
+  (supp : ∀ (i : ℕ), ¬d ∣ i → x i = 0)
+  (cond :
+    400 * Peng.Critical.totalRises N (Peng.Critical.compress d x) ≤
+      Peng.Critical.totalDrops N (Peng.Critical.compress d x)) :
+  OMA.S_arxiv_2606_27606.C N x ≤ 2 * OMA.S_arxiv_2606_27606.A N x * OMA.S_arxiv_2606_27606.E3 N x
+'Peng.Critical.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.mix_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.eval_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.critical_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.critical_monotone_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.variation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.variation_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.critical_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.critical_variation_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.power_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.dilate_variation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.dilate_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Peng.Critical.dilate_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]

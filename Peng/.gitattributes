@@ -1,0 +1,3 @@
+# Keep the archived Lean package byte-identical across checkouts.
+Lean/** text eol=lf
+Lean/arb.log -text

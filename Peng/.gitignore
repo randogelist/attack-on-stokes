@@ -1,0 +1,6 @@
+Lean/.lake/
+Lean/*.olean*
+Lean/*.ilean
+Lean/*.ir
+Lean/standalone/*.olean*
+Lean/__pycache__/
