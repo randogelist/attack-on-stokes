@@ -32,8 +32,10 @@ theorem advance (e B m d k : ℕ) :
     starMass e B m d k = mass e B m d (k+1) + removed e B m d k := by
   classical
   have he : (exposed e B m d k).filter (upper B m (k+1)) = words e B m d (k+1) := by
-    ext z
-    simp only [exposed,words,test,upper,Finset.mem_filter]
+    apply Finset.ext
+    intro z
+    rw [Finset.mem_filter, exposed, Finset.mem_filter, words, Finset.mem_filter]
+    unfold test upper
     constructor
     · rintro ⟨⟨hz,ho,hb,_,hc⟩,hu⟩
       exact ⟨hz,ho,hb,hu,hc⟩

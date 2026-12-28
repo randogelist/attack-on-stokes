@@ -84,6 +84,8 @@ theorem anchor_large {B j : ℕ} (hj : B+8 ≤ j) :
     _ ≤ 3^j := Nat.pow_le_pow_right (by decide) (by omega)
     _ ≤ _ := power_large _
 
+set_option exponentiation.threshold 512 in
+set_option maxRecDepth 4096 in
 /-- At the first cut the entire class is known. The extra digit makes
     the site after the forced run a unit. This is a fixed-cut result. -/
 theorem explicit_seed : Seed 256 (3^512) := by

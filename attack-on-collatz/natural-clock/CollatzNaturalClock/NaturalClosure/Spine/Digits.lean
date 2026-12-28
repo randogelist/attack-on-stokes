@@ -59,8 +59,10 @@ theorem pool_mass (e B m d k : ℕ) :
   unfold cylinder mass
   rw [← Finset.sum_filter]
   refine Finset.sum_congr ?_ (fun _ _ => rfl)
-  ext z
-  simp only [words, test, pool, upper, Finset.mem_filter, and_assoc]
+  apply Finset.ext
+  intro z
+  rw [words, Finset.mem_filter, Finset.mem_filter, pool, Finset.mem_filter]
+  simp only [test, upper, and_assoc]
 
 theorem pool_star (e B m d k : ℕ) :
     starMass e B m d k =
@@ -69,8 +71,10 @@ theorem pool_star (e B m d k : ℕ) :
   unfold cylinder starMass
   rw [← Finset.sum_filter]
   refine Finset.sum_congr ?_ (fun _ _ => rfl)
-  ext z
-  simp only [exposed, pool, Finset.mem_filter, and_assoc]
+  apply Finset.ext
+  intro z
+  rw [exposed, Finset.mem_filter, Finset.mem_filter, pool, Finset.mem_filter]
+  simp only [and_assoc]
 
 theorem count_change (m k z : ℕ) :
     tailOnes m k z ≤ tailOnes m (k+1) z ∧ tailOnes m (k+1) z ≤ tailOnes m k z + 2 := by

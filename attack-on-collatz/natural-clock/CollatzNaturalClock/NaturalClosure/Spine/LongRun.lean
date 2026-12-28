@@ -338,8 +338,11 @@ theorem run_class {s C J K : ℕ} (hs : 1 ≤ s) (hK : s ≤ K) (hJ : J ≤ K)
     the proven coarse prefix cost 4·2^256. -/
 theorem gain_256 : 2*coarse*(4*4^256) ≤ 3*3^(2*256) := by
   unfold coarse
+  rw [pow_mul (3 : ℕ) 2 256]
   decide
 
+set_option exponentiation.threshold 512 in
+set_option maxRecDepth 4096 in
 theorem at_one_class_of_variation {J K : ℕ} (hK : 256 ≤ K) (hJ : J ≤ K)
     (hv : Variation 264 1 J) :
     ∃ v M : ℕ, v % 3 ≠ 0 ∧ v % 3^512 = 3^512-1 ∧

@@ -17,8 +17,11 @@ theorem gain_exact :
     gain*coarse*(4*4^256) ≤ 3*3^(2*256) ∧
       3*3^(2*256) < (gain+1)*coarse*(4*4^256) := by
   unfold gain coarse
+  rw [pow_mul (3 : ℕ) 2 256]
   decide
 
+set_option exponentiation.threshold 512 in
+set_option maxRecDepth 4096 in
 /-- No Fourier or variation premise. The same unit cylinder works for
     every large row and every exponent in that cylinder at this fixed cut. -/
 theorem seed_cylinder {K : ℕ} (hK : 256 ≤ K) :
