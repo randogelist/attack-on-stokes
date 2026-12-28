@@ -1,0 +1,162 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "CanonicalURH",
+      "dir": "../../../PriorityBase/CanonicalURH",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RemoteAHVR",
+      "dir": "../../../LeanCutout/CompilePackets/RemoteAHVR",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "KTheta6N",
+      "dir": "../../../KTHETA_6N_ZETA5",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../../../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LanglandsAssembly",
+      "dir": "../../../langlands-assembly",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnTPC",
+      "dir": "../../../attack-on-tpc",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "GoldbachConjecture",
+      "dir": "../../../Goldbach_conjecture",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnHardyLittlewood",
+      "dir": "../../../attack-on-hardy-littlewood",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "SiegUndHeilConditional",
+      "dir": "../../../sieg-und-heil",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "GRH",
+      "dir": "../../../LeanCutout/CompilePackets/AHVRPNT/packages/GRH",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "TheEndOfRH",
+      "dir": "../../../The_end_of_rh",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "PriorityBaseEmporerAllDimensions",
+      "dir": "../../../PriorityBase/EmporerAllDimensions",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "URHCXReciprocalCandidate",
+      "dir": "../../../urh-cx-reciprocal",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AHVRPNT",
+      "dir": "../../../LeanCutout/CompilePackets/AHVRPNT",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AHVR",
+      "dir": "../../../LeanCutout/CompilePackets/AHVRPNT/packages/AHVR",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "HVRThree",
+      "dir": "../../../LeanCutout/CompilePackets/AHVRPNT/packages/HVRThree",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "HVRResolvent",
+      "dir": "../../../LeanCutout/CompilePackets/AHVRPNT/packages/HVRResolvent",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "UniversalRHM149Transfer",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
