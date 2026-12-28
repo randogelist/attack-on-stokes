@@ -197,7 +197,7 @@ def iteration : BitForcing R.PairCondition where
     (R.tail y).stronger (R.valAt r.val.2 y) (R.valAt p.val.2 y)
   refl := by
     intro p
-    refine ⟨Subset.rfl, ?_⟩
+    refine ⟨Set.Subset.rfl, ?_⟩
     intro y _ _
     exact (R.tail y).refl _
   trans := by

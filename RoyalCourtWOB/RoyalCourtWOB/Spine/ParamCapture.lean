@@ -127,7 +127,7 @@ include R in
 theorem dense_sides (T : FirstTree S) : TreeDense (treeSides T) := by
   intro U
   by_cases h : U.val ⊆ T.val
-  · exact ⟨U, Subset.rfl, Or.inl h⟩
+  · exact ⟨U, Set.Subset.rfl, Or.inl h⟩
   · have hx : ∃ x ∈ U.val, x ∉ T.val := by
       by_contra hn
       apply h
@@ -157,7 +157,7 @@ theorem truth (y : Vertex) (hg : S.generic y) :
     by_cases h : ∃ U : FirstTree S, U.val ⊆ T.val ∧ R.forces U
     · obtain ⟨U, hu, hf⟩ := h
       exact ⟨U, hu, Or.inl hf⟩
-    · exact ⟨T, Subset.rfl, Or.inr (fun U hu hf => h ⟨U, hu, hf⟩)⟩
+    · exact ⟨T, Set.Subset.rfl, Or.inr (fun U hu hf => h ⟨U, hu, hf⟩)⟩
   constructor
   · intro hp
     obtain ⟨T, ht, hdec⟩ := R.meets y hg _ R.decisionsCoded hd

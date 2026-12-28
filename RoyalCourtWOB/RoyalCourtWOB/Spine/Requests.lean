@@ -105,7 +105,7 @@ theorem follows_unique (i : κ) (p : (j : κ) → j < i → Set ℕ)
     (hp : A.Follows P old r i p) :
     ∀ j hj, p j hj = A.levels P old r j := by
   intro j
-  refine A.wf.induction j ?_
+  refine A.wf.induction (C := fun k => ∀ hk : k < i, p k hk = A.levels P old r k) j ?_
   intro k ih hk
   have he : (fun l (hl : l < k) => p l (lt_trans hl hk)) =
       (fun l (_ : l < k) => A.levels P old r l) := by
@@ -118,7 +118,8 @@ theorem follows_unique (i : κ) (p : (j : κ) → j < i → Set ℕ)
 theorem levels_eligible (ho : OrdersBase old r)
     (closed : A.PrefixClosure P old r) (thin : P.Thinning old) (i : κ) :
     A.eligible P old i (fun j _ => A.levels P old r j) (A.levels P old r i) := by
-  refine A.wf.induction i ?_
+  refine A.wf.induction (C := fun k =>
+    A.eligible P old k (fun j _ => A.levels P old r j) (A.levels P old r k)) i ?_
   intro k ih
   obtain ⟨d, hd, hinf, hdiag⟩ :=
     closed k _ (A.follows_levels P old r k)

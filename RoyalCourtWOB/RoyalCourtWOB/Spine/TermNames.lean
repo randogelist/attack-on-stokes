@@ -41,7 +41,8 @@ theorem recipe_list {E : Atoms} {s : Z} {e : List Z}
 
 theorem recipe_level (E : Atoms) (o : StageOrd) :
     ∀ x ∈ level E o, ∃ t : Recipe, t.run E = [x] := by
-  refine Ordinal.lt_wf.induction o ?_
+  refine Ordinal.lt_wf.induction (C := fun b : StageOrd =>
+    ∀ x ∈ level E b, ∃ t : Recipe, t.run E = [x]) o ?_
   intro b ih x hx
   rcases mem_level.mp hx with hr | ⟨a,ha,hs⟩
   · obtain ⟨s,rfl⟩ := realCode_surj (ZFSet.mem_powerset.mp hr)

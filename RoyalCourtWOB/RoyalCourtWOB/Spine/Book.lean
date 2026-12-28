@@ -50,7 +50,7 @@ theorem built_eq (i : ι) : B.built i = CantorSplit.layer (B.copyAt i) :=
 
 theorem all_closed : ClosedLayers B.built := by
   intro i
-  refine B.wf.induction i ?_
+  refine B.wf.induction (C := fun k => IsClosed {e | (B.built k).edge e}) i ?_
   intro k ih
   have hc : ClosedLayers (B.earlier k) := B.past_closed k (fun j _ => B.built j) ih
   obtain ⟨hcont,hinj,_,_⟩ := LayerRoute.subcopy_spec hc (B.cont k) (B.inj k)

@@ -48,7 +48,8 @@ theorem oldOrder_spec (wf : WellFounded (fun i j : OldIndex old => i < j)) :
     have aux : ∀ i : OldIndex old, C i.real →
         ∃ a, C a ∧ ∀ b, C b → oldOrder old a b := by
       intro i
-      refine wf.induction i ?_
+      refine wf.induction (C := fun k => C k.real →
+        ∃ a, C a ∧ ∀ b, C b → oldOrder old a b) i ?_
       intro k ih hk
       by_cases h : ∃ j : OldIndex old, j < k ∧ C j.real
       · obtain ⟨j, hj, hm⟩ := h
@@ -194,7 +195,7 @@ theorem canonical_graph {ground : Family → Prop} (R : RequestCodes old Q N)
       fun h => ⟨h.1, h.2.1, h.2.2.1, h.1, h.2.2.2⟩⟩
   have hT : T = R.agenda.levels P old (oldOrder old) := by
     funext i
-    refine R.wf.induction i ?_
+    refine R.wf.induction (C := fun j => T j = R.agenda.levels P old (oldOrder old) j) i ?_
     intro j ih
     have hp : (fun k (_ : k < j) => T k) =
         (fun k (_ : k < j) => R.agenda.levels P old (oldOrder old) k) := by

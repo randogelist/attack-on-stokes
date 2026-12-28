@@ -158,7 +158,7 @@ theorem SeedGeometry.sides_dense (G : SeedGeometry B) (T : SampleTree B a z) :
     TreeDense (S := B.sampleStage a z) (treeSides (S := B.sampleStage a z) T) := by
   intro U
   by_cases h : U.val ⊆ T.val
-  · exact ⟨U, Subset.rfl, Or.inl h⟩
+  · exact ⟨U, Set.Subset.rfl, Or.inl h⟩
   have hx : ∃ x ∈ U.val, x ∉ T.val := by
     by_contra hn
     apply h

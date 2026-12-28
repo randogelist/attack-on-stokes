@@ -29,7 +29,7 @@ theorem one_task (hc : ∀ m, IsClosed (R m)) (hf : ∀ m, Functional (R m))
     (X : Boxes n) (t : Task n) : ∃ Y, Refines Y X ∧ Meets R Y t := by
   rcases t with ⟨i,j,k⟩
   by_cases hij : i = j
-  · exact ⟨X, fun _ => Subset.rfl, fun h => (h hij).elim⟩
+  · exact ⟨X, fun _ => Set.Subset.rfl, fun h => (h hij).elim⟩
   obtain ⟨u,v,hu,hv,ha⟩ := shrink_pair (hc k.val) (hf k.val) (X i) (X j)
   let Y : Boxes n := fun z => if z = i then u else if z = j then v else X z
   refine ⟨Y, ?_, ?_⟩
@@ -49,7 +49,7 @@ theorem finite_tasks (hc : ∀ m, IsClosed (R m)) (hf : ∀ m, Functional (R m))
     (X : Boxes n) (ts : List (Task n)) :
     ∃ Y, Refines Y X ∧ ∀ t ∈ ts, Meets R Y t := by
   induction ts with
-  | nil => exact ⟨X, fun _ => Subset.rfl, by simp⟩
+  | nil => exact ⟨X, fun _ => Set.Subset.rfl, by simp⟩
   | cons t ts ih =>
     obtain ⟨Y, hY, good⟩ := ih
     obtain ⟨Z, hZ, last⟩ := one_task hc hf Y t
