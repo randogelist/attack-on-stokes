@@ -170,7 +170,9 @@ private theorem WeakFlow.remainder (p : WeakFlow H u F T) (P : H →L[ℝ] H)
   filter_upwards [p.slope_bound hF hr,
     Metric.tendsto_nhds.mp hi (ε / C ^ 2) (div_pos hε hC2)] with h hb he
   rw [Real.dist_eq, sub_zero] at he
-  rw [Real.dist_eq, sub_zero, abs_mul, abs_of_nonneg (sq_nonneg _)]
+  have hsq : |‖P (velocitySlope u r h)‖ ^ 2| = ‖P (velocitySlope u r h)‖ ^ 2 :=
+    abs_of_nonneg (sq_nonneg _)
+  rw [Real.dist_eq, sub_zero, abs_mul, hsq]
   have hs := (mask_contract P orth _).trans (pow_le_pow_left₀ (norm_nonneg _) hb 2)
   exact (mul_le_mul_of_nonneg_left hs (abs_nonneg h)).trans_lt ((lt_div_iff₀ hC2).mp he)
 

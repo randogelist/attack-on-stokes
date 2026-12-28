@@ -46,7 +46,11 @@ theorem Bottom.rate (p : Bottom d k E u w lap adv) (hd : 3 ≤ d)
   have hsplit : k ^ ((d : ℝ) / 2) = k ^ (((d : ℝ) - 2) / 2) * k := by
     rw [show (d : ℝ) / 2 = ((d : ℝ) - 2) / 2 + 1 by ring,
       Real.rpow_add hk, Real.rpow_one]
-  rw [inner_sub_right, real_inner_smul_right, p.diffusion, p.split, inner_add_right, p.cancel]
+  have hadv : ⟪w, adv⟫ = ⟪w, p.low⟫ := by
+    calc
+      _ = ⟪w, p.low + p.high⟫ := congrArg (fun z : H => ⟪w, z⟫) p.split
+      _ = _ := by rw [inner_add_right, p.cancel, add_zero]
+  rw [inner_sub_right, real_inner_smul_right, p.diffusion, hadv]
   calc
     _ ≤ -⟪w, p.low⟫ := by
       linarith only [mul_le_mul_of_nonneg_left p.coercive hv.le]
