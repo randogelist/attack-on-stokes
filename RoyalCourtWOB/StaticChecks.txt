@@ -1,0 +1,25 @@
+RoyalCourtWOB BX01–BX13 • PreLean r1
+Text inspection only. No Lean, Lake, kernel audit or worker submission.
+modules   90
+addedModules   16
+sourceLines   12075
+deltaLines   2657
+standaloneLines   12030
+theorems   655
+deltaTheorems   130
+entries   9
+Full internal import closure, no cycles, one Mathlib import in the flat source.
+Matching namespace and section boundaries. Balanced code delimiters.
+No duplicate names detected among indexed declarations.
+No proof holes, standalone axiom declarations or unsafe proof shortcuts detected by source scan.
+Theorem counts include private lemmas. Counts do not establish elaboration or truth.
+
+RoyalCourtWOB.TACHTSIS_WOB_BX_JOINT
+RoyalCourtWOB.TACHTSIS_WOB_BX_CS_PRODUCT
+RoyalCourtWOB.TACHTSIS_WOB_BX_CLASS
+RoyalCourtWOB.TACHTSIS_WOB_BX_REDUCTION
+RoyalCourtWOB.TACHTSIS_WOB_BX_COMPARISON
+RoyalCourtWOB.TACHTSIS_WOB_BX_UNIFORM
+RoyalCourtWOB.TACHTSIS_WOB_BX_MISSING_EXTENSION
+RoyalCourtWOB.TACHTSIS_WOB_BX_SEMANTIC
+RoyalCourtWOB.TACHTSIS_WOB_BX_RELATIVE
