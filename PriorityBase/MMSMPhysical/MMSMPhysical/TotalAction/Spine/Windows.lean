@@ -63,9 +63,9 @@ theorem total_top_iff (h : Cal τ J) :
     · exact total_top_of_failure h hf
     · exact hj
 
-theorem total_iff (h : Cal τ J) (h∞ : τ = ⊤ → total J < ⊤) :
+theorem total_iff (h : Cal τ J) (hGlobal : τ = ⊤ → total J < ⊤) :
     total J < ⊤ ↔ τ = ⊤ :=
-  ⟨global_of_finite h, h∞⟩
+  ⟨global_of_finite h, hGlobal⟩
 
 /-- Test case preventing an invalid inference from countably many windows. -/
 theorem finite_every_unbounded :
@@ -123,7 +123,7 @@ theorem residual_mass (hc : ∀ a, Cal (life a) (fun n => A n a))
   · exact measure_mono Set.subset_union_right
 
 theorem null_iff_windows (hc : ∀ a, Cal (life a) (fun n => A n a))
-    (h∞ : ∀ a, life a = ⊤ → total (fun n => A n a) < ⊤) :
+    (hGlobal : ∀ a, life a = ⊤ → total (fun n => A n a) < ⊤) :
     μ {a | total (fun n => A n a) = ⊤} = 0 ↔
       ∀ n, μ {a | A n a = ⊤} = 0 := by
   constructor
@@ -135,7 +135,7 @@ theorem null_iff_windows (hc : ∀ a, Cal (life a) (fun n => A n a))
   · intro h
     rw [residual_mass μ life A hc h]
     have he : {a | escape (life a) (fun n => A n a)} = ∅ := by
-      exact Set.eq_empty_of_forall_notMem fun a ha => (h∞ a ha.1).ne ha.2
+      exact Set.eq_empty_of_forall_notMem fun a ha => (hGlobal a ha.1).ne ha.2
     rw [he, measure_empty]
 
 end Measure

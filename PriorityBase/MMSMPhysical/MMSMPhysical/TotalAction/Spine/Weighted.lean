@@ -85,7 +85,8 @@ theorem first_crossing {T b : ℝ} {q dq : ℝ → ℝ}
   have hS : IsCompact S := by
     exact (isCompact_Icc : IsCompact (Icc (0 : ℝ) T)).of_isClosed_subset
       (hc.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici) (fun _ hx => hx.1)
-  have hne : S.Nonempty := ⟨T, ⟨hT, le_rfl⟩, min_le_right _ _⟩
+  have hend : m ≤ q T := min_le_right b (q T)
+  have hne : S.Nonempty := ⟨T, ⟨hT, le_rfl⟩, hend⟩
   obtain ⟨u, hu⟩ := hS.exists_isLeast hne
   have huT : u ≤ T := hu.1.1.2
   have hmu : m ≤ q u := hu.1.2

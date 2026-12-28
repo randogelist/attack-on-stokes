@@ -26,8 +26,13 @@ theorem damped {a b L M η : ℝ} {y dy : ℝ → ℝ}
     have hu : HasDerivAt (fun z : ℝ => L * (z - b)) L t := by
       simpa using (((hasDerivAt_id' t).sub_const b).const_mul L)
     have hv := hu.exp.mul ((hd t ht).sub_const (η * M))
-    unfold df f
-    convert hv using 1 <;> ring
+    have hrate : df t =
+        Real.exp (L * (t - b)) * L * (y t - η * M) +
+          Real.exp (L * (t - b)) * dy t := by
+      unfold df
+      ring
+    rw [hrate]
+    exact hv
   obtain ⟨r, hr, hm⟩ := exists_hasDerivAt_eq_slope f df hab con diff
   have hn : df r ≤ 0 := mul_nonpos_of_nonneg_of_nonpos
     (Real.exp_pos _).le (sub_nonpos.mpr (he r hr))
