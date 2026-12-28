@@ -78,7 +78,7 @@ private theorem scale_bounds (hs : ScaleSpec) (n : ℕ) :
     change (4 : ℝ) ^ (j+1) * S (j+1) ≤ 4 ^ j * S j
     rw [pow_succ, mul_assoc]
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-  exact ⟨ge_of_tendsto hs.asymp ((eventually_ge_atTop n).mono fun _ h => hm h),
+  exact ⟨le_of_tendsto hs.asymp ((eventually_ge_atTop n).mono fun _ h => hm h),
     by simpa using hm (Nat.zero_le n)⟩
 
 theorem code_dist_upper (hs : ScaleSpec) (hd : Alphabet d δ L B)
@@ -208,6 +208,7 @@ private theorem prefix_upper {C : ℝ} (hq : 2 ≤ q) (hC : 0 ≤ C)
         Real.div_rpow hC (by positivity : (0 : ℝ) ≤ 4^n), fourth_power_identity hq ht,
         mul_div_cancel₀ _ (by positivity : (q : ℝ)^n ≠ 0)]
 
+set_option maxHeartbeats 600000 in
 private theorem prefix_lower {c : ℝ} (hq : 2 ≤ q) (hc : 0 < c) (hf : Function.Injective f)
     (hl : ∀ x y, x ≠ y → c / 4 ^ (PiNat.firstDiff x y) ≤ dist (f x) (f y))
     (t : ℝ≥0) (ht : (t : ℝ) = Real.log q / Real.log 4) (htp : 0 < t) :
@@ -228,9 +229,12 @@ private theorem prefix_lower {c : ℝ} (hq : 2 ≤ q) (hc : 0 < c) (hf : Functio
     apply ENNReal.ofReal_le_ofReal
     rw [hg, hg, Real.dist_eq]
     let j := PiNat.firstDiff x y
+    have hprefix : ∀ i < j, x i = y i := by
+      intro i hi
+      exact PiNat.apply_eq_of_lt_firstDiff (E := fun _ => Fin q) (x := x) (y := y) (n := i) hi
     calc
       _ ≤ ((q : ℝ) ^ j)⁻¹ :=
-        Real.abs_ofDigits_sub_ofDigits_le fun _ hi => PiNat.apply_eq_of_lt_firstDiff hi
+        Real.abs_ofDigits_sub_ofDigits_le (b := q) (x := x) (y := y) (n := j) hprefix
       _ = (K : ℝ) * (c / 4 ^ j) ^ (t : ℝ) := by
         change _ = (c ^ (t : ℝ))⁻¹ * _
         rw [Real.div_rpow hc.le (by positivity : (0 : ℝ) ≤ 4^j), fourth_power_identity hq ht,

@@ -260,7 +260,7 @@ private theorem flat (h : ScaleSpec) (he : MeasurableEmbedding lawCode)
       ((3 : ℝ≥0∞) / 32)⁻¹ • (volume.restrict (sumset 3)) := by
   let c := (3 : ℝ≥0∞) / 32
   let μ : Measure Words := c⁻¹ • (volume.comap lawCode)
-  have hc : c ≠ 0 := by unfold c; positivity
+  have hc : c ≠ 0 := ENNReal.div_ne_zero.mpr ⟨by norm_num, ENNReal.ofNat_ne_top⟩
   have hf : c ≠ ∞ := by unfold c; finiteness
   haveI : IsProbabilityMeasure μ := by
     constructor
@@ -320,10 +320,17 @@ theorem laws (h : ScaleSpec) (hc : Continuous lawCode) (hi : Function.Injective 
     rw [triple_formula h, ← Measure.map_map hc.measurable (readWord_meas tripleD), readWord_law]
   refine ⟨pair_mass, triple_mass, ?_, ?_, hp.trans (Laws.flat h he hr hv), ?_⟩
   · rw [hp]
-    exact (Laws.full_support pairD (fun i => by rw [pair_mass]; positivity) hc).trans hr
+    refine (Laws.full_support pairD ?_ hc).trans hr
+    intro i
+    rw [pair_mass]
+    exact ENNReal.div_pos two_ne_zero ENNReal.ofNat_ne_top
   · rw [ht]
-    exact (Laws.full_support tripleD
-      (fun i => by rw [triple_mass]; split <;> positivity) hc).trans hr
+    refine (Laws.full_support tripleD ?_ hc).trans hr
+    intro i
+    rw [triple_mass]
+    split
+    · exact ENNReal.div_pos one_ne_zero ENNReal.ofNat_ne_top
+    · exact ENNReal.div_pos three_ne_zero ENNReal.ofNat_ne_top
   · rw [ht, hp]
     exact he.mutuallySingular_map Laws.singular
 
@@ -332,7 +339,7 @@ Lebesgue measure on the line. -/
 theorem LawSpec.singular_volume (h : LawSpec) : draw.map tripleValue ⟂ₘ volume := by
   have hr : volume.restrict (sumset 3) ⟂ₘ draw.map tripleValue := by
     have hs := h.singular.symm.smul ((3 : ℝ≥0∞) / 32)
-    have hn : (3 : ℝ≥0∞) / 32 ≠ 0 := by positivity
+    have hn : (3 : ℝ≥0∞) / 32 ≠ 0 := ENNReal.div_ne_zero.mpr ⟨by norm_num, ENNReal.ofNat_ne_top⟩
     have hf : (3 : ℝ≥0∞) / 32 ≠ ∞ := by finiteness
     rwa [h.uniform, smul_smul, ENNReal.mul_inv_cancel hn hf, one_smul] at hs
   have hv : volume (hr.nullSet ∩ sumset 3) = 0 := by

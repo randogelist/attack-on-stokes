@@ -12,7 +12,7 @@ theorem num_bounds (m : ℕ) (i : Fin (m+1)) : num m i ∈ Icc 0 (m : ℝ) :=
 
 theorem digit_bound (hs : ScaleSpec) (m n : ℕ) (a : ℕ → Fin (m+1)) :
     digits m n a ∈ Icc 0 (S n * m) := by
-  simpa only [mul_zero] using series_bounds hs (num_bounds m) n a
+  simpa only [digits, mul_zero] using series_bounds hs (num_bounds m) n a
 
 theorem digit_step (hs : ScaleSpec) (m n : ℕ) (a : ℕ → Fin (m+1)) :
     digits m n a = w n * num m (a 0) + digits m (n+1) (shift a) :=
@@ -61,8 +61,7 @@ theorem sumset_succ (m : ℕ) (x : ℝ) :
     exact (Fin.sum_univ_succ (fun i => (a i : ℝ))).symm
   · rintro ⟨y,hy,_,⟨a,rfl⟩,rfl⟩
     refine ⟨Fin.cons (α := fun _ => ↥K) ⟨y,hy⟩ a, ?_⟩
-    rw [Fin.sum_univ_succ]
-    simp
+    simp [Fin.sum_univ_succ]
 
 def addBit {m : ℕ} (a : Bits) (b : ℕ → Fin (m+1)) (n : ℕ) : Fin (m+2) :=
   ⟨(a n).val + (b n).val, by have ha := (a n).isLt; have hb := (b n).isLt; omega⟩
@@ -86,7 +85,9 @@ theorem sumset_eq (hs : ScaleSpec) (m : ℕ) : sumset m = range (digits m 0) := 
       exact ⟨fun _ => 0, by simp [digits, series, num]⟩
     · rintro ⟨a,rfl⟩
       refine ⟨Fin.elim0, ?_⟩
-      have ha (i : ℕ) : a i = 0 := Subsingleton.elim _ _
+      have ha (i : ℕ) : (a i).val = 0 := by
+        have := (a i).isLt
+        omega
       simp [digits, series, num, ha]
   | succ m ih =>
     ext x
