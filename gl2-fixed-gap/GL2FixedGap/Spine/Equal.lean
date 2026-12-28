@@ -15,14 +15,12 @@ variable {ι : Type*} {M : ℝ → (ι → ℝ) →ₗ[ℝ] ℝ}
 theorem total_unit (t : ℝ) (x y : ι → ℝ) :
     InUnit (fun i => totalHit t (x i) (y i)) := by
   intro i
-  unfold totalHit
-  split <;> norm_num
+  by_cases h : t < |Real.sqrt (x i) - Real.sqrt (y i)| <;> simp [totalHit, h]
 
 theorem dir_unit (t : ℝ) (x y : ι → ℝ) :
     InUnit (fun i => dirHit t (x i) (y i)) := by
   intro i
-  unfold dirHit
-  split <;> norm_num
+  by_cases h : t < Real.sqrt (x i) - Real.sqrt (y i) <;> simp [dirHit, h]
 
 private theorem root_gap_one {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hlt : a < b)
     (hs : a + b = 3) (hp : a * b = 1) : Real.sqrt b - Real.sqrt a = 1 := by

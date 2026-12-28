@@ -75,6 +75,12 @@ theorem native_hand_both (h : NativePD D s) (ha : 0 ≤ a) (hab : a < b) (k : Bo
   exact ⟨forward_lower D (s := s) (t := 3/8) (c := 1/54) ⟨A⟩ ha hab k (BX02_direction T P H.left H.right),
     reverse_lower D (s := s) (t := 3/8) (c := 1/54) ⟨A⟩ ha hab k (BX02_direction T.swap P H.right H.left)⟩
 
+private theorem joint_unit {ι : Type*} (f g : ι → ℝ) :
+    InUnit (fun i => jointHit (f i) (g i)) := by
+  intro i
+  by_cases h : 1 < f i - g i ∧ 3/8 < Real.sqrt (f i) - Real.sqrt (g i) <;>
+    simp [jointHit, h]
+
 /-- Both strict gaps hold on the same set, including when k selects degree one.
 The displayed trace rows are evaluated only at first powers by proportion. -/
 theorem native_joint (h : NativePD D s) (ha : 0 ≤ a) (hab : a < b) (k : Bool) :
@@ -87,16 +93,10 @@ theorem native_joint (h : NativePD D s) (ha : 0 ≤ a) (hab : a < b) (k : Bool) 
   have T := GL2FixedGap.BX01 (A.gram.interval ha hab)
   have P := (places D).interval_positive hab
   constructor
-  · refine GL2FixedGap.BX05 (places D) A.gram (powerBound D) ha hab k ?_
-      (BX02_joint T P H.left H.right)
-    intro i
-    unfold jointHit
-    split <;> norm_num
-  · refine GL2FixedGap.BX05 (places D) A.gram (powerBound D) ha hab k ?_
-      (BX02_joint T.swap P H.right H.left)
-    intro i
-    unfold jointHit
-    split <;> norm_num
+  · exact GL2FixedGap.BX05 (places D) A.gram (powerBound D) ha hab k
+      (joint_unit (x D) (y D)) (BX02_joint T P H.left H.right)
+  · exact GL2FixedGap.BX05 (places D) A.gram (powerBound D) ha hab k
+      (joint_unit (y D) (x D)) (BX02_joint T.swap P H.right H.left)
 
 end GL2FixedGap
 end

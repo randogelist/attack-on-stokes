@@ -81,7 +81,7 @@ theorem totalCount_eq (k : Bool) (a b t : ℝ) :
   unfold totalCount
   apply first_power D k a b
   intro v
-  unfold totalHit x y
+  dsimp only [totalHit, x, y]
   rw [traceRow_one, traceRow_one, Real.sqrt_sq (norm_nonneg (hecke D.left v.val)),
     Real.sqrt_sq (norm_nonneg (hecke D.right v.val))]
 
@@ -91,7 +91,7 @@ theorem forwardCount_eq (k : Bool) (a b t : ℝ) :
   unfold forwardCount
   apply first_power D k a b
   intro v
-  unfold dirHit x y
+  dsimp only [dirHit, x, y]
   rw [traceRow_one, traceRow_one, Real.sqrt_sq (norm_nonneg (hecke D.left v.val)),
     Real.sqrt_sq (norm_nonneg (hecke D.right v.val))]
 
@@ -101,7 +101,7 @@ theorem reverseCount_eq (k : Bool) (a b t : ℝ) :
   unfold reverseCount
   apply first_power D k a b
   intro v
-  unfold dirHit x y
+  dsimp only [dirHit, x, y]
   rw [traceRow_one, traceRow_one, Real.sqrt_sq (norm_nonneg (hecke D.right v.val)),
     Real.sqrt_sq (norm_nonneg (hecke D.left v.val))]
 
