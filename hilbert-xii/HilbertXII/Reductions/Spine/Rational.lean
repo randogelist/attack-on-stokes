@@ -113,7 +113,8 @@ theorem boundary (law : A.PrimeLaw σ) (hf : ClassInvariant f)
   obtain ⟨V, ha, hv, heq⟩ := hx.extendsAt
   have hn : normalizer 1 ≠ 0 := by rw [normalizer_one]; exact inv_ne_zero logTwo_ne
   refine ⟨fun s => V s / normalizer s, ha.div normalizer_analytic hn, ?_, ?_⟩
-  · rw [hv, Nat.cast_one, one_mul, hmean, normalizer_one, mul_comm, mul_div_cancel_right₀ _
+  · change V 1 / normalizer 1 = avg f
+    rw [hv, Nat.cast_one, one_mul, hmean, normalizer_one, mul_comm, mul_div_cancel_right₀ _
       (inv_ne_zero logTwo_ne)]
   · filter_upwards [heq, normalizer_analytic.continuousAt.tendsto.eventually_ne hn] with s hs hne hr
     rw [hs hr, PrimeIndex.rightSeries, Nat.cast_one, one_mul, mul_comm, mul_div_cancel_right₀ _ hne]
@@ -156,7 +157,7 @@ theorem seed_boundary {C : Type*} [CommGroup C] [Fintype C]
   have hc : AnalyticAt ℂ (fun _ : ℂ => (Fintype.card C : ℂ)) 1 := analyticAt_const
   rw [← selected_average]
   refine ⟨ht.const_mul _, fun s => (Fintype.card C : ℂ) * V s, hc.mul hV, ?_, ?_⟩
-  · rw [h1]
+  · exact congrArg (fun z : ℂ => (Fintype.card C : ℂ) * z) h1
   · filter_upwards [hh] with s hs hright
     rw [hs hright]
 

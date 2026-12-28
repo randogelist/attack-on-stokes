@@ -142,9 +142,7 @@ variable {D : Type*} [CommGroup D] [Finite D]
 
 private theorem character_power_one (ψ : D →* ℂˣ) (x : D) (hx : ψ x = 1) (k : ℕ) :
     (ψ ^ k) x = 1 := by
-  induction k with
-  | zero => rw [pow_zero] <;> rfl
-  | succ k ih => rw [pow_succ, MonoidHom.mul_apply, ih, hx, one_mul]
+  rw [MonoidHom.pow_apply, hx, one_pow]
 
 /-- A list of characters separates points iff it generates the dual. -/
 def Separating (b : Fin l → D →* ℂˣ) : Prop :=
@@ -154,11 +152,15 @@ theorem separating_iff_generate (b : Fin l → D →* ℂˣ) :
     Separating b ↔ Subgroup.closure (Set.range b) = ⊤ := by
   letI : Finite (D →* ℂˣ) := Finite.of_injective _
     (CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity D ℂ).some.injective
+  haveI : HasEnoughRootsOfUnity ℂ (Monoid.exponent (D →* ℂˣ)) := by
+    rw [Monoid.exponent_eq_of_mulEquiv
+      (CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity D ℂ).some]
+    infer_instance
   constructor
   · intro hb
     apply top_unique
     intro ψ _
-    apply (CommGroup.forall_monoidHom_apply_eq_one_iff ℂ _ ψ).mp
+    apply (CommGroup.forall_monoidHom_apply_eq_one_iff ℂ (Subgroup.closure (Set.range b)) ψ).mp
     intro φ hφ
     have he : CommGroup.monoidHomMonoidHomEquiv D ℂ φ = 1 := by
       apply hb
@@ -172,7 +174,7 @@ theorem separating_iff_generate (b : Fin l → D →* ℂˣ) :
     let ev : (D →* ℂˣ) →* ℂˣ :=
       { toFun := fun χ => χ x, map_one' := rfl, map_mul' := fun _ _ => rfl }
     have hle : Subgroup.closure (Set.range b) ≤ ev.ker := by
-      apply Subgroup.closure_le.mpr
+      apply (Subgroup.closure_le ev.ker).mpr
       rintro _ ⟨i, rfl⟩
       exact hx i
     rw [map_one]

@@ -36,6 +36,7 @@ theorem fixes_adjoin_iff (z : I → L) (σ : L ≃ₐ[E] L) :
         IntermediateField.fixedField (fixesList E z) := by
       apply IntermediateField.adjoin_le_iff.mpr
       rintro _ ⟨i, rfl⟩
+      change z i ∈ IntermediateField.fixedField (fixesList E z)
       rw [IntermediateField.mem_fixedField_iff]
       exact fun _ hτ => hτ i
     exact ((IntermediateField.le_iff_le _ _).mp hsub) (show σ ∈ fixesList E z from h)
@@ -179,13 +180,13 @@ theorem rank_test {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
       intro v hv
       obtain ⟨t, ht, rfl⟩ := hlift v
       have hh := LinearMap.mem_ker.mp hv
-      exact Submodule.mem_bot.mpr ((hzero t ht).mpr (h t ht
+      exact (Submodule.mem_bot k).mpr ((hzero t ht).mpr (h t ht
         (fun i => (hentry t ht i).mp (congrFun hh i))))
     · intro h t ht hh
       have hm : coord t ∈ LinearMap.ker M :=
         LinearMap.mem_ker.mpr (funext fun i => (hentry t ht i).mpr (hh i))
       rw [h] at hm
-      exact (hzero t ht).mp (Submodule.mem_bot.mp hm)
+      exact (hzero t ht).mp ((Submodule.mem_bot k).mp hm)
   rw [he, ← Submodule.finrank_eq_zero]
   have h := M.finrank_range_add_finrank_ker
   omega
