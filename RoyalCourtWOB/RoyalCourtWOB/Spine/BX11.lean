@@ -29,7 +29,7 @@ def terminalMoves (p : Prop) : (terminalOrder p).Moves where
 
 def terminalGeneric (p : Prop) : GenericBit (terminalOrder p) p where
   filterSet := Set.univ
-  marked := { _ | p }
+  marked := fun _ : Unit => p
   internalSet _ := True
   directed := fun _ _ _ _ => ⟨(), Set.mem_univ _, True.intro, True.intro⟩
   meets := by

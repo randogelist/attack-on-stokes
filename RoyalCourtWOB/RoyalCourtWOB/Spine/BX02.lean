@@ -176,7 +176,8 @@ theorem second_moment (s : Finset ℕ) :
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl ?_
         intro i _
-        rw [← Finset.mul_sum, ← Finset.sum_mul, pow_two] <;> rfl
+        rw [← Finset.mul_sum, ← Finset.sum_mul]
+        exact congrArg (fun z : ℚ => W.w i * z) (pow_two (Y i)).symm
   rw [h₁,h₂]
   exact W.mean_square Y
 
@@ -208,14 +209,15 @@ private theorem sparse_family {p : ℕ → Prop} {r : ℚ} (hp : Often p)
       · exact hpk
       · exact hm n hn
     · intro i hi j hj hij
-      rcases Finset.mem_insert.mp hi with rfl | hi
-      · rcases Finset.mem_insert.mp hj with hji | hj
-        · exact (hij hji.symm).elim
-        · rw [M.symm]
-          exact hrow j hj
-      · rcases Finset.mem_insert.mp hj with rfl | hj
-        · exact hrow i hi
-        · exact ht i hi j hj hij
+      rcases Finset.mem_insert.mp hi with hik | his
+      · rcases Finset.mem_insert.mp hj with hjk | hjs
+        · exact (hij (hik.trans hjk.symm)).elim
+        · rw [hik, M.symm]
+          exact hrow j hjs
+      · rcases Finset.mem_insert.mp hj with hjk | hjs
+        · rw [hjk]
+          exact hrow i his
+        · exact ht i his j hjs hij
 
 private theorem row_bound {r : ℚ} (hr : 0 ≤ r) (s : Finset ℕ) (n : ℕ) (hn : n ∈ s)
     (h : ∀ k ∈ s, n ≠ k → M.joint n k ≤ r) :
@@ -247,7 +249,7 @@ theorem frequent_pair {p : ℕ → Prop} {δ : ℚ} (hd : 0 < δ) (hp : Often p)
     calc
       _ ≤ ∑ _n ∈ s, (1+(s.card:ℚ)*(δ^2/2)) :=
         Finset.sum_le_sum (fun n h => M.row_bound (by positivity) s n h (hlo n h))
-      _ = _ := by simp [hs,nsmul_eq_mul]
+      _ = _ := by rw [Finset.sum_const, nsmul_eq_mul, hs]
   have hl : ((m:ℚ)*δ)^2 ≤ (m:ℚ)*(1+(m:ℚ)*(δ^2/2)) :=
     le_trans (pow_le_pow_left₀ (by positivity) hδ 2) (le_trans (M.second_moment s) hu)
   have hbig := (div_lt_iff₀ (sq_pos_of_pos hd)).mp hm'
