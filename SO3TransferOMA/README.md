@@ -14,9 +14,11 @@ for any use of `sorryAx` or unexpected axioms.
 
 The [catalogue](https://github.com/lefttosolve2/open-math-agents/blob/d2f40f0bc00311fbf7395cc4a6c4a5c8c6558c29/data/catalog.json)
 points to [formal-conjectures at 9097e2f90e66d2f6244209cb1c07f7120d17ec53](https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53).
-Lean is pinned to 4.33.1. Its dependency graph is reproduced in the lock,
-including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
-The sibling SO3Transfer project retains its separate Lean 4.33.0 pin.
+That upstream snapshot uses Lean and Mathlib 4.33.1. This compatibility
+check uses Lean 4.33.0 and Mathlib db584cd6d46c92f209a44c0f1c829460d327499d,
+matching the pinned dependency graph in the sibling SO3Transfer package.
+The official statement and the adapter are unchanged. Results apply only
+to the toolchain and source revision actually checked.
 
 This is a native compilation check of the formal catalogue predicate.
 It does not run the site's complete submission checker, certify a proof,
