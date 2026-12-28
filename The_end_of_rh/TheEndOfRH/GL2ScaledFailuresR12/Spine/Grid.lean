@@ -69,9 +69,14 @@ theorem grid_bound {D : Twists M X} {l : M} {C t : ℝ}
   have hj : (gridJ t : ℝ) ≤ t^8 := Nat.floor_le (by positivity)
   have hj2 : (gridJ t : ℝ)^2 ≤ (t^8)^2 := pow_le_pow_left₀ (Nat.cast_nonneg _) hj 2
   have hb : 0 ≤ C * gridQ t * Real.log t / t ^ 24 := by positivity
-  unfold violations
-  refine (zeroGrid_union_bound _ (gridJ t) (centers t) (cell D l) (t^4)
-    _ hb hentry).trans ?_
+  have hu := zeroGrid_union_bound (D.generators l (t ^ 32)) (gridJ t)
+    (centers t) (cell D l) (t^4) (C * gridQ t * Real.log t / t^24) hb hentry
+  -- Compare membership without identifying the two decision procedures.
+  refine le_trans ?_ (hu.trans ?_)
+  · apply Nat.cast_le.mpr
+    apply Finset.card_le_card
+    intro x hx
+    simpa only [violations, Finset.mem_filter] using hx
   calc
     _ ≤ 3 * t^4 * (t^8)^2 * (C * gridQ t * Real.log t / t^24) :=
       mul_le_mul_of_nonneg_right
@@ -91,7 +96,7 @@ theorem grid_gap {C t : ℝ} (hC : 0 < C) (ht : 1 < t) (hlarge : 3*C < t) :
     _ = gridQ t * (3 * C * Real.log t) / t^4 := by ring
     _ < gridQ t * t^2 / t^4 :=
       div_lt_div_of_pos_right (mul_lt_mul_of_pos_left hsmall hq) (by positivity)
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 theorem band_of_grid {D : Twists M X} {T : ℝ → ℝ}
     (hu : Entry284 D T) (ht : Test286 D) : Band77 T := by
