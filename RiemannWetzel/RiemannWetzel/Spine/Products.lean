@@ -81,7 +81,8 @@ theorem bx04_symmetry (hb : D.Box b) : RealEven (D.curve b) := by
     rw [factor, factor, show 1 - s - half = -(s - half) by unfold half; ring, neg_sq]
   · intro s
     change D.curve b (conj s) = conj (D.curve b s)
-    have hhalf : conj half = half := by simp [half]
+    have hhalf : conj half = half := by
+      simp only [half, map_div₀, map_one, map_ofNat]
     have hc : conj (xi half) = xi half := by rw [← xi_conj, hhalf]
     rw [curve, curve, map_mul, hc, (D.factor_product hb s).map_tprod (starRingEnd ℂ)
       (by fun_prop)]

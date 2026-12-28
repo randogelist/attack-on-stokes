@@ -39,10 +39,11 @@ theorem gamma_log_bounds {x : ℝ} (hx : 2 ≤ x) :
       y * Real.log y - 3*y ≤ Real.log (Real.Gamma y) ∧
         Real.log (Real.Gamma y) ≤ y * Real.log y := by
     have hpos : 0 < y := by linarith
-    have hlo := Real.Gamma_strictMonoOn_Ici.monotoneOn
-      (show (2 : ℝ) ∈ Ici 2 from le_rfl) (show y ∈ Ici 2 from hy) hy
-    have hhi := Real.Gamma_strictMonoOn_Ici.monotoneOn
-      (show y ∈ Ici 2 from hy) (show (3 : ℝ) ∈ Ici 2 from by norm_num) hy'
+    have htwo : (2 : ℝ) ∈ Ici 2 := Set.mem_Ici.mpr (le_refl (2 : ℝ))
+    have hyI : y ∈ Ici 2 := Set.mem_Ici.mpr hy
+    have hthree : (3 : ℝ) ∈ Ici 2 := Set.mem_Ici.mpr (hy.trans hy')
+    have hlo := Real.Gamma_strictMonoOn_Ici.monotoneOn htwo hyI hy
+    have hhi := Real.Gamma_strictMonoOn_Ici.monotoneOn hyI hthree hy'
     have h3 : Real.Gamma 3 = 2 := by
       rw [show (3 : ℝ) = 2+1 by norm_num, Real.Gamma_add_one (by norm_num), Real.Gamma_two,
         mul_one]
