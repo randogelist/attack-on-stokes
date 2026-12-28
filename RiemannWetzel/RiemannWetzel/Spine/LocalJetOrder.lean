@@ -51,8 +51,10 @@ theorem pivot_order (s : ℂ) : analyticOrderAt (pivot s) s = (ram s : ℕ∞) :
     rw [e, analyticOrderAt_centeredMonomial]
     simp [ram]
   · have hd : HasDerivAt (pivot s) (2 * (s-half)) s := by
-      simpa [pivot, node] using
-        ((((hasDerivAt_id' s).sub_const half).pow 2).sub_const (node s))
+      have hsq : HasDerivAt (fun z : ℂ => (z - half)^2) (2 * (s - half)) s := by
+        refine (((hasDerivAt_id' s).sub_const half).pow 2).congr_deriv ?_
+        norm_num
+      exact hsq.sub_const (node s)
     have ha : AnalyticAt ℂ (pivot s) s := by unfold pivot node; fun_prop
     have hne : deriv (pivot s) s ≠ 0 := by
       rw [hd.deriv]

@@ -88,7 +88,7 @@ theorem fresh_block (hx : D.XiExpansion) (hb : D.allowed univ b) (N : ℕ)
     have htop := lt_min hw.2.1 hw.2.2.1
     dsimp only [lo, hi, u]
     constructor <;> linarith [hw.1]
-  have hsep {i j : Fin m} (h : i < j) : hi j ≤ lo i := by
+  have hsep ⦃i j : Fin m⦄ (h : i < j) : hi j ≤ lo i := by
     dsimp only [lo, hi]
     apply neg_le_neg
     exact (min_le_right _ _).trans (D.mono (Nat.succ_le_of_lt (hmono h)))
@@ -107,13 +107,13 @@ theorem fresh_block (hx : D.XiExpansion) (hb : D.allowed univ b) (N : ℕ)
     degree := by
       rw [natDegree_prod_of_monic Finset.univ (fun i => X + C (u i))
         (fun i _ => monic_X_add_C (u i))]
-      simp [natDegree_X_add_C]
+      simp
     room := Nat.lt_succ_self _
     lo := lo
     hi := hi
     ordered := fun i => by linarith [(hmid i).1, (hmid i).2]
     separated := hdis
-    crossing := block_crossing u lo hi hmid hsep
+    crossing := block_crossing u lo hi hmid (@hsep)
   }
   refine ⟨P, slot, hmono.injective, hfresh, rfl, ?_, ?_, ?_⟩
   · rw [monicPart, Finset.prod_image hmono.injective.injOn] <;> rfl

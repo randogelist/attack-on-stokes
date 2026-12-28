@@ -54,7 +54,10 @@ private theorem atom_order (i : Occ) (z : ℂ) :
       exact w_ne i h
     apply (atom_an i z).analyticOrderAt_eq_one_of_zero_deriv_ne_zero ((atom_zero i z).mpr h)
     have hd : HasDerivAt (atom i) (-(2*z / (w i)^2)) z := by
-      simpa [atom] using (((hasDerivAt_id' z).pow 2).div_const ((w i)^2)).const_sub (1 : ℂ)
+      have hsq : HasDerivAt (fun t : ℂ => t^2) (2 * z) z := by
+        refine ((hasDerivAt_id' z).pow 2).congr_deriv ?_
+        norm_num
+      exact (hsq.div_const ((w i)^2)).const_sub (1 : ℂ)
     rw [hd.deriv]
     exact neg_ne_zero.mpr (div_ne_zero (mul_ne_zero two_ne_zero hn) (pow_ne_zero 2 (w_ne i)))
   · rw [if_neg h, ENat.natCast_zero]
@@ -90,7 +93,7 @@ theorem poly_order {R : ℝ} {z : ℂ} (hz : ‖z‖ ≤ R) :
   have he : {i : Occ | w i = z ∨ w i = -z} =
       ↑((cut R).filter (fun i => w i = z ∨ w i = -z)) := by
     ext i
-    simp only [mem_setOf_eq, Finset.mem_coe, Finset.mem_filter, mem_cut]
+    simp only [mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, mem_cut]
     refine ⟨fun hi => ⟨?_,hi⟩, And.right⟩
     rcases hi with hi | hi
     · rwa [hi]
