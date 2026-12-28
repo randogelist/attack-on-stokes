@@ -74,7 +74,8 @@ private theorem small_limit (hb : 0 < b) (a : ℝ) {c : ℝ} (hc : 1 < c)
   unfold Moment at h1
   have hmain := (hlog.const_mul (b/(b-a))).mul ((h1.comp hpow).div_const (Real.log 2))
   have hbad := (hlog'.const_mul (b/(b-a))).mul_const (R.omitted.length:ℝ)
-  simpa only [smallNorm, Function.comp_def, Real.rpow_one, mul_zero, zero_mul, zero_add]
+  delta smallNorm
+  simpa only [Function.comp_def, Real.rpow_one, mul_zero, zero_mul, zero_add]
     using hmain.add hbad
 
 set_option maxHeartbeats 1000000 in
@@ -88,7 +89,8 @@ private theorem normalized_upper {c X : ℝ} (ha : 0 ≤ a) (hab : a < b)
   have h2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have he : R.extra a b X ≤ (R.omitted.length:ℝ) := by
     unfold extra
-    exact_mod_cast List.length_filter_le _ _
+    apply Nat.cast_le.mpr
+    exact List.length_filter_le _ R.omitted
   have hh := add_le_add (R.split_count (a := a) hc hT) (mul_le_mul_of_nonneg_left he hL.le)
   unfold scale total
   rw [div_mul_eq_mul_div, mul_add]

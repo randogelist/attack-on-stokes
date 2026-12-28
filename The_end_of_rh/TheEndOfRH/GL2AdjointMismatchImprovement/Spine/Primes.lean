@@ -88,7 +88,7 @@ def count (d : Bool) (a b : ℝ) (f : V × ℕ → ℝ) (X : ℝ) : ℝ :=
   ∑ i ∈ R.band a b X, if R.keep d i then f i else 0
 
 def extra (a b X : ℝ) : ℝ :=
-  ((R.omitted.filter (fun q => decide (a*X < (q:ℝ) ∧ (q:ℝ) ≤ b*X))).length : ℝ)
+  ((R.omitted.filter (fun q : ℕ => decide (a*X < (q:ℝ) ∧ (q:ℝ) ≤ b*X))).length : ℝ)
 
 def total (a b X : ℝ) : ℝ :=
   R.count false a b (fun _ => 1) X + R.extra a b X
