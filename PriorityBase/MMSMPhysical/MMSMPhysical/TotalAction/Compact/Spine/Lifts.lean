@@ -1,6 +1,5 @@
 import MMSMPhysical.TotalAction.Compact.Spine.Fixed
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 /-! BX42. Total coordinate maps into the two fixed real cores.
 The hypotheses on valid slices refer only to unlifted Fourier data.
@@ -30,8 +29,10 @@ theorem Radial.square_bound {m : ℝ → ℝ} (hm : Radial m) :
     by_cases h : b < |r| <;> simp [h]
   | ball j b =>
     refine ⟨j, fun r => ?_⟩
+    change (if |r| ≤ b then Real.sqrt (|r| ^ j) else 0) ^ 2 ≤ |r| ^ j
     by_cases h : |r| ≤ b
-    · rw [if_pos h, Real.sq_sqrt (pow_nonneg (abs_nonneg _) _)] <;> exact le_rfl
+    · rw [if_pos h]
+      exact (Real.sq_sqrt (pow_nonneg (abs_nonneg r) j)).le
     · rw [if_neg h, zero_pow (by decide : 2 ≠ 0)]
       exact pow_nonneg (abs_nonneg _) _
   | prod _ _ ih ik =>
@@ -127,8 +128,8 @@ theorem wholeRaw_measurable (f : Euclidean.Field d) (hf : Euclidean.FiniteSlice 
     let v := Lp.fourierTransformₗᵢ (Euclidean.Space d) ℂ
       ((hf j).toLp (Euclidean.vectorComponent f j))
     have hd : Continuous (fun ξ : Euclidean.Space d => (2 * Real.pi)⁻¹ • ξ) :=
-      continuous_const.smul continuous_id
-    exact v.stronglyMeasurable.measurable.comp hd.measurable
+      continuous_const_smul (T := Euclidean.Space d) ((2 * Real.pi)⁻¹)
+    exact (Lp.stronglyMeasurable v).measurable.comp hd.measurable
   exact (PiLp.continuous_toLp 2 (fun _ : Fin d => ℂ)).measurable.comp hm
 
 theorem WholeOK.raw_moment {f : Euclidean.Field d} (h : WholeOK f) (n : ℕ) :
@@ -223,7 +224,7 @@ private theorem WholeOK.regular {f : Euclidean.Field d} (h : WholeOK f) :
     mul_nonneg (pow_nonneg (abs_nonneg _) _) (sq_nonneg _)) ?_
   filter_upwards [he] with ξ hξ
   change |(continuum d).ω ξ| ^ n * ‖repair g ξ‖ ^ 2 ≤ |(continuum d).ω ξ| ^ n * ‖g ξ‖ ^ 2
-  rw [hξ] <;> exact le_rfl
+  rw [hξ]
 
 def wholeLift (f : Euclidean.Field d) : W d := by
   classical
@@ -272,7 +273,8 @@ theorem wholeLift_parseval (f : Euclidean.Field d) (h : WholeOK f) :
   have hp : ∀ j ∈ (Finset.univ : Finset (Fin d)), Integrable (p j) volume :=
     fun j _ => (memLp_two_iff_integrable_sq_norm (h.finite j).aestronglyMeasurable).mp (h.finite j)
   have hq : ∀ j ∈ (Finset.univ : Finset (Fin d)), Integrable (q j) volume :=
-    fun j _ => (memLp_two_iff_integrable_sq_norm (w j).aestronglyMeasurable).mp (w j).memLp
+    fun j _ => (memLp_two_iff_integrable_sq_norm (Lp.aestronglyMeasurable (w j))).mp
+      (Lp.memLp (w j))
   have hphys : (fun x => ‖f x‖ ^ 2) = fun x => ∑ j, p j x := by
     funext x
     simp only [p,Euclidean.vectorComponent,Complex.norm_real,EuclideanSpace.norm_sq_eq]
