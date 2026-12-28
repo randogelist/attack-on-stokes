@@ -16,8 +16,8 @@ theorem packed_continuous {f g : Vertex → Vertex} (hf : Continuous f) (hg : Co
   apply continuous_pi
   intro n
   by_cases hn : n % 2 = 0
-  · simpa only [pairVertex,if_pos hn] using (continuous_apply (n / 2)).comp hf
-  · simpa only [pairVertex,if_neg hn] using (continuous_apply (n / 2)).comp hg
+  · simpa only [pairVertex, if_pos hn, Function.comp_def] using (continuous_apply (n / 2)).comp hf
+  · simpa only [pairVertex, if_neg hn, Function.comp_def] using (continuous_apply (n / 2)).comp hg
 
 theorem repack (v : Vertex) : pairVertex (unpackEdge v).1 (unpackEdge v).2 = v := by
   funext n

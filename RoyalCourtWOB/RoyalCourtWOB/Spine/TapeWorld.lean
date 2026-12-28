@@ -109,7 +109,7 @@ theorem row_before {i j : OldIndex old} (hj : j < i) :
   rw [earlierCode,row_packSeeds,priorRow,hm]
   refine ⟨rfl,?_⟩
   intro n
-  change pairVertex (W.branch j) _ (2*n) = _
+  dsimp only [CantorSplit.prepend]
   have h₀ : (2*n) % 2 = 0 := by omega
   have h₁ : (2*n) / 2 = n := by omega
   simp only [pairVertex,h₀,if_true,h₁]
