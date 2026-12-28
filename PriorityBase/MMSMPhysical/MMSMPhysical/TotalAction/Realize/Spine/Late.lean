@@ -129,7 +129,7 @@ theorem torus_tail {β C : ℝ} (hv : 0 < ν) (hβ : 0 < β)
       tendsto_atTop.2 fun b => (eventually_ge_atTop (b / β)).mono fun x hx =>
         ((div_le_iff₀ hβ).mp hx).trans_eq (mul_comm _ _)
     have he := Real.tendsto_exp_neg_atTop_nhds_zero.comp ha
-    simpa only [mul_zero] using he.const_mul (-(C / (β * ν ^ 3)))
+    simpa only [G, Function.comp_apply, mul_zero] using he.const_mul (-(C / (β * ν ^ 3)))
   have hu := compare_remaining (dF := fun x => R x ^ 2 / ν ^ 3)
     (fun x hx => cost_deriv hv hc hq (ht.trans_le hx)) hg (cost_limit hf) hlim
     (fun x hx => div_le_div_of_nonneg_right (h x hx) (by positivity))
