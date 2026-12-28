@@ -85,7 +85,7 @@ theorem realize (hs : ScaleSpec) {d : Fin q → ℝ} {N : ℕ} (T : ℕ → Set 
   refine ⟨a, ?_⟩
   unfold series
   apply HasSum.tsum_eq
-  apply (hasSum_iff_tendsto_nat (series_summable hs d N a)).2
+  apply (Summable.hasSum_iff_tendsto_nat (series_summable hs d N a)).2
   simp_rw [tel]
   simpa only [sub_zero] using (tendsto_const_nhds (x := x)).sub ht
 

@@ -73,7 +73,7 @@ theorem tail (n : ℕ) : HasSum (fun k : ℕ => w (k+n)) (S n) := by
     summable_of_sum_range_le (c := S n) (fun k => (h.wpos _).le) fun m => by
       rw [tel]
       exact sub_le_self _ (h.pos _).le
-  apply (hasSum_iff_tendsto_nat hs).2
+  apply (Summable.hasSum_iff_tendsto_nat hs).2
   simp_rw [tel]
   simpa only [Function.comp_def, sub_zero] using
     (tendsto_const_nhds (x := S n)).sub (h.vanishes.comp (tendsto_add_atTop_nat n))
