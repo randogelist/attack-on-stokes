@@ -8,7 +8,7 @@ namespace UniversalRHTransfer
 
 /-- Translate a natural range to the closed integer interval [-n,n]. -/
 def gridAxis176 (n : ℕ) : Finset ℤ :=
-  (Finset.range (2*n+1)).image (fun i => (i : ℤ) - (n : ℤ))
+  (Finset.range (2*n+1)).image (fun i : ℕ => (i : ℤ) - (n : ℤ))
 
 private theorem mem_gridAxis176 (n : ℕ) (a : ℤ) :
     a ∈ gridAxis176 n ↔ -(n : ℤ) ≤ a ∧ a ≤ (n : ℤ) := by
