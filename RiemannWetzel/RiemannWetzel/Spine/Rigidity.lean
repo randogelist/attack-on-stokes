@@ -78,13 +78,14 @@ theorem exact_eq_ref (hg : XiRayGrowth) (hx : D.XiExpansion)
     by_contra hl
     have h₂ : 2 * l ≠ 0 := Nat.mul_ne_zero (by decide) hl
     exact D.bx04_center D.base_box (by
-      simpa only [add_zero, zero_pow h₂, mul_zero, zero_mul] using he 0)
+      simpa only [ref, add_zero, zero_pow h₂, mul_zero, zero_mul] using he 0)
   subst l
   apply remove_central_power (k := k) hf.1.normalized href.1.normalized href.1.line
     (div_ne_zero hc.1 hA.1)
   intro z
   rw [hp, he, mul_zero, pow_zero, mul_one]
-  field_simp [hA.1]
+  rw [← mul_assoc (C / A * z ^ (2 * k)) A,
+    mul_right_comm (C / A) (z ^ (2 * k)) A, div_mul_cancel₀ C hA.1]
 
 theorem bx13 (hg : XiRayGrowth) (hx : D.XiExpansion)
     (ha : D.ExactExpansion) : ∃! f, Exact f :=
