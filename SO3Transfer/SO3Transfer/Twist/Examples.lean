@@ -4,13 +4,13 @@ import SO3Transfer.Twist.Spine.Rigidity
 namespace SO3Transfer.Twist
 set_option autoImplicit false
 
-example : ¬ ∃ P : CompactSystem, Catalogue.IsTransfer family 0 P :=
+example : ¬ Exact 0 :=
   fun h => zero_impossible (exact_implies_realizable h)
 
-example : ∃ P : CompactSystem, Catalogue.IsTransfer family (1 / 2) P :=
+example : Exact (1 / 2) :=
   corrected (1 / 2) (by norm_num)
 
-example : ∃ P : CompactSystem, Catalogue.IsTransfer family (-(1 / 2)) P :=
+example : Exact (-(1 / 2)) :=
   corrected (-(1 / 2)) (by norm_num)
 
 example (P : CompactSystem) : (Hits P (1 / 3)).Finite := by
