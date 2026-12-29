@@ -79,7 +79,7 @@ def determinant (l : ℕ) : ℤ :=
   Matrix.det (d.K - (l : ℤ) • Matrix.vecMulVec d.w d.w)
 
 theorem zero_on_or_above (i k : Fin n) (h : i.val ≤ k.val) : d.T i k = 0 := by
-  simp [T, not_lt_of_ge h]
+  simp only [T, Matrix.of_apply, dif_neg (not_lt_of_ge h)]
 
 end Packet
 
