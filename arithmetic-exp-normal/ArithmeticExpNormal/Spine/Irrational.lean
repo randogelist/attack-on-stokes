@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 private def u (a b t : ℝ) : ℝ := t * (a - b * t)
 private def v (a b t : ℝ) : ℝ := a - 2 * b * t
-private def kernel (a b : ℝ) (n : ℕ) (t : ℝ) : ℝ :=
+private noncomputable def kernel (a b : ℝ) (n : ℕ) (t : ℝ) : ℝ :=
   Real.exp t * (u a b t ^ n / (n.factorial : ℝ))
 
 private theorem deriv_u (a b t : ℝ) : HasDerivAt (u a b) (v a b t) t := by

@@ -21,6 +21,8 @@ noncomputable def reverseEval (W : RMat d) (D : ℕ → RMat d) (q : ℕ → ℝ
   | _, 0 => 0
   | j, n+1 => (q j)⁻¹ • (D j + W * reverseEval W D q (j+1) n)
 
+private theorem shift_index (j i : ℕ) : j + 1 + i = j + (i + 1) := by omega
+
 /-- No commutation of W and the digit matrices D is needed. -/
 theorem reverse_sum (W : RMat d) (D : ℕ → RMat d) (q : ℕ → ℝ) (j n : ℕ) :
     reverseEval W D q j n =
@@ -36,7 +38,7 @@ theorem reverse_sum (W : RMat d) (D : ℕ → RMat d) (q : ℕ → ℝ) (j n : �
       intro k _
       rw [Finset.prod_range_succ' (fun i => q (j+i)) (k+1), mul_inv_rev,
         mul_smul_comm, smul_smul, pow_succ', mul_assoc]
-      simp only [Nat.add_zero, show ∀ i : ℕ, j + (i+1) = j+1+i by intro i; omega]
+      simp only [Nat.add_zero, shift_index j]
     · simp
 
 /-- At offset j evaluate the remaining n factors, starting at j+1. -/
@@ -113,7 +115,7 @@ private theorem horner_sum (A : ZMat d) (b : ℕ) (hb : 0 < b) (j n : ℕ) :
   | succ n ih =>
     rw [normalized_step A b hb, term_step, ih]
     rw [Finset.sum_range_succ' (fun k => term (scaled A b) (j+k)) (n+1)]
-    simp only [Nat.add_zero, show ∀ k : ℕ, j + (k+1) = j+1+k by intro k; omega]
+    simp only [Nat.add_zero, shift_index j]
     exact add_comm _ _
 
 /-- BX03. Exact equality between the rational computation and the Taylor sum. -/

@@ -35,8 +35,10 @@ theorem stage_size (k : ℕ) : 2 * start k + 1 = 3 ^ k := by
     induction k with
     | zero => rfl
     | succ k ih => rw [pow_succ, Nat.mul_mod, ih]
+  have hd := Nat.mod_add_div (3^k) 2
+  rw [ho, Nat.add_comm] at hd
   unfold start
-  omega
+  rw [← hd, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
 
 theorem start_succ (k : ℕ) : start (k+1) = start k + 3^k := by
   have h := stage_size (k+1)
@@ -223,7 +225,7 @@ theorem tail_lt_one (s : ℤ) (n : ℕ) : tailValue (bits s) n < 1 := by
     have hi : (a i).val ≤ (b i).val := by
       change (a i).val ≤ 1
       exact Nat.le_of_lt_succ (a i).isLt
-    exact_mod_cast hi
+    exact Nat.cast_le.mpr hi
   have hlt : Real.ofDigitsTerm a (t-n) < Real.ofDigitsTerm b (t-n) := by
     unfold Real.ofDigitsTerm
     apply mul_lt_mul_of_pos_right _ (by positivity)

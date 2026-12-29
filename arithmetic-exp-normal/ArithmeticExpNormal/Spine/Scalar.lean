@@ -46,7 +46,8 @@ theorem scaled_sum {b : ℕ} (hb : 0 < b) (n : ℕ) :
   induction n with
   | zero => simp [num, den, pair]
   | succ n ih =>
-    rw [num_step, Finset.sum_range_succ _ (n+1), mul_add, unit_term hb (n+1), den_step]
+    rw [num_step, Finset.sum_range_succ _ (n+1), mul_add (den b (n+1) : ℝ),
+      unit_term hb (n+1), den_step]
     push_cast
     rw [ih]
     ring

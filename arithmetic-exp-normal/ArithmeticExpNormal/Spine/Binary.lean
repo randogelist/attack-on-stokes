@@ -129,10 +129,11 @@ theorem witness_digits {P Q : ℕ → ℤ}
   have hq0 := hq.start.trans v
   have hp2 : P 2 = 1 := by rw [hp.exactFloor, show (2 : ℝ)^2 = 4 by norm_num, w]
   have hq2 : Q 2 = 2 := by rw [hq.exactFloor, show (2 : ℝ)^2 = 4 by norm_num, z]
-  have hp1 := hp.digits 1
-  have hq1 := hq.digits 1
-  unfold bit at hp1 hq1 ⊢
-  omega
+  have hpbit : P 2 - 2 * P 1 = 0 ∨ P 2 - 2 * P 1 = 1 := hp.digits 1
+  have hqbit : Q 2 - 2 * Q 1 = 0 ∨ Q 2 - 2 * Q 1 = 1 := hq.digits 1
+  have hp1 : P 1 = 0 := by omega
+  have hq1 : Q 1 = 1 := by omega
+  norm_num [bit, hp0, hq0, hp1, hq1, hp2, hq2]
 
 theorem scalar_obstruction {R : Type*} [CommMonoid R] (zeroBit oneBit seed : R)
     (observe : R → ℤ) {P Q : ℕ → ℤ}
