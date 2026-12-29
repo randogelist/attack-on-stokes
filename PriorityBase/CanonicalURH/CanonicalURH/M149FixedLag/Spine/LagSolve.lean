@@ -61,7 +61,9 @@ theorem predictor_eq : d.predictor = -(d.Treal.transpose.mulVec d.y) := by
 
 theorem cast_K : (d.K.map fun z => (z : ℝ)) = gram (d.penalty : ℝ) d.Treal := by
   ext i j
-  by_cases h : i = j <;> simp [K, gram, Treal, Matrix.mul_apply, Matrix.one_apply, smul_eq_mul, h]
+  simp only [K, gram, Treal, Matrix.map_apply, Matrix.add_apply, Matrix.smul_apply,
+    Matrix.one_apply, Matrix.mul_apply, Matrix.transpose_apply]
+  by_cases h : i = j <;> simp [h, smul_eq_mul]
 
 theorem cast_det_pos (hc : 0 < d.penalty) :
     0 < (d.K.map fun z => (z : ℝ)).det := by
@@ -91,8 +93,9 @@ theorem normal_min (hc : 0 < d.penalty) :
 theorem determinant_pos_iff (l : ℕ) (hc : 0 < d.penalty) :
     0 < d.determinant l ↔ (l : ℝ) * d.cost < 1 := by
   rw [(d.normal_min hc).1]
-  simpa only [determinant, wreal, Int.cast_natCast] using
-    (rankOne_int_pos_iff d.K d.w d.y (l : ℤ) (d.solve hc) (d.cast_det_pos hc))
+  have h := rankOne_int_pos_iff d.K d.w d.y (l : ℤ) (d.solve hc) (d.cast_det_pos hc)
+  rw [Int.cast_natCast] at h
+  exact h
 
 theorem cost_nonneg (hc : 0 < d.penalty) : 0 ≤ d.cost :=
   objective_nonneg (d.penalty : ℝ) d.Treal d.wreal d.predictor (by exact_mod_cast hc.le)
