@@ -83,7 +83,7 @@ theorem stageRatio_bound {Pass : ℕ → Prop} {N m : ℕ} (hm : 0 < m)
     exact_mod_cast Nat.div_mul_le_self Y m
   unfold stageRatio
   apply (div_le_iff₀ hp).mpr
-  rw [add_mul, div_mul_cancel₀ _ hp, div_mul_eq_mul_div, one_mul]
+  rw [add_mul, div_mul_cancel₀ _ hp.ne', div_mul_eq_mul_div, one_mul]
   linarith only [hcount, hdiv]
 
 /-- Passing-stage density tends to the same zero as the series.
