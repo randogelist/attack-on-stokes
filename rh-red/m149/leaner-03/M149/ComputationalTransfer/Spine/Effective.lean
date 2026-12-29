@@ -101,11 +101,22 @@ theorem computable_test_family {α : Type*} [Primcodable α] {P : α → ℕ →
   have h := computable_operands hP
   exact Primrec.nat_le.decide.to_comp.comp (Computable.fst.comp h) (Computable.snd.comp h)
 
-theorem computable_test {P : ℕ → Bool} (hP : Computable P) : Computable₂ (test P) := by
-  have h : Computable₂ (fun (_ : ℕ) k => P k) := by
+/-- Specialize an arbitrary uniform test before instantiating the arithmetic.
+The only computation in this conversion is projection from a padded pair. -/
+private theorem specialize_uniform_test
+    (F : (ℕ → Bool) → ℕ → ℕ → Bool)
+    (hUniform : ∀ Q : ℕ → ℕ → Bool, Computable₂ Q →
+      Computable (fun z : ℕ × (ℕ × ℕ) => F (Q z.1) z.2.1 z.2.2))
+    (P : ℕ → Bool) (hP : Computable P) : Computable₂ (F P) := by
+  have hQ : Computable₂ (fun (_ : ℕ) => P) := by
     apply Computable₂.mk
     exact hP.comp Computable.snd
-  apply Computable₂.mk
-  exact (computable_test_family h).comp ((Computable.const 0).pair Computable.id)
+  have pad : Computable (fun z : ℕ × ℕ => ((0 : ℕ), z)) :=
+    (Computable.const 0).pair Computable.id
+  exact Computable₂.mk (f := F P) ((hUniform (fun _ => P) hQ).comp pad)
+
+theorem computable_test {P : ℕ → Bool} (hP : Computable P) : Computable₂ (test P) :=
+  specialize_uniform_test test
+    (fun Q hQ => computable_test_family (P := Q) hQ) P hP
 
 end M149.ComputationalTransfer
