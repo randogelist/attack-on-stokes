@@ -916,3 +916,21 @@ globs = [
   "SCBConservation.Unconditional.Spine.Inner",
   "SCBConservation.Unconditional.main",
 ]
+
+# Opt-in SCB conservation and native physical link.
+[[lean_lib]]
+name = "SCBConservationLink"
+roots = []
+globs = [
+  "SCBConservation.Link.Spine.Semantics",
+  "SCBConservation.Link.Spine.Axioms",
+  "SCBConservation.Link.Spine.Ackermann",
+  "SCBConservation.Link.Spine.StandardTruth",
+  "SCBConservation.Link.Spine.ProofTransfer",
+  "SCBConservation.Link.Spine.ClosedDrift",
+  "SCBConservation.Link.Spine.Compact",
+  "SCBConservation.Link.Spine.Trials",
+  "SCBConservation.Link.Spine.Physical",
+  "SCBConservation.Link.main",
+  "SCBConservation.Link.Joint",
+]
