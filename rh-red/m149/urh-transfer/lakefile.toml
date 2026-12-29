@@ -29,3 +29,7 @@ globs = ["M149.+"]
 [[lean_lib]]
 name = "UniversalRH_M149"
 roots = ["UniversalRH_M149"]
+
+[[lean_lib]]
+name = "UniversalRH_FixedLag"
+roots = ["UniversalRH_FixedLag"]
