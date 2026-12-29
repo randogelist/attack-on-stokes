@@ -81,9 +81,9 @@ theorem scaled_bounds {b n : ℕ} (hb : 0 < b) (hn : 0 < n) :
   constructor
   · exact mul_le_mul_of_nonneg_left (Real.sum_le_exp_of_nonneg hx₀ _) (by positivity)
   · have h := mul_le_mul_of_nonneg_left
-      (Real.exp_bound' hx₀ hx (Nat.succ_pos n)) (Nat.cast_nonneg (α := ℝ) (den b n))
+      (Real.exp_bound' (n := n+1) hx₀ hx (Nat.succ_pos n)) (Nat.cast_nonneg (α := ℝ) (den b n))
     rw [mul_add] at h
-    linarith only [h, small_remainder hb hn]
+    exact h.trans_lt (add_lt_add_right (small_remainder hb hn) _)
 
 theorem BX06 (b n : ℕ) (hb : 0 < b) (hn : 0 < n) :
     ⌊(den b n : ℝ) * Real.exp (1 / (b : ℝ))⌋ = (num b n : ℤ) := by
@@ -169,6 +169,7 @@ theorem scalar_ready (a : ℤ) (b : ℕ) (hb : 0 < b) :
       rw [← Real.exp_nat_mul, ← Real.exp_neg]
       congr 1
       simp [Int.cast_negSucc, div_eq_mul_inv]
+      ring
     have hn : Real.exp (1/(b:ℝ)) ^ (a+1) ≠ 0 := by positivity
     constructor
     · intro t

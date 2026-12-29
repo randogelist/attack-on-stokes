@@ -2,7 +2,7 @@ import ArithmeticExpNormal.Spine.Assembly
 import ArithmeticExpNormal.Spine.Rows
 import ArithmeticExpNormal.Spine.Interior
 
-/-! ArithmeticExpNormal BX01–BX11, revision 2. Source prepared for Lean 4.33.0. -/
+/-! ArithmeticExpNormal BX01–BX11, revision 3. Source prepared for Lean 4.33.0. -/
 namespace ArithmeticExpNormal
 open Filter Topology
 set_option autoImplicit false
