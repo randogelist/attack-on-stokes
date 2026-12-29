@@ -879,3 +879,23 @@ globs = [
   "PNorm.SCBAnalysis.Spine.NativeCoding",
   "PNorm.SCBAnalysis.main",
 ]
+
+# CH/GCH conservation in the first-order membership language. Opt in only.
+[[lean_lib]]
+name = "SCBConservation"
+roots = []
+globs = [
+  "SCBConservation.Spine.Syntax",
+  "SCBConservation.Spine.Substitution",
+  "SCBConservation.Spine.SetTheory",
+  "SCBConservation.Spine.Continuum",
+  "SCBConservation.Spine.Deduction",
+  "SCBConservation.Spine.FinitePart",
+  "SCBConservation.Spine.Arithmetic",
+  "SCBConservation.Spine.Closed",
+  "SCBConservation.Spine.Standard",
+  "SCBConservation.Spine.Transfer",
+  "SCBConservation.core",
+  "SCBConservation.Spine.Native",
+  "SCBConservation.main",
+]
