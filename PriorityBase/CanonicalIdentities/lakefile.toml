@@ -899,3 +899,20 @@ globs = [
   "SCBConservation.Spine.Native",
   "SCBConservation.main",
 ]
+
+# Hilbert completeness and conditional CH elimination. Opt in only.
+[[lean_lib]]
+name = "SCBConservationUnconditional"
+roots = []
+globs = [
+  "SCBConservation.Unconditional.Statement",
+  "SCBConservation.Unconditional.Spine.Rules",
+  "SCBConservation.Unconditional.Spine.Names",
+  "SCBConservation.Unconditional.Spine.TermModel",
+  "SCBConservation.Unconditional.Spine.Extension",
+  "SCBConservation.Unconditional.Spine.Henkin",
+  "SCBConservation.Unconditional.Spine.Completeness",
+  "SCBConservation.Unconditional.Spine.Fragment",
+  "SCBConservation.Unconditional.Spine.Inner",
+  "SCBConservation.Unconditional.main",
+]
