@@ -1,0 +1,66 @@
+name = "M149Transfer"
+defaultTargets = ["M149ComputationalTransfer"]
+fixedToolchain = true
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+maxHeartbeats = 4000000
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "RemoteAHVR"
+path = "../../../LeanCutout/CompilePackets/RemoteAHVR"
+
+[[require]]
+name = "OZDIAsym"
+path = "../../../OZDI_asym"
+
+[[require]]
+name = "KTheta6N"
+path = "../../../KTHETA_6N_ZETA5"
+
+[[lean_lib]]
+name = "M149TransferBase"
+roots = []
+globs = [
+  "M149.Core",
+  "M149.Rules",
+  "M149.Local",
+  "M149.Blocks",
+  "M149.Copy",
+  "M149.Division",
+  "M149.Loops",
+  "M149.Product",
+  "M149.Search",
+  "M149.Converse",
+  "M149.Bounds",
+  "M149.Finite",
+  "M149.Result",
+  "M149.NativeCert",
+  "M149",
+  "M149.ZeroFormula",
+  "M149.AnalyticReduction",
+  "RHRedWeakPNT.M40.Moments",
+  "Wave",
+  "EvenBase",
+  "EvenIff",
+  "TBase",
+  "PrimeRows",
+  "GammaStep",
+  "M149Samples",
+  "Spectrum",
+  "Arch",
+  "Kernel",
+  "KernelBound",
+  "KernelMoment",
+  "Supply",
+  "Conclusion"
+]
+
+[[lean_lib]]
+name = "M149ComputationalTransfer"
+roots = []
+globs = ["M149.ComputationalTransfer.Spine.+", "M149.ComputationalTransfer.main"]
