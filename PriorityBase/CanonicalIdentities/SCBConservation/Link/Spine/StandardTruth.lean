@@ -27,6 +27,19 @@ private theorem at_zero (ρ : EnvV) (hz : ρ 0 = ZFSet.range code) :
   rw [h, hz]
   exact ⟨adj_code, least_code⟩
 
+/-- Prove the update identity on natural numbers before converting the
+standard model's carrier. Both rewrite rules then see the same codomain. -/
+private theorem update_code (ρ : EnvV) (σ : ℕ → ℕ) (i n : ℕ)
+    (ha : ∀ j : ℕ, ρ (j+1) = code (σ j)) :
+    ∀ j : ℕ, Function.update ρ (i+1) (code n) (j+1) =
+      code (Function.update σ i n j) := by
+  intro j
+  by_cases he : j = i
+  · subst j
+    simp only [Function.update_self]
+  · have hn : j+1 ≠ i+1 := fun hji => he (Nat.succ.inj hji)
+    rw [Function.update_of_ne hn, Function.update_of_ne he, ha j]
+
 private theorem inside_iff (φ : F) (ρ : EnvV) (σ : Env Standard.hf)
     (hz : ρ 0 = ZFSet.range code) (ha : ∀ i : ℕ, ρ (i+1) = code (σ i)) :
     sat (HF.inside φ) ρ ↔ eval Standard.hf φ σ := by
@@ -44,17 +57,12 @@ private theorem inside_iff (φ : F) (ρ : EnvV) (σ : Env Standard.hf)
     exact imp_congr (ip ρ σ hz ha) (iq ρ σ hz ha)
   | all i p ih =>
     have hzero : (0 : ℕ) ≠ i+1 := Ne.symm (Nat.succ_ne_zero i)
-    have step (n : ℕ) :
+    have step (n : Standard.hf.carrier) :
         sat (HF.inside p) (Function.update ρ (i+1) (code n)) ↔
           eval Standard.hf p (Function.update σ i n) := by
       apply ih
       · rw [Function.update_of_ne hzero, hz]
-      · intro j
-        by_cases he : j = i
-        · subst j
-          simp only [Function.update_self]
-        · have hn : j+1 ≠ i+1 := fun hji => he (Nat.succ.inj hji)
-          rw [Function.update_of_ne hn, Function.update_of_ne he, ha j]
+      · exact update_code ρ σ i n ha
     simp only [HF.inside, sat, eval, Function.update_self, Function.update_of_ne hzero, hz]
     constructor
     · intro h n
