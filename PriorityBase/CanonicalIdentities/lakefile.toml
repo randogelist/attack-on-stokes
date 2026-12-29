@@ -856,3 +856,26 @@ globs = [
   "SCBGoal02.Spine.UniformGap",
   "SCBGoal02.main",
 ]
+
+# Opt-in analytical link. Preserve the existing default targets.
+[[lean_lib]]
+name = "SCBAnalysis"
+roots = []
+globs = [
+  "PNorm.SCBAnalysis.Spine.Foundation",
+  "PNorm.SCBAnalysis.Spine.Density",
+  "PNorm.SCBAnalysis.Spine.Stages",
+  "PNorm.SCBAnalysis.Spine.Descent",
+  "PNorm.SCBAnalysis.Spine.Spectrum",
+  "PNorm.SCBAnalysis.Spine.Levels",
+  "PNorm.SCBAnalysis.Spine.Geometry",
+  "PNorm.SCBAnalysis.Spine.Dissipation",
+  "PNorm.SCBAnalysis.Spine.CellMean",
+  "PNorm.SCBAnalysis.Spine.Accounting",
+  "PNorm.SCBAnalysis.Spine.Visits",
+  "PNorm.SCBAnalysis.Spine.Fixed",
+  "PNorm.SCBAnalysis.core",
+  "PNorm.SCBAnalysis.Spine.NativeFlow",
+  "PNorm.SCBAnalysis.Spine.NativeCoding",
+  "PNorm.SCBAnalysis.main",
+]
