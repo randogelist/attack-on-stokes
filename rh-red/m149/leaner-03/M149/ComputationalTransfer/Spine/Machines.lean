@@ -48,10 +48,24 @@ theorem computable_survival_family :
     (Primrec.snd.pair (Primrec.fst.comp Primrec.fst)).pair (Primrec.snd.comp Primrec.fst)
   exact (primrec_survives_uniform.comp h).to_comp
 
+/-- Check the pair projections while the test and the survival predicate are
+abstract, so this conversion does not need to unfold either computation. -/
+private theorem specialize_program_family
+    (F : (ℕ → Bool) → ℕ → ℕ → Bool)
+    (hF : ∀ Q : (Code × ℕ) → ℕ → Bool, Computable₂ Q →
+      Computable (fun z : (Code × ℕ) × (ℕ × ℕ) => F (Q z.1) z.2.1 z.2.2))
+    (S : Code → ℕ → ℕ → Bool)
+    (hS : Computable₂ (fun z : Code × ℕ => S z.1 z.2)) :
+    Computable (fun z : (Code × ℕ) × (ℕ × ℕ) =>
+      F (S z.1.1 z.1.2) z.2.1 z.2.2) :=
+  hF (fun z : Code × ℕ => S z.1 z.2) hS
+
 theorem program_test_computable :
     Computable (fun z : (Code × ℕ) × (ℕ × ℕ) =>
       test (survives z.1.1 z.1.2) z.2.1 z.2.2) :=
-  computable_test_family computable_survival_family
+  specialize_program_family test
+    (fun Q hQ => computable_test_family (α := Code × ℕ) (P := Q) hQ)
+    survives computable_survival_family
 
 theorem machine_zero_iff
     (hU : Tendsto (fun t : ℕ => Real.log (M149.U 2 t : ℝ) / (t : ℝ)^2) atTop (𝓝 1))
