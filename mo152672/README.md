@@ -16,6 +16,15 @@ The package uses Lean 4.33.0 and the local [NativeMathlib433](../LeanCutout/Nati
 
 The declaration target remains `+Mo152672.Main:leanArts`. The proof target is `+Mo152672.NativeSolution.main:leanArts`.
 
+## Earlier proof routes
+
+The [earlier proof spine](SPINE.md) records work at the revisions it cites.
+Its aggregate target `Mo152672` and the direct and replay targets are optional.
+Use `Mo152672NativeSolution` and `Mo152672DirectClosure` separately because
+both declare `OMA.S_mo_152672.main`. The standalone `Mo152672SubmissionReplay`
+declares `OMA.solution` and repeats definitions from the earlier spine.
+The two default targets above are unchanged.
+
 ## Proof guide
 
 For each compact V inside Ω, enlarge V to a compact buffer K inside Ω. Convolve the indicator restriction of the function to K with a shrinking smooth kernel. Once the translated reflected kernel is supported inside K, the weak derivative identity applies directly. Its sign cancels the reflection sign in the ordered derivative. This step avoids differentiating the indicator across the boundary of K.

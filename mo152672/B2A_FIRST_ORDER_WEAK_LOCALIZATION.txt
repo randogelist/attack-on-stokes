@@ -1,0 +1,104 @@
+mo-152672 — B2a first-order weak localization
+===========================================================
+
+## Frozen target and compiled baseline
+
+Root proposition: `OMA.S_mo_152672.mainStatement`.
+Original declarations: `Mo152672/Main.lean`.
+The original `partialIter` definition is the `List.finRange.foldr`
+and must remain unchanged.
+
+Baseline compilation:
+- Source: `7b7aaee17a50cc998964c20089dce0933467c924`
+- Leaner-07 run: `51741918980`
+- Result: PASS, exit 0, target `+Mo152672:leanArts`.
+
+## Native anchors
+
+1. `Mathlib.Analysis.Calculus.FDeriv.Mul`: `HasFDerivAt.mul`.
+2. `Spine/lateral/D1-TRANSFER/WeakMomentum.lean`: `prodD` and `ibp`.
+3. Native `integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable` for
+   compactly supported integration by parts.
+4. `S03_PartialIterFold`: exact original fold representation.
+
+## S04a — smooth pointwise product rule
+
+File: `Mo152672/Spine/S04a_SmoothProductRule.lean`.
+
+Theorem: `partialDeriv_mul`.
+
+Statement:
+`partialDeriv i (f*g) = partialDeriv i f * g + f * partialDeriv i g`
+for smooth scalar functions. It evaluates the Fréchet product derivative
+on the exact direction `EuclideanSpace.single i 1`.
+
+Status: COMPILED.
+Request `mo152672-b2a-e07-20261225-r1`.
+Run `51742540198`, job `159956671549`, exit 0.
+
+## S04b — exact single-coordinate fold adapter
+
+File: `Mo152672/Spine/S04b_PartialIterSingle.lean`.
+
+Target:
+`partialIter (Pi.single i 1) f = partialDeriv i f`.
+
+The first attempt exposed a brittle `simp` proof of finRange membership
+and nodup. It is corrected to use the native lemmas
+`List.mem_finRange i` and `List.nodup_finRange d`.
+
+Status: COMPILED on Leaner-07 in request r3, run `51742993421`, source commit `652c98ba46501a4d302911ead129f37b6b4a5c31`, exit 0. The earlier request r2 failed at the prior source revision, line 68; the corrected finRange lemmas resolved it.
+
+## S04c — first-order weak product theorem
+
+File: `Mo152672/Spine/S04c_FirstOrderWeakProduct.lean`.
+
+The theorem `firstOrderWeakProduct` derives the distributional identity
+from the frozen `HasWeakPartial` definition. It makes the support and
+integrability hypotheses explicit.
+
+Given:
+- weak derivative datum for `Pi.single i 1`;
+- the explicit degree-one identity;
+- smooth cutoff χ and test φ;
+- compact support of χφ and support containment in Ω;
+- integrability of the three product terms;
+
+it proves:
+`∫ ((∂ᵢχ)u + χg) φ = -∫ χu ∂ᵢφ`.
+
+The proof path is:
+1. apply the original weak identity to χφ;
+2. rewrite the exact `partialIter` by S04b;
+3. expand using S04a;
+4. split the integral using explicit integrability;
+5. rearrange the resulting scalar identity.
+
+Status: COMPILED on Leaner-07 in request r3, run `51742993421`, exit 0. This theorem does not yet discharge the cutoff support or local-Lp integrability side conditions.
+
+## Current requests
+
+- r1: S04a only — PASS.
+- r2: earlier S04b attempt — FAIL at finRange proof; superseded.
+- r3: corrected S04b + S04c — PASS, run `51742993421`.
+- integrability r1: S04d + S04e — SUBMITTED.
+
+Latest first-order proof source: `652c98ba46501a4d302911ead129f37b6b4a5c31` (PASS).
+Latest S04e corrected source: `862fc974897a38017a0f5f606c56cc0364ffa4b6`; request r2 `48216dbf7d7bd181af867ac5cc7121663b7e9900`, run `51744052156` (running at last observation). S04f/S04g are prepared at source commit `5cb7f212749086fcd85065b1931bd333e34a163c`; not yet compiled.
+
+## Remaining B2a obligations
+
+W1. S04b verification — CLOSED by run `51742993421`.
+W2. S04c verification — CLOSED under its explicit support/integrability inputs by run `51742993421`.
+W3. S04d proves compact support and support containment; PASS in run `51743311392`.
+W4. S04e derives integrability of L-infinity × Lp products on finite-measure regions; PASS in run `51744052156`.
+W4a. S04f derives L-infinity membership from bounded continuity on finite measure; compiled in run `51744398728`.
+W4b. S04g derives boundedness and L-infinity membership of compact smooth cutoff derivatives; first attempt failed, corrected with native `continuous_fderiv`, pending.
+W4c. S04h derives integrability from `InWkpLoc` given coefficient and support inputs; first attempt failed on product order, corrected with `mul_comm`, pending.
+W4d. S04i derives coefficient L-infinity and support facts automatically; pending.
+W4e. S04j combines S04h/S04i into automatic first-order integrability; pending.
+W5. Connect actual compactly restricted `InWkpLoc` data to these hypotheses.
+W6. Extend the first-order theorem through the exact ordered fold.
+
+Only after W1–W6 can B2a/B2c be promoted from WX. Source compilation
+alone does not close the mathematical bridge.

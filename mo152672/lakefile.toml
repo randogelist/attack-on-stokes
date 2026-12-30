@@ -15,3 +15,67 @@ roots = ["Mo152672.Main", "Mo152672.Spine.Prefix"]
 [[lean_lib]]
 name = "Mo152672NativeSolution"
 roots = ["Mo152672.NativeSolution.Spine.Sobolev", "Mo152672.NativeSolution.main"]
+
+# Historical precompile. List modules explicitly so the aggregate does
+# not include the native solution, direct closure or submission replay.
+[[lean_lib]]
+name = "Mo152672"
+roots = []
+globs = [
+  "Mo152672",
+  "Mo152672.Spine.S00_NativeAnchors",
+  "Mo152672.Spine.S01_CompactExhaustion",
+  "Mo152672.Spine.S02_SmoothPlateauCutoff",
+  "Mo152672.Spine.S03_PartialIterFold",
+  "Mo152672.Spine.S04_WeakLocalization",
+  "Mo152672.Spine.S04a_SmoothProductRule",
+  "Mo152672.Spine.S04b_PartialIterSingle",
+  "Mo152672.Spine.S04c_FirstOrderWeakProduct",
+  "Mo152672.Spine.S04d_CutoffTestSupport",
+  "Mo152672.Spine.S04e_LocalizedIntegrability",
+  "Mo152672.Spine.S04f_BoundedSmoothCoefficient",
+  "Mo152672.Spine.S04g_CutoffDerivativeLp",
+  "Mo152672.Spine.S04h_InWkpLocIntegrability",
+  "Mo152672.Spine.S04i_AutomaticCutoffInputs",
+  "Mo152672.Spine.S04j_AutomaticFirstOrderInputs",
+  "Mo152672.Spine.S04k_FirstOrderLocalization",
+  "Mo152672.Spine.B2bA_OrderedWordLeibniz",
+  "Mo152672.Spine.B2bB_SmoothDerivationAlgebra",
+  "Mo152672.Spine.B2bC_PartialIterWordAdapter",
+  "Mo152672.Spine.B2bD_SmoothMixedPartialCommute",
+  "Mo152672.Spine.S05_GlobalMemLp",
+  "Mo152672.Spine.S06_TranslationContinuity",
+  "Mo152672.Spine.S07_StrongApproxIdentity",
+  "Mo152672.Spine.S08_ConvolutionSmoothness",
+  "Mo152672.Spine.S09_WeakDerivativeTransport",
+  "Mo152672.Spine.S10_CommonScaleDiagonal",
+]
+
+# Isolated direct-buffered route; avoids B2bC/B2bD aggregate root.
+[[lean_lib]]
+name = "Mo152672ProbabilityMollifier"
+roots = ["Mo152672.Spine.S07a_ProbabilityIntegralBound", "Mo152672.Spine.S07b_ProbabilityMollifier", "Mo152672.Spine.S10a_ConcreteDiagonal"]
+
+[[lean_lib]]
+name = "Mo152672DirectFold"
+roots = ["Mo152672.Spine.S09a_DirectFoldConvolution"]
+
+[[lean_lib]]
+name = "Mo152672RawMollifier"
+roots = ["Mo152672.Spine.S07c_RawMollifierConvergence"]
+
+[[lean_lib]]
+name = "Mo152672ReflectedKernel"
+roots = ["Mo152672.Spine.S09b_ReflectedKernel"]
+
+[[lean_lib]]
+name = "Mo152672BufferedWeakTransport"
+roots = ["Mo152672.Spine.S09c_BufferedWeakTransport"]
+
+[[lean_lib]]
+name = "Mo152672DirectClosure"
+roots = ["Mo152672.Spine.S11_DirectClosure"]
+
+[[lean_lib]]
+name = "Mo152672SubmissionReplay"
+roots = ["Mo152672.SubmissionReplay"]

@@ -1,0 +1,318 @@
+mo-152672 — B2b ordered higher-order Leibniz bridge
+======================================================
+
+## Frozen convention
+
+The endpoint defines
+  partialIter α f =
+    (List.finRange d).foldr
+      (fun i g => (partialDeriv i)^[α i] g) f.
+
+This order is frozen. Do not replace it by an unordered multi-index
+operator before proving the relevant smooth commutation identities.
+
+## Key reduction: ordered derivative words
+
+For α : Fin d → ℕ, define the ordered word W(α) by expanding each
+coordinate i in List.finRange d into α i copies, preserving the foldr
+nesting order. Equivalently, define the operator sequence recursively
+from the actual fold, not from an assumed commutative multi-index sum.
+
+For a finite word w = [i₁,...,iₙ], let
+  P_w := ∂_{i₁} ∘ ... ∘ ∂_{iₙ}
+with composition interpreted exactly as the foldr nesting above.
+
+The correct product identity is first an ordered-subset formula:
+  P_w(χ φ)
+    = ∑_{S ⊆ {1,...,n}}
+        (P_{w|S} χ) * (P_{w|Sᶜ} φ),
+where each subword inherits the original order.
+
+This is proved by induction on n:
+- n=0: identity.
+- n+1: apply the outermost coordinate derivative to the n-word formula.
+- use S04a (the first-order smooth product rule) termwise.
+- the two resulting sums partition subsets according to whether the new
+  derivative position belongs to S or Sᶜ.
+
+No derivatives of the Sobolev representative u are commuted in this
+argument. Only derivatives of smooth χ and φ may later be reordered.
+
+## Grouping subsets by multi-index
+
+For each subset S, let β_i count the occurrences of coordinate i in
+the selected positions. Then 0 ≤ β_i ≤ α_i and |S|=|β|.
+
+Because χ and φ are smooth, their mixed coordinate derivatives commute.
+Thus the ordered-subset formula can be grouped as
+  partialIter α (χ φ)
+    = ∑_{β ≤ α} (∏ i, choose (α i) (β i))
+        * partialIter (α-β) χ
+        * partialIter β φ.
+
+The coefficient counts the subsets selecting exactly β_i occurrences
+of coordinate i. This grouping is not used until after the ordered
+formula is proved.
+
+## Distributional localization
+
+Apply HasWeakPartial Ω u (D α) α to the test χφ:
+  ∫ (D α) χ φ
+    = (-1)^|α| ∫ u * partialIter α (χφ).
+
+Insert the ordered-subset Leibniz expansion. For each β term, pair
+partialIter β φ with the weak derivative D β using the lower-order
+weak identity, after the cutoff factor
+  (∏ choose) * partialIter (α-β) χ
+is incorporated into the test.
+
+The resulting localized derivative family is
+  L_α(χ,D)
+    = ∑_{β≤α} choose(α,β)
+        * partialIter (α-β) χ * D β.
+
+The sign is (-1)^|α|. The binomial coefficient recurrence is
+coordinatewise:
+  choose(n+1,j) = choose(n,j) + choose(n,j-1).
+This is exactly the recurrence induced by the two branches in the
+ordered-subset induction.
+
+## Important proof discipline
+
+1. Do not assume partialIter operators commute on u.
+2. Prove the ordered-subset formula before grouping by β.
+3. For smooth χ and φ, use equality of mixed partials to identify
+   each ordered subword derivative with the canonical partialIter.
+4. Keep the exact sign (-1)^|α| from HasWeakPartial.
+5. Every use of the weak identity must have a smooth compactly supported
+   test whose topological support is contained in Ω.
+6. Establish integrability termwise on a finite-measure compact set,
+   using S04e and boundedness of the relevant smooth cutoff derivatives.
+7. For α=0 and α=e_i, simplify the formula and recover the original
+   identity and S04k respectively.
+
+## Lean algebraic core added\n\nFile: `Mo152672/Spine/B2bA_OrderedWordLeibniz.lean`.\n\nThe abstract theorem `orderedWord_leibniz` proves the ordered-subset formula for any family of additive operators satisfying the first-order product rule. It recursively constructs all order-preserving splits of a word. It makes no commutation assumption. This is the algebraic core to instantiate with the original `partialDeriv`; compilation is pending.\n\nPackage root includes this module at source commit `8644d7f3beaca065aa4e10180f3cd85e19de7645`.\n\n## Native anchors identified
+
+- S04a: partialDeriv_mul, compiled.
+- S04b: partialIter_single, compiled.
+- iteratedDeriv_mul in Mathlib provides the one-dimensional repeated
+  product rule with binomial coefficients. It is a useful scalar
+  cross-check, but it does not by itself prove the multi-coordinate
+  ordered-fold statement.
+- norm_iteratedFDeriv_mul_le in
+  Mathlib.Analysis.Calculus.ContDiff.Bounds is only a norm inequality,
+  not the exact identity required here; do not substitute it.
+
+## State
+
+B2b is WX. The ordered-subset derivation is the proposed proof route. The abstract algebraic induction is now authored in Lean, but is not yet compiler-verified or instantiated with the actual `partialDeriv`.
+The first Lean induction attempt in `B2bA_OrderedWordLeibniz.lean` failed in the cons case because the sum-of-derivatives rewrite did not split each Leibniz term. The source now has an explicit pointwise `hterm` split lemma and a list-sum congruence step; this correction is submitted in request r9, compiler result pending. The smooth-subtype instantiation, mixed-partial commutation adapter, and distributional localization theorem remain open. No bridge closure or Lean verification
+is claimed.
+
+
+## Instantiation audit — important correction
+
+The first abstract Lean module currently states additivity and the product
+rule for every function X → R. That is stronger than the actual
+coordinate derivative operator supports: Mathlib's totalized fderiv is
+not additive on arbitrary non-differentiable functions (cancellation can
+make f+g differentiable when neither summand is).
+
+Therefore the abstract theorem must NOT be claimed as directly
+instantiable with partialDeriv on the full function space.
+
+Correct formulation: restrict the operator algebra to the smooth
+subalgebra. There are two sound implementation routes:
+
+A. Define SmoothScalar d := {f : Euc d → ℝ // ContDiff ℝ ∞ f}, with
+pointwise zero/add/mul. Define coordinate differentiation as a map
+SmoothScalar d → SmoothScalar d, using smoothness of fderiv evaluation.
+Prove:
+- D_i 0 = 0;
+- D_i(f+g) = D_i f + D_i g, by fderiv_add;
+- D_i(fg) = D_i f*g + f*D_i g, by S04a;
+- D_i preserves SmoothScalar.
+
+Then instantiate orderedWord_leibniz on this subtype algebra.
+
+B. Generalize orderedWord_leibniz with a Good predicate closed under
+zero, addition, multiplication and each D_i; require additivity and
+Leibniz only for Good inputs. Prove by induction that every ordered
+subword derivative of a Good function remains Good.
+
+Route A is easier to audit because the subtype carries the smoothness
+invariant in its type. Route B is more reusable but has more dependent
+induction bookkeeping.
+
+Until this restriction is implemented, B2bA is an abstract algebraic
+candidate only, not a proved bridge to the frozen partialIter operator.
+
+
+## Smooth-subtype implementation batch (r10)
+
+The abstract algebra theorem is now generalized from function carriers
+to an arbitrary algebra A in B2bA_OrderedWordLeibniz.lean. This removes
+the earlier function-space limitation.
+
+B2bB_SmoothDerivationAlgebra.lean defines the subring of globally smooth
+scalar functions and the coordinate derivation on its subtype. It attempts
+to establish:
+- derivative closure, using ContDiff.fderiv_right and clm_apply;
+- additivity, using fderiv_add with differentiability supplied by the
+  subtype invariant;
+- zero preservation;
+- the product rule, reusing compiled S04a.
+
+It then instantiates the ordered-word theorem on this smooth subring.
+This is the correct domain restriction for totalized fderiv.
+
+Both modules are included in request
+mo152672-b2a-b2b-smooth-subtype-e07-20261225-r10.
+Source commit: f839a31af2e80ef04ea4021e81e2c1d2ca6e6c6e.
+Compiler verification pending.
+
+
+## r10 diagnostics and r11 corrections
+
+Run 51747211799 failed only in B2bA's final equality between a sum of
+pointwise two-term sums and the sum of the two split lists, and S04j's
+finite-measure proof. r11 now:
+- proves the sum distribution by an explicit induction on the split list;
+- uses Measure.restrict_apply_univ to reduce finiteness to compact K;
+- includes B2bC_PartialIterWordAdapter.lean, which expands each α_i
+  into a repeated coordinate block in List.finRange order and identifies
+  the resulting ordered word with the original partialIter fold.
+
+Request r11 is published; verification pending.
+
+
+## r12: exact fold and smooth commutation batch
+
+Two source corrections were made after the r10 diagnostics:
+- B2bA now uses a three-step calc: map derivative over the split sum,
+  distribute a list sum by explicit induction, then identify the two
+  appended split lists with orderedWordSplits (i :: w).
+- B2bC uses Function.iterate_succ_apply' so the repeated derivative
+  recurrence has the same outer-application orientation as orderedWordDeriv.
+
+Added B2bD_SmoothMixedPartialCommute.lean, adapting the project's
+LocalizedDatum.commD proof to EuclideanSpace ℝ (Fin d) and the exact
+EuclideanSpace.single directions. It proves equality of two second
+coordinate derivatives of a globally smooth scalar function by
+symmetry of the second Fréchet derivative. This only reorders smooth
+cutoff/test derivatives, not weak derivatives of u.
+
+Request r12:
+- source commit: aed6f38a3320918de756a82f92b6beb426e33fc7
+- request commit: 44d7e0ae871dea193b7c8b197b04b9b068b4ac37
+- target: +Mo152672:leanArts, worker leaner-e-07.
+- status: SUBMITTED; no subsequent CI/GitHub polling performed.
+
+
+## r12 CI diagnosis and r13 repair
+
+Run 51747780215 completed with compiler exit 1. The sole reported required
+target failure was B2bA_OrderedWordLeibniz.lean:83:42:
+Unknown identifier hsum. The prior edit had left the calc step
+`... := hsum ...` but omitted the local list-induction declaration.
+
+r13 restores that declaration immediately before the calc:
+for every split list l, the sum of pointwise two-term Leibniz expansions
+equals the sum of the left terms plus the sum of the right terms. The
+proof is induction on l using the additive monoid laws.
+
+Source: 76366d5ba1e892ed2c5f4fc732f168ce9f8fa8b0.
+Request: mo152672-b2a-b2b-sum-repair-e07-20261225-r13.
+Request publication commit: 9dc17876dddd79b427b6038e615de13717a20855.
+No scheduler run had been observed at the time this dossier was updated.
+
+
+## r13 static CI repair
+
+The map proof in B2bA now aligns the intermediate expression exactly:
+`List.map D (List.map term splits)`, then rewrites `List.map_map`
+inside a dedicated hmap calculation before applying the pointwise
+Leibniz split. B2bD now follows the exact native
+`(isSymmSndFDerivAt ...).eq _ _` pattern from
+`Spine/lateral/D1-TRANSFER/LocalizedDatum.lean`.
+
+These are source-level corrections only. Request r13 is published;
+no compiler result is claimed.
+
+
+## CI repair batch — source-only, not yet submitted
+
+The r10 native diagnostics showed:
+- B2bA: the cons case needed an explicit three-step calc connecting
+  the map of pointwise Leibniz sums, the sum of the two mapped lists,
+  and the recursive ordered split list.
+- S04j: the finite restricted measure proof should unfold μ explicitly
+  and use Measure.restrict_apply_univ.
+- B2bC: the repeated-coordinate word must use
+  Function.iterate_succ_apply' (outer derivative after the remaining
+  repeated word), matching the head-first orderedWordDeriv convention.
+- B2bD: the second-derivative symmetry proof was rewritten to mirror the
+  existing D1-TRANSFER/LocalizedDatum.commD proof exactly, replacing
+  the project basis with EuclideanSpace.single.
+
+Latest source modules:
+- B2bA: commit a189f11531e0d8fa0c64905d554b11bd60f03136
+- S04j: commit 5fbb9583df0073dab67500fa68a9fe10a169facf
+- B2bC: commit 089b8db7f1acdf32bd8cf1d315d48577133924a5
+- B2bD: commit 22a6241cf185502850cdf3cfb2c190bbd2242ac1
+
+The current package root already imports B2bA–D and S04j.
+No new Lean request has been submitted: the available tool inventory
+does not expose the authenticated private compiler endpoint required
+by the user's compiler-route contract. GitHub CI scheduling is optional,
+not a substitute for that endpoint. No local Lean/Lake/kernel execution
+was performed. These edits are source candidates only.
+
+
+## r12 diagnosis and r13 correction
+
+Native run 51747780215 failed at
+`B2bA_OrderedWordLeibniz.lean:83:42`: `hsum` was referenced in the final
+calc but was not in scope. This was a source-assembly defect, not a
+mathematical counterexample.
+
+r13 factors the list-sum distribution identity into a separate private
+lemma `list_sum_map_add`, then uses it in the ordered-word induction.
+This avoids local tactic-scope ambiguity and keeps the induction's
+algebraic dependency explicit.
+
+r13 source commit: `7ddbadf242785351ef9daf57415b72f028def621`.
+Immutable request: `mo152672-b2a-b2b-hsum-repair-e07-20261225-r13`.
+Request commit: `914466e2cc472b218b64e057de4aeac4ac076fd7`.
+Target: `+Mo152672:leanArts`, worker `leaner-e-07`.
+State: SUBMITTED; no workflow status read performed after publication.
+
+
+## Static source review after r13 publication
+
+The immutable r13 request is bound to source
+`7ddbadf242785351ef9daf57415b72f028def621`; it cannot include later
+branch edits. A read-only static review found one further likely elaboration
+issue in B2bB: the product-rule proof closed a function equality with a
+pointwise equality. The branch source is corrected by adding `funext x`
+and applying the compiled S04a identity at x.
+
+Correction commit: `1b3a7ac8d002582f23545b628f05b909653818fc`.
+This correction is retained on `mo152672-prelean` for the next authorized
+submission. It is not compiled and is not included in r13.
+
+No assistant-local Lean/Lake/kernel execution was performed.
+
+
+## Static follow-up after r13 publication
+
+The current branch source has one additional algebraic robustness correction
+in `list_sum_map_add`. The cons case now reduces list-map/list-sum
+definitions and closes the remaining additive rearrangement with `abel`,
+rather than relying on associativity-only simplification. This is necessary
+because the two summands from the pointwise Leibniz split must be regrouped
+across a commutative additive sum.
+
+Correction commit: `3f09d8cd53d7bd5acd237dcc46d0ab962322a74e`.
+It is newer than immutable request r13 and therefore is not covered by r13.
+No new request has been submitted while r13 remains queued.
