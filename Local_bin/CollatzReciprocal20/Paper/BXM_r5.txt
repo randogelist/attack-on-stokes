@@ -1,0 +1,150 @@
+Appendix A. Ternary mixing for words of fixed length
+
+BXM   Joint offset bound for words of fixed length    [finite arithmetic]
+
+      Use independent fair bits b_1,…,b_t in reverse word order and
+      put H_i=Σ_{j≤i}b_j, H_0=0,
+          Z_t=Σ_{i=1}^t b_i 3^{H_{i−1}} 2^{−i}.
+      For 0≤h≤t let ν_{t,h} be the subprobability distribution of
+      Z_t mod 3^{h+1} on H_t=h. Let P_h average over the three lifts
+      of each class modulo 3^h. For every fixed A>0,
+          Σ_{h=0}^t ||ν_{t,h}−P_hν_{t,h}||₁ ≪_A t^{−A}.            (28)
+
+      This proof gives the fixed modulus needed in BX05 directly.
+      It avoids changing moduli in a sieve and uses no rate estimate
+      at a single integer of (23).
+
+BXM.1 Primitive Fourier estimate
+
+      For r≥1, length t≥r and 3∤a we first prove
+          |E[1_{H_t=r} e(a Z_t/3^{r+1})]| ≪_N r^{−N}               (29)
+      for every fixed N>0, where e(u)=exp(2πiu). The phase uses the
+      residue of Z_t modulo 3^{r+1}, inverting powers of 2 in that ring.
+      The real value of Z_t is used only for the size cutoff in BXM.3.
+      Extend the bit supply independently if needed. Group the bits
+      in successive pairs indexed
+      j=0,1,… . Let c_j count ones in the pair, A_j=Σ_{i<j}c_i.
+      Given the pair counts, all singleton orders are independent fair
+      choices. Use only pairs strictly before the pair containing the
+      r-th one. If H_t=r these pairs are complete within the word and
+      exchanging their orders leaves H_t unchanged, including when t
+      is odd. The event is decided by counts and, if necessary, the
+      position of the final partial bit. On H_t<r it contributes zero.
+
+      Put D=3^{r+1}. For A_j<r let b'_j be the centered representative
+      of a 3^{A_j}4^{-j−1} mod D, and x_j=b'_j/D. Here b'_j≠0.
+      Exchanging the order of a singleton changes Z_t by
+      ±3^{A_j}4^{-j−1} and leaves later summands unchanged. The absolute
+      averaging factor is |cos(π x_j)|. Conditional averaging bounds
+      (29) by f(r), the supremum over admissible a of the expected
+      product of these factors on singleton pairs strictly before the
+      r-th-one pair. This expectation uses the infinite fair sequence,
+      without conditioning on H_t. In particular f(r)≤1.
+
+BXM.2 Sparse large phases have small probability
+
+      Put n=floor(0.90r), and let G be 0.85r≤A_n≤0.95r. Its complement
+      costs O(exp(−cr)) by a binomial tail inequality. On G all n pairs
+      precede the crossing pair. For each fixed positive integer M,
+          Pr(G and #{j<n: |x_j|≥1/14}<M) ≪_M r^{−1/4}.             (30)
+
+      To prove this use the recurrence, valid on G for j<n,
+          4 b'_{j+1}=3^{c_j}b'_j + m_j D,   |m_j|≤6.              (31)
+      The integer bound follows from centered representatives. If both
+      adjacent |x| are below 1/14 then |m_j|<(4+9)/14<1. On the event
+      in (30), at most K=2M+1 entries m_j can be nonzero.
+
+      Each zero entry decreases the 2-adic valuation of b'_j by two.
+      A zero run has length ≤log_4 D<0.795r for sufficiently large r.
+      Set β=.01/(K+1). The first run of length ≥βr exists because there
+      are at most K+1 runs. All preceding entries together take at most
+      (K+1)βr+K positions. This long run starts at some u≤.02r and
+      ends at t₀≤.82r, followed by a nonzero m_{t₀}.
+
+      The possible starts u are zero and the times just after the
+      first, second, …, K-th nonzero entries. These are stopping times
+      of the count process, using only entries already seen. Ignore
+      candidates after stopping at n or A_j≥r. At each candidate
+      condition on the past through the first u pairs and set
+          l₀=floor(v₂(|b'_u|)/2).
+      Any zero run there has length l≤l₀. If it ends in a nonzero entry
+      with l<l₀, then 4 divides b'_{u+l}, so 4 divides that nonzero m
+      by (31) since D is odd. It forces |x_{u+l}|≥2/9. During the run
+          |x_{u+l}|=|x_u| 3^{A_{u+l}−A_u}4^{-l}.
+      Therefore A_{u+l}−A_u≥l log_3 4−O(1). Before any conditioning
+      on the run, this count is binomial with 2l fair trials and mean l.
+      Since log_3 4>1, the sum of those probabilities for l≥βr is
+      O_M(exp(−c_M r)). Thus it remains to test t₀=u+l₀ where
+      l₀≥βr, t₀≤.82r. On the required event,
+          b'_{t₀}=b_* 3^{A_{t₀}−A_u},  b_*=b'_u/4^{l₀}, v₂(b_*)≤1.
+
+      Keep the above history fixed. Additionally condition on the next
+      g=ceil(log₂ r) counts starting at t₀. They are independent of
+      the intervening 2l₀ bits because t₀ was fixed from the history
+      at u. The largest atom of A_{t₀} is O_M(r^{-1/2}) by the
+      central binomial bound. Neither G nor the proposed zero run is
+      conditioned upon. On the tested event t₀+g≤n for large r.
+      Iterate (31) over these g steps and divide modulo 4^g by the
+      odd factor 3^{A_{t₀+g}−A_{t₀}}. We obtain
+        b_* 3^{A_{t₀}−A_u}
+         ≡ −D Σ_{i<g}4^i m_{t₀+i}3^{−(A_{t₀+i+1}−A_{t₀})} mod 4^g.
+      Negative powers use modular inverses. All count differences on
+      the right are fixed. There are O_M((1+g)^K) possibilities for
+      the right side, by choosing at most K nonzero entries and their
+      values. Each fixes at most one A_{t₀} in [0,2r] for large r:
+      after removing at most one factor of two from b_*, use the order
+      2^{2g−3}>2r of 3 modulo 2^{2g−1}. The order follows by repeated
+      squaring from v₂(3^{2^i}−1)=i+2 for i≥1. Sum the atom bound
+      over candidates and include the early-exit errors. The result is
+      O_M((1+g)^K r^{-1/2}+exp(−c_M r)) ≪_M r^{-1/4}, proving (30).
+
+BXM.3 Iteration and conversion to total variation
+
+      Whether |x_j|≥1/14 is known before drawing c_j. At each such
+      time the expected factor including nonsingletons is at most
+          θ=(1+cos(π/14))/2 < 1.
+      On the event G with at least M such times, the expected product
+      multiplied by the event indicator is at most θ^M. For a formal
+      bound use the first M selected factors and discard all other
+      factors. If the scan runs out of eligible times, supply new fair
+      pairs with the fixed threshold phase 1/14 to complete M choices.
+      Outside G the auxiliary scan may use a crossing pair if selected
+      before seeing its count. The product is nonnegative, agrees with
+      the selected factors on the event in question, and has expectation
+      ≤θ^M by successive conditioning.
+
+      After the n pairs on G the unexposed sequence is independent with
+      remaining count r'=r−A_n and frequency a4^{-n} mod 3^{r'+1}.
+      Cancel 3^{A_n} in the phase to see this. Consequently
+        f(r) ≤ (θ^M+O_M(r^{-1/4})) max_{.05r≤r'≤.15r} f(r')
+               + O(exp(−cr)).
+      For a prescribed N choose M with θ^M 20^N < 1/4. The coefficient
+      times 20^N is below 1/2 for all sufficiently large r. Induction
+      absorbs the finite starting depths and exponential error, proving
+      f(r)≪_N r^{-N}, hence (29).
+
+      Split the reversed word after m=floor(.9t) bits. Retain only
+      .49t≤h≤.51t and .44t≤h₀≤.46t for h₀=H_m. Lost mass is
+      exponentially small. Also require the real Z_m≤t^K, with K>A+3.
+      Its excluded probability is O(t^{1−K}) since E Z_m=m/4, using
+      E 3^{H_{i−1}}=2^{i−1}. For fixed h,h₀ write D=3^{h+1}.
+      Each retained prefix has probability 2^{-m}. The integer
+      2^m Z_m determines the prefix for fixed h₀: its 2-adic valuation
+      locates the last one, then subtract that term and repeat. Hence
+      the prefix submeasure ν on residues mod D has
+          max_x ν(x)≤2^{-m}(1+2^m t^K/D)≪t^K/D,
+      since .9 log 2>.51 log 3. Its mass is ≤1, so for the unnormalized
+      Fourier transform Σ_a |ν̂(a)|²=DΣ_x ν(x)²≪t^K.
+
+
+      At fixed h,h₀ the suffix contributes a convolution factor, the
+      sublaw of 3^{h₀}2^{−m}Z_{t−m} on H_{t−m}=h−h₀ for fresh bits.
+      On the frequencies 3∤a its transform is O_N(t^{−N}) by (29),
+      since h−h₀≥.03t and the reduced frequency is a2^{−m} modulo
+      3^{h−h₀+1}. The projection 1−P_h keeps just those frequencies.
+      Cauchy–Schwarz and Parseval bound the ℓ¹ norm after projection
+      by the ℓ² norm of the unnormalized Fourier transform, hence by
+      O_N(t^{K/2−N}). Sum over at most (t+1)² choices of h,h₀ and
+      choose N>A+K/2+3. The projection costs at most twice the
+      discarded mass in ℓ¹. This proves (28).
+

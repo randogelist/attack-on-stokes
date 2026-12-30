@@ -1,0 +1,17 @@
+name = "CollatzReciprocal20Prep"
+defaultTargets = ["CollatzReciprocal20"]
+fixedToolchain = true
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "EndpointLimitsRS20"
+roots = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass"]
+globs = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass"]
+
+[[lean_lib]]
+name = "CollatzReciprocal20"
