@@ -176,9 +176,9 @@ private theorem charge_mean {h : ℕ} (a : Res h) :
     · rw [pow_zero]
       linarith only [h₁,damp_le_one a 1]
   unfold charge
-  rw [h₀,h₁,h₂,← inv_pow]
+  rw [h₀,h₁,h₂,inv_pow]
   calc
-    _ = (2+x) / theta^(units a) := by rw [div_eq_mul_inv]; ring
+    _ = (2+x) / theta^(units a) := by rw [div_eq_mul_inv (2+x)]; ring
     _ ≤ 4 := (div_le_iff₀ (by positivity)).mpr hmean
 
 private def pathSum {h : ℕ} (z : Res h) (t j n : ℕ)

@@ -52,31 +52,37 @@ private theorem phase_origin {r n g M u L : ℕ} {c : ℕ → ℕ} {b m : ℕ �
       hb.window hroom',le_trans ?_ hk⟩
     exact marked_window hroom
 
-private theorem select_phase {r g K M : ℕ} {c : ℕ → ℕ} {b m : ℕ → ℤ}
-    (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
-    (h : Chain (3^(r+1)) c b m (9*r/10)) (hc : ∀ i < 9*r/10, c i ≤ 2)
-    (hb : Centered (3^(r+1)) b (9*r/10)) (hne : ∀ i ≤ 9*r/10, b i ≠ 0)
-    (hk : (nz m (9*r/10)).card ≤ K)
-    (hm : marked (3^(r+1)) b (9*r/10) ≤ M)
-    (hL : 1 ≤ r / (100*(K+1))) :
-    let L := r / (100*(K+1))
+theorem depth_room {b : ℤ} {r : ℕ} (hb : b ≠ 0) (hd : 2*|b| ≤ (3:ℤ)^(r+1)) :
+    depth b ≤ 23*(r+1)/29 := by
+  have hdv := ((depth_spec hb hd).2.2.2 (depth b)).mpr le_rfl
+  have he : (4:ℤ)^depth b ≤ 3^(r+1) := by have := power_bound hb hdv; omega
+  apply (Nat.le_div_iff_mul_le (by decide : 0 < 29)).mpr
+  apply (pow_le_pow_iff_right₀ (by decide : (1:ℤ) < 4)).mp
+  rw [pow_mul,pow_mul (4:ℤ) 23]
+  refine (pow_le_pow_left₀ (by positivity) he 29).trans ?_
+  rw [← pow_mul (3:ℤ),Nat.mul_comm (r+1) 29,pow_mul]
+  exact pow_le_pow_left₀ (by positivity) (by decide) _
+
+private theorem select_phase {r g K M n L : ℕ} {c : ℕ → ℕ} {b m : ℕ → ℤ}
+    (hfit : (K+1)*L + 23*(r+1)/29 + (g+1) ≤ n)
+    (h : Chain (3^(r+1)) c b m n) (hc : ∀ i < n, c i ≤ 2)
+    (hb : Centered (3^(r+1)) b n) (hne : ∀ i ≤ n, b i ≠ 0)
+    (hk : (nz m n).card ≤ K)
+    (hm : marked (3^(r+1)) b n ≤ M)
+    (hL : 1 ≤ L) :
     ∃ a ≤ K, let u := a*L;
-             L ≤ depth (b u) ∧ u+depth (b u)+g ≤ 9*r/10 ∧
+             L ≤ depth (b u) ∧ u+depth (b u)+g ≤ n ∧
                PhaseEvent r g M u L (b u) c := by
-  let L := r / (100*(K+1))
-  have hfit : 100*((K+1)*L) ≤ r := by
-    rw [← mul_assoc]
-    exact Nat.mul_div_le _ _
-  obtain ⟨a,ha,hz⟩ := disjoint_block hL (by omega : (K+1)*L ≤ 9*r/10) hk
+  obtain ⟨a,ha,hz⟩ := disjoint_block hL (by omega : (K+1)*L ≤ n) hk
   let u := a*L
   have hu : u+L ≤ (K+1)*L := by
     rw [Nat.succ_mul]
     exact Nat.add_le_add (Nat.mul_le_mul_right _ ha) le_rfl
   have hne' := hne u (by omega)
-  have hlen := (depth_spec hne' (hb u (by omega))).2.2.1
-  have hroom : u+depth (b u)+(g+1) ≤ 9*r/10 := by omega
-  have hh := phase_origin (g := g) h hc hb hne' hm (by omega : u+L ≤ 9*r/10) hroom hz
-  have hroom0 : u+depth (b u)+g ≤ 9*r/10 := by omega
+  have hlen := depth_room hne' (hb u (by omega))
+  have hroom : u+depth (b u)+(g+1) ≤ n := by omega
+  have hh := phase_origin (g := g) h hc hb hne' hm (by omega : u+L ≤ n) hroom hz
+  have hroom0 : u+depth (b u)+g ≤ n := by omega
   exact ⟨a,ha,hh.1,hroom0,hh.2⟩
 
 theorem FitsPhase.congr {D z : ℤ} {c d : ℕ → ℕ} {g K p : ℕ}
@@ -165,6 +171,41 @@ private theorem origin_phase {n r u L g M : ℕ} (hg : 2 ≤ g) (hw : (2^(2*g-3)
   rw [← hhist]
   exact (he w (ht hw)).2.2
 
+theorem phase_words_at {r M n g J L : ℕ}
+    (hfit : (2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n)
+    (hg' : 2 ≤ g) (hL : (2^(2*g-3))^2 ≤ L)
+    (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
+    (hh : ∀ w v u, (∀ i < u, pc w i = pc v i) → b w u = b v u)
+    (h : ∀ w ∈ S, Chain (3^(r+1)) (pc w) (b w) (m w) n)
+    (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) n)
+    (hne : ∀ w ∈ S, ∀ i ≤ n, b w i ≠ 0)
+    (hm : ∀ w ∈ S, (large (3^(r+1)) (b w) n).card ≤ M)
+    (hj : ∀ w ∈ S, marked (3^(r+1)) (b w) n ≤ J) :
+    let K := 2*M+1
+    (S.card:ℝ) ≤ ((K+1:ℕ):ℝ) * (earlyCost r L + fraction g J) * 4^n := by
+  let K := 2*M+1
+  let P := fun (a : ℕ) (w : Word (2*n)) =>
+    L ≤ depth (b w (a*L)) ∧ a*L+depth (b w (a*L))+g ≤ n ∧
+      PhaseEvent r g J (a*L) L (b w (a*L)) (pc w)
+  have hcov : ∀ w ∈ S, ∃ a ∈ range (K+1), P a w := by
+    intro w hw
+    have hnz := sparse_of_few_large (by positivity : 0 < (3:ℤ)^(r+1))
+      (fun i _ => pc_le_two w i) (h w hw)
+    have hK : (nz (m w) n).card ≤ K := by
+      unfold K
+      have := hm w hw
+      omega
+    obtain ⟨a,ha,ha'⟩ := select_phase (K := K) (L := L) hfit (h w hw) (fun i _ => pc_le_two w i)
+      (hb w hw) (hne w hw) hK (hj w hw) ((show 1 ≤ (2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hL)
+    exact ⟨a,mem_range.mpr (Nat.lt_succ_of_le ha),ha'⟩
+  change (S.card : ℝ) ≤ ((K+1:ℕ):ℝ) * (earlyCost r L + fraction g J) * 4^n
+  rw [mul_assoc, ← card_range (K+1)]
+  refine cover_card S (range (K+1)) P (by unfold earlyCost fraction; positivity) hcov ?_
+  intro a _ T ht hP x hx
+  have hu : a*L ≤ n := by have := (hP x hx).2.1; omega
+  exact origin_phase (r := r) hg' hL T b hh (fun w hw => hb w (ht hw))
+    (fun w hw => hne w (ht hw)) hu hP
+
 theorem phase_words {r M n g J : ℕ} (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
     (hg' : 2 ≤ g) (hL : (2^(2*g-3))^2 ≤ r/(100*(2*M+1+1))) (hn : n = 9*r/10)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
@@ -177,31 +218,12 @@ theorem phase_words {r M n g J : ℕ} (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
     let K := 2*M+1
     let L := r/(100*(K+1))
     (S.card:ℝ) ≤ ((K+1:ℕ):ℝ) * (earlyCost r L + fraction g J) * 4^n := by
-  subst n
-  let K := 2*M+1
-  let L := r/(100*(K+1))
-  let P := fun (a : ℕ) (w : Word (2*(9*r/10))) =>
-    L ≤ depth (b w (a*L)) ∧ a*L+depth (b w (a*L))+g ≤ 9*r/10 ∧
-      PhaseEvent r g J (a*L) L (b w (a*L)) (pc w)
-  have hcov : ∀ w ∈ S, ∃ a ∈ range (K+1), P a w := by
-    intro w hw
-    have hnz := sparse_of_few_large (by positivity : 0 < (3:ℤ)^(r+1))
-      (fun i _ => pc_le_two w i) (h w hw)
-    have hK : (nz (m w) (9*r/10)).card ≤ K := by
-      unfold K
-      have := hm w hw
-      omega
-    obtain ⟨a,ha,ha'⟩ := select_phase hr hg (h w hw) (fun i _ => pc_le_two w i)
-      (hb w hw) (hne w hw) hK (hj w hw) ((show 1 ≤ (2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hL)
-    exact ⟨a,mem_range.mpr (Nat.lt_succ_of_le ha),ha'⟩
-  change (S.card : ℝ) ≤ ((K+1:ℕ):ℝ) * (earlyCost r L + fraction g J) * 4^(9*r/10)
-  rw [mul_assoc, ← card_range (K+1)]
-  refine cover_card S (range (K+1)) P (by unfold earlyCost fraction; positivity) hcov ?_
-  intro a _ T ht hP x hx
-  have hu : a*L ≤ 9*r/10 := by have := (hP x hx).2.1; omega
-  exact origin_phase (r := r) hg' hL T b hh (fun w hw => hb w (ht hw))
-    (fun w hw => hne w (ht hw)) hu hP
-
+  let L := r/(100*(2*M+1+1))
+  have hfit : 100*((2*M+1+1)*L) ≤ r := by
+    rw [← mul_assoc]
+    exact Nat.mul_div_le _ _
+  have hx : (2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n := by omega
+  exact phase_words_at (r := r) (M := M) (g := g) (L := L) hx hg' hL S b m hh h hb hne hm hj
 
 end CollatzDeltaOne.Positive.TowardOne.Window
 end
