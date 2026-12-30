@@ -1,5 +1,5 @@
 import CollatzDeltaOne.Positive.Windows.Shorter
-import CollatzDeltaOne.Positive.Windows.Assembly
+import CollatzDeltaOne.Positive.Windows.Spectrum
 
 /-!
 The proposed small window theorem is conditional on the estimates
@@ -32,6 +32,14 @@ theorem simple_of_estimates
   obtain ⟨δ, hl, hu, ht⟩ := of_estimates ha hw
   exact ⟨δ, floor_comparison.trans_le hl, hu, ht⟩
 
+/-- A single spectral estimate on the centered counts suffices for
+all persistence functions. Parseval and the payoff identity are proved. -/
+theorem of_spectrum
+    (ha : PersistenceInputs 3000000 1546000)
+    (hw : Spectrum 1546000 179000 150000 addedDepth 966600) :
+    ∃ δ : ℝ, proposed ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  density_of_spectrum (by decide) (tail_small 773000 179000 966600 (by decide)) ha hw
+
 /-- Unconditional native target, separate from the window reduction. -/
 theorem main : 0 < Shorter.bound ∧
     ∃ δ : ℝ, Shorter.bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
@@ -47,6 +55,9 @@ theorem main : 0 < Shorter.bound ∧
 #print axioms projection
 #print axioms persistence
 #print axioms weighted_payoff
+#print axioms normalized_parseval
+#print axioms centered_sum
+#print axioms of_spectrum
 #print axioms of_estimates
 #print axioms simple_of_estimates
 

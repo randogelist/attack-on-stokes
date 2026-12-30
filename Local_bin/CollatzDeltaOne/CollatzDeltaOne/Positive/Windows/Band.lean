@@ -15,6 +15,7 @@ open scoped Classical Real
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
+set_option exponentiation.threshold 500
 open CollatzDeltaOne.Positive.Effective
 
 private def allowance : ℝ := 1 / (200 * 5^10)

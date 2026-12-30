@@ -70,14 +70,15 @@ private theorem scale_floor {u a d : ℝ} (hd : 0 < d)
   rw [div_le_iff₀ (by norm_num : (0:ℝ) < 4), mul_comm a]
   exact hh
 
-theorem density_of_inputs {T h k E D n : ℕ}
-    (hk : 0 < k)
-    (hb : (1 / (3:ℝ)^n) * 3^k * Real.sqrt ((3:ℝ)^h) * 1000 < 1/16)
-    (ha : PersistenceInputs T h) (hw : WindowInputs h k E D n) :
+theorem density_of_payoff {T h k E D : ℕ}
+    (hk : 0 < k) (S : Finset ℕ)
+    (hS : ∀ y ∈ S, 0 < y ∧ CollatzAP.orbit D y = 4 ∧ Inverse.odds D y = k)
+    (P : Fin (3^h) → ℝ)
+    (hp : ∀ t ≥ T, ∀ y : ℕ, 0 < y →
+      P (persistenceResidue h y) ≤ mass (univ : Finset (Word t)) y)
+    (hm : 1/8 < (3:ℝ)^k * payoff k E P S) :
     ∃ δ : ℝ, windowFloor k E D ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨P,hP,hp,hm,hs⟩ := persistence ha
-  obtain ⟨S,hS,⟨f⟩⟩ := hw P hP
-  have hl := layer_bound (T := T) hk S hS P hp (weighted_payoff f hm hs hb)
+  have hl := layer_bound (T := T) hk S hS P hp hm
   obtain ⟨A,hA,_,hu,ht⟩ := density_limit
   refine ⟨A/drift, scale_floor (by positivity : 0 < (2:ℝ)^D) ?_,hu,ht⟩
   apply Inverse.lower_of_frequent hA
@@ -85,6 +86,15 @@ theorem density_of_inputs {T h k E D n : ℕ}
   apply Eventually.frequently
   filter_upwards [hl] with u hu'
   exact (sub_le_self _ he.le).trans hu'
+
+theorem density_of_inputs {T h k E D n : ℕ}
+    (hk : 0 < k)
+    (hb : (1 / (3:ℝ)^n) * 3^k * Real.sqrt ((3:ℝ)^h) * 1000 < 1/16)
+    (ha : PersistenceInputs T h) (hw : WindowInputs h k E D n) :
+    ∃ δ : ℝ, windowFloor k E D ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨P,hP,hp,hm,hs⟩ := persistence ha
+  obtain ⟨S,hS,⟨f⟩⟩ := hw P hP
+  exact density_of_payoff (T := T) hk S hS P hp (weighted_payoff f hm hs hb)
 
 theorem simple_lt_floor (k E D : ℕ) (hk : 6 ≤ k) :
     1 / (2:ℝ)^D < windowFloor k E D := by
