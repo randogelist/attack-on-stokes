@@ -34,12 +34,14 @@ theorem link_sum (n m : ℕ) (f : Word (n+m) → ℝ) :
   | succ m ih =>
     let g : Word (n+m) → ℝ := fun w =>
       f (firstBit (n+m) (false,w)) + f (firstBit (n+m) (true,w))
-    rw [sum_cons (n+m)]
+    refine (sum_cons (n+m) f).trans ?_
     refine (ih g).trans ?_
     refine sum_congr rfl ?_
     intro u _
-    rw [sum_cons m]
-    simp only [g, link_head]
+    rw [sum_cons m (fun v => f (link u v))]
+    refine sum_congr rfl ?_
+    intro v _
+    rw [link_head, link_head] <;> rfl
 
 theorem link_wt {n m : ℕ} (u : Word n) (v : Word m) :
     wt (link u v) = wt u + wt v := by
@@ -47,7 +49,7 @@ theorem link_wt {n m : ℕ} (u : Word n) (v : Word m) :
   | zero => simp [link, wt]
   | succ m ih =>
     have hv : wt v = wt (Fin.tail v) + (v 0).toNat := by rw [wt]
-    rw [link, wt_head, ih, hv, Nat.add_assoc]
+    rw [link, wt_head, ih (Fin.tail v), hv, Nat.add_assoc]
 
 theorem link_offset {n m : ℕ} (u : Word n) (v : Word m) :
     offset (link u v) = 2^m * offset u + 3^(wt u) * offset v := by
@@ -56,7 +58,8 @@ theorem link_offset {n m : ℕ} (u : Word n) (v : Word m) :
   | succ m ih =>
     have hv : offset v = 2 * offset (Fin.tail v) +
         3^(wt (Fin.tail v)) * (v 0).toNat := by rw [offset]
-    rw [link, offset_head, ih, link_wt, pow_add, pow_succ 2, hv]
+    rw [link, offset_head, ih (Fin.tail v), link_wt u (Fin.tail v),
+      pow_add (3 : ℕ) (wt u) (wt (Fin.tail v)), pow_succ 2 m, hv]
     ring
 
 theorem link_keep {n m : ℕ} (u : Word n) (v : Word m) :

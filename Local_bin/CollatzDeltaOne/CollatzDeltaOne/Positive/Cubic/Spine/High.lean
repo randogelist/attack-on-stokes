@@ -19,8 +19,14 @@ def high (b j y : ℕ) : ℝ :=
 private theorem high_nonnegative (b j y : ℕ) : 0 ≤ high b j y := by
   unfold high
   refine sum_nonneg fun v _ => sum_nonneg fun z _ => ?_
-  unfold pay charge
-  split_ifs <;> positivity
+  by_cases hv : 9*b < 16 * wt v
+  · rw [if_pos hv]
+    unfold pay
+    split
+    · unfold charge
+      positivity
+    · exact le_rfl
+  · rw [if_neg hv] <;> exact le_rfl
 
 private theorem high_pay_sum {t : ℕ} (w : Word t) :
     (∑ y ∈ range (3^t), pay w y) = (3 : ℝ)^t / 2^t := by
@@ -34,7 +40,10 @@ private theorem high_free_sum {b : ℕ} (j : ℕ) (v : Word b) :
     (∑ y ∈ range (3^(b+j)), ∑ z : Word j, pay (link v z) y) =
       (3 : ℝ)^(b+j) / 2^b := by
   rw [sum_comm]
-  simp only [high_pay_sum, sum_const, card_univ, nsmul_eq_mul]
+  have hs : (∑ z : Word j, ∑ y ∈ range (3^(b+j)), pay (link v z) y) =
+      ∑ _z : Word j, (3 : ℝ)^(b+j) / 2^(b+j) :=
+    sum_congr rfl fun z _ => high_pay_sum (link v z)
+  rw [hs, sum_const, card_univ, nsmul_eq_mul]
   have hc : (Fintype.card (Word j) : ℝ) = 2^j := by simp [Word, Fintype.card_fun]
   rw [hc, pow_add (2 : ℝ) b j]
   field_simp <;> ring
@@ -73,7 +82,12 @@ theorem high_period (b j y : ℕ) : high b j (y % 3^(b+j)) = high b j y := by
     Nat.ModEq.of_dvd (pow_dvd_pow 3 (wt_le (link v z))) h0
   have ht : 2^(b+j) * (y % 3^(b+j)) % 3^wt (link v z) =
       2^(b+j) * y % 3^wt (link v z) := hx.mul_left _
-  simp only [pay, legal, ht]
+  have he : legal (link v z) (y % 3^(b+j)) ↔ legal (link v z) y := by
+    unfold legal
+    rw [ht]
+  by_cases h : legal (link v z) y
+  · simp only [pay, if_pos (he.mpr h), if_pos h]
+  · simp only [pay, if_neg (mt he.mp h), if_neg h]
 
 end CollatzDeltaOne.Positive.Cubic
 end

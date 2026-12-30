@@ -28,7 +28,8 @@ theorem point_spec {n y : ℕ} {u : Word n} (hy : 0 < y) (hu : legal u y) :
   rw [he,hp] at ha
   have hd : point u y = x := by
     unfold point
-    rw [ha, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by positivity)]
+    rw [ha, Nat.add_sub_cancel]
+    exact Nat.mul_div_cancel_left x (by positivity : 0 < (3 : ℕ)^wt u)
   rw [hd]
   exact ⟨hx,hp,ha⟩
 
@@ -71,10 +72,13 @@ private theorem K_weight_bound {n q y : ℕ} (hy : 0 < y) (hq : 20*q ≤ n)
   have hd := digit_bound u (hm u hu).1.1 hq
   rw [(hm u hu).2] at hd
   unfold cylMean
-  refine le_trans (sum_le_sum ?_) (packing s (fun v => point v y) n h q hi hspan hd f)
-  intro v hv
-  rw [charge, (hm v hv).2, hp]
-  exact mul_le_mul_of_nonneg_left (le_abs_self _) (by positivity)
+  calc
+    _ ≤ ∑ v ∈ s, (3 : ℝ)^h / 2^n * |f (point v y % 3^q)| := by
+      refine sum_le_sum ?_
+      intro v hv
+      rw [charge, (hm v hv).2, hp]
+      exact mul_le_mul_of_nonneg_left (le_abs_self _) (by positivity)
+    _ ≤ _ := packing s (fun v => point v y) n h q hi hspan hd f
 
 theorem K_bound {n q y : ℕ} (hy : 0 < y) (hq : 20*q ≤ n)
     (f : ℕ → ℝ) (hp : ∀ z : ℕ, f (z % 3^q) = f z) :
@@ -87,12 +91,11 @@ theorem K_bound {n q y : ℕ} (hy : 0 < y) (hq : 20*q ≤ n)
       rw [sum_comm]
       refine sum_congr rfl ?_
       intro u _
-      rw [sum_eq_single (wt u)]
-      · simp
+      have hu : wt u ∈ range (n+1) := mem_range.mpr (Nat.lt_succ_of_le (wt_le u))
+      rw [sum_eq_single_of_mem (wt u) hu]
+      · rw [if_pos rfl]
       · intro h _ hne
         exact if_neg (Ne.symm hne)
-      · intro hn
-        exact (hn (mem_range.mpr (Nat.lt_succ_of_le (wt_le u)))).elim
     _ ≤ ∑ _h ∈ range (n+1), 9 * 3^32 * cylMean q (fun z => |f z|) :=
       sum_le_sum fun h _ => K_weight_bound hy hq f hp h
     _ = _ := by

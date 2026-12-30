@@ -26,20 +26,28 @@ def G (n : ℕ) := trimmed n (n/80)
 theorem trimmed_le (n m y : ℕ) (hy : 0 < y) :
     trimmed n m y ≤ Inverse.atNode (n+m) y := by
   rw [← word_sum _ _ hy]
+  unfold trimmed
   refine sum_le_sum ?_
   intro w _
-  split_ifs <;> first | exact le_rfl | positivity
+  by_cases hw : keep n m w
+  · rw [if_pos hw] <;> exact le_rfl
+  · rw [if_neg hw]
+    split <;> positivity
 
 theorem G_period (n a y : ℕ) (he : y % 3^(clock n) = a % 3^(clock n)) :
     G n a = G n y := by
   unfold G trimmed
   refine sum_congr rfl ?_
   intro w _
-  have hx : y ≡ a [MOD 3^wt w] := Nat.ModEq.of_dvd (pow_dvd_pow 3 (wt_le w)) he
+  have h₀ : y ≡ a [MOD 3^(n+n/80)] := he
+  have hx : y ≡ a [MOD 3^wt w] := h₀.of_dvd (pow_dvd_pow 3 (wt_le w))
   have ht : 2^(clock n) * y % 3^wt w = 2^(clock n) * a % 3^wt w :=
     hx.mul_left _
   unfold clock at ht
-  simp only [legal, ht]
+  have heq : legal w y ↔ legal w a := by
+    unfold legal
+    rw [ht]
+  simp only [heq]
 
 theorem keep_count (n m : ℕ) :
     (2:ℝ)^(n+m)/2 ≤ ∑ w : Word (n+m), if keep n m w then (1:ℝ) else 0 := by
@@ -51,8 +59,10 @@ theorem keep_count (n m : ℕ) :
       have hh : Fin.tail (firstBit (n+m) (b,w)) = w :=
         congrArg Prod.snd ((firstBit (n+m)).symm_apply_apply (b,w))
       rw [keep, hh]
-    rw [show (2:ℝ)^(n+m.succ) = 2^(n+m) * 2 from pow_succ _ _]
-    rw [sum_cons (n+m)]
+    let f : Word (n+m+1) → ℝ := fun w => if keep n (m+1) w then 1 else 0
+    change (2:ℝ)^(n+m+1)/2 ≤ ∑ w, f w
+    rw [pow_succ (2:ℝ) (n+m), sum_cons (n+m) f]
+    unfold f
     simp only [ht, sum_add_distrib]
     linarith only [ih]
 
@@ -61,7 +71,8 @@ theorem mean_class (t h : ℕ) (ht : h ≤ t) (b : ℕ) :
         (3:ℝ)^h / 2^t else 0) = (3:ℝ)^t / 2^t := by
   cases h with
   | zero =>
-    simp [div_eq_mul_inv]
+    simp only [pow_zero, Nat.mod_one, ↓reduceIte, sum_const, card_range, nsmul_eq_mul,
+      Nat.cast_pow, Nat.cast_ofNat, ← mul_div_assoc, mul_one]
   | succ h =>
     let g : Res h → ℝ := fun z => if z = 0 then (3:ℝ)^(h+1) / 2^t else 0
     have hu := cylMean_affine t h t ht (b : Res h) g
@@ -86,7 +97,7 @@ theorem trimmed_mean (n m : ℕ) :
   unfold trimmed
   rw [sum_comm]
   calc
-    _ = (2:ℝ)^(n+m) / 2 * (3^(n+m) / 2^(n+m)) := by field_simp
+    _ = (2:ℝ)^(n+m) / 2 * (3^(n+m) / 2^(n+m)) := by field_simp <;> ring
     _ ≤ (∑ w : Word (n+m), if keep n m w then (1:ℝ) else 0) *
         (3^(n+m) / 2^(n+m)) := mul_le_mul_of_nonneg_right (keep_count n m) (by positivity)
     _ = _ := by

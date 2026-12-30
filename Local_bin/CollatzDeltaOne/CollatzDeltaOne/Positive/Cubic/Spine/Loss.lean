@@ -19,8 +19,7 @@ theorem K_sum (n y : ℕ) (f : ℕ → ℝ) :
   rw [sum_filter]
   refine sum_congr rfl ?_
   intro u _
-  unfold pay
-  split_ifs <;> simp_all
+  by_cases hu : survives u <;> by_cases hl : legal u y <;> simp [pay, hu, hl]
 
 theorem trimmed_eq (n j y : ℕ) (hy : 0 < y) : trimmed n j y = K n (full j) y := by
   unfold trimmed
@@ -49,16 +48,21 @@ private theorem extend_keep (n j : ℕ) (f : ∀ t : ℕ, Word t → ℝ) :
         Fin.tail (firstBit t (b,w)) = w :=
       congrArg Prod.snd ((firstBit t).symm_apply_apply (b,w))
     refine Eq.trans ?_ ((ih g).trans ?_)
-    · rw [sum_cons (n+(1+j))]
+    · let F : Word (n+(1+j)+1) → ℝ :=
+        fun w => if keep n ((1+j)+1) w then f _ w else 0
+      refine (sum_cons (n+(1+j)) F).trans ?_
       refine sum_congr rfl ?_
       intro w _
-      simp only [keep, ht, g] <;> split_ifs <;> simp
+      have hkeep (b : Bool) :
+          keep n ((1+j)+1) (firstBit (n+(1+j)) (b,w)) ↔ keep n (1+j) w := by
+        rw [keep, ht]
+      by_cases hw : keep n (1+j) w <;> simp only [F, g, hkeep, hw, ↓reduceIte, add_zero]
     · refine sum_congr rfl ?_
       intro u _
       rw [sum_cons j]
       refine sum_congr rfl ?_
       intro z _
-      simp only [g, link_head] <;> split_ifs <;> simp
+      by_cases hu : survives (Fin.tail u) <;> simp only [g, link_head, hu, ↓reduceIte, add_zero]
 
 private theorem lost {a m : ℕ} (u : Word a) (v : Word (m+1))
     (ha : survives (Fin.tail (link u v))) (hb : ¬ survives (link u v)) :
@@ -66,7 +70,7 @@ private theorem lost {a m : ℕ} (u : Word a) (v : Word (m+1))
   have ht : Fin.tail (link u v) = link u (Fin.tail v) := by
     rw [link]
     exact congrArg Prod.snd ((firstBit _).symm_apply_apply (v 0, link u (Fin.tail v)))
-  have hu := link_survives u (Fin.tail v) (ht ▸ ha)
+  have hu := link_survives u (Fin.tail v) (by rw [← ht]; exact ha)
   have hc : 16 * wt u ≤ 9 * a + 16 * 32 := by
     cases a with
     | zero => simp [wt]
@@ -75,6 +79,7 @@ private theorem lost {a m : ℕ} (u : Word a) (v : Word (m+1))
   have hx : ¬ (16 * wt (link u v) ≤ 9 * (a + m + 1) + 16 * 32) := by
     intro he
     apply hb
+    change survives (Fin.tail (link u v)) ∧ 16 * wt (link u v) ≤ 9 * (a+m+1) + 16 * 32
     exact ⟨ha, he⟩
   rw [link_wt] at hx
   omega
@@ -82,7 +87,7 @@ private theorem lost {a m : ℕ} (u : Word a) (v : Word (m+1))
 private theorem pay_triple {a b j y : ℕ} (u : Word a) (v : Word b)
     (z : Word j) (hy : 0 < y) :
     pay (link (link u v) z) y = pay u y * pay (link v z) (point u y) := by
-  rw [pay_link _ _ hy, pay_link _ _ hy]
+  rw [pay_link (link u v) z hy, pay_link u v hy]
   by_cases hu : legal u y
   · rw [point_link u v hy hu, pay_link v z (point_spec hy hu).1, mul_assoc]
   · have hz : pay u y = 0 := if_neg hu
@@ -106,7 +111,10 @@ private theorem diff_sum (n j y : ℕ) :
 
 theorem loss_bound (a m j y : ℕ) (hy : 0 < y) :
     trimmed (a+m) (1+j) y - trimmed (a+m+1) j y ≤ K a (high (m+1) j) y := by
-  rw [diff_sum, link_sum a (m+1), K_sum]
+  have hs (f : Word (a+m+1) → ℝ) :
+      (∑ w, f w) = ∑ u : Word a, ∑ v : Word (m+1), f (link u v) :=
+    link_sum a (m+1) f
+  rw [diff_sum, hs, K_sum]
   refine sum_le_sum ?_
   intro u _
   rw [show (if survives u then pay u y * high (m+1) j (point u y) else 0) =
@@ -122,11 +130,23 @@ theorem loss_bound (a m j y : ℕ) (hy : 0 < y) :
   by_cases h : survives (Fin.tail (link u v)) ∧ ¬ survives (link u v)
   · obtain ⟨hu,hv⟩ := lost u v h.1 h.2
     rw [if_pos h.1, if_neg h.2, if_pos hu, if_pos hv, sub_zero, ht]
-  · have hn' := mul_nonneg (pay_nonneg u y) (pay_nonneg (link v z) (point u y))
-    have hb : survives (Fin.tail (link u v)) → survives (link u v) :=
-      fun ha => Classical.byContradiction fun hd => h ⟨ha,hd⟩
-    split_ifs <;> try simp only [mul_zero, zero_mul]
-    all_goals first | linarith | tauto
+  · have hleft : (if survives (Fin.tail (link u v)) then pay (link (link u v) z) y else 0)
+          - (if survives (link u v) then pay (link (link u v) z) y else 0) ≤ 0 := by
+      apply sub_nonpos.mpr
+      by_cases ha : survives (Fin.tail (link u v))
+      · have hb : survives (link u v) := Classical.byContradiction fun hd => h ⟨ha,hd⟩
+        rw [if_pos ha, if_pos hb] <;> exact le_rfl
+      · rw [if_neg ha]
+        split
+        · exact hn
+        · exact le_rfl
+    refine hleft.trans (mul_nonneg ?_ ?_)
+    · split
+      · exact pay_nonneg u y
+      · exact le_rfl
+    · split
+      · exact pay_nonneg (link v z) (point u y)
+      · exact le_rfl
 
 end CollatzDeltaOne.Positive.Cubic
 end

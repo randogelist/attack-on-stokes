@@ -47,11 +47,17 @@ theorem legal_link {n m y : ℕ} (u : Word n) (v : Word m) (hy : 0 < y) :
   have hs (hu : legal u y) :
       legal (link u v) y ↔ legal v (point u y) := by
     change (2^(n+m)*y ≡ offset (link u v) [MOD 3^wt (link u v)]) ↔ _
-    rw [split_input (m := m) hy hu, link_offset, link_wt, pow_add,
-      Nat.ModEq.add_iff_left Nat.ModEq.rfl]
-    unfold Nat.ModEq legal
-    rw [Nat.mul_mod_mul_left, Nat.mul_mod_mul_left,
-      Nat.mul_left_cancel_iff (by positivity : 0 < (3 : ℕ)^wt u)]
+    rw [split_input (m := m) hy hu, link_offset, link_wt,
+      pow_add (3 : ℕ) (wt u) (wt v)]
+    constructor
+    · intro he
+      have hm := Nat.ModEq.add_left_cancel' (2^m * offset u) he
+      unfold Nat.ModEq at hm
+      rw [Nat.mul_mod_mul_left, Nat.mul_mod_mul_left] at hm
+      exact Nat.eq_of_mul_eq_mul_left (by positivity : 0 < (3 : ℕ)^wt u) hm
+    · intro hv
+      have hm : 2^m * point u y ≡ offset v [MOD 3^wt v] := hv
+      exact (hm.mul_left' (3^wt u)).add_left (2^m * offset u)
   constructor
   · intro h
     have hu := legal_link_left h
@@ -71,4 +77,3 @@ theorem pay_link {n m y : ℕ} (u : Word n) (v : Word m) (hy : 0 < y) :
 
 end CollatzDeltaOne.Positive.Cubic
 end
-

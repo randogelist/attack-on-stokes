@@ -64,18 +64,19 @@ private theorem joint_sum (t y : ℕ) :
   · intro hn
     exact (hn (mem_range.mpr (Nat.lt_succ_of_le (wt_le w)))).elim
 
-private theorem indicator_lifts (A B D : ℕ) (hd : 0 < D) :
+private theorem indicator_lifts (A B D M : ℕ) (hd : 0 < D) (hm : M = D * 3) :
     (if A % D = B % D then (1 : ℝ) else 0) =
-      (if (B : ZMod (D*3)) = (A : ZMod (D*3)) - 2*(D : ZMod (D*3)) then 1 else 0) +
-      (if (B : ZMod (D*3)) = (A : ZMod (D*3)) - D then 1 else 0) +
-      (if (B : ZMod (D*3)) = A then 1 else 0) := by
-  letI : NeZero (D*3) := ⟨by positivity⟩
+      (if (B : ZMod M) = (A : ZMod M) - 2*(D : ZMod M) then 1 else 0) +
+      (if (B : ZMod M) = (A : ZMod M) - D then 1 else 0) +
+      (if (B : ZMod M) = A then 1 else 0) := by
+  subst M
+  letI : NeZero (D*3) := ⟨ne_of_gt (by positivity)⟩
   let z : ZMod (D*3) := (A : ZMod (D*3)) - B
   have hg : z.val + B ≡ A [MOD D] := by
     refine Nat.ModEq.of_dvd (dvd_mul_right D 3) ?_
     apply (ZMod.natCast_eq_natCast_iff _ _ _).mp
     rw [Nat.cast_add, ZMod.natCast_zmod_val]
-    exact sub_add_cancel _ _
+    exact sub_add_cancel (A : ZMod (D*3)) (B : ZMod (D*3))
   have hz : A % D = B % D ↔ D ∣ z.val := by
     rw [← Nat.modEq_zero_iff_dvd]
     constructor
@@ -119,7 +120,11 @@ private theorem indicator_lifts (A B D : ℕ) (hd : 0 < D) :
   rw [Nat.cast_mul, Nat.cast_ofNat] at h₂
   rw [Nat.cast_zero, sub_zero] at h₀
   simp only [hz, hk, h₂, h₁, h₀]
-  split_ifs <;> norm_num <;> omega
+  by_cases he : z.val = 2*D
+  · simp [he, show 2*D ≠ D by omega, show 2*D ≠ 0 by omega]
+  by_cases hf : z.val = D
+  · simp [hf, show D ≠ 2*D by omega, hd.ne']
+  simp [he, hf]
 
 private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
     (if legal w y then (1 : ℝ) else 0) =
@@ -131,13 +136,12 @@ private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
       (2 : Res (wt w))^t * y := by unfold resPoint; ring
   rw [h₁, h₀]
   simp only [legal, hit, resPoint, Res]
-  have hh := indicator_lifts (2^t*y) (offset w) (3^wt w) (by positivity)
-  rw [pow_succ (3 : ℕ)]
-  push_cast at hh
-  exact hh
+  have hh := indicator_lifts (2^t*y) (offset w) (3^wt w) (3^(wt w+1))
+    (by positivity) (pow_succ _ _)
+  simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
 
 private theorem odd_legal {t : ℕ} (w : Word t) (y : ℕ) :
-    legal (Fin.cons true w) y ↔ (offset w : Res (wt w)) = resPoint t y (wt w) := by
+    legal (Fin.cons true w : Word (t+1)) y ↔ (offset w : Res (wt w)) = resPoint t y (wt w) := by
   have hmod : 2 * offset w + 3^wt w ≡
       2 * (offset w + 2 * 3^wt w) [MOD 3^(wt w + 1)] := by
     rw [show 2 * (offset w + 2 * 3^wt w) =
@@ -148,9 +152,8 @@ private theorem odd_legal {t : ℕ} (w : Word t) (y : ℕ) :
   have hc : Nat.Coprime (3^(wt w + 1)) 2 :=
     (show Nat.Coprime 3 2 by decide).pow_left _
   unfold legal resPoint
-  rw [wt, offset, Fin.tail_cons, Fin.cons_zero, Bool.toNat_true, Nat.mul_one,
-    show (2 : ℕ)^(t+1) * y = 2 * (2^t * y) by rw [pow_succ]; ring,
-    eq_sub_iff_add_eq]
+  simp only [wt, offset, Fin.tail_cons, Fin.cons_zero, Bool.toNat_true, Nat.mul_one]
+  rw [show (2 : ℕ)^(t+1) * y = 2 * (2^t * y) by rw [pow_succ]; ring, eq_sub_iff_add_eq]
   constructor
   · intro h
     have hi : 2 * (2^t * y) ≡ 2 * offset w + 3^wt w [MOD 3^(wt w + 1)] := h
@@ -165,23 +168,23 @@ private theorem odd_legal {t : ℕ} (w : Word t) (y : ℕ) :
     exact (hu.symm.mul_left 2).trans hmod.symm
 
 private theorem even_legal {t : ℕ} (w : Word t) (y : ℕ) :
-    legal (Fin.cons false w) y ↔ legal w y := by
+    legal (Fin.cons false w : Word (t+1)) y ↔ legal w y := by
   constructor
   · intro hw
     simpa only [Fin.tail_cons] using legal_tail hw
   · intro hw
     unfold legal
-    rw [wt, offset, Fin.tail_cons, Fin.cons_zero, Bool.toNat_false, Nat.add_zero,
-      Nat.mul_zero, Nat.add_zero,
-      show (2 : ℕ)^(t+1) * y = 2 * (2^t * y) by rw [pow_succ]; ring]
+    simp only [wt, offset, Fin.tail_cons, Fin.cons_zero, Bool.toNat_false, Nat.add_zero,
+      Nat.mul_zero]
+    rw [show (2 : ℕ)^(t+1) * y = 2 * (2^t * y) by rw [pow_succ]; ring]
     exact (show 2^t * y ≡ offset w [MOD 3^wt w] from hw).mul_left 2
 
 private def fee {t : ℕ} (w : Word t) (y : ℕ) : ℝ :=
   if legal w y then (3 : ℝ)^wt w / 2^t else 0
 
 private theorem split_full (t y : ℕ) :
-    full (t+1) y = ∑ w : Word t, (fee (Fin.cons true w) y + fee (Fin.cons false w) y) := by
-  let e : (Bool × Word t) ≃ Word (t+1) := Fin.consEquiv (fun _ => Bool)
+    full (t+1) y = ∑ w : Word t, (fee (Fin.cons true w : Word (t+1)) y + fee (Fin.cons false w : Word (t+1)) y) := by
+  let e : (Bool × Word t) ≃ Word (t+1) := Fin.consEquiv (fun _ : Fin (t+1) => Bool)
   change (∑ w : Word (t+1), fee w y) = _
   have hb : (univ : Finset Bool) = {true, false} := by decide
   rw [← Equiv.sum_comp e (fun w => fee w y), Fintype.sum_prod_type, hb,
@@ -190,13 +193,13 @@ private theorem split_full (t y : ℕ) :
   <;> rfl
 
 private theorem fee_step {t : ℕ} (w : Word t) (y : ℕ) :
-    fee (Fin.cons true w) y + fee (Fin.cons false w) y - fee w y =
+    fee (Fin.cons true w : Word (t+1)) y + fee (Fin.cons false w : Word (t+1)) y - fee w y =
        (3 : ℝ)^wt w / 2^(t+1) * signedHit w (resPoint t y (wt w)) := by
-  have ho : fee (Fin.cons true w) y =
+  have ho : fee (Fin.cons true w : Word (t+1)) y =
       (3 : ℝ)^(wt w + 1) / 2^(t+1) * hit w (resPoint t y (wt w)) := by
     by_cases h : (offset w : Res (wt w)) = resPoint t y (wt w) <;>
       simp [fee, hit, odd_legal, h, wt]
-  have he : fee (Fin.cons false w) y =
+  have he : fee (Fin.cons false w : Word (t+1)) y =
       (3 : ℝ)^wt w / 2^(t+1) * (if legal w y then 1 else 0) := by
     unfold fee
     simp only [even_legal, wt, Fin.tail_cons, Fin.cons_zero, Bool.toNat_false,
@@ -209,7 +212,7 @@ private theorem fee_step {t : ℕ} (w : Word t) (y : ℕ) :
 
 theorem full_step (t y : ℕ) : full (t+1) y - full t y = jointStep t y := by
   rw [split_full, joint_sum]
-  change (∑ w : Word t, (fee (Fin.cons true w) y + fee (Fin.cons false w) y)) -
+  change (∑ w : Word t, (fee (Fin.cons true w : Word (t+1)) y + fee (Fin.cons false w : Word (t+1)) y)) -
       (∑ w : Word t, fee w y) = _
   rw [← sum_sub_distrib]
   exact sum_congr rfl (fun w _ => fee_step w y)
