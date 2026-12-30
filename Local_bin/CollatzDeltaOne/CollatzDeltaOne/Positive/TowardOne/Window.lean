@@ -150,10 +150,10 @@ theorem spaced_mass {l W : ℕ} (hw : 0 < W) (hw' : W^2 ≤ l)
 /-- Distinguish four outer intervals and one central interval. -/
 def mark (D x : ℤ) : Fin 5 :=
   if 10000*|x| < 1249*D then 0 else
-    if 3*x ≥ D then 1 else if x ≥ 0 then 2 else if 3*x ≤ -D then 3 else 4
+    if 100*x ≥ 37*D then 1 else if x ≥ 0 then 2 else if 100*x ≤ -(37*D) then 3 else 4
 
-/-- The two outer intervals cost seven units, the middle ones cost one. -/
-def price (a : Fin 5) : ℕ := if a = 0 then 0 else if a = 1 ∨ a = 3 then 7 else 1
+/-- The two outer intervals cost nine units, the middle ones cost one. -/
+def price (a : Fin 5) : ℕ := if a = 0 then 0 else if a = 1 ∨ a = 3 then 9 else 1
 
 def marked (D : ℤ) (b : ℕ → ℤ) (n : ℕ) : ℕ :=
   ∑ j ∈ range n, price (mark D (b j))
@@ -207,27 +207,29 @@ theorem product_units {α : Type} (x : ℝ) (s : Finset α) (f : α → ℕ) :
   | empty => simp
   | @insert a s ha ih => rw [prod_insert ha,sum_insert ha,ih,pow_add]
 
-theorem tags_bound (g M : ℕ) : ((tags g M).card : ℝ) ≤ 2^M * (129/64)^g := by
-  let w := fun a : Fin 5 => (1/2:ℝ)^(price a)
-  have hw : ∑ a, w a = 129/64 := by
+theorem tags_bound (g M : ℕ) : ((tags g M).card : ℝ) ≤ (25/19)^M * (78/29)^g := by
+  let w := fun a : Fin 5 => (19/25:ℝ)^(price a)
+  have hw : ∑ a, w a = (1 + 2*(19/25) + 2*(19/25)^9) := by
     simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
-    change (1/2:ℝ)^0 + ((1/2:ℝ)^7 + ((1/2:ℝ)^1 + ((1/2:ℝ)^7 + (1/2:ℝ)^1))) = 129/64
+    change (19/25:ℝ)^0 + ((19/25:ℝ)^9 + ((19/25:ℝ)^1 + ((19/25:ℝ)^9 + (19/25:ℝ)^1))) = (1 + 2*(19/25) + 2*(19/25)^9)
     norm_num
-  have hsum : (∑ f : Fin g → Fin 5, ∏ i, w (f i)) = (129/64:ℝ)^g := by
+  have hsum : (∑ f : Fin g → Fin 5, ∏ i, w (f i)) = ((1 + 2*(19/25) + 2*(19/25)^9):ℝ)^g := by
     rw [← Fintype.prod_sum (fun (_ : Fin g) (a : Fin 5) => w a)]
     simp only [hw,prod_const,card_univ,Fintype.card_fin]
   have hlow (f : Fin g → Fin 5) (hf : f ∈ tags g M) :
-      (1/2:ℝ)^M ≤ ∏ i, w (f i) := by
+      (19/25:ℝ)^M ≤ ∏ i, w (f i) := by
     unfold w
     rw [product_units]
     exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (mem_filter.mp hf).2
-  have h : ((tags g M).card : ℝ) * (1/2:ℝ)^M ≤ (129/64:ℝ)^g := by
+  have h : ((tags g M).card : ℝ) * (19/25:ℝ)^M ≤ ((1 + 2*(19/25) + 2*(19/25)^9):ℝ)^g := by
     rw [← hsum]
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (subset_univ (tags g M))
       (fun f _ _ => prod_nonneg (fun i _ => by unfold w; positivity)))
     simpa only [sum_const,nsmul_eq_mul] using sum_le_sum hlow
-  rw [div_pow,one_pow,← mul_div_assoc,mul_one,div_le_iff₀ (by positivity),mul_comm] at h
-  exact h
+  have hl : (1 + 2*(19/25) + 2*(19/25)^9 : ℝ) ≤ 78/29 := by norm_num
+  have he : (25/19:ℝ) = (19/25:ℝ)⁻¹ := by norm_num
+  rw [he, inv_pow, mul_comm, ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
+  exact h.trans (pow_le_pow_left₀ (by positivity) hl g)
 
 /-- Two very small starting phases with the same code have identical carries.
 Their error can grow by at most a factor of three at each step. -/
@@ -364,7 +366,7 @@ private theorem same_label {D star : ℤ} {c : ℕ → ℕ} {g p q : ℕ}
     linarith only [ht,ht',hw]
 
 def fraction (g M : ℕ) : ℝ :=
-  (2^M * (129/64)^g + ((g+10 : ℕ):ℝ)) * (4 / ((2^(2*g-3):ℕ):ℝ))
+  ((25/19)^M * (78/29)^g + ((g+10 : ℕ):ℝ)) * (4 / ((2^(2*g-3):ℕ):ℝ))
 
 /-- The suffix counts are fixed. Use one label for each sparse code.
 At the top, at most g+10 additional labels handle all phases for
@@ -385,7 +387,7 @@ theorem phase_fraction {D star : ℤ} {c : ℕ → ℕ} {g M l : ℕ}
     · exact ⟨.inl (code D b g),inl_mem_disjSum.mpr (coded hm),ht,b,m,h,h0,hb,rfl⟩
     · exact ⟨.inr (wt w % (g+10)),inr_mem_disjSum.mpr (mem_range.mpr
         (Nat.mod_lt _ (by omega))),ht,rfl⟩
-  have he : (U.card:ℝ) ≤ 2^M * (129/64)^g + ((g+10:ℕ):ℝ) := by
+  have he : (U.card:ℝ) ≤ (25/19)^M * (78/29)^g + ((g+10:ℕ):ℝ) := by
     unfold U
     rw [card_disjSum,card_range,Nat.cast_add]
     exact add_le_add (tags_bound _ _) le_rfl

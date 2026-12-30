@@ -3,8 +3,8 @@ import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 
 /-! Predictable damping for a fixed phase window. The original threshold gives
-a carry-free block. Charge one unit for each middle symbol and seven for
-each outer symbol using the stronger contraction beyond one third. -/
+a carry-free block. Charge one unit for each middle symbol and nine for
+each outer symbol using the stronger contraction from 37/100 onwards. -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.TowardOne.Window
 open Finset CollatzUniformPrefixBound CollatzUniformPrefixBound.Carry
@@ -69,7 +69,7 @@ private theorem centered_norm {D : ℕ} [NeZero D] (b : ℤ)
     (mul_le_mul_of_nonneg_left hu (by norm_num)) 2
 
 def units {h : ℕ} (a : Res h) : ℕ :=
-  if ‖(1 : ℂ) + ZMod.stdAddChar a‖ ≤ 1 then 7
+  if ‖(1 : ℂ) + ZMod.stdAddChar a‖ ≤ 4/5 then 9
   else if ‖(1 : ℂ) + ZMod.stdAddChar a‖ ≤ 2*rho then 1 else 0
 
 def totalUnits (h : ℕ) (z : Res h) (t j : ℕ) {n : ℕ} (w : Word (2*n)) :=
@@ -80,15 +80,21 @@ private theorem local_units {h : ℕ} (b : ℤ)
     price (mark (3^(h+1)) b) ≤ units (h := h) (b : Res h) := by
   let D := (3:ℕ)^(h+1)
   have hc' : 2*|b| ≤ (D:ℤ) := by simpa [D] using hc
-  have outer (ho : (3:ℤ)^(h+1) ≤ 3*|b|) :
-      ‖(1:ℂ) + ZMod.stdAddChar (b : Res h)‖ ≤ 1 := by
-    have hh : (D:ℝ) ≤ 3*|(b:ℝ)| := by
-      exact_mod_cast (show (D:ℤ) ≤ 3*|b| by simpa [D] using ho)
-    have hu := centered_norm b hc' (x := Real.pi/3) (by positivity)
+  have outer (ho : 37*(3:ℤ)^(h+1) ≤ 100*|b|) :
+      ‖(1:ℂ) + ZMod.stdAddChar (b : Res h)‖ ≤ 4/5 := by
+    have hh : 37*(D:ℝ) ≤ 100*|(b:ℝ)| := by
+      exact_mod_cast (show 37*(D:ℤ) ≤ 100*|b| by simpa [D] using ho)
+    have hu := centered_norm b hc' (x := 37*Real.pi/100) (by positivity)
       (by linarith only [Real.pi_pos]) (by
         linarith only [mul_le_mul_of_nonneg_left hh Real.pi_pos.le])
-    rw [Real.cos_pi_div_three] at hu
-    exact hu.trans (by norm_num)
+    have hs : (548:ℝ)/1000 ≤ Real.sin (37*π/200) := by
+      refine le_trans ?_ (Real.sin_ge_sub_cube (show 0 ≤ 37*π/200 by positivity))
+      have hcub : (37*π/200)^3 ≤ (582/1000:ℝ)^3 :=
+        pow_le_pow_left₀ (by positivity) (by linarith [Real.pi_lt_d4]) _
+      linarith only [hcub,Real.pi_gt_d6]
+    refine hu.trans ?_
+    rw [show 37*π/100 = 2*(37*π/200) by ring, Real.cos_two_mul_eq_one_sub]
+    linarith only [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 548/1000) hs 2]
   have inner (hi : 1249*(3:ℤ)^(h+1) ≤ 10000*|b|) :
       ‖(1:ℂ) + ZMod.stdAddChar (b : Res h)‖ ≤ 2*rho := by
     have hh : 1249*(D:ℝ) ≤ 10000*|(b:ℝ)| := by
@@ -101,13 +107,13 @@ private theorem local_units {h : ℕ} (b : ℤ)
   · rw [if_pos h0]
     exact Nat.zero_le _
   rw [if_neg h0,if_pos (inner (le_of_not_gt h0))]
-  by_cases ht : (3:ℤ)^(h+1) ≤ 3*|b|
+  by_cases ht : 37*(3:ℤ)^(h+1) ≤ 100*|b|
   · rw [if_pos (outer ht)]
     split_ifs <;> decide
   · have h1 := le_abs_self b
     have h2 := neg_abs_le b
-    rw [if_neg (show ¬ 3*b ≥ (3:ℤ)^(h+1) by omega),
-        if_neg (show ¬ 3*b ≤ -(3:ℤ)^(h+1) by omega)]
+    rw [if_neg (show ¬ 100*b ≥ 37*(3:ℤ)^(h+1) by omega),
+        if_neg (show ¬ 100*b ≤ -(37*(3:ℤ)^(h+1)) by omega)]
     split_ifs <;> decide
 
 private theorem scale_mark {x y d : ℤ} (hy : 0 < y) :
@@ -117,7 +123,7 @@ private theorem scale_mark {x y d : ℤ} (hy : 0 < y) :
     have h : y*0 ≤ y*x ↔ (0:ℤ) ≤ x := mul_le_mul_iff_right₀ hy
     rwa [mul_zero] at h
   rw [abs_mul,abs_of_pos hy,mul_left_comm (10000:ℤ),mul_left_comm (1249:ℤ),
-    mul_left_comm (3:ℤ),← mul_neg]
+    mul_left_comm (100:ℤ),mul_left_comm (37:ℤ),← mul_neg]
   simp only [ge_iff_le,hh,mul_lt_mul_iff_right₀ hy,mul_le_mul_iff_right₀ hy]
 
 theorem red_marked {h i j n : ℕ} (z : Res h) (hij : i+j=h)
@@ -167,9 +173,9 @@ private theorem charge_mean {h : ℕ} (a : Res h) :
   have h₁ : damp a 1 = x / 2 := by simp [damp,x]
   have h₂ : damp a 2 = 1 := by simp [damp]
   have hmean : 2 + x ≤ 4 * theta^(units a) := by
-    change 2 + x ≤ 4 * theta^(if x ≤ 1 then 7 else if x ≤ 2*rho then 1 else 0)
+    change 2 + x ≤ 4 * theta^(if x ≤ 4/5 then 9 else if x ≤ 2*rho then 1 else 0)
     split_ifs with h1 h2
-    · exact (show 2+x ≤ 3 by linarith only [h1]).trans (by norm_num [theta])
+    · exact (show 2+x ≤ 14/5 by linarith only [h1]).trans (by norm_num [theta])
     · rw [pow_one]
       unfold theta
       linarith only [theta_bound,h2]

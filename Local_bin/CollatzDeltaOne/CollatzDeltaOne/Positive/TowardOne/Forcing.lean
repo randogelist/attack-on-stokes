@@ -225,5 +225,94 @@ theorem phase_words {r M n g J : ℕ} (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
   have hx : (2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n := by omega
   exact phase_words_at (r := r) (M := M) (g := g) (L := L) hx hg' hL S b m hh h hb hne hm hj
 
+/-- Each word belongs to at least half the fibres. Sum the incidence
+indicators in both orders to use a factor of two. -/
+private theorem half_cover_average {α : Type} (S : Finset α) (q : ℕ)
+    (P : ℕ → α → Prop) {B : ℝ} (hq : 0 < q)
+    (hc : ∀ w ∈ S, q ≤ ((range (2*q)).filter (fun a => P a w)).card)
+    (hf : ∀ a ∈ range (2*q), ((S.filter (P a)).card : ℝ) ≤ B) :
+    (S.card : ℝ) ≤ 2 * B := by
+  apply le_of_mul_le_mul_left _ (show (0:ℝ) < q from Nat.cast_pos.mpr hq)
+  calc
+    (q:ℝ) * (S.card:ℝ) = ∑ _w ∈ S, (q:ℝ) := by
+      rw [sum_const, nsmul_eq_mul, mul_comm]
+    _ ≤ ∑ w ∈ S, ∑ a ∈ range (2*q), if P a w then (1:ℝ) else 0 := by
+      refine sum_le_sum ?_
+      intro w hw
+      rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
+      exact Nat.cast_le.mpr (hc w hw)
+    _ = ∑ a ∈ range (2*q), ∑ w ∈ S, if P a w then (1:ℝ) else 0 := sum_comm
+    _ ≤ ∑ _a ∈ range (2*q), B := by
+      refine sum_le_sum ?_
+      intro a ha
+      rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
+      exact hf a ha
+    _ = (q:ℝ) * (2 * B) := by
+      rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat]
+      ring
+
+/-- At most K length-L blocks meet a nonzero carry. Test twice K+1
+disjoint blocks and count all their carry-free origins. -/
+theorem phase_words_average {r M n g J L : ℕ}
+    (hfit : 2*(2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n)
+    (hg' : 2 ≤ g) (hL : (2^(2*g-3))^2 ≤ L)
+    (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
+    (hh : ∀ w v u, (∀ i < u, pc w i = pc v i) → b w u = b v u)
+    (h : ∀ w ∈ S, Chain (3^(r+1)) (pc w) (b w) (m w) n)
+    (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) n)
+    (hne : ∀ w ∈ S, ∀ i ≤ n, b w i ≠ 0)
+    (hm : ∀ w ∈ S, (large (3^(r+1)) (b w) n).card ≤ M)
+    (hj : ∀ w ∈ S, marked (3^(r+1)) (b w) n ≤ J) :
+    (S.card : ℝ) ≤ 2 * (earlyCost r L + fraction g J) * 4^n := by
+  let K := 2*M+1
+  let P := fun (a : ℕ) (w : Word (2*n)) => ∀ i < L, m w (a*L+i) = 0
+  have hpos : 1 ≤ L :=
+    (show 1 ≤ (2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hL
+  have hroom (a : ℕ) (ha : a ∈ range (2*(K+1))) :
+      a*L+L + 23*(r+1)/29 + (g+1) ≤ n := by
+    have hu := Nat.mul_le_mul_right L (Nat.succ_le_of_lt (mem_range.mp ha))
+    rw [Nat.succ_mul] at hu
+    exact (Nat.add_le_add (Nat.add_le_add hu le_rfl) le_rfl).trans hfit
+  rw [mul_assoc (2:ℝ) (earlyCost r L + fraction g J)]
+  refine half_cover_average S (K+1) P (Nat.succ_pos _) ?_ ?_
+  · intro w hw
+    have hnz := sparse_of_few_large (by positivity : 0 < (3:ℤ)^(r+1))
+      (fun i _ => pc_le_two w i) (h w hw)
+    have hK : (nz (m w) n).card ≤ K := by
+      unfold K
+      have := hm w hw
+      omega
+    have hs : ((range (2*(K+1))).filter (fun a => ¬ P a w)) ⊆
+        (nz (m w) n).image (fun i => i/L) := by
+      intro a ha
+      obtain ⟨ha,hbad⟩ := mem_filter.mp ha
+      have hfit' := hroom a ha
+      change ¬ (∀ i < L, m w (a*L+i) = 0) at hbad
+      push Not at hbad
+      obtain ⟨i,hi,hm'⟩ := hbad
+      have he : (a*L+i)/L = a := by
+        rw [mul_comm a L, Nat.mul_add_div hpos, Nat.div_eq_of_lt hi, add_zero]
+      exact mem_image.mpr ⟨a*L+i,mem_filter.mpr ⟨mem_range.mpr (by omega),hm'⟩,he⟩
+    have hbad := (card_le_card hs).trans (card_image_le.trans hK)
+    have hsum := card_filter_add_card_filter_not (s := range (2*(K+1))) (fun a => P a w)
+    rw [card_range] at hsum
+    omega
+  · intro a ha
+    have hfit' := hroom a ha
+    have hu : a*L ≤ n := by omega
+    refine origin_phase (r := r) (u := a*L) (M := J) hg' hL (S.filter (P a)) b hh
+      (fun w hw => hb w (mem_filter.mp hw).1)
+      (fun w hw => hne w (mem_filter.mp hw).1) hu ?_
+    intro w hw
+    obtain ⟨hw,hzero⟩ := mem_filter.mp hw
+    have hnz := hne w hw (a*L) hu
+    have hd := depth_room (r := r) hnz (hb w hw (a*L) hu)
+    have hspace : a*L+depth (b w (a*L))+(g+1) ≤ n := by omega
+    obtain ⟨hl,he⟩ := phase_origin (r := r) (u := a*L) (g := g) (L := L)
+      (h w hw) (fun i _ => pc_le_two w i) (hb w hw) hnz (hj w hw)
+      (by omega) hspace hzero
+    exact ⟨hl, by omega, he⟩
+
+
 end CollatzDeltaOne.Positive.TowardOne.Window
 end
