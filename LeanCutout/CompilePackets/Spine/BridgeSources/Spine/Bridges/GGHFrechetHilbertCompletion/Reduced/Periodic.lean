@@ -1,4 +1,4 @@
-import Spine.Bridges.GGHFrechetHilbertCompletion.Reduced.main
+import Spine.Bridges.GGHFrechetHilbertCompletion.Reduced.Spine.Level
 import Spine.Bridges.O4PeriodicPhysicalReference
 
 /-!
@@ -31,18 +31,9 @@ theorem periodic (q : ℕ) {ν : ℝ} (hν : 0 < ν) :
     (closure (U '' R) = U '' D ∧ IsComplete (U '' D)) ∧
     ∀ a ∈ D, closure (J a '' {h : V q | smoothData q h}) = range (J a) ∧
       IsClosed (range (J a)) := by
-  let p := O4PeriodicAtlas.level q hν
-  have hF : Continuous p.graph :=
-    continuous_iff_continuousAt.mpr fun u => (p.derivGraph u).continuousAt
-  exact main p.admitted {h : V q | smoothData q h}
-    (fun w : PeriodicRep q hν => w.readout) p.sectionMap
-    (fun a h => p.response a h) p.graph p.heat p.trace
-    p.openAdmitted (smoothData_dense q)
+  exact level_completion (O4PeriodicAtlas.level q hν) {a : V q | smoothData q a}
+    (fun w : PeriodicRep q hν => w.readout) (smoothData_dense q)
     (fun a _ => GGH_PERIODIC_STRICT_PHYSICAL_REFERENCE_ADMISSION q hν a)
-    (O4PeriodicAtlas.chart_continuous q hν) hF p.heat.continuous p.trace.continuous
-    p.injective (fun _ ha => p.hit ha) (fun u _ hu => ⟨u, hu⟩)
-    (fun _ ha => O4PeriodicAtlas.chart_trace q hν ha)
-    (fun a _ => (p.response a).continuous) (fun a _ => p.trace_response a)
 
 end
 end AttackOnStokes.Bridges.GGHFrechetHilbertCompletion.Reduced

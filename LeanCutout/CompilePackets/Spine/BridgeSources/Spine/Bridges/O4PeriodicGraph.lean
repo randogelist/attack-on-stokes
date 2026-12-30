@@ -18,16 +18,12 @@ set_option maxHeartbeats 1600000
 
 variable (q : ℕ)
 
-private theorem c_nonneg (ν : ℝ) :
-    0 ≤ CriticalDuhamel.Periodic.constant true ν := by
-  unfold CriticalDuhamel.Periodic.constant; positivity
-
 def windowProduct {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) :
     Window q T →L[ℝ] Window q T →L[ℝ] Window q T :=
   M4_2.signedDuhamel (ResponseCoordinates.coordinates (model q) hν)
     (NormalizedResponse.force (model q)
       (CriticalDuhamel.Periodic.embedding q true hT hν)
-      (c_nonneg ν) (CriticalDuhamel.Periodic.convection q true))
+      (embedding_constant_nonneg hν) (CriticalDuhamel.Periodic.convection q true))
 
 theorem windowProduct_eq {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
     (u v : Window q T) :
@@ -35,7 +31,7 @@ theorem windowProduct_eq {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
   let M := model q
   let E := CriticalDuhamel.Periodic.embedding q true hT hν
   let B := CriticalDuhamel.Periodic.convection q true
-  let c := c_nonneg ν
+  let c := embedding_constant_nonneg hν
   change -(ResponseCoordinates.coordinates M hν).symm
     (0,NormalizedResponse.force M E c B u v) =
       NormalizedResponse.duhamel M E c B u v
@@ -48,7 +44,7 @@ theorem windowProduct_symm {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
   let M := model q
   let E := CriticalDuhamel.Periodic.embedding q true hT hν
   let B := CriticalDuhamel.Periodic.convection q true
-  let c := c_nonneg ν
+  let c := embedding_constant_nonneg hν
   change -(ResponseCoordinates.coordinates M hν).symm
     (0,NormalizedResponse.force M E c B u v) =
     -(ResponseCoordinates.coordinates M hν).symm
@@ -237,10 +233,8 @@ def stokesData {ν : ℝ} (hν : 0 < ν) :
         (restriction q (horizon 0) u) (restriction q (horizon 0) v)).fst at h
     change (product q hν u v).fst = 0
     rw [h, windowProduct_eq]
-    exact RetardedResponse.initial (model q)
-      (CriticalDuhamel.Periodic.embedding q true (horizon_pos 0) hν)
-      (c_nonneg ν) (CriticalDuhamel.Periodic.convection q true)
-      (-NormalizedResponse.scale ν) _ _
+    exact window_zero q (horizon_pos 0) hν
+      (restriction q (horizon 0) u) (restriction q (horizon 0) v)
 
 /-- Global graph injectivity by the native midpoint identity. This is
 not nonlinear surjectivity: the admitted trace domain may be proper. -/
