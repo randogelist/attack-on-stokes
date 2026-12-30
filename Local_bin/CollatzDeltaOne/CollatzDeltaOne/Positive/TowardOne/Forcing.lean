@@ -54,7 +54,7 @@ private theorem phase_origin {r n g M u L : ℕ} {c : ℕ → ℕ} {b m : ℕ �
     · intro i hi
       obtain ⟨hi,hm⟩ := mem_filter.mp hi
       have hi' : i < g+1 := mem_range.mp hi
-      exact mem_filter.mpr ⟨mem_range.mpr (by omega),hm⟩
+      exact mem_filter.mpr ⟨mem_range.mpr (show u+depth (b u)+i < n by omega),hm⟩
     · intro i _ j _ he
       exact Nat.add_left_cancel he
 
@@ -82,7 +82,8 @@ private theorem select_phase {r g K M : ℕ} {c : ℕ → ℕ} {b m : ℕ → �
   have hlen := (depth_spec hne' (hb u (by omega))).2.2.1
   have hroom : u+depth (b u)+(g+1) ≤ 9*r/10 := by omega
   have hh := phase_origin (g := g) h hc hb hne' hm (by omega : u+L ≤ 9*r/10) hroom hz
-  exact ⟨a,ha,hh.1,by omega,hh.2⟩
+  have hroom0 : u+depth (b u)+g ≤ 9*r/10 := by omega
+  exact ⟨a,ha,hh.1,hroom0,hh.2⟩
 
 theorem FitsPhase.congr {D z : ℤ} {c d : ℕ → ℕ} {g K p : ℕ}
     (h : FitsPhase D z c g K p) (he : ∀ i < g, c i = d i) :
