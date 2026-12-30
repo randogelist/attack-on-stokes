@@ -40,9 +40,10 @@ private theorem prefix_frequency (n m i k : ℕ) {D : ℕ} [NeZero D] :
 private theorem suffix_frequency (n r i k : ℕ) (hi : i ≤ r) :
     ZMod.dft (wordLaw n (r-i) (3^i)) (k : ZMod (3 * 3^r)) =
       ZMod.dft (wordLaw n (r-i) 1) (k : ZMod (3 * 3^(r-i))) := by
-  obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le hi
-  simp only [Nat.add_sub_cancel_left]
-  exact wordLaw_cancel_scale n s i k
+  -- Keep the suffix length fixed while transporting the ambient modulus.
+  have he := congrArg (fun q : ℕ =>
+    ZMod.dft (wordLaw n (r-i) (3^i)) (k : ZMod (3 * 3^q))) (Nat.add_sub_of_le hi).symm
+  exact he.trans (wordLaw_cancel_scale n (r-i) i k)
 
 theorem primitive_split_le (m n r k : ℕ) (hk : ¬3 ∣ k) :
     primitiveRatio r (m+n,0,k) ≤
