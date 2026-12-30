@@ -80,6 +80,8 @@ theorem one_sided : ∃ E : ℝ, 0 ≤ E ∧ ∀ t : ℕ, 256 ≤ t → ∀ y : 
   have hrl : (1:ℝ) ≤ l := by exact_mod_cast hl
   have hz : (t:ℝ)+2 ≤ 1024*(l:ℝ) := by
     exact_mod_cast (show t+2 ≤ 1024*l by dsimp [l]; omega)
+  have hm0 : 0 ≤ (m : ℝ) := Nat.cast_nonneg _
+  have ht0 : 0 ≤ (t : ℝ) := Nat.cast_nonneg _
   have hs := clear_scale (x := (t:ℝ)+1) (z := (t:ℝ)+2)
     (u := (m:ℝ)+l+1) (v := (m:ℝ)+1) (by linarith) (by linarith) hrl
     (by positivity) (by positivity) (by linarith) (by linarith) (by linarith)
