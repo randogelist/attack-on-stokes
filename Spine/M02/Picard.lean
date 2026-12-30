@@ -48,9 +48,9 @@ theorem existsUnique_fixedPoint {X : Type*} [MetricSpace X] [CompleteSpace X]
           rw [step j]
           exact dist_triangle _ _ _
         _ ≤ dist start (f start) + (k : ℝ) * dist start (orbit j) :=
-          add_le_add_left (lip.dist_le_mul _ _) _
+          add_le_add le_rfl (lip.dist_le_mul start (orbit j))
         _ ≤ dist start (f start) + (k : ℝ) * B :=
-          add_le_add_left (mul_le_mul_of_nonneg_left ih k.coe_nonneg) _
+          add_le_add le_rfl (mul_le_mul_of_nonneg_left ih k.coe_nonneg)
         _ = B := hbalance
   -- Apply the contraction n times to the same pair of orbit points.
   have htail (n j : ℕ) : dist (orbit n) (orbit (n + j)) ≤ (k : ℝ)^n * B := by
