@@ -17,7 +17,7 @@ theorem disjoint_block {m : ℕ → ℤ} {n K L : ℕ} (hL : 1 ≤ L)
     (hfit : (K+1)*L ≤ n) (hk : (nz m n).card ≤ K) :
     ∃ a ≤ K, ∀ i < L, m (a*L+i) = 0 := by
   by_contra h
-  push_neg at h
+  push Not at h
   have hs : range (K+1) ⊆ (nz m n).image (fun i => i/L) := by
     intro a ha
     have ha' := mem_range.mp ha
@@ -36,8 +36,9 @@ theorem nz_window {m : ℕ → ℤ} {n u g : ℕ} (h : u+g ≤ n) :
   apply card_le_card_of_injOn (fun i => u+i)
   · intro i hi
     obtain ⟨hi,hm⟩ := mem_filter.mp hi
-    have := mem_range.mp hi
-    exact mem_filter.mpr ⟨mem_range.mpr (by omega),hm⟩
+    have hi' : i < g := mem_range.mp hi
+    have hindex : u + i < n := by omega
+    exact mem_filter.mpr ⟨mem_range.mpr hindex,hm⟩
   · intro i _ j _ he
     exact Nat.add_left_cancel he
 
@@ -135,7 +136,9 @@ theorem fixed_origin {r n g K u L : ℕ} {c : ℕ → ℕ} {b m : ℕ → ℤ}
       exact Nat.find_min he hi ⟨by omega,hm'⟩
     have hwin : u+(l+1) ≤ n := by omega
     have hdv : (4:ℤ)^(l+1) ∣ b (u+0) := (hv (l+1)).mpr hlt
-    have h' := early_exit (by positivity : 0 < (3:ℤ)^(r+1)) (odd_three (r+1))
+    have h' := early_exit (l := l) (c := fun i => c (u+i))
+      (b := fun i => b (u+i)) (m := fun i => m (u+i))
+      (by positivity : 0 < (3:ℤ)^(r+1)) (odd_three (r+1))
       (hc (u+l) (by omega)) (h.window hwin) (hb.window hwin) hz hm hdv
     exact Or.inl ⟨l,hLl,hlt,h'.2.2⟩
   · have hz : ∀ i < depth (b u), m (u+i) = 0 :=

@@ -37,7 +37,7 @@ theorem poly_exp (n : ℕ) {v : ℝ} (hv : 0 ≤ v) :
     v^n ≤ expConstant n * exp (v/2) := by
   have hf : 0 < (Nat.factorial n : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos n)
   have hv2 : 0 ≤ v / 2 := div_nonneg hv (by norm_num)
-  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp hv2 n)
+  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp (v / 2) hv2 n)
   calc
     v^n = 2^n * (v / 2)^n := by rw [← mul_pow, show 2 * (v/2) = v by ring]
     _ ≤ 2^n * (exp (v/2) * (Nat.factorial n : ℝ)) :=
