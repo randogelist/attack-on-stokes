@@ -49,6 +49,17 @@ private theorem affine_sum (n h : ℕ) (b : Res h) (g : Res h → ℝ) :
     rw [card_image_of_injOn hi, card_range, card_univ, ZMod.card] <;> exact le_rfl
   rw [← hall, sum_image hi]
 
+-- Keep scalar power rewrites away from the dependent modulus in Res h.
+private theorem cancel_block (h r : ℕ) (s : ℝ) :
+    (3 : ℝ)^r * s / 3^(h+1+r) = s / 3^(h+1) := by
+  rw [pow_add (3 : ℝ) (h+1) r]
+  field_simp <;> ring
+
+private theorem cancel_weight (n h : ℕ) (s : ℝ) :
+    (3 : ℝ)^h / 2^(n+1) * (s / 3^(h+1)) = s / (6 * 2^n) := by
+  rw [pow_succ (2 : ℝ) n, pow_succ (3 : ℝ) h]
+  field_simp <;> ring
+
 theorem cylMean_affine (n h q : ℕ) (hq : h < q) (b : Res h) (g : Res h → ℝ) :
     cylMean q (fun y => g ((2 : Res h)^n * y - b)) =
       (∑ v : Res h, g v) / (3 : ℝ)^(h+1) := by
@@ -61,8 +72,8 @@ theorem cylMean_affine (n h q : ℕ) (hq : h < q) (b : Res h) (g : Res h → ℝ
     affine_sum n h b g
   have hd : (3 : ℕ)^q = 3^r * 3^(h+1) := by rw [hr, pow_add, Nat.mul_comm]
   change (∑ y ∈ range (3^q), f y) / (3 : ℝ)^q = _
-  rw [hd, sum_blocks f hp, hs, Nat.cast_pow, Nat.cast_ofNat, hr, pow_add]
-  field_simp <;> ring
+  rw [hd, sum_blocks f hp, hs, Nat.cast_pow, Nat.cast_ofNat, hr]
+  exact cancel_block h r _
 
 private theorem weighted_mean (n h q : ℕ) (hq : h < q) (g : Res h → ℝ) :
     cylMean q (fun y => |(3 : ℝ)^h / 2^(n+1) *
@@ -72,9 +83,8 @@ private theorem weighted_mean (n h q : ℕ) (hq : h < q) (g : Res h → ℝ) :
   have he := cylMean_affine n h q hq (2*3^h) (fun v => |g v|)
   unfold cylMean at he ⊢
   simp only [abs_mul, abs_of_nonneg hc]
-  rw [← mul_sum, mul_div_assoc, he, pow_succ, pow_succ]
-  field_simp
-  <;> ring
+  rw [← mul_sum, mul_div_assoc, he]
+  exact cancel_weight n h _
 
 theorem jointStep_mean (n q : ℕ) (hq : n < q) :
     cylMean q (fun y => |jointStep n y|) ≤ err n / (6 * (2 : ℝ)^n) := by

@@ -38,8 +38,8 @@ private theorem geometric_cube (m : ℕ) :
           _ ≤ _ := mul_le_of_le_one_left (by positivity) (by norm_num)
       calc
         _ = (((m : ℝ) + 1)^3 * (199/200 : ℝ)) * (199/200 : ℝ)^(m+1) := by
-          rw [pow_succ (199/200 : ℝ) m.succ]
-          ring
+          rw [pow_succ (199/200 : ℝ) m.succ,
+            mul_comm ((199/200 : ℝ)^m.succ) (199/200), ← mul_assoc]
         _ ≤ _ := (mul_le_mul_of_nonneg_right hs (by positivity)).trans ih
 
 private theorem bracket_bound (L : ℝ) (m : ℕ) (hm : 0 < (m : ℝ)) :

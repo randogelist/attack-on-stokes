@@ -57,7 +57,7 @@ private theorem pivot_sum (u v x : ℕ) : pivot (u+v) x = pivot u (pivot v x) :=
 theorem pivot_onto (q a : ℕ) :
     ∃ k : ℕ, k < 3^q ∧ pivot k 5 % 3^q = a % 3^q := by
   induction q with
-  | zero => exact ⟨0, by decide, by simp⟩
+  | zero => exact ⟨0, by decide, by rw [pow_zero]; omega⟩
   | succ q ih =>
     obtain ⟨k, hk, ha⟩ := ih
     obtain ⟨r, hr, he⟩ := digit _ _ _ ha
