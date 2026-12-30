@@ -38,7 +38,7 @@ theorem lateRough_shell : Sieve.Shell lateRough := by
 /-- The optimized positivity theorem rules out the spurious root b = 1. -/
 theorem density :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Front.density
+  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Center.density
   exact ⟨δ, hpos.trans_le hlow, hle, ht⟩
 
 def DensityOne : Prop := Tendsto share atTop (𝓝 1)
@@ -187,8 +187,8 @@ theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {n : ℕ} (hn : 0 < n) (hb : ¬ CollatzDensity.OrdinaryTerminates n)
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ)) :
     ∃ E : ℝ, Tendsto (pairError P Q) atTop (𝓝 E) ∧
-      2 * Front.bound ≤ ((Component.scale Front.start * n : ℕ) : ℝ) * E := by
-  obtain ⟨hp,d,hl,hu,ht⟩ := Front.density
+      2 * Center.bound ≤ ((Component.scale Center.start * n : ℕ) : ℝ) * E := by
+  obtain ⟨hp,d,hl,hu,ht⟩ := Center.density
   have he := tendsto_nhds_unique ht hd
   subst d
   have hδ := hp.trans_le hl
@@ -196,7 +196,7 @@ theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
   refine ⟨_,he',?_⟩
   have hg := Component.explicit_gap hn hb hd
   have hm := mul_le_mul_of_nonneg_right hg hδ.le
-  generalize ((Component.scale Front.start * n : ℕ) : ℝ) = C at hm ⊢
+  generalize ((Component.scale Center.start * n : ℕ) : ℝ) = C at hm ⊢
   linarith only [hl,hm]
 
 /-- Arbitrarily large successful precisions for the fixed progression.
@@ -256,15 +256,15 @@ theorem eight_multiples :
 /-- A common ordinary natural density for all of the tests. No prime
 transfer, moment or sieve estimate is an input to this theorem. -/
 theorem frontier :
-    ∃ δ : ℝ, Front.bound ≤ δ ∧
-      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^124)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
+    ∃ δ : ℝ, Center.bound ≤ δ ∧
+      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^103)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
       (δ = 1 ↔ CollatzDensity.OrdinaryCollatz) ∧
       (δ = 1 ↔ CollatzDensity.ProgressionDensityOne) ∧
       (δ = 1 ↔ CofinalCertificates) ∧
       (∀ m b : ℕ, 0 < m → 0 < b → (δ = 1 ↔ CofinalPairs m b)) ∧
       (∀ t a : ℕ, δ = 1 ↔ ResidueTest t a) := by
-  obtain ⟨_,δ,hl,hu,ht⟩ := Front.density
-  obtain ⟨d,hdec,_,hd⟩ := Front.decimal
+  obtain ⟨_,δ,hl,hu,ht⟩ := Center.density
+  obtain ⟨d,hdec,_,hd⟩ := Center.decimal
   have he := tendsto_nhds_unique hd ht
   subst d
   have h1 : δ = 1 ↔ DensityOne := by

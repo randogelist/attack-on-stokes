@@ -38,7 +38,7 @@ theorem ap_transfer {p : ℕ → Prop} (hp : Invariant p) (hd : PositiveLower p)
 theorem successes (m b : ℕ) (hm : 0 < m) :
     PositiveLower (fun t => Terminates (m*t+b)) := by
   have hp : Invariant Terminates := fun _ _ h => terminates_of_meets (meets_symm h)
-  obtain ⟨hl,δ,hb,_,ht⟩ := Front.density
+  obtain ⟨hl,δ,hb,_,ht⟩ := Center.density
   have hh : PositiveLower hit := lower_of_residue_ratio (p := hit) (f := share)
     (fun _ _ => rfl) (hl.trans_le hb) ht
   exact ap_transfer hp (positiveLower_mono hh

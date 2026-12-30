@@ -1,5 +1,5 @@
 import CollatzDeltaOne.PrimeTransfer.Component.ComponentMass
-import CollatzDeltaOne.PrimeTransfer.Front
+import CollatzDeltaOne.PrimeTransfer.Center
 
 /-! A positive fraction of starts would fail if even one positive start
 failed. The constant here is uniform in the start. -/
@@ -62,8 +62,8 @@ theorem deficit {T n : ℕ} (hr : Reserve T) (hn : 0 < n)
 every component. The factor n is the original positive input. -/
 theorem explicit_gap {n : ℕ} (hn : 0 < n) (hb : ¬ CollatzDensity.OrdinaryTerminates n)
     {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
-    1 ≤ ((scale Front.start * n : ℕ) : ℝ) * (1-δ) :=
-  deficit Front.reserve hn hb hd
+    1 ≤ ((scale Center.start * n : ℕ) : ℝ) * (1-δ) :=
+  deficit Center.reserve hn hb hd
 
 theorem uniform_gap : ∃ C : ℕ, 0 < C ∧ ∀ δ : ℝ, Tendsto share atTop (𝓝 δ) →
     ∀ n : ℕ, 0 < n → ¬CollatzDensity.OrdinaryTerminates n →

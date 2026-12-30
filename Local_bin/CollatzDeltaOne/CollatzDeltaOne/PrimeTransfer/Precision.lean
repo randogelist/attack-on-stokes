@@ -12,8 +12,8 @@ set_option exponentiation.threshold 80
 set_option maxRecDepth 8192
 
 theorem limits {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
-    Front.bound ≤ δ ∧ δ ≤ 1 := by
-  obtain ⟨_,d,hl,hu,ht⟩ := Front.density
+    Center.bound ≤ δ ∧ δ ≤ 1 := by
+  obtain ⟨_,d,hl,hu,ht⟩ := Center.density
   have he := tendsto_nhds_unique ht hd
   subst d
   exact ⟨hl,hu⟩
@@ -25,24 +25,24 @@ theorem half_limit {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ)) :
     Tendsto (J P Q) atTop (𝓝 ((1-δ)*δ)) := by
   obtain ⟨hl,hu⟩ := limits hd
-  have hp := Front.density.1.trans_le hl
+  have hp := Center.density.1.trans_le hl
   have ht := (pair_limit (sub_nonneg.mpr hu) (by linarith only [hp]) hne h).div_const 2
   rw [show 2*(1-δ)*(1-(1-δ))/2 = (1-δ)*δ by ring] at ht
   exact ht
 
 theorem precision {δ ε : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ))
-    (hsmall : liminf (J P Q) atTop ≤ Front.bound * ε) :
+    (hsmall : liminf (J P Q) atTop ≤ Center.bound * ε) :
     1-δ ≤ ε := by
   rw [(half_limit hd hne h).liminf_eq] at hsmall
   obtain ⟨hl,hu⟩ := limits hd
-  apply le_of_mul_le_mul_left _ Front.density.1
-  rw [mul_comm Front.bound (1-δ)]
+  apply le_of_mul_le_mul_left _ Center.density.1
+  rw [mul_comm Center.bound (1-δ)]
   exact (mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr hu)).trans hsmall
 
 theorem branch {δ ε : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ))
-    (hε : ε < Front.bound)
+    (hε : ε < Center.bound)
     (hsmall : liminf (J P Q) atTop ≤ ε*(1-ε)) :
     1-δ ≤ ε := by
   rw [(half_limit hd hne h).liminf_eq] at hsmall
@@ -50,7 +50,7 @@ theorem branch {δ ε : ℝ} (hd : Tendsto share atTop (𝓝 δ))
   have hh := mul_pos (sub_pos.mpr hbig) (sub_pos.mpr (hε.trans_le (limits hd).1))
   linarith only [hsmall,hh]
 
-def gap (N : ℕ) : ℝ := 1 / ((Component.scale Front.start * N : ℕ) : ℝ)
+def gap (N : ℕ) : ℝ := 1 / ((Component.scale Center.start * N : ℕ) : ℝ)
 
 private theorem compare_scale {T N : ℕ} (hN : 0 < N) :
     1 / ((Component.scale T * N : ℕ) : ℝ) ≤
@@ -93,7 +93,7 @@ theorem both_sides {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {n N : ℕ} (hn : 0 < n) (hu : n ≤ N)
     (hb : ¬ CollatzDensity.OrdinaryTerminates n) :
     gap N ≤ 1-δ ∧ gap N ≤ δ :=
-  both_at hd Front.reserve (limits hd).1 (limits hd).2 hn hu hb
+  both_at hd Center.reserve (limits hd).1 (limits hd).2 hn hu hb
 
 private theorem product_lower {g d : ℝ} (h : g ≤ 1-d ∧ g ≤ d) :
     g*(1-g) ≤ (1-d)*d := by

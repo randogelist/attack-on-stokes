@@ -107,7 +107,7 @@ theorem stars_iff (tr : Transfer) {η : ℝ} (hη : 0 < η) (h1 : η ≤ 1) :
         nsmul_eq_mul, mul_one] at hh
       exact hh
   · intro hs
-    obtain ⟨hp,d,hl,hu,hd'⟩ := Front.density
+    obtain ⟨hp,d,hl,hu,hd'⟩ := Center.density
     have he := tendsto_nhds_unique hd' hd
     subst d
     have hpos := hp.trans_le hl

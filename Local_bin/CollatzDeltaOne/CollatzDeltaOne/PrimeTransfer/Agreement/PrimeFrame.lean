@@ -1,5 +1,5 @@
 import CollatzDeltaOne.Positive.Trimmed.Check
-import CollatzDeltaOne.PrimeTransfer.Front
+import CollatzDeltaOne.PrimeTransfer.Center
 
 /-! A finite Bessel bound for divisibility by pairwise coprime moduli.
 Every count is on the inclusive interval from 1 to X. -/

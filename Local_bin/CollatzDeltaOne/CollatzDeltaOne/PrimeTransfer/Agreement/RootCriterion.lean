@@ -70,7 +70,7 @@ theorem test_of_one {R : ℕ → Prop} (hr : Rich R)
       _ = ε := by field_simp
 
 theorem one_of_test {R : ℕ → Prop} (ht : Test R) : Tendsto share atTop (𝓝 1) := by
-  obtain ⟨hp,δ,hl,hu,hd⟩ := Front.density
+  obtain ⟨hp,δ,hl,hu,hd⟩ := Center.density
   have hdpos : 0 < δ := hp.trans_le hl
   suffices δ = 1 by rwa [← this]
   by_contra hn

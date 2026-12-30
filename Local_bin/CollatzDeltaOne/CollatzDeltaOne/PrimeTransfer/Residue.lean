@@ -172,7 +172,7 @@ theorem residue_criterion (t a : ℕ) :
     obtain ⟨T, hT⟩ := residue_hits_bounded t a X
     exact ⟨X, hx, 1, T, (Nat.mul_le_mul_left k hT).trans_lt hcount⟩
   · intro h
-    obtain ⟨hb, δ, hl, hu, ht⟩ := Front.density
+    obtain ⟨hb, δ, hl, hu, ht⟩ := Center.density
     suffices δ = 1 by rwa [← this]
     by_contra hn
     obtain ⟨⟨c, _, N, hc⟩, ⟨d, _, M, hd⟩⟩ :=
@@ -198,7 +198,7 @@ theorem residue_criterion (t a : ℕ) :
 /-- A single failure forces positive lower density of failures. -/
 theorem bad_lower {n : ℕ} (hn : CollatzDensity.Bad n) :
     PositiveLower CollatzDensity.Bad := by
-  obtain ⟨_,δ,_,hu,ht⟩ := Front.density
+  obtain ⟨_,δ,_,hu,ht⟩ := Center.density
   have hlt : δ < 1 := by
     refine lt_of_le_of_ne hu ?_
     intro he
