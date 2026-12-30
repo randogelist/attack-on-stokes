@@ -58,7 +58,11 @@ theorem part_sum_le (s t : ℕ) (K : Finset ℕ) :
   · rw [sum_eq_zero]
     · exact Inverse.factor_nonneg _ _
     · intro k hk
-      exact if_neg (fun h => hn (h.symm ▸ hk))
+      have hne : Inverse.odds t n ≠ k := by
+        intro he
+        rw [he] at hn
+        exact hn hk
+      exact if_neg hne
 
 /-- The factor 15 is the number of lengths per unit of R, after
 enlarging the individual ranges [k,8k) to a common range. -/
