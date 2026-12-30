@@ -86,7 +86,7 @@ theorem fullCount_offset (t h v : ℕ) (hv : v < stride h) :
     fullCount t (h,v) = threeLifts t h (coord t h v) := by
   calc
     _ = ∑ i ∈ range (period t), if entry t i = (h,v) then (1:ℕ) else 0 := by
-      rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one] <;> rfl
+      rw [← sum_filter, sum_const, nsmul_eq_mul, Nat.cast_id, mul_one] <;> rfl
     _ = ∑ i ∈ range (period t), hit h (coord t h v) (parityWord t (i+1)) ((i+1)%3) := by
       refine sum_congr rfl ?_
       intro i _
@@ -107,7 +107,7 @@ theorem restrictedCount_offset (t h v : ℕ) (hv : v < stride h) :
   calc
     _ = ∑ i ∈ range (period t), if entry t i = (h,v) then
           (if (i+1)%3 = 2 then (1:ℕ) else 0) else 0 := by
-      rw [← sum_filter, ← sum_filter, sum_const, nsmul_eq_mul, mul_one] <;> rfl
+      rw [← sum_filter, ← sum_filter, sum_const, nsmul_eq_mul, Nat.cast_id, mul_one] <;> rfl
     _ = ∑ i ∈ range (period t), f (parityWord t (i+1)) ((i+1)%3) := by
       refine sum_congr rfl ?_
       intro i _

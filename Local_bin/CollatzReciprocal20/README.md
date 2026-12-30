@@ -14,3 +14,25 @@ BXM (28) is a statement about words alone. It still needs its decay proof. No gl
 The original proposition in `Spine/Statement.lean` is unchanged. The separate downstream module `CollatzReciprocal20.main` contains the candidate reduction to reciprocal summability. It is outside this focused check.
 
 The paper argument in `Paper/BXM_r5.txt` and `Paper/Derivation.md` is distinct from the Lean work. The original source snapshot is 0b2bd13272930c8a9881577f92f08287b3b83b9f. The support files were copied from Local_bin/Collatz/EndpointLimits. Use Lean 4.33.0 and the repository NativeMathlib433 foundation specified by the manifest. Workflow reference d6e45427d42404ef1dc0b6e3962c917522965e30.
+
+## From primitive decay to the histogram
+
+The extended target is `+CollatzReciprocal20.HistogramBound.main:leanArts`.
+The original histogram module needed an explicit natural cast and membership proofs at the two filtered counts. This revision includes those fixes.
+
+The extended target is conditional on `ReducedStep 100014`, a one-step bound for actual character sums. The alternative `PrimitiveBound 100014` is the denominator-cleared form of (29) for the suffixes. Neither is asserted as an axiom.
+
+| File | Role |
+| --- | --- |
+| Decay | Counting within residue classes, predictable scan bound, strong induction |
+| OffsetMoment | Numerator injectivity, exact first moment, and untruncated prefix energy |
+| WordSplit, Law | Concatenation and exact convolution on a fixed ternary ring |
+| Projection, Parseval | Primitive projection and the counting-measure Fourier norm |
+| Binomial, BadSlice | Discarded mass for high total or low suffix count |
+| GoodSlice | Pointwise suffix control and prefix energy |
+| Primitive, Reduced | Remove the ambient factor in the character and iterate a one-step bound |
+| Slices, FromPrimitive | Sum the two count indices and absorb three powers |
+| HistogramBound/main | Specialized implications at exponent 100014 |
+
+The concrete cancellation estimate on primitive frequencies remains open in Lean.
+A compilation of these implications would still leave that mathematical input to supply.
