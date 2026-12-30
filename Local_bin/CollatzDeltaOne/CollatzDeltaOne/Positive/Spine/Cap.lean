@@ -50,6 +50,58 @@ theorem good_offset {p : ℕ} {w : Word p} (hw : Good w) :
         Nat.add_le_add le_rfl (Nat.mul_le_mul_left _ (by decide : 1 ≤ 2))
       _ = _ := offset_step p (3^40) (2^p)
 
+/-- The good-word barrier saves at least one binary digit every 25
+steps. The unused allowance absorbs the next summand even when the
+quotient by 25 changes. -/
+private def unitCost (p : ℕ) : ℕ := 3^40 * 2^(p-p/25)
+
+private def slack (p : ℕ) : ℕ := (50 - p%25) * unitCost p
+
+private theorem slack_step (p : ℕ) :
+    unitCost p + slack (p+1) ≤ 2 * slack p := by
+  unfold slack
+  by_cases h : p%25 = 24
+  · have he : unitCost (p+1) = unitCost p := by
+      unfold unitCost
+      rw [show p+1-(p+1)/25 = p-p/25 by omega]
+    rw [he, h, show (p+1)%25 = 0 by omega]
+    omega
+  · have he : unitCost (p+1) = unitCost p * 2 := by
+      unfold unitCost
+      rw [show p+1-(p+1)/25 = (p-p/25)+1 by omega, pow_succ, Nat.mul_assoc]
+    rw [he, Nat.mul_comm (unitCost p) 2, ← Nat.mul_assoc, ← Nat.mul_assoc 2 (50-p%25),
+      Nat.add_comm, ← Nat.succ_mul]
+    exact Nat.mul_le_mul_right _ (by omega)
+
+private theorem good_slack {p : ℕ} {w : Word p} (hw : Good w) :
+    offset w + slack p ≤ (50*3^40)*2^p := by
+  induction p with
+  | zero => simp [offset, slack, unitCost]
+  | succ p ih =>
+    have hv : Good (Fin.tail w) := hw.1
+    have hh := good_bound hv
+    have hs : (3:ℕ)^wt (Fin.tail w) ≤ unitCost p := by
+      refine le_trans (Nat.pow_le_pow_right (by decide : 0 < 3)
+        (show wt (Fin.tail w) ≤ 40 + (wt (Fin.tail w)-40) by omega)) ?_
+      unfold unitCost
+      rw [pow_add]
+      exact Nat.mul_le_mul_left _ (scale3 (by omega))
+    have hb : (w 0).toNat ≤ 1 := by cases w 0 <;> decide
+    have ho := Nat.mul_le_mul hs hb
+    rw [Nat.mul_one] at ho
+    have hi := ih hv
+    have hr := slack_step p
+    rw [offset, pow_succ (2:ℕ) p, ← Nat.mul_assoc]
+    omega
+
+theorem good_offset_bounded {p : ℕ} {w : Word p} (hw : Good w) :
+    offset w ≤ (min p 50 * 3^40)*2^p := by
+  rcases le_total p 50 with h | h
+  · rw [min_eq_left h]
+    exact good_offset hw
+  · rw [min_eq_right h]
+    exact (Nat.le_add_right _ _).trans (good_slack hw)
+
 def point {p : ℕ} (y : ℕ) (w : Word p) : ℕ :=
   (2^p*y - offset w) / 3^wt w
 
@@ -66,14 +118,14 @@ theorem point_eq {p y : ℕ} (hy : p*3^40 ≤ y) {w : Word p} (hw : w ∈ starts
   have hd : 3^wt w ∣ 2^p*y-offset w := (Nat.modEq_iff_dvd' hle).mp hm.symm
   rw [point, Nat.mul_div_cancel' hd, Nat.add_sub_of_le hle]
 
-def cap (p : ℕ) : ℝ := ((p:ℝ)+1) * ((p:ℝ)*3^40+1)
+def cap (p : ℕ) : ℝ := ((p:ℝ)+1) * (((min p 50 : ℕ):ℝ)*3^40+1)
 
 def Fits (p b : ℕ) : Prop := 40000 ≤ p ∧ 45*b ≤ p
 
 private theorem pack {p y b : ℕ} (hb : Fits p b) (hy : p*3^40 ≤ y)
     (i v : ℕ) (S : Finset (Word p)) (hs : S ⊆ starts p y)
     (hi : ∀ w ∈ S, wt w = i) (hv : ∀ w ∈ S, point y w % 3^b = v) :
-    (S.card:ℝ) * ((3:ℝ)^i / 2^p) ≤ ((p:ℝ)*3^40+1)/3^b := by
+    (S.card:ℝ) * ((3:ℝ)^i / 2^p) ≤ (((min p 50 : ℕ):ℝ)*3^40+1)/3^b := by
   rcases S.eq_empty_or_nonempty with h|⟨w,hw⟩
   · rw [h, card_empty, Nat.cast_zero, zero_mul]
     positivity
@@ -105,14 +157,14 @@ private theorem pack {p y b : ℕ} (hb : Fits p b) (hy : p*3^40 ≤ y)
       _ = offset u % D + D * (offset u / D) := (Nat.mod_add_div _ _).symm
       _ = offset v' % D + D * (offset v' / D) := by rw [he,hz]
       _ = _ := Nat.mod_add_div _ _
-  let M := p*3^40*2^p
+  let M := min p 50 * 3^40 * 2^p
   have hsub : S.image f ⊆ range (M / D + 1) := by
     intro z hz
     obtain ⟨u,hu,rfl⟩ := mem_image.mp hz
-    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.div_le_div_right (good_offset (start_good (hs hu)))))
+    exact mem_range.mpr (Nat.lt_succ_of_le (Nat.div_le_div_right (good_offset_bounded (start_good (hs hu)))))
   have hcard := card_le_card hsub
   rw [card_image_of_injOn inj, card_range] at hcard
-  have hn : S.card * (3^i * 3^b) ≤ (p*3^40+1)*2^p := by
+  have hn : S.card * (3^i * 3^b) ≤ (min p 50 * 3^40+1)*2^p := by
     rw [← pow_add, Nat.add_mul, one_mul]
     refine (Nat.mul_le_mul_right D hcard).trans ?_
     rw [Nat.add_mul, one_mul]
@@ -142,7 +194,7 @@ theorem cap_sum {p y b : ℕ} (hb : Fits p b) (hy : p*3^40 ≤ y)
     exact group_by _ F (fun w => point y w % 3^b) (3^b) (fun w _ => Nat.mod_lt _ (by positivity))
   change (∑ w ∈ S, F w) ≤ _
   rw [he]
-  let a := ((p:ℝ)*3^40+1)/3^b
+  let a := (((min p 50 : ℕ):ℝ)*3^40+1)/3^b
   calc
     _ ≤ ∑ _i ∈ range (p+1), ∑ v ∈ range (3^b), a * f v := by
       refine sum_le_sum fun i _ => sum_le_sum fun v _ => ?_

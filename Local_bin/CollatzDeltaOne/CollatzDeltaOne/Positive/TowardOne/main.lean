@@ -1,6 +1,6 @@
 import CollatzDeltaOne.GoodPaths.Core
 import CollatzDeltaOne.Positive.Cubic.Spine.Fiber
-import CollatzDeltaOne.Positive.Trimmed.Bound
+import CollatzDeltaOne.Positive.TowardOne.Linear
 
 /-!
 A smaller denominator for the density of ordinary predecessors of 1.
@@ -236,6 +236,22 @@ theorem certify {T s : ℕ} (ht : 50000 ≤ T) {q : ℝ} (h : q * drift ≤ scor
 #print axioms score_step
 #print axioms adaptive
 #print axioms certify
+
+/-- The linear cap lowers the required power in the starting depth. -/
+theorem from_seventh {D : ℕ} (hD : 500 ≤ D) {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (he : ∀ t : ℕ, 1 ≤ t → (t:ℝ)^9 * err t ≤ A * (2:ℝ)^t)
+    (hg : ∀ n : ℕ, ((n:ℝ)+1)^9 * (99/100:ℝ)^n ≤ B)
+    (hc : rateScale*A + rateScale*B ≤ 25*(D:ℝ)^7) :
+    ∃ δ : ℝ, floorAt (digits (100*D)) ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  have ht : 50000 ≤ 100*D := Nat.mul_le_mul_left 100 hD
+  have hs : 0 ≤ rateScale := by unfold rateScale; positivity
+  exact compressed (le_trans (by decide : 2 ≤ (50000:ℕ)) ht)
+    (K := tailCost D A B) (by unfold tailCost; positivity)
+    (tail_paid hD hc) (linear_rate hD he hg)
+
+#print axioms good_offset_bounded
+#print axioms linear_rate
+#print axioms from_seventh
 
 end CollatzDeltaOne.Positive.TowardOne
 end

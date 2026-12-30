@@ -64,7 +64,7 @@ private theorem cut_next {t d m : ℕ} (hd : d = t/100) (hm : m = t-d) :
   · refine Or.inr ⟨hx, ?_⟩
     rw [hx, hm] <;> exact Nat.succ_sub_succ t d
 
-private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
+theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
     (hd : d = t/100) (hm : m = t-d) (hp : p = m-d) :
     value t y ≤ value (t+1) y +
       (cap m * err d / 2^d + cap p * (99/100:ℝ)^(d+1)) := by
@@ -156,7 +156,10 @@ private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
   rw [rateScale_eq]
   exact scale_scalar (C := (3:ℝ)^40+1) (k := 200) (x := (t:ℝ)+1) (u := (d:ℝ))
     (v := cap a) (by positivity) (by positivity)
-    (cap_scalar (Nat.cast_nonneg a) hat (by positivity : 0 ≤ (3:ℝ)^40)) htd hE he
+    (le_trans (mul_le_mul_of_nonneg_left (add_le_add
+      (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (min_le_left a 50)) (by positivity)) le_rfl)
+      (by positivity)) (cap_scalar (Nat.cast_nonneg a) hat (by positivity : 0 ≤ (3:ℝ)^40)))
+    htd hE he
 
 /-- It suffices to control the discrepancy at indices reached after the start. -/
 theorem rate_from {D : ℕ} {A B : ℝ}
