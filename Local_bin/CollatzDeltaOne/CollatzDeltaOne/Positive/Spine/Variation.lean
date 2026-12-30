@@ -96,6 +96,11 @@ private theorem freq_slice (d j a : ℕ) :
 
 private def gainPoint (d j y : ℕ) : Res j := ((2^d*y+3^j : ℕ) : Res j)
 
+private theorem lift_balance (P : Prop) [Decidable P] (x z : ℝ) :
+    (if P then (3:ℝ) else 0) - (x + (if P then 1 else 0) + z) =
+      2 * (if P then 1 else 0) - z - x := by
+  by_cases h : P <;> simp only [h, if_true, if_false] <;> ring
+
 private theorem gain_eq (d j y : ℕ) :
     gain d j y = diff j (fun z => (freq d j z : ℝ)) (gainPoint d j y) := by
   have h₁ : gainPoint d j y + 3^j = ((2^d*y+3^j*2 : ℕ) : Res j) := by
@@ -121,7 +126,7 @@ private theorem gain_eq (d j y : ℕ) :
   intro w _
   simp only [pow_succ' (2:ℕ) d, Nat.mul_assoc 2 (2^d) y, pow_succ (3:ℕ) j,
     odd_lift, three_lifts (2^d*y) (offset w) (3^j) (by positivity)]
-  split_ifs <;> ring
+  exact lift_balance _ _ _
 
 theorem gain_mod (d j y : ℕ) : gain d j (y % 3^(j+1)) = gain d j y := by
   have he : gainPoint d j (y % 3^(j+1)) = gainPoint d j y :=
@@ -151,6 +156,13 @@ theorem gain_sum (d : ℕ) :
     _ ≤ ∑ x : Res j, g x :=
       sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => abs_nonneg _)
 
+/-- Balance the two extensions against the old mass before substituting
+the powers a and b and the two indicator values x and y. -/
+private theorem step_balance (a b x y : ℝ) (hb : 0 < b) :
+    a / (b*2) * x + (a*3) / (b*2) * y - a / b * x =
+      a / (b*2) * (3*y - x) := by
+  field_simp <;> ring
+
 /-- Prepending a bit gives one even extension and a possible odd extension.
 Grouping the signed difference by the suffix weight yields the gain. -/
 theorem mass_step (d y : ℕ) :
@@ -160,7 +172,7 @@ theorem mass_step (d y : ℕ) :
   unfold probe
   rw [CollatzUniformPrefixBound.sum_cons d, ← sum_sub_distrib]
   simp only [gain, CollatzUniformPrefixBound.slice, sum_filter, mul_sum, mul_ite, mul_zero]
-  rw [sum_comm (s := range (d+1))]
+  conv_rhs => rw [Finset.sum_comm]
   refine sum_congr rfl ?_
   intro w _
   have hw : wt w ∈ range (d+1) := mem_range.mpr (Nat.lt_succ_of_le (wt_le w))
@@ -172,10 +184,12 @@ theorem mass_step (d y : ℕ) :
       exact ⟨Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one, fun h => h.mul_left 2⟩
     simp only [wt_head, offset_head, Bool.toNat_false, Bool.toNat_true,
       Nat.add_zero, Nat.mul_zero, Nat.mul_one, he]
-    by_cases h₀ : 2^d*y ≡ offset w [MOD 3^wt w] <;>
-      by_cases h₁ : 2^(d+1)*y ≡ 2*offset w+3^wt w [MOD 3^(wt w+1)] <;>
-      simp only [h₀, h₁, if_true, if_false, pow_succ (3:ℝ), pow_succ (2:ℝ)] <;>
-      field_simp <;> ring
+    have hs := step_balance ((3:ℝ)^wt w) ((2:ℝ)^d)
+      (if 2^d*y ≡ offset w [MOD 3^wt w] then 1 else 0)
+      (if 2^(d+1)*y ≡ 2*offset w+3^wt w [MOD 3^(wt w+1)] then 1 else 0)
+      (by positivity)
+    simpa only [mul_ite, mul_one, mul_zero,
+      pow_succ (2:ℝ) d, pow_succ (3:ℝ) (wt w)] using hs
   · intro j _ hj
     rw [if_neg (Ne.symm hj)]
 

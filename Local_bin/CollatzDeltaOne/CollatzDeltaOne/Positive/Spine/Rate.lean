@@ -36,10 +36,27 @@ theorem value_mod {t y z : ℕ} (h : y ≡ z [MOD 3^t]) : value t y = value t z 
   intro u _
   exact probe_mod hh (Nat.add_le_add (wt_le u) (wt_le w)) _
 
+/-- Check the two cut sizes without the analytic terms or the lifted residue. -/
+private theorem cut_sizes {t d m p : ℕ} (ht : 50000 ≤ t)
+    (hlo : d*100 ≤ t) (hm : m = t-d) (hp : p = m-d) :
+    Fits m (d+1) ∧ Fits p (d+1+d) ∧ d+p = m ∧ m ≤ t ∧ p ≤ t := by
+  unfold Fits
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> omega
+
+/-- At the next length either the tested prefix or the free suffix grows. -/
+private theorem cut_next {t d m : ℕ} (hd : d = t/100) (hm : m = t-d) :
+    ((t+1)/100 = d ∧ t+1-(t+1)/100 = m+1) ∨
+    ((t+1)/100 = d+1 ∧ t+1-(t+1)/100 = m) := by
+  by_cases hx : (t+1)/100 = d
+  · exact Or.inl ⟨hx, by omega⟩
+  · exact Or.inr ⟨by omega, by omega⟩
+
 private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
     (hd : d = t/100) (hm : m = t-d) (hp : p = m-d) :
     value t y ≤ value (t+1) y +
       (cap m * err d / 2^d + cap p * (99/100:ℝ)^(d+1)) := by
+  have hlo : d*100 ≤ t := by rw [hd]; exact Nat.div_mul_le_self t 100
+  obtain ⟨hfree, hloss, hsplit, hmt, hpt⟩ := cut_sizes ht hlo hm hp
   let z := y + 3^(t+1) * (t*3^40)
   have hz : t*3^40 ≤ z := by
     calc
@@ -52,50 +69,76 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
     rw [Nat.add_modulus_mul_modEq_iff] <;> exact Nat.ModEq.rfl
   have he' : z ≡ y [MOD 3^t] := he.of_dvd (pow_dvd_pow _ (Nat.le_succ t))
   rw [← value_mod he', ← value_mod he]
-  have h₁ := free_step m d z (by unfold Fits; constructor <;> omega)
-    ((Nat.mul_le_mul_right _ (show m ≤ t by omega)).trans hz)
-  have h₂ := barrier_loss p d z (by unfold Fits; constructor <;> omega)
-    ((Nat.mul_le_mul_right _ (show p ≤ t by omega)).trans hz)
-  rw [show d+p = m by omega] at h₂
+  have h₁ := free_step m d z hfree ((Nat.mul_le_mul_right (3^40) hmt).trans hz)
+  have h₂ := barrier_loss p d z hloss ((Nat.mul_le_mul_right (3^40) hpt).trans hz)
+  rw [hsplit] at h₂
   have hs : cut m (d+1) z ≤ value (t+1) z + cap p * (99/100:ℝ)^(d+1) := by
     unfold value
-    rcases (show (t+1)/100 = d ∨ (t+1)/100 = d+1 by omega) with h | h
-    · rw [show t+1-(t+1)/100 = m+1 by omega, h]
+    rcases cut_next hd hm with ⟨hf, hm'⟩ | ⟨hf, hm'⟩
+    · rw [hm', hf]
       exact h₂
-    · rw [show t+1-(t+1)/100 = m by omega, h]
+    · rw [hm', hf]
       exact le_add_of_nonneg_right (by unfold cap; positivity)
   have hv : value t z = cut m d z := by unfold value; rw [← hd, hm]
   rw [hv]
-  linarith only [h₁, hs]
+  refine h₁.trans ((add_le_add hs (le_refl _)).trans_eq ?_)
+  rw [add_assoc, add_comm (cap p * (99/100:ℝ)^(d+1))]
 
-def rateScale : ℝ := ((3:ℝ)^40+1) * 200^4
+/-- The coefficient is evaluated once, independently of t and the two errors. -/
+def rateScale : ℝ := 19452264734491086083200000000
+
+theorem rateScale_eq : rateScale = ((3:ℝ)^40+1) * 200^4 := by
+  norm_num [rateScale]
+
+private theorem scale_window (t : ℕ) (ht : 50000 ≤ t) :
+    1 ≤ t/100 ∧ t+1 ≤ 200*(t/100) := by
+  have hp : 0 < (100:ℕ) := by decide
+  have hd : 1 ≤ t/100 := (Nat.le_div_iff_mul_le hp).mpr
+    ((by decide : 1*100 ≤ (50000:ℕ)).trans ht)
+  refine ⟨hd, ?_⟩
+  calc
+    t+1 ≤ (t/100+1)*100 :=
+      (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self (t/100))
+    _ ≤ (t/100 + t/100)*100 := Nat.mul_le_mul_right 100 (Nat.add_le_add le_rfl hd)
+    _ = 200*(t/100) := by
+      rw [← two_mul, mul_comm (2 * (t/100)), ← mul_assoc, show (100:ℕ)*2 = 200 by decide]
+
+/-- Scalar inequalities keep the arithmetic on powers out of the word sums. -/
+private theorem cap_scalar {a t b : ℝ} (ha : 0 ≤ a) (hat : a ≤ t) (hb : 0 ≤ b) :
+    (a+1) * (a*b+1) ≤ (b+1) * (t+1)^2 := by
+  have ht := ha.trans hat
+  have hu := hat.trans (le_add_of_nonneg_right zero_le_one)
+  have hv : a*b+1 ≤ (t+1)*b + (t+1) :=
+    add_le_add (mul_le_mul_of_nonneg_right hu hb) (le_add_of_nonneg_left ht)
+  calc
+    _ ≤ (t+1) * ((t+1)*b + (t+1)) :=
+      mul_le_mul (add_le_add hat (le_refl 1)) hv (by positivity) (by positivity)
+    _ = (t+1) * ((t+1)*(b+1)) := by rw [mul_add (t+1) b 1, mul_one]
+    _ = _ := by rw [← mul_assoc, ← sq, mul_comm]
+
+private theorem scale_scalar {C k x u v E A : ℝ} (hC : 0 ≤ C) (hx : 0 < x)
+    (hcap : v ≤ C*x^2) (hsize : x ≤ k*u) (hE : 0 ≤ E) (he : u^4*E ≤ A) :
+    v*E ≤ C*k^4*A/x^2 := by
+  apply (le_div_iff₀ (pow_pos hx 2)).mpr
+  calc
+    _ ≤ C*x^2 * E * x^2 :=
+      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcap hE) (sq_nonneg _)
+    _ = C*(x^4*E) := by
+      rw [mul_right_comm (C*x^2) E, mul_assoc C (x^2) (x^2), ← pow_add, mul_assoc C]
+    _ ≤ C*((k*u)^4*E) := mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx.le hsize 4) hE) hC
+    _ = C*k^4*(u^4*E) := by rw [mul_pow, mul_assoc (k^4), ← mul_assoc C]
+    _ ≤ _ := mul_le_mul_of_nonneg_left he (mul_nonneg hC (by positivity))
 
 /-- Both errors have fourth-power decay in d. Two powers pay for the cap. -/
 private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
     {E A : ℝ} (hE : 0 ≤ E) (he : (d:ℝ)^4 * E ≤ A) :
     cap a * E ≤ rateScale * A / ((t:ℝ)+1)^2 := by
-  have hat : (a:ℝ) ≤ t := by exact_mod_cast ha
+  have hat : (a:ℝ) ≤ t := Nat.cast_le.mpr ha
   have htd : (t:ℝ)+1 ≤ 200*(d:ℝ) := by exact_mod_cast hd
-  have hc : cap a ≤ ((3:ℝ)^40+1) * ((t:ℝ)+1)^2 := by
-    have hu : (a:ℝ) ≤ (t:ℝ)+1 := hat.trans (le_add_of_nonneg_right (by norm_num))
-    have hv : (a:ℝ)*3^40+1 ≤ ((t:ℝ)+1)*3^40 + ((t:ℝ)+1) :=
-      add_le_add (mul_le_mul_of_nonneg_right hu (by positivity))
-        (le_add_of_nonneg_left (Nat.cast_nonneg _))
-    calc
-      cap a ≤ ((t:ℝ)+1) * (((t:ℝ)+1)*3^40 + ((t:ℝ)+1)) :=
-        mul_le_mul (add_le_add hat (le_refl 1)) hv (by positivity) (by positivity)
-      _ = _ := by ring
-  apply (le_div_iff₀ (by positivity)).mpr
-  calc
-    _ ≤ (((3:ℝ)^40+1) * ((t:ℝ)+1)^2) * E * ((t:ℝ)+1)^2 :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc hE) (by positivity)
-    _ = ((3:ℝ)^40+1) * (((t:ℝ)+1)^4 * E) := by ring
-    _ ≤ ((3:ℝ)^40+1) * ((200*(d:ℝ))^4 * E) :=
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) htd 4) hE)
-        (by positivity)
-    _ = rateScale * ((d:ℝ)^4 * E) := by unfold rateScale; ring
-    _ ≤ rateScale * A := mul_le_mul_of_nonneg_left he (by unfold rateScale; positivity)
+  rw [rateScale_eq]
+  exact scale_scalar (by positivity) (by positivity)
+    (cap_scalar (Nat.cast_nonneg a) hat (by positivity : 0 ≤ (3:ℝ)^40)) htd hE he
 
 theorem rate_of_constants {A B : ℝ}
     (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^4 * err t ≤ A * (2 : ℝ)^t)
@@ -106,8 +149,7 @@ theorem rate_of_constants {A B : ℝ}
   let d := t/100
   let m := t-d
   let p := m-d
-  have hd : 1 ≤ d := by dsimp only [d]; omega
-  have htd : t+1 ≤ 200*d := by dsimp only [d]; omega
+  obtain ⟨hd,htd⟩ := scale_window t ht
   have hE : 0 ≤ err d := by
     unfold err
     exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
@@ -118,8 +160,8 @@ theorem rate_of_constants {A B : ℝ}
     refine le_trans ?_ (hgeom (d+1))
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     apply pow_le_pow_left₀ (Nat.cast_nonneg _)
-    rw [Nat.cast_succ]
-    linarith
+    have hd' : (d:ℝ) ≤ ((d+1:ℕ):ℝ) := Nat.cast_le.mpr (Nat.le_succ d)
+    exact hd'.trans (le_add_of_nonneg_right zero_le_one)
   have hm : m ≤ t := Nat.sub_le _ _
   have hp : p ≤ t := (Nat.sub_le m d).trans hm
   have h₁ := scaled (E := err d / 2^d) hm htd (div_nonneg hE (by positivity)) he
