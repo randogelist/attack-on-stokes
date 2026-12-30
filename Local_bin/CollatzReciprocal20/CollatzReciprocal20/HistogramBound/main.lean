@@ -1,9 +1,18 @@
+import CollatzReciprocal20.HistogramBound.Spine.Joint
 import CollatzReciprocal20.Spine.FromPrimitive
 import CollatzReciprocal20.Spine.FixedQuota
 import CollatzReciprocal20.Spine.Cover
 
-/-! Focused work check. The fixed quota estimate is still an input. -/
+/-! BXM (28) gives the main result. The earlier conditional routes remain available. -/
 namespace CollatzRS20
+
+theorem HistogramBound.main : HistogramBound :=
+  histogram_of_bxm28 (bxm28_all 100011)
+
+#print axioms oddCount_eq_record
+#print axioms discrepancy_eq_record
+#print axioms bxm28_all
+#print axioms HistogramBound.main
 
 theorem histogram_of_primitive (h : PrimitiveBound 100014) : HistogramBound :=
   histogram_of_bxm28 (bxm28_of_primitive 100011 h)

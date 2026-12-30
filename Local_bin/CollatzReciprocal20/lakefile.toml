@@ -15,3 +15,11 @@ globs = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction",
 
 [[lean_lib]]
 name = "CollatzReciprocal20"
+
+# Use the existing prefix and Fourier proofs from the same source revision.
+# The shared support modules, including CollatzAP, are provided above.
+[[lean_lib]]
+name = "HistogramPrefixSupport"
+srcDir = "../CollatzDeltaOne"
+roots = ["NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge", "CollatzPrefixCount", "CollatzUniformPrefixBound"]
+globs = ["NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge", "CollatzPrefixCount.+", "CollatzUniformPrefixBound.+"]
