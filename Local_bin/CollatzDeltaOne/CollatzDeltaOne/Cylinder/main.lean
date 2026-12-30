@@ -39,4 +39,7 @@ theorem positive : CollatzDensity.COLLATZ_POSITIVE_NATURAL_DENSITY := by
   obtain ⟨δ,hp,hu,ht,_⟩ := main
   exact ⟨δ,hp,hu,ht⟩
 
+#print axioms CollatzDeltaOne.Cylinder.main
+#print axioms CollatzDeltaOne.Cylinder.positive
+
 end CollatzDeltaOne.Cylinder
