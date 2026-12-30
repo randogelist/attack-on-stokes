@@ -1,3 +1,5 @@
+import CollatzDeltaOne.GoodPaths.Core
+import CollatzDeltaOne.Positive.Cubic.Spine.Fiber
 import CollatzDeltaOne.Positive.Trimmed.Bound
 
 /-!
@@ -146,6 +148,94 @@ theorem main : 0 < Effective.floorValue ∧ Effective.floorValue < bound ∧
 #print axioms test
 #print axioms beats_previous
 #print axioms main
+
+/-! Add independent inverse branches at their actual harmonic prices.
+At each node either stop with a finite estimate, or refine to its
+children. Taking the maximum avoids double counting their descendants.
+-/
+
+def harmonic (u y : ℕ) : ℝ := ∑ n ∈ GoodPaths.fiber u y, (n:ℝ)⁻¹
+
+private theorem harmonic_add (s u y : ℕ) :
+    harmonic (s+u) y = ∑ z ∈ GoodPaths.fiber s y, harmonic u z := by
+  unfold harmonic
+  rw [GoodPaths.fiber_add, sum_biUnion (GoodPaths.fiber_disjoint s u y)]
+
+private theorem node_price (t y : ℕ) (hy : 0 < y) :
+    value t y / (y:ℝ) ≤ harmonic t y := by
+  have he : mass (univ : Finset (Word t)) y = Inverse.atNode t y := by
+    refine Eq.trans ?_ (Cubic.word_sum t y hy)
+    unfold mass
+    refine sum_congr rfl ?_
+    intro w _
+    have hl : Legal y w ↔ Cubic.legal w y := Iff.rfl
+    simp only [hl]
+  refine (div_le_div_of_nonneg_right ((value_upper t y).trans_eq he)
+    (Nat.cast_nonneg y)).trans ?_
+  unfold Inverse.atNode harmonic GoodPaths.fiber
+  rw [sum_div]
+  refine sum_le_sum ?_
+  intro n hn
+  obtain ⟨hn',ho⟩ := GoodPaths.mem_fiber.mp hn
+  have hp : (0:ℝ) < n := by exact_mod_cast hn'
+  have hq : (0:ℝ) < y := by exact_mod_cast hy
+  have hh := Inverse.affine_le t n
+  rw [ho] at hh
+  rw [Inverse.factor, div_le_iff₀ hq, mul_comm ((n:ℝ)⁻¹), ← div_eq_mul_inv,
+    div_le_div_iff₀ (by positivity) hp, mul_comm (y:ℝ)]
+  exact_mod_cast hh
+
+def bank (T y : ℕ) : ℝ :=
+  max 0 ((value T y - Effective.lossConstant / (T:ℝ)) / (y:ℝ))
+
+theorem bank_le {T u y : ℕ} (ht : 50000 ≤ T) (hu : T ≤ u) (hy : 0 < y) :
+    bank T y ≤ harmonic u y := by
+  obtain ⟨hK,hs⟩ := Effective.uniform_loss
+  have he := retain (T := T) (by omega) hK (fun t h => hs t (ht.trans h)) y u hu
+  exact max_le (sum_nonneg fun n _ => inv_nonneg.mpr (Nat.cast_nonneg n))
+    ((div_le_div_of_nonneg_right he (Nat.cast_nonneg y)).trans (node_price u y hy))
+
+def score (T : ℕ) : ℕ → ℕ → ℝ
+  | 0, y => bank T y
+  | s+1, y => max (bank T y) (∑ z ∈ GoodPaths.fiber 1 y, score T s z)
+
+theorem score_step (T s y : ℕ) : score T s y ≤ score T (s+1) y := by
+  induction s generalizing y with
+  | zero => rw [score, score]; exact le_max_left _ _
+  | succ s ih =>
+    rw [score T (s+1) y, score T (s+1+1) y]
+    exact max_le_max le_rfl (sum_le_sum fun z _ => ih z)
+
+theorem score_le {T u y : ℕ} (ht : 50000 ≤ T) (s : ℕ) (hu : T+s ≤ u)
+    (hy : 0 < y) : score T s y ≤ harmonic u y := by
+  induction s generalizing u y with
+  | zero => rw [score]; exact bank_le ht (by omega) hy
+  | succ s ih =>
+    rw [score]
+    refine max_le (bank_le ht (by omega) hy) ?_
+    obtain ⟨v,rfl⟩ := Nat.exists_eq_add_of_le (show 1 ≤ u by omega)
+    rw [harmonic_add]
+    exact sum_le_sum fun z hz => ih (by omega) (GoodPaths.mem_fiber.mp hz).1
+
+theorem adaptive {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
+    {T : ℕ} (ht : 50000 ≤ T) (s : ℕ) : score T s 4 ≤ δ * drift := by
+  obtain ⟨A,ha,_,_,hl⟩ := density_limit
+  have he : δ * drift = A := ((div_eq_iff drift_pos.ne').mp
+    (tendsto_nhds_unique hl hd)).symm
+  rw [he]
+  apply ge_of_tendsto ha
+  filter_upwards [eventually_ge_atTop (T+s)] with u hu
+  exact score_le ht s hu (by decide : 0 < (4:ℕ))
+
+/-- A sufficient finite inequality for any proposed density level. -/
+theorem certify {T s : ℕ} (ht : 50000 ≤ T) {q : ℝ} (h : q * drift ≤ score T s 4) :
+    ∃ δ : ℝ, max bound q ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨_,_,δ,hl,hu,hd⟩ := main
+  exact ⟨δ, max_le hl (le_of_mul_le_mul_right (h.trans (adaptive hd ht s)) drift_pos), hu, hd⟩
+
+#print axioms score_step
+#print axioms adaptive
+#print axioms certify
 
 end CollatzDeltaOne.Positive.TowardOne
 end
