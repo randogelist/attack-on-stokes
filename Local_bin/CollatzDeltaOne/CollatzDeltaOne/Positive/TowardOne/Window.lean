@@ -160,6 +160,14 @@ def code (D : ℤ) (b : ℕ → ℤ) (g : ℕ) (j : Fin g) := mark D (b (j.val+1
 private theorem diameter {D x y : ℤ} (hD : 0 < D)
     (hx : 2*|x| ≤ D) (hy : 2*|y| ≤ D) (he : mark D x = mark D y) :
     10000 * |x-y| ≤ 2498*D := by
+  have hx' : |x| = x ∨ |x| = -x := by
+    rcases le_total 0 x with h|h
+    · exact Or.inl (abs_of_nonneg h)
+    · exact Or.inr (abs_of_nonpos h)
+  have hy' : |y| = y ∨ |y| = -y := by
+    rcases le_total 0 y with h|h
+    · exact Or.inl (abs_of_nonneg h)
+    · exact Or.inr (abs_of_nonpos h)
   unfold mark at he
   have h1 := le_abs_self x
   have h2 := neg_abs_le x
@@ -310,7 +318,7 @@ private theorem close_top {D star : ℤ} {g p q : ℕ} (h : 2*|star * 3^p| ≤ D
   unfold tiny
   refine (mul_le_mul_of_nonneg_right hh' (abs_nonneg _)).trans ?_
   rw [← heq]
-  omega
+  exact le_trans (le_mul_of_one_le_left (abs_nonneg _) (by decide : (1:ℤ) ≤ 2)) h
 
 private theorem same_label {D star : ℤ} {c : ℕ → ℕ} {g p q : ℕ}
     (hD : 0 < D) (hc : ∀ i < g, c i ≤ 2) (hg : 2 ≤ g) (hs : ¬ (4:ℤ) ∣ star)
@@ -354,8 +362,8 @@ theorem phase_fraction {D star : ℤ} {c : ℕ → ℕ} {g M l : ℕ}
     intro w hw
     obtain ⟨b,m,h,h0,hb,hm⟩ := ha w hw
     by_cases ht : tiny D star g (wt w)
-    · exact ⟨.inl (code D b g),mem_disjSum_inl.mpr (coded hm),ht,b,m,h,h0,hb,rfl⟩
-    · exact ⟨.inr (wt w % (g+10)),mem_disjSum_inr.mpr (mem_range.mpr
+    · exact ⟨.inl (code D b g),inl_mem_disjSum.mpr (coded hm),ht,b,m,h,h0,hb,rfl⟩
+    · exact ⟨.inr (wt w % (g+10)),inr_mem_disjSum.mpr (mem_range.mpr
         (Nat.mod_lt _ (by omega))),ht,rfl⟩
   have he : (U.card:ℝ) ≤ 8^M * (3/2)^g + ((g+10:ℕ):ℝ) := by
     unfold U
@@ -377,10 +385,10 @@ theorem phase_fraction {D star : ℤ} {c : ℕ → ℕ} {g M l : ℕ}
       intro p hp
       obtain ⟨w,_,rfl⟩ := mem_image.mp hp
       exact wt_le w)
-    have hsub : T ⊆ Q.biUnion (slice (2*l)) := by
+    have hsub : T ⊆ Q.biUnion (CollatzUniformPrefixBound.slice (2*l)) := by
       intro w hw
       exact mem_biUnion.mpr ⟨wt w,mem_image_of_mem _ hw,(mem_slice w).mpr rfl⟩
-    have hc' : T.card ≤ ∑ j ∈ Q, (slice (2*l) j).card :=
+    have hc' : T.card ≤ ∑ j ∈ Q, (CollatzUniformPrefixBound.slice (2*l) j).card :=
       (card_le_card hsub).trans (by apply card_biUnion_le)
     simp only [slice_card] at hc'
     rw [← mul_div_assoc,le_div_iff₀ hd,mul_comm ((4:ℝ)^l)]

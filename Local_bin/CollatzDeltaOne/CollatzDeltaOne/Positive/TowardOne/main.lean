@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.TowardOne.Forcing
+import CollatzDeltaOne.Positive.TowardOne.Short
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
@@ -370,6 +370,90 @@ theorem tower_limit :
   exact ⟨δ, h.trans_lt hl, hu, ht⟩
 
 #print axioms tower_limit
+
+/-! Specialize the fixed window and compare to the prior optimized depth. -/
+
+def windowRank : ℕ := digits (100 * 2^14777)
+
+theorem window_gain :
+    floorAt (digits (100 * 2^442678)) < floorAt windowRank ∧
+    ∃ δ : ℝ, floorAt windowRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := Window.short_histogram
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  have hd := five_hundred 14777 (by decide)
+  refine ⟨smaller (by decide : (14777:ℕ) < 442678), from_seventh hd ha hb he hg ?_⟩
+  exact (Trimmed.Optimized.budget_for 8574).trans
+    (convert_budget (by decide : (8574*2+91:ℕ)*6 ≤ 14777*7))
+
+theorem window_limit :
+    ∃ δ : ℝ, 1 / (divisor windowRank : ℝ) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨_,δ,hd,hu,ht⟩ := window_gain
+  exact ⟨δ, (strict_floor windowRank).trans_le hd, hu, ht⟩
+
+theorem window_tower :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^14784 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,ht⟩ := window_limit
+  have h := round_index 14777 14784 (by decide) (by decide)
+  exact ⟨δ, h.trans_lt hl, hu, ht⟩
+
+private theorem decimal_lower {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
+    1 / (10:ℝ)^((10:ℕ)^N) < floorAt q := by
+  have hlt : q - 1 < 2*N := by omega
+  have hp : (3:ℕ)^(q-1) + 1 ≤ (10:ℕ)^N := by
+    apply Nat.succ_le_of_lt
+    refine lt_of_lt_of_le (pow_lt_pow_right₀ (by decide : 1 < (3:ℕ)) hlt) ?_
+    rw [pow_mul]
+    exact Nat.pow_le_pow_left (by decide) _
+  have hd : 16 * drift < 10 := by
+    unfold drift
+    linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4/3)]
+  unfold floorAt
+  rw [div_div]
+  refine one_div_lt_one_div_of_lt (mul_pos (by positivity) drift_pos) ?_
+  calc
+    _ = ((2:ℝ)^2)^(3^(q-1)) * (16 * drift) := by
+      rw [pow_mul (2:ℝ) 2, mul_comm 16, mul_assoc]
+    _ < ((2:ℝ)^2)^(3^(q-1)) * 10 := mul_lt_mul_of_pos_left hd (by positivity)
+    _ ≤ (10:ℝ)^(3^(q-1)) * 10 :=
+      mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by norm_num) (by norm_num) _) (by norm_num)
+    _ = (10:ℝ)^(3^(q-1)+1) := (pow_succ _ _).symm
+    _ ≤ _ := pow_le_pow_right₀ (by norm_num) hp
+
+/-- The reciprocal of the three-level decimal tower with top exponent n. -/
+def decimalBound (n : ℕ) : ℝ := 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^n))
+
+private theorem decimal_of_digits (n : ℕ) (q : ℕ) (hq : q ≤ 2*10^n)
+    (h : ∃ δ : ℝ, floorAt q ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ)) :
+    ∃ δ : ℝ, decimalBound n < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ, hl, hu, ht⟩ := h
+  have hn : 0 < (10:ℕ)^n := by positivity
+  exact ⟨δ, (decimal_lower hn hq).trans_le hl, hu, ht⟩
+
+
+private theorem window_digits {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
+    digits (100*a) ≤ 2*b := by
+  unfold digits
+  omega
+
+theorem window_decimal :
+    ∃ δ : ℝ, decimalBound 4450 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 4450 windowRank
+    (window_digits (by decide : (31:ℕ)*2^14777 ≤ 10^4450)
+      ((show 20 ≤ (2:ℕ)^5 by decide).trans (Nat.pow_le_pow_right (by decide) (by decide))))
+    window_gain.2
+
+#print axioms Window.spaced_mass
+#print axioms Window.phase_fraction
+#print axioms Window.phase_words
+#print axioms Window.attenuation
+#print axioms Window.short_histogram
+#print axioms window_gain
+#print axioms window_limit
+#print axioms window_tower
+#print axioms window_decimal
 
 end CollatzDeltaOne.Positive.TowardOne
 end
