@@ -1,7 +1,10 @@
 import CollatzDeltaOne.PrimeTransfer.Pairs
 import CollatzDeltaOne.PrimeTransfer.Sieve
 import CollatzDeltaOne.PrimeTransfer.Moments
-import CollatzDeltaOne.Positive.Trimmed.Optimized
+import CollatzDeltaOne.PrimeTransfer.Agreement.FinitePrecision
+import CollatzDeltaOne.PrimeTransfer.Agreement.PrimePanels
+import CollatzDeltaOne.PrimeTransfer.Component.OrdinaryGap
+import CollatzDeltaOne.PrimeTransfer.Residue
 
 /-!
 Prime transfer, Revision 4 follow-up. The density and its positivity are
@@ -13,7 +16,7 @@ namespace CollatzDeltaOne.PrimeTransfer
 
 open Filter Topology
 set_option autoImplicit false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 1800000
 
 /-- Late rough squarefree integers in the dyadic shell, before imposing
 the three-factor cutoff. The power inequality encodes p ≥ X^(4/25). -/
@@ -35,7 +38,7 @@ theorem lateRough_shell : Sieve.Shell lateRough := by
 /-- The optimized positivity theorem rules out the spurious root b = 1. -/
 theorem density :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Positive.Trimmed.Optimized.main
+  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Improved.density
   exact ⟨δ, hpos.trans_le hlow, hle, ht⟩
 
 def DensityOne : Prop := Tendsto share atTop (𝓝 1)
@@ -133,6 +136,94 @@ theorem equal_orders {T : ℝ}
   obtain ⟨i, j⟩ := input δ hp hu ht
   exact (finiteMoment_iff i.asymptotic i.continuous (i.tent r hr) (i.shells r hr) hr).trans
     (finiteMoment_iff j.asymptotic j.continuous (j.tent r hr) (j.shells r hr) hr).symm
+
+/-- The certifier and the two-prime sample use the same roots. -/
+theorem octave_eq (x : ℕ) : Agreement.Panels.octave x = roots x := by
+  ext p
+  simp only [Agreement.Panels.octave, roots, Finset.mem_filter, Agreement.rootCheck_iff]
+  rfl
+
+def CofinalCertificates : Prop :=
+  ∀ N : ℕ, ∃ k ≥ N, ∃ X Q y T, Agreement.certify k X Q y T = true
+
+/-- No prescribed spacing or common anchor is required. The dichotomy
+at one cutoff is combined with convergence along a cofinal set. -/
+theorem cofinal_criterion : DensityOne ↔ CofinalCertificates := by
+  constructor
+  · intro h N
+    exact ⟨N+1, Nat.le_succ _, Agreement.finite_criterion.mp h _ (Nat.succ_pos N)⟩
+  intro hc
+  obtain ⟨δ, hp, hu, ht⟩ := density
+  suffices he : δ = 1 by subst δ; exact ht
+  by_contra hn
+  have hd : 0 < 1-δ := sub_pos.mpr (lt_of_le_of_ne hu hn)
+  let r := min δ (1-δ) / 2
+  have hr : 0 < r := half_pos (lt_min hp hd)
+  have hlo : r < δ := (half_lt_self (lt_min hp hd)).trans_le (min_le_left _ _)
+  have hhi : δ < 1-r := by
+    have hh : r < 1-δ := (half_lt_self (lt_min hp hd)).trans_le (min_le_right _ _)
+    linarith only [hh]
+  obtain ⟨L,hL⟩ := eventually_atTop.1
+    (((tendsto_order.mp ht).1 _ hlo).and ((tendsto_order.mp ht).2 _ hhi))
+  obtain ⟨M,hM⟩ := exists_nat_gt (3/r)
+  obtain ⟨k,hk,X,Q,y,T,htest⟩ := hc (L+M+1)
+  have hk' : 1 ≤ k := by omega
+  have hsmall : 3/(k:ℝ) < r := by
+    have hm : 3/r < (k:ℝ) := hM.trans_le (Nat.cast_le.mpr (by omega))
+    rw [div_lt_iff₀ (Nat.cast_pos.mpr (by omega : 0 < k)), mul_comm]
+    exact (div_lt_iff₀ hr).mp hm
+  have hX := (Agreement.read_certificate hk' htest).1
+  obtain ⟨ha,hb⟩ := hL X (by omega)
+  rcases Agreement.finite_gap hk' htest with h | h <;> linarith only [ha,hb,hsmall,h]
+
+/-- One fixed class suffices. Here it is the multiples of three. -/
+theorem multiples_of_three :
+    CollatzDensity.OrdinaryCollatz ↔ ResidueTest 1 0 :=
+  Component.ordinary_iff.symm.trans (residue_criterion 1 0)
+
+/-- If the transfer estimate holds, a nonterminating input forces a
+positive limiting pair disagreement, with an explicit scale. -/
+theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
+    {n : ℕ} (hn : 0 < n) (hb : ¬ CollatzDensity.OrdinaryTerminates n)
+    {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ)) :
+    ∃ E : ℝ, Tendsto (pairError P Q) atTop (𝓝 E) ∧
+      2 * Improved.bound ≤ ((Component.scale Improved.start * n : ℕ) : ℝ) * E := by
+  obtain ⟨hp,d,hl,hu,ht⟩ := Improved.density
+  have he := tendsto_nhds_unique ht hd
+  subst d
+  have hδ := hp.trans_le hl
+  have he' := pair_limit (sub_nonneg.mpr hu) (by linarith only [hδ]) hne h
+  refine ⟨_,he',?_⟩
+  have hg := Component.explicit_gap hn hb hd
+  have hm := mul_le_mul_of_nonneg_right hg hδ.le
+  generalize ((Component.scale Improved.start * n : ℕ) : ℝ) = C at hm ⊢
+  linarith only [hl,hm]
+
+/-- A common ordinary natural density for all of the tests. No prime
+transfer, moment or sieve estimate is an input to this theorem. -/
+theorem frontier :
+    ∃ δ : ℝ, Improved.bound ≤ δ ∧
+      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^217)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
+      (δ = 1 ↔ CollatzDensity.OrdinaryCollatz) ∧
+      (δ = 1 ↔ CofinalCertificates) ∧
+      (∀ t a : ℕ, δ = 1 ↔ ResidueTest t a) := by
+  obtain ⟨_,δ,hl,hu,ht⟩ := Improved.density
+  obtain ⟨d,hdec,_,hd⟩ := Improved.decimal
+  have he := tendsto_nhds_unique hd ht
+  subst d
+  have h1 : δ = 1 ↔ DensityOne := by
+    constructor
+    · intro e
+      rwa [e] at ht
+    · exact fun h => tendsto_nhds_unique ht (show Tendsto share atTop (𝓝 1) from h)
+  exact ⟨δ,hl,hdec,hu,ht,h1.trans Component.ordinary_iff,h1.trans cofinal_criterion,
+    fun t a => h1.trans (residue_criterion t a)⟩
+
+#print axioms octave_eq
+#print axioms cofinal_criterion
+#print axioms multiples_of_three
+#print axioms pair_gap
+#print axioms frontier
 
 #print axioms product_criterion
 #print axioms equal_orders
