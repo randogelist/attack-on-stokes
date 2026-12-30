@@ -22,30 +22,34 @@ private theorem linear_cap {a t : ℕ} (h : a ≤ t) :
   rw [mul_comm]
   exact mul_le_mul he (add_le_add (Nat.cast_le.mpr h) le_rfl) (by positivity) (by positivity)
 
-private theorem scale {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d) (hx : 0 < x)
+private theorem scale (s : ℕ) {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d) (hx : 0 < x)
     (ht : x ≤ 200*d) (hc : 0 ≤ c) (hv : v ≤ c*200*x) (he : 0 ≤ E)
-    (h : d^9 * E ≤ A) : v*E ≤ c*200^4 * A / D^6 / x^2 := by
+    (h : d^(s+3) * E ≤ A) : v*E ≤ c*200^4 * A / D^s / x^2 := by
   have hd0 : 0 < d := hD.trans_le hd
   rw [le_div_iff₀ (by positivity), le_div_iff₀ (by positivity)]
   calc
-    _ ≤ c*200*x*E*x^2*D^6 := mul_le_mul_of_nonneg_right
+    _ ≤ c*200*x*E*x^2*D^s := mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hv he) (by positivity))
       (by positivity)
-    _ = c*200*E * x^3 * D^6 := by ring
-    _ ≤ c*200*E * (200*d)^3 * d^6 :=
+    _ = c*200*E * x^3 * D^s := by ring
+    _ ≤ c*200*E * (200*d)^3 * d^s :=
       mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le ht 3) (by positivity))
-        (pow_le_pow_left₀ hD.le hd 6) (by positivity) (by positivity)
-    _ = c*200^4 * (d^9 * E) := by ring
+        (pow_le_pow_left₀ hD.le hd s) (by positivity) (by positivity)
+    _ = c*200^4 * (d^(s+3) * E) := by rw [pow_add]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
 
 def tailCost (D : ℕ) (A B : ℝ) : ℝ :=
   (rateScale*A + rateScale*B) / (D:ℝ)^6
 
-theorem linear_rate {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
-    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^9 * err t ≤ A * (2 : ℝ)^t)
-    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^9 * (99/100:ℝ)^n ≤ B) :
+/-- For discrepancy of order s+3 the summable tail retains s powers. -/
+def tailCostAt (s : ℕ) (D : ℕ) (A B : ℝ) : ℝ :=
+  (rateScale*A + rateScale*B) / (D:ℝ)^s
+
+theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
+    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^(s+3) * (99/100:ℝ)^n ≤ B) :
     ∀ t ≥ 100*D, ∀ y : ℕ,
-    value t y ≤ value (t+1) y + tailCost D A B / ((t:ℝ)+1)^2 := by
+    value t y ≤ value (t+1) y + tailCostAt s D A B / ((t:ℝ)+1)^2 := by
   intro t ht y
   let d := t/100
   let m := t-d
@@ -59,10 +63,10 @@ theorem linear_rate {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
   have hE : 0 ≤ err d := by
     unfold err
     exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
-  have he : (d:ℝ)^9 * (err d / 2^d) ≤ A := by
+  have he : (d:ℝ)^(s+3) * (err d / 2^d) ≤ A := by
     rw [← mul_div_assoc, div_le_iff₀ (by positivity : 0 < (2:ℝ)^d)]
     exact herr d (by omega)
-  have hg : (d:ℝ)^9 * (99/100:ℝ)^(d+1) ≤ B := by
+  have hg : (d:ℝ)^(s+3) * (99/100:ℝ)^(d+1) ≤ B := by
     refine le_trans ?_ (hgeom (d+1))
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     apply pow_le_pow_left₀ (Nat.cast_nonneg _)
@@ -70,14 +74,21 @@ theorem linear_rate {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
     linarith
   have hm : m ≤ t := Nat.sub_le _ _
   have hpt : p ≤ t := (Nat.sub_le m d).trans hm
-  have h₁ := scale hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
+  have h₁ := scale s hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
     (linear_cap hm) (div_nonneg hE (by positivity)) he
-  have h₂ := scale hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
+  have h₂ := scale s hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
     (linear_cap hpt) (by positivity) hg
   rw [← mul_div_assoc] at h₁
-  rw [tailCost, rateScale_eq, add_div, add_div]
+  rw [tailCostAt, rateScale_eq, add_div, add_div]
   exact (two_changes t y d m p h₀ rfl rfl rfl).trans
     (add_le_add le_rfl (add_le_add h₁ h₂))
+
+theorem linear_rate {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
+    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^9 * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^9 * (99/100:ℝ)^n ≤ B) :
+    ∀ t ≥ 100*D, ∀ y : ℕ,
+    value t y ≤ value (t+1) y + tailCost D A B / ((t:ℝ)+1)^2 :=
+  linear_rate_at 6 hD herr hgeom
 
 theorem tail_paid {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
     (hc : rateScale*A + rateScale*B ≤ 25*(D:ℝ)^7) :

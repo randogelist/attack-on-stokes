@@ -1,14 +1,13 @@
 import CollatzDeltaOne.Positive.TowardOne.Linear
-import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
-import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
+import CollatzDeltaOne.Positive.Trimmed.Optimized.WindowTen
 
 /-!
 An unconditional lower bound on the ordinary density of the basin of 1.
 
-The proof uses order 12 for the primitive coefficients and order 9 for
-the histogram discrepancy. With the linear cap, six powers
+The proof uses order 10 for the primitive coefficients and order 7 for
+the histogram discrepancy. With the linear cap, four powers
 are available to reduce the remaining cost at d ≥ D. Use the resulting
-seventh-power test at 100 D, then compress to the odd-count width.
+fifth-power test at 100 D, then compress to the odd-count width.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Trimmed.Optimized
@@ -48,30 +47,35 @@ private theorem compressed {T : ℕ} {K : ℝ} (ht : 2 ≤ T) (hK : 0 ≤ K)
     ∃ δ : ℝ, floorAt (digits T) ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
   close_at_rank (T := T) (q := digits T) (fun {_ _} he => good_congr he) ht hK hk hs
 
-private theorem from_seventh {D : ℕ} (hD : 500 ≤ D) {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
-    (he : ∀ t : ℕ, 1 ≤ t → (t:ℝ)^9 * err t ≤ A * (2:ℝ)^t)
-    (hg : ∀ n : ℕ, ((n:ℝ)+1)^9 * (99/100:ℝ)^n ≤ B)
-    (hc : rateScale*A + rateScale*B ≤ 25*(D:ℝ)^7) :
+private theorem from_fifth {D : ℕ} (hD : 500 ≤ D) {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (he : ∀ t : ℕ, 1 ≤ t → (t:ℝ)^7 * err t ≤ A * (2:ℝ)^t)
+    (hg : ∀ n : ℕ, ((n:ℝ)+1)^7 * (99/100:ℝ)^n ≤ B)
+    (hc : rateScale*A + rateScale*B ≤ 25*(D:ℝ)^5) :
     ∃ δ : ℝ, floorAt (digits (100*D)) ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   have ht : 50000 ≤ 100*D := Nat.mul_le_mul_left 100 hD
   have hs : 0 ≤ rateScale := by unfold rateScale; positivity
   refine compressed (le_trans (by decide : 2 ≤ (50000:ℕ)) ht)
-    (K := TowardOne.tailCost D A B) (by unfold TowardOne.tailCost; positivity)
-    ?_ (TowardOne.linear_rate hD he hg)
+    (K := TowardOne.tailCostAt 4 D A B) (by unfold TowardOne.tailCostAt; positivity)
+    ?_ (TowardOne.linear_rate_at 4 hD he hg)
   have hp : (0:ℝ) < D := Nat.cast_pos.mpr (by omega)
-  rw [TowardOne.tailCost, Nat.cast_mul, Nat.cast_ofNat, div_le_iff₀ (by positivity),
+  rw [TowardOne.tailCostAt, Nat.cast_mul, Nat.cast_ofNat, div_le_iff₀ (by positivity),
     div_le_iff₀ (by positivity)]
   exact hc.trans_eq (by ring)
 
-def start : ℕ := 100 * 2^442678
+def start : ℕ := 100 * 2^7069
 
 def bound : ℝ := floorAt (digits start)
 
-theorem histogram : 0 ≤ total (2^258197) ∧ ∀ t : ℕ, 1 ≤ t →
-    (t:ℝ)^9 * err t ≤ total (2^258197) * (2:ℝ)^t := by
-  refine joint_bound_from 9 (price (2^258197)) ?_
-  exact coeff_bound_from 12 2960 (2^258197)
-    (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) quota (fun _ hr => carry hr)
+def priceTen (R : ℕ) : ℝ := ((R:ℝ)+1)^10 + 2 * outsideCost 10
+
+def totalTen (R : ℕ) : ℝ :=
+  (128:ℝ)^10 * (4 * geom 10 (3/4) + 3*(3^128+1) * priceTen R)
+
+theorem histogram : 0 ≤ totalTen (2^3498) ∧ ∀ t : ℕ, 1 ≤ t →
+    (t:ℝ)^7 * err t ≤ totalTen (2^3498) * (2:ℝ)^t := by
+  refine joint_bound_from 7 (priceTen (2^3498)) ?_
+  exact coeff_of_attenuation 10 (2^3498)
+    (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) MomentTen.attenuation
 
 /-- Reserve five powers of the argument for the cost. -/
 private theorem reserve {d x s a : ℝ} (hd : 0 < d) (hx : d ≤ x)
@@ -121,59 +125,59 @@ theorem from_order_nine (D : ℕ) (hD : 500 ≤ D) (A B : ℝ) (ha : 0 ≤ A) (h
     (by rw [Nat.mul_comm]; exact h)
   exact rate_from herr hgeom t (ht.trans h) hh
 
-/-- Only the growing term needs a factor of R^12. The two fixed errors
+/-- Only the growing term needs a factor of R^10. The two fixed errors
 fit inside a single extra copy of that power. -/
-private def slope : ℝ := rateScale * (128:ℝ)^12 * (3*(3^128+1))
+private def slope : ℝ := rateScale * (128:ℝ)^10 * (3*(3^128+1))
 
 private def fixedCost : ℝ :=
-  rateScale * (128:ℝ)^12 *
-    (4 * geom 12 (3/4) + 3*(3^128+1) * (2 * outsideCost 12)) +
-  rateScale * geom 9 (99/100)
+  rateScale * (128:ℝ)^10 *
+    (4 * geom 10 (3/4) + 3*(3^128+1) * (2 * outsideCost 10)) +
+  rateScale * geom 7 (99/100)
 
 set_option exponentiation.threshold 650 in
 private theorem scalar_bounds :
-    fixedCost ≤ (2:ℝ)^550 ∧ slope * (129/128)^12 + 1 ≤ 25 * (2:ℝ)^382 := by
-  have f₁₂ : Nat.factorial 12 = 479001600 := by decide
-  have f₉ : Nat.factorial 9 = 362880 := by decide
-  have e₁₂ : ConditionalClosure.Reciprocal20.expConstant 12 = (2:ℝ)^12 * 479001600 := by
-    rw [ConditionalClosure.Reciprocal20.expConstant, f₁₂, Nat.cast_ofNat]
-  have e₉ : ConditionalClosure.Reciprocal20.expConstant 9 = (2:ℝ)^9 * 362880 := by
-    rw [ConditionalClosure.Reciprocal20.expConstant, f₉, Nat.cast_ofNat]
-  norm_num [fixedCost, slope, rateScale, outsideCost, geom, e₁₂, e₉]
+    fixedCost ≤ (2:ℝ)^550 ∧ slope * (129/128)^10 + 1 ≤ 25 * (2:ℝ)^365 := by
+  have f₁₀ : Nat.factorial 10 = 3628800 := by decide
+  have f₇ : Nat.factorial 7 = 5040 := by decide
+  have e₁₀ : ConditionalClosure.Reciprocal20.expConstant 10 = (2:ℝ)^10 * 3628800 := by
+    rw [ConditionalClosure.Reciprocal20.expConstant, f₁₀, Nat.cast_ofNat]
+  have e₇ : ConditionalClosure.Reciprocal20.expConstant 7 = (2:ℝ)^7 * 5040 := by
+    rw [ConditionalClosure.Reciprocal20.expConstant, f₇, Nat.cast_ofNat]
+  norm_num [fixedCost, slope, rateScale, outsideCost, geom, e₁₀, e₇]
 
-private theorem separated (R : ℕ) (hr : 128 ≤ (R:ℝ)) (he : (2:ℝ)^550 ≤ (R:ℝ)^12) :
-    rateScale * total R + rateScale * geom 9 (99/100) ≤
-      25 * (2:ℝ)^382 * (R:ℝ)^12 := by
+private theorem separated (R : ℕ) (hr : 128 ≤ (R:ℝ)) (he : (2:ℝ)^550 ≤ (R:ℝ)^10) :
+    rateScale * totalTen R + rateScale * geom 7 (99/100) ≤
+      25 * (2:ℝ)^365 * (R:ℝ)^10 := by
   have hu : 0 ≤ slope := by unfold slope rateScale; positivity
   have hx : (R:ℝ)+1 ≤ (129/128)*(R:ℝ) := by linarith only [hr]
   calc
-    _ = slope * ((R:ℝ)+1)^12 + fixedCost := by
-      unfold slope fixedCost total price
+    _ = slope * ((R:ℝ)+1)^10 + fixedCost := by
+      unfold slope fixedCost totalTen priceTen
       ring
-    _ ≤ slope * ((129/128)*(R:ℝ))^12 + (R:ℝ)^12 :=
-      add_le_add (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hx 12) hu)
+    _ ≤ slope * ((129/128)*(R:ℝ))^10 + (R:ℝ)^10 :=
+      add_le_add (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hx 10) hu)
         (scalar_bounds.1.trans he)
-    _ = (slope * (129/128)^12 + 1) * (R:ℝ)^12 := by rw [mul_pow]; ring
+    _ = (slope * (129/128)^10 + 1) * (R:ℝ)^10 := by rw [mul_pow]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_right scalar_bounds.2 (by positivity)
 
-private theorem convert_cost (n d : ℕ) (hn : 7 ≤ n) (hl : 550 ≤ n*12)
-    (he : 382 + n*12 = d*7) :
-    rateScale * total (2^n) + rateScale * geom 9 (99/100) ≤
-      25 * (((2^d:ℕ):ℝ))^7 := by
+private theorem convert_cost (n d : ℕ) (hn : 7 ≤ n) (hl : 550 ≤ n*10)
+    (he : 365 + n*10 = d*5) :
+    rateScale * totalTen (2^n) + rateScale * geom 7 (99/100) ≤
+      25 * (((2^d:ℕ):ℝ))^5 := by
   have h : (1:ℝ) ≤ 2 := by norm_num
   have hr : 128 ≤ (((2^n:ℕ):ℝ)) := by
     rw [Nat.cast_pow, Nat.cast_ofNat]
     exact (show (128:ℝ) ≤ 2^7 by norm_num).trans (pow_le_pow_right₀ h hn)
-  have hp : (2:ℝ)^550 ≤ (((2^n:ℕ):ℝ))^12 := by
+  have hp : (2:ℝ)^550 ≤ (((2^n:ℕ):ℝ))^10 := by
     rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul]
     exact pow_le_pow_right₀ h hl
   refine (separated _ hr hp).trans_eq ?_
-  rw [Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) n 12,
-    ← pow_mul (2:ℝ) d 7, mul_assoc, ← pow_add, he]
+  rw [Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) n 10,
+    ← pow_mul (2:ℝ) d 5, mul_assoc, ← pow_add, he]
 
-theorem seventh_budget : rateScale * total (2^258197) + rateScale * geom 9 (99/100) ≤
-    25 * (((2^442678:ℕ):ℝ))^7 :=
-  convert_cost 258197 442678 (by decide) (by decide) (by decide)
+theorem fifth_budget : rateScale * totalTen (2^3498) + rateScale * geom 7 (99/100) ≤
+    25 * (((2^7069:ℕ):ℝ))^5 :=
+  convert_cost 3498 7069 (by decide) (by decide) (by decide)
 
 private theorem lower_power {a b k : ℕ} (h : a ≤ 2^b) (h' : b ≤ k) : a ≤ 2^k :=
   h.trans (Nat.pow_le_pow_right (by decide) h')
@@ -181,10 +185,10 @@ private theorem lower_power {a b k : ℕ} (h : a ≤ 2^b) (h' : b ≤ k) : a ≤
 theorem main : 0 < bound ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha, he⟩ := histogram
-  obtain ⟨hb, hg⟩ := geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd : 500 ≤ (2:ℕ)^442678 := lower_power (b := 9) (by decide) (by decide)
-  refine ⟨floorAt_pos (digits start), from_seventh hd ha hb he hg ?_⟩
-  exact seventh_budget
+  obtain ⟨hb, hg⟩ := geom_bound 7 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  have hd : 500 ≤ (2:ℕ)^7069 := lower_power (b := 9) (by decide) (by decide)
+  refine ⟨floorAt_pos (digits start), from_fifth hd ha hb he hg ?_⟩
+  exact fifth_budget
 
 /-- Perform all exponent transport while the block counts are variables. -/
 private theorem blocks (a b k i j m n : ℕ)
@@ -197,8 +201,8 @@ private theorem blocks (a b k i j m n : ℕ)
     pow_mul (2:ℕ) a k, pow_mul (10:ℕ) b k, mul_left_comm 31]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left hu k) hv
 
-private theorem binary_to_decimal : 31*(2:ℕ)^442678 ≤ 10^133261 :=
-  blocks 2621 789 168 2350 709 442678 133261
+private theorem binary_to_decimal : 31*(2:ℕ)^7069 ≤ 10^2130 :=
+  blocks 93 28 76 1 2 7069 2130
     (by decide) (by decide) (by decide) (by decide)
 
 private theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
@@ -206,7 +210,7 @@ private theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
   unfold digits
   omega
 
-theorem digits_le : digits start ≤ 2*10^133261 :=
+theorem digits_le : digits start ≤ 2*10^2130 :=
   digit_estimate binary_to_decimal (lower_power (b := 5) (by decide) (by decide))
 
 private theorem floor_decimal {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
@@ -243,11 +247,11 @@ private theorem decimal_of_digits (n : ℕ) (q : ℕ) (hq : q ≤ 2*10^n)
   exact ⟨δ, (floor_decimal hn hq).trans_le hl, hu, ht⟩
 
 theorem decimal :
-    ∃ δ : ℝ, decimalFloor 133261 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  decimal_of_digits 133261 (digits start) digits_le main.2
+    ∃ δ : ℝ, decimalFloor 2130 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 2130 (digits start) digits_le main.2
 
 #print axioms histogram
-#print axioms seventh_budget
+#print axioms fifth_budget
 #print axioms CollatzDeltaOne.Positive.Trimmed.Optimized.main
 #print axioms decimal
 

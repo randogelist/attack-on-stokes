@@ -226,12 +226,13 @@ private theorem charge_total (h : ℕ) (z : Res h) (t j n : ℕ) :
     exact mul_le_mul_of_nonneg_right (charge_mean b) (by positivity)
 
 
-private theorem many_units (h : ℕ) (z : Res h) (t j n : ℕ)
-    (S : Finset (Word (2*n))) (hs : ∀ w ∈ S, 984 ≤ totalUnits h z t j w) :
-    (∑ w ∈ S, prodDamp h z t j w) ≤ 4^n * theta^984 := by
+theorem many_units_at (J h : ℕ) (z : Res h) (t j n : ℕ)
+    (S : Finset (Word (2*n))) (hs : ∀ w ∈ S, J ≤ totalUnits h z t j w) :
+    (∑ w ∈ S, prodDamp h z t j w) ≤ 4^n * ((96205:ℝ)/100000)^J := by
+  change _ ≤ 4^n * theta^J
   have hp : 0 < theta := by norm_num [theta]
   have hi : 1 ≤ theta⁻¹ := (one_le_inv₀ hp).mpr (by norm_num [theta])
-  rw [← div_le_iff₀ (pow_pos hp 984),div_eq_mul_inv,← inv_pow,sum_mul]
+  rw [← div_le_iff₀ (pow_pos hp J),div_eq_mul_inv,← inv_pow,sum_mul]
   refine le_trans ?_ (charge_total h z t j n)
   unfold pathSum
   refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (subset_univ S)
@@ -242,6 +243,7 @@ private theorem many_units (h : ℕ) (z : Res h) (t j n : ℕ)
   unfold charge
   rw [prod_mul_distrib,product_units]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hi (hs w hw)) (prodDamp_nonneg _ _ _ _ _)
+
 private def eps : ℝ := 1 / (16 * 20^12 * 5922)
 
 private theorem early_small {i : ℕ} (hi : 2^4294 ≤ i) :
@@ -330,7 +332,7 @@ theorem attenuation :
       (fun _ h' => le_of_not_gt (mem_filter.mp h').2)).trans
         (mul_le_mul_of_nonneg_left Trimmed.Optimized.quota (by positivity))
   have hb : (∑ w ∈ U.filter (fun w => ¬ q w), F w) ≤ 4^n * (1 / (8 * 20^12)) :=
-    (many_units h z t j n _
+    (many_units_at 984 h z t j n _
       (fun _ h' => le_of_not_gt (mem_filter.mp h').2)).trans
         (mul_le_mul_of_nonneg_left quota_outer (by positivity))
   have hf : (∑ w ∈ U.filter q, F w) ≤ 1 / (8 * 20^12) * 4^n := by
