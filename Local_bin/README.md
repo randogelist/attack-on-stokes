@@ -1,6 +1,6 @@
 # Local_bin
 
-Research sources and their original verification records, collected on 28 December 2026.
+Research sources and their original verification records, collected since 28 December 2026.
 Each project has its own dependencies. Some modules share names across projects.
 Keep their build directories and Lean search paths separate.
 
@@ -17,6 +17,7 @@ package's imports and downstream assumptions unchanged.
 | [Satake blocks](SatakeBlocks/Results.md) | Optimal block widths for power sums of finite complex tuples. The widths are n−1 under unit product, ⌊n/2⌋ under reciprocal pairing and n for recovery at every starting index in positive rank. | [Four project checks](SatakeBlocks/ProjectRecovery.log) used cached Lean 4.33.0 imports. The [fourteen Mathlib checks](SatakeBlocks/Optimal.log) used Lean 4.33.1. The global automorphic estimate remains open. |
 | [Dimension and domain extensions](DimensionDomainBatch/README.md) | Rectangular spectral gap, mixed low-frequency obstruction, unforced shear solutions, high-dimensional estimates and conditional fixed-law transfer. | [32 recorded results](DimensionDomainBatch/verification.json) on Lean 4.33.0, including two separate Ising and QQRH companions. The [16 research targets](DimensionDomainBatch/batch.json) extend beyond these results. |
 | [Peng autocorrelation](PengAutocorrelation/README.md) | A cubic autocorrelation bound with constant 324761/1000000, plus restricted cases of the 2.002927 bound. | [52 modules](PengAutocorrelation/checks/modules.txt) on Lean 4.33.1. The [general theorem](PengAutocorrelation/checks/audit.txt) takes `ScalarTest` as a premise. The proof uses a different argument from [Peng 2.00069](../Peng/README.md). |
+| [Collatz positive density](CollatzDeltaOne/DensityOptimization/README.md) | Explicit lower bound for the natural density of positive starts reaching 1, with $T=2^{5694}$. | [34 modules checked](CollatzDeltaOne/DensityOptimization/Lean-check-34.txt) on Leaner-02 against `2c3f98d389c2`. The [larger interval estimate](CollatzDeltaOne/DensityOptimization/RidgeRecords.lean#L179) requires an additional construction. |
 | [Collatz](Collatz/README.md) | Two reductions using valuation averages, logarithmic density and adaptive endpoint limits. | [Valuation results](Collatz/Valuation/run-logs/RESULT.txt) on Lean 4.34.0 and [endpoint audit](Collatz/EndpointLimits/runtime_logs/Audit_build.log) on Lean 4.33.0. The conclusions about Collatz require additional hypotheses. |
 | [ζ(5) manuscript chain](Zeta5Chain/README.md) | A rational approximation bound with exponent 25687 and a conditional irrationality theorem. | [Six explicit mathematical inputs](Zeta5Chain/verification/result.json) remain in the [theorem statements](Zeta5Chain/MAIN_CHAIN.lean#L44). The main and native replays used Lean 4.33.0. |
 | [Simplified proof libraries](SimplifiedEndpoints/README.md) | Shared lemmas and shorter proofs across zeta values, Collatz, Ising and QQRH. | [Six comparisons](SimplifiedEndpoints/verify/) on Lean 4.33.0 report 884 matching declarations and 334 definition bodies against the recorded baselines. |

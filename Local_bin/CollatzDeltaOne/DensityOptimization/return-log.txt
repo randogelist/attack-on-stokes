@@ -1,0 +1,12 @@
+midpoint 3617298028384901: min prefix 239, suffix 332, total 571, marks 7
+midpoint 3388028803505917: min prefix 297, suffix 313, total 610, marks 7
+inverse nodes with 0 marks: 359
+inverse nodes with 1 marks: 32220
+inverse nodes with 2 marks: 1279950
+inverse nodes with 3 marks: 38017300
+inverse nodes with 4 marks: 12531424
+forward nodes with 0 marks: 355
+forward nodes with 1 marks: 62835
+forward nodes with 2 marks: 7393585
+forward nodes with 3 marks: 650635480
+distinct midpoints 12531424, matches before length test 2, possible returns 0

@@ -1,0 +1,10 @@
+gap <= 11253 fits block 34743 so marks <= 531
+gap <= 1188 fits block 1671 so marks <= 9
+gap <= 361 fits block 630 so marks <= 7
+scaled source mass > 4.4886870670 (display rounded)
+coefficient of 2^-54590 from harmonic estimate: 45.018684036
+45 * 2^-54590 = 2.66531913392647E-16432
+3 * 2^-54604 = 1.08452113196878E-16437
+internal cutoff exponent U = 246592
+internal depth exponent = 493253
+PASS: arithmetic only, separate from the modular check and Lean.

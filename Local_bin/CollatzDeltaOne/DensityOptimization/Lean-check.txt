@@ -1,0 +1,103 @@
+2026-12-30T22:13:32+01:00
+All targets up-to-date (8780 jobs).
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+
+Checking CollatzDeltaOne/Positive/SharpScale.lean
+CollatzDeltaOne/Positive/SharpScale.lean:85:6: warning: exponent 246592 exceeds the threshold 1100, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+CollatzDeltaOne/Positive/SharpScale.lean:95:17: warning: exponent 246592 exceeds the threshold 1100, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+CollatzDeltaOne/Positive/SharpScale.lean:148:82: warning: exponent 246592 exceeds the threshold 1100, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CollatzDeltaOne.Positive.Sharp.cutoff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SharpScale
+
+Checking CollatzDeltaOne/Positive/SharpPrimitive.lean
+'CollatzDeltaOne.Positive.Sharp.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SharpPrimitive
+
+Checking CollatzDeltaOne/Positive/SharpJoint.lean
+PASS SharpJoint
+
+Checking CollatzDeltaOne/Positive/SharpRate.lean
+PASS SharpRate
+
+Checking CollatzDeltaOne/Positive/SharpBound.lean
+CollatzDeltaOne/Positive/SharpBound.lean:62:6: warning: exponent 493253 exceeds the threshold 600, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CollatzDeltaOne.Positive.Sharp.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SharpBound
+
+Checking CollatzDeltaOne/Positive/SharpOrdinary.lean
+'CollatzDeltaOne.Positive.Sharp.ordinary_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.ordinary_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.positive_prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS SharpOrdinary
+
+Checking CollatzDeltaOne/Positive/LadderScale.lean
+'CollatzDeltaOne.Positive.Sharp.Ladder.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LadderScale
+
+Checking CollatzDeltaOne/Positive/LadderStep.lean
+'CollatzDeltaOne.Positive.Sharp.Ladder.raise_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LadderStep
+
+Checking CollatzDeltaOne/Positive/LadderCert.lean
+'CollatzDeltaOne.Positive.Sharp.Ladder.order12' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LadderCert
+
+Checking CollatzDeltaOne/Positive/LadderBound.lean
+CollatzDeltaOne/Positive/LadderBound.lean:35:6: warning: exponent 258780 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CollatzDeltaOne.Positive.Sharp.Ladder.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.Ladder.ordinary_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.Ladder.ordinary_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Positive.Sharp.Ladder.positive_prefix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS LadderBound
+
+Checking CollatzDeltaOne/Positive/IntervalLimit.lean
+'CollatzDeltaOne.IntervalLimit.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.IntervalLimit.improved_of_two_band_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS IntervalLimit
+
+Checking CollatzDeltaOne/Positive/HarmonicLimit.lean
+'CollatzDeltaOne.HarmonicLimit.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.HarmonicLimit.improved_of_harmonic_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.HarmonicLimit.improved_of_odd_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS HarmonicLimit
+
+Checking CollatzDeltaOne/Positive/RidgePrice.lean
+'CollatzDeltaOne.Ridge.opening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.source_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgePrice
+
+Checking CollatzDeltaOne/Positive/RidgeGap.lean
+CollatzDeltaOne/Positive/RidgeGap.lean:102:2: warning: exponent 6881 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+CollatzDeltaOne/Positive/RidgeGap.lean:106:2: warning: exponent 531 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CollatzDeltaOne.Ridge.block_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.cut_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.endpoint_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgeGap
+
+Checking CollatzDeltaOne/Positive/RidgeAssembly.lean
+'CollatzDeltaOne.Ridge.improved_of_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.improved_of_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgeAssembly
+
+Checking CollatzDeltaOne/Positive/RidgeShort.lean
+'CollatzDeltaOne.Ridge.short_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.history_eq' depends on axioms: [propext]
+'CollatzDeltaOne.Ridge.history_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgeShort
+
+Checking CollatzDeltaOne/Positive/RidgePrune.lean
+'CollatzDeltaOne.Ridge.prune_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgePrune
+
+Checking CollatzDeltaOne/Positive/RidgeRecords.lean
+CollatzDeltaOne/Positive/RidgeRecords.lean:193:2: warning: exponent 54590 exceeds the threshold 1100, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'CollatzDeltaOne.Ridge.Records.filtered_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.Records.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzDeltaOne.Ridge.improved_of_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RidgeRecords
+
+All 18 modules passed.
+2026-12-30T22:14:40+01:00
