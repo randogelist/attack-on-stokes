@@ -1,0 +1,21 @@
+name = "CollatzUniformPrefixBoundPrep"
+defaultTargets = ["CollatzUniformPrefixBound"]
+fixedToolchain = true
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "EndpointLimitsPrefix"
+roots = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass", "NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge"]
+globs = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass", "NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge"]
+
+[[lean_lib]]
+name = "CollatzPrefixCount"
+
+[[lean_lib]]
+name = "CollatzUniformPrefixBound"
+globs = ["CollatzUniformPrefixBound", "CollatzUniformPrefixBound.+"]
