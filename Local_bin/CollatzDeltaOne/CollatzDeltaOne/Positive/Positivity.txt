@@ -1,0 +1,125 @@
+Strict positivity for the fixed ordinary Collatz basin
+
+Claim. There exists a real delta with 0 < delta <= 1 such that
+the fraction of positive integers through X reaching 1 under the
+ordinary Collatz map tends to delta. This argument uses the existing
+density_limit and joint_of_primitive results. It does not assume either
+RowBound or RankComparison. The statements below describe the paper
+proof. A Lean work result and certification are separate.
+
+1. Finite inverse sums
+
+Use the shortcut H(x)=x/2 on even x and (3x+1)/2 on odd x.
+For a forward parity word w of length t and weight h, put
+B=offset w, so that 2^t H^t(x)=3^h x+B on that word. Write
+
+    p(w,y) = (3^h/2^t) 1_{2^t y = B mod 3^h},
+    W_t(y) = sum_{w of length t} p(w,y).
+
+These definitions make sense on all nonnegative y. For y>0 the
+congruence is sufficient for the word to occur. Read it backwards.
+If w has first forward bit e and tail v, then B=2B(v)+3^wt(v)e.
+Reduction modulo 3^wt(v) and cancellation of 2 give legality of v.
+Its positive initial point x admits the predecessor 2x if e=0.
+For e=1 the extra digit says 2x=1 mod 3, giving a positive odd
+predecessor (2x-1)/3. The affine identity determines the initial
+point uniquely. Thus W_t(y)=Inverse.atNode t y for positive y.
+Distinct legal words have distinct initial points, since the forward
+map determines every bit. For inverse concatenation u followed by v
+the weights multiply, evaluating v at the initial point of u.
+
+Use the uniform average over the residues modulo 3^q, including
+zero. For q>=t each word has average 2^(-t), by coprimality.
+Write ||f||_1 for the mean absolute value over any complete period.
+
+2. Signed discrepancy
+
+Fix h and D=3^h. Write F for the frequencies of B modulo 3D
+among words of length t and weight h. Put v=2^t y-2D modulo 3D.
+After appending one inverse move, the doubling branch always
+contributes half of the old weight, and the odd branch contributes
+3/2 of it precisely at residue v. Therefore the contribution of
+weight h to W_(t+1)-W_t is
+
+    D/2^(t+1) [2F(v)-F(v+D)-F(v+2D)].
+
+This identity also holds for y=0 by the congruence calculation.
+Averaging absolute values over 3^(t+1) and using the permutation
+y -> 2^t y-2D on each smaller period shows
+
+    d_t = ||W_(t+1)-W_t||_1 <= err(t)/(6*2^t) <= C/(6t^3),   t>=1.
+
+The final bound is Joint 3 from primitive_decay 6. Only existence
+of a finite nonnegative C is needed.
+
+3. Restricted prefixes and a counting estimate
+
+Retain inverse words whose every initial segment of j inverse moves
+has at most 9j/16+32 odd bits. Call their operator K_n. For y>0,
+K_n f(y) sums p(u,y) f(x) over these words, with x the initial
+point of u in forward order. Under the uniform law on words the
+potential (5/4)^h/(225/199)^j has mean (199/200)^j at time j.
+Since (225/199)^16 < (5/4)^9, it exceeds (5/4)^32>1000 at
+any violation. The union bound over j>=1 loses at most 199/1000.
+In particular at least half the words survive. The same calculation
+without the slack bounds the fraction with 16h>9j by (199/200)^j.
+
+For a surviving word, 3^h <= 3^32(15/8)^n by 3^9 < (15/8)^16.
+The offset recurrence in section 1 gives
+B/2^n <= (3^32/2) sum_{j=0}^{n-1}(15/16)^j <= 8*3^32.
+If 20q<=n then 3^(h+q) <= 3^32 2^n since 3^49 <= 2^80.
+Fix h. The distinct points x lie in an interval of length at most
+8*3^32*2^n/3^h. Within a residue modulo 3^q their count is at most
+one plus this length divided by 3^q. Multiplying by the weight
+3^h/2^n and using the last digit inequality gives at most
+9*3^32/3^q per residue. Summing over h proves, for f of period 3^q,
+
+    |K_n f(y)| <= 9*3^32 (n+1) ||f||_1.
+
+4. One summable loss
+
+Set m=floor(n/80), j=floor((n+1)/80). Let G_n be the word sum of
+length n+m with the tests on the first n inverse bits only. It has
+period 3^(n+m), mean at least 1/2, and G_n<=W_(n+m). At y>0 it
+equals K_n W_m. First change the free suffix from m to 1+j.
+The cost in section 3 is at most 9*3^32 (n+1)(d_m+d_(m+1))
+because j=m or m+1 and 20(m+2)<=n for n>=160.
+
+Next impose the additional test at n+1. A rejected path passed at
+a=n-m and failed at n+1. The intervening b=m+1 bits must have
+more than 9b/16 odd moves. Keep just survival through a and this
+high-count event on the following b bits. The j final bits are free.
+The resulting loss is at most K_a applied to the unrestricted sum
+on b+j bits with the high-count event. That sum is nonnegative,
+has period 3^(b+j), and has mean at most (199/200)^b by counting
+words. Now 20(b+j)<=a for n>=160. Combining the estimates,
+
+    G_n(y)-G_(n+1)(y)
+    <= 9*3^32 (n+1) [C/(3m^3)+(199/200)^(m+1)].
+
+This extends to zero by periodicity, shifting to any positive common
+multiple of the two periods. The right side is summable because m
+grows linearly with n. Choose N>=160 with remaining sum below 1/4.
+Some residue has G_N >= 1/2. Every positive y in that same residue
+modulo 3^q, q=N+floor(N/80), satisfies W_(n+floor(n/80))(y)>=1/4
+for all n>=N by telescoping at y.
+
+5. Return to the fixed target
+
+The sequence z_0=5, z_(k+1)=4z_k+1 satisfies H^(2k+2)(z_k)=4.
+Indeed H^2(5)=4 and H^3(4z+1)=H(z) for odd z. Its first 3^q
+terms cover every class modulo 3^q. To see the induction, cubing
+gives 4^(3^q)=1+3^(q+1)(1+3c) with c a nonnegative integer.
+Thus z_(k+3^q)=z_k+3^q modulo 3^(q+1), giving all three lifts.
+Choose the representative y at some depth s<=2*3^q. The exact
+inverse cut formula and nonnegative weights give, along the above
+unbounded times t,
+
+    4 mass(s+t) >= weight(s+t) >= factor(s,y) W_t(y)
+                 >= 2^(-s)/4.
+
+By density_limit, mass tends to A and the ordinary basin fraction
+tends to A/drift with drift=log(4/3)/2>0. Hence delta=A/drift
+is at least 2^(-2*3^q)/(16 drift)>0. This proof supplies no bound
+on N on the scale required by CollatzDeltaOne.lower. In particular
+it neither asserts density one nor certifies the numerical bound.

@@ -1,0 +1,274 @@
+A finite constructive proof of CollatzDeltaOne.RowBound
+======================================================
+
+Scope. This is a paper derivation for the definitions in
+Local_bin/CollatzDeltaOne/CollatzDeltaOne/Spine at
+randogelist/attack-on-stokes commit 01019669b92532c024f1661a1e9b2dd5711448df.
+It proves RowBound directly. It makes no claim about WindowCount,
+RankComparison or Lean verification. All the counting below is finite.
+
+1. Reduction to a congruence with freely chosen times
+
+Write Q = 2^40, ell = 2^34, L = 3^ell, D = 2QL, s = 3^Q.
+The shortcut H sends even z to z/2 and odd z to (3z+1)/2.
+Its inverse operations on positive integers are E(y) = 2y and
+O(y) = (2y-1)/3 when the latter is integral. In that case O(y) is
+positive and odd. A unit below means an integer prime to 3.
+
+From any positive unit y choose e in {1,2} with 2^e y = 1 mod 3.
+If 2^e y = 1 mod 9, increase e by 2. Thus e <= 4 and
+2^e y belongs to {4,7} mod 9. Applying e-1 copies of E and then O
+gives the positive unit (2^e y-1)/3 with one odd inverse step.
+Starting at 4 repeat this Q(ell+1) times. Write y for the result
+and P for the number of steps. We have P <= 4Q(ell+1) < L,
+since 4Q(ell+1) < 2^77 < 3^ell. Put D' = D-P and r = Q/2.
+
+For each w in [0,s), it now suffices to find strictly decreasing
+integers h_0 > ... > h_(r-1) >= 0 with h_0 < D' such that
+
+  sum_{i=0}^{r-1} 3^i 2^(h_i) = 2^(D') y - 3^r w   mod 3^(r+Q).    (1)
+
+Indeed take the odd inverse steps from y at times t_i = D'-h_i,
+numbering steps from 1, using E at all other times. If the first j
+steps have included exactly a applications of O, the current z satisfies
+
+  3^a z = 2^j y - sum_{i<a} 3^i 2^(j-t_i).
+
+To justify legality inductively, at time j=t_a-1 reduce (1) modulo
+3^(a+1). The terms after i=a disappear. Substitution of the identity
+gives 3^a 2^(h_a) (2z-1) = 0 mod 3^(a+1), hence 3 divides 2z-1.
+This permits O, and the identity propagates at both kinds of steps.
+At j=D' it implies z = w mod 3^Q. The final z belongs to the layer
+of 4 at depth D since each step is a genuine inverse operation,
+and each increases its input by a factor at most 2. Its forward
+orbit has exactly Q(ell+1)+r odd departures. Thus its factor is at
+least (3L)^Q/2^D >= (2L)^Q/4^(QL) = weight. All factors are
+nonnegative, so rowMass w >= weight. Since
+2s^2-(3s-1) = (s-1)(2s-1) >= 0, this proves RowBound once (1) holds.
+
+We will solve (1) for every unit on its right side. We use groups of
+nearby exponents whose combined variation leaves a long initial string
+of ternary digits unchanged. Independent groups then supply all possible
+values on the next block of digits. Additional individual exponents
+supply the first r digits.
+
+2. A family with equal low power sums and many higher power sums
+
+Set
+  d = 128, g = 512, n = gd = 65536, R = 8192, C = 65536,
+  U = dR-2C = 917504, H0 = (g+d)R+5 = 5242885,
+  b = 2^26, B = 20b = 1342177280.
+
+For 0 <= j < g and 0 <= a < d put i=(g-1-j)d+a. Independently
+choose integers u_{j,a} in [0,3^U) and define
+
+  Y_{j,a} = (d-a)3^(dR) + (3a+1) + 3^C u_{j,a},
+  x_i = 3^(jR) Y_{j,a},
+  P_k(x) = sum_{i<n} 3^i x_i^k.
+
+The last two summands of Y together are strictly between 0 and
+3^(dR), so Y decreases strictly with a. Across adjacent groups the
+factor 3^R exceeds d+1, so x_i decreases strictly with i. In particular
+0 < x_i < 3^H0. For 1 <= k <= 255 we have
+
+  0 <= P_k < 3^(n+k H0) <= 3^B
+
+since sum_{i<n} 3^i < 3^n and n+255 H0 = 1337001211 < B.
+
+Claim. The list P_d,...,P_(2d-1) determines every u_{j,a}.
+
+Suppose two different arrays gave the same list. Take the smallest j
+with different rows. In each equation for P_k cancel the equal rows
+of smaller index and divide by 3^((g-1-j)d+k jR). Each term of a
+later row j' is divisible after division by 3^((j'-j)(kR-d)), hence
+vanishes modulo 3^(dR-d). Writing Y_a and Z_a for the two values in
+row j, we obtain
+
+  sum_{a<d} 3^a (Y_a^k-Z_a^k) = 0 mod 3^(dR-d),   d <= k < 2d.
+
+Set A_{k,a} = 3^a sum_{l=0}^{k-1} Y_a^l Z_a^(k-1-l), a square matrix.
+With Delta the column of differences of the two u rows, this is
+3^C A Delta = 0 mod 3^(dR-d). Modulo 3^C, A has entries
+3^a k (3a+1)^(k-1). The determinant of this latter matrix is, up to sign,
+
+  (product_{a<d} 3^a (3a+1)^(d-1)) (product_{k=d}^{2d-1} k)
+      (product_{0<=a<a'<d} 3(a'-a)).
+
+This follows by factoring the rows and columns and using the Vandermonde
+identity. The exponent of 3 dividing the determinant is at most
+8128 + 5*128 + 5*8128 = 49408 < C-d. Indeed k <= 255 and
+3(a'-a) <= 381 are both less than 3^6. The determinant of A is
+congruent to this nonzero determinant mod 3^C and therefore has the
+same exponent of 3. Multiplication by the adjugate shows that every
+component of Delta is divisible by 3^(dR-d-C-49408), hence by 3^U.
+The range of the entries forces Delta = 0. This contradiction proves
+the claim.
+
+Now sort the arrays into a tree by successive values P_1,...,P_255.
+There are 3^(nU) distinct leaves by the claim. The first 127 levels
+have at most 3^W possible paths, where
+
+  W = 127n + (127*128/2)H0 = 42622492352.
+  W + 128*(2b) = 59802361536 < 60129542144 = nU.
+
+If every node at every remaining step had at most 3^(2b) children,
+the number of leaves would be too small. Hence there is a k with
+128 <= k <= 255 and a family of arrays with identical P_1,...,P_(k-1)
+and more than 3^(2b) distinct values of P_k. Keep one array for each
+such value. Denote the set of its P_k values by A0, contained in [0,3^B).
+
+3. A set of variable digits with a finite covering property
+
+Among residue classes modulo 3^v, for 0 <= v <= B, choose one maximizing
+3^v times the 32nd power of its population in A0. Write A1 for the
+elements of A0 in that class. Comparing with the class at v=0 gives
+
+  |A1|^32 >= |A0|^32 / 3^B > 3^(64b-B) = 3^(44b).
+
+Since |A1| <= 3^(B-v), we have v+b <= B. Fix p0 in A1, and define
+the set A of integers (p-p0)/3^v for p in A1, each with its associated
+array. In particular 0 belongs to A. For any j up to b, every residue
+class modulo 3^j in A has relative population at most 3^(-j/32).
+Indeed its inverse image lies in one residue class modulo 3^(v+j)
+in A0. This follows directly by comparing its score with the maximum.
+
+We claim that one can fix 256 unit multipliers lambda_l modulo 3^b
+so that the sums
+
+  sum_{l<256} lambda_l a_l,    a_l in A independently,                (2)
+
+cover every residue modulo 3^b. To see this, first take 128 independent
+uniform random unit multipliers and two independent uniform input
+vectors a,a' from A^128. For 0 <= j <= b the probability that all
+128 differences are divisible by 3^j is at most 3^(-4j), by conditioning
+on a' and using the preceding population bound separately for each
+coordinate. If j < b is the largest such integer, fix the two vectors,
+pick a difference with exact exponent j and fix every multiplier except
+its own. Its product with that multiplier is uniform on the 2*3^(b-j-1)
+residues of exact exponent j modulo 3^b. Thus the probability that the
+two weighted sums coincide is at most 1/(2*3^(b-j-1)) in this case.
+The total collision probability, averaged over the multipliers, is at most
+
+  3^(-4b) + (3/2) 3^(-b) sum_{j=0}^{b-1} 3^(-3j)
+    <= 3^(-b) (3^(-3b) + (3/2)*(27/26)) < 2*3^(-b).
+
+Some fixed multipliers therefore give collision probability below
+2*3^(-b). For these multipliers the collision probability is the sum
+of squares of the output probabilities, at least the reciprocal of the
+support size by Cauchy-Schwarz. This support occupies more than half
+of the residue ring. Its sum with itself is the entire ring, since the
+support intersects each translate of its negative. Repeating the list
+of 128 multipliers twice proves (2). All multipliers can thus be fixed
+before the desired residue is known.
+
+4. Converting the moment family into a controllable ternary block
+
+For a nonzero integer z let v3(z) be the exponent of 3 dividing it.
+For every m >= 1,
+
+  Z_m = 4^(3^(m-1)) = 1 + 3^m c_m,   3 does not divide c_m.
+
+This holds at m=1, and cubing gives
+c_(m+1) = c_m + 3^m c_m^2 + 3^(2m-1)c_m^3, a unit. Consequently
+2 has order 2*3^(h-1) modulo 3^h for every h >= 1. Its order is even
+modulo 3, divides 2*3^(h-1), and for h>=2 does not divide 2*3^(h-2).
+Its powers therefore cover every unit modulo 3^h.
+
+Use the k from section 2 and put p=v3(k!), u=k!/3^p. In particular
+0 <= p <= 255, for instance by summing floor(k/3^j) for j>=1.
+For a in A write x(a) for its associated array and
+
+  F_m(a) = sum_{l<n} 3^l Z_m^(x_l(a)).
+
+For m >= B, expand by the binomial theorem and multiply by k!.
+Every term of degree above k in 3^m vanishes modulo 3^((k+1)m).
+For degree j <= k, the polynomial k! binom(X,j) has integer
+coefficients, degree j and leading coefficient k!/j!. Its weighted
+sum agrees on any two arrays for j<k, including the constant sums.
+For j=k the difference of the weighted sums is exactly the difference
+of their P_k values. It follows that
+
+  k! (F_m(a)-F_m(0)) = 3^(km+v) c_m^k a   mod 3^((k+1)m).
+
+Since m >= B >= v+b, division by 3^p and inversion of the unit u
+gives, with rho_m = c_m^k / u in the units mod 3^b,
+
+  F_m(a)-F_m(0) = 3^(km+v-p) rho_m a    mod 3^(km+v-p+b).          (3)
+
+Here and below any representative of a multiplier modulo 3^b is valid
+when scaled by the indicated power of 3. The congruence involves only
+ordinary integers.
+
+5. Placing the groups in the list of decreasing exponents
+
+Let N = 2^14 and J = 2^25, so NJ = r and Nb = Q. Partition the r
+indices into N intervals [qJ,(q+1)J), 0 <= q < N. Reserve index qJ
+of each interval for a free exponent. Interval q will control the
+b digits of (1) starting at position T = r + qb. In this interval,
+after the reserved index, insert 256 disjoint consecutive groups of n
+indices, leaving empty positions as needed. For each group choose
+the first available start i satisfying
+
+  i = T-v+p  mod k.
+
+This skips at most k-1 indices each time. There is room because
+1+256(n+256) = 16842753 < J. For this group set
+
+  m = (T-v+p-i)/k.
+
+This integer satisfies m >= B and m+H0 < ell. In fact i < (q+1)J,
+b >= J, 0 <= v <= B, 128 <= k <= 255, and T < r+Q. Hence
+
+  m >= (r-J-B)/255 > 2150000000 > B,
+  m+H0 <= (r+Q+255)/128 + H0 < 12890144775 < ell.
+
+For each group define h_{i+l}, 0 <= l < n, by
+
+  f_i = 4L(r-1-i),
+  h_{i+l} = f_i + e + 2*3^(m-1) x_l(a).                            (4)
+
+The parameter a varies independently over A. The parameter e is fixed
+once per group, before choosing a. By (3), the variation of the sum
+of 3^(i+l) 2^h_(i+l) over this group relative to a=0 is
+
+  3^T 2^(f_i+e) rho_m a   mod 3^(T+b).
+
+Choose 0 <= e < 2*3^(b-1) so that 2^(f_i+e) rho_m equals the
+corresponding multiplier lambda of (2) mod 3^b. This is possible by
+the order calculation. Consequently the 256 groups of the interval
+together can change its contribution by any multiple of 3^T mod 3^(T+b),
+always preserving all digits below T.
+
+At each reserved index i use h_i = f_i + e_i with 0 <= e_i < 2L,
+where e_i is chosen below. At every remaining unused index put h_i=f_i.
+These exponents are strictly decreasing for all allowed choices. Within
+a group this follows from x_l decreasing. At every run of indices
+consisting of a group or a single index, the exponents are in
+[f_i,f_i+2L) for its start i. Indeed the extra term 2*3^(m-1)x_l
+is less than L since m+H0<ell, and the group offset e is less than L.
+The next run starts with f at least 4L smaller. Also h_(r-1) >= 0 and
+h_0 < 4L(r-1)+2L = D-2L < D'. Thus they obey the time constraints.
+
+6. Choosing the free exponents and the blocks
+
+Start with a=0 for all groups. Write V for the right side of (1)
+minus the sum of all nonreserved contributions with this choice.
+Since index 0 is reserved, V is a unit. The reserved terms have the
+form 3^(qJ) 2^(f_(qJ)+e_(qJ)). They can match V modulo 3^r.
+
+More explicitly, let V_0=V. For q from 0 to N-1 start with a unit V_q.
+Choose e_(qJ) such that
+
+  2^(f_(qJ)+e_(qJ)) = V_q - 3^J   mod 3^(J+1).
+
+The right side is a unit and 2*3^J <= 2L, so this is allowed.
+Then V_(q+1) = (V_q - 2^(f_(qJ)+e_(qJ)))/3^J is an integer
+congruent to 1 modulo 3. Telescoping shows that the residual after
+all choices is 3^(NJ) V_N, divisible by 3^r.
+
+Keep the reserved exponents fixed. For q from 0 to N-1 the residual
+is now divisible by 3^T with T=r+qb. Choose the 256 group parameters
+of interval q by (2)-(4) to match the residual modulo 3^(T+b).
+The new residual is divisible by 3^(T+b). By induction the final
+residual is divisible by 3^(r+Q), proving (1). Section 1 now yields
+RowBound for every cell.
