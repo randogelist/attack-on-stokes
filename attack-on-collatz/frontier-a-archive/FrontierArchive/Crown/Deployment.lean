@@ -66,7 +66,8 @@ theorem GEOMETRIC_ERROR_TENDSTO_ZERO
   have hQuotient : Tendsto (fun j => X j / p) atTop atTop :=
     (nat_quotient_tendsto_atTop p hp).comp (superdyadic_scale_tendsto X hX0 hrec)
   have h := (hPower.comp hQuotient).const_mul (168 * C / (q - 1))
-  simpa only [geometricError, mul_zero] using h
+  unfold geometricError
+  simpa only [Function.comp_apply, mul_zero] using h
 
 /-- Fixed odd-depth ordinary-counting decay follows from the root-count input.
 No Tao-to-ordinary-counting conversion is used. -/
