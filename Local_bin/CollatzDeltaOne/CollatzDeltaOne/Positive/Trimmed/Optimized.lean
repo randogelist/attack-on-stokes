@@ -15,7 +15,7 @@ namespace CollatzDeltaOne.Positive.Trimmed.Optimized
 open CollatzUniformPrefixBound CollatzDeltaOne.Positive.Effective
 open scoped Real
 set_option autoImplicit false
-set_option maxHeartbeats 4800000
+set_option maxHeartbeats 1400000
 set_option maxRecDepth 8192
 
 open Filter Topology Finset
@@ -125,32 +125,38 @@ private theorem convert_cost (n d : ℕ) (hn : 7 ≤ n) (hl : 550 ≤ n*12)
     rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul]
     exact pow_le_pow_right₀ h hl
   refine (separated _ hr hp).trans_eq ?_
-  simp only [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, mul_assoc, ← pow_add, he]
+  rw [Nat.cast_pow, Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) n 12,
+    ← pow_mul (2:ℝ) d 7, mul_assoc, ← pow_add, he]
 
 theorem seventh_budget : rateScale * total (2^258197) + rateScale * geom 9 (99/100) ≤
     25 * (((2^442678:ℕ):ℝ))^7 :=
   convert_cost 258197 442678 (by decide) (by decide) (by decide)
 
+private theorem lower_power {a b k : ℕ} (h : a ≤ 2^b) (h' : b ≤ k) : a ≤ 2^k :=
+  h.trans (Nat.pow_le_pow_right (by decide) h')
+
 theorem main : 0 < bound ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha, he⟩ := histogram
   obtain ⟨hb, hg⟩ := geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd : 500 ≤ (2:ℕ)^442678 := (show 500 ≤ (2:ℕ)^9 by decide).trans
-    (Nat.pow_le_pow_right (by decide) (by decide))
+  have hd : 500 ≤ (2:ℕ)^442678 := lower_power (b := 9) (by decide) (by decide)
   refine ⟨floorAt_pos (TowardOne.digits start), TowardOne.from_seventh hd ha hb he hg ?_⟩
   exact seventh_budget
 
-/-- Split the bits into blocks so that only small integer comparisons
-must be evaluated in the conversion to a decimal bound. -/
-private theorem binary_to_decimal : 31*(2:ℕ)^442678 ≤ 10^133261 := by
-  have ha : (2:ℕ)^2621 ≤ 10^789 := by decide
-  have hb : 31*(2:ℕ)^2350 ≤ 10^709 := by decide
-  calc
-    31*(2:ℕ)^442678 = (2^2621)^168 * (31*2^2350) := by
-      rw [mul_left_comm (((2:ℕ)^2621)^168) 31, ← pow_mul, ← pow_add]
-    _ ≤ (10^789)^168 * 10^709 :=
-      Nat.mul_le_mul (Nat.pow_le_pow_left ha 168) hb
-    _ = _ := by rw [← pow_mul, ← pow_add]
+/-- Perform all exponent transport while the block counts are variables. -/
+private theorem blocks (a b k i j m n : ℕ)
+    (hu : (2:ℕ)^a ≤ 10^b) (hv : 31*(2:ℕ)^i ≤ 10^j)
+    (hm : a*k+i = m) (hn : b*k+j = n) :
+    31*(2:ℕ)^m ≤ 10^n := by
+  subst m
+  subst n
+  rw [pow_add (2:ℕ) (a*k) i, pow_add (10:ℕ) (b*k) j,
+    pow_mul (2:ℕ) a k, pow_mul (10:ℕ) b k, mul_left_comm 31]
+  exact Nat.mul_le_mul (Nat.pow_le_pow_left hu k) hv
+
+private theorem binary_to_decimal : 31*(2:ℕ)^442678 ≤ 10^133261 :=
+  blocks 2621 789 168 2350 709 442678 133261
+    (by decide) (by decide) (by decide) (by decide)
 
 private theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
     TowardOne.digits (100*a) ≤ 2*b := by
@@ -158,8 +164,7 @@ private theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
   omega
 
 theorem digits_le : TowardOne.digits start ≤ 2*10^133261 :=
-  digit_estimate binary_to_decimal ((show 20 ≤ (2:ℕ)^5 by decide).trans
-    (Nat.pow_le_pow_right (by decide) (by decide)))
+  digit_estimate binary_to_decimal (lower_power (b := 5) (by decide) (by decide))
 
 private theorem floor_decimal {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
     1 / (10:ℝ)^((10:ℕ)^N) < floorAt q := by
@@ -184,14 +189,19 @@ private theorem floor_decimal {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
     _ = (10:ℝ)^(3^(q-1)+1) := (pow_succ _ _).symm
     _ ≤ _ := pow_le_pow_right₀ (by norm_num) hp
 
-/-- A simpler bound using only powers of ten. -/
+/-- The reciprocal of the three-level decimal tower with top exponent n. -/
+def decimalFloor (n : ℕ) : ℝ := 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^n))
+
+private theorem decimal_of_digits (n : ℕ) (q : ℕ) (hq : q ≤ 2*10^n)
+    (h : ∃ δ : ℝ, floorAt q ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ)) :
+    ∃ δ : ℝ, decimalFloor n < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ, hl, hu, ht⟩ := h
+  have hn : 0 < (10:ℕ)^n := by positivity
+  exact ⟨δ, (floor_decimal hn hq).trans_le hl, hu, ht⟩
+
 theorem decimal :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^133261)) < δ ∧ δ ≤ 1 ∧
-      Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨_, δ, h, hδ, ht⟩ := main
-  have hn : 0 < (10:ℕ)^133261 := one_le_pow₀ (by decide : 1 ≤ (10:ℕ))
-  have hs := floor_decimal hn digits_le
-  exact ⟨δ, hs.trans_le h, hδ, ht⟩
+    ∃ δ : ℝ, decimalFloor 133261 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 133261 (TowardOne.digits start) digits_le main.2
 
 #print axioms histogram
 #print axioms seventh_budget
