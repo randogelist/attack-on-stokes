@@ -517,7 +517,6 @@ theorem early_window_decimal :
       (digit_minimum 4417 (by decide)))
     early_window_gain.2
 
-set_option pp.width 180
 #print axioms Early.irregular_card
 #print axioms Early.fast_attenuation
 #print axioms Early.fast_histogram
