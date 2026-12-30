@@ -47,7 +47,9 @@ theorem G_period (n a y : ℕ) (he : y % 3^(clock n) = a % 3^(clock n)) :
   have heq : legal w y ↔ legal w a := by
     unfold legal
     rw [ht]
-  simp only [heq]
+  by_cases hy : legal w y
+  · rw [if_pos (heq.mp hy), if_pos hy]
+  · rw [if_neg (mt heq.mpr hy), if_neg hy]
 
 theorem keep_count (n m : ℕ) :
     (2:ℝ)^(n+m)/2 ≤ ∑ w : Word (n+m), if keep n m w then (1:ℝ) else 0 := by
@@ -89,7 +91,10 @@ theorem mean_class (t h : ℕ) (ht : h ≤ t) (b : ℕ) :
     calc
       _ = ∑ y ∈ range (3^t), g ((2:Res h)^t * y - b) := by
         refine sum_congr rfl fun y _ => ?_
-        simp only [g, he]
+        unfold g
+        by_cases hy : 2^t*y % 3^(h+1) = b % 3^(h+1)
+        · rw [if_pos hy, if_pos ((he y).mpr hy)]
+        · rw [if_neg hy, if_neg (mt (he y).mp hy)]
       _ = _ := by rw [hu]; field_simp <;> ring
 
 theorem trimmed_mean (n m : ℕ) :

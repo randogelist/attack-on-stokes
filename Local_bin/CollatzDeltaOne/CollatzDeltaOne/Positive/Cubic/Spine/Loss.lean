@@ -55,21 +55,30 @@ private theorem extend_keep (n j : ℕ) (f : ∀ t : ℕ, Word t → ℝ) :
       intro w _
       have hkeep (b : Bool) :
           keep n ((1+j)+1) (firstBit (n+(1+j)) (b,w)) ↔ keep n (1+j) w := by
-        rw [keep, ht]
-      by_cases hw : keep n (1+j) w <;> simp only [F, g, hkeep, hw, ↓reduceIte, add_zero]
+        rw [keep]
+        exact iff_of_eq (congrArg (keep n (1+j)) (ht (n+(1+j)) b w))
+      by_cases hw : keep n (1+j) w
+      · simp only [F, g, if_pos ((hkeep false).mpr hw), if_pos ((hkeep true).mpr hw),
+          if_pos hw]
+      · simp only [F, if_neg (mt (hkeep false).mp hw), if_neg (mt (hkeep true).mp hw),
+          if_neg hw, add_zero]
     · refine sum_congr rfl ?_
       intro u _
-      rw [sum_cons j]
+      let H : Word (j+1) → ℝ := fun z =>
+        if survives (Fin.tail u) then f _ (link u z) else 0
+      refine Eq.trans ?_ (sum_cons j H).symm
       refine sum_congr rfl ?_
       intro z _
-      by_cases hu : survives (Fin.tail u) <;> simp only [g, link_head, hu, ↓reduceIte, add_zero]
+      by_cases hu : survives (Fin.tail u)
+      · simp only [H, g, link_head, if_pos hu]
+      · simp only [H, if_neg hu, add_zero]
 
 private theorem lost {a m : ℕ} (u : Word a) (v : Word (m+1))
     (ha : survives (Fin.tail (link u v))) (hb : ¬ survives (link u v)) :
     survives u ∧ 9*(m+1) < 16 * wt v := by
   have ht : Fin.tail (link u v) = link u (Fin.tail v) := by
     rw [link]
-    exact congrArg Prod.snd ((firstBit _).symm_apply_apply (v 0, link u (Fin.tail v)))
+    exact congrArg Prod.snd ((firstBit (a+m)).symm_apply_apply (v 0, link u (Fin.tail v)))
   have hu := link_survives u (Fin.tail v) (by rw [← ht]; exact ha)
   have hc : 16 * wt u ≤ 9 * a + 16 * 32 := by
     cases a with
@@ -129,7 +138,7 @@ theorem loss_bound (a m j y : ℕ) (hy : 0 < y) :
   have ht := pay_triple u v z hy
   by_cases h : survives (Fin.tail (link u v)) ∧ ¬ survives (link u v)
   · obtain ⟨hu,hv⟩ := lost u v h.1 h.2
-    rw [if_pos h.1, if_neg h.2, if_pos hu, if_pos hv, sub_zero, ht]
+    rw [if_pos h.1, if_neg h.2, if_pos hu, if_pos hv, sub_zero, ht] <;> exact le_rfl
   · have hleft : (if survives (Fin.tail (link u v)) then pay (link (link u v) z) y else 0)
           - (if survives (link u v) then pay (link (link u v) z) y else 0) ≤ 0 := by
       apply sub_nonpos.mpr

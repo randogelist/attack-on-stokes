@@ -88,9 +88,14 @@ private theorem credit_child {n : ℕ} (w : Word n) (hw : survives w) (b : Bool)
       apply h
       rw [survives]
       exact ⟨by simpa only [prepend, Fin.tail_cons] using hw, hgood⟩
-    have hl := potential_lower (prepend b w) 32 hbad.le
-    have htwo : (2 : ℝ) ≤ (5/4 : ℝ)^32 := by norm_num
-    linarith only [hl, htwo]
+    -- The barrier stays at 32. Four units of excess already pay the credit.
+    have hs : 9*(n+1) + 16*4 ≤ 16 * wt (prepend b w) :=
+      (Nat.add_le_add (le_refl _) (by decide : 16*4 ≤ (16*32 : ℕ))).trans hbad.le
+    have hl := potential_lower (prepend b w) 4 hs
+    have htwo : (2 : ℝ) ≤ (5/4 : ℝ)^4 := by norm_num
+    apply sub_nonpos.mpr
+    rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2), one_mul]
+    exact htwo.trans hl
 
 private theorem credit_step {n : ℕ} (w : Word n) :
     2 * credit w ≤ credit (prepend true w) + credit (prepend false w) := by

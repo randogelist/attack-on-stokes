@@ -66,7 +66,7 @@ theorem packing {α : Type} (s : Finset α) (x : α → ℕ) (n h q : ℕ)
       calc
         _ ≤ (8 * 3^32) * 2^n + 3^h * 3^q := hb
         _ ≤ (8 * 3^32) * 2^n + 3^32 * 2^n := Nat.add_le_add le_rfl hd
-        _ = _ := by ring
+        _ = _ := by rw [← Nat.add_mul, ← Nat.succ_mul]
     rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity),
       mul_assoc ((F z).card : ℝ)]
     exact_mod_cast hn
@@ -88,6 +88,6 @@ theorem packing {α : Type} (s : Finset α) (x : α → ℕ) (n h q : ℕ)
       intro z _
       rw [sum_const, nsmul_eq_mul, ← mul_assoc]
       exact mul_le_mul_of_nonneg_right (hc z) (abs_nonneg _)
-    _ = _ := by rw [← mul_sum]; ring
+    _ = _ := by rw [← mul_sum, div_mul_eq_mul_div, mul_div_assoc]
 
 end CollatzDeltaOne.Positive.Cubic

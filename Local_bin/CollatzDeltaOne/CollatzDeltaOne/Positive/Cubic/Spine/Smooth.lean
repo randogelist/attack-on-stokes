@@ -18,7 +18,12 @@ private theorem full_period {m q : ℕ} (h : m ≤ q) (y : ℕ) :
   have hx : y % 3^q ≡ y [MOD 3^wt w] :=
     Nat.ModEq.of_dvd (pow_dvd_pow 3 ((wt_le w).trans h)) h0
   have ht : 2^m * (y % 3^q) % 3^wt w = 2^m * y % 3^wt w := hx.mul_left _
-  simp only [legal, ht]
+  have he : legal w (y % 3^q) ↔ legal w y := by
+    unfold legal
+    rw [ht]
+  by_cases hw : legal w y
+  · rw [if_pos (he.mpr hw), if_pos hw]
+  · rw [if_neg (mt he.mp hw), if_neg hw]
 
 private theorem free_step {n m y : ℕ} (hy : 0 < y) (hq : 20*(m+1) ≤ n) :
     trimmed n m y - trimmed n (m+1) y ≤ 9 * 3^32 * ((n:ℝ)+1) * deviation m := by
@@ -36,6 +41,12 @@ private theorem free_step {n m y : ℕ} (hy : 0 < y) (hq : 20*(m+1) ≤ n) :
   refine le_trans (le_of_eq ?_) hb
   simp only [K, f, mul_sub, sum_sub_distrib]
 
+private theorem two_drops {x y z a b : ℝ} (h : x-y ≤ a) (k : y-z ≤ b) :
+    x-z ≤ a+b := by
+  have hsum := add_le_add h k
+  rw [sub_add_sub_cancel] at hsum
+  exact hsum
+
 private theorem free_change {n m j y : ℕ} (hy : 0 < y) (hq : 20*(m+2) ≤ n)
     (hj : j = m ∨ j = m+1) :
     trimmed n m y - trimmed n (1+j) y ≤
@@ -50,7 +61,7 @@ private theorem free_change {n m j y : ℕ} (hy : 0 < y) (hq : 20*(m+2) ≤ n)
     exact h₀.trans (le_add_of_nonneg_right (by positivity))
   · subst j
     have h₁ := free_step (m := m+1) (n := n) hy hq
-    linarith only [h₀,h₁]
+    exact two_drops h₀ h₁
 
 private theorem positive_step {n y : ℕ} (hn : 160 ≤ n) (hy : 0 < y) :
     G n y - G (n+1) y ≤ allowance n := by
@@ -66,14 +77,15 @@ private theorem positive_step {n y : ℕ} (hn : 160 ≤ n) (hy : 0 < y) :
   have h₃ := K_bound hy hq (high (m+1) j) (high_period (m+1) j)
   have h₄ : K a (high (m+1) j) y ≤ 9 * 3^32 * ((n:ℝ)+1) * (199/200:ℝ)^(m+1) := by
     refine h₃.trans ?_
-    have ha : (a:ℝ) ≤ n := by exact_mod_cast (show a ≤ n by omega)
+    have ha : (a:ℝ) ≤ n := Nat.cast_le.mpr (Nat.sub_le n m)
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left (add_le_add ha le_rfl) (by positivity))
       (high_mean _ _) (div_nonneg (sum_nonneg fun _ _ => abs_nonneg _) (by positivity))
       (by positivity)
   change trimmed n m y - trimmed (n+1) j y ≤
     9 * 3^32 * ((n:ℝ)+1) * (deviation m + deviation (m+1) + (199/200:ℝ)^(m+1))
-  linarith only [h₁,h₂,h₄]
+  rw [mul_add _ (deviation m + deviation (m+1))]
+  exact two_drops h₁ (h₂.trans h₄)
 
 theorem smoothing : Smoothing := by
   unfold Smoothing

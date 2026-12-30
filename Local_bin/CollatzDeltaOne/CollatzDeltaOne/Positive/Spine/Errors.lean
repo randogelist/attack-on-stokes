@@ -34,7 +34,7 @@ private theorem geometric_cube (m : ℕ) :
           _ ≤ (1001/1000 * (m : ℝ))^3 * (199/200 : ℝ) :=
             mul_le_mul_of_nonneg_right
               (pow_le_pow_left₀ (by positivity) (by linarith only [hlarge]) 3) (by norm_num)
-          _ = ((1001/1000 : ℝ)^3 * (199/200 : ℝ)) * (m : ℝ)^3 := by ring
+          _ = ((1001/1000 : ℝ)^3 * (199/200 : ℝ)) * (m : ℝ)^3 := by rw [mul_pow]; ac_rfl
           _ ≤ _ := mul_le_of_le_one_left (by positivity) (by norm_num)
       calc
         _ = (((m : ℝ) + 1)^3 * (199/200 : ℝ)) * (199/200 : ℝ)^(m+1) := by
@@ -64,7 +64,7 @@ private theorem scaled_bound (L : ℝ) (n m : ℕ) (hn : 0 < (n : ℝ))
     calc
       _ ≤ ((n : ℝ) + 1) * ((n : ℝ) + 1)^2 :=
         mul_le_mul_of_nonneg_left
-          (pow_le_pow_left₀ hn.le (by linarith) 2) (by positivity)
+          (pow_le_pow_left₀ hn.le (le_add_of_nonneg_right zero_le_one) 2) (by positivity)
       _ = ((n : ℝ) + 1)^3 := by ring
       _ ≤ (160 * (m : ℝ))^3 := pow_le_pow_left₀ (by positivity) h 3
       _ = _ := mul_pow _ _ _
@@ -72,10 +72,10 @@ private theorem scaled_bound (L : ℝ) (n m : ℕ) (hn : 0 < (n : ℝ))
   rw [abs_mul, abs_of_pos (show 0 < 9 * 3^32 * ((n : ℝ) + 1) by positivity),
     ← mul_div_assoc, mul_one, le_div_iff₀ (by positivity)]
   calc
-    _ = 9 * 3^32 * b * (((n : ℝ) + 1) * (n : ℝ)^2) := by unfold b; ring
+    _ = 9 * 3^32 * b * (((n : ℝ) + 1) * (n : ℝ)^2) := by unfold b; ac_rfl
     _ ≤ 9 * 3^32 * b * (160^3 * (m : ℝ)^3) :=
       mul_le_mul_of_nonneg_left hp (by unfold b; positivity)
-    _ = 9 * 3^32 * 160^3 * (b * (m : ℝ)^3) := by ring
+    _ = 9 * 3^32 * 160^3 * (b * (m : ℝ)^3) := by ac_rfl
     _ ≤ _ := mul_le_mul_of_nonneg_left (bracket_bound L m hm) (by positivity)
 
 theorem cost_summable (L : ℝ) : Summable (cost L) := by
@@ -86,7 +86,7 @@ theorem cost_summable (L : ℝ) : Summable (cost L) := by
   filter_upwards [eventually_ge_atTop (80 : ℕ)] with n hn
   rw [Real.norm_eq_abs]
   exact scaled_bound L n (n / 80)
-    (by exact_mod_cast (show 0 < n by omega))
+    (Nat.cast_pos.mpr (lt_of_lt_of_le (by decide : (0:ℕ) < 80) hn))
     (by exact_mod_cast (show 0 < n / 80 by omega))
     (by exact_mod_cast (show n + 1 ≤ 160 * (n / 80) by omega))
 

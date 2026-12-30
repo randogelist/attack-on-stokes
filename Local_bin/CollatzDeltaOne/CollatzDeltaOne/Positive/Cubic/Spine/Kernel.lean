@@ -100,7 +100,7 @@ theorem K_bound {n q y : ℕ} (hy : 0 < y) (hq : 20*q ≤ n)
       sum_le_sum fun h _ => K_weight_bound hy hq f hp h
     _ = _ := by
       rw [sum_const, nsmul_eq_mul, card_range, Nat.cast_add, Nat.cast_one]
-      ring
+      ac_rfl
 
 end CollatzDeltaOne.Positive.Cubic
 end

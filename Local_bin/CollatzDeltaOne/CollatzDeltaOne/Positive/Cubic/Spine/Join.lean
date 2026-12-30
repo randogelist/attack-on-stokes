@@ -38,10 +38,10 @@ theorem link_sum (n m : ℕ) (f : Word (n+m) → ℝ) :
     refine (ih g).trans ?_
     refine sum_congr rfl ?_
     intro u _
-    rw [sum_cons m (fun v => f (link u v))]
+    refine Eq.trans ?_ (sum_cons m (fun v => f (link u v))).symm
     refine sum_congr rfl ?_
     intro v _
-    rw [link_head, link_head] <;> rfl
+    rw [link_head u false v, link_head u true v] <;> rfl
 
 theorem link_wt {n m : ℕ} (u : Word n) (v : Word m) :
     wt (link u v) = wt u + wt v := by
@@ -67,8 +67,9 @@ theorem link_keep {n m : ℕ} (u : Word n) (v : Word m) :
   induction m with
   | zero => rfl
   | succ m ih =>
-    rw [link, keep, first_tail]
-    exact ih (Fin.tail v)
+    rw [link, keep]
+    have ht := first_tail (m := n+m) (v 0) (link u (Fin.tail v))
+    exact (iff_of_eq (congrArg (keep n m) ht)).trans (ih (Fin.tail v))
 
 theorem link_survives {n m : ℕ} (u : Word n) (v : Word m)
     (h : survives (link u v)) : survives u := by

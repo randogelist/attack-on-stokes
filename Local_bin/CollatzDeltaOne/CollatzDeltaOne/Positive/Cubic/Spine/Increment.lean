@@ -121,10 +121,19 @@ private theorem indicator_lifts (A B D M : ℕ) (hd : 0 < D) (hm : M = D * 3) :
   rw [Nat.cast_zero, sub_zero] at h₀
   simp only [hz, hk, h₂, h₁, h₀]
   by_cases he : z.val = 2*D
-  · simp [he, show 2*D ≠ D by omega, show 2*D ≠ 0 by omega]
+  · have hf : z.val ≠ D := by omega
+    have hg₀ : z.val ≠ 0 := by omega
+    have hor : z.val = 2*D ∨ z.val = D ∨ z.val = 0 := Or.inl he
+    simp only [if_pos hor, if_pos he, if_neg hf, if_neg hg₀, add_zero]
   by_cases hf : z.val = D
-  · simp [hf, show D ≠ 2*D by omega, hd.ne']
-  simp [he, hf]
+  · have hg₀ : z.val ≠ 0 := by omega
+    have hor : z.val = 2*D ∨ z.val = D ∨ z.val = 0 := Or.inr (Or.inl hf)
+    simp only [if_pos hor, if_neg he, if_pos hf, if_neg hg₀, zero_add, add_zero]
+  by_cases hg₀ : z.val = 0
+  · have hor : z.val = 2*D ∨ z.val = D ∨ z.val = 0 := Or.inr (Or.inr hg₀)
+    simp only [if_pos hor, if_neg he, if_neg hf, if_pos hg₀, zero_add]
+  · have hor : ¬ (z.val = 2*D ∨ z.val = D ∨ z.val = 0) := by omega
+    simp only [if_neg hor, if_neg he, if_neg hf, if_neg hg₀, zero_add]
 
 private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
     (if legal w y then (1 : ℝ) else 0) =
@@ -135,10 +144,19 @@ private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
   have h₀ : resPoint t y (wt w) + 2*3^wt w =
       (2 : Res (wt w))^t * y := by unfold resPoint; ring
   rw [h₁, h₀]
-  simp only [legal, hit, resPoint, Res]
   have hh := indicator_lifts (2^t*y) (offset w) (3^wt w) (3^(wt w+1))
     (by positivity) (pow_succ _ _)
-  simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
+  -- The left test in the statement uses the classical decision for legal.
+  -- Eliminate both tests before comparing the two ZMod expressions.
+  by_cases hw : legal w y
+  · rw [if_pos hw]
+    unfold legal at hw
+    rw [if_pos hw] at hh
+    simpa only [hit, resPoint, Res, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
+  · rw [if_neg hw]
+    unfold legal at hw
+    rw [if_neg hw] at hh
+    simpa only [hit, resPoint, Res, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
 
 private theorem odd_legal {t : ℕ} (w : Word t) (y : ℕ) :
     legal (Fin.cons true w : Word (t+1)) y ↔ (offset w : Res (wt w)) = resPoint t y (wt w) := by
