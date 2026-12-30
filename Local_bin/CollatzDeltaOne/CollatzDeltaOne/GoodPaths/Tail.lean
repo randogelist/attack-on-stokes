@@ -14,8 +14,8 @@ private theorem rate_cost :
   obtain ⟨B,hB,h⟩ := CollatzUniformPrefixBound.geom_cost 9
     (show 0 < rate by norm_num [rate]) (show rate < 1 by norm_num [rate])
   refine ⟨B,hB,fun l => le_trans ?_ (h l)⟩
-  apply mul_le_mul_of_nonneg_right _ (pow_nonneg (by norm_num [rate]) _)
-  exact pow_le_pow_left₀ (by positivity) (by linarith) _
+  refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg (show 0 ≤ rate by norm_num [rate]) l)
+  exact pow_le_pow_left₀ (Nat.cast_nonneg l) (by linarith : (l:ℝ) ≤ (l:ℝ)+1) 9
 
 /-- Only the longer path needs a loss estimate. -/
 private theorem two_cuts (m l y : ℕ) (h : 64*(l+(l+1)) ≤ m) :
@@ -56,7 +56,7 @@ private theorem clear_scale {x z u v l a b : ℝ}
 
 private theorem avg_nn {f : ℕ → ℝ} (q : ℕ) (hf : ∀ n : ℕ, 0 ≤ f n) :
     0 ≤ avg q f :=
-  div_nonneg (sum_nonneg fun n _ => hf n) (by positivity)
+  div_nonneg (sum_nonneg fun n _ => hf n) (by positivity : 0 ≤ (3:ℝ)^q)
 
 theorem one_sided : ∃ E : ℝ, 0 ≤ E ∧ ∀ t : ℕ, 256 ≤ t → ∀ y : ℕ,
     D t y - D (t+1) y ≤ E / ((t:ℝ)+1) - E / ((t:ℝ)+2) := by
@@ -115,9 +115,14 @@ theorem Per.residue {q : ℕ} {f : ℕ → ℝ} (h : Per q f)
     have h1 := Nat.mod_add_div n (3^q)
     have h2 := Nat.mod_add_div m (3^q)
     rw [Nat.mul_comm (m / 3^q), Nat.mul_comm (n / 3^q)]
-    omega
-  exact (h.mul_shift n _ hn).symm.trans
-    ((congrArg f heq).trans (h.mul_shift m _ hm))
+    rw [he] at h1
+    calc
+      _ = (m % 3^q + 3^q * (n / 3^q)) + 3^q * (m / 3^q) :=
+        congrArg (fun z => z + 3^q * (m / 3^q)) h1.symm
+      _ = (m % 3^q + 3^q * (m / 3^q)) + 3^q * (n / 3^q) := Nat.add_right_comm _ _ _
+      _ = _ := congrArg (fun z => z + 3^q * (n / 3^q)) h2
+  exact (h.mul_shift n (m / 3^q) hn).symm.trans
+    ((congrArg f heq).trans (h.mul_shift m (n / 3^q) hm))
 
 theorem common_cell :
     ∃ t a : ℕ, 0 < a ∧ ∀ y : ℕ, 0 < y → y % (3^t) = a % (3^t) →

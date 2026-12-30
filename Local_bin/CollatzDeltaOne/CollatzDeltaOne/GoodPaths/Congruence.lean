@@ -41,8 +41,10 @@ private theorem peel {k y b m : ℕ} (hy : 0 < y)
     ⟨_,_,shift_eq h⟩
   have he' : 2^k*(2*y-1) + 3*(m*u) = 3*b + 3*(m*v) := by
     have e : 2^(k+1)*y = 2^k*(2*y-1)+2^k := by
-      rw [pow_succ, Nat.mul_assoc, show 2*y = (2*y-1)+1 by omega, Nat.mul_add,
-        Nat.mul_one]
+      calc
+        _ = 2^k * (2*y) := by rw [pow_succ, Nat.mul_assoc]
+        _ = 2^k * ((2*y-1)+1) := congrArg (fun n : ℕ => 2^k*n) (by omega : 2*y = (2*y-1)+1)
+        _ = _ := by rw [Nat.mul_add, Nat.mul_one]
     rw [e,Nat.mul_assoc 3 m u,Nat.mul_assoc 3 m v] at he
     omega
   have hd : 3 ∣ 2^k*(2*y-1) := by omega
@@ -69,7 +71,7 @@ theorem start_of_matches (w : List Bool) {y a r : ℕ} (hy : 0 < y)
       have hw : Matches w (2*y) a r := by
         simpa only [Matches,List.length_cons,countO,offset,pow_succ (2:ℕ),
           Nat.mul_assoc] using h
-      obtain ⟨n,hn,ho,hr⟩ := ih (by omega) hw
+      obtain ⟨n,hn,ho,hr⟩ := ih (y := 2*y) (by omega) hw
       refine ⟨n,hn,?_,hr⟩
       rw [List.length_cons,orbit_succ,ho]
       unfold H
@@ -82,7 +84,7 @@ theorem start_of_matches (w : List Bool) {y a r : ℕ} (hy : 0 < y)
         show 3*3^countO w*a+(2^w.length+3*offset w) =
           2^w.length+3*(3^countO w*a+offset w) by ring] at h
       obtain ⟨z,hz,he,hw⟩ := peel hy h
-      obtain ⟨n,hn,ho,hr⟩ := ih hz hw
+      obtain ⟨n,hn,ho,hr⟩ := ih (y := z) hz hw
       exact ⟨n,hn,by rw [List.length_cons,orbit_succ,ho,he],hr⟩
 
 def WordCover (r d : ℕ) : Prop :=

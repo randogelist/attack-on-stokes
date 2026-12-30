@@ -1,4 +1,5 @@
 import CollatzDeltaOne.GoodPaths.Continuity
+import CollatzDeltaOne.GoodPaths.Node
 import CollatzDeltaOne.Prefix
 
 /-! A bounded pivot for the steering step. A favorable cylinder of
@@ -47,23 +48,14 @@ theorem bounded_weight {t : ℕ} (h : Cell t) :
   have hd : 1/14 ≤ W v y :=
     (hc y (Inverse.layer_positive hy) hr v (by dsimp [v]; omega)).trans (K_le v y)
   have he : s+v = u := by dsimp [v]; omega
-  rw [← he, Inverse.cut]
-  have hw (n : ℕ) : Inverse.atNode v n = W v n := by
-    simp only [Inverse.atNode,W,op,fiber,mul_one]
+  rw [← he]
   have hf : 1 / (4:ℝ)^(3^t:ℕ) ≤ Inverse.factor s y := by
     unfold Inverse.factor
     refine le_trans (one_div_le_one_div_of_le (by positivity) hp) ?_
     exact div_le_div_of_nonneg_right (one_le_pow₀ (by norm_num)) (by positivity)
   calc
     _ = (1 / (4:ℝ)^(3^t:ℕ)) * (1/14) := by rw [div_mul_div_comm]; ring
-    _ ≤ Inverse.factor s y * Inverse.atNode v y := by
-      rw [hw]
-      exact mul_le_mul hf hd (by norm_num) (Inverse.factor_nonneg _ _)
-    _ ≤ _ := by
-      refine Finset.single_le_sum (f := fun n => Inverse.factor s n * Inverse.atNode v n)
-        (fun n _ => mul_nonneg (Inverse.factor_nonneg s n) ?_) hy
-      rw [hw]
-      exact op_nonneg v (f := fun _ => 1) (fun _ _ => zero_le_one) n
+    _ ≤ _ := weight_from_bounds hy hf hd (by norm_num)
 
 end
 end CollatzDeltaOne.GoodPaths

@@ -1,4 +1,4 @@
-import CollatzDeltaOne.GoodPaths.Core
+import CollatzDeltaOne.GoodPaths.Node
 import CollatzDeltaOne.main
 
 /-!
@@ -63,11 +63,11 @@ theorem kappa_le : kappa ≤ (1:ℝ) / 2^s * (1/150) := by
   have hq : 2 ≤ q :=
     show (2:ℕ)^1 ≤ 2^38 from
       Nat.pow_le_pow_right (by decide : 0 < (2:ℕ)) (by decide : 1 ≤ (38:ℕ))
-  have hl : 1 ≤ L := pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ)
-  exact budget Q L s (scale_gap q Q L Q_eq hq hl)
-
-private theorem node_eq (t y : ℕ) : Inverse.atNode t y = W t y := by
-  simp only [Inverse.atNode, W, op, fiber, mul_one]
+  have hl : 1 ≤ L := by
+    unfold L
+    exact Nat.pow_pos (by decide : 0 < (3:ℕ))
+  unfold kappa weight s
+  exact budget Q L (2*q*L) (scale_gap q Q L Q_eq hq hl)
 
 private theorem from_node {d t y : ℕ} (hy : y ∈ Inverse.layer d)
     (hw : (1:ℝ) / 150 ≤ W t y) :
@@ -75,16 +75,7 @@ private theorem from_node {d t y : ℕ} (hy : y ∈ Inverse.layer d)
   have hp : (1:ℝ) / 2^d ≤ Inverse.factor d y := by
     unfold Inverse.factor
     exact div_le_div_of_nonneg_right (one_le_pow₀ (by norm_num)) (by positivity)
-  rw [Inverse.cut]
-  calc
-    _ ≤ Inverse.factor d y * Inverse.atNode t y := by
-      rw [node_eq]
-      exact mul_le_mul hp hw (by norm_num) (Inverse.factor_nonneg _ _)
-    _ ≤ _ := by
-      refine Finset.single_le_sum (f := fun n => Inverse.factor d n * Inverse.atNode t n)
-        (fun n _ => mul_nonneg (Inverse.factor_nonneg d n) ?_) hy
-      rw [node_eq]
-      exact op_nonneg t (f := fun _ => 1) (fun _ _ => zero_le_one) n
+  exact weight_from_bounds hy hp hw (by norm_num)
 
 theorem cofinal_of_cut (d : ℕ) (hk : kappa ≤ (1:ℝ) / 2^d * (1/150))
     (h : ∃ y ∈ Inverse.layer d, ∃ᶠ t : ℕ in atTop, (1:ℝ) / 150 ≤ W t y) :

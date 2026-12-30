@@ -57,7 +57,7 @@ def Site (y : ℕ) (g : ℝ) : Prop :=
 theorem site_frequent {y : ℕ} {g : ℝ} (hg : 1/13 ≤ g) (hs : Site y g) :
     ∃ᶠ t : ℕ in atTop, (1:ℝ)/150 ≤ W t y := by
   obtain ⟨f,b,hc,hf,he⟩ := hs
-  have ht := hf.eventually (Ioi_mem_nhds (lower_site hg hc))
+  have ht := hf.eventually (lt_mem_nhds (lower_site hg hc))
   apply frequent_of_band
   filter_upwards [ht, he] with j hj hj'
   change 3/50 < f j at hj
@@ -75,7 +75,7 @@ theorem explicit_of_sites (h : Covers q s)
     (g : Fin (3^q) → ℝ) (hg : (1/13:ℝ) * (↑(3^q:ℕ) : ℝ) ≤ ∑ a, g a)
     (hs : ∀ a : Fin (3^q), ∀ y ∈ Inverse.layer s, y % 3^q = a.val → Site y (g a)) :
     CollatzDensity.COLLATZ_EXPLICIT_NATURAL_DENSITY :=
-  main (witness_of_sites h g hg hs)
+  main (witness_of_sites (n := q) (d := s) h g hg hs)
 
 #print axioms CollatzDeltaOne.GoodPaths.Schedule.explicit_of_sites
 

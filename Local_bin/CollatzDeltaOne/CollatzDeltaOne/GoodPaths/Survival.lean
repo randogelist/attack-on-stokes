@@ -102,18 +102,13 @@ private def blend (f g : ℕ → ℝ) (y : ℕ) : ℝ :=
 private theorem blend_per {t : ℕ} {f g : ℕ → ℝ} (hf : Per t f) (hg : Per t g) :
     Per (t+1) (blend f g) := by
   intro y hy
-  have hstep (u : ℕ → ℝ) (hu : Per t u) (n k : ℕ) (hn : 0 < n) :
-      u (n+k*3^t) = u n := by
-    induction k with
-    | zero => simp
-    | succ k ih => rw [Nat.succ_mul, ← Nat.add_assoc, hu _ (by omega), ih]
   unfold blend
   rw [pow_succ, show 2*(y+3^t*3) = 2*y+6*3^t by omega,
-    hstep f hf _ 6 (by omega)]
+    hf.mul_shift (2*y) 6 (by positivity)]
   by_cases h : y%3 = 2
   · have hm : (y+3^t*3)%3 = 2 := by omega
     rw [if_pos hm, if_pos h, show (2*y+6*3^t-1)/3 = (2*y-1)/3+2*3^t by omega,
-      hstep g hg _ 2 (by omega)]
+      hg.mul_shift ((2*y-1)/3) 2 (by omega)]
   · rw [if_neg (show (y+3^t*3)%3 ≠ 2 by omega), if_neg h]
 
 private theorem blend_avg {t : ℕ} {f g : ℕ → ℝ} (hf : Per t f) (hg : Per t g) :

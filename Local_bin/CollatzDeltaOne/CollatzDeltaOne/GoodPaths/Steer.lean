@@ -1,12 +1,9 @@
 import CollatzDeltaOne.GoodPaths.Continuity
+import CollatzDeltaOne.GoodPaths.Node
 import CollatzDeltaOne.Prefix
 
-/-!
-Hit a positive cell by a start in the inverse tree of 4. Refining the
-requested residue by two ternary digits keeps the start off the cycle.
-The single summand at that cut then gives a positive reserve at all
-sufficiently large depths.
--/
+/-! The pivot orbit of 5 meets every ternary class and stays above
+the two exceptional starts 1 and 2. Thus one inverse layer suffices. -/
 
 namespace CollatzDeltaOne.GoodPaths
 open CollatzAP Finset Filter Topology
@@ -16,54 +13,23 @@ set_option maxHeartbeats 1000000
 
 private theorem cell_node (t a : ℕ) :
     ∃ s y : ℕ, y ∈ Inverse.layer s ∧ y % (3^t) = a % (3^t) := by
-  let b := a % (3^t) + 3 * 3^t
-  have hp : 0 < (3 : ℕ)^t := by positivity
-  have hb : b < 3^(t+2) := by
-    change a % (3^t) + 3 * 3^t < 3^(t+2)
-    rw [pow_add, show (3 : ℕ)^2 = 9 by decide]
-    have hr := Nat.mod_lt a hp
-    omega
-  obtain ⟨y,hm,_,hr⟩ := odd_meets_ternary_residue (t+2) b 1 (by decide)
-  rw [Nat.mod_eq_of_lt hb] at hr
-  have hy : 2 < y := by
-    have hle : b ≤ y := by rw [← hr]; exact Nat.mod_le _ _
-    unfold b at hle
-    omega
-  have hres : y % (3^t) = a % (3^t) := by
-    let k := y / (3^(t+2))
-    have he : b + 3^(t+2) * k = y := by
-      rw [← hr]
-      exact Nat.mod_add_div y (3^(t+2))
-    have hl : y = a % (3^t) + 3^t * (3 + 3^2 * k) := by
-      refine he.symm.trans ?_
-      unfold b
-      rw [pow_add]
-      ring
-    rw [hl, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Nat.mod_lt a hp)]
-  have hhit : CollatzDensity.Predecessor 1 y :=
-    ⟨by omega, (CollatzDensity.terminates_iff_ordinary y).mp
-      ((terminates_iff_meets_one y).mpr (meets_symm hm))⟩
-  rcases (Inverse.mem_success_iff y).mp hhit with h | h | ⟨s,hs⟩
+  obtain ⟨k,_,hr⟩ := CollatzDensity.bounded_pivot_residue t a 5
+  have hp := pivot_ge k 5
+  have hm : Meets (pivot k 5) 1 :=
+    meets_trans (meets_symm (pivot_meets k 5 (by decide)))
+      (show Meets 5 1 from ⟨4,0,by decide⟩)
+  have hh : CollatzDensity.Predecessor 1 (pivot k 5) :=
+    ⟨by omega, (CollatzDensity.terminates_iff_ordinary _).mp
+      ((terminates_iff_meets_one _).mpr hm)⟩
+  rcases (Inverse.mem_success_iff _).mp hh with h | h | ⟨s,hs⟩
   · omega
   · omega
-  · exact ⟨s,y,hs,hres⟩
-
-private theorem atNode_eq_W (t y : ℕ) : Inverse.atNode t y = W t y := by
-  simp only [Inverse.atNode, W, op, fiber, mul_one]
+  · exact ⟨s,pivot k 5,hs,hr⟩
 
 private theorem keep_node {s y : ℕ} (hy : y ∈ Inverse.layer s) (u : ℕ)
     (hd : 1/14 ≤ D u y) :
-    Inverse.factor s y * (1/14) ≤ Inverse.weight (s+u) := by
-  rw [Inverse.cut]
-  calc
-    _ ≤ Inverse.factor s y * Inverse.atNode u y := by
-      rw [atNode_eq_W]
-      exact mul_le_mul_of_nonneg_left (hd.trans (K_le u y)) (Inverse.factor_nonneg s y)
-    _ ≤ _ := by
-      refine Finset.single_le_sum (f := fun n => Inverse.factor s n * Inverse.atNode u n)
-        (fun n _ => mul_nonneg (Inverse.factor_nonneg s n) ?_) hy
-      rw [atNode_eq_W]
-      exact op_nonneg u (f := fun _ => 1) (fun _ _ => zero_le_one) n
+    Inverse.factor s y * (1/14) ≤ Inverse.weight (s+u) :=
+  weight_from_bounds hy le_rfl (hd.trans (K_le u y)) (by norm_num)
 
 theorem positive_of_cell (h : ∃ t a : ℕ, 0 < a ∧
     ∀ y : ℕ, 0 < y → y % (3^t) = a % (3^t) →

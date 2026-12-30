@@ -18,13 +18,14 @@ theorem Per.mul_shift {q : ℕ} {f : ℕ → ℝ} (h : Per q f)
   induction a with
   | zero => simp
   | succ a ih =>
-    rw [Nat.succ_mul, ← Nat.add_assoc, h _ (by omega), ih]
+    rw [Nat.succ_mul, ← Nat.add_assoc,
+      h (n + a*3^q) (hn.trans_le (Nat.le_add_right _ _)), ih]
 
 theorem per_W (t : ℕ) : Per t (W t) := by
   induction t with
   | zero =>
     intro n hn
-    rw [W,op_zero _ (by omega),op_zero _ hn]
+    rw [W,op_zero _ (show 0 < n + 3^0 by positivity),op_zero _ hn]
   | succ t ih =>
     intro n hn
     have e : W (t+1) = op 1 (W t) := by
@@ -33,11 +34,11 @@ theorem per_W (t : ℕ) : Per t (W t) := by
     have hp : 0 < n + 3^(t+1) := hn.trans_le (Nat.le_add_right _ _)
     rw [e, op_one _ hp, op_one _ hn, pow_succ]
     have he : 2 * (n + 3^t*3) = 2*n + 6*3^t := by omega
-    rw [he, ih.mul_shift _ 6 (by omega)]
+    rw [he, ih.mul_shift (2*n) 6 (by positivity)]
     by_cases h : n%3 = 2
     · have h' : (n+3^t*3)%3 = 2 := by omega
       have ho : (2*n+6*3^t-1)/3 = (2*n-1)/3 + 2*3^t := by omega
-      rw [if_pos h', if_pos h, ho, ih.mul_shift _ 2 (by omega)]
+      rw [if_pos h', if_pos h, ho, ih.mul_shift ((2*n-1)/3) 2 (by omega)]
     · rw [if_neg (show (n+3^t*3)%3 ≠ 2 by omega), if_neg h]
 
 theorem per_jump (t : ℕ) : Per (t+1) (jump t) := by
