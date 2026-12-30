@@ -31,8 +31,8 @@ private theorem phase_norm_real (y : ℝ) :
   have hh : 1 + Complex.exp (2 * (y : ℂ) * Complex.I) =
       Complex.exp ((y : ℂ) * Complex.I) * (2 * (Real.cos y : ℂ)) := by
     rw [← he, mul_add, ← Complex.exp_add, ← Complex.exp_add, Complex.ofReal_neg,
-      show (y:ℂ)*Complex.I + -↑y * Complex.I = 0 by ring,
-      show (y:ℂ)*Complex.I + ↑y * Complex.I = 2*↑y * Complex.I by ring,
+      show (y:ℂ)*Complex.I + -(y : ℂ) * Complex.I = 0 by ring,
+      show (y:ℂ)*Complex.I + (y : ℂ) * Complex.I = 2*(y : ℂ) * Complex.I by ring,
       Complex.exp_zero, add_comm]
   rw [hh, norm_mul, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul, Complex.norm_ofNat,
     Complex.norm_real, Real.norm_eq_abs]
@@ -71,11 +71,11 @@ theorem middleHit_le {D : ℕ} [NeZero D] (a : ℕ) (x : ℕ × ℕ) :
   · rename_i h
     let k : ZMod D := a
     have hnorm : ‖1 + pairPhase (2*(x.1-1)) x.2 k‖ ≤ 2 * Real.cos (π/14) :=
-      middle_bound (-(↑(x.2 * 2^(2*(x.1-1))) * k)) h.1 h.2
+      middle_bound (-((↑(x.2 * 2^(2*(x.1-1))) : ZMod D) * k)) h.1 h.2
     have hs : (∑ b : Fin 3, pairWeight k x b) ≤ scanTheta := by
       rw [Fin.sum_univ_three]
       simp only [pairWeight, if_neg (by decide : (0 : Fin 3) ≠ 1),
-        if_pos rfl, if_neg (by decide : (2 : Fin 3) ≠ 1), scanTheta]
+        if_pos (show (1:Fin 3) = 1 from rfl), if_neg (by decide : (2 : Fin 3) ≠ 1), scanTheta]
       linarith only [hnorm]
     unfold pairHits
     rw [if_pos hs]
@@ -100,8 +100,7 @@ theorem shortfall_bound {D : ℕ} [NeZero D] (a d M L : ℕ) (x : ℕ × ℕ) (h
       omega
     have hc := ih j l (pairNext x b) hj
     have hw : 4 * pairProbability x b = ((if b = 1 then 2 else 1 : ℕ) : ℝ) := by
-      unfold pairProbability
-      split <;> norm_num
+      by_cases hb : b = 1 <;> norm_num [pairProbability, hb]
     rw [Nat.cast_mul, ← hw, pow_succ]
     have hn : 0 ≤ pairProbability x b := by unfold pairProbability; split <;> norm_num
     refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left hc (by positivity : 0 ≤ 4 * pairProbability x b))

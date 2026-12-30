@@ -34,6 +34,8 @@ rank 18 onwards. The candidate `first_contraction` then gives an unconditional
 | Pair, Block, Scan | Two-bit character expansion and a finite contraction criterion |
 | Quota, OneHit | Integer shortfall count and the deterministic first hit |
 | IntegerScan, FixedQuota | Compare the character with the arithmetic test and specialize its quota |
+| EarlyExit | Geometric bound on a block ending early, before conditioning on the run |
+| SparseOrder, Atom, Sparse | At most one admissible count per residue and an exact bound on the number of fresh words |
 | HistogramBound/main | Specialized implications at exponent 100014 and axiom queries |
 
 [CheckScan.mjs](Paper/CheckScan.mjs) compares the histograms through depth 17

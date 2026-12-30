@@ -8,7 +8,7 @@ def pairNext (x : ℕ × ℕ) (b : Fin 3) : ℕ × ℕ :=
   (x.1 - 1, x.2 * 3^b.val)
 
 def phaseResidue (D a : ℕ) (x : ℕ × ℕ) : ℕ :=
-  (-(↑(x.2 * 2^(2*(x.1-1))) * (a : ZMod D)) : ZMod D).val
+  (-((↑(x.2 * 2^(2*(x.1-1))) : ZMod D) * (a : ZMod D)) : ZMod D).val
 
 def middleHit (D a : ℕ) (x : ℕ × ℕ) : ℕ :=
   if D ≤ 14 * phaseResidue D a x ∧ 14 * phaseResidue D a x ≤ 13 * D then 1 else 0

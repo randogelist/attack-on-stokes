@@ -73,7 +73,7 @@ theorem pairMass_scan (k : ZMod D) (hits : ℕ × ℕ → ℕ) (r d a M : ℕ) :
     rw [bxmScan, Fin.sum_univ_three, pow_add (2:ℝ) 2 (2*d)]
     simp only [pairWeight, pairNext, show (0 : Fin 3).val = 0 by rfl, show (1 : Fin 3).val = 1 by rfl,
       show (2 : Fin 3).val = 2 by rfl, Nat.add_sub_cancel, pow_zero, pow_one,
-      Nat.mul_one, show (3:ℕ)^2 = 9 by decide, if_pos rfl,
+      Nat.mul_one, show (3:ℕ)^2 = 9 by decide, if_pos (show (1:Fin 3) = 1 from rfl),
       if_neg (by decide : (0 : Fin 3) ≠ 1), if_neg (by decide : (2 : Fin 3) ≠ 1), L]
     exact le_of_eq (by ring)
 

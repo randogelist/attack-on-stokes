@@ -7,7 +7,7 @@ All Fourier transforms here use counting measure.
 -/
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 1600000
 
 namespace CollatzRS20
 open Finset
@@ -21,7 +21,7 @@ theorem wordLaw_dft_scale (m i b a : ℕ) (k : ZMod D) :
   refine sum_congr rfl ?_
   intro u _
   have he : (↑(b * wordNum u) : ZMod D) * ((a : ZMod D) * k) =
-      ↑(a*b * wordNum u) * k := by
+      (↑(a*b * wordNum u) : ZMod D) * k := by
     simp only [Nat.cast_mul]
     ring
   rw [he]
@@ -71,11 +71,11 @@ private theorem pair_transform (i b : ℕ) (k : ZMod D) :
         ZMod.stdAddChar (-((b : ZMod D) * k)) ^ 2 else 0) +
       (if 2 = i then ZMod.stdAddChar (-((b : ZMod D) * k)) ^ 5 else 0) := by
   let z : ZMod D := -((b : ZMod D) * k)
-  have hc₂ : ZMod.stdAddChar (-(↑(b * 2) * k)) = ZMod.stdAddChar z ^ 2 := by
-    rw [show -(↑(b * 2) * k) = z + z by dsimp [z]; push_cast; ring,
+  have hc₂ : ZMod.stdAddChar (-((↑(b * 2) : ZMod D) * k)) = ZMod.stdAddChar z ^ 2 := by
+    rw [show -((↑(b * 2) : ZMod D) * k) = z + z by dsimp [z]; push_cast; ring,
         AddChar.map_add_eq_mul, pow_two]
-  have hc₅ : ZMod.stdAddChar (-(↑(b * 5) * k)) = ZMod.stdAddChar z ^ 5 := by
-    rw [show -(↑(b * 5) * k) = (z + z) + (z + z) + z by dsimp [z]; push_cast; ring]
+  have hc₅ : ZMod.stdAddChar (-((↑(b * 5) : ZMod D) * k)) = ZMod.stdAddChar z ^ 5 := by
+    rw [show -((↑(b * 5) : ZMod D) * k) = (z + z) + (z + z) + z by dsimp [z]; push_cast; ring]
     simp only [AddChar.map_add_eq_mul]
     ring
   rw [wordLaw_dft, prefixLevel, sum_filter, pair_enum]

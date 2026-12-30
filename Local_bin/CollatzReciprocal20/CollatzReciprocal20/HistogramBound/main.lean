@@ -1,5 +1,6 @@
 import CollatzReciprocal20.Spine.FromPrimitive
 import CollatzReciprocal20.Spine.FixedQuota
+import CollatzReciprocal20.Spine.Sparse
 
 /-! Focused work check. The fixed quota estimate is still an input. -/
 namespace CollatzRS20
@@ -22,6 +23,8 @@ theorem histogram_of_fixed_quota (h : FixedQuota 100014) : HistogramBound :=
 theorem histogram_of_integer_scarcity (h : IntegerScarcity) : HistogramBound :=
   histogram_of_pair_scarcity (pair_scarcity_of_integer h)
 
+#print axioms early_probability
+#print axioms sparse_block_bound
 #print axioms shortCount_one
 #print axioms first_contraction
 #print axioms histogram_of_fixed_quota

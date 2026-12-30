@@ -9,7 +9,7 @@ three times the difference from the average over the three lifts.
 -/
 
 set_option maxRecDepth 100000
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 1600000
 
 namespace CollatzRS20
 open Finset
@@ -31,7 +31,7 @@ theorem wordLaw_test (m i a : ℕ) (f : ZMod D → ℂ) :
 
 theorem wordLaw_dft (m i a : ℕ) (k : ZMod D) :
     ZMod.dft (wordLaw m i a) k =
-      ∑ u ∈ prefixLevel m i, ZMod.stdAddChar (-(↑(a * wordNum u) * k)) := by
+      ∑ u ∈ prefixLevel m i, ZMod.stdAddChar (-((↑(a * wordNum u) : ZMod D) * k)) := by
   rw [ZMod.dft_apply]
   calc
     _ = ∑ y : ZMod D, wordLaw m i a y * ZMod.stdAddChar (-(y * k)) := by

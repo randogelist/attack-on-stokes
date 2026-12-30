@@ -13,7 +13,7 @@ def centered (D a : ℕ) (x : ℕ × ℕ) : ℤ :=
   if 2*v ≤ D then (v:ℤ) else (v:ℤ) - D
 
 theorem centered_cast (a : ℕ) (x : ℕ × ℕ) :
-    (↑(centered D a x) : ZMod D) = -(↑(x.2 * 2^(2*(x.1-1))) * (a : ZMod D)) := by
+    (↑(centered D a x) : ZMod D) = -((↑(x.2 * 2^(2*(x.1-1))) : ZMod D) * (a : ZMod D)) := by
   dsimp only [centered]
   split <;> simp only [Int.cast_sub, Int.cast_natCast, ZMod.natCast_self, sub_zero,
     phaseResidue, ZMod.natCast_zmod_val]
