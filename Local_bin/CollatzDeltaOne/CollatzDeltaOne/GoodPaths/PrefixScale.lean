@@ -47,10 +47,14 @@ theorem dyadic_iff_scaled {r : ℝ} (hr : 0 < r) (D : ℕ) :
     rw [pow_add (2:ℕ) D j, ← Nat.mul_assoc, ← Nat.add_assoc n D j]
     exact hm
 
-/-- The Q powers of 2 in (2L)^Q cancel before shifting the cutoff. -/
-def scaleOffset : ℕ := 2*(Q*L) - Q
+private def offsetAt (q l : ℕ) : ℕ := 2*(q*l) - q
 
-def scaledLower : ℝ := 99 / (2000 * Real.log (4/3)) * (L:ℝ)^Q
+private def reducedAt (c : ℝ) (q l : ℕ) : ℝ := c * (l:ℝ)^q
+
+/-- The Q powers of 2 in (2L)^Q cancel before shifting the cutoff. -/
+def scaleOffset : ℕ := offsetAt Q L
+
+def scaledLower : ℝ := reducedAt (99 / (2000 * Real.log (4/3))) Q L
 
 private theorem cancel_scale (c : ℝ) (q l : ℕ) (hl : 1 ≤ l) :
     c * ((2*(l:ℝ))^q / (4:ℝ)^(q*l)) * ((2^(2*(q*l)-q):ℕ):ℝ) =
@@ -65,12 +69,22 @@ private theorem cancel_scale (c : ℝ) (q l : ℕ) (hl : 1 ≤ l) :
   rw [mul_pow, mul_assoc c, div_mul_eq_mul_div, mul_right_comm ((2:ℝ)^q),
     hp, mul_comm ((4:ℝ)^(q*l)), mul_div_cancel_right₀ ((l:ℝ)^q) (by positivity : (4:ℝ)^(q*l) ≠ 0)]
 
-theorem lower_scaled : lower * ((2^scaleOffset:ℕ):ℝ) = scaledLower := by
-  rw [lower_formula]
-  -- Match the symbolic cancellation lemma without evaluating the closed powers.
-  unfold scaleOffset scaledLower
-  have hl : 1 ≤ L := Nat.pow_pos (by decide : 0 < (3:ℕ))
-  exact cancel_scale (99 / (2000 * Real.log (4/3))) Q L hl
+-- Rewrite the offset before specialization. In particular the result type
+-- contains the argument d itself on both sides of the final application.
+private theorem transfer_scale (r s c : ℝ) (d q l : ℕ) (hl : 1 ≤ l)
+    (hr : r = c * ((2*(l:ℝ))^q / (4:ℝ)^(q*l)))
+    (hd : d = offsetAt q l) (hs : s = reducedAt c q l) :
+    r * ((2^d:ℕ):ℝ) = s := by
+  rw [hr, hd, hs]
+  unfold offsetAt reducedAt
+  exact cancel_scale c q l hl
+
+private theorem one_le_three_pow (n : ℕ) : 1 ≤ (3:ℕ)^n :=
+  Nat.pow_pos (by decide : 0 < (3:ℕ))
+
+theorem lower_scaled : lower * ((2^scaleOffset:ℕ):ℝ) = scaledLower :=
+  transfer_scale lower scaledLower (99 / (2000 * Real.log (4/3))) scaleOffset Q L
+    (one_le_three_pow (2^34)) lower_formula (Eq.refl scaleOffset) (Eq.refl scaledLower)
 
 /-- No powers of four occur in the threshold on the right. -/
 theorem explicit_iff_scaled :
