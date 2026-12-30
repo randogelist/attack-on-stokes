@@ -1,0 +1,125 @@
+One residue suffices for the explicit lower bound
+
+Purpose and evidence
+
+This is a paper deduction for the constants of CollatzDeltaOne.main r7.
+It uses the uniform estimate NC113 from the project's
+CollatzNaturalClock_B-TIER.txt, section 21.5, at intercept zero.
+That estimate is a mathematical dependency of this quantitative
+argument. It has not been discharged in the present Lean package.
+The independent proof of strict positivity in Positivity.txt uses
+neither NC113 nor the calculation in Steering.txt.
+
+Write Q=2^40, ell=2^34, L=3^ell, D=2QL and w=(2L)^Q/2^D.
+We seek cofinal inverse weights at 4 at least 0.099 w. We use the
+same shortcut, the same inverse moves E and O, and the same weights
+as in the other two notes.
+
+1. A common cell
+
+Read fair independent inverse bits. Let X_i be the number of O bits
+among the first 2i bits minus i. Write S for X_i<=i/20 at every i.
+For a positive integer y and rank j>=1 set
+
+    G_j(y) = 3^j Pr(S and the path at y is legal through O number j).
+
+This depends on y modulo 3^j. For each fixed path the legal class
+through O number j is unique modulo 3^j by the affine congruence
+in Positivity.txt. The j-th O occurs almost surely. Therefore the
+mean of G_j over the 3^j residues equals Pr(S), by finite averaging.
+
+Here is a rational lower bound on that probability. In the first
+eight pairs impose X_i<=0. The number ending at -l, 0<=l<=8, is
+binom(16,8-l)-binom(16,6-l), with out-of-range indices zero.
+Indeed the pair walk has steps -1,0,1 with multiplicities 1,2,1.
+Reflect the part after the first visit to +1 in any violating path.
+This gives a bijection with paths ending at 2+l. For the future
+independent increments, (6/5)^(X_i-i/20) is a supermartingale,
+since E[(6/5)^X_1]=121/120 and (121/120)^20<6/5. Stopping at the
+first violation, first with a finite horizon and then letting it
+increase, bounds future failure by (5/6)^l. Thus
+
+    Pr(S) >= sum_{l=0}^8 [binom(16,8-l)-binom(16,6-l)]
+                           (1-(5/6)^l) / 4^8
+          = 10028547683 / 110075314176 > 91/1000.
+
+Choose a rank-Q class on which G_Q>=91/1000. Section 1 of
+Steering.txt, using its construction in sections 2-6, gives a
+positive integer y in this class reaching 4 in D steps with
+
+    factor(D,y) >= (3L)^Q / 2^D >= 64 w.
+
+The last comparison already holds for Q>=11. We will use this
+one y at every subsequent rank.
+
+2. Persistence at the chosen point
+
+Use x=40 log 2, b=Gamma_0(y) and e=sup_{i>=exp(x-.22)} G_i(y).
+The quantitative input is precisely NC113, B=0 and M=1. With
+a(t)=((t-3.5)^2-100)/14, set
+
+    F(t)=29000 t^(1/4) sqrt(a(t)) exp(t/2-a(t)),
+    H(t)=2000000 sqrt(t a(t)) exp(3t/4-a(t)).
+
+Since x-.22>=24, the coarse estimate there makes e finite and
+gives e-b<=H(x-.22)+10^(-30). At x, for every j>=Q,
+
+    |G_j(y)-b| <= F(x) sqrt(e) + 10^(-30).
+
+Both b and e are nonnegative. By the r7 Reserve estimates
+F(x)<=1/1000 and H(x-.22)<=200. Use 30 sqrt(e)<=e+225, or
+apply Reserve.comparison_linear first to G_Q and then to 2b-G_j.
+Both satisfy the required one-sided hypotheses with the same b,e.
+This yields
+
+    910 <= 10001 b + 160,
+    9999 b - 160 <= 10000 G_j(y).
+
+Consequently b>=750/10001 and G_j(y)>58/1000 for every j>=Q.
+This step uses no endpoint law for fixed-length words.
+
+3. A finite truncation and an average in time
+
+Let T_j be the position of O number j and H_k the count of O bits
+through k. If T_j>16j then H_(16j)<j. Markov's inequality for
+2^(-H_(16j)) gives
+
+    3^j Pr(T_j>16j) <= (6 (3/4)^16)^j < (1/16)^j.
+
+For j>=Q this is <1/256. Removing the event S increases probability.
+It follows that the sum of weights of legal words ending at O number
+j and having length at most 16j exceeds 1/20. Indeed each such
+stopped word of length t has probability 2^(-t) and weight 3^j/2^t.
+There is no double counting within a rank because stopping determines
+a unique prefix.
+
+For an integer R>=Q sum over R<j<=2R. At any length t the counted
+words for different j are disjoint by their odd counts. Each has
+R<t<=32R, so the unrestricted weights satisfy
+
+    sum_{R<t<=32R} atNode(t,y) >= R/20.
+
+Some t>R therefore has atNode(t,y)>=1/640. Cutting the layer at D
+and keeping just y gives
+
+    weight(D+t) >= factor(D,y) atNode(t,y)
+                >= (64/640) w > (99/1000) w.
+
+This proves CofinalWeight on paper from NC113 and the finite
+construction. The already compiled transfer of_cofinal_weight
+gives delta >= (99/1000)w/(4 drift), the original explicit bound.
+The proof of this implication does not use NC91, equality of suffix
+weights in a cell, or a numerical modulus for the qualitative proof.
+
+Relation to the original two inputs
+
+Steering.txt gives the stronger per-cell inequality rowMass>=w,
+and hence RowBound. To recover RankComparison literally one may
+also use the constant-function case of NC91, section 20.2. Take
+g(i)=G_Q(i) evaluated at any positive representative, b(n)=Gamma_0(n)
+and e(n) as above. The mean is supplied by section 1 and both
+comparisons by section 2. NC91 gives convergence of the restricted
+2k-step sums to b(n). Dropping each restriction adds nonnegative
+terms, giving b(n)<=atNode(2k,n)+1/10000 eventually for each n.
+This optional route has an extra paper dependency. Neither paper
+deduction changes the Lean signature or verification status of r7.
