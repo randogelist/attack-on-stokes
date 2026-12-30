@@ -8,11 +8,19 @@ open Finset
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
+private def selectedAt (q t : ℕ) (s : Finset ℕ) : Finset ℕ :=
+  s.filter fun n => Inverse.odds t n = q
+
 def selected (i : Fin cells) : Finset ℕ :=
-  (row i).filter fun n => Inverse.odds depth n = Q
+  selectedAt Q depth (row i)
+
+-- Keep the entire integer test behind one definition. At specialization
+-- both occurrences are exactly countAt Q L (row i).
+private def countAt (q l : ℕ) (s : Finset ℕ) : Prop :=
+  (3*3^q-1) * (2*l)^q ≤ 2*(3^q)^3 * (selectedAt q (2*(q*l)) s).card
 
 def WindowCount : Prop :=
-  ∀ i : Fin cells, (3*cells-1) * (2*L)^Q ≤ 2*cells^3 * (selected i).card
+  ∀ i : Fin cells, countAt Q L (row i)
 
 private theorem scale (q l c : ℕ)
     (h : (3*3^q-1) * (2*l)^q ≤ 2*(3^q)^3 * c) :
@@ -30,41 +38,30 @@ private theorem scale (q l c : ℕ)
       div_le_div_of_nonneg_right hc (by positivity)
     _ = _ := by ring
 
-private theorem selected_le (i : Fin cells) :
-    ((selected i).card : ℝ) * ((3:ℝ)^Q / 2^depth) ≤ rowMass i := by
+private theorem selected_le (q t : ℕ) (s : Finset ℕ) :
+    ((selectedAt q t s).card : ℝ) * ((3:ℝ)^q / 2^t) ≤
+      ∑ n ∈ s, Inverse.factor t n := by
   calc
-    _ = ∑ _n ∈ selected i, ((3:ℝ)^Q / 2^depth) := by
+    _ = ∑ _n ∈ selectedAt q t s, ((3:ℝ)^q / 2^t) := by
       rw [sum_const, nsmul_eq_mul]
-    _ = ∑ n ∈ selected i, Inverse.factor depth n := by
+    _ = ∑ n ∈ selectedAt q t s, Inverse.factor t n := by
       refine sum_congr rfl fun n hn => ?_
-      simp only [selected, mem_filter] at hn
+      simp only [selectedAt, mem_filter] at hn
       rw [Inverse.factor, hn.2]
-    _ ≤ rowMass i := by
-      have hs : selected i ⊆ row i := filter_subset _ _
-      unfold rowMass
-      exact sum_le_sum_of_subset_of_nonneg hs (fun n _ _ => Inverse.factor_nonneg depth n)
+    _ ≤ ∑ n ∈ s, Inverse.factor t n :=
+      sum_le_sum_of_subset_of_nonneg (show selectedAt q t s ⊆ s from filter_subset _ _)
+        (fun n _ _ => Inverse.factor_nonneg t n)
 
-/- Keep the cardinality of the residue space, the cut depth and the
-normalization as variables until after the two inequalities are composed.
-In particular the application to a concrete row compares identical
-expressions on naturals, without normalizing 3 ^ (2 ^ 40). -/
-private theorem row_transfer (q l s t c : ℕ) (w r : ℝ)
-    (hs : s = 3^q) (ht : t = 2*(q*l))
-    (hw : w = (2 * (l:ℝ))^q / 4^(q*l))
-    (hc : (3*s-1) * (2*l)^q ≤ 2*s^3*c)
-    (hm : (c:ℝ) * ((3:ℝ)^q / 2^t) ≤ r) :
-    (3 * (s:ℝ) - 1) * w ≤ 2 * (s:ℝ)^2 * r := by
-  have hpos : 0 ≤ 2 * (s:ℝ)^2 :=
-    mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sq_nonneg _)
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left hm hpos)
-  rw [hs] at hc
-  rw [hs, ht, hw]
-  exact scale q l c hc
+-- The casts, scaling and finite sum manipulation all take place with
+-- variable exponents. No tactics have to unfold the fixed depth or row.
+private theorem row_transfer (q l : ℕ) (s : Finset ℕ) (h : countAt q l s) :
+    (3 * ((3^q : ℕ) : ℝ) - 1) * ((2 * (l:ℝ))^q / 4^(q*l)) ≤
+      2 * ((3^q : ℕ) : ℝ)^2 * (∑ n ∈ s, Inverse.factor (2*(q*l)) n) := by
+  have hc := scale q l (selectedAt q (2*(q*l)) s).card h
+  exact hc.trans (mul_le_mul_of_nonneg_left (selected_le q (2*(q*l)) s)
+    (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sq_nonneg _)))
 
-theorem row_of_window (h : WindowCount) : RowBound := by
-  intro i
-  exact row_transfer Q L cells depth (selected i).card weight (rowMass i)
-    (by unfold cells <;> rfl) (by unfold depth <;> rfl) (by unfold weight <;> rfl)
-    (h i) (selected_le i)
+theorem row_of_window (h : WindowCount) : RowBound :=
+  fun i => row_transfer Q L (row i) (h i)
 
 end CollatzDeltaOne
