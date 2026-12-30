@@ -140,8 +140,9 @@ private theorem open_half_side {l W : ℕ} (_hw : 0 < W) (hw' : (8*W)^2 ≤ l)
     exact (Nat.mul_le_mul_right _ hn).trans_eq (one_mul _)
   rw [mul_left_comm _ (8:ℕ) W] at hnear
   rw [← sum_filter_add_sum_filter_not S F, add_mul]
-  unfold N at hnear
-  omega
+  have finish (x y z : ℕ) (hx : 2*x ≤ z) (hy : 8*y ≤ z) :
+      8*(x+y) ≤ 5*z := by omega
+  exact finish _ _ _ hfar hnear
 
 theorem spaced_mass_sharp {l W : ℕ} (hw : 0 < W) (hw' : (8*W)^2 ≤ l)
     (S : Finset ℕ) (hs : Spaced W S) (hl : ∀ p ∈ S, p ≤ 2*l) :
@@ -182,8 +183,9 @@ theorem spaced_mass_sharp {l W : ℕ} (hw : 0 < W) (hw' : (8*W)^2 ≤ l)
     exact sum_congr rfl fun p hp => Nat.choose_symm (hl p (mem_filter.mp hp).1)
   rw [he] at hright
   rw [Nat.mul_assoc 4 _ W, ← sum_filter_add_sum_filter_not S F, add_mul]
-  unfold U at hright
-  omega
+  have finish (x y z : ℕ) (hx : 8*x ≤ 5*z) (hy : 8*y ≤ 5*z) :
+      4*(x+y) ≤ 5*z := by omega
+  exact finish _ _ _ hleft hright
 
 theorem spacing_odd {g p q : ℕ} {b : ℤ} (hg : 2 ≤ g) (hb : ¬ (2:ℤ) ∣ b)
     (hle : q < p) (h : (4:ℤ)^g ∣ b*3^p - b*3^q) : 2^(2*g-2) ≤ p-q := by
