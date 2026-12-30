@@ -52,19 +52,24 @@ theorem cost_small (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
     (by positivity : 0 ≤ (d:ℝ)*14^(2*K)) (by positivity : 0 < ε^2)
   obtain ⟨T,hT⟩ := small_geometric 1 (by norm_num : (0:ℝ) < 121/128)
     (by norm_num) (by positivity : 0 ≤ (d:ℝ)*(3/2)) ep
-  refine ⟨1000+2^J+2^H+(T+1)*d,fun r hr => ?_⟩
+  -- Keep the four natural cutoffs separate. No linear arithmetic on
+  -- a cast of a power or a product of variables is needed.
+  refine ⟨max (max 1000 (2^J)) (max (2^H) ((T+1)*d)), fun r hr => ?_⟩
+  obtain ⟨hr₁, hr₂⟩ := max_le_iff.mp hr
+  obtain ⟨h1000, hj⟩ := max_le_iff.mp hr₁
+  obtain ⟨hh, htprod⟩ := max_le_iff.mp hr₂
   let L := r/d
   let g := Nat.log 2 r + 1
-  have ht : T+1 ≤ L := (Nat.le_div_iff_mul_le dp).mpr (by omega)
+  have ht : T+1 ≤ L := (Nat.le_div_iff_mul_le dp).mpr htprod
   have hl : (r:ℝ)+1 ≤ (d:ℝ)*((L:ℝ)+1) := by
     have hb : r < (L+1)*d := (Nat.div_lt_iff_lt_mul dp).mp (by change L < L+1; omega)
     rw [mul_comm]
     exact_mod_cast (show r+1 ≤ (L+1)*d by omega)
-  have hg := hJ r (by omega)
+  have hg := hJ r hj
   rw [pow_one, one_mul] at hg
-  refine ⟨by omega,by exact_mod_cast hg,show 1 ≤ L by omega,?_⟩
+  refine ⟨h1000, by exact_mod_cast hg, show 1 ≤ L from le_trans (Nat.succ_pos T) ht, ?_⟩
   have ha : ((r:ℝ)+1)*(3/2)*(121/128:ℝ)^L ≤ ε := by
-    have h := hT L (by omega)
+    have h := hT L ((Nat.le_succ T).trans ht)
     rw [pow_one] at h
     refine le_trans ?_ h
     rw [mul_right_comm (d:ℝ) (3/2)]
@@ -82,7 +87,7 @@ theorem cost_small (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
       calc
         _ ≤ (d:ℝ) * (14*((Nat.log 2 r:ℝ)+1))^(2*K) :=
           mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hg' _) (by positivity)
-        _ ≤ ε^2*r := by rw [mul_pow,← mul_assoc]; exact hH r (by omega)
+        _ ≤ ε^2*r := by rw [mul_pow,← mul_assoc]; exact hH r hh
         _ ≤ _ := by
           rw [mul_left_comm (d:ℝ)]
           exact mul_le_mul_of_nonneg_left (by linarith only [hl]) (by positivity)
