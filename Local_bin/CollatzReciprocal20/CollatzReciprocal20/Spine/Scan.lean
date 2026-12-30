@@ -99,7 +99,11 @@ theorem pairWeight_total (θ : ℝ) (k : ZMod D) (x : ℕ × ℕ) :
   · rw [pow_zero]
     refine (sum_le_sum (s := univ) (fun b _ => pairWeight_le k x b)).trans ?_
     rw [Fin.sum_univ_three]
-    norm_num [pairProbability]
+    unfold pairProbability
+    rw [if_neg (by decide : (0 : Fin 3) ≠ 1),
+        if_pos (show (1 : Fin 3) = 1 from rfl),
+        if_neg (by decide : (2 : Fin 3) ≠ 1)]
+    norm_num
 
 noncomputable def missProbability (r a M : ℕ) (θ : ℝ) : ℝ :=
   bxmScan pairNext pairProbability (pairHits θ (a : ZMod (3 * 3^r)))
