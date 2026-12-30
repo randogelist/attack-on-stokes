@@ -469,6 +469,16 @@ theorem window_decimal :
 
 def earlyWindowRank : ℕ := digits (100 * 2^4417)
 
+-- Prove the congruence with a variable depth, so elaboration never
+-- needs to reduce the ternary modulus at the chosen exponent.
+private theorem from_tenth {D : ℕ} (hD : 500 ≤ D) {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
+    (he : ∀ t : ℕ, 1 ≤ t → (t:ℝ)^7 * err t ≤ A * (2:ℝ)^t)
+    (hg : ∀ n : ℕ, ((n:ℝ)+1)^7 * (99/100:ℝ)^n ≤ B)
+    (hc : rateScale*A + rateScale*B ≤ 25*(D:ℝ)^5) :
+    ∃ δ : ℝ, floorAt (digits (100*D)) ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  Early.from_fifth (D := D) (q := digits (100*D))
+    (fun {_ _} h => good_congr (t := 100*D) h) hD ha hb he hg hc
+
 theorem early_window_gain :
     floorAt (digits (100 * 2^7069)) < floorAt earlyWindowRank ∧
     ∃ δ : ℝ, floorAt earlyWindowRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
@@ -476,8 +486,7 @@ theorem early_window_gain :
   obtain ⟨hb,hg⟩ := Effective.geom_bound 7 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
   have hd := five_hundred 4417 (by decide)
   refine ⟨smaller (by decide : (4417:ℕ) < 7069), ?_⟩
-  exact Early.from_fifth (D := 2^4417) (q := earlyWindowRank)
-    (fun {_ _} h => good_congr (t := 100 * 2^4417) h) hd ha hb he hg Early.fifth_budget
+  exact from_tenth hd ha hb he hg Early.fifth_budget
 
 theorem early_window_limit :
     ∃ δ : ℝ, 1 / (divisor earlyWindowRank : ℝ) < δ ∧ δ ≤ 1 ∧
@@ -508,6 +517,7 @@ theorem early_window_decimal :
       (digit_minimum 4417 (by decide)))
     early_window_gain.2
 
+set_option pp.width 180
 #print axioms Early.irregular_card
 #print axioms Early.fast_attenuation
 #print axioms Early.fast_histogram
