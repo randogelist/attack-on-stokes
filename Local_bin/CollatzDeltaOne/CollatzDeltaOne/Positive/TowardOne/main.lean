@@ -1,3 +1,6 @@
+import CollatzDeltaOne.Positive.TowardOne.Separation
+import CollatzDeltaOne.Positive.TowardOne.Product
+import CollatzDeltaOne.Positive.TowardOne.Origins
 import CollatzDeltaOne.Positive.TowardOne.Chord
 import CollatzDeltaOne.Positive.TowardOne.Average
 import CollatzDeltaOne.Positive.TowardOne.Fan

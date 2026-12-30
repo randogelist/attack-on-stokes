@@ -89,7 +89,7 @@ private theorem slice_energy {a b h j : ℕ}
 
 private theorem sum_slices (b h : ℕ) (f : Word b → ℝ) (hf : ∀ w, 0 ≤ f w) :
     (∑ i ∈ range (h+1), ∑ w ∈ slice b (h-i), f w) ≤ ∑ w, f w := by
-  simp only [slice, sum_filter]
+  simp only [CollatzUniformPrefixBound.slice, sum_filter]
   rw [sum_comm]
   refine sum_le_sum ?_
   intro w _
