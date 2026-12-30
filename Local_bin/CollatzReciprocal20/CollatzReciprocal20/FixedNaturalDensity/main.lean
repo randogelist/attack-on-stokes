@@ -1,4 +1,5 @@
 import CollatzReciprocal20.FixedNaturalDensity.Spine.Transfer
+import CollatzReciprocal20.HistogramBound.main
 
 namespace CollatzRS20.FixedNaturalDensity
 open Filter Topology
@@ -9,9 +10,11 @@ theorem main : HistogramBound ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
-  have hh := histogram_of_bxm28 (bxm28_all 100011)
+  have hh := HistogramBound.main
   exact ⟨hh, hh.limit⟩
 
+#print axioms bxm28_all
+#print axioms HistogramBound.main
 #print axioms HistogramBound.cubic
 #print axioms HistogramBound.shell
 #print axioms HistogramBound.limit
