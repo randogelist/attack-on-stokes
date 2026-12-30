@@ -81,6 +81,62 @@ theorem main (hne : Populated smallRoots largeRoots)
   exact ⟨(densityOne_iff ht).trans (pair_criterion hb hb' hne h).symm,
     (densityOne_iff ht).trans (ref_criterion hb hb' hne h he).symm⟩
 
+/-- Rank among the primes starting at one. -/
+def primeIndex (p : ℕ) : ℕ :=
+  ((Finset.range (p+1)).filter Nat.Prime).card
+
+def markedIndex (p : ℕ) : Prop :=
+  Nat.Prime p ∧ late (primeIndex p) = 1
+
+/-- The window and the true product clock of §21, including the integer
+rounding at each end of the range for the smaller factor. -/
+def markedProduct (n : ℕ) : Prop :=
+  late n = 1 ∧ ∃ (l p q : ℕ),
+    2^l ≤ n ∧ n < 2*2^l ∧ p < q ∧ n = p*q ∧ primeRoot p ∧ primeRoot q ∧
+    2^⌈(l:ℝ)^((3:ℝ)/4)⌉₊ ≤ p ∧
+    p < 2^⌊Real.exp 1 * (l:ℝ)^((3:ℝ)/4)⌋₊
+
+/-- Product over selected generators. This is the totalized infinite
+product. The estimates below, including its nonzero radial normalization,
+are separate from the definition. -/
+def euler (S : ℕ → Prop) (s : ℂ) : ℂ :=
+  ∏' n : {n : ℕ // S n}, (1 - (n.val : ℂ)^(-s))⁻¹
+
+open Moments
+
+structure MomentInputs (S : ℕ → Prop) (b T : ℝ) : Prop where
+  asymptotic : RadialAsymptotic (euler S) b
+  continuous : ContinuousOn (radial (euler S)) (Set.Ioi 0)
+  tent : ∀ r : ℝ, 0 < r → TentComparison (euler S) T r
+  shells : ∀ r : ℝ, 0 < r → ShellControl (euler S) b T r
+
+def UnboundedOrders (S : ℕ → Prop) (T : ℝ) : Prop :=
+  ∀ M : ℝ, ∃ r : ℝ, M < r ∧ 0 < r ∧ FiniteMoment (euler S) T r
+
+theorem product_criterion {S : ℕ → Prop} {T : ℝ}
+    (input : ∀ δ : ℝ, 0 < δ → δ ≤ 1 → Tendsto share atTop (𝓝 δ) →
+      MomentInputs S (1-δ) T) :
+    DensityOne ↔ UnboundedOrders S T := by
+  obtain ⟨δ, hp, hu, ht⟩ := density
+  have h := input δ hp hu ht
+  exact (densityOne_iff ht).trans (unbounded_orders_iff (sub_nonneg.mpr hu)
+    h.asymptotic h.continuous h.tent h.shells).symm
+
+/-- Under the two sets of analytic estimates the two actual products
+have the same finite orders, including the borderline order. -/
+theorem equal_orders {T : ℝ}
+    (input : ∀ δ : ℝ, 0 < δ → δ ≤ 1 → Tendsto share atTop (𝓝 δ) →
+      MomentInputs markedIndex (1-δ) T ∧ MomentInputs markedProduct (1-δ) T)
+    {r : ℝ} (hr : 0 < r) :
+    FiniteMoment (euler markedIndex) T r ↔ FiniteMoment (euler markedProduct) T r := by
+  obtain ⟨δ, hp, hu, ht⟩ := density
+  obtain ⟨i, j⟩ := input δ hp hu ht
+  exact (finiteMoment_iff i.asymptotic i.continuous (i.tent r hr) (i.shells r hr) hr).trans
+    (finiteMoment_iff j.asymptotic j.continuous (j.tent r hr) (j.shells r hr) hr).symm
+
+#print axioms product_criterion
+#print axioms equal_orders
+
 #print axioms density
 #print axioms pair_formula
 #print axioms pair_limit

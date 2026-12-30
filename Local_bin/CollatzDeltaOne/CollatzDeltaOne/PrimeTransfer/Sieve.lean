@@ -159,6 +159,7 @@ theorem cost_weight : cost weight = lower := by
     intro t ht
     rw [Set.uIcc_of_le ordered] at ht
     obtain ⟨ha,hb⟩ := inside ht
+    change kernel weight t + kernel weight (1/2 - t) = g t + g (1/2 - t)
     rw [pair_kernel, reflection]
     exact pair_algebra ha hb (by ring)
   rw [double_integral (kernel_cont weight_cont), double_integral hg] at hpair
