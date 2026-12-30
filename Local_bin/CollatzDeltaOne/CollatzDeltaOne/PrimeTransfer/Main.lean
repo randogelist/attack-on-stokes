@@ -220,12 +220,12 @@ theorem fixed_progression (m b : ℕ) (hm : 0 < m) (hb : 0 < b) :
 The test works on the first X positive multiples of five. -/
 theorem one_root :
     primeRoot 5 ∧ (CollatzDensity.OrdinaryCollatz ↔ CofinalPairs 5 5) := by
-  have hh : 5 ∈ Agreement.Panels.octave 5 := by
-    apply Finset.mem_filter.mpr
-    exact ⟨Finset.mem_Ico.mpr ⟨by decide,by decide⟩,by decide⟩
-  rw [octave_eq] at hh
-  exact ⟨(Finset.mem_filter.mp hh).2,
-    Component.ordinary_iff.symm.trans (fixed_progression 5 5 (by decide) (by decide))⟩
+  have hr : Agreement.Root 5 := by
+    refine ⟨by decide,by decide,?_⟩
+    rintro ⟨p,hp,h3,he⟩
+    have hh := Agreement.step_large hp h3
+    omega
+  exact ⟨hr, Component.ordinary_iff.symm.trans (fixed_progression 5 5 (by decide) (by decide))⟩
 
 /-- The comparison to the finite-clock prime sample still needs
 the column transfer estimate. The fixed progression test stands alone. -/
