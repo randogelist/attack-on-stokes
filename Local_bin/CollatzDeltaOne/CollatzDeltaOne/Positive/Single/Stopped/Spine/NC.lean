@@ -64,7 +64,7 @@ private theorem signs_of_diameter {g : ℕ → ℝ}
   let S := g '' Set.Ici Q
   let b := sInf S
   let C := Reserve.coarse shifted + 1/10^30
-  have hs : S.Nonempty := ⟨g Q, Q, le_rfl, rfl⟩
+  have hs : S.Nonempty := ⟨g Q, Q, Set.mem_Ici.mpr (le_refl Q), rfl⟩
   have h0 : ∀ x ∈ S, (0:ℝ) ≤ x := by
     rintro _ ⟨i,_,rfl⟩
     exact hn i
@@ -297,8 +297,7 @@ private theorem from_local {g : ℕ → ℝ} {F : ℝ → ℝ}
 private theorem exp_rank : Real.exp Reserve.x₀ = (Q : ℝ) := by
   unfold Reserve.x₀ Q
   rw [show (40:ℝ) = ((40:ℕ) : ℝ) by norm_num,Real.exp_nat_mul,Real.exp_log (by norm_num : (0:ℝ) < 2)]
-  push_cast
-  <;> rfl
+  norm_num
 
 private theorem restart {i : ℕ} (hi : Q ≤ i) :
     Real.exp shifted ≤ ((805*i/1000 : ℕ) : ℝ) := by

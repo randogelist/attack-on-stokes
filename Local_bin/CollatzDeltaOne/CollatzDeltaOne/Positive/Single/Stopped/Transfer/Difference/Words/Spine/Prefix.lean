@@ -43,17 +43,19 @@ theorem prefix_atoms {s : ℕ} {a : ℝ} (ha : 1 ≤ a)
       0 ≤ keptMass a keep u v ∧ keptMass a keep u v ≤ 1 / 2^(n+2*j) := by
     unfold keptMass
     split <;> constructor <;> first | exact le_rfl | positivity
-  refine atoms_of_fair hk _ (residueAt perm hm) (keptMass a keep)
+  refine atoms_of_fair (a := a) (n := n) (h := 2*j) hk
+    (fun b : Fin k => countWeight s b.val) (residueAt (n := n) (j := j) perm hm) (keptMass a keep)
     (trimmedOffset (Real.exp (9*a/2))) hl hp ?_
-    (fun _ => trimmed_nonneg (Real.exp_pos _).le _) (early_moment _ ha) ?_ ?_
+    (fun v => trimmed_nonneg (Real.exp_pos (9*a/2)).le v) (early_moment (2*j) ha) ?_ ?_
   · intro u x v y hw he
     unfold residueAt at he
     rw [hw] at he
-    exact congrArg Fin.val ((perm _).injective he)
+    exact congrArg Fin.val ((perm (wt x + wt y)).injective he)
   · intro u v huv
     unfold keptMass at huv
     split at huv
     · rename_i h
+      change (jointCode u v : ℝ) / 2^(n+2*j) ≤ 1 + trimmedOffset (Real.exp (9*a/2)) v
       rw [trimmedOffset,min_eq_left h.2.1]
       exact h.2.2
     · exact (lt_irrefl _ huv).elim

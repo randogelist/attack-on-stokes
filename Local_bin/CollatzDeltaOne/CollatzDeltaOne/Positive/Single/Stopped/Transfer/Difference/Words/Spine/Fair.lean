@@ -125,6 +125,7 @@ theorem atoms_of_fair {a : ℝ} (hk : n+h < k) (w : Fin k → ℝ)
     · simp only [f,p,if_pos hi,if_pos (hiff.mp hi)]
     · simp only [f,p,if_neg hi,if_neg (mt hiff.mpr hi)]
   · intro _
+    change (m : ℝ) ≤ (2:ℝ)^(n+h)
     exact_mod_cast hm
   · intro i
     field_simp
@@ -134,8 +135,9 @@ theorem atoms_of_fair {a : ℝ} (hk : n+h < k) (w : Fin k → ℝ)
     obtain ⟨h₁,h₂⟩ := jointCode_injective (u i) (u j) (v i) (v j) (counts i j hl) he
     exact e.injective (Subtype.ext (Prod.ext h₁ h₂))
   · intro i
+    change (jointCode (u i) (v i) : ℝ) / 2^(n+h) ≤ 1 + U (E.symm (E (v i)))
     rw [E.symm_apply_apply]
-    exact hoff _ _ (active i)
+    exact hoff (u i) (v i) (active i)
   · intro b
     obtain ⟨y,rfl⟩ := E.surjective b
     let f (x : Word n) (t : Word h) :=

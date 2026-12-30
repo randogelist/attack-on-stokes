@@ -1,5 +1,6 @@
 import CollatzDeltaOne.Positive.Single.Stopped.Transfer.Spine.Powers
 import CollatzDeltaOne.Positive.Spine.Orbit
+import CollatzDeltaOne.Spine.Statement
 
 /-!
 Digit assembly for the shortened schedule. Each group has a reserved
@@ -94,7 +95,7 @@ private theorem low_digits {x a J : ℕ} (hj : 0 < J) (h : x ≡ a + 1 [MOD 3])
       x ≡ a + low J f e n + 3^(n*J) [MOD 3^(n*J)*3] := by
   induction n with
   | zero =>
-    refine ⟨fun _ => 0,fun _ => by omega,?_⟩
+    refine ⟨fun _ => 0,fun _ => (show 0 < 2*3^J+2 by positivity),?_⟩
     simpa [low] using h
   | succ n ih =>
     obtain ⟨e,he,hr⟩ := ih
@@ -207,12 +208,15 @@ private theorem even_pow (k : ℕ) : 2^(2*k) * 4 ≡ 1 [MOD 3] := by
 
 theorem short_cover (h : ShortLayout) : GoodPaths.Schedule.WordCover Q (Q*L) := by
   have hd : 2^(Q*L) * 4 ≡ 1 [MOD 3] := by
-    rw [show Q*L = 2*(2^39*L) by rw [← Nat.mul_assoc] <;> rfl]
-    exact even_pow _
+    have hq : Q = 2 * 2^39 := by unfold Q; norm_num
+    rw [hq, Nat.mul_assoc 2 (2^39) L]
+    exact even_pow (2^39*L)
   unfold ShortLayout at h
   have hx := cover_of_layout (N := groups) (J := width) (b := digits) (d := Q*L)
     (by unfold width; positivity : 0 < width)
     (by unfold groups width; positivity : 0 < groups*width) hd h
+  have hq : groups*digits = Q := by unfold groups digits Q; norm_num
+  rw [hq] at hx
   exact hx
 
 #print axioms short_cover

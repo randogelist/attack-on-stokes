@@ -68,7 +68,11 @@ theorem stopped_mod {j x y : ℕ} (h : x ≡ y [MOD 3^j]) :
     refine sum_congr rfl fun w _ => ?_
     have hw : OnClass j x w ↔ OnClass j y w :=
       ⟨fun hx => (h.mul_left (2^t)).symm.trans hx, fun hy => (h.mul_left (2^t)).trans hy⟩
-    simp only [pay, Pass, hw]
+    have hp : Pass j x w ↔ Pass j y w := by simp only [Pass,hw]
+    unfold pay
+    by_cases hpass : Pass j x w
+    · rw [if_pos hpass, if_pos (hp.mp hpass)]
+    · rw [if_neg hpass, if_neg (mt hp.mpr hpass)]
   unfold stopped
   exact congrArg (fun f : ℕ → ℝ => ⨅ n, f n) (funext he)
 
@@ -97,9 +101,8 @@ theorem stopped_tail {j y : ℕ} (hj : 0 < j) (hy : 0 < y) :
   refine (sum_le_sum (fun w _ => marked_pay (j := j) (y := y) w)).trans ?_
   rw [sum_add_distrib, ← mul_sum, weight_moment]
   refine add_le_add (arrived_bound hj hy (16*j)) (le_of_eq ?_)
-  rw [show (1:ℝ)+1/2 = 3/2 by norm_num, mul_pow (6:ℝ), ← pow_mul,
-    show (3/4:ℝ) = (3/2)/2 by norm_num, div_pow]
-  ring
+  rw [show (1:ℝ)+1/2 = 3/2 by norm_num, mul_pow (6:ℝ), ← pow_mul (3/4:ℝ) 16 j,
+    div_mul_eq_mul_div, mul_div_assoc, ← div_pow, show (3/2:ℝ)/2 = 3/4 by norm_num]
 
 /-- Every surviving word has at least one paying residue. -/
 private theorem all_classes {t : ℕ} (j : ℕ) (w : Word t) :

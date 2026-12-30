@@ -79,12 +79,15 @@ private theorem pivot_hit (j : ℕ) : orbit (2*(j+1)) (pivot j 5) = 4 := by
       show 2*j+1+1 = 2*(j+1) by omega]
     exact ih
 
-private theorem reach_cost (k q : ℕ) (hq : q ≤ k+24) :
-    2*3^q ≤ Q * 3^k := by
+-- Keep the large factor symbolic in the conclusion. Only the single
+-- comparison 3^k ≤ l is specialized, outside the product with Q.
+private theorem reach_cost (k q l : ℕ) (hq : q ≤ k+24) (hl : 3^k ≤ l) :
+    2*3^q ≤ Q * l := by
   calc
     _ ≤ 2*3^(k+24) := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by decide) hq)
     _ = (2*3^24) * 3^k := by rw [pow_add]; ring
-    _ ≤ _ := Nat.mul_le_mul_right _ (show 2*3^24 ≤ Q by unfold Q; norm_num)
+    _ ≤ Q * 3^k := Nat.mul_le_mul_right _ (show 2*3^24 ≤ Q by unfold Q; norm_num)
+    _ ≤ Q * l := Nat.mul_le_mul_left Q hl
 
 /-- A bounded number of pivots from 5 realizes every class at these ranks. -/
 theorem heavy_class (q a : ℕ) (hq : q ≤ 2^34 + 24) :
@@ -93,7 +96,9 @@ theorem heavy_class (q a : ℕ) (hq : q ≤ 2^34 + 24) :
   obtain ⟨j,hj,he⟩ := CollatzDensity.bounded_pivot_residue q a 5
   refine ⟨2*(j+1),CollatzAP.pivot j 5,(Inverse.mem_layer_iff _ _).mpr (pivot_hit j),he,?_⟩
   have hstep : j+1 ≤ 3^q := hj
-  exact heavy_before ((Nat.mul_le_mul_left 2 hstep).trans (reach_cost (2^34) q hq)) _
+  have hl : (3:ℕ)^(2^34 : ℕ) ≤ L := Nat.le_refl L
+  have hc := reach_cost (2^34) q L hq hl
+  exact heavy_before ((Nat.mul_le_mul_left 2 hstep).trans hc) (CollatzAP.pivot j 5)
 
 private theorem window_ratio (q l : ℕ) (hq : 0 < q) (hl : 16 ≤ l) :
     (3 : ℝ)^q / 2^(2*(q*l)) < (2 * (l : ℝ))^q / 4^(q*l) := by
@@ -102,18 +107,26 @@ private theorem window_ratio (q l : ℕ) (hq : 0 < q) (hl : 16 ≤ l) :
   rw [pow_mul (2 : ℝ) 2 (q*l), show (2 : ℝ)^2 = 4 by norm_num]
   exact div_lt_div_of_pos_right (pow_lt_pow_left₀ hb (by norm_num) hq.ne') (by positivity)
 
+-- Rewrite the denominator while the depth and both parameters are
+-- variables. No conversion under a specialized power of two is needed.
+private theorem factor_window (q l t y : ℕ) (ht : t = depthAt q l)
+    (ho : Inverse.odds t y = q) (hq : 0 < q) (hl : 16 ≤ l) :
+    Inverse.factor t y < (2 * (l : ℝ))^q / 4^(q*l) := by
+  unfold Inverse.factor
+  rw [ho, ht, depthAt]
+  exact window_ratio q l hq hl
+
 /-- At the original depth 2QL, each Q-odd-step path has weight
 3^Q / 4^(QL), which is already smaller than the unscaled target. -/
 theorem window_factor_lt {y : ℕ} (ho : Inverse.odds depth y = Q) :
-    Inverse.factor depth y < weight := by
-  unfold Inverse.factor
-  rw [ho]
-  exact window_ratio Q L (pow_pos (by decide : 0 < (2:ℕ)) 40)
+    Inverse.factor depth y < weight :=
+  factor_window Q L depth y (Eq.refl depth) ho
+    (pow_pos (by decide : 0 < (2:ℕ)) 40)
     (large_L (2^34) (by decide))
 
 theorem window_not_heavy {y : ℕ} (ho : Inverse.odds depth y = Q) :
     ¬ 64 * weight ≤ Inverse.factor depth y := by
-  have h : weight ≤ 64 * weight := by linarith only [weight_pos]
+  have h : weight ≤ 64 * weight := le_mul_of_one_le_left weight_pos.le (by norm_num)
   exact not_le_of_gt ((window_factor_lt ho).trans_le h)
 
 end CollatzDeltaOne.Positive.Single

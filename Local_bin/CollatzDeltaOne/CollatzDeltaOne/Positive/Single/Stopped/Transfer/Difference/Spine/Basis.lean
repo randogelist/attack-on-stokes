@@ -8,33 +8,39 @@ open Finset
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
+private theorem slot_limits {t n r : ℕ} (ht : t+(2+n) ≤ r) :
+    t+1+1+n ≤ r ∧ t+1 < r ∧ t < r := by omega
+
+private theorem slot_top (f H : ℕ) : f+68*H+H+H = f+70*H := by omega
+
 theorem difference_block {t f : ℕ} (ht : t+blockLen ≤ rankLen)
     {u : ℤ} (hu : u % 3 ≠ 0) (z : ℤ) :
     ∃ a b : ℤ, Segment t blockLen f (f+70*L) a ∧ Segment t blockLen f (f+70*L) b ∧
       a ≡ (3:ℤ)^t*u [ZMOD (3:ℤ)^rankLen] ∧
       a-b ≡ (3:ℤ)^rankLen*z [ZMOD (3:ℤ)^(rankLen+Q)] := by
-  have ht' : t+1+1+68*12288 ≤ rankLen := by unfold blockLen at ht; omega
+  have limits := slot_limits (t := t) (n := 68*12288) (r := rankLen) ht
+  have ht' := limits.1
   obtain ⟨x,y,hx,hy,hxy⟩ :=
-    lowDiff (t := t+1) (f := f+68*L) (by omega) low_window z
+    lowDiff (t := t+1) (f := f+68*L) (m := rankLen) (b := chunk) (H := L)
+      limits.2.1 low_window z
   have hz := Int.modEq_iff_dvd.mp hxy
-  obtain ⟨a,b,ha,hb,hab⟩ := chainDiff (f := f) (H := L) (chunk := chunk)
+  obtain ⟨a,b,ha,hb,hab⟩ := chainDiff (t := t+1+1) (f := f) (H := L) (chunk := chunk)
     (rankLen := rankLen) (@highDiff) ht' hz
   have h₀ : f ≤ f+68*L := Nat.le_add_right _ _
   have h₁ : f+68*L ≤ f+68*L+L := Nat.le_add_right _ _
   have hs : 2*3^rankLen+2 ≤ L := by
-    have := Nat.pow_le_pow_right (by decide : 0 < (3:ℕ)) (Nat.le_add_right rankLen chunk)
-    have hw := low_window
-    omega
-  obtain ⟨c,hc,hd,he⟩ := control (t := t) (by omega) hs (by omega) hu
+    have hp := Nat.pow_le_pow_right (by decide : 0 < (3:ℕ)) (Nat.le_add_right rankLen chunk)
+    exact (Nat.add_le_add (Nat.mul_le_mul_left 2 hp) (Nat.le_refl 2)).trans low_window
+  obtain ⟨c,hc,hd,he⟩ := control (t := t) (m := rankLen) (H := L)
+    (lo := f) (f := f+68*L+L) (n := 1+68*12288) limits.2.2 hs (h₀.trans h₁) hu
     (hx.join ha h₀ h₁) (hy.join hb h₀ h₁)
-  have heq : f+68*L+L+L = f+70*L := by omega
-  rw [heq] at hc hd
+  rw [slot_top f L, ← Nat.add_assoc 1 1 (68*12288)] at hc hd
   refine ⟨_,_,hc,hd,he,?_⟩
   have hq : Q ≤ 69*chunk := by unfold Q chunk; decide
   apply Int.modEq_iff_dvd.mpr
   rw [show (3:ℤ)^rankLen*z - (c+(x+a)-(c+(y+b))) =
     (3:ℤ)^rankLen*z - (x-y) - (a-b) by abel]
-  exact (pow_dvd_pow (3:ℤ) (show rankLen+Q ≤ rankLen+69*chunk by omega)).trans
+  exact (pow_dvd_pow (3:ℤ) (Nat.add_le_add (Nat.le_refl rankLen) hq)).trans
     (Int.modEq_iff_dvd.mp hab)
 
 private theorem size_power {q n : ℕ} (h : 2*q < n) :
@@ -85,8 +91,8 @@ theorem unit_segment {x : ℤ} (hx : x % 3 ≠ 0) :
       exact Nat.mul_le_mul_right blockLen (show i+1 ≤ 100 from hi)
     rw [he,show (100-i)*(70*L) = (99-i)*(70*L)+70*L by
       rw [show 100-i = 99-i+1 by omega,Nat.succ_mul]]
-    exact difference_block hlo hu z
-  obtain ⟨a,ha,he⟩ := assemble (M := blockLen) (H := 70*L) (m := rankLen) size T hb
+    exact difference_block (t := i*blockLen) (f := (99-i)*(70*L)) hlo hu z
+  obtain ⟨a,ha,he⟩ := assemble (M := blockLen) (H := 70*L) (m := rankLen) (q := Q) size T hb
   rw [hT] at he
   exact ⟨a,ha,he⟩
 
@@ -101,6 +107,21 @@ private theorem target_unit (s r : ℕ) (hr : 0 < r) (z : ℤ) :
   rw [hw]
   omega
 
+private theorem undo_residue {x y m a : ℕ} {z : ℤ}
+    (h : z ≡ (x:ℤ) - y [ZMOD (m:ℤ)]) (ha : (a:ℤ) = z) :
+    x ≡ y + a [MOD m] := by
+  apply Int.natCast_modEq_iff.mp
+  rw [Nat.cast_add,ha]
+  have hh := h.symm.add_left (y:ℤ)
+  rw [show (y:ℤ) + ((x:ℤ)-(y:ℤ)) = (x:ℤ) by abel] at hh
+  exact hh
+
+private theorem match_residue {s r q w a : ℕ} {z : ℤ}
+    (h : z ≡ (2:ℤ)^s*4 - 3^r*w [ZMOD (3:ℤ)^(r+q)]) (ha : (a:ℤ) = z) :
+    2^s*4 ≡ 3^r*w + a [MOD 3^(r+q)] := by
+  refine undo_residue (z := z) ?_ ha
+  simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using h
+
 /-- The finite word cover has no row, support, or collision premise. -/
 theorem difference_cover : GoodPaths.Schedule.WordCover Q (Q*L) := by
   intro w
@@ -109,17 +130,12 @@ theorem difference_cover : GoodPaths.Schedule.WordCover Q (Q*L) := by
   obtain ⟨a,ha,hd,hz'⟩ := hz.natValue
   have hsize : 100*(70*L) ≤ Q*L := by
     rw [← Nat.mul_assoc]
-    exact Nat.mul_le_mul_right _ (by unfold Q; decide)
+    exact Nat.mul_le_mul_right L (show 100*70 ≤ Q by unfold Q; decide)
   obtain ⟨v,hv,ho,hpol⟩ := encode a (fun i => (ha i).trans_le hsize) hd
   refine ⟨v,hv,?_⟩
   unfold GoodPaths.Schedule.Matches
   rw [hv,ho,hpol]
   change 2^(Q*L)*4 ≡ 3^rankLen*w.val + polynomial a [MOD 3^(rankLen+Q)]
-  apply Int.natCast_modEq_iff.mp
-  simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
-  rw [hz']
-  have hh := he.symm.add_left ((3:ℤ)^rankLen*w.val)
-  rw [show (3:ℤ)^rankLen*w.val + (2^(Q*L)*4 - 3^rankLen*w.val) = 2^(Q*L)*4 by abel] at hh
-  exact hh
+  exact match_residue (s := Q*L) (r := rankLen) (q := Q) (w := w.val) he hz'
 
 end CollatzDeltaOne.Positive.Single.Steering

@@ -210,8 +210,7 @@ theorem local_of_pairing {g : ℕ → ℝ} (hn : ∀ j, 0 ≤ g j) (h : PairingB
       unfold Reserve.x₀ Q
       rw [show (40:ℝ) = ((40:ℕ) : ℝ) by norm_num, Real.exp_nat_mul,
         Real.exp_log (by norm_num : (0:ℝ) < 2)]
-      push_cast
-      <;> rfl
+      norm_num
     have hr' : Real.exp shifted ≤ (r : ℝ) :=
       (Real.exp_le_exp.mpr (show shifted ≤ Reserve.x₀ from sub_le_self _ (by norm_num))).trans
         (he.le.trans (Nat.cast_le.mpr hr))
