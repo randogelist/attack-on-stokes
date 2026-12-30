@@ -67,8 +67,10 @@ private theorem cancel_scale (c : ℝ) (q l : ℕ) (hl : 1 ≤ l) :
 
 theorem lower_scaled : lower * ((2^scaleOffset:ℕ):ℝ) = scaledLower := by
   rw [lower_formula]
+  -- Match the symbolic cancellation lemma without evaluating the closed powers.
+  unfold scaleOffset scaledLower
   have hl : 1 ≤ L := Nat.pow_pos (by decide : 0 < (3:ℕ))
-  exact cancel_scale _ Q L hl
+  exact cancel_scale (99 / (2000 * Real.log (4/3))) Q L hl
 
 /-- No powers of four occur in the threshold on the right. -/
 theorem explicit_iff_scaled :
@@ -77,6 +79,7 @@ theorem explicit_iff_scaled :
   rw [lower_scaled] at h
   exact explicit_iff_dyadic.trans h
 
+#print axioms CollatzDeltaOne.GoodPaths.lower_scaled
 #print axioms CollatzDeltaOne.GoodPaths.explicit_iff_scaled
 
 end

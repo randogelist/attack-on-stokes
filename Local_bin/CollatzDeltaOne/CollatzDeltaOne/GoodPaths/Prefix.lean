@@ -1,5 +1,5 @@
 import CollatzDeltaOne.GoodPaths.main
-import CollatzDeltaOne.GoodPaths.PrefixDyadic
+import CollatzDeltaOne.GoodPaths.PrefixScale
 
 /-!
 The unrestricted prefix limit and an ordinary finite-time witness for

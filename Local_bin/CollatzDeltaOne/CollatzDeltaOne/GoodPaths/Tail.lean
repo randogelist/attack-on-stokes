@@ -172,7 +172,9 @@ theorem common_cell :
       have hstep := h u (ht.trans hu) y
       rw [Nat.cast_succ, show (u:ℝ)+1+1 = (u:ℝ)+2 by ring]
       linarith only [hstep,ih]
-  exact le_trans (le_add_of_nonneg_right (by positivity)) lo
+  have hden : 0 ≤ (u:ℝ) + 1 := add_nonneg (Nat.cast_nonneg u) zero_le_one
+  have hrem : 0 ≤ E / ((u:ℝ)+1) := div_nonneg hE hden
+  exact le_trans (le_add_of_nonneg_right hrem) lo
 
 end
 end CollatzDeltaOne.GoodPaths
