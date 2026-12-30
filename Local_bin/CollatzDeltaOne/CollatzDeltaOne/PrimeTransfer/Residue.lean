@@ -1,4 +1,4 @@
-import CollatzDeltaOne.PrimeTransfer.Improved
+import CollatzDeltaOne.PrimeTransfer.Component.OrdinaryGap
 
 /-!
 A single fixed residue class modulo any power of three detects density one.
@@ -172,7 +172,7 @@ theorem residue_criterion (t a : ℕ) :
     obtain ⟨T, hT⟩ := residue_hits_bounded t a X
     exact ⟨X, hx, 1, T, (Nat.mul_le_mul_left k hT).trans_lt hcount⟩
   · intro h
-    obtain ⟨hb, δ, hl, hu, ht⟩ := Improved.density
+    obtain ⟨hb, δ, hl, hu, ht⟩ := Front.density
     suffices δ = 1 by rwa [← this]
     by_contra hn
     obtain ⟨⟨c, _, N, hc⟩, ⟨d, _, M, hd⟩⟩ :=
@@ -195,6 +195,34 @@ theorem residue_criterion (t a : ℕ) :
           ((CollatzDensity.terminates_iff_ordinary n).mpr hn.2))
     omega
 
+/-- A single failure forces positive lower density of failures. -/
+theorem bad_lower {n : ℕ} (hn : CollatzDensity.Bad n) :
+    PositiveLower CollatzDensity.Bad := by
+  obtain ⟨_,δ,_,hu,ht⟩ := Front.density
+  have hlt : δ < 1 := by
+    refine lt_of_le_of_ne hu ?_
+    intro he
+    subst δ
+    exact hn.2 ((CollatzDensity.terminates_iff_ordinary n).mpr
+      (Component.ordinary_iff.mp ht n hn.1))
+  exact lower_of_residue_ratio (p := CollatzDensity.Bad) (f := fun X => 1-share X)
+    bad_ratio (sub_pos.mpr hlt) (tendsto_const_nhds.sub ht)
+
+/-- Specialize to the project's progression 768t + 763, without a
+separate hypothesis about the density of every predecessor set. -/
+theorem progression_iff :
+    CollatzDensity.ProgressionDensityOne ↔ CollatzDensity.OrdinaryCollatz := by
+  rw [← CollatzDensity.collatz_iff_ordinary]
+  refine ⟨?_,CollatzDensity.collatz_implies_progression_density_one⟩
+  intro h n hn
+  by_contra hb
+  have hd := CollatzDensity.density_transfer CollatzDensity.bad_invariant
+    (bad_lower (n := n) ⟨hn,hb⟩)
+  exact positiveLower_not_upperDensityOne
+    (positiveLower_mono hd (fun _ hx => hx.2)) h
+
+#print axioms bad_lower
+#print axioms progression_iff
 #print axioms residue_positiveLower
 #print axioms residue_both_fates
 #print axioms residue_criterion

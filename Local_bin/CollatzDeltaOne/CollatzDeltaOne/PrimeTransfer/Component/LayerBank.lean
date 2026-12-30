@@ -1,4 +1,5 @@
 import CollatzDeltaOne.PrimeTransfer.Component.FreeNode
+import CollatzDeltaOne.Positive.TowardOne.Median
 
 /-! A bound for the reciprocal sum of the predecessors of a general node.
 The private realization and telescoping lemmas here are adapted from
@@ -127,9 +128,9 @@ private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
     _ = _ := by field_simp <;> ring
 
 private theorem persist {K : ℝ} (hK : 0 ≤ K) {T y : ℕ}
-    (hp : 0 < T) (hk : K / (T:ℝ) ≤ 1/4) (hi : 1/2 ≤ value T y)
+    (hp : 0 < T) (hk : K / (T:ℝ) ≤ 1/4) (hi : 3/8 ≤ value T y)
     (hs : ∀ t ≥ T, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
-    ∀ t ≥ T, 1/4 ≤ value t y := by
+    ∀ t ≥ T, 1/8 ≤ value t y := by
   have ht : ∀ t ≥ T, value T y - K / (T:ℝ) ≤ value t y - K / (t:ℝ) := by
     intro t h
     induction t, h using Nat.le_induction with
@@ -141,21 +142,22 @@ private theorem persist {K : ℝ} (hK : 0 ≤ K) {T y : ℕ}
   linarith only [ht t h, hi, hk, hn]
 
 
+/-- Keeping only the lighter half lets the pivot search use half the depth. -/
 def Reserve (T : ℕ) : Prop :=
-  ∃ a : ℕ, ∀ y : ℕ, 0 < y → y ≡ a [MOD 3^T] →
-    ∀ t ≥ T, (1:ℝ)/4 ≤ ∑ n ∈ bank t y, (y:ℝ)/n
+  ∃ a : ℕ, ∀ y : ℕ, 0 < y → y ≡ a [MOD 3^(TowardOne.Median.rank T)] →
+    ∀ t ≥ T, (1:ℝ)/8 ≤ ∑ n ∈ bank t y, (y:ℝ)/n
 
 theorem reserve_of_rate {K : ℝ} {T : ℕ} (hT : 2 ≤ T) (hK : 0 ≤ K)
     (hk : K / (T:ℝ) ≤ 1/4)
     (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
     Reserve T := by
   have hp : 0 < T := by omega
-  obtain ⟨a,_,ha⟩ := high T hT
+  obtain ⟨a,_,ha⟩ := TowardOne.Median.kept_high T hT
   refine ⟨a,?_⟩
   intro y hy he t ht
-  have hstart : 1/2 ≤ value T y := by
-    apply le_trans _ (value_lower T y)
-    rw [mass_congr (good T) he]
+  have hstart : 3/8 ≤ value T y := by
+    apply le_trans _ (TowardOne.Median.kept_lower T y)
+    rw [TowardOne.Median.kept_congr (t := T) he]
     exact ha
   have hkeep := persist hK hp hk hstart (fun u hu => hs u hu y) t ht
   exact hkeep.trans ((value_upper t y).trans (bank_bound hy univ))

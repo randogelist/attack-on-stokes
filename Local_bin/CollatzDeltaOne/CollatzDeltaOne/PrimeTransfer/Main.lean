@@ -38,7 +38,7 @@ theorem lateRough_shell : Sieve.Shell lateRough := by
 /-- The optimized positivity theorem rules out the spurious root b = 1. -/
 theorem density :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Improved.density
+  obtain ⟨hpos, δ, hlow, hle, ht⟩ := Front.density
   exact ⟨δ, hpos.trans_le hlow, hle, ht⟩
 
 def DensityOne : Prop := Tendsto share atTop (𝓝 1)
@@ -187,8 +187,8 @@ theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {n : ℕ} (hn : 0 < n) (hb : ¬ CollatzDensity.OrdinaryTerminates n)
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ)) :
     ∃ E : ℝ, Tendsto (pairError P Q) atTop (𝓝 E) ∧
-      2 * Improved.bound ≤ ((Component.scale Improved.start * n : ℕ) : ℝ) * E := by
-  obtain ⟨hp,d,hl,hu,ht⟩ := Improved.density
+      2 * Front.bound ≤ ((Component.scale Front.start * n : ℕ) : ℝ) * E := by
+  obtain ⟨hp,d,hl,hu,ht⟩ := Front.density
   have he := tendsto_nhds_unique ht hd
   subst d
   have hδ := hp.trans_le hl
@@ -196,19 +196,20 @@ theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
   refine ⟨_,he',?_⟩
   have hg := Component.explicit_gap hn hb hd
   have hm := mul_le_mul_of_nonneg_right hg hδ.le
-  generalize ((Component.scale Improved.start * n : ℕ) : ℝ) = C at hm ⊢
+  generalize ((Component.scale Front.start * n : ℕ) : ℝ) = C at hm ⊢
   linarith only [hl,hm]
 
 /-- A common ordinary natural density for all of the tests. No prime
 transfer, moment or sieve estimate is an input to this theorem. -/
 theorem frontier :
-    ∃ δ : ℝ, Improved.bound ≤ δ ∧
-      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^217)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
+    ∃ δ : ℝ, Front.bound ≤ δ ∧
+      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^139)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
       (δ = 1 ↔ CollatzDensity.OrdinaryCollatz) ∧
+      (δ = 1 ↔ CollatzDensity.ProgressionDensityOne) ∧
       (δ = 1 ↔ CofinalCertificates) ∧
       (∀ t a : ℕ, δ = 1 ↔ ResidueTest t a) := by
-  obtain ⟨_,δ,hl,hu,ht⟩ := Improved.density
-  obtain ⟨d,hdec,_,hd⟩ := Improved.decimal
+  obtain ⟨_,δ,hl,hu,ht⟩ := Front.density
+  obtain ⟨d,hdec,_,hd⟩ := Front.decimal
   have he := tendsto_nhds_unique hd ht
   subst d
   have h1 : δ = 1 ↔ DensityOne := by
@@ -216,7 +217,8 @@ theorem frontier :
     · intro e
       rwa [e] at ht
     · exact fun h => tendsto_nhds_unique ht (show Tendsto share atTop (𝓝 1) from h)
-  exact ⟨δ,hl,hdec,hu,ht,h1.trans Component.ordinary_iff,h1.trans cofinal_criterion,
+  exact ⟨δ,hl,hdec,hu,ht,h1.trans Component.ordinary_iff,
+    (h1.trans Component.ordinary_iff).trans progression_iff.symm, h1.trans cofinal_criterion,
     fun t a => h1.trans (residue_criterion t a)⟩
 
 #print axioms octave_eq

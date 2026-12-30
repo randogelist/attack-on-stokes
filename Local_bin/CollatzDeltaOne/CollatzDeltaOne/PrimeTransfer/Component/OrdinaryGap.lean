@@ -1,5 +1,5 @@
 import CollatzDeltaOne.PrimeTransfer.Component.ComponentMass
-import CollatzDeltaOne.PrimeTransfer.Improved
+import CollatzDeltaOne.PrimeTransfer.Front
 
 /-! A positive fraction of starts would fail if even one positive start
 failed. The constant here is uniform in the start. -/
@@ -10,12 +10,12 @@ open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
-def scale (T : ℕ) : ℕ := 16 * 5^(2*3^T)
+def scale (T : ℕ) : ℕ := 32 * 5^(2*3^(Positive.TowardOne.Median.rank T))
 
 theorem component_bound {T : ℕ} (hr : Reserve T) (n : ℕ) (hn : 0 < n) (N : ℕ) :
     ∃ X ≥ N, 0 < X ∧ X ≤ scale T * n * (members n X).card := by
   obtain ⟨a,ha⟩ := hr
-  obtain ⟨y,hy,hm,hnr,he,hu⟩ := free_residue n hn T a
+  obtain ⟨y,hy,hm,hnr,he,hu⟩ := free_residue n hn (Positive.TowardOne.Median.rank T) a
   obtain ⟨X,hx,hX,hb⟩ := frequent hy hm hnr (ha y hy he) N
   refine ⟨X,hx,hX,hb.trans (Nat.mul_le_mul_right _ ?_)⟩
   rw [scale, mul_assoc]
@@ -55,7 +55,6 @@ theorem deficit {T n : ℕ} (hr : Reserve T) (hn : 0 < n)
   have eq : share X * (X:ℝ) = ((hits X).card:ℝ) := by
     rw [share, ←hits_count, div_mul_cancel₀ _ hx'.ne']
   have he := congrArg (fun z : ℝ => (C:ℝ)*z) eq
-  dsimp only at he
   linarith only [mul_lt_mul_of_pos_right hs hx', hk,
     mul_le_mul_of_nonneg_left hm (Nat.cast_nonneg C : (0:ℝ) ≤ C), he]
 
@@ -63,8 +62,8 @@ theorem deficit {T n : ℕ} (hr : Reserve T) (hn : 0 < n)
 every component. The factor n is the original positive input. -/
 theorem explicit_gap {n : ℕ} (hn : 0 < n) (hb : ¬ CollatzDensity.OrdinaryTerminates n)
     {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
-    1 ≤ ((scale Improved.start * n : ℕ) : ℝ) * (1-δ) :=
-  deficit Improved.reserve hn hb hd
+    1 ≤ ((scale Front.start * n : ℕ) : ℝ) * (1-δ) :=
+  deficit Front.reserve hn hb hd
 
 theorem uniform_gap : ∃ C : ℕ, 0 < C ∧ ∀ δ : ℝ, Tendsto share atTop (𝓝 δ) →
     ∀ n : ℕ, 0 < n → ¬CollatzDensity.OrdinaryTerminates n →
@@ -80,7 +79,8 @@ theorem ordinary_iff :
   · intro ht n hn
     by_contra hb
     obtain ⟨T,hr⟩ := reserve_exists
-    simpa using deficit hr hn hb ht
+    have hh := deficit hr hn hb ht
+    norm_num at hh
   · intro h
     apply (tendsto_const_nhds (x := (1:ℝ))).congr'
     filter_upwards [eventually_ge_atTop (1:ℕ)] with X hx

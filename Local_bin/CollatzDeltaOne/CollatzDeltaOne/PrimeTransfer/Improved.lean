@@ -257,7 +257,7 @@ private theorem smaller_rank {a b : ℕ} (h : a < b) :
   unfold TowardOne.Median.rank
   omega
 
-private theorem floor_gain {r s : ℕ} (h : r - 1 < s - 1) : floorAt s < floorAt r := by
+theorem floor_gain {r s : ℕ} (h : r - 1 < s - 1) : floorAt s < floorAt r := by
   have ha : (3:ℕ)^(r-1) < 3^(s-1) := pow_lt_pow_right₀ (by decide) h
   have hb : (2:ℝ)^(2 * 3^(r-1)) < (2:ℝ)^(2 * 3^(s-1)) :=
     pow_lt_pow_right₀ (by norm_num) (Nat.mul_lt_mul_of_pos_left ha (by decide))
@@ -266,6 +266,7 @@ private theorem floor_gain {r s : ℕ} (h : r - 1 < s - 1) : floorAt s < floorAt
     (one_div_lt_one_div_of_lt (by positivity)
       (mul_lt_mul_of_pos_left hb (by norm_num))) drift_pos
 
+set_option exponentiation.threshold 800 in
 /-- Compare the two floors before instantiating the large exponents. -/
 theorem gain : CollatzDeltaOne.Positive.Windows.Shorter.bound < bound :=
   floor_gain (r := TowardOne.Median.rank start) (s := TowardOne.Median.rank Shorter.start)
