@@ -48,7 +48,8 @@ theorem prefix_power (k x : ℕ) (hx : x % 3 ≠ 0) :
       exact (show Nat.Coprime 3 2 by decide).pow_left _
     apply Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one
     have he : 2 * 2^(2*j+1) = (4:ℕ)^j * (3*1+1) := by
-      rw [pow_succ, pow_mul, show (2:ℕ)^2 = 4 by decide, mul_left_comm 2 (4^j) 2]
+      rw [pow_succ, pow_mul, show (2:ℕ)^2 = 4 by decide, mul_left_comm 2 (4^j) 2,
+        show (2:ℕ)*2 = 3*1+1 by decide]
     rw [he]
     exact hm
 
@@ -85,7 +86,7 @@ theorem one_slot_hit {k t y : ℕ} (ht : 2 * 3^k ≤ t)
   obtain ⟨r,hr,hm⟩ := one_slot_congruence ht hy i
   refine ⟨[r], ⟨hr, trivial⟩, ?_⟩
   simpa only [translation, mul_zero, add_zero, List.length_cons, List.length_nil,
-    pow_one] using hm
+    zero_add, pow_one] using hm
 
 /-- The one-slot construction keeps the odd count exactly. -/
 theorem single_slot {k t y : ℕ} (ht : 2 * 3^k ≤ t)
@@ -158,11 +159,22 @@ private theorem scale_slots (a j : ℕ) :
   unfold widthAt
   rw [Nat.add_comm a j, pow_add, ← Nat.mul_assoc]
 
+-- Identify the width separately, outside products. Comparing the two
+-- whole products by conversion would try to evaluate the ternary power.
+private theorem width_spec (a : ℕ) : widthAt a = 3^a := rfl
+
+private theorem fixed_width : widthAt (2^34) = L :=
+  width_spec (2^34)
+
+private theorem slots_at_width (a k l : ℕ) (hk : k = a + 25) (hl : widthAt a = l) :
+    2 * widthAt k = 1694577218886 * l := by
+  rw [hk, scale_slots, hl, show (2:ℕ) * 3^25 = 1694577218886 by decide]
+
 -- These are closed natural calculations. The largest power evaluated
 -- in these identities is 2^40. In particular L stays symbolic.
 private theorem setup_cost : 4 * budget Q (2^34) = 75557863730312369930240 := rfl
 private theorem slot_cost : 2 * widthAt prefixDigits = 1694577218886 * L :=
-  scale_slots (2^34) 25
+  slots_at_width (2^34) prefixDigits L rfl fixed_width
 
 private theorem width_lower : 847288609443 ≤ L :=
   Nat.pow_le_pow_right (by decide : 0 < (3:ℕ)) (by decide : 25 ≤ (2:ℕ)^34)
@@ -184,14 +196,36 @@ private theorem reduced_window (l u : ℕ) (hl : 847288609443 ≤ l)
     _ = 2199023255552 * l := by
       rw [← Nat.mul_assoc 3 137438953472 l, ← Nat.add_mul, ← Nat.add_mul, coefficient_sum]
 
+-- Normalize only the small coefficients, while l is still a variable.
+private theorem prefix_window_room_at (l b d q u : ℕ)
+    (hb : b = 75557863730312369930240) (hd : d = 1694577218886 * l)
+    (hq : q = 2^40) (hl : 847288609443 ≤ l) (hu : u ≤ 2^37 * l) :
+    b + d + 3*u ≤ 2 * (q * l) := by
+  rw [hb, hd, hq, ← Nat.mul_assoc 2, show 2 * (2:ℕ)^40 = 2199023255552 by decide]
+  rw [show (2:ℕ)^37 = 137438953472 by decide] at hu
+  exact reduced_window l u hl hu
+
 theorem prefix_window_room (u : ℕ) (hu : u ≤ 2^37 * L) :
-    4 * budget Q (2^34) + 2 * widthAt prefixDigits + 3*u ≤ 2 * (Q * L) := by
-  rw [setup_cost, slot_cost, ← Nat.mul_assoc 2 Q L]
-  exact reduced_window L u width_lower hu
+    4 * budget Q (2^34) + 2 * widthAt prefixDigits + 3*u ≤ 2 * (Q * L) :=
+  prefix_window_room_at L (4 * budget Q (2^34)) (2 * widthAt prefixDigits) Q u
+    setup_cost slot_cost rfl width_lower hu
 
 theorem prefix_base_room :
     4 * budget Q (2^34) + 2 * widthAt prefixDigits ≤ 2 * (Q * L) :=
   (Nat.le_add_right _ _).trans (prefix_window_room 0 (Nat.zero_le _))
+
+-- Transport both the cut and weight before substituting the fixed width.
+private theorem weighted_at_width (q a k l u : ℕ) (w : ℝ)
+    (hl : widthAt a = l) (hw : (2 * (l:ℝ))^q / 4^(q*l) = w)
+    (hs : 4 * budget q a + 2 * widthAt k + 3*u ≤ 2 * (q*l))
+    (i : Fin (widthAt k)) :
+    ∃ n ∈ Inverse.layer (2 * (q*l) + u),
+      n % widthAt k = i.val ∧
+      Inverse.odds (2 * (q*l) + u) n = budget q a + u + 1 ∧
+      w ≤ Inverse.factor (2 * (q*l) + u) n := by
+  subst w
+  subst l
+  exact weighted_prefix_at q a k u hs i
 
 /-- The window length is one sixteenth of the base depth. Witnesses
 may depend on both u and i. No cofinal assertion is made here. -/
@@ -201,13 +235,22 @@ theorem finite_prefix_window (u : ℕ) (hu : u ≤ 2^37 * L)
       n % widthAt prefixDigits = i.val ∧
       Inverse.odds (2 * (Q * L) + u) n = budget Q (2^34) + u + 1 ∧
       weight ≤ Inverse.factor (2 * (Q * L) + u) n :=
-  weighted_prefix_at Q (2^34) prefixDigits u (prefix_window_room u hu) i
+  weighted_at_width Q (2^34) prefixDigits L u weight fixed_width rfl
+    (prefix_window_room u hu) i
+
+private theorem drop_zero_offset {d : ℕ} (s v : ℕ) (w : ℝ) (i : Fin d)
+    (h : ∃ n ∈ Inverse.layer (s+0), n % d = i.val ∧
+      Inverse.odds (s+0) n = v ∧ w ≤ Inverse.factor (s+0) n) :
+    ∃ n ∈ Inverse.layer s, n % d = i.val ∧ w ≤ Inverse.factor s n := by
+  rw [Nat.add_zero] at h
+  obtain ⟨n,hn,hi,_,hw⟩ := h
+  exact ⟨n,hn,hi,hw⟩
 
 theorem finite_prefix (i : Fin (widthAt prefixDigits)) :
     ∃ n ∈ Inverse.layer (2 * (Q * L)), n % widthAt prefixDigits = i.val ∧
-      weight ≤ Inverse.factor (2 * (Q * L)) n := by
-  obtain ⟨n,hn,hi,_,hw⟩ := finite_prefix_window 0 (Nat.zero_le _) i
-  exact ⟨n,hn,hi,hw⟩
+      weight ≤ Inverse.factor (2 * (Q * L)) n :=
+  drop_zero_offset (2 * (Q * L)) (budget Q (2^34) + 0 + 1) weight i
+    (finite_prefix_window 0 (Nat.zero_le _) i)
 
 /-- Distinct residues select distinct terms in any nonnegative sum
 over one layer. This also applies to the continuation at a later cut. -/
