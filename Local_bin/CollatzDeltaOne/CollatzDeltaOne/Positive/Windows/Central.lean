@@ -39,19 +39,19 @@ private theorem central_layer {n a b h i : ℕ}
     (hj' : |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/2^161)) :
     (n:ℝ)^8 * defect h (layer a b h i) ≤ 6 * 11^8 * 2^1546 * (2:ℝ)^n := by
   have hn' : 1000 ≤ (n:ℝ) := by exact_mod_cast (show 1000 ≤ n by omega)
-  have he : (a:ℝ)+b = n := by exact_mod_cast hab
+  have he : (a:ℝ)+(b:ℝ) = (n:ℝ) := by exact_mod_cast hab
   have ha' : (n:ℝ) ≤ 5*((a:ℝ)+1) := by exact_mod_cast (show n ≤ 5*(a+1) by omega)
   have hw : (n:ℝ)/2^161 ≤ (n:ℝ)/1000 :=
     div_le_div_of_nonneg_left (Nat.cast_nonneg _) (by norm_num) (by norm_num)
   have hh : 1000*(h+1) ≤ 503*n := by
     rw [Nat.cast_sub hi] at hj'
-    have h' : (1000:ℝ)*((h:ℝ)+1) ≤ 503*n := by
+    have h' : (1000:ℝ)*((h:ℝ)+1) ≤ 503*(n:ℝ) := by
       linarith only [hn',he,hw,(abs_le.mp hi').2,(abs_le.mp hj').2]
     exact_mod_cast h'
   have hr : (n:ℝ) ≤ 11*((i:ℝ)+1) := by
     linarith only [hn',ha',hw,(abs_le.mp hi').1]
   have hc := center (h := h) (a := a) (b := b) (i := i) (k := 8)
-    (by positivity : 0 ≤ (2:ℝ)^1546) (modulus hh (by omega))
+    (by positivity : 0 ≤ (2:ℝ)^1546) (modulus (b := b) hh (by omega))
     (fun z hz => Staged.stage8 h z hz a i (h-i) (by omega))
   rw [hab] at hc
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) hr 8)
@@ -121,7 +121,7 @@ theorem histogram (n : ℕ) (hn : 2^336 ≤ n) :
   have hB : 0 ≤ B := by unfold B; positivity
   have hh : (∑ h ∈ range (n+1), ∑ i ∈ range (h+1), F h i) ≤
       ((n:ℝ)+1)^2 * B + 18*w^2*A := by
-    refine Central.count hab hw (by unfold A; positivity) hB F ?_
+    refine Central.count (A := A) hab hw (by unfold A; positivity) hB F ?_
     intro h _ i hi
     split
     · rename_i he
@@ -175,7 +175,7 @@ theorem density : 0 < bound ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨hb, hg⟩ := geom_bound 6 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
   exact ⟨floorAt_pos _, from_fourth (D := 2^336) (by decide)
-    (by unfold total; positivity) hb histogram hg fourth_budget⟩
+    (by unfold total; positivity : 0 ≤ total) hb histogram hg fourth_budget⟩
 
 theorem digits_le : TowardOne.Median.rank start ≤ 2*10^103 := by decide
 
