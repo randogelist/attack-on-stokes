@@ -1,3 +1,4 @@
+import CollatzReciprocal20.Spine.Quota
 import CollatzReciprocal20.Spine.Pair
 import CollatzReciprocal20.Spine.Block
 
@@ -8,9 +9,6 @@ namespace CollatzRS20
 open Finset
 set_option maxHeartbeats 8000000
 variable {D : ℕ} [NeZero D]
-
-def pairNext (x : ℕ × ℕ) (b : Fin 3) : ℕ × ℕ :=
-  (x.1 - 1, x.2 * 3^b.val)
 
 noncomputable def pairProbability (_ : ℕ × ℕ) (b : Fin 3) : ℝ :=
   if b = 1 then 1/2 else 1/4

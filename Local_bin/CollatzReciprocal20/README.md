@@ -1,47 +1,47 @@
 # Collatz reciprocal summability at exponent 20
 
-## HistogramBound work check
+## Leaner 03 work check
 
-The first target is `+CollatzReciprocal20.Spine.BXM28:leanArts` on Leaner-03.
-This is source for a native work check. No compiler result is assumed.
+The focused target is `+CollatzReciprocal20.HistogramBound.main:leanArts`.
+The original proposition in `Spine/Statement.lean` is unchanged. The separate
+downstream module `CollatzReciprocal20.main` contains the candidate reduction
+to reciprocal summability. It is outside this focused check.
 
-* `Core` contains the short orbit definitions and parity lift shared with the downstream argument.
-* `Word` expands the reversed parity word as an integer numerator and reindexes one full period by words and starting classes.
-* `OffsetTransport` converts each of the two cell counts. The map on residues is v ↦ 2^t v + 3^h modulo 3^(h+1).
-* `BXM28` gives the exact identity `offsetVariation_eq`, an equivalence with the dyadic test and the implication `histogram_of_bxm28` from the single exponent 100011.
+## What remains
 
-BXM (28) is a statement about words alone. It still needs its decay proof. No global axiom supplies the estimate.
-The original proposition in `Spine/Statement.lean` is unchanged. The separate downstream module `CollatzReciprocal20.main` contains the candidate reduction to reciprocal summability. It is outside this focused check.
+The most direct sufficient input here is `FixedQuota 100014`. It bounds the
+number of bit strings with fewer than 30004340 large phases by
+4^⌊9r/10⌋ / (4·20^100014), uniformly for all sufficiently large ranks r
+and all frequencies prime to 3. See [the integer scan](Paper/IntegerScan.md)
+for the paper argument and its connection to BXM (28). This high-quota
+bound is open in Lean. No additional global axiom supplies it.
 
-The paper argument in `Paper/BXM_r5.txt` and `Paper/Derivation.md` is distinct from the Lean work. The original source snapshot is 0b2bd13272930c8a9881577f92f08287b3b83b9f. The support files were copied from Local_bin/Collatz/EndpointLimits. Use Lean 4.33.0 and the repository NativeMathlib433 foundation specified by the manifest. Workflow reference d6e45427d42404ef1dc0b6e3962c917522965e30.
+The separate `shortCount_one` proof targets zero misses for quota one from
+rank 18 onwards. The candidate `first_contraction` then gives an unconditional
+99/100 contraction. Further decay is needed to reach the final exponent.
 
-## From primitive decay to the histogram
+## Source map
 
-The extended target is `+CollatzReciprocal20.HistogramBound.main:leanArts`.
-The original histogram module needed an explicit natural cast and membership proofs at the two filtered counts. This revision includes those fixes.
-
-The extended target is conditional on `ReducedStep 100014`, a one-step bound for actual character sums. The alternative `PrimitiveBound 100014` is the denominator-cleared form of (29) for the suffixes. Neither is asserted as an axiom.
-
-| File | Role |
+| Modules | Role |
 | --- | --- |
-| Decay | Counting within residue classes, predictable scan bound, strong induction |
-| OffsetMoment | Numerator injectivity, exact first moment, and untruncated prefix energy |
+| Core, Histogram, Precision | Dyadic lifts, integer discrepancy and the power needed in (28) |
+| Word, OffsetTransport, BXM28 | Exact identity between word variation and twice the discrepancy |
+| Decay, OffsetMoment | Numerator injectivity, untruncated prefix energy, scan and descent lemmas |
 | WordSplit, Law | Concatenation and exact convolution on a fixed ternary ring |
 | Projection, Parseval | Primitive projection and the counting-measure Fourier norm |
-| Binomial, BadSlice | Discarded mass for high total or low suffix count |
-| GoodSlice | Pointwise suffix control and prefix energy |
-| Primitive, Reduced | Remove the ambient factor in the character and iterate a one-step bound |
-| Slices, FromPrimitive | Sum the two count indices and absorb three powers |
-| HistogramBound/main | Specialized implications at exponent 100014 |
+| Binomial, BadSlice, GoodSlice | Two discarded cases and the retained suffix calculation |
+| Primitive, Reduced, Slices, FromPrimitive | Estimate (29) at power N implies (28) at power N−3 |
+| Pair, Block, Scan | Two-bit character expansion and a finite contraction criterion |
+| Quota, OneHit | Integer shortfall count and the deterministic first hit |
+| IntegerScan, FixedQuota | Compare the character with the arithmetic test and specialize its quota |
+| HistogramBound/main | Specialized implications at exponent 100014 and axiom queries |
 
-The concrete cancellation estimate on primitive frequencies remains open in Lean.
-A compilation of these implications would still leave that mathematical input to supply.
+[CheckScan.mjs](Paper/CheckScan.mjs) compares the histograms through depth 17
+and the pair recursion with raw bit enumeration up to rank 6. These finite
+checks are independent of Lean. Appendix A is in [BXM_r5.txt](Paper/BXM_r5.txt).
+[Derivation.md](Paper/Derivation.md) records the downstream argument.
 
-## From the pair scan to primitive decay
-
-The same focused target now includes Pair, Block and Scan. Its strongest
-candidate is `histogram_of_pair_scarcity`. The finite scan has pair probabilities
-1/4, 1/2, 1/4. It records a hit when the sum of the three contracted weights
-is at most a fixed θ < 1. The input says that for each fixed M the probability
-of fewer than M hits tends to zero uniformly in the primitive frequency.
-The input is still open. No rate of convergence is used.
+Support files are from Local_bin/Collatz/EndpointLimits at
+0b2bd13272930c8a9881577f92f08287b3b83b9f. Use Lean 4.33.0 and the repository
+NativeMathlib433 foundation specified by the manifest. Workflow reference
+d6e45427d42404ef1dc0b6e3962c917522965e30.

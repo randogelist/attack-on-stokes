@@ -1,7 +1,7 @@
 import CollatzReciprocal20.Spine.FromPrimitive
-import CollatzReciprocal20.Spine.Scan
+import CollatzReciprocal20.Spine.FixedQuota
 
-/-! Focused work check. The sparse phase estimate is still an input. -/
+/-! Focused work check. The fixed quota estimate is still an input. -/
 namespace CollatzRS20
 
 theorem histogram_of_primitive (h : PrimitiveBound 100014) : HistogramBound :=
@@ -16,6 +16,15 @@ theorem histogram_of_block (h : BlockContraction 100014) : HistogramBound :=
 theorem histogram_of_pair_scarcity (h : PairScarcity) : HistogramBound :=
   histogram_of_block (block_of_scarcity 100014 h)
 
+theorem histogram_of_fixed_quota (h : FixedQuota 100014) : HistogramBound :=
+  histogram_of_block (block_of_fixed_quota h)
+
+theorem histogram_of_integer_scarcity (h : IntegerScarcity) : HistogramBound :=
+  histogram_of_pair_scarcity (pair_scarcity_of_integer h)
+
+#print axioms shortCount_one
+#print axioms first_contraction
+#print axioms histogram_of_fixed_quota
 #print axioms histogram_of_pair_scarcity
 #print axioms offsetVariation_eq
 #print axioms prefixFiber_joint
