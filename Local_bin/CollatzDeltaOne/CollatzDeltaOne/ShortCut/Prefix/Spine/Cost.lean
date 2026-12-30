@@ -67,9 +67,6 @@ theorem witness_size {X T : ℕ} : allStarts X T ≤ 2^T := by
     have hkt : k ≤ T := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
     exact Finset.mem_Icc.mpr ⟨(Finset.mem_Icc.mp hx).1,
       hu.trans (Nat.pow_le_pow_right (by decide) hkt)⟩
-  have hc := Finset.card_le_card hs
-  rw [Nat.card_Icc] at hc
-  unfold allStarts
-  omega
+  simpa [allStarts, Nat.card_Icc] using Finset.card_le_card hs
 
 end CollatzDeltaOne.ShortCut.Prefix

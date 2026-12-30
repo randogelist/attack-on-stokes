@@ -188,9 +188,7 @@ theorem all_obstruction {n r : ℕ} (hn : 0 < n) (hx : n ≤ 2^r)
     unfold witnessed
     exact filter_subset _ _
   have hu : (Icc 1 (2^j : ℕ)).card ≤ (witnessed (2^j) (32*r)).card := by
-    rw [Nat.card_Icc]
-    unfold allStarts at hc
-    omega
+    simpa [allStarts, Nat.card_Icc] using hc
   have he := eq_of_subset_of_card_le hs hu
   have hm : n ∈ witnessed (2^j) (32*r) := by
     rw [he]

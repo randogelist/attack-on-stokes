@@ -57,7 +57,7 @@ theorem blocks_of_sum {c : Counter} {δ : ℝ} (hd : 0 < δ)
     apply (div_lt_iff₀ hm').mpr
     rw [mul_comm (δ/16)]
     exact (div_lt_iff₀ hp).mp hm
-  refine ⟨m + 2^N, by omega, ?_⟩
+  refine ⟨m + 2^N, hm₀.trans_le (Nat.le_add_right m (2^N)), ?_⟩
   intro r
   apply (checkBlock_iff _ _ _).mpr
   by_cases hr : N ≤ r
