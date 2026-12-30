@@ -54,7 +54,7 @@ theorem shell_bound_of_mix (h : ShellMix) : ∃ C : ℝ, ShellBound C := by
 
 noncomputable def tailError (C : ℝ) (m : ℕ) : ℝ := C / (2 * (m : ℝ)^2)
 
-private theorem step {C : ℝ} (hc : 0 ≤ C) {m : ℕ} (hm : 4 ≤ m) :
+theorem error_step {C : ℝ} (hc : 0 ≤ C) {m : ℕ} (hm : 4 ≤ m) :
     C / ((m : ℝ) + 1)^3 ≤ tailError C m - tailError C (m+1) := by
   have hp : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
   unfold tailError
@@ -66,7 +66,7 @@ private theorem dyadic_step {C : ℝ} (h : ShellBound C) (b : ℕ)
     (m : ℕ) (hm : 4 ≤ m) :
     |signed (max b (2^(m+1))) - signed (max b (2^m))| ≤
       tailError C m - tailError C (m+1) := by
-  have hstep := step h.1 hm
+  have hstep := error_step h.1 hm
   have hp : (2 : ℕ)^m ≤ 2^(m+1) := Nat.pow_le_pow_right (by decide) (Nat.le_succ m)
   rcases le_total b (2^(m+1)) with hb | hb
   · rw [max_eq_right hb]
