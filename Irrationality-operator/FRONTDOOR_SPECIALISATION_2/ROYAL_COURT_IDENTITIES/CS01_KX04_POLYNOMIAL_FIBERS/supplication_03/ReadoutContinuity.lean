@@ -25,18 +25,18 @@ theorem cs01_code_readout_continuous (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
       ∑' j : ℕ, dirichletLTerm b σ c i j) := by
     apply continuous_tsum (u := fun j : ℕ =>
       (1 / (denom b j : ℝ)) * dirichletLBound) ?_ hmaj
-    · intro j
-      change Continuous (fun c : FrontdoorCode b σ =>
-        ((c.val j : ℂ) / (denom b (j+1) : ℂ)) * dirichletLValue i (j+1))
-      exact (continuous_of_discreteTopology : Continuous (fun k : ℕ =>
-        ((k : ℂ) / (denom b (j+1) : ℂ)) * dirichletLValue i (j+1))).comp
-        ((continuous_apply j).comp continuous_subtype_val)
     · intro j c
       rw [ax04_term_norm_eq]
       exact (mul_le_mul_of_nonneg_left (ax03_value_uniform_bound i (j+1))
         (variableTerm_nonneg b c.val j)).trans
         (mul_le_mul_of_nonneg_right (variableTerm_le_inv_denom b σ c.val c.property j)
           kx03_LBound_nonneg)
+    · intro j
+      change Continuous (fun c : FrontdoorCode b σ =>
+        ((c.val j : ℂ) / (denom b (j+1) : ℂ)) * dirichletLValue i (j+1))
+      exact (continuous_of_discreteTopology : Continuous (fun k : ℕ =>
+        ((k : ℂ) / (denom b (j+1) : ℂ)) * dirichletLValue i (j+1))).comp
+        ((continuous_apply j).comp continuous_subtype_val)
   change Continuous (fun c : FrontdoorCode b σ => dirichletLValue i 0 +
     ∑' j : ℕ, dirichletLTerm b σ c i j)
   exact continuous_const.add hseries

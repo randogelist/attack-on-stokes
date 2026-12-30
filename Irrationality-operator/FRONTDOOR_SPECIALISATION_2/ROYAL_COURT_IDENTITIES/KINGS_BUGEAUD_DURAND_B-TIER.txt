@@ -1,0 +1,1142 @@
+KING'S COURT -> BUGEAUD–DURAND (B-TIER)
+Public target: https://lefttosolve.com/p/bugeaud-durand-cantor-irrationality-exponents
+Exact Lean target: https://github.com/lefttosolve2/open-math-agents/blob/main/statements/bugeaud-durand-cantor-irrationality-exponents.lean
+Donor audit: https://github.com/randogelist/test/actions/runs/51675587785/job/159738338190
+Screened 2026-12-25: exact proof path absent on upstream main; no exact open proof PR found. The proposal PR is not a solution.
+This new transfer is an on-paper derivation, not a native Lean PASS.
+
+C = ternary Cantor set, δ = log 2 / log 3, E_t = {x in C minus Q : μ(x) >= t}.
+Public target: dimH(E_t) = max(δ/t, δ+2/t-1) for every finite real t>=2.
+
+K01 (exact construction, on paper): fixed sparse ternary Cantor carrier.
+Use disjoint positions (2j)! and (2j+1)! for j>=2. Put digit 2 at every (2j)!, arbitrary digit 0 or 2 at (2j+1)!, and digit 0 everywhere else. The map from the binary product space is continuous and injective (leading digit discrepancy dominates the possible later tail), so its image L is a compact perfect Cantor set of continuum cardinality. Infinite forced twos and unbounded zero blocks ensure no eventual periodicity, hence all values are irrational. Truncation at (2j+1)! is a rational with denominator at most 3^((2j+1)!), while the error is at most 3^(1-(2j+2)!). For every real s>0 this is eventually < q^(-s); reduced approximants are infinitely many because the limit is irrational. Thus μ(x)=∞ for every x∈L. The number of variable digits up to N is o(N), giving dimH L=0 by cylinder covers.
+
+K02 (King's Court fusion / algebraic independence, on paper):
+For countable K⊂R enumerate every nonzero multivariable polynomial over K by arity. On each Cartesian product of nonempty relatively open subsets of L, its zero locus has empty relative interior: each factor is infinite; induction on variables uses that a nonzero one-variable polynomial has only finitely many roots. Consequently complement of every such zero locus is open dense. Construct a binary fusion tree of pairwise disjoint nonempty relative clopen cylinders; shrink at each finite stage to avoid the finitely many polynomial zero loci on every tuple of distinct current cylinders. Ensure diameters tend to zero. The resulting P is compact, perfect, homeomorphic to Cantor space, and each tuple of pairwise distinct points avoids every nonzero polynomial of its arity. In particular P is algebraically independent over K. P⊂L⊂E_t for every finite t≥2, dimH P=0, cardinality continuum. The certified native Royal Court fusion architecture is a candidate donor; direct theorem-type matching and new CI remain pending.
+
+K03 (known lower bound, reconstructible):
+For fixed t≥2 choose growing integers n_j with previous block lengths negligible relative to n_j, and force ternary zeros at n_j+1 through ceil(t n_j)+1, while leaving other digits free. The limiting lower density of free positions is 1/t; cylinder cover and uniform Bernoulli mass estimates give Hausdorff dimension δ/t. Irrational points in this set satisfy μ≥t by ternary truncation and reduction of rational denominators; removing the countable rational set does not decrease its positive dimension. This gives dimH(E_t)≥δ/t, already known in the cited literature; not a new solution.
+
+WX-A (arithmetic; sufficient near-rational count, unproved):
+For s>2 and dyadic Q, R(Q,s) counts reduced p/q with Q≤q<2Q and distance(p/q,C)≤Q^(-s). A bound
+  R(Q,s) = O_{s,ε}(Q^(max{δ,2-(1-δ)s}+ε))
+implies dimH(E_t)≤max{δ/t,δ+2/t-1} via Hausdorff–Cantelli covering, first for s<t and then s↑t. At t=2 use the elementary dimension upper bound dimH C=δ. The shell estimate is sufficient, not claimed equivalent or already proved.
+
+WX-B (analytic; unproved):
+Establish the non-intrinsic approximation lower bound dimH(E_t)≥δ+2/t-1 in the range where this exceeds δ/t. The exact crossover is t=(2-δ)/(1-δ); outside this range K03 suffices. May be approached through quantitative ubiquity/Fourier control; mere density, continuum cardinality, and perfect-set fusion cannot establish positive Hausdorff dimension. Recent literature proves portions near t=2 and additional bounds; cite and verify before any publication.
+Reference: Bugeaud–Durand, Metric Diophantine approximation on the middle-third Cantor set (2016).
+https://ems.press/content/serial-article-files/32119
+Chow–Varju–Yu, Counting rationals and diophantine approximation in missing-digit Cantor sets (2026).
+https://wrap.warwick.ac.uk/id/eprint/195877/
+
+A-TIER GATE: no signal for this public target until both remaining dimension bounds are derived and exact target is verified. K01–K02 do not constitute a solution of the public problem.
+
+ROUND 2 — EXACT DIGIT–MOBIUS–FOURIER ARITHMETIC AND QUANTITATIVE FUSION
+
+Definitions: Q>=2 integer, m>=1, M=3^m, c>=1 integer, M>4cQ.
+D_m={a in [0,M): all m ternary digits in {0,2}}. For a fixed admissible
+prefix w of length h<=m, D_(m,w) is the corresponding subset (2^(m-h) words).
+A hit (q,a) satisfies Q<=q<2Q, a∈D_(m,w), and
+   ∃ p∈Z, gcd(p,q)=1 and |qa-Mp|<=cq.
+Under the scale inequality the p is unique if it exists. Write H_(m,w)(Q;c)
+for the number of hits; H_m means h=0.
+
+AR01 — EXACT COPRIME-RESIDUE REDUCTION, derived
+Define L_v=c v and
+   F_(m,w)(v)=sum_{a∈D_(m,w)} 1_{dist(va,MZ)<=L_v}.
+Möbius inversion on gcd(p,q) gives the finite identity:
+ H_(m,w)(Q;c)
+ = sum_{Q<=q<2Q} sum_{d|q} mobius(d) F_(m,w)(q/d).
+Proof: q=dv, p=du; the inequality becomes |va-Mu|<=cv.
+Uniqueness of p (respectively of u) ensures each indicator counts exactly one.
+Do NOT discard coprimality before the arithmetic count: repeated endpoint
+rationals would introduce a spurious order-Q contribution.
+
+AR02 — EXACT FINITE FOURIER FACTORIZATION, derived
+Set e_M(x)=exp(2*pi*i*x/M).
+W_L(j)=sum_{u=-L}^L e_M(-ju).
+S_(m,w)(j)=sum_{a∈D_(m,w)} e_M(ja).
+The finite cyclic orthogonality identity gives
+ F_(m,w)(v)=(1/M)sum_{j=0}^{M-1} W_(cv)(j) S_(m,w)(jv).
+If A_w is the ternary prefix integer then
+ S_(m,w)(j)
+ = e_M(j A_w 3^(m-h)) product_{i=0}^{m-h-1}(1+e_M(2j3^i)).
+In particular the unprefixed normalized character product has magnitude
+   |S_m(j)| / 2^m = product_{i=1}^{m} |cos(2*pi*j/3^i)|.
+This is a finite identity, not a Fourier-decay assumption.
+
+AR03 — EXACT TOTIENT MAIN TERM, derived
+The j=0 term of AR01+AR02 is
+ B_(m,w)(Q;c)= (2^(m-h)/M) sum_q sum_{d|q} mobius(d)(2c(q/d)+1).
+Because q>1, sum_{d|q} mobius(d)=0 and
+ sum_{d|q} mobius(d) q/d=φ(q). Thus
+   H_(m,w)(Q;c) = 2c 2^(-h)(2/3)^m sum_{Q<=q<2Q} φ(q) + E_(m,w)(Q;c),
+where E is exactly the sum of all j≠0 terms, with the original Möbius signs retained.
+This identifies the conjectural extrinsic scale Q² (2/3)^m and the local
+factor 2^(-h), without any conjectural step.
+Integer spot checks (JS exhaustive exact arithmetic, not Lean):
+(Q,m,c)=(8,6,2): direct and Mobius counts 25;
+(16,8,2): 36; (32,10,2): 40; (64,11,2): 233.
+The Fourier identity is proved algebraically by finite character orthogonality.
+
+AR04 — GEOMETRIC RECEIVER, derived
+At m=floor(s log_3 Q), s>2, cylinder length M^-1 lies in
+[Q^-s,3Q^-s]. If a reduced p/q with q∼Q is within Q^-s of C,
+choose a ternary cylinder containing a nearest point; then |p/q-a/M|
+<=2/M, so it produces a hit with c=2. Conversely a hit is within c/M
+of C. Each rational has O_c(1) hit words (integer spacing of left endpoints).
+For sufficiently large Q each word has at most one hit rational (distinct
+reduced fractions q<2Q have spacing >=1/(4Q²), and m∼s log_3 Q).
+Consequently an upper bound on H_m supplies the exact covering estimate.
+
+WX-A2 — SIGNED FOURIER REMAINDER, sufficient unproved arithmetic obligation
+For every fixed s>2, c≥2 and ε>0, m=floor(s log_3 Q)+O(1), prove
+    |E_m(Q;c)| ≪_{s,c,ε} Q^(δ+ε).
+This is a stronger sufficient statement, not asserted equivalent to B-D.
+Combined with AR03, summatory totient estimate O(Q²), and AR04, it gives
+R(Q,s)≪Q^(max{δ,2-(1-δ)s}+ε).
+Hausdorff–Cantelli gives desired upper bound for E_t by s↑t.
+An unconditional baseline via rational spacing and the Cantor cover is
+R(Q,s)≪Q^(2δ), hence dimH E_t≤min(δ,2δ/t); it is not the conjecture.
+
+AN01 — QUANTITATIVE KING'S COURT FUSION RECEIVER, derived conditional lemma
+Fix t in (2,t_c), where t_c=(2-δ)/(1-δ), and set b(t)=δ+2/t-1.
+Given 0<u<b(t), suppose for each retained parent word of depth h there are
+arbitrarily large Q, child depth m=ceil(t log_3(2Q))+O(1) with
+(c+1)3^-m < (2Q)^-t, and a nonempty family of good descendant words at depth m
+whose cylinders are entirely q^-t approximable by some reduced p/q, q∼Q.
+Require uniform intermediate-prefix distribution: for each intermediate
+prefix v of length ℓ between h and m extending that parent,
+     #good children extending v / #good children of parent
+        <= C 3^(-u(ℓ-h))
+with C independent of parent and stage. Scales may differ by parent, but
+for simple replay choose common stages for the finitely many parents,
+or assume the property for all sufficiently large Q for each parent.
+Take common stages with m_j≥j² and strictly disjoint increasing denominator
+shells. Assign equal conditional mass to each chosen child. For any ternary
+cylinder of length ℓ at stage j, its mass is <= C^j 3^(-uℓ).
+Since preceding stage depth≥(j-1)², for every ε>0 this is
+O_ε(3^(-(u-ε)ℓ)). Any interval of radius comparable to 3^-ℓ intersects
+O(1) of the standard level-ℓ Cantor cylinders, so the resulting measure
+satisfies Frostman exponent u-ε. The limit support consists of points
+infinitely t-approximable by reduced rationals of unbounded denominator.
+Rationals have zero mass for u>0; remove them. Thus dimH E_t≥u.
+Let u↑b(t) to get the required extrinsic lower bound.
+This is the positive-dimension counterpart of the original King's Court
+binary fusion, but generic polynomial-avoidance fusion does not give the
+required abundance of children or their intermediate-scale distribution.
+
+WX-B2 — QUANTITATIVE LOCAL OCCUPANCY/FROSTMAN, sufficient unproved analytic obligation
+Produce the good-child families satisfying AN01 for each u<b(t),
+2<t<t_c. The local exact main term AR03 offers a path, but global AR03
+or a global remainder bound alone does not ensure the intermediate-prefix
+condition. At t≥t_c the established intrinsic lower bound suffices.
+At t=2 Dirichlet suffices. Published recent results near t=2 can be used
+only after proving/attaching their actual hypotheses in a faithful Lean
+receiver. See https://arxiv.org/abs/2608.15686 (He–Liao).
+No A-Tierability for the full public target. AR01–AR04 and AN01 are on paper.
+
+NEW NATIVE SPINE: digit words → coprime Möbius count → cyclic Fourier
+orthogonality → product character → totient main term → arithmetic remainder /
+local occupancy → Hausdorff–Cantelli + quantitative King's Court fusion.
+
+ROUND 3 — ANALYTICAL CLOSURE CONDITIONAL ON TWO FINITE ARITHMETIC ESTIMATES
+STATUS: analytical receiver is fully derived on paper under the named arithmetic
+inputs. No new Lean certification yet; neither arithmetic input has been proved.
+This is NOT a proof of Bugeaud–Durand, nor an A-Tier sign.
+
+01. Replace pointwise WX-B2 by a weaker quadratic prefix-count input.
+For fixed 2<t<t_c, b(t)=δ+2/t-1, 0<u<b(t), take c=2 and
+m=ceil(t log_3(2Q))+2. Each hit word is entirely approximable within q^-t
+by its reduced fraction p/q: distance to its left endpoint <=c/3^m
+and cylinder width 1/3^m, with (c+1)3^-m < (2Q)^-t.
+For sufficiently large Q this word has at most one hit fraction by rational
+separation. Let H_w=H_(m,w)(Q;c), as in AR01-03.
+For any h<=ℓ<=m let
+   S_ℓ(w)=sum_{v of length ℓ extending w} H_v^2.
+This integer is the number of ordered pairs of hit words with common
+prefix of length ℓ and prefix w. In particular S_h(w)=H_w²,
+and S_m(w)=H_w because the depth-m counts are 0 or 1.
+
+WX-B3 (purely finite arithmetic, sufficient, not proved):
+For each t and u as above there exists a constant K(t,u), independent of
+parent word w and depth h, such that for every h and every sufficiently
+large Q (threshold may depend on h), H_w>0 for all admissible w of depth h,
+and
+   sum_{ℓ=h}^m 3^(u(ℓ-h)) S_ℓ(w) <= K(t,u) H_w².
+Equivalent formulation: weighted collision count of pairs of coprime
+ternary hits is at most K times square of the parent hit count.
+A weaker simultaneous cofinal Q condition for finitely many parents also
+suffices. This input is not the Hausdorff dimension statement: it refers
+only to explicit finite sums of integer residue-counts. Insert AR01-03
+for each H_v to express it entirely in digit/Möbius/Fourier arithmetic.
+Pointwise WX-B2 at any exponent >u implies this energy condition by a
+geometric series, since sum of prefix probabilities is one.
+
+02. Quantitative King's Court energy fusion (complete proof conditional on WX-B3).
+Fix u and any 0<s<u. Start with the empty prefix, h_0=0.
+Choose common increasing Q_j with disjoint denominator shells,
+and h_j=m(Q_j)>=j², using WX-B3 for all retained parents of depth h_(j-1).
+Keep every good child word. Assign equal conditional mass to all H_w
+children of each parent w. This defines a consistent cylinder probability
+measure ν on the infinite ternary tree, pushed forward to C.
+Let P_ℓ=sum_{v depth ℓ}ν([v])² be the collision probability of two
+independent paths through level ℓ. For h_(j-1)<=ℓ<=h_j,
+   P_ℓ=sum_{w retained at depth h_(j-1)} ν([w])² S_ℓ(w)/H_w².
+Therefore by WX-B3,
+   sum_{ℓ=h_(j-1)}^{h_j} 3^(u(ℓ-h_(j-1))) P_ℓ <= K P_(h_(j-1)).
+In particular P_(h_j) <= K 3^(-u(h_j-h_(j-1))) P_(h_(j-1)).
+Induction yields P_(h_j) <= K^j 3^(-u h_j).
+For s<u, block sums satisfy
+   sum_{ℓ=h_(j-1)}^{h_j} 3^(sℓ) P_ℓ
+   <= K 3^(s h_(j-1)) P_(h_(j-1))
+   <= K^j 3^(-(u-s)h_(j-1)).
+The sum over j converges since h_(j-1)>=(j-1)². Hence
+   sum_{ℓ>=0} 3^(sℓ) P_ℓ < ∞.
+No atoms: P_(h_j)→0. If two distinct Cantor paths have common prefix of
+length L, the first discrepancy gives |x-y| >= 3^(-L-1).
+Then |x-y|^(-s) <= 3^s 3^(sL) <= 3^s sum_{ℓ=0}^L 3^(sℓ).
+Integrate and use the exact collision identity:
+   I_s(ν)=∫∫ |x-y|^(-s) dν(x)dν(y) <= 3^s sum 3^(sℓ)P_ℓ < ∞.
+Every support path lies in infinitely many hit cylinders for increasing
+shells, hence has irrationality exponent >=t if irrational.
+Rationals have ν-measure zero by non-atomicity.
+For completeness, finite energy implies dimension >=s: the potential
+U_s(x)=∫|x-y|^-s dν(y) is finite ν-a.e.; take a positive-mass subset
+where U_s<=L. For x in that subset, ν(B(x,r))<=Lr^s.
+Restrict ν to that subset, using doubled radii for balls centered outside,
+and apply the definition of Hausdorff s-measure. The subset has positive
+s-Hausdorff measure. Thus dimH(E_t)>=s. Let s↑u and u↑b(t).
+No external dimension conjecture or unproved analytic bridge is used.
+
+03. Intrinsic lower branch (complete on paper, standard construction).
+Choose n_j with sum of preceding forced-block lengths=o(n_j), and force
+ternary digits zero from n_j+1 through ceil(t n_j)+1. Every other digit
+is independent free 0 or 2. Let f(k) count free digit positions <=k.
+At block endpoints f(k)/k→1/t, and within forced blocks ratio decreases;
+between blocks it increases. Thus liminf f(k)/k=1/t.
+The fair-digit measure assigns each occupied level-k cylinder mass 2^-f(k).
+For any s<δ/t, eventually 2^-f(k)<=3^-sk. Bounded cylinder/ball
+intersection multiplicity gives a Frostman s bound. The measure is
+non-atomic and rationals are null. Ternary truncations yield infinitely
+many reduced q^-t approximants for every irrational point (extra zero digit
+ensures strict inequality). Hence dimH(E_t)>=δ/t.
+t=2 is immediate from the same Dirichlet theorem/known Cantor dimension.
+
+04. Upper branch (complete on paper conditional on WX-A2).
+For t>2 and 2<s<t, every x in E_t has infinitely many reduced
+approximants at exponent s. Each dyadic shell can be covered by
+O(H_m(Q;2)) balls of diameter O(Q^-s), m=floor(s log_3 Q).
+AR03 and WX-A2 give H_m≪Q^(max{δ,2-(1-δ)s}+ε).
+Summing dyadically proves dimH E_t<=max{δ/s,δ+2/s-1} by Hausdorff-Cantelli.
+Let s↑t to get the upper target. At t=2, E_2⊂C gives δ upper bound.
+Both branches continuous at crossover t_c.
+
+05. Final formal conditional closure (on paper)
+  [WX-A2 ∧ WX-B3] -> ∀ t≥2,
+      dimH E_t = max(δ/t,δ+2/t-1).
+For t≥t_c, WX-A2 and the intrinsic lower branch suffice.
+For 2<t<t_c, add WX-B3 and the energy fusion receiver.
+No remaining separate analytical hypothesis: only precise arithmetic
+inequalities on explicit finite integer counts remain. The suffix field
+independence from King's Court is NOT used to claim numerical dimension.
+The finite collision criterion is a candidate GP/StrongMeasureman
+attachment (actual declaration compatibility requires verification).
+Sign RED = analytical chain closed conditional on WX-A2 and WX-B3 only;
+not unconditional full theorem, not native Lean PASS, not A-Tierable.
+
+LEAN RECEIVERS TO PREPARE (no sorry/admit):
+BD_COPRIME_HIT_MOBIUS; BD_DIGIT_CHARACTER_PRODUCT;
+BD_TOTIENT_MAIN_TERM; BD_PREFIX_PAIR_COUNT;
+BD_QUADRATIC_COLLISION_FUSION; BD_CANTOR_ENERGY_BOUND;
+BD_INTRINSIC_DIMENSION_LOWER; BD_CONDITIONAL_FULL_DIMENSION.
+
+ROUND 4 — NATIVE PREBUILD EVIDENCE (2026-12-25)
+Leaner-01 R2: https://github.com/randogelist/test/actions/runs/51703333690/job/159829826817
+Source commit 588a22a0e9d15c4cb97815de0f426ba18481b842.
+Module BUGEAUD_DURAND.NativeCore; 1319 jobs; exit code 0.
+Exact namespace BugeaudDurand.Native.
+Audited declarations:
+ BD_digit_words_length
+ BD_digit_character_product
+ BD_prefix_character
+ BD_mobius_divisor_sum
+ BD_totient_zero_mode
+ BD_zero_mode
+ BD_pair_mass
+ BD_terminal_collision
+ BD_weighted_parent_sum
+ BD_weighted_parent_bound
+Each depends on a subset of {propext, Classical.choice, Quot.sound}.
+The certified convolution uses the native Nat.sum_totient and arithmetic
+Möbius inverse, not an external axiom. These are native preparatory identities;
+the exact coprime hit-to-Fourier summation and limit/energy receivers
+have not yet been assembled in Lean. WX-A2 and WX-B3 remain OPEN.
+
+ROUND 5 — REMOTE ENDPOINT DECLARATION PASS
+Remote upstream exact statement blob 9186f018cb4ede5cd6692b5cb1389294b30ea6b1.
+Source commit aed911f850740badee049b5c351655b0101d796b.
+Module BUGEAUD_DURAND.RemoteEndpoint imports the certified NativeCore.
+Lean 4.33 native PASS: https://github.com/randogelist/test/actions/runs/51703831126/job/159831463822
+2589 jobs, exit 0.
+BugeaudDurand.RemoteEndpoint : Prop (literal upstream theorem TYPE).
+BugeaudDurand.remote_endpoint_exact — Iff.rfl, standard axioms only.
+Upstream δ and irrationalityExponent preserved and audited.
+This port contains no theorem asserting RemoteEndpoint and no sorry or axiom.
+The actual conditional proof of the proposition from WX-A2 and WX-B3 is the next formal assembly task.
+
+ROUND 6 — PREFIX PRELEAN (NO RESUBMISSION, USER DIRECTION)
+ApproxReceiver R1 failed only at left-neighborhood filter elaboration:
+https://github.com/randogelist/test/actions/runs/51704232893/job/159832771521.
+Seven rational-witness/stratum lemmas and continuity printed clean standard
+axiom dependencies during the failed build. This is diagnostic evidence,
+not a native PASS of the module. Filter repair source commit
+9f83d7bbede38da46f5515ec668d288aa5798b62; uncompiled.
+New PrefixPrelean module source and registration commit:
+6e1a2e17814030f037a1465f614e5acc1e0baef9.
+Prepared declarations: ternaryNumerator, restrictWord, hitPairs,
+hitMultiplicity, prefixMass, collisionCount, LocalCollisionEstimate.
+Prepared proof lemmas:
+ BD_restrict_comp, BD_restrict_self, BD_mem_extensions,
+ BD_cross_identity, BD_cross_unique, BD_prefix_partition,
+ BD_prefix_terminal, BD_collision_le_mass_sq.
+BD_cross_unique proves equality of rational values under separation; exact
+uniqueness of reduced fraction representatives still a next bridge.
+BD_prefix_partition is conservation of finite hit multiplicities across
+intermediate prefixes. BD_collision_le_mass_sq is the unconditional
+unweighted baseline only. LocalCollisionEstimate states the weighted local
+arithmetic hypothesis; it does not assert the hypothesis is true.
+No CI request was made for either the repair or PrefixPrelean.
+
+ROUND 7 — GEOMETRIC COVER AND NORMALIZED FLOW (PRELEAN ONLY)
+Combined source/registration commit 9a5cd8949d3c5fe4ad341c9970d406d822802073.
+No CI request; hold all partial admissions until capstone preparation.
+
+CoverPrelean:
+ BD_digit_prefix_sum — integer ternary numerator to actual Real.ofDigits prefix.
+ BD_cantor_prefix_cover — Mathlib cantorSet covered by actual arithmetic words.
+ BD_cylinder_distance, BD_scaled_residual, BD_cylinder_hit_forward,
+ BD_cylinder_hit_reverse — exact geometric/rational metric transfer.
+ BD_geometric_tail_hausdorff_zero — countable tail cover from a finite
+ shell cost bound Aρ^n, ρ<1; uses actual Mathlib Hausdorff comparison.
+ BD_dimH_le_from_null — Hausdorff zero to dimension upper bound.
+These are uncompiled proposed proofs, not new AX.
+
+FlowPrelean:
+ BD_lift_fiber, BD_lift_intermediate, BD_lift_total —
+ explicit normalized child mass P(parent)*hitMultiplicity/parentHitCount,
+ exact parent conservation, local intermediate mass, probability total.
+ BD_lift_collision_fiber, BD_lift_collision_total —
+ exact quantitative collision formula at intermediate prefixes.
+The use of multiplicities (rather than uniform over distinct hit words)
+removes any dependence on at-most-one rational representative for these
+flow identities. The arithmetic collision estimate already counts multiplicity.
+
+NATIVE DONOR TYPES MATCHED BY SOURCE:
+ Frontdoor.NativeHausdorffUpper.native_hausdorffMeasure_upper uses
+ Measure.hausdorffMeasure_le_liminf_sum.
+ Frontdoor.FrostmanMeasureEdge.hausdorffMeasure_pos_of_frostman_bound:
+   ν S=1 and ν A≤K*ediam(A)^s at small diameters imply positive Hausdorff s measure.
+ Frontdoor.CodingMeasureEdge.codeCylinder_mass, codeLaw_prefix_union_le:
+   exact product-measure prefix law, suitable for intrinsic branch.
+ Native Mathlib Real.ofDigits_eq_sum_add_ofDigits,
+ Real.abs_ofDigits_sub_ofDigits_le, cantorSet_eq_zero_two_ofDigits,
+ Measure.hausdorffMeasure_le_liminf_tsum are present.
+ These donors are not asserted to prove the new capstone unchanged.
+
+FORMAL ASSEMBLY REMAINING (not new mathematical WX):
+ 1. Unbounded rational witnesses -> dyadic hit shell, with exact finite
+    q,p restrictions, dyadic scales and arithmetic remainder -> geometric cost.
+ 2. Consistent normalized prefix flow -> probability measure on Cantor paths;
+    connect projective extension or equivalent finite-partition construction.
+ 3. Weighted collision estimate -> summable bad-prefix masses -> Frostman
+    measure on positive-mass subset; use native Hausdorff lower receiver.
+ 4. Intrinsic free-digit construction and t=2 endpoint; combine with
+    certified remote declaration and ApproxReceiver.
+Expected exact conditional capstone uses WX-A2 and WX-B3 only. Do not
+submit or signal Lean conditional closure until all these receivers are
+assembled without additional open analytic fields.
+
+ROUND 8 — DONOR PRECOMPILE (!) and PRODUCT-SEED MEASURE ROUTE
+User convention: ! = isolated native donor precompile; !! = serious
+conditional closure attempt at exact remote endpoint. No !! yet.
+DonorPrecompile imports only NativeCore, RemoteEndpoint, existing
+FRONTDOOR/King's Court and Mathlib probability/cover modules.
+Leaner-01 precompile run https://github.com/randogelist/test/actions/runs/51705314223
+source 022261b600a3aa0ad59403c0b9312704feb69625; pending.
+
+Measure-construction adjustment: native ProjectiveFamilyContent explicitly
+says the general Kolmogorov/Ionescu-Tulcea extension results are not present
+in that foundation. Avoid requiring this unbuilt donor. Instead construct
+independent uniform seed coordinates indexed by (stage, possible parent),
+a countable sigma of finite word types. The coordinate alphabet is the
+finite set of actual hit pairs/child words extending that parent, nonempty
+by WX-B3. Measure.infinitePi of PMF.uniformOfFintype is already native.
+A path recursively selects the coordinate indexed by its current parent.
+A prescribed finite path is a finite rectangle of independent seed
+coordinates; the probability of choosing a word is its hit multiplicity
+divided by the total parent count. Therefore the exact finite flow from
+FlowPrelean is obtained without a general projective extension theorem.
+Use Real.ofDigits to map paths onto the ternary Cantor set.
+This route still needs its concrete dependent recursion, cylinder-event
+rectangle and probability calculation in Lean; no analytical hypothesis
+is introduced at the mathematical level.
+
+ROUND 9 — DONOR PASS (!) AND PRODUCT-SEED PATH PROBABILITY PRELEAN
+Donor-only run 51705314223/job/159836300171 PASS, 3792 jobs, exit 0.
+https://github.com/randogelist/test/actions/runs/51705314223/job/159836300171
+Ten audited declarations with standard axioms only. No !! signal yet.
+
+SeedPrelean source/registration commit 54b13cb1c2b28d91971183f1d361dc51b1f5fb4b.
+Prepared exact types:
+ Plan (finite nonempty coordinate alphabet and child maps),
+ SeedIndex = stage × dependent parent,
+ SeedSpace, path, seedLaw, seedMeasure.
+Prepared proofs:
+ BD_path_restrict — all selected words agree with ancestors;
+ BD_prescribedIndex_injective — coordinates selected by distinct stages are distinct;
+ BD_path_event_iff, BD_path_event_rectangle — finite path event exactly a
+ rectangle over prescribed coordinates;
+ BD_seed_factor_mass — uniform finite coordinate event size/count;
+ BD_seed_path_mass — native infinitePi yields product of those fractions.
+This is source-only prelean. Remaining: instantiate Plan with enumerated
+actual hit pairs (so selectionCount equals hitMultiplicity), construct
+increasing depths and compatible infinite digit stream, show its measurability
+and pushforward, connect probability products to FlowPrelean collision law,
+then derive Frostman via summable bad-prefix masses. Do not submit a serious
+attempt or claim formal closure before all these and upper shell bridges exist.
+
+ROUND 10 — CONCRETE HIT-SEED ALPHABET / REAL SUPPORT PRELEAN
+Combined source registration commit 5e5f81990f9d87e795899e15108e3c53eb6bb54e.
+No CI. Source proof candidates only; no !! yet.
+
+HitSeedPrelean:
+ BD_childHits_card — finite sigma of extending word and coprime pair
+   has exactly the prefix hit mass.
+ hitEquiv, chosenHit, hitPlan — actual finite alphabet, explicit selection.
+ BD_selected_hit, BD_selected_fiber_card — selected child accompanied by
+   a genuine hit; its seed fiber has exactly hit multiplicity.
+ BD_digit_agrees — growing compatible paths give one infinite ternary stream.
+ BD_real_mem_cantor, BD_wordOfDigits_path, BD_measurable_path,
+ BD_measurable_digits, BD_measurable_realValue, realLaw —
+   exact measurable map from independent product seeds to Cantor reals.
+ Positivity/occupancy of hit counts is supplied by the open arithmetic input.
+
+RealSupportPrelean:
+ BD_real_mem_selected_cylinder — actual path's real value lies in the chosen cylinder.
+ BD_selectedPair_bounds — selected true coprime numerator/denominator and shell.
+ BD_selectedPair_approx — the exact residual bounds the real approximation
+   error by (c+1)3^(-depth).
+ BD_selectedWitness_good, BD_selectedWitness_injective —
+   fine scales and disjoint shells give distinct witnesses in the literal
+   remote rationalWitnesses predicate.
+ BD_realValue_mem_approximationSet — every irrational support path with
+   these arithmetic scales belongs to ApproxReceiver.approximationSet(t).
+ Nonatomicity/removal of rationals still requires subsequent collision work.
+
+REMAINING FORMAL ASSEMBLY:
+  - Prove exact step recurrence of path masses using insertion of the new
+    coordinate into the prior finite rectangle; equality of prefix selection
+    counts then connects the product law to FlowPrelean.
+  - Weighted prefix collision recurrence, summability, bad-prefix removal,
+    Frostman interval/set bound and probability normalization.
+  - Upper unbounded witnesses -> dyadic hit shell, arithmetic remainder ->
+    geometric shell costs; intrinsic lower construction/Dirichlet t=2.
+  - Construct coherent schedule from arithmetic local occupancy, and assemble
+    conditional exact RemoteEndpoint using no extra analytical hypotheses.
+No full capstone CI submission has been made.
+
+ROUND 11 — EXACT SEED RECURRENCE AND WEIGHTED COLLISION PRELEAN
+Combined registration commit 215ac03ef3383e6bf8fbfe2858cb74d342ba2b9a.
+No CI; no !! sign.
+
+SeedRecurrencePrelean:
+ BD_coordinates_succ, BD_coordinate_fresh — exact addition of one independent
+ seed coordinate for the new path stage, distinct from all earlier ones.
+ BD_old_selection_count, BD_new_selection_count — old factors preserved;
+ new factor is actual finite selected-child cardinal.
+ BD_seed_path_step, BD_actual_probability_step, BD_stageMass_lift —
+ actual probability recurrence, followed by normalized real mass flow.
+ Neither independent parents nor the missing projective extension is assumed.
+
+WeightedFlowPrelean:
+ BD_local_normalized_bound — divide the local arithmetic collision estimate
+ by the positive square of its hit count.
+ BD_lifted_collision_at_eq — connect actual normalized collision to finite flow.
+ BD_global_weighted_collision — sum local bounds across parents, obtaining
+ the stage weighted collision bound with the same uniform K.
+ BD_terminal_collision_weighted — endpoint of each block gives exact quadratic
+ contraction. Needs the arithmetic LocalCollisionEstimate only; not a new AX.
+
+CollisionPrelean:
+ BD_bad_prefix_mass, BD_bad_prefix_measure — second-moment Markov inequality.
+ BD_bad_prefix_limsup_null — native Borel–Cantelli consumes a summable
+ sequence of arithmetic collision majorants.
+ This is a finite / summability receiver, not yet the final Frostman theorem.
+
+Remaining formal work:
+ Build stage schedule from WX-B3, prove cumulative collision contraction and
+ summable bad-prefix bounds across all levels, pass the prefix masses to
+ the pushed real law and obtain a positive-mass Frostman subset; finish the
+ opposite upper arithmetic-to-shell receiver and intrinsic/t=2 branch.
+ No capstone attempted. The two arithmetic WX remain unchanged.
+
+ROUND 12 — ACTUAL PREFIX PROBABILITY / CUMULATIVE CONTRACTION PRELEAN
+Combined registration commit 5b78fb8dee2d85a27c3e15a752c0798087a56fa2.
+Lean LOC net delta: +358 (ContractionPrelean 185, PrefixLawPrelean 173).
+Both modules source-only; no CI, no !! signal.
+
+ContractionPrelean:
+ BD_absorb_constant — absorb uniform K via positive exponent slack across a
+ sufficiently large chosen stage gap.
+ BD_depth_brackets — every finite digit depth lies in a selected block.
+ BD_terminal_scaled_bound, BD_all_levels_scaled_bound — propagate terminal
+ contraction and interpolate all levels, using hLocal weighted block estimate.
+ BD_collision_geometric, BD_bad_prefix_majorant_summable,
+ BD_bad_prefix_majorant_finite — a single geometric majorant proves
+ summability of the actual bad-prefix measure bounds once attached.
+
+PrefixLawPrelean:
+ BD_codePrefix_restrict, BD_prefix_event_eq_union, BD_prefix_probability_sum —
+ literal arbitrary-depth code cylinders are disjoint unions of stage events,
+ with exact probability equal to a finite prefix sum.
+ BD_prefix_mass_sum, BD_prefix_stage_mass,
+ BD_prefix_collision_intermediate — connect actual seed probabilities to
+ the normalized finite flow.
+ BD_prefixCollision_zero, BD_prefix_collision_block,
+ BD_actual_collision_summable — actual prefix second moments have summable
+ weighted majorant under local arithmetic estimate and depth-gap condition.
+ Depth gap is an arithmetic scale choice obtainable by choosing large Q;
+ constructing the schedule remains a formal receiver task.
+
+NEXT: apply finite bad-prefix Markov/Borel-Cantelli to the actual law,
+normalize a positive-mass good subset, derive interval grid/Frostman bound,
+remove rational points; then the lower receiver is assembled. Upper
+unbounded witness -> dyadic shell and geometric arithmetic bound, and
+intrinsic/t=2 construction still remain. No separate unproved mathematical
+analytic premise is introduced in the intended capstone.
+
+ROUND 13 — GOOD-TAIL RESTRICTION / TERNARY GRID / FROSTMAN PRELEAN
+Combined registration commit 846f3588ab007038a4f770a79041429bd01544ea.
+Lean source LOC delta +502 (GoodTailPrelean 146, GridPrelean 172,
+FrostmanPrelean 184). No CI, no !! or ! signal this round.
+
+GoodTailPrelean:
+ BD_actual_bad_bound — actual seed bad-cylinder measure bounded by prefix
+ collision majorant.
+ BD_goodTail_union, BD_exists_goodTail_positive — Borel-Cantelli yields a
+ positive-mass subset on which all sufficiently fine cylinder masses are small.
+ BD_restricted_cylinder_bound — good-tail restriction excludes a bad
+ cylinder entirely and retains the power bound for the others.
+
+GridPrelean:
+ BD_zeroExtended_value, BD_ternaryNumerator_injective — exact Mathlib
+ ternary digit uniqueness induces finite integer numerator injection.
+ BD_meetingWords_card — at most (y-x)3^n+2 words whose cylinders meet the
+ interval, using actual FRONTDOOR nat_finset_card_le_real_span.
+ BD_real_mem_codeCylinder, BD_restricted_real_interval_grid —
+ pushed-forward restricted real law obeys the actual ternary grid estimate.
+
+FrostmanPrelean:
+ BD_threshold_radius, BD_radius_tends_zero, BD_threshold_tends_zero —
+ exact scale identities/limits.
+ BD_restricted_real_singleton_zero — atomlessness of the restricted real law.
+ BD_restricted_interval_power — adjacent ternary scales give interval mass
+ bound 9*length^s for 0<s<=1.
+ BD_restricted_frostman — arbitrary small-set bound 18*ediam^s.
+ BD_hausdorff_positive_from_mass — positive mass of a set implies positive
+ s-Hausdorff measure by the native Measure.le_hausdorffMeasure comparison.
+All new receivers are source-only. Their full composition needs schedule
+construction under arithmetic WX-B3, measurability/support of the actual
+approximation set and removal of countable rational points. Upper shell
+arithmetic and intrinsic/t=2 branches are still to assemble. No new
+unproved analytical hypothesis added to the intended capstone.
+
+R14 — Actual approximation-set support and cofinal arithmetic schedule
+Source registration: 642f4f4118a99e504910ed40f86eef266efff799
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +332 Lean source lines (175 LowerSupportPrelean, 157 ArithmeticSchedulePrelean).
+Newly compiled: 0.
+
+LowerSupportPrelean:
+  BD_witness_event_measurable -> BD_infinite_witness_measurable ->
+  BD_approximationSet_measurable.
+  BD_rationalRange_null: all rational points removed using actual atomlessness.
+  BD_approximation_complement_null: actual restricted seed law supported on
+  approximationSet(t) modulo the rational null set.
+  BD_actual_approximation_mass_positive -> BD_lower_from_schedule:
+  collision sum, depth/slack and disjoint shell scale inputs imply
+  ofReal(s) <= dimH(approximationSet(t)). No independent dimension premise.
+
+ArithmeticSchedulePrelean:
+  CofinalOccupancy(t,u,K) := for each parent depth h, shell cutoff Qmin,
+  depth separation r, there exist common finite integer-shell/depth data
+  (q,m) carrying LocalCollisionEstimate for every word of length h.
+  Includes q>=Qmin, m>h, m>=h+r, 3*3^(-m)<(2*q)^(-t).
+  This is the cofinal version of WX-B3, not an asserted theorem.
+  BD_exists_depth_slack: choose r from u-v>0 so
+  K <= 3^((u-v)*(m-h)) whenever m>=h+r.
+  BD_schedule_shell_gap: recursively choose Qmin_next=2*q.
+  BD_schedule_local, BD_schedule_scale, BD_schedule_depth_slack:
+  eliminate all abstract choice of measure/schedule from the receiver.
+  BD_lower_from_cofinal_occupancy: for 0<s<=1 and s<u,
+  CofinalOccupancy(t,u,K), K>=0, t>0 imply
+  ofReal(s) <= dimH(approximationSet(t)).
+
+Remaining formal assembly: pass s up to the external branch exponent;
+the intrinsic sparse forced-zero digit branch; boundary t=2; dyadic
+upper hit-shell count-to-cover receiver and exact final capstone. Only
+two intended arithmetic WX hypotheses survive the mathematical proof
+outline; the newly written modules are not independently certified.
+
+R15 — Intrinsic ternary fair-digit measure and shared Frostman receiver
+Source registration: e047b431c9d5da660d5d123e6dbcccce08a440fc
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +433 Lean source lines (153 UniformGridPrelean, 280 IntrinsicMeasurePrelean).
+Newly compiled: 0.
+
+UniformGridPrelean:
+  UniformGrid(nu,s,N) is the explicit interval bound
+  nu([x,y]) <= ((y-x)*3^n+2)*3^(-ns), n>=N.
+  BD_uniform_grid_singleton_zero, BD_uniform_grid_interval_power,
+  BD_uniform_grid_frostman, BD_uniform_grid_hausdorff_positive generalize
+  the prior hit-law receiver to the actual masked digit product law.
+
+IntrinsicMeasurePrelean:
+  fair uniform Fin 2 law, bitLaw = countable independent product law.
+  maskedDigits/freePositions/freeCount: forced positions are literal zero.
+  BD_masked_cylinder_mass_le: prefix probability <= 2^(-F(n)).
+  BD_masked_grid: F(n)*log2 >= s*n*log3 implies the actual uniform grid
+  bound at all depths n>=N, using native finite ternary span count.
+  BD_masked_rational_null, BD_maskedLaw_cantor:
+  atomless law and mass 1 on Cantor set.
+  BD_cantor_irrational_dim_lower: all-free specialization supplies
+  ofReal(delta) <= dimH(C minus Q), derived without a dimension premise.
+
+Remaining intrinsic branch: construct sparse forced-zero mask with F(n)/n
+eventually above every a<1/t, and prove its actual rational approximation
+support via reduced ternary truncations. This is a deterministic analytical
+construction, not a third arithmetic WX. Boundary t=2 needs Dirichlet and
+the Cantor upper cover. Upper shell and final capstone still to assemble.
+
+R16 — Deterministic sparse mask to literal rational witnesses
+Source registration: 1911bb0df753fc152cf4c65c4e81a4d8436f0e94
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +490 Lean source lines (240 SparseMaskPrelean, 250 IntrinsicSupportPrelean).
+Newly compiled: 0.
+
+SparseMaskPrelean:
+  BD_block_exists: for T>1, a>0, a*T<1, given previous depth p, choose
+  n>p satisfying (1-aT)n > p+2a and m=ceil(T*n)+1.
+  Then T*n<m and a*m<=n-p.
+  sparseBlocks recursively chooses such blocks, E(0)=0.
+  freeMask is zero on [n_j,E_{j+1}) and free on [E_j,n_j).
+  BD_freeCount_end and BD_freeCount_grows_in_gap:
+  endpoint and intermediate finite cardinality bounds.
+  BD_freeCount_all: a*k<=F(k) for every k, with no density premise.
+  BD_sparse_uniform_grid: s log3<=a log2 supplies actual Frostman grid.
+
+IntrinsicSupportPrelean:
+  truncRat is the actual reduced rational of the ternary prefix.
+  BD_truncRat_den_le follows from Rat.den_dvd.
+  BD_truncation_error: |x-r_j|<=3^(-E_{j+1}).
+  BD_truncWitness_good: for 0<t<T, all reduced pairs satisfy the
+  literal remote rationalWitnesses predicate.
+  BD_truncRat_tendsto, BD_truncation_infinite:
+  finite witnesses would put the irrational limit in a finite closed
+  rational image. No unsupported distinct-denominator hypothesis.
+  BD_sparse_approximation_mass_positive: rational exception null.
+  BD_intrinsic_lower: for 1<t and 0<s<delta/t, obtains
+  ofReal(s)<=dimH(approximationSet(t)), with no arithmetic conjecture input.
+  Choose T in (t,delta/s) and a in (s/delta,1/T).
+
+Next: merge both lower exponents by passage to the supremum; boundary
+t=2 via Dirichlet and full Cantor upper cover; dyadic shell count and
+geometric upper receiver, exact conditional remote capstone. The above
+source proof is uncompiled; no Lean closure claim.
+
+R17 — Lower branch merge and unconditional Dirichlet/Cantor boundary
+Source registration: 3bbcc0fed2456380240586975c94b5141377a0bd
+Status: PRELEAN SOURCE ONLY; no build or CI submission.
+Delta: +252 Lean source lines (97 LowerMergePrelean, 155 BoundaryPrelean).
+Also same-line corrections to rational positivity / finite-set API.
+Newly compiled: 0.
+
+LowerMergePrelean:
+  BD_ofReal_le_of_intermediate and BD_le_ofReal_of_intermediate:
+  order limits from all strict lower/upper exponents.
+  BD_intrinsic_dim_lower: delta/t <= dimH A_t, without WX.
+  ExternalOccupancyArithmetic: WX-B3 only in the strict external-branch
+  dominance region, 2<t and delta/t<delta+2/t-1, for u below that branch.
+  BD_predicted_lower_from_occupancy:
+  ofReal(max(delta/t,delta+2/t-1)) <= dimH A_t for t>2.
+  The external input is exclusively cofinal finite occupancy, not a
+  dimension theorem or separately postulated measure law.
+
+BoundaryPrelean:
+  BD_dirichlet_witnesses uses Mathlib's native
+  Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational and
+  injective canonical rational-pair encoding.
+  BD_stratum_two_exact: E_2=C minus Q.
+  BD_cantor_cover_cost: literal all-word cover cost (2*3^(-d))^n.
+  BD_cantor_hausdorff_zero: d>delta implies zero Hausdorff d-measure.
+  BD_at_two: dimH(E_2)=predictedDim(2), no research hypotheses.
+
+Remaining formal source assembly: upper dyadic shell route from the
+finite arithmetic WX-A2 hit-count estimate to geometric cover cost;
+remote capstone joining BD_at_two, lower merge, and strict upper.
+No full CI submission until the exact capstone is assembled.
+
+R18 — Exact upper dyadic shell route and assembled conditional capstone
+Source registration: b1979564c47631d33d3090d998be4b59f09f2cf0
+Delta: +444 Lean source lines (270 UpperShellPrelean, 174 UpperCostPrelean).
+Dependency source inventory: 27 BD modules, 4598 source lines.
+Text scan: no explicit sorry/admit/axiom declarations in these modules
+outside comments; this is NOT a kernel audit.
+
+UpperShellPrelean:
+  shellQ(j)=2^j, shellDepth(t,j)=floor(t*j*delta).
+  BD_shell_radius: Q^-t <= 3^-m <= 3*Q^-t.
+  BD_witness_num_bounds and BD_witness_unbounded: all actual strict
+  approximation witnesses lie in the native p/q alphabet, with
+  arbitrarily large denominators.
+  BD_witness_to_hit: integer residual <= 2*q at the actual cylinder.
+  BD_upper_tail_cover: every point lies in retained hit cylinders beyond
+  every shell cutoff. BD_hitWords_card_le: cover cardinality <= totalHits.
+
+UpperCostPrelean:
+  UpperCountArithmetic = WX-A2 in sufficient finite count form:
+  for t>2 and epsilon>0, H_j <= C*2^((max(delta,2-(1-delta)t)+epsilon)*j).
+  BD_shell_cost_bound: geometric cover cost with exponent beta+epsilon-td.
+  BD_predicted_upper_from_counts: full upper approximation dimension.
+  BD_REMOTE_CONDITIONAL (A : UpperCountArithmetic)
+    (B : ExternalOccupancyArithmetic) : RemoteEndpoint.
+  This is the exact remote declaration, conditional solely on the two
+  explicit finite arithmetic estimates, not an unconditional solution.
+
+Full conditional capstone first serious Leaner-01 request:
+  test commit 8934f830b373777728a1623556a860ee52238b1f
+  requests/bugueaud-durand-conditional-full-r18-b197956-e01.json
+  target +BUGEAUD_DURAND.UpperCostPrelean:leanArts
+  Build status pending; no new native PASS claimed.
+Arithmetic WX remain open; no Left To Solve solution submission.
+
+R19 — First full conditional CI diagnostics and repairs
+R18 run 51710000610/job 159851726074: failed at FlowPrelean and CoverPrelean.
+Actual native progress: ApproxReceiver PASS (all ten printed audits use
+propext, Classical.choice, Quot.sound); PrefixPrelean PASS.
+Failures repaired: explicit prefix inequality argument in BD_lift_collision_fiber;
+ternary numerator cast normalization; ENNReal zero-ne-top proof.
+Delta: +0 net Lean lines (3 same-line replacements); newly compiled
+314 source lines in ApproxReceiver and PrefixPrelean during R18.
+Source 9c62e7d953600548d02116db3e8d8621d5fa729a; full conditional
+R19 request commit fd9ce39653f2bbf9bf7d9bd9dd8cf4b960e4a78c.
+Same target +BUGEAUD_DURAND.UpperCostPrelean:leanArts; no weakening of
+the capstone or replacement by a partial build. WX-A2 and WX-B3 remain open.
+
+R20 — Dependent seed proof compiler repairs
+R19 run 51710219379/job 159852433314: FlowPrelean (140 lines)
+and CoverPrelean (177 lines) built cleanly, +317 newly compiled lines.
+The next failure was SeedPrelean: reserved keyword extends, dependent
+membership rewrites and the actual uniform measure lemma argument.
+Renamed the field extendsParent in abstract and concrete plans;
+simplified dependent predicate before rewriting; corrected uniform
+measure application and finite measurable-set side goals.
+Delta: +6 net Lean source lines. Same two-WX capstone; no weakening.
+Source c44671776e18cd20f43c088b831b5de0d9a35335.
+R20 request 08e1956e38e0ba73384b19afd33da82ef1222598, full target
++BUGEAUD_DURAND.UpperCostPrelean:leanArts; awaiting native result.
+
+R21 — Concrete hit-seed proof repairs
+R20 native run 51710476289/job 159853287562: SeedPrelean compiled
+(191 additional source lines, including R20's +6). The next failure
+was HitSeedPrelean: dependent empty-root rewrite and missing explicit
+subtype membership proof for the child-hit fiber inverse.
+Repair: use the depth-zero equality as a separate omega hypothesis;
+prove sigma membership from the actual selected reduced hit.
+Delta: +4 net Lean source lines. Same exact two-WX capstone.
+Source 5173708cdcfb0d5a4f99e9c951273931af555710;
+R21 request 88ca6c126d4acee365684c7d6392249ebb82a0b2,
+run 51710749880/job 159854172812. Pending native result.
+
+R22 — Sigma extensionality, direct congruence
+R21 run 51710749880/job 159854172812: empty-root proof and explicit
+hit membership repaired, but dependent generalize/rewrite in the
+left inverse failed. No additional complete module compiled.
+Replace the dependent cases/rewrite by Sigma.ext and congrArg
+followed by Equiv.apply_symm_apply. Delta: -4 net Lean source lines.
+Source eb9b2ecbbce3f97686180f3ae46931b0c7049096;
+R22 request 4763d71b1763925b8a4742efdf9f54dac230acab,
+run 51710907039; same full exact conditional target.
+
+R23 — Exact probability recurrence and rational witness repairs
+R22 run 51710907039/job 159854675564: HitSeedPrelean PASS (234 lines).
+All five printed hit-seed audit declarations use standard axioms only.
+Next blockers: parentWord vs restrictWord definitional equality;
+opaque pair Finset.product membership, positive multiplier comparison
+lemma and Int/Nat projection casts. Repaired those and the same
+positive-multiplier API in ContractionPrelean.
+Delta: +3 net Lean source lines; +234 newly compiled in R22.
+Source f1d217374653ec7856c5728ec53dc646fc3d3ae8;
+R23 request 443357fc35a12280e5131b0ff4c1ac5afbd45e8e,
+run 51711123206. Same exact two-WX capstone; pending native verification.
+
+R24 — Positive-left order equivalence API correction
+R23 run 51711123206/job 159855389600: native PASS for SeedRecurrencePrelean
+(182 lines), CollisionPrelean (73), WeightedFlowPrelean (114).
++369 newly compiled lines, standard axioms only on printed endpoints.
+Remaining errors narrowed to nonexistent mul_le_mul_left₀ in
+RealSupportPrelean and ContractionPrelean. Replaced with
+mul_le_mul_iff_of_pos_left, as used in the native Mathlib source.
+Delta: +0 net Lean lines (three same-line replacements).
+Source 1511821cd5e9eaf7d26d19f986f79aa34ce14c2f;
+R24 request 07a3c778fc7179137ae14fe40b19333d51e2e2aa,
+run 51711370909. Full conditional capstone not weakened.
+
+R25 — Native prefix law and good-tail restriction proof
+R24 run 51711370909/job 159856195091: ContractionPrelean (185),
+RealSupportPrelean (158), PrefixLawPrelean (173) compiled; +516 newly
+compiled lines. All printed declarations standard axioms only.
+Next blockers were GoodTailPrelean's bad-prefix set identity and native
+Measure.restrict_le_self arity; replaced convert with explicit identities
+and corrected restriction application. Also explicit Frostman scale positivity.
+Delta: +7 net Lean source lines.
+Source 92ba5325c42adde0f2576f1f24258671e92079e0;
+R25 request cc7ff5d7c69811fb4660efa98f3770440cfe938c,
+run 51711624938. Same full two-WX capstone; pending native result.
+
+R26 — Finite ternary grid and donor visibility
+R25 run 51711624938/job 159857006537: GoodTailPrelean compiled
+(153 newly compiled lines, standard axioms only on printed declarations).
+GridPrelean blockers: commuted multiplier, native donor's private
+finite integer-span lemma, missing namespace qualification and
+recursive simp on ENNReal conversion. Reproduced the exact credited
+Frontdoor.PrefixGridEdge proof locally because the original is private;
+explicit sum/cast conversion in Grid and IntrinsicMeasure.
+Delta: +23 net Lean source lines.
+Source 900d43ad8c9e2249f20ca8c61cdc7e45f2f25e95;
+R26 request e1a9f1af882320ea2dbf59eb6d60df80a95100e5,
+run 51711836625. Same full two-WX capstone; pending native result.
+
+R27 — Frostman function-limit identity and extended-real positivity
+R26 run 51711836625/job 159857668737: GridPrelean PASS (195 lines);
+all four printed endpoints have only standard axioms. Next blocker:
+FrostmanPrelean's function eta-reduction during limit transport,
+unqualified native BD_weight_zero_pow, and ENNReal product positivity.
+Explicit function equality, qualified weight lemma, ENNReal.mul_pos
+with nonzero factors; same positivity correction in UniformGrid.
+Delta: +2 net Lean source lines; +195 newly compiled lines.
+Source bc03d1e40c405c248fb9f9b638a79376a9506ec2;
+R27 request 4f72011060cb756b36ebefdcbae1261e4fc9dfe7,
+run 51712018149. Same full two-WX capstone; pending native result.
+
+R28 — Native Frostman closure and witness measurability repair
+R27 run 51712018149/job 159858262968: FrostmanPrelean (186 lines)
+and UniformGridPrelean (153) PASS; +339 newly compiled lines, printed
+axioms only propext, Classical.choice, Quot.sound. Next failure:
+recursive simp in LowerSupportPrelean on negated infinitude.
+Use explicit Classical.byContradiction for finite witness set; identical
+correction in IntrinsicSupportPrelean. Delta: +0 net Lean lines.
+Source d16ee31a3858dcf62bec401f3b8c4074287c2e7b;
+R28 request 0ca9ad20b7d03b4001f0e3e9781825e8eb435794,
+run 51712194756. Exact full conditional capstone not weakened.
+
+R29 — Arithmetic schedule and intrinsic fair-bit mass
+R28 run 51712194756/job 159858834852: LowerSupportPrelean PASS
+(175 newly compiled lines); all printed support and lower receivers
+have standard axioms only. Next blockers: dependent shell recurrence,
+normalization of 2+1, occupancy input missing from explicit statement,
+and ENNReal real-to-fair-bit inverse-power conversion.
+Repairs use definitional recurrence, explicit arithmetic occupancy
+input, and native ENNReal.ofReal_pow followed by inverse cast.
+Delta: +0 net Lean source lines.
+Source 48c6799e65a765fa7d969494978c85ef9c74708f;
+R29 request 9d45d34bcf78c8b279572962b436f721a0a91026,
+run 51712407328. Same full two-WX capstone; pending native result.
+
+R30 — Intrinsic reduced rational support
+R29 run 51712407328/job 159859517352: ArithmeticSchedulePrelean (157),
+IntrinsicMeasurePrelean (280), SparseMaskPrelean (240) PASS.
++677 newly compiled lines, printed declarations standard axioms only.
+Thus finite arithmetic occupancy -> infinite schedule -> actual measure
+-> lower dimension is native-compiled, and the sparse mask's uniform
+free-prefix bound is native-compiled. Next blocker:
+IntrinsicSupportPrelean used unavailable rational notation /., wrong
+namespace for the distance-limit theorem, and positivity automation
+did not use the already proved delta>0. Replaced with explicit
+Rat.divInt, native unqualified tendsto_iff_dist_tendsto_zero, and
+explicit positive quotient sum. Same constructor fix in Boundary.
+Delta: +0 net Lean lines.
+Source 02004ddf589e34c318f38ea38252ae22b1a9a0a5;
+R30 request e4a115d64f612780ad76e2799b609fc19005a19b,
+run 51712588468. Five source modules remain before the exact conditional
+capstone can be certified: IntrinsicSupport, LowerMerge, Boundary,
+UpperShell, UpperCost. WX-A2 and WX-B3 remain open.
+
+R31 — Native lower branches, boundary and upper cover
+R30 run 51712588468/job 159860098222: IntrinsicSupportPrelean (250)
+and LowerMergePrelean (97) PASS, standard axioms only.
++347 newly compiled lines. Intrinsic lower branch unconditional,
+full predicted lower bound conditional precisely on WX-B3.
+Next BoundaryPrelean blockers: set membership coercion in Dirichlet,
+wrong direction of ENNReal real-power cast, one_ne_top naming and
+geometric-cover receiver metavariable order. Corrected using explicit
+set membership simplification, forward cast lemma, explicit holes
+and by simp. Same cover receiver and power cast repair in UpperCost.
+Delta: +0 net Lean lines.
+Source 33b9ca0a37e94a34e3b32db753efe7522e5d66b2;
+R31 request 06506aab6d3d0be6c5e5c61f61ad307be19de2d1,
+run 51712788921/job 159860738143. Three modules remain:
+Boundary, UpperShell, UpperCost. WX-A2 and WX-B3 open.
+
+R32 — Native t=2 boundary; exact dyadic hit repair
+R31 run 51712788921/job 159860738143: BoundaryPrelean PASS (155 lines),
+standard axioms only including BD_at_two. Thus dimH(E_2)=delta is
+formally verified. UpperShell errors: Nat 0<q vs 1<=q and exact finite
+product membership constructor hidden beneath simp.
+Replaced with explicit Nat.succ_le_of_lt, Finset.mem_filter,
+Finset.mem_product, Finset.mem_Ico and Finset.mem_range.
+Delta: +2 net Lean source lines; +155 newly compiled lines.
+Source f73a7aaec6bef55f40767539375807118e29c131;
+R32 request 06e3ac56f209c64b74e4b8ea294d1f04180e4d03,
+run 51712953429/job 159861265154. Only UpperShell and UpperCost
+remain for exact conditional capstone; WX-A2 and WX-B3 remain open.
+
+R33 — Exact upper shell native; final real-power normalization
+R32 run 51712953429/job 159861265154: UpperShellPrelean PASS (272 source
+lines), standard axioms only including exact scale, integer hit routing
+and countable-tail cover. One remaining reported compiler error:
+UpperCostPrelean:63, the inner base of Real.rpow_mul was selected as
+2^(-t), but the desired rewrite is at base 2. Corrected to explicit
+nonnegative base 2. Delta: +0 net Lean lines (one same-line correction).
+Source 8cff04c9a027100074916c0574256936be12d00d;
+R33 request a6f3d93556fd6b14c972352dfb17e6537661e09c,
+run 51713124035. Only UpperCost verification remains. Conditional
+capstone not yet audited cleanly; both arithmetic WX still open.
+
+R33 FINAL RESULT — NATIVE PASS, EXACT CONDITIONAL ANALYTICAL CLOSURE
+2026-12-25 02:57:40 UTC. Leaner-01, Lean 4.33.
+Source 8cff04c9a027100074916c0574256936be12d00d.
+CI https://github.com/randogelist/test/actions/runs/51713124035/job/159861827473
+Build completed successfully (3073 jobs); native compiler exit 0.
+27 BD modules, 4641 Lean source lines at pinned source.
++174 newly compiled lines (UpperCostPrelean), +0 net R33 source delta.
+
+Kernel audit:
+ BugeaudDurand.UpperCost.BD_shell_cost_bound:
+   [propext, Classical.choice, Quot.sound]
+ BugeaudDurand.UpperCost.BD_predicted_upper_from_counts:
+   [propext, Classical.choice, Quot.sound]
+ BugeaudDurand.UpperCost.BD_REMOTE_CONDITIONAL:
+   [propext, Classical.choice, Quot.sound]
+Exact endpoint:
+ BD_REMOTE_CONDITIONAL (A : UpperCountArithmetic)
+   (B : ExternalOccupancyArithmetic) : RemoteEndpoint
+
+ANALYTICAL CHAIN: VERIFIED, no separate analytic premises.
+ARITHMETIC OBLIGATIONS: OPEN (sufficient finite estimates, not
+asserted equivalent to the original conjecture):
+ WX-A2 UpperCountArithmetic:
+   for each t>2 and epsilon>0, exists C>=0, for every j>=0,
+   totalHits(t,j) <= C*2^((max(delta,2-(1-delta)t)+epsilon)*j).
+   Q=2^j, m=floor(t*j*delta), c=2. Counts literal reduced pairs
+   and ternary words satisfying |q*a-3^m*p|<=2q.
+ WX-B3 ExternalOccupancyArithmetic:
+   for t>2, delta/t<delta+2/t-1 and 0<u<delta+2/t-1,
+   exists K>=0 such that for every parent depth h, minimum
+   denominator cutoff Qmin and minimum depth gap r,
+   a common arithmetic stage with q>=Qmin, m>h, m>=h+r,
+   3*3^(-m)<(2q)^(-t) has positive occupancy and local weighted
+   quadratic collision sum <= K*H_w^2 for all parent words w.
+   These are not supplied as Lean axioms, but explicit unproved
+   hypotheses of the theorem.
+No claim of unconditional solution or A-Tierability for the full conjecture.
+
+ARITHMETIC PHASE A01 — user-corrected objective
+Do not use the two arithmetic estimates as assumed final inputs.
+R33 is the verified analytical spine. The unconditional target is only
+reached by proving concrete arithmetic lemmas yielding both estimates.
+No new research axiom or "closure" flag at this stage.
+
+A01 ArithmeticReduction.lean: +162 Lean source lines, isolated finite
+arithmetic prebuild. Attach to R33 native cross-product separation,
+Möbius divisor selector and finite terminal collision operator.
+1. BD_reduced_cross_injective and BD_hit_pair_unique:
+   when 8*c*Q^2 < 3^m, each fine word has 0 or 1 reduced hit.
+2. BD_terminal_local_collision: terminal collision sum = H_w in
+   this separation regime. Thus the terminal contribution is exactly
+   3^(u*(m-h))*H_w, not an arbitrary quadratic loss.
+3. BD_hit_mobius_exact: literal hitMultiplicity equals the sum over
+   the raw integer residual alphabet of the Mobius divisor sum of gcd(p,q).
+4. BD_terminal_occupancy_necessary: in the fine separation regime the
+   open local bound forces H_w >= 3^(u*(m-h))/K when K>0; this is a
+   necessary consequence of WX-B3, NOT a proof of WX-B3.
+Next: exact Fourier expansion of the unclipped residual alphabet
+and prefix-dependent cancellation, plus scale-free local pair count.
+Do not classify the arithmetic estimates as solved merely from
+finite identities, finite checks, or an endpoint accepting hypotheses.
+Source 7a8292e61c9c88c4b1cdb6f894f50fed7f7f8a3b;
+A01 isolated request 581dc9cb77a2c5b2a7b98575080a7fc11f1a2257,
+run 51713729574. No newly compiled arithmetic lines verified yet.
+
+A01 native result: run 51713729574/job 159863784406 FAILED.
+The first four declarations printed clean standard-axiom audits:
+BD_reduced_cross_injective, BD_hit_multiplicity_le_one,
+BD_terminal_local_collision, BD_hit_mobius_exact.
+Terminal occupancy necessary-condition proof has an unresolved implicit
+depth m in collisionAt and needs explicit elaboration. The module has
+not passed; no newly compiled module credit. No arithmetic WX closed.
+
+A02 — Unconditional finite coarse-scale packing (source prelean)
+Delta: +191 Lean source lines (+1 A01 implicit-depth correction,
++190 new CoarsePacking.lean). Source 6c6431f36e381b8301b55083bf1e673ab209ce23.
+No CI submitted while Leaner-01 actively builds other work and has
+queued requests. No native PASS or full arithmetic closure claimed.
+BD_hit_projects_coarse:
+  every fine reduced rational hit projects to its literal coarser
+  ancestor hit with residual constant c+1.
+BD_coarse_prefix_cap and BD_global_coarse_cap:
+  for 0<Q and h<=m with 8(c+1)Q^2<3^h:
+  H_w <= 2c+2 at each prefix depth h,
+  H_m <= (2c+2)2^h globally.
+This uses rational uniqueness at the coarse scale, and at most
+2c+2 fine anchors within distance c*3^(-m) of the common rational.
+With h near 2 log_3 Q, this yields the expected elementary
+Farey-packing baseline O(Q^{2 delta}), not the stronger WX-A2 exponent.
+The next task is to exploit residue cancellation and local occupancy
+at coarser-than-Farey scales. Unconditional RemoteEndpoint remains open.
+
+A02 submitted on user request after the previous frontier-sieve job
+completed successfully. Same source 6c6431f36e381b8301b55083bf1e673ab209ce23;
+request c87f79f166e020fe40afaa483ecd9e9d2e4da6fb, run 51714593560,
+target +BUGEAUD_DURAND.CoarsePacking:leanArts (includes repaired A01).
+Delta +0 additional source lines at resubmission; +191 in A02 prelean.
+This is isolated native arithmetic precompile, not a full closure attempt.
+
+A03 — Exact modular windows and divisor scaling (source prelean)
+Delta +203 Lean source lines; source 8fa690e508c191d37497835fabccbc6050560618.
+No new CI during the queued existing precompile.
+Let M=3^m, 0<=a<=M, 2*c*q<M, k=floor(q*a/M), r=(q*a) mod M.
+BD_residue_hit_iff: actual raw hit numerator is exactly k when r<=cq,
+or k+1 when M-r<=cq; no other candidates.
+BD_rawNumerator_residue_count: count is exactly the sum of those two
+disjoint integer indicators. No smoothing or cancellation assumption.
+BD_rescale_residual, BD_rescale_member, BD_divisible_raw_image:
+the numerators divisible by d in the raw denominator d*q are precisely
+the image under multiplication by d of raw numerators for q.
+BD_divisible_raw_count: exact equality of their cardinalities.
+Next arithmetic step: interchange finite Mobius divisor sum and
+denominator count using these exact reduced residue windows, then
+bound nonzero Fourier modes with native ternary digit product;
+local prefix-weighted counts must also be controlled.
+Neither WX-A2 nor WX-B3 is closed; A03 is uncompiled source.
+
+A02 NATIVE PASS — 51714593560/job 159866577708, build 3074 jobs,
+exit 0 at 03:11:40 UTC. ArithmeticReduction (163 lines) and CoarsePacking
+(190 lines) compiled: +353 newly compiled lines. All eight printed
+axiom lists restricted to propext, Classical.choice, Quot.sound,
+including exact hit Mobius expansion, terminal necessary occupancy,
+coarse hit projection, local cap, and global coarse cap.
+This is finite arithmetic progress only; both WX estimates remain OPEN.
+
+A04 PRELEAN (source only, not a full closure request)
+Source a38398e4792169f892d70c2ba97c8fd6c53036d3; +114 Lean lines: BUGEAUD_DURAND/MobiusWindows.lean.
+BD_gcd_divisor_filter: gcd divisors = filtered denominator divisors.
+BD_reducedNumerator_mobius: exact fixed-q Möbius inversion of reduced numerator counts.
+BD_reducedNumerator_modular: substitute two disjoint modular residue windows for each q/d raw count.
+A03 native precompile queued: https://github.com/randogelist/test/actions/runs/51715282750/job/159868827236
+WX-A2 nonzero-mode cancellation and WX-B3 uniform cofinal prefix collision remain OPEN. No arithmetic hypotheses are admitted as final closure.
+
+A03 NATIVE PASS (04:18 CET, 25 Dec 2026): source 8fa690e508c191d37497835fabccbc6050560618. +203 compiled Lean lines; 3074 jobs, exit 0. BD_residue_hit_iff, BD_rawNumerator_residue_count, BD_rescale_member, BD_divisible_raw_count all audited [propext, Classical.choice, Quot.sound]. CI https://github.com/randogelist/test/actions/runs/51715282750/job/159868827236. A04 remains source-only; both quantitative WX remain open.
+
+ANALYTICAL PENDANTS OF THE TWO REMAINING ARITHMETIC OBLIGATIONS (25 Dec 2026).
+A. WX-A2: finite Fourier discrepancy/trace.
+M=3^m, Q=2^j, m=floor(t*j*delta), c=2. For sufficiently large j, 2*c*q<M throughout Q<=q<2Q. W_b(r)=1_{r<=c*b}+1_{M-r<=c*b} on 0<=r<M; DFT W_hat_b(l)=sum_r W_b(r) exp(-2*pi*i*l*r/M). D_m(z)=prod_{v=0}^{m-1}(1+z^(2*3^v)).
+The exact finite analytic identity, pending Lean assembly of A04+DFT:
+H=(1/M) sum_{Q<=q<2Q} sum_{d|q} mu(d) sum_{0<=l<M} W_hat_{q/d}(l) D_m(exp(2*pi*i*l*(q/d)/M)).
+l=0 is (2^m/M)*sum_{Q<=q<2Q} (2*c*phi(q)+1_{q=1}), hence O(Q^(2-(1-delta)t)). WX-A2 reduces to the one-sided nonzero-mode real remainder estimate O(Q^(max(delta,2-(1-delta)t)+eps)); absolute remainder control suffices but is stronger. Native unconditional identity donors: BD_digit_character_product, BD_prefix_character, BD_zero_mode, BD_totient_zero_mode, BD_residue_hit_iff, BD_rawNumerator_residue_count, BD_divisible_raw_count. A04 BD_reducedNumerator_modular is still source-only. The DFT identity and nonzero-mode bound are distinct; no cancellation theorem is claimed.
+B. WX-B3: uniform multiscale energy / positive diagonal Gram operator.
+For each parent w at depth h, require H_w>0 and let p_{w,k}(v)=H_v/H_w over extensions at depth k. Then c_{w,k}=sum_v p_{w,k}(v)^2=Pr[Two independent normalized hits agree in their first k digits]. E_w=sum_{k=h}^m 3^(u(k-h)) c_{w,k}. Under any parent amplitudes P, exact quadratic energy equals sum_w P(w)^2 E_w (BD_lifted_collision_at_eq, BD_weighted_parent_sum). Its diagonal positive operator has norm max_w E_w, tested by single-coordinate vectors. Thus WX-B3 equals cofinal existence of common stages with H_w>0 for all w and uniform operator norm <=K. Walsh Parseval gives c_{w,h+l}=2^(-l) sum_{alpha in F_2^l}|hat p_{w,h+l}(alpha)|^2, where the characters are (-1)^(alpha dot v); this is an exact analytic pendant slated for Lean assembly. Sufficient with slack: prove uniform c_{w,h+l} <= C*3^(-v*l) at cofinal common physical stages for v>u; then E_w <= C/(1-3^(u-v)). Native certified donor identities: BD_pair_mass, BD_weighted_parent_sum, BD_lifted_collision_at_eq; BD_global_weighted_collision is conditional on local estimates and cannot discharge WX-B3. BD_terminal_local_collision and BD_coarse_prefix_cap control fine-scale degeneracy but not intermediate scales or uniform occupancy. Both quantitative bounds remain open.
+
+A04 isolated native precompile queued https://github.com/randogelist/test/actions/runs/51716500291; source a38398e4792169f892d70c2ba97c8fd6c53036d3.
+B04 source-only prelean +72 lines, BUGEAUD_DURAND.CoarseCollision; source 218cee82f7ae421ef6ceb3858985ed317fd848ea. If 8(c+1)Q^2<3^k, collisionCount <= (2c+2)H_w by native BD_coarse_prefix_cap and BD_prefix_partition. Entire weighted tail beyond such separation depth b is bounded by (2c+2)H_w*sum_{k=b}^m 3^(u(k-h)). Thus B3 fine tail reduces to terminal-scale occupancy lower bound and geometric series; early/intermediate collision and cofinal positive occupancy remain open. No arithmetic endpoint is assumed proved.
+
+A04 R1 failed in BD_gcd_divisor_filter at `tauto`; subsequent audits inherited sorryAx from failed proof, not a PASS. R2 explicit gcd/denominator nonzero witnesses source 5bb40cf16c5828067dd7c1009deafe49c656dd12, request 7b82a5da5053d88e1580e11f8127387849ef0236.
+A05 source-only prelean +107 lines ShellMobius.lean: BD_hit_shell_numerators, BD_hit_shell_modular, BD_totalHits_modular assemble the literal totalHits cover alphabet into modular count sum.
+B05 source-only prelean +116 lines FineTail.lean: BD_geom_sum_cap, BD_weight_reverse, BD_weighted_tail_geometric, BD_fine_tail_of_terminal_occupancy. For u>0, sum_{k=b}^m weight(h,k,u) <= weight(h,m,u)/(1-3^(-u)); terminal occupancy weight(h,m,u)<=K0*H_w suffices for fine tail <=(2c+2)K0/(1-3^(-u))*H_w^2. Still need intermediate scales and cofinal occupancy, no unconditional B3 estimate.
+
+A04 R2 NATIVE PASS source 5bb40cf16c5828067dd7c1009deafe49c656dd12, 3075 jobs; +117 Lean lines. All 3 audits [propext, Classical.choice, Quot.sound]. CI https://github.com/randogelist/test/actions/runs/51716934576/job/159874224865.
+A06 +86 source lines FourierWindow.lean: exact disjoint residue windows, cardinal 2*c*b+1, character polynomial and its zero coefficient. B06 +112 source lines EarlyCollision.lean: first-moment relative prefix envelope controls early pair collision; exact early/fine split yields LocalCollisionEstimate from positive parent occupancy, terminal occupancy, early first-moment cap and summable envelope; these arithmetic properties are NOT established. +2 line combined import root ArithmeticPrecompile. Source eb6f9c2934703427fa9f06363b3203d5cbc6a541. Native combined identity precompile of A05-A06, B04-B06, 495 prospective lines: https://github.com/randogelist/test/actions/runs/51717244053. Both quantitative arithmetic WX remain open.
+
+A07 +112 lines: CyclicCharacter.lean finite telescoping orthogonality and window reconstruction over a RootCharacter (primitive cyclic structural data; concrete complex root instantiation still needed). A08 +101 lines ShellCharacter.lean: exact character trace of actual totalHits via denominator and Möbius reindex. No oscillatory estimate. B07 +93 lines EarlyEnvelope.lean: geometric first-moment envelope with slack v>u yields explicit early constant C/(1-3^(u-v)). B08 +78 lines FirstMomentSchedule.lean: cofinal positive arithmetic hit stages with terminal lower count and early relative first-moment upper counts suffice for original CofinalOccupancy; constant C/(1-3^(u-v))+(2c+2)K0/(1-3^(-u)), c=2. These four modules remain source-only, +384 Lean lines, source e7a4f8432820a161a4bfd29b9902ff5f3944901b. Combined earlier A05/A06/B04–B06 precompile is running. No final conjecture submission; neither arithmetic WX closed.
+
+Combined R1 partial native PASS: B04 CoarseCollision (+72 lines), all three axioms clean; ShellMobius and FineTail failed at two proofs each (cast reflexivity, product reindex, geometric base, addition orientation). Result https://github.com/randogelist/test/actions/runs/51717244053/job/159875237510. R2 repairs +4 lines, source f12116347c001fb374f6ce485de8193b8a7fb16f, CI https://github.com/randogelist/test/actions/runs/51717772854.
+A09 +39 lines ComplexCharacter.lean constructs RootCharacter from Complex.isPrimitiveRoot_exp (upstream mathlib lemma inspected; native cutout availability and compile pending). A10 +91 lines TraceRemainder.lean separates zero mode and nonzero cyclic trace; at q != 1, exact Möbius zero mode 2*c*phi(q), pending native check. Source 9ad45ca016b4c330256d3000b8cfc1385e8a37bb. A-side remainder estimate and B-side first-moment cofinal arithmetic existence remain open.
+
+Combined R2 native PASS at source f12116347c001fb374f6ce485de8193b8a7fb16f: 3082 jobs, exit0; all fifteen printed A05/A06/B05/B06 axiom checks are standard only, B04 already verified. 499 total compiled source lines, +427 newly verified beyond B04. CI https://github.com/randogelist/test/actions/runs/51717772854/job/159876947347.
+A07–A10/B07–B08 new isolated precompile root +2 lines, 516 prospective source lines; source 815b557608e2cba820fe72f09605a6f4f29c1023, request 4cfda258a4cc74b9d2b0764bf3b6494a9f339c57, CI https://github.com/randogelist/test/actions/runs/51718009317. Both quantitative arithmetic WX remain open.
+
+Next R1: B07 EarlyEnvelope and B08 FirstMomentSchedule NATIVE PASS (+171 source lines), all five printed audits standard only. A07 phase rewrite failed, so A08–A10 not compiled. CI https://github.com/randogelist/test/actions/runs/51718009317/job/159877721628. R2 explicit phase proved first rewrite but failed on dependent Decidable iff rewrite: https://github.com/randogelist/test/actions/runs/51718545753/job/159879456894. R3 explicit cases source dc85f55aac79f47b352c1762ef725e5dfabbf009, CI https://github.com/randogelist/test/actions/runs/51718719125/job/159880009650. +6 repair lines.
+A11/B09 unified PrefixTrace.lean +100 source lines: same exact totient zero-mode plus nonzero remainder decomposition for any subset of words, global totalHits, and actual prefixMass. B10 PrefixProfile.lean +80 lines: real part exact decomposition H_w = expected_w + discrepancy_w; if parent profile >= L B and descendant profile <= U*3^(-v(k-h))*B, the relative early cap with constant U/L follows. Source 03d28bb1994d037592e58ca5a68da8a0398a7e96, these two new files remain source-only. Total new source delta +186 lines incl. repair. Neither quantitative arithmetic WX is closed.
+
+R3 failed only because simp substituted r=s before using phase=0. R4 explicit if_pos/if_neg native partial PASS: A07 CyclicCharacter (118 lines), A08 ShellCharacter (101), A09 ComplexCharacter (39), +258 source lines, ten clean axiom prints. The concrete complex totalHits trace is now verified. CI https://github.com/randogelist/test/actions/runs/51718900790/job/159880606590. A10 TraceRemainder failed in divisor reindex, summand scope and Int/Nat casts; R5 source 12deae8b6b6acfb8a2a52dd0339759345846898d, request db14d1a5819f6ad86e42d9a4ed82e11a0cc83311.
+B11 PrefixCardinality +83 source lines: canonical suffix equivalence gives #extensions=2^(m-h). B12 PrefixScaling +76 source lines: exact zero-mode mass ratios 2^(-(k-h))=3^(-delta*(k-h)); two-sided relative bounds against zero mode give first-moment envelope with constant U/L and exponent delta. Source a7659975a8b62677bcf82b18180fc79d7708294e. Neither multiplicative discrepancy bounds nor terminal occupancy are proved. No full BD submission.
+
+A10 R5 NATIVE PASS source 12deae8b6b6acfb8a2a52dd0339759345846898d, 3090 jobs exit0. +93 TraceRemainder +2 ArithmeticPrecompileNext = +95 lines newly compiled. Four axiom prints standard only. CI https://github.com/randogelist/test/actions/runs/51719097959/job/159881256346. Exact totient/nonzero-mode decomposition is verified at each reduced denominator. B07-B08 verified; A11/B09-B12 source-only. The sharp nonzero-mode global bound and cofinal local relative arithmetic counts are still unproved.
+
+PrefixOperatorPrecompile isolated source f976b7ebccf0303754f8794c4c24fd422f031d2f, +1 root line, 340 prospective compiled lines covering PrefixTrace, PrefixProfile, PrefixCardinality, PrefixScaling. CI https://github.com/randogelist/test/actions/runs/51719410764/job/159882274516. B12 namespace openings added afterward (+3 lines).
+A12 ZeroModeBound source-only +96 lines: elementary phi(q)<=q implies shellZero<=4cQ^2; exact 2^m*radius_m=radius_m^(1-delta) and native floor calibration yield normalized zero-mode contribution <= 4c*3^(1-delta)*Q^(2-(1-delta)t). Source a9bf0b102b085f5da009832f0f1bb194715556c0. This quantitative zero mode is prepared, not compiled; nonzero remainder estimate and cofinal local occupancy are both unproved.
+
+Prefix R1 failed on redundant tactic and nested sum scope. R2 native partial PASS: PrefixCardinality (82 lines) and PrefixTrace (100 lines), +182 newly compiled and eight printed clean audits. Exact global/prefix trace and cardinal 2^(m-h) verified. CI https://github.com/randogelist/test/actions/runs/51719637936/job/159883015765. PrefixProfile failed only real cast of complex powers; R3 repair source 7f83bab4e57fda8d7b9a24ef4a83ade764ae3bbf, request 652841abd473a75bd709556f6cf11c036e2ca655.
+A13 GlobalDiscrepancy +94 source lines: actual windows separated for t>=2,j>=5; normalized totalHits = real zero mode + real nonzero remainder. A14 RemainderTarget +91 source lines: a single one-sided bound on globalRemainder for j>=5 suffices for UpperCountArithmetic (finite small indices absorbed, zero contribution via A12). These reductions are source-only. A14 does not prove the global remainder estimate. B3 cofinal relative arithmetic occupancy is still open.
+
+Prefix/global R3/R4 failed real-part of complex power normalization; A12 R4 also required unfolding local Q before exact_mod_cast. R5 pre-fix uses explicit Complex.ofReal and ofReal_pow, source 7633f0bd5b749ee2a113d1d82ac9ebd8da019b27, request c6e22b13c5bceb76199f00cd51b45cd06a5c8c92. B13 RelativeProfileSchedule +136 source lines: cofinal positive lower parent profile, relative upper descendants, and terminal zero-mode occupancy suffice for B3. B14 TotientMinorant +54 lines: elementary reciprocal-square union-bound saving sum_{d>=2}1/d^2 <= 3/4, supporting a future direct coprime-rectangle lower count; not itself a totient summatory lower bound. DiscrepancyReduction +20 lines: B-tier reduction to GlobalRemainderArithmetic and RelativeProfileArithmetic; both are explicit OPEN hypotheses, not a proof. +210 new source lines, no final conjecture submission.
+
+Prefix/global R5 partial native PASS: PrefixProfile 84 lines, PrefixScaling 79, ZeroModeBound 96, +259 newly compiled lines, ten clean axiom prints. Along with PrefixCardinality (82) and PrefixTrace (100) there are 441 verified lines in these five modules. Exact real prefix scaling and sharp external zero-mode bound are now native PASS. A13 GlobalDiscrepancy failed only binary complex real/imag normalization and quotient metavariables. R6 pre-fix explicit binary ofReal powers, real/imag and quotient source da2e3ad64acdb1c36b12e818c924d72fc87cc2c6, CI https://github.com/randogelist/test/actions/runs/51720482557/job/159885781374. R5 CI https://github.com/randogelist/test/actions/runs/51720301242/job/159885182132. Neither quantitative arithmetic WX is closed.
+
+Prefix/global R6 NATIVE PASS source da2e3ad64acdb1c36b12e818c924d72fc87cc2c6, 3098 jobs exit0. +109 GlobalDiscrepancy +91 RemainderTarget +2 root = +202 newly compiled lines, five standard-only axiom prints. BD_global_count_decomposition and BD_upper_counts_of_remainder now verified; arithmetic remainder bound GlobalRemainderArithmetic still OPEN. 643 verified lines across the eight prefix/global modules. CI https://github.com/randogelist/test/actions/runs/51720482557/job/159885781374. B13/B14 still prelean only; WX-A2 and WX-B3 not established.
+
+PRIME-DENOMINATOR CROSS-INFERENCE (Part B), 25 Dec 2026.
+Prime-only hit law H_w^P counts actual reduced hits with prime denominator p in [Q,2Q); adapting HitSchedule to filtered childHits is necessary (existing HitSchedule fixes full hitMultiplicity). The native B04-B08 energy reduction works for the restricted law after its separation and subset packing interfaces are transported.
+1. Exact native BD_reducedNumerator_mobius + BD_mobius_window_zero: prime p has divisors 1,p so reduced count is raw(p)-raw(1); per-word principal zero coefficient 2c(p-1). This is the clean prime-only zero mode. A dyadic PNT supplies sum_{Q<=p<2Q}(p-1) asymp Q^2/log Q; actual integer hit mass still needs nonzero-mode control. No native PNT theorem suitable at the required large modulus verified in this scan.
+2. RHRedPrimeRoot.fixed_mertens, character_tail, character_log_bound, uniform_prime_root_window, multiplicative_root_window: exact declared prime harmonic/prime-root supply in rh-red/prime-root/RHRedPrimeRoot/Spine/{Fixed,Character,Window}.lean, source cc675e05a9d679111ed252882cf35dae135fe53a. Root-window theorem is restricted to fixed-power/polylog modulus and broad multiplicative/log intervals, not a prime count in digit-residue windows of modulus 3^m asymp Q^t. Candidate donor for small reduced conductors only; do not identify with required distribution.
+3. FRONTIER_WITNESS.Spine.DFT gram_grid / native finite orthogonality (work check https://github.com/randogelist/test/actions/runs/51715049392/job/159868086655 PASS). Together with verified BD_digit_character_product and BD_character_orthogonal, provides finite spectral identity, not nonzero prime cancellation. FRONTIER_WITNESS_MOVING takes explicit UniformThetaSaving and TwoFormSieve; not unconditional prime-distribution closure.
+4. Erdős #687 D127/D128 reduced-conductor additive prime sum (B-tier source https://github.com/randogelist/attack-on-stokes/blob/005ba18bc34c688a7c7e8f9045c76634b330da0a/Erdos687Jacobs/ERDOS687_MAIER_POMERANCE_B-TIER.txt). D128 corrects D127 by keeping principal character term c_D(a)/phi(D); nonprincipal estimate uses Dirichlet GRH, and weighted sum remains open. This is the closest common prime-sum problem, not an unconditional theorem. For BD the reduced conductor D is a POWER OF THREE: primitive coefficient mu(3^k)/phi(3^k) is zero for k>=2, -1/2 for k=1; this exact principal simplification is a promising native donor. D111 finite moment source does not prove prime cancellation.
+5. Freeze the raw residue tolerance B=2Q for lower counts, B=4Q for upper counts, since 2Q<=2p<4Q. Remove endpoint numerators b=0,p (or restrict anchors satisfying p*a>B and p*(M-a)>B; exact prime Möbius subtracts raw(1)). Fixed window W_B on Z/MZ, M=3^m, enables the exact bilinear DFT receiver:
+C_w(B)=M^(-1) sum_l W_hat_B(l) sum_{a in A_m(w)} S_Q(l*a/M),
+S_Q(alpha)=sum_{Q<=p<2Q, p prime} e(alpha*p).
+This formula counts raw cyclic-window hits; reduced endpoint correction must be accounted for. The unresolved analytic-arithmetic estimate is the weighted nonzero contribution uniformly over eligible parent/subprefix cells at common stages. Standard PNT or fixed/small-modulus Dirichlet estimates cannot by themselves yield this since M>>Q. No assumption-free closure claimed.
+
+User chose FRONTIER_WITNESS DFT. PrimeDFT.lean +126 lines ports exact native source 9fe46ef0cc1461751fdbd377aed9e742bac09892, incl. gram_grid and BD_dft_column_gram for arbitrary complex columns. PrimeSpectrum.lean +94 lines: actual prime support indicator and normalized prime Fourier spectrum; exact Parseval sum_l conj(spectrum_l)*spectrum_l = #primeShell for 2Q<=M. PrimeFrozenTrace.lean +125 lines: cyclic phase factor via root periodicity; exact M*frozenPrimeHits = sum_l primeCharacterSum(Q,l*a)*windowCoefficient(l), with spectrum adapter for concrete root. +345 new source lines; isolated target +BUGEAUD_DURAND.PrimeFrozenTrace:leanArts, source 890f1c6b97d76c7e3e5cf5150cd9f27feec3279e, request b32b2e60efb0ce8217009dc8d1bd4ac77b97f205. These are exact proposed identities, not a prime distribution theorem. Reduced-endpoint correction and quantitative weighted estimate remain needed. The frozen raw hits lower/upper comparison must still be transported to the original prime-only occupancy receiver.
+
+FRONTIER_WITNESS DFT cross-attachment NATIVE PASS source 890f1c6b97d76c7e3e5cf5150cd9f27feec3279e: PrimeDFT, PrimeSpectrum, PrimeFrozenTrace, +345 compiled Lean lines, 3086 jobs exit0. All eight axiom prints use only subsets of [propext, Classical.choice, Quot.sound]. Exact prime Parseval and frozen prime-window Fourier trace with spectrum specialization verified. CI https://github.com/randogelist/test/actions/runs/51721773086/job/159889989856. Actual reduced-hit comparison and cofinal prime weighted distribution estimates remain open.
+
+PrimeHitSandwich +159 source lines: actual primeHitPairs = hitPairs filtered prime denominators; for separated scale and 2<a<M-2, frozenPrimeHits(2Q) <= primeHitMultiplicity <= frozenPrimeHits(4Q). Upper inclusion does not require interior; lower removes boundary numerator endpoints and uses prime coprimality. PrimeCollision +161: prime-only prefix mass <= full law, Farey local cap, linear collision, fine tail, and explicit local energy constant from cofinal prime abundance and early exponential envelope. +320 lines isolated precompile source 5579ff59d25534c24e9444091731db8a460e5415, CI https://github.com/randogelist/test/actions/runs/51722584305/job/159892632362.
+PrimeHitSeed +237, PrimeRealSupport +163 source-only: port verified full hit seed and selected rational witness law to primeHitPairs/primeHitMultiplicity, exact prime denominator predicate. +400 source lines, source 51e71347049a652c92190a17a9798c61a107ccf0. Frostman/flow recurrence and non-atomic lower support still need prime-specific transport. Total new Lean source +720. No cofinal prime distribution estimate is proved; no full conjecture submission.
+
+PrimeHitSandwich R1 failed only endpoint exclusion proof (linear normalization of p*(a+2)<p*M). Upper inclusion audit clean; module not native PASS. R2 push_cast and nlinarith on explicit inequality +1 repair line, source 6dde0a2f478f6f24b99f0799fc9d4e14695e5c40, request 559a7557244033c4a4d87b7ef03889804adebab2. R1 CI https://github.com/randogelist/test/actions/runs/51722584305/job/159892632362.
+
+PrimeHitSandwich/PrimeCollision R2 native PASS +321 lines, all ten audited standard only. CI https://github.com/randogelist/test/actions/runs/51722787051/job/159893290891. PrimeHitSeed and PrimeRealSupport native PASS +400 compiled lines, eleven printed standard-only audits; exact prime denominator selection and actual rational approximation support. CI https://github.com/randogelist/test/actions/runs/51723028081/job/159894080256.
+Prime-only Part B donor transport: PrimeSeedRecurrence (188), PrimePrefixLaw (179), PrimeGoodTail (159), PrimeGrid (201), PrimeFrostman (192), PrimeLowerSupport (181), PrimeArithmeticSchedule (163): 1263 lines. PrimeWindowStage +140: exact lowerWindowMass (interior anchors, tolerance 2Q), upperWindowMass (all anchors, tolerance 4Q), terminal lower and early relative upper frozen counts imply prime-only local energy then cofinal occupancy. PrimeLowerMerge +70: single explicit OPEN PrimeWindowArithmetic sufficient for Part B predictedDim <= dimH approximationSet via native intrinsic lower and prime-only external branch. Total +1473 new source lines, source 63c563784247893132718a6ce989f45138279f24; isolated donor/receiver precompile request e9e476e18ea2d398b223e9726c81ab46c8e729a9. This does not claim PrimeWindowArithmetic. Part A still all-denominator GlobalRemainderArithmetic.
+
+Part B donor R1 stopped at PrimePrefixLaw missing explicit PrimeSeedRecurrence import (the original Contraction package only transitively imported full-hit recurrence). R2 +1 line source baba0e72645f92a9dc060bfad044ef93a2ad33b4; request d865a97bd3ae93b27d73f6a43994242ca92bb521. No new native PASS claimed yet.
+PART B UNCONDITIONAL ROUTE SCREEN (Dec 25): native intrinsic lower covers t>=t_c=(2-delta)/(1-delta) and t=2. He-Liao arXiv:2608.15686 (https://arxiv.org/abs/2608.15686) proves the external dimension formula for t=1+tau sufficiently close to 2, using effective equidistribution and a good-branch recurrence/local content estimate (https://arxiv.org/html/2608.15686v1, Prop 4.1/4.3/5.1). This is an external mathematics result, not a native Lean proof and not restricted to prime denominators. Remaining middle interval requires new arithmetic distribution or content estimates. Best new native route: combine the verified prime DFT/trace with a good-branch pruning/fusion receiver (Royal Court/Measureman) to avoid demanding uniform relative zero-mode control on every fine prefix; such a relative control at depth near 2 log_3 Q is too strong for a sparse hit law. The exact current sufficient PrimeWindowArithmetic uses exponent v>u (not necessarily delta), terminal abundance and early relative bounds. Parseval alone does not establish these weighted prime count estimates. No complete Part B closure identified.
+
+Prime Part B receiver R2 NATIVE PASS source baba0e72645f92a9dc060bfad044ef93a2ad33b4; +1474 compiled lines across nine modules, 3103 jobs, 38 clean axiom prints. BD_PART_B_FROM_PRIME_WINDOW : PrimeWindowArithmetic -> desired strict lower dimension, only standard kernel axioms. The premise remains OPEN. CI https://github.com/randogelist/test/actions/runs/51723540612/job/159895774339.
+LiteratureRawBridge +127 source lines: t=1+tau exact inequality translation, rational pair normalization, raw cofinal -> infinite reduced pairs for irrational x, countable rationals removed at no dimension cost. LiteratureNearCritical +125 source lines: CX_HELIAO_NEARCRITICAL = exists eps>0, HeLiaoNearCritical eps, literal dimension lower on rawCantorApproximation for 2<t<2+eps; paper https://arxiv.org/abs/2608.15686 (external literature input, not a Lean axiom or native proof). Native intrinsic covers t>=criticalExponent=(2-delta)/(1-delta). BD_PART_B_FROM_HELIAO_AND_MIDDLE uses only explicit middle occupancy arithmetic 2+eps<=t<criticalExponent and near-critical literature premise. +252 source lines; isolated receiver precompile source 7254a793d126278dfff174be57bfb1088cb1f9dd, CI https://github.com/randogelist/test/actions/runs/51724129738/job/159897700202. This is a range reduction, not full Part B proof.
+
+Literature R1 failed on missing Rat divInt notation and finite-sum inference; BD_raw_inequality_iff audit clean. R2 explicit Rat.divInt and sum function source 4f274442ed9b1c70e74db72932a882491c8d4806, CI https://github.com/randogelist/test/actions/runs/51725301885/job/159901494466, +2 repair lines. LiteraturePrimeMiddle +81 source lines: MiddlePrimeWindowArithmetic eps restricts the single cofinal frozen prime-window property to 2+eps<=t<criticalExponent and uses verified prime-only support/fusion to obtain the middle external lower. BD_PART_B_FROM_HELIAO_AND_PRIME_MIDDLE attaches near-critical literature and native intrinsic large t. BD_PART_B_IF_LITERATURE_REACHES_TRANSITION identifies exact sufficient range condition criticalExponent<=2+eps, NOT asserted by He-Liao. Source 13906ed38c68bbfd697522449fc033be036e84c1. +83 total source delta; no full Part B claim.
+
+Literature R2 NATIVE PASS, source 4f274442ed9b1c70e74db72932a882491c8d4806. RawBridge 129 + NearCritical 125 = 254 verified source lines; 3070 jobs, build exit 0; all ten printed declarations use only propext, Classical.choice, Quot.sound. https://github.com/randogelist/test/actions/runs/51725301885/job/159901494466. Literature premise and middle arithmetic are explicit; no full Part B claim. LiteraturePrimeMiddle remains source-only pending an isolated precompile.
+
+Part A literature extension: He–Liao Theorem 1.1 actually proves equality near t=2, so the upper side is also available as external literature. LiteratureUpper (+209 source lines) proves the reverse raw-to-reduced inclusion via BD_witness_unbounded, pointwise signed remainder -> count -> Hausdorff upper, and BD_PART_A_FROM_HELIAO_AND_REMAINDER with the sole arithmetic bound restricted to t>=2+eps. CX_HELIAO_NEARCRITICAL_EQUALITY is a Prop, not a Lean axiom. Near-critical equality and both remote boundary inputs are distinguished from full closure. Source e38303de6b878459a265efc6a2e163abe146070f, isolated CI https://github.com/randogelist/test/actions/runs/51725891565. Outside-range signed remainder and middle Part B arithmetic remain open.
+
+LiteratureUpper R1 NATIVE PASS (209 new Lean source lines), 3092 build jobs, exit 0, seven audited declarations use only standard Lean axioms. Source e38303de6b878459a265efc6a2e163abe146070f, CI https://github.com/randogelist/test/actions/runs/51725891565/job/159903395775. CX_HELIAO_NEARCRITICAL_EQUALITY remains literature premise, not a native proof. New Part A literature screening: Daviaud arXiv:2602.02379v4 Theorem 1.1 / Corollary 1.3 gives intrinsic delta/t for fixed bound on denominator distinct prime factors; v1 unrestricted claim withdrawn because Lemma 3.8 incorrect. Do not use v1. Mira Hexagon preprint 2612.03347v1 (https://hexagonmath.org/2612.03347v1, Dec 17) claims unrestricted BFR intrinsic N_C(Q) << Q^(delta+eta) and intrinsic dimension delta/t; AI-derived, not independently verified, candidate CX_BFR_CANTOR_COUNT only. Exact new split: classify each hit pair by p/q ∈ C or not; integer residual implies |a-Mp/q|<=2, at most five integer anchors per pair; intrinsic count <=5 N_C(2Q) under candidate. Extrinsic nearby rational bound remains open. No full upper claim.
+
+LiteratureIntrinsicExtrinsic R1 +306 source lines. Exact set partition into intrinsic and extrinsic infinite reduced witnesses, selected dyadic hit words and restricted Hausdorff upper receiver. BD_PART_A_FROM_CX_AND_EXTRINSIC takes HeLiaoNearCriticalUpper eps (published near-critical upper), CX_BFR_INTRINSIC_UPPER (candidate Mira intrinsic dimension claim, not verified), and ExtrinsicCountOutside eps (OPEN: ∀t>2 with t≥2+eps, ∀eta>0, ∃C≥0, ∀j, card selectedHitWords cantorSetᶜ t j ≤ C 2^{j(countExponent t+eta)}). All other upper arithmetic counts discarded in this route; no complete Part A claim. Source 789216c045a83096411ccb5e48cced0f6ba61d3c, isolated CI https://github.com/randogelist/test/actions/runs/51726454335.
+
+LiteratureIntrinsicExtrinsic R1 NATIVE PASS. 306 lines; 3093 jobs, exit 0; six printed axiom declarations clean (propext, Classical.choice, Quot.sound). BD_PART_A_FROM_CX_AND_EXTRINSIC verified exact conditional receiver. https://github.com/randogelist/test/actions/runs/51726454335/job/159905216254. No claim that the intrinsic literature candidate or extrinsic count are proved.
+
+ArithmeticCX R1 +222 source lines. Literal finite reduced intrinsic centre shell (q,p), shell centre intervals, exact tail cover, geometric cost, BD_INTRINSIC_UPPER_FROM_BFR_COUNT converts CX_BFR_CANTOR_COUNT into CX_BFR_INTRINSIC_UPPER without assuming dimension. BD_REMOTE_FROM_ARITHMETIC_CX : CX_BFR_CANTOR_COUNT -> CX_EXTRINSIC_COUNT -> PrimeWindowArithmetic -> RemoteEndpoint. Pure arithmetic (finite shell counts + cofinal prime arithmetic witnesses, no dimension hypothesis). BD_REMOTE_FROM_LITERATURE_ARITHMETIC_CX uses the genuine He-Liao near-critical lower/upper literature premises and localized extrinsic and middle prime arithmetic. BFR candidate still unverified; extrinsic/prime conditions remain open and are not known external theorems. Source 5fe9524429daca77a0786821099ed379f4739a12; isolated precompile https://github.com/randogelist/test/actions/runs/51726981897.
+
+ArithmeticCX R1 NATIVE PASS. 222 new capstone lines + 81 LiteraturePrimeMiddle lines = 303 newly verified lines. 3115 jobs, exit 0; nine clean axiom prints across both modules. Exact pure arithmetic capstone BD_REMOTE_FROM_ARITHMETIC_CX and localized literature capstone BD_REMOTE_FROM_LITERATURE_ARITHMETIC_CX compiled. Native count -> intrinsic dimension bridge BD_INTRINSIC_UPPER_FROM_BFR_COUNT verified. CI https://github.com/randogelist/test/actions/runs/51726981897/job/159906927201. The BFR count remains a candidate external result, extrinsic upper and cofinal prime arithmetic OPEN. No unconditional solution claim.

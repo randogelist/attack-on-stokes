@@ -1,0 +1,264 @@
+MO-512051 — NATIVE_RELATION_LATTICE_FRONT
+B-Tier R1 | 2026-12-25
+Status: complete on-paper proof for the exact public formalization target.
+A-Tierable, not yet compiled. No conjectural arithmetic input is needed.
+
+1. PUBLIC TARGET AND SCOPE
+--------------------------
+Left To Solve: https://lefttosolve.com/p/mo-512051
+Exact statement file:
+https://github.com/lefttosolve2/open-math-agents/blob/main/statements/mo-512051.lean
+Fetched blob c05fbf15c9511fbffb375862c4e9ebb796de471b.
+The public page categorizes it as known-result formalization, with no
+accepted Lean proof displayed as of the check. Other submissions are listed.
+The MathOverflow source asks a broader question about Galois reductions
+and deducing information about phi(n). Our target is exactly the restricted
+relation-lattice divisibility statement, not the whole broader question:
+
+For n>0 and N>=0, let r_i in (Z/nZ)^*, i=0,...,N-1, generate the group
+using arbitrary integer exponents. Let M in Mat_N(Z), det M != 0,
+and require prod_i r_i^(M_ji)=1 for every row j. Then
+                          phi(n) | det M.
+
+2. EXISTING NATIVE ENDPOINTS / ACTUAL LIBRARY DONORS
+--------------------------------------------------
+A01 NATIVE_FRONT finite-dimensional conservation (existing project theorem)
+  Irrationality-operator/SCHANUEL/NativeFront.lean
+  NumberTheory.NativeFront.relative_frontier_dimensions
+  NumberTheory.NativeFront.NATIVE_FRONT
+  native A-Tier R4 source 897a06c619fc5153ab0b2422c639473b733b249d
+  https://github.com/randogelist/test/actions/runs/51689608791/job/159784618420
+  Existing identity:
+    frontier(D,W)=transportRank(D,W')+collapse(D,W,W')
+    frontier(D',W')=transportRank(D,W')+creation(D,D',W')
+    frontier(D',W')+collapse=frontier(D,W)+creation.
+  This is a dimension identity over a FIELD. It cannot alone detect
+  integer torsion; the new finite-index analogue below is required.
+  Do not import exponential discrepancy or Schanuel for this arithmetic task.
+
+A02 Direct group-index/totient source pattern
+  OZDI_asym/OZDI_asym/ODD_ZETA_IRRATIONALITY_DENSITY/URHWX03Frobenius.lean
+  declarations reduce, reduce_surjective, inertia_eq, decomposition_eq.
+  In inertia_eq the actual source uses
+    Subgroup.index_comap_of_surjective,
+    Subgroup.index_bot,
+    Nat.card_eq_fintype_card,
+    ZMod.card_units_eq_totient.
+  This is a source-grounded exact local pattern, not a fresh certificate
+  that our unrelated relation lattice has already been constructed.
+
+L01 native Mathlib source:
+  LinearAlgebra/FreeModule/Finite/CardQuotient.lean
+  Submodule.natAbs_det_equiv
+  Submodule.natAbs_det_basis_change
+  AddSubgroup.index_eq_natAbs_det
+  AddSubgroup.relIndex_eq_natAbs_det
+  This is the exact determinant-index theorem, already in the project's
+  vendored native Mathlib tree.
+  It proves the formula using Smith normal form.
+
+L02 native Mathlib source:
+  GroupTheory/Index.lean
+  AddSubgroup.relIndex_mul_relIndex (additive of Subgroup declaration)
+  AddSubgroup.relIndex_mul_index
+  AddSubgroup.index_dvd_of_le
+  AddSubgroup.inf_relIndex_left / inf_relIndex_right
+  AddSubgroup.relIndex_sup_left / relIndex_sup_right
+  AddSubgroup.index_ker
+  AddSubgroup.index_comap_of_surjective (additive of Subgroup declaration).
+  The source uses to_additive; exact names will be elaborated in native CI.
+  Note orientation: H.relIndex K means [K:H intersect K].
+
+L03 native Mathlib source:
+  LinearAlgebra/Matrix/ToLin.lean
+  Matrix.toLin'_apply
+  Matrix.ker_mulVecLin_eq_bot_iff
+  Matrix.range_mulVecLin
+  Matrix.toLin'_apply'
+  LinearAlgebra/Matrix/ToLinearEquiv.lean and determinant lemmas
+  for injectivity of a nonsingular integer-matrix operator.
+  Use transpose because the input relations are rows, not columns.
+
+L04 native Mathlib:
+  Data/Nat/Totient.lean
+  ZMod.card_units_eq_totient.
+  Data/Int/Associated.lean / Data/Int/NatAbs.lean
+  Int.natCast_dvd_natCast
+  Int.dvd_natAbs.
+  These finish the natural-index divisibility as integer divisibility.
+
+Source locator for these vendored Mathlib declarations is
+LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/... in attack-on-stokes,
+ref 51bcd00638b371586ba172125c50bc9d6cf3ad4b.
+Cache source presence is not by itself a fresh proof replay.
+
+3. NEW GENERALIZED FRONTIER THEOREM (B01, complete on paper)
+----------------------------------------------------------
+Let G be any abelian group and W <= D <= D', W <= W' <= D' four
+subgroups such that [D':W] is finite. We use additive notation.
+Set I(U,V)=[U:V] for nested V<=U.
+
+Define arithmetic transport, collapse, creation by
+  T=[D+W':W']=[D:D intersect W'],
+  C=[D intersect W':W],
+  A=[D':D+W'].
+By the second isomorphism theorem and multiplication of indices,
+  [D:W]=T*C,
+  [D':W']=T*A.
+Eliminate T:
+             [D':W']*C = [D:W]*A.
+
+For each prime ell define f_ell(D,W)=v_ell([D:W]),
+t_ell=v_ell(T), c_ell=v_ell(C), a_ell=v_ell(A).
+All indices are positive finite integers, so integer prime valuations
+are additive on products. Thus:
+  f_ell(D,W)=t_ell+c_ell,
+  f_ell(D',W')=t_ell+a_ell,
+  f_ell(D',W')+c_ell=f_ell(D,W)+a_ell.
+
+This is the exact finite-index analogue of the already verified
+NATIVE_FRONT balanced dimension identity, with torsion rather than
+dimension as the invariant. The multiplicative version is sufficient
+for MO-512051. No analytic input or conjecture is used.
+Proposed declarations: NATIVE_INDEX_FRONT, NATIVE_PRIME_FRONT.
+
+4. CONCRETE SPECIALIZATION: RELATION MAP (B02-B03, complete on paper)
+------------------------------------------------------------------
+Let L=Z^N, G=(Z/nZ)^* and define
+  E:L -> G, E(x)=prod_i r_i^(x_i).
+E is a homomorphism from an additive group to a multiplicative group,
+because zpow_add and commutativity distribute over the finite product.
+The given generator condition is exactly surjectivity of E.
+Write K=ker E (interpreted as additive subgroup of L).
+The first isomorphism theorem gives
+  L/K is isomorphic to G, [L:K]=|G|=phi(n).
+
+Let R=image of M^T acting on L as column vectors. Its standard basis
+images are precisely the rows of M, so R is the row relation lattice.
+Every row belongs to K by the other supplied hypothesis.
+For all t in L:
+  E(M^T t)
+     =prod_i r_i^(sum_j M_ji*t_j)
+     =prod_j (prod_i r_i^(M_ji))^(t_j)=1.
+Consequently R<=K. No extra generation or rank hypothesis is introduced.
+
+5. NATIVE DETERMINANT TRANSPORT (B04, complete on paper)
+------------------------------------------------------
+Since det(M)!=0, multiplication by M^T is an injective integer linear
+map (adjugate identity: adj(M^T) M^T=det(M) I, and Z is a domain).
+Its image R has a basis consisting of the row vectors and is full rank.
+L01 gives
+  [L:R]=|det(M^T)|=|det M|.
+Use determinant transpose identity.
+
+Now apply B01 with
+  D=D'=L, W=R, W'=K.
+Then transport=T=[L:K], creation=1, collapse=C=[K:R].
+Hence the exact integer identity:
+  |det M| = phi(n)*[K:R].
+Taking divisibility and removing absolute value yields public target
+  (phi(n):Z) divides det M.
+This is the ENTIRE mathematical proof, not a reduction to a new
+unsolved proposition. All standard lemma implementations are named.
+N=0 is covered: empty relation matrix has determinant 1, generation
+implies G is trivial and hence phi(n)=1.
+
+6. STRONGER NATIVE FRONTIER ENDPOINTS (ALL ON PAPER)
+--------------------------------------------------
+General finite abelian G, not just units:
+  If r_i generate G and M is a nonsingular N x N integer relation
+  matrix, then det(M) is divisible by |G|, with exact finite defect
+  |det M|/|G| = [ker E : row lattice(M)].
+
+For any nested relation lattices R<=S<=K with finite index in L:
+  C(R)=[K:R], C(S)=[K:S], C(R)=[S:R]*C(S).
+For every prime ell, the defect v_ell(C) decreases under adding
+relations and eventually equals zero exactly when its ell-part is
+fully captured. (All-prime zero simultaneously iff lattice is K.)
+This adds a torsion-sensitive arithmetic frontier to the rank-only
+architecture. Equal rational rank does NOT imply zero defect.
+
+Kernel capture criterion:
+  R=K iff |det M|=|G|.
+No mathematical open estimate is present here.
+
+Existence of a perfect full-rank relation matrix:
+  L/K finite implies K is free of rank N; hence choose an integer
+  basis of K and place its vectors in the rows of M.
+  Its determinant absolute value is precisely |G|.
+Consequently the gcd of absolute determinants of ALL nonsingular
+relation matrices equals |G|. For the concrete public target this
+gives phi(n), not just an unspecified multiple.
+This is an existence theorem, not an algorithm for finding a generating
+kernel basis without knowing the group or a complete relation oracle.
+
+7. PRELEAN ORDER
+----------------
+AX01: NATIVE_INDEX_FRONT using AddSubgroup.relIndex multiplication
+      and second-isomorphism identities.
+AX02: define exponent hom E : (Fin N -> Z) ->+ Additive G;
+      verify map_zero/map_add and surjectivity from generator data.
+AX03: build row lattice as range of M.transpose.toLin'; prove R<=ker E
+      by finite sum/product interchange and row relations.
+AX04: det(M)!=0 implies injectivity, LinearEquiv.ofInjective to range;
+      Submodule.natAbs_det_equiv gives |det M|=Nat.card (L/R).
+AX05: AddSubgroup index comparison and card_units_eq_totient;
+      exactly reproduce upstream main statement.
+AX06: optional native prime frontier, exact defect, and saturation
+      equality. Do not conflate rational rank with integral index.
+All steps require only standard mathematics. AX02-AX05 are the
+smallest route to the exact public target; AX01 and AX06 give the
+stronger project-native architecture. A-Tier only after native build
+and transitive #print axioms audits of exact root.
+
+Status: GREEN (complete proof on paper; A-Tierable).
+No claim of a new mathematical discovery or accepted public submission.
+
+8. NATIVE LEAN CERTIFICATE R1 — EXACT PUBLIC TARGET PASS
+-------------------------------------------------------
+Source FINITE_RELATION_LATTICE/Core.lean
+Pinned source 2384eaa48da26408884a6fe8d6092166928a41eb
+https://github.com/randogelist/test/actions/runs/51699521028/job/159817382659
+Native PASS, 3000 jobs, exit code 0.
+Seven explicit audits: only propext, Classical.choice, Quot.sound.
+
+  NativeRelationLattice.native_index_front
+  NativeRelationLattice.exponentMap_surjective
+  NativeRelationLattice.kernel_index
+  NativeRelationLattice.rowLattice_le_ker
+  NativeRelationLattice.matrix_range_index
+  NativeRelationLattice.determinant_eq_card_mul_defect
+  NativeRelationLattice.MO_512051
+
+All AX01-AX05 and exact multiplicative defect in AX06 compiled.
+The public statement is implemented exactly under its stated
+hypotheses; no additional hypotheses, sorry, custom axioms,
+or conjectural dependencies. The optional prime-valuation
+refinement and saturation/gcd theorem are on paper, not yet
+part of this audited root.
+
+No mathematical obligations or CI failures remain for the
+public formalization target. This is native verification of a
+known result, not a new solution to the broader Galois question.
+No public Left To Solve submission or acceptance is claimed.
+
+9. PUBLICATION / UPSTREAM AUDIT
+-------------------------------
+The direct pre-publication GitHub check found the exact restricted
+MO-512051 proof already on upstream main:
+https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-512051.lean
+(blob b0630ab2c6c72883a9e0115813a57b595c9d563e).
+The Left To Solve problem page had not yet displayed that result.
+Two open same-file pull requests also exist (#300205, #215110).
+Do not file a duplicate proof or claim first-solver credit.
+
+The independently certified stronger native finite-index conservation
+and exact determinant-defect theorem is now published as a standalone
+public GitHub dossier, with exact-byte Core.lean, README, lean-toolchain
+and stock Mathlib tagged replay configuration:
+https://github.com/randogelist/PRIMES-ARE-SAFE/tree/5ddbe7047046b33f7b2ec4584d577dd7036b9661/NATIVE_RELATION_LATTICE_FRONT
+The publication explicitly credits the existing restricted result and
+does not claim to solve the broader original Galois question.
+All four published files were verified byte-for-byte.
+Native certificate is unchanged; independent stock-package replay has
+not been run. No duplicate Left To Solve PR was filed.

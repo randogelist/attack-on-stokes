@@ -79,7 +79,7 @@ theorem cs04_independent_of_finite_block_avoidance
     intro a b hab
     apply Prod.ext
     · exact hx (congrArg Prod.fst hab)
-    · exact congrArg Prod.snd hab
+    · exact congrArg (fun z : P × DirichletLIndex => z.2) hab
   have hcover : (p.vars : Set (P × DirichletLIndex)) ⊆ range v := by
     intro a ha
     have hA : a.1 ∈ A :=

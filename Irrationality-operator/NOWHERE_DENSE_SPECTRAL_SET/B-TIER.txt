@@ -1,0 +1,2789 @@
+NOWHERE_DENSE_SPECTRAL_SET — B-TIER R1
+KLM Problem 7.1 | 2026-12-25
+Status: paper deductions, no new Lean compile, no final submission.
+
+REMOTE EXACT TARGET
+https://lefttosolve.com/p/NowhereDenseSpectralSet.exists_nowhereDense_spectralSet
+FormalConjectures/Arxiv/2209.04540/SpectralSetsAndWeakTiling.lean
+exists d : Nat, 2 <= d and exists Omega :
+  Set (Fin d -> Real), IsBounded Omega and MeasurableSet Omega
+  and IsNowhereDense Omega and 0 < volume Omega and isSpectral Omega.
+Upstream predicates:
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjecturesForMathlib/Analysis/Fourier/SpectralSets.lean
+spectralPair uses actual Lp exponentials, orthogonality and dense span.
+No full solution identified in Left to Solve / PR search as of this round.
+Existing R1 reduction splits planar translational tile construction H1 and
+planar tile-to-spectral H2; H1 is mathematically impossible (see below).
+https://github.com/lefttosolve2/open-math-agents/pull/129834
+Do not use the R1 reduction as a constructive route.
+
+N01 — FIXED MASS PACKING OBSTRUCTION (paper proof)
+Let Omega be bounded, measurable, nowhere dense, of positive finite mass M.
+Suppose translations {Omega+t : t in T} cover a.e., pairwise overlap null.
+For a bounded ball B containing any finite subset F of T,
+all translates with t in F are contained in a single bounded ball C.
+Their union has measure |F| M <= |C|.
+Consequently T intersect B is finite (arbitrarily large finite subsets
+of an infinite set would violate this uniform cardinal bound).
+Fix a nonempty bounded open ball U. By boundedness of Omega, any
+translate meeting U must have translation vector in a fixed bounded ball.
+Only finitely many such translates exist. The union of their closures is
+nowhere dense; thus U contains a nonempty open ball outside all translates.
+This has positive Lebesgue measure, contradicting a.e. coverage.
+Candidate Lean endpoint: NDS_NOT_TRANSLATION_TILE
+Applicable in every positive dimension. This refutes the existing H1,
+not the full spectral-existence question. No Steinhaus lemma needed.
+
+N02 — CONTINUOUS FOURIER GRAM (paper identity)
+M = volume Omega > 0, e_xi(x) = exp(2*pi*i*<xi,x>).
+F_Omega(t) = integral_Omega exp(-2*pi*i*<t,x>) dx.
+G_{lambda,mu} = integral_Omega conjugate(e_lambda) e_mu
+              = F_Omega(lambda-mu).
+Orthogonality gives G_{lambda,mu}=M KroneckerDelta(lambda,mu).
+Completeness/Parseval gives sum_{lambda in Lambda}
+  |F_Omega(xi-lambda)|^2 = M^2, all xi.
+This identity requires a genuine spectrum and its completeness; finite
+DFT orthogonality does not imply it on arbitrary measurable sets.
+Native donor: BugeaudDurand.PrimeDFT.gram_grid,
+BugeaudDurand.PrimeDFT.BD_dft_column_gram.
+Irrationality-operator/BUGEAUD_DURAND/PrimeDFT.lean,
+native donor 9fe46ef0cc1461751fdbd377aed9e742bac09892.
+Need Lp inner-product and Parseval transport with exact remote spectralPair.
+
+N03 — WEAK TILING (literature CX)
+Lev–Matolcsi / KLM, https://arxiv.org/html/2209.04540v3, Theorem 1.2:
+spectral Omega implies exists positive locally finite Borel nu with
+1_Omega * nu = 1_{Omega^c} a.e.
+Define Delta(Omega) = {t : volume(Omega intersect (Omega+t)) > 0}.
+Tonelli over Omega gives integral Delta-overlap(t) dnu(t)=0, so
+nu(Delta(Omega))=0. This is NOT a proper translation tiling result.
+KLM theorem 4.9: if a measurable packing region D contains Omega,
+has strictly larger mass, and Delta(D) subset Delta(Omega), no weak tiling.
+Known symmetric positive-measure Cantor sets excluded (Theorem 1.8);
+Cartesian products of such sets also excluded (Theorem 1.7).
+CX here means published mathematical implication, not a proven Lean import.
+
+N04 — CENTRAL HOLE / GLOBAL BOX DENSITY (paper proof)
+Suppose bounded Omega lies in Q=[0,1]^d, d>=1, with deficit e=1-M.
+For translations t satisfying ||t||_infty <= r < 1:
+  |Omega intersect (Omega+t)| >= product_i(1-|t_i|) - 2e
+                            >= (1-r)^d - 2e.
+If e < 2^(-d-1), choose r strictly between 1/2 and 1 such that
+(1-r)^d > 2e. Then [-r,r]^d subset Delta(Omega).
+For x in U=(1-r,r)^d and y in Omega, x-y lies in [-r,r]^d.
+Thus (1_Omega * nu)(x)=0 for all x in U for any positive nu
+with nu(Delta(Omega))=0. Weak tiling would force U\Omega null.
+But nowhere density ensures an open ball in U\closure(Omega),
+of positive measure. Contradiction.
+Hence for every bounding axis-parallel box Q of positive volume,
+  |Omega| / |Q| <= 1 - 2^(-d-1)
+for a bounded nowhere-dense spectral set (using affine rescaling).
+d=2 ceiling 7/8; d=3 ceiling 15/16.
+This is a global bounding-box density bound, not a local-density claim;
+Lebesgue density theorem does NOT close the conjecture from it.
+
+N05 — OPEN UNIVERSAL BRIDGE
+Show that every bounded positive-measure nowhere-dense Omega admits a
+strictly larger measurable packing region as in KLM 4.9, or otherwise
+show that no measure nu supported off Delta(Omega) weakly tiles its
+complement. The packing-region claim is a candidate sufficient condition,
+not established for arbitrary Omega and not asserted equivalent.
+Do not assume it as a hidden input or replace actual geometry by a
+freely selected Gram matrix. Positive-measure non-product fractals remain.
+The current R1 excludes proper translational tiles and sufficiently
+high-density sets, but does not close the general spectral problem.
+
+NATIVE NEXT
+N01 finite-window counting using volume additivity and finite union of
+nowhere-dense closed sets.
+N02 actual Lp inner product + completeness, not just DFT.
+N03 literature receiver with explicit CX until theorem is verified.
+N04 overlap lower bound + weak tiling support + nowhere density.
+N05 gap is open. No A-Tier claim and no final submission.
+
+R2 — ESSENTIAL CLOSURE DEFECT AND SINGULAR CONTINUOUS MEASURE (paper)
+Let A be bounded positive-measure nowhere dense and let
+K = support(volume.restrict A) (essential closed support).
+Replace A by a Borel representative contained in K up to a null set;
+A and A intersect K agree a.e., and K is compact nowhere dense.
+Put D=K\A; let nu be a positive locally finite weak-tiling measure.
+Write f_E(x)=nu(x-E) = (1_E * nu)(x). The identities are understood
+a.e. for arbitrary measurable E, with the pointwise compact kernel for K.
+
+N06 — COMPACT ENVELOPE
+The function f_K is upper semicontinuous. Proof: for x_n -> x,
+all x_n-K and x-K lie in a fixed compact set C, and
+limsup 1_K(x_n-t) <= 1_K(x-t) pointwise (K closed).
+Reverse Fatou on finite measure nu restricted to C proves
+limsup f_K(x_n) <= f_K(x). For any x, choose x_n -> x
+in the open dense complement of K at points where f_A=1.
+Then f_K(x_n)>=f_A(x_n)=1. Hence f_K(x)>=1 for ALL x.
+Since f_A=0 a.e. on A and f_K=f_A+f_D pointwise for disjoint
+Borel A,D, it follows that f_D>=1 a.e. on A.
+This is a closure-defect inequality, not a spectrality-of-closure claim.
+In particular if |K\A|=0, Tonelli shows f_D=0 a.e.,
+contradiction. Thus no positive-measure compact nowhere-dense A
+(or A agreeing a.e. with a compact set) can be spectral.
+This deduction uses KLM Theorem 1.2 as an external literature input;
+it is not a new unconditional native Lean certification.
+No novelty assertion pending literature review.
+
+N07 — QUANTITATIVE CLOSURE DEFECT
+Let Q be a bounding box for K, with volume V and dimension d.
+M=|A|>0, D=K\A as above. Integrate f_D>=1 on A:
+ M <= integral_A f_D(x) dx
+   = integral |A intersect (D+t)| dnu(t)
+   <= |D| nu(Q-Q).
+For every t in Q-Q, A+t is contained in Q+Q-Q.
+The latter box has volume 3^d V and contains A.
+By Tonelli and weak tiling,
+ M nu(Q-Q) <= integral_{Q+Q-Q} f_A(x) dx = 3^d V - M.
+Consequently
+ |K\A| >= M^2/(3^d V-M) > 0.
+This excludes all zero-defect and sufficiently small-defect candidates.
+The bound is relative to the global bounding box. It does NOT show that
+the defect must vanish for a spectral set.
+
+N08 — ATOMIC/ABSOLUTELY CONTINUOUS EXCLUSION
+Decompose nu = nu_at + nu_ac + nu_sc (pure point, absolutely continuous,
+singular non-atomic). For any x in K, f_A,ac(x)=0: this contribution
+is continuous since 1_A is bounded with compact support and the density
+of nu_ac is locally integrable; it vanishes a.e. on A by positivity and
+weak tiling, hence on the essential support K.
+Fix x in K, epsilon>0. Choose a bounded neighborhood U of x on which
+f_A,ac<epsilon. All translation vectors relevant to U lie in a common
+compact window C. Local finiteness allows a finite set of atoms of nu_at
+in C whose omitted mass is <epsilon. The union of their translates of
+K and K itself is closed nowhere dense. Arbitrarily close to x choose
+a point y in U avoiding this finite union, where f_A(y)=1.
+Then f_A,at(y)<epsilon, f_A,ac(y)<epsilon,
+so f_K,sc(y)>=f_A,sc(y)>1-2epsilon.
+Let epsilon go to zero with y -> x. By N06 applied to nu_sc,
+ f_K,sc(x)>=1 for every x in K.
+On A, f_A,sc=0 a.e., hence f_D,sc>=1 a.e. on A.
+Therefore nu_sc cannot be zero. In fact repeating N07 for nu_sc gives
+ M <= |D| nu_sc(Q-Q) <= |D| (3^d V-M)/M.
+A weak tiling of any hypothetical target must have a nontrivial singular
+continuous measure and positive-measure essential-closure defect.
+The reasoning does not show that the spectral-derived weak-tiling
+measure has no such singular continuous part.
+
+OPEN N09
+For a true spectral set, derive a property of the associated
+Lev–Matolcsi measure ruling out the joint N06/N08 defect, or construct
+a genuine non-product example meeting these conditions.
+No silent compactification: |K\A|>0 is a necessary property, not
+something to dismiss by replacing A with its closure.
+No Lean compile in R2; Delta Lean lines +0.
+
+R3 — SYMMETRIC DIFFRACTION CLOSURE DEFECT AND LATTICE OBSTRUCTION
+Source: Lev–Matolcsi, https://arxiv.org/html/1904.12262, Theorem 3.1,
+proof of Theorem 1.5, Example 3.4.
+N10 — SYMMETRIC RECEIVER
+For an actual spectrum Lambda, the finite normalized autocorrelations are
+ gamma_R = (1/#Lambda_R) delta_{Lambda_R} * delta_{-Lambda_R}.
+They are positive, even, and have nonnegative Fourier transforms.
+A vague limit gamma is positive and even; its positive Fourier measure
+is even too. LM prove
+  hat(gamma)=M(delta_0+nu),  1_A*nu=1_{A^c} a.e.,
+  nu(Delta(A))=0,
+where M=|A|. Thus this PARTICULAR weak-tiling measure nu is symmetric.
+Its atomic/ac/singular-continuous parts are also symmetric by uniqueness.
+Do NOT assume the diffraction is pure point: LM Example 3.4 provides
+an actual unit-cube spectrum whose weak tiling has singular continuous mass.
+This closes the symmetry supply on paper by the published construction,
+not by assuming all possible weak-tiling measures symmetric.
+
+N11 — HALF-MASS ESSENTIAL CLOSURE CEILING
+Use K=essential support, D=K\A and N06. Since nu is symmetric,
+  integral_A (1_D*nu)(x) dx
+   = integral_D (1_A*nu)(y) dy
+   = |D|.
+The first equality follows from Tonelli and reflection invariance:
+ integral nu(dt) integral 1_A(x)1_D(x-t) dx
+   = integral nu(dt) integral 1_D(y)1_A(y-t) dy.
+N06 shows the left side >=|A|. Therefore
+  |K\A| >= |A|,    2|A| <= |K|.
+This strictly strengthens N04 and N07 (and bounds every containing box).
+The same argument for the singular-continuous part, nu_sc, proves
+  |A| <= integral_D (1_A*nu_sc) <= |D|.
+As a result a weak-tiling measure derived from a hypothetical bounded
+nowhere-dense spectrum MUST transfer at least M units of cross-mass
+from the closure defect D through a singular-continuous component.
+A genuine spectral set with nonempty interior is not subject to N06;
+LM's cube example does not contradict this result.
+
+N12 — LATTICE DIFFERENCE OBSTRUCTION (independent of literature CX)
+For any full-rank lattice L in frequency space, let L* be its dual,
+v=covol(L*), and P(x)=sum_{t in L*}1_A(x+t), on its torus.
+Boundedness gives a finite uniform upper bound for P on a fundamental
+cell. Since A is nowhere dense and bounded, only finitely many relevant
+closed translates occur there: a positive-measure open torus region
+U has P=0. With normalized Haar probability on the torus, mean(P)=M/v
+and Fourier coefficient at ell in L is hat(1_A)(ell)/v.
+Parseval therefore gives
+  sum_{ell in L\{0}} |hat(1_A)(ell)|^2
+    = v^2 integral_torus |P-M/v|^2
+    >= M^2 Haar(U) > 0.
+Consequently Z(hat(1_A)) union {0} cannot contain any full-rank lattice.
+A spectrum Lambda satisfies Lambda-Lambda subset zero set union {0},
+so its difference set (even its closure) cannot contain any full-rank
+lattice. In particular NO periodic spectrum, NO full-rank lattice coset
+contained in an orthogonal frequency set, and NO arbitrarily large
+approximate grids with a fixed invertible limiting basis.
+For the approximate-grid version: if a_j+B_j k+e_{j,k} in Lambda for
+all k in [-j,j]^d intersect Z^d, B_j -> B invertible and max errors ->0,
+then Bk is a limit of nonzero spectral differences for each k !=0.
+Continuity forces zeros at every Bk, contradiction.
+This uses actual periodization and torus Parseval, not just finite DFT.
+Native DFT donor provides finite orthogonality analogue, pending bridge.
+
+NEXT OPEN
+Either obtain a genuine-spectrum theorem forcing |A|>|K|/2 for
+some essential support geometry (not known), or force a full-rank
+lattice in the closure of the difference set (not known), or exclude
+the singular-continuous cross-mass for all nonperiodic spectra.
+No full closure; +0 newly compiled Lean lines.
+
+R4 — UNIFORM FINITE FOURIER-GRAM WITNESS (paper)
+This round is independent of the weak-tiling CX and strengthens N12.
+Write F(t)=hat(1_A)(t), M=|A|>0, A bounded nowhere dense.
+Let C be any nonempty compact family of invertible real d x d matrices.
+For example all matrices with operator norm <=R and smallest singular
+value >=r>0. Columns of B generate the frequency lattice B Z^d.
+
+N13 — COMPACT FAMILY UNIFORMITY
+For every B in C, N12 supplies k_B in Z^d\{0} with |F(B k_B)|>0.
+Continuity of B -> F(B k_B) gives an open neighborhood U_B where
+ |F(B' k_B)| > |F(B k_B)|/2.
+Compactness gives finitely many U_{B_i} covering C.
+Let N=max_i ||k_{B_i}||_infty, delta=min_i |F(B_i k_{B_i})|/2>0.
+Then
+  exists N>=1, delta>0, forall B in C,
+    max_{0<||k||_infty<=N} |F(B k)| >= delta.
+Uniform finite witness, rather than a separate infinite-lattice
+obstruction for each individual lattice.
+
+N14 — ROBUST GRID REJECTION
+Since A is bounded, C_A=2*pi*integral_A ||x|| dx is finite and positive.
+|F(s)-F(t)| <= C_A ||s-t|| by |exp(iu)-exp(iv)|<=|u-v|.
+If a true orthogonal frequency set Lambda has, for some B in C and a,
+points lambda_k in Lambda with ||lambda_k-(a+B k)|| <= epsilon
+for all k in [-N,N]^d intersect Z^d,
+then ||lambda_k-lambda_0-B k|| <= 2epsilon.
+Take epsilon < min(r/2,delta/(2*C_A)), where r is the uniform
+smallest singular value over C. For nonzero k, lambda_k !=lambda_0,
+hence F(lambda_k-lambda_0)=0 by orthogonality.
+Thus |F(B k)| <= 2 C_A epsilon < delta for every such k,
+contradicting N13. In particular this rules out fixed-scale arbitrarily
+large approximate grids uniformly in all well-conditioned bases.
+
+N15 — EXPLICIT FEJER WITNESS FOR EACH LATTICE
+On the torus of the dual lattice, use coordinates z in (R/Z)^d.
+Take P(z) = periodized indicator of A as in N12, with
+mean m=M/v>0 and essential upper bound H<infinity.
+There is some open cube ||z-z0||_infty<rho with P=0, 0<rho<1/2.
+Let K_N(z)=product_i F_N(z_i), with F_N the order N Fejer kernel
+having Fourier coefficients (1-|k|/(N+1))_+.
+K_N>=0, integral K_N=1, and its mass outside the rho cube is
+ <= d / ((N+1)*sin(pi*rho)^2).
+Thus (P*K_N)(z0) <= H*d/((N+1)*sin(pi*rho)^2).
+Choose N with N+1 >= 2 H d/(m*sin(pi*rho)^2).
+Then the convolution at z0 is <=m/2.
+The finite Fourier expansion and triangle inequality give
+ max_{0<||k||_infty<=N} |hat(P)(k)| >= m/(2*((2N+1)^d-1)).
+Using hat(P)(k)=F(Bk)/v proves
+ max |F(Bk)| >= M/(2*((2N+1)^d-1)) >0.
+Explicit analytic certificate depending on the torus hole and
+periodization bound. Native finite DFT / geometric sum machinery
+is a candidate donor for Fejer positivity and coefficient expansion;
+the actual torus Haar and integral transfer must still be built.
+
+N16 — WHY RELATIVE DENSITY ALONE DOES NOT CLOSE
+Fix irrational alpha, 0<a<1/4. The rotation return set
+ L={n in Z : fractional_part(n*alpha) in [0,a]}
+is uniformly discrete and relatively dense. Relative density follows
+from the finite subcover of the circle by translates of (0,a).
+But L-L is contained in {n in Z : ||n*alpha||_{R/Z}<=a}.
+It cannot contain any nonzero one-dimensional lattice t Z:
+t must be a nonzero integer; its irrational rotation multiples
+are dense in the circle and cannot all satisfy the displayed bound.
+Taking L x Z^(d-1) gives a Delone set lacking any full-rank lattice
+in its (closed) difference set. Hence one cannot derive such a lattice
+from spectral relative density and uniform discreteness alone.
+No assertion this return set is an actual spectrum.
+
+OPEN N17
+Use spectral completeness (Parseval at every frequency, not just
+relative density/orthogonality) to force an N14 prohibited finite grid,
+or contradict the half-mass singular-continuous closure-defect law.
+Neither is established. No full endpoint; +0 newly compiled Lean lines.
+
+R5 — DIFFRACTION GRAM AND ESSENTIAL-DIFFERENCE BOUNDARY
+Use the actual LM symmetric positive-definite measure
+ mu=delta_0+nu=hat(gamma)/M, hat(mu)=gamma/M.
+gamma is a positive measure with atom of mass 1 at 0.
+https://arxiv.org/html/1904.12262, Theorem 3.1.
+
+N18 — POSITIVE DIFFRACTION GRAM
+For compactly supported smooth f,
+ E_mu(f)=integral conjugate(f(x)) (f*mu)(x) dx
+        = (1/M) integral |hat(f)(xi)|^2 dgamma(xi)
+        >= |integral f|^2/M.
+Extend this inequality to bounded compactly supported measurable f
+by smoothing (uniform sup bound, common compact support, L1 convergence).
+The bilinear error is controlled by ||f-g||_1 times the uniform bound
+of the other factor times mu(C-C); use symmetry for the other slot.
+Thus for bounded measurable sets B_i of masses b_i,
+ G_ij=integral 1_{B_i}(x)(1_{B_j}*mu)(x) dx,
+ G - (b_i b_j/M)_ij is positive semidefinite.
+For the input set A, mu*1_A=1, so its Gram row equals the corresponding
+rank-one row exactly. The remainder is a positive defect.
+In particular for B of mass b, using g_B(t)=|B intersect (B+t)|,
+ integral g_B(t) dnu(t) >= b^2/M - b.
+If b>M, there must exist positive weighted overlap for B on the
+translation set where A has zero overlap. Equivalently a packing region
+Delta(B) subset Delta(A) cannot have larger mass than A.
+This is the positive-Gram formulation of the known packing obstruction
+(KLM section 4); no novelty assertion. For B=K or D, the identity
+quantifies a required nonzero defect whenever the mass exceeds M.
+
+N19 — EXACT BOUNDARY RESTRICTION
+Let K be the essential support of A as in N06.
+We have closure(Delta(A))=K-K:
+ - if g_A(t)>0 then actual positive overlap occurs inside K (a.e.),
+   hence t in K-K, which is compact;
+ - for a,b in K every pair of small neighborhoods of a,b has positive
+   intersection mass with A; their Cartesian product has positive mass.
+   By Tonelli and the change of variables t=x-y, the integral of
+   g_A over every neighborhood of a-b is positive. Thus each such
+   neighborhood intersects Delta(A).
+Consequently Delta(K)\Delta(A) is contained in the boundary of
+Delta(A) and is nowhere dense.
+Put D=K\A and h(t)=|A intersect (D+t)|.
+If h(t)>0 then g_K(t)>0 because A,D are contained in K.
+By N08, Tonelli gives
+ M <= integral_A (1_D*nu_sc)(x) dx = integral h(t) dnu_sc(t).
+But nu_sc(Delta(A))=0 and h<=M, giving the new quantitative restriction
+  nu_sc( Delta(K)\Delta(A) ) >= 1.
+Thus any hypothetical real spectral set forces at least a unit of
+singular-continuous diffraction mass on the internal essential-difference
+boundary rather than merely somewhere in Euclidean space.
+In particular the gap Delta(K)\Delta(A) must be uncountable.
+This rules out a gap that is empty, finite or countable even without
+assuming A agrees a.e. with its essential support.
+
+N20 — ONE SPECIFIC SUFFICIENT OPEN TARGET
+NDS_BOUNDARY_NULL:
+ For every bounded measurable positive-measure spectral A with nowhere
+ dense closure, the LM singular-continuous measure of
+ Delta(K)\Delta(A) is zero.
+Proving this genuine-source assertion would directly refute the public
+endpoint by N19. It is not assumed or regarded as established.
+A geometrical sufficient alternative is that this internal boundary is
+countable. In dimensions >=2 neither assertion is justified by
+analyticity of hat(1_A), and the mere nowhere density of the boundary
+does not make it null for a singular measure.
+No final submission; +0 newly compiled Lean lines.
+
+R6 — CONSTRUCTIVE PIVOT: POSITIVE-MASS FINITE FOURIER FRAMES
+Objective: construct an actual bounded nowhere-dense spectral set.
+Previous impossibility lemmas serve as design constraints, not target.
+No claim of a complete infinite spectrum in this round.
+
+C01 — NONCLOSED FAT-CANTOR MOTIF
+Fix d>=2 and let K=C^d for a symmetric positive-measure fat Cantor set
+C subset (0,1), compact nowhere dense with Lebesgue measure of each
+nonempty relatively open neighborhood positive. Then K has the same
+properties. Let (U_j) enumerate rational open balls meeting K.
+Choose compact E_j subset U_j intersect K of positive measure and
+measure <= 2^(-j-3)*|K| (j>=0), using nonatomicity and inner regularity.
+Let A=union_j E_j. Then A is Borel F_sigma, bounded nowhere dense,
+0<|A|<=|K|/4, support(volume.restrict A)=K and |K\A|>=3|K|/4.
+This is deliberately nonclosed even up to null sets. The ordinary
+dimension-zero Royal Court Cantor set cannot supply positive volume;
+use a fat Cantor construction and the countable prefix schedule instead.
+No claim that A itself is spectral.
+
+C02 — EXACT FINITE GRAM FAMILY ON A POSITIVE-MEASURE NOWHERE-DENSE SET
+For integer q>=2 let D_q={0,...,q-1}^d and
+ A_q = union_{a in D_q} (a+A)/q, K_q likewise from K.
+Because A subset (0,1)^d, these copies are disjoint.
+|A_q|=|A|=M; |K_q|=|K|; A_q has essential support K_q.
+Each A_q is bounded, measurable, nowhere dense, uncountable and
+of positive measure, and has nonzero essential closure defect.
+Exact scaling/translation identity, F_A=hat(1_A):
+ F_{A_q}(xi)=q^(-d) F_A(xi/q)
+              product_{j=1}^d sum_{a=0}^{q-1} exp(-2*pi*i*xi_j*a/q).
+For integer k not in q Z^d, the product vanishes. Hence for distinct
+lambda,mu in D_q the Gram entries are
+ <e_lambda,e_mu>_{L2(A_q)} = M * KroneckerDelta(lambda,mu).
+This constructs q^d exact orthogonal exponentials on an admissible
+positive-measure nowhere-dense set, for arbitrarily large q.
+A_q DEPENDS ON q; one may not pass to a common limit without a convergence
+argument. Orthogonality of finite D_q is not spectral completeness.
+Native attachment: FrontierWitness gram_grid and
+BugeaudDurand.PrimeDFT.BD_dft_column_gram; tensor product and
+continuous change-of-variables transfer required.
+This is a genuine constructive finite endpoint, not a counterexample
+to N12: the frequency grid size is finite and A_q changes at every q.
+
+C03 — CONSTRUCTIVE INFINITE CLOSURE CRITERION
+Fix a compact positive-measure nowhere-dense container K.
+Construct measurable A_n subset K, finite nested frequency sets L_n,
+and positive tail budgets eps_n with:
+ (a) |A_n| >= m0>0 and ||1_{A_n}-1_{A_{n+1}}||_1 <= eps_n;
+     sum eps_n finite, delta_n=sum_{j>=n}eps_j;
+     (1+#L_n) delta_n ->0.
+ (b) exact Gram orthogonality for L_n on A_n, or uniform errors
+     tending to zero for all previously fixed distinct frequencies.
+ (c) for enumerated rational frequencies xi_1,xi_2,..., all i<=n:
+     0 <= |A_n|^2 - sum_{lambda in L_n}|F_{A_n}(xi_i-lambda)|^2
+       <= eta_n, eta_n ->0 (when exact orthogonality holds).
+ (d) support can be fixed by ensuring positive lower mass in each
+     prescribed basis neighborhood eventually, and upper mass <=|K|/2.
+Proof: L1-Cauchy indicators converge to an indicator 1_A in L1,
+with A subset K a.e.; take its representative inside K. The positive
+lower mass survives. The Fourier transforms converge uniformly, with
+each |F_{A_n}-F_A|<=delta_n. Fixed-pair orthogonality passes to the limit.
+For any xi_i, uniform Fourier error bounds the difference of the
+finite sums by 2|K| #L_n delta_n; squared mass error <=2|K|delta_n.
+Hence the normalized projection residual tends to zero on all rational
+xi_i. Their exponential span is dense in L2(A): orthogonality to each
+implies the Fourier transform of the zero-extended, integrable function
+vanishes on dense rational frequencies, hence everywhere, hence f=0.
+Thus L=union_n L_n is a complete orthogonal exponential family for A,
+and A is an actual solution of the remote existential endpoint.
+These statements are paper-level reduction, not a constructed sequence.
+
+C04 — LOCAL FINITE STEP VIA VECTOR MEASURE
+For finite frequencies Xi, measurable E of positive mass, and
+0<c<1, Lyapunov convexity of nonatomic finite-dimensional vector measures
+gives measurable B subset E with
+ |B|=c|E|, F_B(xi)=c F_E(xi) for every xi in Xi.
+Use vector v=(1, Re e_{-xi}, Im e_{-xi}) and the segment joining
+0 and the full vector integral. This exact moment-splitting provider
+can preserve an existing finite Gram zero list while changing mass.
+It does NOT produce zeros at new differences or ensure completeness.
+Literature theorem is classical, not yet imported into native Lean.
+
+OPEN C05 — CONSTRUCTIVE FUSION STEP
+Given current A_n, L_n and the frozen tail budget, construct A_{n+1},
+larger L_{n+1} and decreased projection residual on the next tests,
+with exact old/new Gram compatibility and the small symmetric-difference
+bound. This is the actual remaining constructive goal; C02 alone
+cannot supply it. Do not select all lattice frequencies (N12).
+No Lean compile in R6; +0 newly compiled Lean lines.
+
+R7 — CONSTRUCTIVE MONOTONE ORTHOGONAL FUSION
+This closes the exact Gram-repair / one-point extension part of C05
+on paper. It does NOT supply completeness. Uses classical Lyapunov
+finite nonatomic vector-measure convexity as an external theorem.
+Reference for regularity/convexity of the range:
+https://arxiv.org/abs/1102.2534
+No claim of a computationally effective subset choice.
+
+C06 — EXACT SMALL MOMENT REPAIR
+Let E be bounded measurable of mass m>0; let phi:E->R^s bounded
+measurable (coordinates cos/sin of distinct nonzero frequency gaps).
+Put r=integral_E phi, G=integral_E phi phi^T, B=sup ||phi||.
+Assume G positive definite and choose c in (0,1/2) with
+ B ||(1-c) G^{-1} r|| <= c/2.
+Write a=(1-c)G^{-1}r and w(x)=c+a^T phi(x).
+Then c/2 <= w <= 3c/2 <1 and
+ integral_E w phi = c r+G a = r.
+By Lyapunov and layer-cake, the vector integral
+ integral_E w(1,phi) lies in the compact convex range of the vector
+ measure R -> integral_R(1,phi). Thus there is measurable R subset E
+ with |R|=integral w <=(3/2)c m and integral_R phi=r.
+Consequently E'=E\R has exact zero moments for phi and differs
+from E by an arbitrarily small specified mass if r is small enough.
+This is a finite inverse-Gram repair with a positivity-safe weight;
+no signed measure or negative mass is used.
+
+C07 — ONE NEW FREQUENCY WITH ARBITRARILY SMALL DELETION
+Given E of positive mass with a finite exact orthogonal set Lambda,
+and any deletion budget eps>0, choose a new frequency lambda=t v
+for fixed nonzero v and arbitrarily large t.
+Let phi_old be cos/sin coordinates for the finite distinct nonzero
+old frequency gaps, with one representative per pair {xi,-xi}.
+Let phi_new list cos/sin for lambda-lambda_j, lambda_j in Lambda.
+For sufficiently large t, these new gaps and their negatives
+are distinct and disjoint from the old gaps.
+The old mean is zero by orthogonality. Each new coordinate mean
+tends to zero by the Riemann-Lebesgue lemma.
+The finite Gram G_t=integral_E (phi_old,phi_new)(phi_old,phi_new)^T
+has limiting block form
+  G_t -> diag(G_old, (m/2) I_{2|Lambda|}).
+The mixed terms and high-frequency sums tend to zero by
+Riemann-Lebesgue. The frequency differences lambda_i-lambda_j
+give m delta_ij by the existing exact orthogonality.
+G_old is positive definite because a nonzero finite real
+trigonometric polynomial cannot vanish on a set of positive
+Lebesgue measure (real-analytic uniqueness). If there are no old
+gaps, omit this block. Therefore ||G_t^{-1}|| stays bounded.
+Also ||phi|| is uniformly bounded in t by sqrt(number of coordinates).
+Choose c small so (3/2)c m<eps, then t sufficiently large to
+satisfy C06. This gives
+ E' subset E, |E\E'|<eps,
+ F_{E'}(lambda_i-lambda_j)=0 for all distinct
+ lambda_i,lambda_j in Lambda union {lambda}.
+Hence an exact one-point orthogonal extension with arbitrarily
+small mass sacrifice. No completeness or density claim for lambda.
+
+C08 — ONE FIXED POSITIVE-MASS NOWHERE-DENSE SET WITH INFINITE GRAM
+Begin with any bounded nowhere-dense measurable E0 of positive
+mass m0 (e.g. C01), and Lambda0={0}. Choose eps_n>0 with
+sum eps_n < m0/2. Apply C07 recursively with E_n, Lambda_n.
+This yields decreasing sets E_{n+1} subset E_n, nested finite
+orthogonal frequency sets Lambda_n (one new point per stage),
+|E_n\E_{n+1}|<eps_n.
+Let E_infty=intersection_n E_n and Lambda_infty=union_n Lambda_n.
+Continuity from above proves |E_infty|>=m0-sum eps_n>m0/2.
+E_infty is bounded, measurable and nowhere dense as a subset of E0.
+Dominated convergence passes every frozen orthogonality identity:
+  forall distinct lambda,mu in Lambda_infty,
+  integral_{E_infty} conjugate(e_lambda)e_mu=0.
+Thus one and the SAME admissible set supports a genuine countably
+infinite orthogonal exponential system. The set may be chosen
+nonclosed (no compactness assumption in subset purification).
+One can choose directions cycling coordinate axes and t sufficiently
+large to obtain full affine frequency span, or impose any lower
+bound on the next frequency magnitude.
+If the magnitudes are chosen >=2^n, the resulting frequency set
+is deliberately sparse; it cannot satisfy the positive-density
+necessary condition for an actual spectrum. Do not equate infinite
+orthogonality with completeness.
+
+C09 — ONLY REMAINING CONSTRUCTIVE FUSION REQUIREMENT
+C07 repairs arbitrary new sufficiently-small cross moments.
+To reach C03 COMPLETE, select frequency batches with large enough
+projection-energy gains on the dense rational test schedule,
+while keeping their cross moments small enough for C06, mass
+sacrifices summable and Gram inverse controlled.
+The far-frequency construction alone does not guarantee such
+energy gains. This is the precise frequency-selection problem.
+No final submission; no Lean compile in R7; +0 newly compiled lines.
+
+NATIVE DECLARATION & DONOR PREASSEMBLY
+Lean 4.33.0 RemoteEndpoint.lean native PASS 51733524924/job/159927906440,
+source 750a6747470459dcfa941efbccc944fb44fdc82f, +101 Lean lines.
+RemoteEndpoint and InfiniteOrthogonalityEndpoint are Prop declarations;
+spectralPair_orthogonalPair is an actual theorem. All three printed
+axiom lists: propext, Classical.choice, Quot.sound. No sorryAx.
+Preassembly source 2d776f0056d947c3623d0b1f771025a15227043c, +81 Lean lines.
+Request randogelist/test requests/nds-native-preassembly-e01-2d776f0.json.
+NativePreassembly imports exact finite DFT Gram, Royal Court countable
+fusion and branch limit, Frontdoor coding measure, Measureman antitone
+intersection and prefix tightness. New receiver NDS_fusion_admissible
+uses actual Lebesgue measure and a supplied uniform positive mass bound.
+No claim that zero-dimensional coding measure is positive Lebesgue mass.
+Preassembly native result pending. R7 small-deletion repair and L2
+completeness not claimed as native theorems.
+
+NATIVE PREASSEMBLY R3 PASS
+Source c2e8b715e69ecad8e040b4864c95f6f23f77b2d7
+https://github.com/randogelist/test/actions/runs/51734384019/job/159930604637
+3855 jobs build successful exit 0. Fourteen native checks all standard axioms.
+NDS_grid_gram, NDS_grid_column_gram, NDS_fusion_iInter_mass,
+NDS_fusion_admissible, NDS_Lp_gram, NDS_gram_tendsto,
+NDS_gram_zero_of_eventually_zero, NDS_orthogonalPair_limit.
+R7 now has a proved actual L2 antitone limit receiver, with stage Gram
+zeros and positive mass explicit. Does not construct the sequence.
+Native project source: 101 declaration + 81 preassembly + 85 Fourier
+limit lines = 267 lines (+4 donor repair lines in MeasureFoundation).
+
+CONSTRUCTIVE RECEIVER PASS
+Source 413cdab787b987ff01cc8b4856d4fe8bf74fa344, +140 lines.
+https://github.com/randogelist/test/actions/runs/51734866532/job/159932150471
+3856 jobs, exit0, seven standard-axiom audits.
+NDS_infiniteOrthogonality_of_schedule (hd) (S : FusionSchedule d)
+  : InfiniteOrthogonalityEndpoint.
+NDS_remote_of_denseTest_schedule (hd) (S) (test) (hDense) (hApprox)
+  : RemoteEndpoint.
+The real L2 dense linear span is derived by finite coefficient vector
+approximation; the actual schedule and dense test approximations are open.
+407 NDS Lean lines plus 4 donor repair lines. No full solution claimed.
+
+R8 — NATIVE LOCAL THRESHOLD RECEIVER AND SCALAR REPAIR ROUTE
+StageExtension.lean +136 lines, source dda0dbb08265007cb4d8d07ea485b8c68ff877f9.
+Native request nds-stage-extension-e01-dda0dbb; precompile pending.
+ThresholdExtension d := every finite orthogonal measurable node of
+positive volume can be extended to a larger finite frequency set while
+shrinking its carrier and retaining any specified strictly smaller mass.
+NDS_schedule_of_thresholds recursively builds a schedule from this
+single local law, using explicit lower thresholds.
+NDS_schedule_of_localExtension supplies b_n=m/2+m/(n+2), c=m/2,
+so no external choice of convergence schedule is required.
+NDS_infinite_of_localExtension reduces R7 to one local extension and
+one positive-measure nowhere-dense enclosure.
+
+C10 — SCALAR APPROXIMATE PURIFICATION (paper replacement for Lyapunov)
+For bounded Lebesgue-measurable E in R^d (d>=1), every 0<=a<=|E|
+is the measure of some measurable R subset E: slice by x_1<=t.
+Its distribution function is continuous because each coordinate
+hyperplane is Lebesgue null, and ranges from 0 to |E|.
+For bounded vector phi:E->R^s, w:E->[0,1] and delta>0, partition
+the bounded range of phi into finitely many cells of diameter <=delta.
+For each inverse-image cell E_i choose R_i subset E_i of exact mass
+integral_{E_i} w using the scalar split. R=union_i R_i.
+Then |R|=integral_E w and
+ ||integral_R phi - integral_E w phi|| <= 2 delta |E|,
+by subtracting a fixed representative phi_i on each cell and using
+equal masses for the constant pieces.
+This is approximate vector purification with exact scalar mass.
+No general finite vector-measure convexity theorem is required.
+
+C11 — EXACT REPAIR VIA SUMMABLE GEOMETRIC CORRECTIONS (paper)
+Let E_0 positive bounded of mass M, phi fixed bounded by B>0.
+Put G_0=integral_E0 phi phi^T with min eigenvalue kappa>0.
+Let r_j=integral_Ej phi. Require initial r_0 small enough that
+  4B||r_0||/kappa <1/2, and
+  12 B M ||r_0||/kappa < min(eps, kappa/(2B^2), M/2).
+Inductively removed total mass <= kappa/(2B^2) ensures
+ min eigenvalue G_j >= kappa/2 by the rank-one norm bound.
+If r_j=0, stop. Otherwise choose
+ c_j=4B||r_j||/kappa,
+ a_j=(1-c_j)G_j^{-1}r_j,
+ w_j=c_j+a_j^T phi in [c_j/2,3c_j/2] subset [0,1].
+Exactly integral w_j phi=r_j.
+Apply C10 with cell diameter small enough that residual error <=||r_j||/2,
+and remove R_j of exact scalar mass integral w_j. Thus
+ ||r_{j+1}|| <= ||r_j||/2,
+ |R_j| <= (3/2)c_j M = 6 B M ||r_j||/kappa.
+Geometric summation bounds total deletion by 12 B M ||r_0||/kappa.
+The induction preserves G_j coercivity, positivity of mass,
+and the small c_j bound. Dominated convergence on decreasing E_j
+gives zero moments on E_infty, with total removed volume <eps.
+Therefore the C07 one-step extension can be proved using scalar
+splitting, finite partition and finite-dimensional linear algebra
+instead of external Lyapunov convexity.
+Actual scalar split and approximate-purification Lean modules are next;
+frequency batch energy gains for full completeness remain open.
+
+STAGE EXTENSION R2 NATIVE PASS
+Source 697cffb4606bc167a38449e0b3d79073ed3d8ec6, +136 lines.
+https://github.com/randogelist/test/actions/runs/51735443755/job/159933989866
+3857 jobs, exit0, three standard-axiom audits. NDS_infinite_of_localExtension
+now derives R7 from a seed and ThresholdExtension, not an infinite schedule.
+SCALAR SPLIT R2 NATIVE PASS
+Source 093bb3812e301b25b647bbf2e6ef8a5b85d22dbb, +130 lines.
+https://github.com/randogelist/test/actions/runs/51736164349/job/159936274651
+2865 jobs, exit0, three standard-axiom audits.
+NDS_coordinate_level_null, NDS_scalarSlice_continuous, NDS_scalarSplit.
+For arbitrary bounded finite-mass measurable E in positive dimension,
+any 0<=a<=volume.real E admits a measurable B subset E of exact mass a.
+No external Lyapunov theorem required for this scalar foundation.
+673 NDS Lean lines plus 4 donor repair lines. Next C10 finite partition,
+C11 geometric correction and C07 high-frequency Gram extension.
+
+CONDITIONAL ENERGY CAPSTONE R2 NATIVE PASS
+Source 0f640fe6af57ae2207ecb5f07e9ca4a321547052, +156 Lean lines.
+https://github.com/randogelist/test/actions/runs/51736946412/job/159938782154
+3858 jobs, exit0, five standard-axiom audits, no sorryAx.
+NDS_energy_residual_identity: exact finite Bessel projection discrepancy.
+NDS_dense_span_of_energy: dense test + finite energy exhaustion gives span.
+NDS_gram_diagonal and NDS_normalized_orthonormal: exact public L2 basis normalization.
+NDS_remote_from_constructive_CX (hd : 2 <= d) (S : FusionSchedule d)
+ (C : CX_DenseResidual S) : RemoteEndpoint.
+CX_DenseResidual S = exists a countable dense L2 test family, every test
+and positive tolerance admits a finite subset of S.limitFreq with
+energyResidual < tolerance^2.
+This proves the conditional formal closure of the exact public endpoint.
+The constructive schedule and finite energy exhaustion are explicit
+unproved inputs; the theorem is NOT an unconditional spectral example.
+829 NDS Lean lines plus 4 donor repair lines.
+
+CX LITERATURE MATCH (2026-12-25 07:10 CET)
+The public KLM Problem 7.1 is still recorded open for d>=2; no full
+literature supplier for our constructed positive-volume set located.
+https://arxiv.org/html/2209.04540v3, section 7.1.
+
+L01 — C1 LOCAL REPAIR
+Classical Lyapunov finite nonatomic vector-measure convexity supplies
+exact purification in C06. This is a genuine external theorem;
+C07 additionally uses Riemann-Lebesgue and real-analytic uniqueness.
+The native ScalarSplit and C10/C11 route is intended to remove the
+purification import, not to assume the stage extension as an axiom.
+
+L02 — C2 EXACT FOURIER IDENTIFICATION
+Jorgensen–Pedersen, Dense analytic subspaces in fractal L^2-spaces,
+Lemma 3.3, https://arxiv.org/html/funct-an/9709007:
+For their orthogonal frequency set, completeness iff Q(t)=1 all t,
+Q(t)=sum_lambda |hat(mu)(t-lambda)|^2.
+The proof is Parseval applied to exponential test vectors followed by
+density of all exponential characters. The same argument applies to
+our actual mu=(volume A)^(-1) 1_A dx, which has compact support.
+Thus our CX_DenseResidual corresponds mathematically to this spectral
+function criterion. This is a criterion, not a proof of Q=1 for A.
+
+L03 — STRONGER STRUCTURAL LITERATURE RECEIVER
+Dutkay–Lai, Spectral measures generated by arbitrary and random
+convolutions, Theorem 1.2, https://arxiv.org/html/1509.04511:
+Given an actual sequence of Hadamard triples, compact support and
+their no-overlap condition, a uniform positive lower finite-frame
+matrix eigenvalue implies spectrality. In particular
+ inf_n inf_{lambda in Lambda_n} |hat(mu_{>n})(lambda)| > 0
+suffices in their setting. This is the closest constructive tail CX
+for DFT + Measureman fusion. Need an actual measure factorization
+and the prescribed tail condition; no transfer from generic deletions.
+
+L04 — LOWER-FRAME ALTERNATIVE FOR OUR NATIVE RECEIVER
+It suffices to find c>0 and a dense family {g_j} in L2(A) such that
+ for all j, exists finite F subset Lambda,
+  sum_{lambda in F} |<v_lambda,g_j>|^2 >= c ||g_j||^2
+for the actual normalized orthonormal family.
+Proof: if f is orthogonal to the span, approximate f by g_j.
+Bessel bounds the displayed sum by ||g_j-f||^2, which tends to zero;
+c>0 implies f=0. Thus the closed span is all L2.
+This lower-bound statement is an alternative sufficient CX with a
+uniform coercivity constant, not an already-established property
+of our constructed carrier. Mere lower bound on individual
+exponential test vectors (not a dense set in L2 itself) is insufficient.
+
+L05 — LITERATURE LIMITATIONS
+Dutkay–Haussermann–Lai (https://arxiv.org/abs/1607.08024) give
+spectrality for self-affine Hadamard-triple measures; these may be
+singular and the theorem does not force the desired positive-volume
+nowhere-dense Lebesgue carrier. Li–Miao–Wang, Theorem 1.4
+https://arxiv.org/html/2203.11619, uses equi-positive tails in R
+specifically, not our higher-dimensional target.
+Dutkay–Lai uniformity of absolutely continuous spectral measures
+(https://arxiv.org/abs/1202.6028) identifies constant density once
+spectrality and absolute continuity have actually been established.
+Gabardo–Lai (https://arxiv.org/html/1311.2209), Theorem 1.1, supplies
+spectrality of convolution factors of unit-cube Lebesgue measure,
+but its classification is Cartesian products of one-dimensional
+factors. Not a route to the required nowhere-dense positive-volume
+example (KLM excludes 1D bounded nowhere-dense spectral sets).
+No paper supplies the complete missing schedule + energy exhaustion.
+Next: native finite lower-frame receiver inspired by L03, then seek
+the actual uniform lower bound for the constructed frequency batches.
+
+LITERATURE DECLARATION PRECOMPILE R1 NATIVE PASS (2026-12-25 07:15 CET)
+Source 1721484fcd95a87a934e2ca4cf58312114a86bae, +195 Lean lines.
+https://github.com/randogelist/test/actions/runs/51737888414/job/159941808373
+3859 jobs, actual compiler and Lake exit 0.
+LiteratureCX.lean:
+  CX_JP: compact-probability orthogonal-family formulation of JP Lemma 3.3.
+  CX_DL: actual DL Theorem 1.2 Rayleigh-form statement, with integer expansive
+    matrices, inverse products, finite integral digit sets, H*H=I,
+    prefix positions and frequencies, weak tail convolution laws,
+    no-overlap, compact support, and uniform positive frame floor.
+  CX_DL_tail: the same theorem's uniform tail Fourier sufficient condition.
+  DL_positiveVolumeAttachment: candidate positive-volume bounded ND carrier
+    and normalized restricted Lebesgue measure equality.
+All four Proposition declarations typechecked and audited to
+[propext, Classical.choice, Quot.sound]. No theorem proofs imported or
+admitted by the declaration check. 1024 NDS Lean lines plus 4 donor repair.
+Next: native spectral-measure-to-spectral-set transport; prove the actual
+Hadamard construction, no-overlap, mass identification and tail floor.
+
+DL PRIMARY/TAIL READJUSTMENT R2 NATIVE PASS (2026-12-25 07:21 CET)
+Source 040b5b9e320b9742a34b6c9122b2369bc5036dea, +162 Lean lines.
+https://github.com/randogelist/test/actions/runs/51738720526/job/159944464461
+3860 jobs, actual compiler exit 0, five clean audits.
+CX_DL_p := CX_DL, primary Rayleigh frame statement.
+CX_DL_t := CX_DL_tail, special tail-Fourier lower-bound statement.
+The two are alternative literature routes.
+NDS_spectralPair_of_probability: unconditional normalized measure spectrality
+  -> actual spectralPair for restricted volume, with positive finite mass
+  and measurability. Proves coefficient equality, nonzero scalar elimination,
+  L² MemLp transfer, a.e. equivalence via inverse weighting, and vanishing
+  orthogonal complement of actual exponential span.
+DL_carrier D tail Ω := DL_positiveVolumeAttachment D tail Ω AND
+  DL_weakTailLaws D tail AND DL_noOverlap D tail AND compact support.
+NDS_remote_from_DL_p (hd) (C : CX_DL_p) (D) (tail) (Ω)
+  (A : DL_carrier D tail Ω) (F : DL_frameFloor D tail) : RemoteEndpoint.
+NDS_remote_from_DL_t (hd) (C : CX_DL_t) (D) (tail) (Ω)
+  (A : DL_carrier D tail Ω) (F : DL_tailFloor D tail) : RemoteEndpoint.
+Thus no separate abstract L² transport premise: it is native-proven.
+The exact literature theorem is an explicit input, and actual carrier and
+one concrete positive floor remain unproved. No unconditional KLM closure.
+1186 NDS source lines plus 4-line donor repair.
+
+DL GEOMETRY SCREEN (B-Tier paper deduction; not native Lean PASS)
+Source hypothesis: integral Hadamard triples of Dutkay--Lai Definition 1.1,
+https://arxiv.org/html/1509.04511, sections 1 and 2.
+Let D_i=|det R_i| and N_i=|B_i|=|L_i|; both digit and frequency residue
+classes are distinct by Hadamard unitarity. In the finite group G_i of
+order D_i, orthogonality says the Fourier transform of the indicator of
+B_i vanishes at L_i-L_i except zero. If N_i>D_i/2, L_i-L_i equals the
+whole dual group (each translate of L_i intersects L_i). Inversion
+forces the indicator constant, so B_i is all residue classes.
+Consequently every genuinely deficient stage has N_i/D_i<=1/2.
+
+Write P_n=R_n...R_1 and K_n for the compact tail support. The exact
+finite-support decomposition into at most product N_i translates yields
+ vol(K_0) <= (product_{i<=n} N_i/D_i) vol(P_n K_n).
+No overlap assumption is required for this upper inequality.
+With k(n) deficient stages and vol(K_0)>0, it follows that
+ vol(P_n K_n) >= 2^{k(n)} vol(K_0).
+In particular bounded rescaled tail volumes force eventual full digits.
+Ordinary scalar mixed-radix canonical boxes satisfy the boundedness
+condition. They cannot maintain positive measure and infinitely many
+Hadamard deletions.
+
+For eventual full residues, assume cumulative inverse meshes tend to zero
+and the actual compact rebased tail contains all full-digit prefix
+representatives (e.g. convergent digit series with zero-padding). Their
+images modulo the rebased integer lattice are all the ever finer lattice
+grids, hence dense. The compact tail projects onto the entire torus.
+Its countably many integer translates cover Euclidean space; Baire
+implies nonempty interior. The original support then has nonempty
+interior by finite prefix translation and invertible linear rebasing.
+Since support of normalized Lebesgue restriction is contained in the
+closure of the carrier, a nowhere-dense carrier is impossible in this
+class. The argument does not exclude arbitrary nonuniform rescaled
+tails, or our unrelated fusion/deletion construction, or KLM 7.1 itself.
+A contracting DL witness must evade at least one of these hypotheses;
+do not spend CI on canonical bounded-tail towers as candidate witnesses.
+
+DL p/t lower bounds: in the exact literature setting, finite unweighted
+H_n is square unitary and F_n=diag(|hat(mu_{>n})(lambda)|) H_n.
+Consequently F_n*F_n is unitarily similar to the diagonal squares and
+its minimum eigenvalue is exactly min_lambda |hat(mu_{>n})(lambda)|^2.
+Thus the two lower bounds are equivalent for the same tower, not
+independent ways to cure a vanishing tail Fourier coefficient.
+Next possible native lemma: prove this Rayleigh-floor equivalence
+from actual finite prefix unitarity; preserve the separate Q/residual
+fusion route and prioritize viable carrier geometry first.
+
+DL UNIFORMITY LITERATURE RECEIVER R1 NATIVE PASS (2026-12-25 07:25 CET)
+Source 5d401cb4891985ddbb6f7365ba12def4a33e15b6, +99 Lean lines.
+https://github.com/randogelist/test/actions/runs/51739241736/job/159946111891
+3861 jobs, actual compiler exit 0; five clean axioms audits.
+Dutkay--Lai, Uniformity of measures with Fourier frames, Corollary 2.6
+https://arxiv.org/pdf/1202.6028, probability-spectral special case:
+an absolutely continuous spectral probability is constant density
+on a measurable carrier; normalization forces density 1/volume(carrier).
+CX_DL_uniformity is the explicit published theorem declaration.
+NDS_uniform_carrier_inter proves restriction to any full-mass measurable
+K retains the normalized law and positive carrier volume.
+NDS_remote_of_DL_AC takes CX_DL_uniformity and an actual AC spectral
+probability concentrated on a compact nowhere-dense K (d>=2) and proves
+the exact RemoteEndpoint using certified normalized L² transport.
+NDS_remote_from_DL_p_AC and NDS_remote_from_DL_t_AC combine uniformity
+with the two DL spectrality statements; their DL_AC_carrier requires
+weak convolution tails, no-overlap, compact support, AC, and concentration
+on a compact nowhere-dense set. Neither exact Lebesgue-density
+identification nor separate L² transport is an unproved hypothesis.
+One actual frame/tail floor still required. 1285 NDS Lean lines plus
+four-line donor repair.
+
+LITERATURE-ONLY CLOSURE SCREEN (2026-12-25)
+Target remains KLM 7.1, https://arxiv.org/html/2209.04540v3#S7.SS1.
+Targeted literature searches found no published bounded ND positive-volume
+spectral witness in d>=2. KLM's unbounded example, and all one-dimensional
+results, fail the exact public target; proper tiling and products with
+symmetric fat Cantor factors are ruled out by the paper.
+Dutkay--Haussermann--Lai stationary spectral measures and Li--Miao--Wang
+nonstationary singular examples do not provide the required AC + compact
+nowhere-dense carrier simultaneously. DL uniformity removes density
+normalization but not existence or spectrality. Do not label full
+literature-only closure without an actual published theorem combination
+that establishes the complete witness, or an independently proved one.
+
+DL CANONICAL SPECTRUM NO-GO (B-Tier paper proof, 07:30 CET)
+This strengthens the bounded-rescaled-tail screen. It excludes the
+canonical integral DL tower as a constructive route even when rescaled
+tail volumes are unbounded; it does not resolve KLM 7.1 for general sets.
+
+1. For M_n=product N_i and P_n=R_n...R_1, all canonical frequencies
+ Lambda=union Lambda_k lie in at most M_n cosets of G_n=P_n^T Z^d.
+For k>=n, the tail digits in Lambda_k-Lambda_n are multiples of
+P_n^T because P_k=P_{k,n} P_n and the frequency digits are integral.
+For k<n, zero-padding puts Lambda_k subset Lambda_n.
+The residue-count bound is independent of the sizes of the digits.
+
+2. Suppose Lambda is a spectrum of the normalized Lebesgue law
+ mu=1_A dx/M, M=volume A>0. JP Parseval criterion gives
+ sum_{lambda in Lambda}|hat(mu)(t-lambda)|^2=1 for all t.
+Plancherel gives integral_{R^d}|hat(mu)(t)|^2 dt=1/M.
+If Q_n is a half-open fundamental cell of G_n, integrate the identity
+over Q_n and enlarge the sum to all M_n cosets. Tonelli and tiling of
+frequency space by Q_n-G_n give
+ |det P_n| <= M_n/M.
+Hence M <= product (N_i/|det R_i|). This is also a consequence of
+Landau's sampling density bound for a spectral set. By the finite
+Hadamard half-density deduction, infinitely many deficient stages
+force M=0, contrary to AC spectral probability. For AC but not
+initially constant density, apply literature uniformity first.
+
+3. Suppose instead all stages after N are full. From actual nonnegative
+finite convolution laws, mu=mu_N*mu_{>N}. The finite prefix law has
+a positive atom at zero by the zero-digit assumption. Thus
+ mu >= w mu_{>N} for w>0; the tail is AC and is concentrated on the
+same compact nowhere-dense K if mu is. Rebase by P_N. Write
+ Q_j=P_{N+j}P_N^{-1}=R_{N+j}...R_{N+1}.
+Modulo Z^d, the finite rebased tail through j is exactly uniform on
+ the finite group H_j=Q_j^{-1}Z^d/Z^d (successive full-residue choices).
+H_j are increasing subgroups, not requiring a mesh contraction.
+For every integer k, its Fourier moment on H_j is 1 if k annihilates
+H_j and 0 otherwise. Weak convergence makes the limiting moments
+1 on the common annihilator and 0 elsewhere. The limiting rebased
+tail is AC on R^d and hence its lattice-periodization is AC on the
+torus (countable partition by unit cells). Any nonzero common
+annihilator would give Fourier coefficients 1 at all its nonzero
+integer multiples, contradicting Riemann-Lebesgue. Thus all nontrivial
+moments vanish and Fourier uniqueness identifies Haar probability.
+The compact rebased carrier maps onto the entire torus: its image is
+closed and contains the full support of Haar probability. Its integer
+translates cover R^d, so Baire forces it to have nonempty interior,
+contradicting nowhere-denseness preserved by the invertible rebase.
+
+CONCLUSION: No compactly supported AC spectral probability concentrated
+on a compact nowhere-dense set can have the canonical spectrum from
+the integral DL construction (1.2)-(1.3). Neither CX_DL_p nor CX_DL_t
+can produce the desired witness through that prescribed construction.
+This proof uses actual convolution-law factorization, JP/Plancherel
+and/or Landau, and ordinary torus Fourier analysis. It is not a native
+Lean PASS yet and says nothing about alternative spectra of arbitrary
+measures. Preserve the verified literature receivers as mathematical
+infrastructure, but redirect constructive work to the more general
+CX_JP criterion with genuinely noncanonical frequency sets and
+non-product fusion. No literature-only closure signal.
+
+Primary sources for the scope of the statements:
+Dutkay--Lai, https://arxiv.org/html/1509.04511, equations (1.2)-(1.3).
+Dutkay--Lai, https://arxiv.org/pdf/1202.6028, Corollary 2.6 and
+Proposition 6.1 (general compact probability JP criterion).
+Landau, Necessary density conditions for sampling and interpolation
+of certain entire functions, Acta Mathematica 117 (1967), 37--52.
+
+LITERATURE SCREEN R2 NATIVE PASS (2026-12-25 07:35 CET)
+Source c35185ad2facf721bfcff874fe7c6b5003fe37d3, combined +257 Lean lines.
+R1 https://github.com/randogelist/test/actions/runs/51740207705/job/159949215992
+  DLResidueScreen built, four clean audits; JP finite-sum rewrite failed.
+R2 https://github.com/randogelist/test/actions/runs/51740464046/job/159950037718
+  3864 jobs, actual compiler exit0, four additional JP clean audits.
+NDS_DL_spectrum_coset_cover: every canonical DL spectrum point belongs
+  to a coset of the actual native P_n^T Z^d with representative in
+  DL_freq D n. NDS_DL_freq_card_le bounds the representative count by
+  DL_M D n. Native integral matrix-vector closure, lattice antitonicity
+  and finite prefix persistence are proved. The remaining analytic
+  volume inequality / eventual-full torus obstruction is paper only.
+NDS_JP_orthogonal_of_Q: for probability mu, Q_mu,Lambda(t)=1 all t
+  forces all orthogonality from the two-term finite summand inequality.
+NDS_literatureSupport_closed and NDS_literatureSupport_subset prove
+  compact support from actual compact full-mass K.
+NDS_remote_from_JP_AC (hd) (J : CX_JP) (U : CX_DL_uniformity)
+  (mu Lambda K) (probability, compact K, nowhere-dense K, mu<<volume,
+  full concentration on K, Q(t)=1 all t) : RemoteEndpoint.
+No separate orthogonality, uniform-density or measure-transport
+hypotheses and no canonical DL digit-frequency hypothesis.
+1542 NDS Lean lines plus four donor repair lines.
+
+NEW GENERAL CONSTRUCTIVE LIMIT ROUTE (paper, literature-backed)
+Greenfeld--Lev, Spectrality and tiling by cylindric domains (2016),
+Lemma 3.1 and Corollary 3.2, https://arxiv.org/abs/1602.08850.
+Their weak-limit argument for fixed Fourier tiling kernel extends
+directly to varying kernels converging in L1, as follows.
+Let A_n be bounded spectral sets in a common compact box with
+ 1_{A_n}->1_A in L1 and |A|>0. Let M_n=|A_n|, M=|A|.
+Their normalized Fourier energy kernels f_n=|hat(1_{A_n})|^2/M_n^2
+converge in L1 to f=|hat(1_A)|^2/M^2, by L2 Plancherel and
+ |||u|^2-|v|^2||_1 <= ||u-v||_2 (||u||_2+||v||_2).
+Choose spectra Lambda_n. They are uniformly separated: all normalized
+Fourier transforms of 1_{A_n} differ from 1 by at most
+ 2*pi*R*||xi|| at xi near 0, where R is the common support radius,
+so nonzero differences of frequencies cannot be arbitrarily small.
+Translate each spectrum to contain 0 and extract a locally weakly
+convergent subsequence Lambda_n -> Lambda from uniformly discrete
+configuration compactness. For nonnegative smooth compactly supported
+phi with integral 1, let Phi_n(x)=sum_{lambda in Lambda_n} phi(x+lambda).
+Uniform separation implies a common L-infinity bound. Local weak
+convergence gives weak-star convergence in L-infinity to Phi.
+The exact spectral tiling identities give integral f_n Phi_n=1.
+Hence |integral(f_n-f)Phi_n| <= C ||f_n-f||_1 -> 0; by weak-star
+convergence integral f Phi_n -> integral f Phi. Therefore integral
+f Phi=1 for all such phi. This is precisely Greenfeld--Lev's proof
+with an additional vanishing L1 difference term. It gives the JP
+energy equality a.e.; the same normalized Fourier transform
+continuity and local Bessel inequality for the limiting orthogonal
+family yield completeness, or use the literature's spectral
+tiling criterion directly. Consequently A is spectral.
+
+This general route requires NO common nested spectrum or prescribed
+integer DL tower. New constructive target: a sequence of genuinely
+spectral bounded sets A_n in a common box, converging in measure
+to a positive-volume nowhere-dense A (e.g. nested positive-mass
+spectral puncturings). Spectrality of each stage is essential and
+not supplied by ordinary fat Cantor geometry. Proper translational
+tiles as all stages cannot be silently assumed to produce such a
+limit. Literature weak-limit stability supplies the analytic limit
+mechanism, not existence of the required sequence. This is a new
+research target, not a red-signal closure.
+
+FINITE SPECTRAL GRID CLOSURE R2 NATIVE PASS (2026-12-25 07:43 CET)
+Source aec6cabfe8c6e46d90b96ad8e8609684948abb1f, +189 Lean lines.
+https://github.com/randogelist/test/actions/runs/51741577700/job/159953574069
+3865 jobs, actual compiler exit0, five clean audits.
+CX_KM_gridLift: scaled/closed-grid specialization of Kolountzakis--Matolcsi
+Tiles with no spectra, Thm 4.2 (https://arxiv.org/abs/math/0406127).
+A finite spectral pair in (Z/qZ)^d, realized in [0,q)^d, gives a planar
+or higher-dimensional union of grid cubes with Euclidean spectrum
+L+qZ^d. The closed vs half-open boundaries are null, proved natively.
+GL_antitoneSpectralLimit is the B-Tier varying-kernel extension of
+Greenfeld--Lev Lemma 3.1; not a published verbatim theorem or native
+proof. It remains an explicit input to the capstone.
+NDS_gridHalfCell_disjoint: actual distinct half-open cells disjoint.
+NDS_gridDomain_ae: closed/half-open unions agree a.e.
+NDS_gridClosedDomain_volume: |A|*q^(-d) in actual Lebesgue measure.
+NDS_gridTower_admissible: compact nested grids + hole witnesses +
+  positive cardinal mass guarantee exact public geometric hypotheses.
+NDS_remote_from_gridTower hd KM Glim T: exact conditional public
+endpoint for actual SpectralGridTower data. All native transport and
+volume arguments passed. Existence of the spectral tower remains open.
+1731 NDS Lean lines plus four donor repair lines.
+
+REFINEMENT CONSTRAINT (paper)
+If B subset A are finite spectral sets in the same finite group and
+C,D are spectra of A,B respectively, with A\B nonempty, then
+ |C intersection D| <= |A\B|.
+Indeed every two distinct common frequencies are orthogonal on A and
+on B, hence also on the difference by subtraction. They are nonzero
+orthogonal functions on the finite deleted set, so cardinality is at
+most its dimension. In particular if D subset C, proper deletion
+requires |B|<=|A|/2. This rules out maintaining both full spectra
+and carrier nesting with small deletions. The GL route is meaningful
+precisely because it allows nearly all finite-stage frequencies to
+change. The finite low-frequency prefix can survive only to the
+extent permitted by this cardinal bound.
+
+ARITHMETIC GRID TOWER R2 NATIVE PASS (2026-12-25 07:48 CET)
+Source 11cbd9886c4d58159ee1e3f5c6a5bd5cfc5772cd, +165 Lean lines.
+https://github.com/randogelist/test/actions/runs/51742236340/job/159955687152
+3866 jobs, actual compiler exit0, six clean audits.
+NDS_gridRefines_subset: integer cross-multiplied cell endpoint
+  inequalities imply actual closed box inclusion.
+NDS_gridMid_omitted: midpoint of an omitted cell is outside the domain.
+NDS_gridCell_dist_le: diam <=1/q.
+NDS_arithmeticGrid_nested and NDS_arithmeticGrid_holes:
+  parent cross-multiplied inclusion witnesses, cofinal integer mesh,
+  and omitted subcell inside every retained cell imply all geometry.
+NDS_remote_from_arithmeticGrid hd KM Glim T: only arithmetic tower,
+  the explicit KM lift and the paper-derived GL varying-domain limit
+  statement remain. Actual carrier nesting, holes, measure and mass
+  transport are native-proven. No actual all-level tower yet.
+1896 NDS source lines plus four donor repair lines.
+
+EXACT CYCLOTOMIC GRID TEST R2 NATIVE PASS (2026-12-25 07:52 CET)
+Source 36563f4b399190f6ccf754b51a63ba17e9fc3727, +111 Lean lines.
+https://github.com/randogelist/test/actions/runs/51742669887/job/159957087254
+3993 jobs, exit0, three standard-axiom audits.
+gridExponent q a l l' = sum_i (l_i+q-l'_i) a_i, natural.
+gridMask q A l l' = sum_{a in A} X^(gridExponent q a l l'), polynomial over Q.
+NDS_gridMask_aeval: aeval at primitive root exp(2*pi*I/q) equals exact
+Fourier entry. Integer shift contributes phase 1.
+NDS_gridMask_zero_iff: cyclotomic q Q divides gridMask iff Fourier zero.
+NDS_gridPair_iff_cyclotomic: actual finite spectral-pair predicate
+equivalent to rational-polynomial divisibility checks for every distinct
+frequency pair, with cardinal and representative conditions. No complex
+numerical zero tolerance; not an actual all-level witness.
+2007 NDS source lines plus four donor repair lines.
+
+FIRST EXACT FINITE REFINEMENT SAMPLE
+Seed from Matolcsi, Fuglede's conjecture fails in dimension 4,
+https://arxiv.org/abs/math/0611936, Theorem 3.1 explicit L,T matrices.
+q=3, d=4, six sites {0,e1,e2,e3,e4,(2,2,2,2)}, six spectrum points
+given by rows of L. Refine each site with all binary subcells,
+A'=2A+{0,1}^4 in (Z/6Z)^4, L'=L+3{0,1}^4, |A'|=|L'|=96.
+Exact integer sixth-root coefficient arithmetic verified all 96 rows.
+Tested removal of 6 sites: 16 uniform patterns (same child removed
+from each base site), plus 40 reproducibly seeded random patterns.
+For each candidate B of size 90, build the zero-difference graph
+on nonzero frequencies with Fourier value zero. Translating a
+spectrum to contain 0 requires an 89-vertex clique in this graph.
+A proper greedy coloring provides an upper bound on clique size,
+plus one for zero. Across 56 samples the max bound was 11, min 2:
+all 56 ruled out. This is not exhaustive and not a no-go for general
+refinement; no valid 90-point child found.
+Reproducible script experiments/grid_seed_search.js, commit
+938c9da8fc44bc3971389d35684de88d795b963d.
+Next: exact SAT/constraint search over cyclotomic mask divisibility
+with arithmetic parent/omission/mass constraints; select genuinely
+noncanonical finite child rather than assume a product split.
+
+GREENFELD--LEV CX PRECOMPILE (2026-12-25 08:06 CET)
+Primary reference https://arxiv.org/pdf/1602.08850 (v2, Lemma 3.1,
+proof equations (3.2)-(3.3), Lemma 2.1).
+CX_GL: faithful fixed nonnegative L1 kernel and uniformly separated
+weakly convergent frequency-set tiling statement.
+CX_GL_duality: the proof's uniform test-sum bound and L1 weak pairing,
+with smooth compactly supported normalized tests.
+CX_GL_spectral: Lemma 2.1 Fourier tiling criterion for actual
+Lebesgue spectralPair.
+NDS_GL_pairing_error: native bound
+  |integral(f*p)-integral(g*p)| <= C*integral|f-g|.
+NDS_GL_moving_pairing: native L1 moving-kernel limit using fixed-kernel
+weak testing, with no conclusion-level hypothesis.
+NDS_GL_test_identity_of_moving: applies CX_GL_duality to the actual
+translated test sum and transports normalized stage test identities.
+R1 source f0aa7c7a69541eabfc39c165784b0c91207a406d
+  https://github.com/randogelist/test/actions/runs/51744368204/job/159962572429
+  3867 jobs, six clean audits, compiler exit0.
+R2 source c299543d8e560db27e1c0bc5c3e10dc3794badc3:
+  https://github.com/randogelist/test/actions/runs/51744598944
+  corrects Mathlib smoothness order to infinity (C∞ instead of Cω);
+  PASS native, 3867 jobs, six clean audits, compiler exit0.
++133 Lean source lines, total 2140 (plus 4-line donor repair).
+Remaining for GL_antitoneSpectralLimit: native normalized Fourier L1
+convergence, separated spectra subsequence extraction, stage tiling
+to normalized tests by Tonelli/translation, and test identities back
+to a.e. tiling. The actual all-level arithmetic tower is still open.
+CX_GL is not a relabeling of the broader derived statement. No red.
+
+DONOR CROSS-INFERENCE AND NECESSARY ARCHITECTURE CORRECTION (08:09 CET)
+Earlier N06 is decisive for the current *compact* constructive branch.
+By KLM 1.2 / Lev–Matolcsi weak tiling, any bounded positive-volume
+compact nowhere-dense spectral A would have a locally finite positive
+measure nu with 1_A*nu=1_A^c a.e. The function nu(x-A) is upper
+semicontinuous (closed compact A, locally finite measure, reverse
+Fatou on a common compact window). Approaching every x through the
+dense open complement where the convolution equals one gives
+nu(x-A)>=1 everywhere, contradicting its a.e. zero on A.
+Thus strict nested compact tower is NOT a viable constructive final
+witness; its receiver remains a correct conditional reduction, but
+its antecedent is mathematically obstructed together with spectral
+limit stability. Do not spend further search on assembling such a
+tower. This is a paper consequence, not a native disproof of the
+actual general measurable KLM target. The positive essential-closure
+defect in N06 is necessary; N11 provides a stronger bound if its
+symmetric weak-tiling argument is used. Retain the general AC JP
+receiver: the full-mass compact K need not equal the carrier A.
+Reference https://arxiv.org/html/2209.04540v3#S1.SS2 (Theorem 1.2).
+
+A1 FOURIER L1 ENERGY DONORS:
+- Mathlib.MeasureTheory.Lp.fourierTransformₗᵢ,
+  norm_fourier_eq, inner_fourier_eq, fourier_toTemperedDistribution_eq.
+  Native Mathlib Fourier L2 isometry already indexed as ML_FOURIER_RN.
+- Project source D1Transfer.fieldMoment_zero_eq_energy and
+  D1Transfer.fieldMoment_eq_standard_fourier in
+  Spine/lateral/D1-TRANSFER/FourierMomentBounds.lean.
+  Exact scalar Fourier L2 isometry applies to normalized indicators
+  via EuclideanSpace vs Fin d -> Real measure/phase adapter, NOT by
+  reusing a vector velocity result as an indicator theorem.
+- Native NDS_gram_tendsto supplies fixed-kernel dominated convergence;
+  use Measureman continuity from above/below to control finite-volume
+  changes; need genuinely L1 convergence of energy density.
+  For arbitrary A_n and A: ||1_{A_n}-1_A||_2^2=volume(A_n triangle A).
+  Normalization plus Plancherel and Cauchy–Schwarz gives
+  || |hat(1_A_n)/M_n|²-|hat(1_A)/M|² ||_1 -> 0.
+
+A2 COMPACTNESS DONORS:
+- D1Transfer.PlanarLimit.expanding_square_test_subsequence
+  (Spine/lateral/D1-TRANSFER/PlanarWeakLimit.lean) uses Arzelà–Ascoli,
+  compact countable-product subsequences and convergence of tests.
+- AttackOnStokes.QFAEquivalence3.BoxWitness.weak_subsequence_at_times
+  (PriorityBase/CanonicalIdentities/XRegular/QNSEDCompactness.lean)
+  uses CompactSpace.tendsto_subseq on bounded weak-dual balls.
+  These are source-inspected donor proof patterns, not yet certified
+  direct GL weak-spectrum declarations. Apply first to distance
+  functions dist(x,Lambda_n) after translating a point to 0; these are
+  1-Lipschitz and uniformly bounded on each compact window.
+  Diagonal compactness produces locally uniform limit distance function;
+  uniform separation identifies its zero set and GL_weak.
+
+A3 TONELLI / TEST TRANSPORT DONORS:
+- D1Transfer.Localization.stressPairing_eq_adjoint_heat
+  (Spine/lateral/D1-TRANSFER/NonlinearComparison.lean) has actual
+  Lebesgue integral translation + Fubini transport.
+- KTheta.Stage3.Arch.ZeroMass.intervalIntegral_swap_of_continuous
+  (KTHETA_6N_ZETA5/KTheta6N/Spine/KTArchGaussian.lean) is finite-box
+  Fubini; the infinite positive sum still needs Tonelli, not just
+  finite-interval swapping.
+- NDS_GL_pairing_error, NDS_GL_moving_pairing,
+  NDS_GL_test_identity_of_moving are already native-pass.
+  Use translation invariance and nonnegative Tonelli to rewrite
+  integral phi(x) sum_lambda f(x-lambda) = integral f(x) sum_lambda
+  phi(x+lambda), then smooth test uniqueness for a.e. tiling.
+
+B REVISED CONSTRUCTIVE TARGET (NON-COMPACT CARRIER):
+Use a sequence of bounded measurable spectral grid sets A_n in a common
+box, **not antitone closed sets**, with summable symmetric-difference
+volumes and positive limit volume. Its a.e. limit A agrees with
+liminf A_n up to null sets; use Measureman null-union and finite-budget
+approaches to derive convergence. For a countable open basis, require
+eventual omitted positive-radius open subballs in every basic open
+set (up to null sets); remove countable union of those holes from A
+without changing measure. Need essential closure K nowhere dense and
+volume(K\A)>0, not A=K. The GL moving-domain proof extends to this
+L1 situation and remains analytically useful. Existence of spectral
+stages with these constraints is genuinely open. No red signal.
+All donor file paths above inspected at 2edbe0580e48ea2ee59a147e013709060375a31f.
+No fresh Lean declarations in this source-inference round.
+
+B-TIER FULL ANALYTICAL ATTACHMENT (2026-12-25 08:12 CET)
+Paper derivation only; not a new native certificate.
+This replaces the *compact antitone limit* as final construction by a
+general measurable L1 limit. The earlier conditional grid/GL modules
+are preserved as reusable interfaces, not asserted to yield a witness.
+
+A01. MASS AND NORMALIZATION (Measureman, finite-budget)
+Let A_n,A be bounded measurable subsets of common bounded box Q in R^d,
+M_n=|A_n|>0, M=|A|>0, D_n=|A_n triangle A| -> 0.
+Then |M_n-M|<=D_n. For u_n=1_A_n/M_n, u=1_A/M,
+  ||u_n-u||_1 <= D_n/M_n + |M_n-M|/M_n <= 2D_n/M_n.
+In particular M_n eventually >=M/2. All measures actual Lebesgue.
+Use Measureman measure_iInter_antitone_nat, measure_iUnion_null_nat for
+the construction below; do not identify a coding law with Lebesgue.
+
+A02. FOURIER ENERGY L1 (D1 FourierMomentBounds, Plancherel)
+Let F_n=hat(u_n), F=hat(u) in the exact phase from literatureFourier;
+then sup_t |F_n(t)-F(t)|<=||u_n-u||_1. Also |F_n|,|F|<=1.
+Let f_n=|F_n|², f=|F|², the actual GL_kernel A_n and A.
+Thus f_n -> f pointwise (indeed uniformly).
+Scalar Plancherel gives
+  integral f_n=||u_n||_2²=1/M_n, integral f=1/M.
+This uses Lp.fourierTransformₗᵢ and norm_fourier_eq, not a velocity
+hypothesis; Euclidean-space coordinate/phase identification remains
+a native adapter. Crucial simplification: no product Cauchy–Schwarz
+or L2 convergence of transforms is needed once the total energies
+are computed. With m_n=min(f_n,f), we have 0<=m_n<=f and m_n->f
+pointwise. Dominated convergence gives integral m_n->integral f.
+Exact nonnegative identity |f_n-f|=f_n+f-2m_n then gives
+  integral |f_n-f| -> 0.
+This is the Scheffe argument proved here, rather than a new CX.
+Proposed declarations: NDS_normalized_indicator_L1,
+NDS_GL_kernel_integral (actual Fourier normalization),
+NDS_nonnegative_L1_of_pointwise_and_mass, NDS_GL_kernel_L1.
+Anchor existing NDS_gram_tendsto plus dominated convergence.
+All prerequisites here are consequences of boundedness, positive
+mass and D_n->0; none is a separate conjectural analytical input.
+
+A03. UNIFORM SEPARATION (actual normalized Fourier zero set)
+For a positive Euclidean bound R with ||x||<=R on Q,
+  |F_n(t)-1| <= integral u_n(x)|exp(-2*pi*i*t.x)-1| dx
+               <= 2*pi*R*||t||.
+If Lambda_n is a spectrum, every nonzero frequency difference is a
+zero of F_n. Thus it has length >=1/(2*pi*R). Translate each nonempty
+Lambda_n to contain 0 (unitary modulation, hence still a spectrum).
+Use delta=1/(4*pi*R), uniform strict separation.
+Transport Euclidean norm to Pi norm by the dimension-dependent
+norm inequality (all finite dimensional norms equivalent).
+No independent separation hypothesis remains.
+
+A04. FREQUENCY COMPACTNESS (NSE PlanarWeakLimit donor, explicit proof)
+Let d_n(x)=inf_{lambda in Lambda_n}||x-lambda||.
+Since 0 in Lambda_n, 0<=d_n(x)<=||x||. Each d_n is 1-Lipschitz.
+Use the countable dense rational grid and diagonal extraction of
+convergent bounded real evaluations (equivalently Arzela-Ascoli on
+successive compact balls). This is the product-compactness pattern
+in D1Transfer.PlanarLimit.expanding_square_test_subsequence.
+The Lipschitz bound and finite epsilon nets upgrade convergence
+on the dense grid to uniform convergence on every compact ball.
+Denote the locally uniform limit d_infty; let Lambda={x:d_infty(x)=0}.
+It contains 0. For a fixed x choose nearest points lambda_n in
+Lambda_n (closed uniformly discrete nonempty set; compactness in
+a bounded ball suffices). They remain bounded because d_n(x)<=||x||.
+Extract a subsequence lambda_n -> lambda. Local uniform convergence
+and Lipschitz continuity give d_infty(lambda)=0 and
+||x-lambda||=d_infty(x). Conversely for lambda in Lambda,
+||x-lambda||>=d_infty(x) by 1-Lipschitzness. Thus d_infty is precisely
+distance to Lambda, not an arbitrary limit function.
+For a in Lambda_n∩B_R, dist(a,Lambda)=d_infty(a)<=
+sup_B_R |d_n-d_infty|, and for b in Lambda∩B_R the reverse bound
+dist(b,Lambda_n)=d_n(b)<=the same supremum. Hence GL_weak.
+For distinct a,b in Lambda choose approximating a_n,b_n in Lambda_n;
+for n large they are distinct. Their separation gives separation
+of Lambda. Reindex f_n by the same strict subsequence; L1 preserved.
+Proposed declaration NDS_GL_separated_weak_subseq with hypotheses
+only uniform separation/0 membership, not the spectral conclusion.
+
+A05. TONELLI AND NORMALIZED TESTS (D1/KTHETA Fubini donor)
+Fix any nonnegative smooth compactly supported phi, integral phi=1.
+Use GL Lemma 2.1 to convert stage spectrality into actual tiling:
+  T_n(x)=sum_{lambda in Lambda_n} f_n(x-lambda)=1 a.e.
+The sums are countable by uniform separation. Nonnegativity permits
+Tonelli, and Haar translation yields
+  integral phi(x) T_n(x) dx
+   = sum_lambda integral phi(x) f_n(x-lambda) dx
+   = sum_lambda integral f_n(y) phi(y+lambda) dy
+   = integral f_n(y) Phi_n(y) dy =1,
+where Phi_n is exactly GL_testSum (Lambda_n) phi.
+D1 Fubini transport supplies change-of-variable pattern; infinite
+nonnegative Tonelli must be used instead of the finite-box lemma alone.
+Proposed native NDS_GL_tiling_test_identity.
+CX_GL_duality is the published Lemma 3.1 proof (3.2)-(3.3) L1 weak
+testing with uniform L∞ bound. Apply the already native-passed
+NDS_GL_test_identity_of_moving, using A02 and A04, to obtain
+  integral f(y) Phi(y) dy=1.
+The same nonnegative Tonelli yields integral phi(x) T(x) dx=1.
+
+A06. TEST UNIQUENESS AND SPECTRALITY
+T(x)=sum_{lambda in Lambda} f(x-lambda)>=0 is locally integrable:
+for each compact W the number of separated lambda in W-y is
+uniformly bounded in y by disjoint delta/2 ball packing inside a
+fixed-radius enlargement (translation invariant), so
+  integral_W T <= C_W integral f < infinity.
+For any nonnegative smooth compactly supported test psi, normalize
+by integral psi unless zero; the preceding equality implies
+integral psi*(T-1)=0. Differences of nonnegative smooth tests give
+the assertion for arbitrary smooth compact test functions, by
+using a smooth bump greater than |psi| on its support.
+Since T-1 is locally integrable, distributional uniqueness (or
+convolution with compact mollifiers and local L1 approximation)
+gives T=1 a.e. In particular HasSum f(x-lambda) 1 a.e.
+Apply CX_GL_spectral (GL Lemma 2.1) to obtain spectralPair A Lambda.
+This completes the paper moving-domain spectral stability theorem:
+  bounded common Q + positive M + |A_n triangle A|->0 +
+  every A_n spectral => A spectral.
+It uses exact published GL duality and tiling criterion, Plancherel,
+ordinary measure/topology, and the native scalar pairing theorem.
+The literal CX_GL fixed-kernel proposition alone is not claimed to
+imply the moving case without those proof ingredients.
+Candidate native capstone: NDS_GL_spectral_of_measure_limit.
+No new independent analytical conjecture, but A01-A06 still require
+native adapter proofs as specified. Do NOT report native closure yet.
+
+B01. REVISED EXACT ARITHMETIC TOWER (candidate sole open construction)
+Represent each stage by a finite spectral pair (q_n,B_n,L_n) in the
+finite torus (Z/q_nZ)^d, gridHalfDomain q_n B_n subset [0,1]^d.
+Use NDS_gridPair_iff_cyclotomic and CX_KM_gridLift for spectrality.
+A_n=gridHalfDomain q_n B_n; closed/half-open equality is native a.e.
+For lcm r_n=lcm(q_n,q_(n+1)), expand each site to its r_n child sites.
+Let U_n,V_n be these common-grid expansions of B_n,B_(n+1).
+Then EXACT symmetric-difference cost
+  e_n=|U_n triangle V_n|/r_n^d
+     = volume(A_n triangle A_(n+1)).
+No antitone condition. Require sum_n e_n < |B_0|/q_0^d.
+For every rational open basis box W_j choose rational nonempty open
+subbox H_j inside W_j, and N_j such that for n>=N_j no retained
+stage cell intersects H_j in positive measure. This is executable
+finite arithmetic at each stage using cell rational endpoints.
+All n>=N_j are constrained; holes need not immediately persist
+before N_j. A positive measure hole inside essential closure is
+not required to be open. Avoid assuming that the indicator is the
+indicator of the compact residual support. N06 excludes that.
+
+B02. FINITE-BUDGET LIMIT (Measureman proof)
+Let E_n=A_n triangle A_(n+1). For each N:
+  volume(union_{n>=N} E_n) <= sum_{n>=N} e_n -> 0.
+Thus outside a null limsup(E_n), binary membership eventually
+stabilizes. Let A=liminf_n A_n, a measurable bounded set.
+For each n, A_n triangle A subset union_{k>=n} E_k (even without
+a.e. stabilization, changing membership is necessary if discrepant).
+Hence D_n<=sum_{k>=n}e_k->0 and |A|>=|A_0|-sum e_n>0.
+For each H_j the eventual omission implies |A intersect H_j|=0;
+remove the countable union H of H_j, preserving mass and Fourier
+integrals. A*=A\H is bounded measurable nowhere dense because
+H is open dense, and has the same positive measure and spectrality.
+Spectrality transfers by a.e. equality or apply A01-A06 directly
+to A* since D_n unchanged. Its essential closure differs by positive
+measure, by N06 as a necessary consequence, not an input.
+Suggested native NDS_measureman_summable_changes,
+NDS_nonmonotone_grid_carrier, NDS_remote_from_nonmonotone_tower_CX.
+
+OUTCOME
+B-Tier paper chain now reduces the question to the existence of the
+revised nonmonotone arithmetic grid system B01, using established
+literature plus the proved paper analytic argument.
+This does not show existence of B01, nor has the A01-A06 sequence
+been fully Lean-verified. No red signal. Delta Lean lines +0.
+
+FOURIER ENERGY LIMIT PRECOMPILE (08:17 CET)
+New module FourierEnergyLimit.lean, R3 +189 lines (total 2329 NDS
+source lines plus 4-line donor repair).
+R1 source 0df12140eab7fe1b855b21567e6ea43981d1696c:
+ https://github.com/randogelist/test/actions/runs/51745646556/job/159966649522
+ fixed-spectrum Fourier change and raw Fourier convergence clean;
+ Scheffe integral rewrite failed (no module PASS).
+R2 source cf9ba1965541cceddd61f268df0c9cbbaaef4f03:
+ https://github.com/randogelist/test/actions/runs/51745904775/job/159967476842
+ Scheffe, raw Fourier change, raw Fourier convergence, zero mass,
+ mass convergence and L1 receiver clean audits;
+ normalized quotient elaboration failed (no module PASS).
+R3 source 88222c53635ad62835247a87a2d97b0421760580:
+ https://github.com/randogelist/test/actions/runs/51746111685
+ explicit pointwise quotient plus actual Plancherel energy receiver.
+Pending. No red signal.
+NDS_nonnegative_L1_of_pointwise_and_mass proves the Scheffe argument.
+NDS_GL_fourier_change_bound bounds the actual raw Fourier difference
+by the actual Lebesgue symmetric difference.
+NDS_GL_fourier_tendsto_of_change, NDS_GL_fourier_zero_mass,
+NDS_GL_mass_tendsto_of_change, NDS_GL_kernel_tendsto_of_change.
+NDS_GL_kernel_L1_of_change_and_plancherel reduces to actual kernel
+measurability, integrability and Plancherel integral identity, rather
+than independent pointwise or mass convergence.
+STRONGER DONORS FOUND:
+D1Transfer.fourierInv_ae_eq_L2_of_integrable in
+ Spine/lateral/D1-TRANSFER/FourierMomentBounds.lean
+ proves actual L1-L2 inverse Fourier compatibility using the
+ Lp-to-tempered-distribution equality and
+ ae_eq_of_integral_contDiff_smul_eq. Forward phase analogue replaces
+ -inner_l by inner_l and uses Lp.fourier_toTemperedDistribution_eq.
+ The same smooth-test uniqueness lemma directly fits A06.
+Mathlib v4.33.0 Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:
+ PiLp.volume_preserving_ofLp,
+ PiLp.volume_preserving_toLp and
+ EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp
+ give measure-preserving coordinate equivalence, not an assumed
+ Lebesgue volume compatibility.
+Mathlib LpSpace.lean: indicatorConstLp, indicatorConstLp_coeFn;
+ L2Space.lean: L2.inner_def and actual norm-square integral.
+Next Plancherel attachment can combine these exact operators.
+
+FOURIER ENERGY LIMIT R3 PASS (08:18 CET)
+https://github.com/randogelist/test/actions/runs/51746111685/job/159968141300
+source 88222c53635ad62835247a87a2d97b0421760580; 3868 jobs, exit0,
+eight standard-axiom audits. All eight declarations above now native
+PASS, including NDS_GL_kernel_L1_of_change_and_plancherel.
+No remaining separate pointwise or normalized volume hypotheses.
+The actual scalar Plancherel proof is the next receiver.
+EuclideanPlancherel.lean R1 +100 lines, source 74745b385bcfd8112a71402ce89d22b7404c3fad.
+Forward analogue of D1 donor inverse compatibility, L² scalar energy
+and Euclidean indicator energy. Submitted to e01; not yet PASS.
+
+NATIVE A01-A02 CLOSURE (08:24 CET)
+EuclideanPlancherel R2 +153 lines, source
+ dd562f4ec246bbab2f48d51266b599e4eac24f79.
+ https://github.com/randogelist/test/actions/runs/51746613522/job/159969757139
+ 3872 jobs, exit0, six clean standard-axiom audits.
+ Actual forward L1-L2 Fourier compatibility, L² scalar energy,
+ indicator energy, measure-preserving coordinate equivalence, phase
+ equality and actual integral coordinate transfer.
+GLPlancherelClosure R1 +91 lines, source
+ 9fa5f4706ac22f4b8005100b5b6d70805183a553.
+ https://github.com/randogelist/test/actions/runs/51746808917/job/159970370143
+ 3874 jobs, exit0, two clean audit lists.
+ NDS_GL_kernel_plancherel proves the actual normalized Fourier kernel
+ measurable, integrable, integral precisely (volume.real A)^(-1).
+ NDS_GL_kernel_L1_native proves L1 convergence solely from measurable
+ carriers, finite union volumes, positive masses, and symmetric
+ difference volume tending to zero. No explicit external Plancherel
+ or convergence hypothesis. A01-A02 NATIVE CLOSED.
+Total NDS source 2573 lines plus four donor repair lines.
+Still open: A03 uniform spectral separation/translation to 0;
+A04 separated frequency weak compactness; A05-A06 Tonelli and smooth
+test uniqueness transport; B01 existence of the nonmonotone
+arithmetic tower. No red signal.
+
+CROSS-BRANCH ANALYTICAL IDENTITY HARVEST (08:26 CET)
+Inspected sources pinned at 2edbe0580e48ea2ee59a147e013709060375a31f.
+The following are exact source declarations/patterns from the project;
+fresh target-native compilation is not asserted for these attachments.
+
+A03 — FDSN / AHVRPNT phase rigidity and Haar normalization
+MethbokeAddon.FDSN.norm_phase_sub_one_le:
+  |exp(i θ)-1| <= |θ|
+MethbokeAddon.FDSN.norm_phase_mul_sub_le:
+  |exp(i θ) z-z| <= |θ| |z|.
+Source LeanCutout/Methboke/572fd9ee69a6b641f435cbfb2ef74e034809c583/
+ Material/MethbokeAddon/FDSN/Phase.lean.
+AHVRPNT TruncatedPerronKernel.lean uses the same bound in Perron
+kernel estimates. Applying to theta=-2π<t,x> and integration over A
+gives
+  |F_A(t)-M| <= 2π*d*R ||t||_infty M
+when ||x||_infty<=R on A. At spectral differences F_A(a-b)=0,
+so ||a-b||_infty >= 1/(2π*d*R). Actual Gram-to-Fourier identification
+already available via target-native NDS_Lp_gram and NDS_character_pair
+in DLAttachment; no new orthogonality premise needed.
+EulerLpTranslation.translation_ae, translation_add, translation_norm_le
+from LeanCutout/NavierStokesAndEuler/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/
+ Euler/LpTranslation.lean, and the QNSEDCompactness Haar pullback
+pattern supply invariant frequency shifts via
+ measurePreserving_add_right volume and phase modulation.
+For GL_tiles, translating Lambda by -lambda0 amounts to translating
+the variable x by lambda0, so a.e. tiling and spectralPair persist
+using CX_GL_spectral; no direct Lp modulation proof necessary.
+
+A04 — COUNTABLE COMPACT EXTRACTION / FRONTDOOR-STYLE BOOLEAN WINDOWS
+SingularClosure.compact_subsequence_of_countable_nhds and
+SingularClosure.countable_compact_family_subsequence are generic,
+not NSE-specific. Source:
+ PriorityBase/CanonicalIdentities/Native/SingularClosure/
+ CountableCompactExtraction.lean.
+They select one strictly increasing subsequence making every
+coordinate of a countable compact family converge.
+SingularClosure.AX6_CANONICAL_GALERKIN_H0_UNIFORM_SUBSEQUENCE
+and D1Transfer.PlanarLimit.expanding_square_test_subsequence use
+this with bounded continuous windows and Arzela-Ascoli.
+NEW SIMPLER ATTACHMENT: use compact Boolean coordinate space instead
+of function-space Arzela–Ascoli on distance functions.
+Index half-open dyadic cubes C_{k,z} (k>=0,z∈Z^d) in R^d of side 2^-k.
+For spectra Lambda_n define
+  b_n(k,z) = 1{Lambda_n ∩ C_{k,z} nonempty}.
+CountableCompactExtraction with E_i=Bool and K_i=univ produces a
+single subsequence phi on which each b_n(k,z) is eventually constant.
+This is the FRONTDOOR finite-window coding architecture; no coding
+probability law required. Define L as the set of cluster points of
+points in Lambda_{phi(n)} with n->infinity, i.e.
+ intersection_N closure(union_{n>=N} Lambda_{phi(n)}).
+If every Lambda_n contains 0 then L contains 0.
+Fix epsilon>0,R>0 and a dyadic mesh with sup-norm diameter <epsilon/3.
+Only finitely many cells meet B_(R+1). All their occupancy bits
+stabilize at a common stage.
+For a in Lambda_{phi(n)}∩B_R at a late stage, its occupied cell has
+stable bit 1. Choose one representative in this cell at every
+subsequent stage; compact closure yields a cluster point b in L
+within mesh diameter of a. For b in L∩B_R, by definition choose
+a late representative within min(epsilon/3,1/2) of b. Its cell has
+stable bit 1, so it has a representative in every late Lambda_{phi(n)}
+at distance <epsilon from b. Thus the literal GL_weak condition
+follows. For distinct a,b∈L, choose late approximants simultaneously;
+uniform delta separation survives their limit. This gives
+NDS_GL_separated_weak_subseq without proving all distance-function
+compatibility or invoking a new compactness axiom.
+Native adapters still needed: dyadic floor index, finite active
+cells, and translation of Boolean convergence to eventual equality.
+This is the preferred A04 route.
+
+A05 — FRONTIER_PRIME translated-sum interchange
+FrontierPrime.Expanded.cube_integral:
+  integral_R^d f(x) dx =
+    integral_(0,1]^d sum_{n∈Z^d} f(x+n) dx.
+Source FRONTIER_PRIME/FRONTIER_PRIME/Euler/CubeIntegral.lean.
+FrontierPrime.Expanded.integral_of_positive_sums (private source
+lemma, recreate if needed) in Euler/IdealCylinder.lean:
+ integral sum_i f_i = sum_i integral f_i for nonnegative integrable
+ family with finite integral sum.
+QQRH/GRH/src/Lib/Adelic/QuotientMeasure/CocompactIntegrable.lean
+uses lintegral_tsum and integral_tsum; port-base/OddZeta/Analytic/
+IntegralRepAux.lean gives explicit finite nonnegative integral
+majorant from lintegral_tsum. These are pattern donors for exact
+nonnegative Tonelli on countable arbitrary Lambda, not an assumption
+that spectral frequencies form a lattice.
+Pair with D1 Haar shift to derive
+ integral phi(x) sum_lambda f(x-lambda)
+   = integral f(x) sum_lambda phi(x+lambda).
+
+A06 — MEASUREMAN / FOURIERMAN distributional uniqueness
+Measureman.isClosed_bounded_L2_observation in
+ PriorityBase/Compatibility/DeterministicSupply/
+ MeasuremanEuclideanWeakBounds.lean uses weak compactness and
+ ae_eq_of_integral_contDiff_smul_eq for actual real Lebesgue tests.
+FouriermanWholeSpace and D1 FourierMomentBounds use same lemma
+to identify pointwise with L2-Fourier representatives.
+Native EuclideanPlancherel already used and certified that same
+uniqueness lemma on the forward Fourier transform.
+Apply to T=sum_lambda f(x-lambda) and constant 1, after local
+integrability from finite packing, with arbitrary C∞ compact tests.
+Then T=1 a.e.; CX_GL_spectral gives the actual public L² spectrum.
+Need no new test-separation CX.
+
+PRIORITY: A03 phase bound (short), A04 Boolean-window compactness
+(more structural than distance functions), A05 nonnegative translated
+sum, A06 uniqueness. A01-A02 already native PASS. These donor
+attachments are not yet a full literature-only endpoint.
+Delta Lean lines +0 for this source-inference round.
+
+TWO SHORTCUTS AND A B01 NECESSARY SCREEN (08:27 CET)
+A03 alternative: NDS_GL_fourier_change_bound also gives uniform raw
+Fourier convergence in frequency since its bound does not depend on t.
+Together with native mass convergence, normalized F_n converge
+uniformly to F and F(0)=1. Continuity of F at zero gives a fixed
+zero-free ball for all late stages; discard a finite prefix. This
+avoids an explicit dimension-dependent FDSN phase constant if using
+the already assembled measure-limit hypotheses. Keep the phase
+estimate as a useful unconditional uniform-bound variant.
+A04 refinement: once delta-separated, choose a fixed half-open
+coordinate grid with cube diameter <delta. Each cell has at most one
+frequency. Encode the entire position, not merely occupancy, in
+Option(closed cube); empty is an isolated compact summand. The
+countable compact product extraction produces a subsequence and
+one limiting slot value for each cube; eventually all occupied slots
+are occupied and their points converge, and all empty slots become
+empty. Separation prevents distinct occupied limit slots from colliding
+even at boundaries. Every bounded ball meets only finitely many
+slot closures. Thus GL_weak follows immediately; compact test sums
+are finite sums on these windows and converge pointwise. Uniform
+bounds on the number of cells meeting a translated compact test
+support give dominated convergence against a fixed L1 kernel and,
+if desired, a native proof of the GL_duality specialization. This
+is a stronger preferred occupancy-slot form of the preceding
+Boolean-window construction.
+
+B01 additional necessary filter (paper):
+If infinitely many candidate measurable approximants A_n properly tile
+by translations, pass to that subsequence. Their overlap kernels
+c_n(t)=|A_n∩(A_n+t)| and c(t)=|A∩(A+t)| satisfy
+  sup_t |c_n(t)-c(t)| <= 2|A_n triangle A|.
+The overlap c is continuous, c(0)=|A|>0, so tiling-complement
+translations have a uniform separation at late stages. Translate a
+tiling complement to contain 0 (translation preserves full tiling).
+Apply A04 extraction and A05-A06 moving pairing to indicator kernels
+1_A_n rather than Fourier energies. They converge in L1. The limit
+has sum of indicator translates one a.e., hence A properly tiles.
+But bounded nowhere-dense positive-volume A cannot properly tile
+(KLM §1.6). Therefore a tower producing the target eventually must
+have only spectral **non-tiling** stages. A finite torus tiling lifts
+to a proper Euclidean tiling of its cubical realization, so reject
+all finite tiling pairs. In d=2 no infinite sequence of prime moduli
+can survive: Iosevich--Mayeli--Pakianathan, The Fuglede conjecture
+holds in Z_p × Z_p, https://arxiv.org/abs/1505.00883, proves all
+such spectral sets are tiles. Use known d>=4 finite non-tile
+motifs (or other genuine non-tiles), not a planar prime grid.
+No statement about full KLM closure; paper screen only.
+
+REMAINING BRIDGE DONORS R1 NATIVE PASS (08:31 CET)
+source 704ba59d4ddd3a725afdec736e89a4cfb73617da.
+https://github.com/randogelist/test/actions/runs/51747663621/job/159973140224
+RemainingBridgeDonors.lean +119 lines (2692 NDS total plus 4-line
+donor repair). Seven clean standard-axiom audits.
+NDS_GL_phase_chord: FDSN phase bound on actual exponentialCharacter.
+NDS_GL_gram_fourier: actual Gram integral equals raw Fourier difference.
+NDS_GL_spectral_fourier_zero: actual spectralPair implies every
+distinct frequency difference is a Fourier zero.
+NDS_GL_countable_compact_family_subsequence and NDS_GL_compact_slots:
+actual countable compact-product extraction along one strict subsequence.
+NDS_GL_translated_lintegral: exact nonnegative Tonelli/translation
+identity for arbitrary countable frequencies; no lattice assumption.
+NDS_GL_smooth_tests_unique: actual C-infinity test uniqueness for
+locally integrable real tiling functions.
+A03-A06 donor interfaces are therefore precompiled, but their final
+GL-specific applications remain open. No red signal.
+
+SPECTRUM SLOT ATTACHMENT R2 PASS (08:36 CET)
+source fb406292bb607c6381f100deff06c6c362a73405.
+https://github.com/randogelist/test/actions/runs/51748375415/job/159975386484
+R1 https://github.com/randogelist/test/actions/runs/51748179615/job/159974759508
+ failed only at final separation linear contradiction; R2 substitutes
+ the same F(0)=M expression in both inequalities.
++167 Lean lines (2859 NDS total plus 4-line donor repair).
+NDS_GL_raw_fourier_continuous: actual raw transform continuous.
+NDS_GL_late_separation_of_change:
+  measurable carriers, finite union volumes, positive limit mass,
+  measure symmetric differences ->0, stage spectralPair
+  => exists δ>0,N∀n≥N, GL_separated δ (Λ n).
+No independent separation hypothesis or fixed phase constant.
+NDS_GL_slotIndex_mem: actual integer floor grid assignment.
+NDS_GL_slotClosed_dist_le: sup-norm diameter <= side length.
+NDS_GL_slotCell_unique: <δ mesh gives at most one separated point.
+NDS_GL_frequency_slot_subsequence: actual common strictly increasing
+subsequence with compact slot convergence at every integer grid cell.
+A03 separation native-closed. Frequency-origin translation unnecessary
+for compact-slot extraction; nonemptiness of limit follows from
+spectral test equality at the end. A04 extraction native, remaining
+finite active cells and slot convergence to GL_weak. A05-A06 actual
+test transport and B01 existence open. No red signal.
+
+EXACT LITERATURE CX ISOLATION (08:41 CET)
+A04: Greenfeld--Lev 2017, Fuglede's spectral set conjecture for convex
+polytopes, section 2C, p.1501:
+https://msp.org/apde/2017/10-6/apde-v10-n6-p07-p.pdf
+Explicitly asserts weak subsequence compactness for uniformly discrete
+sets in arbitrary R^d with common positive separation; weak limit
+possibly empty and uniformly discrete. Actual GL_weak uses an
+equivalent finite-dimensional norm; the harmless choice of weak limit
+separation constant is preserved. Name CX_GL_compactness (separate
+from earlier fixed-kernel CX_GL).
+A05: Lev--Matolcsi, Acta Math 228 (2022), Lemma 2.2 proof,
+https://archive.intlpress.com/site/pub/files/_fulltext/journals/acta/2022/0228/0002/ACTA-2022-0228-0002-a003.pdf
+For uniformly translation-bounded vaguely converging measures,
+convolutions with compact continuous tests bounded uniformly and
+converging pointwise, so all fixed L1 pairings converge. Combine
+with GL16 weak-set-to-translated-test convergence, (3.2)-(3.3).
+CX_LM_test_duality is the separated counting-measure specialization
+with all signed continuous compact tests, not moving-kernel tiling.
+A06: Kolountzakis--Lev--Matolcsi, Geometric implications of weak tiling,
+Analysis Mathematica 51 (2025), 1375-1393, section 2.3:
+https://doi.org/10.1007/s10476-025-00121-5
+https://arxiv.org/abs/2506.23631
+Convolution of an L1 function with a translation-bounded measure
+is locally integrable and characterized by convolution associativity
+with compact tests. CX_KLM_convolution_test: specialize to
+nonnegative kernels and separated counting measures; Tonelli
+identifies the a.e. summable series with the convolution; testing
+at zero with reflected test gives integral(phi*T)=integral(f*Phi).
+This is a faithful counting-measure consequence of the published
+general convolution assertion, not a quoted moving-kernel theorem.
+NDS_GL_moving_tiling_of_literature:
+  use the two fixed-testing CXs, native moving pairing and native
+  smooth-test uniqueness; prove varying-kernel tiling.
+NDS_GL_spectral_limit_from_CXs:
+  GL compactness, LM test duality, KLM convolution test, GL spectral
+  criterion; combine actual native Plancherel + measure convergence
+  + uniform late separation. No explicit analytic limit hypothesis.
+LiteratureLimitCX.lean +154 lines, source
+ 177f774890348ca2ad55ce564ffeec89dc4bb810.
+R1 https://github.com/randogelist/test/actions/runs/51749318757
+ submitted; verification pending. No red signal.
+
+LITERATURELIMITCX R1 NATIVE PASS (08:43 CET)
+https://github.com/randogelist/test/actions/runs/51749318757/job/159978384044
+Actual compiler exit0; five clean standard-axiom audit lists.
++154 Lean lines (3013 NDS source plus 4-line donor repair).
+NDS_GL_spectral_limit_from_CXs verified:
+  CX_GL_compactness -> CX_LM_test_duality ->
+  CX_KLM_convolution_test -> CX_GL_spectral ->
+  given bounded measurable stages and limit, finite union volumes,
+  actual symmetric-difference volume ->0, positive mass, stage
+  spectrality -> isSpectral B.
+This is strict conditional analytical closure relative to those
+four established literature interfaces. Moving-kernel and test
+transport are actual native proofs. The general nonmonotone
+arithmetic-tower geometry and existence still need attachment.
+No red signal until exact RemoteEndpoint is obtained without
+open arithmetic or bridge inputs.
+
+NONMONOTONE MEASUREMAN B02 R2 NATIVE PASS (08:48 CET)
+source 752bcd677c62d64098e5cfa6069cdbdb68297a28;
+https://github.com/randogelist/test/actions/runs/51750073307/job/159980787256
+ 3879 jobs, exit0, five clean audits.
+GL_eventualCarrier=union_N intersection_j A_(N+j).
+GL_changeTail=union_j (A_(n+j) triangle A_(n+j+1)).
+NDS_GL_change_limit_subset_tail proves actual containment by stable
+binary membership outside future changes; NDS_GL_change_limit_tendsto
+proves measure convergence from finite ENNReal loss sum.
+NDS_GL_eventualCarrier_pos: uniform positive mass survives, native.
+NDS_GL_eventualCarrier_nowhereDense: persistent open holes yield
+nowhere density, no closed-limit assumption. R1 fixed only swapped
+intersection membership; R2 clean.
++141 Lean lines.
+
+B01 NONMONOTONE ARITHMETIC CLOSURE (08:50 CET)
+NonmonotoneArithmeticGrid d: cyclotomic finite pairs, positive
+cofinal q, common retained fine cells C_n using integer
+gridRefines inequalities into BOTH consecutive stages, and actual
+finite cardinal mass bound on both stage masses within loss_n of
+common mass. Positive uniform lower mass and finite sum of loss
+budgets. For every retained coarse cell, an eventually omitted
+subcell is given by integer refinement and gridApart predicates.
+The shared fine cells are a witness of a symmetric-difference bound,
+without requiring an exact common-grid subdivision equality.
+NDS_GL_cost_bound: actual symmetric difference volume <= 2*loss_n.
+NDS_GL_gridCarrier_hole: open holes from integer inequalities and
+cofinal mesh, obtaining nowhere-dense eventual carrier.
+B01_nonmonotone_arithmetic := exists d>=2, Nonempty NonmonotoneArithmeticGrid d.
+NDS_REMOTE_FROM_FIVE_CXs_AND_B01:
+  CX_KM_gridLift -> CX_GL_compactness -> CX_LM_test_duality ->
+  CX_KLM_convolution_test -> CX_GL_spectral ->
+  B01_nonmonotone_arithmetic -> RemoteEndpoint.
+R1 source 68b391a1fe120cc423c68b6d9832debb056e73f7,
+ https://github.com/randogelist/test/actions/runs/51750263292/job/159981401786
+ grouped structure field parsing failed.
+R2 source a3ea1765ac5dec1bf0be16053cb71a9e5803de10, split A,L fields,
+ submitted. +241 lines module, total 3395 source lines plus 4-line
+ donor repair. No red signal. B01 existence remains open, even if
+ conditional closure compiles.
+
+EXACT REMOTE CONDITIONAL CLOSURE R3 NATIVE PASS (08:52 CET)
+Source 860d9b4d4e4bd66a1d9f5a8a51501bb96824bed4.
+https://github.com/randogelist/test/actions/runs/51750596801/job/159982448538
+R2 clean cost and hole proofs; final function-composition normalization
+repaired in R3. Actual build exit0, four clean standard-axiom audits.
+NDS_REMOTE_FROM_FIVE_CXs_AND_B01 is an actual proof of the public
+RemoteEndpoint from five explicitly isolated literature propositions:
+ CX_KM_gridLift, CX_GL_compactness, CX_LM_test_duality,
+ CX_KLM_convolution_test, CX_GL_spectral;
+ and one explicit arithmetic existence proposition
+ B01_nonmonotone_arithmetic.
+No residual carrier, completeness, geometry, convergence, phase or
+moving-kernel hypotheses. This is conditional formal closure relative
+to the cited literature and B01. Existence of B01 is not established.
+No red signal of FULL closure; no external solution submission.
+
+
+B01 CROSS-BRANCH ARITHMETIC DONOR INDEX (08:59 CET)
+Scope: actual NonmonotoneArithmeticGrid d. Source inspection at branch
+zeta-joint-algind-atier and default-source commit
+d44ec06f2babd34985b52861b123880415476d87. No new proof of B01.
+Evidence classes: N = target-native compiled with the cited audits;
+S = exact source theorem inspected; fresh native/cache audit needed.
+P = paper consequence/attachment to develop.
+
+1. FINITE CHARACTER MASK AND GRAM (B01.pair)
+N: NOWHERE_DENSE_SPECTRAL_SET/GridCyclotomic.lean
+ NDS_gridRoot_pow, NDS_gridMask_aeval, NDS_gridMask_zero_iff,
+ NDS_gridPair_iff_cyclotomic.
+ source 36563f4b399190f6ccf754b51a63ba17e9fc3727;
+ https://github.com/randogelist/test/actions/runs/51742669887/job/159957087254.
+ Exact equivalence between root-of-unity orthogonality and rational
+ cyclotomic divisibility. This is the arithmetic verification engine.
+N: BUGEAUD_DURAND/PrimeDFT.lean
+ BugeaudDurand.PrimeDFT.gram_grid, BD_dft_column_gram.
+ NDS_grid_gram, NDS_grid_column_gram in NDS NativePreassembly.
+ Native predecessor FRONTIER_WITNESS DFT source
+ 9fe46ef0cc1461751fdbd377aed9e742bac09892, run 51715049392;
+ NDS preassembly run 51734384019/job/159930604637.
+ H*H=I; (HV)*(HV)=V*V (conjugate transpose notation).
+S: qqrh-native-ab-ii/GRH/src/Lib/Weil/GaussSum/LocalHomUnit.lean
+ sum_addChar_dotProduct: sum_(x in R^d) psi(z dot x)
+     = if z=0 then |R|^d else 0, primitive additive character.
+ matrixFourier_matrixFourier: F(F(f))(y)=|matrix space| f(-y).
+ exists_sum_smul_addChar_trace_eq: complete finite-ring inversion.
+ TensorChain.lift_pure: recursively factor iterated tensor products.
+ Source theorem uses actual finite ring R, primitive character input;
+ request on pinned QQRH package or port the short dot-product proof,
+ not a generic assertion that arbitrary submatrices are unitary.
+S: Erdos687Jacobs/Spine/PAP687/CharacterPacket.lean
+ Erdos687Jacobs.Spine.PAP687.packet_fourier_inversion.
+ S: adjacent NonprincipalAdditiveGram.lean
+ nonprincipalAdditiveGram_eq, nonprincipalAdditiveGram_qIminusJ.
+ These receivers have explicit complete-orthogonality fields. They
+ handle finite restriction and rank-one correction, NOT existence of
+ an equal-cardinality orthogonal subset. Source on default commit only.
+
+2. REFINEMENT AND INTEGER COMMON-CORE LOSS
+N: NDS ArithmeticGridTower.lean, NDS_gridRefines_subset,
+ NDS_gridMid_omitted, NDS_gridCell_dist_le.
+ https://github.com/randogelist/test/actions/runs/51742236340/job/159955687152.
+N: NDS NonmonotoneArithmeticClosure.lean, NDS_gridCommon_subset,
+ NDS_gridApart_disjoint, NDS_GL_cost_bound, NDS_GL_gridCarrier_hole;
+ https://github.com/randogelist/test/actions/runs/51750596801/job/159982448538.
+ Use the common refinement r=lcm(q,q'), and lift both A,A' to r.
+ C=intersection of the two lifted cell lists. Both refinement conditions
+ become integer floor tests. If q' = kq use C={ka+b:a in A,
+ b in {0,...,k-1}^d} intersect A'. Grid loss is computed exactly:
+ lossL=(k^d |A|-|C|)/(kq)^d,
+ lossR=(|A'|-|C|)/(kq)^d. Choose loss=max(lossL,lossR).
+ Summable symmetric difference follows from the native cost bound.
+S: attack-on-collatz/AttackOnCollatz/SieveCRT.lean
+ AttackOnCollatz.intervalResidue_card_bounds,
+ intervalResidue_error_le_one, dyadic_coprime_lcm.
+ Useful arithmetic bounds for residue interval counts and denominator
+ coordination; not directly a spectral theorem.
+S: Erdos687Jacobs/Spine/CRT.lean
+ Erdos687Jacobs.Spine.crtShift:
+ exists t, for every prime p<=x, t mod p=(p-a(p) mod p) mod p.
+ Source default commit only. Potential simultaneous modular hole
+ placement; compatibility with Fourier equations remains to be proved.
+
+3. INFINITE SCHEDULE, LOSS AND MASS
+N: NDS RemainingBridgeDonors.lean
+ NDS_GL_countable_compact_family_subsequence, NDS_GL_compact_slots
+ https://github.com/randogelist/test/actions/runs/51747663621/job/159973140224.
+ Derived from SingularClosure.countable_compact_family_subsequence
+ in PriorityBase/CanonicalIdentities/Native/SingularClosure/
+ CountableCompactExtraction.lean.
+ Instantiate each coordinate with finite discrete stage data. For fixed
+ finite q_n, r_n, positive rational floor c and summable rational
+ budgets e_n, choose finite hole deadlines, then all constraints at a
+ finite prefix concern finitely many coordinates. Arbitrarily long
+ feasible prefixes imply an infinite schedule via compact extraction:
+ take a prefix of each length, pad by a default stage, stabilize every
+ finite coordinate along a strict subsequence. This is a genuine
+ finite-prefix reduction; existence of arbitrarily long prefixes is open.
+N: RoyalCourt.cs04_countable_fusion and cs04_branch_limit
+ exact full names NumberTheory.FrontdoorSpecialisation2.RoyalCourt.*
+ Source Irrationality-operator/FRONTDOOR_SPECIALISATION_2/
+ ROYAL_COURT_IDENTITIES/CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/
+ supplication_06/PerfectFusion.lean. Imported and audited in NDS
+ NativePreassembly run 51734384019/job/159930604637.
+ These prove countable relation avoidance on a perfect complete carrier
+ under nontrivial-open and closed nowhere-dense relation premises.
+ Their finite-relation scheduling architecture is reusable; they do
+ NOT supply the spectral extension or a positive Lebesgue mass.
+N: BTierLeanTreeMirror.MMSM.infiniteBudget_null_of_prefixTightness,
+ source B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/
+ PrefixTightness.lean; imported in NDS NativePreassembly. Requires
+ fixed probability, cutoff domination, escape and tightness.
+ Better direct receiver for this target is the native NDS
+ NonmonotoneMeasureman.lean:
+ NDS_GL_change_limit_subset_tail, NDS_GL_change_limit_tendsto,
+ NDS_GL_eventualCarrier_pos, NDS_GL_eventualCarrier_nowhereDense.
+ https://github.com/randogelist/test/actions/runs/51750073307/job/159980787256.
+ If stage mass m_0>sum e_n then m_n>=m_0-sum_{j<n}e_j>0
+ via common retained mass and costL. This removes a separate mass
+ search when a strict total loss budget is established (paper).
+ Neither a Haar coding measure nor a compact antitone limit may
+ substitute for the actual Lebesgue nonmonotone construction.
+
+4. NEW PREFERRED ARITHMETIC ATTACHMENT: EXACT FIBER SWITCHING (P)
+ Given q,k>=1, a fixed finite spectrum L in (Z/qZ)^d and, for each
+ b in {0,...,k-1}^d, a set A_b with gridCyclotomicPair(q,A_b,L), put
+   A'={k a+b : b in [k]^d, a in A_b},
+   L'={l+q u : l in L, u in [k]^d}, q'=kq.
+ Both encodings injective by Euclidean digit decomposition and
+ |A'|=|L'|=k^d |L|. For (l,u)!=(l',u') the Fourier difference is
+   sum_b exp(2pi i [(l-l')+q(u-u')] dot b/(kq))
+          * sum_(a in A_b) exp(2pi i (l-l') dot a/q).
+ If l!=l', inner sums vanish by the spectral condition of each fiber.
+ If l=l', inner sums equal |L| and the outer sum vanishes by full
+ grid character orthogonality when u!=u'.
+ This constructs an exact spectrally admissible local switch without
+ requiring A_b to be identical. Equal stage mass is automatic.
+ If A_b=A except on at most s of the k^d fibers, then
+ both common-core losses <= s |A|/(kq)^d, so an arbitrary small
+ one-step perturbation is obtained by choosing k sufficiently large.
+ To remove a specific subcell ka+b, choose A_b avoiding a with the
+ same L; translations preserve finite spectrality but must honor
+ previous persistent holes. The missing step is an all-depth
+ hole-preserving extension with genuine changes in frequency structure.
+ IMPORTANT OBSTRUCTION: if the same periodic frequency cosets are
+ retained forever, the limit has a fixed periodic spectrum (if that
+ spectral convergence is established). In fact a bounded nowhere-dense
+ positive-measure set cannot have even a full coset l+q Z^d in its
+ spectrum: the nonzero Fourier coefficients of its qZ^d-periodization
+ vanish from pairwise orthogonality, so the periodization is a positive
+ constant a.e. Boundedness implies only finitely many translates meet
+ a fundamental cube. A finite union of nowhere-dense translates
+ cannot occupy that cube a.e. (there is a nonempty open hole).
+ Thus use this as a finite switching donor, NOT as an infinite
+ periodic-spectrum solution. Need nonperiodic spectrum-changing
+ moves, or a proof that no fixed coset survives.
+
+5. PRIME-POWER EXACT MASK SCREEN (P)
+ For q=p^h (p prime,h>=1), replace gridMask by its residue histogram
+ H(X)=sum_{r=0}^{q-1} c_r X^r, c_r=number of a with
+ gridExponent(q,a,l,l') mod q=r.
+ Since X^q=1 at the primitive root, the vanishing condition is exactly
+   c_{v}=c_{v+p^(h-1)}=...=c_{v+(p-1)p^(h-1)}
+ for each 0<=v<p^(h-1).
+ Proof: Phi_q(X)=sum_{j=0}^{p-1} X^(j p^(h-1)); quotient of H
+ by Phi_q when divisible has degree < p^(h-1), so coefficients
+ are identical across each block. Conversely assemble this quotient.
+ This reduces finite prime-power spectral tests to integer counts,
+ avoiding complex evaluators and high-degree rational polynomials.
+ Target specifically moduli 3^h in d>=4 (Matolcsi seed), not planar
+ prime moduli where spectral pairs are tiles. Need fresh Lean port
+ of prime-power cyclotomic coefficient formula and histogram equivalence.
+
+PROPOSED CACHE/LEANER-01 ORDER (not yet submitted)
+ B01-D01: existing gridMask_zero_iff + gridPair_iff_cyclotomic;
+ B01-D02: dot-product orthogonality + full-grid DFT + fiber switching;
+ B01-D03: exact cardinal common-refinement budgets;
+ B01-D04: fixed finite schedule compact extraction;
+ B01-D05: prime-power residue histogram screen;
+ B01-D06: actual nonperiodic spectral switching subject to prior holes.
+ D01 and direct cost/limit/slot donors already native PASS. D02-D05
+ are concrete new adapters, no new arithmetic existence postulates.
+ D06 is the real remaining construction; even one successful finite
+ switch (or arbitrarily many unrelated examples) does not discharge it.
+ No red signal. Delta Lean lines +0 (source indexing only).
+
+FIBER SWITCHING PRECOMPILE R1 (09:04 CET)
+FiberSwitching.lean +276 Lean lines, source a5ab3bee7dfbf8b46fdbbd36c3892d8de3ede9aa.
+https://github.com/randogelist/test/actions/runs/51752201341
+Actual mixed-radix carrier/spectrum encodings, cancellation using the
+native FRONTIER_WITNESS DFT Gram, full product digit orthogonality,
+integer phase split, cardinal identities, and direct gridCyclotomicPair
+receiver. Submitted to leaner-e-01; verification pending.
+This constructs only a finite switch from supplied spectral fibers.
+B01 all-depth nonperiodic hole-preserving construction remains open.
+
+FIBER SWITCHING R1 diagnostic (09:06 CET)
+R1 compiler exit1, 4008 jobs. Scalar DFT cancellation, full-digit
+product zero and mixed-radix phase factorization each printed only
+propext, Classical.choice, Quot.sound. No full module pass.
+R2 repairs digit recovery by modular remainder and Nat cancellation,
+exposes exact natural modulus cast, uses forward sum_sigma.
+Source b05a459ffe097c017aac313bdb49a057c941d9c6; 273 current Lean lines.
+https://github.com/randogelist/test/actions/runs/51752456171
+R2 pending. No B01 existence assertion.
+
+FIBER SWITCHING R2 NATIVE PASS (09:07 CET)
+Source b05a459ffe097c017aac313bdb49a057c941d9c6.
+https://github.com/randogelist/test/actions/runs/51752456171/job/159988357758
+4008 jobs, actual compiler exit0; six printed endpoints have only
+propext, Classical.choice, Quot.sound. D02 native closed:
+ NDS_switch_digitSum_zero, NDS_switch_fullDigit_zero,
+ NDS_switch_phase, NDS_switchCarrier_card,
+ NDS_gridPair_fiberSwitch, NDS_gridCyclotomic_fiberSwitch.
+Exact finite spectral pair result (no extra bridge premises beyond
+supplied finite pairs and positive q,k). Each fiber can select its own
+carrier against the same L. Delta +273 Lean lines, total 3668
+NDS Lean lines plus prior four-line donor repair. No B01 existence
+or full literature-only closure. Next D03 exact loss and common core;
+then genuinely spectrum-changing (not fixed periodic cosets) moves.
+
+SWITCH LOSS R2 NATIVE PASS (09:12 CET)
+Source e31aab55e9fd69bfdfefeca215b297c4d01378e7.
+https://github.com/randogelist/test/actions/runs/51753094603/job/159990404176
+4009 jobs, actual compiler exit0; six clean standard-axiom audits.
++178 Lean lines (3846 NDS source plus four-line donor repair).
+NDS_switchCommon_left/right: exact integer common-core refinement.
+NDS_switch_common_card_budget:
+ k^d |A0| <= |C| + #{b:A_b!=A0}|A0|,
+ C={(ka+b): a in A0 intersect A_b}.
+NDS_switch_mass_eq: with equal fiber cardinality, gridMass(kq,A')
+ equals gridMass(q,A0).
+NDS_switch_cost: both B01 cost inequalities with actual switchLoss
+ = #{changed fibers} * |A0| /(kq)^d. No other loss hypothesis.
+NDS_switch_local_hole: a notin A_b implies every cell of A' is apart
+ from ka+b, which is an integer subcell of a. Only a ONE-STEP hole.
+D03 native-closed, D06 persistent nonperiodic spectrum-changing
+moves still open. No literature-only closure.
+
+EXACT FINITE SPECTRUM SCREEN (09:11 CET)
+Source 50415bcb509bf3dd8f5148f84fcf4f6de73cb5a1,
+experiments/spectral_switch_screen.js. Reproducible integer arithmetic
+on the Matolcsi Z_3^4 seed and its q=6 switch (k=2), one translated
+fiber and 15 original fibers. Tested all 80 nonzero translations and
+all outside frequency candidates for each. All new carriers are
+spectral with the given 96 frequencies. Every outsider conflicts with
+at least 16 original frequencies (minimum attained in 6 cases).
+No single-frequency replacement; replacing only 16 cannot be
+concluded impossible without further analysis of joint conflicts.
+Also enumerated 12 size-six spectra containing 0 at q=3; including
+translations, no alternative that can split a single parity axis
+against the chosen base spectrum while preserving every mixed
+frequency zero. These are finite screens, not general obstructions.
+Next: a genuinely frequency-changing construction or finite-prefix
+compactness with a nontrivial all-depth extension guarantee.
+
+FINITE PREFIX CLOSURE R1 (09:18 CET)
+Source 0cd2e398682fb73fab32e0ef2b2101782cdd1df2, FinitePrefixClosure.lean +232 lines.
+https://github.com/randogelist/test/actions/runs/51753979880/job/159993249892
+D04: finite discrete coordinate compact extraction from native donor.
+Fix q_n,r_n,holeMod_n,deadline_n, positive rational floor and summable
+nonnegative rational loss budgets. Each prefix N chooses actual finite
+dependent array (A_i,L_i,C_i,H_i)_{i<=N}. Tests: exact cyclotomic
+pair and rational cardinal floor per stage, rational cost and integer
+refinement per consecutive edge, for each i,j<=N with j>=deadline_i
+require the chosen holes of stage i to be apart from every stage-j
+site. Prefix feasibility unaffected by padding. Compactness yields
+one compatible infinite array IF every depth is feasible under the
+SAME fixed schedule. NDS_B01_of_finite_prefix -> exact prior B01 ->
+NDS_REMOTE_FROM_CXs_AND_FINITE_PREFIX. Strong sufficient reformulation,
+not an assertion that arbitrary-depth feasible prefixes exist.
+R1 compilation pending. No red signal.
+
+FINITE PREFIX CLOSURE R2 NATIVE PASS (09:20 CET)
+Source c0c76dd13e583b741a99979ca64c47468afc8e59.
+https://github.com/randogelist/test/actions/runs/51754217491/job/159994029040
+Actual exit0, 4010 build jobs, five clean standard-axiom audits.
+R1 failed only on exposing eventual membership under Tendsto; R2 fixed.
++233 Lean lines, 4079 NDS source plus four-line donor repair.
+D04 native closed. NDS_finite_prefix_compact, NDS_prefixMass_cast,
+NDS_prefixGrid_local, NDS_B01_of_finite_prefix,
+NDS_REMOTE_FROM_CXs_AND_FINITE_PREFIX.
+Single new open target B01_finite_prefix:
+  exists d>=2, exists ONE fixed positive cofinal mesh/rational-budget/
+  finite-deadline schedule S, for every N exists actual finite
+  dependent data array of length N+1 satisfying the stage, edge and
+  persistent-hole tests through N. No compatibility between separately
+  chosen finite arrays is assumed; compact extraction proves it.
+This is a sufficient arithmetic reformulation, not an equivalence or
+proof of unbounded feasible depth. No literature-only closure yet.
+
+ACTUAL B_FINITE_PREFIX FINITE CONSTRUCTION (09:26 CET)
+Reproducible exact script experiments/finite_prefix_coarse_screen.js,
+source 0ee69a39599d61deca5a8d05058a8dd546b261f1, executed and verified.
+Start Matolcsi seed A0 in Z_3^4 of size 6. Refine by k=2, with one
+special digit b=0^4. At stage n, choose coarse translation t_n in
+Z_3^4; translate A_n by 2^n t_n modulo q_n=3*2^n only in that
+special digit. Other 15 digits keep A_n. Native fiber switching and
+translation character phase identities justify spectrality.
+Persistent forbidden set: refine all prior forbidden cells in all 16
+digits, and add b=0 descendants of each current carrier site.
+The script verified exact disjointness with all forbidden cells:
+ n q_n  |A_n|    |F_n|
+ 0 3    6         0
+ 1 6    96        6
+ 2 12   1536      192
+ 3 24   24576     4608
+ 4 48   393216    98304
+Mass = 6/81 = 2/27 at every depth. B01 cost each step = at most
+(2/27)/16 = 1/216. All 4 earlier stages have a persistent omitted
+child for every occupied cell. For an explicit fixed schedule set
+q_n=3*2^n, r_n=holeMod_n=q_(n+1), deadline_n=n+1,
+floor=2/27, budget_n=1/216 for n<4 and a positive summable tail.
+The finite witness through N=4 uses final-stage holes with deadline 5
+(not tested past N=4). Any final-stage subcell can be recorded there.
+No claim of all-depth feasibility.
+
+EXHAUSTIVE OBSTRUCTION FOR THIS RESTRICTED MOVE FAMILY
+For each digit history, current coarse fiber = A0 + sum of selected
+moves; old forbidden fibers are its earlier translates before each
+switch. Persistence for all histories is equivalent to all nonempty
+subset sums of moves avoiding A0-A0. Compressed DFS over sorted
+multisets is exhaustive by commutativity; 50 allowed moves, 5831
+nodes, depths 0..4 counts 1,50,800,3480,1500; no depth 5.
+One optimal sequence: (1,1,0,0) twice; (1,0,2,1) twice.
+Thus this exact one-digit coarse-translation rule cannot prove B01.
+FiniteSeedCertificate.lean +137 lines, R1 bad import (no Lean run),
+R2 source c45dfab85e016dfc9249a9fcd277e075d6c65683.
+https://github.com/randogelist/test/actions/runs/51755110085
+Kernel decide seed cardinality, exact residue counts, mask zero,
+and finite four-move safety; R2 pending. Separate from finite script.
+
+NEW GENUINE FINITE COSSET-BREAKING SPECTRUM MOVE (P)
+Ordinary affine torus moves preserve the subgroup q0(Z/qZ)^d, so
+spectrum changes via shears/translates alone do not eliminate full
+seed cosets. If infinitely many stages retain any full such coset,
+periodization at q0 gives a positive constant, incompatible with
+all persistent holes. Given a fixed schedule, a finite deadline
+witness is found by taking a simultaneous open patch in the folded
+base cell whose finitely many coarse translates lie in prescribed
+holes, and maximizing those deadlines. This is paper pruning.
+Instead, let A6 be a 96-point spectral refinement in Z_6^4, and
+L6 its 96-frequency spectrum, L6'=L6+(1,0,0,0) mod 6.
+L6 and L6' are disjoint (verified exact finite calculation).
+Form d=5 carrier A6 x Z_6, and choose at each extra frequency y:
+   L_y=L6 for y=0,1,2; L_y=L6' for y=3,4,5.
+   Lambda = union_y L_y x {y}.
+Spectrality: same-y differences vanish by the base pair; different-y
+differences vanish by the full last-coordinate DFT sum. Both carrier
+and spectrum have 576 sites. The script confirms that NO chosen
+frequency has its +3 extra-axis partner in Lambda. Hence Lambda
+contains no full coset of 3(Z/6Z)^5. This is a true finite change
+of spectral coset type, unlike modular affine changes. The carrier
+still admits its old periodic spectrum: only the SELECTED spectrum
+has changed, not a proof of persistent holes. Next exploit this
+nonperiodic choice to switch carriers, then find iterated extensions.
+
+OPTIONAL LOW-FREQUENCY PRUNING (paper)
+If a rational torus box of sup-radius r>0 is omitted by folded
+occupancy w, normalized binomial bump
+ P_M=b_M^(-d)*prod_i cos(pi(x_i-c_i))^(2M),
+ b_M=4^(-M)*choose(2M,M), has unit mean and bounded Fourier support.
+Choose integer M such that (2M+1)^d*(1-4r^2)^M<1/2; all-nonzero
+Fourier moments in that box cannot vanish, since integral w P_M
+would be both mass(w) and <=mass(w)/2. Some nonzero frequency v
+must be absent from L-L, and for q>max|v_i| every unit multiple
+of v is also absent by cyclotomic conjugacy. Apply to a finite
+folded-hole certificate, as rejection test not sufficiency.
+
+FINITE SEED CERTIFICATE R2 NATIVE PASS (09:27 CET)
+Source c45dfab85e016dfc9249a9fcd277e075d6c65683.
+https://github.com/randogelist/test/actions/runs/51755110085/job/159996973179
+4011 build jobs, actual compiler exit0; six clean standard-axiom audits.
++137 Lean lines, 4216 NDS source plus four-line donor repair.
+NDS_seedA_card, NDS_seedL_card, NDS_seed_histogram, NDS_seed_mask_zero,
+NDS_seed_cyclotomic_pair, NDS_seed_four_move_safety.
+Kernel decide (no native_decide) certified exact 30 off-diagonal
+ternary residue histograms and every nonempty subset sum of the four
+coarse moves (two copies of each). Actual seed spectrality via prior
+cyclotomic receiver; finite move safety is native. The full finite
+prefix assembly of depth 4 is still the exact computational witness
+from the script, not a separately compiled PrefixGridFeasible term.
+All-depth feasibility remains unproved. Next target product Fourier
+slice realization and the resulting genuinely changed spectrum used
+for a subsequent carrier switch. No red signal.
+
+CROSS-BRANCH P-FUNCTIONAL / BKQRH / KGRH ATTACHMENT (09:35 CET)
+Inspected actual project donors, not identification with zeta inputs:
+ secondgen/PreLean/Spine/Admission/PFunctional.lean:
+ Secondgen.Admission.PFunctional_add_tangent / _smul_tangent;
+ PGram.lean: pFunctional_eq_gramPairing, exists_gp_riesz (positive
+ Gram construction on zeta features, not automatically our geometry);
+ secondgen/PreLean/FDSP_OSCULATING_P_FUNCTIONAL.md: higher jets.
+ BKQRH_OZI/BKQRH_ODD_ZETA_IRRATIONALITY/Spine/PrimePairs.lean:
+ BKQ.pairMoment_factor = exact weighted pair moment |single moment|^2;
+ PairCheck.lean: BKQ.checkPair_downward and cofinal_iff_separated.
+ Exact analogous grid identity: Gram defect sum over l!=l' of
+ |F_x(l-l')|^2 = sum_{v!=0} C_v(y)|F_x(v)|^2 >=0,
+ C_v(y)=sum_l y_l*y_(l-v). Off-diagonal spectrality iff zero for
+ Boolean frequency weights; positive Gram alone does not force zero.
+ attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/
+ AHVRPNT_KGRH_RR_Herglotz.lean: KGRHRRScaleHerglotz,
+ KGRRAllScaleRRHerglotz.rrSubexponential (conditional on actual
+ Herglotz fields). Finite normalized character moments are already
+ positive definite, but root growth does not enforce orthogonal bases.
+ BKQRH's cofinal factorial test is a model for cofinal feasible depth,
+ not a source of carrier masks. No direct implication from BKQRH or
+ KGRH conjectures asserted.
+
+P-FUNCTIONAL SWITCH R1 NATIVE PASS
+Source 58e1c52f34b58e981e0357fc289ab1856b4494fd.
+https://github.com/randogelist/test/actions/runs/51756102165/job/160000202069
+4012 jobs, actual compiler exit0, six clean standard-axiom audits.
++152 Lean lines. Weighted mask F_{l,l'}(x)=sum_a C(x_a)X^exponent.
+P(x,y)=C(y_l*y_l')F(x) in Q[X], with cyclotomic divisibility.
+Exact increment P(x+h,y+k)-P(x,y)=J1+J2+J3, with
+ J1=y_l*y_l'F(h)+(k_l*y_l'+y_l*k_l')F(x),
+ J2=(k_l*y_l'+y_l*k_l')F(h)+k_l*k_l'F(x),
+ J3=k_l*k_l'F(h), interpreting scalar factors as C-polynomials.
+NDS_gateCheck_iff: Boolean gate divisibility exactly equivalent
+ to original off-diagonal mask tests (cardinalities/bounds separate).
+NDS_gateCheck_discrete_update: new gates valid iff each exact summed
+ increment divisible, from old valid gates. No need to impose zero
+ first variation separately; cancellations between variations allowed.
+Fixed spectrum k=0 reduces to a linear finite P-functional kernel.
+The five literature CX premises in the remote capstone remain explicit
+ until individually internalized or bypassed. B_finite_prefix remains
+ a genuine open construction rather than a sixth literature result.
+
+ACTUAL DEPTH-TEN COMPRESSED PREFIX (09:35 CET)
+Reproducible exact script experiments/common_spectrum_packing.js,
+source b2d5d3a7e21b83ac59891b39092ebd5c0b1b295b. For fixed original
+ternary six-frequency spectrum, square character matrices give dual
+zero-difference graph. Exhaustive anchored 6-clique enumeration +
+translation gives 12 anchored and 162 distinct six-site carriers.
+110 disjoint from original seed. Coloring-bound maximum disjoint
+packing search: 27,710 branch nodes, maximum containing original seed
+11 mutually disjoint carriers; every carrier's actual 30 histogram
+rows checked (two of every residue) and all 66 sites distinct.
+Define q_n=3*2^n, A_n=union_b(2^n A_{s(b)}+b), where b ranges over
+[2^n]^4 and s(b) counts the n all-zero vector binary digits of b.
+For n<=10, s(b)<=10, so each A_s is in the packing. Native fiber
+switching gives spectrality with same lifted L at each stage. On
+next digit, only zero child switches A_s to A_{s+1}; other 15 keep
+A_s. Every old hole along a history corresponds to an earlier state
+and cannot reappear because all eleven packed A_i are disjoint.
+Mass 2/27, loss <=1/216 per edge. Depth 10 q=3072, retained
+6*16^10 = 6,597,069,766,656 sites, represented by counts not materialized.
+Fixed schedule uses budget 1/216 for first ten steps then summable tail.
+Improves four levels but NOT all-depth existence. Finite script and
+paper construction; no Lean verification of the full packing yet.
+
+B01 ARITHMETICAL STRENGTHENING: PAIRED SLICE TRANSPORT (09:44 CET)
+Paper derivation, exact finite screen below. Fix Q=2r, two disjoint
+base frequency sets L0,L1 in (Z/QZ)^d, |L0|=|L1|=m>0. Define
+  Lambda = union_{y even} (L0 x {y}) union_{y odd} (L1 x {y}),
+  E = union_{t=0}^{Q-1} (A_t x {t}) on the finite (d+1)-grid.
+Let F_t(v)=sum_{a in A_t} exp(2pi i a dot v/Q).
+Use F_W = F_t+F_(t+r), F_D = F_t-F_(t+r).
+Then the exact spectral orthogonality and cardinal balance of (E,Lambda)
+are EQUIVALENT to independent paired-slice constraints for each t<r:
+  (i) |A_t|+|A_(t+r)|=2m;
+  (ii) F_W(v)=0 for nonzero v in (L0-L0) union (L1-L1);
+  (iii) F_D(v)=0 for v in L0-L1 (and conjugate reverse differences).
+Derivation: the extra character at y-y' equals +1 on translation
+by r when y,y' have the same parity, and -1 for opposite parity.
+For same parity, y-y' runs over all even residues, so the r-point
+DFT of the sums vanishes at every frequency for l!=l'. For l=l',
+nonzero even moments vanish and cardinal total Qm forces every
+sum of counts 2m. Opposite parity gives a twisted r-point DFT of the
+differences; all odd moments vanish iff each paired difference does.
+The converse reassembles the same sums. This uses full finite DFT
+inversion and the actual arithmetic character masks. No positive
+continuous measure or analytic conjecture is invoked.
+Because L0 and L1 are disjoint, if r is odd then no frequency has its
+extra-coordinate +r partner: no full r(Z/QZ)^(d+1) coset in Lambda.
+At Q=6, use ternary base sets and their full two-digit refinements.
+The within/cross equations descend exactly to ternary masks: every
+base difference has some mixed-radix representative where the full
+binary digit factor is nonzero, and the factorization is exact.
+Unlike single-base same-spectrum switching, this allows in principle
+A_t and A_(t+r) to be nonspectral individually, with joint cancellations.
+Thus the concrete extension search should target pair sums beyond a
+sum of two individually common-spectral masks.
+
+EXACT BINARY CODE PRUNING (P-functional + BKQR difference structure)
+At q=3, encode weights W=1_A+1_B and D=1_A-1_B. Necessarily
+W mod 2 = D mod 2 = 1_S, S=A triangle B. T=A intersect B disjoint S,
+W=1_S+2*1_T. With total mass 12, |S|+2|T|=12.
+For every difference v in the union of within and cross differences,
+cyclotomic annihilation mod 2 forces counts of the three dot-product
+residues of S to agree mod 2 (two binary linear equations per v).
+Also |S| even. Thus S lies in a finite binary linear code on 81 sites.
+Compute a GF(2) kernel basis. Enumerate only nonzero codewords of
+weight <=12, rather than all pairs of subsets of 81 sites. For each S,
+ solve F_T(v)=-F_S(v)/2 at within differences (choose |T|=(12-|S|)/2);
+ solve signed mask on S at cross differences, via meet-in-middle.
+This exactly reconstructs all nonidentical paired slices for that
+coarse model. Integer representation of a ternary Fourier moment
+is (c0-c2,c1-c2); no floating-point evaluation.
+
+Verified script: experiments/paired_slice_code_screen.js, source
+025c4ba3a2afcb42bf94d3cb810cd884f9c024c7. Both screens rerun:
+  L1=L0+(1,0,0,0): dimension 24 binary code, all 2^24 codewords
+  examined via split enumerator; 81 weight-eight, 162 weight-twelve,
+  no other nonzero <=12. 243 sign-pass, 81 common-set matches,
+  162 ordered distinct slice pairs. All slices individually spectral;
+  none genuinely mixed/non-spectral. This entire specific paired
+  slice model therefore offers no such spectral-type break.
+  L1=[(0,1,1,0),(1,0,0,0),(0,0,2,1),(2,2,0,1),(1,2,1,2),(2,1,2,2)]
+  (a nontranslated alternative of the seed): dimension 24, 108
+  weight-twelve only, all sign-pass, zero same-spectrum sum matches.
+  Hence no nonidentical slice pairs for this specific alternative.
+  S=0 is identical slices and retains a common spectral structure.
+Additional screen in code-mode: for all 50 disjoint translations of
+L0, dimensions 12 (20 shifts) or 24 (30). For the 20 dimension-12
+codes, each has 27 weight-12 codewords and no lower positive weight;
+none passes actual same-sum mask. For all 162 common-spectrum carriers,
+50 disjoint shifted spectra, grouped Fourier parity signatures yield
+2430 pairs of distinct masks to repartition at combined size 12.
+All 4860 ordered splits are the original separately spectral slices.
+These are exact finite results scoped to the tested ternary model;
+no generalized impossibility or B01 claim. The translated example
+has genuine unequal slices, but the common underlying periodic
+spectrum survives. Need other q, other spectral seed, or different
+frequency splitting to generate a truly mixed slice pair.
+
+PACKING AMPLIFICATION / QUANTIFIER FIREWALL (paper)
+The size-11 common-spectrum carrier packing can be tensorized: in
+R^(4h), 11^h disjoint carriers A_{i1} x ... x A_{ih} share L^h,
+mass (2/27)^h. The count-state switching scheme gives finite depth
+11^h-1 (e.g. h=2: depth 120). A radix product can similarly amplify
+at fixed d=4, using restricted digit spectral pairs and complementary
+mixed-radix frequencies, with decreasing mass (2/27)^h. Neither is
+B_finite_prefix: dimension, seed modulus or positive mass floor
+must be uniform across depths. At fixed mass c>0 no more than 1/c
+pairwise disjoint carrier states fit in [0,1]^d. This shows why merely
+increasing packing depth cannot resolve arbitrary-depth feasibility.
+Next substantive target: genuinely mixed paired-slice solution of
+the exact rational W/D equations with within-class sums zero but
+individual masks not both spectral. Such a finite move is not itself
+an all-depth proof; then seek a persistent-hole extension invariant.
+Delta Lean lines +0 for this B-Tier strengthening round. No red signal.
+
+PUBLIC 1M+ LEAN INDEX CROSS-INFERENCE (09:48 CET)
+https://randogelion.xyz/research/index.html#million-line-endpoints
+The index is a 15 Dec snapshot (module binary and transitive source
+size, not a fresh theorem-specific axiom audit). Strongest relevant
+listed donors ranked by current B01 usefulness, not total lines:
+
+M01 DualGP -- strongest direct arithmetic-correction certificate.
+ AttackOnStokes.normalEquation_mass / packetScore_completion /
+ packetScore_optimum, module Spine.M04.DualGP. Listed compiled,
+ 1,278,003 projected lines. Actual source inspected on current branch.
+ The source theorem assumes (I+LL*)z=r and gives the exact completion
+ of the regularized residual objective at L*z. New B01 application:
+ convert cyclotomic remainder coefficients to integer matrix M, and
+ fix forbidden variables before defining free correction h. Required
+ residual Mh=r. Every such h satisfies the exact dual lower bound
+   ||h||_2^2 >= 2 <r,z> - ||M^T z||_2^2
+ for any rational row-vector z: expand ||h-M^T z||^2 >= 0.
+ For Boolean mask changes h_i in {-1,0,1}, squared norm is the exact
+ changed-site count. If the bound exceeds the permitted budget, the
+ prefix extension is impossible for that fixed choice of spectrum
+ and exclusions. Optimize rational z by exact normal-equation solve;
+ no rounding or assumed integrality. This rejects infeasible edits,
+ not proves integer feasibility. The regularized DualGP optimum
+ is an alternate exact bound on achievable correction score.
+
+M02 GGH finite cells -- constructive integer-block inverse pattern.
+ AttackOnStokes.GGH_FINITE_CELL_DECOMPOSITION_OF_ORTHOGONAL_CUTS,
+ GGH_FINITE_CELL_INVERSE, gghFiniteCausalNilpotent, listed compiled
+ 1,279,433 lines. Source Spine/M07/RegularRepresentation.lean inspected.
+ Their actual theorem requires finite causal cuts, diagonal norm <=1/2
+ and prefix advancement; it constructs a bounded real inverse.
+ For integer spectral matrix, seek an elimination partition whose
+ diagonal blocks are unimodular and whose remaining operator is
+ strictly triangular. Then nilpotent series inverse is integral:
+   M=D(I-H), H^s=0 => M^-1=(sum_{j<s}H^j)D^-1.
+ Must prove chosen integer blocks, right-hand-side compatibility and
+ Boolean sign/box constraints. Cannot transfer a real inverse directly.
+
+M03 NSE_NOH Fourier decomposition -- direct analytical CX replacement.
+ NSE_NOH.complexL2_zeroFirstSpectral_factorization, featured card;
+ proof explicitly invokes UnitAddTorus.hasSum_mFourier_series_L2.
+ NSE_NOH.n02_energy_join_finset, listed compiled; actual source
+ LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/
+ NSE_NOH_N02_Split.lean inspected. The latter is a vector coordinate
+ split, not parity-mask split. Archived FourierSpectral source not
+ found by current default-branch search; request pinned/cache source.
+ Use torus Fourier completeness to prove KM grid lift natively:
+ for f in L2(E_A), write f_a(t)=f((a+t)/q) on unit cube. If f is
+ orthogonal to l+qZ^d for every l in L, then each
+   g_l(t)=exp(-2pi i l dot t/q) sum_a exp(-2pi i l dot a/q)f_a(t)
+ has all integer Fourier coefficients zero. Torus completeness gives
+ g_l=0; invert the square finite DFT Gram matrix to get f_a=0.
+ This is a genuine proof route for removing CX_KM_gridLift, not an
+ arithmetic carrier generator. Also gives folded-periodicity no-go.
+
+M04 FDSN triad -- nontranslation pruning for proposed edits.
+ MethbokeAddon.FDSN.triadCorrelation_translation,
+ triad_phase_not_translation, public featured and compiled.
+ Exact source LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/
+ Material/MethbokeAddon/FDSN/Phase.lean inspected. For mask Fourier
+ coefficients, B_A(u,v)=F_A(u)F_A(v)conj(F_A(u+v)) is invariant
+ under spatial translation. Distinct exact ternary/cyclotomic B_A
+ certifies a nontranslation move, but does not force coset breaking
+ or spectrality; use alongside our P-functional and coset screens.
+
+M05 Emperor Fourier coordinate isomorphism / moment factorization.
+ Emperor.ANALYTICAL_EMPORER_IDENTITY (featured, 2,953,676 lines)
+ is a smooth solenoidal T3 Fourier representation with arithmetic
+ prime-product frequency indexing. PriorityBase/PR01/PR01.lean
+ inspected as receiver. Useful for coordinate reindexing / harmonic
+ reconstruction only, not for indicator-valued finite carrier masks.
+ LeanPaper.Section2LagrangeFunctional.theorem_2_5 (featured, 2,947,262)
+ exact rational Vandermonde/diagonal factorization supplies a pattern
+ for residue moment inversion. Need actual cyclotomic coefficients
+ rather than the zeta-pole moments. RHAnchor.norm_gramOperator_sub_id
+ and asymptotic Gram convergence can bound approximate frames, not
+ exact spectrality. Do not rank large line counts as proof strength.
+
+RECOMMENDATION: native dual correction budget certificate M01 plus
+integer block elimination M02 for D06; separately precompile torus
+Fourier completeness M03 to discharge KM. Use M04 only as finite
+rejection test. All B01 existence obligations unchanged.
+Delta Lean lines +0, no fresh CI in this index round.
+
+DUAL MASK BUDGET / TERNARY OVERLAP (09:54 CET) — NATIVE PASS
+DualMaskBudget.lean (+122 source lines), source registered at
+650f17a603d4e9f73d04273e9c0026bfb54b69bd.
+CI R1 https://github.com/randogelist/test/actions/runs/51758574037
+NDS_dual_mask_pairing exact finite transpose pairing;
+NDS_dualMask_lower rational arbitrary-dual squared correction bound;
+NDS_boolean_delta_energy exact changed-site cost;
+NDS_boolean_dual_obstruction and NDS_boolean_budget_of_rows
+specialize to actual indicator changes and specified target rows.
+ternaryMaskRow provides explicit residue 0/1 minus residue 2 rows.
+Native R1 PASS: 4013 jobs, exit 0. Six explicit theorem audits each
+[propext, Classical.choice, Quot.sound]. This is not a B01 proof.
+
+Exact reproducible computation experiments/ternary_overlap_screen.js:
+123 anchored DFS nodes, 12 anchored cliques, 162 translated carriers.
+All forward off-diagonal histograms verified. Number of carriers at
+deletion distance k=0,4,5,6 from the original A: 1,15,36,110.
+No distance 1,2,3. Minimum nontrivial symmetric difference is 8.
+A minimizing carrier is
+[(0,0,0,0),(1,0,0,0),(1,2,0,0),(1,0,2,0),(2,1,1,1),(1,0,0,2)].
+For a switch in one binary digit fiber, loss is 4/6 times the earlier
+total deletion bound: 4/6 * 1/216 = 1/324 per side. This lowers the
+local cost but is not persistent-hole continuation; future moves must
+respect every previous exclusion. No proof of a uniform infinite
+arithmetic carrier. GGH next: seek integral triangular pivot blocks.
+
+GGH INTEGRAL CAUSAL CORRECTION — NATIVE PASS (09:58 CET)
+IntegerCausalCorrection.lean +130 Lean lines.
+Source 276a531e050f7807ffea4d3ef9bdd89cda102ade.
+https://github.com/randogelist/test/actions/runs/51758986881/job/160009570478
+4014 jobs, exit 0; six audits only propext, Classical.choice, Quot.sound.
+For H strictly lower triangular over Z, u_0=0, u_(k+1)=b+H u_k.
+Coordinate i stabilizes once k>i. u_n=(I-H)^(-1)b, exact unique
+integer solution. NDS_ggh_iter_stable, NDS_ggh_solves,
+NDS_ggh_iter_agrees, NDS_ggh_unique, NDS_ggh_signed_pivot;
+NDS_ggh_boolean_completion_iff checks the unique solution is Boolean
+and satisfies arbitrary remaining exact constraints. No real inverse
+nor assumed integrality. Existence of suitable causal pivots is separate.
+
+ACTUAL FINITE CORRECTION: experiments/ternary_ggh_correction.js
+Computational certificate, not yet native verification of the full
+concrete row elimination. Fix two common occupied sites (0000,1000),
+fix old site (0100) to zero; outside A union B also zero. Seven free
+binary variables in order
+ (0010),(0001),(2222),(1200),(1020),(2111),(1002).
+31 exact rows: mass 6 and 2 ternary histogram differences per pair.
+Fraction-free exact elimination rank 7 with raw pivots
+ 1,1,-1,-1,3,9,9; all row contents divisible by their pivots.
+Permutation [0,1,2,6,5,4,3] gives normalized upper triangular rows:
+ 1 1 1 1 1 1 1 |  4
+ 0 1 1 0 0 1 1 |  2
+ 0 0 1 0 -1 0 1 | 0
+ 0 0 0 1 -2 -2 2 |  -1
+ 0 0 0 0 1 0 0 |  1
+ 0 0 0 0 0 1 -1 | 0
+ 0 0 0 0 0 0 1 |  1
+Reversing row and column order gives strict causal H. Unique Boolean
+solution in original order (0,0,0,1,1,1,1); all original rows
+verified exactly. Produces the minimizing 4-site replacement with
+mass unchanged, fixed hole, and per-side local deletion cost 1/324.
+This is one fully constructive finite repair, not arbitrary-depth
+B_finite_prefix. Next: native certify the row reduction and use the
+same arithmetic solver on multiple persistent holes.
+
+NATIVE TERNARY REPAIR CERTIFICATE (10:01 CET)
+TernaryRepairCertificate.lean +202 Lean lines.
+Source ef3e3f40b84eded1420c69c9717b4f53b5f4f058,
+https://github.com/randogelist/test/actions/runs/51759463929/job/160011112117.
+4015 jobs exit 0; six standard-axiom-only audits. NDS_repair_unique
+proves all 31 affine equations have exactly one INTEGER solution
+(0,0,0,1,1,1,1), even without Boolean hypotheses. Six independent
+spectral rows and mass suffice for uniqueness; all rows checked
+on the solution. NDS_repair_ggh verifies the reversed normalized
+causal system's native integer inverse. NDS_repair_cyclotomic_pair,
+NDS_repair_keeps_hole, NDS_repair_overlap certify actual new
+six-point spectral carrier, forbidden site, and intersection size two.
+
+DELAYED-HOLE CHAIN (10:04 CET) — NATIVE PASS
+DelayedHoleChain.lean +150 Lean lines, registered source
+9c2a98615b7bbe78dde1efcae584afb6c275ae36. R1 native PASS 4016 jobs,
+exit 0; six standard-axiom-only audits.
+https://github.com/randogelist/test/actions/runs/51759879091/job/160012429037
+Finite computational search of the 162 common-spectrum carriers
+(seed 20261225, 4000 trials) found 16 states, 15 switches. Each state
+is spectral; every erased coarse site never reenters. All states
+at distance >=4 are disjoint. Transition deletions:
+[4,4,4,4,4,4,4,5,4,4,4,4,5,4,4].
+68 sites ever occupied, 62 permanently erased by state 15.
+Only 6 of 81 occupied at each stage. Max coarse retention length 4.
+Compressed digit schedule: q_n=3*2^n; count all-zero binary-vector
+digits along a cell history. Use state A_s at count s. Each state
+shares L; recursion via NDS_gridCyclotomic_fiberSwitch gives actual
+spectrality for n+s<=15. q_15=98304, cardinal 6*16^15 =
+6917529027641081856. Mass = 2/27. Per-edge deletion cost <=5/1296
+(one selected binary fiber, at most 5 deleted coarse sites).
+Delayed hole: choose the subcell after four additional all-zero
+digit vectors. Its coarse state has increased by four and the
+original coarse point is absent, remains absent forever within the
+chain by disjointness for distances >=4. For n+4>15, deadlines lie
+outside tested prefix. This is a paper compressed hole schedule;
+native certificate targets finite base states and spectral lifting,
+not yet the full PrefixGridFeasible data. The all-depth condition,
+uniform positive mass floor and summable infinite loss remain open.
+
+NATIVE DELAYED-HOLE GEOMETRY (10:09 CET) — PASS
+DelayedHoleGeometry.lean +230 Lean lines. Source
+a8c7f022aed5436371140d4836ec6e12cb22ae3a.
+https://github.com/randogelist/test/actions/runs/51760457750/job/160014287927
+4017 jobs, exit 0. Six explicit audits use only the standard axioms
+(or a subset). NDS_delayLift_member_succ and ancestor_iff prove exact
+mixed-radix carrier membership after quotienting m binary digits,
+tracking all-zero vector digit count. NDS_delayLift_shift_disjoint
+proves disjointness for offsets >=4 within the 16-state chain.
+NDS_delayLift_descendant_excluded and NDS_delayLift_spatial_hole:
+if a in delayLift n s, the subcell binaryZeroDesc 4 a refines a
+at modulus q_(n+4); every actual carrier cell c at stage n+4+m
+is gridApart from this subcell whenever s+n+4+m<=15.
+Thus the actual spatial persistent-hole property through depth 15
+is now native, not just coarse-state arithmetic. Remaining finite
+prefix assembly: exact mass and common-core budget + dependent arrays.
+Infinite all-depth hole persistence not achieved; cyclic reuse of
+the same base spectrum cannot solve that, due to full coset obstruction.
+Next: variable-radix lift with summable budgets and fixed mass, then
+genuinely nonperiodic spectrum transition to address the sole open B01.
+
+GROWING-RADIX ALL-DEPTH NON-HOLE FIELDS (10:17 CET) — NATIVE PASS
+GrowingRadixBudget.lean +198 Lean lines. Source
+e94f443c006aa8d864aa81dc1572df50dc954e84.
+https://github.com/randogelist/test/actions/runs/51761519499/job/160017693535
+4018 jobs, exit 0; seven standard-axiom-only audits. k_n=2^(n+1),
+q_(n+1)=k_n*q_n. NDS_growLift_spectral holds at ALL depths with
+recycled coarse states modulo 16. NDS_growLift_mass constant 2/27,
+NDS_growModulus_cofinal, NDS_growLoss_le, NDS_growBudget_finite,
+NDS_growLoss_finite and NDS_grow_edge close all non-hole fields.
+Bound b_n=(2/27)*16^(-(n+1)), geometric total 2/405 (paper exact
+value; native finiteness proved). Cycling permits reentry; the
+fixed lifted spectrum has periodic cosets. Cannot turn this
+particular infinite tower into B01 by pretending the hole field
+is known. Need genuinely changing spectra and persistent holes.
+
+FURTHER TERNARY MIXED-SLICE SCREEN (computational)
+Fix L0 original ternary spectrum and W=A0 union B for each of the
+110 disjoint common-spectrum carriers B. Enumerate 2048 signed
+splits per union up to sign symmetry, exact ternary residue sums.
+For each split not already individually spectral for L0, check
+all possible cross-compatible L1 vertices, not just translations.
+No candidate set of six disjoint L1 vertices occurred in this
+restricted family (225280 sign tests). This motivates other seeds.
+
+BINARY PALEY MIXED SLICES (10:22 CET) — NATIVE PASS
+BinaryMixedPaley.lean +150 Lean lines, source
+1c4865a4b3028d406d18e9b2a145f7b5f55f8d13.
+https://github.com/randogelist/test/actions/runs/51762090682/job/160019535219
+4019 jobs exit 0, six standard-axiom-only audits (some fewer).
+Reproducible search experiments/binary_paley_mixed_search.js.
+Paley order-12 Hadamard matrix from F_11 gives binary rank-10 seed,
+A=[0,453,907,790,557,91,183,366,732,440,881,738],
+L0=[0,1,2,4,8,16,32,64,128,256,512,1023] in Z_2^10.
+Use disjoint translate A+245 (binary XOR), W union. Sign labels
+[+,+,+,-,-,-,+,+,+,-,+,+] on pairs; L1 disjoint from L0:
+[88,152,200,208,216,217,218,220,248,472,728,807].
+Combined actual S, spectrum SL encoded in BinaryMixedPaley.lean.
+NDS_paley_mixed_spectral proves exact 24x24 Walsh orthogonality,
+NDS_paley_mixed_slice_sizes certifies slice sizes 16 and 8,
+NDS_paley_spectral_split certifies disjoint projected spectra,
+NDS_paley_no_affine_label and _affine_witness_mem show no affine
+Boolean graph label can give the six checked carrier points.
+Thus genuinely mixed, unlike the restricted ternary screens.
+Mass 24/2048=3/256; 24 does not divide 2048. Actual joint spectral
+pair, not numerical approximation. Still invariant under translation
+by 245. The finite mixed-slice move alone does not remove every
+periodic coset from subsequent stages.
+Additional computational screen: for this witness's cross rows,
+split signed pair into even/odd components x=(D(a)+D(a+t))/2 and
+y=(D(a)-D(a+t))/2. Exact ternary-vector MITM over 12 coordinates
+finds even supports only empty/full and odd support only empty.
+No pair with both supports nonempty. 60000 deterministic random
+mixed-sign trials on other disjoint translations of the same
+12-point base likewise found no cross-compatible outsider for L1.
+Restricted searches, not a proof of general impossibility.
+Next: change the two-slice support or spectra to break the remaining
+translation symmetry and design a recursive spectrum transition.
+
+PALEY CARRIER/SPECTRUM TRADE RECTANGLE (10:28 CET) — NATIVE PASS
+PaleyTradeRectangle.lean +156 Lean lines, registered source
+b087a2c5d04723893a1b2da615f9cf26b243f089.
+https://github.com/randogelist/test/actions/runs/51762946655
+R1 native PASS 4020 jobs, exit 0; seven audits only the standard axioms.
+Relative to the exact BinaryMixedPaley arrays, replace A minus
+[0,453,1814,1581,1115,183] plus [73,575,772,1042,1189,1495].
+Replace L minus [0,8,256,512,1023,1176] plus
+[247,1127,1135,1391,1647,1936].
+Exact 576 entries per pair verified for all four pairs A/L,
+A'/L, A/L', A'/L'. Both new finite XOR stabilizers {0}.
+Each retains 18/24, and XOR-zero distinct quadruples drop 66→30
+on both sides (affine-invariant). NDS_rectangle_fiber_switch
+targets independent carrier-map choice and common spectrum choice.
+Exact common-core cardinal loss 6 times changed-fiber count.
+Not a proof that a cubical lift lacks full 2Z^11 cosets.
+
+Exact computational donor replay experiments/paley_rectangle_global_trade.js:
+defect masks across 2048 words per side: 24 of size 1 (old words),
+1584 of size 6, 440 of size 9. 264 six-site single-side trades in
+each direction, 23760 compatible rectangles. Group by deleted mask
+then exact clique orthogonality on additions. 100-step local chain
+found computationally using repeated six-site trades and adjacent
+four-way compatibility, 600 permanently erased sites. This is NOT a
+valid all-stage common-spectrum schedule: from step 4 onward its
+current spectrum need not work with all prior carriers.
+Stricter global search (same script, deterministic 20 trials) finds
+6 changes with permanent deletions on both sides and where each
+stage spectrum works with EVERY prior carrier. 36 previous sites
+removed without reentry. This latter search is the relevant condition
+for compressed variable carrier fibers; still only finite, and
+must verify actual hole deadlines and geometry. No B01 closure.
+
+AXIS-DEPENDENT EMPTY-INTERSECTION SPECTRA (10:38 CET) — NATIVE PASS
+AxisSpectrumFamily.lean +188 Lean lines, registered source
+e400a020a543c1f8f2518088efcc08e0691ce35c.
+CI R1 https://github.com/randogelist/test/actions/runs/51764249949
+R2 source 9ef69b8d99439ca48d2b9a568d21ad6be06c5ab3 native PASS,
+4021 jobs, exit 0; five audits only the three standard axioms.
+https://github.com/randogelist/test/actions/runs/51764563639/job/160027442563
+Exact computational witness replay:
+experiments/axis_spectrum_family_certificate.js.
+91 common six-site trade spectra for A,A'; found six spectra
+pairwise axis-compatible with empty total intersection. Axis w=245
+in binary code; transform frequencies by replacing bit 0 with
+parity(w & l), dual-transform carrier points by XOR (w xor 1) if
+their bit 0 is 1. Now every unequal-first-bit cross pair and every
+within-spectrum distinct pair gives a zero on either carrier.
+580 distinct required Walsh-zero differences. Stronger extra result:
+all 316 same-first-bit cross differences give identical Walsh
+coefficients on both carriers (verified computationally). This lets
+the carrier choice vary freely by digit, rather than only off axis.
+
+PROPOSED EXACT HIGH-DIGIT SPECTRUM LIFT (paper)
+On radix k, carrier is union k A_b+b with each A_b one of the same
+two base carriers. Spectrum is union 2u+L_(selector(u_0)), with six
+spectra chosen by the first high digit. Same selected spectrum:
+off-diagonal base differences cancel; equal base frequency and
+distinct high digits cancel by full DFT. Cross-spectrum with
+different base first bits: base coefficient zero on either carrier.
+Cross-spectrum with equal base first bits: common base coefficient
+is independent of b, and u_0 != v_0 implies first-digit DFT zero.
+Thus exact spectrality if the 316 equal coefficients are native.
+Surjective selector removes every full inherited 2Z^11 coset from
+the SELECTED spectrum by the empty intersection. For k=6R with six
+contiguous blocks of length R, any high-coordinate arithmetic
+progression of step m<=R meets all six blocks, so every selected
+full lattice coset of stride <=R is broken (paper geometry).
+Actual carrier may still admit old periodic spectra; no claim
+of persistent holes or B01. Need use new spectrum for fresh
+carrier modifications not restricted to old full-digit fibers.
+
+HIGH-DIGIT LIFT (10:47 CET) — NATIVE PASS
+AxisCrossEquality.lean +124 and AxisHighDigitLift.lean +238 lines.
+R1 source e7103eb64a250d1645e063507b8cd46c4b82e3b0, failed only
+locally reducing z=gridRoot 2 in the histogram evaluation lemma.
+R2 source 16c28ed5eb9423c17f280c8862cfe4b2cba57ee3 passed AxisCrossEquality
+with three clean audits, failed two phase tactics in AxisHighDigitLift.
+R3 source 589fc09fd8acb2440f60f829f13d437fcefc9950 native PASS,
+4023 jobs exit 0; four lift audits standard-axiom-only.
+https://github.com/randogelist/test/actions/runs/51765837104/job/160031522689
+NDS_axis_highdigit_spectral proves actual spectrality with free
+choices of the two carriers on all fine digits and six spectra
+based on the first high digit. NDS_axis_lift_omit_residue proves
+absence of every complete old low-residue class in selected lift.
+
+STRONGER OBSTRUCTION / UNEQUAL FIBERS (10:49 CET, paper + computation)
+Empty intersection of several spectra is not enough: if the selected
+high-digit spectra are pairwise intersecting, every pure high-digit
+difference 2w is still in the spectrum difference set. Orthogonality
+then forces folded carrier occupancy constant. Must find missing
+pure high-digit differences, not just missing full selected cosets.
+
+Found two disjoint compatible spectra L and M=L XOR 97 (in the
+axis-normalized coordinates), and a genuine unequal-mass pair X,Y
+of actual coarse masks of sizes 16,32. X,Y split the union of
+axis-normalized A0 with its disjoint XOR-8 translate; both X,Y
+are invariant under XOR-1 (first coordinate), so every odd first-bit
+Walsh difference vanishes individually. At required even differences:
+within either L or M, F_X+F_Y=0 off diagonal; cross L/M, F_X-F_Y=0.
+Exact checks 1152 zero / 528 within-sum / 288 cross-difference
+ordered tests; compress to 128,66,67 distinct differences.
+Proof search: mod-101 row rank screens 480 of 957 even disjoint
+translations for possible nonzero signed mass; first exact MITM
+candidate t=8 succeeds. This rank screen only prioritizes candidates,
+the resulting Boolean witness is checked in exact integers.
+Replay actual arrays and all conditions:
+experiments/axis_unequal_mass_certificate.js (commit f48b59387...).
+At q=4 choose X or Y according to spatial first low digit b0
+and choose L or M according to first high frequency digit u0.
+Other digits full. Mixed-radix phase factoring:
+- low first bit differs: inner zero on both X,Y;
+- low first bit equal, high first digit same: F_X+F_Y, zero if
+  low freqs differ; if low freqs equal, remaining digit DFT cancels;
+- low first bit equal, high first digit differs: F_X-F_Y=0 by cross.
+Cardinal = 24*2^11 = 49152, density =3/256 as before.
+Folded occupancy is no longer constant: 16 or 32 coarse points
+over fine first digits. Selected spectrum has missing pure high
+differences with odd high first-axis shift, since L and M disjoint.
+This directly breaks the stronger folded-occupancy obstruction
+for the finite transition, not just absence of one selected coset.
+Not yet native spectral lift; next certify this exact unequal
+transition and find recurrence preserving earlier holes.
+
+UNEQUAL CARRIER LIFT (10:56 CET) — NATIVE PASS
+UnequalAxisCertificate.lean +168 and UnequalAxisLift.lean +266 lines.
+R1 source 6c8c0ca13d96af2a2c2acd503ad0c659bb273e1b,
+https://github.com/randogelist/test/actions/runs/51766385314
+R3 data module PASS (six standard axiom audits); R5 source
+a78ec95b5523261daca85ef5ab7aad27b46fd609 native PASS, 4025 jobs,
+exit 0; six lift audits standard-axiom-only.
+https://github.com/randogelist/test/actions/runs/51767379307/job/160036515266
+Data masks compress 1968 ordered tests to
+261 unique Walsh differences. NDS_unequal_lift_spectral proves
+actual 49152-site q=4 carrier and spectrum. NDS_unequal_old_axis_nonzero
+proves exact Fourier entry -16384 from the 16/32 imbalance.
+NDS_unequal_no_old_pair and NDS_unequal_no_full_old_coset prove
+carrier-level exclusion for ANY spectrum, not just selected one.
+
+LOCALIZATION ROUTE (paper, next)
+The same unequal pair can be switched on one spatial paired-digit
+fiber while all other pairs use baseline A0,A0. Baseline A0 is
+axis-invariant, admits L and M (M=L XOR 97), so shares odd-axis
+zeros and within-pair sum zero; the cross difference is trivially
+zero. Thus spatial paired-digit choice can be localized in each
+tail, yet each pair retains total cardinal 48. At q=4, baseline
+A0 full refinement vs modified X/Y pair retains 24/48 sites
+(8 of X's 16 and 16 of Y's 32 from A0), loss 24 cells per changed
+pair on each side. Localized old pure high-axis Fourier residual
+is -16 (one pair), still excludes the difference from all possible
+spectra. General even radix k=2h: spatial first digit r paired
+with r+h; high first-digit parity chooses L/M. Difference of
+pair phases = (-1)^(u_0-v_0) for equal low first bits. With both
+mask options, within same high parity combined count is 48;
+cross parity difference zero. Full tail and h-point DFT then
+gives spectrality while exact loss per designated pair is
+24/(2k)^11. Need native arbitrary-even-radix version and recurrence
+that preserves earlier holes. Finite level, not full B01.
+
+LOCALIZED UNEQUAL REPAIR — NATIVE PASS (11:16 CET)
+LocalizedUnequalRepair.lean +312 Lean lines. Source
+9a103ad10df6a3e75060c7795289f7d0aae83854.
+https://github.com/randogelist/test/actions/runs/51768889622/job/160041353572
+4026 jobs exit 0; four standard-only axiom audits.
+NDS_localized_spectral: independently choose baseline 24/24 or
+edited 16/32 in each of 1024 paired tail fibers; same exact q=4
+spectrum, cardinal 49152, mass 3/256.
+NDS_localized_common_card: common cardinal =49152-24*s, where
+s is number of selected paired tail fibers, both-side loss exactly
+24*s fine cells. NDS_localized_axis_defect: pure old high-axis
+Fourier entry -16*s; for s>0 this breaks old residue cosets for
+any spectrum of the actual carrier. A single edit costs 1/2048 of
+the mass. The common-core bound is actual integer geometry.
+Paired quotient computational search: 264 six-site alternatives
+for the fixed two projected common spectra. 200 give the same
+8/16 quotient slice sizes, 64 give 12/12. Beam 12 rounds, 331
+expanded and 85676 distinct states seen, no slice smaller than 8.
+Restricted search only, not a proof of impossibility.
+Alternative fixed dimension 12 empty/double template (paper +
+integer computation): A0 embeds in bit11=0, X empty, Y=A0 union
+(A0 XOR 2048); L0 same base spectrum, L1=L0 XOR 2048.
+1968 paired Walsh integer tests pass, including baseline odd-axis
+and within-sum zeros. Whole mass 3/512; q4 carrier 98304 sites.
+A localized zero/double pair creates a completely empty folded
+fine subcell at cost 24/4^12 per changed pair. This needs general
+paired-axis native lemma, then a recurrence preserving old holes.
+Neither finite localization nor this one-use template is B01.
+
+EMPTY-DOUBLE EXTENSION CRITERION (11:21 CET, B-TIER PAPER)
+See EMPTY_DOUBLE_EXTENSION_B-TIER.txt (detailed proof and exact
+finite data) and experiments/empty_double_extension_certificate.js.
+For ANY even q and even radix k=2h, pair spatial first digits
+r and r+h; high frequency first digit parity selects L0/L1.
+The general zero/sum/difference mask conditions prove exact
+spectrality for any subset of edited digit pairs. In an empty-double
+pair X=empty, Y=A disjoint-union(A+t), with forbidden register F,
+the local reserve problem reduces to a concrete modular system:
+  M t = (q/2)*1 mod q,    t notin (A-A) union (F-A),
+where M rows are cross-spectrum differences with nonzero base
+Fourier coefficient (and equal axis first coordinate). The
+first-coordinate-unequal cross differences must already vanish.
+Every old cell gains an actual subcell hole if one pair is edited;
+F^+ = full-refinement(F) union {k*a+b_* : a in A}, where b_*
+is the designated empty digit. Both losses exactly m/Q^d per
+edited pair, mass m/q^d fixed, old pure-axis Fourier defect -2m*s
+times one unit phase when edited r's coincide.
+If the template can regenerate in the reachable states at one
+fixed d, choose k_n large to force summable losses and get B01.
+This is the remaining exact local extension target, not a proof
+of template regeneration.
+Initial d12 q2 template: m=24, reserve t=e_11, X=empty, Y48;
+1968 exact ordered Walsh tests passed. At radix2 mass3/512,
+98304 sites, one edit costs24/4^12 and introduces a hole in
+every old carrier cell. The reserve bit is consumed on that
+pair; cannot simply repeat with no new reserve.
+Restricted d11 screen: 5742 (six L0 times 957 even disjoint t)
+trials of shared-spectrum reserve extension, maximum additional
+compatible frequency count ZERO. No general impossibility claim.
+New B-tier derivation +0 Lean lines. No full-closure signal.

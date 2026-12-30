@@ -120,7 +120,7 @@ theorem cs03_rectangle_independent (K : Type u) [Field K] [Algebra K ℂ] [Count
       | succ j => simpa using htU j
     · have hComp := hJoint.comp (cs03_blockSplit n) (cs03_blockSplit_injective n)
       have hEq : (fun a : Fin (n+1) × DirichletLIndex =>
-          F ((Fin.cons x t) a.1).val a.2) =
+          F ((Fin.cons (α := fun _ => Q) x t) a.1).val a.2) =
           (Sum.elim (F x.val) g) ∘ cs03_blockSplit n := by
         funext a
         rcases a with ⟨j, i⟩

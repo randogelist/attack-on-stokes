@@ -1,0 +1,365 @@
+FOUR-PHASE SPECTRAL EXTENSION — B-TIER
+2026-12-25
+Status: exact necessary constraints, explicit candidate frequency array
+and 48-row orthogonality certificate. Full 96-point existence OPEN.
+
+1. Quadratic receiver beyond divisibility
+For a spectral extension (C,R) of U containing 0 and spanning F2^d,
+with W_U divisible by g, define c_z=W_U(z)/g on z in x+C.
+The mod-4 proof in EMPTY_DOUBLE_REGENERATION_B-TIER forces
+all coordinate first moments sum_z c_z z_i to be even. In addition
+sum_z c_z=|C|/g. Using the Boolean expansion modulo 8,
+ (-1)^(v dot z)=1-2 sum_i v_i z_i
+                 +4 sum_(i<j) v_i v_j z_i z_j mod8.
+Therefore the quadratic Boolean polynomial
+ P(v)=sum_i v_i (sum_z c_z z_i)/2
+      -sum_(i<j) v_i v_j sum_z c_z z_i z_j mod2
+satisfies
+ P|_U=0, P|_(R\U)= |C|/(4g) mod2.
+For our U: m=24, g=8, |C|=96, the second value is 1.
+For each of four disjoint native 24-spectra U_i (each Fourier
+divisible by 8 and spanning affinely), after dephasing at an
+element of U_i we require an affine quadratic P_i with value
+0 on U_i and 1 on all three other U_j.
+This is a finite 67-variable GF(2) linear system for each i.
+
+2. No four translates of one 24-spectrum
+If R=U+T with four disjoint copies, translate T to contain 0.
+Let H=span T, rank at most 3. If rank=2, T=H, so orthogonality
+of R and finite Fourier inversion along H forces each of the
+four spatial H-annihilator slices to be spectral for U with
+24 sites. Such slices have affine dimension at most 9, impossible
+by 24-order rank rigidity.
+If rank=3, T={0,t1,t2,t3} independent, T-T consists of every
+H element except t1+t2+t3. For each nonzero difference d of U,
+W_C(d+h)=0 for all h in T-T. Along H, inverse Walsh transform
+shows the eight spatial slice coefficients at d are proportional
+to the sign of the missing Walsh character. At d=0 the same
+calculation gives slice sizes 12 plus/minus a common scalar.
+Union any two slices with opposite signs: cardinal 24 and
+all U difference coefficients zero. That union lies in an
+affine space of dimension at most (11-3)+1=9, again impossible.
+Therefore at least one of the four spectra must be a genuine
+nontranslate of U or the four-phase strategy must vary carrier form.
+
+3. Exact positive frequency certificate from native cross spectra
+Let U0=axisSpectrumCode 0 and U2=axisSpectrumCode 2.
+Take four disjoint 24-sets
+  R0=U0,
+  R1=U0 XOR 312,
+  R2=U0 XOR 426,
+  R3=U2 XOR 528.
+All share native projected axisCarrier(0) as a spectrum donor
+by character translation. The four affine quadratic separators
+(in bit order constant, 11 linear coefficients, then 55 pairs
+i<j in lexicographic order) are explicitly:
+  20532691629663300072
+  98573451639843192833
+  18158936281487245313
+  54210157840036302881.
+The combined 96 column set passes all 384 separator value tests.
+A deterministic search over nullspace forms found 112 mutually
+disjoint nontranslate configurations passing all four quadratic
+systems at trial 105; they are frequency candidates only.
+For the first R, the 1037 nonzero differences generate the
+actual row compatibility graph on F2^11: x~y iff W_R(x+y)=0.
+The exact search yielded 48 mutually orthogonal distinct rows,
+listed in experiments/four_phase_quadratic_certificate.js.
+The 48x96 sign matrix is a partial Hadamard matrix of row norm
+squared 96; all 1128 distinct row inner products are zero.
+That particular 48-set is maximal under adding one row, and
+has no compatible translate that completes it. This is not
+a bound on the largest possible clique, and 48 is NOT a
+spectral pair with the 96 frequencies.
+
+4. Direct finite carrier target and further restrictions
+It suffices to find a 96-clique in this graph or another of the
+quadratic-compatible candidate frequency graphs. This is exactly
+a 2048-site Boolean Walsh system, not an asymptotic approximation.
+A restricted meet-in-the-middle search for an exact union of
+four disjoint translated native A0/A1 donors, with A0 held
+as the first donor, tested 3724 possible added translates and
+6932226 unordered pairs. Two independent 32-bit additive
+projections of the required zero Fourier vector yielded zero
+matching triple candidates. Since every exact solution would
+match both projections, the restricted negative result is exact.
+It says nothing about non-union carrier shapes.
+
+An additional useful exact restriction: a full affine 32-flat
+cannot occur inside a spectral 96-point C. Its 32 orthogonal
+rows force the spectrum projections onto the dual of the flat
+to have multiplicity 3 each. Any exterior row orthogonal to
+all full-flat rows would force character sums over these fibers
+to vanish, impossible for an odd number of signs. Thus a candidate
+may use near-flats but cannot simply union three flat carriers.
+
+5. Attachment to the physical hole repair
+If a 96-point C with spectrum R0 union R1 union R2 union R3 is
+found, embed C in last coarse bit 1 and refine it fully to
+a modulus-four Y. The existing modulus-four repaired carrier B
+has four spectra induced by R_i (high-head parity determines
+last low bit). Across projected first-axis unequal frequencies
+the B coefficients vanish by its exact Fourier factor;
+within Y all four spectra form the single doubled-again spectrum.
+The four-phase receiver can use(0,0,0,Y) in one selected block,
+keeping B in unchanged blocks, to register another permanent
+hole while preserving mass. This is a sufficient one-step
+construction. Further regeneration and the all-depth arithmetic
+remain open. No new native PASS claimed by this document.
+
+Delta Lean lines: +0 for this paper and search round.
+
+6. Stronger translate pruning and a smaller slice construction
+For a 96-point spectral pair (C,R), R cannot contain THREE
+distinct translates U,U+g,U+h of the 24-frequency seed.
+Indeed T-T={0,g,h,g+h} is the full two-dimensional subgroup.
+Then for every nonzero d in U-U, W_C(d+k)=0 for all k in this
+subgroup, and W_C(k)=0 for k!=0. Fourier inversion on the four
+spatial slices gives cardinal 24 and orthogonality of U in every
+slice. Their affine ambient dimension is 9; rank rigidity
+contradicts this. Thus the first frequency candidate in section 3
+is eliminated by this stronger filter (its partial 48-row
+certificate remains valid).
+
+Among the 112 four-quadratic-compatible configurations recorded
+from trial 105, 64 contain three translates of U0 or U2 and are
+eliminated. The surviving 48 consist of two U-type and two V-type
+spectra, V a shift of U2, of the form
+  R=U union (U+g) union V union (V+h), g,h distinct.
+If g=h, Fourier inversion splits C into two size-48
+spectral carriers for U union V in a hyperplane. Projected U
+still spans that group and its Walsh coefficients are divisible
+by 8, violating the universal extension divisibility.
+All 48 surviving configurations have distinct g,h. For example:
+  U=U0, g=312, V=U2+426, h=954.
+A search of 336 short tabu trajectories, 168000 steps in total,
+over all 112 candidates found no clique larger than 48;
+this is a heuristic negative, not an upper bound.
+
+For the surviving 2+2 configuration, partition C into four
+affine 512-site slices C_ab by g dot x=a and h dot x=b.
+Orthogonality of all cross U/V pairs and their shifts gives
+zero cross Fourier coefficients on EACH slice, because R-R
+contains d+span(g,h) for every d in U-V, and the 4-point
+Fourier inversion applies. Each fixed-a union of two slices
+has 48 sites and contains U as an orthogonal family; each
+fixed-b union has 48 sites and contains V as an orthogonal family.
+Let A_ab and B_ab be the evaluation matrices of U,V on C_ab.
+Then A_ab^T B_ab=0; the fixed-a sum of A_ab^T A_ab is 48 I24
+and the fixed-b sum of B_ab^T B_ab is 48 I24.
+The two rank inequalities in each fixed union give
+ sum rank(A_ab)>=48 and sum rank(B_ab)>=48.
+Within a slice their column ranges are orthogonal, so
+ rank(A_ab)+rank(B_ab)<=|C_ab|. Summing forces equality everywhere.
+Since the two complementary positive Gram matrices in a fixed
+union sum to 48 I and their ranks sum to 24, each is 48 times
+an orthogonal projector. (Diagonalize the first matrix;
+an eigenvalue strictly between 0 and 48 would contribute to
+both ranks.) Consequently
+ A_ab A_ab^T+B_ab B_ab^T=48 I_|C_ab|,
+ rank(A_ab)=rank(B_ab)=|C_ab|/2
+by trace, as both evaluation matrices have diagonal row norm 24.
+This provides exact smaller slice targets:
+ - choose four even-cardinality sets in dimension 9,
+ - each with orthogonal rows for projected U union V (48 columns),
+   with cross-column zero and each of the two rank fractions;
+ - each fixed-a pair yields the U tight frame 48 I;
+   each fixed-b pair yields the V tight frame 48 I.
+These equations suffice for all 96 spectrum columns to be
+orthogonal by inverse 4-point Fourier expansion. Cardinalities
+sum 96. This is a genuine constructive reduction to 512-site
+slice problems plus pair assembly, instead of a 2048-site clique.
+All 48 remaining configurations have 48 distinct projected
+U/V frequencies on the 9-dimensional quotient; their distinct
+cross difference counts range 188 to 228 (exact enumeration).
+Full slice existence is OPEN. Pursue the slice frame construction,
+not the already excluded triple-translate candidate.
+
+Delta Lean lines: +0 for this paper round.
+
+7. The slice Gram modular contradiction (eliminates the remaining 48)
+The small-slice receiver of section 6 also admits a new exact
+obstruction. Let X=C_ab be any nonempty slice and x in X.
+Use the row Gram identity from section 6 and the cross orthogonality:
+  A A^T A=48 A, A A^T B=0.
+Put c_y=W_U(x+y)/8 for y in X; these are integers by the
+native Walsh divisibility. For every u in U,
+   sum_(y in X) c_y (-1)^(u dot(x+y))=48/8=6,
+and for every v in V the same sum is zero.
+U contains zero (or dephase it first), so sum c_y=6.
+Reducing the first identity modulo 4 forces
+ XOR_(y with c_y odd)(x+y)=0,
+because U spans the ambient group. Then EVERY Walsh frequency
+has the weighted sum congruent 6=2 mod4, in contradiction to
+the zero for v in V. This is the same modular operator used
+at the seed level, now applied to the slice projector.
+Therefore no nonempty slice exists for ANY 96-site solution of
+the paired-translate 2+2 architecture. All 48 remaining
+candidate frequency configurations from trial 105 are eliminated
+on paper, independently of the heuristic clique search.
+The construction must use at least three genuinely distinct
+translation classes of 24-spectra (pattern 2+1+1 or 1+1+1+1)
+or abandon the translated-frequency family / full-refinement form.
+This does NOT eliminate the general four-phase architecture;
+the modular receiver still allows 96. Next screen must enforce
+this stronger diversity constraint before any carrier search.
+Delta Lean lines: +0. No native PASS or full-closure claim.
+
+8. Eliminate even one repeated translation class at size 96
+Suppose a 96-column spectrum contains U and U+g and any v outside
+their union. Divide C into the two g·x=0,1 slices. Cross-frequency
+orthogonality at g gives each size 48. Adding/subtracting the
+U/U+g equations shows U remains an orthogonal family on each
+slice. Orthogonality of v against BOTH U and U+g similarly shows
+v is orthogonal to U on every slice. Project U to that slice's
+dual (translation of the affine slice does not affect zeros).
+Projected U spans and its Fourier coefficients remain divisible
+by 8, since these are just W_U restricted to g-annihilator.
+The extension divisibility theorem does not require the extended
+orthogonal family to be a complete basis; even one additional
+orthogonal character is enough. Thus 32 must divide 48,
+contradiction. Consequently at size 96 all FOUR U_i must be
+genuinely inequivalent under translation.
+The broader random quadratic search found 384 configurations
+with three classes at iteration 14674; all are eliminated by
+this simpler proof. It subsumes both triple and 2+2 exclusions.
+
+9. A completely distinct four-spectrum family and autocorrelation test
+Conditioning the random quadratic search on U0=0 and one
+translated native spectrum=1 produced the first four-distinct
+candidate at trial 4854:
+ U0, U2 XOR 1228, U3 XOR 172, U5 XOR 456.
+Every pair is genuinely inequivalent under translation; all
+four quadratic tests pass. Expanding that same quadratic form
+gives 192 four-distinct candidate configurations (three shifted
+types U2,U3,U5; eight available shifts each, disjointness and
+quadratic requirements retained). The candidate spectrum has
+1340 nonzero differences. A two-minute binary MILP attempt did
+not produce a feasible solution; alternating Fourier projection
+also did not produce zero residual. Neither fact is a proof.
+
+Exact integer autocorrelation provides a stronger constructive
+screen applicable BEFORE any expensive carrier search:
+ for any genuine 96-point C let f(z)=#{(x,y) in C^2:x+y=z}.
+ Then f(0)=96, sum_z f(z)=96^2,
+ f(z)=0 for z!=0 if W_R(z)!=0,
+ and W_f(d)=|W_C(d)|^2=0 for every nonzero d in R-R.
+ Eliminate f(0), retaining the integer variables f(z) only at
+ nonzero zeros of W_R. All remaining equations have coefficients
+ +/-1. Reduce modulo 5 and perform exact Gaussian elimination.
+ An inconsistent residual row is a mathematically sufficient
+ obstruction to an INTEGER autocorrelation and hence any actual C.
+ No assumption of positivity or integrality in the numerical solver
+ is needed; here every arithmetic operation is exact modulo 5.
+
+For the first four-distinct candidate, 1180 variables, 1341
+equations and rank 1081 over F5 give inconsistency.
+The batch of all 192 disjoint, four-distinct, quadratic-compatible
+configurations from this separator likewise gives 192/192
+inconsistent systems; wall time 37.7 seconds on six cloud processes.
+Replay experiments/four_distinct_autocorrelation_screen.py.
+This excludes precisely that finite family, not all other separators,
+all native spectra, or all possible 96-frequency sets.
+The next search should place this mod-5 autocorrelation screen
+immediately after the cheaper disjointness and quadratic checks,
+or explore a truly different non-full-refinement transition.
+No full B01 closure. Delta Lean lines: +0 for this paper round.
+
+
+10. General difference-set obstruction and fresh four-class screen
+Let D=(R XOR R) minus {0}. For a 24-point donor U subset R
+with full affine span and Walsh coefficients divisible by 8,
+reject R whenever there are g!=0 and v in R\U such that
+  g XOR (U XOR U) subset D,
+  g XOR v XOR U subset D.
+Both tests require nonzero differences. This generalizes the
+repeated-translate obstruction to spectra without repeated
+translation classes. Split C into two slices g dot x=0,1.
+Each has size 48 because g belongs to D. Fourier two-point
+inversion shows that on each slice X the U columns have Gram
+48 I and the v column is orthogonal to them. Dephase U so
+that it contains zero. For fixed x in X put c_y=W_U(x XOR y)/8.
+The resulting row identities give sum c_y=6 and
+  sum_y c_y chi_u(x XOR y)=6 for u in U,
+  sum_y c_y chi_v(x XOR y)=0.
+Reducing modulo 4 forces XOR of (x XOR y) for odd c_y to
+vanish by spanning. Hence the v sum equals 6 modulo 4, a
+contradiction. The needed differences are unchanged by dephasing.
+
+Example U0, U1 XOR 731, U2 XOR 1459, U3 XOR 787 passes the
+quadratic screens but fails this test for donor U0, g=362,
+v=731. Thus even distinct translation classes can be rejected
+without a carrier search.
+
+A new candidate with four distinct translation classes:
+  U1, U2 XOR 530, U3 XOR 1789, U4 XOR 281.
+Its separator masks (constant, 11 linear coefficients, then
+55 lexicographic quadratic pairs) are
+  91395923147236716680, 38361546819273113729,
+  126844682703251994633, 23303689770895361.
+The candidate satisfies the four quadratic separators and
+survives the two-slice difference screen for the four
+designated donors. It has 1517 nonzero differences and
+1083 nonzero Walsh zeros. However, the exact autocorrelation
+matrix over F5 has 1518 equations, 1083 variables, rank 1083
+and an inconsistent augmented column. Thus this candidate
+also cannot have any 96-point spectral carrier. The additional
+candidate is included in experiments/four_distinct_autocorrelation_screen.py.
+A 32-row orthogonal partial matrix is insufficient to fix this.
+
+No general impossibility or B01 closure follows. Eliminate
+these candidate spectra before further proof search; investigate
+a different non-full-refinement transition or other four-class
+frequency families. Delta Lean lines: +0. No new native PASS.
+
+
+11. Normalized indicator: independent mod-three obstruction
+Let D0=R XOR R, including 0, and let S consist of 0 together
+with all nonzero zeros of W_R. Translate a proposed 96-point
+carrier to contain 0. Row orthogonality forces C subset S.
+The indicator c:C in {0,1} therefore has c(0)=1 and
+  sum_(x in S) c(x) chi_d(x)=0 mod 3 for all d in D0.
+The zero frequency equation is included because 96=0 mod 3.
+Unlike the mod-five autocorrelation screen, this normalization
+gives a nonzero RHS at the prime 3, even though 3 divides 96.
+Eliminate c(0) and put RHS=-1 for every row.
+
+A standalone packed BigInt F3 replay in
+experiments/four_distinct_indicator_screen.js independently
+rejected all 193 earlier candidates and these three more:
+  U1, U2 XOR 463, U3 XOR 1169, U5 XOR 2016;
+  U1, U3 XOR 884, U4 XOR 1712, U5 XOR 1180;
+  U2, U3 XOR 323, U4 XOR 197, U5 XOR 672.
+Result: 196/196 inconsistent systems. Replay took 71.534 s
+in one JavaScript process (not a Lean compilation estimate).
+The script also verifies a two-mask contradiction certificate
+for the first new rejection by 719 signed Walsh coefficients
+on each of the 1091 sites of S, with 1485 possible differences.
+This is a fixed finite sample, not the entire candidate family.
+
+For any consistent system with affine dimension k, choose k
+free indicator coordinates. There are at most 2^k binary
+solutions, since the free-coordinate projection is injective.
+A full carrier gives 96/|H| distinct normalized translates,
+where H is its spatial translation stabilizer, an elementary
+2-group. For h in H nonzero, W_R(h)=0 by row orthogonality.
+Fourier inversion on H gives equally many spectrum frequencies
+in each restriction class. Each such class descends to an
+orthogonal spectrum for the quotient spatial carrier C/H.
+Since |H| divides 96, quotient sizes 3 and 6 are impossible
+by the sign Hadamard order condition. Size 12 is impossible
+here too: |H|=8 would leave ambient binary dimension 8,
+whereas the normalized binary core of a 12x12 Hadamard matrix
+has determinant of absolute value 12^6/2^11=2*3^6 and hence
+rank at least 10 over F2 (corank at most 1). Thus |H|<=4,
+and there must be at least 24 distinct normalized translates.
+Consequently k<5 rules out a full carrier.
+For a modest k>=5 one can enumerate 2^k binary assignments
+on free coordinates, solve for pivot coordinates, discard
+nonbinary solutions, then check exact cardinality 96 and
+integer Fourier zeros on D0 minus {0}. Any passing solution
+gives an actual carrier, with no need for a clique search.
+The replay currently performs the inconsistency screen;
+the binary enumeration is a proposed constructive next step.
+No survivor found in these 196 cases, no B01 closure.
+Delta Lean lines: +0. No native PASS.

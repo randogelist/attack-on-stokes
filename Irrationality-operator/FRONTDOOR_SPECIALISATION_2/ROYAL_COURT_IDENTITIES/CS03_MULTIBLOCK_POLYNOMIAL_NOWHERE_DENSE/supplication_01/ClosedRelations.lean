@@ -22,14 +22,28 @@ theorem cs03_block_eval_continuous (K : Type u) [Field K] [Algebra K ℂ]
     (motive := fun p : MvPolynomial (Fin n × DirichletLIndex) K =>
       Continuous (rcBlockEval K F (Q := Q) p)) p ?_ ?_ ?_
   · intro a
-    simpa [rcBlockEval] using
-      (continuous_const : Continuous (fun _ : Fin n → Q => algebraMap K ℂ a))
+    have he : rcBlockEval K F (Q := Q) (MvPolynomial.C (σ := Fin n × DirichletLIndex) a) =
+        (fun _ : Fin n → Q => algebraMap K ℂ a) := by
+      funext t
+      simp [rcBlockEval]
+    rw [he]
+    exact continuous_const
   · intro p q hp hq
-    simpa only [rcBlockEval, map_add] using hp.add hq
+    have he : rcBlockEval K F (Q := Q) (p + q) =
+        (fun t => rcBlockEval K F p t + rcBlockEval K F q t) := by
+      funext t
+      simp only [rcBlockEval, map_add]
+    rw [he]
+    exact hp.add hq
   · intro p i hp
     have hi : Continuous (fun t : Fin n → Q => F (t i.1).val i.2) :=
       (hF i.2).domRestrict.comp (continuous_apply i.1)
-    simpa only [rcBlockEval, map_mul, MvPolynomial.aeval_X] using hp.mul hi
+    have he : rcBlockEval K F (Q := Q) (p * MvPolynomial.X i) =
+        (fun t => rcBlockEval K F p t * F (t i.1).val i.2) := by
+      funext t
+      simp only [rcBlockEval, map_mul, MvPolynomial.aeval_X]
+    rw [he]
+    exact hp.mul hi
 
 theorem cs03_block_zero_closed (K : Type u) [Field K] [Algebra K ℂ]
     (F : ℝ → DirichletLIndex → ℂ) (Q : Set ℝ)

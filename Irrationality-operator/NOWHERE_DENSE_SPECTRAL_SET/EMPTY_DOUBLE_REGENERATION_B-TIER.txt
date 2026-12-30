@@ -1,0 +1,326 @@
+EMPTY–DOUBLE REGENERATION: EXACT FOURIER SUPPORT SCREEN — B-TIER
+2026-12-25
+Scope: first d=12, q=2 seed, radix two, one empty/double edit
+at b*=0 paired with b1=e0. Growing-coarse-grid recurrence is open.
+All statements below are paper deductions and exact integer tests,
+not a new Lean PASS.
+
+1. Fixed coarse modulus obstruction (any even radix)
+For k=2h, every paired digit (r,tail),(r+h,tail) carries 2m
+sites in total. Hence periodizing the physical cubical carrier
+over the torus shifts e0/(2q), ei/q (i>0) gives constant 2m
+almost everywhere in the fundamental box.
+Folding all remaining coordinates once more gives constant 2^d*m
+on the common (1/(2q))^d fundamental box. Thus choosing larger k,
+changing the edit locations or rotating which coordinate is paired,
+at the SAME coarse q, cannot yield the eventual persistent-hole
+property at positive mass: if all carriers eventually avoid a dense
+union of scheduled open holes, intersect finitely many translations
+of that dense open union to find a common patch. Each translates
+into a specified permanent hole; take the maximum of the finite
+deadlines. The folded count then vanishes, contradicting positivity.
+More generally p-phase total pm forces folding at pq; with
+empty/all-in-one and mass >=c, capacity pm<=q^d implies p<=1/c.
+A fixed common multiple of pq for all permitted p yields the same
+no-go. Must grow the coarse q or vary total occupancy across orbits.
+
+2. Exact full Fourier factor for the first repaired seed
+Write A and L0,L1 in F2^12 as in EMPTY_DOUBLE_EXTENSION_B-TIER.
+A has last bit zero and is invariant under XOR e0. Let B be the
+actual modulus-4 carrier obtained by refining every A site into
+all 2^12 digit cells, then deleting A at digit 0 and adding
+A+e11 at digit e0, preserving the original A at digit e0.
+Let T be its inherited spectrum {2u+l : u in F2^12,
+l in L_(u0)}. For v in (Z/4)^12 and delta=v mod2:
+  W_B(v)=W_A(delta)*[ prod_i (1+i^v_i) - 1 + i^v_0*(-1)^v_11 ].
+Here W_A is the integer Walsh sum. This identity is exact by
+decomposing the base carrier, the deleted fiber, and the added
+fiber. No grid enumeration or floating point is required.
+
+3. Restricted second-step screen: hold T as one native spectrum
+For ANY proposed next axis j and reserve translation t, a new
+spectrum T' must be disjoint from T (otherwise the zero difference
+violates W_B(0)*(1+1)=0). For every candidate f' in T', its active
+differences with T must have v_j=0 and v dot t=2 mod4.
+Classify f'=2a+f by only f in F2^12 and h=a0 in F2; all high
+tail choices behave identically as the high tail of T is full.
+There are only 8192 types; each has 2048 high-tail lifts.
+For l in L_s, delta=f XOR l; if W_A(delta)=0 ignore it.
+Otherwise delta0=0 by axis invariance, and v0=2*(h XOR s).
+For i>0, v_i independently ranges over the two mod-4 residues
+of parity delta_i. The set of coordinates that CAN be nonzero
+on an active difference is the exact mask:
+ v0=2, delta11=1: empty (both terms in bracket vanish).
+ v0=2, delta11=0: all 12 (bracket=-2).
+ v0=0, delta11=1: all except 0 (bracket=D-2).
+ v0=0, delta11=0: exactly the odd coordinates of delta (bracket=D).
+D=prod_i(1+i^v_i); D=0 iff some v_i=2; if D!=0 in the
+third case its modulus is 2^(12-popcount(delta)/2)>2,
+so cancellation with 2 is impossible.
+Union these masks across all old l. The next axis j must be
+outside this union. In particular every active difference then
+has v0=0 (second case excludes every axis).
+
+4. Arbitrary reserve displacement reduces to a binary screen
+For every nonignored active delta, varying any odd coordinate
+between its two mod-4 residues preserves activity; therefore
+a candidate t satisfying v dot t=2 must be even at every
+such odd coordinate. In the third case activity holds for
+all high-tail choices, forcing all tail coordinates of t even.
+In the fourth case the even v_i are zero on active differences.
+Thus, for any coarse displacement w obtained from t by a
+fine-digit carry, the necessary condition is
+  delta dot w = 1 mod2
+for every active delta in the screen. Indeed v0=0 and varying
+carry at odd t_i cannot change the above dot products.
+
+Disjointness B intersect (B+t)=empty AND permanent-hole avoidance
+(B+t) intersect F=empty supply at least one such w whose
+projection to the first 11 coarse bits is not in A-A.
+Put b into b+t mod2=e0, the expanded digit with both A and
+A+e11. Unless t mod2=e0, b is not the empty digit, so B has
+all A there. Disjointness for that fiber excludes both A-A
+and A-A+e11, exactly the projection condition.
+If t mod2=e0, the expanded digit b=e0 instead moves into
+digit 0. Its source contains A and A+e11, whereas the permanent
+forbidden register at digit 0 contains A. Avoiding F therefore
+again excludes both A-A and A-A+e11 for the coarse displacement
+of that fiber. The same binary congruence screen applies.
+This covers every reserve translation, including the special
+odd-axis shift, provided the old hole is permanent.
+
+5. Exact computation
+For even t=2w, there are 3828 valid w, because w projected
+onto the first 11 bits must avoid A-A. For every outside
+frequency type test its union mask and all active binary
+congruences. Maximum number of additional compatible types
+for axes j=0,...,11, over every valid w:
+  [0,0,0,0,0,0,0,0,0,0,0,0].
+Before the reserve-congruence test the respective counts
+of axis-compatible outside types (not necessarily mutually
+orthogonal) are
+  [4048,760,760,96,0,760,0,0,760,760,0,4048].
+Replay: experiments/empty_double_regeneration_screen.js.
+No floating point tests occur. The exact zero result together
+with section 4 rules out EVERY single-translate empty/double
+regeneration that keeps this exact inherited spectrum T and
+protects the old hole, regardless of the new chosen axis,
+radix, or reserve displacement. It does NOT rule out changing
+both spectra or general X,Y in place of a single translated
+duplicate. This is a genuine next-stage screen, rather than a
+larger repetition of the first lift.
+
+Delta Lean lines: +0. No native CI and no closure signal.
+
+6. Constructive replacement for the failed single-translate reserve
+The next Y need not contain the old carrier B, provided |Y|=2|B|
+and it supplies a doubled spectrum. The loss of the next edit can
+be made tiny by choosing the next even radix large, even if Y
+and B are disjoint.
+
+Let U be the 24 low frequencies L0 projected onto F2^11, and
+choose an even-head word g outside U-U. There are 957 such words
+in the exact seed screen. The shifted modulus-four spectrum
+T'=T+g (mod4, g embedded as binary coordinates) is disjoint from T.
+Because g0=0 and g11=0, for every cross difference with disparate
+high head parity the low last bit differs, so W_B=0 as seen
+in section 3; within equal high head parity the old Fourier
+factor blocks differences with nonzero first coordinate.
+Thus the necessary odd-axis zero on B holds for axis 0.
+The exact screen over all 8192 possible shift types finds
+1914 compatible types for axis 0 and axis 11, and none for the
+other axes. These are precisely the 957 low shifts above and
+their versions with last low bit toggled and high head toggled.
+
+A sufficient new arithmetic target is:
+  find D subset F2^11, |D|=24, (D,U) spectral,
+  D subset {x : g·x=0}, g!=0 even-head and g outside U-U.
+For any r with g·r=1, put C=D disjoint-union (D+r).
+Then R=U disjoint-union (U+g) is a spectrum of C:
+W_C(v)=W_D(v)(1+(-1)^(r·v)); for within-spectrum differences
+W_D=0, and cross differences reduce using g·D=0 to the
+same W_D, except v=g itself, killed by the second factor.
+Embed C in the LAST coarse bit 1, and take Y to be its full
+binary refinement at modulus 4. Thus Y is disjoint from the
+old forbidden register at digit 0 (which lies in last coarse
+bit 0). Y has 48*4096=196608 sites. T union T' is spectral
+for Y: each high-head parity sees R in the first 11 bits
+with its own last low bit; differences with distinct low
+projections vanish by C's Walsh orthogonality; equal
+projections and distinct high digits vanish by the full
+digit DFT (opposite high heads give v0=2).
+This gives X=empty,Y without the previous single-translate
+restriction. All three next paired-template Fourier conditions
+hold because Y itself has the doubled spectrum and B has
+the odd-axis zero proved above. A second edit would then
+protect the first hole and create a new hole in every B cell.
+This is a sufficient constructive route, not a proof of D.
+
+7. Rank reduction and exact trade screening
+A solution D in g-hyperplane must have affine rank <=10.
+In fact rank must be exactly 10: normalize its 24x24 sign
+Hadamard matrix against the first row and column; the 23x23
+binary core has determinant of absolute value 24^12/2^23
+=2^13*3^12. Its mod-2 rank is at least 23-13=10,
+since each mod-2 rank deficiency contributes a factor of 2
+to its determinant. That binary rank is bounded by the
+affine rank of D. The 24x24 sign matrix is exact, not a
+numerical near-orthogonality check.
+
+If D were invariant under e0, fixing g even-head forces its
+12-point paired quotient into a 9-dimensional affine space.
+Within the even first-frequency part of U it would give a
+12x12 Walsh Hadamard matrix. Its normalized 11x11 binary core
+has determinant magnitude 12^6/2^11=2*3^6, so mod-2 rank
+at least 10, contradiction. A new D must break that old
+carrier symmetry.
+
+From the exact same 24-site A, all 264 six-site defect-bucket
+trades are spectral and have affine rank 11. For each of 440
+nine-defect masks, solve for nine pairwise orthogonal
+replacements with defects contained in that mask; 14080
+accepted nine-site candidates (with repetitions across mask
+enumeration allowed) also all have affine rank 11. Neither
+restricted local neighborhood reaches rank 10.
+Replay experiments/empty_double_hyperplane_trade_screen.js.
+The concrete next target is therefore a genuinely different
+rank-10 spectral carrier for U, or a more general Y not coming
+from the full refinement. This is not a no-go for all Y.
+Delta Lean lines: +0. B-Tier only.
+
+8. Rank rigidity closes the proposed hyperplane route negatively
+For ANY normalized real Hadamard matrix H of order n, let B
+be the binary (n-1)x(n-1) core, with 1 representing a negative
+sign. Then:
+  B B^T=(n/4)(I+J), |det B|=n^(n/2)/2^(n-1),
+  B^-1=(4/n)B^T-(2/n)J.
+For n=24, det B has 2-adic valuation 13, and each inverse
+entry is +/-1/12, so every cofactor has valuation 11.
+If rank_F2 B=r, every integer 22-minor is divisible by
+2^(22-r), by elimination modulo 2. Hence r>=11.
+Since B B^T is even, its row space is self-orthogonal in
+F2^23 with its nondegenerate standard dot product, so r<=11.
+Consequently rank_F2 B=11. This proves that NO 24-point
+Walsh spectral pair fits in an affine hyperplane of F2^11;
+the earlier sufficient rank-10 target in section 6 is impossible.
+More generally if n is 8 modulo 16, exactly the same
+cofactor argument and self-orthogonality give rank_F2 B=n/2-1;
+if n is 4 modulo 8, the determinant has valuation 1 and
+rank_F2 B=n-2. These are paper proofs, not native Lean audits.
+A 48-point spectrum R=U union (U+g) in F2^11 is therefore
+impossible for ANY carrier C: orthogonality at g splits C evenly
+into two 24-point g-hyperplane slices, and adding/subtracting
+the within-U and cross-shift orthogonality equations shows
+that each slice has spectrum U. Contradiction.
+
+9. Stronger native-seed extension obstruction by exact interpolation
+For v outside U define the integer Walsh interpolation sum
+  S_v(x)=sum_(u in U) W_A(v+u) (-1)^((v+u) dot x).
+For x in A, S_v(x)=24 (expansion of v in the orthogonal basis).
+Suppose C=A disjoint-union D, |D|=24, and C has a spectrum
+containing U and even one additional v. Then D itself is
+spectral for U (subtract A's orthogonality), and
+W_D(v+u)=-W_A(v+u) for every u in U. Expansion of v on D
+therefore implies S_v(x)=-24 for every x in D.
+
+This is impossible for the actual seed. In fact exact integer
+computation for all 2048 x verifies the following compact
+modular identity:
+  W_U(z) divisible by 8 for every z;
+  sum_(a in A) W_U(x+a)/8=3;
+  XOR_(a in A with W_U(x+a)/8 odd) (x+a)=0.
+By expansion S_v(x)=sum_a W_U(x+a)(-1)^(v dot(x+a)).
+Since (-1)^b=1-2b mod4, these three properties imply
+  S_v(x) congruent 24 mod32   for every v,x.
+But -24 is 8 mod32. Thus no negative-unit interpolation level
+exists anywhere. The compact modular certificate requires
+2048 finite tests instead of a separate spectrum search for
+each of 2024 remaining v. Independent full exact Walsh screen:
+1584 v have values {-40,-8,24,56}; 440 v add -72 to that set.
+No v has -24. This eliminates EVERY 48-point carrier containing
+the actual A with extended spectrum U, not just translated
+or nearby trade variants.
+Replay experiments/empty_double_dual_level_screen.js.
+The auxiliary six-trade sign consistency search on 265 donor
+carriers found 181544 absolute-value matches but no consistent
+binary sign system, independent confirmation in a restricted
+neighborhood; now subsumed by the stronger negative-unit proof.
+
+10. Corrected constructive target
+Keep the first repaired modulus-four carrier (fixed dimension).
+For a second empty/double edit using full refinement as Y and
+the existing spectrum as one donor, seek a completely new
+48-point binary spectral pair (C,R) with U subset R.
+R must have no translate-pair decomposition U union(U+g),
+and C must not contain A. If C lies in F2^11, embed it in
+last coarse bit 1 so the old hole is protected. Any such R
+has 24 added projected frequencies, and the next high-head
+parity determines the last low bit as for the native spectrum.
+Across different high head parities, the B factor kills
+v0=2 with last-bit difference, while v0 odd is killed by
+the axis invariance of A. Thus H_odd holds, and Y (full
+refinement of C with last bit 1) has the doubled spectrum
+by the same digit DFT argument. This is a reduced sufficient
+target, still open. One may alternatively vary the entire
+spectrum of B or move beyond the full-refinement form of Y.
+Neither impossibility result proves the original conjecture false.
+
+Delta Lean lines: +0. No native CI or full-closure claim.
+
+11. Stronger universal extension divisibility — replaces section 10
+Let G=F2^d, U contain 0 and span G; g a positive integer such
+that every Walsh coefficient W_U(z) is divisible by g.
+Suppose U is a proper subset of a spectrum R of C. For any x
+put c_y=W_U(x+y)/g, y in C. By expanding the Walsh sum and
+using orthogonality of U in C, for every u in U,
+   sum_(y in C) c_y (-1)^(u dot (x+y)) = |C|/g.
+In particular g divides |C| and sum c_y=|C|/g.
+Reduce modulo 4 using (-1)^b=1-2b mod4:
+   u dot (XOR_(y with c_y odd)(x+y))=0 for every u in U.
+As U spans G, the XOR vector vanishes. It follows for EVERY
+v in G (not only U) that
+   sum_(y in C) c_y (-1)^(v dot(x+y)) = |C|/g mod4.
+If v in R\U, orthogonality between v and U makes the left
+side exactly zero. Therefore:
+  U proper-subset R, (C,R) spectral, U spans G,
+  g divides every W_U(z)   =>   4g divides |C|.
+This proof has no special assumption on C, no containment
+of the old seed A, and no search hypothesis. For the actual
+24-point U in F2^11, g=8 by the exact Walsh histogram and
+U spans all 11 coordinates (24-order rank rigidity).
+Thus 32 divides the cardinal of ANY strict spectral
+extension of U in this group. In particular 48 and 72 are
+impossible. The section-10 full-refinement 48-point target
+is thereby rigorously eliminated, not merely unsolved.
+The first multiple p*24 allowed by this obstruction, for
+p>1, is p=4 (96 sites). Multiplicity p=4 is necessary for
+this subclass, not sufficient for actual existence.
+The earlier seed-specific modular congruence is a corollary
+of the same proof with C=A and no added frequency.
+
+12. Constructive corrected phase architecture
+Use four high-frequency types L_0,...,L_3, pair-block digit
+b0=r+e*h at radix k=4h for e=0,1,2,3. Write omega=i.
+For each block use four spatial sets X_e of total cardinal
+4m; for unchanged blocks use A in every phase. With low
+axis equality, difference of high labels s,t contributes
+the exact block Fourier coefficient
+  sum_(e=0)^3 omega^(e*(s-t)) W_Xe(l-l').
+Low-axis-unequal coefficients must vanish individually.
+For unchanged blocks and diagonal frequencies the old
+geometric-sum proof works unchanged. The empty/all-into-one
+template X_0=X_1=X_2=empty, X_3=Y requires a spectral
+96-point extension R=disjoint-union of four 24-point
+spectra of the current projected carrier, with the old
+cross-axis zero and protected hole conditions. More
+general uneven four-tuples allow nonzero individual
+coefficients as long as their four-point DFT vanishes at
+the required modes. One must avoid R consisting of all
+four translates of U along a two-dimensional subgroup:
+that forces hyperplane spectral slices of size 24 by
+finite Fourier inversion and violates rank rigidity.
+The previous binary pair theorem does not automatically
+certify this four-phase architecture; it is a paper
+receiver and a new concrete arithmetic search direction.
+Neither this nor the divisibility theorem proves full
+closure of B01. Delta Lean lines for this paper round: +0.

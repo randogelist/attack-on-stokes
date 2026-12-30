@@ -1,0 +1,669 @@
+MO438294_NATIVE_KUMMER_JET_B-TIER
+2026-12-25 | Independent rank-one numerical transcendence route
+STATUS: B-Tier (new on-paper reductions; not new kernel certificates).
+No Schanuel assumption, no import of the public Schanuel theorem, no
+replacement of a numerical statement by functional transcendence.
+
+0. NOTATION AND EXACT VERIFIED RECEIVERS
+----------------------------------------
+d >= 2 squarefree; alpha = sqrt(d)/2; theta = 2*pi*i;
+w = exp(alpha*theta) = exp(i*pi*sqrt(d)); K = Q(pi);
+D = universal Kaehler derivation of C over K.
+
+A01 (native PASS): SCHANUEL/MO438294Native.lean
+ source 65b66005e940ecb8d700e4cd3394905d300b2f96
+ https://github.com/randogelist/test/actions/runs/51693906316/job/159798877547
+ declarations: pi_transcendental; derivation_kills_algebraic;
+ phase_algebraic_over_pi; phase_relative_D_zero;
+ relative_discrepancy_exact; relative_discrepancy_ne_zero_iff;
+ transcendental_of_relative_discrepancy;
+ independent_from_relative_transcendence;
+ MO_438294_from_relative_discrepancy; MO_438294_native_receiver.
+ π transcendence uses Trevor Morris's actual Lean donor, not Schanuel.
+ Every audited root: propext, Classical.choice, Quot.sound only.
+ Explicit mathematical input to final receiver: relativeDiscrepancy d != 0.
+
+A02 (native PASS): SCHANUEL/MO438294Trace.lean
+ source 9c25e4e6fbccbd60451c003ed43cbaa4d7522137
+ https://github.com/randogelist/test/actions/runs/51694555100/job/159801024489
+ declarations: traceValue_eq_real; trace_differential;
+ trace_factor_zero_differential_zero; trace_differential_ne_zero_iff;
+ real_cosine_native_receiver; power_log_differential.
+ T_d = w+w^(-1) = 2 cos(pi sqrt(d)).
+ D(T_d) = (1-w^(-2)) D(w).
+ D(T_d) != 0 iff relativeDiscrepancy(d) != 0.
+ w^(-n) D(w^n) = n w^(-1) D(w) for n>0.
+ Every audited root: three standard axioms only.
+ The relative Kähler D is NOT ordinary analytic differentiation.
+
+1. B01: REDUCTIO TO AN ALGEBRAIC FUNCTION FIELD
+-----------------------------------------------
+We do not require the converse Kaehler theorem in Lean.
+Assume the desired two-coordinate algebraic independence fails.
+Since pi is transcendental, w is algebraic over Q(pi).
+Set k = algebraic closure of Q inside C.
+Then F=k(theta,w) is a finite extension of k(theta), theta transcendental.
+Choose irreducible P(X,Y) in k[X,Y] with P(theta,w)=0, degree_Y P>0.
+Separability in characteristic zero and transcendence of theta show that
+the discriminant/leading coefficient of P as a polynomial in Y are
+nonzero at theta. The analytic implicit function theorem produces a
+unique germ y(t) with y(theta)=w, P(t,y(t))=0.
+
+Gelfond-Schneider (classical established theorem, not yet native Lean
+donor in this spine) implies w=(-1)^sqrt(d) is transcendental over k.
+Indeed sqrt(d) is irrational algebraic and the logarithm branch is i*pi.
+Thus y is nonconstant as a rational function on the normalized smooth
+projective curve C/k with function field F.
+Reference: Ivan Niven, Irrational Numbers, Theorem 10.1,
+https://doi.org/10.5948/9781614440116.011 .
+Alternative to be formalized: native proof of this Gelfond-Schneider
+slice; do not count it as a new mathematical conjecture.
+
+2. B02: ADDITIVE RESIDUE / INFINITE MONODROMY
+---------------------------------------------
+Choose a point v on C with m_v = ord_v(y) != 0. Such a point exists:
+a nonconstant function on a projective connected curve cannot have
+trivial divisor. On a local parameter u, y=u^(m_v) h with h a unit.
+Thus Res_v(dy/y)=m_v.
+
+Define a(t)=t/theta, b(t)=(alpha*t - log y(t))/theta,
+where the branch has log y(theta)=alpha*theta.
+Then (a,b)(theta)=(1,0) in the affine group with law
+(a,b)*(a',b')=(aa', b+a b').
+The branch is smooth in t. Under one closed analytic continuation
+loop around v, the coordinate t returns and
+b -> b - m_v. Indeed log y changes by 2*pi*i*m_v.
+Paths can avoid all finitely many singular/branch/zero/pole locations;
+take the loop on the smooth complex curve, not necessarily in a
+single t-coordinate chart.
+
+B02 theorem (on paper): the affine coordinates a,b are algebraically
+independent as analytic germs over C.
+Proof: if Q(a,b)=0 on a germ, continue this identity along repeated
+loops. For each fixed nearby point, Q(a,b-n*m_v)=0 for all integers n.
+As a univariate polynomial in its second variable it has infinitely
+many distinct roots. Consequently all its coefficient polynomials in a
+vanish for a in an open disk. They are identically zero. Hence Q=0.
+This uses only nonconstant algebraic y, not a transcendence theorem
+about the numerical point (other than the classical GS slice).
+
+3. B03: EXACT KUMMER DEGREE AND FOURIER / GRAM TRACE
+----------------------------------------------------
+This is the single-coordinate specialization of the divisor-order
+mechanism from SCHANUEL/Native_schanuel_Four_Assertions.md, sections 2-4.
+That earlier file is an on-paper B-Tier, not a compiled proof donor.
+
+Let delta=deg_Y P and H=deg_X P. For any v of C, |ord_v(y)|<=delta*H:
+at a finite base point, orders of nonzero coefficient polynomials lie
+between 0 and H before ramification; at infinity between -H and 0.
+The ramification index <=delta. In the relation P(t,y)=0 the smallest
+valuation of the nonzero summands occurs at least twice, which gives
+the stated bound. Choose v with m_v != 0 as above.
+
+For every prime p>delta*H put z_p=exp(alpha*theta/p).
+Then z_p^p=w and [F(z_p):F]=p.
+Proof: extend v to F(z_p); the extended discrete valuation ord' satisfies
+p*ord'(z_p) = e*m_v. Since p does not divide m_v, p divides the ramification
+index e. Thus extension degree >=p and <=p. F contains all roots of unity.
+The p conjugates of z_p over F are z_p*zeta_p^j, 0<=j<p.
+Reference for Kummer extension structure:
+https://stacks.math.columbia.edu/tag/09I6 .
+
+Define T_p = (1/p) Tr_{F(z_p)/F}:
+ T_p(z_p^r) = 0 for 0<|r|<p,
+ T_p(1)=1, T_p(z_p^p)=w.
+For r=0,...,p-1, T_p((z_p-1)^r)=(-1)^r.
+Exact normalized Gram matrix for 1<=N<=p:
+ G_{ij}=T_p(z_p^(i-j))/z_p^(i-j)=delta_ij, 0<=i,j<N.
+ G_N=I_N; det G_N=1; rank G_N=N.
+This is the finite cyclic Fourier orthogonality identity. It is the
+actual math-level bridge to the project's Gram/projection machinery,
+not an assertion that the GIGA_GP scalar theorem implies transcendence.
+A02 normalized log-power identity has the same power scaling, but
+its coefficient derivation and the analytic residue derivation differ.
+Neither is used as a substitute for the other.
+
+4. B04: QUADRATIC MEAN-JET LOWER BOUND (new native reduction)
+------------------------------------------------------------
+For integer L>=1 let V_L=C[A,B]_{total degree <= L}.
+N_L=dim V_L=(L+1)(L+2)/2.
+Jet map J_r : V_L -> C^r sends Q to the coefficients of the
+first r powers of t-theta in Q(a(t),b(t)).
+F_L^r=ker J_r; F_L^0=V_L.
+B02 proves injectivity of the full power-series map, so this finite
+dimensional descending filtration eventually reaches zero.
+Define h_L=sum_{r>=1} dim F_L^r, and mean mu_L=h_L/N_L.
+
+Rank J_r <= r gives dim F_L^r >= max(N_L-r,0).
+Therefore
+ h_L >= N_L(N_L-1)/2,
+ mu_L >= (N_L-1)/2 = (L^2+3L)/4.
+Equivalently any basis adapted to the filtration has mean order at
+least (N_L-1)/2. This lower bound does not require estimating high
+individual derivatives. It is finite-dimensional rank-nullity.
+
+5. B05: ONLY REMAINING NEW ESTIMATE (OPEN)
+-----------------------------------------
+NATIVE_RANK_ONE_JET_BOUND:
+For every squarefree d>=2 and every putative irreducible dependence
+P(theta,w)=0 as above, there is a finite C_{d,P} independent of L
+such that for an unbounded sequence of positive integers L,
+  mu_L <= C_{d,P} L.
+Even mu_L=o(L^2) along an unbounded sequence would suffice.
+The bound must concern these actual branch jets and cannot merely
+be a bound on a differently filtered abstract representation.
+
+B04 contradicts B05 for L>4*C_{d,P}. Hence no P exists:
+ w transcendental over Q(pi).
+A01 gives AlgInd_Q(pi,w). In characteristic zero the relative
+Kaehler derivation kills exactly the elements algebraic over the base
+(standard via transcendence basis/separability; converse not yet
+formalized in our native module); so also D(w)!=0 and A02 yields
+D(2 cos(pi sqrt(d)))!=0.
+
+This is a genuine change of obstruction: from numerical nonvanishing
+to an explicit average jet-growth estimate on a hypothesized curve.
+It does NOT prove that estimate. It is not a reduction in difficulty
+unless the upper bound is actually established. This form is inspired
+by the mean-order method of the public Schanuel preprint, but no
+theorem or arithmetic mean-order bound from that proof is assumed.
+
+6. NO-GO / AUDIT OF INFERENCES
+------------------------------
+* The fixed complex branch z_p tends to 1; under Kummer conjugacy the
+  other p-1 branches are spread around the circle. T_p(z_p)=0 exactly.
+  Thus T_p(z_p-1)=-1. Ordinary complex convergence cannot give
+  convergence of arithmetic traces as the extension varies.
+* Positivity and PSD of G_N are consistent with G_N=I_N. They do
+  not imply rank loss. A separate arithmetic/analytic compatibility
+  or mean-jet upper estimate must force the contradiction.
+* Functional independence of b does not imply numerical independence
+  of pi,w without B05. In particular analytic d/dt is not D over K.
+* No transfer from ZETA_JOINT_ALGIND, PC31, or NSE to this numerical
+  endpoint is made. Their functional/physical types do not match.
+* No new Lean PASS is claimed; only A01 and A02 are certified.
+
+7. PRELEAN ORDER
+----------------
+L01: finite jet rank lower bound, for a linear map V -> Fin r -> C.
+      Prove sum_{r=1}^{N-1} dim ker J_r >= N*(N-1)/2.
+      Pure finite-dimensional LinearMap.finrank_range_add_finrank_ker.
+L02: general cyclic Gram orthogonality over p-th roots of unity;
+      prove normalized finite geometric sums, exact identity matrix.
+L03: field valuation/Kummer prime degree; reuse old B-Tier divisor
+      approach, not a certified cache hit.
+L04: algebraic branch construction + nonconstant logarithm
+      monodromy / residue (requires curve/analytic API).
+L05: bridge L01-L04 to B05 and A01/A02.
+L06: actual arithmetic upper mean-jet estimate B05 (OPEN).
+Formalize L01-L02 first. Then work on B05, not another equivalent
+numerical receiver. Importing the complete public Schanuel theorem
+would defeat the independent-native objective.
+
+SPINE:
+ A01+A02 <- transcendental_K(w) <- no algebraic branch P
+ <- (B02+B04) incompatible with B05
+ with B03 giving exact arithmetic Kummer structure for the upper-bound
+ research. All new B-nodes are on paper; one new mathematical estimate
+ remains, plus Lean implementation of standard supporting facts.
+
+8. R2: EXACT NATIVE JET SPECTRUM / GP WRONSKIAN
+------------------------------------------------
+Direct attachment to the project's analytic Wronskian pattern:
+  DAI/OZDI_pos_Uniformity.md, section 8.1
+  attack-on-zeta/GROSS_ARITHMETIC_BREAKTHROUGH/
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v37_GP_FUNCTIONAL_WRONSKIAN_20261211.txt
+    GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v38_GP_PLUCKER_STATE_WRONSKIAN_20261211.txt
+These are source-level B-Tier donors, not fresh Lean certificates.
+Reference ref: 51bcd00638b371586ba172125c50bc9d6cf3ad4b.
+The monomial Wronskian method applies exactly here, with new
+translation invariance that eliminates the logarithm from its determinant.
+
+Assume B01-B02 and put c(t)=alpha*t-log y(t).
+Write delta_t for the unique extension of d/dt on k(t) to F.
+Thus c'=u=alpha-delta_t(y)/y in F. Extend delta_t to F[B] by
+  delta_t(B)=u.
+Use columns indexed by i+j<=L and rows r=0,...,N_L-1:
+  M_L(r,(i,j))=delta_t^r(t^i B^j).
+  W_L(B)=det M_L in F[B].
+Translation B->B+lambda, lambda in k, commutes with delta_t.
+With columns ordered by increasing B-degree the induced column
+transformation is triangular with diagonal entries 1:
+  t^i(B+lambda)^j = sum_{h=0}^j binom(j,h)*lambda^(j-h)*t^i B^h.
+Therefore W_L(B+lambda)=W_L(B) for every lambda in k.
+Characteristic zero forces W_L to be independent of B (compare the
+coefficient of B^(degree-1) after translation by 1).
+Hence W_L is in F, not a transcendental logarithmic expression.
+
+After B=c(t), the analytic monomials t^i c(t)^j are linearly independent
+by B02. Their analytic Wronskian is not identically zero:
+choose an adapted analytic-germ basis with distinct leading orders;
+its Wronskian has nonzero first coefficient by the Vandermonde
+determinant of the leading orders in falling-factorial basis.
+So W_L is a nonzero element of F.
+
+At the hypothetical point (theta,w), evaluation of F=k(theta,w)
+on the smooth branch is injective: the curve point is generic over k,
+as theta is transcendental over k. More concretely, a nonzero rational
+function over k on the projective curve has only finitely many zeros
+and poles, all with algebraic base coordinate t (or infinity).
+Thus W_L(theta) is finite and NONZERO.
+
+The normalized coordinates (a,b) differ from (t,c) by invertible
+constant scalings. Taylor coefficient rows differ from derivative rows
+by multiplication by nonzero (r!)^(-1). Therefore:
+  rank J_r = min(r,N_L)
+  dim F_L^r = max(N_L-r,0)
+  h_L = N_L(N_L-1)/2
+  mu_L = (L^2+3L)/4 EXACTLY.
+This strengthens B04, which only gave a lower bound.
+
+Define the actual (square) jet Gram H_L = J_N^* J_N using the
+monomial coefficients as the Euclidean coordinate basis.
+  det H_L = |det J_N|^2 > 0.
+  rank H_L = N_L.
+This is the GP-style determinant at the actual hypothetical point.
+It is NOT the earlier GIGA_GP scalar or GAB arithmetic row state.
+No positivity-to-rank-loss implication is asserted.
+
+9. R2: PURE POLYNOMIAL TRANSVERSALITY (SHORTER SPINE)
+----------------------------------------------------
+We can remove curves, GS, Kummer and mean-jet infrastructure entirely
+from a second RECEIVER, though they remain useful for seeking its proof.
+
+Let k=algebraic numbers, theta=2*pi*i, alpha=sqrt(d)/2 !=0, w=e^(alpha theta).
+k[X,Y] has the derivation
+  E_alpha = partial_X + alpha*Y*partial_Y.
+This is precisely the polynomial-exponential differentiation pattern of
+PARTIAL_PARTIAL_SCHANUEL/ExpPolynomialAlgebra.lean:
+  expFrequencyStep, expFrequencyStep_top, deriv_expFrequency_base,
+  deriv_expFrequency.
+Also ExpPolynomialFiniteSum.lean:
+  deriv_sub_frequency_expPolynomialSum.
+These source files are indexed for reuse, not claimed freshly audited.
+Their coefficient degree argument needs care for constant polynomials.
+
+B06 (derived on paper): for any irreducible P in k[X,Y] with
+deg_Y P>0 and P not associate to Y,
+  gcd_{k(X)[Y]}(P,E_alpha P)=1.
+
+Proof:
+If P divides E_alpha P in k(X)[Y], Gauss's lemma implies divisibility
+in k[X,Y] since P is primitive in Y. Since E does not increase either
+individual X or Y degree, the quotient is constant c in k (or zero).
+Write P=sum_j p_j(X)Y^j. For every j with p_j!=0,
+  p_j'+(alpha*j-c)p_j=0.
+Unless c=alpha*j, the leading term of (alpha*j-c)p_j cannot cancel
+the strictly lower degree derivative (including the constant case).
+Thus c=alpha*j and p_j'=0. All nonzero p_j are constant, and only
+one j can occur since alpha!=0. Consequently P is a constant multiple
+of a pure power of Y, contradicting irreducibility and P not ~Y.
+This argument is independent of Gelfond-Schneider and full Schanuel.
+
+Therefore the resultant in Y
+  R_P(X)=Res_Y(P,E_alpha P) is a NONZERO member of k[X].
+In fact deg_X R_P <= 2 deg_X(P) deg_Y(P) by the Sylvester construction.
+Bezout / adjugate identity supplies A,B in k[X,Y] with
+  A P + B E_alpha P = R_P(X)
+(up to a harmless nonzero scalar, with the usual resultant convention).
+At theta we have R_P(theta)!=0 by the certified pi transcendence plus
+standard algebraic tower descent. Under P(theta,w)=0 we conclude
+  B(theta,w) E_alpha P(theta,w) = R_P(theta)!=0,
+  E_alpha P(theta,w)!=0.
+So EVERY hypothetical minimal irreducible relation is a simple zero
+of f_P(t)=P(t,exp(alpha*t)):
+  f_P(theta)=0, f_P'(theta)!=0.
+It makes no sense to infer simplicity for arbitrary P^2, which is not
+irreducible. Fix the reduced minimal relation.
+
+10. R2: THE NATIVE P-ADMISSION TARGET (ONE OPEN OBLIGATION)
+---------------------------------------------------------
+Existing source pattern:
+  DAI/P_ADMISSION_ZARISKI_TANGENT_SHIFT_CRITERION.md, sections 1-3 and 7.
+  Irrationality-operator/FDSP2_GP_HVR_ROYAL_COURT_INTERTWINER/
+    P_ADMISSION_STRATEGIC_ANCHOR.md.
+That spine distinguishes admissible analytic tangents from arithmetic
+tangents. Use the same distinction here; do NOT assume its zeta input.
+
+Define I_d=ker(ev_{theta,w}: k[X,Y] -> C).
+The actual exponential tangent at (theta,w) is
+  V_d=(1,alpha*w).
+The polynomial directional derivative along V_d is E_alpha.
+
+NEW SINGLE OPEN ENDPOINT: NATIVE_EXPONENTIAL_TANGENT_ADMISSION
+  For all squarefree d>=2 and all P in I_d,
+  (E_alpha P)(theta,w)=0.
+Equivalently V_d lies in the arithmetic Zariski tangent of I_d.
+
+If I_d !=0, theta transcendental implies the irreducible minimal
+relation P has positive Y degree and is primitive, not Y because w!=0.
+B06 proves (E_alpha P)(theta,w)!=0, contradicting admission.
+Thus I_d=0; Q-subfield algebraic independence follows and A01/A02
+receive the corresponding relative discrepancy/trace result after
+formalizing the standard Kaehler converse if desired.
+
+This is an exact equivalence with the numerical target (the converse
+admission is vacuous if I_d=0). It is not a proof of admission.
+It is a materially shorter proof architecture if a native provider
+for arithmetic tangent membership can be found. No classical GS result
+is needed for B06->closure. B05 (linear jet-growth bound) is an
+ALTERNATIVE target, not a second obligation for this shortest route.
+
+Warning: generic "exponential tangent admission" is false even at the
+same theta for rational alpha. Example alpha=1/2, w=-1, P=Y+1:
+  P(theta,w)=0 but E_alpha P(theta,w)=-1/2.
+Hence the missing theorem must genuinely exploit the irrational
+algebraic angle, not just analyticity, the period exp(theta)=1,
+or P(theta,w)=0. No result merely about functional independence
+proves this particular arithmetic tangent condition.
+
+11. NEXT FORMALIZATION ORDER (R2)
+---------------------------------
+N01: pure polynomial eigenfunction lemma over a characteristic-zero
+field: p' + c*p=0, c!=0 implies p=0; leading coefficient proof covers
+degree zero. Source motivation ExpPolynomialAlgebra and
+ExpPolynomialCoefficients, with the latter constant-case bug avoided.
+N02: irreducibility + bidegree quotient -> coprime E_alpha.
+N03: Bezout identity over k(X), clear denominators, evaluate at theta.
+N04: exact numerical tangent receiver (no GS, no external Schanuel).
+Alternative J01: shift invariance of Wronskian, finite jet rank.
+Alternative J02: Kummer cyclic Gram and actual arithmetic mean bound.
+N05: prove NATIVE_EXPONENTIAL_TANGENT_ADMISSION (OPEN).
+Do not submit an unconditional capstone while N05 is unproved.
+R2 is on-paper B-Tier; existing A01/A02 CI certificates are unchanged.
+
+12. NATIVE LEAN CERTIFICATE: TANGENT POLYNOMIAL CORE R1
+------------------------------------------------------
+Source: SCHANUEL/MO438294Tangent.lean
+Pinned source: 7703d33d68dcb1b5c557df7959a7992d47b0cbe1
+CI: https://github.com/randogelist/test/actions/runs/51695979176/job/159805716304
+Native PASS, 2993 jobs, exit code 0.
+All 7 printed audits: propext, Classical.choice, Quot.sound only.
+
+Promoted N01 and algebraic core of N02:
+  derivative_eq_mul_only_zero
+  scalar_step_nonzero
+  coeff_expTangent
+  expTangent_natDegree_le
+  eigen_coefficient
+  dvd_expTangent_only_monomial
+  not_dvd_of_two_frequencies
+
+Exact strength: for ANY field K of characteristic zero and α!=0,
+if P in K[X][Y] is nonzero and divides E_alpha(P), then P is
+a monomial in Y with constant coefficient in K.
+If two distinct Y-coefficients are nonzero, P does not divide E_alpha(P).
+
+No conjectural inputs in these declarations. N02 still needs the
+fraction-field coprimality adapter; N03 resultant/evaluation and N04
+numerical tangent receiver remain to implement. N05 actual arithmetic
+tangent admission remains open.
+
+13. NATIVE LEAN CERTIFICATE: FRACTION-FIELD BEZOUT R1
+----------------------------------------------------
+Source SCHANUEL/MO438294Bezout.lean
+Pinned source c28adc702b6521d0675c6120c1f96c02bf716415
+https://github.com/randogelist/test/actions/runs/51696557832/job/159807632832
+Native PASS, 2994 jobs, exit code 0; five audits, each only
+propext, Classical.choice, Quot.sound.
+
+Promoted N02/N03 via Gauss lemma and field-valued evaluation:
+  fraction_coprime_of_not_dvd
+  eval₂_ne_zero_of_fraction_coprime
+  irreducible_relation_tangent_ne_zero
+  eq_zero_of_admission
+  admission_iff_injective
+
+Exact generic theorem: over any characteristic-zero field K, with
+injective coefficient evaluation f : K[X] → L into a field, nonzero
+y in L and nonzero alpha in K, an irreducible P in K[X][Y] with
+ev_f,y(P)=0 has ev_f,y(E_alpha P) !=0.
+The proof uses the native single-monomial result, Gauss's lemma,
+Bézout in K(X)[Y], extension of f via IsFractionRing.lift, and
+evaluation. It avoids explicit denominator normalization.
+Factorization induction yields the exact equivalence between
+arithmetic tangent admission on all P and injectivity of the
+bivariate evaluation, without requiring that a minimal relation
+be supplied as a hypothesis.
+N04 generic receiver compiled. Specialization to the exact numerical
+MO-438294 parameter field and algebraic-independent pair is next.
+N05 actual numerical tangent admission remains OPEN. This certificate
+does not prove it or the original number-theoretic statement.
+
+14. NATIVE LEAN CERTIFICATE: EXACT NUMERICAL TANGENT RECEIVER R2
+---------------------------------------------------------------
+Source SCHANUEL/MO438294Numeric.lean
+Pinned source 4f82526987dc656a3258231dbd5a08f85529e403
+CI https://github.com/randogelist/test/actions/runs/51697451036/job/159810575988
+Native PASS, 8702 jobs, exit code 0; six printed audits each ONLY
+propext, Classical.choice, Quot.sound.
+
+Promoted N04 numerical specialization:
+  pack_injective / pack_surjective
+  nested_injective_iff_independent
+  pi_transcendental_algNums
+  native_tangent_iff
+  MO_438294_from_native_tangent
+
+The compiled version uses the coordinate pi rather than theta=2*pi*i.
+Its coefficient field is algebraicClosure Q C, alpha_d=i*sqrt(d).
+This rescales the B-Tier tangent by an invertible algebraic factor.
+For y_d=exp(pi*i*sqrt(d)), f=aeval_pi over AlgNums, numerical admission
+is EXACTLY:
+  forall P in AlgNums[X][Y],
+    eval_{f,y_d}(P)=0 -> eval_{f,y_d}(expTangent alpha_d P)=0.
+The compiled equivalence native_tangent_iff d (hd:2<=d) says:
+  NumericalAdmission d <-> AlgebraicIndependent Q ![pi,y_d].
+The compiled MO_438294_from_native_tangent receiver has ONE explicit
+unresolved premise:
+  forall d : Nat, 2<=d -> Squarefree d -> NumericalAdmission d.
+No Schanuel, Gelfond-Schneider or external target proof is imported.
+The source is axiom-clean; the mathematical premise is NOT proved.
+All algebraic/fraction/evaluation adapters of the shortest spine
+are now compiled. N05 alone remains the new mathematical obstacle.
+
+15. R3: PERIOD-GRID AUXILIARY CONSTRUCTION — SUBSTANTIVE PROVIDER SEARCH
+-----------------------------------------------------------------------
+The exact tangent receiver N04 is complete. This round does not add
+another equivalent receiver: it constructs actual auxiliary functions
+under the hypothetical dependence and gives an explicit finite detector.
+All results in sections 15-19 are newly derived on paper, not new CI PASS.
+
+Fix squarefree d>=2, w=exp(i*pi*sqrt(d)).
+Assume a nonzero irreducible integer relation P(pi,w)=0, primitive in Y
+over Q[X], with delta=degree_Y(P)>0, h=degree_X(P),
+P(X,Y)=sum_{j=0}^delta a_j(X)Y^j, l(X)=a_delta(X), and H=||P||_1>=1.
+The known transcendence of pi gives l(pi)!=0.
+Work over Z[i,sqrt(d)] with basis 1,i,sqrt(d),i*sqrt(d);
+since d is squarefree>=2, this is a rank-four integral lattice.
+We use its coefficient norm weighted by 1,1,sqrt(d),sqrt(d);
+the norm is submultiplicative. Extending it to polynomials by sum of
+coefficient norms preserves submultiplicativity.
+
+15.1 Explicit bounded-degree power reduction
+For every integer j>=0 there exist integer polynomials B_{j,k}, k<delta,
+satisfying
+  l(pi)^j w^j = sum_{k<delta} B_{j,k}(pi) w^k,
+  max_k deg B_{j,k} <= h*j,
+  sum_k ||B_{j,k}||_1 <= H^j.
+For j<delta take the single component l(X)^j. For j>=delta use
+  C_j = -sum_{v<delta} a_v(X) l(X)^(delta-v-1) C_{j-delta+v},
+where C_j is the coefficient vector. The degree estimate is h*j.
+Each summand length is <= ||a_v||_1 H^(j-1), giving the norm estimate.
+For 0<=j<=s, multiplication by l^(s-j) gives a single denominator
+l(pi)^s, with all numerator degrees <=h*s and total length <=H^s.
+
+15.2 Actual arithmetic matrix
+Let A,B,C,M,R be positive integers. Consider
+  F(t)=sum_{a=0}^A sum_{b=0}^B sum_{c=0}^C
+         v_{abc} t^a exp(i(b+c*sqrt(d))*t),
+with v_{abc} integers.
+N=(A+1)(B+1)(C+1) unknown coefficients.
+Require F^(r)(m*pi)=0 for 1<=m<=M, 0<=r<R.
+At each such point:
+  F^(r)(m*pi)
+   = sum v_{abc} (-1)^(mb) w^(mc)
+       sum_{j=0}^{min(a,r)} binom(r,j) (a)_j
+       (m*pi)^(a-j) (i(b+c*sqrt(d)))^(r-j).
+Clear the common denominator l(pi)^(MC) using 15.1.
+The expression is now delta polynomials in pi of degree <=A+hMC,
+with coefficients in the rank-four integer lattice above, multiplying
+1,w,...,w^(delta-1). Requiring all these coefficients to vanish is
+a sufficient homogeneous integer system for the desired zeros.
+
+Thus this actual construction has at most
+  S=4*delta*M*R*(A+h*M*C+1)
+integer rows and N columns. For the weighted norm, each coefficient
+is bounded in absolute value by
+  E=H^(MC) * M^A * max(1,A+B+C*sqrt(d))^(R-1).
+Use the binomial theorem in the derivative expansion for this bound.
+An integer matrix with zero rows can be padded to exactly S rows.
+
+15.3 Concrete small-coefficient kernel
+If S<N, there exists a nonzero integer vector v with Av=0 and
+  ||v||_infty <= floor((3*N*max(1,E))^(S/(N-S)))+1.
+Proof: apply pigeonhole to the images of {0,...,L}^N, using at most
+(2*N*E*L+1)^S image tuples and choose the displayed L.
+This is the actual place to attach the native Mathlib theorem:
+LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/SiegelsLemma.lean
+  Int.Matrix.exists_ne_zero_int_vec_norm_le
+  Int.Matrix.exists_ne_zero_int_vec_norm_le'
+These exact declarations were identified in source, not audited in this
+round. They give a sharper standard version of the same kernel bound.
+The exponential frequencies are distinct because sqrt(d) irrational.
+Nonzero v therefore gives F not identically zero:
+apply (d/dt - chosen frequency)^(A+1) to eliminate that frequency;
+the other coefficient polynomials remain nonzero by the already
+certified scalar_step_nonzero/eigen_coefficient mechanism.
+This is a genuine use of MO438294Tangent, not functional independence
+mistaken for numerical independence.
+
+16. R3: ANALYTICAL DISK ESTIMATE WITH EXPLICIT GROWTH
+---------------------------------------------------
+Set Omega=B+C*sqrt(d) and K_v=||v||_infty.
+For |t|=rho, |F(t)|<=N*K_v*max(1,rho)^A*exp(Omega*rho).
+The quotient F(t)/prod_{m=1}^M(t-m*pi)^R is entire.
+If r<=rho and rho>M*pi, maximum modulus yields
+  sup_{|t|<=r}|F(t)|
+  <= N*K_v*max(1,rho)^A*exp(Omega*rho)
+     *((r+M*pi)/(rho-M*pi))^(MR).
+Derivatives at interior points are bounded by Cauchy's formula using
+a disk with positive margin. Every factor is explicit and constructive.
+
+Example: M=1, A=B=C=n, choose
+  R=floor(epsilon*N/(4*delta*(n+h*n+1)))
+with fixed 0<epsilon<1/4 and sufficiently large n.
+Then S<=epsilon*N, R asymptotic to a positive constant times n^2.
+The kernel bound yields log(K_v) <=
+  (epsilon/(1-epsilon)+o(1))*R*log n.
+For a fixed disk radius r, choose rho=R/Omega asymptotic to a
+positive constant times n. The disk estimate gives
+  log sup|F| <= -(1-epsilon/(1-epsilon)+o(1))*R*log n.
+Thus the hypothetical algebraic relation produces nonzero, controlled
+integer coefficient exponential polynomials with an actual
+exp(-c_{P,d} n^2 log n) smallness bound on fixed disks.
+This is a derived auxiliary construction, not a conjectural estimate.
+
+17. R3: EXACT FINITE PERIOD DETECTOR (NO DEPENDENCE ASSUMPTION)
+--------------------------------------------------------------
+For arbitrary nonzero coefficients v_{abc} over C, define
+  p_{b,c}(T)=sum_{a<=A} v_{abc} T^a,
+  Q_{c,r}(T)=sum_{b<=B} (partial_T + i(b+c*sqrt(d)))^r p_{b,c}(T).
+At even period lattice points, for every r,
+  F^(r)(2*pi*m)=sum_{c=0}^C (w^(2c))^m Q_{c,r}(2*pi*m).
+The bases w^(2c) are pairwise distinct and nonzero: any equality
+would make a nonzero integer multiple of sqrt(d) integral.
+
+For a fixed r, this is an exponential-polynomial sequence in m,
+annihilated by
+  prod_{c=0}^C (shift - w^(2c))^(A+1).
+The recurrence has order T=(A+1)(C+1).
+Thus vanishing for T consecutive m implies vanishing for all subsequent m.
+Independence of the sequences lambda^m times polynomials in m follows
+from the same frequency elimination: shift-lambda acts on a polynomial
+coefficient by taking a finite difference if its base is lambda, or by
+an invertible triangular transformation on bounded-degree polynomials
+if the base differs from lambda.
+Hence Q_{c,r}=0 for every c.
+
+If r=0,...,B and all these sequences vanish, expand Q_{c,r}
+as (partial_T+i*c*sqrt(d)+i*b)^r. Induction on r gives
+  sum_{b=0}^B (i*b)^r p_{b,c}(T)=0  for each c and r<=B.
+The square Vandermonde on distinct numbers i*b is invertible, so each
+p_{b,c}=0, contradiction.
+Consequently EVERY nonzero F has at least one nonzero test
+  F^(r)(2*pi*m) != 0
+with 1<=m<=(A+1)(C+1) and 0<=r<=B.
+This finite detector does not require analytic continuation of a
+hypothetical branch, GS, Schanuel, or any conjecture. It identifies
+a specific finite evaluation matrix whose injectivity can be
+formalized by native recurrence + Vandermonde machinery.
+
+18. R3: ARITHMETICAL LOWER BOUND AND AUDIT
+-------------------------------------------
+Under hypothetical P, any nonzero test in section 17 can be represented
+as Q(pi,w), with Q integer-coefficient after expanding algebraic
+coefficients in the fixed rank-four number field (or over its integer
+ring). For a clean rational-integer resultant lower-bound model,
+take an integer Q and suppose P does not divide Q in Q(X)[Y].
+Then R_Q(X)=Res_Y(P,Q) is nonzero. Its degree is at most
+  delta*deg_X Q + h*deg_Y Q,
+and its length at most (delta+deg_Y Q)! H^(deg_Y Q) ||Q||_1^delta.
+Sylvester adjugate gives polynomials A_0,B_0 with
+  A_0*P+B_0*Q=R_Q,
+and at (pi,w) the absolute value of B_0 is bounded by the cofactor
+estimate: (delta+deg_Y Q)* (delta+deg_Y Q-1)! times a max-entry
+bound to the power delta+deg_Y Q-1. Thus
+  |Q(pi,w)| >= |R_Q(pi)| / (cofactor bound).
+For algebraic coefficients one must take a fixed number-field norm
+of the resultant and bound the other conjugates, which adds losses.
+Do not use the rational-integer bound directly for arbitrary
+algebraic-coefficient Q.
+
+Established quantitative pi transcendence measure (classical input,
+not an audited Lean donor):
+  -log|R(pi)| <= C0*D*(log H_R + D log D)*(1+log D)
+for nonzero integer R of degree <=D and length/height <=H_R,
+with suitable harmless max(2,...) conventions.
+Reference: "Algebraic Values of Certain Analytic Functions",
+IMRN 2015, Fact 2.6 (Waldschmidt measure),
+https://academic.oup.com/imrn/article/2015/4/1141/779889 .
+This classical estimate is not a solution of Schanuel and is not
+assumed in the native compiled receiver.
+
+Even for a FIXED even period 2*pi*m and bounded r, in the example
+A=B=C=n the raw evaluated polynomial has degree_X=O(n),
+degree_Y=O(n) and log length O(n^2 log n). The corresponding resultant
+has degree O_P(n) and log length O_P(n^2 log n). The standard
+pi measure gives a lower bound of order exp(-O_P(n^3 (log n)^2)).
+The fixed-disk analytical bound exp(-c n^2 log n) is not small enough
+to contradict it. At growing detector points the gap is larger.
+
+Therefore neither the power reduction, the Siegel kernel, nor the
+finite detector alone produces numerical admission. The specific
+quantitative barriers are the degree/height loss in arithmetic
+nonzero separation and extending the fixed-disk smallness estimates
+to the whole detector window. This comparison explains why simply
+adding more auxiliary monomials is insufficient.
+
+19. R3: ONE PRECISE PROVIDER TARGET, NOT A CLAIM OF SOLUTION
+-----------------------------------------------------------
+NATIVE_PERIOD_GRID_EXTRAPOLATION:
+For a putative dependence P and squarefree d, construct a nonzero
+integer auxiliary vector in the kernel of 15.2 and prove that its
+analytic smallness exceeds the arithmetic nonzero lower separation
+at ALL the finite detector evaluations of section 17 (including
+derivatives of orders 0,...,B). The exact norm and range needed are
+defined by the degree parameters and integer kernel, not arbitrary
+convergence of traces. Such an estimate forces those evaluations
+to vanish; section 17 then contradicts nonzero auxiliary vector,
+eliminating P. It would therefore imply numerical tangent admission
+and the native A-Tier equivalence from section 14.
+
+This is a genuine sufficient arithmetic-analytic extrapolation task;
+no upper/lower separation of the required strength has been proved.
+It is an alternative to the earlier jet-growth provider B05.
+For formal work prioritize sections 15.1/15.3 (integer polynomial
+degree/length and native Siegel), section 17 (finite recurrence
+detector), then work on extrapolation, not on more equivalent forms
+of the already certified numerical admission proposition.

@@ -92,7 +92,8 @@ theorem cs01_readout_at_code (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
     (i : DirichletLIndex) :
     rcReadout b σ hb hs ht (value b c.val) i = dirichletLSeries b σ c i := by
   classical
-  rw [rcReadout, dif_pos (rcCodeToH b σ c).property]
+  have hm : value b c.val ∈ H b σ := ⟨c.val, c.property, rfl⟩
+  rw [rcReadout, dif_pos hm]
   change dirichletLSeries b σ
     ((rcCodeHomeomorph b σ hb hs ht).symm
       (rcCodeHomeomorph b σ hb hs ht c)) i = _
