@@ -37,8 +37,11 @@ private theorem floor_cast (d t : ℕ) :
     unfold layerSum Inverse.mass
     push_cast
     <;> rfl
-  rw [← he]
-  norm_cast
+  have hcast : ((1 / ((d : ℚ) + 1) : ℚ) : ℝ) < (layerSum t : ℝ) ↔
+      1 / ((d : ℚ) + 1) < layerSum t := Rat.cast_lt
+  rw [← hcast, he]
+  push_cast
+  <;> rfl
 
 theorem positive_iff_layer :
     CollatzDensity.COLLATZ_POSITIVE_NATURAL_DENSITY ↔ LayerFloor := by
