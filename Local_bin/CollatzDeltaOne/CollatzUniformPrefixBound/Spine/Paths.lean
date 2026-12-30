@@ -79,7 +79,10 @@ private theorem pathSum_step {h : ℕ} (z : Res h) (t j n : ℕ)
       A b 2 * pathSum z (t-2) (j+2) n A (fun r => F (2+r)) := by
   dsimp only
   unfold pathSum
-  rw [sum_pairs (2*n)]
+  -- Match the dependent word length in sum_pairs and give its summand explicitly.
+  rw [Nat.mul_succ 2 n]
+  refine (sum_pairs (2*n) (fun w : Word (2*n+2) =>
+    (∏ k ∈ range (n+1), A (phaseAt h z t j w k) (pc w k)) * F (wt w))).trans ?_
   simp only [mul_sum, ← sum_add_distrib]
   refine sum_congr rfl ?_
   intro w _

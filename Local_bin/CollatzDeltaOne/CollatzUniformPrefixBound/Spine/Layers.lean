@@ -63,7 +63,9 @@ theorem freq_layers (a b h : ℕ) (x : Res h) :
         by_cases hv : wt v = h - wt u
         · have hs : wt u + wt v = h := by omega
           simp only [F, hs, eq_self_iff_true, true_and, if_pos hv]
-          simp only [pMap, sMap, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, hv]
+          -- Compare the two indicators by cases on their common residue test.
+          simp only [pMap, sMap, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, hv] <;>
+            split_ifs <;> first | rfl | contradiction
         · have hs : wt u + wt v ≠ h := by omega
           simp [F, hs, hv]
       · have hs (v : Word b) : wt u + wt v ≠ h := by omega
