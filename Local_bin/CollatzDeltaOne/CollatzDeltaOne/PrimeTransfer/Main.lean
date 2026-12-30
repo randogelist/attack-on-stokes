@@ -1,4 +1,4 @@
-import CollatzDeltaOne.PrimeTransfer.Pairs
+import CollatzDeltaOne.PrimeTransfer.Precision
 import CollatzDeltaOne.PrimeTransfer.Sieve
 import CollatzDeltaOne.PrimeTransfer.Moments
 import CollatzDeltaOne.PrimeTransfer.Agreement.FinitePrecision
@@ -239,6 +239,16 @@ theorem compare_pairs {P Q : Lists} (hne : Populated P Q)
   exact (pair_criterion (sub_nonneg.mpr hu) (by linarith only [hp]) hne h).trans
     ((densityOne_iff hd).symm.trans (fixed_progression m b hm hb))
 
+set_option maxHeartbeats 3200000 in
+set_option maxRecDepth 8192 in
+/-- The first eight positive multiples of five give 64 ordered pairs. -/
+theorem eight_multiples :
+    Progressions.apart 5 5 8 9 = 14 ∧ Progressions.apart 5 5 8 10 = 4 ∧
+    Progressions.pairCheck 5 5 8 8 9 = false ∧
+    Progressions.pairCheck 5 5 8 8 10 = true := by
+  decide +kernel
+
+#print axioms eight_multiples
 #print axioms fixed_progression
 #print axioms one_root
 #print axioms compare_pairs
@@ -247,7 +257,7 @@ theorem compare_pairs {P Q : Lists} (hne : Populated P Q)
 transfer, moment or sieve estimate is an input to this theorem. -/
 theorem frontier :
     ∃ δ : ℝ, Front.bound ≤ δ ∧
-      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^125)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
+      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^124)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
       (δ = 1 ↔ CollatzDensity.OrdinaryCollatz) ∧
       (δ = 1 ↔ CollatzDensity.ProgressionDensityOne) ∧
       (δ = 1 ↔ CofinalCertificates) ∧
