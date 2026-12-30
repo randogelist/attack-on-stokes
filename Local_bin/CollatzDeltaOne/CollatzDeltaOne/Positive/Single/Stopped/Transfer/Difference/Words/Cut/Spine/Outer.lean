@@ -152,7 +152,7 @@ open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
-private theorem outer_lift {s q x c : ℕ} (h : x ≡ c [MOD 3^s]) :
+theorem outer_lift {s q x c : ℕ} (h : x ≡ c [MOD 3^s]) :
     ∃! z : Fin (3^q), c + 3^s*z.val ≡ x [MOD 3^(s+q)] := by
   let m := 3^s
   let f : Fin (3^q) → Fin (3^q) := fun z =>

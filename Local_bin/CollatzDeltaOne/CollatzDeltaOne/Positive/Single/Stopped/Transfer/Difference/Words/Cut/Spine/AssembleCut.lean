@@ -130,9 +130,12 @@ theorem window_error {y : ℕ} (hw : WindowEstimate y) (H : Nearby r t) :
   obtain ⟨hrl,hru⟩ := abs_le.mp hr
   exact abs_le.mpr ⟨by linarith only [hl,hu',htu,hrl],by linarith only [hu,hl',htl,hru]⟩
 
-theorem cutAt_of_estimates {y : ℕ} (hd : NC111) (hw : WindowEstimate y) (H : Nearby r t) :
+theorem cutAt_of_error {y : ℕ} (hd : NC111) (H : Nearby r t)
+    (hw : ∀ᶠ N : ℕ in atTop,
+      |stopped y t - stopped y r - (highTotal H y N - lowTotal H y N)| ≤
+        4 * Real.exp (-5*Real.log r)) :
     CutAt r t (stopped y) := by
-  obtain ⟨N,hs,he⟩ := ((simultaneous_decay hd H).and (window_error hw H)).exists
+  obtain ⟨N,hs,he⟩ := ((simultaneous_decay hd H).and hw).exists
   rw [window_difference H y N] at he
   refine ⟨(lengths r).card,keys r t,cutSubgroup r t H.lt.le,weightsAt r t y N,
     fun i => loss (plan H i) (beyond r t N i),
@@ -143,6 +146,10 @@ theorem cutAt_of_estimates {y : ℕ} (hd : NC111) (hw : WindowEstimate y) (H : N
     hs,?_,?_,he⟩
   · exact fun i => (loss_actual H.start H.lt.le H.upper (plan H i) (beyond r t N i)).1
   · exact fun i => (loss_actual H.start H.lt.le H.upper (plan H i) (beyond r t N i)).2
+
+theorem cutAt_of_estimates {y : ℕ} (hd : NC111) (hw : WindowEstimate y) (H : Nearby r t) :
+    CutAt r t (stopped y) :=
+  cutAt_of_error hd H (window_error hw H)
 
 theorem cuts_of_estimates {y : ℕ} (hd : NC111) (hw : WindowEstimate y) :
     Cuts (stopped y) :=
