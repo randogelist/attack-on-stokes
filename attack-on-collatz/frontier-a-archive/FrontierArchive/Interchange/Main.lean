@@ -1,0 +1,43 @@
+import FrontierArchive.Interchange.NativeIteratedLimits
+
+set_option format.width 2000
+
+#print CollatzNativeGeometry.C
+#print CollatzNativeGeometry.Good
+#print CollatzNativeGeometry.Collatz
+#print CollatzNativeGeometry.J
+#print CollatzNativeGeometry.absorbed
+#print CollatzNativeLimits.U
+#print CollatzNativeLimits.EventuallyEq
+#print CollatzNativeLimits.IteratedLimit
+#print CollatzNativeLimits.InterchangePostulate
+
+#check CollatzNativeGeometry.ABSORBED_IFF_FIRST_FAILURE
+#check CollatzNativeGeometry.BASIN_EARLY_SIZE_BOUND
+#check CollatzNativeGeometry.BASIN_EARLY_STRONG_BOUND
+#check CollatzNativeInterchange.FIXED_DEPTH_EVENTUALLY_ZERO
+#check CollatzNativeInterchange.TERMINAL_IFF_BAD
+#check CollatzNativeLimits.DEPTH_THEN_TOWER_LIMIT
+#check CollatzNativeLimits.TOWER_THEN_DEPTH_LIMIT
+#check CollatzNativeLimits.INTERCHANGE_POSTULATE_IMPLIES_COLLATZ
+#check CollatzNativeLimits.INTERCHANGE_POSTULATE_IFF_COLLATZ
+#check CollatzNativeLimits.ITERATED_POSTULATE_IFF_COFINAL_POSTULATE
+
+#print axioms CollatzNativeGeometry.successful_restart
+#print axioms CollatzNativeGeometry.ABSORBED_IFF_FIRST_FAILURE
+#print axioms CollatzNativeGeometry.ABSORBED_IFF_BAD
+#print axioms CollatzNativeGeometry.BASIN_EARLY_SIZE_BOUND
+#print axioms CollatzNativeGeometry.BASIN_EARLY_STRONG_BOUND
+#print axioms CollatzNativeInterchange.TOWER_GOOD_IFF
+#print axioms CollatzNativeInterchange.TERMINAL_IFF_BAD
+#print axioms CollatzNativeInterchange.FIXED_DEPTH_EVENTUALLY_ZERO
+#print axioms CollatzNativeInterchange.INTERCHANGE_POSTULATE_IMPLIES_COLLATZ
+#print axioms CollatzNativeLimits.EVENTUALLY_EQ_UNIQUE
+#print axioms CollatzNativeLimits.ITERATED_LIMIT_UNIQUE
+#print axioms CollatzNativeLimits.FIXED_DEPTH_LIMIT_ZERO
+#print axioms CollatzNativeLimits.FIXED_TOWER_LIMIT_BAD_BIT
+#print axioms CollatzNativeLimits.DEPTH_THEN_TOWER_LIMIT
+#print axioms CollatzNativeLimits.TOWER_THEN_DEPTH_LIMIT
+#print axioms CollatzNativeLimits.INTERCHANGE_POSTULATE_IMPLIES_COLLATZ
+#print axioms CollatzNativeLimits.INTERCHANGE_POSTULATE_IFF_COLLATZ
+#print axioms CollatzNativeLimits.ITERATED_POSTULATE_IFF_COFINAL_POSTULATE

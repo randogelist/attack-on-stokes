@@ -1,0 +1,18 @@
+import FrontierArchive.Anchor.AnchorIntegration
+
+#check CollatzDensity.PredecessorDensity
+#check CollatzDensity.OrdinaryCollatz
+#check CollatzDensity.ProgressionDensityOne
+#check CollatzDensity.conditional_ordinary_equivalence
+#check FiniteFrontier.ArbitrarilyAccurateCertificates
+#check FiniteFrontier.certificates_iff_density_one
+#check FiniteFrontier.conditional_ordinary_equivalence
+
+#print CollatzDensity.PredecessorDensity
+#print CollatzDensity.OrdinaryCollatz
+#print CollatzDensity.ProgressionDensityOne
+#print FiniteFrontier.ArbitrarilyAccurateCertificates
+
+#check CollatzFrontierAIntegrated.ActualFrontierAAdapters
+#check CollatzFrontierAIntegrated.MAOZUR_COLLATZ_IFF_FRONTIER_A
+#check CollatzFrontierAIntegrated.FRONTIER_A_IFF_ARBITRARILY_ACCURATE_CERTIFICATES

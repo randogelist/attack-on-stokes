@@ -1,0 +1,12 @@
+import FrontierArchive.FiniteChecker.FiniteDepthChecker
+
+#check CollatzReducedFrontier.Rooted384
+#check CollatzReducedFrontier.Reduced34
+#check CollatzReducedFrontier.reduced34_card
+#check CollatzReducedFrontier.qm28_rail_exact
+#check CollatzReducedFrontier.CellWitness
+#check CollatzReducedFrontier.FiniteDepthWitness
+#check CollatzReducedFrontier.FiniteDepthWitness.check
+#check CollatzReducedFrontier.CHECKED_FINITE_DEPTH_WITNESS_IMPLIES_COLLATZ
+#check CollatzReducedFrontier.AcceptedReducedFiniteWitness
+#check CollatzReducedFrontier.ACCEPTED_REDUCED_FINITE_WITNESS_IMPLIES_COLLATZ

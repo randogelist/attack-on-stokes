@@ -20,6 +20,14 @@ version first; the finite-support duality is a separate elementary lemma.
 This is the L1 distance (twice conventional total variation). It does not
 assert natural-density almost-boundedness or convergence to one.
 
+## Frontier A sources
+
+The [zero-density package](frontier-a-zero-density/FrontierAZeroDensity.lean)
+checks the conditional closure for the actual restart profile.
+The [Frontier A archive](frontier-a-archive/README.md) contains separate
+Lean developments for transport, localization, finite certificates and
+superdyadic counting, with an index by original release.
+
 ## Constructive first-return subtrack
 
 A separate constructive closure track is now integrated into the root package

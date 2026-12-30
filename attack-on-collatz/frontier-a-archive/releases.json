@@ -1,0 +1,744 @@
+[
+  {
+    "archive": "COROLATZ/COLLATZ_FRONTIER_A_GOAL_DEPLOYMENT_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Goal.Main"
+    ],
+    "modules": {
+      "FrontierA": "FrontierArchive.Goal.FrontierA",
+      "Limits": "FrontierArchive.Goal.Limits",
+      "Main": "FrontierArchive.Goal.Main"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_AFFINE_CHART_LEAN_v0_2_0.zip",
+    "roots": [
+      "FrontierArchive.Affine.Main"
+    ],
+    "modules": {
+      "ActualEquivalence": "FrontierArchive.Reduced.ActualEquivalence",
+      "AffineChart": "FrontierArchive.Affine.AffineChart",
+      "BlockCertificate": "FrontierArchive.Reduced.BlockCertificate",
+      "Main": "FrontierArchive.Affine.Main",
+      "QM28Main": "FrontierArchive.Reduced.QM28Main",
+      "Reduced3072": "FrontierArchive.Affine.Reduced3072",
+      "ReducedFrontier": "FrontierArchive.Reduced.ReducedFrontier",
+      "ResidualDyadic": "FrontierArchive.Reduced.ResidualDyadic"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_EQUIVALENCE_CONSTRUCTION_LEAN_v0_4_0.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.Construction.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAEquivalenceConstruction": "FrontierArchive.Construction.FrontierAEquivalenceConstruction",
+      "FrontierALocalization": "FrontierArchive.Construction.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.Construction.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.Construction.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_EQUIVALENCE_CONSTRUCTION_LEAN_v0_4_0_FIX1.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.ConstructionFix.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAEquivalenceConstruction": "FrontierArchive.ConstructionFix.FrontierAEquivalenceConstruction",
+      "FrontierALocalization": "FrontierArchive.ConstructionFix.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.ConstructionFix.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.ConstructionFix.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_EQUIVALENCE_CONSTRUCTION_LEAN_v0_4_0_FIX2.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.ConstructionFix.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAEquivalenceConstruction": "FrontierArchive.ConstructionFix.FrontierAEquivalenceConstruction",
+      "FrontierALocalization": "FrontierArchive.ConstructionFix.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.ConstructionFix.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.ConstructionFix.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_EQUIVALENCE_CONSTRUCTION_LEAN_v0_4_0_FIX3.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.ConstructionFix.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAEquivalenceConstruction": "FrontierArchive.ConstructionFix.FrontierAEquivalenceConstruction",
+      "FrontierALocalization": "FrontierArchive.ConstructionFix.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.ConstructionFix.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.ConstructionFix.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_INTERCHANGE_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Interchange.Main"
+    ],
+    "modules": {
+      "Main": "FrontierArchive.Interchange.Main",
+      "NativeDaggerGeometry": "FrontierArchive.Interchange.NativeDaggerGeometry",
+      "NativeInterchange": "FrontierArchive.Interchange.NativeInterchange",
+      "NativeIteratedLimits": "FrontierArchive.Interchange.NativeIteratedLimits"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_LOCALIZATION_LEAN_v0_3_0.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.Localization.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierALocalization": "FrontierArchive.Construction.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.Localization.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.Construction.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_LOCALIZATION_LEAN_v0_3_0_FIX1.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.Localization.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierALocalization": "FrontierArchive.Construction.FrontierALocalization",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.Localization.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "UpperHarmonicTransfer": "FrontierArchive.Construction.UpperHarmonicTransfer",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_DEVELOPED_LEAN_v0_3_0_FIX1.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.Developed.LiteratureMain",
+      "FrontierArchive.Developed.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Developed.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Developed.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Developed.Dagger.Restart",
+      "DevelopedEquivalence": "FrontierArchive.Developed.DevelopedEquivalence",
+      "DirectBasinClosure": "FrontierArchive.Developed.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Developed.Framework.JointDynamics",
+      "Framework.OrdinaryDynamics": "FrontierArchive.Developed.Framework.OrdinaryDynamics",
+      "FrontierTarget": "FrontierArchive.Developed.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "LiteratureAnchor": "FrontierArchive.Developed.LiteratureAnchor",
+      "LiteratureMain": "FrontierArchive.Developed.LiteratureMain",
+      "Main": "FrontierArchive.Developed.Main",
+      "ZeroDensityCore": "FrontierArchive.Developed.ZeroDensityCore"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_LEAN_v0_1_0(2).zip",
+    "roots": [
+      "FrontierArchive.LayerGeometry.Main"
+    ],
+    "modules": {
+      "Dagger.Closure": "FrontierArchive.LayerGeometry.Dagger.Closure",
+      "Dagger.Counting": "FrontierArchive.LayerGeometry.Dagger.Counting",
+      "Dagger.LayerGeometry": "FrontierArchive.LayerGeometry.Dagger.LayerGeometry",
+      "Dagger.Partition": "FrontierArchive.LayerGeometry.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.LayerGeometry.Dagger.Restart",
+      "Framework.BasicDynamics": "FrontierArchive.LayerGeometry.Framework.BasicDynamics",
+      "Framework.JointDynamics": "FrontierArchive.LayerGeometry.Framework.JointDynamics",
+      "FrontierAProof": "FrontierArchive.LayerGeometry.FrontierAProof",
+      "Main": "FrontierArchive.LayerGeometry.Main"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Mazur.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAProof": "FrontierArchive.Mazur.FrontierAProof",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.Mazur.Main"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_PROOF_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.MazurProof.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAProof": "FrontierArchive.MazurProof.FrontierAProof",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.MazurProof.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_THREE_FILES_v0_4_0.zip",
+    "roots": [
+      "FrontierArchive.MazurThree.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.MazurThree.Collatz",
+      "Equivalence": "FrontierArchive.MazurThree.Equivalence",
+      "OurMathematics": "FrontierArchive.MazurThree.OurMathematics"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_MAZUR_ZERO_DENSITY_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.ZeroDensity.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.ZeroDensity.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_REDUCED34_FINITE_CHECKER_LEAN_v0_3_0.zip",
+    "roots": [
+      "FrontierArchive.FiniteChecker.Main"
+    ],
+    "modules": {
+      "ActualEquivalence": "FrontierArchive.Reduced.ActualEquivalence",
+      "BlockCertificate": "FrontierArchive.FiniteChecker.BlockCertificate",
+      "FiniteDepthChecker": "FrontierArchive.FiniteChecker.FiniteDepthChecker",
+      "Main": "FrontierArchive.FiniteChecker.Main",
+      "QM28Main": "FrontierArchive.FiniteChecker.QM28Main",
+      "ReducedFrontier": "FrontierArchive.FiniteChecker.ReducedFrontier",
+      "ResidualDyadic": "FrontierArchive.Reduced.ResidualDyadic",
+      "SearchAlgebra": "FrontierArchive.FiniteChecker.SearchAlgebra"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_REDUCED34_QM28_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Reduced.Main"
+    ],
+    "modules": {
+      "ActualEquivalence": "FrontierArchive.Reduced.ActualEquivalence",
+      "BlockCertificate": "FrontierArchive.Reduced.BlockCertificate",
+      "Main": "FrontierArchive.Reduced.Main",
+      "QM28Main": "FrontierArchive.Reduced.QM28Main",
+      "ReducedFrontier": "FrontierArchive.Reduced.ReducedFrontier",
+      "ResidualDyadic": "FrontierArchive.Reduced.ResidualDyadic"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_REDUCED34_RAIL_SEARCH_LEAN_v0_2_0.zip",
+    "roots": [
+      "FrontierArchive.Rail.Main"
+    ],
+    "modules": {
+      "ActualEquivalence": "FrontierArchive.Reduced.ActualEquivalence",
+      "BlockCertificate": "FrontierArchive.FiniteChecker.BlockCertificate",
+      "Main": "FrontierArchive.Rail.Main",
+      "QM28Main": "FrontierArchive.FiniteChecker.QM28Main",
+      "ReducedFrontier": "FrontierArchive.FiniteChecker.ReducedFrontier",
+      "ResidualDyadic": "FrontierArchive.Reduced.ResidualDyadic",
+      "SearchAlgebra": "FrontierArchive.FiniteChecker.SearchAlgebra"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_2_0(1).zip",
+    "roots": [
+      "FrontierArchive.ThreeFileNamed.File3_Equivalence"
+    ],
+    "modules": {
+      "File1_Collatz": "FrontierArchive.ThreeFileNamed.File1_Collatz",
+      "File2_FrontierA": "FrontierArchive.ThreeFileNamed.File2_FrontierA",
+      "File3_Equivalence": "FrontierArchive.ThreeFileNamed.File3_Equivalence",
+      "Internal.ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Internal.Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "Internal.FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "Internal.HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_2_0.zip",
+    "roots": [
+      "FrontierArchive.ThreeFile.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.ThreeFile.Collatz",
+      "Equivalence": "FrontierArchive.ThreeFile.Equivalence",
+      "FrontierA": "FrontierArchive.ThreeFile.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.ThreeFile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.ThreeFile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.ThreeFile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.ThreeFile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.ThreeFile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.ThreeFile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.ThreeFile.Framework.JointDynamics",
+      "Internal.HypothesisDischarge": "FrontierArchive.ThreeFile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_2_1_FIX1.zip",
+    "roots": [
+      "FrontierArchive.ThreeFile.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.ThreeFile.Collatz",
+      "Equivalence": "FrontierArchive.ThreeFile.Equivalence",
+      "FrontierA": "FrontierArchive.ThreeFile.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.ThreeFile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.ThreeFile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.ThreeFile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.ThreeFile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.ThreeFile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.ThreeFile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.ThreeFile.Framework.JointDynamics",
+      "Internal.HypothesisDischarge": "FrontierArchive.ThreeFile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_2_2_FIX2.zip",
+    "roots": [
+      "FrontierArchive.ThreeFile.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.ThreeFile.Collatz",
+      "Equivalence": "FrontierArchive.ThreeFile.Equivalence",
+      "FrontierA": "FrontierArchive.ThreeFile.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.ThreeFile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.ThreeFile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.ThreeFile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.ThreeFile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.ThreeFile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.ThreeFile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.ThreeFile.Framework.JointDynamics",
+      "Internal.HypothesisDischarge": "FrontierArchive.ThreeFile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_3_0_DEVELOPMENT.zip",
+    "roots": [
+      "FrontierArchive.Development.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.ThreeFile.Collatz",
+      "Equivalence": "FrontierArchive.Development.Equivalence",
+      "FrontierA": "FrontierArchive.Development.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.ThreeFile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.ThreeFile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.ThreeFile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.ThreeFile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.ThreeFile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.ThreeFile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.ThreeFile.Framework.JointDynamics",
+      "Internal.HypothesisDischarge": "FrontierArchive.ThreeFile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_THREE_FILE_LEAN_v0_4_0_CANONICAL_CONSTRUCTION.zip",
+    "roots": [
+      "FrontierArchive.Canonical.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.ThreeFile.Collatz",
+      "Equivalence": "FrontierArchive.Canonical.Equivalence",
+      "FrontierA": "FrontierArchive.Canonical.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.ThreeFile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.ThreeFile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.ThreeFile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.ThreeFile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.ThreeFile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.ThreeFile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.ThreeFile.Framework.JointDynamics",
+      "Internal.HypothesisDischarge": "FrontierArchive.ThreeFile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_TRANSPORT_BRIDGE_LEAN_v0_2_0.zip",
+    "roots": [
+      "FrontierArchive.Profile.CacheProbe",
+      "FrontierArchive.Bridge.Main"
+    ],
+    "modules": {
+      "ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "CacheProbe": "FrontierArchive.Profile.CacheProbe",
+      "Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "FrontierAProof": "FrontierArchive.Profile.FrontierAProof",
+      "FrontierATransport": "FrontierArchive.Profile.FrontierATransport",
+      "FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge",
+      "Main": "FrontierArchive.Bridge.Main",
+      "MazurLiteratureAnchor": "FrontierArchive.Profile.MazurLiteratureAnchor",
+      "ZeroDensityClosure": "FrontierArchive.Profile.ZeroDensityClosure"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_TRANSPORT_LEAN_v0_3_0.zip",
+    "roots": [
+      "FrontierArchive.Transport.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.Transport.Collatz",
+      "Equivalence": "FrontierArchive.Transport.Equivalence",
+      "FrontierA": "FrontierArchive.Transport.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Internal.Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "Internal.FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "Internal.FrontierTransport": "FrontierArchive.Transport.FrontierTransport",
+      "Internal.HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_TRANSPORT_LEAN_v0_3_1_FIX1.zip",
+    "roots": [
+      "FrontierArchive.TransportFix.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.Transport.Collatz",
+      "Equivalence": "FrontierArchive.TransportFix.Equivalence",
+      "FrontierA": "FrontierArchive.TransportFix.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Internal.Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "Internal.FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "Internal.FrontierTransport": "FrontierArchive.TransportFix.FrontierTransport",
+      "Internal.HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "Collatz-Final/COLLATZ_FRONTIER_A_TRANSPORT_LEAN_v0_3_2_FIX2.zip",
+    "roots": [
+      "FrontierArchive.TransportFix2.Equivalence"
+    ],
+    "modules": {
+      "Collatz": "FrontierArchive.Transport.Collatz",
+      "Equivalence": "FrontierArchive.TransportFix2.Equivalence",
+      "FrontierA": "FrontierArchive.TransportFix2.FrontierA",
+      "Internal.ActualRestartProfile": "FrontierArchive.Profile.ActualRestartProfile",
+      "Internal.BoundaryAndBlocks": "FrontierArchive.Profile.BoundaryAndBlocks",
+      "Internal.BrutalChain": "FrontierArchive.Profile.BrutalChain",
+      "Internal.Dagger.DensityTransfer": "FrontierArchive.Profile.Dagger.DensityTransfer",
+      "Internal.Dagger.Harmonic": "FrontierArchive.Profile.Dagger.Harmonic",
+      "Internal.Dagger.Partition": "FrontierArchive.Profile.Dagger.Partition",
+      "Internal.Dagger.Restart": "FrontierArchive.Profile.Dagger.Restart",
+      "Internal.DirectBasinClosure": "FrontierArchive.Profile.DirectBasinClosure",
+      "Internal.FocusedImports": "FrontierArchive.Profile.FocusedImports",
+      "Internal.Framework.JointDynamics": "FrontierArchive.Profile.Framework.JointDynamics",
+      "Internal.Framework.RankToCollatz": "FrontierArchive.Profile.Framework.RankToCollatz",
+      "Internal.FrontierTarget": "FrontierArchive.Profile.FrontierTarget",
+      "Internal.FrontierTransport": "FrontierArchive.TransportFix2.FrontierTransport",
+      "Internal.HypothesisDischarge": "FrontierArchive.Profile.HypothesisDischarge"
+    }
+  },
+  {
+    "archive": "MAOZUR/COLLATZ_FRONTIER_A_ANCHOR_FINITE_BRIDGE_LEAN_v0_2_0_FAST16.zip",
+    "roots": [
+      "FrontierArchive.Anchor.Probe"
+    ],
+    "modules": {
+      "AnchorIntegration": "FrontierArchive.Anchor.AnchorIntegration",
+      "CollatzAP": "FrontierArchive.Density.CollatzAP",
+      "CollatzDensity": "FrontierArchive.Density.CollatzDensity",
+      "DensityCounts": "FrontierArchive.Density.DensityCounts",
+      "FiniteFrontier": "FrontierArchive.Density.FiniteFrontier",
+      "FrontierAEquivalenceCore": "FrontierArchive.Anchor.FrontierAEquivalenceCore",
+      "MazurAnchor": "FrontierArchive.Anchor.MazurAnchor",
+      "MazurDetails": "FrontierArchive.Anchor.MazurDetails",
+      "Probe": "FrontierArchive.Anchor.Probe",
+      "TaoDetails": "FrontierArchive.Anchor.TaoDetails",
+      "TaoPublic": "FrontierArchive.Anchor.TaoPublic"
+    }
+  },
+  {
+    "archive": "MAOZUR/COLLATZ_FRONTIER_A_ANCHOR_FINITE_BRIDGE_LEAN_v0_2_6_FINALBIND16.zip",
+    "roots": [
+      "FrontierArchive.AnchorFix.PatchSource",
+      "FrontierArchive.Anchor.Probe"
+    ],
+    "modules": {
+      "AnchorIntegration": "FrontierArchive.Anchor.AnchorIntegration",
+      "CollatzAP": "FrontierArchive.Density.CollatzAP",
+      "CollatzDensity": "FrontierArchive.Density.CollatzDensity",
+      "DensityCounts": "FrontierArchive.Density.DensityCounts",
+      "FiniteFrontier": "FrontierArchive.Density.FiniteFrontier",
+      "FrontierAEquivalenceCore": "FrontierArchive.Anchor.FrontierAEquivalenceCore",
+      "MazurAnchor": "FrontierArchive.Anchor.MazurAnchor",
+      "MazurDetails": "FrontierArchive.Anchor.MazurDetails",
+      "PatchSource": "FrontierArchive.AnchorFix.PatchSource",
+      "Probe": "FrontierArchive.Anchor.Probe",
+      "TaoDetails": "FrontierArchive.Anchor.TaoDetails",
+      "TaoPublic": "FrontierArchive.Anchor.TaoPublic"
+    }
+  },
+  {
+    "archive": "MAOZUR/COLLATZ_FRONTIER_A_CROWN_SUPERDYADIC_LEAN_v0_1_0.zip",
+    "roots": [
+      "FrontierArchive.Crown.Main"
+    ],
+    "modules": {
+      "Arithmetic": "FrontierArchive.Crown.Arithmetic",
+      "BlockBudget": "FrontierArchive.Crown.BlockBudget",
+      "CanonicalCounting": "FrontierArchive.Crown.CanonicalCounting",
+      "Closure": "FrontierArchive.Crown.Closure",
+      "CrownClock": "FrontierArchive.Crown.CrownClock",
+      "CrownGreenBridge": "FrontierArchive.Crown.CrownGreenBridge",
+      "Deployment": "FrontierArchive.Crown.Deployment",
+      "FirstPassage": "FrontierArchive.Crown.FirstPassage",
+      "FrontierA": "FrontierArchive.Crown.FrontierA",
+      "FrontierLocalization": "FrontierArchive.Crown.FrontierLocalization",
+      "GeometricBudget": "FrontierArchive.Crown.GeometricBudget",
+      "Green": "FrontierArchive.Crown.Green",
+      "HalfHeight": "FrontierArchive.Crown.HalfHeight",
+      "Main": "FrontierArchive.Crown.Main",
+      "Minimum": "FrontierArchive.Crown.Minimum",
+      "ProductCorrection": "FrontierArchive.Crown.ProductCorrection",
+      "RootBudget": "FrontierArchive.Crown.RootBudget",
+      "Routing": "FrontierArchive.Crown.Routing",
+      "SuperdyadicAnchor": "FrontierArchive.Crown.SuperdyadicAnchor",
+      "SuperdyadicFine": "FrontierArchive.Crown.SuperdyadicFine",
+      "Trees": "FrontierArchive.Crown.Trees",
+      "WeightedCounting": "FrontierArchive.Crown.WeightedCounting"
+    }
+  },
+  {
+    "archive": "MAOZUR/COLLATZ_FRONTIER_A_DEPLOYMENT_LEAN_v0_4_0.zip",
+    "roots": [
+      "FrontierArchive.Deployment.FrontierADeployment"
+    ],
+    "modules": {
+      "CrownAlgebra": "FrontierArchive.Deployment.CrownAlgebra",
+      "CrownArithmetic": "FrontierArchive.Deployment.CrownArithmetic",
+      "CrownEncoding": "FrontierArchive.Deployment.CrownEncoding",
+      "CrownWitness": "FrontierArchive.Deployment.CrownWitness",
+      "Definitions": "FrontierArchive.Deployment.Definitions",
+      "Dynamics": "FrontierArchive.Deployment.Dynamics",
+      "FiniteAlgebra": "FrontierArchive.Deployment.FiniteAlgebra",
+      "FrontierAAnalysis": "FrontierArchive.Deployment.FrontierAAnalysis",
+      "FrontierADeployment": "FrontierArchive.Deployment.FrontierADeployment",
+      "FrontierAObstruction": "FrontierArchive.Deployment.FrontierAObstruction",
+      "FrontierAOperator": "FrontierArchive.Deployment.FrontierAOperator",
+      "Main": "FrontierArchive.Deployment.Main",
+      "MatrixWitness": "FrontierArchive.Deployment.MatrixWitness",
+      "QuantitativeDynamics": "FrontierArchive.Deployment.QuantitativeDynamics",
+      "SuperdyadicWitness": "FrontierArchive.Deployment.SuperdyadicWitness",
+      "WitnessBounds": "FrontierArchive.Deployment.WitnessBounds"
+    }
+  },
+  {
+    "archive": "MAOZUR/COLLATZ_FRONTIER_A_EQUIVALENCE_LEAN_v0_1_0_FAST16.zip",
+    "roots": [
+      "FrontierArchive.Equivalence.Main"
+    ],
+    "modules": {
+      "Details": "FrontierArchive.Anchor.FrontierAEquivalenceCore",
+      "Main": "FrontierArchive.Equivalence.Main"
+    }
+  }
+]

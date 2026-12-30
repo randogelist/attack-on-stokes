@@ -1,0 +1,27 @@
+import FrontierArchive.Reduced.ReducedFrontier
+
+open CollatzReducedFrontier
+
+#check CollatzReducedFrontier.Rooted384
+#check CollatzReducedFrontier.Reduced34
+#check CollatzReducedFrontier.Reduced34Explicit
+#check CollatzReducedFrontier.rooted384_card
+#check CollatzReducedFrontier.reduced34_card
+#check CollatzReducedFrontier.reduced34_explicit_period
+#check CollatzReducedFrontier.GlobalBadMinimum
+#check CollatzReducedFrontier.Rooted384Anchor
+#check CollatzReducedFrontier.global_bad_minimum_reduced34
+#check CollatzReducedFrontier.ReducedLeastQM28
+#check CollatzReducedFrontier.ACTUAL_COLLATZ_IFF_REDUCED_LEAST_QM28
+#check CollatzReducedFrontier.ACTUAL_COLLATZ_IFF_NO_REDUCED_GLOBAL_BAD_BOUNDARY
+#check CollatzReducedFrontier.FRONTIER_A_IFF_REDUCED_LEAST_QM28
+#check CollatzReducedFrontier.FRONTIER_A_IFF_NO_REDUCED_GLOBAL_BAD_BOUNDARY
+#check CollatzReducedFrontier.ROOT_QM28_IFF_REDUCED_LEAST_QM28
+
+#print axioms CollatzReducedFrontier.rooted384_card
+#print axioms CollatzReducedFrontier.reduced34_card
+#print axioms CollatzReducedFrontier.reduced34_explicit_period
+#print axioms CollatzReducedFrontier.closed256_hasDescent
+#print axioms CollatzReducedFrontier.global_bad_minimum_reduced34
+#print axioms CollatzReducedFrontier.ACTUAL_COLLATZ_IFF_REDUCED_LEAST_QM28
+#print axioms CollatzReducedFrontier.FRONTIER_A_IFF_REDUCED_LEAST_QM28

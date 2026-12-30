@@ -1,0 +1,12 @@
+import FrontierArchive.LayerGeometry.FrontierAProof
+
+#check CollatzFrontierA.FrontierA
+#check CollatzFrontierA.MazurPredecessorDensity
+#check CollatzFrontierA.BAD_HAS_MAZUR_ELIGIBLE_TARGET
+#check CollatzFrontierA.PREDECESSOR_COUNT_FRONTIER_COVER
+#check CollatzFrontierA.LOWER_LAYERS_SUBLINEAR
+#check CollatzFrontierA.MAZUR_PLUS_FRONTIER_A_IMPLIES_COLLATZ
+#check CollatzFrontierA.MAZUR_FRONTIER_A_IFF_COLLATZ
+
+#print axioms CollatzFrontierA.MAZUR_PLUS_FRONTIER_A_IMPLIES_COLLATZ
+#print axioms CollatzFrontierA.MAZUR_FRONTIER_A_IFF_COLLATZ

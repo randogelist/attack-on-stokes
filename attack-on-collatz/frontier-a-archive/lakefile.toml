@@ -1,0 +1,12 @@
+name = "CollatzFrontierAArchive"
+version = "0.1.0"
+defaultTargets = ["FrontierArchive"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+# Compile the independent developments without importing conflicting declarations together.
+[[lean_lib]]
+name = "FrontierArchive"
+globs = ["FrontierArchive.+"]

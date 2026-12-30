@@ -1,0 +1,31 @@
+import FrontierArchive.Affine.AffineChart
+
+open CollatzReducedFrontier
+
+#check CollatzReducedFrontier.Rooted384
+#check CollatzReducedFrontier.Reduced34
+#check CollatzReducedFrontier.reduced34_card
+#check CollatzReducedFrontier.Reduced116
+#check CollatzReducedFrontier.reduced116_card
+#check CollatzReducedFrontier.reduced116_heavy10_period
+#check CollatzReducedFrontier.GlobalBadMinimum
+#check CollatzReducedFrontier.global_bad_minimum_reduced34
+#check CollatzReducedFrontier.global_bad_minimum_reduced116
+#check CollatzReducedFrontier.Lin
+#check CollatzReducedFrontier.linIter
+#check CollatzReducedFrontier.Action
+#check CollatzReducedFrontier.actionCheck
+#check CollatzReducedFrontier.actionCheck_sound
+#check CollatzReducedFrontier.FixedChart
+#check CollatzReducedFrontier.chartCheck
+#check CollatzReducedFrontier.checkedChart_implies_reducedLeastQM28
+#check CollatzReducedFrontier.AcceptedAffineChart
+#check CollatzReducedFrontier.FINITE_AFFINE_CHART_IMPLIES_REDUCED_LEAST_QM28
+#check CollatzReducedFrontier.FINITE_AFFINE_CHART_IMPLIES_COLLATZ
+#check CollatzReducedFrontier.FINITE_AFFINE_CHART_IMPLIES_FRONTIER_A
+
+#print axioms CollatzReducedFrontier.reduced116_card
+#print axioms CollatzReducedFrontier.reduced116_heavy10_period
+#print axioms CollatzReducedFrontier.actionCheck_sound
+#print axioms CollatzReducedFrontier.checkedChart_implies_reducedLeastQM28
+#print axioms CollatzReducedFrontier.FINITE_AFFINE_CHART_IMPLIES_COLLATZ

@@ -1,0 +1,12 @@
+import FrontierArchive.FiniteChecker.SearchAlgebra
+
+#check CollatzReducedFrontier.Rooted384
+#check CollatzReducedFrontier.Reduced34
+#check CollatzReducedFrontier.reduced34_card
+#check CollatzReducedFrontier.reduced34_explicit_period
+#check CollatzReducedFrontier.ACTUAL_COLLATZ_IFF_REDUCED_LEAST_QM28
+#check CollatzReducedFrontier.QM28Rail
+#check CollatzReducedFrontier.qm28_rail_exact
+#check CollatzReducedFrontier.affine_descent_closes_cell
+#check CollatzReducedFrontier.affine_rail_closes_cell
+#check CollatzReducedFrontier.global_minimum_mixed_cell_yields_QM28

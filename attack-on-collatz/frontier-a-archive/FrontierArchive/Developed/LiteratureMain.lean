@@ -1,0 +1,10 @@
+import FrontierArchive.Developed.LiteratureAnchor
+
+#check CollatzDevelopedLiterature.FRONTIER_A_IFF_COLLATZ
+#print axioms CollatzDevelopedLiterature.FRONTIER_A_IFF_COLLATZ
+
+#check CollatzDevelopedLiterature.HARD_FRONTIER_IFF_COLLATZ
+#print axioms CollatzDevelopedLiterature.HARD_FRONTIER_IFF_COLLATZ
+
+#check CollatzDevelopedLiterature.FRONTIER_A_IMPLIES_COLLATZ
+#print axioms CollatzDevelopedLiterature.FRONTIER_A_IMPLIES_COLLATZ
