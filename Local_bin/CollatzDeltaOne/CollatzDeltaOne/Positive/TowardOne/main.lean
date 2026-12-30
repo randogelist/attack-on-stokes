@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.TowardOne.Window
+import CollatzDeltaOne.Positive.TowardOne.Forcing
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
