@@ -40,6 +40,14 @@ theorem conv_mass {α β : Type} {h : ℕ} (S : Finset α) (T : Finset β)
       · rw [if_pos (he.mpr hv), if_pos hv]
       · rw [if_neg (mt he.mp hv), if_neg hv]
 
+-- The two sums can supply different decision procedures for the same test.
+-- Compare their propositions before doing any arithmetic on the residues.
+private theorem same_indicator {p q : Prop} [Decidable p] [Decidable q] (e : p ↔ q) :
+    (if p then (1 : ℝ) else 0) = (if q then (1 : ℝ) else 0) := by
+  by_cases hp : p
+  · rw [if_pos hp, if_pos (e.mp hp)]
+  · rw [if_neg hp, if_neg (mt e.mpr hp)]
+
 theorem freq_layers (a b h : ℕ) (x : Res h) :
     (freq (a+b) h x : ℝ) = ∑ i ∈ range (h+1), layer a b h i x := by
   let F (i r : ℕ) := if i = h ∧ (r : Res h) = x then (1:ℝ) else 0
@@ -63,7 +71,12 @@ theorem freq_layers (a b h : ℕ) (x : Res h) :
         by_cases hv : wt v = h - wt u
         · have hs : wt u + wt v = h := by omega
           simp only [F, hs, eq_self_iff_true, true_and, if_pos hv]
-          simp only [pMap, sMap, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, hv]
+          refine @same_indicator _ _ _ _ ?_
+          have he : ((2^a * offset v + 3^wt v * offset u : ℕ) : Res h) =
+              pMap a b h v + sMap a (h - wt u) h u := by
+            simp only [pMap, sMap, Nat.cast_add, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, hv] <;>
+              rfl
+          exact ⟨fun hx => he.symm.trans hx, fun hx => he.trans hx⟩
         · have hs : wt u + wt v ≠ h := by omega
           simp [F, hs, hv]
       · have hs (v : Word b) : wt u + wt v ≠ h := by omega

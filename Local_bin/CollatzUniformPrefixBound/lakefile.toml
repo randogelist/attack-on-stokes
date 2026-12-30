@@ -17,5 +17,15 @@ globs = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction",
 name = "CollatzPrefixCount"
 
 [[lean_lib]]
+name = "CollatzUniformMinimumTail"
+
+# Use the inverse-layer proofs from the same checkout. Do not bring in
+# the fixed-window positivity test or the other package's main target.
+[[lean_lib]]
+name = "CollatzDeltaOne"
+srcDir = "../CollatzDeltaOne"
+globs = ["CollatzDeltaOne.Spine.Assemble", "CollatzDeltaOne.Spine.RawMix", "CollatzDeltaOne.Spine.Abel"]
+
+[[lean_lib]]
 name = "CollatzUniformPrefixBound"
 globs = ["CollatzUniformPrefixBound", "CollatzUniformPrefixBound.+"]
