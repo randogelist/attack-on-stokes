@@ -25,6 +25,7 @@ private theorem linear_cap {a t : ℕ} (h : a ≤ t) :
 private theorem scale {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d) (hx : 0 < x)
     (ht : x ≤ 200*d) (hc : 0 ≤ c) (hv : v ≤ c*200*x) (he : 0 ≤ E)
     (h : d^9 * E ≤ A) : v*E ≤ c*200^4 * A / D^6 / x^2 := by
+  have hd0 : 0 < d := hD.trans_le hd
   rw [le_div_iff₀ (by positivity), le_div_iff₀ (by positivity)]
   calc
     _ ≤ c*200*x*E*x^2*D^6 := mul_le_mul_of_nonneg_right
