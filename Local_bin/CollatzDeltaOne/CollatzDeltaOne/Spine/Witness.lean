@@ -6,10 +6,22 @@ namespace CollatzDeltaOne
 open Filter Topology
 set_option autoImplicit false
 
-/-- All the tests at (X,T) are finite. -/
+/-- Each start is counted once, even if several times through T hit 1.
+The filter predicate is a decidable comparison of natural numbers. -/
 def witnessed (X T : ℕ) : Finset ℕ :=
   (Finset.Icc 1 X).filter fun n =>
-    ∃ k ∈ Finset.range (T+1), CollatzDensity.ordinaryOrbit k n = 1
+    0 < ((Finset.range (T+1)).filter fun k =>
+      CollatzDensity.ordinaryOrbit k n = 1).card
+
+theorem mem_witnessed (X T n : ℕ) :
+    n ∈ witnessed X T ↔ n ∈ Finset.Icc 1 X ∧
+      ∃ k ∈ Finset.range (T+1), CollatzDensity.ordinaryOrbit k n = 1 := by
+  rw [witnessed, Finset.mem_filter, Finset.card_pos]
+  constructor
+  · rintro ⟨hn,k,hk⟩
+    exact ⟨hn,k,Finset.mem_filter.mp hk⟩
+  · rintro ⟨hn,k,hk,he⟩
+    exact ⟨hn,k,Finset.mem_filter.mpr ⟨hk,he⟩⟩
 
 def WitnessBound : Prop :=
   ∃ X₀ : ℕ, ∀ X ≥ X₀, ∃ T : ℕ,
@@ -27,7 +39,7 @@ theorem witnessed_eq (X : ℕ) : ∃ T, witnessed X T = Inverse.hits X := by
   let T := (Finset.Icc 1 X).sup t
   refine ⟨T, ?_⟩
   ext n
-  rw [witnessed, Finset.mem_filter, mem_hits]
+  rw [mem_witnessed, mem_hits]
   constructor
   · rintro ⟨hn,k,_,hk⟩
     obtain ⟨hp,hu⟩ := Finset.mem_Icc.mp hn

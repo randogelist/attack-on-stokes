@@ -40,7 +40,7 @@ theorem massAt_total {α β : Type} [Fintype β] (s : Finset α) (f : α → β)
 
 /-- Distinct quotients in a common residue class. -/
 theorem fiber_energy {b D : ℕ} (S : Finset (Word b))
-    (inj : Set.InjOn (fun w => offset w / D) ↑S) :
+    (inj : Set.InjOn (fun w : Word b => offset w / D) (↑S : Set (Word b))) :
     (D:ℝ) * (S.card:ℝ)^2 ≤ (D:ℝ) * S.card + 2 * ∑ w ∈ S, (offset w : ℝ) := by
   induction S using Finset.strongInductionOn with
   | _ S ih =>
@@ -49,7 +49,7 @@ theorem fiber_energy {b D : ℕ} (S : Finset (Word b))
     obtain ⟨x,hx,hmax⟩ := S.exists_max_image (fun w => offset w / D) h
     let T := S.erase x
     have hsub : T ⊆ S := erase_subset _ _
-    have hinj : Set.InjOn (fun w => offset w / D) ↑T := by
+    have hinj : Set.InjOn (fun w : Word b => offset w / D) (↑T : Set (Word b)) := by
       intro u hu v hv he
       exact inj (hsub hu) (hsub hv) he
     have ht := ih T (erase_ssubset hx) hinj
@@ -86,8 +86,11 @@ theorem p_energy (a b h j : ℕ) :
   have he (x : Res h) :
       (3:ℝ)^(h+1) * pMass a b h j x ^ 2 ≤
         (3:ℝ)^(h+1) * pMass a b h j x + 2 * ∑ w ∈ T x, (offset w : ℝ) := by
-    have inj : Set.InjOn (fun w => offset w / D) ↑(T x) := by
+    have inj : Set.InjOn (fun w : Word b => offset w / D) (↑(T x) : Set (Word b)) := by
       intro u hu v hv hd
+      change u ∈ T x at hu
+      change v ∈ T x at hv
+      change offset u / D = offset v / D at hd
       obtain ⟨hu',hu''⟩ := mem_filter.mp hu
       obtain ⟨hv',hv''⟩ := mem_filter.mp hv
       have hc : Nat.Coprime D (2^a) :=
@@ -103,7 +106,7 @@ theorem p_energy (a b h j : ℕ) :
         _ = offset u % D + D * (offset u / D) := (Nat.mod_add_div _ _).symm
         _ = offset v % D + D * (offset v / D) := by rw [hm, hd]
         _ = _ := Nat.mod_add_div _ _
-    have ht := fiber_energy (T x) inj
+    have ht := fiber_energy (D := D) (T x) inj
     have hc : (D:ℝ) = (3:ℝ)^(h+1) := by simp [D]
     rw [hc] at ht
     have hmass : pMass a b h j x = ((T x).card : ℝ) := by

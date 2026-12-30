@@ -44,10 +44,27 @@ private theorem selected_le (i : Fin cells) :
       unfold rowMass
       exact sum_le_sum_of_subset_of_nonneg hs (fun n _ _ => Inverse.factor_nonneg depth n)
 
+/- Keep the cardinality of the residue space, the cut depth and the
+normalization as variables until after the two inequalities are composed.
+In particular the application to a concrete row compares identical
+expressions on naturals, without normalizing 3 ^ (2 ^ 40). -/
+private theorem row_transfer (q l s t c : ℕ) (w r : ℝ)
+    (hs : s = 3^q) (ht : t = 2*(q*l))
+    (hw : w = (2 * (l:ℝ))^q / 4^(q*l))
+    (hc : (3*s-1) * (2*l)^q ≤ 2*s^3*c)
+    (hm : (c:ℝ) * ((3:ℝ)^q / 2^t) ≤ r) :
+    (3 * (s:ℝ) - 1) * w ≤ 2 * (s:ℝ)^2 * r := by
+  have hpos : 0 ≤ 2 * (s:ℝ)^2 :=
+    mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sq_nonneg _)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left hm hpos)
+  rw [hs] at hc
+  rw [hs, ht, hw]
+  exact scale q l c hc
+
 theorem row_of_window (h : WindowCount) : RowBound := by
   intro i
-  exact (scale Q L (selected i).card (h i)).trans
-    (mul_le_mul_of_nonneg_left (selected_le i)
-      (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sq_nonneg (cells : ℝ))))
+  exact row_transfer Q L cells depth (selected i).card weight (rowMass i)
+    (by unfold cells <;> rfl) (by unfold depth <;> rfl) (by unfold weight <;> rfl)
+    (h i) (selected_le i)
 
 end CollatzDeltaOne
