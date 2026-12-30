@@ -86,6 +86,24 @@ theorem reach {y : ℕ} (hy : y % 3 ≠ 0) (t : ℕ) :
   | zero => exact ⟨0, by simp [Nat.ModEq, Nat.mod_one]⟩
   | succ j => exact reach_succ hy j
 
+/-- Every admissible residue is reached within a single period. -/
+theorem reach_bounded {y : ℕ} (hy : y % 3 ≠ 0) (t : ℕ) :
+    ∃ k : ℕ, k < 2 * 3^(t-1) ∧ 4 * 2^k ≡ y [MOD 3^t] := by
+  cases t with
+  | zero => exact ⟨0, by decide, by simp [Nat.ModEq, Nat.mod_one]⟩
+  | succ j =>
+    obtain ⟨k,hk⟩ := reach_succ hy j
+    let m := 2 * 3^j
+    obtain ⟨v,hv⟩ := lift_four j
+    have hu : 2^m ≡ 1 [MOD 3^(j+1)] := by
+      unfold m
+      rw [pow_mul, show (2:ℕ)^2 = 4 by decide, hv, Nat.add_modulus_mul_modEq_iff] <;> exact Nat.ModEq.rfl
+    have hc : 2^(k % m) ≡ 2^k [MOD 3^(j+1)] := by
+      have hh := (hu.pow (k/m)).mul_left (2^(k%m))
+      rw [one_pow, Nat.mul_one, ← pow_mul, ← pow_add, Nat.mod_add_div] at hh
+      exact hh.symm
+    exact ⟨k % m, Nat.mod_lt _ (by unfold m; positivity : 0 < m), (hc.mul_left 4).trans hk⟩
+
 private theorem odds_first (t n : ℕ) :
     Inverse.odds (t+1) n = Inverse.odds t (H n) + n % 2 := by
   have h : Inverse.odds 1 n = n % 2 := by simp [Inverse.odds]
