@@ -1,4 +1,4 @@
-import CollatzDeltaOne.GoodPaths.Core
+import CollatzDeltaOne.GoodPaths.Continuity
 
 /-!
 The two inverse branches have equal mean weight.  A stopped exponential
@@ -67,7 +67,7 @@ private theorem even_sum {t : ℕ} (f : ℕ → ℝ) (hf : Per t f) :
       rw [show 2*i+2 = 2*(i+1) by omega]
   have hstep (i : ℕ) : f (2*(3^t+i)+2) = f (2*i+2) := by
     rw [show 2*(3^t+i)+2 = 2*i+2+3^t+3^t by omega,
-      hf (2*i+2+3^t) (by omega), hf (2*i+2) (by omega)]
+      hf (2*i+2+3^t) (by positivity), hf (2*i+2) (by omega)]
   rw [hr, show (3^(t+1) : ℕ) = 3^t+(3^t+3^t) by rw [pow_succ]; omega,
     sum_range_add]
   have hshift (k : ℕ) :
@@ -112,7 +112,7 @@ private theorem blend_per {t : ℕ} {f g : ℕ → ℝ} (hf : Per t f) (hg : Per
     hstep f hf _ 6 (by omega)]
   by_cases h : y%3 = 2
   · have hm : (y+3^t*3)%3 = 2 := by omega
-    rw [if_pos hm, if_pos h, show (2*(y+3^t*3)-1)/3 = (2*y-1)/3+2*3^t by omega,
+    rw [if_pos hm, if_pos h, show (2*y+6*3^t-1)/3 = (2*y-1)/3+2*3^t by omega,
       hstep g hg _ 2 (by omega)]
   · rw [if_neg (show (y+3^t*3)%3 ≠ 2 by omega), if_neg h]
 
@@ -222,7 +222,7 @@ private theorem budget_step (l a b : ℕ) :
       ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hr (by positivity)
 
-private theorem bound (t l a b : ℕ) :
+private theorem control_aux (t l a b : ℕ) :
     Per t (op t (mark l t a b)) ∧ avg t (op t (mark l t a b)) ≤ budget l a b := by
   induction t generalizing l a b with
   | zero =>
@@ -265,29 +265,23 @@ private theorem bound (t l a b : ℕ) :
         simp only [hit_step l t a b n he, ho, mul_one]
     obtain ⟨h₀,p₀⟩ := ih (l-1) a (b+3)
     obtain ⟨h₁,p₁⟩ := ih (l-1) (a+5) (b+3)
-    rw [op_split t _ _ _ hs]
+    rw [op_split t (mark (l-1) t a (b+3)) (mark (l-1) t (a+5) (b+3))
+      (mark l (t+1) a b) hs]
     refine ⟨blend_per h₀ h₁, ?_⟩
     rw [blend_avg h₀ h₁]
     exact (div_le_div_of_nonneg_right (add_le_add p₀ p₁)
       (by norm_num : (0:ℝ) ≤ 2)).trans (budget_step l a b)
 
 private theorem loss_eq (l t : ℕ) : loss l t = op t (mark l t 0 0) := by
-  simp [loss, mark, Bad, hit]
+  unfold loss
+  apply congrArg (op t)
+  funext n
+  simp [mark, Bad, hit]
 
 private theorem complement (t : ℕ) :
     avg t (K t (fun _ => 1)) + avg t (loss 0 t) = 1 := by
-  have h (y : ℕ) :
-      K t (fun _ => 1) y + loss 0 t y = op t (fun _ => 1) y := by
-    unfold K loss op
-    rw [sum_filter, ← sum_add_distrib]
-    refine sum_congr rfl ?_
-    intro n _
-    have hiff : Bad 0 t n ↔ ¬Good t n := by
-      unfold Good Bad
-      push Not
-      simp
-    rw [hiff]
-    by_cases hn : Good t n <;> simp [hn]
+  have h (y : ℕ) : K t (fun _ => 1) y + loss 0 t y = op t (fun _ => 1) y :=
+    D_loss t y
   unfold avg
   rw [← add_div, ← sum_add_distrib]
   calc
@@ -300,13 +294,13 @@ end Survival
 
 theorem per_loss (l t : ℕ) : Per t (loss l t) := by
   rw [Survival.loss_eq]
-  exact (Survival.bound t l 0 0).1
+  exact (Survival.control_aux t l 0 0).1
 
 theorem mean_loss_sharp (l t : ℕ) :
     avg t (loss l t) ≤ (6/7:ℝ) * rate^l := by
   rw [Survival.loss_eq]
   simpa only [Survival.budget, pow_zero, zero_add, pow_one, one_mul] using
-    (Survival.bound t l 0 0).2
+    (Survival.control_aux t l 0 0).2
 
 theorem mean_loss {l t : ℕ} (h : l ≤ t) : avg t (loss l t) ≤ rate^l := by
   clear h
