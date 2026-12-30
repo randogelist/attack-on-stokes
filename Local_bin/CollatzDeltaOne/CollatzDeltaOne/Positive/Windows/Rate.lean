@@ -45,8 +45,8 @@ def constant : ℝ := ((3:ℝ)^40+1)*50*101^3
 def tailCostAt (s : ℕ) (D : ℕ) (A B : ℝ) : ℝ :=
   (constant*A + constant*B) / (D:ℝ)^s
 
-theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) (hlarge : 3^128 ≤ D) {A B : ℝ}
-    (herr : ∀ t : ℕ, 3^128 ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
+theorem linear_rate_from (s : ℕ) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
+    (herr : ∀ t : ℕ, D ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
     (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^(s+3) * (99/100:ℝ)^n ≤ B) :
     ∀ t ≥ 100*D, ∀ y : ℕ,
     value t y ≤ value (t+1) y + tailCostAt s D A B / ((t:ℝ)+1)^2 := by
@@ -65,7 +65,7 @@ theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) (hlarge : 3^128 ≤ 
     exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
   have he : (d:ℝ)^(s+3) * (err d / 2^d) ≤ A := by
     rw [← mul_div_assoc, div_le_iff₀ (by positivity : 0 < (2:ℝ)^d)]
-    exact herr d (hlarge.trans hd)
+    exact herr d hd
   have hg : (d:ℝ)^(s+3) * (99/100:ℝ)^(d+1) ≤ B := by
     refine le_trans ?_ (hgeom (d+1))
     apply mul_le_mul_of_nonneg_right _ (by positivity)
@@ -83,6 +83,12 @@ theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) (hlarge : 3^128 ≤ 
   exact (two_changes t y d m p h₀ rfl rfl rfl).trans
     (add_le_add le_rfl (add_le_add h₁ h₂))
 
+theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) (hlarge : 3^128 ≤ D) {A B : ℝ}
+    (herr : ∀ t : ℕ, 3^128 ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^(s+3) * (99/100:ℝ)^n ≤ B) :
+    ∀ t ≥ 100*D, ∀ y : ℕ,
+    value t y ≤ value (t+1) y + tailCostAt s D A B / ((t:ℝ)+1)^2 := by
+  exact linear_rate_from s hD (fun t ht => herr t (hlarge.trans ht)) hgeom
 
 end CollatzDeltaOne.Positive.Windows.Rate
 end
