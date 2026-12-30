@@ -299,8 +299,8 @@ private theorem exp_rank : Real.exp Reserve.x₀ = (Q : ℝ) := by
   rw [show (40:ℝ) = ((40:ℕ) : ℝ) by norm_num,Real.exp_nat_mul,Real.exp_log (by norm_num : (0:ℝ) < 2)]
   norm_num
 
-private theorem restart {i : ℕ} (hi : Q ≤ i) :
-    Real.exp shifted ≤ ((805*i/1000 : ℕ) : ℝ) := by
+private theorem restart_at {i : ℕ} {x : ℝ} (hi : Q ≤ i) (hx : Real.exp x ≤ (i:ℝ)) :
+    Real.exp (x-11/50) ≤ ((805*i/1000 : ℕ) : ℝ) := by
   have hh : (511/500 : ℝ) ≤ Real.exp (11/500) := by
     linarith only [Real.add_one_le_exp (11/500)]
   have he : (10000/8048:ℝ) ≤ Real.exp (11/50) := by
@@ -313,12 +313,15 @@ private theorem restart {i : ℕ} (hi : Q ≤ i) :
   have hi' : 10000 ≤ i := le_trans (by norm_num [Q]) hi
   have hz : 8048 * (i : ℝ) ≤ 10000 * ((805*i/1000 : ℕ) : ℝ) := by
     exact_mod_cast (show 8048*i ≤ 10000*(805*i/1000) by omega)
-  unfold shifted
-  rw [Real.exp_sub, exp_rank]
+  rw [Real.exp_sub]
   apply (div_le_iff₀ (Real.exp_pos _)).mpr
-  exact (Nat.cast_le.mpr hi).trans ((by linarith only [hz] :
+  exact hx.trans ((by linarith only [hz] :
       (i : ℝ) ≤ ((805*i/1000 : ℕ) : ℝ) * (10000/8048)).trans
     (mul_le_mul_of_nonneg_left he (Nat.cast_nonneg _)))
+
+private theorem restart {i : ℕ} (hi : Q ≤ i) :
+    Real.exp shifted ≤ ((805*i/1000 : ℕ) : ℝ) :=
+  restart_at hi (exp_rank.le.trans (Nat.cast_le.mpr hi))
 
 theorem nc113_signs {g : ℕ → ℝ} (h : LocalEstimates g) :
     ∃ b e : ℝ, Reserve.Comparison (g Q) b e ∧
@@ -346,6 +349,67 @@ theorem nc113_signs {g : ℕ → ℝ} (h : LocalEstimates g) :
     unfold F
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (he' _ (restart hr)))
+        (by unfold Reserve.fine; positivity)) (by norm_num)
+
+/-- A shrinking diameter, with the full step loss retained. Replacing
+it by a fixed numerical error here would not prove convergence. -/
+theorem nc113_rate {g : ℕ → ℝ} (h : LocalEstimates g) {r : ℕ}
+    (hr : Real.exp shifted ≤ (r:ℝ)) (j : ℕ) (hj : r ≤ j) :
+    |g j - g r| ≤ (Reserve.coarse shifted + 50 * stepLoss shifted) *
+        (Real.exp shifted / (r:ℝ)) := by
+  let A (x : ℝ) := Reserve.coarse x + 50 * stepLoss x
+  have hn (x : ℝ) : 0 ≤ A x := by unfold A Reserve.coarse stepLoss; positivity
+  have hx : 55/2 ≤ shifted := by unfold shifted; linarith only [Reserve.x₀_bounds.1]
+  have hd {x y : ℝ} (hx' : shifted ≤ x) (hxy : x ≤ y) : A y ≤ A x * ratio x y := by
+    obtain ⟨hc,_,hl⟩ := decay (hx.trans hx') hxy
+    unfold A
+    linarith only [hc,hl]
+  have hs (i : ℕ) (hi : r ≤ i) : shifted ≤ Real.log i :=
+    (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le
+      (hr.trans (Nat.cast_le.mpr hi)))).mpr (hr.trans (Nat.cast_le.mpr hi))
+  have hr' := large_rank (hx.trans (hs r le_rfl))
+  have hstep (i : ℕ) (hi : r ≤ i) :
+      A (Real.log (101*i/100 : ℕ)) ≤ 49/50 * A (Real.log i) := by
+    have hi₀ := (Real.exp_pos _).trans_le (hr.trans (Nat.cast_le.mpr hi))
+    have hlog := Real.log_le_log hi₀ (Nat.cast_le.mpr (show i ≤ 101*i/100 by omega))
+    rw [mul_comm (49/50:ℝ)]
+    exact (hd (hs i hi) hlog).trans (mul_le_mul_of_nonneg_left (ratio_step (hr'.trans hi)) (hn _))
+  have he (i k : ℕ) (hi : r ≤ i) (hik : i ≤ k) (hk : 100*k ≤ 101*i) :
+      |g k - g i| ≤ A (Real.log i) / 50 := by
+    unfold A
+    linarith only [h.coarse i k (hr.trans (Nat.cast_le.mpr hi)) hik hk]
+  refine (local_sum (F := fun i => A (Real.log i)) hr' hstep he j hj).trans ?_
+  refine (hd le_rfl (hs r le_rfl)).trans (mul_le_mul_of_nonneg_left ?_ (hn shifted))
+  have hr₀ := (Real.exp_pos _).trans_le hr
+  refine le_trans (b := Real.exp (shifted - Real.log r)) ?_ ?_
+  · unfold ratio
+    exact Real.exp_le_exp.mpr (by linarith only [hs r le_rfl])
+  · rw [Real.exp_sub,Real.exp_log hr₀]
+
+/-- The two NC113 bounds at any starting scale x ≥ log Q. E can
+be any upper bound for the masses from x-0.22 onward. -/
+theorem nc113_pair {g : ℕ → ℝ} (h : LocalEstimates g) (x E : ℝ) (hx : Reserve.x₀ ≤ x)
+    (hE : 0 ≤ E) (hub : ∀ i : ℕ, Real.exp (x-11/50) ≤ (i:ℝ) → g i ≤ E)
+    (r : ℕ) (hr : Real.exp x ≤ (r:ℝ)) (j : ℕ) (hj : r ≤ j) :
+    |g j-g r| ≤ min (Reserve.coarse x) (Reserve.fine x * Real.sqrt E) + 1/10^30 := by
+  have hx' : 55/2 ≤ x := by linarith only [hx,Reserve.x₀_bounds.1]
+  have hs : shifted ≤ x := by unfold shifted; linarith only [hx]
+  have hQ : Q ≤ r := Nat.cast_le.mp (exp_rank.symm.le.trans ((Real.exp_le_exp.mpr hx).trans hr))
+  apply sub_le_iff_le_add.mp
+  refine le_min (sub_le_iff_le_add.mpr ?_) (sub_le_iff_le_add.mpr ?_)
+  · exact from_local (g := g) (F := Reserve.coarse) (fun _ => by unfold Reserve.coarse; positivity)
+      (fun _ _ h₁ h₂ => (decay h₁ h₂).1) x hx' r hr
+      (fun i k hi => h.coarse i k (((Real.exp_le_exp.mpr hs).trans hr).trans
+        (Nat.cast_le.mpr hi))) j hj
+  · have hn (z : ℝ) : 0 ≤ Reserve.fine z * Real.sqrt E := by unfold Reserve.fine; positivity
+    refine from_local (g := g) (F := fun z => Reserve.fine z * Real.sqrt E) hn
+      (fun u v h₁ h₂ => ?_) x hx' r hr ?_ j hj
+    · rw [mul_right_comm (Reserve.fine u)]
+      exact mul_le_mul_of_nonneg_right (decay h₁ h₂).2.1 (Real.sqrt_nonneg _)
+    · intro i k hi hik hk
+      have hh := hub _ (restart_at (hQ.trans hi) (hr.trans (Nat.cast_le.mpr hi)))
+      refine (h.fine i k (hQ.trans hi) hik hk).trans (add_le_add ?_ le_rfl)
+      exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hh)
         (by unfold Reserve.fine; positivity)) (by norm_num)
 
 end CollatzDeltaOne.Positive.Single
