@@ -148,7 +148,7 @@ private theorem sparse_card {α : Type} {l W : ℕ} (hw : 0 < W) (hl : W^2 ≤ l
   rw [← mul_div_assoc,le_div_iff₀ hd,mul_comm ((4:ℝ)^l)]
   exact_mod_cast (Nat.mul_le_mul_right W hc').trans hmass
 
-private theorem initial_residue (star : ℤ) (p : ℕ) :
+theorem initial_residue (star : ℤ) (p : ℕ) :
     star*3^p ≡ star*3^(p%4) [ZMOD (4:ℤ)^2] := by
   have h : (3:ℤ)^4 ≡ 1 [ZMOD (4:ℤ)^2] := by decide
   have he := h.pow (p/4)
@@ -158,21 +158,25 @@ private theorem initial_residue (star : ℤ) (p : ℕ) :
   rw [mul_one,mul_assoc,← pow_mul,← pow_add,Nat.mod_add_div] at hp
   exact hp
 
-theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
-    (hc : ∀ i < g, c i ≤ 2) (hg : 2 ≤ g) (hs : ¬ (4:ℤ) ∣ star) (hl : (2^(2*g-3))^2 ≤ l)
+/-- The residue period at depth two and the spacing at the leaves
+can be chosen separately for each parity of the starting coefficient. -/
+theorem middle_from {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
+    (hc : ∀ i < g, c i ≤ 2) (hg : 2 ≤ g)
+    (a W : ℕ) (B : ℝ) (ha : 0 < a) (hB : 0 ≤ B)
+    (hires : ∀ p : ℕ, star*3^p ≡ star*3^(p%a) [ZMOD (4:ℤ)^2])
+    (hgap : ∀ {p q : ℕ}, q < p → (4:ℤ)^g ∣ star*3^p - star*3^q → W ≤ p-q)
+    (hcard : ∀ (T : Finset α) (u : α → Word (2*l)), Set.InjOn u ↑T →
+      (∀ w ∈ T, ∀ v ∈ T, wt (u v) < wt (u w) → W ≤ wt (u w) - wt (u v)) →
+      (T.card : ℝ) ≤ B)
     (S : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑S) (b m : α → ℕ → ℤ)
     (h : ∀ w ∈ S, Chain (3^(r+1)) c (b w) (m w) g)
     (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) g)
     (h0 : ∀ w ∈ S, b w 0 = star * 3^(wt (u w)))
     (F : α → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
     (hw : ∀ w ∈ S, F w ≤ ∏ i ∈ range g, factor (3^(r+1)) (c (i+1)) (b w (i+1))) :
-    (∑ w ∈ S, F w) ≤ (4:ℝ)^l * (4 / ((2^(2*g-3):ℕ):ℝ)) *
-      ((4 * ∏ i ∈ range (g-2), cost (c (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
+    (∑ w ∈ S, F w) ≤ B *
+      (((a:ℝ) * ∏ i ∈ range (g-2), cost (c (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
   let D := (3:ℤ)^(r+1)
-  let W := (2:ℕ)^(2*g-3)
-  let B := (4:ℝ)^l * (4 / (W:ℝ))
-  have hW : 0 < W := by unfold W; positivity
-  have hB : 0 ≤ B := by unfold B; positivity
   let P := fun w => tiny D star (2*g) (wt (u w))
   let U := S.filter P
   let V := S.filter (fun w => ¬ P w)
@@ -181,17 +185,17 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
   have leaf : ∀ T ⊆ U, (∀ w ∈ T, ∀ v ∈ T, key g (b w) = key g (b v)) →
       (T.card : ℝ) ≤ B := by
     intro T ht he
-    refine sparse_card hW hl T u (hin.mono (show (↑T : Set α) ⊆ ↑S from ht.trans hu)) ?_
+    refine hcard T u (hin.mono (show (↑T : Set α) ⊆ ↑S from ht.trans hu)) ?_
     intro w hw v hv hlt
-    apply spacing hg hs hlt
+    apply hgap hlt
     rw [← h0 w (hu (ht hw)), ← h0 v (hu (ht hv))]
     exact Int.modEq_iff_dvd.mp (show b v 0 ≡ b w 0 [ZMOD (4:ℤ)^g] from he v hv w hw)
   have ht : ∀ w ∈ U, 40000 * 3^(2*g) * |b w 0| ≤ (3:ℤ)^(r+1) := by
     intro w hw
     rw [h0 w (hu hw)]
     exact (mem_filter.mp hw).2
-  have h1 : (∑ w ∈ U, F w) ≤ B * (4 * ∏ i ∈ range (g-2), cost (c (2+i+1))) := by
-    let f := fun w => wt (u w) % 4
+  have h1 : (∑ w ∈ U, F w) ≤ B * ((a:ℝ) * ∏ i ∈ range (g-2), cost (c (2+i+1))) := by
+    let f := fun w => wt (u w) % a
     let A := fun w i => factor ((3:ℤ)^(r+1)) (c (i+1)) (b w (i+1))
     have skip (w : α) (hw' : w ∈ U) :
         F w ≤ ∏ i ∈ range (g-2), A w (2+i) := by
@@ -208,24 +212,24 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
       rw [Nat.add_sub_of_le hg] at split_at
       rw [split_at]
       exact mul_le_of_le_one_left (Finset.prod_nonneg (fun _ _ => factor_nonneg _ _ _)) head
-    rw [regroup U (range 4) f (fun w _ => mem_range.mpr (Nat.mod_lt _ (by decide)))]
+    rw [regroup U (range a) f (fun w _ => mem_range.mpr (Nat.mod_lt _ ha))]
     calc
-      _ ≤ ∑ _a ∈ range 4, B * ∏ i ∈ range (g-2), cost (c (2+i+1)) := by
+      _ ≤ ∑ _a ∈ range a, B * ∏ i ∈ range (g-2), cost (c (2+i+1)) := by
         apply sum_le_sum
-        intro a _
-        let T := U.filter (fun w => f w = a)
+        intro x _
+        let T := U.filter (fun w => f w = x)
         have hT : T ⊆ U := filter_subset _ _
-        have hk : ∀ w ∈ T, key 2 (b w) = (star*3^a) % (4:ℤ)^2 := by
+        have hk : ∀ w ∈ T, key 2 (b w) = (star*3^x) % (4:ℤ)^2 := by
           intro w hw'
-          have he : wt (u w) % 4 = a := (mem_filter.mp hw').2
+          have he : wt (u w) % a = x := (mem_filter.mp hw').2
           unfold key
           rw [h0 w (hu (hT hw')), ← he]
-          exact initial_residue star (wt (u w))
+          exact hires (wt (u w))
         have hh := tree hc U b m (fun w hw => h w (hu hw)) (fun w hw => hb w (hu hw)) ht hB
           leaf (g-2) 2 (Nat.add_sub_of_le hg) T hT
           (fun w hw v hv => (hk w hw).trans (hk v hv).symm)
         exact (sum_le_sum (s := T) (fun w hw' => skip w (hT hw'))).trans hh
-      _ = _ := by rw [sum_const,card_range,nsmul_eq_mul,Nat.cast_ofNat]; ring
+      _ = _ := by rw [sum_const,card_range,nsmul_eq_mul]; ring
   have h2 : (V.card:ℝ) ≤ ((2*g+10:ℕ):ℝ) * B := by
     let J := 2*g+10
     let Q := fun a w => wt (u w) % J = a
@@ -235,7 +239,7 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     rw [← card_range J]
     refine cover_card V (range J) Q hB hcov ?_
     intro a _ T ht' he _ _
-    refine sparse_card hW hl T u (hin.mono (show (↑T : Set α) ⊆ ↑S from ht'.trans hv)) ?_
+    refine hcard T u (hin.mono (show (↑T : Set α) ⊆ ↑S from ht'.trans hv)) ?_
     intro w hw v hv' hlt
     have hc' := hb w (hv (ht' hw)) 0 (Nat.zero_le _)
     rw [h0 w (hv (ht' hw))] at hc'
@@ -247,6 +251,22 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     _ ≤ ∑ _w ∈ V, (1:ℝ) := sum_le_sum (fun w hw => hf w (hv hw))
     _ = (V.card:ℝ) := by simp
     _ ≤ _ := h2.trans_eq (mul_comm _ _)
+
+theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
+    (hc : ∀ i < g, c i ≤ 2) (hg : 2 ≤ g) (hs : ¬ (4:ℤ) ∣ star) (hl : (2^(2*g-3))^2 ≤ l)
+    (S : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑S) (b m : α → ℕ → ℤ)
+    (h : ∀ w ∈ S, Chain (3^(r+1)) c (b w) (m w) g)
+    (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) g)
+    (h0 : ∀ w ∈ S, b w 0 = star * 3^(wt (u w)))
+    (F : α → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
+    (hw : ∀ w ∈ S, F w ≤ ∏ i ∈ range g, factor (3^(r+1)) (c (i+1)) (b w (i+1))) :
+    (∑ w ∈ S, F w) ≤ (4:ℝ)^l * (4 / ((2^(2*g-3):ℕ):ℝ)) *
+      ((4 * ∏ i ∈ range (g-2), cost (c (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
+  have hW : 0 < (2:ℕ)^(2*g-3) := by positivity
+  simpa only [Nat.cast_ofNat] using
+    middle_from (α := α) (star := star) (l := l) (r := r) hc hg 4 (2^(2*g-3)) ((4:ℝ)^l * (4 / ((2^(2*g-3):ℕ):ℝ)))
+      (by decide) (by positivity) (initial_residue star) (by intro p q hlt hd; exact spacing hg hs hlt hd)
+      (fun T u hin hsp => sparse_card hW hl T u hin hsp) S u hin b m h hb h0 F hf hw
 
 end CollatzDeltaOne.Positive.TowardOne.Fan
 end

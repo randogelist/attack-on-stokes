@@ -1,4 +1,5 @@
 import CollatzDeltaOne.Positive.Windows.Staged
+import CollatzDeltaOne.Positive.Windows.Staged
 import CollatzDeltaOne.Positive.TowardOne.Shift
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
@@ -652,6 +653,16 @@ theorem fan_decimal :
 successive moment estimates and the median rank. -/
 theorem staged_density :
     ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^139)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) :=
+  CollatzDeltaOne.Positive.Windows.Staged.decimal
+
+#print axioms staged_density
+/-- Natural density of the positive integers that reach 1, using the
+successive moment estimates and the median rank. -/
+theorem staged_density :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^125)) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) :=

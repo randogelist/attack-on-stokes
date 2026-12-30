@@ -1,4 +1,5 @@
 import CollatzDeltaOne.Positive.Windows.Shorter
+import CollatzDeltaOne.Positive.Windows.Spaced
 
 /-!
 The initial moment uses a single binomial atom. Each subsequent
@@ -57,30 +58,30 @@ private theorem choose_atom (t i : ℕ) :
       exact add_le_add (he i) (he (i+1))
 
 /-- Initial order-one bound below the first attenuation threshold. -/
-theorem atom_initial (h : ℕ) (z : Res h) (t i j : ℕ) (hi : i < 2^110) :
-    ((i:ℝ)+1) * coeff h z t i j ≤ (2:ℝ)^56 := by
+theorem atom_initial (h : ℕ) (z : Res h) (t i j : ℕ) (hi : i < 2^94) :
+    ((i:ℝ)+1) * coeff h z t i j ≤ (2:ℝ)^48 := by
   rw [coeff, ← mul_div_assoc, div_le_iff₀ (by positivity)]
   refine (mul_le_mul_of_nonneg_left (transform_le_choose h z t i j)
     (by positivity : 0 ≤ (i:ℝ)+1)).trans ?_
   by_cases hit : i ≤ t
-  · have hs : (i:ℝ)+1 ≤ (2:ℝ)^110 := by
-      exact_mod_cast (show i+1 ≤ 2^110 from hi)
+  · have hs : (i:ℝ)+1 ≤ (2:ℝ)^94 := by
+      exact_mod_cast (show i+1 ≤ 2^94 from hi)
     have hw : (i:ℝ)+1 ≤ 2 * (((t/2:ℕ):ℝ)+1) := by
       exact_mod_cast (show i+1 ≤ 2 * (t/2+1) by omega)
-    have hscale : (i:ℝ)+1 ≤ (2:ℝ)^56 * Real.sqrt (((t/2:ℕ):ℝ)+1) := by
+    have hscale : (i:ℝ)+1 ≤ (2:ℝ)^48 * Real.sqrt (((t/2:ℕ):ℝ)+1) := by
       apply le_of_sq_le_sq _ (by positivity)
       rw [mul_pow, Real.sq_sqrt (by positivity)]
       calc
         _ = ((i:ℝ)+1) * ((i:ℝ)+1) := sq _
-        _ ≤ (2:ℝ)^110 * (2 * (((t/2:ℕ):ℝ)+1)) :=
+        _ ≤ (2:ℝ)^94 * (2 * (((t/2:ℕ):ℝ)+1)) :=
           mul_le_mul hs hw (by positivity) (by positivity)
         _ ≤ _ := by
           rw [← mul_assoc]
           exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
     calc
-      _ ≤ (2:ℝ)^56 * Real.sqrt (((t/2:ℕ):ℝ)+1) * (Nat.choose t i : ℝ) :=
+      _ ≤ (2:ℝ)^48 * Real.sqrt (((t/2:ℕ):ℝ)+1) * (Nat.choose t i : ℝ) :=
         mul_le_mul_of_nonneg_right hscale (by positivity)
-      _ = (2:ℝ)^56 * ((Nat.choose t i : ℝ) * Real.sqrt (((t/2:ℕ):ℝ)+1)) := by ring
+      _ = (2:ℝ)^48 * ((Nat.choose t i : ℝ) * Real.sqrt (((t/2:ℕ):ℝ)+1)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (choose_atom t i) (by positivity)
   · rw [Nat.choose_eq_zero_of_lt (lt_of_not_ge hit), Nat.cast_zero, mul_zero]
     positivity
@@ -130,17 +131,17 @@ private theorem early_small {i : ℕ} (hi : 2^94 ≤ i) :
   refine le_trans ?_ he
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hu (by norm_num)) (by positivity)
 
-private theorem window_length {i g m : ℕ} (hlen : (2*g-3)*2+24 = m) (hi : 2^m ≤ i) :
-    (2^(2*g-3))^2 ≤ i/(2800*(2*2960+1+1)) := by
+private theorem window_length {i g m : ℕ} (hlen : (4+(2*g-3))*2+24 ≤ m) (hi : 2^m ≤ i) :
+    (16*2^(2*g-3))^2 ≤ i/(2800*(2*2960+1+1)) := by
   apply (Nat.le_div_iff_mul_le (by decide : 0 < 2800*(2*2960+1+1))).mpr
   refine le_trans (Nat.mul_le_mul_left _
     (by decide : 2800*(2*2960+1+1) ≤ (2:ℕ)^24)) ?_
-  rw [← pow_mul,← pow_add,hlen]
-  exact hi
+  rw [show (16:ℕ) = 2^4 by decide, ← pow_add, ← pow_mul, ← pow_add]
+  exact (Nat.pow_le_pow_right (by decide) hlen).trans hi
 
 private theorem few {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 109)
-    (hm : 94 ≤ m) (hlen : (2*g-3)*2+24 = m)
-    (avg : fanCost g ≤ 6915 / (8000 * 5^k))
+    (hm : 94 ≤ m) (hlen : (4+(2*g-3))*2+24 ≤ m)
+    (avg : sharpCost g ≤ 6915 / (8000 * 5^k))
     {i n h t j : ℕ} {z : Res h}
     (hi : 2^m ≤ i) (hn : n = 199*i/250)
     (hz : z * 3^h ≠ 0) (hij : i+j=h) (ht : 2*n+2 ≤ t)
@@ -152,7 +153,7 @@ private theorem few {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 1
   have he : earlyCost i (i/16581600) ≤ 1 / (1000 * 5^k) :=
     (early_small hmin).trans (one_div_le_one_div_of_le (by positivity)
       (mul_le_mul_of_nonneg_left hpow (by norm_num)))
-  have hsum : (8/7) * (earlyCost i (i/16581600) + fanCost g) ≤ 989 / (1000 * 5^k) := by
+  have hsum : (8/7) * (earlyCost i (i/16581600) + sharpCost g) ≤ 989 / (1000 * 5^k) := by
     refine le_trans (mul_le_mul_of_nonneg_left (add_le_add he avg)
       (by positivity)) ?_
     have hp : (0:ℝ) < 5^k := by positivity
@@ -162,7 +163,7 @@ private theorem few {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 1
   have hfit : 47376*(i/16581600) + 23*(i+1)/29 + (g+1) ≤ n := by omega
   have hwid := window_length hlen hi
   refine Origins.branches (r := i) (M := 2960) (g := g) hfit
-    ((show 1 ≤ (2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hwid) S
+    ((show 1 ≤ (16*2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hwid) S
     (fun w => red z t j (pc w)) (fun w => phaseCarry z t j (pc w))
     (fun w _ => red_chain z hij (pc w) ht)
     (fun w _ => red_centered z hij t (pc w) n) ?_ ?_
@@ -179,7 +180,7 @@ private theorem few {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 1
     refine Finset.mem_filter.mpr ⟨hk, ?_⟩
     simpa only [pairPhase, sum_pc, phaseAt] using hnorm
   · intro u hu T hT he
-    refine origin (r := i) (g := g) hg hwid T
+    refine origin_from (r := i) (g := g) hg (sharp_estimate hg hwid) (by positivity) (by norm_num) T
       (fun w => red z t j (pc w)) (fun w => phaseCarry z t j (pc w))
       (fun _ _ _ he => red_history z t j he)
       (fun w _ => red_chain z hij (pc w) ht)
@@ -190,8 +191,8 @@ private theorem few {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 1
       (by rw [sum_pc,ones_eq_wt]; exact hw w (hT hmem)) ha
 
 theorem attenuation {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 109)
-    (hm : 94 ≤ m) (hlen : (2*g-3)*2+24 = m)
-    (avg : fanCost g ≤ 6915 / (8000 * 5^k)) :
+    (hm : 94 ≤ m) (hlen : (4+(2*g-3))*2+24 ≤ m)
+    (avg : sharpCost g ≤ 6915 / (8000 * 5^k)) :
     ∀ i n h : ℕ, 2^m ≤ i → n = 199*i/250 →
       ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
       ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
@@ -220,89 +221,89 @@ theorem attenuation {k g m : ℕ} (hk : k ≤ 10) (hg : 2 ≤ g) (htop : g ≤ 1
 set_option exponentiation.threshold 4000
 set_option maxHeartbeats 9600000
 
-theorem stage1 : Bound 1 56 := by
-  refine Cross.coeff_five_from 1 (2^110) ((2:ℝ)^56) (one_le_pow₀ (by decide)) ?_ ?_ ?_
+theorem stage1 : Bound 1 48 := by
+  refine Cross.coeff_five_from 1 (2^94) ((2:ℝ)^48) (one_le_pow₀ (by decide)) ?_ ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
   · intro h z _ t i j _ hi
     simpa only [pow_one] using atom_initial h z t i j hi
-  · exact attenuation (k := 1) (g := 23) (m := 110) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 1) (g := 13) (m := 94) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage2 : Bound 2 198 := by
-  refine raise_order 1 56 142 stage1 ?_ ?_
+theorem stage2 : Bound 2 162 := by
+  refine raise_order 1 48 114 stage1 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 2) (g := 31) (m := 142) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 2) (g := 22) (m := 114) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage3 : Bound 3 376 := by
-  refine raise_order 2 198 178 stage2 ?_ ?_
+theorem stage3 : Bound 3 308 := by
+  refine raise_order 2 162 146 stage2 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 3) (g := 40) (m := 178) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 3) (g := 30) (m := 146) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage4 : Bound 4 590 := by
-  refine raise_order 3 376 214 stage3 ?_ ?_
+theorem stage4 : Bound 4 490 := by
+  refine raise_order 3 308 182 stage3 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 4) (g := 49) (m := 214) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 4) (g := 39) (m := 182) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage5 : Bound 5 836 := by
-  refine raise_order 4 590 246 stage4 ?_ ?_
+theorem stage5 : Bound 5 704 := by
+  refine raise_order 4 490 214 stage4 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 5) (g := 57) (m := 246) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 5) (g := 47) (m := 214) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage6 : Bound 6 1118 := by
-  refine raise_order 5 836 282 stage5 ?_ ?_
+theorem stage6 : Bound 6 954 := by
+  refine raise_order 5 704 250 stage5 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 6) (g := 66) (m := 282) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 6) (g := 56) (m := 250) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage7 : Bound 7 1432 := by
-  refine raise_order 6 1118 314 stage6 ?_ ?_
+theorem stage7 : Bound 7 1236 := by
+  refine raise_order 6 954 282 stage6 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 7) (g := 74) (m := 314) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 7) (g := 64) (m := 282) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage8 : Bound 8 1782 := by
-  refine raise_order 7 1432 350 stage7 ?_ ?_
+theorem stage8 : Bound 8 1554 := by
+  refine raise_order 7 1236 318 stage7 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 8) (g := 83) (m := 350) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 8) (g := 73) (m := 318) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage9 : Bound 9 2164 := by
-  refine raise_order 8 1782 382 stage8 ?_ ?_
+theorem stage9 : Bound 9 1908 := by
+  refine raise_order 8 1554 354 stage8 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 9) (g := 91) (m := 382) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 9) (g := 82) (m := 354) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-theorem stage10 : Bound 10 2582 := by
-  refine raise_order 9 2164 418 stage9 ?_ ?_
+theorem stage10 : Bound 10 2294 := by
+  refine raise_order 9 1908 386 stage9 ?_ ?_
   · norm_num [Cross.outsideFive, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
-  · exact attenuation (k := 10) (g := 100) (m := 418) (by decide) (by decide)
-      (by decide) (by decide) (by decide) (by norm_num [fanCost])
+  · exact attenuation (k := 10) (g := 90) (m := 386) (by decide) (by decide)
+      (by decide) (by decide) (by decide) (by norm_num [sharpCost, averageCost])
 
-def start : ℕ := 100 * 2^457
+def start : ℕ := 100 * 2^409
 def bound : ℝ := floorAt (TowardOne.Median.rank start)
-def total : ℝ := (128:ℝ)^10 * (4 * geom 10 (3/4) + 3*2 * (2:ℝ)^2582)
+def total : ℝ := (128:ℝ)^10 * (4 * geom 10 (3/4) + 3*2 * (2:ℝ)^2294)
 
 theorem histogram : 0 ≤ total ∧ ∀ t : ℕ, 3^128 ≤ t →
     (t:ℝ)^8 * err t ≤ total * (2:ℝ)^t := by
-  refine Energy.joint_bound_from 8 ((2:ℝ)^2582) ?_
+  refine Energy.joint_bound_from 8 ((2:ℝ)^2294) ?_
   exact ⟨by positivity, stage10⟩
 
 theorem sixth_budget : Rate.constant * total + Rate.constant * geom 8 (99/100) ≤
-    25 * (((2^457:ℕ):ℝ))^6 := by
+    25 * (((2^409:ℕ):ℝ))^6 := by
   rw [Nat.cast_pow, Nat.cast_ofNat]
   norm_num [total, Rate.constant, geom, ConditionalClosure.Reciprocal20.expConstant,
     Nat.factorial]
@@ -327,8 +328,8 @@ theorem density : 0 < bound ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha, he⟩ := histogram
   obtain ⟨hb, hg⟩ := geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd : 500 ≤ (2:ℕ)^457 := Checked.lower_power (b := 9) (by decide) (by decide)
-  have hl : 3^128 ≤ (2:ℕ)^457 := Checked.lower_power (b := 256) (by decide) (by decide)
+  have hd : 500 ≤ (2:ℕ)^409 := Checked.lower_power (b := 9) (by decide) (by decide)
+  have hl : 3^128 ≤ (2:ℕ)^409 := Checked.lower_power (b := 256) (by decide) (by decide)
   exact ⟨floorAt_pos _, from_sixth hd hl ha hb he hg sixth_budget⟩
 
 private theorem blocks (a b k i j m n : ℕ)
@@ -346,16 +347,16 @@ private theorem half_rank {a b : ℕ} (h : 25*a ≤ b) :
   unfold TowardOne.Median.rank
   omega
 
-private theorem binary_to_decimal : 25*(2:ℕ)^457 ≤ 10^139 :=
-  blocks 93 28 4 85 27 457 139
+private theorem binary_to_decimal : 25*(2:ℕ)^409 ≤ 10^125 :=
+  blocks 93 28 4 37 13 409 125
     (by decide) (by decide) (by decide) (by decide)
 
-theorem digits_le : TowardOne.Median.rank start ≤ 2*10^139 :=
+theorem digits_le : TowardOne.Median.rank start ≤ 2*10^125 :=
   half_rank binary_to_decimal
 
 theorem decimal :
-    ∃ δ : ℝ, Checked.decimalFloor 139 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  Checked.decimal_of_digits 139 (TowardOne.Median.rank start) digits_le density.2
+    ∃ δ : ℝ, Checked.decimalFloor 125 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  Checked.decimal_of_digits 125 (TowardOne.Median.rank start) digits_le density.2
 
 #print axioms stage10
 #print axioms histogram
