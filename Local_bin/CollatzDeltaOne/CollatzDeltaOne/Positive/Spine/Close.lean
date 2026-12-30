@@ -69,15 +69,18 @@ def floorAt (T : ℕ) : ℝ := 1 / (16 * (2:ℝ)^(2 * 3^(T-1))) / drift
 theorem floorAt_pos (T : ℕ) : 0 < floorAt T :=
   div_pos (by positivity) drift_pos
 
-theorem weight_at {T : ℕ} (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
+/-- Only need to reach a residue modulo 3^q if it determines the good mass. -/
+theorem weight_at_rank {T q : ℕ}
+    (hc : ∀ {x y : ℕ}, x ≡ y [MOD 3^q] → mass (good T) x = mass (good T) y)
+    (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
     (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
-    ∀ᶠ u in atTop, 4 * (1 / (16 * (2:ℝ)^(2 * 3^(T-1)))) ≤ Inverse.weight u := by
+    ∀ᶠ u in atTop, 4 * (1 / (16 * (2:ℝ)^(2 * 3^(q-1)))) ≤ Inverse.weight u := by
   have hp : 0 < T := by omega
   obtain ⟨y,hy,hi⟩ := high T hT
-  obtain ⟨k,hk',he⟩ := reach_bounded hy T
+  obtain ⟨k,hk',he⟩ := reach_bounded hy q
   have hv : 1/2 ≤ value T (4*2^k) := by
     apply le_trans _ (value_lower T (4*2^k))
-    rw [mass_congr (good T) he]
+    rw [hc he]
     exact hi
   have hh := persist hK hp hk hv (fun t ht => hs t ht (4*2^k))
   filter_upwards [eventually_ge_atTop (k+T)] with u hU
@@ -90,22 +93,34 @@ theorem weight_at {T : ℕ} (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T
   have hw : 0 ≤ Inverse.weight u := by
     unfold Inverse.weight
     exact sum_nonneg fun _ _ => by positivity
-  have he' : (2:ℝ)^k * Inverse.weight u ≤ (2:ℝ)^(2 * 3^(T-1)) * Inverse.weight u :=
+  have he' : (2:ℝ)^k * Inverse.weight u ≤ (2:ℝ)^(2 * 3^(q-1)) * Inverse.weight u :=
     mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) hk'.le) hw
   rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
   linarith only [ha, he']
 
-theorem close_at {T : ℕ} (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
+theorem weight_at {T : ℕ} (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
     (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
-    ∃ δ : ℝ, floorAt T ≤ δ ∧ δ ≤ 1 ∧ Filter.Tendsto share atTop (𝓝 δ) := by
+    ∀ᶠ u in atTop, 4 * (1 / (16 * (2:ℝ)^(2 * 3^(T-1)))) ≤ Inverse.weight u :=
+  weight_at_rank (q := T) (fun {_ _} he => mass_congr (good T) he) hT hK hk hs
+
+theorem close_at_rank {T q : ℕ}
+    (hc : ∀ {x y : ℕ}, x ≡ y [MOD 3^q] → mass (good T) x = mass (good T) y)
+    (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
+    (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
+    ∃ δ : ℝ, floorAt q ≤ δ ∧ δ ≤ 1 ∧ Filter.Tendsto share atTop (𝓝 δ) := by
   obtain ⟨A,hm,_,hu,ht⟩ := density_limit
   refine ⟨A / drift, div_le_div_of_nonneg_right ?_ drift_pos.le, hu, ht⟩
   apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 4)
   apply Inverse.lower_of_frequent hm
   intro ε he
   apply Eventually.frequently
-  filter_upwards [weight_at hT hK hk hs] with u hu'
+  filter_upwards [weight_at_rank hc hT hK hk hs] with u hu'
   exact (sub_le_self _ he.le).trans hu'
+
+theorem close_at {T : ℕ} (hT : 2 ≤ T) {K : ℝ} (hK : 0 ≤ K) (hk : K / (T:ℝ) ≤ 1/4)
+    (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
+    ∃ δ : ℝ, floorAt T ≤ δ ∧ δ ≤ 1 ∧ Filter.Tendsto share atTop (𝓝 δ) :=
+  close_at_rank (q := T) (fun {_ _} he => mass_congr (good T) he) hT hK hk hs
 
 theorem close (h : ∃ K : ℝ, 0 ≤ K ∧ ∃ N : ℕ, ∀ t ≥ N, ∀ y : ℕ,
     value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2) :
