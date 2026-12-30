@@ -38,7 +38,7 @@ theorem vanish (X : Fin k → Fin l → ZMod D)
   apply div_eq_zero_iff.mpr
   left
   refine sum_eq_zero fun v _ => ?_
-  rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar D), if_neg (h v)]
+  rw [AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar D), if_neg (h v)] <;> simp
 
 private theorem error_bound (f : ZMod D → ℂ) (s : Finset (ZMod D)) (c : ℝ)
     (hc : 0 ≤ c) (hb : ∀ a ∈ s, ‖f a‖ ≤ c) (ht : (D : ℝ) * c < 1) :
