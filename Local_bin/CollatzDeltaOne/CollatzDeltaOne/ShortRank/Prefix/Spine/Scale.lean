@@ -78,13 +78,11 @@ theorem scale_iff (k : ℕ) (u v : ℝ) (hv : 0 < v) :
     exact hh
 
 /-- Cancel the full 2^q in (2l)^q at symbolic exponents. -/
-private theorem reduce_weight (e q l : ℕ) (hl : l = 3^e) :
+private theorem reduce_weight (e q l : ℕ) (hp : 0 < l) (hc : (l:ℝ) = 3^e) :
     ((2 * (l:ℝ))^q) / (4:ℝ)^(q*l) =
       (3:ℝ)^(e*q) / 2^(2*(q*l)-q) := by
-  have hp : 0 < l := by rw [hl]; exact Nat.pow_pos (by decide)
   have he : q ≤ 2*(q*l) := (Nat.le_mul_of_pos_right q hp).trans
     (Nat.le_mul_of_pos_left _ Nat.zero_lt_two)
-  have hc : (l:ℝ) = 3^e := by rw [hl, Nat.cast_pow, Nat.cast_ofNat]
   have hd : (4:ℝ)^(q*l) = 2^q * 2^(2*(q*l)-q) := by
     rw [← pow_add, Nat.add_sub_of_le he, pow_mul (2:ℝ) 2 (q*l),
       show (2:ℝ)^2 = 4 by norm_num]
@@ -98,21 +96,42 @@ private theorem reduce_constant (x y : ℝ) (k : ℕ) :
     ring
   rw [div_mul_div_comm, he]
 
-private theorem reduce_floor (e q l b : ℕ) (x : ℝ)
-    (hl : l = 3^e) (hb : e*q = b) :
-    99 / (2000*x) * (((2 * (l:ℝ))^q) / (4:ℝ)^(q*l)) =
-      99 * 3^b / (125*x * 2^(2*(q*l)-q+4)) := by
-  rw [reduce_weight e q l hl, hb, reduce_constant]
+-- Keep identical outer definitions on both sides of specialization.
+-- In particular, comparing a named shift to a closed sum can force the
+-- kernel to reduce the product q*l inside natural-number subtraction.
+private def shiftAt (q l : ℕ) : ℕ := 2*(q*l)-q+4
+private noncomputable def numeratorAt (b : ℕ) : ℝ := 99 * 3^b
+private noncomputable def scaleAt (x : ℝ) : ℝ := 125*x
 
-noncomputable def floorShift : ℕ := 2*(Q*L)-Q+4
-noncomputable def floorNumerator : ℝ := 99 * 3^(2^74 : ℕ)
-noncomputable def floorScale : ℝ := 125 * Real.log (4/3)
+private theorem reduce_floor (e q l b : ℕ) (x : ℝ)
+    (hp : 0 < l) (hc : (l:ℝ) = 3^e) (hb : e*q = b) :
+    99 / (2000*x) * (((2 * (l:ℝ))^q) / (4:ℝ)^(q*l)) =
+      numeratorAt b / (scaleAt x * 2^(shiftAt q l)) := by
+  unfold numeratorAt scaleAt shiftAt
+  rw [reduce_weight e q l hp hc, hb, reduce_constant]
+
+noncomputable def floorShift : ℕ := shiftAt Q L
+noncomputable def floorNumerator : ℝ := numeratorAt (2^74)
+noncomputable def floorScale : ℝ := scaleAt (Real.log (4/3))
 
 theorem floorScale_pos : 0 < floorScale :=
   mul_pos (by norm_num : (0:ℝ) < 125) (Real.log_pos (by norm_num : (1:ℝ) < 4/3))
 
+private theorem cast_length (e : ℕ) :
+    ((3^e : ℕ) : ℝ) = (3:ℝ)^e := by
+  rw [Nat.cast_pow, Nat.cast_ofNat]
+
+private theorem length_cast : (L:ℝ) = (3:ℝ)^(2^34 : ℕ) :=
+  cast_length (2^34)
+
+private theorem length_pos : 0 < L :=
+  pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ)
+
+private theorem exponent_eq : (2:ℕ)^34 * Q = (2:ℕ)^74 :=
+  (pow_add (2:ℕ) 34 40).symm
+
 theorem reduced_lower : lower = floorNumerator / (floorScale * 2^floorShift) :=
   lower_formula.trans
-    (reduce_floor (2^34) Q L (2^74) (Real.log (4/3)) rfl (Nat.pow_add 2 34 40).symm)
+    (reduce_floor (2^34) Q L (2^74) (Real.log (4/3)) length_pos length_cast exponent_eq)
 
 end CollatzDeltaOne.ShortRank.Prefix
