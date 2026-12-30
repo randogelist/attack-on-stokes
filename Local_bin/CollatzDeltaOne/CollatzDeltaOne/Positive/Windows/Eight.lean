@@ -16,6 +16,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
 
+set_option exponentiation.threshold 350 in
 private theorem outer_payment : ((96205:ℝ)/100000)^337 ≤ 857 / (1000 * (5:ℝ)^8) := by
   norm_num
 

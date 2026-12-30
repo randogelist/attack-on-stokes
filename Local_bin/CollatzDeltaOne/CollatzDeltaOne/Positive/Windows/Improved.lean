@@ -82,7 +82,7 @@ theorem fourth_budget : Rate.constant * total (2^1141) + Rate.constant * geom 6 
     25 * (((2^2318:ℕ):ℝ))^4 :=
   convert_cost 1141 2318 (by decide) (by decide) (by decide)
 
-private theorem lower_power {a b k : ℕ} (h : a ≤ 2^b) (h' : b ≤ k) : a ≤ 2^k :=
+theorem lower_power {a b k : ℕ} (h : a ≤ 2^b) (h' : b ≤ k) : a ≤ 2^k :=
   h.trans (Nat.pow_le_pow_right (by decide) h')
 
 private theorem from_fourth {D : ℕ} (hD : 500 ≤ D) (hl : 3^128 ≤ D)
@@ -109,7 +109,7 @@ theorem density : 0 < bound ∧
   have hl : 3^128 ≤ (2:ℕ)^2318 := lower_power (b := 256) (by decide) (by decide)
   exact ⟨floorAt_pos _, from_fourth hd hl ha hb he hg fourth_budget⟩
 
-private theorem blocks (a b k i j m n : ℕ)
+theorem blocks (a b k i j m n : ℕ)
     (hu : (2:ℕ)^a ≤ 10^b) (hv : 31*(2:ℕ)^i ≤ 10^j)
     (hm : a*k+i = m) (hn : b*k+j = n) :
     31*(2:ℕ)^m ≤ 10^n := by
@@ -123,7 +123,7 @@ private theorem binary_to_decimal : 31*(2:ℕ)^2318 ≤ 10^700 :=
   blocks 93 28 24 86 28 2318 700
     (by decide) (by decide) (by decide) (by decide)
 
-private theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
+theorem digit_estimate {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
     TowardOne.Median.rank (100*a) ≤ 2*b := by
   unfold TowardOne.Median.rank
   omega
@@ -157,7 +157,7 @@ private theorem floor_decimal {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
 /-- The reciprocal of the three-level decimal tower with top exponent n. -/
 def decimalFloor (n : ℕ) : ℝ := 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^n))
 
-private theorem decimal_of_digits (n : ℕ) (q : ℕ) (hq : q ≤ 2*10^n)
+theorem decimal_of_digits (n : ℕ) (q : ℕ) (hq : q ≤ 2*10^n)
     (h : ∃ δ : ℝ, floorAt q ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ)) :
     ∃ δ : ℝ, decimalFloor n < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨δ, hl, hu, ht⟩ := h
