@@ -42,7 +42,7 @@ theorem main : 0 < floorValue ∧
   have hd : 50000 ≤ startDepth ∧ lossConstant / (startDepth:ℝ) ≤ 1/4 :=
     depth_ok lossConstant
   have ht : 2 ≤ startDepth := le_trans (by decide : 2 ≤ (50000:ℕ)) hd.1
-  exact ⟨floorAt_pos _, close_at ht hK hd.2 (fun t h => hs t (hd.1.trans h))⟩
+  exact ⟨floorAt_pos startDepth, close_at ht hK hd.2 (fun t h => hs t (hd.1.trans h))⟩
 
 /-- A fixed integer denominator. The trigonometric phase and the logarithmic
 drift have both disappeared from this finite test. -/
@@ -59,35 +59,47 @@ private theorem strict_test (p : ℕ) :
   rw [lt_div_iff₀ h, div_mul_eq_mul_div, div_lt_div_iff₀ (by positivity) (by positivity)]
   linarith only [mul_le_mul_of_nonneg_right hd hp.le,hp]
 
+theorem denominator_pos : 0 < denominator := by
+  unfold denominator
+  positivity
+
+theorem reciprocal_lt_floor : 1 / (denominator : ℝ) < floorValue :=
+  strict_test (2 * 3^(startDepth-1))
+
+-- Split the variable denominator before applying the finite witness test.
+-- This keeps the fixed powers out of the cast and successor rewrites.
+private theorem witnesses_of_limit (D : ℕ) {δ : ℝ} (hd : 0 < D)
+    (hl : 1 / (D : ℝ) < δ) (ht : Tendsto share atTop (𝓝 δ)) :
+    ∀ᶠ X : ℕ in atTop, ∃ T : ℕ, X < D * (witnessed X T).card := by
+  cases D with
+  | zero => exact (Nat.not_lt_zero 0 hd).elim
+  | succ d =>
+    rw [Nat.cast_succ] at hl
+    filter_upwards [eventually_ge_atTop (1:ℕ), ht.eventually (lt_mem_nhds hl)] with X hx hs
+    exact (share_iff_witnessed d X hx).mp hs
+
 theorem ordinary_witnesses :
     ∀ᶠ X : ℕ in atTop, ∃ T : ℕ, X < denominator * (witnessed X T).card := by
   obtain ⟨_,δ,hl,_,ht⟩ := main
-  have hp : 1 / (denominator : ℝ) < floorValue := strict_test (2 * 3^(startDepth-1))
-  have hd : 0 < denominator := by unfold denominator; positivity
-  have he : denominator - 1 + 1 = denominator := Nat.sub_add_cancel hd
-  filter_upwards [eventually_ge_atTop (1:ℕ), ht.eventually (lt_mem_nhds (hp.trans_le hl))] with X hx hs
-  have hw := share_iff_witnessed (denominator-1) X hx
-  have hc := congrArg (fun n : ℕ => (n:ℝ)) he
-  dsimp only at hc
-  rw [Nat.cast_add, Nat.cast_one] at hc
-  rw [hc,he] at hw
-  exact hw.mp hs
+  exact witnesses_of_limit denominator denominator_pos (reciprocal_lt_floor.trans_le hl) ht
 
 theorem all_cutoffs :
     ∃ c : ℕ, 0 < c ∧ ∀ X : ℕ, 0 < X →
       ∃ T : ℕ, X < c * (witnessed X T).card := by
   obtain ⟨N,hN⟩ := eventually_atTop.1 ordinary_witnesses
   let c := denominator + N + 1
-  refine ⟨c, by unfold c; omega, ?_⟩
+  have hd : denominator ≤ c := (Nat.le_add_right denominator N).trans (Nat.le_succ _)
+  have hn' : N ≤ c := (Nat.le_add_left N denominator).trans (Nat.le_succ _)
+  refine ⟨c, Nat.succ_pos _, ?_⟩
   intro X hx
   by_cases hn : N ≤ X
   · obtain ⟨T,ht⟩ := hN X hn
-    exact ⟨T, ht.trans_le (Nat.mul_le_mul_right _ (by unfold c; omega : denominator ≤ c))⟩
+    exact ⟨T, ht.trans_le (Nat.mul_le_mul_right _ hd)⟩
   · have hm : 1 ∈ witnessed X 0 :=
       (mem_witnessed X 0 1).mpr
         ⟨Finset.mem_Icc.mpr ⟨le_rfl,hx⟩,0, Finset.mem_range.mpr (by decide), rfl⟩
     have hc : 1 ≤ (witnessed X 0).card := Finset.card_pos.mpr ⟨1,hm⟩
-    refine ⟨0, (show X < c by unfold c; omega).trans_le ?_⟩
+    refine ⟨0, ((Nat.lt_of_not_ge hn).trans_le hn').trans_le ?_⟩
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left c hc
 
 #print axioms joint_bound

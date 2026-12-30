@@ -39,8 +39,21 @@ private theorem symbolic (q l : ℕ) (hq : 2 ≤ q) :
 
 def testDepth : ℕ := 2^34+1
 
+-- Relate the two exponents before specializing the constants. In particular
+-- no conversion has to normalize 3^(2^34) to compare the two lower bounds.
+private theorem symbolic_depth (q l t e : ℕ) (hq : 2 ≤ q)
+    (hl : l = 3^e) (ht : t = e+1) :
+    99 / 1000 * ((2 * (l:ℝ))^q / 4^(q*l)) ≤
+      4 * (1 / (16 * (2:ℝ)^(2 * 3^(t-1)))) := by
+  rw [ht, Nat.add_sub_cancel, ← hl]
+  exact symbolic q l hq
+
+private theorem kappa_at_test :
+    kappa ≤ 4 * (1 / (16 * (2:ℝ)^(2 * 3^(testDepth-1)))) :=
+  symbolic_depth Q L testDepth (2^34) (by unfold Q; norm_num) rfl rfl
+
 theorem lower_le_floorAt : lower ≤ floorAt testDepth :=
-  lower_of_mass (symbolic Q L (by unfold Q; norm_num))
+  lower_of_mass (A := 1 / (16 * (2:ℝ)^(2 * 3^(testDepth-1)))) kappa_at_test
 
 /-- This is a sufficient quantitative condition. The qualitative
 rate alone supplies no bound on its starting depth or constant. -/
@@ -53,7 +66,7 @@ theorem cofinal_of_early (h : EarlyTail) : CofinalWeight := by
   intro ε he
   apply Eventually.frequently
   filter_upwards [hw] with u hu
-  exact (sub_le_self kappa he.le).trans ((symbolic Q L (by unfold Q; norm_num)).trans hu)
+  exact (sub_le_self kappa he.le).trans (kappa_at_test.trans hu)
 
 theorem explicit_of_early (h : EarlyTail) :
     CollatzDensity.COLLATZ_EXPLICIT_NATURAL_DENSITY := by

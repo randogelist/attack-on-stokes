@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.Trimmed.Bound
+import CollatzDeltaOne.Positive.Trimmed.Prefix
 import CollatzDeltaOne.Positive.Trimmed.Consequences
 import CollatzDeltaOne.Positive.Spine.Start
 
@@ -21,6 +21,8 @@ theorem checked_endpoints :
 #print axioms uniform_floor
 #print axioms Effective.main
 #print axioms Effective.ordinary_witnesses
+#print axioms positive_prefix_limit
+#print axioms prefix_count
 #print axioms checked_endpoints
 
 end CollatzDeltaOne.Positive.Trimmed
