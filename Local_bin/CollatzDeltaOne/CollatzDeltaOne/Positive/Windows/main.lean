@@ -1,3 +1,4 @@
+import CollatzDeltaOne.Positive.Windows.Improved
 import CollatzDeltaOne.Positive.Windows.Assembly
 
 /-!
@@ -31,6 +32,15 @@ theorem simple_of_estimates
   obtain ⟨δ, hl, hu, ht⟩ := of_estimates ha hw
   exact ⟨δ, floor_comparison.trans_le hl, hu, ht⟩
 
+/-- Unconditional native target, separate from the window reduction. -/
+theorem main : 0 < Checked.bound ∧
+    ∃ δ : ℝ, Checked.bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  Checked.density
+
+#print axioms Checked.histogram
+#print axioms Checked.fourth_budget
+#print axioms CollatzDeltaOne.Positive.Windows.main
+#print axioms Checked.decimal
 #print axioms projection
 #print axioms persistence
 #print axioms weighted_payoff
