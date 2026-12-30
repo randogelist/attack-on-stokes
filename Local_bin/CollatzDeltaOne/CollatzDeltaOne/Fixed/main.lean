@@ -1,6 +1,7 @@
 import CollatzDeltaOne.Prefix
 import CollatzDeltaOne.Fixed.Spine.Basin
 import CollatzDeltaOne.Fixed.Spine.Finite
+import CollatzDeltaOne.Fixed.Spine.Cert
 
 /-! Fixed target 1 for the ordinary Collatz map. Limit existence, strict
 positivity, and equality to one have separate interfaces. -/
@@ -67,5 +68,23 @@ theorem one_iff (hp : PredecessorDensity) : deltaOne = 1 ↔ OrdinaryCollatz :=
 theorem one_iff_finite : deltaOne = 1 ↔ WitnessFloor 1 := by
   rw [floor_iff limits.2.2.1]
   exact ⟨fun h => h.ge, fun h => le_antisymm limits.2.1 h⟩
+
+theorem signed_limit_at_one :
+    Tendsto Inverse.signed atTop (𝓝 (deltaOne * drift)) := by
+  obtain ⟨A, hs, ha⟩ := Inverse.limits_of_shell shell_mix
+  rw [tendsto_nhds_unique mass_limit ha]
+  exact hs
+
+theorem fixed_error :
+    ∃ C : ℝ, ShellBound C ∧ ∀ m Y T : ℕ, 4 ≤ m → 2^m ≤ 3*Y →
+      witnessedMass Y T - upperMass Y - C / (m : ℝ)^2 ≤ 2 * (deltaOne * drift) := by
+  obtain ⟨C, hc⟩ := shell_bound_of_mix shell_mix
+  exact ⟨C, hc, fun _ _ T hm hy => finite_bound hc signed_limit_at_one hm hy T⟩
+
+#print axioms limits
+#print axioms main
+#print axioms one_iff
+#print axioms of_single_interval
+#print axioms fixed_error
 
 end CollatzDeltaOne.Fixed
