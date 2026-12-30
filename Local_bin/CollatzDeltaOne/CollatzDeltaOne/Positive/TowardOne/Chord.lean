@@ -27,7 +27,7 @@ private theorem local_weight {h : ℕ} (b : ℤ)
   have he : |π * (b:ℝ) / (D:ℝ)| = π * |(b:ℝ)| / (D:ℝ) := by
     rw [abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hd]
   rw [← he, Real.cos_abs] at hn
-  have he' : (((3:ℤ)^(h+1)):ℝ) = (D:ℝ) := by simp [D]
+  have he' : ((↑((3:ℤ)^(h+1))):ℝ) = (D:ℝ) := by simp [D]
   rw [damp, if_pos rfl, weight, he']
   refine le_trans ?_ (le_max_right _ _)
   linarith only [hn]
