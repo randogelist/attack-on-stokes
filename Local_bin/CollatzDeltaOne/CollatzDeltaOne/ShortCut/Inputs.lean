@@ -19,11 +19,16 @@ def Seed : Prop :=
 def LateControl : Prop :=
   ∀ y ∈ Inverse.layer cutDepth, 131/1000 ≤ score rank y → ComparisonAt y
 
+private theorem realize_cell {d m i : ℕ} (p : reachableViaAffine d m i) :
+    ∃ y ∈ Inverse.layer d, y % m = i % m := by
+  obtain ⟨_, _, hp, hc⟩ := p
+  obtain ⟨y,hy,_,he,_⟩ := lift_offset hp hc
+  exact ⟨y,hy,he⟩
+
 theorem node_of_seed (seed : Seed) :
     ∃ y ∈ Inverse.layer cutDepth, 131/1000 ≤ score rank y := by
   obtain ⟨i,hi,hoff⟩ := seed
-  have hm : 0 < modulus := pow_pos (by decide : 0 < (3:ℕ)) _
-  obtain ⟨y,hy,he⟩ := lift_affine hm hoff
+  obtain ⟨y,hy,he⟩ := realize_cell hoff
   exact ⟨y,hy,hi y (Inverse.layer_positive hy) he⟩
 
 /-- Only one finite cell must survive. No tie-breaking rule is needed. -/
