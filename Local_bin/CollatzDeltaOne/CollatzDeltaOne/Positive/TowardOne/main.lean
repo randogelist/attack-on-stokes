@@ -590,6 +590,25 @@ theorem fan_limit :
   obtain ⟨_,δ,hd,hu,ht⟩ := fan_gain
   exact ⟨δ, (strict_floor fanRank).trans_le hd, hu, ht⟩
 
+private theorem median_divisor (d : ℕ) :
+    divisor (Median.rank (100*d)) ≤ divisor (digits (100*d)) := by
+  have hh : Median.rank (100*d) - 1 ≤ digits (100*d) - 1 := by
+    unfold Median.rank digits
+    omega
+  unfold divisor
+  exact Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide)
+    (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by decide) hh)))
+
+theorem fan_tower :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^908 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,ht⟩ := fan_limit
+  have h := round_index 901 908 (by decide) (by decide)
+  have hc : 1 / (divisor (digits (100*2^901)) : ℝ) ≤ 1 / (divisor fanRank : ℝ) := by
+    apply one_div_le_one_div_of_le
+    · unfold divisor; positivity
+    · exact Nat.cast_le.mpr (median_divisor (2^901))
+  exact ⟨δ, (h.trans hc).trans_lt hl, hu, ht⟩
+
 private theorem fan_decimal_bits (m n : ℕ) (hm : 93*9+64 = m) (hn : 28*9+21 = n) :
     25*(2:ℕ)^m ≤ 10^n := by
   subst m
@@ -615,6 +634,7 @@ theorem fan_decimal :
 #print axioms Fan.attenuation
 #print axioms fan_gain
 #print axioms fan_limit
+#print axioms fan_tower
 #print axioms fan_decimal
 
 end CollatzDeltaOne.Positive.TowardOne

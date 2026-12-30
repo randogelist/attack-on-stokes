@@ -14,7 +14,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
 
-theorem regroup {α β : Type} (S : Finset α) (I : Finset β)
+theorem regroup {α β : Type} [DecidableEq β] (S : Finset α) (I : Finset β)
     (f : α → β) (h : ∀ w ∈ S, f w ∈ I) (F : α → ℝ) :
     (∑ w ∈ S, F w) = ∑ a ∈ I, ∑ w ∈ S.filter (fun w => f w = a), F w := by
   simp only [sum_filter]
@@ -106,12 +106,12 @@ private theorem tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
     subst k
     simpa only [range_zero, prod_empty, sum_const, nsmul_eq_mul, mul_one] using leaf T hT hp
   | succ d ih =>
-    have he (i : ℕ) : k+(i+1) = k+1+i := by omega
-    simp only [prod_range_succ', Nat.add_zero, he]
+    simp only [prod_range_succ', Nat.add_zero]
     rw [← mul_assoc]
     refine split_cost hc (show k < g by omega) T b m
       (fun w hw => h w (hT hw)) (fun w hw => hb w (hT hw)) (fun w hw => ht w (hT hw))
-      hp _ (fun w _ => Finset.prod_nonneg ?_) ?_ ?_
+      hp (fun w => ∏ i ∈ range d, factor (3^(r+1)) (c (k+(i+1)+1)) (b w (k+(i+1)+1)))
+      (fun w _ => Finset.prod_nonneg ?_) ?_ ?_
     · exact fun _ _ => factor_nonneg _ _ _
     · apply mul_nonneg hB
       apply Finset.prod_nonneg
@@ -119,7 +119,8 @@ private theorem tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
       unfold cost
       split <;> norm_num
     · intro U hU hkey
-      exact ih (k+1) (by omega) U (hU.trans hT) hkey
+      simpa only [Nat.succ_add,Nat.add_succ,Nat.add_zero] using
+        ih (k+1) (by omega) U (hU.trans hT) hkey
 
 private theorem sparse_card {α : Type} {l W : ℕ} (hw : 0 < W) (hl : W^2 ≤ l)
     (T : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑T)
