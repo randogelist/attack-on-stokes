@@ -570,17 +570,17 @@ private theorem shorter_median {d e : ℕ} (h : d < e) :
   exact one_div_lt_one_div_of_lt (by positivity)
     (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
 
-def fanRank : ℕ := Median.rank (100 * 2^901)
+def fanRank : ℕ := Median.rank (100 * 2^793)
 
 theorem fan_gain :
     floorAt medianRank < floorAt fanRank ∧
     ∃ δ : ℝ, floorAt fanRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨ha,he⟩ := Average.histogram (R := 2^504)
+  obtain ⟨ha,he⟩ := Narrow.histogram (R := 2^452)
     (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) Fan.attenuation
   obtain ⟨hb,hg⟩ := Effective.geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  exact ⟨shorter_median (by decide : (901:ℕ) < 3681),
-    Average.close (five_hundred 901 (by decide)) ha hb he hg
-      (Average.convert_cost 504 901 (by decide) (by decide) (by decide))⟩
+  exact ⟨shorter_median (by decide : (793:ℕ) < 3681),
+    Average.close (five_hundred 793 (by decide)) ha hb he hg
+      (Narrow.convert_cost 452 793 (by decide) (by decide) (by decide))⟩
 
 theorem fan_limit :
     ∃ δ : ℝ, 1 / (divisor fanRank : ℝ) < δ ∧ δ ≤ 1 ∧
@@ -599,21 +599,29 @@ private theorem median_divisor (d : ℕ) :
   exact Nat.mul_le_mul_left 3 (Nat.pow_le_pow_right (by decide)
     (Nat.mul_le_mul_left 2 (Nat.pow_le_pow_right (by decide) hh)))
 
-theorem fan_tower :
-    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^908 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨δ,hl,hu,ht⟩ := fan_limit
-  have h := round_index 901 908 (by decide) (by decide)
-  have hc : 1 / (divisor (digits (100*2^901)) : ℝ) ≤ 1 / (divisor fanRank : ℝ) := by
-    apply one_div_le_one_div_of_le
-    · unfold divisor; positivity
-    · exact Nat.cast_le.mpr (median_divisor (2^901))
-  exact ⟨δ, (h.trans hc).trans_lt hl, hu, ht⟩
+private theorem median_reciprocal (d : ℕ) :
+    1 / (divisor (digits (100*d)) : ℝ) ≤ 1 / (divisor (Median.rank (100*d)) : ℝ) := by
+  refine one_div_le_one_div_of_le ?_ (Nat.cast_le.mpr (median_divisor d))
+  unfold divisor
+  positivity
 
-private theorem fan_decimal_bits (m n : ℕ) (hm : 93*9+64 = m) (hn : 28*9+21 = n) :
+private theorem fan_round (m n : ℕ) (hm : 4 ≤ m) (he : m+7 = n)
+    (h : ∃ δ : ℝ, 1 / (divisor (Median.rank (100 * 2^m)) : ℝ) < δ ∧
+      δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ)) :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^n : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,ht⟩ := h
+  have hh := (round_index m n hm he).trans (median_reciprocal (2^m))
+  exact ⟨δ, hh.trans_lt hl, hu, ht⟩
+
+theorem fan_tower :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^800 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  fan_round 793 800 (by decide) (by decide) fan_limit
+
+private theorem fan_decimal_bits (m n : ℕ) (hm : 93*8+49 = m) (hn : 28*8+17 = n) :
     25*(2:ℕ)^m ≤ 10^n := by
   subst m
   subst n
-  rw [pow_add (2:ℕ) (93*9),pow_add (10:ℕ) (28*9),pow_mul (2:ℕ) 93,
+  rw [pow_add (2:ℕ) (93*8),pow_add (10:ℕ) (28*8),pow_mul (2:ℕ) 93,
     pow_mul (10:ℕ) 28,mul_left_comm 25]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (by decide)
 
@@ -623,14 +631,16 @@ private theorem half_digits {a b : ℕ} (h : 25*a ≤ b) :
   omega
 
 theorem fan_decimal :
-    ∃ δ : ℝ, decimalBound 273 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  decimal_of_digits 273 fanRank
-    (half_digits (fan_decimal_bits 901 273 (by decide) (by decide))) fan_gain.2
+    ∃ δ : ℝ, decimalBound 241 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 241 fanRank
+    (half_digits (fan_decimal_bits 793 241 (by decide) (by decide))) fan_gain.2
 
 #print axioms Fan.fan_bound
 #print axioms Fan.separate
 #print axioms Fan.middle
 #print axioms Fan.branches
+#print axioms Narrow.coeff_early
+#print axioms Square.joint_sharp_from
 #print axioms Fan.attenuation
 #print axioms fan_gain
 #print axioms fan_limit

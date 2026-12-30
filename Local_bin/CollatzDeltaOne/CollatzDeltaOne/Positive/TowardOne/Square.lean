@@ -16,7 +16,7 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
 
 private def budget (b j : ℕ) : ℝ :=
-  3^128 * (2:ℝ)^b * ((slice b j).card : ℝ) +
+  3^48 * (2:ℝ)^b * ((slice b j).card : ℝ) +
     2 * ∑ w ∈ slice b j, (offset w : ℝ)
 
 private def majorant (b j : ℕ) : ℝ :=
@@ -29,7 +29,7 @@ private theorem majorant_nonneg (b j : ℕ) : 0 ≤ majorant b j := by
   positivity
 
 private theorem slice_energy {a b h j : ℕ}
-    (hD : (3:ℝ)^(h+1) ≤ 3^128 * (2:ℝ)^b) :
+    (hD : (3:ℝ)^(h+1) ≤ 3^48 * (2:ℝ)^b) :
     (3:ℝ)^(h+1) * (∑ x, pMass a b h j x ^ 2) ≤ (majorant b j)^2 := by
   suffices hh : (3:ℝ)^(h+1) * (∑ x, pMass a b h j x ^ 2) ≤ budget b j by
     refine hh.trans ?_
@@ -108,7 +108,7 @@ private theorem sum_slices (b h : ℕ) (f : Word b → ℝ) (hf : ∀ w, 0 ≤ f
 
 private theorem sum_budget (b h : ℕ) :
     (∑ i ∈ range (h+1), budget b (h-i)) ≤
-      (3^128 + (b:ℝ)) * ((2:ℝ)^b)^2 := by
+      (3^48 + (b:ℝ)) * ((2:ℝ)^b)^2 := by
   have hcnt : (∑ i ∈ range (h+1), ((slice b (h-i)).card : ℝ)) ≤ (2:ℝ)^b := by
     simpa [sum_const, nsmul_eq_mul, Word, Fintype.card_fun] using
       sum_slices b h (fun _ => 1) (fun _ => zero_le_one)
@@ -125,23 +125,23 @@ private theorem sum_budget (b h : ℕ) :
   unfold budget
   rw [sum_add_distrib, ← mul_sum, ← mul_sum]
   calc
-    _ ≤ 3^128 * (2:ℝ)^b * (2:ℝ)^b + (b:ℝ) * ((2:ℝ)^b)^2 :=
+    _ ≤ 3^48 * (2:ℝ)^b * (2:ℝ)^b + (b:ℝ) * ((2:ℝ)^b)^2 :=
       add_le_add (mul_le_mul_of_nonneg_left hcnt (by positivity))
         ((mul_le_mul_of_nonneg_left hoff (by norm_num : (0:ℝ) ≤ 2)).trans h₁)
     _ = _ := by ring
 
 private theorem sum_majorant {a b h : ℕ} (hh : h ≤ a+b) :
     (∑ i ∈ range (h+1), majorant b (h-i)) ≤
-      (3^128+1) * ((a:ℝ)+b+1) * (2:ℝ)^b := by
+      (3^48+1) * ((a:ℝ)+b+1) * (2:ℝ)^b := by
   let U := (a:ℝ)+b+1
   have h1 : 1 ≤ U := by
     unfold U
     linarith [Nat.cast_nonneg (α := ℝ) a, Nat.cast_nonneg (α := ℝ) b]
-  have h₂ : 3^128 + (b:ℝ) ≤ (3^128+1)*U := by
+  have h₂ : 3^48 + (b:ℝ) ≤ (3^48+1)*U := by
     have hle : (b:ℝ) ≤ U := by unfold U; linarith [Nat.cast_nonneg (α := ℝ) a]
     rw [add_mul, one_mul]
     exact add_le_add (le_mul_of_one_le_right (by positivity) h1) hle
-  have h₃ : ((h+1:ℕ):ℝ) ≤ (3^128+1)*U := by
+  have h₃ : ((h+1:ℕ):ℝ) ≤ (3^48+1)*U := by
     have hle : ((h+1:ℕ):ℝ) ≤ U := by unfold U; exact_mod_cast Nat.succ_le_succ hh
     exact hle.trans (le_mul_of_one_le_left (zero_le_one.trans h1)
       (le_add_of_nonneg_left (by positivity)))
@@ -149,13 +149,13 @@ private theorem sum_majorant {a b h : ℕ} (hh : h ≤ a+b) :
   rw [← sum_div, sum_add_distrib, sum_const, card_range, nsmul_eq_mul,
     div_le_iff₀ (by positivity)]
   calc
-    _ ≤ (3^128+1)*U*((2:ℝ)^b)^2 + (3^128+1)*U*((2:ℝ)^b)^2 :=
+    _ ≤ (3^48+1)*U*((2:ℝ)^b)^2 + (3^48+1)*U*((2:ℝ)^b)^2 :=
       add_le_add ((sum_budget b h).trans (mul_le_mul_of_nonneg_right h₂ (sq_nonneg _)))
         (mul_le_mul_of_nonneg_right h₃ (sq_nonneg _))
     _ = _ := by unfold U; ring
 
 private theorem center {C : ℝ} {a b h i k : ℕ} (hC : 0 ≤ C)
-    (hd : (3:ℝ)^(h+1) ≤ 3^128 * (2:ℝ)^b)
+    (hd : (3:ℝ)^(h+1) ≤ 3^48 * (2:ℝ)^b)
     (hf : ∀ z : Res h, z * 3^h ≠ 0 → ((i:ℝ)+1)^k * coeff h z a i (h-i) ≤ C) :
     ((i:ℝ)+1)^k * defect h (layer a b h i) ≤
       3 * majorant b (h-i) * C * (2:ℝ)^a := by
@@ -221,10 +221,10 @@ private theorem scale_edge {a b n : ℕ} (hat : a+b+1 ≤ 128*(n+1))
   exact mul_le_mul_of_nonneg_left hb (by positivity)
 
 /-- Use any proved primitive coefficient bound at the required order. -/
-theorem joint_bound_from (m : ℕ) (C : ℝ)
+theorem joint_sharp_from (m : ℕ) (C : ℝ)
     (hc : 0 ≤ C ∧ ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
       ((i:ℝ)+1)^(m+2) * coeff h z t i j ≤ C) :
-    let A := (128:ℝ)^(m+2) * (4 * geom (m+2) (3/4) + 3*(3^128+1) * C)
+    let A := (128:ℝ)^(m+2) * (4 * geom (m+2) (3/4) + 3*(3^48+1) * C)
     0 ≤ A ∧ ∀ t : ℕ, 1 ≤ t → (t : ℝ)^m * err t ≤ A * (2 : ℝ)^t := by
   dsimp only
   let B := geom (m+2) (3/4)
@@ -232,7 +232,7 @@ theorem joint_bound_from (m : ℕ) (C : ℝ)
   obtain ⟨hB,hb⟩ := geom_bound (m+2) (by norm_num : (0:ℝ) < 3/4) (by norm_num)
   change 0 ≤ C at hC
   change 0 ≤ B at hB
-  let A := (128:ℝ)^(m+2) * (4*B + 3*(3^128+1)*C)
+  let A := (128:ℝ)^(m+2) * (4*B + 3*(3^48+1)*C)
   have hA : 0 ≤ A := by unfold A; positivity
   refine ⟨hA,?_⟩
   intro t _
@@ -267,9 +267,22 @@ theorem joint_bound_from (m : ℕ) (C : ℝ)
           have hm := majorant_nonneg b (h-i)
           exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by positivity)) (by positivity)
     · push Not at hcase
-      have hd : (3:ℝ)^(h+1) ≤ 3^128 * (2:ℝ)^b := by
+      have hd : (3:ℝ)^(h+1) ≤ 3^48 * (2:ℝ)^b := by
         rw [hb']
-        exact small_modulus hr hcase.2
+        have hc : (3:ℝ)^(r+1) ≤ 3^48 * 2^r := by
+          have hm : (3/2:ℝ)^r ≤ (3/2)^127 :=
+            pow_le_pow_right₀ (by norm_num) (by omega)
+          rw [div_pow, div_le_iff₀ (by positivity)] at hm
+          rw [pow_succ]
+          calc
+            _ ≤ ((3/2:ℝ)^127 * 2^r)*3 := mul_le_mul_of_nonneg_right hm (by norm_num)
+            _ ≤ _ := by rw [mul_right_comm]; exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
+        calc
+          _ ≤ (3:ℝ)^(76*n+(r+1)) := pow_le_pow_right₀ (by norm_num) (by omega)
+          _ = ((3:ℝ)^76)^n * 3^(r+1) := by rw [pow_add, pow_mul]
+          _ ≤ ((2:ℝ)^124)^n * (3^48 * 2^r) :=
+            mul_le_mul (pow_le_pow_left₀ (by positivity) (by norm_num) n) hc (by positivity) (by positivity)
+          _ = _ := by rw [pow_add (2:ℝ) (124*n),pow_mul (2:ℝ) 124 n]; ring
       have ht₁ := center (a := a) (i := i) (k := m+2) hC hd
         (fun z hz => hf h z hz a i (h-i) (by omega))
       calc
@@ -289,10 +302,10 @@ theorem joint_bound_from (m : ℕ) (C : ℝ)
       ← sum_mul, ← sum_mul, ← mul_sum]
     have hle : ((h+1:ℕ):ℝ) ≤ U := by unfold U; exact_mod_cast Nat.succ_le_succ hl
     have hm : (∑ i ∈ range (h+1), majorant b (h-i)) ≤
-        (3^128+1) * U * (2:ℝ)^b := sum_majorant hl
+        (3^48+1) * U * (2:ℝ)^b := sum_majorant hl
     calc
       _ ≤ (128:ℝ)^(m+2) *
-          (U*(4*B*2^(a+b)) + 3*((3^128+1)*U*2^b)*C*2^a) :=
+          (U*(4*B*2^(a+b)) + 3*((3^48+1)*U*2^b)*C*2^a) :=
         mul_le_mul_of_nonneg_left
           (add_le_add (mul_le_mul_of_nonneg_right hle (by positivity))
             (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
@@ -309,6 +322,19 @@ theorem joint_bound_from (m : ℕ) (C : ℝ)
     _ = U^(m+2) * err (a+b) := by rw [pow_add U m 2]; ring
     _ ≤ U * (A * U * 2^(a+b)) := hl
     _ = _ := by ring
+
+theorem joint_bound_from (m : ℕ) (C : ℝ)
+    (hc : 0 ≤ C ∧ ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+      ((i:ℝ)+1)^(m+2) * coeff h z t i j ≤ C) :
+    let A := (128:ℝ)^(m+2) * (4 * geom (m+2) (3/4) + 3*(3^128+1) * C)
+    0 ≤ A ∧ ∀ t : ℕ, 1 ≤ t → (t : ℝ)^m * err t ≤ A * (2 : ℝ)^t := by
+  dsimp only
+  obtain ⟨ha,hb⟩ := joint_sharp_from m C hc
+  have he : (128:ℝ)^(m+2) * (4 * geom (m+2) (3/4) + 3*(3^48+1) * C) ≤
+      (128:ℝ)^(m+2) * (4 * geom (m+2) (3/4) + 3*(3^128+1) * C) := by
+    exact mul_le_mul_of_nonneg_left (add_le_add le_rfl
+      (mul_le_mul_of_nonneg_right (by norm_num) hc.1)) (by positivity)
+  exact ⟨ha.trans he,fun t ht => (hb t ht).trans (mul_le_mul_of_nonneg_right he (by positivity))⟩
 
 end CollatzDeltaOne.Positive.TowardOne.Square
 end
