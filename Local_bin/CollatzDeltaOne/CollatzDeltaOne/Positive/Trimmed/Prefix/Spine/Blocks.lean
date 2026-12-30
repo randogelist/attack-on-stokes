@@ -3,7 +3,7 @@ import CollatzDeltaOne.Positive.Trimmed.Prefix.Spine.Test
 /-!
 For c > 0 the strict count has to exceed Y / c, with natural division.
 This quotient changes only at multiples of c. Test the left endpoint
-of each complete step and share the orbit witnesses among those tests.
+of each quotient interval by scanning disjoint blocks of c starts.
 -/
 namespace CollatzDeltaOne.Positive.Trimmed.PrefixSchedule
 open Finset
@@ -93,28 +93,56 @@ theorem check_time_zero (c X : ℕ) :
     check c X 0 = true ↔ X = 0 ∨ X < c :=
   ⟨forced_quick (Or.inr rfl), fun h => quick_pass h 0⟩
 
-/-- Decide the trivial cases arithmetically. Otherwise build a single witness
-set through the last multiple of c. Only the cardinality tests depend on q. -/
+/-- Continue at start y+1, visiting exactly r new starts. -/
+private def addHits (T : ℕ) : ℕ → ℕ → ℕ → ℕ
+  | 0, _, a => a
+  | r+1, y, a =>
+    addHits T r (y+1) (if Prefix.within T (y+1) = true then a+1 else a)
+
+private theorem addHits_card (T r y : ℕ) :
+    addHits T r y (witnessed y T).card = (witnessed (y+r) T).card := by
+  induction r generalizing y with
+  | zero => rfl
+  | succ r ih =>
+    have he : y+1+r = y+(r+1) := Nat.succ_add y r
+    simp only [addHits, ← Prefix.card_next y T, ih (y+1), he]
+
+/-- At the start of block q+1, y = q*c and a = W(y,T). The arithmetic
+in the loop is addition and the one strict comparison per block. -/
+private def blockScan (c T : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
+  | 0, _, _, _ => true
+  | r+1, q, y, a =>
+    let hits := addHits T c y a
+    decide (q+1 < hits) && blockScan c T r (q+1) (y+c) hits
+
+private theorem blockScan_iff (c T r q : ℕ) :
+    blockScan c T r q (q*c) (witnessed (q*c) T).card = true ↔
+      ∀ j : ℕ, q < j → j ≤ q+r → j < (witnessed (j*c) T).card := by
+  induction r generalizing q with
+  | zero =>
+    exact ⟨fun _ j hj hu => False.elim ((not_lt_of_ge hu) hj), fun _ => rfl⟩
+  | succ r ih =>
+    have he : q*c+c = (q+1)*c := (Nat.succ_mul q c).symm
+    simp only [blockScan, addHits_card, he, Bool.and_eq_true, decide_eq_true_eq, ih (q+1)]
+    exact Prefix.next_prefix (fun j => j < (witnessed (j*c) T).card) q r
+
+private theorem run_blocks (c T b : ℕ) :
+    blockScan c T b 0 0 0 = true ↔
+      ∀ q ∈ Icc 1 b, q < (witnessed (q*c) T).card := by
+  have hs : blockScan c T b 0 0 0 = true ↔
+      ∀ j : ℕ, 0 < j → j ≤ b → j < (witnessed (j*c) T).card := by
+    simpa only [Nat.zero_mul, Nat.zero_add, Prefix.empty_witnesses, card_empty]
+      using blockScan_iff c T b 0
+  rw [hs]
+  exact ⟨fun h j hj => h j (mem_Icc.mp hj).1 (mem_Icc.mp hj).2,
+    fun h j hp hu => h j (mem_Icc.mpr ⟨hp,hu⟩)⟩
+
+/-- Only complete blocks matter. The final partial block has the same
+quotient as the last checked endpoint. There are no filtered witness sets. -/
 def reducedCheck (c X T : ℕ) : Bool :=
   if X = 0 ∨ X < c then true
   else if c ≤ 1 ∨ T = 0 then false
-  else
-    let b := X / c
-    let H := witnessed (b*c) T
-    decide (∀ q ∈ Icc 1 b, q < (H.filter (fun n => n ≤ q*c)).card)
-
-private theorem shared_blocks (c b T : ℕ) :
-    (∀ q ∈ Icc 1 b, q < ((witnessed (b*c) T).filter (fun n => n ≤ q*c)).card) ↔
-      ∀ q ∈ Icc 1 b, q < (witnessed (q*c) T).card := by
-  have he (q : ℕ) (hq : q ∈ Icc 1 b) :=
-    restrict_witnessed (Nat.mul_le_mul_right c (mem_Icc.mp hq).2) T
-  constructor
-  · intro h q hq
-    rw [← he q hq]
-    exact h q hq
-  · intro h q hq
-    rw [he q hq]
-    exact h q hq
+  else blockScan c T (X/c) 0 0 0
 
 private theorem same_bool {a b : Bool} (h : a = true ↔ b = true) : a = b := by
   cases a <;> cases b <;> simp_all
@@ -131,8 +159,12 @@ theorem reducedCheck_eq (c X T : ℕ) : reducedCheck c X T = check c X T := by
       fun h => (hs (forced_quick he h)).elim⟩
   have hc : 1 < c := lt_of_not_ge (fun h => he (Or.inl h))
   rw [if_neg he, check_blocks (zero_lt_one.trans hc)]
-  have hb := shared_blocks c (X / c) T
-  exact ⟨fun h => hb.mp (of_decide_eq_true h), fun h => decide_eq_true (hb.mpr h)⟩
+  exact run_blocks c T (X / c)
+
+example : reducedCheck 2 2 0 = false := by decide
+example : reducedCheck 2 3 1 = true := by decide
+example : reducedCheck 2 4 1 = false := by decide
+example : reducedCheck 2 5 2 = true := by decide
 
 theorem positive_iff_reduced :
     CollatzDensity.COLLATZ_POSITIVE_NATURAL_DENSITY ↔

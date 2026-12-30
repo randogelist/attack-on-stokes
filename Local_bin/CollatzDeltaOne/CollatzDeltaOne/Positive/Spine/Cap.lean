@@ -25,6 +25,11 @@ private theorem scale3 {a p : ℕ} (h : 8*a ≤ 5*p) : (3:ℕ)^a ≤ 2^p := by
       rw [← pow_mul, ← pow_mul, Nat.mul_comm p 5]
       exact Nat.pow_le_pow_right (by decide) h
 
+private theorem offset_step (p a b : ℕ) :
+    2 * (p*a*b) + (a*b)*2 = (p+1)*a*(b*2) := by
+  rw [Nat.add_mul p 1 a, Nat.one_mul, Nat.add_mul (p*a) a, Nat.mul_comm 2 (p*a*b),
+    Nat.mul_assoc (p*a) b 2, Nat.mul_assoc a b 2]
+
 theorem good_offset {p : ℕ} {w : Word p} (hw : Good w) :
     offset w ≤ (p*3^40)*2^p := by
   induction p with
@@ -43,7 +48,7 @@ theorem good_offset {p : ℕ} {w : Word p} (hw : Good w) :
     calc
       _ ≤ 2 * (p * 3^40 * 2^p) + (3^40 * 2^p) * 2 :=
         Nat.add_le_add le_rfl (Nat.mul_le_mul_left _ (by decide : 1 ≤ 2))
-      _ = _ := by ring
+      _ = _ := offset_step p (3^40) (2^p)
 
 def point {p : ℕ} (y : ℕ) (w : Word p) : ℕ :=
   (2^p*y - offset w) / 3^wt w
@@ -155,7 +160,7 @@ theorem cap_sum {p y b : ℕ} (hb : Fits p b) (hy : p*3^40 ≤ y)
     _ = _ := by
       rw [← mul_sum, sum_const, nsmul_eq_mul, card_range, Nat.cast_add, Nat.cast_one]
       unfold a cap
-      ring
+      rw [← mul_assoc, ← mul_div_assoc]
 
 private theorem legal_join {m y : ℕ} (hy : m*3^40 ≤ y)
     {w : Word m} (hw : w ∈ good m) (d j x : ℕ) :
@@ -191,8 +196,9 @@ private theorem cut_term (m d y j x : ℕ) (hy : m*3^40 ≤ y) {w : Word m} (hw 
   by_cases h : Legal y w
   · rw [if_pos h]
     by_cases hz : 2^d*point y w ≡ x [MOD 3^j]
-    · rw [if_pos ((legal_join hy hw d j x).mpr ⟨h,hz⟩), if_pos hz, pow_add, pow_add]
-      ring
+    · rw [if_pos ((legal_join hy hw d j x).mpr ⟨h,hz⟩), if_pos hz,
+        pow_add (3:ℝ) j (wt w), pow_add (2:ℝ) d m,
+        mul_comm ((3:ℝ)^wt w / 2^m) ((3:ℝ)^j / 2^d), div_mul_div_comm]
     · rw [if_neg (fun e => hz ((legal_join hy hw d j x).mp e).2), if_neg hz, mul_zero]
   · rw [if_neg h, if_neg (fun e => h ((legal_join hy hw d j x).mp e).1)]
 
@@ -243,7 +249,7 @@ theorem fixed_word {p y b : ℕ} (hb : Fits p b) (hy : p*3^40 ≤ y)
       rw [sum_filter]
       exact sum_congr rfl fun w hw => cut_term _ _ _ _ _ hy hw
     _ ≤ _ := hh.trans ((mul_le_mul_of_nonneg_left hs (by unfold cap; positivity)).trans_eq
-      (by field_simp))
+      (by rw [← mul_div_assoc, div_mul_cancel₀ _ (by positivity : (3:ℝ)^j ≠ 0)]))
 
 end CollatzDeltaOne.Positive
 end

@@ -40,16 +40,29 @@ theorem value_mod {t y z : ℕ} (h : y ≡ z [MOD 3^t]) : value t y = value t z 
 private theorem cut_sizes {t d m p : ℕ} (ht : 50000 ≤ t)
     (hlo : d*100 ≤ t) (hm : m = t-d) (hp : p = m-d) :
     Fits m (d+1) ∧ Fits p (d+1+d) ∧ d+p = m ∧ m ≤ t ∧ p ≤ t := by
-  unfold Fits
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_, ?_⟩ <;> omega
+  have hmt : m ≤ t := hm.le.trans (Nat.sub_le _ _)
+  have hpm : p ≤ m := hp.le.trans (Nat.sub_le _ _)
+  have hfit : Fits p (d+1+d) := ⟨by omega, by omega⟩
+  have hsmall : 45*(d+1) ≤ p :=
+    (Nat.mul_le_mul_left 45 (Nat.le_add_right (d+1) d)).trans hfit.2
+  have hdm : d ≤ m := by
+    have hu : d+1 ≤ 45*(d+1) := by
+      simpa only [Nat.one_mul] using Nat.mul_le_mul_right (d+1) (by decide : 1 ≤ 45)
+    exact (Nat.le_succ d).trans (hu.trans (hsmall.trans hpm))
+  exact ⟨⟨hfit.1.trans hpm, hsmall.trans hpm⟩, hfit,
+    by rw [hp, Nat.add_sub_of_le hdm], hmt, hpm.trans hmt⟩
 
 /-- At the next length either the tested prefix or the free suffix grows. -/
 private theorem cut_next {t d m : ℕ} (hd : d = t/100) (hm : m = t-d) :
     ((t+1)/100 = d ∧ t+1-(t+1)/100 = m+1) ∨
     ((t+1)/100 = d+1 ∧ t+1-(t+1)/100 = m) := by
-  by_cases hx : (t+1)/100 = d
-  · exact Or.inl ⟨hx, by omega⟩
-  · exact Or.inr ⟨by omega, by omega⟩
+  have hdiv : (t+1)/100 = d ∨ (t+1)/100 = d+1 := by omega
+  rcases hdiv with hx | hx
+  · refine Or.inl ⟨hx, ?_⟩
+    rw [hx, hm]
+    exact Nat.succ_sub (hd.le.trans (Nat.div_le_self t 100))
+  · refine Or.inr ⟨hx, ?_⟩
+    rw [hx, hm] <;> exact Nat.succ_sub_succ t d
 
 private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
     (hd : d = t/100) (hm : m = t-d) (hp : p = m-d) :
@@ -66,7 +79,9 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
       _ ≤ z := Nat.le_add_left _ _
   have he : z ≡ y [MOD 3^(t+1)] := by
     unfold z
-    rw [Nat.add_modulus_mul_modEq_iff] <;> exact Nat.ModEq.rfl
+    change (y + 3^(t+1) * (t*3^40)) % 3^(t+1) = y % 3^(t+1)
+    rw [Nat.add_mod]
+    simp
   have he' : z ≡ y [MOD 3^t] := he.of_dvd (pow_dvd_pow _ (Nat.le_succ t))
   rw [← value_mod he', ← value_mod he]
   have h₁ := free_step m d z hfree ((Nat.mul_le_mul_right (3^40) hmt).trans hz)
@@ -127,7 +142,9 @@ private theorem scale_scalar {C k x u v E A : ℝ} (hC : 0 ≤ C) (hx : 0 < x)
       rw [mul_right_comm (C*x^2) E, mul_assoc C (x^2) (x^2), ← pow_add, mul_assoc C]
     _ ≤ C*((k*u)^4*E) := mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hx.le hsize 4) hE) hC
-    _ = C*k^4*(u^4*E) := by rw [mul_pow, mul_assoc (k^4), ← mul_assoc C]
+    _ = C*k^4*(u^4*E) := by
+      rw [mul_pow]
+      simp only [mul_assoc]
     _ ≤ _ := mul_le_mul_of_nonneg_left he (mul_nonneg hC (by positivity))
 
 /-- Both errors have fourth-power decay in d. Two powers pay for the cap. -/
@@ -137,7 +154,8 @@ private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
   have hat : (a:ℝ) ≤ t := Nat.cast_le.mpr ha
   have htd : (t:ℝ)+1 ≤ 200*(d:ℝ) := by exact_mod_cast hd
   rw [rateScale_eq]
-  exact scale_scalar (by positivity) (by positivity)
+  exact scale_scalar (C := (3:ℝ)^40+1) (k := 200) (x := (t:ℝ)+1) (u := (d:ℝ))
+    (v := cap a) (by positivity) (by positivity)
     (cap_scalar (Nat.cast_nonneg a) hat (by positivity : 0 ≤ (3:ℝ)^40)) htd hE he
 
 theorem rate_of_constants {A B : ℝ}

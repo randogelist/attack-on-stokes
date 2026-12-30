@@ -11,26 +11,26 @@ open scoped Classical
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 
-/-- The suffix weight cancels the residue scale. The extra bit and
-the extra factor of three leave exactly one sixth. -/
-private theorem free_scale (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c) :
-    a / (b*2) * (c / (a*3)) ≤ c / b := by
-  have he : a / (b*2) * (c / (a*3)) = c / b / 6 := by
-    field_simp <;> ring
-  rw [he]
-  exact div_le_self (div_nonneg hc hb.le) (by norm_num)
+private theorem layer_scale (a b x : ℝ) (ha : a ≠ 0) :
+    a / (b*2) * (x / (a*3)) = x / b / 6 := by
+  have he : b*2*(a*3) = a*(b*6) := by
+    rw [show (6:ℝ) = 2*3 by norm_num]
+    ac_rfl
+  rw [div_mul_div_comm, he, mul_div_mul_left _ _ ha, div_div]
 
 private theorem free_layer (m d y j : ℕ) (hb : Fits m (d+1)) (hy : m*3^40 ≤ y)
     (hj : j ∈ range (d+1)) :
     (∑ w ∈ starts m y, (3:ℝ)^wt w / 2^m *
       ((3:ℝ)^j / 2^(d+1) * (-gain d j (point y w)))) ≤
       cap m / 2^d * ∑ z ∈ range (3^(j+1)), |gain d j z| := by
-  have hu : j+1 ≤ d+1 := mem_range.mp hj
-  have hb' : Fits m (j+1) := ⟨hb.1, (Nat.mul_le_mul_left 45 hu).trans hb.2⟩
+  have hb' : Fits m (j+1) := by
+    exact ⟨hb.1, (Nat.mul_le_mul_left 45 (Nat.succ_le_of_lt (mem_range.mp hj))).trans hb.2⟩
   have hs := cap_sum hb' hy (fun z => |gain d j z|) (fun _ => abs_nonneg _)
     (fun z => congrArg (fun x : ℝ => |x|) (gain_mod d j z))
-  have he := free_scale ((3:ℝ)^j) ((2:ℝ)^d) (cap m)
-    (by positivity) (by positivity) (by unfold cap; positivity)
+  have hc : 0 ≤ cap m / 2^d := by unfold cap; positivity
+  have he : (3:ℝ)^j / 2^(d+1) * (cap m / 3^(j+1)) = cap m / 2^d / 6 := by
+    rw [pow_succ (2:ℝ) d, pow_succ (3:ℝ) j]
+    exact layer_scale _ _ _ (by positivity)
   calc
     _ ≤ (3:ℝ)^j / 2^(d+1) *
         ∑ w ∈ starts m y, (3:ℝ)^wt w / 2^m * |gain d j (point y w)| := by
@@ -44,12 +44,18 @@ private theorem free_layer (m d y j : ℕ) (hb : Fits m (d+1)) (hy : m*3^40 ≤ 
         (cap m / 3^(j+1) * ∑ z ∈ range (3^(j+1)), |gain d j z|) :=
       mul_le_mul_of_nonneg_left hs (by positivity)
     _ ≤ _ := by
-      rw [← mul_assoc, pow_succ (2:ℝ) d, pow_succ (3:ℝ) j]
-      exact mul_le_mul_of_nonneg_right he (sum_nonneg fun _ _ => abs_nonneg _)
+      rw [← mul_assoc, he]
+      have hdiv : cap m / 2^d / 6 ≤ cap m / 2^d :=
+        (div_le_iff₀ (by norm_num : (0:ℝ) < 6)).mpr
+          (le_mul_of_one_le_right hc (by norm_num))
+      exact mul_le_mul_of_nonneg_right hdiv
+        (sum_nonneg fun _ _ => abs_nonneg _)
 
 theorem free_step (m d y : ℕ) (hb : Fits m (d+1)) (hy : m*3^40 ≤ y) :
     cut m d y ≤ cut m (d+1) y + cap m * err d / 2^d := by
-  rw [add_comm (cut m (d+1) y), ← sub_le_iff_le_add]
+  suffices hh : cut m d y - cut m (d+1) y ≤ cap m * err d / 2^d by
+    rw [add_comm (cut m (d+1) y)]
+    exact sub_le_iff_le_add.mp hh
   calc
     _ = ∑ j ∈ range (d+1), ∑ w ∈ starts m y, (3:ℝ)^wt w / 2^m *
         ((3:ℝ)^j / 2^(d+1) * (-gain d j (point y w))) := by

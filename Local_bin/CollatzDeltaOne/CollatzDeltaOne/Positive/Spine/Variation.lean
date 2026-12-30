@@ -96,10 +96,12 @@ private theorem freq_slice (d j a : ℕ) :
 
 private def gainPoint (d j y : ℕ) : Res j := ((2^d*y+3^j : ℕ) : Res j)
 
-private theorem lift_balance (P : Prop) [Decidable P] (x z : ℝ) :
-    (if P then (3:ℝ) else 0) - (x + (if P then 1 else 0) + z) =
-      2 * (if P then 1 else 0) - z - x := by
-  by_cases h : P <;> simp only [h, if_true, if_false] <;> ring
+private theorem triple_indicator (P : Prop) [Decidable P] :
+    (if P then (3:ℝ) else 0) = 3 * (if P then 1 else 0) := by
+  rw [mul_ite, mul_one, mul_zero]
+
+private theorem lift_balance (a b c : ℝ) :
+    3*b - (a+b+c) = 2*b - c - a := by ring
 
 private theorem gain_eq (d j y : ℕ) :
     gain d j y = diff j (fun z => (freq d j z : ℝ)) (gainPoint d j y) := by
@@ -126,6 +128,7 @@ private theorem gain_eq (d j y : ℕ) :
   intro w _
   simp only [pow_succ' (2:ℕ) d, Nat.mul_assoc 2 (2^d) y, pow_succ (3:ℕ) j,
     odd_lift, three_lifts (2^d*y) (offset w) (3^j) (by positivity)]
+  rw [triple_indicator]
   exact lift_balance _ _ _
 
 theorem gain_mod (d j y : ℕ) : gain d j (y % 3^(j+1)) = gain d j y := by
@@ -156,12 +159,24 @@ theorem gain_sum (d : ℕ) :
     _ ≤ ∑ x : Res j, g x :=
       sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => abs_nonneg _)
 
-/-- Balance the two extensions against the old mass before substituting
-the powers a and b and the two indicator values x and y. -/
-private theorem step_balance (a b x y : ℝ) (hb : 0 < b) :
-    a / (b*2) * x + (a*3) / (b*2) * y - a / b * x =
-      a / (b*2) * (3*y - x) := by
-  field_simp <;> ring
+/-- Move the indicators through the scale once, independently of the
+modulus and the weight of the word. -/
+private theorem signed_step (s : ℝ) (P Q : Prop) [Decidable P] [Decidable Q] :
+    (if P then s else 0) + (if Q then s*3 else 0) - (if P then s*2 else 0) =
+      s * ((if Q then 3 else 0) - (if P then 1 else 0)) := by
+  have he : (if P then s*2 else 0) = (if P then s else 0) * 2 := by
+    rw [ite_mul, zero_mul]
+  simp only [he, mul_sub, mul_ite, mul_zero, mul_one]
+  rw [mul_two, add_sub_add_left_eq_sub]
+
+/-- Express both terms over one denominator. -/
+private theorem step_scales (d j : ℕ) :
+    (3 : ℝ)^j / 2^d = (3 : ℝ)^j / 2^(d+1) * 2 ∧
+    (3 : ℝ)^(j+1) / 2^(d+1) = (3 : ℝ)^j / 2^(d+1) * 3 := by
+  rw [pow_succ (2 : ℝ) d, pow_succ (3 : ℝ) j]
+  constructor
+  · rw [← div_div, div_mul_cancel₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
+  · rw [div_mul_eq_mul_div]
 
 /-- Prepending a bit gives one even extension and a possible odd extension.
 Grouping the signed difference by the suffix weight yields the gain. -/
@@ -184,12 +199,11 @@ theorem mass_step (d y : ℕ) :
       exact ⟨Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one, fun h => h.mul_left 2⟩
     simp only [wt_head, offset_head, Bool.toNat_false, Bool.toNat_true,
       Nat.add_zero, Nat.mul_zero, Nat.mul_one, he]
-    have hs := step_balance ((3:ℝ)^wt w) ((2:ℝ)^d)
-      (if 2^d*y ≡ offset w [MOD 3^wt w] then 1 else 0)
-      (if 2^(d+1)*y ≡ 2*offset w+3^wt w [MOD 3^(wt w+1)] then 1 else 0)
-      (by positivity)
-    simpa only [mul_ite, mul_one, mul_zero,
-      pow_succ (2:ℝ) d, pow_succ (3:ℝ) (wt w)] using hs
+    obtain ⟨hprev, hodd⟩ := step_scales d (wt w)
+    rw [hprev, hodd]
+    exact signed_step ((3:ℝ)^wt w / 2^(d+1))
+      (2^d*y ≡ offset w [MOD 3^wt w])
+      (2^(d+1)*y ≡ 2*offset w+3^wt w [MOD 3^(wt w+1)])
   · intro j _ hj
     rw [if_neg (Ne.symm hj)]
 

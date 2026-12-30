@@ -1,3 +1,4 @@
+import CollatzDeltaOne.Positive.Trimmed.PrefixScan
 import CollatzDeltaOne.Positive.Trimmed.Prefix.Spine.Counts
 import CollatzDeltaOne.Positive.Trimmed.Prefix.Spine.Exact
 
@@ -10,27 +11,21 @@ open Finset
 set_option autoImplicit false
 
 def check (c X T : ℕ) : Bool :=
-  decide (∀ Y ∈ Icc 1 X, Y < c * (witnessed Y T).card)
+  Prefix.check c X T
 
 theorem check_iff (c X T : ℕ) :
     check c X T = true ↔
-      ∀ Y : ℕ, 0 < Y → Y ≤ X → Y < c * (witnessed Y T).card := by
-  unfold check
-  constructor
-  · intro h Y hy hYX
-    exact (of_decide_eq_true h) Y (mem_Icc.mpr ⟨hy,hYX⟩)
-  · intro h
-    apply decide_eq_true
-    intro Y hY
-    obtain ⟨hy,hYX⟩ := mem_Icc.mp hY
-    exact h Y hy hYX
+      ∀ Y : ℕ, 0 < Y → Y ≤ X → Y < c * (witnessed Y T).card :=
+  Prefix.check_iff c X T
+
+theorem initial_hit {Y : ℕ} (hy : 0 < Y) (T : ℕ) :
+    0 < (witnessed Y T).card := by
+  exact card_pos.mpr ⟨1, (mem_witnessed Y T 1).mpr
+    ⟨mem_Icc.mpr ⟨le_rfl,hy⟩, 0, mem_range.mpr (Nat.succ_pos T), rfl⟩⟩
 
 theorem check_mono {c X Y S T : ℕ} (hYX : Y ≤ X) (hST : S ≤ T)
     (h : check c X S = true) : check c Y T = true := by
-  apply (check_iff c Y T).mpr
-  intro Z hz hZY
-  have hb := (check_iff c X S).mp h Z hz (hZY.trans hYX)
-  exact hb.trans_le (Nat.mul_le_mul_left c (card_le_card (witnessed_mono Z hST)))
+  exact Prefix.time_mono hST (Prefix.restrict_check hYX h)
 
 theorem check_of_exact {c X T : ℕ} (hc : Counts c)
     (ht : witnessed X T = Inverse.hits X) : check c X T = true := by
@@ -39,29 +34,19 @@ theorem check_of_exact {c X T : ℕ} (hc : Counts c)
   rw [restrict_exact hYX ht, hits_count]
   exact hc Y hy
 
-theorem initial_hit {Y : ℕ} (hy : 0 < Y) (T : ℕ) :
-    0 < (witnessed Y T).card := by
-  exact card_pos.mpr ⟨1, (mem_witnessed Y T 1).mpr
-    ⟨mem_Icc.mpr ⟨le_rfl,hy⟩, 0, mem_range.mpr (Nat.succ_pos T), rfl⟩⟩
-
 /-- At time zero, 1 suffices for the strict test through 2 with c = 3.
 The start 2 itself first reaches 1 one step later. -/
 theorem passing_before_exact :
     check 3 2 0 = true ∧ witnessed 2 0 ≠ Inverse.hits 2 := by
   constructor
-  · apply (check_iff 3 2 0).mpr
-    intro Y hy hu
-    have hc : 1 ≤ (witnessed Y 0).card := initial_hit hy 0
-    calc
-      Y ≤ 2 := hu
-      _ < 3 * 1 := by decide
-      _ ≤ 3 * (witnessed Y 0).card := Nat.mul_le_mul_left 3 hc
+  · decide
   · intro he
     have hh : 2 ∈ Inverse.hits 2 :=
       (mem_hits 2 2).mpr ⟨le_rfl, by decide, 1, rfl⟩
     rw [← he] at hh
     obtain ⟨_,k,hk,h⟩ := (mem_witnessed 2 0 2).mp hh
-    have hz : k = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ (mem_range.mp hk))
+    have hlt := mem_range.mp hk
+    have hz : k = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ hlt)
     subst k
     exact (by decide : (2 : ℕ) ≠ 1) h
 
