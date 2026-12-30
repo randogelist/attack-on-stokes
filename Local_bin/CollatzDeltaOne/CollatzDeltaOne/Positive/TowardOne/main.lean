@@ -373,17 +373,17 @@ theorem tower_limit :
 
 /-! Specialize the fixed window and compare to the prior optimized depth. -/
 
-def windowRank : ℕ := digits (100 * 2^14777)
+def windowRank : ℕ := digits (100 * 2^7440)
 
 theorem window_gain :
     floorAt (digits (100 * 2^442678)) < floorAt windowRank ∧
     ∃ δ : ℝ, floorAt windowRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha,he⟩ := Window.short_histogram
   obtain ⟨hb,hg⟩ := Effective.geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd := five_hundred 14777 (by decide)
-  refine ⟨smaller (by decide : (14777:ℕ) < 442678), from_seventh hd ha hb he hg ?_⟩
-  exact (Trimmed.Optimized.budget_for 8574).trans
-    (convert_budget (by decide : (8574*2+91:ℕ)*6 ≤ 14777*7))
+  have hd := five_hundred 7440 (by decide)
+  refine ⟨smaller (by decide : (7440:ℕ) < 442678), from_seventh hd ha hb he hg ?_⟩
+  exact (Trimmed.Optimized.budget_for 4294).trans
+    (convert_budget (by decide : (4294*2+91:ℕ)*6 ≤ 7440*7))
 
 theorem window_limit :
     ∃ δ : ℝ, 1 / (divisor windowRank : ℝ) < δ ∧ δ ≤ 1 ∧
@@ -394,9 +394,9 @@ theorem window_limit :
   exact ⟨δ, (strict_floor windowRank).trans_le hd, hu, ht⟩
 
 theorem window_tower :
-    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^14784 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^7447 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨δ,hl,hu,ht⟩ := window_limit
-  have h := round_index 14777 14784 (by decide) (by decide)
+  have h := round_index 7440 7447 (by decide) (by decide)
   exact ⟨δ, h.trans_lt hl, hu, ht⟩
 
 private theorem decimal_lower {q N : ℕ} (hn : 0 < N) (hq : q ≤ 2*N) :
@@ -438,11 +438,21 @@ private theorem window_digits {a b : ℕ} (h : 31*a ≤ b) (ha : 20 ≤ a) :
   unfold digits
   omega
 
+private theorem small_decimal (m n : ℕ) (hm : 93*80 = m) (hn : 2+28*80 = n) :
+    31*(2:ℕ)^m ≤ 10^n := by
+  subst m
+  subst n
+  rw [pow_mul (2:ℕ) 93 80,pow_add (10:ℕ) 2,pow_mul (10:ℕ) 28 80]
+  exact Nat.mul_le_mul (by decide) (Nat.pow_le_pow_left (by decide) _)
+
+private theorem digit_minimum (k : ℕ) (h : 5 ≤ k) : 20 ≤ (2:ℕ)^k :=
+  (show 20 ≤ (2:ℕ)^5 by decide).trans (Nat.pow_le_pow_right (by decide) h)
+
 theorem window_decimal :
-    ∃ δ : ℝ, decimalBound 4450 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  decimal_of_digits 4450 windowRank
-    (window_digits (by decide : (31:ℕ)*2^14777 ≤ 10^4450)
-      ((show 20 ≤ (2:ℕ)^5 by decide).trans (Nat.pow_le_pow_right (by decide) (by decide))))
+    ∃ δ : ℝ, decimalBound 2242 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 2242 windowRank
+    (window_digits (small_decimal 7440 2242 (by decide) (by decide))
+      (digit_minimum 7440 (by decide)))
     window_gain.2
 
 #print axioms Window.spaced_mass

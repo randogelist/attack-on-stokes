@@ -152,8 +152,19 @@ def mark (D x : ℤ) : Fin 5 :=
   if 10000*|x| < 1249*D then 0 else
     if 3*x ≥ D then 1 else if x ≥ 0 then 2 else if 3*x ≤ -D then 3 else 4
 
-def marked (D : ℤ) (b : ℕ → ℤ) (n : ℕ) :=
-  (range n).filter (fun j => 1249*D ≤ 10000*|b j|)
+/-- The two outer intervals cost seven units, the middle ones cost one. -/
+def price (a : Fin 5) : ℕ := if a = 0 then 0 else if a = 1 ∨ a = 3 then 7 else 1
+
+def marked (D : ℤ) (b : ℕ → ℤ) (n : ℕ) : ℕ :=
+  ∑ j ∈ range n, price (mark D (b j))
+
+theorem marked_window {D : ℤ} {b : ℕ → ℤ} {n u k : ℕ} (h : u+k ≤ n) :
+    marked D (fun i => b (u+i)) k ≤ marked D b n := by
+  have he : marked D b (u+k) = marked D b u + marked D (fun i => b (u+i)) k := by
+    unfold marked
+    rw [sum_range_add]
+  refine le_trans (show marked D (fun i => b (u+i)) k ≤ marked D b (u+k) by omega) ?_
+  exact sum_le_sum_of_subset_of_nonneg (range_mono h) (fun _ _ _ => Nat.zero_le _)
 
 def code (D : ℤ) (b : ℕ → ℤ) (g : ℕ) (j : Fin g) := mark D (b (j.val+1))
 
@@ -177,34 +188,40 @@ private theorem diameter {D x y : ℤ} (hD : 0 < D)
   split_ifs at he <;> first | contradiction | omega
 
 private def tags (g M : ℕ) : Finset (Fin g → Fin 5) :=
-  univ.filter (fun f => (univ.filter fun i => f i ≠ 0).card ≤ M)
+  univ.filter (fun f => (∑ i, price (f i)) ≤ M)
 
 private theorem coded {D : ℤ} {b : ℕ → ℤ} {g M : ℕ}
-    (hm : (marked D b (g+1)).card ≤ M) : code D b g ∈ tags g M := by
+    (hm : marked D b (g+1) ≤ M) : code D b g ∈ tags g M := by
   refine mem_filter.mpr ⟨mem_univ _, le_trans ?_ hm⟩
-  apply card_le_card_of_injOn (fun i : Fin g => i.val+1)
-  · intro i hi
-    have h := (mem_filter.mp hi).2
-    refine mem_filter.mpr ⟨mem_range.mpr (Nat.succ_lt_succ i.isLt), ?_⟩
-    exact le_of_not_gt (fun hn => h (if_pos hn))
-  · intro i _ j _ he
-    exact Fin.ext (Nat.succ.inj he)
+  unfold marked
+  rw [sum_range_succ']
+  have he : (∑ i : Fin g, price (code D b g i)) =
+      ∑ i ∈ range g, price (mark D (b (i+1))) :=
+    Fin.sum_univ_eq_sum_range (fun i => price (mark D (b (i+1)))) g
+  rw [he]
+  omega
 
-theorem tags_bound (g M : ℕ) : ((tags g M).card : ℝ) ≤ 8^M * (3/2)^g := by
-  let w := fun a : Fin 5 => if a ≠ 0 then (1/8:ℝ) else 1
-  have hw : ∑ a, w a = 3/2 := by norm_num [w,Fin.sum_univ_succ]
-  have hsum : (∑ f : Fin g → Fin 5, ∏ i, w (f i)) = (3/2:ℝ)^g := by
+theorem product_units {α : Type} (x : ℝ) (s : Finset α) (f : α → ℕ) :
+    (∏ i ∈ s, x^(f i)) = x^(∑ i ∈ s, f i) := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih => rw [prod_insert ha,sum_insert ha,ih,pow_add]
+
+theorem tags_bound (g M : ℕ) : ((tags g M).card : ℝ) ≤ 2^M * (129/64)^g := by
+  let w := fun a : Fin 5 => (1/2:ℝ)^(price a)
+  have hw : ∑ a, w a = 129/64 := by norm_num [w,price,Fin.sum_univ_succ] <;> decide
+  have hsum : (∑ f : Fin g → Fin 5, ∏ i, w (f i)) = (129/64:ℝ)^g := by
     rw [← Fintype.prod_sum (fun (_ : Fin g) (a : Fin 5) => w a)]
-    simp [hw,div_pow]
+    simp only [hw,prod_const,card_univ,Fintype.card_fin]
   have hlow (f : Fin g → Fin 5) (hf : f ∈ tags g M) :
-      (1/8:ℝ)^M ≤ ∏ i, w (f i) := by
+      (1/2:ℝ)^M ≤ ∏ i, w (f i) := by
     unfold w
-    rw [← prod_filter, prod_const]
+    rw [product_units]
     exact pow_le_pow_of_le_one (by norm_num) (by norm_num) (mem_filter.mp hf).2
-  have h : ((tags g M).card : ℝ) * (1/8:ℝ)^M ≤ (3/2:ℝ)^g := by
+  have h : ((tags g M).card : ℝ) * (1/2:ℝ)^M ≤ (129/64:ℝ)^g := by
     rw [← hsum]
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (subset_univ (tags g M))
-      (fun f _ _ => prod_nonneg (fun i _ => by unfold w; split <;> norm_num)))
+      (fun f _ _ => prod_nonneg (fun i _ => by unfold w; positivity)))
     simpa only [sum_const,nsmul_eq_mul] using sum_le_sum hlow
   rw [div_pow,one_pow,← mul_div_assoc,mul_one,div_le_iff₀ (by positivity),mul_comm] at h
   exact h
@@ -281,7 +298,7 @@ private theorem spacing {g p q : ℕ} {b : ℤ} (hg : 2 ≤ g) (hb : ¬ (4:ℤ) 
 
 def FitsPhase (D star : ℤ) (c : ℕ → ℕ) (g M p : ℕ) : Prop :=
   ∃ b m : ℕ → ℤ, Chain D c b m g ∧ b 0 = star*3^p ∧
-    Centered D b g ∧ (marked D b (g+1)).card ≤ M
+    Centered D b g ∧ marked D b (g+1) ≤ M
 
 private def tiny (D star : ℤ) (g p : ℕ) : Prop :=
   40000 * 3^g * |star * 3^p| ≤ D
@@ -344,7 +361,7 @@ private theorem same_label {D star : ℤ} {c : ℕ → ℕ} {g p q : ℕ}
     linarith only [ht,ht',hw]
 
 def fraction (g M : ℕ) : ℝ :=
-  (8^M * (3/2)^g + ((g+10 : ℕ):ℝ)) * (4 / ((2^(2*g-3):ℕ):ℝ))
+  (2^M * (129/64)^g + ((g+10 : ℕ):ℝ)) * (4 / ((2^(2*g-3):ℕ):ℝ))
 
 /-- The suffix counts are fixed. Use one label for each sparse code.
 At the top, at most g+10 additional labels handle all phases for
@@ -365,7 +382,7 @@ theorem phase_fraction {D star : ℤ} {c : ℕ → ℕ} {g M l : ℕ}
     · exact ⟨.inl (code D b g),inl_mem_disjSum.mpr (coded hm),ht,b,m,h,h0,hb,rfl⟩
     · exact ⟨.inr (wt w % (g+10)),inr_mem_disjSum.mpr (mem_range.mpr
         (Nat.mod_lt _ (by omega))),ht,rfl⟩
-  have he : (U.card:ℝ) ≤ 8^M * (3/2)^g + ((g+10:ℕ):ℝ) := by
+  have he : (U.card:ℝ) ≤ 2^M * (129/64)^g + ((g+10:ℕ):ℝ) := by
     unfold U
     rw [card_disjSum,card_range,Nat.cast_add]
     exact add_le_add (tags_bound _ _) le_rfl

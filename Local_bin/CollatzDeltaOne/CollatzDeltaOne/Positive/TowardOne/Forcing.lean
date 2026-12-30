@@ -20,7 +20,7 @@ def PhaseEvent (r g M u L : ℕ) (z : ℤ) (c : ℕ → ℕ) : Prop :=
 private theorem phase_origin {r n g M u L : ℕ} {c : ℕ → ℕ} {b m : ℕ → ℤ}
     (h : Chain (3^(r+1)) c b m n) (hc : ∀ i < n, c i ≤ 2)
     (hb : Centered (3^(r+1)) b n) (hne : b u ≠ 0)
-    (hk : (marked (3^(r+1)) b n).card ≤ M) (hu : u+L ≤ n)
+    (hk : marked (3^(r+1)) b n ≤ M) (hu : u+L ≤ n)
     (hroom : u+depth (b u)+(g+1) ≤ n) (hzero : ∀ i < L, m (u+i) = 0) :
     L ≤ depth (b u) ∧ PhaseEvent r g M u L (b u) c := by
   obtain ⟨hs,_,_,hv⟩ := depth_spec hne (hb u (by omega))
@@ -50,20 +50,14 @@ private theorem phase_origin {r n g M u L : ℕ} {c : ℕ → ℕ} {b m : ℕ �
     have hroom' : u+depth (b u)+g ≤ n := by omega
     refine Or.inr ⟨_,_,h.window hroom',by simpa only [Nat.add_zero] using hx,
       hb.window hroom',le_trans ?_ hk⟩
-    apply card_le_card_of_injOn (fun i => u+depth (b u)+i)
-    · intro i hi
-      obtain ⟨hi,hm⟩ := mem_filter.mp hi
-      have hi' : i < g+1 := mem_range.mp hi
-      exact mem_filter.mpr ⟨mem_range.mpr (show u+depth (b u)+i < n by omega),hm⟩
-    · intro i _ j _ he
-      exact Nat.add_left_cancel he
+    exact marked_window hroom
 
 private theorem select_phase {r g K M : ℕ} {c : ℕ → ℕ} {b m : ℕ → ℤ}
     (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
     (h : Chain (3^(r+1)) c b m (9*r/10)) (hc : ∀ i < 9*r/10, c i ≤ 2)
     (hb : Centered (3^(r+1)) b (9*r/10)) (hne : ∀ i ≤ 9*r/10, b i ≠ 0)
     (hk : (nz m (9*r/10)).card ≤ K)
-    (hm : (marked (3^(r+1)) b (9*r/10)).card ≤ M)
+    (hm : marked (3^(r+1)) b (9*r/10) ≤ M)
     (hL : 1 ≤ r / (100*(K+1))) :
     let L := r / (100*(K+1))
     ∃ a ≤ K, let u := a*L;
@@ -179,7 +173,7 @@ theorem phase_words {r M n g J : ℕ} (hr : 1000 ≤ r) (hg : 100*(g+1) ≤ r)
     (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) n)
     (hne : ∀ w ∈ S, ∀ i ≤ n, b w i ≠ 0)
     (hm : ∀ w ∈ S, (large (3^(r+1)) (b w) n).card ≤ M)
-    (hj : ∀ w ∈ S, (marked (3^(r+1)) (b w) n).card ≤ J) :
+    (hj : ∀ w ∈ S, marked (3^(r+1)) (b w) n ≤ J) :
     let K := 2*M+1
     let L := r/(100*(K+1))
     (S.card:ℝ) ≤ ((K+1:ℕ):ℝ) * (earlyCost r L + fraction g J) * 4^n := by
