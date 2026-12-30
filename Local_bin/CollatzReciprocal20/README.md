@@ -36,3 +36,12 @@ The extended target is conditional on `ReducedStep 100014`, a one-step bound for
 
 The concrete cancellation estimate on primitive frequencies remains open in Lean.
 A compilation of these implications would still leave that mathematical input to supply.
+
+## From the pair scan to primitive decay
+
+The same focused target now includes Pair, Block and Scan. Its strongest
+candidate is `histogram_of_pair_scarcity`. The finite scan has pair probabilities
+1/4, 1/2, 1/4. It records a hit when the sum of the three contracted weights
+is at most a fixed θ < 1. The input says that for each fixed M the probability
+of fewer than M hits tends to zero uniformly in the primitive frequency.
+The input is still open. No rate of convergence is used.

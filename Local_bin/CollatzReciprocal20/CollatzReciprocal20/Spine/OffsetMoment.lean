@@ -102,7 +102,7 @@ private theorem exists_parityWord {m : ℕ} (w : BWord m) :
     ∃ a : ℕ, parityWord m a = w := by
   have hw : (w, 0) ∈ (range (period m)).image (wordClass m) := by
     rw [wordClass_image]
-    exact mem_product.mpr ⟨mem_univ _, mem_range.mpr (by decide)⟩
+    exact mem_product.mpr ⟨mem_univ _, mem_range.mpr (by decide : (0 : ℕ) < 3)⟩
   obtain ⟨i, _, hi⟩ := mem_image.mp hw
   exact ⟨i+1, congrArg Prod.fst hi⟩
 

@@ -99,7 +99,8 @@ theorem fullCount_offset (t h v : ℕ) (hv : v < stride h) :
       rw [← sum_add_distrib, ← sum_add_distrib]
       refine sum_congr rfl ?_
       intro w _
-      simp [sum_range_succ, hit, add_comm, add_left_comm, add_assoc]
+      rw [sum_range_succ, sum_range_succ, sum_range_succ, sum_range_zero]
+      simp [hit, add_comm, add_left_comm, add_assoc]
 
 theorem restrictedCount_offset (t h v : ℕ) (hv : v < stride h) :
     restrictedCount t (h,v) = offsetCount t h (coord t h v) := by
