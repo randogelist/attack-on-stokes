@@ -204,23 +204,23 @@ private theorem inductive_step {i n k h j : ℕ} {z : Res h} {C B : ℝ} (t : �
   refine (add_le_add hh he).trans ?_
   linarith only [mul_le_mul_of_nonneg_right hB (by positivity : (0:ℝ) ≤ 4^n)]
 
-/-- Use any proved attenuation estimate at the indicated starting depth. -/
-theorem coeff_five (k R : ℕ) (hR : 1 ≤ R)
+/-- Use a separate bound below the cutoff. This lets a lower moment
+pay for most of the new moment in the base case. -/
+theorem coeff_five_from (k R : ℕ) (C : ℝ) (hR : 1 ≤ R)
+    (hb : 100 * outsideFive k ≤ C)
+    (base : ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+        i < R → ((i:ℝ)+1)^k * coeff h z t i j ≤ C)
     (hd :
     ∀ i n h : ℕ, R ≤ i → n = 199*i/250 →
       ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
       ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
-        (5:ℝ)^k * (∑ w ∈ S, prodDamp h z t j w) ≤ (99/100)*4^n) : 0 ≤ (((R:ℝ)+1)^k + 100 * outsideFive k) ∧
+        (5:ℝ)^k * (∑ w ∈ S, prodDamp h z t j w) ≤ (99/100)*4^n) :
     ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
-      ((i:ℝ)+1)^k * coeff h z t i j ≤ (((R:ℝ)+1)^k + 100 * outsideFive k) := by
+      ((i:ℝ)+1)^k * coeff h z t i j ≤ C := by
   obtain ⟨hB,hc⟩ := outside_bound k
-  generalize outsideFive k = B at hB hc ⊢
-  let C := ((R:ℝ)+1)^k + 100*B
-  have hC : 0 ≤ C := by unfold C; positivity
-  have hb : 100*B ≤ C := le_add_of_nonneg_left (by positivity)
-  refine ⟨hC,?_⟩
+  generalize outsideFive k = B at hB hc hb
+  have hC : 0 ≤ C := (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hB).trans hb
   intro h z hz t i j hij
-  change ((i:ℝ)+1)^k * coeff h z t i j ≤ C
   induction i using Nat.strongRecOn generalizing t j with
   | ind i ih =>
     by_cases hr : R ≤ i
@@ -234,10 +234,24 @@ theorem coeff_five (k R : ℕ) (hR : 1 ≤ R)
           (hd i n h hr rfl z hz (a+2*n) j hij (by omega))
         rwa [ha] at hstep
       · exact (hshort h z t j (by omega)).trans (by linarith only [hb,hB])
-    · have hsmall : (i:ℝ)+1 ≤ (R:ℝ)+1 :=
-        add_le_add (Nat.cast_le.mpr (by omega : i ≤ R)) le_rfl
-      exact (mul_le_of_le_one_right (by positivity) (coeff_le_one h z t i j)).trans
-        ((pow_le_pow_left₀ (by positivity) hsmall k).trans (le_add_of_nonneg_right (by positivity)))
+    · exact base h z hz t i j hij (lt_of_not_ge hr)
+
+/-- Use any proved attenuation estimate at the indicated starting depth. -/
+theorem coeff_five (k R : ℕ) (hR : 1 ≤ R)
+    (hd :
+    ∀ i n h : ℕ, R ≤ i → n = 199*i/250 →
+      ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
+      ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
+        (5:ℝ)^k * (∑ w ∈ S, prodDamp h z t j w) ≤ (99/100)*4^n) : 0 ≤ (((R:ℝ)+1)^k + 100 * outsideFive k) ∧
+    ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+      ((i:ℝ)+1)^k * coeff h z t i j ≤ (((R:ℝ)+1)^k + 100 * outsideFive k) := by
+  have hB := (outside_bound k).1
+  refine ⟨by positivity, coeff_five_from k R _ hR (le_add_of_nonneg_left (by positivity)) ?_ hd⟩
+  intro h z _ t i j _ hi
+  have hsmall : (i:ℝ)+1 ≤ (R:ℝ)+1 :=
+    add_le_add (Nat.cast_le.mpr hi.le) le_rfl
+  exact (mul_le_of_le_one_right (by positivity) (coeff_le_one h z t i j)).trans
+    ((pow_le_pow_left₀ (by positivity) hsmall k).trans (le_add_of_nonneg_right (by positivity)))
 
 end CollatzDeltaOne.Positive.Trimmed.Optimized.Cross
 end
