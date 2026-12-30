@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.TowardOne.Contraction
+import CollatzDeltaOne.Positive.TowardOne.Shift
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
@@ -570,17 +570,29 @@ private theorem shorter_median {d e : ℕ} (h : d < e) :
   exact one_div_lt_one_div_of_lt (by positivity)
     (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
 
-def fanRank : ℕ := Median.rank (100 * 2^793)
+def narrowRank : ℕ := Median.rank (100 * 2^793)
 
-theorem fan_gain :
-    floorAt medianRank < floorAt fanRank ∧
-    ∃ δ : ℝ, floorAt fanRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+theorem narrow_gain :
+    floorAt medianRank < floorAt narrowRank ∧
+    ∃ δ : ℝ, floorAt narrowRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha,he⟩ := Narrow.histogram (R := 2^452)
     (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) Fan.attenuation
   obtain ⟨hb,hg⟩ := Effective.geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
   exact ⟨shorter_median (by decide : (793:ℕ) < 3681),
     Average.close (five_hundred 793 (by decide)) ha hb he hg
       (Narrow.convert_cost 452 793 (by decide) (by decide) (by decide))⟩
+
+def fanRank : ℕ := Median.rank (100 * 2^740)
+
+theorem fan_gain :
+    floorAt narrowRank < floorAt fanRank ∧
+    ∃ δ : ℝ, floorAt fanRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := Shift.histogram
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  have hl : 3^128 ≤ (2:ℕ)^740 :=
+    (show (3:ℕ)^128 ≤ 2^256 by decide).trans (Nat.pow_le_pow_right (by decide) (by decide))
+  exact ⟨shorter_median (by decide : (740:ℕ) < 793),
+    Shift.from_sixth (five_hundred 740 (by decide)) hl ha hb he hg Shift.sixth_budget⟩
 
 theorem fan_limit :
     ∃ δ : ℝ, 1 / (divisor fanRank : ℝ) < δ ∧ δ ≤ 1 ∧
@@ -614,14 +626,14 @@ private theorem fan_round (m n : ℕ) (hm : 4 ≤ m) (he : m+7 = n)
   exact ⟨δ, hh.trans_lt hl, hu, ht⟩
 
 theorem fan_tower :
-    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^800 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  fan_round 793 800 (by decide) (by decide) fan_limit
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^747 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  fan_round 740 747 (by decide) (by decide) fan_limit
 
-private theorem fan_decimal_bits (m n : ℕ) (hm : 93*8+49 = m) (hn : 28*8+17 = n) :
+private theorem fan_decimal_bits (m n : ℕ) (hm : 93*7+89 = m) (hn : 28*7+29 = n) :
     25*(2:ℕ)^m ≤ 10^n := by
   subst m
   subst n
-  rw [pow_add (2:ℕ) (93*8),pow_add (10:ℕ) (28*8),pow_mul (2:ℕ) 93,
+  rw [pow_add (2:ℕ) (93*7),pow_add (10:ℕ) (28*7),pow_mul (2:ℕ) 93,
     pow_mul (10:ℕ) 28,mul_left_comm 25]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (by decide)
 
@@ -631,9 +643,9 @@ private theorem half_digits {a b : ℕ} (h : 25*a ≤ b) :
   omega
 
 theorem fan_decimal :
-    ∃ δ : ℝ, decimalBound 241 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  decimal_of_digits 241 fanRank
-    (half_digits (fan_decimal_bits 793 241 (by decide) (by decide))) fan_gain.2
+    ∃ δ : ℝ, decimalBound 225 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 225 fanRank
+    (half_digits (fan_decimal_bits 740 225 (by decide) (by decide))) fan_gain.2
 
 #print axioms Fan.fan_bound
 #print axioms Fan.separate
@@ -642,6 +654,9 @@ theorem fan_decimal :
 #print axioms Narrow.coeff_early
 #print axioms Square.joint_sharp_from
 #print axioms Fan.attenuation
+#print axioms narrow_gain
+#print axioms Fan.later_sum
+#print axioms Shift.histogram
 #print axioms fan_gain
 #print axioms fan_limit
 #print axioms fan_tower

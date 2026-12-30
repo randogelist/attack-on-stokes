@@ -20,7 +20,7 @@ def weight (D x : ℤ) : ℝ := max 0 (Real.cos (π * (x:ℝ) / (D:ℝ)))
 theorem weight_nonneg (D x : ℤ) : 0 ≤ weight D x :=
   le_max_left _ _
 
-private theorem weight_le_one (D x : ℤ) : weight D x ≤ 1 :=
+theorem weight_le_one (D x : ℤ) : weight D x ≤ 1 :=
   max_le zero_le_one (Real.cos_le_one _)
 
 private theorem packed {D : ℤ} (S : Finset ℤ) (b : ℤ → ℤ)
@@ -264,6 +264,34 @@ theorem suffix_sum {g d : ℕ} (h : g+1 ≤ d) :
       _ = _ := by
         rw [prefix_sum (show g ≤ d by omega), pow_succ]
         ring
+
+/-- Skip the pairs before the first full four-way lift. -/
+theorem later_sum {g d : ℕ} (h : g+1 ≤ d) (hg : 2 ≤ g) :
+    (∑ w : Word (2*d), ∏ k ∈ range (g-2), cost (pc w (2+k+1))) =
+      (4 : ℝ)^d * (663/200)^(g-2) := by
+  have shift (j n a : ℕ) (hl : a+j ≤ n) :
+      (∑ w : Word (2*n), ∏ k ∈ range a, cost (pc w (j+k))) =
+        (4 : ℝ)^n * (663/200)^a := by
+    induction j generalizing n with
+    | zero => simpa only [Nat.zero_add] using prefix_sum (g := a) (d := n) (by omega)
+    | succ j ih =>
+      cases n with
+      | zero => omega
+      | succ n =>
+        calc
+          _ = 4 * (∑ w : Word (2*n), ∏ k ∈ range a, cost (pc w (j+k))) := by
+            rw [Nat.mul_succ 2 n]
+            refine (sum_pairs (2*n) (fun w : Word (2*n+2) =>
+              ∏ k ∈ range a, cost (pc w (j+1+k)))).trans ?_
+            rw [mul_sum]
+            refine sum_congr rfl ?_
+            intro w _
+            simp only [show ∀ k : ℕ, j+1+k = j+k+1 by intro k; omega, pc_tail]
+            ring
+          _ = _ := by rw [ih n (by omega), pow_succ]; ring
+  have he (k : ℕ) : 2+k+1 = 3+k := by omega
+  simp only [he]
+  exact shift 3 d (g-2) (by omega)
 
 end CollatzDeltaOne.Positive.TowardOne.Fan
 end

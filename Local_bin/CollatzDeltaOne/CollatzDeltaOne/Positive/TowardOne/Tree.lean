@@ -148,6 +148,16 @@ private theorem sparse_card {α : Type} {l W : ℕ} (hw : 0 < W) (hl : W^2 ≤ l
   rw [← mul_div_assoc,le_div_iff₀ hd,mul_comm ((4:ℝ)^l)]
   exact_mod_cast (Nat.mul_le_mul_right W hc').trans hmass
 
+private theorem initial_residue (star : ℤ) (p : ℕ) :
+    star*3^p ≡ star*3^(p%4) [ZMOD (4:ℤ)^2] := by
+  have h : (3:ℤ)^4 ≡ 1 [ZMOD (4:ℤ)^2] := by decide
+  have he := h.pow (p/4)
+  rw [one_pow] at he
+  have h0 : star*3^(p%4) ≡ star*3^(p%4) [ZMOD (4:ℤ)^2] := rfl
+  have hp := h0.mul he
+  rw [mul_one,mul_assoc,← pow_mul,← pow_add,Nat.mod_add_div] at hp
+  exact hp
+
 theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     (hc : ∀ i < g, c i ≤ 2) (hg : 2 ≤ g) (hs : ¬ (4:ℤ) ∣ star) (hl : (2^(2*g-3))^2 ≤ l)
     (S : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑S) (b m : α → ℕ → ℤ)
@@ -157,7 +167,7 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     (F : α → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
     (hw : ∀ w ∈ S, F w ≤ ∏ i ∈ range g, factor (3^(r+1)) (c (i+1)) (b w (i+1))) :
     (∑ w ∈ S, F w) ≤ (4:ℝ)^l * (4 / ((2^(2*g-3):ℕ):ℝ)) *
-      ((∏ i ∈ range g, cost (c (i+1))) + ((2*g+10:ℕ):ℝ)) := by
+      ((4 * ∏ i ∈ range (g-2), cost (c (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
   let D := (3:ℤ)^(r+1)
   let W := (2:ℕ)^(2*g-3)
   let B := (4:ℝ)^l * (4 / (W:ℝ))
@@ -180,11 +190,42 @@ theorem middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     intro w hw
     rw [h0 w (hu hw)]
     exact (mem_filter.mp hw).2
-  have h1 : (∑ w ∈ U, F w) ≤ B * ∏ i ∈ range g, cost (c (i+1)) := by
-    have hh := tree hc U b m (fun w hw => h w (hu hw)) (fun w hw => hb w (hu hw)) ht hB
-      leaf g 0 (Nat.zero_add g) U (Subset.refl _) (by intros; simp [key])
-    simp only [Nat.zero_add] at hh
-    exact le_trans (sum_le_sum (fun w hw' => hw w (hu hw'))) hh
+  have h1 : (∑ w ∈ U, F w) ≤ B * (4 * ∏ i ∈ range (g-2), cost (c (2+i+1))) := by
+    let f := fun w => wt (u w) % 4
+    let A := fun w i => factor ((3:ℤ)^(r+1)) (c (i+1)) (b w (i+1))
+    have skip (w : α) (hw' : w ∈ U) :
+        F w ≤ ∏ i ∈ range (g-2), A w (2+i) := by
+      have head : (∏ i ∈ range 2, A w i) ≤ 1 := by
+        refine prod_le_one (fun _ _ => factor_nonneg _ _ _) ?_
+        intro i _
+        unfold A factor
+        split
+        · exact weight_le_one _ _
+        · exact le_rfl
+      refine (hw w (hu hw')).trans ?_
+      change (∏ i ∈ range g, A w i) ≤ _
+      have split_at := prod_range_add (A w) 2 (g-2)
+      rw [Nat.add_sub_of_le hg] at split_at
+      rw [split_at]
+      exact mul_le_of_le_one_left (Finset.prod_nonneg (fun _ _ => factor_nonneg _ _ _)) head
+    rw [regroup U (range 4) f (fun w _ => mem_range.mpr (Nat.mod_lt _ (by decide)))]
+    calc
+      _ ≤ ∑ _a ∈ range 4, B * ∏ i ∈ range (g-2), cost (c (2+i+1)) := by
+        apply sum_le_sum
+        intro a _
+        let T := U.filter (fun w => f w = a)
+        have hT : T ⊆ U := filter_subset _ _
+        have hk : ∀ w ∈ T, key 2 (b w) = (star*3^a) % (4:ℤ)^2 := by
+          intro w hw'
+          have he : wt (u w) % 4 = a := (mem_filter.mp hw').2
+          unfold key
+          rw [h0 w (hu (hT hw')), ← he]
+          exact initial_residue star (wt (u w))
+        have hh := tree hc U b m (fun w hw => h w (hu hw)) (fun w hw => hb w (hu hw)) ht hB
+          leaf (g-2) 2 (Nat.add_sub_of_le hg) T hT
+          (fun w hw v hv => (hk w hw).trans (hk v hv).symm)
+        exact (sum_le_sum (s := T) (fun w hw' => skip w (hT hw'))).trans hh
+      _ = _ := by rw [sum_const,card_range,nsmul_eq_mul,Nat.cast_ofNat]; ring
   have h2 : (V.card:ℝ) ≤ ((2*g+10:ℕ):ℝ) * B := by
     let J := 2*g+10
     let Q := fun a w => wt (u w) % J = a

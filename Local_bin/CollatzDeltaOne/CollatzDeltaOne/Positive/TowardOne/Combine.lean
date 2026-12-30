@@ -15,7 +15,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8192
 
-def fanCost (g : ℕ) : ℝ := (4 / ((2^(2*g-3):ℕ):ℝ)) * ((663/200)^g + ((2*g+10:ℕ):ℝ))
+def fanCost (g : ℕ) : ℝ := (4 / ((2^(2*g-3):ℕ):ℝ)) * (4*(663/200)^(g-2) + ((2*g+10:ℕ):ℝ))
 
 private theorem words_card (d : ℕ) :
     ((univ : Finset (Word (2*d))).card : ℝ) = 4^d := by
@@ -50,7 +50,7 @@ private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
   rw [regroup_words S (Carry.cut v d) F]
   calc
     _ ≤ ∑ y : Word (2*d), (4:ℝ)^l * (4 / ((2^(2*g-3):ℕ):ℝ)) *
-        ((∏ i ∈ range g, cost (pc y (i+1))) + ((2*g+10:ℕ):ℝ)) := by
+        ((4 * ∏ i ∈ range (g-2), cost (pc y (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
       refine sum_le_sum ?_
       intro y _
       let T := S.filter fun w => Carry.cut v d w = y
@@ -76,7 +76,7 @@ private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
         have hi' := mem_range.mp hi
         rw [hc w hw (i+1) (by omega)]
     _ = _ := by
-      rw [← mul_sum, sum_add_distrib, suffix_sum hd, sum_const, nsmul_eq_mul, words_card,
+      rw [← mul_sum, sum_add_distrib, ← mul_sum, later_sum hd hg, sum_const, nsmul_eq_mul, words_card,
         ← hlen, pow_add (4:ℝ) d l, fanCost]
       ring
 
