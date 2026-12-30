@@ -22,8 +22,13 @@ theorem scanTheta_le : scanTheta ≤ 99/100 := by
 theorem quota_decay (N : ℕ) :
     scanTheta^(300*N+140) ≤ 1 / (4 * (20:ℝ)^N) := by
   have hp := scanTheta_bounds.1
-  have hu : scanTheta^300 ≤ (1:ℝ)/20 :=
-    (pow_le_pow_left₀ hp scanTheta_le 300).trans (by norm_num)
+  have h30 : scanTheta^30 ≤ (37:ℝ)/50 :=
+    (pow_le_pow_left₀ hp scanTheta_le 30).trans (by norm_num)
+  have hu : scanTheta^300 ≤ (1:ℝ)/20 := by
+    calc
+      scanTheta^300 = (scanTheta^30)^10 := pow_mul scanTheta 30 10
+      _ ≤ ((37:ℝ)/50)^10 := pow_le_pow_left₀ (pow_nonneg hp 30) h30 10
+      _ ≤ (1:ℝ)/20 := by norm_num
   have hv : scanTheta^140 ≤ (1:ℝ)/4 :=
     (pow_le_pow_left₀ hp scanTheta_le 140).trans (by norm_num)
   rw [pow_add, pow_mul]
