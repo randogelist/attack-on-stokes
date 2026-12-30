@@ -1,0 +1,14 @@
+# Difference sets and the one-site comparison
+
+This is a candidate for a native work check. It retains the original explicit lower bound. It uses the elementary construction from `Cylinder/Paper/RowBound.md` through the end of section 6. The 100-block proof replaces the moment-distribution hypothesis of `Transfer.main` for this new target. The paper's separate branching step is unnecessary for a single site.
+
+## Finite construction
+
+- **Moments and Lift.** Place 4,096 entries in distinct descending windows of width 3^202, inside [0,3^210). There are 3^827392 choices. Each binomial moment of order h is below 3^(4096+210h), so the first 70 have at most 3^793870 possible joint values. Two lists match through order 69. Multiplication by a linear factor takes a binomial coefficient to a linear combination of it and the next coefficient. Testing against the product that annihilates all but one differing entry therefore gives a first nonzero coefficient at some order d < 8192. Its valuation c is below 1725000.
+- **Taylor and High.** At X = 4^(3^(r−1)), for r > c, the difference has exact valuation c+dr. A shift j < d puts this value at any desired ternary position in the higher groups. An additional common exponent realizes any unit multiplier over the next 16 billion ternary digits. Space for the 4,096 active entries and their padding fits in the 12,288 slots. The exponent window has width L.
+- **Low and Chain.** Each block has two leading slots and 68 higher groups. One slot supplies the first difference and another makes the low residue common to both lists. The total is 835,586 slots per block and 83,558,600 per schedule. The 69 chunks supply at least Q digits. All exponents are below 7000 L, hence below QL.
+- **Growth and Assemble.** Each block's attainable residues form a difference basis of the group of size 3^Q. The injection into a square gives a lower bound for each successive sum. Each group of 50 blocks reaches more than half of the group. Their sum reaches every target. The full schedule is converted into an actual legal inverse word by `encode` and `GoodPaths.Schedule.reach`.
+
+## Analytic status
+
+`heavy_seed` and `tail` have no analytic hypotheses. `Mask` supplies the exact cyclic convolution identity, the projection onto characters nontrivial on the averaging subgroup, and the factor of two on the discarded mass. `signs` and `main` still use `MaskedPairingBounds (stopped site)`. This requires the actual stopping-time decomposition with the stated length and tail errors, the bounds on the prefix densities and their weighted atoms, the reciprocal weight estimate, and NC111 decay on the surviving frequencies. The local estimates are sufficient for the two NC113 comparisons at this site. This does not establish uniform NC113, the masked pairing hypothesis itself, or the unconditional density endpoint.
