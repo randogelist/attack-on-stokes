@@ -41,7 +41,13 @@ private theorem next_digit {a y m : ℕ} (ha : a % 3 ≠ 0) (h : a ≡ y [MOD m]
     · exact ⟨0, by simpa [Nat.ModEq] using h₀⟩
     by_cases h₁ : (a/m + a) % 3 = y/m % 3
     · exact ⟨1, by simpa [Nat.ModEq] using h₁⟩
-    exact ⟨2, by unfold Nat.ModEq; omega⟩
+    refine ⟨2, ?_⟩
+    change (a/m + a*2) % 3 = y/m % 3
+    rw [Nat.add_mod (a/m) a 3] at h₁
+    rw [Nat.add_mod (a/m) (a*2) 3, Nat.mul_mod a 2 3]
+    rcases (show a % 3 = 1 ∨ a % 3 = 2 by omega) with ha' | ha' <;>
+      rcases (show a/m % 3 = 0 ∨ a/m % 3 = 1 ∨ a/m % 3 = 2 by omega) with hq | hq | hq <;>
+      rw [ha', hq] at h₁ ⊢ <;> omega
   obtain ⟨c,hc⟩ := hd
   refine ⟨c, ?_⟩
   have he : a % m ≡ a % m [MOD m*3] := Nat.ModEq.rfl
@@ -67,7 +73,7 @@ private theorem reach_succ {y : ℕ} (hy : y % 3 ≠ 0) (j : ℕ) :
     obtain ⟨c,hc⟩ := next_digit (unit_four k) hk
     obtain ⟨v,hv⟩ := lift_digit j c
     refine ⟨k + 2*(3^j*c), ?_⟩
-    rw [pow_add, pow_mul (2:ℕ) 2, show (2:ℕ)^2 = 4 by decide, hv,
+    rw [pow_add (2:ℕ) k, pow_mul (2:ℕ) 2, show (2:ℕ)^2 = 4 by decide, hv,
       pow_succ (3:ℕ) (j+1)]
     rw [show 4 * (2^k * (1 + 3^(j+1)*(c+3*v))) =
         4 * 2^k + 3^(j+1)*(4*2^k*c) + (3^(j+1)*3)*(4*2^k*v) by ring,
@@ -77,7 +83,7 @@ private theorem reach_succ {y : ℕ} (hy : y % 3 ≠ 0) (j : ℕ) :
 theorem reach {y : ℕ} (hy : y % 3 ≠ 0) (t : ℕ) :
     ∃ k : ℕ, 4 * 2^k ≡ y [MOD 3^t] := by
   cases t with
-  | zero => exact ⟨0, by simp [Nat.ModEq]⟩
+  | zero => exact ⟨0, by simp [Nat.ModEq, Nat.mod_one]⟩
   | succ j => exact reach_succ hy j
 
 private theorem odds_first (t n : ℕ) :
@@ -90,9 +96,10 @@ private theorem predecessor (n : ℕ) (b : Bool)
     ∃ m : ℕ, H m = n ∧ m % 2 = b.toNat ∧ 2*n = 3^b.toNat*m + b.toNat := by
   cases b with
   | false =>
-    refine ⟨2*n, ?_⟩
-    simp only [H, Bool.toNat_false, pow_zero, one_mul, add_zero]
-    split <;> omega
+    have hf : 2*n % 2 = 0 := Nat.dvd_iff_mod_eq_zero.mp (dvd_mul_right 2 n)
+    refine ⟨2*n, ?_, hf, ?_⟩
+    · rw [H, if_pos hf, Nat.mul_comm 2 n, Nat.mul_div_cancel _ (by decide : 0 < 2)]
+    · simp [Bool.toNat_false]
   | true =>
     change (2*n) % 3 = 1 at h
     refine ⟨(2*n-1)/3, ?_⟩

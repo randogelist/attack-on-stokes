@@ -76,7 +76,7 @@ private theorem charge_total (t : ℕ) :
   induction t with
   | zero => simp [charge, Good, stake, wt, Word, Fintype.card_fun]
   | succ t ih =>
-    rw [sum_cons]
+    rw [CollatzUniformPrefixBound.sum_cons]
     calc
       _ ≤ ∑ w : Word t, 2 * charge w := sum_le_sum (fun w _ => charge_step w)
       _ = 2 * ∑ w : Word t, charge w := (mul_sum _ _ _).symm
@@ -87,8 +87,7 @@ theorem fair_survival (t : ℕ) : (2 : ℝ)^t / 2 ≤ (good t).card := by
   have hm : (∑ _w : Word t, (1 : ℝ)) = 2^t := by
     simpa only [one_pow, show (1 : ℝ)+1 = 2 by norm_num] using weight_moment t 1
   have hg : (∑ w : Word t, if Good w then (1 : ℝ) else 0) = (good t).card := by
-    rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
-    rfl
+    rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one] <;> rfl
   have h : 2 * (2 : ℝ)^t ≤ (∑ w : Word t, charge w) + 2 * (good t).card := by
     rw [← hm, ← hg, mul_sum, mul_sum, ← sum_add_distrib]
     refine sum_le_sum ?_
@@ -129,6 +128,7 @@ private theorem legal_count {t : ℕ} (w : Word t) :
     rw [← pow_add, Nat.add_sub_of_le (wt_le w)]
   have hi : Set.InjOn code ↑(range (3^(t - wt w))) := by
     intro i _ j _ he
+    change b + m*i = b + m*j at he
     exact Nat.eq_of_mul_eq_mul_left hp (Nat.add_left_cancel he)
   have hs : (range (3^(t - wt w))).image code ⊆ S.image (output t) := by
     intro z hz
@@ -148,8 +148,7 @@ private theorem legal_count {t : ℕ} (w : Word t) :
     have hz : output t y ≡ offset w [MOD m] := by
       rw [he]
       change b + m*i ≡ offset w [MOD m]
-      rw [Nat.add_modulus_mul_modEq_iff]
-      exact Nat.mod_modEq _ _
+      rw [Nat.add_modulus_mul_modEq_iff] <;> exact Nat.mod_modEq (offset w) m
     exact (hc.of_dvd hd).symm.trans hz
   calc
     _ = ((range (3^(t - wt w))).image code).card := by
@@ -187,12 +186,10 @@ private theorem offset_class {t : ℕ} (w : Word t) :
     obtain ⟨⟨b,v⟩,rfl⟩ := (firstBit t).surjective w
     rw [wt_head, offset_head]
     rcases ih v with ⟨hv,ho⟩ | ⟨hv,ho⟩
-    · cases b <;> simp [hv,ho]
+    · cases b <;> norm_num [hv,ho]
     · have hp : (3 : ℕ)^wt v % 3 = 0 :=
         Nat.mod_eq_zero_of_dvd (show 3 ∣ 3^wt v by
-          obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hv
-          rw [hk, pow_add, pow_one]
-          exact dvd_mul_right _ _)
+          simpa using pow_dvd_pow (3 : ℕ) (show 1 ≤ wt v from hv))
       cases b <;> simp only [Bool.toNat_false, Bool.toNat_true, mul_zero, mul_one] <;> omega
 
 private theorem nonunit_word {t y : ℕ} (hy : y % 3 = 0) (w : Word t) (h : Legal y w) :
@@ -200,9 +197,7 @@ private theorem nonunit_word {t y : ℕ} (hy : y % 3 = 0) (w : Word t) (h : Lega
   rcases offset_class w with hh | ⟨hp,ho⟩
   · exact hh
   have hd : 3 ∣ 3^wt w := by
-    obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le hp
-    rw [hk, pow_add, pow_one]
-    exact dvd_mul_right _ _
+    simpa using pow_dvd_pow (3 : ℕ) (show 1 ≤ wt w from hp)
   have hz : 2^t*y ≡ 0 [MOD 3] :=
     Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right (Nat.dvd_of_mod_eq_zero hy) _)
   have hc : 2^t*y ≡ offset w [MOD 3^wt w] := h
@@ -219,9 +214,15 @@ theorem mass_nonunit {t y : ℕ} (S : Finset (Word t)) (hy : y % 3 = 0) :
       intro hv
       obtain ⟨hv₀,ho⟩ := nonunit_word hy v hv
       exact hne (offset_injective v w (hv₀.trans hw₀.symm) (ho.trans ho₀.symm))
-    rw [sum_eq_single_of_mem w hw (fun v hv hne => if_neg (hu v hv hne)),
-      if_pos hl, hw₀, pow_zero]
-  · rw [sum_eq_zero (fun w hw => if_neg (fun hl => h ⟨w,hw,hl⟩))]
+    rw [sum_eq_single_of_mem w hw]
+    · rw [if_pos hl, hw₀, pow_zero]
+    · intro v hv hne
+      exact if_neg (hu v hv hne)
+  · have hz : (∑ w ∈ S, if Legal y w then (3 : ℝ)^wt w / 2^t else 0) = 0 := by
+      refine sum_eq_zero ?_
+      intro w hw
+      exact if_neg (fun hl => h ⟨w,hw,hl⟩)
+    rw [hz]
     positivity
 
 /-- At every length at least two, some unit terminal residue carries

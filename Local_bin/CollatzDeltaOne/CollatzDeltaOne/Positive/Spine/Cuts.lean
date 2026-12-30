@@ -46,7 +46,8 @@ theorem extend_add (a b : ℕ) (f : Test) :
 theorem extend_one (f : Test) (i x : ℕ) :
     extend 1 f i x = f i (2*x) + f (i+1) (2*x+3^i) := by
   unfold extend
-  rw [sum_cons 0]
+  rw [CollatzUniformPrefixBound.sum_cons 0]
+  simp only [wt_head, offset_head]
   simp [wt, offset, Word, Fintype.card_fun, Nat.add_comm]
 
 def stopAt (m : ℕ) (f : Test) : Test := fun i x =>
@@ -85,7 +86,7 @@ theorem read_le (p d : ℕ) (f : Test) (hf : ∀ i x, 0 ≤ f i x) :
   induction d generalizing f with
   | zero => rw [extend_zero, zero_add]
   | succ d ih =>
-    rw [Nat.succ_add, show d.succ = 1+d by omega, extend_add]
+    rw [Nat.succ_add, Nat.add_comm d 1, extend_add]
     refine le_trans ?_ (ih _ (extend_nn hf 1))
     rw [read_split]
     apply le_add_of_nonneg_right
@@ -96,16 +97,24 @@ theorem read_le (p d : ℕ) (f : Test) (hf : ∀ i x, 0 ≤ f i x) :
     · exact le_rfl
     · apply hf
 
+theorem mass_as_probe {t : ℕ} (S : Finset (Word t)) (y : ℕ) :
+    mass S y = ∑ w ∈ S, probe t y (wt w) (offset w) := by
+  unfold mass
+  refine sum_congr rfl fun w _ => ?_
+  unfold Legal probe
+  split_ifs <;> rfl
+
 theorem cut_lower (m d y : ℕ) :
-    mass (good (d+m)) y ≤ cut m d y :=
-  read_le m d _ (probe_nn _ _)
+    mass (good (d+m)) y ≤ cut m d y := by
+  rw [mass_as_probe]
+  exact read_le m d (probe (d+m) y) (probe_nn _ _)
 
 theorem cut_upper (m d y : ℕ) :
     cut m d y ≤ mass (univ : Finset (Word (d+m))) y := by
-  change _ ≤ ∑ w : Word (d+m), probe (d+m) y (wt w) (offset w)
-  rw [word_split, sum_comm]
+  rw [mass_as_probe, word_split d m (probe (d+m) y), sum_comm]
+  unfold cut readout extend
   exact sum_le_sum_of_subset_of_nonneg (subset_univ (good m))
-    (fun _ _ _ => extend_nn (probe_nn _ _) _ _ _)
+    (fun w _ _ => extend_nn (probe_nn (d+m) y) d (wt w) (offset w))
 
 end CollatzDeltaOne.Positive
 end
