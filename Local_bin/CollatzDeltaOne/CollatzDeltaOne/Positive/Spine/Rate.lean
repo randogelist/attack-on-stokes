@@ -68,7 +68,7 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t)
   rw [hv]
   linarith only [h₁, hs]
 
-private def rateScale : ℝ := ((3:ℝ)^40+1) * 200^4
+def rateScale : ℝ := ((3:ℝ)^40+1) * 200^4
 
 /-- Both errors have fourth-power decay in d. Two powers pay for the cap. -/
 private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
@@ -97,11 +97,11 @@ private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
     _ = rateScale * ((d:ℝ)^4 * E) := by unfold rateScale; ring
     _ ≤ rateScale * A := mul_le_mul_of_nonneg_left he (by unfold rateScale; positivity)
 
-theorem rate : ∃ K : ℝ, 0 ≤ K ∧ ∃ N : ℕ, ∀ t ≥ N, ∀ y : ℕ,
-    value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2 := by
-  obtain ⟨A,hA,herr⟩ := joint_of_primitive 4 (primitive_decay (4+3))
-  obtain ⟨B,hB,hgeom⟩ := geom_cost 4 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  refine ⟨rateScale*A + rateScale*B, by unfold rateScale; positivity, 50000, ?_⟩
+theorem rate_of_constants {A B : ℝ}
+    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^4 * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^4 * (99/100:ℝ)^n ≤ B) :
+    ∀ t : ℕ, 50000 ≤ t → ∀ y : ℕ,
+    value t y ≤ value (t+1) y + (rateScale*A + rateScale*B) / ((t:ℝ)+1)^2 := by
   intro t ht y
   let d := t/100
   let m := t-d
@@ -128,6 +128,13 @@ theorem rate : ∃ K : ℝ, 0 ≤ K ∧ ∃ N : ℕ, ∀ t ≥ N, ∀ y : ℕ,
   rw [add_div]
   exact (two_changes t y d m p ht rfl rfl rfl).trans
     (add_le_add le_rfl (add_le_add h₁ h₂))
+
+theorem rate : ∃ K : ℝ, 0 ≤ K ∧ ∃ N : ℕ, ∀ t ≥ N, ∀ y : ℕ,
+    value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2 := by
+  obtain ⟨A,hA,herr⟩ := joint_of_primitive 4 (primitive_decay (4+3))
+  obtain ⟨B,hB,hgeom⟩ := geom_cost 4 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  refine ⟨rateScale*A + rateScale*B, by unfold rateScale; positivity, 50000,
+    rate_of_constants herr hgeom⟩
 
 end CollatzDeltaOne.Positive
 end
