@@ -102,7 +102,8 @@ theorem SHALLOW_DENSITY_FINITE_EXHAUSTION (X : ℕ → ℕ) (j : ℕ) :
   let k := ∑ n ∈ s, oddCount n (hitTime n)
   have hk : ∀ n ∈ s, oddCount n (hitTime n) ≤ k := by
     intro n hn
-    exact Finset.single_le_sum (fun x _ => Nat.zero_le _) hn
+    exact Finset.single_le_sum (f := fun x => oddCount x (hitTime x))
+      (fun _ _ => Nat.zero_le _) hn
   have hEq : oddShort s hitTime k = s := by
     ext n
     simp only [oddShort, Finset.mem_filter]
