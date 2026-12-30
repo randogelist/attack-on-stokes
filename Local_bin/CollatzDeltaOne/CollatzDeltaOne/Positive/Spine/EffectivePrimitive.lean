@@ -173,15 +173,15 @@ private theorem inductive_step {i n k h j : ℕ} {z : Res h} {C B : ℝ} (t : �
   refine (add_le_add hh he).trans ?_
   linarith only [mul_le_mul_of_nonneg_right hB (by positivity : (0:ℝ) ≤ 4^n)]
 
-/-- Uniform in the modulus, primitive character, length and exposed weight. -/
-theorem coeff_bound_from (k M R : ℕ) (hR : 1 ≤ R)
-    (he : ((1+pairRho)/2)^M ≤ dampingTarget k)
-    (hc : ∀ i : ℕ, R ≤ i →
-      1000 ≤ i ∧ 100*(Nat.log 2 i+1) ≤ i ∧ 1 ≤ i/(100*(2*M+1+1)) ∧
-        cost (2*M+1) i ≤ dampingTarget k) : 0 ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) ∧
+/-- Use any proved attenuation estimate at the indicated starting depth. -/
+theorem coeff_of_attenuation (k R : ℕ) (hR : 1 ≤ R)
+    (hd :
+    ∀ i n h : ℕ, R ≤ i → n = 9*i/10 →
+      ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
+      ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
+        (20:ℝ)^k * (∑ w ∈ S, prodDamp h z t j w) ≤ 4^n / 2) : 0 ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) ∧
     ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
       ((i:ℝ)+1)^k * coeff h z t i j ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) := by
-  have hd := damping_from k M R he hc
   obtain ⟨hB,hc⟩ := outside_bound k
   generalize outsideCost k = B at hB hc ⊢
   let C := ((R:ℝ)+1)^k + 2*B
@@ -207,6 +207,17 @@ theorem coeff_bound_from (k M R : ℕ) (hR : 1 ≤ R)
         add_le_add (Nat.cast_le.mpr (by omega : i ≤ R)) le_rfl
       exact (mul_le_of_le_one_right (by positivity) (coeff_le_one h z t i j)).trans
         ((pow_le_pow_left₀ (by positivity) hsmall k).trans (le_add_of_nonneg_right (by positivity)))
+
+/-- Uniform in the modulus, primitive character, length and exposed weight. -/
+theorem coeff_bound_from (k M R : ℕ) (hR : 1 ≤ R)
+    (he : ((1+pairRho)/2)^M ≤ dampingTarget k)
+    (hc : ∀ i : ℕ, R ≤ i →
+      1000 ≤ i ∧ 100*(Nat.log 2 i+1) ≤ i ∧ 1 ≤ i/(100*(2*M+1+1)) ∧
+        cost (2*M+1) i ≤ dampingTarget k) : 0 ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) ∧
+    ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+      ((i:ℝ)+1)^k * coeff h z t i j ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) := by
+  have hd := damping_from k M R he hc
+  exact coeff_of_attenuation k R hR hd
 
 theorem coeff_bound (k : ℕ) : 0 ≤ coeffCost k ∧
     ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →

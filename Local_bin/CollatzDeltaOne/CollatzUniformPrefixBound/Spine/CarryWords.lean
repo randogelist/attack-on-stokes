@@ -59,7 +59,7 @@ theorem cut_inj {n u l : ℕ} {w v : Word (2*n)}
   cases hw : w i <;> cases hv : v i <;> simp [hw,hv] at he ⊢
 
 /-- Union bound with a common real-valued fibre estimate. -/
-private theorem cover_card {α β : Type} (S : Finset α) (I : Finset β)
+theorem cover_card {α β : Type} (S : Finset α) (I : Finset β)
     (P : β → α → Prop) {B : ℝ} (hb : 0 ≤ B)
     (hc : ∀ w ∈ S, ∃ i ∈ I, P i w)
     (hf : ∀ i ∈ I, ∀ T : Finset α, T ⊆ S → (∀ w ∈ T, P i w) →
@@ -84,7 +84,7 @@ private theorem cover_card {α β : Type} (S : Finset α) (I : Finset β)
         exact hb
     _ = _ := by rw [sum_const,nsmul_eq_mul]
 
-private theorem fibre_card {α : Type} {q : ℕ} (S : Finset α) (f : α → Word (2*q))
+theorem fibre_card {α : Type} {q : ℕ} (S : Finset α) (f : α → Word (2*q))
     {B : ℝ} (hb : 0 ≤ B)
     (hf : ∀ T : Finset α, T ⊆ S → ∀ x ∈ T, (∀ w ∈ T, f w = f x) →
       (T.card : ℝ) ≤ B) : (S.card : ℝ) ≤ (4:ℝ)^q * B := by
@@ -98,7 +98,7 @@ private theorem fibre_card {α : Type} {q : ℕ} (S : Finset α) (f : α → Wor
 
 /-- With the past fixed, fixing the last n-u-l pairs costs exactly
 4^(n-u-l) choices. Within each fibre only the intervening l pairs vary. -/
-private theorem middle_bound {n u l : ℕ} (hu : u+l ≤ n) (S : Finset (Word (2*n)))
+theorem middle_bound {n u l : ℕ} (hu : u+l ≤ n) (S : Finset (Word (2*n)))
     (hp : ∀ w ∈ S, ∀ v ∈ S, cut 0 u w = cut 0 u v)
     {B : ℝ} (hb : 0 ≤ B)
     (hf : ∀ T : Finset (Word (2*n)), T ⊆ S → ∀ x ∈ T,
@@ -120,7 +120,7 @@ def earlyCost (r L : ℕ) : ℝ := ((r:ℝ)+1)*(3/2)*(121/128)^L
 def forcedCost (K L g : ℕ) : ℝ := (13*(g:ℝ)+1)^K / Real.sqrt ((L:ℝ)+1)
 def cost (r K L g : ℕ) : ℝ := earlyCost r L + forcedCost K L g
 
-private theorem early_bound {n r u L : ℕ} {z : ℤ} (hroom : u+depth z ≤ n)
+theorem early_bound {n r u L : ℕ} {z : ℤ} (hroom : u+depth z ≤ n)
     (hd : depth z ≤ r) (S : Finset (Word (2*n)))
     (hp : ∀ w ∈ S, ∀ v ∈ S, cut 0 u w = cut 0 u v)
     (he : ∀ w ∈ S, ∃ l : ℕ, L ≤ l ∧ l < depth z ∧

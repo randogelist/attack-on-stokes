@@ -34,7 +34,7 @@ private theorem budgetCap_le : budgetCap ≤ 25 * (2:ℝ)^546 := by
     rw [ConditionalClosure.Reciprocal20.expConstant, f₉, Nat.cast_ofNat]
   norm_num [budgetCap, rateScale, outsideCost, geom, e₁₂, e₉]
 
-private theorem budget_for (n : ℕ) :
+theorem budget_for (n : ℕ) :
     rateScale * total (2^n) + rateScale * geom 9 (99/100) ≤
       25 * ((2:ℝ)^(n*2+91))^6 := by
   have hs : 0 ≤ rateScale := by unfold rateScale; positivity
