@@ -66,7 +66,9 @@ theorem offset_bound {n : ℕ} (w : Word n) (hw : survives w) :
   calc
     _ ≤ offset w * 8^n + (8 * 3^32) * 15^n := Nat.le_add_right _ _
     _ ≤ (8 * 3^32) * 16^n := offset_remainder w hw
-    _ = _ := by rw [Nat.mul_assoc (8 * 3^32) (2^n) (8^n), ← mul_pow]
+    _ = _ := by
+      rw [Nat.mul_assoc (8 * 3^32) (2^n) (8^n), ← mul_pow,
+        show (2 : ℕ) * 8 = 16 by decide]
 
 theorem digit_bound {n q : ℕ} (w : Word n) (hw : survives w) (hq : 20*q ≤ n) :
     3^(wt w+q) ≤ 3^32 * 2^n := by
