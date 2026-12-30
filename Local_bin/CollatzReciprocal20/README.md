@@ -9,12 +9,21 @@ to reciprocal summability. It is outside this focused check.
 
 ## What remains
 
-The most direct sufficient input here is `FixedQuota 100014`. It bounds the
+An arithmetic sufficient input is `FixedQuota 100014`. It bounds the
 number of bit strings with fewer than 30004340 large phases by
 4^⌊9r/10⌋ / (4·20^100014), uniformly for all sufficiently large ranks r
 and all frequencies prime to 3. See [the integer scan](Paper/IntegerScan.md)
 for the paper argument and its connection to BXM (28). This high-quota
 bound is open in Lean. No additional global axiom supplies it.
+
+The new proof candidate takes `WindowCover 30004340` as its remaining
+input. For one predetermined start the words in question have a run of
+L zero carries and fewer than M hits in total. The missing step is to
+split these words by the history before the run, then count early exits
+or apply the sparse-record bound to the first L pairs on each fixed
+outside history. The candidate lemmas cover the deterministic selection
+of the start, the local counting estimates and the final union bound.
+They are pending a complete Leaner 03 check.
 
 The separate `shortCount_one` proof targets zero misses for quota one from
 rank 18 onwards. The candidate `first_contraction` then gives an unconditional
@@ -36,6 +45,11 @@ rank 18 onwards. The candidate `first_contraction` then gives an unconditional
 | IntegerScan, FixedQuota | Compare the character with the arithmetic test and specialize its quota |
 | EarlyExit | Geometric bound on a block ending early, before conditioning on the run |
 | SparseOrder, Atom, Sparse | At most one admissible count per residue and an exact bound on the number of fresh words |
+| QuotaWords, QuotaState | Exact filtered cardinality on words and the state from the prefix count |
+| CleanBlock, CarryStep, PathBudget | Deterministic windows, signed recurrence, support and zero-run transport |
+| CarryBudget, BudgetChoice | Simultaneous integer choice of test length and block size |
+| CarryRecords, CarryCongruence | Finite signed record set and decoding at fixed future counts |
+| Cover | Window estimate implies the required integer quota |
 | HistogramBound/main | Specialized implications at exponent 100014 and axiom queries |
 
 [CheckScan.mjs](Paper/CheckScan.mjs) compares the histograms through depth 17

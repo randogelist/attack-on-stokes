@@ -100,6 +100,56 @@ bound below ε = 1/K, then choose r large enough to fit all the blocks
 and tests. This order of choices is uniform in a. It avoids random
 starting positions and does not require the full quantitative rate (30).
 
+## Finite version used by WindowCover
+
+There is a shorter counting argument with symbolic integer parameters.
+Put J = 2M+1, take L = 4^g and test g+3 carries after reaching v.
+Use M disjoint windows of L+1 phase positions, starting at i(L+1).
+With fewer than M hits, one window has no hits, so its L internal
+carries vanish. For M = 0 the shortfall set is empty. The proof may
+include the extra start i = M when taking a maximum. For each fixed g
+all the candidate starts are below r/100 for sufficiently large r.
+
+For a fixed start and a fixed prefix, charge an early exit at step j
+to all the words with a large count on the next j pairs. Their
+normalized mass is at most earlyMass(j), independently of the remaining
+bits. On the other branch keep the first L pairs free and fix every
+outside bit. The common prefix fixes l and v. The sign of b_* is
+fixed and the natural coefficient for S_L is
+
+    b = |b_*| · 3^(A_v − A_{u+L}).
+
+This b is not divisible by four. The next g+3 pair counts are common
+to the whole slice. Subtract the signed recurrences of two paths with
+equal carry records to see that their incoming values agree modulo
+4^(g+3). Hence one decoder on those records gives a residue set S
+with at most recordBudget(g+3,J) elements. This slice is contained in
+sparseWords(L,g+3,b,S). Its mass, conditional only on the outside
+bits, is at most the cardinality of that set divided by 4^L.
+
+Sum the two bounds separately. The early sum can be extended up to
+the word length. For the other sum take a maximizing outside history
+among the finite slices, with b = 1 and S empty if none occur. Thus a
+single n,b,S witnesses the desired inequality for each fixed start.
+This last decomposition and averaging are still to be implemented in
+Lean. The decoder uses no information about the free bits.
+
+Write C(t,J) for the number of records of length t. A zero head uses
+no budget and there are at most twelve nonzero heads. Thus
+
+    C(t+1,J+1) ≤ C(t,J+1) + 12 C(t,J),
+    2^t C(t,J) ≤ 24^J 3^t.
+
+The second inequality follows by induction, including C(t,0) = 1.
+For any integer A with 27 A 24^J ≤ g+3, the elementary inequality
+(g+3)3^g ≤ 3·4^g gives A C(g+3,J) ≤ 2^g = √L. The central atom estimate
+therefore bounds the sparse mass by 1/A for A positive. The early
+sum is bounded by 64(125/128)^L. Choose A = 2K(J+1), then a common g
+large enough for both estimates. The union over the windows costs
+at most J+1. The resulting bound is 1/K, uniformly in the frequency.
+Neither a polynomial estimate for C nor an effective rank cutoff is
+needed. The Lean candidate keeps the zero-budget cases integral.
+
 ## From the primitive bound to the histogram
 
 At the second split m=⌊9t/10⌋, the numerator Y = 2^m Z_m is injective
