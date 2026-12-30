@@ -20,15 +20,17 @@ private theorem between {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (N : ℕ) :
     ∃ a b : ℕ, N < b ∧ u < (a:ℝ) / b ∧ (a:ℝ) / b < v := by
   obtain ⟨b,hb⟩ := exists_nat_gt (max (N:ℝ) (1 / (v-u)))
   have hbN : N < b := Nat.cast_lt.mp ((le_max_left _ _).trans_lt hb)
-  have hb0 : 0 < (b:ℝ) := Nat.cast_pos.mpr (by omega : 0 < b)
+  have hb0 : 0 < (b:ℝ) := Nat.cast_pos.mpr ((Nat.zero_le N).trans_lt hbN)
   have hgap : 1 < (b:ℝ) * (v-u) :=
     (div_lt_iff₀ (sub_pos.mpr huv)).mp ((le_max_right _ _).trans_lt hb)
   refine ⟨⌊u * (b:ℝ)⌋₊+1, b, hbN, ?_, ?_⟩
   · rw [lt_div_iff₀ hb0, Nat.cast_add, Nat.cast_one]
     exact Nat.lt_floor_add_one _
   · rw [div_lt_iff₀ hb0, Nat.cast_add, Nat.cast_one]
-    rw [mul_sub, mul_comm (b:ℝ) v, mul_comm (b:ℝ) u] at hgap
-    linarith only [hgap, Nat.floor_le (mul_nonneg hu hb0.le)]
+    rw [mul_comm (b:ℝ) (v-u), sub_mul] at hgap
+    rw [add_comm _ (1:ℝ)]
+    exact (add_le_add (le_refl (1:ℝ)) (Nat.floor_le (mul_nonneg hu hb0.le))).trans_lt
+      ((lt_sub_iff_add_lt).mp hgap)
 
 theorem floor_iff_of_limit {δ r : ℝ} (hδ : 0 ≤ δ)
     (ht : Tendsto share atTop (𝓝 δ)) :
@@ -41,12 +43,10 @@ theorem floor_iff_of_limit {δ r : ℝ} (hδ : 0 ≤ δ)
     exact ⟨X,hX,(ratio_iff_share a hb (hb.trans_le hX)).mpr hh.le⟩
   · intro h
     by_contra! hlt
-    let u := δ + (r-δ)/2
-    have h₁ : δ < u := by unfold u; linarith only [hlt]
-    have h₂ : u < r := by unfold u; linarith only [hlt]
+    obtain ⟨u,h₁,h₂⟩ := exists_between hlt
     obtain ⟨N,hN⟩ := eventually_atTop.1 (ht.eventually (gt_mem_nhds h₁))
     obtain ⟨a,b,hb,hl,hr⟩ := between (hδ.trans h₁.le) h₂ N
-    have hb0 : 0 < b := by omega
+    have hb0 : 0 < b := (Nat.zero_le N).trans_lt hb
     obtain ⟨X,hX,hX'⟩ := h b hb0 a hr
     have hu : share X < u := hN X (hb.le.trans hX)
     have hw := (ratio_iff_share a hb0 (hb0.trans_le hX)).mp hX'

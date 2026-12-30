@@ -12,6 +12,14 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1200000
 
+/-- Normalize the fixed geometric rate once, separately from the variable powers. -/
+theorem rate_fraction : rate = (24583:ℝ) / 24696 := by
+  norm_num [rate]
+
+theorem rate_bounds : 0 < rate ∧ rate < 1 := by
+  rw [rate_fraction]
+  norm_num
+
 namespace Survival
 
 private theorem odd_period (t : ℕ) : (3 ^ t : ℕ) % 2 = 1 := by
@@ -206,7 +214,7 @@ private theorem budget_step (l a b : ℕ) :
     (budget (l-1) a (b+3) + budget (l-1) (a+5) (b+3))/2 ≤ budget l a b := by
   have hr : rate^(l-1+1) ≤ rate^l := by
     cases l with
-    | zero => norm_num [rate]
+    | zero => simpa using rate_bounds.2.le
     | succ l => simp
   calc
     _ = (7/6:ℝ)^a * (6/7:ℝ)^(b+1) * rate^(l-1+1) := by
@@ -238,8 +246,8 @@ private theorem control_aux (t l a b : ℕ) :
     · rename_i he
       rw [he.1]
       exact early he.2
-    · unfold budget rate
-      positivity
+    · unfold budget
+      exact mul_nonneg (by positivity) (pow_nonneg rate_bounds.1.le l)
   | succ t ih =>
     by_cases he : l=0 ∧ b<a
     · have hmark : mark l (t+1) a b = (fun _ => 1) := by
@@ -306,7 +314,7 @@ theorem mean_loss_sharp (l t : ℕ) :
 theorem mean_loss {l t : ℕ} (h : l ≤ t) : avg t (loss l t) ≤ rate^l := by
   clear h
   refine (mean_loss_sharp l t).trans ?_
-  exact mul_le_of_le_one_left (by unfold rate; positivity) (by norm_num)
+  exact mul_le_of_le_one_left (pow_nonneg rate_bounds.1.le l) (by norm_num)
 
 theorem mean_good (t : ℕ) : (1:ℝ)/7 ≤ avg t (K t (fun _ => 1)) := by
   have hb := mean_loss_sharp 0 t

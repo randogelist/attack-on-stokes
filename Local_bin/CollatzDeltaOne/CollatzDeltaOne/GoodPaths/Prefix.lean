@@ -1,5 +1,5 @@
 import CollatzDeltaOne.GoodPaths.main
-import CollatzDeltaOne.GoodPaths.PrefixFloor
+import CollatzDeltaOne.GoodPaths.PrefixArithmetic
 
 /-!
 The unrestricted prefix limit and an ordinary finite-time witness for
@@ -27,6 +27,12 @@ theorem finite_prefix :
       X ≤ B * (witnessed X T).card :=
   positive_iff_all.mp prefix_positive
 
+/-- Inspect one cutoff per block. The same T works throughout that block. -/
+theorem finite_blocks :
+    ∃ B : ℕ, 0 < B ∧ ∀ k : ℕ, ∃ T : ℕ, k < (witnessed (B*k+1) T).card :=
+  positive_iff_blocks.mp prefix_positive
+
+#print axioms CollatzDeltaOne.GoodPaths.finite_blocks
 #print axioms CollatzDeltaOne.GoodPaths.prefix_positive
 #print axioms CollatzDeltaOne.GoodPaths.finite_prefix
 

@@ -11,11 +11,10 @@ set_option maxHeartbeats 1600000
 
 private theorem rate_cost :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ l : ℕ, (l:ℝ)^9 * rate^l ≤ B := by
-  obtain ⟨B,hB,h⟩ := CollatzUniformPrefixBound.geom_cost 9
-    (show 0 < rate by norm_num [rate]) (show rate < 1 by norm_num [rate])
+  obtain ⟨B,hB,h⟩ := CollatzUniformPrefixBound.geom_cost 9 rate_bounds.1 rate_bounds.2
   refine ⟨B,hB,fun l => le_trans ?_ (h l)⟩
-  refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg (show 0 ≤ rate by norm_num [rate]) l)
-  exact pow_le_pow_left₀ (Nat.cast_nonneg l) (by linarith : (l:ℝ) ≤ (l:ℝ)+1) 9
+  refine mul_le_mul_of_nonneg_right ?_ (pow_nonneg rate_bounds.1.le l)
+  exact pow_le_pow_left₀ (Nat.cast_nonneg l) (le_add_of_nonneg_right zero_le_one) 9
 
 /-- Only the longer path needs a loss estimate. -/
 private theorem two_cuts (m l y : ℕ) (h : 64*(l+(l+1)) ≤ m) :
@@ -37,9 +36,9 @@ private theorem clear_scale {x z u v l a b : ℝ}
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hux : u ≤ x) (hvx : v ≤ x)
     (hxz : x ≤ z) (hzl : z ≤ 1024*l) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     (u^2 * a + v^2 * b) * (x*z) ≤ 1024^4 * (l^9*a + l^9*b) := by
-  have hl0 : 0 ≤ l := by linarith
-  have hx0 : 0 ≤ x := by linarith
-  have hz0 : 0 ≤ z := by linarith
+  have hl0 : 0 ≤ l := zero_le_one.trans hl
+  have hx0 : 0 ≤ x := zero_le_one.trans hx
+  have hz0 : 0 ≤ z := zero_le_one.trans hz
   have h4 : z^4 ≤ (1024:ℝ)^4*l^9 := by
     refine le_trans (pow_le_pow_left₀ hz0 hzl 4) ?_
     rw [mul_pow]

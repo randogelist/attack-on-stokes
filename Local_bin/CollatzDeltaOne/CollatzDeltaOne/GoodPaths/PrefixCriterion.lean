@@ -50,7 +50,7 @@ theorem ratio_iff_share (a : ℕ) {b X : ℕ} (hb : 0 < b) (hx : 0 < X) :
   have hx' : 0 < (X:ℝ) := Nat.cast_pos.mpr hx
   rw [ratio_iff_hits, hits_count, share, div_le_div_iff₀ hb' hx',
     mul_comm _ (b:ℝ)]
-  constructor <;> intro h <;> exact_mod_cast h
+  simp only [← Nat.cast_mul, Nat.cast_le]
 
 theorem test_iff_hits (B X : ℕ) :
     PrefixTest B X ↔ X ≤ B * (Inverse.hits X).card := by
@@ -74,17 +74,19 @@ theorem all_of_positive (h : CollatzDensity.COLLATZ_POSITIVE_NATURAL_DENSITY) :
     rw [div_lt_iff₀ hm0, mul_comm δ]
     exact (div_lt_iff₀ hδ).mp hm
   obtain ⟨N,hN⟩ := eventually_atTop.1 (ht.eventually (lt_mem_nhds hs))
-  refine ⟨N+m+1, Nat.succ_pos _, ?_⟩
+  have hm' : 0 < m := Nat.cast_pos.mp hm0
+  refine ⟨max N m, hm'.trans_le (le_max_right N m), ?_⟩
   intro X hx
   rw [test_iff_hits]
   by_cases hn : N ≤ X
-  · have hm' : 0 < m := Nat.cast_pos.mp hm0
-    have hu : 1 / (m:ℝ) < share X := hN X hn
+  · have hu : 1 / (m:ℝ) < share X := hN X hn
     have htest := (test_iff_share hm' hx).mpr hu.le
     exact ((test_iff_hits m X).mp htest).trans
-      (Nat.mul_le_mul_right _ (show m ≤ N+m+1 by omega))
+      (Nat.mul_le_mul_right _ (le_max_right N m))
   · calc
-      X ≤ (N+m+1) * 1 := by rw [Nat.mul_one]; omega
+      X ≤ max N m * 1 := by
+        rw [Nat.mul_one]
+        exact (lt_of_not_ge hn).le.trans (le_max_left N m)
       _ ≤ _ := Nat.mul_le_mul_left _ (first_hit hx)
 
 theorem cofinal_of_all (h : AllPrefixes) : CofinalPrefixes := by
@@ -102,7 +104,7 @@ theorem floor_of_cofinal {B : ℕ} (hB : 0 < B)
   obtain ⟨N,hN⟩ := eventually_atTop.1 (ht.eventually (gt_mem_nhds hsmall))
   obtain ⟨X,hX,hw⟩ := h N
   have hlt : share X < 1 / (B:ℝ) := hN X hX.le
-  exact (not_lt_of_ge ((test_iff_share hB (by omega : 0 < X)).mp hw)) hlt
+  exact (not_lt_of_ge ((test_iff_share hB ((Nat.zero_le N).trans_lt hX)).mp hw)) hlt
 
 theorem positive_of_cofinal (h : CofinalPrefixes) :
     CollatzDensity.COLLATZ_POSITIVE_NATURAL_DENSITY := by
