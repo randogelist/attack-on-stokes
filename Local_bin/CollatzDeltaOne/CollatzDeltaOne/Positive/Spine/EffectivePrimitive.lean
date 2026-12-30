@@ -55,19 +55,18 @@ def outsideCost (k : ℕ) : ℝ := 20 * geom k (999/1000)
 def coeffCost (k : ℕ) : ℝ :=
   ((dampingStart k : ℝ)+1)^k + 2 * outsideCost k
 
-private theorem damping_bound (k : ℕ) :
-    1 ≤ dampingStart k ∧ ∀ i n h : ℕ, dampingStart k ≤ i → n = 9*i/10 →
+private theorem damping_from (k M R : ℕ)
+    (he : ((1+pairRho)/2)^M ≤ dampingTarget k)
+    (hc : ∀ i : ℕ, R ≤ i →
+      1000 ≤ i ∧ 100*(Nat.log 2 i+1) ≤ i ∧ 1 ≤ i/(100*(2*M+1+1)) ∧
+        cost (2*M+1) i ≤ dampingTarget k) :
+    ∀ i n h : ℕ, R ≤ i → n = 9*i/10 →
       ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
       ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
         (20:ℝ)^k * (∑ w ∈ S, prodDamp h z t j w) ≤ 4^n / 2 := by
   let δ := dampingTarget k
-  have hd : 0 < δ := by unfold δ dampingTarget; positivity
-  have he : ((1+pairRho)/2)^dampingDepth k ≤ δ := quota_decay k
-  unfold dampingStart
-  generalize dampingDepth k = M at he ⊢
-  refine ⟨Nat.succ_pos _,?_⟩
   intro i n h hri hn z hz t j hij ht S hw
-  obtain ⟨hi,hg,hL,hcost⟩ := cutoff_bound (2*M+1) hd i (Nat.le_of_lt hri)
+  obtain ⟨hi,hg,hL,hcost⟩ := hc i hri
   let p := fun w : Word (2*n) => lowCount h z t j pairRho w < M
   let F := fun w : Word (2*n) => prodDamp h z t j w
   have hf : (∑ w ∈ S.filter p, F w) ≤ δ * 4^n := by
@@ -175,13 +174,15 @@ private theorem inductive_step {i n k h j : ℕ} {z : Res h} {C B : ℝ} (t : �
   linarith only [mul_le_mul_of_nonneg_right hB (by positivity : (0:ℝ) ≤ 4^n)]
 
 /-- Uniform in the modulus, primitive character, length and exposed weight. -/
-theorem coeff_bound (k : ℕ) : 0 ≤ coeffCost k ∧
+theorem coeff_bound_from (k M R : ℕ) (hR : 1 ≤ R)
+    (he : ((1+pairRho)/2)^M ≤ dampingTarget k)
+    (hc : ∀ i : ℕ, R ≤ i →
+      1000 ≤ i ∧ 100*(Nat.log 2 i+1) ≤ i ∧ 1 ≤ i/(100*(2*M+1+1)) ∧
+        cost (2*M+1) i ≤ dampingTarget k) : 0 ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) ∧
     ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
-      ((i:ℝ)+1)^k * coeff h z t i j ≤ coeffCost k := by
-  obtain ⟨hR,hd⟩ := damping_bound k
+      ((i:ℝ)+1)^k * coeff h z t i j ≤ (((R:ℝ)+1)^k + 2 * outsideCost k) := by
+  have hd := damping_from k M R he hc
   obtain ⟨hB,hc⟩ := outside_bound k
-  unfold coeffCost
-  generalize dampingStart k = R at hR hd ⊢
   generalize outsideCost k = B at hB hc ⊢
   let C := ((R:ℝ)+1)^k + 2*B
   have hC : 0 ≤ C := by unfold C; positivity
@@ -206,6 +207,15 @@ theorem coeff_bound (k : ℕ) : 0 ≤ coeffCost k ∧
         add_le_add (Nat.cast_le.mpr (by omega : i ≤ R)) le_rfl
       exact (mul_le_of_le_one_right (by positivity) (coeff_le_one h z t i j)).trans
         ((pow_le_pow_left₀ (by positivity) hsmall k).trans (le_add_of_nonneg_right (by positivity)))
+
+theorem coeff_bound (k : ℕ) : 0 ≤ coeffCost k ∧
+    ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+      ((i:ℝ)+1)^k * coeff h z t i j ≤ coeffCost k := by
+  refine coeff_bound_from k (dampingDepth k) (dampingStart k) (Nat.succ_pos _)
+    (quota_decay k) ?_
+  intro i hi
+  exact cutoff_bound (2*dampingDepth k+1) (δ := dampingTarget k)
+    (by unfold dampingTarget; positivity) i (Nat.le_of_lt hi)
 
 end CollatzDeltaOne.Positive.Effective
 end

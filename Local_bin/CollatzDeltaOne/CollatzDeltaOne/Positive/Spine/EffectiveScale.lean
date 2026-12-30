@@ -91,25 +91,21 @@ def cutoff (K : ℕ) (δ : ℝ) : ℕ :=
   max (max 1000 (binaryCut 1 100 1))
     (max (binaryCut (2*K) ((d:ℝ)*14^(2*K)) (ε^2)) ((T+1)*d))
 
-theorem cutoff_bound (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
-    ∀ r : ℕ, cutoff K δ ≤ r →
-      1000 ≤ r ∧ 100*(Nat.log 2 r+1) ≤ r ∧ 1 ≤ r/(100*(K+1)) ∧ cost K r ≤ δ := by
-  intro r hr
+/-- A direct logarithmic estimate may replace the generic geometric cutoff. -/
+theorem cutoff_from (K : ℕ) {δ : ℝ} (hd : 0 < δ) (r : ℕ)
+    (h1000 : 1000 ≤ r) (hj : 100 * (Nat.log 2 r+1) ≤ r)
+    (hh : ((100*(K+1) : ℕ):ℝ)*14^(2*K) * ((Nat.log 2 r:ℝ)+1)^(2*K) ≤
+      (δ / (2 * ((K+1:ℕ):ℝ)))^2 * r)
+    (htprod : (geomCut 1 (121/128) (((100*(K+1):ℕ):ℝ)*(3/2))
+      (δ / (2 * ((K+1:ℕ):ℝ))) + 1) * (100*(K+1)) ≤ r) :
+    1000 ≤ r ∧ 100*(Nat.log 2 r+1) ≤ r ∧ 1 ≤ r/(100*(K+1)) ∧ cost K r ≤ δ := by
   let d := 100*(K+1)
   have dp : 0 < d := by unfold d; positivity
   let ε := δ / (2 * ((K+1:ℕ):ℝ))
   have ep : 0 < ε := by unfold ε; positivity
   let T := geomCut 1 (121/128) ((d:ℝ)*(3/2)) ε
-  have hJ := binary_small 1 (by norm_num : (0:ℝ) ≤ 100) (by norm_num : (0:ℝ) < 1)
-  have hH := binary_small (2*K)
-    (by positivity : 0 ≤ (d:ℝ)*14^(2*K)) (by positivity : 0 < ε^2)
   have hT := geom_small 1 (by norm_num : (0:ℝ) < 121/128)
     (by norm_num) (by positivity : 0 ≤ (d:ℝ)*(3/2)) ep
-  change max (max 1000 (binaryCut 1 100 1))
-    (max (binaryCut (2*K) ((d:ℝ)*14^(2*K)) (ε^2)) ((T+1)*d)) ≤ r at hr
-  obtain ⟨hr₁, hr₂⟩ := max_le_iff.mp hr
-  obtain ⟨h1000, hj⟩ := max_le_iff.mp hr₁
-  obtain ⟨hh, htprod⟩ := max_le_iff.mp hr₂
   let L := r/d
   let g := Nat.log 2 r + 1
   have ht : T+1 ≤ L := (Nat.le_div_iff_mul_le dp).mpr htprod
@@ -117,9 +113,7 @@ theorem cutoff_bound (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
     have hb : r < (L+1)*d := (Nat.div_lt_iff_lt_mul dp).mp (Nat.lt_succ_self L)
     rw [mul_comm]
     exact_mod_cast (show r+1 ≤ (L+1)*d from hb)
-  have hg := hJ r hj
-  rw [pow_one, one_mul] at hg
-  refine ⟨h1000, by exact_mod_cast hg, show 1 ≤ L from le_trans (Nat.succ_pos T) ht, ?_⟩
+  refine ⟨h1000, hj, show 1 ≤ L from le_trans (Nat.succ_pos T) ht, ?_⟩
   have ha : ((r:ℝ)+1)*(3/2)*(121/128:ℝ)^L ≤ ε := by
     have h := hT L ((Nat.le_succ T).trans ht)
     rw [pow_one] at h
@@ -139,7 +133,7 @@ theorem cutoff_bound (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
       calc
         _ ≤ (d:ℝ) * (14*((Nat.log 2 r:ℝ)+1))^(2*K) :=
           mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hg' _) (by positivity)
-        _ ≤ ε^2*r := by rw [mul_pow,← mul_assoc]; exact hH r hh
+        _ ≤ ε^2*r := by rw [mul_pow,← mul_assoc]; exact hh
         _ ≤ _ := by
           rw [mul_left_comm (d:ℝ)]
           exact mul_le_mul_of_nonneg_left (by linarith only [hl]) (by positivity)
@@ -151,6 +145,26 @@ theorem cutoff_bound (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
   unfold ε
   field_simp
   <;> ring
+
+theorem cutoff_bound (K : ℕ) {δ : ℝ} (hd : 0 < δ) :
+    ∀ r : ℕ, cutoff K δ ≤ r →
+      1000 ≤ r ∧ 100*(Nat.log 2 r+1) ≤ r ∧ 1 ≤ r/(100*(K+1)) ∧ cost K r ≤ δ := by
+  intro r hr
+  let d := 100*(K+1)
+  let ε := δ / (2 * ((K+1:ℕ):ℝ))
+  have ep : 0 < ε := by unfold ε; positivity
+  let T := geomCut 1 (121/128) ((d:ℝ)*(3/2)) ε
+  have hJ := binary_small 1 (by norm_num : (0:ℝ) ≤ 100) (by norm_num : (0:ℝ) < 1)
+  have hH := binary_small (2*K)
+    (by positivity : 0 ≤ (d:ℝ)*14^(2*K)) (by positivity : 0 < ε^2)
+  change max (max 1000 (binaryCut 1 100 1))
+    (max (binaryCut (2*K) ((d:ℝ)*14^(2*K)) (ε^2)) ((T+1)*d)) ≤ r at hr
+  obtain ⟨hr₁, hr₂⟩ := max_le_iff.mp hr
+  obtain ⟨h1000, hj⟩ := max_le_iff.mp hr₁
+  obtain ⟨hh, htprod⟩ := max_le_iff.mp hr₂
+  have hg := hJ r hj
+  rw [pow_one, one_mul] at hg
+  exact cutoff_from K hd r h1000 (by exact_mod_cast hg) (hH r hh) htprod
 
 end CollatzDeltaOne.Positive.Effective
 end

@@ -158,24 +158,25 @@ private theorem scaled {a t d : ℕ} (ha : a ≤ t) (hd : t+1 ≤ 200*d)
     (v := cap a) (by positivity) (by positivity)
     (cap_scalar (Nat.cast_nonneg a) hat (by positivity : 0 ≤ (3:ℝ)^40)) htd hE he
 
-theorem rate_of_constants {A B : ℝ}
-    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^4 * err t ≤ A * (2 : ℝ)^t)
-    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^4 * (99/100:ℝ)^n ≤ B) :
-    ∀ t : ℕ, 50000 ≤ t → ∀ y : ℕ,
+/-- It suffices to control the discrepancy at indices reached after the start. -/
+theorem rate_from {D : ℕ} {A B : ℝ}
+    (herr : ∀ t : ℕ, D ≤ t → (t : ℝ)^4 * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, D ≤ n → ((n:ℝ)+1)^4 * (99/100:ℝ)^n ≤ B) :
+    ∀ t : ℕ, 50000 ≤ t → D ≤ t/100 → ∀ y : ℕ,
     value t y ≤ value (t+1) y + (rateScale*A + rateScale*B) / ((t:ℝ)+1)^2 := by
-  intro t ht y
+  intro t ht hD y
   let d := t/100
   let m := t-d
   let p := m-d
-  obtain ⟨hd,htd⟩ := scale_window t ht
+  obtain ⟨_,htd⟩ := scale_window t ht
   have hE : 0 ≤ err d := by
     unfold err
     exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => abs_nonneg _
   have he : (d:ℝ)^4 * (err d / 2^d) ≤ A := by
     rw [← mul_div_assoc, div_le_iff₀ (by positivity : 0 < (2:ℝ)^d)]
-    exact herr d hd
+    exact herr d hD
   have hg : (d:ℝ)^4 * (99/100:ℝ)^(d+1) ≤ B := by
-    refine le_trans ?_ (hgeom (d+1))
+    refine le_trans ?_ (hgeom (d+1) (hD.trans (Nat.le_succ d)))
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     apply pow_le_pow_left₀ (Nat.cast_nonneg _)
     have hd' : (d:ℝ) ≤ ((d+1:ℕ):ℝ) := Nat.cast_le.mpr (Nat.le_succ d)
@@ -188,6 +189,14 @@ theorem rate_of_constants {A B : ℝ}
   rw [add_div]
   exact (two_changes t y d m p ht rfl rfl rfl).trans
     (add_le_add le_rfl (add_le_add h₁ h₂))
+
+theorem rate_of_constants {A B : ℝ}
+    (herr : ∀ t : ℕ, 1 ≤ t → (t : ℝ)^4 * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^4 * (99/100:ℝ)^n ≤ B) :
+    ∀ t : ℕ, 50000 ≤ t → ∀ y : ℕ,
+    value t y ≤ value (t+1) y + (rateScale*A + rateScale*B) / ((t:ℝ)+1)^2 := by
+  intro t ht
+  exact rate_from (D := 1) herr (fun n _ => hgeom n) t ht (scale_window t ht).1
 
 theorem rate : ∃ K : ℝ, 0 ≤ K ∧ ∃ N : ℕ, ∀ t ≥ N, ∀ y : ℕ,
     value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2 := by

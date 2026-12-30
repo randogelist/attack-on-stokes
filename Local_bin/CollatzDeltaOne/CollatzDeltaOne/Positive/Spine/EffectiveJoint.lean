@@ -31,12 +31,15 @@ private theorem scale_edge {a b n : ℕ} (hat : a+b+1 ≤ 128*(n+1))
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left hb (by positivity)
 
-theorem joint_bound (m : ℕ) :
-    0 ≤ jointCost m ∧ ∀ t : ℕ, 1 ≤ t →
-      (t : ℝ)^m * err t ≤ jointCost m * (2 : ℝ)^t := by
-  let C := coeffCost (m+3)
+/-- Use any proved primitive coefficient bound at the required order. -/
+theorem joint_bound_from (m : ℕ) (C : ℝ)
+    (hc : 0 ≤ C ∧ ∀ h : ℕ, ∀ z : Res h, z*3^h ≠ 0 → ∀ t i j : ℕ, i+j=h →
+      ((i:ℝ)+1)^(m+3) * coeff h z t i j ≤ C) :
+    let A := (128:ℝ)^(m+3) * (4 * geom (m+3) (3/4) + 3*(3^128+1) * C)
+    0 ≤ A ∧ ∀ t : ℕ, 1 ≤ t → (t : ℝ)^m * err t ≤ A * (2 : ℝ)^t := by
+  dsimp only
   let B := geom (m+3) (3/4)
-  obtain ⟨hC,hf⟩ := coeff_bound (m+3)
+  obtain ⟨hC,hf⟩ := hc
   obtain ⟨hB,hb⟩ := geom_bound (m+3) (by norm_num : (0:ℝ) < 3/4) (by norm_num)
   change 0 ≤ C at hC
   change 0 ≤ B at hB
@@ -116,6 +119,11 @@ theorem joint_bound (m : ℕ) :
     _ = U^(m+3) * err (a+b) := by rw [pow_add U m 3]; ring
     _ ≤ U^2 * (A * U * 2^(a+b)) := hl
     _ = _ := by ring
+
+theorem joint_bound (m : ℕ) :
+    0 ≤ jointCost m ∧ ∀ t : ℕ, 1 ≤ t →
+      (t : ℝ)^m * err t ≤ jointCost m * (2 : ℝ)^t := by
+  exact joint_bound_from m (coeffCost (m+3)) (coeff_bound (m+3))
 
 end CollatzDeltaOne.Positive.Effective
 end
