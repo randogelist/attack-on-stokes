@@ -14,11 +14,17 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
 
-def cells : ℕ := 3 ^ Q
-def depth : ℕ := 2 * (Q * L)
+-- Share the same symbolic expressions with the window estimate. In particular,
+-- specialization can match the functions before reducing any natural powers.
+def cellsAt (q : ℕ) : ℕ := 3 ^ q
+def depthAt (q l : ℕ) : ℕ := 2 * (q * l)
+
+def cells : ℕ := cellsAt Q
+def depth : ℕ := depthAt Q L
 
 private theorem many_cells (q : ℕ) (hq : 4 ≤ q) :
-    (50 : ℝ) ≤ ((3^q : ℕ) : ℝ) := by
+    (50 : ℝ) ≤ (cellsAt q : ℝ) := by
+  unfold cellsAt
   have hh : 50 ≤ (3:ℕ)^q :=
     le_trans (by norm_num : 50 ≤ (3:ℕ)^4) (Nat.pow_le_pow_right (by decide) hq)
   exact_mod_cast hh
@@ -26,8 +32,11 @@ private theorem many_cells (q : ℕ) (hq : 4 ≤ q) :
 theorem cells_ge : (50 : ℝ) ≤ cells :=
   many_cells Q (by unfold Q; norm_num)
 
+private theorem cellsAt_pos (q : ℕ) : 0 < cellsAt q :=
+  pow_pos (by decide : 0 < (3:ℕ)) q
+
 def label (n : ℕ) : Fin cells :=
-  ⟨n % cells, Nat.mod_lt _ (pow_pos (by decide : 0 < (3:ℕ)) Q)⟩
+  ⟨n % cells, Nat.mod_lt _ (cellsAt_pos Q)⟩
 
 def row (i : Fin cells) := (Inverse.layer depth).filter fun n => label n = i
 

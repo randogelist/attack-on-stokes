@@ -55,8 +55,9 @@ private theorem selected_le (q t : ℕ) (s : Finset ℕ) :
 -- The casts, scaling and finite sum manipulation all take place with
 -- variable exponents. No tactics have to unfold the fixed depth or row.
 private theorem row_transfer (q l : ℕ) (s : Finset ℕ) (h : countAt q l s) :
-    (3 * ((3^q : ℕ) : ℝ) - 1) * ((2 * (l:ℝ))^q / 4^(q*l)) ≤
-      2 * ((3^q : ℕ) : ℝ)^2 * (∑ n ∈ s, Inverse.factor (2*(q*l)) n) := by
+    (3 * (cellsAt q : ℝ) - 1) * ((2 * (l:ℝ))^q / 4^(q*l)) ≤
+      2 * (cellsAt q : ℝ)^2 * (∑ n ∈ s, Inverse.factor (depthAt q l) n) := by
+  unfold cellsAt depthAt
   have hc := scale q l (selectedAt q (2*(q*l)) s).card h
   exact hc.trans (mul_le_mul_of_nonneg_left (selected_le q (2*(q*l)) s)
     (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) (sq_nonneg _)))
