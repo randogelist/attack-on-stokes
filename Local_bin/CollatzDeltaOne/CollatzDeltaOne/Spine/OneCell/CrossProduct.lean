@@ -37,12 +37,14 @@ theorem check_nat_iff {m X : ℕ} (hm : 0 < m) (hx : 0 < X) (T : ℕ) :
       cutNum * (upperDen m * X) < (upperNum m * (witnessed X T).card) * cutDen :=
   check_generic _ _ _ m X T reserve_reduced cutDen_pos hm hx
 
+private theorem cross_spec (a b m X c : ℕ) :
+    crossCheck a b m X c = true ↔ a * (upperDen m * X) < (upperNum m * c) * b := by
+  simp only [crossCheck,upperDen,upperNum,decide_eq_true_eq]
+
 theorem check_cross_iff {m X : ℕ} (hm : 0 < m) (hx : 0 < X) (T : ℕ) :
     prefixCheck (rationalReserve Q L) m X T = true ↔
-      crossCheck cutNum cutDen m X (witnessed X T).card = true := by
-  change prefixCheck (rationalReserve Q L) m X T = true ↔
-    decide (cutNum * (upperDen m * X) < (upperNum m * (witnessed X T).card) * cutDen) = true
-  rw [decide_eq_true_eq]
-  exact check_nat_iff hm hx T
+      crossCheck cutNum cutDen m X (witnessed X T).card = true :=
+  (check_nat_iff hm hx T).trans
+    (cross_spec cutNum cutDen m X (witnessed X T).card).symm
 
 end CollatzDeltaOne.OneCell

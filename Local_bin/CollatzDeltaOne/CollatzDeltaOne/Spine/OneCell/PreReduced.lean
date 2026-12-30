@@ -80,7 +80,7 @@ theorem extension_iff_reduced : Extension ↔ ReducedExtension := by
   constructor
   · intro step m hout hm
     have hs : startPrecision ≤ m :=
-      past_seed m startPrecision (fun h => hout ((seedRange_iff _).mpr h))
+      past_seed m startPrecision (fun h => hout ((seedRange_start (2*m)).mpr h))
     obtain ⟨k,hk,hpass⟩ := step m hs ((reduced_passes_iff m).mp hm)
     exact ⟨k,hk,(reduced_passes_iff k).mpr hpass⟩
   · intro step m hs hm

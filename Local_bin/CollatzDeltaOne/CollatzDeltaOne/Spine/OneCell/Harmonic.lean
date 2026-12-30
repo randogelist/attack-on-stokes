@@ -60,7 +60,8 @@ private theorem pair_quarter (m j : ℕ) (hj : j ≤ m) :
       _ = (j*p.2)*d + p.2*d := by rw [Nat.succ_mul, mul_assoc]
       _ ≤ ((4*m)*p.1)*d + p.2*(4*m) :=
         Nat.add_le_add (Nat.mul_le_mul_right d prev) (Nat.mul_le_mul_left p.2 hd)
-      _ = _ := by rw [mul_add, mul_assoc, mul_comm p.2 (4*m)]
+      _ = _ := by
+        rw [mul_add (4*m) (p.1*d) p.2, mul_assoc (4*m) p.1 d, mul_comm p.2 (4*m)]
 
 theorem upper_quarter {m : ℕ} (hm : 0 < m) : upperDen m ≤ 4 * upperNum m := by
   apply le_of_mul_le_mul_left _ hm

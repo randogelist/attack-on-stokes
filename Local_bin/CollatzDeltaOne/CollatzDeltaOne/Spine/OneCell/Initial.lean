@@ -9,7 +9,7 @@ set_option autoImplicit false
 private theorem cancel_common (q l X : ℕ) (hl : 0 < l)
     (hr : (2 * l)^q * X ≤ 5 * 4^(q*l)) :
     l^q * X ≤ 5 * 2^(q*(2*l - 1)) := by
-  rw [mul_pow,split_four_nat q l hl,mul_assoc,
+  rw [mul_pow,split_four_nat q l hl,mul_assoc ((2:ℕ)^q) (l^q) X,
       mul_left_comm 5 (2^q) (2^(q*(2*l - 1)))] at hr
   exact le_of_mul_le_mul_left hr (pow_pos (by decide : 0 < (2:ℕ)) q)
 
@@ -23,9 +23,11 @@ private theorem scalar_margin (u v X : ℕ) (hv : 0 < v) (hr : u*X ≤ 5*v) :
     _ < 2000 * v := Nat.mul_lt_mul_of_pos_right (by decide) hv
     _ = _ := by ring
 
-private theorem margin_aux (q l n X : ℕ) (hl : 0 < l) (hn : l^q = 3^n)
+private theorem margin_aux (q l n X a b : ℕ) (hl : 0 < l) (hn : l^q = 3^n)
+    (ha : a = 11 * 3^(n+2)) (hb : b = 125 * 2^(q*(2*l - 1)+4))
     (hr : (2 * l)^q * X ≤ 5 * 4^(q*l)) :
-    4 * (11 * 3^(n+2)) * X < 125 * 2^(q*(2*l - 1)+4) := by
+    4 * a * X < b := by
+  rw [ha,hb]
   have hc := cancel_common q l X hl hr
   rw [hn] at hc
   rw [pow_add (3:ℕ) n 2, pow_add (2:ℕ) (q*(2*l - 1)) 4]
@@ -34,8 +36,8 @@ private theorem margin_aux (q l n X : ℕ) (hl : 0 < l) (hn : l^q = 3^n)
 
 theorem initial_margin {X : ℕ} (hr : (2 * L)^Q * X ≤ 5 * 4^(Q*L)) :
     4 * cutNum * X < cutDen :=
-  margin_aux Q L (2^74) X (pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ))
-    ternary_power hr
+  margin_aux Q L (2^74) X cutNum cutDen (pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ))
+    ternary_power cutNum_eq cutDen_eq hr
 
 private theorem one_hit_suffices (a b u v X c : ℕ)
     (hv : 0 < v) (hu : v ≤ 4*u) (hc : 1 ≤ c) (h : 4*a*X < b) :

@@ -29,12 +29,17 @@ private theorem nested_cut (q a x : ℕ) (hq : 0 < q) (ha : 0 < a) :
   rw [log_cut 3 _ a (by decide) ha, Nat.div_lt_iff_lt_mul hq, Nat.mul_comm (3^a) q]
   exact log_cut 2 x _ (by decide) (Nat.mul_pos hq (pow_pos (by decide) a))
 
-theorem belowStart_iff (x : ℕ) : belowStart x = true ↔ x < 2^(Q*L) := by
-  have hq : (2 : ℕ)^40 = 1099511627776 := by decide
-  have ha : (2 : ℕ)^34 = 17179869184 := by decide
-  have h := nested_cut (2^40) (2^34) x (by decide) (by decide)
-  rw [belowStart, decide_eq_true_eq, ← hq, ← ha]
-  exact h
+/-- Keep the length as a parameter when it occurs inside another power. -/
+private theorem below_at (x q a l : ℕ) (hq : q = 1099511627776)
+    (ha : a = 17179869184) (hl : l = 3^a) :
+    belowStart x = true ↔ x < 2^(q*l) := by
+  have pq : 0 < q := by rw [hq]; decide
+  have pa : 0 < a := by rw [ha]; decide
+  rw [belowStart,decide_eq_true_eq,← hq,← ha,hl]
+  exact nested_cut q a x pq pa
+
+theorem belowStart_iff (x : ℕ) : belowStart x = true ↔ x < 2^(Q*L) :=
+  below_at x Q (2^34) L (by unfold Q; decide) (by decide) rfl
 
 private theorem scaled_cut (X s : ℕ) (hs : 0 < s) :
     (X - 1) / 5 < s ↔ X ≤ 5 * s := by
@@ -42,8 +47,8 @@ private theorem scaled_cut (X s : ℕ) (hs : 0 < s) :
   omega
 
 theorem seedRange_iff (X : ℕ) :
-    seedRange X = true ↔ X ≤ 5 * 2^(Q*L) := by
-  rw [seedRange, belowStart_iff]
-  exact scaled_cut X _ (pow_pos (by decide : 0 < (2:ℕ)) (Q*L))
+    seedRange X = true ↔ X ≤ 5 * 2^(Q*L) :=
+  (belowStart_iff ((X-1)/5)).trans
+    (scaled_cut X (2^(Q*L)) (pow_pos (by decide : 0 < (2:ℕ)) (Q*L)))
 
 end CollatzDeltaOne.OneCell

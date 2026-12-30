@@ -9,7 +9,7 @@ theorem main :
     (∀ m : ℕ, 0 < m → m ≤ 5 * startPrecision →
       prefixCheck (rationalReserve Q L) m m 0 = true) ∧
     (CollatzDensity.COLLATZ_EXPLICIT_NATURAL_DENSITY ↔ Extension) :=
-  ⟨fun m hm hs => initial_dyadic m m hm hm hs, explicit_iff_extension⟩
+  ⟨fun m hm hs => initial_at_start m hm hs, explicit_iff_extension⟩
 
 theorem mass_iff_extension : FiniteMassCriterion ↔ Extension :=
   explicit_iff_finite.symm.trans explicit_iff_extension

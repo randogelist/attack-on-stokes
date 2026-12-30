@@ -45,14 +45,32 @@ theorem explicit_iff_unbounded :
   explicit_iff_prefix.trans ⟨unbounded_of_tests,tests_of_unbounded⟩
 
 /-- A symbolic starting precision. No computation of this integer is used. -/
-noncomputable def startPrecision : ℕ := 2 ^ (Q*L)
+noncomputable def startPrecision : ℕ := (heldNat (2^(Q*L))).val
+
+theorem startPrecision_eq : startPrecision = 2^(Q*L) :=
+  (heldNat (2^(Q*L))).property
+
+private theorem scale_pos (s n : ℕ) (h : s = 2^n) : 0 < s := by
+  rw [h]
+  exact pow_pos (by decide : 0 < (2:ℕ)) n
 
 theorem start_pos : 0 < startPrecision :=
-  pow_pos (by decide : 0 < (2:ℕ)) (Q*L)
+  scale_pos startPrecision (Q*L) startPrecision_eq
+
+private theorem transfer_cutoff (s t X : ℕ) (h : s = t) :
+    X ≤ 5*s ↔ X ≤ 5*t := by rw [h]
+
+theorem seedRange_start (X : ℕ) : seedRange X = true ↔ X ≤ 5 * startPrecision :=
+  (seedRange_iff X).trans
+    (transfer_cutoff startPrecision (2^(Q*L)) X startPrecision_eq).symm
+
+theorem initial_at_start (m : ℕ) (hm : 0 < m) (hs : m ≤ 5 * startPrecision) :
+    prefixCheck (rationalReserve Q L) m m 0 = true :=
+  initial_dyadic m m hm hm ((transfer_cutoff startPrecision (2^(Q*L)) m startPrecision_eq).mp hs)
 
 theorem initial_prefix (m : ℕ) (hm : 0 < m) (hs : m ≤ 5 * startPrecision) :
     Passes (rationalReserve Q L) m :=
-  ⟨m,0,le_rfl,initial_dyadic m m hm hm hs⟩
+  ⟨m,0,le_rfl,initial_at_start m hm hs⟩
 
 /-- The outstanding extension statement. The next precision, cutoff and
 witness time can all be chosen anew. -/
@@ -76,11 +94,12 @@ private theorem unbounded_aux (p : ℚ) (s : ℕ) (hs : 0 < s) (h0 : Passes p s)
   obtain ⟨m,_,hr,hpass⟩ := build R
   exact ⟨m,hr,hpass⟩
 
+private theorem five_bound (x : ℕ) : x ≤ 5*x := by omega
+
 theorem unbounded_of_extension (h : Extension) :
     UnboundedTests (rationalReserve Q L) :=
-  unbounded_aux (rationalReserve Q L) startPrecision start_pos (initial_prefix startPrecision start_pos
-    (by simpa only [one_mul] using Nat.mul_le_mul_right startPrecision
-      (show 1 ≤ 5 by decide))) h
+  unbounded_aux (rationalReserve Q L) startPrecision start_pos
+    (initial_prefix startPrecision start_pos (five_bound startPrecision)) h
 
 theorem explicit_iff_extension :
     CollatzDensity.COLLATZ_EXPLICIT_NATURAL_DENSITY ↔ Extension := by
