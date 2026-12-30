@@ -1,4 +1,4 @@
-import CollatzDeltaOne.FixedNaturalDensity.Spine.Criterion
+import CollatzDeltaOne.FixedNaturalDensity.Spine.Witness
 
 namespace CollatzDeltaOne.FixedNaturalDensity
 set_option autoImplicit false
@@ -14,6 +14,9 @@ theorem main :
 #print axioms CollatzDeltaOne.prefix_limit
 #print axioms unique_limit
 #print axioms positive_iff_layer
+#print axioms positive_iff_witnessed
+#print axioms layer_iff_witnessed
+#print axioms positive_of_weight_nonvanishing
 #print axioms main
 
 end CollatzDeltaOne.FixedNaturalDensity
