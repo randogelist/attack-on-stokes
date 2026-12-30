@@ -59,7 +59,7 @@ theorem ROUTED_FIBRE_COUNT_FROM_CLOCK_BOUND
           (ROUTED_FIBRE_BOUND s d m hm hPositive hRoute) (by positivity)
       _ = _ := by ring
   apply (le_div_iff₀ hSqrt).mpr
-  apply (mul_le_mul_right hSqrt).mp
+  apply (mul_le_mul_iff_left₀ hSqrt).mp
   calc
     ((s.card : ℝ) * Real.sqrt (m : ℝ)) * Real.sqrt (m : ℝ) =
         (s.card : ℝ) * (m : ℝ) := by
@@ -82,7 +82,7 @@ private theorem fibre_card_sum
     _ = ∑ m ∈ A, ((s.filter (fun n => e n = m)).card : ℝ) := by
       apply Finset.sum_congr rfl
       intro m hm
-      simp [Finset.sum_filter]
+      simp
 
 /-- Actual first-arrival routes with at most `R` odd steps satisfy the
 weighted-root ordinary-counting estimate. -/
@@ -151,7 +151,12 @@ theorem ODD_STEP_PARTITION (s : Finset ℕ) (d : ℕ → ℕ) (R : ℕ) :
   have hUnion : oddShort s d R ∪ oddLong s d R = s := by
     ext n
     simp only [oddShort, oddLong, Finset.mem_union, Finset.mem_filter]
-    omega
+    constructor
+    · exact fun h => h.elim And.left And.left
+    · intro hn
+      rcases le_or_gt (oddCount n (d n)) R with hs | hl
+      · exact Or.inl ⟨hn, hs⟩
+      · exact Or.inr ⟨hn, hl⟩
   have hDisjoint : Disjoint (oddShort s d R) (oddLong s d R) := by
     apply Finset.disjoint_left.mpr
     intro n hShort hLong
