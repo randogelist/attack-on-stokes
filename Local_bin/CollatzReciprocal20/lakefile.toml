@@ -23,3 +23,9 @@ name = "HistogramPrefixSupport"
 srcDir = "../CollatzDeltaOne"
 roots = ["NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge", "CollatzPrefixCount", "CollatzUniformPrefixBound"]
 globs = ["NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge", "CollatzPrefixCount.+", "CollatzUniformPrefixBound.+"]
+
+[[lean_lib]]
+name = "HistogramDensitySupport"
+srcDir = "../CollatzDeltaOne"
+roots = ["CollatzDeltaOne.Spine"]
+globs = ["CollatzDeltaOne.Spine.+"]
