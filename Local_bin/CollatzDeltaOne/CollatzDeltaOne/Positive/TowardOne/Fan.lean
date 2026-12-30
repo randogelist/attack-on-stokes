@@ -1,29 +1,27 @@
 import CollatzUniformPrefixBound.Spine.Paths
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
-Pack centered successors in four nested intervals of lengths one to
-four times the minimum spacing. Each interval bounds one increment
-of the weight. The cost of the resulting branches then factors over
-the independent bit pairs after the first pair.
+For a centered set of successors, remove the two extremes first.
+The sum-of-cosines identity bounds their joint weight solely in terms
+of their separation. Four successors cost at most 2.63, and a fifth
+can occur only when the two outermost terms are both very small.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.TowardOne.Fan
 open Finset CollatzUniformPrefixBound
-open scoped Classical
+open scoped Classical Real
 set_option autoImplicit false
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
 
-def weight (D x : ℤ) : ℝ :=
-  if 10000 * |x| < 1249 * D then 1
-  else if 10000 * |x| < 2498 * D then 925/1000
-  else if 10000 * |x| < 3747 * D then 71/100
-  else if 10000 * |x| < 4996 * D then 39/100
-  else 1/100
+def weight (D x : ℤ) : ℝ := max 0 (Real.cos (π * (x:ℝ) / (D:ℝ)))
 
-theorem weight_nonneg (D x : ℤ) : 0 ≤ weight D x := by
-  unfold weight
-  split_ifs <;> norm_num
+theorem weight_nonneg (D x : ℤ) : 0 ≤ weight D x :=
+  le_max_left _ _
+
+private theorem weight_le_one (D x : ℤ) : weight D x ≤ 1 :=
+  max_le zero_le_one (Real.cos_le_one _)
 
 private theorem packed {D : ℤ} (S : Finset ℤ) (b : ℤ → ℤ)
     (hs : ∀ a ∈ S, ∀ a' ∈ S, a ≠ a' → 2498 * D ≤ 10000 * |b a - b a'|)
@@ -60,18 +58,123 @@ private theorem packed {D : ℤ} (S : Finset ℤ) (b : ℤ → ℤ)
     · rw [not_nonempty_iff_eq_empty.mp h, card_empty]
       exact Nat.zero_le _
 
-private def layer (D k x : ℤ) : ℝ := if 10000 * |x| < k * D then 1 else 0
+private theorem cos_cut {x y s c : ℝ} (hx : 0 ≤ x/20000) (hy : x/20000 ≤ y)
+    (hs : 0 ≤ s) (hl : s ≤ x/20000 - y^3/6) (hu : 1 - 2*s^2 ≤ c) :
+    Real.cos (x/10000) ≤ c := by
+  have ht : s ≤ Real.sin (x/20000) := by
+    refine le_trans ?_ (Real.sin_ge_sub_cube hx)
+    linarith only [hl, pow_le_pow_left₀ hx hy 3]
+  rw [show x/10000 = 2*(x/20000) by ring, Real.cos_two_mul_eq_one_sub]
+  linarith only [hu, pow_le_pow_left₀ hs ht 2]
 
-private theorem weight_eq {D : ℤ} (hD : 0 < D) (x : ℤ) :
-    weight D x = 1/100 + (38/100) * layer D 4996 x + (32/100) * layer D 3747 x +
-      (215/1000) * layer D 2498 x + (75/1000) * layer D 1249 x := by
-  unfold weight layer
-  split_ifs <;> norm_num <;> omega
+private def envelope (m : ℕ) := Real.cos (((m:ℝ)*1249) * π / 10000)
+
+private theorem cap_one : envelope (0+1) ≤ 925/1000 := by
+  norm_num [envelope]
+  exact cos_cut (x := 1249*π) (y := 1962/10000) (s := 1949/10000) (by positivity)
+    (by linarith only [Real.pi_lt_d4]) (by norm_num)
+    (by linarith only [Real.pi_gt_d6]) (by norm_num)
+
+private theorem cap_two : envelope (1+1) ≤ 71/100 := by
+  norm_num [envelope]
+  exact cos_cut (x := 2498*π) (y := 3924/10000) (s := 3823/10000) (by positivity)
+    (by linarith only [Real.pi_lt_d4]) (by norm_num)
+    (by linarith only [Real.pi_gt_d6]) (by norm_num)
+
+private theorem cap_three : envelope (2+1) ≤ 39/100 := by
+  norm_num [envelope]
+  exact cos_cut (x := 3747*π) (y := 5886/10000) (s := 5545/10000) (by positivity)
+    (by linarith only [Real.pi_lt_d4]) (by norm_num)
+    (by linarith only [Real.pi_gt_d6]) (by norm_num)
+
+private theorem cap_four : envelope (3+1) ≤ 1/100 := by
+  norm_num [envelope]
+  exact cos_cut (x := 4996*π) (y := 7848/10000) (s := 7042/10000) (by positivity)
+    (by linarith only [Real.pi_lt_d4]) (by norm_num)
+    (by linarith only [Real.pi_gt_d6]) (by norm_num)
+
+private theorem pair_weight {D p q : ℤ} (hD : 0 < D)
+    (hp : 2*|p| ≤ D) (hq : 2*|q| ≤ D)
+    {m : ℕ} (hspan : (m:ℤ)*(2498*D) ≤ 10000*q - 10000*p) :
+    weight D p + weight D q ≤ 2 * envelope m := by
+  let x := π * (p:ℝ) / (D:ℝ)
+  let y := π * (q:ℝ) / (D:ℝ)
+  have hd : 0 < (D:ℝ) := by exact_mod_cast hD
+  have centered (a : ℤ) (ha : 2*|a| ≤ D) :
+      |π * (a:ℝ) / (D:ℝ)| ≤ π/2 := by
+    have hr : 2*|(a:ℝ)| ≤ (D:ℝ) := by exact_mod_cast ha
+    rw [abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hd, div_le_iff₀ hd]
+    linarith only [mul_le_mul_of_nonneg_left hr Real.pi_pos.le]
+  have hx : |x| ≤ π/2 := centered p hp
+  have hy : |y| ≤ π/2 := centered q hq
+  have cn (u : ℝ) (hu : |u| ≤ π/2) : 0 ≤ Real.cos u := by
+    obtain ⟨hl, hh⟩ := abs_le.mp hu
+    exact Real.cos_nonneg_of_mem_Icc ⟨by linarith only [hl], hh⟩
+  have hs : (m:ℝ)*(2498*(D:ℝ)) ≤ 10000*(q:ℝ) - 10000*(p:ℝ) := by
+    exact_mod_cast hspan
+  have hlo : ((m:ℝ)*1249)*π/10000 ≤ (y-x)/2 := by
+    unfold y x
+    rw [le_div_iff₀ (by norm_num : (0:ℝ) < 2), ← sub_div, le_div_iff₀ hd]
+    linarith only [mul_le_mul_of_nonneg_left hs Real.pi_pos.le]
+  have hpos : 0 ≤ (y-x)/2 := le_trans (by positivity) hlo
+  have hu : (y-x)/2 ≤ π/2 := by
+    linarith only [(abs_le.mp hx).1, (abs_le.mp hy).2]
+  have hn : 0 ≤ Real.cos ((y-x)/2) := by
+    exact Real.cos_nonneg_of_mem_Icc ⟨by linarith only [Real.pi_pos, hpos], hu⟩
+  have hcos : Real.cos ((y-x)/2) ≤ envelope m := by
+    unfold envelope
+    exact Real.cos_le_cos_of_nonneg_of_le_pi (by positivity)
+      (by linarith only [Real.pi_pos, hu]) hlo
+  change max 0 (Real.cos x) + max 0 (Real.cos y) ≤ _
+  rw [max_eq_right (cn x hx), max_eq_right (cn y hy)]
+  calc
+    _ = Real.cos ((x+y)/2 - (y-x)/2) + Real.cos ((x+y)/2 + (y-x)/2) := by
+      rw [show (x+y)/2 - (y-x)/2 = x by ring, show (x+y)/2 + (y-x)/2 = y by ring]
+    _ = 2 * Real.cos ((x+y)/2) * Real.cos ((y-x)/2) := by
+      rw [Real.cos_sub, Real.cos_add]
+      ring
+    _ ≤ 2 * 1 * Real.cos ((y-x)/2) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left (Real.cos_le_one _) (by norm_num)) hn
+    _ ≤ _ := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hcos (by norm_num)
+
+private theorem extremes {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
+    (hc : ∀ a ∈ S, 2 * |b a| ≤ D)
+    (hs : ∀ a ∈ S, ∀ a' ∈ S, a ≠ a' → 2498 * D ≤ 10000 * |b a - b a'|)
+    (m : ℕ) (hm : S.card = m+2) :
+    ∃ T ⊆ S, T.card = m ∧
+      (∑ a ∈ S, weight D (b a)) ≤ 2 * envelope (m+1) + ∑ a ∈ T, weight D (b a) := by
+  have hn : S.Nonempty := card_pos.mp (by omega)
+  obtain ⟨a, ha, hmin⟩ := Finset.exists_min_image S b hn
+  obtain ⟨c, hc', hmax⟩ := Finset.exists_max_image S b hn
+  have hspan : ((m+1:ℕ):ℤ)*(2498*D) ≤ 10000 * b c - 10000 * b a := by
+    by_contra hlo
+    have hr : ∀ z ∈ S, 10000 * b a ≤ 10000 * b z ∧ 10000 * b z < 10000 * b c + 1 := by
+      intro z hz
+      have hl := hmin z hz
+      have hu := hmax z hz
+      constructor <;> omega
+    have hh := packed S b hs (10000 * b a) (10000 * b c + 1) hr (m+1) (by omega)
+    omega
+  have hne : c ≠ a := by
+    intro he
+    have hp : (0:ℤ) < ((m+1:ℕ):ℤ)*(2498*D) := by positivity
+    rw [he] at hspan
+    omega
+  have hca : c ∈ S.erase a := mem_erase.mpr ⟨hne, hc'⟩
+  refine ⟨(S.erase a).erase c, ?_, ?_, ?_⟩
+  · exact fun _ hz => mem_of_mem_erase (mem_of_mem_erase hz)
+  · rw [card_erase_of_mem hca, card_erase_of_mem ha]
+    omega
+  · have hpair := pair_weight hD (hc a ha) (hc c hc') hspan
+    rw [← add_sum_erase S (fun z => weight D (b z)) ha,
+      ← add_sum_erase (S.erase a) (fun z => weight D (b z)) hca, ← add_assoc]
+    exact add_le_add hpair le_rfl
 
 theorem fan_bound {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
     (hc : ∀ a ∈ S, 2 * |b a| ≤ D)
     (hs : ∀ a ∈ S, ∀ a' ∈ S, a ≠ a' → 2498 * D ≤ 10000 * |b a - b a'|) :
-    S.card ≤ 5 ∧ (∑ a ∈ S, weight D (b a)) ≤ 607/200 := by
+    S.card ≤ 5 ∧ (∑ a ∈ S, weight D (b a)) ≤ 263/100 := by
   have hc5 : S.card ≤ 5 := by
     refine packed S b hs (-(5000 * D)) (5001 * D) ?_ 5 ?_
     · intro a ha
@@ -81,37 +184,42 @@ theorem fan_bound {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
       constructor <;> omega
     · norm_num
       omega
-  have bound (k : ℤ) (n : ℕ) (hk : 2 * k = (n : ℤ) * 2498) :
-      (∑ a ∈ S, layer D k (b a)) ≤ (n : ℝ) := by
-    have hcard : (S.filter fun a => 10000 * |b a| < k * D).card ≤ n := by
-      refine packed _ b (D := D) ?_ (-(k * D)) (k * D) ?_ n ?_
-      · intro x hx y hy
-        exact hs x (mem_filter.mp hx).1 y (mem_filter.mp hy).1
-      · intro x hx
-        have hm := (mem_filter.mp hx).2
-        have hl := neg_abs_le (b x)
-        have hu := le_abs_self (b x)
-        constructor <;> omega
-      · rw [← mul_assoc, ← hk]
-        linarith
-    unfold layer
-    rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
-    exact_mod_cast hcard
   refine ⟨hc5, ?_⟩
-  have h1 := bound 1249 1 (by norm_num)
-  have h2 := bound 2498 2 (by norm_num)
-  have h3 := bound 3747 3 (by norm_num)
-  have h4 := bound 4996 4 (by norm_num)
-  have h5 : (S.card : ℝ) ≤ 5 := by exact_mod_cast hc5
-  norm_num at h1 h2 h3 h4
-  simp only [weight_eq hD, sum_add_distrib, ← mul_sum, sum_const, nsmul_eq_mul]
-  linarith only [h1, h2, h3, h4, h5]
+  have crude (T : Finset ℤ) : (∑ a ∈ T, weight D (b a)) ≤ (T.card : ℝ) := by
+    calc
+      _ ≤ ∑ _a ∈ T, (1:ℝ) := sum_le_sum (fun _ _ => weight_le_one _ _)
+      _ = _ := by simp
+  have step (T : Finset ℤ) (ht : T ⊆ S) (m : ℕ) (hm : T.card = m+2) :
+      ∃ U ⊆ S, U.card = m ∧
+        (∑ a ∈ T, weight D (b a)) ≤ 2 * envelope (m+1) + ∑ a ∈ U, weight D (b a) := by
+    obtain ⟨U, hu, hcard, hsum⟩ := extremes hD T b
+      (fun a ha => hc a (ht ha)) (fun a ha c hc' => hs a (ht ha) c (ht hc')) m hm
+    exact ⟨U, fun _ hz => ht (hu hz), hcard, hsum⟩
+  have hid : S ⊆ S := fun _ hz => hz
+  have hcase : S.card ≤ 2 ∨ S.card = 3 ∨ S.card = 4 ∨ S.card = 5 := by omega
+  rcases hcase with h|h|h|h
+  · have hu : (S.card:ℝ) ≤ 2 := by exact_mod_cast h
+    linarith only [crude S, hu]
+  · obtain ⟨T, _, ht, hw⟩ := step S hid 1 h
+    have hu := crude T
+    rw [ht, Nat.cast_one] at hu
+    linarith only [hu, hw, cap_two]
+  · obtain ⟨T, ht, ht', hw⟩ := step S hid 2 h
+    obtain ⟨U, _, hu, hw'⟩ := step T ht 0 ht'
+    have hh := crude U
+    rw [hu, Nat.cast_zero] at hh
+    linarith only [hh, hw, hw', cap_one, cap_three]
+  · obtain ⟨T, ht, ht', hw⟩ := step S hid 3 h
+    obtain ⟨U, _, hu, hw'⟩ := step T ht 1 ht'
+    have hh := crude U
+    rw [hu, Nat.cast_one] at hh
+    linarith only [hh, hw, hw', cap_two, cap_four]
 
-def cost (c : ℕ) : ℝ := if c = 1 then 607/200 else 4
+def cost (c : ℕ) : ℝ := if c = 1 then 263/100 else 4
 
 private theorem prefix_sum {g d : ℕ} (h : g ≤ d) :
     (∑ w : Word (2*d), ∏ k ∈ range g, cost (pc w k)) =
-      (4 : ℝ)^d * (1407/400)^g := by
+      (4 : ℝ)^d * (663/200)^g := by
   induction g generalizing d with
   | zero =>
     norm_num [Word, Fintype.card_fun, pow_mul]
@@ -120,7 +228,7 @@ private theorem prefix_sum {g d : ℕ} (h : g ≤ d) :
     | zero => omega
     | succ d =>
       calc
-        _ = (1407/100 : ℝ) * (∑ w : Word (2*d), ∏ k ∈ range g, cost (pc w k)) := by
+        _ = (663/50 : ℝ) * (∑ w : Word (2*d), ∏ k ∈ range g, cost (pc w k)) := by
           rw [Nat.mul_succ 2 d]
           refine (sum_pairs (2*d) (fun w : Word (2*d+2) =>
             ∏ k ∈ range (g+1), cost (pc w k))).trans ?_
@@ -130,7 +238,7 @@ private theorem prefix_sum {g d : ℕ} (h : g ≤ d) :
           simp only [prod_range_succ', pc_head, pc_tail, Bool.toNat_false, Bool.toNat_true,
             Nat.zero_add, Nat.add_zero, show (1 : ℕ) + 1 = 2 by rfl,
             show cost 0 = 4 by norm_num [cost],
-            show cost 1 = 607/200 by norm_num [cost],
+            show cost 1 = 263/100 by norm_num [cost],
             show cost 2 = 4 by norm_num [cost]]
           ring
         _ = _ := by
@@ -139,7 +247,7 @@ private theorem prefix_sum {g d : ℕ} (h : g ≤ d) :
 
 theorem suffix_sum {g d : ℕ} (h : g+1 ≤ d) :
     (∑ w : Word (2*d), ∏ k ∈ range g, cost (pc w (k+1))) =
-      (4 : ℝ)^d * (1407/400)^g := by
+      (4 : ℝ)^d * (663/200)^g := by
   cases d with
   | zero => omega
   | succ d =>

@@ -1,10 +1,8 @@
 import CollatzDeltaOne.Positive.TowardOne.Fan
 import CollatzDeltaOne.Positive.TowardOne.Short
 
-/-!
-Bound the half-chord at the four thresholds of the packing estimate.
-The cubic sine bound at half the angle suffices at all four thresholds.
--/
+/-! The exact cosine at the centered angle bounds the local damping.
+Cancel the common factor before grouping successors by reduced phase. -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.TowardOne.Fan
 open Finset CollatzUniformPrefixBound CollatzUniformPrefixBound.Carry
@@ -14,60 +12,32 @@ set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8192
 
-private theorem cos_cut {x y s c : ℝ} (hx : 0 ≤ x/20000) (hy : x/20000 ≤ y)
-    (hs : 0 ≤ s) (hl : s ≤ x/20000 - y^3/6) (hu : 1 - 2*s^2 ≤ c) :
-    Real.cos (x/10000) ≤ c := by
-  have ht : s ≤ Real.sin (x/20000) := by
-    refine le_trans ?_ (Real.sin_ge_sub_cube hx)
-    linarith only [hl, pow_le_pow_left₀ hx hy 3]
-  rw [show x/10000 = 2*(x/20000) by ring, Real.cos_two_mul_eq_one_sub]
-  linarith only [hu, pow_le_pow_left₀ hs ht 2]
-
 private theorem local_weight {h : ℕ} (b : ℤ)
     (hc : 2*|b| ≤ (3:ℤ)^(h+1)) :
     damp (h := h) (b : Res h) 1 ≤ weight ((3:ℤ)^(h+1)) b := by
   let D := (3:ℕ)^(h+1)
+  have hd : 0 < (D:ℝ) := by unfold D; positivity
   have hc' : 2*|b| ≤ (D:ℤ) := by simpa [D] using hc
-  have bound (m : ℤ) (hm : 0 ≤ (m : ℝ)) (hu : (m:ℝ) ≤ 5000)
-      (hl : m*(3:ℤ)^(h+1) ≤ 10000*|b|) :
-      damp (h := h) (b : Res h) 1 ≤ Real.cos ((m:ℝ)*π/10000) := by
-    have hh : (m:ℝ)*(D:ℝ) ≤ 10000*|(b:ℝ)| := by
-      exact_mod_cast (show m*(D:ℤ) ≤ 10000*|b| by simpa [D] using hl)
-    have hn := centered_norm b hc' (x := (m:ℝ)*π/10000) (by positivity)
-      (by linarith only [mul_le_mul_of_nonneg_right hu Real.pi_pos.le])
-      (by linarith only [mul_le_mul_of_nonneg_left hh Real.pi_pos.le])
-    rw [damp, if_pos rfl]
-    linarith only [hn]
-  unfold weight
-  split_ifs with h1 h2 h3 h4
-  · exact damp_le_one _ _
-  · refine (bound 1249 (by norm_num) (by norm_num) (le_of_not_gt h1)).trans ?_
-    push_cast
-    exact cos_cut (y := 1962/10000) (s := 1949/10000) (by positivity)
-      (by linarith only [Real.pi_lt_d4]) (by norm_num)
-      (by linarith only [Real.pi_gt_d6]) (by norm_num)
-  · refine (bound 2498 (by norm_num) (by norm_num) (le_of_not_gt h2)).trans ?_
-    push_cast
-    exact cos_cut (y := 3924/10000) (s := 3823/10000) (by positivity)
-      (by linarith only [Real.pi_lt_d4]) (by norm_num)
-      (by linarith only [Real.pi_gt_d6]) (by norm_num)
-  · refine (bound 3747 (by norm_num) (by norm_num) (le_of_not_gt h3)).trans ?_
-    push_cast
-    exact cos_cut (y := 5886/10000) (s := 5545/10000) (by positivity)
-      (by linarith only [Real.pi_lt_d4]) (by norm_num)
-      (by linarith only [Real.pi_gt_d6]) (by norm_num)
-  · refine (bound 4996 (by norm_num) (by norm_num) (le_of_not_gt h4)).trans ?_
-    push_cast
-    exact cos_cut (y := 7848/10000) (s := 7042/10000) (by positivity)
-      (by linarith only [Real.pi_lt_d4]) (by norm_num)
-      (by linarith only [Real.pi_gt_d6]) (by norm_num)
+  have hb : 2*|(b:ℝ)| ≤ (D:ℝ) := by exact_mod_cast hc'
+  have hn := centered_norm b hc' (x := π * |(b:ℝ)| / (D:ℝ)) (by positivity)
+    (by
+      rw [div_le_iff₀ hd]
+      linarith only [mul_le_mul_of_nonneg_left hb Real.pi_pos.le])
+    (by rw [div_mul_cancel₀ _ hd.ne'])
+  have he : |π * (b:ℝ) / (D:ℝ)| = π * |(b:ℝ)| / (D:ℝ) := by
+    rw [abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos hd]
+  rw [← he, Real.cos_abs] at hn
+  have he' : (((3:ℤ)^(h+1)):ℝ) = (D:ℝ) := by simp [D]
+  rw [damp, if_pos rfl, weight, he']
+  refine le_trans ?_ (le_max_right _ _)
+  linarith only [hn]
 
 private theorem scale_weight {x y d : ℤ} (hy : 0 < y) :
     weight (y*d) (y*x) = weight d x := by
+  have hy' : 0 < (y:ℝ) := by exact_mod_cast hy
   unfold weight
-  rw [abs_mul, abs_of_pos hy, mul_left_comm (10000:ℤ), mul_left_comm (1249:ℤ),
-    mul_left_comm (2498:ℤ), mul_left_comm (3747:ℤ), mul_left_comm (4996:ℤ)]
-  simp only [mul_lt_mul_iff_right₀ hy]
+  push_cast
+  rw [mul_left_comm π (y:ℝ) (x:ℝ), mul_div_mul_left _ _ hy'.ne']
 
 theorem damp_weight {i h j : ℕ} (z : Res h) (hij : i+j=h) (t : ℕ)
     {n : ℕ} (w : Word (2*n)) (k : ℕ) :

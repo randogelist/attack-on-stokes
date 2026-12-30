@@ -1,10 +1,4 @@
-import CollatzDeltaOne.Positive.TowardOne.Separation
-import CollatzDeltaOne.Positive.TowardOne.Product
-import CollatzDeltaOne.Positive.TowardOne.Origins
-import CollatzDeltaOne.Positive.TowardOne.Chord
-import CollatzDeltaOne.Positive.TowardOne.Average
-import CollatzDeltaOne.Positive.TowardOne.Fan
-import CollatzDeltaOne.Positive.TowardOne.Fast
+import CollatzDeltaOne.Positive.TowardOne.Contraction
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
@@ -560,6 +554,68 @@ theorem median_gain :
 #print axioms Median.median_survival
 #print axioms Fan.suffix_sum
 #print axioms median_gain
+
+/-! Average over separated successors at every level of a shorter window. -/
+
+private theorem shorter_median {d e : ℕ} (h : d < e) :
+    floorAt (Median.rank (100 * 2^e)) < floorAt (Median.rank (100 * 2^d)) := by
+  have hh : (2:ℕ)^d < 2^e := pow_lt_pow_right₀ (by decide) h
+  have hq : Median.rank (100 * 2^d) - 1 < Median.rank (100 * 2^e) - 1 := by
+    unfold Median.rank
+    omega
+  have hp := Nat.mul_lt_mul_of_pos_left
+    (pow_lt_pow_right₀ (by decide : 1 < (3:ℕ)) hq) (by decide : 0 < (2:ℕ))
+  unfold floorAt
+  apply div_lt_div_of_pos_right _ drift_pos
+  exact one_div_lt_one_div_of_lt (by positivity)
+    (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
+
+def fanRank : ℕ := Median.rank (100 * 2^901)
+
+theorem fan_gain :
+    floorAt medianRank < floorAt fanRank ∧
+    ∃ δ : ℝ, floorAt fanRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := Average.histogram (R := 2^504)
+    (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) Fan.attenuation
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  exact ⟨shorter_median (by decide : (901:ℕ) < 3681),
+    Average.close (five_hundred 901 (by decide)) ha hb he hg
+      (Average.convert_cost 504 901 (by decide) (by decide) (by decide))⟩
+
+theorem fan_limit :
+    ∃ δ : ℝ, 1 / (divisor fanRank : ℝ) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨_,δ,hd,hu,ht⟩ := fan_gain
+  exact ⟨δ, (strict_floor fanRank).trans_le hd, hu, ht⟩
+
+private theorem fan_decimal_bits (m n : ℕ) (hm : 93*9+64 = m) (hn : 28*9+21 = n) :
+    25*(2:ℕ)^m ≤ 10^n := by
+  subst m
+  subst n
+  rw [pow_add (2:ℕ) (93*9),pow_add (10:ℕ) (28*9),pow_mul (2:ℕ) 93,
+    pow_mul (10:ℕ) 28,mul_left_comm 25]
+  exact Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (by decide)
+
+private theorem half_digits {a b : ℕ} (h : 25*a ≤ b) :
+    Median.rank (100*a) ≤ 2*b := by
+  unfold Median.rank
+  omega
+
+theorem fan_decimal :
+    ∃ δ : ℝ, decimalBound 273 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 273 fanRank
+    (half_digits (fan_decimal_bits 901 273 (by decide) (by decide))) fan_gain.2
+
+#print axioms Fan.fan_bound
+#print axioms Fan.separate
+#print axioms Fan.middle
+#print axioms Fan.branches
+#print axioms Fan.attenuation
+#print axioms fan_gain
+#print axioms fan_limit
+#print axioms fan_decimal
 
 end CollatzDeltaOne.Positive.TowardOne
 end
