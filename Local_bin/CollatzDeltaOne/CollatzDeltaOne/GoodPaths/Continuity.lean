@@ -30,12 +30,13 @@ theorem per_W (t : ℕ) : Per t (W t) := by
     have e : W (t+1) = op 1 (W t) := by
       unfold W
       rw [Nat.add_comm t 1, op_add]
-    rw [e, op_one _ (by omega), op_one _ hn, pow_succ]
+    have hp : 0 < n + 3^(t+1) := hn.trans_le (Nat.le_add_right _ _)
+    rw [e, op_one _ hp, op_one _ hn, pow_succ]
     have he : 2 * (n + 3^t*3) = 2*n + 6*3^t := by omega
     rw [he, ih.mul_shift _ 6 (by omega)]
     by_cases h : n%3 = 2
     · have h' : (n+3^t*3)%3 = 2 := by omega
-      have ho : (2*(n+3^t*3)-1)/3 = (2*n-1)/3 + 2*3^t := by omega
+      have ho : (2*n+6*3^t-1)/3 = (2*n-1)/3 + 2*3^t := by omega
       rw [if_pos h', if_pos h, ho, ih.mul_shift _ 2 (by omega)]
     · rw [if_neg (show (n+3^t*3)%3 ≠ 2 by omega), if_neg h]
 
@@ -53,8 +54,7 @@ theorem D_loss (t y : ℕ) : D t y + loss 0 t y = W t y := by
   rw [sum_filter, ← sum_add_distrib]
   refine sum_congr rfl ?_
   intro n _
-  rw [he]
-  by_cases h : Good t n <;> simp [h]
+  by_cases h : Good t n <;> simp [he n, h]
 
 theorem per_D {t : ℕ} (h : Per t (loss 0 t)) : Per t (D t) := by
   intro n hn

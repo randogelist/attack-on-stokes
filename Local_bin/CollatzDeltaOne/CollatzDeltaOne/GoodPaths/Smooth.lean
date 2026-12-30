@@ -108,7 +108,9 @@ private theorem onePeriod {q : ℕ} {f : ℕ → ℝ} (hf : Per q f)
         _ = _ := by
           rw [sum_range_succ']
           have hi (i : ℕ) : b+1+(i+1) = b+1+1+i := by omega
-          simp only [Nat.add_zero, hi]
+          rw [Nat.add_zero]
+          apply congrArg (fun x : ℝ => x + f (b+1))
+          exact sum_congr rfl fun i _ => congrArg f (hi i)
     exact (add_right_cancel step).symm.trans ih
 
 private theorem periods {q : ℕ} {f : ℕ → ℝ} (hf : Per q f)
