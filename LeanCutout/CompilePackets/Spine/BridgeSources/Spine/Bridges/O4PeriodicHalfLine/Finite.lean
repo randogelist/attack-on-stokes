@@ -1,5 +1,6 @@
 import Spine.Bridges.O4PeriodicHalfLine.Windows
 import Spine.Bridges.O4PeriodicHalfLine.History
+import Spine.Bridges.O4PeriodicHalfLine.Transport
 import Spine.Bridges.CriticalDuhamel
 import Spine.Bridges.StokesRestriction
 
@@ -53,7 +54,8 @@ theorem middle_restrict {S T ν : ℝ} (hS : 0 < S) (ht : S ≤ T) (hν : 0 < ν
     GraphData.mid (model q) (b:=false) (hT:=hS) (hν:=hν) (cut q ht x)
       =ᵐ[volume.restrict (Icc 0 S)]
     GraphData.mid (model q) (b:=false) (hT:=hS.trans_le ht) (hν:=hν) x :=
-  Windows.middle_restrict (model q) hS ht hν x (cut q ht x) rfl (cut_ae q ht x)
+  Windows.middle_restrict (model q) hS ht hν x (cut q ht x)
+    (Windows.cut_fst (V q) ht x) (cut_ae q ht x)
 
 abbrev ctx {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) :=
   CriticalDuhamel.Periodic.domain q true hT hν
@@ -84,21 +86,20 @@ theorem cut_duhamel {S T ν : ℝ} (hS : 0 < S) (ht : S ≤ T) (hν : 0 < ν)
     cut q ht ((ctx q (hS.trans_le ht) hν).duhamel u v) =
       (ctx q hS hν).duhamel (cut q ht u) (cut q ht v) := by
   let hT := hS.trans_le ht
-  apply WithLp.ofLp_injective 2
-  apply Prod.ext
-  · change ((ctx q hT hν).duhamel u v).fst =
-      ((ctx q hS hν).duhamel (cut q ht u) (cut q ht v)).fst
-    exact (window_zero q hT hν u v).trans (window_zero q hS hν (cut q ht u) (cut q ht v)).symm
-  · apply Lp.ext
-    filter_upwards [cut_ae q ht ((ctx q hT hν).duhamel u v),
-      (window_force_ae q hT hν u v).filter_mono (ae_mono (Windows.window_le ht)),
-      window_force_ae q hS hν (cut q ht u) (cut q ht v),
-      middle_restrict q hS ht hν u,middle_restrict q hS ht hν v]
-      with r hc hl hs hu hv
-    exact hc.trans (hl.trans ((congrArg (fun z : V q => (-NormalizedResponse.scale ν) • z)
-      (congrArg₂ (fun x y => CriticalDuhamel.Periodic.convection q true x y) hu.symm hv.symm)).trans hs.symm))
+  let a := (ctx q hT hν).duhamel u v
+  let b := (ctx q hS hν).duhamel (cut q ht u) (cut q ht v)
+  refine Windows.data_ext (x := cut q ht a) (y := b) ?_ ?_
+  · exact (Windows.cut_fst (V q) ht a).trans ((window_zero q hT hν u v).trans
+      (window_zero q hS hν (cut q ht u) (cut q ht v)).symm)
+  · have hl := (window_force_ae q hT hν u v).filter_mono (ae_mono (Windows.window_le ht))
+    have hs := window_force_ae q hS hν (cut q ht u) (cut q ht v)
+    have hmid := (middle_restrict q hS ht hν u).comp₂
+      (fun x y : V q => (-NormalizedResponse.scale ν) •
+        CriticalDuhamel.Periodic.convection q true x y)
+      (middle_restrict q hS ht hν v)
+    exact (cut_ae q ht a).trans (hl.trans (hmid.symm.trans hs.symm))
 
-private theorem linear_eq {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (u v : Window q T) :
+theorem window_linear_eq {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν) (u v : Window q T) :
     (ctx q hT hν).linear u v = v - (2 : ℝ) • (ctx q hT hν).duhamel u v :=
   (CriticalDuhamel.Periodic.native_conclusion q true hT hν).2.2.1.1 u v
 
@@ -108,13 +109,10 @@ theorem cut_linear {S T ν : ℝ} (hS : 0 < S) (ht : S ≤ T) (hν : 0 < ν)
       (ctx q hS hν).linear (cut q ht u) (cut q ht v) := by
   let c := cut q ht
   let d := (ctx q (hS.trans_le ht) hν).duhamel u v
-  calc
-    _ = c (v - (2 : ℝ) • d) :=
-      congrArg c (linear_eq q (hS.trans_le ht) hν u v)
-    _ = c v - (2 : ℝ) • c d := by rw [map_sub c, map_smul c]
-    _ = c v - (2 : ℝ) • (ctx q hS hν).duhamel (c u) (c v) :=
-      congrArg (fun z : Window q S => c v - (2 : ℝ) • z) (cut_duhamel q hS ht hν u v)
-    _ = _ := (linear_eq q hS hν (c u) (c v)).symm
+  have hd := Windows.map_sub_two c v d ((ctx q hS hν).duhamel (c u) (c v))
+    (cut_duhamel q hS ht hν u v)
+  exact (congrArg c (window_linear_eq q (hS.trans_le ht) hν u v)).trans
+    (hd.trans (window_linear_eq q hS hν (c u) (c v)).symm)
 
 theorem window_inverse_laws {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
     (u e : Window q T) :

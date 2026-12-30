@@ -46,12 +46,10 @@ theorem GGH_PERIODIC_HALF_LINE_RESPONSE
   have hb (n : ℕ) : ‖w n‖ ≤ |gain q ν ‖u‖| * ‖e‖ := by
     let R := (ctx q (horizon_pos n) hν).inverse (restriction q (horizon n) u)
     have hR : ‖R‖ ≤ gain q ν ‖u‖ :=
-      inverse_bound q (horizon_pos n) hν (norm_nonneg u) _ (restriction_bound q _ u)
-    calc
-      ‖w n‖ ≤ ‖R‖ * ‖restriction q (horizon n) e‖ := R.le_opNorm _
-      _ ≤ |gain q ν ‖u‖| * ‖e‖ :=
-        mul_le_mul (hR.trans (le_abs_self _)) (restriction_bound q _ e)
-          (norm_nonneg _) (abs_nonneg _)
+      inverse_bound q (horizon_pos n) hν (norm_nonneg u)
+        (restriction q (horizon n) u) (restriction_bound q (horizon n) u)
+    exact R.le_of_opNorm_le_of_le (hR.trans (le_abs_self (gain q ν ‖u‖)))
+      (restriction_bound q (horizon n) e)
   exact glueWindows q w hc hb
 
 /-- Bounded, real-linear half-line inverse response, constructed from
