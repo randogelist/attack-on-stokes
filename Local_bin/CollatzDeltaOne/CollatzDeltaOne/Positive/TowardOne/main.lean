@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.TowardOne.Short
+import CollatzDeltaOne.Positive.TowardOne.Fast
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
@@ -464,6 +464,57 @@ theorem window_decimal :
 #print axioms window_limit
 #print axioms window_tower
 #print axioms window_decimal
+
+/-! Earlier exposure and a sixth of the remaining odd count in reserve. -/
+
+def earlyWindowRank : ℕ := digits (100 * 2^4417)
+
+theorem early_window_gain :
+    floorAt (digits (100 * 2^7069)) < floorAt earlyWindowRank ∧
+    ∃ δ : ℝ, floorAt earlyWindowRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := Early.fast_histogram
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 7 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  have hd := five_hundred 4417 (by decide)
+  refine ⟨smaller (by decide : (4417:ℕ) < 7069), ?_⟩
+  exact Early.from_fifth (D := 2^4417) (q := earlyWindowRank)
+    (fun {_ _} h => good_congr (t := 100 * 2^4417) h) hd ha hb he hg Early.fifth_budget
+
+theorem early_window_limit :
+    ∃ δ : ℝ, 1 / (divisor earlyWindowRank : ℝ) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨_,δ,hd,hu,ht⟩ := early_window_gain
+  exact ⟨δ, (strict_floor earlyWindowRank).trans_le hd, hu, ht⟩
+
+theorem early_window_tower :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^4424 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,ht⟩ := early_window_limit
+  have h := round_index 4417 4424 (by decide) (by decide)
+  exact ⟨δ, h.trans_lt hl, hu, ht⟩
+
+private theorem early_decimal_bits (m n : ℕ) (hm : 93*47+46 = m) (hn : 28*47+16 = n) :
+    31*(2:ℕ)^m ≤ 10^n := by
+  subst m
+  subst n
+  rw [pow_add (2:ℕ) (93*47),pow_add (10:ℕ) (28*47),pow_mul (2:ℕ) 93,
+    pow_mul (10:ℕ) 28,mul_left_comm 31]
+  exact Nat.mul_le_mul (Nat.pow_le_pow_left (by decide) _) (by decide)
+
+theorem early_window_decimal :
+    ∃ δ : ℝ, decimalBound 1332 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  decimal_of_digits 1332 earlyWindowRank
+    (window_digits (early_decimal_bits 4417 1332 (by decide) (by decide))
+      (digit_minimum 4417 (by decide)))
+    early_window_gain.2
+
+#print axioms Early.irregular_card
+#print axioms Early.fast_attenuation
+#print axioms Early.fast_histogram
+#print axioms early_window_gain
+#print axioms early_window_limit
+#print axioms early_window_tower
+#print axioms early_window_decimal
 
 end CollatzDeltaOne.Positive.TowardOne
 end
