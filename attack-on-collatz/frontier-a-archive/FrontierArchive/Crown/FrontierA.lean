@@ -8,7 +8,7 @@ transport with ordinary counting is made.
 -/
 
 open Filter
-open scoped Topology
+open scoped Topology ENNReal
 
 namespace CollatzHalfHeight
 
@@ -28,7 +28,7 @@ theorem FRONTIER_A_ZERO_CONDITIONAL
       Filter.liminf (fun j => ⨆ k, a k j) atTop
           ≤ ⨆ k, Filter.liminf (a k) atTop := hFrontier
       _ = 0 := by simp [hFixed]
-  · exact zero_le _
+  · exact bot_le
 
 /-- Arbitrarily late values are arbitrarily small. -/
 def LowerNull (f : ℕ → ℝ) : Prop :=
@@ -167,11 +167,11 @@ def diagonalArray (k j : ℕ) : ℝ := if j ≤ k then 1 else 0
 
 theorem diagonalArray_fixed_tendsto (k : ℕ) :
     Tendsto (diagonalArray k) atTop (𝓝 0) := by
-  have hEventually : ∀ᶠ j in atTop, diagonalArray k j = (0 : ℝ) := by
+  have hEventually : (fun _ : ℕ => (0 : ℝ)) =ᶠ[atTop] diagonalArray k := by
     filter_upwards [eventually_ge_atTop (k + 1)] with j hj
     have hNot : ¬ j ≤ k := by omega
     simp [diagonalArray, hNot]
-  exact tendsto_const_nhds.congr' hEventually.symm
+  exact tendsto_const_nhds.congr' hEventually
 
 theorem diagonalArray_exhausts_one (j : ℕ) :
     ∃ k, diagonalArray k j = 1 := by

@@ -183,9 +183,10 @@ theorem cemeteryTerm_le_weight (k i : Nat) :
 theorem cemeteryTerm_monotone (i : Nat) : Monotone (fun k => cemeteryTerm k i) := by
   classical
   intro k l hkl
+  change cemeteryTerm k i ≤ cemeteryTerm l i
   by_cases hk : qIter k (some (i + 1, 0)) = none
   · have hl := qIter_none_mono hkl (some (i + 1, 0)) hk
-    simp only [cemeteryTerm, hk, hl, if_true]
+    simp [cemeteryTerm, hk, hl]
   · have ht : cemeteryTerm k i = 0 := by simp only [cemeteryTerm, hk, if_false]
     rw [ht]
     exact cemeteryTerm_nonnegative l i

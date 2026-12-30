@@ -26,6 +26,7 @@ theorem delayedMass_le_one (k X : Nat) : delayedMass k X ≤ 1 := by
 theorem delayedMass_monotone (X : Nat) :
     Monotone (fun k => delayedMass k X) := by
   intro k l hkl
+  change delayedMass k X ≤ delayedMass l X
   by_cases hX : X ≤ k
   · have hXl : X ≤ l := le_trans hX hkl
     simp [delayedMass, hX, hXl]

@@ -26,11 +26,21 @@ theorem oddTimes_not_mem (n d : ℕ) : d ∉ oddTimes n d := by
 
 theorem oddTimes_succ_even {n d : ℕ} (h : iter d n % 2 = 0) :
     oddTimes n (d + 1) = oddTimes n d := by
-  simp [oddTimes, Finset.range_succ, h]
+  ext i
+  simp only [oddTimes, Finset.mem_filter, Finset.mem_range]
+  by_cases hi : i = d
+  · subst i
+    simp [h]
+  · rw [show i < d + 1 ↔ i < d by omega]
 
 theorem oddTimes_succ_odd {n d : ℕ} (h : iter d n % 2 ≠ 0) :
     oddTimes n (d + 1) = insert d (oddTimes n d) := by
-  simp [oddTimes, Finset.range_succ, h]
+  ext i
+  simp only [oddTimes, Finset.mem_insert, Finset.mem_filter, Finset.mem_range]
+  by_cases hi : i = d
+  · subst i
+    exact ⟨fun _ => Or.inl rfl, fun _ => ⟨Nat.lt_succ_self d, h⟩⟩
+  · simp only [hi, false_or, show i < d + 1 ↔ i < d by omega]
 
 theorem oddCount_succ_even {n d : ℕ} (h : iter d n % 2 = 0) :
     oddCount n (d + 1) = oddCount n d := by

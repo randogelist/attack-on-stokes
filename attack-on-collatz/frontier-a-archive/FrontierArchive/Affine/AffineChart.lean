@@ -91,8 +91,9 @@ theorem linStep_sound {L L' : Lin} (h : linStep L = some L') (k : Nat) :
       have haEq : a = 2 * aa := by dsimp [aa]; omega
       have hbEq : b = 2 * bb + 1 := by dsimp [bb]; omega
       have hL : L' = ⟨6 * aa, 6 * bb + 4⟩ := by
-        simpa [linStep, ha, hb, haEq, hbEq, aa, bb, Nat.mul_add, Nat.mul_comm,
-          Nat.mul_left_comm, Nat.mul_assoc, Nat.add_assoc] using h.symm
+        have hStep : L' = ⟨3 * a, 3 * b + 1⟩ := by
+          simpa [linStep, ha, hb] using h.symm
+        exact hStep.trans (congrArg₂ Lin.mk (by omega) (by omega))
       subst L'
       rw [haEq, hbEq]
       exact chart_C_odd_affine aa bb k
@@ -255,14 +256,10 @@ theorem chartCheck_cell_sound {d : Nat} (W : FixedChart d)
 /-- Period reduction needed to select the top mod-768 chart row. -/
 theorem reduced34_mod_reduced {m : Nat} (h : Reduced34 m) :
     Reduced34 (m % 768) := by
-  rcases h with ⟨hroot, hclosed⟩
-  constructor
-  · unfold Rooted384 at hroot ⊢
-    omega
-  · intro hc
-    apply hclosed
-    unfold CollatzResidualDyadic.Closed256 at hc ⊢
-    omega
+  have h384 : m % 768 % 384 = m % 384 := by omega
+  have h256 : m % 768 % 256 = m % 256 := by omega
+  simpa only [Reduced34, Rooted384, CollatzResidualDyadic.Closed256,
+    h384, h256] using h
 
 theorem reduced34_implies_explicit_mod {m : Nat} (h : Reduced34 m) :
     Reduced34Explicit (m % 768) := by
@@ -276,12 +273,7 @@ theorem checkedChart_implies_reducedLeastQM28 {d : Nat}
     (W : FixedChart d) (hW : chartCheck W = true) :
     ReducedLeastQM28 := by
   intro m hm hred
-  have hpow : 0 < 2 ^ d := by
-    induction d with
-    | zero => decide
-    | succ d ih =>
-        rw [Nat.pow_succ]
-        omega
+  have hpow : 0 < 2 ^ d := Nat.pow_pos (by decide)
   let r : Fin 768 := ⟨m % 768, Nat.mod_lt m (by decide)⟩
   let s : Fin (2 ^ d) :=
     ⟨(m / 768) % (2 ^ d), Nat.mod_lt (m / 768) hpow⟩

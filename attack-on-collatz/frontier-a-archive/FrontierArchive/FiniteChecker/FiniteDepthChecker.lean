@@ -122,12 +122,12 @@ instance cellWitnessValidDecidable (r d s : Nat) (w : CellWitness) :
   cases w with
   | descent u =>
       cases h : affineIter? u (sourceState r d s) with
-      | none => simp [CellWitness.Valid, h]
-      | some y => simp [CellWitness.Valid, h]; infer_instance
+      | none => simp only [CellWitness.Valid, h]; infer_instance
+      | some y => simp only [CellWitness.Valid, h]; infer_instance
   | rail u qrail a b =>
       cases h : affineIter? u (sourceState r d s) with
-      | none => simp [CellWitness.Valid, h]
-      | some y => simp [CellWitness.Valid, h]; infer_instance
+      | none => simp only [CellWitness.Valid, h]; infer_instance
+      | some y => simp only [CellWitness.Valid, h]; infer_instance
 
 /-- A valid finite cell datum implies the already-kernelized mixed-cell
     semantic closure. -/
@@ -144,7 +144,7 @@ theorem cellWitness_sound {r d s : Nat} {w : CellWitness}
           rcases hw with ⟨hu, hA, hB⟩
           left
           refine ⟨u, ?_⟩
-          apply affine_descent_closes_cell
+          apply affine_descent_closes_cell (A := y.slope) (B := y.bias)
           · intro j
             have hsem := affineIter_sound u (sourceState r d s) y hy j
             rw [sourceState_semantics] at hsem
@@ -160,7 +160,7 @@ theorem cellWitness_sound {r d s : Nat} {w : CellWitness}
           rw [hy] at hw
           rcases hw with ⟨hA, hB, hSlope, hBias⟩
           right
-          apply affine_rail_closes_cell qrail
+          apply affine_rail_closes_cell (u := u) (a := a) (b := b) qrail
           · intro j
             have hsem := affineIter_sound u (sourceState r d s) y hy j
             rw [sourceState_semantics] at hsem
@@ -210,8 +210,9 @@ theorem checkedWitness_gives_cover {d : Nat} (W : FiniteDepthWitness d)
 /-- Reduced34 is periodic with period 768. -/
 theorem reduced34_add_period (q r : Nat) :
     Reduced34 (768 * q + r) ↔ Reduced34 r := by
-  unfold Reduced34 Rooted384 CollatzResidualDyadic.Closed256
-  omega
+  have h384 : (768 * q + r) % 384 = r % 384 := by omega
+  have h256 : (768 * q + r) % 256 = r % 256 := by omega
+  simp only [Reduced34, Rooted384, CollatzResidualDyadic.Closed256, h384, h256]
 
 /-- The global reduced carrier therefore gives one of the explicit 34 residues. -/
 theorem reduced34_residue_explicit {m : Nat} (hm : Reduced34 m) :
