@@ -31,7 +31,15 @@ theorem few_norms {i M n h t j : ℕ} {z : Res h}
       (by rw [sum_pc,ones_eq_wt]; exact hw w hmem) hu
   · intro w hmem
     refine (red_large z hij t (pc w) n).trans ?_
-    simpa only [pairPhase, sum_pc, lowCount, phaseAt] using (hs w hmem).le
+    -- Compare membership propositions, avoiding equality of the two
+    -- DecidablePred instances used to build the filtered finsets.
+    refine le_trans ?_ (hs w hmem).le
+    unfold lowCount
+    apply Finset.card_le_card
+    intro k hk
+    obtain ⟨hk, hnorm⟩ := Finset.mem_filter.mp hk
+    refine Finset.mem_filter.mpr ⟨hk, ?_⟩
+    simpa only [pairPhase, sum_pc, phaseAt] using hnorm
 
 theorem attenuation (k : ℕ) :
     ∃ R : ℕ, 1 ≤ R ∧ ∀ i n h : ℕ, R ≤ i → n = 9*i/10 →
