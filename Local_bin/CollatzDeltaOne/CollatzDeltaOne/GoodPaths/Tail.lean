@@ -25,7 +25,9 @@ private theorem two_cuts (m l y : ℕ) (h : 64*(l+(l+1)) ≤ m) :
   have hb := above_cut m l (l+1) y
   rw [← Nat.add_assoc (m+l) l 1] at hb
   have hc := (abs_le.mp (cut_jump (m+l) l y)).1
-  have hd := smooth (t := m+l) (q := l+1) (by omega)
+  have hs : 64*(l+1) ≤ m+l :=
+    (Nat.mul_le_mul_left 64 (Nat.le_add_left _ _)).trans (h.trans (Nat.le_add_right _ _))
+  have hd := smooth (t := m+l) (q := l+1) hs
     (jump l) (per_jump l) (fun n _ => abs_nonneg _) y
   rw [Nat.cast_add] at hd
   have he := smooth h _ (per_loss l (l+(l+1))) (fun n _ => loss_nonneg _ _ n) y
@@ -34,15 +36,15 @@ private theorem two_cuts (m l y : ℕ) (h : 64*(l+(l+1)) ≤ m) :
 private theorem clear_scale {x z u v l a b : ℝ}
     (hx : 1 ≤ x) (hz : 1 ≤ z) (hl : 1 ≤ l)
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hux : u ≤ x) (hvx : v ≤ x)
-    (hxz : x ≤ z) (hzl : z ≤ 1024*l) (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    (u^2 * a + v^2 * b) * (x*z) ≤ 1024^4 * (l^9*a + l^9*b) := by
+    (hxz : x ≤ z) (hzl : z ≤ 325*l) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    (u^2 * a + v^2 * b) * (x*z) ≤ 325^4 * (l^9*a + l^9*b) := by
   have hl0 : 0 ≤ l := zero_le_one.trans hl
   have hx0 : 0 ≤ x := zero_le_one.trans hx
   have hz0 : 0 ≤ z := zero_le_one.trans hz
-  have h4 : z^4 ≤ (1024:ℝ)^4*l^9 := by
+  have h4 : z^4 ≤ (325:ℝ)^4*l^9 := by
     refine le_trans (pow_le_pow_left₀ hz0 hzl 4) ?_
     rw [mul_pow]
-    exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hl (by decide : 4 ≤ 9)) (by norm_num)
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hl (by decide : 4 ≤ 9)) (by positivity)
   calc
     _ ≤ (z^2*a + z^2*b)*(z*z) := by
       exact mul_le_mul (add_le_add
@@ -50,24 +52,38 @@ private theorem clear_scale {x z u v l a b : ℝ}
         (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hv (hvx.trans hxz) 2) hb))
         (mul_le_mul_of_nonneg_right hxz hz0) (by positivity) (by positivity)
     _ = z^4*(a+b) := by ring
-    _ ≤ 1024^4*l^9*(a+b) := mul_le_mul_of_nonneg_right h4 (add_nonneg ha hb)
-    _ = _ := by ring
+    _ ≤ 325^4*l^9*(a+b) := mul_le_mul_of_nonneg_right h4 (add_nonneg ha hb)
+    _ = _ := by rw [← mul_add, mul_assoc]
 
 private theorem avg_nn {f : ℕ → ℝ} (q : ℕ) (hf : ∀ n : ℕ, 0 ≤ f n) :
     0 ≤ avg q f :=
   div_nonneg (sum_nonneg fun n _ => hf n) (by positivity : 0 ≤ (3:ℝ)^q)
 
+/-- Keep the coefficient abstract during denominator clearing. -/
+private theorem split_cost (E t : ℝ) (ht : 0 ≤ t) :
+    E / ((t+1)*(t+2)) = E / (t+1) - E / (t+2) := by
+  field_simp <;> ring
+
+/-- At the largest admissible cut, t+2 ≤ 325*l even for l=1.
+The second inequality gives exactly the hypothesis used by two_cuts. -/
+private theorem cut_bounds (t : ℕ) (ht : 256 ≤ t) :
+    let l := (t-64)/130
+    let m := t-l-l
+    1 ≤ l ∧ 64*(l+(l+1)) ≤ m ∧ m+l+l = t ∧ t+2 ≤ 325*l := by
+  dsimp only
+  omega
+
 theorem one_sided : ∃ E : ℝ, 0 ≤ E ∧ ∀ t : ℕ, 256 ≤ t → ∀ y : ℕ,
     D t y - D (t+1) y ≤ E / ((t:ℝ)+1) - E / ((t:ℝ)+2) := by
   obtain ⟨C,hC,hj⟩ := jump_decay
   obtain ⟨B,hB,hr⟩ := rate_cost
-  refine ⟨1024^4*(C+B),by positivity,?_⟩
+  refine ⟨325^4*(C+B),by positivity,?_⟩
   intro t ht y
-  let l := t/256
+  let l := (t-64)/130
   let m := t-l-l
-  have hl : 1 ≤ l := by dsimp [l]; omega
-  have he : m+l+l = t := by dsimp [m,l]; omega
-  have hm : 64*(l+(l+1)) ≤ m := by dsimp [m,l]; omega
+  have cuts : 1 ≤ l ∧ 64*(l+(l+1)) ≤ m ∧ m+l+l = t ∧ t+2 ≤ 325*l :=
+    cut_bounds t ht
+  obtain ⟨hl,hm,he,hzNat⟩ := cuts
   have h := two_cuts m l y hm
   rw [he] at h
   refine h.trans ?_
@@ -77,22 +93,29 @@ theorem one_sided : ∃ E : ℝ, 0 ≤ E ∧ ∀ t : ℕ, 256 ≤ t → ∀ y : 
   have hb : 0 ≤ b := avg_nn _ (loss_nonneg _ _)
   have ht' : (m:ℝ)+l+l = t := by exact_mod_cast he
   have hrl : (1:ℝ) ≤ l := by exact_mod_cast hl
-  have hz : (t:ℝ)+2 ≤ 1024*(l:ℝ) := by
-    exact_mod_cast (show t+2 ≤ 1024*l by dsimp [l]; omega)
+  have hz : (t:ℝ)+2 ≤ 325*(l:ℝ) := by
+    exact_mod_cast hzNat
   have hm0 : 0 ≤ (m : ℝ) := Nat.cast_nonneg _
   have ht0 : 0 ≤ (t : ℝ) := Nat.cast_nonneg _
+  have hxt : (1:ℝ) ≤ (t:ℝ)+1 := le_add_of_nonneg_left ht0
+  have hxz : (t:ℝ)+1 ≤ (t:ℝ)+2 :=
+    add_le_add (le_refl (t:ℝ)) (by norm_num : (1:ℝ) ≤ 2)
+  have hmt : (m:ℝ)+l ≤ (t:ℝ) := by
+    rw [← ht']
+    exact le_add_of_nonneg_right (Nat.cast_nonneg l)
+  have hmt' : (m:ℝ) ≤ (t:ℝ) := le_trans
+    (le_add_of_nonneg_right (Nat.cast_nonneg l)) hmt
   have hs := clear_scale (x := (t:ℝ)+1) (z := (t:ℝ)+2)
-    (u := (m:ℝ)+l+1) (v := (m:ℝ)+1) (by linarith) (by linarith) hrl
-    (by positivity) (by positivity) (by linarith) (by linarith) (by linarith)
-    hz ha hb
+    (u := (m:ℝ)+l+1) (v := (m:ℝ)+1) hxt (hxt.trans hxz) hrl
+    (by positivity) (by positivity) (add_le_add hmt le_rfl)
+    (add_le_add hmt' le_rfl) hxz hz ha hb
   have hs' : (l:ℝ)^9 * b ≤ B :=
-    (mul_le_mul_of_nonneg_left (mean_loss (l := l) (t := l+(l+1)) (by omega))
+    (mul_le_mul_of_nonneg_left (mean_loss (l := l) (t := l+(l+1)) (Nat.le_add_right _ _))
       (by positivity : 0 ≤ (l:ℝ)^9)).trans (hr l)
   have hi := hs.trans (mul_le_mul_of_nonneg_left (add_le_add (hj l hl) hs')
-    (by norm_num : (0:ℝ) ≤ 1024^4))
-  refine le_trans ((le_div_iff₀ (by positivity : 0 < ((t:ℝ)+1)*((t:ℝ)+2))).mpr hi) (le_of_eq ?_)
-  field_simp
-  <;> ring
+    (by positivity : (0:ℝ) ≤ 325^4))
+  exact le_trans ((le_div_iff₀ (by positivity : 0 < ((t:ℝ)+1)*((t:ℝ)+2))).mpr hi)
+    (le_of_eq (split_cost _ _ ht0))
 
 private theorem average_witness (t : ℕ) :
     ∃ a : ℕ, 0 < a ∧ 1/7 ≤ D t a := by
@@ -132,7 +155,7 @@ theorem common_cell :
   obtain ⟨E,hE,h⟩ := one_sided
   obtain ⟨N,hN⟩ := exists_nat_ge (14*E)
   let t := N+256
-  have ht : 256 ≤ t := by dsimp [t]; omega
+  have ht : 256 ≤ t := Nat.le_add_left _ _
   obtain ⟨a,ha,ha'⟩ := average_witness t
   refine ⟨t,a,ha,?_⟩
   intro y hy hr u hu

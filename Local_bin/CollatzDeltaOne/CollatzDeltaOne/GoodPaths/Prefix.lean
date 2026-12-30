@@ -1,5 +1,5 @@
 import CollatzDeltaOne.GoodPaths.main
-import CollatzDeltaOne.GoodPaths.PrefixArithmetic
+import CollatzDeltaOne.GoodPaths.PrefixDyadic
 
 /-!
 The unrestricted prefix limit and an ordinary finite-time witness for
@@ -32,6 +32,12 @@ theorem finite_blocks :
     ∃ B : ℕ, 0 < B ∧ ∀ k : ℕ, ∃ T : ℕ, k < (witnessed (B*k+1) T).card :=
   positive_iff_blocks.mp prefix_positive
 
+/-- A single shift suffices for every binary scale. -/
+theorem finite_dyadic :
+    ∃ d : ℕ, ∀ n : ℕ, ∃ T : ℕ, 2^n ≤ (witnessed (2^(d+n)) T).card :=
+  positive_iff_dyadic.mp prefix_positive
+
+#print axioms CollatzDeltaOne.GoodPaths.finite_dyadic
 #print axioms CollatzDeltaOne.GoodPaths.finite_blocks
 #print axioms CollatzDeltaOne.GoodPaths.prefix_positive
 #print axioms CollatzDeltaOne.GoodPaths.finite_prefix
