@@ -203,7 +203,7 @@ theorem score_step (T s y : ℕ) : score T s y ≤ score T (s+1) y := by
   induction s generalizing y with
   | zero => rw [score, score]; exact le_max_left _ _
   | succ s ih =>
-    rw [score T (s+1) y, score T (s+1+1) y]
+    simp only [score]
     exact max_le_max le_rfl (sum_le_sum fun z _ => ih z)
 
 theorem score_le {T u y : ℕ} (ht : 50000 ≤ T) (s : ℕ) (hu : T+s ≤ u)
