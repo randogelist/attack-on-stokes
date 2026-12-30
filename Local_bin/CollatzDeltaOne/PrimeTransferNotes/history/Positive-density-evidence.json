@@ -1,0 +1,1137 @@
+{
+  "repository": "randogelist/attack-on-stokes",
+  "snapshot": "de8c17d5eb672ddbcc82814ac46679b656180930",
+  "package": "Local_bin/CollatzDeltaOne",
+  "comparisons": [
+    {
+      "tested": "d83693274cca2e497035bd1acbef6b04b819b48a",
+      "against": "de8c17d5eb672ddbcc82814ac46679b656180930",
+      "localFiles": 85,
+      "changed": [],
+      "externalImports": [
+        "Lean",
+        "Mathlib",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Data.ZMod.ValMinAbs",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "files": [
+        {
+          "path": "CollatzAP.lean",
+          "testedBlob": "230abd7fa78bc865d3c0b95deade0c606b728517",
+          "snapshotBlob": "230abd7fa78bc865d3c0b95deade0c606b728517"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Base.lean",
+          "testedBlob": "206fe5ebba6a8cf8f201534f1010bc290428b298",
+          "snapshotBlob": "206fe5ebba6a8cf8f201534f1010bc290428b298"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Cap.lean",
+          "testedBlob": "6b865ad2994685a72a5863c8ccc5af92998932b5",
+          "snapshotBlob": "6b865ad2994685a72a5863c8ccc5af92998932b5"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Close.lean",
+          "testedBlob": "fc58bbc0a3a493399518d40f7a6f3efb36e0ae63",
+          "snapshotBlob": "fc58bbc0a3a493399518d40f7a6f3efb36e0ae63"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Cuts.lean",
+          "testedBlob": "d9d91a66996cc34669102bf5540c14afb90b3f69",
+          "snapshotBlob": "d9d91a66996cc34669102bf5540c14afb90b3f69"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Free.lean",
+          "testedBlob": "23cdfa7d55fc8d70727a12c4055fb38f21458f46",
+          "snapshotBlob": "23cdfa7d55fc8d70727a12c4055fb38f21458f46"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Loss.lean",
+          "testedBlob": "d59c075203e8a6d29f351bc295ea56e4623aba4f",
+          "snapshotBlob": "d59c075203e8a6d29f351bc295ea56e4623aba4f"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Orbit.lean",
+          "testedBlob": "317da75185f6c402b4038648442efce31ed0d72b",
+          "snapshotBlob": "317da75185f6c402b4038648442efce31ed0d72b"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Rate.lean",
+          "testedBlob": "2d69c37970de44fb67f8c0d7ca84b44beca67283",
+          "snapshotBlob": "2d69c37970de44fb67f8c0d7ca84b44beca67283"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Survival.lean",
+          "testedBlob": "a2a185e5f653ac38a114e9c291282001fbdf3ddd",
+          "snapshotBlob": "a2a185e5f653ac38a114e9c291282001fbdf3ddd"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Variation.lean",
+          "testedBlob": "5fb6d66da8c00b61284d475bd3f783f0d5eafe23",
+          "snapshotBlob": "5fb6d66da8c00b61284d475bd3f783f0d5eafe23"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Certificate.lean",
+          "testedBlob": "91c21858e33ca6596ec6d9afeb5cb7f8755fafdd",
+          "snapshotBlob": "91c21858e33ca6596ec6d9afeb5cb7f8755fafdd"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Blocks.lean",
+          "testedBlob": "604d7c87a026ac55f17d40856f0e0d9c24bb342c",
+          "snapshotBlob": "604d7c87a026ac55f17d40856f0e0d9c24bb342c"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Counts.lean",
+          "testedBlob": "3b133f8b0b38b5cd1b33cfe64ed365b8ceafad39",
+          "snapshotBlob": "3b133f8b0b38b5cd1b33cfe64ed365b8ceafad39"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Exact.lean",
+          "testedBlob": "b79bc23fd4d6a92c7bf0e5ee2bbb19ca4e2f01b7",
+          "snapshotBlob": "b79bc23fd4d6a92c7bf0e5ee2bbb19ca4e2f01b7"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Schedule.lean",
+          "testedBlob": "46473dc0937afd51d91f0cd831b03036b9a64f4b",
+          "snapshotBlob": "46473dc0937afd51d91f0cd831b03036b9a64f4b"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Search.lean",
+          "testedBlob": "e281952bda1911352a96f335d750117e2364e7a0",
+          "snapshotBlob": "e281952bda1911352a96f335d750117e2364e7a0"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/Spine/Test.lean",
+          "testedBlob": "257acb85da3324cd8bab1fe30c322cbde59b5c8b",
+          "snapshotBlob": "257acb85da3324cd8bab1fe30c322cbde59b5c8b"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix/main.lean",
+          "testedBlob": "b9465d68093f9176014a4aa87bc2091f41ed3c75",
+          "snapshotBlob": "b9465d68093f9176014a4aa87bc2091f41ed3c75"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/PrefixCriterion.lean",
+          "testedBlob": "0d4d8d6da5a1fe9333377437015e703e63be2220",
+          "snapshotBlob": "0d4d8d6da5a1fe9333377437015e703e63be2220"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/PrefixScan.lean",
+          "testedBlob": "0d49685badc524802d0735fb313177f84b65cf5a",
+          "snapshotBlob": "0d49685badc524802d0735fb313177f84b65cf5a"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/main.lean",
+          "testedBlob": "82943a21b56cda92f3796617deb23a8024b93b67",
+          "snapshotBlob": "82943a21b56cda92f3796617deb23a8024b93b67"
+        },
+        {
+          "path": "CollatzDeltaOne/Prefix.lean",
+          "testedBlob": "43d2f19f8d37862ab0ba01255d9d165cfae9a131",
+          "snapshotBlob": "43d2f19f8d37862ab0ba01255d9d165cfae9a131"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Abel.lean",
+          "testedBlob": "530df4a2d844ab51932fdc9d22a21fc191a4e0fc",
+          "snapshotBlob": "530df4a2d844ab51932fdc9d22a21fc191a4e0fc"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Assemble.lean",
+          "testedBlob": "ce921039b7926856463c18dbb43a3dcfae6f53eb",
+          "snapshotBlob": "ce921039b7926856463c18dbb43a3dcfae6f53eb"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Constants.lean",
+          "testedBlob": "cb6425e13e45430ac1184eade650924d14b78508",
+          "snapshotBlob": "cb6425e13e45430ac1184eade650924d14b78508"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Crossing.lean",
+          "testedBlob": "ff4fff9013748e8e6425c6a15003573da823fe06",
+          "snapshotBlob": "ff4fff9013748e8e6425c6a15003573da823fe06"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Cut.lean",
+          "testedBlob": "446a9b12ce9be89d739a5ee5fbca738f77787258",
+          "snapshotBlob": "446a9b12ce9be89d739a5ee5fbca738f77787258"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Histogram.lean",
+          "testedBlob": "565ffcd2c63257785af3c94c0c5d58ee2d1bd5da",
+          "snapshotBlob": "565ffcd2c63257785af3c94c0c5d58ee2d1bd5da"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Increments.lean",
+          "testedBlob": "9e1a30df0512e64e8a0ce3661bbec39891978ae2",
+          "snapshotBlob": "9e1a30df0512e64e8a0ce3661bbec39891978ae2"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Inverse.lean",
+          "testedBlob": "e7a79605dbd780cfdea651726b1e4d545b48aead",
+          "snapshotBlob": "e7a79605dbd780cfdea651726b1e4d545b48aead"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Limit.lean",
+          "testedBlob": "f3514e6e6ab233480bad350014bc84d17d480e3a",
+          "snapshotBlob": "f3514e6e6ab233480bad350014bc84d17d480e3a"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/LogCross.lean",
+          "testedBlob": "d3dc450947353ab9514f568b7b627cd67d5ec232",
+          "snapshotBlob": "d3dc450947353ab9514f568b7b627cd67d5ec232"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Ordinary.lean",
+          "testedBlob": "4ca8846ee01b7e730e39915f0eca9b2bcdbeffd9",
+          "snapshotBlob": "4ca8846ee01b7e730e39915f0eca9b2bcdbeffd9"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Raw.lean",
+          "testedBlob": "1f81431972e9930c6f78472305e21e1a66a9c4c5",
+          "snapshotBlob": "1f81431972e9930c6f78472305e21e1a66a9c4c5"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/RawMix.lean",
+          "testedBlob": "e2f9d4c171b44b03f9a1b341b52c68d863ec985c",
+          "snapshotBlob": "e2f9d4c171b44b03f9a1b341b52c68d863ec985c"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Squeeze.lean",
+          "testedBlob": "e0a130339cec9ec5282396438c805bf22c4ba71b",
+          "snapshotBlob": "e0a130339cec9ec5282396438c805bf22c4ba71b"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Statement.lean",
+          "testedBlob": "3230c956656f4f95cc59c7346412e318bc038120",
+          "snapshotBlob": "3230c956656f4f95cc59c7346412e318bc038120"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Telescope.lean",
+          "testedBlob": "3670d5707be39fec69f31cd27fe11fd3e9531bdf",
+          "snapshotBlob": "3670d5707be39fec69f31cd27fe11fd3e9531bdf"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Uniform.lean",
+          "testedBlob": "cad11f381fb0f4dc4d743a013c4c33696761c7ef",
+          "snapshotBlob": "cad11f381fb0f4dc4d743a013c4c33696761c7ef"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Witness.lean",
+          "testedBlob": "3c0aeaaf6048933a09f14b4b1519588f6d4204e9",
+          "snapshotBlob": "3c0aeaaf6048933a09f14b4b1519588f6d4204e9"
+        },
+        {
+          "path": "CollatzDensity.lean",
+          "testedBlob": "ad8e33feedb75c8aa7758d31bba9cea8b1be72ec",
+          "snapshotBlob": "ad8e33feedb75c8aa7758d31bba9cea8b1be72ec"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Branch.lean",
+          "testedBlob": "8717ac73cd807018493523f0f1ab059da78b7398",
+          "snapshotBlob": "8717ac73cd807018493523f0f1ab059da78b7398"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Dyadic.lean",
+          "testedBlob": "dd9f164aee4c7c365331f264318cbc0aa615bfc2",
+          "snapshotBlob": "dd9f164aee4c7c365331f264318cbc0aa615bfc2"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Excess.lean",
+          "testedBlob": "238e285c3e022e5db768fe81b168106970f70c7e",
+          "snapshotBlob": "238e285c3e022e5db768fe81b168106970f70c7e"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Histogram.lean",
+          "testedBlob": "9e58568d02c0a297d051912172f22091fd035aed",
+          "snapshotBlob": "9e58568d02c0a297d051912172f22091fd035aed"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Lift.lean",
+          "testedBlob": "a9ca857e5dbd6880148af1d32e114cb261435892",
+          "snapshotBlob": "a9ca857e5dbd6880148af1d32e114cb261435892"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Minimum.lean",
+          "testedBlob": "92e33e25408079493bab49986d8d5cb71a4b94dc",
+          "snapshotBlob": "92e33e25408079493bab49986d8d5cb71a4b94dc"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Mix.lean",
+          "testedBlob": "e7326609f0ef2870284c2abd3ae7b2a2cd0c2402",
+          "snapshotBlob": "e7326609f0ef2870284c2abd3ae7b2a2cd0c2402"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Moment.lean",
+          "testedBlob": "392dd19dd593a980137345645c2248cf445401cd",
+          "snapshotBlob": "392dd19dd593a980137345645c2248cf445401cd"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Periods.lean",
+          "testedBlob": "3e68c723fa6a9a3f61149cfba102785f6d8a7f51",
+          "snapshotBlob": "3e68c723fa6a9a3f61149cfba102785f6d8a7f51"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Progressions.lean",
+          "testedBlob": "423ee835e74409516d1927b74184c896699af151",
+          "snapshotBlob": "423ee835e74409516d1927b74184c896699af151"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Records.lean",
+          "testedBlob": "41852fab5131e7e06a8dbea1cb8b03933f8d8c17",
+          "snapshotBlob": "41852fab5131e7e06a8dbea1cb8b03933f8d8c17"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Short.lean",
+          "testedBlob": "090a4b10d14b48fc110cf5c4fe9a174e63ab0de1",
+          "snapshotBlob": "090a4b10d14b48fc110cf5c4fe9a174e63ab0de1"
+        },
+        {
+          "path": "CollatzReciprocalSummability20.lean",
+          "testedBlob": "2c1e8860acf3aa17e5c2cc513eb01c3ecb1d828e",
+          "snapshotBlob": "2c1e8860acf3aa17e5c2cc513eb01c3ecb1d828e"
+        },
+        {
+          "path": "CollatzReciprocalSummability20Bridge.lean",
+          "testedBlob": "22a1121373c9b5386ac824d710bd18b73d184f3f",
+          "snapshotBlob": "22a1121373c9b5386ac824d710bd18b73d184f3f"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Attenuation.lean",
+          "testedBlob": "ead7584a1285848d7fb73ed57a305c67aed828fc",
+          "snapshotBlob": "ead7584a1285848d7fb73ed57a305c67aed828fc"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Block.lean",
+          "testedBlob": "076043af0e901c312b66b7f329af858e7f582482",
+          "snapshotBlob": "076043af0e901c312b66b7f329af858e7f582482"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Carry.lean",
+          "testedBlob": "a9d6abbc2ee0691f692999e8c889b519fb11d9d5",
+          "snapshotBlob": "a9d6abbc2ee0691f692999e8c889b519fb11d9d5"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryAtom.lean",
+          "testedBlob": "df98fc5ccb809c7068e0bf4d752755940c0d7477",
+          "snapshotBlob": "df98fc5ccb809c7068e0bf4d752755940c0d7477"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryOrder.lean",
+          "testedBlob": "22696254e8a8e6f433edcddb113b58ec94a8a7c1",
+          "snapshotBlob": "22696254e8a8e6f433edcddb113b58ec94a8a7c1"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryRun.lean",
+          "testedBlob": "f4d59e0f475fa17654d9d076488723ebd131bbde",
+          "snapshotBlob": "f4d59e0f475fa17654d9d076488723ebd131bbde"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarrySelect.lean",
+          "testedBlob": "1d584bb78f38620689b54e500493fe12d9cee0cc",
+          "snapshotBlob": "1d584bb78f38620689b54e500493fe12d9cee0cc"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryWords.lean",
+          "testedBlob": "e0767f53ee2bc420e4440f361e00fdf85f55ab35",
+          "snapshotBlob": "e0767f53ee2bc420e4440f361e00fdf85f55ab35"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Concentration.lean",
+          "testedBlob": "7cc3bdc1d1de94ae696b9ef5b1e0652c62880dc8",
+          "snapshotBlob": "7cc3bdc1d1de94ae696b9ef5b1e0652c62880dc8"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Energy.lean",
+          "testedBlob": "18212cef7dfd4ed633e45d7da0915f47ce8a7be3",
+          "snapshotBlob": "18212cef7dfd4ed633e45d7da0915f47ce8a7be3"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Fourier.lean",
+          "testedBlob": "08abf8e6839ad36000a8a24ba828668be7c39a34",
+          "snapshotBlob": "08abf8e6839ad36000a8a24ba828668be7c39a34"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Joint.lean",
+          "testedBlob": "70946ba13e90091de063410b60fa620878480af9",
+          "snapshotBlob": "70946ba13e90091de063410b60fa620878480af9"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Layers.lean",
+          "testedBlob": "367e2833f59580d2cad52d656ea900144b2045cf",
+          "snapshotBlob": "367e2833f59580d2cad52d656ea900144b2045cf"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Pair.lean",
+          "testedBlob": "87edaf2aecdabfa8550bc32c49b4d45f4bbef0fa",
+          "snapshotBlob": "87edaf2aecdabfa8550bc32c49b4d45f4bbef0fa"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Parity.lean",
+          "testedBlob": "fe05547fdc3412969bb33e938f8191afa363b572",
+          "snapshotBlob": "fe05547fdc3412969bb33e938f8191afa363b572"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Paths.lean",
+          "testedBlob": "4ba687cb009709be9217261a10f97bb772c58348",
+          "snapshotBlob": "4ba687cb009709be9217261a10f97bb772c58348"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Phase.lean",
+          "testedBlob": "48deb6d173ddff18f9c61f0a695ccaf1ea4b1507",
+          "snapshotBlob": "48deb6d173ddff18f9c61f0a695ccaf1ea4b1507"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Primitive.lean",
+          "testedBlob": "91193a673880fa6a79b14d0fe41cec9bbefec0f2",
+          "snapshotBlob": "91193a673880fa6a79b14d0fe41cec9bbefec0f2"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Reduced.lean",
+          "testedBlob": "a4dd9c4de5ef66bc6254428a49829533a224449f",
+          "snapshotBlob": "a4dd9c4de5ef66bc6254428a49829533a224449f"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Scale.lean",
+          "testedBlob": "5349c57a65038a2201273c94d54d595a02b31519",
+          "snapshotBlob": "5349c57a65038a2201273c94d54d595a02b31519"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Tails.lean",
+          "testedBlob": "8054b075756c0e8bbad2a64097f15ac0a555bef9",
+          "snapshotBlob": "8054b075756c0e8bbad2a64097f15ac0a555bef9"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Transform.lean",
+          "testedBlob": "74d7c76d1cd0838f3387998f9d6b1f8261b5b9a5",
+          "snapshotBlob": "74d7c76d1cd0838f3387998f9d6b1f8261b5b9a5"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Walk.lean",
+          "testedBlob": "02a15f5831b95f319430de9fdafe7572555856c1",
+          "snapshotBlob": "02a15f5831b95f319430de9fdafe7572555856c1"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Words.lean",
+          "testedBlob": "86edc4cbe3ca35903267bdee2e66e007eaaa73af",
+          "snapshotBlob": "86edc4cbe3ca35903267bdee2e66e007eaaa73af"
+        },
+        {
+          "path": "DensityCounts.lean",
+          "testedBlob": "b0d3a47b8087846f951ee6b4e058fc26d7ebf12c",
+          "snapshotBlob": "b0d3a47b8087846f951ee6b4e058fc26d7ebf12c"
+        },
+        {
+          "path": "FrozenOrbitReduction.lean",
+          "testedBlob": "7d0b6e1987cc5b98a891049dc330def41cd42bff",
+          "snapshotBlob": "7d0b6e1987cc5b98a891049dc330def41cd42bff"
+        },
+        {
+          "path": "LogMass.lean",
+          "testedBlob": "942a1f31e019c6095ecad1f220ee821da49d2ddf",
+          "snapshotBlob": "942a1f31e019c6095ecad1f220ee821da49d2ddf"
+        },
+        {
+          "path": "NaturalToLog.lean",
+          "testedBlob": "55659300f75cf3e727905f864ed740dbc8118dc7",
+          "snapshotBlob": "55659300f75cf3e727905f864ed740dbc8118dc7"
+        },
+        {
+          "path": "SaturationCore.lean",
+          "testedBlob": "a86a0679916037dba4f7d8bf45477fb2174005a3",
+          "snapshotBlob": "a86a0679916037dba4f7d8bf45477fb2174005a3"
+        }
+      ]
+    },
+    {
+      "tested": "2c3f98d389c222d83b460e896d1293f039b49034",
+      "against": "de8c17d5eb672ddbcc82814ac46679b656180930",
+      "localFiles": 88,
+      "changed": [
+        "CollatzDeltaOne/Positive/Spine/Rate.lean",
+        "CollatzDeltaOne/Positive/Spine/Variation.lean",
+        "CollatzDeltaOne/Positive/Spine/Free.lean",
+        "CollatzDeltaOne/Positive/Spine/Loss.lean",
+        "CollatzDeltaOne/Positive/Spine/Cap.lean"
+      ],
+      "externalImports": [
+        "Lean",
+        "Mathlib",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Data.ZMod.ValMinAbs",
+        "Mathlib.Order.LiminfLimsup",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.SplitIfs"
+      ],
+      "files": [
+        {
+          "path": "CollatzAP.lean",
+          "testedBlob": "230abd7fa78bc865d3c0b95deade0c606b728517",
+          "snapshotBlob": "230abd7fa78bc865d3c0b95deade0c606b728517"
+        },
+        {
+          "path": "CollatzDeltaOne/FixedNaturalDensity/Spine/Criterion.lean",
+          "testedBlob": "69bbbc54070dfa09031ce23e4db16d25c1c09aa5",
+          "snapshotBlob": "69bbbc54070dfa09031ce23e4db16d25c1c09aa5"
+        },
+        {
+          "path": "CollatzDeltaOne/FixedNaturalDensity/Spine/Limit.lean",
+          "testedBlob": "e4ec9ca69196958661a2ade5a2e08c753217ceca",
+          "snapshotBlob": "e4ec9ca69196958661a2ade5a2e08c753217ceca"
+        },
+        {
+          "path": "CollatzDeltaOne/FixedNaturalDensity/Spine/Witness.lean",
+          "testedBlob": "bc72f588fed33333e935fb4a876ae6c0bb4e2d38",
+          "snapshotBlob": "bc72f588fed33333e935fb4a876ae6c0bb4e2d38"
+        },
+        {
+          "path": "CollatzDeltaOne/FixedNaturalDensity/main.lean",
+          "testedBlob": "685a674452a5ee63238575575427c98abf12fe66",
+          "snapshotBlob": "685a674452a5ee63238575575427c98abf12fe66"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Base.lean",
+          "testedBlob": "206fe5ebba6a8cf8f201534f1010bc290428b298",
+          "snapshotBlob": "206fe5ebba6a8cf8f201534f1010bc290428b298"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Cap.lean",
+          "testedBlob": "a37b12c382f3d70bf1f6288a1b84109cc29d4868",
+          "snapshotBlob": "6b865ad2994685a72a5863c8ccc5af92998932b5"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Close.lean",
+          "testedBlob": "fc58bbc0a3a493399518d40f7a6f3efb36e0ae63",
+          "snapshotBlob": "fc58bbc0a3a493399518d40f7a6f3efb36e0ae63"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Cuts.lean",
+          "testedBlob": "d9d91a66996cc34669102bf5540c14afb90b3f69",
+          "snapshotBlob": "d9d91a66996cc34669102bf5540c14afb90b3f69"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/EffectiveJoint.lean",
+          "testedBlob": "9a055d56076ac40a85f10914a2f8fd0464095582",
+          "snapshotBlob": "9a055d56076ac40a85f10914a2f8fd0464095582"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/EffectivePrimitive.lean",
+          "testedBlob": "1979ba1c9ec5a7d5a7c213f84a937ba0b83b6686",
+          "snapshotBlob": "1979ba1c9ec5a7d5a7c213f84a937ba0b83b6686"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/EffectiveScale.lean",
+          "testedBlob": "1416f95b5038143341ad72ca9cf19c6e5d965beb",
+          "snapshotBlob": "1416f95b5038143341ad72ca9cf19c6e5d965beb"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Free.lean",
+          "testedBlob": "acf14f6295c6d65bdd2d2d9376a4fde2aba6bca0",
+          "snapshotBlob": "23cdfa7d55fc8d70727a12c4055fb38f21458f46"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Loss.lean",
+          "testedBlob": "c73baa2ce5ad9c8a02c201886e23bd98d7f90e2a",
+          "snapshotBlob": "d59c075203e8a6d29f351bc295ea56e4623aba4f"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Orbit.lean",
+          "testedBlob": "317da75185f6c402b4038648442efce31ed0d72b",
+          "snapshotBlob": "317da75185f6c402b4038648442efce31ed0d72b"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Rate.lean",
+          "testedBlob": "9221af61855e4ca11f6408ed9fdb37213870b5f4",
+          "snapshotBlob": "2d69c37970de44fb67f8c0d7ca84b44beca67283"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Start.lean",
+          "testedBlob": "14a2585ef93c71ea868e5deda7eb17ca238dcfba",
+          "snapshotBlob": "14a2585ef93c71ea868e5deda7eb17ca238dcfba"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Survival.lean",
+          "testedBlob": "a2a185e5f653ac38a114e9c291282001fbdf3ddd",
+          "snapshotBlob": "a2a185e5f653ac38a114e9c291282001fbdf3ddd"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Threshold.lean",
+          "testedBlob": "9f43d2710ee4513596d37011d1556c6d4bcf7a3e",
+          "snapshotBlob": "9f43d2710ee4513596d37011d1556c6d4bcf7a3e"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Spine/Variation.lean",
+          "testedBlob": "fa6c85b37c77adc428d1c3f49c0ab4fbcca36163",
+          "snapshotBlob": "5fb6d66da8c00b61284d475bd3f783f0d5eafe23"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Bound.lean",
+          "testedBlob": "e2494ff34c5bf7fb29395f2a434e6e901327dfe0",
+          "snapshotBlob": "e2494ff34c5bf7fb29395f2a434e6e901327dfe0"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Check.lean",
+          "testedBlob": "d786f31259d45337061cd51f49788866c5e5628d",
+          "snapshotBlob": "d786f31259d45337061cd51f49788866c5e5628d"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Consequences.lean",
+          "testedBlob": "37c51ccf6e1adba4867a9ab1951db954346d671b",
+          "snapshotBlob": "37c51ccf6e1adba4867a9ab1951db954346d671b"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/Prefix.lean",
+          "testedBlob": "11bcc5b05b776310185f669c541d69ff3a4f60c9",
+          "snapshotBlob": "11bcc5b05b776310185f669c541d69ff3a4f60c9"
+        },
+        {
+          "path": "CollatzDeltaOne/Positive/Trimmed/main.lean",
+          "testedBlob": "82943a21b56cda92f3796617deb23a8024b93b67",
+          "snapshotBlob": "82943a21b56cda92f3796617deb23a8024b93b67"
+        },
+        {
+          "path": "CollatzDeltaOne/Prefix.lean",
+          "testedBlob": "43d2f19f8d37862ab0ba01255d9d165cfae9a131",
+          "snapshotBlob": "43d2f19f8d37862ab0ba01255d9d165cfae9a131"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Abel.lean",
+          "testedBlob": "530df4a2d844ab51932fdc9d22a21fc191a4e0fc",
+          "snapshotBlob": "530df4a2d844ab51932fdc9d22a21fc191a4e0fc"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Assemble.lean",
+          "testedBlob": "ce921039b7926856463c18dbb43a3dcfae6f53eb",
+          "snapshotBlob": "ce921039b7926856463c18dbb43a3dcfae6f53eb"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Constants.lean",
+          "testedBlob": "cb6425e13e45430ac1184eade650924d14b78508",
+          "snapshotBlob": "cb6425e13e45430ac1184eade650924d14b78508"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Crossing.lean",
+          "testedBlob": "ff4fff9013748e8e6425c6a15003573da823fe06",
+          "snapshotBlob": "ff4fff9013748e8e6425c6a15003573da823fe06"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Cut.lean",
+          "testedBlob": "446a9b12ce9be89d739a5ee5fbca738f77787258",
+          "snapshotBlob": "446a9b12ce9be89d739a5ee5fbca738f77787258"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Histogram.lean",
+          "testedBlob": "565ffcd2c63257785af3c94c0c5d58ee2d1bd5da",
+          "snapshotBlob": "565ffcd2c63257785af3c94c0c5d58ee2d1bd5da"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Increments.lean",
+          "testedBlob": "9e1a30df0512e64e8a0ce3661bbec39891978ae2",
+          "snapshotBlob": "9e1a30df0512e64e8a0ce3661bbec39891978ae2"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Inverse.lean",
+          "testedBlob": "e7a79605dbd780cfdea651726b1e4d545b48aead",
+          "snapshotBlob": "e7a79605dbd780cfdea651726b1e4d545b48aead"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Limit.lean",
+          "testedBlob": "f3514e6e6ab233480bad350014bc84d17d480e3a",
+          "snapshotBlob": "f3514e6e6ab233480bad350014bc84d17d480e3a"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/LogCross.lean",
+          "testedBlob": "d3dc450947353ab9514f568b7b627cd67d5ec232",
+          "snapshotBlob": "d3dc450947353ab9514f568b7b627cd67d5ec232"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Ordinary.lean",
+          "testedBlob": "4ca8846ee01b7e730e39915f0eca9b2bcdbeffd9",
+          "snapshotBlob": "4ca8846ee01b7e730e39915f0eca9b2bcdbeffd9"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Raw.lean",
+          "testedBlob": "1f81431972e9930c6f78472305e21e1a66a9c4c5",
+          "snapshotBlob": "1f81431972e9930c6f78472305e21e1a66a9c4c5"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/RawMix.lean",
+          "testedBlob": "e2f9d4c171b44b03f9a1b341b52c68d863ec985c",
+          "snapshotBlob": "e2f9d4c171b44b03f9a1b341b52c68d863ec985c"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Squeeze.lean",
+          "testedBlob": "e0a130339cec9ec5282396438c805bf22c4ba71b",
+          "snapshotBlob": "e0a130339cec9ec5282396438c805bf22c4ba71b"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Statement.lean",
+          "testedBlob": "3230c956656f4f95cc59c7346412e318bc038120",
+          "snapshotBlob": "3230c956656f4f95cc59c7346412e318bc038120"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Telescope.lean",
+          "testedBlob": "3670d5707be39fec69f31cd27fe11fd3e9531bdf",
+          "snapshotBlob": "3670d5707be39fec69f31cd27fe11fd3e9531bdf"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Uniform.lean",
+          "testedBlob": "cad11f381fb0f4dc4d743a013c4c33696761c7ef",
+          "snapshotBlob": "cad11f381fb0f4dc4d743a013c4c33696761c7ef"
+        },
+        {
+          "path": "CollatzDeltaOne/Spine/Witness.lean",
+          "testedBlob": "3c0aeaaf6048933a09f14b4b1519588f6d4204e9",
+          "snapshotBlob": "3c0aeaaf6048933a09f14b4b1519588f6d4204e9"
+        },
+        {
+          "path": "CollatzDensity.lean",
+          "testedBlob": "ad8e33feedb75c8aa7758d31bba9cea8b1be72ec",
+          "snapshotBlob": "ad8e33feedb75c8aa7758d31bba9cea8b1be72ec"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Branch.lean",
+          "testedBlob": "8717ac73cd807018493523f0f1ab059da78b7398",
+          "snapshotBlob": "8717ac73cd807018493523f0f1ab059da78b7398"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Dyadic.lean",
+          "testedBlob": "dd9f164aee4c7c365331f264318cbc0aa615bfc2",
+          "snapshotBlob": "dd9f164aee4c7c365331f264318cbc0aa615bfc2"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Excess.lean",
+          "testedBlob": "238e285c3e022e5db768fe81b168106970f70c7e",
+          "snapshotBlob": "238e285c3e022e5db768fe81b168106970f70c7e"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Histogram.lean",
+          "testedBlob": "9e58568d02c0a297d051912172f22091fd035aed",
+          "snapshotBlob": "9e58568d02c0a297d051912172f22091fd035aed"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Lift.lean",
+          "testedBlob": "a9ca857e5dbd6880148af1d32e114cb261435892",
+          "snapshotBlob": "a9ca857e5dbd6880148af1d32e114cb261435892"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Minimum.lean",
+          "testedBlob": "92e33e25408079493bab49986d8d5cb71a4b94dc",
+          "snapshotBlob": "92e33e25408079493bab49986d8d5cb71a4b94dc"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Mix.lean",
+          "testedBlob": "e7326609f0ef2870284c2abd3ae7b2a2cd0c2402",
+          "snapshotBlob": "e7326609f0ef2870284c2abd3ae7b2a2cd0c2402"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Moment.lean",
+          "testedBlob": "392dd19dd593a980137345645c2248cf445401cd",
+          "snapshotBlob": "392dd19dd593a980137345645c2248cf445401cd"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Periods.lean",
+          "testedBlob": "3e68c723fa6a9a3f61149cfba102785f6d8a7f51",
+          "snapshotBlob": "3e68c723fa6a9a3f61149cfba102785f6d8a7f51"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Progressions.lean",
+          "testedBlob": "423ee835e74409516d1927b74184c896699af151",
+          "snapshotBlob": "423ee835e74409516d1927b74184c896699af151"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Records.lean",
+          "testedBlob": "41852fab5131e7e06a8dbea1cb8b03933f8d8c17",
+          "snapshotBlob": "41852fab5131e7e06a8dbea1cb8b03933f8d8c17"
+        },
+        {
+          "path": "CollatzPrefixCount/Spine/Short.lean",
+          "testedBlob": "090a4b10d14b48fc110cf5c4fe9a174e63ab0de1",
+          "snapshotBlob": "090a4b10d14b48fc110cf5c4fe9a174e63ab0de1"
+        },
+        {
+          "path": "CollatzReciprocalSummability20.lean",
+          "testedBlob": "2c1e8860acf3aa17e5c2cc513eb01c3ecb1d828e",
+          "snapshotBlob": "2c1e8860acf3aa17e5c2cc513eb01c3ecb1d828e"
+        },
+        {
+          "path": "CollatzReciprocalSummability20Bridge.lean",
+          "testedBlob": "22a1121373c9b5386ac824d710bd18b73d184f3f",
+          "snapshotBlob": "22a1121373c9b5386ac824d710bd18b73d184f3f"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Attenuation.lean",
+          "testedBlob": "ead7584a1285848d7fb73ed57a305c67aed828fc",
+          "snapshotBlob": "ead7584a1285848d7fb73ed57a305c67aed828fc"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Block.lean",
+          "testedBlob": "076043af0e901c312b66b7f329af858e7f582482",
+          "snapshotBlob": "076043af0e901c312b66b7f329af858e7f582482"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Carry.lean",
+          "testedBlob": "a9d6abbc2ee0691f692999e8c889b519fb11d9d5",
+          "snapshotBlob": "a9d6abbc2ee0691f692999e8c889b519fb11d9d5"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryAtom.lean",
+          "testedBlob": "df98fc5ccb809c7068e0bf4d752755940c0d7477",
+          "snapshotBlob": "df98fc5ccb809c7068e0bf4d752755940c0d7477"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryOrder.lean",
+          "testedBlob": "22696254e8a8e6f433edcddb113b58ec94a8a7c1",
+          "snapshotBlob": "22696254e8a8e6f433edcddb113b58ec94a8a7c1"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryRun.lean",
+          "testedBlob": "f4d59e0f475fa17654d9d076488723ebd131bbde",
+          "snapshotBlob": "f4d59e0f475fa17654d9d076488723ebd131bbde"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarrySelect.lean",
+          "testedBlob": "1d584bb78f38620689b54e500493fe12d9cee0cc",
+          "snapshotBlob": "1d584bb78f38620689b54e500493fe12d9cee0cc"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/CarryWords.lean",
+          "testedBlob": "e0767f53ee2bc420e4440f361e00fdf85f55ab35",
+          "snapshotBlob": "e0767f53ee2bc420e4440f361e00fdf85f55ab35"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Concentration.lean",
+          "testedBlob": "7cc3bdc1d1de94ae696b9ef5b1e0652c62880dc8",
+          "snapshotBlob": "7cc3bdc1d1de94ae696b9ef5b1e0652c62880dc8"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Energy.lean",
+          "testedBlob": "18212cef7dfd4ed633e45d7da0915f47ce8a7be3",
+          "snapshotBlob": "18212cef7dfd4ed633e45d7da0915f47ce8a7be3"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Fourier.lean",
+          "testedBlob": "08abf8e6839ad36000a8a24ba828668be7c39a34",
+          "snapshotBlob": "08abf8e6839ad36000a8a24ba828668be7c39a34"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Joint.lean",
+          "testedBlob": "70946ba13e90091de063410b60fa620878480af9",
+          "snapshotBlob": "70946ba13e90091de063410b60fa620878480af9"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Layers.lean",
+          "testedBlob": "367e2833f59580d2cad52d656ea900144b2045cf",
+          "snapshotBlob": "367e2833f59580d2cad52d656ea900144b2045cf"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Pair.lean",
+          "testedBlob": "87edaf2aecdabfa8550bc32c49b4d45f4bbef0fa",
+          "snapshotBlob": "87edaf2aecdabfa8550bc32c49b4d45f4bbef0fa"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Parity.lean",
+          "testedBlob": "fe05547fdc3412969bb33e938f8191afa363b572",
+          "snapshotBlob": "fe05547fdc3412969bb33e938f8191afa363b572"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Paths.lean",
+          "testedBlob": "4ba687cb009709be9217261a10f97bb772c58348",
+          "snapshotBlob": "4ba687cb009709be9217261a10f97bb772c58348"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Phase.lean",
+          "testedBlob": "48deb6d173ddff18f9c61f0a695ccaf1ea4b1507",
+          "snapshotBlob": "48deb6d173ddff18f9c61f0a695ccaf1ea4b1507"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Primitive.lean",
+          "testedBlob": "91193a673880fa6a79b14d0fe41cec9bbefec0f2",
+          "snapshotBlob": "91193a673880fa6a79b14d0fe41cec9bbefec0f2"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Reduced.lean",
+          "testedBlob": "a4dd9c4de5ef66bc6254428a49829533a224449f",
+          "snapshotBlob": "a4dd9c4de5ef66bc6254428a49829533a224449f"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Scale.lean",
+          "testedBlob": "5349c57a65038a2201273c94d54d595a02b31519",
+          "snapshotBlob": "5349c57a65038a2201273c94d54d595a02b31519"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Tails.lean",
+          "testedBlob": "8054b075756c0e8bbad2a64097f15ac0a555bef9",
+          "snapshotBlob": "8054b075756c0e8bbad2a64097f15ac0a555bef9"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Transform.lean",
+          "testedBlob": "74d7c76d1cd0838f3387998f9d6b1f8261b5b9a5",
+          "snapshotBlob": "74d7c76d1cd0838f3387998f9d6b1f8261b5b9a5"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Walk.lean",
+          "testedBlob": "02a15f5831b95f319430de9fdafe7572555856c1",
+          "snapshotBlob": "02a15f5831b95f319430de9fdafe7572555856c1"
+        },
+        {
+          "path": "CollatzUniformPrefixBound/Spine/Words.lean",
+          "testedBlob": "86edc4cbe3ca35903267bdee2e66e007eaaa73af",
+          "snapshotBlob": "86edc4cbe3ca35903267bdee2e66e007eaaa73af"
+        },
+        {
+          "path": "DensityCounts.lean",
+          "testedBlob": "b0d3a47b8087846f951ee6b4e058fc26d7ebf12c",
+          "snapshotBlob": "b0d3a47b8087846f951ee6b4e058fc26d7ebf12c"
+        },
+        {
+          "path": "FrozenOrbitReduction.lean",
+          "testedBlob": "7d0b6e1987cc5b98a891049dc330def41cd42bff",
+          "snapshotBlob": "7d0b6e1987cc5b98a891049dc330def41cd42bff"
+        },
+        {
+          "path": "LogMass.lean",
+          "testedBlob": "942a1f31e019c6095ecad1f220ee821da49d2ddf",
+          "snapshotBlob": "942a1f31e019c6095ecad1f220ee821da49d2ddf"
+        },
+        {
+          "path": "NaturalToLog.lean",
+          "testedBlob": "55659300f75cf3e727905f864ed740dbc8118dc7",
+          "snapshotBlob": "55659300f75cf3e727905f864ed740dbc8118dc7"
+        },
+        {
+          "path": "SaturationCore.lean",
+          "testedBlob": "a86a0679916037dba4f7d8bf45477fb2174005a3",
+          "snapshotBlob": "a86a0679916037dba4f7d8bf45477fb2174005a3"
+        }
+      ]
+    }
+  ],
+  "scope": "Historical source comparisons and reported target checks. Private scheduler records and machine details are omitted.",
+  "results": [
+    {
+      "commit": "d83693274cca2e497035bd1acbef6b04b819b48a",
+      "package": "Local_bin/CollatzDeltaOne",
+      "target": "+CollatzDeltaOne.Positive.Trimmed.Prefix.Certificate:leanArts",
+      "exit_code": 0,
+      "phase": "build",
+      "utc": "2026-12-30T19:44:11.495858+00:00",
+      "printed": [
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.positive_iff_checks",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.passing_before_exact",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.positive_iff_checks",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.rate",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.close",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.certificate",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.limit",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.all_counts",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.positive_lower",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.Prefix.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        }
+      ]
+    },
+    {
+      "commit": "d83693274cca2e497035bd1acbef6b04b819b48a",
+      "package": "Local_bin/CollatzDeltaOne",
+      "target": "+CollatzDeltaOne.Positive.Trimmed.Prefix.main:leanArts",
+      "exit_code": 0,
+      "phase": "build",
+      "utc": "2026-12-30T19:46:33.662259+00:00",
+      "printed": [
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.reducedCheck_eq",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.positive_iff_reduced",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.first_iff",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.search_spec",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.search_some_iff",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.positive_iff_first",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.exact_time",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.positive_iff_schedules",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.PrefixSchedule.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        }
+      ]
+    },
+    {
+      "commit": "2c3f98d389c222d83b460e896d1293f039b49034",
+      "package": "Local_bin/CollatzDeltaOne",
+      "target": "+CollatzDeltaOne.Positive.Trimmed.Check:leanArts",
+      "exit_code": 0,
+      "phase": "build",
+      "utc": "2026-12-30T18:55:03.925920+00:00",
+      "printed": [
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.joint_bound",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.ordinary_witnesses",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.all_cutoffs",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.prefix_limit",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.positive_prefix_limit",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.prefix_count",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.weight_at",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.close_at",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.explicit_of_early",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.fixed_positive",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.uniform_floor",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.positive_lower",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.high_cut",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.rate",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.uniform_floor",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.main",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Effective.ordinary_witnesses",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.positive_prefix_limit",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.prefix_count",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        },
+        {
+          "name": "CollatzDeltaOne.Positive.Trimmed.checked_endpoints",
+          "axioms": "propext, Classical.choice, Quot.sound"
+        }
+      ]
+    }
+  ]
+}
