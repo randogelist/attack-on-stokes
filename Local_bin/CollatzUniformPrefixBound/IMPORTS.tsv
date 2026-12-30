@@ -1,0 +1,64 @@
+ordinal	module	direct_imports	requested_by
+1	CollatzPrefixCount.Spine.Numeric	Mathlib	CollatzPrefixCount.Spine.Numeric CollatzPrefixCount.main main Bounds Moving Moments
+2	CollatzUniformPrefixBound.Spine.TiltBounds	Mathlib	Spine.TiltBounds Spine.BXM Spine.Histogram main Bounds Moving Moments
+3	CollatzUniformPrefixBound.Spine.CarryOrder	Mathlib	Spine.BXM Spine.Histogram main Bounds Moving Moments
+4	CollatzUniformPrefixBound.Spine.CarryRun	CollatzUniformPrefixBound.Spine.CarryOrder	Spine.BXM Spine.Histogram main Bounds Moving Moments
+5	CollatzUniformPrefixBound.Spine.Carry	CollatzUniformPrefixBound.Spine.CarryRun	Spine.BXM Spine.Histogram main Bounds Moving Moments
+6	CollatzAP	Lean	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+7	DensityCounts	Lean	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+8	CollatzDensity	CollatzAP DensityCounts	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+9	FrozenOrbitReduction	CollatzDensity Mathlib.Data.Finset.Card	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+10	SaturationCore	FrozenOrbitReduction Mathlib.Data.Nat.Find	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+11	LogMass	SaturationCore Mathlib.Analysis.SpecificLimits.Basic Mathlib.Algebra.BigOperators.Field Mathlib.Order.LiminfLimsup Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.SplitIfs	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+12	CollatzReciprocalSummability20	Mathlib LogMass	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+13	NaturalToLog	LogMass	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+14	CollatzReciprocalSummability20Bridge	CollatzReciprocalSummability20 NaturalToLog	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Spine.Minimum Moments
+15	CollatzPrefixCount.Spine.Records	CollatzReciprocalSummability20Bridge	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+16	CollatzPrefixCount.Spine.Moment	CollatzPrefixCount.Spine.Records	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+17	CollatzPrefixCount.Spine.Periods	CollatzPrefixCount.Spine.Moment	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+18	CollatzPrefixCount.Spine.Histogram	CollatzPrefixCount.Spine.Periods	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+19	CollatzUniformPrefixBound.Spine.Words	CollatzPrefixCount.Spine.Histogram	Spine.BXM Spine.Histogram main Bounds Moving Moments
+20	CollatzUniformPrefixBound.Spine.Block	CollatzUniformPrefixBound.Spine.Words	Spine.BXM Spine.Histogram main Bounds Moving Moments
+21	CollatzUniformPrefixBound.Spine.CarryAtom	CollatzUniformPrefixBound.Spine.Carry CollatzUniformPrefixBound.Spine.Block	Spine.BXM Spine.Histogram main Bounds Moving Moments
+22	CollatzUniformPrefixBound.Spine.CarrySelect	CollatzUniformPrefixBound.Spine.CarryAtom	Spine.BXM Spine.Histogram main Bounds Moving Moments
+23	CollatzUniformPrefixBound.Spine.Walk	CollatzUniformPrefixBound.Spine.Block	Spine.BXM Spine.Histogram main Bounds Moving Moments
+24	CollatzUniformPrefixBound.Spine.CarryWords	CollatzUniformPrefixBound.Spine.CarrySelect CollatzUniformPrefixBound.Spine.Walk	Spine.BXM Spine.Histogram main Bounds Moving Moments
+25	CollatzUniformPrefixBound.Spine.Transform	CollatzUniformPrefixBound.Spine.Words Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar	Spine.BXM Spine.Histogram main Bounds Moving Moments
+26	CollatzUniformPrefixBound.Spine.Phase	CollatzUniformPrefixBound.Spine.Transform Mathlib.Data.ZMod.ValMinAbs Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring	Spine.BXM Spine.Histogram main Bounds Moving Moments
+27	CollatzUniformPrefixBound.Spine.Reduced	CollatzUniformPrefixBound.Spine.Phase CollatzUniformPrefixBound.Spine.CarryRun	Spine.BXM Spine.Histogram main Bounds Moving Moments
+28	CollatzUniformPrefixBound.Spine.Energy	CollatzUniformPrefixBound.Spine.Block CollatzUniformPrefixBound.Spine.Transform	Spine.BXM Spine.Histogram main Bounds Moving Moments
+29	CollatzUniformPrefixBound.Spine.Pair	CollatzUniformPrefixBound.Spine.Energy	Spine.BXM Spine.Histogram main Bounds Moving Moments
+30	CollatzUniformPrefixBound.Spine.Paths	CollatzUniformPrefixBound.Spine.Pair CollatzUniformPrefixBound.Spine.Walk	Spine.BXM Spine.Histogram main Bounds Moving Moments
+31	CollatzUniformPrefixBound.Spine.Layers	CollatzUniformPrefixBound.Spine.Energy	Spine.BXM Spine.Histogram main Bounds Moving Moments
+32	CollatzPrefixCount.Spine.Branch	CollatzReciprocalSummability20Bridge	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+33	CollatzPrefixCount.Spine.Lift	CollatzReciprocalSummability20Bridge	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+34	CollatzPrefixCount.Spine.Minimum	CollatzReciprocalSummability20Bridge	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+35	CollatzPrefixCount.Spine.Short	CollatzPrefixCount.Spine.Records CollatzPrefixCount.Spine.Minimum	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+36	CollatzPrefixCount.Spine.Mix	CollatzPrefixCount.Spine.Branch CollatzPrefixCount.Spine.Lift CollatzPrefixCount.Spine.Short	Spine.BXM Spine.Histogram CollatzPrefixCount.main main Bounds Moving Moments
+37	CollatzUniformPrefixBound.Spine.Tails	CollatzUniformPrefixBound.Spine.Layers CollatzUniformPrefixBound.Spine.TiltBounds CollatzPrefixCount.Spine.Mix	Spine.BXM Spine.Histogram main Bounds Moving Moments
+38	CollatzUniformPrefixBound.Spine.Scale	CollatzUniformPrefixBound.Spine.Tails	Spine.BXM Spine.Histogram main Bounds Moving Moments
+39	CollatzUniformPrefixBound.Spine.Attenuation	CollatzUniformPrefixBound.Spine.CarryWords CollatzUniformPrefixBound.Spine.Reduced CollatzUniformPrefixBound.Spine.Paths CollatzUniformPrefixBound.Spine.Scale	Spine.BXM Spine.Histogram main Bounds Moving Moments
+40	CollatzUniformPrefixBound.Spine.Concentration	CollatzUniformPrefixBound.Spine.Pair CollatzUniformPrefixBound.Spine.Tails	Spine.BXM Spine.Histogram main Bounds Moving Moments
+41	CollatzUniformPrefixBound.Spine.Fourier	CollatzUniformPrefixBound.Spine.Transform Mathlib.Analysis.Complex.Basic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.Tactic.Positivity Mathlib.Tactic.Ring	Spine.BXM Spine.Histogram main Bounds Moving Moments
+42	CollatzUniformPrefixBound.Spine.Joint	CollatzUniformPrefixBound.Spine.Fourier CollatzUniformPrefixBound.Spine.Tails CollatzUniformPrefixBound.Spine.Pair	Spine.BXM Spine.Histogram main Bounds Moving Moments
+43	CollatzUniformPrefixBound.Spine.Primitive	CollatzUniformPrefixBound.Spine.Attenuation CollatzUniformPrefixBound.Spine.Concentration CollatzUniformPrefixBound.Spine.Joint	Spine.BXM Spine.Histogram main Bounds Moving Moments
+44	CollatzUniformPrefixBound.Spine.BXM	CollatzUniformPrefixBound.Spine.Primitive	Spine.BXM Spine.Histogram main Bounds Moving Moments
+45	CollatzUniformPrefixBound.Spine.Parity	CollatzUniformPrefixBound.Spine.Words	Spine.Histogram main Bounds Moving Moments
+46	CollatzUniformPrefixBound.Spine.Histogram	CollatzUniformPrefixBound.Spine.BXM CollatzUniformPrefixBound.Spine.Parity	Spine.Histogram main Bounds Moving Moments
+47	CollatzPrefixCount.Spine.Barrier	Mathlib	CollatzPrefixCount.main main Bounds Moving Moments
+48	CollatzPrefixCount.Spine.Maximum	CollatzPrefixCount.Spine.Barrier	CollatzPrefixCount.main main Bounds Moving Moments
+49	CollatzPrefixCount.Spine.Global	CollatzPrefixCount.Spine.Maximum CollatzPrefixCount.Spine.Mix	CollatzPrefixCount.main main Bounds Moving Moments
+50	CollatzPrefixCount.Spine.ShellSum	CollatzPrefixCount.Spine.Short	CollatzPrefixCount.main main Bounds Moving Moments
+51	CollatzPrefixCount.Spine.Tail	CollatzPrefixCount.Spine.ShellSum CollatzPrefixCount.Spine.Moment CollatzPrefixCount.Spine.Numeric	CollatzPrefixCount.main main Bounds Moving Moments
+52	CollatzPrefixCount.Spine.Progressions	CollatzPrefixCount.Spine.Histogram	CollatzPrefixCount.main main Bounds Moving Moments
+53	CollatzPrefixCount.Spine.Excess	CollatzPrefixCount.Spine.Mix	CollatzPrefixCount.main main Bounds Moving Moments
+54	CollatzPrefixCount.Spine.Dyadic	CollatzPrefixCount.Spine.Progressions CollatzPrefixCount.Spine.Excess	CollatzPrefixCount.main main Bounds Moving Moments
+55	CollatzPrefixCount.main	CollatzPrefixCount.Spine.Global CollatzPrefixCount.Spine.Tail CollatzPrefixCount.Spine.Dyadic	CollatzPrefixCount.main main Bounds Moving Moments
+56	CollatzUniformPrefixBound	CollatzReciprocalSummability20Bridge	main Bounds Moving Moments
+57	CollatzUniformMinimumTail	CollatzReciprocalSummability20Bridge	main Bounds Moving Moments
+58	CollatzPrefixCount	CollatzPrefixCount.main	main Bounds Moving Moments
+59	CollatzUniformPrefixBound.main	CollatzUniformPrefixBound CollatzUniformMinimumTail CollatzUniformPrefixBound.Spine.Histogram CollatzPrefixCount	main Bounds Moving Moments
+60	CollatzUniformPrefixBound.Bounds	CollatzUniformPrefixBound.main	Bounds
+61	CollatzUniformPrefixBound.Moving	CollatzUniformPrefixBound.main	Moving
+62	CollatzUniformPrefixBound.Spine.Minimum	CollatzReciprocalSummability20Bridge	Spine.Minimum Moments
+63	CollatzUniformPrefixBound.Moments	CollatzUniformPrefixBound.main CollatzUniformPrefixBound.Spine.Minimum	Moments

@@ -150,7 +150,8 @@ theorem p_energy_bound {a b h j : ℕ} (hd : (3:ℝ)^(h+1) ≤ 3^128 * (2:ℝ)^b
   refine (add_le_add (mul_le_mul_of_nonneg_right hd (by positivity : 0 ≤ (2:ℝ)^b)) h₁).trans ?_
   rw [mul_pow (3^128 + (b:ℝ)) ((2:ℝ)^b) 2]
   calc
-    _ = (3^128 + (b:ℝ)) * ((2:ℝ)^b)^2 := by ring
+    _ = (3^128 + (b:ℝ)) * ((2:ℝ)^b)^2 := by
+      rw [add_mul, sq, mul_assoc]
     _ ≤ _ := mul_le_mul_of_nonneg_right
       (by rw [sq]; exact le_mul_of_one_le_right (zero_le_one.trans h₂) h₂) (sq_nonneg _)
 

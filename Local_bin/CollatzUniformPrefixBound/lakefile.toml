@@ -19,14 +19,41 @@ name = "CollatzPrefixCount"
 [[lean_lib]]
 name = "CollatzUniformMinimumTail"
 
-# Use the inverse-layer proofs from the same checkout. Do not bring in
-# the fixed-window positivity test or the other package's main target.
-[[lean_lib]]
-name = "CollatzDeltaOne"
-srcDir = "../CollatzDeltaOne"
-# Lake must also recognize imported modules such as Ordinary and Raw.
-globs = ["CollatzDeltaOne.Spine.+"]
-
 [[lean_lib]]
 name = "CollatzUniformPrefixBound"
-globs = ["CollatzUniformPrefixBound", "CollatzUniformPrefixBound.+"]
+# The prefix target does not import the optional consequences or fixed density.
+globs = [
+  "CollatzUniformPrefixBound",
+  "CollatzUniformPrefixBound.Bounds",
+  "CollatzUniformPrefixBound.Moments",
+  "CollatzUniformPrefixBound.Moving",
+  "CollatzUniformPrefixBound.Spine.Attenuation",
+  "CollatzUniformPrefixBound.Spine.BXM",
+  "CollatzUniformPrefixBound.Spine.Block",
+  "CollatzUniformPrefixBound.Spine.Carry",
+  "CollatzUniformPrefixBound.Spine.CarryAtom",
+  "CollatzUniformPrefixBound.Spine.CarryOrder",
+  "CollatzUniformPrefixBound.Spine.CarryRun",
+  "CollatzUniformPrefixBound.Spine.CarrySelect",
+  "CollatzUniformPrefixBound.Spine.CarryWords",
+  "CollatzUniformPrefixBound.Spine.Concentration",
+  "CollatzUniformPrefixBound.Spine.Energy",
+  "CollatzUniformPrefixBound.Spine.Fourier",
+  "CollatzUniformPrefixBound.Spine.Histogram",
+  "CollatzUniformPrefixBound.Spine.Joint",
+  "CollatzUniformPrefixBound.Spine.Layers",
+  "CollatzUniformPrefixBound.Spine.Minimum",
+  "CollatzUniformPrefixBound.Spine.Pair",
+  "CollatzUniformPrefixBound.Spine.Parity",
+  "CollatzUniformPrefixBound.Spine.Paths",
+  "CollatzUniformPrefixBound.Spine.Phase",
+  "CollatzUniformPrefixBound.Spine.Primitive",
+  "CollatzUniformPrefixBound.Spine.Reduced",
+  "CollatzUniformPrefixBound.Spine.Scale",
+  "CollatzUniformPrefixBound.Spine.Tails",
+  "CollatzUniformPrefixBound.Spine.TiltBounds",
+  "CollatzUniformPrefixBound.Spine.Transform",
+  "CollatzUniformPrefixBound.Spine.Walk",
+  "CollatzUniformPrefixBound.Spine.Words",
+  "CollatzUniformPrefixBound.main"
+]

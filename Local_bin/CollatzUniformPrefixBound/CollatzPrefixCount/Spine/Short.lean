@@ -27,6 +27,15 @@ theorem scale_identity {Y : ℕ} (hY : 1 ≤ Y) :
   unfold scale
   rw [← Real.rpow_mul_natCast hn, he, Real.rpow_neg hn]
 
+/-- The factor from the cubic time budget loses exactly 3/100000.
+The shell exponent therefore leaves the full required prefix exponent. -/
+theorem shell_scale_identity {Y : ℕ} (hy : 0 < (Y : ℝ)) :
+    scale Y ^ 3 * (Y : ℝ) ^ (-(5004 / 100000 : ℝ)) = (Y : ℝ) ^ (-gamma20) := by
+  have he : (1 / 100000 : ℝ) * ((3 : ℕ) : ℝ) + -(5004 / 100000 : ℝ) =
+      -gamma20 := by norm_num [gamma20]
+  unfold scale
+  rw [← Real.rpow_mul_natCast hy.le, ← Real.rpow_add hy, he]
+
 theorem prefix_le (p : ℕ → Prop) (X : ℕ) : prefixCount p X ≤ X := by
   classical
   unfold prefixCount
@@ -119,11 +128,7 @@ theorem slow_mass_short {K : ℕ} {C : ℝ} (hK : 0 < K) (hC : 0 ≤ C)
     simp [Nat.eq_zero_of_le_zero hz]
   obtain ⟨T, ht, hT⟩ := short_clock K X (scale_one hY) (Nat.pos_of_ne_zero hx) hX
   rcases le_total T Y with hs | hs
-  · have hbudget : scale Y ^ 3 * (Y : ℝ) ^ (-(5004 / 100000 : ℝ)) ≤
-        (Y : ℝ) ^ (-gamma20) := by
-      unfold scale
-      rw [← Real.rpow_mul_natCast hyp.le, ← Real.rpow_add hyp]
-      exact Real.rpow_le_rpow_of_exponent_le hy (by norm_num [gamma20])
+  · have hbudget := (shell_scale_identity hyp).le
     calc
       _ ≤ _ := finite_short_count hK hs ht
       _ ≤ (timeFactor K * scale Y)^3 * X *
@@ -132,7 +137,9 @@ theorem slow_mass_short {K : ℕ} {C : ℝ} (hK : 0 < K) (hC : 0 ≤ C)
           (pow_le_pow_left₀ (by positivity) hT 3) (Nat.cast_nonneg X)) (hm Y X hY)
           (Finset.sum_nonneg fun y _ => inv_nonneg.mpr (Nat.cast_nonneg y)) (by positivity)
       _ = (timeFactor K ^ 3 * C * X) *
-            (scale Y ^ 3 * (Y : ℝ) ^ (-(5004 / 100000 : ℝ))) := by ring
+            (scale Y ^ 3 * (Y : ℝ) ^ (-(5004 / 100000 : ℝ))) := by
+        rw [mul_pow (timeFactor K) (scale Y) 3]
+        ac_rfl
       _ ≤ (timeFactor K ^ 3 * C * X) * (Y : ℝ) ^ (-gamma20) :=
         mul_le_mul_of_nonneg_left hbudget (by positivity)
       _ ≤ _ := by

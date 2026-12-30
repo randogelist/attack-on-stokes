@@ -128,7 +128,7 @@ theorem joint_of_primitive (m : ℕ) (hp : PrimitiveDecay (m+3)) : Joint m := by
           have hz : (128:ℝ)^(m+3) * (3*(3^128+1)*C) ≤ A :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (by positivity)) (by positivity)
           calc
-            _ = (128:ℝ)^(m+3) * (3*(3^128+1)*C) * U * 2^(a+b) := by ring
+            _ = (128:ℝ)^(m+3) * (3*(3^128+1)*C) * U * 2^(a+b) := by ac_rfl
             _ ≤ _ := mul_le_mul_of_nonneg_right
               (mul_le_mul_of_nonneg_right hz hu.le) (by positivity)
   have hl := weighted_layers (a := a) (b := b) (k := m+3)

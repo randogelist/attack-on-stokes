@@ -26,6 +26,9 @@ private theorem scale_tilt {x w : ℝ} {i t r a : ℕ}
   have hs : x^(36*i) ≤ ((999/1000:ℝ)^20 * w^a)^i := by
     rw [pow_mul x]
     exact pow_le_pow_left₀ (by positivity) base i
+  have hten : (10 : ℝ) ≤ 10^20 := by
+    simpa only [pow_one] using
+      (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 10) (by decide : (1 : ℕ) ≤ 20))
   have hl : 0 ≤ x^t := by positivity
   have hr : 0 ≤ 10 * (999/1000:ℝ)^i * w^r := by positivity
   apply (pow_le_pow_iff_left₀ hl hr (by decide : (20:ℕ) ≠ 0)).mp
@@ -33,7 +36,7 @@ private theorem scale_tilt {x w : ℝ} {i t r a : ℕ}
     _ = x^(20*t) := by rw [← pow_mul, Nat.mul_comm t 20]
     _ ≤ 10 * x^(36*i) := len
     _ ≤ 10^20 * ((999/1000:ℝ)^20 * w^a)^i :=
-      mul_le_mul (by norm_num) hs (by positivity) (by norm_num)
+      mul_le_mul hten hs (by positivity) (by positivity)
     _ = 10^20 * (((999/1000:ℝ)^i)^20 * w^(a*i)) := by
       rw [mul_pow, ← pow_mul (999/1000:ℝ) 20 i, Nat.mul_comm 20 i,
         pow_mul (999/1000:ℝ) i 20, pow_mul w a i]
@@ -46,7 +49,7 @@ private theorem scale_tilt {x w : ℝ} {i t r a : ℕ}
 private theorem lower_tilt {i n r : ℕ} (hn : n = 9*i/10) (hr : 20*r < 17*i) :
     ((1 + 9/10 : ℝ)/2)^(2*n) ≤ 10 * (999/1000:ℝ)^i * (9/10:ℝ)^r := by
   rw [show ((1 + 9/10 : ℝ)/2) = 19/20 by norm_num]
-  refine scale_tilt (a := 17) (by norm_num) (by norm_num) (by norm_num) ?_
+  refine scale_tilt (a := 17) (by norm_num) (by norm_num) TiltBounds.lower_rate ?_
     (pow_le_pow_of_le_one (by norm_num) (by norm_num) hr.le)
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (19/20:ℝ)^40)
   calc
@@ -54,22 +57,22 @@ private theorem lower_tilt {i n r : ℕ} (hn : n = 9*i/10) (hr : 20*r < 17*i) :
     _ ≤ (19/20:ℝ)^(36*i) :=
       pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
     _ ≤ _ := by
-      have hh : (1:ℝ) ≤ 10 * (19/20:ℝ)^40 := by norm_num
+      have hh := TiltBounds.lower_length
       have hm := mul_le_mul_of_nonneg_left hh
         (by positivity : 0 ≤ (19/20:ℝ)^(36*i))
       rw [mul_one] at hm
-      exact hm.trans_eq (by ring)
+      exact hm.trans_eq (by ac_rfl)
 
 private theorem upper_tilt {i t r : ℕ} (ht : 20*t ≤ 36*i+20) (hr : 19*i ≤ 20*r) :
     ((1 + 11/10 : ℝ)/2)^t ≤ 10 * (999/1000:ℝ)^i * (11/10:ℝ)^r := by
   rw [show ((1 + 11/10 : ℝ)/2) = 21/20 by norm_num]
-  refine scale_tilt (a := 19) (by norm_num) (by norm_num) (by norm_num) ?_
+  refine scale_tilt (a := 19) (by norm_num) (by norm_num) TiltBounds.upper_rate ?_
     (pow_le_pow_right₀ (by norm_num) hr)
   calc
     _ ≤ (21/20:ℝ)^(36*i+20) := pow_le_pow_right₀ (by norm_num) ht
     _ ≤ _ := by
       rw [pow_add, mul_comm (10:ℝ)]
-      exact mul_le_mul_of_nonneg_left (by norm_num) (by positivity)
+      exact mul_le_mul_of_nonneg_left TiltBounds.upper_length (by positivity)
 
 /-- Charge all words in a specified set against a single tilted sum. -/
 private theorem tilt_set {t i : ℕ} (S : Finset (Word t)) {w : ℝ} (hw : 0 < w)

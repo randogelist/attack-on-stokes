@@ -1,4 +1,5 @@
 import CollatzUniformPrefixBound.Spine.Layers
+import CollatzUniformPrefixBound.Spine.TiltBounds
 import CollatzPrefixCount.Spine.Mix
 
 noncomputable section
@@ -68,12 +69,12 @@ theorem high_slice {a b h i n r : ℕ} (ht : a+b = 128*n+r) (hi : i ≤ h)
   refine hs.trans ?_
   rw [ht, pow_add (1+w) (128*n) r, pow_mul (1+w) 128 n, pow_add (2:ℝ) (128*n) r,
     pow_mul (2:ℝ) 128 n, pow_add w (76*n) r, pow_mul w 76 n]
-  have hc : (1+w)^128 ≤ (3/4:ℝ) * 2^128 * w^76 := by norm_num [w]
+  have hc : (1+w)^128 ≤ (3/4:ℝ) * 2^128 * w^76 := TiltBounds.residue
   have hd : 1+w ≤ 2*w := by linarith
   have hb := mul_le_mul (pow_le_pow_left₀ (by positivity) hc n)
     (pow_le_pow_left₀ (by positivity) hd r) (by positivity) (by positivity)
   simp only [mul_pow] at hb
-  exact hb.trans (le_of_eq (by ring))
+  exact hb.trans (le_of_eq (by ac_rfl))
 
 theorem small_modulus {n r h : ℕ} (hr : r < 128) (hh : h ≤ 76*n+r) :
     (3:ℝ)^(h+1) ≤ 3^128 * 2^(124*n+r) := by
@@ -82,7 +83,7 @@ theorem small_modulus {n r h : ℕ} (hr : r < 128) (hh : h ≤ 76*n+r) :
     _ ≤ _ := by
       rw [pow_add (3:ℝ) 128 (76*n), pow_mul (3:ℝ) 76 n]
       refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-      exact (pow_le_pow_left₀ (by positivity) (by norm_num : (3:ℝ)^76 ≤ 2^124) n).trans
+      exact (pow_le_pow_left₀ (by positivity) TiltBounds.modulus n).trans
         (by rw [← pow_mul]; exact pow_le_pow_right₀ (by norm_num) (by omega))
 
 theorem off_center {i n r h : ℕ} (hi : i ≤ h) (ho : i < n ∨ 76*n+r < h) :
