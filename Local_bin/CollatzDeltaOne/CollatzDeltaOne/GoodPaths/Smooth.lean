@@ -107,8 +107,8 @@ private theorem onePeriod {q : ℕ} {f : ℕ → ℝ} (hf : Per q f)
           rw [sum_range_succ, hf (b+1) (by omega)]
         _ = _ := by
           rw [sum_range_succ']
-          simp only [Nat.add_zero, show ∀ i : ℕ, b+1+(i+1) = b+1+1+i from
-            fun i => by omega]
+          have hi (i : ℕ) : b+1+(i+1) = b+1+1+i := by omega
+          simp only [Nat.add_zero, hi]
     exact (add_right_cancel step).symm.trans ih
 
 private theorem periods {q : ℕ} {f : ℕ → ℝ} (hf : Per q f)
@@ -211,6 +211,17 @@ theorem sliceBound {t q : ℕ} (ht : 64*q ≤ t)
     unfold avg
     exact mul_nonneg (by positivity) (div_nonneg hsum (by positivity))
 
+theorem splitByCount (t : ℕ) (s : Finset ℕ) (f : ℕ → ℝ)
+    (hc : ∀ n ∈ s, Inverse.odds t n ∈ range (t+1)) :
+    (∑ n ∈ s, Inverse.factor t n * f n) =
+      ∑ h ∈ range (t+1),
+        ∑ n ∈ s.filter (fun n => Inverse.odds t n = h), Inverse.factor t n * f n := by
+  simp only [sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl ?_
+  intro n hn
+  simp [hc n hn]
+
 end SmoothInternal
 
 /-- Smoothing a nonnegative periodic test on the positive, prefix-good fiber. -/
@@ -226,13 +237,8 @@ theorem smooth {t q : ℕ} (ht : 64*q ≤ t) (f : ℕ → ℝ) (hf : Per q f)
     exact mem_range.mpr (by omega)
   calc
     K t f y = ∑ h ∈ range (t+1),
-        ∑ n ∈ s.filter (fun n => Inverse.odds t n = h), Inverse.factor t n * f n := by
-      change (∑ n ∈ s, Inverse.factor t n * f n) = _
-      simp only [sum_filter]
-      rw [sum_comm]
-      refine sum_congr rfl ?_
-      intro n hn'
-      simp [hcount n hn']
+        ∑ n ∈ s.filter (fun n => Inverse.odds t n = h), Inverse.factor t n * f n :=
+      SmoothInternal.splitByCount t s f hcount
     _ ≤ ∑ _h ∈ range (t+1), ((t : ℝ)+1) * avg q f := by
       apply sum_le_sum
       intro h _
