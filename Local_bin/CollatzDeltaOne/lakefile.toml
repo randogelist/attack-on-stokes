@@ -1,0 +1,26 @@
+name = "CollatzDeltaOnePrep"
+defaultTargets = ["CollatzDeltaOne"]
+fixedToolchain = true
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "DeltaOneSupport"
+roots = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass", "NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge"]
+globs = ["CollatzAP", "CollatzDensity", "DensityCounts", "FrozenOrbitReduction", "SaturationCore", "LogMass", "NaturalToLog", "CollatzReciprocalSummability20", "CollatzReciprocalSummability20Bridge"]
+
+[[lean_lib]]
+name = "CollatzPrefixCount"
+globs = ["CollatzPrefixCount.+"]
+
+[[lean_lib]]
+name = "CollatzUniformPrefixBound"
+globs = ["CollatzUniformPrefixBound.+"]
+
+[[lean_lib]]
+name = "CollatzDeltaOne"
+globs = ["CollatzDeltaOne", "CollatzDeltaOne.+"]
