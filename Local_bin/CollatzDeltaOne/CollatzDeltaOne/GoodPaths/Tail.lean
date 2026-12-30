@@ -103,10 +103,13 @@ private theorem average_witness (t : ℕ) :
     ⟨1,mem_Icc.mpr ⟨le_rfl,hp⟩⟩
   have hs : (∑ a ∈ Icc 1 (3^t), D t a) < (∑ _a ∈ Icc 1 (3^t:ℕ), (1:ℝ)/7) :=
     sum_lt_sum_of_nonempty hn (fun a ha => h a (mem_Icc.mp ha).1)
-  rw [sum_const,Nat.card_Icc, Nat.add_sub_cancel,nsmul_eq_mul,Nat.cast_pow,
-    Nat.cast_ofNat,mul_comm] at hs
   have ht : 1/7 ≤ avg t (D t) := mean_good t
-  exact (not_lt_of_ge ((le_div_iff₀ (by positivity : 0 < (3:ℝ)^t)).mp ht)) hs
+  unfold avg at ht
+  rw [le_div_iff₀ (by positivity : 0 < (3:ℝ)^t), mul_comm] at ht
+  have hcard : (Icc 1 (3^t:ℕ)).card = 3^t := by
+    simp [Nat.card_Icc]
+  apply not_lt_of_ge ht
+  simpa only [sum_const, hcard, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] using hs
 
 theorem Per.residue {q : ℕ} {f : ℕ → ℝ} (h : Per q f)
     {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (he : n % (3^q) = m % (3^q)) :

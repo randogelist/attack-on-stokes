@@ -271,7 +271,13 @@ private theorem loss_eq (l t : ℕ) : loss l t = op t (mark l t 0 0) := by
   unfold loss
   apply congrArg (op t)
   funext n
-  simp [mark, Bad, hit]
+  have equiv : Bad l t n ↔ hit l t 0 0 n := by
+    simp only [Bad, hit, zero_add]
+  by_cases hb : Bad l t n
+  · have hh := equiv.mp hb
+    simp only [mark, if_pos hb, if_pos hh]
+  · have hh : ¬hit l t 0 0 n := mt equiv.mpr hb
+    simp only [mark, if_neg hb, if_neg hh]
 
 private theorem complement (t : ℕ) :
     avg t (K t (fun _ => 1)) + avg t (loss 0 t) = 1 := by
