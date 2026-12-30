@@ -22,7 +22,7 @@ private def balance (b j : ℕ) : ℝ :=
 private theorem balance_step (b j : ℕ) :
     balance (b+1) (j+1) = 2 * balance b (j+1) + 2 * balance b j := by
   unfold balance
-  rw [sum_cons, mul_sum, mul_sum, ← sum_add_distrib]
+  rw [CollatzUniformPrefixBound.sum_cons, mul_sum, mul_sum, ← sum_add_distrib]
   refine sum_congr rfl ?_
   intro w _
   simp only [wt_head, offset_head, Bool.toNat_false, Bool.toNat_true,

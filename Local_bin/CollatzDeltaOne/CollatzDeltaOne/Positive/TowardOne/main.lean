@@ -1,6 +1,4 @@
-import CollatzDeltaOne.Positive.Windows.CentralEnergy
-import CollatzDeltaOne.Positive.Windows.CentralCount
-import CollatzDeltaOne.Positive.Windows.CentralTail
+import CollatzDeltaOne.Positive.Windows.Central
 import CollatzDeltaOne.Positive.Windows.Refined
 import CollatzDeltaOne.Positive.Windows.Staged
 import CollatzDeltaOne.Positive.TowardOne.Shift
@@ -669,6 +667,16 @@ theorem refined_density :
         atTop (𝓝 δ) :=
   CollatzDeltaOne.Positive.Windows.Refined.decimal
 
+/-- The order-eight estimate and the concentration of both layer weights
+give a smaller unconditional denominator for ordinary positive starts. -/
+theorem central_density :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^103)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) :=
+  CollatzDeltaOne.Positive.Windows.Central.decimal
+
+#print axioms central_density
 #print axioms refined_density
 #print axioms staged_density
 #print axioms Fan.fan_bound
