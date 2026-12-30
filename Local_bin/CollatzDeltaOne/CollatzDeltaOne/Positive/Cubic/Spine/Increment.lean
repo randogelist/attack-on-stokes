@@ -135,6 +135,20 @@ private theorem indicator_lifts (A B D M : ℕ) (hd : 0 < D) (hm : M = D * 3) :
   · have hor : ¬ (z.val = 2*D ∨ z.val = D ∨ z.val = 0) := by omega
     simp only [if_neg hor, if_neg he, if_neg hf, if_neg hg₀, zero_add]
 
+/-- Compare the propositions, even when the indicators use different
+decision procedures for the same residue equality. -/
+private theorem indicator_congr {P Q : Prop} {dP : Decidable P} {dQ : Decidable Q}
+    (h : P ↔ Q) : @ite ℝ P dP 1 0 = @ite ℝ Q dQ 1 0 := by
+  cases dP with
+  | isTrue hp =>
+    cases dQ with
+    | isTrue _ => rfl
+    | isFalse hn => exact (hn (h.mp hp)).elim
+  | isFalse hn =>
+    cases dQ with
+    | isTrue hq => exact (hn (h.mpr hq)).elim
+    | isFalse _ => rfl
+
 private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
     (if legal w y then (1 : ℝ) else 0) =
       hit w (resPoint t y (wt w)) + hit w (resPoint t y (wt w) + 3^wt w) +
@@ -146,17 +160,15 @@ private theorem old_split {t : ℕ} (w : Word t) (y : ℕ) :
   rw [h₁, h₀]
   have hh := indicator_lifts (2^t*y) (offset w) (3^wt w) (3^(wt w+1))
     (by positivity) (pow_succ _ _)
-  -- The left test in the statement uses the classical decision for legal.
-  -- Eliminate both tests before comparing the two ZMod expressions.
-  by_cases hw : legal w y
-  · rw [if_pos hw]
-    unfold legal at hw
-    rw [if_pos hw] at hh
-    simpa only [hit, resPoint, Res, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
-  · rw [if_neg hw]
-    unfold legal at hw
-    rw [if_neg hw] at hh
-    simpa only [hit, resPoint, Res, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] using hh
+  refine Eq.trans ?_ (hh.trans ?_)
+  · apply indicator_congr
+    exact Iff.rfl
+  · simp only [hit, resPoint, Res]
+    refine congrArg₂ (fun a b : ℝ => a + b)
+      (congrArg₂ (fun a b : ℝ => a + b) ?_ ?_) ?_
+    all_goals
+      apply indicator_congr
+      simp only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] <;> exact Iff.rfl
 
 private theorem odd_legal {t : ℕ} (w : Word t) (y : ℕ) :
     legal (Fin.cons true w : Word (t+1)) y ↔ (offset w : Res (wt w)) = resPoint t y (wt w) := by
