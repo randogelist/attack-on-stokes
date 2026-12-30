@@ -50,7 +50,7 @@ private theorem group_sum (t : ℕ) (p : ℕ → Prop) (W : ℕ → ℕ → ℕ)
     let s := (range (period t)).filter fun i => entry t i = u
     calc
       _ = ∑ _i ∈ s.filter (fun i => p (i+1)), W u.1 u.2 := by
-        rw [sum_const, nsmul_eq_mul]
+        rw [sum_const, nsmul_eq_mul, Nat.cast_id] <;> rfl
       _ = ∑ i ∈ s, f i := by
         rw [sum_filter]
         refine sum_congr rfl ?_
@@ -78,7 +78,11 @@ private theorem group_full (t : ℕ) (W : ℕ → ℕ → ℕ) :
   have he : (((range (period t)).filter fun i => entry t i = u).filter
       fun i => allStarts (i+1)) = ((range (period t)).filter fun i => entry t i = u) := by
     ext i
-    simp [allStarts]
+    constructor
+    · intro hi
+      exact (mem_filter.mp hi).1
+    · intro hi
+      exact mem_filter.mpr ⟨hi, trivial⟩
   rw [he] <;> rfl
 
 private theorem group_two (t : ℕ) (W : ℕ → ℕ → ℕ) :
@@ -91,7 +95,11 @@ private theorem group_two (t : ℕ) (W : ℕ → ℕ → ℕ) :
       fun i => classTwo (i+1)) = (((range (period t)).filter fun i => entry t i = u).filter
       fun i => (i+1) % 3 = 2) := by
     ext i
-    simp [classTwo]
+    constructor
+    · intro hi
+      exact mem_filter.mpr ⟨(mem_filter.mp hi).1, (mem_filter.mp hi).2⟩
+    · intro hi
+      exact mem_filter.mpr ⟨(mem_filter.mp hi).1, (mem_filter.mp hi).2⟩
   rw [he] <;> rfl
 
 theorem test_discrepancy (t L : ℕ) (W : ℕ → ℕ → ℕ) (hw : ∀ h v, W h v ≤ L) :

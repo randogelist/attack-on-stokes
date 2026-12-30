@@ -32,8 +32,12 @@ open Finset
 
 private theorem hits_count (t Z : ℕ) (g p : ℕ → Prop) :
     hits t g p Z = prefixCount (fun n => marked t g n ∧ p n) Z := by
+  have count_bit (q : ℕ → Prop) :
+      (∑ n ∈ Icc 1 Z, bit (q n)) = prefixCount q Z := by
+    unfold bit prefixCount
+    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, Nat.cast_id, mul_one]
   calc
-    _ = ∑ n ∈ Icc 1 Z, if marked t g n ∧ p n then (1:ℕ) else 0 := by
+    _ = ∑ n ∈ Icc 1 Z, bit (marked t g n ∧ p n) := by
       unfold hits
       refine Finset.sum_bij (fun i _ => i+1) ?_ ?_ ?_ ?_
       · intro i hi
@@ -45,9 +49,9 @@ private theorem hits_count (t Z : ℕ) (g p : ℕ → Prop) :
         obtain ⟨hl,hu⟩ := mem_Icc.mp hn
         exact ⟨n-1, mem_range.mpr (by omega), by omega⟩
       · intro i _
-        by_cases hp : p (i+1) <;> simp [hp, bit, marked]
-    _ = _ := by
-      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, mul_one] <;> rfl
+        by_cases hp : p (i+1) <;> by_cases hg : g (orbit t (i+1)) <;>
+          simp [hp, hg, bit, marked]
+    _ = _ := count_bit (fun n => marked t g n ∧ p n)
 
 theorem endpoint_bound (t Z : ℕ) :
     Reciprocal20.excess t Z ≤ (Z / period t) * discrepancy t + 7 * period t := by

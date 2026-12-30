@@ -2,6 +2,12 @@ import Mathlib
 
 set_option autoImplicit false
 namespace ConditionalClosure.Reciprocal20
+-- The fixed natural powers in the second comparison are only 527th powers.
+-- Localize this threshold to the integer comparison.
+set_option exponentiation.threshold 527 in
+private theorem ratio_numerator_bound : (1561 : ℕ)^527 ≤ 2^231 * 1152^527 := by
+  norm_num
+
 set_option maxHeartbeats 1200000 in
 
 /-- Two rational comparisons give the strict exponent margin using only
@@ -23,7 +29,7 @@ theorem parity_numeric :
         Real.rpow_one] at hr
     exact hr
   have h2 : (1561 : ℝ) / 1152 ≤ (2 : ℝ) ^ ((231 : ℝ) / 527) := by
-    have hnat : (1561 : ℕ)^527 ≤ 2^231 * 1152^527 := by norm_num
+    have hnat := ratio_numerator_bound
     have hpow : ((1561 : ℝ) / 1152)^527 ≤ (2 : ℝ)^231 := by
       rw [div_pow, div_le_iff₀ (by positivity)]
       exact_mod_cast hnat
@@ -39,6 +45,11 @@ theorem parity_numeric :
     norm_num
   have hb := h2.trans (Real.rpow_le_rpow_of_exponent_le
     (show (1 : ℝ) ≤ 2 by norm_num) he)
-  linarith only [h3, hb]
+  -- Keep the real powers out of polynomial normalization. Only the
+  -- comparison of the two rational constants needs arithmetic here.
+  calc
+    _ ≤ 1 + (985 : ℝ) / 576 := add_le_add le_rfl h3
+    _ = 2 * ((1561 : ℝ) / 1152) := by norm_num
+    _ ≤ _ := mul_le_mul_of_nonneg_left hb (by norm_num)
 
 end ConditionalClosure.Reciprocal20

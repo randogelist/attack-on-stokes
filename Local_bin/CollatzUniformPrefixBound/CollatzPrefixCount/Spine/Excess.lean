@@ -27,14 +27,19 @@ theorem excess_controls (p : ℕ → Prop) (t Z : ℕ) :
   classical
   let I := Finset.Icc 1 Z
   let J := I.image (orbit t)
-  let A := I.filter (marked t p)
-  let B := I.filter (fun n => marked t p n ∧ n % 3 = 2)
+  let members := fun (q : ℕ → Prop) => I.filter q
+  have hsub (q : ℕ → Prop) : members q ⊆ I := Finset.filter_subset _ _
+  have mem (q : ℕ → Prop) (n : ℕ) : n ∈ members q ↔ n ∈ I ∧ q n := by
+    unfold members
+    rw [Finset.mem_filter]
+  let A := members (marked t p)
+  let B := members (fun n => marked t p n ∧ n % 3 = 2)
   have hc (S : Finset ℕ) (hS : S ⊆ I) :
       S.card = ∑ y ∈ J, (S.filter (fun n => orbit t n = y)).card :=
     Finset.card_eq_sum_card_fiberwise (f := orbit t) (t := J)
       (fun _ hn => Finset.mem_image_of_mem _ (hS hn))
   change 3 * B.card ≤ A.card + excess t Z
-  rw [hc B (Finset.filter_subset _ _), hc A (Finset.filter_subset _ _)]
+  rw [hc B (hsub _), hc A (hsub _)]
   unfold excess
   dsimp only [J, I]
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -43,18 +48,18 @@ theorem excess_controls (p : ℕ → Prop) (t Z : ℕ) :
   by_cases hy : p y
   · have ha : A.filter (fun n => orbit t n = y) = fiber t Z y := by
       ext n
-      simp only [A, I, fiber, Finset.mem_filter, marked]
+      simp only [A, mem, I, fiber, Finset.mem_filter, marked]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     have hb : B.filter (fun n => orbit t n = y) =
         (fiber t Z y).filter (fun n => n % 3 = 2) := by
       ext n
-      simp only [B, I, fiber, Finset.mem_filter, marked]
+      simp only [B, mem, I, fiber, Finset.mem_filter, marked]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     rw [ha, hb]
     omega
   · have hb : B.filter (fun n => orbit t n = y) = ∅ := by
       ext n
-      simp only [B, I, Finset.mem_filter, marked, Finset.notMem_empty]
+      simp only [B, mem, I, Finset.mem_filter, marked, Finset.notMem_empty]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     rw [hb, Finset.card_empty, mul_zero]
     exact Nat.zero_le _
@@ -69,14 +74,19 @@ theorem excess_attained (t Z : ℕ) :
   classical
   let I := Finset.Icc 1 Z
   let J := I.image (orbit t)
-  let A := I.filter (marked t (surplus t Z))
-  let B := I.filter (fun n => marked t (surplus t Z) n ∧ n % 3 = 2)
+  let members := fun (q : ℕ → Prop) => I.filter q
+  have hsub (q : ℕ → Prop) : members q ⊆ I := Finset.filter_subset _ _
+  have mem (q : ℕ → Prop) (n : ℕ) : n ∈ members q ↔ n ∈ I ∧ q n := by
+    unfold members
+    rw [Finset.mem_filter]
+  let A := members (marked t (surplus t Z))
+  let B := members (fun n => marked t (surplus t Z) n ∧ n % 3 = 2)
   have hc (S : Finset ℕ) (hS : S ⊆ I) :
       S.card = ∑ y ∈ J, (S.filter (fun n => orbit t n = y)).card :=
     Finset.card_eq_sum_card_fiberwise (f := orbit t) (t := J)
       (fun _ hn => Finset.mem_image_of_mem _ (hS hn))
   change 3 * B.card = A.card + excess t Z
-  rw [hc B (Finset.filter_subset _ _), hc A (Finset.filter_subset _ _)]
+  rw [hc B (hsub _), hc A (hsub _)]
   unfold excess
   dsimp only [J, I]
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -85,23 +95,23 @@ theorem excess_attained (t Z : ℕ) :
   by_cases hy : surplus t Z y
   · have ha : A.filter (fun n => orbit t n = y) = fiber t Z y := by
       ext n
-      simp only [A, I, fiber, Finset.mem_filter, marked]
+      simp only [A, mem, I, fiber, Finset.mem_filter, marked]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     have hb : B.filter (fun n => orbit t n = y) =
         (fiber t Z y).filter (fun n => n % 3 = 2) := by
       ext n
-      simp only [B, I, fiber, Finset.mem_filter, marked]
+      simp only [B, mem, I, fiber, Finset.mem_filter, marked]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     rw [ha, hb]
     unfold surplus at hy
     omega
   · have ha : A.filter (fun n => orbit t n = y) = ∅ := by
       ext n
-      simp only [A, I, Finset.mem_filter, marked, Finset.notMem_empty]
+      simp only [A, mem, I, Finset.mem_filter, marked, Finset.notMem_empty]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     have hb : B.filter (fun n => orbit t n = y) = ∅ := by
       ext n
-      simp only [B, I, Finset.mem_filter, marked, Finset.notMem_empty]
+      simp only [B, mem, I, Finset.mem_filter, marked, Finset.notMem_empty]
       by_cases hn : orbit t n = y <;> simp [hn, hy]
     rw [ha, hb, Finset.card_empty]
     unfold surplus at hy

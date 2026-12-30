@@ -64,7 +64,7 @@ private theorem even_exponent {a : ℤ} {s k : ℕ} (hs : 1 ≤ s)
   obtain ⟨w,hw⟩ := ha
   have he : (2:ℤ)^(s+1) ∣ a^2-1 := by
     refine ⟨(2*w+1) + 2^(s-1)*(2*w+1)^2, ?_⟩
-    rw [pow_succ, hw, show (2:ℤ)^s = 2^(s-1)*2 by
+    rw [pow_succ (2:ℤ) s, hw, show (2:ℤ)^s = 2^(s-1)*2 by
       rw [← pow_succ, Nat.sub_add_cancel hs]]
     ring
   by_contra hk

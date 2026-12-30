@@ -92,7 +92,7 @@ theorem slow_shell {K : ℕ} (hK : 0 < K) {s g : ℝ} (hs : 0 ≤ s)
 theorem short_tail_exists : ∃ A : ℝ, 0 ≤ A ∧ ShortTail A := by
   have hn : 1 + (3 : ℝ) ^ ((21 : ℝ) / 43) ≤ 2 * (2 : ℝ) ^
       (((21 : ℝ) / 43) * (1 - 1 / ((524288 : ℕ) : ℝ)) - 5004 / 100000) := by
-    push_cast
+    rw [Nat.cast_ofNat]
     exact parity_numeric
   have hK : 0 < (524288 : ℕ) := by norm_num
   have hs := slow_shell hK (by norm_num : (0 : ℝ) ≤ 21 / 43) hn

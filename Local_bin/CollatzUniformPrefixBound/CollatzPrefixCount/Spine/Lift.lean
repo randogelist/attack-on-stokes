@@ -57,16 +57,22 @@ theorem marked_upper (Y t Z : ℕ) :
     _ ≤ B.card + C.card := Finset.card_union_le B C
     _ = _ := by rw [hc]
 
-/-- Every tail survives the time shift, retaining the original starting residue. -/
-theorem marked_residue (Y t Z : ℕ) :
-    prefixCount (fun n => OrbitTail Y n ∧ n % 3 = 2) Z ≤
-      prefixCount (fun n => marked t (OrbitTail Y) n ∧ n % 3 = 2) Z := by
+private theorem count_mono_on_starts {p q : ℕ → Prop} (Z : ℕ)
+    (h : ∀ n, p n → q n) : prefixCount p Z ≤ prefixCount q Z := by
   classical
   unfold prefixCount
   apply Finset.card_le_card
   intro n hn
-  obtain ⟨hZ, ht, hr⟩ := Finset.mem_filter.mp hn
-  refine Finset.mem_filter.mpr ⟨hZ, ?_, hr⟩
+  obtain ⟨hZ,hp⟩ := Finset.mem_filter.mp hn
+  exact Finset.mem_filter.mpr ⟨hZ,h n hp⟩
+
+/-- Every tail survives the time shift, retaining the original starting residue. -/
+theorem marked_residue (Y t Z : ℕ) :
+    prefixCount (fun n => OrbitTail Y n ∧ n % 3 = 2) Z ≤
+      prefixCount (fun n => marked t (OrbitTail Y) n ∧ n % 3 = 2) Z := by
+  apply count_mono_on_starts
+  rintro n ⟨ht,hr⟩
+  refine ⟨?_,hr⟩
   change OrbitTail Y (orbit t n)
   refine ⟨lt_of_le_of_lt (Nat.zero_le Y) (ht.2 t), ?_⟩
   intro i
