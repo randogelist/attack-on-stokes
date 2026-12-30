@@ -288,13 +288,15 @@ private theorem smaller {d e : ℕ} (h : d < e) :
   exact one_div_lt_one_div_of_lt (by positivity)
     (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
 
+private theorem five_hundred (n : ℕ) (hn : 9 ≤ n) : 500 ≤ (2:ℕ)^n :=
+  (show 500 ≤ (2:ℕ)^9 by decide).trans (Nat.pow_le_pow_right (by decide) hn)
+
 theorem seventh_power :
     floorAt (digits (100 * 2^516485)) < reducedBound ∧
     ∃ δ : ℝ, reducedBound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha,he⟩ := histogram_price
   obtain ⟨hb,hg⟩ := Effective.geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd : 500 ≤ (2:ℕ)^442702 := (show 500 ≤ (2:ℕ)^9 by decide).trans
-    (Nat.pow_le_pow_right (by decide) (by decide))
+  have hd := five_hundred 442702 (by decide)
   exact ⟨smaller (by decide : (442702:ℕ) < 516485), from_seventh hd ha hb he hg
     (budget.trans (convert_budget (by decide : (516485:ℕ)*6 ≤ 442702*7)))⟩
 
@@ -353,10 +355,18 @@ private theorem round_at (m : ℕ) (hm : 4 ≤ m) :
   · unfold divisor; positivity
   · exact_mod_cast round_divisor _ hd
 
+-- Transport the index before substituting the numerical parameters.
+-- Converting beneath the outer power can cause reduction of a huge exponent.
+private theorem round_index (m n : ℕ) (hm : 4 ≤ m) (he : m+7 = n) :
+    1 / (2:ℝ)^(2^(2^n : ℕ) : ℕ) ≤ 1 / (divisor (digits (100*2^m)) : ℝ) := by
+  subst n
+  exact round_at m hm
+
 theorem tower_limit :
     ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^442709 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨δ,hl,hu,ht⟩ := rational_limit
-  exact ⟨δ, (round_at 442702 (by decide)).trans_lt hl, hu, ht⟩
+  have h := round_index 442702 442709 (by decide) (by decide)
+  exact ⟨δ, h.trans_lt hl, hu, ht⟩
 
 #print axioms tower_limit
 
