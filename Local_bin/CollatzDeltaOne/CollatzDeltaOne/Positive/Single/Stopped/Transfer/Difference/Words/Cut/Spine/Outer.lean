@@ -130,15 +130,7 @@ theorem outer_bound {ℓ s q y : ℕ} (keep : Word ℓ → Prop) (p : Word ℓ �
 theorem outer_length {r t ℓ : ℕ} (hrt : r ≤ t) (htr : 100*t ≤ 101*r)
     (hℓ : 321*r ≤ 200*ℓ) : 3^(805*r/1000+remaining r t) ≤ 2^ℓ := by
   rw [show 805*r/1000+remaining r t = t by unfold remaining; omega]
-  have h : 397*t ≤ 250*ℓ := by omega
-  have hp : ((3:ℕ)^t)^250 ≤ (2^ℓ)^250 := by
-    calc
-      _ = ((3:ℕ)^250)^t := by rw [← pow_mul,← pow_mul,Nat.mul_comm t 250]
-      _ ≤ ((2:ℕ)^397)^t := Nat.pow_le_pow_left (by norm_num) _
-      _ = (2:ℕ)^(397*t) := (pow_mul _ _ _).symm
-      _ ≤ (2:ℕ)^(250*ℓ) := Nat.pow_le_pow_right (by decide) h
-      _ = _ := by rw [Nat.mul_comm 250 ℓ,pow_mul]
-  exact le_of_not_gt fun h' => hp.not_gt (pow_lt_pow_left₀ h' (Nat.zero_le _) (by decide))
+  exact word_modulus (by omega)
 
 #print axioms safe_offset
 #print axioms outer_bound

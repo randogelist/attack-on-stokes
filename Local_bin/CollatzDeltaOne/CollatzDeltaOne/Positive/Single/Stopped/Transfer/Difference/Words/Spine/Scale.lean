@@ -73,11 +73,11 @@ theorem scale_info {r t : ℕ} (hr : Real.exp shifted ≤ (r:ℝ)) (hlt : r ≤ 
     have hm : 154*(r:ℝ) ≤ 1000*(middle r t:ℝ) := by exact_mod_cast hlo
     linarith only [hm,hl]
 
-private theorem word_modulus {q l : ℕ} (h : 397*q ≤ 250*l) : 3^q ≤ 2^l := by
+theorem word_modulus {q l : ℕ} (h : 397*q ≤ 250*l) : 3^q ≤ 2^l := by
   have hp : ((3:ℕ)^q)^250 ≤ (2^l)^250 := by
     calc
       _ = ((3:ℕ)^250)^q := by rw [← pow_mul,← pow_mul,Nat.mul_comm q 250]
-      _ ≤ ((2:ℕ)^397)^q := Nat.pow_le_pow_left (by norm_num) _
+      _ ≤ ((2:ℕ)^397)^q := Nat.pow_le_pow_left (by decide) _
       _ = (2:ℕ)^(397*q) := (pow_mul _ _ _).symm
       _ ≤ (2:ℕ)^(250*l) := Nat.pow_le_pow_right (by decide) h
       _ = _ := by rw [Nat.mul_comm 250 l,pow_mul]

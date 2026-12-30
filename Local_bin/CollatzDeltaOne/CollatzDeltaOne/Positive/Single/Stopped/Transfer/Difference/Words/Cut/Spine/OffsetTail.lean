@@ -38,7 +38,15 @@ private theorem above_succ (n : ℕ) (x : ℝ) :
       (1+3*((offset u:ℝ)/2^n))/2 := by rw [pow_succ]; field_simp <;> ring
   rw [he,show (offset u:ℝ) / 2^(n+1) = ((offset u:ℝ)/2^n)/2 by
     rw [pow_succ]; field_simp <;> ring]
-  split_ifs <;> first | rfl | linarith
+  have mark {P Q : Prop} [Decidable P] [Decidable Q] (h : P ↔ Q) :
+      (if P then (1:ℝ) else 0) = (if Q then (1:ℝ) else 0) := by
+    by_cases hp : P
+    · rw [if_pos hp, if_pos (h.mp hp)]
+    · rw [if_neg hp, if_neg (mt h.mpr hp)]
+  refine congrArg₂ (fun a b : ℝ => a + b) ?_ ?_
+  all_goals
+    apply mark
+    constructor <;> intro ht <;> linarith only [ht]
 
 theorem above_trivial (n : ℕ) (x : ℝ) : above n x ≤ 2^n := by
   calc
@@ -52,7 +60,11 @@ private theorem tail_step {x : ℝ} (hx : 2 ≤ x) :
   have ha : 0 < 2*x+2 := by linarith
   have hb : 0 < (2*x-1)/3+2 := by linarith
   have hc : 0 < x+2 := by linarith
-  field_simp
+  have clearDen {a b c : ℝ} (pa : 0 < a) (pb : 0 < b) (pc : 0 < c)
+      (h : (a + b) * c ≤ 2 * a * b) :
+      4/a + 4/b ≤ 2*(4/c) := by
+    field_simp <;> linarith only [h]
+  apply clearDen ha hb hc
   linarith only [hx]
 
 theorem above_bound (n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
@@ -85,9 +97,10 @@ private theorem threshold_bound (j b : ℕ) :
   apply interpolate (by unfold threshold; positivity) (by positivity)
   have he : threshold j b * ((7/4:ℝ)^b / 2^j)^2 = ((7/4:ℝ)^2/3)^b := by
     unfold threshold
-    rw [mul_comm 2 j,pow_mul,div_pow,div_pow,← pow_mul (7/4:ℝ) b 2,
-      ← pow_mul (7/4:ℝ) 2 b,mul_comm b 2]
-    field_simp
+    rw [mul_comm 2 j,pow_mul,div_pow]
+    conv_rhs => rw [div_pow]
+    rw [← pow_mul (7/4:ℝ) b 2, ← pow_mul (7/4:ℝ) 2 b,mul_comm b 2]
+    field_simp <;> ring
   rw [he]
   exact one_le_pow₀ (by norm_num)
 
@@ -132,8 +145,10 @@ theorem early_tail (n j : ℕ) (a : ℝ) :
   have hx : 0 < x := Real.exp_pos _
   have he : (∑ _u : Word n, ∑ v : Word (2*j), if x < zed v
       then (1:ℝ)/2^(n+2*j) else 0) = (2:ℝ)^n * (above (2*j) x / 2^(n+2*j)) := by
-    rw [sum_const,card_univ,nsmul_eq_mul]
-    simp [above,Word,Fintype.card_fun,sum_div,ite_div]
+    have hc : Fintype.card (Word n) = 2^n := by simp [Word,Fintype.card_fun]
+    rw [sum_const,card_univ,nsmul_eq_mul,hc,Nat.cast_pow,Nat.cast_ofNat]
+    unfold above
+    simp only [sum_div,ite_div,zero_div]
   rw [he, show -9*a/2 = -(9*a/2) by ring,Real.exp_neg]
   calc
     _ ≤ (2:ℝ)^n * ((2^(2*j) * (4/x)) / 2^(n+2*j)) := by
