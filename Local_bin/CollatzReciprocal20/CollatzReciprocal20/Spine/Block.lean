@@ -52,9 +52,9 @@ theorem primitive_split_le (m n r k : ℕ) (hk : ¬3 ∣ k) :
   have he : (wordLaw (m+n) r 1 : ZMod (3 * 3^r) → ℂ) =
       ∑ i ∈ range (r+1), bxmConvolution (s i) (p i) := by
     funext x
-    rw [sum_apply]
+    rw [Finset.sum_apply]
     exact wordLaw_split m n r x
-  rw [primitiveRatio_unscaled, if_neg hk, he, map_sum, sum_apply]
+  rw [primitiveRatio_unscaled, if_neg hk, he, map_sum, Finset.sum_apply]
   refine (div_le_div_of_nonneg_right (norm_sum_le _ _) (by positivity)).trans ?_
   rw [sum_div]
   refine sum_le_sum ?_
@@ -81,7 +81,7 @@ private theorem amp_short {n r N : ℕ} (hr : 0 < r) (hn : r ≤ n)
   refine (amp_tail hr hn hC k).trans ?_
   have h1 : (1:ℝ) ≤ r := by exact_mod_cast hr
   have hp : (r:ℝ)^N ≤ (r:ℝ)^(N+1) := pow_le_pow_right₀ h1 (by omega)
-  exact div_le_div₀ (by linarith : C ≤ 2*C) (by positivity) (by positivity) hp
+  exact div_le_div₀ (by positivity) (by linarith : C ≤ 2*C) (by positivity) hp
 
 private theorem amp_sum_bound {r N : ℕ} (hr : 0 < r) {C F : ℝ}
     (hC : 0 ≤ C) (hF : 0 ≤ F) (p f : ℕ → ℝ)

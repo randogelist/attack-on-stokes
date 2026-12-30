@@ -36,10 +36,10 @@ theorem wordLaw_dft_split (n m r a : ℕ) (k : ZMod D) :
         bxmConvolution (wordLaw m (r-i) (3^i)) (wordLaw n i (2^m)) := by
     funext x
     rw [wordLaw_split]
-    simp only [sum_apply]
+    simp only [Finset.sum_apply]
   have hs := wordLaw_dft_scale (n+m) r 1 a k
   rw [Nat.mul_one] at hs
-  rw [← hs, he, map_sum, sum_apply]
+  rw [← hs, he, map_sum, Finset.sum_apply]
   refine sum_congr rfl ?_
   intro i _
   rw [bxm_dft_convolution, wordLaw_dft_scale, wordLaw_dft_scale]
@@ -60,7 +60,7 @@ private theorem pair_enum (f : BWord 2 → ℂ) :
   have he : (univ : Finset (BWord 0)) = {pairEmpty} := by
     ext w
     have hw : w = pairEmpty := by funext i; exact Fin.elim0 i
-    simp [hw]
+    exact iff_of_true (mem_univ w) (mem_singleton.mpr hw)
   rw [pair_head_sum 1, pair_head_sum 0, pair_head_sum 0]
   simp only [he, sum_singleton, pairBits]
 

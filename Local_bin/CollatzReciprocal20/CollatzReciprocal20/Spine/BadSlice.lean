@@ -26,7 +26,7 @@ theorem prefixLevel_product_le (m n h i : ℕ) (hi : i ≤ h) :
 
 private theorem bad_norm_shift {D : ℕ} [NeZero D] (p : ZMod D → ℂ) (a : ZMod D) :
     (∑ x, ‖p (x+a)‖) = ∑ x, ‖p x‖ :=
-  (Equiv.addRight a).sum_comp (fun x => ‖p x‖)
+  Fintype.sum_equiv (Equiv.addRight a) _ _ (fun _ => rfl)
 
 theorem bxm_convolution_l1 {D : ℕ} [NeZero D] (s p : ZMod D → ℂ) :
     (∑ x, ‖bxmConvolution s p x‖) ≤ (∑ v, ‖s v‖) * ∑ x, ‖p x‖ := by

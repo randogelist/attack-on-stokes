@@ -39,7 +39,7 @@ theorem pathCarry_count (a d u g : ℕ) (w : BWord (2*d)) (hg : u+g < d) :
   rw [show u+1+j = (u+j)+1 by omega]
   by_cases h : f (u+j) = 0
   · by_cases h' : f (u+j+1) = 0
-    · rw [path_carry_small a d w _ (by omega) h h', if_pos rfl]
+    · rw [path_carry_small (D := D) a d w (u+j) (by omega) h h', if_pos rfl]
       exact Nat.zero_le _
     · split <;> omega
   · split <;> omega
@@ -60,7 +60,7 @@ theorem path_zero_run (a d u g : ℕ) (w : BWord (2*d)) (hg : u+g < d)
   | succ g ih =>
     have he := path_recurrence (D := D) a d w (u+g) (by omega)
     rw [hz g (by omega), mul_zero, add_zero] at he
-    rw [pow_succ 4 g, ← Nat.add_assoc, mul_assoc, he, mul_left_comm,
+    rw [pow_succ (4 : ℤ) g, ← Nat.add_assoc u g 1, mul_assoc, he, mul_left_comm,
       ih (by omega) (fun j hj => hz j (by omega)), sum_range_succ, pow_add]
     ring
 

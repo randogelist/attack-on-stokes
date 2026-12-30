@@ -91,7 +91,7 @@ theorem shortfall_eq_sum (D a d M : ℕ) (x : ℕ × ℕ) :
       split_ifs <;> omega
     rw [shortfall, Fin.sum_univ_three, quota_pair_sum, child 0 0, child 0 1, child 1 0, child 1 1]
     simp only [if_neg (by decide : (0 : Fin 3) ≠ 1), if_neg (by decide : (2 : Fin 3) ≠ 1),
-      if_pos (show (1 : Fin 3) = 1 from rfl), one_mul,
+      if_true, if_false, one_mul,
       show quotaPairSize 0 0 = 0 by rfl, show quotaPairSize 0 1 = 1 by rfl,
       show quotaPairSize 1 0 = 1 by rfl, show quotaPairSize 1 1 = 2 by rfl]
     omega

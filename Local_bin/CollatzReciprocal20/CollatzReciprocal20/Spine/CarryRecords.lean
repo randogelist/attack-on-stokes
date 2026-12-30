@@ -123,13 +123,13 @@ private theorem carryRecordOf_stats (f : ℕ → ℤ) (u g : ℕ)
       · rw [he]
         simpa using hb 0 (by omega)
       · exact ha c hm
-    · rw [carryWeight, hw, sum_range_succ', Nat.add_zero]
+    · rw [carryWeight, hw, sum_range_succ']
       have he : (∑ t ∈ range g, if f (u+1+t) = 0 then (0 : ℕ) else 1) =
           ∑ t ∈ range g, if f (u+(t+1)) = 0 then 0 else 1 := by
         refine sum_congr rfl ?_
         intro t _
         rw [show u+1+t = u+(t+1) by omega]
-      rw [he]
+      simp only [he, Nat.add_zero]
 
 theorem carryRecordOf_mem (f : ℕ → ℤ) (u g J : ℕ)
     (hb : ∀ t < g, |f (u+t)| ≤ 6)

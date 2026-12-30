@@ -75,7 +75,7 @@ theorem quiet_carries {D : ℕ} [NeZero D] (a d M L : ℕ) (w : BWord (2*d))
   rw [Nat.succ_mul] at he
   refine ⟨i,hi,?_⟩
   intro j hj
-  apply path_carry_small a d w _ (by omega)
+  refine path_carry_small (D := D) a d w (i*(L+1)+j) (by omega) ?_ ?_
   · exact hu j (by omega)
   · rw [Nat.add_assoc]
     exact hu (j+1) (by omega)

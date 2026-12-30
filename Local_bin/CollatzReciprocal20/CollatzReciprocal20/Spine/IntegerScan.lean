@@ -75,7 +75,7 @@ theorem middleHit_le {D : ℕ} [NeZero D] (a : ℕ) (x : ℕ × ℕ) :
     have hs : (∑ b : Fin 3, pairWeight k x b) ≤ scanTheta := by
       rw [Fin.sum_univ_three]
       simp only [pairWeight, if_neg (by decide : (0 : Fin 3) ≠ 1),
-        if_pos (show (1:Fin 3) = 1 from rfl), if_neg (by decide : (2 : Fin 3) ≠ 1), scanTheta]
+        if_true, if_false, if_neg (by decide : (2 : Fin 3) ≠ 1), scanTheta]
       linarith only [hnorm]
     unfold pairHits
     rw [if_pos hs]
