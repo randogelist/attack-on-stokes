@@ -1,4 +1,5 @@
-import CollatzDeltaOne.GoodPaths.Steer
+import CollatzDeltaOne.GoodPaths.Continuity
+import CollatzDeltaOne.Prefix
 
 /-! A bounded pivot for the steering step. A favorable cylinder of
 rank t has a representative in the inverse tree at depth ≤ 2*3^t. -/
@@ -8,31 +9,9 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 1300000
 
-private theorem pivot_add (i j x : ℕ) :
-    pivot (i+j) x = pivot i (pivot j x) := by
-  induction i with
-  | zero => simp [pivot]
-  | succ i ih => rw [Nat.succ_add,pivot,ih,pivot]
-
 theorem bounded_residue (t a : ℕ) :
-    ∃ k < 3^t, pivot k 5 % 3^t = a % 3^t := by
-  induction t with
-  | zero => exact ⟨0,by decide,by simp⟩
-  | succ t ih =>
-    obtain ⟨k,hk,hr⟩ := ih
-    let m := 3^t
-    have hj (x : ℕ) : pivot m x % (3*m) = (x+m) % (3*m) :=
-      pivot_ternary_jump t x
-    rw [pow_succ']
-    change ∃ j < 3*m, pivot j 5 % (3*m) = a % (3*m)
-    change k < m at hk
-    rcases ternary_residue_cover m a (pivot k 5) (by omega) hr with h|h|h
-    · exact ⟨k,by omega,h⟩
-    · refine ⟨m+k,by omega,?_⟩
-      rw [pivot_add,hj,h]
-    · refine ⟨m+(m+k),by omega,?_⟩
-      rw [pivot_add,pivot_add,hj,← Nat.mod_add_mod,hj,Nat.mod_add_mod,
-        show pivot k 5 + m + m = pivot k 5 + 2*m by omega,h]
+    ∃ k < 3^t, pivot k 5 % 3^t = a % 3^t :=
+  CollatzDensity.bounded_pivot_residue t a 5
 
 theorem pivot_layer (k : ℕ) : pivot k 5 ∈ Inverse.layer (2*k+2) := by
   rw [Inverse.mem_layer_iff]
