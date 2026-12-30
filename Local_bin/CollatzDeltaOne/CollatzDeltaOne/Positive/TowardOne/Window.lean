@@ -209,7 +209,10 @@ theorem product_units {α : Type} (x : ℝ) (s : Finset α) (f : α → ℕ) :
 
 theorem tags_bound (g M : ℕ) : ((tags g M).card : ℝ) ≤ 2^M * (129/64)^g := by
   let w := fun a : Fin 5 => (1/2:ℝ)^(price a)
-  have hw : ∑ a, w a = 129/64 := by norm_num [w,price,Fin.sum_univ_succ] <;> decide
+  have hw : ∑ a, w a = 129/64 := by
+    simp only [Fin.sum_univ_succ,Fin.sum_univ_zero,add_zero]
+    change (1/2:ℝ)^0 + ((1/2:ℝ)^7 + ((1/2:ℝ)^1 + ((1/2:ℝ)^7 + (1/2:ℝ)^1))) = 129/64
+    norm_num
   have hsum : (∑ f : Fin g → Fin 5, ∏ i, w (f i)) = (129/64:ℝ)^g := by
     rw [← Fintype.prod_sum (fun (_ : Fin g) (a : Fin 5) => w a)]
     simp only [hw,prod_const,card_univ,Fintype.card_fin]
