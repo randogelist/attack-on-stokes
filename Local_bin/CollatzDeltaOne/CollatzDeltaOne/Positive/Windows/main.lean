@@ -2,8 +2,8 @@ import CollatzDeltaOne.Positive.Windows.Shorter
 import CollatzDeltaOne.Positive.Windows.Spectrum
 
 /-!
-The proposed small window theorem is conditional on the estimates
-in PersistenceInputs and the path expansion in WindowInputs.
+The proposed small window theorem requires persistence together with
+a weighted path expansion or a spectral estimate on the path counts.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Windows
@@ -40,6 +40,24 @@ theorem of_spectrum
     ∃ δ : ℝ, proposed ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
   density_of_spectrum (by decide) (tail_small 773000 179000 966600 (by decide)) ha hw
 
+/-- The spectral proof only spends nine extra ternary digits, since
+16000 < 3^9. Minimize the number of windows for this integer budget. -/
+theorem minimum_windows (k n : ℕ) (hdecay : 5*n ≤ 27*k)
+    (htail : k+773000+9 ≤ n) : 175684 ≤ k := by omega
+
+def reducedDepth : ℕ := 351368 * 3^150000
+
+theorem reduced_budget : 5*948693 ≤ 27*175684 ∧ 175684+773000+9 ≤ 948693 :=
+  by decide
+
+theorem reduced_of_spectrum
+    (ha : PersistenceInputs 3000000 1546000)
+    (hw : Spectrum 1546000 175684 150000 reducedDepth 948693) :
+    ∃ δ : ℝ, 1 / (2:ℝ)^reducedDepth < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ, hl, hu, ht⟩ := density_of_spectrum (by decide)
+    (tail_small 773000 175684 948693 reduced_budget.2) ha hw
+  exact ⟨δ, (simple_lt_floor 175684 150000 reducedDepth (by decide)).trans_le hl, hu, ht⟩
+
 /-- Unconditional native target, separate from the window reduction. -/
 theorem main : 0 < Shorter.bound ∧
     ∃ δ : ℝ, Shorter.bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
@@ -49,8 +67,9 @@ theorem main : 0 < Shorter.bound ∧
 #print axioms Checked.fourth_budget
 #print axioms CollatzDeltaOne.Positive.Windows.main
 #print axioms Checked.decimal
+#print axioms Origins.branches
 #print axioms Band.attenuation
-#print axioms Shorter.sixth_budget
+#print axioms Shorter.fifth_budget
 #print axioms Shorter.decimal
 #print axioms projection
 #print axioms persistence
@@ -58,6 +77,8 @@ theorem main : 0 < Shorter.bound ∧
 #print axioms normalized_parseval
 #print axioms centered_sum
 #print axioms of_spectrum
+#print axioms minimum_windows
+#print axioms reduced_of_spectrum
 #print axioms of_estimates
 #print axioms simple_of_estimates
 

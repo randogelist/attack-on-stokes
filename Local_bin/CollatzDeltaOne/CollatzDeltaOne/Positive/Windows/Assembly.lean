@@ -25,14 +25,14 @@ def WindowInputs (h k E D n : ℕ) : Prop :=
       (∀ y ∈ S, 0 < y ∧ CollatzAP.orbit D y = 4 ∧ Inverse.odds D y = k) ∧
       Nonempty (FourierInput h k (payoff k E P S) (1 / (3:ℝ)^n) P)
 
-theorem tail_small (r k n : ℕ) (hn : k+r+10 ≤ n) :
+theorem tail_small (r k n : ℕ) (hn : k+r+9 ≤ n) :
     (1 / (3:ℝ)^n) * 3^k * Real.sqrt ((3:ℝ)^(r+r)) * 1000 < 1/16 := by
   have he : Real.sqrt ((3:ℝ)^(r+r)) = 3^r := by
     rw [pow_add, ← sq, Real.sqrt_sq (by positivity)]
   rw [he, div_mul_eq_mul_div, div_mul_eq_mul_div, div_mul_eq_mul_div, one_mul,
     div_lt_div_iff₀ (by positivity) (by norm_num), one_mul]
   refine lt_of_lt_of_le ?_ (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 3) hn)
-  rw [pow_add (3:ℝ) (k+r) 10, pow_add (3:ℝ) k r, mul_assoc _ 1000 16]
+  rw [pow_add (3:ℝ) (k+r) 9, pow_add (3:ℝ) k r, mul_assoc _ 1000 16]
   exact mul_lt_mul_of_pos_left (by norm_num) (by positivity)
 
 private theorem convert_payoff (k E : ℕ) (hk : 0 < k) (s : ℝ)
