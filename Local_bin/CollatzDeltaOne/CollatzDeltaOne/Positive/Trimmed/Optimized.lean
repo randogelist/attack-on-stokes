@@ -189,7 +189,9 @@ theorem decimal :
     ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^133261)) < δ ∧ δ ≤ 1 ∧
       Tendsto share atTop (𝓝 δ) := by
   obtain ⟨_, δ, h, hδ, ht⟩ := main
-  exact ⟨δ, (floor_decimal (by positivity) digits_le).trans_le h, hδ, ht⟩
+  have hn : 0 < (10:ℕ)^133261 := one_le_pow₀ (by decide : 1 ≤ (10:ℕ))
+  have hs := floor_decimal hn digits_le
+  exact ⟨δ, hs.trans_le h, hδ, ht⟩
 
 #print axioms histogram
 #print axioms seventh_budget
