@@ -90,7 +90,7 @@ private theorem pair_part (h : ℕ) (z : Res h) (t i j k x : ℕ) :
       push_cast
       rw [show z * (3^j * (2^t * (x : Res h) + 3^k * (offset u : Res h))) =
         z * 3^j * 2^t * (x : Res h) + z * (3^(j+k) * (offset u : Res h)) by
-          rw [pow_add]; ring, AddChar.map_add_eq_mul]
+          rw [pow_add (3 : Res h) j k]; ring, AddChar.map_add_eq_mul]
     · rw [if_neg (show wt u + k ≠ i by omega), if_neg hw, mul_zero]
   · rw [if_neg hk]
     refine sum_eq_zero ?_

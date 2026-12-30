@@ -69,8 +69,8 @@ private theorem cyclicFT_norm_sq (f : ZMod D → ℝ) (a : ZMod D) :
   rw [mul_sum]
   refine sum_congr rfl ?_
   intro y _
-  rw [map_mul, Complex.conj_ofReal, conj_std, mul_sub, sub_eq_add_neg,
-    AddChar.map_add_eq_mul]
+  rw [map_mul (starRingEnd ℂ) (f y : ℂ) (ZMod.stdAddChar (a * y)),
+    Complex.conj_ofReal, conj_std, mul_sub, sub_eq_add_neg, AddChar.map_add_eq_mul]
   ring
 
 /-- Finite Parseval with the precise normalization used in BXM.3. -/
@@ -88,7 +88,8 @@ theorem cyclicFT_parseval (f : ZMod D → ℝ) :
     ring
   · intro y _ hne
     rw [← mul_sum, AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar D),
-      if_neg (sub_ne_zero.mpr (Ne.symm hne)), mul_zero]
+      if_neg (sub_ne_zero.mpr (Ne.symm hne))]
+    simp
   · simp
 
 theorem cyclic_l1_sq_le (f : ZMod D → ℝ) :
@@ -106,7 +107,10 @@ theorem primitive_iff (h : ℕ) (a : Res h) :
   have he : a * 3^h = ((3^h * a.val : ℕ) : Res h) := by
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, Nat.cast_pow, Nat.cast_ofNat, mul_comm]
   apply not_congr
-  rw [he, ZMod.natCast_eq_zero_iff, pow_succ]
+  rw [he, ZMod.natCast_eq_zero_iff]
+  -- Separate the natural number from its modulus before expanding the power.
+  generalize a.val = v
+  rw [pow_succ (3 : ℕ) h]
   constructor
   · rintro ⟨k, hk⟩
     refine ⟨k, Nat.eq_of_mul_eq_mul_left (by positivity : 0 < 3^h) ?_⟩
@@ -129,7 +133,7 @@ private theorem fibre_root (h : ℕ) (a : Res h) (ha : a * 3^h ≠ 0) :
   have hc : z^3 = 1 := by
     have ht : -(a*3^h) + -(a*3^h) + -(a*3^h) = 0 := by
       calc
-        _ = -a * ((3 : Res h)^(h+1)) := by rw [pow_succ]; ring
+        _ = -a * ((3 : Res h)^(h+1)) := by rw [pow_succ (3 : Res h) h]; ring
         _ = 0 := by rw [hd, mul_zero]
     have hu := congrArg (ZMod.stdAddChar (N := 3^(h+1))) ht
     rw [AddChar.map_add_eq_mul, AddChar.map_add_eq_mul, AddChar.map_zero_eq_one] at hu

@@ -84,7 +84,8 @@ private theorem hits_clamp (t Y L : ℕ) (g p : ℕ → Prop)
         split
         · exact bit_le _
         · decide
-      _ ≤ _ := by simp only [sum_const,card_range,nsmul_eq_mul,mul_one]; omega
+      _ = Y - period t*L := by simp
+      _ ≤ period t := by omega
   omega
 
 private theorem classTwo_periodic (t : ℕ) : PeriodicOn classTwo t := by

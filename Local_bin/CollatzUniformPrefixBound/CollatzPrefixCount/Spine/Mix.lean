@@ -36,7 +36,8 @@ theorem expConstant_pos (n : ℕ) : 0 < expConstant n :=
 theorem poly_exp (n : ℕ) {v : ℝ} (hv : 0 ≤ v) :
     v^n ≤ expConstant n * exp (v/2) := by
   have hf : 0 < (Nat.factorial n : ℝ) := Nat.cast_pos.mpr (Nat.factorial_pos n)
-  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp (half_nonneg hv) n)
+  have hv2 : 0 ≤ v / 2 := div_nonneg hv (by norm_num)
+  have h := (div_le_iff₀ hf).mp (Real.pow_div_factorial_le_exp hv2 n)
   calc
     v^n = 2^n * (v / 2)^n := by rw [← mul_pow, show 2 * (v/2) = v by ring]
     _ ≤ 2^n * (exp (v/2) * (Nat.factorial n : ℝ)) :=
@@ -82,7 +83,7 @@ theorem lift_cutoff (v : ℝ) (hv : 0 ≤ v) :
     ∃ t : ℕ, 4^t ≤ ⌊3 * exp v / 2⌋₊ ∧ (2 : ℝ)^t ≤ exp (v/2) ∧
         v ≤ 2 * ((t : ℝ)+1) := by
   let t := ⌊v / 2⌋₊
-  have hlo : (t : ℝ) ≤ v/2 := Nat.floor_le (half_nonneg hv)
+  have hlo : (t : ℝ) ≤ v/2 := Nat.floor_le (div_nonneg hv (by norm_num))
   have hhi : v/2 < (t : ℝ) + 1 := Nat.lt_floor_add_one _
   have ht : (2 : ℝ)^t ≤ exp (v/2) := by
     apply (Real.log_le_iff_le_exp (by positivity)).mp

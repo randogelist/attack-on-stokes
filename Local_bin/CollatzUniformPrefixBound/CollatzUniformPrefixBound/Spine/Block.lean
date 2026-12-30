@@ -36,7 +36,10 @@ theorem word_split {A : Type} [AddCommMonoid A] (a b : ℕ) (f : ℕ → ℕ →
         f (wt u + wt v) (2^a * offset v + 3^wt v * offset u) := by
   induction a generalizing f with
   | zero =>
-    simp [wt, offset, Word, Fintype.card_fun]
+    calc
+      _ = ∑ w : Word b, f (wt w) (offset w) :=
+        congrArg (fun n : ℕ => ∑ w : Word n, f (wt w) (offset w)) (Nat.zero_add b)
+      _ = _ := by simp [wt, offset, Word, Fintype.card_fun]
   | succ a ih =>
     rw [Nat.succ_add]
     rw [sum_cons (a+b), sum_cons a]

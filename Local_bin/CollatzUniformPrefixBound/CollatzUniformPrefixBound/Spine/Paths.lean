@@ -175,7 +175,7 @@ private theorem charge_total (h : ℕ) (z : Res h) (t j n : ℕ)
   | zero => simp [pathSum_zero]
   | succ n ih =>
     let b := z * 3^j * 2^(t-2)
-    rw [pathSum_step, pow_succ']
+    rw [pathSum_step, pow_succ' (4 : ℝ) n]
     refine le_trans (add_le_add (add_le_add
       (mul_le_mul_of_nonneg_left (ih (t-2) j) (charge_nonneg hρ b 0))
       (mul_le_mul_of_nonneg_left (ih (t-2) (j+1))

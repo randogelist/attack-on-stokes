@@ -24,7 +24,7 @@ theorem phaseLift_dvd {h j : ℕ} (z : Res h) (hj : j ≤ h)
   let y : Res h := z * 3^(∑ i ∈ range k, c i) * 2^(t-(2*k+2))
   have he : pairPhase z t j c k = 3^j * y := by
     unfold pairPhase y
-    rw [pow_add]
+    rw [pow_add (3 : Res h) j (∑ i ∈ range k, c i)]
     ring
   have hd : ((3^(h+1) : ℕ) : ℤ) ∣ phaseLift z t j c k - 3^j * y.valMinAbs := by
     apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
