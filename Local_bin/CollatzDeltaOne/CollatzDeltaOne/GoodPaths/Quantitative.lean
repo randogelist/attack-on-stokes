@@ -1,5 +1,5 @@
 import CollatzDeltaOne.GoodPaths.Bounded
-import CollatzDeltaOne.GoodPaths.Tail
+import CollatzDeltaOne.GoodPaths.main
 
 /-! The quantitative question is how early a favorable cylinder appears.
 Only the implication at a specified rank uses a hypothesis. -/
@@ -21,7 +21,7 @@ theorem floor_at_rank {t : ℕ} (h : Cell t) :
   have hd := drift_pos
   rw [div_le_div_iff₀ (by positivity) hd]
   rw [div_le_iff₀ (by positivity)] at hh
-  linarith only [mul_le_mul_of_nonneg_right hh hd.le]
+  nlinarith only [mul_le_mul_of_nonneg_right hh hd.le]
 
 theorem some_rank :
     ∃ t : ℕ, ∃ δ : ℝ, 1 / (56 * drift * (4:ℝ)^(3^t:ℕ)) ≤ δ ∧ δ ≤ 1 ∧
@@ -51,7 +51,7 @@ private theorem reserve_bound (q l m : ℕ) (hq : 3 ≤ q) (hl : 1 ≤ l) (hm : 
     exact pow_le_pow_right₀ (by norm_num) (by omega)
   rw [← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
   have he := mul_le_mul_of_nonneg_right h1 (by positivity : 0 ≤ (4:ℝ)^m)
-  linarith only [h2,he,show (0:ℝ) ≤ (2:ℝ)^(q*l) * 4^m by positivity]
+  nlinarith only [h2,he,show (0:ℝ) ≤ (2:ℝ)^(q*l) * 4^m by positivity]
 
 /-- A sufficient early-onset condition for the prescribed r7 number. -/
 theorem r7_of_early {t : ℕ} (ht : t ≤ 2^34) (h : Cell t) :
