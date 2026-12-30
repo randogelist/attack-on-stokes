@@ -15,15 +15,18 @@ set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
 def cutoff : ℕ :=
-  261872971470671544053652023643465524995599202330091814612072397126029548906358764138121856054436902341991733785965306399798100138766352267
+  930359687851988127440179793991125922742921269766085198014850722096119102766773651105303088309159784124317602710495501127490
 
 def start : ℕ := 100 * cutoff
 def bound : ℝ := floorAt (TowardOne.Median.rank start)
-def cost : ℝ := Rate.constant * Staged.total + Rate.constant * geom 8 (99/100)
+/-- Record the coefficient budget so a further upstream reduction
+does not invalidate the minimality calculation at this stage. -/
+def budget : ℝ := (128:ℝ)^10 * (4 * geom 10 (3/4) + 3*2 * (2:ℝ)^2294)
+def cost : ℝ := Rate.constant * budget + Rate.constant * geom 8 (99/100)
 
 theorem tight :
     cost ≤ 25 * (cutoff:ℝ)^6 ∧ 25 * ((cutoff:ℝ)-1)^6 < cost := by
-  norm_num [cutoff, cost, Staged.total, Rate.constant, geom,
+  norm_num [cutoff, cost, budget, Rate.constant, geom,
     ConditionalClosure.Reciprocal20.expConstant, Nat.factorial]
 
 theorem least {D : ℕ} (h : cost ≤ 25 * (D:ℝ)^6) : cutoff ≤ D := by
@@ -55,7 +58,12 @@ private theorem both : Component.Reserve start ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha, he⟩ := Staged.histogram
   obtain ⟨hb, hg⟩ := geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  exact from_sixth (D := cutoff) (by decide) (by decide) ha hb he hg tight.1
+  have h : Staged.total ≤ budget := by
+    norm_num [Staged.total, budget, geom, ConditionalClosure.Reciprocal20.expConstant,
+      Nat.factorial]
+  exact from_sixth (D := cutoff) (by decide) (by decide) ha hb he hg
+    ((add_le_add (mul_le_mul_of_nonneg_left h (by unfold Rate.constant; positivity))
+       le_rfl).trans tight.1)
 
 theorem reserve : Component.Reserve start := both.1
 
@@ -64,12 +72,12 @@ theorem density : 0 < bound ∧
   ⟨floorAt_pos _, both.2⟩
 
 theorem decimal :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^139)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  Checked.decimal_of_digits 139 (TowardOne.Median.rank start) (by decide) density.2
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^125)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  Checked.decimal_of_digits 125 (TowardOne.Median.rank start) (by decide) density.2
 
-theorem gain : Staged.bound < bound :=
+theorem gain : floorAt (TowardOne.Median.rank (100 * 2^409)) < bound :=
   Improved.floor_gain (r := TowardOne.Median.rank start)
-    (s := TowardOne.Median.rank Staged.start) (by decide)
+    (s := TowardOne.Median.rank (100 * 2^409)) (by decide)
 
 #print axioms tight
 #print axioms least

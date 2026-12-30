@@ -4,7 +4,7 @@ import CollatzDeltaOne.PrimeTransfer.Moments
 import CollatzDeltaOne.PrimeTransfer.Agreement.FinitePrecision
 import CollatzDeltaOne.PrimeTransfer.Agreement.PrimePanels
 import CollatzDeltaOne.PrimeTransfer.Component.OrdinaryGap
-import CollatzDeltaOne.PrimeTransfer.Residue
+import CollatzDeltaOne.PrimeTransfer.Progressions.Agreement
 
 /-!
 Prime transfer, Revision 4 follow-up. The density and its positivity are
@@ -199,14 +199,59 @@ theorem pair_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
   generalize ((Component.scale Front.start * n : ℕ) : ℝ) = C at hm ⊢
   linarith only [hl,hm]
 
+/-- Arbitrarily large successful precisions for the fixed progression.
+A single precision or cutoff is insufficient. -/
+def CofinalPairs (m b : ℕ) : Prop :=
+  ∀ N : ℕ, ∃ k ≥ N, ∃ X T, Progressions.pairCheck m b k X T = true
+
+theorem fixed_progression (m b : ℕ) (hm : 0 < m) (hb : 0 < b) :
+    DensityOne ↔ CofinalPairs m b := by
+  refine (Progressions.density_iff_pairs m b hm hb).trans ?_
+  constructor
+  · intro h N
+    exact ⟨N+1,Nat.le_succ _,h _ (Nat.succ_pos N)⟩
+  · intro h k _
+    obtain ⟨j,hj,X,T,ht⟩ := h k
+    refine ⟨X,T,?_⟩
+    rw [Progressions.pairCheck, decide_eq_true_eq] at ht ⊢
+    exact ⟨hj.trans ht.1, lt_of_le_of_lt (Nat.mul_le_mul_right _ hj) ht.2⟩
+
+/-- The selected root is fixed independently of the desired accuracy.
+The test works on the first X positive multiples of five. -/
+theorem one_root :
+    primeRoot 5 ∧ (CollatzDensity.OrdinaryCollatz ↔ CofinalPairs 5 5) := by
+  have hh : 5 ∈ Agreement.Panels.octave 5 := by
+    apply Finset.mem_filter.mpr
+    exact ⟨Finset.mem_Ico.mpr ⟨by decide,by decide⟩,by decide⟩
+  rw [octave_eq] at hh
+  exact ⟨(Finset.mem_filter.mp hh).2,
+    Component.ordinary_iff.symm.trans (fixed_progression 5 5 (by decide) (by decide))⟩
+
+/-- The comparison to the finite-clock prime sample still needs
+the column transfer estimate. The fixed progression test stands alone. -/
+theorem compare_pairs {P Q : Lists} (hne : Populated P Q)
+    {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) (h : Transfer P Q (1-δ))
+    (m b : ℕ) (hm : 0 < m) (hb : 0 < b) :
+    SmallAlong (pairError P Q) ↔ CofinalPairs m b := by
+  obtain ⟨d,hp,hu,ht⟩ := density
+  have he := tendsto_nhds_unique ht hd
+  subst d
+  exact (pair_criterion (sub_nonneg.mpr hu) (by linarith only [hp]) hne h).trans
+    ((densityOne_iff hd).symm.trans (fixed_progression m b hm hb))
+
+#print axioms fixed_progression
+#print axioms one_root
+#print axioms compare_pairs
+
 /-- A common ordinary natural density for all of the tests. No prime
 transfer, moment or sieve estimate is an input to this theorem. -/
 theorem frontier :
     ∃ δ : ℝ, Front.bound ≤ δ ∧
-      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^139)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
+      1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^125)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) ∧
       (δ = 1 ↔ CollatzDensity.OrdinaryCollatz) ∧
       (δ = 1 ↔ CollatzDensity.ProgressionDensityOne) ∧
       (δ = 1 ↔ CofinalCertificates) ∧
+      (∀ m b : ℕ, 0 < m → 0 < b → (δ = 1 ↔ CofinalPairs m b)) ∧
       (∀ t a : ℕ, δ = 1 ↔ ResidueTest t a) := by
   obtain ⟨_,δ,hl,hu,ht⟩ := Front.density
   obtain ⟨d,hdec,_,hd⟩ := Front.decimal
@@ -219,6 +264,7 @@ theorem frontier :
     · exact fun h => tendsto_nhds_unique ht (show Tendsto share atTop (𝓝 1) from h)
   exact ⟨δ,hl,hdec,hu,ht,h1.trans Component.ordinary_iff,
     (h1.trans Component.ordinary_iff).trans progression_iff.symm, h1.trans cofinal_criterion,
+    fun m b hm hb => h1.trans (fixed_progression m b hm hb),
     fun t a => h1.trans (residue_criterion t a)⟩
 
 #print axioms octave_eq

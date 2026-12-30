@@ -88,7 +88,7 @@ private theorem bad_ratio (X : ℕ) (hx : 0 < X) :
   apply eq_sub_of_add_eq
   rw [add_comm, share, ← add_div, ← Nat.cast_add, hsum, div_self (Nat.cast_ne_zero.mpr hx.ne')]
 
-private theorem lower_of_residue_ratio {p : ℕ → Prop} {f : ℕ → ℝ} {d : ℝ}
+theorem lower_of_residue_ratio {p : ℕ → Prop} {f : ℕ → ℝ} {d : ℝ}
     (he : ∀ X : ℕ, 0 < X → (DensityCounts.count p (X+1) : ℝ) / X = f X)
     (hd : 0 < d) (ht : Tendsto f atTop (𝓝 d)) : PositiveLower p := by
   obtain ⟨c, hc⟩ := exists_nat_gt (1 / d)
