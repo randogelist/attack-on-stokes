@@ -38,9 +38,12 @@ theorem good_offset {p : ℕ} {w : Word p} (hw : Good w) :
       rw [pow_add]
       exact Nat.mul_le_mul_left _ (scale3 (by omega))
     have hb : (w 0).toNat ≤ 1 := by cases w 0 <;> decide
-    rw [offset, pow_succ]
+    rw [offset, pow_succ (2:ℕ) p]
     refine le_trans (Nat.add_le_add (Nat.mul_le_mul_left 2 (ih hv)) (Nat.mul_le_mul hs hb)) ?_
-    nlinarith only [Nat.zero_le ((3:ℕ)^40*2^p)]
+    calc
+      _ ≤ 2 * (p * 3^40 * 2^p) + (3^40 * 2^p) * 2 :=
+        Nat.add_le_add le_rfl (Nat.mul_le_mul_left _ (by decide : 1 ≤ 2))
+      _ = _ := by ring
 
 def point {p : ℕ} (y : ℕ) (w : Word p) : ℕ :=
   (2^p*y - offset w) / 3^wt w
@@ -158,7 +161,8 @@ private theorem legal_join {m y : ℕ} (hy : m*3^40 ≤ y)
     {w : Word m} (hw : w ∈ good m) (d j x : ℕ) :
     (2^(d+m)*y ≡ 2^d*offset w+3^wt w*x [MOD 3^(j+wt w)]) ↔
       Legal y w ∧ 2^d*point y w ≡ x [MOD 3^j] := by
-  rw [pow_add, Nat.mul_assoc, Nat.add_comm j (wt w), pow_add]
+  rw [pow_add (2:ℕ) d m, Nat.mul_assoc (2^d) (2^m) y,
+    Nat.add_comm j (wt w), pow_add (3:ℕ) (wt w) j]
   have hl : (2^d*(2^m*y) ≡ 2^d*offset w+3^wt w*x [MOD 3^wt w * 3^j]) →
       Legal y w := by
     intro h

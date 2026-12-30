@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.Spine.Base
+import CollatzDeltaOne.Positive.Spine.Cuts
 import CollatzUniformPrefixBound.Spine.Parity
 
 /-! The signed change in the inverse mass is a translated histogram difference.
@@ -156,7 +156,8 @@ Grouping the signed difference by the suffix weight yields the gain. -/
 theorem mass_step (d y : ℕ) :
     mass (univ : Finset (Word (d+1))) y - mass (univ : Finset (Word d)) y =
       ∑ j ∈ range (d+1), (3:ℝ)^j / 2^(d+1) * gain d j y := by
-  unfold mass
+  rw [mass_as_probe, mass_as_probe]
+  unfold probe
   rw [CollatzUniformPrefixBound.sum_cons d, ← sum_sub_distrib]
   simp only [gain, CollatzUniformPrefixBound.slice, sum_filter, mul_sum, mul_ite, mul_zero]
   rw [sum_comm (s := range (d+1))]
@@ -169,10 +170,12 @@ theorem mass_step (d y : ℕ) :
       rw [pow_succ' (2:ℕ) d, Nat.mul_assoc]
       have hc : Nat.Coprime (3^wt w) 2 := (show Nat.Coprime 3 2 by decide).pow_left _
       exact ⟨Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one, fun h => h.mul_left 2⟩
-    simp only [Legal, wt_head, offset_head, Bool.toNat_false, Bool.toNat_true,
+    simp only [wt_head, offset_head, Bool.toNat_false, Bool.toNat_true,
       Nat.add_zero, Nat.mul_zero, Nat.mul_one, he]
-    simp only [pow_succ (3:ℝ), pow_succ (2:ℝ)]
-    split_ifs <;> field_simp <;> ring
+    by_cases h₀ : 2^d*y ≡ offset w [MOD 3^wt w] <;>
+      by_cases h₁ : 2^(d+1)*y ≡ 2*offset w+3^wt w [MOD 3^(wt w+1)] <;>
+      simp only [h₀, h₁, if_true, if_false, pow_succ (3:ℝ), pow_succ (2:ℝ)] <;>
+      field_simp <;> ring
   · intro j _ hj
     rw [if_neg (Ne.symm hj)]
 
