@@ -98,21 +98,14 @@ theorem modal_eq_velocity {ν : ℝ} (hν : 0 < ν)
   let z := restriction q T x
   let u := GraphData.solve M false hT hν z
   have htT : t ∈ Icc 0 T := ⟨ht,(Nat.lt_floor_add_one t).le⟩
-  have ec := GraphData.data_eq M false hT hν z
-  have ha : u.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hT hν u)).symm.trans
-      (congrArg Prod.fst ec)
+  have ha : u.1.1 = x.fst := Windows.solve_initial M hT hν z
   let f := (StokesGraph.coordinates (StokesSpectrum.J M) (StokesSpectrum.D M false) ν u).2
-  have ef : f = Real.sqrt ν • z.snd :=
-    congrArg Prod.snd ((graphEquiv_apply M false hT hν u).symm.trans ec)
   have hs : volume.restrict (Icc 0 T) ≤ halfMeasure :=
     Measure.restrict_mono_set _ (fun _ h => h.1)
   have hf : (f : ℝ → V q) =ᵐ[volume.restrict (Icc 0 T)]
-      fun r => Real.sqrt ν • g r := by
-    rw [ef]
-    filter_upwards [Lp.coeFn_smul (Real.sqrt ν) z.snd,
-      restriction_ae q T x,hg.filter_mono (ae_mono hs)] with r h1 h2 h3
-    exact h1.trans (congrArg (fun w : V q => Real.sqrt ν • w) (h2.trans h3))
+      fun r => Real.sqrt ν • g r :=
+    Windows.solve_force_ae M hT hν z le_rfl g
+      ((restriction_ae q T x).trans (hg.filter_mono (ae_mono hs)))
   have hm := PeriodicGraph.mode_formula (d:=q+2) true (ν:=ν) hT u k t htT
   change point q k (O4PeriodicAtlas.velocity q hν x t) =
     Real.exp (-(ν*latticeEigen k)*t) • point q k u.1.1 +

@@ -47,6 +47,11 @@ private theorem lpValue_bound (h : η ≤ μ) (f : Lp E 2 μ) :
   rw [lpValue, Lp.norm_toLp, Lp.norm_def]
   exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top f) (eLpNorm_mono_measure _ h)
 
+omit [NormedSpace ℝ E] in
+private theorem lp_eq_ae {f g : Lp E 2 μ} (h : f = g) : (f : ℝ → E) =ᵐ[μ] g := by
+  subst g
+  exact Filter.EventuallyEq.rfl
+
 private def lpCut (h : η ≤ μ) : Lp E 2 μ →L[ℝ] Lp E 2 η :=
   let L : Lp E 2 μ →ₗ[ℝ] Lp E 2 η := {
     toFun := lpValue h
@@ -133,7 +138,7 @@ theorem separated {x y : Coordinate E}
           (restriction E (horizon n) x).snd :=
         (restriction_ae E (horizon n) x).symm
       _ =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window n)]
-          (restriction E (horizon n) y).snd := by rw [e]
+          (restriction E (horizon n) y).snd := lp_eq_ae e
       _ =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window n)] y.snd :=
         restriction_ae E (horizon n) y
 
@@ -152,9 +157,7 @@ theorem glueWindows (w : Family E) (hc : Coherent E w) {C : ℝ}
   have compatible (i j : ℕ) (h : i ≤ j) :
       ⇑(w i).snd =ᵐ[volume.restrict (StrongMeasureman.GlobalForcing.window i)] ⇑(w j).snd := by
     have e := congrArg (fun z : Window E (horizon i) => z.snd) (hc i j h)
-    have a := cut_ae E (horizon_mono h) (w j)
-    rw [e] at a
-    exact a
+    exact (lp_eq_ae e.symm).trans (cut_ae E (horizon_mono h) (w j))
   obtain ⟨f,⟨hf,hr⟩,_⟩ := StrongMeasureman.GlobalForcing.glue
     (fun n => (w n).snd) compatible hC
     (fun n => (WithLp.norm_snd_le (p:=2) (x:=w n)).trans (hb n))

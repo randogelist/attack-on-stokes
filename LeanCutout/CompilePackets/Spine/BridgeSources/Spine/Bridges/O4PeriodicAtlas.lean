@@ -226,32 +226,18 @@ theorem windowVelocity_agree {S T ν t : ℝ} (hS : 0 < S) (hT : 0 < T)
   let M := model q
   let u := GraphData.solve M false hS hν (restriction q S x)
   let v := GraphData.solve M false hT hν (restriction q T x)
-  have eu := GraphData.data_eq M false hS hν (restriction q S x)
-  have ev := GraphData.data_eq M false hT hν (restriction q T x)
-  have au : u.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hS hν u)).symm.trans (congrArg Prod.fst eu)
-  have av : v.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hT hν v)).symm.trans (congrArg Prod.fst ev)
-  have fu : (graphEquiv M false hS hν u).2 = Real.sqrt ν • (restriction q S x).snd :=
-    congrArg Prod.snd eu
-  have fv : (graphEquiv M false hT hν v).2 = Real.sqrt ν • (restriction q T x).snd :=
-    congrArg Prod.snd ev
+  have au : u.1.1 = x.fst := Windows.solve_initial M hS hν (restriction q S x)
+  have av : v.1.1 = x.fst := Windows.solve_initial M hT hν (restriction q T x)
   have leS : volume.restrict (Icc 0 t) ≤ volume.restrict (Icc 0 S) :=
     Measure.restrict_mono_set _ (Icc_subset_Icc_right htS.2)
   have leT : volume.restrict (Icc 0 t) ≤ volume.restrict (Icc 0 T) :=
     Measure.restrict_mono_set _ (Icc_subset_Icc_right htT.2)
-  have eq : ((graphEquiv M false hS hν u).2 : ℝ → V q)
-      =ᵐ[volume.restrict (Icc 0 t)] (graphEquiv M false hT hν v).2 := by
-    rw [fu,fv]
-    filter_upwards [
-      (Lp.coeFn_smul (Real.sqrt ν) (restriction q S x).snd).filter_mono (ae_mono leS),
-      (Lp.coeFn_smul (Real.sqrt ν) (restriction q T x).snd).filter_mono (ae_mono leT),
-      (restriction_ae q S x).filter_mono (ae_mono leS),
-      (restriction_ae q T x).filter_mono (ae_mono leT)]
-      with r a b c e
-    exact a.trans ((congrArg (fun z : V q => Real.sqrt ν • z) (c.trans e.symm)).trans b.symm)
+  have fs := Windows.solve_force_ae M hS hν (restriction q S x) leS x.snd
+    ((restriction_ae q S x).filter_mono (ae_mono leS))
+  have ft := Windows.solve_force_ae M hT hν (restriction q T x) leT x.snd
+    ((restriction_ae q T x).filter_mono (ae_mono leT))
   exact StokesCausality.equal_history M false hS hT hν u v
-    (au.trans av.symm) eq ⟨htS.1,le_rfl⟩ htS.2 htT.2
+    (au.trans av.symm) (fs.trans ft.symm) ⟨htS.1,le_rfl⟩ htS.2 htT.2
 
 /-- One canonical half-line trace, using a cofinal integer horizon at
 each time. Values agree on every window including the endpoints. -/
@@ -287,9 +273,7 @@ theorem velocity_initial {ν : ℝ} (hν : 0 < ν) (x : Coordinate q) :
   let M := model q
   let u := GraphData.solve M false hT hν (restriction q 1 x)
   have hp := StokesEvaluation.trace_primitive (scale M) hT u 0 ⟨le_rfl,zero_le_one⟩
-  have ha : u.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hT hν u)).symm.trans
-      (congrArg Prod.fst (GraphData.data_eq M false hT hν (restriction q 1 x)))
+  have ha : u.1.1 = x.fst := Windows.solve_initial M hT hν (restriction q 1 x)
   apply StokesCausality.injective_embedding M
   change J M (StokesEvaluation.trace (scale M) hT u 0) = J M x.fst
   simpa only [ha,intervalIntegral.integral_same,add_zero] using hp

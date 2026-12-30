@@ -19,6 +19,42 @@ namespace Windows
 
 variable {d : ℕ} {α : Type*} [MeasurableSpace α] (M : Model d α)
 
+/-- Project from the actual solver pair. The second component is scaled
+even though the first component is unchanged. -/
+private theorem data_fst {A B : Type*} {p : A × B} {a : A} {b : B}
+    (h : p = (a, b)) : p.1 = a := congrArg Prod.fst h
+
+private theorem data_snd {A B : Type*} {p : A × B} {a : A} {b : B}
+    (h : p = (a, b)) : p.2 = b := congrArg Prod.snd h
+
+theorem solve_initial {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
+    (x : GraphData.Data M T) :
+    (GraphData.solve M false hT hν x).1.1 = x.fst := by
+  let u := GraphData.solve M false hT hν x
+  have p : (graphEquiv M false hT hν u).1 = u.1.1 :=
+    congrArg Prod.fst (graphEquiv_apply M false hT hν u)
+  have e := data_fst (GraphData.data_eq M false hT hν x)
+  exact p.symm.trans e
+
+/-- Eliminate equality in L² before comparing representatives on a prefix. -/
+private theorem scaled_ae {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {μ η : Measure ℝ} (h : η ≤ μ) (c : ℝ) (x : Lp E 2 μ)
+    {f : Lp E 2 μ} (hf : f = c • x) (g : ℝ → E) (hx : (x : ℝ → E) =ᵐ[η] g) :
+    (f : ℝ → E) =ᵐ[η] fun t => c • g t := by
+  subst f
+  filter_upwards [(Lp.coeFn_smul c x).filter_mono (ae_mono h), hx] with t a b
+  exact a.trans (congrArg (fun z : E => c • z) b)
+
+/-- Recover the physical forcing from the normalized input on any
+smaller measure where the input has the given representative. -/
+theorem solve_force_ae {T ν : ℝ} (hT : 0 < T) (hν : 0 < ν)
+    (x : GraphData.Data M T) {η : Measure ℝ} (h : η ≤ volume.restrict (Icc 0 T))
+    (g : ℝ → H M) (hx : (x.snd : ℝ → H M) =ᵐ[η] g) :
+    ((graphEquiv M false hT hν (GraphData.solve M false hT hν x)).2 : ℝ → H M)
+      =ᵐ[η] fun t => Real.sqrt ν • g t := by
+  have e := data_snd (GraphData.data_eq M false hT hν x)
+  exact scaled_ae (E := H M) h (Real.sqrt ν) x.snd e g hx
+
 /-- The actual native middle field commutes with restriction. Both
 Stokes solutions have the same normalized forcing and initial trace.
 The proved cross-horizon Stokes heat formula identifies the traces. -/
@@ -34,26 +70,16 @@ theorem middle_restrict {S T ν : ℝ} (hS : 0 < S) (ht : S ≤ T) (hν : 0 < ν
   let hT := hS.trans_le ht
   let u := GraphData.solve M false hT hν x
   let v := GraphData.solve M false hS hν y
-  have eu := GraphData.data_eq M false hT hν x
-  have ev := GraphData.data_eq M false hS hν y
-  have au : u.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hT hν u)).symm.trans (congrArg Prod.fst eu)
-  have av : v.1.1 = x.fst :=
-    (congrArg Prod.fst (graphEquiv_apply M false hS hν v)).symm.trans
-      ((congrArg Prod.fst ev).trans initial)
-  have fu : (graphEquiv M false hT hν u).2 = Real.sqrt ν • x.snd := congrArg Prod.snd eu
-  have fv : (graphEquiv M false hS hν v).2 = Real.sqrt ν • y.snd := congrArg Prod.snd ev
-  have force : ((graphEquiv M false hT hν u).2 : ℝ → H M)
-      =ᵐ[volume.restrict (Icc 0 S)] (graphEquiv M false hS hν v).2 := by
-    rw [fu,fv]
-    filter_upwards [(Lp.coeFn_smul (Real.sqrt ν) x.snd).filter_mono (ae_mono hμ),
-      Lp.coeFn_smul (Real.sqrt ν) y.snd, forcing] with r hu hv e
-    exact hu.trans ((congrArg (fun z : H M => Real.sqrt ν • z) e.symm).trans hv.symm)
+  have au := solve_initial M hT hν x
+  have av := solve_initial M hS hν y
+  have fx := solve_force_ae M hT hν x hμ x.snd Filter.EventuallyEq.rfl
+  have fy := solve_force_ae M hS hν y le_rfl x.snd forcing
+  have force := fx.trans fy.symm
   filter_upwards [StokesEvaluation.trace_ae (scale M) hS v,
     (StokesEvaluation.trace_ae (scale M) hT u).filter_mono (ae_mono hμ),
     ae_restrict_mem (μ:=(volume : Measure ℝ)) measurableSet_Icc] with r hv hu hr
   have e := StokesCausality.equal_history M false hT hS hν u v
-    (au.trans av.symm) force hr ht le_rfl
+    (au.trans (initial.symm.trans av.symm)) force hr ht le_rfl
   have high := StokesCausality.injective_embedding M (hv.symm.trans (e.symm.trans hu))
   exact congrArg (SpectralInterpolation.middle M) high
 
