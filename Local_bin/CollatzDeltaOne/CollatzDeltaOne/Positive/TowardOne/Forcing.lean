@@ -265,7 +265,10 @@ theorem phase_words_average {r M n g J L : ℕ}
     (hj : ∀ w ∈ S, marked (3^(r+1)) (b w) n ≤ J) :
     (S.card : ℝ) ≤ 2 * (earlyCost r L + fraction g J) * 4^n := by
   let K := 2*M+1
-  let P := fun (a : ℕ) (w : Word (2*n)) => ∀ i < L, m w (a*L+i) = 0
+  -- Use the same decision procedure when counting either fibre.
+  obtain ⟨P, hP⟩ : ∃ P : ℕ → Word (2*n) → Prop,
+      ∀ a w, P a w ↔ ∀ i < L, m w (a*L+i) = 0 :=
+    ⟨fun a w => ∀ i < L, m w (a*L+i) = 0, fun _ _ => Iff.rfl⟩
   have hpos : 1 ≤ L :=
     (show 1 ≤ (2^(2*g-3):ℕ)^2 from Nat.succ_le_of_lt (by positivity)).trans hL
   have hroom (a : ℕ) (ha : a ∈ range (2*(K+1))) :
@@ -287,7 +290,7 @@ theorem phase_words_average {r M n g J L : ℕ}
       intro a ha
       obtain ⟨ha,hbad⟩ := mem_filter.mp ha
       have hfit' := hroom a ha
-      change ¬ (∀ i < L, m w (a*L+i) = 0) at hbad
+      rw [hP] at hbad
       push Not at hbad
       obtain ⟨i,hi,hm'⟩ := hbad
       have he : (a*L+i)/L = a := by
@@ -310,7 +313,7 @@ theorem phase_words_average {r M n g J L : ℕ}
     have hspace : a*L+depth (b w (a*L))+(g+1) ≤ n := by omega
     obtain ⟨hl,he⟩ := phase_origin (r := r) (u := a*L) (g := g) (L := L)
       (h w hw) (fun i _ => pc_le_two w i) (hb w hw) hnz (hj w hw)
-      (by omega) hspace hzero
+      (by omega) hspace ((hP a w).mp hzero)
     exact ⟨hl, by omega, he⟩
 
 
