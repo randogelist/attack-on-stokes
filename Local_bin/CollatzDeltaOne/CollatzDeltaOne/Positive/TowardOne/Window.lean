@@ -286,7 +286,7 @@ private theorem decode {D : ℤ} {c : ℕ → ℕ} {b m b' m' : ℕ → ℤ} {g 
   exact mul_le_mul_of_nonneg_right (le_mul_of_one_le_right (by decide)
     (one_le_pow₀ (by decide : (1:ℤ) ≤ 3))) (abs_nonneg _)
 
-private theorem spacing {g p q : ℕ} {b : ℤ} (hg : 2 ≤ g) (hb : ¬ (4:ℤ) ∣ b)
+theorem spacing {g p q : ℕ} {b : ℤ} (hg : 2 ≤ g) (hb : ¬ (4:ℤ) ∣ b)
     (hle : q < p) (h : (4:ℤ)^g ∣ b*3^p - b*3^q) : 2^(2*g-3) ≤ p-q := by
   have he : b*3^p - b*3^q = 3^q * (b*(3^(p-q)-1)) := by
     have heq : (3:ℤ)^p = 3^q * 3^(p-q) := by rw [← pow_add, Nat.add_sub_of_le hle.le]
@@ -305,7 +305,7 @@ def FitsPhase (D star : ℤ) (c : ℕ → ℕ) (g M p : ℕ) : Prop :=
   ∃ b m : ℕ → ℤ, Chain D c b m g ∧ b 0 = star*3^p ∧
     Centered D b g ∧ marked D b (g+1) ≤ M
 
-private def tiny (D star : ℤ) (g p : ℕ) : Prop :=
+def tiny (D star : ℤ) (g p : ℕ) : Prop :=
   40000 * 3^g * |star * 3^p| ≤ D
 
 private def Label (D star : ℤ) (c : ℕ → ℕ) (g : ℕ) :
@@ -314,7 +314,7 @@ private def Label (D star : ℤ) (c : ℕ → ℕ) (g : ℕ) :
       b 0 = star*3^p ∧ Centered D b g ∧ code D b g = a
   | .inr a, p => ¬ tiny D star g p ∧ p % (g+10) = a
 
-private theorem close_top {D star : ℤ} {g p q : ℕ} (h : 2*|star * 3^p| ≤ D)
+theorem close_top {D star : ℤ} {g p q : ℕ} (h : 2*|star * 3^p| ≤ D)
     (ht : ¬ tiny D star g q) (hl : q < p) (he : p % (g+10) = q % (g+10)) : False := by
   have hh : q + (g+10) ≤ p := by
     have hp := Nat.mod_add_div p (g+10)

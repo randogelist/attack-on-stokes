@@ -1,3 +1,6 @@
+import CollatzDeltaOne.Positive.TowardOne.Chord
+import CollatzDeltaOne.Positive.TowardOne.Average
+import CollatzDeltaOne.Positive.TowardOne.Fan
 import CollatzDeltaOne.Positive.TowardOne.Fast
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
 import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
@@ -524,6 +527,36 @@ theorem early_window_decimal :
 #print axioms early_window_limit
 #print axioms early_window_tower
 #print axioms early_window_decimal
+
+private theorem median_improves {d e : ℕ} (h : d < e) :
+    floorAt (digits (100 * 2^e)) < floorAt (Median.rank (100 * 2^d)) := by
+  have hh : (2:ℕ)^d < 2^e := pow_lt_pow_right₀ (by decide) h
+  have hq : Median.rank (100 * 2^d) - 1 < digits (100 * 2^e) - 1 := by
+    unfold digits Median.rank
+    omega
+  have hp := Nat.mul_lt_mul_of_pos_left
+    (pow_lt_pow_right₀ (by decide : 1 < (3:ℕ)) hq) (by decide : 0 < (2:ℕ))
+  unfold floorAt
+  apply div_lt_div_of_pos_right _ drift_pos
+  exact one_div_lt_one_div_of_lt (by positivity)
+    (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
+
+def medianRank : ℕ := Median.rank (100 * 2^3681)
+
+theorem median_gain :
+    floorAt earlyWindowRank < floorAt medianRank ∧
+    ∃ δ : ℝ, floorAt medianRank ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := Average.histogram (R := 2^2172)
+    (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) Early.fast_attenuation
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  exact ⟨median_improves (by decide : (3681:ℕ) < 4417),
+    Average.close (five_hundred 3681 (by decide)) ha hb he hg
+      (Average.convert_cost 2172 3681 (by decide) (by decide) (by decide))⟩
+
+#print axioms Square.joint_bound_from
+#print axioms Median.median_survival
+#print axioms Fan.suffix_sum
+#print axioms median_gain
 
 end CollatzDeltaOne.Positive.TowardOne
 end

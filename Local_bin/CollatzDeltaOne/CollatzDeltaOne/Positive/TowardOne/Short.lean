@@ -35,7 +35,7 @@ private theorem pair_norm_sq (θ : ℝ) :
   ring
 
 /-- Chord bound on the centered interval for the positive character. -/
-private theorem centered_norm {D : ℕ} [NeZero D] (b : ℤ)
+theorem centered_norm {D : ℕ} [NeZero D] (b : ℤ)
     (hc : 2 * |b| ≤ (D : ℤ)) {x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ Real.pi/2)
     (hl : x * (D:ℝ) ≤ Real.pi * |(b:ℝ)|) :
     ‖(1 : ℂ) + ZMod.stdAddChar (b : ZMod D)‖ ≤ 2 * Real.cos x := by
