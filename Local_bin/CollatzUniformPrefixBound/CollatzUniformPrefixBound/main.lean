@@ -80,4 +80,9 @@ theorem consequences :
   obtain ⟨C,hC,h⟩ := main
   exact of_bx34_count hC h
 
+#print axioms CollatzUniformPrefixBound.main
+#print axioms CollatzUniformPrefixBound.uniform_minimum_tail
+#print axioms CollatzUniformPrefixBound.fixed_natural_density
+#print axioms CollatzUniformPrefixBound.consequences
+
 end CollatzUniformPrefixBound

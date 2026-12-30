@@ -24,7 +24,8 @@ name = "CollatzUniformMinimumTail"
 [[lean_lib]]
 name = "CollatzDeltaOne"
 srcDir = "../CollatzDeltaOne"
-globs = ["CollatzDeltaOne.Spine.Assemble", "CollatzDeltaOne.Spine.RawMix", "CollatzDeltaOne.Spine.Abel"]
+# Lake must also recognize imported modules such as Ordinary and Raw.
+globs = ["CollatzDeltaOne.Spine.+"]
 
 [[lean_lib]]
 name = "CollatzUniformPrefixBound"
