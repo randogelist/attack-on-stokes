@@ -68,7 +68,7 @@ private theorem slack_step (p : ℕ) :
     omega
   · have he : unitCost (p+1) = unitCost p * 2 := by
       unfold unitCost
-      rw [show p+1-(p+1)/25 = (p-p/25)+1 by omega, pow_succ, Nat.mul_assoc]
+      rw [show p+1-(p+1)/25 = (p-p/25)+1 by omega, pow_succ (2:ℕ) (p-p/25), Nat.mul_assoc]
     rw [he, Nat.mul_comm (unitCost p) 2, ← Nat.mul_assoc, ← Nat.mul_assoc 2 (50-p%25),
       Nat.add_comm, ← Nat.succ_mul]
     exact Nat.mul_le_mul_right _ (by omega)

@@ -1,3 +1,5 @@
+import CollatzDeltaOne.Positive.Trimmed.Optimized.Threshold
+import CollatzDeltaOne.Positive.Trimmed.Optimized.Budget
 import CollatzDeltaOne.GoodPaths.Core
 import CollatzDeltaOne.Positive.Cubic.Spine.Fiber
 import CollatzDeltaOne.Positive.TowardOne.Linear
@@ -252,6 +254,111 @@ theorem from_seventh {D : ℕ} (hD : 500 ≤ D) {A B : ℝ} (ha : 0 ≤ A) (hb :
 #print axioms good_offset_bounded
 #print axioms linear_rate
 #print axioms from_seventh
+
+/-! Specialize the order-nine tail without evaluating the large powers.
+The carry and damping estimates are shared with Trimmed.Optimized. -/
+section
+open Trimmed.Optimized
+
+def reducedRank : ℕ := digits (100 * 2^442702)
+def reducedBound : ℝ := floorAt reducedRank
+
+private theorem histogram_price :
+    0 ≤ total (2^258197) ∧ ∀ t : ℕ, 1 ≤ t →
+      (t:ℝ)^9 * err t ≤ total (2^258197) * (2:ℝ)^t := by
+  refine Effective.joint_bound_from 9 (price (2^258197)) ?_
+  exact Effective.coeff_bound_from 12 2960 (2^258197)
+    (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) quota (fun _ hr => carry hr)
+
+private theorem convert_budget {a d : ℕ} (h : a*6 ≤ d*7) :
+    25 * ((2:ℝ)^a)^6 ≤ 25 * (((2^d:ℕ):ℝ))^7 := by
+  rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul, ← pow_mul]
+  exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by norm_num) h) (by norm_num)
+
+private theorem smaller {d e : ℕ} (h : d < e) :
+    floorAt (digits (100 * 2^e)) < floorAt (digits (100 * 2^d)) := by
+  have hh : (2:ℕ)^d < 2^e := pow_lt_pow_right₀ (by decide) h
+  have hq : digits (100 * 2^d) - 1 < digits (100 * 2^e) - 1 := by
+    unfold digits
+    omega
+  have hp := Nat.mul_lt_mul_of_pos_left
+    (pow_lt_pow_right₀ (by decide : 1 < (3:ℕ)) hq) (by decide : 0 < (2:ℕ))
+  unfold floorAt
+  apply div_lt_div_of_pos_right _ drift_pos
+  exact one_div_lt_one_div_of_lt (by positivity)
+    (mul_lt_mul_of_pos_left (pow_lt_pow_right₀ (by norm_num) hp) (by norm_num))
+
+theorem seventh_power :
+    floorAt (digits (100 * 2^516485)) < reducedBound ∧
+    ∃ δ : ℝ, reducedBound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨ha,he⟩ := histogram_price
+  obtain ⟨hb,hg⟩ := Effective.geom_bound 9 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
+  have hd : 500 ≤ (2:ℕ)^442702 := (show 500 ≤ (2:ℕ)^9 by decide).trans
+    (Nat.pow_le_pow_right (by decide) (by decide))
+  exact ⟨smaller (by decide : (442702:ℕ) < 516485), from_seventh hd ha hb he hg
+    (budget.trans (convert_budget (by decide : (516485:ℕ)*6 ≤ 442702*7)))⟩
+
+end
+
+/-- A rational floor independent of the logarithm in the drift. -/
+def divisor (r : ℕ) : ℕ := 3 * 2^(2 * 3^(r-1))
+
+private theorem strict_floor (r : ℕ) : 1 / (divisor r : ℝ) < floorAt r := by
+  have hd : drift ≤ 1/6 := by
+    unfold drift
+    linarith only [Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 4/3)]
+  unfold divisor floorAt
+  push_cast
+  generalize (2 * 3^(r-1) : ℕ) = p
+  have hp : (0:ℝ) < 2^p := by positivity
+  rw [lt_div_iff₀ drift_pos, div_mul_eq_mul_div, div_lt_div_iff₀ (by positivity) (by positivity)]
+  linarith only [mul_le_mul_of_nonneg_right hd hp.le,hp]
+
+theorem rational_limit :
+    ∃ δ : ℝ, 1 / (divisor reducedRank : ℝ) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨_,δ,hd,hu,ht⟩ := seventh_power
+  exact ⟨δ, (strict_floor reducedRank).trans_le hd, hu, ht⟩
+
+#print axioms seventh_power
+#print axioms rational_limit
+
+/-- Round the integer denominator up to a tower of twos. -/
+private theorem round_divisor (d : ℕ) (hd : 10 ≤ d) :
+    divisor (digits (100*d)) ≤ 2^(2^(128*d)) := by
+  let r := digits (100*d)
+  have he : 2 + 2*(r-1) ≤ 128*d := by unfold r digits; omega
+  have hh : 3^(r-1) ≤ (2:ℕ)^(2*(r-1)) := by
+    rw [pow_mul]
+    exact Nat.pow_le_pow_left (by decide) _
+  have hx : 2 + 2*3^(r-1) ≤ (2:ℕ)^(128*d) := by
+    have hp : 0 < (2:ℕ)^(2*(r-1)) := by positivity
+    refine le_trans ?_ (Nat.pow_le_pow_right (by decide : 0 < 2) he)
+    rw [pow_add]
+    omega
+  change 3 * 2^(2*3^(r-1)) ≤ _
+  refine le_trans ?_ (Nat.pow_le_pow_right (by decide : 0 < 2) hx)
+  rw [pow_add]
+  exact Nat.mul_le_mul_right _ (by decide : (3:ℕ) ≤ 2^2)
+
+private theorem round_at (m : ℕ) (hm : 4 ≤ m) :
+    1 / (2:ℝ)^(2^(2^(m+7) : ℕ) : ℕ) ≤ 1 / (divisor (digits (100*2^m)) : ℝ) := by
+  have hd : 10 ≤ (2:ℕ)^m := (show 10 ≤ (2:ℕ)^4 by decide).trans
+    (Nat.pow_le_pow_right (by decide) hm)
+  have he : (2:ℕ)^(m+7) = 128*2^m := by rw [pow_add, Nat.mul_comm, show (2:ℕ)^7 = 128 by decide]
+  rw [he]
+  apply one_div_le_one_div_of_le
+  · unfold divisor; positivity
+  · exact_mod_cast round_divisor _ hd
+
+theorem tower_limit :
+    ∃ δ : ℝ, 1 / (2:ℝ)^(2^(2^442709 : ℕ) : ℕ) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,ht⟩ := rational_limit
+  exact ⟨δ, (round_at 442702 (by decide)).trans_lt hl, hu, ht⟩
+
+#print axioms tower_limit
 
 end CollatzDeltaOne.Positive.TowardOne
 end
