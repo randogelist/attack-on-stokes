@@ -56,10 +56,10 @@ private theorem from_sixth {D : ℕ} (hD : 500 ≤ D) (hl : 3^128 ≤ D)
 
 private theorem both : Component.Reserve start ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
-  obtain ⟨ha, he⟩ := Refined.histogram
+  obtain ⟨ha, he⟩ := Staged.histogram
   obtain ⟨hb, hg⟩ := geom_bound 8 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have h : Refined.total ≤ budget := by
-    norm_num [Refined.total, budget, geom, ConditionalClosure.Reciprocal20.expConstant,
+  have h : Staged.total ≤ budget := by
+    norm_num [Staged.total, budget, geom, ConditionalClosure.Reciprocal20.expConstant,
       Nat.factorial]
   exact from_sixth (D := cutoff) (by decide) (by decide) ha hb he hg
     ((add_le_add (mul_le_mul_of_nonneg_left h (by unfold Rate.constant; positivity))
@@ -75,9 +75,9 @@ theorem decimal :
     ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^124)) < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
   Checked.decimal_of_digits 124 (TowardOne.Median.rank start) (by decide) density.2
 
-theorem gain : floorAt (TowardOne.Median.rank (100 * 2^409)) < bound :=
+theorem gain : floorAt (TowardOne.Median.rank (100 * 2^408)) < bound :=
   Improved.floor_gain (r := TowardOne.Median.rank start)
-    (s := TowardOne.Median.rank (100 * 2^409)) (by decide)
+    (s := TowardOne.Median.rank (100 * 2^408)) (by decide)
 
 #print axioms tight
 #print axioms least

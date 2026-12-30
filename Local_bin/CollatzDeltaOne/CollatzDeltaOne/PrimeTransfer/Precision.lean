@@ -7,7 +7,8 @@ noncomputable section
 namespace CollatzDeltaOne.PrimeTransfer.Precision
 open Filter Topology CollatzDeltaOne.Positive
 set_option autoImplicit false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 800000
+set_option exponentiation.threshold 80
 set_option maxRecDepth 8192
 
 theorem limits {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
@@ -71,20 +72,32 @@ private theorem compare_scale {T N : ℕ} (hN : 0 < N) :
   exact (mul_le_of_le_one_right (by positivity) hd).trans
     (one_div_le_one_div_of_le (by positivity) hn)
 
+private theorem both_at {T n N : ℕ} {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
+    (hr : Component.Reserve T) (hl : Positive.floorAt (Positive.TowardOne.Median.rank T) ≤ δ)
+    (ht : δ ≤ 1) (hn : 0 < n) (hu : n ≤ N)
+    (hb : ¬ CollatzDensity.OrdinaryTerminates n) :
+    1 / ((Component.scale T * N : ℕ) : ℝ) ≤ 1-δ ∧
+    1 / ((Component.scale T * N : ℕ) : ℝ) ≤ δ := by
+  have hN := hn.trans_le hu
+  refine ⟨?_, (compare_scale (T := T) hN).trans hl⟩
+  have hsc : 0 < Component.scale T := by unfold Component.scale; positivity
+  have hp : (0:ℝ) < ((Component.scale T * N : ℕ):ℝ) :=
+    Nat.cast_pos.mpr (Nat.mul_pos hsc hN)
+  rw [div_le_iff₀ hp, mul_comm]
+  exact (Component.deficit hr hn hb hd).trans
+    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_left _ hu))
+      (sub_nonneg.mpr ht))
+
 /-- A bad start through N forces both fates to have density at least gap N. -/
 theorem both_sides {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {n N : ℕ} (hn : 0 < n) (hu : n ≤ N)
     (hb : ¬ CollatzDensity.OrdinaryTerminates n) :
-    gap N ≤ 1-δ ∧ gap N ≤ δ := by
-  obtain ⟨hl,ht⟩ := limits hd
-  have hN := hn.trans_le hu
-  refine ⟨?_, (compare_scale (T := Front.start) hN).trans hl⟩
-  have hsc : 0 < Component.scale Front.start := by unfold Component.scale; positivity
-  have hp : (0:ℝ) < ((Component.scale Front.start * N : ℕ):ℝ) := Nat.cast_pos.mpr (Nat.mul_pos hsc hN)
-  rw [gap, div_le_iff₀ hp, mul_comm]
-  exact (Component.explicit_gap hn hb hd).trans
-    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (Nat.mul_le_mul_left _ hu))
-      (sub_nonneg.mpr ht))
+    gap N ≤ 1-δ ∧ gap N ≤ δ :=
+  both_at hd Front.reserve (limits hd).1 (limits hd).2 hn hu hb
+
+private theorem product_lower {g d : ℝ} (h : g ≤ 1-d ∧ g ≤ d) :
+    g*(1-g) ≤ (1-d)*d := by
+  linarith only [mul_nonneg (sub_nonneg.mpr h.1) (sub_nonneg.mpr h.2)]
 
 theorem sharp_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {n N : ℕ} (hn : 0 < n) (hu : n ≤ N)
@@ -92,8 +105,7 @@ theorem sharp_gap {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     {P Q : Lists} (hne : Populated P Q) (h : Transfer P Q (1-δ)) :
     gap N * (1-gap N) ≤ liminf (J P Q) atTop := by
   rw [(half_limit hd hne h).liminf_eq]
-  obtain ⟨h₁,h₂⟩ := both_sides hd hn hu hb
-  linarith only [mul_nonneg (sub_nonneg.mpr h₁) (sub_nonneg.mpr h₂)]
+  exact product_lower (both_sides hd hn hu hb)
 
 /-- Reconstruction uses the two separate ordinary-clock limits. -/
 theorem reconstruction {δ : ℝ} {central delayed : ℕ → ℝ}
