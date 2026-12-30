@@ -63,6 +63,16 @@ theorem main : 0 < Shorter.bound ∧
     ∃ δ : ℝ, Shorter.bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
   Shorter.density
 
+/-- Unconditional decimal bound for the natural density of positive
+integers reaching 1. The count excludes its upper endpoint. -/
+theorem natural_density :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^218)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) :=
+  Shorter.decimal
+
+#print axioms natural_density
 #print axioms Checked.histogram
 #print axioms Checked.fourth_budget
 #print axioms CollatzDeltaOne.Positive.Windows.main

@@ -2,8 +2,8 @@ import CollatzDeltaOne.Positive.TowardOne.Origins
 
 /-!
 Use the same exit criterion as TowardOne.Fan. A nonzero carry spoils
-at most one of the disjoint blocks. Keeping fifteen out of sixteen
-parts pays only 16/15 in the average, at the price of shorter blocks.
+at most one of the disjoint blocks. Keeping seven out of eight
+parts pays only 8/7 in the average, at the price of shorter blocks.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Windows.Origins
@@ -50,17 +50,17 @@ private theorem branch_origin {r n g u L : ℕ} (w : Word (2*n))
     exact hx
 
 private theorem many_origins {r n g K L : ℕ}
-    (hfit : 16*K*L + 23*(r+1)/29 + (g+1) ≤ n) (hL : 1 ≤ L)
+    (hfit : 8*K*L + 23*(r+1)/29 + (g+1) ≤ n) (hL : 1 ≤ L)
     (w : Word (2*n)) (b : Word (2*n) → ℕ → ℤ) {m : ℕ → ℤ}
     (h : Chain (3^(r+1)) (pc w) (b w) m n)
     (hb : Centered (3^(r+1)) (b w) n) (hne : ∀ i ≤ n, b w i ≠ 0)
     (hk : (nz m n).card ≤ K) :
-    15*K ≤ ((range (16*K)).filter fun a => Branch r g n (a*L) L (b w (a*L)) w b).card := by
+    7*K ≤ ((range (8*K)).filter fun a => Branch r g n (a*L) L (b w (a*L)) w b).card := by
   let P := fun a : ℕ => Branch r g n (a*L) L (b w (a*L)) w b
-  have hs : ((range (16*K)).filter fun a => ¬ P a) ⊆ (nz m n).image (fun i => i/L) := by
+  have hs : ((range (8*K)).filter fun a => ¬ P a) ⊆ (nz m n).image (fun i => i/L) := by
     intro a ha
     obtain ⟨ha,hbad⟩ := mem_filter.mp ha
-    have ha' : a+1 ≤ 16*K := mem_range.mp ha
+    have ha' : a+1 ≤ 8*K := mem_range.mp ha
     have h1 := Nat.mul_le_mul_right L ha'
     rw [Nat.succ_mul] at h1
     have hne' := hne (a*L) (by omega)
@@ -75,27 +75,27 @@ private theorem many_origins {r n g K L : ℕ}
       rw [mul_comm a L, Nat.mul_add_div hL, Nat.div_eq_of_lt hi, add_zero]
     exact hout (mem_image.mpr ⟨a*L+i,mem_filter.mpr ⟨mem_range.mpr (by omega),hm⟩,he⟩)
   have hh := (card_le_card hs).trans (card_image_le.trans hk)
-  have hcount := card_filter_add_card_filter_not (s := range (16*K)) P
+  have hcount := card_filter_add_card_filter_not (s := range (8*K)) P
   rw [card_range] at hcount
-  change 15*K ≤ ((range (16*K)).filter P).card
+  change 7*K ≤ ((range (8*K)).filter P).card
   omega
 
 private theorem weighted_average {α : Type} (S : Finset α) (K : ℕ) (hK : 0 < K)
     (P : ℕ → α → Prop) (F : α → ℝ) (hF : ∀ w ∈ S, 0 ≤ F w)
-    (hc : ∀ w ∈ S, 15*K ≤ ((range (16*K)).filter fun a => P a w).card)
-    {B : ℝ} (hB : ∀ a < 16*K, (∑ w ∈ S.filter (P a), F w) ≤ B) :
-    (∑ w ∈ S, F w) ≤ (16/15) * B := by
+    (hc : ∀ w ∈ S, 7*K ≤ ((range (8*K)).filter fun a => P a w).card)
+    {B : ℝ} (hB : ∀ a < 8*K, (∑ w ∈ S.filter (P a), F w) ≤ B) :
+    (∑ w ∈ S, F w) ≤ (8/7) * B := by
   have hk : (0:ℝ) < K := by exact_mod_cast hK
-  apply le_of_mul_le_mul_left _ (by positivity : 0 < (15:ℝ) * K)
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < (7:ℝ) * K)
   calc
-    _ = ∑ w ∈ S, (15:ℝ) * K * F w := mul_sum _ _ _
-    _ ≤ ∑ w ∈ S, ∑ a ∈ range (16*K), if P a w then F w else 0 := by
+    _ = ∑ w ∈ S, (7:ℝ) * K * F w := mul_sum _ _ _
+    _ ≤ ∑ w ∈ S, ∑ a ∈ range (8*K), if P a w then F w else 0 := by
       refine sum_le_sum ?_
       intro w hw
       rw [← sum_filter, sum_const, nsmul_eq_mul]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc w hw) (hF w hw)
-    _ = ∑ a ∈ range (16*K), ∑ w ∈ S, if P a w then F w else 0 := sum_comm
-    _ ≤ ∑ _a ∈ range (16*K), B := by
+    _ = ∑ a ∈ range (8*K), ∑ w ∈ S, if P a w then F w else 0 := sum_comm
+    _ ≤ ∑ _a ∈ range (8*K), B := by
       refine sum_le_sum ?_
       intro a ha
       rw [← sum_filter]
@@ -107,7 +107,7 @@ private theorem weighted_average {α : Type} (S : Finset α) (K : ℕ) (hK : 0 <
 /-- Use a common bound for each fixed origin. The number of sparse
 exceptions only affects the block length required by the room estimate. -/
 theorem branches {r M n g L : ℕ}
-    (hfit : 16*(2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n)
+    (hfit : 8*(2*M+1+1)*L + 23*(r+1)/29 + (g+1) ≤ n)
     (hL : 1 ≤ L)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
     (h : ∀ w ∈ S, Chain (3^(r+1)) (pc w) (b w) (m w) n)
@@ -117,7 +117,7 @@ theorem branches {r M n g L : ℕ}
     (F : Word (2*n) → ℝ) (hF : ∀ w ∈ S, 0 ≤ F w)
     {B : ℝ} (hB : ∀ u : ℕ, u ≤ n → ∀ T ⊆ S,
       (∀ w ∈ T, Branch r g n u L (b w u) w b) → (∑ w ∈ T, F w) ≤ B) :
-    (∑ w ∈ S, F w) ≤ (16/15) * B := by
+    (∑ w ∈ S, F w) ≤ (8/7) * B := by
   let K := 2*M+1+1
   let P := fun (a : ℕ) (w : Word (2*n)) => Branch r g n (a*L) L (b w (a*L)) w b
   refine weighted_average S K (by unfold K; omega) P F hF ?_ ?_

@@ -1,7 +1,7 @@
 import CollatzDeltaOne.Positive.Windows.Improved
 import CollatzDeltaOne.Positive.Windows.Band
 
-/-! The 96-pair estimate with a ninth moment gives order seven for
+/-! The 91-pair estimate with a ninth moment gives order seven for
 the histogram, retaining five powers at the median cutoff. -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Windows.Shorter
@@ -13,16 +13,16 @@ set_option autoImplicit false
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 8192
 
-def start : ℕ := 100 * 2^756
+def start : ℕ := 100 * 2^718
 def bound : ℝ := floorAt (TowardOne.Median.rank start)
 def price (R : ℕ) : ℝ := ((R:ℝ)+1)^9 + 100 * Cross.outsideFive 9
 def total (R : ℕ) : ℝ :=
   (128:ℝ)^9 * (4 * geom 9 (3/4) + 3*2 * price R)
 
-theorem histogram : 0 ≤ total (2^403) ∧ ∀ t : ℕ, 3^128 ≤ t →
-    (t:ℝ)^7 * err t ≤ total (2^403) * (2:ℝ)^t := by
-  refine Energy.joint_bound_from 7 (price (2^403)) ?_
-  exact Cross.coeff_five 9 (2^403)
+theorem histogram : 0 ≤ total (2^382) ∧ ∀ t : ℕ, 3^128 ≤ t →
+    (t:ℝ)^7 * err t ≤ total (2^382) * (2:ℝ)^t := by
+  refine Energy.joint_bound_from 7 (price (2^382)) ?_
+  exact Cross.coeff_five 9 (2^382)
     (one_le_pow₀ (by decide : 1 ≤ (2:ℕ))) Band.attenuation
 
 private def slope : ℝ := Rate.constant * (128:ℝ)^9 * (3*2)
@@ -73,9 +73,9 @@ private theorem convert_cost (n d : ℕ) (hn : 7 ≤ n) (hl : 600 ≤ n*9)
     ← pow_mul (2:ℝ) d 5, mul_assoc, ← pow_add]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ h he) (by norm_num)
 
-theorem fifth_budget : Rate.constant * total (2^403) + Rate.constant * geom 7 (99/100) ≤
-    25 * (((2^756:ℕ):ℝ))^5 :=
-  convert_cost 403 756 (by decide) (by decide) (by decide)
+theorem fifth_budget : Rate.constant * total (2^382) + Rate.constant * geom 7 (99/100) ≤
+    25 * (((2^718:ℕ):ℝ))^5 :=
+  convert_cost 382 718 (by decide) (by decide) (by decide)
 
 private theorem from_fifth {D : ℕ} (hD : 500 ≤ D) (hl : 3^128 ≤ D)
     {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
@@ -97,8 +97,8 @@ theorem density : 0 < bound ∧
     ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨ha, he⟩ := histogram
   obtain ⟨hb, hg⟩ := geom_bound 7 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  have hd : 500 ≤ (2:ℕ)^756 := Checked.lower_power (b := 9) (by decide) (by decide)
-  have hl : 3^128 ≤ (2:ℕ)^756 := Checked.lower_power (b := 256) (by decide) (by decide)
+  have hd : 500 ≤ (2:ℕ)^718 := Checked.lower_power (b := 9) (by decide) (by decide)
+  have hl : 3^128 ≤ (2:ℕ)^718 := Checked.lower_power (b := 256) (by decide) (by decide)
   exact ⟨floorAt_pos _, from_fifth hd hl ha hb he hg fifth_budget⟩
 
 private theorem blocks (a b k i j m n : ℕ)
@@ -116,16 +116,16 @@ private theorem half_rank {a b : ℕ} (h : 25*a ≤ b) :
   unfold TowardOne.Median.rank
   omega
 
-private theorem binary_to_decimal : 25*(2:ℕ)^756 ≤ 10^229 :=
-  blocks 93 28 3 477 145 756 229
+private theorem binary_to_decimal : 25*(2:ℕ)^718 ≤ 10^218 :=
+  blocks 93 28 7 67 22 718 218
     (by decide) (by decide) (by decide) (by decide)
 
-theorem digits_le : TowardOne.Median.rank start ≤ 2*10^229 :=
+theorem digits_le : TowardOne.Median.rank start ≤ 2*10^218 :=
   half_rank binary_to_decimal
 
 theorem decimal :
-    ∃ δ : ℝ, Checked.decimalFloor 229 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
-  Checked.decimal_of_digits 229 (TowardOne.Median.rank start) digits_le density.2
+    ∃ δ : ℝ, Checked.decimalFloor 218 < δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) :=
+  Checked.decimal_of_digits 218 (TowardOne.Median.rank start) digits_le density.2
 
 end CollatzDeltaOne.Positive.Windows.Shorter
 end
