@@ -1,5 +1,5 @@
-import CollatzDeltaOne.PotentialImprovement.Spine.AnalyticUDerivative
-import CollatzDeltaOne.PotentialImprovement.Spine.AnalyticFDerivative
+import CollatzDeltaOne.PotentialImprovement.Spine.FactoredUDerivative
+import CollatzDeltaOne.PotentialImprovement.Spine.FactoredFDerivative
 
 namespace CollatzDeltaOne.PotentialImprovement
 
@@ -9,8 +9,8 @@ noncomputable def analyticSlope (C D k : ℝ) : ℝ :=
 theorem analyticSlopeDerivative (C D k : ℝ) (hC : 0 < C) (hk : 0 < k) :
     HasDerivAt (analyticSlope C D)
       (analyticSlope C D k/k*((33*k-1)*analyticA k-1)) k := by
-  have hu := analyticUDerivative C k hk
-  have hf := analyticFDerivative D k hk
+  have hu := factoredUDerivative C k hk
+  have hf := factoredFDerivative D k hk
   have hp := analyticU_pos C k hC hk
   have hd := ((hasDerivAt_id k).const_mul (33:ℝ)).mul hu
   have hn : 33*k*analyticU C k ≠ 0 := by positivity
