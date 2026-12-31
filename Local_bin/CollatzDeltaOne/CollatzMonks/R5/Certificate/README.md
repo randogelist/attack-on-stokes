@@ -22,6 +22,31 @@ $$
 
 Indeed, [linear amplification](../Spine/Amplification.lean) turns any permanent failure at $n$ into a lower bound $F_m>1/(Dn)$ at every sufficiently large scale, for a fixed positive $D$. This contradicts a vanishing liminf. The argument does not require the separate sharp clock law, the convergence of $F_m$, Rozier LBH or a prime distribution estimate.
 
+## CRT and the R5 liminf
+
+[CRT](CRT.lean) is the prime number theorem sought for these same R5 shells. Its witness form uses one cutoff per precision. Write $W_X$ for the log-weighted prime-root mean defined below. For every integer $k\ge1$, find $X\ge\max(2,k)$ and $m\ge X$ satisfying both inequalities at **the same cutoff**.
+
+$$
+\begin{aligned}
+W_X(F_m/2)&\ge 1/25,\\
+W_X(u)&<1/25\qquad\text{for all }1/(2k)\le u\le1/2.
+\end{aligned}
+$$
+
+The first line uses the exact fraction and deadline of `CX_0`. The second line concerns only the prime sum. Since $0\le F_m\le1$, these comparisons force $F_m/2<1/(2k)$. Thus this same $m$ satisfies $kJ_m<3q$. The proof uses no prior convergence assumption. The existence of witnesses at **all** precisions is open.
+
+| Lean result | Meaning |
+|---|---|
+| `CRTWitness.integer` | One witness gives the original integer test on the same shell. |
+| `CRT.to_liminf` | CRT implies $\liminf_m F_m=0$. |
+| `CRT.close` and `CRT.certificates` | CRT implies ordinary Collatz and supplies orbit certificates at every precision. |
+| `CRT.iff_lowerBound` | Under uniform separation, CRT is equivalent to hitting $1/25$ at arbitrarily large cutoffs with $m\ge X$. |
+| `CRT.iff_liminf` and `CRT.of_CX_0` | With uniform separation and cofinal zero-phase mass, the vanishing liminf suffices to construct CRT witnesses. In particular full `CX_0` suffices. |
+
+[The first example](FirstCRT.lean) uses $k=1$ and $X=m=3$. The six starts $8,11,14,17,20,23$ all hit by time $25$. The only root through 3 is 3, giving $W_3(0)=\log(3)/18$ and $W_3(1/2)=-\log(3)/36$. This proves just the first precision.
+
+**Analytic boundary.** `CRT.UniformGap` requires that for each fixed $k$, every sufficiently large cutoff separates the whole indicated phase interval. The fixed-phase BX-38 inputs supply `CRT.ZeroMass` in [main.lean](main.lean). They do not prove this uniform estimate in the formalization. The original window test below avoids that extra estimate by keeping the same shell over all cutoffs in a finite window. Neither prime distribution statement supplies the Collatz-specific lower bound.
+
 ## Two roles of prime roots
 
 [OrbitCertificates.lean](OrbitCertificates.lean) uses the [existing Boolean verifier](../../../CollatzDeltaOne/PrimeTransfer/Agreement/FiniteTest.lean). A vanishing liminf supplies a certificate at each positive precision. The [cofinal criterion](../../../CollatzDeltaOne/PrimeTransfer/Main.lean) identifies ordinary Collatz with certificates at unbounded precisions. The [Rozier implication](../../../CollatzDeltaOne/Monks/RozierLBH/main.lean) also gives that family under LBH. These are existence statements. A certificate at a single precision does not establish Collatz.

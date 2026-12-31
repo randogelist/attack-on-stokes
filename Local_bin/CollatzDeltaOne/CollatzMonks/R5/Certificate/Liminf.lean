@@ -51,7 +51,7 @@ theorem liminf_iff : liminf misses atTop = 0 ↔
 def SmallShells : Prop :=
   ∀ k : ℕ, 0 < k → ∃ m ≥ k, k * J m (clock m) < 3 * q m
 
-private theorem scale_iff (m k : ℕ) (hk : 0 < k) :
+theorem scale_iff (m k : ℕ) (hk : 0 < k) :
     misses m < 1 / (k : ℝ) ↔ k * J m (clock m) < 3 * q m := by
   have hn : 0 < q m := by unfold q; positivity
   unfold misses frac
