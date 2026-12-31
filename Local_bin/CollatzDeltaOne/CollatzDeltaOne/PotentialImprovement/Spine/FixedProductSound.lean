@@ -2,7 +2,7 @@ import CollatzDeltaOne.PotentialImprovement.Spine.FixedProduct
 
 namespace CollatzDeltaOne.PotentialImprovement
 
-def exactProduct : List (ℕ × ℕ) → ℝ
+noncomputable def exactProduct : List (ℕ × ℕ) → ℝ
   | [] => 1
   | r :: rs => ((r.1 : ℝ)/r.2) * exactProduct rs
 
