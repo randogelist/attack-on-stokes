@@ -1,5 +1,4 @@
 import CollatzDeltaOne.PotentialImprovement.Spine.ParametricPrimitive
-import CollatzDeltaOne.PotentialImprovement.Spine.AnalyticTangent
 
 open MeasureTheory intervalIntegral
 
