@@ -29,6 +29,8 @@ theorem factoredUDerivative (C k : ℝ) (hk : 0 < k) :
   have hn : (((1+16*k)*(1+8*k)*(1+4*k)*(1+2*k)*(1+k))^33) ≠ 0 := by positivity
   have hr := logDerivativeReciprocal _ C k _ hp hn
   have he : -((33:ℝ)*analyticA k) = -33*analyticA k := by ring
-  simpa only [analyticU, Nat.cast_ofNat, he] using hr
+  unfold analyticU
+  simp only [Nat.cast_ofNat, he] at hr
+  exact hr
 
 end CollatzDeltaOne.PotentialImprovement
