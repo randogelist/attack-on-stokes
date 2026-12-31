@@ -1,0 +1,11 @@
+import CollatzDeltaOne.PotentialImprovement.Spine.RetainedSum
+import CollatzDeltaOne.PotentialImprovement.Spine.SlopeFloorSound
+import CollatzDeltaOne.PotentialImprovement.Evaluator.HeightBounds
+import CollatzDeltaOne.PotentialImprovement.Evaluator.FixedPointDecompose
+import CollatzDeltaOne.PotentialImprovement.Spine.AdaptiveSound
+
+namespace CollatzDeltaOne.PotentialImprovement
+
+theorem analyticBatchMarker : True := True.intro
+
+end CollatzDeltaOne.PotentialImprovement
