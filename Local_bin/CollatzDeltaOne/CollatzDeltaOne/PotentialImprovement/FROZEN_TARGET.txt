@@ -1,0 +1,6 @@
+TARGET: Unconditional improved Collatz natural density lower bound
+STATEMENT: The set of positive integers whose Collatz orbit reaches 1 has natural density delta_1, and delta_1 > 68758555829 / 10^16345.
+ASSUMPTIONS: No conjectural or inherited unproved hypotheses permitted in final endpoint.
+STATUS: OPEN; frozen target, not a theorem or certification.
+EVIDENCE: FastPilot r6 native exit zero verifies a partial numerical block only. Fixed-point r7 is unverified. Full directed integral, analytical transfer, inherited hypotheses, and exact final decimal comparison remain obligations.
+SCOPE: Local Collatz target; macro project goal unchanged.
