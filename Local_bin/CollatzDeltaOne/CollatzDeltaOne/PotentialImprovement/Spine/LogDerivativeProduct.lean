@@ -6,7 +6,8 @@ theorem logDerivativeMul (f g : ℝ → ℝ) (k a b : ℝ)
     (hf : HasDerivAt f (a*f k) k)
     (hg : HasDerivAt g (b*g k) k) :
     HasDerivAt (fun x => f x*g x) ((a+b)*(f k*g k)) k := by
-  convert hf.mul hg using 1 <;> ring
+  have he : (a*f k)*g k + f k*(b*g k) = (a+b)*(f k*g k) := by ring
+  simpa only [he] using hf.mul hg
 
 theorem logDerivativePow (f : ℝ → ℝ) (k a : ℝ) (n : ℕ)
     (hf : HasDerivAt f (a*f k) k) :
@@ -15,7 +16,9 @@ theorem logDerivativePow (f : ℝ → ℝ) (k a : ℝ) (n : ℕ)
   | zero => simpa using (hasDerivAt_const k (1:ℝ))
   | succ n ih =>
     have h := logDerivativeMul (fun x => f x^n) f k ((n:ℝ)*a) a
-      (by convert ih using 1 <;> ring) hf
-    convert h using 1 <;> simp [pow_succ, Nat.cast_succ] <;> ring
+      ih hf
+    rw [Nat.cast_succ]
+    have he : ((n:ℝ)*a+a)*(f k^n*f k) = ((n:ℝ)+1)*a*(f k^n*f k) := by ring
+    simpa only [pow_succ, he] using h
 
 end CollatzDeltaOne.PotentialImprovement
