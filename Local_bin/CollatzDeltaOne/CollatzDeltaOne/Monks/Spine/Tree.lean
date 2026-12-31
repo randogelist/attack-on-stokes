@@ -59,7 +59,7 @@ private theorem child_spec {n : ℕ} (hn : BadUnit n) (a : ℕ) :
 of H recover the parent. The two children at one parent have different sizes. -/
 theorem bad_branching (X : ℕ) :
     2 * (badPrefix X).card ≤ (badPrefix (16*X)).card := by
-  have hcard : ((badPrefix X).product (Finset.range 2)).card ≤
+  have hcard : (badPrefix X ×ˢ Finset.range 2).card ≤
       (badPrefix (16*X)).card := by
     apply Finset.card_le_card_of_injOn (fun p : ℕ × ℕ => child p.1 p.2)
     · rintro ⟨n,a⟩ hp

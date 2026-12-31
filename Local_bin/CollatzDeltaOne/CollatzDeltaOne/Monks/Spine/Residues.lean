@@ -32,7 +32,8 @@ theorem fork_preimage (n : ℕ) (hn : 0 < n) (hu : n % 3 ≠ 0) :
       exact hu
     have hl := Nat.mod_lt n (by decide : 0 < 9)
     generalize n % 9 = r at ht hl ⊢
-    interval_cases r <;> norm_num at ht ⊢
+    revert ht
+    interval_cases r <;> decide
   rcases hr with h | h | h | h | h | h
   · rw [h] at hdec
     refine ⟨48 * k + 4, by omega, by omega, fork_unit k 4 (by decide), ?_⟩

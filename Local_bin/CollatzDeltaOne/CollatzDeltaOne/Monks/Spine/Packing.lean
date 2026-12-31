@@ -32,7 +32,7 @@ theorem packing {S : Finset ℕ} {J N h : ℕ} (hS : ∀ i ∈ S, i < N)
     (hsmall : J*h ≤ N) :
     J * (S \ starts S J h).card ≤ 2*N := by
   let A := S \ starts S J h
-  have hcard : ((Finset.range J).product A).card ≤ (Finset.range (2*N)).card := by
+  have hcard : (Finset.range J ×ˢ A).card ≤ (Finset.range (2*N)).card := by
     apply Finset.card_le_card_of_injOn (fun p : ℕ × ℕ => p.2 + p.1*h)
     · rintro ⟨a,i⟩ hp
       obtain ⟨ha, hi⟩ := Finset.mem_product.mp hp
