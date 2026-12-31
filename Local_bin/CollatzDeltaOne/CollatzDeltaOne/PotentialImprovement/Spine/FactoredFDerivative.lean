@@ -19,8 +19,21 @@ theorem factoredFDerivative (D k : ℝ) (hk : 0 < k) :
     field_simp <;> ring
   have h' := h.const_mul D
   simp only [Nat.cast_ofNat, one_mul, he] at h'
-  convert h' using 1 <;> try rfl
-  all_goals simp only [analyticF, Pi.mul_apply, one_mul]
-  all_goals ring
+  let q : ℝ → ℝ := fun x => ((1+16*x)/(16*x))^16 *
+    ((1+8*x)/(8*x))^8 * ((1+4*x)/(4*x))^4 *
+    ((1+2*x)/(2*x))^2 * ((1+x)/x)
+  have hq : HasDerivAt (fun x => D*q x) (D*(-analyticA k/k*q k)) k := by
+    exact h'
+  have hf : (fun x => D*q x) = analyticF D := by
+    funext x
+    unfold q analyticF
+    ring
+  rw [hf] at hq
+  have hc : D*(-analyticA k/k*q k) = -analyticA k/k*analyticF D k := by
+    rw [← hf]
+    dsimp only
+    ring
+  rw [hc] at hq
+  exact hq
 
 end CollatzDeltaOne.PotentialImprovement
