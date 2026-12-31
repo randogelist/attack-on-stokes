@@ -27,7 +27,7 @@ private theorem misses_three : misses 3 = 0 := by
   simp
 
 private theorem rootMean_three (u : ℝ) :
-    rootMean 3 u = Real.log 3 * bernoulli (3 * u) / 3 := by
+    rootMean 3 u = Real.log 3 * AnnihilatorPNT.bernoulli (3 * u) / 3 := by
   have h2 : ¬ IsPrimeRoot 2 := fun h => (by decide : ¬ 3 ≤ (2 : ℕ)) h.2.1
   have hp : Nat.Prime 3 := by decide
   have h3 : IsPrimeRoot 3 := by
@@ -54,12 +54,12 @@ theorem first_crt_witness : CRTWitness 1 3 3 := by
     norm_num at h₁
     have hu : u = 1/2 := le_antisymm h₂ h₁
     have hf : ⌊(3:ℝ) * (1/2)⌋ = 1 := Int.floor_eq_iff.mpr (by norm_num)
-    have hb : bernoulli (3 * (1/2)) = -1/12 := by
-      rw [bernoulli, Int.fract, hf]
+    have hb : AnnihilatorPNT.bernoulli (3 * (1/2)) = -1/12 := by
+      rw [AnnihilatorPNT.bernoulli, Int.fract, hf]
       norm_num
     rw [hu, rootMean_three, hb]
     linarith only [hlog]
-  · rw [misses_three, zero_div, rootMean_three, mul_zero, bernoulli_zero]
+  · rw [misses_three, zero_div, rootMean_three, mul_zero, AnnihilatorPNT.bernoulli_zero]
     linarith only [hlog]
 
 end CollatzMonks.R5.Certificate
