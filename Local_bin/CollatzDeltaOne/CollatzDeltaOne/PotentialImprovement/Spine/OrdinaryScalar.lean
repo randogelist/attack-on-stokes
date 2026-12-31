@@ -9,8 +9,8 @@ def ordinaryNumerator : ℕ :=
 def ordinaryDenominator : ℕ :=
   10^60*2^(841+54285)*916290731874155065183529
 
-set_option maxHeartbeats 2000000 in
-set_option maxRecDepth 10000 in
+set_option maxHeartbeats 10000000 in
+set_option maxRecDepth 200000 in
 theorem ordinaryScalarInteger :
     34379266*ordinaryDenominator <
       ordinaryNumerator*10^16342 := by decide
@@ -26,9 +26,7 @@ theorem ordinaryScalarReal :
   have h : (34379266 : ℝ)*(ordinaryDenominator : ℝ) <
       (ordinaryNumerator : ℝ)*10^16342 := by
     exact_mod_cast ordinaryScalarInteger
-  apply (div_lt_iff₀ hd').2
-  rw [div_mul_eq_mul_div]
-  exact (div_lt_iff₀ ht).2 h
+  exact (div_lt_div_iff₀ ht hd').2 h
 
 theorem ordinaryTransfer (mass delta C L : ℝ)
     (hL : 0 < L) (hl : C ≤ mass)
