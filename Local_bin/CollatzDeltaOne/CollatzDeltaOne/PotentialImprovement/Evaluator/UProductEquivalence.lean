@@ -15,7 +15,6 @@ theorem uProductEquivalence (K : ℕ) (hK : 0 < K) :
   unfold analyticU normC
   rw [← div_pow]
   congr 1
-  simp only [one_mul]
   field_simp <;> ring
 
 end CollatzDeltaOne.PotentialImprovement.Evaluator
