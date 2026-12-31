@@ -8,11 +8,8 @@ namespace CollatzDeltaOne.PotentialImprovement.Evaluator
 
 theorem adaptiveAggregate :
     adaptiveTotal = 363105927491746081991908612 := by
-  change adaptiveBlock 675000 5 1000 +
-    (adaptiveBlock 680000 10 1500 +
-    (adaptiveBlock 695000 20 500 +
-    (adaptiveBlock 705000 50 300 +
-    (adaptiveBlock 720000 100 1050 + 0)))) = _
+  simp only [adaptiveTotal, adaptiveRegions, List.map_cons, List.map_nil,
+    Prod.fst, Prod.snd, List.sum_cons, List.sum_nil]
   rw [adaptiveRegion0, adaptiveRegion1, adaptiveRegion2,
     adaptiveRegion3, adaptiveRegion4]
   norm_num
