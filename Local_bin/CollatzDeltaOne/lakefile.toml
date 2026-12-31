@@ -28,3 +28,19 @@ globs = ["CollatzDeltaOne", "CollatzDeltaOne.+"]
 [[lean_lib]]
 name = "CollatzMonks"
 globs = ["CollatzMonks.+"]
+
+# Import only the existing BX-38 prime-root theorem and its dependencies.
+[[lean_lib]]
+name = "AnnihilatorPNT"
+srcDir = "../../AnnihilatorPNT"
+roots = []
+globs = [
+  "AnnihilatorPNT.Spine.Dyadic",
+  "AnnihilatorPNT.Spine.Staircase",
+  "AnnihilatorPNT.Spine.Transfer",
+  "AnnihilatorPNT.Spine.Bernoulli",
+  "AnnihilatorPNT.Spine.Residues",
+  "AnnihilatorPNT.Spine.Primes",
+  "AnnihilatorPNT.Spine.Limits",
+  "AnnihilatorPNT.Spine.BernoulliPNT",
+]
