@@ -30,9 +30,9 @@ theorem misses_mem (m : ℕ) : misses m ∈ Set.Icc (0:ℝ) 1 := by
 theorem liminf_iff : liminf misses atTop = 0 ↔
     ∀ ε : ℝ, 0 < ε → ∀ N : ℕ, ∃ m ≥ N, misses m < ε := by
   have lo : IsBoundedUnder (· ≥ ·) atTop misses :=
-    ⟨0, Eventually.of_forall fun m => (misses_mem m).1⟩
+    isBoundedUnder_of_eventually_ge (a := 0) (Eventually.of_forall fun m => (misses_mem m).1)
   have hi : IsBoundedUnder (· ≤ ·) atTop misses :=
-    ⟨1, Eventually.of_forall fun m => (misses_mem m).2⟩
+    isBoundedUnder_of_eventually_le (a := 1) (Eventually.of_forall fun m => (misses_mem m).2)
   constructor
   · intro h ε he N
     by_contra! hbad
