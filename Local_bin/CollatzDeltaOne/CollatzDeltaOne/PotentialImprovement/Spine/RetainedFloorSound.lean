@@ -10,7 +10,7 @@ theorem retainedFloorScale (P S : ℕ) (hp : 0 < P) :
   have hh := div_le_div_of_nonneg_right h hp'.le
   push_cast at hh
   calc
-    _ ≤ ((2^18 : ℝ)*(S : ℝ)/(10^10*512*(P : ℝ)))/P := hh
+    _ ≤ ((2^18 : ℝ)*(S : ℝ)/(10^10*512*(P : ℝ)))/P := by norm_num at hh ⊢; exact hh
     _ = _ := by field_simp <;> ring
 
 theorem weightedBracketLower (w x W X : ℝ)
