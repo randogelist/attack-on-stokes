@@ -47,6 +47,23 @@ The first line uses the exact fraction and deadline of `CX_0`. The second line c
 
 **Analytic boundary.** `CRT.UniformGap` requires that for each fixed $k$, every sufficiently large cutoff separates the whole indicated phase interval. The fixed-phase BX-38 inputs supply `CRT.ZeroMass` in [main.lean](main.lean). They do not prove this uniform estimate in the formalization. The original window test below avoids that extra estimate by keeping the same shell over all cutoffs in a finite window. Neither prime distribution statement supplies the Collatz-specific lower bound.
 
+## Intermediate density bounds
+
+Let $\delta_1$ be the natural density of starts that eventually reach 1. Two results have different inputs.
+
+1. [ReserveGain](../../../CollatzDeltaOne/PrimeTransfer/ReserveGain.lean) improves the existing [central lower bound](../../../CollatzDeltaOne/PrimeTransfer/Center.lean) by a factor of **2.127344** without a CRT premise. The cutoff stays at $2^{336}$. The central histogram gives $K/T\le0.109082$. From the initial $3/8$ the proof retains at least $0.265918$ instead of $1/8$. The resulting lower bound remains extremely small.
+2. [CRT density](Density.lean) gives $\delta_1\ge1-1/k$ when witnesses of a single precision $k$ recur on arbitrarily large shells. The prime cutoff may stay fixed. This uses the permanent-miss floor and its limit alone.
+
+At $X=10$ the roots are exactly 3 and 5. The comparison can be sharpened here to
+
+$$
+W_{10}(F_m/2)\ge1/25\quad\Longrightarrow\quad F_m<8/865.
+$$
+
+For $4/865\le u\le1/30$ both polynomial arguments lie on the decreasing part of the first period. For $1/30\le u\le1/2$, at least one of $\{3u\},\{5u\}$ lies in $[1/10,9/10]$. Rational bounds for the logarithms then give $W_{10}(u)<1/25$ throughout. This even proves `CRTSeparates 108 10`. A full CRT witness at precision 108 would also require $X\ge108$.
+
+The open input `CRT.TenOften` asks only for the cutoff-10 comparison on arbitrarily large shells. It implies $\delta_1\ge857/865$ (about 99.0751%). The proof does not assume full CRT, a uniform prime estimate or the full clock limit. A single observed hit does not establish recurrence.
+
 ## Two roles of prime roots
 
 [OrbitCertificates.lean](OrbitCertificates.lean) uses the [existing Boolean verifier](../../../CollatzDeltaOne/PrimeTransfer/Agreement/FiniteTest.lean). A vanishing liminf supplies a certificate at each positive precision. The [cofinal criterion](../../../CollatzDeltaOne/PrimeTransfer/Main.lean) identifies ordinary Collatz with certificates at unbounded precisions. The [Rozier implication](../../../CollatzDeltaOne/Monks/RozierLBH/main.lean) also gives that family under LBH. These are existence statements. A certificate at a single precision does not establish Collatz.

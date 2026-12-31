@@ -1,3 +1,5 @@
+import CollatzDeltaOne.PrimeTransfer.ReserveGain
+import CollatzMonks.R5.Certificate.Density
 import CollatzMonks.R5.Certificate.FirstCRT
 import CollatzMonks.R5.Certificate.PhaseWindow
 
@@ -79,6 +81,23 @@ theorem main (hw : Windows rootMean) :
 #print CRTSeparates
 #print CRT.LowerBound
 #print CRT.UniformGap
+#print CRT.Recurs
+#print CRT.TenOften
+#check CRT.density_of_recurs
+#check CRT.ten_gap
+#check CRT.ten_separates
+#check CRT.ten_small
+#check CRT.ten_density
+#check ReserveGain.density
+#print axioms CRT.density_of_recurs
+#print axioms CRT.mean_ten
+#print axioms CRT.ten_at_zero
+#print axioms CRT.ten_gap
+#print axioms CRT.ten_separates
+#print axioms CRT.ten_small
+#print axioms CRT.ten_density
+#print axioms ReserveGain.gain
+#print axioms ReserveGain.density
 #check first_crt_witness
 #print axioms first_crt_witness
 #check CRTWitness.integer
