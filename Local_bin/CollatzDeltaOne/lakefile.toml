@@ -24,3 +24,7 @@ globs = ["CollatzUniformPrefixBound.+"]
 [[lean_lib]]
 name = "CollatzDeltaOne"
 globs = ["CollatzDeltaOne", "CollatzDeltaOne.+"]
+
+[[lean_lib]]
+name = "CollatzMonks"
+globs = ["CollatzMonks.+"]
