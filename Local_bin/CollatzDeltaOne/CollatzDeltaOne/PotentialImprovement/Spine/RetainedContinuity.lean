@@ -13,10 +13,12 @@ theorem retainedMass_continuousAt {ι : Type*} (s : Finset ι)
   classical
   have hf := (factoredFDerivative D k hk).continuousAt
   unfold retainedMass
-  apply continuousAt_finset_sum
-  intro i hi
-  exact continuousAt_const.mul
-    (continuousAt_const.max (continuousAt_const.sub (continuousAt_const.mul hf)))
+  induction s using Finset.induction_on with
+  | empty => simpa only [Finset.sum_empty] using (continuousAt_const : ContinuousAt (fun _ : ℝ => (0:ℝ)) k)
+  | @insert i s hi ih =>
+    simp only [Finset.sum_insert hi]
+    exact (continuousAt_const.mul
+      (continuousAt_const.max (continuousAt_const.sub (continuousAt_const.mul hf)))).add ih
 
 theorem analyticA_continuousAt (k : ℝ) (hk : 0 < k) :
     ContinuousAt analyticA k := by
