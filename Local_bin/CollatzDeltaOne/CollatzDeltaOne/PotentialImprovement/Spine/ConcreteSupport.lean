@@ -11,22 +11,22 @@ theorem concreteSupport (C D a b : ℝ)
   apply supportAssembly (analyticU C) (analyticF D) (analyticSlope C D) a b hab
   · intro x hx
     have hk : 0 < x := by linarith [hx.1]
-    have h := analyticUDerivative C x hk
+    have h := factoredUDerivative C x hk
     rw [h.deriv]
     exact h
   · intro x hx
     have hk : 0 < x := by linarith [hx.1]
     have hu := analyticU_pos C x hC hk
-    rw [(analyticUDerivative C x hk).deriv]
+    rw [(factoredUDerivative C x hk).deriv]
     have he : -33*analyticA x*analyticU C x*analyticSlope C D x =
         -analyticA x/x*analyticF D x := by
       unfold analyticSlope
       field_simp [ne_of_gt hk,ne_of_gt hu] <;> ring
     rw [he]
-    exact analyticFDerivative D x hk
+    exact factoredFDerivative D x hk
   · intro x hx
     have hk : 0 < x := by linarith [hx.1]
-    rw [(analyticUDerivative C x hk).deriv]
+    rw [(factoredUDerivative C x hk).deriv]
     have hu := analyticU_pos C x hC hk
     have hA : 0 ≤ analyticA x := by
       have h := analyticA_first x hk
