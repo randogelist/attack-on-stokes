@@ -9,7 +9,7 @@ theorem parametricSlopeMargin (k A : ℝ)
   have hd : 0 < 1+16*k := by linarith
   have hc : 0 ≤ 33*k-1 := by linarith
   have hsmall : 1 < (33*k-1)*(16/(1+16*k)) := by
-    rw [mul_div_assoc]
+    rw [← mul_div_assoc]
     apply (lt_div_iff₀ hd).2
     linarith
   have hm := mul_le_mul_of_nonneg_left hA hc
