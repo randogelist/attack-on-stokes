@@ -2,12 +2,15 @@ import CollatzDeltaOne.PotentialImprovement.Spine.AnalyticFunctions
 
 namespace CollatzDeltaOne.PotentialImprovement
 
+set_option backward.isDefEq.respectTransparency false in
 theorem logDerivativeMul (f g : ℝ → ℝ) (k a b : ℝ)
     (hf : HasDerivAt f (a*f k) k)
     (hg : HasDerivAt g (b*g k) k) :
     HasDerivAt (fun x => f x*g x) ((a+b)*(f k*g k)) k := by
   have he : (a*f k)*g k + f k*(b*g k) = (a+b)*(f k*g k) := by ring
-  simpa only [he] using hf.mul hg
+  have h := hf.mul hg
+  rw [he] at h
+  exact h
 
 theorem logDerivativePow (f : ℝ → ℝ) (k a : ℝ) (n : ℕ)
     (hf : HasDerivAt f (a*f k) k) :
