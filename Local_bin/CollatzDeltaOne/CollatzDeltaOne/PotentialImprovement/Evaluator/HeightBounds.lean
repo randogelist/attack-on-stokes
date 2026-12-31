@@ -29,9 +29,11 @@ theorem priceDifference_sound (d : ℕ) :
   split <;> rename_i h
   · have hh := ratioDown_sound P (933032991536^d) ((10^12)^d)
       (by decide) (by positivity)
-    simpa [ratioDown] using hh
+    norm_num [ratioDown] at hh ⊢
+    exact hh
   · have hh := ratioDown_sound P (933032991536^d*(10^12-933032991536))
       ((10^12)^(d+1)) (by decide) (by positivity)
-    simpa [ratioDown, Nat.mul_assoc] using hh
+    norm_num [ratioDown, Nat.mul_assoc] at hh ⊢
+    exact hh
 
 end CollatzDeltaOne.PotentialImprovement.Evaluator
