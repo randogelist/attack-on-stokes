@@ -4,6 +4,7 @@ namespace CollatzDeltaOne.PotentialImprovement
 
 set_option backward.isDefEq.respectTransparency false in
 set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 10000 in
 theorem analyticUDerivative (C k : ℝ) (hk : 0 < k) :
     HasDerivAt (analyticU C) (-33*analyticA k*analyticU C k) k := by
   have h16 := linearFactorDerivative 16 k (by norm_num) hk
