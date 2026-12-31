@@ -38,10 +38,22 @@ theorem density_of_recurs {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ))
 theorem mean_ten (u : ℝ) : rootMean 10 u =
     (Real.log 3 * AnnihilatorPNT.bernoulli (3*u) +
      Real.log 5 * AnnihilatorPNT.bernoulli (5*u)) / 10 := by
-  have hf : (Finset.Icc 2 10).filter (fun n => Agreement.rootCheck n = true) =
-      ({3,5} : Finset ℕ) := by decide
-  have h3 : IsPrimeRoot 3 := (Agreement.rootCheck_iff 3).mp (by decide)
-  have h5 : IsPrimeRoot 5 := (Agreement.rootCheck_iff 5).mp (by decide)
+  have small (r : ℕ) (hp : Nat.Prime r) (hl : 3 ≤ r) (hu : r < 7) :
+      IsPrimeRoot r := by
+    change Agreement.Root r
+    refine ⟨hp, hl, ?_⟩
+    rintro ⟨p,hp',hle,he⟩
+    have h := Agreement.step_large hp' hle
+    rw [he] at h
+    omega
+  have h3 := small 3 (by decide) (by decide) (by decide)
+  have h5 := small 5 (by decide) (by decide) (by decide)
+  have he : Agreement.step 3 = 7 := by
+    change Nat.minFac 7 = 7
+    exact (by decide : Nat.Prime 7).minFac_eq
+  have h7 : ¬ IsPrimeRoot 7 := by
+    change ¬ Agreement.Root 7
+    exact fun h => h.2.2 ⟨3, by decide, le_rfl, he⟩
   let f := fun n : ℕ => AnnihilatorPNT.weight .roots n *
     AnnihilatorPNT.bernoulli ((n:ℝ)*u)
   have hsum : ∑ n ∈ Finset.Icc 2 10, f n = ∑ n ∈ ({3,5} : Finset ℕ), f n := by
@@ -49,10 +61,14 @@ theorem mean_ten (u : ℝ) : rootMean 10 u =
     apply Finset.sum_subset (by decide : ({3,5} : Finset ℕ) ⊆ Finset.Icc 2 10)
     intro n hn hnot
     have hr : ¬ IsPrimeRoot n := by
-      intro he
-      apply hnot
-      rw [← hf]
-      exact Finset.mem_filter.mpr ⟨hn, (Agreement.rootCheck_iff n).mpr he⟩
+      intro r
+      have hprime := r.1
+      have hl := r.2.1
+      have hu := (Finset.mem_Icc.mp hn).2
+      have hn7 : n ≠ 7 := fun e => h7 (e ▸ r)
+      have cases' : ∀ i ∈ Finset.Icc 3 10, Nat.Prime i →
+          i ∈ ({3,5} : Finset ℕ) ∨ i = 7 := by decide
+      exact hnot ((cases' n (Finset.mem_Icc.mpr ⟨hl,hu⟩) hprime).resolve_right hn7)
     simp [f, AnnihilatorPNT.weight, hr]
   rw [rootMean, W, stair, Nat.floor_natCast]
   change (∑ n ∈ Finset.Icc 2 10, f n) / ((10 : ℕ) : ℝ) = _
