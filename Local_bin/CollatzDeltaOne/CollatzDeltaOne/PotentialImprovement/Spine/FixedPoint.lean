@@ -19,6 +19,7 @@ theorem ceilMul (n P : ℕ) (hP : 0 < P) :
     n ≤ ((n+P-1)/P)*P := by
   have h := Nat.mod_add_div (n+P-1) P
   have hm := Nat.mod_lt (n+P-1) hP
+  rw [Nat.mul_comm P ((n+P-1)/P)] at h
   omega
 
 theorem mulUp_sound (P a b : ℕ) (hP : 0 < P) :
