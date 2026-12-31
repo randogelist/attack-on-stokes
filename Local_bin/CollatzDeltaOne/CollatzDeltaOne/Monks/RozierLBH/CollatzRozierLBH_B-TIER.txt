@@ -1,0 +1,140 @@
+COLLATZ UNDER ROZIER'S LOWER BOUND HYPOTHESIS
+Branch: main · Target: B-Tier
+LEFTTOSOLVETEST   ·   31 December 2026   ·   PreLean r1
+
+1. Target and status
+
+    CollatzDeltaOne.Monks.RozierLBH.main
+    CX_LIT_LBH → CollatzDensity.OrdinaryCollatz
+
+This is the conditional target. There is one open literature conjecture,
+CX_LIT_LBH. The implication is derived below. The source awaits native
+verification. The broader unconditional target CX_arith is unchanged.
+
+Source. Olivier Rozier, The 3x+1 problem: a lower bound hypothesis,
+arXiv:1510.01610v4, Hypothesis 2.3, equation (9), and Lemma 3.1.
+https://arxiv.org/html/1510.01610v4#S2.Thmtheorem3
+https://arxiv.org/html/1510.01610v4#S3.Thmtheorem1
+
+Rozier already proved this implication on paper. This development
+uses a rational odd-count bound and an explicit finite descent lemma
+to adapt it to the existing shortcut and ordinary maps.
+
+2. Definitions and dependency boundary
+
+Let H(x)=x/2 for even x and H(x)=(3x+1)/2 for odd x. Let C₀(x)=x/2
+for even x and C₀(x)=3x+1 for odd x. Let q_j(n) count the odd inputs
+H^i(n) for 0≤i<j. In the project this is CollatzAP.oddSteps j n.
+The endpoint H^j(n) is excluded. Both maps preserve positivity.
+
+For p in [0,1] put h(p)=−p log p−(1−p)log(1−p), with 0 log 0 = 0.
+Here log is the natural logarithm, h is Real.binEntropy, and H₂=h/log 2
+is entropy in bits. Define
+
+    B(C,n,j)  ⇔  j^(−C) · 2^{j(1−H₂(q_j(n)/j))} ≤ n.
+
+The sole CX parameter in the Lean theorem is precisely
+
+    CX_LIT_LBH  ⇔  ∃ C∈ℝ, C≥0 and for all n,j∈ℕ with n,j>0
+                    and (n,j)≠(1,1), B(C,n,j).
+
+The two powers in B are real. The single C is chosen before both
+integer arguments. No density, limit exchange, independence, prior
+stopping claim or arithmetic-progression assumption is needed.
+
+AX01   Project shortcut definitions, orbit_succ_first, meets_orbit
+       and terminates_of_meets in CollatzAP.
+AX02   CollatzDensity.collatz_iff_ordinary, using exact simulation.
+AX03   Monks.arith_of_collatz and Monks.progression_iff for the
+       downstream consequences only.
+AX04   Mathlib binary entropy, monotonicity of log, log of a positive
+       product and real power, log x ≤ x−1, Archimedean property.
+
+3. BX01   Integer orbit estimate
+
+For x>1 set e(x)=0 for even x and 1 for odd x. Then
+
+    2^4 H(x)^4 ≤ 2^{7e(x)} x^4.                                    (1)
+
+Equality holds for even x. For odd x we have x≥3, so 3H(x)≤5x.
+Raising to the fourth power gives the claim since
+16·5^4=10000≤10368=128·3^4.
+
+Whenever H^i(n)>1 for i<j, multiplying (1) along the prefix gives
+
+    2^{4j} H^j(n)^4 ≤ 2^{7q_j(n)} n^4.                              (2)
+
+The Lean induction applies (1) at n and the induction hypothesis
+at H(n). The prefix of length zero gives equality. Now suppose n>1
+and H^i(n)≥n for every 0≤i≤j. Replacing the endpoint on the left
+of (2) by n and cancelling n^4 gives 4j≤7q_j(n). Also q_j(n)≤j.
+Thus for j>0 the ones-ratio belongs to [4/7,1].
+
+4. BX02   Entropy gap and the logarithmic inequality
+
+Let g=log 2−h(4/7). Since h has its unique maximum log 2 at 1/2,
+we have g>0. It is decreasing on [1/2,1], so BX01 above gives
+g≤log 2−h(q_j(n)/j). This includes q_j(n)=j.
+
+Take the natural logarithm of B(C,n,j) at j>0. Its left side before
+taking logs is strictly positive. Using H₂=h/log 2, the result is
+
+    (log 2−h(q_j(n)/j)) j ≤ log n + C log j.                        (3)
+
+Combining (3) and BX01, absence of a strict drop through j forces
+
+    g j ≤ log n + C log j.                                          (4)
+
+5. BX03   One finite inequality at a square length suffices
+
+Let n>1, C≥0 and let k be a positive integer with
+
+    log n + 2C < g k.                                               (5)
+
+Assume B(C,n,k²). If there were no strict drop by k², then (4),
+log k≤k−1≤k, log n≥0 and k≥1 would give
+
+    g k² ≤ log n + 2C log k ≤ (log n + 2C)k < g k²,
+
+an impossibility. Thus some t≤k² has H^t(n)<n. This is the finite
+theorem square_descent. It guarantees a first drop by the deadline.
+The time at which 1 is reached may be larger.
+
+6. BX04   Global descent and full Collatz
+
+Take a witness C from CX_LIT_LBH. For each n>1 choose any integer
+k>(log n+2C)/g. It is positive and (n,k²)≠(1,1). The hypothesized
+bound at this one pair supplies BX03. By strong induction on n,
+the start 1 succeeds at time zero. Every n>1 has a smaller positive
+iterate, which succeeds by the induction hypothesis. The original
+orbit meets it and therefore succeeds as well. This proves shortcut
+Collatz. Each H step is one ordinary step on an even input and two
+on an odd input. AX02 gives
+
+    ∀ n∈ℕ, n>0 → ∃ t∈ℕ, C₀^t(n)=1.
+
+7. BX05   Consequences for Monks
+
+Apply AX03 to BX04. Every 3i+2 now succeeds. For CX_arith take the
+initial proposed scale m=m₀. Given T, choose R at least T and at least
+the finitely many hitting times of the positive starts through 16^m.
+No step can remain in the exceptional set, so its count is zero.
+Thus the arithmetic premise of OneCX r2 follows from the same LBH.
+There is no use of OneCX.main in the proof of ordinary Collatz.
+
+8. Proof index
+
+    BX01   Spine/Orbit.lean        AX01
+    BX02   Spine/Entropy.lean      BX01, AX04, one instance B
+    BX03   Spine/Descent.lean      BX02, AX04, one instance B
+    BX04   Spine/Descent.lean      BX03, CX_LIT_LBH, AX01
+           main.lean               AX02, shortcut result
+    BX05   main.lean               BX04, AX03
+
+The single CX remains a theorem argument. There is no Lean axiom
+for LBH and no proof of LBH is claimed. This count is only for the
+conditional implication. No native build, kernel check or admission
+has been performed for this revision.
+
+A-Tierability ready
+Remaining WX endpoints: 0
