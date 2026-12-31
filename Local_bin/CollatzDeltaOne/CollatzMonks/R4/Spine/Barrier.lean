@@ -12,8 +12,9 @@ lemma odd_count (n N T : ℕ) (hn : 2*n ≤ N) : n ≤ A N + B T n := by
     refine Finset.card_le_card_of_injOn (fun i => 2*i) ?_ ?_
     · intro i hi
       obtain ⟨hl,hh⟩ := Finset.mem_filter.mp (show i ∈ S from hi)
-      have := Finset.mem_range.mp hl
-      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),hh⟩
+      have hiN : 2*i < N :=
+        lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_left (Finset.mem_range.mp hl) (by decide : 0 < 2)) hn
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hiN,hh⟩
     · intro i _ j _ he
       change 2*i = 2*j at he
       omega
