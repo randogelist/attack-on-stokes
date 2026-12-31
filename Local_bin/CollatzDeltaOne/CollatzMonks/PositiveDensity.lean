@@ -66,7 +66,7 @@ theorem parity (N : ℕ) :
       constructor
       · intro T
         have h1 := hl T
-        have h2 := B_mono T (Nat.le_succ n)
+        have h2 : B T n ≤ B T (n+1) := B_mono T (Nat.le_succ n)
         omega
       obtain ⟨u,hu⟩ := h
       refine ⟨t+u,?_⟩
