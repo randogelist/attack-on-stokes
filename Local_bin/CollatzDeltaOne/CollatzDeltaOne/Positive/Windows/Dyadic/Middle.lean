@@ -24,7 +24,7 @@ open CollatzDeltaOne.Positive.Effective
 
 
 private theorem log_budget {n : ℝ} (hn : 2^41 ≤ n) :
-    11 * Real.log n ≤ n * (1 / 2^15)^2 := by
+    11 * Real.log n ≤ n * (1 / 2^16)^2 := by
   have hn0 : 0 < n := lt_of_lt_of_le (by positivity : (0:ℝ) < 2^41) hn
   have hx : 1 ≤ n / 2^41 := by
     rw [le_div_iff₀ (by positivity), one_mul]
@@ -32,31 +32,31 @@ private theorem log_budget {n : ℝ} (hn : 2^41 ≤ n) :
   have ht := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)
   have he := Real.log_le_sub_one_of_pos (by positivity : 0 < n / 2^41)
   rw [Real.log_div hn0.ne' (by positivity), Real.log_pow, Nat.cast_ofNat] at he
-  rw [show n * (1 / 2^15)^2 = 2048 * (n / 2^41) by ring]
+  rw [show n * (1 / 2^16)^2 = 512 * (n / 2^41) by ring]
   linarith only [hx, ht, he]
 
 private theorem upper {i l p : ℕ} (hi : 2^40 ≤ i) (hl : l ≤ i)
-    (hp : l+i/16384 < p) :
-    (((2*i:ℕ):ℝ))^11 * ((slice (2*l) p).card:ℝ) ≤ (2:ℝ)^(2*l) := by
-  let u := (1:ℝ) / 2^15
+    (hp : l+i/32768 < p) :
+    (((2*i:ℕ):ℝ))^11 * ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ) ≤ (2:ℝ)^(2*l) := by
+  let u := (1:ℝ) / 2^16
   have hn : (2:ℝ)^41 ≤ ((2*i:ℕ):ℝ) := by
     exact_mod_cast (show 2^41 ≤ 2*i by omega)
   have hd : 2*((2*i:ℕ):ℝ)*u ≤ 2*(p:ℝ)-((2*l:ℕ):ℝ) := by
-    have hh : (i:ℝ)+16384*(l:ℝ) ≤ 16384*p := by
-      exact_mod_cast (show i+16384*l ≤ 16384*p by omega)
+    have hh : (i:ℝ)+32768*(l:ℝ) ≤ 32768*p := by
+      exact_mod_cast (show i+32768*l ≤ 32768*p by omega)
     unfold u
     push_cast
     linarith only [hh]
   have hu : 0 < u := by unfold u; positivity
-  exact Peak.from_tilt (lt_of_lt_of_le (by positivity) hn) (by positivity)
+  exact Peak.from_tilt (a := 1+u) (lt_of_lt_of_le (by positivity) hn) (by positivity)
     (Peak.log_tilt hu (by norm_num [u]) (Nat.cast_nonneg (2*l))
       (Nat.cast_le.mpr (by omega)) hd (log_budget hn))
 
 theorem tail_charge {i l : ℕ} {A : ℝ} (hi : 2^40 ≤ i) (hl : l ≤ i)
     (hA : A ≤ ((i:ℝ)+1)^8)
     (S : Finset ℕ) (hS : S ⊆ range (2*l+1))
-    (hf : ∀ p ∈ S, l+i/16384 < p) :
-    A * (∑ p ∈ S, ((slice (2*l) p).card:ℝ)) ≤ (1/100)*(2:ℝ)^(2*l) := by
+    (hf : ∀ p ∈ S, l+i/32768 < p) :
+    A * (∑ p ∈ S, ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ)) ≤ (1/100)*(2:ℝ)^(2*l) := by
   let n : ℝ := ((2*i:ℕ):ℝ)
   have hn : 1000 ≤ n := by unfold n; exact_mod_cast (show 1000 ≤ 2*i by omega)
   have hn' : 0 < n := by linarith

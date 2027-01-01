@@ -25,12 +25,12 @@ open CollatzDeltaOne.Positive.Effective
 
 private theorem fibre {l g : ℕ} (hg : 2 ≤ g) (hl : (2^(2*g-3))^2+2 ≤ 4*l)
     (S : Finset ℕ) (hs : Spaced (2^(2*g-3)) S) :
-    (∑ p ∈ S, ((slice (2*l) p).card:ℝ)) * 2^(2*g) ≤ 12*4^l := by
+    (∑ p ∈ S, ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ)) * 2^(2*g) ≤ 12*4^l := by
   have he : ∃ r : ℕ, 2^(2*g-3) = 2*r := by
     refine ⟨2^(2*g-4), ?_⟩
     rw [← pow_succ', show 2*g-4+1 = 2*g-3 by omega]
   have h := Quadratic.mass he (by decide : 2 ≤ 2) (by omega : (2+1)*((2^(2*g-3))^2+2) ≤ 12*l) S hs
-  have hc : 2*(∑ p ∈ S, ((slice (2*l) p).card:ℝ))*2^(2*g-3) ≤ (2+1)*4^l := by
+  have hc : 2*(∑ p ∈ S, ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ))*2^(2*g-3) ≤ (2+1)*4^l := by
     simp only [slice_card]
     exact_mod_cast h
   have h2 : (2:ℝ)^(2*g) = 2^(2*g-3)*8 := by
@@ -41,8 +41,8 @@ private theorem fibre {l g : ℕ} (hg : 2 ≤ g) (hl : (2^(2*g-3))^2+2 ≤ 4*l)
 private theorem energy {l g : ℕ} (hg : 2 ≤ g) (hl : (2^(2*g-3))^2+2 ≤ 4*l)
     (S : Finset ℕ) (f : ℕ → ZMod (2^(2*g)))
     (hs : ∀ p q : ℕ, q < p → f p = f q → 2^(2*g-3) ≤ p-q) (k : ℕ) :
-    (∑ p ∈ S, ((slice (2*l) p).card:ℝ) * ‖model (2*g) (f p) k‖^2) ≤
-      12*4^l*((slice (2*g) k).card:ℝ) := by
+    (∑ p ∈ S, ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ) * ‖model (2*g) (f p) k‖^2) ≤
+      12*4^l*((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ) := by
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (2:ℝ)^(2*g))
   rw [regroup S univ f (fun p _ => mem_univ _), sum_mul]
   calc
@@ -75,14 +75,14 @@ theorem average {h l g : ℕ} {M : ℝ}
     (u : ℕ → Res h) (f : ℕ → ZMod (2^(2*g)))
     (hs : ∀ p q : ℕ, q < p → f p = f q → 2^(2*g-3) ≤ p-q)
     (ha : ∀ p ∈ S, ∀ k : ℕ, ‖block h (u p) (2*g) k‖ ≤
-      ‖model (2*g) (f p) k‖ + ((slice (2*g) k).card:ℝ)/2^40) :
-    M * (∑ p ∈ S, ((slice (2*l) p).card:ℝ) *
+      ‖model (2*g) (f p) k‖ + ((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ)/2^40) :
+    M * (∑ p ∈ S, ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ) *
       ∑ k ∈ range (2*g+1), ‖block h (u p) (2*g) k‖) ≤
       (99/100) * (2:ℝ)^(2*l) * 2^(2*g) := by
   let V := (2:ℝ)^(2*g)
   let A := V / (2*(((2*g:ℕ):ℝ)+1))
-  let w := fun p => ((slice (2*l) p).card:ℝ)
-  let c := fun k => ((slice (2*g) k).card:ℝ)
+  let w := fun p => ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ)
+  let c := fun k => ((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ)
   have hw : (∑ p ∈ S, w p) ≤ 4^l := by
     refine (sum_le_sum_of_subset_of_nonneg hS (fun p _ _ => by unfold w; positivity)).trans_eq ?_
     unfold w
@@ -102,7 +102,7 @@ theorem average {h l g : ℕ} {M : ℝ}
             A + c k/1000 + ‖model (2*g) (f p) k‖^2/28 := by
           unfold A V
           unfold c at h3 ⊢
-          linarith only [h1,h2,h3, Nat.cast_nonneg (α := ℝ) (slice (2*g) k).card]
+          linarith only [h1,h2,h3, Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*g) k).card]
         rw [mul_left_comm]
         exact (mul_le_mul_of_nonneg_left h4 (by unfold w; positivity : 0 ≤ w p)).trans_eq (by ring)
       _ ≤ _ := by
@@ -114,7 +114,7 @@ theorem average {h l g : ℕ} {M : ℝ}
   have hsum := sum_le_sum (s := range (2*g+1)) (fun k _ => one k)
   simp only [mul_sum] at hsum
   refine hsum.trans ?_
-  have hcard : ∑ k ∈ range (2*g+1), c k = V := total_card _
+  have hcard : ∑ k ∈ range (2*g+1), c k = V := total_card (2*g)
   rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
     nsmul_eq_mul, ← sum_div, ← sum_div, ← mul_sum, hcard, Nat.cast_succ]
   have hA : (((2*g:ℕ):ℝ)+1)*A = V/2 := by unfold A; field_simp

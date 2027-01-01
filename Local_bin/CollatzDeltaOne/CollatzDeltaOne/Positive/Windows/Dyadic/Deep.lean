@@ -73,9 +73,9 @@ theorem deep {k i h j l g : ℕ} {z : Res h} {C M : ℝ}
     (root ((i:ℝ)+1))^k * coeff h z (t+2*g+2*(l+1)) i j ≤ C := by
   let L := l+1
   let A := (root ((i:ℝ)+1))^k
-  let W := fun p => ((slice (2*L) p).card:ℝ)
+  let W := fun p => ((CollatzUniformPrefixBound.slice (2*L) p).card:ℝ)
   let F := fun p => A * (coeff h z (t+2*g) (i-p) (j+p) * (2:ℝ)^(2*g))
-  let G := fun p => p ≤ L+i/16384
+  let G := fun p => p ≤ L+i/32768
   let I := range (2*L+1)
   let S := I.filter G
   let T := I.filter (fun p => ¬ G p)
@@ -87,19 +87,19 @@ theorem deep {k i h j l g : ℕ} {z : Res h} {C M : ℝ}
     have hav := average hg hf hM hmax hd S (filter_subset _ _) U
       (fun p => (v p : ZMod (2^(2*g)))) hgap (by
         intro p hp q
-        have hp' : p ≤ L+i/16384 := (mem_filter.mp hp).2
-        exact approx _ _ _ (hv p) (hx p (by omega)) htop q)
+        have hp' : p ≤ L+i/32768 := (mem_filter.mp hp).2
+        exact approx (U p) (3^j*(s*3^p)) (v p) (hv p) (hx p (by omega)) htop q)
     refine le_trans ?_ (mul_le_mul_of_nonneg_left hav hC0)
     rw [mul_sum, mul_sum]
     apply sum_le_sum
     intro p hp
-    have hp' : p ≤ L+i/16384 := (mem_filter.mp hp).2
+    have hp' : p ≤ L+i/32768 := (mem_filter.mp hp).2
     have hr : F p ≤ (M*C) * ∑ q ∈ range (2*g+1), ‖block h (U p) (2*g) q‖ :=
-      regular hM hpow t hij (by omega) ih
+      regular (p := p) (d := 2*g) (z := z) hM hpow t hij (by omega) ih
     exact (mul_le_mul_of_nonneg_left hr (by unfold W; positivity : 0 ≤ W p)).trans_eq (by ring)
   have hbad : (∑ p ∈ T, W p * F p) ≤ C * ((1/100)*2^(2*L)*2^(2*g)) := by
     have ht : A * (∑ p ∈ T, W p) ≤ (1/100)*2^(2*L) :=
-      tail_charge hi (by omega) hA T (filter_subset _ _) (fun p hp =>
+      tail_charge (l := L) hi (by omega) hA T (filter_subset _ _) (fun p hp =>
         lt_of_not_ge (mem_filter.mp hp).2)
     refine le_trans ?_ (le_mul_of_one_le_left (by positivity) hC)
     refine le_trans ?_ (mul_le_mul_of_nonneg_right ht (by positivity : (0:ℝ) ≤ 2^(2*g)))
@@ -107,7 +107,7 @@ theorem deep {k i h j l g : ℕ} {z : Res h} {C M : ℝ}
     apply sum_le_sum
     intro p _
     have hh : F p ≤ A * (1*2^(2*g)) := mul_le_mul_of_nonneg_left
-      (mul_le_mul_of_nonneg_right (coeff_le_one _ _ _ _ _) (by positivity)) hA0
+      (mul_le_mul_of_nonneg_right (coeff_le_one h z (t+2*g) (i-p) (j+p)) (by positivity)) hA0
     exact (mul_le_mul_of_nonneg_left hh (by unfold W; positivity : 0 ≤ W p)).trans_eq (by ring)
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (2:ℝ)^(2*L))
   rw [mul_assoc]
