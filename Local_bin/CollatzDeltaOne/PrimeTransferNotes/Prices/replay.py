@@ -1,0 +1,106 @@
+"""Cross-check the Lean input data and replay Columns.crossing with integers.
+
+Run python -B replay.py from a checkout. This independent calculation
+does not create a Lean proof of the final natural-number comparison.
+"""
+from fractions import Fraction as Q
+from math import isqrt
+from pathlib import Path
+import re
+
+import check
+
+here = Path(__file__).resolve().parent
+src = here.parents[1] / "CollatzDeltaOne" / "PrimeTransfer" / "Prices"
+if (here / "Columns.lean").is_file():
+    src = here
+
+
+def read(name):
+    return (src / (name + ".lean")).read_text(encoding="utf-8")
+
+
+def match(pattern, s):
+    m = re.search(pattern, s)
+    assert m, pattern
+    return m.group(1)
+
+
+def quotes():
+    data = read("Quotes")
+    raw = re.findall(r"private def rec(\d+) : QuoteData :=\s*⟨([^⟩]+)⟩", data)
+    assert len(raw) == len(check.bounds) + 1 == 35
+    rows = []
+    for i, block in raw:
+        assert int(i) == len(rows)
+        rows.append([Q(v.strip().replace(" ", "")) for v in block.split(",")])
+    for i, (l, r, c, d) in enumerate(check.bounds):
+        x, y, z, cap, price, upper = rows[i]
+        assert (x, rows[i + 1][0], cap, price) == (l, r, c, d)
+        assert cap * y + x * price / 768 == check.T0
+        assert price * upper**32 >= 768 * cap
+        assert z + (r-l)*upper <= rows[i+1][2]
+    print("All 34 price intervals agree with the shell tables.")
+    x, _, h, *_ = rows[-1]
+    y = x*(x/h)**32
+    price = Q("1.166209781")*2**19432
+    mass = y*3**531/(price*2**(753 + 17416))
+    sharp = 2*check.visit*mass/(3*2**65*Q(".693147181"))
+    decimal = match(r"([0-9.]+) / 2\^36840 < δ", read("Paper"))
+    assert Q(decimal) < sharp*2**36840 < Q(decimal) + Q(1, 10**17)
+    print("Lower bound on the paper inputs:", decimal, "times 2^-36840")
+
+
+def ledger():
+    data = read("Ledger")
+
+    def unpack(name):
+        table = int(match(r"def " + name + r"Nat .*? := entry (0x[0-9a-fA-F]+)", data), 16)
+        return [(table >> (48*j)) % 2**48 for j in range(247)]
+
+    e, f, y = map(unpack, "efy")
+    for j in range(25, 246):
+        charge = isqrt(e[j]**2 * y[j-3] // 10**12) + 1
+        assert y[j+1] == y[j] - f[j] - charge > 0
+    assert (y[144], y[246]) == (54880532082, 54788659334)
+    print("All 221 ledger transitions agree with the packed price columns.")
+
+
+def crossing():
+    grid = read("Grid")
+    cols = read("Columns")
+
+    def entries(name, n):
+        block = match(r"def " + name + r" : ℕ → ℕ\n((?:  \| [^\n]+\n)+)", grid)
+        cases = dict(re.findall(r"\| ([0-9_]+) => (\d+)", block))
+        return [int(cases.get(str(i), cases.get("_"))) for i in range(n)]
+
+    h, l = entries("num", 5), entries("den", 5)
+    assert entries("digits", 6) == check.ns
+    assert entries("scaleBits", 6) == check.exponents
+    for i, g in enumerate(check.G):
+        t = 2*check.exponents[i] - check.exponents[i+1]
+        assert Q(h[i], l[i]) == check.S*g*(1-Q(check.J[i], 49999999))*2**t/Q(".525333")
+    k = int(match(r"def openingSteps : ℕ := (\d+)", grid))
+    goal = int(match(r"(\d+) ≤ F c 0 openingSteps", cols))
+    x = int(match(r"if j = 0 then 0 else (\d+)", cols))
+    assert x == int(check.S*check.bounds[-1][1])
+    assert k == 1073925
+    v = [0]*5
+    for j in range(k):
+        old = [max(0, isqrt(v[i]*h[i]//l[i])-1) for i in range(5)]
+        tail = x if j else 0
+        v = [(262144*a+b)//262145 for a, b in zip(v, old[1:]+[tail])]
+    f = isqrt(v[0]*h[0]//l[0])-1
+    assert old[0] == 858501135356640743170098
+    assert old[0] < goal == f
+    assert (old[0]**65536 << 14425) <= check.S**65536 < (f**65536 << 14425)
+    print("F(0, K-1), F(0, K), K =", old[0], f, k)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions.")
+    quotes()
+    ledger()
+    crossing()
