@@ -120,7 +120,7 @@ theorem dropped_le {n b : ℕ} (hn : 10^19 ≤ n) (j : ℕ) :
   exact ((le_div_iff₀ (by positivity : (0:ℝ) < (n:ℝ)^8)).mp (dropped_div (b := b) hn j)).trans
     (pow_le_pow_right₀ (by norm_num) (Nat.le_add_right b 216))
 
-private theorem choose_atom (t i : ℕ) :
+theorem choose_atom (t i : ℕ) :
     (Nat.choose t i : ℝ) * Real.sqrt (((t/2:ℕ):ℝ)+1) ≤ (2:ℝ)^t := by
   let l := t/2
   have he (j : ℕ) :

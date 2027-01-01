@@ -1,3 +1,4 @@
+import CollatzDeltaOne.PrimeTransfer.Prices.Truncation
 import CollatzDeltaOne.PrimeTransfer.Prices.RefinedMoments
 
 /-!
@@ -496,29 +497,6 @@ private theorem transform_le_choose (h : ℕ) (z : Res h) (t i j : ℕ) :
   refine (norm_sum_le _ _).trans ?_
   simp only [atom_char_norm, sum_const, nsmul_eq_mul, mul_one, slice_card, le_refl]
 
-private theorem choose_atom (t i : ℕ) :
-    (Nat.choose t i : ℝ) * Real.sqrt (((t/2:ℕ):ℝ)+1) ≤ (2:ℝ)^t := by
-  let l := t/2
-  have he (j : ℕ) :
-      (Nat.choose (2*l) j : ℝ) * Real.sqrt ((l:ℝ)+1) ≤ (2:ℝ)^(2*l) := by
-    have hh := slice_atom l j
-    rw [slice_card, le_div_iff₀ (by positivity)] at hh
-    rw [pow_mul, show (2:ℝ)^2 = 4 by norm_num]
-    exact hh
-  change (Nat.choose t i : ℝ) * Real.sqrt ((l:ℝ)+1) ≤ (2:ℝ)^t
-  rcases (show t = 2*l ∨ t = 2*l+1 by unfold l; omega) with ht | ht
-  · rw [ht]
-    exact he i
-  · rw [ht, pow_succ]
-    cases i with
-    | zero =>
-      have hh := he 0
-      rw [Nat.choose_zero_right] at hh ⊢
-      exact hh.trans (le_mul_of_one_le_right (by positivity) (by norm_num))
-    | succ i =>
-      rw [Nat.choose_succ_succ' (2*l) i, Nat.cast_add, add_mul, mul_two]
-      exact add_le_add (he i) (he (i+1))
-
 /-- Initial order-one bound below the first attenuation threshold. -/
 private theorem atom_below (h : ℕ) (z : Res h) (t i j : ℕ) (hi : i < 2^20) :
     ((i:ℝ)+1) * coeff h z t i j ≤ (Eighth.root 2)^84 := by
@@ -547,7 +525,7 @@ private theorem atom_below (h : ℕ) (z : Res h) (t i j : ℕ) (hi : i < 2^20) :
       _ ≤ (Eighth.root 2)^84 * Real.sqrt (((t/2:ℕ):ℝ)+1) * (Nat.choose t i : ℝ) :=
         mul_le_mul_of_nonneg_right hscale (by positivity)
       _ = (Eighth.root 2)^84 * ((Nat.choose t i : ℝ) * Real.sqrt (((t/2:ℕ):ℝ)+1)) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left (choose_atom t i) (by positivity)
+      _ ≤ _ := mul_le_mul_of_nonneg_left (Truncation.choose_atom t i) (by positivity)
   · rw [Nat.choose_eq_zero_of_lt (lt_of_not_ge hit), Nat.cast_zero, mul_zero]
     positivity
 

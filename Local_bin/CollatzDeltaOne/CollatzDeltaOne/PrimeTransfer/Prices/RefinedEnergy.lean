@@ -129,9 +129,9 @@ private theorem central_layer {n a b h i L : ℕ}
     (hL : 100000 ≤ L) (hn : L ≤ n) (hab : a+b=n) (ha : a=n/5) (hi : i ≤ h)
     (hi' : |2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ)))
     (hj' : |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ)))
-    (S : Finset (Word b)) (hS : S ⊆ slice b (h-i))
-    (hoff : (∑ w ∈ S, (offset w : ℝ)) ≤ (4:ℝ)^b / 2^18) :
-    (∑ x, size n h (Split.part a h i S) x ^ 2) ≤ (3:ℝ)^(h+1) * ((1/340)*C*2^n)^2 := by
+    (htr : 10^19 ≤ n) :
+    (∑ x, size n h (Split.part a h i (Truncation.kept n b (h-i))) x ^ 2) ≤ (3:ℝ)^(h+1) * ((1/340)*C*2^n)^2 := by
+  let S := Truncation.kept n b (h-i)
   have hn' : 100000 ≤ (n:ℝ) := by exact_mod_cast (show 100000 ≤ n by omega)
   have he : (a:ℝ)+(b:ℝ) = (n:ℝ) := by exact_mod_cast hab
   have ha' : (n:ℝ) ≤ 5*((a:ℝ)+1) := by exact_mod_cast (show n ≤ 5*(a+1) by omega)
@@ -165,7 +165,7 @@ private theorem central_layer {n a b h i L : ℕ}
       (3 * ((1/340) * (2:ℝ)^b) * (C * 2^a / (n:ℝ)^7))^2 :=
     fourier_sq h (massAt S (pMap a b h)) (sMass a h i (h-i))
       ((1/340) * (2:ℝ)^b) (C * 2^a / (n:ℝ)^7)
-      (Split.slice_energy (a := a) S hS hoff hmod) hs
+      (Truncation.kept_energy htr ha hab (h-i) hmod) hs
   have hp : (2:ℝ)^n = 2^a * 2^b := by rw [← pow_add, hab]
   calc
     _ = ((n:ℝ)^14 * (3:ℝ)^h / 3) *
@@ -491,13 +491,11 @@ private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y
       let T := Truncation.dropped n b (h-i)
       have hu : S ∪ T = slice b (h-i) := Truncation.partition n b (h-i)
       have hd : Disjoint S T := Truncation.disjoint n b (h-i)
-      have hS : S ⊆ slice b (h-i) := by rw [← hu]; exact Finset.subset_union_left
       refine (cost_split (a := a) (i := i) (h := h) m y n hu hd).trans
         (add_le_add (weighted_abs hb' hy _ ?_) (weighted_sq hb' hy _ ?_))
       · rw [le_div_iff₀ (by positivity)]
         exact Split.sparse hs hab h i T (Truncation.dropped_le htr (h-i))
-      · exact central_layer hL (by omega) hab rfl hi he.1 he.2 S hS
-          (Truncation.kept_le18 htr rfl hab (h-i))
+      · exact central_layer hL (by omega) hab rfl hi he.1 he.2 htr
     · rename_i he
       rw [add_zero]
       exact weighted_abs hb' hy _ (outer_layer (by omega : 1000 ≤ L) hs tail hab he)

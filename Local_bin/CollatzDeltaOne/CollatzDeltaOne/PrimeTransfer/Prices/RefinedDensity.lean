@@ -94,6 +94,17 @@ theorem tower21 :
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
   exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
 
+theorem tower22 :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^22)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,hd⟩ := density
+  have hf : floorAt rank ≤ bound :=
+    le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
+  refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
+  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
+
 #print axioms tower21
 #print axioms Shortcut.chain_reach
 #print axioms paired7
