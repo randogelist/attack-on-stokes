@@ -93,6 +93,7 @@ private theorem ordinary_shape (n : ℕ) :
 private theorem early_endpoint {j : ℕ} (hj : j < 4) :
     (j:ℝ) ≤ ((j:ℝ)+1) / 1.30 := by
   have h : (j:ℝ) ≤ 3 := by exact_mod_cast (show j ≤ 3 by omega)
+  rw [le_div_iff₀ (by norm_num), show (1.30:ℝ) = 13/10 by norm_num]
   linarith only [h]
 
 /-- Every finite truncation of the geometric majorant is below shape. -/
@@ -107,7 +108,9 @@ theorem shape_bound (n : ℕ) :
       · rw [if_pos hj, max_eq_right (early_endpoint hj), correction]
         ring
       · have ht : (4:ℝ) ≤ j := by exact_mod_cast (show 4 ≤ j by omega)
-        have hm : ((j:ℝ)+1) / 1.30 ≤ j := by linarith only [ht]
+        have hm : ((j:ℝ)+1) / 1.30 ≤ j := by
+          rw [div_le_iff₀ (by norm_num), show (1.30:ℝ) = 13/10 by norm_num]
+          linarith only [ht]
         rw [if_neg hj, max_eq_left hm, add_zero]
     _ ≤ _ := by
       rw [sum_add_distrib, ← sum_filter, shape]

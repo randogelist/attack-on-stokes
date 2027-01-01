@@ -40,36 +40,52 @@ def nextColumn (j : ℕ) (s : Column) : Column :=
    advance s.d (root 4 s.e),
    advance s.e (if j = 0 then 0 else 6224790086443310388891794)⟩
 
-def column : ℕ → Column
-  | 0 => ⟨0,0,0,0,0⟩
-  | j+1 => nextColumn j (column j)
+def initial : Column := ⟨0,0,0,0,0⟩
 
-def V (i j : ℕ) : ℕ := get (column j) i
-def F (i j : ℕ) : ℕ := root i (V i j)
+def iterates : ℕ → Column
+  | 0 => initial
+  | j+1 => nextColumn j (iterates j)
 
-/-- The only comparison required of the million-step computation. -/
-def crossing : Prop := 858501337661419686520291 ≤ F 0 openingSteps
+def V (c : ℕ → Column) (i j : ℕ) : ℕ := get (c j) i
+def F (c : ℕ → Column) (i j : ℕ) : ℕ := root i (V c i j)
 
-def grid (h : crossing) : Grid where
-  V := V
-  F := F
+/-- Stating the comparison for an arbitrary solution keeps the recursion
+symbolic. The equations determine a unique sequence of columns. -/
+def crossing : Prop := ∀ c : ℕ → Column, c 0 = initial →
+    (∀ j, c (j+1) = nextColumn j (c j)) → 858501337661419686520291 ≤ F c 0 openingSteps
+
+theorem unique (c : ℕ → Column) (zero : c 0 = initial)
+    (step : ∀ j, c (j+1) = nextColumn j (c j)) : c = iterates := by
+  funext j
+  induction j with
+  | zero => exact zero
+  | succ j ih => rw [step, ih, iterates]
+
+private def assembleGrid (c : ℕ → Column) (zero : c 0 = initial)
+    (step : ∀ j, c (j+1) = nextColumn j (c j)) (h : crossing) : Grid where
+  V := V c
+  F := F c
   zero := by
     intro i hi
+    rw [V, zero]
     interval_cases i <;> rfl
-  one := by rfl
+  one := by
+    change (c (0+1)).e = 0
+    rw [step, zero] <;> rfl
   middle := by
     intro i hi j _
-    unfold V F
-    rw [column]
+    rw [V, step]
     interval_cases i <;> exact le_rfl
   last := by
     intro j hj _
     have hn : j ≠ 0 := by omega
-    change (column (j+1)).e ≤ (262144*(column j).e + 6224790086443310388891794)/(262144+1)
-    rw [column, nextColumn, if_neg hn]
-    exact le_rfl
+    change (c (j+1)).e ≤ (262144*(c j).e + 6224790086443310388891794)/(262144+1)
+    rw [step, nextColumn, if_neg hn] <;> exact le_rfl
   rounded := fun _ _ _ _ => le_rfl
-  crossing := h
+  crossing := h c zero step
+
+def grid (h : crossing) : Grid :=
+  assembleGrid iterates rfl (fun j => by rw [iterates]) h
 
 #print axioms grid
 
