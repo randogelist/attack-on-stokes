@@ -9,11 +9,10 @@ For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that r
 
 ## What remains to prove
 
-[Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) specializes the route to the paper’s grid and source budget. It takes three arguments in addition to the finite source set. The objects in this table must be supplied together for the same sources.
+[Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) specializes the route to the paper’s grid and source budget. It takes two arguments in addition to the finite source set. The objects in this table must be supplied together for the same sources.
 
 | Argument | What the proof uses | What remains |
 |---|---|---|
-| [Columns.crossing](../../CollatzDeltaOne/PrimeTransfer/Prices/Columns.lean) | The exact five-coordinate recurrence, its zero and terminal rules, and the conversion from integer rounding to strict real slack | Prove in Lean that $F_0(1073925)\ge858501337661419686520291$. Two Python calculations reproduce equality. |
 | [Weights](../../CollatzDeltaOne/PrimeTransfer/Prices/Budget.lean) | The geometric majorant and numerical source budget, then all 34 simultaneous lines of the [envelope](../../CollatzDeltaOne/PrimeTransfer/Prices/Quotes.lean) | Construct the ridge measures and prove the mass, point and residue inequalities from the opening, sibling and shell estimates. |
 | [Route](../../CollatzDeltaOne/PrimeTransfer/Prices/Route.lean) | The scaled opening comparison, the enlargement bound, [one batch per stage](../../CollatzDeltaOne/PrimeTransfer/Prices/Batch.lean), selection of four bids, and a finite last-stage cutoff | Supply the opening set and deficit, prove the lift and batch balance laws and construct the [last offers](../../CollatzDeltaOne/PrimeTransfer/Prices/Offers.lean), including a forecast for each receiver. |
 
@@ -21,13 +20,38 @@ The offers use the actual [five-stage price](../../CollatzDeltaOne/PrimeTransfer
 
 The [comparison ledger](../../CollatzDeltaOne/PrimeTransfer/Prices/Ledger.lean) checks the rounding at all 221 dates from 25 through 245. The [delayed comparison](../../CollatzDeltaOne/PrimeTransfer/Prices/Projection.lean) gives $0.13196807048$ from those prices and the mass and renewal estimates. The [forecast hypothesis](../../CollatzDeltaOne/PrimeTransfer/Prices/Certified.lean) still requires the analytic estimates for the actual mass and the eventual supply of distinct affine visits. [Visits](../../CollatzDeltaOne/PrimeTransfer/Prices/Visits.lean) and [Starts](../../CollatzDeltaOne/PrimeTransfer/Prices/Starts.lean) turn that supply into a single odd-start harmonic bound.
 
-[Leaner passed the preceding five-stage version](https://github.com/randogelist/test/actions/runs/53085648467/job/164385356370) at [37cc0e7](https://github.com/randogelist/attack-on-stokes/commit/37cc0e7a8080593917029d12a90259a854c65ffe). The [sharper Route.natural_density](https://github.com/randogelist/attack-on-stokes/blob/12bfa5aa6f37931e4bc27abb9296cd41cf19a0ee/Local_bin/CollatzDeltaOne/CollatzDeltaOne/PrimeTransfer/Prices/Route.lean) compiled with `propext`, `Classical.choice` and `Quot.sound` as a dependency in [the next run](https://github.com/randogelist/test/actions/runs/53086009116/job/164386517782). That run also reported errors in the new budget module. The [corrected specialization](https://github.com/randogelist/attack-on-stokes/commit/d36f2377f823a27eb9eb39652a345a767dc81b00) has a [separate request](https://github.com/randogelist/test/blob/91bb908af6b0b169142a47c02ba5ea054d3c1f29/requests/collatz-prices-r30-e01-d36f2377f823.json). Its status is pending.
+[Leaner passed the preceding five-stage version](https://github.com/randogelist/test/actions/runs/53085648467/job/164385356370). The sharper `Route.natural_density` compiled as a dependency in the [subsequent build](https://github.com/randogelist/test/actions/runs/53086009116/job/164386517782), which was cancelled during grid processing. The [139-block version](https://github.com/randogelist/attack-on-stokes/commit/46cc1d62e6b4b800236722082735929fc2984a64) has a [separate Leaner request](https://github.com/randogelist/test/blob/b3ee8464a4e6413596b53292485fc399f50424b2/requests/collatz-prices-r31-e01-46cc1d62e6b4.json). Its Lean result is pending.
 
 The new calculation combines 34 simultaneous sets of weights on the same sources. At each rejection level take the best lower bound they give on actual reciprocal mass. This is legitimate even if the maximizing table changes at every level. The resulting bound is more than 14 times $1.711366453\cdot2^{-36844}$ from the single-table calculation with the same header.
 
+## The smaller grid certificate
+
+The opening test needs $F_0(1073925)\ge858501148000000000000000$. The last digits of the true entry are unnecessary. From column 1, use [139 consecutive blocks](../../CollatzDeltaOne/PrimeTransfer/Prices/Certificate.lean) covering the remaining 1,073,924 transitions. Each block gives five pairs of cubics $v_i(t),f_i(t)$ in the local integer coordinate $t$.
+
+Write $u_i/l_i$ for the five rational coefficients in [Grid](../../CollatzDeltaOne/PrimeTransfer/Prices/Grid.lean). For a block of length $h$ the checks for $0\le t<h$ are
+
+$$
+\begin{aligned}
+262145\,v_i(t+1)&\le262144\,v_i(t)+y_i(t),\\
+l_i(f_i(t)+1)^2&\le u_i v_i(t) \quad\text{when }f_i(t)>0.
+\end{aligned}
+$$
+
+Here $y_i=f_{i+1}$ for $i<4$ and $y_4=6224790086443310388891794$. The zero bid needs no square test. The next block starts at or below the preceding block's $v_i(h)$. Thus monotonicity of the integer updates gives a lower bound at every date. There are 695 row checks across the blocks.
+
+For a polynomial $P(t)=\sum a_jt^j$ of degree at most $m$, the [interval test](../../CollatzDeltaOne/PrimeTransfer/Prices/Cubic.lean) expands $z^mP(t)$ in $t^s(z-t)^{m-s}$. Each coefficient is
+
+$$
+\sum_{j=0}^s a_jz^j\binom{m-j}{s-j}.
+$$
+
+Nonnegative coefficients suffice on $[0,z]$. When $z=0$, check the constant term. Use degree 3 for the updates and degree 6 for the squares. [The induction](../../CollatzDeltaOne/PrimeTransfer/Prices/Block.lean) passes only five lower bounds and the position between blocks.
+
+The independent integer replay gives the lower bound $858501164130565213010818$, above the opening target. Direct evaluation gives $858501337661419686520291$. The block test does not require the exact result or minimality of the crossing date.
+
 ## What to replay
 
-From a checkout, run `python -B replay.py` here to check the constants in the Lean files, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and evaluate the grid by columns. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
+From a checkout, run `python -B replay.py` here to check the constants in the Lean files, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and check the cubics. Add `--full` to evaluate the grid one column at a time. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
 
 The argument builds on Rahil Banthia's [local interval proof](https://github.com/anotb/collatz-density-local/tree/4054f88bfe7775b873b2da95805eb8a397bfb1f9), [paired decoder](https://github.com/anotb/collatz-density-pairs/tree/324fc1d7c4b9c81da40908e73bdc0077183e664f), [source bounds](https://github.com/anotb/collatz-density-sources/tree/719847ffd93bd207f18332e17a23322ec017222e) and [foundation](https://github.com/anotb/collatz-density-foundation/tree/b14a241be34ab9e6a268d5033f3924760f447c22). The January 1 working papers supply the following inputs. The arithmetic checks above use their numerical consequences.
 

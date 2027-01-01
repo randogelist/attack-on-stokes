@@ -1,10 +1,11 @@
-"""Cross-check the Lean input data and replay Columns.crossing with integers.
+"""Check the Lean data and the cubic certificate with integer arithmetic.
 
-Run python -B replay.py from a checkout. This independent calculation
-does not create a Lean proof of the final natural-number comparison.
+Run python -B replay.py from a checkout. Add --full to reproduce both
+adjacent grid entries by the separate column-wise calculation.
 """
 from fractions import Fraction as Q
-from math import isqrt
+from math import comb, isqrt
+import sys
 from pathlib import Path
 import re
 
@@ -66,6 +67,60 @@ def ledger():
     print("All 221 ledger transitions agree with the packed price columns.")
 
 
+def positive(p, end):
+    """Integer Bernstein coefficients on the interval [0, end]."""
+    m = len(p) - 1
+    assert end >= 0
+    for s in range(m + 1):
+        assert sum(p[j] * end**j * comb(m-j, s-j) for j in range(s+1)) >= 0
+
+
+def square(p):
+    q = [0] * (2*len(p)-1)
+    for i, a in enumerate(p):
+        for j, b in enumerate(p):
+            q[i+j] += a*b
+    return q
+
+
+def blocks(num, den, x, k, goal):
+    """Replay the actual signed cubics in Certificate.lean, with no fitting."""
+    data = read("Certificate")
+    points = re.findall(r"def point\d+ : Point := ⟨([0-9, ]+)⟩", data)
+    chunks = re.findall(r"def chunk\d+ : List Block := \[([^\]]+)\]", data)
+    assert len(chunks) == len(points) > 0
+    n, count, previous = 1, 0, [0]*5
+    for chunk, point in zip(chunks, points):
+        raw = list(map(int, re.findall(r"-?\d+", chunk)))
+        assert len(raw) % 41 == 0
+        for offset in range(0, len(raw), 41):
+            h = raw[offset]
+            count += 1
+            n += h
+            y = [x, 0, 0, 0]
+            for i in reversed(range(5)):
+                j = offset + 1 + 8*i
+                v, f = raw[j:j+4], raw[j+4:j+8]
+                a, b, c, d = v
+                assert a <= previous[i]
+                positive(v, h)
+                positive(f, h-1)
+                # Delta v(t) = v(t+1)-v(t).
+                dv = [b+c+d, 2*c+3*d, 3*d, 0]
+                positive([z-u-262145*w for z, u, w in zip(y, v, dv)], h-1)
+                if any(f):
+                    sq = square([f[0]+1, *f[1:]])
+                    positive([num[i]*u-den[i]*w for u, w in zip(v+[0]*3, sq)], h-1)
+                y = f
+                previous[i] = a+h*(b+h*(c+h*d))
+        assert list(map(int, point.split(","))) == [n, *previous]
+    assert n == k
+    certified = isqrt(previous[0]*num[0]//den[0])-1
+    assert (goal+1)**2 * den[0] <= previous[0]*num[0]
+    assert check.S**65536 < (goal**65536 << 14425)
+    print("Cubic blocks, certified F(0,K) lower bound, target =", count, certified, goal)
+
+
 def crossing():
     grid = read("Grid")
     cols = read("Columns")
@@ -86,6 +141,9 @@ def crossing():
     x = int(match(r"if j = 0 then 0 else (\d+)", cols))
     assert x == int(check.S*check.bounds[-1][1])
     assert k == 1073925
+    blocks(h, l, x, k, goal)
+    if '--full' not in sys.argv:
+        return
     v = [0]*5
     for j in range(k):
         old = [max(0, isqrt(v[i]*h[i]//l[i])-1) for i in range(5)]
@@ -93,7 +151,7 @@ def crossing():
         v = [(262144*a+b)//262145 for a, b in zip(v, old[1:]+[tail])]
     f = isqrt(v[0]*h[0]//l[0])-1
     assert old[0] == 858501135356640743170098
-    assert old[0] < goal == f
+    assert old[0] < goal <= f == 858501337661419686520291
     assert (old[0]**65536 << 14425) <= check.S**65536 < (f**65536 << 14425)
     print("F(0, K-1), F(0, K), K =", old[0], f, k)
 
