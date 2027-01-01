@@ -81,7 +81,8 @@ private theorem from_rate {T : ℕ} {K δ : ℝ} (ht : 2 ≤ T) (hK : 0 ≤ K)
   refine (period_gain hp).trans (le_trans ?_ (test (T := T) (by omega) hK hs ha k))
   exact div_le_div_of_nonneg_right (by linarith only [hv,hk]) (by positivity)
 
-private theorem from_fourth {D : ℕ} (hD : 500 ≤ D)
+/-- Reuse the reserve estimate at any cutoff satisfying the same fourth-power budget. -/
+theorem lower_of_fourth {D : ℕ} (hD : 500 ≤ D)
     {A B : ℝ} (ha : 0 ≤ A) (hb : 0 ≤ B)
     (he : ∀ t : ℕ, D ≤ t → (t:ℝ)^6 * err t ≤ A * (2:ℝ)^t)
     (hg : ∀ n : ℕ, ((n:ℝ)+1)^6 * (99/100:ℝ)^n ≤ B)
@@ -102,7 +103,7 @@ private theorem from_fourth {D : ℕ} (hD : 500 ≤ D)
 theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
     2127344 / 1000000 * Center.bound ≤ δ := by
   obtain ⟨hb,hg⟩ := geom_bound 6 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
-  exact from_fourth (D := Center.cutoff) (by decide) (A := Central.total)
+  exact lower_of_fourth (D := Center.cutoff) (by decide) (A := Central.total)
     (by unfold Central.total; positivity) hb Central.histogram hg budget hd
 
 theorem gain : Center.bound < 2127344 / 1000000 * Center.bound := by
