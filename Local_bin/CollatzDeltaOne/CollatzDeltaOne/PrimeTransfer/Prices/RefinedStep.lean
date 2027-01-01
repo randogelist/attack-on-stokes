@@ -106,7 +106,7 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 2^77 ≤
   rw [add_assoc, add_comm (cap p * (99/100:ℝ)^(d+1))]
 
 def D : ℕ := 2^77
-def start : ℕ := 100 * D
+def chainStart : ℕ := 100 * D
 def K : ℝ := (1400*101^3*budget + 1400*101^3*geom 6 (99/100)) / (D:ℝ)^3
 
 theorem K_nonneg : 0 ≤ K := by
@@ -114,11 +114,11 @@ theorem K_nonneg : 0 ≤ K := by
   unfold K budget boost C
   positivity
 
-theorem reserve_bound : K / (start:ℝ) ≤ 91/1000 := by
-  norm_num [K, start, D, budget, C, boost, geom,
+theorem reserve_bound : K / (chainStart:ℝ) ≤ 91/1000 := by
+  norm_num [K, chainStart, D, budget, C, boost, geom,
     ConditionalClosure.Reciprocal20.expConstant, Nat.factorial]
 
-theorem weighted_rate (t y : ℕ) (ht : start ≤ t) :
+theorem weighted_rate (t y : ℕ) (ht : chainStart ≤ t) :
     value t y ≤ value (t+1) y +
       K / ((t:ℝ)+1)^2 * (mass (good (t-t/100)) y + 1) := by
   obtain ⟨_,hgeom⟩ := geom_bound 6 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
@@ -150,10 +150,10 @@ theorem weighted_rate (t y : ℕ) (ht : start ≤ t) :
   have hv : 0 ≤ v := by unfold v; positivity
   have hb : 0 ≤ budget := by unfold budget C boost; positivity
   have hw : boost^2 ≤ v := by
-    have hrt : (start:ℝ) ≤ t := Nat.cast_le.mpr ht
+    have hrt : (chainStart:ℝ) ≤ t := Nat.cast_le.mpr ht
     unfold v
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (add_le_add hrt (le_refl 1)) (by norm_num : (0:ℝ) ≤ 28*50))
-    norm_num [start, D, boost]
+    norm_num [chainStart, D, boost]
   have hc (a : ℕ) (ha : a ≤ t) : cap a ≤ v :=
     (linear_cap ha).trans_eq (by unfold v; ring)
   have hc' : charge m y ≤ v*(M+1) := by

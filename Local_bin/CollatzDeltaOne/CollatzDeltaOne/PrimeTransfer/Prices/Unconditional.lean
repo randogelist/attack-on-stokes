@@ -27,21 +27,30 @@ private theorem cover (y : ℕ) (hy : y % 3 ≠ 0) :
   rw [← show rank-1 = 3*blocks+3 by decide] at hk
   exact ⟨z, hz.of_dvd (pow_dvd_pow _ (by decide : Weighted.rank ≤ 4*blocks+1)), k,hk,ho⟩
 
-theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ := by
+/-- Use any proved weighted estimate and any family of short paths
+covering the corresponding precision. -/
+theorem lower_from (e : Weighted.Estimate) (r : ℕ)
+    (reach : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^e.rank] ∧
+      ∃ k : ℕ, k < 2*3^(r-1) ∧ orbit k z = 4)
+    {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) :
+    2544000 / 1000000 * floorAt r ≤ δ := by
   obtain ⟨A,ha,_,_,hl⟩ := density_limit
-  rw [tendsto_nhds_unique hd hl, bound, floorAt, ← mul_div_assoc]
+  rw [tendsto_nhds_unique hd hl, floorAt, ← mul_div_assoc]
   refine div_le_div_of_nonneg_right ?_ drift_pos.le
   apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 4)
   apply Inverse.lower_of_frequent ha
   intro ε he
   refine frequently_atTop.2 ?_
   intro N
-  let t := Weighted.start + N
-  obtain ⟨z,⟨k,hk,ho⟩,hv⟩ := Weighted.high_on cover (show Weighted.start ≤ t from Nat.le_add_right _ _)
-  refine ⟨k+t, (Nat.le_add_left N Weighted.start).trans (Nat.le_add_left t k), ?_⟩
+  let t := e.start + N
+  obtain ⟨z,⟨k,hk,ho⟩,hv⟩ := e.high_on reach (show e.start ≤ t from Nat.le_add_right _ _)
+  refine ⟨k+t, (Nat.le_add_left N e.start).trans (Nat.le_add_left t k), ?_⟩
   refine (sub_le_self _ he.le).trans ((Weighted.period_gain hk).trans ?_)
   rw [div_le_iff₀ (by positivity : 0 < (2:ℝ)^k), mul_comm (Inverse.weight _)]
   exact hv.trans ((value_upper _ _).trans (mass_le_orbit _ ho))
+
+theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ :=
+  lower_from Weighted.standard rank cover hd
 
 theorem gain : Weighted.bound < bound :=
   mul_lt_mul_of_pos_left
@@ -52,7 +61,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
   obtain ⟨δ,_,hu,hd⟩ := Weighted.density
   exact ⟨δ, lower hd, hu, hd⟩
 
-private theorem decimal {q N k : ℕ} (hq : q - 1 < 2251*k) (hN : 1074*k ≤ N) :
+theorem decimal {q N k : ℕ} (hq : q - 1 < 2251*k) (hN : 1074*k ≤ N) :
     1 / (10:ℝ)^((10:ℕ)^N) < floorAt q := by
   have hp : (3:ℕ)^(q-1) + 1 ≤ (10:ℕ)^N := by
     apply Nat.succ_le_of_lt

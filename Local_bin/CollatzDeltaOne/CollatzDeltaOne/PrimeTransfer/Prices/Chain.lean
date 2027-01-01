@@ -131,7 +131,8 @@ theorem chain_reach {s b d y : ℕ} (hs : 0 < s) (hb : 0 < b)
     rw [pow_succ]
     calc
       _ = 2*T*(T*2) := by ring
-      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul hlo (by omega))
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.mul_le_mul hlo
+        ((by decide : (2:ℕ) ≤ 4).trans (Nat.le_add_left _ _)))
   obtain ⟨z,n,hn,hz,ho⟩ := h j (hj.trans_le hlim)
   refine ⟨z,n,?_,?_,ho⟩
   · have hu : q ≤ 3^b*3 := by
