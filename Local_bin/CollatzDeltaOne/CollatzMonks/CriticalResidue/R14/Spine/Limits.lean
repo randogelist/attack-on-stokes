@@ -67,10 +67,19 @@ theorem lane_iff {p q : ℕ} (hq : 0 < q) {δ : ℝ} (hd : HasDensity δ) :
     rw [ht]
     exact (scaled_iff hq hm (hm.trans hn)).mpr (sub_lt_iff_lt_add.mp hs).le
 
+/-- Cast the power with a variable exponent before specializing to the
+large denominator shared by the density and finite cutoff arguments. -/
+theorem intervalFloor_eq_nat :
+    intervalFloor = (3 : ℝ) / (↑((2 : ℕ)^38053) : ℝ) := by
+  have hp (k : ℕ) : (↑((2 : ℕ)^k) : ℝ) = (2 : ℝ)^k := by
+    rw [Nat.cast_pow, Nat.cast_ofNat]
+  exact congrArg (fun d : ℝ => (3 : ℝ) / d) (hp 38053).symm
+
 theorem sharp_iff {δ : ℝ} (hd : HasDensity δ) :
     LaneTest 3 (2^38053) ↔ intervalFloor ≤ δ := by
-  simpa only [intervalFloor, Nat.cast_ofNat, Nat.cast_pow] using
-    (lane_iff (p := 3) (q := 2^38053) (by decide +kernel) hd)
+  have h3 : ((3 : ℕ) : ℝ) = (3 : ℝ) := by norm_num
+  rw [intervalFloor_eq_nat, ← h3]
+  exact lane_iff (p := 3) (q := 2^38053) (by decide +kernel) hd
 
 /-- The endpoint at 1 is an equivalence with the open problem. -/
 theorem one_iff_collatz : LaneTest 1 1 ↔ CollatzDensity.OrdinaryCollatz := by

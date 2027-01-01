@@ -21,8 +21,8 @@ theorem of_cutoffs {δ : ℝ} (h : NativeConclusion δ) (hc : Cutoffs (2^38053))
     Conclusion δ := by
   have hk : 0 < (2:ℕ)^38053 := by decide +kernel
   have hl : intervalFloor ≤ δ := by
-    simpa only [intervalFloor, Nat.cast_pow, Nat.cast_ofNat] using
-      floor_of_cutoffs hk hc h.density
+    rw [intervalFloor_eq_nat]
+    exact floor_of_cutoffs hk hc h.density
   obtain ⟨hb, ha, he, hf⟩ := published_floors hl
   exact ⟨h.density, h.upper, hl, strict_dyadic.trans_le hl, hb, ha, he, hf,
     hc, h.progression, h.attained, h.exactMinimum, h.ordinary, h.centered,
