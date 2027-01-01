@@ -9,7 +9,7 @@ open CollatzDeltaOne.Positive CollatzDeltaOne.Positive.Shortcut
 open CollatzAP CollatzUniformPrefixBound
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
-set_option maxRecDepth 8192
+set_option maxRecDepth 100000
 set_option exponentiation.threshold 50000
 
 def s : ℕ := 540000000000000000001
