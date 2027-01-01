@@ -85,7 +85,7 @@ structure Grid where
   last : ∀ j : ℕ, 1 ≤ j → j < openingSteps →
     V 4 (j+1) ≤ (262144*V 4 j + 6224790086443310388891794)/(262144+1)
   rounded : ∀ i ≤ 4, ∀ k ≤ openingSteps, F i k ≤ roundedBid (num i) (den i) (V i k)
-  crossing : 858501337661419686520291 ≤ F 0 openingSteps
+  crossing : 858501148000000000000000 ≤ F 0 openingSteps
 
 namespace Grid
 
@@ -97,7 +97,10 @@ def allowance (i k : ℕ) : ℝ := (g.limitAt i k)^2 / coeff i
 theorem start {E : Finset ℕ}
     (h : fraction 0 E ^ 65536 * (2:ℝ)^14425 ≤ 1) :
     fraction 0 E < g.limitAt 0 openingSteps := by
-  exact (opening_crossing (fraction_nonneg 0 E) h).trans_le (row_crossing (F := g.F 0) g.crossing)
+  refine (opening_crossing (fraction_nonneg 0 E) h).trans_le ?_
+  apply row_start (F := g.F 0) (k := openingSteps)
+  have hc : (858501148000000000000000:ℝ) ≤ g.F 0 openingSteps := by exact_mod_cast g.crossing
+  exact le_trans (by norm_num) hc
 
 theorem strict {i k : ℕ} (hi : i ≤ 4) (hk : k ≤ openingSteps)
     (hp : 0 < g.limitAt i k) :

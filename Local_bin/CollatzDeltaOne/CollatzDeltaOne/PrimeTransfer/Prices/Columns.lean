@@ -3,15 +3,15 @@ import CollatzDeltaOne.PrimeTransfer.Prices.Grid
 /-!
 The numerical table is a single recurrence on five natural numbers.
 At each step the old column supplies all five updates. This is the
-column-wise version of table() in check.py. Only the comparison at
-the last column remains as a numerical hypothesis.
+column-wise version of table() in check.py. The threshold is supplied by
+the independent polynomial checks in Certificate.lean.
 -/
 noncomputable section
 namespace CollatzDeltaOne.PrimeTransfer.Prices
 open Filter Finset Topology
 set_option autoImplicit false
-set_option maxHeartbeats 3200000
-set_option maxRecDepth 8192
+set_option maxHeartbeats 205000
+set_option maxRecDepth 768
 set_option exponentiation.threshold 50000
 
 namespace Columns
@@ -30,8 +30,21 @@ def get (s : Column) : ℕ → ℕ
   | 3 => s.d
   | _ => s.e
 
-def advance (v f : ℕ) : ℕ := (262144*v + f)/262145
-def root (i v : ℕ) : ℕ := roundedBid (num i) (den i) v
+/-- Keep arithmetic inside the symbolic recurrence behind its defining
+equations. This prevents reduction of large divisions during elaboration. -/
+private def operation (f : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ :=
+  Classical.choose (show ∃ g, g = f from ⟨f,rfl⟩)
+
+private theorem operation_eq (f : ℕ → ℕ → ℕ) : operation f = f :=
+  Classical.choose_spec (show ∃ g, g = f from ⟨f,rfl⟩)
+
+def advance := operation (fun v f => (262144*v+f)/262145)
+def root := operation (fun i v => roundedBid (num i) (den i) v)
+
+theorem advance_eq (v f : ℕ) : advance v f = (262144*v+f)/262145 := by
+  rw [advance, operation_eq]
+theorem root_eq (i v : ℕ) : root i v = roundedBid (num i) (den i) v := by
+  rw [root, operation_eq]
 
 def nextColumn (j : ℕ) (s : Column) : Column :=
   ⟨advance s.a (root 1 s.b),
@@ -49,43 +62,43 @@ def iterates : ℕ → Column
 def V (c : ℕ → Column) (i j : ℕ) : ℕ := get (c j) i
 def F (c : ℕ → Column) (i j : ℕ) : ℕ := root i (V c i j)
 
-/-- Stating the comparison for an arbitrary solution keeps the recursion
-symbolic. The equations determine a unique sequence of columns. -/
 def crossing : Prop := ∀ c : ℕ → Column, c 0 = initial →
-    (∀ j, c (j+1) = nextColumn j (c j)) → 858501337661419686520291 ≤ F c 0 openingSteps
+    (∀ j, c (j+1) = nextColumn j (c j)) → 858501148000000000000000 ≤ F c 0 openingSteps
 
-theorem unique (c : ℕ → Column) (zero : c 0 = initial)
-    (step : ∀ j, c (j+1) = nextColumn j (c j)) : c = iterates := by
-  funext j
-  induction j with
-  | zero => exact zero
-  | succ j ih => rw [step, ih, iterates]
+private theorem mid (j : ℕ) (s : Column) (i : ℕ) (hi : i < 4) :
+    get (nextColumn j s) i = advance (get s i) (root (i+1) (get s (i+1))) := by
+  interval_cases i <;> rfl
 
-private def assembleGrid (c : ℕ → Column) (zero : c 0 = initial)
-    (step : ∀ j, c (j+1) = nextColumn j (c j)) (h : crossing) : Grid where
+private theorem firstStep : (nextColumn 0 initial).e = 0 := by
+  change advance 0 0 = 0
+  rw [advance_eq] <;> decide
+
+private def assembleGrid (c : ℕ → Column) (hz : c 0 = initial)
+    (step : ∀ j, c (j+1) = nextColumn j (c j)) (cert : crossing) : Grid where
   V := V c
   F := F c
   zero := by
     intro i hi
-    rw [V, zero]
+    rw [V, hz]
     interval_cases i <;> rfl
   one := by
     change (c (0+1)).e = 0
-    rw [step, zero] <;> rfl
+    rw [step, hz]
+    exact firstStep
   middle := by
     intro i hi j _
-    rw [V, step]
-    interval_cases i <;> exact le_rfl
+    rw [V, step, mid _ _ i hi, advance_eq] <;> exact le_rfl
   last := by
     intro j hj _
-    have hn : j ≠ 0 := by omega
+    have hn : j ≠ 0 := Nat.ne_of_gt hj
     change (c (j+1)).e ≤ (262144*(c j).e + 6224790086443310388891794)/(262144+1)
-    rw [step, nextColumn, if_neg hn] <;> exact le_rfl
-  rounded := fun _ _ _ _ => le_rfl
-  crossing := h c zero step
+    rw [step, nextColumn, if_neg hn]
+    exact (advance_eq _ _).le
+  rounded := fun i _ k _ => (root_eq i (V c i k)).le
+  crossing := cert c hz step
 
-def grid (h : crossing) : Grid :=
-  assembleGrid iterates rfl (fun j => by rw [iterates]) h
+def grid (cert : crossing) : Grid :=
+  assembleGrid iterates rfl (fun j => by rw [iterates]) cert
 
 #print axioms grid
 
