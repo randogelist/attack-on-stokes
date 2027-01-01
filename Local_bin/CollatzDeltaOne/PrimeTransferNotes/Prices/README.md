@@ -1,13 +1,35 @@
 # Collatz density via several source weightings
 
-For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that reach 1, and let $\delta_1=\lim A(n)/n$. Two different results are relevant.
+For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that reach 1, and let $\delta_1=\lim A(n)/n$. The bounds below differ in what has been checked in this package.
 
-* [Weighted.natural_density](../../CollatzDeltaOne/Positive/Windows/Weighted/Density.lean) proves $\delta_1>10^{-10^{10^{25}}}$ without hypotheses. [Leaner replay](https://github.com/randogelist/test/actions/runs/53082764992/job/164376207511) at [a0ffa2c](https://github.com/randogelist/attack-on-stokes/commit/a0ffa2ce4eb447f46c082a90d5696a9e578ab6db). The sharper expression is $2.544\,\mathrm{floorAt}(60\cdot 2^{78}+3)$. The proof weights central errors by prefix mass, averages over a complete period, then pays the remaining error from the largest previous average. The retained reserve is $0.318$.
+* [ShortPaths.natural_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Unconditional.lean) gives an **unconditional local Lean proof** of
+  $$\delta_1>10^{-10^{6489047630161597957969656}}.$$
+  The stronger exact inequality is $\delta_1\ge 2.544\,\mathrm{floorAt}(45\cdot 2^{78}+7)$. Lean also proves a strict improvement over the previous local result. [Leaner replay](https://github.com/randogelist/test/actions/runs/53092392965/job/164406771077) at [377c5b8](https://github.com/randogelist/attack-on-stokes/commit/377c5b84a372f8af2b93de03cd6114aed5e0135c) from the [pinned request](https://github.com/randogelist/test/blob/5aa9bcbe0477519e4d90166bd2f3231ad86109e7/requests/collatz-prices-r34-e01-377c5b84a372.json). The three printed theorems use only the standard axioms.
+* Combining [Banthia's interval count](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/IntervalSolution.lean#L12-L15) with existence of the density gives $\delta_1\ge 3/2^{38053}$. This mathematical deduction uses the published theorem. The local [interval transfer](../../CollatzDeltaOne/PrimeTransfer/Prices/IntervalTransfer.lean) takes the finite count as input because the two projects have different toolchains.
+* The earlier [Weighted.natural_density](../../CollatzDeltaOne/Positive/Windows/Weighted/Density.lean) proves $\delta_1>10^{-10^{10^{25}}}$ without hypotheses. [Leaner replay](https://github.com/randogelist/test/actions/runs/53082764992/job/164376207511) at [a0ffa2c](https://github.com/randogelist/attack-on-stokes/commit/a0ffa2ce4eb447f46c082a90d5696a9e578ab6db). The sharper expression is $2.544\,\mathrm{floorAt}(60\cdot 2^{78}+3)$. The proof weights central errors by prefix mass, averages over a complete period, then pays the remaining error from the largest previous average. The retained reserve is $0.318$.
 * [Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) proves the **conditional** estimate
   $$\delta_1>1.54281805130709276\cdot 2^{-36840}\approx1.75095284606\cdot 10^{-11090}.$$
   This keeps the exact rational source yield $X(X/H)^{32}$ with $H=8.508432619107$ through the final division. The earlier [Prices.density](../../CollatzDeltaOne/PrimeTransfer/Prices/Endpoint.lean) rounded the yield first and obtained $a=1.54281805\cdot2^{-36840}$ from aggregate hypotheses. Both statements concern the ordinary Collatz count. The larger value is still conditional on the inputs below.
 
-## What remains to prove
+## Short paths to 4
+
+The previous [weighted average](../../CollatzDeltaOne/Positive/Windows/Weighted/Density.lean) uses one representative per unit class modulo $3^{60D+3}$ with $D=2^{78}$. The representative only has to reach 4. In the [mass comparison](../../CollatzDeltaOne/PrimeTransfer/Prices/OrbitMass.lean), an odd step in that path contributes a factor of three to the numerator, so the same lower estimate works for any such path.
+
+For the [shorter representatives](../../CollatzDeltaOne/PrimeTransfer/Prices/Lifts.lean) fix $b>0$, $B=3^b$, $T=B^2$ and $M=3T^2$. Choose $k<4T$ so that
+$$3x+1=8\cdot 2^k,\qquad x\equiv 1+(B-1)B\pmod{T}.$$
+Powers of two through 4 cover the unit classes modulo $3T$, and one extra period leaves room for the odd step. Then $x(B+4)\equiv 3x+1\pmod T$. Write $4^T=1+3Tc$. Modulo $9T^2$ all powers of this expression are linear in the exponent. For every $m\ge0$ this gives
+$$3z+1=8\cdot2^{k+6Tm},\qquad z\equiv x\cdot 2^{2T(B+4)m}\pmod M.$$
+Indeed the two linear terms agree modulo $9T^2$ by the choice of $x$. Dividing the congruence by three leaves precision $M$.
+
+Every unit $y$ is congruent to $x2^j$ for some $j<4T^2$. Divide $j=2T(B+4)m+r$. Then $z2^r$ represents $y$ and reaches 4 in $r+1+k+6Tm<54TB$ shortcut steps. Taking $b=15D+1$ covers all the required digits while charging only $2\cdot 3^{45D+6}$ steps. The decimal estimate follows by raising $3^{2251}\le10^{1074}$ to the power $6041943789722158247644$.
+
+## The interval deduction
+
+Let $D(N)$ count the [fast odd starts](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/D37Statement.lean#L16-L26) in $(N/3,N)$ with both of Banthia's deadlines. Even successes through $2n$ correspond to successes through $n$, hence
+$$D(6n)\le A(6n)-A(3n)-A(2n)+A(n).$$
+The right hand side divided by $2n$ tends to $\delta_1$. Banthia's bound $6n\le2^{38053} D(6n)$ for $n>0$ therefore gives $3/2^{38053}\le\delta_1$. Numerically the lower bound is $2.4137720451\cdot 10^{-11455}$, about 1212 bits below the target in Prices. The [external project](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/README.md) uses Lean 4.35.0-rc2 and the local package uses Lean 4.33.0. This repository checks the conversion separately from the external finite calculation.
+
+## What remains to prove for the sharper estimate
 
 [Prices.grid_threshold](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean#L18-L22) proves the numerical crossing without hypotheses. The density theorem requires two inputs for the same finite source set.
 
@@ -15,6 +37,14 @@ For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that r
 |---|---|---|
 | [Weights](../../CollatzDeltaOne/PrimeTransfer/Prices/Budget.lean) | The geometric majorant and numerical source budget, then all 34 simultaneous lines of the [envelope](../../CollatzDeltaOne/PrimeTransfer/Prices/Quotes.lean) | Construct the ridge measures and prove the mass, point and residue inequalities from the opening, sibling and shell estimates. |
 | [Route](../../CollatzDeltaOne/PrimeTransfer/Prices/Route.lean) | The scaled opening comparison, the enlargement bound, [one batch per stage](../../CollatzDeltaOne/PrimeTransfer/Prices/Batch.lean), selection of four bids, and a finite last-stage cutoff | Supply the opening set and deficit, prove the lift and batch balance laws and construct the [last offers](../../CollatzDeltaOne/PrimeTransfer/Prices/Offers.lean), including a forecast for each receiver. |
+
+[SourceProof.weights_iff](../../CollatzDeltaOne/PrimeTransfer/Prices/SourceProof.lean) removes the choice of the 34 sets of tickets. For each fixed band, group the maximal point weights by residue, cap the sum in each residue at its allowed maximum, and sum those capped amounts. The resulting total is attainable by decreasing all tickets in each residue by a common factor. Thus the 34 resulting scalar tests are necessary and sufficient on any proposed source set.
+
+The [explicit set meeting all the weight requirements](../../CollatzDeltaOne/PrimeTransfer/Prices/SourceProof.lean#L264-L347) consists of the $2^{13471}$ points
+$$y_n=2^{14233}+\frac{13\cdot2^{746}-1}{3}+6\cdot2^{746}n,\qquad 0\le n<2^{13471}.$$
+These odd units have distinct residues modulo $3^{8972}$. The constant ticket $2^{-13481}$ works in every band. Their first odd return is $3\cdot2^{13487}+13+18n$ at step 746, below the ridge. This proves only the initial descent. Successful termination, all later odd iterates below the ridge, and the lift and visit constructions remain necessary on this set. A different set may be used if the ticket tests and the route are both established there. For sources defined using the accelerated map, [terminal_clocks](../../CollatzDeltaOne/PrimeTransfer/Prices/SourceProof.lean#L442-L454) derives the ordinary success and shortcut descent conditions from the accelerated orbit tests.
+
+[Leaner checked the combined target](https://github.com/randogelist/test/actions/runs/53092795842/job/164408046074) at [a0c895a](https://github.com/randogelist/attack-on-stokes/commit/a0c895a0282777cd15f5e2f455d02ff123169607) via the [pinned request](https://github.com/randogelist/test/blob/89b7b006fa1b85a836ed55df882a9a8242f65ffa/requests/collatz-prices-r36-e01-a0c895a02827.json). [Bounds](../../CollatzDeltaOne/PrimeTransfer/Prices/Bounds.lean) uses uniqueness of the limit to collect the unconditional short-path bound and the two implications about this same density.
 
 The offers use the actual [five-stage price](../../CollatzDeltaOne/PrimeTransfer/Prices/Invoice.lean) at the first successful level. A Lean bid $j$ denotes level $j+1$ in the derivation. A source with no success through level $n$ gets index $n$ and zero weight. The proof uses the ridge test to separate sources, the fixed suffix to recover each prefix endpoint, and [one more shortcut step](../../CollatzDeltaOne/PrimeTransfer/Prices/Separation.lean) to account for an ordinary iterate skipped by the shortcut map.
 

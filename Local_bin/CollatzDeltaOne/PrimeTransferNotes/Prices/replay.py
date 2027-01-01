@@ -156,9 +156,63 @@ def crossing():
     print("F(0, K-1), F(0, K), K =", old[0], f, k)
 
 
+
+def short_paths():
+    # Test the shift on every unit at two small precisions.
+    for b in (1, 2):
+        B = 3**b
+        T = B**2
+        modulus = 3*T*T
+        w = 1 + (B-1)*B
+        i = next(i for i in range(2*T) if (4*pow(2, i, 3*T)-3*w-1) % (3*T) == 0)
+        k = i+2*T-1
+        x = ((8 << k)-1)//3
+        seen = set()
+        a = x % modulus
+        longest = 0
+        for j in range(2*T*T):
+            m, r = divmod(j, 2*T*(B+4))
+            h = k+6*T*m
+            z = ((8 << h)-1)//3
+            assert (z << r) % modulus == a
+            assert z % 2 == 1 and 3*z+1 == 8 << h
+            assert h+r+1 < 54*T*B
+            assert (z << r) >> r == z and ((3*z+1) >> (h+1)) == 4
+            seen.add(a)
+            a = (2*a) % modulus
+            longest = max(longest, h+r+1)
+        assert seen == {y for y in range(modulus) if y % 3}
+        print("Modulus, units reached, longest constructed length =", modulus, len(seen), longest)
+    # The actual rank and decimal estimate use no enumeration.
+    text = read("Unconditional")
+    k = int(match(r"decimal \(k := (\d+)\)", text))
+    digits = int(match(r"\(10:ℕ\)\^(\d+)\) < δ", text))
+    b = 15*2**78+1
+    assert 60*2**78+3 <= 4*b+1
+    assert 3*b+4 < 60*2**78+3
+    assert 3*b+3 < 2251*k and 3**2251 <= 10**1074 and 1074*k <= digits
+    print("Short path rank and decimal exponent =", 3*b+4, digits)
+
+
+def trial_sources():
+    # A finite set with enough weight. Success after the first odd
+    # return and the other route requirements are separate questions.
+    base = 2**14233+(13*2**746-1)//3
+    stride, n, modulus = 6*2**746, 2**13471, 3**8972
+    assert base % 6 == 1 and stride % 6 == 0
+    assert base % modulus+stride*n < modulus and base+stride*n < 2**14234
+    assert 3*base+1 == 2**746*(3*2**13487+13) and 3*stride == 2**746*18
+    assert 3*2**13487+13+18*n < 2**14233
+    assert 512*modulus <= 2**(749+13481)
+    assert all(c >= 1 and d >= Q(1,16) for _, _, c, d in check.bounds)
+    print("Explicit source sizes, caps, distinct residues and first odd return checked.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
+    short_paths()
+    trial_sources()
     quotes()
     ledger()
     crossing()
