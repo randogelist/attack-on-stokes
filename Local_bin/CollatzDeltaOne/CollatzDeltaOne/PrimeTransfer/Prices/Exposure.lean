@@ -67,6 +67,8 @@ private theorem choose_band {w : Band → ℝ} (hw : ∀ i, 0 ≤ w i)
     have hu : univ.filter (fun j : Band => j ≤ 33) = univ := by
       ext j
       simp only [mem_filter, mem_univ, true_and, iff_true]
+      change j.val ≤ 33
+      have hj := j.isLt
       omega
     unfold edge
     rw [hu]
@@ -81,14 +83,15 @@ private theorem choose_band {w : Band → ℝ} (hw : ∀ i, 0 ≤ w i)
     · have h : univ.filter (fun j => j < i) = ∅ := by
         ext j
         simp only [mem_filter, mem_univ, true_and, notMem_empty, iff_false]
+        change ¬ j.val < i.val
         omega
       rwa [h, sum_empty]
     · let j : Band := ⟨i.val-1, by omega⟩
-      have hj : j < i := by unfold j; omega
+      have hj : j < i := by change i.val-1 < i.val; omega
       have h : univ.filter (fun a => a < i) = univ.filter (fun a => a ≤ j) := by
         ext a
         simp only [mem_filter, mem_univ, true_and]
-        unfold j
+        change a.val < i.val ↔ a.val ≤ i.val-1
         omega
       rw [h]
       exact (hlt j hj).le
