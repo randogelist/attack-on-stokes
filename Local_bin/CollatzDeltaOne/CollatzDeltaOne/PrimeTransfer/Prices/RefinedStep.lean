@@ -63,7 +63,7 @@ private theorem cut_next {t d m : ℕ} (hd : d = t/100) (hm : m = t-d) :
   · refine Or.inr ⟨hx, ?_⟩
     rw [hx, hm] <;> exact Nat.succ_sub_succ t d
 
-private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 540000000000000000000 ≤ d)
+private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 18000000000000000000 ≤ d)
     (hd : d = t/100) (hm : m = t-d) (hp : p = m-d) :
     value t y ≤ value (t+1) y +
       (charge m y * (budget / (d:ℝ)^5) + cap p * (99/100:ℝ)^(d+1)) := by
@@ -102,7 +102,7 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 54000000
   refine h₁.trans ((add_le_add hs (le_refl _)).trans_eq ?_)
   rw [add_assoc, add_comm (cap p * (99/100:ℝ)^(d+1))]
 
-def D : ℕ := 540000000000000000000
+def D : ℕ := 18000000000000000000
 def chainStart : ℕ := 100 * D
 def K : ℝ := 1400*101^5*budget + 1400*101^5*geom 5 (99/100)
 
@@ -162,7 +162,7 @@ theorem weighted_rate (t y : ℕ) (ht : chainStart ≤ t) :
     (le_refl v) (div_nonneg hb (by positivity)) he
   have h₂ := scale hd0 (by positivity : 0 < (t:ℝ)+1) htd (by norm_num : (0:ℝ) ≤ 28)
     (le_refl v) (by positivity) hg
-  refine (two_changes t y d m p h₀ ((by decide : 540000000000000000000 ≤ D).trans hd) rfl rfl rfl).trans (add_le_add le_rfl ?_)
+  refine (two_changes t y d m p h₀ ((by decide : 18000000000000000000 ≤ D).trans hd) rfl rfl rfl).trans (add_le_add le_rfl ?_)
   calc
     _ ≤ v*(M+1)*(budget/(d:ℝ)^5) + v*(M+1)*(99/100:ℝ)^(d+1) :=
       add_le_add (mul_le_mul_of_nonneg_right hc' (by positivity))

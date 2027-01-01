@@ -44,8 +44,8 @@ def estimate : Weighted.Estimate where
   rate := weighted_rate
 
 def s : ℕ := 30*D+1
-def d : ℕ := 127279220613
-def b : ℕ := 127279220615
+def d : ℕ := 23237900077
+def b : ℕ := 23237900078
 def rank : ℕ := s+d+b+3
 def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
@@ -73,7 +73,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
 /-- Unconditional lower bound for the natural density of positive
 starts reaching 1 under the ordinary Collatz map. -/
 theorem natural_density :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^7729364726909549429586) < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^257645490915111066972) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -81,10 +81,10 @@ theorem natural_density :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 7196801421703491089) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
 
-theorem tower22 :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^22)) < δ ∧ δ ≤ 1 ∧
+theorem tower21 :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^21)) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -92,11 +92,11 @@ theorem tower22 :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 7196801421703491089) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
 
-#print axioms tower22
+#print axioms tower21
 #print axioms Shortcut.chain_reach
-#print axioms order7
+#print axioms paired7
 #print axioms weighted_rate
 #print axioms gain
 #print axioms density
