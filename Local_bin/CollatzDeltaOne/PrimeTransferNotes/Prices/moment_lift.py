@@ -94,8 +94,9 @@ if __name__ == "__main__":
     assert 3**2251 <= 10**1074
     for level in range(1, 5):
         check_block(2, level)
-    for D in (540000000000000000000, 18000000000000000000):
-        print("D =", D)
+    for D, stride in [(540000000000000000000, 100), (18000000000000000000, 100),
+                      (12270000000000000000, 34)]:
+        print("D =", D, "stride =", stride)
         print("k, N, rank, s, d, b, chain length in odd steps, padding exponent")
         for k in (3, 5, 9, 10, 11):
-            print(k, *plan(60*D+3, k))
+            print(k, *plan(3*stride*D//5+3, k))

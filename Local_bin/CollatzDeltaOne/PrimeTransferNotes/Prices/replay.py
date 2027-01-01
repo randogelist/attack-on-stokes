@@ -206,23 +206,33 @@ def chain_paths():
         raise AssertionError("uncovered unit")
 
     def build(T, q, d):
+        ramp = q is None
+        width = (d+1)*(d+4)//2
         if not d:
-            return 4, lambda j: (4 << j, j)
+            def zero(j):
+                assert 0 <= j < 2*T*(9 if ramp else q)
+                return 4 << j, j
+            return 4, zero
         p, prev = build(3*T, q, d-1)
+        if ramp:
+            q = 3**(d+2)+4
         w = 1 << turn(q-3, 1, T)
         k = turn(2*p, 3*w+1, T)
         x = ((2*p << k)-1)//3
         assert x % 3 and (x*q-3*x-1) % T == 0
 
         def lift(j):
-            assert 0 <= j < 2*T*q**(d+1)
+            assert 0 <= j < 2*T*(3**width if ramp else q**(d+1))
             m, r = divmod(j, 2*T*q)
             v, n = prev(6*T*m)
             z, rem = divmod((2*v << k)-1, 3)
             assert rem == 0 and z % 2 == 1
             assert ((3*z+1) >> (k+1)) == v
             n += k+1+r
-            assert n+4*T*q < 6*3**d*T*q
+            if ramp:
+                assert n < 4*(d+1)*T*3**(d+2)
+            else:
+                assert n+4*T*q < 6*3**d*T*q
             assert ((z << r)-(x << j)) % (3*T*T) == 0
             return z << r, n
 
@@ -240,6 +250,26 @@ def chain_paths():
         assert seen == {y for y in range(modulus) if y % 3}
         print("Chain depth, modulus, units reached =", d, modulus, len(seen))
 
+
+    # Variable radices as in Shortcut.Ramp.reach. The last case samples
+    # both sides of every radix change without scanning every unit.
+    for s, d in [(1, 0), (4, 1), (5, 2)]:
+        T = 3**s
+        modulus = 3*T*T
+        assert s+1 <= (d+1)*(d+4)//2
+        x, lift = build(T, None, d)
+        indices = range(2*T*T)
+        if s == 5:
+            step = 2*T*(3**(d+2)+4)
+            indices = [j for j in indices if j % step in (0, 1, step-1) or j == 2*T*T-1]
+        seen = set()
+        for j in indices:
+            z, n = lift(j)
+            assert n < 4*(d+1)*T*3**(d+2)
+            assert z % modulus == x*pow(2, j, modulus) % modulus and z % 3
+            seen.add(z % modulus)
+        assert len(seen) == len(indices)
+        print("Variable-radix depth, modulus, units checked =", d, modulus, len(seen))
 
 
 def paired_stages():

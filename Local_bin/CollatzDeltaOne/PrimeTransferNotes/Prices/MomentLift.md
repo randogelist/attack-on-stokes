@@ -62,7 +62,7 @@ Each block costs at most $4T+TH5^M+2T3^{D-1+b}$ including maximum shifts. The fi
 
 ## Numerical check
 
-For desired precision $3^N$, use $s=\lceil(N+1)/(k+1)\rceil-1$. Taking the candidate density cutoff $18000000000000000000$ as input gives $N=60\cdot18000000000000000000+3$. The choice $k=10$, $d=74$, $b=1326781326781326782$ gives rank $s+D+b+p+1=100842979583530014056$. Provided this cutoff satisfies the averaging estimate, applying the decimal conversion in [Unconditional.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/Unconditional.lean) to this paper construction would give
-$$\delta_1>10^{-10^{48114331440564743442}}.$$
+For desired precision $3^N$, use $s=\lceil(N+1)/(k+1)\rceil-1$. The [short barrier calculation](../../CollatzDeltaOne/PrimeTransfer/Prices/NarrowDensity.lean) uses $N=250308000000000000003$. The choice $k=10$, $d=36$, $b=632090909090909091$ gives $s=22755272727272727273$, $D=649157874290516125$ and $p=87$, hence rank $s+D+b+p+1=24036521510654152577$. Applying the decimal conversion in [Unconditional.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/Unconditional.lean) to this paper construction would give
+$$\delta_1>10^{-10^{11468335896242808516}}.$$
 
 Run `python -B moment_lift.py` to reproduce the ranks and test the block changes directly at $s=2$, levels 1 through 4. These tests cover the digit changes at those sizes. They do not verify the general theorem in Lean.
