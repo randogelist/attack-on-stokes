@@ -11,7 +11,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 8192
 
-private theorem cycle (s : ℕ) :
+theorem cycle (s : ℕ) :
     ∃ c : ℕ, 4 ^ (3 ^ s) = 1 + 3 * 3^s * c := by
   induction s with
   | zero => exact ⟨1, by decide⟩
@@ -66,16 +66,17 @@ private theorem seed {B T : ℕ} (hB : 0 < B) (hT : T = B*B)
   rw [show x*(B+4) = 3*x+x*(B+1) by ring]
   exact hz.add_left _
 
-private theorem translate {T x q k c : ℕ} (hc : 4^T = 1+3*T*c)
-    (hx : 3*x+1 = 8*2^k) (hq : x*q ≡ 3*x+1 [MOD T]) (m : ℕ) :
-    ∃ z : ℕ, 3*z+1 = 8*2^(k+6*T*m) ∧ z ≡ x*2^(2*T*q*m) [MOD 3*T*T] := by
+/-- Transfer a whole block of doublings through an odd inverse step.
+The extra factor of 3 in the modulus pays for the division by 3. -/
+theorem phase {T x q c : ℕ} (hc : 4^T = 1+3*T*c)
+    (hq : x*q ≡ 3*x+1 [MOD T]) (m : ℕ) :
+    (3*x+1)*2^(6*T*m) ≡ 3*(x*2^(2*T*q*m))+1 [MOD 3*(3*T*T)] := by
   let a := 3*T
-  have hh : 8*2^(k+6*T*m) ≡ 3*(x*2^(2*T*q*m))+1 [MOD a*a] := by
+  have hh : (3*x+1)*2^(6*T*m) ≡ 3*(x*2^(2*T*q*m))+1 [MOD a*a] := by
     have hu : 2^(2*T) = 1+a*c := by
       rw [pow_mul, show (2:ℕ)^2 = 4 by decide]
       exact hc
-    rw [pow_add, ← Nat.mul_assoc 8, ← hx,
-      show 6*T*m = 2*T*(3*m) by ring, show 2*T*q*m = 2*T*(q*m) by ring,
+    rw [show 6*T*m = 2*T*(3*m) by ring, show 2*T*q*m = 2*T*(q*m) by ring,
       pow_mul (2:ℕ) (2*T), pow_mul (2:ℕ) (2*T), hu]
     refine ((linear a c (3*m)).mul_left (3*x+1)).trans ?_
     refine Nat.ModEq.trans ?_
@@ -84,6 +85,13 @@ private theorem translate {T x q k c : ℕ} (hc : 4^T = 1+3*T*c)
     rw [show 3*a*T = a*a by unfold a; ring] at h
     convert h using 1 <;> ring
   rw [show a*a = 3*(3*T*T) by unfold a; ring] at hh
+  exact hh
+
+private theorem translate {T x q k c : ℕ} (hc : 4^T = 1+3*T*c)
+    (hx : 3*x+1 = 8*2^k) (hq : x*q ≡ 3*x+1 [MOD T]) (m : ℕ) :
+    ∃ z : ℕ, 3*z+1 = 8*2^(k+6*T*m) ∧ z ≡ x*2^(2*T*q*m) [MOD 3*T*T] := by
+  have hh := phase hc hq m
+  rw [hx, Nat.mul_assoc 8, ← pow_add] at hh
   have hm := hh.of_dvd (dvd_mul_right 3 (3*T*T))
   change 8*2^(k+6*T*m) % 3 = (3*(x*2^(2*T*q*m))+1) % 3 at hm
   obtain ⟨z,hz⟩ : ∃ z : ℕ, 3*z+1 = 8*2^(k+6*T*m) :=
@@ -92,25 +100,31 @@ private theorem translate {T x q k c : ℕ} (hc : 4^T = 1+3*T*c)
   exact ⟨z,hz,Nat.ModEq.mul_left_cancel' (by decide : (3:ℕ) ≠ 0)
     (Nat.ModEq.add_right_cancel' 1 hh)⟩
 
-private theorem from_unit {x y T s : ℕ} (hx : x % 3 ≠ 0) (hy : y % 3 ≠ 0)
+theorem turn {x y T s : ℕ} (hx : x % 3 ≠ 0) (hy : y % 3 ≠ 0)
     (hs : T = 3^s) :
-    ∃ j : ℕ, j < 4*T*T ∧ x*2^j ≡ y [MOD 3*T*T] := by
-  obtain ⟨u,hu,hu'⟩ := reach_bounded hx (s+s+1)
-  obtain ⟨v,hv,hv'⟩ := reach_bounded hy (s+s+1)
-  rw [Nat.add_sub_cancel, pow_add, ← hs] at hu hv
-  rw [pow_succ, pow_add, ← hs, show T*T*3 = 3*T*T by ring] at hu' hv'
-  obtain ⟨c,hc⟩ := cycle (s+s)
-  rw [pow_add (3:ℕ), ← hs, ← Nat.mul_assoc 3 T T] at hc
-  have hp : 2^(2*(T*T)) ≡ 1 [MOD 3*T*T] := by
+    ∃ j : ℕ, j < 4*T ∧ x*2^j ≡ y [MOD 3*T] := by
+  obtain ⟨u,hu,hu'⟩ := reach_bounded hx (s+1)
+  obtain ⟨v,hv,hv'⟩ := reach_bounded hy (s+1)
+  rw [Nat.add_sub_cancel, ← hs] at hu hv
+  rw [pow_succ, ← hs, Nat.mul_comm T 3] at hu' hv'
+  obtain ⟨c,hc⟩ := cycle s
+  rw [← hs] at hc
+  have hp : 2^(2*T) ≡ 1 [MOD 3*T] := by
     rw [pow_mul, show (2:ℕ)^2 = 4 by decide, hc, Nat.add_modulus_mul_modEq_iff] <;>
       exact Nat.ModEq.rfl
-  let j := v+2*(T*T)-u
-  have hej : u+j = v+2*(T*T) := by unfold j; omega
-  refine ⟨j,by rw [Nat.mul_assoc 4 T T]; omega, (hu'.symm.mul_right _).trans ?_⟩
+  let j := v+2*T-u
+  have hej : u+j = v+2*T := by unfold j; omega
+  refine ⟨j,by omega, (hu'.symm.mul_right _).trans ?_⟩
   rw [Nat.mul_assoc 4 (2^u) (2^j), ← pow_add, hej, pow_add, ← Nat.mul_assoc 4 (2^v)]
   exact (hp.mul_left _).trans (by rw [Nat.mul_one]; exact hv')
 
-private theorem halve (x n : ℕ) : orbit n (x*2^n) = x := by
+theorem from_unit {x y T s : ℕ} (hx : x % 3 ≠ 0) (hy : y % 3 ≠ 0)
+    (hs : T = 3^s) :
+    ∃ j : ℕ, j < 4*T*T ∧ x*2^j ≡ y [MOD 3*T*T] := by
+  rw [Nat.mul_assoc 4 T T, Nat.mul_assoc 3 T T]
+  exact turn hx hy (s := s+s) (by rw [pow_add, ← hs])
+
+theorem halve (x n : ℕ) : orbit n (x*2^n) = x := by
   induction n with
   | zero => simp
   | succ n ih =>
