@@ -48,7 +48,7 @@ theorem outer_tail {n s i : ℕ} (hn : 2^304 ≤ n) (hs : s ≤ n)
     exact Peak.from_tilt hn0 ha h
   · have he : (1+(a⁻¹)^2)/(2*a⁻¹) = (1+a^2)/(2*a) := by
       field_simp <;> ring
-    refine from_tilt hn0 (inv_pos.mpr ha) ?_
+    refine Peak.from_tilt hn0 (inv_pos.mpr ha) ?_
     rw [he, Real.log_inv]
     rw [abs_of_neg (lt_of_not_ge hp)] at h
     exact h.trans_eq (by ring)
