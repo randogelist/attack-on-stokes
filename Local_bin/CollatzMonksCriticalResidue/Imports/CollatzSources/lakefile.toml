@@ -1,0 +1,4 @@
+name = "NativeCollatzSources"
+buildDir = "."
+leanLibDir = "../../.lake/packages/CollatzSources/.lake/build/lib/lean"
+# External import path only. This package has no build targets.

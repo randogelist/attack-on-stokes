@@ -1,0 +1,45 @@
+name = "CollatzMonksCriticalResidue"
+version = "0.13.0"
+fixedToolchain = true
+defaultTargets = ["CollatzMonks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+
+# E stages the five pinned Git checkouts from the lock. Only expose their
+# compiled imports to Lake. None of their table producers is a build target.
+[[require]]
+name = "NativeCollatzFoundation"
+path = "Imports/CollatzFoundation"
+
+[[require]]
+name = "NativeCollatzPairs"
+path = "Imports/CollatzPairs"
+
+[[require]]
+name = "NativeCollatzSources"
+path = "Imports/CollatzSources"
+
+[[require]]
+name = "NativeCollatzVisits"
+path = "Imports/CollatzVisits"
+
+[[require]]
+name = "NativeCollatzInterval"
+path = "Imports/CollatzInterval"
+
+[[lean_lib]]
+name = "R7Descent"
+srcDir = "../CollatzDeltaOneBitwiseVisits"
+globs = ["R7Descent.+"]
+
+[[lean_lib]]
+name = "ProgressionImport"
+roots = ["Level.Descent.Density.Main"]
+globs = ["Level.Descent.Density.Main"]
+
+[[lean_lib]]
+name = "CollatzMonks"
+globs = ["CollatzMonks.CriticalResidue.+"]
