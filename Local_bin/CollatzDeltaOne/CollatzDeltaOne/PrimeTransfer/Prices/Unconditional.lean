@@ -24,6 +24,7 @@ private theorem cover (y : ℕ) (hy : y % 3 ≠ 0) :
     ∃ z, z ≡ y [MOD 3^Weighted.rank] ∧
       ∃ k : ℕ, k < 2*3^(rank-1) ∧ orbit k z = 4 := by
   obtain ⟨z,k,hk,hz,ho⟩ := Shortcut.short_reach (by decide : 0 < blocks) hy
+  rw [← show rank-1 = 3*blocks+3 by decide] at hk
   exact ⟨z, hz.of_dvd (pow_dvd_pow _ (by decide : Weighted.rank ≤ 4*blocks+1)), k,hk,ho⟩
 
 theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ := by
