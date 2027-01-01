@@ -38,18 +38,16 @@ theorem initial : Stage 8 304 := by
   exact (show ((i:ℝ)+1) * coeff h z t i b ≤ (2:ℝ)^38 by
     simpa only [pow_one] using Peak.order1 h z hz t i b hi).trans (scale (by decide))
 
-theorem advance {j p r e : ℕ} (prev : Stage j p)
+theorem advance_from {j p r e : ℕ} (prev : Stage j p)
     (price : 100 * outsideFive r ≤ (2:ℝ)^e)
-    (m g K : ℕ) (M : ℝ)
-    (bounds : j+1 ≤ 8*r ∧ 8*e ≤ m+p ∧ 0 < K ∧ 2 ≤ g ∧ g ≤ 109 ∧ 77 ≤ m ∧
-      (K*(2*2^(2*g-3)))^2 ≤ 3*(2^m/7800000))
-    (cost : 0 < M ∧ M ≤ 5^8 ∧ (5:ℝ)^(j+1) ≤ M^8 ∧
-      Peak.peakCost g K ≤ 917 / (1000 * M)) : Stage (j+1) (m+p) := by
-  obtain ⟨hr,he,hK,hg,htop,hm,hlen⟩ := bounds
-  obtain ⟨hM,hmax,hpow,avg⟩ := cost
+    (m : ℕ) (M : ℝ) (hr : j+1 ≤ 8*r) (he : 8*e ≤ m+p)
+    (hM : 0 < M) (hpow : (5:ℝ)^(j+1) ≤ M^8)
+    (hd : ∀ i n h : ℕ, 2^m ≤ i → n = 199*i/250 →
+      ∀ z : Res h, z*3^h ≠ 0 → ∀ t b : ℕ, i+b=h → 2*n+2 ≤ t →
+      ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
+        M * (∑ w ∈ S, prodDamp h z t b w) ≤ (99/100)*4^n) : Stage (j+1) (m+p) := by
   refine coeff_from (j+1) r (2^m) ((root 2)^(m+p)) M hr hM hpow
-    (one_le_pow₀ (by decide)) (price.trans (scale he)) ?_
-    (attenuation hK hM hmax hg htop hm hlen avg)
+    (one_le_pow₀ (by decide)) (price.trans (scale he)) ?_ hd
   intro h z hz t i b hij hi
   have hs : root ((i:ℝ)+1) ≤ (root 2)^m := by
     apply (pow_le_pow_iff_left₀ (root_nonneg _) (pow_nonneg (root_nonneg _) _)
@@ -60,6 +58,17 @@ theorem advance {j p r e : ℕ} (prev : Stage j p)
   exact mul_le_mul hs (prev h z hz t i b hij)
     (mul_nonneg (pow_nonneg (root_nonneg _) _) (coeff_nonneg h z t i b))
     (pow_nonneg (root_nonneg _) _)
+
+theorem advance {j p r e : ℕ} (prev : Stage j p)
+    (price : 100 * outsideFive r ≤ (2:ℝ)^e)
+    (m g K : ℕ) (M : ℝ)
+    (bounds : j+1 ≤ 8*r ∧ 8*e ≤ m+p ∧ 0 < K ∧ 2 ≤ g ∧ g ≤ 109 ∧ 77 ≤ m ∧
+      (K*(2*2^(2*g-3)))^2 ≤ 3*(2^m/7800000))
+    (cost : 0 < M ∧ M ≤ 5^8 ∧ (5:ℝ)^(j+1) ≤ M^8 ∧
+      Peak.peakCost g K ≤ 917 / (1000 * M)) : Stage (j+1) (m+p) := by
+  obtain ⟨hr,he,hK,hg,htop,hm,hlen⟩ := bounds
+  obtain ⟨hM,hmax,hpow,avg⟩ := cost
+  exact advance_from prev price m M hr he hM hpow (attenuation hK hM hmax hg htop hm hlen avg)
 
 theorem finish {p q : ℕ} (last : Stage 64 p) (h : p ≤ 8*q) : Staged.Bound 8 q := by
   intro u z hz t i b hi

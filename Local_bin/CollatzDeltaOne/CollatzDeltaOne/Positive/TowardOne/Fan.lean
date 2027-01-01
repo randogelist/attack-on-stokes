@@ -69,9 +69,9 @@ private theorem cos_cut {x y s c : ℝ} (hx : 0 ≤ x/20000) (hy : x/20000 ≤ y
 
 private def envelope (m : ℕ) := Real.cos (((m:ℝ)*1249) * π / 10000)
 
-private theorem cap_one : envelope (0+1) ≤ 925/1000 := by
+private theorem cap_one : envelope (0+1) ≤ 92401/100000 := by
   norm_num [envelope]
-  exact cos_cut (x := 1249*π) (y := 1962/10000) (s := 1949/10000) (by positivity)
+  exact cos_cut (x := 1249*π) (y := 1962/10000) (s := 19493/100000) (by positivity)
     (by linarith only [Real.pi_lt_d4]) (by norm_num)
     (by linarith only [Real.pi_gt_d6]) (by norm_num)
 
@@ -81,9 +81,9 @@ private theorem cap_two : envelope (1+1) ≤ 71/100 := by
     (by linarith only [Real.pi_lt_d4]) (by norm_num)
     (by linarith only [Real.pi_gt_d6]) (by norm_num)
 
-private theorem cap_three : envelope (2+1) ≤ 39/100 := by
+private theorem cap_three : envelope (2+1) ≤ 3849/10000 := by
   norm_num [envelope]
-  exact cos_cut (x := 3747*π) (y := 5886/10000) (s := 5545/10000) (by positivity)
+  exact cos_cut (x := 3747*π) (y := 5886/10000) (s := 55458/100000) (by positivity)
     (by linarith only [Real.pi_lt_d4]) (by norm_num)
     (by linarith only [Real.pi_gt_d6]) (by norm_num)
 
@@ -171,10 +171,25 @@ private theorem extremes {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → �
       ← add_sum_erase (S.erase a) (fun z => weight D (b z)) hca, ← add_assoc]
     exact add_le_add hpair le_rfl
 
-theorem fan_bound {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
+/-- A nonzero first residue keeps the first phase away from zero. -/
+theorem quarter_weight {D p : ℤ} (hD : 0 < D) (hp : 2*|p| ≤ D)
+    (hl : 2498*D ≤ 10000*|p|) : weight D p ≤ 71/100 := by
+  have hh : weight D (-p) = weight D p := by
+    simp only [weight, Int.cast_neg, mul_neg, neg_div, Real.cos_neg]
+  have hw : weight D (-p) + weight D p ≤ 2 * envelope (1+1) := by
+    by_cases h : 0 ≤ p
+    · exact pair_weight hD (by rw [abs_neg]; exact hp) hp
+        (by rw [abs_of_nonneg h] at hl; norm_num; omega)
+    · rw [add_comm]
+      exact pair_weight hD hp (by rw [abs_neg]; exact hp)
+        (by rw [abs_of_neg (lt_of_not_ge h)] at hl; norm_num; omega)
+  rw [hh] at hw
+  linarith only [hw, cap_two]
+
+theorem tight_fan {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
     (hc : ∀ a ∈ S, 2 * |b a| ≤ D)
     (hs : ∀ a ∈ S, ∀ a' ∈ S, a ≠ a' → 2498 * D ≤ 10000 * |b a - b a'|) :
-    S.card ≤ 5 ∧ (∑ a ∈ S, weight D (b a)) ≤ 263/100 := by
+    S.card ≤ 5 ∧ (∑ a ∈ S, weight D (b a)) ≤ 2618/1000 := by
   have hc5 : S.card ≤ 5 := by
     refine packed S b hs (-(5000 * D)) (5001 * D) ?_ 5 ?_
     · intro a ha
@@ -214,6 +229,15 @@ theorem fan_bound {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
     have hh := crude U
     rw [hu, Nat.cast_one] at hh
     linarith only [hh, hw, hw', cap_two, cap_four]
+
+theorem fan_bound {D : ℤ} (hD : 0 < D) (S : Finset ℤ) (b : ℤ → ℤ)
+    (hc : ∀ a ∈ S, 2 * |b a| ≤ D)
+    (hs : ∀ a ∈ S, ∀ a' ∈ S, a ≠ a' → 2498 * D ≤ 10000 * |b a - b a'|) :
+    S.card ≤ 5 ∧ (∑ a ∈ S, weight D (b a)) ≤ 263/100 := by
+  obtain ⟨hc',hw⟩ := tight_fan hD S b hc hs
+  exact ⟨hc',hw.trans (by norm_num)⟩
+
+def toll (c : ℕ) : ℝ := if c = 1 then 2618/1000 else 4
 
 def cost (c : ℕ) : ℝ := if c = 1 then 263/100 else 4
 

@@ -30,7 +30,35 @@ private theorem regroup_words {α : Type} {d : ℕ} (S : Finset α)
   refine sum_congr ?_ (fun _ _ => rfl)
   ext w <;> simp only [mem_filter]
 
+/-- A charge for one suffix, with its exact mean over uniform pairs. -/
+structure Charge (g : ℕ) where
+  value : (ℕ → ℕ) → ℝ
+  mean : ℝ
+  nonneg : 0 ≤ mean
+  average : ∀ {d : ℕ}, g+1 ≤ d → 2 ≤ g →
+    (∑ w : Word (2*d), value (pc w)) = (4:ℝ)^d * mean
+
+def plainCharge (g : ℕ) : Charge g where
+  value c := ∏ i ∈ range (g-2), cost (c (2+i+1))
+  mean := (663/200)^(g-2)
+  nonneg := by positivity
+  average := by intro d h hg; exact later_sum h hg
+
 /-- Sufficient middle-word estimate, uniform in the suffix and the coefficient. -/
+def Estimate {g : ℕ} (P : Charge g) (L : ℕ) (A B : ℝ) : Prop :=
+  ∀ {α : Type} {r l : ℕ} {star : ℤ} {c : ℕ → ℕ}
+    (hc : ∀ i < g, c i ≤ 2) (hs : ¬ (4:ℤ) ∣ star) (hl : L ≤ l)
+    (S : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑S) (b m : α → ℕ → ℤ)
+    (h : ∀ w ∈ S, Chain (3^(r+1)) c (b w) (m w) g)
+    (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) g)
+    (h0 : ∀ w ∈ S, b w 0 = star * 3^(wt (u w)))
+    (F : α → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
+    (hw : ∀ w ∈ S, F w ≤ ∏ i ∈ range g, factor (3^(r+1)) (c (i+1)) (b w (i+1))),
+    (∑ w ∈ S, F w) ≤ (4:ℝ)^l * A *
+      ((B * P.value c) + ((2*g+10:ℕ):ℝ))
+
+def meanCost {g : ℕ} (P : Charge g) (A B : ℝ) : ℝ := A * (B * P.mean + ((2*g+10:ℕ):ℝ))
+
 def MiddleEstimate (g L : ℕ) (A B : ℝ) : Prop :=
   ∀ {α : Type} {r l : ℕ} {star : ℤ} {c : ℕ → ℕ}
     (hc : ∀ i < g, c i ≤ 2) (hs : ¬ (4:ℤ) ∣ star) (hl : L ≤ l)
@@ -46,7 +74,7 @@ def MiddleEstimate (g L : ℕ) (A B : ℝ) : Prop :=
 def averageCost (g : ℕ) (A B : ℝ) : ℝ := A * (B * (663/200)^(g-2) + ((2*g+10:ℕ):ℝ))
 
 private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
-    {L : ℕ} {A B : ℝ} (hg : 2 ≤ g) (est : MiddleEstimate g L A B) (hl : L ≤ l)
+    {L : ℕ} {A B : ℝ} (hg : 2 ≤ g) {P : Charge g} (est : Estimate P L A B) (hl : L ≤ l)
     (hs : ¬ (4:ℤ) ∣ star) (hroom : u+l+(g+1) ≤ n)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
     (hpre : ∀ w ∈ S, ∀ x ∈ S, Carry.cut 0 u w = Carry.cut 0 u x)
@@ -56,7 +84,7 @@ private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
     (F : Word (2*n) → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
     (hp : ∀ w ∈ S, F w ≤ ∏ k ∈ range g,
       factor ((3:ℤ)^(r+1)) (pc w (u+l+(k+1))) (b w (u+l+(k+1)))) :
-    (∑ w ∈ S, F w) ≤ (4:ℝ)^(n-u) * averageCost g A B := by
+    (∑ w ∈ S, F w) ≤ (4:ℝ)^(n-u) * meanCost P A B := by
   let v := u+l
   let d := n-v
   have hd : g+1 ≤ d := by unfold d v; omega
@@ -65,7 +93,7 @@ private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
   rw [regroup_words S (Carry.cut v d) F]
   calc
     _ ≤ ∑ y : Word (2*d), (4:ℝ)^l * A *
-        ((B * ∏ i ∈ range (g-2), cost (pc y (2+i+1))) + ((2*g+10:ℕ):ℝ)) := by
+        ((B * P.value (pc y)) + ((2*g+10:ℕ):ℝ)) := by
       refine sum_le_sum ?_
       intro y _
       let T := S.filter fun w => Carry.cut v d w = y
@@ -91,12 +119,12 @@ private theorem suffix_bound {n r u l g : ℕ} {star : ℤ}
         have hi' := mem_range.mp hi
         rw [hc w hw (i+1) (by omega)]
     _ = _ := by
-      rw [← mul_sum, sum_add_distrib, ← mul_sum, later_sum hd hg, sum_const, nsmul_eq_mul, words_card,
-        ← hlen, pow_add (4:ℝ) d l, averageCost]
+      rw [← mul_sum, sum_add_distrib, ← mul_sum, P.average hd hg, sum_const, nsmul_eq_mul, words_card,
+        ← hlen, pow_add (4:ℝ) d l, meanCost]
       ring
 
 private theorem prefix_bound {n r u L g : ℕ} {z : ℤ}
-    {A B : ℝ} (hg : 2 ≤ g) (est : MiddleEstimate g L A B)
+    {A B : ℝ} (hg : 2 ≤ g) {P : Charge g} (est : Estimate P L A B)
     (hnz : z ≠ 0) (hz : 2*|z| ≤ (3:ℤ)^(r+1))
     (hl : L ≤ depth z) (hroom : u+depth z+(g+1) ≤ n)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
@@ -107,7 +135,7 @@ private theorem prefix_bound {n r u L g : ℕ} {z : ℤ}
     (F : Word (2*n) → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
     (hp : ∀ w ∈ S, ∀ v : ℕ, v+(g+1) ≤ n → F w ≤ ∏ k ∈ range g,
       factor ((3:ℤ)^(r+1)) (pc w (v+(k+1))) (b w (v+(k+1)))) :
-    (∑ w ∈ S, F w) ≤ (4:ℝ)^(n-u) * (earlyCost r L + averageCost g A B) := by
+    (∑ w ∈ S, F w) ≤ (4:ℝ)^(n-u) * (earlyCost r L + meanCost P A B) := by
   let E := fun w : Word (2*n) => ∃ l : ℕ, L ≤ l ∧ l < depth z ∧
        4*(4:ℤ)^l ≤ 9 * 3^(∑ i ∈ range l, pc w (u+i))
   have hd : depth z ≤ r := by
@@ -131,8 +159,8 @@ private theorem prefix_bound {n r u L g : ℕ} {z : ℤ}
     F (fun w hw => hf w (mem_filter.mp hw).1)
     (fun w hw => hp w (mem_filter.mp hw).1 _ hroom)
 
-theorem origin_from {n r u L g : ℕ} {A B : ℝ} (hg : 2 ≤ g)
-    (est : MiddleEstimate g L A B) (hA : 0 ≤ A) (hB : 0 ≤ B)
+theorem charged_origin {n r u L g : ℕ} {A B : ℝ} (hg : 2 ≤ g)
+    {P : Charge g} (est : Estimate P L A B) (hA : 0 ≤ A) (hB : 0 ≤ B)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
     (hh : ∀ w v u, (∀ i < u, pc w i = pc v i) → b w u = b v u)
     (h : ∀ w ∈ S, Chain (3^(r+1)) (pc w) (b w) (m w) n)
@@ -142,10 +170,10 @@ theorem origin_from {n r u L g : ℕ} {A B : ℝ} (hg : 2 ≤ g)
     (F : Word (2*n) → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
     (hp : ∀ w ∈ S, ∀ v : ℕ, v+(g+1) ≤ n → F w ≤ ∏ k ∈ range g,
       factor ((3:ℤ)^(r+1)) (pc w (v+(k+1))) (b w (v+(k+1)))) :
-    (∑ w ∈ S, F w) ≤ (earlyCost r L + averageCost g A B) * 4^n := by
+    (∑ w ∈ S, F w) ≤ (earlyCost r L + meanCost P A B) * 4^n := by
   rw [regroup_words S (Carry.cut 0 u) F]
   calc
-    _ ≤ ∑ _y : Word (2*u), (4:ℝ)^(n-u) * (earlyCost r L + averageCost g A B) := by
+    _ ≤ ∑ _y : Word (2*u), (4:ℝ)^(n-u) * (earlyCost r L + meanCost P A B) := by
       refine sum_le_sum ?_
       intro y _
       let T := S.filter fun w => Carry.cut 0 u w = y
@@ -170,11 +198,26 @@ theorem origin_from {n r u L g : ℕ} {A B : ℝ} (hg : 2 ≤ g)
         exact he w (hT hw)
       · change (∑ w ∈ T, F w) ≤ _
         rw [not_nonempty_iff_eq_empty.mp ht, sum_empty]
-        unfold earlyCost averageCost
+        have := P.nonneg
+        unfold earlyCost meanCost
         positivity
     _ = _ := by
       rw [sum_const, nsmul_eq_mul, words_card, ← mul_assoc, ← pow_add,
         Nat.add_sub_of_le hu, mul_comm]
+
+theorem origin_from {n r u L g : ℕ} {A B : ℝ} (hg : 2 ≤ g)
+    (est : MiddleEstimate g L A B) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)
+    (hh : ∀ w v u, (∀ i < u, pc w i = pc v i) → b w u = b v u)
+    (h : ∀ w ∈ S, Chain (3^(r+1)) (pc w) (b w) (m w) n)
+    (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) n)
+    (hne : ∀ w ∈ S, ∀ i ≤ n, b w i ≠ 0)
+    (hu : u ≤ n) (he : ∀ w ∈ S, Branch r g n u L (b w u) w b)
+    (F : Word (2*n) → ℝ) (hf : ∀ w ∈ S, F w ≤ 1)
+    (hp : ∀ w ∈ S, ∀ v : ℕ, v+(g+1) ≤ n → F w ≤ ∏ k ∈ range g,
+      factor ((3:ℤ)^(r+1)) (pc w (v+(k+1))) (b w (v+(k+1)))) :
+    (∑ w ∈ S, F w) ≤ (earlyCost r L + averageCost g A B) * 4^n := by
+  exact charged_origin (P := plainCharge g) hg est hA hB S b m hh h hb hne hu he F hf hp
 
 theorem origin {n r u L g : ℕ} (hg : 2 ≤ g) (hw : (2^(2*g-3))^2 ≤ L)
     (S : Finset (Word (2*n))) (b m : Word (2*n) → ℕ → ℤ)

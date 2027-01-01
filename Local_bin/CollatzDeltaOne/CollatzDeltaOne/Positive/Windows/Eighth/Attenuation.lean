@@ -22,7 +22,7 @@ set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 open CollatzDeltaOne.Positive.Effective
 
-private theorem early {i : ℕ} (hi : 2^77 ≤ i) :
+theorem early {i : ℕ} (hi : 2^77 ≤ i) :
     earlyCost i (i/7800000) ≤ 1 / (1000 * (5:ℝ)^8) := by
   let L := i/7800000
   have hl : 2^54 ≤ L :=
@@ -47,11 +47,11 @@ private theorem early {i : ℕ} (hi : 2^77 ≤ i) :
       norm_num [geom,ConditionalClosure.Reciprocal20.expConstant,Nat.factorial]
     _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hL 2) (by positivity)
 
-private theorem few {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hg : 2 ≤ g) (htop : g ≤ 109)
+private theorem few {g m : ℕ} {P : Charge g} {A B M : ℝ} (hM : 0 < M) (hg : 2 ≤ g) (htop : g ≤ 109)
     (hm : 77 ≤ m) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (win : ∀ i : ℕ, 2^m ≤ i → MiddleEstimate g (i/7800000) A B)
+    (win : ∀ i : ℕ, 2^m ≤ i → Estimate P (i/7800000) A B)
     (early : ∀ i : ℕ, 2^m ≤ i → earlyCost i (i/7800000) ≤ 1 / (1000 * M))
-    (avg : averageCost g A B ≤ 917 / (1000 * M))
+    (avg : meanCost P A B ≤ 917 / (1000 * M))
     {i n h t j : ℕ} {z : Res h}
     (hi : 2^m ≤ i) (hn : n = 199*i/250)
     (hz : z * 3^h ≠ 0) (hij : i+j=h) (ht : 2*n+2 ≤ t)
@@ -60,7 +60,7 @@ private theorem few {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hg : 2 ≤ g) (htop 
     (∑ w ∈ S, prodDamp h z t j w) ≤ 989 / (1000 * M) * 4^n := by
   have hmin : 2^77 ≤ i := (Nat.pow_le_pow_right (by decide) hm).trans hi
   have he := early i hi
-  have hsum : (14/13) * (earlyCost i (i/7800000) + averageCost g A B) ≤ 989 / (1000 * M) := by
+  have hsum : (14/13) * (earlyCost i (i/7800000) + meanCost P A B) ≤ 989 / (1000 * M) := by
     refine le_trans (mul_le_mul_of_nonneg_left (add_le_add he avg)
       (by positivity)) ?_
     field_simp <;> norm_num <;> ring_nf
@@ -84,7 +84,7 @@ private theorem few {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hg : 2 ≤ g) (htop 
     refine Finset.mem_filter.mpr ⟨hk, ?_⟩
     simpa only [pairPhase, sum_pc, phaseAt] using hnorm
   · intro u hu T hT he
-    refine origin_from (r := i) (g := g) hg (win i hi) hA hB T
+    refine charged_origin (P := P) (r := i) (g := g) hg (win i hi) hA hB T
       (fun w => red z t j (pc w)) (fun w => phaseCarry z t j (pc w))
       (fun _ _ _ he => red_history z t j he)
       (fun w _ => red_chain z hij (pc w) ht)
@@ -94,11 +94,11 @@ private theorem few {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hg : 2 ≤ g) (htop 
     exact red_nonzero (n := n) (c := pc w) hz hij t
       (by rw [sum_pc,ones_eq_wt]; exact hw w (hT hmem)) ha
 
-theorem attenuation_from {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hmax : M ≤ 5^8) (hg : 2 ≤ g) (htop : g ≤ 109)
+theorem charged_attenuation {g m : ℕ} {P : Charge g} {A B M : ℝ} (hM : 0 < M) (hmax : M ≤ 5^8) (hg : 2 ≤ g) (htop : g ≤ 109)
     (hm : 77 ≤ m) (hA : 0 ≤ A) (hB : 0 ≤ B)
-    (win : ∀ i : ℕ, 2^m ≤ i → MiddleEstimate g (i/7800000) A B)
+    (win : ∀ i : ℕ, 2^m ≤ i → Estimate P (i/7800000) A B)
     (early : ∀ i : ℕ, 2^m ≤ i → earlyCost i (i/7800000) ≤ 1 / (1000 * M))
-    (avg : averageCost g A B ≤ 917 / (1000 * M)) :
+    (avg : meanCost P A B ≤ 917 / (1000 * M)) :
     ∀ i n h : ℕ, 2^m ≤ i → n = 199*i/250 →
       ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
       ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
@@ -115,13 +115,24 @@ theorem attenuation_from {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hmax : M ≤ 5^
       (fun _ h' => le_of_not_gt (mem_filter.mp h').2)).trans
         (mul_le_mul_of_nonneg_left (Peak.quota_eight.trans hq) (by positivity))
   have hf : (∑ w ∈ U, F w) ≤ 989 / (1000 * M) * 4^n :=
-    few hM hg htop hm hA hB win early avg hi hn hz hij ht U (fun w h' => hw w (mem_filter.mp h').1)
+    few (P := P) hM hg htop hm hA hB win early avg hi hn hz hij ht U (fun w h' => hw w (mem_filter.mp h').1)
       (fun _ h' => (mem_filter.mp h').2)
   change M * (∑ w ∈ S, F w) ≤ _
   rw [← sum_filter_add_sum_filter_not S p F]
   refine (mul_le_mul_of_nonneg_left (add_le_add hf ha)
     (by positivity : (0:ℝ) ≤ M)).trans_eq ?_
   field_simp <;> ring
+
+theorem attenuation_from {g m : ℕ} {A B M : ℝ} (hM : 0 < M) (hmax : M ≤ 5^8) (hg : 2 ≤ g) (htop : g ≤ 109)
+    (hm : 77 ≤ m) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (win : ∀ i : ℕ, 2^m ≤ i → MiddleEstimate g (i/7800000) A B)
+    (early : ∀ i : ℕ, 2^m ≤ i → earlyCost i (i/7800000) ≤ 1 / (1000 * M))
+    (avg : averageCost g A B ≤ 917 / (1000 * M)) :
+    ∀ i n h : ℕ, 2^m ≤ i → n = 199*i/250 →
+      ∀ z : Res h, z*3^h ≠ 0 → ∀ t j : ℕ, i+j=h → 2*n+2 ≤ t →
+      ∀ S : Finset (Word (2*n)), (∀ w ∈ S, wt w ≤ i) →
+        M * (∑ w ∈ S, prodDamp h z t j w) ≤ (99/100)*4^n := by
+  exact charged_attenuation (P := plainCharge g) hM hmax hg htop hm hA hB win early avg
 
 theorem attenuation {g m K : ℕ} {M : ℝ} (hK : 0 < K) (hM : 0 < M) (hmax : M ≤ 5^8) (hg : 2 ≤ g) (htop : g ≤ 109)
     (hm : 77 ≤ m)

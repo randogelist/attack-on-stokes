@@ -31,7 +31,7 @@ private theorem split_cost {α : Type} {r g k : ℕ} {c : ℕ → ℕ}
     (F : α → ℝ) (hF : ∀ w ∈ S, 0 ≤ F w) {B : ℝ} (hB : 0 ≤ B)
     (hs : ∀ T ⊆ S, (∀ w ∈ T, ∀ v ∈ T, key (k+1) (b w) = key (k+1) (b v)) →
       (∑ w ∈ T, F w) ≤ B) :
-    (∑ w ∈ S, F w * factor (3^(r+1)) (c (k+1)) (b w (k+1))) ≤ B * cost (c (k+1)) := by
+    (∑ w ∈ S, F w * factor (3^(r+1)) (c (k+1)) (b w (k+1))) ≤ B * toll (c (k+1)) := by
   let f := fun w => key (k+1) (b w)
   let I := S.image f
   let T := fun a => S.filter (fun w => f w = a)
@@ -45,10 +45,10 @@ private theorem split_cost {α : Type} {r g k : ℕ} {c : ℕ → ℕ}
     obtain ⟨v,hv,hm⟩ := exists_max_image (T a) (fun u => A (b u (k+1))) hn
     exact ⟨_,⟨v,hv,rfl⟩,hm⟩
   choose! x hx hm using pick
-  have bound : (∑ a ∈ I, A (x a)) ≤ cost (c (k+1)) := by
+  have bound : (∑ a ∈ I, A (x a)) ≤ toll (c (k+1)) := by
     by_cases he : c (k+1) = 1
-    · simp only [A, factor, cost, if_pos he]
-      refine (fan_bound (by unfold D; positivity : 0 < D) I x ?_ ?_).2
+    · simp only [A, factor, toll, if_pos he]
+      refine (tight_fan (by unfold D; positivity : 0 < D) I x ?_ ?_).2
       · intro a ha
         obtain ⟨w,hw,hxw⟩ := hx a ha
         rw [← hxw]
@@ -74,7 +74,7 @@ private theorem split_cost {α : Type} {r g k : ℕ} {c : ℕ → ℕ}
           obtain ⟨w,hw,rfl⟩ := mem_image.mp ha
           exact ⟨Int.emod_nonneg _ (by positivity : (4:ℤ)^(k+1) ≠ 0),
             Int.emod_lt_of_pos _ (by positivity)⟩
-      simp only [A, factor, cost, if_neg he, sum_const, nsmul_eq_mul, mul_one]
+      simp only [A, factor, toll, if_neg he, sum_const, nsmul_eq_mul, mul_one]
       exact_mod_cast hcard
   rw [regroup S I f (fun w hw => mem_image_of_mem f hw)]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left bound hB)
@@ -88,7 +88,7 @@ private theorem split_cost {α : Type} {r g k : ℕ} {c : ℕ → ℕ}
   rw [sum_mul]
   exact sum_le_sum fun w hw => mul_le_mul_of_nonneg_left (hm a ha w hw) (hF w (hsub hw))
 
-private theorem tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
+theorem tight_tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
     (hc : ∀ i < g, c i ≤ 2) (S : Finset α) (b m : α → ℕ → ℤ)
     (h : ∀ w ∈ S, Chain (3^(r+1)) c (b w) (m w) g)
     (hb : ∀ w ∈ S, Centered (3^(r+1)) (b w) g)
@@ -99,7 +99,7 @@ private theorem tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
     (T : Finset α) (hT : T ⊆ S)
     (hp : ∀ w ∈ T, ∀ v ∈ T, key k (b w) = key k (b v)) :
     (∑ w ∈ T, ∏ i ∈ range d, factor (3^(r+1)) (c (k+i+1)) (b w (k+i+1))) ≤
-      B * ∏ i ∈ range d, cost (c (k+i+1)) := by
+      B * ∏ i ∈ range d, toll (c (k+i+1)) := by
   induction d generalizing k T with
   | zero =>
     rw [Nat.add_zero] at hd
@@ -116,7 +116,7 @@ private theorem tree {α : Type} {r g : ℕ} {c : ℕ → ℕ}
     · apply mul_nonneg hB
       apply Finset.prod_nonneg
       intro i _
-      unfold cost
+      unfold toll
       split <;> norm_num
     · intro U hU hkey
       simpa only [Nat.succ_add,Nat.add_succ,Nat.add_zero] using
@@ -225,10 +225,18 @@ theorem middle_from {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ}
           unfold key
           rw [h0 w (hu (hT hw')), ← he]
           exact hires (wt (u w))
-        have hh := tree hc U b m (fun w hw => h w (hu hw)) (fun w hw => hb w (hu hw)) ht hB
+        have hh := tight_tree hc U b m (fun w hw => h w (hu hw)) (fun w hw => hb w (hu hw)) ht hB
           leaf (g-2) 2 (Nat.add_sub_of_le hg) T hT
           (fun w hw v hv => (hk w hw).trans (hk v hv).symm)
-        exact (sum_le_sum (s := T) (fun w hw' => skip w (hT hw'))).trans hh
+        refine ((sum_le_sum (s := T) (fun w hw' => skip w (hT hw'))).trans hh).trans ?_
+        apply mul_le_mul_of_nonneg_left _ hB
+        apply Finset.prod_le_prod
+        · intro i _
+          unfold toll
+          split <;> norm_num
+        · intro i _
+          unfold toll cost
+          split <;> norm_num
       _ = _ := by rw [sum_const,card_range,nsmul_eq_mul]; ring
   have h2 : (V.card:ℝ) ≤ ((2*g+10:ℕ):ℝ) * B := by
     let J := 2*g+10
