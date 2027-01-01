@@ -15,12 +15,12 @@ set_option exponentiation.threshold 50000
 
 def reciprocal (R : Finset ℕ) : ℝ := ∑ t ∈ R, (t:ℝ)⁻¹
 
-def cost : ℝ := 2^(753+17450) * (1.27809729 * 2^19442)
-def floor : ℝ := 1.0635075 / 2^36883
+def cost : ℝ := 2^(753+17416) * (1.166209781 * 2^19432)
+def floor : ℝ := 1.54281805 / 2^36840
 
 theorem arithmetic :
     floor * width / 2 <
-      0.13196807048 * (0.00042674900 * 3^531 / cost) / (3*2^65) := by
+      0.13196807048 * (0.0002824420837 * 3^531 / cost) / (3*2^65) := by
   norm_num [cost, floor, width]
 
 /-- The measured source ledger and the eventual visit inequality
@@ -30,7 +30,7 @@ theorem density {ι : Type*} (I : Finset ι) (w u v b : ι → ℝ)
     (hw : ∀ i ∈ I, 0 ≤ w i) (hu : ∀ i ∈ I, 0 ≤ u i)
     (hv : ∀ i ∈ I, 0 < v i) (hb : ∀ i ∈ I, 1 ≤ b i * (v i)^32)
     (hH : ∑ i ∈ I, w i * v i ≤ H) (hU : X ≤ ∑ i ∈ I, w i * u i)
-    (hy : 0.00042674900 ≤ X*s^32)
+    (hy : 0.0002824420837 ≤ X*s^32)
     (R : Finset ℕ)
     (hrec : (∑ i ∈ I, w i * (b i * (u i)^33)) * 3^531 / cost ≤ reciprocal R)
     (hvis : ∀ᶠ t in atTop, 0.13196807048 * reciprocal R / (3*2^65) ≤ window t) :
@@ -42,7 +42,7 @@ theorem density {ι : Type*} (I : Finset ι) (w u v b : ι → ℝ)
   have hδ : 0 ≤ δ := ge_of_tendsto hd (Eventually.of_forall fun n => by unfold share; positivity)
   have hl := hy.trans (layers I w u v b hs hX hw hu hv hb hH hU)
   have hcost : 0 < cost := by unfold cost; positivity
-  have hR : 0.00042674900 * 3^531 / cost ≤ reciprocal R :=
+  have hR : 0.0002824420837 * 3^531 / cost ≤ reciprocal R :=
     (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hl (by positivity)) hcost.le).trans hrec
   have hf := arithmetic.trans_le ((div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left hR (by norm_num : (0:ℝ) ≤ 0.13196807048))

@@ -46,7 +46,12 @@ theorem layers {ι : Type*} (I : Finset ι) (w u v b : ι → ℝ)
     have h := tangent (div_nonneg (hu i hi) hs.le) (hv i hi) (hb i hi)
     have h' := mul_le_mul_of_nonneg_left h (mul_nonneg (hw i hi) (pow_nonneg hs.le 33))
     rw [div_pow] at h'
-    convert h' using 1 <;> field_simp <;> ring
+    calc
+      _ = (w i * s^33) * (33 * (u i / s) - 32 * v i) := by
+        rw [pow_succ s 32]
+        (try field_simp) <;> ring
+      _ ≤ (w i * s^33) * (b i * ((u i)^33 / s^33)) := h'
+      _ = _ := by (try field_simp) <;> ring
   have hsum := sum_le_sum ht
   rw [← mul_sum, sum_sub_distrib, ← mul_sum, ← mul_sum] at hsum
   refine le_trans ?_ hsum
