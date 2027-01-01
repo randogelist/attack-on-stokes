@@ -24,7 +24,7 @@ private theorem cycle (s : ℕ) :
 private theorem linear (a c n : ℕ) :
     (1+a*c)^n ≡ 1+a*c*n [MOD a*a] := by
   induction n with
-  | zero => simp
+  | zero => simp [Nat.ModEq]
   | succ n ih =>
     rw [pow_succ]
     refine (ih.mul_right (1+a*c)).trans ?_
@@ -38,7 +38,7 @@ private theorem seed {B T : ℕ} (hB : 0 < B) (hT : T = B*B)
   have hw : w*(B+1) = 1+T*B := by
     obtain ⟨a,ha⟩ := Nat.exists_eq_succ_of_ne_zero hB.ne'
     unfold w
-    rw [hT,ha,Nat.succ_sub_one]
+    rw [hT,ha,Nat.succ_sub_one,Nat.succ_eq_add_one]
     ring
   obtain ⟨i,hi,h⟩ := reach_bounded (y := 3*w+1) (by omega) (s+1)
   rw [Nat.add_sub_cancel, ← hs] at hi
@@ -107,7 +107,7 @@ private theorem from_unit {x y T s : ℕ} (hx : x % 3 ≠ 0) (hy : y % 3 ≠ 0)
   let j := v+2*(T*T)-u
   have hej : u+j = v+2*(T*T) := by unfold j; omega
   refine ⟨j,by rw [Nat.mul_assoc 4 T T]; omega, (hu'.symm.mul_right _).trans ?_⟩
-  rw [Nat.mul_assoc, ← pow_add, hej, pow_add, ← Nat.mul_assoc]
+  rw [Nat.mul_assoc 4 (2^u) (2^j), ← pow_add, hej, pow_add, ← Nat.mul_assoc 4 (2^v)]
   exact (hp.mul_left _).trans (by rw [Nat.mul_one]; exact hv')
 
 private theorem halve (x n : ℕ) : orbit n (x*2^n) = x := by
@@ -176,7 +176,7 @@ theorem short_reach {b y : ℕ} (hb : 0 < b) (hy : y % 3 ≠ 0) :
   · rw [show 3^(4*b+1) = 3*T*T by
         rw [show 4*b+1 = (b+b)+(b+b)+1 by omega, pow_succ, pow_add, ← hs]
         ring]
-    rw [hjr, pow_add, ← Nat.mul_assoc] at hjy
+    rw [hjr, pow_add, ← Nat.mul_assoc x] at hjy
     exact (hzy.mul_right _).trans hjy
 
 #print axioms short_reach

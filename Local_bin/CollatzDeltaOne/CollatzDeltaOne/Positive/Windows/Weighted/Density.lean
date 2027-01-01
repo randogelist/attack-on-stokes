@@ -159,33 +159,44 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
       (mul_le_mul_of_nonneg_right hk h4)
   linarith only [hs, hl, hkr]
 
-private theorem high {n : ℕ} (hn : start ≤ n) :
-    ∃ k : ℕ, k < 2*3^(rank-1) ∧ (318000/1000000:ℝ) ≤ value n (4*2^k) := by
-  have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^rank] ∧
-      (z % 3 = 0 ∨ ∃ k : ℕ, k < 2*3^(rank-1) ∧ z = 4*2^k) := by
+/-- The averaging argument only needs one representative of each unit
+class. The representatives need not all be powers of two. -/
+theorem high_on {P : ℕ → Prop}
+    (cover : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^rank] ∧ P z)
+    {n : ℕ} (hn : start ≤ n) :
+    ∃ z, P z ∧ (318000/1000000:ℝ) ≤ value n z := by
+  have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^rank] ∧ (z % 3 = 0 ∨ P z) := by
     by_cases hy : y % 3 = 0
     · exact ⟨y, (show y ≡ y [MOD 3^rank] by rfl), Or.inl hy⟩
-    obtain ⟨k,hk,he⟩ := reach_bounded hy rank
-    exact ⟨4*2^k, he, Or.inr ⟨k,hk,rfl⟩⟩
+    obtain ⟨z,he,hp⟩ := cover y hy
+    exact ⟨z, he, Or.inr hp⟩
   choose z hz hu using hex
   have hs := retained hz hn
   by_contra! h
   have hall (y : ℕ) : value n (z y) < 318/1000 := by
-    rcases hu y with hy | ⟨k,hk,he⟩
+    rcases hu y with hy | hpz
     · refine (value_upper _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
       have hn' : 2 ≤ n := (show 2 ≤ start by decide).trans hn
       have hp : (2:ℝ)^2 ≤ 2^n := pow_le_pow_right₀ (by norm_num) hn'
       rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 1000)]
       linarith only [hp]
-    · rw [he]
-      exact (h k hk).trans_eq (by norm_num)
+    · exact (h (z y) hpz).trans_eq (by norm_num)
   have ht : V z n < ∑ _y ∈ range (3^start), (318/1000:ℝ) :=
     sum_lt_sum (fun y _ => (hall y).le)
       ⟨0,mem_range.mpr (by positivity : 0 < (3:ℕ)^start),hall 0⟩
   rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] at ht
   exact (not_lt_of_ge hs) ht
 
-private theorem period_gain {k p : ℕ} (hk : k < p) :
+private theorem high {n : ℕ} (hn : start ≤ n) :
+    ∃ k : ℕ, k < 2*3^(rank-1) ∧ (318000/1000000:ℝ) ≤ value n (4*2^k) := by
+  let P (z : ℕ) := ∃ k : ℕ, k < 2*3^(rank-1) ∧ z = 4*2^k
+  have cover (y : ℕ) (hy : y % 3 ≠ 0) : ∃ z, z ≡ y [MOD 3^rank] ∧ P z := by
+    obtain ⟨k,hk,he⟩ := reach_bounded hy rank
+    exact ⟨4*2^k,he,k,hk,rfl⟩
+  obtain ⟨z,⟨k,hk,rfl⟩,hv⟩ := high_on cover hn
+  exact ⟨k,hk,hv⟩
+
+theorem period_gain {k p : ℕ} (hk : k < p) :
     4 * (2544000 / 1000000 * (1 / (16 * (2:ℝ)^p))) ≤
       (318000 / 1000000) / (2:ℝ)^k := by
   have hh : (2:ℝ)^(k+1) ≤ 2^p := pow_le_pow_right₀ (by norm_num) hk
