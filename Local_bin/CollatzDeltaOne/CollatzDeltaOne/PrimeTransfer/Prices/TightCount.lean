@@ -88,8 +88,12 @@ theorem count {n a b : ℕ} (hab : a+b=n) {w A B : ℝ} (hw : 100 ≤ w)
         simpa only [active] using hf h hh i (Nat.le_of_lt_succ (mem_range.mp hi))
       _ = ((h:ℝ)+1)*B + ((T h).card:ℝ)*A := by
         unfold T
-        simp only [sum_add_distrib, ← sum_filter, sum_const, card_range,
-          nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+        rw [sum_add_distrib, sum_const, card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
+        refine congrArg (fun x : ℝ => ((h:ℝ)+1)*B + x) ?_
+        have ht : (∑ i ∈ (range (h+1)).filter (active h), A) =
+            ∑ i ∈ range (h+1), if active h i then A else 0 :=
+          Finset.sum_filter (active h) (fun _ => A)
+        exact ht.symm.trans (by rw [sum_const, nsmul_eq_mul])
       _ ≤ _ := add_le_add
         (mul_le_mul_of_nonneg_right (add_le_add (Nat.cast_le.mpr hh) le_rfl) hb) le_rfl
   calc

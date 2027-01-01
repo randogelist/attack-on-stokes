@@ -144,7 +144,8 @@ theorem average {h l g r : ℕ} {M : ℝ}
   let c := fun k => ((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ)
   let y := fun k p => ‖model (2*g) (f p) k‖
   let z := fun k p => ‖block h (u p) (2*g) k‖
-  have hw₀ (p : ℕ) : 0 ≤ w p := by unfold w; positivity
+  have hw₀ (p : ℕ) : 0 ≤ w p := Nat.cast_nonneg _
+  have hc₀ (k : ℕ) : 0 ≤ c k := Nat.cast_nonneg _
   have hw : (∑ p ∈ S, w p) ≤ 4^l := by
     refine (sum_le_sum_of_subset_of_nonneg hS (fun p _ _ => hw₀ p)).trans_eq ?_
     unfold w
@@ -169,16 +170,16 @@ theorem average {h l g r : ℕ} {M : ℝ}
   have each (k : ℕ) : M * (∑ p ∈ S, w p * z k p) ≤
       M * (∑ p ∈ S, w p * y k p) + (4:ℝ)^l * (c k/1000) := by
     refine le_trans ?_ (add_le_add le_rfl
-      (mul_le_mul_of_nonneg_right hw (by unfold c; positivity : 0 ≤ c k/1000)))
+      (mul_le_mul_of_nonneg_right hw (div_nonneg (hc₀ k) (by norm_num : (0:ℝ) ≤ 1000))))
     rw [mul_sum, mul_sum, sum_mul, ← sum_add_distrib]
     refine sum_le_sum ?_
     intro p hp
     have h₁ : M * z k p ≤ M * (y k p + c k/2^40) :=
       mul_le_mul_of_nonneg_left (ha p hp k) hM.le
     have h₂ : M * c k ≤ 5^8 * c k :=
-      mul_le_mul_of_nonneg_right hmax (by unfold c; positivity)
+      mul_le_mul_of_nonneg_right hmax (hc₀ k)
     have h₃ : M * z k p ≤ M * y k p + c k/1000 := by
-      linarith only [h₁,h₂,show 0 ≤ c k by unfold c; positivity]
+      linarith only [h₁,h₂,hc₀ k]
     rw [mul_left_comm M (w p), mul_left_comm M (w p), ← mul_add]
     exact mul_le_mul_of_nonneg_left h₃ (hw₀ p)
   have hh := sum_le_sum (s := range (2*g+1)) (fun k _ => each k)
