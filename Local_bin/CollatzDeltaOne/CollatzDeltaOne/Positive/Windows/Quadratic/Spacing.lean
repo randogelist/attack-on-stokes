@@ -30,7 +30,7 @@ private theorem row_total (l : ℕ) (T : Finset ℤ) :
       exact hz (mem_image.mpr ⟨z.toNat, mem_range.mpr (by omega), by simp [hh.1]⟩)
     _ = _ := by
       unfold I
-      rw [sum_image (by intro i _ j _ he; exact_mod_cast he)]
+      rw [sum_image (by intro i _ j _ he; change (i:ℤ) = (j:ℤ) at he; exact_mod_cast he)]
       simp only [row_nat]
       rw [← Nat.cast_sum, Nat.sum_range_choose, Nat.cast_pow, Nat.cast_ofNat, pow_mul]
       norm_num
@@ -55,7 +55,7 @@ private theorem translated {l W : ℕ} (S : Finset ℕ) (hs : Spaced W S)
       · exact h
       · have := hs p hp q hq h
         omega
-    exact Prod.ext hpq (hi (by omega))
+    exact Prod.ext hpq (hi (show f i = f j by omega))
   have h := row_total l (U.image F)
   rw [sum_image hinj] at h
   unfold U at h
@@ -108,9 +108,9 @@ theorem mass {l W K : ℕ} (even : ∃ r : ℕ, W = 2*r) (hk : 2 ≤ K)
   have ht := sum_le_sum (s := S) (fun p _ => block (l := l) (p:ℤ) he hr)
   rw [← mul_sum, ← mul_sum, sum_add_distrib] at ht
   have hu := translated (l := l) S hs (fun i => (i:ℤ)-r)
-    (by intro i hi j hj; omega) (by intro i j h; omega)
+    (by intro i hi j hj; omega) (by intro i j h; change (i:ℤ)-r = (j:ℤ)-r at h; omega)
   have hv := translated (l := l) S hs (fun i => (r:ℤ)-i)
-    (by intro i hi j hj; omega) (by intro i j h; omega)
+    (by intro i hi j hj; omega) (by intro i j h; change (r:ℤ)-i = (r:ℤ)-j at h; omega)
   have hh := ht.trans (mul_le_mul_of_nonneg_left (add_le_add hu hv) (by positivity))
   let B := ∑ p ∈ S, row l p
   let L := (l:ℝ)+1
