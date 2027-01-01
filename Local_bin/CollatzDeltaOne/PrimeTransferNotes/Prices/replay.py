@@ -315,10 +315,10 @@ def clipping():
 def refined():
     clipping()
     power = paired_stages()
-    step, energy = read("RefinedStep"), read("RefinedEnergy")
+    step, energy = read("NarrowStep"), read("RefinedEnergy")
     D = int(match(r"def D : ℕ := (\d+)", step))
-    boost = int(match(r"def boost : ℝ := (\d+)", energy))
-    L = int(match(r"aggregate \(L := (\d+)\)", energy))
+    boost = int(match(r"def boost : ℝ := (\d+)", energy.split("namespace Small")[1]))
+    L = int(match(r"aggregate \(L := (\d+)\)", energy.split("namespace Small")[1]))
     assert f"def C : ℝ := (1001/100)^7 * 2^{power}" in energy
     # For p >= 40000, 5*i <= 3*p+15 and 65*b <= 2*p imply 149*(i+b) <= 94*p.
     margin = 94 - 149*(Q(3,5) + Q(2,65))
@@ -336,16 +336,16 @@ def refined():
     geom = 2**5*120*Q(100,99)*100**5
     reserve = 1400*Q(3401,100)**5*(budget+100**5*geom)/(3*(34*D)**3)
     assert 0 <= reserve <= Q(91,1000)
-    final = read("RefinedDensity")
+    final = read("NarrowDensity")
     s = 3*34*D//10+1
     assert 5*(2*s+1) == 3*34*D+15
     d = int(match(r"def d : ℕ := (\d+)", final))
     b = int(match(r"def b : ℕ := (\d+)", final))
-    assert d*b >= s and d > 0 and b > 0
+    assert (d+1)*(d+4)//2 >= s+1 and 2*(d+1) <= 3**b
     rank = s+d+b+3
-    k = int(match(r"ShortPaths.decimal \(k := (\d+)", final))
+    k = int(match(r"RampBound.decimal \(k := (\d+)", final))
     N = int(match(r"theorem natural_density[\s\S]*?\(10:ℕ\)\^(\d+)", final))
-    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**20
+    assert 3**91526 <= 10**43669 and rank-1 < 91526*k and 43669*k <= N < 10**20
     print("Reserve =", float(reserve), "rank =", rank, "decimal exponent =", N)
 
 
