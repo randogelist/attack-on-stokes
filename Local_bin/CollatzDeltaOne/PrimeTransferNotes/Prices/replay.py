@@ -242,61 +242,90 @@ def chain_paths():
 
 
 
-def stages():
-    data = read("EarlyMoments")
-    widths = {}
-    for idx, g, n in re.findall(r"theorem width(\d+) : binSpan \(2\*(\d+)\) = (\d+)", data):
+def paired_stages():
+    base, pairs = read("Warmup"), read("PairedMoments")
+    spans = {}
+    for idx, g, n in re.findall(
+            r"theorem width(\d+) : binSpan \(2\*(\d+)\) = (\d+)", base + pairs):
         g = int(g)
         assert g == int(idx)
-        widths[g] = sum(isqrt(comb(2*g, j)) + 1 for j in range(2*g+1))
-        assert widths[g] == int(n)
+        spans[g] = sum(isqrt(comb(2*g, j)) + 1 for j in range(2*g+1))
+        assert spans[g] == int(n)
     rows = re.findall(
-        r"private theorem row(\d+) : Eighth.Stage (\d+) (\d+) :=\s+"
-        r"(?:Refined\.)?advance row(\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)\s+"
-        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", data)
-    assert len(rows) == 56 and "row8 : Eighth.Stage 8 96" in data
-    base = re.search(
-        r"refine build (23 4 5 5 7 28 41)\s+"
-        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", data)
-    assert base
-    rows.insert(0, (8, 8, 96, 7, *base.group(1).split(), *base.groups()[1:]))
+        r"theorem row(\d+) : Eighth.Stage (\d+) (\d+) :=\s+"
+        r"advance row(\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)\s+"
+        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", base)
+    assert len(rows) == 12 and "row8 : Eighth.Stage 8 84" in base
+    first = re.search(
+        r"refine build (20 4 5 5 7 30 44)\s+"
+        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", base)
+    assert first
+    rows.insert(0, (8, 8, 84, 7, *first.group(1).split(), *first.groups()[1:]))
     exponents = {}
     for i, row in enumerate(rows, 8):
         idx, k, p, last, m, a, b, g, u, v, w, A, B, M = map(int, row)
-        small = i <= 20
-        assert idx == k == i == last+1 and m >= (23 if small else 27)
-        assert p == (96 if i == 8 else exponents[last]+m)
+        assert idx == k == i == last+1 and m >= 20
+        assert p == (84 if i == 8 else exponents[last]+m)
         exponents[i] = p
-        assert (2*u)**2+2 <= 4*(2**m//(1472 if small else 2048)+1)
+        assert (2*u)**2+2 <= 4*(2**m//412+1)
         assert (2*v)**2+2 <= 2*2**m+4 and (2*w)**2+2 <= 3*2**m+4
-        ratios = ((Q(203,100), Q(409,100), Q(496,100)) if small else
-                  (Q(101,50), Q(81,20), Q(49,10)))
+        ratios = Q(205,100), Q(419,100), Q(510,100)
         for depth, r, R, N in zip((a, b, g), (u, v, w), ratios, (A, B, M)):
             assert 2 <= depth <= 35 and 0 < 2*r <= 2**(2*depth-3)
             cap = Q(N, 10**6)
             assert 0 < cap <= 5**8 and R**k <= cap**8
-            assert 3*cap**2*widths[depth]**2 <= 16*r*Q(989,1000)**2*2**(2*depth)
+            assert 3*cap**2*spans[depth]**2 <= 16*r*Q(989,1000)**2*2**(2*depth)
+    steps = re.findall(
+        r"theorem row(\d+) : Eighth.Stage (\d+) (\d+) :=\s+"
+        r"Paired.pair (?:Warmup\.)?row(\d+) (\d+) (\d+) (\d+) (\d+)", pairs)
+    assert len(steps) == 22
+    params = [(Q(101,50), 2100), (Q(9,2), Q(202,100)), (Q(49,10), Q(1291,1000))]
+    for i, row in enumerate(steps, 11):
+        idx, j, p, k, e, a, b, g = map(int, row)
+        assert idx == j == k+2 == 2*i and e >= 54 and exponents[k]+e == p
+        exponents[j] = p
+        for depth, (R, U) in zip((a, b, g), params):
+            assert 2 <= depth <= 35 and R**j <= 5**64
+            price = (3*spans[depth]**2)**4
+            scale = (16*Q(989,1000)**2*2**(2*depth))**4
+            assert price*R**j <= scale*2**(4*(2*depth-4))
+            assert price*R**k*U**2 <= scale*2**e
     for order in (7, 8):
-        power = int(match(rf"order{order} : Staged.Bound {order} (\d+)", data))
+        power = int(match(rf"paired{order} : Staged.Bound {order} (\d+)", pairs))
         assert (exponents[8*order]+7)//8 == power
         print("Moment order, accumulated eighths, power =", order, exponents[8*order], power)
-    print(len(widths), "binomial spans and", len(rows), "shared certificate rows checked.")
+    print(len(spans), "binomial spans,", len(rows), "initial and", len(steps), "paired rows.")
     return (exponents[56]+7)//8
 
 
+def clipping():
+    k = 24000
+    assert 2**34*k**2 < 10**19 and 5*(2*72000**2+1) <= 4*2**34
+    assert Q(3,2)**3 * Q(491,625)**5 >= 1
+    assert (1+Q(3,2))*Q(491,625) == 2*Q(491,500)
+    # Bound 8 log n + k log(.982) + 24 log 2 by a decreasing affine function.
+    assert Q(16, 2**16) < Q(9,500)
+    assert ((8*34+16*16+24)*Q(693147181,10**9)
+            + 16*(Q(k+1, 2**16)-1) - Q(9,500)*k) <= 0
+    assert Q(1,72000*4) + Q(2,2**24) <= Q(1,2**18)
+    assert Q(1,2**20)+Q(2,2**18) <= Q(1,340)**2
+    print("Clipping, exponential tail, and second moment factors checked.")
+
+
 def refined():
-    power = stages()
+    clipping()
+    power = paired_stages()
     step, energy = read("RefinedStep"), read("RefinedEnergy")
     D = int(match(r"def D : ℕ := (\d+)", step))
     boost = int(match(r"def boost : ℝ := (\d+)", energy))
     L = int(match(r"aggregate \(L := (\d+)\)", energy))
     assert f"def C : ℝ := (1001/100)^7 * 2^{power}" in energy
     assert boost**2 <= 140000*D and L**2 <= D and L >= 100000
-    # Tangent for log n at 2^69, checked at D and in the linear coefficient.
+    # Tangent for log n at 2^64, checked at D and in the linear coefficient.
     tilt = Q(49,100)*Q(2,L)**2
-    assert tilt >= Q(8,2**69)
-    assert (8*69-235)*Q(693147181,10**9) + 8*(Q(D,2**69)-1) <= tilt*D
-    budget = (8*2**235 + Q(123,80)*Q(1001,100)**7*2**power/boost)/L**2
+    assert tilt >= Q(8,2**64)
+    assert (8*64-216)*Q(693147181,10**9) + 8*(Q(D,2**64)-1) <= tilt*D
+    budget = (8*2**216 + Q(41,13600)*Q(1001,100)**7*2**power/boost)/L**2
     geom = 2**5*120*Q(100,99)*100**5
     reserve = 1400*101**5*(budget+geom)/(3*(100*D)**3)
     assert 0 <= reserve <= Q(91,1000)
@@ -308,7 +337,7 @@ def refined():
     rank = s+d+b+3
     k = int(match(r"ShortPaths.decimal \(k := (\d+)", final))
     N = int(match(r"theorem natural_density[\s\S]*?\(10:ℕ\)\^(\d+)", final))
-    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**22
+    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**21
     print("Reserve =", float(reserve), "rank =", rank, "decimal exponent =", N)
 
 
