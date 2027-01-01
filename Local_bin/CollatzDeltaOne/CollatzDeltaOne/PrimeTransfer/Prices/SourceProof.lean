@@ -432,7 +432,7 @@ theorem odd_trace {U : ℕ → ℕ} (a : Acceleration U)
     obtain ⟨d, hd, he, early⟩ := next_odd a hy
     rcases lt_trichotomy n d with h | h | h
     · exact False.elim ((by decide : (0:ℕ) ≠ 1) ((early n hn h).symm.trans ho))
-    · exact ⟨1, le_rfl, by rw [h]; exact he⟩
+    · exact ⟨1, Nat.zero_lt_one, by rw [h]; exact he⟩
     · have htail : orbit n y = orbit (n-d) (U y) := by
         rw [← he, ← orbit_add, Nat.sub_add_cancel h.le]
       rw [htail] at ho ⊢
