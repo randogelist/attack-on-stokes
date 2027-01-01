@@ -2,7 +2,12 @@
 
 For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that reach 1, and let $\delta_1=\lim A(n)/n$. The bounds below differ in what has been checked in this package.
 
-* [ShortPaths.natural_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Unconditional.lean) gives an **unconditional local Lean proof** of
+* [ChainBound.natural_density](../../CollatzDeltaOne/PrimeTransfer/Prices/RefinedDensity.lean) gives an **unconditional local Lean proof** of
+  $$\delta_1>10^{-10^{7729364726909549429586}}>10^{-10^{10^{22}}}.$$
+  The exact bound is $\delta_1\ge 2.544\,\mathrm{floorAt}(16200000000254558441232)$. Expanding [floorAt](../../CollatzDeltaOne/Positive/Spine/Close.lean) and [drift](../../CollatzDeltaOne/Spine/Statement.lean), this reads
+  $$\delta_1\ge\frac{0.318}{\log(4/3)}\,2^{-2\cdot3^{16200000000254558441231}}.$$
+  The theorem also identifies the natural density as the limit of the counts through $X$ divided by $X$. [Leaner replay](https://github.com/randogelist/test/actions/runs/53097403862/job/164422464670) at [a3caafe](https://github.com/randogelist/attack-on-stokes/commit/a3caafe5699239964cb21f4e4a8c4ed9f9f0f97a) from the [pinned request](https://github.com/randogelist/test/blob/49958469aecd73782dace5568fb198604a9d338f/requests/collatz-prices-r46-e01-a3caafe56992.json). The seven declarations printed by `RefinedDensity.lean` depend only on `propext`, `Classical.choice` and `Quot.sound`.
+* The earlier [ShortPaths.natural_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Unconditional.lean) gives an **unconditional local Lean proof** of
   $$\delta_1>10^{-10^{6489047630161597957969656}}.$$
   The stronger exact inequality is $\delta_1\ge 2.544\,\mathrm{floorAt}(45\cdot 2^{78}+7)$. Lean also proves a strict improvement over the previous local result. [Leaner replay](https://github.com/randogelist/test/actions/runs/53092392965/job/164406771077) at [377c5b8](https://github.com/randogelist/attack-on-stokes/commit/377c5b84a372f8af2b93de03cd6114aed5e0135c) from the [pinned request](https://github.com/randogelist/test/blob/5aa9bcbe0477519e4d90166bd2f3231ad86109e7/requests/collatz-prices-r34-e01-377c5b84a372.json). The three printed theorems use only the standard axioms.
 * Combining [Banthia's interval count](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/IntervalSolution.lean#L12-L15) with existence of the density gives $\delta_1\ge 3/2^{38053}$. This mathematical deduction uses the published theorem. The local [interval transfer](../../CollatzDeltaOne/PrimeTransfer/Prices/IntervalTransfer.lean) takes the finite count as input because the two projects have different toolchains.
@@ -10,6 +15,22 @@ For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that r
 * [Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) proves the **conditional** estimate
   $$\delta_1>1.54281805130709276\cdot 2^{-36840}\approx1.75095284606\cdot 10^{-11090}.$$
   This keeps the exact rational source yield $X(X/H)^{32}$ with $H=8.508432619107$ through the final division. The earlier [Prices.density](../../CollatzDeltaOne/PrimeTransfer/Prices/Endpoint.lean) rounded the yield first and obtained $a=1.54281805\cdot2^{-36840}$ from aggregate hypotheses. Both statements concern the ordinary Collatz count. The larger value is still conditional on the inputs below.
+
+## Iterating the odd step
+
+[Chain.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/Chain.lean) allows $d$ odd predecessors. Fix $s,b>0$ with $bd\ge s$, put $T=3^s$ and $q=3^b+4$. For a suitable unit $x$, the proof represents every $x2^j$ with $0\le j<2Tq^{d+1}$ modulo $3T^2$ by a start reaching 4. This range covers every unit class.
+
+Write $j=2Tqm+r$. At precision $3(3T)^2$, take the representative of $p2^{6Tm}$ supplied by the preceding stage. Choose $k<4T$ so that $3x+1=2p2^k$ and $x(q-3)\equiv1\bmod T$. The linearization of $4^T$ described below lets us append $k$ doublings, one odd predecessor and $r$ doublings. The bound on the resulting path is $2\cdot 3^{s+d+b+2}$. The rank is smallest when $d$ and $b$ are close to $\sqrt{s}$.
+
+## Choosing the moment and the precision
+
+[RefinedMoments.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/RefinedMoments.lean) uses Cauchy–Schwarz separately at each weight of the short block. The price now depends on the sum of rounded square roots of binomial coefficients. [EarlyMoments.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/EarlyMoments.lean) starts at $2^{23}$ and uses a separate exponential tilt for each tail. Row 56 has accumulated exponent $2095/8$, giving the seventh moment a constant of $2^{262}$. Eight additional rows give an eighth moment with constant $2^{336}$. The two moments share a single 57-row table. At this scale the extra decay of the eighth moment does not cover its larger constant. The [earlier eighth-moment build](https://github.com/randogelist/test/actions/runs/53096732137/job/164420367364) reached $N=76043526916337182681506$ in the expression $10^{-10^N}$.
+
+[TightCount.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/TightCount.lean) counts active pairs by the injection $(h,i)\mapsto(i,h-i)$. For $w\ge100$ the count is at most $(2w+1)^2\le4.1w^2$. [RefinedEnergy.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/RefinedEnergy.lean) uses $w=n/2190000000$, allowing a factor $2^{235}$ in the outer tail and charging it explicitly. [RefinedStep.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/RefinedStep.lean) bounds the cost by $K(M+1)/(t+1)^4$, where $M$ is the prefix mass. The inequality
+$$\frac{1}{(t+1)^4}\le\frac{1}{3t^3}-\frac{1}{3(t+1)^3}$$
+leaves a total charge coefficient $K/(3(100D)^3)<0.08861924<0.091$ for $D=540000000000000000000$.
+
+The average requires precision $60D+3=2s+1$. Taking $s=30D+1$, $d=127279220613$ and $b=127279220615$ gives rank $s+d+b+3$. The decimal conversion uses $3^{2251}\le10^{1074}$ with multiplier $7196801421703491089$. The proof uses no external interval count or assumptions about the source prices.
 
 ## Short paths to 4
 
@@ -44,7 +65,7 @@ The [explicit set meeting all the weight requirements](../../CollatzDeltaOne/Pri
 $$y_n=2^{14233}+\frac{13\cdot2^{746}-1}{3}+6\cdot2^{746}n,\qquad 0\le n<2^{13471}.$$
 These odd units have distinct residues modulo $3^{8972}$. The constant ticket $2^{-13481}$ works in every band. Their first odd return is $3\cdot2^{13487}+13+18n$ at step 746, below the ridge. This proves only the initial descent. Successful termination, all later odd iterates below the ridge, and the lift and visit constructions remain necessary on this set. A different set may be used if the ticket tests and the route are both established there. For sources defined using the accelerated map, [terminal_clocks](../../CollatzDeltaOne/PrimeTransfer/Prices/SourceProof.lean#L442-L454) derives the ordinary success and shortcut descent conditions from the accelerated orbit tests.
 
-[Leaner checked the combined target](https://github.com/randogelist/test/actions/runs/53092795842/job/164408046074) at [a0c895a](https://github.com/randogelist/attack-on-stokes/commit/a0c895a0282777cd15f5e2f455d02ff123169607) via the [pinned request](https://github.com/randogelist/test/blob/89b7b006fa1b85a836ed55df882a9a8242f65ffa/requests/collatz-prices-r36-e01-a0c895a02827.json). [Bounds](../../CollatzDeltaOne/PrimeTransfer/Prices/Bounds.lean) uses uniqueness of the limit to collect the unconditional short-path bound and the two implications about this same density.
+[Leaner checked the combined target](https://github.com/randogelist/test/actions/runs/53097552060/job/164422940631) at [c5838bb](https://github.com/randogelist/attack-on-stokes/commit/c5838bb7e466cd281fc974cc1df67f2464bf8442) via the [pinned request](https://github.com/randogelist/test/blob/c930dcd89448dbea805c9d05dbdc499337b2047a/requests/collatz-prices-r47-e01-c5838bb7e466.json). [Prices.refined_bounds](../../CollatzDeltaOne/PrimeTransfer/Prices/Bounds.lean) gives the unconditional lower bound and both conditional transfers for the same limit. The earlier theorem `Prices.bounds` remains available as a corollary.
 
 The offers use the actual [five-stage price](../../CollatzDeltaOne/PrimeTransfer/Prices/Invoice.lean) at the first successful level. A Lean bid $j$ denotes level $j+1$ in the derivation. A source with no success through level $n$ gets index $n$ and zero weight. The proof uses the ridge test to separate sources, the fixed suffix to recover each prefix endpoint, and [one more shortcut step](../../CollatzDeltaOne/PrimeTransfer/Prices/Separation.lean) to account for an ordinary iterate skipped by the shortcut map.
 
@@ -83,7 +104,7 @@ The independent integer replay gives the lower bound $858501164130565213010818$,
 
 ## What to replay
 
-From a checkout, run `python -B replay.py` here to check the constants in the Lean files, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and check the cubics. Add `--full` to evaluate the grid one column at a time. Run `python -B fit.py` to regenerate the 5,560 signed coefficients from the 139 lengths and compare them with the stored witnesses. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
+From a checkout, run `python -B replay.py` here to exercise the chain on all units for four small moduli, check the moment tables and final constants, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and check the cubics. Add `--full` to evaluate the grid one column at a time. Run `python -B fit.py` to regenerate the 5,560 signed coefficients from the 139 lengths and compare them with the stored witnesses. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
 
 The argument builds on Rahil Banthia's [local interval proof](https://github.com/anotb/collatz-density-local/tree/4054f88bfe7775b873b2da95805eb8a397bfb1f9), [paired decoder](https://github.com/anotb/collatz-density-pairs/tree/324fc1d7c4b9c81da40908e73bdc0077183e664f), [source bounds](https://github.com/anotb/collatz-density-sources/tree/719847ffd93bd207f18332e17a23322ec017222e) and [foundation](https://github.com/anotb/collatz-density-foundation/tree/b14a241be34ab9e6a268d5033f3924760f447c22). The January 1 working papers supply the following inputs. The arithmetic checks above use their numerical consequences.
 

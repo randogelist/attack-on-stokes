@@ -194,6 +194,124 @@ def short_paths():
     print("Short path rank and decimal exponent =", 3*b+4, digits)
 
 
+def chain_paths():
+    # Build exactly the representatives of Shortcut.chain. The first
+    # matching power suffices for the small examples.
+    def turn(x, y, T):
+        a = x % (3*T)
+        for k in range(4*T):
+            if a == y % (3*T):
+                return k
+            a = (2*a) % (3*T)
+        raise AssertionError("uncovered unit")
+
+    def build(T, q, d):
+        if not d:
+            return 4, lambda j: (4 << j, j)
+        p, prev = build(3*T, q, d-1)
+        w = 1 << turn(q-3, 1, T)
+        k = turn(2*p, 3*w+1, T)
+        x = ((2*p << k)-1)//3
+        assert x % 3 and (x*q-3*x-1) % T == 0
+
+        def lift(j):
+            assert 0 <= j < 2*T*q**(d+1)
+            m, r = divmod(j, 2*T*q)
+            v, n = prev(6*T*m)
+            z, rem = divmod((2*v << k)-1, 3)
+            assert rem == 0 and z % 2 == 1
+            assert ((3*z+1) >> (k+1)) == v
+            n += k+1+r
+            assert n+4*T*q < 6*3**d*T*q
+            assert ((z << r)-(x << j)) % (3*T*T) == 0
+            return z << r, n
+
+        return x, lift
+
+    for s, b, d in [(1, 1, 1), (2, 1, 2), (3, 1, 3), (4, 2, 2)]:
+        T = 3**s
+        modulus = 3*T*T
+        x, lift = build(T, 3**b+4, d)
+        seen = set()
+        for j in range(2*T*T):
+            z, n = lift(j)
+            assert n < 2*3**(s+d+b+2)
+            seen.add(z % modulus)
+        assert seen == {y for y in range(modulus) if y % 3}
+        print("Chain depth, modulus, units reached =", d, modulus, len(seen))
+
+
+
+def stages():
+    data = read("EarlyMoments")
+    widths = {}
+    for idx, g, n in re.findall(r"theorem width(\d+) : binSpan \(2\*(\d+)\) = (\d+)", data):
+        g = int(g)
+        assert g == int(idx)
+        widths[g] = sum(isqrt(comb(2*g, j)) + 1 for j in range(2*g+1))
+        assert widths[g] == int(n)
+    rows = re.findall(
+        r"private theorem row(\d+) : Eighth.Stage (\d+) (\d+) :=\s+"
+        r"(?:Refined\.)?advance row(\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)\s+"
+        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", data)
+    assert len(rows) == 56 and "row8 : Eighth.Stage 8 96" in data
+    base = re.search(
+        r"refine build (23 4 5 5 7 28 41)\s+"
+        r"\((\d+) / 1000000\) \((\d+) / 1000000\) \((\d+) / 1000000\)", data)
+    assert base
+    rows.insert(0, (8, 8, 96, 7, *base.group(1).split(), *base.groups()[1:]))
+    exponents = {}
+    for i, row in enumerate(rows, 8):
+        idx, k, p, last, m, a, b, g, u, v, w, A, B, M = map(int, row)
+        small = i <= 20
+        assert idx == k == i == last+1 and m >= (23 if small else 27)
+        assert p == (96 if i == 8 else exponents[last]+m)
+        exponents[i] = p
+        assert (2*u)**2+2 <= 4*(2**m//(1472 if small else 2048)+1)
+        assert (2*v)**2+2 <= 2*2**m+4 and (2*w)**2+2 <= 3*2**m+4
+        ratios = ((Q(203,100), Q(409,100), Q(496,100)) if small else
+                  (Q(101,50), Q(81,20), Q(49,10)))
+        for depth, r, R, N in zip((a, b, g), (u, v, w), ratios, (A, B, M)):
+            assert 2 <= depth <= 35 and 0 < 2*r <= 2**(2*depth-3)
+            cap = Q(N, 10**6)
+            assert 0 < cap <= 5**8 and R**k <= cap**8
+            assert 3*cap**2*widths[depth]**2 <= 16*r*Q(989,1000)**2*2**(2*depth)
+    for order in (7, 8):
+        power = int(match(rf"order{order} : Staged.Bound {order} (\d+)", data))
+        assert (exponents[8*order]+7)//8 == power
+        print("Moment order, accumulated eighths, power =", order, exponents[8*order], power)
+    print(len(widths), "binomial spans and", len(rows), "shared certificate rows checked.")
+    return (exponents[56]+7)//8
+
+
+def refined():
+    power = stages()
+    step, energy = read("RefinedStep"), read("RefinedEnergy")
+    D = int(match(r"def D : ℕ := (\d+)", step))
+    boost = int(match(r"def boost : ℝ := (\d+)", energy))
+    L = int(match(r"aggregate \(L := (\d+)\)", energy))
+    assert f"def C : ℝ := (1001/100)^7 * 2^{power}" in energy
+    assert boost**2 <= 140000*D and L**2 <= D and L >= 100000
+    # Tangent for log n at 2^69, checked at D and in the linear coefficient.
+    tilt = Q(49,100)*Q(2,L)**2
+    assert tilt >= Q(8,2**69)
+    assert (8*69-235)*Q(693147181,10**9) + 8*(Q(D,2**69)-1) <= tilt*D
+    budget = (8*2**235 + Q(123,80)*Q(1001,100)**7*2**power/boost)/L**2
+    geom = 2**5*120*Q(100,99)*100**5
+    reserve = 1400*101**5*(budget+geom)/(3*(100*D)**3)
+    assert 0 <= reserve <= Q(91,1000)
+    final = read("RefinedDensity")
+    s = 30*D+1
+    d = int(match(r"def d : ℕ := (\d+)", final))
+    b = int(match(r"def b : ℕ := (\d+)", final))
+    assert d*b >= s and d > 0 and b > 0
+    rank = s+d+b+3
+    k = int(match(r"ShortPaths.decimal \(k := (\d+)", final))
+    N = int(match(r"theorem natural_density[\s\S]*?\(10:ℕ\)\^(\d+)", final))
+    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**22
+    print("Reserve =", float(reserve), "rank =", rank, "decimal exponent =", N)
+
+
 def trial_sources():
     # A finite set with enough weight. Success after the first odd
     # return and the other route requirements are separate questions.
@@ -212,6 +330,8 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
     short_paths()
+    chain_paths()
+    refined()
     trial_sources()
     quotes()
     ledger()
