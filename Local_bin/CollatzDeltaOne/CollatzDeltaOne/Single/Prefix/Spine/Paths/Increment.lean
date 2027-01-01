@@ -195,7 +195,9 @@ theorem increment : ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℕ, 1 ≤ t →
     _ = ((t : ℝ)^9 * 3) * ((2 : ℝ)^t * s) := by ac_rfl
     _ ≤ ((t : ℝ)^9 * 3) * (3^t * (discrepancy t : ℝ)) :=
       mul_le_mul_of_nonneg_left hs (by positivity)
-    _ = (3 : ℝ)^(t+1) * ((t : ℝ)^9 * (discrepancy t : ℝ)) := by rw [pow_succ]; ac_rfl
+    _ = (3 : ℝ)^(t+1) * ((t : ℝ)^9 * (discrepancy t : ℝ)) := by
+      rw [pow_succ (3 : ℝ) t]
+      ac_rfl
     _ ≤ (3 : ℝ)^(t+1) * (L * 2^t) := mul_le_mul_of_nonneg_left hd (by positivity)
     _ = _ := by ac_rfl
 

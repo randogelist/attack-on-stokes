@@ -19,7 +19,7 @@ private theorem scalar_margin (u v X : ℕ) (hv : 0 < v) (hr : u*X ≤ 5*v) :
   calc
     _ = 396 * (u*X) := by ring
     _ ≤ 396 * (5*v) := Nat.mul_le_mul_left 396 hr
-    _ = 1980 * v := by rw [← mul_assoc]
+    _ = 1980 * v := by ring
     _ < 2000 * v := Nat.mul_lt_mul_of_pos_right (by decide) hv
     _ = _ := by ring
 

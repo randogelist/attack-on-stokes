@@ -92,10 +92,23 @@ theorem tests_iff_tail (q a : ℕ) (c : Counter) :
       exact covered_precision q (3^a) d (2^d) (c (2^d) 0)
         (one_le_pow₀ (by decide)) (pow_pos (by decide) _) (lt_of_not_ge hd)
 
+-- Match the public scale expressions before substituting the large exponents.
+private theorem scale_bound (q l m : ℕ) (hl : 1 ≤ l) (hm : m ≤ q) :
+    numerator q l * m * 11 ≤ 3 * denominator q l :=
+  budget_of_le_q q l m hl hm
+
+private theorem scale_shift (q l k : ℕ) (hl : 1 ≤ l) (hk : k ≤ q) :
+    numerator q l * 2^k * 11 ≤ 3 * denominator q l :=
+  budget_shift_small q l k hl hk
+
+private theorem scale_length : 1 ≤ L := by
+  unfold L
+  exact one_le_pow₀ (by decide : 1 ≤ (3 : ℕ))
+
 /-- The project specialization requires only a small multiplier comparison. -/
 theorem project_scale (m : ℕ) (hm : m ≤ 2^40) :
     numerator Q L * m * 11 ≤ 3 * denominator Q L :=
-  budget_pow40 L m (pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ)) hm
+  scale_bound Q L m scale_length hm
 
 /-- Only the 75-bit exponent is computed. The outer power stays symbolic. -/
 theorem project_top_exponent : (2^34 : ℕ)*Q + 2 = 18889465931478580854786 := by
@@ -111,6 +124,6 @@ theorem project_bottom_exponent (l : ℕ) (hl : 1 ≤ l) :
 
 theorem project_shift (k : ℕ) (hk : k ≤ 2^40) :
     numerator Q L * 2^k * 11 ≤ 3 * denominator Q L :=
-  budget_shift_small Q L k (pow_pos (by decide : 0 < (3:ℕ)) (2^34 : ℕ)) hk
+  scale_shift Q L k scale_length hk
 
 end CollatzDeltaOne.ShortCut.Prefix
