@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Nat.Cast.Order.Ring
+import Mathlib.Tactic.NormNum
 
 /-! Exact rational comparisons. Integer subgoals use kernel reduction. -/
 namespace CollatzDeltaOne.BitwiseVisits
@@ -38,14 +41,18 @@ def intervalQuote : Ratio := ⟨3, 2^38053⟩
 theorem intervalQuote_eq : intervalQuote.val = (3 : ℝ) / 2^38053 := by
   simp only [intervalQuote, Ratio.val, Nat.cast_pow, Nat.cast_ofNat]
 
+-- Share the denominator proof across both decimal quotes. With the
+-- same denominator only the numerators need to be compared.
+private theorem decimal_pos : 0 < (10 : ℕ)^14244 := Nat.pow_pos (by decide)
+
 theorem center_binary : (1 : ℝ) / 2^47237 < centerQuote.val := by
   have hh := Ratio.smaller ⟨1,2^47237⟩ centerQuote
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) decimal_pos (by decide +kernel)
   simpa only [Ratio.val, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using hh
 
 theorem ordinary_binary : (1 : ℝ) / 2^47238 < ordinaryQuote.val := by
   have hh := Ratio.smaller ⟨1,2^47238⟩ ordinaryQuote
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) decimal_pos (by decide +kernel)
   simpa only [Ratio.val, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using hh
 
 theorem fast_binary : (1 : ℝ) / 2^47239 < fastQuote.val := by
@@ -54,18 +61,18 @@ theorem fast_binary : (1 : ℝ) / 2^47239 < fastQuote.val := by
   simpa only [Ratio.val, Nat.cast_pow, Nat.cast_one, Nat.cast_ofNat] using hh
 
 theorem center_lt_interval : centerQuote.val < intervalQuote.val :=
-  Ratio.smaller centerQuote intervalQuote (by decide +kernel)
+  Ratio.smaller centerQuote intervalQuote decimal_pos
     (by decide +kernel) (by decide +kernel)
 
 theorem ordinary_lt_center : ordinaryQuote.val < centerQuote.val :=
-  Ratio.smaller ordinaryQuote centerQuote (by decide +kernel)
-    (by decide +kernel) (by decide +kernel)
+  div_lt_div_of_pos_right (Nat.cast_lt.mpr (by decide : ordinaryQuote.num < centerQuote.num))
+    (Nat.cast_pos.mpr decimal_pos)
 
 theorem fast_lt_half : fastQuote.val < intervalQuote.val / 2 := by
   have h := Ratio.smaller fastQuote (intervalQuote.times ⟨1,2⟩)
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
   rw [Ratio.times_val] at h
-  have he : (Ratio.mk 1 2).val = (1:ℝ)/2 := by norm_num [Ratio.val]
+  have he : (Ratio.mk 1 2).val = (1:ℝ)/2 := by simp only [Ratio.val, Nat.cast_one, Nat.cast_ofNat]
   rw [he, mul_one_div] at h
   exact h
 

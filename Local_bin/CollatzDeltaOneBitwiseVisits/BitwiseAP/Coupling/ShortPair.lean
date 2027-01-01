@@ -1,5 +1,6 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Compare the two summands directly in ordered_pair.
 module
 
 public import BitwiseAP.Coupling.Parameters
@@ -166,8 +167,12 @@ private theorem ordered_pair {h : ℕ → ℤ → ℕ} (hh : Holding h)
     omega
   have ht := (reserve_le hh (q.1 - p.1) p q).trans (hs _)
   have h1 : (1 : ℝ) ≤ 2 ^ (2 * a) := one_le_pow₀ (by norm_num)
-  have hpl : v x p + 1 ≤ 2 ^ (2 * a + 1) := by rw [pow_succ]; linarith
-  have hql : v x q + 1 ≤ 2 ^ (2 * a + 1) := by rw [pow_succ]; linarith
+  have hpl : v x p + 1 ≤ 2 ^ (2 * a + 1) := by
+    rw [pow_succ, mul_two]
+    exact add_le_add hp' h1
+  have hql : v x q + 1 ≤ 2 ^ (2 * a + 1) := by
+    rw [pow_succ, mul_two]
+    exact add_le_add hq' h1
   obtain ⟨n, hn, hm⟩ := align hh a (6 * (q.1 - p.1)) (g := q.1 - p.1)
     (e := 2 * a + 1) (show q.1 = p.1 + (q.1 - p.1) by omega) ht
     (by omega) hp hpl hq hql

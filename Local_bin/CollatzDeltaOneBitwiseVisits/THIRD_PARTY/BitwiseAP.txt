@@ -18,3 +18,7 @@ The passage to all progressions in Spine.Progressions adapts the argument
 from Density.Limit and Density.Main. The ordinary density input now
 comes from the local CollatzDeltaOne.prefix_limit theorem. No fixed-time
 estimates from CollatzFoundation are used in this argument.
+
+The arithmetic optimization narrows the imports in Coupling.Particles,
+imports the p-adic valuation in Coupling.Parameters and uses direct
+addition inequalities twice in Coupling.ShortPair.

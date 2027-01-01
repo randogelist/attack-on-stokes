@@ -1,7 +1,9 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Load padicValNat here, where the coupling needs it.
 module
 
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import BitwiseAP.Coupling.Mass
 public import BitwiseAP.Coupling.Extremes
 public import BitwiseAP.Coupling.Holding

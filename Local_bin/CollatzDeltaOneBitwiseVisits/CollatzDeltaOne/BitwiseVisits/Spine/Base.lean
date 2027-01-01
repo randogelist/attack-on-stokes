@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Data.Nat.Cast.Order.Ring
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Topology.Algebra.Order.LiminfLimsup
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-! Ordinary Collatz time. All interval counts include the right
 endpoint unless defined with Finset.range. No transfer assumptions here. -/
