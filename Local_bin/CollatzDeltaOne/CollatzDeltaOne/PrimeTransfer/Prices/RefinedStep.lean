@@ -23,20 +23,17 @@ private theorem linear_cap {a t : ℕ} (h : a ≤ t) :
   rw [mul_comm]
   exact mul_le_mul he (add_le_add (Nat.cast_le.mpr h) le_rfl) (by positivity) (by positivity)
 
-private theorem scale (s : ℕ) {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d) (hx : 0 < x)
+private theorem scale {x d c v E A : ℝ} (hd : 0 < d) (hx : 0 < x)
     (ht : x ≤ 101*d) (hc : 0 ≤ c) (hv : v ≤ c*50*x) (he : 0 ≤ E)
-    (h : d^(s+3) * E ≤ A) : v*E ≤ (c*50*101^3) * A / D^s / x^2 := by
-  have hd0 : 0 < d := hD.trans_le hd
-  rw [le_div_iff₀ (by positivity), le_div_iff₀ (by positivity)]
+    (h : d^6 * E ≤ A) : v*E ≤ (c*50*101^6) * A / x^5 := by
+  rw [le_div_iff₀ (by positivity)]
   calc
-    _ ≤ c*50*x*E*x^2*D^s := mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hv he) (by positivity))
-      (by positivity)
-    _ = c*50*E * x^3 * D^s := by ring
-    _ ≤ c*50*E * (101*d)^3 * d^s :=
-      mul_le_mul (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le ht 3) (by positivity))
-        (pow_le_pow_left₀ hD.le hd s) (by positivity) (by positivity)
-    _ = (c*50*101^3) * (d^(s+3) * E) := by rw [pow_add]; ring
+    _ ≤ c*50*x*E*x^5 := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hv he) (by positivity)
+    _ = c*50*E * x^6 := by ring
+    _ ≤ c*50*E * (101*d)^6 :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hx.le ht 6) (by positivity)
+    _ = (c*50*101^6) * (d^6 * E) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
 
 private theorem cut_sizes {t d m p : ℕ} (ht : 50000 ≤ t)
@@ -66,7 +63,7 @@ private theorem cut_next {t d m : ℕ} (hd : d = t/100) (hm : m = t-d) :
   · refine Or.inr ⟨hx, ?_⟩
     rw [hx, hm] <;> exact Nat.succ_sub_succ t d
 
-private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 2^77 ≤ d)
+private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 9*2^69 ≤ d)
     (hd : d = t/100) (hm : m = t-d) (hp : p = m-d) :
     value t y ≤ value (t+1) y +
       (charge m y * (budget / (d:ℝ)^6) + cap p * (99/100:ℝ)^(d+1)) := by
@@ -105,22 +102,22 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 2^77 ≤
   refine h₁.trans ((add_le_add hs (le_refl _)).trans_eq ?_)
   rw [add_assoc, add_comm (cap p * (99/100:ℝ)^(d+1))]
 
-def D : ℕ := 2^77
+def D : ℕ := 192*2^69
 def chainStart : ℕ := 100 * D
-def K : ℝ := (1400*101^3*budget + 1400*101^3*geom 6 (99/100)) / (D:ℝ)^3
+def K : ℝ := 1400*101^6*budget + 1400*101^6*geom 6 (99/100)
 
 theorem K_nonneg : 0 ≤ K := by
   obtain ⟨hb,_⟩ := geom_bound 6 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
   unfold K budget boost C
   positivity
 
-theorem reserve_bound : K / (chainStart:ℝ) ≤ 91/1000 := by
+theorem reserve_bound : K / (4*(chainStart:ℝ)^4) ≤ 91/1000 := by
   norm_num [K, chainStart, D, budget, C, boost, geom,
     ConditionalClosure.Reciprocal20.expConstant, Nat.factorial]
 
 theorem weighted_rate (t y : ℕ) (ht : chainStart ≤ t) :
     value t y ≤ value (t+1) y +
-      K / ((t:ℝ)+1)^2 * (mass (good (t-t/100)) y + 1) := by
+      K / ((t:ℝ)+1)^5 * (mass (good (t-t/100)) y + 1) := by
   obtain ⟨_,hgeom⟩ := geom_bound 6 (by norm_num : (0:ℝ) < 99/100) (by norm_num)
   change 100*D ≤ t at ht
   have hD : 500 ≤ D := by decide
@@ -161,11 +158,11 @@ theorem weighted_rate (t y : ℕ) (ht : chainStart ≤ t) :
     exact add_le_add (mul_le_mul_of_nonneg_right hw hM) (hc m hm)
   have hp' : cap p ≤ v*(M+1) :=
     (hc p hpt).trans (le_mul_of_one_le_right hv (by linarith))
-  have h₁ := scale 3 hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by norm_num : (0:ℝ) ≤ 28)
+  have h₁ := scale hd0 (by positivity : 0 < (t:ℝ)+1) htd (by norm_num : (0:ℝ) ≤ 28)
     (le_refl v) (div_nonneg hb (by positivity)) he
-  have h₂ := scale 3 hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by norm_num : (0:ℝ) ≤ 28)
+  have h₂ := scale hd0 (by positivity : 0 < (t:ℝ)+1) htd (by norm_num : (0:ℝ) ≤ 28)
     (le_refl v) (by positivity) hg
-  refine (two_changes t y d m p h₀ hd rfl rfl rfl).trans (add_le_add le_rfl ?_)
+  refine (two_changes t y d m p h₀ ((by decide : 9*2^69 ≤ D).trans hd) rfl rfl rfl).trans (add_le_add le_rfl ?_)
   calc
     _ ≤ v*(M+1)*(budget/(d:ℝ)^6) + v*(M+1)*(99/100:ℝ)^(d+1) :=
       add_le_add (mul_le_mul_of_nonneg_right hc' (by positivity))
@@ -173,7 +170,7 @@ theorem weighted_rate (t y : ℕ) (ht : chainStart ≤ t) :
     _ = (v*(budget/(d:ℝ)^6) + v*(99/100:ℝ)^(d+1))*(M+1) := by ring
     _ ≤ _ := (mul_le_mul_of_nonneg_right (add_le_add h₁ h₂)
       (by positivity : 0 ≤ M+1)).trans_eq (by
-        change _ = K / ((t:ℝ)+1)^2 * (M+1)
+        change _ = K / ((t:ℝ)+1)^5 * (M+1)
         unfold K
         ring)
 

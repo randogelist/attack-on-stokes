@@ -16,12 +16,36 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-def estimate : Weighted.Estimate :=
-  ⟨chainStart, 60*D+3, K, by decide, by decide, K_nonneg, reserve_bound, weighted_rate⟩
+private theorem telescope {x : ℝ} (hx : 0 < x) :
+    1 / (x+1)^5 ≤ 1 / (4*x^4) - 1 / (4*(x+1)^4) := by
+  field_simp
+  nlinarith only [hx, sq_nonneg x, show 0 ≤ x^3 by positivity]
+
+def estimate : Weighted.Estimate where
+  start := chainStart
+  rank := 60*D+3
+  cost := fun t => K / ((t:ℝ)+1)^5
+  tail := fun t => K / (4*(t:ℝ)^4)
+  size := by decide
+  large := by decide
+  nonneg := fun t => div_nonneg K_nonneg (by positivity)
+  tail_nonneg := fun t => div_nonneg K_nonneg (by positivity)
+  pay := by
+    intro t ht
+    have ht' : 0 < t := (by decide : 0 < chainStart).trans_le ht
+    have h := mul_le_mul_of_nonneg_left (telescope (Nat.cast_pos.mpr ht')) K_nonneg
+    rw [Nat.cast_succ]
+    simpa only [mul_sub, ← mul_div_assoc, mul_one] using h
+  reserve := by
+    intro t ht
+    have hp : (0:ℝ) < chainStart := Nat.cast_pos.mpr (by decide)
+    refine (div_le_div_of_nonneg_left K_nonneg (by positivity : (0:ℝ) < 4*(chainStart:ℝ)^4) ?_).trans reserve_bound
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le (Nat.cast_le.mpr ht) 4) (by norm_num)
+  rate := weighted_rate
 
 def s : ℕ := 30*D+1
-def d : ℕ := 2129195111668
-def b : ℕ := 2129195111670
+def d : ℕ := 1843937056318
+def b : ℕ := 1843937056320
 def rank : ℕ := s+d+b+3
 def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
@@ -49,7 +73,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
 /-- Unconditional lower bound for the natural density of positive
 starts reaching 1 under the ordinary Collatz map. -/
 theorem natural_density :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^2163015876722564421248706) < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^1622261907542159052707598) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -57,7 +81,7 @@ theorem natural_density :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 2013981263242611192969) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 1510485947432177888927) (by decide) (by decide)
 
 #print axioms Shortcut.chain_reach
 #print axioms order8

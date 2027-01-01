@@ -81,17 +81,31 @@ ensures that every short good word is legal on whole residue classes. -/
 structure Estimate where
   start : ℕ
   rank : ℕ
-  K : ℝ
+  cost : ℕ → ℝ
+  tail : ℕ → ℝ
   size : 3*start + 15 ≤ 5*rank
   large : 2 ≤ start
-  nonneg : 0 ≤ K
-  reserve : K / (start:ℝ) ≤ 91/1000
+  nonneg : ∀ t, 0 ≤ cost t
+  tail_nonneg : ∀ t, 0 ≤ tail t
+  pay : ∀ t, start ≤ t → cost t ≤ tail t - tail (t+1)
+  reserve : ∀ t, start ≤ t → tail t ≤ 91/1000
   rate : ∀ t y : ℕ, start ≤ t →
     value t y ≤ value (t+1) y +
-      K / ((t:ℝ)+1)^2 * (mass (good (t-t/100)) y + 1)
+      cost t * (mass (good (t-t/100)) y + 1)
 
-def standard : Estimate :=
-  ⟨start, rank, K, by decide, by decide, K_nonneg, reserve_bound, weighted_rate⟩
+def standard : Estimate where
+  start := start
+  rank := rank
+  cost := fun t => K / ((t:ℝ)+1)^2
+  tail := fun t => K / (t:ℝ)
+  size := by decide
+  large := by decide
+  nonneg := fun t => div_nonneg K_nonneg (sq_nonneg _)
+  tail_nonneg := fun t => div_nonneg K_nonneg (Nat.cast_nonneg _)
+  pay := fun t ht => payment K_nonneg ((by decide : 0 < start).trans_le ht)
+  reserve := fun t ht => (div_le_div_of_nonneg_left K_nonneg
+    (Nat.cast_pos.mpr (by decide : 0 < start)) (Nat.cast_le.mpr ht)).trans reserve_bound
+  rate := weighted_rate
 
 section
 variable (e : Estimate)
@@ -125,7 +139,7 @@ private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank])
   sum_congr rfl fun y _ => short_mass e ht (hz y)
 
 private theorem average_rate (z : ℕ → ℕ) {t : ℕ} (ht : e.start ≤ t) :
-    V e z t ≤ V e z (t+1) + e.K / ((t:ℝ)+1)^2 * (M e z (t-t/100) + (3:ℝ)^e.start) := by
+    V e z t ≤ V e z (t+1) + e.cost t * (M e z (t-t/100) + (3:ℝ)^e.start) := by
   have hs := sum_le_sum (s := range (3^e.start)) (fun y _ => e.rate t (z y) ht)
   rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
     nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat] at hs
@@ -149,33 +163,23 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank]
       exact (mass_upper h').trans (by linarith only [hs])
     · exact (dominates e z m).trans ((hmax m (mem_Icc.mpr ⟨le_of_not_ge h', h⟩)).trans
         (by change S ≤ 2*S; linarith only [hs0]))
-  have hK := e.nonneg
   have h4 : 0 ≤ 4*S := mul_nonneg (by norm_num) hs0
-  have hKS := mul_nonneg hK h4
-  have hstart : 0 < e.start := lt_of_lt_of_le (by decide : 0 < 2) e.large
   have step (t : ℕ) (h₁ : r ≤ t) (h₂ : t ≤ n) :
-      V e z t ≤ V e z (t+1) + (e.K*(4*S)) / ((t:ℝ)+1)^2 := by
+      V e z t ≤ V e z (t+1) + (e.tail t - e.tail (t+1))*(4*S) := by
     refine (average_rate e z (hr₁.trans h₁)).trans (add_le_add le_rfl ?_)
     have ha : M e z (t-t/100) + (3:ℝ)^e.start ≤ 4*S := by
       linarith only [hs, hm (t-t/100) ((Nat.sub_le _ _).trans h₂)]
-    exact (mul_le_mul_of_nonneg_left ha
-      (div_nonneg hK (sq_nonneg ((t:ℝ)+1)))).trans_eq (by ring)
+    exact (mul_le_mul_of_nonneg_left ha (e.nonneg t)).trans
+      (mul_le_mul_of_nonneg_right (e.pay t (hr₁.trans h₁)) h4)
   have hp (t : ℕ) (ht : r ≤ t) (ht' : t ≤ n) :
-      S - (e.K*(4*S)) / (r:ℝ) ≤ V e z t - (e.K*(4*S)) / (t:ℝ) := by
+      S - e.tail r * (4*S) ≤ V e z t - e.tail t * (4*S) := by
     induction t, ht using Nat.le_induction with
     | base => exact le_rfl
     | succ t h ih =>
       have htn := (Nat.le_succ t).trans ht'
-      have hpay := payment hKS
-        (hstart.trans_le (hr₁.trans h))
-      linarith only [ih htn, step t h htn, hpay]
-  have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (div_nonneg hKS (Nat.cast_nonneg n)))
-  have hk : e.K / (r:ℝ) ≤ 91/1000 :=
-    (div_le_div_of_nonneg_left hK (Nat.cast_pos.mpr hstart) (Nat.cast_le.mpr hr₁)).trans
-      e.reserve
-  have hkr : e.K*(4*S)/(r:ℝ) ≤ (91/1000)*(4*S) :=
-    (show e.K*(4*S)/(r:ℝ) = e.K/(r:ℝ)*(4*S) by ring).trans_le
-      (mul_le_mul_of_nonneg_right hk h4)
+      linarith only [ih htn, step t h htn]
+  have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (mul_nonneg (e.tail_nonneg n) h4))
+  have hkr := mul_le_mul_of_nonneg_right (e.reserve r hr₁) h4
   linarith only [hs, hl, hkr]
 
 /-- The averaging argument only needs one representative of each unit

@@ -1,5 +1,6 @@
 import CollatzDeltaOne.PrimeTransfer.Prices.RefinedMoments
 import CollatzDeltaOne.Positive.Windows.Weighted.Density
+import CollatzDeltaOne.PrimeTransfer.Prices.TightCount
 
 /-! Quadratic transfer through the cap. Retain the second moment in the
 central band and charge the first moment only outside it. -/
@@ -13,34 +14,52 @@ set_option maxHeartbeats 9600000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-private theorem log_budget {n : ℝ} (hn : 2^77 ≤ n) :
-    11 * Real.log n ≤ n * (1 / 2^33)^2 := by
-  have hn0 : 0 < n := lt_of_lt_of_le (by positivity : (0:ℝ) < 2^77) hn
-  have hx : 1 ≤ n / 2^77 := by
-    rw [le_div_iff₀ (by positivity), one_mul]
-    exact hn
-  have ht := Real.log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)
-  have he := Real.log_le_sub_one_of_pos (by positivity : 0 < n / 2^77)
+private theorem log_budget {n : ℝ} (hn : 9*2^69 ≤ n) :
+    11 * Real.log n ≤ (49/100) * n * (1 / 2^31)^2 := by
+  have hn0 : 0 < n := lt_of_lt_of_le (by positivity : (0:ℝ) < 9*2^69) hn
+  have he := Real.log_le_sub_one_of_pos (by positivity : 0 < n / 2^73)
   rw [Real.log_div hn0.ne' (by positivity), Real.log_pow, Nat.cast_ofNat] at he
-  rw [show n * (1 / 2^33)^2 = 2048 * (n / 2^77) by ring]
-  linarith only [hx, ht, he]
+  linarith only [hn, Real.log_two_lt_d9, he]
 
-theorem outer_tail {n s i : ℕ} (hn : 2^77 ≤ n) (hs : s ≤ n)
-    (hfar : (2:ℝ) * ((n:ℝ)/2^33) < |2*(i:ℝ)-(s:ℝ)|) :
+private theorem narrow_tilt {n s d u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/100)
+    (hs : 0 ≤ s) (hsn : s ≤ n) (hd : n*u ≤ d)
+    (hb : 11 * Real.log n ≤ (49/100) * n * u^2) :
+    11 * Real.log n + s * Real.log ((1+(1+u)^2)/(2*(1+u))) ≤ d * Real.log (1+u) := by
+  have hn := hs.trans hsn
+  have hlow : 99/100 * u ≤ Real.log (1+u) := by
+    have ht := Real.log_le_sub_one_of_pos (by positivity : 0 < (1+u)⁻¹)
+    rw [Real.log_inv] at ht
+    have hi : (1+u)⁻¹ ≤ 1 - 99/100 * u := by
+      rw [← one_div, div_le_iff₀ (by positivity)]
+      nlinarith only [hu.le, mul_le_mul_of_nonneg_left hu' hu.le]
+    linarith only [ht, hi]
+  have hhigh : Real.log ((1+(1+u)^2)/(2*(1+u))) ≤ u^2/2 := by
+    refine (Real.log_le_sub_one_of_pos (by positivity : 0 < (1+(1+u)^2)/(2*(1+u)))).trans ?_
+    rw [sub_le_iff_le_add, div_le_iff₀ (by positivity)]
+    nlinarith only [show 0 ≤ u^3 by positivity]
+  calc
+    _ ≤ (49/100) * n * u^2 + n * (u^2/2) :=
+      add_le_add hb ((mul_le_mul_of_nonneg_left hhigh hs).trans
+        (mul_le_mul_of_nonneg_right hsn (by positivity)))
+    _ = (n*u) * (99/100*u) := by ring
+    _ ≤ _ := mul_le_mul hd hlow (by positivity) ((by positivity : 0 ≤ n*u).trans hd)
+
+theorem outer_tail {n s i : ℕ} (hn : 9*2^69 ≤ n) (hs : s ≤ n)
+    (hfar : (2:ℝ) * ((n:ℝ)/2^32) < |2*(i:ℝ)-(s:ℝ)|) :
     (n:ℝ)^11 * ((slice s i).card:ℝ) ≤ (2:ℝ)^s := by
-  let u := (1:ℝ) / 2^33
+  let u := (1:ℝ) / 2^31
   let a := 1+u
   have hu : 0 < u := by unfold u; positivity
   have ha : 0 < a := by unfold a; positivity
-  have hn' : (2:ℝ)^77 ≤ n := by exact_mod_cast hn
-  have hn0 : 0 < (n:ℝ) := lt_of_lt_of_le (by positivity : (0:ℝ) < 2^77) hn'
-  have hd : 2*(n:ℝ)*u ≤ |2*(i:ℝ)-(s:ℝ)| := by
+  have hn' : (9:ℝ)*2^69 ≤ n := by exact_mod_cast hn
+  have hn0 : 0 < (n:ℝ) := lt_of_lt_of_le (by positivity : (0:ℝ) < 9*2^69) hn'
+  have hd : (n:ℝ)*u ≤ |2*(i:ℝ)-(s:ℝ)| := by
     refine le_trans (le_of_eq ?_) hfar.le
     unfold u
     ring
   have h : 11 * Real.log n + (s:ℝ) * Real.log ((1+a^2)/(2*a)) ≤
       |2*(i:ℝ)-(s:ℝ)| * Real.log a :=
-    Peak.log_tilt hu (by norm_num [u]) (Nat.cast_nonneg s) (Nat.cast_le.mpr hs) hd (log_budget hn')
+    narrow_tilt hu (by norm_num [u]) (Nat.cast_nonneg s) (Nat.cast_le.mpr hs) hd (log_budget hn')
   by_cases hp : 0 ≤ 2*(i:ℝ)-(s:ℝ)
   · rw [abs_of_nonneg hp] at h
     exact Peak.from_tilt hn0 ha h
@@ -204,7 +223,7 @@ private theorem fourier_sq (h : ℕ) (p s : Res h → ℝ) (E B : ℝ)
     _ = _ := by ring
 
 def C : ℝ := (1001/100)^8 * 2^364
-def boost : ℝ := 2^47
+def boost : ℝ := 110*2^40
 
 private def size (n h : ℕ) (f : Res h → ℝ) (x : Res h) : ℝ :=
   (n:ℝ)^8 * (3:ℝ)^h * |diff h f x|
@@ -519,11 +538,11 @@ private theorem layers_le {m n y a b : ℕ} (hy : m*3^40 ≤ y) (hab : a+b=n) :
     _ = _ := by simp only [mul_sum, size, x, d]
 
 private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y)
-    (hL : 100000 ≤ L) (hn : L ≤ n) (hs : L^2 ≤ n)
+    (hL : 100000 ≤ L) (hn : 100*L ≤ n) (hs : L^2 ≤ n)
     (tail : ∀ {s i : ℕ}, s ≤ n → (2:ℝ) * ((n:ℝ)/(L:ℝ)) < |2*(i:ℝ)-(s:ℝ)| →
       (n:ℝ)^11 * ((slice s i).card:ℝ) ≤ 2^s) :
     (n:ℝ)^6 * (cut m n y - cut m (n+1) y) ≤
-      charge m y * ((8 + 9*C/boost) / (L:ℝ)^2) := by
+      charge m y * ((8 + (41/20)*C/boost) / (L:ℝ)^2) := by
   have hc : 0 ≤ C := by unfold C; positivity
   have hl : 0 < boost := by unfold boost; positivity
   have hu : 0 ≤ charge m y := (show 0 ≤ cap m by unfold cap; positivity).trans (cap_le m y)
@@ -536,19 +555,19 @@ private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y
   let B := charge m y * (4 * (2:ℝ)^n / (L:ℝ)^2)
   let F := fun h i => cost m y n h (layer a b h i)
   have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
-  have hw : 1 ≤ w := by
+  have hw : 100 ≤ w := by
     unfold w
-    rw [le_div_iff₀ (by positivity), one_mul]
+    rw [le_div_iff₀ (by positivity)]
     exact_mod_cast hn
   have hB : 0 ≤ B := by unfold B; positivity
   have hh : (∑ h ∈ range (n+1), ∑ i ∈ range (h+1), F h i) ≤
-      ((n:ℝ)+1)^2 * B + 18*w^2*A := by
-    refine Central.count (A := A) hab hw (by unfold A; positivity) hB F ?_
+      ((n:ℝ)+1)^2 * B + (41/10)*w^2*A := by
+    refine Tight.count (A := A) hab hw (by unfold A; positivity) hB F ?_
     intro h hhn i hi
     have hb' : Fits m (h+1) := ⟨hb.1, (Nat.mul_le_mul_left 45 (Nat.succ_le_succ hhn)).trans hb.2⟩
     split
     · rename_i he
-      exact (weighted_sq hb' hy _ (central_layer hL hn hab rfl hi he.1 he.2)).trans
+      exact (weighted_sq hb' hy _ (central_layer hL (by omega) hab rfl hi he.1 he.2)).trans
         (le_add_of_nonneg_left hB)
     · rename_i he
       rw [add_zero]
@@ -557,22 +576,22 @@ private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y
   apply le_of_mul_le_mul_left _ (show (0:ℝ) < (n:ℝ)^2 * 2^(n+1) by positivity)
   calc
     _ = (n:ℝ)^8 * 2^(n+1) * (cut m n y - cut m (n+1) y) := by ring
-    _ ≤ ((n:ℝ)+1)^2 * B + 18*w^2*A := (layers_le hy hab).trans hh
-    _ ≤ (2*(n:ℝ))^2 * B + 18*w^2*A :=
+    _ ≤ ((n:ℝ)+1)^2 * B + (41/10)*w^2*A := (layers_le hy hab).trans hh
+    _ ≤ (2*(n:ℝ))^2 * B + (41/10)*w^2*A :=
       add_le_add (mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ (by positivity) (by linarith only [hn']) 2) hB) le_rfl
     _ = _ := by unfold A B w; rw [pow_succ (2:ℝ) n]; ring
 
-def budget : ℝ := (8 + 9*C/boost) / 2^66
+def budget : ℝ := (8 + (41/20)*C/boost) / 2^64
 
-theorem weighted_free {m n y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y) (hn : 2^77 ≤ n) :
+theorem weighted_free {m n y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y) (hn : 9*2^69 ≤ n) :
     cut m n y ≤ cut m (n+1) y + charge m y * (budget / (n:ℝ)^6) := by
-  have h := aggregate (L := 2^33) hb hy (by decide) (by omega : 2^33 ≤ n)
+  have h := aggregate (L := 2^32) hb hy (by decide) (by omega : 100*2^32 ≤ n)
     (by omega) (by
       intro s i hs hfar
       rw [Nat.cast_pow, Nat.cast_ofNat] at hfar
       exact outer_tail hn hs hfar)
-  rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) 33 2] at h
+  rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) 32 2] at h
   have hp : 0 < n := by omega
   rw [add_comm (cut m (n+1) y), ← sub_le_iff_le_add, ← mul_div_assoc,
     le_div_iff₀ (by positivity), mul_comm _ ((n:ℝ)^6)]
