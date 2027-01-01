@@ -94,7 +94,10 @@ theorem slice_energy {a b h j : ℕ} (S : Finset (Word b)) (hS : S ⊆ slice b j
     have hc : (D:ℝ) = (3:ℝ)^(h+1) := by simp [D]
     rw [hc] at ht
     have hmass : massAt S (pMap a b h) x = ((T x).card : ℝ) := by
-      exact massAt_card S (pMap a b h) x
+      rw [massAt_card]
+      apply congrArg (fun U : Finset (Word b) => (U.card : ℝ))
+      ext w
+      simp [T, f]
     rw [hmass]
     exact ht
   have hf : (∑ x, ∑ w ∈ T x, (offset w : ℝ)) = ∑ w ∈ S, (offset w : ℝ) := by
