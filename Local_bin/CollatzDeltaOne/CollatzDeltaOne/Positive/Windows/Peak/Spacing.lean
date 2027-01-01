@@ -146,8 +146,9 @@ theorem spaced_mass_one_peak {l W K : ℕ} (hl : (K*W)^2 ≤ 3*l)
   rw [Nat.mul_add K (4^l) (W * Nat.centralBinom l), ← Nat.mul_assoc K W]
   exact Nat.add_le_add_left h _
 
-theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
-    (hl : (K*W)^2 ≤ 3*l)
+theorem card_from {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
+    (bound : ∀ S : Finset ℕ, Spaced W S → (∀ p ∈ S, p ≤ 2*l) →
+      K * (∑ p ∈ S, Nat.choose (2*l) p) * W ≤ (K+1) * 4^l)
     (T : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑T)
     (hs : ∀ w ∈ T, ∀ v ∈ T, wt (u v) < wt (u w) → W ≤ wt (u w) - wt (u v)) :
     (T.card:ℝ) ≤ (4:ℝ)^l * (((K:ℝ)+1) / ((K:ℝ)*(W:ℝ))) := by
@@ -157,7 +158,7 @@ theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
     obtain ⟨w,hw,rfl⟩ := mem_image.mp hp
     obtain ⟨v,hv,rfl⟩ := mem_image.mp hq
     exact hs w hw v hv hlt
-  have hmass := spaced_mass_one_peak hl Q hsp (by
+  have hmass := bound Q hsp (by
     intro p hp
     obtain ⟨w,_,rfl⟩ := mem_image.mp hp
     exact wt_le (u w))
@@ -174,6 +175,13 @@ theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
   rw [← mul_div_assoc, le_div_iff₀ (by positivity), mul_left_comm _ (K:ℝ), ← mul_assoc,
     mul_comm ((4:ℝ)^l) ((K:ℝ)+1)]
   exact_mod_cast (Nat.mul_le_mul_right W (Nat.mul_le_mul_left K hc')).trans hmass
+
+theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
+    (hl : (K*W)^2 ≤ 3*l)
+    (T : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑T)
+    (hs : ∀ w ∈ T, ∀ v ∈ T, wt (u v) < wt (u w) → W ≤ wt (u w) - wt (u v)) :
+    (T.card:ℝ) ≤ (4:ℝ)^l * (((K:ℝ)+1) / ((K:ℝ)*(W:ℝ))) := by
+  exact card_from hk hw (spaced_mass_one_peak hl) T u hin hs
 
 def peakCost (g K : ℕ) : ℝ :=
   averageCost g (((K:ℝ)+1) / ((K:ℝ) * ((2^(2*g-3):ℕ):ℝ))) 2
