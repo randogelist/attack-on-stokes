@@ -139,8 +139,8 @@ theorem payout :
 include a in
 /-- Simultaneous source caps and one finite rejection budget suffice.
 No integration or asymptotic finite-grid approximation is needed here. -/
-theorem source_lower :
-    0.0002824420837 ≤ ∑ y ∈ Y, sourceMass y * (u (bid y))^33 := by
+theorem source_exact :
+    X0 * s0^32 ≤ ∑ y ∈ Y, sourceMass y * (u (bid y))^33 := by
   let I := range a.n ×ˢ (univ : Finset Band)
   have hc : ∑ j ∈ range a.n, ∑ i, a.part j i * v0 i ≤ H0 := by
     rw [sum_comm]
@@ -155,7 +155,12 @@ theorem source_lower :
     (by unfold I; rw [sum_product]; exact a.volume)
   unfold I at paid
   rw [sum_product] at paid
-  exact yield_lower.trans (paid.trans a.payout)
+  exact paid.trans a.payout
+
+include a in
+theorem source_lower :
+    0.0002824420837 ≤ ∑ y ∈ Y, sourceMass y * (u (bid y))^33 :=
+  yield_lower.trans a.source_exact
 
 end Auction
 

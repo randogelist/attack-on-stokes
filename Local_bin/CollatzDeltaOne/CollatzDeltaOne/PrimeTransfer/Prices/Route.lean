@@ -80,7 +80,7 @@ theorem reach (i : ℕ) (hi : i ≤ 4) :
 
 include a in
 theorem natural_density (source : Ridge Y) :
-    ∃ δ : ℝ, 1.54281805 / 2^36840 < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1.54281805130709276 / 2^36840 < δ ∧ δ ≤ 1 ∧
       Tendsto (fun n : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (n + 1) : ℝ) / (n:ℝ))
         atTop (𝓝 δ) := by
@@ -89,7 +89,7 @@ theorem natural_density (source : Ridge Y) :
   obtain ⟨B,h0,hb,hs⟩ := a.finish k hk E hr h.le (g.covers le_rfl hp)
   let last := g.finalStage hk hp h0 hb
   have ht := terminal_steps last.zero last.one last.slack
-  exact from_last_stage source last (hs.delivery hk (by omega))
+  exact sharp_from_last_stage source last (hs.delivery hk (by omega))
 
 #print axioms reach
 #print axioms natural_density

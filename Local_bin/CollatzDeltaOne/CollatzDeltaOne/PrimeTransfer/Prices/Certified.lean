@@ -44,16 +44,26 @@ def Delivery (Y : Finset ℕ) (B : ℕ → Finset ℕ) (r : ℝ) (k : ℕ) : Pro
     (∀ j < n, ∀ y ∈ Y, j+1 ≤ bid y → y % modulus ∈ B (j+1)) ∧
     Assembly Y bid (discount r k n) R ∧ Forecast R
 
-theorem from_last_stage {Y : Finset ℕ} {B : ℕ → Finset ℕ} {r : ℝ} {k : ℕ}
+theorem sharp_from_last_stage {Y : Finset ℕ} {B : ℕ → Finset ℕ} {r : ℝ} {k : ℕ}
     (source : Ridge Y) (stage : LastStage B r k) (supply : Delivery Y B r k) :
-    ∃ δ : ℝ, 1.54281805 / 2^36840 < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1.54281805130709276 / 2^36840 < δ ∧ δ ≤ 1 ∧
       Tendsto (fun n : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (n + 1) : ℝ) / (n:ℝ))
         atTop (𝓝 δ) := by
   obtain ⟨n,hn,hu⟩ := stage.finite source
   obtain ⟨bid,R,hb,hc,ha,hv⟩ := supply n hn
   obtain ⟨a⟩ := hu bid hb hc
-  exact from_bids a ha hv.visits_input
+  exact sharp_from_bids a ha hv.visits_input
+
+theorem from_last_stage {Y : Finset ℕ} {B : ℕ → Finset ℕ} {r : ℝ} {k : ℕ}
+    (source : Ridge Y) (stage : LastStage B r k) (supply : Delivery Y B r k) :
+    ∃ δ : ℝ, 1.54281805 / 2^36840 < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun n : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (n + 1) : ℝ) / (n:ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hr⟩ := sharp_from_last_stage source stage supply
+  exact ⟨δ, lt_trans (div_lt_div_of_pos_right
+    (show (1.54281805:ℝ) < 1.54281805130709276 by norm_num) (by positivity : (0:ℝ) < 2^36840)) hl, hr⟩
 
 #print axioms Forecast.visits_input
 #print axioms from_last_stage
