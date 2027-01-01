@@ -8,6 +8,8 @@ theorem indexedListSum (rs : List (ℕ × ℕ)) (f : ℕ × ℕ → ℕ) :
   | nil => simp
   | cons r rs ih =>
     rw [List.map_cons, List.sum_cons, ih]
+    change f r + (∑ i : Fin rs.length, f (rs.get i)) =
+      ∑ i : Fin (rs.length+1), f ((r::rs).get i)
     rw [Fin.sum_univ_succ]
     rfl
 
