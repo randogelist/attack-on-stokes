@@ -17,15 +17,15 @@ set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
 private theorem telescope {x : ℝ} (hx : 0 < x) :
-    1 / (x+1)^5 ≤ 1 / (4*x^4) - 1 / (4*(x+1)^4) := by
+    1 / (x+1)^4 ≤ 1 / (3*x^3) - 1 / (3*(x+1)^3) := by
   field_simp
   nlinarith only [hx, sq_nonneg x, show 0 ≤ x^3 by positivity]
 
 def estimate : Weighted.Estimate where
   start := chainStart
   rank := 60*D+3
-  cost := fun t => K / ((t:ℝ)+1)^5
-  tail := fun t => K / (4*(t:ℝ)^4)
+  cost := fun t => K / ((t:ℝ)+1)^4
+  tail := fun t => K / (3*(t:ℝ)^3)
   size := by decide
   large := by decide
   nonneg := fun t => div_nonneg K_nonneg (by positivity)
@@ -39,13 +39,13 @@ def estimate : Weighted.Estimate where
   reserve := by
     intro t ht
     have hp : (0:ℝ) < chainStart := Nat.cast_pos.mpr (by decide)
-    refine (div_le_div_of_nonneg_left K_nonneg (by positivity : (0:ℝ) < 4*(chainStart:ℝ)^4) ?_).trans reserve_bound
-    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le (Nat.cast_le.mpr ht) 4) (by norm_num)
+    refine (div_le_div_of_nonneg_left K_nonneg (by positivity : (0:ℝ) < 3*(chainStart:ℝ)^3) ?_).trans reserve_bound
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le (Nat.cast_le.mpr ht) 3) (by norm_num)
   rate := weighted_rate
 
 def s : ℕ := 30*D+1
-def d : ℕ := 399224083437
-def b : ℕ := 399224083439
+def d : ℕ := 127279220613
+def b : ℕ := 127279220615
 def rank : ℕ := s+d+b+3
 def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
@@ -73,7 +73,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
 /-- Unconditional lower bound for the natural density of positive
 starts reaching 1 under the ordinary Collatz map. -/
 theorem natural_density :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^76043526916337182681506) < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^7729364726909549429586) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -81,10 +81,10 @@ theorem natural_density :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 70804028786161250169) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 7196801421703491089) (by decide) (by decide)
 
-theorem tower23 :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^23)) < δ ∧ δ ≤ 1 ∧
+theorem tower22 :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^22)) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -92,11 +92,11 @@ theorem tower23 :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 70804028786161250169) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 7196801421703491089) (by decide) (by decide)
 
-#print axioms tower23
+#print axioms tower22
 #print axioms Shortcut.chain_reach
-#print axioms order8
+#print axioms order7
 #print axioms weighted_rate
 #print axioms gain
 #print axioms density
