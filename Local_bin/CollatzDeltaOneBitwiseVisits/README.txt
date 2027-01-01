@@ -1,4 +1,4 @@
-CollatzDeltaOne.BitwiseVisits   •   PreLean r1   •   1 January 2027
+CollatzDeltaOne.BitwiseVisits   •   CI repair r2   •   1 January 2027
 
 Source package. No native build result is asserted. Use the directory
 containing lakefile.toml as one source root on the authorized worker.
@@ -34,8 +34,8 @@ to the named module to avoid that additional import.
 
 Dependency layout
 
-The toolchain is Lean 4.35.0-rc2. lake-manifest.json specifies Mathlib,
-CollatzFoundation and their dependencies. The R7Descent folder carries
+The full target pins Lean 4.35.0-rc2. lake-manifest.json specifies Mathlib,
+CollatzFoundation, CollatzInterval and their dependencies. R7Descent carries
 the 142 progression and criterion sources with renamed module paths.
 The 91-file progression subset, Apache 2.0 notices, and matching
 foundation manifest come from StrongestBound Unconditional PreLean r7.
@@ -44,13 +44,29 @@ declaration namespaces are unchanged. Retain one copy of each,
 without simultaneously importing the original Level.Descent tree.
 The third-party license, NOTICE and change summary are in THIRD_PARTY.
 
-The primary module additionally needs an existing compatible compiled
-IntervalSolution from the interval revision in Dependencies.json and
-its matching proof dependencies on the native E worker's search path.
-It is external to this package and its Lake manifest. Its availability
-has not been verified. A clean interval build requests a Python table
-generator. This package neither runs that generator nor supplies a
-replacement for the proof. Neither challenge template is imported.
+Full target prerequisites
+
+The r1 worker stopped before elaboration. The native installation lacked
+/opt/lean/toolchains/lean-4.35.0-rc2-linux/bin/lake.
+The full target needs that installation and compatible warm Mathlib.
+The manifest now pins CollatzInterval, which supplies IntervalSolution.
+Neither challenge template is imported. The r1 B-Tier text records
+the original dependency layout. This section supersedes it for r2.
+
+The upstream WideCertificates library declares a widePackets prerequisite
+that calls a Python generator. A dependency pin alone cannot suppress it.
+Keep the full target on hold until an authorized native path can reuse
+the matching compiled interval proof and dependencies without invoking
+that generator. Do not mix the 4.33 and 4.35 artifacts.
+
+Independent check on Lean 4.33.0
+
+Use the Native433 subdirectory as a separate Lake package inside
+attack-on-stokes. It refers to the repository's NativeMathlib433 and
+selects only +CollatzDeltaOne.BitwiseVisits.Spine.Core:leanArts and its
+six local imports from the same sources. The build directory is separate.
+This intermediate check leaves the interval and progression inputs explicit.
+It cannot establish the primary theorem.
 
 Static checks
 
@@ -59,4 +75,4 @@ pinned shared versions and exact integer inequalities. Its transcript
 is STATIC_CHECKS.txt. The earlier finite search is included as
 checks/CollatzDeltaOne_BitwiseVisits_Checks.mjs. Its results are
 arithmetic evidence only. None of the Lean files executes either script.
-No worker was assigned, no compiler was run and no CI state was polled.
+The static transcript contains no worker results.

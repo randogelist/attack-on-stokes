@@ -1,4 +1,4 @@
-/* PreLean r1. Static source and exact integer checks. No compiler calls. */
+/* BitwiseVisits r2. Static source and exact integer checks. No compiler calls. */
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {strict as assert} from 'node:assert'
@@ -94,7 +94,40 @@ assert.equal(2220+2991+8*2833+6603,34478)
 assert.equal(80162+2220+2991+8*2650,72095+34478)
 assert(427+8*144+7<1671)
 const a=JSON.parse(read('lake-manifest.json')), b=JSON.parse(read('Dependencies.json'))
-for(const pkg of a.packages) assert(b.interval.dependencies.some(v=>v.name===pkg.name&&v.rev===pkg.rev),pkg.name)
+const direct=read('lakefile.toml').split('[[lean_lib]]')[0].split('[[require]]').slice(1)
+const expected=[...b.interval.dependencies,{
+  name:b.interval.package,rev:b.interval.revision,url:'https://github.com/'+b.interval.repository+'.git'
+}]
+assert.equal(a.packages.length,expected.length)
+assert.equal(direct.length,a.packages.filter(v=>!v.inherited).length)
+for(const dep of expected){
+  const pkg=a.packages.find(v=>v.name===dep.name)
+  assert(pkg && pkg.type==='git' && pkg.rev===dep.rev && pkg.url===dep.url,dep.name)
+  if(!pkg.inherited) assert(direct.some(block=>[
+    'name = "'+pkg.name+'"','git = "'+pkg.url+'"','rev = "'+pkg.rev+'"'
+  ].every(line=>block.split('\n').includes(line))),dep.name)
+}
+const interval=a.packages.find(v=>v.name==='CollatzInterval')
+assert(!interval.inherited && interval.configFile==='lakefile.lean')
+assert.equal(a.packages.find(v=>v.name==='mathlib').rev,b.mathlib)
 assert.equal(read('lean-toolchain').trim(),b.toolchain)
+assert(graph(b.target).has(b.interval.module))
+const core=b.intermediate
+assert.equal(core.target,base+'Spine.Core')
+assert(graph(b.target).has(core.target))
+const config=read(core.package+'/lakefile.toml')
+const lock=JSON.parse(read(core.package+'/lake-manifest.json'))
+assert.equal(read(core.package+'/lean-toolchain').trim(),core.toolchain)
+assert.equal(lock.packages.length,1)
+const native=lock.packages[0]
+assert.equal(native.type,'path')
+assert.equal(native.name,core.dependency)
+assert.equal(native.dir,'../../../LeanCutout/NativeMathlib/Mathlib433')
+assert(config.includes('name = "'+native.name+'"') && config.includes('path = "'+native.dir+'"'))
+assert(config.includes('srcDir = ".."') && config.includes('roots = []'))
+const globs=JSON.parse(config.split('globs = ')[1])
+const modules=[...graph(core.target)].filter(n=>files.has(n))
+assert.deepEqual(globs.sort(),modules.sort())
+console.log('Full manifest pins',expected.length,'including CollatzInterval. Native433 shared modules',modules.length)
 console.log('Window rate, inverse-square factor, strip, gate and shared pins passed')
 console.log('Static checks only. No Lean elaboration or verification.')

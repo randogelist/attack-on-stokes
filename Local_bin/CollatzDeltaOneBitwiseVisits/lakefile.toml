@@ -13,6 +13,11 @@ name = "CollatzFoundation"
 git = "https://github.com/anotb/collatz-density-foundation.git"
 rev = "b14a241be34ab9e6a268d5033f3924760f447c22"
 
+[[require]]
+name = "CollatzInterval"
+git = "https://github.com/anotb/collatz-density-local.git"
+rev = "4054f88bfe7775b873b2da95805eb8a397bfb1f9"
+
 [[lean_lib]]
 name = "R7Descent"
 globs = ["R7Descent.+"]

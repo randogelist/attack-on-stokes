@@ -1,0 +1,22 @@
+name = "BitwiseVisitsCore433"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["BitwiseCore"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "BitwiseCore"
+srcDir = ".."
+roots = []
+globs = [
+  "CollatzDeltaOne.BitwiseVisits.Spine.Base",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Clock",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Defect",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Fast",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Inclusive",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Numbers",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Core"
+]

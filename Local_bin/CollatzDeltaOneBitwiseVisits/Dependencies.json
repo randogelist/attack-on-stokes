@@ -1,8 +1,8 @@
 {
   "target": "CollatzDeltaOne.BitwiseVisits.main",
   "branch": "main",
-  "revision": 1,
-  "stage": "PreLean",
+  "revision": 2,
+  "stage": "CI preparation",
   "native_evidence": "UNCOMPILED",
   "toolchain": "leanprover/lean4:v4.35.0-rc2",
   "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
@@ -78,7 +78,8 @@
         "url": "https://github.com/leanprover/lean4-cli",
         "rev": "2842b9871b04862f944c032e34052cb9448ccb71"
       }
-    ]
+    ],
+    "package": "CollatzInterval"
   },
   "progressions": {
     "repository": "anotb/collatz-density-local",
@@ -100,5 +101,12 @@
     "IntervalChallenge",
     "upstream witness regeneration",
     "binary dependencies"
-  ]
+  ],
+  "intermediate": {
+    "package": "Native433",
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "target": "CollatzDeltaOne.BitwiseVisits.Spine.Core",
+    "dependency": "NativeMathlib433",
+    "scope": "Seven shared source modules only. Does not build main or supply the interval or progression estimates."
+  }
 }
