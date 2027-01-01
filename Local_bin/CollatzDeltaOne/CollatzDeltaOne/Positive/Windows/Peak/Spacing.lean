@@ -141,9 +141,9 @@ theorem spaced_mass_one_peak {l W K : ℕ} (hl : (K*W)^2 ≤ 3*l)
       rw [mul_pow, mul_comm]
       exact (mul_le_mul_of_nonneg_left hc (sq_nonneg _)).trans (central_sq3 l)
     exact_mod_cast hr
-  rw [mul_assoc, Nat.succ_mul]
+  rw [mul_assoc, Nat.succ_mul K (4^l)]
   refine (Nat.mul_le_mul_left K (padded_mass S hs hp)).trans ?_
-  rw [Nat.mul_add, ← Nat.mul_assoc K W]
+  rw [Nat.mul_add K (4^l) (W * Nat.centralBinom l), ← Nat.mul_assoc K W]
   exact Nat.add_le_add_left h _
 
 private theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
