@@ -1,0 +1,190 @@
+COLLATZ DELTA ONE  |  BitwiseVisits PreLean r1
+LEFTTOSOLVETEST    ·    Branch main    ·    Target B-Tier
+1 January 2027    ·    CollatzDeltaOne.BitwiseVisits.main
+
+1. Result and evidence
+
+CORRECTION: A shorter proof gives the requested numerical lower bound
+without the original visit construction or a centered limit assumption.
+Use Banthia's proved interval estimate, retaining both first-hit tests,
+and his stable-set progression limit. The two estimates are from
+different revisions. The stronger lower bound on eventual hits was
+already in StrongestBound Unconditional r6. This preparation carries
+the same guarantee through the finite fast count and the two products.
+
+Write A(n) for the number of positive starts through n reaching 1,
+F(n) for the fast ones, and δ₁ for the ordinary density. Put K = 2^38053.
+The proposed main theorem and its companion fast give
+
+  3(n+1) ≤ K F(n) ≤ K A(n)                                    (n≥1)
+  1 ≥ δ₁ ≥ 3/K > 2.097144939978432975608869 · 10^(−14220)
+                > 2^(−47237).
+
+The non-strict 3/K is approximately 2.41377204512556 · 10^(−11455).
+These are lower bounds, not estimates of the actual value. This
+package does not supersede stronger conditional bounds on other inputs.
+
+Index    Source or declaration                     Paper dependency
+AX01     IntervalSolution, fast_count               I
+AX02     R7Descent.Density.Main, lanes             D
+AX03     R7Descent.Times.Bottom, basin_one/pos     D, optional
+BX01     Fast.fast_double and finite_all (*)       elementary
+BX02     interval_bound, fast_cutoffs              AX01, BX01
+BX03     progression_density, inclusive            AX02
+BX04     from_interval, transfer, main, fast       BX01–03, Numbers
+BX05     ordinary_limit, product, quantitative     BX03–04
+BX06     through_eq, hits_limit, centered          centered limits where specified
+BX07     criterion, one_iff_universal              AX02–03, BX05 argument
+BX08     Tails.joint, Bitwise.Ticket.sound        local inequalities and stated laws
+BX09     Projection.main, affine                   terminal supply and named shell laws
+WX02     Vanishing of the normalized excess       OPEN
+
+(*) Fast denotes the module here. The theorem names are in the
+CollatzDeltaOne.BitwiseVisits namespace unless qualified further.
+The BX labels describe the paper deductions, including implications.
+The Lean files are candidates pending native checking.
+
+2. Inputs, definitions and source revisions
+
+Use step n = n/2 for even n, 3n+1 otherwise. reachesOne x means
+∃t≥0 with step^[t] x=1. The count F(n) uses the first such t, with
+t ≤ floor(10.42818 ln x) and at most floor(3.47606 ln x) odd inputs
+among the first t steps. At 1, t=0. Zero never reaches one.
+
+I  Rahil Banthia, interval release
+https://github.com/anotb/collatz-density-local/tree/4054f88bfe7775b873b2da95805eb8a397bfb1f9
+D37Statement.lean defines D(m) on odd x satisfying m<3x and x<m.
+IntervalSolution.lean gives m ≤ K D(m) when m≥4 through the first
+component of CollatzInterval.fast_count. The statement template is
+excluded. Only the proof module is admissible here.
+
+D  Rahil Banthia, progression release
+https://github.com/anotb/collatz-density-local/tree/13d5a77337e26bec24e11c0b70c441deddf3a15c
+Use Level/Descent/Density/Limit.lean, Ordinary.lean and Main.lean,
+and optionally Level/Descent/Times/Bottom.lean. The Settles predicate
+unfolds to reachesOne. The included sources use the R7Descent module
+prefix. See THIRD_PARTY in the source package.
+
+L  The centered hypothesis is used only for the exact deadline
+identities. It is the pair of eventual limits in §5. The ordinary
+and accelerated times in CollatzLocal.time_limits_free are strictly
+above the transition. They do not prove this centered hypothesis.
+
+V  For the separate projection argument use the precise inputs in
+CollatzDeltaOne_BitwiseVisits_B-TIER.txt §§2–8, summarized in §6 here.
+No assertion of the existence of the Lean witness is made.
+
+3. Finite amplification preserving both time bounds
+
+If x≥1 is fast, then 2x first hits one at t+1. The earlier iterates
+after the initial even input correspond to those of x. The odd
+departures inject into the old set by subtracting one from the time
+index. Since ln 2 ≥ 1/2, the ordinary budget rises by at least one.
+The odd budget cannot decrease. Hence 2x is fast.
+
+For O(n) counting the odd fast starts, n≥3 gives
+  O(n) ≥ O(floor(n/3)) + D(n+1).
+The first set has 3x≤n, the second has 3x>n+1. Induct with the
+base success at 1 for n=1,2. For q=floor(n/3), using 3(q+1)≥n+1,
+  2K O(n) ≥ 3(q+1)+2(n+1) ≥ 3(n+1).
+For h=floor(n/2), doubling gives F(n)≥O(n)+F(h). The base is n=1.
+For n≥2 use 2(h+1)≥n+1 to obtain
+  2K F(n) ≥ 3(n+1)+6(h+1) ≥ 6(n+1).
+This yields the all-cutoff result, hence liminf F(n)/n ≥ 3/K.
+
+4. Progressions and the ordinary product
+
+For every fixed pair of natural numbers u,r with r<u, write H(u,r,n)
+for the number of successes on ui+r, 0≤i<n. By stable_density at
+stable_settles followed by lanes, H(u,r,n)/n tends to the same δ₁.
+Since H(1,0,n+1)=A(n), the inclusive density is δ₁ too. Divide the
+finite bound by Kn and pass to the limit. Exact integer cross-products
+give both previous decimal and dyadic comparisons. In particular
+δ₁>0, which excludes the unwanted root of P=δ₁²(1−δ₁).
+
+For H=H(3,2,n) the ordinary product is A(n)²(n−H)/n³. The two limits
+give its limit P. The misses n−H also equal the minimum over finite
+deadlines, since there are finitely many eventual successes at each n.
+The Lean numerator uses n−H directly. Since δ₁≥3/K and δ₁≤1,
+  1−δ₁ ≤ (2^76106/9) P ≤ 2^94474 P.
+This coefficient uses the exact stronger floor. For the optional
+Criterion, Banthia's basin_pos also gives positivity without I.
+Uniqueness of the 3i+2 limit identifies density one with a stable-set
+average of one. Banthia's basin_one then gives convergence for every
+positive start. Conversely universal success makes H=n identically.
+This extra theorem is what excludes a nonempty density-zero exceptional
+set in this implication. No inference of universality from abstract
+natural density alone is used.
+
+5. Exact clock and remaining question
+
+Let T=floor(3 ln n / ln(4/3)), C(y,t) count starts 1≤x≤y reaching
+one by t, R(n) count hits on 3j+2 by T, and B(n)=n−R(n).
+For T≥1 the exact decomposition is
+  C(2n,T+2) = C(n,T+1) + R(n).
+The even starts give the first summand. The odd start 2j+1 for j>0
+maps in two steps to 3j+2, without an earlier hit. At j=0 the starts
+1 and 2 have hit by their respective deadlines. Eventually T≥1.
+
+CenteredLaw δ₁ asserts C(n,T+1)/n → δ₁/2 and C(2n,T+2)/(2n) → δ₁/2.
+Only on these inputs does this argument infer R(n)/n → δ₁/2. Then
+  excess(n) = max(0,2B(n)−n)/n → 1−δ₁,
+  4 R(n)² max(0,2B(n)−n)/n³ → P.
+WX02 is liminf excess(n)=0. Its equivalence to density one follows
+from the displayed limit. Equivalence to vanishing of the centered
+product also uses positivity. Neither vanishing assertion is proved.
+
+6. Separate BitwiseVisits route
+
+The Mathlib-only Route module retains the original strict floors.
+Tails.joint takes the simultaneous weighted Cauchy inequality of §4
+of the paper. For S=σ², d=g−h, V=SC−h² it tests a=V/(Cd), b=h/C.
+The conditions V>0, g>h and SC≤gh give 0<a≤b. The left combination
+equals S and a²d²C/V+b²C=S. Thus the intermediate mass is at least
+d²C/V. The difference from the single-tail denominator is a square
+divided by SV. Bitwise.Ticket.sound handles both scaled square tests
+by induction on the supplied moves and explicit expansion laws.
+
+Payment uses the rational expression before decimal truncation from
+branch 77 at b=2833, j=0, Δ₀=−6603. It includes all five directed
+row factors, the 13 labels, the factor 255/128 and the power 33.
+An indexed Supply earlyShell must give normalized reciprocal mass
+at least source.val, the per-index eventual lower estimates, and
+packing into the shell of early odd starts. It includes the timing
+guarantee on 3j+2 at floor(4m/9) for shell size m. Finite summation
+of the lower estimates gives M=room.val·source.val. For the ordinary
+or centered conclusion ShellUpper separately supplies the shell limit
+and its upper bound δ₁Λ/2 or δ₁Λ/4 with the certified width ceiling.
+No Lean construction of the physical supply, continuous estimates,
+or complete search witnesses is asserted by these implications.
+
+For the third conclusion put U=2^100, q=floor((U−1)n/(2U)).
+At m=floor(9n/4), the early odd starts give distinct j in [q,n)
+reaching the deadline. The added lower edge 4(2U−1)m≤9(2U)(2j+1)
+is weaker than the paper edge at Q=2^72095. The upper edge gives
+j<n. The deadline at floor(4m/9) is no later than that at n for
+n≥4. The window W(n) sums 1/(2j+1) over these recent hits, hence
+  R(n) ≥ R(q)+2q W(n).
+Take f=36340752559290163754282669 / 10^14246 < M and
+g=72681505118580327508565337 / 10^14246. Then eventually W(n)≥f.
+For n≥U, q≥(U−4)n/(2U). The exact inequality
+  g ≤ (U−4)(g+2f)/(2U)
+gives g n ≤ R(n)+C by strong induction, absorbing the finite initial
+range into C. This implies the original strict lower bound on the
+lower proportion of deadline hits without either density law. The
+fixed-terminal supply is still a hypothesis on this route.
+
+7. Status and reproduction
+
+The primary result is a source candidate with no theorem hypotheses.
+It relies on the proved inputs I and D as imports. Its derivation
+does not consume V or L. The native availability of the matching
+IntervalSolution proof is unconfirmed. Dependencies.json and README
+give the pinned layout. The other four entry points avoid that import.
+The static tests cover integer arithmetic and the internal source graph.
+They do not check elaboration, the kernel, or the transitive external
+proofs. No native submission, work pass or certification is reported.
+The active paper register counts WX02. The alternative route's named
+inputs remain hypotheses and are outside the main proof.
+
+Remaining WX endpoints: 1

@@ -1,0 +1,11 @@
+main local modules 102 external import roots 24
+Transfer local modules 100 external import roots 23
+Spine.Core local modules 7 external import roots 1
+Criterion local modules 150 external import roots 34
+Route local modules 8 external import roots 1
+Lean sources 19 project + 142 upstream
+centerQuote 2097144939978432975608869 strict integer comparisons passed
+ordinaryQuote 1048572469989216487804434 strict integer comparisons passed
+fastQuote 7268150511858032750856533 strict integer comparisons passed
+Window rate, inverse-square factor, strip, gate and shared pins passed
+Static checks only. No Lean elaboration or verification.

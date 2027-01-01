@@ -1,0 +1,104 @@
+{
+  "target": "CollatzDeltaOne.BitwiseVisits.main",
+  "branch": "main",
+  "revision": 1,
+  "stage": "PreLean",
+  "native_evidence": "UNCOMPILED",
+  "toolchain": "leanprover/lean4:v4.35.0-rc2",
+  "mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "interval": {
+    "repository": "anotb/collatz-density-local",
+    "revision": "4054f88bfe7775b873b2da95805eb8a397bfb1f9",
+    "module": "IntervalSolution",
+    "declaration": "CollatzInterval.fast_count",
+    "requiresCompatibleImportedProof": true,
+    "dependencies": [
+      {
+        "name": "CollatzFoundation",
+        "url": "https://github.com/anotb/collatz-density-foundation.git",
+        "rev": "b14a241be34ab9e6a268d5033f3924760f447c22"
+      },
+      {
+        "name": "CollatzPairs",
+        "url": "https://github.com/anotb/collatz-density-pairs.git",
+        "rev": "324fc1d7c4b9c81da40908e73bdc0077183e664f"
+      },
+      {
+        "name": "CollatzSources",
+        "url": "https://github.com/anotb/collatz-density-sources.git",
+        "rev": "719847ffd93bd207f18332e17a23322ec017222e"
+      },
+      {
+        "name": "CollatzVisits",
+        "url": "https://github.com/anotb/collatz-density-visits.git",
+        "rev": "8db39f483552452447c1ced26f0e5463b4777365"
+      },
+      {
+        "name": "mathlib",
+        "url": "https://github.com/leanprover-community/mathlib4.git",
+        "rev": "065356127b1dc0016f66b7283ce0ce2c4055aa55"
+      },
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "rev": "e50948299c4dc4a4c21b1c34b6a6a4fddc19f912"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "rev": "95e037bfdc31d3916ac615446847fb01960e2719"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "rev": "10930f8138f0462dbd744a91fc03a16fae0e046f"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "rev": "4c70ac059693669e5756e32a7a94b57ee1e99dc5"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "rev": "75d936c7af167cc93fac0d31237682fc2204591d"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "rev": "786b7acdca7eb4e9c76c5d1d5bd810e7e5c56334"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "rev": "ed9b316aabe389fec1ef43c3326ab48c7e59be42"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "rev": "2842b9871b04862f944c032e34052cb9448ccb71"
+      }
+    ]
+  },
+  "progressions": {
+    "repository": "anotb/collatz-density-local",
+    "revision": "13d5a77337e26bec24e11c0b70c441deddf3a15c",
+    "upstreamRoots": [
+      "Level.Descent.Density.Main",
+      "Level.Descent.Times.Bottom"
+    ],
+    "prefix": "R7Descent",
+    "modules": 142
+  },
+  "otherTargets": {
+    "CollatzDeltaOne.BitwiseVisits.Transfer": "Progression and growth bound with interval estimate explicit",
+    "CollatzDeltaOne.BitwiseVisits.Criterion": "Single progression revision for the criterion using basin_one and basin_pos",
+    "CollatzDeltaOne.BitwiseVisits.Spine.Core": "Mathlib with explicit interval and progression inputs",
+    "CollatzDeltaOne.BitwiseVisits.Route": "Mathlib with explicit projection and shell inputs"
+  },
+  "excluded": [
+    "IntervalChallenge",
+    "upstream witness regeneration",
+    "binary dependencies"
+  ]
+}
