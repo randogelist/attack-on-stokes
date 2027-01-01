@@ -45,29 +45,29 @@ private theorem credit_le {t a : ℕ} (ht : ¬ (2 : ℕ) ^ t ∣ a) (d : ℤ) :
   | succ t ih =>
     rw [holdCredit]
     by_cases ha : a % 2 = 0
-    · rw [ite_eq_left ha]
+    · rw [if_pos ha]
       split
       · exact Nat.succ_le_succ (ih (half_bound ha ht) _)
       · exact Nat.zero_le _
-    · rw [ite_eq_right ha]
+    · rw [if_neg ha]
       omega
 
 private theorem credit_odd {t a : ℕ} (ht : ¬ (2 : ℕ) ^ t ∣ a) (ha : a % 2 = 0)
     {d : ℤ} (hd : d % 2 = 1) : holdCredit t a d = 0 := by
   cases t with
   | zero => exact False.elim (ht (by simp))
-  | succ t => rw [holdCredit, ite_eq_left ha, ite_eq_right (by omega : d % 2 ≠ 0)]
+  | succ t => rw [holdCredit, if_pos ha, if_neg (by omega : d % 2 ≠ 0)]
 
 private theorem credit_stop {t a : ℕ} (ha : a % 2 ≠ 0) (d : ℤ) :
     holdCredit t a d = 1 := by
   cases t with
   | zero => rfl
-  | succ t => rw [holdCredit, ite_eq_right ha]
+  | succ t => rw [holdCredit, if_neg ha]
 
 private theorem credit_step {t a : ℕ} (ha : a % 2 = 0)
     {d : ℤ} (hd : d % 2 = 0) :
     holdCredit (t + 1) a d = holdCredit t (a / 2) (d / 2) + 1 := by
-  rw [holdCredit, ite_eq_left ha, ite_eq_left hd]
+  rw [holdCredit, if_pos ha, if_pos hd]
 
 private theorem split_credit {t a : ℕ} (ht : ¬ (2 : ℕ) ^ t ∣ a) (ha : a % 2 = 0)
     {d u w : ℤ} (hu : 2 * u = d) (hw : 2 * w = 3 * d - (a : ℤ)) :

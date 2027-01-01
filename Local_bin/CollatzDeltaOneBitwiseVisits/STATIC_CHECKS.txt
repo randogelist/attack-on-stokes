@@ -7,6 +7,7 @@ Lean sources 180 including 19 local AP modules
 centerQuote 2097144939978432975608869 strict integer comparisons passed
 ordinaryQuote 1048572469989216487804434 strict integer comparisons passed
 fastQuote 7268150511858032750856533 strict integer comparisons passed
+Lean 4.33 compatibility checks: 66 Foundation paths and 8 conditional rules
 Lean 4.33.0 source pins 5 registered proof modules 13185
 Transfer modules 9 + 19 AP + 62 project imports
 Window rate, inverse-square factor, strip, gate and shared pins passed

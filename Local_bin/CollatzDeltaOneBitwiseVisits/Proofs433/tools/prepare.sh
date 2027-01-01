@@ -27,19 +27,50 @@ if [[ $mode == stage ]]; then
   rev=$4
   [[ $rev =~ ^[0-9a-f]{40}$ && -d $repo/.git ]] || die "Expected a locked checkout of $key"
   [[ $(git -C "$repo" rev-parse --verify HEAD) == "$rev" ]] || die "Revision mismatch for $key"
-  [[ -z $(git -C "$repo" status --porcelain --untracked-files=no) ]] || die "Modified tracked files in $key"
+  changes=$(git -C "$repo" status --porcelain --untracked-files=no) || die "Cannot inspect $key"
+  [[ -z $changes ]] || die "Modified tracked files in $key"
   [[ ! -e $src && ! -L $src ]] || die "Source directory already exists: $src"
   mkdir -p "$root"
   work=$(mktemp -d "$root/.source.XXXXXXXX")
   trap 'rm -rf -- "$work"' EXIT
   # Use only the Git file list. Never edit the original source or share its .lake directory.
-  git -C "$repo" ls-files -z -- '*.lean' witness/power.c witness/survival.cpp >"$work/.files"
+  git -C "$repo" ls-files -z -- '*.lean' witness/power.c witness/survival.cpp \
+    ':(exclude)lakefile.lean' ':(exclude)IntervalChallenge.lean' >"$work/.files"
+  [[ -s $work/.files ]] || die "No inputs for $key"
   while IFS= read -r -d '' name; do
-    case "$name" in lakefile.lean|IntervalChallenge.lean) continue ;; esac
     [[ -f $repo/$name && ! -L $repo/$name ]] || die "Unexpected input file $name"
-    if [[ $name == */* ]]; then mkdir -p "$work/${name%/*}"; fi
-    ln -- "$repo/$name" "$work/$name"
   done <"$work/.files"
+  # Stage in batches. All adapted files are written to fresh files and renamed.
+  (
+    cd "$repo"
+    if [[ $(stat -c %d .) == $(stat -c %d "$work") && -O . ]]; then
+      xargs -0 -r cp --parents --link -t "$work" -- <"$work/.files"
+    else
+      xargs -0 -r cp --parents --reflink=auto -t "$work" -- <"$work/.files"
+    fi
+  )
+  if [[ $key == CollatzFoundation ]]; then
+    bash "$tools/foundation.sh" "$work" "$rev"
+  fi
+  # The same eight names occur in other imported proofs. Replace the
+  # hardlink with a private file whenever an exact identifier changes.
+  ids="$work/.conditional-inputs"
+  grep -rlZF --include='*.lean' -e 'ite_eq_left' -e 'ite_eq_right' -- "$work" >"$ids" ||
+    [[ $? -eq 1 ]] || die 'Cannot inspect staged conditional lemmas'
+  count=0
+  while IFS= read -r -d '' file; do
+    [[ -f $file && ! -L $file && ! -e $file.tmp433 ]] || die 'Unexpected staged file'
+    sed -f "$tools/conditionals.sed" "$file" >"$file.tmp433"
+    if cmp -s -- "$file" "$file.tmp433"; then
+      rm -- "$file.tmp433"
+    else
+      [[ $? -eq 1 && -s $file.tmp433 ]] || die 'Conditional translation failed'
+      mv -T -- "$file.tmp433" "$file"
+      count=$((count+1))
+    fi
+  done <"$ids"
+  rm -- "$ids"
+  printf 'Adapted conditional names in %d %s modules\n' "$count" "$key"
   printf '%s\n' "$rev" >"$work/.source-ready"
   mv -Tn -- "$work" "$src"
   [[ ! -d $work && -f $src/.source-ready ]] || die 'Failed to stage sources'

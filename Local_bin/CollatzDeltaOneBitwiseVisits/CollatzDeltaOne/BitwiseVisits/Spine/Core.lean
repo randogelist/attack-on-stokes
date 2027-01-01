@@ -27,7 +27,7 @@ theorem fast_liminf {K : ℕ} (hk : 9 ≤ K) (h : IntervalBound K) :
     apply (div_le_iff₀ (Nat.cast_pos.mpr hn : (0 : ℝ) < n)).mpr
     rw [one_mul]
     exact_mod_cast hc
-  refine le_liminf_of_le hb.isCobounded_flip ?_
+  refine le_liminf_of_le hb.isCoboundedUnder_flip ?_
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with n hn
   have hK : 0 < (K : ℝ) := Nat.cast_pos.mpr (by omega)
   have hn' : 0 < (n : ℝ) := Nat.cast_pos.mpr hn

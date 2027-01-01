@@ -47,13 +47,13 @@ private theorem fee_suffices {k : ℕ} (hk : 0 < k) :
 theorem holding : Holding hld := by
   constructor
   · intro k hk d
-    rw [hld, ite_eq_right hk.ne']
+    rw [hld, if_neg hk.ne']
     exact credit_le (fee_suffices hk) d
   · intro k hk d hd
-    rw [hld, ite_eq_right hk.ne']
+    rw [hld, if_neg hk.ne']
     exact credit_odd (fee_suffices hk) (coeff_even k) hd
   · intro k hk d u w hu hw
-    simp only [hld, ite_eq_right hk.ne']
+    simp only [hld, if_neg hk.ne']
     apply split_credit (fee_suffices hk) (coeff_even k) hu
     have hpos : 1 ≤ (3 : ℕ) ^ k := one_le_pow₀ (by norm_num)
     rw [Nat.cast_sub hpos, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one]

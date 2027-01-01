@@ -1,7 +1,7 @@
 {
   "target": "CollatzDeltaOne.BitwiseVisits.main",
   "branch": "main",
-  "revision": 3,
+  "revision": 4,
   "stage": "CI preparation",
   "native_evidence": "UNCOMPILED",
   "toolchain": "leanprover/lean4:v4.33.0",

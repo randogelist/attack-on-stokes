@@ -67,7 +67,7 @@ private theorem down_ordered {M : ℕ} {f : ℕ → ℝ} (hf : Curve M f)
       omega
     have he : clock (adv 0 p) (adv 0 q) + clock (adv 1 p) (adv 1 q) + 2 =
         2 * clock p q := by
-      simp only [clock,ite_eq_left hl,ite_eq_left hr,ite_eq_left h.le,hz,ho]
+      simp only [clock,if_pos hl,if_pos hr,if_pos h.le,hz,ho]
       exact Linear.credits holding hjp hj hc
     have he' : (clock (adv 0 p) (adv 0 q) : ℝ) + clock (adv 1 p) (adv 1 q) + 2 =
         2 * (clock p q:ℝ) := by exact_mod_cast he

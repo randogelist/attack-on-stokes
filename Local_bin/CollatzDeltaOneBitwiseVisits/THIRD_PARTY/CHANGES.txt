@@ -19,3 +19,12 @@ Dependencies.json, with the original proof sources read from those
 checkouts. The generator interface is implemented separately. Prices.cpp
 is an adaptation of the CollatzPairs integer decoding algorithm.
 See Interval433-NOTICE.txt and LICENSE.txt.
+
+r4 uses if_pos and if_neg in BitwiseAP for the Lean 4.33.0 conditionals.
+The compatibility rules in Proofs433/tools (foundation.sh, backport.awk,
+conditionals.sed and BV433PrefixFree.lean) are adapted from
+Local_bin/CollatzJointCharges433/Proofs433/tools at attack-on-stokes
+1e7ecfc07e86a4caaae2292b45ae52c4e31c56dc. The local prefix-free module is
+named BV433PrefixFree. It reproduces the cited Mathlib predicate, with
+its original license header. All edits to the locked third-party Lean
+sources are applied only in private staging. The root lock is unchanged.

@@ -39,11 +39,13 @@ private def prepareSource (toolDir : FilePath) (key : Lean.Name) :
         args := #["tools/prepare.sh", "stage", entry.dirName, source.toString, rev]
         cwd := some toolDir
       }
+    if (← IO.FS.readFile stamp) != (rev ++ "\n") then
+      error s!"staged revision differs from the root lock: {key}"
     return stamp
 
 private def proposals (toolDir : FilePath) (key : String) (dep : Job FilePath) :
     FetchM (Job FilePath) := do
-  dep.mapM fun _ => do
+  dep.mapM fun sourceStamp => do
     let stamp := toolDir / ".lake" / "sources" / key / ".lake" / "build" / "tables" / ".ready433"
     buildFileUnlessUpToDate' stamp do
       proc {
@@ -51,6 +53,8 @@ private def proposals (toolDir : FilePath) (key : String) (dep : Job FilePath) :
         args := #["tools/prepare.sh", "tables", key]
         cwd := some toolDir
       }
+    if (← IO.FS.readFile stamp) != (← IO.FS.readFile sourceStamp) then
+      error s!"integer proposals do not match the source revision: {key}"
     return stamp
 
 target foundationSources pkg : FilePath :=
@@ -83,6 +87,10 @@ private def moduleNames (names : String) : Array Lean.Name :=
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 8000000
+
+lean_lib BV433PrefixFree where
+  srcDir := "tools"
+  roots := #[`BV433PrefixFree]
 
 lean_lib BVFoundation where
   srcDir := ".lake/sources/CollatzFoundation"

@@ -1,4 +1,4 @@
-CollatzDeltaOne.BitwiseVisits   •   Lean 4.33.0   •   r3
+CollatzDeltaOne.BitwiseVisits   •   Lean 4.33.0   •   r4
 
 Primary target
   +CollatzDeltaOne.BitwiseVisits.main:leanArts
@@ -13,6 +13,19 @@ corollary still requires CenteredLaw. There is no density-one claim.
 The root and Native433 both use the same local NativeMathlib433 library,
 selected by the source commit. This configuration supersedes the earlier
 PreLean text for build and dependency instructions.
+
+Revision 4
+
+Both r3 jobs were cancelled before a normal build. A cache probe can
+report a missing IntervalSolution while source staging is still pending.
+Read the native build phase and its exit code before drawing conclusions.
+
+The shared progression sources use Lean 4.33 conditional lemmas. The
+interval adapter applies the project's guarded changes to 66 Foundation
+files and translates conditional names in the staged proof sources. It
+imports a local copy of the prefix-free predicate and checks each source
+and proposal marker against the locked revision before use. The original
+Git checkouts stay unchanged. See THIRD_PARTY/CHANGES.txt for provenance.
 
 Progression argument
 

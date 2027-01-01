@@ -1,4 +1,4 @@
-/* BitwiseVisits r3. Static source and exact integer checks. No compiler calls. */
+/* BitwiseVisits r4. Static source and exact integer checks. No compiler calls. */
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {strict as assert} from 'node:assert'
@@ -149,6 +149,27 @@ assert(names.includes('IntervalSolution') && !names.includes('IntervalChallenge'
 for(const p of expected) assert(port.includes('prepareSource pkg.dir '+String.fromCharCode(96)+p.name))
 const tool=read('Proofs433/tools/prepare.sh')
 assert(!/\b(?:python3?|sha256sum|openssl)\b/i.test(port+'\n'+tool))
+assert.equal(b.revision,4)
+assert.equal(core.toolchain,b.toolchain)
+const rules=read('Proofs433/tools/conditionals.sed')
+const replacements=[...rules.matchAll(/^s\/\\<([a-z_]+)\\>\/([a-z_]+)\/g$/gm)]
+assert.equal(replacements.length,8)
+for(const name of graph(b.target)) {
+  if(!files.has(name)) continue
+  for(const [,old] of replacements)
+    assert(!new RegExp('\\b'+old+'\\b').test(files.get(name)),name+' uses '+old)
+}
+const adjust=read('Proofs433/tools/foundation.sh')
+const paths=adjust.split("<<'FILES'\n")[1].split('\nFILES\n')[0].split('\n')
+assert.equal(paths.length,66)
+assert.equal(new Set(paths).size,66)
+assert(adjust.includes(expected.find(x=>x.name==='CollatzFoundation').rev))
+for(const path of paths) assert(names.includes(path.slice(0,-5).replaceAll('/','.')),path)
+assert(tool.includes('tools/foundation.sh') && tool.includes('tools/conditionals.sed'))
+assert(port.includes('lean_lib BV433PrefixFree where'))
+assert(read('Proofs433/tools/backport.awk').includes('BV433PrefixFree'))
+assert(read('Proofs433/tools/BV433PrefixFree.lean').includes('def IsPrefixFree'))
+console.log('Lean 4.33 compatibility checks:',paths.length,'Foundation paths and',replacements.length,'conditional rules')
 for(const [label,n] of [['PlusD',168],['WideD',120]])
   assert.equal(names.filter(s=>new RegExp('^'+label+'[0-9]{4}$').test(s)).length,n)
 console.log('Lean 4.33.0 source pins',expected.length,'registered proof modules',names.length)

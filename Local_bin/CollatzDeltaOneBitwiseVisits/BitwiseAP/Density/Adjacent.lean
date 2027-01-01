@@ -41,10 +41,10 @@ private theorem lift_read (p : Pt) (b u : ℕ) :
   rw [he]
   rcases (show lift p b % 2 = 0 ∨ lift p b % 2 = 1 by omega) with h0|h1
   · rw [h0, pow_zero, one_mul, add_zero] at hy
-    rw [ite_eq_left h0]
+    rw [if_pos h0]
     omega
   · rw [h1,pow_one] at hy
-    rw [ite_eq_right (by omega)]
+    rw [if_neg (by omega)]
     omega
 
 variable {F : ℕ → Prop} {k r c : ℕ}
