@@ -1,12 +1,13 @@
-main local modules 102 external import roots 24
-Transfer local modules 100 external import roots 23
+main local modules 30 external import roots 7
+Transfer local modules 28 external import roots 6
 Spine.Core local modules 7 external import roots 1
-Criterion local modules 150 external import roots 34
+Criterion local modules 169 external import roots 35
 Route local modules 8 external import roots 1
-Lean sources 19 project + 142 upstream
+Lean sources 180 including 19 local AP modules
 centerQuote 2097144939978432975608869 strict integer comparisons passed
 ordinaryQuote 1048572469989216487804434 strict integer comparisons passed
 fastQuote 7268150511858032750856533 strict integer comparisons passed
-Full manifest pins 14 including CollatzInterval. Native433 shared modules 7
+Lean 4.33.0 source pins 5 registered proof modules 13185
+Transfer modules 9 + 19 AP + 62 project imports
 Window rate, inverse-square factor, strip, gate and shared pins passed
 Static checks only. No Lean elaboration or verification.

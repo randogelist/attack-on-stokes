@@ -11,3 +11,11 @@ The first 91 files come from the progression subset in the StrongestBound
 r7 source overlay. The other 51 add the dependencies of Times.Bottom
 from the same revision, with the same import-prefix change. These
 additional modules support the optional Criterion target.
+
+r3 keeps those files for the optional Criterion target. The progression
+proof now uses the extraction described in BitwiseAP.txt. Proofs433
+registers source module names from the five pinned repositories in
+Dependencies.json, with the original proof sources read from those
+checkouts. The generator interface is implemented separately. Prices.cpp
+is an adaptation of the CollatzPairs integer decoding algorithm.
+See Interval433-NOTICE.txt and LICENSE.txt.

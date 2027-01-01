@@ -1,4 +1,4 @@
-/* BitwiseVisits r2. Static source and exact integer checks. No compiler calls. */
+/* BitwiseVisits r3. Static source and exact integer checks. No compiler calls. */
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {strict as assert} from 'node:assert'
@@ -20,11 +20,12 @@ function visit(p){
 }
 visit('CollatzDeltaOne')
 visit('R7Descent')
+visit('BitwiseAP')
 const base='CollatzDeltaOne.BitwiseVisits.'
 const deps=new Map()
 for(const [n,s] of files){
   const imports=[...s.matchAll(/^(?:public |private )?import (?:all )?([^\s]+)/gm)].map(m=>m[1])
-  for(const x of imports) assert(files.has(x)||/^(Mathlib\b|Level\.(Five|FixedTime)\.|CollatzPosDens\.|IntervalSolution$)/.test(x),n+' -> '+x)
+  for(const x of imports) assert(files.has(x)||/^(Mathlib\b|Level\.(Five|FixedTime)\.|CollatzPosDens\.|CollatzDeltaOne\.Prefix$|IntervalSolution$)/.test(x),n+' -> '+x)
   deps.set(n,imports)
   if(n.startsWith(base)){
     const stack=[], pairs={'(':')','{':'}','[':']','⟨':'⟩'}
@@ -53,9 +54,16 @@ for(const target of targets){
   if(['Spine.Core','Route'].includes(target))assert.deepEqual(ext,['Mathlib'])
   console.log(target, 'local modules',g.size-ext.length, 'external import roots',ext.length)
 }
-const lean=[...files].filter(([n])=>n.startsWith(base))
-console.log('Lean sources',lean.length,'project +',files.size-lean.length,'upstream')
-assert.equal(files.size-lean.length,142)
+const sources=[...files.keys()]
+const countPrefix=prefix=>sources.filter(n=>n.startsWith(prefix)).length
+assert.equal(countPrefix('R7Descent.'),142)
+assert.equal(countPrefix('BitwiseAP.'),19)
+assert.equal(countPrefix(base),19)
+assert(graph(base+'Transfer').has('CollatzDeltaOne.Prefix'))
+assert(![...graph(base+'main')].some(n=>n.startsWith('R7Descent.')))
+assert(files.get(base+'main').includes('theorem main :\n    ∃ δ'))
+assert(files.get(base+'main').includes('exact transfer interval_bound'))
+console.log('Lean sources',files.size,'including 19 local AP modules')
 const get=x=>files.get(base+'Spine.'+x)
 const p=get('Payment'),w=get('Window'),l=get('Numbers')
 function product(name){
@@ -98,22 +106,23 @@ const direct=read('lakefile.toml').split('[[lean_lib]]')[0].split('[[require]]')
 const expected=[...b.interval.dependencies,{
   name:b.interval.package,rev:b.interval.revision,url:'https://github.com/'+b.interval.repository+'.git'
 }]
-assert.equal(a.packages.length,expected.length)
+assert.equal(a.packages.length,expected.length+2)
 assert.equal(direct.length,a.packages.filter(v=>!v.inherited).length)
 for(const dep of expected){
   const pkg=a.packages.find(v=>v.name===dep.name)
   assert(pkg && pkg.type==='git' && pkg.rev===dep.rev && pkg.url===dep.url,dep.name)
-  if(!pkg.inherited) assert(direct.some(block=>[
-    'name = "'+pkg.name+'"','git = "'+pkg.url+'"','rev = "'+pkg.rev+'"'
-  ].every(line=>block.split('\n').includes(line))),dep.name)
+  assert(pkg.inherited && pkg.rev===pkg.inputRev,dep.name)
 }
-const interval=a.packages.find(v=>v.name==='CollatzInterval')
-assert(!interval.inherited && interval.configFile==='lakefile.lean')
-assert.equal(a.packages.find(v=>v.name==='mathlib').rev,b.mathlib)
+for(const p of a.packages.filter(v=>!v.inherited)) {
+  assert.equal(p.type,'path')
+  assert(direct.some(x=>x.includes('name = "'+p.name+'"') && x.includes('path = "'+p.dir+'"')))
+}
+assert.equal(a.packages.find(v=>v.name===b.mathlib.name).dir,b.mathlib.path)
+assert.equal(b.toolchain,'leanprover/lean4:v4.33.0')
 assert.equal(read('lean-toolchain').trim(),b.toolchain)
 assert(graph(b.target).has(b.interval.module))
 const core=b.intermediate
-assert.equal(core.target,base+'Spine.Core')
+assert.equal(core.target,base+'Transfer')
 assert(graph(b.target).has(core.target))
 const config=read(core.package+'/lakefile.toml')
 const lock=JSON.parse(read(core.package+'/lake-manifest.json'))
@@ -125,9 +134,24 @@ assert.equal(native.name,core.dependency)
 assert.equal(native.dir,'../../../LeanCutout/NativeMathlib/Mathlib433')
 assert(config.includes('name = "'+native.name+'"') && config.includes('path = "'+native.dir+'"'))
 assert(config.includes('srcDir = ".."') && config.includes('roots = []'))
-const globs=JSON.parse(config.split('globs = ')[1])
-const modules=[...graph(core.target)].filter(n=>files.has(n))
+const globs=JSON.parse(config.split('globs = ')[1].split('[[lean_lib]]')[0])
+const modules=[...graph(core.target)].filter(n=>n.startsWith(base))
 assert.deepEqual(globs.sort(),modules.sort())
-console.log('Full manifest pins',expected.length,'including CollatzInterval. Native433 shared modules',modules.length)
+const projectGlobs=s=>JSON.parse(s.split('globs = ').at(-1))
+assert.deepEqual(projectGlobs(config),projectGlobs(read('lakefile.toml')))
+assert.equal(projectGlobs(config).length,62)
+assert(projectGlobs(config).includes('CollatzDeltaOne.Prefix'))
+const port=read('Proofs433/lakefile.lean')
+const names=[...port.matchAll(/moduleNames "([^"]+)"/g)].flatMap(m=>m[1].split(' '))
+assert.equal(names.length,13185)
+assert.equal(new Set(names).size,names.length)
+assert(names.includes('IntervalSolution') && !names.includes('IntervalChallenge'))
+for(const p of expected) assert(port.includes('prepareSource pkg.dir '+String.fromCharCode(96)+p.name))
+const tool=read('Proofs433/tools/prepare.sh')
+assert(!/\b(?:python3?|sha256sum|openssl)\b/i.test(port+'\n'+tool))
+for(const [label,n] of [['PlusD',168],['WideD',120]])
+  assert.equal(names.filter(s=>new RegExp('^'+label+'[0-9]{4}$').test(s)).length,n)
+console.log('Lean 4.33.0 source pins',expected.length,'registered proof modules',names.length)
+console.log('Transfer modules',modules.length,'+ 19 AP + 62 project imports')
 console.log('Window rate, inverse-square factor, strip, gate and shared pins passed')
 console.log('Static checks only. No Lean elaboration or verification.')

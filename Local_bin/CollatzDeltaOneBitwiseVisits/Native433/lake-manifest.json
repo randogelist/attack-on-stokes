@@ -12,7 +12,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "BitwiseVisitsCore433",
+  "name": "BitwiseVisitsTransfer433",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }

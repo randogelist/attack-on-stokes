@@ -1,0 +1,20 @@
+BitwiseAP is a selection of Rahil Banthia's Coupling and Density proofs,
+adapted from the Level/Descent directory at
+https://github.com/anotb/collatz-density-local/tree/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent
+Copyright 2026 Rahil Banthia. Distributed under Apache License 2.0.
+See LICENSE.txt and NOTICE.txt in this directory.
+
+Changes for the Lean 4.33 source port
+
+Modules and declarations are under BitwiseAP to keep them distinct from
+the complete upstream formalization. Unused lemmas concerning large sets,
+clock histories, numerical budgets and the first-hit interval have been
+omitted. The fair coupling argument uses only the one-particle formulas
+and two-particle estimates. The elementary shortcut in Coupling.Particles
+implements the same formula as the original tmap. Density.Adjacent uses it
+directly in the original definition of eventual stability.
+
+The passage to all progressions in Spine.Progressions adapts the argument
+from Density.Limit and Density.Main. The ordinary density input now
+comes from the local CollatzDeltaOne.prefix_limit theorem. No fixed-time
+estimates from CollatzFoundation are used in this argument.

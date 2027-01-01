@@ -1,0 +1,54 @@
+Counting fast Collatz trajectories in an open interval
+Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
+
+This work uses Kenny Lau's explicit positive density theorem and the
+formalization by Axiom Math (copyright 2026 Axiom Math, Apache-2.0).
+The upstream development is included in the Foundation package.
+https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
+
+The earlier local count and credits for the adapted Lean libraries are at
+https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
+This line of work begins with Lech Mazur on logarithmic-time convergence.
+The earlier work credits Cinna Davis for the multistep seed construction.
+The sources state the contributions of the upstream authors. No
+endorsement is implied. Lean and Mathlib retain their own licenses.
+
+
+Counting fast Collatz trajectories in an open interval
+Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
+
+This work uses Kenny Lau's explicit positive density theorem and the
+formalization by Axiom Math (copyright 2026 Axiom Math, Apache-2.0).
+The upstream development is included in the Foundation package.
+https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
+
+The directory CollatzPosDens contains 1,039 unmodified Lean files by
+Axiom Math. Its Apache-2.0 license is in attribution/CollatzPositiveDensity.
+The Git blob hashes are recorded in provenance/upstream-files.json.
+Three large numeral lists in Level/Five have been rewrapped. The
+spacing changes preserve the declarations and their values.
+
+The earlier local count and credits for the adapted Lean libraries are at
+https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
+This line of work begins with Lech Mazur on logarithmic-time convergence.
+The earlier work credits Cinna Davis for the multistep seed construction.
+The sources state the contributions of the upstream authors. No
+endorsement is implied. Lean and Mathlib retain their own licenses.
+
+
+Counting fast Collatz trajectories in an open interval
+Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
+
+This work uses Kenny Lau's explicit positive density theorem and the
+formalization by Axiom Math (copyright 2026 Axiom Math, Apache-2.0).
+The upstream development is included in the Foundation package.
+https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
+
+The earlier local count and credits for the adapted Lean libraries are at
+https://github.com/anotb/collatz-density-local/tree/11411b546e6fe269463730e0ff381ae435297b89
+This line of work begins with Lech Mazur on logarithmic-time convergence.
+The sources state the contributions of the upstream authors. No
+endorsement is implied. Lean and Mathlib retain their own licenses.
+
+The paper in paper/ is also available under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
