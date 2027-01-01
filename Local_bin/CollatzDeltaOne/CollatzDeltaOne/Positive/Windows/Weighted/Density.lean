@@ -1,0 +1,239 @@
+import CollatzDeltaOne.Positive.Windows.Weighted.Step
+
+/-!
+Average over a complete initial period, lifting each unit into the inverse
+orbit. Short prefixes keep their initial averages. Longer prefixes are
+bounded by the largest preceding average, and we telescope from that time.
+-/
+noncomputable section
+namespace CollatzDeltaOne.Positive.Windows.Weighted
+open CollatzDeltaOne.Positive.Effective
+open Finset Filter Topology CollatzUniformPrefixBound
+open scoped Classical Real
+set_option autoImplicit false
+set_option maxHeartbeats 9600000
+set_option maxRecDepth 8192
+set_option exponentiation.threshold 4000
+
+def rank : ℕ := 61 * D
+def bound : ℝ := 2127344 / 1000000 * floorAt rank
+
+private theorem legal_upper {m T : ℕ} (hm : m ≤ T) (w : Word m) :
+    (∑ y ∈ range (3^T), if Legal y w then (3:ℝ)^wt w / 2^m else 0) ≤
+      (3:ℝ)^T / 2^m := by
+  let S := (range (3^T)).filter fun y => Legal y w
+  let f (y : ℕ) := y / 3^wt w
+  have hw : wt w ≤ T := (wt_le w).trans hm
+  have hi : Set.InjOn f (↑S : Set ℕ) := by
+    intro x hx y hy he
+    change x / 3^wt w = y / 3^wt w at he
+    have hu : 2^m*x ≡ offset w [MOD 3^wt w] := (mem_filter.mp (show x ∈ S from hx)).2
+    have hv : 2^m*y ≡ offset w [MOD 3^wt w] := (mem_filter.mp (show y ∈ S from hy)).2
+    have hc : Nat.Coprime (3^wt w) (2^m) :=
+      ((show Nat.Coprime 3 2 by decide).pow_left _).pow_right _
+    have hr : x % 3^wt w = y % 3^wt w :=
+      Nat.ModEq.cancel_left_of_coprime hc.gcd_eq_one (hu.trans hv.symm)
+    calc
+      _ = x % 3^wt w + 3^wt w * (x / 3^wt w) := (Nat.mod_add_div _ _).symm
+      _ = y % 3^wt w + 3^wt w * (y / 3^wt w) := by rw [he, hr]
+      _ = _ := Nat.mod_add_div _ _
+  have hs : S.image f ⊆ range (3^(T-wt w)) := by
+    intro q hq
+    obtain ⟨y,hy,rfl⟩ := mem_image.mp hq
+    apply mem_range.mpr
+    unfold f
+    rw [Nat.div_lt_iff_lt_mul (by positivity), ← pow_add, Nat.sub_add_cancel hw]
+    exact mem_range.mp (mem_filter.mp hy).1
+  have hcard := card_le_card hs
+  rw [card_image_of_injOn hi, card_range] at hcard
+  have hc : (S.card:ℝ) ≤ (3:ℝ)^(T-wt w) := by exact_mod_cast hcard
+  rw [← sum_filter, sum_const, nsmul_eq_mul]
+  calc
+    _ ≤ (3:ℝ)^(T-wt w) * (3^wt w / 2^m) := mul_le_mul_of_nonneg_right hc (by positivity)
+    _ = _ := by rw [← mul_div_assoc, ← pow_add, Nat.sub_add_cancel hw]
+
+private theorem mass_upper {m T : ℕ} (hm : m ≤ T) :
+    (∑ y ∈ range (3^T), mass (good m) y) ≤ (3:ℝ)^T := by
+  have hc : (good m).card ≤ 2^m := by
+    refine (card_le_card (subset_univ (good m))).trans_eq ?_
+    simp [Word, Fintype.card_fun]
+  have hc' : ((good m).card:ℝ) ≤ 2^m := by exact_mod_cast hc
+  unfold mass
+  rw [sum_comm]
+  calc
+    _ ≤ ∑ _w ∈ good m, (3:ℝ)^T / 2^m := sum_le_sum (fun w _ => legal_upper hm w)
+    _ = ((good m).card:ℝ) * (3^T / 2^m) := by rw [sum_const, nsmul_eq_mul]
+    _ ≤ (2:ℝ)^m * (3^T / 2^m) := mul_le_mul_of_nonneg_right hc' (by positivity)
+    _ = _ := by field_simp
+
+private theorem short_mass {m x y : ℕ} (hm : m ≤ start) (h : x ≡ y [MOD 3^rank]) :
+    mass (good m) x = mass (good m) y := by
+  unfold mass
+  refine sum_congr rfl ?_
+  intro w hw
+  have hb : 5*wt w ≤ 3*m + 15 := good_bound (mem_filter.mp hw).2
+  have hq : wt w ≤ rank := by
+    unfold start D at hm
+    unfold rank D
+    omega
+  have hh := (h.of_dvd (pow_dvd_pow (3:ℕ) hq)).mul_left (2^m)
+  have he : Legal x w ↔ Legal y w :=
+    ⟨fun hx => hh.symm.trans hx, fun hy => hh.trans hy⟩
+  simp only [he]
+
+private def V (z : ℕ → ℕ) (t : ℕ) : ℝ :=
+  ∑ y ∈ range (3^start), value t (z y)
+
+private def M (z : ℕ → ℕ) (t : ℕ) : ℝ :=
+  ∑ y ∈ range (3^start), mass (good t) (z y)
+
+private theorem dominates (z : ℕ → ℕ) (t : ℕ) : M z t ≤ V z t :=
+  sum_le_sum fun y _ => value_lower _ _
+
+private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
+    {t : ℕ} (ht : t ≤ start) :
+    M z t = ∑ y ∈ range (3^start), mass (good t) y :=
+  sum_congr rfl fun y _ => short_mass ht (hz y)
+
+private theorem average_rate (z : ℕ → ℕ) {t : ℕ} (ht : start ≤ t) :
+    V z t ≤ V z (t+1) + K / ((t:ℝ)+1)^2 * (M z (t-t/100) + (3:ℝ)^start) := by
+  have hs := sum_le_sum (s := range (3^start)) (fun y _ => weighted_rate t (z y) ht)
+  rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
+    nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat] at hs
+  exact hs
+
+private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
+    K / ((t:ℝ)+1)^2 ≤ K / (t:ℝ) - K / ((t+1:ℕ):ℝ) := by
+  have hp : (0:ℝ) < t := by exact_mod_cast ht
+  rw [Nat.cast_succ]
+  calc
+    _ ≤ K / ((t:ℝ) * (t+1)) := by
+      apply div_le_div_of_nonneg_left hK (by positivity)
+      nlinarith
+    _ = _ := by field_simp <;> ring
+
+private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
+    {n : ℕ} (hn : start ≤ n) : (3:ℝ)^start * (3/10) ≤ V z n := by
+  have hv : (3:ℝ)^start * (1/2) ≤ V z start := by
+    apply le_trans _ (dominates z start)
+    rw [early hz le_rfl]
+    exact mass_total start
+  obtain ⟨r, hr, hmax⟩ := exists_max_image (Icc start n) (V z)
+    ⟨start, mem_Icc.mpr ⟨le_rfl, hn⟩⟩
+  obtain ⟨hr₁,hr₂⟩ := mem_Icc.mp hr
+  let S := V z r
+  have hs : (3:ℝ)^start * (1/2) ≤ S := hv.trans (hmax start (mem_Icc.mpr ⟨le_rfl, hn⟩))
+  have hs0 : 0 ≤ S := (show (0:ℝ) ≤ 3^start * (1/2) by positivity).trans hs
+  have hm (m : ℕ) (h : m ≤ n) : M z m ≤ 2*S := by
+    by_cases h' : m ≤ start
+    · rw [early hz h']
+      exact (mass_upper h').trans (by linarith only [hs])
+    · exact (dominates z m).trans ((hmax m (mem_Icc.mpr ⟨le_of_not_ge h', h⟩)).trans
+        (by change S ≤ 2*S; linarith only [hs0]))
+  have hK := K_nonneg
+  have hstart : 0 < start := by decide
+  have step (t : ℕ) (h₁ : r ≤ t) (h₂ : t ≤ n) :
+      V z t ≤ V z (t+1) + (K*(4*S)) / ((t:ℝ)+1)^2 := by
+    refine (average_rate z (hr₁.trans h₁)).trans (add_le_add le_rfl ?_)
+    have ha : M z (t-t/100) + (3:ℝ)^start ≤ 4*S := by
+      linarith only [hs, hm (t-t/100) ((Nat.sub_le _ _).trans h₂)]
+    exact (mul_le_mul_of_nonneg_left ha
+      (by positivity : 0 ≤ K / ((t:ℝ)+1)^2)).trans_eq (by ring)
+  have hp (t : ℕ) (ht : r ≤ t) (ht' : t ≤ n) :
+      S - (K*(4*S)) / (r:ℝ) ≤ V z t - (K*(4*S)) / (t:ℝ) := by
+    induction t, ht using Nat.le_induction with
+    | base => exact le_rfl
+    | succ t h ih =>
+      have htn := (Nat.le_succ t).trans ht'
+      have hpay := payment (show 0 ≤ K*(4*S) by positivity)
+        (hstart.trans_le (hr₁.trans h))
+      linarith only [ih htn, step t h htn, hpay]
+  have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (by positivity))
+  have hk : K / (r:ℝ) ≤ 1/10 :=
+    (div_le_div_of_nonneg_left hK (Nat.cast_pos.mpr hstart) (Nat.cast_le.mpr hr₁)).trans
+      reserve_bound
+  have hkr : K*(4*S)/(r:ℝ) ≤ (1/10)*(4*S) :=
+    (show K*(4*S)/(r:ℝ) = K/(r:ℝ)*(4*S) by ring).trans_le
+      (mul_le_mul_of_nonneg_right hk (by positivity))
+  linarith only [hs, hl, hkr]
+
+private theorem high {n : ℕ} (hn : start ≤ n) :
+    ∃ k : ℕ, k < 2*3^(rank-1) ∧ (265918/1000000:ℝ) ≤ value n (4*2^k) := by
+  have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^rank] ∧
+      (z % 3 = 0 ∨ ∃ k : ℕ, k < 2*3^(rank-1) ∧ z = 4*2^k) := by
+    by_cases hy : y % 3 = 0
+    · exact ⟨y, (show y ≡ y [MOD 3^rank] by rfl), Or.inl hy⟩
+    obtain ⟨k,hk,he⟩ := reach_bounded hy rank
+    exact ⟨4*2^k, he, Or.inr ⟨k,hk,rfl⟩⟩
+  choose z hz hu using hex
+  have hs := retained hz hn
+  by_contra! h
+  have hall (y : ℕ) : value n (z y) < 3/10 := by
+    rcases hu y with hy | ⟨k,hk,he⟩
+    · refine (value_upper _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
+      have hn' : 2 ≤ n := (show 2 ≤ start by decide).trans hn
+      have hp : (2:ℝ)^2 ≤ 2^n := pow_le_pow_right₀ (by norm_num) hn'
+      rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 10)]
+      linarith only [hp]
+    · rw [he]
+      exact (h k hk).trans (by norm_num)
+  have ht : V z n < ∑ _y ∈ range (3^start), (3/10:ℝ) :=
+    sum_lt_sum (fun y _ => (hall y).le)
+      ⟨0,mem_range.mpr (by positivity : 0 < (3:ℕ)^start),hall 0⟩
+  rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] at ht
+  exact (not_lt_of_ge hs) ht
+
+private theorem period_gain {k p : ℕ} (hk : k < p) :
+    4 * (2127344 / 1000000 * (1 / (16 * (2:ℝ)^p))) ≤
+      (265918 / 1000000) / (2:ℝ)^k := by
+  have hh : (2:ℝ)^(k+1) ≤ 2^p := pow_le_pow_right₀ (by norm_num) hk
+  rw [pow_succ] at hh
+  rw [← mul_assoc, ← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
+  linarith only [hh]
+
+theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ := by
+  obtain ⟨A,ha,_,_,hl⟩ := density_limit
+  rw [tendsto_nhds_unique hd hl, bound, floorAt, ← mul_div_assoc]
+  refine div_le_div_of_nonneg_right ?_ drift_pos.le
+  apply le_of_mul_le_mul_left _ (by norm_num : (0:ℝ) < 4)
+  apply Inverse.lower_of_frequent ha
+  intro ε he
+  refine frequently_atTop.2 ?_
+  intro N
+  let t := start + N
+  obtain ⟨k,hk,hv⟩ := high (show start ≤ t from Nat.le_add_right _ _)
+  refine ⟨k+t, (Nat.le_add_left N start).trans (Nat.le_add_left t k), ?_⟩
+  refine (sub_le_self _ he.le).trans ((period_gain hk).trans ?_)
+  rw [div_le_iff₀ (by positivity : 0 < (2:ℝ)^k), mul_comm (Inverse.weight _)]
+  exact hv.trans ((value_upper _ _).trans (mass_le_weight _ k))
+
+/-- Strict improvement over the previous adaptive bound. -/
+theorem gain : Adaptive.bound < bound :=
+  mul_lt_mul_of_pos_left
+    (CollatzDeltaOne.PrimeTransfer.Improved.floor_gain (r := rank) (s := Adaptive.rank) (by decide))
+    (by norm_num)
+
+theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
+  obtain ⟨δ,_,hu,hd⟩ := Adaptive.density
+  exact ⟨δ, lower hd, hu, hd⟩
+
+theorem digits_le : rank ≤ 2*10^25 := by decide
+
+/-- Natural density of the positive starts reaching 1 under the ordinary map.
+The count excludes the endpoint X+1. -/
+theorem natural_density :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^25)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,hd⟩ := density
+  have hf : floorAt rank ≤ bound := by
+    exact le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2127344/1000000)
+  exact Checked.decimal_of_digits 25 rank digits_le ⟨δ,hf.trans hl,hu,hd⟩
+
+#print axioms gain
+#print axioms density
+#print axioms natural_density
+
+end CollatzDeltaOne.Positive.Windows.Weighted
+end
