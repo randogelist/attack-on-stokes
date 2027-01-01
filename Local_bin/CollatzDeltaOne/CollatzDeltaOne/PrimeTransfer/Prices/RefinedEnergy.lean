@@ -586,13 +586,13 @@ def budget : ℝ := (8 + (41/20)*C/boost) / 2^64
 
 theorem weighted_free {m n y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y) (hn : 9*2^69 ≤ n) :
     cut m n y ≤ cut m (n+1) y + charge m y * (budget / (n:ℝ)^6) := by
-  have h := aggregate (L := 2^32) hb hy (by decide) (by omega : 100*2^32 ≤ n)
-    (by omega) (by
+  have h := aggregate (L := 2^32) hb hy (by decide) ((by decide : 100*2^32 ≤ 9*2^69).trans hn)
+    ((by decide : (2^32)^2 ≤ 9*2^69).trans hn) (by
       intro s i hs hfar
       rw [Nat.cast_pow, Nat.cast_ofNat] at hfar
       exact outer_tail hn hs hfar)
   rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) 32 2] at h
-  have hp : 0 < n := by omega
+  have hp : 0 < n := (by decide : 0 < 9*2^69).trans_le hn
   rw [add_comm (cut m (n+1) y), ← sub_le_iff_le_add, ← mul_div_assoc,
     le_div_iff₀ (by positivity), mul_comm _ ((n:ℝ)^6)]
   exact h
