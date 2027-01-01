@@ -1,5 +1,5 @@
 import CollatzDeltaOne.PrimeTransfer.Prices.Grid
-import CollatzDeltaOne.PrimeTransfer.Prices.Certified
+import CollatzDeltaOne.PrimeTransfer.Prices.Offers
 
 /-!
 Select the first four bids and then apply the finite last-stage
@@ -59,7 +59,7 @@ structure Route (g : Grid) (Y : Finset ℕ) where
   finish : ∀ k ≤ openingSteps, ∀ E, ready 4 k E →
     fraction 4 E ≤ g.limitAt 4 k →
     (2:ℝ)^(24 + scaleBits 4) / 3^(digits 4) ≤ g.limitAt 4 k →
-    ∃ B, X0 ≤ reject (B 0) ∧ Batch B (share 5) (g.allowance 4 k) ∧ Delivery Y B rate k
+    ∃ B, X0 ≤ reject (B 0) ∧ Batch B (share 5) (g.allowance 4 k) ∧ Offers Y B k
 
 namespace Route
 
@@ -87,7 +87,9 @@ theorem natural_density (source : Ridge Y) :
   obtain ⟨k,hk,E,hr,h⟩ := a.reach 4 le_rfl
   have hp := (fraction_nonneg 4 E).trans_lt h
   obtain ⟨B,h0,hb,hs⟩ := a.finish k hk E hr h.le (g.covers le_rfl hp)
-  exact from_last_stage source (g.finalStage hk hp h0 hb) hs
+  let last := g.finalStage hk hp h0 hb
+  have ht := terminal_steps last.zero last.one last.slack
+  exact from_last_stage source last (hs.delivery hk (by omega))
 
 #print axioms reach
 #print axioms natural_density

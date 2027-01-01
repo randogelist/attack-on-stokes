@@ -15,15 +15,18 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 50000
 
-structure Forecast (R : Finset ℕ) : Prop where
-  receivers : ∀ r ∈ R, 2^57 ≤ r ∧ hit r
-  separate : ∀ r ∈ R, ∀ s ∈ R, CollatzDensity.Predecessor s r → r = s
-  projected : ∀ r ∈ R, ∃ a : Transport, ∀ ε : ℝ, 0 < ε →
+def Projected (r : ℕ) : Prop :=
+  ∃ a : Transport, ∀ ε : ℝ, 0 < ε →
     ∀ᶠ N : ℕ in atTop, ∃ (S : Finset ℕ) (w : ℕ → ℝ),
       a.M 246 / a.gamma - a.loss - ε ≤ (3 * 2^65) * (∑ x ∈ S, w x) ∧
       ∀ x ∈ S, CollatzDensity.Predecessor r x ∧ x % 2 = 1 ∧
         (9/8 : ℝ) * r < w x * N ∧ w x * N ≤ (9/4 : ℝ) * r ∧
         ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧ (r : ℝ) = w x * x + θ
+
+structure Forecast (R : Finset ℕ) : Prop where
+  receivers : ∀ r ∈ R, 2^57 ≤ r ∧ hit r
+  separate : ∀ r ∈ R, ∀ s ∈ R, CollatzDensity.Predecessor s r → r = s
+  projected : ∀ r ∈ R, Projected r
 
 theorem Forecast.visits_input {R : Finset ℕ} (h : Forecast R) : VisitInput R := by
   refine ⟨h.receivers, h.separate, ?_⟩
