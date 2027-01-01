@@ -12,7 +12,7 @@ theorem tableBracketBound (K : ℕ) (hK : 0 < K) (i : Fin fastTable.length) :
   have hc := mul_le_mul_of_nonneg_left hf tableLoss_nonneg
   apply max_le_max le_rfl
   unfold tableBracket tableLoss at *
-  have hp : (P:ℝ) ≠ 0 := by positivity
+  have hp : (P:ℝ) ≠ 0 := by norm_num [P]
   have he : (342:ℝ)/10^6*((fastTable.get i).1/P) =
       342*((fastTable.get i).1:ℝ)/(1000000*P) := by
     field_simp [hp] <;> ring
