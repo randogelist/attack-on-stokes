@@ -1,0 +1,100 @@
+name = "FrozenTransfer433"
+version = "0.6.0"
+fixedToolchain = true
+defaultTargets = ["FrozenCheck433"]
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "BitwiseProofs433"
+path = "../../../CollatzDeltaOneBitwiseVisits/Proofs433"
+
+[[lean_lib]]
+name = "FrozenCheck433"
+srcDir = ".."
+roots = []
+globs = [
+  "CollatzDeltaOne.FrozenReduction.NativePrefix",
+  "CollatzDeltaOne.FrozenReduction.Spine.Transfer",
+  "CollatzDeltaOne.FrozenReduction.Spine.Progressions"
+]
+
+[[lean_lib]]
+name = "FrozenAP433"
+srcDir = "../../../CollatzDeltaOneBitwiseVisits"
+roots = []
+globs = [
+  "CollatzDeltaOne.BitwiseVisits.Spine.Base",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Inclusive",
+  "CollatzDeltaOne.BitwiseVisits.Spine.Progressions",
+  "BitwiseAP.+"
+]
+
+[lean_lib.leanOptions]
+maxHeartbeats = 2400000
+maxRecDepth = 8192
+
+[[lean_lib]]
+name = "FrozenR4Project433"
+srcDir = "../../../CollatzDeltaOne"
+roots = []
+globs = [
+  "CollatzDeltaOne.AveragedPrefixes.+",
+  "CollatzDeltaOne.Cylinder.+",
+  "CollatzDeltaOne.Fixed.+",
+  "CollatzDeltaOne.FixedCut.+",
+  "CollatzDeltaOne.FixedNaturalDensity.+",
+  "CollatzDeltaOne.GoodPaths.+",
+  "CollatzDeltaOne.JointCharges.+",
+  "CollatzDeltaOne.Monks.+",
+  "CollatzDeltaOne.OneCell.+",
+  "CollatzDeltaOne.Positive.+",
+  "CollatzDeltaOne.PotentialImprovement.+",
+  "CollatzDeltaOne.PrimeTransfer.+",
+  "CollatzDeltaOne.ShortCut.+",
+  "CollatzDeltaOne.ShortRank.+",
+  "CollatzDeltaOne.Single.+",
+  "CollatzDeltaOne.Spine.+",
+  "CollatzDeltaOne.StrongestBound.+",
+  "CollatzDeltaOne.Unconditional.+",
+  "CollatzDeltaOne.MassCriterion",
+  "CollatzDeltaOne.Prefix",
+  "CollatzDeltaOne.FrozenReduction.Prefix",
+  "CollatzDeltaOne.FrozenReduction.Unconditional.+",
+  "CollatzDeltaOne.FrozenReduction.Spine.ProjectDensity",
+  "CollatzDeltaOne.FrozenReduction.Spine.Counts",
+  "CollatzDeltaOne.FrozenReduction.Spine.Arithmetic",
+  "CollatzDeltaOne.FrozenReduction.Spine.Amplify",
+  "CollatzDeltaOne.FrozenReduction.Spine.Fast",
+  "CollatzPrefixCount.+",
+  "CollatzUniformPrefixBound.+",
+  "CollatzMonks.+",
+  "CollatzAP",
+  "CollatzDensity",
+  "DensityCounts",
+  "FrozenOrbitReduction",
+  "SaturationCore",
+  "LogMass",
+  "NaturalToLog",
+  "CollatzReciprocalSummability20",
+  "CollatzReciprocalSummability20Bridge"
+]
+
+[[lean_lib]]
+name = "AnnihilatorPNT"
+srcDir = "../../../../AnnihilatorPNT"
+roots = []
+globs = [
+  "AnnihilatorPNT.Spine.Dyadic",
+  "AnnihilatorPNT.Spine.Staircase",
+  "AnnihilatorPNT.Spine.Transfer",
+  "AnnihilatorPNT.Spine.Bernoulli",
+  "AnnihilatorPNT.Spine.Residues",
+  "AnnihilatorPNT.Spine.Primes",
+  "AnnihilatorPNT.Spine.Limits",
+  "AnnihilatorPNT.Spine.BernoulliPNT",
+]

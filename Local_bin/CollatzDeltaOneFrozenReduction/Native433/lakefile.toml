@@ -1,5 +1,5 @@
 name = "FrozenReduction433"
-version = "0.5.0"
+version = "0.6.0"
 fixedToolchain = true
 defaultTargets = ["FrozenMain433"]
 builtinLint = false
@@ -18,14 +18,10 @@ name = "FrozenMain433"
 roots = []
 globs = [
   "CollatzDeltaOne.FrozenReduction.main",
+  "CollatzDeltaOne.FrozenReduction.Spine.Discharged",
+  "CollatzDeltaOne.FrozenReduction.Spine.Transfer",
   "CollatzDeltaOne.FrozenReduction.Spine.Progressions"
 ]
-
-[[lean_lib]]
-name = "FrozenInterval433"
-srcDir = ".."
-roots = []
-globs = ["CollatzDeltaOne.FrozenReduction.Spine.Interval"]
 
 [[lean_lib]]
 name = "FrozenAP433"

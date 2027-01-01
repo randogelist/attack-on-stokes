@@ -1,0 +1,39 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../../../../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "BitwiseProofs433",
+      "dir": "../../../CollatzDeltaOneBitwiseVisits/Proofs433",
+      "manifestFile": null,
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "name": "CollatzInterval",
+      "scope": "",
+      "type": "git",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.lean",
+      "url": "https://github.com/anotb/collatz-density-local.git",
+      "subDir": null,
+      "rev": "4054f88bfe7775b873b2da95805eb8a397bfb1f9",
+      "inputRev": "4054f88bfe7775b873b2da95805eb8a397bfb1f9"
+    }
+  ],
+  "name": "FrozenTransfer433",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
