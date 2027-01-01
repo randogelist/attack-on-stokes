@@ -80,7 +80,8 @@ theorem node_bound {δ : ℝ} (hd : HasDensity δ) {y k : ℕ}
     (1/4:ℝ) / y ≤ δ * drift := by
   have hs : Tendsto share atTop (𝓝 δ) := by
     unfold HasDensity at hd
-    simpa only [share, hit, Prefix.count_eq_prefix] using hd
+    simp only [Prefix.count_eq_prefix] at hd
+    exact hd
   obtain ⟨A,ha,_,_,hl⟩ := density_limit
   have he : δ * drift = A :=
     ((div_eq_iff drift_pos.ne').mp (tendsto_nhds_unique hl hs)).symm

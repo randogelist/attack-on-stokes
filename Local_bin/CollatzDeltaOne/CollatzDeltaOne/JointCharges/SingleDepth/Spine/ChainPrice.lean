@@ -51,6 +51,7 @@ theorem cover (y : ℕ) (hy : y % 3 ≠ 0) :
     ∃ z, z ≡ y [MOD 3^Positive.Windows.ChainBound.estimate.rank] ∧
       ∃ k : ℕ, k < pathBudget ∧ CollatzAP.orbit k z = 4 := by
   rw [show Positive.Windows.ChainBound.estimate.rank = 2*priceS+1 by decide]
+  unfold pathBudget priceT priceQ
   exact unit_paths (s := priceS) (b := priceB) (d := priceD)
     (by decide) (by decide) (by decide) hy
 
@@ -69,6 +70,7 @@ private theorem price_saving (s d b : ℕ) (hb : 4 ≤ b) :
 theorem saving :
     8 * pathBudget ≤ 2 * 3^(Positive.Windows.ChainBound.rank-1) := by
   rw [show Positive.Windows.ChainBound.rank-1 = priceS+priceD+priceB+3 by decide]
+  unfold pathBudget priceT priceQ
   exact price_saving priceS priceD priceB (by decide)
 
 end CollatzDeltaOne.JointCharges.SingleDepth
