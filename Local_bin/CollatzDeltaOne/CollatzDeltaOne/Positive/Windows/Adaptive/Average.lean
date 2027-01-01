@@ -93,7 +93,6 @@ theorem average {h l g : ℕ} {M : ℝ}
   let c := fun k => ((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ)
   have hw : (∑ p ∈ S, w p) ≤ 4^l := by
     refine (sum_le_sum_of_subset_of_nonneg hS (fun p _ _ => Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*l) p).card)).trans_eq ?_
-    unfold w
     rw [total_card, pow_mul, show (2:ℝ)^2=4 by norm_num]
   have one (k : ℕ) : M * (∑ p ∈ S, w p * ‖block h (u p) (2*g) k‖) ≤
       4^l * (A + c k/1000) + 3*4^l*c k/(25/4) := by
