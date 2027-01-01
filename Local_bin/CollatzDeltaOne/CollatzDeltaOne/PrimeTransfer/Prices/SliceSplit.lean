@@ -1,4 +1,4 @@
-import CollatzDeltaOne.Positive.Windows.Weighted.Density
+import CollatzUniformPrefixBound.Spine.Layers
 
 /-!
 Split off a sparse exceptional subset of each slice before the
@@ -6,7 +6,6 @@ second moment estimate. Only its cardinality enters the first moment.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Windows.Refined.Split
-open CollatzDeltaOne.Positive.Effective
 open Finset CollatzUniformPrefixBound
 open scoped Classical Real
 set_option autoImplicit false

@@ -1,5 +1,6 @@
-import CollatzDeltaOne.PrimeTransfer.Prices.RefinedMoments
-import CollatzDeltaOne.Positive.Windows.Weighted.Density
+import CollatzDeltaOne.PrimeTransfer.Prices.SliceSplit
+import CollatzUniformPrefixBound.Spine.CarryAtom
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-!
 Clip the affine offsets in a fixed weight slice. The full first moment gives
@@ -327,6 +328,12 @@ theorem kept_le18 {n a b : ℕ} (hn : 10^19 ≤ n) (ha : a = n/5) (hab : a+b=n) 
   obtain ⟨l, k, hb, hk, hu, hs⟩ := lengths hn ha hab
   subst b
   exact clipped (by omega : 0 < n) hk hu hs j
+
+theorem kept_energy {n a b h : ℕ} (hn : 10^19 ≤ n) (ha : a = n/5) (hab : a+b=n)
+    (j : ℕ) (hD : (3:ℝ)^(h+1) ≤ (2:ℝ)^b / 2^20) :
+    (3:ℝ)^(h+1) * (∑ x, massAt (kept n b j) (pMap a b h) x ^ 2) ≤
+      ((1/340) * (2:ℝ)^b)^2 :=
+  Split.slice_energy (a := a) (j := j) _ (filter_subset _ _) (kept_le18 hn ha hab j) hD
 
 theorem kept_le {n a b : ℕ} (hn : 10^19 ≤ n) (ha : a = n/5) (hab : a+b=n) (j : ℕ) :
     (∑ w ∈ kept n b j, (offset w : ℝ)) ≤ (4:ℝ)^b / 2^16 :=
