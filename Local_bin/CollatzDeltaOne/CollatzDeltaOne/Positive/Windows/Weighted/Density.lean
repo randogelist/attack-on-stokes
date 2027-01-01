@@ -66,42 +66,6 @@ private theorem mass_upper {m T : ℕ} (hm : m ≤ T) :
     _ ≤ (2:ℝ)^m * (3^T / 2^m) := mul_le_mul_of_nonneg_right hc' (by positivity)
     _ = _ := by field_simp
 
-private theorem short_mass {m x y : ℕ} (hm : m ≤ start) (h : x ≡ y [MOD 3^rank]) :
-    mass (good m) x = mass (good m) y := by
-  unfold mass
-  refine sum_congr rfl ?_
-  intro w hw
-  have hb : 5*wt w ≤ 3*m + 15 := good_bound (mem_filter.mp hw).2
-  have hq : wt w ≤ rank := by
-    unfold start D at hm
-    unfold rank D
-    omega
-  have hh := (h.of_dvd (pow_dvd_pow (3:ℕ) hq)).mul_left (2^m)
-  have he : Legal x w ↔ Legal y w :=
-    ⟨fun hx => hh.symm.trans hx, fun hy => hh.trans hy⟩
-  simp only [he]
-
-private def V (z : ℕ → ℕ) (t : ℕ) : ℝ :=
-  ∑ y ∈ range (3^start), value t (z y)
-
-private def M (z : ℕ → ℕ) (t : ℕ) : ℝ :=
-  ∑ y ∈ range (3^start), mass (good t) (z y)
-
-private theorem dominates (z : ℕ → ℕ) (t : ℕ) : M z t ≤ V z t :=
-  sum_le_sum fun y _ => value_lower _ _
-
-private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
-    {t : ℕ} (ht : t ≤ start) :
-    M z t = ∑ y ∈ range (3^start), mass (good t) y :=
-  sum_congr rfl fun y _ => short_mass ht (hz y)
-
-private theorem average_rate (z : ℕ → ℕ) {t : ℕ} (ht : start ≤ t) :
-    V z t ≤ V z (t+1) + K / ((t:ℝ)+1)^2 * (M z (t-t/100) + (3:ℝ)^start) := by
-  have hs := sum_le_sum (s := range (3^start)) (fun y _ => weighted_rate t (z y) ht)
-  rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
-    nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat] at hs
-  exact hs
-
 private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
     K / ((t:ℝ)+1)^2 ≤ K / (t:ℝ) - K / ((t+1:ℕ):ℝ) := by
   have hp : (0:ℝ) < t := by exact_mod_cast ht
@@ -112,37 +76,92 @@ private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
       nlinarith
     _ = _ := by field_simp <;> ring
 
-private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
-    {n : ℕ} (hn : start ≤ n) : (3:ℝ)^start * (318/1000) ≤ V z n := by
-  have hv : (3:ℝ)^start * (1/2) ≤ V z start := by
-    apply le_trans _ (dominates z start)
-    rw [early hz le_rfl]
-    exact mass_total start
-  obtain ⟨r, hr, hmax⟩ := exists_max_image (Icc start n) (V z)
-    ⟨start, mem_Icc.mpr ⟨le_rfl, hn⟩⟩
+/-- Data used by the averaging argument. The first size condition
+ensures that every short good word is legal on whole residue classes. -/
+structure Estimate where
+  start : ℕ
+  rank : ℕ
+  K : ℝ
+  size : 3*start + 15 ≤ 5*rank
+  large : 2 ≤ start
+  nonneg : 0 ≤ K
+  reserve : K / (start:ℝ) ≤ 91/1000
+  rate : ∀ t y : ℕ, start ≤ t →
+    value t y ≤ value (t+1) y +
+      K / ((t:ℝ)+1)^2 * (mass (good (t-t/100)) y + 1)
+
+def standard : Estimate :=
+  ⟨start, rank, K, by decide, by decide, K_nonneg, reserve_bound, weighted_rate⟩
+
+section
+variable (e : Estimate)
+
+private theorem short_mass {m x y : ℕ} (hm : m ≤ e.start) (h : x ≡ y [MOD 3^e.rank]) :
+    mass (good m) x = mass (good m) y := by
+  unfold mass
+  refine sum_congr rfl ?_
+  intro w hw
+  have hb : 5*wt w ≤ 3*m + 15 := good_bound (mem_filter.mp hw).2
+  have hq : wt w ≤ e.rank := by
+    have hsize := e.size
+    omega
+  have hh := (h.of_dvd (pow_dvd_pow (3:ℕ) hq)).mul_left (2^m)
+  have he : Legal x w ↔ Legal y w :=
+    ⟨fun hx => hh.symm.trans hx, fun hy => hh.trans hy⟩
+  simp only [he]
+
+private def V (z : ℕ → ℕ) (t : ℕ) : ℝ :=
+  ∑ y ∈ range (3^e.start), value t (z y)
+
+private def M (z : ℕ → ℕ) (t : ℕ) : ℝ :=
+  ∑ y ∈ range (3^e.start), mass (good t) (z y)
+
+private theorem dominates (z : ℕ → ℕ) (t : ℕ) : M e z t ≤ V e z t :=
+  sum_le_sum fun y _ => value_lower _ _
+
+private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank])
+    {t : ℕ} (ht : t ≤ e.start) :
+    M e z t = ∑ y ∈ range (3^e.start), mass (good t) y :=
+  sum_congr rfl fun y _ => short_mass e ht (hz y)
+
+private theorem average_rate (z : ℕ → ℕ) {t : ℕ} (ht : e.start ≤ t) :
+    V e z t ≤ V e z (t+1) + e.K / ((t:ℝ)+1)^2 * (M e z (t-t/100) + (3:ℝ)^e.start) := by
+  have hs := sum_le_sum (s := range (3^e.start)) (fun y _ => e.rate t (z y) ht)
+  rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
+    nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat] at hs
+  exact hs
+
+private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank])
+    {n : ℕ} (hn : e.start ≤ n) : (3:ℝ)^e.start * (318/1000) ≤ V e z n := by
+  have hv : (3:ℝ)^e.start * (1/2) ≤ V e z e.start := by
+    apply le_trans _ (dominates e z e.start)
+    rw [early e hz le_rfl]
+    exact mass_total e.start
+  obtain ⟨r, hr, hmax⟩ := exists_max_image (Icc e.start n) (V e z)
+    ⟨e.start, mem_Icc.mpr ⟨le_rfl, hn⟩⟩
   obtain ⟨hr₁,hr₂⟩ := mem_Icc.mp hr
-  let S := V z r
-  have hs : (3:ℝ)^start * (1/2) ≤ S := hv.trans (hmax start (mem_Icc.mpr ⟨le_rfl, hn⟩))
-  have hs0 : 0 ≤ S := (show (0:ℝ) ≤ 3^start * (1/2) by positivity).trans hs
-  have hm (m : ℕ) (h : m ≤ n) : M z m ≤ 2*S := by
-    by_cases h' : m ≤ start
-    · rw [early hz h']
+  let S := V e z r
+  have hs : (3:ℝ)^e.start * (1/2) ≤ S := hv.trans (hmax e.start (mem_Icc.mpr ⟨le_rfl, hn⟩))
+  have hs0 : 0 ≤ S := (show (0:ℝ) ≤ 3^e.start * (1/2) by positivity).trans hs
+  have hm (m : ℕ) (h : m ≤ n) : M e z m ≤ 2*S := by
+    by_cases h' : m ≤ e.start
+    · rw [early e hz h']
       exact (mass_upper h').trans (by linarith only [hs])
-    · exact (dominates z m).trans ((hmax m (mem_Icc.mpr ⟨le_of_not_ge h', h⟩)).trans
+    · exact (dominates e z m).trans ((hmax m (mem_Icc.mpr ⟨le_of_not_ge h', h⟩)).trans
         (by change S ≤ 2*S; linarith only [hs0]))
-  have hK := K_nonneg
+  have hK := e.nonneg
   have h4 : 0 ≤ 4*S := mul_nonneg (by norm_num) hs0
   have hKS := mul_nonneg hK h4
-  have hstart : 0 < start := by decide
+  have hstart : 0 < e.start := lt_of_lt_of_le (by decide : 0 < 2) e.large
   have step (t : ℕ) (h₁ : r ≤ t) (h₂ : t ≤ n) :
-      V z t ≤ V z (t+1) + (K*(4*S)) / ((t:ℝ)+1)^2 := by
-    refine (average_rate z (hr₁.trans h₁)).trans (add_le_add le_rfl ?_)
-    have ha : M z (t-t/100) + (3:ℝ)^start ≤ 4*S := by
+      V e z t ≤ V e z (t+1) + (e.K*(4*S)) / ((t:ℝ)+1)^2 := by
+    refine (average_rate e z (hr₁.trans h₁)).trans (add_le_add le_rfl ?_)
+    have ha : M e z (t-t/100) + (3:ℝ)^e.start ≤ 4*S := by
       linarith only [hs, hm (t-t/100) ((Nat.sub_le _ _).trans h₂)]
     exact (mul_le_mul_of_nonneg_left ha
       (div_nonneg hK (sq_nonneg ((t:ℝ)+1)))).trans_eq (by ring)
   have hp (t : ℕ) (ht : r ≤ t) (ht' : t ≤ n) :
-      S - (K*(4*S)) / (r:ℝ) ≤ V z t - (K*(4*S)) / (t:ℝ) := by
+      S - (e.K*(4*S)) / (r:ℝ) ≤ V e z t - (e.K*(4*S)) / (t:ℝ) := by
     induction t, ht using Nat.le_induction with
     | base => exact le_rfl
     | succ t h ih =>
@@ -151,41 +170,49 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
         (hstart.trans_le (hr₁.trans h))
       linarith only [ih htn, step t h htn, hpay]
   have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (div_nonneg hKS (Nat.cast_nonneg n)))
-  have hk : K / (r:ℝ) ≤ 91/1000 :=
+  have hk : e.K / (r:ℝ) ≤ 91/1000 :=
     (div_le_div_of_nonneg_left hK (Nat.cast_pos.mpr hstart) (Nat.cast_le.mpr hr₁)).trans
-      reserve_bound
-  have hkr : K*(4*S)/(r:ℝ) ≤ (91/1000)*(4*S) :=
-    (show K*(4*S)/(r:ℝ) = K/(r:ℝ)*(4*S) by ring).trans_le
+      e.reserve
+  have hkr : e.K*(4*S)/(r:ℝ) ≤ (91/1000)*(4*S) :=
+    (show e.K*(4*S)/(r:ℝ) = e.K/(r:ℝ)*(4*S) by ring).trans_le
       (mul_le_mul_of_nonneg_right hk h4)
   linarith only [hs, hl, hkr]
 
 /-- The averaging argument only needs one representative of each unit
 class. The representatives need not all be powers of two. -/
-theorem high_on {P : ℕ → Prop}
-    (cover : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^rank] ∧ P z)
-    {n : ℕ} (hn : start ≤ n) :
+theorem Estimate.high_on {P : ℕ → Prop}
+    (cover : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^e.rank] ∧ P z)
+    {n : ℕ} (hn : e.start ≤ n) :
     ∃ z, P z ∧ (318000/1000000:ℝ) ≤ value n z := by
-  have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^rank] ∧ (z % 3 = 0 ∨ P z) := by
+  have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^e.rank] ∧ (z % 3 = 0 ∨ P z) := by
     by_cases hy : y % 3 = 0
-    · exact ⟨y, (show y ≡ y [MOD 3^rank] by rfl), Or.inl hy⟩
+    · exact ⟨y, (show y ≡ y [MOD 3^e.rank] by rfl), Or.inl hy⟩
     obtain ⟨z,he,hp⟩ := cover y hy
     exact ⟨z, he, Or.inr hp⟩
   choose z hz hu using hex
-  have hs := retained hz hn
+  have hs := retained e hz hn
   by_contra! h
   have hall (y : ℕ) : value n (z y) < 318/1000 := by
     rcases hu y with hy | hpz
     · refine (value_upper _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
-      have hn' : 2 ≤ n := (show 2 ≤ start by decide).trans hn
+      have hn' : 2 ≤ n := e.large.trans hn
       have hp : (2:ℝ)^2 ≤ 2^n := pow_le_pow_right₀ (by norm_num) hn'
       rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 1000)]
       linarith only [hp]
     · exact (h (z y) hpz).trans_eq (by norm_num)
-  have ht : V z n < ∑ _y ∈ range (3^start), (318/1000:ℝ) :=
+  have ht : V e z n < ∑ _y ∈ range (3^e.start), (318/1000:ℝ) :=
     sum_lt_sum (fun y _ => (hall y).le)
-      ⟨0,mem_range.mpr (by positivity : 0 < (3:ℕ)^start),hall 0⟩
+      ⟨0,mem_range.mpr (by positivity : 0 < (3:ℕ)^e.start),hall 0⟩
   rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] at ht
   exact (not_lt_of_ge hs) ht
+
+end
+
+theorem high_on {P : ℕ → Prop}
+    (cover : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^rank] ∧ P z)
+    {n : ℕ} (hn : start ≤ n) :
+    ∃ z, P z ∧ (318000/1000000:ℝ) ≤ value n z :=
+  standard.high_on cover hn
 
 private theorem high {n : ℕ} (hn : start ≤ n) :
     ∃ k : ℕ, k < 2*3^(rank-1) ∧ (318000/1000000:ℝ) ≤ value n (4*2^k) := by
