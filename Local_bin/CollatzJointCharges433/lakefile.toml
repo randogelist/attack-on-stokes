@@ -1,0 +1,90 @@
+name = "CollatzJointCharges433"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["JointCharges433"]
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "BitwiseProofs433"
+path = "../CollatzDeltaOneBitwiseVisits/Proofs433"
+
+[[lean_lib]]
+name = "JointCharges433"
+roots = []
+globs = ["CollatzDeltaOne.JointCharges.Unconditional.+"]
+
+[[lean_lib]]
+name = "JointChargesPrefix433"
+srcDir = "../CollatzDeltaOne"
+roots = []
+globs = [
+  "CollatzAP",
+  "CollatzDeltaOne.JointCharges.Spine.Basic",
+  "CollatzDeltaOne.JointCharges.Spine.Amplification",
+  "CollatzDeltaOne.Prefix",
+  "CollatzDeltaOne.Spine.Abel",
+  "CollatzDeltaOne.Spine.Assemble",
+  "CollatzDeltaOne.Spine.Constants",
+  "CollatzDeltaOne.Spine.Crossing",
+  "CollatzDeltaOne.Spine.Histogram",
+  "CollatzDeltaOne.Spine.Increments",
+  "CollatzDeltaOne.Spine.Inverse",
+  "CollatzDeltaOne.Spine.Limit",
+  "CollatzDeltaOne.Spine.LogCross",
+  "CollatzDeltaOne.Spine.Ordinary",
+  "CollatzDeltaOne.Spine.Raw",
+  "CollatzDeltaOne.Spine.RawMix",
+  "CollatzDeltaOne.Spine.Squeeze",
+  "CollatzDeltaOne.Spine.Statement",
+  "CollatzDeltaOne.Spine.Telescope",
+  "CollatzDeltaOne.Spine.Uniform",
+  "CollatzDensity",
+  "CollatzPrefixCount.Spine.Branch",
+  "CollatzPrefixCount.Spine.Dyadic",
+  "CollatzPrefixCount.Spine.Excess",
+  "CollatzPrefixCount.Spine.Histogram",
+  "CollatzPrefixCount.Spine.Lift",
+  "CollatzPrefixCount.Spine.Minimum",
+  "CollatzPrefixCount.Spine.Mix",
+  "CollatzPrefixCount.Spine.Moment",
+  "CollatzPrefixCount.Spine.Periods",
+  "CollatzPrefixCount.Spine.Progressions",
+  "CollatzPrefixCount.Spine.Records",
+  "CollatzPrefixCount.Spine.Short",
+  "CollatzReciprocalSummability20",
+  "CollatzReciprocalSummability20Bridge",
+  "CollatzUniformPrefixBound.Spine.Attenuation",
+  "CollatzUniformPrefixBound.Spine.Block",
+  "CollatzUniformPrefixBound.Spine.Carry",
+  "CollatzUniformPrefixBound.Spine.CarryAtom",
+  "CollatzUniformPrefixBound.Spine.CarryOrder",
+  "CollatzUniformPrefixBound.Spine.CarryRun",
+  "CollatzUniformPrefixBound.Spine.CarrySelect",
+  "CollatzUniformPrefixBound.Spine.CarryWords",
+  "CollatzUniformPrefixBound.Spine.Concentration",
+  "CollatzUniformPrefixBound.Spine.Energy",
+  "CollatzUniformPrefixBound.Spine.Fourier",
+  "CollatzUniformPrefixBound.Spine.Joint",
+  "CollatzUniformPrefixBound.Spine.Layers",
+  "CollatzUniformPrefixBound.Spine.Pair",
+  "CollatzUniformPrefixBound.Spine.Parity",
+  "CollatzUniformPrefixBound.Spine.Paths",
+  "CollatzUniformPrefixBound.Spine.Phase",
+  "CollatzUniformPrefixBound.Spine.Primitive",
+  "CollatzUniformPrefixBound.Spine.Reduced",
+  "CollatzUniformPrefixBound.Spine.Scale",
+  "CollatzUniformPrefixBound.Spine.Tails",
+  "CollatzUniformPrefixBound.Spine.Transform",
+  "CollatzUniformPrefixBound.Spine.Walk",
+  "CollatzUniformPrefixBound.Spine.Words",
+  "DensityCounts",
+  "FrozenOrbitReduction",
+  "LogMass",
+  "NaturalToLog",
+  "SaturationCore"
+]
