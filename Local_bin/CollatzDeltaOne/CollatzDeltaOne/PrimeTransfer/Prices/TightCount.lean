@@ -42,8 +42,8 @@ theorem count {n a b : ℕ} (hab : a+b=n) {w A B : ℝ} (hw : 100 ≤ w)
     |2*(i:ℝ)-(a:ℝ)| ≤ 2*w ∧ |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*w
   let T (h : ℕ) := (range (h+1)).filter (active h)
   let S : Finset (Sigma fun _ : ℕ => ℕ) := (range (n+1)).sigma T
-  let I := (range (n+1)).filter (fun i => |2*(i:ℝ)-(a:ℝ)| ≤ 2*w)
-  let J := (range (n+1)).filter (fun j => |2*(j:ℝ)-(b:ℝ)| ≤ 2*w)
+  let I : Finset ℕ := (range (n+1)).filter (fun i : ℕ => |2*(i:ℝ)-(a:ℝ)| ≤ 2*w)
+  let J : Finset ℕ := (range (n+1)).filter (fun j : ℕ => |2*(j:ℝ)-(b:ℝ)| ≤ 2*w)
   have hc : S.card ≤ (I ×ˢ J).card := by
     refine card_le_card_of_injOn (fun p : (Sigma fun _ : ℕ => ℕ) => (p.2, p.1-p.2)) ?_ ?_
     · rintro ⟨h,i⟩ hp

@@ -222,8 +222,8 @@ private theorem fourier_sq (h : ℕ) (p s : Res h → ℝ) (E B : ℝ)
     _ ≤ (3 * B)^2 * E^2 := mul_le_mul_of_nonneg_left hprefix (sq_nonneg _)
     _ = _ := by ring
 
-def C : ℝ := (1001/100)^8 * 2^364
-def boost : ℝ := 110*2^40
+def C : ℝ := (1001/100)^8 * 2^344
+def boost : ℝ := 24*2^40
 
 private def size (n h : ℕ) (f : Res h → ℝ) (x : Res h) : ℝ :=
   (n:ℝ)^8 * (3:ℝ)^h * |diff h f x|

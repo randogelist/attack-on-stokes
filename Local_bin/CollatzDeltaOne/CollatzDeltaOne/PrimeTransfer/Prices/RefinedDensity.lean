@@ -44,8 +44,8 @@ def estimate : Weighted.Estimate where
   rate := weighted_rate
 
 def s : ℕ := 30*D+1
-def d : ℕ := 1843937056318
-def b : ℕ := 1843937056320
+def d : ℕ := 399224083437
+def b : ℕ := 399224083439
 def rank : ℕ := s+d+b+3
 def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
@@ -73,7 +73,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
 /-- Unconditional lower bound for the natural density of positive
 starts reaching 1 under the ordinary Collatz map. -/
 theorem natural_density :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^1622261907542159052707598) < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^76043526916337182681506) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -81,8 +81,20 @@ theorem natural_density :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 1510485947432177888927) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 70804028786161250169) (by decide) (by decide)
 
+theorem tower23 :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^23)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,hd⟩ := density
+  have hf : floorAt rank ≤ bound :=
+    le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
+  refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
+  exact ShortPaths.decimal (k := 70804028786161250169) (by decide) (by decide)
+
+#print axioms tower23
 #print axioms Shortcut.chain_reach
 #print axioms order8
 #print axioms weighted_rate

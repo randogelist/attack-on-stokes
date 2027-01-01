@@ -102,7 +102,7 @@ private theorem two_changes (t y d m p : ℕ) (ht : 50000 ≤ t) (hd0 : 9*2^69 �
   refine h₁.trans ((add_le_add hs (le_refl _)).trans_eq ?_)
   rw [add_assoc, add_comm (cap p * (99/100:ℝ)^(d+1))]
 
-def D : ℕ := 192*2^69
+def D : ℕ := 9*2^69
 def chainStart : ℕ := 100 * D
 def K : ℝ := 1400*101^6*budget + 1400*101^6*geom 6 (99/100)
 
