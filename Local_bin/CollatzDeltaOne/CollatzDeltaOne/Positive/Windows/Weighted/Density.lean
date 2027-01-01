@@ -131,6 +131,8 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
     · exact (dominates z m).trans ((hmax m (mem_Icc.mpr ⟨le_of_not_ge h', h⟩)).trans
         (by change S ≤ 2*S; linarith only [hs0]))
   have hK := K_nonneg
+  have h4 : 0 ≤ 4*S := mul_nonneg (by norm_num) hs0
+  have hKS := mul_nonneg hK h4
   have hstart : 0 < start := by decide
   have step (t : ℕ) (h₁ : r ≤ t) (h₂ : t ≤ n) :
       V z t ≤ V z (t+1) + (K*(4*S)) / ((t:ℝ)+1)^2 := by
@@ -138,23 +140,23 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
     have ha : M z (t-t/100) + (3:ℝ)^start ≤ 4*S := by
       linarith only [hs, hm (t-t/100) ((Nat.sub_le _ _).trans h₂)]
     exact (mul_le_mul_of_nonneg_left ha
-      (by positivity : 0 ≤ K / ((t:ℝ)+1)^2)).trans_eq (by ring)
+      (div_nonneg hK (sq_nonneg ((t:ℝ)+1)))).trans_eq (by ring)
   have hp (t : ℕ) (ht : r ≤ t) (ht' : t ≤ n) :
       S - (K*(4*S)) / (r:ℝ) ≤ V z t - (K*(4*S)) / (t:ℝ) := by
     induction t, ht using Nat.le_induction with
     | base => exact le_rfl
     | succ t h ih =>
       have htn := (Nat.le_succ t).trans ht'
-      have hpay := payment (show 0 ≤ K*(4*S) by positivity)
+      have hpay := payment hKS
         (hstart.trans_le (hr₁.trans h))
       linarith only [ih htn, step t h htn, hpay]
-  have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (by positivity))
+  have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (div_nonneg hKS (Nat.cast_nonneg n)))
   have hk : K / (r:ℝ) ≤ 91/1000 :=
     (div_le_div_of_nonneg_left hK (Nat.cast_pos.mpr hstart) (Nat.cast_le.mpr hr₁)).trans
       reserve_bound
   have hkr : K*(4*S)/(r:ℝ) ≤ (91/1000)*(4*S) :=
     (show K*(4*S)/(r:ℝ) = K/(r:ℝ)*(4*S) by ring).trans_le
-      (mul_le_mul_of_nonneg_right hk (by positivity))
+      (mul_le_mul_of_nonneg_right hk h4)
   linarith only [hs, hl, hkr]
 
 private theorem high {n : ℕ} (hn : start ≤ n) :
