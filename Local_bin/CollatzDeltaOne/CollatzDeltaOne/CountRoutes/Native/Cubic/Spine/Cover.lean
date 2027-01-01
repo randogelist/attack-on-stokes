@@ -6,7 +6,7 @@ namespace CollatzDeltaOne.CountRoutes.Native.Cubic
 open CollatzDeltaOne.Positive CollatzAP
 set_option autoImplicit false
 set_option maxHeartbeats 6000000
-set_option maxRecDepth 8192
+set_option maxRecDepth 100000
 set_option exponentiation.threshold 4000
 
 def scale : ℕ := 65922811458049830310

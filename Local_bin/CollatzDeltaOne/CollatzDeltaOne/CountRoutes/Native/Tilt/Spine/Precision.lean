@@ -32,7 +32,7 @@ private theorem advance {v e a : ℕ} (h : Upper v e a) (d k b : ℕ)
       Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h 2)
     _ = (a^2 * 3125^d) * ((128^v)^2 * (3^e)^2) := by
       rw [mul_pow, mul_pow]
-      ac_rfl
+      ring
     _ ≤ (b * unitScale * 128^d * 3^k) * ((128^v)^2 * (3^e)^2) :=
       Nat.mul_le_mul_right _ hu
     _ = _ := by
