@@ -1,0 +1,18 @@
+name = "JointChargesPrefixCheck433"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["JointChargesPrefixCheck"]
+builtinLint = false
+weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "JointChargesProofs433"
+path = "../Proofs433"
+
+[[lean_lib]]
+name = "JointChargesPrefixCheck"
+roots = ["CollatzDeltaOne.JointCharges.Unconditional.Prefix"]

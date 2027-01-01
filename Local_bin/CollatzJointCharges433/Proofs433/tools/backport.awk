@@ -75,6 +75,143 @@ BEGIN {
     before[136] = "      ring"
     after[136] = ""
   }
+  # r3: exact source matches for the next layer of Foundation proofs.
+  if (file == "CollatzPosDens/Case3/C3H17CapUp.lean") {
+    before[48] = "  ite_eq_left_of_eq_true _ _ (eq_true ⟨h₁, h₂⟩)"
+    after[48] = "  if_pos ⟨h₁, h₂⟩"
+    before[53] = "  ite_eq_right_of_eq_false _ _ (eq_false h)"
+    after[53] = "  if_neg h"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17Delta.lean") {
+    before[47] = "/-- The aggregate range `Dʰ_s = ∑_{c=2}^{16} ϖ(c) ∑_{o=1}^{c} rg_{c,o,s}` of the phase class `s`;"
+    after[47] = "attribute [-instance] Int.instConditionallyCompleteLinearOrder in\n/-- The aggregate range `Dʰ_s = ∑_{c=2}^{16} ϖ(c) ∑_{o=1}^{c} rg_{c,o,s}` of the phase class `s`;"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17Lip.lean") {
+    before[45] = "/-- The Lipschitz constants of the future costs: `𝖫_h = 0` for `h ≥ 15`, and otherwise"
+    after[45] = "attribute [-instance] Int.instConditionallyCompleteLinearOrder in\n/-- The Lipschitz constants of the future costs: `𝖫_h = 0` for `h ≥ 15`, and otherwise"
+    before[74] = "  rw [c3H17Lip, ite_eq_right_of_eq_false _ _ (eq_false (by omega)),"
+    after[74] = "  rw [c3H17Lip, if_neg (not_le.mpr hh),"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17Node.lean") {
+    before[52] = "/-- The rounded future costs: `cf⁺_h(z) = 1` for `h ≥ 15`, and otherwise"
+    after[52] = "attribute [-instance] Int.instConditionallyCompleteLinearOrder in\n/-- The rounded future costs: `cf⁺_h(z) = 1` for `h ≥ 15`, and otherwise"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17S.lean") {
+    before[47] = "/-- The aggregate deficit `Sʰ_s = ∑_{c=2}^{16} ϖ(c) ∑_{o=1}^{c} (1 - μʰ_{c,o,s})` of the phase"
+    after[47] = "attribute [-instance] Int.instConditionallyCompleteLinearOrder in\n/-- The aggregate deficit `Sʰ_s = ∑_{c=2}^{16} ϖ(c) ∑_{o=1}^{c} (1 - μʰ_{c,o,s})` of the phase"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17Tree.lean") {
+    before[270] = "    convert hsub using 1"
+    after[270] = "    convert! hsub using 1"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17ValuesDataBase.lean") {
+    before[86] = "      convert hA using 2"
+    after[86] = "      simpa only [mul_add, mul_one] using hA"
+  }
+  if (file == "CollatzPosDens/Case3/C3H17ValuesDataConst.lean") {
+    before[84] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[84] = "  rw [trLipConst_of_mem (c := 3) (by decide) (by decide), show (3 : ℤ).toNat = 3 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[88] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[88] = "  rw [trLipConst_of_mem (c := 4) (by decide) (by decide), show (4 : ℤ).toNat = 4 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[92] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[92] = "  rw [trLipConst_of_mem (c := 5) (by decide) (by decide), show (5 : ℤ).toNat = 5 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[96] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[96] = "  rw [trLipConst_of_mem (c := 6) (by decide) (by decide), show (6 : ℤ).toNat = 6 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[100] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[100] = "  rw [trLipConst_of_mem (c := 7) (by decide) (by decide), show (7 : ℤ).toNat = 7 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[104] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[104] = "  rw [trLipConst_of_mem (c := 8) (by decide) (by decide), show (8 : ℤ).toNat = 8 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[108] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[108] = "  rw [trLipConst_of_mem (c := 9) (by decide) (by decide), show (9 : ℤ).toNat = 9 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[112] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[112] = "  rw [trLipConst_of_mem (c := 10) (by decide) (by decide), show (10 : ℤ).toNat = 10 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[116] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[116] = "  rw [trLipConst_of_mem (c := 11) (by decide) (by decide), show (11 : ℤ).toNat = 11 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[120] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[120] = "  rw [trLipConst_of_mem (c := 12) (by decide) (by decide), show (12 : ℤ).toNat = 12 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[124] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[124] = "  rw [trLipConst_of_mem (c := 13) (by decide) (by decide), show (13 : ℤ).toNat = 13 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[128] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[128] = "  rw [trLipConst_of_mem (c := 14) (by decide) (by decide), show (14 : ℤ).toNat = 14 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[132] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[132] = "  rw [trLipConst_of_mem (c := 15) (by decide) (by decide), show (15 : ℤ).toNat = 15 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    before[136] = "  norm_num [trLipConst, Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+    after[136] = "  rw [trLipConst_of_mem (c := 16) (by decide) (by decide), show (16 : ℤ).toNat = 16 from rfl]\n  norm_num [Finset.sum_range_succ, abs_of_nonneg, abs_of_nonpos]"
+  }
+  if (file == "CollatzPosDens/Case3/C3InitExceptionMass.lean") {
+    before[352] = "      convert this using 1"
+    after[352] = "      convert! this using 1"
+    before[376] = "      convert this using 1"
+    after[376] = "      convert! this using 1"
+  }
+  if (file == "CollatzPosDens/Case3/C3PascalSecondTail.lean") {
+    before[56] = "    convert h using 1"
+    after[56] = "    convert! h using 1"
+    before[83] = "    convert ih.sub (hasSum_pi_single ((m : ℤ) + 1) (((m : ℝ) + 1) * varpi ((m : ℤ) + 1))) using 1"
+    after[83] = "    convert! ih.sub (hasSum_pi_single ((m : ℤ) + 1) (((m : ℝ) + 1) * varpi ((m : ℤ) + 1))) using 1"
+  }
+  if (file == "CollatzPosDens/CharSum/ChBlockWeight.lean") {
+    before[125] = "  simpa [nsmul_eq_mul, mul_comm] using"
+    after[125] = "  have aux (l : List ℤ) (hl : ∀ a ∈ l, 2 ≤ a) : 2 * (l.length : ℤ) ≤ l.sum := by\n    induction l with\n    | nil => simp\n    | cons a l ih =>\n      have ha := hl a (List.mem_cons.mpr (Or.inl rfl))\n      have hs := ih (fun b hb => hl b (List.mem_cons.mpr (Or.inr hb)))\n      rw [List.length_cons, List.sum_cons]\n      omega"
+    before[126] = "    β.1.length_nsmul_le_sum 2 fun a ha ↦ two_le_of_chBlockWeight_ne_zero hβ ha"
+    after[126] = "  exact aux β.1 fun _ ha => two_le_of_chBlockWeight_ne_zero hβ ha"
+  }
+  if (file == "CollatzPosDens/CharSum/ChExpCubic.lean") {
+    before[64] = "        convert ((((hd x).sub_const 1).add (hasDerivAt_id' x)).sub"
+    after[64] = "        have hder := ((((hd x).sub_const 1).add (hasDerivAt_id' x)).sub"
+    before[65] = "          ((hasDerivAt_pow 2 x).div_const 2)).add ((hasDerivAt_pow 3 x).div_const 6) using 1"
+    after[65] = "          ((hasDerivAt_pow 2 x).div_const 2)).add ((hasDerivAt_pow 3 x).div_const 6)"
+    before[66] = "        push_cast"
+    after[66] = "        refine hder.congr_deriv ?_"
+    before[67] = "        ring)"
+    after[67] = "        norm_num <;> ring)"
+  }
+  if (file == "CollatzPosDens/FirstCrossing/FcTiltMaximal.lean") {
+    before[143] = "    convert (hasSum_geometric_of_lt_one (by positivity) (by linarith : y / 2 < 1)).mul_left"
+    after[143] = "    convert! (hasSum_geometric_of_lt_one (by positivity) (by linarith : y / 2 < 1)).mul_left"
+  }
+  if (file == "CollatzPosDens/Renewal/RnCrossLaw.lean") {
+    before[320] = "  convert hS.mul hH (hS.summable.mul_of_nonneg hH.summable (crossLaw_indicator_nonneg _)"
+    after[320] = "  convert! hS.mul hH (hS.summable.mul_of_nonneg hH.summable (crossLaw_indicator_nonneg _)"
+  }
+  if (file == "CollatzPosDens/Renewal/RnHoldMass.lean") {
+    before[50] = "  convert (hasSum_geometric_of_lt_one (r := (11 / 16 : ℝ)) (by norm_num) (by norm_num)).mul_left"
+    after[50] = "  convert! (hasSum_geometric_of_lt_one (r := (11 / 16 : ℝ)) (by norm_num) (by norm_num)).mul_left"
+  }
+  if (file == "CollatzPosDens/Renewal/RnJointPgfValue.lean") {
+    before[187] = "  convert ((hasSum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ) (r := x)"
+    after[187] = "  convert! ((hasSum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ) (r := x)"
+  }
+  if (file == "CollatzPosDens/Renewal/RnMgfSummable.lean") {
+    before[54] = "  convert (hasSum_geometric_of_lt_one (r := 11 / 16 * exp t) (by positivity)"
+    after[54] = "  convert! (hasSum_geometric_of_lt_one (r := 11 / 16 * exp t) (by positivity)"
+  }
+  if (file == "CollatzPosDens/Renewal/RnPascalTail.lean") {
+    before[53] = "    convert ih.sub (hasSum_pi_single ((m : ℤ) + 1) (varpi ((m : ℤ) + 1))) using 1"
+    after[53] = "    convert! ih.sub (hasSum_pi_single ((m : ℤ) + 1) (varpi ((m : ℤ) + 1))) using 1"
+  }
+  if (file == "CollatzPosDens/Renewal/RnPascalTotal.lean") {
+    before[78] = "  convert h using 1"
+    after[78] = "  convert! h using 1"
+  }
+  if (file == "CollatzPosDens/Renewal/RnRawMass.lean") {
+    before[57] = "/-- The words `c = (c₁, …, c_k) ∈ ℤ^k` with every letter `c_i ≥ 2` and `c₁ + ⋯ + c_k = t`, as a"
+    after[57] = "attribute [-instance] Int.instConditionallyCompleteLinearOrder in\n/-- The words `c = (c₁, …, c_k) ∈ ℤ^k` with every letter `c_i ≥ 2` and `c₁ + ⋯ + c_k = t`, as a"
+  }
+  if (file == "CollatzPosDens/Renewal/RnStraddle.lean") {
+    before[140] = "    · convert (hasSum_varpi_indicator_Ioi (t - h)).mul_left (∏ i, varpi (d i)) using 1"
+    after[140] = "    · convert! (hasSum_varpi_indicator_Ioi (t - h)).mul_left (∏ i, varpi (d i)) using 1"
+  }
+  if (file == "CollatzPosDens/StoppingTrace/TrCapFactor.lean") {
+    before[48] = "  ite_eq_left_of_eq_true _ _ (eq_true ⟨h₁, h₂⟩)"
+    after[48] = "  if_pos ⟨h₁, h₂⟩"
+    before[53] = "  ite_eq_right_of_eq_false _ _ (eq_false h)"
+    after[53] = "  if_neg h"
+  }
+  if (file == "CollatzPosDens/StoppingTrace/TrTreeCostLeaves.lean") {
+    before[118] = "  convert h1 using 1"
+    after[118] = "  convert! h1 using 1"
+  }
 }
 {
   if (FNR in before) {

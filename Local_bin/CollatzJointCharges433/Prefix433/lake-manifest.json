@@ -1,0 +1,39 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../../../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "JointChargesProofs433",
+      "dir": "../Proofs433",
+      "manifestFile": null,
+      "inherited": false,
+      "configFile": "lakefile.lean"
+    },
+    {
+      "name": "CollatzFoundation",
+      "scope": "",
+      "type": "git",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "url": "https://github.com/anotb/collatz-density-foundation.git",
+      "subDir": null,
+      "rev": "b14a241be34ab9e6a268d5033f3924760f447c22",
+      "inputRev": "b14a241be34ab9e6a268d5033f3924760f447c22"
+    }
+  ],
+  "name": "JointChargesPrefixCheck433",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

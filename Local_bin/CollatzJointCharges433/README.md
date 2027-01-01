@@ -25,6 +25,7 @@ Only sources and untrusted numerical proposals are used from the upstream
 A build of Spine.Limit alone checks the reduction, leaving the interval
 estimate as a hypothesis. Only the complete target checks its discharge.
 The entry prints the axiom dependencies of both results for review.
+
 ## Revision 2
 
 The [first run](https://github.com/randogelist/test/actions/runs/53102847151/job/164439559319)
@@ -41,3 +42,34 @@ Lean 4.33 conditional lemmas, explicit conversion transparency, direct
 subtraction identities and reductions of Int.toNat on four numerals.
 The statement of main and the five Git revisions are unchanged.
 This revision requires its own native check.
+
+## Revision 3
+
+The [r2 log](https://github.com/randogelist/test/actions/runs/53107423120/job/164453667220)
+showed the first nine repaired modules build. The next nine failures are
+the imports in [Prefix.lean](Prefix433/CollatzDeltaOne/JointCharges/Unconditional/Prefix.lean).
+The small package in `Prefix433` uses only the native Mathlib and the
+same Foundation source and adapter as the full job. Its target is
+`+CollatzDeltaOne.JointCharges.Unconditional.Prefix:leanArts`.
+It prints the axiom dependencies of a declaration in each module.
+A prefix pass does not establish the density bound.
+
+The changes preserve the endpoint, the native toolchain and the upstream
+Git revisions. The guarded Foundation edits now cover the list length
+inequality, exponent arithmetic, the cubic derivative calculation,
+integer interval enumeration and the Pascal sums. Related occurrences
+use the same conversion and integer reduction steps. The order instance
+override applies to individual definitions so their finite tables remain
+computable.
+
+[conditionals.sed](Proofs433/tools/conditionals.sed) maps eight conditional
+lemma names from Lean 4.35.0-rc2 to the corresponding Lean 4.33.0 names in
+Init.Core and Init.SimpLemmas. The adapter runs on the private staging
+trees, replacing hardlinks only for changed files. Neither the upstream
+checkouts nor the shared BitwiseVisits files are edited.
+
+Before native submission the text transformations were tested on 126
+pinned Foundation modules, including all 66 paths with explicit guards.
+The staged outputs matched the expected edits and the originals remained
+unchanged. Altered and truncated test inputs failed their guards. This
+checks the staging process only. See native job logs for Lean results.

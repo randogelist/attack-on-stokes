@@ -19,13 +19,26 @@ done <<'FILES'
 CollatzPosDens/BlackSet/BkSignedFrac.lean
 CollatzPosDens/Case3/C3CycInterval.lean
 CollatzPosDens/Case3/C3Eprime.lean
+CollatzPosDens/Case3/C3H17CapUp.lean
+CollatzPosDens/Case3/C3H17Delta.lean
+CollatzPosDens/Case3/C3H17Lip.lean
+CollatzPosDens/Case3/C3H17Node.lean
+CollatzPosDens/Case3/C3H17S.lean
+CollatzPosDens/Case3/C3H17Tree.lean
+CollatzPosDens/Case3/C3H17ValuesDataBase.lean
+CollatzPosDens/Case3/C3H17ValuesDataConst.lean
 CollatzPosDens/Case3/C3InitEvent.lean
+CollatzPosDens/Case3/C3InitExceptionMass.lean
+CollatzPosDens/Case3/C3PascalSecondTail.lean
 CollatzPosDens/Case3/C3StageNext.lean
+CollatzPosDens/CharSum/ChBlockWeight.lean
+CollatzPosDens/CharSum/ChExpCubic.lean
 CollatzPosDens/CharSum/ChFiber4Numeric.lean
 CollatzPosDens/CharSum/ChRaw3Numeric.lean
 CollatzPosDens/FiniteTransfer/TransferEstimate.lean
 CollatzPosDens/FirstCrossing/FcCapSumProp.lean
 CollatzPosDens/FirstCrossing/FcMgf.lean
+CollatzPosDens/FirstCrossing/FcTiltMaximal.lean
 CollatzPosDens/FirstCrossing/FirstCrossingPrefixDisjoint.lean
 CollatzPosDens/FirstCrossing/PhRatio.lean
 CollatzPosDens/Mixing/MxShHypergeomPgf.lean
@@ -42,17 +55,27 @@ CollatzPosDens/Recipe/TargetExp.lean
 CollatzPosDens/Recipe/ZMargin.lean
 CollatzPosDens/Renewal/RnBinomCentral.lean
 CollatzPosDens/Renewal/RnCrossE.lean
+CollatzPosDens/Renewal/RnCrossLaw.lean
 CollatzPosDens/Renewal/RnCrossP.lean
 CollatzPosDens/Renewal/RnGeom4.lean
+CollatzPosDens/Renewal/RnHoldMass.lean
+CollatzPosDens/Renewal/RnJointPgfValue.lean
+CollatzPosDens/Renewal/RnMgfSummable.lean
 CollatzPosDens/Renewal/RnPascal.lean
+CollatzPosDens/Renewal/RnPascalTail.lean
+CollatzPosDens/Renewal/RnPascalTotal.lean
+CollatzPosDens/Renewal/RnRawMass.lean
+CollatzPosDens/Renewal/RnStraddle.lean
 CollatzPosDens/Seed/HistoryDetermined.lean
 CollatzPosDens/Seed/S05OfflawCdf.lean
 CollatzPosDens/Seed/S05OfflawIndex.lean
+CollatzPosDens/StoppingTrace/TrCapFactor.lean
 CollatzPosDens/StoppingTrace/TrCapUpper.lean
 CollatzPosDens/StoppingTrace/TrEntryWord.lean
 CollatzPosDens/StoppingTrace/TrFirstStopSet.lean
 CollatzPosDens/StoppingTrace/TrLipConst.lean
 CollatzPosDens/StoppingTrace/TrPrefixFreeMass.lean
+CollatzPosDens/StoppingTrace/TrTreeCostLeaves.lean
 CollatzPosDens/StoppingTrace/TrZeroCutoff.lean
 CollatzPosDens/Transfer/PrefixExtension.lean
 CollatzPosDens/Transfer/PrefixFamilyLe.lean
@@ -60,5 +83,5 @@ CollatzPosDens/Transfer/RefDensity.lean
 CollatzPosDens/Transfer/S02FarS.lean
 CollatzPosDens/Transfer/S02Split.lean
 FILES
-[[ $fixed -eq 43 ]]
+[[ $fixed -eq 66 ]]
 printf 'Adapted %d private Foundation modules for Lean 4.33.0\n' "$fixed"

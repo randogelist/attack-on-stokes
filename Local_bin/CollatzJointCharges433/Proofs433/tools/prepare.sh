@@ -44,6 +44,25 @@ if [[ $mode == stage ]]; then
   if [[ $key == CollatzFoundation ]]; then
     bash "$tools/foundation.sh" "$work" "$rev"
   fi
+  # The same eight names occur in other imported proofs. Replace the
+  # hardlink with a private file whenever an exact identifier changes.
+  ids="$work/.conditional-inputs"
+  grep -rlZF --include='*.lean' -e 'ite_eq_left' -e 'ite_eq_right' -- "$work" >"$ids" ||
+    [[ $? -eq 1 ]] || die 'Cannot inspect staged conditional lemmas'
+  count=0
+  while IFS= read -r -d '' file; do
+    [[ -f $file && ! -L $file && ! -e $file.tmp433 ]] || die 'Unexpected staged file'
+    sed -f "$tools/conditionals.sed" "$file" >"$file.tmp433"
+    if cmp -s -- "$file" "$file.tmp433"; then
+      rm -- "$file.tmp433"
+    else
+      [[ $? -eq 1 && -s $file.tmp433 ]] || die 'Conditional translation failed'
+      mv -T -- "$file.tmp433" "$file"
+      count=$((count+1))
+    fi
+  done <"$ids"
+  rm -- "$ids"
+  printf 'Adapted conditional names in %d %s modules\n' "$count" "$key"
   printf '%s\n' "$rev" >"$work/.source-ready"
   mv -Tn -- "$work" "$src"
   [[ ! -d $work && -f $src/.source-ready ]] || die 'Failed to stage sources'
