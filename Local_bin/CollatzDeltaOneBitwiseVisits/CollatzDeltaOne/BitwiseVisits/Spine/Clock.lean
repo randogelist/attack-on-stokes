@@ -114,9 +114,16 @@ theorem through_eq (n : ℕ) (ht : 1 ≤ deadline n) :
         have hu := mem_range.mp hi
         exact ⟨⟨by change 1 ≤ 2*j+1; omega, by change 2*j+1 ≤ 2*n; omega⟩,
           (odd_time j t ht).mpr hh⟩
-  change ((Icc 1 (2*n)).filter (fun x => withinTime x (t+2))).card = e.card + o.card
+  -- The filters use different DecidablePred instances. Compare membership.
+  have ho : o.card = hits n := by
+    unfold hits
+    apply congrArg Finset.card
+    ext j
+    simp only [o, mem_filter]
+    rfl
+  change ((Icc 1 (2*n)).filter (fun x => withinTime x (t+2))).card = e.card + hits n
   rw [heq, card_union_of_disjoint hd, card_image_of_injective e hf,
-    card_image_of_injective o hg]
+    card_image_of_injective o hg, ho]
 
 theorem hits_limit {δ : ℝ} (h : CenteredLaw δ) :
     Tendsto (fun n : ℕ => (hits n : ℝ) / n) atTop (𝓝 (δ/2)) := by
