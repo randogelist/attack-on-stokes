@@ -47,7 +47,7 @@ private theorem lift_key {h i j l : ℕ} (z : Res h) (t d : ℕ) (s : ℤ)
     apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
     rw [Int.cast_sub, Int.cast_mul, Int.cast_natCast, ZMod.natCast_zmod_val]
     push_cast
-    rw [← mul_assoc (3^j : Res h), hs, pow_add, pow_add]
+    rw [← mul_assoc (3^j : Res h), hs, pow_add (3:Res h) j p, pow_add (2:Res h) t d]
     ring
   push_cast at hv
   obtain ⟨v,hv⟩ := hv
@@ -75,7 +75,8 @@ private theorem small_error {h i j l p : ℕ} {s : ℤ}
     _ = 3^j * ((2^200 * 3^p) * |s|) := by ring
     _ ≤ 3^j * (4^l * |s|) := mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right hpow (abs_nonneg s)) (by positivity)
-    _ ≤ 3^j * 3^(i+1) := mul_le_mul_of_nonneg_left (by omega) (by positivity)
+    _ ≤ 3^j * 3^(i+1) := mul_le_mul_of_nonneg_left
+      (by linarith only [hb,show (0:ℤ) ≤ 3^(i+1) by positivity]) (by positivity)
     _ = _ := by rw [← pow_add, show j+(i+1)=h+1 by omega]
 
 theorem keys {h i j l g : ℕ} (z : Res h) (t : ℕ) (s : ℤ)
@@ -103,8 +104,11 @@ theorem keys {h i j l g : ℕ} (z : Res h) (t : ℕ) (s : ℤ)
     have hu := dvd_sub (dvd_mul_right ((2:ℤ)^(2*g)) ((z*3^(j+p)*2^t).val:ℤ))
       (dvd_mul_right ((2:ℤ)^(2*g)) ((z*3^(j+q)*2^t).val:ℤ))
     rw [hv p,hv q] at hu
-    convert dvd_sub hu (dvd_mul_of_dvd_left hd ((3:ℤ)^(h+1))) using 1
-    ring
+    have hdiff := dvd_sub hu (dvd_mul_of_dvd_left hd ((3:ℤ)^(h+1)))
+    rw [show (3:ℤ)^j*(s*3^p - s*3^q) =
+      (3^j*(s*3^p)+v p*3^(h+1) - (3^j*(s*3^q)+v q*3^(h+1))) -
+        (v p - v q)*3^(h+1) by ring]
+    exact hdiff
 
 end CollatzDeltaOne.Positive.Windows.Dyadic
 end

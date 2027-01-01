@@ -91,7 +91,7 @@ theorem total_card (d : ℕ) :
     _ = ∑ k ∈ range (d+1), ∑ w : Word d, if wt w = k then (1:ℝ) else 0 := by
       refine sum_congr rfl ?_
       intro k _
-      unfold slice
+      unfold CollatzUniformPrefixBound.slice
       rw [← sum_filter, sum_const, nsmul_eq_mul, mul_one]
     _ = ∑ _w : Word d, (1:ℝ) := by
       rw [sum_comm]

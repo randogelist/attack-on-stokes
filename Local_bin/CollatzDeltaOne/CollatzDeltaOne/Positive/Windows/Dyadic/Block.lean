@@ -25,7 +25,7 @@ theorem block_le (h : ℕ) (u : Res h) (d k : ℕ) :
 
 private theorem sum_slices (d : ℕ) (f : Word d → ℂ) :
     (∑ w : Word d, f w) = ∑ k ∈ range (d+1), ∑ w ∈ slice d k, f w := by
-  simp only [slice, sum_filter]
+  simp only [CollatzUniformPrefixBound.slice, sum_filter]
   rw [sum_comm]
   refine sum_congr rfl ?_
   intro w _
@@ -42,7 +42,7 @@ private def term {h : ℕ} (z : Res h) (i j k x : ℕ) : ℂ :=
 private theorem ft_term (h : ℕ) (z : Res h) (t i j : ℕ) :
     cyclicFT (sMass t h i j) z =
       ∑ w : Word t, term z i j (wt w) (offset w) := by
-  rw [sMass_ft_sum, slice, sum_filter] <;> rfl
+  rw [sMass_ft_sum, CollatzUniformPrefixBound.slice, sum_filter] <;> rfl
 
 private theorem suffix_part (h : ℕ) (z : Res h) (t i j k x : ℕ) :
     (∑ u : Word t, term z i j (wt u + k) (2^t * x + 3^k * offset u)) =
