@@ -3,7 +3,8 @@ import CollatzDeltaOne.PrimeTransfer.Prices.RefinedMoments
 /-!
 Start the short-window induction at 2^23 using separate exponential
 tilts for the two bad sets. Above row 20 use the existing refined
-induction. Stop at row 56 for a seventh-order moment estimate.
+induction. Row 56 gives the seventh moment used in the density proof.
+Eight further rows give an eighth moment with the same initial data.
 -/
 noncomputable section
 namespace CollatzDeltaOne.Positive.Windows.Refined
@@ -813,10 +814,60 @@ theorem finish {p q : ℕ} (last : Eighth.Stage 56 p) (h : p ≤ 8*q) : Staged.B
 
 theorem bound7 : Staged.Bound 7 262 := finish row56 (by decide)
 
+/- The eighth moment uses the same first 49 rows. -/
+private theorem width20 : binSpan (2*20) = 4161301 := by decide +kernel
+private theorem width21 : binSpan (2*21) = 8426117 := by decide +kernel
+private theorem width22 : binSpan (2*22) = 17051900 := by decide +kernel
+
+private theorem row57 : Eighth.Stage 57 2164 :=
+  Refined.advance row56 69 10 18 20 47785 1296868878 20661472254
+    (149840258 / 1000000) (21287126473 / 1000000) (82726960910 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width10, width18, width20]; norm_num)
+
+private theorem row58 : Eighth.Stage 58 2235 :=
+  Refined.advance row57 71 10 18 20 56967 1839754289 30740454506
+    (163605324 / 1000000) (25354142000 / 1000000) (100907066352 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width10, width18, width20]; norm_num)
+
+private theorem row59 : Eighth.Stage 59 2307 :=
+  Refined.advance row58 72 11 18 20 71300 2609898272 45736118493
+    (178634917 / 1000000) (30198181862 / 1000000) (123082438031 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width18, width20]; norm_num)
+
+private theorem row60 : Eighth.Stage 60 2380 :=
+  Refined.advance row59 73 11 18 20 85001 3702434086 68046896782
+    (195045203 / 1000000) (35967700574 / 1000000) (150131077033 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width18, width20]; norm_num)
+
+private theorem row61 : Eighth.Stage 61 2454 :=
+  Refined.advance row60 74 11 19 21 101336 5398356597 103775315355
+    (212963019 / 1000000) (42839515654 / 1000000) (183123934265 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width19, width21]; norm_num)
+
+private theorem row62 : Eighth.Stage 62 2529 :=
+  Refined.advance row61 75 11 19 21 120809 7658175680 154398501780
+    (232526854 / 1000000) (51024226519 / 1000000) (223367313173 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width19, width21]; norm_num)
+
+private theorem row63 : Eighth.Stage 63 2605 :=
+  Refined.advance row62 76 11 19 21 144025 10863983084 229716452994
+    (253887920 / 1000000) (60772668694 / 1000000) (272454590899 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width19, width21]; norm_num)
+
+private theorem row64 : Eighth.Stage 64 2683 :=
+  Refined.advance row63 78 11 19 22 171702 15411781263 349922375749
+    (277211318 / 1000000) (72383601129 / 1000000) (332329305698 / 1000000)
+    (by unfold Refined.Plan; decide) (by unfold Price; rw [width11, width19, width22]; norm_num)
+
+theorem bound8 : Staged.Bound 8 336 := Eighth.finish row64 (by decide)
+
 end Early
 
 theorem order7 : Staged.Bound 7 262 := Early.bound7
 
+theorem order8 : Staged.Bound 8 336 := Early.bound8
+
 #print axioms order7
+#print axioms order8
 end CollatzDeltaOne.Positive.Windows.Refined
 end
