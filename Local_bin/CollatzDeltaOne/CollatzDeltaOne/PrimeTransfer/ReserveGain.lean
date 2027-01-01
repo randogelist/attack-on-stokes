@@ -63,7 +63,7 @@ private theorem period_gain {k p : ℕ} (hk : k < p) :
   rw [← mul_assoc, ← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
   linarith only [hh]
 
-private theorem from_rate {T : ℕ} {K δ : ℝ} (ht : 2 ≤ T) (hK : 0 ≤ K)
+theorem from_rate {T : ℕ} {K δ : ℝ} (ht : 2 ≤ T) (hK : 0 ≤ K)
     (hk : K / (T:ℝ) ≤ 109082 / 1000000)
     (hs : ∀ t ≥ T, ∀ y : ℕ, value t y ≤ value (t+1) y + K / ((t:ℝ)+1)^2)
     (hd : Tendsto share atTop (𝓝 δ)) :

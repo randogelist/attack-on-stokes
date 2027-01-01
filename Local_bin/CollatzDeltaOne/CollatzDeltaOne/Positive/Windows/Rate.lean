@@ -39,17 +39,20 @@ private theorem scale (s : ℕ) {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d
     _ = (c*50*101^3) * (d^(s+3) * E) := by rw [pow_add]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
 
-def constant : ℝ := ((3:ℝ)^3+1)*50*101^3
+/-- Keep the original normalization for existing exact cutoff statements. -/
+def constant : ℝ := ((3:ℝ)^40+1)*50*101^3
+
+def reduced : ℝ := ((3:ℝ)^3+1)*50*101^3
 
 /-- For discrepancy of order s+3 the summable tail retains s powers. -/
 def tailCostAt (s : ℕ) (D : ℕ) (A B : ℝ) : ℝ :=
   (constant*A + constant*B) / (D:ℝ)^s
 
-theorem linear_rate_from (s : ℕ) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
+theorem linear_rate_with (s : ℕ) (c : ℝ) (hc : (3:ℝ)^3+1 ≤ c) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
     (herr : ∀ t : ℕ, D ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
     (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^(s+3) * (99/100:ℝ)^n ≤ B) :
     ∀ t ≥ 100*D, ∀ y : ℕ,
-    value t y ≤ value (t+1) y + tailCostAt s D A B / ((t:ℝ)+1)^2 := by
+    value t y ≤ value (t+1) y + ((c*50*101^3*A + c*50*101^3*B) / (D:ℝ)^s) / ((t:ℝ)+1)^2 := by
   intro t ht y
   let d := t/100
   let m := t-d
@@ -74,14 +77,25 @@ theorem linear_rate_from (s : ℕ) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
     linarith
   have hm : m ≤ t := Nat.sub_le _ _
   have hpt : p ≤ t := (Nat.sub_le m d).trans hm
+  have hc0 : 0 ≤ c := le_trans (by positivity) hc
+  have cap_le (a : ℕ) (ha : a ≤ t) : cap a ≤ c*50*((t:ℝ)+1) :=
+    (linear_cap ha).trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right hc (by positivity)) (by positivity))
   have h₁ := scale s hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
-    (linear_cap hm) (div_nonneg hE (by positivity)) he
+    (cap_le m hm) (div_nonneg hE (by positivity)) he
   have h₂ := scale s hp hd' (by positivity : 0 < (t:ℝ)+1) htd (by positivity)
-    (linear_cap hpt) (by positivity) hg
+    (cap_le p hpt) (by positivity) hg
   rw [← mul_div_assoc] at h₁
-  rw [tailCostAt, constant, add_div, add_div]
+  rw [add_div, add_div]
   exact (two_changes t y d m p h₀ rfl rfl rfl).trans
     (add_le_add le_rfl (add_le_add h₁ h₂))
+
+theorem linear_rate_from (s : ℕ) {D : ℕ} (hD : 500 ≤ D) {A B : ℝ}
+    (herr : ∀ t : ℕ, D ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
+    (hgeom : ∀ n : ℕ, ((n:ℝ)+1)^(s+3) * (99/100:ℝ)^n ≤ B) :
+    ∀ t ≥ 100*D, ∀ y : ℕ,
+    value t y ≤ value (t+1) y + tailCostAt s D A B / ((t:ℝ)+1)^2 := by
+  exact linear_rate_with s ((3:ℝ)^40+1) (by norm_num) hD herr hgeom
 
 theorem linear_rate_at (s : ℕ) {D : ℕ} (hD : 500 ≤ D) (hlarge : 3^128 ≤ D) {A B : ℝ}
     (herr : ∀ t : ℕ, 3^128 ≤ t → (t : ℝ)^(s+3) * err t ≤ A * (2 : ℝ)^t)
