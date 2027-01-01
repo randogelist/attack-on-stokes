@@ -1,0 +1,8 @@
+The R7Descent directory includes 91 modules by Rahil Banthia from
+https://github.com/anotb/collatz-density-local/tree/13d5a77337e26bec24e11c0b70c441deddf3a15c/Level/Descent
+
+The path prefix Level.Descent and internal imports were changed to
+R7Descent to avoid claiming the Level modules in CollatzFoundation.
+The proof declarations are preserved. Each changed file is marked.
+The original Apache 2.0 license and NOTICE are in this directory.
+The rest of the upstream repository is outside this distribution.
