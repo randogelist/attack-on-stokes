@@ -99,7 +99,7 @@ theorem of_window {δ z : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     tendsto_atTop_mono (fun n => Nat.le_succ (right n)) hr
   have bound : ∀ u : ℝ, δ/2 < u → z ≤ u * width := by
     intro u hu
-    obtain ⟨i,hi⟩ := eventually_atTop.1 (h.eventually (lt_mem_nhds hu))
+    obtain ⟨i,hi⟩ := eventually_atTop.1 (h.eventually (Iio_mem_nhds hu))
     have hu' : 0 ≤ u := by linarith
     have lim := ((h.comp hr').sub (h.comp hl')).add_const (u * width)
     rw [sub_self, zero_add] at lim
@@ -107,7 +107,7 @@ theorem of_window {δ z : ℝ} (hd : Tendsto share atTop (𝓝 δ))
     filter_upwards [hw, hl.eventually (eventually_ge_atTop i)] with t ht hit
     exact ht.trans ((upper (a := left t) (b := right t) (by unfold left; positivity)
       (by unfold left right; omega) hu' (fun j hj => le_of_lt (hi j (hit.trans hj)))).trans
-      (add_le_add_right (mul_le_mul_of_nonneg_left (log_width t) hu') _))
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left (log_width t) hu')))
   have lim : Tendsto (fun u : ℝ => u * width) (𝓝[>] (δ/2)) (𝓝 (δ/2 * width)) :=
     (tendsto_id.mono_left nhdsWithin_le_nhds).mul_const width
   exact ge_of_tendsto lim (eventually_mem_nhdsWithin.mono bound)
