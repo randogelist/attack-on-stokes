@@ -1,6 +1,6 @@
 import CollatzDeltaOne.PrimeTransfer.Prices.FromBids
 import CollatzDeltaOne.PrimeTransfer.Prices.Residues
-import CollatzDeltaOne.PrimeTransfer.Prices.Projection
+import CollatzDeltaOne.PrimeTransfer.Prices.Ledger
 
 /-!
 Interface to the unformalized geometric and analytic constructions.
@@ -18,7 +18,7 @@ set_option exponentiation.threshold 50000
 structure Forecast (R : Finset ℕ) : Prop where
   receivers : ∀ r ∈ R, 2^57 ≤ r ∧ hit r
   separate : ∀ r ∈ R, ∀ s ∈ R, CollatzDensity.Predecessor s r → r = s
-  projected : ∀ r ∈ R, ∃ a : Projection, ∀ ε : ℝ, 0 < ε →
+  projected : ∀ r ∈ R, ∃ a : Transport, ∀ ε : ℝ, 0 < ε →
     ∀ᶠ N : ℕ in atTop, ∃ (S : Finset ℕ) (w : ℕ → ℝ),
       a.M 246 / a.gamma - a.loss - ε ≤ (3 * 2^65) * (∑ x ∈ S, w x) ∧
       ∀ x ∈ S, CollatzDensity.Predecessor r x ∧ x % 2 = 1 ∧

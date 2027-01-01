@@ -142,6 +142,7 @@ private theorem truncated_budget (n : ℕ)
     ring
   rw [hi]
   simp [discount, truncation]
+  rw [inv_pow] at hscale
   linarith only [hscale]
 
 include a in
