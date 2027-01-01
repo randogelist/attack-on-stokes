@@ -92,7 +92,7 @@ theorem average {h l g : ℕ} {M : ℝ}
   let w := fun p => ((CollatzUniformPrefixBound.slice (2*l) p).card:ℝ)
   let c := fun k => ((CollatzUniformPrefixBound.slice (2*g) k).card:ℝ)
   have hw : (∑ p ∈ S, w p) ≤ 4^l := by
-    refine (sum_le_sum_of_subset_of_nonneg hS (fun p _ _ => by unfold w; positivity)).trans_eq ?_
+    refine (sum_le_sum_of_subset_of_nonneg hS (fun p _ _ => Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*l) p).card)).trans_eq ?_
     unfold w
     rw [total_card, pow_mul, show (2:ℝ)^2=4 by norm_num]
   have one (k : ℕ) : M * (∑ p ∈ S, w p * ‖block h (u p) (2*g) k‖) ≤
@@ -105,17 +105,19 @@ theorem average {h l g : ℕ} {M : ℝ}
         intro p hp
         have h1 := mul_le_mul_of_nonneg_left (ha p hp k) hM.le
         have h2 := young (y := ‖model (2*g) (f p) k‖) hd
-        have h3 := mul_le_mul_of_nonneg_right hmax (by unfold c; positivity : 0 ≤ c k)
+        have h3 := mul_le_mul_of_nonneg_right hmax (Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*g) k).card : 0 ≤ c k)
         have h4 : M * ‖block h (u p) (2*g) k‖ ≤
             A + c k/1000 + ‖model (2*g) (f p) k‖^2/(25/4) := by
           unfold A V
           unfold c at h3 ⊢
           linarith only [h1,h2,h3, Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*g) k).card]
         rw [mul_left_comm]
-        exact (mul_le_mul_of_nonneg_left h4 (by unfold w; positivity : 0 ≤ w p)).trans_eq (by ring)
+        exact (mul_le_mul_of_nonneg_left h4 (Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*l) p).card : 0 ≤ w p)).trans_eq (by ring)
       _ ≤ _ := by
         rw [sum_add_distrib, ← sum_mul, ← sum_div]
-        exact add_le_add (mul_le_mul_of_nonneg_right hw (by unfold A V c; positivity))
+        exact add_le_add (mul_le_mul_of_nonneg_right hw (add_nonneg
+          (by unfold A V; positivity : 0 ≤ A) (div_nonneg (Nat.cast_nonneg
+            (CollatzUniformPrefixBound.slice (2*g) k).card) (by norm_num))))
           (div_le_div_of_nonneg_right (energy hg hl S f hstep hne hs k) (by norm_num))
   simp only [mul_sum]
   rw [sum_comm]

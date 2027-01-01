@@ -98,7 +98,7 @@ theorem deep {k i h j l g : ℕ} {z : Res h} {C M R : ℝ}
     obtain ⟨hp',hp''⟩ := (show typical i L p from (mem_filter.mp hp).2)
     have hr : F p ≤ (M*C) * ∑ q ∈ range (2*g+1), ‖block h (U p) (2*g) q‖ :=
       regular (p := p) (d := 2*g) (z := z) hM hpow t hij (fun a ha => hbound a (by omega)) ih
-    exact (mul_le_mul_of_nonneg_left hr (by unfold W; positivity : 0 ≤ W p)).trans_eq (by ring)
+    exact (mul_le_mul_of_nonneg_left hr (Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*L) p).card : 0 ≤ W p)).trans_eq (by ring)
   have hbad : (∑ p ∈ T, W p * F p) ≤ C * ((1/100)*2^(2*L)*2^(2*g)) := by
     have ht : A * (∑ p ∈ T, W p) ≤ (1/100)*2^(2*L) :=
       tail_charge (l := L) hi (by omega) (by omega) hA T (filter_subset _ _) (fun p hp =>
@@ -110,7 +110,7 @@ theorem deep {k i h j l g : ℕ} {z : Res h} {C M R : ℝ}
     intro p _
     have hh : F p ≤ A * (1*2^(2*g)) := mul_le_mul_of_nonneg_left
       (mul_le_mul_of_nonneg_right (coeff_le_one h z (t+2*g) (i-p) (j+p)) (by positivity)) hA0
-    exact (mul_le_mul_of_nonneg_left hh (by unfold W; positivity : 0 ≤ W p)).trans_eq (by ring)
+    exact (mul_le_mul_of_nonneg_left hh (Nat.cast_nonneg (α := ℝ) (CollatzUniformPrefixBound.slice (2*L) p).card : 0 ≤ W p)).trans_eq (by ring)
   apply le_of_mul_le_mul_right _ (by positivity : 0 < (2:ℝ)^(2*L))
   rw [mul_assoc]
   refine (mul_le_mul_of_nonneg_left (coeff_block h z (t+2*g) i j (2*L)) hA0).trans ?_
