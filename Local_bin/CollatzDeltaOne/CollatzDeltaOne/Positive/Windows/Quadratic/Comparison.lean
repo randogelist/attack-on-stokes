@@ -130,9 +130,11 @@ theorem symmetric (l : ℕ) (p : ℤ) (k : ℕ) (hk : k^2 ≤ l+1) :
       ((l:ℝ)+1) * (row l (p-k) + row l (p+k)) := by
   change 2 * shape l k * row l p ≤ ((l:ℝ)+1) * pair l p k
   induction k with
-  | zero => simp [shape, pair] <;> ring
+  | zero => simp [shape, pair] <;> exact le_of_eq (by ring)
   | succ k ih =>
-    have hk' : k^2 < l+1 := lt_of_lt_of_le (by nlinarith : k^2 < (k+1)^2) hk
+    have hk' : k^2 < l+1 := lt_of_lt_of_le (by
+      rw [show (k+1)^2 = k^2 + 2*k + 1 by ring]
+      omega : k^2 < (k+1)^2) hk
     have hpos : 0 < shape l k := sub_pos.mpr (by exact_mod_cast hk')
     have h₁ := mul_le_mul_of_nonneg_left (ih hk'.le) (shape_nonneg hk)
     have h₂ := mul_nonneg (by positivity : 0 ≤ (l:ℝ)+1) (cross_nonneg l p k hk'.le)
