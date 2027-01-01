@@ -1,3 +1,4 @@
+import CollatzDeltaOne.PrimeTransfer.Prices.NarrowCap
 import CollatzDeltaOne.PrimeTransfer.Prices.SliceSplit
 import CollatzDeltaOne.PrimeTransfer.Prices.Truncation
 import CollatzDeltaOne.PrimeTransfer.Prices.PairedMoments
@@ -17,9 +18,9 @@ set_option maxHeartbeats 9600000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-private theorem log_budget {n : ℝ} (hn : 18000000000000000000 ≤ n) :
-    8 * Real.log n - 216 * Real.log 2 ≤ (49/100) * n * (1 / 206500000)^2 := by
-  have hn0 : 0 < n := lt_of_lt_of_le (by positivity : (0:ℝ) < 18000000000000000000) hn
+private theorem log_budget {n : ℝ} (hn : 12270000000000000000 ≤ n) :
+    8 * Real.log n - 216 * Real.log 2 ≤ (49/100) * n * (1 / 172310000)^2 := by
+  have hn0 : 0 < n := lt_of_lt_of_le (by positivity : (0:ℝ) < 12270000000000000000) hn
   have he := Real.log_le_sub_one_of_pos (by positivity : 0 < n / 2^64)
   rw [Real.log_div hn0.ne' (by positivity), Real.log_pow, Nat.cast_ofNat] at he
   linarith only [hn, Real.log_two_lt_d9, he]
@@ -65,15 +66,15 @@ private theorem from_tilt_7 {n s i : ℕ} {a : ℝ} (hn : 0 < (n:ℝ)) (ha : 0 <
   simp only [Real.log_pow, Nat.cast_add, Nat.cast_ofNat]
   linarith only [h]
 
-theorem outer_tail {n s i : ℕ} (hn : 18000000000000000000 ≤ n) (hs : s ≤ n)
-    (hfar : (2:ℝ) * ((n:ℝ)/413000000) < |2*(i:ℝ)-(s:ℝ)|) :
+theorem outer_tail {n s i : ℕ} (hn : 12270000000000000000 ≤ n) (hs : s ≤ n)
+    (hfar : (2:ℝ) * ((n:ℝ)/344620000) < |2*(i:ℝ)-(s:ℝ)|) :
     (n:ℝ)^8 * ((slice s i).card:ℝ) ≤ (2:ℝ)^(s+216) := by
-  let u := (1:ℝ) / 206500000
+  let u := (1:ℝ) / 172310000
   let a := 1+u
   have hu : 0 < u := by unfold u; positivity
   have ha : 0 < a := by unfold a; positivity
-  have hn' : (18000000000000000000:ℝ) ≤ n := by exact_mod_cast hn
-  have hn0 : 0 < (n:ℝ) := lt_of_lt_of_le (by positivity : (0:ℝ) < 18000000000000000000) hn'
+  have hn' : (12270000000000000000:ℝ) ≤ n := by exact_mod_cast hn
+  have hn0 : 0 < (n:ℝ) := lt_of_lt_of_le (by positivity : (0:ℝ) < 12270000000000000000) hn'
   have hd : (n:ℝ)*u ≤ |2*(i:ℝ)-(s:ℝ)| := by
     refine le_trans (le_of_eq ?_) hfar.le
     unfold u
@@ -120,7 +121,7 @@ private theorem fourier_sq (h : ℕ) (p s : Res h → ℝ) (E B : ℝ)
     _ = _ := by ring
 
 def C : ℝ := (1001/100)^7 * 2^249
-def boost : ℝ := 1586000000000
+def boost : ℝ := 764200000000
 
 private def size (n h : ℕ) (f : Res h → ℝ) (x : Res h) : ℝ :=
   (n:ℝ)^7 * (3:ℝ)^h * |diff h f x|
@@ -322,11 +323,11 @@ private theorem gain_eq (d j y : ℕ) :
   rw [triple_indicator]
   exact lift_balance _ _ _
 
-private theorem transport {m y j : ℕ} (d : ℕ) (hb : Fits m (j+1)) (hy : m*3^40 ≤ y)
+private theorem transport {m y j : ℕ} (d : ℕ) (hb : Narrow.Fits m (j+1)) (hy : m*3^40 ≤ y)
     (g : Res j → ℝ) (hg : ∀ x, 0 ≤ g x) :
     (∑ w ∈ starts m y, (3:ℝ)^wt w / 2^m * g (gainPoint d j (point y w))) ≤
       cap m / 3^(j+1) * ∑ x, g x := by
-  refine (cap_sum hb hy (fun z => g (gainPoint d j z)) (fun _ => hg _) ?_).trans ?_
+  refine (Narrow.cap_sum hb hy (fun z => g (gainPoint d j z)) (fun _ => hg _) ?_).trans ?_
   · intro z
     apply congrArg g
     exact (ZMod.natCast_eq_natCast_iff _ _ _).mpr
@@ -378,7 +379,7 @@ private theorem cost_split {a b h i : ℕ} (m y n : ℕ) {S T : Finset (Word b)}
   rw [hdiff, ← mul_add]
   exact mul_le_mul_of_nonneg_left (abs_add_le _ _) (by positivity)
 
-private theorem weighted_sq {m y n h : ℕ} (hb : Fits m (h+1)) (hy : m*3^40 ≤ y)
+private theorem weighted_sq {m y n h : ℕ} (hb : Narrow.Fits m (h+1)) (hy : m*3^40 ≤ y)
     (f : Res h → ℝ) (hs : (∑ x, size n h f x ^ 2) ≤ (3:ℝ)^(h+1) * ((1/340)*C*2^n)^2) :
     cost m y n h f ≤ (1/680) * C * 2^n * charge m y / boost := by
   let R : ℝ := (1/340)*C*2^n
@@ -407,7 +408,7 @@ private theorem weighted_sq {m y n h : ℕ} (hb : Fits m (h+1)) (hy : m*3^40 ≤
     _ ≤ mass (good m) y * (boost*R)^2 + cap m * R^2 := add_le_add le_rfl he
     _ = _ := by unfold charge R; field_simp <;> ring
 
-private theorem weighted_abs {m y n h L : ℕ} (hb : Fits m (h+1)) (hy : m*3^40 ≤ y)
+private theorem weighted_abs {m y n h L : ℕ} (hb : Narrow.Fits m (h+1)) (hy : m*3^40 ≤ y)
     (f : Res h → ℝ) (hs : (n:ℝ)^7 * defect h f ≤ 4 * (2:ℝ)^(n+216) / (L:ℝ)^2) :
     cost m y n h f ≤ charge m y * (4 * (2:ℝ)^(n+216) / (L:ℝ)^2) := by
   refine (transport n hb hy (size n h f) (by intro x; unfold size; positivity)).trans ?_
@@ -457,7 +458,7 @@ private theorem layers_le {m n y a b : ℕ} (hy : m*3^40 ≤ y) (hab : a+b=n) :
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hg (by positivity)) (by positivity)
     _ = _ := by simp only [mul_sum, size, x, d]
 
-private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y)
+private theorem aggregate {L n m y : ℕ} (hb : Narrow.Fits m (n+1)) (hy : m*3^40 ≤ y)
     (hL : 100000 ≤ L) (hn : 100*L ≤ n) (hs : L^2 ≤ n) (htr : 10^19 ≤ n)
     (tail : ∀ {s i : ℕ}, s ≤ n → (2:ℝ) * ((n:ℝ)/(L:ℝ)) < |2*(i:ℝ)-(s:ℝ)| →
       (n:ℝ)^8 * ((slice s i).card:ℝ) ≤ 2^(s+216)) :
@@ -484,7 +485,7 @@ private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y
       ((n:ℝ)+1)^2 * B + (41/10)*w^2*A := by
     refine Tight.count (A := A) hab hw (by unfold A; positivity) hB F ?_
     intro h hhn i hi
-    have hb' : Fits m (h+1) := ⟨hb.1, (Nat.mul_le_mul_left 45 (Nat.succ_le_succ hhn)).trans hb.2⟩
+    have hb' : Narrow.Fits m (h+1) := ⟨hb.1, (Nat.mul_le_mul_left 65 (Nat.succ_le_succ hhn)).trans hb.2⟩
     split
     · rename_i he
       let S := Truncation.kept n b (h-i)
@@ -509,18 +510,18 @@ private theorem aggregate {L n m y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y
         (pow_le_pow_left₀ (by positivity) (by linarith only [hn']) 2) hB) le_rfl
     _ = _ := by unfold A B w; rw [pow_succ (2:ℝ) n, pow_add (2:ℝ) n 216]; ring
 
-def budget : ℝ := (8*2^216 + (41/13600)*C/boost) / 413000000^2
+def budget : ℝ := (8*2^216 + (41/13600)*C/boost) / 344620000^2
 
-theorem weighted_free {m n y : ℕ} (hb : Fits m (n+1)) (hy : m*3^40 ≤ y) (hn : 18000000000000000000 ≤ n) :
+theorem weighted_free {m n y : ℕ} (hb : Narrow.Fits m (n+1)) (hy : m*3^40 ≤ y) (hn : 12270000000000000000 ≤ n) :
     cut m n y ≤ cut m (n+1) y + charge m y * (budget / (n:ℝ)^5) := by
-  have h := aggregate (L := 413000000) hb hy (by decide) ((by decide : 100*413000000 ≤ 18000000000000000000).trans hn)
-    ((by decide : (413000000)^2 ≤ 18000000000000000000).trans hn)
-    ((by decide : 10^19 ≤ 18000000000000000000).trans hn) (by
+  have h := aggregate (L := 344620000) hb hy (by decide) ((by decide : 100*344620000 ≤ 12270000000000000000).trans hn)
+    ((by decide : (344620000)^2 ≤ 12270000000000000000).trans hn)
+    ((by decide : 10^19 ≤ 12270000000000000000).trans hn) (by
       intro s i hs hfar
       rw [Nat.cast_ofNat] at hfar
       exact outer_tail hn hs hfar)
   rw [Nat.cast_ofNat] at h
-  have hp : 0 < n := (by decide : 0 < 18000000000000000000).trans_le hn
+  have hp : 0 < n := (by decide : 0 < 12270000000000000000).trans_le hn
   rw [add_comm (cut m (n+1) y), ← sub_le_iff_le_add, ← mul_div_assoc,
     le_div_iff₀ (by positivity), mul_comm _ ((n:ℝ)^5)]
   exact h

@@ -76,6 +76,20 @@ private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
       nlinarith
     _ = _ := by field_simp <;> ring
 
+/-- Keep the averaging argument independent of the free suffix length. -/
+def sample (stride t y : ℕ) : ℝ := cut (t - t/stride) (t/stride) y
+
+theorem sample_lower (stride t y : ℕ) : mass (good t) y ≤ sample stride t y := by
+  have hh := cut_lower (t - t/stride) (t/stride) y
+  rw [Nat.add_sub_of_le (Nat.div_le_self t stride)] at hh
+  exact hh
+
+theorem sample_upper (stride t y : ℕ) :
+    sample stride t y ≤ mass (univ : Finset (Word t)) y := by
+  have hh := cut_upper (t - t/stride) (t/stride) y
+  rw [Nat.add_sub_of_le (Nat.div_le_self t stride)] at hh
+  exact hh
+
 /-- Data used by the averaging argument. The first size condition
 ensures that every short good word is legal on whole residue classes. -/
 structure Estimate where
@@ -89,9 +103,10 @@ structure Estimate where
   tail_nonneg : ∀ t, 0 ≤ tail t
   pay : ∀ t, start ≤ t → cost t ≤ tail t - tail (t+1)
   reserve : ∀ t, start ≤ t → tail t ≤ 91/1000
+  stride : ℕ := 100
   rate : ∀ t y : ℕ, start ≤ t →
-    value t y ≤ value (t+1) y +
-      cost t * (mass (good (t-t/100)) y + 1)
+    sample stride t y ≤ sample stride (t+1) y +
+      cost t * (mass (good (t-t/stride)) y + 1)
 
 def standard : Estimate where
   start := start
@@ -105,6 +120,7 @@ def standard : Estimate where
   pay := fun t ht => payment K_nonneg ((by decide : 0 < start).trans_le ht)
   reserve := fun t ht => (div_le_div_of_nonneg_left K_nonneg
     (Nat.cast_pos.mpr (by decide : 0 < start)) (Nat.cast_le.mpr ht)).trans reserve_bound
+  stride := 100
   rate := weighted_rate
 
 section
@@ -125,13 +141,13 @@ private theorem short_mass {m x y : ℕ} (hm : m ≤ e.start) (h : x ≡ y [MOD 
   simp only [he]
 
 private def V (z : ℕ → ℕ) (t : ℕ) : ℝ :=
-  ∑ y ∈ range (3^e.start), value t (z y)
+  ∑ y ∈ range (3^e.start), sample e.stride t (z y)
 
 private def M (z : ℕ → ℕ) (t : ℕ) : ℝ :=
   ∑ y ∈ range (3^e.start), mass (good t) (z y)
 
 private theorem dominates (z : ℕ → ℕ) (t : ℕ) : M e z t ≤ V e z t :=
-  sum_le_sum fun y _ => value_lower _ _
+  sum_le_sum fun y _ => sample_lower e.stride _ _
 
 private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank])
     {t : ℕ} (ht : t ≤ e.start) :
@@ -139,7 +155,7 @@ private theorem early {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank])
   sum_congr rfl fun y _ => short_mass e ht (hz y)
 
 private theorem average_rate (z : ℕ → ℕ) {t : ℕ} (ht : e.start ≤ t) :
-    V e z t ≤ V e z (t+1) + e.cost t * (M e z (t-t/100) + (3:ℝ)^e.start) := by
+    V e z t ≤ V e z (t+1) + e.cost t * (M e z (t-t/e.stride) + (3:ℝ)^e.start) := by
   have hs := sum_le_sum (s := range (3^e.start)) (fun y _ => e.rate t (z y) ht)
   rw [sum_add_distrib, ← mul_sum, sum_add_distrib, sum_const, card_range,
     nsmul_eq_mul, mul_one, Nat.cast_pow, Nat.cast_ofNat] at hs
@@ -167,8 +183,8 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^e.rank]
   have step (t : ℕ) (h₁ : r ≤ t) (h₂ : t ≤ n) :
       V e z t ≤ V e z (t+1) + (e.tail t - e.tail (t+1))*(4*S) := by
     refine (average_rate e z (hr₁.trans h₁)).trans (add_le_add le_rfl ?_)
-    have ha : M e z (t-t/100) + (3:ℝ)^e.start ≤ 4*S := by
-      linarith only [hs, hm (t-t/100) ((Nat.sub_le _ _).trans h₂)]
+    have ha : M e z (t-t/e.stride) + (3:ℝ)^e.start ≤ 4*S := by
+      linarith only [hs, hm (t-t/e.stride) ((Nat.sub_le _ _).trans h₂)]
     exact (mul_le_mul_of_nonneg_left ha (e.nonneg t)).trans
       (mul_le_mul_of_nonneg_right (e.pay t (hr₁.trans h₁)) h4)
   have hp (t : ℕ) (ht : r ≤ t) (ht' : t ≤ n) :
@@ -187,7 +203,7 @@ class. The representatives need not all be powers of two. -/
 theorem Estimate.high_on {P : ℕ → Prop}
     (cover : ∀ y : ℕ, y % 3 ≠ 0 → ∃ z, z ≡ y [MOD 3^e.rank] ∧ P z)
     {n : ℕ} (hn : e.start ≤ n) :
-    ∃ z, P z ∧ (318000/1000000:ℝ) ≤ value n z := by
+    ∃ z, P z ∧ (318000/1000000:ℝ) ≤ sample e.stride n z := by
   have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^e.rank] ∧ (z % 3 = 0 ∨ P z) := by
     by_cases hy : y % 3 = 0
     · exact ⟨y, (show y ≡ y [MOD 3^e.rank] by rfl), Or.inl hy⟩
@@ -196,9 +212,9 @@ theorem Estimate.high_on {P : ℕ → Prop}
   choose z hz hu using hex
   have hs := retained e hz hn
   by_contra! h
-  have hall (y : ℕ) : value n (z y) < 318/1000 := by
+  have hall (y : ℕ) : sample e.stride n (z y) < 318/1000 := by
     rcases hu y with hy | hpz
-    · refine (value_upper _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
+    · refine (sample_upper e.stride _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
       have hn' : 2 ≤ n := e.large.trans hn
       have hp : (2:ℝ)^2 ≤ 2^n := pow_le_pow_right₀ (by norm_num) hn'
       rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 1000)]

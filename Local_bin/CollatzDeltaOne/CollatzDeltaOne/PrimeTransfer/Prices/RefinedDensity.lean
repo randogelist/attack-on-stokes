@@ -23,7 +23,7 @@ private theorem telescope {x : ℝ} (hx : 0 < x) :
 
 def estimate : Weighted.Estimate where
   start := chainStart
-  rank := 60*D+3
+  rank := 3*chainStart/5+3
   cost := fun t => K / ((t:ℝ)+1)^4
   tail := fun t => K / (3*(t:ℝ)^3)
   size := by decide
@@ -41,11 +41,12 @@ def estimate : Weighted.Estimate where
     have hp : (0:ℝ) < chainStart := Nat.cast_pos.mpr (by decide)
     refine (div_le_div_of_nonneg_left K_nonneg (by positivity : (0:ℝ) < 3*(chainStart:ℝ)^3) ?_).trans reserve_bound
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hp.le (Nat.cast_le.mpr ht) 3) (by norm_num)
+  stride := 34
   rate := weighted_rate
 
-def s : ℕ := 30*D+1
-def d : ℕ := 23237900077
-def b : ℕ := 23237900078
+def s : ℕ := 3*chainStart/10+1
+def d : ℕ := 11187224856
+def b : ℕ := 11187224858
 def rank : ℕ := s+d+b+3
 def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
@@ -73,7 +74,7 @@ theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTo
 /-- Unconditional lower bound for the natural density of positive
 starts reaching 1 under the ordinary Collatz map. -/
 theorem natural_density :
-    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^257645490915111066972) < δ ∧ δ ≤ 1 ∧
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^59713636616628236100) < δ ∧ δ ≤ 1 ∧
       Tendsto (fun X : ℕ =>
         (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
         atTop (𝓝 δ) := by
@@ -81,7 +82,18 @@ theorem natural_density :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 55599289214737650) (by decide) (by decide)
+
+theorem tower20 :
+    ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^20)) < δ ∧ δ ≤ 1 ∧
+      Tendsto (fun X : ℕ =>
+        (DensityCounts.count (CollatzDensity.Predecessor 1) (X + 1) : ℝ) / (X : ℝ))
+        atTop (𝓝 δ) := by
+  obtain ⟨δ,hl,hu,hd⟩ := density
+  have hf : floorAt rank ≤ bound :=
+    le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
+  refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
+  exact ShortPaths.decimal (k := 55599289214737650) (by decide) (by decide)
 
 theorem tower21 :
     ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^21)) < δ ∧ δ ≤ 1 ∧
@@ -92,7 +104,7 @@ theorem tower21 :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 55599289214737650) (by decide) (by decide)
 
 theorem tower22 :
     ∃ δ : ℝ, 1 / (10:ℝ)^((10:ℕ)^((10:ℕ)^22)) < δ ∧ δ ≤ 1 ∧
@@ -103,9 +115,9 @@ theorem tower22 :
   have hf : floorAt rank ≤ bound :=
     le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   refine ⟨δ, lt_of_lt_of_le ?_ (hf.trans hl), hu, hd⟩
-  exact ShortPaths.decimal (k := 239893380740326878) (by decide) (by decide)
+  exact ShortPaths.decimal (k := 55599289214737650) (by decide) (by decide)
 
-#print axioms tower21
+#print axioms tower20
 #print axioms Shortcut.chain_reach
 #print axioms paired7
 #print axioms weighted_rate

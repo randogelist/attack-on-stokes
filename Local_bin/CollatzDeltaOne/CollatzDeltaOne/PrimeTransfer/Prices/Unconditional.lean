@@ -47,7 +47,7 @@ theorem lower_from (e : Weighted.Estimate) (r : ℕ)
   refine ⟨k+t, (Nat.le_add_left N e.start).trans (Nat.le_add_left t k), ?_⟩
   refine (sub_le_self _ he.le).trans ((Weighted.period_gain hk).trans ?_)
   rw [div_le_iff₀ (by positivity : 0 < (2:ℝ)^k), mul_comm (Inverse.weight _)]
-  exact hv.trans ((value_upper _ _).trans (mass_le_orbit _ ho))
+  exact hv.trans ((Weighted.sample_upper e.stride _ _).trans (mass_le_orbit _ ho))
 
 theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ :=
   lower_from Weighted.standard rank cover hd

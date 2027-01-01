@@ -320,24 +320,32 @@ def refined():
     boost = int(match(r"def boost : ℝ := (\d+)", energy))
     L = int(match(r"aggregate \(L := (\d+)\)", energy))
     assert f"def C : ℝ := (1001/100)^7 * 2^{power}" in energy
-    assert boost**2 <= 140000*D and L**2 <= D and L >= 100000
+    # For p >= 40000, 5*i <= 3*p+15 and 65*b <= 2*p imply 149*(i+b) <= 94*p.
+    margin = 94 - 149*(Q(3,5) + Q(2,65))
+    assert 40000*margin >= 3*149 and 3**94 <= 2**149
+    # t >= 34*d gives m >= 33*d. Keep q=floor(d/100) for the barrier.
+    assert "def chainStart : ℕ := 34 * D" in step
+    assert (2*(33-Q(1,100))-65*(1+Q(1,100))) * D >= 65
+    assert D >= 10**19 and 34*(D+1) <= Q(3401,100)*D
+    assert boost**2 <= 1400*34*D and L**2 <= D and L >= 100000
     # Tangent for log n at 2^64, checked at D and in the linear coefficient.
     tilt = Q(49,100)*Q(2,L)**2
     assert tilt >= Q(8,2**64)
     assert (8*64-216)*Q(693147181,10**9) + 8*(Q(D,2**64)-1) <= tilt*D
     budget = (8*2**216 + Q(41,13600)*Q(1001,100)**7*2**power/boost)/L**2
     geom = 2**5*120*Q(100,99)*100**5
-    reserve = 1400*101**5*(budget+geom)/(3*(100*D)**3)
+    reserve = 1400*Q(3401,100)**5*(budget+100**5*geom)/(3*(34*D)**3)
     assert 0 <= reserve <= Q(91,1000)
     final = read("RefinedDensity")
-    s = 30*D+1
+    s = 3*34*D//10+1
+    assert 5*(2*s+1) == 3*34*D+15
     d = int(match(r"def d : ℕ := (\d+)", final))
     b = int(match(r"def b : ℕ := (\d+)", final))
     assert d*b >= s and d > 0 and b > 0
     rank = s+d+b+3
     k = int(match(r"ShortPaths.decimal \(k := (\d+)", final))
     N = int(match(r"theorem natural_density[\s\S]*?\(10:ℕ\)\^(\d+)", final))
-    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**21
+    assert 3**2251 <= 10**1074 and rank-1 < 2251*k and 1074*k <= N < 10**20
     print("Reserve =", float(reserve), "rank =", rank, "decimal exponent =", N)
 
 
