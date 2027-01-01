@@ -35,11 +35,18 @@ structure NativeConclusion (δ : ℝ) : Prop where
   zero : product δ = 0 ↔ δ = 1
   vanishing : Tendsto ordinaryProduct atTop (𝓝 0) ↔ δ = 1
 
+private theorem density_iff_share {δ : ℝ} :
+    HasDensity δ ↔ Tendsto CollatzDeltaOne.share atTop (𝓝 δ) := by
+  have he : (fun n : ℕ => (count n : ℝ) / n) = CollatzDeltaOne.share := by
+    funext n
+    change (count n : ℝ) / n = CollatzDeltaOne.share n
+    rw [Project.count_eq_prefix] <;> rfl
+  unfold HasDensity
+  rw [he]
+
 theorem native_result : ∃ δ : ℝ, NativeConclusion δ := by
   obtain ⟨δ, hl, hu, ht⟩ := CollatzDeltaOne.Positive.Windows.ChainBound.density
-  have hd : HasDensity δ := by
-    simpa only [HasDensity, Project.count_eq_prefix, CollatzDeltaOne.share,
-      CollatzDeltaOne.hit] using ht
+  have hd : HasDensity δ := density_iff_share.mpr ht
   have hL : projectFloor ≤ δ := hl
   have hp := projectFloor_pos.trans_le hL
   have ho := ordinary_limit hd
@@ -58,9 +65,7 @@ theorem native_result : ∃ δ : ℝ, NativeConclusion δ := by
 theorem vanishing_iff_collatz :
     Tendsto ordinaryProduct atTop (𝓝 0) ↔ CollatzDensity.OrdinaryCollatz := by
   obtain ⟨δ, h⟩ := native_result
-  have hs : Tendsto CollatzDeltaOne.share atTop (𝓝 δ) := by
-    simpa only [CollatzDeltaOne.share, CollatzDeltaOne.hit, HasDensity,
-      Project.count_eq_prefix] using h.density
+  have hs := density_iff_share.mp h.density
   rw [h.vanishing, ← CollatzDeltaOne.PrimeTransfer.Component.ordinary_iff]
   constructor
   · intro he
