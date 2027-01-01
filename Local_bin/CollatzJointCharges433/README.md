@@ -16,8 +16,8 @@ existence of their natural density δ and the inequalities 3 / 2^38053 ≤ δ �
   finite witness for SingleDepth nor a law on arithmetic progressions
   occurs in this proof.
 
-The root lock and the shared source adapter in
-[Proofs433](../CollatzDeltaOneBitwiseVisits/Proofs433) select five
+The root lock and the JointCharges adapter in
+[Proofs433](Proofs433) select five
 exact upstream source revisions. See the [credits](../CollatzDeltaOneBitwiseVisits/THIRD_PARTY/Interval433-NOTICE.txt)
 and [native build prerequisites](../CollatzDeltaOneBitwiseVisits/README.txt).
 Only sources and untrusted numerical proposals are used from the upstream
@@ -25,4 +25,19 @@ Only sources and untrusted numerical proposals are used from the upstream
 A build of Spine.Limit alone checks the reduction, leaving the interval
 estimate as a hypothesis. Only the complete target checks its discharge.
 The entry prints the axiom dependencies of both results for review.
-This source records no native result or certification.
+## Revision 2
+
+The [first run](https://github.com/randogelist/test/actions/runs/53102847151/job/164439559319)
+built Spine.Limit, then ended with exit 130. The new adapter is isolated
+from the BitwiseVisits build. Its module list and data recipes follow
+BitwiseVisits at 290a4ec02a48f41396106cedcd52af93a9d03e05.
+
+Before compilation, [foundation.sh](Proofs433/tools/foundation.sh) adapts
+imports and proof steps in the private staged copies of the Axiom Math
+sources at the locked Foundation revision. It leaves the checkout untouched.
+Two imports use their earlier Data paths. JC433PrefixFree contains the
+same prefix-free predicate as upstream Mathlib. The remaining edits use
+Lean 4.33 conditional lemmas, explicit conversion transparency, direct
+subtraction identities and reductions of Int.toNat on four numerals.
+The statement of main and the five Git revisions are unchanged.
+This revision requires its own native check.

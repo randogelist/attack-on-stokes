@@ -10,8 +10,8 @@ name = "NativeMathlib433"
 path = "../../LeanCutout/NativeMathlib/Mathlib433"
 
 [[require]]
-name = "BitwiseProofs433"
-path = "../CollatzDeltaOneBitwiseVisits/Proofs433"
+name = "JointChargesProofs433"
+path = "Proofs433"
 
 [[lean_lib]]
 name = "JointCharges433"

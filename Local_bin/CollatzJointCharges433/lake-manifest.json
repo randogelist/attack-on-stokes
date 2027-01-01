@@ -14,8 +14,8 @@
     {
       "type": "path",
       "scope": "",
-      "name": "BitwiseProofs433",
-      "dir": "../CollatzDeltaOneBitwiseVisits/Proofs433",
+      "name": "JointChargesProofs433",
+      "dir": "Proofs433",
       "manifestFile": null,
       "inherited": false,
       "configFile": "lakefile.lean"
