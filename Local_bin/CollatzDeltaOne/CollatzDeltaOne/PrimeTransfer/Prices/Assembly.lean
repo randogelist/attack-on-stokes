@@ -132,7 +132,7 @@ theorem assemble (a : Assembly Y bid u R) :
       intro x hx
       obtain ⟨_, h₁, h₂⟩ := hr x (mem_biUnion.mpr ⟨y,hy,hx⟩)
       exact attach_suffix hy' (hp y hy x hx) h₁ h₂
-    _ = ∑ t ∈ (Y.biUnion P).image r, (t:ℝ)⁻¹ := (sum_image hi).symm
+    _ = ∑ t ∈ (Y.biUnion P).image r, (t:ℝ)⁻¹ := by rw [sum_image hi]
     _ ≤ reciprocal R := sum_le_sum_of_subset_of_nonneg hs (fun _ _ _ => by positivity)
 
 #print axioms assemble

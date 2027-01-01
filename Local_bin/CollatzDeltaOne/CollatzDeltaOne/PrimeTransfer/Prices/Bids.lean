@@ -132,7 +132,7 @@ theorem payout :
       have hnext : 0 ≤ u (j+1) := by
         rcases lt_or_eq_of_le (Nat.succ_le_of_lt (mem_range.mp hj)) with h | h
         · exact a.nonneg _ (mem_range.mpr h)
-        · rw [h, a.stop]
+        · exact ((congrArg u h).trans a.stop).ge
       exact mul_le_mul_of_nonneg_left (a.band_bounds j hj).2
         (sub_nonneg.mpr (pow_le_pow_left₀ hnext (a.falling j hj) 33))
 
