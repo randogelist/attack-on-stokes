@@ -212,6 +212,51 @@ BEGIN {
     before[118] = "  convert h1 using 1"
     after[118] = "  convert! h1 using 1"
   }
+  # Later r2 diagnostics and the corresponding product estimates.
+  if (file == "CollatzPosDens/Case3/C3PacketPotential.lean") {
+    before[335] = "    ⟨rfl, rfl⟩ <;> rw [c3NarrowTable, c3GapN.eq_1] <;> norm_num [c3NarrowGapRowsN]"
+    after[335] = "    ⟨rfl, rfl⟩ <;> rw [c3NarrowTable, c3GapN.eq_1] <;> norm_num [c3NarrowGapRowsN,\n      show (1 : ℤ).toNat = 1 from rfl, show (2 : ℤ).toNat = 2 from rfl,\n      show (3 : ℤ).toNat = 3 from rfl, show (4 : ℤ).toNat = 4 from rfl,\n      show (5 : ℤ).toNat = 5 from rfl, show (6 : ℤ).toNat = 6 from rfl,\n      show (7 : ℤ).toNat = 7 from rfl, show (8 : ℤ).toNat = 8 from rfl]"
+  }
+  if (file == "CollatzPosDens/CharSum/ChEnvelopeRhs.lean") {
+    before[56] = "    exact Finset.prod_le_one₀ (fun i _ ↦ (chPairFactor_mem_Icc _ _ _ _ _).1)"
+    after[56] = "    exact Finset.prod_le_one (fun i _ ↦ (chPairFactor_mem_Icc _ _ _ _ _).1)"
+  }
+  if (file == "CollatzPosDens/CharSum/ChEnvelopeRhsRange.lean") {
+    before[60] = "  exact mul_le_of_le_one_right (hvarpi b) <| Finset.prod_le_one₀"
+    after[60] = "  exact mul_le_of_le_one_right (hvarpi b) <| Finset.prod_le_one"
+  }
+  if (file == "CollatzPosDens/CharSum/ChFactorPenalty.lean") {
+    before[53] = "  refine Finset.prod_le_prod₀ (fun i _ => (chRawFactor_mem_Icc n ξ _ _).1) fun i _ => ?_"
+    after[53] = "  refine Finset.prod_le_prod (fun i _ => (chRawFactor_mem_Icc n ξ _ _).1) fun i _ => ?_"
+  }
+  if (file == "CollatzPosDens/CharSum/ChPenalty.lean") {
+    before[145] = "  refine Finset.prod_le_one₀ (fun _ _ => (Real.exp_pos _).le) fun _ _ => ?_"
+    after[145] = "  refine Finset.prod_le_one (fun _ _ => (Real.exp_pos _).le) fun _ _ => ?_"
+  }
+  if (file == "CollatzPosDens/CharSum/ChQfinite.lean") {
+    before[104] = "    refine Finset.prod_le_one₀ (fun _ _ ↦ (Real.exp_pos _).le) fun i _ ↦ ?_"
+    after[104] = "    refine Finset.prod_le_one (fun _ _ ↦ (Real.exp_pos _).le) fun i _ ↦ ?_"
+    before[151] = "    Finset.prod_le_one₀ (fun _ _ ↦ mul_nonneg (chWhiteFactor_nonneg _ _ _ _)"
+    after[151] = "    Finset.prod_le_one (fun _ _ ↦ mul_nonneg (chWhiteFactor_nonneg _ _ _ _)"
+  }
+  if (file == "CollatzPosDens/FirstCrossing/FcLateSurvival.lean") {
+    before[223] = "    _ ≤ ∏ j ∈ Finset.range s, p j := Finset.prod_le_prod fun _ _ => tsub_tsub_le"
+    after[223] = "    _ ≤ ∏ j ∈ Finset.range s, p j := Finset.prod_le_prod' fun _ _ => tsub_tsub_le"
+  }
+  if (file == "CollatzPosDens/Seed/S05LaterBlocksMass.lean") {
+    before[81] = "      Finset.prod_le_prod₀ (fun i hi => hy.2 i hi) fun i hi => hyx.2 i hi"
+    after[81] = "      Finset.prod_le_prod (fun i hi => hy.2 i hi) fun i hi => hyx.2 i hi"
+    before[84] = "      Finset.prod_le_one₀ (fun i hi => (hy.2 i hi).trans (hyx.2 i hi)) fun i hi => hx.2 i hi"
+    after[84] = "      Finset.prod_le_one (fun i hi => (hy.2 i hi).trans (hyx.2 i hi)) fun i hi => hx.2 i hi"
+  }
+  if (file == "CollatzPosDens/StoppingTrace/TrTreeLeafReward.lean") {
+    before[133] = "        refine Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le) fun i _ => ?_"
+    after[133] = "        refine Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le) fun i _ => ?_"
+  }
+  if (file == "Level/FormA/Cover.lean") {
+    before[255] = "            prod_le_prod₀ (fun j _ => norm_nonneg _) fun j _ => norm_blk_le hW hc0 hc.2 j"
+    after[255] = "            Finset.prod_le_prod (fun j _ => norm_nonneg _) fun j _ => norm_blk_le hW hc0 hc.2 j"
+  }
 }
 {
   if (FNR in before) {

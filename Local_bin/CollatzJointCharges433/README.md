@@ -73,3 +73,32 @@ pinned Foundation modules, including all 66 paths with explicit guards.
 The staged outputs matched the expected edits and the originals remained
 unchanged. Altered and truncated test inputs failed their guards. This
 checks the staging process only. See native job logs for Lean results.
+
+## Revision 4
+
+The [complete r2 log](https://github.com/randogelist/test/actions/runs/53107423120/job/164453667220)
+records 22 Foundation module failures and ends with cancellation (exit 130).
+The [r3 prefix](https://github.com/randogelist/test/actions/runs/53109771946/job/164460964120)
+finished successfully on Leaner 2 with exit 0 at 2,210/2,210. All nine
+declarations printed only `propext`, `Classical.choice` and `Quot.sound`.
+The original prefix and its nine proof repairs are unchanged.
+
+[PrefixLater.lean](Prefix433/CollatzDeltaOne/JointCharges/Unconditional/PrefixLater.lean)
+checks the 13 later failures plus six consumers of the product estimates.
+Its native target is `+CollatzDeltaOne.JointCharges.Unconditional.PrefixLater:leanArts`
+in `Prefix433`. Six of those 13 failures involved conditional names and
+three involved conversions of series proofs, both covered by the r3 adapter.
+For the remaining four, revision 4
+
+* reduces the eight possible integer indices explicitly before evaluating
+  the 21 entries in `c3GapN_spec`,
+* uses the two-hypothesis product estimates in `ChPenalty` and `Level.FormA.Cover`,
+* uses the pointwise product estimate over extended nonnegative reals in
+  `FcLateSurvival`.
+
+The same product lemma changes apply at eight further uses in six modules.
+The private staging check compared 136 locked source files against expected
+outputs, including all 76 guarded paths. The original source files remained
+unchanged and the guards rejected altered test inputs. Neither staging nor
+a prefix build establishes the endpoint. The full native target still
+needs its own successful result and axiom review.

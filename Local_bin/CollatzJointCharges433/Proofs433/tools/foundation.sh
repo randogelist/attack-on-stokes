@@ -29,14 +29,21 @@ CollatzPosDens/Case3/C3H17ValuesDataBase.lean
 CollatzPosDens/Case3/C3H17ValuesDataConst.lean
 CollatzPosDens/Case3/C3InitEvent.lean
 CollatzPosDens/Case3/C3InitExceptionMass.lean
+CollatzPosDens/Case3/C3PacketPotential.lean
 CollatzPosDens/Case3/C3PascalSecondTail.lean
 CollatzPosDens/Case3/C3StageNext.lean
 CollatzPosDens/CharSum/ChBlockWeight.lean
+CollatzPosDens/CharSum/ChEnvelopeRhs.lean
+CollatzPosDens/CharSum/ChEnvelopeRhsRange.lean
 CollatzPosDens/CharSum/ChExpCubic.lean
+CollatzPosDens/CharSum/ChFactorPenalty.lean
 CollatzPosDens/CharSum/ChFiber4Numeric.lean
+CollatzPosDens/CharSum/ChPenalty.lean
+CollatzPosDens/CharSum/ChQfinite.lean
 CollatzPosDens/CharSum/ChRaw3Numeric.lean
 CollatzPosDens/FiniteTransfer/TransferEstimate.lean
 CollatzPosDens/FirstCrossing/FcCapSumProp.lean
+CollatzPosDens/FirstCrossing/FcLateSurvival.lean
 CollatzPosDens/FirstCrossing/FcMgf.lean
 CollatzPosDens/FirstCrossing/FcTiltMaximal.lean
 CollatzPosDens/FirstCrossing/FirstCrossingPrefixDisjoint.lean
@@ -67,6 +74,7 @@ CollatzPosDens/Renewal/RnPascalTotal.lean
 CollatzPosDens/Renewal/RnRawMass.lean
 CollatzPosDens/Renewal/RnStraddle.lean
 CollatzPosDens/Seed/HistoryDetermined.lean
+CollatzPosDens/Seed/S05LaterBlocksMass.lean
 CollatzPosDens/Seed/S05OfflawCdf.lean
 CollatzPosDens/Seed/S05OfflawIndex.lean
 CollatzPosDens/StoppingTrace/TrCapFactor.lean
@@ -76,12 +84,14 @@ CollatzPosDens/StoppingTrace/TrFirstStopSet.lean
 CollatzPosDens/StoppingTrace/TrLipConst.lean
 CollatzPosDens/StoppingTrace/TrPrefixFreeMass.lean
 CollatzPosDens/StoppingTrace/TrTreeCostLeaves.lean
+CollatzPosDens/StoppingTrace/TrTreeLeafReward.lean
 CollatzPosDens/StoppingTrace/TrZeroCutoff.lean
 CollatzPosDens/Transfer/PrefixExtension.lean
 CollatzPosDens/Transfer/PrefixFamilyLe.lean
 CollatzPosDens/Transfer/RefDensity.lean
 CollatzPosDens/Transfer/S02FarS.lean
 CollatzPosDens/Transfer/S02Split.lean
+Level/FormA/Cover.lean
 FILES
-[[ $fixed -eq 66 ]]
+[[ $fixed -eq 76 ]]
 printf 'Adapted %d private Foundation modules for Lean 4.33.0\n' "$fixed"

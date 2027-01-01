@@ -15,4 +15,7 @@ path = "../Proofs433"
 
 [[lean_lib]]
 name = "JointChargesPrefixCheck"
-roots = ["CollatzDeltaOne.JointCharges.Unconditional.Prefix"]
+roots = [
+  "CollatzDeltaOne.JointCharges.Unconditional.Prefix",
+  "CollatzDeltaOne.JointCharges.Unconditional.PrefixLater"
+]
