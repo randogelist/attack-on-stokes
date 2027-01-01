@@ -23,7 +23,7 @@ private theorem abs_reflect (s : Bool) (x : ℤ) : |reflect s x| = |x| := by
 
 private theorem factor_reflect (D : ℤ) (c : ℕ) (s : Bool) (x : ℤ) :
     factor D c (reflect s x) = factor D c x := by
-  cases s <;> simp [reflect, factor, weight, mul_neg, neg_div, Real.cos_neg]
+  cases s <;> simp [reflect, factor, CollatzDeltaOne.Positive.TowardOne.Fan.weight, mul_neg, neg_div, Real.cos_neg]
 
 private theorem residues (a : ℤ) (p : ℕ) :
     (a*3^p)%16 = a%16 ∨ (a*3^p)%16 = (a*3)%16 ∨
@@ -141,7 +141,7 @@ theorem reflected_middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ
     have both (a : α × Bool) (ha : a ∈ T) (v : α × Bool) (hv : v ∈ T) :
         a.2 = v.2 ∧ key g (b a.1) = key g (b v.1) := by
       have hh := he a ha v hv
-      unfold x key at hh
+      simp only [key, x] at hh
       unfold key
       rw [h0 a.1 (hu (mem (hT ha))), h0 v.1 (hu (mem (hT hv)))] at hh ⊢
       exact same_sign hs hg hh
@@ -157,7 +157,7 @@ theorem reflected_middle {α : Type} {r g l : ℕ} {star : ℤ} {c : ℕ → ℕ
       obtain ⟨z,hz,rfl⟩ := mem_image.mp hv
       exact (both a ha z hz).2
   have hroot (a : α × Bool) (ha : a ∈ R) : key 1 (x a) ∈ roots star := by
-    unfold key x
+    simp only [key, x]
     rw [h0 a.1 (hu (mem ha))]
     exact root_mem hs _ _
   let A := fun a i => factor ((3:ℤ)^(r+1)) (c (i+1)) (x a (i+1))
