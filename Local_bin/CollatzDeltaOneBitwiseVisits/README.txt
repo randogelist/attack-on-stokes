@@ -46,6 +46,9 @@ This checks the shared project and progression sources without the
 interval proof. It includes ordinary_and_AP and transfer. Only transfer
 needs the explicit interval estimate. A pass here does not verify main.
 
+See BuildTimings.md for the two arithmetic optimizations, the 28-module
+rebuild comparison and separate cache replay timings on Leaner-01.
+
 Full interval proof
 
 The root lock names five immutable Git inputs to Proofs433. The adapter
