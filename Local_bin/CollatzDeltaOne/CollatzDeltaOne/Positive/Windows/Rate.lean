@@ -13,11 +13,11 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 8192
 
 private theorem linear_cap {a t : ℕ} (h : a ≤ t) :
-    cap a ≤ ((3:ℝ)^40+1)*50*((t:ℝ)+1) := by
+    cap a ≤ ((3:ℝ)^3+1)*50*((t:ℝ)+1) := by
   have hp : ((min a 50 : ℕ):ℝ) ≤ 50 := by
     exact_mod_cast ((min_le_right a 50).trans (by decide : (50:ℕ) ≤ 50))
-  have he : ((min a 50 : ℕ):ℝ)*3^40 + 1 ≤ ((3:ℝ)^40+1)*50 := by
-    rw [add_mul, mul_comm ((3:ℝ)^40), one_mul]
+  have he : ((min a 50 : ℕ):ℝ)*3^3 + 1 ≤ ((3:ℝ)^3+1)*50 := by
+    rw [add_mul, mul_comm ((3:ℝ)^3), one_mul]
     exact add_le_add (mul_le_mul_of_nonneg_right hp (by positivity)) (by norm_num)
   unfold cap
   rw [mul_comm]
@@ -39,7 +39,7 @@ private theorem scale (s : ℕ) {D x d c v E A : ℝ} (hD : 0 < D) (hd : D ≤ d
     _ = (c*50*101^3) * (d^(s+3) * E) := by rw [pow_add]; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left h (by positivity)
 
-def constant : ℝ := ((3:ℝ)^40+1)*50*101^3
+def constant : ℝ := ((3:ℝ)^3+1)*50*101^3
 
 /-- For discrepancy of order s+3 the summable tail retains s powers. -/
 def tailCostAt (s : ℕ) (D : ℕ) (A B : ℝ) : ℝ :=

@@ -51,10 +51,10 @@ theorem extend_one (f : Test) (i x : ℕ) :
   simp [wt, offset, Word, Fintype.card_fun, Nat.add_comm]
 
 def stopAt (m : ℕ) (f : Test) : Test := fun i x =>
-  if 5*i ≤ 3*m+200 then f i x else 0
+  if 5*i ≤ 3*m+15 then f i x else 0
 
 def lostAt (m : ℕ) (f : Test) : Test := fun i x =>
-  if 5*i ≤ 3*m+200 then 0 else f i x
+  if 5*i ≤ 3*m+15 then 0 else f i x
 
 theorem read_next (m : ℕ) (f : Test) :
     readout (m+1) f = readout m (extend 1 (stopAt (m+1) f)) := by

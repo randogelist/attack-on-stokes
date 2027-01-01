@@ -15,9 +15,9 @@ private theorem linear_cap {a t : ℕ} (h : a ≤ t) :
     cap a ≤ ((3:ℝ)^40+1)*200*((t:ℝ)+1) := by
   have hp : ((min a 50 : ℕ):ℝ) ≤ 200 := by
     exact_mod_cast ((min_le_right a 50).trans (by decide : (50:ℕ) ≤ 200))
-  have he : ((min a 50 : ℕ):ℝ)*3^40 + 1 ≤ ((3:ℝ)^40+1)*200 := by
+  have he : ((min a 50 : ℕ):ℝ)*3^3 + 1 ≤ ((3:ℝ)^40+1)*200 := by
     rw [add_mul, mul_comm ((3:ℝ)^40), one_mul]
-    exact add_le_add (mul_le_mul_of_nonneg_right hp (by positivity)) (by norm_num)
+    exact add_le_add (mul_le_mul hp (by norm_num : (3:ℝ)^3 ≤ 3^40) (by positivity) (by positivity)) (by norm_num)
   unfold cap
   rw [mul_comm]
   exact mul_le_mul he (add_le_add (Nat.cast_le.mpr h) le_rfl) (by positivity) (by positivity)

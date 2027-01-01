@@ -91,7 +91,7 @@ private theorem lost_middle {p n d y : ℕ} (hb : Fits p (n+d)) (hy : p*3^40 ≤
     intro u hu'
     have hh := good_bound (show Good u from (mem_filter.mp hu').2)
     unfold lostAt
-    have he : 5 * (wt w + wt u) ≤ 3 * (n+p) + 200 := by
+    have he : 5 * (wt w + wt u) ≤ 3 * (n+p) +15 := by
       rw [Nat.mul_add, Nat.mul_add 3 n p, Nat.add_assoc]
       exact Nat.add_le_add hw hh
     exact if_pos he

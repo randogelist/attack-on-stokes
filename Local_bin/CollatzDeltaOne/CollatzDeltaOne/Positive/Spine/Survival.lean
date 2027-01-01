@@ -23,7 +23,7 @@ private def stake {t : ℕ} (w : Word t) : ℝ :=
 private def charge {t : ℕ} (w : Word t) : ℝ :=
   if Good w then stake w else 2
 
-private theorem barrier_charge {t : ℕ} (w : Word t) (h : ¬ 5*wt w ≤ 3*t+200) :
+private theorem barrier_charge {t : ℕ} (w : Word t) (h : ¬ 5*wt w ≤ 3*t+15) :
     2 ≤ stake w := by
   unfold stake
   apply (le_div_iff₀ (by positivity : 0 < (5/4 : ℝ)^t)).mpr
@@ -49,7 +49,7 @@ private theorem barrier_charge {t : ℕ} (w : Word t) (h : ¬ 5*wt w ≤ 3*t+200
     _ = _ := (pow_succ _ 4).symm
 
 private theorem step_good {t : ℕ} (w : Word t) (b : Bool) :
-    Good (firstBit t (b,w)) ↔ Good w ∧ 5*wt (firstBit t (b,w)) ≤ 3*(t+1)+200 := by
+    Good (firstBit t (b,w)) ↔ Good w ∧ 5*wt (firstBit t (b,w)) ≤ 3*(t+1)+15 := by
   have he : Fin.tail (firstBit t (b,w)) = w :=
     congrArg Prod.snd ((firstBit t).symm_apply_apply (b,w))
   rw [Good, he]

@@ -45,38 +45,38 @@ theorem kept_lower (t y : ℕ) : mass (kept t) y ≤ value t y := by
   exact sum_le_sum_of_subset_of_nonneg hs (fun w _ _ => by split <;> positivity)
 
 private def stake {t : ℕ} (w : Word t) : ℝ :=
-  (3/2 : ℝ)^wt w / (5/4 : ℝ)^t
+  (9/4 : ℝ)^wt w / (13/8 : ℝ)^t
 
 private def charge {t : ℕ} (w : Word t) : ℝ :=
   if Good w then stake w else 8
 
-private theorem barrier_charge {t : ℕ} (w : Word t) (h : ¬ 5*wt w ≤ 3*t+200) :
+private theorem barrier_charge {t : ℕ} (w : Word t) (h : ¬ 5*wt w ≤ 3*t+15) :
     8 ≤ stake w := by
   unfold stake
-  apply (le_div_iff₀ (by positivity : 0 < (5/4 : ℝ)^t)).mpr
-  have he : ((8 : ℝ) * (5/4)^t)^5 ≤ ((3/2 : ℝ)^wt w)^5 := by
+  apply (le_div_iff₀ (by positivity : 0 < (13/8 : ℝ)^t)).mpr
+  have he : ((8 : ℝ) * (13/8)^t)^5 ≤ ((9/4 : ℝ)^wt w)^5 := by
     calc
-      _ = (8 : ℝ)^5 * ((5/4)^5)^t := by
+      _ = (8 : ℝ)^5 * ((13/8)^5)^t := by
         rw [mul_pow, ← pow_mul, ← pow_mul, Nat.mul_comm t 5]
-      _ ≤ (3/2 : ℝ)^30 * ((3/2)^3)^t :=
+      _ ≤ (9/4 : ℝ)^15 * ((9/4)^3)^t :=
         mul_le_mul (by norm_num)
           (pow_le_pow_left₀ (by positivity) (by norm_num) t) (by positivity) (by positivity)
-      _ = (3/2 : ℝ)^(30+3*t) := by rw [← pow_mul, ← pow_add]
-      _ ≤ (3/2 : ℝ)^(wt w*5) :=
+      _ = (9/4 : ℝ)^(15+3*t) := by rw [← pow_mul, ← pow_add]
+      _ ≤ (9/4 : ℝ)^(wt w*5) :=
         pow_le_pow_right₀ (by norm_num) (by omega)
       _ = _ := pow_mul _ _ _
   by_contra! hlt
   apply not_lt_of_ge he
   calc
-    _ = ((3/2 : ℝ)^wt w)^4 * (3/2)^wt w := pow_succ _ 4
-    _ < ((3/2 : ℝ)^wt w)^4 * (8 * (5/4)^t) :=
+    _ = ((9/4 : ℝ)^wt w)^4 * (9/4)^wt w := pow_succ _ 4
+    _ < ((9/4 : ℝ)^wt w)^4 * (8 * (13/8)^t) :=
       mul_lt_mul_of_pos_left hlt (by positivity)
-    _ ≤ ((8 : ℝ) * (5/4)^t)^4 * (8 * (5/4)^t) :=
+    _ ≤ ((8 : ℝ) * (13/8)^t)^4 * (8 * (13/8)^t) :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hlt.le 4) (by positivity)
     _ = _ := (pow_succ _ 4).symm
 
 private theorem step_good {t : ℕ} (w : Word t) (b : Bool) :
-    Good (firstBit t (b,w)) ↔ Good w ∧ 5*wt (firstBit t (b,w)) ≤ 3*(t+1)+200 := by
+    Good (firstBit t (b,w)) ↔ Good w ∧ 5*wt (firstBit t (b,w)) ≤ 3*(t+1)+15 := by
   have he : Fin.tail (firstBit t (b,w)) = w :=
     congrArg Prod.snd ((firstBit t).symm_apply_apply (b,w))
   rw [Good, he]
