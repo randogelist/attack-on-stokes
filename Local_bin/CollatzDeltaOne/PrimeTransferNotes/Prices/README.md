@@ -1,0 +1,130 @@
+# Collatz density via several source weightings
+
+For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that reach 1, and let $\delta_1=\lim A(n)/n$. Two different results are relevant.
+
+* [Weighted.natural_density](../../CollatzDeltaOne/Positive/Windows/Weighted/Density.lean) proves $\delta_1>10^{-10^{10^{25}}}$ without hypotheses. [Leaner replay](https://github.com/randogelist/test/actions/runs/53082764992/job/164376207511) at [a0ffa2c](https://github.com/randogelist/attack-on-stokes/commit/a0ffa2ce4eb447f46c082a90d5696a9e578ab6db). The sharper expression is $2.544\,\mathrm{floorAt}(60\cdot 2^{78}+3)$. The proof weights central errors by prefix mass, averages over a complete period, then pays the remaining error from the largest previous average. The retained reserve is $0.318$.
+* The January 1 paper estimates give a much larger candidate
+  $$a=1.54281805\cdot 2^{-36840}\approx1.75095284\cdot 10^{-11090}.$$
+  [Prices.density](../../CollatzDeltaOne/PrimeTransfer/Prices/Endpoint.lean) has **explicit hypotheses** for the measured source intervals, receiver construction and eventual visits. This is a conditional formalization. Neither the finite Python checks nor that Lean theorem discharges all the hypotheses.
+
+The new calculation combines 34 simultaneous sets of weights on the same sources. At each rejection level take the best lower bound they give on actual reciprocal mass. This is legitimate even if the maximizing table changes at every level. The resulting bound is more than 14 times $1.711366453\cdot2^{-36844}$ from the single-table calculation with the same header.
+
+## What to replay
+
+Run `python -B check.py` here with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
+
+The argument builds on Rahil Banthia's [local interval proof](https://github.com/anotb/collatz-density-local/tree/4054f88bfe7775b873b2da95805eb8a397bfb1f9), [paired decoder](https://github.com/anotb/collatz-density-pairs/tree/324fc1d7c4b9c81da40908e73bdc0077183e664f), [source bounds](https://github.com/anotb/collatz-density-sources/tree/719847ffd93bd207f18332e17a23322ec017222e) and [foundation](https://github.com/anotb/collatz-density-foundation/tree/b14a241be34ab9e6a268d5033f3924760f447c22). The following improvements are **inputs from the January 1 working papers**. They are outside the replay above.
+
+| Working paper input | Numerical or analytic requirement |
+|---|---|
+| Delta1, Current, Header and First | Coverage of all units modulo $3^{87}$ with 50 marks in $154+222+418+525+1089=2408$ positions. Successive omissions for widths 525, 418 and 222 are 19773, 24869 and 0. |
+| Reinstantiation, Fourth Edition, Slice | Time 15008 and deficit 1587289 at precision 2091. The exceptional fraction is at most $2^{-1587289/65536}$. The suffix has 17416 positions and 531 marks. Use [route outside](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/D37OpenCore.lean#L60-L108) directly. |
+| Reinstantiation, Fourth Edition, Branch and Decoder | Five net credits and five joint ratios listed in the checker, with the original stage balance and clock loss. |
+| Reinstantiation, Fourth Edition, Supply and Source | Ridge opening and crossing, sibling exclusion, profile transfer, and seven parity shell maxima. We change the early charge and the weights below. |
+| Frontier, Prices, Density and Visit4 | Disjoint receiver assembly and the full-horizon visit lower bound $0.13196807048$ normalized by $3\cdot2^{65}$. Use twice this constant in density conversion. |
+
+## Source budget
+
+For the successful [Ridge sources](https://github.com/anotb/collatz-density-local/blob/78408337962d97892a766d654872536fb8c7c976/D37RidgeVisit.lean#L22-L77) write $A=2^{14233}$, $M=3^{8972}$ and $v(y)=2^{753}(y/A)^{.055}/y$. With $\kappa=.002287$, use the layer price $2^{-\kappa a_j}$ of Supply with $a_j=1.48d-88$, $d=j+1$. The averaged late factor becomes $2^{88\kappa}<1.149699$. At each cut, pay the excess over this price for incident sites at earlier dates using the [fixed-date bound](https://github.com/anotb/collatz-density-local/blob/78408337962d97892a766d654872536fb8c7c976/D37RidgeSmall.lean#L46-L72).
+
+Here is the revised excess calculation. Write $b=.437705-\kappa$ and $t_j=1.58496(21+d)$. At date $0\le m<a_j$ set $a_j-m=h+\theta$ with $h$ an integer and $0\le\theta<1$. The bound for this date is
+
+$$
+2^{29-.40966t_j+.437705+b a_j}
+(1-2^{-\kappa(h+\theta)})2^{-b(h+\theta)}.
+$$
+
+The leading exponent is below $-22.514-.00487d$. The remaining product is at most
+
+$$
+.001586\cdot .74^h\frac{h+\theta}{1+.30\theta}
+\le .001586\cdot .74^h\max\{h,(h+1)/1.30\},
+$$
+
+by $1-e^{-x}\le x$ and $e^x\ge1+x$ with $.693<\log 2<.693147181$. Only $h=0,1,2,3$ require the second endpoint. Sum over $h$ once per layer. Start the geometric sum at $d=60$ since $a_j<0$ earlier. The resulting debit and the other unchanged invoice terms in `budget()` give $T=.00057507103$.
+
+For each of 34 caps, the integer weights in shell $j=0,\ldots,6$ and residue $r_i\bmod243$, $r_0=0$, $r_{i+1}=4r_i+1$, are read in units of $10^{-10}$. Multiply them by $v(y)$ in that shell and use zero beyond. The profile starts with the nine direct bounds, then takes three upper transfer steps as in Supply. The sibling check pays the larger of the direct sum through shell 20 and the leaf charge. It also checks each point cap and each row's dot product with the seven shell maxima. Thus each table gives its own nonnegative weights $t_y$ on the same sources with
+
+$$
+\sum t_y\ge T,\quad t_y\le C\,2^{753}/y,\quad
+\sum_{y\equiv u\bmod M} t_y\le D\,2^{753}/M .
+$$
+
+The dual calculation in [shells.py](shells.py) puts the largest rejection scale within $3\cdot10^{-9}$ of the optimum **for these profile demands and shell maxima**. This only bounds the rightmost endpoint. We do not assert global optimality of the resulting density.
+
+## Using all the tables at once
+
+At the last stage write $p_j=2^{762}\phi(B_j)$ for the scaled exceptional fraction at bid $j\ge1$. Here $\phi(B)=3|B|/(2M)$. The $B_j$ are nested decreasing. Let $j_y$ be the first bid that covers source $y$, possibly infinite. Total **unweighted reciprocal mass**, in units scaled by $2^{753}$, obeys
+
+$$
+A_j=\sum_{j_y\le j}2^{753}/y\ \ge\
+L(p_j),\qquad L(p)=\max\left(0,\max_{C,D}\frac{T-Dp/768}{C}\right).
+$$
+
+Indeed the rejected weight is at most $(2D/3)\,2^{753-762}p_j=Dp_j/768$, and each accepted weight respects its point cap. The sum on the left is independent of the table.
+
+Write $X=\max 768T/D$ and $\beta=-L'$ on the finitely many linear intervals of $[0,X]$. Then $L(p)=\int_0^X\beta(z)\mathbf1_{p<z}\,dz$. Use $r=1+1/262144$, $q=r^{33}$, and $w_j=(r-1)r^{-j}$. Define $j(z)$ to be the first $j$ with $p_j<z$, with the same infinity convention. Put $\ell(z)=1-r^{1-j(z)}$. The two relevant sums are
+
+$$
+\int_0^X\ell(z)\,dz=\sum_{j\ge1}w_j\min(X,p_j)
+\le \sum_{j\ge1}w_jp_j ,
+$$
+
+$$
+\sum_y (2^{753}/y)q^{-j_y}
+=\sum_{j\ge1}(q^{-j}-q^{-j-1})A_j
+\ge\int_0^X\beta(z)q^{-j(z)}\,dz .
+$$
+
+Both identities follow by summing geometric series. The decreasing sets lie in a finite residue space, so there are only finitely many distinct cut points.
+
+With $k$ steps remaining the grid below gives $\sum w_jp_j<X(1-r^{1-k})$. Therefore $u(z)=r^{k-1}(1-\ell(z))$ integrates to at least $X$. Choose piecewise constants $v\ge\beta^{-1/32}$ and put $H=\int v$. Hölder, or the tangent inequality in [Layers.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/Layers.lean), gives
+
+$$
+q^k\sum_y (2^{753}/y)q^{-j_y}
+\ge \int_0^X\beta u^{33}
+\ge X(X/H)^{32}=Y>0.0002824420837 .
+$$
+
+For Lean take the common subdivision by all changes in $j(z)$ and $\beta(z)$. Use the subinterval lengths as weights and $s=X/H$. This uses the same $j_y$ for every table and counts each selected source just once.
+
+## Five-stage calculation
+
+At stage $i$, use the records in [check.py](check.py). Set $a=(24,48,96,192,384,762)$, $h_i=2^{2a_i-a_{i+1}}(1-J_i/49999999)/.525333$ and
+
+$$
+P_i=2^{35+B_i}\frac{2.850287(1.130935)^{32}}{.02449}
+\left(\frac{49153\cdot3^{m_i}}{2\,\mathrm{rad}_i}\right)^{.583}R_i^{33}.
+$$
+
+The Branch and Prices input is that a miss at factor $P_iq^j$ pays at least $G_i(1-r^{-j})$. Taking each residue at its greatest failed index up to a finite cutoff and applying the [stage balance](https://github.com/anotb/collatz-density-local/blob/4054f88bfe7775b873b2da95805eb8a397bfb1f9/D37DeltaIceMeltMass.lean#L80-L148) gives
+$\sum_{j\ge1} w_j\,2^{a_{i+1}}\phi(B_j)\le f_i(k)^2/(h_iG_i)$
+when the current scaled fraction and enlargement are at most $f_i(k)$. Pass to the increasing limit in the cutoff.
+
+The integer grid uses $S=10^{24}$, $N=262144$ and $f_i=F_i/S$. At the terminal row put $V_4(0)=V_4(1)=0$ and use
+$V_4(k)=\lfloor(NV_4(k-1)+\lfloor SX\rfloor)/(N+1)\rfloor$
+for $k\ge2$. This rounds down $SX(1-r^{1-k})$. On earlier rows put $V_i(0)=0$ and use
+$V_i(k)=\lfloor(NV_i(k-1)+F_{i+1}(k-1))/(N+1)\rfloor$.
+After each row set $F_i(k)=\max(0,\lfloor\sqrt{S h_iG_i V_i(k)}\rfloor-1)$.
+A positive entry gives strict slack. For $i<4$ the rounded convolution forces some bid $j\le k$ with scaled fraction strictly below the next allowance at $k-j$. Every positive entry covers the enlargement because $2^{24+a_i}S\le3^{m_i}$.
+
+For these inputs the checker compares all 299 opening times from 14850 through 15148. It bounds fractional powers of two by nested integer square roots rounded both ways. For each time it finds the first crossing or a lower bound on its index if no crossing occurs by step 2000000. Rounding each multiplication by $r$ in both directions proves that $2^t q^{K(t)}$ is smallest at $t=15008$ on this grid.
+
+The first row crosses $S\cdot2^{24-1587289/65536}$ at $K=1073925$, between the integers 858501135356640743170098 and 858501337661419686520291. All prices together satisfy $P=q^K\prod_i P_i<1.166209781\cdot2^{19432}$.
+
+For the last bid of each successful source, append one suffix to each prefix. By the paper disjointness argument the receivers are distinct and no orbit meets two. The prefix families and nonnegative offsets give
+
+$$
+Z=\sum_{t\in\mathcal T}\frac1t
+\ge \frac{3^{531}}{2^{753+17416}P}
+\left(q^k\sum_y (2^{753}/y)q^{-j_y}\right)
+>1.5194015\cdot 2^{-36772}.
+$$
+
+## The harmonic window
+
+The number of odd successes through $2n$ is $A(2n)-A(n)$ since the even successes are doubles. In [Harmonic.lean](../../CollatzDeltaOne/PrimeTransfer/Prices/Harmonic.lean) let $L=10^{15}(t+1)$ and $R=(2\cdot10^{15}+1)(t+1)$. The sum covers odd successes in $(2L+2,2R+2]$ with each reciprocal rounded up by replacing its odd denominator by the preceding even integer. For $N=\lfloor9R/4\rfloor$ this contains the paper visit interval $[\frac49(1-2^{-57})N,\frac89N)$ for all sufficiently large $t$. Thus the full-horizon visit and disjointness estimates give the eventual lower bound $0.13196807048\,Z/(3\cdot2^{65})$ on the window. Lean proves that any such eventual lower bound is at most $\delta_1\cdot0.693147181/2$. Substitution gives $\delta_1>a$ on the paper inputs.
+
+[Leaner replay of the conditional endpoint](https://github.com/randogelist/test/actions/runs/53082930761/job/164376773799) at [ba4b38c](https://github.com/randogelist/attack-on-stokes/commit/ba4b38c64445d64b32e7425ed5808efc566aa002).
+
+With $e_j=(89/(2\cdot10^{16}))^{j+1}$, the checker verifies $e_{772}<a<e_{771}$. If $b=1-\delta_1$ and $J=b\delta_1$, then $J-e(1-e)=(b-e)(\delta_1-e)$. Hence an upper estimate $J\le e_{772}(1-e_{772})$ would imply $b\le e_{772}$. The upper estimate is still required.
