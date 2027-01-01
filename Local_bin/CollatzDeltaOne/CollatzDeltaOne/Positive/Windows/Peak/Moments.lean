@@ -26,7 +26,7 @@ open CollatzDeltaOne.Positive.Effective
 
 open CollatzDeltaOne.Positive.Windows.Staged (Bound raise_order atom_below early_small)
 
-private theorem quota_eight : ((1+pairRho)/2)^1600 ≤ 1 / (1000 * (5:ℝ)^8) := by
+theorem quota_eight : ((1+pairRho)/2)^1600 ≤ 1 / (1000 * (5:ℝ)^8) := by
   have ht : (111961:ℝ)/1000000 ≤ Real.sin (π/28) := by
     refine le_trans ?_ (Real.sin_ge_sub_cube (show 0 ≤ π/28 by positivity))
     have hc : (π/28)^3 ≤ (11221/100000:ℝ)^3 :=

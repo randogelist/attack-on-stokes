@@ -14,7 +14,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 8192
 
-private theorem branch_origin {r n g u L : ℕ} (w : Word (2*n))
+theorem branch_origin {r n g u L : ℕ} (w : Word (2*n))
     (b : Word (2*n) → ℕ → ℤ) {m : ℕ → ℤ}
     (h : Chain (3^(r+1)) (pc w) (b w) m n)
     (hb : Centered (3^(r+1)) (b w) n) (hne : b w u ≠ 0)
@@ -80,7 +80,7 @@ private theorem many_origins {r n g K L : ℕ}
   change 13*K ≤ ((range (14*K)).filter P).card
   omega
 
-private theorem weighted_average {α : Type} (S : Finset α) (K : ℕ) (hK : 0 < K)
+theorem weighted_average {α : Type} (S : Finset α) (K : ℕ) (hK : 0 < K)
     (P : ℕ → α → Prop) (F : α → ℝ) (hF : ∀ w ∈ S, 0 ≤ F w)
     (hc : ∀ w ∈ S, 13*K ≤ ((range (14*K)).filter fun a => P a w).card)
     {B : ℝ} (hB : ∀ a < 14*K, (∑ w ∈ S.filter (P a), F w) ≤ B) :

@@ -27,7 +27,7 @@ private theorem log_budget {n : ℝ} (hn : 2^327 ≤ n) :
   rw [show n * (1 / 2^157)^2 = 8192 * (n / 2^327) by ring]
   linarith only [hx, ht, he]
 
-private theorem log_tilt {n s d u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/3)
+theorem log_tilt {n s d u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/3)
     (hs : 0 ≤ s) (hsn : s ≤ n) (hd : 2*n*u ≤ d)
     (hb : 11 * Real.log n ≤ n * u^2) :
     11 * Real.log n + s * Real.log ((1+(1+u)^2)/(2*(1+u))) ≤ d * Real.log (1+u) := by
@@ -50,7 +50,7 @@ private theorem log_tilt {n s d u : ℝ} (hu : 0 < u) (hu' : u ≤ 1/3)
     _ = (2*n*u) * (3/4*u) := by ring
     _ ≤ _ := mul_le_mul hd hlow (by positivity) ((by positivity : 0 ≤ 2*n*u).trans hd)
 
-private theorem from_tilt {n s i : ℕ} {a : ℝ} (hn : 0 < (n:ℝ)) (ha : 0 < a)
+theorem from_tilt {n s i : ℕ} {a : ℝ} (hn : 0 < (n:ℝ)) (ha : 0 < a)
     (h : 11 * Real.log n + (s:ℝ) * Real.log ((1+a^2)/(2*a)) ≤
       (2*(i:ℝ)-(s:ℝ)) * Real.log a) :
     (n:ℝ)^11 * ((slice s i).card:ℝ) ≤ (2:ℝ)^s := by

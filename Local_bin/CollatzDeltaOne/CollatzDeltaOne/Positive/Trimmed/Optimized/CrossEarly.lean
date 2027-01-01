@@ -117,7 +117,7 @@ theorem irregular_card {i n : ℕ} (hn : n = 199*i/250) :
   rw [pow_mul (2:ℝ) 2 n, show (2:ℝ)^2 = 4 by norm_num]
   ring
 
-private theorem outside_bound (k : ℕ) :
+theorem outside_bound (k : ℕ) :
     0 ≤ outsideFive k ∧ ∀ i n : ℕ, n=199*i/250 →
       (((i:ℝ)+1)^k * ((univ.filter fun w : Word (2*n) => ¬Regular i (wt w)).card:ℝ)
         ≤ outsideFive k * (4:ℝ)^n) ∧

@@ -18,7 +18,7 @@ set_option maxHeartbeats 9600000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-private theorem modulus {n b h : ℕ} (h₁ : 1000*(h+1) ≤ 503*n) (h₂ : 4*n ≤ 5*b) :
+theorem modulus {n b h : ℕ} (h₁ : 1000*(h+1) ≤ 503*n) (h₂ : 4*n ≤ 5*b) :
     (3:ℝ)^(h+1) ≤ 2^b := by
   apply (pow_le_pow_iff_left₀ (by positivity : 0 ≤ (3:ℝ)^(h+1))
     (by positivity : 0 ≤ (2:ℝ)^b) (by decide : (1000:ℕ) ≠ 0)).mp
@@ -88,7 +88,7 @@ private theorem outer_layer {n a b h i : ℕ}
       mul_le_mul_of_nonneg_left (layer_basic a b h i) (by positivity)
     _ ≤ _ := by rw [mul_left_comm]; exact mul_le_mul_of_nonneg_left hc (by norm_num)
 
-private theorem layers (a b : ℕ) :
+theorem layers (a b : ℕ) :
     err (a+b) ≤ ∑ h ∈ range (a+b+1), ∑ i ∈ range (h+1), defect h (layer a b h i) := by
   unfold err
   apply sum_le_sum
