@@ -3,13 +3,13 @@
 For the ordinary Collatz map let $A(n)$ count positive starts through $n$ that reach 1, and let $\delta_1=\lim A(n)/n$. Two different results are relevant.
 
 * [Weighted.natural_density](../../CollatzDeltaOne/Positive/Windows/Weighted/Density.lean) proves $\delta_1>10^{-10^{10^{25}}}$ without hypotheses. [Leaner replay](https://github.com/randogelist/test/actions/runs/53082764992/job/164376207511) at [a0ffa2c](https://github.com/randogelist/attack-on-stokes/commit/a0ffa2ce4eb447f46c082a90d5696a9e578ab6db). The sharper expression is $2.544\,\mathrm{floorAt}(60\cdot 2^{78}+3)$. The proof weights central errors by prefix mass, averages over a complete period, then pays the remaining error from the largest previous average. The retained reserve is $0.318$.
-* [Route.natural_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Route.lean) proves the **conditional** estimate
+* [Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) proves the **conditional** estimate
   $$\delta_1>1.54281805130709276\cdot 2^{-36840}\approx1.75095284606\cdot 10^{-11090}.$$
   This keeps the exact rational source yield $X(X/H)^{32}$ with $H=8.508432619107$ through the final division. The earlier [Prices.density](../../CollatzDeltaOne/PrimeTransfer/Prices/Endpoint.lean) rounded the yield first and obtained $a=1.54281805\cdot2^{-36840}$ from aggregate hypotheses. Both statements concern the ordinary Collatz count. The larger value is still conditional on the inputs below.
 
 ## What remains to prove
 
-[Prices.paper_density](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean) specializes the route to the paper’s grid and source budget. It takes two arguments in addition to the finite source set. The objects in this table must be supplied together for the same sources.
+[Prices.grid_threshold](../../CollatzDeltaOne/PrimeTransfer/Prices/Paper.lean#L18-L22) proves the numerical crossing without hypotheses. The density theorem requires two inputs for the same finite source set.
 
 | Argument | What the proof uses | What remains |
 |---|---|---|
@@ -20,7 +20,7 @@ The offers use the actual [five-stage price](../../CollatzDeltaOne/PrimeTransfer
 
 The [comparison ledger](../../CollatzDeltaOne/PrimeTransfer/Prices/Ledger.lean) checks the rounding at all 221 dates from 25 through 245. The [delayed comparison](../../CollatzDeltaOne/PrimeTransfer/Prices/Projection.lean) gives $0.13196807048$ from those prices and the mass and renewal estimates. The [forecast hypothesis](../../CollatzDeltaOne/PrimeTransfer/Prices/Certified.lean) still requires the analytic estimates for the actual mass and the eventual supply of distinct affine visits. [Visits](../../CollatzDeltaOne/PrimeTransfer/Prices/Visits.lean) and [Starts](../../CollatzDeltaOne/PrimeTransfer/Prices/Starts.lean) turn that supply into a single odd-start harmonic bound.
 
-[Leaner passed the preceding five-stage version](https://github.com/randogelist/test/actions/runs/53085648467/job/164385356370). The sharper `Route.natural_density` compiled as a dependency in the [subsequent build](https://github.com/randogelist/test/actions/runs/53086009116/job/164386517782), which was cancelled during grid processing. The [139-block version](https://github.com/randogelist/attack-on-stokes/commit/46cc1d62e6b4b800236722082735929fc2984a64) has a [separate Leaner request](https://github.com/randogelist/test/blob/b3ee8464a4e6413596b53292485fc399f50424b2/requests/collatz-prices-r31-e01-46cc1d62e6b4.json). Its Lean result is pending.
+[Leaner verified the complete target](https://github.com/randogelist/test/actions/runs/53089622197/job/164397982211) at [46cc1d6](https://github.com/randogelist/attack-on-stokes/commit/46cc1d62e6b4b800236722082735929fc2984a64) via the [pinned request](https://github.com/randogelist/test/blob/b3ee8464a4e6413596b53292485fc399f50424b2/requests/collatz-prices-r31-e01-46cc1d62e6b4.json). Both `grid_threshold` and `paper_density` report only `propext`, `Classical.choice` and `Quot.sound`. The `Certificate` module built in 9.2 seconds in this run.
 
 The new calculation combines 34 simultaneous sets of weights on the same sources. At each rejection level take the best lower bound they give on actual reciprocal mass. This is legitimate even if the maximizing table changes at every level. The resulting bound is more than 14 times $1.711366453\cdot2^{-36844}$ from the single-table calculation with the same header.
 
@@ -47,11 +47,13 @@ $$
 
 Nonnegative coefficients suffice on $[0,z]$. When $z=0$, check the constant term. Use degree 3 for the updates and degree 6 for the squares. [The induction](../../CollatzDeltaOne/PrimeTransfer/Prices/Block.lean) passes only five lower bounds and the position between blocks.
 
+[The fitting algorithm](fit.py) solves the cubic difference equation with a nonnegative correction for the starting value. It interpolates four rounded roots and lowers the constant term to cover the worst square residual. Lean checks the resulting inequalities independently of how the coefficients were found.
+
 The independent integer replay gives the lower bound $858501164130565213010818$, above the opening target. Direct evaluation gives $858501337661419686520291$. The block test does not require the exact result or minimality of the crossing date.
 
 ## What to replay
 
-From a checkout, run `python -B replay.py` here to check the constants in the Lean files, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and check the cubics. Add `--full` to evaluate the grid one column at a time. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
+From a checkout, run `python -B replay.py` here to check the constants in the Lean files, unpack the 221 ledger entries, reproduce the sharpened rational conversion, and check the cubics. Add `--full` to evaluate the grid one column at a time. Run `python -B fit.py` to regenerate the 5,560 signed coefficients from the 139 lengths and compare them with the stored witnesses. Run `python -B check.py` with Python 3.10 or later. No downloads or extra packages are needed. [shells.py](shells.py) checks the 34 tables by rational arithmetic. [check.py](check.py) checks the updated source budget, slope integral, grid, crossing, price, conversion, and threshold. Floats and decimals only display results.
 
 The argument builds on Rahil Banthia's [local interval proof](https://github.com/anotb/collatz-density-local/tree/4054f88bfe7775b873b2da95805eb8a397bfb1f9), [paired decoder](https://github.com/anotb/collatz-density-pairs/tree/324fc1d7c4b9c81da40908e73bdc0077183e664f), [source bounds](https://github.com/anotb/collatz-density-sources/tree/719847ffd93bd207f18332e17a23322ec017222e) and [foundation](https://github.com/anotb/collatz-density-foundation/tree/b14a241be34ab9e6a268d5033f3924760f447c22). The January 1 working papers supply the following inputs. The arithmetic checks above use their numerical consequences.
 
