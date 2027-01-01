@@ -146,7 +146,7 @@ theorem spaced_mass_one_peak {l W K : ℕ} (hl : (K*W)^2 ≤ 3*l)
   rw [Nat.mul_add K (4^l) (W * Nat.centralBinom l), ← Nat.mul_assoc K W]
   exact Nat.add_le_add_left h _
 
-private theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
+theorem peak_card {α : Type} {l W K : ℕ} (hk : 0 < K) (hw : 0 < W)
     (hl : (K*W)^2 ≤ 3*l)
     (T : Finset α) (u : α → Word (2*l)) (hin : Set.InjOn u ↑T)
     (hs : ∀ w ∈ T, ∀ v ∈ T, wt (u v) < wt (u w) → W ≤ wt (u w) - wt (u v)) :

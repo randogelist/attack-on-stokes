@@ -17,16 +17,16 @@ set_option maxHeartbeats 9600000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-private theorem central_layer {n a b h i : ℕ}
-    (hn : 2^304 ≤ n) (hab : a+b=n) (ha : a=n/5) (hi : i ≤ h)
-    (hi' : |2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/2^146))
-    (hj' : |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/2^146)) :
-    (n:ℝ)^8 * defect h (layer a b h i) ≤ 6 * 11^8 * 2^1388 * (2:ℝ)^n := by
+private theorem central_layer {n a b h i P L : ℕ}
+    (moment : Staged.Bound 8 P) (hL : 1000 ≤ L) (hn : L ≤ n) (hab : a+b=n) (ha : a=n/5) (hi : i ≤ h)
+    (hi' : |2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ)))
+    (hj' : |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ))) :
+    (n:ℝ)^8 * defect h (layer a b h i) ≤ 6 * 11^8 * 2^P * (2:ℝ)^n := by
   have hn' : 1000 ≤ (n:ℝ) := by exact_mod_cast (show 1000 ≤ n by omega)
   have he : (a:ℝ)+(b:ℝ) = (n:ℝ) := by exact_mod_cast hab
   have ha' : (n:ℝ) ≤ 5*((a:ℝ)+1) := by exact_mod_cast (show n ≤ 5*(a+1) by omega)
-  have hw : (n:ℝ)/2^146 ≤ (n:ℝ)/1000 :=
-    div_le_div_of_nonneg_left (Nat.cast_nonneg _) (by norm_num) (by norm_num)
+  have hw : (n:ℝ)/(L:ℝ) ≤ (n:ℝ)/1000 :=
+    div_le_div_of_nonneg_left (Nat.cast_nonneg _) (by norm_num) (by exact_mod_cast hL)
   have hh : 1000*(h+1) ≤ 503*n := by
     rw [Nat.cast_sub hi] at hj'
     have h' : (1000:ℝ)*((h:ℝ)+1) ≤ 503*(n:ℝ) := by
@@ -35,34 +35,38 @@ private theorem central_layer {n a b h i : ℕ}
   have hr : (n:ℝ) ≤ 11*((i:ℝ)+1) := by
     linarith only [hn',ha',hw,(abs_le.mp hi').1]
   have hc := Central.center (h := h) (a := a) (b := b) (i := i) (k := 8)
-    (by positivity : 0 ≤ (2:ℝ)^1388) (Peak.modulus (b := b) hh (by omega))
-    (fun z hz => order8 h z hz a i (h-i) (by omega))
+    (by positivity : 0 ≤ (2:ℝ)^P) (Peak.modulus (b := b) hh (by omega))
+    (fun z hz => moment h z hz a i (h-i) (by omega))
   rw [hab] at hc
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg _) hr 8)
     (show 0 ≤ defect h (layer a b h i) from sum_nonneg fun _ _ => abs_nonneg _)).trans ?_
   rw [mul_pow, mul_assoc]
   exact (mul_le_mul_of_nonneg_left hc (by positivity : (0:ℝ) ≤ 11^8)).trans_eq (by ring)
 
-private theorem outer_layer {n a b h i : ℕ}
-    (hn : 2^304 ≤ n) (hab : a+b=n)
-    (hout : ¬ (|2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/2^146) ∧
-      |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/2^146))) :
-    (n:ℝ)^8 * defect h (layer a b h i) ≤ 4 * (2:ℝ)^n / 2^292 := by
+private theorem outer_layer {n a b h i L : ℕ}
+    (hL : 1000 ≤ L) (hn : L^2 ≤ n)
+    (tail : ∀ {s i : ℕ}, s ≤ n → (2:ℝ) * ((n:ℝ)/(L:ℝ)) < |2*(i:ℝ)-(s:ℝ)| →
+      (n:ℝ)^11 * ((slice s i).card:ℝ) ≤ 2^s) (hab : a+b=n)
+    (hout : ¬ (|2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ)) ∧
+      |2*((h-i:ℕ):ℝ)-(b:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ)))) :
+    (n:ℝ)^8 * defect h (layer a b h i) ≤ 4 * (2:ℝ)^n / (L:ℝ)^2 := by
   have hc : (n:ℝ)^11 * (((slice a i).card:ℝ) * (slice b (h-i)).card) ≤ (2:ℝ)^n := by
     rw [show (2:ℝ)^n = 2^a * 2^b by rw [← pow_add, hab]]
-    by_cases h₁ : |2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/2^146)
-    · have h₂ : 2*((n:ℝ)/2^146) < |2*((h-i:ℕ):ℝ)-(b:ℝ)| :=
+    by_cases h₁ : |2*(i:ℝ)-(a:ℝ)| ≤ 2*((n:ℝ)/(L:ℝ))
+    · have h₂ : 2*((n:ℝ)/(L:ℝ)) < |2*((h-i:ℕ):ℝ)-(b:ℝ)| :=
         lt_of_not_ge (fun e => hout ⟨h₁,e⟩)
       rw [mul_left_comm]
-      exact mul_le_mul (slice_bound _ _) (outer_tail hn (by omega : b ≤ n) h₂)
+      exact mul_le_mul (slice_bound _ _) (tail (by omega : b ≤ n) h₂)
         (by positivity) (by positivity)
     · rw [← mul_assoc]
-      exact mul_le_mul (outer_tail hn (by omega : a ≤ n) (lt_of_not_ge h₁))
+      exact mul_le_mul (tail (by omega : a ≤ n) (lt_of_not_ge h₁))
         (slice_bound _ _) (by positivity) (by positivity)
-  have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
-  have hs : (2:ℝ)^292 ≤ (n:ℝ)^3 :=
-    (show (2:ℝ)^292 ≤ n by exact_mod_cast (show (2:ℕ)^292 ≤ n by omega)).trans
+  have hLn : 1 ≤ L^2 := one_le_pow₀ (by omega)
+  have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast hLn.trans hn
+  have hs : (L:ℝ)^2 ≤ (n:ℝ)^3 :=
+    (show (L:ℝ)^2 ≤ n by exact_mod_cast hn).trans
       (by simpa only [pow_one] using pow_le_pow_right₀ hn' (by decide : (1:ℕ) ≤ 3))
+  have hpos : 0 < L := by omega
   rw [le_div_iff₀ (by positivity)]
   have he : 0 ≤ defect h (layer a b h i) := sum_nonneg fun _ _ => abs_nonneg _
   calc
@@ -73,22 +77,26 @@ private theorem outer_layer {n a b h i : ℕ}
       mul_le_mul_of_nonneg_left (layer_basic a b h i) (by positivity)
     _ ≤ _ := by rw [mul_left_comm]; exact mul_le_mul_of_nonneg_left hc (by norm_num)
 
-def total : ℝ := (16 + 18 * (6 * 11^8 * 2^1388)) / 2^292
-
-theorem histogram (n : ℕ) (hn : 2^304 ≤ n) :
-    (n:ℝ)^6 * err n ≤ total * (2:ℝ)^n := by
+/-- Transfer any eighth-moment estimate and outer-slice bound to the histogram.
+L is the denominator of the relative window width. -/
+theorem histogram_from {P L n : ℕ} (moment : Staged.Bound 8 P)
+    (hL : 1000 ≤ L) (hn : L ≤ n) (hs : L^2 ≤ n)
+    (tail : ∀ {s i : ℕ}, s ≤ n → (2:ℝ) * ((n:ℝ)/(L:ℝ)) < |2*(i:ℝ)-(s:ℝ)| →
+      (n:ℝ)^11 * ((slice s i).card:ℝ) ≤ 2^s) :
+    (n:ℝ)^6 * err n ≤ ((16 + 18 * (6 * 11^8 * 2^P)) / (L:ℝ)^2) * (2:ℝ)^n := by
+  have hpos : 0 < L := by omega
   let a := n/5
   let b := n-a
   have hab : a+b=n := Nat.add_sub_of_le (Nat.div_le_self n 5)
-  let w := (n:ℝ)/2^146
-  let A := 6 * 11^8 * 2^1388 * (2:ℝ)^n
-  let B := 4 * (2:ℝ)^n / 2^292
+  let w := (n:ℝ)/(L:ℝ)
+  let A := 6 * 11^8 * 2^P * (2:ℝ)^n
+  let B := 4 * (2:ℝ)^n / (L:ℝ)^2
   let F := fun h i => (n:ℝ)^8 * defect h (layer a b h i)
   have hn' : 1 ≤ (n:ℝ) := by exact_mod_cast (show 1 ≤ n by omega)
   have hw : 1 ≤ w := by
     unfold w
     rw [le_div_iff₀ (by positivity), one_mul]
-    exact_mod_cast (show (2:ℕ)^146 ≤ n by omega)
+    exact_mod_cast hn
   have hB : 0 ≤ B := by unfold B; positivity
   have hh : (∑ h ∈ range (n+1), ∑ i ∈ range (h+1), F h i) ≤
       ((n:ℝ)+1)^2 * B + 18*w^2*A := by
@@ -96,10 +104,10 @@ theorem histogram (n : ℕ) (hn : 2^304 ≤ n) :
     intro h _ i hi
     split
     · rename_i he
-      exact (central_layer hn hab rfl hi he.1 he.2).trans (le_add_of_nonneg_left hB)
+      exact (central_layer moment hL hn hab rfl hi he.1 he.2).trans (le_add_of_nonneg_left hB)
     · rename_i he
       rw [add_zero]
-      exact outer_layer hn hab he
+      exact outer_layer hL hs tail hab he
   have hsum : (n:ℝ)^8 * err n ≤ ∑ h ∈ range (n+1), ∑ i ∈ range (h+1), F h i := by
     have hl := Peak.layers a b
     rw [hab] at hl
@@ -114,7 +122,19 @@ theorem histogram (n : ℕ) (hn : 2^304 ≤ n) :
     _ ≤ (2*(n:ℝ))^2 * B + 18*w^2*A :=
       add_le_add (mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ (by positivity) (by linarith only [hn']) 2) hB) le_rfl
-    _ = _ := by unfold A B w total; ring
+    _ = _ := by unfold A B w; ring
+
+def total : ℝ := (16 + 18 * (6 * 11^8 * 2^1388)) / 2^292
+
+theorem histogram (n : ℕ) (hn : 2^304 ≤ n) :
+    (n:ℝ)^6 * err n ≤ total * (2:ℝ)^n := by
+  have hh := histogram_from (L := 2^146) order8 (by decide) (by omega : 2^146 ≤ n)
+    (by omega) (by
+      intro s i hs hfar
+      rw [Nat.cast_pow, Nat.cast_ofNat] at hfar
+      exact outer_tail hn hs hfar)
+  rw [Nat.cast_pow, Nat.cast_ofNat, ← pow_mul (2:ℝ) 146 2] at hh
+  exact hh
 
 def start : ℕ := 100 * 2^304
 def rank : ℕ := TowardOne.Median.rank start
