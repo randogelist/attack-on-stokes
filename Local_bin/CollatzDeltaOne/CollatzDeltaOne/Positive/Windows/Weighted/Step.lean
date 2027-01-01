@@ -114,7 +114,7 @@ theorem K_nonneg : 0 ≤ K := by
   unfold K budget boost C
   positivity
 
-theorem reserve_bound : K / (start:ℝ) ≤ 1/10 := by
+theorem reserve_bound : K / (start:ℝ) ≤ 91/1000 := by
   norm_num [K, start, D, budget, C, boost, geom,
     ConditionalClosure.Reciprocal20.expConstant, Nat.factorial]
 
@@ -151,9 +151,9 @@ theorem weighted_rate (t y : ℕ) (ht : start ≤ t) :
   have hb : 0 ≤ budget := by unfold budget C boost; positivity
   have hw : boost^2 ≤ v := by
     have hrt : (start:ℝ) ≤ t := Nat.cast_le.mpr ht
-    norm_num [start, D] at hrt
-    unfold v boost
-    linarith only [hrt]
+    unfold v
+    refine le_trans ?_ (mul_le_mul_of_nonneg_left (add_le_add hrt (le_refl 1)) (by norm_num : (0:ℝ) ≤ 28*50))
+    norm_num [start, D, boost]
   have hc (a : ℕ) (ha : a ≤ t) : cap a ≤ v :=
     (linear_cap ha).trans_eq (by unfold v; ring)
   have hc' : charge m y ≤ v*(M+1) := by

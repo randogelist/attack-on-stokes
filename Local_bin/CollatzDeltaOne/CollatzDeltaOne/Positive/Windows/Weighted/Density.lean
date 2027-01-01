@@ -15,8 +15,8 @@ set_option maxHeartbeats 9600000
 set_option maxRecDepth 8192
 set_option exponentiation.threshold 4000
 
-def rank : ℕ := 61 * D
-def bound : ℝ := 2127344 / 1000000 * floorAt rank
+def rank : ℕ := 60 * D + 3
+def bound : ℝ := 2544000 / 1000000 * floorAt rank
 
 private theorem legal_upper {m T : ℕ} (hm : m ≤ T) (w : Word m) :
     (∑ y ∈ range (3^T), if Legal y w then (3:ℝ)^wt w / 2^m else 0) ≤
@@ -113,7 +113,7 @@ private theorem payment {K : ℝ} (hK : 0 ≤ K) {t : ℕ} (ht : 0 < t) :
     _ = _ := by field_simp <;> ring
 
 private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
-    {n : ℕ} (hn : start ≤ n) : (3:ℝ)^start * (3/10) ≤ V z n := by
+    {n : ℕ} (hn : start ≤ n) : (3:ℝ)^start * (318/1000) ≤ V z n := by
   have hv : (3:ℝ)^start * (1/2) ≤ V z start := by
     apply le_trans _ (dominates z start)
     rw [early hz le_rfl]
@@ -149,16 +149,16 @@ private theorem retained {z : ℕ → ℕ} (hz : ∀ y, z y ≡ y [MOD 3^rank])
         (hstart.trans_le (hr₁.trans h))
       linarith only [ih htn, step t h htn, hpay]
   have hl := (hp n hr₂ le_rfl).trans (sub_le_self _ (by positivity))
-  have hk : K / (r:ℝ) ≤ 1/10 :=
+  have hk : K / (r:ℝ) ≤ 91/1000 :=
     (div_le_div_of_nonneg_left hK (Nat.cast_pos.mpr hstart) (Nat.cast_le.mpr hr₁)).trans
       reserve_bound
-  have hkr : K*(4*S)/(r:ℝ) ≤ (1/10)*(4*S) :=
+  have hkr : K*(4*S)/(r:ℝ) ≤ (91/1000)*(4*S) :=
     (show K*(4*S)/(r:ℝ) = K/(r:ℝ)*(4*S) by ring).trans_le
       (mul_le_mul_of_nonneg_right hk (by positivity))
   linarith only [hs, hl, hkr]
 
 private theorem high {n : ℕ} (hn : start ≤ n) :
-    ∃ k : ℕ, k < 2*3^(rank-1) ∧ (265918/1000000:ℝ) ≤ value n (4*2^k) := by
+    ∃ k : ℕ, k < 2*3^(rank-1) ∧ (318000/1000000:ℝ) ≤ value n (4*2^k) := by
   have hex (y : ℕ) : ∃ z : ℕ, z ≡ y [MOD 3^rank] ∧
       (z % 3 = 0 ∨ ∃ k : ℕ, k < 2*3^(rank-1) ∧ z = 4*2^k) := by
     by_cases hy : y % 3 = 0
@@ -168,24 +168,24 @@ private theorem high {n : ℕ} (hn : start ≤ n) :
   choose z hz hu using hex
   have hs := retained hz hn
   by_contra! h
-  have hall (y : ℕ) : value n (z y) < 3/10 := by
+  have hall (y : ℕ) : value n (z y) < 318/1000 := by
     rcases hu y with hy | ⟨k,hk,he⟩
     · refine (value_upper _ _).trans_lt ((mass_nonunit _ hy).trans_lt ?_)
       have hn' : 2 ≤ n := (show 2 ≤ start by decide).trans hn
       have hp : (2:ℝ)^2 ≤ 2^n := pow_le_pow_right₀ (by norm_num) hn'
-      rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 10)]
+      rw [div_lt_div_iff₀ (by positivity : 0 < (2:ℝ)^n) (by norm_num : (0:ℝ) < 1000)]
       linarith only [hp]
     · rw [he]
-      exact (h k hk).trans (by norm_num)
-  have ht : V z n < ∑ _y ∈ range (3^start), (3/10:ℝ) :=
+      exact (h k hk).trans_eq (by norm_num)
+  have ht : V z n < ∑ _y ∈ range (3^start), (318/1000:ℝ) :=
     sum_lt_sum (fun y _ => (hall y).le)
       ⟨0,mem_range.mpr (by positivity : 0 < (3:ℕ)^start),hall 0⟩
   rw [sum_const, card_range, nsmul_eq_mul, Nat.cast_pow, Nat.cast_ofNat] at ht
   exact (not_lt_of_ge hs) ht
 
 private theorem period_gain {k p : ℕ} (hk : k < p) :
-    4 * (2127344 / 1000000 * (1 / (16 * (2:ℝ)^p))) ≤
-      (265918 / 1000000) / (2:ℝ)^k := by
+    4 * (2544000 / 1000000 * (1 / (16 * (2:ℝ)^p))) ≤
+      (318000 / 1000000) / (2:ℝ)^k := by
   have hh : (2:ℝ)^(k+1) ≤ 2^p := pow_le_pow_right₀ (by norm_num) hk
   rw [pow_succ] at hh
   rw [← mul_assoc, ← mul_div_assoc, div_le_div_iff₀ (by positivity) (by positivity)]
@@ -209,9 +209,11 @@ theorem lower {δ : ℝ} (hd : Tendsto share atTop (𝓝 δ)) : bound ≤ δ := 
 
 /-- Strict improvement over the previous adaptive bound. -/
 theorem gain : Adaptive.bound < bound :=
-  mul_lt_mul_of_pos_left
+  (mul_lt_mul_of_pos_left
     (CollatzDeltaOne.PrimeTransfer.Improved.floor_gain (r := rank) (s := Adaptive.rank) (by decide))
-    (by norm_num)
+    (by norm_num : (0:ℝ) < 2127344/1000000)).trans_le
+    (mul_le_mul_of_nonneg_right (by norm_num : (2127344:ℝ)/1000000 ≤ 2544000/1000000)
+      (floorAt_pos rank).le)
 
 theorem density : ∃ δ : ℝ, bound ≤ δ ∧ δ ≤ 1 ∧ Tendsto share atTop (𝓝 δ) := by
   obtain ⟨δ,_,hu,hd⟩ := Adaptive.density
@@ -228,7 +230,7 @@ theorem natural_density :
         atTop (𝓝 δ) := by
   obtain ⟨δ,hl,hu,hd⟩ := density
   have hf : floorAt rank ≤ bound := by
-    exact le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2127344/1000000)
+    exact le_mul_of_one_le_left (floorAt_pos rank).le (by norm_num : (1:ℝ) ≤ 2544000/1000000)
   exact Checked.decimal_of_digits 25 rank digits_le ⟨δ,hf.trans hl,hu,hd⟩
 
 #print axioms gain
