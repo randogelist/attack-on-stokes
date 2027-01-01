@@ -43,8 +43,10 @@ theorem concreteRetainedIntegral {ι : Type*} (s : Finset ι)
     fun x hx => (retainedMass_continuousAt s w B c D x (hp x hx)).continuousWithinAt
   have hUc : ContinuousOn (analyticU C) (Set.uIcc a b) :=
     fun x hx => (hU x hx).continuousAt.continuousWithinAt
-  have hi := (hSc.mul hW).intervalIntegrable
-  have hj := (continuousOn_const.add (continuousOn_const.mul
+  have hi : IntervalIntegrable (fun x => S x*(-V x)) volume a b :=
+    (hSc.mul hW).intervalIntegrable
+  have hj : ContinuousOn (fun x => (S a+G*(analyticU C a-analyticU C x))*(-V x)) (Set.uIcc a b) :=
+    (continuousOn_const.add (continuousOn_const.mul
     (continuousOn_const.sub hUc))).mul hW
   have h := parametricIntegral (analyticU C) S V a b (S a) G hab hU hV hS hi hj.intervalIntegrable
   convert h using 1
