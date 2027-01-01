@@ -1,8 +1,9 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Use signed differences and depend only on FairPair and Mass.
 module
 
-public import BitwiseAP.Coupling.Gap
+public import BitwiseAP.Coupling.FairPair
 import all BitwiseAP.Coupling.Mass
 
 /-!
@@ -56,23 +57,31 @@ lemma extra_step (M : ℕ) {x : ℝ} {p q : Pt} (hp : 0 ≤ v x p) (hq : 0 ≤ v
   unfold extra
   linarith only [hb 0,hb 1,hh,hd,mul_nonneg hd (size_nonneg x p q)]
 
+-- Squaring removes the orientation of the distance. The two bits
+-- perturb the signed difference by opposite amounts, so the mixed
+-- terms cancel and the remaining squared perturbation is at most one.
+private lemma gap_sq (p q : Pt) :
+    (gap p q : ℝ)^2 = ((p.1 : ℝ) - q.1)^2 := by
+  unfold gap Nat.dist
+  rcases le_total p.1 q.1 with h | h
+  · rw [Nat.sub_eq_zero_of_le h, zero_add, Nat.cast_sub h]
+    ring
+  · rw [Nat.sub_eq_zero_of_le h, add_zero, Nat.cast_sub h]
+
 lemma mean_gap_square (p q : Pt) :
     (gap (adv 0 p) (adv 0 q):ℝ)^2 + (gap (adv 1 p) (adv 1 q):ℝ)^2 ≤
       2*((gap p q:ℝ)^2+1) := by
-  have hc := adv_complement p
-  have hd := adv_complement q
-  have he : (gap (adv 0 p) (adv 0 q) = gap p q ∧ gap (adv 1 p) (adv 1 q) = gap p q) ∨
-      (gap p q = 0 ∧ gap (adv 0 p) (adv 0 q) = 1 ∧ gap (adv 1 p) (adv 1 q) = 1) ∨
-      (gap (adv 0 p) (adv 0 q)+1 = gap p q ∧ gap (adv 1 p) (adv 1 q) = gap p q+1) ∨
-      (gap (adv 1 p) (adv 1 q)+1 = gap p q ∧ gap (adv 0 p) (adv 0 q) = gap p q+1) := by
-    unfold gap Nat.dist
-    simp only [adv_level]
-    omega
-  rcases he with ⟨h,k⟩|⟨h,k,l⟩|⟨h,k⟩|⟨h,k⟩
-  · rw [h,k]; linarith
-  · rw [h,k,l]; norm_num
-  · rw [k,← h]; push_cast; linarith
-  · rw [k,← h]; push_cast; linarith
+  have comp (r : Pt) : ((lift r 1 % 2 : ℕ) : ℝ) = 1 - ((lift r 0 % 2 : ℕ) : ℝ) := by
+    apply eq_sub_of_add_eq
+    exact_mod_cast (Nat.add_comm _ _).trans (adv_complement r)
+  have he : (((lift p 0 % 2 : ℕ) : ℝ) - ((lift q 0 % 2 : ℕ) : ℝ))^2 ≤ 1 := by
+    rcases Nat.mod_two_eq_zero_or_one (lift p 0) with hp | hp <;>
+      rcases Nat.mod_two_eq_zero_or_one (lift q 0) with hq | hq <;> norm_num [hp, hq]
+  rw [gap_sq, gap_sq, gap_sq]
+  simp only [adv_level, Nat.cast_add, comp]
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left
+    (add_le_add (le_refl (((p.1 : ℝ) - q.1)^2)) he) (by norm_num : (0 : ℝ) ≤ 2))
+  exact le_of_eq (by ring)
 
 end BitwiseAP.Fuse.Couple
 end

@@ -22,3 +22,6 @@ estimates from CollatzFoundation are used in this argument.
 The arithmetic optimization narrows the imports in Coupling.Particles,
 imports the p-adic valuation in Coupling.Parameters and uses direct
 addition inequalities twice in Coupling.ShortPair.
+The second change moves gap_step from Gap to FairPair and joins Gap
+and Moments in FairTail. Moments proves the mean squared gap estimate
+using complementary signed increments and cancellation of mixed terms.

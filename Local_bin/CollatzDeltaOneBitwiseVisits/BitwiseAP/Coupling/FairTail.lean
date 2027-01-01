@@ -1,7 +1,9 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Join the score and moment estimates here.
 module
 
+public import BitwiseAP.Coupling.Gap
 public import BitwiseAP.Coupling.Moments
 public import BitwiseAP.Coupling.BinaryPeriod
 

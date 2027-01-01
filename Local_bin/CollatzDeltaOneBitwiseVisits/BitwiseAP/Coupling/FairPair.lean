@@ -1,5 +1,6 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Share gap_step with the independent moment estimates.
 module
 
 public import BitwiseAP.Coupling.Credit
@@ -18,6 +19,12 @@ namespace BitwiseAP.Fuse.Couple
 open Finset Linear Steering
 
 def gap (p q : Pt) : ℕ := Nat.dist p.1 q.1
+
+lemma gap_step (p q : Pt) (b : ℕ) :
+    gap (adv b p) (adv b q) ≤ gap p q + 1 ∧ gap p q ≤ gap (adv b p) (adv b q) + 1 := by
+  unfold gap Nat.dist
+  rw [adv_level,adv_level]
+  omega
 
 noncomputable def size (x : ℝ) (p q : Pt) :=
   Real.sqrt (v x p) + Real.sqrt (v x q)

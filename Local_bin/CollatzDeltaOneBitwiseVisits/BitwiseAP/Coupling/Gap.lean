@@ -1,5 +1,6 @@
 -- Adapted from Rahil Banthia, copyright 2026, Apache-2.0.
 -- Lean 4.33 extraction with local namespaces. See THIRD_PARTY/BitwiseAP.txt.
+-- Local change for Lean 4.33. Moved gap_step to FairPair for use by both branches.
 module
 
 public import BitwiseAP.Coupling.Curvature
@@ -16,12 +17,6 @@ pays the two new credits in advance.
 @[expose] public section
 namespace BitwiseAP.Fuse.Couple
 open Linear Steering
-
-lemma gap_step (p q : Pt) (b : ℕ) :
-    gap (adv b p) (adv b q) ≤ gap p q + 1 ∧ gap p q ≤ gap (adv b p) (adv b q) + 1 := by
-  unfold gap Nat.dist
-  rw [adv_level,adv_level]
-  omega
 
 lemma gap_swap (p q : Pt) : gap p q = gap q p := by
   unfold gap Nat.dist
